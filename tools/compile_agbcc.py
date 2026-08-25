@@ -1,44 +1,114 @@
 #!/usr/bin/env python3
 import argparse
-import pathlib
+import re
 import subprocess
 import sys
+from pathlib import Path
 
 
-def run_checked(argv, **kwargs):
-    proc = subprocess.run(argv, **kwargs)
+def run_capture(argv, *, input_bytes=None):
+    proc = subprocess.run(
+        argv,
+        input=input_bytes,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
     if proc.returncode != 0:
+        if proc.stdout:
+            sys.stdout.buffer.write(proc.stdout)
+        if proc.stderr:
+            sys.stderr.buffer.write(proc.stderr)
         raise SystemExit(proc.returncode)
-    return proc
+    return proc.stdout
+
+
+def parse_symbol_size(spec):
+    if "=" not in spec:
+        raise ValueError("expected NAME=SIZE")
+    name, size_text = spec.split("=", 1)
+    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name):
+        raise ValueError("invalid symbol name: %s" % name)
+    try:
+        size = int(size_text, 0)
+    except ValueError:
+        raise ValueError("invalid size for %s: %s" % (name, size_text))
+    if size < 0:
+        raise ValueError("negative size for %s" % name)
+    return name, size
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--cpp", required=True)
-    ap.add_argument("--agbcc", required=True)
-    ap.add_argument("--as", dest="assembler", required=True)
-    ap.add_argument("--source", required=True)
-    ap.add_argument("--asm-output", required=True)
-    ap.add_argument("--object-output", required=True)
-    args = ap.parse_args()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--cpp", required=True)
+    parser.add_argument("--agbcc", required=True)
+    parser.add_argument("--as", dest="assembler", required=True)
+    parser.add_argument("--source", required=True)
+    parser.add_argument("--asm-output", required=True)
+    parser.add_argument("--object-output", required=True)
+    parser.add_argument(
+        "--symbol-size",
+        action="append",
+        default=[],
+        metavar="NAME=SIZE",
+        help="append an ELF .size metadata override after final alignment",
+    )
+    args = parser.parse_args()
 
-    cpp = run_checked(
-        [args.cpp, "-E", "-P", "-undef", "-nostdinc", "-std=gnu89", "-x", "c", args.source],
-        stdout=subprocess.PIPE, stderr=sys.stderr)
+    source = Path(args.source)
+    asm_output = Path(args.asm_output)
+    object_output = Path(args.object_output)
+    asm_output.parent.mkdir(parents=True, exist_ok=True)
+    object_output.parent.mkdir(parents=True, exist_ok=True)
 
-    cc = run_checked(
-        [args.agbcc, "-mthumb-interwork", "-Wimplicit", "-Wparentheses", "-Werror",
-         "-O2", "-fhex-asm", "-g", "-o", "-", "-"],
-        input=cpp.stdout, stdout=subprocess.PIPE, stderr=sys.stderr)
+    preprocessed = run_capture([
+        args.cpp,
+        "-E",
+        "-P",
+        "-undef",
+        "-nostdinc",
+        "-std=gnu89",
+        "-x",
+        "c",
+        str(source),
+    ])
 
-    asm_path = pathlib.Path(args.asm_output)
-    asm_path.parent.mkdir(parents=True, exist_ok=True)
-    asm_path.write_bytes(cc.stdout + b".text\n\t.align\t2, 0\n")
+    assembly = run_capture(
+        [
+            args.agbcc,
+            "-mthumb-interwork",
+            "-Wimplicit",
+            "-Wparentheses",
+            "-Werror",
+            "-O2",
+            "-fhex-asm",
+            "-g",
+            "-o",
+            "-",
+            "-",
+        ],
+        input_bytes=preprocessed,
+    )
 
-    obj_path = pathlib.Path(args.object_output)
-    obj_path.parent.mkdir(parents=True, exist_ok=True)
-    run_checked([args.assembler, "-mcpu=arm7tdmi", "-o", str(obj_path), str(asm_path)],
-                stdout=sys.stdout, stderr=sys.stderr)
+    assembly += b".text\n\t.align\t2, 0\n"
+
+    for spec in args.symbol_size:
+        try:
+            name, size = parse_symbol_size(spec)
+        except ValueError as exc:
+            parser.error(str(exc))
+        assembly += (".size %s, %d\n" % (name, size)).encode("ascii")
+
+    asm_output.write_bytes(assembly)
+
+    proc = subprocess.run([
+        args.assembler,
+        "-mcpu=arm7tdmi",
+        "-o",
+        str(object_output),
+        str(asm_output),
+    ])
+    if proc.returncode != 0:
+        raise SystemExit(proc.returncode)
 
 
 if __name__ == "__main__":

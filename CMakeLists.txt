@@ -7129,6 +7129,38 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${PLAY_TIME_C_OBJECT}")
 # END MATCHING AGBCC PLAY TIME BATCH291
+# BEGIN MATCHING AGBCC HEAL LOCATION BATCH293
+set(HEAL_LOCATION_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/heal_location.c")
+set(HEAL_LOCATION_C_ASM
+    "${C_BUILD_DIR}/heal_location.s")
+set(HEAL_LOCATION_C_OBJECT
+    "${C_BUILD_DIR}/heal_location.o")
+
+add_custom_command(
+    OUTPUT "${HEAL_LOCATION_C_OBJECT}"
+    BYPRODUCTS "${HEAL_LOCATION_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${HEAL_LOCATION_C_SOURCE}"
+        --asm-output "${HEAL_LOCATION_C_ASM}"
+        --object-output "${HEAL_LOCATION_C_OBJECT}"
+        --symbol-size "GetHealLocationByMap=40"
+        --symbol-size "GetHealLocation=32"
+    DEPENDS
+        "${HEAL_LOCATION_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${HEAL_LOCATION_C_OBJECT}")
+# END MATCHING AGBCC HEAL LOCATION BATCH293
+
 
 
 
@@ -7241,6 +7273,27 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC PLAY TIME LINKER BATCH291
+# BEGIN MATCHING AGBCC HEAL LOCATION LINKER BATCH293
+set(HEAL_LOCATION_LD_ASM
+    "${ASM_BUILD_DIR}/heal_location.o(.text);")
+set(HEAL_LOCATION_LD_C
+    "${HEAL_LOCATION_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${HEAL_LOCATION_LD_ASM}"
+    HEAL_LOCATION_LD_ASM_POS)
+if(HEAL_LOCATION_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "heal_location.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${HEAL_LOCATION_LD_ASM}"
+    "${HEAL_LOCATION_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC HEAL LOCATION LINKER BATCH293
+
 
 
 
