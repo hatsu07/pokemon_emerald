@@ -7609,6 +7609,37 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${MONEY_C_OBJECT}")
 # END MATCHING AGBCC MONEY BATCH323
+# BEGIN MATCHING AGBCC BERRY POWDER BATCH325
+set(BERRY_POWDER_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/berry_powder.c")
+set(BERRY_POWDER_C_ASM
+    "${C_BUILD_DIR}/berry_powder.s")
+set(BERRY_POWDER_C_OBJECT
+    "${C_BUILD_DIR}/berry_powder.o")
+
+add_custom_command(
+    OUTPUT "${BERRY_POWDER_C_OBJECT}"
+    BYPRODUCTS "${BERRY_POWDER_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${BERRY_POWDER_C_SOURCE}"
+        --asm-output "${BERRY_POWDER_C_ASM}"
+        --object-output "${BERRY_POWDER_C_OBJECT}"
+        --symbol-size "HasEnoughBerryPowder=44"
+    DEPENDS
+        "${BERRY_POWDER_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${BERRY_POWDER_C_OBJECT}")
+# END MATCHING AGBCC BERRY POWDER BATCH325
+
 
 
 
@@ -8057,6 +8088,27 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC MONEY LINKER BATCH323
+# BEGIN MATCHING AGBCC BERRY POWDER LINKER BATCH325
+set(BERRY_POWDER_LD_ASM
+    "${ASM_BUILD_DIR}/berry_powder.o(.text);")
+set(BERRY_POWDER_LD_C
+    "${BERRY_POWDER_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${BERRY_POWDER_LD_ASM}"
+    BERRY_POWDER_LD_ASM_POS)
+if(BERRY_POWDER_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "berry_powder.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${BERRY_POWDER_LD_ASM}"
+    "${BERRY_POWDER_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC BERRY POWDER LINKER BATCH325
+
 
 
 
