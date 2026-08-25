@@ -7249,6 +7249,37 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${COINS_C_OBJECT}")
 # END MATCHING AGBCC COINS BATCH299
+# BEGIN MATCHING AGBCC TIME EVENTS BATCH301
+set(TIME_EVENTS_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/time_events.c")
+set(TIME_EVENTS_C_ASM
+    "${C_BUILD_DIR}/time_events.s")
+set(TIME_EVENTS_C_OBJECT
+    "${C_BUILD_DIR}/time_events.o")
+
+add_custom_command(
+    OUTPUT "${TIME_EVENTS_C_OBJECT}"
+    BYPRODUCTS "${TIME_EVENTS_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${TIME_EVENTS_C_SOURCE}"
+        --asm-output "${TIME_EVENTS_C_ASM}"
+        --object-output "${TIME_EVENTS_C_OBJECT}"
+        --symbol-size "IsMirageIslandPresent=76"
+    DEPENDS
+        "${TIME_EVENTS_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${TIME_EVENTS_C_OBJECT}")
+# END MATCHING AGBCC TIME EVENTS BATCH301
+
 
 
 
@@ -7445,6 +7476,27 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC COINS LINKER BATCH299
+# BEGIN MATCHING AGBCC TIME EVENTS LINKER BATCH301
+set(TIME_EVENTS_LD_ASM
+    "${ASM_BUILD_DIR}/time_events.o(.text);")
+set(TIME_EVENTS_LD_C
+    "${TIME_EVENTS_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${TIME_EVENTS_LD_ASM}"
+    TIME_EVENTS_LD_ASM_POS)
+if(TIME_EVENTS_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "time_events.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${TIME_EVENTS_LD_ASM}"
+    "${TIME_EVENTS_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC TIME EVENTS LINKER BATCH301
+
 
 
 
