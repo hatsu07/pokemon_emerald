@@ -7100,6 +7100,36 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${TRIG_C_OBJECT}")
 # END MATCHING AGBCC TRIG BATCH289
+# BEGIN MATCHING AGBCC PLAY TIME BATCH291
+set(PLAY_TIME_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/play_time.c")
+set(PLAY_TIME_C_ASM
+    "${C_BUILD_DIR}/play_time.s")
+set(PLAY_TIME_C_OBJECT
+    "${C_BUILD_DIR}/play_time.o")
+
+add_custom_command(
+    OUTPUT "${PLAY_TIME_C_OBJECT}"
+    BYPRODUCTS "${PLAY_TIME_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${PLAY_TIME_C_SOURCE}"
+        --asm-output "${PLAY_TIME_C_ASM}"
+        --object-output "${PLAY_TIME_C_OBJECT}"
+    DEPENDS
+        "${PLAY_TIME_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${PLAY_TIME_C_OBJECT}")
+# END MATCHING AGBCC PLAY TIME BATCH291
+
 
 
 # ---------------------------------------------------------------------------
@@ -7191,6 +7221,27 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC TRIG LINKER BATCH289
+# BEGIN MATCHING AGBCC PLAY TIME LINKER BATCH291
+set(PLAY_TIME_LD_ASM
+    "${ASM_BUILD_DIR}/play_time.o(.text);")
+set(PLAY_TIME_LD_C
+    "${PLAY_TIME_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${PLAY_TIME_LD_ASM}"
+    PLAY_TIME_LD_ASM_POS)
+if(PLAY_TIME_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "play_time.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${PLAY_TIME_LD_ASM}"
+    "${PLAY_TIME_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC PLAY TIME LINKER BATCH291
+
 
 
 file(WRITE "${LINKER_SCRIPT}" "${LINKER_SCRIPT_CONTENT}")
