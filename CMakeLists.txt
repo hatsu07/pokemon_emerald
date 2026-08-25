@@ -7042,6 +7042,36 @@ list(INSERT LINK_ASM_OBJECTS
 
 set(ALL_OBJECTS ${LINK_ASM_OBJECTS} ${DATA_OBJECTS})
 # END MATCHING AGBCC ITEM QUANTITY BATCH285
+# BEGIN MATCHING AGBCC RANDOM BATCH287
+set(RANDOM_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/random.c")
+set(RANDOM_C_ASM
+    "${C_BUILD_DIR}/random.s")
+set(RANDOM_C_OBJECT
+    "${C_BUILD_DIR}/random.o")
+
+add_custom_command(
+    OUTPUT "${RANDOM_C_OBJECT}"
+    BYPRODUCTS "${RANDOM_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${RANDOM_C_SOURCE}"
+        --asm-output "${RANDOM_C_ASM}"
+        --object-output "${RANDOM_C_OBJECT}"
+    DEPENDS
+        "${RANDOM_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${RANDOM_C_OBJECT}")
+# END MATCHING AGBCC RANDOM BATCH287
+
 # ---------------------------------------------------------------------------
 # リンカスクリプト
 # ---------------------------------------------------------------------------
@@ -7091,6 +7121,27 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC ITEM QUANTITY LINKER LAYOUT BATCH285
+# BEGIN MATCHING AGBCC RANDOM LINKER BATCH287
+set(RANDOM_LD_ASM
+    "${ASM_BUILD_DIR}/random.o(.text);")
+set(RANDOM_LD_C
+    "${RANDOM_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${RANDOM_LD_ASM}"
+    RANDOM_LD_ASM_POS)
+if(RANDOM_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "random.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${RANDOM_LD_ASM}"
+    "${RANDOM_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC RANDOM LINKER BATCH287
+
 file(WRITE "${LINKER_SCRIPT}" "${LINKER_SCRIPT_CONTENT}")
 # ---------------------------------------------------------------------------
 # ELF・ROM
