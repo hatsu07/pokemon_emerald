@@ -7338,6 +7338,40 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${CLEAR_SAVE_DATA_SCREEN_C_OBJECT}")
 # END MATCHING AGBCC CLEAR SAVE DATA SCREEN BATCH305
+# BEGIN MATCHING AGBCC ITEM ICON BATCH307
+set(ITEM_ICON_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/item_icon.c")
+set(ITEM_ICON_C_ASM
+    "${C_BUILD_DIR}/item_icon.s")
+set(ITEM_ICON_C_OBJECT
+    "${C_BUILD_DIR}/item_icon.o")
+
+add_custom_command(
+    OUTPUT "${ITEM_ICON_C_OBJECT}"
+    BYPRODUCTS "${ITEM_ICON_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${ITEM_ICON_C_SOURCE}"
+        --asm-output "${ITEM_ICON_C_ASM}"
+        --object-output "${ITEM_ICON_C_OBJECT}"
+        --symbol-size "AllocItemIconTemporaryBuffers=64"
+        --symbol-size "CopyItemIconPicTo4x4Buffer=44"
+        --symbol-size "AddItemIconSprite=196"
+        --symbol-size "AddCustomItemIconSprite=200"
+    DEPENDS
+        "${ITEM_ICON_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${ITEM_ICON_C_OBJECT}")
+# END MATCHING AGBCC ITEM ICON BATCH307
+
 
 
 
@@ -7597,6 +7631,27 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC CLEAR SAVE DATA SCREEN LINKER BATCH305
+# BEGIN MATCHING AGBCC ITEM ICON LINKER BATCH307
+set(ITEM_ICON_LD_ASM
+    "${ASM_BUILD_DIR}/item_icon.o(.text);")
+set(ITEM_ICON_LD_C
+    "${ITEM_ICON_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${ITEM_ICON_LD_ASM}"
+    ITEM_ICON_LD_ASM_POS)
+if(ITEM_ICON_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "item_icon.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${ITEM_ICON_LD_ASM}"
+    "${ITEM_ICON_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC ITEM ICON LINKER BATCH307
+
 
 
 
