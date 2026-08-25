@@ -7518,6 +7518,37 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${FLDEFF_SWEETSCENT_C_OBJECT}")
 # END MATCHING AGBCC FLDEFF SWEETSCENT BATCH317
+# BEGIN MATCHING AGBCC OPTION MENU BATCH319
+set(OPTION_MENU_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/option_menu.c")
+set(OPTION_MENU_C_ASM
+    "${C_BUILD_DIR}/option_menu.s")
+set(OPTION_MENU_C_OBJECT
+    "${C_BUILD_DIR}/option_menu.o")
+
+add_custom_command(
+    OUTPUT "${OPTION_MENU_C_OBJECT}"
+    BYPRODUCTS "${OPTION_MENU_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${OPTION_MENU_C_SOURCE}"
+        --asm-output "${OPTION_MENU_C_ASM}"
+        --object-output "${OPTION_MENU_C_OBJECT}"
+        --symbol-size "MainCB2=24"
+    DEPENDS
+        "${OPTION_MENU_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${OPTION_MENU_C_OBJECT}")
+# END MATCHING AGBCC OPTION MENU BATCH319
+
 
 
 
@@ -7903,6 +7934,27 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC FLDEFF SWEETSCENT LINKER BATCH317
+# BEGIN MATCHING AGBCC OPTION MENU LINKER BATCH319
+set(OPTION_MENU_LD_ASM
+    "${ASM_BUILD_DIR}/option_menu.o(.text);")
+set(OPTION_MENU_LD_C
+    "${OPTION_MENU_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${OPTION_MENU_LD_ASM}"
+    OPTION_MENU_LD_ASM_POS)
+if(OPTION_MENU_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "option_menu.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${OPTION_MENU_LD_ASM}"
+    "${OPTION_MENU_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC OPTION MENU LINKER BATCH319
+
 
 
 
