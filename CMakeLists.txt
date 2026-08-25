@@ -7400,6 +7400,36 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${HOF_PC_C_OBJECT}")
 # END MATCHING AGBCC HOF PC BATCH309
+# BEGIN MATCHING AGBCC CLOCK BATCH311
+set(CLOCK_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/clock.c")
+set(CLOCK_C_ASM
+    "${C_BUILD_DIR}/clock.s")
+set(CLOCK_C_OBJECT
+    "${C_BUILD_DIR}/clock.o")
+
+add_custom_command(
+    OUTPUT "${CLOCK_C_OBJECT}"
+    BYPRODUCTS "${CLOCK_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${CLOCK_C_SOURCE}"
+        --asm-output "${CLOCK_C_ASM}"
+        --object-output "${CLOCK_C_OBJECT}"
+    DEPENDS
+        "${CLOCK_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${CLOCK_C_OBJECT}")
+# END MATCHING AGBCC CLOCK BATCH311
+
 
 
 
@@ -7701,6 +7731,27 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC HOF PC LINKER BATCH309
+# BEGIN MATCHING AGBCC CLOCK LINKER BATCH311
+set(CLOCK_LD_ASM
+    "${ASM_BUILD_DIR}/clock.o(.text);")
+set(CLOCK_LD_C
+    "${CLOCK_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${CLOCK_LD_ASM}"
+    CLOCK_LD_ASM_POS)
+if(CLOCK_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "clock.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${CLOCK_LD_ASM}"
+    "${CLOCK_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC CLOCK LINKER BATCH311
+
 
 
 
