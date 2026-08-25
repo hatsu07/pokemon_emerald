@@ -7577,6 +7577,39 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${COORD_EVENT_WEATHER_C_OBJECT}")
 # END MATCHING AGBCC COORD EVENT WEATHER BATCH321
+# BEGIN MATCHING AGBCC MONEY BATCH323
+set(MONEY_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/money.c")
+set(MONEY_C_ASM
+    "${C_BUILD_DIR}/money.s")
+set(MONEY_C_OBJECT
+    "${C_BUILD_DIR}/money.o")
+
+add_custom_command(
+    OUTPUT "${MONEY_C_OBJECT}"
+    BYPRODUCTS "${MONEY_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${MONEY_C_SOURCE}"
+        --asm-output "${MONEY_C_ASM}"
+        --object-output "${MONEY_C_OBJECT}"
+        --symbol-size "RemoveMoney=36"
+        --symbol-size "PrintMoneyAmountInMoneyBox=32"
+        --symbol-size "PrintMoneyAmount=60"
+    DEPENDS
+        "${MONEY_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${MONEY_C_OBJECT}")
+# END MATCHING AGBCC MONEY BATCH323
+
 
 
 
@@ -8004,6 +8037,27 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC COORD EVENT WEATHER LINKER BATCH321
+# BEGIN MATCHING AGBCC MONEY LINKER BATCH323
+set(MONEY_LD_ASM
+    "${ASM_BUILD_DIR}/money.o(.text);")
+set(MONEY_LD_C
+    "${MONEY_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${MONEY_LD_ASM}"
+    MONEY_LD_ASM_POS)
+if(MONEY_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "money.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${MONEY_LD_ASM}"
+    "${MONEY_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC MONEY LINKER BATCH323
+
 
 
 
