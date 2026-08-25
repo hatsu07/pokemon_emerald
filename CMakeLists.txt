@@ -7071,6 +7071,36 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${RANDOM_C_OBJECT}")
 # END MATCHING AGBCC RANDOM BATCH287
+# BEGIN MATCHING AGBCC TRIG BATCH289
+set(TRIG_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/trig.c")
+set(TRIG_C_ASM
+    "${C_BUILD_DIR}/trig.s")
+set(TRIG_C_OBJECT
+    "${C_BUILD_DIR}/trig.o")
+
+add_custom_command(
+    OUTPUT "${TRIG_C_OBJECT}"
+    BYPRODUCTS "${TRIG_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${TRIG_C_SOURCE}"
+        --asm-output "${TRIG_C_ASM}"
+        --object-output "${TRIG_C_OBJECT}"
+    DEPENDS
+        "${TRIG_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${TRIG_C_OBJECT}")
+# END MATCHING AGBCC TRIG BATCH289
+
 
 # ---------------------------------------------------------------------------
 # リンカスクリプト
@@ -7141,6 +7171,27 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC RANDOM LINKER BATCH287
+# BEGIN MATCHING AGBCC TRIG LINKER BATCH289
+set(TRIG_LD_ASM
+    "${ASM_BUILD_DIR}/trig.o(.text);")
+set(TRIG_LD_C
+    "${TRIG_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${TRIG_LD_ASM}"
+    TRIG_LD_ASM_POS)
+if(TRIG_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "trig.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${TRIG_LD_ASM}"
+    "${TRIG_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC TRIG LINKER BATCH289
+
 
 file(WRITE "${LINKER_SCRIPT}" "${LINKER_SCRIPT_CONTENT}")
 # ---------------------------------------------------------------------------
