@@ -7458,6 +7458,38 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${FLDEFF_TELEPORT_C_OBJECT}")
 # END MATCHING AGBCC FLDEFF TELEPORT BATCH313
+# BEGIN MATCHING AGBCC GYM LEADER REMATCH BATCH315
+set(GYM_LEADER_REMATCH_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/gym_leader_rematch.c")
+set(GYM_LEADER_REMATCH_C_ASM
+    "${C_BUILD_DIR}/gym_leader_rematch.s")
+set(GYM_LEADER_REMATCH_C_OBJECT
+    "${C_BUILD_DIR}/gym_leader_rematch.o")
+
+add_custom_command(
+    OUTPUT "${GYM_LEADER_REMATCH_C_OBJECT}"
+    BYPRODUCTS "${GYM_LEADER_REMATCH_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${GYM_LEADER_REMATCH_C_SOURCE}"
+        --asm-output "${GYM_LEADER_REMATCH_C_ASM}"
+        --object-output "${GYM_LEADER_REMATCH_C_OBJECT}"
+        --symbol-size "UpdateGymLeaderRematchFromArray=248"
+        --symbol-size "GetRematchIndex=52"
+    DEPENDS
+        "${GYM_LEADER_REMATCH_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${GYM_LEADER_REMATCH_C_OBJECT}")
+# END MATCHING AGBCC GYM LEADER REMATCH BATCH315
+
 
 
 
@@ -7801,6 +7833,27 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC FLDEFF TELEPORT LINKER BATCH313
+# BEGIN MATCHING AGBCC GYM LEADER REMATCH LINKER BATCH315
+set(GYM_LEADER_REMATCH_LD_ASM
+    "${ASM_BUILD_DIR}/gym_leader_rematch.o(.text);")
+set(GYM_LEADER_REMATCH_LD_C
+    "${GYM_LEADER_REMATCH_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${GYM_LEADER_REMATCH_LD_ASM}"
+    GYM_LEADER_REMATCH_LD_ASM_POS)
+if(GYM_LEADER_REMATCH_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "gym_leader_rematch.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${GYM_LEADER_REMATCH_LD_ASM}"
+    "${GYM_LEADER_REMATCH_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC GYM LEADER REMATCH LINKER BATCH315
+
 
 
 
