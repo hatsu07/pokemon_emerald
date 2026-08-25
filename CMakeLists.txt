@@ -7739,6 +7739,38 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${MAIL_DATA_C_OBJECT}")
 # END MATCHING AGBCC MAIL DATA BATCH331
+# BEGIN MATCHING AGBCC ALLOC BATCH333
+set(ALLOC_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/alloc.c")
+set(ALLOC_C_ASM
+    "${C_BUILD_DIR}/alloc.s")
+set(ALLOC_C_OBJECT
+    "${C_BUILD_DIR}/alloc.o")
+
+add_custom_command(
+    OUTPUT "${ALLOC_C_OBJECT}"
+    BYPRODUCTS "${ALLOC_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${ALLOC_C_SOURCE}"
+        --asm-output "${ALLOC_C_ASM}"
+        --object-output "${ALLOC_C_OBJECT}"
+        --symbol-size "PutFirstMemBlockHeader=20"
+        --symbol-size "AllocZeroedInternal=64"
+    DEPENDS
+        "${ALLOC_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${ALLOC_C_OBJECT}")
+# END MATCHING AGBCC ALLOC BATCH333
+
 
 
 
@@ -8330,6 +8362,61 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC MAIL DATA LINKER BATCH331
+# BEGIN MATCHING AGBCC ALLOC LINKER BATCH333
+set(ALLOC_LD_ASM
+    "${ASM_BUILD_DIR}/alloc.o(.text);")
+set(ALLOC_LD_C
+    "${ALLOC_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${ALLOC_LD_ASM}"
+    ALLOC_LD_ASM_POS)
+if(ALLOC_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "alloc.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${ALLOC_LD_ASM}"
+    "${ALLOC_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+
+set(ALLOC_ABSOLUTE_BINDINGS
+    "sHeapStart = 0x03000004;\n"
+    "sHeapSize = 0x03000008;\n")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "sHeapStart = 0x03000004;"
+    ALLOC_SHEAPSTART_BINDING_POS)
+if(NOT ALLOC_SHEAPSTART_BINDING_POS EQUAL -1)
+    message(FATAL_ERROR
+        "sHeapStart absolute binding already exists unexpectedly")
+endif()
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "sHeapSize = 0x03000008;"
+    ALLOC_SHEAPSIZE_BINDING_POS)
+if(NOT ALLOC_SHEAPSIZE_BINDING_POS EQUAL -1)
+    message(FATAL_ERROR
+        "sHeapSize absolute binding already exists unexpectedly")
+endif()
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "SECTIONS"
+    ALLOC_SECTIONS_POS)
+if(ALLOC_SECTIONS_POS EQUAL -1)
+    message(FATAL_ERROR
+        "SECTIONS marker missing before alloc binding insertion")
+endif()
+
+string(REPLACE
+    "SECTIONS"
+    "${ALLOC_ABSOLUTE_BINDINGS}SECTIONS"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC ALLOC LINKER BATCH333
+
 
 
 
