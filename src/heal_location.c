@@ -16,8 +16,7 @@ u32 GetHealLocationIndexByMap(u16 mapGroup, u16 mapNum)
 {
     u32 i;
 
-    for (i = 0; i < 22; i++)
-    {
+    for (i = 0; i < 22; i++) {
         if (gHealLocationData_0857B10C[i].mapGroup == mapGroup
          && gHealLocationData_0857B10C[i].mapNum == mapNum)
             return i + 1;

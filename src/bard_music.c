@@ -48,29 +48,21 @@ void GetWordPhonemes(struct BardMusicStateJP *state, u8 soundIndex)
     entry = (const struct BardSoundEntryJP *)&gBardSoundTable[soundIndex << 1];
     songId = entry->songId;
 
-    if ((s16)songId == -2)
-    {
+    if ((s16)songId == -2) {
         m4aMPlayStop(gIwram_JP_03007510);
         state->holdCounter++;
-    }
-    else if ((s16)songId >= -2 && (s16)songId <= 0)
-    {
+    } else if ((s16)songId >= -2 && (s16)songId <= 0) {
         state->holdCounter++;
-    }
-    else
-    {
+    } else {
         m4aSongNumStart(songId);
     }
 }
 
 void GetWordSounds(struct BardMusicStateJP *state)
 {
-    if (state->holdCounter != 0)
-    {
+    if (state->holdCounter != 0) {
         state->holdCounter = 0;
-    }
-    else
-    {
+    } else {
         const s16 *pitchTable;
         s16 pitch;
 
