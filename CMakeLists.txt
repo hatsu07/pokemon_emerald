@@ -7279,6 +7279,36 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${TIME_EVENTS_C_OBJECT}")
 # END MATCHING AGBCC TIME EVENTS BATCH301
+# BEGIN MATCHING AGBCC LANDMARK BATCH303
+set(LANDMARK_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/landmark.c")
+set(LANDMARK_C_ASM
+    "${C_BUILD_DIR}/landmark.s")
+set(LANDMARK_C_OBJECT
+    "${C_BUILD_DIR}/landmark.o")
+
+add_custom_command(
+    OUTPUT "${LANDMARK_C_OBJECT}"
+    BYPRODUCTS "${LANDMARK_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${LANDMARK_C_SOURCE}"
+        --asm-output "${LANDMARK_C_ASM}"
+        --object-output "${LANDMARK_C_OBJECT}"
+    DEPENDS
+        "${LANDMARK_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${LANDMARK_C_OBJECT}")
+# END MATCHING AGBCC LANDMARK BATCH303
+
 
 
 
@@ -7496,6 +7526,27 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC TIME EVENTS LINKER BATCH301
+# BEGIN MATCHING AGBCC LANDMARK LINKER BATCH303
+set(LANDMARK_LD_ASM
+    "${ASM_BUILD_DIR}/landmark.o(.text);")
+set(LANDMARK_LD_C
+    "${LANDMARK_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${LANDMARK_LD_ASM}"
+    LANDMARK_LD_ASM_POS)
+if(LANDMARK_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "landmark.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${LANDMARK_LD_ASM}"
+    "${LANDMARK_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC LANDMARK LINKER BATCH303
+
 
 
 
