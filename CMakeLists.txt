@@ -6957,33 +6957,71 @@ foreach(DATA_SOURCE IN LISTS DATA_SOURCES)
 
     list(APPEND DATA_OBJECTS "${DATA_OBJECT}")
 endforeach()
-# BEGIN C PILOT ITEM PC QUANTITY BATCH280
-# Keep project(... NONE): compile this small C object explicitly.
-find_program(ARM_NONE_EABI_GCC arm-none-eabi-gcc)
-if(NOT ARM_NONE_EABI_GCC)
-    message(FATAL_ERROR "arm-none-eabi-gcc is required for C pilot objects")
+# BEGIN MATCHING AGBCC ITEM QUANTITY BATCH285
+# Matching compiler binaries stay outside this repository. Pin the sibling
+# pret/agbcc checkout source revision and invoke a repository-owned driver.
+set(AGBCC_EXPECTED_COMMIT
+    "da598c1d918402c42c0c0d7128ba14567f3175e9")
+set(AGBCC_EXTERNAL_DIR
+    "${CMAKE_SOURCE_DIR}/../agbcc"
+    CACHE PATH
+    "Path to the pinned pret/agbcc checkout")
+
+find_program(GIT_EXECUTABLE git REQUIRED)
+find_program(PYTHON3_EXECUTABLE python3 REQUIRED)
+find_program(ARM_NONE_EABI_CPP arm-none-eabi-gcc REQUIRED)
+
+set(AGBCC_EXECUTABLE
+    "${AGBCC_EXTERNAL_DIR}/agbcc")
+if(NOT EXISTS "${AGBCC_EXECUTABLE}")
+    message(FATAL_ERROR
+        "matching agbcc missing: ${AGBCC_EXECUTABLE}")
+endif()
+
+execute_process(
+    COMMAND "${GIT_EXECUTABLE}" -C "${AGBCC_EXTERNAL_DIR}" rev-parse HEAD
+    RESULT_VARIABLE AGBCC_REV_RESULT
+    OUTPUT_VARIABLE AGBCC_ACTUAL_COMMIT
+    OUTPUT_STRIP_TRAILING_WHITESPACE)
+if(NOT AGBCC_REV_RESULT EQUAL 0)
+    message(FATAL_ERROR
+        "cannot read pret/agbcc revision from ${AGBCC_EXTERNAL_DIR}")
+endif()
+if(NOT AGBCC_ACTUAL_COMMIT STREQUAL AGBCC_EXPECTED_COMMIT)
+    message(FATAL_ERROR
+        "pret/agbcc revision mismatch: expected=${AGBCC_EXPECTED_COMMIT} actual=${AGBCC_ACTUAL_COMMIT}")
 endif()
 
 set(C_BUILD_DIR "${CMAKE_BINARY_DIR}/c")
-set(ITEM_PC_QUANTITY_C_OBJECT
-    "${C_BUILD_DIR}/item_pc_quantity.o")
+set(AGBCC_COMPILE_DRIVER
+    "${CMAKE_SOURCE_DIR}/tools/compile_agbcc.py")
+set(ITEM_QUANTITY_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/item_quantity.c")
+set(ITEM_QUANTITY_C_ASM
+    "${C_BUILD_DIR}/item_quantity.s")
+set(ITEM_QUANTITY_C_OBJECT
+    "${C_BUILD_DIR}/item_quantity.o")
 
 set_property(DIRECTORY APPEND PROPERTY ADDITIONAL_CLEAN_FILES
     "${C_BUILD_DIR}")
 
 add_custom_command(
-    OUTPUT "${ITEM_PC_QUANTITY_C_OBJECT}"
+    OUTPUT "${ITEM_QUANTITY_C_OBJECT}"
+    BYPRODUCTS "${ITEM_QUANTITY_C_ASM}"
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
-    COMMAND "${ARM_NONE_EABI_GCC}"
-        -mthumb
-        -mcpu=arm7tdmi
-        -O2
-        -ffreestanding
-        -fno-builtin
-        -fno-common
-        -c "${CMAKE_SOURCE_DIR}/src/item_pc_quantity.c"
-        -o "${ITEM_PC_QUANTITY_C_OBJECT}"
-    DEPENDS "${CMAKE_SOURCE_DIR}/src/item_pc_quantity.c"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${ITEM_QUANTITY_C_SOURCE}"
+        --asm-output "${ITEM_QUANTITY_C_ASM}"
+        --object-output "${ITEM_QUANTITY_C_OBJECT}"
+    DEPENDS
+        "${ITEM_QUANTITY_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
     VERBATIM)
 
 set(LINK_ASM_OBJECTS ${ASM_OBJECTS})
@@ -6993,17 +7031,17 @@ list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/item.o"
     ITEM_PREFIX_OBJECT_INDEX)
 if(ITEM_PREFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "item.o missing from ASM_OBJECTS")
+    message(FATAL_ERROR "item.o anchor missing from ASM_OBJECTS")
 endif()
-math(EXPR ITEM_PC_INSERT_INDEX
+math(EXPR ITEM_QUANTITY_INSERT_INDEX
     "${ITEM_PREFIX_OBJECT_INDEX} + 1")
 list(INSERT LINK_ASM_OBJECTS
-    ${ITEM_PC_INSERT_INDEX}
-    "${ITEM_PC_QUANTITY_C_OBJECT}"
+    ${ITEM_QUANTITY_INSERT_INDEX}
+    "${ITEM_QUANTITY_C_OBJECT}"
     "${ASM_BUILD_DIR}/item_suffix.o")
 
 set(ALL_OBJECTS ${LINK_ASM_OBJECTS} ${DATA_OBJECTS})
-# END C PILOT ITEM PC QUANTITY BATCH280
+# END MATCHING AGBCC ITEM QUANTITY BATCH285
 # ---------------------------------------------------------------------------
 # リンカスクリプト
 # ---------------------------------------------------------------------------
@@ -7031,29 +7069,28 @@ string(REPLACE
     "${DATA_BUILD_DIR}/data.o"
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
-# BEGIN C PILOT ITEM PC QUANTITY LINKER LAYOUT BATCH280
-set(ITEM_PC_LD_PREFIX
+# BEGIN MATCHING AGBCC ITEM QUANTITY LINKER LAYOUT BATCH285
+set(ITEM_QUANTITY_LD_PREFIX
     "${ASM_BUILD_DIR}/item.o(.text);")
-set(ITEM_PC_LD_LAYOUT
+set(ITEM_QUANTITY_LD_LAYOUT
     "${ASM_BUILD_DIR}/item.o(.text);
-        ${ITEM_PC_QUANTITY_C_OBJECT}(.text);
+        ${ITEM_QUANTITY_C_OBJECT}(.text);
         ${ASM_BUILD_DIR}/item_suffix.o(.text);")
 
 string(FIND "${LINKER_SCRIPT_CONTENT}"
-    "${ITEM_PC_LD_PREFIX}"
-    ITEM_PC_LD_PREFIX_POS)
-if(ITEM_PC_LD_PREFIX_POS EQUAL -1)
+    "${ITEM_QUANTITY_LD_PREFIX}"
+    ITEM_QUANTITY_LD_PREFIX_POS)
+if(ITEM_QUANTITY_LD_PREFIX_POS EQUAL -1)
     message(FATAL_ERROR
-        "item.o(.text) placement missing from generated linker script content")
+        "item.o(.text) anchor missing from generated linker script content")
 endif()
 
 string(REPLACE
-    "${ITEM_PC_LD_PREFIX}"
-    "${ITEM_PC_LD_LAYOUT}"
+    "${ITEM_QUANTITY_LD_PREFIX}"
+    "${ITEM_QUANTITY_LD_LAYOUT}"
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
-# END C PILOT ITEM PC QUANTITY LINKER LAYOUT BATCH280
-
+# END MATCHING AGBCC ITEM QUANTITY LINKER LAYOUT BATCH285
 file(WRITE "${LINKER_SCRIPT}" "${LINKER_SCRIPT_CONTENT}")
 # ---------------------------------------------------------------------------
 # ELF・ROM
