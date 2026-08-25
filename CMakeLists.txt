@@ -7220,6 +7220,36 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${DYNAMIC_PLACEHOLDER_C_OBJECT}")
 # END MATCHING AGBCC DYNAMIC PLACEHOLDER BATCH297
+# BEGIN MATCHING AGBCC COINS BATCH299
+set(COINS_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/coins.c")
+set(COINS_C_ASM
+    "${C_BUILD_DIR}/coins.s")
+set(COINS_C_OBJECT
+    "${C_BUILD_DIR}/coins.o")
+
+add_custom_command(
+    OUTPUT "${COINS_C_OBJECT}"
+    BYPRODUCTS "${COINS_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${COINS_C_SOURCE}"
+        --asm-output "${COINS_C_ASM}"
+        --object-output "${COINS_C_OBJECT}"
+    DEPENDS
+        "${COINS_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${COINS_C_OBJECT}")
+# END MATCHING AGBCC COINS BATCH299
+
 
 
 
@@ -7395,6 +7425,27 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC DYNAMIC PLACEHOLDER LINKER BATCH297
+# BEGIN MATCHING AGBCC COINS LINKER BATCH299
+set(COINS_LD_ASM
+    "${ASM_BUILD_DIR}/coins.o(.text);")
+set(COINS_LD_C
+    "${COINS_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${COINS_LD_ASM}"
+    COINS_LD_ASM_POS)
+if(COINS_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "coins.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${COINS_LD_ASM}"
+    "${COINS_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC COINS LINKER BATCH299
+
 
 
 
