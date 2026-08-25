@@ -7160,6 +7160,38 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${HEAL_LOCATION_C_OBJECT}")
 # END MATCHING AGBCC HEAL LOCATION BATCH293
+# BEGIN MATCHING AGBCC BARD MUSIC BATCH295
+set(BARD_MUSIC_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/bard_music.c")
+set(BARD_MUSIC_C_ASM
+    "${C_BUILD_DIR}/bard_music.s")
+set(BARD_MUSIC_C_OBJECT
+    "${C_BUILD_DIR}/bard_music.o")
+
+add_custom_command(
+    OUTPUT "${BARD_MUSIC_C_OBJECT}"
+    BYPRODUCTS "${BARD_MUSIC_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${BARD_MUSIC_C_SOURCE}"
+        --asm-output "${BARD_MUSIC_C_ASM}"
+        --object-output "${BARD_MUSIC_C_OBJECT}"
+        --symbol-size "CalcWordPitch=20"
+        --symbol-size "GetWordPhonemes=84"
+    DEPENDS
+        "${BARD_MUSIC_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${BARD_MUSIC_C_OBJECT}")
+# END MATCHING AGBCC BARD MUSIC BATCH295
+
 
 
 
@@ -7293,6 +7325,27 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC HEAL LOCATION LINKER BATCH293
+# BEGIN MATCHING AGBCC BARD MUSIC LINKER BATCH295
+set(BARD_MUSIC_LD_ASM
+    "${ASM_BUILD_DIR}/bard_music.o(.text);")
+set(BARD_MUSIC_LD_C
+    "${BARD_MUSIC_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${BARD_MUSIC_LD_ASM}"
+    BARD_MUSIC_LD_ASM_POS)
+if(BARD_MUSIC_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "bard_music.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${BARD_MUSIC_LD_ASM}"
+    "${BARD_MUSIC_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC BARD MUSIC LINKER BATCH295
+
 
 
 
