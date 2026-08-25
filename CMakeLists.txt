@@ -7371,6 +7371,36 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${ITEM_ICON_C_OBJECT}")
 # END MATCHING AGBCC ITEM ICON BATCH307
+# BEGIN MATCHING AGBCC HOF PC BATCH309
+set(HOF_PC_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/hof_pc.c")
+set(HOF_PC_C_ASM
+    "${C_BUILD_DIR}/hof_pc.s")
+set(HOF_PC_C_OBJECT
+    "${C_BUILD_DIR}/hof_pc.o")
+
+add_custom_command(
+    OUTPUT "${HOF_PC_C_OBJECT}"
+    BYPRODUCTS "${HOF_PC_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${HOF_PC_C_SOURCE}"
+        --asm-output "${HOF_PC_C_ASM}"
+        --object-output "${HOF_PC_C_OBJECT}"
+    DEPENDS
+        "${HOF_PC_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${HOF_PC_C_OBJECT}")
+# END MATCHING AGBCC HOF PC BATCH309
+
 
 
 
@@ -7651,6 +7681,27 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC ITEM ICON LINKER BATCH307
+# BEGIN MATCHING AGBCC HOF PC LINKER BATCH309
+set(HOF_PC_LD_ASM
+    "${ASM_BUILD_DIR}/hof_pc.o(.text);")
+set(HOF_PC_LD_C
+    "${HOF_PC_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${HOF_PC_LD_ASM}"
+    HOF_PC_LD_ASM_POS)
+if(HOF_PC_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "hof_pc.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${HOF_PC_LD_ASM}"
+    "${HOF_PC_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC HOF PC LINKER BATCH309
+
 
 
 
