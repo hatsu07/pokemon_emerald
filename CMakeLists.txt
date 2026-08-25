@@ -7706,6 +7706,40 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${DECORATION_INVENTORY_C_OBJECT}")
 # END MATCHING AGBCC DECORATION INVENTORY BATCH329
+# BEGIN MATCHING AGBCC MAIL DATA BATCH331
+set(MAIL_DATA_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/mail_data.c")
+set(MAIL_DATA_C_ASM
+    "${C_BUILD_DIR}/mail_data.s")
+set(MAIL_DATA_C_OBJECT
+    "${C_BUILD_DIR}/mail_data.o")
+
+add_custom_command(
+    OUTPUT "${MAIL_DATA_C_OBJECT}"
+    BYPRODUCTS "${MAIL_DATA_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${MAIL_DATA_C_SOURCE}"
+        --asm-output "${MAIL_DATA_C_ASM}"
+        --object-output "${MAIL_DATA_C_OBJECT}"
+        --symbol-size "GiveMailToMon=396"
+        --symbol-size "MailSpeciesToSpecies=36"
+        --symbol-size "GiveMailToMon2=112"
+        --symbol-size "TakeMailFromMon2=188"
+    DEPENDS
+        "${MAIL_DATA_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${MAIL_DATA_C_OBJECT}")
+# END MATCHING AGBCC MAIL DATA BATCH331
+
 
 
 
@@ -8276,6 +8310,27 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC DECORATION INVENTORY LINKER BATCH329
+# BEGIN MATCHING AGBCC MAIL DATA LINKER BATCH331
+set(MAIL_DATA_LD_ASM
+    "${ASM_BUILD_DIR}/mail_data.o(.text);")
+set(MAIL_DATA_LD_C
+    "${MAIL_DATA_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${MAIL_DATA_LD_ASM}"
+    MAIL_DATA_LD_ASM_POS)
+if(MAIL_DATA_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "mail_data.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${MAIL_DATA_LD_ASM}"
+    "${MAIL_DATA_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC MAIL DATA LINKER BATCH331
+
 
 
 
