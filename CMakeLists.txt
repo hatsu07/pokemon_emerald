@@ -7639,6 +7639,41 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${BERRY_POWDER_C_OBJECT}")
 # END MATCHING AGBCC BERRY POWDER BATCH325
+# BEGIN MATCHING AGBCC TASK BATCH327
+set(TASK_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/task.c")
+set(TASK_C_ASM
+    "${C_BUILD_DIR}/task.s")
+set(TASK_C_OBJECT
+    "${C_BUILD_DIR}/task.o")
+
+add_custom_command(
+    OUTPUT "${TASK_C_OBJECT}"
+    BYPRODUCTS "${TASK_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${TASK_C_SOURCE}"
+        --asm-output "${TASK_C_ASM}"
+        --object-output "${TASK_C_OBJECT}"
+        --symbol-size "CreateTask=84"
+        --symbol-size "InsertTask=152"
+        --symbol-size "TaskDummy=4"
+        --symbol-size "FuncIsActiveTask=56"
+        --symbol-size "FindTaskIdByFunc=48"
+    DEPENDS
+        "${TASK_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${TASK_C_OBJECT}")
+# END MATCHING AGBCC TASK BATCH327
+
 
 
 
@@ -8108,6 +8143,52 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC BERRY POWDER LINKER BATCH325
+# BEGIN MATCHING AGBCC TASK LINKER BATCH327
+set(TASK_LD_ASM
+    "${ASM_BUILD_DIR}/task.o(.text);")
+set(TASK_LD_C
+    "${TASK_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${TASK_LD_ASM}"
+    TASK_LD_ASM_POS)
+if(TASK_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "task.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${TASK_LD_ASM}"
+    "${TASK_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+
+set(TASK_GTASKS_ABSOLUTE_BINDING
+    "gTasks = 0x03005B60;\n")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "gTasks = 0x03005B60;"
+    TASK_GTASKS_BINDING_POS)
+if(NOT TASK_GTASKS_BINDING_POS EQUAL -1)
+    message(FATAL_ERROR
+        "gTasks absolute binding already exists unexpectedly")
+endif()
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "SECTIONS"
+    TASK_SECTIONS_POS)
+if(TASK_SECTIONS_POS EQUAL -1)
+    message(FATAL_ERROR
+        "SECTIONS marker missing before gTasks binding insertion")
+endif()
+
+string(REPLACE
+    "SECTIONS"
+    "${TASK_GTASKS_ABSOLUTE_BINDING}SECTIONS"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC TASK LINKER BATCH327
+
 
 
 
