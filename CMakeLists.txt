@@ -6957,9 +6957,53 @@ foreach(DATA_SOURCE IN LISTS DATA_SOURCES)
 
     list(APPEND DATA_OBJECTS "${DATA_OBJECT}")
 endforeach()
+# BEGIN C PILOT ITEM PC QUANTITY BATCH280
+# Keep project(... NONE): compile this small C object explicitly.
+find_program(ARM_NONE_EABI_GCC arm-none-eabi-gcc)
+if(NOT ARM_NONE_EABI_GCC)
+    message(FATAL_ERROR "arm-none-eabi-gcc is required for C pilot objects")
+endif()
 
-set(ALL_OBJECTS ${ASM_OBJECTS} ${DATA_OBJECTS})
+set(C_BUILD_DIR "${CMAKE_BINARY_DIR}/c")
+set(ITEM_PC_QUANTITY_C_OBJECT
+    "${C_BUILD_DIR}/item_pc_quantity.o")
 
+set_property(DIRECTORY APPEND PROPERTY ADDITIONAL_CLEAN_FILES
+    "${C_BUILD_DIR}")
+
+add_custom_command(
+    OUTPUT "${ITEM_PC_QUANTITY_C_OBJECT}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${ARM_NONE_EABI_GCC}"
+        -mthumb
+        -mcpu=arm7tdmi
+        -O2
+        -ffreestanding
+        -fno-builtin
+        -fno-common
+        -c "${CMAKE_SOURCE_DIR}/src/item_pc_quantity.c"
+        -o "${ITEM_PC_QUANTITY_C_OBJECT}"
+    DEPENDS "${CMAKE_SOURCE_DIR}/src/item_pc_quantity.c"
+    VERBATIM)
+
+set(LINK_ASM_OBJECTS ${ASM_OBJECTS})
+list(REMOVE_ITEM LINK_ASM_OBJECTS
+    "${ASM_BUILD_DIR}/item_suffix.o")
+list(FIND LINK_ASM_OBJECTS
+    "${ASM_BUILD_DIR}/item.o"
+    ITEM_PREFIX_OBJECT_INDEX)
+if(ITEM_PREFIX_OBJECT_INDEX EQUAL -1)
+    message(FATAL_ERROR "item.o missing from ASM_OBJECTS")
+endif()
+math(EXPR ITEM_PC_INSERT_INDEX
+    "${ITEM_PREFIX_OBJECT_INDEX} + 1")
+list(INSERT LINK_ASM_OBJECTS
+    ${ITEM_PC_INSERT_INDEX}
+    "${ITEM_PC_QUANTITY_C_OBJECT}"
+    "${ASM_BUILD_DIR}/item_suffix.o")
+
+set(ALL_OBJECTS ${LINK_ASM_OBJECTS} ${DATA_OBJECTS})
+# END C PILOT ITEM PC QUANTITY BATCH280
 # ---------------------------------------------------------------------------
 # リンカスクリプト
 # ---------------------------------------------------------------------------
@@ -6987,9 +7031,30 @@ string(REPLACE
     "${DATA_BUILD_DIR}/data.o"
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
+# BEGIN C PILOT ITEM PC QUANTITY LINKER LAYOUT BATCH280
+set(ITEM_PC_LD_PREFIX
+    "${ASM_BUILD_DIR}/item.o(.text);")
+set(ITEM_PC_LD_LAYOUT
+    "${ASM_BUILD_DIR}/item.o(.text);
+        ${ITEM_PC_QUANTITY_C_OBJECT}(.text);
+        ${ASM_BUILD_DIR}/item_suffix.o(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${ITEM_PC_LD_PREFIX}"
+    ITEM_PC_LD_PREFIX_POS)
+if(ITEM_PC_LD_PREFIX_POS EQUAL -1)
+    message(FATAL_ERROR
+        "item.o(.text) placement missing from generated linker script content")
+endif()
+
+string(REPLACE
+    "${ITEM_PC_LD_PREFIX}"
+    "${ITEM_PC_LD_LAYOUT}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END C PILOT ITEM PC QUANTITY LINKER LAYOUT BATCH280
 
 file(WRITE "${LINKER_SCRIPT}" "${LINKER_SCRIPT_CONTENT}")
-
 # ---------------------------------------------------------------------------
 # ELF・ROM
 # ---------------------------------------------------------------------------
