@@ -7673,6 +7673,40 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${TASK_C_OBJECT}")
 # END MATCHING AGBCC TASK BATCH327
+# BEGIN MATCHING AGBCC DECORATION INVENTORY BATCH329
+set(DECORATION_INVENTORY_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/decoration_inventory.c")
+set(DECORATION_INVENTORY_C_ASM
+    "${C_BUILD_DIR}/decoration_inventory.s")
+set(DECORATION_INVENTORY_C_OBJECT
+    "${C_BUILD_DIR}/decoration_inventory.o")
+
+add_custom_command(
+    OUTPUT "${DECORATION_INVENTORY_C_OBJECT}"
+    BYPRODUCTS "${DECORATION_INVENTORY_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${DECORATION_INVENTORY_C_SOURCE}"
+        --asm-output "${DECORATION_INVENTORY_C_ASM}"
+        --object-output "${DECORATION_INVENTORY_C_OBJECT}"
+        --symbol-size "ClearDecorationInventories=28"
+        --symbol-size "GetFirstEmptyDecorSlot=72"
+        --symbol-size "CheckHasDecoration=76"
+        --symbol-size "DecorationCheckSpace=56"
+    DEPENDS
+        "${DECORATION_INVENTORY_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${DECORATION_INVENTORY_C_OBJECT}")
+# END MATCHING AGBCC DECORATION INVENTORY BATCH329
+
 
 
 
@@ -8188,6 +8222,61 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC TASK LINKER BATCH327
+# BEGIN MATCHING AGBCC DECORATION INVENTORY LINKER BATCH329
+set(DECORATION_INVENTORY_LD_ASM
+    "${ASM_BUILD_DIR}/decoration_inventory.o(.text);")
+set(DECORATION_INVENTORY_LD_C
+    "${DECORATION_INVENTORY_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${DECORATION_INVENTORY_LD_ASM}"
+    DECORATION_INVENTORY_LD_ASM_POS)
+if(DECORATION_INVENTORY_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "decoration_inventory.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${DECORATION_INVENTORY_LD_ASM}"
+    "${DECORATION_INVENTORY_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+
+set(DECORATION_INVENTORY_ABSOLUTE_BINDINGS
+    "gDecorationInventories = 0x0203B90C;\n"
+    "gSaveBlock1Ptr = 0x03005AEC;\n")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "gDecorationInventories = 0x0203B90C;"
+    DECORATION_INVENTORIES_BINDING_POS)
+if(NOT DECORATION_INVENTORIES_BINDING_POS EQUAL -1)
+    message(FATAL_ERROR
+        "gDecorationInventories absolute binding already exists unexpectedly")
+endif()
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "gSaveBlock1Ptr = 0x03005AEC;"
+    DECORATION_SAVEBLOCK1PTR_BINDING_POS)
+if(NOT DECORATION_SAVEBLOCK1PTR_BINDING_POS EQUAL -1)
+    message(FATAL_ERROR
+        "gSaveBlock1Ptr absolute binding already exists unexpectedly")
+endif()
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "SECTIONS"
+    DECORATION_SECTIONS_POS)
+if(DECORATION_SECTIONS_POS EQUAL -1)
+    message(FATAL_ERROR
+        "SECTIONS marker missing before decoration inventory binding insertion")
+endif()
+
+string(REPLACE
+    "SECTIONS"
+    "${DECORATION_INVENTORY_ABSOLUTE_BINDINGS}SECTIONS"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC DECORATION INVENTORY LINKER BATCH329
+
 
 
 
