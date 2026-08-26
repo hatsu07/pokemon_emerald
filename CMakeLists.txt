@@ -7936,6 +7936,38 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${LOAD_SAVE_C_OBJECT}")
 # END MATCHING AGBCC LOAD SAVE BATCH346
+# BEGIN MATCHING AGBCC ROTATING GATE BATCH349
+set(ROTATING_GATE_C_SOURCE "${CMAKE_SOURCE_DIR}/src/rotating_gate.c")
+set(ROTATING_GATE_C_ASM "${C_BUILD_DIR}/rotating_gate.s")
+set(ROTATING_GATE_C_OBJECT "${C_BUILD_DIR}/rotating_gate.o")
+
+add_custom_command(
+    OUTPUT "${ROTATING_GATE_C_OBJECT}"
+    BYPRODUCTS "${ROTATING_GATE_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${ROTATING_GATE_C_SOURCE}"
+        --asm-output "${ROTATING_GATE_C_ASM}"
+        --object-output "${ROTATING_GATE_C_OBJECT}"
+        --symbol-size "GetCurrentMapRotatingGatePuzzleType=48"
+        --symbol-size "RotatingGate_GetGateOrientation=28"
+        --symbol-size "RotatingGate_CreateGate=232"
+        --symbol-size "SpriteCallback_RotatingGate=128"
+        --symbol-size "RotatingGate_InitPuzzle=24"
+        --symbol-size "RotatingGate_InitPuzzleAndGraphics=32"
+    DEPENDS
+        "${ROTATING_GATE_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${ROTATING_GATE_C_OBJECT}")
+# END MATCHING AGBCC ROTATING GATE BATCH349
+
 
 
 
@@ -8737,6 +8769,42 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC LOAD SAVE LINKER BATCH346
+# BEGIN MATCHING AGBCC ROTATING GATE LINKER BATCH349
+set(ROTATING_GATE_LD_ASM "${ASM_BUILD_DIR}/rotating_gate.o(.text);")
+set(ROTATING_GATE_LD_C "${ROTATING_GATE_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${ROTATING_GATE_LD_ASM}"
+    ROTATING_GATE_LD_ASM_POS)
+if(ROTATING_GATE_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "rotating_gate.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${ROTATING_GATE_LD_ASM}"
+    "${ROTATING_GATE_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+
+set(ROTATING_GATE_ABSOLUTE_BINDINGS
+    "sRotatingGate_GateSpriteIds = 0x02039D04;\nsRotatingGate_PuzzleConfig = 0x02039D10;\nsRotatingGate_PuzzleCount = 0x02039D14;\ngSpriteCoordOffsetX = 0x02021B38;\ngSpriteCoordOffsetY = 0x02021B3A;\n")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "SECTIONS"
+    ROTATING_GATE_SECTIONS_POS)
+if(ROTATING_GATE_SECTIONS_POS EQUAL -1)
+    message(FATAL_ERROR
+        "SECTIONS marker missing before rotating gate alias insertion")
+endif()
+
+string(REPLACE
+    "SECTIONS"
+    "${ROTATING_GATE_ABSOLUTE_BINDINGS}SECTIONS"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC ROTATING GATE LINKER BATCH349
+
 
 
 
