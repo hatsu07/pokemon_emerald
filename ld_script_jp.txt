@@ -262,7 +262,7 @@ SECTIONS {
         asm/battle_tent.o(.text);
         asm/unk_text_util_2.o(.text);
         asm/multiboot.o(.text);
-        asm/unk_81BAD84.o(.text);
+        asm/berry_fix_program_gfx.o(.text);
         asm/battle_controller_player_partner.o(.text);
         asm/mirage_tower.o(.text);
         asm/berry_fix_program.o(.text);

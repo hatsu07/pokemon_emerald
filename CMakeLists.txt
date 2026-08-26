@@ -8022,7 +8022,7 @@ list(APPEND ALL_OBJECTS "${TEXT_WINDOW_C_OBJECT}")
 # BEGIN MATCHING AGBCC BULK BATCH358
 set(BULK358_MODULES
     gpu_regs
-    unk_81BAD84
+    berry_fix_program_gfx
     reset_save_heap
     post_battle_event_funcs)
 
