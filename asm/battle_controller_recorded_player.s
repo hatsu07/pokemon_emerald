@@ -181,8 +181,8 @@ _081897C4: .4byte 0x02024174
 _081897C8: .4byte 0x02023D08
 	thumb_func_end sub_08189784
 
-	thumb_func_start sub_081897CC
-sub_081897CC: @ 0x081897CC
+	thumb_func_start Intro_WaitForShinyAnimAndHealthbox
+Intro_WaitForShinyAnimAndHealthbox: @ 0x081897CC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -502,10 +502,10 @@ _08189A5C: .4byte 0x08007141
 _08189A60: .4byte 0x02024174
 _08189A64: .4byte 0x03005AC0
 _08189A68: .4byte 0x08189785
-	thumb_func_end sub_081897CC
+	thumb_func_end Intro_WaitForShinyAnimAndHealthbox
 
-	thumb_func_start sub_08189A6C
-sub_08189A6C: @ 0x08189A6C
+	thumb_func_start Intro_TryShinyAnimShowHealthbox
+Intro_TryShinyAnimShowHealthbox: @ 0x08189A6C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -884,7 +884,7 @@ _08189D80: .4byte 0x02023E88
 _08189D84: .4byte 0x02022C90
 _08189D88: .4byte 0x03005AC0
 _08189D8C: .4byte 0x081897CD
-	thumb_func_end sub_08189A6C
+	thumb_func_end Intro_TryShinyAnimShowHealthbox
 
 	thumb_func_start RecordedPlayerHandleBallThrowAnim
 RecordedPlayerHandleBallThrowAnim: @ 0x08189D90

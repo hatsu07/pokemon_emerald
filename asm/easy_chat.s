@@ -218,12 +218,12 @@ _0811AC06:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r6, #0
-	bl sub_0811CA18
+	bl StartEasyChatFunction
 	ldrh r0, [r5]
 	adds r0, #1
 	b _0811AC6A
 _0811AC1C:
-	bl sub_0811CA30
+	bl RunEasyChatFunction
 	lsls r0, r0, #0x18
 	b _0811AC64
 _0811AC24:
@@ -308,7 +308,7 @@ _0811ACB8:
 	bl ResetPaletteFade
 	b _0811AD10
 _0811ACCC:
-	bl sub_0811F7E8
+	bl InitEasyChatScreenWordData
 	b _0811ACEC
 _0811ACD2:
 	ldrb r4, [r6, #2]
@@ -357,9 +357,9 @@ _0811AD18:
 ExitEasyChatScreen: @ 0x0811AD20
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_0811C9FC
+	bl FreeEasyChatScreenControl
 	bl EasyChat_FreeResources
-	bl sub_0811F814
+	bl FreeEasyChatScreenWordData
 	bl FreeAllWindowBuffers
 	adds r0, r4, #0
 	bl SetMainCallback2
@@ -1106,31 +1106,31 @@ _0811B33E:
 	bl sub_0811B4D4
 	b _0811B378
 _0811B344:
-	bl sub_0811B614
+	bl HandleEasyChatInput_Keyboard
 	b _0811B378
 _0811B34A:
-	bl sub_0811B6D0
+	bl HandleEasyChatInput_WordSelect
 	b _0811B378
 _0811B350:
-	bl sub_0811B75C
+	bl HandleEasyChatInput_ExitPrompt
 	b _0811B378
 _0811B356:
-	bl sub_0811B810
+	bl HandleEasyChatInput_DeleteAllYesNo
 	b _0811B378
 _0811B35C:
-	bl sub_0811B7BC
+	bl HandleEasyChatInput_ConfirmWordsYesNo
 	b _0811B378
 _0811B362:
-	bl sub_0811B85C
+	bl HandleEasyChatInput_QuizQuestion
 	b _0811B378
 _0811B368:
-	bl sub_0811B88C
+	bl HandleEasyChatInput_WaitForMsg
 	b _0811B378
 _0811B36E:
-	bl sub_0811B8B8
+	bl HandleEasyChatInput_StartConfirmLyrics
 	b _0811B378
 _0811B374:
-	bl sub_0811B8C8
+	bl HandleEasyChatInput_ConfirmLyricsYesNo
 _0811B378:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1287,10 +1287,10 @@ _0811B484:
 	.align 2, 0
 _0811B490: .4byte 0x02039DE4
 _0811B494:
-	bl sub_0811B920
+	bl StartConfirmExitPrompt
 	b _0811B49E
 _0811B49A:
-	bl sub_0811B984
+	bl TryConfirmWords
 _0811B49E:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1375,13 +1375,13 @@ _0811B526:
 	beq _0811B53C
 	b _0811B542
 _0811B530:
-	bl sub_0811B954
+	bl DoDeleteAllButton
 	b _0811B5F2
 _0811B536:
-	bl sub_0811B920
+	bl StartConfirmExitPrompt
 	b _0811B5F2
 _0811B53C:
-	bl sub_0811BA34
+	bl DoQuizButton
 	b _0811B5F2
 _0811B542:
 	ldrh r2, [r2, #0x2e]
@@ -1472,10 +1472,10 @@ _0811B5D8:
 	.align 2, 0
 _0811B5E4: .4byte 0x02039DE4
 _0811B5E8:
-	bl sub_0811B920
+	bl StartConfirmExitPrompt
 	b _0811B5F2
 _0811B5EE:
-	bl sub_0811B984
+	bl TryConfirmWords
 _0811B5F2:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1499,8 +1499,8 @@ _0811B60E:
 	bx r1
 	thumb_func_end sub_0811B4D4
 
-	thumb_func_start sub_0811B614
-sub_0811B614: @ 0x0811B614
+	thumb_func_start HandleEasyChatInput_Keyboard
+HandleEasyChatInput_Keyboard: @ 0x0811B614
 	push {lr}
 	ldr r1, _0811B62C
 	ldrh r2, [r1, #0x2e]
@@ -1509,7 +1509,7 @@ sub_0811B614: @ 0x0811B614
 	adds r3, r1, #0
 	cmp r0, #0
 	beq _0811B630
-	bl sub_0811BAFC
+	bl ExitKeyboardToMainScreen
 	b _0811B6C6
 	.align 2, 0
 _0811B62C: .4byte 0x03002360
@@ -1526,7 +1526,7 @@ _0811B630:
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _0811B654
-	bl sub_0811BA80
+	bl SelectKeyboardGroup
 	b _0811B6C6
 	.align 2, 0
 _0811B650: .4byte 0x02039DE4
@@ -1545,13 +1545,13 @@ _0811B666:
 	beq _0811B678
 	b _0811B67E
 _0811B66C:
-	bl sub_0811BB0C
+	bl StartSwitchKeyboardMode
 	b _0811B6C6
 _0811B672:
-	bl sub_0811BB38
+	bl DeleteSelectedWord
 	b _0811B6C6
 _0811B678:
-	bl sub_0811BAFC
+	bl ExitKeyboardToMainScreen
 	b _0811B6C6
 _0811B67E:
 	ldrh r1, [r3, #0x2e]
@@ -1559,7 +1559,7 @@ _0811B67E:
 	ands r0, r1
 	cmp r0, #0
 	beq _0811B68E
-	bl sub_0811BB0C
+	bl StartSwitchKeyboardMode
 	b _0811B6C6
 _0811B68E:
 	ldrh r1, [r3, #0x30]
@@ -1593,7 +1593,7 @@ _0811B6B4:
 _0811B6C0:
 	movs r0, #0
 _0811B6C2:
-	bl sub_0811BCF8
+	bl MoveKeyboardCursor
 _0811B6C6:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1601,10 +1601,10 @@ _0811B6CA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811B614
+	thumb_func_end HandleEasyChatInput_Keyboard
 
-	thumb_func_start sub_0811B6D0
-sub_0811B6D0: @ 0x0811B6D0
+	thumb_func_start HandleEasyChatInput_WordSelect
+HandleEasyChatInput_WordSelect: @ 0x0811B6D0
 	push {lr}
 	ldr r2, _0811B6EC
 	ldrh r1, [r2, #0x2e]
@@ -1626,7 +1626,7 @@ _0811B6F4:
 	ands r0, r1
 	cmp r0, #0
 	beq _0811B702
-	bl sub_0811BB64
+	bl SelectNewWord
 	b _0811B752
 _0811B702:
 	movs r0, #8
@@ -1674,7 +1674,7 @@ _0811B740:
 _0811B74C:
 	movs r0, #0
 _0811B74E:
-	bl sub_0811BF64
+	bl MoveWordSelectCursor
 _0811B752:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1682,10 +1682,10 @@ _0811B756:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811B6D0
+	thumb_func_end HandleEasyChatInput_WordSelect
 
-	thumb_func_start sub_0811B75C
-sub_0811B75C: @ 0x0811B75C
+	thumb_func_start HandleEasyChatInput_ExitPrompt
+HandleEasyChatInput_ExitPrompt: @ 0x0811B75C
 	push {lr}
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
@@ -1703,7 +1703,7 @@ _0811B778:
 	cmp r1, #1
 	bne _0811B7B4
 _0811B77C:
-	bl sub_0811BA74
+	bl GetEasyChatBackupState
 	ldr r1, _0811B78C
 	ldr r1, [r1]
 	strb r0, [r1, #4]
@@ -1722,7 +1722,7 @@ _0811B790:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	bhi _0811B7A8
-	bl sub_0811BBB4
+	bl SaveCurrentPhrase
 _0811B7A8:
 	movs r0, #0x18
 	b _0811B7B6
@@ -1735,10 +1735,10 @@ _0811B7B6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811B75C
+	thumb_func_end HandleEasyChatInput_ExitPrompt
 
-	thumb_func_start sub_0811B7BC
-sub_0811B7BC: @ 0x0811B7BC
+	thumb_func_start HandleEasyChatInput_ConfirmWordsYesNo
+HandleEasyChatInput_ConfirmWordsYesNo: @ 0x0811B7BC
 	push {r4, lr}
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
@@ -1756,7 +1756,7 @@ _0811B7D8:
 	cmp r1, #1
 	bne _0811B808
 _0811B7DC:
-	bl sub_0811BA74
+	bl GetEasyChatBackupState
 	ldr r1, _0811B7EC
 	ldr r1, [r1]
 	strb r0, [r1, #4]
@@ -1767,9 +1767,9 @@ _0811B7EC: .4byte 0x02039DE4
 _0811B7F0:
 	bl sub_0811C68C
 	ldr r4, _0811B804
-	bl sub_0811BCBC
+	bl GetEasyChatCompleted
 	strh r0, [r4]
-	bl sub_0811BBB4
+	bl SaveCurrentPhrase
 	movs r0, #0x18
 	b _0811B80A
 	.align 2, 0
@@ -1780,10 +1780,10 @@ _0811B80A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811B7BC
+	thumb_func_end HandleEasyChatInput_ConfirmWordsYesNo
 
-	thumb_func_start sub_0811B810
-sub_0811B810: @ 0x0811B810
+	thumb_func_start HandleEasyChatInput_DeleteAllYesNo
+HandleEasyChatInput_DeleteAllYesNo: @ 0x0811B810
 	push {lr}
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
@@ -1810,7 +1810,7 @@ _0811B830:
 	.align 2, 0
 _0811B83C: .4byte 0x02039DE4
 _0811B840:
-	bl sub_0811BBE8
+	bl ResetCurrentPhrase
 	ldr r0, _0811B850
 	ldr r1, [r0]
 	movs r0, #1
@@ -1825,10 +1825,10 @@ _0811B856:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811B810
+	thumb_func_end HandleEasyChatInput_DeleteAllYesNo
 
-	thumb_func_start sub_0811B85C
-sub_0811B85C: @ 0x0811B85C
+	thumb_func_start HandleEasyChatInput_QuizQuestion
+HandleEasyChatInput_QuizQuestion: @ 0x0811B85C
 	push {lr}
 	ldr r0, _0811B870
 	ldrh r1, [r0, #0x2e]
@@ -1848,16 +1848,16 @@ _0811B874:
 	movs r0, #0
 	b _0811B888
 _0811B880:
-	bl sub_0811B920
+	bl StartConfirmExitPrompt
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 _0811B888:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811B85C
+	thumb_func_end HandleEasyChatInput_QuizQuestion
 
-	thumb_func_start sub_0811B88C
-sub_0811B88C: @ 0x0811B88C
+	thumb_func_start HandleEasyChatInput_WaitForMsg
+HandleEasyChatInput_WaitForMsg: @ 0x0811B88C
 	push {lr}
 	ldr r0, _0811B8A0
 	ldrh r1, [r0, #0x2e]
@@ -1870,7 +1870,7 @@ sub_0811B88C: @ 0x0811B88C
 	.align 2, 0
 _0811B8A0: .4byte 0x03002360
 _0811B8A4:
-	bl sub_0811BA74
+	bl GetEasyChatBackupState
 	ldr r1, _0811B8B4
 	ldr r1, [r1]
 	strb r0, [r1, #4]
@@ -1880,10 +1880,10 @@ _0811B8B0:
 	bx r1
 	.align 2, 0
 _0811B8B4: .4byte 0x02039DE4
-	thumb_func_end sub_0811B88C
+	thumb_func_end HandleEasyChatInput_WaitForMsg
 
-	thumb_func_start sub_0811B8B8
-sub_0811B8B8: @ 0x0811B8B8
+	thumb_func_start HandleEasyChatInput_StartConfirmLyrics
+HandleEasyChatInput_StartConfirmLyrics: @ 0x0811B8B8
 	ldr r0, _0811B8C4
 	ldr r1, [r0]
 	movs r0, #0xa
@@ -1892,10 +1892,10 @@ sub_0811B8B8: @ 0x0811B8B8
 	bx lr
 	.align 2, 0
 _0811B8C4: .4byte 0x02039DE4
-	thumb_func_end sub_0811B8B8
+	thumb_func_end HandleEasyChatInput_StartConfirmLyrics
 
-	thumb_func_start sub_0811B8C8
-sub_0811B8C8: @ 0x0811B8C8
+	thumb_func_start HandleEasyChatInput_ConfirmLyricsYesNo
+HandleEasyChatInput_ConfirmLyricsYesNo: @ 0x0811B8C8
 	push {r4, lr}
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
@@ -1913,7 +1913,7 @@ _0811B8E4:
 	cmp r1, #1
 	bne _0811B918
 _0811B8E8:
-	bl sub_0811BC24
+	bl ResetCurrentPhraseToSaved
 	ldr r2, _0811B900
 	ldr r1, [r2]
 	movs r0, #0
@@ -1927,9 +1927,9 @@ _0811B8E8:
 _0811B900: .4byte 0x02039DE4
 _0811B904:
 	ldr r4, _0811B914
-	bl sub_0811BCBC
+	bl GetEasyChatCompleted
 	strh r0, [r4]
-	bl sub_0811BBB4
+	bl SaveCurrentPhrase
 	movs r0, #0x18
 	b _0811B91A
 	.align 2, 0
@@ -1940,10 +1940,10 @@ _0811B91A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811B8C8
+	thumb_func_end HandleEasyChatInput_ConfirmLyricsYesNo
 
-	thumb_func_start sub_0811B920
-sub_0811B920: @ 0x0811B920
+	thumb_func_start StartConfirmExitPrompt
+StartConfirmExitPrompt: @ 0x0811B920
 	push {lr}
 	ldr r1, _0811B940
 	ldr r2, [r1]
@@ -1972,10 +1972,10 @@ _0811B944:
 _0811B950:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811B920
+	thumb_func_end StartConfirmExitPrompt
 
-	thumb_func_start sub_0811B954
-sub_0811B954: @ 0x0811B954
+	thumb_func_start DoDeleteAllButton
+DoDeleteAllButton: @ 0x0811B954
 	push {lr}
 	ldr r2, _0811B974
 	ldr r0, [r2]
@@ -2002,10 +2002,10 @@ _0811B97E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811B954
+	thumb_func_end DoDeleteAllButton
 
-	thumb_func_start sub_0811B984
-sub_0811B984: @ 0x0811B984
+	thumb_func_start TryConfirmWords
+TryConfirmWords: @ 0x0811B984
 	push {r4, lr}
 	ldr r4, _0811B9A8
 	ldr r1, [r4]
@@ -2015,10 +2015,10 @@ sub_0811B984: @ 0x0811B984
 	ldrb r0, [r1]
 	cmp r0, #0x11
 	bne _0811B9AC
-	bl sub_0811C568
+	bl IsQuizQuestionEmpty
 	cmp r0, #0
 	bne _0811B9CA
-	bl sub_0811C5B4
+	bl IsQuizAnswerEmpty
 	cmp r0, #0
 	bne _0811B9B8
 	b _0811BA26
@@ -2027,7 +2027,7 @@ _0811B9A8: .4byte 0x02039DE4
 _0811B9AC:
 	cmp r0, #0x12
 	bne _0811B9D4
-	bl sub_0811C5B4
+	bl IsQuizAnswerEmpty
 	cmp r0, #0
 	beq _0811B9C2
 _0811B9B8:
@@ -2037,7 +2037,7 @@ _0811B9B8:
 	movs r0, #0x1e
 	b _0811BA2C
 _0811B9C2:
-	bl sub_0811C568
+	bl IsQuizQuestionEmpty
 	cmp r0, #0
 	beq _0811BA26
 _0811B9CA:
@@ -2052,7 +2052,7 @@ _0811B9D4:
 	cmp r0, #0xd
 	bne _0811B9EE
 _0811B9DC:
-	bl sub_0811C530
+	bl IsCurrentPhraseFull
 	cmp r0, #0
 	bne _0811BA26
 	ldr r1, [r4]
@@ -2066,7 +2066,7 @@ _0811B9EE:
 	cmp r0, #0xb
 	bne _0811BA08
 _0811B9F6:
-	bl sub_0811C4F8
+	bl IsCurrentPhraseEmpty
 	cmp r0, #0
 	beq _0811BA26
 	ldr r1, [r4]
@@ -2077,10 +2077,10 @@ _0811B9F6:
 _0811BA08:
 	cmp r0, #0x14
 	beq _0811BA28
-	bl sub_0811C4F8
+	bl IsCurrentPhraseEmpty
 	cmp r0, #1
 	beq _0811BA1C
-	bl sub_0811BCBC
+	bl GetEasyChatCompleted
 	cmp r0, #0
 	bne _0811BA26
 _0811BA1C:
@@ -2099,10 +2099,10 @@ _0811BA2C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811B984
+	thumb_func_end TryConfirmWords
 
-	thumb_func_start sub_0811BA34
-sub_0811BA34: @ 0x0811BA34
+	thumb_func_start DoQuizButton
+DoQuizButton: @ 0x0811BA34
 	push {lr}
 	ldr r2, _0811BA50
 	ldr r1, [r2]
@@ -2127,11 +2127,11 @@ _0811BA5A:
 	movs r0, #0x19
 	b _0811BA70
 _0811BA5E:
-	bl sub_0811BBB4
+	bl SaveCurrentPhrase
 	movs r0, #0x1c
 	b _0811BA70
 _0811BA66:
-	bl sub_0811BBB4
+	bl SaveCurrentPhrase
 	movs r0, #0x1b
 	b _0811BA70
 _0811BA6E:
@@ -2139,27 +2139,27 @@ _0811BA6E:
 _0811BA70:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811BA34
+	thumb_func_end DoQuizButton
 
-	thumb_func_start sub_0811BA74
-sub_0811BA74: @ 0x0811BA74
+	thumb_func_start GetEasyChatBackupState
+GetEasyChatBackupState: @ 0x0811BA74
 	ldr r0, _0811BA7C
 	ldr r0, [r0]
 	ldrb r0, [r0, #8]
 	bx lr
 	.align 2, 0
 _0811BA7C: .4byte 0x02039DE4
-	thumb_func_end sub_0811BA74
+	thumb_func_end GetEasyChatBackupState
 
-	thumb_func_start sub_0811BA80
-sub_0811BA80: @ 0x0811BA80
+	thumb_func_start SelectKeyboardGroup
+SelectKeyboardGroup: @ 0x0811BA80
 	push {r4, r5, r6, lr}
 	ldr r0, _0811BAA8
 	ldr r0, [r0]
 	ldrb r0, [r0, #9]
 	cmp r0, #0
 	bne _0811BAAC
-	bl sub_0811C0B8
+	bl GetSelectedGroupIndex
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	bl GetUnlockedEasyChatGroupId
@@ -2210,10 +2210,10 @@ _0811BAF6:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811BA80
+	thumb_func_end SelectKeyboardGroup
 
-	thumb_func_start sub_0811BAFC
-sub_0811BAFC: @ 0x0811BAFC
+	thumb_func_start ExitKeyboardToMainScreen
+ExitKeyboardToMainScreen: @ 0x0811BAFC
 	ldr r0, _0811BB08
 	ldr r1, [r0]
 	movs r0, #0
@@ -2222,10 +2222,10 @@ sub_0811BAFC: @ 0x0811BAFC
 	bx lr
 	.align 2, 0
 _0811BB08: .4byte 0x02039DE4
-	thumb_func_end sub_0811BAFC
+	thumb_func_end ExitKeyboardToMainScreen
 
-	thumb_func_start sub_0811BB0C
-sub_0811BB0C: @ 0x0811BB0C
+	thumb_func_start StartSwitchKeyboardMode
+StartSwitchKeyboardMode: @ 0x0811BB0C
 	push {lr}
 	ldr r1, _0811BB2C
 	ldr r0, [r1]
@@ -2250,10 +2250,10 @@ _0811BB32:
 	movs r0, #0x17
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811BB0C
+	thumb_func_end StartSwitchKeyboardMode
 
-	thumb_func_start sub_0811BB38
-sub_0811BB38: @ 0x0811BB38
+	thumb_func_start DeleteSelectedWord
+DeleteSelectedWord: @ 0x0811BB38
 	push {lr}
 	ldr r0, _0811BB50
 	ldr r0, [r0]
@@ -2261,7 +2261,7 @@ sub_0811BB38: @ 0x0811BB38
 	cmp r0, #6
 	beq _0811BB58
 	ldr r0, _0811BB54
-	bl sub_0811BC58
+	bl SetSelectedWord
 	movs r0, #1
 	b _0811BB60
 	.align 2, 0
@@ -2274,10 +2274,10 @@ _0811BB58:
 _0811BB60:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811BB38
+	thumb_func_end DeleteSelectedWord
 
-	thumb_func_start sub_0811BB64
-sub_0811BB64: @ 0x0811BB64
+	thumb_func_start SelectNewWord
+SelectNewWord: @ 0x0811BB64
 	push {r4, r5, lr}
 	bl sub_0811C140
 	lsls r0, r0, #0x10
@@ -2296,7 +2296,7 @@ sub_0811BB64: @ 0x0811BB64
 	b _0811BBAC
 _0811BB8C:
 	adds r0, r4, #0
-	bl sub_0811BC58
+	bl SetSelectedWord
 	ldr r0, _0811BBA4
 	ldr r1, [r0]
 	ldrb r0, [r1]
@@ -2316,10 +2316,10 @@ _0811BBAC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811BB64
+	thumb_func_end SelectNewWord
 
-	thumb_func_start sub_0811BBB4
-sub_0811BBB4: @ 0x0811BBB4
+	thumb_func_start SaveCurrentPhrase
+SaveCurrentPhrase: @ 0x0811BBB4
 	push {r4, r5, lr}
 	movs r4, #0
 	ldr r3, _0811BBE4
@@ -2348,10 +2348,10 @@ _0811BBDE:
 	bx r0
 	.align 2, 0
 _0811BBE4: .4byte 0x02039DE4
-	thumb_func_end sub_0811BBB4
+	thumb_func_end SaveCurrentPhrase
 
-	thumb_func_start sub_0811BBE8
-sub_0811BBE8: @ 0x0811BBE8
+	thumb_func_start ResetCurrentPhrase
+ResetCurrentPhrase: @ 0x0811BBE8
 	push {r4, r5, lr}
 	movs r3, #0
 	ldr r2, _0811BC1C
@@ -2382,10 +2382,10 @@ _0811BC14:
 	.align 2, 0
 _0811BC1C: .4byte 0x02039DE4
 _0811BC20: .4byte 0x0000FFFF
-	thumb_func_end sub_0811BBE8
+	thumb_func_end ResetCurrentPhrase
 
-	thumb_func_start sub_0811BC24
-sub_0811BC24: @ 0x0811BC24
+	thumb_func_start ResetCurrentPhraseToSaved
+ResetCurrentPhraseToSaved: @ 0x0811BC24
 	push {r4, r5, lr}
 	movs r4, #0
 	ldr r3, _0811BC54
@@ -2414,15 +2414,15 @@ _0811BC4E:
 	bx r0
 	.align 2, 0
 _0811BC54: .4byte 0x02039DE4
-	thumb_func_end sub_0811BC24
+	thumb_func_end ResetCurrentPhraseToSaved
 
-	thumb_func_start sub_0811BC58
-sub_0811BC58: @ 0x0811BC58
+	thumb_func_start SetSelectedWord
+SetSelectedWord: @ 0x0811BC58
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
-	bl sub_0811C098
+	bl GetWordIndexToReplace
 	lsls r0, r0, #0x10
 	ldr r1, _0811BC78
 	ldr r1, [r1]
@@ -2435,10 +2435,10 @@ sub_0811BC58: @ 0x0811BC58
 	bx r0
 	.align 2, 0
 _0811BC78: .4byte 0x02039DE4
-	thumb_func_end sub_0811BC58
+	thumb_func_end SetSelectedWord
 
-	thumb_func_start sub_0811BC7C
-sub_0811BC7C: @ 0x0811BC7C
+	thumb_func_start DidPhraseChange
+DidPhraseChange: @ 0x0811BC7C
 	push {r4, r5, lr}
 	movs r2, #0
 	ldr r0, _0811BCA4
@@ -2475,10 +2475,10 @@ _0811BCB4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811BC7C
+	thumb_func_end DidPhraseChange
 
-	thumb_func_start sub_0811BCBC
-sub_0811BCBC: @ 0x0811BCBC
+	thumb_func_start GetEasyChatCompleted
+GetEasyChatCompleted: @ 0x0811BCBC
 	push {lr}
 	ldr r0, _0811BCE4
 	ldr r0, [r0]
@@ -2488,10 +2488,10 @@ sub_0811BCBC: @ 0x0811BCBC
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	bhi _0811BCEC
-	bl sub_0811C568
+	bl IsQuizQuestionEmpty
 	cmp r0, #0
 	bne _0811BCDE
-	bl sub_0811C5B4
+	bl IsQuizAnswerEmpty
 	cmp r0, #0
 	beq _0811BCE8
 _0811BCDE:
@@ -2503,16 +2503,16 @@ _0811BCE8:
 	movs r0, #1
 	b _0811BCF4
 _0811BCEC:
-	bl sub_0811BC7C
+	bl DidPhraseChange
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 _0811BCF4:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811BCBC
+	thumb_func_end GetEasyChatCompleted
 
-	thumb_func_start sub_0811BCF8
-sub_0811BCF8: @ 0x0811BCF8
+	thumb_func_start MoveKeyboardCursor
+MoveKeyboardCursor: @ 0x0811BCF8
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _0811BD1C
@@ -2527,27 +2527,27 @@ sub_0811BCF8: @ 0x0811BCF8
 	cmp r0, #0
 	bne _0811BD20
 	adds r0, r2, #0
-	bl sub_0811BD38
+	bl MoveKeyboardCursor_GroupNames
 	b _0811BD2E
 	.align 2, 0
 _0811BD1C: .4byte 0x02039DE4
 _0811BD20:
 	adds r0, r2, #0
-	bl sub_0811BE04
+	bl MoveKeyboardCursor_Alphabet
 	b _0811BD2E
 _0811BD28:
 	adds r0, r2, #0
-	bl sub_0811BE94
+	bl MoveKeyboardCursor_ButtonWindow
 _0811BD2E:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811BCF8
+	thumb_func_end MoveKeyboardCursor
 
-	thumb_func_start sub_0811BD38
-sub_0811BD38: @ 0x0811BD38
+	thumb_func_start MoveKeyboardCursor_GroupNames
+MoveKeyboardCursor_GroupNames: @ 0x0811BD38
 	push {r4, lr}
 	cmp r0, #1
 	beq _0811BDAE
@@ -2625,7 +2625,7 @@ _0811BDAE:
 	.align 2, 0
 _0811BDC4: .4byte 0x02039DE4
 _0811BDC8:
-	bl sub_0811BF14
+	bl SetKeyboardCursorInButtonWindow
 	b _0811BD64
 _0811BDCE:
 	ldr r0, _0811BDF0
@@ -2641,12 +2641,12 @@ _0811BDCE:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0811BD64
-	bl sub_0811BF14
+	bl SetKeyboardCursorInButtonWindow
 	b _0811BD64
 	.align 2, 0
 _0811BDF0: .4byte 0x02039DE4
 _0811BDF4:
-	bl sub_0811BF14
+	bl SetKeyboardCursorInButtonWindow
 	b _0811BD64
 _0811BDFA:
 	movs r0, #0
@@ -2655,10 +2655,10 @@ _0811BDFC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811BD38
+	thumb_func_end MoveKeyboardCursor_GroupNames
 
-	thumb_func_start sub_0811BE04
-sub_0811BE04: @ 0x0811BE04
+	thumb_func_start MoveKeyboardCursor_Alphabet
+MoveKeyboardCursor_Alphabet: @ 0x0811BE04
 	push {lr}
 	cmp r0, #1
 	beq _0811BE70
@@ -2729,7 +2729,7 @@ _0811BE70:
 	cmp r0, #0
 	bge _0811BE8A
 _0811BE86:
-	bl sub_0811BF14
+	bl SetKeyboardCursorInButtonWindow
 _0811BE8A:
 	movs r0, #0xf
 _0811BE8C:
@@ -2737,10 +2737,10 @@ _0811BE8C:
 	bx r1
 	.align 2, 0
 _0811BE90: .4byte 0x02039DE4
-	thumb_func_end sub_0811BE04
+	thumb_func_end MoveKeyboardCursor_Alphabet
 
-	thumb_func_start sub_0811BE94
-sub_0811BE94: @ 0x0811BE94
+	thumb_func_start MoveKeyboardCursor_ButtonWindow
+MoveKeyboardCursor_ButtonWindow: @ 0x0811BE94
 	push {lr}
 	adds r2, r0, #0
 	cmp r2, #1
@@ -2789,7 +2789,7 @@ _0811BEE4:
 	ldrb r0, [r1, #0xb]
 	adds r0, #1
 	strb r0, [r1, #0xb]
-	bl sub_0811BF38
+	bl SetKeyboardCursorToLastColumn
 	b _0811BF08
 	.align 2, 0
 _0811BEF4: .4byte 0x02039DE4
@@ -2810,10 +2810,10 @@ _0811BF0A:
 	bx r1
 	.align 2, 0
 _0811BF10: .4byte 0x02039DE4
-	thumb_func_end sub_0811BE94
+	thumb_func_end MoveKeyboardCursor_ButtonWindow
 
-	thumb_func_start sub_0811BF14
-sub_0811BF14: @ 0x0811BF14
+	thumb_func_start SetKeyboardCursorInButtonWindow
+SetKeyboardCursorInButtonWindow: @ 0x0811BF14
 	push {lr}
 	ldr r2, _0811BF34
 	ldr r1, [r2]
@@ -2832,10 +2832,10 @@ _0811BF2E:
 	bx r0
 	.align 2, 0
 _0811BF34: .4byte 0x02039DE4
-	thumb_func_end sub_0811BF14
+	thumb_func_end SetKeyboardCursorInButtonWindow
 
-	thumb_func_start sub_0811BF38
-sub_0811BF38: @ 0x0811BF38
+	thumb_func_start SetKeyboardCursorToLastColumn
+SetKeyboardCursorToLastColumn: @ 0x0811BF38
 	push {r4, lr}
 	ldr r4, _0811BF50
 	ldr r1, [r4]
@@ -2857,10 +2857,10 @@ _0811BF5E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0811BF38
+	thumb_func_end SetKeyboardCursorToLastColumn
 
-	thumb_func_start sub_0811BF64
-sub_0811BF64: @ 0x0811BF64
+	thumb_func_start MoveWordSelectCursor
+MoveWordSelectCursor: @ 0x0811BF64
 	push {r4, lr}
 	cmp r0, #5
 	bls _0811BF6C
@@ -3026,10 +3026,10 @@ _0811C092:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811BF64
+	thumb_func_end MoveWordSelectCursor
 
-	thumb_func_start sub_0811C098
-sub_0811C098: @ 0x0811C098
+	thumb_func_start GetWordIndexToReplace
+GetWordIndexToReplace: @ 0x0811C098
 	ldr r0, _0811C0B4
 	ldr r0, [r0]
 	movs r2, #6
@@ -3045,10 +3045,10 @@ sub_0811C098: @ 0x0811C098
 	bx lr
 	.align 2, 0
 _0811C0B4: .4byte 0x02039DE4
-	thumb_func_end sub_0811C098
+	thumb_func_end GetWordIndexToReplace
 
-	thumb_func_start sub_0811C0B8
-sub_0811C0B8: @ 0x0811C0B8
+	thumb_func_start GetSelectedGroupIndex
+GetSelectedGroupIndex: @ 0x0811C0B8
 	ldr r0, _0811C0D4
 	ldr r2, [r0]
 	movs r0, #0xb
@@ -3065,7 +3065,7 @@ sub_0811C0B8: @ 0x0811C0B8
 	bx lr
 	.align 2, 0
 _0811C0D4: .4byte 0x02039DE4
-	thumb_func_end sub_0811C0B8
+	thumb_func_end GetSelectedGroupIndex
 
 	thumb_func_start GetFooterIndex
 GetFooterIndex: @ 0x0811C0D8
@@ -3231,7 +3231,7 @@ sub_0811C1CC: @ 0x0811C1CC
 	ldrb r0, [r1, #9]
 	cmp r0, #0
 	bne _0811C1FC
-	bl sub_0811C0B8
+	bl GetSelectedGroupIndex
 	adds r4, r0, #0
 	bl GetNumUnlockedEasyChatGroups
 	movs r1, #0
@@ -3744,8 +3744,8 @@ _0811C4F2:
 	.align 2, 0
 	thumb_func_end GetEachChatScreenTemplateId
 
-	thumb_func_start sub_0811C4F8
-sub_0811C4F8: @ 0x0811C4F8
+	thumb_func_start IsCurrentPhraseEmpty
+IsCurrentPhraseEmpty: @ 0x0811C4F8
 	push {r4, lr}
 	movs r2, #0
 	ldr r0, _0811C518
@@ -3777,10 +3777,10 @@ _0811C52A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811C4F8
+	thumb_func_end IsCurrentPhraseEmpty
 
-	thumb_func_start sub_0811C530
-sub_0811C530: @ 0x0811C530
+	thumb_func_start IsCurrentPhraseFull
+IsCurrentPhraseFull: @ 0x0811C530
 	push {r4, lr}
 	movs r2, #0
 	ldr r0, _0811C550
@@ -3812,17 +3812,17 @@ _0811C562:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811C530
+	thumb_func_end IsCurrentPhraseFull
 
-	thumb_func_start sub_0811C568
-sub_0811C568: @ 0x0811C568
+	thumb_func_start IsQuizQuestionEmpty
+IsQuizQuestionEmpty: @ 0x0811C568
 	push {r4, lr}
 	ldr r0, _0811C57C
 	ldr r0, [r0]
 	ldrb r0, [r0]
 	cmp r0, #0x11
 	bne _0811C584
-	bl sub_0811C4F8
+	bl IsCurrentPhraseEmpty
 	b _0811C5A0
 	.align 2, 0
 _0811C57C: .4byte 0x02039DE4
@@ -3853,17 +3853,17 @@ _0811C5A0:
 _0811C5A8: .4byte 0x03005AEC
 _0811C5AC: .4byte 0x0000FFFF
 _0811C5B0: .4byte 0x00003B5A
-	thumb_func_end sub_0811C568
+	thumb_func_end IsQuizQuestionEmpty
 
-	thumb_func_start sub_0811C5B4
-sub_0811C5B4: @ 0x0811C5B4
+	thumb_func_start IsQuizAnswerEmpty
+IsQuizAnswerEmpty: @ 0x0811C5B4
 	push {lr}
 	ldr r0, _0811C5C8
 	ldr r0, [r0]
 	ldrb r0, [r0]
 	cmp r0, #0x12
 	bne _0811C5CC
-	bl sub_0811C4F8
+	bl IsCurrentPhraseEmpty
 	b _0811C5E2
 	.align 2, 0
 _0811C5C8: .4byte 0x02039DE4
@@ -3887,7 +3887,7 @@ _0811C5E2:
 _0811C5E8: .4byte 0x03005AEC
 _0811C5EC: .4byte 0x00003B58
 _0811C5F0: .4byte 0x0000FFFF
-	thumb_func_end sub_0811C5B4
+	thumb_func_end IsQuizAnswerEmpty
 
 	thumb_func_start sub_0811C5F4
 sub_0811C5F4: @ 0x0811C5F4
@@ -4128,7 +4128,7 @@ sub_0811C79C: @ 0x0811C79C
 	movs r0, #0
 	strb r0, [r1, #0x13]
 	ldr r4, [r6]
-	bl sub_0811C098
+	bl GetWordIndexToReplace
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0xf
 	adds r4, #0x3c
@@ -4306,7 +4306,7 @@ _0811C908:
 	movs r2, #0
 	movs r3, #0
 	bl CopyToBgTilemapBuffer
-	bl sub_0811DE14
+	bl AdjustBgTilemapForFooter
 	ldr r0, _0811C94C
 	ldr r0, [r0]
 	movs r1, #0xbf
@@ -4338,10 +4338,10 @@ _0811C96C:
 	bl sub_0811D87C
 	bl sub_0811D990
 	bl sub_0811DBA8
-	bl sub_0811DE8C
+	bl DrawLowerWindow
 	b _0811C9E4
 _0811C97E:
-	bl sub_0811E6A4
+	bl LoadEasyChatGfx
 	bl GetEasyChatScreenType
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4358,7 +4358,7 @@ _0811C994:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_0811E670
+	bl SetWindowDimensions
 	movs r0, #0x48
 	movs r1, #0x3f
 	bl SetGpuReg
@@ -4373,8 +4373,8 @@ _0811C994:
 	bl ShowBg
 	movs r0, #0
 	bl ShowBg
-	bl sub_0811ED20
-	bl sub_0811EE6C
+	bl CreateScrollIndicatorSprites
+	bl CreateStartSelectButtonSprites
 	bl sub_0811EF74
 	b _0811C9E4
 _0811C9E0:
@@ -4397,8 +4397,8 @@ _0811C9F0:
 _0811C9F8: .4byte 0x02039DE8
 	thumb_func_end sub_0811C868
 
-	thumb_func_start sub_0811C9FC
-sub_0811C9FC: @ 0x0811C9FC
+	thumb_func_start FreeEasyChatScreenControl
+FreeEasyChatScreenControl: @ 0x0811C9FC
 	push {r4, lr}
 	ldr r4, _0811CA14
 	ldr r0, [r4]
@@ -4413,25 +4413,25 @@ _0811CA0E:
 	bx r0
 	.align 2, 0
 _0811CA14: .4byte 0x02039DE8
-	thumb_func_end sub_0811C9FC
+	thumb_func_end FreeEasyChatScreenControl
 
-	thumb_func_start sub_0811CA18
-sub_0811CA18: @ 0x0811CA18
+	thumb_func_start StartEasyChatFunction
+StartEasyChatFunction: @ 0x0811CA18
 	push {lr}
 	ldr r1, _0811CA2C
 	ldr r1, [r1]
 	movs r2, #0
 	strh r0, [r1, #4]
 	strh r2, [r1]
-	bl sub_0811CA30
+	bl RunEasyChatFunction
 	pop {r0}
 	bx r0
 	.align 2, 0
 _0811CA2C: .4byte 0x02039DE8
-	thumb_func_end sub_0811CA18
+	thumb_func_end StartEasyChatFunction
 
-	thumb_func_start sub_0811CA30
-sub_0811CA30: @ 0x0811CA30
+	thumb_func_start RunEasyChatFunction
+RunEasyChatFunction: @ 0x0811CA30
 	push {lr}
 	ldr r0, _0811CA48
 	ldr r0, [r0]
@@ -4485,7 +4485,7 @@ _0811CA50: @ jump table
 	.4byte _0811CB7E @ case 33
 	.4byte _0811CB84 @ case 34
 _0811CADC:
-	bl sub_0811CB94
+	bl ReprintPhrase
 	b _0811CB88
 _0811CAE2:
 	bl sub_0811CBCC
@@ -4494,82 +4494,82 @@ _0811CAE8:
 	bl sub_0811CC88
 	b _0811CB88
 _0811CAEE:
-	bl sub_0811CD40
+	bl ShowConfirmDeleteAllPrompt
 	b _0811CB88
 _0811CAF4:
-	bl sub_0811CCB8
+	bl ShowConfirmExitPrompt
 	b _0811CB88
 _0811CAFA:
-	bl sub_0811CCFC
+	bl ShowConfirmPrompt
 	b _0811CB88
 _0811CB00:
-	bl sub_0811CD84
+	bl ClosePrompt
 	b _0811CB88
 _0811CB06:
-	bl sub_0811CDCC
+	bl ClosePromptAfterDeleteAll
 	b _0811CB88
 _0811CB0C:
-	bl sub_0811CE08
+	bl OpenKeyboard
 	b _0811CB88
 _0811CB12:
-	bl sub_0811CED4
+	bl CloseKeyboard
 	b _0811CB88
 _0811CB18:
-	bl sub_0811D0E4
+	bl OpenWordSelect
 	b _0811CB88
 _0811CB1E:
-	bl sub_0811D1A4
+	bl CloseWordSelect
 	b _0811CB88
 _0811CB24:
-	bl sub_0811D250
+	bl ShowConfirmLyricsPrompt
 	b _0811CB88
 _0811CB2A:
-	bl sub_0811D310
+	bl ReturnToKeyboard
 	b _0811CB88
 _0811CB30:
-	bl sub_0811D034
+	bl UpdateKeyboardCursor
 	b _0811CB88
 _0811CB36:
-	bl sub_0811D040
+	bl GroupNamesScrollDown
 	b _0811CB88
 _0811CB3C:
-	bl sub_0811D088
+	bl GroupNamesScrollUp
 	b _0811CB88
 _0811CB42:
-	bl sub_0811D3CC
+	bl UpdateWordSelectCursor
 	b _0811CB88
 _0811CB48:
-	bl sub_0811D44C
+	bl WordSelectScrollUp
 	b _0811CB88
 _0811CB4E:
-	bl sub_0811D3D8
+	bl WordSelectScrollDown
 	b _0811CB88
 _0811CB54:
-	bl sub_0811D544
+	bl WordSelectPageScrollUp
 	b _0811CB88
 _0811CB5A:
-	bl sub_0811D4BC
+	bl WordSelectPageScrollDown
 	b _0811CB88
 _0811CB60:
-	bl sub_0811CF74
+	bl SwitchKeyboardMode
 	b _0811CB88
 _0811CB66:
-	bl sub_0811D5C8
+	bl ShowCreateQuizMsg
 	b _0811CB88
 _0811CB6C:
-	bl sub_0811D608
+	bl ShowSelectAnswerMsg
 	b _0811CB88
 _0811CB72:
-	bl sub_0811D648
+	bl ShowSongTooShortMsg
 	b _0811CB88
 _0811CB78:
-	bl sub_0811D688
+	bl ShowCantDeleteLyricsMsg
 	b _0811CB88
 _0811CB7E:
-	bl sub_0811D6C8
+	bl ShowCombineTwoWordsMsg
 	b _0811CB88
 _0811CB84:
-	bl sub_0811D708
+	bl ShowCantExitMsg
 _0811CB88:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4579,10 +4579,10 @@ _0811CB8E:
 _0811CB90:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811CA30
+	thumb_func_end RunEasyChatFunction
 
-	thumb_func_start sub_0811CB94
-sub_0811CB94: @ 0x0811CB94
+	thumb_func_start ReprintPhrase
+ReprintPhrase: @ 0x0811CB94
 	push {r4, lr}
 	ldr r4, _0811CBA8
 	ldr r0, [r4]
@@ -4612,7 +4612,7 @@ _0811CBC6:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811CB94
+	thumb_func_end ReprintPhrase
 
 	thumb_func_start sub_0811CBCC
 sub_0811CBCC: @ 0x0811CBCC
@@ -4732,8 +4732,8 @@ _0811CCB0: .4byte sEasyChatClearControlText
 _0811CCB4: .4byte 0x02039DE8
 	thumb_func_end sub_0811CC88
 
-	thumb_func_start sub_0811CCB8
-sub_0811CCB8: @ 0x0811CCB8
+	thumb_func_start ShowConfirmExitPrompt
+ShowConfirmExitPrompt: @ 0x0811CCB8
 	push {r4, lr}
 	ldr r4, _0811CCCC
 	ldr r0, [r4]
@@ -4767,10 +4767,10 @@ _0811CCF6:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811CCB8
+	thumb_func_end ShowConfirmExitPrompt
 
-	thumb_func_start sub_0811CCFC
-sub_0811CCFC: @ 0x0811CCFC
+	thumb_func_start ShowConfirmPrompt
+ShowConfirmPrompt: @ 0x0811CCFC
 	push {r4, lr}
 	ldr r4, _0811CD10
 	ldr r0, [r4]
@@ -4804,10 +4804,10 @@ _0811CD3A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811CCFC
+	thumb_func_end ShowConfirmPrompt
 
-	thumb_func_start sub_0811CD40
-sub_0811CD40: @ 0x0811CD40
+	thumb_func_start ShowConfirmDeleteAllPrompt
+ShowConfirmDeleteAllPrompt: @ 0x0811CD40
 	push {r4, lr}
 	ldr r4, _0811CD54
 	ldr r0, [r4]
@@ -4841,10 +4841,10 @@ _0811CD7E:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811CD40
+	thumb_func_end ShowConfirmDeleteAllPrompt
 
-	thumb_func_start sub_0811CD84
-sub_0811CD84: @ 0x0811CD84
+	thumb_func_start ClosePrompt
+ClosePrompt: @ 0x0811CD84
 	push {r4, lr}
 	ldr r4, _0811CD98
 	ldr r0, [r4]
@@ -4879,10 +4879,10 @@ _0811CDC6:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811CD84
+	thumb_func_end ClosePrompt
 
-	thumb_func_start sub_0811CDCC
-sub_0811CDCC: @ 0x0811CDCC
+	thumb_func_start ClosePromptAfterDeleteAll
+ClosePromptAfterDeleteAll: @ 0x0811CDCC
 	push {r4, lr}
 	ldr r4, _0811CDE0
 	ldr r0, [r4]
@@ -4912,10 +4912,10 @@ _0811CE02:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811CDCC
+	thumb_func_end ClosePromptAfterDeleteAll
 
-	thumb_func_start sub_0811CE08
-sub_0811CE08: @ 0x0811CE08
+	thumb_func_start OpenKeyboard
+OpenKeyboard: @ 0x0811CE08
 	push {lr}
 	ldr r0, _0811CE20
 	ldr r0, [r0]
@@ -4944,8 +4944,8 @@ _0811CE3C:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_0811E670
-	bl sub_0811DEDC
+	bl SetWindowDimensions
+	bl PrintKeyboardText
 	b _0811CE8E
 _0811CE58:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -4953,14 +4953,14 @@ _0811CE58:
 	cmp r0, #0
 	bne _0811CECC
 	movs r0, #0
-	bl sub_0811E1E0
+	bl InitLowerWindowAnim
 	b _0811CE8E
 _0811CE6A:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811CECC
-	bl sub_0811E2B8
+	bl UpdateLowerWindowAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811CECC
@@ -4970,7 +4970,7 @@ _0811CE80:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811CECC
-	bl sub_0811EAF8
+	bl CreateSideWindowSprites
 _0811CE8E:
 	ldr r0, _0811CE9C
 	ldr r1, [r0]
@@ -4981,14 +4981,14 @@ _0811CE8E:
 	.align 2, 0
 _0811CE9C: .4byte 0x02039DE8
 _0811CEA0:
-	bl sub_0811EB64
+	bl ShowSideWindow
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811CECC
 	bl sub_0811E7D8
 	movs r0, #0
-	bl sub_0811EE2C
-	bl sub_0811ED98
+	bl SetScrollIndicatorXPos
+	bl UpdateScrollIndicatorsVisibility
 	ldr r0, _0811CEC8
 	ldr r1, [r0]
 	ldrh r0, [r1]
@@ -5005,10 +5005,10 @@ _0811CECE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811CE08
+	thumb_func_end OpenKeyboard
 
-	thumb_func_start sub_0811CED4
-sub_0811CED4: @ 0x0811CED4
+	thumb_func_start CloseKeyboard
+CloseKeyboard: @ 0x0811CED4
 	push {lr}
 	ldr r0, _0811CEEC
 	ldr r0, [r0]
@@ -5031,24 +5031,24 @@ _0811CEF4: @ jump table
 	.4byte _0811CF68 @ case 4
 _0811CF08:
 	bl sub_0811E814
-	bl sub_0811EBF8
-	bl sub_0811EDFC
+	bl HideModeWindow
+	bl HideScrollIndicators
 	b _0811CF58
 _0811CF16:
-	bl sub_0811EC1C
+	bl DestroySideWindowSprites
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	beq _0811CF6C
 	movs r0, #1
-	bl sub_0811E1E0
+	bl InitLowerWindowAnim
 	ldr r0, _0811CF40
 	ldr r1, [r0]
 	ldrh r0, [r1]
 	adds r0, #1
 	strh r0, [r1]
 _0811CF32:
-	bl sub_0811E2B8
+	bl UpdateLowerWindowAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811CF6C
@@ -5081,10 +5081,10 @@ _0811CF6E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811CED4
+	thumb_func_end CloseKeyboard
 
-	thumb_func_start sub_0811CF74
-sub_0811CF74: @ 0x0811CF74
+	thumb_func_start SwitchKeyboardMode
+SwitchKeyboardMode: @ 0x0811CF74
 	push {lr}
 	ldr r0, _0811CF8C
 	ldr r0, [r0]
@@ -5107,21 +5107,21 @@ _0811CF94: @ jump table
 	.4byte _0811D022 @ case 4
 _0811CFA8:
 	bl sub_0811E814
-	bl sub_0811EDFC
-	bl sub_0811ECA8
+	bl HideScrollIndicators
+	bl SetModeWindowToTransition
 	movs r0, #5
-	bl sub_0811E1E0
+	bl InitLowerWindowAnim
 	b _0811CFEA
 _0811CFBC:
-	bl sub_0811E2B8
+	bl UpdateLowerWindowAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D02C
-	bl sub_0811ED04
+	bl IsModeWindowAnimActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D02C
-	bl sub_0811DEDC
+	bl PrintKeyboardText
 	b _0811CFEA
 _0811CFD6:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -5129,8 +5129,8 @@ _0811CFD6:
 	cmp r0, #0
 	bne _0811D02C
 	movs r0, #6
-	bl sub_0811E1E0
-	bl sub_0811ECC4
+	bl InitLowerWindowAnim
+	bl UpdateModeWindowAnim
 _0811CFEA:
 	ldr r0, _0811CFF8
 	ldr r1, [r0]
@@ -5141,15 +5141,15 @@ _0811CFEA:
 	.align 2, 0
 _0811CFF8: .4byte 0x02039DE8
 _0811CFFC:
-	bl sub_0811E2B8
+	bl UpdateLowerWindowAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D02C
-	bl sub_0811ED04
+	bl IsModeWindowAnimActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D02C
-	bl sub_0811ED98
+	bl UpdateScrollIndicatorsVisibility
 	bl sub_0811E7D8
 	ldr r0, _0811D028
 	ldr r1, [r0]
@@ -5167,19 +5167,19 @@ _0811D02E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811CF74
+	thumb_func_end SwitchKeyboardMode
 
-	thumb_func_start sub_0811D034
-sub_0811D034: @ 0x0811D034
+	thumb_func_start UpdateKeyboardCursor
+UpdateKeyboardCursor: @ 0x0811D034
 	push {lr}
 	bl sub_0811E838
 	movs r0, #0
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811D034
+	thumb_func_end UpdateKeyboardCursor
 
-	thumb_func_start sub_0811D040
-sub_0811D040: @ 0x0811D040
+	thumb_func_start GroupNamesScrollDown
+GroupNamesScrollDown: @ 0x0811D040
 	push {r4, lr}
 	ldr r4, _0811D054
 	ldr r0, [r4]
@@ -5194,18 +5194,18 @@ _0811D054: .4byte 0x02039DE8
 _0811D058:
 	movs r0, #1
 	movs r1, #4
-	bl sub_0811E5C0
+	bl InitLowerWindowScroll
 	ldr r1, [r4]
 	ldrh r0, [r1]
 	adds r0, #1
 	strh r0, [r1]
 _0811D068:
-	bl sub_0811E624
+	bl UpdateLowerWindowScroll
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D07E
 	bl sub_0811E838
-	bl sub_0811ED98
+	bl UpdateScrollIndicatorsVisibility
 	movs r0, #0
 	b _0811D080
 _0811D07E:
@@ -5215,10 +5215,10 @@ _0811D080:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811D040
+	thumb_func_end GroupNamesScrollDown
 
-	thumb_func_start sub_0811D088
-sub_0811D088: @ 0x0811D088
+	thumb_func_start GroupNamesScrollUp
+GroupNamesScrollUp: @ 0x0811D088
 	push {r4, lr}
 	ldr r4, _0811D0A0
 	ldr r0, [r4]
@@ -5240,17 +5240,17 @@ _0811D0AA:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #4
-	bl sub_0811E5C0
+	bl InitLowerWindowScroll
 	ldr r1, [r4]
 	ldrh r0, [r1]
 	adds r0, #1
 	strh r0, [r1]
 _0811D0BC:
-	bl sub_0811E624
+	bl UpdateLowerWindowScroll
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D0DC
-	bl sub_0811ED98
+	bl UpdateScrollIndicatorsVisibility
 	ldr r0, _0811D0D8
 	ldr r1, [r0]
 	ldrh r0, [r1]
@@ -5267,10 +5267,10 @@ _0811D0DE:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811D088
+	thumb_func_end GroupNamesScrollUp
 
-	thumb_func_start sub_0811D0E4
-sub_0811D0E4: @ 0x0811D0E4
+	thumb_func_start OpenWordSelect
+OpenWordSelect: @ 0x0811D0E4
 	push {lr}
 	ldr r0, _0811D0FC
 	ldr r0, [r0]
@@ -5294,15 +5294,15 @@ _0811D104: @ jump table
 	.4byte _0811D192 @ case 5
 _0811D11C:
 	bl sub_0811E814
-	bl sub_0811EBF8
-	bl sub_0811EDFC
+	bl HideModeWindow
+	bl HideScrollIndicators
 	b _0811D15C
 _0811D12A:
-	bl sub_0811EC1C
+	bl DestroySideWindowSprites
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D19C
-	bl sub_0811E1C8
+	bl ClearWordSelectWindow
 	b _0811D15C
 _0811D13A:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -5310,15 +5310,15 @@ _0811D13A:
 	cmp r0, #0
 	bne _0811D19C
 	movs r0, #2
-	bl sub_0811E1E0
+	bl InitLowerWindowAnim
 	b _0811D15C
 _0811D14C:
-	bl sub_0811E2B8
+	bl UpdateLowerWindowAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D19C
 	movs r0, #2
-	bl sub_0811DEA0
+	bl InitLowerWindowText
 _0811D15C:
 	ldr r0, _0811D168
 	ldr r1, [r0]
@@ -5335,9 +5335,9 @@ _0811D16C:
 	bne _0811D19C
 	bl sub_0811E9D0
 	movs r0, #1
-	bl sub_0811EE2C
-	bl sub_0811ED98
-	bl sub_0811EEE0
+	bl SetScrollIndicatorXPos
+	bl UpdateScrollIndicatorsVisibility
+	bl UpdateStartSelectButtonsVisibility
 	ldr r0, _0811D198
 	ldr r1, [r0]
 	ldrh r0, [r1]
@@ -5354,10 +5354,10 @@ _0811D19E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811D0E4
+	thumb_func_end OpenWordSelect
 
-	thumb_func_start sub_0811D1A4
-sub_0811D1A4: @ 0x0811D1A4
+	thumb_func_start CloseWordSelect
+CloseWordSelect: @ 0x0811D1A4
 	push {lr}
 	ldr r0, _0811D1BC
 	ldr r0, [r0]
@@ -5383,10 +5383,10 @@ _0811D1DC:
 	bl sub_0811DBA8
 	b _0811D216
 _0811D1E2:
-	bl sub_0811EACC
-	bl sub_0811EDFC
-	bl sub_0811EF44
-	bl sub_0811E1C8
+	bl DestroyWordSelectCursorSprite
+	bl HideScrollIndicators
+	bl HideStartSelectButtons
+	bl ClearWordSelectWindow
 	b _0811D216
 _0811D1F4:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -5394,10 +5394,10 @@ _0811D1F4:
 	cmp r0, #0
 	bne _0811D248
 	movs r0, #3
-	bl sub_0811E1E0
+	bl InitLowerWindowAnim
 	b _0811D216
 _0811D206:
-	bl sub_0811E2B8
+	bl UpdateLowerWindowAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D248
@@ -5434,10 +5434,10 @@ _0811D24A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811D1A4
+	thumb_func_end CloseWordSelect
 
-	thumb_func_start sub_0811D250
-sub_0811D250: @ 0x0811D250
+	thumb_func_start ShowConfirmLyricsPrompt
+ShowConfirmLyricsPrompt: @ 0x0811D250
 	push {lr}
 	ldr r0, _0811D268
 	ldr r0, [r0]
@@ -5464,10 +5464,10 @@ _0811D28C:
 	bl sub_0811DBA8
 	b _0811D2D8
 _0811D292:
-	bl sub_0811EACC
-	bl sub_0811EDFC
-	bl sub_0811EF44
-	bl sub_0811E1C8
+	bl DestroyWordSelectCursorSprite
+	bl HideScrollIndicators
+	bl HideStartSelectButtons
+	bl ClearWordSelectWindow
 	b _0811D2D8
 _0811D2A4:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -5475,10 +5475,10 @@ _0811D2A4:
 	cmp r0, #0
 	bne _0811D308
 	movs r0, #3
-	bl sub_0811E1E0
+	bl InitLowerWindowAnim
 	b _0811D2D8
 _0811D2B6:
-	bl sub_0811E2B8
+	bl UpdateLowerWindowAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D308
@@ -5523,10 +5523,10 @@ _0811D30A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811D250
+	thumb_func_end ShowConfirmLyricsPrompt
 
-	thumb_func_start sub_0811D310
-sub_0811D310: @ 0x0811D310
+	thumb_func_start ReturnToKeyboard
+ReturnToKeyboard: @ 0x0811D310
 	push {lr}
 	ldr r0, _0811D328
 	ldr r0, [r0]
@@ -5548,10 +5548,10 @@ _0811D330: @ jump table
 	.4byte _0811D378 @ case 3
 	.4byte _0811D398 @ case 4
 _0811D344:
-	bl sub_0811EACC
-	bl sub_0811EDFC
-	bl sub_0811EF44
-	bl sub_0811E1C8
+	bl DestroyWordSelectCursorSprite
+	bl HideScrollIndicators
+	bl HideStartSelectButtons
+	bl ClearWordSelectWindow
 	b _0811D386
 _0811D356:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -5559,21 +5559,21 @@ _0811D356:
 	cmp r0, #0
 	bne _0811D3C4
 	movs r0, #4
-	bl sub_0811E1E0
+	bl InitLowerWindowAnim
 	b _0811D386
 _0811D368:
-	bl sub_0811E2B8
+	bl UpdateLowerWindowAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D3C4
-	bl sub_0811DEDC
+	bl PrintKeyboardText
 	b _0811D386
 _0811D378:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D3C4
-	bl sub_0811EAF8
+	bl CreateSideWindowSprites
 _0811D386:
 	ldr r0, _0811D394
 	ldr r1, [r0]
@@ -5584,14 +5584,14 @@ _0811D386:
 	.align 2, 0
 _0811D394: .4byte 0x02039DE8
 _0811D398:
-	bl sub_0811EB64
+	bl ShowSideWindow
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D3C4
 	bl sub_0811E7D8
 	movs r0, #0
-	bl sub_0811EE2C
-	bl sub_0811ED98
+	bl SetScrollIndicatorXPos
+	bl UpdateScrollIndicatorsVisibility
 	ldr r0, _0811D3C0
 	ldr r1, [r0]
 	ldrh r0, [r1]
@@ -5607,19 +5607,19 @@ _0811D3C6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811D310
+	thumb_func_end ReturnToKeyboard
 
-	thumb_func_start sub_0811D3CC
-sub_0811D3CC: @ 0x0811D3CC
+	thumb_func_start UpdateWordSelectCursor
+UpdateWordSelectCursor: @ 0x0811D3CC
 	push {lr}
 	bl sub_0811EA54
 	movs r0, #0
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811D3CC
+	thumb_func_end UpdateWordSelectCursor
 
-	thumb_func_start sub_0811D3D8
-sub_0811D3D8: @ 0x0811D3D8
+	thumb_func_start WordSelectScrollDown
+WordSelectScrollDown: @ 0x0811D3D8
 	push {r4, lr}
 	ldr r4, _0811D3F0
 	ldr r0, [r4]
@@ -5640,7 +5640,7 @@ _0811D3F4:
 	beq _0811D43E
 	b _0811D442
 _0811D3FE:
-	bl sub_0811DFBC
+	bl PrintWordSelectNextRowDown
 	b _0811D416
 _0811D404:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -5649,7 +5649,7 @@ _0811D404:
 	bne _0811D442
 	movs r0, #1
 	movs r1, #4
-	bl sub_0811E5C0
+	bl InitLowerWindowScroll
 _0811D416:
 	ldr r1, [r4]
 	ldrh r0, [r1]
@@ -5657,13 +5657,13 @@ _0811D416:
 	strh r0, [r1]
 	b _0811D442
 _0811D420:
-	bl sub_0811E624
+	bl UpdateLowerWindowScroll
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D442
 	bl sub_0811EA54
-	bl sub_0811ED98
-	bl sub_0811EEE0
+	bl UpdateScrollIndicatorsVisibility
+	bl UpdateStartSelectButtonsVisibility
 	ldr r1, [r4]
 	ldrh r0, [r1]
 	adds r0, #1
@@ -5678,10 +5678,10 @@ _0811D444:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811D3D8
+	thumb_func_end WordSelectScrollDown
 
-	thumb_func_start sub_0811D44C
-sub_0811D44C: @ 0x0811D44C
+	thumb_func_start WordSelectScrollUp
+WordSelectScrollUp: @ 0x0811D44C
 	push {r4, lr}
 	ldr r4, _0811D464
 	ldr r0, [r4]
@@ -5702,7 +5702,7 @@ _0811D468:
 	beq _0811D4B0
 	b _0811D4B4
 _0811D472:
-	bl sub_0811DFE0
+	bl PrintWordSelectNextRowUp
 	b _0811D48C
 _0811D478:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -5712,7 +5712,7 @@ _0811D478:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #4
-	bl sub_0811E5C0
+	bl InitLowerWindowScroll
 _0811D48C:
 	ldr r1, [r4]
 	ldrh r0, [r1]
@@ -5720,12 +5720,12 @@ _0811D48C:
 	strh r0, [r1]
 	b _0811D4B4
 _0811D496:
-	bl sub_0811E624
+	bl UpdateLowerWindowScroll
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D4B4
-	bl sub_0811ED98
-	bl sub_0811EEE0
+	bl UpdateScrollIndicatorsVisibility
+	bl UpdateStartSelectButtonsVisibility
 	ldr r1, [r4]
 	ldrh r0, [r1]
 	adds r0, #1
@@ -5739,10 +5739,10 @@ _0811D4B6:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811D44C
+	thumb_func_end WordSelectScrollUp
 
-	thumb_func_start sub_0811D4BC
-sub_0811D4BC: @ 0x0811D4BC
+	thumb_func_start WordSelectPageScrollDown
+WordSelectPageScrollDown: @ 0x0811D4BC
 	push {r4, r5, lr}
 	ldr r5, _0811D4D4
 	ldr r0, [r5]
@@ -5763,7 +5763,7 @@ _0811D4D8:
 	beq _0811D536
 	b _0811D53A
 _0811D4E2:
-	bl sub_0811E004
+	bl PrintWordSelectRowsPageDown
 	b _0811D50E
 _0811D4E8:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -5772,7 +5772,7 @@ _0811D4E8:
 	bne _0811D53A
 	bl GetWordSelectScrollOffset
 	adds r4, r0, #0
-	bl sub_0811E65C
+	bl GetLowerWindowScrollOffset
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	subs r4, r4, r0
@@ -5780,7 +5780,7 @@ _0811D4E8:
 	asrs r4, r4, #0x10
 	adds r0, r4, #0
 	movs r1, #8
-	bl sub_0811E5C0
+	bl InitLowerWindowScroll
 _0811D50E:
 	ldr r1, [r5]
 	ldrh r0, [r1]
@@ -5788,13 +5788,13 @@ _0811D50E:
 	strh r0, [r1]
 	b _0811D53A
 _0811D518:
-	bl sub_0811E624
+	bl UpdateLowerWindowScroll
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D53A
 	bl sub_0811EA54
-	bl sub_0811ED98
-	bl sub_0811EEE0
+	bl UpdateScrollIndicatorsVisibility
+	bl UpdateStartSelectButtonsVisibility
 	ldr r1, [r5]
 	ldrh r0, [r1]
 	adds r0, #1
@@ -5809,10 +5809,10 @@ _0811D53C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811D4BC
+	thumb_func_end WordSelectPageScrollDown
 
-	thumb_func_start sub_0811D544
-sub_0811D544: @ 0x0811D544
+	thumb_func_start WordSelectPageScrollUp
+WordSelectPageScrollUp: @ 0x0811D544
 	push {r4, r5, lr}
 	ldr r5, _0811D55C
 	ldr r0, [r5]
@@ -5833,7 +5833,7 @@ _0811D560:
 	beq _0811D5BA
 	b _0811D5BE
 _0811D56A:
-	bl sub_0811E048
+	bl PrintWordSelectRowsPageUp
 	b _0811D596
 _0811D570:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -5842,7 +5842,7 @@ _0811D570:
 	bne _0811D5BE
 	bl GetWordSelectScrollOffset
 	adds r4, r0, #0
-	bl sub_0811E65C
+	bl GetLowerWindowScrollOffset
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	subs r4, r4, r0
@@ -5850,7 +5850,7 @@ _0811D570:
 	asrs r4, r4, #0x10
 	adds r0, r4, #0
 	movs r1, #8
-	bl sub_0811E5C0
+	bl InitLowerWindowScroll
 _0811D596:
 	ldr r1, [r5]
 	ldrh r0, [r1]
@@ -5858,12 +5858,12 @@ _0811D596:
 	strh r0, [r1]
 	b _0811D5BE
 _0811D5A0:
-	bl sub_0811E624
+	bl UpdateLowerWindowScroll
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D5BE
-	bl sub_0811ED98
-	bl sub_0811EEE0
+	bl UpdateScrollIndicatorsVisibility
+	bl UpdateStartSelectButtonsVisibility
 	ldr r1, [r5]
 	ldrh r0, [r1]
 	adds r0, #1
@@ -5878,10 +5878,10 @@ _0811D5C0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811D544
+	thumb_func_end WordSelectPageScrollUp
 
-	thumb_func_start sub_0811D5C8
-sub_0811D5C8: @ 0x0811D5C8
+	thumb_func_start ShowCreateQuizMsg
+ShowCreateQuizMsg: @ 0x0811D5C8
 	push {r4, lr}
 	ldr r4, _0811D5DC
 	ldr r0, [r4]
@@ -5914,10 +5914,10 @@ _0811D600:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811D5C8
+	thumb_func_end ShowCreateQuizMsg
 
-	thumb_func_start sub_0811D608
-sub_0811D608: @ 0x0811D608
+	thumb_func_start ShowSelectAnswerMsg
+ShowSelectAnswerMsg: @ 0x0811D608
 	push {r4, lr}
 	ldr r4, _0811D61C
 	ldr r0, [r4]
@@ -5950,10 +5950,10 @@ _0811D640:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811D608
+	thumb_func_end ShowSelectAnswerMsg
 
-	thumb_func_start sub_0811D648
-sub_0811D648: @ 0x0811D648
+	thumb_func_start ShowSongTooShortMsg
+ShowSongTooShortMsg: @ 0x0811D648
 	push {r4, lr}
 	ldr r4, _0811D65C
 	ldr r0, [r4]
@@ -5986,10 +5986,10 @@ _0811D680:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811D648
+	thumb_func_end ShowSongTooShortMsg
 
-	thumb_func_start sub_0811D688
-sub_0811D688: @ 0x0811D688
+	thumb_func_start ShowCantDeleteLyricsMsg
+ShowCantDeleteLyricsMsg: @ 0x0811D688
 	push {r4, lr}
 	ldr r4, _0811D69C
 	ldr r0, [r4]
@@ -6022,10 +6022,10 @@ _0811D6C0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811D688
+	thumb_func_end ShowCantDeleteLyricsMsg
 
-	thumb_func_start sub_0811D6C8
-sub_0811D6C8: @ 0x0811D6C8
+	thumb_func_start ShowCombineTwoWordsMsg
+ShowCombineTwoWordsMsg: @ 0x0811D6C8
 	push {r4, lr}
 	ldr r4, _0811D6DC
 	ldr r0, [r4]
@@ -6058,10 +6058,10 @@ _0811D700:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811D6C8
+	thumb_func_end ShowCombineTwoWordsMsg
 
-	thumb_func_start sub_0811D708
-sub_0811D708: @ 0x0811D708
+	thumb_func_start ShowCantExitMsg
+ShowCantExitMsg: @ 0x0811D708
 	push {r4, lr}
 	ldr r4, _0811D71C
 	ldr r0, [r4]
@@ -6094,7 +6094,7 @@ _0811D740:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811D708
+	thumb_func_end ShowCantExitMsg
 
 	thumb_func_start sub_0811D748
 sub_0811D748: @ 0x0811D748
@@ -6950,8 +6950,8 @@ _0811DE0C: .4byte 0x0000100A
 _0811DE10: .4byte 0x0000100B
 	thumb_func_end sub_0811DCAC
 
-	thumb_func_start sub_0811DE14
-sub_0811DE14: @ 0x0811DE14
+	thumb_func_start AdjustBgTilemapForFooter
+AdjustBgTilemapForFooter: @ 0x0811DE14
 	push {r4, lr}
 	sub sp, #8
 	movs r0, #3
@@ -7014,10 +7014,10 @@ _0811DE84:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0811DE14
+	thumb_func_end AdjustBgTilemapForFooter
 
-	thumb_func_start sub_0811DE8C
-sub_0811DE8C: @ 0x0811DE8C
+	thumb_func_start DrawLowerWindow
+DrawLowerWindow: @ 0x0811DE8C
 	push {lr}
 	movs r0, #2
 	bl PutWindowTilemap
@@ -7026,13 +7026,13 @@ sub_0811DE8C: @ 0x0811DE8C
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0811DE8C
+	thumb_func_end DrawLowerWindow
 
-	thumb_func_start sub_0811DEA0
-sub_0811DEA0: @ 0x0811DEA0
+	thumb_func_start InitLowerWindowText
+InitLowerWindowText: @ 0x0811DEA0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_0811E598
+	bl ResetLowerWindowScroll
 	movs r0, #2
 	movs r1, #0x11
 	bl FillWindowPixelBuffer
@@ -7047,10 +7047,10 @@ _0811DEBE:
 	bl sub_0811DEFC
 	b _0811DECE
 _0811DEC4:
-	bl sub_0811DF70
+	bl PrintKeyboardAlphabet
 	b _0811DECE
 _0811DECA:
-	bl sub_0811DFAC
+	bl PrintInitialWordSelectText
 _0811DECE:
 	movs r0, #2
 	movs r1, #2
@@ -7058,26 +7058,26 @@ _0811DECE:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0811DEA0
+	thumb_func_end InitLowerWindowText
 
-	thumb_func_start sub_0811DEDC
-sub_0811DEDC: @ 0x0811DEDC
+	thumb_func_start PrintKeyboardText
+PrintKeyboardText: @ 0x0811DEDC
 	push {lr}
 	bl GetInAlphabetMode
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811DEF0
 	movs r0, #0
-	bl sub_0811DEA0
+	bl InitLowerWindowText
 	b _0811DEF6
 _0811DEF0:
 	movs r0, #1
-	bl sub_0811DEA0
+	bl InitLowerWindowText
 _0811DEF6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0811DEDC
+	thumb_func_end PrintKeyboardText
 
 	thumb_func_start sub_0811DEFC
 sub_0811DEFC: @ 0x0811DEFC
@@ -7129,7 +7129,7 @@ _0811DF54:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0
-	bl sub_0811E5C0
+	bl InitLowerWindowScroll
 	add sp, #0xc
 	pop {r3}
 	mov r8, r3
@@ -7139,8 +7139,8 @@ _0811DF54:
 	.align 2, 0
 	thumb_func_end sub_0811DEFC
 
-	thumb_func_start sub_0811DF70
-sub_0811DF70: @ 0x0811DF70
+	thumb_func_start PrintKeyboardAlphabet
+PrintKeyboardAlphabet: @ 0x0811DF70
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	movs r5, #0
@@ -7171,10 +7171,10 @@ _0811DF7C:
 	bx r0
 	.align 2, 0
 _0811DFA8: .4byte sEasyChatKeyboardRows
-	thumb_func_end sub_0811DF70
+	thumb_func_end PrintKeyboardAlphabet
 
-	thumb_func_start sub_0811DFAC
-sub_0811DFAC: @ 0x0811DFAC
+	thumb_func_start PrintInitialWordSelectText
+PrintInitialWordSelectText: @ 0x0811DFAC
 	push {lr}
 	movs r0, #0
 	movs r1, #4
@@ -7182,10 +7182,10 @@ sub_0811DFAC: @ 0x0811DFAC
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0811DFAC
+	thumb_func_end PrintInitialWordSelectText
 
-	thumb_func_start sub_0811DFBC
-sub_0811DFBC: @ 0x0811DFBC
+	thumb_func_start PrintWordSelectNextRowDown
+PrintWordSelectNextRowDown: @ 0x0811DFBC
 	push {r4, lr}
 	bl GetWordSelectScrollOffset
 	adds r4, r0, #0
@@ -7194,17 +7194,17 @@ sub_0811DFBC: @ 0x0811DFBC
 	lsrs r4, r4, #0x18
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_0811E164
+	bl EraseWordSelectRows
 	adds r0, r4, #0
 	movs r1, #1
 	bl sub_0811E07C
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0811DFBC
+	thumb_func_end PrintWordSelectNextRowDown
 
-	thumb_func_start sub_0811DFE0
-sub_0811DFE0: @ 0x0811DFE0
+	thumb_func_start PrintWordSelectNextRowUp
+PrintWordSelectNextRowUp: @ 0x0811DFE0
 	push {r4, lr}
 	bl GetWordSelectScrollOffset
 	adds r4, r0, #0
@@ -7212,7 +7212,7 @@ sub_0811DFE0: @ 0x0811DFE0
 	lsrs r4, r4, #0x18
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_0811E164
+	bl EraseWordSelectRows
 	adds r0, r4, #0
 	movs r1, #1
 	bl sub_0811E07C
@@ -7220,10 +7220,10 @@ sub_0811DFE0: @ 0x0811DFE0
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0811DFE0
+	thumb_func_end PrintWordSelectNextRowUp
 
-	thumb_func_start sub_0811E004
-sub_0811E004: @ 0x0811E004
+	thumb_func_start PrintWordSelectRowsPageDown
+PrintWordSelectRowsPageDown: @ 0x0811E004
 	push {r4, r5, lr}
 	bl GetWordSelectScrollOffset
 	lsls r0, r0, #0x18
@@ -7247,7 +7247,7 @@ _0811E026:
 	lsrs r4, r4, #0x18
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0811E164
+	bl EraseWordSelectRows
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl sub_0811E07C
@@ -7256,15 +7256,15 @@ _0811E040:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0811E004
+	thumb_func_end PrintWordSelectRowsPageDown
 
-	thumb_func_start sub_0811E048
-sub_0811E048: @ 0x0811E048
+	thumb_func_start PrintWordSelectRowsPageUp
+PrintWordSelectRowsPageUp: @ 0x0811E048
 	push {r4, r5, lr}
 	bl GetWordSelectScrollOffset
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
-	bl sub_0811E65C
+	bl GetLowerWindowScrollOffset
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r5, r0
@@ -7274,7 +7274,7 @@ sub_0811E048: @ 0x0811E048
 	lsrs r4, r4, #0x18
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0811E164
+	bl EraseWordSelectRows
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl sub_0811E07C
@@ -7283,7 +7283,7 @@ _0811E074:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0811E048
+	thumb_func_end PrintWordSelectRowsPageUp
 
 	thumb_func_start sub_0811E07C
 sub_0811E07C: @ 0x0811E07C
@@ -7403,8 +7403,8 @@ _0811E144:
 	.align 2, 0
 	thumb_func_end sub_0811E07C
 
-	thumb_func_start sub_0811E164
-sub_0811E164: @ 0x0811E164
+	thumb_func_start EraseWordSelectRows
+EraseWordSelectRows: @ 0x0811E164
 	push {r4, r5, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -7455,10 +7455,10 @@ _0811E1BE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0811E164
+	thumb_func_end EraseWordSelectRows
 
-	thumb_func_start sub_0811E1C8
-sub_0811E1C8: @ 0x0811E1C8
+	thumb_func_start ClearWordSelectWindow
+ClearWordSelectWindow: @ 0x0811E1C8
 	push {lr}
 	movs r0, #2
 	movs r1, #0x11
@@ -7469,10 +7469,10 @@ sub_0811E1C8: @ 0x0811E1C8
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0811E1C8
+	thumb_func_end ClearWordSelectWindow
 
-	thumb_func_start sub_0811E1E0
-sub_0811E1E0: @ 0x0811E1E0
+	thumb_func_start InitLowerWindowAnim
+InitLowerWindowAnim: @ 0x0811E1E0
 	push {lr}
 	ldr r1, _0811E1F4
 	cmp r0, #6
@@ -7578,10 +7578,10 @@ _0811E2AC:
 	bx r0
 	.align 2, 0
 _0811E2B4: .4byte 0x02039DE8
-	thumb_func_end sub_0811E1E0
+	thumb_func_end InitLowerWindowAnim
 
-	thumb_func_start sub_0811E2B8
-sub_0811E2B8: @ 0x0811E2B8
+	thumb_func_start UpdateLowerWindowAnim
+UpdateLowerWindowAnim: @ 0x0811E2B8
 	push {r4, lr}
 	ldr r4, _0811E2E4
 	ldr r1, [r4]
@@ -7594,7 +7594,7 @@ sub_0811E2B8: @ 0x0811E2B8
 	strb r0, [r1, #6]
 	ldr r0, [r4]
 	ldrb r0, [r0, #6]
-	bl sub_0811E2F0
+	bl DrawLowerWindowFrame
 	ldr r0, [r4]
 	ldrb r1, [r0, #6]
 	ldrb r0, [r0, #7]
@@ -7611,10 +7611,10 @@ _0811E2EA:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811E2B8
+	thumb_func_end UpdateLowerWindowAnim
 
-	thumb_func_start sub_0811E2F0
-sub_0811E2F0: @ 0x0811E2F0
+	thumb_func_start DrawLowerWindowFrame
+DrawLowerWindowFrame: @ 0x0811E2F0
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -7694,7 +7694,7 @@ _0811E3A4:
 	movs r2, #0x17
 _0811E3AA:
 	movs r3, #2
-	bl sub_0811E43C
+	bl BufferLowerWindowFrame
 	b _0811E42E
 _0811E3B2:
 	movs r0, #1
@@ -7737,35 +7737,35 @@ _0811E3EA:
 	movs r2, #0x17
 _0811E3F0:
 	movs r3, #0xa
-	bl sub_0811E43C
+	bl BufferLowerWindowFrame
 	b _0811E42E
 _0811E3F8:
 	movs r0, #1
 	movs r1, #0xb
 	movs r2, #0x17
 	movs r3, #8
-	bl sub_0811E43C
+	bl BufferLowerWindowFrame
 	b _0811E42E
 _0811E406:
 	movs r0, #1
 	movs r1, #0xc
 	movs r2, #0x17
 	movs r3, #6
-	bl sub_0811E43C
+	bl BufferLowerWindowFrame
 	b _0811E42E
 _0811E414:
 	movs r0, #1
 	movs r1, #0xd
 	movs r2, #0x17
 	movs r3, #4
-	bl sub_0811E43C
+	bl BufferLowerWindowFrame
 	b _0811E42E
 _0811E422:
 	movs r0, #1
 	movs r1, #0xe
 	movs r2, #0x17
 	movs r3, #2
-	bl sub_0811E43C
+	bl BufferLowerWindowFrame
 _0811E42E:
 	movs r0, #1
 	bl CopyBgTilemapBufferToVram
@@ -7773,10 +7773,10 @@ _0811E42E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0811E2F0
+	thumb_func_end DrawLowerWindowFrame
 
-	thumb_func_start sub_0811E43C
-sub_0811E43C: @ 0x0811E43C
+	thumb_func_start BufferLowerWindowFrame
+BufferLowerWindowFrame: @ 0x0811E43C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7930,7 +7930,7 @@ _0811E53A:
 	mov r7, sl
 	lsls r3, r7, #0x1b
 	lsrs r3, r3, #0x18
-	bl sub_0811E670
+	bl SetWindowDimensions
 	add sp, #8
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -7949,10 +7949,10 @@ _0811E588: .4byte 0x00004007
 _0811E58C: .4byte 0x00004009
 _0811E590: .4byte 0x0000400A
 _0811E594: .4byte 0x0000400B
-	thumb_func_end sub_0811E43C
+	thumb_func_end BufferLowerWindowFrame
 
-	thumb_func_start sub_0811E598
-sub_0811E598: @ 0x0811E598
+	thumb_func_start ResetLowerWindowScroll
+ResetLowerWindowScroll: @ 0x0811E598
 	push {lr}
 	movs r1, #0x80
 	lsls r1, r1, #4
@@ -7970,10 +7970,10 @@ sub_0811E598: @ 0x0811E598
 	.align 2, 0
 _0811E5B8: .4byte 0x02039DE8
 _0811E5BC: .4byte 0x000002CE
-	thumb_func_end sub_0811E598
+	thumb_func_end ResetLowerWindowScroll
 
-	thumb_func_start sub_0811E5C0
-sub_0811E5C0: @ 0x0811E5C0
+	thumb_func_start InitLowerWindowScroll
+InitLowerWindowScroll: @ 0x0811E5C0
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
@@ -8022,10 +8022,10 @@ _0811E61E:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0811E5C0
+	thumb_func_end InitLowerWindowScroll
 
-	thumb_func_start sub_0811E624
-sub_0811E624: @ 0x0811E624
+	thumb_func_start UpdateLowerWindowScroll
+UpdateLowerWindowScroll: @ 0x0811E624
 	push {lr}
 	movs r0, #2
 	bl GetBgY
@@ -8054,10 +8054,10 @@ _0811E656:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811E624
+	thumb_func_end UpdateLowerWindowScroll
 
-	thumb_func_start sub_0811E65C
-sub_0811E65C: @ 0x0811E65C
+	thumb_func_start GetLowerWindowScrollOffset
+GetLowerWindowScrollOffset: @ 0x0811E65C
 	ldr r0, _0811E668
 	ldr r0, [r0]
 	ldr r1, _0811E66C
@@ -8067,10 +8067,10 @@ sub_0811E65C: @ 0x0811E65C
 	.align 2, 0
 _0811E668: .4byte 0x02039DE8
 _0811E66C: .4byte 0x000002CE
-	thumb_func_end sub_0811E65C
+	thumb_func_end GetLowerWindowScrollOffset
 
-	thumb_func_start sub_0811E670
-sub_0811E670: @ 0x0811E670
+	thumb_func_start SetWindowDimensions
+SetWindowDimensions: @ 0x0811E670
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -8095,10 +8095,10 @@ sub_0811E670: @ 0x0811E670
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0811E670
+	thumb_func_end SetWindowDimensions
 
-	thumb_func_start sub_0811E6A4
-sub_0811E6A4: @ 0x0811E6A4
+	thumb_func_start LoadEasyChatGfx
+LoadEasyChatGfx: @ 0x0811E6A4
 	push {r4, r5, lr}
 	ldr r0, _0811E6CC
 	bl LoadSpriteSheets
@@ -8120,7 +8120,7 @@ _0811E6B6:
 _0811E6CC: .4byte sSpriteSheets
 _0811E6D0: .4byte sSpritePalettes
 _0811E6D4: .4byte sCompressedSpriteSheets
-	thumb_func_end sub_0811E6A4
+	thumb_func_end LoadEasyChatGfx
 
 	thumb_func_start sub_0811E6D8
 sub_0811E6D8: @ 0x0811E6D8
@@ -8662,8 +8662,8 @@ _0811EAC2:
 _0811EAC8: .4byte 0x02039DE8
 	thumb_func_end sub_0811EA90
 
-	thumb_func_start sub_0811EACC
-sub_0811EACC: @ 0x0811EACC
+	thumb_func_start DestroyWordSelectCursorSprite
+DestroyWordSelectCursorSprite: @ 0x0811EACC
 	push {r4, lr}
 	ldr r4, _0811EAF4
 	ldr r0, [r4]
@@ -8686,10 +8686,10 @@ _0811EAEE:
 	bx r0
 	.align 2, 0
 _0811EAF4: .4byte 0x02039DE8
-	thumb_func_end sub_0811EACC
+	thumb_func_end DestroyWordSelectCursorSprite
 
-	thumb_func_start sub_0811EAF8
-sub_0811EAF8: @ 0x0811EAF8
+	thumb_func_start CreateSideWindowSprites
+CreateSideWindowSprites: @ 0x0811EAF8
 	push {r4, r5, r6, lr}
 	ldr r0, _0811EB50
 	movs r1, #0xd0
@@ -8738,10 +8738,10 @@ _0811EB54: .4byte 0x02039DE8
 _0811EB58: .4byte 0x020205AC
 _0811EB5C: .4byte 0x0000FFC0
 _0811EB60: .4byte sSpriteTemplate_ModeWindow
-	thumb_func_end sub_0811EAF8
+	thumb_func_end CreateSideWindowSprites
 
-	thumb_func_start sub_0811EB64
-sub_0811EB64: @ 0x0811EB64
+	thumb_func_start ShowSideWindow
+ShowSideWindow: @ 0x0811EB64
 	push {r4, lr}
 	ldr r4, _0811EB78
 	ldr r2, [r4]
@@ -8818,10 +8818,10 @@ _0811EBF2:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811EB64
+	thumb_func_end ShowSideWindow
 
-	thumb_func_start sub_0811EBF8
-sub_0811EBF8: @ 0x0811EBF8
+	thumb_func_start HideModeWindow
+HideModeWindow: @ 0x0811EBF8
 	push {lr}
 	ldr r2, _0811EC18
 	ldr r1, [r2]
@@ -8838,10 +8838,10 @@ sub_0811EBF8: @ 0x0811EBF8
 	bx r0
 	.align 2, 0
 _0811EC18: .4byte 0x02039DE8
-	thumb_func_end sub_0811EBF8
+	thumb_func_end HideModeWindow
 
-	thumb_func_start sub_0811EC1C
-sub_0811EC1C: @ 0x0811EC1C
+	thumb_func_start DestroySideWindowSprites
+DestroySideWindowSprites: @ 0x0811EC1C
 	push {r4, r5, r6, lr}
 	ldr r5, _0811EC30
 	ldr r3, [r5]
@@ -8914,10 +8914,10 @@ _0811ECA0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811EC1C
+	thumb_func_end DestroySideWindowSprites
 
-	thumb_func_start sub_0811ECA8
-sub_0811ECA8: @ 0x0811ECA8
+	thumb_func_start SetModeWindowToTransition
+SetModeWindowToTransition: @ 0x0811ECA8
 	push {lr}
 	ldr r0, _0811ECC0
 	ldr r0, [r0]
@@ -8931,10 +8931,10 @@ sub_0811ECA8: @ 0x0811ECA8
 	bx r0
 	.align 2, 0
 _0811ECC0: .4byte 0x02039DE8
-	thumb_func_end sub_0811ECA8
+	thumb_func_end SetModeWindowToTransition
 
-	thumb_func_start sub_0811ECC4
-sub_0811ECC4: @ 0x0811ECC4
+	thumb_func_start UpdateModeWindowAnim
+UpdateModeWindowAnim: @ 0x0811ECC4
 	push {lr}
 	bl GetInAlphabetMode
 	lsls r0, r0, #0x18
@@ -8965,10 +8965,10 @@ _0811ECFA:
 	bx r0
 	.align 2, 0
 _0811ED00: .4byte 0x02039DE8
-	thumb_func_end sub_0811ECC4
+	thumb_func_end UpdateModeWindowAnim
 
-	thumb_func_start sub_0811ED04
-sub_0811ED04: @ 0x0811ED04
+	thumb_func_start IsModeWindowAnimActive
+IsModeWindowAnimActive: @ 0x0811ED04
 	ldr r0, _0811ED1C
 	ldr r0, [r0]
 	movs r1, #0xba
@@ -8983,10 +8983,10 @@ sub_0811ED04: @ 0x0811ED04
 	bx lr
 	.align 2, 0
 _0811ED1C: .4byte 0x02039DE8
-	thumb_func_end sub_0811ED04
+	thumb_func_end IsModeWindowAnimActive
 
-	thumb_func_start sub_0811ED20
-sub_0811ED20: @ 0x0811ED20
+	thumb_func_start CreateScrollIndicatorSprites
+CreateScrollIndicatorSprites: @ 0x0811ED20
 	push {r4, lr}
 	ldr r4, _0811ED8C
 	adds r0, r4, #0
@@ -9036,7 +9036,7 @@ _0811ED4E:
 	orrs r1, r2
 	strb r1, [r0]
 _0811ED82:
-	bl sub_0811EDFC
+	bl HideScrollIndicators
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -9044,10 +9044,10 @@ _0811ED82:
 _0811ED8C: .4byte sSpriteTemplate_ScrollIndicator
 _0811ED90: .4byte 0x02039DE8
 _0811ED94: .4byte 0x020205AC
-	thumb_func_end sub_0811ED20
+	thumb_func_end CreateScrollIndicatorSprites
 
-	thumb_func_start sub_0811ED98
-sub_0811ED98: @ 0x0811ED98
+	thumb_func_start UpdateScrollIndicatorsVisibility
+UpdateScrollIndicatorsVisibility: @ 0x0811ED98
 	push {r4, r5, r6, lr}
 	bl CanScrollUp
 	ldr r6, _0811EDF8
@@ -9098,10 +9098,10 @@ _0811EDDE:
 	bx r0
 	.align 2, 0
 _0811EDF8: .4byte 0x02039DE8
-	thumb_func_end sub_0811ED98
+	thumb_func_end UpdateScrollIndicatorsVisibility
 
-	thumb_func_start sub_0811EDFC
-sub_0811EDFC: @ 0x0811EDFC
+	thumb_func_start HideScrollIndicators
+HideScrollIndicators: @ 0x0811EDFC
 	ldr r3, _0811EE28
 	ldr r0, [r3]
 	movs r1, #0xbb
@@ -9125,10 +9125,10 @@ sub_0811EDFC: @ 0x0811EDFC
 	bx lr
 	.align 2, 0
 _0811EE28: .4byte 0x02039DE8
-	thumb_func_end sub_0811EDFC
+	thumb_func_end HideScrollIndicators
 
-	thumb_func_start sub_0811EE2C
-sub_0811EE2C: @ 0x0811EE2C
+	thumb_func_start SetScrollIndicatorXPos
+SetScrollIndicatorXPos: @ 0x0811EE2C
 	push {lr}
 	cmp r0, #0
 	bne _0811EE48
@@ -9161,10 +9161,10 @@ _0811EE56:
 	bx r0
 	.align 2, 0
 _0811EE68: .4byte 0x02039DE8
-	thumb_func_end sub_0811EE2C
+	thumb_func_end SetScrollIndicatorXPos
 
-	thumb_func_start sub_0811EE6C
-sub_0811EE6C: @ 0x0811EE6C
+	thumb_func_start CreateStartSelectButtonSprites
+CreateStartSelectButtonSprites: @ 0x0811EE6C
 	push {r4, lr}
 	ldr r4, _0811EED4
 	adds r0, r4, #0
@@ -9211,7 +9211,7 @@ _0811EE9A:
 	movs r1, #1
 	bl StartSpriteAnim
 _0811EECA:
-	bl sub_0811EF44
+	bl HideStartSelectButtons
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -9219,10 +9219,10 @@ _0811EECA:
 _0811EED4: .4byte sSpriteTemplate_StartSelectButton
 _0811EED8: .4byte 0x02039DE8
 _0811EEDC: .4byte 0x020205AC
-	thumb_func_end sub_0811EE6C
+	thumb_func_end CreateStartSelectButtonSprites
 
-	thumb_func_start sub_0811EEE0
-sub_0811EEE0: @ 0x0811EEE0
+	thumb_func_start UpdateStartSelectButtonsVisibility
+UpdateStartSelectButtonsVisibility: @ 0x0811EEE0
 	push {r4, r5, r6, lr}
 	bl CanScrollUp
 	ldr r6, _0811EF40
@@ -9273,10 +9273,10 @@ _0811EF26:
 	bx r0
 	.align 2, 0
 _0811EF40: .4byte 0x02039DE8
-	thumb_func_end sub_0811EEE0
+	thumb_func_end UpdateStartSelectButtonsVisibility
 
-	thumb_func_start sub_0811EF44
-sub_0811EF44: @ 0x0811EF44
+	thumb_func_start HideStartSelectButtons
+HideStartSelectButtons: @ 0x0811EF44
 	ldr r3, _0811EF70
 	ldr r0, [r3]
 	movs r1, #0xbd
@@ -9300,7 +9300,7 @@ sub_0811EF44: @ 0x0811EF44
 	bx lr
 	.align 2, 0
 _0811EF70: .4byte 0x02039DE8
-	thumb_func_end sub_0811EF44
+	thumb_func_end HideStartSelectButtons
 
 	thumb_func_start sub_0811EF74
 sub_0811EF74: @ 0x0811EF74
@@ -10453,8 +10453,8 @@ _0811F7E0: .4byte 0x00002BE0
 _0811F7E4: .4byte 0x00002E20
 	thumb_func_end InitEasyChatPhrases
 
-	thumb_func_start sub_0811F7E8
-sub_0811F7E8: @ 0x0811F7E8
+	thumb_func_start InitEasyChatScreenWordData
+InitEasyChatScreenWordData: @ 0x0811F7E8
 	push {r4, lr}
 	ldr r4, _0811F804
 	ldr r0, _0811F808
@@ -10475,10 +10475,10 @@ _0811F80E:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811F7E8
+	thumb_func_end InitEasyChatScreenWordData
 
-	thumb_func_start sub_0811F814
-sub_0811F814: @ 0x0811F814
+	thumb_func_start FreeEasyChatScreenWordData
+FreeEasyChatScreenWordData: @ 0x0811F814
 	push {r4, lr}
 	ldr r4, _0811F82C
 	ldr r0, [r4]
@@ -10493,7 +10493,7 @@ _0811F826:
 	bx r0
 	.align 2, 0
 _0811F82C: .4byte 0x02039DEC
-	thumb_func_end sub_0811F814
+	thumb_func_end FreeEasyChatScreenWordData
 
 	thumb_func_start SetUnlockedEasyChatGroups
 SetUnlockedEasyChatGroups: @ 0x0811F830
@@ -10640,8 +10640,8 @@ _0811F936:
 	.align 2, 0
 	thumb_func_end GetUnlockedEasyChatGroupId
 
-	thumb_func_start unref_sub_811F3E0
-unref_sub_811F3E0: @ 0x0811F93C
+	thumb_func_start BufferEasyChatWordGroupName
+BufferEasyChatWordGroupName: @ 0x0811F93C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x18
@@ -10677,7 +10677,7 @@ _0811F970:
 	bx r1
 	.align 2, 0
 _0811F97C: .4byte gEasyChatData_08579ED8
-	thumb_func_end unref_sub_811F3E0
+	thumb_func_end BufferEasyChatWordGroupName
 
 	thumb_func_start GetEasyChatWordGroupName
 GetEasyChatWordGroupName: @ 0x0811F980

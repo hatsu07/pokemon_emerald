@@ -977,8 +977,8 @@ _0807F9A4: .4byte 0x03005AF0
 _0807F9A8: .4byte 0x0830F76C
 	thumb_func_end Blender_SetPlayerNamesLocal
 
-	thumb_func_start sub_0807F9AC
-sub_0807F9AC: @ 0x0807F9AC
+	thumb_func_start StartBlender
+StartBlender: @ 0x0807F9AC
 	push {r4, r5, lr}
 	movs r0, #0
 	movs r1, #0
@@ -1033,10 +1033,10 @@ _0807FA16:
 	bx r0
 	.align 2, 0
 _0807FA1C: .4byte 0x080802F1
-	thumb_func_end sub_0807F9AC
+	thumb_func_end StartBlender
 
-	thumb_func_start sub_0807FA20
-sub_0807FA20: @ 0x0807FA20
+	thumb_func_start CB2_StartBlenderLink
+CB2_StartBlenderLink: @ 0x0807FA20
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r1, _0807FA3C
@@ -1682,7 +1682,7 @@ _0807FF4E:
 _0807FF84: .4byte 0x02031F44
 _0807FF88: .4byte 0x080812B5
 _0807FF8C: .4byte 0x00000193
-	thumb_func_end sub_0807FA20
+	thumb_func_end CB2_StartBlenderLink
 
 	thumb_func_start InitBlenderBgs
 InitBlenderBgs: @ 0x0807FF90
@@ -2120,8 +2120,8 @@ _080802D2:
 	.align 2, 0
 	thumb_func_end Blender_PrintPlayerNames
 
-	thumb_func_start sub_080802F0
-sub_080802F0: @ 0x080802F0
+	thumb_func_start CB2_StartBlenderLocal
+CB2_StartBlenderLocal: @ 0x080802F0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r1, _0808030C
@@ -2589,7 +2589,7 @@ _080806CE:
 _080806D8: .4byte gBerryBlenderData_0830FB1C
 _080806DC: .4byte 0x02031F44
 _080806E0:
-	bl sub_08080814
+	bl ResetLinkCmds
 	ldr r5, _08080738
 	ldr r4, [r5]
 	adds r1, r4, #0
@@ -2724,10 +2724,10 @@ _08080804: .4byte gBerryBlenderData_0830F8DC
 _08080808: .4byte 0x02037280
 _0808080C: .4byte 0x02031F44
 _08080810: .4byte 0x00000193
-	thumb_func_end sub_080802F0
+	thumb_func_end CB2_StartBlenderLocal
 
-	thumb_func_start sub_08080814
-sub_08080814: @ 0x08080814
+	thumb_func_start ResetLinkCmds
+ResetLinkCmds: @ 0x08080814
 	push {lr}
 	ldr r3, _08080834
 	movs r0, #0
@@ -2747,7 +2747,7 @@ _0808081E:
 	.align 2, 0
 _08080834: .4byte 0x030031B0
 _08080838: .4byte 0x03003130
-	thumb_func_end sub_08080814
+	thumb_func_end ResetLinkCmds
 
 	thumb_func_start Task_OpponentMiss
 Task_OpponentMiss: @ 0x0808083C
@@ -6141,7 +6141,7 @@ _080822C0:
 	str r0, [r1]
 	cmp r0, #0x1e
 	ble _080822F8
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 _080822D6:
 	ldr r1, [r6]
 _080822D8:

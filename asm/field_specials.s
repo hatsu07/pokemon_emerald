@@ -5031,7 +5031,7 @@ sub_0813A318: @ 0x0813A318
 	strb r0, [r1]
 	ldrh r0, [r5, #0x1e]
 	movs r1, #0
-	bl sub_0813AAAC
+	bl FillFrontierExchangeCornerWindowAndItemIcon
 	ldrb r0, [r5, #0x1e]
 	movs r1, #0
 	bl sub_0813AD2C
@@ -5068,7 +5068,7 @@ sub_0813A318: @ 0x0813A318
 	str r0, [r6]
 	ldr r0, _0813A420
 	strh r4, [r0]
-	bl sub_0813A434
+	bl InitScrollableMultichoice
 	movs r3, #0
 	movs r1, #0xa
 	ldrsh r0, [r5, r1]
@@ -5139,8 +5139,8 @@ _0813A42C: .4byte 0x03005F10
 _0813A430: .4byte 0x0813A4F5
 	thumb_func_end sub_0813A318
 
-	thumb_func_start sub_0813A434
-sub_0813A434: @ 0x0813A434
+	thumb_func_start InitScrollableMultichoice
+InitScrollableMultichoice: @ 0x0813A434
 	ldr r1, _0813A468
 	ldr r0, _0813A46C
 	ldr r0, [r0]
@@ -5171,10 +5171,10 @@ sub_0813A434: @ 0x0813A434
 _0813A468: .4byte 0x03005F10
 _0813A46C: .4byte 0x0203A830
 _0813A470: .4byte 0x0813A475
-	thumb_func_end sub_0813A434
+	thumb_func_end InitScrollableMultichoice
 
-	thumb_func_start sub_0813A474
-sub_0813A474: @ 0x0813A474
+	thumb_func_start ScrollableMultichoice_MoveCursor
+ScrollableMultichoice_MoveCursor: @ 0x0813A474
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r0, #5
@@ -5208,15 +5208,15 @@ sub_0813A474: @ 0x0813A474
 	ldrh r0, [r4, #0x1e]
 	ldr r5, _0813A4F0
 	ldrh r1, [r5]
-	bl sub_0813AC90
+	bl HideFrontierExchangeCornerItemIcon
 	ldrh r0, [r4, #0x1e]
 	mov r1, sp
 	ldrh r1, [r1]
-	bl sub_0813AAAC
+	bl FillFrontierExchangeCornerWindowAndItemIcon
 	ldrb r0, [r4, #0x1e]
 	mov r1, sp
 	ldrh r1, [r1]
-	bl sub_0813AD6C
+	bl ShowBattleFrontierTutorMoveDescription
 	mov r0, sp
 	ldrh r0, [r0]
 	strh r0, [r5]
@@ -5230,7 +5230,7 @@ _0813A4E4: .4byte 0x0813A4F5
 _0813A4E8: .4byte 0x03005B60
 _0813A4EC: .4byte 0x0203A834
 _0813A4F0: .4byte 0x0203A836
-	thumb_func_end sub_0813A474
+	thumb_func_end ScrollableMultichoice_MoveCursor
 
 	thumb_func_start ScrollableMultichoice_ProcessInput
 ScrollableMultichoice_ProcessInput: @ 0x0813A4F4
@@ -5320,7 +5320,7 @@ CloseScrollableMultichoice: @ 0x0813A578
 	ldrh r0, [r4, #0x1e]
 	mov r1, sp
 	ldrh r1, [r1]
-	bl sub_0813AC90
+	bl HideFrontierExchangeCornerItemIcon
 	adds r0, r5, #0
 	bl ScrollableMultichoice_RemoveScrollArrows
 	ldrh r0, [r4, #0x24]
@@ -5856,8 +5856,8 @@ _0813A9CC: .4byte 0x00000EB8
 _0813A9D0: .4byte 0x0203A839
 	thumb_func_end sub_0813A98C
 
-	thumb_func_start sub_0813A9D4
-sub_0813A9D4: @ 0x0813A9D4
+	thumb_func_start CloseBattlePointsWindow
+CloseBattlePointsWindow: @ 0x0813A9D4
 	push {r4, lr}
 	ldr r4, _0813A9EC
 	ldrb r0, [r4]
@@ -5870,10 +5870,10 @@ sub_0813A9D4: @ 0x0813A9D4
 	bx r0
 	.align 2, 0
 _0813A9EC: .4byte 0x0203A839
-	thumb_func_end sub_0813A9D4
+	thumb_func_end CloseBattlePointsWindow
 
-	thumb_func_start sub_0813A9F0
-sub_0813A9F0: @ 0x0813A9F0
+	thumb_func_start TakeFrontierBattlePoints
+TakeFrontierBattlePoints: @ 0x0813A9F0
 	push {lr}
 	ldr r0, _0813AA08
 	ldr r0, [r0]
@@ -5896,10 +5896,10 @@ _0813AA16:
 	strh r0, [r1]
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0813A9F0
+	thumb_func_end TakeFrontierBattlePoints
 
-	thumb_func_start sub_0813AA1C
-sub_0813AA1C: @ 0x0813AA1C
+	thumb_func_start GiveFrontierBattlePoints
+GiveFrontierBattlePoints: @ 0x0813AA1C
 	push {lr}
 	ldr r0, _0813AA38
 	ldr r0, [r0]
@@ -5925,10 +5925,10 @@ _0813AA4A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0813AA1C
+	thumb_func_end GiveFrontierBattlePoints
 
-	thumb_func_start sub_0813AA50
-sub_0813AA50: @ 0x0813AA50
+	thumb_func_start GetFrontierBattlePoints
+GetFrontierBattlePoints: @ 0x0813AA50
 	ldr r0, _0813AA5C
 	ldr r0, [r0]
 	ldr r1, _0813AA60
@@ -5938,10 +5938,10 @@ sub_0813AA50: @ 0x0813AA50
 	.align 2, 0
 _0813AA5C: .4byte 0x03005AF0
 _0813AA60: .4byte 0x00000EB8
-	thumb_func_end sub_0813AA50
+	thumb_func_end GetFrontierBattlePoints
 
-	thumb_func_start sub_0813AA64
-sub_0813AA64: @ 0x0813AA64
+	thumb_func_start ShowFrontierExchangeCornerItemIconWindow
+ShowFrontierExchangeCornerItemIconWindow: @ 0x0813AA64
 	push {r4, lr}
 	ldr r4, _0813AA88
 	ldr r0, _0813AA8C
@@ -5959,10 +5959,10 @@ sub_0813AA64: @ 0x0813AA64
 	.align 2, 0
 _0813AA88: .4byte 0x0203A83A
 _0813AA8C: .4byte gFieldSpecialsData_08592B80
-	thumb_func_end sub_0813AA64
+	thumb_func_end ShowFrontierExchangeCornerItemIconWindow
 
-	thumb_func_start sub_0813AA90
-sub_0813AA90: @ 0x0813AA90
+	thumb_func_start CloseFrontierExchangeCornerItemIconWindow
+CloseFrontierExchangeCornerItemIconWindow: @ 0x0813AA90
 	push {r4, lr}
 	ldr r4, _0813AAA8
 	ldrb r0, [r4]
@@ -5975,10 +5975,10 @@ sub_0813AA90: @ 0x0813AA90
 	bx r0
 	.align 2, 0
 _0813AAA8: .4byte 0x0203A83A
-	thumb_func_end sub_0813AA90
+	thumb_func_end CloseFrontierExchangeCornerItemIconWindow
 
-	thumb_func_start sub_0813AAAC
-sub_0813AAAC: @ 0x0813AAAC
+	thumb_func_start FillFrontierExchangeCornerWindowAndItemIcon
+FillFrontierExchangeCornerWindowAndItemIcon: @ 0x0813AAAC
 	push {r4, r5, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x10
@@ -6070,7 +6070,7 @@ _0813AB34:
 	bne _0813AB78
 _0813AB64:
 	ldrh r0, [r1]
-	bl sub_0813AC20
+	bl ShowFrontierExchangeCornerItemIcon
 	b _0813AC0E
 	.align 2, 0
 _0813AB6C: .4byte gBattleFrontierExchangeServiceLargeDollTextTable
@@ -6117,7 +6117,7 @@ _0813ABA8:
 	lsls r0, r5, #1
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	bl sub_0813AC20
+	bl ShowFrontierExchangeCornerItemIcon
 	b _0813AC0E
 	.align 2, 0
 _0813ABD8: .4byte gBattleFrontierExchangeServiceVitaminTextTable
@@ -6143,7 +6143,7 @@ _0813ABE0:
 	lsls r0, r5, #1
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	bl sub_0813AC20
+	bl ShowFrontierExchangeCornerItemIcon
 _0813AC0E:
 	add sp, #0x10
 	pop {r4, r5}
@@ -6152,10 +6152,10 @@ _0813AC0E:
 	.align 2, 0
 _0813AC18: .4byte gBattleFrontierExchangeServiceHeldItemTextTable
 _0813AC1C: .4byte gFieldSpecialsData_08592BB8
-	thumb_func_end sub_0813AAAC
+	thumb_func_end FillFrontierExchangeCornerWindowAndItemIcon
 
-	thumb_func_start sub_0813AC20
-sub_0813AC20: @ 0x0813AC20
+	thumb_func_start ShowFrontierExchangeCornerItemIcon
+ShowFrontierExchangeCornerItemIcon: @ 0x0813AC20
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x10
@@ -6208,10 +6208,10 @@ _0813AC7E:
 _0813AC84: .4byte 0x0000157C
 _0813AC88: .4byte 0x0203A838
 _0813AC8C: .4byte 0x020205AC
-	thumb_func_end sub_0813AC20
+	thumb_func_end ShowFrontierExchangeCornerItemIcon
 
-	thumb_func_start sub_0813AC90
-sub_0813AC90: @ 0x0813AC90
+	thumb_func_start HideFrontierExchangeCornerItemIcon
+HideFrontierExchangeCornerItemIcon: @ 0x0813AC90
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -6240,7 +6240,7 @@ _0813ACBC:
 	.align 2, 0
 _0813ACC0: .4byte 0x0203A838
 _0813ACC4: .4byte 0x020205AC
-	thumb_func_end sub_0813AC90
+	thumb_func_end HideFrontierExchangeCornerItemIcon
 
 	thumb_func_start sub_0813ACC8
 sub_0813ACC8: @ 0x0813ACC8
@@ -6311,7 +6311,7 @@ sub_0813AD2C: @ 0x0813AD2C
 	bl SetStandardWindowBorderStyle
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_0813AD6C
+	bl ShowBattleFrontierTutorMoveDescription
 _0813AD5C:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -6321,8 +6321,8 @@ _0813AD64: .4byte 0x0203A82A
 _0813AD68: .4byte gFieldSpecialsData_08592C7C
 	thumb_func_end sub_0813AD2C
 
-	thumb_func_start sub_0813AD6C
-sub_0813AD6C: @ 0x0813AD6C
+	thumb_func_start ShowBattleFrontierTutorMoveDescription
+ShowBattleFrontierTutorMoveDescription: @ 0x0813AD6C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -6386,10 +6386,10 @@ _0813ADE4:
 	bx r0
 	.align 2, 0
 _0813ADEC: .4byte 0x08592C84
-	thumb_func_end sub_0813AD6C
+	thumb_func_end ShowBattleFrontierTutorMoveDescription
 
-	thumb_func_start sub_0813ADF0
-sub_0813ADF0: @ 0x0813ADF0
+	thumb_func_start CloseBattleFrontierTutorWindow
+CloseBattleFrontierTutorWindow: @ 0x0813ADF0
 	push {r4, lr}
 	ldr r4, _0813AE08
 	ldrb r0, [r4]
@@ -6402,7 +6402,7 @@ sub_0813ADF0: @ 0x0813ADF0
 	bx r0
 	.align 2, 0
 _0813AE08: .4byte 0x0203A82A
-	thumb_func_end sub_0813ADF0
+	thumb_func_end CloseBattleFrontierTutorWindow
 
 	thumb_func_start ScrollableMultichoice_RedrawPersistentMenu
 ScrollableMultichoice_RedrawPersistentMenu: @ 0x0813AE0C
@@ -7644,7 +7644,7 @@ _0813B7E0:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0813B7EC
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 _0813B7EC:
 	ldr r0, _0813B808
 	ldr r1, _0813B80C
@@ -7777,8 +7777,8 @@ _0813B8E0: .4byte 0x0813B8E9
 _0813B8E4: .4byte 0x03005B60
 	thumb_func_end CloseBattlePikeCurtain
 
-	thumb_func_start sub_0813B8E8
-sub_0813B8E8: @ 0x0813B8E8
+	thumb_func_start Task_CloseBattlePikeCurtain
+Task_CloseBattlePikeCurtain: @ 0x0813B8E8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7868,7 +7868,7 @@ _0813B986:
 _0813B994: .4byte 0x03005B68
 _0813B998: .4byte 0x03005AEC
 _0813B99C: .4byte 0x00000201
-	thumb_func_end sub_0813B8E8
+	thumb_func_end Task_CloseBattlePikeCurtain
 
 	thumb_func_start GetBattlePyramidHint
 GetBattlePyramidHint: @ 0x0813B9A0

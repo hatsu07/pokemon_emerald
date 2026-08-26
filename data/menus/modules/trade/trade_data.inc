@@ -3816,7 +3816,7 @@ gTradeData_083008E4: @ 0x083008E4
 	.2byte 0x0000, 0x0000, 0x000A, 0x0000, 0x0000, 0x0204, 0x0000, 0x0000
 	.2byte 0x090B, 0x0607, 0x0000, 0x0607, 0x0000, 0x0000, 0x000C, 0x0000
 	.2byte 0x0000, 0x000C, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x08300A1C: trade.s: TradeMenuMoveCursor, sub_08076DD8, sub_08077558, sub_080790C8, sub_080798E0
+	@ pret/pokeemerald-jp direct xref for 0x08300A1C: trade.s: TradeMenuMoveCursor, sub_08076DD8, sub_08077558, sub_080790C8, ShowTradePartyMonIcons
 	.globl gTradeData_08300A1C
 gTradeData_08300A1C: @ 0x08300A1C
 	@ analyzed canonical ROM range 0x08300A1C-0x08300A35
@@ -3824,7 +3824,7 @@ gTradeData_08300A1C: @ 0x08300A1C
 	@ ANALYSIS: U16_TABLE size=0x1A entries=13
 	.2byte 0x0501, 0x0508, 0x0A01, 0x0A08, 0x0F01, 0x0F08, 0x0510, 0x0517
 	.2byte 0x0A10, 0x0A17, 0x0F10, 0x0F17, 0x1217
-	@ pret/pokeemerald-jp direct xref for 0x08300A36: trade.s: sub_0807987C
+	@ pret/pokeemerald-jp direct xref for 0x08300A36: trade.s: PrintPartyLevelsAndGenders
 	.globl gTradeData_08300A36
 gTradeData_08300A36: @ 0x08300A36
 	@ analyzed canonical ROM range 0x08300A36-0x08300A4D
@@ -3832,7 +3832,7 @@ gTradeData_08300A36: @ 0x08300A36
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
 	.2byte 0x0405, 0x040C, 0x0905, 0x090C, 0x0E05, 0x0E0C, 0x0414, 0x041B
 	.2byte 0x0914, 0x091B, 0x0E14, 0x0E1B
-	@ pret/pokeemerald-jp direct xref for 0x08300A4E: trade.s: sub_0807987C
+	@ pret/pokeemerald-jp direct xref for 0x08300A4E: trade.s: PrintPartyLevelsAndGenders
 	.globl gTradeData_08300A4E
 gTradeData_08300A4E: @ 0x08300A4E
 	@ analyzed canonical ROM range 0x08300A4E-0x08300A89
@@ -3929,7 +3929,7 @@ sJPText_PressBButtonToQuit: @ 0x08300AEE
 	.space 0xd - (. - sJPText_PressBButtonToQuit)
 	.endif
 	.space 0x1, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08300AFC: trade.s: sub_08076DD8, sub_08077558, sub_080787A0, sub_08078900, sub_080799C0
+	@ pret/pokeemerald-jp direct xref for 0x08300AFC: trade.s: sub_08076DD8, sub_08077558, sub_080787A0, RedrawChooseAPokemonWindow, RedrawPartyWindow
 	.globl gTradeData_08300AFC
 gTradeData_08300AFC: @ 0x08300AFC
 	@ confirmed contiguous ROM pointer table: 6 entries from this address
@@ -3947,9 +3947,9 @@ sPointerTable_08300B28:
 	@ analyzed canonical ROM range 0x08300B28-0x08300B37
 	@ pointer/nullable table
 	.4byte gTradeData_08300AFC + 0x18 @ +0x0
-	.4byte sub_08079A38 @ +0x4
+	.4byte Task_DrawSelectionSummary @ +0x4
 	.4byte gTradeData_08300AFC + 0x21 @ +0x8
-	.4byte sub_08079A5C @ +0xC
+	.4byte Task_DrawSelectionTrade @ +0xC
 	.globl gText_Rom_300B38
 gText_Rom_300B38: @ 0x08300B38
 	.string "{COLOR}{0x02}{HIGHLIGHT}{0x01}{SHADOW}{0x03}つうしんたいきちゅう！\nしばらくおまちください{EOS}"
@@ -3960,7 +3960,7 @@ gText_Rom_300B38: @ 0x08300B38
 	.space 0x21 - (. - gText_Rom_300B38)
 	.endif
 
-	@ asm/trade.s:5988 sub_08079BD4
+	@ asm/trade.s:5988 PrintTradeMessage
 	.globl gText_Rom_300B59
 gText_Rom_300B59: @ 0x08300B59
 	.string "{COLOR}{0x02}{HIGHLIGHT}{0x01}{SHADOW}{0x03}こうかんは\nキャンセル　されました！{EOS}"
@@ -3971,7 +3971,7 @@ gText_Rom_300B59: @ 0x08300B59
 	.space 0x1c - (. - gText_Rom_300B59)
 	.endif
 
-	@ asm/trade.s:5988 sub_08079BD4
+	@ asm/trade.s:5988 PrintTradeMessage
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_300B75
 gText_Rom_300B75: @ 0x08300B75
@@ -3980,7 +3980,7 @@ gText_Rom_300B75: @ 0x08300B75
 	.error "gText_Rom_300B75 must retain its original byte length"
 	.endif
 
-	@ asm/trade.s:5988 sub_08079BD4
+	@ asm/trade.s:5988 PrintTradeMessage
 	.globl gText_Rom_300B9E
 gText_Rom_300B9E: @ 0x08300B9E
 	.string "{COLOR}{0x02}{HIGHLIGHT}{0x01}{SHADOW}{0x03}ともだちの　しゅうりょうを\nまっています……{EOS}"
@@ -3991,7 +3991,7 @@ gText_Rom_300B9E: @ 0x08300B9E
 	.space 0x20 - (. - gText_Rom_300B9E)
 	.endif
 
-	@ asm/trade.s:5988 sub_08079BD4
+	@ asm/trade.s:5988 PrintTradeMessage
 	.globl gText_Rom_300BBE
 gText_Rom_300BBE: @ 0x08300BBE
 	.string "ともだちは　ポケモンの\nこうかんを　したいようです！{EOS}"
@@ -4343,7 +4343,7 @@ sWirelessSignal_Tilemap: @ 0x0830C794
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x14
 	.byte 0x00, 0x00, 0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0xCF, 0x30, 0x08, 0x20, 0xCF
 	.byte 0x30, 0x08, 0x30, 0xCF, 0x30, 0x08
-	@ pret/pokeemerald-jp direct xref for 0x0830CF5C: trade.s: sub_0807A8AC, sub_0807ACC8
+	@ pret/pokeemerald-jp direct xref for 0x0830CF5C: trade.s: CB2_LinkTrade, sub_0807ACC8
 	.globl sPokeBallSpriteSheet
 sPokeBallSpriteSheet: @ 0x0830CF5C
 	.4byte sPokeball_Gfx
@@ -4489,12 +4489,12 @@ sSpriteSheet_GbaScreen: @ 0x0830D0B0
 	.globl sSpriteTemplate_GbaScreenFlash_Long
 sSpriteTemplate_GbaScreenFlash_Long: @ 0x0830D0B8
 	@ Canonical trade GBA-screen flash sprite template using sAnims_GbaScreen_Long.
-	rodata_sprite_template 0x15B4, 0x15B3, sOamData_GbaScreen, sAnims_GbaScreen_Long, 0, gDummySpriteAffineAnimTable, sub_0807A574
+	rodata_sprite_template 0x15B4, 0x15B3, sOamData_GbaScreen, sAnims_GbaScreen_Long, 0, gDummySpriteAffineAnimTable, SpriteCB_GbaScreen
 	@ pret/pokeemerald-jp direct xref for 0x0830D0D0: trade.s: DoTradeAnim_Wireless
 	.globl sSpriteTemplate_GbaScreenFlash_Short
 sSpriteTemplate_GbaScreenFlash_Short: @ 0x0830D0D0
 	@ Canonical trade GBA-screen flash sprite template using sAnims_GbaScreen_Short.
-	rodata_sprite_template 0x15B4, 0x15B3, sOamData_GbaScreen, sAnims_GbaScreen_Short, 0, gDummySpriteAffineAnimTable, sub_0807A574
+	rodata_sprite_template 0x15B4, 0x15B3, sOamData_GbaScreen, sAnims_GbaScreen_Short, 0, gDummySpriteAffineAnimTable, SpriteCB_GbaScreen
 	@ pret/pokeemerald-jp direct xref for 0x0830D0E8: trade.s: SpriteCB_LinkMonShadow
 	.globl sLinkMonShadow_Pal
 sLinkMonShadow_Pal: @ 0x0830D0E8
@@ -4692,7 +4692,7 @@ gTradeWindowTemplates: @ 0x0830D27C
 
 .elseif .L__inc_fragment_select_826ea214a185 == 9
 
-	@ asm/trade.s:5988 sub_08079BD4 (+1 aliases)
+	@ asm/trade.s:5988 PrintTradeMessage (+1 aliases)
 	.globl gText_Rom_5CA294
 gText_Rom_5CA294: @ 0x085CA294
 	.string "そのポケモンを　こうかんすると\nせんとうできなくなっちゃうよ！{EOS}"
@@ -4703,7 +4703,7 @@ gText_Rom_5CA294: @ 0x085CA294
 	.space 0x20 - (. - gText_Rom_5CA294)
 	.endif
 
-	@ asm/trade.s:5988 sub_08079BD4 (+3 aliases)
+	@ asm/trade.s:5988 PrintTradeMessage (+3 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5CA2B4
 gText_Rom_5CA2B4: @ 0x085CA2B4
@@ -4712,7 +4712,7 @@ gText_Rom_5CA2B4: @ 0x085CA2B4
 	.error "gText_Rom_5CA2B4 must retain its original byte length"
 	.endif
 
-	@ asm/trade.s:5988 sub_08079BD4 (+2 aliases)
+	@ asm/trade.s:5988 PrintTradeMessage (+2 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5CA2CC
 gText_Rom_5CA2CC: @ 0x085CA2CC
@@ -4721,7 +4721,7 @@ gText_Rom_5CA2CC: @ 0x085CA2CC
 	.error "gText_Rom_5CA2CC must retain its original byte length"
 	.endif
 
-	@ asm/trade.s:5988 sub_08079BD4 (+2 aliases)
+	@ asm/trade.s:5988 PrintTradeMessage (+2 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5CA2E0
 gText_Rom_5CA2E0: @ 0x085CA2E0

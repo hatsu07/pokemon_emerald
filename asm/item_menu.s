@@ -3360,8 +3360,8 @@ _081AC400: .4byte 0x03006050
 _081AC404: .4byte 0x081ABAB5
 	thumb_func_end sub_081AC354
 
-	thumb_func_start sub_081AC408
-sub_081AC408: @ 0x081AC408
+	thumb_func_start OpenContextMenu
+OpenContextMenu: @ 0x081AC408
 	push {r4, r5, lr}
 	sub sp, #0x14
 	ldr r0, _081AC424
@@ -3890,7 +3890,7 @@ _081AC8B2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081AC408
+	thumb_func_end OpenContextMenu
 
 	thumb_func_start sub_081AC8BC
 sub_081AC8BC: @ 0x081AC8BC
@@ -3997,7 +3997,7 @@ sub_081AC938: @ 0x081AC938
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081990E4
+	bl InitMenuGridDefaultCursorHeight
 	add sp, #0x14
 	pop {r3}
 	mov r8, r3
@@ -4015,7 +4015,7 @@ unknown_item_menu_type: @ 0x081AC9A8
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	adds r0, r4, #0
-	bl sub_081AC408
+	bl OpenContextMenu
 	ldr r0, _081AC9D0
 	ldr r0, [r0]
 	ldr r1, _081AC9D4
@@ -6235,7 +6235,7 @@ _081ADBF8:
 	movs r0, #4
 	strh r0, [r1]
 	adds r0, r5, #0
-	bl sub_081AC408
+	bl OpenContextMenu
 	b _081ADC38
 	.align 2, 0
 _081ADC14: .4byte 0x0203CB48
@@ -6302,8 +6302,8 @@ _081ADC90: .4byte 0x0819F929
 _081ADC94: .4byte 0x08085A31
 	thumb_func_end bag_menu_leave_maybe_3
 
-	thumb_func_start unknown_ItemMenu_Give2
-unknown_ItemMenu_Give2: @ 0x081ADC98
+	thumb_func_start ItemMenu_GiveFavorLady
+ItemMenu_GiveFavorLady: @ 0x081ADC98
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -6324,10 +6324,10 @@ unknown_ItemMenu_Give2: @ 0x081ADC98
 	.align 2, 0
 _081ADCC0: .4byte 0x0203CB48
 _081ADCC4: .4byte 0x02037290
-	thumb_func_end unknown_ItemMenu_Give2
+	thumb_func_end ItemMenu_GiveFavorLady
 
-	thumb_func_start sub_081ADCC8
-sub_081ADCC8: @ 0x081ADCC8
+	thumb_func_start CB2_FavorLadyExitBagMenu
+CB2_FavorLadyExitBagMenu: @ 0x081ADCC8
 	push {lr}
 	ldr r0, _081ADCDC
 	ldr r1, _081ADCE0
@@ -6340,10 +6340,10 @@ sub_081ADCC8: @ 0x081ADCC8
 _081ADCDC: .4byte 0x03005B0C
 _081ADCE0: .4byte 0x0818DC01
 _081ADCE4: .4byte 0x08085A31
-	thumb_func_end sub_081ADCC8
+	thumb_func_end CB2_FavorLadyExitBagMenu
 
-	thumb_func_start unknown_ItemMenu_Confirm2
-unknown_ItemMenu_Confirm2: @ 0x081ADCE8
+	thumb_func_start ItemMenu_ConfirmQuizLady
+ItemMenu_ConfirmQuizLady: @ 0x081ADCE8
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -6359,10 +6359,10 @@ unknown_ItemMenu_Confirm2: @ 0x081ADCE8
 	bx r0
 	.align 2, 0
 _081ADD08: .4byte 0x02037290
-	thumb_func_end unknown_ItemMenu_Confirm2
+	thumb_func_end ItemMenu_ConfirmQuizLady
 
-	thumb_func_start sub_081ADD0C
-sub_081ADD0C: @ 0x081ADD0C
+	thumb_func_start CB2_QuizLadyExitBagMenu
+CB2_QuizLadyExitBagMenu: @ 0x081ADD0C
 	push {lr}
 	ldr r0, _081ADD20
 	ldr r1, _081ADD24
@@ -6375,7 +6375,7 @@ sub_081ADD0C: @ 0x081ADD0C
 _081ADD20: .4byte 0x03005B0C
 _081ADD24: .4byte 0x0818E1C1
 _081ADD28: .4byte 0x08085A31
-	thumb_func_end sub_081ADD0C
+	thumb_func_end CB2_QuizLadyExitBagMenu
 
 	thumb_func_start SetupBagMenu_Textboxes
 SetupBagMenu_Textboxes: @ 0x081ADD2C

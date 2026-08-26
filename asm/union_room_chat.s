@@ -53,7 +53,7 @@ sub_0801DBF4: @ 0x0801DBF4
 	movs r1, #0xc8
 	lsls r1, r1, #1
 	adds r0, r4, r1
-	bl sub_0801ED2C
+	bl PrepareSendBuffer_Null
 	ldr r7, _0801DC4C
 	ldr r6, _0801DC50
 	adds r4, #0xb9
@@ -241,7 +241,7 @@ _0801DD9E:
 _0801DDA2:
 	movs r0, #8
 _0801DDA4:
-	bl sub_0801E9F8
+	bl SetChatFunction
 	ldr r1, [r4]
 	movs r0, #0
 	strb r0, [r1, #0x17]
@@ -266,8 +266,8 @@ _0801DDC8: .4byte 0x082C5064
 _0801DDCC: .4byte 0x02022938
 	thumb_func_end sub_0801DDC0
 
-	thumb_func_start sub_0801DDD0
-sub_0801DDD0: @ 0x0801DDD0
+	thumb_func_start Chat_Join
+Chat_Join: @ 0x0801DDD0
 	push {r4, lr}
 	ldr r4, _0801DDE8
 	ldr r0, [r4]
@@ -289,7 +289,7 @@ _0801DDF2:
 	movs r1, #0xc8
 	lsls r1, r1, #1
 	adds r0, r0, r1
-	bl sub_0801ED34
+	bl PrepareSendBuffer_Join
 	ldr r1, [r4]
 	ldrh r0, [r1, #6]
 	adds r0, #1
@@ -326,16 +326,16 @@ _0801DE3C:
 	cmp r0, #0
 	beq _0801DE4C
 	movs r0, #1
-	bl sub_0801E9F8
+	bl SetChatFunction
 _0801DE4C:
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0801DDD0
+	thumb_func_end Chat_Join
 
-	thumb_func_start sub_0801DE54
-sub_0801DE54: @ 0x0801DE54
+	thumb_func_start Chat_HandleInput
+Chat_HandleInput: @ 0x0801DE54
 	push {r4, r5, lr}
 	ldr r5, _0801DE68
 	ldr r3, [r5]
@@ -358,7 +358,7 @@ _0801DE6C:
 	cmp r0, #0
 	beq _0801DF3C
 	movs r0, #4
-	bl sub_0801E9F8
+	bl SetChatFunction
 	b _0801DF3C
 	.align 2, 0
 _0801DE88: .4byte 0x03002360
@@ -368,7 +368,7 @@ _0801DE8C:
 	cmp r0, #0
 	beq _0801DE9C
 	movs r0, #2
-	bl sub_0801E9F8
+	bl SetChatFunction
 	b _0801DF3C
 _0801DE9C:
 	ldrh r1, [r1, #0x30]
@@ -389,7 +389,7 @@ _0801DE9C:
 	b _0801DF3C
 _0801DEC0:
 	movs r0, #3
-	bl sub_0801E9F8
+	bl SetChatFunction
 	b _0801DF3C
 _0801DEC8:
 	movs r4, #1
@@ -418,10 +418,10 @@ _0801DEE4:
 	b _0801DF0E
 _0801DEFC:
 	movs r0, #5
-	bl sub_0801E9F8
+	bl SetChatFunction
 	b _0801DF3C
 _0801DF04:
-	bl sub_0801EA08
+	bl HandleDPadInput
 	cmp r0, #0
 	beq _0801DF3C
 	movs r0, #1
@@ -453,10 +453,10 @@ _0801DF3C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0801DE54
+	thumb_func_end Chat_HandleInput
 
-	thumb_func_start sub_0801DF44
-sub_0801DF44: @ 0x0801DF44
+	thumb_func_start Chat_Switch
+Chat_Switch: @ 0x0801DF44
 	push {r4, r5, r6, lr}
 	ldr r0, _0801DF5C
 	ldr r0, [r0]
@@ -572,7 +572,7 @@ _0801E02C:
 	cmp r0, #0
 	bne _0801E05E
 	movs r0, #1
-	bl sub_0801E9F8
+	bl SetChatFunction
 	b _0801E05E
 _0801E040:
 	movs r0, #0
@@ -586,15 +586,15 @@ _0801E040:
 	cmp r0, #0
 	bne _0801E05E
 	movs r0, #1
-	bl sub_0801E9F8
+	bl SetChatFunction
 _0801E05E:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0801DF44
+	thumb_func_end Chat_Switch
 
-	thumb_func_start sub_0801E064
-sub_0801E064: @ 0x0801E064
+	thumb_func_start Chat_AskQuitChatting
+Chat_AskQuitChatting: @ 0x0801E064
 	push {r4, r5, lr}
 	ldr r1, _0801E080
 	ldr r0, [r1]
@@ -678,7 +678,7 @@ _0801E10A:
 	movs r2, #0xc8
 	lsls r2, r2, #1
 	adds r0, r1, r2
-	bl sub_0801EDE0
+	bl PrepareSendBuffer_Disband
 	movs r0, #7
 	movs r1, #0
 	bl sub_0801F3FC
@@ -692,7 +692,7 @@ _0801E134:
 	movs r2, #0xc8
 	lsls r2, r2, #1
 	adds r0, r1, r2
-	bl sub_0801ED8C
+	bl PrepareSendBuffer_Leave
 	ldr r1, [r4]
 	movs r0, #4
 	strh r0, [r1, #6]
@@ -706,7 +706,7 @@ _0801E146:
 	b _0801E27C
 _0801E154:
 	movs r0, #1
-	bl sub_0801E9F8
+	bl SetChatFunction
 	b _0801E27C
 _0801E15C:
 	movs r0, #0
@@ -775,7 +775,7 @@ _0801E1D0:
 	movs r1, #0xc8
 	lsls r1, r1, #1
 	adds r0, r0, r1
-	bl sub_0801EDE0
+	bl PrepareSendBuffer_Disband
 	ldr r0, [r4]
 	movs r1, #4
 	strh r1, [r0, #6]
@@ -832,7 +832,7 @@ _0801E248:
 	bne _0801E25C
 _0801E250:
 	movs r0, #9
-	bl sub_0801E9F8
+	bl SetChatFunction
 	b _0801E27C
 	.align 2, 0
 _0801E258: .4byte 0x030031C4
@@ -858,10 +858,10 @@ _0801E27C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0801E064
+	thumb_func_end Chat_AskQuitChatting
 
-	thumb_func_start sub_0801E284
-sub_0801E284: @ 0x0801E284
+	thumb_func_start Chat_Exit
+Chat_Exit: @ 0x0801E284
 	push {r4, lr}
 	ldr r1, _0801E2A0
 	ldr r0, [r1]
@@ -930,7 +930,7 @@ _0801E30C:
 	movs r1, #0xc8
 	lsls r1, r1, #1
 	adds r0, r0, r1
-	bl sub_0801EDB8
+	bl PrepareSendBuffer_Drop
 	ldr r1, [r4]
 	b _0801E3BE
 	.align 2, 0
@@ -981,7 +981,7 @@ _0801E384:
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _0801E3E0
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 	ldr r0, _0801E3A4
 	ldr r1, [r0]
 	strh r4, [r1, #0xa]
@@ -1014,7 +1014,7 @@ _0801E3CC:
 	cmp r0, #0x95
 	bls _0801E3DC
 	movs r0, #9
-	bl sub_0801E9F8
+	bl SetChatFunction
 	b _0801E3E0
 _0801E3DC:
 	adds r0, #1
@@ -1024,10 +1024,10 @@ _0801E3E0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0801E284
+	thumb_func_end Chat_Exit
 
-	thumb_func_start sub_0801E3E8
-sub_0801E3E8: @ 0x0801E3E8
+	thumb_func_start Chat_Drop
+Chat_Drop: @ 0x0801E3E8
 	push {r4, r5, lr}
 	ldr r5, _0801E400
 	ldr r1, [r5]
@@ -1073,7 +1073,7 @@ _0801E428:
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _0801E486
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 	ldr r1, [r5]
 	strh r4, [r1, #0xa]
 	b _0801E466
@@ -1102,7 +1102,7 @@ _0801E474:
 	cmp r0, #0x95
 	bls _0801E482
 	movs r0, #9
-	bl sub_0801E9F8
+	bl SetChatFunction
 	b _0801E486
 _0801E482:
 	adds r0, #1
@@ -1111,10 +1111,10 @@ _0801E486:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0801E3E8
+	thumb_func_end Chat_Drop
 
-	thumb_func_start sub_0801E48C
-sub_0801E48C: @ 0x0801E48C
+	thumb_func_start Chat_Disbanded
+Chat_Disbanded: @ 0x0801E48C
 	push {r4, lr}
 	ldr r1, _0801E4A4
 	ldr r0, [r1]
@@ -1190,7 +1190,7 @@ _0801E514:
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _0801E580
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 	ldr r0, _0801E544
 	ldr r1, [r0]
 	strh r4, [r1, #0xa]
@@ -1223,7 +1223,7 @@ _0801E56C:
 	cmp r0, #0x95
 	bls _0801E57C
 	movs r0, #9
-	bl sub_0801E9F8
+	bl SetChatFunction
 	b _0801E580
 _0801E57C:
 	adds r0, #1
@@ -1233,10 +1233,10 @@ _0801E580:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0801E48C
+	thumb_func_end Chat_Disbanded
 
-	thumb_func_start sub_0801E588
-sub_0801E588: @ 0x0801E588
+	thumb_func_start Chat_SendMessage
+Chat_SendMessage: @ 0x0801E588
 	push {r4, lr}
 	ldr r1, _0801E5A0
 	ldr r0, [r1]
@@ -1264,7 +1264,7 @@ _0801E5BC:
 	cmp r0, #0
 	bne _0801E5D0
 	movs r0, #1
-	bl sub_0801E9F8
+	bl SetChatFunction
 	b _0801E654
 	.align 2, 0
 _0801E5CC: .4byte 0x030031C4
@@ -1273,7 +1273,7 @@ _0801E5D0:
 	movs r1, #0xc8
 	lsls r1, r1, #1
 	adds r0, r0, r1
-	bl sub_0801ED5C
+	bl PrepareSendBuffer_Chat
 	ldr r1, [r4]
 	ldrh r0, [r1, #6]
 	adds r0, #1
@@ -1303,7 +1303,7 @@ _0801E5E4:
 	.align 2, 0
 _0801E614: .4byte 0x02022938
 _0801E618:
-	bl sub_0801EC20
+	bl ResetMessageEntryBuffer
 	movs r0, #8
 	movs r1, #0
 	bl sub_0801F3FC
@@ -1330,16 +1330,16 @@ _0801E644:
 	cmp r0, #0
 	beq _0801E654
 	movs r0, #1
-	bl sub_0801E9F8
+	bl SetChatFunction
 _0801E654:
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0801E588
+	thumb_func_end Chat_SendMessage
 
-	thumb_func_start sub_0801E65C
-sub_0801E65C: @ 0x0801E65C
+	thumb_func_start Chat_Register
+Chat_Register: @ 0x0801E65C
 	push {r4, lr}
 	ldr r0, _0801E674
 	ldr r0, [r0]
@@ -1365,7 +1365,7 @@ _0801E67C: @ jump table
 	.4byte _0801E758 @ case 5
 	.4byte _0801E770 @ case 6
 _0801E698:
-	bl sub_0801EBD4
+	bl ChatMessageIsNotEmpty
 	cmp r0, #0
 	beq _0801E6B4
 	movs r0, #9
@@ -1394,7 +1394,7 @@ _0801E6C8:
 	ands r0, r1
 	cmp r0, #0
 	beq _0801E6F0
-	bl sub_0801EBF0
+	bl RegisterTextAtRow
 	movs r0, #0xb
 	movs r1, #0
 	bl sub_0801F3FC
@@ -1414,7 +1414,7 @@ _0801E6F0:
 	movs r0, #0xa
 	b _0801E77E
 _0801E6FE:
-	bl sub_0801EA08
+	bl HandleDPadInput
 	cmp r0, #0
 	beq _0801E78C
 	movs r0, #1
@@ -1453,7 +1453,7 @@ _0801E744:
 	cmp r0, #0
 	bne _0801E78C
 	movs r0, #1
-	bl sub_0801E9F8
+	bl SetChatFunction
 	b _0801E78C
 _0801E758:
 	movs r0, #0
@@ -1490,10 +1490,10 @@ _0801E78C:
 	.align 2, 0
 _0801E794: .4byte 0x03002360
 _0801E798: .4byte 0x02022938
-	thumb_func_end sub_0801E65C
+	thumb_func_end Chat_Register
 
-	thumb_func_start sub_0801E79C
-sub_0801E79C: @ 0x0801E79C
+	thumb_func_start Chat_SaveAndExit
+Chat_SaveAndExit: @ 0x0801E79C
 	push {r4, lr}
 	sub sp, #4
 	ldr r1, _0801E7B8
@@ -1669,7 +1669,7 @@ _0801E900:
 	movs r0, #0x10
 	movs r1, #0
 	bl sub_0801F3FC
-	bl sub_0801EC3C
+	bl SaveRegisteredTexts
 	ldr r0, _0801E924
 	ldr r1, [r0]
 	movs r0, #7
@@ -1776,10 +1776,10 @@ _0801E9E6:
 	.align 2, 0
 _0801E9F0: .4byte 0x02037C74
 _0801E9F4: .4byte 0x08085A31
-	thumb_func_end sub_0801E79C
+	thumb_func_end Chat_SaveAndExit
 
-	thumb_func_start sub_0801E9F8
-sub_0801E9F8: @ 0x0801E9F8
+	thumb_func_start SetChatFunction
+SetChatFunction: @ 0x0801E9F8
 	ldr r1, _0801EA04
 	ldr r1, [r1]
 	movs r2, #0
@@ -1788,10 +1788,10 @@ sub_0801E9F8: @ 0x0801E9F8
 	bx lr
 	.align 2, 0
 _0801EA04: .4byte 0x02022938
-	thumb_func_end sub_0801E9F8
+	thumb_func_end SetChatFunction
 
-	thumb_func_start sub_0801EA08
-sub_0801EA08: @ 0x0801EA08
+	thumb_func_start HandleDPadInput
+HandleDPadInput: @ 0x0801EA08
 	push {lr}
 	ldr r0, _0801EA38
 	ldrh r2, [r0, #0x30]
@@ -1888,7 +1888,7 @@ _0801EAB0:
 	bx r1
 	.align 2, 0
 _0801EAB4: .4byte gUnionRoomChatData_082C508C
-	thumb_func_end sub_0801EA08
+	thumb_func_end HandleDPadInput
 
 	thumb_func_start sub_0801EAB8
 sub_0801EAB8: @ 0x0801EAB8
@@ -1946,7 +1946,7 @@ _0801EB12:
 	strb r0, [r1, #0x14]
 	cmp r4, #0
 	beq _0801EB6A
-	bl sub_0801EC94
+	bl GetEndOfMessagePtr
 	adds r2, r0, #0
 	subs r5, #1
 	movs r0, #1
@@ -2005,7 +2005,7 @@ sub_0801EB74: @ 0x0801EB74
 	ldrb r0, [r0, #0x15]
 	cmp r0, #0
 	beq _0801EB96
-	bl sub_0801ECB8
+	bl GetLastCharOfMessagePtr
 	movs r1, #0xff
 	strb r1, [r0]
 	ldr r1, [r4]
@@ -2028,7 +2028,7 @@ sub_0801EBA0: @ 0x0801EBA0
 	ldrb r0, [r1, #0x15]
 	subs r0, #1
 	strb r0, [r1, #0x14]
-	bl sub_0801ECB8
+	bl GetLastCharOfMessagePtr
 	adds r2, r0, #0
 	ldrb r0, [r2]
 	cmp r0, #0xf9
@@ -2049,8 +2049,8 @@ _0801EBCC: .4byte 0x02022938
 _0801EBD0: .4byte gUnionRoomChatData_082C5091
 	thumb_func_end sub_0801EBA0
 
-	thumb_func_start sub_0801EBD4
-sub_0801EBD4: @ 0x0801EBD4
+	thumb_func_start ChatMessageIsNotEmpty
+ChatMessageIsNotEmpty: @ 0x0801EBD4
 	push {lr}
 	ldr r0, _0801EBE4
 	ldr r0, [r0]
@@ -2067,12 +2067,12 @@ _0801EBEA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801EBD4
+	thumb_func_end ChatMessageIsNotEmpty
 
-	thumb_func_start sub_0801EBF0
-sub_0801EBF0: @ 0x0801EBF0
+	thumb_func_start RegisterTextAtRow
+RegisterTextAtRow: @ 0x0801EBF0
 	push {r4, lr}
-	bl sub_0801EF14
+	bl GetLimitedMessageStartPtr
 	adds r1, r0, #0
 	ldr r4, _0801EC1C
 	ldr r0, [r4]
@@ -2092,10 +2092,10 @@ sub_0801EBF0: @ 0x0801EBF0
 	bx r0
 	.align 2, 0
 _0801EC1C: .4byte 0x02022938
-	thumb_func_end sub_0801EBF0
+	thumb_func_end RegisterTextAtRow
 
-	thumb_func_start sub_0801EC20
-sub_0801EC20: @ 0x0801EC20
+	thumb_func_start ResetMessageEntryBuffer
+ResetMessageEntryBuffer: @ 0x0801EC20
 	ldr r1, _0801EC38
 	ldr r2, [r1]
 	movs r0, #0xff
@@ -2109,10 +2109,10 @@ sub_0801EC20: @ 0x0801EC20
 	bx lr
 	.align 2, 0
 _0801EC38: .4byte 0x02022938
-	thumb_func_end sub_0801EC20
+	thumb_func_end ResetMessageEntryBuffer
 
-	thumb_func_start sub_0801EC3C
-sub_0801EC3C: @ 0x0801EC3C
+	thumb_func_start SaveRegisteredTexts
+SaveRegisteredTexts: @ 0x0801EC3C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2143,10 +2143,10 @@ _0801EC4E:
 _0801EC70: .4byte 0x03005AEC
 _0801EC74: .4byte 0x02022938
 _0801EC78: .4byte 0x00003C88
-	thumb_func_end sub_0801EC3C
+	thumb_func_end SaveRegisteredTexts
 
-	thumb_func_start sub_0801EC7C
-sub_0801EC7C: @ 0x0801EC7C
+	thumb_func_start GetRegisteredTextByRow
+GetRegisteredTextByRow: @ 0x0801EC7C
 	ldr r2, _0801EC90
 	lsls r1, r0, #2
 	adds r1, r1, r0
@@ -2158,10 +2158,10 @@ sub_0801EC7C: @ 0x0801EC7C
 	bx lr
 	.align 2, 0
 _0801EC90: .4byte 0x02022938
-	thumb_func_end sub_0801EC7C
+	thumb_func_end GetRegisteredTextByRow
 
-	thumb_func_start sub_0801EC94
-sub_0801EC94: @ 0x0801EC94
+	thumb_func_start GetEndOfMessagePtr
+GetEndOfMessagePtr: @ 0x0801EC94
 	push {lr}
 	ldr r0, _0801ECB4
 	ldr r0, [r0]
@@ -2181,10 +2181,10 @@ _0801ECAC:
 	bx r1
 	.align 2, 0
 _0801ECB4: .4byte 0x02022938
-	thumb_func_end sub_0801EC94
+	thumb_func_end GetEndOfMessagePtr
 
-	thumb_func_start sub_0801ECB8
-sub_0801ECB8: @ 0x0801ECB8
+	thumb_func_start GetLastCharOfMessagePtr
+GetLastCharOfMessagePtr: @ 0x0801ECB8
 	push {lr}
 	ldr r0, _0801ECE4
 	ldr r0, [r0]
@@ -2211,10 +2211,10 @@ _0801ECDC:
 	bx r1
 	.align 2, 0
 _0801ECE4: .4byte 0x02022938
-	thumb_func_end sub_0801ECB8
+	thumb_func_end GetLastCharOfMessagePtr
 
-	thumb_func_start sub_0801ECE8
-sub_0801ECE8: @ 0x0801ECE8
+	thumb_func_start GetNumOverflowCharsInMessage
+GetNumOverflowCharsInMessage: @ 0x0801ECE8
 	push {r4, lr}
 	ldr r4, _0801ED28
 	ldr r0, [r4]
@@ -2250,18 +2250,18 @@ _0801ED1C:
 	bx r1
 	.align 2, 0
 _0801ED28: .4byte 0x02022938
-	thumb_func_end sub_0801ECE8
+	thumb_func_end GetNumOverflowCharsInMessage
 
-	thumb_func_start sub_0801ED2C
-sub_0801ED2C: @ 0x0801ED2C
+	thumb_func_start PrepareSendBuffer_Null
+PrepareSendBuffer_Null: @ 0x0801ED2C
 	movs r1, #0
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_0801ED2C
+	thumb_func_end PrepareSendBuffer_Null
 
-	thumb_func_start sub_0801ED34
-sub_0801ED34: @ 0x0801ED34
+	thumb_func_start PrepareSendBuffer_Join
+PrepareSendBuffer_Join: @ 0x0801ED34
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #2
@@ -2280,10 +2280,10 @@ sub_0801ED34: @ 0x0801ED34
 	.align 2, 0
 _0801ED54: .4byte 0x03005AF0
 _0801ED58: .4byte 0x02022938
-	thumb_func_end sub_0801ED34
+	thumb_func_end PrepareSendBuffer_Join
 
-	thumb_func_start sub_0801ED5C
-sub_0801ED5C: @ 0x0801ED5C
+	thumb_func_start PrepareSendBuffer_Chat
+PrepareSendBuffer_Chat: @ 0x0801ED5C
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -2304,10 +2304,10 @@ sub_0801ED5C: @ 0x0801ED5C
 	.align 2, 0
 _0801ED84: .4byte 0x03005AF0
 _0801ED88: .4byte 0x02022938
-	thumb_func_end sub_0801ED5C
+	thumb_func_end PrepareSendBuffer_Chat
 
-	thumb_func_start sub_0801ED8C
-sub_0801ED8C: @ 0x0801ED8C
+	thumb_func_start PrepareSendBuffer_Leave
+PrepareSendBuffer_Leave: @ 0x0801ED8C
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #3
@@ -2327,10 +2327,10 @@ sub_0801ED8C: @ 0x0801ED8C
 	.align 2, 0
 _0801EDB0: .4byte 0x03005AF0
 _0801EDB4: .4byte 0x02022938
-	thumb_func_end sub_0801ED8C
+	thumb_func_end PrepareSendBuffer_Leave
 
-	thumb_func_start sub_0801EDB8
-sub_0801EDB8: @ 0x0801EDB8
+	thumb_func_start PrepareSendBuffer_Drop
+PrepareSendBuffer_Drop: @ 0x0801EDB8
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #4
@@ -2349,10 +2349,10 @@ sub_0801EDB8: @ 0x0801EDB8
 	.align 2, 0
 _0801EDD8: .4byte 0x03005AF0
 _0801EDDC: .4byte 0x02022938
-	thumb_func_end sub_0801EDB8
+	thumb_func_end PrepareSendBuffer_Drop
 
-	thumb_func_start sub_0801EDE0
-sub_0801EDE0: @ 0x0801EDE0
+	thumb_func_start PrepareSendBuffer_Disband
+PrepareSendBuffer_Disband: @ 0x0801EDE0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #5
@@ -2371,7 +2371,7 @@ sub_0801EDE0: @ 0x0801EDE0
 	.align 2, 0
 _0801EE00: .4byte 0x03005AF0
 _0801EE04: .4byte 0x02022938
-	thumb_func_end sub_0801EDE0
+	thumb_func_end PrepareSendBuffer_Disband
 
 	thumb_func_start sub_0801EE08
 sub_0801EE08: @ 0x0801EE08
@@ -2459,18 +2459,18 @@ _0801EEAA:
 	bx r1
 	thumb_func_end sub_0801EE08
 
-	thumb_func_start sub_0801EEB0
-sub_0801EEB0: @ 0x0801EEB0
+	thumb_func_start GetCurrentKeyboardPage
+GetCurrentKeyboardPage: @ 0x0801EEB0
 	ldr r0, _0801EEB8
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x10]
 	bx lr
 	.align 2, 0
 _0801EEB8: .4byte 0x02022938
-	thumb_func_end sub_0801EEB0
+	thumb_func_end GetCurrentKeyboardPage
 
-	thumb_func_start sub_0801EEBC
-sub_0801EEBC: @ 0x0801EEBC
+	thumb_func_start GetCurrentKeyboardColAndRow
+GetCurrentKeyboardColAndRow: @ 0x0801EEBC
 	ldr r2, _0801EECC
 	ldr r3, [r2]
 	ldrb r2, [r3, #0x11]
@@ -2480,30 +2480,30 @@ sub_0801EEBC: @ 0x0801EEBC
 	bx lr
 	.align 2, 0
 _0801EECC: .4byte 0x02022938
-	thumb_func_end sub_0801EEBC
+	thumb_func_end GetCurrentKeyboardColAndRow
 
-	thumb_func_start sub_0801EED0
-sub_0801EED0: @ 0x0801EED0
+	thumb_func_start GetMessageEntryBuffer
+GetMessageEntryBuffer: @ 0x0801EED0
 	ldr r0, _0801EED8
 	ldr r0, [r0]
 	adds r0, #0x1a
 	bx lr
 	.align 2, 0
 _0801EED8: .4byte 0x02022938
-	thumb_func_end sub_0801EED0
+	thumb_func_end GetMessageEntryBuffer
 
-	thumb_func_start sub_0801EEDC
-sub_0801EEDC: @ 0x0801EEDC
+	thumb_func_start GetLengthOfMessageEntry
+GetLengthOfMessageEntry: @ 0x0801EEDC
 	push {lr}
-	bl sub_0801EED0
+	bl GetMessageEntryBuffer
 	bl StringLength_Multibyte
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801EEDC
+	thumb_func_end GetLengthOfMessageEntry
 
-	thumb_func_start sub_0801EEEC
-sub_0801EEEC: @ 0x0801EEEC
+	thumb_func_start GetBufferSelectionRegion
+GetBufferSelectionRegion: @ 0x0801EEEC
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0801EF04
@@ -2526,12 +2526,12 @@ _0801EF0A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0801EEEC
+	thumb_func_end GetBufferSelectionRegion
 
-	thumb_func_start sub_0801EF14
-sub_0801EF14: @ 0x0801EF14
+	thumb_func_start GetLimitedMessageStartPtr
+GetLimitedMessageStartPtr: @ 0x0801EF14
 	push {lr}
-	bl sub_0801ECE8
+	bl GetNumOverflowCharsInMessage
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
 	ldr r0, _0801EF40
@@ -2556,12 +2556,12 @@ _0801EF3A:
 	bx r1
 	.align 2, 0
 _0801EF40: .4byte 0x02022938
-	thumb_func_end sub_0801EF14
+	thumb_func_end GetLimitedMessageStartPtr
 
-	thumb_func_start sub_0801EF44
-sub_0801EF44: @ 0x0801EF44
+	thumb_func_start GetLimitedMessageStartPos
+GetLimitedMessageStartPos: @ 0x0801EF44
 	push {r4, lr}
-	bl sub_0801ECE8
+	bl GetNumOverflowCharsInMessage
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
 	ldr r0, _0801EF7C
@@ -2592,42 +2592,42 @@ _0801EF74:
 	bx r1
 	.align 2, 0
 _0801EF7C: .4byte 0x02022938
-	thumb_func_end sub_0801EF44
+	thumb_func_end GetLimitedMessageStartPos
 
-	thumb_func_start sub_0801EF80
-sub_0801EF80: @ 0x0801EF80
+	thumb_func_start GetLastReceivedMessage
+GetLastReceivedMessage: @ 0x0801EF80
 	ldr r0, _0801EF88
 	ldr r0, [r0]
 	adds r0, #0x39
 	bx lr
 	.align 2, 0
 _0801EF88: .4byte 0x02022938
-	thumb_func_end sub_0801EF80
+	thumb_func_end GetLastReceivedMessage
 
-	thumb_func_start sub_0801EF8C
-sub_0801EF8C: @ 0x0801EF8C
+	thumb_func_start GetReceivedPlayerIndex
+GetReceivedPlayerIndex: @ 0x0801EF8C
 	ldr r0, _0801EF94
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x16]
 	bx lr
 	.align 2, 0
 _0801EF94: .4byte 0x02022938
-	thumb_func_end sub_0801EF8C
+	thumb_func_end GetReceivedPlayerIndex
 
-	thumb_func_start sub_0801EF98
-sub_0801EF98: @ 0x0801EF98
+	thumb_func_start GetTextEntryCursorPosition
+GetTextEntryCursorPosition: @ 0x0801EF98
 	ldr r0, _0801EFA0
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x15]
 	bx lr
 	.align 2, 0
 _0801EFA0: .4byte 0x02022938
-	thumb_func_end sub_0801EF98
+	thumb_func_end GetTextEntryCursorPosition
 
 	thumb_func_start sub_0801EFA4
 sub_0801EFA4: @ 0x0801EFA4
 	push {lr}
-	bl sub_0801ECB8
+	bl GetLastCharOfMessagePtr
 	ldrb r1, [r0]
 	subs r0, r1, #1
 	lsls r0, r0, #0x18
@@ -3534,7 +3534,7 @@ sub_0801F680: @ 0x0801F680
 _0801F692:
 	add r1, sp, #8
 	add r0, sp, #4
-	bl sub_0801EEEC
+	bl GetBufferSelectionRegion
 	ldr r0, [sp, #4]
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -3543,7 +3543,7 @@ _0801F692:
 	lsrs r1, r1, #0x10
 	movs r2, #0
 	bl sub_0801FF14
-	bl sub_0801EED0
+	bl GetMessageEntryBuffer
 	adds r1, r0, #0
 	movs r0, #2
 	str r0, [sp]
@@ -3596,11 +3596,11 @@ _0801F702:
 	beq _0801F77E
 	b _0801F782
 _0801F70C:
-	bl sub_0801EF44
+	bl GetLimitedMessageStartPos
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
-	bl sub_0801EF14
+	bl GetLimitedMessageStartPtr
 	adds r5, r0, #0
 	bl StringLength_Multibyte
 	adds r1, r0, #0
@@ -3681,11 +3681,11 @@ _0801F7AA:
 	beq _0801F826
 	b _0801F82A
 _0801F7B4:
-	bl sub_0801EF44
+	bl GetLimitedMessageStartPos
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
-	bl sub_0801EF14
+	bl GetLimitedMessageStartPtr
 	adds r5, r0, #0
 	bl StringLength_Multibyte
 	adds r1, r0, #0
@@ -3804,9 +3804,9 @@ _0801F8A4:
 	ldr r0, _0801F8CC
 	ldr r0, [r0]
 	ldrh r5, [r0, #0x1a]
-	bl sub_0801EF80
+	bl GetLastReceivedMessage
 	adds r4, r0, #0
-	bl sub_0801EF8C
+	bl GetReceivedPlayerIndex
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -4733,7 +4733,7 @@ sub_0801FF88: @ 0x0801FF88
 	movs r0, #2
 	movs r1, #0xff
 	bl FillWindowPixelBuffer
-	bl sub_0801EEB0
+	bl GetCurrentKeyboardPage
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
 	add r1, sp, #0xc
@@ -4787,7 +4787,7 @@ _0801FFFA:
 	ldr r4, [r7]
 	adds r4, #0x22
 	adds r0, r5, #0
-	bl sub_0801EC7C
+	bl GetRegisteredTextByRow
 	adds r1, r0, #0
 	adds r0, r4, #0
 	movs r2, #5
@@ -4921,7 +4921,7 @@ sub_080200D8: @ 0x080200D8
 	movs r2, #0xd
 	movs r3, #6
 	bl PrintMenuActionTextsAtTop
-	bl sub_0801EEB0
+	bl GetCurrentKeyboardPage
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0xd
@@ -5589,7 +5589,7 @@ _08020654: .4byte 0x02022940
 sub_08020658: @ 0x08020658
 	push {r4, r5, lr}
 	sub sp, #4
-	bl sub_0801EEB0
+	bl GetCurrentKeyboardPage
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
@@ -5597,7 +5597,7 @@ sub_08020658: @ 0x08020658
 	adds r5, #1
 	mov r0, sp
 	adds r1, r5, #0
-	bl sub_0801EEBC
+	bl GetCurrentKeyboardColAndRow
 	cmp r4, #4
 	beq _08020698
 	ldr r4, _08020694
@@ -5670,7 +5670,7 @@ _080206F4: .4byte 0x01010000
 	thumb_func_start sub_080206F8
 sub_080206F8: @ 0x080206F8
 	push {lr}
-	bl sub_0801EEB0
+	bl GetCurrentKeyboardPage
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #4
@@ -5720,7 +5720,7 @@ _08020748:
 	lsrs r0, r0, #0x10
 	cmp r0, #3
 	bls _08020778
-	bl sub_0801EEB0
+	bl GetCurrentKeyboardPage
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #4
@@ -5789,7 +5789,7 @@ _080207D0: .4byte gUnionRoomChatData_082C5DEC
 sub_080207D4: @ 0x080207D4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_0801EF98
+	bl GetTextEntryCursorPosition
 	adds r3, r0, #0
 	cmp r3, #0xf
 	bne _080207F0
@@ -5894,12 +5894,12 @@ _08020894: .4byte gUnionRoomChatData_082C5E5C
 	thumb_func_start sub_08020898
 sub_08020898: @ 0x08020898
 	push {r4, lr}
-	bl sub_0801EEB0
+	bl GetCurrentKeyboardPage
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #4
 	bne _080208D0
-	bl sub_0801EEDC
+	bl GetLengthOfMessageEntry
 	cmp r0, #0
 	beq _080208DA
 	ldr r3, _080208CC

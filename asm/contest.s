@@ -1135,7 +1135,7 @@ _080D7830:
 	bl DrawContestantWindows
 	bl FillContestantWindowBgs
 	bl SwapMoveDescAndContestTilemaps
-	bl sub_080DA884
+	bl CreateJudgeSpeechBubbleSprite
 	ldr r1, _080D78B8
 	ldr r1, [r1]
 	ldr r1, [r1]
@@ -1160,7 +1160,7 @@ _080D7830:
 	strb r2, [r4]
 	ldr r0, _080D78C8
 	strb r3, [r0]
-	bl sub_080DA828
+	bl CreateJudgeSprite
 	ldr r2, _080D78CC
 	ldrb r1, [r4]
 	adds r1, r1, r2
@@ -1563,7 +1563,7 @@ _080D7BF8:
 	adds r0, r4, #0
 	bl StringCopy
 _080D7C00:
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	ldr r4, _080D7C2C
 	ldr r1, _080D7C30
 	adds r0, r4, #0
@@ -1935,7 +1935,7 @@ _080D7F08:
 	adds r0, r4, #0
 	bl StringCopy
 _080D7F10:
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	ldr r4, _080D7F44
 	ldr r1, _080D7F48
 	adds r0, r4, #0
@@ -2120,8 +2120,8 @@ sub_080D8064: @ 0x080D8064
 	bx r0
 	thumb_func_end sub_080D8064
 
-	thumb_func_start sub_080D8090
-sub_080D8090: @ 0x080D8090
+	thumb_func_start Task_SelectedMove
+Task_SelectedMove: @ 0x080D8090
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2187,10 +2187,10 @@ _080D811A:
 	.align 2, 0
 _080D8120: .4byte 0x03005B60
 _080D8124: .4byte 0x080D8159
-	thumb_func_end sub_080D8090
+	thumb_func_end Task_SelectedMove
 
-	thumb_func_start sub_080D8128
-sub_080D8128: @ 0x080D8128
+	thumb_func_start Task_EndCommunicateMoveSelections
+Task_EndCommunicateMoveSelections: @ 0x080D8128
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2212,14 +2212,14 @@ sub_080D8128: @ 0x080D8128
 _080D814C: .4byte 0x03005B60
 _080D8150: .4byte 0x02039BD4
 _080D8154: .4byte 0x080D8159
-	thumb_func_end sub_080D8128
+	thumb_func_end Task_EndCommunicateMoveSelections
 
-	thumb_func_start sub_080D8158
-sub_080D8158: @ 0x080D8158
+	thumb_func_start Task_HideMoveSelectScreen
+Task_HideMoveSelectScreen: @ 0x080D8158
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	ldr r0, _080D81E0
 	movs r1, #0
 	strh r1, [r0]
@@ -2287,10 +2287,10 @@ _080D81F0: .4byte 0x040000D4
 _080D81F4: .4byte 0xFFFFFC00
 _080D81F8: .4byte 0x03005B60
 _080D81FC: .4byte 0x080D8201
-	thumb_func_end sub_080D8158
+	thumb_func_end Task_HideMoveSelectScreen
 
-	thumb_func_start sub_080D8200
-sub_080D8200: @ 0x080D8200
+	thumb_func_start Task_HideApplauseMeterForAppealStart
+Task_HideApplauseMeterForAppealStart: @ 0x080D8200
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2327,10 +2327,10 @@ _080D823E:
 	.align 2, 0
 _080D8244: .4byte 0x03005B60
 _080D8248: .4byte 0x080D824D
-	thumb_func_end sub_080D8200
+	thumb_func_end Task_HideApplauseMeterForAppealStart
 
-	thumb_func_start sub_080D824C
-sub_080D824C: @ 0x080D824C
+	thumb_func_start Task_WaitHideApplauseMeterForAppealStart
+Task_WaitHideApplauseMeterForAppealStart: @ 0x080D824C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -2357,10 +2357,10 @@ _080D8272:
 _080D8278: .4byte 0x02039BD4
 _080D827C: .4byte 0x03005B60
 _080D8280: .4byte 0x080D8285
-	thumb_func_end sub_080D824C
+	thumb_func_end Task_WaitHideApplauseMeterForAppealStart
 
-	thumb_func_start sub_080D8284
-sub_080D8284: @ 0x080D8284
+	thumb_func_start Task_AppealSetup
+Task_AppealSetup: @ 0x080D8284
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -2444,7 +2444,7 @@ _080D8324: .4byte 0x03005AE0
 _080D8328: .4byte 0x02039BCA
 _080D832C: .4byte 0x02039BD0
 _080D8330: .4byte 0x080D8335
-	thumb_func_end sub_080D8284
+	thumb_func_end Task_AppealSetup
 
 	thumb_func_start sub_080D8334
 sub_080D8334: @ 0x080D8334
@@ -2686,7 +2686,7 @@ _080D8582:
 _080D8598: .4byte 0x02039BD4
 _080D859C: .4byte 0x03005B60
 _080D85A0:
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	ldr r0, _080D85BC
 	mov r3, r8
 	lsls r1, r3, #2
@@ -2736,7 +2736,7 @@ _080D85CC:
 	adds r4, #0x38
 	adds r2, r2, r4
 	ldr r2, [r2]
-	bl sub_080DA8D8
+	bl CreateContestantSprite
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	ldr r2, _080D8664
@@ -2839,7 +2839,7 @@ _080D86C4:
 	strh r1, [r0, #8]
 	bl _080D98F0
 _080D86EE:
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	ldr r0, _080D8720
 	lsls r1, r6, #6
 	ldr r2, _080D8724
@@ -3321,7 +3321,7 @@ _080D8ADC:
 _080D8AEE:
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_080DAD1C
+	bl UpdateConditionStars
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080D8B18
@@ -3371,7 +3371,7 @@ _080D8B4C:
 	bl _080D98F0
 _080D8B54:
 	adds r0, r6, #0
-	bl sub_080DAEFC
+	bl DrawStatusSymbol
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080D8B66
@@ -3510,7 +3510,7 @@ _080D8C5C:
 	strh r2, [r0, #0x1c]
 	movs r1, #0x33
 	strh r1, [r0, #8]
-	bl sub_080DAFE8
+	bl DrawStatusSymbols
 	bl _080D98F0
 _080D8C74:
 	bl Contest_RunTextPrinters
@@ -3650,7 +3650,7 @@ _080D8D7E:
 	lsls r0, r7, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #1
-	bl sub_080DAD1C
+	bl UpdateConditionStars
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080D8DAC
@@ -3727,7 +3727,7 @@ _080D8E04:
 _080D8E16:
 	lsls r4, r7, #0x18
 	lsrs r0, r4, #0x18
-	bl sub_080DAEFC
+	bl DrawStatusSymbol
 	lsls r0, r0, #0x18
 	adds r6, r4, #0
 	cmp r0, #0
@@ -3814,7 +3814,7 @@ _080D8EA6:
 	cmp r0, #0
 	beq _080D8EEE
 _080D8ECC:
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	ldr r0, _080D8F00
 	lsls r1, r6, #6
 	ldr r2, _080D8F04
@@ -3897,7 +3897,7 @@ _080D8F6C:
 	lsrs r5, r4, #0x18
 	cmp r5, #0
 	beq _080D8FD4
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	asrs r0, r4, #0x18
 	cmp r0, #1
 	bne _080D8F98
@@ -3935,7 +3935,7 @@ _080D8FB4:
 _080D8FCC: .4byte 0x0824BD3E
 _080D8FD0: .4byte 0x03005B60
 _080D8FD4:
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	ldr r0, _080D9014
 	lsls r1, r6, #6
 	ldr r2, _080D9018
@@ -4081,7 +4081,7 @@ _080D90FC:
 	ands r0, r1
 	cmp r0, #0
 	beq _080D9164
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	ldr r0, _080D9150
 	lsls r1, r6, #6
 	ldr r2, _080D9154
@@ -4201,7 +4201,7 @@ _080D9202:
 	lsls r4, r4, #3
 	adds r4, r4, r0
 	strh r3, [r4, #0x1c]
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	movs r0, #0x29
 	strh r0, [r4, #8]
 	b _080D98F0
@@ -4292,7 +4292,7 @@ _080D92A6:
 	movs r3, #0
 	str r3, [sp]
 _080D92CA:
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	ldr r0, _080D931C
 	lsls r1, r6, #6
 	ldr r2, _080D9320
@@ -4668,7 +4668,7 @@ _080D95A4:
 	beq _080D95BA
 	b _080D98F0
 _080D95BA:
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	ldr r0, _080D95C8
 	mov r2, r8
 	lsls r1, r2, #2
@@ -4676,7 +4676,7 @@ _080D95BA:
 	.align 2, 0
 _080D95C8: .4byte 0x03005B60
 _080D95CC:
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	ldr r0, _080D9630
 	ldr r5, _080D9634
 	ldr r1, [r5]
@@ -4736,7 +4736,7 @@ _080D9654:
 	beq _080D965E
 	b _080D98F0
 _080D965E:
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	ldr r4, _080D9688
 	ldr r1, _080D968C
 	adds r0, r4, #0
@@ -4763,7 +4763,7 @@ _080D9694:
 	beq _080D969E
 	b _080D98F0
 _080D969E:
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	ldr r0, _080D96AC
 	mov r5, r8
 	lsls r1, r5, #2
@@ -4951,7 +4951,7 @@ _080D9814:
 	strh r1, [r0, #8]
 	b _080D98F0
 _080D9828:
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	ldr r0, _080D985C
 	lsls r1, r6, #6
 	ldr r2, _080D9860
@@ -5055,8 +5055,8 @@ _080D98F0:
 	bx r0
 	thumb_func_end sub_080D8334
 
-	thumb_func_start sub_080D9900
-sub_080D9900: @ 0x080D9900
+	thumb_func_start Task_EndWaitForLink
+Task_EndWaitForLink: @ 0x080D9900
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5073,10 +5073,10 @@ sub_080D9900: @ 0x080D9900
 	bx r0
 	.align 2, 0
 _080D9920: .4byte 0x02039BD4
-	thumb_func_end sub_080D9900
+	thumb_func_end Task_EndWaitForLink
 
-	thumb_func_start sub_080D9924
-sub_080D9924: @ 0x080D9924
+	thumb_func_start SpriteCB_MonSlideIn
+SpriteCB_MonSlideIn: @ 0x080D9924
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x24]
@@ -5103,7 +5103,7 @@ _080D994C:
 	bx r0
 	.align 2, 0
 _080D9950: .4byte 0x08007141
-	thumb_func_end sub_080D9924
+	thumb_func_end SpriteCB_MonSlideIn
 
 	thumb_func_start SpriteCB_MonSlideOut
 SpriteCB_MonSlideOut: @ 0x080D9954
@@ -5452,7 +5452,7 @@ Task_PrintRoundResultText: @ 0x080D9BBC
 	lsls r0, r0, #2
 	adds r0, r0, r2
 	ldrb r4, [r0, #0x1a]
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	ldr r0, _080D9C28
 	ldrb r1, [r5]
 	lsls r1, r1, #6
@@ -5727,7 +5727,7 @@ _080D9DF0:
 	cmp r1, #0
 	bge _080D9DF0
 	bl CalculateFinalScores
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	ldr r0, _080D9E44
 	ldrb r1, [r0]
 	movs r0, #1
@@ -6919,8 +6919,8 @@ _080DA73C: .4byte 0x02039BC6
 _080DA740: .4byte 0x02022AE0
 	thumb_func_end sub_080DA710
 
-	thumb_func_start sub_080DA744
-sub_080DA744: @ 0x080DA744
+	thumb_func_start CalculateContestantRound1Points
+CalculateContestantRound1Points: @ 0x080DA744
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -7019,10 +7019,10 @@ _080DA7E4:
 	bx r1
 	.align 2, 0
 _080DA7FC: .4byte 0x02039AA0
-	thumb_func_end sub_080DA744
+	thumb_func_end CalculateContestantRound1Points
 
-	thumb_func_start sub_080DA800
-sub_080DA800: @ 0x080DA800
+	thumb_func_start CalculateRound1Points
+CalculateRound1Points: @ 0x080DA800
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -7032,7 +7032,7 @@ _080DA80A:
 	lsls r0, r4, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, r6, #0
-	bl sub_080DA744
+	bl CalculateContestantRound1Points
 	strh r0, [r5]
 	adds r5, #2
 	adds r4, #1
@@ -7043,10 +7043,10 @@ _080DA80A:
 	bx r0
 	.align 2, 0
 _080DA824: .4byte 0x02039BA0
-	thumb_func_end sub_080DA800
+	thumb_func_end CalculateRound1Points
 
-	thumb_func_start sub_080DA828
-sub_080DA828: @ 0x080DA828
+	thumb_func_start CreateJudgeSprite
+CreateJudgeSprite: @ 0x080DA828
 	push {r4, r5, lr}
 	ldr r0, _080DA870
 	bl LoadCompressedSpriteSheet
@@ -7086,10 +7086,10 @@ _080DA874: .4byte gContest2Pal
 _080DA878: .4byte gContestData_08560B4C
 _080DA87C: .4byte 0x020205AC
 _080DA880: .4byte 0x08007141
-	thumb_func_end sub_080DA828
+	thumb_func_end CreateJudgeSprite
 
-	thumb_func_start sub_080DA884
-sub_080DA884: @ 0x080DA884
+	thumb_func_start CreateJudgeSpeechBubbleSprite
+CreateJudgeSpeechBubbleSprite: @ 0x080DA884
 	push {lr}
 	ldr r0, _080DA8C8
 	bl LoadCompressedSpriteSheet
@@ -7126,10 +7126,10 @@ _080DA8C8: .4byte gContestData_08560B6C
 _080DA8CC: .4byte gContestData_08560B74
 _080DA8D0: .4byte gContestData_08560B7C
 _080DA8D4: .4byte 0x020205AC
-	thumb_func_end sub_080DA884
+	thumb_func_end CreateJudgeSpeechBubbleSprite
 
-	thumb_func_start sub_080DA8D8
-sub_080DA8D8: @ 0x080DA8D8
+	thumb_func_start CreateContestantSprite
+CreateContestantSprite: @ 0x080DA8D8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7267,7 +7267,7 @@ _080DA9E4:
 	.align 2, 0
 _080DAA04: .4byte 0x082D2F24
 _080DAA08: .4byte 0x020205AC
-	thumb_func_end sub_080DA8D8
+	thumb_func_end CreateContestantSprite
 
 	thumb_func_start IsSpeciesNotUnown
 IsSpeciesNotUnown: @ 0x080DAA0C
@@ -7548,8 +7548,8 @@ _080DAC3C: .4byte gContestMoves
 _080DAC40: .4byte 0x085C93FF
 	thumb_func_end sub_080DAAD4
 
-	thumb_func_start sub_080DAC44
-sub_080DAC44: @ 0x080DAC44
+	thumb_func_start DrawMoveEffectSymbol
+DrawMoveEffectSymbol: @ 0x080DAC44
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7629,10 +7629,10 @@ _080DACDA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080DAC44
+	thumb_func_end DrawMoveEffectSymbol
 
-	thumb_func_start sub_080DACE8
-sub_080DACE8: @ 0x080DACE8
+	thumb_func_start DrawMoveEffectSymbols
+DrawMoveEffectSymbols: @ 0x080DACE8
 	push {r4, r5, lr}
 	movs r4, #0
 	movs r5, #0
@@ -7644,7 +7644,7 @@ _080DACEE:
 	ldrh r0, [r0, #6]
 	lsls r1, r4, #0x18
 	lsrs r1, r1, #0x18
-	bl sub_080DAC44
+	bl DrawMoveEffectSymbol
 	adds r5, #0x1c
 	adds r4, #1
 	cmp r4, #3
@@ -7654,18 +7654,18 @@ _080DACEE:
 	bx r0
 	.align 2, 0
 _080DAD10: .4byte 0x02039BD4
-	thumb_func_end sub_080DACE8
+	thumb_func_end DrawMoveEffectSymbols
 
-	thumb_func_start sub_080DAD14
-sub_080DAD14: @ 0x080DAD14
+	thumb_func_start GetStarTileOffset
+GetStarTileOffset: @ 0x080DAD14
 	ldr r0, _080DAD18
 	bx lr
 	.align 2, 0
 _080DAD18: .4byte 0x00002034
-	thumb_func_end sub_080DAD14
+	thumb_func_end GetStarTileOffset
 
-	thumb_func_start sub_080DAD1C
-sub_080DAD1C: @ 0x080DAD1C
+	thumb_func_start UpdateConditionStars
+UpdateConditionStars: @ 0x080DAD1C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7712,7 +7712,7 @@ _080DAD58:
 	asrs r4, r0, #0x18
 	cmp r5, #0x10
 	bne _080DADAC
-	bl sub_080DAD14
+	bl GetStarTileOffset
 	adds r1, r0, #0
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -7778,10 +7778,10 @@ _080DADEE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080DAD1C
+	thumb_func_end UpdateConditionStars
 
-	thumb_func_start sub_080DAE00
-sub_080DAE00: @ 0x080DAE00
+	thumb_func_start DrawConditionStars
+DrawConditionStars: @ 0x080DAE00
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7804,7 +7804,7 @@ _080DAE1A:
 	adds r4, #2
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
-	bl sub_080DAD14
+	bl GetStarTileOffset
 	adds r5, r0, #0
 	lsls r5, r5, #0x10
 	lsrs r5, r5, #0x10
@@ -7863,10 +7863,10 @@ _080DAE1A:
 	.align 2, 0
 _080DAEA4: .4byte 0x02039BC6
 _080DAEA8: .4byte 0x02039BD4
-	thumb_func_end sub_080DAE00
+	thumb_func_end DrawConditionStars
 
-	thumb_func_start sub_080DAEAC
-sub_080DAEAC: @ 0x080DAEAC
+	thumb_func_start GetStatusSymbolTileOffset
+GetStatusSymbolTileOffset: @ 0x080DAEAC
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -7908,10 +7908,10 @@ _080DAEEE:
 	lsrs r0, r0, #0x10
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080DAEAC
+	thumb_func_end GetStatusSymbolTileOffset
 
-	thumb_func_start sub_080DAEFC
-sub_080DAEFC: @ 0x080DAEFC
+	thumb_func_start DrawStatusSymbol
+DrawStatusSymbol: @ 0x080DAEFC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -7974,7 +7974,7 @@ _080DAF5E:
 _080DAF70:
 	movs r0, #2
 _080DAF72:
-	bl sub_080DAEAC
+	bl GetStatusSymbolTileOffset
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	mov r8, r0
@@ -8033,26 +8033,26 @@ _080DAFD8:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080DAEFC
+	thumb_func_end DrawStatusSymbol
 
-	thumb_func_start sub_080DAFE8
-sub_080DAFE8: @ 0x080DAFE8
+	thumb_func_start DrawStatusSymbols
+DrawStatusSymbols: @ 0x080DAFE8
 	push {r4, lr}
 	movs r4, #0
 _080DAFEC:
 	lsls r0, r4, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080DAEFC
+	bl DrawStatusSymbol
 	adds r4, #1
 	cmp r4, #3
 	ble _080DAFEC
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080DAFE8
+	thumb_func_end DrawStatusSymbols
 
-	thumb_func_start sub_080DB000
-sub_080DB000: @ 0x080DB000
+	thumb_func_start ContestClearGeneralTextWindow
+ContestClearGeneralTextWindow: @ 0x080DB000
 	push {lr}
 	movs r0, #8
 	movs r1, #0
@@ -8064,7 +8064,7 @@ sub_080DB000: @ 0x080DB000
 	bl Contest_SetBgCopyFlags
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080DB000
+	thumb_func_end ContestClearGeneralTextWindow
 
 	thumb_func_start GetChosenMove
 GetChosenMove: @ 0x080DB01C
@@ -8996,7 +8996,7 @@ ContestPrintLinkStandby: @ 0x080DB6CC
 	strh r1, [r0]
 	ldr r0, _080DB6EC
 	strh r1, [r0]
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	ldr r0, _080DB6F0
 	movs r1, #0
 	bl Contest_StartTextPrinter
@@ -11866,7 +11866,7 @@ _080DCC90:
 	ldr r1, [r0]
 	adds r0, r4, #0
 	bl StringExpandPlaceholders
-	bl sub_080DB000
+	bl ContestClearGeneralTextWindow
 	adds r0, r4, #0
 	movs r1, #1
 	bl Contest_StartTextPrinter
@@ -13447,7 +13447,7 @@ _080DD8AA:
 	adds r5, r5, r0
 	adds r6, r5, #2
 	movs r0, #3
-	bl sub_080DAEAC
+	bl GetStatusSymbolTileOffset
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
@@ -13893,7 +13893,7 @@ _080DDC46:
 	ble _080DDC46
 	bl FillContestantWindowBgs
 	bl UpdateBlendTaskContestantsData
-	bl sub_080DAE00
+	bl DrawConditionStars
 	bl DrawContestantWindows
 	movs r0, #1
 	bl ShowHideNextTurnGfx
@@ -13965,7 +13965,7 @@ _080DDCFE:
 	.align 2, 0
 _080DDD04: .4byte 0x02039BD4
 _080DDD08:
-	bl sub_080DAFE8
+	bl DrawStatusSymbols
 	bl SwapMoveDescAndContestTilemaps
 	movs r0, #0
 	strh r0, [r5, #8]

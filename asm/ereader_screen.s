@@ -343,7 +343,7 @@ _081D4666:
 	b _081D468C
 _081D466C:
 	movs r0, #0
-	bl sub_0800A7B8
+	bl SetCloseLinkCallbackAndType
 	movs r0, #5
 	strb r0, [r4]
 	b _081D468C
@@ -776,7 +776,7 @@ _081D4A10:
 	bl EReader_IsReceivedDataValid
 	strb r0, [r4, #0xe]
 	ldrb r0, [r4, #0xe]
-	bl sub_0800A7B8
+	bl SetCloseLinkCallbackAndType
 	movs r0, #0x10
 	strb r0, [r4, #8]
 	b _081D4B0A

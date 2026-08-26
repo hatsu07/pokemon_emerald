@@ -423,7 +423,7 @@ _08076EBA:
 	cmp r6, #5
 	ble _08076EBA
 	movs r0, #0
-	bl sub_08079BD4
+	bl PrintTradeMessage
 	movs r0, #0
 	bl ShowBg
 	ldr r0, _08076F1C
@@ -1824,8 +1824,8 @@ _08077ADC: .4byte 0x02037C74
 _08077AE0: .4byte 0x08077C25
 	thumb_func_end sub_08077558
 
-	thumb_func_start sub_08077AE4
-sub_08077AE4: @ 0x08077AE4
+	thumb_func_start VBlankCB_TradeMenu
+VBlankCB_TradeMenu: @ 0x08077AE4
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -1833,10 +1833,10 @@ sub_08077AE4: @ 0x08077AE4
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08077AE4
+	thumb_func_end VBlankCB_TradeMenu
 
-	thumb_func_start sub_08077AF8
-sub_08077AF8: @ 0x08077AF8
+	thumb_func_start CB_FadeToStartTrade
+CB_FadeToStartTrade: @ 0x08077AF8
 	push {r4, lr}
 	sub sp, #4
 	ldr r4, _08077B30
@@ -1867,7 +1867,7 @@ _08077B28:
 	bx r0
 	.align 2, 0
 _08077B30: .4byte 0x02031F3C
-	thumb_func_end sub_08077AF8
+	thumb_func_end CB_FadeToStartTrade
 
 	thumb_func_start CB_WaitToStartTrade
 CB_WaitToStartTrade: @ 0x08077B34
@@ -1905,7 +1905,7 @@ _08077B74: .4byte 0x02031F3C
 _08077B78: .4byte 0x0300319C
 _08077B7C:
 	movs r0, #0x20
-	bl sub_0800A7B8
+	bl SetCloseLinkCallbackAndType
 	ldr r0, [r4]
 	adds r0, #0x6f
 	movs r1, #0xd
@@ -1979,8 +1979,8 @@ _08077C20: .4byte 0x0807A8AD
 	thumb_func_start CB2_TradeMenu
 CB2_TradeMenu: @ 0x08077C24
 	push {r4, lr}
-	bl sub_08078FC0
-	bl sub_08079AFC
+	bl RunTradeMenuCallback
+	bl DoQueuedActions
 	movs r0, #0
 	bl sub_080790C8
 	movs r0, #1
@@ -2073,9 +2073,9 @@ _08077CEC:
 	movs r3, #0
 	bl LoadBgTilemap
 	movs r0, #0
-	bl sub_0807987C
+	bl PrintPartyLevelsAndGenders
 	movs r0, #1
-	bl sub_0807987C
+	bl PrintPartyLevelsAndGenders
 	movs r0, #1
 	bl CopyBgTilemapBufferToVram
 	b _08077D46
@@ -2640,8 +2640,8 @@ _080781BC: .4byte 0x08300AB1
 _080781C0: .4byte 0x06010000
 	thumb_func_end sub_08078120
 
-	thumb_func_start sub_080781C4
-sub_080781C4: @ 0x080781C4
+	thumb_func_start Leader_ReadLinkBuffer
+Leader_ReadLinkBuffer: @ 0x080781C4
 	push {r4, lr}
 	lsls r1, r1, #0x18
 	lsrs r4, r1, #0x18
@@ -2786,10 +2786,10 @@ _080782DA:
 	bx r0
 	.align 2, 0
 _080782E0: .4byte 0x02031F3C
-	thumb_func_end sub_080781C4
+	thumb_func_end Leader_ReadLinkBuffer
 
-	thumb_func_start sub_080782E4
-sub_080782E4: @ 0x080782E4
+	thumb_func_start Follower_ReadLinkBuffer
+Follower_ReadLinkBuffer: @ 0x080782E4
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r1, r1, #0x18
@@ -2836,7 +2836,7 @@ _08078334:
 	movs r3, #0x10
 	bl BeginNormalPaletteFade
 	movs r0, #4
-	bl sub_08079BD4
+	bl PrintTradeMessage
 	ldr r0, _08078354
 	ldr r0, [r0]
 	adds r0, #0x6f
@@ -2859,11 +2859,11 @@ _0807835C:
 	ldr r0, [r4]
 	adds r0, #0x35
 	ldrb r0, [r0]
-	bl sub_08079090
+	bl SetSelectedMon
 	ldr r0, [r4]
 	adds r0, #0x7e
 	ldrb r0, [r0]
-	bl sub_08079090
+	bl SetSelectedMon
 	ldr r0, [r4]
 	adds r0, #0x6f
 	movs r1, #7
@@ -2888,7 +2888,7 @@ _080783AC: .4byte 0x02031F3C
 _080783B0:
 	movs r0, #1
 _080783B2:
-	bl sub_08079BD4
+	bl PrintTradeMessage
 	ldr r0, _080783DC
 	ldr r0, [r0]
 	adds r0, #0x6f
@@ -2912,7 +2912,7 @@ _080783D4:
 	bx r0
 	.align 2, 0
 _080783DC: .4byte 0x02031F3C
-	thumb_func_end sub_080782E4
+	thumb_func_end Follower_ReadLinkBuffer
 
 	thumb_func_start Leader_HandleCommunication
 Leader_HandleCommunication: @ 0x080783E0
@@ -2955,7 +2955,7 @@ _08078400:
 	strh r1, [r0]
 	movs r0, #5
 	movs r1, #0
-	bl sub_08079A80
+	bl QueueAction
 	ldr r0, [r6]
 	adds r2, r0, #0
 	adds r2, #0x79
@@ -2972,7 +2972,7 @@ _08078448:
 	cmp r1, r0
 	bne _08078498
 	movs r0, #1
-	bl sub_08079BD4
+	bl PrintTradeMessage
 	ldr r1, [r6]
 	adds r2, r1, #0
 	adds r2, #0x80
@@ -2984,7 +2984,7 @@ _08078448:
 	strh r3, [r1]
 	movs r0, #5
 	movs r1, #0
-	bl sub_08079A80
+	bl QueueAction
 	ldr r0, [r6]
 	adds r1, r0, #0
 	adds r1, #0x7b
@@ -3010,7 +3010,7 @@ _08078498:
 	cmp r1, r0
 	bne _080784E4
 	movs r0, #5
-	bl sub_08079BD4
+	bl PrintTradeMessage
 	ldr r1, [r6]
 	adds r2, r1, #0
 	adds r2, #0x80
@@ -3022,7 +3022,7 @@ _08078498:
 	strh r3, [r1]
 	movs r0, #5
 	movs r1, #0
-	bl sub_08079A80
+	bl QueueAction
 	ldr r0, [r6]
 	adds r1, r0, #0
 	adds r1, #0x7b
@@ -3056,7 +3056,7 @@ _080784E4:
 	strh r4, [r0]
 	movs r0, #5
 	movs r1, #0
-	bl sub_08079A80
+	bl QueueAction
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r4, [sp]
@@ -3103,7 +3103,7 @@ _08078528:
 	strh r2, [r0]
 	movs r0, #5
 	movs r1, #0
-	bl sub_08079A80
+	bl QueueAction
 	ldr r0, [r5]
 	adds r0, #0x7a
 	strb r4, [r0]
@@ -3128,7 +3128,7 @@ _08078576:
 	bne _080785C0
 _0807858C:
 	movs r0, #1
-	bl sub_08079BD4
+	bl PrintTradeMessage
 	ldr r1, [r5]
 	adds r2, r1, #0
 	adds r2, #0x80
@@ -3140,7 +3140,7 @@ _0807858C:
 	strh r3, [r1]
 	movs r0, #5
 	movs r1, #0
-	bl sub_08079A80
+	bl QueueAction
 	ldr r0, [r5]
 	adds r0, #0x7a
 	strb r4, [r0]
@@ -3172,7 +3172,7 @@ _SetLinkData: @ 0x080785E0
 	strh r2, [r0, #2]
 	movs r0, #5
 	movs r1, #0
-	bl sub_08079A80
+	bl QueueAction
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -3212,11 +3212,11 @@ CB1_UpdateLink: @ 0x08078618
 	cmp r4, #0
 	bne _0807863A
 	movs r0, #0
-	bl sub_080781C4
+	bl Leader_ReadLinkBuffer
 	b _08078640
 _0807863A:
 	adds r0, r4, #0
-	bl sub_080782E4
+	bl Follower_ReadLinkBuffer
 _08078640:
 	cmp r4, #0
 	bne _08078648
@@ -3372,7 +3372,7 @@ _08078758: .4byte gTradeData_08300A1C
 sub_0807875C: @ 0x0807875C
 	push {r4, lr}
 	movs r0, #0
-	bl sub_08079BD4
+	bl PrintTradeMessage
 	ldr r4, _08078788
 	ldr r0, [r4]
 	adds r0, #0x6f
@@ -3567,10 +3567,10 @@ _080788F8: .4byte gTradeData_08300AFC
 _080788FC: .4byte 0x06010000
 	thumb_func_end sub_080787A0
 
-	thumb_func_start sub_08078900
-sub_08078900: @ 0x08078900
+	thumb_func_start RedrawChooseAPokemonWindow
+RedrawChooseAPokemonWindow: @ 0x08078900
 	push {lr}
-	bl sub_080799AC
+	bl PrintTradePartnerPartyNicknames
 	ldr r3, _08078948
 	ldr r0, [r3]
 	adds r0, #0x6f
@@ -3607,10 +3607,10 @@ _08078948: .4byte 0x02031F3C
 _0807894C: .4byte 0x020205AC
 _08078950: .4byte gTradeData_08300AFC
 _08078954: .4byte 0x06010000
-	thumb_func_end sub_08078900
+	thumb_func_end RedrawChooseAPokemonWindow
 
-	thumb_func_start sub_08078958
-sub_08078958: @ 0x08078958
+	thumb_func_start CB_ProcessSelectedMonInput
+CB_ProcessSelectedMonInput: @ 0x08078958
 	push {lr}
 	sub sp, #4
 	bl Menu_ProcessInputNoWrap
@@ -3630,7 +3630,7 @@ sub_08078958: @ 0x08078958
 _0807897A:
 	movs r0, #5
 	bl PlaySE
-	bl sub_08078900
+	bl RedrawChooseAPokemonWindow
 	b _08078A32
 _08078986:
 	str r0, [sp]
@@ -3705,7 +3705,7 @@ _08078A20:
 	movs r0, #3
 	movs r1, #7
 _08078A24:
-	bl sub_08079A80
+	bl QueueAction
 	ldr r0, _08078A38
 	ldr r0, [r0]
 	adds r0, #0x6f
@@ -3718,7 +3718,7 @@ _08078A32:
 	bx r0
 	.align 2, 0
 _08078A38: .4byte 0x02031F3C
-	thumb_func_end sub_08078958
+	thumb_func_end CB_ProcessSelectedMonInput
 
 	thumb_func_start CB_ChooseMonAfterButtonPress
 CB_ChooseMonAfterButtonPress: @ 0x08078A3C
@@ -3736,7 +3736,7 @@ CB_ChooseMonAfterButtonPress: @ 0x08078A3C
 _08078A52:
 	movs r0, #5
 	bl PlaySE
-	bl sub_08078900
+	bl RedrawChooseAPokemonWindow
 _08078A5C:
 	pop {r0}
 	bx r0
@@ -3945,7 +3945,7 @@ _08078BD8:
 _08078BDE:
 	movs r0, #3
 	movs r1, #3
-	bl sub_08079A80
+	bl QueueAction
 	ldr r0, _08078BEC
 	b _08078BFA
 	.align 2, 0
@@ -3953,7 +3953,7 @@ _08078BEC: .4byte 0x0000BBCC
 _08078BF0:
 	movs r0, #3
 	movs r1, #1
-	bl sub_08079A80
+	bl QueueAction
 	ldr r0, _08078C04
 _08078BFA:
 	movs r1, #0
@@ -3964,7 +3964,7 @@ _08078C04: .4byte 0x0000BBBB
 _08078C08:
 	movs r0, #3
 	movs r1, #8
-	bl sub_08079A80
+	bl QueueAction
 	movs r0, #1
 	b _08078C16
 _08078C14:
@@ -4022,7 +4022,7 @@ _08078C6C: .4byte 0x02031F3C
 _08078C70:
 	movs r0, #3
 	movs r1, #1
-	bl sub_08079A80
+	bl QueueAction
 	bl sub_08076BC4
 	cmp r0, #0
 	beq _08078C88
@@ -4105,7 +4105,7 @@ _08078D08:
 	b _08078D5E
 _08078D0E:
 	movs r0, #4
-	bl sub_08079BD4
+	bl PrintTradeMessage
 	ldr r0, _08078D48
 	movs r1, #0
 	bl SetLinkData
@@ -4136,7 +4136,7 @@ _08078D50: .4byte 0x02031F3C
 _08078D54:
 	movs r0, #5
 	bl PlaySE
-	bl sub_08078900
+	bl RedrawChooseAPokemonWindow
 _08078D5E:
 	pop {r0}
 	bx r0
@@ -4156,11 +4156,11 @@ CB_SetSelectedMons: @ 0x08078D64
 	ldr r0, [r4]
 	adds r0, #0x35
 	ldrb r0, [r0]
-	bl sub_08079090
+	bl SetSelectedMon
 	ldr r0, [r4]
 	adds r0, #0x7e
 	ldrb r0, [r0]
-	bl sub_08079090
+	bl SetSelectedMon
 _08078D8C:
 	ldr r0, _08078D9C
 	ldr r0, [r0]
@@ -4241,8 +4241,8 @@ _08078E14: .4byte 0x02031F3C
 _08078E18: .4byte sTradeYesNoWindowTemplate
 	thumb_func_end Wait2SecondsAndCreateYesNoMenu
 
-	thumb_func_start sub_08078E1C
-sub_08078E1C: @ 0x08078E1C
+	thumb_func_start CB_HandleTradeCanceled
+CB_HandleTradeCanceled: @ 0x08078E1C
 	push {r4, r5, r6, lr}
 	ldr r0, _08078E98
 	ldrh r1, [r0, #0x2e]
@@ -4273,9 +4273,9 @@ _08078E42:
 	cmp r6, #3
 	ble _08078E42
 	movs r0, #0
-	bl sub_080799C0
+	bl RedrawPartyWindow
 	movs r0, #1
-	bl sub_080799C0
+	bl RedrawPartyWindow
 	ldr r2, _08078E9C
 	ldr r0, [r2]
 	adds r0, #0x6f
@@ -4303,10 +4303,10 @@ _08078E90:
 _08078E98: .4byte 0x03002360
 _08078E9C: .4byte 0x02031F3C
 _08078EA0: .4byte 0x020205AC
-	thumb_func_end sub_08078E1C
+	thumb_func_end CB_HandleTradeCanceled
 
-	thumb_func_start sub_08078EA4
-sub_08078EA4: @ 0x08078EA4
+	thumb_func_start CB_InitExitCanceledTrade
+CB_InitExitCanceledTrade: @ 0x08078EA4
 	push {lr}
 	ldr r0, _08078EC0
 	ldrb r1, [r0, #7]
@@ -4325,7 +4325,7 @@ _08078EC0: .4byte 0x02037C74
 _08078EC4: .4byte 0x0300319C
 _08078EC8:
 	movs r0, #0xc
-	bl sub_0800A7B8
+	bl SetCloseLinkCallbackAndType
 _08078ECE:
 	ldr r0, _08078EDC
 	ldr r0, [r0]
@@ -4337,10 +4337,10 @@ _08078ED8:
 	bx r0
 	.align 2, 0
 _08078EDC: .4byte 0x02031F3C
-	thumb_func_end sub_08078EA4
+	thumb_func_end CB_InitExitCanceledTrade
 
-	thumb_func_start sub_08078EE0
-sub_08078EE0: @ 0x08078EE0
+	thumb_func_start CB_ExitCanceledTrade
+CB_ExitCanceledTrade: @ 0x08078EE0
 	push {lr}
 	ldr r0, _08078F1C
 	ldrb r0, [r0]
@@ -4349,7 +4349,7 @@ sub_08078EE0: @ 0x08078EE0
 	bl sub_08076BC4
 	cmp r0, #0
 	beq _08078F4E
-	bl sub_08079AD4
+	bl GetNumQueuedActions
 	cmp r0, #0
 	bne _08078F4E
 	ldr r0, _08078F20
@@ -4390,17 +4390,17 @@ _08078F54: .4byte 0x030031C4
 _08078F58: .4byte 0x02031E28
 _08078F5C: .4byte 0x02031F3C
 _08078F60: .4byte 0x08085AA9
-	thumb_func_end sub_08078EE0
+	thumb_func_end CB_ExitCanceledTrade
 
-	thumb_func_start sub_08078F64
-sub_08078F64: @ 0x08078F64
+	thumb_func_start CB_WaitToStartRfuTrade
+CB_WaitToStartRfuTrade: @ 0x08078F64
 	push {lr}
 	movs r0, #0
 	bl Rfu_SetLinkRecovery
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08078F88
-	bl sub_08079AD4
+	bl GetNumQueuedActions
 	cmp r0, #0
 	bne _08078F88
 	bl sub_0800A8D4
@@ -4414,10 +4414,10 @@ _08078F88:
 	bx r0
 	.align 2, 0
 _08078F8C: .4byte 0x02031F3C
-	thumb_func_end sub_08078F64
+	thumb_func_end CB_WaitToStartRfuTrade
 
-	thumb_func_start sub_08078F90
-sub_08078F90: @ 0x08078F90
+	thumb_func_start CB_PartnersMonWasInvalid
+CB_PartnersMonWasInvalid: @ 0x08078F90
 	push {lr}
 	ldr r0, _08078FB4
 	ldrh r1, [r0, #0x2e]
@@ -4440,10 +4440,10 @@ _08078FB0:
 _08078FB4: .4byte 0x03002360
 _08078FB8: .4byte 0x0000BBCC
 _08078FBC: .4byte 0x02031F3C
-	thumb_func_end sub_08078F90
+	thumb_func_end CB_PartnersMonWasInvalid
 
-	thumb_func_start sub_08078FC0
-sub_08078FC0: @ 0x08078FC0
+	thumb_func_start RunTradeMenuCallback
+RunTradeMenuCallback: @ 0x08078FC0
 	push {lr}
 	ldr r0, _08078FD8
 	ldr r0, [r0]
@@ -4482,7 +4482,7 @@ _08079028:
 	bl sub_080787A0
 	b _0807908C
 _0807902E:
-	bl sub_08078958
+	bl CB_ProcessSelectedMonInput
 	b _0807908C
 _08079034:
 	bl CB_ShowTradeMonSummaryScreen
@@ -4500,19 +4500,19 @@ _0807904C:
 	bl CB_PrintIsThisTradeOkay
 	b _0807908C
 _08079052:
-	bl sub_08078E1C
+	bl CB_HandleTradeCanceled
 	b _0807908C
 _08079058:
-	bl sub_08077AF8
+	bl CB_FadeToStartTrade
 	b _0807908C
 _0807905E:
 	bl CB_WaitToStartTrade
 	b _0807908C
 _08079064:
-	bl sub_08078EA4
+	bl CB_InitExitCanceledTrade
 	b _0807908C
 _0807906A:
-	bl sub_08078EE0
+	bl CB_ExitCanceledTrade
 	b _0807908C
 _08079070:
 	bl CB_StartLinkTrade
@@ -4524,17 +4524,17 @@ _0807907C:
 	bl CB_ChooseMonAfterButtonPress
 	b _0807908C
 _08079082:
-	bl sub_08078F64
+	bl CB_WaitToStartRfuTrade
 	b _0807908C
 _08079088:
-	bl sub_08078F90
+	bl CB_PartnersMonWasInvalid
 _0807908C:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08078FC0
+	thumb_func_end RunTradeMenuCallback
 
-	thumb_func_start sub_08079090
-sub_08079090: @ 0x08079090
+	thumb_func_start SetSelectedMon
+SetSelectedMon: @ 0x08079090
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -4562,7 +4562,7 @@ _080790BC:
 	bx r0
 	.align 2, 0
 _080790C4: .4byte 0x02031F3C
-	thumb_func_end sub_08079090
+	thumb_func_end SetSelectedMon
 
 	thumb_func_start sub_080790C8
 sub_080790C8: @ 0x080790C8
@@ -4791,7 +4791,7 @@ _08079184:
 	beq _08079284
 	b _08079454
 _08079284:
-	bl sub_080799AC
+	bl PrintTradePartnerPartyNicknames
 	b _08079454
 	.align 2, 0
 _0807928C: .4byte 0x020205AC
@@ -5530,8 +5530,8 @@ _0807986A:
 	.align 2, 0
 	thumb_func_end sub_08079740
 
-	thumb_func_start sub_0807987C
-sub_0807987C: @ 0x0807987C
+	thumb_func_start PrintPartyLevelsAndGenders
+PrintPartyLevelsAndGenders: @ 0x0807987C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -5581,10 +5581,10 @@ _080798CC:
 _080798D4: .4byte 0x02031F3C
 _080798D8: .4byte gTradeData_08300A36
 _080798DC: .4byte gTradeData_08300A4E
-	thumb_func_end sub_0807987C
+	thumb_func_end PrintPartyLevelsAndGenders
 
-	thumb_func_start sub_080798E0
-sub_080798E0: @ 0x080798E0
+	thumb_func_start ShowTradePartyMonIcons
+ShowTradePartyMonIcons: @ 0x080798E0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5687,10 +5687,10 @@ _08079992:
 _080799A0: .4byte 0x02031F3C
 _080799A4: .4byte 0x020205AC
 _080799A8: .4byte gTradeData_08300A1C
-	thumb_func_end sub_080798E0
+	thumb_func_end ShowTradePartyMonIcons
 
-	thumb_func_start sub_080799AC
-sub_080799AC: @ 0x080799AC
+	thumb_func_start PrintTradePartnerPartyNicknames
+PrintTradePartnerPartyNicknames: @ 0x080799AC
 	push {lr}
 	movs r0, #1
 	bl rbox_fill_rectangle
@@ -5699,10 +5699,10 @@ sub_080799AC: @ 0x080799AC
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080799AC
+	thumb_func_end PrintTradePartnerPartyNicknames
 
-	thumb_func_start sub_080799C0
-sub_080799C0: @ 0x080799C0
+	thumb_func_start RedrawPartyWindow
+RedrawPartyWindow: @ 0x080799C0
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -5725,11 +5725,11 @@ sub_080799C0: @ 0x080799C0
 	movs r0, #1
 	bl CopyBgTilemapBufferToVram
 	adds r0, r4, #0
-	bl sub_0807987C
+	bl PrintPartyLevelsAndGenders
 	adds r0, r4, #0
 	bl sub_08079690
 	adds r0, r4, #0
-	bl sub_080798E0
+	bl ShowTradePartyMonIcons
 	ldr r0, _08079A2C
 	ldr r0, [r0, #4]
 	ldr r5, _08079A30
@@ -5754,10 +5754,10 @@ _08079A28: .4byte 0x082FEDCA
 _08079A2C: .4byte gTradeData_08300AFC
 _08079A30: .4byte 0x02031F3C
 _08079A34: .4byte 0x06010000
-	thumb_func_end sub_080799C0
+	thumb_func_end RedrawPartyWindow
 
-	thumb_func_start sub_08079A38
-sub_08079A38: @ 0x08079A38
+	thumb_func_start Task_DrawSelectionSummary
+Task_DrawSelectionSummary: @ 0x08079A38
 	push {lr}
 	sub sp, #8
 	movs r0, #0x1e
@@ -5774,10 +5774,10 @@ sub_08079A38: @ 0x08079A38
 	add sp, #8
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08079A38
+	thumb_func_end Task_DrawSelectionSummary
 
-	thumb_func_start sub_08079A5C
-sub_08079A5C: @ 0x08079A5C
+	thumb_func_start Task_DrawSelectionTrade
+Task_DrawSelectionTrade: @ 0x08079A5C
 	push {lr}
 	sub sp, #8
 	movs r0, #0x1e
@@ -5794,10 +5794,10 @@ sub_08079A5C: @ 0x08079A5C
 	add sp, #8
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08079A5C
+	thumb_func_end Task_DrawSelectionTrade
 
-	thumb_func_start sub_08079A80
-sub_08079A80: @ 0x08079A80
+	thumb_func_start QueueAction
+QueueAction: @ 0x08079A80
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -5842,10 +5842,10 @@ _08079ACE:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08079A80
+	thumb_func_end QueueAction
 
-	thumb_func_start sub_08079AD4
-sub_08079AD4: @ 0x08079AD4
+	thumb_func_start GetNumQueuedActions
+GetNumQueuedActions: @ 0x08079AD4
 	push {lr}
 	movs r3, #0
 	ldr r0, _08079AF8
@@ -5866,10 +5866,10 @@ _08079AE4:
 	bx r1
 	.align 2, 0
 _08079AF8: .4byte 0x02031F3C
-	thumb_func_end sub_08079AD4
+	thumb_func_end GetNumQueuedActions
 
-	thumb_func_start sub_08079AFC
-sub_08079AFC: @ 0x08079AFC
+	thumb_func_start DoQueuedActions
+DoQueuedActions: @ 0x08079AFC
 	push {r4, r5, lr}
 	movs r4, #0
 	ldr r3, _08079B28
@@ -5930,27 +5930,27 @@ _08079B70:
 _08079B80: .4byte 0x02031F3C
 _08079B84:
 	movs r0, #0
-	bl sub_08079BD4
+	bl PrintTradeMessage
 	b _08079BB2
 _08079B8C:
 	movs r0, #2
-	bl sub_08079BD4
+	bl PrintTradeMessage
 	b _08079BB2
 _08079B94:
 	movs r0, #3
-	bl sub_08079BD4
+	bl PrintTradeMessage
 	b _08079BB2
 _08079B9C:
 	movs r0, #6
-	bl sub_08079BD4
+	bl PrintTradeMessage
 	b _08079BB2
 _08079BA4:
 	movs r0, #7
-	bl sub_08079BD4
+	bl PrintTradeMessage
 	b _08079BB2
 _08079BAC:
 	movs r0, #8
-	bl sub_08079BD4
+	bl PrintTradeMessage
 _08079BB2:
 	ldr r0, _08079BD0
 	ldr r1, [r0]
@@ -5970,10 +5970,10 @@ _08079BC4:
 	bx r0
 	.align 2, 0
 _08079BD0: .4byte 0x02031F3C
-	thumb_func_end sub_08079AFC
+	thumb_func_end DoQueuedActions
 
-	thumb_func_start sub_08079BD4
-sub_08079BD4: @ 0x08079BD4
+	thumb_func_start PrintTradeMessage
+PrintTradeMessage: @ 0x08079BD4
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -6010,7 +6010,7 @@ sub_08079BD4: @ 0x08079BD4
 	bx r0
 	.align 2, 0
 _08079C24: .4byte 0x08300BDC
-	thumb_func_end sub_08079BD4
+	thumb_func_end PrintTradeMessage
 
 	thumb_func_start sub_08079C28
 sub_08079C28: @ 0x08079C28
@@ -7266,8 +7266,8 @@ _0807A54A:
 	.align 2, 0
 	thumb_func_end SpriteCB_CableEndSending
 
-	thumb_func_start sub_0807A550
-sub_0807A550: @ 0x0807A550
+	thumb_func_start SpriteCB_CableEndReceiving
+SpriteCB_CableEndReceiving: @ 0x0807A550
 	push {lr}
 	adds r2, r0, #0
 	ldrh r1, [r2, #0x2e]
@@ -7286,10 +7286,10 @@ _0807A56E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0807A550
+	thumb_func_end SpriteCB_CableEndReceiving
 
-	thumb_func_start sub_0807A574
-sub_0807A574: @ 0x0807A574
+	thumb_func_start SpriteCB_GbaScreen
+SpriteCB_GbaScreen: @ 0x0807A574
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -7308,7 +7308,7 @@ _0807A590:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0807A574
+	thumb_func_end SpriteCB_GbaScreen
 
 	thumb_func_start sub_0807A598
 sub_0807A598: @ 0x0807A598
@@ -7378,8 +7378,8 @@ sub_0807A598: @ 0x0807A598
 _0807A624: .4byte 0x02031F40
 	thumb_func_end sub_0807A598
 
-	thumb_func_start sub_0807A628
-sub_0807A628: @ 0x0807A628
+	thumb_func_start SetTradeGpuRegs
+SetTradeGpuRegs: @ 0x0807A628
 	push {r4, lr}
 	ldr r4, _0807A670
 	ldr r0, [r4]
@@ -7420,22 +7420,22 @@ _0807A678:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0807A628
+	thumb_func_end SetTradeGpuRegs
 
-	thumb_func_start sub_0807A680
-sub_0807A680: @ 0x0807A680
+	thumb_func_start VBlankCB_TradeAnim
+VBlankCB_TradeAnim: @ 0x0807A680
 	push {lr}
-	bl sub_0807A628
+	bl SetTradeGpuRegs
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
 	bl TransferPlttBuffer
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0807A680
+	thumb_func_end VBlankCB_TradeAnim
 
-	thumb_func_start sub_0807A698
-sub_0807A698: @ 0x0807A698
+	thumb_func_start ClearLinkTimeoutTimer
+ClearLinkTimeoutTimer: @ 0x0807A698
 	push {r4, lr}
 	ldr r3, _0807A6BC
 	ldr r1, [r3]
@@ -7456,10 +7456,10 @@ sub_0807A698: @ 0x0807A698
 	bx r0
 	.align 2, 0
 _0807A6BC: .4byte 0x02031F40
-	thumb_func_end sub_0807A698
+	thumb_func_end ClearLinkTimeoutTimer
 
-	thumb_func_start sub_0807A6C0
-sub_0807A6C0: @ 0x0807A6C0
+	thumb_func_start CheckForLinkTimeout
+CheckForLinkTimeout: @ 0x0807A6C0
 	push {r4, r5, lr}
 	ldr r0, _0807A6E4
 	ldr r2, [r0]
@@ -7519,10 +7519,10 @@ _0807A720:
 	bx r0
 	.align 2, 0
 _0807A734: .4byte 0x0800AA0D
-	thumb_func_end sub_0807A6C0
+	thumb_func_end CheckForLinkTimeout
 
-	thumb_func_start sub_0807A738
-sub_0807A738: @ 0x0807A738
+	thumb_func_start TradeGetMultiplayerId
+TradeGetMultiplayerId: @ 0x0807A738
 	push {lr}
 	ldr r0, _0807A748
 	ldrb r0, [r0]
@@ -7539,10 +7539,10 @@ _0807A74C:
 _0807A754:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0807A738
+	thumb_func_end TradeGetMultiplayerId
 
-	thumb_func_start sub_0807A758
-sub_0807A758: @ 0x0807A758
+	thumb_func_start LoadTradeMonPic
+LoadTradeMonPic: @ 0x0807A758
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7699,10 +7699,10 @@ _0807A89C: .4byte 0x02024640
 _0807A8A0: .4byte 0x02031F40
 _0807A8A4: .4byte 0x020205AC
 _0807A8A8: .4byte 0x08007141
-	thumb_func_end sub_0807A758
+	thumb_func_end LoadTradeMonPic
 
-	thumb_func_start sub_0807A8AC
-sub_0807A8AC: @ 0x0807A8AC
+	thumb_func_start CB2_LinkTrade
+CB2_LinkTrade: @ 0x0807A8AC
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r1, _0807A8CC
@@ -7761,7 +7761,7 @@ _0807A91C:
 	ldr r0, _0807A9AC
 	bl SetVBlankCallback
 	bl sub_0807ABCC
-	bl sub_0807A698
+	bl ClearLinkTimeoutTimer
 	ldr r1, _0807A9B0
 	movs r0, #0x87
 	lsls r0, r0, #3
@@ -7893,10 +7893,10 @@ _0807AA46:
 _0807AA54: .4byte 0x02031F40
 _0807AA58: .4byte 0x03002360
 _0807AA5C:
-	bl sub_0807A6C0
+	bl CheckForLinkTimeout
 	b _0807AB72
 _0807AA62:
-	bl sub_0807A6C0
+	bl CheckForLinkTimeout
 	ldr r0, _0807AA88
 	ldrb r0, [r0]
 	cmp r0, #1
@@ -7931,14 +7931,14 @@ _0807AA90:
 	adds r0, #0x93
 	strb r1, [r0]
 	movs r0, #0
-	bl sub_0807A758
+	bl LoadTradeMonPic
 	b _0807AB38
 	.align 2, 0
 _0807AAB0: .4byte 0x02031F40
 _0807AAB4:
 	movs r0, #0
 	movs r1, #1
-	bl sub_0807A758
+	bl LoadTradeMonPic
 	ldr r1, _0807AAC8
 	movs r2, #0x87
 	lsls r2, r2, #3
@@ -7949,13 +7949,13 @@ _0807AAC8: .4byte 0x03002360
 _0807AACC:
 	movs r0, #1
 	movs r1, #0
-	bl sub_0807A758
+	bl LoadTradeMonPic
 	b _0807AB38
 _0807AAD6:
 	movs r0, #1
 	movs r1, #1
-	bl sub_0807A758
-	bl sub_0807ABB0
+	bl LoadTradeMonPic
+	bl LinkTradeDrawWindow
 	ldr r1, _0807AAEC
 	movs r2, #0x87
 	lsls r2, r2, #3
@@ -7991,7 +7991,7 @@ _0807AB0C:
 	.align 2, 0
 _0807AB2C: .4byte 0x03002360
 _0807AB30:
-	bl sub_0807AB9C
+	bl InitTradeSequenceBgGpuRegs
 	bl SetTradeSceneStrings
 _0807AB38:
 	ldr r1, _0807AB48
@@ -8037,10 +8037,10 @@ _0807AB72:
 _0807AB90: .4byte 0x02037C74
 _0807AB94: .4byte 0x0300319C
 _0807AB98: .4byte 0x0807E465
-	thumb_func_end sub_0807A8AC
+	thumb_func_end CB2_LinkTrade
 
-	thumb_func_start sub_0807AB9C
-sub_0807AB9C: @ 0x0807AB9C
+	thumb_func_start InitTradeSequenceBgGpuRegs
+InitTradeSequenceBgGpuRegs: @ 0x0807AB9C
 	push {lr}
 	movs r0, #5
 	bl SetTradeSequenceBgGpuRegs
@@ -8049,10 +8049,10 @@ sub_0807AB9C: @ 0x0807AB9C
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0807AB9C
+	thumb_func_end InitTradeSequenceBgGpuRegs
 
-	thumb_func_start sub_0807ABB0
-sub_0807ABB0: @ 0x0807ABB0
+	thumb_func_start LinkTradeDrawWindow
+LinkTradeDrawWindow: @ 0x0807ABB0
 	push {lr}
 	movs r0, #0
 	movs r1, #0xff
@@ -8064,7 +8064,7 @@ sub_0807ABB0: @ 0x0807ABB0
 	bl CopyWindowToVram
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0807ABB0
+	thumb_func_end LinkTradeDrawWindow
 
 	thumb_func_start sub_0807ABCC
 sub_0807ABCC: @ 0x0807ABCC
@@ -8290,24 +8290,24 @@ _0807ADE4: .4byte 0x03002360
 _0807ADE8:
 	movs r0, #0
 	movs r1, #0
-	bl sub_0807A758
+	bl LoadTradeMonPic
 	b _0807AE60
 _0807ADF2:
 	movs r0, #0
 	movs r1, #1
-	bl sub_0807A758
+	bl LoadTradeMonPic
 	b _0807AE60
 _0807ADFC:
 	movs r0, #1
 	movs r1, #0
-	bl sub_0807A758
+	bl LoadTradeMonPic
 	movs r0, #0
 	bl ShowBg
 	b _0807AE60
 _0807AE0C:
 	movs r0, #1
 	movs r1, #1
-	bl sub_0807A758
+	bl LoadTradeMonPic
 	movs r0, #0
 	movs r1, #0xff
 	bl FillWindowPixelBuffer
@@ -8365,8 +8365,8 @@ _0807AE7A:
 _0807AE98: .4byte 0x0807B045
 	thumb_func_end sub_0807ACC8
 
-	thumb_func_start sub_0807AE9C
-sub_0807AE9C: @ 0x0807AE9C
+	thumb_func_start UpdatePokedexForReceivedMon
+UpdatePokedexForReceivedMon: @ 0x0807AE9C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -8409,16 +8409,16 @@ _0807AEF0:
 	bx r0
 	.align 2, 0
 _0807AEF8: .4byte 0x02024190
-	thumb_func_end sub_0807AE9C
+	thumb_func_end UpdatePokedexForReceivedMon
 
-	thumb_func_start sub_0807AEFC
-sub_0807AEFC: @ 0x0807AEFC
+	thumb_func_start TryEnableNationalDexFromLinkPartner
+TryEnableNationalDexFromLinkPartner: @ 0x0807AEFC
 	push {lr}
 	bl GetMultiplayerId
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0807AEFC
+	thumb_func_end TryEnableNationalDexFromLinkPartner
 
 	thumb_func_start TradeMons
 TradeMons: @ 0x0807AF08
@@ -8503,12 +8503,12 @@ _0807AF9E:
 	bl GiveMailToMon2
 _0807AFB4:
 	mov r0, sb
-	bl sub_0807AE9C
+	bl UpdatePokedexForReceivedMon
 	ldr r0, _0807AFEC
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0807AFC6
-	bl sub_0807AEFC
+	bl TryEnableNationalDexFromLinkPartner
 _0807AFC6:
 	add sp, #4
 	pop {r3, r4}
@@ -13718,7 +13718,7 @@ _0807DF10: .4byte 0x02031F38
 	thumb_func_start HandleLinkDataReceive
 HandleLinkDataReceive: @ 0x0807DF14
 	push {r4, r5, r6, lr}
-	bl sub_0807A738
+	bl TradeGetMultiplayerId
 	bl GetBlockReceivedStatus
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -14450,7 +14450,7 @@ _0807E500: .4byte 0x0807E505
 	thumb_func_start CB2_WaitTradeComplete
 CB2_WaitTradeComplete: @ 0x0807E504
 	push {r4, lr}
-	bl sub_0807A738
+	bl TradeGetMultiplayerId
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	bl IsWirelessTrade
@@ -14973,7 +14973,7 @@ _0807EA04: .4byte 0x0300319C
 _0807EA08: .4byte 0x03002360
 _0807EA0C: .4byte 0x08076DB5
 _0807EA10:
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 _0807EA14:
 	ldr r1, _0807EA24
 	movs r2, #0x87

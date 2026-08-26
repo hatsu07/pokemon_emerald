@@ -4776,7 +4776,7 @@ _0817EFC6:
 	ldrh r0, [r0]
 	str r0, [sp]
 	adds r0, r6, #0
-	bl sub_080EEE7C
+	bl TryPutBattleSeminarOnAir
 	b _0817F088
 	.align 2, 0
 _0817F034: .4byte 0x02022C90

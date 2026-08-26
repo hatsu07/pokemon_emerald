@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x085CB7C6: menu_specialized.s: sub_081D2504; pokenav_unk_4.s: sub_081CCF84
+	@ pret/pokeemerald-jp direct xref for 0x085CB7C6: menu_specialized.s: GetConditionMenuMonNameAndLocString; pokenav_unk_4.s: sub_081CCF84
 	.globl gText_InParty
 gText_InParty: @ 0x085CB7C6
 	@ JP Pokenav condition-list location text used when box == TOTAL_BOXES_COUNT (party).

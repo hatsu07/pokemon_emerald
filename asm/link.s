@@ -691,7 +691,7 @@ _08009504:
 	ands r0, r1
 	cmp r0, #0
 	beq _08009512
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 _08009512:
 	ldr r0, _0800954C
 	ldrb r0, [r0]
@@ -3245,17 +3245,17 @@ _0800A7A8:
 	bx r1
 	thumb_func_end IsLinkMaster
 
-	thumb_func_start sub_0800A7AC
-sub_0800A7AC: @ 0x0800A7AC
+	thumb_func_start GetDummy2
+GetDummy2: @ 0x0800A7AC
 	ldr r0, _0800A7B4
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
 _0800A7B4: .4byte 0x03000D58
-	thumb_func_end sub_0800A7AC
+	thumb_func_end GetDummy2
 
-	thumb_func_start sub_0800A7B8
-sub_0800A7B8: @ 0x0800A7B8
+	thumb_func_start SetCloseLinkCallbackAndType
+SetCloseLinkCallbackAndType: @ 0x0800A7B8
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -3286,10 +3286,10 @@ _0800A7E8: .4byte 0x030031E0
 _0800A7EC: .4byte 0x0800A845
 _0800A7F0: .4byte 0x03003184
 _0800A7F4: .4byte 0x03003194
-	thumb_func_end sub_0800A7B8
+	thumb_func_end SetCloseLinkCallbackAndType
 
-	thumb_func_start sub_0800A7F8
-sub_0800A7F8: @ 0x0800A7F8
+	thumb_func_start SetCloseLinkCallback
+SetCloseLinkCallback: @ 0x0800A7F8
 	push {lr}
 	ldr r0, _0800A808
 	ldrb r0, [r0]
@@ -3326,10 +3326,10 @@ _0800A834:
 _0800A838: .4byte 0x0800A845
 _0800A83C: .4byte 0x03003184
 _0800A840: .4byte 0x03003194
-	thumb_func_end sub_0800A7F8
+	thumb_func_end SetCloseLinkCallback
 
-	thumb_func_start sub_0800A844
-sub_0800A844: @ 0x0800A844
+	thumb_func_start LinkCB_ReadyCloseLink
+LinkCB_ReadyCloseLink: @ 0x0800A844
 	push {lr}
 	ldr r0, _0800A860
 	ldrb r0, [r0]
@@ -3348,10 +3348,10 @@ _0800A860: .4byte 0x030041D0
 _0800A864: .4byte 0x00005FFF
 _0800A868: .4byte 0x030031E0
 _0800A86C: .4byte 0x0800A871
-	thumb_func_end sub_0800A844
+	thumb_func_end LinkCB_ReadyCloseLink
 
-	thumb_func_start sub_0800A870
-sub_0800A870: @ 0x0800A870
+	thumb_func_start LinkCB_WaitCloseLink
+LinkCB_WaitCloseLink: @ 0x0800A870
 	push {r4, lr}
 	bl GetLinkPlayerCount
 	lsls r0, r0, #0x18
@@ -3399,7 +3399,7 @@ _0800A8C4: .4byte 0x02022C90
 _0800A8C8: .4byte 0x030027E8
 _0800A8CC: .4byte 0x030031E0
 _0800A8D0: .4byte 0x03003184
-	thumb_func_end sub_0800A870
+	thumb_func_end LinkCB_WaitCloseLink
 
 	thumb_func_start sub_0800A8D4
 sub_0800A8D4: @ 0x0800A8D4

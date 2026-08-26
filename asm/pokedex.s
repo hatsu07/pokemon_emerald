@@ -6493,8 +6493,8 @@ _080BDF18: .4byte 0x020397EC
 _080BDF1C: .4byte 0x0000064A
 	thumb_func_end SpriteCB_DexListInterfaceText
 
-	thumb_func_start sub_080BDF20
-sub_080BDF20: @ 0x080BDF20
+	thumb_func_start SpriteCB_RotatingPokeBall
+SpriteCB_RotatingPokeBall: @ 0x080BDF20
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -6584,10 +6584,10 @@ _080BDFC4:
 	.align 2, 0
 _080BDFCC: .4byte 0x0000062C
 _080BDFD0: .4byte 0x082FA8CC
-	thumb_func_end sub_080BDF20
+	thumb_func_end SpriteCB_RotatingPokeBall
 
-	thumb_func_start sub_080BDFD4
-sub_080BDFD4: @ 0x080BDFD4
+	thumb_func_start SpriteCB_DexListStartMenuCursor
+SpriteCB_DexListStartMenuCursor: @ 0x080BDFD4
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r1, _080BDFF4
@@ -6672,7 +6672,7 @@ _080BE074:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080BDFD4
+	thumb_func_end SpriteCB_DexListStartMenuCursor
 
 	thumb_func_start sub_080BE07C
 sub_080BE07C: @ 0x080BE07C
@@ -7342,8 +7342,8 @@ _080BE62C: .4byte 0x03005B60
 _080BE630: .4byte 0x080BE679
 	thumb_func_end sub_080BE1C8
 
-	thumb_func_start sub_080BE634
-sub_080BE634: @ 0x080BE634
+	thumb_func_start FreeInfoScreenWindowAndBgBuffers
+FreeInfoScreenWindowAndBgBuffers: @ 0x080BE634
 	push {lr}
 	bl FreeAllWindowBuffers
 	movs r0, #0
@@ -7373,10 +7373,10 @@ _080BE672:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080BE634
+	thumb_func_end FreeInfoScreenWindowAndBgBuffers
 
-	thumb_func_start sub_080BE678
-sub_080BE678: @ 0x080BE678
+	thumb_func_start Task_HandleInfoScreenInput
+Task_HandleInfoScreenInput: @ 0x080BE678
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -7605,10 +7605,10 @@ _080BE83E:
 _080BE848: .4byte 0x03005AF0
 _080BE84C: .4byte 0x020397EC
 _080BE850: .4byte 0x0000064D
-	thumb_func_end sub_080BE678
+	thumb_func_end Task_HandleInfoScreenInput
 
-	thumb_func_start sub_080BE854
-sub_080BE854: @ 0x080BE854
+	thumb_func_start Task_SwitchScreensFromInfoScreen
+Task_SwitchScreensFromInfoScreen: @ 0x080BE854
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -7660,10 +7660,10 @@ _080BE8B0:
 	bx r0
 	.align 2, 0
 _080BE8B8: .4byte 0x080BF0C9
-	thumb_func_end sub_080BE854
+	thumb_func_end Task_SwitchScreensFromInfoScreen
 
-	thumb_func_start sub_080BE8BC
-sub_080BE8BC: @ 0x080BE8BC
+	thumb_func_start Task_LoadInfoScreenWaitForFade
+Task_LoadInfoScreenWaitForFade: @ 0x080BE8BC
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -7690,10 +7690,10 @@ _080BE8E2:
 _080BE8E8: .4byte 0x02037C74
 _080BE8EC: .4byte 0x03005B60
 _080BE8F0: .4byte 0x080BE1C9
-	thumb_func_end sub_080BE8BC
+	thumb_func_end Task_LoadInfoScreenWaitForFade
 
-	thumb_func_start sub_080BE8F4
-sub_080BE8F4: @ 0x080BE8F4
+	thumb_func_start Task_ExitInfoScreen
+Task_ExitInfoScreen: @ 0x080BE8F4
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -7710,7 +7710,7 @@ sub_080BE8F4: @ 0x080BE8F4
 	adds r1, r1, r0
 	ldrh r0, [r1, #0x10]
 	bl FreeAndDestroyMonPicSprite
-	bl sub_080BE634
+	bl FreeInfoScreenWindowAndBgBuffers
 	adds r0, r4, #0
 	bl DestroyTask
 _080BE920:
@@ -7720,10 +7720,10 @@ _080BE920:
 	.align 2, 0
 _080BE928: .4byte 0x02037C74
 _080BE92C: .4byte 0x03005B60
-	thumb_func_end sub_080BE8F4
+	thumb_func_end Task_ExitInfoScreen
 
-	thumb_func_start sub_080BE930
-sub_080BE930: @ 0x080BE930
+	thumb_func_start Task_LoadAreaScreen
+Task_LoadAreaScreen: @ 0x080BE930
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -7838,10 +7838,10 @@ _080BEA28: .4byte 0x0000064E
 _080BEA2C: .4byte 0x03005E14
 _080BEA30: .4byte 0x03005B60
 _080BEA34: .4byte 0x080BEA39
-	thumb_func_end sub_080BE930
+	thumb_func_end Task_LoadAreaScreen
 
-	thumb_func_start sub_080BEA38
-sub_080BEA38: @ 0x080BEA38
+	thumb_func_start Task_WaitForAreaScreenInput
+Task_WaitForAreaScreenInput: @ 0x080BEA38
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -7867,10 +7867,10 @@ _080BEA60: .4byte 0x020397EC
 _080BEA64: .4byte 0x0000064E
 _080BEA68: .4byte 0x03005B60
 _080BEA6C: .4byte 0x080BEA71
-	thumb_func_end sub_080BEA38
+	thumb_func_end Task_WaitForAreaScreenInput
 
-	thumb_func_start sub_080BEA70
-sub_080BEA70: @ 0x080BEA70
+	thumb_func_start Task_SwitchScreensFromAreaScreen
+Task_SwitchScreensFromAreaScreen: @ 0x080BEA70
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -7918,7 +7918,7 @@ _080BEAC6:
 	.align 2, 0
 _080BEACC: .4byte 0x03005B60
 _080BEAD0: .4byte 0x080BEAD5
-	thumb_func_end sub_080BEA70
+	thumb_func_end Task_SwitchScreensFromAreaScreen
 
 	thumb_func_start sub_080BEAD4
 sub_080BEAD4: @ 0x080BEAD4
@@ -9009,8 +9009,8 @@ _080BF464: .4byte 0x03005B60
 _080BF468: .4byte 0x080BF46D
 	thumb_func_end sub_080BF0C8
 
-	thumb_func_start sub_080BF46C
-sub_080BF46C: @ 0x080BF46C
+	thumb_func_start Task_HandleSizeScreenInput
+Task_HandleSizeScreenInput: @ 0x080BF46C
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -9102,10 +9102,10 @@ _080BF524: .4byte 0x020397EC
 _080BF528: .4byte 0x0000064E
 _080BF52C: .4byte 0x03005B60
 _080BF530: .4byte 0x080BF535
-	thumb_func_end sub_080BF46C
+	thumb_func_end Task_HandleSizeScreenInput
 
-	thumb_func_start sub_080BF534
-sub_080BF534: @ 0x080BF534
+	thumb_func_start Task_SwitchScreensFromSizeScreen
+Task_SwitchScreensFromSizeScreen: @ 0x080BF534
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -9152,7 +9152,7 @@ _080BF58C:
 	bx r0
 	.align 2, 0
 _080BF594: .4byte 0x080BEAD5
-	thumb_func_end sub_080BF534
+	thumb_func_end Task_SwitchScreensFromSizeScreen
 
 	thumb_func_start LoadScreenSelectBarMain
 LoadScreenSelectBarMain: @ 0x080BF598

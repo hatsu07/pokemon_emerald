@@ -34,7 +34,7 @@ sVsLetter_V_SpriteTemplate:
 	.4byte gDummySpriteAnimTable @ gDummySpriteAnimTable
 	.4byte 0
 	.4byte sVsLetterAffineAnimTable
-	.4byte sub_080387B4 @ SpriteCB_VsLetterDummy (Thumb)
+	.4byte SpriteCB_VsLetterDummy @ SpriteCB_VsLetterDummy (Thumb)
 
 	.globl sVsLetter_S_SpriteTemplate
 sVsLetter_S_SpriteTemplate:
@@ -43,7 +43,7 @@ sVsLetter_S_SpriteTemplate:
 	.4byte gDummySpriteAnimTable @ gDummySpriteAnimTable
 	.4byte 0
 	.4byte sVsLetterAffineAnimTable
-	.4byte sub_080387B4 @ SpriteCB_VsLetterDummy (Thumb)
+	.4byte SpriteCB_VsLetterDummy @ SpriteCB_VsLetterDummy (Thumb)
 
 	.globl sVsLettersSpriteSheet
 sVsLettersSpriteSheet:

@@ -738,8 +738,8 @@ _08152BEC:
 	.align 2, 0
 	thumb_func_end ClearSaveData_2
 
-	thumb_func_start sub_08152BFC
-sub_08152BFC: @ 0x08152BFC
+	thumb_func_start CopySectorSignatureByte
+CopySectorSignatureByte: @ 0x08152BFC
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	ldr r6, _08152C58
@@ -807,10 +807,10 @@ _08152C84:
 	.align 2, 0
 _08152C8C: .4byte 0x03005F38
 _08152C90: .4byte 0x03005F34
-	thumb_func_end sub_08152BFC
+	thumb_func_end CopySectorSignatureByte
 
-	thumb_func_start sub_08152C94
-sub_08152C94: @ 0x08152C94
+	thumb_func_start WriteSectorSignatureByte
+WriteSectorSignatureByte: @ 0x08152C94
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	ldr r6, _08152CE8
@@ -874,10 +874,10 @@ _08152D10:
 	.align 2, 0
 _08152D18: .4byte 0x03005F38
 _08152D1C: .4byte 0x03005F34
-	thumb_func_end sub_08152C94
+	thumb_func_end WriteSectorSignatureByte
 
-	thumb_func_start sub_08152D20
-sub_08152D20: @ 0x08152D20
+	thumb_func_start TryLoadSaveSlot
+TryLoadSaveSlot: @ 0x08152D20
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	lsls r0, r0, #0x10
@@ -901,17 +901,17 @@ _08152D44:
 	lsrs r5, r0, #0x18
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_08152D60
+	bl CopySaveSlotData
 _08152D56:
 	adds r0, r5, #0
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08152D20
+	thumb_func_end TryLoadSaveSlot
 
-	thumb_func_start sub_08152D60
-sub_08152D60: @ 0x08152D60
+	thumb_func_start CopySaveSlotData
+CopySaveSlotData: @ 0x08152D60
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1000,7 +1000,7 @@ _08152E08: .4byte 0x03005F30
 _08152E0C: .4byte 0x00000FF8
 _08152E10: .4byte 0x08012025
 _08152E14: .4byte 0x00000FF6
-	thumb_func_end sub_08152D60
+	thumb_func_end CopySaveSlotData
 
 	thumb_func_start GetSaveValidStatus
 GetSaveValidStatus: @ 0x08152E18
@@ -1676,7 +1676,7 @@ LinkFullSave_SetLastSectorSignature: @ 0x08153344
 	push {lr}
 	ldr r1, _08153364
 	movs r0, #0xe
-	bl sub_08152BFC
+	bl CopySectorSignatureByte
 	ldr r0, _08153368
 	ldr r0, [r0]
 	cmp r0, #0
@@ -1745,7 +1745,7 @@ CheckSaveFile: @ 0x081533B0
 	bl HandleReplaceSectorAndVerify
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08152C94
+	bl WriteSectorSignatureByte
 	b _081533EE
 	.align 2, 0
 _081533DC: .4byte 0x03005F48
@@ -1753,7 +1753,7 @@ _081533E0: .4byte 0x03005F60
 _081533E4:
 	ldr r1, _08153404
 	adds r0, r5, #0
-	bl sub_08152C94
+	bl WriteSectorSignatureByte
 	movs r6, #1
 _081533EE:
 	ldr r0, _08153408
@@ -1798,7 +1798,7 @@ _0815342C:
 _08153438:
 	ldr r0, _08153454
 	ldr r1, _08153458
-	bl sub_08152D20
+	bl TryLoadSaveSlot
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	bl LoadSerializedGame

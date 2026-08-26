@@ -131,13 +131,13 @@ gContestData_08560B2C: @ 0x08560B2C
 	.4byte SpriteCallbackDummy @ +0x14
 	.4byte 0xC0000000 @ +0x18
 	.4byte 0x00002C00 @ +0x1C
-	@ pret/pokeemerald-jp direct xref for 0x08560B4C: contest.s: sub_080DA828
+	@ pret/pokeemerald-jp direct xref for 0x08560B4C: contest.s: CreateJudgeSprite
 	.globl gContestData_08560B4C
 gContestData_08560B4C: @ 0x08560B4C
 	@ analyzed canonical ROM range 0x08560B4C-0x08560B63
 sSpriteTemplate_08560B4C: @ 0x08560B4C
 	rodata_sprite_template 0x4E21, 0x4E21, 0x08560B44, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x08560B64: contest.s: sub_080DA828
+	@ pret/pokeemerald-jp direct xref for 0x08560B64: contest.s: CreateJudgeSprite
 	.globl gContestData_08560B64
 gContestData_08560B64: @ 0x08560B64
 	@ analyzed canonical ROM range 0x08560B64-0x08560B6B
@@ -147,7 +147,7 @@ gContestData_08560B64: @ 0x08560B64
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08560B68 parent=gContestData_08560B64 sheetSize=0x800 tag=0x4E21
 	@ ANALYSIS: SOURCE_RANGE addr=0x08560B68 size=0x4
 	.2byte 0x800, 0x4E21 @ size, tag
-	@ pret/pokeemerald-jp direct xref for 0x08560B6C: contest.s: sub_080DA884
+	@ pret/pokeemerald-jp direct xref for 0x08560B6C: contest.s: CreateJudgeSpeechBubbleSprite
 	.globl gContestData_08560B6C
 gContestData_08560B6C: @ 0x08560B6C
 	@ analyzed canonical ROM range 0x08560B6C-0x08560B73
@@ -157,7 +157,7 @@ gContestData_08560B6C: @ 0x08560B6C
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08560B70 parent=gContestData_08560B6C sheetSize=0x380 tag=0xABE0
 	@ ANALYSIS: SOURCE_RANGE addr=0x08560B70 size=0x4
 	.2byte 0x380, 0xABE0 @ size, tag
-	@ pret/pokeemerald-jp direct xref for 0x08560B74: contest.s: sub_080DA884
+	@ pret/pokeemerald-jp direct xref for 0x08560B74: contest.s: CreateJudgeSpeechBubbleSprite
 	.globl gContestData_08560B74
 gContestData_08560B74: @ 0x08560B74
 	@ analyzed canonical ROM range 0x08560B74-0x08560B7B
@@ -167,7 +167,7 @@ gContestData_08560B74: @ 0x08560B74
 	@ ANALYSIS: COMPRESSED_SPRITE_PALETTE_META size=0x4 addr=0x08560B78 parent=gContestData_08560B74 tag=0xABE0 padding=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x08560B78 size=0x4
 	.2byte 0xABE0, 0 @ tag, padding
-	@ pret/pokeemerald-jp direct xref for 0x08560B7C: contest.s: sub_080DA884
+	@ pret/pokeemerald-jp direct xref for 0x08560B7C: contest.s: CreateJudgeSpeechBubbleSprite
 	.globl gContestData_08560B7C
 gContestData_08560B7C: @ 0x08560B7C
 	@ analyzed canonical ROM range 0x08560B7C-0x08560B93

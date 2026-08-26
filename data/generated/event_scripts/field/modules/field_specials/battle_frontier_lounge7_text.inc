@@ -130,7 +130,7 @@ BattleFrontier_Lounge7_Text_LadiesWereStrongAndBeautiful: @ 0x08239F73
 	.if (. - BattleFrontier_Lounge7_Text_LadiesWereStrongAndBeautiful) < 0x9c
 	.space 0x9c - (. - BattleFrontier_Lounge7_Text_LadiesWereStrongAndBeautiful)
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+1 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_23A00F
 gText_Rom_23A00F: @ 0x0823A00F
@@ -139,7 +139,7 @@ gText_Rom_23A00F: @ 0x0823A00F
 	.if (. - gText_Rom_23A00F) != 0x1c
 	.error "gText_Rom_23A00F must retain its original byte length"
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+1 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+1 aliases)
 	.globl gText_Rom_23A02B
 gText_Rom_23A02B: @ 0x0823A02B
 	.string "いんりょくを　りよう\nレベル　ぶんの\nダメージを　あたえる"

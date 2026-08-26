@@ -2642,8 +2642,8 @@ _08127DE4:
 	bx r0
 	thumb_func_end ShowDecorationOnMap
 
-	thumb_func_start sub_08127DEC
-sub_08127DEC: @ 0x08127DEC
+	thumb_func_start SetDecoration
+SetDecoration: @ 0x08127DEC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2778,10 +2778,10 @@ _08127EFA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08127DEC
+	thumb_func_end SetDecoration
 
-	thumb_func_start sub_08127F0C
-sub_08127F0C: @ 0x08127F0C
+	thumb_func_start HasDecorationSpace
+HasDecorationSpace: @ 0x08127F0C
 	push {lr}
 	movs r1, #0
 	ldr r0, _08127F28
@@ -2809,7 +2809,7 @@ _08127F36:
 _08127F38:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08127F0C
+	thumb_func_end HasDecorationSpace
 
 	thumb_func_start DecorationItemsMenuAction_AttemptPlace
 DecorationItemsMenuAction_AttemptPlace: @ 0x08127F3C
@@ -2847,7 +2847,7 @@ _08127F80:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	bne _0812800C
-	bl sub_08127F0C
+	bl HasDecorationSpace
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -3342,8 +3342,8 @@ _0812838A:
 _08128390: .4byte 0x03005B60
 	thumb_func_end sub_08128240
 
-	thumb_func_start sub_08128394
-sub_08128394: @ 0x08128394
+	thumb_func_start AttemptPlaceDecoration
+AttemptPlaceDecoration: @ 0x08128394
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -3382,10 +3382,10 @@ _081283DC: .4byte 0x03005B60
 _081283E0: .4byte 0x020205AC
 _081283E4: .4byte 0x0203A704
 _081283E8: .4byte 0x0203A705
-	thumb_func_end sub_08128394
+	thumb_func_end AttemptPlaceDecoration
 
-	thumb_func_start sub_081283EC
-sub_081283EC: @ 0x081283EC
+	thumb_func_start AttemptCancelPlaceDecoration
+AttemptCancelPlaceDecoration: @ 0x081283EC
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -3433,10 +3433,10 @@ _0812844C: .4byte 0x0203A705
 _08128450: .4byte 0x02021C7C
 _08128454: .4byte 0x085CA75C
 _08128458: .4byte 0x08128B61
-	thumb_func_end sub_081283EC
+	thumb_func_end AttemptCancelPlaceDecoration
 
-	thumb_func_start sub_0812845C
-sub_0812845C: @ 0x0812845C
+	thumb_func_start IsSecretBaseTrainerSpot
+IsSecretBaseTrainerSpot: @ 0x0812845C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3459,10 +3459,10 @@ _0812847C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0812845C
+	thumb_func_end IsSecretBaseTrainerSpot
 
-	thumb_func_start sub_08128484
-sub_08128484: @ 0x08128484
+	thumb_func_start IsntInitialPosition
+IsntInitialPosition: @ 0x08128484
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3501,10 +3501,10 @@ _081284C6:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08128484
+	thumb_func_end IsntInitialPosition
 
-	thumb_func_start sub_081284CC
-sub_081284CC: @ 0x081284CC
+	thumb_func_start IsFloorOrBoardAndHole
+IsFloorOrBoardAndHole: @ 0x081284CC
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	lsls r0, r0, #0x10
@@ -3542,10 +3542,10 @@ _0812850E:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081284CC
+	thumb_func_end IsFloorOrBoardAndHole
 
-	thumb_func_start sub_08128514
-sub_08128514: @ 0x08128514
+	thumb_func_start CanPlaceDecoration
+CanPlaceDecoration: @ 0x08128514
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3661,7 +3661,7 @@ _081285A8:
 	ands r5, r0
 	adds r0, r4, #0
 	ldr r1, [sp]
-	bl sub_081284CC
+	bl IsFloorOrBoardAndHole
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0812860A
@@ -3671,7 +3671,7 @@ _0812860A:
 	adds r1, r6, #0
 	mov r2, sb
 	adds r3, r5, #0
-	bl sub_08128484
+	bl IsntInitialPosition
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0812861E
@@ -3783,7 +3783,7 @@ _08128690:
 	bne _081286FC
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0812845C
+	bl IsSecretBaseTrainerSpot
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081286FC
@@ -3794,7 +3794,7 @@ _081286FC:
 	ldr r3, [sp, #0x20]
 	asrs r2, r3, #0x10
 	adds r3, r5, #0
-	bl sub_08128484
+	bl IsntInitialPosition
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08128712
@@ -3898,7 +3898,7 @@ _081287CA:
 	ldr r3, [sp, #0x20]
 	asrs r2, r3, #0x10
 	adds r3, r5, #0
-	bl sub_08128484
+	bl IsntInitialPosition
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081287E0
@@ -4072,7 +4072,7 @@ _08128916:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08128514
+	thumb_func_end CanPlaceDecoration
 
 	thumb_func_start sub_08128928
 sub_08128928: @ 0x08128928
@@ -4091,7 +4091,7 @@ sub_08128928: @ 0x08128928
 	ldr r0, _08128970
 	adds r1, r1, r0
 	adds r0, r5, #0
-	bl sub_08128514
+	bl CanPlaceDecoration
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -4159,7 +4159,7 @@ sub_081289CC: @ 0x081289CC
 	movs r1, #0
 	bl DrawDialogueFrame
 	adds r0, r4, #0
-	bl sub_08128A8C
+	bl PlaceDecoration_
 	ldr r2, _08128A14
 	ldr r0, _08128A18
 	ldrb r1, [r0]
@@ -4237,8 +4237,8 @@ _08128A84: .4byte 0x0203A704
 _08128A88: .4byte 0x02036FB8
 	thumb_func_end sub_081289CC
 
-	thumb_func_start sub_08128A8C
-sub_08128A8C: @ 0x08128A8C
+	thumb_func_start PlaceDecoration_
+PlaceDecoration_: @ 0x08128A8C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -4348,10 +4348,10 @@ _08128B56:
 	bx r0
 	.align 2, 0
 _08128B5C: .4byte 0x02039E3E
-	thumb_func_end sub_08128A8C
+	thumb_func_end PlaceDecoration_
 
-	thumb_func_start sub_08128B60
-sub_08128B60: @ 0x08128B60
+	thumb_func_start CancelDecoratingPrompt
+CancelDecoratingPrompt: @ 0x08128B60
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -4365,7 +4365,7 @@ sub_08128B60: @ 0x08128B60
 	bx r0
 	.align 2, 0
 _08128B7C: .4byte 0x085821B0
-	thumb_func_end sub_08128B60
+	thumb_func_end CancelDecoratingPrompt
 
 	thumb_func_start CancelDecorating
 CancelDecorating: @ 0x08128B80

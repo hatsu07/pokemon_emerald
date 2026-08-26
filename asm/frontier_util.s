@@ -24,8 +24,8 @@ _081A1640: .4byte 0x085DD244
 _081A1644: .4byte 0x02037280
 	thumb_func_end sub_081A163C
 
-	thumb_func_start sub_081A1648
-sub_081A1648: @ 0x081A1648
+	thumb_func_start GetChallengeStatus
+GetChallengeStatus: @ 0x081A1648
 	push {lr}
 	movs r0, #0x80
 	lsls r0, r0, #7
@@ -90,10 +90,10 @@ _081A16CA:
 	.align 2, 0
 _081A16D0: .4byte 0x03005AF0
 _081A16D4: .4byte 0x00000CA8
-	thumb_func_end sub_081A1648
+	thumb_func_end GetChallengeStatus
 
-	thumb_func_start sub_081A16D8
-sub_081A16D8: @ 0x081A16D8
+	thumb_func_start GetFrontierData
+GetFrontierData: @ 0x081A16D8
 	push {r4, r5, r6, lr}
 	ldr r0, _081A1708
 	bl VarGet
@@ -236,10 +236,10 @@ _081A17FE:
 _081A1804: .4byte 0x02037290
 _081A1808: .4byte 0x03005AF0
 _081A180C: .4byte gFrontierUtilData_085DD228
-	thumb_func_end sub_081A16D8
+	thumb_func_end GetFrontierData
 
-	thumb_func_start sub_081A1810
-sub_081A1810: @ 0x081A1810
+	thumb_func_start SetFrontierData
+SetFrontierData: @ 0x081A1810
 	push {r4, r5, lr}
 	ldr r0, _081A1840
 	bl VarGet
@@ -406,10 +406,10 @@ _081A196C:
 	.align 2, 0
 _081A1974: .4byte 0x03005AF0
 _081A1978: .4byte gFrontierUtilData_085DD228
-	thumb_func_end sub_081A1810
+	thumb_func_end SetFrontierData
 
-	thumb_func_start sub_081A197C
-sub_081A197C: @ 0x081A197C
+	thumb_func_start SetSelectedPartyOrder
+SetSelectedPartyOrder: @ 0x081A197C
 	push {r4, r5, r6, r7, lr}
 	bl ClearSelectedPartyOrder
 	movs r3, #0
@@ -442,7 +442,7 @@ _081A19B4: .4byte 0x02037282
 _081A19B8: .4byte 0x0203CBC4
 _081A19BC: .4byte 0x03005AF0
 _081A19C0: .4byte 0x00000CAA
-	thumb_func_end sub_081A197C
+	thumb_func_end SetSelectedPartyOrder
 
 	thumb_func_start DoSoftReset_
 DoSoftReset_: @ 0x081A19C4
@@ -3236,7 +3236,7 @@ _081A309A:
 	bhi _081A30B4
 	b _081A335E
 _081A30B4:
-	bl sub_080EF330
+	bl ShouldAirFrontierTVShow
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081A30C0
@@ -3267,7 +3267,7 @@ _081A30EE:
 	adds r0, r0, r5
 	ldrh r0, [r0]
 	movs r1, #1
-	bl sub_080EF3E0
+	bl TryPutFrontierTVShowOnAir
 	b _081A335E
 _081A30FE:
 	ldr r0, [r4]
@@ -3276,7 +3276,7 @@ _081A30FE:
 	adds r0, r0, r1
 	ldrh r0, [r0]
 	movs r1, #2
-	bl sub_080EF3E0
+	bl TryPutFrontierTVShowOnAir
 	b _081A335E
 _081A3110:
 	ldr r0, [r4]
@@ -3286,7 +3286,7 @@ _081A3110:
 	adds r0, r0, r1
 	ldrh r0, [r0]
 	movs r1, #3
-	bl sub_080EF3E0
+	bl TryPutFrontierTVShowOnAir
 	b _081A335E
 _081A3124:
 	ldr r0, [r4]
@@ -3296,7 +3296,7 @@ _081A3124:
 	adds r0, r0, r1
 	ldrh r0, [r0]
 	movs r1, #4
-	bl sub_080EF3E0
+	bl TryPutFrontierTVShowOnAir
 	b _081A335E
 _081A3138:
 	ldr r7, _081A3184
@@ -3323,7 +3323,7 @@ _081A315A:
 	bhi _081A3164
 	b _081A335E
 _081A3164:
-	bl sub_080EF330
+	bl ShouldAirFrontierTVShow
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081A3170
@@ -3336,7 +3336,7 @@ _081A3170:
 	add r0, r8
 	ldrh r0, [r0]
 	movs r1, #5
-	bl sub_080EF3E0
+	bl TryPutFrontierTVShowOnAir
 	b _081A335E
 	.align 2, 0
 _081A3184: .4byte 0x03005AF0
@@ -3348,7 +3348,7 @@ _081A3190:
 	adds r0, r0, r4
 	ldrh r0, [r0]
 	movs r1, #6
-	bl sub_080EF3E0
+	bl TryPutFrontierTVShowOnAir
 	b _081A335E
 _081A31A0:
 	ldr r7, _081A31F0
@@ -3376,7 +3376,7 @@ _081A31C4:
 	bhi _081A31CE
 	b _081A335E
 _081A31CE:
-	bl sub_080EF330
+	bl ShouldAirFrontierTVShow
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081A31DA
@@ -3389,7 +3389,7 @@ _081A31DA:
 	add r0, r8
 	ldrh r0, [r0]
 	movs r1, #0xb
-	bl sub_080EF3E0
+	bl TryPutFrontierTVShowOnAir
 	b _081A335E
 	.align 2, 0
 _081A31F0: .4byte 0x03005AF0
@@ -3400,7 +3400,7 @@ _081A31F8:
 	adds r0, r0, r4
 	ldrh r0, [r0]
 	movs r1, #0xc
-	bl sub_080EF3E0
+	bl TryPutFrontierTVShowOnAir
 	b _081A335E
 _081A3208:
 	ldr r6, _081A324C
@@ -3424,7 +3424,7 @@ _081A3224:
 	bhi _081A322E
 	b _081A335E
 _081A322E:
-	bl sub_080EF330
+	bl ShouldAirFrontierTVShow
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081A323A
@@ -3435,7 +3435,7 @@ _081A323A:
 	adds r0, r0, r4
 	ldrh r0, [r0]
 	movs r1, #0xa
-	bl sub_080EF3E0
+	bl TryPutFrontierTVShowOnAir
 	b _081A335E
 	.align 2, 0
 _081A324C: .4byte 0x03005AF0
@@ -3472,7 +3472,7 @@ _081A3258:
 	ldrh r0, [r3]
 	cmp r0, #1
 	bls _081A335E
-	bl sub_080EF330
+	bl ShouldAirFrontierTVShow
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081A335E
@@ -3484,7 +3484,7 @@ _081A3258:
 	add r0, r8
 	ldrh r0, [r0]
 	movs r1, #7
-	bl sub_080EF3E0
+	bl TryPutFrontierTVShowOnAir
 	b _081A335E
 	.align 2, 0
 _081A32B4: .4byte 0x03005AF0
@@ -3499,7 +3499,7 @@ _081A32C8:
 	adds r0, r0, r4
 	ldrh r0, [r0]
 	movs r1, #8
-	bl sub_080EF3E0
+	bl TryPutFrontierTVShowOnAir
 	b _081A335E
 _081A32DA:
 	ldr r6, _081A3318
@@ -3519,7 +3519,7 @@ _081A32DA:
 	ldrh r0, [r0]
 	cmp r0, #1
 	bls _081A335E
-	bl sub_080EF330
+	bl ShouldAirFrontierTVShow
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081A335E
@@ -3528,7 +3528,7 @@ _081A32DA:
 	adds r0, r0, r4
 	ldrh r0, [r0]
 	movs r1, #9
-	bl sub_080EF3E0
+	bl TryPutFrontierTVShowOnAir
 	b _081A335E
 	.align 2, 0
 _081A3318: .4byte 0x03005AF0
@@ -3552,7 +3552,7 @@ _081A3324:
 	ldrh r0, [r0]
 	cmp r0, #1
 	bls _081A335E
-	bl sub_080EF330
+	bl ShouldAirFrontierTVShow
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081A335E
@@ -3561,7 +3561,7 @@ _081A3324:
 	adds r0, r0, r4
 	ldrh r0, [r0]
 	movs r1, #0xd
-	bl sub_080EF3E0
+	bl TryPutFrontierTVShowOnAir
 _081A335E:
 	add sp, #0xc
 	pop {r3, r4, r5}
@@ -4502,8 +4502,8 @@ _081A3AE8: .4byte 0x000040CF
 _081A3AEC: .4byte 0x02037290
 	thumb_func_end GetFacilitySymbolCount
 
-	thumb_func_start sub_081A3AF0
-sub_081A3AF0: @ 0x081A3AF0
+	thumb_func_start GiveFacilitySymbol
+GiveFacilitySymbol: @ 0x081A3AF0
 	push {r4, lr}
 	ldr r0, _081A3B18
 	bl VarGet
@@ -4536,10 +4536,10 @@ _081A3B2C:
 	bx r0
 	.align 2, 0
 _081A3B34: .4byte 0x08C50000
-	thumb_func_end sub_081A3AF0
+	thumb_func_end GiveFacilitySymbol
 
-	thumb_func_start sub_081A3B38
-sub_081A3B38: @ 0x081A3B38
+	thumb_func_start CheckBattleTypeFlag
+CheckBattleTypeFlag: @ 0x081A3B38
 	push {lr}
 	ldr r0, _081A3B50
 	ldr r1, _081A3B54
@@ -4564,7 +4564,7 @@ _081A3B60:
 	bx r0
 	.align 2, 0
 _081A3B64: .4byte 0x02037290
-	thumb_func_end sub_081A3B38
+	thumb_func_end CheckBattleTypeFlag
 
 	thumb_func_start sub_081A3B68
 sub_081A3B68: @ 0x081A3B68

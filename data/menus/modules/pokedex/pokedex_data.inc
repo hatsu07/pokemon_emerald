@@ -372,7 +372,7 @@ sSpriteTemplate_08539B14: @ 0x08539B14
 gPokedexData_08539B2C: @ 0x08539B2C
 	@ analyzed canonical ROM range 0x08539B2C-0x08539B43
 sSpriteTemplate_08539B2C: @ 0x08539B2C
-	rodata_sprite_template 0x1000, 0x1000, 0x0853994C, 0x08539A6C, 0, gDummySpriteAffineAnimTable, sub_080BDF20
+	rodata_sprite_template 0x1000, 0x1000, 0x0853994C, 0x08539A6C, 0, gDummySpriteAffineAnimTable, SpriteCB_RotatingPokeBall
 	@ pret/pokeemerald-jp direct xref for 0x08539B44: pokedex.s: CreateInterfaceSprites
 	.globl gPokedexData_08539B44
 gPokedexData_08539B44: @ 0x08539B44
@@ -402,7 +402,7 @@ sSpriteTemplate_08539B8C: @ 0x08539B8C
 gPokedexData_08539BA4: @ 0x08539BA4
 	@ analyzed canonical ROM range 0x08539BA4-0x08539BBB
 sSpriteTemplate_08539BA4: @ 0x08539BA4
-	rodata_sprite_template 0x1000, 0x1000, 0x0853995C, 0x08539AE0, 0, gDummySpriteAffineAnimTable, sub_080BDFD4
+	rodata_sprite_template 0x1000, 0x1000, 0x0853995C, 0x08539AE0, 0, gDummySpriteAffineAnimTable, SpriteCB_DexListStartMenuCursor
 	@ pret/pokeemerald-jp direct xref for 0x08539BBC: pokedex.s: LoadPokedexListPage, sub_080C0850
 	.globl gPokedexData_08539BBC
 gPokedexData_08539BBC: @ 0x08539BBC

@@ -2399,7 +2399,7 @@ sub_080583C0: @ 0x080583C0
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08058400
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 	b _08058404
 	.align 2, 0
 _080583F4: .4byte 0x02037C74

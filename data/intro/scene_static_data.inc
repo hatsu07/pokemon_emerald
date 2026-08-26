@@ -306,7 +306,7 @@ sAnims_WaterDrop: @ 0x085C5E08
 sSpriteTemplate_WaterDrop: @ 0x085C5E18
 	@ Tags 2000 are the already-proven drops/logo graphics and drops palette.
 	@ callback is upstream SpriteCB_WaterDrop.
-	rodata_sprite_template 2000, 2000, sOamData_WaterDrop, sAnims_WaterDrop, 0, gDummySpriteAffineAnimTable, sub_0816F238
+	rodata_sprite_template 2000, 2000, sOamData_WaterDrop, sAnims_WaterDrop, 0, gDummySpriteAffineAnimTable, SpriteCB_WaterDrop
 
 sAnim_PlayerBicycle_Fast: @ 0x085C5E30
 	rodata_anim_frame 0, 4

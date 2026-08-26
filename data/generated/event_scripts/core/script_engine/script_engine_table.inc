@@ -284,7 +284,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x010, PrepSecretBaseBattleFlags
 	script_special_handler 0x011, GetSecretBaseOwnerInteractionState
 	script_special_handler 0x012, InitSecretBaseDecorationSprites
-	script_special_handler 0x013, sub_08127DEC
+	script_special_handler 0x013, SetDecoration
 	script_special_handler 0x014, sub_08129798
 	script_special_handler 0x015, GetSecretBaseTypeInFrontOfPlayer
 	script_special_handler 0x016, SetSecretBaseOwnerGfxId
@@ -293,15 +293,15 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x019, SetBattledOwnerFromResult
 	script_special_handler 0x01A, DoSecretBasePCTurnOffEffect
 	script_special_handler 0x01B, RecordMixingPlayerSpotTriggered
-	script_special_handler 0x01C, sub_080B2680
-	script_special_handler 0x01D, sub_080B2728
-	script_special_handler 0x01E, sub_080B2750
+	script_special_handler 0x01C, TryBattleLinkup
+	script_special_handler 0x01D, TryTradeLinkup
+	script_special_handler 0x01E, TryRecordMixLinkup
 	script_special_handler 0x01F, CloseLink
 	script_special_handler 0x020, ColosseumPlayerSpotTriggered
 	script_special_handler 0x021, PlayerEnteredTradeSeat
 	script_special_handler 0x022, Script_StartWiredTrade
-	script_special_handler 0x023, sub_080B2A00
-	script_special_handler 0x024, sub_080B2784
+	script_special_handler 0x023, CableClubSaveGame
+	script_special_handler 0x024, TryBerryBlenderLinkup
 	script_special_handler 0x025, GetLinkPartnerNames
 	script_special_handler 0x026, SpawnLinkPartnerEventObject
 	script_special_handler 0x027, SavePlayerParty
@@ -357,7 +357,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x059, sub_080F888C
 	script_special_handler 0x05A, IsContestDebugActive
 	script_special_handler 0x05B, GiveMonArtistRibbon
-	script_special_handler 0x05C, sub_080B27AC
+	script_special_handler 0x05C, TryContestGModeLinkup
 	script_special_handler 0x05D, SaveGame
 	script_special_handler 0x05E, DoWateringBerryTreeAnim
 	script_special_handler 0x05F, ShowEasyChatScreen
@@ -629,12 +629,12 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x169, SetLilycoveLadyGfx
 	script_special_handler 0x16A, Script_GetLilycoveLadyId
 	script_special_handler 0x16B, GetFavorLadyState
-	script_special_handler 0x16C, sub_0818D958
+	script_special_handler 0x16C, BufferFavorLadyRequest
 	script_special_handler 0x16D, sub_0818D98C
 	script_special_handler 0x16E, sub_0818D9E4
 	script_special_handler 0x16F, sub_0818DA30
-	script_special_handler 0x170, sub_0818DA60
-	script_special_handler 0x171, sub_0818DA84
+	script_special_handler 0x170, DidFavorLadyLikeItem
+	script_special_handler 0x171, Script_FavorLadyOpenBagMenu
 	script_special_handler 0x172, Script_DoesFavorLadyLikeItem
 	script_special_handler 0x173, IsFavorLadyThresholdMet
 	script_special_handler 0x174, FavorLadyGetPrize
@@ -707,7 +707,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x1B7, ShowFrontierManiacMessage
 	script_special_handler 0x1B8, IsContestWithRSPlayer
 	script_special_handler 0x1B9, ClearLinkContestFlags
-	script_special_handler 0x1BA, sub_080B27D4
+	script_special_handler 0x1BA, TryContestEModeLinkup
 	script_special_handler 0x1BB, sub_0813A164
 	script_special_handler 0x1BC, ScrollableMultichoice_TryReturnToList
 	script_special_handler 0x1BD, sub_0813A0BC
@@ -719,12 +719,12 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x1C3, ShowNatureGirlMessage
 	script_special_handler 0x1C4, sub_0813A904
 	script_special_handler 0x1C5, sub_0813A98C
-	script_special_handler 0x1C6, sub_0813A9D4
-	script_special_handler 0x1C7, sub_0813AA1C
-	script_special_handler 0x1C8, sub_0813A9F0
-	script_special_handler 0x1C9, sub_0813AA50
-	script_special_handler 0x1CA, sub_0813AA64
-	script_special_handler 0x1CB, sub_0813AA90
+	script_special_handler 0x1C6, CloseBattlePointsWindow
+	script_special_handler 0x1C7, GiveFrontierBattlePoints
+	script_special_handler 0x1C8, TakeFrontierBattlePoints
+	script_special_handler 0x1C9, GetFrontierBattlePoints
+	script_special_handler 0x1CA, ShowFrontierExchangeCornerItemIconWindow
+	script_special_handler 0x1CB, CloseFrontierExchangeCornerItemIconWindow
 	script_special_handler 0x1CC, DisplayBerryPowderVendorMenu
 	script_special_handler 0x1CD, RemoveBerryPowderVendorMenu
 	script_special_handler 0x1CE, HasEnoughBerryPowder
@@ -737,7 +737,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x1D5, convert_pixel_width_to_tile_width
 	script_special_handler 0x1D6, CountPlayerTrainerStars
 	script_special_handler 0x1D7, sub_0813ACC8
-	script_special_handler 0x1D8, sub_0813ADF0
+	script_special_handler 0x1D8, CloseBattleFrontierTutorWindow
 	script_special_handler 0x1D9, ScrollableMultichoice_RedrawPersistentMenu
 	script_special_handler 0x1DA, ChooseMonForMoveTutor
 	script_special_handler 0x1DB, GetBattleFrontierTutorMoveIndex

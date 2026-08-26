@@ -87,7 +87,7 @@ _08012058:
 	adds r0, r6, #0
 	movs r1, #1
 	movs r3, #2
-	bl sub_08016EA4
+	bl PrintUnionRoomText
 	b _08012092
 	.align 2, 0
 _08012070: .4byte 0x082C0840
@@ -105,7 +105,7 @@ _08012074:
 	adds r0, r6, #0
 	movs r1, #1
 	movs r3, #2
-	bl sub_08016EA4
+	bl PrintUnionRoomText
 _08012092:
 	adds r0, r6, #0
 	movs r1, #2
@@ -143,7 +143,7 @@ sub_080120A8: @ 0x080120A8
 	movs r1, #1
 	add r2, sp, #8
 	movs r3, #2
-	bl sub_08016EA4
+	bl PrintUnionRoomText
 	add r5, sp, #0x1c
 	ldr r1, _08012130
 	adds r0, r5, #0
@@ -171,7 +171,7 @@ sub_080120A8: @ 0x080120A8
 	movs r1, #1
 	adds r2, r5, #0
 	movs r3, #2
-	bl sub_08016EA4
+	bl PrintUnionRoomText
 	add sp, #0x28
 	pop {r3, r4}
 	mov r8, r3
@@ -433,10 +433,10 @@ _080123A4:
 	str r0, [r5, #8]
 	ldr r0, [r5, #4]
 	movs r1, #4
-	bl sub_080170B0
+	bl ClearIncomingPlayerList
 	ldr r0, [r5]
 	movs r1, #5
-	bl sub_08017044
+	bl ClearRfuPlayerList
 	ldr r0, [r5]
 	adds r1, r0, #0
 	adds r1, #0x10
@@ -506,7 +506,7 @@ _0801243C:
 	str r4, [sp, #4]
 	movs r1, #1
 	movs r3, #8
-	bl sub_08016EA4
+	bl PrintUnionRoomText
 	ldrb r0, [r5, #0x10]
 	bl PutWindowTilemap
 	ldrb r0, [r5, #0x10]
@@ -1190,7 +1190,7 @@ _080129D4:
 	bl DestroyWirelessStatusIndicatorSprite
 	bl LinkRfu_Shutdown
 	adds r0, r5, #0
-	bl sub_08012A64
+	bl Leader_DestroyResources
 	ldrb r0, [r5, #0xc]
 	adds r0, #1
 	strb r0, [r5, #0xc]
@@ -1216,7 +1216,7 @@ _08012A00:
 	.align 2, 0
 _08012A14: .4byte 0x02037290
 _08012A18:
-	bl sub_08011570
+	bl RfuHasErrored
 	cmp r0, #0
 	beq _08012A26
 	movs r0, #0x1d
@@ -1238,7 +1238,7 @@ _08012A3E:
 	bl UpdateGameData_GroupLockedIn
 	bl CreateTask_RunScriptAndFadeToActivity
 	adds r0, r5, #0
-	bl sub_08012A64
+	bl Leader_DestroyResources
 	adds r0, r4, #0
 	bl DestroyTask
 _08012A54:
@@ -1251,8 +1251,8 @@ _08012A5C: .4byte 0x030031C4
 _08012A60: .4byte 0x020228E0
 	thumb_func_end sub_08012288
 
-	thumb_func_start sub_08012A64
-sub_08012A64: @ 0x08012A64
+	thumb_func_start Leader_DestroyResources
+Leader_DestroyResources: @ 0x08012A64
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #0x11]
@@ -1288,10 +1288,10 @@ sub_08012A64: @ 0x08012A64
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08012A64
+	thumb_func_end Leader_DestroyResources
 
-	thumb_func_start sub_08012AC4
-sub_08012AC4: @ 0x08012AC4
+	thumb_func_start Leader_GetAcceptNewMemberPrompt
+Leader_GetAcceptNewMemberPrompt: @ 0x08012AC4
 	push {lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x18
@@ -1357,10 +1357,10 @@ _08012B70:
 	bx r0
 	.align 2, 0
 _08012B74: .4byte 0x082C08F8
-	thumb_func_end sub_08012AC4
+	thumb_func_end Leader_GetAcceptNewMemberPrompt
 
-	thumb_func_start sub_08012B78
-sub_08012B78: @ 0x08012B78
+	thumb_func_start GetYouDeclinedTheOfferMessage
+GetYouDeclinedTheOfferMessage: @ 0x08012B78
 	push {lr}
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -1392,10 +1392,10 @@ _08012BAA:
 	bx r0
 	.align 2, 0
 _08012BB0: .4byte 0x082C0EF4
-	thumb_func_end sub_08012B78
+	thumb_func_end GetYouDeclinedTheOfferMessage
 
-	thumb_func_start sub_08012BB4
-sub_08012BB4: @ 0x08012BB4
+	thumb_func_start GetYouAskedToJoinGroupPleaseWaitMessage
+GetYouAskedToJoinGroupPleaseWaitMessage: @ 0x08012BB4
 	push {lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x18
@@ -1455,10 +1455,10 @@ _08012C58:
 	bx r0
 	.align 2, 0
 _08012C5C: .4byte 0x082C1C94
-	thumb_func_end sub_08012BB4
+	thumb_func_end GetYouAskedToJoinGroupPleaseWaitMessage
 
-	thumb_func_start sub_08012C60
-sub_08012C60: @ 0x08012C60
+	thumb_func_start GetGroupLeaderSentAnOKMessage
+GetGroupLeaderSentAnOKMessage: @ 0x08012C60
 	push {lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x18
@@ -1518,7 +1518,7 @@ _08012D04:
 	bx r0
 	.align 2, 0
 _08012D08: .4byte 0x082C0A10
-	thumb_func_end sub_08012C60
+	thumb_func_end GetGroupLeaderSentAnOKMessage
 
 	thumb_func_start sub_08012D0C
 sub_08012D0C: @ 0x08012D0C
@@ -1550,7 +1550,7 @@ _08012D28:
 	ldr r0, _08012D58
 	ldr r1, _08012D5C
 	ldrb r1, [r1]
-	bl sub_08012AC4
+	bl Leader_GetAcceptNewMemberPrompt
 	strb r6, [r4, #0xc]
 	b _08012D74
 	.align 2, 0
@@ -1650,7 +1650,7 @@ _08012DEC:
 	ldr r1, [r5, #4]
 	adds r0, r2, #0
 	str r3, [sp]
-	bl sub_080171A8
+	bl GetNewIncomingPlayerId
 	adds r4, r0, #0
 	ldr r3, [sp]
 	cmp r4, #0xff
@@ -1699,7 +1699,7 @@ _08012E5A:
 	ldr r1, [r5, #4]
 	adds r1, r1, r6
 	movs r2, #5
-	bl sub_080171F8
+	bl TryAddIncomingPlayerToList
 	adds r6, #0x1c
 	subs r4, #1
 	ldr r0, [r5]
@@ -2025,10 +2025,10 @@ _0801310C: .4byte 0x02037280
 _08013110:
 	ldr r0, [r6, #4]
 	movs r1, #4
-	bl sub_080170B0
+	bl ClearIncomingPlayerList
 	ldr r0, [r6]
 	movs r1, #0x10
-	bl sub_08017044
+	bl ClearRfuPlayerList
 	ldr r0, [r6, #4]
 	ldr r1, _080131C0
 	ldrh r1, [r1]
@@ -2055,7 +2055,7 @@ _08013110:
 	str r1, [sp, #4]
 	movs r1, #1
 	movs r3, #8
-	bl sub_08016EA4
+	bl PrintUnionRoomText
 	ldrb r0, [r6, #0xc]
 	bl PutWindowTilemap
 	ldrb r0, [r6, #0xc]
@@ -2193,7 +2193,7 @@ _0801328C:
 	ldr r0, _080132C0
 	ldrb r1, [r0]
 	adds r0, r4, #0
-	bl sub_08012BB4
+	bl GetYouAskedToJoinGroupPleaseWaitMessage
 	adds r0, r6, #0
 	adds r0, #9
 	adds r1, r4, #0
@@ -2279,7 +2279,7 @@ _08013378:
 	strb r0, [r6, #8]
 	b _08013686
 _0801337E:
-	bl sub_08011564
+	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	subs r0, #1
@@ -2317,7 +2317,7 @@ _080133CC:
 	ldr r4, _08013404
 	ldrb r1, [r4]
 	adds r0, r5, #0
-	bl sub_08012C60
+	bl GetGroupLeaderSentAnOKMessage
 	adds r0, r6, #0
 	adds r0, #9
 	adds r1, r5, #0
@@ -2426,7 +2426,7 @@ _080134EC:
 _080134EE:
 	strb r0, [r6, #0x15]
 _080134F0:
-	bl sub_08011564
+	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080134FC
@@ -2463,7 +2463,7 @@ _0801352C: .4byte 0x082C0A64
 _08013530:
 	adds r4, r6, #0
 	adds r4, #9
-	bl sub_08011564
+	bl RfuGetStatus
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -2503,7 +2503,7 @@ _08013576:
 	bl RedrawListMenu
 	b _08013686
 _0801357E:
-	bl sub_08011564
+	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801358A
@@ -2550,7 +2550,7 @@ _080135E8:
 	adds r5, r6, #0
 	adds r5, #9
 	ldr r4, _08013610
-	bl sub_08011564
+	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x16
 	adds r0, r0, r4
@@ -2578,7 +2578,7 @@ _08013628:
 	adds r5, r6, #0
 	adds r5, #9
 	ldr r4, _08013644
-	bl sub_08011564
+	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x16
 	adds r0, r0, r4
@@ -2609,7 +2609,7 @@ _08013668: .4byte 0x02037290
 _0801366C:
 	adds r0, r4, #0
 	bl DestroyTask
-	bl sub_08016E98
+	bl JoinGroup_EnableScriptContexts
 	bl LinkRfu_Shutdown
 	b _08013686
 _0801367C:
@@ -2716,8 +2716,8 @@ _08013740: .4byte 0x082C2438
 _08013744: .4byte 0x02037280
 	thumb_func_end sub_080136DC
 
-	thumb_func_start sub_08013748
-sub_08013748: @ 0x08013748
+	thumb_func_start CreateTask_ListenToWireless
+CreateTask_ListenToWireless: @ 0x08013748
 	push {lr}
 	ldr r0, _08013774
 	movs r1, #0
@@ -2743,10 +2743,10 @@ _08013774: .4byte 0x08013785
 _08013778: .4byte 0x020228E4
 _0801377C: .4byte 0x03005B68
 _08013780: .4byte 0x03000DA4
-	thumb_func_end sub_08013748
+	thumb_func_end CreateTask_ListenToWireless
 
-	thumb_func_start sub_08013784
-sub_08013784: @ 0x08013784
+	thumb_func_start Task_ListenToWireless
+Task_ListenToWireless: @ 0x08013784
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2799,10 +2799,10 @@ _080137D8:
 _0801380C:
 	ldr r0, [r4, #4]
 	movs r1, #4
-	bl sub_080170B0
+	bl ClearIncomingPlayerList
 	ldr r0, [r4]
 	movs r1, #0x10
-	bl sub_08017044
+	bl ClearRfuPlayerList
 	ldr r0, [r4, #4]
 	movs r1, #0xff
 	bl CreateTask_ListenForCompatiblePartners
@@ -2856,7 +2856,7 @@ _08013888:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08013784
+	thumb_func_end Task_ListenToWireless
 
 	thumb_func_start IsPartnerActivityAcceptable
 IsPartnerActivityAcceptable: @ 0x08013890
@@ -2992,7 +2992,7 @@ _0801395C:
 	ldr r1, [r6, #4]
 	adds r0, r2, #0
 	str r3, [sp]
-	bl sub_080171A8
+	bl GetNewIncomingPlayerId
 	adds r4, r0, #0
 	ldr r3, [sp]
 	cmp r4, #0xff
@@ -3010,7 +3010,7 @@ _0801395C:
 	ldr r1, [r6, #4]
 	adds r1, r1, r4
 	adds r0, r2, #0
-	bl sub_0801713C
+	bl ArePlayerDataDifferent
 	ldr r3, [sp]
 	cmp r0, #0
 	beq _080139B8
@@ -3099,7 +3099,7 @@ _08013A36:
 	ldr r1, [r6, #4]
 	adds r1, r1, r5
 	movs r2, #0x10
-	bl sub_080171F8
+	bl TryAddIncomingPlayerToList
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #0xff
@@ -3931,10 +3931,10 @@ _080141E0:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080141F0
-	bl sub_0800E7D0
+	bl LinkRfu_CreateConnectionAsParent
 	b _080141FE
 _080141F0:
-	bl sub_0800E7E8
+	bl LinkRfu_StopManagerBeforeEnteringChat
 	movs r0, #0x45
 	movs r1, #0
 	movs r2, #1
@@ -4222,7 +4222,7 @@ _0801448E:
 	bl DestroyTask
 	b _080144BA
 _0801449A:
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 	movs r0, #8
 	strh r0, [r7]
 	b _080144BA
@@ -4388,10 +4388,10 @@ _080145F4:
 	str r0, [r5, #8]
 	ldr r0, [r5, #4]
 	movs r1, #4
-	bl sub_080170B0
+	bl ClearIncomingPlayerList
 	ldr r0, [r5]
 	movs r1, #5
-	bl sub_08017044
+	bl ClearRfuPlayerList
 	ldr r0, [r5]
 	adds r1, r0, #0
 	adds r1, #0x10
@@ -4792,12 +4792,12 @@ _08014956:
 _08014974: .4byte 0x082C064C
 _08014978: .4byte 0x02037290
 _0801497C:
-	bl sub_08011564
+	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	beq _08014994
-	bl sub_08011564
+	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #2
@@ -4957,10 +4957,10 @@ _08014AEC: .4byte 0x082C19CC
 _08014AF0:
 	ldr r0, [r7, #4]
 	movs r1, #4
-	bl sub_080170B0
+	bl ClearIncomingPlayerList
 	ldr r0, [r7]
 	movs r1, #0x10
-	bl sub_08017044
+	bl ClearRfuPlayerList
 	ldr r0, [r7, #4]
 	ldrb r1, [r7, #0x12]
 	adds r1, #7
@@ -5165,7 +5165,7 @@ _08014CAC:
 	movs r0, #0xa
 	strb r0, [r7, #8]
 _08014CCA:
-	bl sub_08011564
+	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #5
@@ -5221,7 +5221,7 @@ _08014D42:
 	adds r5, r7, #0
 	adds r5, #9
 	ldr r4, _08014D64
-	bl sub_08011564
+	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x16
 	adds r0, r0, r4
@@ -5371,10 +5371,10 @@ _08014E9C: .4byte 0x082C1C3C
 _08014EA0:
 	ldr r0, [r5, #4]
 	movs r1, #4
-	bl sub_080170B0
+	bl ClearIncomingPlayerList
 	ldr r0, [r5]
 	movs r1, #0x10
-	bl sub_08017044
+	bl ClearRfuPlayerList
 	ldr r0, [r5, #4]
 	ldrb r1, [r5, #0x12]
 	adds r1, #7
@@ -5552,7 +5552,7 @@ _0801500C:
 	movs r0, #0xc
 	strb r0, [r5, #8]
 _0801502A:
-	bl sub_08011564
+	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #5
@@ -5750,8 +5750,8 @@ _080151B0: .4byte 0x020228E4
 _080151B4: .4byte 0x02021C7C
 	thumb_func_end ScheduleFieldMessageAndExit
 
-	thumb_func_start sub_080151B8
-sub_080151B8: @ 0x080151B8
+	thumb_func_start CopyPlayerListToBuffer
+CopyPlayerListToBuffer: @ 0x080151B8
 	push {lr}
 	ldr r3, _080151CC
 	ldr r1, [r0]
@@ -5763,10 +5763,10 @@ sub_080151B8: @ 0x080151B8
 	bx r0
 	.align 2, 0
 _080151CC: .4byte 0x0201FF00
-	thumb_func_end sub_080151B8
+	thumb_func_end CopyPlayerListToBuffer
 
-	thumb_func_start sub_080151D0
-sub_080151D0: @ 0x080151D0
+	thumb_func_start CopyPlayerListFromBuffer
+CopyPlayerListFromBuffer: @ 0x080151D0
 	push {lr}
 	ldr r0, [r0]
 	ldr r1, _080151E4
@@ -5777,7 +5777,7 @@ sub_080151D0: @ 0x080151D0
 	bx r0
 	.align 2, 0
 _080151E4: .4byte 0x0201FF00
-	thumb_func_end sub_080151D0
+	thumb_func_end CopyPlayerListFromBuffer
 
 	thumb_func_start sub_080151E8
 sub_080151E8: @ 0x080151E8
@@ -5881,7 +5881,7 @@ _08015304:
 	str r0, [r6, #8]
 	ldr r0, [r6]
 	movs r1, #8
-	bl sub_08017044
+	bl ClearRfuPlayerList
 	ldr r1, _08015358
 	movs r0, #0x40
 	strb r0, [r1]
@@ -5932,13 +5932,13 @@ _08015380:
 	bl sub_08011770
 	ldr r0, [r6, #8]
 	movs r1, #1
-	bl sub_08017044
+	bl ClearRfuPlayerList
 	ldr r0, [r6, #4]
 	movs r1, #4
-	bl sub_080170B0
+	bl ClearIncomingPlayerList
 	ldr r0, [r6, #0xc]
 	movs r1, #4
-	bl sub_080170B0
+	bl ClearIncomingPlayerList
 	ldr r1, _080153CC
 	movs r0, #0
 	strh r0, [r1]
@@ -6011,7 +6011,7 @@ _08015454:
 	b _08015494
 _08015458:
 	adds r0, r6, #0
-	bl sub_080151D0
+	bl CopyPlayerListFromBuffer
 	ldrb r0, [r4, #8]
 	strh r0, [r7, #2]
 	cmp r5, #5
@@ -6206,7 +6206,7 @@ _08015608:
 	movs r3, #2
 	ldrsh r0, [r7, r3]
 	ldr r1, [r6]
-	bl sub_080177B8
+	bl GetUnionRoomPlayerGender
 	adds r4, r0, #0
 	movs r0, #0x54
 	movs r1, #0
@@ -6256,7 +6256,7 @@ _08015670:
 _0801567C: .4byte 0x02021C7C
 _08015680:
 	bl UR_RunTextPrinters
-	bl sub_08011564
+	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	cmp r4, #1
@@ -6385,7 +6385,7 @@ _0801579C:
 	movs r2, #2
 	ldrsh r0, [r7, r2]
 	ldr r1, [r6]
-	bl sub_080177B8
+	bl GetUnionRoomPlayerGender
 	movs r0, #2
 	rsbs r0, r0, #0
 	cmp r5, r0
@@ -6397,7 +6397,7 @@ _080157BA:
 	adds r0, #0x4c
 	movs r1, #0x40
 	strh r1, [r0]
-	bl sub_0800F934
+	bl Rfu_SendPacket
 	ldr r0, _080157E0
 	ldr r2, _080157E4
 	ldr r1, _080157E8
@@ -6441,7 +6441,7 @@ _08015820:
 	adds r0, r6, #0
 	adds r0, #0x4c
 	strh r1, [r0]
-	bl sub_0800F934
+	bl Rfu_SendPacket
 	movs r0, #0x1b
 	bl _0801638A
 	.align 2, 0
@@ -6461,7 +6461,7 @@ _08015854:
 	movs r3, #2
 	ldrsh r0, [r7, r3]
 	ldr r1, [r6]
-	bl sub_080177B8
+	bl GetUnionRoomPlayerGender
 	adds r4, r0, #0
 	adds r0, r6, #0
 	adds r0, #0x4c
@@ -6491,7 +6491,7 @@ _08015894:
 	.align 2, 0
 _080158A0: .4byte 0x082C10A4
 _080158A4:
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 	movs r0, #0x24
 	bl _0801638A
 _080158AE:
@@ -6508,7 +6508,7 @@ _080158AE:
 	adds r1, r6, #0
 	adds r1, #0x50
 	strh r2, [r1]
-	bl sub_0800F934
+	bl Rfu_SendPacket
 	movs r0, #0x1d
 	bl _0801638A
 	.align 2, 0
@@ -6566,7 +6566,7 @@ _0801593A:
 	orrs r1, r2
 	ldr r2, _08015960
 	ldrb r2, [r2, #0x13]
-	bl sub_0801785C
+	bl GetURoomActivityRejectMsg
 	strb r5, [r4]
 	bl _0801638C
 	.align 2, 0
@@ -6584,7 +6584,7 @@ _08015964:
 	movs r1, #2
 	ldrsh r0, [r7, r1]
 	ldr r1, [r6]
-	bl sub_080177B8
+	bl GetUnionRoomPlayerGender
 	adds r4, r0, #0
 	ldr r2, _08015998
 	lsls r0, r4, #2
@@ -6715,7 +6715,7 @@ _08015AA0:
 	movs r3, #2
 	ldrsh r0, [r7, r3]
 	ldr r1, [r6]
-	bl sub_080177B8
+	bl GetUnionRoomPlayerGender
 	adds r4, r0, #0
 	ldr r1, _08015ABC
 	lsls r0, r4, #2
@@ -6741,7 +6741,7 @@ _08015AD2:
 	strh r1, [r7, #4]
 	bl _0801638C
 _08015ADE:
-	bl sub_08011564
+	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	cmp r4, #3
@@ -6760,7 +6760,7 @@ _08015AFC:
 	movs r1, #2
 	ldrsh r0, [r7, r1]
 	ldr r1, [r6]
-	bl sub_080177B8
+	bl GetUnionRoomPlayerGender
 	adds r4, r0, #0
 	movs r0, #0x54
 	movs r1, #0
@@ -6796,13 +6796,13 @@ _08015B48:
 	strh r0, [r7, #6]
 	bl _0801638C
 _08015B52:
-	bl sub_08011570
+	bl RfuHasErrored
 	cmp r0, #0
 	beq _08015B9A
 	movs r2, #2
 	ldrsh r0, [r7, r2]
 	ldr r1, [r6]
-	bl sub_080177B8
+	bl GetUnionRoomPlayerGender
 	adds r4, r0, #0
 	movs r0, #0x54
 	movs r1, #0
@@ -6850,7 +6850,7 @@ _08015BB4:
 	strh r0, [r1]
 	bl _0801638C
 _08015BCE:
-	bl sub_08011570
+	bl RfuHasErrored
 	cmp r0, #0
 	beq _08015BE2
 	movs r0, #0
@@ -7034,7 +7034,7 @@ _08015D4A:
 	movs r0, #0x52
 	strh r0, [r5]
 	adds r0, r5, #0
-	bl sub_0800F934
+	bl Rfu_SendPacket
 	movs r0, #0xa
 	strb r0, [r6, #0x14]
 	ldr r0, _08015D80
@@ -7047,14 +7047,14 @@ _08015D80: .4byte 0x02021C7C
 _08015D84: .4byte 0x082C1310
 _08015D88:
 	adds r0, r5, #0
-	bl sub_0800F934
+	bl Rfu_SendPacket
 	movs r0, #0xd
 	b _0801638A
 _08015D92:
 	cmp r0, #0x48
 	bne _08015DB0
 	adds r0, r5, #0
-	bl sub_0800F934
+	bl Rfu_SendPacket
 	ldr r0, _08015DAC
 	adds r1, r6, #0
 	movs r2, #1
@@ -7065,7 +7065,7 @@ _08015D92:
 _08015DAC: .4byte 0x02021C7C
 _08015DB0:
 	adds r0, r5, #0
-	bl sub_0800F934
+	bl Rfu_SendPacket
 	movs r0, #0xd
 	b _0801638A
 _08015DBA:
@@ -7073,19 +7073,19 @@ _08015DBA:
 	adds r0, #0x4c
 	movs r1, #0x52
 	strh r1, [r0]
-	bl sub_0800F934
+	bl Rfu_SendPacket
 	movs r0, #0xa
 	strb r0, [r6, #0x14]
 	ldr r0, _08015DD8
 	ldr r1, _08015DDC
 	ldrb r1, [r1]
-	bl sub_08012B78
+	bl GetYouDeclinedTheOfferMessage
 	b _0801638C
 	.align 2, 0
 _08015DD8: .4byte 0x02021C7C
 _08015DDC: .4byte 0x020228E0
 _08015DE0:
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 	movs r0, #0x24
 	b _0801638A
 _08015DE8:
@@ -7129,7 +7129,7 @@ _08015E30:
 	movs r1, #0x40
 	orrs r1, r0
 	adds r0, r4, #0
-	bl sub_080178C0
+	bl GetURoomActivityStartMsg
 	movs r0, #0xe
 	adds r1, r4, #0
 	bl ScheduleFieldMessageWithFollowupState
@@ -7482,7 +7482,7 @@ _08016132:
 	.align 2, 0
 _08016138: .4byte 0x082C1688
 _0801613C:
-	bl sub_08016E74
+	bl UR_ClearBg0
 	movs r0, #0x30
 	b _0801638A
 _08016144:
@@ -7522,7 +7522,7 @@ _0801617A:
 _08016184: .4byte 0x082C2254
 _08016188: .4byte 0x082C22AC
 _0801618C:
-	bl sub_08016E74
+	bl UR_ClearBg0
 	ldr r1, [r6]
 	lsls r4, r5, #5
 	adds r1, r1, r4
@@ -7531,7 +7531,7 @@ _0801618C:
 	ldrh r1, [r1, #8]
 	lsls r1, r1, #0x16
 	lsrs r1, r1, #0x16
-	bl sub_080177C4
+	bl IsRequestedTradeInPlayerParty
 	cmp r0, #1
 	beq _080161D8
 	cmp r0, #1
@@ -7681,7 +7681,7 @@ _08016292:
 	movs r0, #9
 	bl ChooseMonForTradingBoard
 	adds r0, r6, #0
-	bl sub_080151B8
+	bl CopyPlayerListToBuffer
 	ldrh r0, [r7, #2]
 	strb r0, [r4, #8]
 	b _0801638C
@@ -7852,7 +7852,7 @@ _08016430:
 	bne _08016440
 	movs r0, #0x24
 	strb r0, [r4, #0x14]
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 	movs r0, #0
 	b _08016442
 _08016440:
@@ -7945,23 +7945,23 @@ _080164F0:
 	bl AllocZeroed
 	str r0, [r4, #4]
 	movs r1, #4
-	bl sub_080170B0
+	bl ClearIncomingPlayerList
 	movs r0, #0x70
 	bl AllocZeroed
 	str r0, [r4, #0xc]
 	movs r1, #4
-	bl sub_080170B0
+	bl ClearIncomingPlayerList
 	movs r0, #0x80
 	lsls r0, r0, #1
 	bl AllocZeroed
 	str r0, [r4]
 	movs r1, #8
-	bl sub_08017044
+	bl ClearRfuPlayerList
 	movs r0, #0x20
 	bl AllocZeroed
 	str r0, [r4, #8]
 	movs r1, #1
-	bl sub_08017044
+	bl ClearRfuPlayerList
 	ldr r0, [r4, #0xc]
 	ldr r1, [r4, #4]
 	movs r2, #0xa
@@ -8088,7 +8088,7 @@ _08016622:
 	ldr r0, [r4, #0xc]
 	adds r0, r0, r5
 	ldr r1, _08016668
-	bl sub_080170F4
+	bl ArePlayersDifferent
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
 	cmp r3, #1
@@ -8138,7 +8138,7 @@ _08016678:
 	beq _0801676C
 	ldr r1, [r4, #4]
 	adds r0, r2, #0
-	bl sub_080171A8
+	bl GetNewIncomingPlayerId
 	adds r6, r0, #0
 	cmp r6, #0xff
 	beq _08016712
@@ -8155,7 +8155,7 @@ _08016678:
 	ldr r1, [r4, #4]
 	adds r1, r1, r6
 	adds r0, r2, #0
-	bl sub_0801713C
+	bl ArePlayerDataDifferent
 	cmp r0, #0
 	beq _080166D6
 	ldr r1, [r4]
@@ -8250,7 +8250,7 @@ _0801674C:
 	bls _0801676C
 	adds r0, r2, #0
 	movs r1, #1
-	bl sub_08017044
+	bl ClearRfuPlayerList
 _0801676C:
 	mov r0, sb
 	adds r0, #1
@@ -8268,7 +8268,7 @@ _08016780:
 	ldr r1, [r4, #4]
 	adds r1, r1, r5
 	movs r2, #8
-	bl sub_080171F8
+	bl TryAddIncomingPlayerToList
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #0xff
@@ -8370,7 +8370,7 @@ _0801683E:
 	ldr r3, [sp, #0x1c]
 	adds r0, r0, r3
 	mov r1, sp
-	bl sub_080170F4
+	bl ArePlayersDifferent
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801685C
@@ -8401,7 +8401,7 @@ _08016868:
 	ldr r0, [r6, #4]
 	adds r0, r0, r4
 	ldr r1, _080168A8
-	bl sub_080170F4
+	bl ArePlayersDifferent
 	ldr r3, [r6, #4]
 	adds r3, r3, r4
 	movs r2, #1
@@ -8432,7 +8432,7 @@ _080168AC:
 	ldr r0, [r6]
 	adds r0, r0, r4
 	ldr r1, _080168FC
-	bl sub_080170F4
+	bl ArePlayersDifferent
 	ldr r3, [r6]
 	adds r3, r3, r4
 	movs r2, #1
@@ -8562,7 +8562,7 @@ _080169AE:
 	ldr r2, [sp, #4]
 	adds r1, r1, r2
 	str r3, [sp]
-	bl sub_080170F4
+	bl ArePlayersDifferent
 	lsls r0, r0, #0x18
 	ldr r3, [sp]
 	cmp r0, #0
@@ -8589,7 +8589,7 @@ _080169E2:
 	ldr r0, [r6]
 	adds r0, r0, r4
 	ldr r1, _08016A28
-	bl sub_080170F4
+	bl ArePlayersDifferent
 	ldr r3, [r6]
 	adds r3, r3, r4
 	movs r2, #1
@@ -8684,7 +8684,7 @@ _08016A96:
 	ldr r0, [r4]
 	adds r0, r0, r5
 	ldr r1, _08016ACC
-	bl sub_080170F4
+	bl ArePlayersDifferent
 	ldr r3, [r4]
 	adds r3, r3, r5
 	movs r2, #1
@@ -8923,7 +8923,7 @@ sub_08016C28: @ 0x08016C28
 	adds r0, r4, #0
 	movs r1, #1
 	movs r3, #8
-	bl sub_08016EA4
+	bl PrintUnionRoomText
 	adds r0, r4, #0
 	movs r1, #2
 	bl CopyWindowToVram
@@ -9150,7 +9150,7 @@ _08016DFA:
 _08016E20: .4byte 0x03002360
 _08016E24:
 	ldr r0, [sp, #0x28]
-	bl sub_08017770
+	bl GetIndexOfNthTradeBoardOffer
 	adds r4, r0, #0
 	cmp r4, #0
 	blt _08016E5A
@@ -9188,8 +9188,8 @@ _08016E64:
 	.align 2, 0
 	thumb_func_end sub_08016D5C
 
-	thumb_func_start sub_08016E74
-sub_08016E74: @ 0x08016E74
+	thumb_func_start UR_ClearBg0
+UR_ClearBg0: @ 0x08016E74
 	push {lr}
 	sub sp, #0xc
 	movs r0, #0x20
@@ -9206,19 +9206,19 @@ sub_08016E74: @ 0x08016E74
 	add sp, #0xc
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08016E74
+	thumb_func_end UR_ClearBg0
 
-	thumb_func_start sub_08016E98
-sub_08016E98: @ 0x08016E98
+	thumb_func_start JoinGroup_EnableScriptContexts
+JoinGroup_EnableScriptContexts: @ 0x08016E98
 	push {lr}
 	bl EnableBothScriptContexts
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08016E98
+	thumb_func_end JoinGroup_EnableScriptContexts
 
-	thumb_func_start sub_08016EA4
-sub_08016EA4: @ 0x08016EA4
+	thumb_func_start PrintUnionRoomText
+PrintUnionRoomText: @ 0x08016EA4
 	push {r4, r5, lr}
 	sub sp, #0x10
 	ldr r5, [sp, #0x1c]
@@ -9430,10 +9430,10 @@ _08017032:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08016EA4
+	thumb_func_end PrintUnionRoomText
 
-	thumb_func_start sub_08017044
-sub_08017044: @ 0x08017044
+	thumb_func_start ClearRfuPlayerList
+ClearRfuPlayerList: @ 0x08017044
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -9489,10 +9489,10 @@ _0801709C:
 	bx r0
 	.align 2, 0
 _080170AC: .4byte 0x082C2364
-	thumb_func_end sub_08017044
+	thumb_func_end ClearRfuPlayerList
 
-	thumb_func_start sub_080170B0
-sub_080170B0: @ 0x080170B0
+	thumb_func_start ClearIncomingPlayerList
+ClearIncomingPlayerList: @ 0x080170B0
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -9528,10 +9528,10 @@ _080170C8:
 	bx r0
 	.align 2, 0
 _080170F0: .4byte 0x082C2364
-	thumb_func_end sub_080170B0
+	thumb_func_end ClearIncomingPlayerList
 
-	thumb_func_start sub_080170F4
-sub_080170F4: @ 0x080170F4
+	thumb_func_start ArePlayersDifferent
+ArePlayersDifferent: @ 0x080170F4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -9573,10 +9573,10 @@ _08017134:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080170F4
+	thumb_func_end ArePlayersDifferent
 
-	thumb_func_start sub_0801713C
-sub_0801713C: @ 0x0801713C
+	thumb_func_start ArePlayerDataDifferent
+ArePlayerDataDifferent: @ 0x0801713C
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -9633,10 +9633,10 @@ _080171A2:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801713C
+	thumb_func_end ArePlayerDataDifferent
 
-	thumb_func_start sub_080171A8
-sub_080171A8: @ 0x080171A8
+	thumb_func_start GetNewIncomingPlayerId
+GetNewIncomingPlayerId: @ 0x080171A8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -9654,7 +9654,7 @@ _080171BA:
 	beq _080171E2
 	mov r0, r8
 	adds r1, r5, #0
-	bl sub_080170F4
+	bl ArePlayersDifferent
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080171E2
@@ -9678,10 +9678,10 @@ _080171E2:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080171A8
+	thumb_func_end GetNewIncomingPlayerId
 
-	thumb_func_start sub_080171F8
-sub_080171F8: @ 0x080171F8
+	thumb_func_start TryAddIncomingPlayerToList
+TryAddIncomingPlayerToList: @ 0x080171F8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -9752,7 +9752,7 @@ _0801726E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080171F8
+	thumb_func_end TryAddIncomingPlayerToList
 
 	thumb_func_start sub_0801727C
 sub_0801727C: @ 0x0801727C
@@ -9793,7 +9793,7 @@ sub_0801727C: @ 0x0801727C
 	movs r1, #1
 	adds r2, r6, #0
 	adds r3, r4, #0
-	bl sub_08016EA4
+	bl PrintUnionRoomText
 	adds r4, #0x18
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
@@ -9821,7 +9821,7 @@ sub_0801727C: @ 0x0801727C
 	movs r1, #2
 	adds r2, r6, #0
 	adds r3, r4, #0
-	bl sub_08016EA4
+	bl PrintUnionRoomText
 	ldrb r1, [r5, #2]
 	ldrb r0, [r5, #3]
 	lsls r0, r0, #8
@@ -9846,7 +9846,7 @@ sub_0801727C: @ 0x0801727C
 	mov r0, r8
 	movs r1, #1
 	adds r2, r6, #0
-	bl sub_08016EA4
+	bl PrintUnionRoomText
 _08017344:
 	add sp, #0x10
 	pop {r3, r4}
@@ -9898,7 +9898,7 @@ sub_08017360: @ 0x08017360
 	movs r1, #2
 	adds r2, r4, #0
 	adds r3, r6, #0
-	bl sub_08016EA4
+	bl PrintUnionRoomText
 	ldrb r1, [r5, #2]
 	ldrb r0, [r5, #3]
 	lsls r0, r0, #8
@@ -9923,7 +9923,7 @@ sub_08017360: @ 0x08017360
 	mov r0, sb
 	movs r1, #1
 	adds r2, r4, #0
-	bl sub_08016EA4
+	bl PrintUnionRoomText
 _080173E6:
 	add sp, #0x10
 	pop {r3, r4}
@@ -10230,7 +10230,7 @@ sub_080175F0: @ 0x080175F0
 	movs r1, #1
 	adds r2, r3, #0
 	movs r3, #0xa
-	bl sub_08016EA4
+	bl PrintUnionRoomText
 	movs r0, #0xce
 	lsls r0, r0, #1
 	cmp r4, r0
@@ -10241,7 +10241,7 @@ sub_080175F0: @ 0x080175F0
 	adds r0, r6, #0
 	movs r1, #1
 	movs r3, #0x46
-	bl sub_08016EA4
+	bl PrintUnionRoomText
 	b _0801769E
 	.align 2, 0
 _08017644: .4byte 0x082C19AC
@@ -10262,7 +10262,7 @@ _08017648:
 	adds r0, r6, #0
 	movs r1, #1
 	movs r3, #0x78
-	bl sub_08016EA4
+	bl PrintUnionRoomText
 	add r0, sp, #8
 	mov r1, sb
 	movs r2, #0
@@ -10283,7 +10283,7 @@ _08017648:
 	adds r0, r6, #0
 	movs r1, #1
 	add r2, sp, #8
-	bl sub_08016EA4
+	bl PrintUnionRoomText
 _0801769E:
 	add sp, #0xc
 	pop {r3, r4}
@@ -10394,8 +10394,8 @@ _08017760:
 	bx r0
 	thumb_func_end sub_080176B0
 
-	thumb_func_start sub_08017770
-sub_08017770: @ 0x08017770
+	thumb_func_start GetIndexOfNthTradeBoardOffer
+GetIndexOfNthTradeBoardOffer: @ 0x08017770
 	push {r4, r5, r6, r7, lr}
 	movs r4, #0
 	movs r3, #0
@@ -10435,20 +10435,20 @@ _080177B0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08017770
+	thumb_func_end GetIndexOfNthTradeBoardOffer
 
-	thumb_func_start sub_080177B8
-sub_080177B8: @ 0x080177B8
+	thumb_func_start GetUnionRoomPlayerGender
+GetUnionRoomPlayerGender: @ 0x080177B8
 	lsls r0, r0, #5
 	adds r0, r0, r1
 	ldrb r0, [r0, #0xb]
 	lsls r0, r0, #0x1f
 	lsrs r0, r0, #0x1f
 	bx lr
-	thumb_func_end sub_080177B8
+	thumb_func_end GetUnionRoomPlayerGender
 
-	thumb_func_start sub_080177C4
-sub_080177C4: @ 0x080177C4
+	thumb_func_start IsRequestedTradeInPlayerParty
+IsRequestedTradeInPlayerParty: @ 0x080177C4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #0xce
@@ -10526,10 +10526,10 @@ _08017850:
 	bx r1
 	.align 2, 0
 _08017858: .4byte 0x0202418D
-	thumb_func_end sub_080177C4
+	thumb_func_end IsRequestedTradeInPlayerParty
 
-	thumb_func_start sub_0801785C
-sub_0801785C: @ 0x0801785C
+	thumb_func_start GetURoomActivityRejectMsg
+GetURoomActivityRejectMsg: @ 0x0801785C
 	push {lr}
 	adds r3, r0, #0
 	cmp r1, #0x44
@@ -10581,10 +10581,10 @@ _080178B6:
 	bx r0
 	.align 2, 0
 _080178BC: .4byte 0x082C127C
-	thumb_func_end sub_0801785C
+	thumb_func_end GetURoomActivityRejectMsg
 
-	thumb_func_start sub_080178C0
-sub_080178C0: @ 0x080178C0
+	thumb_func_start GetURoomActivityStartMsg
+GetURoomActivityStartMsg: @ 0x080178C0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	lsls r1, r1, #0x18
@@ -10665,7 +10665,7 @@ _08017954:
 	bx r0
 	.align 2, 0
 _0801795C: .4byte 0x082C1188
-	thumb_func_end sub_080178C0
+	thumb_func_end GetURoomActivityStartMsg
 
 	thumb_func_start sub_08017960
 sub_08017960: @ 0x08017960
@@ -11071,7 +11071,7 @@ _08017C44: .4byte 0x0202418D
 sub_08017C48: @ 0x08017C48
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08016E74
+	bl UR_ClearBg0
 	bl ScriptContext2_Disable
 	bl sub_08097EAC
 	ldr r1, _08017C80

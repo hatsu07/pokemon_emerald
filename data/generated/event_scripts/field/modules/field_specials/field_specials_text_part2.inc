@@ -1,4 +1,4 @@
-	@ asm/field_specials.s:6373 sub_0813AD6C (+1 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_23A049
 gText_Rom_23A049: @ 0x0823A049
@@ -7,7 +7,7 @@ gText_Rom_23A049: @ 0x0823A049
 	.if (. - gText_Rom_23A049) != 0x1f
 	.error "gText_Rom_23A049 must retain its original byte length"
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+1 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_23A068
 gText_Rom_23A068: @ 0x0823A068
@@ -16,7 +16,7 @@ gText_Rom_23A068: @ 0x0823A068
 	.if (. - gText_Rom_23A068) != 0x1d
 	.error "gText_Rom_23A068 must retain its original byte length"
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+1 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_23A085
 gText_Rom_23A085: @ 0x0823A085
@@ -25,7 +25,7 @@ gText_Rom_23A085: @ 0x0823A085
 	.if (. - gText_Rom_23A085) != 0x1d
 	.error "gText_Rom_23A085 must retain its original byte length"
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+1 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+1 aliases)
 	.globl gText_Rom_23A0A2
 gText_Rom_23A0A2: @ 0x0823A0A2
 	.string "たおれこみ　こうげき\nてきを　まひ　させる\nことが　ある"
@@ -36,7 +36,7 @@ gText_Rom_23A0A2: @ 0x0823A0A2
 	.if (. - gText_Rom_23A0A2) < 0x1d
 	.space 0x1d - (. - gText_Rom_23A0A2)
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+1 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+1 aliases)
 	.globl gText_Rom_23A0BF
 gText_Rom_23A0BF: @ 0x0823A0BF
 	.string "いわで　こうげき\nてきを　ひるませる\nことが　ある"
@@ -47,7 +47,7 @@ gText_Rom_23A0BF: @ 0x0823A0BF
 	.if (. - gText_Rom_23A0BF) < 0x1a
 	.space 0x1a - (. - gText_Rom_23A0BF)
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+1 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+1 aliases)
 	.globl gText_Rom_23A0D9
 gText_Rom_23A0D9: @ 0x0823A0D9
 	.string "ぶつりこうげきの\nダメージを\nばいにして　かえす"
@@ -58,7 +58,7 @@ gText_Rom_23A0D9: @ 0x0823A0D9
 	.if (. - gText_Rom_23A0D9) < 0x19
 	.space 0x19 - (. - gText_Rom_23A0D9)
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+1 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+1 aliases)
 	.globl gText_Rom_23A0F2
 gText_Rom_23A0F2: @ 0x0823A0F2
 	.string "よわい　でんげきを\nぶつけて　あいてを\nまひ　させる"
@@ -69,7 +69,7 @@ gText_Rom_23A0F2: @ 0x0823A0F2
 	.if (. - gText_Rom_23A0F2) < 0x1b
 	.space 0x1b - (. - gText_Rom_23A0F2)
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+1 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_23A10D
 gText_Rom_23A10D: @ 0x0823A10D
@@ -78,7 +78,7 @@ gText_Rom_23A10D: @ 0x0823A10D
 	.if (. - gText_Rom_23A10D) != 0x1a
 	.error "gText_Rom_23A10D must retain its original byte length"
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+2 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+2 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_23A127
 gText_Rom_23A127: @ 0x0823A127
@@ -87,7 +87,7 @@ gText_Rom_23A127: @ 0x0823A127
 	.if (. - gText_Rom_23A127) != 0x14
 	.error "gText_Rom_23A127 must retain its original byte length"
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+2 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+2 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_23A13B
 gText_Rom_23A13B: @ 0x0823A13B
@@ -96,7 +96,7 @@ gText_Rom_23A13B: @ 0x0823A13B
 	.if (. - gText_Rom_23A13B) != 0x1d
 	.error "gText_Rom_23A13B must retain its original byte length"
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+2 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+2 aliases)
 	.globl gText_Rom_23A158
 gText_Rom_23A158: @ 0x0823A158
 	.string "ドロを　かけて\nめいちゅうりつを\nさげる"
@@ -107,7 +107,7 @@ gText_Rom_23A158: @ 0x0823A158
 	.if (. - gText_Rom_23A158) < 0x15
 	.space 0x15 - (. - gText_Rom_23A158)
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+2 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+2 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_23A16D
 gText_Rom_23A16D: @ 0x0823A16D
@@ -116,7 +116,7 @@ gText_Rom_23A16D: @ 0x0823A16D
 	.if (. - gText_Rom_23A16D) != 0x21
 	.error "gText_Rom_23A16D must retain its original byte length"
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+2 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+2 aliases)
 	.globl gText_Rom_23A18E
 gText_Rom_23A18E: @ 0x0823A18E
 	.string "すごい　れいきで\nこうげき\nすばやさを　さげる"
@@ -127,7 +127,7 @@ gText_Rom_23A18E: @ 0x0823A18E
 	.if (. - gText_Rom_23A18E) < 0x18
 	.space 0x18 - (. - gText_Rom_23A18E)
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+2 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+2 aliases)
 	.globl gText_Rom_23A1A6
 gText_Rom_23A1A6: @ 0x0823A1A6
 	.string "そのターンで\nこうげき　されても\nたいりょくが1のこる"
@@ -138,7 +138,7 @@ gText_Rom_23A1A6: @ 0x0823A1A6
 	.if (. - gText_Rom_23A1A6) < 0x1c
 	.space 0x1c - (. - gText_Rom_23A1A6)
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+2 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+2 aliases)
 	.globl gText_Rom_23A1C2
 gText_Rom_23A1C2: @ 0x0823A1C2
 	.string "あいての\nほじょこうかを\nじぶんに　コピーする"
@@ -149,7 +149,7 @@ gText_Rom_23A1C2: @ 0x0823A1C2
 	.if (. - gText_Rom_23A1C2) < 0x18
 	.space 0x18 - (. - gText_Rom_23A1C2)
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+2 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+2 aliases)
 	.globl gText_Rom_23A1DA
 gText_Rom_23A1DA: @ 0x0823A1DA
 	.string "つめたい　パンチで\nてきを　こおらせる\nことが　ある"
@@ -160,7 +160,7 @@ gText_Rom_23A1DA: @ 0x0823A1DA
 	.if (. - gText_Rom_23A1DA) < 0x1b
 	.space 0x1b - (. - gText_Rom_23A1DA)
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+2 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+2 aliases)
 	.globl gText_Rom_23A1F5
 gText_Rom_23A1F5: @ 0x0823A1F5
 	.string "でんげき　パンチで\nてきを　まひさせる\nことが　ある"
@@ -171,7 +171,7 @@ gText_Rom_23A1F5: @ 0x0823A1F5
 	.if (. - gText_Rom_23A1F5) < 0x1b
 	.space 0x1b - (. - gText_Rom_23A1F5)
 	.endif
-	@ asm/field_specials.s:6373 sub_0813AD6C (+2 aliases)
+	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+2 aliases)
 	.globl gText_Rom_23A210
 gText_Rom_23A210: @ 0x0823A210
 	.string "ほのおの　パンチで\nてきを　やけどさせる\nことが　ある"

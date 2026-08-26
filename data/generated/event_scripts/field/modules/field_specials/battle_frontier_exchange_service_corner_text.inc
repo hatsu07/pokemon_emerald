@@ -465,7 +465,7 @@ BattleFrontier_ExchangeServiceCorner_Text_MoreBattlePointsForRecord: @ 0x082366B
 	.if (. - BattleFrontier_ExchangeServiceCorner_Text_MoreBattlePointsForRecord) < 0x42
 	.space 0x42 - (. - BattleFrontier_ExchangeServiceCorner_Text_MoreBattlePointsForRecord)
 	.endif
-	@ asm/field_specials.s:6023 sub_0813AAAC (+1 aliases)
+	@ asm/field_specials.s:6023 FillFrontierExchangeCornerWindowAndItemIcon (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl BattleFrontier_ExchangeServiceCorner_Text_SmoochumPosterDescription
 BattleFrontier_ExchangeServiceCorner_Text_SmoochumPosterDescription: @ 0x08236701
@@ -474,7 +474,7 @@ BattleFrontier_ExchangeServiceCorner_Text_SmoochumPosterDescription: @ 0x0823670
 	.if (. - BattleFrontier_ExchangeServiceCorner_Text_SmoochumPosterDescription) != 0x1b
 	.error "BattleFrontier_ExchangeServiceCorner_Text_SmoochumPosterDescription must retain its original byte length"
 	.endif
-	@ asm/field_specials.s:6023 sub_0813AAAC (+1 aliases)
+	@ asm/field_specials.s:6023 FillFrontierExchangeCornerWindowAndItemIcon (+1 aliases)
 	.globl BattleFrontier_ExchangeServiceCorner_Text_SmoochumCushionDescription
 BattleFrontier_ExchangeServiceCorner_Text_SmoochumCushionDescription: @ 0x0823671C
 	.string "ムチュールの　クッション\nマットや　つくえの　うえに　おくもの"

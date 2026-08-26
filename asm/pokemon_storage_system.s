@@ -3176,7 +3176,7 @@ _080C818E:
 	.align 2, 0
 _080C819C: .4byte 0x020399A8
 _080C81A0:
-	bl sub_080CF948
+	bl IsMenuLoading
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080C81AC
@@ -4555,10 +4555,10 @@ _080C8D76:
 	movs r0, #6
 	bl PlaySE
 	bl Cb_HandleMovingMonFromParty
-	bl sub_080D10B8
+	bl InitItemInfoWindow
 	b _080C8DBE
 _080C8D90:
-	bl sub_080D10EC
+	bl UpdateItemInfoWindowSlideIn
 	b _080C8DB8
 _080C8D96:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -4576,7 +4576,7 @@ _080C8D9C:
 	.align 2, 0
 _080C8DB0: .4byte 0x03002360
 _080C8DB4:
-	bl sub_080D1184
+	bl UpdateItemInfoWindowSlideOut
 _080C8DB8:
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -4870,7 +4870,7 @@ _080C8FEA:
 	strb r0, [r1]
 	b _080C90B4
 _080C8FFE:
-	bl sub_080CF948
+	bl IsMenuLoading
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C90B4
@@ -4984,7 +4984,7 @@ _080C90FC:
 	.align 2, 0
 _080C9110: .4byte 0x020399A8
 _080C9114:
-	bl sub_080CF948
+	bl IsMenuLoading
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080C9120
@@ -10803,7 +10803,7 @@ _080CBE58:
 	lsls r0, r0, #0x10
 	cmp r0, #0
 	bne _080CBEA6
-	bl sub_080CC76C
+	bl CycleBoxTitleSprites
 	bl StopBoxScrollArrowsSlide
 _080CBE94:
 	adds r0, r5, #0
@@ -10950,7 +10950,7 @@ _080CBFA6:
 	bl WaitForWallpaperGfxLoad
 	cmp r0, #1
 	bne _080CC008
-	bl sub_080CC828
+	bl CycleBoxTitleColor
 	ldr r4, _080CBFD4
 	ldr r0, [r4]
 	movs r1, #0xe7
@@ -11889,8 +11889,8 @@ _080CC764: .4byte 0x080CC7BD
 _080CC768: .4byte 0x080CC7F1
 	thumb_func_end sub_080CC57C
 
-	thumb_func_start sub_080CC76C
-sub_080CC76C: @ 0x080CC76C
+	thumb_func_start CycleBoxTitleSprites
+CycleBoxTitleSprites: @ 0x080CC76C
 	push {lr}
 	ldr r0, _080CC788
 	ldr r0, [r0]
@@ -11929,10 +11929,10 @@ _080CC792:
 	.align 2, 0
 _080CC7B4: .4byte 0x020399A8
 _080CC7B8: .4byte 0x00000724
-	thumb_func_end sub_080CC76C
+	thumb_func_end CycleBoxTitleSprites
 
-	thumb_func_start sub_080CC7BC
-sub_080CC7BC: @ 0x080CC7BC
+	thumb_func_start SpriteCB_IncomingBoxTitle
+SpriteCB_IncomingBoxTitle: @ 0x080CC7BC
 	push {lr}
 	adds r2, r0, #0
 	ldrh r1, [r2, #0x32]
@@ -11961,10 +11961,10 @@ _080CC7E8:
 	bx r0
 	.align 2, 0
 _080CC7EC: .4byte 0x08007141
-	thumb_func_end sub_080CC7BC
+	thumb_func_end SpriteCB_IncomingBoxTitle
 
-	thumb_func_start sub_080CC7F0
-sub_080CC7F0: @ 0x080CC7F0
+	thumb_func_start SpriteCB_OutgoingBoxTitle
+SpriteCB_OutgoingBoxTitle: @ 0x080CC7F0
 	push {lr}
 	adds r2, r0, #0
 	ldrh r1, [r2, #0x30]
@@ -11994,10 +11994,10 @@ _080CC822:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080CC7F0
+	thumb_func_end SpriteCB_OutgoingBoxTitle
 
-	thumb_func_start sub_080CC828
-sub_080CC828: @ 0x080CC828
+	thumb_func_start CycleBoxTitleColor
+CycleBoxTitleColor: @ 0x080CC828
 	push {lr}
 	bl StorageGetCurrentBox
 	lsls r0, r0, #0x18
@@ -12048,7 +12048,7 @@ _080CC888:
 _080CC88C: .4byte sBoxTitleColors
 _080CC890: .4byte 0x0000071E
 _080CC894: .4byte 0x020373B4
-	thumb_func_end sub_080CC828
+	thumb_func_end CycleBoxTitleColor
 
 	thumb_func_start GetWaldaWallpaperColorsPtr
 GetWaldaWallpaperColorsPtr: @ 0x080CC898
@@ -18295,11 +18295,11 @@ _080CF940: .4byte 0x00000C74
 _080CF944: .4byte 0x00000CAE
 	thumb_func_end AddMenu
 
-	thumb_func_start sub_080CF948
-sub_080CF948: @ 0x080CF948
+	thumb_func_start IsMenuLoading
+IsMenuLoading: @ 0x080CF948
 	movs r0, #0
 	bx lr
-	thumb_func_end sub_080CF948
+	thumb_func_end IsMenuLoading
 
 	thumb_func_start sub_080CF94C
 sub_080CF94C: @ 0x080CF94C
@@ -21385,8 +21385,8 @@ _080D10B0: .4byte 0x020399A8
 _080D10B4: .4byte 0x00000CE6
 	thumb_func_end Cb_HandleMovingMonFromParty
 
-	thumb_func_start sub_080D10B8
-sub_080D10B8: @ 0x080D10B8
+	thumb_func_start InitItemInfoWindow
+InitItemInfoWindow: @ 0x080D10B8
 	push {lr}
 	ldr r0, _080D10E0
 	ldr r0, [r0]
@@ -21401,17 +21401,17 @@ sub_080D10B8: @ 0x080D10B8
 	movs r2, #0x80
 	bl LoadBgTiles
 	movs r0, #0
-	bl sub_080D1254
+	bl DrawItemInfoWindow
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080D10E0: .4byte 0x020399A8
 _080D10E4: .4byte 0x00002236
 _080D10E8: .4byte sPokemonStorageItemInfoFrame_Gfx
-	thumb_func_end sub_080D10B8
+	thumb_func_end InitItemInfoWindow
 
-	thumb_func_start sub_080D10EC
-sub_080D10EC: @ 0x080D10EC
+	thumb_func_start UpdateItemInfoWindowSlideIn
+UpdateItemInfoWindowSlideIn: @ 0x080D10EC
 	push {r4, r5, lr}
 	sub sp, #0x10
 	ldr r0, _080D1104
@@ -21468,7 +21468,7 @@ _080D111C:
 	blt _080D111C
 _080D115C:
 	adds r0, r5, #0
-	bl sub_080D1254
+	bl DrawItemInfoWindow
 	ldr r0, _080D117C
 	ldr r0, [r0]
 	ldr r1, _080D1180
@@ -21485,10 +21485,10 @@ _080D1172:
 	.align 2, 0
 _080D117C: .4byte 0x020399A8
 _080D1180: .4byte 0x00002236
-	thumb_func_end sub_080D10EC
+	thumb_func_end UpdateItemInfoWindowSlideIn
 
-	thumb_func_start sub_080D1184
-sub_080D1184: @ 0x080D1184
+	thumb_func_start UpdateItemInfoWindowSlideOut
+UpdateItemInfoWindowSlideOut: @ 0x080D1184
 	push {r4, r5, lr}
 	sub sp, #0x10
 	ldr r5, _080D119C
@@ -21564,7 +21564,7 @@ _080D1216:
 	cmp r5, #0
 	blt _080D1220
 	adds r0, r5, #0
-	bl sub_080D1254
+	bl DrawItemInfoWindow
 _080D1220:
 	adds r2, r5, #1
 	lsls r2, r2, #0x18
@@ -21590,10 +21590,10 @@ _080D1244:
 	.align 2, 0
 _080D124C: .4byte 0x020399A8
 _080D1250: .4byte 0x00002236
-	thumb_func_end sub_080D1184
+	thumb_func_end UpdateItemInfoWindowSlideOut
 
-	thumb_func_start sub_080D1254
-sub_080D1254: @ 0x080D1254
+	thumb_func_start DrawItemInfoWindow
+DrawItemInfoWindow: @ 0x080D1254
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r7, r0, #0
@@ -21661,10 +21661,10 @@ _080D128C:
 _080D12DC: .4byte 0x0000093A
 _080D12E0: .4byte 0x0000013B
 _080D12E4: .4byte 0x0000013D
-	thumb_func_end sub_080D1254
+	thumb_func_end DrawItemInfoWindow
 
-	thumb_func_start sub_080D12E8
-sub_080D12E8: @ 0x080D12E8
+	thumb_func_start SpriteCB_ItemIcon_WaitAnim
+SpriteCB_ItemIcon_WaitAnim: @ 0x080D12E8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x3f
@@ -21686,10 +21686,10 @@ _080D1308:
 	bx r0
 	.align 2, 0
 _080D1310: .4byte 0x08007141
-	thumb_func_end sub_080D12E8
+	thumb_func_end SpriteCB_ItemIcon_WaitAnim
 
-	thumb_func_start sub_080D1314
-sub_080D1314: @ 0x080D1314
+	thumb_func_start SpriteCB_ItemIcon_ToHand
+SpriteCB_ItemIcon_ToHand: @ 0x080D1314
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #0x2e
@@ -21743,10 +21743,10 @@ _080D1370:
 	bx r0
 	.align 2, 0
 _080D1374: .4byte 0x080D1379
-	thumb_func_end sub_080D1314
+	thumb_func_end SpriteCB_ItemIcon_ToHand
 
-	thumb_func_start sub_080D1378
-sub_080D1378: @ 0x080D1378
+	thumb_func_start SpriteCB_ItemIcon_SetPosToCursor
+SpriteCB_ItemIcon_SetPosToCursor: @ 0x080D1378
 	ldr r1, _080D13AC
 	ldr r3, [r1]
 	ldr r1, _080D13B0
@@ -21775,10 +21775,10 @@ sub_080D1378: @ 0x080D1378
 	.align 2, 0
 _080D13AC: .4byte 0x020399A8
 _080D13B0: .4byte 0x00000CB4
-	thumb_func_end sub_080D1378
+	thumb_func_end SpriteCB_ItemIcon_SetPosToCursor
 
-	thumb_func_start sub_080D13B4
-sub_080D13B4: @ 0x080D13B4
+	thumb_func_start SpriteCB_ItemIcon_ToMon
+SpriteCB_ItemIcon_ToMon: @ 0x080D13B4
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x2e
@@ -21844,10 +21844,10 @@ _080D142A:
 	bx r0
 	.align 2, 0
 _080D1430: .4byte 0x08007141
-	thumb_func_end sub_080D13B4
+	thumb_func_end SpriteCB_ItemIcon_ToMon
 
-	thumb_func_start sub_080D1434
-sub_080D1434: @ 0x080D1434
+	thumb_func_start SpriteCB_ItemIcon_SwapToHand
+SpriteCB_ItemIcon_SwapToHand: @ 0x080D1434
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x2e
@@ -21925,10 +21925,10 @@ _080D14C0:
 	.align 2, 0
 _080D14C8: .4byte 0x082FA8CC
 _080D14CC: .4byte 0x080D1379
-	thumb_func_end sub_080D1434
+	thumb_func_end SpriteCB_ItemIcon_SwapToHand
 
-	thumb_func_start sub_080D14D0
-sub_080D14D0: @ 0x080D14D0
+	thumb_func_start SpriteCB_ItemIcon_SwapToMon
+SpriteCB_ItemIcon_SwapToMon: @ 0x080D14D0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x2e
@@ -22007,10 +22007,10 @@ _080D155E:
 	.align 2, 0
 _080D1564: .4byte 0x082FA8CC
 _080D1568: .4byte 0x08007141
-	thumb_func_end sub_080D14D0
+	thumb_func_end SpriteCB_ItemIcon_SwapToMon
 
-	thumb_func_start sub_080D156C
-sub_080D156C: @ 0x080D156C
+	thumb_func_start SpriteCB_ItemIcon_HideParty
+SpriteCB_ItemIcon_HideParty: @ 0x080D156C
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x22]
@@ -22038,7 +22038,7 @@ _080D159C:
 	bx r0
 	.align 2, 0
 _080D15A0: .4byte 0x08007141
-	thumb_func_end sub_080D156C
+	thumb_func_end SpriteCB_ItemIcon_HideParty
 
 	thumb_func_start nullsub_98
 nullsub_98: @ 0x080D15A4

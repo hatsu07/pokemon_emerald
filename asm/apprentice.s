@@ -3249,8 +3249,8 @@ _081A10FC: .4byte 0x085DC21C
 _081A1100: .4byte 0x082EA31C
 	thumb_func_end sub_081A0ED4
 
-	thumb_func_start sub_081A1104
-sub_081A1104: @ 0x081A1104
+	thumb_func_start SetLeadApprenticeMon
+SetLeadApprenticeMon: @ 0x081A1104
 	ldr r0, _081A111C
 	ldr r2, [r0]
 	ldr r0, _081A1120
@@ -3266,16 +3266,16 @@ sub_081A1104: @ 0x081A1104
 	.align 2, 0
 _081A111C: .4byte 0x03005AF0
 _081A1120: .4byte 0x02037282
-	thumb_func_end sub_081A1104
+	thumb_func_end SetLeadApprenticeMon
 
-	thumb_func_start sub_081A1124
-sub_081A1124: @ 0x081A1124
+	thumb_func_start Script_ApprenticeOpenBagMenu
+Script_ApprenticeOpenBagMenu: @ 0x081A1124
 	push {lr}
 	bl ApprenticeOpenBagMenu
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081A1124
+	thumb_func_end Script_ApprenticeOpenBagMenu
 
 	thumb_func_start TrySetApprenticeHeldItem
 TrySetApprenticeHeldItem: @ 0x081A1130

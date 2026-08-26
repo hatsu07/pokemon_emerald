@@ -199,7 +199,7 @@ sInfoBoxTasks: @ 0x08584558
 	.globl sDigitalDisplayTasks
 sDigitalDisplayTasks: @ 0x08584594
 	.4byte DigitalDisplay_Idle
-	@ pret/pokeemerald-jp direct xref for 0x08584598: slot_machine.s: sub_0812EB58
+	@ pret/pokeemerald-jp direct xref for 0x08584598: slot_machine.s: SpriteCB_ReelTimePikachuAura
 	.globl sSlotMachineReelTimePikachuAuraFlashColors
 sSlotMachineReelTimePikachuAuraFlashColors: @ 0x08584598
 	@ semantic: Pikachu aura palette flash strengths
@@ -426,40 +426,40 @@ sSlotMachineDigitalDisplaySpriteCoords: @ 0x085847BE
 	@ Digital Display callback / scene data
 	.globl sDigitalDisplay_SpriteCallbacks
 sDigitalDisplay_SpriteCallbacks: @ 0x0858484C
-	.4byte sub_0812F088 @ [0] DIG_DISPINFO_INSERT
-	.4byte sub_0812F37C @ [1] DIG_DISPINFO_STOP_S
-	.4byte sub_0812F37C @ [2] DIG_DISPINFO_STOP_T
-	.4byte sub_0812F37C @ [3] DIG_DISPINFO_STOP_O
-	.4byte sub_0812F37C @ [4] DIG_DISPINFO_STOP_P
-	.4byte sub_0812F3C4 @ [5] DIG_DISPINFO_A_BUTTON_STOP
-	.4byte sub_0812F2DC @ [6] DIG_DISPINFO_POKE_BALL_ROCKING
-	.4byte sub_0812F088 @ [7] DIG_DISPINFO_WIN
-	.4byte sub_0812F088 @ [8] DIG_DISPINFO_LOSE
-	.4byte sub_0812F090 @ [9] DIG_DISPINFO_SMOKE_NW
-	.4byte sub_0812F114 @ [10] DIG_DISPINFO_SMOKE_NE
-	.4byte sub_0812F12C @ [11] DIG_DISPINFO_SMOKE_SW
-	.4byte sub_0812F144 @ [12] DIG_DISPINFO_SMOKE_SE
-	.4byte sub_0812F160 @ [13] DIG_DISPINFO_REEL
-	.4byte sub_0812F1C8 @ [14] DIG_DISPINFO_TIME
-	.4byte sub_0812F22C @ [15] DIG_DISPINFO_NUMBER
-	.4byte sub_0812F088 @ [16] DIG_DISPINFO_DPAD
-	.4byte sub_0812F480 @ [17] DIG_DISPINFO_POKE_BALL_SHINING
-	.4byte sub_0812F524 @ [18] DIG_DISPINFO_REG_R
-	.4byte sub_0812F524 @ [19] DIG_DISPINFO_REG_E
-	.4byte sub_0812F524 @ [20] DIG_DISPINFO_REG_G
-	.4byte sub_0812F524 @ [21] DIG_DISPINFO_REG_BONUS_B
-	.4byte sub_0812F524 @ [22] DIG_DISPINFO_REG_BONUS_O
-	.4byte sub_0812F524 @ [23] DIG_DISPINFO_REG_BONUS_N
-	.4byte sub_0812F524 @ [24] DIG_DISPINFO_REG_BONUS_U
-	.4byte sub_0812F524 @ [25] DIG_DISPINFO_REG_BONUS_S
-	.4byte sub_0812F5F0 @ [26] DIG_DISPINFO_BIG_B
-	.4byte sub_0812F5F0 @ [27] DIG_DISPINFO_BIG_I
-	.4byte sub_0812F5F0 @ [28] DIG_DISPINFO_BIG_G
-	.4byte sub_0812F5F0 @ [29] DIG_DISPINFO_BIG_BONUS_B
-	.4byte sub_0812F5F0 @ [30] DIG_DISPINFO_BIG_BONUS_O
-	.4byte sub_0812F5F0 @ [31] DIG_DISPINFO_BIG_BONUS_N
-	.4byte sub_0812F5F0 @ [32] DIG_DISPINFO_BIG_BONUS_U
-	.4byte sub_0812F5F0 @ [33] DIG_DISPINFO_BIG_BONUS_S
+	.4byte SpriteCB_DigitalDisplay_Static @ [0] DIG_DISPINFO_INSERT
+	.4byte SpriteCB_DigitalDisplay_Stop @ [1] DIG_DISPINFO_STOP_S
+	.4byte SpriteCB_DigitalDisplay_Stop @ [2] DIG_DISPINFO_STOP_T
+	.4byte SpriteCB_DigitalDisplay_Stop @ [3] DIG_DISPINFO_STOP_O
+	.4byte SpriteCB_DigitalDisplay_Stop @ [4] DIG_DISPINFO_STOP_P
+	.4byte SpriteCB_DigitalDisplay_AButtonStop @ [5] DIG_DISPINFO_A_BUTTON_STOP
+	.4byte SpriteCB_DigitalDisplay_PokeballRocking @ [6] DIG_DISPINFO_POKE_BALL_ROCKING
+	.4byte SpriteCB_DigitalDisplay_Static @ [7] DIG_DISPINFO_WIN
+	.4byte SpriteCB_DigitalDisplay_Static @ [8] DIG_DISPINFO_LOSE
+	.4byte SpriteCB_DigitalDisplay_Smoke @ [9] DIG_DISPINFO_SMOKE_NW
+	.4byte SpriteCB_DigitalDisplay_SmokeNE @ [10] DIG_DISPINFO_SMOKE_NE
+	.4byte SpriteCB_DigitalDisplay_SmokeSW @ [11] DIG_DISPINFO_SMOKE_SW
+	.4byte SpriteCB_DigitalDisplay_SmokeSE @ [12] DIG_DISPINFO_SMOKE_SE
+	.4byte SpriteCB_DigitalDisplay_Reel @ [13] DIG_DISPINFO_REEL
+	.4byte SpriteCB_DigitalDisplay_Time @ [14] DIG_DISPINFO_TIME
+	.4byte SpriteCB_DigitalDisplay_ReelTimeNumber @ [15] DIG_DISPINFO_NUMBER
+	.4byte SpriteCB_DigitalDisplay_Static @ [16] DIG_DISPINFO_DPAD
+	.4byte SpriteCB_DigitalDisplay_PokeballShining @ [17] DIG_DISPINFO_POKE_BALL_SHINING
+	.4byte SpriteCB_DigitalDisplay_RegBonus @ [18] DIG_DISPINFO_REG_R
+	.4byte SpriteCB_DigitalDisplay_RegBonus @ [19] DIG_DISPINFO_REG_E
+	.4byte SpriteCB_DigitalDisplay_RegBonus @ [20] DIG_DISPINFO_REG_G
+	.4byte SpriteCB_DigitalDisplay_RegBonus @ [21] DIG_DISPINFO_REG_BONUS_B
+	.4byte SpriteCB_DigitalDisplay_RegBonus @ [22] DIG_DISPINFO_REG_BONUS_O
+	.4byte SpriteCB_DigitalDisplay_RegBonus @ [23] DIG_DISPINFO_REG_BONUS_N
+	.4byte SpriteCB_DigitalDisplay_RegBonus @ [24] DIG_DISPINFO_REG_BONUS_U
+	.4byte SpriteCB_DigitalDisplay_RegBonus @ [25] DIG_DISPINFO_REG_BONUS_S
+	.4byte SpriteCB_DigitalDisplay_BigBonus @ [26] DIG_DISPINFO_BIG_B
+	.4byte SpriteCB_DigitalDisplay_BigBonus @ [27] DIG_DISPINFO_BIG_I
+	.4byte SpriteCB_DigitalDisplay_BigBonus @ [28] DIG_DISPINFO_BIG_G
+	.4byte SpriteCB_DigitalDisplay_BigBonus @ [29] DIG_DISPINFO_BIG_BONUS_B
+	.4byte SpriteCB_DigitalDisplay_BigBonus @ [30] DIG_DISPINFO_BIG_BONUS_O
+	.4byte SpriteCB_DigitalDisplay_BigBonus @ [31] DIG_DISPINFO_BIG_BONUS_N
+	.4byte SpriteCB_DigitalDisplay_BigBonus @ [32] DIG_DISPINFO_BIG_BONUS_U
+	.4byte SpriteCB_DigitalDisplay_BigBonus @ [33] DIG_DISPINFO_BIG_BONUS_S
 	.4byte sub_0812F658 @ [34] DIG_DISPINFO_A_BUTTON_START
 sDigitalDisplay_InsertBet: @ 0x085848D8
 	.byte 0x19, 0x22
@@ -567,13 +567,13 @@ sDigitalDisplayScenes: @ 0x08584988
 	.4byte sDigitalDisplay_BonusBig @ DIG_DISPLAY_BONUS_BIG
 	.globl sDigitalDisplaySceneExitCallbacks
 sDigitalDisplaySceneExitCallbacks: @ 0x085849A4
-	.4byte sub_0812F7D0 @ DIG_DISPLAY_INSERT_BET
-	.4byte sub_0812F794 @ DIG_DISPLAY_STOP_REEL
-	.4byte sub_0812F7A4 @ DIG_DISPLAY_WIN
+	.4byte EndDigitalDisplayScene_InsertBet @ DIG_DISPLAY_INSERT_BET
+	.4byte EndDigitalDisplayScene_StopReel @ DIG_DISPLAY_STOP_REEL
+	.4byte EndDigitalDisplayScene_Win @ DIG_DISPLAY_WIN
 	.4byte sub_0812F790 @ DIG_DISPLAY_LOSE
 	.4byte sub_0812F790 @ DIG_DISPLAY_REEL_TIME
-	.4byte sub_0812F7A4 @ DIG_DISPLAY_BONUS_REG
-	.4byte sub_0812F7A4 @ DIG_DISPLAY_BONUS_BIG
+	.4byte EndDigitalDisplayScene_Win @ DIG_DISPLAY_BONUS_REG
+	.4byte EndDigitalDisplayScene_Win @ DIG_DISPLAY_BONUS_BIG
 
 	@ Sprite OAM descriptors
 sOam_8x8: @ 0x085849C0
@@ -881,21 +881,21 @@ sSpriteTemplate_ReelTimeBolt: @ 0x08584D54
 	@ analyzed canonical ROM range 0x08584D6C-0x08584D83
 	.globl sSpriteTemplate_ReelTimePikachuAura
 sSpriteTemplate_ReelTimePikachuAura: @ 0x08584D6C
-	rodata_sprite_template 0xFFFF, 0x0007, 0x085849E8, 0x08584B7C, 0x08584A50, gDummySpriteAffineAnimTable, sub_0812EB58
-	@ pret/pokeemerald-jp direct xref for 0x08584D84: slot_machine.s: sub_0812EC30
+	rodata_sprite_template 0xFFFF, 0x0007, 0x085849E8, 0x08584B7C, 0x08584A50, gDummySpriteAffineAnimTable, SpriteCB_ReelTimePikachuAura
+	@ pret/pokeemerald-jp direct xref for 0x08584D84: slot_machine.s: CreateReelTimeExplosionSprite
 	@ analyzed canonical ROM range 0x08584D84-0x08584D9B
 	.globl sSpriteTemplate_ReelTimeExplosion
 sSpriteTemplate_ReelTimeExplosion: @ 0x08584D84
-	rodata_sprite_template 0xFFFF, 0x0005, 0x085849E0, 0x08584BB8, 0x08584A58, gDummySpriteAffineAnimTable, sub_0812EC74
-	@ pret/pokeemerald-jp direct xref for 0x08584D9C: slot_machine.s: sub_0812ECA4
+	rodata_sprite_template 0xFFFF, 0x0005, 0x085849E0, 0x08584BB8, 0x08584A58, gDummySpriteAffineAnimTable, SpriteCB_ReelTimeExplosion
+	@ pret/pokeemerald-jp direct xref for 0x08584D9C: slot_machine.s: CreateReelTimeDuckSprites
 	@ analyzed canonical ROM range 0x08584D9C-0x08584DB3
 	.globl sSpriteTemplate_ReelTimeDuck
 sSpriteTemplate_ReelTimeDuck: @ 0x08584D9C
-	rodata_sprite_template 0xFFFF, 0x0004, 0x085849C0, 0x08584B80, 0x08584A68, gDummySpriteAffineAnimTable, sub_0812ED30
-	@ pret/pokeemerald-jp direct xref for 0x08584DB4: slot_machine.s: sub_0812EDD0
+	rodata_sprite_template 0xFFFF, 0x0004, 0x085849C0, 0x08584B80, 0x08584A68, gDummySpriteAffineAnimTable, SpriteCB_ReelTimeDuck
+	@ pret/pokeemerald-jp direct xref for 0x08584DB4: slot_machine.s: CreateReelTimeSmokeSprite
 	.globl sSpriteTemplate_ReelTimeSmoke
 sSpriteTemplate_ReelTimeSmoke: @ 0x08584DB4
-	rodata_sprite_template 0xFFFF, 0x0004, 0x085849D0, 0x08584B7C, 0x08584A70, 0x08584C0C, sub_0812EE24
+	rodata_sprite_template 0xFFFF, 0x0004, 0x085849D0, 0x08584B7C, 0x08584A70, 0x08584C0C, SpriteCB_ReelTimeSmoke
 	@ ANALYSIS: MIXED_POINTER_FRAGMENT size=0x10 addr=0x08584DCC parent=sSpriteTemplate_DigitalDisplay_Reel offset=0x0 dwords=4 ptrish=3
 sSpriteTemplate_DigitalDisplay_Reel: @ 0x08584DCC
 	.4byte 0x0006FFFF @ +0x18
@@ -1008,10 +1008,10 @@ sSpriteTemplate_DigitalDisplay_DPad: @ 0x08584F04
 	.4byte 0 @ +0x15C
 	.4byte gDummySpriteAffineAnimTable @ +0x160
 	.4byte SpriteCallbackDummy @ +0x164
-	@ pret/pokeemerald-jp direct xref for 0x08584F1C: slot_machine.s: sub_0812EF10
+	@ pret/pokeemerald-jp direct xref for 0x08584F1C: slot_machine.s: CreatePikaPowerBoltSprite
 	.globl sSpriteTemplate_PikaPowerBolt
 sSpriteTemplate_PikaPowerBolt: @ 0x08584F1C
-	rodata_sprite_template 0xFFFF, 0x0004, 0x085849C0, 0x08584B7C, 0x08584A78, 0x08584C60, sub_0812EF64
+	rodata_sprite_template 0xFFFF, 0x0004, 0x085849C0, 0x08584B7C, 0x08584A78, 0x08584C60, SpriteCB_PikaPowerBolt
 	@ Semantic ReelTime Subsprite emitters.
 	.set REELTIME_SUBSPRITE_SHAPE_SQUARE,     0
 	.set REELTIME_SUBSPRITE_SHAPE_HORIZONTAL, 1
@@ -1260,7 +1260,7 @@ sSubsprites_DigitalDisplay_RegG: @ 0x085851C8
 	slot_machine_subsprite 4, 4, SLOT_SUBSPRITE_SHAPE_SQUARE, SLOT_SUBSPRITE_SIZE_0, 23, 3
 sSubspriteTable_DigitalDisplay_RegG: @ 0x085851E0
 	slot_machine_subsprite_table 6, sSubsprites_DigitalDisplay_RegG
-	@ pret/pokeemerald-jp direct xref for 0x085851E8: slot_machine.s: sub_0812EFEC
+	@ pret/pokeemerald-jp direct xref for 0x085851E8: slot_machine.s: CreateDigitalDisplaySprite
 	.globl sSpriteTemplates_DigitalDisplay
 sSpriteTemplates_DigitalDisplay: @ 0x085851E8
 	.4byte sSpriteTemplate_DigitalDisplay_Reel @ DIG_SPRITE_REEL
@@ -1289,7 +1289,7 @@ sSpriteTemplates_DigitalDisplay: @ 0x085851E8
 	.4byte sSpriteTemplate_DigitalDisplay_Reg @ DIG_SPRITE_REG_E
 	.4byte sSpriteTemplate_DigitalDisplay_Reg @ DIG_SPRITE_REG_G
 	.4byte gDummySpriteTemplate @ DIG_SPRITE_EMPTY
-	@ pret/pokeemerald-jp direct xref for 0x08585250: slot_machine.s: sub_0812EFEC
+	@ pret/pokeemerald-jp direct xref for 0x08585250: slot_machine.s: CreateDigitalDisplaySprite
 	.globl sSubspriteTables_DigitalDisplay
 sSubspriteTables_DigitalDisplay: @ 0x08585250
 	.4byte sSubspriteTable_DigitalDisplay_Reel @ DIG_SPRITE_REEL
@@ -1318,7 +1318,7 @@ sSubspriteTables_DigitalDisplay: @ 0x08585250
 	.4byte sSubspriteTable_DigitalDisplay_RegE @ DIG_SPRITE_REG_E
 	.4byte sSubspriteTable_DigitalDisplay_RegG @ DIG_SPRITE_REG_G
 	.4byte 0 @ DIG_SPRITE_EMPTY
-	@ pret/pokeemerald-jp direct xref for 0x085852B8: slot_machine.s: sub_0812F7F4
+	@ pret/pokeemerald-jp direct xref for 0x085852B8: slot_machine.s: LoadSlotMachineGfx
 	.macro slot_machine_sprite_sheet data:req, size:req, tag:req
 	.4byte \data
 	.2byte \size, \tag

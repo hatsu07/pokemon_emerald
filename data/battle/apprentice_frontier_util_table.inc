@@ -340,8 +340,8 @@ gApprenticeData_085DCAFF: @ 0x085DCAFF
 	.4byte sub_081A0EBC
 	.4byte sub_081A0ED4
 	.4byte sub_081A0C48
-	.4byte sub_081A1104
-	.4byte sub_081A1124
+	.4byte SetLeadApprenticeMon
+	.4byte Script_ApprenticeOpenBagMenu
 	.4byte TrySetApprenticeHeldItem
 	.4byte SaveApprentice
 	.4byte SetSavedApprenticeTrainerGfxId
@@ -487,7 +487,7 @@ gFrontierUtilData_085DCEE0: @ 0x085DCEE0
 	.2byte 0x0F0F, 0x0000, 0x000F, 0x0000, 0x000F, 0x0000, 0x0F0F, 0x0F0F
 	.2byte 0x0F0F, 0x0000, 0x0F0F, 0x0000, 0x000F, 0x0000, 0x0F0F, 0x0000
 	.2byte 0x000F, 0x0000, 0x000F, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085DD228: frontier_util.s: sub_081A16D8, sub_081A1810
+	@ pret/pokeemerald-jp direct xref for 0x085DD228: frontier_util.s: GetFrontierData, SetFrontierData
 	.globl gFrontierUtilData_085DD228
 gFrontierUtilData_085DD228: @ 0x085DD228
 	@ analyzed canonical ROM range 0x085DD228-0x085DD243
@@ -495,10 +495,10 @@ gFrontierUtilData_085DD228: @ 0x085DD228
 	@ ANALYSIS: U16_TABLE size=0x1C entries=14
 	.2byte 0x0001, 0x0002, 0x0004, 0x0008, 0x0010, 0x0020, 0x0040, 0x0080
 	.2byte 0x0100, 0x0200, 0x0400, 0x0800, 0x1000, 0x2000
-	.4byte sub_081A1648
-	.4byte sub_081A16D8
-	.4byte sub_081A1810
-	.4byte sub_081A197C
+	.4byte GetChallengeStatus
+	.4byte GetFrontierData
+	.4byte SetFrontierData
+	.4byte SetSelectedPartyOrder
 	.4byte DoSoftReset_
 	.4byte SetFrontierTrainers
 	.4byte SaveSelectedParty
@@ -508,8 +508,8 @@ gFrontierUtilData_085DD228: @ 0x085DD228
 	.4byte IsTrainerFrontierBrain
 	.4byte GiveBattlePoints
 	.4byte GetFacilitySymbolCount
-	.4byte sub_081A3AF0
-	.4byte sub_081A3B38
+	.4byte GiveFacilitySymbol
+	.4byte CheckBattleTypeFlag
 	.4byte sub_081A3CF0
 	.4byte sub_081A3EB0
 	.4byte sub_081A3EBC

@@ -5516,7 +5516,7 @@ _080B7C16:
 	ldr r0, [r2]
 	ldr r1, [r2, #4]
 	ldr r2, [r2, #8]
-	bl sub_080B83B8
+	bl InitFieldMoveMonSprite
 	ldr r2, _080B7C4C
 	lsls r1, r4, #2
 	adds r1, r1, r4
@@ -5687,7 +5687,7 @@ FieldMoveShowMonOutdoorsEffect_LoadGfx: @ 0x080B7D50
 	movs r2, #0x20
 	bl LoadPalette
 	adds r0, r4, #0
-	bl sub_080B7FCC
+	bl LoadFieldMoveOutdoorStreaksTilemap
 	ldrh r0, [r6, #8]
 	adds r0, #1
 	strh r0, [r6, #8]
@@ -5981,8 +5981,8 @@ _080B7FC4: .4byte 0x080B7CAD
 _080B7FC8: .4byte 0x03005B60
 	thumb_func_end sub_080B7F8C
 
-	thumb_func_start sub_080B7FCC
-sub_080B7FCC: @ 0x080B7FCC
+	thumb_func_start LoadFieldMoveOutdoorStreaksTilemap
+LoadFieldMoveOutdoorStreaksTilemap: @ 0x080B7FCC
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -6013,10 +6013,10 @@ _080B7FE2:
 _080B8000: .4byte 0x06000140
 _080B8004: .4byte gFieldEffectData_08535D1C
 _080B8008: .4byte 0x0000013F
-	thumb_func_end sub_080B7FCC
+	thumb_func_end LoadFieldMoveOutdoorStreaksTilemap
 
-	thumb_func_start sub_080B800C
-sub_080B800C: @ 0x080B800C
+	thumb_func_start Task_FieldMoveShowMonIndoors
+Task_FieldMoveShowMonIndoors: @ 0x080B800C
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -6038,10 +6038,10 @@ sub_080B800C: @ 0x080B800C
 	.align 2, 0
 _080B8034: .4byte 0x08537170
 _080B8038: .4byte 0x03005B60
-	thumb_func_end sub_080B800C
+	thumb_func_end Task_FieldMoveShowMonIndoors
 
-	thumb_func_start sub_080B803C
-sub_080B803C: @ 0x080B803C
+	thumb_func_start FieldMoveShowMonIndoorsEffect_Init
+FieldMoveShowMonIndoorsEffect_Init: @ 0x080B803C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0xa]
@@ -6066,10 +6066,10 @@ sub_080B803C: @ 0x080B803C
 	.align 2, 0
 _080B8070: .4byte 0x03002360
 _080B8074: .4byte 0x080B8239
-	thumb_func_end sub_080B803C
+	thumb_func_end FieldMoveShowMonIndoorsEffect_Init
 
-	thumb_func_start sub_080B8078
-sub_080B8078: @ 0x080B8078
+	thumb_func_start FieldMoveShowMonIndoorsEffect_LoadGfx
+FieldMoveShowMonIndoorsEffect_LoadGfx: @ 0x080B8078
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -6118,13 +6118,13 @@ _080B80D4: .4byte 0x04000008
 _080B80D8: .4byte gFieldEffectData_08535F9C
 _080B80DC: .4byte 0x05000200
 _080B80E0: .4byte gFieldEffectData_0853601C
-	thumb_func_end sub_080B8078
+	thumb_func_end FieldMoveShowMonIndoorsEffect_LoadGfx
 
-	thumb_func_start sub_080B80E4
-sub_080B80E4: @ 0x080B80E4
+	thumb_func_start FieldMoveShowMonIndoorsEffect_SlideBannerOn
+FieldMoveShowMonIndoorsEffect_SlideBannerOn: @ 0x080B80E4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080B8290
+	bl SlideIndoorBannerOnscreen
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B811C
@@ -6149,7 +6149,7 @@ sub_080B80E4: @ 0x080B80E4
 	strh r0, [r4, #8]
 _080B811C:
 	adds r0, r4, #0
-	bl sub_080B8280
+	bl AnimateIndoorShowMonBg
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -6157,13 +6157,13 @@ _080B811C:
 _080B8128: .4byte 0x00002878
 _080B812C: .4byte 0x020205AC
 _080B8130: .4byte 0x080B8419
-	thumb_func_end sub_080B80E4
+	thumb_func_end FieldMoveShowMonIndoorsEffect_SlideBannerOn
 
-	thumb_func_start sub_080B8134
-sub_080B8134: @ 0x080B8134
+	thumb_func_start FieldMoveShowMonIndoorsEffect_WaitForMon
+FieldMoveShowMonIndoorsEffect_WaitForMon: @ 0x080B8134
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080B8280
+	bl AnimateIndoorShowMonBg
 	ldr r2, _080B8160
 	movs r0, #0x26
 	ldrsh r1, [r4, r0]
@@ -6184,13 +6184,13 @@ _080B8158:
 	bx r0
 	.align 2, 0
 _080B8160: .4byte 0x020205AC
-	thumb_func_end sub_080B8134
+	thumb_func_end FieldMoveShowMonIndoorsEffect_WaitForMon
 
-	thumb_func_start sub_080B8164
-sub_080B8164: @ 0x080B8164
+	thumb_func_start FieldMoveShowMonIndoorsEffect_RestoreBg
+FieldMoveShowMonIndoorsEffect_RestoreBg: @ 0x080B8164
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	bl sub_080B8280
+	bl AnimateIndoorShowMonBg
 	ldrh r1, [r4, #0xa]
 	movs r0, #7
 	ands r0, r1
@@ -6212,15 +6212,15 @@ sub_080B8164: @ 0x080B8164
 	bx r0
 	.align 2, 0
 _080B8198: .4byte 0x0000FFFF
-	thumb_func_end sub_080B8164
+	thumb_func_end FieldMoveShowMonIndoorsEffect_RestoreBg
 
-	thumb_func_start sub_080B819C
-sub_080B819C: @ 0x080B819C
+	thumb_func_start FieldMoveShowMonIndoorsEffect_SlideBannerOff
+FieldMoveShowMonIndoorsEffect_SlideBannerOff: @ 0x080B819C
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080B8280
+	bl AnimateIndoorShowMonBg
 	adds r0, r4, #0
-	bl sub_080B8348
+	bl SlideIndoorBannerOffscreen
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B81B6
@@ -6231,10 +6231,10 @@ _080B81B6:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080B819C
+	thumb_func_end FieldMoveShowMonIndoorsEffect_SlideBannerOff
 
-	thumb_func_start sub_080B81BC
-sub_080B81BC: @ 0x080B81BC
+	thumb_func_start FieldMoveShowMonIndoorsEffect_End
+FieldMoveShowMonIndoorsEffect_End: @ 0x080B81BC
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -6285,7 +6285,7 @@ _080B8228: .4byte 0x04000008
 _080B822C: .4byte 0x05000200
 _080B8230: .4byte 0x020205AC
 _080B8234: .4byte 0x080B800D
-	thumb_func_end sub_080B81BC
+	thumb_func_end FieldMoveShowMonIndoorsEffect_End
 
 	thumb_func_start sub_080B8238
 sub_080B8238: @ 0x080B8238
@@ -6325,8 +6325,8 @@ _080B8278: .4byte 0x080B800D
 _080B827C: .4byte 0x03005B60
 	thumb_func_end sub_080B8260
 
-	thumb_func_start sub_080B8280
-sub_080B8280: @ 0x080B8280
+	thumb_func_start AnimateIndoorShowMonBg
+AnimateIndoorShowMonBg: @ 0x080B8280
 	ldrh r1, [r0, #0xa]
 	subs r1, #0x10
 	strh r1, [r0, #0xa]
@@ -6335,10 +6335,10 @@ sub_080B8280: @ 0x080B8280
 	strh r1, [r0, #0xe]
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_080B8280
+	thumb_func_end AnimateIndoorShowMonBg
 
-	thumb_func_start sub_080B8290
-sub_080B8290: @ 0x080B8290
+	thumb_func_start SlideIndoorBannerOnscreen
+SlideIndoorBannerOnscreen: @ 0x080B8290
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6434,10 +6434,10 @@ _080B8330:
 	.align 2, 0
 _080B8340: .4byte 0x06000140
 _080B8344: .4byte gFieldEffectData_0853603C
-	thumb_func_end sub_080B8290
+	thumb_func_end SlideIndoorBannerOnscreen
 
-	thumb_func_start sub_080B8348
-sub_080B8348: @ 0x080B8348
+	thumb_func_start SlideIndoorBannerOffscreen
+SlideIndoorBannerOffscreen: @ 0x080B8348
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r1, #0x10
@@ -6497,10 +6497,10 @@ _080B83AC:
 	bx r1
 	.align 2, 0
 _080B83B4: .4byte 0x06000140
-	thumb_func_end sub_080B8348
+	thumb_func_end SlideIndoorBannerOffscreen
 
-	thumb_func_start sub_080B83B8
-sub_080B83B8: @ 0x080B83B8
+	thumb_func_start InitFieldMoveMonSprite
+InitFieldMoveMonSprite: @ 0x080B83B8
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -6545,10 +6545,10 @@ sub_080B83B8: @ 0x080B83B8
 _080B840C: .4byte 0x7FFFFFFF
 _080B8410: .4byte 0x020205AC
 _080B8414: .4byte 0x08007141
-	thumb_func_end sub_080B83B8
+	thumb_func_end InitFieldMoveMonSprite
 
-	thumb_func_start sub_080B8418
-sub_080B8418: @ 0x080B8418
+	thumb_func_start SpriteCB_FieldMoveMonSlideOnscreen
+SpriteCB_FieldMoveMonSlideOnscreen: @ 0x080B8418
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x20]
@@ -6583,10 +6583,10 @@ _080B8450:
 _080B8458:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080B8418
+	thumb_func_end SpriteCB_FieldMoveMonSlideOnscreen
 
-	thumb_func_start sub_080B845C
-sub_080B845C: @ 0x080B845C
+	thumb_func_start SpriteCB_FieldMoveMonWaitAfterCry
+SpriteCB_FieldMoveMonWaitAfterCry: @ 0x080B845C
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x30]
@@ -6602,10 +6602,10 @@ _080B8470:
 	bx r0
 	.align 2, 0
 _080B8474: .4byte 0x080B8479
-	thumb_func_end sub_080B845C
+	thumb_func_end SpriteCB_FieldMoveMonWaitAfterCry
 
-	thumb_func_start sub_080B8478
-sub_080B8478: @ 0x080B8478
+	thumb_func_start SpriteCB_FieldMoveMonSlideOffscreen
+SpriteCB_FieldMoveMonSlideOffscreen: @ 0x080B8478
 	push {lr}
 	adds r2, r0, #0
 	ldrh r3, [r2, #0x20]
@@ -6626,7 +6626,7 @@ _080B8496:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080B8478
+	thumb_func_end SpriteCB_FieldMoveMonSlideOffscreen
 
 	thumb_func_start FldEff_UseSurf
 FldEff_UseSurf: @ 0x080B849C
@@ -8410,8 +8410,8 @@ _080B928A:
 	bx r1
 	thumb_func_end FldEff_DestroyDeoxysRock
 
-	thumb_func_start sub_080B9294
-sub_080B9294: @ 0x080B9294
+	thumb_func_start Task_DeoxysRockCameraShake
+Task_DeoxysRockCameraShake: @ 0x080B9294
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -8488,10 +8488,10 @@ _080B9320:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080B9294
+	thumb_func_end Task_DeoxysRockCameraShake
 
-	thumb_func_start sub_080B9328
-sub_080B9328: @ 0x080B9328
+	thumb_func_start StartEndingDeoxysRockCameraShake
+StartEndingDeoxysRockCameraShake: @ 0x080B9328
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _080B933C
@@ -8504,7 +8504,7 @@ sub_080B9328: @ 0x080B9328
 	bx lr
 	.align 2, 0
 _080B933C: .4byte 0x03005B60
-	thumb_func_end sub_080B9328
+	thumb_func_end StartEndingDeoxysRockCameraShake
 
 	thumb_func_start sub_080B9340
 sub_080B9340: @ 0x080B9340
@@ -8541,8 +8541,8 @@ _080B9378: .4byte 0x03005B68
 _080B937C: .4byte gFieldEffectData_0853723C
 	thumb_func_end sub_080B9370
 
-	thumb_func_start sub_080B9380
-sub_080B9380: @ 0x080B9380
+	thumb_func_start DestroyDeoxysRockEffect_CameraShake
+DestroyDeoxysRockEffect_CameraShake: @ 0x080B9380
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _080B93A8
@@ -8562,10 +8562,10 @@ sub_080B9380: @ 0x080B9380
 	bx r0
 	.align 2, 0
 _080B93A8: .4byte 0x080B9295
-	thumb_func_end sub_080B9380
+	thumb_func_end DestroyDeoxysRockEffect_CameraShake
 
-	thumb_func_start sub_080B93AC
-sub_080B93AC: @ 0x080B93AC
+	thumb_func_start DestroyDeoxysRockEffect_RockFragments
+DestroyDeoxysRockEffect_RockFragments: @ 0x080B93AC
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -8606,11 +8606,11 @@ sub_080B93AC: @ 0x080B93AC
 	movs r3, #0
 	bl BeginNormalPaletteFade
 	adds r0, r4, #0
-	bl sub_080B947C
+	bl CreateDeoxysRockFragments
 	movs r0, #0x57
 	bl PlaySE
 	ldrb r0, [r7, #0xa]
-	bl sub_080B9328
+	bl StartEndingDeoxysRockCameraShake
 	movs r0, #0
 	strh r0, [r7, #6]
 	ldrh r0, [r7, #2]
@@ -8626,10 +8626,10 @@ _080B9424: .4byte 0x02036FF0
 _080B9428: .4byte 0x020205AC
 _080B942C: .4byte 0x0000FFFF
 _080B9430: .4byte 0x00007FFF
-	thumb_func_end sub_080B93AC
+	thumb_func_end DestroyDeoxysRockEffect_RockFragments
 
-	thumb_func_start sub_080B9434
-sub_080B9434: @ 0x080B9434
+	thumb_func_start DestroyDeoxysRockEffect_WaitAndEnd
+DestroyDeoxysRockEffect_WaitAndEnd: @ 0x080B9434
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x18
@@ -8661,10 +8661,10 @@ _080B946E:
 	.align 2, 0
 _080B9474: .4byte 0x02037C74
 _080B9478: .4byte 0x080B9295
-	thumb_func_end sub_080B9434
+	thumb_func_end DestroyDeoxysRockEffect_WaitAndEnd
 
-	thumb_func_start sub_080B947C
-sub_080B947C: @ 0x080B947C
+	thumb_func_start CreateDeoxysRockFragments
+CreateDeoxysRockFragments: @ 0x080B947C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -8735,7 +8735,7 @@ _080B9500: .4byte 0x03005B4C
 _080B9504: .4byte 0x03005B48
 _080B9508: .4byte gFieldEffectData_08537298
 _080B950C: .4byte 0x020205AC
-	thumb_func_end sub_080B947C
+	thumb_func_end CreateDeoxysRockFragments
 
 	thumb_func_start Fldeff_MoveDeoxysRock
 Fldeff_MoveDeoxysRock: @ 0x080B9510

@@ -1,14 +1,14 @@
-	.4byte sub_0801DDD0
-	.4byte sub_0801DE54
-	.4byte sub_0801DF44
-	.4byte sub_0801E064
-	.4byte sub_0801E588
-	.4byte sub_0801E65C
-	.4byte sub_0801E284
-	.4byte sub_0801E3E8
-	.4byte sub_0801E48C
-	.4byte sub_0801E79C
-	@ pret/pokeemerald-jp direct xref for 0x082C508C: union_room_chat.s: sub_0801EA08
+	.4byte Chat_Join
+	.4byte Chat_HandleInput
+	.4byte Chat_Switch
+	.4byte Chat_AskQuitChatting
+	.4byte Chat_SendMessage
+	.4byte Chat_Register
+	.4byte Chat_Exit
+	.4byte Chat_Drop
+	.4byte Chat_Disbanded
+	.4byte Chat_SaveAndExit
+	@ pret/pokeemerald-jp direct xref for 0x082C508C: union_room_chat.s: HandleDPadInput
 	.globl gUnionRoomChatData_082C508C
 gUnionRoomChatData_082C508C: @ 0x082C508C
 	@ analyzed canonical ROM range 0x082C508C-0x082C5090

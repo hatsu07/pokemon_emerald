@@ -19,7 +19,7 @@ ChooseMonToGivePokeblock: @ 0x08166010
 	str r5, [r0, #8]
 	str r6, [r0, #4]
 	ldr r0, _08166050
-	bl sub_08166178
+	bl SetUsePokeblockCallback
 	ldr r0, _08166054
 	bl SetMainCallback2
 	pop {r4, r5, r6}
@@ -67,7 +67,7 @@ _08166090:
 	adds r0, #0x56
 	strb r1, [r0]
 	ldr r0, _081660C4
-	bl sub_08166178
+	bl SetUsePokeblockCallback
 	ldr r0, _081660C8
 	bl SetMainCallback2
 	pop {r4, r5}
@@ -123,7 +123,7 @@ _0816610C: .4byte 0x08166111
 	thumb_func_start sub_08166110
 sub_08166110: @ 0x08166110
 	push {lr}
-	bl sub_08166704
+	bl ShowUsePokeblockMenuForResults
 	bl AnimateSprites
 	bl BuildOamBuffer
 	bl UpdatePaletteFade
@@ -153,8 +153,8 @@ sub_08166138: @ 0x08166138
 _08166148: .4byte 0x0203B95C
 	thumb_func_end sub_08166138
 
-	thumb_func_start sub_0816614C
-sub_0816614C: @ 0x0816614C
+	thumb_func_start VBlankCB_UsePokeblockMenu
+VBlankCB_UsePokeblockMenu: @ 0x0816614C
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -170,10 +170,10 @@ sub_0816614C: @ 0x0816614C
 	.align 2, 0
 _08166170: .4byte 0x0203B978
 _08166174: .4byte 0x00007C58
-	thumb_func_end sub_0816614C
+	thumb_func_end VBlankCB_UsePokeblockMenu
 
-	thumb_func_start sub_08166178
-sub_08166178: @ 0x08166178
+	thumb_func_start SetUsePokeblockCallback
+SetUsePokeblockCallback: @ 0x08166178
 	ldr r1, _08166188
 	ldr r1, [r1]
 	str r0, [r1]
@@ -183,10 +183,10 @@ sub_08166178: @ 0x08166178
 	bx lr
 	.align 2, 0
 _08166188: .4byte 0x0203B95C
-	thumb_func_end sub_08166178
+	thumb_func_end SetUsePokeblockCallback
 
-	thumb_func_start sub_0816618C
-sub_0816618C: @ 0x0816618C
+	thumb_func_start LoadUsePokeblockMenu
+LoadUsePokeblockMenu: @ 0x0816618C
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r1, _081661AC
@@ -385,7 +385,7 @@ _0816634C:
 _08166358: .4byte 0x0203B95C
 _0816635C:
 	ldr r0, _0816636C
-	bl sub_08166178
+	bl SetUsePokeblockCallback
 _08166362:
 	add sp, #4
 	pop {r4, r5}
@@ -393,10 +393,10 @@ _08166362:
 	bx r0
 	.align 2, 0
 _0816636C: .4byte 0x08166371
-	thumb_func_end sub_0816618C
+	thumb_func_end LoadUsePokeblockMenu
 
-	thumb_func_start sub_08166370
-sub_08166370: @ 0x08166370
+	thumb_func_start ShowUsePokeblockMenu
+ShowUsePokeblockMenu: @ 0x08166370
 	push {r4, lr}
 	sub sp, #4
 	ldr r4, _08166388
@@ -474,7 +474,7 @@ _081663CC:
 	bl CreateConditionSparkleSprites
 _08166416:
 	ldr r0, _0816643C
-	bl sub_08166178
+	bl SetUsePokeblockCallback
 _0816641C:
 	add sp, #4
 	pop {r4}
@@ -488,10 +488,10 @@ _08166430: .4byte 0x00008041
 _08166434: .4byte 0x00008040
 _08166438: .4byte 0x00007FB3
 _0816643C: .4byte 0x08166441
-	thumb_func_end sub_08166370
+	thumb_func_end ShowUsePokeblockMenu
 
-	thumb_func_start sub_08166440
-sub_08166440: @ 0x08166440
+	thumb_func_start UsePokeblockMenu
+UsePokeblockMenu: @ 0x08166440
 	push {lr}
 	ldr r0, _0816645C
 	ldr r0, [r0]
@@ -640,12 +640,12 @@ _0816658C: .4byte 0x00008044
 _08166590: .4byte 0x0203B95C
 _08166594:
 	ldr r0, _0816659C
-	bl sub_08166178
+	bl SetUsePokeblockCallback
 	b _0816661A
 	.align 2, 0
 _0816659C: .4byte 0x081669F9
 _081665A0:
-	bl sub_08166B50
+	bl AskUsePokeblock
 	ldr r0, _081665B4
 	ldr r1, [r0]
 	adds r1, #0x50
@@ -656,7 +656,7 @@ _081665A0:
 	.align 2, 0
 _081665B4: .4byte 0x0203B95C
 _081665B8:
-	bl sub_08166BF0
+	bl HandleAskUsePokeblockInput
 	lsls r0, r0, #0x18
 	asrs r1, r0, #0x18
 	cmp r1, #0
@@ -687,7 +687,7 @@ _081665D8:
 _081665F0: .4byte 0x0203B95C
 _081665F4:
 	ldr r0, _081665FC
-	bl sub_08166178
+	bl SetUsePokeblockCallback
 	b _0816661A
 	.align 2, 0
 _081665FC: .4byte 0x08166629
@@ -712,10 +712,10 @@ _0816661A:
 	.align 2, 0
 _08166620: .4byte 0x03002360
 _08166624: .4byte 0x0203B95C
-	thumb_func_end sub_08166440
+	thumb_func_end UsePokeblockMenu
 
-	thumb_func_start sub_08166628
-sub_08166628: @ 0x08166628
+	thumb_func_start FeedPokeblockToMon
+FeedPokeblockToMon: @ 0x08166628
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r5, _08166640
@@ -809,10 +809,10 @@ _081666F4: .4byte 0x0203B974
 _081666F8: .4byte 0x0203B978
 _081666FC: .4byte 0x03002360
 _08166700: .4byte 0x08166059
-	thumb_func_end sub_08166628
+	thumb_func_end FeedPokeblockToMon
 
-	thumb_func_start sub_08166704
-sub_08166704: @ 0x08166704
+	thumb_func_start ShowUsePokeblockMenuForResults
+ShowUsePokeblockMenuForResults: @ 0x08166704
 	push {r4, lr}
 	sub sp, #4
 	ldr r1, _08166724
@@ -938,7 +938,7 @@ _08166800:
 	adds r0, r0, r1
 	bl ResetConditionSparkleSprites
 	ldr r0, _08166838
-	bl sub_08166178
+	bl SetUsePokeblockCallback
 	ldr r0, _0816683C
 	bl SetMainCallback2
 _08166824:
@@ -952,10 +952,10 @@ _08166830: .4byte 0x0203B978
 _08166834: .4byte 0x00007B1C
 _08166838: .4byte 0x08166841
 _0816683C: .4byte 0x08166129
-	thumb_func_end sub_08166704
+	thumb_func_end ShowUsePokeblockMenuForResults
 
-	thumb_func_start sub_08166840
-sub_08166840: @ 0x08166840
+	thumb_func_start ShowPokeblockResults
+ShowPokeblockResults: @ 0x08166840
 	push {r4, r5, r6, lr}
 	ldr r1, _0816685C
 	ldr r0, [r1]
@@ -1120,7 +1120,7 @@ _081669A0:
 	lsrs r0, r0, #0x18
 	cmp r0, #0x10
 	bls _081669E6
-	bl sub_08166C30
+	bl PrintFirstEnhancement
 _081669B6:
 	ldr r1, [r5]
 _081669B8:
@@ -1136,7 +1136,7 @@ _081669C2:
 	ands r0, r1
 	cmp r0, #0
 	beq _081669E6
-	bl sub_08166CE8
+	bl TryPrintNextEnhancement
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081669E6
@@ -1144,7 +1144,7 @@ _081669C2:
 	ldrb r0, [r0]
 	bl sub_08136FD8
 	ldr r0, _081669F4
-	bl sub_08166178
+	bl SetUsePokeblockCallback
 _081669E6:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -1153,10 +1153,10 @@ _081669E6:
 _081669EC: .4byte 0x03002360
 _081669F0: .4byte 0x0203CB48
 _081669F4: .4byte 0x081669F9
-	thumb_func_end sub_08166840
+	thumb_func_end ShowPokeblockResults
 
-	thumb_func_start sub_081669F8
-sub_081669F8: @ 0x081669F8
+	thumb_func_start CloseUsePokeblockMenu
+CloseUsePokeblockMenu: @ 0x081669F8
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	ldr r4, _08166A14
@@ -1312,10 +1312,10 @@ _08166B40: .4byte 0x00007B10
 _08166B44: .4byte 0x0203B96C
 _08166B48: .4byte 0x0203B970
 _08166B4C: .4byte 0x0203B974
-	thumb_func_end sub_081669F8
+	thumb_func_end CloseUsePokeblockMenu
 
-	thumb_func_start sub_08166B50
-sub_08166B50: @ 0x08166B50
+	thumb_func_start AskUsePokeblock
+AskUsePokeblock: @ 0x08166B50
 	push {r4, lr}
 	sub sp, #0x4c
 	ldr r0, _08166BD8
@@ -1380,10 +1380,10 @@ _08166BE0: .4byte 0x02024190
 _08166BE4: .4byte 0x085CBD12
 _08166BE8: .4byte 0x02021C7C
 _08166BEC: .4byte sUsePokeblockYesNoWinTemplate
-	thumb_func_end sub_08166B50
+	thumb_func_end AskUsePokeblock
 
-	thumb_func_start sub_08166BF0
-sub_08166BF0: @ 0x08166BF0
+	thumb_func_start HandleAskUsePokeblockInput
+HandleAskUsePokeblockInput: @ 0x08166BF0
 	push {r4, lr}
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
@@ -1415,10 +1415,10 @@ _08166C24:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08166BF0
+	thumb_func_end HandleAskUsePokeblockInput
 
-	thumb_func_start sub_08166C30
-sub_08166C30: @ 0x08166C30
+	thumb_func_start PrintFirstEnhancement
+PrintFirstEnhancement: @ 0x08166C30
 	push {r4, lr}
 	movs r0, #2
 	movs r1, #0x91
@@ -1505,10 +1505,10 @@ _08166CC4:
 	.align 2, 0
 _08166CE0: .4byte 0x02021C7C
 _08166CE4: .4byte 0x0203B95C
-	thumb_func_end sub_08166C30
+	thumb_func_end PrintFirstEnhancement
 
-	thumb_func_start sub_08166CE8
-sub_08166CE8: @ 0x08166CE8
+	thumb_func_start TryPrintNextEnhancement
+TryPrintNextEnhancement: @ 0x08166CE8
 	push {r4, r5, lr}
 	movs r0, #2
 	movs r1, #0x11
@@ -1565,7 +1565,7 @@ _08166D50:
 	bx r1
 	.align 2, 0
 _08166D58: .4byte 0x02021C7C
-	thumb_func_end sub_08166CE8
+	thumb_func_end TryPrintNextEnhancement
 
 	thumb_func_start sub_08166D5C
 sub_08166D5C: @ 0x08166D5C
@@ -2397,7 +2397,7 @@ sub_08167340: @ 0x08167340
 	str r2, [sp, #8]
 	adds r2, r7, #0
 	mov r3, sl
-	bl sub_081D2504
+	bl GetConditionMenuMonNameAndLocString
 	mov r3, sb
 	ldr r1, [r3]
 	ldr r2, _08167404

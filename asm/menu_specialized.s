@@ -2300,8 +2300,8 @@ _081D24A2:
 	bx r1
 	thumb_func_end sub_081D22E4
 
-	thumb_func_start sub_081D24AC
-sub_081D24AC: @ 0x081D24AC
+	thumb_func_start BufferConditionMenuSpacedStringN
+BufferConditionMenuSpacedStringN: @ 0x081D24AC
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r2, r2, #0x10
@@ -2349,10 +2349,10 @@ _081D24F2:
 	bx r1
 	.align 2, 0
 _081D2500: .4byte 0xFFFF0000
-	thumb_func_end sub_081D24AC
+	thumb_func_end BufferConditionMenuSpacedStringN
 
-	thumb_func_start sub_081D2504
-sub_081D2504: @ 0x081D2504
+	thumb_func_start GetConditionMenuMonNameAndLocString
+GetConditionMenuMonNameAndLocString: @ 0x081D2504
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -2406,7 +2406,7 @@ _081D255C:
 	adds r0, r4, #0
 _081D256A:
 	movs r2, #8
-	bl sub_081D24AC
+	bl BufferConditionMenuSpacedStringN
 	b _081D25A2
 _081D2572:
 	movs r1, #0
@@ -2439,7 +2439,7 @@ _081D25A2:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081D2504
+	thumb_func_end GetConditionMenuMonNameAndLocString
 
 	thumb_func_start GetConditionMenuMonConditions
 GetConditionMenuMonConditions: @ 0x081D25A8

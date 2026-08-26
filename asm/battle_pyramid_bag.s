@@ -1905,14 +1905,14 @@ _081C5638:
 	bne _081C564C
 	movs r0, #1
 _081C563E:
-	bl sub_081C64E4
+	bl OpenMenuActionWindowById
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	bl sub_081C56A8
 	b _081C565E
 _081C564C:
 	movs r0, #2
-	bl sub_081C64E4
+	bl OpenMenuActionWindowById
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #2
@@ -2060,7 +2060,7 @@ sub_081C5724: @ 0x081C5724
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081990E4
+	bl InitMenuGridDefaultCursorHeight
 	add sp, #0x14
 	pop {r3}
 	mov r8, r3
@@ -2368,7 +2368,7 @@ CloseMenuActionWindow: @ 0x081C59D4
 	cmp r0, #1
 	bne _081C59F4
 	movs r0, #0
-	bl sub_081C652C
+	bl CloseMenuActionWindowById
 	b _081C5A06
 	.align 2, 0
 _081C59F0: .4byte 0x0203CBF8
@@ -2376,11 +2376,11 @@ _081C59F4:
 	cmp r0, #2
 	bne _081C5A00
 	movs r0, #1
-	bl sub_081C652C
+	bl CloseMenuActionWindowById
 	b _081C5A06
 _081C5A00:
 	movs r0, #2
-	bl sub_081C652C
+	bl CloseMenuActionWindowById
 _081C5A06:
 	pop {r0}
 	bx r0
@@ -2600,7 +2600,7 @@ AskConfirmToss: @ 0x081C5B7C
 	bl PrintOnWindow_Font1
 	ldr r1, _081C5BF8
 	adds r0, r5, #0
-	bl sub_081C656C
+	bl CreatePyramidBagYesNo
 	add sp, #0x10
 	pop {r4, r5}
 	pop {r0}
@@ -2655,7 +2655,7 @@ sub_081C5C30: @ 0x081C5C30
 	adds r0, r4, #0
 	bl StringExpandPlaceholders
 	movs r0, #3
-	bl sub_081C64AC
+	bl DrawTossNumberWindow
 	movs r0, #2
 	str r0, [sp]
 	movs r0, #0
@@ -3655,8 +3655,8 @@ PrintOnWindow_Font1: @ 0x081C6454
 _081C64A8: .4byte gBattlePyramidBagData_085EF76C
 	thumb_func_end PrintOnWindow_Font1
 
-	thumb_func_start sub_081C64AC
-sub_081C64AC: @ 0x081C64AC
+	thumb_func_start DrawTossNumberWindow
+DrawTossNumberWindow: @ 0x081C64AC
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3669,10 +3669,10 @@ sub_081C64AC: @ 0x081C64AC
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C64AC
+	thumb_func_end DrawTossNumberWindow
 
-	thumb_func_start sub_081C64C8
-sub_081C64C8: @ 0x081C64C8
+	thumb_func_start GetMenuActionWindowId
+GetMenuActionWindowId: @ 0x081C64C8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _081C64DC
@@ -3685,10 +3685,10 @@ sub_081C64C8: @ 0x081C64C8
 	.align 2, 0
 _081C64DC: .4byte 0x0203CBF8
 _081C64E0: .4byte 0x0000080F
-	thumb_func_end sub_081C64C8
+	thumb_func_end GetMenuActionWindowId
 
-	thumb_func_start sub_081C64E4
-sub_081C64E4: @ 0x081C64E4
+	thumb_func_start OpenMenuActionWindowById
+OpenMenuActionWindowById: @ 0x081C64E4
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -3721,10 +3721,10 @@ _081C6518:
 _081C6520: .4byte 0x0203CBF8
 _081C6524: .4byte 0x0000080F
 _081C6528: .4byte gBattlePyramidBagData_085EF7A0
-	thumb_func_end sub_081C64E4
+	thumb_func_end OpenMenuActionWindowById
 
-	thumb_func_start sub_081C652C
-sub_081C652C: @ 0x081C652C
+	thumb_func_start CloseMenuActionWindowById
+CloseMenuActionWindowById: @ 0x081C652C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3753,10 +3753,10 @@ _081C655E:
 	.align 2, 0
 _081C6564: .4byte 0x0203CBF8
 _081C6568: .4byte 0x0000080F
-	thumb_func_end sub_081C652C
+	thumb_func_end CloseMenuActionWindowById
 
-	thumb_func_start sub_081C656C
-sub_081C656C: @ 0x081C656C
+	thumb_func_start CreatePyramidBagYesNo
+CreatePyramidBagYesNo: @ 0x081C656C
 	push {lr}
 	sub sp, #0x10
 	adds r3, r1, #0
@@ -3778,7 +3778,7 @@ sub_081C656C: @ 0x081C656C
 	bx r0
 	.align 2, 0
 _081C6594: .4byte gBattlePyramidBagData_085EF7C0
-	thumb_func_end sub_081C656C
+	thumb_func_end CreatePyramidBagYesNo
 
 	thumb_func_start DisplayItemMessageInBattlePyramid
 DisplayItemMessageInBattlePyramid: @ 0x081C6598

@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x08579ED8: easy_chat.s: GetEasyChatWordGroupName, unref_sub_811F3E0
+	@ pret/pokeemerald-jp direct xref for 0x08579ED8: easy_chat.s: GetEasyChatWordGroupName, BufferEasyChatWordGroupName
 	.globl gEasyChatData_08579ED8
 gEasyChatData_08579ED8: @ 0x08579ED8
 	@ confirmed contiguous ROM pointer table: 22 entries from this address

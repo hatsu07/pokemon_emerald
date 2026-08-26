@@ -4786,8 +4786,8 @@ PanFadeAndZoomScreen: @ 0x0816F08C
 	bx r0
 	thumb_func_end PanFadeAndZoomScreen
 
-	thumb_func_start sub_0816F0FC
-sub_0816F0FC: @ 0x0816F0FC
+	thumb_func_start SpriteCB_WaterDrop_Ripple
+SpriteCB_WaterDrop_Ripple: @ 0x0816F0FC
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4860,10 +4860,10 @@ _0816F17E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0816F0FC
+	thumb_func_end SpriteCB_WaterDrop_Ripple
 
-	thumb_func_start sub_0816F188
-sub_0816F188: @ 0x0816F188
+	thumb_func_start SpriteCB_WaterDropHalf
+SpriteCB_WaterDropHalf: @ 0x0816F188
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r2, _0816F1FC
@@ -4951,10 +4951,10 @@ _0816F230:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0816F188
+	thumb_func_end SpriteCB_WaterDropHalf
 
-	thumb_func_start sub_0816F238
-sub_0816F238: @ 0x0816F238
+	thumb_func_start SpriteCB_WaterDrop
+SpriteCB_WaterDrop: @ 0x0816F238
 	push {lr}
 	adds r1, r0, #0
 	movs r2, #0x2e
@@ -4968,10 +4968,10 @@ _0816F248:
 	bx r0
 	.align 2, 0
 _0816F24C: .4byte 0x0816F251
-	thumb_func_end sub_0816F238
+	thumb_func_end SpriteCB_WaterDrop
 
-	thumb_func_start sub_0816F250
-sub_0816F250: @ 0x0816F250
+	thumb_func_start SpriteCB_WaterDrop_Slide
+SpriteCB_WaterDrop_Slide: @ 0x0816F250
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5139,10 +5139,10 @@ _0816F382:
 	bx r0
 	.align 2, 0
 _0816F394: .4byte 0x082FA8CC
-	thumb_func_end sub_0816F250
+	thumb_func_end SpriteCB_WaterDrop_Slide
 
-	thumb_func_start sub_0816F398
-sub_0816F398: @ 0x0816F398
+	thumb_func_start SpriteCB_WaterDrop_ReachLeafEnd
+SpriteCB_WaterDrop_ReachLeafEnd: @ 0x0816F398
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5230,10 +5230,10 @@ _0816F438:
 	bx r0
 	.align 2, 0
 _0816F440: .4byte 0x0816F445
-	thumb_func_end sub_0816F398
+	thumb_func_end SpriteCB_WaterDrop_ReachLeafEnd
 
-	thumb_func_start sub_0816F444
-sub_0816F444: @ 0x0816F444
+	thumb_func_start SpriteCB_WaterDrop_DangleFromLeaf
+SpriteCB_WaterDrop_DangleFromLeaf: @ 0x0816F444
 	push {r4, lr}
 	adds r1, r0, #0
 	movs r2, #0x2e
@@ -5293,7 +5293,7 @@ _0816F4A8:
 	bx r0
 	.align 2, 0
 _0816F4B0: .4byte 0x0816F4B5
-	thumb_func_end sub_0816F444
+	thumb_func_end SpriteCB_WaterDrop_DangleFromLeaf
 
 	thumb_func_start SpriteCB_WaterDropFall_2
 SpriteCB_WaterDropFall_2: @ 0x0816F4B4

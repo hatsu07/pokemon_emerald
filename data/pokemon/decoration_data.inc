@@ -330,8 +330,8 @@ gDecorationData_085821A0: @ 0x085821A0
 	.4byte ContinueDecorating
 	.4byte CancelDecorating
 	.4byte ContinueDecorating
-	.4byte sub_08128394
-	.4byte sub_081283EC
+	.4byte AttemptPlaceDecoration
+	.4byte AttemptCancelPlaceDecoration
 	.4byte sub_08129BBC
 	.4byte sub_08129BE8
 	@ pret/pokeemerald-jp direct xref for 0x085821C8: decoration.s: GetDecorationElevation

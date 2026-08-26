@@ -667,7 +667,7 @@ SlotMachineSetup_5_0: @ 0x0812AA58
 	push {lr}
 	bl LoadMenuGfx
 	bl LoadMenuAndReelOverlayTilemaps
-	bl sub_0812F7F4
+	bl LoadSlotMachineGfx
 	movs r1, #0x80
 	lsls r1, r1, #2
 	movs r0, #0
@@ -6122,7 +6122,7 @@ PikaPowerBolt_AddBolt: @ 0x0812D274
 	adds r0, r0, r1
 	asrs r0, r0, #0x10
 	movs r1, #0x14
-	bl sub_0812EF10
+	bl CreatePikaPowerBoltSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4, #0xc]
@@ -6188,7 +6188,7 @@ _0812D2DC:
 	movs r2, #2
 	bl LoadBgTilemap
 	ldrb r0, [r4, #0xc]
-	bl sub_0812EF7C
+	bl DestroyPikaPowerBoltSprite
 	movs r0, #0
 	strh r0, [r4, #8]
 	strh r0, [r4, #0x26]
@@ -6667,7 +6667,7 @@ ReelTime_PikachuSpeedUp1: @ 0x0812D64C
 	adds r6, r6, r4
 	movs r1, #0
 	ldrsh r0, [r6, r1]
-	bl sub_0812EBBC
+	bl SetReelTimePikachuAuraFlashDelay
 	ldr r0, _0812D6F4
 	ldr r0, [r0]
 	adds r0, #0x3f
@@ -6729,7 +6729,7 @@ ReelTime_PikachuSpeedUp2: @ 0x0812D6FC
 	movs r0, #0
 	strh r0, [r4, #0x12]
 	movs r0, #2
-	bl sub_0812EBBC
+	bl SetReelTimePikachuAuraFlashDelay
 	ldr r0, _0812D748
 	ldr r0, [r0]
 	adds r0, #0x3f
@@ -6928,7 +6928,7 @@ ReelTime_PikachuReact: @ 0x0812D880
 	ble _0812D924
 	bl StopMapMusic
 	bl DestroyReelTimeBoltSprites
-	bl sub_0812EBDC
+	bl DestroyReelTimePikachuAuraSprites
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
@@ -7195,8 +7195,8 @@ ReelTime_ExplodeMachine: @ 0x0812DAA0
 	adds r4, r0, #0
 	bl DestroyReelTimeMachineSprites
 	bl DestroyReelTimeBoltSprites
-	bl sub_0812EBDC
-	bl sub_0812EC30
+	bl DestroyReelTimePikachuAuraSprites
+	bl CreateReelTimeExplosionSprite
 	ldr r5, _0812DB08
 	ldr r3, _0812DB0C
 	ldr r0, [r3]
@@ -7276,10 +7276,10 @@ _0812DB4C:
 	ldrsh r5, [r4, r0]
 	cmp r5, #0
 	bne _0812DB8A
-	bl sub_0812EC80
-	bl sub_0812ECA4
+	bl DestroyReelTimeExplosionSprite
+	bl CreateReelTimeDuckSprites
 	bl CreateBrokenReelTimeMachineSprite
-	bl sub_0812EDD0
+	bl CreateReelTimeSmokeSprite
 	ldr r2, _0812DB94
 	ldr r0, _0812DB98
 	ldr r0, [r0]
@@ -7319,14 +7319,14 @@ ReelTime_WaitSmoke: @ 0x0812DB9C
 	movs r0, #0x16
 	movs r1, #0
 	bl SetGpuReg
-	bl sub_0812EEB8
+	bl IsReelTimeSmokeAnimFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0812DBC2
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
-	bl sub_0812EEDC
+	bl DestroyReelTimeSmokeSprite
 _0812DBC2:
 	pop {r4}
 	pop {r0}
@@ -7352,7 +7352,7 @@ ReelTime_EndFailure: @ 0x0812DBCC
 	bl DestroyReelTimePikachuSprite
 	bl DestroyBrokenReelTimeMachineSprite
 	bl DestroyReelTimeShadowSprites
-	bl sub_0812ED9C
+	bl DestroyReelTimeDuckSprites
 	ldr r0, _0812DC14
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -7798,7 +7798,7 @@ _0812DF2A:
 	ldrb r1, [r2, #1]
 	movs r3, #2
 	ldrsh r2, [r2, r3]
-	bl sub_0812EFA8
+	bl CreateStdDigitalDisplaySprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r2, r6, #4
@@ -7867,7 +7867,7 @@ _0812DFA6:
 	mov r1, r8
 	asrs r2, r2, #0x10
 	asrs r3, r3, #0x10
-	bl sub_0812EFEC
+	bl CreateDigitalDisplaySprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4]
@@ -9369,8 +9369,8 @@ _0812EB50: .4byte 0x020205AC
 _0812EB54: .4byte 0x0203A800
 	thumb_func_end CreateReelTimeSprite2
 
-	thumb_func_start sub_0812EB58
-sub_0812EB58: @ 0x0812EB58
+	thumb_func_start SpriteCB_ReelTimePikachuAura
+SpriteCB_ReelTimePikachuAura: @ 0x0812EB58
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -9417,10 +9417,10 @@ _0812EBAA:
 	.align 2, 0
 _0812EBB4: .4byte sSlotMachineReelTimePikachuAuraFlashColors
 _0812EBB8: .4byte 0x01030000
-	thumb_func_end sub_0812EB58
+	thumb_func_end SpriteCB_ReelTimePikachuAura
 
-	thumb_func_start sub_0812EBBC
-sub_0812EBBC: @ 0x0812EBBC
+	thumb_func_start SetReelTimePikachuAuraFlashDelay
+SetReelTimePikachuAuraFlashDelay: @ 0x0812EBBC
 	ldr r3, _0812EBD4
 	ldr r1, _0812EBD8
 	ldr r1, [r1]
@@ -9435,10 +9435,10 @@ sub_0812EBBC: @ 0x0812EBBC
 	.align 2, 0
 _0812EBD4: .4byte 0x020205AC
 _0812EBD8: .4byte 0x0203A800
-	thumb_func_end sub_0812EBBC
+	thumb_func_end SetReelTimePikachuAuraFlashDelay
 
-	thumb_func_start sub_0812EBDC
-sub_0812EBDC: @ 0x0812EBDC
+	thumb_func_start DestroyReelTimePikachuAuraSprites
+DestroyReelTimePikachuAuraSprites: @ 0x0812EBDC
 	push {r4, lr}
 	movs r0, #7
 	bl IndexOfSpritePaletteTag
@@ -9476,10 +9476,10 @@ _0812EBFA:
 _0812EC24: .4byte 0x01030000
 _0812EC28: .4byte 0x0203A800
 _0812EC2C: .4byte 0x020205AC
-	thumb_func_end sub_0812EBDC
+	thumb_func_end DestroyReelTimePikachuAuraSprites
 
-	thumb_func_start sub_0812EC30
-sub_0812EC30: @ 0x0812EC30
+	thumb_func_start CreateReelTimeExplosionSprite
+CreateReelTimeExplosionSprite: @ 0x0812EC30
 	push {lr}
 	ldr r0, _0812EC68
 	movs r1, #0xa8
@@ -9510,20 +9510,20 @@ sub_0812EC30: @ 0x0812EC30
 _0812EC68: .4byte sSpriteTemplate_ReelTimeExplosion
 _0812EC6C: .4byte 0x020205AC
 _0812EC70: .4byte 0x0203A800
-	thumb_func_end sub_0812EC30
+	thumb_func_end CreateReelTimeExplosionSprite
 
-	thumb_func_start sub_0812EC74
-sub_0812EC74: @ 0x0812EC74
+	thumb_func_start SpriteCB_ReelTimeExplosion
+SpriteCB_ReelTimeExplosion: @ 0x0812EC74
 	ldr r1, _0812EC7C
 	ldrh r1, [r1]
 	strh r1, [r0, #0x26]
 	bx lr
 	.align 2, 0
 _0812EC7C: .4byte 0x02021B3A
-	thumb_func_end sub_0812EC74
+	thumb_func_end SpriteCB_ReelTimeExplosion
 
-	thumb_func_start sub_0812EC80
-sub_0812EC80: @ 0x0812EC80
+	thumb_func_start DestroyReelTimeExplosionSprite
+DestroyReelTimeExplosionSprite: @ 0x0812EC80
 	push {lr}
 	ldr r0, _0812EC9C
 	ldr r0, [r0]
@@ -9540,10 +9540,10 @@ sub_0812EC80: @ 0x0812EC80
 	.align 2, 0
 _0812EC9C: .4byte 0x0203A800
 _0812ECA0: .4byte 0x020205AC
-	thumb_func_end sub_0812EC80
+	thumb_func_end DestroyReelTimeExplosionSprite
 
-	thumb_func_start sub_0812ECA4
-sub_0812ECA4: @ 0x0812ECA4
+	thumb_func_start CreateReelTimeDuckSprites
+CreateReelTimeDuckSprites: @ 0x0812ECA4
 	push {r4, r5, lr}
 	sub sp, #8
 	ldr r1, _0812ED1C
@@ -9609,10 +9609,10 @@ _0812ED20: .4byte 0x02021B38
 _0812ED24: .4byte sSpriteTemplate_ReelTimeDuck
 _0812ED28: .4byte 0x020205AC
 _0812ED2C: .4byte 0x0203A800
-	thumb_func_end sub_0812ECA4
+	thumb_func_end CreateReelTimeDuckSprites
 
-	thumb_func_start sub_0812ED30
-sub_0812ED30: @ 0x0812ED30
+	thumb_func_start SpriteCB_ReelTimeDuck
+SpriteCB_ReelTimeDuck: @ 0x0812ED30
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrh r0, [r5, #0x2e]
@@ -9667,10 +9667,10 @@ _0812ED94:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0812ED30
+	thumb_func_end SpriteCB_ReelTimeDuck
 
-	thumb_func_start sub_0812ED9C
-sub_0812ED9C: @ 0x0812ED9C
+	thumb_func_start DestroyReelTimeDuckSprites
+DestroyReelTimeDuckSprites: @ 0x0812ED9C
 	push {r4, lr}
 	movs r4, #0
 _0812EDA0:
@@ -9696,10 +9696,10 @@ _0812EDA0:
 	.align 2, 0
 _0812EDC8: .4byte 0x0203A800
 _0812EDCC: .4byte 0x020205AC
-	thumb_func_end sub_0812ED9C
+	thumb_func_end DestroyReelTimeDuckSprites
 
-	thumb_func_start sub_0812EDD0
-sub_0812EDD0: @ 0x0812EDD0
+	thumb_func_start CreateReelTimeSmokeSprite
+CreateReelTimeSmokeSprite: @ 0x0812EDD0
 	push {r4, lr}
 	ldr r0, _0812EE18
 	movs r1, #0xa8
@@ -9737,10 +9737,10 @@ sub_0812EDD0: @ 0x0812EDD0
 _0812EE18: .4byte sSpriteTemplate_ReelTimeSmoke
 _0812EE1C: .4byte 0x020205AC
 _0812EE20: .4byte 0x0203A800
-	thumb_func_end sub_0812EDD0
+	thumb_func_end CreateReelTimeSmokeSprite
 
-	thumb_func_start sub_0812EE24
-sub_0812EE24: @ 0x0812EE24
+	thumb_func_start SpriteCB_ReelTimeSmoke
+SpriteCB_ReelTimeSmoke: @ 0x0812EE24
 	push {lr}
 	adds r3, r0, #0
 	ldrh r2, [r3, #0x2e]
@@ -9818,10 +9818,10 @@ _0812EEA0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0812EE24
+	thumb_func_end SpriteCB_ReelTimeSmoke
 
-	thumb_func_start sub_0812EEB8
-sub_0812EEB8: @ 0x0812EEB8
+	thumb_func_start IsReelTimeSmokeAnimFinished
+IsReelTimeSmokeAnimFinished: @ 0x0812EEB8
 	ldr r2, _0812EED4
 	ldr r0, _0812EED8
 	ldr r0, [r0]
@@ -9838,10 +9838,10 @@ sub_0812EEB8: @ 0x0812EEB8
 	.align 2, 0
 _0812EED4: .4byte 0x020205AC
 _0812EED8: .4byte 0x0203A800
-	thumb_func_end sub_0812EEB8
+	thumb_func_end IsReelTimeSmokeAnimFinished
 
-	thumb_func_start sub_0812EEDC
-sub_0812EEDC: @ 0x0812EEDC
+	thumb_func_start DestroyReelTimeSmokeSprite
+DestroyReelTimeSmokeSprite: @ 0x0812EEDC
 	push {r4, lr}
 	ldr r0, _0812EF08
 	ldr r0, [r0]
@@ -9864,10 +9864,10 @@ sub_0812EEDC: @ 0x0812EEDC
 	.align 2, 0
 _0812EF08: .4byte 0x0203A800
 _0812EF0C: .4byte 0x020205AC
-	thumb_func_end sub_0812EEDC
+	thumb_func_end DestroyReelTimeSmokeSprite
 
-	thumb_func_start sub_0812EF10
-sub_0812EF10: @ 0x0812EF10
+	thumb_func_start CreatePikaPowerBoltSprite
+CreatePikaPowerBoltSprite: @ 0x0812EF10
 	push {r4, lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -9906,10 +9906,10 @@ sub_0812EF10: @ 0x0812EF10
 	.align 2, 0
 _0812EF5C: .4byte sSpriteTemplate_PikaPowerBolt
 _0812EF60: .4byte 0x020205AC
-	thumb_func_end sub_0812EF10
+	thumb_func_end CreatePikaPowerBoltSprite
 
-	thumb_func_start sub_0812EF64
-sub_0812EF64: @ 0x0812EF64
+	thumb_func_start SpriteCB_PikaPowerBolt
+SpriteCB_PikaPowerBolt: @ 0x0812EF64
 	push {lr}
 	adds r2, r0, #0
 	adds r0, #0x3f
@@ -9923,10 +9923,10 @@ sub_0812EF64: @ 0x0812EF64
 _0812EF78:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0812EF64
+	thumb_func_end SpriteCB_PikaPowerBolt
 
-	thumb_func_start sub_0812EF7C
-sub_0812EF7C: @ 0x0812EF7C
+	thumb_func_start DestroyPikaPowerBoltSprite
+DestroyPikaPowerBoltSprite: @ 0x0812EF7C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -9946,10 +9946,10 @@ sub_0812EF7C: @ 0x0812EF7C
 	bx r0
 	.align 2, 0
 _0812EFA4: .4byte 0x020205AC
-	thumb_func_end sub_0812EF7C
+	thumb_func_end DestroyPikaPowerBoltSprite
 
-	thumb_func_start sub_0812EFA8
-sub_0812EFA8: @ 0x0812EFA8
+	thumb_func_start CreateStdDigitalDisplaySprite
+CreateStdDigitalDisplaySprite: @ 0x0812EFA8
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -9972,7 +9972,7 @@ sub_0812EFA8: @ 0x0812EFA8
 	str r2, [sp]
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_0812EFEC
+	bl CreateDigitalDisplaySprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	add sp, #4
@@ -9982,10 +9982,10 @@ sub_0812EFA8: @ 0x0812EFA8
 	.align 2, 0
 _0812EFE4: .4byte sDigitalDisplay_SpriteCallbacks
 _0812EFE8: .4byte sSlotMachineDigitalDisplaySpriteCoords
-	thumb_func_end sub_0812EFA8
+	thumb_func_end CreateStdDigitalDisplaySprite
 
-	thumb_func_start sub_0812EFEC
-sub_0812EFEC: @ 0x0812EFEC
+	thumb_func_start CreateDigitalDisplaySprite
+CreateDigitalDisplaySprite: @ 0x0812EFEC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -10059,18 +10059,18 @@ _0812F078: .4byte sSpriteTemplates_DigitalDisplay
 _0812F07C: .4byte 0x03001188
 _0812F080: .4byte 0x020205AC
 _0812F084: .4byte sSubspriteTables_DigitalDisplay
-	thumb_func_end sub_0812EFEC
+	thumb_func_end CreateDigitalDisplaySprite
 
-	thumb_func_start sub_0812F088
-sub_0812F088: @ 0x0812F088
+	thumb_func_start SpriteCB_DigitalDisplay_Static
+SpriteCB_DigitalDisplay_Static: @ 0x0812F088
 	movs r1, #0
 	strh r1, [r0, #0x3c]
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_0812F088
+	thumb_func_end SpriteCB_DigitalDisplay_Static
 
-	thumb_func_start sub_0812F090
-sub_0812F090: @ 0x0812F090
+	thumb_func_start SpriteCB_DigitalDisplay_Smoke
+SpriteCB_DigitalDisplay_Smoke: @ 0x0812F090
 	push {r4, r5, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -10135,10 +10135,10 @@ _0812F102:
 	.align 2, 0
 _0812F10C: .4byte sSlotMachineDigitalDisplaySmokeTargetX
 _0812F110: .4byte sSlotMachineDigitalDisplaySmokeTargetY
-	thumb_func_end sub_0812F090
+	thumb_func_end SpriteCB_DigitalDisplay_Smoke
 
-	thumb_func_start sub_0812F114
-sub_0812F114: @ 0x0812F114
+	thumb_func_start SpriteCB_DigitalDisplay_SmokeNE
+SpriteCB_DigitalDisplay_SmokeNE: @ 0x0812F114
 	push {lr}
 	adds r3, r0, #0
 	adds r3, #0x3f
@@ -10146,14 +10146,14 @@ sub_0812F114: @ 0x0812F114
 	movs r2, #1
 	orrs r1, r2
 	strb r1, [r3]
-	bl sub_0812F090
+	bl SpriteCB_DigitalDisplay_Smoke
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0812F114
+	thumb_func_end SpriteCB_DigitalDisplay_SmokeNE
 
-	thumb_func_start sub_0812F12C
-sub_0812F12C: @ 0x0812F12C
+	thumb_func_start SpriteCB_DigitalDisplay_SmokeSW
+SpriteCB_DigitalDisplay_SmokeSW: @ 0x0812F12C
 	push {lr}
 	adds r3, r0, #0
 	adds r3, #0x3f
@@ -10161,14 +10161,14 @@ sub_0812F12C: @ 0x0812F12C
 	movs r2, #2
 	orrs r1, r2
 	strb r1, [r3]
-	bl sub_0812F090
+	bl SpriteCB_DigitalDisplay_Smoke
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0812F12C
+	thumb_func_end SpriteCB_DigitalDisplay_SmokeSW
 
-	thumb_func_start sub_0812F144
-sub_0812F144: @ 0x0812F144
+	thumb_func_start SpriteCB_DigitalDisplay_SmokeSE
+SpriteCB_DigitalDisplay_SmokeSE: @ 0x0812F144
 	push {lr}
 	adds r3, r0, #0
 	adds r3, #0x3f
@@ -10178,14 +10178,14 @@ sub_0812F144: @ 0x0812F144
 	movs r2, #2
 	orrs r1, r2
 	strb r1, [r3]
-	bl sub_0812F090
+	bl SpriteCB_DigitalDisplay_Smoke
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0812F144
+	thumb_func_end SpriteCB_DigitalDisplay_SmokeSE
 
-	thumb_func_start sub_0812F160
-sub_0812F160: @ 0x0812F160
+	thumb_func_start SpriteCB_DigitalDisplay_Reel
+SpriteCB_DigitalDisplay_Reel: @ 0x0812F160
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #0x2e
@@ -10244,10 +10244,10 @@ _0812F1C0:
 _0812F1C4:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0812F160
+	thumb_func_end SpriteCB_DigitalDisplay_Reel
 
-	thumb_func_start sub_0812F1C8
-sub_0812F1C8: @ 0x0812F1C8
+	thumb_func_start SpriteCB_DigitalDisplay_Time
+SpriteCB_DigitalDisplay_Time: @ 0x0812F1C8
 	push {lr}
 	adds r1, r0, #0
 	movs r2, #0x2e
@@ -10305,10 +10305,10 @@ _0812F226:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0812F1C8
+	thumb_func_end SpriteCB_DigitalDisplay_Time
 
-	thumb_func_start sub_0812F22C
-sub_0812F22C: @ 0x0812F22C
+	thumb_func_start SpriteCB_DigitalDisplay_ReelTimeNumber
+SpriteCB_DigitalDisplay_ReelTimeNumber: @ 0x0812F22C
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -10397,10 +10397,10 @@ _0812F2D6:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0812F22C
+	thumb_func_end SpriteCB_DigitalDisplay_ReelTimeNumber
 
-	thumb_func_start sub_0812F2DC
-sub_0812F2DC: @ 0x0812F2DC
+	thumb_func_start SpriteCB_DigitalDisplay_PokeballRocking
+SpriteCB_DigitalDisplay_PokeballRocking: @ 0x0812F2DC
 	push {lr}
 	adds r3, r0, #0
 	movs r1, #0x2e
@@ -10487,10 +10487,10 @@ _0812F36E:
 _0812F378:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0812F2DC
+	thumb_func_end SpriteCB_DigitalDisplay_PokeballRocking
 
-	thumb_func_start sub_0812F37C
-sub_0812F37C: @ 0x0812F37C
+	thumb_func_start SpriteCB_DigitalDisplay_Stop
+SpriteCB_DigitalDisplay_Stop: @ 0x0812F37C
 	push {lr}
 	adds r1, r0, #0
 	movs r2, #0x2e
@@ -10530,10 +10530,10 @@ _0812F3A4:
 _0812F3C0:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0812F37C
+	thumb_func_end SpriteCB_DigitalDisplay_Stop
 
-	thumb_func_start sub_0812F3C4
-sub_0812F3C4: @ 0x0812F3C4
+	thumb_func_start SpriteCB_DigitalDisplay_AButtonStop
+SpriteCB_DigitalDisplay_AButtonStop: @ 0x0812F3C4
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -10628,10 +10628,10 @@ _0812F478:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0812F3C4
+	thumb_func_end SpriteCB_DigitalDisplay_AButtonStop
 
-	thumb_func_start sub_0812F480
-sub_0812F480: @ 0x0812F480
+	thumb_func_start SpriteCB_DigitalDisplay_PokeballShining
+SpriteCB_DigitalDisplay_PokeballShining: @ 0x0812F480
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x30
@@ -10709,10 +10709,10 @@ _0812F50C:
 	bx r0
 	.align 2, 0
 _0812F520: .4byte sPokeballShiningPalTable
-	thumb_func_end sub_0812F480
+	thumb_func_end SpriteCB_DigitalDisplay_PokeballShining
 
-	thumb_func_start sub_0812F524
-sub_0812F524: @ 0x0812F524
+	thumb_func_start SpriteCB_DigitalDisplay_RegBonus
+SpriteCB_DigitalDisplay_RegBonus: @ 0x0812F524
 	push {r4, r5, r6, lr}
 	sub sp, #0x30
 	adds r4, r0, #0
@@ -10821,10 +10821,10 @@ _0812F5E8:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0812F524
+	thumb_func_end SpriteCB_DigitalDisplay_RegBonus
 
-	thumb_func_start sub_0812F5F0
-sub_0812F5F0: @ 0x0812F5F0
+	thumb_func_start SpriteCB_DigitalDisplay_BigBonus
+SpriteCB_DigitalDisplay_BigBonus: @ 0x0812F5F0
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -10876,7 +10876,7 @@ _0812F64C:
 	bx r0
 	.align 2, 0
 _0812F654: .4byte sSlotMachineDigitalDisplayBigBonusAngles
-	thumb_func_end sub_0812F5F0
+	thumb_func_end SpriteCB_DigitalDisplay_BigBonus
 
 	thumb_func_start sub_0812F658
 sub_0812F658: @ 0x0812F658
@@ -11051,8 +11051,8 @@ sub_0812F790: @ 0x0812F790
 	.align 2, 0
 	thumb_func_end sub_0812F790
 
-	thumb_func_start sub_0812F794
-sub_0812F794: @ 0x0812F794
+	thumb_func_start EndDigitalDisplayScene_StopReel
+EndDigitalDisplayScene_StopReel: @ 0x0812F794
 	push {lr}
 	movs r0, #0x4c
 	movs r1, #0
@@ -11060,10 +11060,10 @@ sub_0812F794: @ 0x0812F794
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0812F794
+	thumb_func_end EndDigitalDisplayScene_StopReel
 
-	thumb_func_start sub_0812F7A4
-sub_0812F7A4: @ 0x0812F7A4
+	thumb_func_start EndDigitalDisplayScene_Win
+EndDigitalDisplayScene_Win: @ 0x0812F7A4
 	push {r4, lr}
 	ldr r0, _0812F7CC
 	ldr r4, [r0]
@@ -11084,10 +11084,10 @@ sub_0812F7A4: @ 0x0812F7A4
 	bx r0
 	.align 2, 0
 _0812F7CC: .4byte sDigitalDisplay_Pal
-	thumb_func_end sub_0812F7A4
+	thumb_func_end EndDigitalDisplayScene_Win
 
-	thumb_func_start sub_0812F7D0
-sub_0812F7D0: @ 0x0812F7D0
+	thumb_func_start EndDigitalDisplayScene_InsertBet
+EndDigitalDisplayScene_InsertBet: @ 0x0812F7D0
 	ldr r0, _0812F7F0
 	ldr r2, [r0]
 	adds r1, r2, #0
@@ -11106,12 +11106,12 @@ sub_0812F7D0: @ 0x0812F7D0
 	bx lr
 	.align 2, 0
 _0812F7F0: .4byte 0x0203A800
-	thumb_func_end sub_0812F7D0
+	thumb_func_end EndDigitalDisplayScene_InsertBet
 
-	thumb_func_start sub_0812F7F4
-sub_0812F7F4: @ 0x0812F7F4
+	thumb_func_start LoadSlotMachineGfx
+LoadSlotMachineGfx: @ 0x0812F7F4
 	push {r4, r5, r6, lr}
-	bl sub_0812F8B0
+	bl LoadReelBackground
 	ldr r4, _0812F894
 	movs r0, #0xc8
 	lsls r0, r0, #6
@@ -11191,10 +11191,10 @@ _0812F8A0: .4byte sReelTimeGfx
 _0812F8A4: .4byte 0x0203A7FC
 _0812F8A8: .4byte sSlotMachineSpriteSheets
 _0812F8AC: .4byte sSlotMachineSpritePalettes
-	thumb_func_end sub_0812F7F4
+	thumb_func_end LoadSlotMachineGfx
 
-	thumb_func_start sub_0812F8B0
-sub_0812F8B0: @ 0x0812F8B0
+	thumb_func_start LoadReelBackground
+LoadReelBackground: @ 0x0812F8B0
 	push {r4, r5, r6, lr}
 	ldr r5, _0812F90C
 	movs r0, #8
@@ -11243,7 +11243,7 @@ _0812F8D6:
 _0812F90C: .4byte 0x0203A7F8
 _0812F910: .4byte 0x0203A7AC
 _0812F914: .4byte sReelBackground_Tilemap
-	thumb_func_end sub_0812F8B0
+	thumb_func_end LoadReelBackground
 
 	thumb_func_start LoadMenuGfx
 LoadMenuGfx: @ 0x0812F918

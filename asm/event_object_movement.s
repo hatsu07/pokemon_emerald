@@ -24245,8 +24245,8 @@ _0809765A:
 _08097660: .4byte 0x020205AC
 	thumb_func_end SetVirtualObjectSpriteAnim
 
-	thumb_func_start sub_08097664
-sub_08097664: @ 0x08097664
+	thumb_func_start MoveUnionRoomObjectUp
+MoveUnionRoomObjectUp: @ 0x08097664
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #0x36
@@ -24280,10 +24280,10 @@ _0809767E:
 _0809769C:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08097664
+	thumb_func_end MoveUnionRoomObjectUp
 
-	thumb_func_start sub_080976A0
-sub_080976A0: @ 0x080976A0
+	thumb_func_start MoveUnionRoomObjectDown
+MoveUnionRoomObjectDown: @ 0x080976A0
 	push {lr}
 	adds r1, r0, #0
 	movs r2, #0x36
@@ -24314,7 +24314,7 @@ _080976CE:
 	bx r0
 	.align 2, 0
 _080976D4: .4byte 0x0000FF60
-	thumb_func_end sub_080976A0
+	thumb_func_end MoveUnionRoomObjectDown
 
 	thumb_func_start sub_080976D8
 sub_080976D8: @ 0x080976D8
@@ -24335,11 +24335,11 @@ _080976EE:
 	b _08097704
 _080976F4:
 	adds r0, r1, #0
-	bl sub_080976A0
+	bl MoveUnionRoomObjectDown
 	b _08097714
 _080976FC:
 	adds r0, r1, #0
-	bl sub_08097664
+	bl MoveUnionRoomObjectUp
 	b _08097714
 _08097704:
 	movs r0, #0

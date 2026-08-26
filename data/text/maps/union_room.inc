@@ -281,7 +281,7 @@ sText_PlayerContactedYouShareX: @ 0x082C08DC
 	.string "{STR_VAR_2}から れんらくあり！\n{STR_VAR_1}を くばりますか？{EOS}"
 	.space 3, 0 @ alignment
 
-	@ asm/union_room.s:1352 sub_08012AC4
+	@ asm/union_room.s:1352 Leader_GetAcceptNewMemberPrompt
 sText_PlayerContactedYouAddToMembers:
 	.string "{STR_VAR_2}から　れんらくあり！\nメンバーに　しますか？{EOS}"
 	.if (. - sText_PlayerContactedYouAddToMembers) > 0x19
@@ -343,7 +343,7 @@ sText_TrainerAppearsUnavailable: @ 0x082C09E8
 	.string "つごうが わるいみたい…\p{EOS}"
 	.space 2, 0 @ alignment
 
-	@ asm/union_room.s:1506 sub_08012C60
+	@ asm/union_room.s:1506 GetGroupLeaderSentAnOKMessage
 sText_PlayerSentBackOK:
 	.string "{STR_VAR_1}から　OKとの\nへんじが　ありました！{EOS}"
 	.if (. - sText_PlayerSentBackOK) > 0x16
@@ -354,7 +354,7 @@ sText_PlayerSentBackOK:
 	.endif
 	.space 0x2, 0x00
 
-	@ asm/union_room.s:1513 sub_08012C60
+	@ asm/union_room.s:1513 GetGroupLeaderSentAnOKMessage
 sText_PlayerOKdRegistration:
 	.string "{STR_VAR_1}から　メンバー　とうろく\nOKとの　れんらくが　きました！{EOS}"
 	.if (. - sText_PlayerOKdRegistration) > 0x20
@@ -598,7 +598,7 @@ sText_ChatDropped:
 	.space 0xc - (. - .Lbatch81_text_start_gText_Rom_2C0ED4)
 	.endif
 
-	@ asm/union_room.s:1382 sub_08012B78
+	@ asm/union_room.s:1382 GetYouDeclinedTheOfferMessage
 .Lbatch81_text_start_gText_Rom_2C0EE0: @ 0x082C0EE0
 sText_OfferDeclined1:
 	.string "もうしこみを\nことわり　ました\p{EOS}"
@@ -610,7 +610,7 @@ sText_OfferDeclined1:
 	.endif
 	.space 0x3, 0x00
 
-	@ asm/union_room.s:1388 sub_08012B78
+	@ asm/union_room.s:1388 GetYouDeclinedTheOfferMessage
 .Lbatch81_text_start_gText_Rom_2C0EF4: @ 0x082C0EF4
 sText_OfferDeclined2:
 	.string "おさそいを\nことわり　ました\p{EOS}"
@@ -1180,7 +1180,7 @@ sText_MustHaveTwoMonsForDoubleBattle:
 	.string "ダブルバトルでは　2ひき　いじょうの\nポケモンが　ひつようです\p{EOS}"
 	.space 3, 0 @ alignment
 
-	@ asm/union_room.s:1443 sub_08012BB4
+	@ asm/union_room.s:1443 GetYouAskedToJoinGroupPleaseWaitMessage
 .Lbatch81_text_start_gText_Rom_2C1C80: @ 0x082C1C80
 sText_AwaitingPlayersResponse:
 	.string "{STR_VAR_1}からの\nへんじを　まっています{EOS}"
@@ -1192,7 +1192,7 @@ sText_AwaitingPlayersResponse:
 	.endif
 	.space 0x2, 0x00
 
-	@ asm/union_room.s:1450 sub_08012BB4
+	@ asm/union_room.s:1450 GetYouAskedToJoinGroupPleaseWaitMessage
 .Lbatch81_text_start_gText_Rom_2C1C94: @ 0x082C1C94
 sText_PlayerHasBeenAskedToRegisterYouPleaseWait:
 	.string "{STR_VAR_1}に　メンバー　とうろくを\nおねがいしています！　おまちください{EOS}"

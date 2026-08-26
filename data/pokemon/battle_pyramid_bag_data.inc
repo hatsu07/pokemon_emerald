@@ -71,7 +71,7 @@ gBattlePyramidBagData_085EF778: @ 0x085EF778
 	.2byte 0x0E00, 0x0F02, 0x0F10, 0x001E, 0x0100, 0x0C0D, 0x0F06, 0x010E
 	.2byte 0x0401, 0x160F, 0x0F04, 0x0156, 0x1801, 0x0511, 0x0F02, 0x01AE
 	.2byte 0x00FF, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085EF7A0: battle_pyramid_bag.s: sub_081C64E4
+	@ pret/pokeemerald-jp direct xref for 0x085EF7A0: battle_pyramid_bag.s: OpenMenuActionWindowById
 	.globl gBattlePyramidBagData_085EF7A0
 gBattlePyramidBagData_085EF7A0: @ 0x085EF7A0
 	@ analyzed canonical ROM range 0x085EF7A0-0x085EF7BF
@@ -79,7 +79,7 @@ gBattlePyramidBagData_085EF7A0: @ 0x085EF7A0
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x1801, 0x0511, 0x0F02, 0x01B8, 0x1801, 0x050F, 0x0F04, 0x01B8
 	.2byte 0x1101, 0x0C0F, 0x0F04, 0x01B8, 0x1101, 0x0C0D, 0x0F06, 0x01B8
-	@ pret/pokeemerald-jp direct xref for 0x085EF7C0: battle_pyramid_bag.s: sub_081C656C
+	@ pret/pokeemerald-jp direct xref for 0x085EF7C0: battle_pyramid_bag.s: CreatePyramidBagYesNo
 	.globl gBattlePyramidBagData_085EF7C0
 gBattlePyramidBagData_085EF7C0: @ 0x085EF7C0
 	@ analyzed canonical ROM range 0x085EF7C0-0x085EF81B

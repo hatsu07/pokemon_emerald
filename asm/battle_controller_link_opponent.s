@@ -6199,8 +6199,8 @@ _080671F4: .4byte 0x03005AC0
 _080671F8: .4byte 0x08063F75
 	thumb_func_end LinkOpponentHandleIntroTrainerBallThrow
 
-	thumb_func_start sub_080671FC
-sub_080671FC: @ 0x080671FC
+	thumb_func_start Task_StartSendOutAnim
+Task_StartSendOutAnim: @ 0x080671FC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -6305,10 +6305,10 @@ _080672D0: .4byte 0x02023D12
 _080672D4: .4byte 0x03005AC0
 _080672D8: .4byte 0x02023D08
 _080672DC: .4byte 0x08064319
-	thumb_func_end sub_080671FC
+	thumb_func_end Task_StartSendOutAnim
 
-	thumb_func_start sub_080672E0
-sub_080672E0: @ 0x080672E0
+	thumb_func_start SpriteCB_FreeOpponentSprite
+SpriteCB_FreeOpponentSprite: @ 0x080672E0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #6]
@@ -6320,7 +6320,7 @@ sub_080672E0: @ 0x080672E0
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080672E0
+	thumb_func_end SpriteCB_FreeOpponentSprite
 
 	thumb_func_start sub_080672FC
 sub_080672FC: @ 0x080672FC

@@ -2401,7 +2401,7 @@ _080379B4:
 _080379E0: .4byte 0x02037C74
 _080379E4: .4byte 0x0300319C
 _080379E8:
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 	b _08037A5A
 _080379EE:
 	ldr r0, _08037A24
@@ -4111,14 +4111,14 @@ _080387AC: .4byte 0x02022ADC
 _080387B0: .4byte 0x02022ADE
 	thumb_func_end VBlankCB_Battle
 
-	thumb_func_start sub_080387B4
-sub_080387B4: @ 0x080387B4
+	thumb_func_start SpriteCB_VsLetterDummy
+SpriteCB_VsLetterDummy: @ 0x080387B4
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_080387B4
+	thumb_func_end SpriteCB_VsLetterDummy
 
-	thumb_func_start sub_080387B8
-sub_080387B8: @ 0x080387B8
+	thumb_func_start SpriteCB_VsLetter
+SpriteCB_VsLetter: @ 0x080387B8
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x2e
@@ -4174,10 +4174,10 @@ _0803881E:
 	bx r0
 	.align 2, 0
 _08038824: .4byte 0x00002710
-	thumb_func_end sub_080387B8
+	thumb_func_end SpriteCB_VsLetter
 
-	thumb_func_start sub_08038828
-sub_08038828: @ 0x08038828
+	thumb_func_start SpriteCB_VsLetterInit
+SpriteCB_VsLetterInit: @ 0x08038828
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #1
@@ -4191,10 +4191,10 @@ sub_08038828: @ 0x08038828
 	bx r0
 	.align 2, 0
 _08038844: .4byte 0x080387B9
-	thumb_func_end sub_08038828
+	thumb_func_end SpriteCB_VsLetterInit
 
-	thumb_func_start sub_08038848
-sub_08038848: @ 0x08038848
+	thumb_func_start BufferPartyVsScreenHealth_AtEnd
+BufferPartyVsScreenHealth_AtEnd: @ 0x08038848
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4427,10 +4427,10 @@ _080389DE:
 _08038A0C: .4byte 0x02024190
 _08038A10: .4byte 0x020243E8
 _08038A14: .4byte 0x03005B60
-	thumb_func_end sub_08038848
+	thumb_func_end BufferPartyVsScreenHealth_AtEnd
 
-	thumb_func_start sub_08038A18
-sub_08038A18: @ 0x08038A18
+	thumb_func_start CB2_InitEndLinkBattle
+CB2_InitEndLinkBattle: @ 0x08038A18
 	push {r4, lr}
 	sub sp, #4
 	movs r0, #0
@@ -4569,7 +4569,7 @@ _08038ACE:
 	strh r2, [r1, #0xc]
 	movs r2, #1
 	strh r2, [r1, #0x12]
-	bl sub_08038848
+	bl BufferPartyVsScreenHealth_AtEnd
 	ldr r0, _08038BC0
 	bl SetMainCallback2
 	ldr r0, _08038BC4
@@ -4601,12 +4601,12 @@ _08038BB8: .4byte 0x08035BC9
 _08038BBC: .4byte 0x03005B60
 _08038BC0: .4byte 0x08038BC9
 _08038BC4: .4byte 0x02023FD6
-	thumb_func_end sub_08038A18
+	thumb_func_end CB2_InitEndLinkBattle
 
-	thumb_func_start sub_08038BC8
-sub_08038BC8: @ 0x08038BC8
+	thumb_func_start CB2_EndLinkBattle
+CB2_EndLinkBattle: @ 0x08038BC8
 	push {lr}
-	bl sub_08038BE8
+	bl EndLinkBattleInSteps
 	bl AnimateSprites
 	bl BuildOamBuffer
 	bl RunTextPrinters
@@ -4615,10 +4615,10 @@ sub_08038BC8: @ 0x08038BC8
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08038BC8
+	thumb_func_end CB2_EndLinkBattle
 
-	thumb_func_start sub_08038BE8
-sub_08038BE8: @ 0x08038BE8
+	thumb_func_start EndLinkBattleInSteps
+EndLinkBattleInSteps: @ 0x08038BE8
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldr r0, _08038C04
@@ -4875,7 +4875,7 @@ _08038E1A:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08038E26
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 _08038E26:
 	ldr r1, _08038E34
 _08038E28:
@@ -4927,10 +4927,10 @@ _08038E84: .4byte 0x03002360
 _08038E88: .4byte 0x00000439
 _08038E8C: .4byte 0x0300319C
 _08038E90: .4byte 0x030031C4
-	thumb_func_end sub_08038BE8
+	thumb_func_end EndLinkBattleInSteps
 
-	thumb_func_start sub_08038E94
-sub_08038E94: @ 0x08038E94
+	thumb_func_start GetBattleBgTemplateData
+GetBattleBgTemplateData: @ 0x08038E94
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -5026,10 +5026,10 @@ _08038F54:
 	bx r1
 	.align 2, 0
 _08038F58: .4byte 0x082EB860
-	thumb_func_end sub_08038E94
+	thumb_func_end GetBattleBgTemplateData
 
-	thumb_func_start sub_08038F5C
-sub_08038F5C: @ 0x08038F5C
+	thumb_func_start CB2_InitAskRecordBattle
+CB2_InitAskRecordBattle: @ 0x08038F5C
 	push {r4, lr}
 	sub sp, #8
 	movs r0, #0
@@ -5111,12 +5111,12 @@ _08039020: .4byte 0x030030BC
 _08039024: .4byte 0x080386DD
 _08039028: .4byte 0x08039031
 _0803902C: .4byte 0x02023FD6
-	thumb_func_end sub_08038F5C
+	thumb_func_end CB2_InitAskRecordBattle
 
-	thumb_func_start sub_08039030
-sub_08039030: @ 0x08039030
+	thumb_func_start CB2_AskRecordBattle
+CB2_AskRecordBattle: @ 0x08039030
 	push {lr}
-	bl sub_08039050
+	bl AskRecordBattle
 	bl AnimateSprites
 	bl BuildOamBuffer
 	bl RunTextPrinters
@@ -5125,10 +5125,10 @@ sub_08039030: @ 0x08039030
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08039030
+	thumb_func_end CB2_AskRecordBattle
 
-	thumb_func_start sub_08039050
-sub_08039050: @ 0x08039050
+	thumb_func_start AskRecordBattle
+AskRecordBattle: @ 0x08039050
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r0, _0803906C
@@ -5399,7 +5399,7 @@ _0803928E:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080392AA
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 _080392AA:
 	ldr r1, _080392C0
 	ldrb r0, [r1]
@@ -5571,7 +5571,7 @@ _08039412:
 	bx r0
 	.align 2, 0
 _0803941C: .4byte 0x02023FD6
-	thumb_func_end sub_08039050
+	thumb_func_end AskRecordBattle
 
 	thumb_func_start SpriteCb_WildMon
 SpriteCb_WildMon: @ 0x08039420

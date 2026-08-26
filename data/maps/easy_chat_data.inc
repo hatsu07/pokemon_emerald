@@ -383,7 +383,7 @@ sEasyChatYesNoWindowTemplate: @ 0x085743AC
 sEasyChatClearControlText: @ 0x085743B4
 	@ Localized control-text bytes; semantic role matches the one-off clear string.
 	.byte 0x03, 0x0A, 0x11, 0x11, 0x03, 0x0A, 0x0F, 0x15
-	@ pret/pokeemerald-jp direct xref for 0x085743BC: easy_chat.s: sub_0811DF70
+	@ pret/pokeemerald-jp direct xref for 0x085743BC: easy_chat.s: PrintKeyboardAlphabet
 	.globl sEasyChatKeyboardRows
 sEasyChatKeyboardRows: @ 0x085743BC
 	@ Four JP-localized keyboard row strings; target labels remain address-derived.
@@ -391,7 +391,7 @@ sEasyChatKeyboardRows: @ 0x085743BC
 	.4byte gText_EasyChatKeyboard_JPRow1
 	.4byte gText_EasyChatKeyboard_JPRow2
 	.4byte gText_EasyChatKeyboard_JPRow3
-	@ pret/pokeemerald-jp direct xref for 0x085743CC: easy_chat.s: sub_0811E6A4
+	@ pret/pokeemerald-jp direct xref for 0x085743CC: easy_chat.s: LoadEasyChatGfx
 	.globl sSpriteSheets
 sSpriteSheets: @ 0x085743CC
 	.4byte sTriangleCursor_Gfx
@@ -402,7 +402,7 @@ sSpriteSheets: @ 0x085743CC
 	.2byte 0x0100, 0x0003
 	.4byte 0
 	.4byte 0
-	@ pret/pokeemerald-jp direct xref for 0x085743EC: easy_chat.s: sub_0811E6A4
+	@ pret/pokeemerald-jp direct xref for 0x085743EC: easy_chat.s: LoadEasyChatGfx
 	.globl sSpritePalettes
 sSpritePalettes: @ 0x085743EC
 	.4byte sTriangleCursor_Pal
@@ -415,7 +415,7 @@ sSpritePalettes: @ 0x085743EC
 	.2byte 0x0003, 0x0000
 	.4byte 0
 	.4byte 0
-	@ pret/pokeemerald-jp direct xref for 0x08574414: easy_chat.s: sub_0811E6A4
+	@ pret/pokeemerald-jp direct xref for 0x08574414: easy_chat.s: LoadEasyChatGfx
 	.globl sCompressedSpriteSheets
 sCompressedSpriteSheets: @ 0x08574414
 	.4byte sRSInterviewFrame_Gfx
@@ -486,14 +486,14 @@ sAnims_ModeWindow:
 	.4byte sAnim_ModeWindow_ToAlphabet
 	.4byte sAnim_ModeWindow_ToHidden
 	.4byte sAnim_ModeWindow_Transition
-	@ pret/pokeemerald-jp direct xref for 0x085744F4: easy_chat.s: sub_0811EAF8
+	@ pret/pokeemerald-jp direct xref for 0x085744F4: easy_chat.s: CreateSideWindowSprites
 	.globl sSpriteTemplate_ModeWindow
 sSpriteTemplate_ModeWindow: @ 0x085744F4
 	rodata_sprite_template 0x0004, 0x0002, sOamData_ModeWindow, sAnims_ModeWindow, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 
 sOamData_ButtonWindow: @ 0x0857450C
 	.byte 0x00, 0x00, 0x00, 0xC0, 0x00, 0x0C, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08574514: easy_chat.s: sub_0811EAF8
+	@ pret/pokeemerald-jp direct xref for 0x08574514: easy_chat.s: CreateSideWindowSprites
 	.globl sSpriteTemplate_ButtonWindow
 sSpriteTemplate_ButtonWindow: @ 0x08574514
 	rodata_sprite_template 0x0006, 0x0002, sOamData_ButtonWindow, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
@@ -512,11 +512,11 @@ sAnim_Frame1:
 sAnims_TwoFrame:
 	.4byte sAnim_Frame0
 	.4byte sAnim_Frame1
-	@ pret/pokeemerald-jp direct xref for 0x08574554: easy_chat.s: sub_0811EE6C
+	@ pret/pokeemerald-jp direct xref for 0x08574554: easy_chat.s: CreateStartSelectButtonSprites
 	.globl sSpriteTemplate_StartSelectButton
 sSpriteTemplate_StartSelectButton: @ 0x08574554
 	rodata_sprite_template 0x0003, 0x0002, sOamData_StartSelectButton, sAnims_TwoFrame, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x0857456C: easy_chat.s: sub_0811ED20
+	@ pret/pokeemerald-jp direct xref for 0x0857456C: easy_chat.s: CreateScrollIndicatorSprites
 	.globl sSpriteTemplate_ScrollIndicator
 sSpriteTemplate_ScrollIndicator: @ 0x0857456C
 	rodata_sprite_template 0x0002, 0x0002, sOamData_ScrollIndicator, sAnims_TwoFrame, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy

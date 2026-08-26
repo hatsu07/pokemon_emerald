@@ -341,8 +341,8 @@ _0818D942:
 	.align 2, 0
 	thumb_func_end GetFavorLadyState
 
-	thumb_func_start sub_0818D948
-sub_0818D948: @ 0x0818D948
+	thumb_func_start GetFavorLadyRequest
+GetFavorLadyRequest: @ 0x0818D948
 	lsls r0, r0, #0x18
 	ldr r1, _0818D954
 	lsrs r0, r0, #0x16
@@ -351,10 +351,10 @@ sub_0818D948: @ 0x0818D948
 	bx lr
 	.align 2, 0
 _0818D954: .4byte gFavorLadyRequestTextPointers
-	thumb_func_end sub_0818D948
+	thumb_func_end GetFavorLadyRequest
 
-	thumb_func_start sub_0818D958
-sub_0818D958: @ 0x0818D958
+	thumb_func_start BufferFavorLadyRequest
+BufferFavorLadyRequest: @ 0x0818D958
 	push {r4, lr}
 	ldr r1, _0818D97C
 	ldr r0, _0818D980
@@ -364,7 +364,7 @@ sub_0818D958: @ 0x0818D958
 	str r0, [r1]
 	ldr r4, _0818D988
 	ldrb r0, [r0, #0xc]
-	bl sub_0818D948
+	bl GetFavorLadyRequest
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl StringCopy
@@ -376,7 +376,7 @@ _0818D97C: .4byte 0x0203CA30
 _0818D980: .4byte 0x03005AEC
 _0818D984: .4byte 0x00003B58
 _0818D988: .4byte 0x02021C40
-	thumb_func_end sub_0818D958
+	thumb_func_end BufferFavorLadyRequest
 
 	thumb_func_start sub_0818D98C
 sub_0818D98C: @ 0x0818D98C
@@ -488,8 +488,8 @@ _0818DA58: .4byte 0x00003B5C
 _0818DA5C: .4byte 0x02021C68
 	thumb_func_end sub_0818DA30
 
-	thumb_func_start sub_0818DA60
-sub_0818DA60: @ 0x0818DA60
+	thumb_func_start DidFavorLadyLikeItem
+DidFavorLadyLikeItem: @ 0x0818DA60
 	ldr r1, _0818DA78
 	ldr r0, _0818DA7C
 	ldr r0, [r0]
@@ -505,16 +505,16 @@ sub_0818DA60: @ 0x0818DA60
 _0818DA78: .4byte 0x0203CA30
 _0818DA7C: .4byte 0x03005AEC
 _0818DA80: .4byte 0x00003B58
-	thumb_func_end sub_0818DA60
+	thumb_func_end DidFavorLadyLikeItem
 
-	thumb_func_start sub_0818DA84
-sub_0818DA84: @ 0x0818DA84
+	thumb_func_start Script_FavorLadyOpenBagMenu
+Script_FavorLadyOpenBagMenu: @ 0x0818DA84
 	push {lr}
 	bl FavorLadyOpenBagMenu
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0818DA84
+	thumb_func_end Script_FavorLadyOpenBagMenu
 
 	thumb_func_start DoesFavorLadyLikeItem
 DoesFavorLadyLikeItem: @ 0x0818DA90
@@ -915,7 +915,7 @@ sub_0818DD78: @ 0x0818DD78
 _0818DD8A:
 	cmp r0, #2
 	beq _0818DD98
-	bl sub_0818DE50
+	bl IsQuizTrainerIdNotPlayer
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0818DD9C
@@ -961,12 +961,12 @@ _0818DDDC:
 	bl StringCopy7
 	ldr r0, [r5]
 	adds r0, #0x18
-	bl sub_0818DEB4
+	bl GetPlayerNameLength
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	ldr r6, _0818DE48
 	ldr r0, [r6]
-	bl sub_0818DEB4
+	bl GetPlayerNameLength
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r4, r0
@@ -1011,8 +1011,8 @@ _0818DE48: .4byte 0x03005AF0
 _0818DE4C: .4byte 0x0203CA34
 	thumb_func_end sub_0818DDA4
 
-	thumb_func_start sub_0818DE50
-sub_0818DE50: @ 0x0818DE50
+	thumb_func_start IsQuizTrainerIdNotPlayer
+IsQuizTrainerIdNotPlayer: @ 0x0818DE50
 	push {r4, r5, r6, lr}
 	ldr r3, _0818DEA0
 	ldr r0, _0818DEA4
@@ -1062,10 +1062,10 @@ _0818DEA4: .4byte 0x03005AEC
 _0818DEA8: .4byte 0x00003B58
 _0818DEAC: .4byte 0x00003B78
 _0818DEB0: .4byte 0x03005AF0
-	thumb_func_end sub_0818DE50
+	thumb_func_end IsQuizTrainerIdNotPlayer
 
-	thumb_func_start sub_0818DEB4
-sub_0818DEB4: @ 0x0818DEB4
+	thumb_func_start GetPlayerNameLength
+GetPlayerNameLength: @ 0x0818DEB4
 	push {lr}
 	movs r2, #0
 	adds r1, r0, #0
@@ -1082,7 +1082,7 @@ _0818DEC4:
 	adds r0, r2, #0
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0818DEB4
+	thumb_func_end GetPlayerNameLength
 
 	thumb_func_start BufferQuizPrizeName
 BufferQuizPrizeName: @ 0x0818DED0

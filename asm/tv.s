@@ -3172,7 +3172,7 @@ UpdateTVShowsPerDay: @ 0x080EE3A8
 	adds r0, r4, #0
 	bl ResolveWorldOfMastersShow
 	adds r0, r4, #0
-	bl sub_080EF69C
+	bl ResolveNumberOneShow
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -4527,8 +4527,8 @@ _080EEE74: .4byte 0x02037282
 _080EEE78: .4byte gGameLanguage
 	thumb_func_end TryPutLotteryWinnerReportOnAir
 
-	thumb_func_start sub_080EEE7C
-sub_080EEE7C: @ 0x080EEE7C
+	thumb_func_start TryPutBattleSeminarOnAir
+TryPutBattleSeminarOnAir: @ 0x080EEE7C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4643,7 +4643,7 @@ _080EEF5C: .4byte 0x000027CC
 _080EEF60: .4byte 0x03005E20
 _080EEF64: .4byte 0x03005AF0
 _080EEF68: .4byte gGameLanguage
-	thumb_func_end sub_080EEE7C
+	thumb_func_end TryPutBattleSeminarOnAir
 
 	thumb_func_start TryPutSafariFanClubOnAir
 TryPutSafariFanClubOnAir: @ 0x080EEF6C
@@ -5122,8 +5122,8 @@ _080EF32A:
 	bx r1
 	thumb_func_end ShouldHideFanClubInterviewer
 
-	thumb_func_start sub_080EF330
-sub_080EF330: @ 0x080EF330
+	thumb_func_start ShouldAirFrontierTVShow
+ShouldAirFrontierTVShow: @ 0x080EF330
 	push {r4, r5, r6, r7, lr}
 	movs r0, #0x24
 	movs r1, #0
@@ -5209,10 +5209,10 @@ _080EF3DA:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080EF330
+	thumb_func_end ShouldAirFrontierTVShow
 
-	thumb_func_start sub_080EF3E0
-sub_080EF3E0: @ 0x080EF3E0
+	thumb_func_start TryPutFrontierTVShowOnAir
+TryPutFrontierTVShowOnAir: @ 0x080EF3E0
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5401,7 +5401,7 @@ _080EF578: .4byte 0x03005AF0
 _080EF57C: .4byte 0x00000CAA
 _080EF580: .4byte 0x00000CAC
 _080EF584: .4byte gGameLanguage
-	thumb_func_end sub_080EF3E0
+	thumb_func_end TryPutFrontierTVShowOnAir
 
 	thumb_func_start sub_080EF588
 sub_080EF588: @ 0x080EF588
@@ -5525,8 +5525,8 @@ _080EF690:
 _080EF698: .4byte 0x00001AA9
 	thumb_func_end sub_080EF588
 
-	thumb_func_start sub_080EF69C
-sub_080EF69C: @ 0x080EF69C
+	thumb_func_start ResolveNumberOneShow
+ResolveNumberOneShow: @ 0x080EF69C
 	push {r4, r5, r6, r7, lr}
 	movs r5, #0
 	ldr r6, _080EF6A8
@@ -5552,7 +5552,7 @@ _080EF6B2:
 	cmp r0, r4
 	blo _080EF6AC
 	adds r0, r5, #0
-	bl sub_080EF6F8
+	bl TryPutNumberOneOnAir
 _080EF6D2:
 	movs r5, #0
 	ldr r4, _080EF6F4
@@ -5572,10 +5572,10 @@ _080EF6D6:
 	bx r0
 	.align 2, 0
 _080EF6F4: .4byte 0x08568B98
-	thumb_func_end sub_080EF69C
+	thumb_func_end ResolveNumberOneShow
 
-	thumb_func_start sub_080EF6F8
-sub_080EF6F8: @ 0x080EF6F8
+	thumb_func_start TryPutNumberOneOnAir
+TryPutNumberOneOnAir: @ 0x080EF6F8
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -5636,7 +5636,7 @@ _080EF774: .4byte 0x03005E20
 _080EF778: .4byte 0x03005AF0
 _080EF77C: .4byte 0x08568B98
 _080EF780: .4byte gGameLanguage
-	thumb_func_end sub_080EF6F8
+	thumb_func_end TryPutNumberOneOnAir
 
 	thumb_func_start IncrementDailySlotsUses
 IncrementDailySlotsUses: @ 0x080EF784
@@ -8558,7 +8558,7 @@ _080F0D70:
 	adds r2, r5, r3
 	ldr r4, _080F0D98
 	adds r3, r5, r4
-	bl sub_080F0E34
+	bl SetMixedTVShows
 	b _080F0DF6
 	.align 2, 0
 _080F0D90: .4byte 0x03005AEC
@@ -8588,7 +8588,7 @@ _080F0DC2:
 	ldr r4, _080F0DD8
 	adds r3, r5, r4
 	adds r0, r5, #0
-	bl sub_080F0E34
+	bl SetMixedTVShows
 	b _080F0DF6
 	.align 2, 0
 _080F0DD0: .4byte 0x03005AEC
@@ -8606,7 +8606,7 @@ _080F0DDC:
 	ldr r4, _080F0E30
 	adds r3, r3, r4
 	adds r0, r5, #0
-	bl sub_080F0E34
+	bl SetMixedTVShows
 _080F0DF6:
 	ldr r5, _080F0E2C
 	ldr r0, [r5]
@@ -8634,8 +8634,8 @@ _080F0E2C: .4byte 0x03005AEC
 _080F0E30: .4byte 0x000027CC
 	thumb_func_end ReceiveTvShowsData
 
-	thumb_func_start sub_080F0E34
-sub_080F0E34: @ 0x080F0E34
+	thumb_func_start SetMixedTVShows
+SetMixedTVShows: @ 0x080F0E34
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8746,7 +8746,7 @@ _080F0ED0:
 	ldr r1, [r1]
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
-	bl sub_080F0F78
+	bl TryMixTVShow
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -8795,10 +8795,10 @@ _080F0F68:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080F0E34
+	thumb_func_end SetMixedTVShows
 
-	thumb_func_start sub_080F0F78
-sub_080F0F78: @ 0x080F0F78
+	thumb_func_start TryMixTVShow
+TryMixTVShow: @ 0x080F0F78
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r2, r2, #0x18
@@ -8913,7 +8913,7 @@ _080F1050:
 	bx r1
 	.align 2, 0
 _080F1058: .4byte 0x03001176
-	thumb_func_end sub_080F0F78
+	thumb_func_end TryMixTVShow
 
 	thumb_func_start TryMixNormalTVShow
 TryMixNormalTVShow: @ 0x080F105C
@@ -9853,7 +9853,7 @@ _080F17A8:
 	adds r2, #0x80
 	adds r3, r5, #0
 	adds r3, #0xc0
-	bl sub_080F183C
+	bl SetMixedPokeNews
 	b _080F181A
 	.align 2, 0
 _080F17C4: .4byte 0x03005AEC
@@ -9880,7 +9880,7 @@ _080F17F0:
 	adds r3, r5, #0
 	adds r3, #0xc0
 	adds r0, r5, #0
-	bl sub_080F183C
+	bl SetMixedPokeNews
 	b _080F181A
 	.align 2, 0
 _080F17FC: .4byte 0x03005AEC
@@ -9895,9 +9895,9 @@ _080F1804:
 	ldr r0, _080F1838
 	adds r3, r3, r0
 	adds r0, r5, #0
-	bl sub_080F183C
+	bl SetMixedPokeNews
 _080F181A:
-	bl sub_080F19C8
+	bl ClearInvalidPokeNews
 	bl TVShowGetFlagCount
 	adds r0, r5, #0
 	bl Free
@@ -9912,8 +9912,8 @@ _080F1834: .4byte 0x03005AEC
 _080F1838: .4byte 0x00002B50
 	thumb_func_end ReceivePokeNewsData
 
-	thumb_func_start sub_080F183C
-sub_080F183C: @ 0x080F183C
+	thumb_func_start SetMixedPokeNews
+SetMixedPokeNews: @ 0x080F183C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -9952,7 +9952,7 @@ _080F187C:
 	ldr r0, [r0]
 	ldr r0, [r0]
 	mov r1, sl
-	bl sub_080F19A8
+	bl GetPokeNewsSlotIfActive
 	ldr r1, _080F1928
 	strb r0, [r1]
 	lsls r0, r0, #0x18
@@ -9999,7 +9999,7 @@ _080F18B0:
 	mov r1, sp
 	add r1, r8
 	ldr r1, [r1]
-	bl sub_080F1934
+	bl InitTryMixPokeNewsShow
 _080F18F0:
 	adds r0, r5, #1
 	lsls r0, r0, #0x18
@@ -10035,10 +10035,10 @@ _080F1904:
 _080F1928: .4byte 0x03001176
 _080F192C: .4byte 0x03001175
 _080F1930: .4byte 0x03005E20
-	thumb_func_end sub_080F183C
+	thumb_func_end SetMixedPokeNews
 
-	thumb_func_start sub_080F1934
-sub_080F1934: @ 0x080F1934
+	thumb_func_start InitTryMixPokeNewsShow
+InitTryMixPokeNewsShow: @ 0x080F1934
 	push {lr}
 	ldr r0, [r0]
 	ldr r1, [r1]
@@ -10052,16 +10052,16 @@ sub_080F1934: @ 0x080F1934
 	ldrb r2, [r2]
 	lsls r2, r2, #0x18
 	asrs r2, r2, #0x18
-	bl sub_080F1960
+	bl TryMixPokeNewsShow
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080F1958: .4byte 0x03001176
 _080F195C: .4byte 0x03005E20
-	thumb_func_end sub_080F1934
+	thumb_func_end InitTryMixPokeNewsShow
 
-	thumb_func_start sub_080F1960
-sub_080F1960: @ 0x080F1960
+	thumb_func_start TryMixPokeNewsShow
+TryMixPokeNewsShow: @ 0x080F1960
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -10102,10 +10102,10 @@ _080F19A2:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080F1960
+	thumb_func_end TryMixPokeNewsShow
 
-	thumb_func_start sub_080F19A8
-sub_080F19A8: @ 0x080F19A8
+	thumb_func_start GetPokeNewsSlotIfActive
+GetPokeNewsSlotIfActive: @ 0x080F19A8
 	push {lr}
 	lsls r1, r1, #0x18
 	lsrs r2, r1, #0x18
@@ -10124,10 +10124,10 @@ _080F19C2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080F19A8
+	thumb_func_end GetPokeNewsSlotIfActive
 
-	thumb_func_start sub_080F19C8
-sub_080F19C8: @ 0x080F19C8
+	thumb_func_start ClearInvalidPokeNews
+ClearInvalidPokeNews: @ 0x080F19C8
 	push {r4, lr}
 	movs r4, #0
 _080F19CC:
@@ -10155,7 +10155,7 @@ _080F19E4:
 	.align 2, 0
 _080F19F8: .4byte 0x03005AEC
 _080F19FC: .4byte 0x00002B50
-	thumb_func_end sub_080F19C8
+	thumb_func_end ClearInvalidPokeNews
 
 	thumb_func_start TVShowGetFlagCount
 TVShowGetFlagCount: @ 0x080F1A00

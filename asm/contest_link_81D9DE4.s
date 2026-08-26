@@ -259,7 +259,7 @@ sub_081D99B8: @ 0x081D99B8
 	lsrs r4, r4, #0x18
 	ldr r0, _081D99D8
 	ldrb r0, [r0]
-	bl sub_080DA800
+	bl CalculateRound1Points
 	ldr r1, _081D99DC
 	ldr r2, _081D99E0
 	adds r0, r4, #0

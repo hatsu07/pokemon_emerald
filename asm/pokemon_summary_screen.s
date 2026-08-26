@@ -2654,7 +2654,7 @@ HandleInput_MoveSelect: @ 0x081C0878
 	ldr r0, _081C08C8
 	adds r2, r2, r0
 	adds r0, r4, #0
-	bl sub_081C09A4
+	bl ChangeSelectedMove
 	b _081C096E
 	.align 2, 0
 _081C08BC: .4byte 0x03005B68
@@ -2674,7 +2674,7 @@ _081C08CC:
 	adds r2, r2, r0
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081C09A4
+	bl ChangeSelectedMove
 	b _081C096E
 	.align 2, 0
 _081C08EC: .4byte 0x0203CBE8
@@ -2704,14 +2704,14 @@ _081C091C:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r5, #0
-	bl sub_081C0B28
+	bl CloseMoveSelectMode
 	b _081C096E
 	.align 2, 0
 _081C092C: .4byte 0x0203CBE8
 _081C0930: .4byte 0x000040C8
 _081C0934: .4byte 0x00FFFFFF
 _081C0938:
-	bl sub_081C0974
+	bl HasMoreThanOneMove
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -2719,7 +2719,7 @@ _081C0938:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r5, #0
-	bl sub_081C0BD0
+	bl SwitchToMovePositionSwitchMode
 	b _081C096E
 _081C0952:
 	movs r0, #0x20
@@ -2733,15 +2733,15 @@ _081C095A:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r6, #0
-	bl sub_081C0B28
+	bl CloseMoveSelectMode
 _081C096E:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 	thumb_func_end HandleInput_MoveSelect
 
-	thumb_func_start sub_081C0974
-sub_081C0974: @ 0x081C0974
+	thumb_func_start HasMoreThanOneMove
+HasMoreThanOneMove: @ 0x081C0974
 	push {lr}
 	movs r1, #1
 	ldr r0, _081C0990
@@ -2768,10 +2768,10 @@ _081C0994:
 _081C09A0:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081C0974
+	thumb_func_end HasMoreThanOneMove
 
-	thumb_func_start sub_081C09A4
-sub_081C09A4: @ 0x081C09A4
+	thumb_func_start ChangeSelectedMove
+ChangeSelectedMove: @ 0x081C09A4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2957,10 +2957,10 @@ _081C0B1A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C09A4
+	thumb_func_end ChangeSelectedMove
 
-	thumb_func_start sub_081C0B28
-sub_081C0B28: @ 0x081C0B28
+	thumb_func_start CloseMoveSelectMode
+CloseMoveSelectMode: @ 0x081C0B28
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -3027,10 +3027,10 @@ _081C0BC0: .4byte 0x000030BC
 _081C0BC4: .4byte 0x000040C6
 _081C0BC8: .4byte 0x03005B60
 _081C0BCC: .4byte 0x081BFE45
-	thumb_func_end sub_081C0B28
+	thumb_func_end CloseMoveSelectMode
 
-	thumb_func_start sub_081C0BD0
-sub_081C0BD0: @ 0x081C0BD0
+	thumb_func_start SwitchToMovePositionSwitchMode
+SwitchToMovePositionSwitchMode: @ 0x081C0BD0
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -3062,10 +3062,10 @@ _081C0C08: .4byte 0x0203CBE8
 _081C0C0C: .4byte 0x000040C6
 _081C0C10: .4byte 0x03005B60
 _081C0C14: .4byte 0x081C0C19
-	thumb_func_end sub_081C0BD0
+	thumb_func_end SwitchToMovePositionSwitchMode
 
-	thumb_func_start sub_081C0C18
-sub_081C0C18: @ 0x081C0C18
+	thumb_func_start Task_HandleInput_MovePositionSwitch
+Task_HandleInput_MovePositionSwitch: @ 0x081C0C18
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -3095,7 +3095,7 @@ sub_081C0C18: @ 0x081C0C18
 	ldr r0, _081C0C68
 	adds r2, r2, r0
 	adds r0, r4, #0
-	bl sub_081C09A4
+	bl ChangeSelectedMove
 	b _081C0CDE
 	.align 2, 0
 _081C0C5C: .4byte 0x03005B68
@@ -3115,7 +3115,7 @@ _081C0C6C:
 	adds r2, r2, r0
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081C09A4
+	bl ChangeSelectedMove
 	b _081C0CDE
 	.align 2, 0
 _081C0C8C: .4byte 0x0203CBE8
@@ -3137,7 +3137,7 @@ _081C0C94:
 	bne _081C0CC4
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_081C0CE4
+	bl ExitMovePositionSwitchMode
 	b _081C0CDE
 	.align 2, 0
 _081C0CBC: .4byte 0x0203CBE8
@@ -3145,7 +3145,7 @@ _081C0CC0: .4byte 0x000040C6
 _081C0CC4:
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_081C0CE4
+	bl ExitMovePositionSwitchMode
 	b _081C0CDE
 _081C0CCE:
 	movs r0, #2
@@ -3154,15 +3154,15 @@ _081C0CCE:
 	beq _081C0CDE
 	adds r0, r6, #0
 	movs r1, #0
-	bl sub_081C0CE4
+	bl ExitMovePositionSwitchMode
 _081C0CDE:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081C0C18
+	thumb_func_end Task_HandleInput_MovePositionSwitch
 
-	thumb_func_start sub_081C0CE4
-sub_081C0CE4: @ 0x081C0CE4
+	thumb_func_start ExitMovePositionSwitchMode
+ExitMovePositionSwitchMode: @ 0x081C0CE4
 	push {r4, r5, r6, r7, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -3279,7 +3279,7 @@ _081C0DE0: .4byte 0x0203CBE8
 _081C0DE4: .4byte 0x000040C7
 _081C0DE8: .4byte 0x03005B60
 _081C0DEC: .4byte 0x081C0879
-	thumb_func_end sub_081C0CE4
+	thumb_func_end ExitMovePositionSwitchMode
 
 	thumb_func_start SwapBoxMonMoves
 SwapBoxMonMoves: @ 0x081C0DF0
@@ -3646,7 +3646,7 @@ _081C10AE:
 	ldr r0, _081C10E4
 	adds r2, r2, r0
 	adds r0, r4, #0
-	bl sub_081C09A4
+	bl ChangeSelectedMove
 	b _081C11CE
 	.align 2, 0
 _081C10D4: .4byte 0x03005B68
@@ -3667,7 +3667,7 @@ _081C10E8:
 	adds r2, r2, r1
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081C09A4
+	bl ChangeSelectedMove
 	b _081C11CE
 	.align 2, 0
 _081C1108: .4byte 0x0203CBE8
@@ -3886,7 +3886,7 @@ _081C12A0:
 	ldr r0, _081C12E0
 	adds r2, r2, r0
 	adds r0, r4, #0
-	bl sub_081C09A4
+	bl ChangeSelectedMove
 	movs r0, #0
 	strh r0, [r4, #2]
 	b _081C149E
@@ -3911,7 +3911,7 @@ _081C12E4:
 	adds r2, r2, r1
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081C09A4
+	bl ChangeSelectedMove
 	strh r5, [r4, #2]
 	b _081C149E
 	.align 2, 0

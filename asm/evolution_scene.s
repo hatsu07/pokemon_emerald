@@ -750,7 +750,7 @@ _0813E1F4:
 	ldrb r0, [r1]
 	adds r0, #1
 	strb r0, [r1]
-	bl sub_0807ABB0
+	bl LinkTradeDrawWindow
 	b _0813E2CC
 	.align 2, 0
 _0813E24C: .4byte 0x02024640
@@ -795,7 +795,7 @@ _0813E29C:
 	movs r2, #0x10
 	movs r3, #0
 	bl BeginNormalPaletteFade
-	bl sub_0807AB9C
+	bl InitTradeSequenceBgGpuRegs
 	movs r0, #0
 	bl ShowBg
 	movs r0, #1
@@ -4426,7 +4426,7 @@ RestoreBgAfterAnim: @ 0x0814023C
 	strh r1, [r0]
 	movs r0, #1
 	movs r1, #5
-	bl sub_08038E94
+	bl GetBattleBgTemplateData
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -4435,7 +4435,7 @@ RestoreBgAfterAnim: @ 0x0814023C
 	bl SetBgAttribute
 	movs r0, #2
 	movs r1, #5
-	bl sub_08038E94
+	bl GetBattleBgTemplateData
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18

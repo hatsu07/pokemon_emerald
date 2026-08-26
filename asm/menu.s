@@ -2821,8 +2821,8 @@ _081983C8:
 _081983D8: .4byte 0x0203CA6C
 	thumb_func_end sub_081982E8
 
-	thumb_func_start sub_081983DC
-sub_081983DC: @ 0x081983DC
+	thumb_func_start HofPCTopBar_CopyToVram
+HofPCTopBar_CopyToVram: @ 0x081983DC
 	push {lr}
 	ldr r1, _081983F0
 	ldrb r0, [r1]
@@ -2835,10 +2835,10 @@ _081983EC:
 	bx r0
 	.align 2, 0
 _081983F0: .4byte 0x0203CA6C
-	thumb_func_end sub_081983DC
+	thumb_func_end HofPCTopBar_CopyToVram
 
-	thumb_func_start sub_081983F4
-sub_081983F4: @ 0x081983F4
+	thumb_func_start HofPCTopBar_Clear
+HofPCTopBar_Clear: @ 0x081983F4
 	push {r4, lr}
 	ldr r4, _08198414
 	ldrb r0, [r4]
@@ -2855,7 +2855,7 @@ _0819840C:
 	bx r0
 	.align 2, 0
 _08198414: .4byte 0x0203CA6C
-	thumb_func_end sub_081983F4
+	thumb_func_end HofPCTopBar_Clear
 
 	thumb_func_start HofPCTopBar_RemoveWindow
 HofPCTopBar_RemoveWindow: @ 0x08198418
@@ -4500,8 +4500,8 @@ PrintMenuActionGrid_TopLeft: @ 0x08199008
 	.align 2, 0
 	thumb_func_end PrintMenuActionGrid_TopLeft
 
-	thumb_func_start sub_08199068
-sub_08199068: @ 0x08199068
+	thumb_func_start InitMenuGrid
+InitMenuGrid: @ 0x08199068
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4566,10 +4566,10 @@ _081990C6:
 	bx r1
 	.align 2, 0
 _081990E0: .4byte 0x0203CA5C
-	thumb_func_end sub_08199068
+	thumb_func_end InitMenuGrid
 
-	thumb_func_start sub_081990E4
-sub_081990E4: @ 0x081990E4
+	thumb_func_start InitMenuGridDefaultCursorHeight
+InitMenuGridDefaultCursorHeight: @ 0x081990E4
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -4626,7 +4626,7 @@ sub_081990E4: @ 0x081990E4
 	mov r1, r8
 	mov r2, sl
 	ldr r3, [sp, #0x1c]
-	bl sub_08199068
+	bl InitMenuGrid
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	add sp, #0x20
@@ -4638,7 +4638,7 @@ sub_081990E4: @ 0x081990E4
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081990E4
+	thumb_func_end InitMenuGridDefaultCursorHeight
 
 	thumb_func_start sub_08199170
 sub_08199170: @ 0x08199170

@@ -461,9 +461,9 @@ sPointerTable_085DF7EC:
 	.4byte gText_Rom_5C93CC @ ROM pointer 0x085C93CC
 	.4byte ItemMenu_Show @ ROM pointer 0x081ADC45
 	.4byte gText_Rom_5C9438 @ ROM pointer 0x085C9438
-	.4byte unknown_ItemMenu_Give2 @ ROM pointer 0x081ADC99
+	.4byte ItemMenu_GiveFavorLady @ ROM pointer 0x081ADC99
 	.4byte gMenuText_Confirm_Copy_Rom_5C93BB @ ROM pointer 0x085C93BB
-	.4byte unknown_ItemMenu_Confirm2 @ ROM pointer 0x081ADCE9
+	.4byte ItemMenu_ConfirmQuizLady @ ROM pointer 0x081ADCE9
 	.4byte gBattleSetupData_085C93D0 @ ROM pointer 0x085C93D0
 	.byte 0x00, 0x00, 0x00, 0x00
 	@ ANALYSIS: RAW_RANGE offset=0x5DF864, size=0x4

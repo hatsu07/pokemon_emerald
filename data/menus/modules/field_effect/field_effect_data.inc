@@ -82,7 +82,7 @@ gFieldEffectData_08535AFC: @ 0x08535AFC
 	.4byte MAIN_RGB_WHITE
 	@ ANALYSIS: ZERO_PADDING size=0x18
 	.space 0x18, 0
-	@ pret/pokeemerald-jp direct xref for 0x08535D1C: field_effect.s: sub_080B7FCC
+	@ pret/pokeemerald-jp direct xref for 0x08535D1C: field_effect.s: LoadFieldMoveOutdoorStreaksTilemap
 	.globl gFieldEffectData_08535D1C
 gFieldEffectData_08535D1C: @ 0x08535D1C
 	@ analyzed canonical ROM range 0x08535D1C-0x08535F9B
@@ -128,7 +128,7 @@ gFieldEffectData_08535D1C: @ 0x08535D1C
 	.2byte 0x0001, 0x0001, 0x0001, 0x0002, 0x0004, 0x0001, 0x0001, 0x0001
 	.2byte 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001
 	.2byte 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001
-	@ pret/pokeemerald-jp direct xref for 0x08535F9C: field_effect.s: sub_080B8078
+	@ pret/pokeemerald-jp direct xref for 0x08535F9C: field_effect.s: FieldMoveShowMonIndoorsEffect_LoadGfx
 	.globl gFieldEffectData_08535F9C
 gFieldEffectData_08535F9C: @ 0x08535F9C
 	@ analyzed canonical ROM range 0x08535F9C-0x0853601B
@@ -142,7 +142,7 @@ gFieldEffectData_08535F9C: @ 0x08535F9C
 	.byte 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55
 	.byte 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x44, 0x44, 0x44, 0x44
 	.byte 0x44, 0x44, 0x44, 0x44, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55
-	@ pret/pokeemerald-jp direct xref for 0x0853601C: field_effect.s: sub_080B8078
+	@ pret/pokeemerald-jp direct xref for 0x0853601C: field_effect.s: FieldMoveShowMonIndoorsEffect_LoadGfx
 	.globl gFieldEffectData_0853601C
 gFieldEffectData_0853601C: @ 0x0853601C
 	@ analyzed canonical ROM range 0x0853601C-0x0853603B
@@ -150,7 +150,7 @@ gFieldEffectData_0853601C: @ 0x0853601C
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x1E20, 0x0000, 0x4A52, 0x6318, 0x7FFF, 0x726F, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x0853603C: field_effect.s: sub_080B8290
+	@ pret/pokeemerald-jp direct xref for 0x0853603C: field_effect.s: SlideIndoorBannerOnscreen
 	.globl gFieldEffectData_0853603C
 gFieldEffectData_0853603C: @ 0x0853603C
 	@ analyzed canonical ROM range 0x0853603C-0x085362BB
@@ -632,13 +632,13 @@ gFieldEffectData_08537128: @ 0x08537128
 	.4byte FieldMoveShowMonOutdoorsEffect_ShrinkBanner
 	.4byte FieldMoveShowMonOutdoorsEffect_RestoreBg
 	.4byte overworld_bg_setup_2
-	.4byte sub_080B803C
-	.4byte sub_080B8078
-	.4byte sub_080B80E4
-	.4byte sub_080B8134
-	.4byte sub_080B8164
-	.4byte sub_080B819C
-	.4byte sub_080B81BC
+	.4byte FieldMoveShowMonIndoorsEffect_Init
+	.4byte FieldMoveShowMonIndoorsEffect_LoadGfx
+	.4byte FieldMoveShowMonIndoorsEffect_SlideBannerOn
+	.4byte FieldMoveShowMonIndoorsEffect_WaitForMon
+	.4byte FieldMoveShowMonIndoorsEffect_RestoreBg
+	.4byte FieldMoveShowMonIndoorsEffect_SlideBannerOff
+	.4byte FieldMoveShowMonIndoorsEffect_End
 	.4byte SurfFieldEffect_Init
 	.4byte SurfFieldEffect_FieldMovePose
 	.4byte SurfFieldEffect_ShowMon
@@ -698,15 +698,15 @@ sPointerTable_0853723C:
 	@ semantic recovery: rodata; byte-verified against linked ROM
 
 	@ proven function-pointer table
-	.4byte sub_080B9380
-	.4byte sub_080B93AC
-	.4byte sub_080B9434
+	.4byte DestroyDeoxysRockEffect_CameraShake
+	.4byte DestroyDeoxysRockEffect_RockFragments
+	.4byte DestroyDeoxysRockEffect_WaitAndEnd
 	.byte 0x1C, 0x6E, 0x53, 0x08, 0x20, 0x00, 0x00, 0x00, 0x3C, 0x6E, 0x53, 0x08, 0x20, 0x00, 0x00, 0x00
 	.byte 0x5C, 0x6E, 0x53, 0x08, 0x20, 0x00, 0x00, 0x00, 0x7C, 0x6E, 0x53, 0x08, 0x20, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00
 	.byte 0x02, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00
 	.byte 0x68, 0x72, 0x53, 0x08, 0x70, 0x72, 0x53, 0x08, 0x78, 0x72, 0x53, 0x08, 0x80, 0x72, 0x53, 0x08
-	@ pret/pokeemerald-jp direct xref for 0x08537298: field_effect.s: sub_080B947C
+	@ pret/pokeemerald-jp direct xref for 0x08537298: field_effect.s: CreateDeoxysRockFragments
 	.globl gFieldEffectData_08537298
 gFieldEffectData_08537298: @ 0x08537298
 	@ analyzed canonical ROM range 0x08537298-0x085372AF

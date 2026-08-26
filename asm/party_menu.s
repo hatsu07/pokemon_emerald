@@ -13982,8 +13982,8 @@ _081B6C08: .4byte 0x03005B60
 _081B6C0C: .4byte 0x081B6C11
 	thumb_func_end sub_081B6B68
 
-	thumb_func_start sub_081B6C10
-sub_081B6C10: @ 0x081B6C10
+	thumb_func_start Task_DoLearnedMoveFanfareAfterText
+Task_DoLearnedMoveFanfareAfterText: @ 0x081B6C10
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -14009,10 +14009,10 @@ _081B6C36:
 _081B6C3C: .4byte 0x0000016F
 _081B6C40: .4byte 0x03005B60
 _081B6C44: .4byte 0x081B6C49
-	thumb_func_end sub_081B6C10
+	thumb_func_end Task_DoLearnedMoveFanfareAfterText
 
-	thumb_func_start sub_081B6C48
-sub_081B6C48: @ 0x081B6C48
+	thumb_func_start Task_LearnNextMoveOrClosePartyMenu
+Task_LearnNextMoveOrClosePartyMenu: @ 0x081B6C48
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -14039,7 +14039,7 @@ _081B6C70:
 	cmp r0, #1
 	bne _081B6C8C
 	adds r0, r4, #0
-	bl sub_081B7458
+	bl Task_TryLearningNextMove
 	b _081B6C9A
 	.align 2, 0
 _081B6C84: .4byte 0x03002360
@@ -14058,10 +14058,10 @@ _081B6C9A:
 	bx r0
 	.align 2, 0
 _081B6CA0: .4byte 0x02037290
-	thumb_func_end sub_081B6C48
+	thumb_func_end Task_LearnNextMoveOrClosePartyMenu
 
-	thumb_func_start sub_081B6CA4
-sub_081B6CA4: @ 0x081B6CA4
+	thumb_func_start Task_ReplaceMoveYesNo
+Task_ReplaceMoveYesNo: @ 0x081B6CA4
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -14085,10 +14085,10 @@ _081B6CC8:
 	.align 2, 0
 _081B6CD0: .4byte 0x03005B60
 _081B6CD4: .4byte 0x081B6CD9
-	thumb_func_end sub_081B6CA4
+	thumb_func_end Task_ReplaceMoveYesNo
 
-	thumb_func_start sub_081B6CD8
-sub_081B6CD8: @ 0x081B6CD8
+	thumb_func_start Task_HandleReplaceMoveYesNoInput
+Task_HandleReplaceMoveYesNoInput: @ 0x081B6CD8
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -14129,16 +14129,16 @@ _081B6D24:
 	bl PlaySE
 _081B6D2A:
 	adds r0, r4, #0
-	bl sub_081B6EE0
+	bl StopLearningMovePrompt
 _081B6D30:
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081B6CD8
+	thumb_func_end Task_HandleReplaceMoveYesNoInput
 
-	thumb_func_start sub_081B6D38
-sub_081B6D38: @ 0x081B6D38
+	thumb_func_start Task_ShowSummaryScreenToForgetMove
+Task_ShowSummaryScreenToForgetMove: @ 0x081B6D38
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -14160,10 +14160,10 @@ _081B6D58:
 	.align 2, 0
 _081B6D60: .4byte 0x0203CB90
 _081B6D64: .4byte 0x081B6D69
-	thumb_func_end sub_081B6D38
+	thumb_func_end Task_ShowSummaryScreenToForgetMove
 
-	thumb_func_start sub_081B6D68
-sub_081B6D68: @ 0x081B6D68
+	thumb_func_start CB2_ShowSummaryScreenToForgetMove
+CB2_ShowSummaryScreenToForgetMove: @ 0x081B6D68
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _081B6D90
@@ -14187,10 +14187,10 @@ _081B6D90: .4byte 0x02024190
 _081B6D94: .4byte 0x0203CB94
 _081B6D98: .4byte 0x0202418D
 _081B6D9C: .4byte 0x081B6DA1
-	thumb_func_end sub_081B6D68
+	thumb_func_end CB2_ShowSummaryScreenToForgetMove
 
-	thumb_func_start sub_081B6DA0
-sub_081B6DA0: @ 0x081B6DA0
+	thumb_func_start CB2_ReturnToPartyMenuWhileLearningMove
+CB2_ReturnToPartyMenuWhileLearningMove: @ 0x081B6DA0
 	push {lr}
 	sub sp, #0xc
 	movs r0, #0x7f
@@ -14211,10 +14211,10 @@ sub_081B6DA0: @ 0x081B6DA0
 	.align 2, 0
 _081B6DC4: .4byte 0x081B6DCD
 _081B6DC8: .4byte 0x0203CB94
-	thumb_func_end sub_081B6DA0
+	thumb_func_end CB2_ReturnToPartyMenuWhileLearningMove
 
-	thumb_func_start sub_081B6DCC
-sub_081B6DCC: @ 0x081B6DCC
+	thumb_func_start Task_ReturnToPartyMenuWhileLearningMove
+Task_ReturnToPartyMenuWhileLearningMove: @ 0x081B6DCC
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -14231,21 +14231,21 @@ sub_081B6DCC: @ 0x081B6DCC
 	cmp r0, #4
 	beq _081B6DF8
 	adds r0, r4, #0
-	bl sub_081B6E04
+	bl DisplayPartyMenuForgotMoveMessage
 	b _081B6DFE
 	.align 2, 0
 _081B6DF4: .4byte 0x02037C74
 _081B6DF8:
 	adds r0, r5, #0
-	bl sub_081B6EE0
+	bl StopLearningMovePrompt
 _081B6DFE:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081B6DCC
+	thumb_func_end Task_ReturnToPartyMenuWhileLearningMove
 
-	thumb_func_start sub_081B6E04
-sub_081B6E04: @ 0x081B6E04
+	thumb_func_start DisplayPartyMenuForgotMoveMessage
+DisplayPartyMenuForgotMoveMessage: @ 0x081B6E04
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	lsls r6, r6, #0x18
@@ -14298,10 +14298,10 @@ _081B6E74: .4byte 0x082EACC4
 _081B6E78: .4byte 0x085C9E35
 _081B6E7C: .4byte 0x03005B60
 _081B6E80: .4byte 0x081B6E85
-	thumb_func_end sub_081B6E04
+	thumb_func_end DisplayPartyMenuForgotMoveMessage
 
-	thumb_func_start sub_081B6E84
-sub_081B6E84: @ 0x081B6E84
+	thumb_func_start Task_PartyMenuReplaceMove
+Task_PartyMenuReplaceMove: @ 0x081B6E84
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -14341,10 +14341,10 @@ _081B6ED0:
 	.align 2, 0
 _081B6ED8: .4byte 0x0203CB94
 _081B6EDC: .4byte 0x02024190
-	thumb_func_end sub_081B6E84
+	thumb_func_end Task_PartyMenuReplaceMove
 
-	thumb_func_start sub_081B6EE0
-sub_081B6EE0: @ 0x081B6EE0
+	thumb_func_start StopLearningMovePrompt
+StopLearningMovePrompt: @ 0x081B6EE0
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -14384,10 +14384,10 @@ _081B6F34: .4byte 0x02021C7C
 _081B6F38: .4byte 0x085C9DF2
 _081B6F3C: .4byte 0x03005B60
 _081B6F40: .4byte 0x081B6F45
-	thumb_func_end sub_081B6EE0
+	thumb_func_end StopLearningMovePrompt
 
-	thumb_func_start sub_081B6F44
-sub_081B6F44: @ 0x081B6F44
+	thumb_func_start Task_StopLearningMoveYesNo
+Task_StopLearningMoveYesNo: @ 0x081B6F44
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -14411,7 +14411,7 @@ _081B6F68:
 	.align 2, 0
 _081B6F70: .4byte 0x03005B60
 _081B6F74: .4byte 0x081B6F79
-	thumb_func_end sub_081B6F44
+	thumb_func_end Task_StopLearningMoveYesNo
 
 	thumb_func_start sub_081B6F78
 sub_081B6F78: @ 0x081B6F78
@@ -14549,7 +14549,7 @@ sub_081B7090: @ 0x081B7090
 	cmp r0, #1
 	beq _081B70A8
 	adds r0, r4, #0
-	bl sub_081B7458
+	bl Task_TryLearningNextMove
 _081B70A8:
 	pop {r4}
 	pop {r0}
@@ -14969,7 +14969,7 @@ _081B7418:
 _081B7420: .4byte 0x0000FFFF
 _081B7424:
 	adds r0, r5, #0
-	bl sub_081B74BC
+	bl PartyMenuTryEvolution
 	b _081B7452
 _081B742C:
 	adds r0, r5, #0
@@ -14996,8 +14996,8 @@ _081B7452:
 	bx r0
 	thumb_func_end Task_TryLearnNewMoves
 
-	thumb_func_start sub_081B7458
-sub_081B7458: @ 0x081B7458
+	thumb_func_start Task_TryLearningNextMove
+Task_TryLearningNextMove: @ 0x081B7458
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -15033,7 +15033,7 @@ _081B7494:
 _081B749C: .4byte 0x0000FFFF
 _081B74A0:
 	adds r0, r4, #0
-	bl sub_081B74BC
+	bl PartyMenuTryEvolution
 	b _081B74B6
 _081B74A8:
 	adds r0, r4, #0
@@ -15046,10 +15046,10 @@ _081B74B6:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081B7458
+	thumb_func_end Task_TryLearningNextMove
 
-	thumb_func_start sub_081B74BC
-sub_081B74BC: @ 0x081B74BC
+	thumb_func_start PartyMenuTryEvolution
+PartyMenuTryEvolution: @ 0x081B74BC
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -15099,7 +15099,7 @@ _081B751A:
 	.align 2, 0
 _081B7520: .4byte 0x03005B60
 _081B7524: .4byte 0x081B6435
-	thumb_func_end sub_081B74BC
+	thumb_func_end PartyMenuTryEvolution
 
 	thumb_func_start sub_081B7528
 sub_081B7528: @ 0x081B7528

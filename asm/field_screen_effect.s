@@ -257,7 +257,7 @@ _080AEAC8:
 	beq _080AEAF8
 	b _080AEB0A
 _080AEACE:
-	bl sub_080B27FC
+	bl CreateTask_ReestablishCableClubLink
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4, #0xa]
@@ -1259,7 +1259,7 @@ _080AF2AE:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080AF2E4
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 _080AF2C4:
 	ldrh r0, [r4]
 	adds r0, #1

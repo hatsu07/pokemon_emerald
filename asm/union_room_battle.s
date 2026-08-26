@@ -1342,7 +1342,7 @@ sub_08019EF4: @ 0x08019EF4
 	ldr r1, [r5]
 	adds r1, #0x60
 	strb r0, [r1]
-	bl sub_08013748
+	bl CreateTask_ListenToWireless
 	ldr r1, [r5]
 	adds r1, #0x61
 	strb r0, [r1]
@@ -2554,7 +2554,7 @@ _0801A97A:
 _0801A9AC: .4byte 0x0202207C
 _0801A9B0: .4byte 0x03002360
 _0801A9B4:
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 	ldr r4, _0801A9D8
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18

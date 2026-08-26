@@ -3220,8 +3220,8 @@ _0800D1D8: .4byte 0x0000057A
 _0800D1DC: .4byte 0x0000057B
 	thumb_func_end RfuRecvQueue_Reset
 
-	thumb_func_start sub_0800D1E0
-sub_0800D1E0: @ 0x0800D1E0
+	thumb_func_start RfuSendQueue_Reset
+RfuSendQueue_Reset: @ 0x0800D1E0
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r1, #0
@@ -3268,10 +3268,10 @@ _0800D1F6:
 _0800D230: .4byte 0x00000231
 _0800D234: .4byte 0x00000232
 _0800D238: .4byte 0x00000233
-	thumb_func_end sub_0800D1E0
+	thumb_func_end RfuSendQueue_Reset
 
-	thumb_func_start sub_0800D23C
-sub_0800D23C: @ 0x0800D23C
+	thumb_func_start RfuUnusedQueue_Reset
+RfuUnusedQueue_Reset: @ 0x0800D23C
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r1, #0
@@ -3316,7 +3316,7 @@ _0800D24E:
 _0800D288: .4byte 0x00000201
 _0800D28C: .4byte 0x00000202
 _0800D290: .4byte 0x00000203
-	thumb_func_end sub_0800D23C
+	thumb_func_end RfuUnusedQueue_Reset
 
 	thumb_func_start sub_0800D294
 sub_0800D294: @ 0x0800D294
@@ -3603,8 +3603,8 @@ _0800D4A0: .4byte 0x0000057A
 _0800D4A4: .4byte 0x04000208
 	thumb_func_end sub_0800D3F4
 
-	thumb_func_start sub_0800D4A8
-sub_0800D4A8: @ 0x0800D4A8
+	thumb_func_start RfuSendQueue_Dequeue
+RfuSendQueue_Dequeue: @ 0x0800D4A8
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -3675,10 +3675,10 @@ _0800D520:
 _0800D528: .4byte 0x04000208
 _0800D52C: .4byte 0x00000231
 _0800D530: .4byte 0x00000232
-	thumb_func_end sub_0800D4A8
+	thumb_func_end RfuSendQueue_Dequeue
 
-	thumb_func_start sub_0800D534
-sub_0800D534: @ 0x0800D534
+	thumb_func_start RfuBackupQueue_Enqueue
+RfuBackupQueue_Enqueue: @ 0x0800D534
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r4, r1, #0
@@ -3730,7 +3730,7 @@ _0800D58C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0800D534
+	thumb_func_end RfuBackupQueue_Enqueue
 
 	thumb_func_start RfuBackupQueue_Dequeue
 RfuBackupQueue_Dequeue: @ 0x0800D594
@@ -4877,7 +4877,7 @@ _0800DD7E:
 	ldr r1, _0800DE40
 	movs r2, #4
 	bl CpuSet
-	bl sub_08011564
+	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -5302,7 +5302,7 @@ _0800E10E:
 	ldr r0, _0800E178
 	adds r4, r4, r0
 	adds r0, r4, #0
-	bl sub_0800D1E0
+	bl RfuSendQueue_Reset
 	strh r5, [r7]
 	ldr r1, _0800E17C
 	ldr r2, _0800E180
@@ -5492,8 +5492,8 @@ _0800E2EC:
 	strb r0, [r1]
 	ldr r0, _0800E334
 	bl rfu_LMAN_setMSCCallback
-	bl sub_0800E578
-	bl sub_0800E5C0
+	bl InitChildRecvBuffers
+	bl InitParentSendData
 	movs r0, #0x14
 	strh r0, [r4, #4]
 	ldr r1, _0800E338
@@ -5805,8 +5805,8 @@ _0800E570: .4byte 0x020227FC
 _0800E574: .4byte 0x0801034D
 	thumb_func_end Task_ChildSearchForParent
 
-	thumb_func_start sub_0800E578
-sub_0800E578: @ 0x0800E578
+	thumb_func_start InitChildRecvBuffers
+InitChildRecvBuffers: @ 0x0800E578
 	push {r4, r5, lr}
 	ldr r0, _0800E5B8
 	ldrb r5, [r0]
@@ -5841,10 +5841,10 @@ _0800E5A4:
 	.align 2, 0
 _0800E5B8: .4byte 0x030041E0
 _0800E5BC: .4byte 0x030050B4
-	thumb_func_end sub_0800E578
+	thumb_func_end InitChildRecvBuffers
 
-	thumb_func_start sub_0800E5C0
-sub_0800E5C0: @ 0x0800E5C0
+	thumb_func_start InitParentSendData
+InitParentSendData: @ 0x0800E5C0
 	push {r4, r5, r6, lr}
 	ldr r0, _0800E5FC
 	ldrb r5, [r0]
@@ -5875,7 +5875,7 @@ sub_0800E5C0: @ 0x0800E5C0
 _0800E5FC: .4byte 0x030041E0
 _0800E600: .4byte 0x030059DF
 _0800E604: .4byte 0xFFFFF6C1
-	thumb_func_end sub_0800E5C0
+	thumb_func_end InitParentSendData
 
 	thumb_func_start sub_0800E608
 sub_0800E608: @ 0x0800E608
@@ -5888,7 +5888,7 @@ sub_0800E608: @ 0x0800E608
 	ands r0, r1
 	cmp r0, #0x54
 	bne _0800E63C
-	bl sub_08011564
+	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #4
@@ -6032,8 +6032,8 @@ _0800E770:
 	bl rfu_LMAN_setMSCCallback
 	movs r0, #1
 	bl UpdateGameData_GroupLockedIn
-	bl sub_0800E578
-	bl sub_0800E5C0
+	bl InitChildRecvBuffers
+	bl InitParentSendData
 	movs r0, #0x14
 	strh r0, [r6, #4]
 	ldr r1, _0800E7C8
@@ -6065,8 +6065,8 @@ _0800E7C8: .4byte 0x03005B60
 _0800E7CC: .4byte 0x0801034D
 	thumb_func_end sub_0800E608
 
-	thumb_func_start sub_0800E7D0
-sub_0800E7D0: @ 0x0800E7D0
+	thumb_func_start LinkRfu_CreateConnectionAsParent
+LinkRfu_CreateConnectionAsParent: @ 0x0800E7D0
 	push {lr}
 	ldr r3, _0800E7E4
 	movs r0, #1
@@ -6077,16 +6077,16 @@ sub_0800E7D0: @ 0x0800E7D0
 	bx r0
 	.align 2, 0
 _0800E7E4: .4byte 0x082C0430
-	thumb_func_end sub_0800E7D0
+	thumb_func_end LinkRfu_CreateConnectionAsParent
 
-	thumb_func_start sub_0800E7E8
-sub_0800E7E8: @ 0x0800E7E8
+	thumb_func_start LinkRfu_StopManagerBeforeEnteringChat
+LinkRfu_StopManagerBeforeEnteringChat: @ 0x0800E7E8
 	push {lr}
 	movs r0, #0
 	bl rfu_LMAN_stopManager
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0800E7E8
+	thumb_func_end LinkRfu_StopManagerBeforeEnteringChat
 
 	thumb_func_start MSCCallback_Child
 MSCCallback_Child: @ 0x0800E7F4
@@ -6552,11 +6552,11 @@ _0800EB3A:
 	adds r4, r5, #0
 	adds r4, #0x4c
 	adds r1, r4, #0
-	bl sub_0800D4A8
+	bl RfuSendQueue_Dequeue
 	ldr r1, _0800EB70
 	adds r0, r5, r1
 	adds r1, r4, #0
-	bl sub_0800D534
+	bl RfuBackupQueue_Enqueue
 _0800EB60:
 	pop {r4, r5}
 	pop {r0}
@@ -7166,7 +7166,7 @@ _0800EFD4:
 	orrs r0, r1
 	bl rfu_REQ_disconnect
 	bl rfu_waitREQComplete
-	bl sub_08011564
+	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -7471,7 +7471,7 @@ rfu_func_080F97B8: @ 0x0800F254
 	strh r0, [r3]
 	movs r0, #0xbe
 	lsls r0, r0, #8
-	bl sub_0800F7F8
+	bl RfuPrepareSendBuffer
 _0800F286:
 	pop {r0}
 	bx r0
@@ -7550,7 +7550,7 @@ Rfu_BerryBlenderSendHeldKeys: @ 0x0800F304
 	push {lr}
 	movs r0, #0x88
 	lsls r0, r0, #7
-	bl sub_0800F7F8
+	bl RfuPrepareSendBuffer
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -7966,7 +7966,7 @@ _0800F62C:
 	ldrh r0, [r0]
 	strb r0, [r7, #0xd]
 	ldrh r0, [r4]
-	bl sub_080104E8
+	bl ClearSelectedLinkPlayerIds
 	b _0800F6EC
 	.align 2, 0
 _0800F640: .4byte 0x030050A0
@@ -7979,7 +7979,7 @@ _0800F658: .4byte 0x03003130
 _0800F65C:
 	movs r0, #0xee
 	lsls r0, r0, #8
-	bl sub_0800F7F8
+	bl RfuPrepareSendBuffer
 	ldr r1, _0800F684
 	ldr r3, _0800F688
 	adds r0, r5, r3
@@ -8022,7 +8022,7 @@ _0800F694:
 	adds r0, r4, r2
 	strb r1, [r0]
 	ldrh r0, [r3]
-	bl sub_080104E8
+	bl ClearSelectedLinkPlayerIds
 	b _0800F6EC
 	.align 2, 0
 _0800F6C4: .4byte 0x030050A0
@@ -8203,8 +8203,8 @@ _0800F7E2:
 _0800F7F4: .4byte 0x030050A0
 	thumb_func_end Rfu_GetBlockReceivedStatus
 
-	thumb_func_start sub_0800F7F8
-sub_0800F7F8: @ 0x0800F7F8
+	thumb_func_start RfuPrepareSendBuffer
+RfuPrepareSendBuffer: @ 0x0800F7F8
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -8367,17 +8367,17 @@ _0800F92A:
 	bx r0
 	.align 2, 0
 _0800F930: .4byte 0x03005B08
-	thumb_func_end sub_0800F7F8
+	thumb_func_end RfuPrepareSendBuffer
 
-	thumb_func_start sub_0800F934
-sub_0800F934: @ 0x0800F934
+	thumb_func_start Rfu_SendPacket
+Rfu_SendPacket: @ 0x0800F934
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0800F960
 	ldrh r0, [r0]
 	cmp r0, #0
 	bne _0800F95A
-	bl sub_08011570
+	bl RfuHasErrored
 	cmp r0, #0
 	bne _0800F95A
 	ldr r0, _0800F964
@@ -8386,7 +8386,7 @@ sub_0800F934: @ 0x0800F934
 	bl memcpy
 	movs r0, #0xbc
 	lsls r0, r0, #6
-	bl sub_0800F7F8
+	bl RfuPrepareSendBuffer
 _0800F95A:
 	pop {r4}
 	pop {r0}
@@ -8394,7 +8394,7 @@ _0800F95A:
 	.align 2, 0
 _0800F960: .4byte 0x030031B0
 _0800F964: .4byte 0x03005192
-	thumb_func_end sub_0800F934
+	thumb_func_end Rfu_SendPacket
 
 	thumb_func_start sub_0800F968
 sub_0800F968: @ 0x0800F968
@@ -8486,7 +8486,7 @@ _0800FA1A:
 _0800FA1C:
 	movs r0, #0x88
 	lsls r0, r0, #8
-	bl sub_0800F7F8
+	bl RfuPrepareSendBuffer
 	ldr r0, _0800FA44
 	ldr r1, _0800FA48
 	str r1, [r0]
@@ -8517,7 +8517,7 @@ rfufunc_80F9F44: @ 0x0800FA4C
 	movs r5, #0x88
 	lsls r5, r5, #8
 	adds r0, r5, #0
-	bl sub_0800F7F8
+	bl RfuPrepareSendBuffer
 	ldr r4, _0800FA80
 	ldrb r0, [r4, #0xc]
 	cmp r0, #1
@@ -8739,7 +8739,7 @@ Rfu_SendBlockRequest: @ 0x0800FC00
 	strb r0, [r1]
 	movs r0, #0xa1
 	lsls r0, r0, #8
-	bl sub_0800F7F8
+	bl RfuPrepareSendBuffer
 	movs r0, #1
 	pop {r1}
 	bx r1
@@ -8907,7 +8907,7 @@ SendReadyCloseLink: @ 0x0800FD2C
 	bne _0800FD50
 	movs r0, #0xbe
 	lsls r0, r0, #7
-	bl sub_0800F7F8
+	bl RfuPrepareSendBuffer
 	ldr r0, _0800FD60
 	str r0, [r4]
 _0800FD50:
@@ -8987,7 +8987,7 @@ SendReadyExitStandbyUntilAllReady: @ 0x0800FDB8
 	bls _0800FDE6
 	movs r0, #0xcc
 	lsls r0, r0, #7
-	bl sub_0800F7F8
+	bl RfuPrepareSendBuffer
 	strh r4, [r5]
 _0800FDE6:
 	bl GetLinkPlayerCount
@@ -9065,7 +9065,7 @@ LinkLeaderReadyToExitStandby: @ 0x0800FE58
 	bne _0800FE7A
 	movs r0, #0xcc
 	lsls r0, r0, #7
-	bl sub_0800F7F8
+	bl RfuPrepareSendBuffer
 	ldr r0, _0800FE8C
 	str r0, [r4]
 _0800FE7A:
@@ -9098,7 +9098,7 @@ Rfu_LinkStandby: @ 0x0800FE90
 	bne _0800FF1E
 	movs r0, #0xcc
 	lsls r0, r0, #7
-	bl sub_0800F7F8
+	bl RfuPrepareSendBuffer
 	ldr r0, _0800FEC8
 	b _0800FF1C
 	.align 2, 0
@@ -9145,7 +9145,7 @@ _0800FEFA:
 	bne _0800FF1E
 	movs r0, #0xcc
 	lsls r0, r0, #7
-	bl sub_0800F7F8
+	bl RfuPrepareSendBuffer
 	ldr r0, _0800FF30
 _0800FF1C:
 	str r0, [r4]
@@ -9731,8 +9731,8 @@ _08010344:
 	bx r1
 	thumb_func_end GetJoinGroupStatus
 
-	thumb_func_start sub_0801034C
-sub_0801034C: @ 0x0801034C
+	thumb_func_start Task_PlayerExchange
+Task_PlayerExchange: @ 0x0801034C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -9805,14 +9805,14 @@ _080103CC:
 	beq _080103E8
 	movs r0, #0xf0
 	lsls r0, r0, #7
-	bl sub_0800F7F8
+	bl RfuPrepareSendBuffer
 	b _080103F0
 	.align 2, 0
 _080103E4: .4byte 0x030031C4
 _080103E8:
 	movs r0, #0xee
 	lsls r0, r0, #7
-	bl sub_0800F7F8
+	bl RfuPrepareSendBuffer
 _080103F0:
 	ldr r0, _08010400
 	adds r1, r7, r6
@@ -9851,7 +9851,7 @@ _0801041C:
 	strb r0, [r1]
 	movs r0, #0xa1
 	lsls r0, r0, #8
-	bl sub_0800F7F8
+	bl RfuPrepareSendBuffer
 	b _08010448
 _0801043E:
 	bl AreAllPlayersFinishedReceiving
@@ -9939,10 +9939,10 @@ _080104D4:
 _080104DC: .4byte 0x030031C4
 _080104E0: .4byte 0x0000099E
 _080104E4: .4byte 0x0000099D
-	thumb_func_end sub_0801034C
+	thumb_func_end Task_PlayerExchange
 
-	thumb_func_start sub_080104E8
-sub_080104E8: @ 0x080104E8
+	thumb_func_start ClearSelectedLinkPlayerIds
+ClearSelectedLinkPlayerIds: @ 0x080104E8
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
@@ -9967,7 +9967,7 @@ _08010504:
 	bx r0
 	.align 2, 0
 _08010510: .4byte 0x03005A36
-	thumb_func_end sub_080104E8
+	thumb_func_end ClearSelectedLinkPlayerIds
 
 	thumb_func_start sub_08010514
 sub_08010514: @ 0x08010514
@@ -10121,7 +10121,7 @@ _0801063E:
 	bl ResetBlockReceivedFlag
 	movs r0, #0xf0
 	lsls r0, r0, #7
-	bl sub_0800F7F8
+	bl RfuPrepareSendBuffer
 	b _0801073A
 	.align 2, 0
 _08010650: .4byte 0x030031B0
@@ -10463,7 +10463,7 @@ _080108D4:
 	adds r0, r5, r1
 	ldrb r0, [r0]
 	adds r6, r0, #0
-	bl sub_08011564
+	bl RfuGetStatus
 	movs r3, #0
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -12108,20 +12108,20 @@ RfuSetStatus: @ 0x08011554
 _08011560: .4byte 0x030050A0
 	thumb_func_end RfuSetStatus
 
-	thumb_func_start sub_08011564
-sub_08011564: @ 0x08011564
+	thumb_func_start RfuGetStatus
+RfuGetStatus: @ 0x08011564
 	ldr r0, _0801156C
 	adds r0, #0xf1
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
 _0801156C: .4byte 0x030050A0
-	thumb_func_end sub_08011564
+	thumb_func_end RfuGetStatus
 
-	thumb_func_start sub_08011570
-sub_08011570: @ 0x08011570
+	thumb_func_start RfuHasErrored
+RfuHasErrored: @ 0x08011570
 	push {lr}
-	bl sub_08011564
+	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	subs r0, #1
@@ -12135,7 +12135,7 @@ _08011586:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08011570
+	thumb_func_end RfuHasErrored
 
 	thumb_func_start GetRfuRecvQueueLength
 GetRfuRecvQueueLength: @ 0x0801158C
@@ -12616,7 +12616,7 @@ sub_08011918: @ 0x08011918
 	bne _08011968
 	movs r0, #0xed
 	lsls r0, r0, #8
-	bl sub_0800F7F8
+	bl RfuPrepareSendBuffer
 	ldr r1, _08011978
 	lsls r0, r4, #2
 	adds r0, r0, r4

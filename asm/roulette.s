@@ -5421,8 +5421,8 @@ _08142F00: .4byte gRouletteData_085970BC
 _08142F04: .4byte gRouletteData_0859711C
 	thumb_func_end CreateGridSprites
 
-	thumb_func_start unref_sub_8142E3C
-unref_sub_8142E3C: @ 0x08142F08
+	thumb_func_start DestroyGridSprites
+DestroyGridSprites: @ 0x08142F08
 	push {r4, lr}
 	movs r4, #0
 _08142F0C:
@@ -5448,7 +5448,7 @@ _08142F0C:
 	.align 2, 0
 _08142F34: .4byte 0x0203A854
 _08142F38: .4byte 0x020205AC
-	thumb_func_end unref_sub_8142E3C
+	thumb_func_end DestroyGridSprites
 
 	thumb_func_start ShowHideGridIcons
 ShowHideGridIcons: @ 0x08142F3C

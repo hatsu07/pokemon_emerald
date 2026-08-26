@@ -654,7 +654,7 @@ sp106_CreateStartMenu: @ 0x080E16E0
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081990E4
+	bl InitMenuGridDefaultCursorHeight
 	ldrb r0, [r5, #0x14]
 	movs r1, #3
 	bl CopyWindowToVram

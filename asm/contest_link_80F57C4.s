@@ -1852,7 +1852,7 @@ sub_080F6F40: @ 0x080F6F40
 	bne _080F6F92
 	ldr r0, _080F6F7C
 	bl sub_080F78E8
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 	ldr r0, _080F6F80
 	str r0, [r4]
 	b _080F6F92
@@ -5026,7 +5026,7 @@ sub_080F87C0: @ 0x080F87C0
 	ldrb r1, [r1]
 	bl sub_080DA330
 	ldrb r0, [r4]
-	bl sub_080DA800
+	bl CalculateRound1Points
 _080F87EE:
 	ldr r0, _080F8808
 	strh r5, [r0]
@@ -5942,7 +5942,7 @@ _080F8EFC:
 	strb r0, [r1]
 	ldr r0, _080F8F30
 	ldrb r0, [r0]
-	bl sub_080DA800
+	bl CalculateRound1Points
 	ldr r1, _080F8F34
 	ldr r2, _080F8F38
 	adds r0, r6, #0
@@ -6084,7 +6084,7 @@ sub_080F901C: @ 0x080F901C
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
-	bl sub_0800A7F8
+	bl SetCloseLinkCallback
 	ldr r1, _080F903C
 	lsls r0, r4, #2
 	adds r0, r0, r4
