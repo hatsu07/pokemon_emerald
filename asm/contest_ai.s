@@ -1028,8 +1028,8 @@ _08156954:
 	bx r0
 	thumb_func_end ContestAICmd_if_user_condition_not_eq
 
-	thumb_func_start ContestAICmd_unk_15
-ContestAICmd_unk_15: @ 0x08156958
+	thumb_func_start ContestAICmd_get_points
+ContestAICmd_get_points: @ 0x08156958
 	ldr r0, _0815697C
 	ldr r0, [r0]
 	ldr r3, [r0, #0xc]
@@ -1051,12 +1051,12 @@ ContestAICmd_unk_15: @ 0x08156958
 	.align 2, 0
 _0815697C: .4byte 0x02039BD4
 _08156980: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_15
+	thumb_func_end ContestAICmd_get_points
 
-	thumb_func_start ContestAICmd_unk_1B
-ContestAICmd_unk_1B: @ 0x08156984
+	thumb_func_start ContestAICmd_if_preliminary_points_less_than
+ContestAICmd_if_preliminary_points_less_than: @ 0x08156984
 	push {r4, r5, lr}
-	bl ContestAICmd_unk_15
+	bl ContestAICmd_get_points
 	ldr r0, _081569C0
 	ldr r0, [r0]
 	ldr r2, [r0, #0xc]
@@ -1095,12 +1095,12 @@ _081569CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end ContestAICmd_unk_1B
+	thumb_func_end ContestAICmd_if_preliminary_points_less_than
 
-	thumb_func_start ContestAICmd_unk_17
-ContestAICmd_unk_17: @ 0x081569D4
+	thumb_func_start ContestAICmd_if_points_more_than
+ContestAICmd_if_points_more_than: @ 0x081569D4
 	push {r4, r5, lr}
-	bl ContestAICmd_unk_15
+	bl ContestAICmd_get_points
 	ldr r0, _08156A10
 	ldr r0, [r0]
 	ldr r2, [r0, #0xc]
@@ -1139,12 +1139,12 @@ _08156A1C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end ContestAICmd_unk_17
+	thumb_func_end ContestAICmd_if_points_more_than
 
-	thumb_func_start ContestAICmd_unk_18
-ContestAICmd_unk_18: @ 0x08156A24
+	thumb_func_start ContestAICmd_if_points_eq
+ContestAICmd_if_points_eq: @ 0x08156A24
 	push {r4, r5, lr}
-	bl ContestAICmd_unk_15
+	bl ContestAICmd_get_points
 	ldr r0, _08156A60
 	ldr r0, [r0]
 	ldr r2, [r0, #0xc]
@@ -1183,12 +1183,12 @@ _08156A6C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end ContestAICmd_unk_18
+	thumb_func_end ContestAICmd_if_points_eq
 
-	thumb_func_start ContestAICmd_unk_1E
-ContestAICmd_unk_1E: @ 0x08156A74
+	thumb_func_start ContestAICmd_if_preliminary_points_not_eq
+ContestAICmd_if_preliminary_points_not_eq: @ 0x08156A74
 	push {r4, r5, lr}
-	bl ContestAICmd_unk_15
+	bl ContestAICmd_get_points
 	ldr r0, _08156AB0
 	ldr r0, [r0]
 	ldr r2, [r0, #0xc]
@@ -1227,10 +1227,10 @@ _08156ABC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end ContestAICmd_unk_1E
+	thumb_func_end ContestAICmd_if_preliminary_points_not_eq
 
-	thumb_func_start ContestAICmd_unk_1A
-ContestAICmd_unk_1A: @ 0x08156AC4
+	thumb_func_start ContestAICmd_get_preliminary_points
+ContestAICmd_get_preliminary_points: @ 0x08156AC4
 	ldr r0, _08156AE4
 	ldr r0, [r0]
 	ldr r2, [r0, #0xc]
@@ -1251,12 +1251,12 @@ ContestAICmd_unk_1A: @ 0x08156AC4
 _08156AE4: .4byte 0x02039BD4
 _08156AE8: .4byte 0x02039BA0
 _08156AEC: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_1A
+	thumb_func_end ContestAICmd_get_preliminary_points
 
-	thumb_func_start ContestAICmd_unk_16
-ContestAICmd_unk_16: @ 0x08156AF0
+	thumb_func_start ContestAICmd_if_points_less_than
+ContestAICmd_if_points_less_than: @ 0x08156AF0
 	push {r4, r5, lr}
-	bl ContestAICmd_unk_1A
+	bl ContestAICmd_get_preliminary_points
 	ldr r0, _08156B2C
 	ldr r0, [r0]
 	ldr r2, [r0, #0xc]
@@ -1295,12 +1295,12 @@ _08156B38:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end ContestAICmd_unk_16
+	thumb_func_end ContestAICmd_if_points_less_than
 
-	thumb_func_start ContestAICmd_unk_1C
-ContestAICmd_unk_1C: @ 0x08156B40
+	thumb_func_start ContestAICmd_if_preliminary_points_more_than
+ContestAICmd_if_preliminary_points_more_than: @ 0x08156B40
 	push {r4, r5, lr}
-	bl ContestAICmd_unk_1A
+	bl ContestAICmd_get_preliminary_points
 	ldr r0, _08156B7C
 	ldr r0, [r0]
 	ldr r2, [r0, #0xc]
@@ -1339,12 +1339,12 @@ _08156B88:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end ContestAICmd_unk_1C
+	thumb_func_end ContestAICmd_if_preliminary_points_more_than
 
-	thumb_func_start ContestAICmd_unk_1D
-ContestAICmd_unk_1D: @ 0x08156B90
+	thumb_func_start ContestAICmd_if_preliminary_points_eq
+ContestAICmd_if_preliminary_points_eq: @ 0x08156B90
 	push {r4, r5, lr}
-	bl ContestAICmd_unk_1A
+	bl ContestAICmd_get_preliminary_points
 	ldr r0, _08156BCC
 	ldr r0, [r0]
 	ldr r2, [r0, #0xc]
@@ -1383,12 +1383,12 @@ _08156BD8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end ContestAICmd_unk_1D
+	thumb_func_end ContestAICmd_if_preliminary_points_eq
 
-	thumb_func_start ContestAICmd_unk_19
-ContestAICmd_unk_19: @ 0x08156BE0
+	thumb_func_start ContestAICmd_if_points_not_eq
+ContestAICmd_if_points_not_eq: @ 0x08156BE0
 	push {r4, r5, lr}
-	bl ContestAICmd_unk_1A
+	bl ContestAICmd_get_preliminary_points
 	ldr r0, _08156C1C
 	ldr r0, [r0]
 	ldr r2, [r0, #0xc]
@@ -1427,7 +1427,7 @@ _08156C28:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end ContestAICmd_unk_19
+	thumb_func_end ContestAICmd_if_points_not_eq
 
 	thumb_func_start ContestAICmd_get_contest_type
 ContestAICmd_get_contest_type: @ 0x08156C30
@@ -2050,8 +2050,8 @@ _081570A8:
 _081570AC: .4byte 0x0203A804
 	thumb_func_end ContestAICmd_if_most_appealing_move
 
-	thumb_func_start ContestAICmd_unk_2F
-ContestAICmd_unk_2F: @ 0x081570B0
+	thumb_func_start ContestAICmd_check_most_jamming_move
+ContestAICmd_check_most_jamming_move: @ 0x081570B0
 	push {r4, r5, r6, r7, lr}
 	ldr r2, _08157110
 	ldr r5, _08157114
@@ -2122,12 +2122,12 @@ _0815712A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end ContestAICmd_unk_2F
+	thumb_func_end ContestAICmd_check_most_jamming_move
 
-	thumb_func_start ContestAICmd_unk_30
-ContestAICmd_unk_30: @ 0x0815713C
+	thumb_func_start ContestAICmd_if_most_jamming_move
+ContestAICmd_if_most_jamming_move: @ 0x0815713C
 	push {lr}
-	bl ContestAICmd_unk_2F
+	bl ContestAICmd_check_most_jamming_move
 	ldr r0, _0815716C
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -2162,10 +2162,10 @@ _0815717C:
 	bx r0
 	.align 2, 0
 _08157180: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_30
+	thumb_func_end ContestAICmd_if_most_jamming_move
 
-	thumb_func_start ContestAICmd_unk_31
-ContestAICmd_unk_31: @ 0x08157184
+	thumb_func_start ContestAICmd_get_num_move_hearts
+ContestAICmd_get_num_move_hearts: @ 0x08157184
 	push {r4, lr}
 	ldr r2, _081571CC
 	ldr r0, _081571D0
@@ -2207,12 +2207,12 @@ _081571D0: .4byte 0x02039BD4
 _081571D4: .4byte gContestEffects
 _081571D8: .4byte gContestMoves
 _081571DC: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_31
+	thumb_func_end ContestAICmd_get_num_move_hearts
 
-	thumb_func_start ContestAICmd_unk_32
-ContestAICmd_unk_32: @ 0x081571E0
+	thumb_func_start ContestAICmd_if_num_move_hearts_less_than
+ContestAICmd_if_num_move_hearts_less_than: @ 0x081571E0
 	push {lr}
-	bl ContestAICmd_unk_31
+	bl ContestAICmd_get_num_move_hearts
 	ldr r0, _08157214
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -2244,12 +2244,12 @@ _0815721C:
 _08157220:
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_32
+	thumb_func_end ContestAICmd_if_num_move_hearts_less_than
 
 	thumb_func_start ContestAICmd_if_used_combo_starter_more_than
 ContestAICmd_if_used_combo_starter_more_than: @ 0x08157224
 	push {lr}
-	bl ContestAICmd_unk_31
+	bl ContestAICmd_get_num_move_hearts
 	ldr r0, _08157258
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -2286,7 +2286,7 @@ _08157264:
 	thumb_func_start ContestAICmd_if_used_combo_starter_eq
 ContestAICmd_if_used_combo_starter_eq: @ 0x08157268
 	push {lr}
-	bl ContestAICmd_unk_31
+	bl ContestAICmd_get_num_move_hearts
 	ldr r0, _0815729C
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -2320,10 +2320,10 @@ _081572A8:
 	bx r0
 	thumb_func_end ContestAICmd_if_used_combo_starter_eq
 
-	thumb_func_start ContestAICmd_unk_35
-ContestAICmd_unk_35: @ 0x081572AC
+	thumb_func_start ContestAICmd_if_num_move_hearts_not_eq
+ContestAICmd_if_num_move_hearts_not_eq: @ 0x081572AC
 	push {lr}
-	bl ContestAICmd_unk_31
+	bl ContestAICmd_get_num_move_hearts
 	ldr r0, _081572E0
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -2355,10 +2355,10 @@ _081572E8:
 _081572EC:
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_35
+	thumb_func_end ContestAICmd_if_num_move_hearts_not_eq
 
-	thumb_func_start ContestAICmd_unk_36
-ContestAICmd_unk_36: @ 0x081572F0
+	thumb_func_start ContestAICmd_get_num_move_jam_hearts
+ContestAICmd_get_num_move_jam_hearts: @ 0x081572F0
 	push {r4, lr}
 	ldr r2, _08157338
 	ldr r0, _0815733C
@@ -2400,12 +2400,12 @@ _0815733C: .4byte 0x02039BD4
 _08157340: .4byte gContestEffects
 _08157344: .4byte gContestMoves
 _08157348: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_36
+	thumb_func_end ContestAICmd_get_num_move_jam_hearts
 
-	thumb_func_start ContestAICmd_unk_37
-ContestAICmd_unk_37: @ 0x0815734C
+	thumb_func_start ContestAICmd_if_num_move_jam_hearts_less_than
+ContestAICmd_if_num_move_jam_hearts_less_than: @ 0x0815734C
 	push {lr}
-	bl ContestAICmd_unk_36
+	bl ContestAICmd_get_num_move_jam_hearts
 	ldr r0, _08157380
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -2437,12 +2437,12 @@ _08157388:
 _0815738C:
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_37
+	thumb_func_end ContestAICmd_if_num_move_jam_hearts_less_than
 
-	thumb_func_start ContestAICmd_unk_33
-ContestAICmd_unk_33: @ 0x08157390
+	thumb_func_start ContestAICmd_if_num_move_hearts_more_than
+ContestAICmd_if_num_move_hearts_more_than: @ 0x08157390
 	push {lr}
-	bl ContestAICmd_unk_36
+	bl ContestAICmd_get_num_move_jam_hearts
 	ldr r0, _081573C4
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -2474,12 +2474,12 @@ _081573CC:
 _081573D0:
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_33
+	thumb_func_end ContestAICmd_if_num_move_hearts_more_than
 
-	thumb_func_start ContestAICmd_unk_34
-ContestAICmd_unk_34: @ 0x081573D4
+	thumb_func_start ContestAICmd_if_num_move_hearts_eq
+ContestAICmd_if_num_move_hearts_eq: @ 0x081573D4
 	push {lr}
-	bl ContestAICmd_unk_36
+	bl ContestAICmd_get_num_move_jam_hearts
 	ldr r0, _08157408
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -2511,12 +2511,12 @@ _08157410:
 _08157414:
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_34
+	thumb_func_end ContestAICmd_if_num_move_hearts_eq
 
-	thumb_func_start ContestAICmd_unk_3A
-ContestAICmd_unk_3A: @ 0x08157418
+	thumb_func_start ContestAICmd_if_num_move_jam_hearts_not_eq
+ContestAICmd_if_num_move_jam_hearts_not_eq: @ 0x08157418
 	push {lr}
-	bl ContestAICmd_unk_36
+	bl ContestAICmd_get_num_move_jam_hearts
 	ldr r0, _0815744C
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -2548,7 +2548,7 @@ _08157454:
 _08157458:
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_3A
+	thumb_func_end ContestAICmd_if_num_move_jam_hearts_not_eq
 
 	thumb_func_start ContestAICmd_get_move_used_count
 ContestAICmd_get_move_used_count: @ 0x0815745C
@@ -3433,8 +3433,8 @@ _08157AB4:
 	bx r0
 	thumb_func_end ContestAICmd_if_used_combo_starter_less_than
 
-	thumb_func_start ContestAICmd_unk_38
-ContestAICmd_unk_38: @ 0x08157AB8
+	thumb_func_start ContestAICmd_if_num_move_jam_hearts_more_than
+ContestAICmd_if_num_move_jam_hearts_more_than: @ 0x08157AB8
 	push {lr}
 	bl ContestAICmd_get_used_combo_starter
 	ldr r0, _08157AEC
@@ -3468,10 +3468,10 @@ _08157AF4:
 _08157AF8:
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_38
+	thumb_func_end ContestAICmd_if_num_move_jam_hearts_more_than
 
-	thumb_func_start ContestAICmd_unk_39
-ContestAICmd_unk_39: @ 0x08157AFC
+	thumb_func_start ContestAICmd_if_num_move_jam_hearts_eq
+ContestAICmd_if_num_move_jam_hearts_eq: @ 0x08157AFC
 	push {lr}
 	bl ContestAICmd_get_used_combo_starter
 	ldr r0, _08157B30
@@ -3505,7 +3505,7 @@ _08157B38:
 _08157B3C:
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_39
+	thumb_func_end ContestAICmd_if_num_move_jam_hearts_eq
 
 	thumb_func_start ContestAICmd_if_used_combo_starter_not_eq
 ContestAICmd_if_used_combo_starter_not_eq: @ 0x08157B40
@@ -3695,8 +3695,8 @@ _08157C94: .4byte 0x0203A804
 _08157C98: .4byte 0x02039BD4
 	thumb_func_end ContestAICmd_get_val_812A188
 
-	thumb_func_start ContestAICmd_unk_57
-ContestAICmd_unk_57: @ 0x08157C9C
+	thumb_func_start ContestAICmd_if_completed_combo
+ContestAICmd_if_completed_combo: @ 0x08157C9C
 	push {lr}
 	bl ContestAICmd_get_val_812A188
 	ldr r0, _08157CCC
@@ -3733,7 +3733,7 @@ _08157CDC:
 	bx r0
 	.align 2, 0
 _08157CE0: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_57
+	thumb_func_end ContestAICmd_if_completed_combo
 
 	thumb_func_start ContestAICmd_contest_58
 ContestAICmd_contest_58: @ 0x08157CE4
@@ -3775,8 +3775,8 @@ _08157D24:
 _08157D28: .4byte 0x0203A804
 	thumb_func_end ContestAICmd_contest_58
 
-	thumb_func_start ContestAICmd_unk_59
-ContestAICmd_unk_59: @ 0x08157D2C
+	thumb_func_start ContestAICmd_get_points_diff
+ContestAICmd_get_points_diff: @ 0x08157D2C
 	push {r4, r5, lr}
 	ldr r4, _08157D70
 	ldr r0, [r4]
@@ -3812,12 +3812,12 @@ ContestAICmd_unk_59: @ 0x08157D2C
 	.align 2, 0
 _08157D70: .4byte 0x0203A804
 _08157D74: .4byte 0x02039BD4
-	thumb_func_end ContestAICmd_unk_59
+	thumb_func_end ContestAICmd_get_points_diff
 
-	thumb_func_start ContestAICmd_unk_5A
-ContestAICmd_unk_5A: @ 0x08157D78
+	thumb_func_start ContestAICmd_if_points_more_than_mon
+ContestAICmd_if_points_more_than_mon: @ 0x08157D78
 	push {lr}
-	bl ContestAICmd_unk_59
+	bl ContestAICmd_get_points_diff
 	ldr r0, _08157DA8
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -3852,12 +3852,12 @@ _08157DB8:
 	bx r0
 	.align 2, 0
 _08157DBC: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_5A
+	thumb_func_end ContestAICmd_if_points_more_than_mon
 
-	thumb_func_start ContestAICmd_unk_5B
-ContestAICmd_unk_5B: @ 0x08157DC0
+	thumb_func_start ContestAICmd_if_points_less_than_mon
+ContestAICmd_if_points_less_than_mon: @ 0x08157DC0
 	push {lr}
-	bl ContestAICmd_unk_59
+	bl ContestAICmd_get_points_diff
 	ldr r0, _08157DF0
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -3892,12 +3892,12 @@ _08157E00:
 	bx r0
 	.align 2, 0
 _08157E04: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_5B
+	thumb_func_end ContestAICmd_if_points_less_than_mon
 
-	thumb_func_start ContestAICmd_unk_5C
-ContestAICmd_unk_5C: @ 0x08157E08
+	thumb_func_start ContestAICmd_if_points_eq_mon
+ContestAICmd_if_points_eq_mon: @ 0x08157E08
 	push {lr}
-	bl ContestAICmd_unk_59
+	bl ContestAICmd_get_points_diff
 	ldr r0, _08157E38
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -3932,12 +3932,12 @@ _08157E48:
 	bx r0
 	.align 2, 0
 _08157E4C: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_5C
+	thumb_func_end ContestAICmd_if_points_eq_mon
 
-	thumb_func_start ContestAICmd_unk_5D
-ContestAICmd_unk_5D: @ 0x08157E50
+	thumb_func_start ContestAICmd_if_points_not_eq_mon
+ContestAICmd_if_points_not_eq_mon: @ 0x08157E50
 	push {lr}
-	bl ContestAICmd_unk_59
+	bl ContestAICmd_get_points_diff
 	ldr r0, _08157E80
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -3972,10 +3972,10 @@ _08157E90:
 	bx r0
 	.align 2, 0
 _08157E94: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_5D
+	thumb_func_end ContestAICmd_if_points_not_eq_mon
 
-	thumb_func_start ContestAICmd_unk_5E
-ContestAICmd_unk_5E: @ 0x08157E98
+	thumb_func_start ContestAICmd_get_preliminary_points_diff
+ContestAICmd_get_preliminary_points_diff: @ 0x08157E98
 	push {r4, lr}
 	ldr r4, _08157ED0
 	ldr r0, [r4]
@@ -4007,12 +4007,12 @@ ContestAICmd_unk_5E: @ 0x08157E98
 _08157ED0: .4byte 0x0203A804
 _08157ED4: .4byte 0x02039BD4
 _08157ED8: .4byte 0x02039BA0
-	thumb_func_end ContestAICmd_unk_5E
+	thumb_func_end ContestAICmd_get_preliminary_points_diff
 
-	thumb_func_start ContestAICmd_unk_5F
-ContestAICmd_unk_5F: @ 0x08157EDC
+	thumb_func_start ContestAICmd_if_preliminary_points_more_than_mon
+ContestAICmd_if_preliminary_points_more_than_mon: @ 0x08157EDC
 	push {lr}
-	bl ContestAICmd_unk_5E
+	bl ContestAICmd_get_preliminary_points_diff
 	ldr r0, _08157F0C
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -4047,12 +4047,12 @@ _08157F1C:
 	bx r0
 	.align 2, 0
 _08157F20: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_5F
+	thumb_func_end ContestAICmd_if_preliminary_points_more_than_mon
 
-	thumb_func_start ContestAICmd_unk_60
-ContestAICmd_unk_60: @ 0x08157F24
+	thumb_func_start ContestAICmd_if_preliminary_points_less_than_mon
+ContestAICmd_if_preliminary_points_less_than_mon: @ 0x08157F24
 	push {lr}
-	bl ContestAICmd_unk_5E
+	bl ContestAICmd_get_preliminary_points_diff
 	ldr r0, _08157F54
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -4087,12 +4087,12 @@ _08157F64:
 	bx r0
 	.align 2, 0
 _08157F68: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_60
+	thumb_func_end ContestAICmd_if_preliminary_points_less_than_mon
 
-	thumb_func_start ContestAICmd_unk_61
-ContestAICmd_unk_61: @ 0x08157F6C
+	thumb_func_start ContestAICmd_if_preliminary_points_eq_mon
+ContestAICmd_if_preliminary_points_eq_mon: @ 0x08157F6C
 	push {lr}
-	bl ContestAICmd_unk_5E
+	bl ContestAICmd_get_preliminary_points_diff
 	ldr r0, _08157F9C
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -4127,12 +4127,12 @@ _08157FAC:
 	bx r0
 	.align 2, 0
 _08157FB0: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_61
+	thumb_func_end ContestAICmd_if_preliminary_points_eq_mon
 
-	thumb_func_start ContestAICmd_unk_62
-ContestAICmd_unk_62: @ 0x08157FB4
+	thumb_func_start ContestAICmd_if_preliminary_points_not_eq_mon
+ContestAICmd_if_preliminary_points_not_eq_mon: @ 0x08157FB4
 	push {lr}
-	bl ContestAICmd_unk_5E
+	bl ContestAICmd_get_preliminary_points_diff
 	ldr r0, _08157FE4
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -4167,10 +4167,10 @@ _08157FF4:
 	bx r0
 	.align 2, 0
 _08157FF8: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_62
+	thumb_func_end ContestAICmd_if_preliminary_points_not_eq_mon
 
-	thumb_func_start ContestAICmd_unk_63
-ContestAICmd_unk_63: @ 0x08157FFC
+	thumb_func_start ContestAICmd_get_used_moves_effect
+ContestAICmd_get_used_moves_effect: @ 0x08157FFC
 	push {r4, r5, lr}
 	ldr r5, _08158038
 	ldr r0, [r5]
@@ -4203,12 +4203,12 @@ ContestAICmd_unk_63: @ 0x08157FFC
 _08158038: .4byte 0x0203A804
 _0815803C: .4byte 0x02039BD4
 _08158040: .4byte gContestMoves
-	thumb_func_end ContestAICmd_unk_63
+	thumb_func_end ContestAICmd_get_used_moves_effect
 
-	thumb_func_start ContestAICmd_unk_64
-ContestAICmd_unk_64: @ 0x08158044
+	thumb_func_start ContestAICmd_if_used_moves_effect_less_than
+ContestAICmd_if_used_moves_effect_less_than: @ 0x08158044
 	push {lr}
-	bl ContestAICmd_unk_63
+	bl ContestAICmd_get_used_moves_effect
 	ldr r0, _08158078
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -4240,12 +4240,12 @@ _08158080:
 _08158084:
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_64
+	thumb_func_end ContestAICmd_if_used_moves_effect_less_than
 
-	thumb_func_start ContestAICmd_unk_65
-ContestAICmd_unk_65: @ 0x08158088
+	thumb_func_start ContestAICmd_if_used_moves_effect_more_than
+ContestAICmd_if_used_moves_effect_more_than: @ 0x08158088
 	push {lr}
-	bl ContestAICmd_unk_63
+	bl ContestAICmd_get_used_moves_effect
 	ldr r0, _081580BC
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -4277,12 +4277,12 @@ _081580C4:
 _081580C8:
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_65
+	thumb_func_end ContestAICmd_if_used_moves_effect_more_than
 
-	thumb_func_start ContestAICmd_unk_66
-ContestAICmd_unk_66: @ 0x081580CC
+	thumb_func_start ContestAICmd_if_used_moves_effect_eq
+ContestAICmd_if_used_moves_effect_eq: @ 0x081580CC
 	push {lr}
-	bl ContestAICmd_unk_63
+	bl ContestAICmd_get_used_moves_effect
 	ldr r0, _08158100
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -4314,12 +4314,12 @@ _08158108:
 _0815810C:
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_66
+	thumb_func_end ContestAICmd_if_used_moves_effect_eq
 
-	thumb_func_start ContestAICmd_unk_67
-ContestAICmd_unk_67: @ 0x08158110
+	thumb_func_start ContestAICmd_if_used_moves_effect_not_eq
+ContestAICmd_if_used_moves_effect_not_eq: @ 0x08158110
 	push {lr}
-	bl ContestAICmd_unk_63
+	bl ContestAICmd_get_used_moves_effect
 	ldr r0, _08158144
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -4351,10 +4351,10 @@ _0815814C:
 _08158150:
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_67
+	thumb_func_end ContestAICmd_if_used_moves_effect_not_eq
 
-	thumb_func_start ContestAICmd_unk_68
-ContestAICmd_unk_68: @ 0x08158154
+	thumb_func_start ContestAICmd_get_used_moves_excitement
+ContestAICmd_get_used_moves_excitement: @ 0x08158154
 	push {r4, r5, lr}
 	ldr r5, _08158188
 	ldr r0, [r5]
@@ -4383,12 +4383,12 @@ ContestAICmd_unk_68: @ 0x08158154
 	.align 2, 0
 _08158188: .4byte 0x0203A804
 _0815818C: .4byte 0x02039BD4
-	thumb_func_end ContestAICmd_unk_68
+	thumb_func_end ContestAICmd_get_used_moves_excitement
 
-	thumb_func_start ContestAICmd_unk_69
-ContestAICmd_unk_69: @ 0x08158190
+	thumb_func_start ContestAICmd_if_used_moves_excitement_less_than
+ContestAICmd_if_used_moves_excitement_less_than: @ 0x08158190
 	push {lr}
-	bl ContestAICmd_unk_68
+	bl ContestAICmd_get_used_moves_excitement
 	ldr r0, _081581C4
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -4420,12 +4420,12 @@ _081581CC:
 _081581D0:
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_69
+	thumb_func_end ContestAICmd_if_used_moves_excitement_less_than
 
-	thumb_func_start ContestAICmd_unk_6A
-ContestAICmd_unk_6A: @ 0x081581D4
+	thumb_func_start ContestAICmd_if_used_moves_excitement_more_than
+ContestAICmd_if_used_moves_excitement_more_than: @ 0x081581D4
 	push {lr}
-	bl ContestAICmd_unk_68
+	bl ContestAICmd_get_used_moves_excitement
 	ldr r0, _08158208
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -4457,12 +4457,12 @@ _08158210:
 _08158214:
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_6A
+	thumb_func_end ContestAICmd_if_used_moves_excitement_more_than
 
-	thumb_func_start ContestAICmd_unk_6B
-ContestAICmd_unk_6B: @ 0x08158218
+	thumb_func_start ContestAICmd_if_used_moves_excitement_eq
+ContestAICmd_if_used_moves_excitement_eq: @ 0x08158218
 	push {lr}
-	bl ContestAICmd_unk_68
+	bl ContestAICmd_get_used_moves_excitement
 	ldr r0, _0815824C
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -4494,12 +4494,12 @@ _08158254:
 _08158258:
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_6B
+	thumb_func_end ContestAICmd_if_used_moves_excitement_eq
 
-	thumb_func_start ContestAICmd_unk_6C
-ContestAICmd_unk_6C: @ 0x0815825C
+	thumb_func_start ContestAICmd_if_used_moves_excitement_not_eq
+ContestAICmd_if_used_moves_excitement_not_eq: @ 0x0815825C
 	push {lr}
-	bl ContestAICmd_unk_68
+	bl ContestAICmd_get_used_moves_excitement
 	ldr r0, _08158290
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -4531,10 +4531,10 @@ _08158298:
 _0815829C:
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_6C
+	thumb_func_end ContestAICmd_if_used_moves_excitement_not_eq
 
-	thumb_func_start ContestAICmd_unk_6D
-ContestAICmd_unk_6D: @ 0x081582A0
+	thumb_func_start ContestAICmd_get_used_moves_effect_type
+ContestAICmd_get_used_moves_effect_type: @ 0x081582A0
 	push {r4, r5, lr}
 	ldr r5, _081582E4
 	ldr r0, [r5]
@@ -4572,12 +4572,12 @@ _081582E4: .4byte 0x0203A804
 _081582E8: .4byte 0x02039BD4
 _081582EC: .4byte gContestEffects
 _081582F0: .4byte gContestMoves
-	thumb_func_end ContestAICmd_unk_6D
+	thumb_func_end ContestAICmd_get_used_moves_effect_type
 
-	thumb_func_start ContestAICmd_unk_6E
-ContestAICmd_unk_6E: @ 0x081582F4
+	thumb_func_start ContestAICmd_if_used_moves_effect_type_eq
+ContestAICmd_if_used_moves_effect_type_eq: @ 0x081582F4
 	push {lr}
-	bl ContestAICmd_unk_6D
+	bl ContestAICmd_get_used_moves_effect_type
 	ldr r0, _08158328
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -4609,12 +4609,12 @@ _08158330:
 _08158334:
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_6E
+	thumb_func_end ContestAICmd_if_used_moves_effect_type_eq
 
-	thumb_func_start ContestAICmd_unk_6F
-ContestAICmd_unk_6F: @ 0x08158338
+	thumb_func_start ContestAICmd_if_used_moves_effect_type_not_eq
+ContestAICmd_if_used_moves_effect_type_not_eq: @ 0x08158338
 	push {lr}
-	bl ContestAICmd_unk_6D
+	bl ContestAICmd_get_used_moves_effect_type
 	ldr r0, _0815836C
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -4646,10 +4646,10 @@ _08158374:
 _08158378:
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_6F
+	thumb_func_end ContestAICmd_if_used_moves_effect_type_not_eq
 
-	thumb_func_start ContestAICmd_unk_70
-ContestAICmd_unk_70: @ 0x0815837C
+	thumb_func_start ContestAICmd_save_result
+ContestAICmd_save_result: @ 0x0815837C
 	push {r4, lr}
 	ldr r0, _081583A0
 	ldr r0, [r0]
@@ -4671,10 +4671,10 @@ ContestAICmd_unk_70: @ 0x0815837C
 	.align 2, 0
 _081583A0: .4byte 0x02039BD4
 _081583A4: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_70
+	thumb_func_end ContestAICmd_save_result
 
-	thumb_func_start ContestAICmd_unk_71
-ContestAICmd_unk_71: @ 0x081583A8
+	thumb_func_start ContestAICmd_setvar
+ContestAICmd_setvar: @ 0x081583A8
 	push {r4, lr}
 	ldr r0, _081583D0
 	ldr r0, [r0]
@@ -4698,10 +4698,10 @@ ContestAICmd_unk_71: @ 0x081583A8
 	.align 2, 0
 _081583D0: .4byte 0x02039BD4
 _081583D4: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_71
+	thumb_func_end ContestAICmd_setvar
 
-	thumb_func_start ContestAICmd_unk_72
-ContestAICmd_unk_72: @ 0x081583D8
+	thumb_func_start ContestAICmd_add
+ContestAICmd_add: @ 0x081583D8
 	push {r4, lr}
 	ldr r0, _08158408
 	ldr r0, [r0]
@@ -4728,10 +4728,10 @@ ContestAICmd_unk_72: @ 0x081583D8
 	.align 2, 0
 _08158408: .4byte 0x02039BD4
 _0815840C: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_72
+	thumb_func_end ContestAICmd_add
 
-	thumb_func_start ContestAICmd_unk_74
-ContestAICmd_unk_74: @ 0x08158410
+	thumb_func_start ContestAICmd_addvar_duplicate
+ContestAICmd_addvar_duplicate: @ 0x08158410
 	push {r4, lr}
 	ldr r0, _0815843C
 	ldr r0, [r0]
@@ -4757,10 +4757,10 @@ ContestAICmd_unk_74: @ 0x08158410
 	.align 2, 0
 _0815843C: .4byte 0x02039BD4
 _08158440: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_74
+	thumb_func_end ContestAICmd_addvar_duplicate
 
-	thumb_func_start ContestAICmd_unk_73
-ContestAICmd_unk_73: @ 0x08158444
+	thumb_func_start ContestAICmd_addvar
+ContestAICmd_addvar: @ 0x08158444
 	push {r4, lr}
 	ldr r0, _08158470
 	ldr r0, [r0]
@@ -4786,10 +4786,10 @@ ContestAICmd_unk_73: @ 0x08158444
 	.align 2, 0
 _08158470: .4byte 0x02039BD4
 _08158474: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_73
+	thumb_func_end ContestAICmd_addvar
 
-	thumb_func_start ContestAICmd_unk_75
-ContestAICmd_unk_75: @ 0x08158478
+	thumb_func_start ContestAICmd_if_less_than
+ContestAICmd_if_less_than: @ 0x08158478
 	push {r4, lr}
 	ldr r0, _081584B4
 	ldr r0, [r0]
@@ -4831,10 +4831,10 @@ _081584C2:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_75
+	thumb_func_end ContestAICmd_if_less_than
 
-	thumb_func_start ContestAICmd_unk_76
-ContestAICmd_unk_76: @ 0x081584C8
+	thumb_func_start ContestAICmd_if_greater_than
+ContestAICmd_if_greater_than: @ 0x081584C8
 	push {r4, lr}
 	ldr r0, _08158504
 	ldr r0, [r0]
@@ -4876,10 +4876,10 @@ _08158512:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_76
+	thumb_func_end ContestAICmd_if_greater_than
 
-	thumb_func_start ContestAICmd_unk_77
-ContestAICmd_unk_77: @ 0x08158518
+	thumb_func_start ContestAICmd_if_eq
+ContestAICmd_if_eq: @ 0x08158518
 	push {r4, lr}
 	ldr r0, _08158554
 	ldr r0, [r0]
@@ -4921,10 +4921,10 @@ _08158562:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_77
+	thumb_func_end ContestAICmd_if_eq
 
-	thumb_func_start ContestAICmd_unk_78
-ContestAICmd_unk_78: @ 0x08158568
+	thumb_func_start ContestAICmd_if_not_eq
+ContestAICmd_if_not_eq: @ 0x08158568
 	push {r4, lr}
 	ldr r0, _081585A4
 	ldr r0, [r0]
@@ -4966,10 +4966,10 @@ _081585B2:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_78
+	thumb_func_end ContestAICmd_if_not_eq
 
-	thumb_func_start ContestAICmd_unk_79
-ContestAICmd_unk_79: @ 0x081585B8
+	thumb_func_start ContestAICmd_if_less_than_var
+ContestAICmd_if_less_than_var: @ 0x081585B8
 	push {r4, r5, lr}
 	ldr r0, _081585F8
 	ldr r0, [r0]
@@ -5012,10 +5012,10 @@ _08158604:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end ContestAICmd_unk_79
+	thumb_func_end ContestAICmd_if_less_than_var
 
-	thumb_func_start ContestAICmd_unk_7A
-ContestAICmd_unk_7A: @ 0x0815860C
+	thumb_func_start ContestAICmd_if_greater_than_var
+ContestAICmd_if_greater_than_var: @ 0x0815860C
 	push {r4, r5, lr}
 	ldr r0, _0815864C
 	ldr r0, [r0]
@@ -5058,10 +5058,10 @@ _08158658:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end ContestAICmd_unk_7A
+	thumb_func_end ContestAICmd_if_greater_than_var
 
-	thumb_func_start ContestAICmd_unk_7B
-ContestAICmd_unk_7B: @ 0x08158660
+	thumb_func_start ContestAICmd_if_eq_var
+ContestAICmd_if_eq_var: @ 0x08158660
 	push {r4, r5, lr}
 	ldr r0, _081586A0
 	ldr r0, [r0]
@@ -5104,10 +5104,10 @@ _081586AC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end ContestAICmd_unk_7B
+	thumb_func_end ContestAICmd_if_eq_var
 
-	thumb_func_start ContestAICmd_unk_7C
-ContestAICmd_unk_7C: @ 0x081586B4
+	thumb_func_start ContestAICmd_if_not_eq_var
+ContestAICmd_if_not_eq_var: @ 0x081586B4
 	push {r4, r5, lr}
 	ldr r0, _081586F4
 	ldr r0, [r0]
@@ -5150,7 +5150,7 @@ _08158700:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end ContestAICmd_unk_7C
+	thumb_func_end ContestAICmd_if_not_eq_var
 
 	thumb_func_start ContestAICmd_if_random
 ContestAICmd_if_random: @ 0x08158708
@@ -5196,8 +5196,8 @@ _08158750:
 	.align 2, 0
 	thumb_func_end ContestAICmd_if_random
 
-	thumb_func_start ContestAICmd_unk_7E
-ContestAICmd_unk_7E: @ 0x08158758
+	thumb_func_start ContestAICmd_if_random_greater_than
+ContestAICmd_if_random_greater_than: @ 0x08158758
 	push {r4, r5, lr}
 	bl Random
 	movs r2, #0xff
@@ -5238,7 +5238,7 @@ _081587A0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end ContestAICmd_unk_7E
+	thumb_func_end ContestAICmd_if_random_greater_than
 
 	thumb_func_start ContestAICmd_jump
 ContestAICmd_jump: @ 0x081587A8
@@ -5497,8 +5497,8 @@ _08158968:
 _0815896C: .4byte 0x0203A804
 	thumb_func_end ContestAICmd_if_user_doesnt_have_exciting_move
 
-	thumb_func_start ContestAICmd_unk_85
-ContestAICmd_unk_85: @ 0x08158970
+	thumb_func_start ContestAICmd_check_user_has_move
+ContestAICmd_check_user_has_move: @ 0x08158970
 	push {r4, r5, r6, lr}
 	movs r6, #0
 	ldr r3, _0815899C
@@ -5554,12 +5554,12 @@ _081589CA:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end ContestAICmd_unk_85
+	thumb_func_end ContestAICmd_check_user_has_move
 
-	thumb_func_start ContestAICmd_unk_86
-ContestAICmd_unk_86: @ 0x081589DC
+	thumb_func_start ContestAICmd_if_user_has_move
+ContestAICmd_if_user_has_move: @ 0x081589DC
 	push {lr}
-	bl ContestAICmd_unk_85
+	bl ContestAICmd_check_user_has_move
 	ldr r0, _08158A0C
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -5594,12 +5594,12 @@ _08158A1C:
 	bx r0
 	.align 2, 0
 _08158A20: .4byte 0x0203A804
-	thumb_func_end ContestAICmd_unk_86
+	thumb_func_end ContestAICmd_if_user_has_move
 
 	thumb_func_start ContestAICmd_if_effect_in_user_moveset
 ContestAICmd_if_effect_in_user_moveset: @ 0x08158A24
 	push {lr}
-	bl ContestAICmd_unk_85
+	bl ContestAICmd_check_user_has_move
 	ldr r0, _08158A54
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]

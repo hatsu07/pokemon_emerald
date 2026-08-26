@@ -548,7 +548,7 @@ _0801CF68:
 _0801CF7A:
 	ldr r0, [r5, #0x20]
 	ldr r1, [r4, #4]
-	bl MEventStruct_Unk1442CC_GetValueNFrom_unk_20
+	bl MysteryGift_GetCardStatFromLinkData
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	str r0, [r5, #4]
@@ -570,7 +570,7 @@ _0801CF98:
 _0801CFAC:
 	ldr r0, [r5, #0x20]
 	ldr r1, [r4, #8]
-	bl MEventStruct_Unk1442CC_CompareField_unk_16
+	bl MysteryGift_DoesQuestionnaireMatch
 	str r0, [r5, #4]
 	b _0801D238
 	.align 2, 0

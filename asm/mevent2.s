@@ -1017,8 +1017,8 @@ _0801B202:
 	bx r1
 	thumb_func_end sub_0801B1C8
 
-	thumb_func_start MEventStruct_Unk1442CC_CompareField_unk_16
-MEventStruct_Unk1442CC_CompareField_unk_16: @ 0x0801B208
+	thumb_func_start MysteryGift_DoesQuestionnaireMatch
+MysteryGift_DoesQuestionnaireMatch: @ 0x0801B208
 	push {r4, lr}
 	movs r3, #0
 	adds r2, r0, #0
@@ -1042,7 +1042,7 @@ _0801B228:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end MEventStruct_Unk1442CC_CompareField_unk_16
+	thumb_func_end MysteryGift_DoesQuestionnaireMatch
 
 	thumb_func_start sub_0801B230
 sub_0801B230: @ 0x0801B230
@@ -1057,8 +1057,8 @@ sub_0801B230: @ 0x0801B230
 	bx r1
 	thumb_func_end sub_0801B230
 
-	thumb_func_start MEventStruct_Unk1442CC_GetValueNFrom_unk_20
-MEventStruct_Unk1442CC_GetValueNFrom_unk_20: @ 0x0801B244
+	thumb_func_start MysteryGift_GetCardStatFromLinkData
+MysteryGift_GetCardStatFromLinkData: @ 0x0801B244
 	push {lr}
 	adds r2, r0, #0
 	cmp r1, #4
@@ -1110,7 +1110,7 @@ _0801B29E:
 _0801B2A4: .4byte 0x082C332C
 _0801B2A8: .4byte 0x0000034F
 _0801B2AC: .4byte 0x082C3338
-	thumb_func_end MEventStruct_Unk1442CC_GetValueNFrom_unk_20
+	thumb_func_end MysteryGift_GetCardStatFromLinkData
 
 	thumb_func_start sub_0801B2B0
 sub_0801B2B0: @ 0x0801B2B0
