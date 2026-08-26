@@ -7966,8 +7966,8 @@ _080B8F10: .4byte 0x020205AC
 _080B8F14: .4byte 0x080B8E09
 	thumb_func_end sub_080B8EEC
 
-	thumb_func_start sub_080B8F18
-sub_080B8F18: @ 0x080B8F18
+	thumb_func_start FldEff_FlyIn
+FldEff_FlyIn: @ 0x080B8F18
 	push {lr}
 	ldr r0, _080B8F28
 	movs r1, #0xfe
@@ -7977,7 +7977,7 @@ sub_080B8F18: @ 0x080B8F18
 	bx r1
 	.align 2, 0
 _080B8F28: .4byte 0x080B8F2D
-	thumb_func_end sub_080B8F18
+	thumb_func_end FldEff_FlyIn
 
 	thumb_func_start sub_080B8F2C
 sub_080B8F2C: @ 0x080B8F2C

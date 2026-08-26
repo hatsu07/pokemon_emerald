@@ -2855,7 +2855,7 @@ Move_FALSE_SWIPE:
 Move_SWAGGER:
 	ba_loadspritegfx 0x2766
 	ba_loadspritegfx 0x2767
-	ba_createvisualtask sub_08105304, 2
+	ba_createvisualtask AnimTask_GrowAndShrink, 2
 	ba_playsewithpan 0x00C1, SOUND_PAN_ATTACKER
 	ba_waitforvisualfinish
 	ba_createsprite gBreathPuffSpriteTemplate, ANIM_ATTACKER, 2
@@ -3910,7 +3910,7 @@ Move_HOWL:
 	ba_end
 Move_BULK_UP:
 	ba_loadspritegfx 0x2766
-	ba_createvisualtask sub_08105304, 2
+	ba_createvisualtask AnimTask_GrowAndShrink, 2
 	ba_playsewithpan 0x00C1, SOUND_PAN_ATTACKER
 	ba_waitforvisualfinish
 	ba_createsprite gBreathPuffSpriteTemplate, ANIM_ATTACKER, 2

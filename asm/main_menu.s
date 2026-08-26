@@ -2943,7 +2943,7 @@ _08030B92:
 	strb r4, [r0, #8]
 	movs r0, #1
 	movs r1, #1
-	bl sub_08031FD8
+	bl NewGameBirchSpeech_ClearGenderWindow
 	ldr r1, _08030C04
 	lsls r2, r5, #2
 	adds r0, r2, r5
@@ -5461,8 +5461,8 @@ NewGameBirchSpeech_ClearGenderWindowTilemap: @ 0x08031F90
 	bx r0
 	thumb_func_end NewGameBirchSpeech_ClearGenderWindowTilemap
 
-	thumb_func_start sub_08031FD8
-sub_08031FD8: @ 0x08031FD8
+	thumb_func_start NewGameBirchSpeech_ClearGenderWindow
+NewGameBirchSpeech_ClearGenderWindow: @ 0x08031FD8
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -5488,7 +5488,7 @@ _08032006:
 	bx r0
 	.align 2, 0
 _0803200C: .4byte 0x08031F91
-	thumb_func_end sub_08031FD8
+	thumb_func_end NewGameBirchSpeech_ClearGenderWindow
 
 	thumb_func_start NewGameBirchSpeech_ClearWindow
 NewGameBirchSpeech_ClearWindow: @ 0x08032010

@@ -201,7 +201,7 @@ gBattleScriptingCommandsTable: @ 0x082EC694
 	.4byte atkC3_trysetfutureattack
 	.4byte atkC4_trydobeatup
 	.4byte atkC5_setsemiinvulnerablebit
-	.4byte sub_08054588
+	.4byte Cmd_clearsemiinvulnerablebit
 	.4byte atkC7_setminimize
 	.4byte atkC8_sethail
 	.4byte atkC9_jumpifattackandspecialattackcannotfall

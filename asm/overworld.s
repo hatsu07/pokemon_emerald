@@ -5111,7 +5111,7 @@ _08086714: @ jump table
 	.4byte _080867F4 @ case 10
 _08086740:
 	adds r0, r6, #0
-	bl sub_08086CBC
+	bl CanCableClubPlayerPressStart
 	cmp r0, #0
 	beq _08086816
 	ldr r0, _08086764
@@ -5170,7 +5170,7 @@ _080867C0: .4byte 0x03000E10
 _080867C4: .4byte 0x08086A5D
 _080867C8:
 	adds r0, r6, #0
-	bl sub_08086CA4
+	bl IsCableClubPlayerUnfrozen
 	cmp r0, #0
 	beq _08086816
 	ldr r0, _080867EC
@@ -5189,7 +5189,7 @@ _080867EC: .4byte 0x03000E10
 _080867F0: .4byte 0x08086A81
 _080867F4:
 	adds r0, r6, #0
-	bl sub_08086CA4
+	bl IsCableClubPlayerUnfrozen
 	cmp r0, #0
 	beq _08086816
 	ldr r0, _08086828
@@ -5860,8 +5860,8 @@ _08086C4E:
 _08086CA0: .4byte 0x02031FA8
 	thumb_func_end LoadTradeRoomPlayer
 
-	thumb_func_start sub_08086CA4
-sub_08086CA4: @ 0x08086CA4
+	thumb_func_start IsCableClubPlayerUnfrozen
+IsCableClubPlayerUnfrozen: @ 0x08086CA4
 	push {lr}
 	ldrb r0, [r0, #2]
 	cmp r0, #2
@@ -5877,10 +5877,10 @@ _08086CB6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08086CA4
+	thumb_func_end IsCableClubPlayerUnfrozen
 
-	thumb_func_start sub_08086CBC
-sub_08086CBC: @ 0x08086CBC
+	thumb_func_start CanCableClubPlayerPressStart
+CanCableClubPlayerPressStart: @ 0x08086CBC
 	push {lr}
 	ldrb r0, [r0, #2]
 	cmp r0, #2
@@ -5896,7 +5896,7 @@ _08086CCE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08086CBC
+	thumb_func_end CanCableClubPlayerPressStart
 
 	thumb_func_start TryGetTileEventScript
 TryGetTileEventScript: @ 0x08086CD4

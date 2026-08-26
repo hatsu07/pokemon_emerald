@@ -701,7 +701,7 @@ SlotMachineSetupGameplayTasks: @ 0x0812AAA0
 	push {lr}
 	bl GameplayTask_PikaPower
 	bl GameplayTask_StopSlotReel
-	bl sub_0812DEA4
+	bl CreateDigitalDisplayTask
 	bl GameplayTasks_Slots
 	pop {r0}
 	bx r0
@@ -770,7 +770,7 @@ SlotAction_UnfadeScreen: @ 0x0812AB14
 	ldr r4, _0812AB44
 	ldr r0, [r4]
 	ldrb r0, [r0, #2]
-	bl sub_0812D3C4
+	bl LoadPikaPowerMeter
 	ldr r1, [r4]
 	ldrb r0, [r1]
 	adds r0, #1
@@ -840,7 +840,7 @@ _0812ABA0:
 	movs r0, #3
 	strb r0, [r3]
 	movs r0, #4
-	bl sub_0812DEF4
+	bl CreateDigitalDisplayScene
 _0812ABB0:
 	movs r0, #1
 	pop {r1}
@@ -851,7 +851,7 @@ _0812ABB0:
 	thumb_func_start SlotAction3
 SlotAction3: @ 0x0812ABB8
 	push {lr}
-	bl sub_0812E064
+	bl IsDigitalDisplayAnimFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0812ABCC
@@ -871,7 +871,7 @@ _0812ABD4: .4byte 0x0203A800
 SlotAction4: @ 0x0812ABD8
 	push {lr}
 	movs r0, #0
-	bl sub_0812DEF4
+	bl CreateDigitalDisplayScene
 	ldr r2, _0812AC00
 	ldr r1, [r2]
 	movs r0, #5
@@ -1107,7 +1107,7 @@ SlotAction9: @ 0x0812AD90
 	push {r4, lr}
 	adds r4, r0, #0
 	bl DrawLuckyFlags
-	bl sub_0812DFEC
+	bl DestroyDigitalDisplayScene
 	movs r0, #0
 	bl ReelTasks_SetUnkTaskData
 	movs r0, #1
@@ -1132,7 +1132,7 @@ SlotAction9: @ 0x0812AD90
 _0812ADD0: .4byte 0x0203A800
 _0812ADD4:
 	movs r0, #1
-	bl sub_0812DEF4
+	bl CreateDigitalDisplayScene
 	ldr r1, [r4]
 	movs r0, #0xb
 _0812ADDE:
@@ -1164,7 +1164,7 @@ SlotAction10: @ 0x0812AE04
 	cmp r0, #0
 	beq _0812AE28
 	movs r0, #1
-	bl sub_0812DEF4
+	bl CreateDigitalDisplayScene
 	ldr r3, _0812AE30
 	ldr r2, [r3]
 	ldrb r1, [r2, #4]
@@ -1300,7 +1300,7 @@ _0812AEFA:
 	movs r0, #0xf
 	strb r0, [r1]
 	bl AwardPayout
-	bl sub_0812D0C0
+	bl FlashSlotMachineLights
 	ldr r2, [r4]
 	ldrh r0, [r2, #0x10]
 	ldrh r1, [r2, #0xe]
@@ -1322,7 +1322,7 @@ _0812AF22:
 	ldr r0, _0812AF44
 	bl PlayFanfare
 	movs r0, #6
-	bl sub_0812DEF4
+	bl CreateDigitalDisplayScene
 	b _0812AF72
 	.align 2, 0
 _0812AF40: .4byte 0x0203A800
@@ -1335,7 +1335,7 @@ _0812AF48:
 	ldr r0, _0812AF60
 	bl PlayFanfare
 	movs r0, #5
-	bl sub_0812DEF4
+	bl CreateDigitalDisplayScene
 	b _0812AF72
 	.align 2, 0
 _0812AF60: .4byte 0x00000185
@@ -1344,7 +1344,7 @@ _0812AF64:
 	lsls r0, r0, #1
 	bl PlayFanfare
 	movs r0, #2
-	bl sub_0812DEF4
+	bl CreateDigitalDisplayScene
 _0812AF72:
 	ldr r2, _0812AFD8
 	ldr r3, [r2]
@@ -1400,7 +1400,7 @@ _0812AFB6:
 _0812AFD8: .4byte 0x0203A800
 _0812AFDC:
 	movs r0, #3
-	bl sub_0812DEF4
+	bl CreateDigitalDisplayScene
 	ldr r1, [r4]
 	movs r0, #0x14
 	strb r0, [r1]
@@ -1446,7 +1446,7 @@ _0812B028: .4byte 0x0203A800
 	thumb_func_start SlotAction_EndOfRoll
 SlotAction_EndOfRoll: @ 0x0812B02C
 	push {r4, lr}
-	bl sub_0812D0F0
+	bl TryStopSlotMachineLights
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0812B098
@@ -1495,7 +1495,7 @@ _0812B07A:
 	cmp r0, #0
 	beq _0812B098
 	movs r0, #4
-	bl sub_0812DEF4
+	bl CreateDigitalDisplayScene
 	ldr r1, [r4]
 	movs r0, #0x12
 	strb r0, [r1]
@@ -1511,7 +1511,7 @@ _0812B0A0: .4byte 0x0203A800
 	thumb_func_start SlotAction_MatchedPower
 SlotAction_MatchedPower: @ 0x0812B0A4
 	push {r4, lr}
-	bl sub_0812D21C
+	bl IsPikaPowerBoltAnimating
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0812B0DC
@@ -1532,7 +1532,7 @@ SlotAction_MatchedPower: @ 0x0812B0A4
 	cmp r0, #0
 	beq _0812B0DC
 	movs r0, #4
-	bl sub_0812DEF4
+	bl CreateDigitalDisplayScene
 	ldr r1, [r4]
 	movs r0, #0x12
 	strb r0, [r1]
@@ -1548,7 +1548,7 @@ _0812B0E4: .4byte 0x0203A800
 	thumb_func_start SlotAction18
 SlotAction18: @ 0x0812B0E8
 	push {lr}
-	bl sub_0812E064
+	bl IsDigitalDisplayAnimFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0812B10C
@@ -5876,8 +5876,8 @@ _0812D0B6:
 _0812D0BC: .4byte sMatchLinePalOffsets
 	thumb_func_end sub_0812D034
 
-	thumb_func_start sub_0812D0C0
-sub_0812D0C0: @ 0x0812D0C0
+	thumb_func_start FlashSlotMachineLights
+FlashSlotMachineLights: @ 0x0812D0C0
 	push {r4, lr}
 	ldr r4, _0812D0E8
 	adds r0, r4, #0
@@ -5899,10 +5899,10 @@ sub_0812D0C0: @ 0x0812D0C0
 	.align 2, 0
 _0812D0E8: .4byte 0x0812D139
 _0812D0EC: .4byte 0x03005B60
-	thumb_func_end sub_0812D0C0
+	thumb_func_end FlashSlotMachineLights
 
-	thumb_func_start sub_0812D0F0
-sub_0812D0F0: @ 0x0812D0F0
+	thumb_func_start TryStopSlotMachineLights
+TryStopSlotMachineLights: @ 0x0812D0F0
 	push {lr}
 	ldr r0, _0812D114
 	bl FindTaskIdByFunc
@@ -5936,10 +5936,10 @@ _0812D130:
 	bx r1
 	.align 2, 0
 _0812D134: .4byte sSlotMachineMenu_Pal
-	thumb_func_end sub_0812D0F0
+	thumb_func_end TryStopSlotMachineLights
 
-	thumb_func_start sub_0812D138
-sub_0812D138: @ 0x0812D138
+	thumb_func_start Task_FlashSlotMachineLights
+Task_FlashSlotMachineLights: @ 0x0812D138
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5987,7 +5987,7 @@ _0812D176:
 	.align 2, 0
 _0812D190: .4byte 0x03005B60
 _0812D194: .4byte sFlashingLightsPalTable
-	thumb_func_end sub_0812D138
+	thumb_func_end Task_FlashSlotMachineLights
 
 	thumb_func_start GameplayTask_PikaPower
 GameplayTask_PikaPower: @ 0x0812D198
@@ -6034,8 +6034,8 @@ _0812D1E4: .4byte 0x0203A800
 _0812D1E8: .4byte 0x03005B60
 	thumb_func_end DisplayPikaPower
 
-	thumb_func_start sub_0812D1EC
-sub_0812D1EC: @ 0x0812D1EC
+	thumb_func_start ResetPikaPowerBolts
+ResetPikaPowerBolts: @ 0x0812D1EC
 	push {r4, lr}
 	ldr r0, _0812D214
 	ldr r0, [r0]
@@ -6058,10 +6058,10 @@ sub_0812D1EC: @ 0x0812D1EC
 	.align 2, 0
 _0812D214: .4byte 0x0203A800
 _0812D218: .4byte 0x03005B60
-	thumb_func_end sub_0812D1EC
+	thumb_func_end ResetPikaPowerBolts
 
-	thumb_func_start sub_0812D21C
-sub_0812D21C: @ 0x0812D21C
+	thumb_func_start IsPikaPowerBoltAnimating
+IsPikaPowerBoltAnimating: @ 0x0812D21C
 	ldr r2, _0812D238
 	ldr r0, _0812D23C
 	ldr r0, [r0]
@@ -6078,7 +6078,7 @@ sub_0812D21C: @ 0x0812D21C
 	.align 2, 0
 _0812D238: .4byte 0x03005B60
 _0812D23C: .4byte 0x0203A800
-	thumb_func_end sub_0812D21C
+	thumb_func_end IsPikaPowerBoltAnimating
 
 	thumb_func_start RunInfoBoxActions
 RunInfoBoxActions: @ 0x0812D240
@@ -6296,8 +6296,8 @@ _0812D3AE:
 	.align 2, 0
 	thumb_func_end ClearTaskDataFields_2orHigher
 
-	thumb_func_start sub_0812D3C4
-sub_0812D3C4: @ 0x0812D3C4
+	thumb_func_start LoadPikaPowerMeter
+LoadPikaPowerMeter: @ 0x0812D3C4
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -6423,7 +6423,7 @@ _0812D494:
 _0812D4B0: .4byte 0x0203A798
 _0812D4B4: .4byte 0x03005B60
 _0812D4B8: .4byte 0x0203A800
-	thumb_func_end sub_0812D3C4
+	thumb_func_end LoadPikaPowerMeter
 
 	thumb_func_start BeginReeltime
 BeginReeltime: @ 0x0812D4BC
@@ -6520,9 +6520,9 @@ ReelTime_Init: @ 0x0812D52C
 	movs r0, #0x1e
 	movs r1, #0
 	bl LoadReelTimeWindowTilemap
-	bl sub_0812E484
+	bl CreateReelTimeMachineSprites
 	bl sub_0812E34C
-	bl sub_0812E660
+	bl CreateReelTimeNumberSprites
 	bl sub_0812E71C
 	bl sub_0812E7DC
 	bl GetReeltimeDraw
@@ -6982,7 +6982,7 @@ _0812D8E0:
 	ldrb r0, [r0, #2]
 	cmp r0, #0
 	beq _0812D91C
-	bl sub_0812D1EC
+	bl ResetPikaPowerBolts
 	ldr r0, [r5]
 	strb r6, [r0, #2]
 _0812D91C:
@@ -7012,7 +7012,7 @@ ReelTime_WaitClearPikaPower: @ 0x0812D930
 	cmp r0, #0
 	bne _0812D958
 _0812D948:
-	bl sub_0812D21C
+	bl IsPikaPowerBoltAnimating
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0812D958
@@ -7113,7 +7113,7 @@ _0812DA0C: .4byte 0x02021B38
 _0812DA10: .4byte 0x0812D4FD
 _0812DA14:
 	movs r0, #4
-	bl sub_0812DEF4
+	bl CreateDigitalDisplayScene
 	bl SlowReelSpeed
 	strh r0, [r5, #0xa]
 	strh r6, [r5, #0xc]
@@ -7173,7 +7173,7 @@ _0812DA76:
 	thumb_func_start ReelTime_EndSuccess
 ReelTime_EndSuccess: @ 0x0812DA7C
 	push {lr}
-	bl sub_0812E064
+	bl IsDigitalDisplayAnimFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0812DA96
@@ -7278,7 +7278,7 @@ _0812DB4C:
 	bne _0812DB8A
 	bl sub_0812EC80
 	bl sub_0812ECA4
-	bl sub_0812E5B8
+	bl CreateBrokenReelTimeMachineSprite
 	bl sub_0812EDD0
 	ldr r2, _0812DB94
 	ldr r0, _0812DB98
@@ -7480,8 +7480,8 @@ _0812DCDE:
 	.align 2, 0
 	thumb_func_end IsInfoBoxClosed
 
-	thumb_func_start sub_0812DCE4
-sub_0812DCE4: @ 0x0812DCE4
+	thumb_func_start Task_InfoBox
+Task_InfoBox: @ 0x0812DCE4
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -7503,7 +7503,7 @@ sub_0812DCE4: @ 0x0812DCE4
 	.align 2, 0
 _0812DD0C: .4byte sInfoBoxTasks
 _0812DD10: .4byte 0x03005B60
-	thumb_func_end sub_0812DCE4
+	thumb_func_end Task_InfoBox
 
 	thumb_func_start InfoBox_FadeIn
 InfoBox_FadeIn: @ 0x0812DD14
@@ -7550,7 +7550,7 @@ _0812DD54: .4byte 0x02037C74
 InfoBox_DrawWindow: @ 0x0812DD58
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_0812DFEC
+	bl DestroyDigitalDisplayScene
 	bl LoadInfoBoxTilemap
 	ldr r0, _0812DD84
 	bl AddWindow
@@ -7668,7 +7668,7 @@ InfoBox_CreateDigitalDisplay: @ 0x0812DE40
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #0xa]
-	bl sub_0812DEF4
+	bl CreateDigitalDisplayScene
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
@@ -7686,7 +7686,7 @@ InfoBox_LoadPikaPowerMeter: @ 0x0812DE58
 	ldr r0, _0812DE88
 	ldr r0, [r0]
 	ldrb r0, [r0, #2]
-	bl sub_0812D3C4
+	bl LoadPikaPowerMeter
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -7719,8 +7719,8 @@ InfoBox_FreeTask: @ 0x0812DE8C
 _0812DEA0: .4byte 0x0812DCE5
 	thumb_func_end InfoBox_FreeTask
 
-	thumb_func_start sub_0812DEA4
-sub_0812DEA4: @ 0x0812DEA4
+	thumb_func_start CreateDigitalDisplayTask
+CreateDigitalDisplayTask: @ 0x0812DEA4
 	push {lr}
 	ldr r0, _0812DEE4
 	movs r1, #3
@@ -7758,17 +7758,17 @@ _0812DEE4: .4byte 0x0812E0C1
 _0812DEE8: .4byte 0x0203A800
 _0812DEEC: .4byte 0x03005B60
 _0812DEF0: .4byte 0x0000FFFF
-	thumb_func_end sub_0812DEA4
+	thumb_func_end CreateDigitalDisplayTask
 
-	thumb_func_start sub_0812DEF4
-sub_0812DEF4: @ 0x0812DEF4
+	thumb_func_start CreateDigitalDisplayScene
+CreateDigitalDisplayScene: @ 0x0812DEF4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
-	bl sub_0812DFEC
+	bl DestroyDigitalDisplayScene
 	ldr r0, _0812DF6C
 	ldr r0, [r0]
 	adds r0, #0x3d
@@ -7826,7 +7826,7 @@ _0812DF62:
 _0812DF6C: .4byte 0x0203A800
 _0812DF70: .4byte 0x03005B60
 _0812DF74: .4byte sDigitalDisplayScenes
-	thumb_func_end sub_0812DEF4
+	thumb_func_end CreateDigitalDisplayScene
 
 	thumb_func_start sub_0812DF78
 sub_0812DF78: @ 0x0812DF78
@@ -7891,8 +7891,8 @@ _0812DFDE:
 	.align 2, 0
 	thumb_func_end sub_0812DF78
 
-	thumb_func_start sub_0812DFEC
-sub_0812DFEC: @ 0x0812DFEC
+	thumb_func_start DestroyDigitalDisplayScene
+DestroyDigitalDisplayScene: @ 0x0812DFEC
 	push {r4, r5, r6, lr}
 	ldr r0, _0812E050
 	ldr r0, [r0]
@@ -7949,10 +7949,10 @@ _0812E054: .4byte 0x03005B60
 _0812E058: .4byte 0x0000FFFF
 _0812E05C: .4byte sDigitalDisplaySceneExitCallbacks
 _0812E060: .4byte 0x020205AC
-	thumb_func_end sub_0812DFEC
+	thumb_func_end DestroyDigitalDisplayScene
 
-	thumb_func_start sub_0812E064
-sub_0812E064: @ 0x0812E064
+	thumb_func_start IsDigitalDisplayAnimFinished
+IsDigitalDisplayAnimFinished: @ 0x0812E064
 	push {r4, r5, lr}
 	ldr r0, _0812E0A0
 	ldr r0, [r0]
@@ -8000,10 +8000,10 @@ _0812E0B8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0812E064
+	thumb_func_end IsDigitalDisplayAnimFinished
 
-	thumb_func_start sub_0812E0C0
-sub_0812E0C0: @ 0x0812E0C0
+	thumb_func_start Task_DigitalDisplay
+Task_DigitalDisplay: @ 0x0812E0C0
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -8025,7 +8025,7 @@ sub_0812E0C0: @ 0x0812E0C0
 	.align 2, 0
 _0812E0E8: .4byte sDigitalDisplayTasks
 _0812E0EC: .4byte 0x03005B60
-	thumb_func_end sub_0812E0C0
+	thumb_func_end Task_DigitalDisplay
 
 	thumb_func_start DigitalDisplay_Idle
 DigitalDisplay_Idle: @ 0x0812E0F0
@@ -8501,8 +8501,8 @@ _0812E47A:
 _0812E480: .4byte 0x0000FFF8
 	thumb_func_end sub_0812E434
 
-	thumb_func_start sub_0812E484
-sub_0812E484: @ 0x0812E484
+	thumb_func_start CreateReelTimeMachineSprites
+CreateReelTimeMachineSprites: @ 0x0812E484
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8644,10 +8644,10 @@ _0812E5A8: .4byte 0x0203A800
 _0812E5AC: .4byte 0x0203A7B8
 _0812E5B0: .4byte sSpriteTemplate_ReelTimeMachine
 _0812E5B4: .4byte sSubspriteTable_ReelTimeMachine
-	thumb_func_end sub_0812E484
+	thumb_func_end CreateReelTimeMachineSprites
 
-	thumb_func_start sub_0812E5B8
-sub_0812E5B8: @ 0x0812E5B8
+	thumb_func_start CreateBrokenReelTimeMachineSprite
+CreateBrokenReelTimeMachineSprite: @ 0x0812E5B8
 	push {r4, r5, lr}
 	sub sp, #0x18
 	ldr r4, _0812E644
@@ -8724,10 +8724,10 @@ _0812E650: .4byte 0x02021B38
 _0812E654: .4byte 0x020205AC
 _0812E658: .4byte sSubspriteTable_BrokenReelTimeMachine
 _0812E65C: .4byte 0x0203A800
-	thumb_func_end sub_0812E5B8
+	thumb_func_end CreateBrokenReelTimeMachineSprite
 
-	thumb_func_start sub_0812E660
-sub_0812E660: @ 0x0812E660
+	thumb_func_start CreateReelTimeNumberSprites
+CreateReelTimeNumberSprites: @ 0x0812E660
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	movs r5, #0
@@ -8784,7 +8784,7 @@ _0812E666:
 _0812E6C8: .4byte sSpriteTemplate_ReelTimeNumbers
 _0812E6CC: .4byte 0x020205AC
 _0812E6D0: .4byte 0x0203A800
-	thumb_func_end sub_0812E660
+	thumb_func_end CreateReelTimeNumberSprites
 
 	thumb_func_start sub_0812E6D4
 sub_0812E6D4: @ 0x0812E6D4

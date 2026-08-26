@@ -128,7 +128,7 @@ gSplashAffineAnim: @ 0x0856F1CC
 	rodata_affine_anim_frame 10, -10, 0x0800, 0
 	rodata_affine_anim_frame -4, 6, 0x0800, 0
 	rodata_affine_anim_end
-	@ pret/pokeemerald-jp direct xref for 0x0856F1EC: battle_anim_effects_2.s: sub_08105304
+	@ pret/pokeemerald-jp direct xref for 0x0856F1EC: battle_anim_effects_2.s: AnimTask_GrowAndShrink
 	.globl gSwaggerBulkUpAffineAnim
 gSwaggerBulkUpAffineAnim: @ 0x0856F1EC
 	rodata_affine_anim_frame -4, -5, 0x0C00, 0

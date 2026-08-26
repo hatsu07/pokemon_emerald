@@ -2892,8 +2892,8 @@ _081052F8:
 _08105300: .4byte gSplashAffineAnim
 	thumb_func_end AnimTask_SplashStep
 
-	thumb_func_start sub_08105304
-sub_08105304: @ 0x08105304
+	thumb_func_start AnimTask_GrowAndShrink
+AnimTask_GrowAndShrink: @ 0x08105304
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2919,7 +2919,7 @@ sub_08105304: @ 0x08105304
 _08105334: .4byte 0x03005B60
 _08105338: .4byte gSwaggerBulkUpAffineAnim
 _0810533C: .4byte 0x08105341
-	thumb_func_end sub_08105304
+	thumb_func_end AnimTask_GrowAndShrink
 
 	thumb_func_start sub_08105340
 sub_08105340: @ 0x08105340

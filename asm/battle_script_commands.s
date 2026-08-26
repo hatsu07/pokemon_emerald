@@ -29215,8 +29215,8 @@ _08054580: .4byte 0x02023EAF
 _08054584: .4byte 0x02023EB8
 	thumb_func_end atkC5_setsemiinvulnerablebit
 
-	thumb_func_start sub_08054588
-sub_08054588: @ 0x08054588
+	thumb_func_start Cmd_clearsemiinvulnerablebit
+Cmd_clearsemiinvulnerablebit: @ 0x08054588
 	push {lr}
 	ldr r0, _0805459C
 	ldrh r1, [r0]
@@ -29286,7 +29286,7 @@ _08054608: .4byte 0x02023F50
 _0805460C: .4byte 0x02023EAF
 _08054610: .4byte 0xFFFBFFFF
 _08054614: .4byte 0x02023EB8
-	thumb_func_end sub_08054588
+	thumb_func_end Cmd_clearsemiinvulnerablebit
 
 	thumb_func_start atkC7_setminimize
 atkC7_setminimize: @ 0x08054618

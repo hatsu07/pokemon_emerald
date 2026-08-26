@@ -1034,7 +1034,7 @@ TrySpawnEventObjectTemplate: @ 0x0808D4B0
 	add r2, sp, #0x20
 	mov r0, sb
 	add r1, sp, #8
-	bl sub_0808D6C0
+	bl MakeSpriteTemplateFromObjectEventTemplate
 	ldrh r3, [r7, #6]
 	ldr r2, _0808D528
 	add r1, sp, #0x24
@@ -1280,8 +1280,8 @@ MakeObjectTemplateFromEventObjectGraphicsInfoWithCallbackIndex: @ 0x0808D6A0
 _0808D6BC: .4byte 0x084DD88C
 	thumb_func_end MakeObjectTemplateFromEventObjectGraphicsInfoWithCallbackIndex
 
-	thumb_func_start sub_0808D6C0
-sub_0808D6C0: @ 0x0808D6C0
+	thumb_func_start MakeSpriteTemplateFromObjectEventTemplate
+MakeSpriteTemplateFromObjectEventTemplate: @ 0x0808D6C0
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -1293,7 +1293,7 @@ sub_0808D6C0: @ 0x0808D6C0
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0808D6C0
+	thumb_func_end MakeSpriteTemplateFromObjectEventTemplate
 
 	thumb_func_start AddPseudoEventObject
 AddPseudoEventObject: @ 0x0808D6D8
