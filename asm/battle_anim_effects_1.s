@@ -6454,8 +6454,8 @@ _081021DE:
 _081021E4: .4byte 0x081023D5
 	thumb_func_end AnimBowMon
 
-	thumb_func_start sub_081021E8
-sub_081021E8: @ 0x081021E8
+	thumb_func_start AnimBowMon_Step1
+AnimBowMon_Step1: @ 0x081021E8
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -6492,7 +6492,7 @@ _08102228: .4byte 0x020380D6
 _0810222C: .4byte 0x02023E88
 _08102230: .4byte 0x08102239
 _08102234: .4byte 0x080A5EF9
-	thumb_func_end sub_081021E8
+	thumb_func_end AnimBowMon_Step1
 
 	thumb_func_start AnimBowMon_Step1_Callback
 AnimBowMon_Step1_Callback: @ 0x08102238
@@ -6564,8 +6564,8 @@ _081022BC: .4byte 0xFFFFFD00
 _081022C0: .4byte 0x081023D5
 	thumb_func_end AnimBowMon_Step1_Callback
 
-	thumb_func_start sub_081022C4
-sub_081022C4: @ 0x081022C4
+	thumb_func_start AnimBowMon_Step2
+AnimBowMon_Step2: @ 0x081022C4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #4
@@ -6602,7 +6602,7 @@ _08102304: .4byte 0x020380D6
 _08102308: .4byte 0x02023E88
 _0810230C: .4byte 0x081023D5
 _08102310: .4byte 0x080A5EF9
-	thumb_func_end sub_081022C4
+	thumb_func_end AnimBowMon_Step2
 
 	thumb_func_start AnimBowMon_Step3
 AnimBowMon_Step3: @ 0x08102314

@@ -3081,8 +3081,8 @@ _081091C0: .4byte 0x0000FFE0
 _081091C4: .4byte 0x081091C9
 	thumb_func_end AnimTask_WaterSport
 
-	thumb_func_start sub_081091C8
-sub_081091C8: @ 0x081091C8
+	thumb_func_start AnimTask_WaterSport_Step
+AnimTask_WaterSport_Step: @ 0x081091C8
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -3245,7 +3245,7 @@ _08109308:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081091C8
+	thumb_func_end AnimTask_WaterSport_Step
 
 	thumb_func_start CreateWaterSportDroplet
 CreateWaterSportDroplet: @ 0x08109310

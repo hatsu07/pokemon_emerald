@@ -24,8 +24,8 @@ _081B966C: .4byte 0x085E196C
 _081B9670: .4byte 0x02037280
 	thumb_func_end sub_081B9668
 
-	thumb_func_start sub_081B9674
-sub_081B9674: @ 0x081B9674
+	thumb_func_start InitVerdanturfTentChallenge
+InitVerdanturfTentChallenge: @ 0x081B9674
 	push {lr}
 	ldr r1, _081B96B4
 	ldr r0, [r1]
@@ -62,7 +62,7 @@ _081B96B8: .4byte 0x00000CA8
 _081B96BC: .4byte 0x00000CB2
 _081B96C0: .4byte 0x00000CA9
 _081B96C4: .4byte 0x03005AEC
-	thumb_func_end sub_081B9674
+	thumb_func_end InitVerdanturfTentChallenge
 
 	thumb_func_start sub_081B96C8
 sub_081B96C8: @ 0x081B96C8
@@ -263,8 +263,8 @@ _081B9838: .4byte 0x085E1990
 _081B983C: .4byte 0x02037280
 	thumb_func_end sub_081B9834
 
-	thumb_func_start sub_081B9840
-sub_081B9840: @ 0x081B9840
+	thumb_func_start InitFallarborTentChallenge
+InitFallarborTentChallenge: @ 0x081B9840
 	push {lr}
 	ldr r1, _081B9880
 	ldr r0, [r1]
@@ -301,7 +301,7 @@ _081B9884: .4byte 0x00000CA8
 _081B9888: .4byte 0x00000CB2
 _081B988C: .4byte 0x00000CA9
 _081B9890: .4byte 0x03005AEC
-	thumb_func_end sub_081B9840
+	thumb_func_end InitFallarborTentChallenge
 
 	thumb_func_start sub_081B9894
 sub_081B9894: @ 0x081B9894
@@ -467,8 +467,8 @@ _081B99C0: .4byte 0x085E19B0
 _081B99C4: .4byte 0x02037280
 	thumb_func_end sub_081B99BC
 
-	thumb_func_start sub_081B99C8
-sub_081B99C8: @ 0x081B99C8
+	thumb_func_start InitSlateportTentChallenge
+InitSlateportTentChallenge: @ 0x081B99C8
 	push {lr}
 	ldr r1, _081B9A08
 	ldr r0, [r1]
@@ -505,7 +505,7 @@ _081B9A0C: .4byte 0x00000CA8
 _081B9A10: .4byte 0x00000CB2
 _081B9A14: .4byte 0x00000CA9
 _081B9A18: .4byte 0x03005AEC
-	thumb_func_end sub_081B99C8
+	thumb_func_end InitSlateportTentChallenge
 
 	thumb_func_start sub_081B9A1C
 sub_081B9A1C: @ 0x081B9A1C
@@ -539,8 +539,8 @@ _081B9A4C: .4byte 0x02037284
 _081B9A50: .4byte 0x00000E6E
 	thumb_func_end sub_081B9A38
 
-	thumb_func_start sub_081B9A54
-sub_081B9A54: @ 0x081B9A54
+	thumb_func_start SaveSlateportTentChallenge
+SaveSlateportTentChallenge: @ 0x081B9A54
 	push {r4, lr}
 	ldr r4, _081B9A88
 	ldr r0, [r4]
@@ -569,10 +569,10 @@ _081B9A88: .4byte 0x03005AF0
 _081B9A8C: .4byte 0x02037282
 _081B9A90: .4byte 0x00000CA8
 _081B9A94: .4byte 0x00000CA9
-	thumb_func_end sub_081B9A54
+	thumb_func_end SaveSlateportTentChallenge
 
-	thumb_func_start sub_081B9A98
-sub_081B9A98: @ 0x081B9A98
+	thumb_func_start SetRandomSlateportTentPrize
+SetRandomSlateportTentPrize: @ 0x081B9A98
 	push {r4, r5, lr}
 	ldr r0, _081B9AB4
 	ldr r4, [r0]
@@ -589,10 +589,10 @@ sub_081B9A98: @ 0x081B9A98
 _081B9AB4: .4byte 0x03005AF0
 _081B9AB8: .4byte gBattleTentData_085E19D8
 _081B9ABC: .4byte 0x00000E6E
-	thumb_func_end sub_081B9A98
+	thumb_func_end SetRandomSlateportTentPrize
 
-	thumb_func_start sub_081B9AC0
-sub_081B9AC0: @ 0x081B9AC0
+	thumb_func_start GiveSlateportTentPrize
+GiveSlateportTentPrize: @ 0x081B9AC0
 	push {r4, r5, lr}
 	ldr r4, _081B9AF8
 	ldr r0, [r4]
@@ -634,7 +634,7 @@ _081B9B0E:
 	bx r0
 	.align 2, 0
 _081B9B14: .4byte 0x02037290
-	thumb_func_end sub_081B9AC0
+	thumb_func_end GiveSlateportTentPrize
 
 	thumb_func_start sub_081B9B18
 sub_081B9B18: @ 0x081B9B18

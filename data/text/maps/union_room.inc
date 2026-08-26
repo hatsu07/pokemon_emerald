@@ -1919,7 +1919,7 @@ sTradeBoardListMenuItems: @ 0x082C225C
 sTradeBoardListMenuTemplate:
 	.4byte sTradeBoardListMenuItems @ items
 	.4byte ListMenuDefaultCursorMoveFunc @ ListMenuDefaultCursorMoveFunc + 1 @ moveCursorFunc
-	.4byte sub_080176B0 @ TradeBoardListMenuItemPrintFunc + 1 @ itemPrintFunc
+	.4byte TradeBoardListMenuItemPrintFunc @ TradeBoardListMenuItemPrintFunc + 1 @ itemPrintFunc
 	.2byte 10 @ totalItems
 	.2byte 6 @ maxShowed
 	.byte 0x00, 0x00, 0x0C, 0x01, 0xE1, 0xDF, 0x01, 0x01 @ packed window/cursor/font fields

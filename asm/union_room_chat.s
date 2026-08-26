@@ -3310,8 +3310,8 @@ _0801F500:
 	.align 2, 0
 	thumb_func_end Display_LoadGfx
 
-	thumb_func_start sub_0801F508
-sub_0801F508: @ 0x0801F508
+	thumb_func_start Display_ShowKeyboardSwapMenu
+Display_ShowKeyboardSwapMenu: @ 0x0801F508
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -3341,7 +3341,7 @@ _0801F538:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801F508
+	thumb_func_end Display_ShowKeyboardSwapMenu
 
 	thumb_func_start Display_HideKeyboardSwapMenu
 Display_HideKeyboardSwapMenu: @ 0x0801F540
@@ -4126,8 +4126,8 @@ _0801FAF4:
 	.align 2, 0
 	thumb_func_end sub_0801FAAC
 
-	thumb_func_start sub_0801FAFC
-sub_0801FAFC: @ 0x0801FAFC
+	thumb_func_start Display_PrintSavingDontTurnOff
+Display_PrintSavingDontTurnOff: @ 0x0801FAFC
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -4163,7 +4163,7 @@ _0801FB38:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801FAFC
+	thumb_func_end Display_PrintSavingDontTurnOff
 
 	thumb_func_start Display_PrintSavedTheGame
 Display_PrintSavedTheGame: @ 0x0801FB40
@@ -4210,8 +4210,8 @@ _0801FB90:
 	.align 2, 0
 	thumb_func_end Display_PrintSavedTheGame
 
-	thumb_func_start sub_0801FB98
-sub_0801FB98: @ 0x0801FB98
+	thumb_func_start Display_AskConfirmLeaderLeave
+Display_AskConfirmLeaderLeave: @ 0x0801FB98
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -4251,7 +4251,7 @@ _0801FBE0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801FB98
+	thumb_func_end Display_AskConfirmLeaderLeave
 
 	thumb_func_start sub_0801FBE8
 sub_0801FBE8: @ 0x0801FBE8

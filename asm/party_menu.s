@@ -18638,8 +18638,8 @@ _081B909E:
 	bx r0
 	thumb_func_end task_hm_without_phase_2
 
-	thumb_func_start sub_081B90A4
-sub_081B90A4: @ 0x081B90A4
+	thumb_func_start ChooseContestMon
+ChooseContestMon: @ 0x081B90A4
 	push {lr}
 	bl ScriptContext2_Enable
 	movs r0, #1
@@ -18652,10 +18652,10 @@ sub_081B90A4: @ 0x081B90A4
 	bx r0
 	.align 2, 0
 _081B90C0: .4byte 0x081B90C5
-	thumb_func_end sub_081B90A4
+	thumb_func_end ChooseContestMon
 
-	thumb_func_start sub_081B90C4
-sub_081B90C4: @ 0x081B90C4
+	thumb_func_start Task_ChooseContestMon
+Task_ChooseContestMon: @ 0x081B90C4
 	push {r4, r5, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -18690,7 +18690,7 @@ _081B90FC:
 _081B9104: .4byte 0x02037C74
 _081B9108: .4byte 0x081B1041
 _081B910C: .4byte 0x081B9111
-	thumb_func_end sub_081B90C4
+	thumb_func_end Task_ChooseContestMon
 
 	thumb_func_start CB2_ChooseContestMon
 CB2_ChooseContestMon: @ 0x081B9110
@@ -18910,8 +18910,8 @@ _081B92B4:
 _081B92BC: .4byte 0x02024190
 	thumb_func_end DoBattlePyramidMonsHaveHeldItem
 
-	thumb_func_start sub_081B92C0
-sub_081B92C0: @ 0x081B92C0
+	thumb_func_start BattlePyramidChooseMonHeldItems
+BattlePyramidChooseMonHeldItems: @ 0x081B92C0
 	push {lr}
 	bl ScriptContext2_Enable
 	movs r0, #1
@@ -18924,10 +18924,10 @@ sub_081B92C0: @ 0x081B92C0
 	bx r0
 	.align 2, 0
 _081B92DC: .4byte 0x081B92E1
-	thumb_func_end sub_081B92C0
+	thumb_func_end BattlePyramidChooseMonHeldItems
 
-	thumb_func_start sub_081B92E0
-sub_081B92E0: @ 0x081B92E0
+	thumb_func_start Task_BattlePyramidChooseMonHeldItems
+Task_BattlePyramidChooseMonHeldItems: @ 0x081B92E0
 	push {r4, r5, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -18962,7 +18962,7 @@ _081B9318:
 _081B9320: .4byte 0x02037C74
 _081B9324: .4byte 0x081B1041
 _081B9328: .4byte 0x081B9031
-	thumb_func_end sub_081B92E0
+	thumb_func_end Task_BattlePyramidChooseMonHeldItems
 
 	thumb_func_start MoveDeleterChooseMoveToForget
 MoveDeleterChooseMoveToForget: @ 0x081B932C

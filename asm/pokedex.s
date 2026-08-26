@@ -7035,7 +7035,7 @@ _080BE384:
 	movs r0, #0
 	movs r2, #0x11
 	movs r3, #3
-	bl sub_080C00A0
+	bl PrintCryScreenSpeciesName
 	ldr r0, [r5]
 	ldrb r1, [r0, #2]
 	movs r0, #2
@@ -8064,7 +8064,7 @@ _080BEC24:
 	movs r0, #0
 	movs r2, #0xb
 	movs r3, #4
-	bl sub_080C00A0
+	bl PrintCryScreenSpeciesName
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	ldr r0, _080BEC60
@@ -8723,7 +8723,7 @@ _080BF1D8:
 	movs r0, #0
 	movs r2, #4
 	movs r3, #0xf
-	bl sub_080C00A0
+	bl PrintCryScreenSpeciesName
 	ldr r0, _080BF218
 	movs r1, #9
 	movs r2, #0xf
@@ -9511,7 +9511,7 @@ _080BF878:
 	adds r1, r5, #0
 	movs r2, #0x11
 	movs r3, #3
-	bl sub_080C00A0
+	bl PrintCryScreenSpeciesName
 	ldr r0, _080BF8F4
 	movs r1, #0xd
 	movs r2, #5
@@ -10574,8 +10574,8 @@ UnusedPrintNum: @ 0x080C0020
 	bx r0
 	thumb_func_end UnusedPrintNum
 
-	thumb_func_start sub_080C00A0
-sub_080C00A0: @ 0x080C00A0
+	thumb_func_start PrintCryScreenSpeciesName
+PrintCryScreenSpeciesName: @ 0x080C00A0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -10667,7 +10667,7 @@ _080C0134:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080C00A0
+	thumb_func_end PrintCryScreenSpeciesName
 
 	thumb_func_start UnusedPrintMonName
 UnusedPrintMonName: @ 0x080C0150
@@ -11778,7 +11778,7 @@ _080C09A2:
 	movs r0, #0
 	bl sub_080C1684
 	adds r0, r4, #0
-	bl sub_080C175C
+	bl PrintSelectedSearchParameters
 	movs r0, #0
 	movs r1, #3
 	bl CopyWindowToVram
@@ -11906,8 +11906,8 @@ _080C0ADA:
 	.align 2, 0
 	thumb_func_end FreeSearchWindowAndBgBuffers
 
-	thumb_func_start sub_080C0AE0
-sub_080C0AE0: @ 0x080C0AE0
+	thumb_func_start Task_SwitchToSearchMenuTopBar
+Task_SwitchToSearchMenuTopBar: @ 0x080C0AE0
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -11920,7 +11920,7 @@ sub_080C0AE0: @ 0x080C0AE0
 	ldrb r0, [r5, #8]
 	bl sub_080C1684
 	adds r0, r4, #0
-	bl sub_080C175C
+	bl PrintSelectedSearchParameters
 	movs r0, #0
 	movs r1, #2
 	bl CopyWindowToVram
@@ -11934,7 +11934,7 @@ sub_080C0AE0: @ 0x080C0AE0
 	.align 2, 0
 _080C0B18: .4byte 0x03005B60
 _080C0B1C: .4byte 0x080C0B21
-	thumb_func_end sub_080C0AE0
+	thumb_func_end Task_SwitchToSearchMenuTopBar
 
 	thumb_func_start Task_HandleSearchTopBarInput
 Task_HandleSearchTopBarInput: @ 0x080C0B20
@@ -12075,8 +12075,8 @@ _080C0C34: .4byte 0x03005B60
 _080C0C38: .4byte 0x03002360
 	thumb_func_end Task_HandleSearchTopBarInput
 
-	thumb_func_start sub_080C0C3C
-sub_080C0C3C: @ 0x080C0C3C
+	thumb_func_start Task_SwitchToSearchMenu
+Task_SwitchToSearchMenu: @ 0x080C0C3C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -12090,7 +12090,7 @@ sub_080C0C3C: @ 0x080C0C3C
 	ldrb r1, [r5, #0xa]
 	bl HighlightSelectedSearchMenuItem
 	adds r0, r4, #0
-	bl sub_080C175C
+	bl PrintSelectedSearchParameters
 	movs r0, #0
 	movs r1, #2
 	bl CopyWindowToVram
@@ -12104,7 +12104,7 @@ sub_080C0C3C: @ 0x080C0C3C
 	.align 2, 0
 _080C0C74: .4byte 0x03005B60
 _080C0C78: .4byte 0x080C0C7D
-	thumb_func_end sub_080C0C3C
+	thumb_func_end Task_SwitchToSearchMenu
 
 	thumb_func_start Task_HandleSearchMenuInput
 Task_HandleSearchMenuInput: @ 0x080C0C7C
@@ -12636,8 +12636,8 @@ _080C10FC: .4byte 0x03005B60
 _080C1100: .4byte 0x080C0C3D
 	thumb_func_end Task_SearchCompleteWaitForInput
 
-	thumb_func_start sub_080C1104
-sub_080C1104: @ 0x080C1104
+	thumb_func_start Task_SelectSearchMenuItem
+Task_SelectSearchMenuItem: @ 0x080C1104
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -12690,7 +12690,7 @@ _080C116C: .4byte 0x03005B60
 _080C1170: .4byte gPokedexData_085443CC
 _080C1174: .4byte 0x085C9299
 _080C1178: .4byte 0x080C117D
-	thumb_func_end sub_080C1104
+	thumb_func_end Task_SelectSearchMenuItem
 
 	thumb_func_start sub_080C117C
 sub_080C117C: @ 0x080C117C
@@ -13417,8 +13417,8 @@ _080C1732:
 _080C1758: .4byte gPokedexData_0854414C
 	thumb_func_end HighlightSelectedSearchMenuItem
 
-	thumb_func_start sub_080C175C
-sub_080C175C: @ 0x080C175C
+	thumb_func_start PrintSelectedSearchParameters
+PrintSelectedSearchParameters: @ 0x080C175C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -13517,7 +13517,7 @@ _080C1828: .4byte gPokedexData_085442B8
 _080C182C: .4byte gPokedexData_08544318
 _080C1830: .4byte 0x08544228
 _080C1834: .4byte 0x08544210
-	thumb_func_end sub_080C175C
+	thumb_func_end PrintSelectedSearchParameters
 
 	thumb_func_start DrawOrEraseSearchParameterBox
 DrawOrEraseSearchParameterBox: @ 0x080C1838

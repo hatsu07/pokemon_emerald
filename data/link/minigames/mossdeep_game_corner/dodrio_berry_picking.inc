@@ -114,7 +114,7 @@ gLz77Asset_082CAE78: @ 0x082CAE78
 gLz77Asset_082CB0C8: @ 0x082CB0C8
 	.incbin "build/graphics/dodrio_berry_picking/tree_border_left_rom_exact.bin.lz"
 	.byte 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x082CB314: dodrio_berry_picking.s: HandlePickBerries, sub_080264E4
+	@ pret/pokeemerald-jp direct xref for 0x082CB314: dodrio_berry_picking.s: HandlePickBerries, UpdateFallingBerries
 	.globl sDodrioBerryPickingBerryFallDelays
 sDodrioBerryPickingBerryFallDelays: @ 0x082CB314
 	@ canonical pret/pokeemerald: sBerryFallDelays

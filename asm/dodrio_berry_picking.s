@@ -690,7 +690,7 @@ _08024C68:
 	.align 2, 0
 _08024C88: .4byte 0x0202294C
 _08024C8C:
-	bl sub_0802E7E8
+	bl IsMinigameCountdownRunning
 	cmp r0, #0
 	bne _08024CD0
 	ldr r0, _08024C9C
@@ -845,7 +845,7 @@ _08024DB0:
 	movs r0, #0xb
 	bl SetGameFunc
 _08024DB6:
-	bl sub_080264E4
+	bl UpdateFallingBerries
 	bl HandleSound_Leader
 _08024DBE:
 	pop {r4}
@@ -963,7 +963,7 @@ _08024E92:
 	thumb_func_start WaitEndGame_Leader
 WaitEndGame_Leader: @ 0x08024E9C
 	push {r4, r5, lr}
-	bl sub_080264E4
+	bl UpdateFallingBerries
 	bl HandleSound_Leader
 	bl ReadyToEndGame_Leader
 	cmp r0, #1
@@ -1306,7 +1306,7 @@ _08025128:
 	bl SetStatusBarInvisibility
 	bl ResetCloudPos
 	movs r0, #1
-	bl sub_08028BF4
+	bl SetCloudInvisibility
 	movs r0, #2
 	bl SetGfxFuncById
 	ldr r0, _08025148
@@ -1932,7 +1932,7 @@ _08025624:
 _0802564A:
 	bl SetRandomPrize
 	movs r0, #0
-	bl sub_08028BF4
+	bl SetCloudInvisibility
 _08025654:
 	add sp, #4
 	pop {r4}
@@ -3849,8 +3849,8 @@ _080264DC: .4byte sDodrioBerryPickingHeadToColumnMap
 _080264E0: .4byte 0x000031D4
 	thumb_func_end TryPickBerry
 
-	thumb_func_start sub_080264E4
-sub_080264E4: @ 0x080264E4
+	thumb_func_start UpdateFallingBerries
+UpdateFallingBerries: @ 0x080264E4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4152,7 +4152,7 @@ _08026734:
 	bx r0
 	.align 2, 0
 _08026744: .4byte 0x000032EB
-	thumb_func_end sub_080264E4
+	thumb_func_end UpdateFallingBerries
 
 	thumb_func_start UpdateBerrySprites
 UpdateBerrySprites: @ 0x08026748
@@ -8665,7 +8665,7 @@ _0802886C:
 	cmp r5, #3
 	bls _0802881C
 	movs r0, #1
-	bl sub_0802895C
+	bl SetBerryIconsInvisibility
 	add sp, #0x30
 	pop {r3, r4}
 	mov r8, r3
@@ -8770,8 +8770,8 @@ _08028954: .4byte 0x020205AC
 _08028958: .4byte 0x0202296C
 	thumb_func_end SetBerryInvisibility
 
-	thumb_func_start sub_0802895C
-sub_0802895C: @ 0x0802895C
+	thumb_func_start SetBerryIconsInvisibility
+SetBerryIconsInvisibility: @ 0x0802895C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -8809,7 +8809,7 @@ _08028972:
 	.align 2, 0
 _080289A0: .4byte 0x020205AC
 _080289A4: .4byte 0x02022998
-	thumb_func_end sub_0802895C
+	thumb_func_end SetBerryIconsInvisibility
 
 	thumb_func_start SetBerryYPos
 SetBerryYPos: @ 0x080289A8
@@ -9120,8 +9120,8 @@ _08028BEC: .4byte 0x02022964
 _08028BF0: .4byte 0x020205AC
 	thumb_func_end FreeCloudSprites
 
-	thumb_func_start sub_08028BF4
-sub_08028BF4: @ 0x08028BF4
+	thumb_func_start SetCloudInvisibility
+SetCloudInvisibility: @ 0x08028BF4
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -9159,7 +9159,7 @@ _08028C0A:
 	.align 2, 0
 _08028C38: .4byte 0x020205AC
 _08028C3C: .4byte 0x02022964
-	thumb_func_end sub_08028BF4
+	thumb_func_end SetCloudInvisibility
 
 	thumb_func_start GetDodrioXPos
 GetDodrioXPos: @ 0x08028C40
@@ -10686,7 +10686,7 @@ _080298AC:
 	movs r0, #0
 	bl CopyBgTilemapBufferToVram
 	movs r0, #0
-	bl sub_0802895C
+	bl SetBerryIconsInvisibility
 	ldr r0, _080298C4
 	ldr r1, [r0]
 	ldr r0, _080298D0
@@ -10724,7 +10724,7 @@ _080298FA:
 	movs r0, #5
 	bl PlaySE
 	movs r0, #1
-	bl sub_0802895C
+	bl SetBerryIconsInvisibility
 	b _08029CA0
 	.align 2, 0
 _0802990C: .4byte 0x020229AC

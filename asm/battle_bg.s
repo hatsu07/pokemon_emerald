@@ -812,8 +812,8 @@ _08035BC0: .4byte gBattleBgData_085ABC82
 _08035BC4: .4byte gBattleBgData_085ABC88
 	thumb_func_end sub_08035AA0
 
-	thumb_func_start sub_08035BC8
-sub_08035BC8: @ 0x08035BC8
+	thumb_func_start InitLinkBattleVsScreen
+InitLinkBattleVsScreen: @ 0x08035BC8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1296,7 +1296,7 @@ _08035FA8: .4byte 0x020205AC
 _08035FAC: .4byte 0x02024140
 _08035FB0: .4byte 0x000003FF
 _08035FB4: .4byte 0xFFFFFC00
-	thumb_func_end sub_08035BC8
+	thumb_func_end InitLinkBattleVsScreen
 
 	thumb_func_start DrawBattleEntryBackground
 DrawBattleEntryBackground: @ 0x08035FB8

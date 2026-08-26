@@ -85,7 +85,7 @@ EReader_Transfer: @ 0x081D4468
 	ldr r2, [r4, #8]
 	movs r0, #1
 	movs r3, #0
-	bl sub_081D33F0
+	bl EReaderHandleTransfer
 	adds r1, r0, #0
 	strh r1, [r4]
 	movs r0, #0x13

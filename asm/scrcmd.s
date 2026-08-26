@@ -4861,7 +4861,7 @@ _0809B058: .4byte 0x02037290
 	thumb_func_start ScrCmd_showcontestresults
 ScrCmd_showcontestresults: @ 0x0809B05C
 	push {lr}
-	bl sub_081B90A4
+	bl ChooseContestMon
 	bl ScriptContext1_Stop
 	movs r0, #1
 	pop {r1}

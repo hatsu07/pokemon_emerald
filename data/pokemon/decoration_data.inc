@@ -360,7 +360,7 @@ gDecorationData_085821D8: @ 0x085821D8
 	.2byte 0x7FFF, 0x0000, 0x530E, 0x677F, 0x4A9B, 0x3A19, 0x296F, 0x398C
 	.2byte 0x20E5, 0x29B4, 0x1CC9, 0x6F39, 0x2F1F, 0x2E77, 0x2D9F, 0x2118
 	.2byte 0x7FFF, 0x0000
-	.4byte sub_0812A1CC
+	.4byte PutAwayDecoration
 	.4byte sub_08129B24
 	@ pret/pokeemerald-jp direct xref for 0x08582234: decoration.s: sub_0812A1FC
 	.globl gDecorationData_08582234

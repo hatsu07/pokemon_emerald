@@ -37,7 +37,7 @@ gPokemonJumpData_082CECF0: @ 0x082CECF0
 	.4byte ResetGame_Leader
 	.4byte sub_0802B358
 	.4byte GivePrize_Leader
-	.4byte sub_0802B414
+	.4byte SavePokeJump
 	.4byte GameIntro_Member
 	.4byte WaitRound_Member
 	.4byte GameRound_Member
@@ -46,7 +46,7 @@ gPokemonJumpData_082CECF0: @ 0x082CECF0
 	.4byte ResetGame_Member
 	.4byte sub_0802B358
 	.4byte GivePrize_Member
-	.4byte sub_0802B414
+	.4byte SavePokeJump
 	@ pret/pokeemerald-jp direct xref for 0x082CEEC8: pokemon_jump.s: UpdateVineSpeed
 	.globl gPokemonJumpData_082CEEC8
 gPokemonJumpData_082CEEC8: @ 0x082CEEC8

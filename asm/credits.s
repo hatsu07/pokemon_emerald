@@ -704,8 +704,8 @@ _0817599C: .4byte 0x0203B9F4
 _081759A0: .4byte 0x0817564D
 	thumb_func_end Task_LoadShowMons
 
-	thumb_func_start sub_081759A4
-sub_081759A4: @ 0x081759A4
+	thumb_func_start Task_CreditsTheEnd1
+Task_CreditsTheEnd1: @ 0x081759A4
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -742,7 +742,7 @@ _081759E0:
 	bx r0
 	.align 2, 0
 _081759E8: .4byte 0x081759ED
-	thumb_func_end sub_081759A4
+	thumb_func_end Task_CreditsTheEnd1
 
 	thumb_func_start Task_CreditsTheEnd2
 Task_CreditsTheEnd2: @ 0x081759EC
@@ -1541,8 +1541,8 @@ _0817601E:
 	bx r1
 	thumb_func_end sub_08175F1C
 
-	thumb_func_start sub_08176024
-sub_08176024: @ 0x08176024
+	thumb_func_start Task_ShowMons
+Task_ShowMons: @ 0x08176024
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1699,7 +1699,7 @@ _08176150:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08176024
+	thumb_func_end Task_ShowMons
 
 	thumb_func_start Task_BikeScene
 Task_BikeScene: @ 0x0817615C

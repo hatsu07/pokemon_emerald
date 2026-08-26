@@ -7178,7 +7178,7 @@ PrintInitialWordSelectText: @ 0x0811DFAC
 	push {lr}
 	movs r0, #0
 	movs r1, #4
-	bl sub_0811E07C
+	bl PrintWordSelectText
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -7197,7 +7197,7 @@ PrintWordSelectNextRowDown: @ 0x0811DFBC
 	bl EraseWordSelectRows
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_0811E07C
+	bl PrintWordSelectText
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -7215,7 +7215,7 @@ PrintWordSelectNextRowUp: @ 0x0811DFE0
 	bl EraseWordSelectRows
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_0811E07C
+	bl PrintWordSelectText
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -7250,7 +7250,7 @@ _0811E026:
 	bl EraseWordSelectRows
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0811E07C
+	bl PrintWordSelectText
 _0811E040:
 	pop {r4, r5}
 	pop {r0}
@@ -7277,7 +7277,7 @@ PrintWordSelectRowsPageUp: @ 0x0811E048
 	bl EraseWordSelectRows
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0811E07C
+	bl PrintWordSelectText
 _0811E074:
 	pop {r4, r5}
 	pop {r0}
@@ -7285,8 +7285,8 @@ _0811E074:
 	.align 2, 0
 	thumb_func_end PrintWordSelectRowsPageUp
 
-	thumb_func_start sub_0811E07C
-sub_0811E07C: @ 0x0811E07C
+	thumb_func_start PrintWordSelectText
+PrintWordSelectText: @ 0x0811E07C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7401,7 +7401,7 @@ _0811E144:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0811E07C
+	thumb_func_end PrintWordSelectText
 
 	thumb_func_start EraseWordSelectRows
 EraseWordSelectRows: @ 0x0811E164

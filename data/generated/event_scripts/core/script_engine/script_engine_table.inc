@@ -288,7 +288,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x014, GetObjectEventLocalIdByFlag
 	script_special_handler 0x015, GetSecretBaseTypeInFrontOfPlayer
 	script_special_handler 0x016, SetSecretBaseOwnerGfxId
-	script_special_handler 0x017, sub_081296F0
+	script_special_handler 0x017, PutAwayDecorationIteration
 	script_special_handler 0x018, EnterNewlyCreatedSecretBase
 	script_special_handler 0x019, SetBattledOwnerFromResult
 	script_special_handler 0x01A, DoSecretBasePCTurnOffEffect
@@ -349,7 +349,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x051, BufferContestTrainerAndMonNames
 	script_special_handler 0x052, GetContestMonConditionRanking
 	script_special_handler 0x053, SetContestTrainerGfxIds
-	script_special_handler 0x054, sub_080F87C0
+	script_special_handler 0x054, TryEnterContestMon
 	script_special_handler 0x055, GetContestantNamesAtRank
 	script_special_handler 0x056, SetLinkContestPlayerGfx
 	script_special_handler 0x057, sub_080F8B84
@@ -714,7 +714,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x1BE, TryStoreHeldItemsInPyramidBag
 	script_special_handler 0x1BF, ChooseItemsToTossFromPyramidBag
 	script_special_handler 0x1C0, DoBattlePyramidMonsHaveHeldItem
-	script_special_handler 0x1C1, sub_081B92C0
+	script_special_handler 0x1C1, BattlePyramidChooseMonHeldItems
 	script_special_handler 0x1C2, SetBattleTowerLinkPlayerGfx
 	script_special_handler 0x1C3, ShowNatureGirlMessage
 	script_special_handler 0x1C4, sub_0813A904

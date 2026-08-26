@@ -595,7 +595,7 @@ _081C6CC6:
 	strh r0, [r7]
 	b _081C6D22
 _081C6CDE:
-	bl sub_081C6D94
+	bl IsActiveMenuLoopTaskActive_
 	cmp r0, #0
 	bne _081C6D22
 	movs r0, #3
@@ -688,14 +688,14 @@ _081C6D8E:
 	bx r1
 	thumb_func_end SetActivePokenavMenu
 
-	thumb_func_start sub_081C6D94
-sub_081C6D94: @ 0x081C6D94
+	thumb_func_start IsActiveMenuLoopTaskActive_
+IsActiveMenuLoopTaskActive_: @ 0x081C6D94
 	push {lr}
 	bl IsActiveMenuLoopTaskActive
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C6D94
+	thumb_func_end IsActiveMenuLoopTaskActive_
 
 	thumb_func_start sub_081C6DA0
 sub_081C6DA0: @ 0x081C6DA0

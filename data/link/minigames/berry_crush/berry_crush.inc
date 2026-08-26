@@ -44,7 +44,7 @@ gBerryCrushData_082C5EE0: @ 0x082C5EE0
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0xF8, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x082C5EE4: berry_crush.s: sub_08021DDC
+	@ pret/pokeemerald-jp direct xref for 0x082C5EE4: berry_crush.s: OpenResultsWindow
 	.globl gBerryCrushData_082C5EE4
 gBerryCrushData_082C5EE4: @ 0x082C5EE4
 	@ analyzed canonical ROM range 0x082C5EE4-0x082C5EEF
@@ -104,7 +104,7 @@ gBerryCrushData_082C5F0C: @ 0x082C5F0C
 	.2byte 0x1500, 0x0906, 0x0802, 0x03A5, 0x00FF, 0x0000, 0x0000, 0x0000
 	.2byte 0x0500, 0x1402, 0x0F10, 0x0001, 0x0500, 0x1402, 0x0F10, 0x0001
 	.2byte 0x0400, 0x1602, 0x0F10, 0x0001, 0x00FF, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x082C5F5C: berry_crush.s: sub_08021DDC
+	@ pret/pokeemerald-jp direct xref for 0x082C5F5C: berry_crush.s: OpenResultsWindow
 	.globl gBerryCrushData_082C5F5C
 gBerryCrushData_082C5F5C: @ 0x082C5F5C
 	@ analyzed canonical ROM range 0x082C5F5C-0x082C5F63
@@ -310,7 +310,7 @@ sBerryCrushDigitObjTemplates: @ 0x082C7C10
 	.byte 0x09, 0x02, 0x08, 0x00, 0x9C, 0x00, 0x00, 0x00, 0x98, 0x7A, 0x2C, 0x08, 0xB8, 0x7A, 0x2C, 0x08
 	.byte 0x08, 0x02, 0x08, 0x00, 0xB4, 0x00, 0x00, 0x00, 0x98, 0x7A, 0x2C, 0x08, 0xB8, 0x7A, 0x2C, 0x08
 	.byte 0x08, 0x02, 0x08, 0x00, 0xCC, 0x00, 0x00, 0x00, 0x98, 0x7A, 0x2C, 0x08, 0xB8, 0x7A, 0x2C, 0x08
-	@ pret/pokeemerald-jp direct xref for 0x082C7C40: berry_crush.s: sub_08021758, sub_08021DDC
+	@ pret/pokeemerald-jp direct xref for 0x082C7C40: berry_crush.s: sub_08021758, OpenResultsWindow
 	.globl sBerryCrushResultsTexts
 sBerryCrushResultsTexts: @ 0x082C7C40
 	@ canonical pret/pokeemerald sResultsTexts[6]
@@ -327,7 +327,7 @@ sBerryCrushCommands: @ 0x082C7C58
 	.4byte Cmd_BeginNormalPaletteFade
 	.4byte Cmd_WaitPaletteFade
 	.4byte Cmd_PrintMessage
-	.4byte sub_08022B80
+	.4byte Cmd_ShowGameDisplay
 	.4byte Cmd_HideGameDisplay
 	.4byte Cmd_SignalReadyToBegin
 	.4byte Cmd_AskPickBerry
@@ -348,7 +348,7 @@ sBerryCrushCommands: @ 0x082C7C58
 	.4byte Cmd_PlayAgain
 	.4byte Cmd_StopGame
 	.4byte Cmd_CloseLink
-	.4byte sub_08024330
+	.4byte Cmd_Quit
 	@ pret/pokeemerald-jp direct xref for 0x082C7CC0: berry_crush.s: sub_08023444
 	.globl sBerryCrushSparkleThresholds
 sBerryCrushSparkleThresholds: @ 0x082C7CC0

@@ -689,7 +689,7 @@ _081CAF38:
 	b _081CAF90
 _081CAF48:
 	adds r0, r5, #0
-	bl sub_081CB81C
+	bl IsDma3ManagerBusyWithBgCopy2
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _081CAF8A
@@ -759,7 +759,7 @@ _081CAFB8:
 	b _081CAFF6
 _081CAFD2:
 	adds r0, r5, #0
-	bl sub_081CB81C
+	bl IsDma3ManagerBusyWithBgCopy2
 	cmp r0, #0
 	bne _081CAFF0
 	adds r0, r5, #0
@@ -824,7 +824,7 @@ _081CB04E:
 	b _081CB0A8
 _081CB056:
 	adds r0, r4, #0
-	bl sub_081CB958
+	bl WaitForCallMessageBoxErase
 	cmp r0, #0
 	beq _081CB0A8
 _081CB060:
@@ -1826,8 +1826,8 @@ DrawMsgBoxForCloseByMsg: @ 0x081CB7E8
 	bx r0
 	thumb_func_end DrawMsgBoxForCloseByMsg
 
-	thumb_func_start sub_081CB81C
-sub_081CB81C: @ 0x081CB81C
+	thumb_func_start IsDma3ManagerBusyWithBgCopy2
+IsDma3ManagerBusyWithBgCopy2: @ 0x081CB81C
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -1835,7 +1835,7 @@ sub_081CB81C: @ 0x081CB81C
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CB81C
+	thumb_func_end IsDma3ManagerBusyWithBgCopy2
 
 	thumb_func_start sub_081CB82C
 sub_081CB82C: @ 0x081CB82C
@@ -1999,8 +1999,8 @@ EraseCallMessageBox: @ 0x081CB930
 	bx r0
 	thumb_func_end EraseCallMessageBox
 
-	thumb_func_start sub_081CB958
-sub_081CB958: @ 0x081CB958
+	thumb_func_start WaitForCallMessageBoxErase
+WaitForCallMessageBoxErase: @ 0x081CB958
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -2008,7 +2008,7 @@ sub_081CB958: @ 0x081CB958
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CB958
+	thumb_func_end WaitForCallMessageBoxErase
 
 	thumb_func_start AllocMatchCallSprites
 AllocMatchCallSprites: @ 0x081CB968

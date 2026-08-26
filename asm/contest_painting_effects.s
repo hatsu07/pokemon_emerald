@@ -149,8 +149,8 @@ _08124F0C: .4byte 0x081B5549
 _08124F10: .4byte 0x02039E14
 	thumb_func_end sub_08124DF4
 
-	thumb_func_start sub_08124F14
-sub_08124F14: @ 0x08124F14
+	thumb_func_start ApplyImageProcessingEffects
+ApplyImageProcessingEffects: @ 0x08124F14
 	push {lr}
 	ldr r2, _08124F5C
 	ldr r1, [r0, #4]
@@ -292,7 +292,7 @@ _08125078:
 _0812509C:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08124F14
+	thumb_func_end ApplyImageProcessingEffects
 
 	thumb_func_start ApplyImageEffect_RedChannelGrayscale
 ApplyImageEffect_RedChannelGrayscale: @ 0x081250A0
@@ -2664,7 +2664,7 @@ _0812622C:
 	b _08126252
 _08126236:
 	bl SetPresetPalette_Grayscale
-	bl sub_0812664C
+	bl QuantizePalette_Grayscale
 	b _08126252
 _08126240:
 	bl SetPresetPalette_GrayscaleSmall
@@ -3193,8 +3193,8 @@ _08126644: .4byte 0x03005EB0
 _08126648: .4byte 0x03005EA8
 	thumb_func_end QuantizePalette_GrayscaleSmall
 
-	thumb_func_start sub_0812664C
-sub_0812664C: @ 0x0812664C
+	thumb_func_start QuantizePalette_Grayscale
+QuantizePalette_Grayscale: @ 0x0812664C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3281,7 +3281,7 @@ _081266E8:
 	.align 2, 0
 _081266F4: .4byte 0x03005EB0
 _081266F8: .4byte 0x03005EA8
-	thumb_func_end sub_0812664C
+	thumb_func_end QuantizePalette_Grayscale
 
 	thumb_func_start QuantizePalette_PrimaryColors
 QuantizePalette_PrimaryColors: @ 0x081266FC

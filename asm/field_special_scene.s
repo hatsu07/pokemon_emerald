@@ -845,8 +845,8 @@ _080FBFCE:
 	.align 2, 0
 	thumb_func_end ShowSSTidalWhileSailing
 
-	thumb_func_start sub_080FBFD8
-sub_080FBFD8: @ 0x080FBFD8
+	thumb_func_start FieldCB_ShowPortholeView
+FieldCB_ShowPortholeView: @ 0x080FBFD8
 	push {lr}
 	bl ShowSSTidalWhileSailing
 	ldr r2, _080FC008
@@ -871,7 +871,7 @@ sub_080FBFD8: @ 0x080FBFD8
 _080FC008: .4byte 0x02036FF0
 _080FC00C: .4byte 0x02037230
 _080FC010: .4byte 0x080FBE59
-	thumb_func_end sub_080FBFD8
+	thumb_func_end FieldCB_ShowPortholeView
 
 	thumb_func_start sub_080FC014
 sub_080FC014: @ 0x080FC014

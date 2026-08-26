@@ -354,10 +354,10 @@ sPokemonStorageSpriteTemplate_Waveform: @ 0x0854CB6C
 	@ analyzed canonical ROM range 0x0854CB6C-0x0854CB83
 sSpriteTemplate_0854CB6C: @ 0x0854CB6C
 	rodata_sprite_template 0x0005, 0xDACA, 0x0854CB24, 0x0854CB5C, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x0854CB84: pokemon_storage_system.s: sub_080CBAA4
+	@ pret/pokeemerald-jp direct xref for 0x0854CB84: pokemon_storage_system.s: RemoveSpeciesFromIconList
 	@ analyzed canonical ROM range 0x0854CB84-0x0854CBCB
 	@ structured u16 table (semantic role inferred only to scalar width)
-	@ 24-byte SpriteTemplate copied by sub_080CBAA4 before CreateSprite.
+	@ 24-byte SpriteTemplate copied by RemoveSpeciesFromIconList before CreateSprite.
 	@ Pokémon Storage MonIcon / ReleaseMon data.
 	.globl sPokemonStorageSpriteTemplate_MonIcon
 sPokemonStorageSpriteTemplate_MonIcon: @ 0x0854CB84

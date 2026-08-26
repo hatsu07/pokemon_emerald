@@ -30,7 +30,7 @@ gSwallowBlueOrbSpriteTemplate: @ 0x085AD220
 	.4byte 0
 	.4byte gDummySpriteAffineAnimTable
 	.4byte AnimSwallowBlueOrb
-	@ pret/pokeemerald-jp direct xref for 0x085AD238: battle_anim_effects_3.s: sub_0815B6B4
+	@ pret/pokeemerald-jp direct xref for 0x085AD238: battle_anim_effects_3.s: AnimTask_SwallowDeformMon
 	.globl gBattleAnimEffects3Data_085AD238
 gBattleAnimEffects3Data_085AD238: @ 0x085AD238
 	@ analyzed canonical ROM range 0x085AD238-0x085AD267

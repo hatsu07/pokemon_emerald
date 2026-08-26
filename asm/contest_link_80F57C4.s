@@ -5005,8 +5005,8 @@ AddContestTextPrinter: @ 0x080F8760
 	.align 2, 0
 	thumb_func_end AddContestTextPrinter
 
-	thumb_func_start sub_080F87C0
-sub_080F87C0: @ 0x080F87C0
+	thumb_func_start TryEnterContestMon
+TryEnterContestMon: @ 0x080F87C0
 	push {r4, r5, lr}
 	ldr r0, _080F87F8
 	ldrb r1, [r0]
@@ -5039,7 +5039,7 @@ _080F87FC: .4byte 0x02024190
 _080F8800: .4byte 0x02039BCC
 _080F8804: .4byte 0x02039BCE
 _080F8808: .4byte 0x02037290
-	thumb_func_end sub_080F87C0
+	thumb_func_end TryEnterContestMon
 
 	thumb_func_start HasMonWonThisContestBefore
 HasMonWonThisContestBefore: @ 0x080F880C
@@ -5745,8 +5745,8 @@ _080F8D84: .4byte 0x080F8D8D
 _080F8D88: .4byte 0x03005B60
 	thumb_func_end ContestLinkTransfer
 
-	thumb_func_start sub_080F8D8C
-sub_080F8D8C: @ 0x080F8D8C
+	thumb_func_start Task_StartCommunication
+Task_StartCommunication: @ 0x080F8D8C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -5788,7 +5788,7 @@ _080F8DDA:
 _080F8DE0: .4byte 0x02039BC4
 _080F8DE4: .4byte 0x03005B60
 _080F8DE8: .4byte 0x081D9691
-	thumb_func_end sub_080F8D8C
+	thumb_func_end Task_StartCommunication
 
 	thumb_func_start sub_080F8DEC
 sub_080F8DEC: @ 0x080F8DEC

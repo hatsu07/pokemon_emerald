@@ -1188,8 +1188,8 @@ _081307B0: .4byte 0x03005F04
 _081307B4: .4byte 0x03005ED0
 	thumb_func_end AllocPaintingResources
 
-	thumb_func_start sub_081307B8
-sub_081307B8: @ 0x081307B8
+	thumb_func_start DoContestPaintingImageProcessing
+DoContestPaintingImageProcessing: @ 0x081307B8
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1277,7 +1277,7 @@ _0813089E:
 	ldr r0, _081308D4
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
-	bl sub_08124F14
+	bl ApplyImageProcessingEffects
 	adds r0, r4, #0
 	bl ApplyImageProcessingQuantization
 	adds r0, r4, #0
@@ -1295,7 +1295,7 @@ _0813089E:
 	.align 2, 0
 _081308D4: .4byte 0x06010000
 _081308D8: .4byte 0x03005F04
-	thumb_func_end sub_081307B8
+	thumb_func_end DoContestPaintingImageProcessing
 
 	thumb_func_start sub_081308DC
 sub_081308DC: @ 0x081308DC
@@ -1316,7 +1316,7 @@ sub_081308DC: @ 0x081308DC
 	bl sub_08130724
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_081307B8
+	bl DoContestPaintingImageProcessing
 	adds r0, r4, #0
 	bl InitPaintingMonOamData
 	adds r0, r4, #0

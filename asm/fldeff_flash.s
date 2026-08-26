@@ -374,8 +374,8 @@ _0813745A:
 	bx r1
 	thumb_func_end GetMapPairFadeFromType
 
-	thumb_func_start sub_08137460
-sub_08137460: @ 0x08137460
+	thumb_func_start DoExitCaveTransition
+DoExitCaveTransition: @ 0x08137460
 	push {lr}
 	ldr r0, _08137470
 	movs r1, #0
@@ -384,7 +384,7 @@ sub_08137460: @ 0x08137460
 	bx r0
 	.align 2, 0
 _08137470: .4byte 0x08137475
-	thumb_func_end sub_08137460
+	thumb_func_end DoExitCaveTransition
 
 	thumb_func_start sub_08137474
 sub_08137474: @ 0x08137474
@@ -590,8 +590,8 @@ _08137610:
 _08137614: .4byte 0x03002360
 	thumb_func_end Task_ExitCaveTransition5
 
-	thumb_func_start sub_08137618
-sub_08137618: @ 0x08137618
+	thumb_func_start DoEnterCaveTransition
+DoEnterCaveTransition: @ 0x08137618
 	push {lr}
 	ldr r0, _08137628
 	movs r1, #0
@@ -600,7 +600,7 @@ sub_08137618: @ 0x08137618
 	bx r0
 	.align 2, 0
 _08137628: .4byte 0x0813762D
-	thumb_func_end sub_08137618
+	thumb_func_end DoEnterCaveTransition
 
 	thumb_func_start sub_0813762C
 sub_0813762C: @ 0x0813762C

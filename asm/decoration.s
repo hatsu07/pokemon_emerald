@@ -5886,8 +5886,8 @@ ClearDecorationContextIndex: @ 0x081296D4
 _081296EC: .4byte 0x02039E48
 	thumb_func_end ClearDecorationContextIndex
 
-	thumb_func_start sub_081296F0
-sub_081296F0: @ 0x081296F0
+	thumb_func_start PutAwayDecorationIteration
+PutAwayDecorationIteration: @ 0x081296F0
 	push {r4, r5, r6, lr}
 	ldr r6, _08129710
 	movs r0, #0
@@ -5968,7 +5968,7 @@ _08129788: .4byte 0x08580CD0
 _0812978C: .4byte 0x02039E48
 _08129790: .4byte 0x0203A710
 _08129794: .4byte 0x02036FB8
-	thumb_func_end sub_081296F0
+	thumb_func_end PutAwayDecorationIteration
 
 	thumb_func_start GetObjectEventLocalIdByFlag
 GetObjectEventLocalIdByFlag: @ 0x08129798
@@ -7018,8 +7018,8 @@ _08129FB2:
 	.align 2, 0
 	thumb_func_end SetDecorRearrangementFlagIdIfFlagUnset
 
-	thumb_func_start sub_08129FC0
-sub_08129FC0: @ 0x08129FC0
+	thumb_func_start AttemptMarkSpriteDecorUnderCursorForRemoval
+AttemptMarkSpriteDecorUnderCursorForRemoval: @ 0x08129FC0
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7088,10 +7088,10 @@ _0812A040:
 	bx r1
 	.align 2, 0
 _0812A04C: .4byte 0x02039E48
-	thumb_func_end sub_08129FC0
+	thumb_func_end AttemptMarkSpriteDecorUnderCursorForRemoval
 
-	thumb_func_start sub_0812A050
-sub_0812A050: @ 0x0812A050
+	thumb_func_start MarkSpriteDecorsInBoundsForRemoval
+MarkSpriteDecorsInBoundsForRemoval: @ 0x0812A050
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7172,7 +7172,7 @@ _0812A0E4: .4byte 0x02039E48
 _0812A0E8: .4byte 0x0203A790
 _0812A0EC: .4byte 0x08580CD0
 _0812A0F0: .4byte 0x0203A710
-	thumb_func_end sub_0812A050
+	thumb_func_end MarkSpriteDecorsInBoundsForRemoval
 
 	thumb_func_start AttemptMarkDecorUnderCursorForRemoval
 AttemptMarkDecorUnderCursorForRemoval: @ 0x0812A0F4
@@ -7183,7 +7183,7 @@ AttemptMarkDecorUnderCursorForRemoval: @ 0x0812A0F4
 	movs r0, #0
 	strb r0, [r4]
 	adds r0, r6, #0
-	bl sub_08129FC0
+	bl AttemptMarkSpriteDecorUnderCursorForRemoval
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -7253,7 +7253,7 @@ _0812A166:
 	subs r2, #1
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
-	bl sub_0812A050
+	bl MarkSpriteDecorsInBoundsForRemoval
 _0812A198:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -7281,8 +7281,8 @@ sub_0812A1AC: @ 0x0812A1AC
 _0812A1C8: .4byte 0x0858222C
 	thumb_func_end sub_0812A1AC
 
-	thumb_func_start sub_0812A1CC
-sub_0812A1CC: @ 0x0812A1CC
+	thumb_func_start PutAwayDecoration
+PutAwayDecoration: @ 0x0812A1CC
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -7305,7 +7305,7 @@ sub_0812A1CC: @ 0x0812A1CC
 	.align 2, 0
 _0812A1F4: .4byte 0x03005B60
 _0812A1F8: .4byte 0x081298DD
-	thumb_func_end sub_0812A1CC
+	thumb_func_end PutAwayDecoration
 
 	thumb_func_start sub_0812A1FC
 sub_0812A1FC: @ 0x0812A1FC
@@ -7334,14 +7334,14 @@ StopPuttingAwayDecorations: @ 0x0812A21C
 	movs r1, #0
 	bl DrawDialogueFrame
 	adds r0, r4, #0
-	bl sub_0812A238
+	bl StopPuttingAwayDecorations_
 	pop {r4}
 	pop {r0}
 	bx r0
 	thumb_func_end StopPuttingAwayDecorations
 
-	thumb_func_start sub_0812A238
-sub_0812A238: @ 0x0812A238
+	thumb_func_start StopPuttingAwayDecorations_
+StopPuttingAwayDecorations_: @ 0x0812A238
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -7364,7 +7364,7 @@ sub_0812A238: @ 0x0812A238
 	.align 2, 0
 _0812A260: .4byte 0x03005B60
 _0812A264: .4byte 0x0812A269
-	thumb_func_end sub_0812A238
+	thumb_func_end StopPuttingAwayDecorations_
 
 	thumb_func_start Task_StopPuttingAwayDecorations
 Task_StopPuttingAwayDecorations: @ 0x0812A268

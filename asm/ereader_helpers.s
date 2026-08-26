@@ -413,7 +413,7 @@ _081D31F6:
 	adds r1, r6, #0
 	adds r2, r5, #0
 	movs r3, #0
-	bl sub_081D33F0
+	bl EReaderHandleTransfer
 	adds r1, r0, #0
 	ldr r0, _081D321C
 	strh r1, [r0]
@@ -486,7 +486,7 @@ _081D3288:
 	movs r1, #0
 	movs r2, #0
 	adds r3, r5, #0
-	bl sub_081D33F0
+	bl EReaderHandleTransfer
 	adds r1, r0, #0
 	ldr r0, _081D32B0
 	strh r1, [r0]
@@ -654,8 +654,8 @@ _081D33E8: .4byte 0x030012DE
 _081D33EC: .4byte 0x030012E0
 	thumb_func_end OpenSerial32
 
-	thumb_func_start sub_081D33F0
-sub_081D33F0: @ 0x081D33F0
+	thumb_func_start EReaderHandleTransfer
+EReaderHandleTransfer: @ 0x081D33F0
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
@@ -837,7 +837,7 @@ _081D354C:
 	bx r1
 	.align 2, 0
 _081D3564: .4byte 0x030012C0
-	thumb_func_end sub_081D33F0
+	thumb_func_end EReaderHandleTransfer
 
 	thumb_func_start DetermineSendRecvState
 DetermineSendRecvState: @ 0x081D3568

@@ -559,8 +559,8 @@ _0815A43A:
 	bx r0
 	thumb_func_end AnimMeanLookEye_Step4
 
-	thumb_func_start sub_0815A440
-sub_0815A440: @ 0x0815A440
+	thumb_func_start AnimTask_SetPsychicBackground
+AnimTask_SetPsychicBackground: @ 0x0815A440
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _0815A45C
@@ -579,7 +579,7 @@ sub_0815A440: @ 0x0815A440
 _0815A45C: .4byte 0x03005B60
 _0815A460: .4byte 0x0815A469
 _0815A464: .4byte 0x0203809E
-	thumb_func_end sub_0815A440
+	thumb_func_end AnimTask_SetPsychicBackground
 
 	thumb_func_start SetPsychicBackground_Step
 SetPsychicBackground_Step: @ 0x0815A468
@@ -661,8 +661,8 @@ _0815A4FC: .4byte 0x020380BE
 _0815A500: .4byte 0x0000FFFF
 	thumb_func_end SetPsychicBackground_Step
 
-	thumb_func_start sub_0815A504
-sub_0815A504: @ 0x0815A504
+	thumb_func_start AnimTask_FadeScreenToWhite
+AnimTask_FadeScreenToWhite: @ 0x0815A504
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _0815A520
@@ -681,7 +681,7 @@ sub_0815A504: @ 0x0815A504
 _0815A520: .4byte 0x03005B60
 _0815A524: .4byte 0x0815A52D
 _0815A528: .4byte 0x0203809E
-	thumb_func_end sub_0815A504
+	thumb_func_end AnimTask_FadeScreenToWhite
 
 	thumb_func_start FadeScreenToWhite_Step
 FadeScreenToWhite_Step: @ 0x0815A52C
@@ -2988,8 +2988,8 @@ _0815B6AC:
 	.align 2, 0
 	thumb_func_end AnimSwallowBlueOrb
 
-	thumb_func_start sub_0815B6B4
-sub_0815B6B4: @ 0x0815B6B4
+	thumb_func_start AnimTask_SwallowDeformMon
+AnimTask_SwallowDeformMon: @ 0x0815B6B4
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3030,7 +3030,7 @@ _0815B706:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0815B6B4
+	thumb_func_end AnimTask_SwallowDeformMon
 
 	thumb_func_start AnimTask_TransformMon
 AnimTask_TransformMon: @ 0x0815B70C

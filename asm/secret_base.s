@@ -4587,8 +4587,8 @@ _080EBA9E:
 	bx r0
 	thumb_func_end TrySaveRegisteredDuplicate
 
-	thumb_func_start sub_080EBAA4
-sub_080EBAA4: @ 0x080EBAA4
+	thumb_func_start TrySaveRegisteredDuplicates
+TrySaveRegisteredDuplicates: @ 0x080EBAA4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r6, #0
@@ -4617,10 +4617,10 @@ _080EBAAA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080EBAA4
+	thumb_func_end TrySaveRegisteredDuplicates
 
-	thumb_func_start sub_080EBAE0
-sub_080EBAE0: @ 0x080EBAE0
+	thumb_func_start SaveRecordMixBases
+SaveRecordMixBases: @ 0x080EBAE0
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
@@ -4636,7 +4636,7 @@ sub_080EBAE0: @ 0x080EBAE0
 	ldr r3, [r4, #0x10]
 	bl ClearDuplicateOwnedSecretBases
 	adds r0, r4, #0
-	bl sub_080EBAA4
+	bl TrySaveRegisteredDuplicates
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
 	bl TrySaveFriendsSecretBase
@@ -4674,7 +4674,7 @@ sub_080EBAE0: @ 0x080EBAE0
 	.align 2, 0
 _080EBB5C: .4byte 0x03005AEC
 _080EBB60: .4byte 0x00001A9C
-	thumb_func_end sub_080EBAE0
+	thumb_func_end SaveRecordMixBases
 
 	thumb_func_start ReceiveSecretBasesData
 ReceiveSecretBasesData: @ 0x080EBB64
@@ -4820,7 +4820,7 @@ _080EBC72:
 	str r1, [sp, #0x14]
 _080EBC76:
 	mov r0, sp
-	bl sub_080EBAE0
+	bl SaveRecordMixBases
 	movs r3, #1
 	ldr r6, _080EBD18
 	movs r7, #0x10

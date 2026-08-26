@@ -171,7 +171,7 @@ gUnionRoomChatData_082C5704: @ 0x082C5704
 	.space 0x4, 0
 	.4byte Display_LoadGfx
 	.4byte TYPE_POISON
-	.4byte sub_0801F508
+	.4byte Display_ShowKeyboardSwapMenu
 	.4byte GROWTH_FAST
 	.4byte Display_HideKeyboardSwapMenu
 	.4byte TYPE_ROCK
@@ -205,11 +205,11 @@ gUnionRoomChatData_082C5704: @ 0x082C5704
 	.4byte TYPE_ICE
 	.4byte sub_0801FAAC
 	.4byte TYPE_DRAGON
-	.4byte sub_0801FAFC
+	.4byte Display_PrintSavingDontTurnOff
 	.4byte TYPE_DARK
 	.4byte Display_PrintSavedTheGame
 	.4byte MAP_NUM_ROUTE105
-	.4byte sub_0801FB98
+	.4byte Display_AskConfirmLeaderLeave
 	@ pret/pokeemerald-jp direct xref for 0x082C57D4: union_room_chat.s: AddStdMessageWindow
 	.globl gUnionRoomChatData_082C57D4
 gUnionRoomChatData_082C57D4: @ 0x082C57D4

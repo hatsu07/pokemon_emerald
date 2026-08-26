@@ -1,4 +1,4 @@
-	.4byte sub_081B9674
+	.4byte InitVerdanturfTentChallenge
 	.4byte sub_081B96C8
 	.4byte sub_081B96E4
 	.4byte SetVerdanturfTentTrainerGfx
@@ -13,7 +13,7 @@ gBattleTentData_085E198C: @ 0x085E198C
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x08, 0x00, 0x00, 0x00
-	.4byte sub_081B9840
+	.4byte InitFallarborTentChallenge
 	.4byte sub_081B9894
 	.4byte sub_081B98B0
 	.4byte sub_081B98CC
@@ -27,17 +27,17 @@ gBattleTentData_085E19AC: @ 0x085E19AC
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x15, 0x00, 0x00, 0x00
-	.4byte sub_081B99C8
+	.4byte InitSlateportTentChallenge
 	.4byte sub_081B9A1C
 	.4byte sub_081B9A38
-	.4byte sub_081B9A54
-	.4byte sub_081B9A98
-	.4byte sub_081B9AC0
+	.4byte SaveSlateportTentChallenge
+	.4byte SetRandomSlateportTentPrize
+	.4byte GiveSlateportTentPrize
 	.4byte sub_081B9B18
 	.4byte sub_081B9B28
 	.4byte sub_081B9CE0
 	.4byte sub_081B9B60
-	@ pret/pokeemerald-jp direct xref for 0x085E19D8: battle_tent.s: sub_081B9A98
+	@ pret/pokeemerald-jp direct xref for 0x085E19D8: battle_tent.s: SetRandomSlateportTentPrize
 	.globl gBattleTentData_085E19D8
 gBattleTentData_085E19D8: @ 0x085E19D8
 	@ analyzed canonical ROM range 0x085E19D8-0x085E19DB

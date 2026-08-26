@@ -10296,8 +10296,8 @@ _0801769E:
 _080176AC: .4byte 0x082EA31C
 	thumb_func_end TradeBoardPrintItemInfo
 
-	thumb_func_start sub_080176B0
-sub_080176B0: @ 0x080176B0
+	thumb_func_start TradeBoardListMenuItemPrintFunc
+TradeBoardListMenuItemPrintFunc: @ 0x080176B0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -10392,7 +10392,7 @@ _08017760:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080176B0
+	thumb_func_end TradeBoardListMenuItemPrintFunc
 
 	thumb_func_start GetIndexOfNthTradeBoardOffer
 GetIndexOfNthTradeBoardOffer: @ 0x08017770

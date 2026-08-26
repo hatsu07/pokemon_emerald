@@ -473,8 +473,8 @@ _080B1FE0: .4byte 0x08247CDA
 _080B1FE4: .4byte 0x080B21F5
 	thumb_func_end Task_LinkupAwaitConnection
 
-	thumb_func_start sub_080B1FE8
-sub_080B1FE8: @ 0x080B1FE8
+	thumb_func_start Task_LinkupConfirmWhenReady
+Task_LinkupConfirmWhenReady: @ 0x080B1FE8
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -510,7 +510,7 @@ _080B2028:
 	.align 2, 0
 _080B2030: .4byte 0x03005B60
 _080B2034: .4byte 0x080B2039
-	thumb_func_end sub_080B1FE8
+	thumb_func_end Task_LinkupConfirmWhenReady
 
 	thumb_func_start Task_LinkupAwaitConfirmation
 Task_LinkupAwaitConfirmation: @ 0x080B2038

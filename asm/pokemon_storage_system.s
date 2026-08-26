@@ -7885,7 +7885,7 @@ CreateMovingMonIcon: @ 0x080CA838
 	adds r1, r6, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080CBAA4
+	bl RemoveSpeciesFromIconList
 	ldr r1, [r5]
 	ldr r2, _080CA894
 	adds r1, r1, r2
@@ -7958,7 +7958,7 @@ _080CA8BC:
 	str r0, [sp, #4]
 	adds r0, r4, #0
 	asrs r3, r3, #0x10
-	bl sub_080CBAA4
+	bl RemoveSpeciesFromIconList
 	ldr r1, _080CA91C
 	ldr r1, [r1]
 	mov r3, r8
@@ -8102,7 +8102,7 @@ CreateBoxMonIconAtPos: @ 0x080CA9B4
 	mov r0, r8
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl sub_080CBAA4
+	bl RemoveSpeciesFromIconList
 	adds r3, r0, #0
 	ldr r0, _080CAA5C
 	ldr r2, [r0]
@@ -8356,7 +8356,7 @@ _080CABCC:
 	str r6, [sp, #4]
 	mov r6, sl
 	asrs r2, r6, #0x10
-	bl sub_080CBAA4
+	bl RemoveSpeciesFromIconList
 	adds r2, r0, #0
 	ldr r1, _080CAC50
 	ldr r0, [r1]
@@ -8433,7 +8433,7 @@ _080CAC6C:
 	str r6, [sp, #4]
 	ldr r6, [sp, #0x18]
 	asrs r2, r6, #0x10
-	bl sub_080CBAA4
+	bl RemoveSpeciesFromIconList
 	adds r2, r0, #0
 	mov r0, sl
 	ldr r3, [r0]
@@ -8942,7 +8942,7 @@ CreatePartyMonsSprites: @ 0x080CB05C
 	adds r0, r5, #0
 	movs r2, #0x68
 	movs r3, #0x40
-	bl sub_080CBAA4
+	bl RemoveSpeciesFromIconList
 	ldr r1, _080CB104
 	ldr r1, [r1]
 	movs r2, #0xa7
@@ -8982,7 +8982,7 @@ _080CB0A4:
 	str r0, [sp, #4]
 	adds r0, r5, #0
 	movs r2, #0x98
-	bl sub_080CBAA4
+	bl RemoveSpeciesFromIconList
 	ldr r1, _080CB104
 	ldr r1, [r1]
 	lsls r2, r6, #2
@@ -10315,8 +10315,8 @@ _080CBA9E:
 	bx r0
 	thumb_func_end sub_080CBA54
 
-	thumb_func_start sub_080CBAA4
-sub_080CBAA4: @ 0x080CBAA4
+	thumb_func_start RemoveSpeciesFromIconList
+RemoveSpeciesFromIconList: @ 0x080CBAA4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -10423,7 +10423,7 @@ _080CBB78:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080CBAA4
+	thumb_func_end RemoveSpeciesFromIconList
 
 	thumb_func_start DestroyBoxMonIcon
 DestroyBoxMonIcon: @ 0x080CBB88

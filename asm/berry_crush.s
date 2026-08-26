@@ -2574,8 +2574,8 @@ _08021DD4: .4byte 0x02021C7C
 _08021DD8: .4byte 0x085CCA28
 	thumb_func_end PrintCrushingResults
 
-	thumb_func_start sub_08021DDC
-sub_08021DDC: @ 0x08021DDC
+	thumb_func_start OpenResultsWindow
+OpenResultsWindow: @ 0x08021DDC
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -2791,7 +2791,7 @@ _08021F94:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08021DDC
+	thumb_func_end OpenResultsWindow
 
 	thumb_func_start CloseResultsWindow
 CloseResultsWindow: @ 0x08021F9C
@@ -4313,8 +4313,8 @@ _08022B72:
 	bx r1
 	thumb_func_end Cmd_PrintMessage
 
-	thumb_func_start sub_08022B80
-sub_08022B80: @ 0x08022B80
+	thumb_func_start Cmd_ShowGameDisplay
+Cmd_ShowGameDisplay: @ 0x08022B80
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ShowGameDisplay
@@ -4330,7 +4330,7 @@ _08022B98:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08022B80
+	thumb_func_end Cmd_ShowGameDisplay
 
 	thumb_func_start Cmd_HideGameDisplay
 Cmd_HideGameDisplay: @ 0x08022BA0
@@ -4973,7 +4973,7 @@ _08023078:
 	bl StartMinigameCountdown
 	b _080230F8
 _08023096:
-	bl sub_0802E7E8
+	bl IsMinigameCountdownRunning
 	cmp r0, #0
 	bne _080230FE
 _0802309E:
@@ -6762,7 +6762,7 @@ _08023E40:
 	lsls r0, r0, #1
 	adds r1, r5, r0
 	adds r0, r5, #0
-	bl sub_08021DDC
+	bl OpenResultsWindow
 	cmp r0, #0
 	bne _08023EEC
 	b _08023EF2
@@ -7410,8 +7410,8 @@ _08024326:
 	.align 2, 0
 	thumb_func_end Cmd_CloseLink
 
-	thumb_func_start sub_08024330
-sub_08024330: @ 0x08024330
+	thumb_func_start Cmd_Quit
+Cmd_Quit: @ 0x08024330
 	push {lr}
 	movs r0, #0
 	bl QuitBerryCrush
@@ -7419,7 +7419,7 @@ sub_08024330: @ 0x08024330
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08024330
+	thumb_func_end Cmd_Quit
 
 	thumb_func_start sub_08024340
 sub_08024340: @ 0x08024340

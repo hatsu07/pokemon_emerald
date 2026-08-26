@@ -3432,8 +3432,8 @@ _0800A904: .4byte 0x0800A90D
 _0800A908: .4byte 0x03003184
 	thumb_func_end SetLinkStandbyCallback
 
-	thumb_func_start sub_0800A90C
-sub_0800A90C: @ 0x0800A90C
+	thumb_func_start LinkCB_Standby
+LinkCB_Standby: @ 0x0800A90C
 	push {lr}
 	ldr r0, _0800A928
 	ldrb r0, [r0]
@@ -3452,7 +3452,7 @@ _0800A928: .4byte 0x030041D0
 _0800A92C: .4byte 0x00002FFE
 _0800A930: .4byte 0x030031E0
 _0800A934: .4byte 0x0800A939
-	thumb_func_end sub_0800A90C
+	thumb_func_end LinkCB_Standby
 
 	thumb_func_start LinkCB_StandbyForAll
 LinkCB_StandbyForAll: @ 0x0800A938

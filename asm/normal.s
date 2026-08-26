@@ -384,8 +384,8 @@ _0811624C: .4byte 0x080A6015
 _08116250: .4byte 0x080A5C15
 	thumb_func_end AnimCirclingSparkle
 
-	thumb_func_start sub_08116254
-sub_08116254: @ 0x08116254
+	thumb_func_start AnimTask_BlendColorCycle
+AnimTask_BlendColorCycle: @ 0x08116254
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -422,7 +422,7 @@ sub_08116254: @ 0x08116254
 _08116298: .4byte 0x03005B60
 _0811629C: .4byte 0x020380BE
 _081162A0: .4byte 0x081162F5
-	thumb_func_end sub_08116254
+	thumb_func_end AnimTask_BlendColorCycle
 
 	thumb_func_start BlendColorCycle
 BlendColorCycle: @ 0x081162A4
@@ -466,8 +466,8 @@ BlendColorCycle: @ 0x081162A4
 _081162F0: .4byte 0x03005B60
 	thumb_func_end BlendColorCycle
 
-	thumb_func_start sub_081162F4
-sub_081162F4: @ 0x081162F4
+	thumb_func_start AnimTask_BlendColorCycleLoop
+AnimTask_BlendColorCycleLoop: @ 0x081162F4
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -522,7 +522,7 @@ _08116356:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081162F4
+	thumb_func_end AnimTask_BlendColorCycleLoop
 
 	thumb_func_start AnimTask_BlendColorCycleExclude
 AnimTask_BlendColorCycleExclude: @ 0x0811635C
@@ -661,8 +661,8 @@ BlendColorCycleExclude: @ 0x08116418
 _08116464: .4byte 0x03005B60
 	thumb_func_end BlendColorCycleExclude
 
-	thumb_func_start sub_08116468
-sub_08116468: @ 0x08116468
+	thumb_func_start AnimTask_BlendColorCycleExcludeLoop
+AnimTask_BlendColorCycleExcludeLoop: @ 0x08116468
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -717,10 +717,10 @@ _081164CA:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08116468
+	thumb_func_end AnimTask_BlendColorCycleExcludeLoop
 
-	thumb_func_start sub_081164D0
-sub_081164D0: @ 0x081164D0
+	thumb_func_start AnimTask_BlendColorCycleByTag
+AnimTask_BlendColorCycleByTag: @ 0x081164D0
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -757,7 +757,7 @@ sub_081164D0: @ 0x081164D0
 _08116514: .4byte 0x03005B60
 _08116518: .4byte 0x020380BE
 _0811651C: .4byte 0x0811657D
-	thumb_func_end sub_081164D0
+	thumb_func_end AnimTask_BlendColorCycleByTag
 
 	thumb_func_start BlendColorCycleByTag
 BlendColorCycleByTag: @ 0x08116520
@@ -806,8 +806,8 @@ BlendColorCycleByTag: @ 0x08116520
 _08116578: .4byte 0x03005B60
 	thumb_func_end BlendColorCycleByTag
 
-	thumb_func_start sub_0811657C
-sub_0811657C: @ 0x0811657C
+	thumb_func_start AnimTask_BlendColorCycleByTagLoop
+AnimTask_BlendColorCycleByTagLoop: @ 0x0811657C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -862,7 +862,7 @@ _081165DE:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0811657C
+	thumb_func_end AnimTask_BlendColorCycleByTagLoop
 
 	thumb_func_start AnimTask_FlashAnimTagWithColor
 AnimTask_FlashAnimTagWithColor: @ 0x081165E4
@@ -1684,8 +1684,8 @@ _08116C18: .4byte 0x080A6085
 _08116C1C: .4byte 0x080A34C5
 	thumb_func_end AnimHitSplatBasic
 
-	thumb_func_start sub_08116C20
-sub_08116C20: @ 0x08116C20
+	thumb_func_start AnimHitSplatPersistent
+AnimHitSplatPersistent: @ 0x08116C20
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _08116C40
@@ -1721,7 +1721,7 @@ _08116C4C:
 _08116C64: .4byte 0x020380BE
 _08116C68: .4byte 0x080A6085
 _08116C6C: .4byte 0x0810EB19
-	thumb_func_end sub_08116C20
+	thumb_func_end AnimHitSplatPersistent
 
 	thumb_func_start AnimHitSplatHandleInvert
 AnimHitSplatHandleInvert: @ 0x08116C70

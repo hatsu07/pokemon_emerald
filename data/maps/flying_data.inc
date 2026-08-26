@@ -16,4 +16,4 @@ gBattleAnimSpriteTemplate_PiercingHitStoredCallback: @ 0x08572FE4
 	.4byte gDummySpriteAnimTable @ +0x20
 	.4byte 0 @ +0x24
 	.4byte sAffineAnims_HitSplat @ +0x28
-	.4byte sub_08116C20 @ +0x2C
+	.4byte AnimHitSplatPersistent @ +0x2C

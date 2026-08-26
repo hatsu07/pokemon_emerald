@@ -293,8 +293,8 @@ _081D9A04: .4byte 0x080FD825
 _081D9A08: .4byte 0x080F8F99
 	thumb_func_end Task_LinkContest_CalculateTurnOrderEm
 
-	thumb_func_start sub_081D9A0C
-sub_081D9A0C: @ 0x081D9A0C
+	thumb_func_start Task_LinkContest_CommunicateMonsEm
+Task_LinkContest_CommunicateMonsEm: @ 0x081D9A0C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -387,7 +387,7 @@ _081D9AC4: .4byte 0x02039AA0
 _081D9AC8: .4byte 0x0202207C
 _081D9ACC: .4byte 0x02039BD0
 _081D9AD0: .4byte 0x03005B60
-	thumb_func_end sub_081D9A0C
+	thumb_func_end Task_LinkContest_CommunicateMonsEm
 
 	thumb_func_start Task_LinkContest_CommunicateRngEm
 Task_LinkContest_CommunicateRngEm: @ 0x081D9AD4

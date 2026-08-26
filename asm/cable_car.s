@@ -1164,7 +1164,7 @@ _081505D0:
 	movs r0, #0x40
 	strb r0, [r1, #0x15]
 _0815060C:
-	bl sub_08151138
+	bl AnimateGroundGoingUp
 	ldr r3, _0815063C
 	movs r0, #0
 	ldrsh r2, [r3, r0]
@@ -2528,8 +2528,8 @@ _08151130: .4byte 0x0203A878
 _08151134: .4byte 0x000040FC
 	thumb_func_end BufferNextGroundSegment
 
-	thumb_func_start sub_08151138
-sub_08151138: @ 0x08151138
+	thumb_func_start AnimateGroundGoingUp
+AnimateGroundGoingUp: @ 0x08151138
 	push {r4, r5, lr}
 	ldr r5, _08151190
 	ldr r4, [r5]
@@ -2575,7 +2575,7 @@ _08151188:
 	bx r0
 	.align 2, 0
 _08151190: .4byte 0x0203A878
-	thumb_func_end sub_08151138
+	thumb_func_end AnimateGroundGoingUp
 
 	thumb_func_start sub_08151194
 sub_08151194: @ 0x08151194
