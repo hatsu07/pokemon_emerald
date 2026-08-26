@@ -8019,6 +8019,39 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${TEXT_WINDOW_C_OBJECT}")
 # END MATCHING AGBCC TEXT WINDOW BATCH355
+# BEGIN MATCHING AGBCC BULK BATCH358
+set(BULK358_MODULES
+    gpu_regs
+    unk_81BAD84
+    reset_save_heap
+    post_battle_event_funcs)
+
+foreach(BULK358_MODULE IN LISTS BULK358_MODULES)
+    set(BULK358_SOURCE "${CMAKE_SOURCE_DIR}/src/${BULK358_MODULE}.c")
+    set(BULK358_ASM "${C_BUILD_DIR}/${BULK358_MODULE}.s")
+    set(BULK358_OBJECT "${C_BUILD_DIR}/${BULK358_MODULE}.o")
+
+    add_custom_command(
+        OUTPUT "${BULK358_OBJECT}"
+        BYPRODUCTS "${BULK358_ASM}"
+        COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+        COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+            --cpp "${ARM_NONE_EABI_CPP}"
+            --agbcc "${AGBCC_EXECUTABLE}"
+            --as "${AS}"
+            --source "${BULK358_SOURCE}"
+            --asm-output "${BULK358_ASM}"
+            --object-output "${BULK358_OBJECT}"
+        DEPENDS
+            "${BULK358_SOURCE}"
+            "${AGBCC_COMPILE_DRIVER}"
+            "${AGBCC_EXECUTABLE}"
+        WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+        VERBATIM)
+    list(APPEND ALL_OBJECTS "${BULK358_OBJECT}")
+endforeach()
+# END MATCHING AGBCC BULK BATCH358
+
 
 
 
@@ -8911,6 +8944,51 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC TEXT WINDOW LINKER BATCH355
+# BEGIN MATCHING AGBCC BULK LINKER BATCH358
+foreach(BULK358_MODULE IN LISTS BULK358_MODULES)
+    set(BULK358_LD_ASM "${ASM_BUILD_DIR}/${BULK358_MODULE}.o(.text);")
+    set(BULK358_LD_C "${C_BUILD_DIR}/${BULK358_MODULE}.o(.text);")
+    string(FIND "${LINKER_SCRIPT_CONTENT}" "${BULK358_LD_ASM}" BULK358_LD_ASM_POS)
+    if(BULK358_LD_ASM_POS EQUAL -1)
+        message(FATAL_ERROR "Bulk358 ${BULK358_MODULE}.o(.text) placement missing")
+    endif()
+    string(REPLACE "${BULK358_LD_ASM}" "${BULK358_LD_C}" LINKER_SCRIPT_CONTENT "${LINKER_SCRIPT_CONTENT}")
+endforeach()
+
+set(BULK358_ABSOLUTE_BINDINGS [=[
+sGpuRegBuffer = 0x03000818;
+sGpuRegWaitingList = 0x03000878;
+sGpuRegBufferLocked = 0x030008D8;
+sShouldSyncRegIE = 0x030008D9;
+sRegIE = 0x030008DA;
+gSaveFileStatus = 0x03005F50;
+gHasHallOfFameRecords = 0x0203B9B0;
+]=])
+
+foreach(BULK358_REQUIRED_BINDING
+    "sGpuRegBuffer = 0x03000818;"
+    "sGpuRegWaitingList = 0x03000878;"
+    "sGpuRegBufferLocked = 0x030008D8;"
+    "sShouldSyncRegIE = 0x030008D9;"
+    "sRegIE = 0x030008DA;"
+    "gSaveFileStatus = 0x03005F50;"
+    "gHasHallOfFameRecords = 0x0203B9B0;")
+    string(FIND "${LINKER_SCRIPT_CONTENT}"
+        "${BULK358_REQUIRED_BINDING}"
+        BULK358_REQUIRED_BINDING_POS)
+    if(NOT BULK358_REQUIRED_BINDING_POS EQUAL -1)
+        message(FATAL_ERROR
+            "Bulk358 binding already present before insertion: ${BULK358_REQUIRED_BINDING}")
+    endif()
+endforeach()
+
+string(REPLACE
+    "SECTIONS"
+    "${BULK358_ABSOLUTE_BINDINGS}SECTIONS"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC BULK LINKER BATCH358
+
 
 
 
