@@ -7770,6 +7770,37 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${ALLOC_C_OBJECT}")
 # END MATCHING AGBCC ALLOC BATCH333
+# BEGIN MATCHING AGBCC FIELD DOOR BATCH335
+set(FIELD_DOOR_C_SOURCE "${CMAKE_SOURCE_DIR}/src/field_door.c")
+set(FIELD_DOOR_C_ASM "${C_BUILD_DIR}/field_door.s")
+set(FIELD_DOOR_C_OBJECT "${C_BUILD_DIR}/field_door.o")
+add_custom_command(
+    OUTPUT "${FIELD_DOOR_C_OBJECT}"
+    BYPRODUCTS "${FIELD_DOOR_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${FIELD_DOOR_C_SOURCE}"
+        --asm-output "${FIELD_DOOR_C_ASM}"
+        --object-output "${FIELD_DOOR_C_OBJECT}"
+        --symbol-size "sub_08089F54=100"
+        --symbol-size "GetDoorGraphics=36"
+        --symbol-size "StartDoorAnimationTask=100"
+        --symbol-size "DrawClosedDoor=12"
+        --symbol-size "StartDoorCloseAnimation=64"
+        --symbol-size "cur_mapdata_get_door_x2_at=48"
+        --symbol-size "FieldAnimateDoorClose=56"
+        --symbol-size "FieldAnimateDoorOpen=56"
+        --symbol-size "GetDoorSoundEffect=52"
+        --symbol-size "sub_0808A2C8=52"
+    DEPENDS "${FIELD_DOOR_C_SOURCE}" "${AGBCC_COMPILE_DRIVER}" "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+list(APPEND ALL_OBJECTS "${FIELD_DOOR_C_OBJECT}")
+# END MATCHING AGBCC FIELD DOOR BATCH335
+
 
 
 
@@ -8416,6 +8447,17 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC ALLOC LINKER BATCH333
+# BEGIN MATCHING AGBCC FIELD DOOR LINKER BATCH335
+set(FIELD_DOOR_LD_ASM "${ASM_BUILD_DIR}/field_door.o(.text);")
+set(FIELD_DOOR_LD_C "${FIELD_DOOR_C_OBJECT}(.text);")
+string(FIND "${LINKER_SCRIPT_CONTENT}" "${FIELD_DOOR_LD_ASM}" FIELD_DOOR_POS)
+if(FIELD_DOOR_POS EQUAL -1)
+    message(FATAL_ERROR "field_door.o(.text) placement missing")
+endif()
+string(REPLACE "${FIELD_DOOR_LD_ASM}" "${FIELD_DOOR_LD_C}"
+    LINKER_SCRIPT_CONTENT "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC FIELD DOOR LINKER BATCH335
+
 
 
 
