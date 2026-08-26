@@ -8051,6 +8051,62 @@ foreach(BULK358_MODULE IN LISTS BULK358_MODULES)
     list(APPEND ALL_OBJECTS "${BULK358_OBJECT}")
 endforeach()
 # END MATCHING AGBCC BULK BATCH358
+# BEGIN MATCHING AGBCC BULK BATCH360
+set(FIELD_MESSAGE_BOX_C_SOURCE "${CMAKE_SOURCE_DIR}/src/field_message_box.c")
+set(FIELD_MESSAGE_BOX_C_ASM "${C_BUILD_DIR}/field_message_box.s")
+set(FIELD_MESSAGE_BOX_C_OBJECT "${C_BUILD_DIR}/field_message_box.o")
+add_custom_command(
+    OUTPUT "${FIELD_MESSAGE_BOX_C_OBJECT}"
+    BYPRODUCTS "${FIELD_MESSAGE_BOX_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}" --agbcc "${AGBCC_EXECUTABLE}" --as "${AS}"
+        --source "${FIELD_MESSAGE_BOX_C_SOURCE}"
+        --asm-output "${FIELD_MESSAGE_BOX_C_ASM}"
+        --object-output "${FIELD_MESSAGE_BOX_C_OBJECT}"
+        --symbol-size "ShowFieldAutoScrollMessage=40"
+        --symbol-size "sub_08097C40=36"
+        --symbol-size "IsFieldMessageBoxHidden=28"
+    DEPENDS "${FIELD_MESSAGE_BOX_C_SOURCE}" "${AGBCC_COMPILE_DRIVER}" "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}" VERBATIM)
+list(APPEND ALL_OBJECTS "${FIELD_MESSAGE_BOX_C_OBJECT}")
+
+set(FLDEFF_STRENGTH_C_SOURCE "${CMAKE_SOURCE_DIR}/src/fldeff_strength.c")
+set(FLDEFF_STRENGTH_C_ASM "${C_BUILD_DIR}/fldeff_strength.s")
+set(FLDEFF_STRENGTH_C_OBJECT "${C_BUILD_DIR}/fldeff_strength.o")
+add_custom_command(
+    OUTPUT "${FLDEFF_STRENGTH_C_OBJECT}"
+    BYPRODUCTS "${FLDEFF_STRENGTH_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}" --agbcc "${AGBCC_EXECUTABLE}" --as "${AS}"
+        --source "${FLDEFF_STRENGTH_C_SOURCE}"
+        --asm-output "${FLDEFF_STRENGTH_C_ASM}"
+        --object-output "${FLDEFF_STRENGTH_C_OBJECT}"
+    DEPENDS "${FLDEFF_STRENGTH_C_SOURCE}" "${AGBCC_COMPILE_DRIVER}" "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}" VERBATIM)
+list(APPEND ALL_OBJECTS "${FLDEFF_STRENGTH_C_OBJECT}")
+
+set(SAFARI_ZONE_C_SOURCE "${CMAKE_SOURCE_DIR}/src/safari_zone.c")
+set(SAFARI_ZONE_C_ASM "${C_BUILD_DIR}/safari_zone.s")
+set(SAFARI_ZONE_C_OBJECT "${C_BUILD_DIR}/safari_zone.o")
+add_custom_command(
+    OUTPUT "${SAFARI_ZONE_C_OBJECT}"
+    BYPRODUCTS "${SAFARI_ZONE_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}" --agbcc "${AGBCC_EXECUTABLE}" --as "${AS}"
+        --source "${SAFARI_ZONE_C_SOURCE}"
+        --asm-output "${SAFARI_ZONE_C_ASM}"
+        --object-output "${SAFARI_ZONE_C_OBJECT}"
+        --symbol-size "SafariZoneGetPokeblockInFront=48"
+        --symbol-size "SafariZoneGetActivePokeblock=48"
+        --symbol-size "GetInFrontFeederPokeblockAndSteps=64"
+    DEPENDS "${SAFARI_ZONE_C_SOURCE}" "${AGBCC_COMPILE_DRIVER}" "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}" VERBATIM)
+list(APPEND ALL_OBJECTS "${SAFARI_ZONE_C_OBJECT}")
+# END MATCHING AGBCC BULK BATCH360
+
 
 
 
@@ -8988,6 +9044,45 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC BULK LINKER BATCH358
+# BEGIN MATCHING AGBCC BULK LINKER BATCH360
+foreach(BATCH360_MODULE IN ITEMS field_message_box fldeff_strength safari_zone)
+    set(BATCH360_LD_ASM "${ASM_BUILD_DIR}/${BATCH360_MODULE}.o(.text);")
+    set(BATCH360_LD_C "${C_BUILD_DIR}/${BATCH360_MODULE}.o(.text);")
+    string(FIND "${LINKER_SCRIPT_CONTENT}" "${BATCH360_LD_ASM}" BATCH360_LD_ASM_POS)
+    if(BATCH360_LD_ASM_POS EQUAL -1)
+        message(FATAL_ERROR "Batch360 ${BATCH360_MODULE} placement missing")
+    endif()
+    string(REPLACE "${BATCH360_LD_ASM}" "${BATCH360_LD_C}" LINKER_SCRIPT_CONTENT "${LINKER_SCRIPT_CONTENT}")
+endforeach()
+
+set(BATCH360_ABSOLUTE_BINDINGS [=[
+sFieldMessageBoxMode = 0x0203725C;
+gTextFlags = 0x030030B4;
+gStringVar4 = 0x02021C7C;
+gFieldCallback2 = 0x03005B10;
+gPostMenuFieldCallback = 0x0203CBB8;
+gFieldEffectArguments = 0x020388A8;
+gStringVar1 = 0x02021C40;
+EventScript_08256797 = 0x08256797;
+gNumSafariBalls = 0x02039D18;
+sSafariZoneStepCounter = 0x02039D1A;
+sSafariZoneCaughtMons = 0x02039D1C;
+sSafariZonePkblkUses = 0x02039D1D;
+sPokeblockFeeders = 0x02039D20;
+gBattleResults = 0x03005A70;
+gBattleOutcome = 0x02023FDE;
+gFieldCallback = 0x03005B0C;
+gStringVar2 = 0x02021C54;
+gPokeblockNames = 0x08592078;
+]=])
+
+string(REPLACE
+    "SECTIONS"
+    "${BATCH360_ABSOLUTE_BINDINGS}SECTIONS"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC BULK LINKER BATCH360
+
 
 
 
