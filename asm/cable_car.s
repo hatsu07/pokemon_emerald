@@ -477,7 +477,7 @@ _08150068: .4byte 0x03002360
 _0815006C:
 	ldr r0, _0815015C
 	ldrb r0, [r0]
-	bl sub_081514A4
+	bl MathUtil_SetupMode
 	ldr r1, _08150160
 	mov sb, r1
 	ldr r0, [r1]
