@@ -7822,6 +7822,36 @@ add_custom_command(
     VERBATIM)
 list(APPEND ALL_OBJECTS "${EVENT_DATA_C_OBJECT}")
 # END MATCHING AGBCC EVENT DATA BATCH337
+# BEGIN MATCHING AGBCC UTIL BATCH339
+set(UTIL_C_SOURCE "${CMAKE_SOURCE_DIR}/src/util.c")
+set(UTIL_C_ASM "${C_BUILD_DIR}/util.s")
+set(UTIL_C_OBJECT "${C_BUILD_DIR}/util.o")
+
+add_custom_command(
+    OUTPUT "${UTIL_C_OBJECT}"
+    BYPRODUCTS "${UTIL_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${UTIL_C_SOURCE}"
+        --asm-output "${UTIL_C_ASM}"
+        --object-output "${UTIL_C_OBJECT}"
+        --symbol-size "LoadWordFromTwoHalfwords=16"
+        --symbol-size "SetBgAffineStruct=44"
+        --symbol-size "DoBgAffineSet=76"
+        --symbol-size "CountTrailingZeroBits=40"
+    DEPENDS
+        "${UTIL_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${UTIL_C_OBJECT}")
+# END MATCHING AGBCC UTIL BATCH339
+
 
 
 
@@ -8496,6 +8526,42 @@ endif()
 string(REPLACE "SECTIONS" "sSpecialFlags = 0x0203729C;\nSECTIONS"
     LINKER_SCRIPT_CONTENT "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC EVENT DATA LINKER BATCH337
+# BEGIN MATCHING AGBCC UTIL LINKER BATCH339
+set(UTIL_LD_ASM "${ASM_BUILD_DIR}/util.o(.text);")
+set(UTIL_LD_C "${UTIL_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${UTIL_LD_ASM}"
+    UTIL_LD_ASM_POS)
+if(UTIL_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "util.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${UTIL_LD_ASM}"
+    "${UTIL_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+
+set(UTIL_ABSOLUTE_BINDINGS
+    "sInvisibleSpriteTemplate = 0x082FAD34;\nsSpriteDimensions = 0x082FAD4C;\nsCrc16Table = 0x082FAD64;\ngSprites = 0x020205AC;\ngPlttBufferUnfaded = 0x020373B4;\ngPlttBufferFaded = 0x020377B4;\n")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "SECTIONS"
+    UTIL_SECTIONS_POS)
+if(UTIL_SECTIONS_POS EQUAL -1)
+    message(FATAL_ERROR
+        "SECTIONS marker missing before util alias insertion")
+endif()
+
+string(REPLACE
+    "SECTIONS"
+    "${UTIL_ABSOLUTE_BINDINGS}SECTIONS"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC UTIL LINKER BATCH339
+
 
 
 
