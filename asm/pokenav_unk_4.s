@@ -639,7 +639,7 @@ _081CAEE6:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r5, #0
-	bl sub_081CB73C
+	bl UpdateWindowsReturnToTrainerList
 	movs r0, #6
 	bl PrintHelpBarText
 	movs r0, #0
@@ -832,7 +832,7 @@ _081CB060:
 	b _081CB0A8
 _081CB064:
 	adds r0, r4, #0
-	bl sub_081CB73C
+	bl UpdateWindowsReturnToTrainerList
 	b _081CB0A8
 _081CB06C:
 	adds r0, r4, #0
@@ -922,7 +922,7 @@ _081CB114:
 	cmp r0, #0
 	bne _081CB12E
 	adds r0, r5, #0
-	bl sub_081CBB80
+	bl WaitForTrainerPic
 	cmp r0, #0
 	bne _081CB12E
 	bl WaitForHelpBar
@@ -977,7 +977,7 @@ _081CB170:
 	b _081CB1D6
 _081CB190:
 	adds r0, r4, #0
-	bl sub_081CBB80
+	bl WaitForTrainerPic
 	cmp r0, #0
 	bne _081CB1D0
 	movs r0, #0x16
@@ -1002,7 +1002,7 @@ _081CB1BE:
 	cmp r0, #0
 	bne _081CB1D0
 	adds r0, r4, #0
-	bl sub_081CBB80
+	bl WaitForTrainerPic
 	cmp r0, #0
 	beq _081CB1D4
 _081CB1D0:
@@ -1047,7 +1047,7 @@ _081CB210:
 	cmp r0, #0
 	bne _081CB23C
 	adds r0, r5, #0
-	bl sub_081CBB80
+	bl WaitForTrainerPic
 	cmp r0, #0
 	bne _081CB23C
 	movs r0, #6
@@ -1109,7 +1109,7 @@ _081CB27C:
 	b _081CB2E2
 _081CB29C:
 	adds r0, r4, #0
-	bl sub_081CBB80
+	bl WaitForTrainerPic
 	cmp r0, #0
 	bne _081CB2DC
 	movs r0, #0x16
@@ -1134,7 +1134,7 @@ _081CB2CA:
 	cmp r0, #0
 	bne _081CB2DC
 	adds r0, r4, #0
-	bl sub_081CBB80
+	bl WaitForTrainerPic
 	cmp r0, #0
 	beq _081CB2E0
 _081CB2DC:
@@ -1710,8 +1710,8 @@ _081CB734:
 	.align 2, 0
 	thumb_func_end ShowOptionsCursor
 
-	thumb_func_start sub_081CB73C
-sub_081CB73C: @ 0x081CB73C
+	thumb_func_start UpdateWindowsReturnToTrainerList
+UpdateWindowsReturnToTrainerList: @ 0x081CB73C
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CloseMatchCallSelectOptionsWindow
@@ -1720,7 +1720,7 @@ sub_081CB73C: @ 0x081CB73C
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CB73C
+	thumb_func_end UpdateWindowsReturnToTrainerList
 
 	thumb_func_start sub_081CB750
 sub_081CB750: @ 0x081CB750
@@ -2281,8 +2281,8 @@ sub_081CBB74: @ 0x081CBB74
 _081CBB7C: .4byte 0x081CBBF9
 	thumb_func_end sub_081CBB74
 
-	thumb_func_start sub_081CBB80
-sub_081CBB80: @ 0x081CBB80
+	thumb_func_start WaitForTrainerPic
+WaitForTrainerPic: @ 0x081CBB80
 	ldr r0, [r0, #0x20]
 	ldr r1, [r0, #0x1c]
 	ldr r0, _081CBB90
@@ -2293,7 +2293,7 @@ sub_081CBB80: @ 0x081CBB80
 	bx lr
 	.align 2, 0
 _081CBB90: .4byte 0x08007141
-	thumb_func_end sub_081CBB80
+	thumb_func_end WaitForTrainerPic
 
 	thumb_func_start SpriteCB_TrainerPicSlideOnscreen
 SpriteCB_TrainerPicSlideOnscreen: @ 0x081CBB94
@@ -7146,7 +7146,7 @@ sub_081CE118: @ 0x081CE118
 	adds r1, r6, r3
 	strh r2, [r1]
 	bl unref_sub_811BBF4
-	bl sub_0811FFB0
+	bl BufferMonMarkingsMenuTiles
 	ldr r2, _081CE1A0
 	movs r0, #0x69
 	movs r1, #0x69

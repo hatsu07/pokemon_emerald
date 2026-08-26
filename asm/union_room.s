@@ -240,8 +240,8 @@ _080121CC: .4byte 0x02021C7C
 _080121D0: .4byte 0x082C069C
 	thumb_func_end sub_08012134
 
-	thumb_func_start sub_080121D4
-sub_080121D4: @ 0x080121D4
+	thumb_func_start IsActivityWithVariableGroupSize
+IsActivityWithVariableGroupSize: @ 0x080121D4
 	push {lr}
 	subs r0, #9
 	cmp r0, #0x12
@@ -282,7 +282,7 @@ _0801223E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080121D4
+	thumb_func_end IsActivityWithVariableGroupSize
 
 	thumb_func_start BerryBlenderLinkBecomeLeader
 BerryBlenderLinkBecomeLeader: @ 0x08012244
@@ -1229,7 +1229,7 @@ _08012A26:
 	beq _08012A54
 	ldr r0, _08012A60
 	ldrb r0, [r0]
-	bl sub_080121D4
+	bl IsActivityWithVariableGroupSize
 	cmp r0, #0
 	beq _08012A3E
 	bl GetOtherPlayersInfoFlags
@@ -3281,7 +3281,7 @@ _08013B78:
 	ldr r0, _08013BE4
 	bl SetMainCallback2
 	mov r0, r8
-	bl sub_08017B38
+	bl ResetUnionRoomTrade
 	adds r0, r6, #0
 	bl DestroyTask
 _08013BC4:
@@ -5982,7 +5982,7 @@ _08015408:
 	cmp r5, #5
 	bls _08015434
 	adds r0, r4, #0
-	bl sub_08017B38
+	bl ResetUnionRoomTrade
 	movs r0, #0
 	movs r1, #0
 	movs r2, #0
@@ -7384,7 +7384,7 @@ _0801605E:
 	bne _08016090
 _08016068:
 	ldr r0, _08016088
-	bl sub_08017B38
+	bl ResetUnionRoomTrade
 	movs r0, #0
 	movs r1, #0
 	movs r2, #0
@@ -7459,7 +7459,7 @@ _080160FE:
 	movs r2, #0
 	bl SetTradeBoardRegisteredMonInfo
 	ldr r0, _0801611C
-	bl sub_08017B38
+	bl ResetUnionRoomTrade
 	movs r0, #1
 	bl sub_08017C48
 	movs r0, #4
@@ -10915,8 +10915,8 @@ _08017B32:
 	bx r1
 	thumb_func_end sub_08017AE0
 
-	thumb_func_start sub_08017B38
-sub_08017B38: @ 0x08017B38
+	thumb_func_start ResetUnionRoomTrade
+ResetUnionRoomTrade: @ 0x08017B38
 	movs r1, #0
 	strh r1, [r0]
 	strh r1, [r0, #2]
@@ -10927,13 +10927,13 @@ sub_08017B38: @ 0x08017B38
 	strh r1, [r0, #0x10]
 	str r1, [r0, #0x14]
 	bx lr
-	thumb_func_end sub_08017B38
+	thumb_func_end ResetUnionRoomTrade
 
 	thumb_func_start sub_08017B4C
 sub_08017B4C: @ 0x08017B4C
 	push {lr}
 	ldr r0, _08017B58
-	bl sub_08017B38
+	bl ResetUnionRoomTrade
 	pop {r0}
 	bx r0
 	.align 2, 0

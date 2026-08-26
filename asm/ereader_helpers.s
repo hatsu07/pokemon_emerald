@@ -934,15 +934,15 @@ _081D3614: .4byte 0x0400010E
 _081D3618: .4byte 0x04000208
 	thumb_func_end StartTm3
 
-	thumb_func_start sub_081D361C
-sub_081D361C: @ 0x081D361C
+	thumb_func_start EReaderHelper_Timer3Callback
+EReaderHelper_Timer3Callback: @ 0x081D361C
 	push {lr}
 	bl DisableTm3
 	bl sub_081D37BC
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081D361C
+	thumb_func_end EReaderHelper_Timer3Callback
 
 	thumb_func_start sub_081D362C
 sub_081D362C: @ 0x081D362C

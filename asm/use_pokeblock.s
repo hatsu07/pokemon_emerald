@@ -2079,8 +2079,8 @@ _08167118:
 _08167124: .4byte 0x02024190
 	thumb_func_end sub_081670E8
 
-	thumb_func_start sub_08167128
-sub_08167128: @ 0x08167128
+	thumb_func_start GetPartyIdFromSelectionId_
+GetPartyIdFromSelectionId_: @ 0x08167128
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2090,7 +2090,7 @@ sub_08167128: @ 0x08167128
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08167128
+	thumb_func_end GetPartyIdFromSelectionId_
 
 	thumb_func_start sub_0816713C
 sub_0816713C: @ 0x0816713C

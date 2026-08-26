@@ -2246,7 +2246,7 @@ _080C799C:
 	ldr r1, _080C79D8
 	strh r1, [r2]
 	bl unref_sub_811BBF4
-	bl sub_0811FFB0
+	bl BufferMonMarkingsMenuTiles
 	b _080C7A34
 	.align 2, 0
 _080C79CC: .4byte 0x020399A8

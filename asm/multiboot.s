@@ -11,7 +11,7 @@ sub_081BA3A8: @ 0x081BA3A8
 	mov r5, r8
 	push {r5, r6, r7}
 	adds r7, r0, #0
-	bl sub_081BA8CC
+	bl MultiBootCheckComplete
 	cmp r0, #0
 	beq _081BA3BE
 	b _081BA786
@@ -67,13 +67,13 @@ _081BA410:
 	cmp r0, #0xe1
 	bls _081BA42C
 	adds r0, r7, #0
-	bl sub_081BA8CC
+	bl MultiBootCheckComplete
 	cmp r0, #0
 	bne _081BA42C
 	b _081BA776
 _081BA42C:
 	adds r0, r7, #0
-	bl sub_081BA8CC
+	bl MultiBootCheckComplete
 	cmp r0, #0
 	beq _081BA438
 	b _081BA786
@@ -697,8 +697,8 @@ _081BA8C4:
 	.align 2, 0
 	thumb_func_end sub_081BA808
 
-	thumb_func_start sub_081BA8CC
-sub_081BA8CC: @ 0x081BA8CC
+	thumb_func_start MultiBootCheckComplete
+MultiBootCheckComplete: @ 0x081BA8CC
 	push {lr}
 	ldrb r0, [r0, #0x18]
 	cmp r0, #0xe9
@@ -711,7 +711,7 @@ _081BA8DA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081BA8CC
+	thumb_func_end MultiBootCheckComplete
 
 	thumb_func_start sub_081BA8E0
 sub_081BA8E0: @ 0x081BA8E0

@@ -3255,7 +3255,7 @@ _0802BF10:
 	ldr r0, [r0]
 	adds r0, #0x74
 	ldrh r0, [r0]
-	bl sub_0802DA6C
+	bl PrintJumpsInRow
 	bl sub_0802BF74
 	bl sub_0802BF34
 	pop {r4, r5}
@@ -6925,8 +6925,8 @@ sub_0802DA5C: @ 0x0802DA5C
 	.align 2, 0
 	thumb_func_end sub_0802DA5C
 
-	thumb_func_start sub_0802DA6C
-sub_0802DA6C: @ 0x0802DA6C
+	thumb_func_start PrintJumpsInRow
+PrintJumpsInRow: @ 0x0802DA6C
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x10
@@ -6936,7 +6936,7 @@ sub_0802DA6C: @ 0x0802DA6C
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0802DA6C
+	thumb_func_end PrintJumpsInRow
 
 	thumb_func_start sub_0802DA80
 sub_0802DA80: @ 0x0802DA80

@@ -76,7 +76,7 @@ DestroyWonderNews: @ 0x0801AB44
 sub_0801AB50: @ 0x0801AB50
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
-	bl sub_0801ABE4
+	bl ValidateWonderNews
 	cmp r0, #0
 	beq _0801AB98
 	bl s_DestroyWonderNews
@@ -130,7 +130,7 @@ ValidateReceivedWonderNews: @ 0x0801ABA0
 	bne _0801ABDC
 	ldr r1, _0801ABD4
 	adds r0, r4, r1
-	bl sub_0801ABE4
+	bl ValidateWonderNews
 	cmp r0, #0
 	beq _0801ABDC
 	movs r0, #1
@@ -147,8 +147,8 @@ _0801ABDE:
 	bx r1
 	thumb_func_end ValidateReceivedWonderNews
 
-	thumb_func_start sub_0801ABE4
-sub_0801ABE4: @ 0x0801ABE4
+	thumb_func_start ValidateWonderNews
+ValidateWonderNews: @ 0x0801ABE4
 	push {lr}
 	ldrh r0, [r0]
 	cmp r0, #0
@@ -161,7 +161,7 @@ _0801ABF2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801ABE4
+	thumb_func_end ValidateWonderNews
 
 	thumb_func_start WonderNews_Test_Unk_02
 WonderNews_Test_Unk_02: @ 0x0801ABF8

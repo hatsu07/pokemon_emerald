@@ -663,7 +663,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x18B, sub_0818E53C
 	script_special_handler 0x18C, sub_0818E510
 	script_special_handler 0x18D, sub_0818E570
-	script_special_handler 0x18E, sub_0818E588
+	script_special_handler 0x18E, OpenPokeblockCaseForContestLady
 	script_special_handler 0x18F, sub_0818E59C
 	script_special_handler 0x190, sub_0818E5BC
 	script_special_handler 0x191, sub_0818E5EC

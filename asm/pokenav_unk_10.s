@@ -1210,7 +1210,7 @@ _081D03FC:
 	b _081D0436
 _081D040C:
 	adds r0, r5, #0
-	bl sub_081D0C40
+	bl IsRibbonAnimating
 	cmp r0, #0
 	bne _081D0430
 	adds r0, r5, #0
@@ -1264,7 +1264,7 @@ _081D0460:
 	b _081D04A8
 _081D0470:
 	adds r0, r5, #0
-	bl sub_081D0C40
+	bl IsRibbonAnimating
 	cmp r0, #0
 	bne _081D04A2
 	adds r0, r5, #0
@@ -1273,7 +1273,7 @@ _081D0470:
 	b _081D04A8
 _081D0484:
 	adds r0, r5, #0
-	bl sub_081D0C40
+	bl IsRibbonAnimating
 	cmp r0, #0
 	bne _081D04A2
 	adds r0, r5, #0
@@ -1324,7 +1324,7 @@ _081D04D0:
 	b _081D050A
 _081D04E0:
 	adds r0, r5, #0
-	bl sub_081D0C40
+	bl IsRibbonAnimating
 	cmp r0, #0
 	bne _081D0504
 	adds r0, r5, #0
@@ -2262,8 +2262,8 @@ ZoomOutSelectedRibbon: @ 0x081D0C1C
 _081D0C3C: .4byte 0x081D0C55
 	thumb_func_end ZoomOutSelectedRibbon
 
-	thumb_func_start sub_081D0C40
-sub_081D0C40: @ 0x081D0C40
+	thumb_func_start IsRibbonAnimating
+IsRibbonAnimating: @ 0x081D0C40
 	ldr r0, [r0, #0x14]
 	ldr r1, [r0, #0x1c]
 	ldr r0, _081D0C50
@@ -2274,7 +2274,7 @@ sub_081D0C40: @ 0x081D0C40
 	bx lr
 	.align 2, 0
 _081D0C50: .4byte 0x08007141
-	thumb_func_end sub_081D0C40
+	thumb_func_end IsRibbonAnimating
 
 	thumb_func_start sub_081D0C54
 sub_081D0C54: @ 0x081D0C54

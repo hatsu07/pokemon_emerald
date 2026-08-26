@@ -1989,8 +1989,8 @@ _0818E580: .4byte 0x02021C54
 _0818E584: .4byte 0x02021C40
 	thumb_func_end sub_0818E570
 
-	thumb_func_start sub_0818E588
-sub_0818E588: @ 0x0818E588
+	thumb_func_start OpenPokeblockCaseForContestLady
+OpenPokeblockCaseForContestLady: @ 0x0818E588
 	push {lr}
 	ldr r1, _0818E598
 	movs r0, #3
@@ -1999,7 +1999,7 @@ sub_0818E588: @ 0x0818E588
 	bx r0
 	.align 2, 0
 _0818E598: .4byte 0x08085A31
-	thumb_func_end sub_0818E588
+	thumb_func_end OpenPokeblockCaseForContestLady
 
 	thumb_func_start sub_0818E59C
 sub_0818E59C: @ 0x0818E59C

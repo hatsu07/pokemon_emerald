@@ -191,8 +191,8 @@ _0811FFAA:
 	bx r1
 	thumb_func_end sub_0811FE80
 
-	thumb_func_start sub_0811FFB0
-sub_0811FFB0: @ 0x0811FFB0
+	thumb_func_start BufferMonMarkingsMenuTiles
+BufferMonMarkingsMenuTiles: @ 0x0811FFB0
 	push {lr}
 	bl sub_0811FE38
 _0811FFB6:
@@ -202,7 +202,7 @@ _0811FFB6:
 	bne _0811FFB6
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0811FFB0
+	thumb_func_end BufferMonMarkingsMenuTiles
 
 	thumb_func_start sub_0811FFC4
 sub_0811FFC4: @ 0x0811FFC4

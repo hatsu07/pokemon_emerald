@@ -390,7 +390,7 @@ _081BF200:
 	ldr r1, _081BF224
 	str r0, [r1]
 	adds r0, r4, #0
-	bl sub_081BA8CC
+	bl MultiBootCheckComplete
 	cmp r0, #0
 	beq _081BF228
 	movs r0, #3

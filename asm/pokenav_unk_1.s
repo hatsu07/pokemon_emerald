@@ -717,23 +717,23 @@ _081C8F3E:
 	bx r1
 	thumb_func_end sub_081C8EA8
 
-	thumb_func_start sub_081C8F44
-sub_081C8F44: @ 0x081C8F44
+	thumb_func_start CB2_ReturnToMainMenu
+CB2_ReturnToMainMenu: @ 0x081C8F44
 	push {lr}
 	bl ReturnToMainMenu
 	movs r0, #3
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081C8F44
+	thumb_func_end CB2_ReturnToMainMenu
 
-	thumb_func_start sub_081C8F50
-sub_081C8F50: @ 0x081C8F50
+	thumb_func_start CB2_ReturnToConditionMenu
+CB2_ReturnToConditionMenu: @ 0x081C8F50
 	push {lr}
 	bl ReturnToConditionMenu
 	movs r0, #5
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081C8F50
+	thumb_func_end CB2_ReturnToConditionMenu
 
 	thumb_func_start sub_081C8F5C
 sub_081C8F5C: @ 0x081C8F5C
