@@ -5793,8 +5793,8 @@ _081999C2:
 	.align 2, 0
 	thumb_func_end sub_08199954
 
-	thumb_func_start sub_081999D4
-sub_081999D4: @ 0x081999D4
+	thumb_func_start AddValToTilemapBuffer
+AddValToTilemapBuffer: @ 0x081999D4
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -5844,7 +5844,7 @@ _08199A24:
 	bx r0
 	.align 2, 0
 _08199A2C: .4byte 0x000003FF
-	thumb_func_end sub_081999D4
+	thumb_func_end AddValToTilemapBuffer
 
 	thumb_func_start ResetBgPositions
 ResetBgPositions: @ 0x08199A30

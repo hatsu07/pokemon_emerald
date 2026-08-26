@@ -1065,7 +1065,7 @@
 	.set .L__merged_file_select_9397b55bc785, 1
 	.include "data/pokemon/modules/pokemon_summary_screen/pokemon_summary_screen_data.inc"
 	.include "data/pokemon/pokemon_summary_screen_data.inc"
-	.include "data/pokemon/unk_pokedex_area_screen_helper_data.inc"
+	.include "data/pokemon/pokedex_area_region_map_data.inc"
 	.include "data/pokemon/battle_pyramid_bag_data.inc"
 	.include "data/pokemon/pokenav_main_menu_data.inc"
 	.include "data/pokemon/pokenav_match_call_ui_data.inc"

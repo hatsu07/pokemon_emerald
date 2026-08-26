@@ -1,6 +1,6 @@
-	@ pret/pokeemerald-jp direct xref for 0x085ED590: unk_pokedex_area_screen_helper.s: sub_081C4578
-	.globl gUnkPokedexAreaScreenHelperData_085ED590
-gUnkPokedexAreaScreenHelperData_085ED590: @ 0x085ED590
+	@ pret/pokeemerald-jp direct xref for 0x085ED590: pokedex_area_region_map.c: LoadPokedexAreaMapGfx
+	.globl sPokedexAreaMap_Pal
+sPokedexAreaMap_Pal: @ 0x085ED590
 	@ analyzed canonical ROM range 0x085ED590-0x085ED5EF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x60 bytes=96

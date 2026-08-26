@@ -605,7 +605,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x151, sub_08165248
 	script_special_handler 0x152, sub_080F9C00
 	script_special_handler 0x153, ScriptRandom
-	script_special_handler 0x154, sub_081AFAA8
+	script_special_handler 0x154, SetChampionSaveWarp
 	script_special_handler 0x155, sub_080EE808
 	script_special_handler 0x156, sub_080EEDEC
 	script_special_handler 0x157, sub_080EF244
@@ -758,7 +758,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x1EA, sub_0813B4C8
 	script_special_handler 0x1EB, sub_080A0194
 	script_special_handler 0x1EC, Unused_SetWeatherSunny
-	script_special_handler 0x1ED, sub_081AFA78
+	script_special_handler 0x1ED, SetUnlockedPokedexFlags
 	script_special_handler 0x1EE, sub_0813B518
 	script_special_handler 0x1EF, ShouldDoBrailleRegicePuzzle
 	script_special_handler 0x1F0, EnableNationalPokedex

@@ -8106,6 +8106,76 @@ add_custom_command(
     WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}" VERBATIM)
 list(APPEND ALL_OBJECTS "${SAFARI_ZONE_C_OBJECT}")
 # END MATCHING AGBCC BULK BATCH360
+# BEGIN MATCHING AGBCC SEMANTIC BATCH363V5
+set(POKEDEX_AREA_REGION_MAP_C_SOURCE "${CMAKE_SOURCE_DIR}/src/pokedex_area_region_map.c")
+set(POKEDEX_AREA_REGION_MAP_C_ASM "${C_BUILD_DIR}/pokedex_area_region_map.s")
+set(POKEDEX_AREA_REGION_MAP_C_OBJECT "${C_BUILD_DIR}/pokedex_area_region_map.o")
+add_custom_command(
+    OUTPUT "${POKEDEX_AREA_REGION_MAP_C_OBJECT}"
+    BYPRODUCTS "${POKEDEX_AREA_REGION_MAP_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}" --agbcc "${AGBCC_EXECUTABLE}" --as "${AS}"
+        --source "${POKEDEX_AREA_REGION_MAP_C_SOURCE}"
+        --asm-output "${POKEDEX_AREA_REGION_MAP_C_ASM}"
+        --object-output "${POKEDEX_AREA_REGION_MAP_C_OBJECT}"
+    DEPENDS "${POKEDEX_AREA_REGION_MAP_C_SOURCE}" "${AGBCC_COMPILE_DRIVER}" "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}" VERBATIM)
+list(APPEND ALL_OBJECTS "${POKEDEX_AREA_REGION_MAP_C_OBJECT}")
+
+set(SAVE_LOCATION_C_SOURCE "${CMAKE_SOURCE_DIR}/src/save_location.c")
+set(SAVE_LOCATION_C_ASM "${C_BUILD_DIR}/save_location.s")
+set(SAVE_LOCATION_C_OBJECT "${C_BUILD_DIR}/save_location.o")
+add_custom_command(
+    OUTPUT "${SAVE_LOCATION_C_OBJECT}"
+    BYPRODUCTS "${SAVE_LOCATION_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}" --agbcc "${AGBCC_EXECUTABLE}" --as "${AS}"
+        --source "${SAVE_LOCATION_C_SOURCE}"
+        --asm-output "${SAVE_LOCATION_C_ASM}"
+        --object-output "${SAVE_LOCATION_C_OBJECT}"
+        --symbol-size "TrySetMapSaveWarpStatus=20"
+    DEPENDS "${SAVE_LOCATION_C_SOURCE}" "${AGBCC_COMPILE_DRIVER}" "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}" VERBATIM)
+list(APPEND ALL_OBJECTS "${SAVE_LOCATION_C_OBJECT}")
+
+set(BIRCH_PC_C_SOURCE "${CMAKE_SOURCE_DIR}/src/birch_pc.c")
+set(BIRCH_PC_C_ASM "${C_BUILD_DIR}/birch_pc.s")
+set(BIRCH_PC_C_OBJECT "${C_BUILD_DIR}/birch_pc.o")
+add_custom_command(
+    OUTPUT "${BIRCH_PC_C_OBJECT}"
+    BYPRODUCTS "${BIRCH_PC_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}" --agbcc "${AGBCC_EXECUTABLE}" --as "${AS}"
+        --source "${BIRCH_PC_C_SOURCE}"
+        --asm-output "${BIRCH_PC_C_ASM}"
+        --object-output "${BIRCH_PC_C_OBJECT}"
+    DEPENDS "${BIRCH_PC_C_SOURCE}" "${AGBCC_COMPILE_DRIVER}" "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}" VERBATIM)
+list(APPEND ALL_OBJECTS "${BIRCH_PC_C_OBJECT}")
+
+set(POISON_C_SOURCE "${CMAKE_SOURCE_DIR}/src/poison.c")
+set(POISON_C_ASM "${C_BUILD_DIR}/poison.s")
+set(POISON_C_OBJECT "${C_BUILD_DIR}/poison.o")
+add_custom_command(
+    OUTPUT "${POISON_C_OBJECT}"
+    BYPRODUCTS "${POISON_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}" --agbcc "${AGBCC_EXECUTABLE}" --as "${AS}"
+        --source "${POISON_C_SOURCE}"
+        --asm-output "${POISON_C_ASM}"
+        --object-output "${POISON_C_OBJECT}"
+        --symbol-size "AnimSludgeProjectile_Step=28"
+        --symbol-size "AnimAcidPoisonBubble_Step=28"
+        --symbol-size "AnimBubbleEffectStep=68"
+    DEPENDS "${POISON_C_SOURCE}" "${AGBCC_COMPILE_DRIVER}" "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}" VERBATIM)
+list(APPEND ALL_OBJECTS "${POISON_C_OBJECT}")
+# END MATCHING AGBCC SEMANTIC BATCH363V5
+
 
 
 
@@ -9082,6 +9152,69 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC BULK LINKER BATCH360
+# BEGIN MATCHING AGBCC SEMANTIC LINKER BATCH363V5
+set(BATCH363V5_OLD_ASM_OBJECTS
+    "unk_pokedex_area_screen_helper"
+    "save_location"
+    "birch_pc"
+    "poison")
+set(BATCH363V5_NEW_C_OBJECTS
+    "pokedex_area_region_map"
+    "save_location"
+    "birch_pc"
+    "poison")
+list(LENGTH BATCH363V5_OLD_ASM_OBJECTS BATCH363V5_LEN)
+math(EXPR BATCH363V5_LAST "${BATCH363V5_LEN} - 1")
+foreach(BATCH363V5_I RANGE 0 ${BATCH363V5_LAST})
+    list(GET BATCH363V5_OLD_ASM_OBJECTS ${BATCH363V5_I} OLD_NAME)
+    list(GET BATCH363V5_NEW_C_OBJECTS ${BATCH363V5_I} NEW_NAME)
+    set(OLD_PLACEMENT "${ASM_BUILD_DIR}/${OLD_NAME}.o(.text);")
+    set(NEW_PLACEMENT "${C_BUILD_DIR}/${NEW_NAME}.o(.text);")
+    string(FIND "${LINKER_SCRIPT_CONTENT}" "${OLD_PLACEMENT}" OLD_POS)
+    if(OLD_POS EQUAL -1)
+        message(FATAL_ERROR "Batch363V5 old placement missing: ${OLD_PLACEMENT}")
+    endif()
+    string(REPLACE "${OLD_PLACEMENT}" "${NEW_PLACEMENT}" LINKER_SCRIPT_CONTENT "${LINKER_SCRIPT_CONTENT}")
+endforeach()
+
+set(BATCH363V5_ABSOLUTE_BINDINGS [=[
+sPokedexAreaMapBgNum = 0x0203CBF4;
+sPokedexAreaMapPaletteBuffer = 0x02037494;
+sSaveLocationPokeCenterList = 0x085DFC74;
+sSaveLocationReloadLocList = 0x085DFCC2;
+sEmptyMapList = 0x085DFCC6;
+gBirchDexRatingText_LessThan10 = 0x08262E5F;
+gBirchDexRatingText_LessThan20 = 0x08262E81;
+gBirchDexRatingText_LessThan30 = 0x08262EA6;
+gBirchDexRatingText_LessThan40 = 0x08262ECF;
+gBirchDexRatingText_LessThan50 = 0x08262EF5;
+gBirchDexRatingText_LessThan60 = 0x08262F18;
+gBirchDexRatingText_LessThan70 = 0x08262F3F;
+gBirchDexRatingText_LessThan80 = 0x08262F61;
+gBirchDexRatingText_LessThan90 = 0x08262F8A;
+gBirchDexRatingText_LessThan100 = 0x08262FAD;
+gBirchDexRatingText_LessThan110 = 0x08262FE1;
+gBirchDexRatingText_LessThan120 = 0x0826300C;
+gBirchDexRatingText_LessThan130 = 0x08263032;
+gBirchDexRatingText_LessThan140 = 0x08263050;
+gBirchDexRatingText_LessThan150 = 0x08263072;
+gBirchDexRatingText_LessThan160 = 0x08263095;
+gBirchDexRatingText_LessThan170 = 0x082630C7;
+gBirchDexRatingText_LessThan180 = 0x082630F0;
+gBirchDexRatingText_LessThan190 = 0x0826310C;
+gBirchDexRatingText_LessThan200 = 0x0826312D;
+gBirchDexRatingText_DexCompleted = 0x0826314F;
+gBattleAnimArgs = 0x020380BE;
+gBattleAnimAttacker = 0x020380D6;
+gBattleAnimTarget = 0x020380D7;
+]=])
+string(REPLACE
+    "SECTIONS"
+    "${BATCH363V5_ABSOLUTE_BINDINGS}SECTIONS"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC SEMANTIC LINKER BATCH363V5
+
 
 
 

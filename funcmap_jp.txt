@@ -9062,11 +9062,11 @@ fight.s
 0810e30c fight.s sub_0810E30C_jp
 poison.s
 0810e3fc poison.s sub_0810E3FC_jp
-0810e460 poison.s sub_0810E460_jp
+0810e460 poison.s AnimSludgeProjectile_Step
 0810e47c poison.s sub_0810E47C_jp
-0810e504 poison.s sub_0810E504_jp
+0810e504 poison.s AnimAcidPoisonBubble_Step
 0810e520 poison.s sub_0810E520_jp
-0810e574 poison.s sub_0810E574_jp
+0810e574 poison.s AnimSludgeBombHitParticle_Step
 0810e5a0 poison.s sub_0810E5A0_jp
 0810e614 poison.s AnimBubbleEffect
 0810e67c poison.s AnimBubbleEffectStep
@@ -13514,7 +13514,7 @@ menu.s
 08199888 menu.s copy_decompressed_tile_data_to_vram
 081998c8 menu.s sub_081998C8
 08199954 menu.s sub_08199954_jp
-081999d4 menu.s sub_081999D4
+081999d4 menu.s AddValToTilemapBuffer
 08199a30 menu.s ResetBgPositions
 08199a88 menu.s sub_08199A88_jp
 08199afc menu.s AddTextPrinterParameterized3
@@ -14137,13 +14137,13 @@ save_location.s
 081af95c save_location.s IsCurMapInLocationList
 081af9a4 save_location.s IsCurMapPokeCenter
 081af9b4 save_location.s IsCurMapReloadLocation
-081af9c4 save_location.s sub_081AF9C4
+081af9c4 save_location.s IsCurMapInEmptyList
 081af9d4 save_location.s TrySetPokeCenterWarpStatus
 081afa04 save_location.s TrySetReloadWarpStatus
-081afa34 save_location.s sub_081AFA34
+081afa34 save_location.s TrySetUnknownWarpStatus
 081afa64 save_location.s TrySetMapSaveWarpStatus
-081afa78 save_location.s sub_081AFA78
-081afaa8 save_location.s sub_081AFAA8_jp
+081afa78 save_location.s SetUnlockedPokedexFlags
+081afaa8 save_location.s SetChampionSaveWarp
 item_icon.s
 081afabc item_icon.s AllocItemIconTemporaryBuffers
 081afafc item_icon.s FreeItemIconTemporaryBuffers
@@ -14819,11 +14819,11 @@ pokemon_summary_screen.s
 081c4468 pokemon_summary_screen.s sub_081C4468_jp
 081c448c pokemon_summary_screen.s sub_081C448C_jp
 081c4520 pokemon_summary_screen.s sub_081C4520_jp
-unk_pokedex_area_screen_helper.s
-081c4578 unk_pokedex_area_screen_helper.s sub_081C4578_jp
-081c4698 unk_pokedex_area_screen_helper.s sub_081C4698_jp
-081c46bc unk_pokedex_area_screen_helper.s sub_081C46BC_jp
-081c46d8 unk_pokedex_area_screen_helper.s sub_081C46D8_jp
+pokedex_area_region_map.c
+081c4578 pokedex_area_region_map.c LoadPokedexAreaMapGfx
+081c4698 pokedex_area_region_map.c TryShowPokedexAreaMap
+081c46bc pokedex_area_region_map.c FreePokedexAreaMapBgNum
+081c46d8 pokedex_area_region_map.c PokedexAreaMapChangeBgY
 battle_pyramid_bag.s
 081c46f4 battle_pyramid_bag.s InitBattlePyramidBagCursorPosition
 081c4704 battle_pyramid_bag.s CB2_PyramidBagMenuFromStartMenu
