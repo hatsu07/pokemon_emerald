@@ -7993,6 +7993,33 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${ITEM_MENU_ICONS_C_OBJECT}")
 # END MATCHING AGBCC ITEM MENU ICONS BATCH352
+# BEGIN MATCHING AGBCC TEXT WINDOW BATCH355
+set(TEXT_WINDOW_C_SOURCE "${CMAKE_SOURCE_DIR}/src/text_window.c")
+set(TEXT_WINDOW_C_ASM "${C_BUILD_DIR}/text_window.s")
+set(TEXT_WINDOW_C_OBJECT "${C_BUILD_DIR}/text_window.o")
+
+add_custom_command(
+    OUTPUT "${TEXT_WINDOW_C_OBJECT}"
+    BYPRODUCTS "${TEXT_WINDOW_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${TEXT_WINDOW_C_SOURCE}"
+        --asm-output "${TEXT_WINDOW_C_ASM}"
+        --object-output "${TEXT_WINDOW_C_OBJECT}"
+        --symbol-size "LoadUserWindowBorderGfx_=24"
+    DEPENDS
+        "${TEXT_WINDOW_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${TEXT_WINDOW_C_OBJECT}")
+# END MATCHING AGBCC TEXT WINDOW BATCH355
+
 
 
 
@@ -8866,6 +8893,25 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC ITEM MENU ICONS LINKER BATCH352
+# BEGIN MATCHING AGBCC TEXT WINDOW LINKER BATCH355
+set(TEXT_WINDOW_LD_ASM "${ASM_BUILD_DIR}/text_window.o(.text);")
+set(TEXT_WINDOW_LD_C "${TEXT_WINDOW_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${TEXT_WINDOW_LD_ASM}"
+    TEXT_WINDOW_LD_ASM_POS)
+if(TEXT_WINDOW_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "text_window.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${TEXT_WINDOW_LD_ASM}"
+    "${TEXT_WINDOW_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC TEXT WINDOW LINKER BATCH355
+
 
 
 
