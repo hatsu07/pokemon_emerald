@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_0815A010
-sub_0815A010: @ 0x0815A010
+	thumb_func_start AnimBlackSmoke
+AnimBlackSmoke: @ 0x0815A010
 	push {lr}
 	adds r2, r0, #0
 	ldr r1, _0815A034
@@ -37,7 +37,7 @@ _0815A03C:
 	bx r0
 	.align 2, 0
 _0815A04C: .4byte 0x0815A051
-	thumb_func_end sub_0815A010
+	thumb_func_end AnimBlackSmoke
 
 	thumb_func_start AnimBlackSmoke_Step
 AnimBlackSmoke_Step: @ 0x0815A050
@@ -82,8 +82,8 @@ _0815A096:
 	.align 2, 0
 	thumb_func_end AnimBlackSmoke_Step
 
-	thumb_func_start sub_0815A09C
-sub_0815A09C: @ 0x0815A09C
+	thumb_func_start AnimTask_SmokescreenImpact
+AnimTask_SmokescreenImpact: @ 0x0815A09C
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -119,7 +119,7 @@ sub_0815A09C: @ 0x0815A09C
 	bx r0
 	.align 2, 0
 _0815A0E8: .4byte 0x020380D7
-	thumb_func_end sub_0815A09C
+	thumb_func_end AnimTask_SmokescreenImpact
 
 	thumb_func_start AnimWhiteHalo
 AnimWhiteHalo: @ 0x0815A0EC
@@ -207,8 +207,8 @@ AnimWhiteHalo_Step2: @ 0x0815A170
 	bx r0
 	thumb_func_end AnimWhiteHalo_Step2
 
-	thumb_func_start sub_0815A190
-sub_0815A190: @ 0x0815A190
+	thumb_func_start AnimTealAlert
+AnimTealAlert: @ 0x0815A190
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -278,7 +278,7 @@ _0815A21C: .4byte 0x020380D7
 _0815A220: .4byte 0x020380BE
 _0815A224: .4byte 0x080A67B5
 _0815A228: .4byte 0x080A34C5
-	thumb_func_end sub_0815A190
+	thumb_func_end AnimTealAlert
 
 	thumb_func_start AnimMeanLookEye
 AnimMeanLookEye: @ 0x0815A22C
@@ -581,8 +581,8 @@ _0815A460: .4byte 0x0815A469
 _0815A464: .4byte 0x0203809E
 	thumb_func_end sub_0815A440
 
-	thumb_func_start sub_0815A468
-sub_0815A468: @ 0x0815A468
+	thumb_func_start SetPsychicBackground_Step
+SetPsychicBackground_Step: @ 0x0815A468
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -659,7 +659,7 @@ _0815A4F4: .4byte 0x03005B60
 _0815A4F8: .4byte 0x020377B4
 _0815A4FC: .4byte 0x020380BE
 _0815A500: .4byte 0x0000FFFF
-	thumb_func_end sub_0815A468
+	thumb_func_end SetPsychicBackground_Step
 
 	thumb_func_start sub_0815A504
 sub_0815A504: @ 0x0815A504
@@ -683,8 +683,8 @@ _0815A524: .4byte 0x0815A52D
 _0815A528: .4byte 0x0203809E
 	thumb_func_end sub_0815A504
 
-	thumb_func_start sub_0815A52C
-sub_0815A52C: @ 0x0815A52C
+	thumb_func_start FadeScreenToWhite_Step
+FadeScreenToWhite_Step: @ 0x0815A52C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -789,10 +789,10 @@ _0815A5F0: .4byte 0x020377B4
 _0815A5F4: .4byte 0x020373B4
 _0815A5F8: .4byte 0x020380BE
 _0815A5FC: .4byte 0x0000FFFF
-	thumb_func_end sub_0815A52C
+	thumb_func_end FadeScreenToWhite_Step
 
-	thumb_func_start sub_0815A600
-sub_0815A600: @ 0x0815A600
+	thumb_func_start AnimSpikes
+AnimSpikes: @ 0x0815A600
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -845,7 +845,7 @@ _0815A668: .4byte 0x020380D6
 _0815A66C: .4byte 0x020380BE
 _0815A670: .4byte 0x0000FFCE
 _0815A674: .4byte 0x0815A679
-	thumb_func_end sub_0815A600
+	thumb_func_end AnimSpikes
 
 	thumb_func_start AnimSpikes_Step1
 AnimSpikes_Step1: @ 0x0815A678
@@ -912,8 +912,8 @@ _0815A6E8:
 	bx r0
 	thumb_func_end AnimSpikes_Step2
 
-	thumb_func_start sub_0815A6EC
-sub_0815A6EC: @ 0x0815A6EC
+	thumb_func_start AnimLeer
+AnimLeer: @ 0x0815A6EC
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl SetSpriteCoordsToAnimAttackerCoords
@@ -938,10 +938,10 @@ sub_0815A6EC: @ 0x0815A6EC
 _0815A71C: .4byte 0x020380BE
 _0815A720: .4byte 0x080A60A1
 _0815A724: .4byte 0x080A34C5
-	thumb_func_end sub_0815A6EC
+	thumb_func_end AnimLeer
 
-	thumb_func_start sub_0815A728
-sub_0815A728: @ 0x0815A728
+	thumb_func_start AnimLetterZ
+AnimLetterZ: @ 0x0815A728
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -1036,7 +1036,7 @@ _0815A7E0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0815A728
+	thumb_func_end AnimLetterZ
 
 	thumb_func_start AnimFang
 AnimFang: @ 0x0815A7E8
@@ -2930,8 +2930,8 @@ _0815B642:
 	bx r0
 	thumb_func_end AnimTask_StrongFrustrationGrowAndShrink
 
-	thumb_func_start sub_0815B648
-sub_0815B648: @ 0x0815B648
+	thumb_func_start AnimSwallowBlueOrb
+AnimSwallowBlueOrb: @ 0x0815B648
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -2986,7 +2986,7 @@ _0815B6AC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0815B648
+	thumb_func_end AnimSwallowBlueOrb
 
 	thumb_func_start sub_0815B6B4
 sub_0815B6B4: @ 0x0815B6B4
@@ -3032,8 +3032,8 @@ _0815B706:
 	bx r0
 	thumb_func_end sub_0815B6B4
 
-	thumb_func_start sub_0815B70C
-sub_0815B70C: @ 0x0815B70C
+	thumb_func_start AnimTask_TransformMon
+AnimTask_TransformMon: @ 0x0815B70C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3430,10 +3430,10 @@ _0815BA38:
 _0815BA48: .4byte 0x020380D6
 _0815BA4C: .4byte 0x03005B60
 _0815BA50: .4byte 0x02024174
-	thumb_func_end sub_0815B70C
+	thumb_func_end AnimTask_TransformMon
 
-	thumb_func_start sub_0815BA54
-sub_0815BA54: @ 0x0815BA54
+	thumb_func_start AnimTask_IsMonInvisible
+AnimTask_IsMonInvisible: @ 0x0815BA54
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3462,10 +3462,10 @@ _0815BA84: .4byte 0x020380BE
 _0815BA88: .4byte 0x020205AC
 _0815BA8C: .4byte 0x02023E88
 _0815BA90: .4byte 0x020380D6
-	thumb_func_end sub_0815BA54
+	thumb_func_end AnimTask_IsMonInvisible
 
-	thumb_func_start sub_0815BA94
-sub_0815BA94: @ 0x0815BA94
+	thumb_func_start AnimTask_CastformGfxDataChange
+AnimTask_CastformGfxDataChange: @ 0x0815BA94
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -3484,10 +3484,10 @@ sub_0815BA94: @ 0x0815BA94
 	.align 2, 0
 _0815BAB8: .4byte 0x020380D6
 _0815BABC: .4byte 0x020380D7
-	thumb_func_end sub_0815BA94
+	thumb_func_end AnimTask_CastformGfxDataChange
 
-	thumb_func_start sub_0815BAC0
-sub_0815BAC0: @ 0x0815BAC0
+	thumb_func_start AnimTask_MorningSunLightBeam
+AnimTask_MorningSunLightBeam: @ 0x0815BAC0
 	push {r4, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -3781,10 +3781,10 @@ _0815BD2E:
 	.align 2, 0
 _0815BD38: .4byte 0x02022ACC
 _0815BD3C: .4byte 0x02022ACE
-	thumb_func_end sub_0815BAC0
+	thumb_func_end AnimTask_MorningSunLightBeam
 
-	thumb_func_start sub_0815BD40
-sub_0815BD40: @ 0x0815BD40
+	thumb_func_start AnimGreenStar
+AnimGreenStar: @ 0x0815BD40
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3932,10 +3932,10 @@ _0815BE70: .4byte 0x020205AC
 _0815BE74: .4byte 0x0000FFFF
 _0815BE78: .4byte 0x0815BF8D
 _0815BE7C: .4byte 0x0815BE81
-	thumb_func_end sub_0815BD40
+	thumb_func_end AnimGreenStar
 
-	thumb_func_start sub_0815BE80
-sub_0815BE80: @ 0x0815BE80
+	thumb_func_start AnimGreenStar_Step1
+AnimGreenStar_Step1: @ 0x0815BE80
 	push {lr}
 	adds r3, r0, #0
 	ldrh r2, [r3, #0x32]
@@ -4026,10 +4026,10 @@ _0815BF24:
 	.align 2, 0
 _0815BF28: .4byte 0x020205AC
 _0815BF2C: .4byte 0x0815BF31
-	thumb_func_end sub_0815BE80
+	thumb_func_end AnimGreenStar_Step1
 
-	thumb_func_start sub_0815BF30
-sub_0815BF30: @ 0x0815BF30
+	thumb_func_start AnimGreenStar_Step2
+AnimGreenStar_Step2: @ 0x0815BF30
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r5, _0815BF84
@@ -4072,7 +4072,7 @@ _0815BF7C:
 	.align 2, 0
 _0815BF84: .4byte 0x020205AC
 _0815BF88: .4byte 0x08007141
-	thumb_func_end sub_0815BF30
+	thumb_func_end AnimGreenStar_Step2
 
 	thumb_func_start AnimGreenStar_Callback
 AnimGreenStar_Callback: @ 0x0815BF8C
@@ -4121,8 +4121,8 @@ _0815BFD8:
 _0815BFDC: .4byte 0x08007141
 	thumb_func_end AnimGreenStar_Callback
 
-	thumb_func_start sub_0815BFE0
-sub_0815BFE0: @ 0x0815BFE0
+	thumb_func_start AnimTask_DoomDesireLightBeam
+AnimTask_DoomDesireLightBeam: @ 0x0815BFE0
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -4479,7 +4479,7 @@ _0815C2D2:
 	.align 2, 0
 _0815C2DC: .4byte 0x02022ACC
 _0815C2E0: .4byte 0x02022ACE
-	thumb_func_end sub_0815BFE0
+	thumb_func_end AnimTask_DoomDesireLightBeam
 
 	thumb_func_start sub_0815C2E4
 sub_0815C2E4: @ 0x0815C2E4
@@ -8123,8 +8123,8 @@ _0815DF02:
 	bx r0
 	thumb_func_end AnimTask_FacadeColorBlendStep
 
-	thumb_func_start sub_0815DF08
-sub_0815DF08: @ 0x0815DF08
+	thumb_func_start AnimTask_StatusClearedEffect
+AnimTask_StatusClearedEffect: @ 0x0815DF08
 	push {lr}
 	sub sp, #0x1c
 	lsls r0, r0, #0x18
@@ -8158,7 +8158,7 @@ _0815DF44: .4byte 0x020380D6
 _0815DF48: .4byte 0x020380BE
 _0815DF4C: .4byte gCureBubblesGfx
 _0815DF50: .4byte gCureBubblesTilemap
-	thumb_func_end sub_0815DF08
+	thumb_func_end AnimTask_StatusClearedEffect
 
 	thumb_func_start AnimRoarNoiseLine
 AnimRoarNoiseLine: @ 0x0815DF54

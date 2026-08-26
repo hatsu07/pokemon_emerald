@@ -37,7 +37,7 @@ sText_NamingScreenTellHimTheWords:
 	.if (. - .Lbatch81_text_start_gText_Rom_56588F) < 0x11
 	.space 0x11 - (. - .Lbatch81_text_start_gText_Rom_56588F)
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085658A0: naming_screen.s: sub_080E46E4
+	@ pret/pokeemerald-jp direct xref for 0x085658A0: naming_screen.s: PrintControls
 	@ Naming-screen controls/banner text with embedded control codes.
 	.globl sText_NamingScreenControls
 sText_NamingScreenControls: @ 0x085658A0

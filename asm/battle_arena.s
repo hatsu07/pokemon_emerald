@@ -1101,7 +1101,7 @@ SaveArenaChallenge: @ 0x081A56B4
 	movs r2, #4
 	orrs r0, r2
 	strb r0, [r1]
-	bl sub_081A482C
+	bl SaveGameFrontier
 	pop {r4}
 	pop {r0}
 	bx r0

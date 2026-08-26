@@ -1213,7 +1213,7 @@ CreateChooseBoxMenuSprites: @ 0x080C716C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080C71F0
+	bl ChooseBoxMenu_CreateSprites
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -1222,7 +1222,7 @@ CreateChooseBoxMenuSprites: @ 0x080C716C
 	thumb_func_start DestroyChooseBoxMenuSprites
 DestroyChooseBoxMenuSprites: @ 0x080C717C
 	push {lr}
-	bl sub_080C73D0
+	bl ChooseBoxMenu_DestroySprites
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -1266,7 +1266,7 @@ _080C71C4:
 	beq _080C71D8
 	movs r0, #5
 	bl PlaySE
-	bl sub_080C7470
+	bl ChooseBoxMenu_MoveLeft
 	b _080C71EA
 _080C71D8:
 	movs r0, #0x10
@@ -1275,7 +1275,7 @@ _080C71D8:
 	beq _080C71EA
 	movs r0, #5
 	bl PlaySE
-	bl sub_080C743C
+	bl ChooseBoxMenu_MoveRight
 _080C71EA:
 	movs r0, #0xc8
 _080C71EC:
@@ -1283,8 +1283,8 @@ _080C71EC:
 	bx r1
 	thumb_func_end HandleBoxChooseSelectionInput
 
-	thumb_func_start sub_080C71F0
-sub_080C71F0: @ 0x080C71F0
+	thumb_func_start ChooseBoxMenu_CreateSprites
+ChooseBoxMenu_CreateSprites: @ 0x080C71F0
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1513,10 +1513,10 @@ _080C73C0: .4byte 0x020205AC
 _080C73C4: .4byte gPokemonStorageAnims_ChooseBoxMenu
 _080C73C8: .4byte 0x00000246
 _080C73CC: .4byte 0x080C7591
-	thumb_func_end sub_080C71F0
+	thumb_func_end ChooseBoxMenu_CreateSprites
 
-	thumb_func_start sub_080C73D0
-sub_080C73D0: @ 0x080C73D0
+	thumb_func_start ChooseBoxMenu_DestroySprites
+ChooseBoxMenu_DestroySprites: @ 0x080C73D0
 	push {r4, r5, r6, lr}
 	ldr r4, _080C7438
 	ldr r0, [r4]
@@ -1572,10 +1572,10 @@ _080C7426:
 	bx r0
 	.align 2, 0
 _080C7438: .4byte 0x020399A4
-	thumb_func_end sub_080C73D0
+	thumb_func_end ChooseBoxMenu_DestroySprites
 
-	thumb_func_start sub_080C743C
-sub_080C743C: @ 0x080C743C
+	thumb_func_start ChooseBoxMenu_MoveRight
+ChooseBoxMenu_MoveRight: @ 0x080C743C
 	push {lr}
 	ldr r2, _080C746C
 	ldr r1, [r2]
@@ -1601,10 +1601,10 @@ _080C7462:
 	bx r0
 	.align 2, 0
 _080C746C: .4byte 0x020399A4
-	thumb_func_end sub_080C743C
+	thumb_func_end ChooseBoxMenu_MoveRight
 
-	thumb_func_start sub_080C7470
-sub_080C7470: @ 0x080C7470
+	thumb_func_start ChooseBoxMenu_MoveLeft
+ChooseBoxMenu_MoveLeft: @ 0x080C7470
 	push {lr}
 	ldr r0, _080C7488
 	ldr r2, [r0]
@@ -1629,7 +1629,7 @@ _080C748E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080C7470
+	thumb_func_end ChooseBoxMenu_MoveLeft
 
 	thumb_func_start sub_080C74A0
 sub_080C74A0: @ 0x080C74A0
@@ -1786,7 +1786,7 @@ VblankCb_PSS: @ 0x080C75C4
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
-	bl sub_080D2344
+	bl UnkUtil_Run
 	bl TransferPlttBuffer
 	ldr r0, _080C75EC
 	ldr r0, [r0]
@@ -1972,18 +1972,18 @@ ResetForPokeStorage: @ 0x080C7734
 	strh r0, [r1]
 	bl clear_scheduled_bg_copies_to_vram
 	movs r0, #3
-	bl sub_080D1E3C
+	bl TilemapUtil_Init
 	ldr r2, _080C77B0
 	movs r0, #4
 	str r0, [sp]
 	movs r0, #0
 	movs r1, #1
 	movs r3, #8
-	bl sub_080D1EE4
+	bl TilemapUtil_SetMap
 	movs r0, #0
 	movs r1, #1
 	movs r2, #0
-	bl sub_080D2010
+	bl TilemapUtil_SetPos
 	ldr r0, [r4]
 	ldr r1, _080C77B4
 	adds r0, r0, r1
@@ -2219,7 +2219,7 @@ _080C7982:
 	bl InitPalettesAndSprites
 	b _080C7A34
 _080C7988:
-	bl sub_080C9F68
+	bl InitSupplementalTilemaps
 	b _080C7A34
 _080C798E:
 	bl StorageGetCurrentBox
@@ -4083,7 +4083,7 @@ _080C8958:
 	ldrb r0, [r0]
 	movs r1, #0xb0
 	movs r2, #0x10
-	bl sub_0811FFC4
+	bl OpenMonMarkingsMenu
 	ldr r1, [r4]
 	ldrb r0, [r1]
 	adds r0, #1
@@ -4093,11 +4093,11 @@ _080C8958:
 _080C8984: .4byte 0x00000CEB
 _080C8988: .4byte 0x00000DA8
 _080C898C:
-	bl sub_081200C4
+	bl HandleMonMarkingsMenuInput
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C89B4
-	bl sub_08120018
+	bl FreeMonMarkingsMenu
 	bl ClearBottomWindow
 	ldr r0, [r4]
 	ldr r1, _080C89BC
@@ -5857,7 +5857,7 @@ _080C9834:
 	thumb_func_start FreePSSData
 FreePSSData: @ 0x080C983C
 	push {r4, lr}
-	bl sub_080D1E90
+	bl TilemapUtil_Free
 	bl MultiMove_Free
 	ldr r4, _080C985C
 	ldr r0, [r4]
@@ -6159,7 +6159,7 @@ RefreshCursorMonData: @ 0x080C9AA4
 	ldr r1, [r1]
 	bl LoadCursorMonGfx
 	bl PrintCursorMonInfo
-	bl sub_080C9EC0
+	bl UpdateWaveformAnimation
 	movs r0, #0
 	bl ScheduleBgCopyTilemapToVram
 	pop {r0}
@@ -6669,8 +6669,8 @@ _080C9EAE:
 _080C9EBC: .4byte 0x00000D94
 	thumb_func_end PrintCursorMonInfo
 
-	thumb_func_start sub_080C9EC0
-sub_080C9EC0: @ 0x080C9EC0
+	thumb_func_start UpdateWaveformAnimation
+UpdateWaveformAnimation: @ 0x080C9EC0
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _080C9F0C
@@ -6686,7 +6686,7 @@ sub_080C9EC0: @ 0x080C9EC0
 	movs r1, #0
 	movs r2, #0
 	movs r3, #8
-	bl sub_080D204C
+	bl TilemapUtil_SetRect
 	movs r4, #0
 _080C9EE4:
 	ldr r0, _080C9F0C
@@ -6718,7 +6718,7 @@ _080C9F18:
 	movs r1, #0
 	movs r2, #2
 	movs r3, #8
-	bl sub_080D204C
+	bl TilemapUtil_SetRect
 	movs r4, #0
 _080C9F2A:
 	ldr r0, _080C9F60
@@ -6738,7 +6738,7 @@ _080C9F2A:
 	bls _080C9F2A
 _080C9F4A:
 	movs r0, #0
-	bl sub_080D21B8
+	bl TilemapUtil_Update
 	movs r0, #1
 	bl ScheduleBgCopyTilemapToVram
 	add sp, #4
@@ -6748,10 +6748,10 @@ _080C9F4A:
 	.align 2, 0
 _080C9F60: .4byte 0x020399A8
 _080C9F64: .4byte 0x00000D98
-	thumb_func_end sub_080C9EC0
+	thumb_func_end UpdateWaveformAnimation
 
-	thumb_func_start sub_080C9F68
-sub_080C9F68: @ 0x080C9F68
+	thumb_func_start InitSupplementalTilemaps
+InitSupplementalTilemaps: @ 0x080C9F68
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _080C9FE0
@@ -6770,22 +6770,22 @@ sub_080C9F68: @ 0x080C9F68
 	movs r0, #1
 	movs r1, #1
 	movs r3, #0xc
-	bl sub_080D1EE4
+	bl TilemapUtil_SetMap
 	ldr r2, _080C9FEC
 	movs r0, #4
 	str r0, [sp]
 	movs r0, #2
 	movs r1, #1
 	movs r3, #9
-	bl sub_080D1EE4
+	bl TilemapUtil_SetMap
 	movs r0, #1
 	movs r1, #0xa
 	movs r2, #0
-	bl sub_080D2010
+	bl TilemapUtil_SetPos
 	movs r0, #2
 	movs r1, #0x15
 	movs r2, #0
-	bl sub_080D2010
+	bl TilemapUtil_SetPos
 	bl SetPartySlotTilemaps
 	ldr r0, _080C9FF0
 	ldrb r0, [r0]
@@ -6796,9 +6796,9 @@ sub_080C9F68: @ 0x080C9F68
 	movs r0, #1
 	bl CreatePartyMonsSprites
 	movs r0, #2
-	bl sub_080D21B8
+	bl TilemapUtil_Update
 	movs r0, #1
-	bl sub_080D21B8
+	bl TilemapUtil_Update
 	b _080CA016
 	.align 2, 0
 _080C9FE0: .4byte gStorageSystemPartyMenu_Tilemap
@@ -6813,13 +6813,13 @@ _080C9FF4:
 	movs r1, #0
 	movs r2, #0x14
 	movs r3, #0xc
-	bl sub_080D204C
+	bl TilemapUtil_SetRect
 	movs r0, #1
 	bl UpdateCloseBoxButtonTilemap
 	movs r0, #1
-	bl sub_080D21B8
+	bl TilemapUtil_Update
 	movs r0, #2
-	bl sub_080D21B8
+	bl TilemapUtil_Update
 _080CA016:
 	movs r0, #1
 	bl ScheduleBgCopyTilemapToVram
@@ -6836,7 +6836,7 @@ _080CA016:
 	.align 2, 0
 _080CA030: .4byte 0x020399A8
 _080CA034: .4byte 0x000002C7
-	thumb_func_end sub_080C9F68
+	thumb_func_end InitSupplementalTilemaps
 
 	thumb_func_start SetUpShowPartyMenu
 SetUpShowPartyMenu: @ 0x080CA038
@@ -6890,9 +6890,9 @@ ShowPartyMenu: @ 0x080CA070
 	movs r0, #1
 	movs r1, #3
 	movs r2, #1
-	bl sub_080D2094
+	bl TilemapUtil_Move
 	movs r0, #1
-	bl sub_080D21B8
+	bl TilemapUtil_Update
 	movs r0, #1
 	bl ScheduleBgCopyTilemapToVram
 	movs r0, #8
@@ -6986,9 +6986,9 @@ HidePartyMenu: @ 0x080CA12C
 	rsbs r2, r2, #0
 	movs r0, #1
 	movs r1, #3
-	bl sub_080D2094
+	bl TilemapUtil_Move
 	movs r0, #1
-	bl sub_080D21B8
+	bl TilemapUtil_Update
 	movs r1, #0x80
 	lsls r1, r1, #1
 	ldr r0, [r5]
@@ -7032,9 +7032,9 @@ _080CA1B0:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #9
-	bl sub_080D204C
+	bl TilemapUtil_SetRect
 	movs r0, #2
-	bl sub_080D21B8
+	bl TilemapUtil_Update
 	movs r0, #1
 	bl ScheduleBgCopyTilemapToVram
 _080CA1D8:
@@ -7060,7 +7060,7 @@ UpdateCloseBoxButtonTilemap: @ 0x080CA1E8
 	movs r1, #0
 	movs r2, #0
 	movs r3, #9
-	bl sub_080D204C
+	bl TilemapUtil_SetRect
 	b _080CA210
 _080CA202:
 	movs r0, #2
@@ -7068,10 +7068,10 @@ _080CA202:
 	movs r1, #0
 	movs r2, #2
 	movs r3, #9
-	bl sub_080D204C
+	bl TilemapUtil_SetRect
 _080CA210:
 	movs r0, #2
-	bl sub_080D21B8
+	bl TilemapUtil_Update
 	movs r0, #1
 	bl ScheduleBgCopyTilemapToVram
 	add sp, #4
@@ -7279,9 +7279,9 @@ UpdatePartySlotColors: @ 0x080CA384
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0xc
-	bl sub_080D204C
+	bl TilemapUtil_SetRect
 	movs r0, #1
-	bl sub_080D21B8
+	bl TilemapUtil_Update
 	movs r0, #1
 	bl ScheduleBgCopyTilemapToVram
 	add sp, #4
@@ -10153,8 +10153,8 @@ _080CB96C: .4byte 0x020399A8
 _080CB970: .4byte 0x00000A6C
 	thumb_func_end SetMovingMonPriority
 
-	thumb_func_start sub_080CB974
-sub_080CB974: @ 0x080CB974
+	thumb_func_start SpriteCB_HeldMon
+SpriteCB_HeldMon: @ 0x080CB974
 	ldr r1, _080CB990
 	ldr r1, [r1]
 	ldr r2, _080CB994
@@ -10172,10 +10172,10 @@ sub_080CB974: @ 0x080CB974
 	.align 2, 0
 _080CB990: .4byte 0x020399A8
 _080CB994: .4byte 0x00000CB4
-	thumb_func_end sub_080CB974
+	thumb_func_end SpriteCB_HeldMon
 
-	thumb_func_start sub_080CB998
-sub_080CB998: @ 0x080CB998
+	thumb_func_start TryLoadMonIconTiles
+TryLoadMonIconTiles: @ 0x080CB998
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -10269,7 +10269,7 @@ _080CBA44: .4byte 0x00000B58
 _080CBA48: .4byte 0x00000B08
 _080CBA4C: .4byte 0x06010000
 _080CBA50: .4byte 0x04000080
-	thumb_func_end sub_080CB998
+	thumb_func_end TryLoadMonIconTiles
 
 	thumb_func_start sub_080CBA54
 sub_080CBA54: @ 0x080CBA54
@@ -10357,7 +10357,7 @@ sub_080CBAA4: @ 0x080CBAA4
 	adds r0, r0, r1
 	strh r0, [r2, #2]
 	adds r0, r6, #0
-	bl sub_080CB998
+	bl TryLoadMonIconTiles
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	adds r5, r0, #0
@@ -10562,8 +10562,8 @@ _080CBC9A:
 	cmp r0, #0
 	beq _080CBCD2
 	ldrb r0, [r4, #0xc]
-	bl sub_080CC3C4
-	bl sub_080CC8A8
+	bl InitBoxTitle
+	bl CreateBoxScrollArrows
 	ldrb r0, [r4, #0xc]
 	bl InitBoxMonSprites
 	ldr r1, _080CBCBC
@@ -10765,13 +10765,13 @@ _080CBE08:
 	ldrb r1, [r1]
 	lsls r1, r1, #0x18
 	asrs r1, r1, #0x18
-	bl sub_080CC57C
+	bl CreateIncomingBoxTitle
 	ldr r0, [r6]
 	adds r0, r0, r5
 	ldrb r0, [r0]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
-	bl sub_080CC934
+	bl StartBoxScrollArrowsSlide
 	b _080CBE98
 	.align 2, 0
 _080CBE4C: .4byte 0x00000A64
@@ -11038,7 +11038,7 @@ _080CC04E:
 	ldr r0, [r4]
 	ldr r1, _080CC0DC
 	adds r0, r0, r1
-	bl sub_080CC354
+	bl TrimOldWallpaper
 _080CC05A:
 	ldr r7, _080CC0C8
 	ldr r0, [r7]
@@ -11071,7 +11071,7 @@ _080CC05A:
 	adds r0, r0, r3
 	ldrb r2, [r0]
 	adds r0, r5, #0
-	bl sub_080CC2B0
+	bl DrawWallpaper
 	ldr r1, [r7]
 	adds r4, r1, r4
 	movs r0, #0
@@ -11156,7 +11156,7 @@ _080CC138:
 	ldr r3, _080CC1C8
 	adds r2, r2, r3
 	ldrb r2, [r2]
-	bl sub_080CC2B0
+	bl DrawWallpaper
 	ldr r0, [r6, #8]
 	ldr r1, [r7]
 	adds r1, r1, r4
@@ -11305,8 +11305,8 @@ _080CC2A8: .4byte 0x020399A8
 _080CC2AC: .4byte 0x00000A68
 	thumb_func_end WaitForWallpaperGfxLoad
 
-	thumb_func_start sub_080CC2B0
-sub_080CC2B0: @ 0x080CC2B0
+	thumb_func_start DrawWallpaper
+DrawWallpaper: @ 0x080CC2B0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	adds r5, r0, #0
@@ -11389,10 +11389,10 @@ _080CC346:
 	bx r0
 	.align 2, 0
 _080CC350: .4byte 0xFFFC0000
-	thumb_func_end sub_080CC2B0
+	thumb_func_end DrawWallpaper
 
-	thumb_func_start sub_080CC354
-sub_080CC354: @ 0x080CC354
+	thumb_func_start TrimOldWallpaper
+TrimOldWallpaper: @ 0x080CC354
 	push {r4, r5, r6, lr}
 	adds r2, r0, #0
 	ldr r0, _080CC380
@@ -11453,10 +11453,10 @@ _080CC3B0:
 	bx r0
 	.align 2, 0
 _080CC3C0: .4byte 0xFFFFF7C0
-	thumb_func_end sub_080CC354
+	thumb_func_end TrimOldWallpaper
 
-	thumb_func_start sub_080CC3C4
-sub_080CC3C4: @ 0x080CC3C4
+	thumb_func_start InitBoxTitle
+InitBoxTitle: @ 0x080CC3C4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -11653,10 +11653,10 @@ _080CC56C: .4byte 0x0000071E
 _080CC570: .4byte 0x000021B8
 _080CC574: .4byte sSpriteTemplate_BoxTitle
 _080CC578: .4byte 0x020205AC
-	thumb_func_end sub_080CC3C4
+	thumb_func_end InitBoxTitle
 
-	thumb_func_start sub_080CC57C
-sub_080CC57C: @ 0x080CC57C
+	thumb_func_start CreateIncomingBoxTitle
+CreateIncomingBoxTitle: @ 0x080CC57C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -11887,7 +11887,7 @@ _080CC75C: .4byte sBoxTitleColors
 _080CC760: .4byte 0x020205AC
 _080CC764: .4byte 0x080CC7BD
 _080CC768: .4byte 0x080CC7F1
-	thumb_func_end sub_080CC57C
+	thumb_func_end CreateIncomingBoxTitle
 
 	thumb_func_start CycleBoxTitleSprites
 CycleBoxTitleSprites: @ 0x080CC76C
@@ -12062,8 +12062,8 @@ GetWaldaWallpaperColorsPtr: @ 0x080CC898
 	bx lr
 	thumb_func_end GetWaldaWallpaperColorsPtr
 
-	thumb_func_start sub_080CC8A8
-sub_080CC8A8: @ 0x080CC8A8
+	thumb_func_start CreateBoxScrollArrows
+CreateBoxScrollArrows: @ 0x080CC8A8
 	push {r4, r5, lr}
 	ldr r0, _080CC924
 	bl LoadSpriteSheet
@@ -12130,10 +12130,10 @@ _080CC924: .4byte sSpriteSheet_Arrow
 _080CC928: .4byte sSpriteTemplate_Arrow
 _080CC92C: .4byte 0x020205AC
 _080CC930: .4byte 0x020399A8
-	thumb_func_end sub_080CC8A8
+	thumb_func_end CreateBoxScrollArrows
 
-	thumb_func_start sub_080CC934
-sub_080CC934: @ 0x080CC934
+	thumb_func_start StartBoxScrollArrowsSlide
+StartBoxScrollArrowsSlide: @ 0x080CC934
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -12216,7 +12216,7 @@ _080CC9AC:
 	bx r0
 	.align 2, 0
 _080CC9D0: .4byte 0x00000734
-	thumb_func_end sub_080CC934
+	thumb_func_end StartBoxScrollArrowsSlide
 
 	thumb_func_start StopBoxScrollArrowsSlide
 StopBoxScrollArrowsSlide: @ 0x080CC9D4
@@ -23281,8 +23281,8 @@ _080D1E34: .4byte 0x03005AEC
 _080D1E38: .4byte 0x00003D74
 	thumb_func_end IsWaldaPhraseEmpty
 
-	thumb_func_start sub_080D1E3C
-sub_080D1E3C: @ 0x080D1E3C
+	thumb_func_start TilemapUtil_Init
+TilemapUtil_Init: @ 0x080D1E3C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -23326,10 +23326,10 @@ _080D1E82:
 	.align 2, 0
 _080D1E88: .4byte 0x02039A24
 _080D1E8C: .4byte 0x02039A28
-	thumb_func_end sub_080D1E3C
+	thumb_func_end TilemapUtil_Init
 
-	thumb_func_start sub_080D1E90
-sub_080D1E90: @ 0x080D1E90
+	thumb_func_start TilemapUtil_Free
+TilemapUtil_Free: @ 0x080D1E90
 	push {lr}
 	ldr r0, _080D1EA0
 	ldr r0, [r0]
@@ -23338,10 +23338,10 @@ sub_080D1E90: @ 0x080D1E90
 	bx r0
 	.align 2, 0
 _080D1EA0: .4byte 0x02039A24
-	thumb_func_end sub_080D1E90
+	thumb_func_end TilemapUtil_Free
 
-	thumb_func_start sub_080D1EA4
-sub_080D1EA4: @ 0x080D1EA4
+	thumb_func_start TilemapUtil_UpdateAll
+TilemapUtil_UpdateAll: @ 0x080D1EA4
 	push {r4, r5, lr}
 	movs r4, #0
 	ldr r0, _080D1EDC
@@ -23359,7 +23359,7 @@ _080D1EB2:
 	bne _080D1EC8
 	lsls r0, r4, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080D21B8
+	bl TilemapUtil_Update
 _080D1EC8:
 	adds r5, #0x30
 	adds r4, #1
@@ -23374,10 +23374,10 @@ _080D1ED4:
 	.align 2, 0
 _080D1EDC: .4byte 0x02039A28
 _080D1EE0: .4byte 0x02039A24
-	thumb_func_end sub_080D1EA4
+	thumb_func_end TilemapUtil_UpdateAll
 
-	thumb_func_start sub_080D1EE4
-sub_080D1EE4: @ 0x080D1EE4
+	thumb_func_start TilemapUtil_SetMap
+TilemapUtil_SetMap: @ 0x080D1EE4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -23502,10 +23502,10 @@ _080D1FCC:
 	bx r0
 	.align 2, 0
 _080D1FDC: .4byte 0x02039A24
-	thumb_func_end sub_080D1EE4
+	thumb_func_end TilemapUtil_SetMap
 
-	thumb_func_start sub_080D1FE0
-sub_080D1FE0: @ 0x080D1FE0
+	thumb_func_start TilemapUtil_SetSavedMap
+TilemapUtil_SetSavedMap: @ 0x080D1FE0
 	push {lr}
 	adds r3, r1, #0
 	lsls r0, r0, #0x18
@@ -23530,10 +23530,10 @@ _080D2004:
 	.align 2, 0
 _080D2008: .4byte 0x02039A28
 _080D200C: .4byte 0x02039A24
-	thumb_func_end sub_080D1FE0
+	thumb_func_end TilemapUtil_SetSavedMap
 
-	thumb_func_start sub_080D2010
-sub_080D2010: @ 0x080D2010
+	thumb_func_start TilemapUtil_SetPos
+TilemapUtil_SetPos: @ 0x080D2010
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -23563,10 +23563,10 @@ _080D203C:
 	.align 2, 0
 _080D2044: .4byte 0x02039A28
 _080D2048: .4byte 0x02039A24
-	thumb_func_end sub_080D2010
+	thumb_func_end TilemapUtil_SetPos
 
-	thumb_func_start sub_080D204C
-sub_080D204C: @ 0x080D204C
+	thumb_func_start TilemapUtil_SetRect
+TilemapUtil_SetRect: @ 0x080D204C
 	push {r4, r5, r6, lr}
 	ldr r4, [sp, #0x10]
 	lsls r0, r0, #0x18
@@ -23603,10 +23603,10 @@ _080D2086:
 	.align 2, 0
 _080D208C: .4byte 0x02039A28
 _080D2090: .4byte 0x02039A24
-	thumb_func_end sub_080D204C
+	thumb_func_end TilemapUtil_SetRect
 
-	thumb_func_start sub_080D2094
-sub_080D2094: @ 0x080D2094
+	thumb_func_start TilemapUtil_Move
+TilemapUtil_Move: @ 0x080D2094
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -23759,10 +23759,10 @@ _080D21AE:
 	bx r0
 	.align 2, 0
 _080D21B4: .4byte 0x02039A24
-	thumb_func_end sub_080D2094
+	thumb_func_end TilemapUtil_Move
 
-	thumb_func_start sub_080D21B8
-sub_080D21B8: @ 0x080D21B8
+	thumb_func_start TilemapUtil_Update
+TilemapUtil_Update: @ 0x080D21B8
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -23781,10 +23781,10 @@ sub_080D21B8: @ 0x080D21B8
 	cmp r0, #0
 	beq _080D21E0
 	adds r0, r2, #0
-	bl sub_080D2200
+	bl TilemapUtil_DrawPrev
 _080D21E0:
 	adds r0, r6, #0
-	bl sub_080D2298
+	bl TilemapUtil_Draw
 	ldr r1, [r5]
 	adds r1, r4, r1
 	adds r0, r1, #0
@@ -23798,10 +23798,10 @@ _080D21F2:
 	.align 2, 0
 _080D21F8: .4byte 0x02039A28
 _080D21FC: .4byte 0x02039A24
-	thumb_func_end sub_080D21B8
+	thumb_func_end TilemapUtil_Update
 
-	thumb_func_start sub_080D2200
-sub_080D2200: @ 0x080D2200
+	thumb_func_start TilemapUtil_DrawPrev
+TilemapUtil_DrawPrev: @ 0x080D2200
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -23879,10 +23879,10 @@ _080D2284:
 	bx r0
 	.align 2, 0
 _080D2294: .4byte 0x02039A24
-	thumb_func_end sub_080D2200
+	thumb_func_end TilemapUtil_DrawPrev
 
-	thumb_func_start sub_080D2298
-sub_080D2298: @ 0x080D2298
+	thumb_func_start TilemapUtil_Draw
+TilemapUtil_Draw: @ 0x080D2298
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -23960,7 +23960,7 @@ _080D231C:
 	bx r0
 	.align 2, 0
 _080D232C: .4byte 0x02039A24
-	thumb_func_end sub_080D2298
+	thumb_func_end TilemapUtil_Draw
 
 	thumb_func_start sub_080D2330
 sub_080D2330: @ 0x080D2330
@@ -23975,8 +23975,8 @@ sub_080D2330: @ 0x080D2330
 _080D2340: .4byte 0x02039A2C
 	thumb_func_end sub_080D2330
 
-	thumb_func_start sub_080D2344
-sub_080D2344: @ 0x080D2344
+	thumb_func_start UnkUtil_Run
+UnkUtil_Run: @ 0x080D2344
 	push {r4, r5, lr}
 	ldr r2, _080D2388
 	ldr r1, [r2]
@@ -24015,10 +24015,10 @@ _080D2382:
 	bx r0
 	.align 2, 0
 _080D2388: .4byte 0x02039A2C
-	thumb_func_end sub_080D2344
+	thumb_func_end UnkUtil_Run
 
-	thumb_func_start sub_080D238C
-sub_080D238C: @ 0x080D238C
+	thumb_func_start UnkUtil_CpuAdd
+UnkUtil_CpuAdd: @ 0x080D238C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -24098,7 +24098,7 @@ _080D2416:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080D238C
+	thumb_func_end UnkUtil_CpuAdd
 
 	thumb_func_start UnkUtil_CpuRun
 UnkUtil_CpuRun: @ 0x080D2428
@@ -24133,8 +24133,8 @@ _080D2452:
 	.align 2, 0
 	thumb_func_end UnkUtil_CpuRun
 
-	thumb_func_start sub_080D2460
-sub_080D2460: @ 0x080D2460
+	thumb_func_start UnkUtil_DmaAdd
+UnkUtil_DmaAdd: @ 0x080D2460
 	push {r4, r5, r6, r7, lr}
 	mov ip, r0
 	ldr r0, [sp, #0x14]
@@ -24181,7 +24181,7 @@ _080D24B6:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080D2460
+	thumb_func_end UnkUtil_DmaAdd
 
 	thumb_func_start sub_080D24BC
 sub_080D24BC: @ 0x080D24BC

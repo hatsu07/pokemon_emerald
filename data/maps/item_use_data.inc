@@ -7,7 +7,7 @@ gItemUseFacingDirectionOrder: @ 0x0856DCC8
 	.globl gItemUseYesNoCallbacks
 gItemUseYesNoCallbacks: @ 0x0856DCCC
 	@ analyzed canonical ROM range 0x0856DCCC-0x0856DCD3
-	.4byte sub_080FE88C
+	.4byte UseTMHM
 	.4byte BagMenu_InitListsMenu
 	.set gBattleAnimOam_AffineOff_ObjNormal_8x8, gOamData_AffineOff_ObjNormal_8x8
 

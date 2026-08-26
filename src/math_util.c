@@ -15,8 +15,8 @@ typedef u32 bool32;
 struct MathUtilWorkBytes { u8 bytes[0x1D]; };
 extern struct MathUtilWorkBytes * volatile sMathUtilWork;
 #define W(i) sMathUtilWork->bytes[(i)]
-void sub_08151064(void);
-void sub_081511F0(void);
+void BufferNextGroundSegment(void);
+void DrawNextGroundSegmentGoingUp(void);
 void sub_08151364(void);
 
 void MathUtil_SetupMode(u8 mode)
@@ -29,15 +29,15 @@ void MathUtil_SetupMode(u8 mode)
         W(0x19) = 0;
         W(0x1A) = 0x14;
         W(0x18) = 0x0C;
-        sub_08151064();
-        sub_081511F0();
+        BufferNextGroundSegment();
+        DrawNextGroundSegmentGoingUp();
         break;
     case 1:
         W(0x1B) = 2;
         W(0x19) = 0x1C;
         W(0x1A) = 0x14;
         W(0x18) = 4;
-        sub_08151064();
+        BufferNextGroundSegment();
         sub_08151364();
         break;
     }

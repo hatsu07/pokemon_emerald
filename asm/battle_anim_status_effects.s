@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_080A9538
-sub_080A9538: @ 0x080A9538
+	thumb_func_start Task_FlashingCircleImpacts
+Task_FlashingCircleImpacts: @ 0x080A9538
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -160,10 +160,10 @@ _080A9658:
 	.align 2, 0
 _080A9674: .4byte 0x020205AC
 _080A9678: .4byte gBattleAnimFlashingCircleImpactSpriteTemplate
-	thumb_func_end sub_080A9538
+	thumb_func_end Task_FlashingCircleImpacts
 
-	thumb_func_start sub_080A967C
-sub_080A967C: @ 0x080A967C
+	thumb_func_start Task_UpdateFlashingCircleImpacts
+Task_UpdateFlashingCircleImpacts: @ 0x080A967C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -236,7 +236,7 @@ _080A9706:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080A967C
+	thumb_func_end Task_UpdateFlashingCircleImpacts
 
 	thumb_func_start AnimFlashingCircleImpact
 AnimFlashingCircleImpact: @ 0x080A970C
@@ -335,8 +335,8 @@ _080A97B4:
 	.align 2, 0
 	thumb_func_end AnimFlashingCircleImpact_Step
 
-	thumb_func_start sub_080A97BC
-sub_080A97BC: @ 0x080A97BC
+	thumb_func_start AnimTask_FrozenIceCube
+AnimTask_FrozenIceCube: @ 0x080A97BC
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -430,10 +430,10 @@ _080A9888: .4byte 0x020205AC
 _080A988C: .4byte gBattleAnimFrozenIceCubeSubspriteTable
 _080A9890: .4byte 0x03005B60
 _080A9894: .4byte 0x080A9899
-	thumb_func_end sub_080A97BC
+	thumb_func_end AnimTask_FrozenIceCube
 
-	thumb_func_start sub_080A9898
-sub_080A9898: @ 0x080A9898
+	thumb_func_start AnimTask_FrozenIceCube_Step1
+AnimTask_FrozenIceCube_Step1: @ 0x080A9898
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -473,10 +473,10 @@ _080A98E2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080A9898
+	thumb_func_end AnimTask_FrozenIceCube_Step1
 
-	thumb_func_start sub_080A98E8
-sub_080A98E8: @ 0x080A98E8
+	thumb_func_start AnimTask_FrozenIceCube_Step2
+AnimTask_FrozenIceCube_Step2: @ 0x080A98E8
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -559,10 +559,10 @@ _080A9988: .4byte 0x020377B4
 _080A998C: .4byte 0x0000010D
 _080A9990: .4byte 0x0000010F
 _080A9994: .4byte 0x080A9999
-	thumb_func_end sub_080A98E8
+	thumb_func_end AnimTask_FrozenIceCube_Step2
 
-	thumb_func_start sub_080A9998
-sub_080A9998: @ 0x080A9998
+	thumb_func_start AnimTask_FrozenIceCube_Step3
+AnimTask_FrozenIceCube_Step3: @ 0x080A9998
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -604,10 +604,10 @@ _080A99E6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080A9998
+	thumb_func_end AnimTask_FrozenIceCube_Step3
 
-	thumb_func_start sub_080A99EC
-sub_080A99EC: @ 0x080A99EC
+	thumb_func_start AnimTask_FrozenIceCube_Step4
+AnimTask_FrozenIceCube_Step4: @ 0x080A99EC
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -655,7 +655,7 @@ _080A9A4E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080A99EC
+	thumb_func_end AnimTask_FrozenIceCube_Step4
 
 	thumb_func_start AnimTask_StatsChange
 AnimTask_StatsChange: @ 0x080A9A54

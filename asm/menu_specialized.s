@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_081D1340
-sub_081D1340: @ 0x081D1340
+	thumb_func_start MailboxMenu_Alloc
+MailboxMenu_Alloc: @ 0x081D1340
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	ldr r4, _081D1358
@@ -39,7 +39,7 @@ _081D1376:
 	bx r1
 	.align 2, 0
 _081D137C: .4byte 0x0203CC14
-	thumb_func_end sub_081D1340
+	thumb_func_end MailboxMenu_Alloc
 
 	thumb_func_start sub_081D1380
 sub_081D1380: @ 0x081D1380
@@ -248,8 +248,8 @@ MailboxMenu_AddScrollArrows: @ 0x081D14D8
 	bx r0
 	thumb_func_end MailboxMenu_AddScrollArrows
 
-	thumb_func_start sub_081D1508
-sub_081D1508: @ 0x081D1508
+	thumb_func_start MailboxMenu_Free
+MailboxMenu_Free: @ 0x081D1508
 	push {lr}
 	ldr r0, _081D1518
 	ldr r0, [r0]
@@ -258,7 +258,7 @@ sub_081D1508: @ 0x081D1508
 	bx r0
 	.align 2, 0
 _081D1518: .4byte 0x0203CC18
-	thumb_func_end sub_081D1508
+	thumb_func_end MailboxMenu_Free
 
 	thumb_func_start ConditionGraph_Init
 ConditionGraph_Init: @ 0x081D151C
@@ -565,8 +565,8 @@ _081D1744:
 _081D174C: .4byte gMenuSpecializedData_085F7B0C
 	thumb_func_end ConditionGraph_ResetScanline
 
-	thumb_func_start sub_081D1750
-sub_081D1750: @ 0x081D1750
+	thumb_func_start ConditionGraph_Draw
+ConditionGraph_Draw: @ 0x081D1750
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -581,9 +581,9 @@ sub_081D1750: @ 0x081D1750
 	cmp r0, #0
 	beq _081D1806
 	adds r0, r6, #0
-	bl sub_081D1AEC
+	bl ConditionGraph_CalcRightHalf
 	adds r0, r6, #0
-	bl sub_081D1C48
+	bl ConditionGraph_CalcLeftHalf
 	movs r7, #0
 	ldr r5, _081D1818
 	mov ip, r5
@@ -670,7 +670,7 @@ _081D1806:
 _081D1818: .4byte 0x020388C8
 _081D181C: .4byte 0x0000FFFF
 _081D1820: .4byte 0x0000024A
-	thumb_func_end sub_081D1750
+	thumb_func_end ConditionGraph_Draw
 
 	thumb_func_start ConditionGraph_InitWindow
 ConditionGraph_InitWindow: @ 0x081D1824
@@ -1049,8 +1049,8 @@ _081D1ADC:
 	bx r0
 	thumb_func_end ConditionGraph_CalcLine
 
-	thumb_func_start sub_081D1AEC
-sub_081D1AEC: @ 0x081D1AEC
+	thumb_func_start ConditionGraph_CalcRightHalf
+ConditionGraph_CalcRightHalf: @ 0x081D1AEC
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -1231,10 +1231,10 @@ _081D1C40:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081D1AEC
+	thumb_func_end ConditionGraph_CalcRightHalf
 
-	thumb_func_start sub_081D1C48
-sub_081D1C48: @ 0x081D1C48
+	thumb_func_start ConditionGraph_CalcLeftHalf
+ConditionGraph_CalcLeftHalf: @ 0x081D1C48
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -1388,7 +1388,7 @@ _081D1D62:
 	bx r0
 	.align 2, 0
 _081D1D6C: .4byte 0x0000024A
-	thumb_func_end sub_081D1C48
+	thumb_func_end ConditionGraph_CalcLeftHalf
 
 	thumb_func_start ConditionGraph_CalcPositions
 ConditionGraph_CalcPositions: @ 0x081D1D70
@@ -2069,8 +2069,8 @@ _081D22DE:
 	.align 2, 0
 	thumb_func_end GetBoxOrPartyMonData
 
-	thumb_func_start sub_081D22E4
-sub_081D22E4: @ 0x081D22E4
+	thumb_func_start GetConditionMenuMonString
+GetConditionMenuMonString: @ 0x081D22E4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2298,7 +2298,7 @@ _081D24A2:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D22E4
+	thumb_func_end GetConditionMenuMonString
 
 	thumb_func_start BufferConditionMenuSpacedStringN
 BufferConditionMenuSpacedStringN: @ 0x081D24AC
@@ -2379,7 +2379,7 @@ _081D252C:
 	adds r0, r6, #0
 	adds r1, r7, #0
 	adds r2, r3, #0
-	bl sub_081D22E4
+	bl GetConditionMenuMonString
 	movs r0, #0xfc
 	strb r0, [r5]
 	movs r0, #4

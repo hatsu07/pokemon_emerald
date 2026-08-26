@@ -6,7 +6,7 @@ gMenuRecord_Rom_300A99: @ 0x08300A99
 gText_Rom_300A9B: @ 0x08300A9B
 	@ Decoded text from ROM range: offset=0x300A9B, size=0x3
 	.string "わざ{EOS}"
-	@ pret/pokeemerald-jp direct xref for 0x08300A9E: trade.s: sub_08079564
+	@ pret/pokeemerald-jp direct xref for 0x08300A9E: trade.s: BufferMovesString
 	.globl gTradeData_08300A9E
 gTradeData_08300A9E: @ 0x08300A9E
 	@ analyzed canonical ROM range 0x08300A9E-0x08300A9F

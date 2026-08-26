@@ -1,7 +1,7 @@
 	@ pret/pokeemerald-jp direct xref for 0x0856ECF8: battle_anim_effects_3.s: TormentAttacker_Step
 	.globl gBattleAnimSpriteTemplate_FingerWag
 gBattleAnimSpriteTemplate_FingerWag: @ 0x0856ECF8
-	rodata_sprite_template 0x27E1, 0x27E1, gOamData_AffineOff_ObjNormal_32x32, gFingerWagAnims, 0, gDummySpriteAffineAnimTable, sub_081039B4
+	rodata_sprite_template 0x27E1, 0x27E1, gOamData_AffineOff_ObjNormal_32x32, gFingerWagAnims, 0, gDummySpriteAffineAnimTable, AnimThoughtBubble
 	.globl gMetronomeHandAffineAnim_Grow
 gMetronomeHandAffineAnim_Grow: @ 0x0856ED10
 	semantic_affine_animcmd_frame 16, 16, 0, 0
@@ -32,10 +32,10 @@ gMetronomeHandAffineAnims: @ 0x0856ED98
 	semantic_affine_anim_table_entry gMetronomeHandAffineAnim_Pulse
 	.globl gMetronomeHandSpriteTemplate
 gMetronomeHandSpriteTemplate: @ 0x0856EDA0
-	rodata_sprite_template 0x2750, 0x2750, gOamData_AffineDouble_ObjNormal_32x32, gDummySpriteAnimTable, 0, gMetronomeHandAffineAnims, sub_08103A58
+	rodata_sprite_template 0x2750, 0x2750, gOamData_AffineDouble_ObjNormal_32x32, gDummySpriteAnimTable, 0, gMetronomeHandAffineAnims, AnimMetronomeFinger
 	.globl gFollowMeHandSpriteTemplate
 gFollowMeHandSpriteTemplate: @ 0x0856EDB8
-	rodata_sprite_template 0x2750, 0x2750, gOamData_AffineNormal_ObjNormal_32x32, gDummySpriteAnimTable, 0, gMetronomeHandAffineAnims, sub_08103AD4
+	rodata_sprite_template 0x2750, 0x2750, gOamData_AffineNormal_ObjNormal_32x32, gDummySpriteAnimTable, 0, gMetronomeHandAffineAnims, AnimFollowMeFinger
 	.globl gTauntHandAnim_LeftStill
 gTauntHandAnim_LeftStill: @ 0x0856EDD0
 	rodata_anim_frame 0, 1
@@ -72,10 +72,10 @@ gTauntHandAnims: @ 0x0856EE20
 	semantic_anim_table_entry gTauntHandAnim_RightWag
 	.globl gTauntHandSpriteTemplate
 gTauntHandSpriteTemplate: @ 0x0856EE30
-	rodata_sprite_template 0x27E6, 0x27E6, gOamData_AffineOff_ObjNormal_32x32, gTauntHandAnims, 0, gDummySpriteAffineAnimTable, sub_08103BE0
+	rodata_sprite_template 0x27E6, 0x27E6, gOamData_AffineOff_ObjNormal_32x32, gTauntHandAnims, 0, gDummySpriteAffineAnimTable, AnimTauntFinger
 	.globl gFollowMeHandSpriteTemplate_Static
 gFollowMeHandSpriteTemplate_Static: @ 0x0856EE48
-	rodata_sprite_template 0x2750, 0x2750, gOamData_AffineOff_ObjNormal_32x32, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_08103C98
+	rodata_sprite_template 0x2750, 0x2750, gOamData_AffineOff_ObjNormal_32x32, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimCirclingFinger
 	.globl sAnim_BouncingMusicNote
 sAnim_BouncingMusicNote: @ 0x0856EE60
 	rodata_anim_frame 4, 1
@@ -85,13 +85,13 @@ sAnims_BouncingMusicNote: @ 0x0856EE68
 	semantic_anim_table_entry sAnim_BouncingMusicNote
 	.globl sBouncingMusicNoteSpriteTemplate
 sBouncingMusicNoteSpriteTemplate: @ 0x0856EE6C
-	rodata_sprite_template 0x2758, 0x2758, gOamData_AffineOff_ObjNormal_16x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_08103CE8
+	rodata_sprite_template 0x2758, 0x2758, gOamData_AffineOff_ObjNormal_16x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimBouncingMusicNote
 	.globl sVibrateBattlerBackSpriteTemplate
 sVibrateBattlerBackSpriteTemplate: @ 0x0856EE84
-	rodata_sprite_template 0, 0, gDummyOamData, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_08103DDC
+	rodata_sprite_template 0, 0, gDummyOamData, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimVibrateBattlerBack
 	.globl sMovingClampSpriteTemplate
 sMovingClampSpriteTemplate: @ 0x0856EE9C
-	rodata_sprite_template 0x27A1, 0x27A1, gOamData_AffineNormal_ObjBlend_64x64, gDummySpriteAnimTable, 0, gAffineAnims_Bite, sub_08103E70
+	rodata_sprite_template 0x27A1, 0x27A1, gOamData_AffineNormal_ObjBlend_64x64, gDummySpriteAnimTable, 0, gAffineAnims_Bite, AnimMovingClamp
 	.globl sAnim_SmallExplosion
 sAnim_SmallExplosion: @ 0x0856EEB4
 	rodata_anim_frame 0, 9

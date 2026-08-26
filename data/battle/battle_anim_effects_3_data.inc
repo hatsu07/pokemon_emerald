@@ -29,7 +29,7 @@ gSwallowBlueOrbSpriteTemplate: @ 0x085AD220
 	.4byte gDummySpriteAnimTable
 	.4byte 0
 	.4byte gDummySpriteAffineAnimTable
-	.4byte sub_0815B648
+	.4byte AnimSwallowBlueOrb
 	@ pret/pokeemerald-jp direct xref for 0x085AD238: battle_anim_effects_3.s: sub_0815B6B4
 	.globl gBattleAnimEffects3Data_085AD238
 gBattleAnimEffects3Data_085AD238: @ 0x085AD238
@@ -39,7 +39,7 @@ gBattleAnimEffects3Data_085AD238: @ 0x085AD238
 	.2byte 0x0000, 0x0006, 0x1400, 0x0000, 0x0000, 0x0000, 0x1400, 0x0000
 	.2byte 0x0007, 0xFFE2, 0x0600, 0x0000, 0x0000, 0x0000, 0x1400, 0x0000
 	.2byte 0xFFFE, 0x0003, 0x1400, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085AD268: battle_anim_effects_3.s: sub_0815BAC0
+	@ pret/pokeemerald-jp direct xref for 0x085AD268: battle_anim_effects_3.s: AnimTask_MorningSunLightBeam
 	.globl gBattleAnimEffects3Data_085AD268
 gBattleAnimEffects3Data_085AD268: @ 0x085AD268
 	@ analyzed canonical ROM range 0x085AD268-0x085AD293
@@ -48,14 +48,14 @@ gBattleAnimEffects3Data_085AD268: @ 0x085AD268
 	.2byte 0x18E8, 0x00FC, 0x0000, 0x0006, 0x0004, 0x0006, 0xFFFE, 0x0000
 	.2byte 0x0008, 0x0006, 0xFFFF, 0x0000, 0x000C, 0x0006, 0xFFFF, 0x0000
 	.2byte 0xD26C, 0x085A, 0xD278, 0x085A, 0xD280, 0x085A
-	@ pret/pokeemerald-jp direct xref for 0x085AD294: battle_anim_effects_3.s: sub_0815BD40
+	@ pret/pokeemerald-jp direct xref for 0x085AD294: battle_anim_effects_3.s: AnimGreenStar
 	.globl gBattleAnimEffects3Data_085AD294
 gBattleAnimEffects3Data_085AD294:
 	@ analyzed canonical ROM range 0x085AD294-0x085AD2AB
 	.globl sSpriteTemplate_085AD294
 sSpriteTemplate_085AD294: @ 0x085AD294
-	rodata_sprite_template 0x2801, 0x2801, gOamData_AffineOff_ObjNormal_16x16, 0x085AD288, 0, gDummySpriteAffineAnimTable, sub_0815BD40
-	@ pret/pokeemerald-jp direct xref for 0x085AD2AC: battle_anim_effects_3.s: sub_0815BFE0
+	rodata_sprite_template 0x2801, 0x2801, gOamData_AffineOff_ObjNormal_16x16, 0x085AD288, 0, gDummySpriteAffineAnimTable, AnimGreenStar
+	@ pret/pokeemerald-jp direct xref for 0x085AD2AC: battle_anim_effects_3.s: AnimTask_DoomDesireLightBeam
 	.globl gBattleAnimEffects3Data_085AD2AC
 gBattleAnimEffects3Data_085AD2AC: @ 0x085AD2AC
 	@ analyzed canonical ROM range 0x085AD2AC-0x085AD2AF

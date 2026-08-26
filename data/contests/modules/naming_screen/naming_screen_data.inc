@@ -63,7 +63,7 @@ gText_Rom_5C9406: @ 0x085C9406
 	.space 0x4 - (. - gText_Rom_5C9406)
 	.endif
 
-	@ asm/naming_screen.s:3629 sub_080E3E7C
+	@ asm/naming_screen.s:3629 DrawGenderIcon
 	.globl gText_Rom_5C940A
 gText_Rom_5C940A: @ 0x085C940A
 	.string "♂{EOS}"
@@ -74,7 +74,7 @@ gText_Rom_5C940A: @ 0x085C940A
 	.space 0x2 - (. - gText_Rom_5C940A)
 	.endif
 
-	@ asm/naming_screen.s:3641 sub_080E3E7C
+	@ asm/naming_screen.s:3641 DrawGenderIcon
 	.globl gText_Rom_5C940C
 gText_Rom_5C940C: @ 0x085C940C
 	.string "♀{EOS}"

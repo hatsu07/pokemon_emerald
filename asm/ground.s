@@ -1657,8 +1657,8 @@ _08115E70: .4byte 0x020380BE
 _08115E74: .4byte 0x020380A8
 	thumb_func_end AnimTask_IsPowerOver99
 
-	thumb_func_start sub_08115E78
-sub_08115E78: @ 0x08115E78
+	thumb_func_start AnimTask_PositionFissureBgOnBattler
+AnimTask_PositionFissureBgOnBattler: @ 0x08115E78
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -1736,7 +1736,7 @@ _08115F10: .4byte 0x03005B60
 _08115F14: .4byte 0x000001FF
 _08115F18: .4byte 0x02022AD4
 _08115F1C: .4byte 0x02022AD6
-	thumb_func_end sub_08115E78
+	thumb_func_end AnimTask_PositionFissureBgOnBattler
 
 	thumb_func_start sub_08115F20
 sub_08115F20: @ 0x08115F20

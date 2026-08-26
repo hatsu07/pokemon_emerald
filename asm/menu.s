@@ -2539,8 +2539,8 @@ WindowFunc_ClearStdWindowAndFrameToTransparent: @ 0x0819816C
 	.align 2, 0
 	thumb_func_end WindowFunc_ClearStdWindowAndFrameToTransparent
 
-	thumb_func_start sub_081981B4
-sub_081981B4: @ 0x081981B4
+	thumb_func_start HofPCTopBar_AddWindow
+HofPCTopBar_AddWindow: @ 0x081981B4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2611,10 +2611,10 @@ _08198220:
 	.align 2, 0
 _0819823C: .4byte gMenuData_085D7B48
 _08198240: .4byte 0x0203CA6C
-	thumb_func_end sub_081981B4
+	thumb_func_end HofPCTopBar_AddWindow
 
-	thumb_func_start sub_08198244
-sub_08198244: @ 0x08198244
+	thumb_func_start HofPCTopBar_Print
+HofPCTopBar_Print: @ 0x08198244
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2694,10 +2694,10 @@ _081982D4:
 	.align 2, 0
 _081982E0: .4byte 0x0203CA6C
 _081982E4: .4byte gMenuData_085D7B68
-	thumb_func_end sub_08198244
+	thumb_func_end HofPCTopBar_Print
 
-	thumb_func_start sub_081982E8
-sub_081982E8: @ 0x081982E8
+	thumb_func_start HofPCTopBar_PrintPair
+HofPCTopBar_PrintPair: @ 0x081982E8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2819,7 +2819,7 @@ _081983C8:
 	bx r0
 	.align 2, 0
 _081983D8: .4byte 0x0203CA6C
-	thumb_func_end sub_081982E8
+	thumb_func_end HofPCTopBar_PrintPair
 
 	thumb_func_start HofPCTopBar_CopyToVram
 HofPCTopBar_CopyToVram: @ 0x081983DC
@@ -4554,7 +4554,7 @@ _081990C4:
 _081990C6:
 	movs r0, #0
 	movs r1, #0
-	bl sub_08199250
+	bl ChangeMenuGridCursorPosition
 	ldr r0, _081990E0
 	ldrb r0, [r0, #2]
 	pop {r3, r4, r5}
@@ -4640,8 +4640,8 @@ InitMenuGridDefaultCursorHeight: @ 0x081990E4
 	.align 2, 0
 	thumb_func_end InitMenuGridDefaultCursorHeight
 
-	thumb_func_start sub_08199170
-sub_08199170: @ 0x08199170
+	thumb_func_start MoveMenuGridCursor
+MoveMenuGridCursor: @ 0x08199170
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4743,10 +4743,10 @@ sub_08199170: @ 0x08199170
 	.align 2, 0
 _08199248: .4byte gMenuData_085D7B6C
 _0819924C: .4byte 0x0203CA5C
-	thumb_func_end sub_08199170
+	thumb_func_end MoveMenuGridCursor
 
-	thumb_func_start sub_08199250
-sub_08199250: @ 0x08199250
+	thumb_func_start ChangeMenuGridCursorPosition
+ChangeMenuGridCursorPosition: @ 0x08199250
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4836,7 +4836,7 @@ _081992EA:
 	bgt _08199300
 	ldrb r1, [r5, #2]
 	mov r0, r8
-	bl sub_08199170
+	bl MoveMenuGridCursor
 	b _08199304
 _08199300:
 	mov r0, r8
@@ -4850,10 +4850,10 @@ _08199304:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08199250
+	thumb_func_end ChangeMenuGridCursorPosition
 
-	thumb_func_start sub_08199314
-sub_08199314: @ 0x08199314
+	thumb_func_start ChangeGridMenuCursorPosition
+ChangeGridMenuCursorPosition: @ 0x08199314
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4910,7 +4910,7 @@ _08199374:
 	bgt _08199390
 	ldrb r1, [r5, #2]
 	adds r0, r7, #0
-	bl sub_08199170
+	bl MoveMenuGridCursor
 	b _08199392
 	.align 2, 0
 _0819938C: .4byte 0x0203CA5C
@@ -4924,7 +4924,7 @@ _08199392:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08199314
+	thumb_func_end ChangeGridMenuCursorPosition
 
 	thumb_func_start Menu_ProcessGridInput_NoSoundLimit
 Menu_ProcessGridInput_NoSoundLimit: @ 0x081993A0
@@ -5008,7 +5008,7 @@ _08199436:
 _0819943E:
 	movs r1, #0
 _08199440:
-	bl sub_08199250
+	bl ChangeMenuGridCursorPosition
 _08199444:
 	movs r0, #2
 	rsbs r0, r0, #0
@@ -5093,7 +5093,7 @@ _081994D4:
 _081994D6:
 	movs r1, #0
 _081994D8:
-	bl sub_08199314
+	bl ChangeGridMenuCursorPosition
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r4, r0
@@ -5109,8 +5109,8 @@ _081994EE:
 	bx r1
 	thumb_func_end Menu_ProcessInputGridLayout
 
-	thumb_func_start sub_081994F4
-sub_081994F4: @ 0x081994F4
+	thumb_func_start Menu_ProcessGridInputRepeat_NoSoundLimit
+Menu_ProcessGridInputRepeat_NoSoundLimit: @ 0x081994F4
 	push {r4, r5, lr}
 	ldr r4, _08199514
 	ldrh r1, [r4, #0x2e]
@@ -5189,7 +5189,7 @@ _08199586:
 _0819958E:
 	movs r1, #0
 _08199590:
-	bl sub_08199250
+	bl ChangeMenuGridCursorPosition
 _08199594:
 	movs r0, #2
 	rsbs r0, r0, #0
@@ -5198,10 +5198,10 @@ _08199598:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081994F4
+	thumb_func_end Menu_ProcessGridInputRepeat_NoSoundLimit
 
-	thumb_func_start sub_081995A0
-sub_081995A0: @ 0x081995A0
+	thumb_func_start Menu_ProcessGridInputRepeat
+Menu_ProcessGridInputRepeat: @ 0x081995A0
 	push {r4, r5, r6, lr}
 	ldr r6, _081995C0
 	ldrb r4, [r6, #2]
@@ -5272,7 +5272,7 @@ _08199620:
 _08199622:
 	movs r1, #0
 _08199624:
-	bl sub_08199314
+	bl ChangeGridMenuCursorPosition
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r4, r0
@@ -5286,7 +5286,7 @@ _0819963A:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081995A0
+	thumb_func_end Menu_ProcessGridInputRepeat
 
 	thumb_func_start clear_scheduled_bg_copies_to_vram
 clear_scheduled_bg_copies_to_vram: @ 0x08199640

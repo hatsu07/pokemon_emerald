@@ -1431,8 +1431,8 @@ _08111D74: .4byte 0x020380A4
 _08111D78: .4byte 0x020380BE
 	thumb_func_end AnimTask_GetSeismicTossDamageLevel
 
-	thumb_func_start sub_08111D7C
-sub_08111D7C: @ 0x08111D7C
+	thumb_func_start AnimTask_MoveSeismicTossBg
+AnimTask_MoveSeismicTossBg: @ 0x08111D7C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -1479,7 +1479,7 @@ _08111DCA:
 	.align 2, 0
 _08111DD8: .4byte 0x03005B60
 _08111DDC: .4byte 0x02022AD6
-	thumb_func_end sub_08111D7C
+	thumb_func_end AnimTask_MoveSeismicTossBg
 
 	thumb_func_start sub_08111DE0
 sub_08111DE0: @ 0x08111DE0

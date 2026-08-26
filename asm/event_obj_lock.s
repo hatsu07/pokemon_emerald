@@ -48,7 +48,7 @@ IsFreezePlayerFinished: @ 0x08097D4C
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08097D68
-	bl sub_0808B658
+	bl StopPlayerAvatar
 	movs r0, #1
 	b _08097D6A
 	.align 2, 0
@@ -144,7 +144,7 @@ IsFreezeSelectedObjectAndPlayerFinished: @ 0x08097E04
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08097E20
-	bl sub_0808B658
+	bl StopPlayerAvatar
 	movs r0, #1
 	b _08097E22
 	.align 2, 0
@@ -300,8 +300,8 @@ _08097F3C: .4byte 0x03005B50
 _08097F40: .4byte 0x02036FF0
 	thumb_func_end sub_08097F24
 
-	thumb_func_start sub_08097F44
-sub_08097F44: @ 0x08097F44
+	thumb_func_start Task_FreezeObjectAndPlayer
+Task_FreezeObjectAndPlayer: @ 0x08097F44
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -358,10 +358,10 @@ _08097FAA:
 	.align 2, 0
 _08097FB0: .4byte 0x03005B60
 _08097FB4: .4byte 0x02036FF0
-	thumb_func_end sub_08097F44
+	thumb_func_end Task_FreezeObjectAndPlayer
 
-	thumb_func_start sub_08097FB8
-sub_08097FB8: @ 0x08097FB8
+	thumb_func_start FreezeForApproachingTrainers
+FreezeForApproachingTrainers: @ 0x08097FB8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -479,7 +479,7 @@ _080980A2:
 _080980B0: .4byte 0x08097F45
 _080980B4: .4byte 0x03005B60
 _080980B8: .4byte 0x02036FF0
-	thumb_func_end sub_08097FB8
+	thumb_func_end FreezeForApproachingTrainers
 
 	thumb_func_start sub_080980BC
 sub_080980BC: @ 0x080980BC
@@ -489,7 +489,7 @@ sub_080980BC: @ 0x080980BC
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080980D8
-	bl sub_0808B658
+	bl StopPlayerAvatar
 	movs r0, #1
 	b _080980DA
 	.align 2, 0

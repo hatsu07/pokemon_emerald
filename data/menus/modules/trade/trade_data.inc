@@ -3749,14 +3749,14 @@ gTradeData_082FFFC8: @ 0x082FFFC8
 	.byte 0x99, 0x99, 0x99, 0x00, 0x00, 0x40, 0x00, 0x80, 0x00, 0x04, 0x00, 0x00, 0x00, 0x40, 0x00, 0xC0
 	.byte 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x05, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x20, 0x00, 0x05, 0x00
 	.byte 0xFF, 0xFF, 0x00, 0x00, 0x1C, 0x08, 0x30, 0x08, 0x24, 0x08, 0x30, 0x08
-	@ pret/pokeemerald-jp direct xref for 0x08300834: trade.s: sub_08079C28
+	@ pret/pokeemerald-jp direct xref for 0x08300834: trade.s: LoadUISpriteGfx
 	.globl gTradeData_08300834
 gTradeData_08300834: @ 0x08300834
 	@ analyzed canonical ROM range 0x08300834-0x0830083B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0xEC, 0xFF, 0x2F, 0x08, 0x00, 0x08, 0x2C, 0x01
-	@ pret/pokeemerald-jp direct xref for 0x0830083C: trade.s: sub_08079C28
+	@ pret/pokeemerald-jp direct xref for 0x0830083C: trade.s: LoadUISpriteGfx
 	.globl gTradeData_0830083C
 gTradeData_0830083C: @ 0x0830083C
 	@ analyzed canonical ROM range 0x0830083C-0x0830088B
@@ -3767,13 +3767,13 @@ gTradeData_0830083C: @ 0x0830083C
 	.2byte 0x0018, 0x0005, 0xFFFF, 0x0000, 0x0020, 0x0005, 0xFFFF, 0x0000
 	.2byte 0x0028, 0x0005, 0xFFFF, 0x0000, 0x0844, 0x0830, 0x084C, 0x0830
 	.2byte 0x0854, 0x0830, 0x085C, 0x0830, 0x0864, 0x0830, 0x086C, 0x0830
-	@ pret/pokeemerald-jp direct xref for 0x0830088C: trade.s: sub_08076DD8, sub_08077558
+	@ pret/pokeemerald-jp direct xref for 0x0830088C: trade.s: CB2_CreateTradeMenu, CB2_ReturnToTradeMenu
 	.globl gTradeData_0830088C
 gTradeData_0830088C: @ 0x0830088C
 	@ analyzed canonical ROM range 0x0830088C-0x083008A3
 sSpriteTemplate_0830088C: @ 0x0830088C
 	rodata_sprite_template 0x012C, 0x0929, 0x08300814, 0x0830082C, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x083008A4: trade.s: sub_08076DD8, sub_08077558
+	@ pret/pokeemerald-jp direct xref for 0x083008A4: trade.s: CB2_CreateTradeMenu, CB2_ReturnToTradeMenu
 	.globl gTradeData_083008A4
 gTradeData_083008A4: @ 0x083008A4
 	@ analyzed canonical ROM range 0x083008A4-0x083008DB
@@ -3783,7 +3783,7 @@ gTradeData_083008A4: @ 0x083008A4
 	.byte 0x10, 0xF3, 0x2B, 0x08, 0x41, 0x71, 0x00, 0x08, 0x00, 0x00, 0x29, 0x25, 0x1F, 0x00, 0xE0, 0x03
 	.byte 0x00, 0x7C, 0xFF, 0x03, 0xE0, 0x7F, 0x1F, 0x7C, 0x5A, 0x67, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0xFF, 0x7F, 0x00, 0x00, 0xCE, 0x39, 0xFF, 0x7F
-	@ pret/pokeemerald-jp direct xref for 0x083008DC: trade.s: sub_08079C28
+	@ pret/pokeemerald-jp direct xref for 0x083008DC: trade.s: LoadUISpriteGfx
 	.globl gTradeData_083008DC
 gTradeData_083008DC: @ 0x083008DC
 	@ analyzed canonical ROM range 0x083008DC-0x083008E3
@@ -3816,7 +3816,7 @@ gTradeData_083008E4: @ 0x083008E4
 	.2byte 0x0000, 0x0000, 0x000A, 0x0000, 0x0000, 0x0204, 0x0000, 0x0000
 	.2byte 0x090B, 0x0607, 0x0000, 0x0607, 0x0000, 0x0000, 0x000C, 0x0000
 	.2byte 0x0000, 0x000C, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x08300A1C: trade.s: TradeMenuMoveCursor, sub_08076DD8, sub_08077558, sub_080790C8, ShowTradePartyMonIcons
+	@ pret/pokeemerald-jp direct xref for 0x08300A1C: trade.s: TradeMenuMoveCursor, CB2_CreateTradeMenu, CB2_ReturnToTradeMenu, DrawSelectedMonScreen, ShowTradePartyMonIcons
 	.globl gTradeData_08300A1C
 gTradeData_08300A1C: @ 0x08300A1C
 	@ analyzed canonical ROM range 0x08300A1C-0x08300A35
@@ -3842,7 +3842,7 @@ gTradeData_08300A4E: @ 0x08300A4E
 	.2byte 0x0810, 0x0817, 0x0D10, 0x0D17, 0x0E00, 0x1D0F, 0x0503, 0x0703
 	.2byte 0x0512, 0x0712, 0x0708, 0x0C16, 0x0708, 0x0C16, 0x0706, 0x0C18
 	.2byte 0x0706, 0x0C18, 0x0708, 0x0C16, 0x0707, 0x0C17
-	@ pret/pokeemerald-jp direct xref for 0x08300A8A: trade.s: sub_08079564
+	@ pret/pokeemerald-jp direct xref for 0x08300A8A: trade.s: BufferMovesString
 	.globl gTradeData_08300A8A
 gTradeData_08300A8A: @ 0x08300A8A
 	@ analyzed canonical ROM range 0x08300A8A-0x08300A94
@@ -3885,7 +3885,7 @@ gText_Rom_300AA5: @ 0x08300AA5
 	.space 0x4 - (. - gText_Rom_300AA5)
 	.endif
 
-	@ asm/trade.s:5229 sub_08079564
+	@ asm/trade.s:5229 BufferMovesString
 	.globl gText_Rom_300AA9
 gText_Rom_300AA9: @ 0x08300AA9
 	.string "？？？？{EOS}"
@@ -3929,7 +3929,7 @@ sJPText_PressBButtonToQuit: @ 0x08300AEE
 	.space 0xd - (. - sJPText_PressBButtonToQuit)
 	.endif
 	.space 0x1, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08300AFC: trade.s: sub_08076DD8, sub_08077558, sub_080787A0, RedrawChooseAPokemonWindow, RedrawPartyWindow
+	@ pret/pokeemerald-jp direct xref for 0x08300AFC: trade.s: CB2_CreateTradeMenu, CB2_ReturnToTradeMenu, CB_ProcessMenuInput, RedrawChooseAPokemonWindow, RedrawPartyWindow
 	.globl gTradeData_08300AFC
 gTradeData_08300AFC: @ 0x08300AFC
 	@ confirmed contiguous ROM pointer table: 6 entries from this address
@@ -3939,7 +3939,7 @@ sPointerTable_08300AFC:
 	.2byte 0x0ABD, 0x0830, 0x0AC1, 0x0830, 0x0AD1, 0x0830, 0x0AD8, 0x0830
 	.2byte 0x0AE0, 0x0830, 0x0AEE, 0x0830, 0x635D, 0x60AE, 0x2D5D, 0x2920
 	.2byte 0x0AFF, 0x0603, 0x162E, 0x0D41, 0x00FF, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x08300B28: trade.s: sub_080787A0
+	@ pret/pokeemerald-jp direct xref for 0x08300B28: trade.s: CB_ProcessMenuInput
 	.globl gTradeData_08300B28
 gTradeData_08300B28: @ 0x08300B28
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
@@ -4131,7 +4131,7 @@ sTradeDebugText_TradeFailed: @ 0x08300D32
 	.byte 0x41, 0x22, 0x41, 0x10, 0x27, 0x0C, 0x02, 0x26
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF
 
-	@ Trade selected-mon level/gender coordinates used by sub_080790C8.
+	@ Trade selected-mon level/gender coordinates used by DrawSelectedMonScreen.
 	.globl sSelectedMonLevelGenderCoords_JP
 sSelectedMonLevelGenderCoords_JP: @ 0x08300D40
 	@ ANALYSIS: SEMANTIC_U8_PAIR_TABLE addr=0x08300D40 size=0x4 count=2
@@ -4343,7 +4343,7 @@ sWirelessSignal_Tilemap: @ 0x0830C794
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x14
 	.byte 0x00, 0x00, 0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0xCF, 0x30, 0x08, 0x20, 0xCF
 	.byte 0x30, 0x08, 0x30, 0xCF, 0x30, 0x08
-	@ pret/pokeemerald-jp direct xref for 0x0830CF5C: trade.s: CB2_LinkTrade, sub_0807ACC8
+	@ pret/pokeemerald-jp direct xref for 0x0830CF5C: trade.s: CB2_LinkTrade, CB2_InitInGameTrade
 	.globl sPokeBallSpriteSheet
 sPokeBallSpriteSheet: @ 0x0830CF5C
 	.4byte sPokeball_Gfx

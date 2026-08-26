@@ -31,7 +31,7 @@ gPokenavUnk4Data_085F41B8: @ 0x085F41B8
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
 	.2byte 0x4038, 0x085F, 0x000C, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	.2byte 0x8000, 0x0000, 0x0400, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085F41D0: pokenav_unk_4.s: sub_081CBA44
+	@ pret/pokeemerald-jp direct xref for 0x085F41D0: pokenav_unk_4.s: CreateOptionsCursorSprite
 	.globl gPokenavUnk4Data_085F41D0
 gPokenavUnk4Data_085F41D0: @ 0x085F41D0
 	@ analyzed canonical ROM range 0x085F41D0-0x085F41EF
@@ -328,7 +328,7 @@ gPokenavUnk4Data_085F4E0C: @ 0x085F4E0C
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x0C, 0x33, 0x8C, 0x39, 0xD7, 0x62, 0x77, 0x7B, 0xFE, 0x7F, 0x10, 0x4A, 0x7F, 0x32, 0x5F, 0x5B
 	.byte 0xDF, 0x1F, 0xFF, 0x5B, 0x8E, 0x3B, 0xFA, 0x5F, 0xBF, 0x6A, 0x7F, 0x7F, 0x70, 0x7E, 0xBB, 0x7F
-	@ pret/pokeemerald-jp direct xref for 0x085F4E2C: pokenav_unk_4.s: sub_081CD5F4; use_pokeblock.s: sub_08167734
+	@ pret/pokeemerald-jp direct xref for 0x085F4E2C: pokenav_unk_4.s: sub_081CD5F4; use_pokeblock.s: LoadUsePokeblockMenuGfx
 	.globl gConditionGraphData_Pal
 gConditionGraphData_Pal: @ 0x085F4E2C
 	@ 16-color condition graph data palette.
@@ -337,7 +337,7 @@ gConditionGraphData_Pal: @ 0x085F4E2C
 	.if (. - gConditionGraphData_Pal) != 0x20
 	.error "gConditionGraphData_Pal size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085F4E4C: pokenav_unk_4.s: sub_081CD5F4; use_pokeblock.s: sub_08167734
+	@ pret/pokeemerald-jp direct xref for 0x085F4E4C: pokenav_unk_4.s: sub_081CD5F4; use_pokeblock.s: LoadUsePokeblockMenuGfx
 	.globl gConditionText_Pal
 gConditionText_Pal: @ 0x085F4E4C
 	@ 16-color text palette used by the condition graph / Pokeblock screen.
@@ -595,7 +595,7 @@ gPokenavUnk4Data_085F5E03: @ 0x085F5E03
 	@ ANALYSIS: U8_DATA size=0x11 bytes=17
 	.byte 0xF7, 0x00, 0x00, 0x00, 0xBA, 0xF9, 0x05, 0xF7, 0x01, 0x00, 0xF7, 0x02, 0x0A, 0xFF, 0x00, 0x00
 	.byte 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F5E14: pokenav_unk_10.s: sub_081CFEC4
+	@ pret/pokeemerald-jp direct xref for 0x085F5E14: pokenav_unk_10.s: GetMonRibbons
 	.globl gPokenavUnk10Data_085F5E14
 gPokenavUnk10Data_085F5E14: @ 0x085F5E14
 	@ analyzed canonical ROM range 0x085F5E14-0x085F5E57

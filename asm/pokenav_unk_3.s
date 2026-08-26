@@ -56,8 +56,8 @@ FreeMatchCallSubstruct1: @ 0x081CA2E4
 	bx r0
 	thumb_func_end FreeMatchCallSubstruct1
 
-	thumb_func_start sub_081CA2F0
-sub_081CA2F0: @ 0x081CA2F0
+	thumb_func_start CB2_HandleMatchCallInput
+CB2_HandleMatchCallInput: @ 0x081CA2F0
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r3, _081CA304
@@ -155,7 +155,7 @@ _081CA3A0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CA2F0
+	thumb_func_end CB2_HandleMatchCallInput
 
 	thumb_func_start sub_081CA3A8
 sub_081CA3A8: @ 0x081CA3A8
@@ -165,8 +165,8 @@ sub_081CA3A8: @ 0x081CA3A8
 _081CA3AC: .4byte 0x000186A4
 	thumb_func_end sub_081CA3A8
 
-	thumb_func_start sub_081CA3B0
-sub_081CA3B0: @ 0x081CA3B0
+	thumb_func_start CB2_HandleMatchCallOptionsInput
+CB2_HandleMatchCallOptionsInput: @ 0x081CA3B0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r2, _081CA3CC
@@ -262,10 +262,10 @@ _081CA458:
 	bx r1
 	.align 2, 0
 _081CA460: .4byte 0x081CA2F1
-	thumb_func_end sub_081CA3B0
+	thumb_func_end CB2_HandleMatchCallOptionsInput
 
-	thumb_func_start sub_081CA464
-sub_081CA464: @ 0x081CA464
+	thumb_func_start CB2_HandleCheckPageInput
+CB2_HandleCheckPageInput: @ 0x081CA464
 	push {lr}
 	adds r3, r0, #0
 	ldr r2, _081CA478
@@ -302,10 +302,10 @@ _081CA49C:
 	bx r1
 	.align 2, 0
 _081CA4A0: .4byte 0x081CA2F1
-	thumb_func_end sub_081CA464
+	thumb_func_end CB2_HandleCheckPageInput
 
-	thumb_func_start sub_081CA4A4
-sub_081CA4A4: @ 0x081CA4A4
+	thumb_func_start CB2_HandleCallExitInput
+CB2_HandleCallExitInput: @ 0x081CA4A4
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081CA4B8
@@ -327,10 +327,10 @@ _081CA4C2:
 	bx r1
 	.align 2, 0
 _081CA4C8: .4byte 0x081CA2F1
-	thumb_func_end sub_081CA4A4
+	thumb_func_end CB2_HandleCallExitInput
 
-	thumb_func_start sub_081CA4CC
-sub_081CA4CC: @ 0x081CA4CC
+	thumb_func_start LoopedTask_BuildMatchCallList
+LoopedTask_BuildMatchCallList: @ 0x081CA4CC
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #5
@@ -454,7 +454,7 @@ _081CA5AE:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CA4CC
+	thumb_func_end LoopedTask_BuildMatchCallList
 
 	thumb_func_start IsRematchEntryRegistered
 IsRematchEntryRegistered: @ 0x081CA5B4
@@ -574,8 +574,8 @@ GetMatchCallMapSec: @ 0x081CA650
 	.align 2, 0
 	thumb_func_end GetMatchCallMapSec
 
-	thumb_func_start sub_081CA668
-sub_081CA668: @ 0x081CA668
+	thumb_func_start ShouldDrawRematchPokeballIcon
+ShouldDrawRematchPokeballIcon: @ 0x081CA668
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #5
@@ -613,10 +613,10 @@ _081CA6AA:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CA668
+	thumb_func_end ShouldDrawRematchPokeballIcon
 
-	thumb_func_start sub_081CA6B0
-sub_081CA6B0: @ 0x081CA6B0
+	thumb_func_start GetMatchCallTrainerPic
+GetMatchCallTrainerPic: @ 0x081CA6B0
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #5
@@ -666,10 +666,10 @@ _081CA710:
 	bx r1
 	.align 2, 0
 _081CA718: .4byte 0x082E383C
-	thumb_func_end sub_081CA6B0
+	thumb_func_end GetMatchCallTrainerPic
 
-	thumb_func_start sub_081CA71C
-sub_081CA71C: @ 0x081CA71C
+	thumb_func_start GetMatchCallMessageText
+GetMatchCallMessageText: @ 0x081CA71C
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -715,7 +715,7 @@ _081CA772:
 	bx r1
 	.align 2, 0
 _081CA778: .4byte 0x02021C7C
-	thumb_func_end sub_081CA71C
+	thumb_func_end GetMatchCallMessageText
 
 	thumb_func_start GetMatchCallFlavorText
 GetMatchCallFlavorText: @ 0x081CA77C
@@ -948,8 +948,8 @@ _081CA908:
 	.align 2, 0
 	thumb_func_end GetIndexDeltaOfNextCheckPageUp
 
-	thumb_func_start unref_sub_81CB16C
-unref_sub_81CB16C: @ 0x081CA910
+	thumb_func_start HasRematchEntry
+HasRematchEntry: @ 0x081CA910
 	push {r4, lr}
 	movs r4, #0
 _081CA914:
@@ -1001,7 +1001,7 @@ _081CA96C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end unref_sub_81CB16C
+	thumb_func_end HasRematchEntry
 
 	thumb_func_start sub_081CA974
 sub_081CA974: @ 0x081CA974

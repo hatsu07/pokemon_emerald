@@ -85,7 +85,7 @@ gHallOfFameData_085C64B8:
 	.2byte 0x6500, 0x085C, 0x6508, 0x085C, 0x6510, 0x085C, 0x6518, 0x085C
 	.2byte 0x6520, 0x085C, 0x6528, 0x085C, 0x6530, 0x085C, 0x6538, 0x085C
 	.2byte 0x6540, 0x085C
-	@ pret/pokeemerald-jp direct xref for 0x085C658C: hall_of_fame.s: sub_08175100
+	@ pret/pokeemerald-jp direct xref for 0x085C658C: hall_of_fame.s: CreateHofConfettiSprite
 	.globl gHallOfFameData_085C658C
 gHallOfFameData_085C658C: @ 0x085C658C
 	@ analyzed canonical ROM range 0x085C658C-0x085C65A3

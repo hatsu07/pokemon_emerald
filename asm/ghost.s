@@ -51,8 +51,8 @@ _08111EBC: .4byte 0x020380D7
 _08111EC0: .4byte 0x08111EC5
 	thumb_func_end AnimConfuseRayBallBounce
 
-	thumb_func_start sub_08111EC4
-sub_08111EC4: @ 0x08111EC4
+	thumb_func_start AnimConfuseRayBallBounce_Step1
+AnimConfuseRayBallBounce_Step1: @ 0x08111EC4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl UpdateConfuseRayBallBlend
@@ -108,7 +108,7 @@ _08111F2E:
 	bx r0
 	.align 2, 0
 _08111F34: .4byte 0x020380E0
-	thumb_func_end sub_08111EC4
+	thumb_func_end AnimConfuseRayBallBounce_Step1
 
 	thumb_func_start AnimConfuseRayBallBounce_Step2
 AnimConfuseRayBallBounce_Step2: @ 0x08111F38
@@ -336,8 +336,8 @@ _081120D4:
 	.align 2, 0
 	thumb_func_end AnimConfuseRayBallSpiral_Step
 
-	thumb_func_start sub_081120DC
-sub_081120DC: @ 0x081120DC
+	thumb_func_start AnimTask_NightShadeClone
+AnimTask_NightShadeClone: @ 0x081120DC
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -398,10 +398,10 @@ _08112154: .4byte 0x020205AC
 _08112158: .4byte 0x03005B60
 _0811215C: .4byte 0x020380BE
 _08112160: .4byte 0x08112165
-	thumb_func_end sub_081120DC
+	thumb_func_end AnimTask_NightShadeClone
 
-	thumb_func_start sub_08112164
-sub_08112164: @ 0x08112164
+	thumb_func_start AnimTask_NightShadeClone_Step1
+AnimTask_NightShadeClone_Step1: @ 0x08112164
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -444,10 +444,10 @@ _081121AC:
 	.align 2, 0
 _081121B4: .4byte 0x03005B60
 _081121B8: .4byte 0x081121BD
-	thumb_func_end sub_08112164
+	thumb_func_end AnimTask_NightShadeClone_Step1
 
-	thumb_func_start sub_081121BC
-sub_081121BC: @ 0x081121BC
+	thumb_func_start AnimTask_NightShadeClone_Step2
+AnimTask_NightShadeClone_Step2: @ 0x081121BC
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -502,7 +502,7 @@ _08112228:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081121BC
+	thumb_func_end AnimTask_NightShadeClone_Step2
 
 	thumb_func_start InitAnimShadowBall
 InitAnimShadowBall: @ 0x08112230
@@ -830,8 +830,8 @@ _0811249A:
 	bx r0
 	thumb_func_end AnimLick_Step
 
-	thumb_func_start sub_081124A0
-sub_081124A0: @ 0x081124A0
+	thumb_func_start AnimTask_NightmareClone
+AnimTask_NightmareClone: @ 0x081124A0
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -970,10 +970,10 @@ _081125B8: .4byte 0x020205AC
 _081125BC: .4byte 0x08007141
 _081125C0: .4byte 0x080A5E35
 _081125C4: .4byte 0x081125C9
-	thumb_func_end sub_081124A0
+	thumb_func_end AnimTask_NightmareClone
 
-	thumb_func_start sub_081125C8
-sub_081125C8: @ 0x081125C8
+	thumb_func_start AnimTask_NightmareClone_Step
+AnimTask_NightmareClone_Step: @ 0x081125C8
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1082,7 +1082,7 @@ _08112698:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081125C8
+	thumb_func_end AnimTask_NightmareClone_Step
 
 	thumb_func_start sub_081126A0
 sub_081126A0: @ 0x081126A0
@@ -1110,8 +1110,8 @@ _081126C0: .4byte 0x03005B60
 _081126C4: .4byte 0x081126C9
 	thumb_func_end sub_081126BC
 
-	thumb_func_start sub_081126C8
-sub_081126C8: @ 0x081126C8
+	thumb_func_start AnimTask_SpiteTargetShadow_Step1
+AnimTask_SpiteTargetShadow_Step1: @ 0x081126C8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1407,10 +1407,10 @@ _0811291C:
 	bx r0
 	.align 2, 0
 _08112928: .4byte 0x0811292D
-	thumb_func_end sub_081126C8
+	thumb_func_end AnimTask_SpiteTargetShadow_Step1
 
-	thumb_func_start sub_0811292C
-sub_0811292C: @ 0x0811292C
+	thumb_func_start AnimTask_SpiteTargetShadow_Step2
+AnimTask_SpiteTargetShadow_Step2: @ 0x0811292C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1482,10 +1482,10 @@ _081129AE:
 _081129B4: .4byte 0x03005B60
 _081129B8: .4byte 0x082FA8CC
 _081129BC: .4byte 0x081129C1
-	thumb_func_end sub_0811292C
+	thumb_func_end AnimTask_SpiteTargetShadow_Step2
 
-	thumb_func_start sub_081129C0
-sub_081129C0: @ 0x081129C0
+	thumb_func_start AnimTask_SpiteTargetShadow_Step3
+AnimTask_SpiteTargetShadow_Step3: @ 0x081129C0
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1600,7 +1600,7 @@ _08112AA8:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081129C0
+	thumb_func_end AnimTask_SpiteTargetShadow_Step3
 
 	thumb_func_start AnimDestinyBondWhiteShadow
 AnimDestinyBondWhiteShadow: @ 0x08112AB4
@@ -1775,8 +1775,8 @@ _08112C0C:
 	.align 2, 0
 	thumb_func_end AnimDestinyBondWhiteShadow_Step
 
-	thumb_func_start sub_08112C14
-sub_08112C14: @ 0x08112C14
+	thumb_func_start AnimTask_DestinyBondWhiteShadow
+AnimTask_DestinyBondWhiteShadow: @ 0x08112C14
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2027,10 +2027,10 @@ _08112E20: .4byte 0x020205AC
 _08112E24: .4byte 0x020380BE
 _08112E28: .4byte 0x08112BD5
 _08112E2C: .4byte 0x08112E31
-	thumb_func_end sub_08112C14
+	thumb_func_end AnimTask_DestinyBondWhiteShadow
 
-	thumb_func_start sub_08112E30
-sub_08112E30: @ 0x08112E30
+	thumb_func_start AnimTask_DestinyBondWhiteShadow_Step
+AnimTask_DestinyBondWhiteShadow_Step: @ 0x08112E30
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2228,10 +2228,10 @@ _08112FA2:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08112E30
+	thumb_func_end AnimTask_DestinyBondWhiteShadow_Step
 
-	thumb_func_start sub_08112FA8
-sub_08112FA8: @ 0x08112FA8
+	thumb_func_start AnimTask_CurseStretchingBlackBg
+AnimTask_CurseStretchingBlackBg: @ 0x08112FA8
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -2310,10 +2310,10 @@ _0811304C: .4byte 0x02022ADA
 _08113050: .4byte 0x00002828
 _08113054: .4byte 0x03005B60
 _08113058: .4byte 0x0811305D
-	thumb_func_end sub_08112FA8
+	thumb_func_end AnimTask_CurseStretchingBlackBg
 
-	thumb_func_start sub_0811305C
-sub_0811305C: @ 0x0811305C
+	thumb_func_start AnimTask_CurseStretchingBlackBg_Step1
+AnimTask_CurseStretchingBlackBg_Step1: @ 0x0811305C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2484,10 +2484,10 @@ _081131B6:
 _081131D8: .4byte 0x081131E5
 _081131DC: .4byte 0x02022AD8
 _081131E0: .4byte 0x02022ADA
-	thumb_func_end sub_0811305C
+	thumb_func_end AnimTask_CurseStretchingBlackBg_Step1
 
-	thumb_func_start sub_081131E4
-sub_081131E4: @ 0x081131E4
+	thumb_func_start AnimTask_CurseStretchingBlackBg_Step2
+AnimTask_CurseStretchingBlackBg_Step2: @ 0x081131E4
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2527,7 +2527,7 @@ _08113230: .4byte 0x02037C74
 _08113234: .4byte 0x02022AD8
 _08113238: .4byte 0x02022ADA
 _0811323C: .4byte 0x00003F3F
-	thumb_func_end sub_081131E4
+	thumb_func_end AnimTask_CurseStretchingBlackBg_Step2
 
 	thumb_func_start AnimCurseNail
 AnimCurseNail: @ 0x08113240
@@ -2708,8 +2708,8 @@ _0811338A:
 _08113390: .4byte 0x08113395
 	thumb_func_end AnimCurseNail_Step2
 
-	thumb_func_start sub_08113394
-sub_08113394: @ 0x08113394
+	thumb_func_start AnimCurseNail_End
+AnimCurseNail_End: @ 0x08113394
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x50
@@ -2731,7 +2731,7 @@ sub_08113394: @ 0x08113394
 	.align 2, 0
 _081133C0: .4byte 0x02022AD8
 _081133C4: .4byte 0x02022ADA
-	thumb_func_end sub_08113394
+	thumb_func_end AnimCurseNail_End
 
 	thumb_func_start AnimGhostStatusSprite
 AnimGhostStatusSprite: @ 0x081133C8
@@ -2858,8 +2858,8 @@ AnimGhostStatusSprite_Step: @ 0x0811349C
 	bx r0
 	thumb_func_end AnimGhostStatusSprite_Step
 
-	thumb_func_start sub_081134BC
-sub_081134BC: @ 0x081134BC
+	thumb_func_start AnimTask_GrudgeFlames
+AnimTask_GrudgeFlames: @ 0x081134BC
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -2933,10 +2933,10 @@ sub_081134BC: @ 0x081134BC
 _08113554: .4byte 0x03005B60
 _08113558: .4byte 0x020380D6
 _0811355C: .4byte 0x08113561
-	thumb_func_end sub_081134BC
+	thumb_func_end AnimTask_GrudgeFlames
 
-	thumb_func_start sub_08113560
-sub_08113560: @ 0x08113560
+	thumb_func_start AnimTask_GrudgeFlames_Step
+AnimTask_GrudgeFlames_Step: @ 0x08113560
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -3138,7 +3138,7 @@ _081136E6:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08113560
+	thumb_func_end AnimTask_GrudgeFlames_Step
 
 	thumb_func_start AnimGrudgeFlame
 AnimGrudgeFlame: @ 0x081136EC

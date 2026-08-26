@@ -43,8 +43,8 @@ _081C79C6:
 	bx r1
 	thumb_func_end CreatePokenavList
 
-	thumb_func_start sub_081C79CC
-sub_081C79CC: @ 0x081C79CC
+	thumb_func_start IsCreatePokenavListTaskActive
+IsCreatePokenavListTaskActive: @ 0x081C79CC
 	push {lr}
 	ldr r0, _081C79D8
 	bl FuncIsActiveLoopedTask
@@ -52,7 +52,7 @@ sub_081C79CC: @ 0x081C79CC
 	bx r1
 	.align 2, 0
 _081C79D8: .4byte 0x081C79FD
-	thumb_func_end sub_081C79CC
+	thumb_func_end IsCreatePokenavListTaskActive
 
 	thumb_func_start DestroyPokenavList
 DestroyPokenavList: @ 0x081C79DC
@@ -130,7 +130,7 @@ _081C7A74:
 	ldr r1, _081C7A88
 	adds r0, r2, r1
 	adds r1, r2, #0
-	bl sub_081C86A4
+	bl CreateListArrowSprites
 _081C7A7E:
 	movs r0, #4
 _081C7A80:
@@ -1087,7 +1087,7 @@ _081C8166:
 	adds r0, r4, r1
 	adds r1, r4, #0
 	movs r2, #0
-	bl sub_081C85FC
+	bl PrintMatchCallFlavorText
 	b _081C81C8
 	.align 2, 0
 _081C8174: .4byte 0x00000888
@@ -1101,7 +1101,7 @@ _081C8182:
 	adds r0, r4, r1
 	adds r1, r4, #0
 	movs r2, #1
-	bl sub_081C85FC
+	bl PrintMatchCallFlavorText
 	b _081C81C8
 	.align 2, 0
 _081C8190: .4byte 0x00000888
@@ -1115,7 +1115,7 @@ _081C819E:
 	adds r0, r4, r1
 	adds r1, r4, #0
 	movs r2, #2
-	bl sub_081C85FC
+	bl PrintMatchCallFlavorText
 	b _081C81C8
 	.align 2, 0
 _081C81AC: .4byte 0x00000888
@@ -1124,7 +1124,7 @@ _081C81B0:
 	adds r0, r4, r1
 	adds r1, r4, #0
 	movs r2, #3
-	bl sub_081C85FC
+	bl PrintMatchCallFlavorText
 	b _081C81C8
 	.align 2, 0
 _081C81C0: .4byte 0x00000888
@@ -1677,8 +1677,8 @@ _081C85F4: .4byte 0x085F15AC
 _081C85F8: .4byte gPokenavMatchCallUiData_085F15B8
 	thumb_func_end PrintMatchCallFieldNames
 
-	thumb_func_start sub_081C85FC
-sub_081C85FC: @ 0x081C85FC
+	thumb_func_start PrintMatchCallFlavorText
+PrintMatchCallFlavorText: @ 0x081C85FC
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r1, #0
@@ -1741,7 +1741,7 @@ _081C8674:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081C85FC
+	thumb_func_end PrintMatchCallFlavorText
 
 	thumb_func_start LoadListArrowGfx
 LoadListArrowGfx: @ 0x081C867C
@@ -1765,8 +1765,8 @@ _081C869C: .4byte gPokenavMatchCallUiData_085F15C0
 _081C86A0: .4byte gPokenavMatchCallUiData_085F15C8
 	thumb_func_end LoadListArrowGfx
 
-	thumb_func_start sub_081C86A4
-sub_081C86A4: @ 0x081C86A4
+	thumb_func_start CreateListArrowSprites
+CreateListArrowSprites: @ 0x081C86A4
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -1877,7 +1877,7 @@ _081C8784: .4byte 0x000003FF
 _081C8788: .4byte 0xFFFFFC00
 _081C878C: .4byte 0x081C8855
 _081C8790: .4byte 0x081C88A9
-	thumb_func_end sub_081C86A4
+	thumb_func_end CreateListArrowSprites
 
 	thumb_func_start DestroyListArrows
 DestroyListArrows: @ 0x081C8794

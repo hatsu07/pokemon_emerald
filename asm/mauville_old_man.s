@@ -258,8 +258,8 @@ _08120798: .4byte 0x03005AF0
 _0812079C: .4byte 0x00002E4D
 	thumb_func_end ScrSpecial_SaveBardSongLyrics
 
-	thumb_func_start sub_081207A0
-sub_081207A0: @ 0x081207A0
+	thumb_func_start PrepareSongText
+PrepareSongText: @ 0x081207A0
 	push {r4, r5, lr}
 	ldr r0, _0812080C
 	ldr r1, [r0]
@@ -319,7 +319,7 @@ _08120810: .4byte 0x02037280
 _08120814: .4byte 0x00002E36
 _08120818: .4byte 0x00002E2A
 _0812081C: .4byte 0x02021C7C
-	thumb_func_end sub_081207A0
+	thumb_func_end PrepareSongText
 
 	thumb_func_start ScrSpecial_PlayBardSong
 ScrSpecial_PlayBardSong: @ 0x08120820
@@ -887,7 +887,7 @@ _08120C58: @ jump table
 	.4byte _08120DFC @ case 4
 	.4byte _08120D3E @ case 5
 _08120C70:
-	bl sub_081207A0
+	bl PrepareSongText
 	ldr r0, _08120C90
 	bl ScrSpecial_StorytellerDisplayStory
 	movs r0, #0

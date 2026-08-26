@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_08024704
-sub_08024704: @ 0x08024704
+	thumb_func_start StartDodrioBerryPicking
+StartDodrioBerryPicking: @ 0x08024704
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	lsls r0, r0, #0x10
@@ -22,7 +22,7 @@ sub_08024704: @ 0x08024704
 	str r0, [r4]
 	cmp r0, #0
 	beq _080247D8
-	bl sub_080247E4
+	bl ResetTasksAndSprites
 	ldr r0, [r4]
 	bl InitDodrioGame
 	ldr r0, [r4]
@@ -63,7 +63,7 @@ sub_08024704: @ 0x08024704
 	bl CreateTask
 	ldr r0, _080247D0
 	bl SetMainCallback2
-	bl sub_080271B0
+	bl SetRandomPrize
 	ldr r2, [r4]
 	adds r0, r2, #0
 	adds r0, #0x24
@@ -95,10 +95,10 @@ _080247DE:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08024704
+	thumb_func_end StartDodrioBerryPicking
 
-	thumb_func_start sub_080247E4
-sub_080247E4: @ 0x080247E4
+	thumb_func_start ResetTasksAndSprites
+ResetTasksAndSprites: @ 0x080247E4
 	push {lr}
 	bl ResetTasks
 	bl ResetSpriteData
@@ -106,7 +106,7 @@ sub_080247E4: @ 0x080247E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080247E4
+	thumb_func_end ResetTasksAndSprites
 
 	thumb_func_start InitDodrioGame
 InitDodrioGame: @ 0x080247F8
@@ -319,8 +319,8 @@ _0802497E:
 	.align 2, 0
 	thumb_func_end InitDodrioGame
 
-	thumb_func_start sub_08024990
-sub_08024990: @ 0x08024990
+	thumb_func_start Task_StartDodrioGame
+Task_StartDodrioGame: @ 0x08024990
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -371,14 +371,14 @@ _080249FA:
 	movs r1, #0xb0
 	lsls r1, r1, #1
 	adds r0, r0, r1
-	bl sub_08028FA0
+	bl InitGameGfx
 	ldr r1, [r4]
 	b _08024AEC
 	.align 2, 0
 _08024A0C: .4byte 0x080256D9
 _08024A10: .4byte 0x0202294C
 _08024A14:
-	bl sub_0802A464
+	bl IsGfxFuncActive
 	cmp r0, #0
 	bne _08024B08
 	bl Rfu_SetLinkStandbyCallback
@@ -422,7 +422,7 @@ _08024A5A:
 	adds r1, #0x24
 	ldrb r3, [r1]
 	adds r1, r4, #0
-	bl sub_08028134
+	bl CreateDodrioSprite
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -444,7 +444,7 @@ _08024A9C:
 	bl sub_08028760
 	bl sub_080287B4
 	bl sub_08028A70
-	bl sub_08028460
+	bl CreateStatusBarSprites
 	b _08024AE8
 _08024AAE:
 	movs r4, #1
@@ -488,7 +488,7 @@ _08024AFC:
 	adds r0, r1, #0
 	bl DestroyTask
 	ldr r0, _08024B10
-	bl sub_08025FE4
+	bl CreateDodrioGameTask
 _08024B08:
 	add sp, #4
 	pop {r4, r5}
@@ -496,7 +496,7 @@ _08024B08:
 	bx r0
 	.align 2, 0
 _08024B10: .4byte 0x08025665
-	thumb_func_end sub_08024990
+	thumb_func_end Task_StartDodrioGame
 
 	thumb_func_start sub_08024B14
 sub_08024B14: @ 0x08024B14
@@ -560,8 +560,8 @@ _08024B7C: .4byte 0x0202294C
 _08024B80: .4byte 0x03000DB0
 	thumb_func_end sub_08024B64
 
-	thumb_func_start sub_08024B84
-sub_08024B84: @ 0x08024B84
+	thumb_func_start DoGameIntro
+DoGameIntro: @ 0x08024B84
 	push {r4, lr}
 	ldr r4, _08024B98
 	ldr r0, [r4]
@@ -584,27 +584,27 @@ _08024B9C:
 	strb r0, [r1, #0x10]
 	b _08024BC0
 _08024BB2:
-	bl sub_0802A464
+	bl IsGfxFuncActive
 	cmp r0, #0
 	bne _08024BC0
 	movs r0, #1
-	bl sub_08026008
+	bl SetGameFunc
 _08024BC0:
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08024B84
+	thumb_func_end DoGameIntro
 
-	thumb_func_start sub_08024BC8
-sub_08024BC8: @ 0x08024BC8
+	thumb_func_start InitCountdown
+InitCountdown: @ 0x08024BC8
 	push {r4, lr}
 	ldr r4, _08024BE4
 	ldr r1, [r4]
 	ldrb r0, [r1, #0x10]
 	cmp r0, #0
 	bne _08024BE8
-	bl sub_08026088
+	bl InitFirstWaveOfBerries
 	ldr r1, [r4]
 	ldrb r0, [r1, #0x10]
 	adds r0, #1
@@ -619,16 +619,16 @@ _08024BE8:
 	movs r0, #1
 	str r0, [r1]
 	movs r0, #2
-	bl sub_08026008
+	bl SetGameFunc
 _08024BF8:
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08024BC8
+	thumb_func_end InitCountdown
 
-	thumb_func_start sub_08024C00
-sub_08024C00: @ 0x08024C00
+	thumb_func_start DoCountdown
+DoCountdown: @ 0x08024C00
 	push {r4, lr}
 	sub sp, #4
 	ldr r1, _08024C1C
@@ -659,7 +659,7 @@ _08024C3C:
 	movs r1, #8
 	movs r2, #0x78
 	movs r3, #0x50
-	bl sub_0802E788
+	bl StartMinigameCountdown
 	ldr r0, _08024C54
 	ldr r1, [r0]
 	b _08024CB8
@@ -721,16 +721,16 @@ _08024CC0:
 	cmp r0, #0
 	beq _08024CD0
 	movs r0, #3
-	bl sub_08026008
+	bl SetGameFunc
 _08024CD0:
 	add sp, #4
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08024C00
+	thumb_func_end DoCountdown
 
-	thumb_func_start sub_08024CD8
-sub_08024CD8: @ 0x08024CD8
+	thumb_func_start WaitGameStart
+WaitGameStart: @ 0x08024CD8
 	push {lr}
 	ldr r0, _08024CFC
 	ldr r1, [r0]
@@ -744,16 +744,16 @@ sub_08024CD8: @ 0x08024CD8
 	cmp r0, #0
 	beq _08024CF6
 	movs r0, #4
-	bl sub_08026008
+	bl SetGameFunc
 _08024CF6:
 	pop {r0}
 	bx r0
 	.align 2, 0
 _08024CFC: .4byte 0x0202294C
-	thumb_func_end sub_08024CD8
+	thumb_func_end WaitGameStart
 
-	thumb_func_start sub_08024D00
-sub_08024D00: @ 0x08024D00
+	thumb_func_start PlayGame_Leader
+PlayGame_Leader: @ 0x08024D00
 	push {r4, lr}
 	ldr r4, _08024D40
 	ldr r2, [r4]
@@ -823,7 +823,7 @@ _08024D70:
 	strb r1, [r0]
 	movs r0, #3
 _08024D8A:
-	bl sub_080272D8
+	bl UpdatePickStateQueue
 	ldr r1, [r4]
 	ldr r2, _08024D98
 	adds r1, r1, r2
@@ -833,7 +833,7 @@ _08024D8A:
 _08024D98: .4byte 0x000031CC
 _08024D9C:
 	movs r0, #0
-	bl sub_080272D8
+	bl UpdatePickStateQueue
 	ldr r1, [r4]
 	ldr r3, _08024DAC
 	adds r1, r1, r3
@@ -843,18 +843,18 @@ _08024D9C:
 _08024DAC: .4byte 0x000031CC
 _08024DB0:
 	movs r0, #0xb
-	bl sub_08026008
+	bl SetGameFunc
 _08024DB6:
 	bl sub_080264E4
-	bl sub_08025D10
+	bl HandleSound_Leader
 _08024DBE:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08024D00
+	thumb_func_end PlayGame_Leader
 
-	thumb_func_start sub_08024DC4
-sub_08024DC4: @ 0x08024DC4
+	thumb_func_start PlayGame_Member
+PlayGame_Member: @ 0x08024DC4
 	push {lr}
 	ldr r0, _08024E04
 	ldr r2, [r0]
@@ -952,25 +952,25 @@ _08024E80:
 _08024E88: .4byte 0x000032F8
 _08024E8C:
 	movs r0, #0xb
-	bl sub_08026008
+	bl SetGameFunc
 _08024E92:
-	bl sub_08025E0C
+	bl HandleSound_Member
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08024DC4
+	thumb_func_end PlayGame_Member
 
-	thumb_func_start sub_08024E9C
-sub_08024E9C: @ 0x08024E9C
+	thumb_func_start WaitEndGame_Leader
+WaitEndGame_Leader: @ 0x08024E9C
 	push {r4, r5, lr}
 	bl sub_080264E4
-	bl sub_08025D10
-	bl sub_08026A10
+	bl HandleSound_Leader
+	bl ReadyToEndGame_Leader
 	cmp r0, #1
 	bne _08024EBA
-	bl sub_08027064
+	bl SetMaxBerriesPickedInRow
 	movs r0, #5
-	bl sub_08026008
+	bl SetGameFunc
 	b _08024F18
 _08024EBA:
 	ldr r0, _08024EE8
@@ -1026,17 +1026,17 @@ _08024F18:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08024E9C
+	thumb_func_end WaitEndGame_Leader
 
 	thumb_func_start WaitEndGame_Member
 WaitEndGame_Member: @ 0x08024F20
 	push {lr}
-	bl sub_08025E0C
-	bl sub_08026A50
+	bl HandleSound_Member
+	bl ReadyToEndGame_Member
 	cmp r0, #1
 	bne _08024F34
 	movs r0, #5
-	bl sub_08026008
+	bl SetGameFunc
 _08024F34:
 	pop {r0}
 	bx r0
@@ -1065,8 +1065,8 @@ _08024F5A:
 	bx r1
 	thumb_func_end AllLinkBlocksReceived
 
-	thumb_func_start sub_08024F60
-sub_08024F60: @ 0x08024F60
+	thumb_func_start InitResults_Leader
+InitResults_Leader: @ 0x08024F60
 	push {r4, r5, lr}
 	ldr r5, _08024F78
 	ldr r1, [r5]
@@ -1134,7 +1134,7 @@ _08024FD4:
 	cmp r0, #0
 	beq _08024FEE
 	movs r0, #6
-	bl sub_08026008
+	bl SetGameFunc
 	ldr r0, _08024FF4
 	movs r1, #4
 	bl FadeOutAndPlayNewMapMusic
@@ -1144,10 +1144,10 @@ _08024FEE:
 	bx r0
 	.align 2, 0
 _08024FF4: .4byte 0x0000020B
-	thumb_func_end sub_08024F60
+	thumb_func_end InitResults_Leader
 
-	thumb_func_start sub_08024FF8
-sub_08024FF8: @ 0x08024FF8
+	thumb_func_start InitResults_Member
+InitResults_Member: @ 0x08024FF8
 	push {r4, r5, lr}
 	ldr r5, _08025010
 	ldr r2, [r5]
@@ -1259,7 +1259,7 @@ _080250A4:
 	adds r0, r2, r3
 	strh r1, [r0]
 	movs r0, #6
-	bl sub_08026008
+	bl SetGameFunc
 	ldr r0, _080250E8
 	movs r1, #4
 	bl FadeOutAndPlayNewMapMusic
@@ -1270,10 +1270,10 @@ _080250DE:
 	.align 2, 0
 _080250E4: .4byte 0x0202294C
 _080250E8: .4byte 0x0000020B
-	thumb_func_end sub_08024FF8
+	thumb_func_end InitResults_Member
 
-	thumb_func_start sub_080250EC
-sub_080250EC: @ 0x080250EC
+	thumb_func_start DoResults
+DoResults: @ 0x080250EC
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r1, #1
@@ -1303,8 +1303,8 @@ _08025114: @ jump table
 _08025128:
 	bl sub_0802725C
 	movs r0, #1
-	bl sub_08028714
-	bl sub_08028B28
+	bl SetStatusBarInvisibility
+	bl ResetCloudPos
 	movs r0, #1
 	bl sub_08028BF4
 	movs r0, #2
@@ -1315,7 +1315,7 @@ _08025128:
 	.align 2, 0
 _08025148: .4byte 0x0202294C
 _0802514C:
-	bl sub_0802A464
+	bl IsGfxFuncActive
 	cmp r0, #0
 	bne _0802522E
 	movs r0, #5
@@ -1420,21 +1420,21 @@ _08025210:
 _08025218: .4byte 0x0202294C
 _0802521C: .4byte 0x0202207C
 _08025220:
-	bl sub_0802A464
+	bl IsGfxFuncActive
 	cmp r0, #0
 	bne _0802522E
 	movs r0, #7
-	bl sub_08026008
+	bl SetGameFunc
 _0802522E:
 	add sp, #4
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080250EC
+	thumb_func_end DoResults
 
-	thumb_func_start sub_08025238
-sub_08025238: @ 0x08025238
+	thumb_func_start AskPlayAgain
+AskPlayAgain: @ 0x08025238
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r4, _08025254
@@ -1462,7 +1462,7 @@ _0802525C: @ jump table
 	.4byte _0802532C @ case 6
 	.4byte _08025340 @ case 7
 _0802527C:
-	bl sub_08027508
+	bl GetHighestScore
 	ldr r1, _08025294
 	cmp r0, r1
 	bls _0802528C
@@ -1476,7 +1476,7 @@ _0802528C:
 _08025294: .4byte 0x00000BB7
 _08025298: .4byte 0x0202294C
 _0802529C:
-	bl sub_0802A464
+	bl IsGfxFuncActive
 	cmp r0, #0
 	beq _080252A6
 	b _08025404
@@ -1490,7 +1490,7 @@ _080252A6:
 _080252B4: .4byte 0x0202294C
 _080252B8:
 	bl ResetBerryAndStatusBarSprites
-	bl sub_080270A8
+	bl ResetForPlayAgainPrompt
 	ldr r0, _080252C8
 	ldr r1, [r0]
 	b _080253B0
@@ -1512,7 +1512,7 @@ _080252DE:
 	.align 2, 0
 _080252E4: .4byte 0x0202294C
 _080252E8:
-	bl sub_0802A464
+	bl IsGfxFuncActive
 	cmp r0, #0
 	beq _080252F2
 	b _08025404
@@ -1604,7 +1604,7 @@ _08025386:
 	lsrs r0, r0, #0x18
 	cmp r0, #0x77
 	bls _08025404
-	bl sub_080273C8
+	bl ResetPickState
 	movs r0, #6
 	bl SetGfxFuncById
 	ldr r1, [r4]
@@ -1617,14 +1617,14 @@ _080253B0:
 _080253B8: .4byte 0x0202294C
 _080253BC: .4byte 0x0202207C
 _080253C0:
-	bl sub_08027314
+	bl HandleWaitPlayAgainInput
 	b _08025404
 _080253C6:
 	movs r0, #8
-	bl sub_08026008
+	bl SetGameFunc
 	b _08025404
 _080253CE:
-	bl sub_0802A464
+	bl IsGfxFuncActive
 	cmp r0, #0
 	bne _08025404
 	movs r2, #0
@@ -1650,16 +1650,16 @@ _080253EC:
 	blo _080253EC
 _080253FE:
 	movs r0, #0xa
-	bl sub_08026008
+	bl SetGameFunc
 _08025404:
 	add sp, #4
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08025238
+	thumb_func_end AskPlayAgain
 
-	thumb_func_start sub_0802540C
-sub_0802540C: @ 0x0802540C
+	thumb_func_start EndLink
+EndLink: @ 0x0802540C
 	push {r4, lr}
 	ldr r4, _08025424
 	ldr r0, [r4]
@@ -1683,7 +1683,7 @@ _0802542E:
 	bl SetGfxFuncById
 	b _08025450
 _0802543A:
-	bl sub_0802A464
+	bl IsGfxFuncActive
 	cmp r0, #0
 	bne _08025468
 	b _08025450
@@ -1705,17 +1705,17 @@ _0802545A:
 	cmp r0, #0
 	bne _08025468
 	movs r0, #9
-	bl sub_08026008
+	bl SetGameFunc
 _08025468:
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _08025470: .4byte 0x030031C4
-	thumb_func_end sub_0802540C
+	thumb_func_end EndLink
 
-	thumb_func_start sub_08025474
-sub_08025474: @ 0x08025474
+	thumb_func_start ExitGame
+ExitGame: @ 0x08025474
 	push {r4, lr}
 	sub sp, #4
 	ldr r4, _0802548C
@@ -1755,13 +1755,13 @@ _080254A8:
 	.align 2, 0
 _080254BC: .4byte 0x02037C74
 _080254C0:
-	bl sub_080288AC
-	bl sub_08028510
+	bl FreeBerrySprites
+	bl FreeStatusBar
 	ldr r0, [r4]
 	adds r0, #0x24
 	ldrb r0, [r0]
-	bl sub_08028340
-	bl sub_08028BB0
+	bl FreeDodrioSprites
+	bl FreeCloudSprites
 	ldr r1, _080254EC
 	movs r0, #1
 	str r0, [r1]
@@ -1776,7 +1776,7 @@ _080254E2:
 	.align 2, 0
 _080254EC: .4byte 0x03000DB0
 _080254F0:
-	bl sub_0802A464
+	bl IsGfxFuncActive
 	cmp r0, #0
 	bne _08025514
 	ldr r4, _0802551C
@@ -1796,7 +1796,7 @@ _08025514:
 	bx r0
 	.align 2, 0
 _0802551C: .4byte 0x0202294C
-	thumb_func_end sub_08025474
+	thumb_func_end ExitGame
 
 	thumb_func_start sub_08025520
 sub_08025520: @ 0x08025520
@@ -1876,7 +1876,7 @@ _080255CA:
 _080255D0:
 	ldr r0, _080255DC
 	bl PlayNewMapMusic
-	bl sub_08028B78
+	bl StartCloudMovement
 	b _08025610
 	.align 2, 0
 _080255DC: .4byte 0x0000021E
@@ -1917,8 +1917,8 @@ _08025624:
 	ldrb r0, [r1, #4]
 	bl DestroyTask
 	ldr r0, _0802565C
-	bl sub_08025FE4
-	bl sub_08028D68
+	bl CreateDodrioGameTask
+	bl ResetGfxState
 	ldr r0, [r4]
 	bl InitDodrioGame
 	ldr r0, _08025660
@@ -1930,7 +1930,7 @@ _08025624:
 	movs r1, #1
 	strb r1, [r0]
 _0802564A:
-	bl sub_080271B0
+	bl SetRandomPrize
 	movs r0, #0
 	bl sub_08028BF4
 _08025654:
@@ -1943,8 +1943,8 @@ _0802565C: .4byte 0x08025665
 _08025660: .4byte 0x030031C4
 	thumb_func_end sub_08025520
 
-	thumb_func_start sub_08025664
-sub_08025664: @ 0x08025664
+	thumb_func_start Task_NewGameIntro
+Task_NewGameIntro: @ 0x08025664
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1966,13 +1966,13 @@ _08025684:
 	beq _08025696
 	b _080256A8
 _0802568A:
-	bl sub_0802602C
+	bl SlideTreeBordersOut
 	b _0802569A
 _08025690:
-	bl sub_08028410
+	bl InitStatusBarPos
 	b _0802569E
 _08025696:
-	bl sub_08028554
+	bl DoStatusBarIntro
 _0802569A:
 	cmp r0, #1
 	bne _080256CC
@@ -1989,13 +1989,13 @@ _080256A8:
 	cmp r0, #0
 	beq _080256C0
 	ldr r0, _080256BC
-	bl sub_08025FE4
+	bl CreateDodrioGameTask
 	b _080256C6
 	.align 2, 0
 _080256BC: .4byte 0x08024B15
 _080256C0:
 	ldr r0, _080256D4
-	bl sub_08025FE4
+	bl CreateDodrioGameTask
 _080256C6:
 	adds r0, r5, #0
 	bl DestroyTask
@@ -2005,7 +2005,7 @@ _080256CC:
 	bx r0
 	.align 2, 0
 _080256D4: .4byte 0x08024B4D
-	thumb_func_end sub_08025664
+	thumb_func_end Task_NewGameIntro
 
 	thumb_func_start sub_080256D8
 sub_080256D8: @ 0x080256D8
@@ -2127,8 +2127,8 @@ _080257BC: .4byte 0x0202207C
 _080257C0: .4byte 0x0000318C
 	thumb_func_end sub_080256D8
 
-	thumb_func_start sub_080257C4
-sub_080257C4: @ 0x080257C4
+	thumb_func_start RecvLinkData_Gameplay
+RecvLinkData_Gameplay: @ 0x080257C4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2165,7 +2165,7 @@ sub_080257C4: @ 0x080257C4
 	adds r0, r0, r4
 	str r0, [sp, #0x14]
 	movs r0, #0
-	bl sub_08027E90
+	bl RecvPacket_GameState
 	ldr r1, [r6]
 	ldr r5, _080258B4
 	adds r2, r1, r5
@@ -2193,7 +2193,7 @@ _08025828:
 	ldr r2, _080258A8
 	adds r1, r1, r2
 	adds r0, r5, #0
-	bl sub_08028044
+	bl RecvPacket_PickState
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _08025862
@@ -2233,7 +2233,7 @@ _0802586C:
 	ldrb r4, [r0]
 	cmp r4, #0
 	beq _080258B8
-	bl sub_080115B4
+	bl ClearRecvCommands
 	ldr r0, [r5]
 	adds r0, r0, r6
 	movs r1, #0
@@ -2251,7 +2251,7 @@ _080258B8:
 	ldrb r0, [r0]
 	cmp r0, #0x46
 	bls _080258CA
-	bl sub_080115B4
+	bl ClearRecvCommands
 	ldr r0, [r5]
 	adds r0, r0, r6
 	strb r4, [r0]
@@ -2392,10 +2392,10 @@ _080259BE:
 	.align 2, 0
 _080259CC: .4byte 0x000031D0
 _080259D0: .4byte 0x000031D4
-	thumb_func_end sub_080257C4
+	thumb_func_end RecvLinkData_Gameplay
 
-	thumb_func_start sub_080259D4
-sub_080259D4: @ 0x080259D4
+	thumb_func_start RecvLinkData_ReadyToEnd
+RecvLinkData_ReadyToEnd: @ 0x080259D4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	ldr r5, _08025A98
@@ -2430,7 +2430,7 @@ sub_080259D4: @ 0x080259D4
 	adds r0, r0, r4
 	str r0, [sp, #0x14]
 	movs r0, #0
-	bl sub_08027E90
+	bl RecvPacket_GameState
 	ldr r1, [r5]
 	ldr r7, _08025AAC
 	adds r2, r1, r7
@@ -2445,7 +2445,7 @@ sub_080259D4: @ 0x080259D4
 	bhs _08025A64
 _08025A34:
 	adds r0, r4, #0
-	bl sub_080280A0
+	bl RecvPacket_ReadyToEnd
 	cmp r0, #0
 	beq _08025A5A
 	ldr r0, _08025A98
@@ -2488,7 +2488,7 @@ _08025A64:
 	ldrb r4, [r0]
 	cmp r4, #0
 	beq _08025AB0
-	bl sub_080115B4
+	bl ClearRecvCommands
 	ldr r0, [r5]
 	adds r0, r0, r6
 	movs r1, #0
@@ -2506,7 +2506,7 @@ _08025AB0:
 	ldrb r0, [r0]
 	cmp r0, #0x46
 	bls _08025AC2
-	bl sub_080115B4
+	bl ClearRecvCommands
 	ldr r0, [r5]
 	adds r0, r0, r6
 	strb r4, [r0]
@@ -2516,7 +2516,7 @@ _08025AC2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080259D4
+	thumb_func_end RecvLinkData_ReadyToEnd
 
 	thumb_func_start sub_08025ACC
 sub_08025ACC: @ 0x08025ACC
@@ -2538,11 +2538,11 @@ _08025AE8:
 	beq _08025B0E
 	b _08025B12
 _08025AEE:
-	bl sub_08026978
+	bl AllPlayersReadyToStart
 	adds r4, r0, #0
 	cmp r4, #1
 	bne _08025B12
-	bl sub_080269E8
+	bl ResetReadyToStart
 	ldr r0, [r5]
 	movs r1, #0x8e
 	lsls r1, r1, #1
@@ -2550,10 +2550,10 @@ _08025AEE:
 	str r4, [r0]
 	b _08025B12
 _08025B08:
-	bl sub_080257C4
+	bl RecvLinkData_Gameplay
 	b _08025B12
 _08025B0E:
-	bl sub_080259D4
+	bl RecvLinkData_ReadyToEnd
 _08025B12:
 	pop {r4, r5}
 	pop {r0}
@@ -2699,7 +2699,7 @@ _08025BEC:
 	adds r6, #0xc
 	adds r4, r5, r6
 	str r4, [sp, #0x14]
-	bl sub_08027E90
+	bl RecvPacket_GameState
 	b _08025C88
 	.align 2, 0
 _08025C34: .4byte 0x000031A0
@@ -2739,7 +2739,7 @@ _08025C44:
 	adds r6, #0xc
 	adds r4, r5, r6
 	str r4, [sp, #0x14]
-	bl sub_08027E90
+	bl RecvPacket_GameState
 _08025C88:
 	add sp, #0x18
 	pop {r4, r5, r6}
@@ -2812,8 +2812,8 @@ _08025D08:
 	.align 2, 0
 	thumb_func_end sub_08025CA0
 
-	thumb_func_start sub_08025D10
-sub_08025D10: @ 0x08025D10
+	thumb_func_start HandleSound_Leader
+HandleSound_Leader: @ 0x08025D10
 	push {r4, r5, r6, lr}
 	ldr r6, _08025D48
 	ldr r2, [r6]
@@ -2935,10 +2935,10 @@ _08025E04:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08025D10
+	thumb_func_end HandleSound_Leader
 
-	thumb_func_start sub_08025E0C
-sub_08025E0C: @ 0x08025E0C
+	thumb_func_start HandleSound_Member
+HandleSound_Member: @ 0x08025E0C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3133,7 +3133,7 @@ _08025F88:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08025E0C
+	thumb_func_end HandleSound_Member
 
 	thumb_func_start CB2_DodrioGame
 CB2_DodrioGame: @ 0x08025F94
@@ -3147,8 +3147,8 @@ CB2_DodrioGame: @ 0x08025F94
 	.align 2, 0
 	thumb_func_end CB2_DodrioGame
 
-	thumb_func_start sub_08025FAC
-sub_08025FAC: @ 0x08025FAC
+	thumb_func_start VBlankCB_DodrioGame
+VBlankCB_DodrioGame: @ 0x08025FAC
 	push {lr}
 	bl TransferPlttBuffer
 	bl LoadOam
@@ -3156,7 +3156,7 @@ sub_08025FAC: @ 0x08025FAC
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08025FAC
+	thumb_func_end VBlankCB_DodrioGame
 
 	thumb_func_start InitMonInfo
 InitMonInfo: @ 0x08025FC0
@@ -3182,8 +3182,8 @@ CreateTask_: @ 0x08025FD4
 	.align 2, 0
 	thumb_func_end CreateTask_
 
-	thumb_func_start sub_08025FE4
-sub_08025FE4: @ 0x08025FE4
+	thumb_func_start CreateDodrioGameTask
+CreateDodrioGameTask: @ 0x08025FE4
 	push {lr}
 	movs r1, #1
 	bl CreateTask
@@ -3201,10 +3201,10 @@ sub_08025FE4: @ 0x08025FE4
 	bx r0
 	.align 2, 0
 _08026004: .4byte 0x0202294C
-	thumb_func_end sub_08025FE4
+	thumb_func_end CreateDodrioGameTask
 
-	thumb_func_start sub_08026008
-sub_08026008: @ 0x08026008
+	thumb_func_start SetGameFunc
+SetGameFunc: @ 0x08026008
 	push {r4, lr}
 	ldr r2, _08026028
 	ldr r1, [r2]
@@ -3222,10 +3222,10 @@ sub_08026008: @ 0x08026008
 	bx r0
 	.align 2, 0
 _08026028: .4byte 0x0202294C
-	thumb_func_end sub_08026008
+	thumb_func_end SetGameFunc
 
-	thumb_func_start sub_0802602C
-sub_0802602C: @ 0x0802602C
+	thumb_func_start SlideTreeBordersOut
+SlideTreeBordersOut: @ 0x0802602C
 	push {r4, lr}
 	ldr r3, _08026060
 	ldr r1, [r3]
@@ -3272,10 +3272,10 @@ _08026082:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0802602C
+	thumb_func_end SlideTreeBordersOut
 
-	thumb_func_start sub_08026088
-sub_08026088: @ 0x08026088
+	thumb_func_start InitFirstWaveOfBerries
+InitFirstWaveOfBerries: @ 0x08026088
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3326,10 +3326,10 @@ _080260D4:
 _080260E0: .4byte 0x0202294C
 _080260E4: .4byte 0x000032E0
 _080260E8: .4byte 0x000032EB
-	thumb_func_end sub_08026088
+	thumb_func_end InitFirstWaveOfBerries
 
-	thumb_func_start sub_080260EC
-sub_080260EC: @ 0x080260EC
+	thumb_func_start HandlePickBerries
+HandlePickBerries: @ 0x080260EC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3411,7 +3411,7 @@ _0802615E:
 	ldrb r1, [r0]
 	adds r0, r6, #0
 	adds r2, r5, #0
-	bl sub_080263FC
+	bl TryPickBerry
 	cmp r0, #1
 	bne _080261D8
 	movs r2, #0
@@ -3500,7 +3500,7 @@ _08026218:
 	b _080263CA
 _08026230:
 	adds r0, r5, #0
-	bl sub_08026B4C
+	bl GetPlayerIdAtColumn
 	mov r1, sb
 	ldr r4, [r1]
 	lsls r0, r0, #0x18
@@ -3667,11 +3667,11 @@ _08026316:
 	movs r0, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_08026CDC
+	bl IncrementBerryResult
 	movs r0, #1
-	bl sub_08026FF4
+	bl UpdateBerriesPickedInRow
 	adds r0, r4, #0
-	bl sub_08026ADC
+	bl TryIncrementDifficulty
 	mov r1, sb
 	ldr r0, [r1]
 	adds r1, r0, #0
@@ -3725,10 +3725,10 @@ _080263EC: .4byte 0x000032EB
 _080263F0: .4byte 0x000031D0
 _080263F4: .4byte 0x000031D4
 _080263F8: .4byte 0x000032E0
-	thumb_func_end sub_080260EC
+	thumb_func_end HandlePickBerries
 
-	thumb_func_start sub_080263FC
-sub_080263FC: @ 0x080263FC
+	thumb_func_start TryPickBerry
+TryPickBerry: @ 0x080263FC
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3847,7 +3847,7 @@ _080264D4:
 	.align 2, 0
 _080264DC: .4byte sDodrioBerryPickingHeadToColumnMap
 _080264E0: .4byte 0x000031D4
-	thumb_func_end sub_080263FC
+	thumb_func_end TryPickBerry
 
 	thumb_func_start sub_080264E4
 sub_080264E4: @ 0x080264E4
@@ -3956,9 +3956,9 @@ _080265A6:
 	movs r0, #3
 	adds r1, r5, #0
 	movs r2, #0
-	bl sub_08026CDC
+	bl IncrementBerryResult
 	movs r0, #0
-	bl sub_08026FF4
+	bl UpdateBerriesPickedInRow
 	b _08026724
 	.align 2, 0
 _080265B8: .4byte 0x0202294C
@@ -3966,7 +3966,7 @@ _080265BC: .4byte 0x000032EB
 _080265C0: .4byte 0x000032E0
 _080265C4:
 	adds r0, r5, #0
-	bl sub_08026B4C
+	bl GetPlayerIdAtColumn
 	mov r2, r8
 	ldr r7, [r2]
 	lsls r0, r0, #0x18
@@ -4013,7 +4013,7 @@ _080265EA:
 	adds r0, r0, r5
 	strb r3, [r0]
 _08026624:
-	bl sub_080260EC
+	bl HandlePickBerries
 	b _08026724
 	.align 2, 0
 _0802662C: .4byte sDodrioBerryPickingBerryFallDelays
@@ -4064,11 +4064,11 @@ _08026634:
 	movs r1, #1
 	strb r1, [r0]
 	adds r0, r5, #0
-	bl sub_08026B4C
+	bl GetPlayerIdAtColumn
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, r5, #0
-	bl sub_08026B70
+	bl GetNewBerryId
 	ldr r2, _080266B0
 	adds r1, r4, r2
 	adds r1, r1, r5
@@ -4127,11 +4127,11 @@ _080266B4:
 	ldrb r0, [r4]
 	strb r0, [r1]
 	adds r0, r5, #0
-	bl sub_08026B4C
+	bl GetPlayerIdAtColumn
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, r5, #0
-	bl sub_08026B70
+	bl GetNewBerryId
 	strb r0, [r4]
 _08026724:
 	adds r0, r5, #1
@@ -4154,8 +4154,8 @@ _08026734:
 _08026744: .4byte 0x000032EB
 	thumb_func_end sub_080264E4
 
-	thumb_func_start sub_08026748
-sub_08026748: @ 0x08026748
+	thumb_func_start UpdateBerrySprites
+UpdateBerrySprites: @ 0x08026748
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4206,7 +4206,7 @@ _08026768:
 	beq _080267BC
 	adds r0, r6, #0
 	movs r1, #0
-	bl sub_08028924
+	bl SetBerryInvisibility
 	b _080267C4
 	.align 2, 0
 _080267B0: .4byte 0x0202294C
@@ -4215,7 +4215,7 @@ _080267B8: .4byte 0x000031A0
 _080267BC:
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08028924
+	bl SetBerryInvisibility
 _080267C4:
 	adds r0, r7, #0
 	adds r0, #0x1f
@@ -4231,7 +4231,7 @@ _080267C4:
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	adds r0, r6, #0
-	bl sub_080289D0
+	bl SetBerryAnim
 	ldrb r1, [r5]
 	lsls r1, r1, #0x19
 	movs r0, #0xff
@@ -4249,7 +4249,7 @@ _080267F0:
 	strb r0, [r5]
 	adds r0, r6, #0
 	movs r1, #6
-	bl sub_080289D0
+	bl SetBerryAnim
 	ldrb r1, [r5]
 	lsls r1, r1, #0x19
 	movs r2, #0xff
@@ -4258,17 +4258,17 @@ _080267F0:
 _08026812:
 	lsrs r1, r1, #0x18
 	adds r0, r6, #0
-	bl sub_080289A8
+	bl SetBerryYPos
 	b _08026830
 _0802681C:
 	ldrb r1, [r3]
 	adds r0, r6, #0
-	bl sub_080289D0
+	bl SetBerryAnim
 	ldrb r1, [r5]
 	lsls r1, r1, #0x19
 	lsrs r1, r1, #0x18
 	adds r0, r6, #0
-	bl sub_080289A8
+	bl SetBerryYPos
 _08026830:
 	adds r0, r6, #1
 	lsls r0, r0, #0x18
@@ -4283,10 +4283,10 @@ _0802683A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08026748
+	thumb_func_end UpdateBerrySprites
 
-	thumb_func_start sub_08026848
-sub_08026848: @ 0x08026848
+	thumb_func_start UpdateAllDodrioAnims
+UpdateAllDodrioAnims: @ 0x08026848
 	push {r4, r5, r6, lr}
 	ldr r1, _08026880
 	ldr r0, [r1]
@@ -4306,7 +4306,7 @@ _0802685A:
 	adds r0, r0, r1
 	ldrb r1, [r0]
 	adds r0, r4, #0
-	bl sub_080283E0
+	bl SetDodrioAnim
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -4319,10 +4319,10 @@ _0802687A:
 	.align 2, 0
 _08026880: .4byte 0x0202294C
 _08026884: .4byte 0x000031CC
-	thumb_func_end sub_08026848
+	thumb_func_end UpdateAllDodrioAnims
 
-	thumb_func_start sub_08026888
-sub_08026888: @ 0x08026888
+	thumb_func_start SetAllDodrioDisabled
+SetAllDodrioDisabled: @ 0x08026888
 	push {r4, r5, lr}
 	ldr r0, _080268B0
 	ldr r0, [r0]
@@ -4334,7 +4334,7 @@ sub_08026888: @ 0x08026888
 _08026898:
 	adds r0, r4, #0
 	movs r1, #4
-	bl sub_080283E0
+	bl SetDodrioAnim
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -4346,30 +4346,30 @@ _080268AA:
 	bx r0
 	.align 2, 0
 _080268B0: .4byte 0x0202294C
-	thumb_func_end sub_08026888
+	thumb_func_end SetAllDodrioDisabled
 
 	thumb_func_start sub_080268B4
 sub_080268B4: @ 0x080268B4
 	push {lr}
-	bl sub_08026748
+	bl UpdateBerrySprites
 	ldr r0, _080268CC
 	ldr r0, [r0]
 	adds r0, #0x40
 	ldrb r0, [r0]
 	cmp r0, #9
 	bls _080268D0
-	bl sub_08026888
+	bl SetAllDodrioDisabled
 	b _080268D4
 	.align 2, 0
 _080268CC: .4byte 0x0202294C
 _080268D0:
-	bl sub_08026848
+	bl UpdateAllDodrioAnims
 _080268D4:
 	ldr r0, _080268E4
 	ldr r0, [r0]
 	adds r0, #0x40
 	ldrb r0, [r0]
-	bl sub_08028600
+	bl UpdateStatusBarAnim
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -4379,25 +4379,25 @@ _080268E4: .4byte 0x0202294C
 	thumb_func_start sub_080268E8
 sub_080268E8: @ 0x080268E8
 	push {lr}
-	bl sub_08026748
+	bl UpdateBerrySprites
 	ldr r0, _08026900
 	ldr r0, [r0]
 	adds r0, #0x40
 	ldrb r0, [r0]
 	cmp r0, #9
 	bls _08026904
-	bl sub_08026888
+	bl SetAllDodrioDisabled
 	b _08026908
 	.align 2, 0
 _08026900: .4byte 0x0202294C
 _08026904:
-	bl sub_08026848
+	bl UpdateAllDodrioAnims
 _08026908:
 	ldr r0, _08026918
 	ldr r0, [r0]
 	adds r0, #0x40
 	ldrb r0, [r0]
-	bl sub_08028600
+	bl UpdateStatusBarAnim
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -4457,8 +4457,8 @@ _08026974:
 	bx r0
 	thumb_func_end GetActiveBerryColumns
 
-	thumb_func_start sub_08026978
-sub_08026978: @ 0x08026978
+	thumb_func_start AllPlayersReadyToStart
+AllPlayersReadyToStart: @ 0x08026978
 	push {r4, r5, r6, lr}
 	ldr r1, _080269D0
 	ldr r0, [r1]
@@ -4478,7 +4478,7 @@ _0802698A:
 	cmp r0, #0
 	bne _080269AC
 	adds r0, r4, #0
-	bl sub_08027B28
+	bl RecvPacket_ReadyToStart
 	ldr r1, [r6]
 	movs r2, #0xac
 	lsls r2, r2, #1
@@ -4520,10 +4520,10 @@ _080269E0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08026978
+	thumb_func_end AllPlayersReadyToStart
 
-	thumb_func_start sub_080269E8
-sub_080269E8: @ 0x080269E8
+	thumb_func_start ResetReadyToStart
+ResetReadyToStart: @ 0x080269E8
 	push {r4, lr}
 	movs r1, #0
 	ldr r4, _08026A0C
@@ -4545,10 +4545,10 @@ _080269F4:
 	bx r0
 	.align 2, 0
 _08026A0C: .4byte 0x0202294C
-	thumb_func_end sub_080269E8
+	thumb_func_end ResetReadyToStart
 
-	thumb_func_start sub_08026A10
-sub_08026A10: @ 0x08026A10
+	thumb_func_start ReadyToEndGame_Leader
+ReadyToEndGame_Leader: @ 0x08026A10
 	push {r4, lr}
 	ldr r3, _08026A44
 	ldr r1, [r3]
@@ -4582,10 +4582,10 @@ _08026A4A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08026A10
+	thumb_func_end ReadyToEndGame_Leader
 
-	thumb_func_start sub_08026A50
-sub_08026A50: @ 0x08026A50
+	thumb_func_start ReadyToEndGame_Member
+ReadyToEndGame_Member: @ 0x08026A50
 	push {r4, r5, r6, lr}
 	ldr r4, _08026AC8
 	ldr r1, [r4]
@@ -4658,10 +4658,10 @@ _08026AD6:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08026A50
+	thumb_func_end ReadyToEndGame_Member
 
-	thumb_func_start sub_08026ADC
-sub_08026ADC: @ 0x08026ADC
+	thumb_func_start TryIncrementDifficulty
+TryIncrementDifficulty: @ 0x08026ADC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4715,10 +4715,10 @@ _08026B36:
 	.align 2, 0
 _08026B44: .4byte sDodrioBerryPickingDifficultyThresholds
 _08026B48: .4byte 0x0202294C
-	thumb_func_end sub_08026ADC
+	thumb_func_end TryIncrementDifficulty
 
-	thumb_func_start sub_08026B4C
-sub_08026B4C: @ 0x08026B4C
+	thumb_func_start GetPlayerIdAtColumn
+GetPlayerIdAtColumn: @ 0x08026B4C
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r3, _08026B68
@@ -4736,10 +4736,10 @@ sub_08026B4C: @ 0x08026B4C
 	.align 2, 0
 _08026B68: .4byte sDodrioBerryPickingPlayerIdAtColumn
 _08026B6C: .4byte 0x0202294C
-	thumb_func_end sub_08026B4C
+	thumb_func_end GetPlayerIdAtColumn
 
-	thumb_func_start sub_08026B70
-sub_08026B70: @ 0x08026B70
+	thumb_func_start GetNewBerryId
+GetNewBerryId: @ 0x08026B70
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4839,7 +4839,7 @@ _08026C1A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08026B70
+	thumb_func_end GetNewBerryId
 
 	thumb_func_start sub_08026C30
 sub_08026C30: @ 0x08026C30
@@ -4939,8 +4939,8 @@ _08026CD4:
 	.align 2, 0
 	thumb_func_end IsTotalBerriesMissedOver10
 
-	thumb_func_start sub_08026CDC
-sub_08026CDC: @ 0x08026CDC
+	thumb_func_start IncrementBerryResult
+IncrementBerryResult: @ 0x08026CDC
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -5347,10 +5347,10 @@ _08026FEC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08026CDC
+	thumb_func_end IncrementBerryResult
 
-	thumb_func_start sub_08026FF4
-sub_08026FF4: @ 0x08026FF4
+	thumb_func_start UpdateBerriesPickedInRow
+UpdateBerriesPickedInRow: @ 0x08026FF4
 	push {r4, r5, lr}
 	adds r1, r0, #0
 	ldr r4, _08027038
@@ -5410,10 +5410,10 @@ _0802705E:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08026FF4
+	thumb_func_end UpdateBerriesPickedInRow
 
-	thumb_func_start sub_08027064
-sub_08027064: @ 0x08027064
+	thumb_func_start SetMaxBerriesPickedInRow
+SetMaxBerriesPickedInRow: @ 0x08027064
 	push {r4, r5, lr}
 	movs r3, #0
 	ldr r2, _080270A4
@@ -5449,10 +5449,10 @@ _0802709C:
 	bx r0
 	.align 2, 0
 _080270A4: .4byte 0x0202294C
-	thumb_func_end sub_08027064
+	thumb_func_end SetMaxBerriesPickedInRow
 
-	thumb_func_start sub_080270A8
-sub_080270A8: @ 0x080270A8
+	thumb_func_start ResetForPlayAgainPrompt
+ResetForPlayAgainPrompt: @ 0x080270A8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5563,8 +5563,8 @@ _080270D0:
 	strh r2, [r3]
 	adds r0, #0x40
 	strb r1, [r0]
-	bl sub_08026848
-	bl sub_08026748
+	bl UpdateAllDodrioAnims
+	bl UpdateBerrySprites
 	pop {r3, r4, r5}
 	mov r8, r3
 	mov sb, r4
@@ -5579,10 +5579,10 @@ _080271A0: .4byte 0x000031CC
 _080271A4: .4byte 0x000031D0
 _080271A8: .4byte 0x00003308
 _080271AC: .4byte 0x0000330C
-	thumb_func_end sub_080270A8
+	thumb_func_end ResetForPlayAgainPrompt
 
-	thumb_func_start sub_080271B0
-sub_080271B0: @ 0x080271B0
+	thumb_func_start SetRandomPrize
+SetRandomPrize: @ 0x080271B0
 	push {r4, r5, lr}
 	movs r4, #0
 	ldr r0, _080271C8
@@ -5637,10 +5637,10 @@ _080271F6:
 	.align 2, 0
 _08027214: .4byte 0x0202294C
 _08027218: .4byte sDodrioBerryPickingPrizeBerryIds
-	thumb_func_end sub_080271B0
+	thumb_func_end SetRandomPrize
 
-	thumb_func_start sub_0802721C
-sub_0802721C: @ 0x0802721C
+	thumb_func_start GetBerriesPicked
+GetBerriesPicked: @ 0x0802721C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5672,7 +5672,7 @@ _0802724E:
 	.align 2, 0
 _08027254: .4byte 0x0202294C
 _08027258: .4byte 0x0000270F
-	thumb_func_end sub_0802721C
+	thumb_func_end GetBerriesPicked
 
 	thumb_func_start sub_0802725C
 sub_0802725C: @ 0x0802725C
@@ -5681,14 +5681,14 @@ sub_0802725C: @ 0x0802725C
 	ldr r0, [r5]
 	adds r0, #0x28
 	ldrb r0, [r0]
-	bl sub_0802721C
+	bl GetBerriesPicked
 	ldr r1, _080272C8
 	bl Min
 	adds r4, r0, #0
 	ldr r0, [r5]
 	adds r0, #0x28
 	ldrb r0, [r0]
-	bl sub_08027480
+	bl GetScore
 	ldr r1, _080272CC
 	bl Min
 	adds r2, r0, #0
@@ -5735,8 +5735,8 @@ _080272D0: .4byte 0x03005AF0
 _080272D4: .4byte 0x00000212
 	thumb_func_end sub_0802725C
 
-	thumb_func_start sub_080272D8
-sub_080272D8: @ 0x080272D8
+	thumb_func_start UpdatePickStateQueue
+UpdatePickStateQueue: @ 0x080272D8
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -5768,10 +5768,10 @@ _080272EC:
 	bx r1
 	.align 2, 0
 _08027310: .4byte 0x0202294C
-	thumb_func_end sub_080272D8
+	thumb_func_end UpdatePickStateQueue
 
-	thumb_func_start sub_08027314
-sub_08027314: @ 0x08027314
+	thumb_func_start HandleWaitPlayAgainInput
+HandleWaitPlayAgainInput: @ 0x08027314
 	push {r4, lr}
 	ldr r4, _08027348
 	ldr r3, [r4]
@@ -5864,10 +5864,10 @@ _080273C0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08027314
+	thumb_func_end HandleWaitPlayAgainInput
 
-	thumb_func_start sub_080273C8
-sub_080273C8: @ 0x080273C8
+	thumb_func_start ResetPickState
+ResetPickState: @ 0x080273C8
 	ldr r0, _080273E4
 	ldr r1, [r0]
 	adds r0, r1, #0
@@ -5885,7 +5885,7 @@ sub_080273C8: @ 0x080273C8
 	.align 2, 0
 _080273E4: .4byte 0x0202294C
 _080273E8: .4byte 0x000031CC
-	thumb_func_end sub_080273C8
+	thumb_func_end ResetPickState
 
 	thumb_func_start sub_080273EC
 sub_080273EC: @ 0x080273EC
@@ -5919,8 +5919,8 @@ sub_08027410: @ 0x08027410
 _0802741C: .4byte 0x0202294C
 	thumb_func_end sub_08027410
 
-	thumb_func_start sub_08027420
-sub_08027420: @ 0x08027420
+	thumb_func_start GetPlayerName
+GetPlayerName: @ 0x08027420
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -5951,10 +5951,10 @@ _08027454:
 	bx r1
 	.align 2, 0
 _0802745C: .4byte 0x020226A8
-	thumb_func_end sub_08027420
+	thumb_func_end GetPlayerName
 
-	thumb_func_start sub_08027460
-sub_08027460: @ 0x08027460
+	thumb_func_start GetBerryResult
+GetBerryResult: @ 0x08027460
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -5971,10 +5971,10 @@ sub_08027460: @ 0x08027460
 	bx lr
 	.align 2, 0
 _0802747C: .4byte 0x0202294C
-	thumb_func_end sub_08027460
+	thumb_func_end GetBerryResult
 
-	thumb_func_start sub_08027480
-sub_08027480: @ 0x08027480
+	thumb_func_start GetScore
+GetScore: @ 0x08027480
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6045,24 +6045,24 @@ _080274F6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08027480
+	thumb_func_end GetScore
 
-	thumb_func_start sub_08027508
-sub_08027508: @ 0x08027508
+	thumb_func_start GetHighestScore
+GetHighestScore: @ 0x08027508
 	push {r4, r5, r6, lr}
 	ldr r0, _08027544
 	ldr r0, [r0]
 	adds r0, #0x24
 	ldrb r6, [r0]
 	movs r0, #0
-	bl sub_08027480
+	bl GetScore
 	adds r5, r0, #0
 	movs r4, #1
 	cmp r4, r6
 	bhs _08027536
 _08027520:
 	adds r0, r4, #0
-	bl sub_08027480
+	bl GetScore
 	cmp r0, r5
 	bls _0802752C
 	adds r5, r0, #0
@@ -6082,10 +6082,10 @@ _08027536:
 	.align 2, 0
 _08027544: .4byte 0x0202294C
 _08027548: .4byte 0x000F4236
-	thumb_func_end sub_08027508
+	thumb_func_end GetHighestScore
 
-	thumb_func_start sub_0802754C
-sub_0802754C: @ 0x0802754C
+	thumb_func_start GetHighestBerryResult
+GetHighestBerryResult: @ 0x0802754C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	ldr r1, _0802758C
@@ -6123,10 +6123,10 @@ _08027584:
 	bx r1
 	.align 2, 0
 _0802758C: .4byte 0x0202294C
-	thumb_func_end sub_0802754C
+	thumb_func_end GetHighestBerryResult
 
-	thumb_func_start sub_08027590
-sub_08027590: @ 0x08027590
+	thumb_func_start GetScoreByRanking
+GetScoreByRanking: @ 0x08027590
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	lsls r0, r0, #0x18
@@ -6141,7 +6141,7 @@ sub_08027590: @ 0x08027590
 	bhs _080275BE
 _080275A8:
 	adds r0, r4, #0
-	bl sub_08027480
+	bl GetScore
 	lsls r1, r4, #2
 	add r1, sp
 	str r0, [r1]
@@ -6194,10 +6194,10 @@ _080275F8:
 	bx r1
 	.align 2, 0
 _08027608: .4byte 0x0202294C
-	thumb_func_end sub_08027590
+	thumb_func_end GetScoreByRanking
 
-	thumb_func_start sub_0802760C
-sub_0802760C: @ 0x0802760C
+	thumb_func_start SetScoreResults
+SetScoreResults: @ 0x0802760C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6211,8 +6211,8 @@ sub_0802760C: @ 0x0802760C
 	ldr r0, [r6]
 	adds r0, #0x24
 	ldrb r5, [r0]
-	bl sub_08027508
-	bl sub_08027508
+	bl GetHighestScore
+	bl GetHighestScore
 	cmp r0, #0
 	bne _08027660
 	movs r4, #0
@@ -6245,7 +6245,7 @@ _08027660:
 	bhs _0802768A
 _08027666:
 	adds r0, r4, #0
-	bl sub_08027480
+	bl GetScore
 	ldr r1, _080276F8
 	bl Min
 	ldr r1, _080276EC
@@ -6262,7 +6262,7 @@ _08027666:
 	blo _08027666
 _0802768A:
 	mov r0, sl
-	bl sub_08027590
+	bl GetScoreByRanking
 	adds r6, r0, #0
 	mov r3, r8
 	movs r4, #0
@@ -6317,10 +6317,10 @@ _080276EC: .4byte 0x0202294C
 _080276F0: .4byte 0x00003308
 _080276F4: .4byte 0x0000330C
 _080276F8: .4byte 0x000F4236
-	thumb_func_end sub_0802760C
+	thumb_func_end SetScoreResults
 
-	thumb_func_start sub_080276FC
-sub_080276FC: @ 0x080276FC
+	thumb_func_start GetScoreResults
+GetScoreResults: @ 0x080276FC
 	lsls r1, r1, #0x18
 	ldr r2, _08027714
 	ldr r2, [r2]
@@ -6336,10 +6336,10 @@ sub_080276FC: @ 0x080276FC
 	.align 2, 0
 _08027714: .4byte 0x0202294C
 _08027718: .4byte 0x00003308
-	thumb_func_end sub_080276FC
+	thumb_func_end GetScoreResults
 
-	thumb_func_start sub_0802771C
-sub_0802771C: @ 0x0802771C
+	thumb_func_start GetScoreRanking
+GetScoreRanking: @ 0x0802771C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	lsls r0, r0, #0x18
@@ -6358,7 +6358,7 @@ sub_0802771C: @ 0x0802771C
 	bhs _08027754
 _0802773E:
 	adds r0, r4, #0
-	bl sub_08027480
+	bl GetScore
 	lsls r1, r4, #2
 	add r1, sp
 	str r0, [r1]
@@ -6396,10 +6396,10 @@ _08027770:
 	bx r1
 	.align 2, 0
 _08027784: .4byte 0x0202294C
-	thumb_func_end sub_0802771C
+	thumb_func_end GetScoreRanking
 
-	thumb_func_start sub_08027788
-sub_08027788: @ 0x08027788
+	thumb_func_start TryGivePrize
+TryGivePrize: @ 0x08027788
 	push {r4, r5, r6, lr}
 	ldr r0, _080277B0
 	ldr r0, [r0]
@@ -6410,9 +6410,9 @@ sub_08027788: @ 0x08027788
 	lsrs r5, r0, #0x10
 	adds r6, r5, #0
 	adds r0, r4, #0
-	bl sub_08027480
+	bl GetScore
 	adds r4, r0, #0
-	bl sub_08027508
+	bl GetHighestScore
 	cmp r4, r0
 	beq _080277B4
 	movs r0, #3
@@ -6446,7 +6446,7 @@ _080277E2:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08027788
+	thumb_func_end TryGivePrize
 
 	thumb_func_start IncrementWithLimit
 IncrementWithLimit: @ 0x080277E8
@@ -6488,8 +6488,8 @@ sub_08027808: @ 0x08027808
 _08027818: .4byte 0x0202294C
 	thumb_func_end sub_08027808
 
-	thumb_func_start sub_0802781C
-sub_0802781C: @ 0x0802781C
+	thumb_func_start IsDodrioInParty
+IsDodrioInParty: @ 0x0802781C
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	ldr r6, _0802784C
@@ -6528,7 +6528,7 @@ _08027860:
 	bx r0
 	.align 2, 0
 _08027868: .4byte 0x02037290
-	thumb_func_end sub_0802781C
+	thumb_func_end IsDodrioInParty
 
 	thumb_func_start ShowDodrioBerryPickingRecords
 ShowDodrioBerryPickingRecords: @ 0x0802786C
@@ -6759,8 +6759,8 @@ _08027A44: .4byte sDodrioBerryPickingRecordTextYCoords
 _08027A48: .4byte sDodrioBerryPickingRecordNumYCoords
 	thumb_func_end sub_0802792C
 
-	thumb_func_start sub_08027A4C
-sub_08027A4C: @ 0x08027A4C
+	thumb_func_start Debug_UpdateNumPlayers
+Debug_UpdateNumPlayers: @ 0x08027A4C
 	push {lr}
 	bl GetLinkPlayerCount
 	ldr r1, _08027A60
@@ -6771,10 +6771,10 @@ sub_08027A4C: @ 0x08027A4C
 	bx r0
 	.align 2, 0
 _08027A60: .4byte 0x0202294C
-	thumb_func_end sub_08027A4C
+	thumb_func_end Debug_UpdateNumPlayers
 
-	thumb_func_start sub_08027A64
-sub_08027A64: @ 0x08027A64
+	thumb_func_start Debug_SetPlayerNamesAndResults
+Debug_SetPlayerNamesAndResults: @ 0x08027A64
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _08027AEC
 	ldr r0, [r0]
@@ -6852,7 +6852,7 @@ _08027AEC: .4byte 0x0202294C
 _08027AF0: .4byte 0x082CB41C
 _08027AF4: .4byte 0x020226A8
 _08027AF8: .4byte sDodrioBerryPickingDebugBerryResults
-	thumb_func_end sub_08027A64
+	thumb_func_end Debug_SetPlayerNamesAndResults
 
 	thumb_func_start SendPacket_ReadyToStart
 SendPacket_ReadyToStart: @ 0x08027AFC
@@ -6879,8 +6879,8 @@ SendPacket_ReadyToStart: @ 0x08027AFC
 _08027B24: .4byte 0xFFFFFF00
 	thumb_func_end SendPacket_ReadyToStart
 
-	thumb_func_start sub_08027B28
-sub_08027B28: @ 0x08027B28
+	thumb_func_start RecvPacket_ReadyToStart
+RecvPacket_ReadyToStart: @ 0x08027B28
 	push {lr}
 	adds r2, r0, #0
 	ldr r3, _08027B50
@@ -6909,7 +6909,7 @@ _08027B56:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08027B28
+	thumb_func_end RecvPacket_ReadyToStart
 
 	thumb_func_start SendPacket_GameState
 SendPacket_GameState: @ 0x08027B5C
@@ -7324,8 +7324,8 @@ SendPacket_GameState: @ 0x08027B5C
 	bx r0
 	thumb_func_end SendPacket_GameState
 
-	thumb_func_start sub_08027E90
-sub_08027E90: @ 0x08027E90
+	thumb_func_start RecvPacket_GameState
+RecvPacket_GameState: @ 0x08027E90
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -7525,7 +7525,7 @@ _0802800A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08027E90
+	thumb_func_end RecvPacket_GameState
 
 	thumb_func_start SendPacket_PickState
 SendPacket_PickState: @ 0x08028018
@@ -7552,8 +7552,8 @@ SendPacket_PickState: @ 0x08028018
 _08028040: .4byte 0xFFFFFF00
 	thumb_func_end SendPacket_PickState
 
-	thumb_func_start sub_08028044
-sub_08028044: @ 0x08028044
+	thumb_func_start RecvPacket_PickState
+RecvPacket_PickState: @ 0x08028044
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r4, r1, #0
@@ -7585,7 +7585,7 @@ _08028076:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08028044
+	thumb_func_end RecvPacket_PickState
 
 	thumb_func_start SendPacket_ReadyToEnd
 SendPacket_ReadyToEnd: @ 0x0802807C
@@ -7607,8 +7607,8 @@ SendPacket_ReadyToEnd: @ 0x0802807C
 _0802809C: .4byte 0xFFFFFF00
 	thumb_func_end SendPacket_ReadyToEnd
 
-	thumb_func_start sub_080280A0
-sub_080280A0: @ 0x080280A0
+	thumb_func_start RecvPacket_ReadyToEnd
+RecvPacket_ReadyToEnd: @ 0x080280A0
 	push {lr}
 	adds r2, r0, #0
 	ldr r3, _080280C8
@@ -7637,7 +7637,7 @@ _080280CE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080280A0
+	thumb_func_end RecvPacket_ReadyToEnd
 
 	thumb_func_start LoadDodrioGfx
 LoadDodrioGfx: @ 0x080280D4
@@ -7684,8 +7684,8 @@ _0802812C: .4byte sDodrioBerryPickingShinySpritePalette
 _08028130: .4byte gDodrioBerryPickingData_082CD148
 	thumb_func_end LoadDodrioGfx
 
-	thumb_func_start sub_08028134
-sub_08028134: @ 0x08028134
+	thumb_func_start CreateDodrioSprite
+CreateDodrioSprite: @ 0x08028134
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -7743,7 +7743,7 @@ sub_08028134: @ 0x08028134
 	strh r0, [r1]
 	movs r0, #1
 	mov r1, r8
-	bl sub_08028380
+	bl SetDodrioInvisibility
 	add sp, #0x30
 	pop {r3}
 	mov r8, r3
@@ -7756,7 +7756,7 @@ _080281C4: .4byte gDodrioBerryPickingData_082CEAB4
 _080281C8: .4byte gDummySpriteAffineAnimTable
 _080281CC: .4byte 0x080281D5
 _080281D0: .4byte 0x02022950
-	thumb_func_end sub_08028134
+	thumb_func_end CreateDodrioSprite
 
 	thumb_func_start SpriteCB_Dodrio
 SpriteCB_Dodrio: @ 0x080281D4
@@ -7949,15 +7949,15 @@ _0802832A:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, r4, #0
-	bl sub_080283E0
+	bl SetDodrioAnim
 	movs r0, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 	thumb_func_end DoDodrioIntroAnim
 
-	thumb_func_start sub_08028340
-sub_08028340: @ 0x08028340
+	thumb_func_start FreeDodrioSprites
+FreeDodrioSprites: @ 0x08028340
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -7991,10 +7991,10 @@ _08028372:
 	.align 2, 0
 _08028378: .4byte 0x02022950
 _0802837C: .4byte 0x020205AC
-	thumb_func_end sub_08028340
+	thumb_func_end FreeDodrioSprites
 
-	thumb_func_start sub_08028380
-sub_08028380: @ 0x08028380
+	thumb_func_start SetDodrioInvisibility
+SetDodrioInvisibility: @ 0x08028380
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -8022,7 +8022,7 @@ sub_08028380: @ 0x08028380
 	.align 2, 0
 _080283B0: .4byte 0x020205AC
 _080283B4: .4byte 0x02022950
-	thumb_func_end sub_08028380
+	thumb_func_end SetDodrioInvisibility
 
 	thumb_func_start SetAllDodrioInvisibility
 SetAllDodrioInvisibility: @ 0x080283B8
@@ -8037,7 +8037,7 @@ SetAllDodrioInvisibility: @ 0x080283B8
 _080283C8:
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_08028380
+	bl SetDodrioInvisibility
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -8049,8 +8049,8 @@ _080283DA:
 	bx r0
 	thumb_func_end SetAllDodrioInvisibility
 
-	thumb_func_start sub_080283E0
-sub_080283E0: @ 0x080283E0
+	thumb_func_start SetDodrioAnim
+SetDodrioAnim: @ 0x080283E0
 	push {lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -8071,7 +8071,7 @@ sub_080283E0: @ 0x080283E0
 	.align 2, 0
 _08028404: .4byte 0x02022950
 _08028408: .4byte 0x020205AC
-	thumb_func_end sub_080283E0
+	thumb_func_end SetDodrioAnim
 
 	thumb_func_start nullsub_15
 nullsub_15: @ 0x0802840C
@@ -8079,8 +8079,8 @@ nullsub_15: @ 0x0802840C
 	.align 2, 0
 	thumb_func_end nullsub_15
 
-	thumb_func_start sub_08028410
-sub_08028410: @ 0x08028410
+	thumb_func_start InitStatusBarPos
+InitStatusBarPos: @ 0x08028410
 	push {r4, r5, r6, r7, lr}
 	movs r4, #0
 	ldr r0, _08028458
@@ -8121,10 +8121,10 @@ _0802841C:
 	.align 2, 0
 _08028458: .4byte 0x020205AC
 _0802845C: .4byte 0x020229A8
-	thumb_func_end sub_08028410
+	thumb_func_end InitStatusBarPos
 
-	thumb_func_start sub_08028460
-sub_08028460: @ 0x08028460
+	thumb_func_start CreateStatusBarSprites
+CreateStatusBarSprites: @ 0x08028460
 	push {r4, r5, r6, lr}
 	sub sp, #0x28
 	movs r4, #0xc0
@@ -8204,10 +8204,10 @@ _08028500: .4byte sDodrioBerryPickingStatusSpritePalette
 _08028504: .4byte gDodrioBerryPickingData_082CCF6C
 _08028508: .4byte sDodrioBerryPickingStatusSpriteTemplate
 _0802850C: .4byte 0x020229A8
-	thumb_func_end sub_08028460
+	thumb_func_end CreateStatusBarSprites
 
-	thumb_func_start sub_08028510
-sub_08028510: @ 0x08028510
+	thumb_func_start FreeStatusBar
+FreeStatusBar: @ 0x08028510
 	push {r4, r5, lr}
 	movs r4, #0
 _08028514:
@@ -8241,10 +8241,10 @@ _08028532:
 	.align 2, 0
 _0802854C: .4byte 0x020229A8
 _08028550: .4byte 0x020205AC
-	thumb_func_end sub_08028510
+	thumb_func_end FreeStatusBar
 
-	thumb_func_start sub_08028554
-sub_08028554: @ 0x08028554
+	thumb_func_start DoStatusBarIntro
+DoStatusBarIntro: @ 0x08028554
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -8334,10 +8334,10 @@ _080285F2:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08028554
+	thumb_func_end DoStatusBarIntro
 
-	thumb_func_start sub_08028600
-sub_08028600: @ 0x08028600
+	thumb_func_start UpdateStatusBarAnim
+UpdateStatusBarAnim: @ 0x08028600
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -8475,10 +8475,10 @@ _08028706:
 	.align 2, 0
 _0802870C: .4byte 0x020229A8
 _08028710: .4byte 0x020205AC
-	thumb_func_end sub_08028600
+	thumb_func_end UpdateStatusBarAnim
 
-	thumb_func_start sub_08028714
-sub_08028714: @ 0x08028714
+	thumb_func_start SetStatusBarInvisibility
+SetStatusBarInvisibility: @ 0x08028714
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -8517,7 +8517,7 @@ _0802872A:
 	.align 2, 0
 _08028758: .4byte 0x020205AC
 _0802875C: .4byte 0x020229A8
-	thumb_func_end sub_08028714
+	thumb_func_end SetStatusBarInvisibility
 
 	thumb_func_start sub_08028760
 sub_08028760: @ 0x08028760
@@ -8601,7 +8601,7 @@ _080287DC:
 	strh r0, [r1]
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_08028924
+	bl SetBerryInvisibility
 	adds r0, r5, #1
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -8677,8 +8677,8 @@ _0802886C:
 _080288A8: .4byte 0x020205AC
 	thumb_func_end sub_080287B4
 
-	thumb_func_start sub_080288AC
-sub_080288AC: @ 0x080288AC
+	thumb_func_start FreeBerrySprites
+FreeBerrySprites: @ 0x080288AC
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	ldr r6, _08028918
@@ -8737,10 +8737,10 @@ _080288FE:
 _08028918: .4byte 0x0202296C
 _0802891C: .4byte 0x020205AC
 _08028920: .4byte 0x02022998
-	thumb_func_end sub_080288AC
+	thumb_func_end FreeBerrySprites
 
-	thumb_func_start sub_08028924
-sub_08028924: @ 0x08028924
+	thumb_func_start SetBerryInvisibility
+SetBerryInvisibility: @ 0x08028924
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -8768,7 +8768,7 @@ sub_08028924: @ 0x08028924
 	.align 2, 0
 _08028954: .4byte 0x020205AC
 _08028958: .4byte 0x0202296C
-	thumb_func_end sub_08028924
+	thumb_func_end SetBerryInvisibility
 
 	thumb_func_start sub_0802895C
 sub_0802895C: @ 0x0802895C
@@ -8811,8 +8811,8 @@ _080289A0: .4byte 0x020205AC
 _080289A4: .4byte 0x02022998
 	thumb_func_end sub_0802895C
 
-	thumb_func_start sub_080289A8
-sub_080289A8: @ 0x080289A8
+	thumb_func_start SetBerryYPos
+SetBerryYPos: @ 0x080289A8
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
 	ldr r3, _080289C8
@@ -8831,10 +8831,10 @@ sub_080289A8: @ 0x080289A8
 	.align 2, 0
 _080289C8: .4byte 0x020205AC
 _080289CC: .4byte 0x0202296C
-	thumb_func_end sub_080289A8
+	thumb_func_end SetBerryYPos
 
-	thumb_func_start sub_080289D0
-sub_080289D0: @ 0x080289D0
+	thumb_func_start SetBerryAnim
+SetBerryAnim: @ 0x080289D0
 	push {lr}
 	lsls r0, r0, #0x10
 	lsls r1, r1, #0x18
@@ -8855,10 +8855,10 @@ sub_080289D0: @ 0x080289D0
 	.align 2, 0
 _080289F4: .4byte 0x0202296C
 _080289F8: .4byte 0x020205AC
-	thumb_func_end sub_080289D0
+	thumb_func_end SetBerryAnim
 
-	thumb_func_start sub_080289FC
-sub_080289FC: @ 0x080289FC
+	thumb_func_start UnusedSetSpritePos
+UnusedSetSpritePos: @ 0x080289FC
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _08028A1C
@@ -8876,10 +8876,10 @@ sub_080289FC: @ 0x080289FC
 	bx lr
 	.align 2, 0
 _08028A1C: .4byte 0x020205AC
-	thumb_func_end sub_080289FC
+	thumb_func_end UnusedSetSpritePos
 
-	thumb_func_start sub_08028A20
-sub_08028A20: @ 0x08028A20
+	thumb_func_start SpriteCB_Cloud
+SpriteCB_Cloud: @ 0x08028A20
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r0, #0x42
@@ -8922,7 +8922,7 @@ _08028A62:
 	.align 2, 0
 _08028A68: .4byte sDodrioBerryPickingCloudMoveDelays
 _08028A6C: .4byte 0x02022964
-	thumb_func_end sub_08028A20
+	thumb_func_end SpriteCB_Cloud
 
 	thumb_func_start sub_08028A70
 sub_08028A70: @ 0x08028A70
@@ -9010,8 +9010,8 @@ _08028B20: .4byte sDodrioBerryPickingCloudStartCoords
 _08028B24: .4byte 0x02022964
 	thumb_func_end sub_08028A70
 
-	thumb_func_start sub_08028B28
-sub_08028B28: @ 0x08028B28
+	thumb_func_start ResetCloudPos
+ResetCloudPos: @ 0x08028B28
 	push {r4, r5, r6, r7, lr}
 	movs r3, #0
 	ldr r0, _08028B6C
@@ -9051,10 +9051,10 @@ _08028B38:
 _08028B6C: .4byte 0x02022964
 _08028B70: .4byte sDodrioBerryPickingCloudStartCoords
 _08028B74: .4byte 0x020205AC
-	thumb_func_end sub_08028B28
+	thumb_func_end ResetCloudPos
 
-	thumb_func_start sub_08028B78
-sub_08028B78: @ 0x08028B78
+	thumb_func_start StartCloudMovement
+StartCloudMovement: @ 0x08028B78
 	push {r4, r5, lr}
 	movs r2, #0
 	ldr r5, _08028BA8
@@ -9082,10 +9082,10 @@ _08028B82:
 	.align 2, 0
 _08028BA8: .4byte 0x02022964
 _08028BAC: .4byte 0x020205AC
-	thumb_func_end sub_08028B78
+	thumb_func_end StartCloudMovement
 
-	thumb_func_start sub_08028BB0
-sub_08028BB0: @ 0x08028BB0
+	thumb_func_start FreeCloudSprites
+FreeCloudSprites: @ 0x08028BB0
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	ldr r6, _08028BEC
@@ -9118,7 +9118,7 @@ _08028BD0:
 	.align 2, 0
 _08028BEC: .4byte 0x02022964
 _08028BF0: .4byte 0x020205AC
-	thumb_func_end sub_08028BB0
+	thumb_func_end FreeCloudSprites
 
 	thumb_func_start sub_08028BF4
 sub_08028BF4: @ 0x08028BF4
@@ -9272,17 +9272,17 @@ ResetBerryAndStatusBarSprites: @ 0x08028CF8
 _08028CFC:
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08028924
+	bl SetBerryInvisibility
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080289A8
+	bl SetBerryYPos
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	cmp r4, #0xa
 	bls _08028CFC
 	movs r0, #0
-	bl sub_08028714
+	bl SetStatusBarInvisibility
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -9326,8 +9326,8 @@ LoadUserWindowFrameGfx: @ 0x08028D58
 	bx r0
 	thumb_func_end LoadUserWindowFrameGfx
 
-	thumb_func_start sub_08028D68
-sub_08028D68: @ 0x08028D68
+	thumb_func_start ResetGfxState
+ResetGfxState: @ 0x08028D68
 	ldr r3, _08028D98
 	ldr r0, [r3]
 	movs r2, #0xc0
@@ -9354,7 +9354,7 @@ sub_08028D68: @ 0x08028D68
 	.align 2, 0
 _08028D98: .4byte 0x020229AC
 _08028D9C: .4byte 0x00003014
-	thumb_func_end sub_08028D68
+	thumb_func_end ResetGfxState
 
 	thumb_func_start DrawYesNoMessageWindow
 DrawYesNoMessageWindow: @ 0x08028DA0
@@ -9604,8 +9604,8 @@ DrawMessageWindow: @ 0x08028EA0
 	.align 2, 0
 	thumb_func_end DrawMessageWindow
 
-	thumb_func_start sub_08028FA0
-sub_08028FA0: @ 0x08028FA0
+	thumb_func_start InitGameGfx
+InitGameGfx: @ 0x08028FA0
 	push {r4, lr}
 	ldr r4, _08028FE8
 	str r0, [r4]
@@ -9636,7 +9636,7 @@ sub_08028FA0: @ 0x08028FA0
 	adds r1, r1, r2
 	strb r0, [r1]
 	ldr r0, _08028FFC
-	bl sub_0802A420
+	bl SetGfxFunc
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -9647,7 +9647,7 @@ _08028FF0: .4byte 0x00003018
 _08028FF4: .4byte 0x08029041
 _08028FF8: .4byte 0x00003004
 _08028FFC: .4byte 0x08029065
-	thumb_func_end sub_08028FA0
+	thumb_func_end InitGameGfx
 
 	thumb_func_start FreeAllWindowBuffers_
 FreeAllWindowBuffers_: @ 0x08029000
@@ -9674,7 +9674,7 @@ _08029018:
 	bne _0802902A
 	adds r0, r1, r7
 	ldr r0, [r0]
-	bl sub_0802A420
+	bl SetGfxFunc
 _0802902A:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -9688,8 +9688,8 @@ _0802902A:
 _0802903C: .4byte 0x082CEC98
 	thumb_func_end SetGfxFuncById
 
-	thumb_func_start sub_08029040
-sub_08029040: @ 0x08029040
+	thumb_func_start Task_TryRunGfxFunc
+Task_TryRunGfxFunc: @ 0x08029040
 	push {lr}
 	ldr r0, _08029060
 	ldr r0, [r0]
@@ -9706,10 +9706,10 @@ _0802905A:
 	bx r0
 	.align 2, 0
 _08029060: .4byte 0x020229AC
-	thumb_func_end sub_08029040
+	thumb_func_end Task_TryRunGfxFunc
 
-	thumb_func_start sub_08029064
-sub_08029064: @ 0x08029064
+	thumb_func_start LoadGfx
+LoadGfx: @ 0x08029064
 	push {lr}
 	ldr r0, _08029080
 	ldr r1, [r0]
@@ -9734,7 +9734,7 @@ _0802908C: @ jump table
 	.4byte _08029104 @ case 3
 	.4byte _08029130 @ case 4
 _080290A0:
-	bl sub_0802A49C
+	bl InitBgs
 	b _08029140
 _080290A6:
 	bl sub_0802A5DC
@@ -9823,10 +9823,10 @@ _08029166:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08029064
+	thumb_func_end LoadGfx
 
-	thumb_func_start sub_0802916C
-sub_0802916C: @ 0x0802916C
+	thumb_func_start ShowNames
+ShowNames: @ 0x0802916C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -9914,7 +9914,7 @@ _08029208:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r4, r0, #0
-	bl sub_08027420
+	bl GetPlayerName
 	adds r1, r0, #0
 	movs r0, #0
 	movs r2, #1
@@ -9965,7 +9965,7 @@ _08029208:
 	mov r8, r0
 _08029286:
 	adds r0, r4, #0
-	bl sub_08027420
+	bl GetPlayerName
 	adds r4, r0, #0
 	mov r1, sl
 	ldr r0, [r1]
@@ -10112,10 +10112,10 @@ _080293BA:
 	.align 2, 0
 _080293CC: .4byte 0x020229AC
 _080293D0: .4byte 0x00003008
-	thumb_func_end sub_0802916C
+	thumb_func_end ShowNames
 
-	thumb_func_start sub_080293D4
-sub_080293D4: @ 0x080293D4
+	thumb_func_start PrintRankedScores
+PrintRankedScores: @ 0x080293D4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -10143,7 +10143,7 @@ _080293FE:
 	strb r5, [r0]
 	add r0, sp, #0x5c
 	adds r1, r5, #0
-	bl sub_080276FC
+	bl GetScoreResults
 	lsls r2, r5, #3
 	adds r2, r4, r2
 	ldr r0, [sp, #0x5c]
@@ -10156,7 +10156,7 @@ _080293FE:
 	cmp r5, r7
 	blo _080293FE
 _08029424:
-	bl sub_08027508
+	bl GetHighestScore
 	cmp r0, #0
 	beq _0802945A
 _0802942C:
@@ -10261,7 +10261,7 @@ _0802948E:
 	mov r8, r0
 _080294E6:
 	adds r0, r4, #0
-	bl sub_08027420
+	bl GetPlayerName
 	adds r3, r0, #0
 	ldr r1, _08029590
 	ldr r0, [r1]
@@ -10343,10 +10343,10 @@ _08029594: .4byte 0x082CEC68
 _08029598: .4byte sDodrioBerryPickingRankingYCoords
 _0802959C: .4byte sDodrioBerryPickingTextColorTable
 _080295A0: .4byte 0x085CCDE7
-	thumb_func_end sub_080293D4
+	thumb_func_end PrintRankedScores
 
-	thumb_func_start sub_080295A4
-sub_080295A4: @ 0x080295A4
+	thumb_func_start ShowResults
+ShowResults: @ 0x080295A4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -10389,7 +10389,7 @@ _080295E0: @ jump table
 	.4byte _08029C20 @ case 10
 	.4byte _08029C74 @ case 11
 _08029610:
-	bl sub_0802760C
+	bl SetScoreResults
 	ldr r0, _08029624
 	ldr r1, [r0]
 	ldr r0, _08029628
@@ -10503,7 +10503,7 @@ _080296FE:
 	movs r4, #2
 _0802970E:
 	mov r0, sb
-	bl sub_08027420
+	bl GetPlayerName
 	adds r6, r0, #0
 	ldr r0, _080297D0
 	ldr r0, [r0]
@@ -10537,7 +10537,7 @@ _0802970E:
 _08029752:
 	mov r0, sb
 	adds r1, r7, #0
-	bl sub_08027460
+	bl GetBerryResult
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	ldr r1, _080297F0
@@ -10546,7 +10546,7 @@ _08029752:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r7, #0
-	bl sub_0802754C
+	bl GetHighestBerryResult
 	ldr r1, _080297F0
 	bl Min
 	lsls r0, r0, #0x10
@@ -10775,7 +10775,7 @@ _08029974: .4byte 0x00003009
 _08029978: .4byte 0x085CCD5A
 _0802997C:
 	ldr r0, [sp, #0xc]
-	bl sub_080293D4
+	bl PrintRankedScores
 	ldr r4, _080299A8
 	ldr r0, [r4]
 	ldr r1, _080299AC
@@ -10853,7 +10853,7 @@ _08029A22:
 	strh r0, [r2]
 	movs r0, #5
 	bl PlaySE
-	bl sub_08027508
+	bl GetHighestScore
 	ldr r1, _08029A50
 	cmp r0, r1
 	bhi _08029A58
@@ -10980,7 +10980,7 @@ _08029ABC:
 	adds r2, r7, #0
 	movs r3, #8
 	bl AddTextPrinterParameterized
-	bl sub_08027788
+	bl TryGivePrize
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	adds r6, r4, #0
@@ -11177,7 +11177,7 @@ _08029D10:
 	.align 2, 0
 _08029D20: .4byte 0x00003008
 _08029D24: .4byte 0x00003009
-	thumb_func_end sub_080295A4
+	thumb_func_end ShowResults
 
 	thumb_func_start sub_08029D28
 sub_08029D28: @ 0x08029D28
@@ -11568,8 +11568,8 @@ _0802A06C: .4byte 0x00003008
 _0802A070: .4byte 0x00003009
 	thumb_func_end sub_08029D28
 
-	thumb_func_start sub_0802A074
-sub_0802A074: @ 0x0802A074
+	thumb_func_start Msg_SavingDontTurnOff
+Msg_SavingDontTurnOff: @ 0x0802A074
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	ldr r5, _0802A090
@@ -11675,10 +11675,10 @@ _0802A13C:
 	bx r0
 	.align 2, 0
 _0802A144: .4byte 0x020229AC
-	thumb_func_end sub_0802A074
+	thumb_func_end Msg_SavingDontTurnOff
 
-	thumb_func_start sub_0802A148
-sub_0802A148: @ 0x0802A148
+	thumb_func_start Msg_CommunicationStandby
+Msg_CommunicationStandby: @ 0x0802A148
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	ldr r1, _0802A168
@@ -11786,7 +11786,7 @@ _0802A220:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0802A148
+	thumb_func_end Msg_CommunicationStandby
 
 	thumb_func_start sub_0802A228
 sub_0802A228: @ 0x0802A228
@@ -11828,8 +11828,8 @@ _0802A274: .4byte 0x020229AC
 _0802A278: .4byte 0x00003008
 	thumb_func_end sub_0802A228
 
-	thumb_func_start sub_0802A27C
-sub_0802A27C: @ 0x0802A27C
+	thumb_func_start Msg_SomeoneDroppedOut
+Msg_SomeoneDroppedOut: @ 0x0802A27C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r0, _0802A29C
@@ -12001,10 +12001,10 @@ _0802A3DE:
 	.align 2, 0
 _0802A3E8: .4byte 0x00003024
 _0802A3EC: .4byte 0x00003008
-	thumb_func_end sub_0802A27C
+	thumb_func_end Msg_SomeoneDroppedOut
 
-	thumb_func_start sub_0802A3F0
-sub_0802A3F0: @ 0x0802A3F0
+	thumb_func_start StopGfxFuncs
+StopGfxFuncs: @ 0x0802A3F0
 	push {r4, lr}
 	ldr r4, _0802A414
 	ldr r0, [r4]
@@ -12024,7 +12024,7 @@ sub_0802A3F0: @ 0x0802A3F0
 	.align 2, 0
 _0802A414: .4byte 0x020229AC
 _0802A418: .4byte 0x00003004
-	thumb_func_end sub_0802A3F0
+	thumb_func_end StopGfxFuncs
 
 	thumb_func_start sub_0802A41C
 sub_0802A41C: @ 0x0802A41C
@@ -12032,8 +12032,8 @@ sub_0802A41C: @ 0x0802A41C
 	.align 2, 0
 	thumb_func_end sub_0802A41C
 
-	thumb_func_start sub_0802A420
-sub_0802A420: @ 0x0802A420
+	thumb_func_start SetGfxFunc
+SetGfxFunc: @ 0x0802A420
 	push {r4, lr}
 	ldr r2, _0802A444
 	ldr r1, [r2]
@@ -12056,7 +12056,7 @@ sub_0802A420: @ 0x0802A420
 _0802A444: .4byte 0x020229AC
 _0802A448: .4byte 0x00003014
 _0802A44C: .4byte 0x00003028
-	thumb_func_end sub_0802A420
+	thumb_func_end SetGfxFunc
 
 	thumb_func_start sub_0802A450
 sub_0802A450: @ 0x0802A450
@@ -12071,8 +12071,8 @@ _0802A45C: .4byte 0x020229AC
 _0802A460: .4byte 0x00003028
 	thumb_func_end sub_0802A450
 
-	thumb_func_start sub_0802A464
-sub_0802A464: @ 0x0802A464
+	thumb_func_start IsGfxFuncActive
+IsGfxFuncActive: @ 0x0802A464
 	push {lr}
 	ldr r0, _0802A47C
 	ldr r0, [r0]
@@ -12092,7 +12092,7 @@ _0802A482:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0802A464
+	thumb_func_end IsGfxFuncActive
 
 	thumb_func_start sub_0802A488
 sub_0802A488: @ 0x0802A488
@@ -12107,8 +12107,8 @@ _0802A494: .4byte 0x020229AC
 _0802A498: .4byte 0x00003024
 	thumb_func_end sub_0802A488
 
-	thumb_func_start sub_0802A49C
-sub_0802A49C: @ 0x0802A49C
+	thumb_func_start InitBgs
+InitBgs: @ 0x0802A49C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -12250,7 +12250,7 @@ _0802A5CC: .4byte 0x040000D4
 _0802A5D0: .4byte 0x81000800
 _0802A5D4: .4byte gDodrioBerryPickingData_082CB430
 _0802A5D8: .4byte 0x020229AC
-	thumb_func_end sub_0802A49C
+	thumb_func_end InitBgs
 
 	thumb_func_start sub_0802A5DC
 sub_0802A5DC: @ 0x0802A5DC

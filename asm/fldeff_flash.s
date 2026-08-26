@@ -403,8 +403,8 @@ _08137488: .4byte 0x03005B60
 _0813748C: .4byte 0x08137491
 	thumb_func_end sub_08137474
 
-	thumb_func_start sub_08137490
-sub_08137490: @ 0x08137490
+	thumb_func_start Task_ExitCaveTransition2
+Task_ExitCaveTransition2: @ 0x08137490
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -467,10 +467,10 @@ _08137524: .4byte 0x00003E41
 _08137528: .4byte 0x00001F0C
 _0813752C: .4byte 0x03005B60
 _08137530: .4byte 0x08137535
-	thumb_func_end sub_08137490
+	thumb_func_end Task_ExitCaveTransition2
 
-	thumb_func_start sub_08137534
-sub_08137534: @ 0x08137534
+	thumb_func_start Task_ExitCaveTransition3
+Task_ExitCaveTransition3: @ 0x08137534
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -506,10 +506,10 @@ _08137570:
 	bx r0
 	.align 2, 0
 _08137578: .4byte 0x0813757D
-	thumb_func_end sub_08137534
+	thumb_func_end Task_ExitCaveTransition3
 
-	thumb_func_start sub_0813757C
-sub_0813757C: @ 0x0813757C
+	thumb_func_start Task_ExitCaveTransition4
+Task_ExitCaveTransition4: @ 0x0813757C
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -557,10 +557,10 @@ _081375D6:
 	.align 2, 0
 _081375DC: .4byte gFldeffFlashData_0859229C
 _081375E0: .4byte 0x081375E5
-	thumb_func_end sub_0813757C
+	thumb_func_end Task_ExitCaveTransition4
 
-	thumb_func_start sub_081375E4
-sub_081375E4: @ 0x081375E4
+	thumb_func_start Task_ExitCaveTransition5
+Task_ExitCaveTransition5: @ 0x081375E4
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -588,7 +588,7 @@ _08137610:
 	bx r0
 	.align 2, 0
 _08137614: .4byte 0x03002360
-	thumb_func_end sub_081375E4
+	thumb_func_end Task_ExitCaveTransition5
 
 	thumb_func_start sub_08137618
 sub_08137618: @ 0x08137618
@@ -619,8 +619,8 @@ _08137640: .4byte 0x03005B60
 _08137644: .4byte 0x08137649
 	thumb_func_end sub_0813762C
 
-	thumb_func_start sub_08137648
-sub_08137648: @ 0x08137648
+	thumb_func_start Task_EnterCaveTransition2
+Task_EnterCaveTransition2: @ 0x08137648
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -683,10 +683,10 @@ _081376D8: .4byte gFldeffFlashData_0859229C
 _081376DC: .4byte 0x085922BC
 _081376E0: .4byte 0x03005B60
 _081376E4: .4byte 0x081376E9
-	thumb_func_end sub_08137648
+	thumb_func_end Task_EnterCaveTransition2
 
-	thumb_func_start sub_081376E8
-sub_081376E8: @ 0x081376E8
+	thumb_func_start Task_EnterCaveTransition3
+Task_EnterCaveTransition3: @ 0x081376E8
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -731,7 +731,7 @@ _08137738:
 _08137740: .4byte 0x00001010
 _08137744: .4byte 0x00003E41
 _08137748: .4byte 0x0813774D
-	thumb_func_end sub_081376E8
+	thumb_func_end Task_EnterCaveTransition3
 
 	thumb_func_start sub_0813774C
 sub_0813774C: @ 0x0813774C

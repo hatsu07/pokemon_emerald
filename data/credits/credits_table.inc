@@ -109,16 +109,16 @@ sNamingScreenButtonRowToKeyRow: @ 0x08565ADC
 
 	.globl sNamingScreenDrawTextEntryBoxFuncs
 sNamingScreenDrawTextEntryBoxFuncs: @ 0x08565AE4
-	.4byte sub_080E3D50
-	.4byte sub_080E3D50
-	.4byte sub_080E3DA4
-	.4byte sub_080E3DA4
-	.4byte sub_080E3D50
+	.4byte DrawNormalTextEntryBox
+	.4byte DrawNormalTextEntryBox
+	.4byte DrawMonTextEntryBox
+	.4byte DrawMonTextEntryBox
+	.4byte DrawNormalTextEntryBox
 
 	.globl sNamingScreenDrawGenderIconFuncs
 sNamingScreenDrawGenderIconFuncs: @ 0x08565AF8
 	.4byte sub_080E3E78
-	.4byte sub_080E3E7C
+	.4byte DrawGenderIcon
 
 	.globl sNamingScreenGenderColors
 sNamingScreenGenderColors: @ 0x08565B00

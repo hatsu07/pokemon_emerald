@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x082CECF0: pokemon_jump.s: sub_0802A814, GetPokemonJumpSpeciesIdx
+	@ pret/pokeemerald-jp direct xref for 0x082CECF0: pokemon_jump.s: InitPlayerAndJumpTypes, GetPokemonJumpSpeciesIdx
 	.globl gPokemonJumpData_082CECF0
 gPokemonJumpData_082CECF0: @ 0x082CECF0
 	@ analyzed canonical ROM range 0x082CECF0-0x082CEE7F
@@ -29,32 +29,32 @@ gPokemonJumpData_082CECF0: @ 0x082CECF0
 	.2byte 0x016B, 0x0002, 0x016F, 0x0002, 0x0153, 0x0002, 0x0141, 0x0002
 	.2byte 0x015F, 0x0000, 0x014C, 0x0002, 0x0158, 0x0002, 0x0186, 0x0001
 	.2byte 0x0168, 0x0000, 0x015A, 0x0000, 0x0175, 0x0001, 0x018B, 0x0001
-	.4byte sub_0802AF3C
-	.4byte sub_0802AFC8
-	.4byte sub_0802B05C
-	.4byte sub_0802B0C8
-	.4byte sub_0802B1C0
-	.4byte sub_0802B2BC
+	.4byte GameIntro_Leader
+	.4byte WaitRound_Leader
+	.4byte GameRound_Leader
+	.4byte GameOver_Leader
+	.4byte AskPlayAgain_Leader
+	.4byte ResetGame_Leader
 	.4byte sub_0802B358
-	.4byte sub_0802B3AC
+	.4byte GivePrize_Leader
 	.4byte sub_0802B414
-	.4byte sub_0802AF90
-	.4byte sub_0802B010
+	.4byte GameIntro_Member
+	.4byte WaitRound_Member
 	.4byte GameRound_Member
-	.4byte sub_0802B164
-	.4byte sub_0802B25C
-	.4byte sub_0802B31C
+	.4byte GameOver_Member
+	.4byte AskPlayAgain_Member
+	.4byte ResetGame_Member
 	.4byte sub_0802B358
 	.4byte GivePrize_Member
 	.4byte sub_0802B414
-	@ pret/pokeemerald-jp direct xref for 0x082CEEC8: pokemon_jump.s: sub_0802BC70
+	@ pret/pokeemerald-jp direct xref for 0x082CEEC8: pokemon_jump.s: UpdateVineSpeed
 	.globl gPokemonJumpData_082CEEC8
 gPokemonJumpData_082CEEC8: @ 0x082CEEC8
 	@ analyzed canonical ROM range 0x082CEEC8-0x082CEED7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x001A, 0x001F, 0x0024, 0x0029, 0x002E, 0x0033, 0x0038, 0x003D
-	@ pret/pokeemerald-jp direct xref for 0x082CEED8: pokemon_jump.s: sub_0802BC70
+	@ pret/pokeemerald-jp direct xref for 0x082CEED8: pokemon_jump.s: UpdateVineSpeed
 	.globl gPokemonJumpData_082CEED8
 gPokemonJumpData_082CEED8: @ 0x082CEED8
 	@ analyzed canonical ROM range 0x082CEED8-0x082CEEDF
@@ -68,7 +68,7 @@ gPokemonJumpData_082CEEE0: @ 0x082CEEE0
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x005F, 0x0066, 0x00E4, 0x0105
-	@ pret/pokeemerald-jp direct xref for 0x082CEEE8: pokemon_jump.s: sub_0802C08C
+	@ pret/pokeemerald-jp direct xref for 0x082CEEE8: pokemon_jump.s: UpdateJump
 	.globl gPokemonJumpData_082CEEE8
 gPokemonJumpData_082CEEE8: @ 0x082CEEE8
 	@ analyzed canonical ROM range 0x082CEEE8-0x082CEF77
@@ -98,7 +98,7 @@ gPokemonJumpData_082CEF90: @ 0x082CEF90
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x008A, 0x008D, 0x008E, 0x008F, 0x0090, 0x0091, 0x0092, 0x0093
-	@ pret/pokeemerald-jp direct xref for 0x082CEFA0: pokemon_jump.s: sub_0802C4B0, sub_0802C52C
+	@ pret/pokeemerald-jp direct xref for 0x082CEFA0: pokemon_jump.s: HasEnoughScoreForPrize, GetPrizeQuantity
 	.globl gPokemonJumpData_082CEFA0
 gPokemonJumpData_082CEFA0: @ 0x082CEFA0
 	@ analyzed canonical ROM range 0x082CEFA0-0x082CF693
@@ -167,13 +167,13 @@ gPokemonJumpData_082CF6BC: @ 0x082CF6BC
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x10 bytes=16
 	.byte 0xC8, 0xEF, 0x2C, 0x08, 0x05, 0x00, 0x00, 0x00, 0xE8, 0xEF, 0x2C, 0x08, 0x06, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x082CF6CC: pokemon_jump.s: sub_0802C6C8
+	@ pret/pokeemerald-jp direct xref for 0x082CF6CC: pokemon_jump.s: CreateJumpMonSprite
 	.globl gPokemonJumpData_082CF6CC
 gPokemonJumpData_082CF6CC: @ 0x082CF6CC
 	@ analyzed canonical ROM range 0x082CF6CC-0x082CF6E3
 sSpriteTemplate_082CF6CC: @ 0x082CF6CC
 	rodata_sprite_template 0x0000, 0x0000, 0x082CF754, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x082CF6E4: pokemon_jump.s: sub_0802CB90, UpdateVineAnim
+	@ pret/pokeemerald-jp direct xref for 0x082CF6E4: pokemon_jump.s: CreateVineSprites, UpdateVineAnim
 	.globl gPokemonJumpData_082CF6E4
 gPokemonJumpData_082CF6E4: @ 0x082CF6E4
 	@ analyzed canonical ROM range 0x082CF6E4-0x082CF733
@@ -184,14 +184,14 @@ gPokemonJumpData_082CF6E4: @ 0x082CF6E4
 	.2byte 0x0078, 0x0072, 0x0060, 0x0050, 0x0032, 0x0048, 0x0060, 0x0072
 	.2byte 0x0080, 0x0088, 0x0080, 0x0072, 0x0060, 0x0048, 0x002A, 0x0048
 	.2byte 0x0060, 0x0072, 0x0080, 0x0088, 0x0080, 0x0072, 0x0060, 0x0048
-	@ pret/pokeemerald-jp direct xref for 0x082CF734: pokemon_jump.s: sub_0802CB90
+	@ pret/pokeemerald-jp direct xref for 0x082CF734: pokemon_jump.s: CreateVineSprites
 	.globl gPokemonJumpData_082CF734
 gPokemonJumpData_082CF734: @ 0x082CF734
 	@ analyzed canonical ROM range 0x082CF734-0x082CF743
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0010, 0x0028, 0x0048, 0x0068, 0x0088, 0x00A8, 0x00C8, 0x00E0
-	@ pret/pokeemerald-jp direct xref for 0x082CF744: pokemon_jump.s: sub_0802CB90
+	@ pret/pokeemerald-jp direct xref for 0x082CF744: pokemon_jump.s: CreateVineSprites
 	.globl gPokemonJumpData_082CF744
 gPokemonJumpData_082CF744: @ 0x082CF744
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
@@ -220,13 +220,13 @@ sPointerTable_082CF744:
 	.byte 0x00, 0x00, 0x04, 0x00, 0x04, 0x00, 0x04, 0x00, 0x08, 0x00, 0x04, 0x00, 0x0C, 0x00, 0x04, 0x00
 	.byte 0xFD, 0xFF, 0x01, 0x00, 0x00, 0x00, 0x04, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x6C, 0xF8, 0x2C, 0x08
 	.byte 0x74, 0xF8, 0x2C, 0x08
-	@ pret/pokeemerald-jp direct xref for 0x082CF898: pokemon_jump.s: sub_0802CB3C
+	@ pret/pokeemerald-jp direct xref for 0x082CF898: pokemon_jump.s: CreateStarSprite
 	.globl gPokemonJumpData_082CF898
 gPokemonJumpData_082CF898: @ 0x082CF898
 	@ analyzed canonical ROM range 0x082CF898-0x082CF8AF
 sSpriteTemplate_082CF898: @ 0x082CF898
 	rodata_sprite_template 0x000A, 0x0005, 0x082CF864, 0x082CF890, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x082CF8B0: pokemon_jump.s: sub_0802CE44
+	@ pret/pokeemerald-jp direct xref for 0x082CF8B0: pokemon_jump.s: LoadPokeJumpGfx
 	.globl gPokemonJumpData_082CF8B0
 gPokemonJumpData_082CF8B0: @ 0x082CF8B0
 	@ analyzed canonical ROM range 0x082CF8B0-0x082CF8CF
@@ -234,7 +234,7 @@ gPokemonJumpData_082CF8B0: @ 0x082CF8B0
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x0000, 0x7FDE, 0x0000, 0x6B7B, 0x0E7F, 0x5F7F, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x082CF8D0: pokemon_jump.s: sub_0802CE44
+	@ pret/pokeemerald-jp direct xref for 0x082CF8D0: pokemon_jump.s: LoadPokeJumpGfx
 	.globl gPokemonJumpData_082CF8D0
 gPokemonJumpData_082CF8D0: @ 0x082CF8D0
 	@ analyzed canonical ROM range 0x082CF8D0-0x082CF8EF
@@ -242,7 +242,7 @@ gPokemonJumpData_082CF8D0: @ 0x082CF8D0
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x73, 0x62, 0x6D, 0x4F, 0x8D, 0x73, 0x91, 0x7F, 0xB3, 0x7F, 0xD8, 0x7F, 0x57, 0x43, 0x5C, 0x3B
 	.byte 0x9D, 0x43, 0xDE, 0x4F, 0x7B, 0x57, 0x8D, 0x57, 0x1F, 0x7C, 0x1F, 0x7C, 0x1F, 0x7C, 0x1F, 0x7C
-	@ pret/pokeemerald-jp direct xref for 0x082CF8F0: pokemon_jump.s: sub_0802CE44
+	@ pret/pokeemerald-jp direct xref for 0x082CF8F0: pokemon_jump.s: LoadPokeJumpGfx
 	.globl gPokemonJumpData_082CF8F0
 gPokemonJumpData_082CF8F0:
 	.globl gPokemonJumpBgGfx
@@ -253,7 +253,7 @@ gPokemonJumpBgGfx:
 	.if (. - gPokemonJumpBgGfx) != 0x22C
 	.error "gPokemonJumpBgGfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x082CFB1C: pokemon_jump.s: sub_0802CE44
+	@ pret/pokeemerald-jp direct xref for 0x082CFB1C: pokemon_jump.s: LoadPokeJumpGfx
 	.globl gPokemonJumpData_082CFB1C
 gPokemonJumpData_082CFB1C:
 	.globl gPokemonJumpBgTilemap
@@ -264,7 +264,7 @@ gPokemonJumpBgTilemap:
 	.if (. - gPokemonJumpBgTilemap) != 0x1B0
 	.error "gPokemonJumpBgTilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x082CFCCC: pokemon_jump.s: sub_0802CE44
+	@ pret/pokeemerald-jp direct xref for 0x082CFCCC: pokemon_jump.s: LoadPokeJumpGfx
 	.globl gPokemonJumpData_082CFCCC
 gPokemonJumpData_082CFCCC: @ 0x082CFCCC
 	@ analyzed canonical ROM range 0x082CFCCC-0x082CFCEB
@@ -272,7 +272,7 @@ gPokemonJumpData_082CFCCC: @ 0x082CFCCC
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x5A, 0x6B, 0x84, 0x19, 0x6C, 0x3A, 0x2B, 0x4B, 0xB1, 0x5F, 0xF1, 0x00, 0xB7, 0x19, 0x42, 0x08
 	.byte 0x3C, 0x21, 0x1F, 0x3A, 0xD3, 0x47, 0x3B, 0x1B, 0xBF, 0x2B, 0x88, 0x0E, 0x2D, 0x23, 0xFF, 0x7F
-	@ pret/pokeemerald-jp direct xref for 0x082CFCEC: pokemon_jump.s: sub_0802CE44
+	@ pret/pokeemerald-jp direct xref for 0x082CFCEC: pokemon_jump.s: LoadPokeJumpGfx
 	.globl gPokemonJumpData_082CFCEC
 gPokemonJumpData_082CFCEC:
 	.globl gPokemonJumpVenusaurGfx
@@ -283,7 +283,7 @@ gPokemonJumpVenusaurGfx:
 	.if (. - gPokemonJumpVenusaurGfx) != 0x950
 	.error "gPokemonJumpVenusaurGfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x082D063C: pokemon_jump.s: sub_0802CE44
+	@ pret/pokeemerald-jp direct xref for 0x082D063C: pokemon_jump.s: LoadPokeJumpGfx
 	.globl gPokemonJumpData_082D063C
 gPokemonJumpData_082D063C:
 	.globl gPokemonJumpVenusaurTilemap
@@ -294,7 +294,7 @@ gPokemonJumpVenusaurTilemap:
 	.if (. - gPokemonJumpVenusaurTilemap) != 0x3B8
 	.error "gPokemonJumpVenusaurTilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x082D09F4: pokemon_jump.s: sub_0802CE44
+	@ pret/pokeemerald-jp direct xref for 0x082D09F4: pokemon_jump.s: LoadPokeJumpGfx
 	.globl gPokemonJumpData_082D09F4
 gPokemonJumpData_082D09F4: @ 0x082D09F4
 	@ analyzed canonical ROM range 0x082D09F4-0x082D0A13
@@ -302,7 +302,7 @@ gPokemonJumpData_082D09F4: @ 0x082D09F4
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x73, 0x62, 0x12, 0x3B, 0x75, 0x3F, 0xDA, 0x1E, 0x3D, 0x23, 0x9C, 0x42, 0xFE, 0x56, 0x8C, 0x29
 	.byte 0x54, 0x2E, 0xF9, 0x2A, 0xBF, 0x27, 0x93, 0x72, 0x6B, 0x35, 0x55, 0x36, 0x3C, 0x3F, 0xF6, 0x7A
-	@ pret/pokeemerald-jp direct xref for 0x082D0A14: pokemon_jump.s: sub_0802CE44
+	@ pret/pokeemerald-jp direct xref for 0x082D0A14: pokemon_jump.s: LoadPokeJumpGfx
 	.globl gPokemonJumpData_082D0A14
 gPokemonJumpData_082D0A14:
 	.globl gPokemonJumpBonusesGfx
@@ -313,7 +313,7 @@ gPokemonJumpBonusesGfx:
 	.if (. - gPokemonJumpBonusesGfx) != 0xAB0
 	.error "gPokemonJumpBonusesGfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x082D14C4: pokemon_jump.s: sub_0802CE44
+	@ pret/pokeemerald-jp direct xref for 0x082D14C4: pokemon_jump.s: LoadPokeJumpGfx
 	.globl gPokemonJumpData_082D14C4
 gPokemonJumpData_082D14C4:
 	.globl gPokemonJumpBonusesTilemap
@@ -324,14 +324,14 @@ gPokemonJumpBonusesTilemap:
 	.if (. - gPokemonJumpBonusesTilemap) != 0x52C
 	.error "gPokemonJumpBonusesTilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x082D19F0: pokemon_jump.s: sub_0802CE44
+	@ pret/pokeemerald-jp direct xref for 0x082D19F0: pokemon_jump.s: LoadPokeJumpGfx
 	.globl gPokemonJumpData_082D19F0
 gPokemonJumpData_082D19F0: @ 0x082D19F0
 	@ analyzed canonical ROM range 0x082D19F0-0x082D19FF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x01B0, 0x0000, 0x25E6, 0x0000, 0x16C9, 0x0000, 0x31DF, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x082D1A00: pokemon_jump.s: sub_0802CE44
+	@ pret/pokeemerald-jp direct xref for 0x082D1A00: pokemon_jump.s: LoadPokeJumpGfx
 	.globl gPokemonJumpData_082D1A00
 gPokemonJumpData_082D1A00: @ 0x082D1A00
 	@ analyzed canonical ROM range 0x082D1A00-0x082D1A17
@@ -342,13 +342,13 @@ gPokemonJumpData_082D1A00: @ 0x082D1A00
 	@ Resolved pointer table; original ROM range 0x2D1A18..0x2D1A67.
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
-	.4byte sub_0802CE44
+	.4byte LoadPokeJumpGfx
 	.4byte TYPE_FIGHT
 	.4byte sub_0802CFD8
 	.4byte TYPE_FLYING
 	.4byte sub_0802D044
 	.4byte TYPE_POISON
-	.4byte sub_0802D0B0
+	.4byte ErasePlayerNames
 	.4byte GROWTH_FAST
 	.4byte sub_0802D13C
 	.4byte TYPE_ROCK
@@ -358,17 +358,17 @@ gPokemonJumpData_082D1A00: @ 0x082D1A00
 	.4byte TYPE_GHOST
 	.4byte sub_0802D2D8
 	.4byte ABILITY_STATIC
-	.4byte sub_0802D420
+	.4byte DoPokeJumpCountdown
 	.4byte TYPE_STEEL
 	.4byte sub_0802D37C
-	@ pret/pokeemerald-jp direct xref for 0x082D1A68: pokemon_jump.s: sub_0802D884
+	@ pret/pokeemerald-jp direct xref for 0x082D1A68: pokemon_jump.s: PrintScoreSuffixes
 	.globl gPokemonJumpData_082D1A68
 gPokemonJumpData_082D1A68: @ 0x082D1A68
 	@ analyzed canonical ROM range 0x082D1A68-0x082D1A6A
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x00, 0x02, 0x03
-	@ pret/pokeemerald-jp direct xref for 0x082D1A6B: pokemon_jump.s: sub_0802D994
+	@ pret/pokeemerald-jp direct xref for 0x082D1A6B: pokemon_jump.s: UpdateVineSwing
 	.globl gPokemonJumpData_082D1A6B
 gPokemonJumpData_082D1A6B: @ 0x082D1A6B
 	@ analyzed canonical ROM range 0x082D1A6B-0x082D1A77
@@ -392,7 +392,7 @@ gPokemonJumpData_082D1A80: @ 0x082D1A80
 	.2byte 0x0006, 0x0008, 0x000B, 0x0006, 0x0010, 0x0008, 0x0002, 0x0006
 	.2byte 0x0006, 0x0008, 0x0010, 0x0008, 0x0014, 0x0006, 0x0002, 0x0006
 	.2byte 0x0006, 0x0008, 0x000B, 0x0006, 0x0010, 0x0008, 0x0014, 0x0006
-	@ pret/pokeemerald-jp direct xref for 0x082D1AC0: pokemon_jump.s: sub_0802DB14
+	@ pret/pokeemerald-jp direct xref for 0x082D1AC0: pokemon_jump.s: AddPlayerNameWindows
 	.globl gPokemonJumpData_082D1AC0
 gPokemonJumpData_082D1AC0: @ 0x082D1AC0
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
@@ -402,7 +402,7 @@ sPointerTable_082D1AC0:
 	.2byte 0x1A88, 0x082D, 0x1A90, 0x082D, 0x1A9C, 0x082D, 0x1AAC, 0x082D
 	.2byte 0x0058, 0x0098, 0x0058, 0x0078, 0x0098, 0x0038, 0x0058, 0x0098
 	.2byte 0x00B8, 0x0038, 0x0058, 0x0078, 0x0098, 0x00B8
-	@ pret/pokeemerald-jp direct xref for 0x082D1AEC: pokemon_jump.s: sub_0802D8F0
+	@ pret/pokeemerald-jp direct xref for 0x082D1AEC: pokemon_jump.s: CreateJumpMonSprites
 	.globl gPokemonJumpData_082D1AEC
 gPokemonJumpData_082D1AEC: @ 0x082D1AEC
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
@@ -433,14 +433,14 @@ gPokemonJumpData_082D1B04: @ 0x082D1B04
 gLz77Asset_082D1B30: @ 0x082D1B30
 	.incbin "build/assets/lz77_raw/082D1B30.bin.lz"
 	.byte 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x082D1F54: pokemon_jump.s: sub_0802E3C0, sub_0802E52C
+	@ pret/pokeemerald-jp direct xref for 0x082D1F54: pokemon_jump.s: StaticCountdown_CreateSprites, Task_StaticCountdown_Free
 	.globl gPokemonJumpData_082D1F54
 gPokemonJumpData_082D1F54: @ 0x082D1F54
 	@ analyzed canonical ROM range 0x082D1F54-0x082D1F63
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x1B30, 0x082D, 0x0C00, 0x2000, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x082D1F64: pokemon_jump.s: sub_0802E3C0, sub_0802E52C
+	@ pret/pokeemerald-jp direct xref for 0x082D1F64: pokemon_jump.s: StaticCountdown_CreateSprites, Task_StaticCountdown_Free
 	.globl gPokemonJumpData_082D1F64
 gPokemonJumpData_082D1F64: @ 0x082D1F64
 	@ analyzed canonical ROM range 0x082D1F64-0x082D1FBB
@@ -452,13 +452,13 @@ gPokemonJumpData_082D1F64: @ 0x082D1F64
 	.2byte 0x0030, 0x0000, 0xFFFF, 0x0000, 0x0050, 0x0000, 0xFFFF, 0x0000
 	.2byte 0x1F74, 0x082D, 0x1F7C, 0x082D, 0x1F84, 0x082D, 0x1F8C, 0x082D
 	.2byte 0x1F94, 0x082D, 0x1F9C, 0x082D
-	@ pret/pokeemerald-jp direct xref for 0x082D1FBC: pokemon_jump.s: sub_0802E3C0
+	@ pret/pokeemerald-jp direct xref for 0x082D1FBC: pokemon_jump.s: StaticCountdown_CreateSprites
 	.globl gPokemonJumpData_082D1FBC
 gPokemonJumpData_082D1FBC: @ 0x082D1FBC
 	@ analyzed canonical ROM range 0x082D1FBC-0x082D1FD3
 sSpriteTemplate_082D1FBC: @ 0x082D1FBC
 	rodata_sprite_template 0x2000, 0x2000, gOamData_AffineOff_ObjNormal_32x32, 0x082D1FA4, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x082D1FD4: pokemon_jump.s: sub_0802E2A0, sub_0802E334
+	@ pret/pokeemerald-jp direct xref for 0x082D1FD4: pokemon_jump.s: CreateStaticCountdownTask, Task_StaticCountdown
 	.globl gPokemonJumpData_082D1FD4
 gPokemonJumpData_082D1FD4: @ 0x082D1FD4
 	@ analyzed canonical ROM range 0x082D1FD4-0x082D2457

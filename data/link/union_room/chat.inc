@@ -15,7 +15,7 @@ gUnionRoomChatData_082C508C: @ 0x082C508C
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x09, 0x09, 0x07, 0x09, 0x09
-	@ pret/pokeemerald-jp direct xref for 0x082C5091: union_room_chat.s: sub_0801EBA0
+	@ pret/pokeemerald-jp direct xref for 0x082C5091: union_room_chat.s: SwitchCaseOfLastMessageCharacter
 	.globl gUnionRoomChatData_082C5091
 gUnionRoomChatData_082C5091: @ 0x082C5091
 	@ analyzed canonical ROM range 0x082C5091-0x082C517F
@@ -36,7 +36,7 @@ gUnionRoomChatData_082C5091: @ 0x082C5091
 	.byte 0xDA, 0xDB, 0xDC, 0xDD, 0xDE, 0xDF, 0xE0, 0xE1, 0xE2, 0xE3, 0xE4, 0xE5, 0xE6, 0xE7, 0xE8, 0xE9
 	.byte 0xEA, 0xEB, 0xEC, 0xED, 0xEE, 0xBB, 0xBC, 0xBD, 0xBE, 0xBF, 0xC0, 0xC1, 0xC2, 0xC3, 0xC4, 0xC5
 	.byte 0xC6, 0xC7, 0xC8, 0xC9, 0xCA, 0xCB, 0xCC, 0xCD, 0xCE, 0xCF, 0xD0, 0xD1, 0xD2, 0xD3, 0xD4
-	@ pret/pokeemerald-jp direct xref for 0x082C5180: union_room_chat.s: sub_0801EAB8, sub_0801FF88
+	@ pret/pokeemerald-jp direct xref for 0x082C5180: union_room_chat.s: AppendTextToMessage, sub_0801FF88
 	.globl gUnionRoomChatData_082C5180
 gUnionRoomChatData_082C5180: @ 0x082C5180
 	@ confirmed contiguous ROM pointer table: 28 entries from this address
@@ -83,7 +83,7 @@ sPointerTable_082C5180:
 	.4byte gText_UnionRoomChatKeyboard_Emoji8 @ +0x94
 	.4byte gText_UnionRoomChatKeyboard_Emoji9 @ +0x98
 	.4byte gText_UnionRoomChatKeyboard_Emoji9 + 0xB @ +0x9C
-	@ pret/pokeemerald-jp direct xref for 0x082C5220: union_room_chat.s: sub_080202D0
+	@ pret/pokeemerald-jp direct xref for 0x082C5220: union_room_chat.s: LoadKeyboardWindowGfx
 	.globl gUnionRoomChatData_082C5220
 gUnionRoomChatData_082C5220: @ 0x082C5220
 	@ analyzed canonical ROM range 0x082C5220-0x082C523F
@@ -105,7 +105,7 @@ gUnionRoomChat_Keyboard_Tilemap:
 	.if (. - gUnionRoomChat_Keyboard_Tilemap) != 0xAC
 	.error "gUnionRoomChat_Keyboard_Tilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x082C5348: union_room_chat.s: sub_080202D0
+	@ pret/pokeemerald-jp direct xref for 0x082C5348: union_room_chat.s: LoadKeyboardWindowGfx
 	.globl gUnionRoomChatData_082C5348
 gUnionRoomChatData_082C5348: @ 0x082C5348
 	@ analyzed canonical ROM range 0x082C5348-0x082C5367
@@ -113,7 +113,7 @@ gUnionRoomChatData_082C5348: @ 0x082C5348
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x0000, 0x0000, 0x673A, 0x7FFF, 0x7FFF, 0x14A5, 0x2A7F, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x082C5368: union_room_chat.s: sub_08020320
+	@ pret/pokeemerald-jp direct xref for 0x082C5368: union_room_chat.s: LoadChatWindowGfx
 	.globl gUnionRoomChatData_082C5368
 gUnionRoomChatData_082C5368: @ 0x082C5368
 	@ analyzed canonical ROM range 0x082C5368-0x082C5387
@@ -150,14 +150,14 @@ gUnionRoomChatData_082C56D4: @ 0x082C56D4
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x00, 0x00, 0xDE, 0x7F, 0x00, 0x00, 0x39, 0x73, 0x46, 0x03, 0x9B, 0x6B, 0x00, 0x7C, 0x59, 0x6F
 	.byte 0x1F, 0x00, 0x5B, 0x63, 0xFF, 0x02, 0x9C, 0x6F, 0x18, 0x63, 0x85, 0x10, 0x00, 0x00, 0xE7, 0x1C
-	@ pret/pokeemerald-jp direct xref for 0x082C56F4: union_room_chat.s: sub_0801F2E0
+	@ pret/pokeemerald-jp direct xref for 0x082C56F4: union_room_chat.s: TryAllocDisplay
 	.globl gUnionRoomChatData_082C56F4
 gUnionRoomChatData_082C56F4: @ 0x082C56F4
 	@ analyzed canonical ROM range 0x082C56F4-0x082C5703
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0070, 0x0000, 0x11FD, 0x0000, 0x217A, 0x0000, 0x70F7, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x082C5704: union_room_chat.s: sub_0801F2E0
+	@ pret/pokeemerald-jp direct xref for 0x082C5704: union_room_chat.s: TryAllocDisplay
 	.globl gUnionRoomChatData_082C5704
 gUnionRoomChatData_082C5704: @ 0x082C5704
 	@ analyzed canonical ROM range 0x082C5704-0x082C572B
@@ -169,29 +169,29 @@ gUnionRoomChatData_082C5704: @ 0x082C5704
 	@ Resolved pointer table; original ROM range 0x2C572C..0x2C57D3.
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
-	.4byte sub_0801F468
+	.4byte Display_LoadGfx
 	.4byte TYPE_POISON
 	.4byte sub_0801F508
 	.4byte GROWTH_FAST
-	.4byte sub_0801F540
+	.4byte Display_HideKeyboardSwapMenu
 	.4byte TYPE_ROCK
 	.4byte Display_SwitchPages
 	.4byte TYPE_FIGHT
 	.4byte sub_0801F5E4
 	.4byte TYPE_BUG
-	.4byte sub_0801F5F0
+	.4byte Display_AskQuitChatting
 	.4byte TYPE_GHOST
 	.4byte Display_DestroyYesNoDialog
 	.4byte TYPE_STEEL
 	.4byte Display_UpdateMessageBuffer
 	.4byte ABILITY_STATIC
-	.4byte sub_0801F6EC
+	.4byte Display_AskRegisterText
 	.4byte TYPE_FIRE
-	.4byte sub_0801F794
+	.4byte Display_CancelRegister
 	.4byte TYPE_WATER
 	.4byte Display_ReturnToKeyboard
 	.4byte TYPE_GRASS
-	.4byte sub_0801F878
+	.4byte Display_ScrollChat
 	.4byte TYPE_FLYING
 	.4byte Display_AnimateKeyboardCursor
 	.4byte TYPE_ELECTRIC
@@ -199,7 +199,7 @@ gUnionRoomChatData_082C5704: @ 0x082C5704
 	.4byte PSR_IRQ_MODE
 	.4byte sub_0801F9C4
 	.4byte PSR_SVC_MODE
-	.4byte sub_0801FA08
+	.4byte Display_PrintLeaderLeft
 	.4byte TYPE_PSYCHIC
 	.4byte sub_0801FA5C
 	.4byte TYPE_ICE
@@ -207,10 +207,10 @@ gUnionRoomChatData_082C5704: @ 0x082C5704
 	.4byte TYPE_DRAGON
 	.4byte sub_0801FAFC
 	.4byte TYPE_DARK
-	.4byte sub_0801FB40
+	.4byte Display_PrintSavedTheGame
 	.4byte MAP_NUM_ROUTE105
 	.4byte sub_0801FB98
-	@ pret/pokeemerald-jp direct xref for 0x082C57D4: union_room_chat.s: sub_0801FD40
+	@ pret/pokeemerald-jp direct xref for 0x082C57D4: union_room_chat.s: AddStdMessageWindow
 	.globl gUnionRoomChatData_082C57D4
 gUnionRoomChatData_082C57D4: @ 0x082C57D4
 	@ analyzed canonical ROM range 0x082C57D4-0x082C5857
@@ -293,7 +293,7 @@ gLz77Asset_082C5B78: @ 0x082C5B78
 gLz77Asset_082C5BCC: @ 0x082C5BCC
 	.incbin "build/assets/lz77_raw/082C5BCC.bin.lz"
 	.byte 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x082C5D4C: union_room_chat.s: sub_080205AC
+	@ pret/pokeemerald-jp direct xref for 0x082C5D4C: union_room_chat.s: TryAllocSprites
 	.globl gUnionRoomChatData_082C5D4C
 gUnionRoomChatData_082C5D4C: @ 0x082C5D4C
 	@ analyzed canonical ROM range 0x082C5D4C-0x082C5D73
@@ -323,7 +323,7 @@ gUnionRoomChatData_082C5D4C: @ 0x082C5D4C
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082C5D70 parent=gUnionRoomChatData_082C5D4C entry=4 sheetSize=0x400 tag=4
 	@ ANALYSIS: SOURCE_RANGE addr=0x082C5D70 size=0x4
 	.2byte 0x400, 4 @ size, tag
-	@ pret/pokeemerald-jp direct xref for 0x082C5D74: union_room_chat.s: sub_080205AC
+	@ pret/pokeemerald-jp direct xref for 0x082C5D74: union_room_chat.s: TryAllocSprites
 	.globl gUnionRoomChatData_082C5D74
 gUnionRoomChatData_082C5D74: @ 0x082C5D74
 	@ analyzed canonical ROM range 0x082C5D74-0x082C5DB3
@@ -333,7 +333,7 @@ gUnionRoomChatData_082C5D74: @ 0x082C5D74
 	.byte 0x00, 0x00, 0x1E, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x20, 0x00, 0x1E, 0x00, 0xFF, 0xFF, 0x00, 0x00
 	.byte 0x40, 0x00, 0x1E, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x60, 0x00, 0x1E, 0x00, 0xFF, 0xFF, 0x00, 0x00
 	.byte 0x84, 0x5D, 0x2C, 0x08, 0x8C, 0x5D, 0x2C, 0x08, 0x94, 0x5D, 0x2C, 0x08, 0x9C, 0x5D, 0x2C, 0x08
-	@ pret/pokeemerald-jp direct xref for 0x082C5DB4: union_room_chat.s: sub_08020604
+	@ pret/pokeemerald-jp direct xref for 0x082C5DB4: union_room_chat.s: CreateKeyboardCursorSprite
 	.globl gUnionRoomChatData_082C5DB4
 gUnionRoomChatData_082C5DB4: @ 0x082C5DB4
 	@ analyzed canonical ROM range 0x082C5DB4-0x082C5DD3
@@ -347,13 +347,13 @@ gUnionRoomChatData_082C5DB4: @ 0x082C5DB4
 	.4byte SpriteCallbackDummy @ +0x14
 	.4byte 0x00008000 @ +0x18
 	.4byte 0x00000800 @ +0x1C
-	@ pret/pokeemerald-jp direct xref for 0x082C5DD4: union_room_chat.s: sub_08020780
+	@ pret/pokeemerald-jp direct xref for 0x082C5DD4: union_room_chat.s: CreateTextEntrySprites
 	.globl gUnionRoomChatData_082C5DD4
 gUnionRoomChatData_082C5DD4: @ 0x082C5DD4
 	@ analyzed canonical ROM range 0x082C5DD4-0x082C5DEB
 sSpriteTemplate_082C5DD4: @ 0x082C5DD4
 	rodata_sprite_template 0x0002, 0x0000, 0x082C5DCC, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_TextEntryCursor
-	@ pret/pokeemerald-jp direct xref for 0x082C5DEC: union_room_chat.s: sub_08020780
+	@ pret/pokeemerald-jp direct xref for 0x082C5DEC: union_room_chat.s: CreateTextEntrySprites
 	.globl gUnionRoomChatData_082C5DEC
 gUnionRoomChatData_082C5DEC: @ 0x082C5DEC
 	@ analyzed canonical ROM range 0x082C5DEC-0x082C5E43
@@ -387,13 +387,13 @@ gUnionRoomChatData_082C5DEC: @ 0x082C5DEC
 	.2byte 0x0018, 0x0002, 0xFFFF, 0x0000
 	@ ANALYSIS: ANIM_POINTER_TABLE size=0x10 addr=0x082C5E34 entries=4
 	.4byte gUnionRoomChatData_082C5DEC + 0x28, gUnionRoomChatData_082C5DEC + 0x30, gUnionRoomChatData_082C5DEC + 0x38, gUnionRoomChatData_082C5DEC + 0x40
-	@ pret/pokeemerald-jp direct xref for 0x082C5E44: union_room_chat.s: sub_08020838
+	@ pret/pokeemerald-jp direct xref for 0x082C5E44: union_room_chat.s: CreateRButtonSprites
 	.globl gUnionRoomChatData_082C5E44
 gUnionRoomChatData_082C5E44: @ 0x082C5E44
 	@ analyzed canonical ROM range 0x082C5E44-0x082C5E5B
 sSpriteTemplate_082C5E44: @ 0x082C5E44
 	rodata_sprite_template 0x0003, 0x0000, 0x082C5E04, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x082C5E5C: union_room_chat.s: sub_08020838
+	@ pret/pokeemerald-jp direct xref for 0x082C5E5C: union_room_chat.s: CreateRButtonSprites
 	.globl gUnionRoomChatData_082C5E5C
 gUnionRoomChatData_082C5E5C: @ 0x082C5E5C
 	@ analyzed canonical ROM range 0x082C5E5C-0x082C5E73

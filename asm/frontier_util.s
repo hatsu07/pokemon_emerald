@@ -579,8 +579,8 @@ _081A1AC6:
 	.align 2, 0
 	thumb_func_end ShowFacilityResultsWindow
 
-	thumb_func_start sub_081A1ACC
-sub_081A1ACC: @ 0x081A1ACC
+	thumb_func_start IsWinStreakActive
+IsWinStreakActive: @ 0x081A1ACC
 	push {lr}
 	ldr r1, _081A1AE4
 	ldr r1, [r1]
@@ -601,7 +601,7 @@ _081A1AEE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081A1ACC
+	thumb_func_end IsWinStreakActive
 
 	thumb_func_start TowerPrintStreak
 TowerPrintStreak: @ 0x081A1AF4
@@ -796,7 +796,7 @@ _081A1C5E:
 	movs r0, #0x80
 	lsls r0, r0, #0xb
 _081A1C62:
-	bl sub_081A1ACC
+	bl IsWinStreakActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -1105,7 +1105,7 @@ _081A1EE4:
 	movs r0, #0x80
 	lsls r0, r0, #0xd
 _081A1EE8:
-	bl sub_081A1ACC
+	bl IsWinStreakActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -1488,7 +1488,7 @@ _081A2212:
 	movs r0, #0x80
 	lsls r0, r0, #0xf
 _081A2216:
-	bl sub_081A1ACC
+	bl IsWinStreakActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -1755,7 +1755,7 @@ _081A2446:
 	movs r0, #0x80
 	lsls r0, r0, #3
 _081A244A:
-	bl sub_081A1ACC
+	bl IsWinStreakActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -2090,7 +2090,7 @@ sub_081A26FC: @ 0x081A26FC
 _081A271E:
 	movs r0, #0x40
 _081A2720:
-	bl sub_081A1ACC
+	bl IsWinStreakActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -2468,7 +2468,7 @@ _081A2A2C:
 	movs r0, #0x80
 	lsls r0, r0, #0x11
 _081A2A30:
-	bl sub_081A1ACC
+	bl IsWinStreakActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -2781,7 +2781,7 @@ _081A2CC0:
 	movs r0, #0x80
 	lsls r0, r0, #5
 _081A2CC4:
-	bl sub_081A1ACC
+	bl IsWinStreakActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -3096,8 +3096,8 @@ _081A2F88: .4byte 0x03005AF0
 _081A2F8C: .4byte 0x00000624
 	thumb_func_end PrintHallRecords
 
-	thumb_func_start sub_081A2F90
-sub_081A2F90: @ 0x081A2F90
+	thumb_func_start CheckPutFrontierTVShowOnAir
+CheckPutFrontierTVShowOnAir: @ 0x081A2F90
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3575,10 +3575,10 @@ _081A335E:
 _081A3370: .4byte 0x03005AF0
 _081A3374: .4byte 0x00000E1A
 _081A3378: .4byte 0x00000E1E
-	thumb_func_end sub_081A2F90
+	thumb_func_end CheckPutFrontierTVShowOnAir
 
-	thumb_func_start sub_081A337C
-sub_081A337C: @ 0x081A337C
+	thumb_func_start Script_GetFrontierBrainStatus
+Script_GetFrontierBrainStatus: @ 0x081A337C
 	push {r4, lr}
 	ldr r0, _081A3398
 	bl VarGet
@@ -3593,7 +3593,7 @@ sub_081A337C: @ 0x081A337C
 	.align 2, 0
 _081A3398: .4byte 0x000040CF
 _081A339C: .4byte 0x02037290
-	thumb_func_end sub_081A337C
+	thumb_func_end Script_GetFrontierBrainStatus
 
 	thumb_func_start GetFrontierBrainStatus
 GetFrontierBrainStatus: @ 0x081A33A0
@@ -3967,8 +3967,8 @@ _081A3698: .4byte 0xFFFFFE70
 _081A369C: .4byte gFrontierUtilData_085DC23E
 	thumb_func_end CopyFrontierTrainerText
 
-	thumb_func_start sub_081A36A0
-sub_081A36A0: @ 0x081A36A0
+	thumb_func_start ResetWinStreaks
+ResetWinStreaks: @ 0x081A36A0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4063,7 +4063,7 @@ _081A374C: .4byte 0x00000DDA
 _081A3750: .4byte 0x00000E04
 _081A3754: .4byte 0x00000E1A
 _081A3758: .4byte 0x00000CA8
-	thumb_func_end sub_081A36A0
+	thumb_func_end ResetWinStreaks
 
 	thumb_func_start GetCurrentFacilityWinStreak
 GetCurrentFacilityWinStreak: @ 0x081A375C
@@ -4990,17 +4990,17 @@ _081A3EA8: .4byte 0x02037290
 _081A3EAC: .4byte 0x00000CA9
 	thumb_func_end sub_081A3CF0
 
-	thumb_func_start sub_081A3EB0
-sub_081A3EB0: @ 0x081A3EB0
+	thumb_func_start ValidateVisitingTrainer
+ValidateVisitingTrainer: @ 0x081A3EB0
 	push {lr}
 	bl ValidateEReaderTrainer
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081A3EB0
+	thumb_func_end ValidateVisitingTrainer
 
-	thumb_func_start sub_081A3EBC
-sub_081A3EBC: @ 0x081A3EBC
+	thumb_func_start IncrementWinStreak
+IncrementWinStreak: @ 0x081A3EBC
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _081A3EF0
 	ldr r0, [r0]
@@ -5173,7 +5173,7 @@ _081A4020:
 _081A4028: .4byte 0x03005AF0
 _081A402C: .4byte 0x00000E1A
 _081A4030: .4byte 0x0000270E
-	thumb_func_end sub_081A3EBC
+	thumb_func_end IncrementWinStreak
 
 	thumb_func_start RestoreHeldItems
 RestoreHeldItems: @ 0x081A4034
@@ -6194,8 +6194,8 @@ _081A4824: .4byte 0x0000058E
 _081A4828: .4byte 0x00000584
 	thumb_func_end ClearRankingHallRecords
 
-	thumb_func_start sub_081A482C
-sub_081A482C: @ 0x081A482C
+	thumb_func_start SaveGameFrontier
+SaveGameFrontier: @ 0x081A482C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6252,7 +6252,7 @@ _081A4880:
 	.align 2, 0
 _081A48A4: .4byte 0x02024190
 _081A48A8: .4byte 0x0202418D
-	thumb_func_end sub_081A482C
+	thumb_func_end SaveGameFrontier
 
 	thumb_func_start PrintHyphens
 PrintHyphens: @ 0x081A48AC

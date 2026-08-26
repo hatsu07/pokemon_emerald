@@ -106,7 +106,7 @@ gEasyChatGroups: @ 0x08578D14
 	.4byte gEasyChatGroup_TrendySaying + 0x18C @ EC_GROUP_POKEMON_NATIONAL wordData (Pokemon2 group data)
 	.2byte 251, 251 @ EC_GROUP_POKEMON_NATIONAL: numWords, numEnabledWords
 
-	@ Japanese Easy Chat search buckets consumed by sub_0811F9C8.
+	@ Japanese Easy Chat search buckets consumed by SetUnlockedWordsByAlphabet.
 	@ 0xFFFF, N, <N words> encodes one special run; the descriptor count
 	@ advances by N + 2 exactly as in the original JP consumer.
 
@@ -508,7 +508,7 @@ sEasyChatWordList_JP_44: @ 0x08579CC0; logicalCount=33
 	.2byte 0x0042
 
 	.2byte 0x0000 @ alignment before gEasyChatWordListTable_JP
-	@ Japanese Easy Chat word-list descriptor table used by sub_0811F9C8
+	@ Japanese Easy Chat word-list descriptor table used by SetUnlockedWordsByAlphabet
 	.globl gEasyChatWordListTable_JP
 gEasyChatWordListTable_JP: @ 0x08579D04
 	@ Each entry is {encodedWordList, logicalWordCount}.

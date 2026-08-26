@@ -396,7 +396,7 @@ Task_StarterChoose2: @ 0x08134214
 	ands r0, r3
 	cmp r0, #0
 	beq _081342B0
-	bl sub_0813464C
+	bl ClearStarterLabel
 	ldr r0, _08134298
 	ldr r1, _0813429C
 	lsls r2, r4, #1
@@ -897,8 +897,8 @@ _08134644: .4byte 0x030011F8
 _08134648: .4byte 0x08590C1C
 	thumb_func_end CreateStarterPokemonLabel
 
-	thumb_func_start sub_0813464C
-sub_0813464C: @ 0x0813464C
+	thumb_func_start ClearStarterLabel
+ClearStarterLabel: @ 0x0813464C
 	push {r4, lr}
 	ldr r4, _08134684
 	ldrb r0, [r4]
@@ -923,7 +923,7 @@ sub_0813464C: @ 0x0813464C
 	bx r0
 	.align 2, 0
 _08134684: .4byte 0x030011F8
-	thumb_func_end sub_0813464C
+	thumb_func_end ClearStarterLabel
 
 	thumb_func_start Task_MoveStarterChooseCursor
 Task_MoveStarterChooseCursor: @ 0x08134688
@@ -931,7 +931,7 @@ Task_MoveStarterChooseCursor: @ 0x08134688
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
-	bl sub_0813464C
+	bl ClearStarterLabel
 	ldr r1, _081346A8
 	lsls r0, r4, #2
 	adds r0, r0, r4

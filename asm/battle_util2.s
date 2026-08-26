@@ -310,8 +310,8 @@ _08056DE4: .4byte 0x02023D12
 _08056DE8: .4byte 0x02024190
 	thumb_func_end AdjustFriendshipOnBattleFaint
 
-	thumb_func_start sub_08056DEC
-sub_08056DEC: @ 0x08056DEC
+	thumb_func_start SwitchPartyOrderInGameMulti
+SwitchPartyOrderInGameMulti: @ 0x08056DEC
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -372,7 +372,7 @@ _08056E58:
 _08056E60: .4byte 0x02023D12
 _08056E64: .4byte 0x0203CBCC
 _08056E68: .4byte 0x02024140
-	thumb_func_end sub_08056DEC
+	thumb_func_end SwitchPartyOrderInGameMulti
 
 	thumb_func_start sub_08056E6C
 sub_08056E6C: @ 0x08056E6C

@@ -728,7 +728,7 @@ gTVTextPointerTable:
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ ROM pointer 0x082BF310
-	.4byte sub_080F7FF8 @ ROM pointer 0x080F7FF9
+	.4byte SpriteCB_Confetti @ ROM pointer 0x080F7FF9
 	@ ANALYSIS: RAW_RANGE offset=0x569324, size=0x8
 	.byte 0xCC, 0xD4, 0xC2, 0x08, 0x20, 0x02, 0xC9, 0x0B
 	@ ANALYSIS: RAW_RANGE offset=0x56932C, size=0x8

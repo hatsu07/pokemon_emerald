@@ -6132,8 +6132,8 @@ _080A826C:
 	.align 2, 0
 	thumb_func_end SetAverageBattlerPositions
 
-	thumb_func_start sub_080A8290
-sub_080A8290: @ 0x080A8290
+	thumb_func_start CreateInvisibleSpriteCopy
+CreateInvisibleSpriteCopy: @ 0x080A8290
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -6211,10 +6211,10 @@ sub_080A8290: @ 0x080A8290
 _080A8328: .4byte 0x08007141
 _080A832C: .4byte 0x020205AC
 _080A8330: .4byte 0xFFFFFC00
-	thumb_func_end sub_080A8290
+	thumb_func_end CreateInvisibleSpriteCopy
 
-	thumb_func_start sub_080A8334
-sub_080A8334: @ 0x080A8334
+	thumb_func_start AnimTranslateLinearAndFlicker_Flipped
+AnimTranslateLinearAndFlicker_Flipped: @ 0x080A8334
 	push {r4, lr}
 	adds r4, r0, #0
 	bl SetSpriteCoordsToAnimAttackerCoords
@@ -6274,10 +6274,10 @@ _080A837E:
 _080A83A8: .4byte 0x020380BE
 _080A83AC: .4byte 0x080A6015
 _080A83B0: .4byte 0x080A5FA5
-	thumb_func_end sub_080A8334
+	thumb_func_end AnimTranslateLinearAndFlicker_Flipped
 
-	thumb_func_start sub_080A83B4
-sub_080A83B4: @ 0x080A83B4
+	thumb_func_start AnimTranslateLinearAndFlicker
+AnimTranslateLinearAndFlicker: @ 0x080A83B4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080A83DC
@@ -6334,10 +6334,10 @@ _080A83EE:
 _080A8420: .4byte 0x020380BE
 _080A8424: .4byte 0x080A6015
 _080A8428: .4byte 0x080A5FA5
-	thumb_func_end sub_080A83B4
+	thumb_func_end AnimTranslateLinearAndFlicker
 
-	thumb_func_start sub_080A842C
-sub_080A842C: @ 0x080A842C
+	thumb_func_start AnimSpinningSparkle
+AnimSpinningSparkle: @ 0x080A842C
 	push {r4, lr}
 	adds r4, r0, #0
 	bl SetSpriteCoordsToAnimAttackerCoords
@@ -6380,10 +6380,10 @@ _080A8464:
 _080A8480: .4byte 0x020380BE
 _080A8484: .4byte 0x080A60A1
 _080A8488: .4byte 0x080A34C5
-	thumb_func_end sub_080A842C
+	thumb_func_end AnimSpinningSparkle
 
-	thumb_func_start sub_080A848C
-sub_080A848C: @ 0x080A848C
+	thumb_func_start AnimTask_AttackerPunchWithTrace
+AnimTask_AttackerPunchWithTrace: @ 0x080A848C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -6490,10 +6490,10 @@ _080A8564: .4byte 0x020377B4
 _080A8568: .4byte 0x04000008
 _080A856C: .4byte 0x020380BE
 _080A8570: .4byte 0x080A8575
-	thumb_func_end sub_080A848C
+	thumb_func_end AnimTask_AttackerPunchWithTrace
 
-	thumb_func_start sub_080A8574
-sub_080A8574: @ 0x080A8574
+	thumb_func_start AnimTask_AttackerPunchWithTrace_Step
+AnimTask_AttackerPunchWithTrace_Step: @ 0x080A8574
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -6520,7 +6520,7 @@ _080A859C:
 _080A85A2:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080A8640
+	bl CreateBattlerTrace
 	ldr r2, _080A85D4
 	movs r0, #8
 	ldrsh r1, [r4, r0]
@@ -6546,7 +6546,7 @@ _080A85D4: .4byte 0x020205AC
 _080A85D8:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080A8640
+	bl CreateBattlerTrace
 	ldr r3, _080A861C
 	movs r0, #8
 	ldrsh r1, [r4, r0]
@@ -6594,10 +6594,10 @@ _080A8634:
 	bx r0
 	.align 2, 0
 _080A863C: .4byte 0x00002771
-	thumb_func_end sub_080A8574
+	thumb_func_end AnimTask_AttackerPunchWithTrace_Step
 
-	thumb_func_start sub_080A8640
-sub_080A8640: @ 0x080A8640
+	thumb_func_start CreateBattlerTrace
+CreateBattlerTrace: @ 0x080A8640
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6662,10 +6662,10 @@ _080A86B0:
 	.align 2, 0
 _080A86BC: .4byte 0x020205AC
 _080A86C0: .4byte 0x080A86C5
-	thumb_func_end sub_080A8640
+	thumb_func_end CreateBattlerTrace
 
-	thumb_func_start sub_080A86C4
-sub_080A86C4: @ 0x080A86C4
+	thumb_func_start AnimBattlerTrace
+AnimBattlerTrace: @ 0x080A86C4
 	push {lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x2e]
@@ -6691,10 +6691,10 @@ _080A86EE:
 	bx r0
 	.align 2, 0
 _080A86F4: .4byte 0x03005B60
-	thumb_func_end sub_080A86C4
+	thumb_func_end AnimBattlerTrace
 
-	thumb_func_start sub_080A86F8
-sub_080A86F8: @ 0x080A86F8
+	thumb_func_start AnimWeatherBallUp
+AnimWeatherBallUp: @ 0x080A86F8
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _080A872C
@@ -6734,7 +6734,7 @@ _080A8732:
 _080A8744: .4byte 0x0000FFF6
 _080A8748: .4byte 0x0000FFD8
 _080A874C: .4byte 0x080A8751
-	thumb_func_end sub_080A86F8
+	thumb_func_end AnimWeatherBallUp
 
 	thumb_func_start AnimWeatherBallUp_Step
 AnimWeatherBallUp_Step: @ 0x080A8750

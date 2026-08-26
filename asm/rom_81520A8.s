@@ -159,8 +159,8 @@ _0815218A:
 	.align 2, 0
 	thumb_func_end SetTilemapRect_Unused
 
-	thumb_func_start sub_0815219C
-sub_0815219C: @ 0x0815219C
+	thumb_func_start ConfettiUtil_Init
+ConfettiUtil_Init: @ 0x0815219C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -236,10 +236,10 @@ _08152220:
 	bx r1
 	.align 2, 0
 _0815222C: .4byte gDummyOamData
-	thumb_func_end sub_0815219C
+	thumb_func_end ConfettiUtil_Init
 
-	thumb_func_start sub_08152230
-sub_08152230: @ 0x08152230
+	thumb_func_start ConfettiUtil_Free
+ConfettiUtil_Free: @ 0x08152230
 	push {r4, r5, r6, r7, lr}
 	movs r3, #0
 	ldr r0, _08152244
@@ -301,10 +301,10 @@ _081522A0:
 	.align 2, 0
 _081522A8: .4byte 0x03002598
 _081522AC: .4byte gDummyOamData
-	thumb_func_end sub_08152230
+	thumb_func_end ConfettiUtil_Free
 
-	thumb_func_start sub_081522B0
-sub_081522B0: @ 0x081522B0
+	thumb_func_start ConfettiUtil_Update
+ConfettiUtil_Update: @ 0x081522B0
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -451,7 +451,7 @@ _081523C0: .4byte 0x000003FF
 _081523C4: .4byte 0xFFFFFC00
 _081523C8: .4byte 0x03002598
 _081523CC: .4byte 0x0203A884
-	thumb_func_end sub_081522B0
+	thumb_func_end ConfettiUtil_Update
 
 	thumb_func_start SetAnimAndTileNum
 SetAnimAndTileNum: @ 0x081523D0
@@ -491,8 +491,8 @@ _0815240E:
 	bx r1
 	thumb_func_end SetAnimAndTileNum
 
-	thumb_func_start sub_08152414
-sub_08152414: @ 0x08152414
+	thumb_func_start ConfettiUtil_SetCallback
+ConfettiUtil_SetCallback: @ 0x08152414
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -525,10 +525,10 @@ _0815244A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08152414
+	thumb_func_end ConfettiUtil_SetCallback
 
-	thumb_func_start sub_08152450
-sub_08152450: @ 0x08152450
+	thumb_func_start ConfettiUtil_SetData
+ConfettiUtil_SetData: @ 0x08152450
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -572,10 +572,10 @@ _08152498:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08152450
+	thumb_func_end ConfettiUtil_SetData
 
-	thumb_func_start sub_081524A0
-sub_081524A0: @ 0x081524A0
+	thumb_func_start ConfettiUtil_AddNew
+ConfettiUtil_AddNew: @ 0x081524A0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -714,7 +714,7 @@ _0815259C:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081524A0
+	thumb_func_end ConfettiUtil_AddNew
 
 	thumb_func_start sub_081525AC
 sub_081525AC: @ 0x081525AC

@@ -22383,7 +22383,7 @@ GroundEffect_FlowingWater: @ 0x08096948
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x22
-	bl sub_08097758
+	bl StartFieldEffectForObjectEvent
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -22538,7 +22538,7 @@ GroundEffect_StepOnPuddle: @ 0x08096A60
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0xf
-	bl sub_08097758
+	bl StartFieldEffectForObjectEvent
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -22549,7 +22549,7 @@ GroundEffect_SandHeap: @ 0x08096A70
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x27
-	bl sub_08097758
+	bl StartFieldEffectForObjectEvent
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -22706,7 +22706,7 @@ GroundEffect_ShortGrass: @ 0x08096B90
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x29
-	bl sub_08097758
+	bl StartFieldEffectForObjectEvent
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -22717,7 +22717,7 @@ GroundEffect_HotSprings: @ 0x08096BA0
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2a
-	bl sub_08097758
+	bl StartFieldEffectForObjectEvent
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -24358,8 +24358,8 @@ _0809771C: .4byte 0x00003106
 _08097720: .4byte 0x084E6CB4
 	thumb_func_end sub_080976D8
 
-	thumb_func_start sub_08097724
-sub_08097724: @ 0x08097724
+	thumb_func_start IsVirtualObjectAnimating
+IsVirtualObjectAnimating: @ 0x08097724
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -24388,10 +24388,10 @@ _08097752:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08097724
+	thumb_func_end IsVirtualObjectAnimating
 
-	thumb_func_start sub_08097758
-sub_08097758: @ 0x08097758
+	thumb_func_start StartFieldEffectForObjectEvent
+StartFieldEffectForObjectEvent: @ 0x08097758
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -24409,7 +24409,7 @@ sub_08097758: @ 0x08097758
 	bx r1
 	.align 2, 0
 _0809777C: .4byte 0x020388A8
-	thumb_func_end sub_08097758
+	thumb_func_end StartFieldEffectForObjectEvent
 
 	thumb_func_start DoShadowFieldEffect
 DoShadowFieldEffect: @ 0x08097780
@@ -24423,7 +24423,7 @@ DoShadowFieldEffect: @ 0x08097780
 	orrs r0, r2
 	strb r0, [r1, #2]
 	movs r0, #3
-	bl sub_08097758
+	bl StartFieldEffectForObjectEvent
 _08097798:
 	pop {r0}
 	bx r0

@@ -53,7 +53,7 @@ CB2_ReturnAndChooseMonToGivePokeblock: @ 0x08166058
 	str r1, [r0, #4]
 	ldr r4, _081660C0
 	ldrb r0, [r4]
-	bl sub_081670E8
+	bl GetSelectionIdFromPartyId
 	strb r0, [r4]
 	ldr r5, [r5]
 	movs r1, #0
@@ -163,7 +163,7 @@ VBlankCB_UsePokeblockMenu: @ 0x0816614C
 	ldr r0, [r0]
 	ldr r1, _08166174
 	adds r0, r0, r1
-	bl sub_081D1750
+	bl ConditionGraph_Draw
 	bl ScanlineEffect_InitHBlankDmaTransfer
 	pop {r0}
 	bx r0
@@ -278,7 +278,7 @@ _08166270:
 	ldr r1, [r2]
 	b _0816634C
 _08166274:
-	bl sub_08168130
+	bl LoadConditionTitle
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08166362
@@ -287,20 +287,20 @@ _08166280:
 	ldr r1, _0816628C
 	movs r0, #0x14
 	strh r0, [r1]
-	bl sub_08167224
+	bl LoadPartyInfo
 	b _08166348
 	.align 2, 0
 _0816628C: .4byte 0x03002350
 _08166290:
-	bl sub_08167734
+	bl LoadUsePokeblockMenuGfx
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08166362
 	b _08166348
 _0816629C:
 	movs r0, #0
-	bl sub_0816740C
-	bl sub_08167564
+	bl UpdateMonPic
+	bl LoadAndCreateSelectionIcons
 	b _08166348
 _081662A8:
 	ldr r0, _081662BC
@@ -367,7 +367,7 @@ _08166330: .4byte 0x00007C58
 _08166334:
 	movs r0, #0
 	movs r1, #1
-	bl sub_081679A4
+	bl UpdateMonInfoText
 	movs r0, #0
 	bl PutWindowTilemap
 	movs r0, #1
@@ -528,7 +528,7 @@ _08166484:
 	movs r0, #5
 	bl PlaySE
 	movs r0, #1
-	bl sub_08167AA8
+	bl UpdateSelection
 	ldr r0, _081664B8
 	ldr r0, [r0]
 	ldr r1, _081664BC
@@ -552,7 +552,7 @@ _081664C4:
 	movs r0, #5
 	bl PlaySE
 	movs r0, #0
-	bl sub_08167AA8
+	bl UpdateSelection
 	ldr r0, _081664F0
 	ldr r0, [r0]
 	ldr r2, _081664F4
@@ -677,7 +677,7 @@ _081665D8:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081665F4
-	bl sub_08166D5C
+	bl PrintWontEatAnymore
 	ldr r0, _081665F0
 	ldr r0, [r0]
 	adds r0, #0x50
@@ -735,7 +735,7 @@ _08166644:
 	ldr r1, _08166684
 	adds r0, r0, r1
 	ldrb r0, [r0]
-	bl sub_081670A8
+	bl GetPartyIdFromSelectionId
 	ldr r1, _08166688
 	strb r0, [r1]
 	ldr r1, _0816668C
@@ -853,7 +853,7 @@ _08166748:
 	ldr r0, [r4]
 	adds r0, #0x56
 	ldrb r0, [r0]
-	bl sub_08167AA8
+	bl UpdateSelection
 	ldr r1, [r4]
 	b _081667EE
 	.align 2, 0
@@ -1045,7 +1045,7 @@ _081668CC:
 	adds r1, r2, r1
 	adds r2, r2, r5
 	bl ConditionGraph_SetNewPositions
-	bl sub_0816713C
+	bl LoadAndCreateUpDownSprites
 	ldr r1, [r6]
 	b _081669B8
 	.align 2, 0
@@ -1068,10 +1068,10 @@ _08166920:
 	ldr r4, _0816698C
 	adds r0, r0, r4
 	ldrb r0, [r0]
-	bl sub_081670A8
+	bl GetPartyIdFromSelectionId
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08167FFC
+	bl CalculateNumAdditionalSparkles
 	ldr r3, [r5]
 	adds r4, r3, r4
 	ldrb r1, [r4]
@@ -1323,7 +1323,7 @@ AskUsePokeblock: @ 0x08166B50
 	ldr r1, _08166BDC
 	adds r0, r0, r1
 	ldrb r0, [r0]
-	bl sub_081670A8
+	bl GetPartyIdFromSelectionId
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0x64
@@ -1567,8 +1567,8 @@ _08166D50:
 _08166D58: .4byte 0x02021C7C
 	thumb_func_end TryPrintNextEnhancement
 
-	thumb_func_start sub_08166D5C
-sub_08166D5C: @ 0x08166D5C
+	thumb_func_start PrintWontEatAnymore
+PrintWontEatAnymore: @ 0x08166D5C
 	push {lr}
 	sub sp, #0xc
 	movs r0, #2
@@ -1595,7 +1595,7 @@ sub_08166D5C: @ 0x08166D5C
 	bx r0
 	.align 2, 0
 _08166D94: .4byte 0x085CBD57
-	thumb_func_end sub_08166D5C
+	thumb_func_end PrintWontEatAnymore
 
 	thumb_func_start EraseMenuWindow
 EraseMenuWindow: @ 0x08166D98
@@ -2003,8 +2003,8 @@ _081670A2:
 	.align 2, 0
 	thumb_func_end IsSheenMaxed
 
-	thumb_func_start sub_081670A8
-sub_081670A8: @ 0x081670A8
+	thumb_func_start GetPartyIdFromSelectionId
+GetPartyIdFromSelectionId: @ 0x081670A8
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2039,10 +2039,10 @@ _081670E2:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081670A8
+	thumb_func_end GetPartyIdFromSelectionId
 
-	thumb_func_start sub_081670E8
-sub_081670E8: @ 0x081670E8
+	thumb_func_start GetSelectionIdFromPartyId
+GetSelectionIdFromPartyId: @ 0x081670E8
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2077,14 +2077,14 @@ _08167118:
 	bx r1
 	.align 2, 0
 _08167124: .4byte 0x02024190
-	thumb_func_end sub_081670E8
+	thumb_func_end GetSelectionIdFromPartyId
 
 	thumb_func_start GetPartyIdFromSelectionId_
 GetPartyIdFromSelectionId_: @ 0x08167128
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_081670A8
+	bl GetPartyIdFromSelectionId
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r1}
@@ -2092,8 +2092,8 @@ GetPartyIdFromSelectionId_: @ 0x08167128
 	.align 2, 0
 	thumb_func_end GetPartyIdFromSelectionId_
 
-	thumb_func_start sub_0816713C
-sub_0816713C: @ 0x0816713C
+	thumb_func_start LoadAndCreateUpDownSprites
+LoadAndCreateUpDownSprites: @ 0x0816713C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2170,10 +2170,10 @@ _081671D0: .4byte sUpDownCoordsOnGraph
 _081671D4: .4byte 0x020205C8
 _081671D8: .4byte sSpriteTemplate_UpDown
 _081671DC: .4byte 0x081671E1
-	thumb_func_end sub_0816713C
+	thumb_func_end LoadAndCreateUpDownSprites
 
-	thumb_func_start sub_081671E0
-sub_081671E0: @ 0x081671E0
+	thumb_func_start SpriteCB_UpDown
+SpriteCB_UpDown: @ 0x081671E0
 	push {lr}
 	adds r1, r0, #0
 	movs r2, #0x2e
@@ -2211,10 +2211,10 @@ _0816721C:
 	bx r0
 	.align 2, 0
 _08167220: .4byte 0x0203B95C
-	thumb_func_end sub_081671E0
+	thumb_func_end SpriteCB_UpDown
 
-	thumb_func_start sub_08167224
-sub_08167224: @ 0x08167224
+	thumb_func_start LoadPartyInfo
+LoadPartyInfo: @ 0x08167224
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	movs r5, #0
@@ -2273,7 +2273,7 @@ _08167276:
 	ldr r2, _081672BC
 	adds r0, r0, r2
 	strb r1, [r0]
-	bl sub_081672C0
+	bl LoadInitialMonInfo
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -2285,10 +2285,10 @@ _081672B0: .4byte 0x00007FBA
 _081672B4: .4byte 0x0203B978
 _081672B8: .4byte 0x00008041
 _081672BC: .4byte 0x00008040
-	thumb_func_end sub_08167224
+	thumb_func_end LoadPartyInfo
 
-	thumb_func_start sub_081672C0
-sub_081672C0: @ 0x081672C0
+	thumb_func_start LoadInitialMonInfo
+LoadInitialMonInfo: @ 0x081672C0
 	push {r4, r5, lr}
 	ldr r4, _0816732C
 	ldr r0, [r4]
@@ -2296,7 +2296,7 @@ sub_081672C0: @ 0x081672C0
 	adds r0, r0, r5
 	ldrb r0, [r0]
 	movs r1, #0
-	bl sub_08167340
+	bl LoadMonInfo
 	ldr r0, [r4]
 	ldr r1, _08167334
 	adds r0, r0, r1
@@ -2334,11 +2334,11 @@ _08167304:
 _08167314:
 	adds r0, r1, #0
 	movs r1, #1
-	bl sub_08167340
+	bl LoadMonInfo
 	lsls r0, r4, #0x10
 	asrs r0, r0, #0x10
 	movs r1, #2
-	bl sub_08167340
+	bl LoadMonInfo
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -2348,10 +2348,10 @@ _08167330: .4byte 0x00008041
 _08167334: .4byte 0x00007FB3
 _08167338: .4byte 0x00007FB4
 _0816733C: .4byte 0x00007FB5
-	thumb_func_end sub_081672C0
+	thumb_func_end LoadInitialMonInfo
 
-	thumb_func_start sub_08167340
-sub_08167340: @ 0x08167340
+	thumb_func_start LoadMonInfo
+LoadMonInfo: @ 0x08167340
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2445,10 +2445,10 @@ _081673FC: .4byte 0x00007B4D
 _08167400: .4byte 0x00007B95
 _08167404: .4byte 0x00007C58
 _08167408: .4byte 0x00007FB0
-	thumb_func_end sub_08167340
+	thumb_func_end LoadMonInfo
 
-	thumb_func_start sub_0816740C
-sub_0816740C: @ 0x0816740C
+	thumb_func_start UpdateMonPic
+UpdateMonPic: @ 0x0816740C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2606,10 +2606,10 @@ _08167554: .4byte 0x00007B18
 _08167558: .4byte 0x040000D4
 _0816755C: .4byte 0x80000400
 _08167560: .4byte 0x00007B12
-	thumb_func_end sub_0816740C
+	thumb_func_end UpdateMonPic
 
-	thumb_func_start sub_08167564
-sub_08167564: @ 0x08167564
+	thumb_func_start LoadAndCreateSelectionIcons
+LoadAndCreateSelectionIcons: @ 0x08167564
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2830,10 +2830,10 @@ _08167706:
 	.align 2, 0
 _0816772C: .4byte 0x0203B978
 _08167730: .4byte 0x00007B06
-	thumb_func_end sub_08167564
+	thumb_func_end LoadAndCreateSelectionIcons
 
-	thumb_func_start sub_08167734
-sub_08167734: @ 0x08167734
+	thumb_func_start LoadUsePokeblockMenuGfx
+LoadUsePokeblockMenuGfx: @ 0x08167734
 	push {r4, r5, lr}
 	sub sp, #8
 	ldr r0, _08167754
@@ -3095,10 +3095,10 @@ _08167992:
 	.align 2, 0
 _0816799C: .4byte 0x0203B978
 _081679A0: .4byte 0x00008048
-	thumb_func_end sub_08167734
+	thumb_func_end LoadUsePokeblockMenuGfx
 
-	thumb_func_start sub_081679A4
-sub_081679A4: @ 0x081679A4
+	thumb_func_start UpdateMonInfoText
+UpdateMonInfoText: @ 0x081679A4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3142,7 +3142,7 @@ sub_081679A4: @ 0x081679A4
 	ldr r1, _08167A6C
 	adds r0, r0, r1
 	ldrb r0, [r0]
-	bl sub_081670A8
+	bl GetPartyIdFromSelectionId
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0x64
@@ -3211,10 +3211,10 @@ _08167A9C:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081679A4
+	thumb_func_end UpdateMonInfoText
 
-	thumb_func_start sub_08167AA8
-sub_08167AA8: @ 0x08167AA8
+	thumb_func_start UpdateSelection
+UpdateSelection: @ 0x08167AA8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3459,10 +3459,10 @@ _08167C98:
 	.align 2, 0
 _08167CA4: .4byte 0x00008044
 _08167CA8: .4byte 0x08167E51
-	thumb_func_end sub_08167AA8
+	thumb_func_end UpdateSelection
 
-	thumb_func_start sub_08167CAC
-sub_08167CAC: @ 0x08167CAC
+	thumb_func_start LoadNewSelection_CancelToMon
+LoadNewSelection_CancelToMon: @ 0x08167CAC
 	push {r4, r5, r6, lr}
 	ldr r4, _08167CC8
 	ldr r1, [r4]
@@ -3489,7 +3489,7 @@ _08167CDA:
 	ldr r2, _08167CE8
 	adds r0, r1, r2
 	ldrb r0, [r0]
-	bl sub_0816740C
+	bl UpdateMonPic
 	b _08167D34
 	.align 2, 0
 _08167CE8: .4byte 0x00007FB3
@@ -3502,7 +3502,7 @@ _08167CEC:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	movs r1, #0
-	bl sub_081679A4
+	bl UpdateMonInfoText
 	ldr r1, [r4]
 	ldr r0, _08167D0C
 	adds r1, r1, r0
@@ -3526,7 +3526,7 @@ _08167D10:
 	ldr r6, _08167D4C
 	adds r1, r1, r6
 	ldrb r1, [r1]
-	bl sub_08167340
+	bl LoadMonInfo
 _08167D34:
 	ldr r1, [r4]
 	adds r1, r1, r5
@@ -3585,10 +3585,10 @@ _08167DA6:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08167CAC
+	thumb_func_end LoadNewSelection_CancelToMon
 
-	thumb_func_start sub_08167DAC
-sub_08167DAC: @ 0x08167DAC
+	thumb_func_start LoadNewSelection_MonToCancel
+LoadNewSelection_MonToCancel: @ 0x08167DAC
 	push {r4, r5, lr}
 	ldr r4, _08167DC8
 	ldr r1, [r4]
@@ -3633,7 +3633,7 @@ _08167DF8:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	movs r1, #0
-	bl sub_081679A4
+	bl UpdateMonInfoText
 	ldr r1, [r4]
 	ldr r0, _08167E18
 	adds r1, r1, r0
@@ -3648,7 +3648,7 @@ _08167E1C:
 	ldr r2, _08167E3C
 	adds r1, r1, r2
 	ldrb r1, [r1]
-	bl sub_08167340
+	bl LoadMonInfo
 _08167E2C:
 	ldr r1, [r4]
 	adds r1, r1, r5
@@ -3671,10 +3671,10 @@ _08167E48:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08167DAC
+	thumb_func_end LoadNewSelection_MonToCancel
 
-	thumb_func_start sub_08167E50
-sub_08167E50: @ 0x08167E50
+	thumb_func_start LoadNewSelection_MonToMon
+LoadNewSelection_MonToMon: @ 0x08167E50
 	push {r4, r5, r6, lr}
 	ldr r4, _08167E6C
 	ldr r1, [r4]
@@ -3712,7 +3712,7 @@ _08167E7E:
 	ldr r1, _08167EAC
 	adds r0, r0, r1
 	ldrb r0, [r0]
-	bl sub_0816740C
+	bl UpdateMonPic
 	b _08167EF8
 	.align 2, 0
 _08167EA4: .4byte 0x00007C58
@@ -3727,7 +3727,7 @@ _08167EB0:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	movs r1, #0
-	bl sub_081679A4
+	bl UpdateMonInfoText
 	ldr r1, [r4]
 	ldr r6, _08167ED0
 	adds r1, r1, r6
@@ -3751,7 +3751,7 @@ _08167ED4:
 	ldr r6, _08167F10
 	adds r1, r1, r6
 	ldrb r1, [r1]
-	bl sub_08167340
+	bl LoadMonInfo
 _08167EF8:
 	ldr r1, [r4]
 	adds r1, r1, r5
@@ -3810,10 +3810,10 @@ _08167F6A:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08167E50
+	thumb_func_end LoadNewSelection_MonToMon
 
-	thumb_func_start sub_08167F70
-sub_08167F70: @ 0x08167F70
+	thumb_func_start SpriteCB_MonPic
+SpriteCB_MonPic: @ 0x08167F70
 	ldr r1, _08167F80
 	ldr r1, [r1]
 	ldr r2, _08167F84
@@ -3825,10 +3825,10 @@ sub_08167F70: @ 0x08167F70
 	.align 2, 0
 _08167F80: .4byte 0x0203B978
 _08167F84: .4byte 0x00007B0E
-	thumb_func_end sub_08167F70
+	thumb_func_end SpriteCB_MonPic
 
-	thumb_func_start sub_08167F88
-sub_08167F88: @ 0x08167F88
+	thumb_func_start SpriteCB_SelectionIconPokeball
+SpriteCB_SelectionIconPokeball: @ 0x08167F88
 	push {lr}
 	adds r2, r0, #0
 	movs r0, #0x2e
@@ -3854,10 +3854,10 @@ _08167FB0:
 _08167FB8:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08167F88
+	thumb_func_end SpriteCB_SelectionIconPokeball
 
-	thumb_func_start sub_08167FBC
-sub_08167FBC: @ 0x08167FBC
+	thumb_func_start SpriteCB_SelectionIconCancel
+SpriteCB_SelectionIconCancel: @ 0x08167FBC
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08167FDC
@@ -3889,10 +3889,10 @@ _08167FE6:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08167FBC
+	thumb_func_end SpriteCB_SelectionIconCancel
 
-	thumb_func_start sub_08167FFC
-sub_08167FFC: @ 0x08167FFC
+	thumb_func_start CalculateNumAdditionalSparkles
+CalculateNumAdditionalSparkles: @ 0x08167FFC
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3932,7 +3932,7 @@ _08168046:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08167FFC
+	thumb_func_end CalculateNumAdditionalSparkles
 
 	thumb_func_start LoadConditionGfx
 LoadConditionGfx: @ 0x08168050
@@ -3970,8 +3970,8 @@ _08168094: .4byte 0xFFFF0000
 _08168098: .4byte 0x0000FFFF
 	thumb_func_end LoadConditionGfx
 
-	thumb_func_start sub_0816809C
-sub_0816809C: @ 0x0816809C
+	thumb_func_start CreateConditionSprite
+CreateConditionSprite: @ 0x0816809C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4042,10 +4042,10 @@ _08168120: .4byte 0x0203B978
 _08168124: .4byte 0x00007B44
 _08168128: .4byte sSpriteTemplate_Condition
 _0816812C: .4byte 0x020205AC
-	thumb_func_end sub_0816809C
+	thumb_func_end CreateConditionSprite
 
-	thumb_func_start sub_08168130
-sub_08168130: @ 0x08168130
+	thumb_func_start LoadConditionTitle
+LoadConditionTitle: @ 0x08168130
 	push {r4, r5, lr}
 	ldr r4, _08168148
 	ldr r0, [r4]
@@ -4073,7 +4073,7 @@ _08168150:
 	.align 2, 0
 _08168164: .4byte 0x00008048
 _08168168:
-	bl sub_0816809C
+	bl CreateConditionSprite
 	ldr r0, [r4]
 	adds r0, r0, r5
 	movs r1, #0
@@ -4084,7 +4084,7 @@ _08168176:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08168130
+	thumb_func_end LoadConditionTitle
 
 	thumb_func_start sub_0816817C
 sub_0816817C: @ 0x0816817C

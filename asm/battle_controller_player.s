@@ -452,8 +452,8 @@ _080573F8:
 	.align 2, 0
 	thumb_func_end sub_08057198
 
-	thumb_func_start sub_08057400
-sub_08057400: @ 0x08057400
+	thumb_func_start UnusedEndBounceEffect
+UnusedEndBounceEffect: @ 0x08057400
 	push {r4, lr}
 	ldr r4, _08057428
 	ldrb r0, [r4]
@@ -475,7 +475,7 @@ sub_08057400: @ 0x08057400
 _08057428: .4byte 0x02023D08
 _0805742C: .4byte 0x03005AC0
 _08057430: .4byte 0x08057435
-	thumb_func_end sub_08057400
+	thumb_func_end UnusedEndBounceEffect
 
 	thumb_func_start HandleInputChooseTarget
 HandleInputChooseTarget: @ 0x08057434
@@ -2296,8 +2296,8 @@ _080582F8:
 	bx r0
 	thumb_func_end HandleMoveSwitching
 
-	thumb_func_start sub_08058308
-sub_08058308: @ 0x08058308
+	thumb_func_start SetLinkBattleEndCallbacks
+SetLinkBattleEndCallbacks: @ 0x08058308
 	push {lr}
 	ldr r0, _08058350
 	ldrb r0, [r0]
@@ -2374,7 +2374,7 @@ _080583B0: .4byte 0x00000439
 _080583B4: .4byte 0x03005A60
 _080583B8: .4byte 0x08038A19
 _080583BC: .4byte 0x02023FDE
-	thumb_func_end sub_08058308
+	thumb_func_end SetLinkBattleEndCallbacks
 
 	thumb_func_start sub_080583C0
 sub_080583C0: @ 0x080583C0
@@ -2406,7 +2406,7 @@ _080583F4: .4byte 0x02037C74
 _080583F8: .4byte 0x02022C90
 _080583FC: .4byte 0x0300319C
 _08058400:
-	bl sub_0800A8D4
+	bl SetLinkStandbyCallback
 _08058404:
 	ldr r1, _08058414
 	ldr r0, _08058418
@@ -3253,8 +3253,8 @@ _08058AE4: .4byte 0x03005AC0
 _08058AE8: .4byte 0x0805857D
 	thumb_func_end sub_08058750
 
-	thumb_func_start sub_08058AEC
-sub_08058AEC: @ 0x08058AEC
+	thumb_func_start SwitchIn_CleanShinyAnimShowSubstitute
+SwitchIn_CleanShinyAnimShowSubstitute: @ 0x08058AEC
 	push {r4, r5, r6, lr}
 	ldr r2, _08058BAC
 	ldr r0, _08058BB0
@@ -3358,7 +3358,7 @@ _08058BC0: .4byte 0x02023E88
 _08058BC4: .4byte 0x000027F9
 _08058BC8: .4byte 0x03005AC0
 _08058BCC: .4byte 0x08058BD1
-	thumb_func_end sub_08058AEC
+	thumb_func_end SwitchIn_CleanShinyAnimShowSubstitute
 
 	thumb_func_start sub_08058BD0
 sub_08058BD0: @ 0x08058BD0
@@ -3410,8 +3410,8 @@ _08058C34: .4byte 0x02023D12
 _08058C38: .4byte 0x02024190
 	thumb_func_end sub_08058BD0
 
-	thumb_func_start sub_08058C3C
-sub_08058C3C: @ 0x08058C3C
+	thumb_func_start SwitchIn_TryShinyAnimShowHealthbox
+SwitchIn_TryShinyAnimShowHealthbox: @ 0x08058C3C
 	push {r4, r5, r6, lr}
 	ldr r6, _08058CE8
 	ldr r0, [r6]
@@ -3506,7 +3506,7 @@ _08058D00: .4byte 0x08007141
 _08058D04: .4byte 0x03005AD0
 _08058D08: .4byte 0x03005AC0
 _08058D0C: .4byte 0x08058AED
-	thumb_func_end sub_08058C3C
+	thumb_func_end SwitchIn_TryShinyAnimShowHealthbox
 
 	thumb_func_start c3_0802FDF4
 c3_0802FDF4: @ 0x08058D10

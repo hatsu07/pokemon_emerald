@@ -10,7 +10,7 @@
 	.include "data/pokenav/legacy_hoenn_map_assets.inc"
 
 	.include "data/pokenav/legacy_screen_assets.inc"
-	@ pret/pokeemerald-jp direct xref for 0x085BF880: use_pokeblock.s: sub_08167734
+	@ pret/pokeemerald-jp direct xref for 0x085BF880: use_pokeblock.s: LoadUsePokeblockMenuGfx
 	.include "data/pokeblock/use_screen_menu_assets.inc"
 	.include "data/pokenav/legacy_outline_assets.inc"
 	@ 0x085C08C4 onward remains unresolved

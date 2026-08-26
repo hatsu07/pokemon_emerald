@@ -451,8 +451,8 @@ BeginPlttFade: @ 0x080A14E4
 	bx r1
 	thumb_func_end BeginPlttFade
 
-	thumb_func_start unref_sub_80A1C64
-unref_sub_80A1C64: @ 0x080A152C
+	thumb_func_start PaletteStruct_Run
+PaletteStruct_Run: @ 0x080A152C
 	push {r4, r5, r6, r7, lr}
 	adds r6, r1, #0
 	lsls r0, r0, #0x18
@@ -514,7 +514,7 @@ _080A1594:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end unref_sub_80A1C64
+	thumb_func_end PaletteStruct_Run
 
 	thumb_func_start unused_sub_80A1CDC
 unused_sub_80A1CDC: @ 0x080A15A4
@@ -971,8 +971,8 @@ _080A1908: .4byte 0xFFFF8000
 _080A190C: .4byte 0xFFFE0FFF
 	thumb_func_end ResetPaletteFadeControl
 
-	thumb_func_start unref_sub_80A2048
-unref_sub_80A2048: @ 0x080A1910
+	thumb_func_start PaletteStruct_SetUnusedFlag
+PaletteStruct_SetUnusedFlag: @ 0x080A1910
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -995,10 +995,10 @@ _080A1934:
 	bx r0
 	.align 2, 0
 _080A1938: .4byte 0x02037BB4
-	thumb_func_end unref_sub_80A2048
+	thumb_func_end PaletteStruct_SetUnusedFlag
 
-	thumb_func_start unref_sub_80A2074
-unref_sub_80A2074: @ 0x080A193C
+	thumb_func_start PaletteStruct_ClearUnusedFlag
+PaletteStruct_ClearUnusedFlag: @ 0x080A193C
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1022,7 +1022,7 @@ _080A1962:
 	bx r0
 	.align 2, 0
 _080A1968: .4byte 0x02037BB4
-	thumb_func_end unref_sub_80A2074
+	thumb_func_end PaletteStruct_ClearUnusedFlag
 
 	thumb_func_start GetPaletteNumByUid
 GetPaletteNumByUid: @ 0x080A196C
@@ -2634,8 +2634,8 @@ _080A2500:
 	bx r0
 	thumb_func_end TintPalette_CustomTone
 
-	thumb_func_start sub_080A250C
-sub_080A250C: @ 0x080A250C
+	thumb_func_start BlendPalettesGradually
+BlendPalettesGradually: @ 0x080A250C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2724,10 +2724,10 @@ _080A258C:
 	bx r0
 	.align 2, 0
 _080A25BC: .4byte 0x03005B60
-	thumb_func_end sub_080A250C
+	thumb_func_end BlendPalettesGradually
 
-	thumb_func_start sub_080A25C0
-sub_080A25C0: @ 0x080A25C0
+	thumb_func_start IsBlendPalettesGraduallyTaskActive
+IsBlendPalettesGraduallyTaskActive: @ 0x080A25C0
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -2760,7 +2760,7 @@ _080A25F6:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080A25C0
+	thumb_func_end IsBlendPalettesGraduallyTaskActive
 
 	thumb_func_start sub_080A25FC
 sub_080A25FC: @ 0x080A25FC

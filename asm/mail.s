@@ -451,7 +451,7 @@ _08121938:
 	bne _08121946
 	b _08121A44
 _08121946:
-	bl sub_08121A8C
+	bl BufferMailText
 	b _08121A44
 	.align 2, 0
 _0812194C: .4byte 0x02039E00
@@ -611,8 +611,8 @@ _08121A88:
 	bx r0
 	thumb_func_end CB2_InitMailRead
 
-	thumb_func_start sub_08121A8C
-sub_08121A8C: @ 0x08121A8C
+	thumb_func_start BufferMailText
+BufferMailText: @ 0x08121A8C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r1, _08121B44
@@ -719,7 +719,7 @@ _08121B5A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08121A8C
+	thumb_func_end BufferMailText
 
 	thumb_func_start sub_08121B64
 sub_08121B64: @ 0x08121B64

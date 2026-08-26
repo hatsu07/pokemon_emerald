@@ -4893,7 +4893,7 @@ _0819C86E:
 	strh r5, [r4, #0xa]
 _0819C87E:
 	movs r0, #4
-	bl sub_0819E76C
+	bl Swap_ErasePopupMenu
 _0819C884:
 	ldrh r0, [r4, #0x14]
 	ldrh r1, [r4, #0x16]
@@ -5197,7 +5197,7 @@ _0819CAC0:
 	movs r2, #1
 	bl CloseMonPic
 	movs r0, #3
-	bl sub_0819E76C
+	bl Swap_ErasePopupMenu
 	strh r4, [r5, #8]
 	ldr r1, _0819CAF4
 	lsrs r0, r1, #0x10
@@ -6247,7 +6247,7 @@ _0819D2BC:
 _0819D2D4: .4byte gBattleFactoryScreenData_085DC1C4
 _0819D2D8:
 	movs r0, #3
-	bl sub_0819E76C
+	bl Swap_ErasePopupMenu
 	ldr r0, _0819D2F0
 	lsls r1, r5, #2
 	adds r1, r1, r5
@@ -8784,8 +8784,8 @@ _0819E764: .4byte 0x03001280
 _0819E768: .4byte 0x020205AC
 	thumb_func_end Swap_ShowYesNoOptions
 
-	thumb_func_start sub_0819E76C
-sub_0819E76C: @ 0x0819E76C
+	thumb_func_start Swap_ErasePopupMenu
+Swap_ErasePopupMenu: @ 0x0819E76C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -8827,7 +8827,7 @@ sub_0819E76C: @ 0x0819E76C
 	.align 2, 0
 _0819E7C0: .4byte 0x020205AC
 _0819E7C4: .4byte 0x03001280
-	thumb_func_end sub_0819E76C
+	thumb_func_end Swap_ErasePopupMenu
 
 	thumb_func_start sub_0819E7C8
 sub_0819E7C8: @ 0x0819E7C8
@@ -9821,7 +9821,7 @@ Swap_OptionSwap: @ 0x0819EFB8
 	movs r5, #0
 	strb r1, [r0, #0x12]
 	movs r0, #3
-	bl sub_0819E76C
+	bl Swap_ErasePopupMenu
 	ldr r1, _0819EFF8
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -9871,7 +9871,7 @@ Swap_OptionRechoose: @ 0x0819F020
 	movs r2, #1
 	bl CloseMonPic
 	movs r0, #3
-	bl sub_0819E76C
+	bl Swap_ErasePopupMenu
 	ldr r1, _0819F064
 	lsls r0, r4, #2
 	adds r0, r0, r4

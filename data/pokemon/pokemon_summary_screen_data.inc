@@ -50,7 +50,7 @@ gPokemonSummaryScreenData_085ED4CC: @ 0x085ED4CC
 	@ ANALYSIS: COMPRESSED_SPRITE_PALETTE_META size=0x4 addr=0x085ED4D0 parent=gPokemonSummaryScreenData_085ED4CC tag=0x7530 padding=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085ED4D0 size=0x4
 	.2byte 0x7530, 0 @ tag, padding
-	@ pret/pokeemerald-jp direct xref for 0x085ED4D4: pokemon_summary_screen.s: sub_081C4300
+	@ pret/pokeemerald-jp direct xref for 0x085ED4D4: pokemon_summary_screen.s: CreateMoveSelectorSprites
 	.globl gPokemonSummaryScreenData_085ED4D4
 gPokemonSummaryScreenData_085ED4D4: @ 0x085ED4D4
 	@ analyzed canonical ROM range 0x085ED4D4-0x085ED547

@@ -1259,9 +1259,9 @@ _08036FA6:
 	lsls r0, r5, #8
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	bl sub_08185CE8
+	bl RecordedBattle_SetFrontierPassFlagFromHword
 	ldrh r0, [r4]
-	bl sub_08185CE8
+	bl RecordedBattle_SetFrontierPassFlagFromHword
 	bl SetDeoxysStats
 	ldr r1, _08037028
 	b _08037262
@@ -2395,7 +2395,7 @@ _080379B4:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080379E8
-	bl sub_0800A8D4
+	bl SetLinkStandbyCallback
 	b _08037A5A
 	.align 2, 0
 _080379E0: .4byte 0x02037C74
@@ -2744,7 +2744,7 @@ _08037CAE:
 _08037CF4:
 	ldrh r0, [r5]
 	str r2, [sp]
-	bl sub_08185CE8
+	bl RecordedBattle_SetFrontierPassFlagFromHword
 	ldr r0, _08037D20
 	ldr r2, [sp]
 	adds r0, r2, r0
@@ -3291,7 +3291,7 @@ BattleMainCB2: @ 0x080380FC
 	ands r0, r1
 	cmp r0, #0
 	beq _0803815E
-	bl sub_081861A8
+	bl RecordedBattle_CanStopPlayback
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0803815E
@@ -4851,7 +4851,7 @@ _08038DE0:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	bne _08038E7A
-	bl sub_0800A8D4
+	bl SetLinkStandbyCallback
 	ldr r0, _08038DFC
 	movs r1, #0
 	bl sub_0814FA04
@@ -5364,7 +5364,7 @@ _0803923E:
 	ands r0, r1
 	cmp r0, #0
 	beq _08039268
-	bl sub_0800A8D4
+	bl SetLinkStandbyCallback
 	ldr r0, _08039278
 	movs r1, #0
 	bl sub_0814FA04
@@ -5506,7 +5506,7 @@ _0803935C:
 	ands r0, r1
 	cmp r0, #0
 	beq _0803939E
-	bl sub_0800A8D4
+	bl SetLinkStandbyCallback
 	ldr r0, _080393B4
 	movs r1, #0
 	bl sub_0814FA04
@@ -10388,8 +10388,8 @@ _0803B9D6:
 _0803B9E0: .4byte 0x02023FD6
 	thumb_func_end IsRunningFromBattleImpossible
 
-	thumb_func_start sub_0803B9E4
-sub_0803B9E4: @ 0x0803B9E4
+	thumb_func_start SwitchPartyOrder
+SwitchPartyOrder: @ 0x0803B9E4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -10495,7 +10495,7 @@ _0803BAAA:
 	bx r0
 	.align 2, 0
 _0803BAB4: .4byte 0x0203CBCC
-	thumb_func_end sub_0803B9E4
+	thumb_func_end SwitchPartyOrder
 
 	thumb_func_start HandleAction_TryFinish
 HandleAction_TryFinish: @ 0x0803BAB8
@@ -12253,7 +12253,7 @@ _0803C98E:
 	adds r1, r4, r1
 	adds r1, #0x5c
 	ldrb r1, [r1]
-	bl sub_08056DEC
+	bl SwitchPartyOrderInGameMulti
 _0803C9AA:
 	adds r4, #1
 	ldr r0, _0803C9E0

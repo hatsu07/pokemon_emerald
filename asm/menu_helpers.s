@@ -863,8 +863,8 @@ _081223B4: .4byte 0x020205AC
 _081223B8: .4byte gMenuHelpersData_0857B0F4
 	thumb_func_end CreateSwapLineSprites
 
-	thumb_func_start sub_081223BC
-sub_081223BC: @ 0x081223BC
+	thumb_func_start DestroySwapLineSprites
+DestroySwapLineSprites: @ 0x081223BC
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	lsls r1, r1, #0x18
@@ -905,7 +905,7 @@ _08122402:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081223BC
+	thumb_func_end DestroySwapLineSprites
 
 	thumb_func_start SetSwapLineSpritesInvisibility
 SetSwapLineSpritesInvisibility: @ 0x08122408

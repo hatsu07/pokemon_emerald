@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start unref_sub_8170478
-unref_sub_8170478: @ 0x0817025C
+	thumb_func_start AnimTask_UnusedLevelUpHealthBox
+AnimTask_UnusedLevelUpHealthBox: @ 0x0817025C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -217,10 +217,10 @@ _08170434: .4byte 0x02022ACC
 _08170438: .4byte 0x02022ACE
 _0817043C: .4byte 0x03005B60
 _08170440: .4byte 0x08170445
-	thumb_func_end unref_sub_8170478
+	thumb_func_end AnimTask_UnusedLevelUpHealthBox
 
-	thumb_func_start sub_08170444
-sub_08170444: @ 0x08170444
+	thumb_func_start AnimTask_UnusedLevelUpHealthBox_Step
+AnimTask_UnusedLevelUpHealthBox_Step: @ 0x08170444
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -442,10 +442,10 @@ _08170608: .4byte 0x02022ADA
 _0817060C: .4byte 0x00003F3F
 _08170610: .4byte 0x020205AC
 _08170614: .4byte 0x03005AD0
-	thumb_func_end sub_08170444
+	thumb_func_end AnimTask_UnusedLevelUpHealthBox_Step
 
-	thumb_func_start sub_08170618
-sub_08170618: @ 0x08170618
+	thumb_func_start LoadHealthboxPalsForLevelUp
+LoadHealthboxPalsForLevelUp: @ 0x08170618
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -556,10 +556,10 @@ _081706F4: .4byte 0x020205AC
 _081706F8: .4byte 0x0000D709
 _081706FC: .4byte 0x0000D70A
 _08170700: .4byte 0x020373B4
-	thumb_func_end sub_08170618
+	thumb_func_end LoadHealthboxPalsForLevelUp
 
-	thumb_func_start sub_08170704
-sub_08170704: @ 0x08170704
+	thumb_func_start AnimTask_LoadHealthboxPalsForLevelUp
+AnimTask_LoadHealthboxPalsForLevelUp: @ 0x08170704
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -570,7 +570,7 @@ sub_08170704: @ 0x08170704
 	ldr r0, _0817072C
 	ldrb r2, [r0]
 	mov r0, sp
-	bl sub_08170618
+	bl LoadHealthboxPalsForLevelUp
 	adds r0, r4, #0
 	bl DestroyAnimVisualTask
 	add sp, #4
@@ -579,10 +579,10 @@ sub_08170704: @ 0x08170704
 	bx r0
 	.align 2, 0
 _0817072C: .4byte 0x020380D6
-	thumb_func_end sub_08170704
+	thumb_func_end AnimTask_LoadHealthboxPalsForLevelUp
 
-	thumb_func_start sub_08170730
-sub_08170730: @ 0x08170730
+	thumb_func_start FreeHealthboxPalsForLevelUp
+FreeHealthboxPalsForLevelUp: @ 0x08170730
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -654,17 +654,17 @@ _081707C0: .4byte 0x0000D709
 _081707C4: .4byte 0x0000D70A
 _081707C8: .4byte 0x0000D6FF
 _081707CC: .4byte 0x0000D704
-	thumb_func_end sub_08170730
+	thumb_func_end FreeHealthboxPalsForLevelUp
 
-	thumb_func_start sub_081707D0
-sub_081707D0: @ 0x081707D0
+	thumb_func_start AnimTask_FreeHealthboxPalsForLevelUp
+AnimTask_FreeHealthboxPalsForLevelUp: @ 0x081707D0
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	ldr r0, _081707EC
 	ldrb r0, [r0]
-	bl sub_08170730
+	bl FreeHealthboxPalsForLevelUp
 	adds r0, r4, #0
 	bl DestroyAnimVisualTask
 	pop {r4}
@@ -672,7 +672,7 @@ sub_081707D0: @ 0x081707D0
 	bx r0
 	.align 2, 0
 _081707EC: .4byte 0x020380D6
-	thumb_func_end sub_081707D0
+	thumb_func_end AnimTask_FreeHealthboxPalsForLevelUp
 
 	thumb_func_start sub_081707F0
 sub_081707F0: @ 0x081707F0
@@ -697,8 +697,8 @@ _08170814: .4byte 0x020380BE
 _08170818: .4byte 0x0817081D
 	thumb_func_end sub_081707F0
 
-	thumb_func_start sub_0817081C
-sub_0817081C: @ 0x0817081C
+	thumb_func_start AnimTask_FlashHealthboxOnLevelUp_Step
+AnimTask_FlashHealthboxOnLevelUp_Step: @ 0x0817081C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -800,10 +800,10 @@ _081708DC:
 	bx r0
 	.align 2, 0
 _081708E4: .4byte 0x00007F74
-	thumb_func_end sub_0817081C
+	thumb_func_end AnimTask_FlashHealthboxOnLevelUp_Step
 
-	thumb_func_start sub_081708E8
-sub_081708E8: @ 0x081708E8
+	thumb_func_start AnimTask_SwitchOutShrinkMon
+AnimTask_SwitchOutShrinkMon: @ 0x081708E8
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -887,10 +887,10 @@ _08170988:
 	bx r0
 	.align 2, 0
 _08170990: .4byte 0x020205AC
-	thumb_func_end sub_081708E8
+	thumb_func_end AnimTask_SwitchOutShrinkMon
 
-	thumb_func_start sub_08170994
-sub_08170994: @ 0x08170994
+	thumb_func_start AnimTask_SwitchOutBallEffect
+AnimTask_SwitchOutBallEffect: @ 0x08170994
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1044,10 +1044,10 @@ _08170AD2:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08170994
+	thumb_func_end AnimTask_SwitchOutBallEffect
 
-	thumb_func_start sub_08170AE0
-sub_08170AE0: @ 0x08170AE0
+	thumb_func_start AnimTask_LoadBallGfx
+AnimTask_LoadBallGfx: @ 0x08170AE0
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1065,10 +1065,10 @@ sub_08170AE0: @ 0x08170AE0
 	bx r0
 	.align 2, 0
 _08170B04: .4byte 0x02023EAC
-	thumb_func_end sub_08170AE0
+	thumb_func_end AnimTask_LoadBallGfx
 
-	thumb_func_start sub_08170B08
-sub_08170B08: @ 0x08170B08
+	thumb_func_start AnimTask_FreeBallGfx
+AnimTask_FreeBallGfx: @ 0x08170B08
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1086,7 +1086,7 @@ sub_08170B08: @ 0x08170B08
 	bx r0
 	.align 2, 0
 _08170B2C: .4byte 0x02023EAC
-	thumb_func_end sub_08170B08
+	thumb_func_end AnimTask_FreeBallGfx
 
 	thumb_func_start AnimTask_IsBallBlockedByTrainer
 AnimTask_IsBallBlockedByTrainer: @ 0x08170B30

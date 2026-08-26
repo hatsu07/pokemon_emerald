@@ -1015,8 +1015,8 @@ nullsub_66: @ 0x0817B7A4
 	.align 2, 0
 	thumb_func_end nullsub_66
 
-	thumb_func_start sub_0817B7A8
-sub_0817B7A8: @ 0x0817B7A8
+	thumb_func_start SpriteCB_FlygonRightHalf
+SpriteCB_FlygonRightHalf: @ 0x0817B7A8
 	push {r4, lr}
 	ldr r4, _0817B804
 	movs r1, #0x2e
@@ -1065,7 +1065,7 @@ sub_0817B7A8: @ 0x0817B7A8
 	bx r0
 	.align 2, 0
 _0817B804: .4byte 0x020205AC
-	thumb_func_end sub_0817B7A8
+	thumb_func_end SpriteCB_FlygonRightHalf
 
 	thumb_func_start intro_create_flygon_sprite
 intro_create_flygon_sprite: @ 0x0817B808
@@ -1123,7 +1123,7 @@ intro_create_flygon_sprite: @ 0x0817B808
 _0817B874: .4byte gIntroCreditsFlygonSpriteTemplate_0
 _0817B878: .4byte 0xFFE00000
 _0817B87C: .4byte 0x020205AC
-_0817B880: .4byte sub_0817B7A8
+_0817B880: .4byte SpriteCB_FlygonRightHalf
 	thumb_func_end intro_create_flygon_sprite
 
 	thumb_func_start sub_0817B884
@@ -1182,6 +1182,6 @@ sub_0817B884: @ 0x0817B884
 _0817B8F0: .4byte gIntroCreditsFlygonSpriteTemplate_1
 _0817B8F4: .4byte 0xFFE00000
 _0817B8F8: .4byte 0x020205AC
-_0817B8FC: .4byte sub_0817B7A8
+_0817B8FC: .4byte SpriteCB_FlygonRightHalf
 	thumb_func_end sub_0817B884
 

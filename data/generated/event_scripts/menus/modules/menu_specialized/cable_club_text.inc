@@ -828,7 +828,7 @@ gContestCategoryName_Tough: @ 0x0824B311
 	.if (. - gContestCategoryName_Tough) < 0x6
 	.space 0x6 - (. - gContestCategoryName_Tough)
 	.endif
-	@ asm/contest.s:1545 sub_080D7B68
+	@ asm/contest.s:1545 Task_DisplayAppealNumberText
 	.globl gText_Rom_24B317
 gText_Rom_24B317: @ 0x0824B317
 	.string "かいめの　アピール！\nどの　わざを　だす？{EOS}"
@@ -838,7 +838,7 @@ gText_Rom_24B317: @ 0x0824B317
 	.if (. - gText_Rom_24B317) < 0x16
 	.space 0x16 - (. - gText_Rom_24B317)
 	.endif
-	@ asm/contest.s:1562 sub_080D7B68
+	@ asm/contest.s:1562 Task_DisplayAppealNumberText
 	.globl gText_Rom_24B32D
 gText_Rom_24B32D: @ 0x0824B32D
 	.string "かいめの　アピール！\nしかし　さんか　できない！{EOS}"
@@ -848,7 +848,7 @@ gText_Rom_24B32D: @ 0x0824B32D
 	.if (. - gText_Rom_24B32D) < 0x19
 	.space 0x19 - (. - gText_Rom_24B32D)
 	.endif
-	@ asm/contest.s:2878 sub_080D8334
+	@ asm/contest.s:2878 Task_DoAppeals
 	.globl gText_Rom_24B346
 gText_Rom_24B346: @ 0x0824B346
 	.string "{0xFD}{0x02}は\n{0xFD}{0x03}で　アピール！{EOS}"
@@ -858,7 +858,7 @@ gText_Rom_24B346: @ 0x0824B346
 	.if (. - gText_Rom_24B346) < 0xe
 	.space 0xe - (. - gText_Rom_24B346)
 	.endif
-	@ asm/contest.s:4961 sub_080D8334
+	@ asm/contest.s:4961 Task_DoAppeals
 	.globl gText_Rom_24B354
 gText_Rom_24B354: @ 0x0824B354
 	.string "{0xFD}{0x02}は\nみんなを　みていた！{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{EOS}"

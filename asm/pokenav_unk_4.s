@@ -58,15 +58,15 @@ _081CAA68: .4byte 0x085F4138
 _081CAA6C: .4byte 0x081CAAB5
 	thumb_func_end CreateMatchCallLoopedTask
 
-	thumb_func_start sub_081CAA70
-sub_081CAA70: @ 0x081CAA70
+	thumb_func_start IsMatchCallLoopedTaskActive
+IsMatchCallLoopedTaskActive: @ 0x081CAA70
 	push {lr}
 	movs r0, #6
 	bl GetSubstructPtr
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r1}
-	thumb_func_end sub_081CAA70
+	thumb_func_end IsMatchCallLoopedTaskActive
 
 	thumb_func_start sub_081CAA80
 sub_081CAA80: @ 0x081CAA80
@@ -107,8 +107,8 @@ sub_081CAAB4: @ 0x081CAAB4
 	.align 2, 0
 	thumb_func_end sub_081CAAB4
 
-	thumb_func_start sub_081CAAC8
-sub_081CAAC8: @ 0x081CAAC8
+	thumb_func_start LoopedTask_OpenMatchCall
+LoopedTask_OpenMatchCall: @ 0x081CAAC8
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -250,11 +250,11 @@ _081CAC0C:
 	bl IsMatchCallListInitFinished
 	cmp r0, #0
 	beq _081CAC9E
-	bl sub_081CB32C
+	bl CreateMatchCallList
 	movs r0, #0
 	b _081CACAA
 _081CAC26:
-	bl sub_081C79CC
+	bl IsCreatePokenavListTaskActive
 	cmp r0, #0
 	bne _081CAC9E
 	adds r0, r5, #0
@@ -266,7 +266,7 @@ _081CAC38:
 	bl UpdateMatchCallInfoBox
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_081CB640
+	bl PrintMatchCallLocation
 	movs r0, #0
 	b _081CACAA
 _081CAC4A:
@@ -307,7 +307,7 @@ _081CAC9E:
 	b _081CACAA
 _081CACA2:
 	movs r0, #1
-	bl sub_081CB3A8
+	bl SetPokeballIconsFlashing
 _081CACA8:
 	movs r0, #4
 _081CACAA:
@@ -316,7 +316,7 @@ _081CACAA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CAAC8
+	thumb_func_end LoopedTask_OpenMatchCall
 
 	thumb_func_start sub_081CACB4
 sub_081CACB4: @ 0x081CACB4
@@ -359,7 +359,7 @@ _081CACF4:
 _081CACFC:
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_081CB640
+	bl PrintMatchCallLocation
 _081CAD04:
 	movs r0, #0
 	b _081CAD18
@@ -421,7 +421,7 @@ _081CAD60:
 _081CAD68:
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_081CB640
+	bl PrintMatchCallLocation
 _081CAD70:
 	movs r0, #0
 	b _081CAD84
@@ -483,7 +483,7 @@ _081CADCC:
 _081CADD4:
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_081CB640
+	bl PrintMatchCallLocation
 _081CADDC:
 	movs r0, #0
 	b _081CADF0
@@ -545,7 +545,7 @@ _081CAE38:
 _081CAE40:
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_081CB640
+	bl PrintMatchCallLocation
 _081CAE48:
 	movs r0, #0
 	b _081CAE5C
@@ -582,7 +582,7 @@ _081CAE7A:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r5, #0
-	bl sub_081CB6AC
+	bl PrintMatchCallSelectionOptions
 	movs r0, #7
 	bl PrintHelpBarText
 	movs r0, #0
@@ -646,7 +646,7 @@ _081CAEE6:
 	b _081CAF0C
 _081CAEFC:
 	adds r0, r5, #0
-	bl sub_081CB750
+	bl IsDma3ManagerBusyWithBgCopy1
 	cmp r0, #0
 	beq _081CAF0A
 	movs r0, #2
@@ -660,8 +660,8 @@ _081CAF0C:
 	.align 2, 0
 	thumb_func_end CancelMatchCallSelection
 
-	thumb_func_start sub_081CAF14
-sub_081CAF14: @ 0x081CAF14
+	thumb_func_start DoMatchCallMessage
+DoMatchCallMessage: @ 0x081CAF14
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -684,7 +684,7 @@ _081CAF38:
 	movs r0, #1
 	bl ToggleMatchCallVerticalArrows
 	adds r0, r5, #0
-	bl sub_081CB7A4
+	bl DrawMsgBoxForMatchCallMsg
 	movs r0, #0
 	b _081CAF90
 _081CAF48:
@@ -708,12 +708,12 @@ _081CAF6C:
 	cmp r0, #0
 	bne _081CAF8A
 	adds r0, r5, #0
-	bl sub_081CB8AC
+	bl PrintMatchCallMessage
 	movs r0, #0
 	b _081CAF90
 _081CAF80:
 	adds r0, r5, #0
-	bl sub_081CB8E8
+	bl WaitForMatchCallMessageText
 	cmp r0, #0
 	beq _081CAF8E
 _081CAF8A:
@@ -726,10 +726,10 @@ _081CAF90:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CAF14
+	thumb_func_end DoMatchCallMessage
 
-	thumb_func_start sub_081CAF98
-sub_081CAF98: @ 0x081CAF98
+	thumb_func_start DoTrainerCloseByMessage
+DoTrainerCloseByMessage: @ 0x081CAF98
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -780,10 +780,10 @@ _081CAFF6:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CAF98
+	thumb_func_end DoTrainerCloseByMessage
 
-	thumb_func_start sub_081CAFFC
-sub_081CAFFC: @ 0x081CAFFC
+	thumb_func_start CloseMatchCallMessage
+CloseMatchCallMessage: @ 0x081CAFFC
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #6
@@ -820,7 +820,7 @@ _081CB046:
 	b _081CB0A8
 _081CB04E:
 	adds r0, r4, #0
-	bl sub_081CB930
+	bl EraseCallMessageBox
 	b _081CB0A8
 _081CB056:
 	adds r0, r4, #0
@@ -836,7 +836,7 @@ _081CB064:
 	b _081CB0A8
 _081CB06C:
 	adds r0, r4, #0
-	bl sub_081CB750
+	bl IsDma3ManagerBusyWithBgCopy1
 	cmp r0, #0
 	beq _081CB078
 	movs r6, #2
@@ -868,7 +868,7 @@ _081CB0A8:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CAFFC
+	thumb_func_end CloseMatchCallMessage
 
 	thumb_func_start ShowCheckPage
 ShowCheckPage: @ 0x081CB0B0
@@ -903,7 +903,7 @@ _081CB0E8:
 	cmp r0, #0
 	bne _081CB12E
 	adds r0, r5, #0
-	bl sub_081CB750
+	bl IsDma3ManagerBusyWithBgCopy1
 	cmp r0, #0
 	bne _081CB12E
 	movs r0, #8
@@ -914,7 +914,7 @@ _081CB104:
 	movs r0, #0
 	bl PrintCheckPageInfo
 	adds r0, r5, #0
-	bl sub_081CBAF0
+	bl LoadCheckPageTrainerPic
 	movs r0, #0
 	b _081CB134
 _081CB114:
@@ -940,8 +940,8 @@ _081CB134:
 	.align 2, 0
 	thumb_func_end ShowCheckPage
 
-	thumb_func_start sub_081CB13C
-sub_081CB13C: @ 0x081CB13C
+	thumb_func_start ShowCheckPageDown
+ShowCheckPageDown: @ 0x081CB13C
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #6
@@ -983,7 +983,7 @@ _081CB190:
 	movs r0, #0x16
 	ldrsh r1, [r4, r0]
 	adds r0, r4, #0
-	bl sub_081CB640
+	bl PrintMatchCallLocation
 	movs r0, #0
 	b _081CB1D6
 _081CB1A8:
@@ -994,7 +994,7 @@ _081CB1A8:
 	b _081CB1D6
 _081CB1B4:
 	adds r0, r4, #0
-	bl sub_081CBAF0
+	bl LoadCheckPageTrainerPic
 	movs r0, #0
 	b _081CB1D6
 _081CB1BE:
@@ -1014,7 +1014,7 @@ _081CB1D6:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CB13C
+	thumb_func_end ShowCheckPageDown
 
 	thumb_func_start ExitCheckPage
 ExitCheckPage: @ 0x081CB1DC
@@ -1072,8 +1072,8 @@ _081CB242:
 	bx r1
 	thumb_func_end ExitCheckPage
 
-	thumb_func_start sub_081CB248
-sub_081CB248: @ 0x081CB248
+	thumb_func_start ShowCheckPageUp
+ShowCheckPageUp: @ 0x081CB248
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #6
@@ -1115,7 +1115,7 @@ _081CB29C:
 	movs r0, #0x16
 	ldrsh r1, [r4, r0]
 	adds r0, r4, #0
-	bl sub_081CB640
+	bl PrintMatchCallLocation
 	movs r0, #0
 	b _081CB2E2
 _081CB2B4:
@@ -1126,7 +1126,7 @@ _081CB2B4:
 	b _081CB2E2
 _081CB2C0:
 	adds r0, r4, #0
-	bl sub_081CBAF0
+	bl LoadCheckPageTrainerPic
 	movs r0, #0
 	b _081CB2E2
 _081CB2CA:
@@ -1146,10 +1146,10 @@ _081CB2E2:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CB248
+	thumb_func_end ShowCheckPageUp
 
-	thumb_func_start sub_081CB2E8
-sub_081CB2E8: @ 0x081CB2E8
+	thumb_func_start ExitMatchCall
+ExitMatchCall: @ 0x081CB2E8
 	push {lr}
 	cmp r0, #0
 	beq _081CB2F4
@@ -1160,7 +1160,7 @@ _081CB2F4:
 	movs r0, #5
 	bl PlaySE
 	movs r0, #0
-	bl sub_081CB3A8
+	bl SetPokeballIconsFlashing
 	movs r0, #0
 	bl PokenavFadeScreen
 	bl sub_081C7060
@@ -1183,10 +1183,10 @@ _081CB326:
 _081CB328:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CB2E8
+	thumb_func_end ExitMatchCall
 
-	thumb_func_start sub_081CB32C
-sub_081CB32C: @ 0x081CB32C
+	thumb_func_start CreateMatchCallList
+CreateMatchCallList: @ 0x081CB32C
 	push {lr}
 	sub sp, #0x18
 	bl GetMatchCallList
@@ -1227,7 +1227,7 @@ _081CB37C: .4byte 0x081CA7F5
 _081CB380: .4byte 0x081CB45D
 _081CB384: .4byte gPokenavUnk4Data_085F4134
 _081CB388: .4byte 0x081CB3D5
-	thumb_func_end sub_081CB32C
+	thumb_func_end CreateMatchCallList
 
 	thumb_func_start DestroyMatchCallList
 DestroyMatchCallList: @ 0x081CB38C
@@ -1244,8 +1244,8 @@ DestroyMatchCallList: @ 0x081CB38C
 _081CB3A4: .4byte 0x081CB3D5
 	thumb_func_end DestroyMatchCallList
 
-	thumb_func_start sub_081CB3A8
-sub_081CB3A8: @ 0x081CB3A8
+	thumb_func_start SetPokeballIconsFlashing
+SetPokeballIconsFlashing: @ 0x081CB3A8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081CB3CC
@@ -1267,10 +1267,10 @@ _081CB3C6:
 	.align 2, 0
 _081CB3CC: .4byte 0x081CB3D5
 _081CB3D0: .4byte 0x03005B60
-	thumb_func_end sub_081CB3A8
+	thumb_func_end SetPokeballIconsFlashing
 
-	thumb_func_start sub_081CB3D4
-sub_081CB3D4: @ 0x081CB3D4
+	thumb_func_start Task_FlashPokeballIcons
+Task_FlashPokeballIcons: @ 0x081CB3D4
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1332,7 +1332,7 @@ _081CB44C: .4byte 0x02037454
 _081CB450: .4byte 0x02037C74
 _081CB454: .4byte 0x02037854
 _081CB458: .4byte 0x04000008
-	thumb_func_end sub_081CB3D4
+	thumb_func_end Task_FlashPokeballIcons
 
 	thumb_func_start TryDrawRematchPokeballIcon
 TryDrawRematchPokeballIcon: @ 0x081CB45C
@@ -1351,7 +1351,7 @@ TryDrawRematchPokeballIcon: @ 0x081CB45C
 	adds r4, #0x3a
 	adds r6, r6, r4
 	adds r0, r5, #0
-	bl sub_081CA668
+	bl ShouldDrawRematchPokeballIcon
 	cmp r0, #0
 	beq _081CB4A0
 	movs r1, #0xa0
@@ -1581,8 +1581,8 @@ sub_081CB5F8: @ 0x081CB5F8
 	bx r0
 	thumb_func_end sub_081CB5F8
 
-	thumb_func_start sub_081CB640
-sub_081CB640: @ 0x081CB640
+	thumb_func_start PrintMatchCallLocation
+PrintMatchCallLocation: @ 0x081CB640
 	push {r4, r5, lr}
 	sub sp, #0x1c
 	adds r5, r0, #0
@@ -1631,10 +1631,10 @@ _081CB66C:
 	bx r0
 	.align 2, 0
 _081CB6A8: .4byte 0x085CB808
-	thumb_func_end sub_081CB640
+	thumb_func_end PrintMatchCallLocation
 
-	thumb_func_start sub_081CB6AC
-sub_081CB6AC: @ 0x081CB6AC
+	thumb_func_start PrintMatchCallSelectionOptions
+PrintMatchCallSelectionOptions: @ 0x081CB6AC
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -1683,7 +1683,7 @@ _081CB6FA:
 	bx r0
 	.align 2, 0
 _081CB70C: .4byte 0x085F4188
-	thumb_func_end sub_081CB6AC
+	thumb_func_end PrintMatchCallSelectionOptions
 
 	thumb_func_start ShowOptionsCursor
 ShowOptionsCursor: @ 0x081CB710
@@ -1701,7 +1701,7 @@ _081CB722:
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
 	adds r0, r4, #0
-	bl sub_081CBA44
+	bl CreateOptionsCursorSprite
 	movs r0, #0
 _081CB734:
 	pop {r4}
@@ -1722,8 +1722,8 @@ UpdateWindowsReturnToTrainerList: @ 0x081CB73C
 	bx r0
 	thumb_func_end UpdateWindowsReturnToTrainerList
 
-	thumb_func_start sub_081CB750
-sub_081CB750: @ 0x081CB750
+	thumb_func_start IsDma3ManagerBusyWithBgCopy1
+IsDma3ManagerBusyWithBgCopy1: @ 0x081CB750
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -1731,7 +1731,7 @@ sub_081CB750: @ 0x081CB750
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CB750
+	thumb_func_end IsDma3ManagerBusyWithBgCopy1
 
 	thumb_func_start UpdateWindowsToShowCheckPage
 UpdateWindowsToShowCheckPage: @ 0x081CB760
@@ -1769,8 +1769,8 @@ LoadCallWindowAndFade: @ 0x081CB780
 _081CB7A0: .4byte gPokenavUnk4Data_085F41A8
 	thumb_func_end LoadCallWindowAndFade
 
-	thumb_func_start sub_081CB7A4
-sub_081CB7A4: @ 0x081CB7A4
+	thumb_func_start DrawMsgBoxForMatchCallMsg
+DrawMsgBoxForMatchCallMsg: @ 0x081CB7A4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x14]
@@ -1799,7 +1799,7 @@ sub_081CB7A4: @ 0x081CB7A4
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CB7A4
+	thumb_func_end DrawMsgBoxForMatchCallMsg
 
 	thumb_func_start DrawMsgBoxForCloseByMsg
 DrawMsgBoxForCloseByMsg: @ 0x081CB7E8
@@ -1909,15 +1909,15 @@ sub_081CB894: @ 0x081CB894
 	bx r1
 	thumb_func_end sub_081CB894
 
-	thumb_func_start sub_081CB8AC
-sub_081CB8AC: @ 0x081CB8AC
+	thumb_func_start PrintMatchCallMessage
+PrintMatchCallMessage: @ 0x081CB8AC
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
 	bl GetSelectedMatchCall
 	adds r1, r4, #0
 	adds r1, #0xf
-	bl sub_081CA71C
+	bl GetMatchCallMessageText
 	adds r5, r0, #0
 	bl GetPlayerTextSpeedDelay
 	lsls r0, r0, #0x18
@@ -1937,10 +1937,10 @@ sub_081CB8AC: @ 0x081CB8AC
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CB8AC
+	thumb_func_end PrintMatchCallMessage
 
-	thumb_func_start sub_081CB8E8
-sub_081CB8E8: @ 0x081CB8E8
+	thumb_func_start WaitForMatchCallMessageText
+WaitForMatchCallMessageText: @ 0x081CB8E8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081CB904
@@ -1976,10 +1976,10 @@ _081CB918:
 	bx r1
 	.align 2, 0
 _081CB92C: .4byte 0x030030B4
-	thumb_func_end sub_081CB8E8
+	thumb_func_end WaitForMatchCallMessageText
 
-	thumb_func_start sub_081CB930
-sub_081CB930: @ 0x081CB930
+	thumb_func_start EraseCallMessageBox
+EraseCallMessageBox: @ 0x081CB930
 	push {lr}
 	sub sp, #8
 	bl ResumeSpinningPokenavSprite
@@ -1997,7 +1997,7 @@ sub_081CB930: @ 0x081CB930
 	add sp, #8
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CB930
+	thumb_func_end EraseCallMessageBox
 
 	thumb_func_start sub_081CB958
 sub_081CB958: @ 0x081CB958
@@ -2112,8 +2112,8 @@ _081CBA26:
 	bx r0
 	thumb_func_end FreeMatchCallSprites
 
-	thumb_func_start sub_081CBA44
-sub_081CBA44: @ 0x081CBA44
+	thumb_func_start CreateOptionsCursorSprite
+CreateOptionsCursorSprite: @ 0x081CBA44
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -2143,7 +2143,7 @@ _081CBA74:
 	.align 2, 0
 _081CBA7C: .4byte gPokenavUnk4Data_085F41D0
 _081CBA80: .4byte 0x020205AC
-	thumb_func_end sub_081CBA44
+	thumb_func_end CreateOptionsCursorSprite
 
 	thumb_func_start CloseMatchCallSelectOptionsWindow
 CloseMatchCallSelectOptionsWindow: @ 0x081CBA84
@@ -2212,12 +2212,12 @@ _081CBAE8: .4byte gPokenavUnk4Data_085F41F0
 _081CBAEC: .4byte 0x020205AC
 	thumb_func_end sub_081CBAC4
 
-	thumb_func_start sub_081CBAF0
-sub_081CBAF0: @ 0x081CBAF0
+	thumb_func_start LoadCheckPageTrainerPic
+LoadCheckPageTrainerPic: @ 0x081CBAF0
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	bl GetSelectedMatchCall
-	bl sub_081CA6B0
+	bl GetMatchCallTrainerPic
 	cmp r0, #0
 	blt _081CBB54
 	lsls r4, r0, #3
@@ -2269,7 +2269,7 @@ _081CBB64: .4byte 0x082D91CC
 _081CBB68: .4byte 0x00002028
 _081CBB6C: .4byte 0x00001824
 _081CBB70: .4byte 0x081CBB95
-	thumb_func_end sub_081CBAF0
+	thumb_func_end LoadCheckPageTrainerPic
 
 	thumb_func_start sub_081CBB74
 sub_081CBB74: @ 0x081CBB74
@@ -3982,7 +3982,7 @@ sub_081CC850: @ 0x081CC850
 	sub sp, #4
 	adds r6, r0, #0
 	movs r4, #0
-	bl sub_081200C4
+	bl HandleMonMarkingsMenuInput
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081CC8CA
@@ -6733,7 +6733,7 @@ _081CDE32:
 	lsrs r0, r0, #0x18
 	movs r1, #0xb0
 	movs r2, #0x20
-	bl sub_0811FFC4
+	bl OpenMonMarkingsMenu
 _081CDE42:
 	movs r0, #1
 	b _081CDE5C
@@ -6769,7 +6769,7 @@ _081CDE70:
 	beq _081CDE86
 	b _081CDE92
 _081CDE76:
-	bl sub_08120018
+	bl FreeMonMarkingsMenu
 _081CDE7A:
 	movs r0, #1
 	b _081CDE94
@@ -7642,7 +7642,7 @@ sub_081CE578: @ 0x081CE578
 	bl ProcessSpriteCopyRequests
 	bl TransferPlttBuffer
 	adds r0, r4, #0
-	bl sub_081D1750
+	bl ConditionGraph_Draw
 	bl ScanlineEffect_InitHBlankDmaTransfer
 	pop {r4}
 	pop {r0}
@@ -8548,7 +8548,7 @@ _081CEBF4:
 	.align 2, 0
 _081CEC10: .4byte gPokenavUnk4Data_085F5B7C
 _081CEC14:
-	bl sub_081C79CC
+	bl IsCreatePokenavListTaskActive
 	cmp r0, #0
 	bne _081CEC9E
 	adds r0, r5, #0
@@ -9943,7 +9943,7 @@ _081CF64A:
 	.align 2, 0
 _081CF664: .4byte gPokenavUnk4Data_085F5D80
 _081CF668:
-	bl sub_081C79CC
+	bl IsCreatePokenavListTaskActive
 	cmp r0, #0
 	bne _081CF6C2
 	adds r0, r5, #0

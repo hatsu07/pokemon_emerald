@@ -538,7 +538,7 @@ gContestTextPointerTable_Entry53: @ 0x0824BE99
 	.if (. - gContestTextPointerTable_Entry53) < 0x28
 	.space 0x28 - (. - gContestTextPointerTable_Entry53)
 	.endif
-	@ asm/contest.s:4809 sub_080D8334
+	@ asm/contest.s:4809 Task_DoAppeals
 	.globl gText_Rom_24BEC1
 gText_Rom_24BEC1: @ 0x0824BEC1
 	.string "{0xFD}{0x02}は　きんちょうして\nアピールが　できなかった！{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{EOS}"
@@ -618,7 +618,7 @@ gContestTextPointerTable_Entry60: @ 0x0824BFA5
 	.if (. - gContestTextPointerTable_Entry60) < 0x19
 	.space 0x19 - (. - gContestTextPointerTable_Entry60)
 	.endif
-	@ asm/contest.s:4091 sub_080D8334
+	@ asm/contest.s:4091 Task_DoAppeals
 	.globl gText_Rom_24BFBE
 gText_Rom_24BFBE: @ 0x0824BFBE
 	.string "{0xFD}{0x02}は　おなじアピールを\nつづけて　がっかり　された！{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{EOS}"
@@ -628,7 +628,7 @@ gText_Rom_24BFBE: @ 0x0824BFBE
 	.if (. - gText_Rom_24BFBE) < 0x28
 	.space 0x28 - (. - gText_Rom_24BFBE)
 	.endif
-	@ asm/contest.s:4355 sub_080D8334
+	@ asm/contest.s:4355 Task_DoAppeals
 	.globl gText_Rom_24BFE6
 gText_Rom_24BFE6: @ 0x0824BFE6
 	.string "{0xFD}{0x02}の　{0xFD}{0x04}が\nまわりに　とても　うけた！{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{EOS}"
@@ -638,7 +638,7 @@ gText_Rom_24BFE6: @ 0x0824BFE6
 	.if (. - gText_Rom_24BFE6) < 0x22
 	.space 0x22 - (. - gText_Rom_24BFE6)
 	.endif
-	@ asm/contest.s:4338 sub_080D8334
+	@ asm/contest.s:4338 Task_DoAppeals
 	.globl gText_Rom_24C008
 gText_Rom_24C008: @ 0x0824C008
 	.string "{0xFD}{0x02}の　{0xFD}{0x04}は\nここでは　うけなかった…{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{EOS}"
@@ -648,7 +648,7 @@ gText_Rom_24C008: @ 0x0824C008
 	.if (. - gText_Rom_24C008) < 0x21
 	.space 0x21 - (. - gText_Rom_24C008)
 	.endif
-	@ asm/contest.s:4363 sub_080D8334
+	@ asm/contest.s:4363 Task_DoAppeals
 	.globl gText_Rom_24C029
 gText_Rom_24C029: @ 0x0824C029
 	.string "{0xFD}{0x02}の　{0xFD}{0x04}に\nまわりが　もりあがった！{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{EOS}"
@@ -658,7 +658,7 @@ gText_Rom_24C029: @ 0x0824C029
 	.if (. - gText_Rom_24C029) < 0x21
 	.space 0x21 - (. - gText_Rom_24C029)
 	.endif
-	@ asm/contest.s:3824 sub_080D8334
+	@ asm/contest.s:3824 Task_DoAppeals
 	.globl gText_Rom_24C04A
 gText_Rom_24C04A: @ 0x0824C04A
 	.string "{0xFD}{0x02}は　つぎの　アピールに\nさんか　できなくなった！{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{EOS}"
@@ -678,7 +678,7 @@ gContestTextPointerTable_Entry61: @ 0x0824C071
 	.if (. - gContestTextPointerTable_Entry61) < 0x20
 	.space 0x20 - (. - gContestTextPointerTable_Entry61)
 	.endif
-	@ asm/contest.s:4708 sub_080D8334
+	@ asm/contest.s:4708 Task_DoAppeals
 	.globl gText_Rom_24C091
 gText_Rom_24C091: @ 0x0824C091
 	.string "かんきゃくは\n{0xFD}{0x04}を　みつづけている！{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{EOS}"
@@ -688,7 +688,7 @@ gText_Rom_24C091: @ 0x0824C091
 	.if (. - gText_Rom_24C091) < 0x20
 	.space 0x20 - (. - gText_Rom_24C091)
 	.endif
-	@ asm/contest.s:4741 sub_080D8334
+	@ asm/contest.s:4741 Task_DoAppeals
 	.globl gText_Rom_24C0B1
 gText_Rom_24C0B1: @ 0x0824C0B1
 	.string "{0xFD}{0x02}の　{0xFD}{0x03}は\nめを　むけられなかった…{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{EOS}"

@@ -2754,13 +2754,13 @@ PutLilycoveContestLadyShowOnTheAir: @ 0x080EE010
 	movs r0, #1
 	strb r0, [r4, #1]
 	adds r0, r4, #2
-	bl sub_0818E478
+	bl BufferContestLadyPlayerName
 	adds r0, r4, #0
 	adds r0, #0xa
 	adds r1, r4, #0
 	adds r1, #0xb
-	bl sub_0818E43C
-	bl sub_0818E4DC
+	bl BufferContestLadyMonName
+	bl GetContestLadyPokeblockState
 	strb r0, [r4, #0x16]
 	adds r0, r4, #0
 	bl tv_store_id_2x

@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x08597FCC: pokedex_cry_screen.s: sub_0814591C
+	@ pret/pokeemerald-jp direct xref for 0x08597FCC: pokedex_cry_screen.s: LoadCryMeter
 	.globl gPokedexCryScreenData_08597FCC
 gPokedexCryScreenData_08597FCC: @ 0x08597FCC
 	@ analyzed canonical ROM range 0x08597FCC-0x08597FEB
@@ -6,7 +6,7 @@ gPokedexCryScreenData_08597FCC: @ 0x08597FCC
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x00, 0x00, 0x1B, 0x00, 0x42, 0x08, 0xC6, 0x18, 0xFE, 0x35, 0x4A, 0x29, 0x8C, 0x31, 0xCE, 0x39
 	.byte 0x10, 0x42, 0x52, 0x4A, 0x94, 0x52, 0xD6, 0x5A, 0x18, 0x63, 0x5A, 0x6B, 0x9C, 0x73, 0xFF, 0x7F
-	@ pret/pokeemerald-jp direct xref for 0x08597FEC: pokedex_cry_screen.s: sub_0814591C
+	@ pret/pokeemerald-jp direct xref for 0x08597FEC: pokedex_cry_screen.s: LoadCryMeter
 	.globl sCryMeter_Gfx
 sCryMeter_Gfx: @ 0x08597FEC
 	@ Semantic exact-LZ asset; source: graphics/pokedex/cry_meter.png.
@@ -14,7 +14,7 @@ sCryMeter_Gfx: @ 0x08597FEC
 	.if (. - sCryMeter_Gfx) != 0x338
 	.error "sCryMeter_Gfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x08598324: pokedex_cry_screen.s: sub_08145774
+	@ pret/pokeemerald-jp direct xref for 0x08598324: pokedex_cry_screen.s: DrawWaveformSegment
 	.globl gPokedexCryScreenData_08598324
 gPokedexCryScreenData_08598324: @ 0x08598324
 	@ analyzed canonical ROM range 0x08598324-0x085987A3
@@ -92,7 +92,7 @@ gPokedexCryScreenData_08598324: @ 0x08598324
 	.2byte 0x1803, 0x1807, 0x180B, 0x180F, 0x1813, 0x1817, 0x181B, 0x181F
 	.2byte 0x1C03, 0x1C07, 0x1C0B, 0x1C0F, 0x1C13, 0x1C17, 0x1C1B, 0x1C1F
 	.2byte 0x2003, 0x2007, 0x200B, 0x200F, 0x2013, 0x2017, 0x201B, 0x201F
-	@ pret/pokeemerald-jp direct xref for 0x085987A4: pokedex_cry_screen.s: sub_08145420
+	@ pret/pokeemerald-jp direct xref for 0x085987A4: pokedex_cry_screen.s: LoadCryWaveformWindow
 	.globl gPokedexCryScreenData_085987A4
 gPokedexCryScreenData_085987A4: @ 0x085987A4
 	@ analyzed canonical ROM range 0x085987A4-0x085987C3
@@ -100,7 +100,7 @@ gPokedexCryScreenData_085987A4: @ 0x085987A4
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x00, 0x00, 0x00, 0x48, 0x00, 0x42, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x52, 0x7E, 0x73, 0x7E, 0xB5, 0x7E, 0xF7, 0x7E, 0x39, 0x7F, 0x7B, 0x7F, 0xBD, 0x7F, 0xFF, 0x7F
-	@ pret/pokeemerald-jp direct xref for 0x085987C4: pokedex_cry_screen.s: sub_08145420, sub_08145714
+	@ pret/pokeemerald-jp direct xref for 0x085987C4: pokedex_cry_screen.s: LoadCryWaveformWindow, AdvancePlayhead
 	.globl gPokedexCryScreenData_085987C4
 gPokedexCryScreenData_085987C4: @ 0x085987C4
 	@ analyzed canonical ROM range 0x085987C4-0x085987E3
@@ -108,14 +108,14 @@ gPokedexCryScreenData_085987C4: @ 0x085987C4
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x1111, 0x1111, 0x2222, 0x2222, 0x1111, 0x1111, 0x2222, 0x2222
 	.2byte 0x1111, 0x1111, 0x2222, 0x2222, 0x1111, 0x1111, 0x2222, 0x2222
-	@ pret/pokeemerald-jp direct xref for 0x085987E4: pokedex_cry_screen.s: sub_08145774
+	@ pret/pokeemerald-jp direct xref for 0x085987E4: pokedex_cry_screen.s: DrawWaveformSegment
 	.globl gPokedexCryScreenData_085987E4
 gPokedexCryScreenData_085987E4: @ 0x085987E4
 	@ analyzed canonical ROM range 0x085987E4-0x085987E5
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0xF0, 0x0F
-	@ pret/pokeemerald-jp direct xref for 0x085987E6: pokedex_cry_screen.s: sub_08145774
+	@ pret/pokeemerald-jp direct xref for 0x085987E6: pokedex_cry_screen.s: DrawWaveformSegment
 	.globl gPokedexCryScreenData_085987E6
 gPokedexCryScreenData_085987E6: @ 0x085987E6
 	@ analyzed canonical ROM range 0x085987E6-0x0859881B
@@ -125,20 +125,20 @@ gPokedexCryScreenData_085987E6: @ 0x085987E6
 	.byte 0xF0, 0xE0, 0xD0, 0xC0, 0xB0, 0xA0, 0x90, 0x80, 0x80, 0x90, 0xA0, 0xB0, 0xC0, 0xD0, 0xE0, 0xF0
 	.byte 0x00, 0x00, 0x00, 0x00, 0x1E, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x08, 0x88, 0x59, 0x08, 0xA0, 0x01
 	.byte 0x00, 0xC0, 0x00, 0x04, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x0859881C: pokedex_cry_screen.s: sub_0814591C
+	@ pret/pokeemerald-jp direct xref for 0x0859881C: pokedex_cry_screen.s: LoadCryMeter
 	.globl gPokedexCryScreenData_0859881C
 gPokedexCryScreenData_0859881C: @ 0x0859881C
 	@ analyzed canonical ROM range 0x0859881C-0x08598833
 sSpriteTemplate_0859881C: @ 0x0859881C
-	rodata_sprite_template 0x2000, 0x2000, 0x08598814, 0x08598810, 0, gDummySpriteAffineAnimTable, sub_08145A38
-	@ pret/pokeemerald-jp direct xref for 0x08598834: pokedex_cry_screen.s: sub_0814591C
+	rodata_sprite_template 0x2000, 0x2000, 0x08598814, 0x08598810, 0, gDummySpriteAffineAnimTable, SpriteCB_CryMeterNeedle
+	@ pret/pokeemerald-jp direct xref for 0x08598834: pokedex_cry_screen.s: LoadCryMeter
 	.globl gPokedexCryScreenData_08598834
 gPokedexCryScreenData_08598834: @ 0x08598834
 	@ analyzed canonical ROM range 0x08598834-0x08598843
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x772C, 0x0859, 0x0800, 0x2000, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x08598844: pokedex_cry_screen.s: sub_0814591C
+	@ pret/pokeemerald-jp direct xref for 0x08598844: pokedex_cry_screen.s: LoadCryMeter
 	.globl gPokedexCryScreenData_08598844
 gPokedexCryScreenData_08598844: @ 0x08598844
 	@ analyzed canonical ROM range 0x08598844-0x08598857

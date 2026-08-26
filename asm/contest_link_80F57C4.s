@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_080F5FBC
-sub_080F5FBC: @ 0x080F5FBC
+	thumb_func_start InitContestResultsDisplay
+InitContestResultsDisplay: @ 0x080F5FBC
 	push {r4, lr}
 	movs r0, #0
 	movs r1, #0x40
@@ -136,10 +136,10 @@ _080F6104: .4byte 0x02022AD8
 _080F6108: .4byte 0x02022ADA
 _080F610C: .4byte 0x02022ADC
 _080F6110: .4byte 0x02022ADE
-	thumb_func_end sub_080F5FBC
+	thumb_func_end InitContestResultsDisplay
 
-	thumb_func_start sub_080F6114
-sub_080F6114: @ 0x080F6114
+	thumb_func_start LoadContestResultsBgGfx
+LoadContestResultsBgGfx: @ 0x080F6114
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -183,13 +183,13 @@ _080F616E:
 	lsrs r5, r5, #0x18
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080F7BA0
+	bl GetNumPreliminaryPoints
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080F7BF4
+	bl GetNumRound2Points
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	str r0, [sp, #8]
@@ -291,7 +291,7 @@ _080F61EE:
 	bx r0
 	.align 2, 0
 _080F6268: .4byte 0x000060A2
-	thumb_func_end sub_080F6114
+	thumb_func_end LoadContestResultsBgGfx
 
 	thumb_func_start sub_080F626C
 sub_080F626C: @ 0x080F626C
@@ -322,7 +322,7 @@ _080F6296:
 	ldr r5, _080F62E0
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080F8760
+	bl AddContestTextPrinter
 	ldr r0, _080F62E8
 	ldrb r0, [r0]
 	cmp r6, r0
@@ -341,7 +341,7 @@ _080F62BE:
 	bl StringAppend
 	adds r0, r6, #4
 	ldr r1, _080F62E0
-	bl sub_080F8760
+	bl AddContestTextPrinter
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -373,8 +373,8 @@ _080F62FC:
 	.align 2, 0
 	thumb_func_end LoadAllContestMonNames
 
-	thumb_func_start sub_080F6318
-sub_080F6318: @ 0x080F6318
+	thumb_func_start CB2_StartShowContestResults
+CB2_StartShowContestResults: @ 0x080F6318
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	ldr r5, _080F63D8
@@ -384,15 +384,15 @@ sub_080F6318: @ 0x080F6318
 	strb r0, [r5, #8]
 	movs r0, #0
 	bl SetVBlankCallback
-	bl sub_080F8684
-	bl sub_080F5FBC
+	bl AllocContestResults
+	bl InitContestResultsDisplay
 	bl ScanlineEffect_Clear
 	bl ResetPaletteFade
 	bl ResetSpriteData
 	bl ResetTasks
 	bl FreeAllSpritePalettes
-	bl sub_080F6114
-	bl sub_080F72C0
+	bl LoadContestResultsBgGfx
+	bl LoadAllContestMonIconPalettes
 	movs r0, #0
 	movs r1, #1
 	bl LoadAllContestMonIcons
@@ -408,8 +408,8 @@ sub_080F6318: @ 0x080F6318
 	movs r1, #0
 	movs r2, #0x50
 	bl memset
-	bl sub_080F760C
-	bl sub_080F730C
+	bl CreateResultsTextWindowSprites
+	bl TryCreateWirelessSprites
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -439,7 +439,7 @@ sub_080F6318: @ 0x080F6318
 	ldr r0, _080F63F4
 	movs r1, #0x14
 	bl CreateTask
-	bl sub_080F8110
+	bl CalculateContestantsResultData
 	ldr r0, _080F63F8
 	ldrb r1, [r0]
 	movs r0, #2
@@ -473,7 +473,7 @@ _080F6404:
 	bx r0
 	.align 2, 0
 _080F6414: .4byte 0x080F643D
-	thumb_func_end sub_080F6318
+	thumb_func_end CB2_StartShowContestResults
 
 	thumb_func_start CB2_ShowContestResults
 CB2_ShowContestResults: @ 0x080F6418
@@ -491,8 +491,8 @@ CB2_ShowContestResults: @ 0x080F6418
 	.align 2, 0
 	thumb_func_end CB2_ShowContestResults
 
-	thumb_func_start sub_080F643C
-sub_080F643C: @ 0x080F643C
+	thumb_func_start VBlankCB_ShowContestResults
+VBlankCB_ShowContestResults: @ 0x080F643C
 	push {lr}
 	ldr r0, _080F64CC
 	ldrh r1, [r0]
@@ -561,10 +561,10 @@ _080F64EC: .4byte 0x02022AD8
 _080F64F0: .4byte 0x02022ADA
 _080F64F4: .4byte 0x02022ADC
 _080F64F8: .4byte 0x02022ADE
-	thumb_func_end sub_080F643C
+	thumb_func_end VBlankCB_ShowContestResults
 
-	thumb_func_start sub_080F64FC
-sub_080F64FC: @ 0x080F64FC
+	thumb_func_start Task_ShowContestResults
+Task_ShowContestResults: @ 0x080F64FC
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -686,7 +686,7 @@ _080F660C:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080F66D2
-	bl sub_0800A8D4
+	bl SetLinkStandbyCallback
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
@@ -782,10 +782,10 @@ _080F66E0: .4byte 0x02039BCE
 _080F66E4: .4byte 0x02039BFC
 _080F66E8: .4byte 0x02039BFD
 _080F66EC: .4byte 0x080F678D
-	thumb_func_end sub_080F64FC
+	thumb_func_end Task_ShowContestResults
 
-	thumb_func_start sub_080F66F0
-sub_080F66F0: @ 0x080F66F0
+	thumb_func_start Task_WaitForLinkPartnersBeforeResults
+Task_WaitForLinkPartnersBeforeResults: @ 0x080F66F0
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -812,10 +812,10 @@ _080F671C: .4byte 0x030031C4
 _080F6720: .4byte 0x080F672D
 _080F6724: .4byte 0x03005B60
 _080F6728: .4byte 0x080A8A41
-	thumb_func_end sub_080F66F0
+	thumb_func_end Task_WaitForLinkPartnersBeforeResults
 
-	thumb_func_start sub_080F672C
-sub_080F672C: @ 0x080F672C
+	thumb_func_start Task_CommunicateMonIdxsForResults
+Task_CommunicateMonIdxsForResults: @ 0x080F672C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -827,10 +827,10 @@ sub_080F672C: @ 0x080F672C
 	.align 2, 0
 _080F6740: .4byte 0x080FD1ED
 _080F6744: .4byte 0x080F6749
-	thumb_func_end sub_080F672C
+	thumb_func_end Task_CommunicateMonIdxsForResults
 
-	thumb_func_start sub_080F6748
-sub_080F6748: @ 0x080F6748
+	thumb_func_start Task_WaitForLinkPartnerMonIdxs
+Task_WaitForLinkPartnerMonIdxs: @ 0x080F6748
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -851,7 +851,7 @@ sub_080F6748: @ 0x080F6748
 	adds r0, r0, r2
 	ldr r1, _080F6788
 	str r1, [r0]
-	bl sub_080F79B8
+	bl HideLinkResultsTextBox
 _080F6778:
 	pop {r4}
 	pop {r0}
@@ -860,7 +860,7 @@ _080F6778:
 _080F6780: .4byte 0x03005B60
 _080F6784: .4byte 0x02039D00
 _080F6788: .4byte 0x080F678D
-	thumb_func_end sub_080F6748
+	thumb_func_end Task_WaitForLinkPartnerMonIdxs
 
 	thumb_func_start sub_080F678C
 sub_080F678C: @ 0x080F678C
@@ -948,7 +948,7 @@ _080F6818:
 	lsls r3, r3, #3
 	movs r1, #0x90
 _080F683E:
-	bl sub_080F7708
+	bl StartTextBoxSlideIn
 	ldrh r0, [r5, #8]
 	adds r0, #1
 	strh r0, [r5, #8]
@@ -1017,7 +1017,7 @@ _080F68AE:
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	movs r0, #0
-	bl sub_080F8310
+	bl UpdateContestResultBars
 	ldr r0, [r5]
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x14]
@@ -1047,7 +1047,7 @@ _080F68F8: .4byte 0x02039D00
 _080F68FC:
 	movs r0, #0x88
 	lsls r0, r0, #3
-	bl sub_080F7760
+	bl StartTextBoxSlideOut
 	movs r0, #0
 	strh r0, [r4, #8]
 	strh r0, [r4, #0xc]
@@ -1099,7 +1099,7 @@ sub_080F6918: @ 0x080F6918
 	movs r3, #0x88
 	lsls r3, r3, #3
 	movs r1, #0x90
-	bl sub_080F7708
+	bl StartTextBoxSlideIn
 	b _080F698E
 	.align 2, 0
 _080F696C: .4byte 0x02039D00
@@ -1163,7 +1163,7 @@ _080F69CA:
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	movs r0, #1
-	bl sub_080F8310
+	bl UpdateContestResultBars
 	ldr r0, [r5]
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x14]
@@ -1193,7 +1193,7 @@ _080F6A14: .4byte 0x02039D00
 _080F6A18:
 	movs r0, #0x88
 	lsls r0, r0, #3
-	bl sub_080F7760
+	bl StartTextBoxSlideOut
 	movs r0, #0
 	strh r0, [r4, #8]
 	ldr r0, _080F6A30
@@ -1206,8 +1206,8 @@ _080F6A28:
 _080F6A30: .4byte 0x080F6A35
 	thumb_func_end sub_080F699C
 
-	thumb_func_start sub_080F6A34
-sub_080F6A34: @ 0x080F6A34
+	thumb_func_start Task_AnnounceWinner
+Task_AnnounceWinner: @ 0x080F6A34
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x64
 	lsls r0, r0, #0x18
@@ -1349,7 +1349,7 @@ _080F6B48:
 	lsls r0, r4, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0xe
-	bl sub_080F8070
+	bl BounceMonIconInBox
 	b _080F6C1C
 	.align 2, 0
 _080F6B54: .4byte 0x02039D00
@@ -1413,7 +1413,7 @@ _080F6B98:
 	movs r3, #0x88
 	lsls r3, r3, #3
 	movs r1, #0x90
-	bl sub_080F7708
+	bl StartTextBoxSlideIn
 _080F6BDC:
 	ldr r0, _080F6C08
 	adds r1, r6, r5
@@ -1449,10 +1449,10 @@ _080F6C1C:
 	bx r0
 	.align 2, 0
 _080F6C24: .4byte 0x080F6C29
-	thumb_func_end sub_080F6A34
+	thumb_func_end Task_AnnounceWinner
 
-	thumb_func_start sub_080F6C28
-sub_080F6C28: @ 0x080F6C28
+	thumb_func_start Task_ShowWinnerMonBanner
+Task_ShowWinnerMonBanner: @ 0x080F6C28
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1775,10 +1775,10 @@ _080F6EC0:
 	.align 2, 0
 _080F6ED0: .4byte 0x02039D00
 _080F6ED4: .4byte 0x080F6ED9
-	thumb_func_end sub_080F6C28
+	thumb_func_end Task_ShowWinnerMonBanner
 
-	thumb_func_start sub_080F6ED8
-sub_080F6ED8: @ 0x080F6ED8
+	thumb_func_start Task_SetSeenWinnerMon
+Task_SetSeenWinnerMon: @ 0x080F6ED8
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -1828,10 +1828,10 @@ _080F6F30: .4byte 0x02039BCA
 _080F6F34: .4byte 0x02039AA0
 _080F6F38: .4byte 0x03005B60
 _080F6F3C: .4byte 0x080F6F41
-	thumb_func_end sub_080F6ED8
+	thumb_func_end Task_SetSeenWinnerMon
 
-	thumb_func_start sub_080F6F40
-sub_080F6F40: @ 0x080F6F40
+	thumb_func_start Task_TryDisconnectLinkPartners
+Task_TryDisconnectLinkPartners: @ 0x080F6F40
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1876,10 +1876,10 @@ _080F6F92:
 	.align 2, 0
 _080F6F98: .4byte 0x03005B60
 _080F6F9C: .4byte 0x080F6FE9
-	thumb_func_end sub_080F6F40
+	thumb_func_end Task_TryDisconnectLinkPartners
 
-	thumb_func_start sub_080F6FA0
-sub_080F6FA0: @ 0x080F6FA0
+	thumb_func_start Task_WaitForLinkPartnersDisconnect
+Task_WaitForLinkPartnersDisconnect: @ 0x080F6FA0
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1895,7 +1895,7 @@ sub_080F6FA0: @ 0x080F6FA0
 	beq _080F6FBE
 	bl DestroyWirelessStatusIndicatorSprite
 _080F6FBE:
-	bl sub_080F79B8
+	bl HideLinkResultsTextBox
 	ldr r0, _080F6FE0
 	lsls r1, r4, #2
 	adds r1, r1, r4
@@ -1912,10 +1912,10 @@ _080F6FD8: .4byte 0x030031C4
 _080F6FDC: .4byte 0x02039BCA
 _080F6FE0: .4byte 0x03005B60
 _080F6FE4: .4byte 0x080F6FE9
-	thumb_func_end sub_080F6FA0
+	thumb_func_end Task_WaitForLinkPartnersDisconnect
 
-	thumb_func_start sub_080F6FE8
-sub_080F6FE8: @ 0x080F6FE8
+	thumb_func_start Task_TrySetContestInterviewData
+Task_TrySetContestInterviewData: @ 0x080F6FE8
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1957,10 +1957,10 @@ _080F7034: .4byte 0x02039BC0
 _080F7038: .4byte 0x02039BC5
 _080F703C: .4byte 0x03005B60
 _080F7040: .4byte 0x080F7045
-	thumb_func_end sub_080F6FE8
+	thumb_func_end Task_TrySetContestInterviewData
 
-	thumb_func_start sub_080F7044
-sub_080F7044: @ 0x080F7044
+	thumb_func_start Task_EndShowContestResults
+Task_EndShowContestResults: @ 0x080F7044
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -2018,17 +2018,17 @@ _080F70A8:
 	bl FreeAllWindowBuffers
 	ldr r0, _080F70D4
 	bl SetMainCallback2
-	bl sub_080F86F4
+	bl FreeContestResults
 _080F70CC:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080F70D4: .4byte 0x08085B35
-	thumb_func_end sub_080F7044
+	thumb_func_end Task_EndShowContestResults
 
-	thumb_func_start sub_080F70D8
-sub_080F70D8: @ 0x080F70D8
+	thumb_func_start Task_SlideContestResultsBg
+Task_SlideContestResultsBg: @ 0x080F70D8
 	push {r4, r5, lr}
 	ldr r2, _080F710C
 	ldrh r3, [r2]
@@ -2060,10 +2060,10 @@ _080F7106:
 	.align 2, 0
 _080F710C: .4byte 0x02022AD4
 _080F7110: .4byte 0x02022AD6
-	thumb_func_end sub_080F70D8
+	thumb_func_end Task_SlideContestResultsBg
 
-	thumb_func_start sub_080F7114
-sub_080F7114: @ 0x080F7114
+	thumb_func_start Task_FlashStarsAndHearts
+Task_FlashStarsAndHearts: @ 0x080F7114
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2164,10 +2164,10 @@ _080F71D2:
 	bx r0
 	.align 2, 0
 _080F71D8: .4byte 0x02039D00
-	thumb_func_end sub_080F7114
+	thumb_func_end Task_FlashStarsAndHearts
 
-	thumb_func_start sub_080F71DC
-sub_080F71DC: @ 0x080F71DC
+	thumb_func_start LoadContestMonIcon
+LoadContestMonIcon: @ 0x080F71DC
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2252,7 +2252,7 @@ _080F7278:
 	bx r0
 	.align 2, 0
 _080F7284: .4byte 0x06004000
-	thumb_func_end sub_080F71DC
+	thumb_func_end LoadContestMonIcon
 
 	thumb_func_start LoadAllContestMonIcons
 LoadAllContestMonIcons: @ 0x080F7288
@@ -2272,7 +2272,7 @@ _080F7298:
 	str r2, [sp]
 	adds r2, r7, #0
 	adds r3, r6, #0
-	bl sub_080F71DC
+	bl LoadContestMonIcon
 	adds r4, #0x40
 	adds r5, #1
 	cmp r5, #3
@@ -2285,8 +2285,8 @@ _080F7298:
 _080F72BC: .4byte 0x02039AA0
 	thumb_func_end LoadAllContestMonIcons
 
-	thumb_func_start sub_080F72C0
-sub_080F72C0: @ 0x080F72C0
+	thumb_func_start LoadAllContestMonIconPalettes
+LoadAllContestMonIconPalettes: @ 0x080F72C0
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	ldr r6, _080F7300
@@ -2322,10 +2322,10 @@ _080F72CA:
 _080F7300: .4byte 0x08556EE4
 _080F7304: .4byte 0x02039AA0
 _080F7308: .4byte 0x085567A4
-	thumb_func_end sub_080F72C0
+	thumb_func_end LoadAllContestMonIconPalettes
 
-	thumb_func_start sub_080F730C
-sub_080F730C: @ 0x080F730C
+	thumb_func_start TryCreateWirelessSprites
+TryCreateWirelessSprites: @ 0x080F730C
 	push {r4, lr}
 	ldr r0, _080F7384
 	ldrb r1, [r0]
@@ -2388,7 +2388,7 @@ _080F738C: .4byte 0x020227C8
 _080F7390: .4byte 0x085694C4
 _080F7394: .4byte 0x06010000
 _080F7398: .4byte 0x085694AC
-	thumb_func_end sub_080F730C
+	thumb_func_end TryCreateWirelessSprites
 
 	thumb_func_start sub_080F739C
 sub_080F739C: @ 0x080F739C
@@ -2690,8 +2690,8 @@ _080F7604: .4byte 0x04000008
 _080F7608: .4byte 0x02039D00
 	thumb_func_end sub_080F739C
 
-	thumb_func_start sub_080F760C
-sub_080F760C: @ 0x080F760C
+	thumb_func_start CreateResultsTextWindowSprites
+CreateResultsTextWindowSprites: @ 0x080F760C
 	push {r4, r5, r6, lr}
 	sub sp, #0x20
 	mov r1, sp
@@ -2785,7 +2785,7 @@ _080F763A:
 	ldr r1, [r0]
 	ldrb r0, [r5, #4]
 	strb r0, [r1, #1]
-	bl sub_080F79B8
+	bl HideLinkResultsTextBox
 	add sp, #0x20
 	pop {r4, r5, r6}
 	pop {r0}
@@ -2796,7 +2796,7 @@ _080F76D8: .4byte 0x085692BC
 _080F76DC: .4byte 0x085692FC
 _080F76E0: .4byte 0x020205AC
 _080F76E4: .4byte 0x02039D00
-	thumb_func_end sub_080F760C
+	thumb_func_end CreateResultsTextWindowSprites
 
 	thumb_func_start sub_080F76E8
 sub_080F76E8: @ 0x080F76E8
@@ -2817,8 +2817,8 @@ sub_080F76E8: @ 0x080F76E8
 _080F7704: .4byte 0xFFF80000
 	thumb_func_end sub_080F76E8
 
-	thumb_func_start sub_080F7708
-sub_080F7708: @ 0x080F7708
+	thumb_func_start StartTextBoxSlideIn
+StartTextBoxSlideIn: @ 0x080F7708
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -2861,10 +2861,10 @@ sub_080F7708: @ 0x080F7708
 _080F7754: .4byte 0x02039D00
 _080F7758: .4byte 0x020205AC
 _080F775C: .4byte 0x080F77D5
-	thumb_func_end sub_080F7708
+	thumb_func_end StartTextBoxSlideIn
 
-	thumb_func_start sub_080F7760
-sub_080F7760: @ 0x080F7760
+	thumb_func_start StartTextBoxSlideOut
+StartTextBoxSlideOut: @ 0x080F7760
 	push {r4, r5, lr}
 	ldr r1, _080F77A0
 	ldr r4, [r1]
@@ -2900,10 +2900,10 @@ sub_080F7760: @ 0x080F7760
 _080F77A0: .4byte 0x02039D00
 _080F77A4: .4byte 0x020205AC
 _080F77A8: .4byte 0x080F7881
-	thumb_func_end sub_080F7760
+	thumb_func_end StartTextBoxSlideOut
 
-	thumb_func_start sub_080F77AC
-sub_080F77AC: @ 0x080F77AC
+	thumb_func_start EndTextBoxSlideOut
+EndTextBoxSlideOut: @ 0x080F77AC
 	movs r3, #0
 	movs r2, #0
 	movs r1, #0x88
@@ -2923,10 +2923,10 @@ sub_080F77AC: @ 0x080F77AC
 	.align 2, 0
 _080F77CC: .4byte 0x08007141
 _080F77D0: .4byte 0x02039D00
-	thumb_func_end sub_080F77AC
+	thumb_func_end EndTextBoxSlideOut
 
-	thumb_func_start sub_080F77D4
-sub_080F77D4: @ 0x080F77D4
+	thumb_func_start SpriteCB_TextBoxSlideIn
+SpriteCB_TextBoxSlideIn: @ 0x080F77D4
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	ldrh r2, [r3, #0x3a]
@@ -2986,10 +2986,10 @@ _080F7838:
 	.align 2, 0
 _080F7840: .4byte 0x020205AC
 _080F7844: .4byte 0x080F7849
-	thumb_func_end sub_080F77D4
+	thumb_func_end SpriteCB_TextBoxSlideIn
 
-	thumb_func_start sub_080F7848
-sub_080F7848: @ 0x080F7848
+	thumb_func_start SpriteCB_EndTextBoxSlideIn
+SpriteCB_EndTextBoxSlideIn: @ 0x080F7848
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _080F7878
@@ -3010,17 +3010,17 @@ sub_080F7848: @ 0x080F7848
 	cmp r0, r1
 	bne _080F7874
 	ldrh r0, [r2, #0x3a]
-	bl sub_080F7760
+	bl StartTextBoxSlideOut
 _080F7874:
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080F7878: .4byte 0x02039D00
 _080F787C: .4byte 0xFFFF0000
-	thumb_func_end sub_080F7848
+	thumb_func_end SpriteCB_EndTextBoxSlideIn
 
-	thumb_func_start sub_080F7880
-sub_080F7880: @ 0x080F7880
+	thumb_func_start SpriteCB_TextBoxSlideOut
+SpriteCB_TextBoxSlideOut: @ 0x080F7880
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	ldrh r2, [r3, #0x3a]
@@ -3066,14 +3066,14 @@ _080F78A4:
 	cmp r0, r1
 	bge _080F78DC
 	adds r0, r3, #0
-	bl sub_080F77AC
+	bl EndTextBoxSlideOut
 _080F78DC:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080F78E4: .4byte 0x020205AC
-	thumb_func_end sub_080F7880
+	thumb_func_end SpriteCB_TextBoxSlideOut
 
 	thumb_func_start sub_080F78E8
 sub_080F78E8: @ 0x080F78E8
@@ -3177,8 +3177,8 @@ _080F79B0: .4byte 0x02022ADA
 _080F79B4: .4byte 0x00003F3E
 	thumb_func_end sub_080F78E8
 
-	thumb_func_start sub_080F79B8
-sub_080F79B8: @ 0x080F79B8
+	thumb_func_start HideLinkResultsTextBox
+HideLinkResultsTextBox: @ 0x080F79B8
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080F7A28
 	ldr r0, [r0]
@@ -3239,7 +3239,7 @@ _080F7A2C: .4byte 0x020205AC
 _080F7A30: .4byte 0x02022AD8
 _080F7A34: .4byte 0x02022ADA
 _080F7A38: .4byte 0x00003F3F
-	thumb_func_end sub_080F79B8
+	thumb_func_end HideLinkResultsTextBox
 
 	thumb_func_start sub_080F7A3C
 sub_080F7A3C: @ 0x080F7A3C
@@ -3418,8 +3418,8 @@ _080F7B98: .4byte 0x08569438
 _080F7B9C: .4byte 0x02039D00
 	thumb_func_end sub_080F7A3C
 
-	thumb_func_start sub_080F7BA0
-sub_080F7BA0: @ 0x080F7BA0
+	thumb_func_start GetNumPreliminaryPoints
+GetNumPreliminaryPoints: @ 0x080F7BA0
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -3463,10 +3463,10 @@ _080F7BE2:
 	.align 2, 0
 _080F7BEC: .4byte 0x02039BA0
 _080F7BF0: .4byte 0x0000FFFF
-	thumb_func_end sub_080F7BA0
+	thumb_func_end GetNumPreliminaryPoints
 
-	thumb_func_start sub_080F7BF4
-sub_080F7BF4: @ 0x080F7BF4
+	thumb_func_start GetNumRound2Points
+GetNumRound2Points: @ 0x080F7BF4
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -3530,10 +3530,10 @@ _080F7C5E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080F7BF4
+	thumb_func_end GetNumRound2Points
 
-	thumb_func_start sub_080F7C6C
-sub_080F7C6C: @ 0x080F7C6C
+	thumb_func_start Task_DrawFinalStandingNumber
+Task_DrawFinalStandingNumber: @ 0x080F7C6C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3641,10 +3641,10 @@ _080F7D34:
 	.align 2, 0
 _080F7D44: .4byte 0x50430000
 _080F7D48: .4byte 0x02039D00
-	thumb_func_end sub_080F7C6C
+	thumb_func_end Task_DrawFinalStandingNumber
 
-	thumb_func_start sub_080F7D4C
-sub_080F7D4C: @ 0x080F7D4C
+	thumb_func_start Task_StartHighlightWinnersBox
+Task_StartHighlightWinnersBox: @ 0x080F7D4C
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -3707,10 +3707,10 @@ _080F7DBC: .4byte 0x02039BC0
 _080F7DC0: .4byte 0x02039D00
 _080F7DC4: .4byte 0x03005B60
 _080F7DC8: .4byte 0x080F7DCD
-	thumb_func_end sub_080F7D4C
+	thumb_func_end Task_StartHighlightWinnersBox
 
-	thumb_func_start sub_080F7DCC
-sub_080F7DCC: @ 0x080F7DCC
+	thumb_func_start Task_HighlightWinnersBox
+Task_HighlightWinnersBox: @ 0x080F7DCC
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3765,10 +3765,10 @@ _080F7E30:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080F7DCC
+	thumb_func_end Task_HighlightWinnersBox
 
-	thumb_func_start sub_080F7E38
-sub_080F7E38: @ 0x080F7E38
+	thumb_func_start SpriteCB_WinnerMonSlideIn
+SpriteCB_WinnerMonSlideIn: @ 0x080F7E38
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x2e]
@@ -3829,10 +3829,10 @@ _080F7EA0:
 	.align 2, 0
 _080F7EA8: .4byte 0x08007141
 _080F7EAC: .4byte 0x02039D00
-	thumb_func_end sub_080F7E38
+	thumb_func_end SpriteCB_WinnerMonSlideIn
 
-	thumb_func_start sub_080F7EB0
-sub_080F7EB0: @ 0x080F7EB0
+	thumb_func_start SpriteCB_WinnerMonSlideOut
+SpriteCB_WinnerMonSlideOut: @ 0x080F7EB0
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #0xc0
@@ -3873,10 +3873,10 @@ _080F7EF4:
 	.align 2, 0
 _080F7EF8: .4byte 0x08007141
 _080F7EFC: .4byte 0x02039D00
-	thumb_func_end sub_080F7EB0
+	thumb_func_end SpriteCB_WinnerMonSlideOut
 
-	thumb_func_start sub_080F7F00
-sub_080F7F00: @ 0x080F7F00
+	thumb_func_start Task_CreateConfetti
+Task_CreateConfetti: @ 0x080F7F00
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3987,10 +3987,10 @@ _080F7FE8: .4byte 0x0856930C
 _080F7FEC: .4byte 0x020205AC
 _080F7FF0: .4byte 0x000003FF
 _080F7FF4: .4byte 0xFFFFFC00
-	thumb_func_end sub_080F7F00
+	thumb_func_end Task_CreateConfetti
 
-	thumb_func_start sub_080F7FF8
-sub_080F7FF8: @ 0x080F7FF8
+	thumb_func_start SpriteCB_Confetti
+SpriteCB_Confetti: @ 0x080F7FF8
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -4052,10 +4052,10 @@ _080F8066:
 	bx r0
 	.align 2, 0
 _080F806C: .4byte 0x02039D00
-	thumb_func_end sub_080F7FF8
+	thumb_func_end SpriteCB_Confetti
 
-	thumb_func_start sub_080F8070
-sub_080F8070: @ 0x080F8070
+	thumb_func_start BounceMonIconInBox
+BounceMonIconInBox: @ 0x080F8070
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -4087,10 +4087,10 @@ sub_080F8070: @ 0x080F8070
 _080F80A8: .4byte 0x080F80B5
 _080F80AC: .4byte 0x03005B60
 _080F80B0: .4byte 0x02039AA0
-	thumb_func_end sub_080F8070
+	thumb_func_end BounceMonIconInBox
 
-	thumb_func_start sub_080F80B4
-sub_080F80B4: @ 0x080F80B4
+	thumb_func_start Task_BounceMonIconInBox
+Task_BounceMonIconInBox: @ 0x080F80B4
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -4122,7 +4122,7 @@ sub_080F80B4: @ 0x080F80B4
 	str r1, [sp]
 	adds r1, r5, #0
 	movs r3, #0
-	bl sub_080F71DC
+	bl LoadContestMonIcon
 	ldrh r0, [r4, #0x1e]
 	movs r1, #1
 	eors r0, r1
@@ -4135,10 +4135,10 @@ _080F80FE:
 	.align 2, 0
 _080F8108: .4byte 0x03005B60
 _080F810C: .4byte 0x02039AA0
-	thumb_func_end sub_080F80B4
+	thumb_func_end Task_BounceMonIconInBox
 
-	thumb_func_start sub_080F8110
-sub_080F8110: @ 0x080F8110
+	thumb_func_start CalculateContestantsResultData
+CalculateContestantsResultData: @ 0x080F8110
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4318,7 +4318,7 @@ _080F825C:
 	lsrs r4, r4, #0x18
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080F7BA0
+	bl GetNumPreliminaryPoints
 	mov r2, sb
 	ldr r1, [r2]
 	ldr r1, [r1, #4]
@@ -4326,7 +4326,7 @@ _080F825C:
 	strb r0, [r1, #0x11]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080F7BF4
+	bl GetNumRound2Points
 	mov r4, sb
 	ldr r1, [r4]
 	ldr r1, [r1, #4]
@@ -4400,10 +4400,10 @@ _080F8300:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080F8110
+	thumb_func_end CalculateContestantsResultData
 
-	thumb_func_start sub_080F8310
-sub_080F8310: @ 0x080F8310
+	thumb_func_start UpdateContestResultBars
+UpdateContestResultBars: @ 0x080F8310
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4674,10 +4674,10 @@ _080F8526:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080F8310
+	thumb_func_end UpdateContestResultBars
 
-	thumb_func_start sub_080F8538
-sub_080F8538: @ 0x080F8538
+	thumb_func_start Task_UpdateContestResultBar
+Task_UpdateContestResultBar: @ 0x080F8538
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4855,10 +4855,10 @@ _080F866C:
 	.align 2, 0
 _080F867C: .4byte 0x00005057
 _080F8680: .4byte 0x02039D00
-	thumb_func_end sub_080F8538
+	thumb_func_end Task_UpdateContestResultBar
 
-	thumb_func_start sub_080F8684
-sub_080F8684: @ 0x080F8684
+	thumb_func_start AllocContestResults
+AllocContestResults: @ 0x080F8684
 	push {r4, r5, lr}
 	ldr r4, _080F86F0
 	movs r0, #0x20
@@ -4905,10 +4905,10 @@ sub_080F8684: @ 0x080F8684
 	bx r0
 	.align 2, 0
 _080F86F0: .4byte 0x02039D00
-	thumb_func_end sub_080F8684
+	thumb_func_end AllocContestResults
 
-	thumb_func_start sub_080F86F4
-sub_080F86F4: @ 0x080F86F4
+	thumb_func_start FreeContestResults
+FreeContestResults: @ 0x080F86F4
 	push {r4, r5, lr}
 	ldr r5, _080F875C
 	ldr r0, [r5]
@@ -4953,10 +4953,10 @@ sub_080F86F4: @ 0x080F86F4
 	bx r0
 	.align 2, 0
 _080F875C: .4byte 0x02039D00
-	thumb_func_end sub_080F86F4
+	thumb_func_end FreeContestResults
 
-	thumb_func_start sub_080F8760
-sub_080F8760: @ 0x080F8760
+	thumb_func_start AddContestTextPrinter
+AddContestTextPrinter: @ 0x080F8760
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -5003,7 +5003,7 @@ sub_080F8760: @ 0x080F8760
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080F8760
+	thumb_func_end AddContestTextPrinter
 
 	thumb_func_start sub_080F87C0
 sub_080F87C0: @ 0x080F87C0
@@ -5014,7 +5014,7 @@ sub_080F87C0: @ 0x080F87C0
 	muls r0, r1, r0
 	ldr r1, _080F87FC
 	adds r0, r0, r1
-	bl sub_080DA58C
+	bl GetContestEntryEligibility
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r5, r0, #0
@@ -5024,7 +5024,7 @@ sub_080F87C0: @ 0x080F87C0
 	ldrb r0, [r4]
 	ldr r1, _080F8804
 	ldrb r1, [r1]
-	bl sub_080DA330
+	bl SetContestants
 	ldrb r0, [r4]
 	bl CalculateRound1Points
 _080F87EE:
@@ -5041,8 +5041,8 @@ _080F8804: .4byte 0x02039BCE
 _080F8808: .4byte 0x02037290
 	thumb_func_end sub_080F87C0
 
-	thumb_func_start sub_080F880C
-sub_080F880C: @ 0x080F880C
+	thumb_func_start HasMonWonThisContestBefore
+HasMonWonThisContestBefore: @ 0x080F880C
 	push {r4, lr}
 	movs r4, #0
 	ldr r0, _080F8830
@@ -5104,10 +5104,10 @@ _080F887E:
 	bx r1
 	.align 2, 0
 _080F8888: .4byte 0x02039BCE
-	thumb_func_end sub_080F880C
+	thumb_func_end HasMonWonThisContestBefore
 
-	thumb_func_start sub_080F888C
-sub_080F888C: @ 0x080F888C
+	thumb_func_start GiveMonContestRibbon
+GiveMonContestRibbon: @ 0x080F888C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r1, _080F88B4
@@ -5392,7 +5392,7 @@ _080F8AE0:
 _080F8AE8: .4byte 0x02039BC4
 _080F8AEC: .4byte 0x02024190
 _080F8AF0: .4byte 0x02039BCE
-	thumb_func_end sub_080F888C
+	thumb_func_end GiveMonContestRibbon
 
 	thumb_func_start sub_080F8AF4
 sub_080F8AF4: @ 0x080F8AF4
@@ -5430,8 +5430,8 @@ _080F8B34: .4byte 0x02037284
 _080F8B38: .4byte 0x02039AA2
 	thumb_func_end sub_080F8B18
 
-	thumb_func_start sub_080F8B3C
-sub_080F8B3C: @ 0x080F8B3C
+	thumb_func_start GetContestMonConditionRanking
+GetContestMonConditionRanking: @ 0x080F8B3C
 	push {r4, r5, r6, lr}
 	movs r1, #0
 	movs r2, #0
@@ -5467,7 +5467,7 @@ _080F8B64:
 _080F8B78: .4byte 0x02037280
 _080F8B7C: .4byte 0x02039BA0
 _080F8B80: .4byte 0x02037284
-	thumb_func_end sub_080F8B3C
+	thumb_func_end GetContestMonConditionRanking
 
 	thumb_func_start sub_080F8B84
 sub_080F8B84: @ 0x080F8B84
@@ -5486,8 +5486,8 @@ _080F8B9C: .4byte 0x02039BA0
 _080F8BA0: .4byte 0x02037284
 	thumb_func_end sub_080F8B84
 
-	thumb_func_start sub_080F8BA4
-sub_080F8BA4: @ 0x080F8BA4
+	thumb_func_start GetContestWinnerId
+GetContestWinnerId: @ 0x080F8BA4
 	push {lr}
 	movs r1, #0
 	ldr r2, _080F8BCC
@@ -5512,7 +5512,7 @@ _080F8BC4:
 	.align 2, 0
 _080F8BCC: .4byte 0x02039BC0
 _080F8BD0: .4byte 0x02037282
-	thumb_func_end sub_080F8BA4
+	thumb_func_end GetContestWinnerId
 
 	thumb_func_start sub_080F8BD4
 sub_080F8BD4: @ 0x080F8BD4
@@ -5712,8 +5712,8 @@ _080F8D40: .4byte 0x02037280
 _080F8D44: .4byte 0x02039BC5
 	thumb_func_end sub_080F8D34
 
-	thumb_func_start sub_080F8D48
-sub_080F8D48: @ 0x080F8D48
+	thumb_func_start ContestLinkTransfer
+ContestLinkTransfer: @ 0x080F8D48
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -5743,7 +5743,7 @@ sub_080F8D48: @ 0x080F8D48
 _080F8D80: .4byte 0x080FCDF1
 _080F8D84: .4byte 0x080F8D8D
 _080F8D88: .4byte 0x03005B60
-	thumb_func_end sub_080F8D48
+	thumb_func_end ContestLinkTransfer
 
 	thumb_func_start sub_080F8D8C
 sub_080F8D8C: @ 0x080F8D8C
@@ -5758,7 +5758,7 @@ sub_080F8D8C: @ 0x080F8D8C
 	beq _080F8DC4
 	ldr r0, _080F8DB8
 	ldrb r0, [r0]
-	bl sub_080DA0B8
+	bl CreateContestMonFromParty
 	ldr r1, _080F8DBC
 	ldr r2, _080F8DC0
 	adds r0, r4, #0
@@ -5772,7 +5772,7 @@ _080F8DC0: .4byte 0x080F8DED
 _080F8DC4:
 	ldr r0, _080F8DE0
 	ldrb r0, [r0]
-	bl sub_080DA0B8
+	bl CreateContestMonFromParty
 	ldr r1, _080F8DE4
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -5835,8 +5835,8 @@ _080F8E38: .4byte 0x080FD0E9
 _080F8E3C: .4byte 0x080F8E41
 	thumb_func_end sub_080F8E24
 
-	thumb_func_start sub_080F8E40
-sub_080F8E40: @ 0x080F8E40
+	thumb_func_start Task_LinkContest_SetUpContestRS
+Task_LinkContest_SetUpContestRS: @ 0x080F8E40
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5937,7 +5937,7 @@ _080F8EE2:
 	blo _080F8EE2
 _080F8EFC:
 	mov r0, r8
-	bl sub_080F8F64
+	bl LinkContest_GetLeaderIndex
 	ldr r1, _080F8F2C
 	strb r0, [r1]
 	ldr r0, _080F8F30
@@ -5960,7 +5960,7 @@ _080F8F2C: .4byte 0x02039BCB
 _080F8F30: .4byte 0x02039BCC
 _080F8F34: .4byte 0x080FD795
 _080F8F38: .4byte 0x080F8F3D
-	thumb_func_end sub_080F8E40
+	thumb_func_end Task_LinkContest_SetUpContestRS
 
 	thumb_func_start Task_LinkContest_CalculateTurnOrderRS
 Task_LinkContest_CalculateTurnOrderRS: @ 0x080F8F3C
@@ -5982,8 +5982,8 @@ _080F8F5C: .4byte 0x080FD825
 _080F8F60: .4byte 0x080F8F99
 	thumb_func_end Task_LinkContest_CalculateTurnOrderRS
 
-	thumb_func_start sub_080F8F64
-sub_080F8F64: @ 0x080F8F64
+	thumb_func_start LinkContest_GetLeaderIndex
+LinkContest_GetLeaderIndex: @ 0x080F8F64
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	movs r4, #0
@@ -6013,7 +6013,7 @@ _080F8F8C:
 	bx r1
 	.align 2, 0
 _080F8F94: .4byte 0x02039BD0
-	thumb_func_end sub_080F8F64
+	thumb_func_end LinkContest_GetLeaderIndex
 
 	thumb_func_start sub_080F8F98
 sub_080F8F98: @ 0x080F8F98
@@ -6078,8 +6078,8 @@ _080F9014: .4byte 0x02039AA0
 _080F9018: .4byte 0x03005AEC
 	thumb_func_end sub_080F8F98
 
-	thumb_func_start sub_080F901C
-sub_080F901C: @ 0x080F901C
+	thumb_func_start Task_LinkContest_Disconnect
+Task_LinkContest_Disconnect: @ 0x080F901C
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -6098,7 +6098,7 @@ sub_080F901C: @ 0x080F901C
 	.align 2, 0
 _080F903C: .4byte 0x03005B60
 _080F9040: .4byte 0x080F9045
-	thumb_func_end sub_080F901C
+	thumb_func_end Task_LinkContest_Disconnect
 
 	thumb_func_start sub_080F9044
 sub_080F9044: @ 0x080F9044

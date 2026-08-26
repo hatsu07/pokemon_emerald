@@ -126,7 +126,7 @@ _0818D7BC:
 	beq _0818D7CE
 	b _0818D7D2
 _0818D7C2:
-	bl sub_0818DD10
+	bl ResetQuizLadyForRecordMix
 	b _0818D7D2
 _0818D7C8:
 	bl ResetFavorLadyForRecordMix
@@ -410,8 +410,8 @@ _0818D9C0: .4byte 0x02021C68
 _0818D9C4: .4byte 0x00003B5C
 	thumb_func_end sub_0818D98C
 
-	thumb_func_start sub_0818D9C8
-sub_0818D9C8: @ 0x0818D9C8
+	thumb_func_start BufferItemName
+BufferItemName: @ 0x0818D9C8
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r0, r1, #0x10
@@ -424,10 +424,10 @@ sub_0818D9C8: @ 0x0818D9C8
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0818D9C8
+	thumb_func_end BufferItemName
 
-	thumb_func_start sub_0818D9E4
-sub_0818D9E4: @ 0x0818D9E4
+	thumb_func_start BufferFavorLadyItemName
+BufferFavorLadyItemName: @ 0x0818D9E4
 	push {lr}
 	ldr r2, _0818DA00
 	ldr r0, _0818DA04
@@ -437,7 +437,7 @@ sub_0818D9E4: @ 0x0818D9E4
 	str r1, [r2]
 	ldr r0, _0818DA0C
 	ldrh r1, [r1, #0xe]
-	bl sub_0818D9C8
+	bl BufferItemName
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -445,10 +445,10 @@ _0818DA00: .4byte 0x0203CA30
 _0818DA04: .4byte 0x03005AEC
 _0818DA08: .4byte 0x00003B58
 _0818DA0C: .4byte 0x02021C54
-	thumb_func_end sub_0818D9E4
+	thumb_func_end BufferFavorLadyItemName
 
-	thumb_func_start sub_0818DA10
-sub_0818DA10: @ 0x0818DA10
+	thumb_func_start SetFavorLadyPlayerName
+SetFavorLadyPlayerName: @ 0x0818DA10
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -463,7 +463,7 @@ sub_0818DA10: @ 0x0818DA10
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0818DA10
+	thumb_func_end SetFavorLadyPlayerName
 
 	thumb_func_start sub_0818DA30
 sub_0818DA30: @ 0x0818DA30
@@ -477,7 +477,7 @@ sub_0818DA30: @ 0x0818DA30
 	ldr r1, _0818DA58
 	adds r0, r0, r1
 	ldr r1, _0818DA5C
-	bl sub_0818DA10
+	bl SetFavorLadyPlayerName
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -543,13 +543,13 @@ DoesFavorLadyLikeItem: @ 0x0818DA90
 	strb r0, [r1, #1]
 	ldr r0, _0818DB28
 	adds r1, r5, #0
-	bl sub_0818D9C8
+	bl BufferItemName
 	ldr r1, [r4]
 	strh r5, [r1, #0xe]
 	ldr r0, _0818DB2C
 	ldr r0, [r0]
 	adds r1, #4
-	bl sub_0818DA10
+	bl SetFavorLadyPlayerName
 	ldr r1, [r4]
 	ldr r0, _0818DB30
 	ldrb r0, [r0]
@@ -654,7 +654,7 @@ FavorLadyBufferPrizeName: @ 0x0818DB94
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
 	ldr r0, _0818DBA8
-	bl sub_0818D9C8
+	bl BufferItemName
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -845,8 +845,8 @@ _0818DD08: .4byte gGameLanguage
 _0818DD0C: .4byte 0x0000FFFF
 	thumb_func_end SetLilycoveQuizLady
 
-	thumb_func_start sub_0818DD10
-sub_0818DD10: @ 0x0818DD10
+	thumb_func_start ResetQuizLadyForRecordMix
+ResetQuizLadyForRecordMix: @ 0x0818DD10
 	ldr r2, _0818DD34
 	ldr r0, _0818DD38
 	ldr r0, [r0]
@@ -869,10 +869,10 @@ _0818DD34: .4byte 0x0203CA34
 _0818DD38: .4byte 0x03005AEC
 _0818DD3C: .4byte 0x00003B58
 _0818DD40: .4byte 0x0000FFFF
-	thumb_func_end sub_0818DD10
+	thumb_func_end ResetQuizLadyForRecordMix
 
-	thumb_func_start sub_0818DD44
-sub_0818DD44: @ 0x0818DD44
+	thumb_func_start GetQuizLadyState
+GetQuizLadyState: @ 0x0818DD44
 	push {lr}
 	ldr r1, _0818DD5C
 	ldr r0, _0818DD60
@@ -900,7 +900,7 @@ _0818DD72:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0818DD44
+	thumb_func_end GetQuizLadyState
 
 	thumb_func_start sub_0818DD78
 sub_0818DD78: @ 0x0818DD78
@@ -1772,8 +1772,8 @@ _0818E3E8:
 	bx r1
 	thumb_func_end GivePokeblockToContestLady
 
-	thumb_func_start sub_0818E3F0
-sub_0818E3F0: @ 0x0818E3F0
+	thumb_func_start BufferContestLadyCategoryAndMonName
+BufferContestLadyCategoryAndMonName: @ 0x0818E3F0
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	ldr r4, _0818E428
@@ -1805,10 +1805,10 @@ _0818E42C: .4byte 0x03005AEC
 _0818E430: .4byte 0x00003B58
 _0818E434: .4byte gContestLadyCategoryTextPointers
 _0818E438: .4byte gContestLadyMonNamePointers
-	thumb_func_end sub_0818E3F0
+	thumb_func_end BufferContestLadyCategoryAndMonName
 
-	thumb_func_start sub_0818E43C
-sub_0818E43C: @ 0x0818E43C
+	thumb_func_start BufferContestLadyMonName
+BufferContestLadyMonName: @ 0x0818E43C
 	push {r4, lr}
 	adds r3, r1, #0
 	ldr r2, _0818E468
@@ -1834,10 +1834,10 @@ _0818E468: .4byte 0x0203CA38
 _0818E46C: .4byte 0x03005AEC
 _0818E470: .4byte 0x00003B58
 _0818E474: .4byte gContestLadyMonNamePointers
-	thumb_func_end sub_0818E43C
+	thumb_func_end BufferContestLadyMonName
 
-	thumb_func_start sub_0818E478
-sub_0818E478: @ 0x0818E478
+	thumb_func_start BufferContestLadyPlayerName
+BufferContestLadyPlayerName: @ 0x0818E478
 	push {r4, lr}
 	ldr r3, _0818E494
 	ldr r1, _0818E498
@@ -1856,7 +1856,7 @@ _0818E494: .4byte 0x0203CA38
 _0818E498: .4byte 0x03005AEC
 _0818E49C: .4byte 0x00003B58
 _0818E4A0: .4byte 0x00003B5C
-	thumb_func_end sub_0818E478
+	thumb_func_end BufferContestLadyPlayerName
 
 	thumb_func_start sub_0818E4A4
 sub_0818E4A4: @ 0x0818E4A4
@@ -1890,8 +1890,8 @@ BufferContestName: @ 0x0818E4C4
 _0818E4D8: .4byte gContestLadyCategoryTextPointers
 	thumb_func_end BufferContestName
 
-	thumb_func_start sub_0818E4DC
-sub_0818E4DC: @ 0x0818E4DC
+	thumb_func_start GetContestLadyPokeblockState
+GetContestLadyPokeblockState: @ 0x0818E4DC
 	push {lr}
 	ldr r1, _0818E4F4
 	ldr r0, _0818E4F8
@@ -1919,10 +1919,10 @@ _0818E50A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0818E4DC
+	thumb_func_end GetContestLadyPokeblockState
 
-	thumb_func_start sub_0818E510
-sub_0818E510: @ 0x0818E510
+	thumb_func_start HasPlayerGivenContestLadyPokeblock
+HasPlayerGivenContestLadyPokeblock: @ 0x0818E510
 	push {lr}
 	ldr r1, _0818E528
 	ldr r0, _0818E52C
@@ -1945,10 +1945,10 @@ _0818E536:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0818E510
+	thumb_func_end HasPlayerGivenContestLadyPokeblock
 
-	thumb_func_start sub_0818E53C
-sub_0818E53C: @ 0x0818E53C
+	thumb_func_start ShouldContestLadyShowGoOnAir
+ShouldContestLadyShowGoOnAir: @ 0x0818E53C
 	push {r4, lr}
 	movs r3, #0
 	ldr r1, _0818E564
@@ -1974,20 +1974,20 @@ _0818E55A:
 _0818E564: .4byte 0x0203CA38
 _0818E568: .4byte 0x03005AEC
 _0818E56C: .4byte 0x00003B58
-	thumb_func_end sub_0818E53C
+	thumb_func_end ShouldContestLadyShowGoOnAir
 
-	thumb_func_start sub_0818E570
-sub_0818E570: @ 0x0818E570
+	thumb_func_start Script_BufferContestLadyCategoryAndMonName
+Script_BufferContestLadyCategoryAndMonName: @ 0x0818E570
 	push {lr}
 	ldr r0, _0818E580
 	ldr r1, _0818E584
-	bl sub_0818E3F0
+	bl BufferContestLadyCategoryAndMonName
 	pop {r0}
 	bx r0
 	.align 2, 0
 _0818E580: .4byte 0x02021C54
 _0818E584: .4byte 0x02021C40
-	thumb_func_end sub_0818E570
+	thumb_func_end Script_BufferContestLadyCategoryAndMonName
 
 	thumb_func_start OpenPokeblockCaseForContestLady
 OpenPokeblockCaseForContestLady: @ 0x0818E588

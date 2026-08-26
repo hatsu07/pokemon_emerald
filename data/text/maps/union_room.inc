@@ -1,4 +1,4 @@
-	@ asm/union_room.s:9786 sub_0801727C
+	@ asm/union_room.s:9786 PrintGroupMemberOnWindow
 	.globl gText_Rom_2C0644
 gText_Rom_2C0644: @ 0x082C0644
 	.string ":{EOS}"
@@ -46,7 +46,7 @@ gText_Rom_2C069C: @ 0x082C069C
 	.endif
 	.space 0x3, 0x00
 
-	@ asm/union_room.s:574 sub_08012288
+	@ asm/union_room.s:574 Task_TryBecomeLinkLeader
 	.globl gText_Rom_2C06B8
 gText_Rom_2C06B8: @ 0x082C06B8
 	.string "{STR_VAR_1}！　れんらくまち！\nにんずうが　そろったら　STARTボタン{EOS}"
@@ -302,7 +302,7 @@ sText_CancelModeWithTheseMembers: @ 0x082C092C
 	.string "この メンバーで {STR_VAR_1}を\nするのは やめますか？{EOS}"
 	.space 3, 0 @ alignment
 
-	@ asm/union_room.s:931 sub_08012288
+	@ asm/union_room.s:931 Task_TryBecomeLinkLeader
 sText_AnOKWasSentToPlayer:
 	.string "{STR_VAR_1}に　OKの\nへんじを　だしました{EOS}"
 	.if (. - sText_AnOKWasSentToPlayer) > 0x13
@@ -368,7 +368,7 @@ sText_PlayerRepliedNo: @ 0x082C0A30
 	.string "{STR_VAR_1}から NGとの\nへんじが きてしまいました…\p{EOS}"
 	.space 2, 0 @ alignment
 
-	@ asm/union_room.s:2354 sub_08012FEC
+	@ asm/union_room.s:2354 Task_TryJoinLinkGroup
 sText_AwaitingOtherMembers:
 	.string "{STR_VAR_1}！\nほかの　メンバーを　まっています！{EOS}"
 	.if (. - sText_AwaitingOtherMembers) > 0x16
@@ -576,7 +576,7 @@ sText_OfferToTradeMon:
 	.string "{DYNAMIC 2}の　{DYNAMIC 3}　の\nこうかん　もうしこみが　きています\pこうかん　しますか？{EOS}"
 	.space 3, 0 @ alignment
 	@ Boundary of the next generated union-room data region.
-	@ asm/union_room.s:10767 sub_08017960
+	@ asm/union_room.s:10767 GetChatLeaderActionRequestMessage
 .Lbatch81_text_start_gText_Rom_2C0EA8: @ 0x082C0EA8
 sText_OfferToTradeEgg:
 	.string "とうろく　していた　タマゴの\nこうかん　もうしこみが　きています\lこうかん　しますか？{EOS}"
@@ -587,7 +587,7 @@ sText_OfferToTradeEgg:
 	.space 0x2c - (. - .Lbatch81_text_start_gText_Rom_2C0EA8)
 	.endif
 
-	@ asm/union_room.s:10805 sub_08017960
+	@ asm/union_room.s:10805 GetChatLeaderActionRequestMessage
 .Lbatch81_text_start_gText_Rom_2C0ED4: @ 0x082C0ED4
 sText_ChatDropped:
 	.string "かいわが　きれました\p{EOS}"
@@ -621,7 +621,7 @@ sText_OfferDeclined2:
 	.space 0x10 - (. - .Lbatch81_text_start_gText_Rom_2C0EF4)
 	.endif
 
-	@ asm/union_room.s:6950 sub_080151E8
+	@ asm/union_room.s:6950 Task_RunUnionRoom
 .Lbatch81_text_start_gText_Rom_2C0F04: @ 0x082C0F04
 sText_ChatEnded:
 	.string "かいわを　きりました\p{EOS}"
@@ -637,7 +637,7 @@ sInvitationTexts:
 	.4byte sText_ChatInvitation
 	.4byte sText_OfferToTradeMon
 
-	@ asm/union_room.s:10063 sub_08017484
+	@ asm/union_room.s:10063 UnionRoomGetPlayerInteractionResponse
 .Lbatch81_text_start_gText_Rom_2C0F20: @ 0x082C0F20
 sText_JoinChatMale:
 	.string "お！　いま　おれたち\nチャットちゅう　なんだ！\lよかったら　いっしょに　はいるかい？{EOS}"
@@ -649,7 +649,7 @@ sText_JoinChatMale:
 	.endif
 	.space 0x1, 0x00
 
-	@ asm/union_room.s:10063 sub_08017484
+	@ asm/union_room.s:10063 UnionRoomGetPlayerInteractionResponse
 .Lbatch81_text_start_gText_Rom_2C0F4C: @ 0x082C0F4C
 sText_PlayerJoinChatMale:
 	.string "{STR_VAR_1}「お！　{PLAYER}\nいま　チャットちゅう　なんだ！\lよかったら　いっしょに　はいるかい？{EOS}"
@@ -660,7 +660,7 @@ sText_PlayerJoinChatMale:
 	.space 0x2c - (. - .Lbatch81_text_start_gText_Rom_2C0F4C)
 	.endif
 
-	@ asm/union_room.s:10063 sub_08017484
+	@ asm/union_room.s:10063 UnionRoomGetPlayerInteractionResponse
 .Lbatch81_text_start_gText_Rom_2C0F78: @ 0x082C0F78
 sText_JoinChatFemale:
 	.string "あ！　いまね　わたしたち\nチャット　してるんだ\lよかったら　いっしょに　しない？{EOS}"
@@ -672,7 +672,7 @@ sText_JoinChatFemale:
 	.endif
 	.space 0x3, 0x00
 
-	@ asm/union_room.s:10063 sub_08017484
+	@ asm/union_room.s:10063 UnionRoomGetPlayerInteractionResponse
 .Lbatch81_text_start_gText_Rom_2C0FA4: @ 0x082C0FA4
 sText_PlayerJoinChatFemale:
 	.string "{STR_VAR_1}「あ！　{PLAYER}\nいまね　チャット　してるんだ\lよかったら　いっしょに　しない？{EOS}"
@@ -690,7 +690,7 @@ sJoinChatTexts:
 	.4byte sText_PlayerJoinChatMale
 	.4byte sText_PlayerJoinChatFemale
 
-	@ asm/union_room.s:10185 sub_08017484
+	@ asm/union_room.s:10185 UnionRoomGetPlayerInteractionResponse
 .Lbatch81_text_start_gText_Rom_2C0FE0: @ 0x082C0FE0
 sText_TrainerAppearsBusy:
 	.string "……\nいまは　とりこみちゅうの　ようだ\p{EOS}"
@@ -792,7 +792,7 @@ sIfYouWantToDoSomethingTexts:
 	.4byte sText_IfYouWantToDoSomethingMale
 	.4byte sText_IfYouWantToDoSomethingFemale
 
-	@ asm/union_room.s:6451 sub_080151E8
+	@ asm/union_room.s:6451 Task_RunUnionRoom
 .Lbatch81_text_start_gText_Rom_2C12C4: @ 0x082C12C4
 sText_TrainerBattleBusy:
 	.string "あ！　ごめん\nほかに　ようじが　あるから\lまたこんどね\p{EOS}"
@@ -807,7 +807,7 @@ sText_TrainerBattleBusy:
 sText_NeedTwoMonsOfLevel30OrLower1:
 	.string "たいせんを　するためには\nレベル30より　ひくい　ポケモンが\l2ひき　ひつよう　だよ\p{EOS}"
 
-	@ asm/union_room.s:7041 sub_080151E8
+	@ asm/union_room.s:7041 Task_RunUnionRoom
 .Lbatch81_text_start_gText_Rom_2C1310: @ 0x082C1310
 sText_NeedTwoMonsOfLevel30OrLower2:
 	.string "たいせんを　するためには\nレベル30　よりひくい　ポケモンが\l2ひき　ひつようです\p{EOS}"
@@ -977,7 +977,7 @@ sText_TradeCanceled:
 	.string "こうかんを　キャンセルしました\p{EOS}"
 	.space 3, 0 @ alignment
 
-	@ asm/union_room.s:7248 sub_080151E8
+	@ asm/union_room.s:7248 Task_RunUnionRoom
 .Lbatch81_text_start_gText_Rom_2C1844: @ 0x082C1844
 sText_CancelRegistrationOfMon:
 	.string "とうろく　されている　{STR_VAR_1}\nレベル{STR_VAR_2}を　かいじょ　しますか？{EOS}"
@@ -988,7 +988,7 @@ sText_CancelRegistrationOfMon:
 	.space 0x20 - (. - .Lbatch81_text_start_gText_Rom_2C1844)
 	.endif
 
-	@ asm/union_room.s:7220 sub_080151E8
+	@ asm/union_room.s:7220 Task_RunUnionRoom
 .Lbatch81_text_start_gText_Rom_2C1864: @ 0x082C1864
 sText_CancelRegistrationOfEgg:
 	.string "とうろく　されている　タマゴを\nかいじょ　しますか？{EOS}"
@@ -1703,7 +1703,7 @@ sPossibleGroupMembersListMenuItems: @ 0x082C203C
 sListMenuTemplate_PossibleGroupMembers:
 	.4byte sPossibleGroupMembersListMenuItems @ items
 	.4byte 0 @ moveCursorFunc
-	.4byte sub_08012D7C @ ItemPrintFunc_PossibleGroupMembers + 1 @ itemPrintFunc
+	.4byte ItemPrintFunc_PossibleGroupMembers @ ItemPrintFunc_PossibleGroupMembers + 1 @ itemPrintFunc
 	.2byte 5 @ totalItems
 	.2byte 5 @ maxShowed
 	.byte 0x00, 0x00, 0x01, 0x00, 0x20, 0x31, 0x00, 0x41 @ packed window/cursor/font fields

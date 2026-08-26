@@ -1632,7 +1632,7 @@ DuoFight_Lightning1: @ 0x081D6D74
 	movs r1, #0
 	movs r2, #0x10
 	movs r3, #0
-	bl sub_080A250C
+	bl BlendPalettesGradually
 	ldr r0, _081D6DB8
 	str r4, [sp]
 	str r4, [sp, #4]
@@ -1641,7 +1641,7 @@ DuoFight_Lightning1: @ 0x081D6D74
 	movs r1, #0
 	movs r2, #0x10
 	movs r3, #0
-	bl sub_080A250C
+	bl BlendPalettesGradually
 	add sp, #0xc
 	pop {r4}
 	pop {r0}
@@ -1667,7 +1667,7 @@ DuoFight_Lightning2: @ 0x081D6DBC
 	movs r1, #0
 	movs r2, #0x10
 	movs r3, #0x10
-	bl sub_080A250C
+	bl BlendPalettesGradually
 	ldr r0, _081D6E00
 	str r4, [sp]
 	str r4, [sp, #4]
@@ -1676,7 +1676,7 @@ DuoFight_Lightning2: @ 0x081D6DBC
 	movs r1, #0
 	movs r2, #0x10
 	movs r3, #0x10
-	bl sub_080A250C
+	bl BlendPalettesGradually
 	add sp, #0xc
 	pop {r4}
 	pop {r0}
@@ -1700,7 +1700,7 @@ DuoFight_LightningLong: @ 0x081D6E04
 	movs r1, #4
 	movs r2, #0x10
 	movs r3, #0
-	bl sub_080A250C
+	bl BlendPalettesGradually
 	ldr r0, _081D6E44
 	str r4, [sp]
 	str r4, [sp, #4]
@@ -1709,7 +1709,7 @@ DuoFight_LightningLong: @ 0x081D6E04
 	movs r1, #4
 	movs r2, #0x10
 	movs r3, #0
-	bl sub_080A250C
+	bl BlendPalettesGradually
 	add sp, #0xc
 	pop {r4}
 	pop {r0}
@@ -4861,7 +4861,7 @@ _081D87F6:
 	cmp r0, #8
 	bne _081D8854
 	adds r0, r6, #0
-	bl sub_081D89E4
+	bl ChasesAway_CreateTrioSprites
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r5, [sp]
@@ -4890,9 +4890,9 @@ _081D881A:
 	cmp r0, #0x40
 	bne _081D8854
 	adds r0, r6, #0
-	bl sub_081D8E10
+	bl ChasesAway_KyogreStartLeave
 	adds r0, r6, #0
-	bl sub_081D8D14
+	bl ChasesAway_GroudonStartLeave
 	b _081D8868
 	.align 2, 0
 _081D884C: .4byte 0x020205AC
@@ -4936,7 +4936,7 @@ _081D8874:
 	movs r1, #0
 	movs r2, #0x10
 	movs r3, #0
-	bl sub_080A250C
+	bl BlendPalettesGradually
 	ldr r0, _081D88BC
 	str r4, [sp]
 	str r4, [sp, #4]
@@ -4945,7 +4945,7 @@ _081D8874:
 	movs r1, #0
 	movs r2, #0x10
 	movs r3, #0
-	bl sub_080A250C
+	bl BlendPalettesGradually
 	b _081D88DC
 	.align 2, 0
 _081D88B4: .4byte 0x0000FFFE
@@ -5106,8 +5106,8 @@ _081D89DC:
 	.align 2, 0
 	thumb_func_end Task_RayChasesAwayEnd
 
-	thumb_func_start sub_081D89E4
-sub_081D89E4: @ 0x081D89E4
+	thumb_func_start ChasesAway_CreateTrioSprites
+ChasesAway_CreateTrioSprites: @ 0x081D89E4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5322,10 +5322,10 @@ _081D8BA0: .4byte gRayquazaSceneSpriteTemplate_ChasesAway_GroudonTail
 _081D8BA4: .4byte gRayquazaSceneSpriteTemplate_ChasesAway_Kyogre
 _081D8BA8: .4byte gRayquazaSceneSpriteTemplate_ChasesAway_Rayquaza
 _081D8BAC: .4byte gRayquazaSceneSpriteTemplate_ChasesAway_RayquazaTail
-	thumb_func_end sub_081D89E4
+	thumb_func_end ChasesAway_CreateTrioSprites
 
-	thumb_func_start sub_081D8BB0
-sub_081D8BB0: @ 0x081D8BB0
+	thumb_func_start ChasesAway_PushDuoBack
+ChasesAway_PushDuoBack: @ 0x081D8BB0
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -5421,10 +5421,10 @@ sub_081D8BB0: @ 0x081D8BB0
 _081D8C68: .4byte 0x03005B68
 _081D8C6C: .4byte 0x020205AC
 _081D8C70: .4byte 0x081D8C75
-	thumb_func_end sub_081D8BB0
+	thumb_func_end ChasesAway_PushDuoBack
 
-	thumb_func_start sub_081D8C74
-sub_081D8C74: @ 0x081D8C74
+	thumb_func_start SpriteCB_ChasesAway_DuoRingPush
+SpriteCB_ChasesAway_DuoRingPush: @ 0x081D8C74
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x36]
@@ -5506,10 +5506,10 @@ _081D8D0E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081D8C74
+	thumb_func_end SpriteCB_ChasesAway_DuoRingPush
 
-	thumb_func_start sub_081D8D14
-sub_081D8D14: @ 0x081D8D14
+	thumb_func_start ChasesAway_GroudonStartLeave
+ChasesAway_GroudonStartLeave: @ 0x081D8D14
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5543,10 +5543,10 @@ sub_081D8D14: @ 0x081D8D14
 _081D8D50: .4byte 0x03005B68
 _081D8D54: .4byte 0x020205AC
 _081D8D58: .4byte 0x081D8D5D
-	thumb_func_end sub_081D8D14
+	thumb_func_end ChasesAway_GroudonStartLeave
 
-	thumb_func_start sub_081D8D5C
-sub_081D8D5C: @ 0x081D8D5C
+	thumb_func_start SpriteCB_ChasesAway_GroudonLeave
+SpriteCB_ChasesAway_GroudonLeave: @ 0x081D8D5C
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x2b
@@ -5638,10 +5638,10 @@ _081D8E00:
 	.align 2, 0
 _081D8E08: .4byte 0x020205AC
 _081D8E0C: .4byte 0x0000FFFE
-	thumb_func_end sub_081D8D5C
+	thumb_func_end SpriteCB_ChasesAway_GroudonLeave
 
-	thumb_func_start sub_081D8E10
-sub_081D8E10: @ 0x081D8E10
+	thumb_func_start ChasesAway_KyogreStartLeave
+ChasesAway_KyogreStartLeave: @ 0x081D8E10
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5682,10 +5682,10 @@ sub_081D8E10: @ 0x081D8E10
 _081D8E58: .4byte 0x03005B68
 _081D8E5C: .4byte 0x020205DA
 _081D8E60: .4byte 0x081D8E65
-	thumb_func_end sub_081D8E10
+	thumb_func_end ChasesAway_KyogreStartLeave
 
-	thumb_func_start sub_081D8E64
-sub_081D8E64: @ 0x081D8E64
+	thumb_func_start SpriteCB_ChasesAway_KyogreLeave
+SpriteCB_ChasesAway_KyogreLeave: @ 0x081D8E64
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5810,10 +5810,10 @@ _081D8F48:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081D8E64
+	thumb_func_end SpriteCB_ChasesAway_KyogreLeave
 
-	thumb_func_start sub_081D8F58
-sub_081D8F58: @ 0x081D8F58
+	thumb_func_start SpriteCB_ChasesAway_Rayquaza
+SpriteCB_ChasesAway_Rayquaza: @ 0x081D8F58
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x3c
@@ -5844,7 +5844,7 @@ _081D8F88:
 	adds r0, r4, #0
 	movs r1, #1
 	movs r2, #0
-	bl sub_081D91A4
+	bl ChasesAway_SetRayquazaAnim
 	movs r2, #5
 	strh r2, [r4, #0x36]
 	ldr r0, _081D8FC4
@@ -5872,7 +5872,7 @@ _081D8FC8:
 	cmp r1, #0x6f
 	bgt _081D8FFA
 	adds r0, r4, #0
-	bl sub_081D911C
+	bl SpriteCB_ChasesAway_RayquazaFloat
 	movs r1, #0x36
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
@@ -5890,7 +5890,7 @@ _081D8FE0:
 	movs r1, #2
 	movs r2, #0x30
 	movs r3, #0x10
-	bl sub_081D91A4
+	bl ChasesAway_SetRayquazaAnim
 	b _081D90DA
 _081D8FFA:
 	cmp r1, #0x70
@@ -5921,7 +5921,7 @@ _081D9028:
 	bgt _081D903C
 _081D902E:
 	adds r0, r4, #0
-	bl sub_081D911C
+	bl SpriteCB_ChasesAway_RayquazaFloat
 	b _081D90DA
 	.align 2, 0
 _081D9038: .4byte 0x00000147
@@ -5931,12 +5931,12 @@ _081D903C:
 	cmp r1, r0
 	bne _081D9088
 	adds r0, r4, #0
-	bl sub_081D911C
+	bl SpriteCB_ChasesAway_RayquazaFloat
 	adds r0, r4, #0
 	movs r1, #3
 	movs r2, #0x30
 	movs r3, #0x10
-	bl sub_081D91A4
+	bl ChasesAway_SetRayquazaAnim
 	movs r3, #1
 	strh r3, [r4, #0x24]
 	ldr r2, _081D9080
@@ -5977,12 +5977,12 @@ _081D9088:
 	adds r0, r0, r2
 	strh r3, [r0, #0x24]
 	adds r0, r4, #0
-	bl sub_081D911C
+	bl SpriteCB_ChasesAway_RayquazaFloat
 	adds r0, r4, #0
 	movs r1, #2
 	movs r2, #0x30
 	movs r3, #0x10
-	bl sub_081D91A4
+	bl ChasesAway_SetRayquazaAnim
 	ldr r0, _081D90C8
 	str r0, [r4, #0x1c]
 	b _081D910E
@@ -5994,7 +5994,7 @@ _081D90CC:
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_081D8BB0
+	bl ChasesAway_PushDuoBack
 _081D90DA:
 	ldrh r2, [r4, #0x3c]
 	movs r0, #0x3c
@@ -6030,10 +6030,10 @@ _081D910E:
 	.align 2, 0
 _081D9114: .4byte 0x081D87BD
 _081D9118: .4byte 0x020205AC
-	thumb_func_end sub_081D8F58
+	thumb_func_end SpriteCB_ChasesAway_Rayquaza
 
-	thumb_func_start sub_081D911C
-sub_081D911C: @ 0x081D911C
+	thumb_func_start SpriteCB_ChasesAway_RayquazaFloat
+SpriteCB_ChasesAway_RayquazaFloat: @ 0x081D911C
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	movs r0, #0x2e
@@ -6105,10 +6105,10 @@ _081D9198:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081D911C
+	thumb_func_end SpriteCB_ChasesAway_RayquazaFloat
 
-	thumb_func_start sub_081D91A4
-sub_081D91A4: @ 0x081D91A4
+	thumb_func_start ChasesAway_SetRayquazaAnim
+ChasesAway_SetRayquazaAnim: @ 0x081D91A4
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	lsls r5, r5, #0x18
@@ -6144,7 +6144,7 @@ sub_081D91A4: @ 0x081D91A4
 	bx r0
 	.align 2, 0
 _081D91EC: .4byte 0x020205AC
-	thumb_func_end sub_081D91A4
+	thumb_func_end ChasesAway_SetRayquazaAnim
 
 	thumb_func_start sub_081D91F0
 sub_081D91F0: @ 0x081D91F0

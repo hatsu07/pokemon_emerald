@@ -1142,7 +1142,7 @@ Task_OpenInfoScreenAfterMonMovement: @ 0x080BB330
 	adds r0, r1, r0
 	adds r1, r1, r6
 	ldrb r1, [r1]
-	bl sub_080BE0C0
+	bl LoadInfoScreen
 	ldr r2, _080BB3A8
 	lsls r1, r4, #2
 	adds r1, r1, r4
@@ -1194,7 +1194,7 @@ Task_WaitForExitInfoScreen: @ 0x080BB3B0
 	cmp r0, #1
 	bne _080BB438
 	ldrb r0, [r4, #8]
-	bl sub_080BE168
+	bl IsInfoScreenScrolling
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080BB438
@@ -1209,7 +1209,7 @@ Task_WaitForExitInfoScreen: @ 0x080BB3B0
 	lsls r1, r1, #2
 	adds r0, r0, r1
 	ldrb r1, [r4, #8]
-	bl sub_080BE19C
+	bl StartInfoScreenScroll
 	b _080BB438
 	.align 2, 0
 _080BB40C: .4byte 0x03005B60
@@ -1962,7 +1962,7 @@ Task_OpenSearchResultsInfoScreenAfterMonMovement: @ 0x080BBA10
 	adds r0, r1, r0
 	adds r1, r1, r4
 	ldrb r1, [r1]
-	bl sub_080BE0C0
+	bl LoadInfoScreen
 	ldr r2, _080BBA90
 	lsls r1, r6, #2
 	adds r1, r1, r6
@@ -2019,7 +2019,7 @@ Task_WaitForExitSearchResultsInfoScreen: @ 0x080BBA9C
 	cmp r0, #1
 	bne _080BBB0C
 	ldrb r0, [r4, #8]
-	bl sub_080BE168
+	bl IsInfoScreenScrolling
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080BBB0C
@@ -2034,7 +2034,7 @@ Task_WaitForExitSearchResultsInfoScreen: @ 0x080BBA9C
 	lsls r1, r1, #2
 	adds r0, r0, r1
 	ldrb r1, [r4, #8]
-	bl sub_080BE19C
+	bl StartInfoScreenScroll
 	b _080BBB0C
 	.align 2, 0
 _080BBAF8: .4byte 0x03005B60
@@ -6674,8 +6674,8 @@ _080BE074:
 	.align 2, 0
 	thumb_func_end SpriteCB_DexListStartMenuCursor
 
-	thumb_func_start sub_080BE07C
-sub_080BE07C: @ 0x080BE07C
+	thumb_func_start PrintInfoScreenText
+PrintInfoScreenText: @ 0x080BE07C
 	push {r4, r5, lr}
 	sub sp, #0x18
 	adds r5, r1, #0
@@ -6709,10 +6709,10 @@ sub_080BE07C: @ 0x080BE07C
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080BE07C
+	thumb_func_end PrintInfoScreenText
 
-	thumb_func_start sub_080BE0C0
-sub_080BE0C0: @ 0x080BE0C0
+	thumb_func_start LoadInfoScreen
+LoadInfoScreen: @ 0x080BE0C0
 	push {r4, r5, lr}
 	lsls r4, r1, #0x18
 	lsrs r4, r4, #0x18
@@ -6779,10 +6779,10 @@ _080BE158: .4byte 0x080BE1C9
 _080BE15C: .4byte 0x03005B60
 _080BE160: .4byte gPokedexData_08543110
 _080BE164: .4byte gPokedexData_08543120
-	thumb_func_end sub_080BE0C0
+	thumb_func_end LoadInfoScreen
 
-	thumb_func_start sub_080BE168
-sub_080BE168: @ 0x080BE168
+	thumb_func_start IsInfoScreenScrolling
+IsInfoScreenScrolling: @ 0x080BE168
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -6810,10 +6810,10 @@ _080BE196:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080BE168
+	thumb_func_end IsInfoScreenScrolling
 
-	thumb_func_start sub_080BE19C
-sub_080BE19C: @ 0x080BE19C
+	thumb_func_start StartInfoScreenScroll
+StartInfoScreenScroll: @ 0x080BE19C
 	adds r2, r0, #0
 	lsls r0, r1, #0x18
 	lsrs r0, r0, #0x18
@@ -6834,7 +6834,7 @@ sub_080BE19C: @ 0x080BE19C
 	.align 2, 0
 _080BE1C0: .4byte 0x020397F4
 _080BE1C4: .4byte 0x03005B60
-	thumb_func_end sub_080BE19C
+	thumb_func_end StartInfoScreenScroll
 
 	thumb_func_start sub_080BE1C8
 sub_080BE1C8: @ 0x080BE1C8
@@ -7045,15 +7045,15 @@ _080BE384:
 	ldr r0, _080BE424
 	movs r1, #0xd
 	movs r2, #5
-	bl sub_080BE07C
+	bl PrintInfoScreenText
 	ldr r0, _080BE428
 	movs r1, #0x10
 	movs r2, #7
-	bl sub_080BE07C
+	bl PrintInfoScreenText
 	ldr r0, _080BE42C
 	movs r1, #0x10
 	movs r2, #9
-	bl sub_080BE07C
+	bl PrintInfoScreenText
 	ldr r0, [r5]
 	ldrh r0, [r0]
 	lsls r1, r0, #3
@@ -7064,7 +7064,7 @@ _080BE384:
 	movs r0, #0
 	movs r2, #0xd
 	movs r3, #5
-	bl sub_080C0150
+	bl UnusedPrintMonName
 	ldr r0, [r5]
 	ldrh r1, [r0]
 	lsls r0, r1, #3
@@ -7075,7 +7075,7 @@ _080BE384:
 	movs r0, #0
 	movs r2, #0x10
 	movs r3, #7
-	bl sub_080C01C8
+	bl PrintDecimalNum
 	ldr r0, [r5]
 	ldrh r1, [r0]
 	lsls r0, r1, #3
@@ -7086,7 +7086,7 @@ _080BE384:
 	movs r0, #0
 	movs r2, #0x10
 	movs r3, #9
-	bl sub_080C01C8
+	bl PrintDecimalNum
 	ldr r0, [r5]
 	ldrh r1, [r0]
 	lsls r0, r1, #3
@@ -7097,7 +7097,7 @@ _080BE384:
 	ldr r0, [r0]
 	movs r1, #3
 	movs r2, #0xd
-	bl sub_080BE07C
+	bl PrintInfoScreenText
 	b _080BE466
 	.align 2, 0
 _080BE420: .4byte 0x020397F4
@@ -7109,19 +7109,19 @@ _080BE434:
 	ldr r0, _080BE484
 	movs r1, #0xd
 	movs r2, #5
-	bl sub_080BE07C
+	bl PrintInfoScreenText
 	ldr r0, _080BE488
 	movs r1, #0x10
 	movs r2, #7
-	bl sub_080BE07C
+	bl PrintInfoScreenText
 	ldr r0, _080BE48C
 	movs r1, #0x10
 	movs r2, #9
-	bl sub_080BE07C
+	bl PrintInfoScreenText
 	ldr r0, _080BE490
 	movs r1, #3
 	movs r2, #0xd
-	bl sub_080BE07C
+	bl PrintInfoScreenText
 	ldr r0, _080BE494
 	movs r1, #0x31
 	movs r2, #0x1e
@@ -7920,8 +7920,8 @@ _080BEACC: .4byte 0x03005B60
 _080BEAD0: .4byte 0x080BEAD5
 	thumb_func_end Task_SwitchScreensFromAreaScreen
 
-	thumb_func_start sub_080BEAD4
-sub_080BEAD4: @ 0x080BEAD4
+	thumb_func_start Task_LoadCryScreen
+Task_LoadCryScreen: @ 0x080BEAD4
 	push {r4, r5, lr}
 	sub sp, #0x14
 	lsls r0, r0, #0x18
@@ -8073,11 +8073,11 @@ _080BEC24:
 	adds r1, r1, r3
 	lsrs r1, r1, #0x18
 	movs r2, #4
-	bl sub_080BE07C
+	bl PrintInfoScreenText
 	ldr r0, _080BEC64
 	movs r1, #0xb
 	movs r2, #6
-	bl sub_080BE07C
+	bl PrintInfoScreenText
 	ldr r1, _080BEC68
 	movs r4, #0x87
 	lsls r4, r4, #3
@@ -8153,7 +8153,7 @@ _080BECB8:
 	str r0, [sp, #8]
 	add r0, sp, #4
 	movs r1, #2
-	bl sub_08145420
+	bl LoadCryWaveformWindow
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080BECFE
@@ -8200,7 +8200,7 @@ _080BED34:
 	orrs r1, r2
 	str r1, [r0, #4]
 	movs r1, #3
-	bl sub_0814591C
+	bl LoadCryMeter
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080BED74
@@ -8313,16 +8313,16 @@ _080BEE58: .4byte 0x020397EC
 _080BEE5C: .4byte 0x0000064E
 _080BEE60: .4byte 0x03005B60
 _080BEE64: .4byte 0x080BEE69
-	thumb_func_end sub_080BEAD4
+	thumb_func_end Task_LoadCryScreen
 
-	thumb_func_start sub_080BEE68
-sub_080BEE68: @ 0x080BEE68
+	thumb_func_start Task_HandleCryScreenInput
+Task_HandleCryScreenInput: @ 0x080BEE68
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	movs r0, #2
-	bl sub_08145528
+	bl UpdateCryWaveformWindow
 	bl IsCryPlaying
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -8349,7 +8349,7 @@ _080BEE8E:
 	bl NationalPokedexNumToSpecies
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_08145600
+	bl CryScreenPlayButton
 	b _080BF00E
 	.align 2, 0
 _080BEEB8: .4byte 0x03002360
@@ -8517,10 +8517,10 @@ _080BF01C: .4byte 0x020397EC
 _080BF020: .4byte 0x0000064E
 _080BF024: .4byte 0x03005B60
 _080BF028: .4byte 0x080BF02D
-	thumb_func_end sub_080BEE68
+	thumb_func_end Task_HandleCryScreenInput
 
-	thumb_func_start sub_080BF02C
-sub_080BF02C: @ 0x080BF02C
+	thumb_func_start Task_SwitchScreensFromCryScreen
+Task_SwitchScreensFromCryScreen: @ 0x080BF02C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -8530,7 +8530,7 @@ sub_080BF02C: @ 0x080BF02C
 	ands r0, r1
 	cmp r0, #0
 	bne _080BF08C
-	bl sub_081459E0
+	bl FreeCryScreen
 	ldr r1, _080BF070
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -8573,7 +8573,7 @@ _080BF08C:
 	bx r0
 	.align 2, 0
 _080BF094: .4byte 0x080BF0C9
-	thumb_func_end sub_080BF02C
+	thumb_func_end Task_SwitchScreensFromCryScreen
 
 	thumb_func_start LoadPlayArrowPalette
 LoadPlayArrowPalette: @ 0x080BF098
@@ -8602,8 +8602,8 @@ _080BF0AE:
 _080BF0C4: .4byte 0x000002AF
 	thumb_func_end LoadPlayArrowPalette
 
-	thumb_func_start sub_080BF0C8
-sub_080BF0C8: @ 0x080BF0C8
+	thumb_func_start Task_LoadSizeScreen
+Task_LoadSizeScreen: @ 0x080BF0C8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -8727,16 +8727,16 @@ _080BF1D8:
 	ldr r0, _080BF218
 	movs r1, #9
 	movs r2, #0xf
-	bl sub_080BE07C
+	bl PrintInfoScreenText
 	ldr r0, _080BF21C
 	ldr r0, [r0]
 	movs r1, #0xb
 	movs r2, #0xf
-	bl sub_080BE07C
+	bl PrintInfoScreenText
 	ldr r0, _080BF220
 	movs r1, #0x10
 	movs r2, #0xf
-	bl sub_080BE07C
+	bl PrintInfoScreenText
 	ldr r1, _080BF224
 	movs r0, #0x87
 	lsls r0, r0, #3
@@ -9007,7 +9007,7 @@ _080BF45C: .4byte 0x020397EC
 _080BF460: .4byte 0x0000064E
 _080BF464: .4byte 0x03005B60
 _080BF468: .4byte 0x080BF46D
-	thumb_func_end sub_080BF0C8
+	thumb_func_end Task_LoadSizeScreen
 
 	thumb_func_start Task_HandleSizeScreenInput
 Task_HandleSizeScreenInput: @ 0x080BF46C
@@ -9484,7 +9484,7 @@ _080BF83E:
 	ldr r0, _080BF868
 	movs r1, #3
 	movs r2, #0
-	bl sub_080BE07C
+	bl PrintInfoScreenText
 	bl IsNationalPokedexEnabled
 	cmp r0, #0
 	bne _080BF86C
@@ -9515,15 +9515,15 @@ _080BF878:
 	ldr r0, _080BF8F4
 	movs r1, #0xd
 	movs r2, #5
-	bl sub_080BE07C
+	bl PrintInfoScreenText
 	ldr r0, _080BF8F8
 	movs r1, #0x10
 	movs r2, #7
-	bl sub_080BE07C
+	bl PrintInfoScreenText
 	ldr r0, _080BF8FC
 	movs r1, #0x10
 	movs r2, #9
-	bl sub_080BE07C
+	bl PrintInfoScreenText
 	lsls r4, r5, #3
 	subs r4, r4, r5
 	lsls r4, r4, #2
@@ -9533,23 +9533,23 @@ _080BF878:
 	adds r1, r5, #0
 	movs r2, #0xd
 	movs r3, #5
-	bl sub_080C0150
+	bl UnusedPrintMonName
 	ldrh r1, [r5, #6]
 	movs r0, #0
 	movs r2, #0x10
 	movs r3, #7
-	bl sub_080C01C8
+	bl PrintDecimalNum
 	ldrh r1, [r5, #8]
 	movs r0, #0
 	movs r2, #0x10
 	movs r3, #9
-	bl sub_080C01C8
+	bl PrintDecimalNum
 	adds r6, #0xc
 	adds r4, r4, r6
 	ldr r0, [r4]
 	movs r1, #3
 	movs r2, #0xd
-	bl sub_080BE07C
+	bl PrintInfoScreenText
 	movs r0, #0
 	movs r1, #3
 	bl CopyWindowToVram
@@ -9668,8 +9668,8 @@ _080BF9DC: .4byte 0x03005B60
 _080BF9E0: .4byte 0x080BF9E5
 	thumb_func_end sub_080BF6F4
 
-	thumb_func_start sub_080BF9E4
-sub_080BF9E4: @ 0x080BF9E4
+	thumb_func_start Task_HandleCaughtMonPageInput
+Task_HandleCaughtMonPageInput: @ 0x080BF9E4
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -9744,7 +9744,7 @@ _080BFA7A:
 	bx r0
 	.align 2, 0
 _080BFA84: .4byte gPokedexData_08537482
-	thumb_func_end sub_080BF9E4
+	thumb_func_end Task_HandleCaughtMonPageInput
 
 	thumb_func_start blockset_load_palette_to_gpu
 blockset_load_palette_to_gpu: @ 0x080BFA88
@@ -10476,8 +10476,8 @@ _080BFFD6:
 _080BFFDC: .4byte 0x030030BC
 	thumb_func_end ResetOtherVideoRegisters
 
-	thumb_func_start sub_080BFFE0
-sub_080BFFE0: @ 0x080BFFE0
+	thumb_func_start PrintInfoSubMenuText
+PrintInfoSubMenuText: @ 0x080BFFE0
 	push {r4, r5, r6, lr}
 	sub sp, #0x18
 	lsls r0, r0, #0x18
@@ -10509,7 +10509,7 @@ sub_080BFFE0: @ 0x080BFFE0
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080BFFE0
+	thumb_func_end PrintInfoSubMenuText
 
 	thumb_func_start UnusedPrintNum
 UnusedPrintNum: @ 0x080C0020
@@ -10564,7 +10564,7 @@ UnusedPrintNum: @ 0x080C0020
 	adds r0, r6, #0
 	mov r2, r8
 	mov r3, sb
-	bl sub_080BFFE0
+	bl PrintInfoSubMenuText
 	add sp, #4
 	pop {r3, r4}
 	mov r8, r3
@@ -10658,7 +10658,7 @@ _080C0134:
 	mov r1, sp
 	mov r2, r8
 	adds r3, r7, #0
-	bl sub_080BFFE0
+	bl PrintInfoSubMenuText
 	adds r0, r4, #0
 	add sp, #0xc
 	pop {r3, r4}
@@ -10669,8 +10669,8 @@ _080C0134:
 	bx r1
 	thumb_func_end sub_080C00A0
 
-	thumb_func_start sub_080C0150
-sub_080C0150: @ 0x080C0150
+	thumb_func_start UnusedPrintMonName
+UnusedPrintMonName: @ 0x080C0150
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r4, r1, #0
@@ -10730,15 +10730,15 @@ _080C01B0:
 	adds r0, r6, #0
 	mov r2, ip
 	adds r3, r5, #0
-	bl sub_080BFFE0
+	bl PrintInfoSubMenuText
 	add sp, #8
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080C0150
+	thumb_func_end UnusedPrintMonName
 
-	thumb_func_start sub_080C01C8
-sub_080C01C8: @ 0x080C01C8
+	thumb_func_start PrintDecimalNum
+PrintDecimalNum: @ 0x080C01C8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -10824,14 +10824,14 @@ _080C0230:
 	mov r0, r8
 	adds r2, r7, #0
 	adds r3, r6, #0
-	bl sub_080BFFE0
+	bl PrintInfoSubMenuText
 	add sp, #8
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080C01C8
+	thumb_func_end PrintDecimalNum
 
 	thumb_func_start DrawFootprint
 DrawFootprint: @ 0x080C0288
@@ -11117,8 +11117,8 @@ CreateSizeScreenTrainerPic: @ 0x080C0450
 _080C0484: .4byte 0x0000FFFF
 	thumb_func_end CreateSizeScreenTrainerPic
 
-	thumb_func_start sub_080C0488
-sub_080C0488: @ 0x080C0488
+	thumb_func_start DoPokedexSearch
+DoPokedexSearch: @ 0x080C0488
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -11536,7 +11536,7 @@ _080C07A4: .4byte 0x0000060C
 _080C07A8: .4byte 0x082F0D54
 _080C07AC: .4byte 0x00000181
 _080C07B0: .4byte 0x0000FFFF
-	thumb_func_end sub_080C0488
+	thumb_func_end DoPokedexSearch
 
 	thumb_func_start LoadSearchMenu
 LoadSearchMenu: @ 0x080C07B4
@@ -11552,8 +11552,8 @@ LoadSearchMenu: @ 0x080C07B4
 _080C07C8: .4byte 0x080C0851
 	thumb_func_end LoadSearchMenu
 
-	thumb_func_start sub_080C07CC
-sub_080C07CC: @ 0x080C07CC
+	thumb_func_start PrintSearchText
+PrintSearchText: @ 0x080C07CC
 	push {r4, r5, lr}
 	sub sp, #0x18
 	adds r5, r1, #0
@@ -11587,7 +11587,7 @@ sub_080C07CC: @ 0x080C07CC
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080C07CC
+	thumb_func_end PrintSearchText
 
 	thumb_func_start sub_080C0810
 sub_080C0810: @ 0x080C0810
@@ -11624,8 +11624,8 @@ sub_080C0810: @ 0x080C0810
 	bx r0
 	thumb_func_end sub_080C0810
 
-	thumb_func_start sub_080C0850
-sub_080C0850: @ 0x080C0850
+	thumb_func_start Task_LoadSearchMenu
+Task_LoadSearchMenu: @ 0x080C0850
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -11871,10 +11871,10 @@ _080C0A86:
 _080C0A90: .4byte 0x02037C74
 _080C0A94: .4byte 0x03005B60
 _080C0A98: .4byte 0x080C0AE1
-	thumb_func_end sub_080C0850
+	thumb_func_end Task_LoadSearchMenu
 
-	thumb_func_start sub_080C0A9C
-sub_080C0A9C: @ 0x080C0A9C
+	thumb_func_start FreeSearchWindowAndBgBuffers
+FreeSearchWindowAndBgBuffers: @ 0x080C0A9C
 	push {lr}
 	bl FreeAllWindowBuffers
 	movs r0, #0
@@ -11904,7 +11904,7 @@ _080C0ADA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080C0A9C
+	thumb_func_end FreeSearchWindowAndBgBuffers
 
 	thumb_func_start sub_080C0AE0
 sub_080C0AE0: @ 0x080C0AE0
@@ -11936,8 +11936,8 @@ _080C0B18: .4byte 0x03005B60
 _080C0B1C: .4byte 0x080C0B21
 	thumb_func_end sub_080C0AE0
 
-	thumb_func_start sub_080C0B20
-sub_080C0B20: @ 0x080C0B20
+	thumb_func_start Task_HandleSearchTopBarInput
+Task_HandleSearchTopBarInput: @ 0x080C0B20
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -12073,7 +12073,7 @@ _080C0C2C:
 	.align 2, 0
 _080C0C34: .4byte 0x03005B60
 _080C0C38: .4byte 0x03002360
-	thumb_func_end sub_080C0B20
+	thumb_func_end Task_HandleSearchTopBarInput
 
 	thumb_func_start sub_080C0C3C
 sub_080C0C3C: @ 0x080C0C3C
@@ -12088,7 +12088,7 @@ sub_080C0C3C: @ 0x080C0C3C
 	adds r5, r5, r0
 	ldrb r0, [r5, #8]
 	ldrb r1, [r5, #0xa]
-	bl sub_080C16B8
+	bl HighlightSelectedSearchMenuItem
 	adds r0, r4, #0
 	bl sub_080C175C
 	movs r0, #0
@@ -12106,8 +12106,8 @@ _080C0C74: .4byte 0x03005B60
 _080C0C78: .4byte 0x080C0C7D
 	thumb_func_end sub_080C0C3C
 
-	thumb_func_start sub_080C0C7C
-sub_080C0C7C: @ 0x080C0C7C
+	thumb_func_start Task_HandleSearchMenuInput
+Task_HandleSearchMenuInput: @ 0x080C0C7C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -12250,7 +12250,7 @@ _080C0DAC:
 	ldr r0, _080C0DD8
 	movs r1, #2
 	movs r2, #0xf
-	bl sub_080C07CC
+	bl PrintSearchText
 	ldr r0, _080C0DDC
 	str r0, [r6]
 	movs r0, #0x70
@@ -12296,7 +12296,7 @@ _080C0DF0:
 	ldrb r1, [r0]
 	strh r1, [r4, #0xa]
 	ldrb r0, [r4, #8]
-	bl sub_080C16B8
+	bl HighlightSelectedSearchMenuItem
 	movs r0, #0
 	movs r1, #2
 	bl CopyWindowToVram
@@ -12330,7 +12330,7 @@ _080C0E36:
 	ldrb r1, [r0, #1]
 	strh r1, [r4, #0xa]
 	ldrb r0, [r4, #8]
-	bl sub_080C16B8
+	bl HighlightSelectedSearchMenuItem
 	movs r0, #0
 	movs r1, #2
 	bl CopyWindowToVram
@@ -12364,7 +12364,7 @@ _080C0E80:
 	ldrb r1, [r0, #2]
 	strh r1, [r4, #0xa]
 	ldrb r0, [r4, #8]
-	bl sub_080C16B8
+	bl HighlightSelectedSearchMenuItem
 	movs r0, #0
 	movs r1, #2
 	bl CopyWindowToVram
@@ -12398,7 +12398,7 @@ _080C0ECA:
 	ldrb r1, [r0, #3]
 	strh r1, [r4, #0xa]
 	ldrb r0, [r4, #8]
-	bl sub_080C16B8
+	bl HighlightSelectedSearchMenuItem
 	movs r0, #0
 	movs r1, #2
 	bl CopyWindowToVram
@@ -12411,10 +12411,10 @@ _080C0F14:
 	.align 2, 0
 _080C0F1C: .4byte 0x03005B60
 _080C0F20: .4byte 0x03002360
-	thumb_func_end sub_080C0C7C
+	thumb_func_end Task_HandleSearchMenuInput
 
-	thumb_func_start sub_080C0F24
-sub_080C0F24: @ 0x080C0F24
+	thumb_func_start Task_StartPokedexSearch
+Task_StartPokedexSearch: @ 0x080C0F24
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -12471,7 +12471,7 @@ sub_080C0F24: @ 0x080C0F24
 	mov r1, sb
 	mov r2, r8
 	adds r3, r6, #0
-	bl sub_080C0488
+	bl DoPokedexSearch
 	ldr r1, _080C0FC4
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -12490,7 +12490,7 @@ sub_080C0F24: @ 0x080C0F24
 	.align 2, 0
 _080C0FC4: .4byte 0x03005B60
 _080C0FC8: .4byte 0x080C0FCD
-	thumb_func_end sub_080C0F24
+	thumb_func_end Task_StartPokedexSearch
 
 	thumb_func_start sub_080C0FCC
 sub_080C0FCC: @ 0x080C0FCC
@@ -12518,7 +12518,7 @@ sub_080C0FCC: @ 0x080C0FCC
 	ldr r0, _080C1010
 	movs r1, #2
 	movs r2, #0xf
-	bl sub_080C07CC
+	bl PrintSearchText
 	b _080C1030
 	.align 2, 0
 _080C1008: .4byte 0x020397EC
@@ -12535,7 +12535,7 @@ _080C1014:
 	ldr r0, _080C104C
 	movs r1, #2
 	movs r2, #0xf
-	bl sub_080C07CC
+	bl PrintSearchText
 _080C1030:
 	ldr r0, _080C1050
 	lsls r1, r4, #2
@@ -12557,8 +12557,8 @@ _080C1050: .4byte 0x03005B60
 _080C1054: .4byte 0x080C1059
 	thumb_func_end sub_080C0FCC
 
-	thumb_func_start sub_080C1058
-sub_080C1058: @ 0x080C1058
+	thumb_func_start Task_SearchCompleteWaitForInput
+Task_SearchCompleteWaitForInput: @ 0x080C1058
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -12634,7 +12634,7 @@ _080C10F4:
 	.align 2, 0
 _080C10FC: .4byte 0x03005B60
 _080C1100: .4byte 0x080C0C3D
-	thumb_func_end sub_080C1058
+	thumb_func_end Task_SearchCompleteWaitForInput
 
 	thumb_func_start sub_080C1104
 sub_080C1104: @ 0x080C1104
@@ -12643,7 +12643,7 @@ sub_080C1104: @ 0x080C1104
 	lsls r5, r5, #0x18
 	lsrs r5, r5, #0x18
 	movs r0, #0
-	bl sub_080C1838
+	bl DrawOrEraseSearchParameterBox
 	ldr r2, _080C116C
 	lsls r1, r5, #2
 	adds r1, r1, r5
@@ -12674,7 +12674,7 @@ sub_080C1104: @ 0x080C1104
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
 	movs r1, #0x12
-	bl sub_080C07CC
+	bl PrintSearchText
 	ldr r0, _080C1178
 	str r0, [r6]
 	movs r0, #0
@@ -12737,7 +12737,7 @@ sub_080C117C: @ 0x080C117C
 	movs r3, #0xc
 	bl sub_080C0810
 	movs r0, #1
-	bl sub_080C1838
+	bl DrawOrEraseSearchParameterBox
 	b _080C1210
 	.align 2, 0
 _080C11DC: .4byte 0x03005B60
@@ -12756,7 +12756,7 @@ _080C11E8:
 	movs r3, #0xc
 	bl sub_080C0810
 	movs r0, #1
-	bl sub_080C1838
+	bl DrawOrEraseSearchParameterBox
 	ldrh r0, [r5, #0x24]
 	strh r0, [r4]
 	ldrh r0, [r5, #0x26]
@@ -12804,7 +12804,7 @@ _080C1228:
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
 	movs r1, #0x12
-	bl sub_080C07CC
+	bl PrintSearchText
 	b _080C129C
 	.align 2, 0
 _080C1270: .4byte 0x085C9299
@@ -12823,7 +12823,7 @@ _080C1274:
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
 	movs r1, #0x12
-	bl sub_080C07CC
+	bl PrintSearchText
 	movs r3, #1
 _080C1298:
 	cmp r3, #0
@@ -12844,7 +12844,7 @@ _080C129C:
 	ldr r0, [r0]
 	movs r1, #2
 	movs r2, #0xf
-	bl sub_080C07CC
+	bl PrintSearchText
 	movs r0, #0
 	movs r1, #2
 	bl CopyWindowToVram
@@ -12882,7 +12882,7 @@ _080C12D0:
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
 	movs r1, #0x12
-	bl sub_080C07CC
+	bl PrintSearchText
 	b _080C133E
 	.align 2, 0
 _080C1314: .4byte 0x085C9299
@@ -12900,7 +12900,7 @@ _080C1318:
 	ldr r0, _080C1378
 	movs r1, #0x12
 	movs r2, #0xb
-	bl sub_080C07CC
+	bl PrintSearchText
 	movs r3, #1
 _080C133A:
 	cmp r3, #0
@@ -12921,7 +12921,7 @@ _080C133E:
 	ldr r0, [r0]
 	movs r1, #2
 	movs r2, #0xf
-	bl sub_080C07CC
+	bl PrintSearchText
 	movs r0, #0
 	movs r1, #2
 	bl CopyWindowToVram
@@ -12935,8 +12935,8 @@ _080C136C:
 _080C1378: .4byte 0x085C9299
 	thumb_func_end sub_080C117C
 
-	thumb_func_start sub_080C137C
-sub_080C137C: @ 0x080C137C
+	thumb_func_start Task_ExitSearch
+Task_ExitSearch: @ 0x080C137C
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -12963,10 +12963,10 @@ sub_080C137C: @ 0x080C137C
 	.align 2, 0
 _080C13AC: .4byte 0x03005B60
 _080C13B0: .4byte 0x080C13B5
-	thumb_func_end sub_080C137C
+	thumb_func_end Task_ExitSearch
 
-	thumb_func_start sub_080C13B4
-sub_080C13B4: @ 0x080C13B4
+	thumb_func_start Task_ExitSearchWaitForFade
+Task_ExitSearchWaitForFade: @ 0x080C13B4
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -12976,7 +12976,7 @@ sub_080C13B4: @ 0x080C13B4
 	ands r0, r1
 	cmp r0, #0
 	bne _080C13D0
-	bl sub_080C0A9C
+	bl FreeSearchWindowAndBgBuffers
 	adds r0, r4, #0
 	bl DestroyTask
 _080C13D0:
@@ -12985,7 +12985,7 @@ _080C13D0:
 	bx r0
 	.align 2, 0
 _080C13D8: .4byte 0x02037C74
-	thumb_func_end sub_080C13B4
+	thumb_func_end Task_ExitSearchWaitForFade
 
 	thumb_func_start SetSearchRectHighlight
 SetSearchRectHighlight: @ 0x080C13DC
@@ -13327,7 +13327,7 @@ sub_080C1684: @ 0x080C1684
 	ldr r0, [r4]
 	movs r1, #2
 	movs r2, #0xf
-	bl sub_080C07CC
+	bl PrintSearchText
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -13335,8 +13335,8 @@ sub_080C1684: @ 0x080C1684
 _080C16B4: .4byte gPokedexData_08544134
 	thumb_func_end sub_080C1684
 
-	thumb_func_start sub_080C16B8
-sub_080C16B8: @ 0x080C16B8
+	thumb_func_start HighlightSelectedSearchMenuItem
+HighlightSelectedSearchMenuItem: @ 0x080C16B8
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -13409,13 +13409,13 @@ _080C1732:
 	ldr r0, [r1]
 	movs r1, #2
 	movs r2, #0xf
-	bl sub_080C07CC
+	bl PrintSearchText
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080C1758: .4byte gPokedexData_0854414C
-	thumb_func_end sub_080C16B8
+	thumb_func_end HighlightSelectedSearchMenuItem
 
 	thumb_func_start sub_080C175C
 sub_080C175C: @ 0x080C175C
@@ -13444,7 +13444,7 @@ sub_080C175C: @ 0x080C175C
 	ldr r0, [r0]
 	movs r1, #6
 	movs r2, #2
-	bl sub_080C07CC
+	bl PrintSearchText
 	ldrh r0, [r5, #0x1a]
 	ldrh r1, [r5, #0x18]
 	adds r0, r0, r1
@@ -13456,7 +13456,7 @@ sub_080C175C: @ 0x080C175C
 	ldr r0, [r0]
 	movs r1, #6
 	movs r2, #4
-	bl sub_080C07CC
+	bl PrintSearchText
 	ldrh r0, [r5, #0x1e]
 	ldrh r1, [r5, #0x1c]
 	adds r0, r0, r1
@@ -13468,7 +13468,7 @@ sub_080C175C: @ 0x080C175C
 	ldr r0, [r0]
 	movs r1, #6
 	movs r2, #6
-	bl sub_080C07CC
+	bl PrintSearchText
 	ldrh r0, [r5, #0x22]
 	ldrh r1, [r5, #0x20]
 	adds r0, r0, r1
@@ -13478,7 +13478,7 @@ sub_080C175C: @ 0x080C175C
 	ldr r0, [r0]
 	movs r1, #0xc
 	movs r2, #6
-	bl sub_080C07CC
+	bl PrintSearchText
 	ldrh r0, [r5, #0x12]
 	ldrh r1, [r5, #0x10]
 	adds r0, r0, r1
@@ -13490,7 +13490,7 @@ sub_080C175C: @ 0x080C175C
 	ldr r0, [r0]
 	movs r1, #6
 	movs r2, #8
-	bl sub_080C07CC
+	bl PrintSearchText
 	bl IsNationalPokedexEnabled
 	cmp r0, #0
 	beq _080C181A
@@ -13505,7 +13505,7 @@ sub_080C175C: @ 0x080C175C
 	ldr r0, [r0]
 	movs r1, #6
 	movs r2, #0xa
-	bl sub_080C07CC
+	bl PrintSearchText
 _080C181A:
 	pop {r4, r5}
 	pop {r0}
@@ -13519,8 +13519,8 @@ _080C1830: .4byte 0x08544228
 _080C1834: .4byte 0x08544210
 	thumb_func_end sub_080C175C
 
-	thumb_func_start sub_080C1838
-sub_080C1838: @ 0x080C1838
+	thumb_func_start DrawOrEraseSearchParameterBox
+DrawOrEraseSearchParameterBox: @ 0x080C1838
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -13633,7 +13633,7 @@ _080C1910:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080C1838
+	thumb_func_end DrawOrEraseSearchParameterBox
 
 	thumb_func_start sub_080C1918
 sub_080C1918: @ 0x080C1918
@@ -13681,7 +13681,7 @@ _080C1964:
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
 	movs r1, #0x13
-	bl sub_080C07CC
+	bl PrintSearchText
 	adds r0, r5, #1
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -13711,7 +13711,7 @@ _080C1990:
 	ldr r0, [r0]
 	movs r1, #2
 	movs r2, #0xf
-	bl sub_080C07CC
+	bl PrintSearchText
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7}
@@ -13885,8 +13885,8 @@ _080C1AE2:
 	bx r0
 	thumb_func_end sub_080C1A5C
 
-	thumb_func_start sub_080C1AF0
-sub_080C1AF0: @ 0x080C1AF0
+	thumb_func_start SearchParamCantScrollUp
+SearchParamCantScrollUp: @ 0x080C1AF0
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -13924,10 +13924,10 @@ _080C1B32:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080C1AF0
+	thumb_func_end SearchParamCantScrollUp
 
-	thumb_func_start sub_080C1B38
-sub_080C1B38: @ 0x080C1B38
+	thumb_func_start SearchParamCantScrollDown
+SearchParamCantScrollDown: @ 0x080C1B38
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -13966,10 +13966,10 @@ _080C1B7E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080C1B38
+	thumb_func_end SearchParamCantScrollDown
 
-	thumb_func_start sub_080C1B84
-sub_080C1B84: @ 0x080C1B84
+	thumb_func_start SpriteCB_SearchParameterScrollArrow
+SpriteCB_SearchParameterScrollArrow: @ 0x080C1B84
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r2, _080C1BC4
@@ -13990,7 +13990,7 @@ sub_080C1B84: @ 0x080C1B84
 	ldrh r0, [r4, #0x2e]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080C1B38
+	bl SearchParamCantScrollDown
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080C1BE8
@@ -14007,7 +14007,7 @@ _080C1BCC:
 	ldrh r0, [r4, #0x2e]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080C1AF0
+	bl SearchParamCantScrollUp
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080C1BE8
@@ -14061,7 +14061,7 @@ _080C1C30:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080C1B84
+	thumb_func_end SpriteCB_SearchParameterScrollArrow
 
 	thumb_func_start sub_080C1C38
 sub_080C1C38: @ 0x080C1C38

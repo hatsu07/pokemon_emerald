@@ -35,8 +35,8 @@ _081D9F94: .4byte gBattleTransitionFrontierLogoCirclesSpriteSheet
 _081D9F98: .4byte gBattleTransitionFrontierLogoCirclesSpritePalette
 	thumb_func_end LoadLogoGfx
 
-	thumb_func_start sub_081D9F9C
-sub_081D9F9C: @ 0x081D9F9C
+	thumb_func_start CreateSlidingLogoCircleSprite
+CreateSlidingLogoCircleSprite: @ 0x081D9F9C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -165,7 +165,7 @@ _081DA048:
 	.align 2, 0
 _081DA090: .4byte 0x020205AC
 _081DA094: .4byte 0x081DA099
-	thumb_func_end sub_081D9F9C
+	thumb_func_end CreateSlidingLogoCircleSprite
 
 	thumb_func_start SpriteCB_LogoCircleSlide
 SpriteCB_LogoCircleSlide: @ 0x081DA098
@@ -233,8 +233,8 @@ _081DA104:
 	.align 2, 0
 	thumb_func_end SpriteCB_LogoCircleSlide
 
-	thumb_func_start sub_081DA10C
-sub_081DA10C: @ 0x081DA10C
+	thumb_func_start CreateSpiralingLogoCircleSprite
+CreateSpiralingLogoCircleSprite: @ 0x081DA10C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -364,7 +364,7 @@ _081DA1C2:
 	.align 2, 0
 _081DA204: .4byte 0x020205AC
 _081DA208: .4byte 0x081DA20D
-	thumb_func_end sub_081DA10C
+	thumb_func_end CreateSpiralingLogoCircleSprite
 
 	thumb_func_start SpriteCB_LogoCircleSpiral
 SpriteCB_LogoCircleSpiral: @ 0x081DA20C
@@ -419,8 +419,8 @@ _081DA266:
 _081DA26C: .4byte 0x08007141
 	thumb_func_end SpriteCB_LogoCircleSpiral
 
-	thumb_func_start sub_081DA270
-sub_081DA270: @ 0x081DA270
+	thumb_func_start DestroyLogoCirclesGfx
+DestroyLogoCirclesGfx: @ 0x081DA270
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _081DA2BC
@@ -456,10 +456,10 @@ sub_081DA270: @ 0x081DA270
 	.align 2, 0
 _081DA2BC: .4byte 0x00002E90
 _081DA2C0: .4byte 0x020205AC
-	thumb_func_end sub_081DA270
+	thumb_func_end DestroyLogoCirclesGfx
 
-	thumb_func_start sub_081DA2C4
-sub_081DA2C4: @ 0x081DA2C4
+	thumb_func_start IsLogoCirclesAnimFinished
+IsLogoCirclesAnimFinished: @ 0x081DA2C4
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	ldr r2, _081DA30C
@@ -504,7 +504,7 @@ _081DA316:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081DA2C4
+	thumb_func_end IsLogoCirclesAnimFinished
 
 	thumb_func_start Circles_Init
 Circles_Init: @ 0x081DA31C
@@ -632,7 +632,7 @@ _081DA400:
 WaitForLogoCirclesAnim: @ 0x081DA40C
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_081DA2C4
+	bl IsLogoCirclesAnimFinished
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -693,7 +693,7 @@ CirclesMeet_CreateSprites: @ 0x081DA464
 	movs r0, #0x78
 	movs r2, #0
 	movs r3, #0
-	bl sub_081D9F9C
+	bl CreateSlidingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r6, #0x10]
@@ -708,7 +708,7 @@ CirclesMeet_CreateSprites: @ 0x081DA464
 	movs r1, #0xc1
 	movs r2, #0
 	movs r3, #0
-	bl sub_081D9F9C
+	bl CreateSlidingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r6, #0x12]
@@ -719,7 +719,7 @@ CirclesMeet_CreateSprites: @ 0x081DA464
 	movs r1, #0xc1
 	movs r2, #0
 	movs r3, #0
-	bl sub_081D9F9C
+	bl CreateSlidingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r6, #0x14]
@@ -744,7 +744,7 @@ CirclesMeet_End: @ 0x081DA4D0
 	cmp r0, #0
 	bne _081DA4F4
 	adds r0, r2, #0
-	bl sub_081DA270
+	bl DestroyLogoCirclesGfx
 	ldr r0, _081DA500
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -804,7 +804,7 @@ CirclesCross_CreateSprites: @ 0x081DA53C
 	movs r1, #0xc5
 	movs r2, #0
 	movs r3, #0
-	bl sub_081D9F9C
+	bl CreateSlidingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r5, #0x10]
@@ -817,7 +817,7 @@ CirclesCross_CreateSprites: @ 0x081DA53C
 	movs r1, #0x3b
 	movs r2, #0
 	movs r3, #1
-	bl sub_081D9F9C
+	bl CreateSlidingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r5, #0x12]
@@ -830,7 +830,7 @@ CirclesCross_CreateSprites: @ 0x081DA53C
 	movs r1, #0x3b
 	movs r2, #0
 	movs r3, #1
-	bl sub_081D9F9C
+	bl CreateSlidingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r5, #0x14]
@@ -855,7 +855,7 @@ CirclesCross_End: @ 0x081DA5A8
 	cmp r0, #0
 	bne _081DA5CC
 	adds r0, r2, #0
-	bl sub_081DA270
+	bl DestroyLogoCirclesGfx
 	ldr r0, _081DA5D8
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -919,7 +919,7 @@ CirclesAsymmetricSpiral_CreateSprites: @ 0x081DA614
 	movs r1, #0x2d
 	movs r2, #0xc
 	movs r3, #4
-	bl sub_081DA10C
+	bl CreateSpiralingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	mov r1, r8
@@ -933,7 +933,7 @@ CirclesAsymmetricSpiral_CreateSprites: @ 0x081DA614
 	movs r1, #0x61
 	movs r2, #0xfc
 	movs r3, #4
-	bl sub_081DA10C
+	bl CreateSpiralingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	mov r1, r8
@@ -947,7 +947,7 @@ CirclesAsymmetricSpiral_CreateSprites: @ 0x081DA614
 	movs r1, #0x61
 	movs r2, #0x84
 	movs r3, #4
-	bl sub_081DA10C
+	bl CreateSpiralingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	mov r1, r8
@@ -976,7 +976,7 @@ CirclesAsymmetricSpiral_End: @ 0x081DA694
 	cmp r0, #0
 	bne _081DA6B8
 	adds r0, r2, #0
-	bl sub_081DA270
+	bl DestroyLogoCirclesGfx
 	ldr r0, _081DA6C4
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -1042,7 +1042,7 @@ CirclesSymmetricSpiral_CreateSprites: @ 0x081DA700
 	movs r0, #0x78
 	movs r1, #0x50
 	movs r3, #8
-	bl sub_081DA10C
+	bl CreateSpiralingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	mov r1, r8
@@ -1056,7 +1056,7 @@ CirclesSymmetricSpiral_CreateSprites: @ 0x081DA700
 	movs r1, #0x50
 	movs r2, #0x2c
 	movs r3, #8
-	bl sub_081DA10C
+	bl CreateSpiralingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	mov r1, r8
@@ -1070,7 +1070,7 @@ CirclesSymmetricSpiral_CreateSprites: @ 0x081DA700
 	movs r1, #0x50
 	movs r2, #0xa4
 	movs r3, #8
-	bl sub_081DA10C
+	bl CreateSpiralingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	mov r1, r8
@@ -1099,7 +1099,7 @@ CirclesSymmetricSpiral_End: @ 0x081DA784
 	cmp r0, #0
 	bne _081DA7A8
 	adds r0, r2, #0
-	bl sub_081DA270
+	bl DestroyLogoCirclesGfx
 	ldr r0, _081DA7B4
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -1162,7 +1162,7 @@ CirclesMeetInSeq_CreateSprites: @ 0x081DA7F0
 	movs r0, #0x78
 	movs r2, #0
 	movs r3, #0
-	bl sub_081D9F9C
+	bl CreateSlidingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4, #0x10]
@@ -1181,7 +1181,7 @@ _081DA81C:
 	movs r1, #0xc1
 	movs r2, #0
 	movs r3, #0
-	bl sub_081D9F9C
+	bl CreateSlidingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4, #0x12]
@@ -1199,7 +1199,7 @@ _081DA842:
 	movs r1, #0xc1
 	movs r2, #0
 	movs r3, #0
-	bl sub_081D9F9C
+	bl CreateSlidingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4, #0x14]
@@ -1229,7 +1229,7 @@ CirclesMeetInSeq_End: @ 0x081DA87C
 	cmp r0, #0
 	bne _081DA8A0
 	adds r0, r2, #0
-	bl sub_081DA270
+	bl DestroyLogoCirclesGfx
 	ldr r0, _081DA8AC
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -1292,7 +1292,7 @@ CirclesCrossInSeq_CreateSprites: @ 0x081DA8E8
 	movs r1, #0xc5
 	movs r2, #0
 	movs r3, #0
-	bl sub_081D9F9C
+	bl CreateSlidingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4, #0x10]
@@ -1310,7 +1310,7 @@ _081DA914:
 	movs r1, #0x4e
 	movs r2, #0
 	movs r3, #0
-	bl sub_081D9F9C
+	bl CreateSlidingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4, #0x12]
@@ -1329,7 +1329,7 @@ _081DA938:
 	movs r1, #0x4e
 	movs r2, #0
 	movs r3, #0
-	bl sub_081D9F9C
+	bl CreateSlidingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4, #0x14]
@@ -1359,7 +1359,7 @@ CirclesCrossInSeq_End: @ 0x081DA974
 	cmp r0, #0
 	bne _081DA998
 	adds r0, r2, #0
-	bl sub_081DA270
+	bl DestroyLogoCirclesGfx
 	ldr r0, _081DA9A4
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -1423,7 +1423,7 @@ CirclesAsymmetricSpiralInSeq_CreateSprites: @ 0x081DA9E0
 	movs r1, #0x2d
 	movs r2, #0xc
 	movs r3, #4
-	bl sub_081DA10C
+	bl CreateSpiralingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4, #0x10]
@@ -1443,7 +1443,7 @@ _081DAA0E:
 	movs r1, #0x61
 	movs r2, #0xfc
 	movs r3, #4
-	bl sub_081DA10C
+	bl CreateSpiralingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4, #0x12]
@@ -1463,7 +1463,7 @@ _081DAA36:
 	movs r1, #0x61
 	movs r2, #0x84
 	movs r3, #4
-	bl sub_081DA10C
+	bl CreateSpiralingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4, #0x14]
@@ -1493,7 +1493,7 @@ CirclesAsymmetricSpiralInSeq_End: @ 0x081DAA74
 	cmp r0, #0
 	bne _081DAA98
 	adds r0, r2, #0
-	bl sub_081DA270
+	bl DestroyLogoCirclesGfx
 	ldr r0, _081DAAA4
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -1559,7 +1559,7 @@ CirclesSymmetricSpiralInSeq_CreateSprites: @ 0x081DAAE0
 	movs r0, #0x78
 	movs r1, #0x50
 	movs r3, #8
-	bl sub_081DA10C
+	bl CreateSpiralingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4, #0x10]
@@ -1579,7 +1579,7 @@ _081DAB12:
 	movs r1, #0x50
 	movs r2, #0x2c
 	movs r3, #8
-	bl sub_081DA10C
+	bl CreateSpiralingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4, #0x12]
@@ -1599,7 +1599,7 @@ _081DAB3A:
 	movs r1, #0x50
 	movs r2, #0xa4
 	movs r3, #8
-	bl sub_081DA10C
+	bl CreateSpiralingLogoCircleSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4, #0x14]
@@ -1629,7 +1629,7 @@ sub_081DAB78: @ 0x081DAB78
 	cmp r0, #0
 	bne _081DAB9C
 	adds r0, r2, #0
-	bl sub_081DA270
+	bl DestroyLogoCirclesGfx
 	ldr r0, _081DABA8
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18

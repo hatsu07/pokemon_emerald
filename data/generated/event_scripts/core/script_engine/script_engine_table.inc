@@ -285,7 +285,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x011, GetSecretBaseOwnerInteractionState
 	script_special_handler 0x012, InitSecretBaseDecorationSprites
 	script_special_handler 0x013, SetDecoration
-	script_special_handler 0x014, sub_08129798
+	script_special_handler 0x014, GetObjectEventLocalIdByFlag
 	script_special_handler 0x015, GetSecretBaseTypeInFrontOfPlayer
 	script_special_handler 0x016, SetSecretBaseOwnerGfxId
 	script_special_handler 0x017, sub_081296F0
@@ -341,20 +341,20 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x049, CheckForBigMovieOrEmergencyNewsOnTV
 	script_special_handler 0x04A, GetMomOrDadStringForTVMessage
 	script_special_handler 0x04B, ResetTVShowState
-	script_special_handler 0x04C, sub_080F8BA4
+	script_special_handler 0x04C, GetContestWinnerId
 	script_special_handler 0x04D, sub_080F8D34
 	script_special_handler 0x04E, GetNpcContestantLocalId
 	script_special_handler 0x04F, sub_080F8BD4
 	script_special_handler 0x050, sub_080F8C14
 	script_special_handler 0x051, BufferContestTrainerAndMonNames
-	script_special_handler 0x052, sub_080F8B3C
+	script_special_handler 0x052, GetContestMonConditionRanking
 	script_special_handler 0x053, SetContestTrainerGfxIds
 	script_special_handler 0x054, sub_080F87C0
 	script_special_handler 0x055, GetContestantNamesAtRank
 	script_special_handler 0x056, SetLinkContestPlayerGfx
 	script_special_handler 0x057, sub_080F8B84
-	script_special_handler 0x058, sub_080F880C
-	script_special_handler 0x059, sub_080F888C
+	script_special_handler 0x058, HasMonWonThisContestBefore
+	script_special_handler 0x059, GiveMonContestRibbon
 	script_special_handler 0x05A, IsContestDebugActive
 	script_special_handler 0x05B, GiveMonArtistRibbon
 	script_special_handler 0x05C, TryContestGModeLinkup
@@ -433,7 +433,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x0A5, BufferStreakTrainerText
 	script_special_handler 0x0A6, TryLoseFansFromPlayTimeAfterLinkBattle
 	script_special_handler 0x0A7, UpdateMovedLilycoveFanClubMembers
-	script_special_handler 0x0A8, sub_0813BF84
+	script_special_handler 0x0A8, SetPlayerGotFirstFans
 	script_special_handler 0x0A9, UpdateTrainerFanClubGameClear
 	script_special_handler 0x0AA, sub_0813BFA0
 	script_special_handler 0x0AB, RockSmashWildEncounter
@@ -460,7 +460,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x0C0, TakePokemonFromDaycare
 	script_special_handler 0x0C1, ScriptHatchMon
 	script_special_handler 0x0C2, EggHatch
-	script_special_handler 0x0C3, sub_0807101C
+	script_special_handler 0x0C3, CheckDaycareMonReceivedMail
 	script_special_handler 0x0C4, ShowLinkBattleRecords
 	script_special_handler 0x0C5, IsEnoughForCostInVar0x8005
 	script_special_handler 0x0C6, SubtractMoneyFromVar0x8005
@@ -485,10 +485,10 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x0D9, DoPCTurnOnEffect
 	script_special_handler 0x0DA, EndLotteryCornerComputerEffect
 	script_special_handler 0x0DB, sub_081B91BC
-	script_special_handler 0x0DC, sub_081B932C
-	script_special_handler 0x0DD, sub_081B9410
-	script_special_handler 0x0DE, sub_081B93B8
-	script_special_handler 0x0DF, sub_081B9370
+	script_special_handler 0x0DC, MoveDeleterChooseMoveToForget
+	script_special_handler 0x0DD, MoveDeleterForgetMove
+	script_special_handler 0x0DE, BufferMoveDeleterNicknameAndMove
+	script_special_handler 0x0DF, GetNumMovesSelectedMonHas
 	script_special_handler 0x0E0, TeachMoveRelearnerMove
 	script_special_handler 0x0E1, GetRecordedCyclingRoadResults
 	script_special_handler 0x0E2, Special_BeginCyclingRoadChallenge
@@ -592,7 +592,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x144, SetRoute123Weather
 	script_special_handler 0x145, ScriptGetMultiplayerId
 	script_special_handler 0x146, ScriptGetPartyMonSpecies
-	script_special_handler 0x147, sub_081B957C
+	script_special_handler 0x147, IsSelectedMonEgg
 	script_special_handler 0x148, TryInitBattleTowerAwardManObjectEvent
 	script_special_handler 0x149, MoveOutOfSecretBaseFromOutside
 	script_special_handler 0x14A, LoadPlayerBag
@@ -631,7 +631,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x16B, GetFavorLadyState
 	script_special_handler 0x16C, BufferFavorLadyRequest
 	script_special_handler 0x16D, sub_0818D98C
-	script_special_handler 0x16E, sub_0818D9E4
+	script_special_handler 0x16E, BufferFavorLadyItemName
 	script_special_handler 0x16F, sub_0818DA30
 	script_special_handler 0x170, DidFavorLadyLikeItem
 	script_special_handler 0x171, Script_FavorLadyOpenBagMenu
@@ -639,7 +639,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x173, IsFavorLadyThresholdMet
 	script_special_handler 0x174, FavorLadyGetPrize
 	script_special_handler 0x175, SetFavorLadyState_Complete
-	script_special_handler 0x176, sub_0818DD44
+	script_special_handler 0x176, GetQuizLadyState
 	script_special_handler 0x177, sub_0818DD78
 	script_special_handler 0x178, IsQuizLadyWaitingForChallenger
 	script_special_handler 0x179, QuizLadyShowQuizQuestion
@@ -660,9 +660,9 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x188, BufferQuizCorrectAnswer
 	script_special_handler 0x189, BufferQuizPrizeName
 	script_special_handler 0x18A, QuizLadyPickNewQuestion
-	script_special_handler 0x18B, sub_0818E53C
-	script_special_handler 0x18C, sub_0818E510
-	script_special_handler 0x18D, sub_0818E570
+	script_special_handler 0x18B, ShouldContestLadyShowGoOnAir
+	script_special_handler 0x18C, HasPlayerGivenContestLadyPokeblock
+	script_special_handler 0x18D, Script_BufferContestLadyCategoryAndMonName
 	script_special_handler 0x18E, OpenPokeblockCaseForContestLady
 	script_special_handler 0x18F, sub_0818E59C
 	script_special_handler 0x190, sub_0818E5BC
@@ -676,23 +676,23 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x198, DoMirageTowerCeilingCrumble
 	script_special_handler 0x199, SetMirageTowerVisibility
 	script_special_handler 0x19A, StartPlayerDescendMirageTower
-	script_special_handler 0x19B, sub_08139938
+	script_special_handler 0x19B, BufferTMHMMoveName
 	script_special_handler 0x19C, IsWirelessAdapterConnected
 	script_special_handler 0x19D, BerryBlenderLinkBecomeLeader
 	script_special_handler 0x19E, BerryBlenderLinkJoinGroup
 	script_special_handler 0x19F, UnionRoomSpecial
 	script_special_handler 0x1A0, ShowWirelessCommunicationScreen
-	script_special_handler 0x1A1, sub_08016448
+	script_special_handler 0x1A1, InitUnionRoom
 	script_special_handler 0x1A2, sp182_move_string
 	script_special_handler 0x1A3, WonderNews_GetRewardInfo
 	script_special_handler 0x1A4, ChooseMonForWirelessMinigame
-	script_special_handler 0x1A5, sub_08017B4C
-	script_special_handler 0x1A6, sub_08139980
+	script_special_handler 0x1A5, Script_ResetUnionRoomTrade
+	script_special_handler 0x1A6, IsBadEggInParty
 	script_special_handler 0x1A7, ValidateReceivedWonderCard
 	script_special_handler 0x1A8, HasAtLeastOneBerry
-	script_special_handler 0x1A9, sub_0802C614
+	script_special_handler 0x1A9, IsPokemonJumpSpeciesInParty
 	script_special_handler 0x1AA, ShowPokemonJumpRecords
-	script_special_handler 0x1AB, sub_0802781C
+	script_special_handler 0x1AB, IsDodrioInParty
 	script_special_handler 0x1AC, ShowDodrioBerryPickingRecords
 	script_special_handler 0x1AD, OffsetCameraForBattle
 	script_special_handler 0x1AE, GetDeptStoreDefaultFloorChoice
@@ -708,12 +708,12 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x1B8, IsContestWithRSPlayer
 	script_special_handler 0x1B9, ClearLinkContestFlags
 	script_special_handler 0x1BA, TryContestEModeLinkup
-	script_special_handler 0x1BB, sub_0813A164
+	script_special_handler 0x1BB, ShowScrollableMultichoice
 	script_special_handler 0x1BC, ScrollableMultichoice_TryReturnToList
-	script_special_handler 0x1BD, sub_0813A0BC
+	script_special_handler 0x1BD, BufferBattleTowerElevatorFloors
 	script_special_handler 0x1BE, TryStoreHeldItemsInPyramidBag
 	script_special_handler 0x1BF, ChooseItemsToTossFromPyramidBag
-	script_special_handler 0x1C0, sub_081B9280
+	script_special_handler 0x1C0, DoBattlePyramidMonsHaveHeldItem
 	script_special_handler 0x1C1, sub_081B92C0
 	script_special_handler 0x1C2, SetBattleTowerLinkPlayerGfx
 	script_special_handler 0x1C3, ShowNatureGirlMessage
@@ -736,7 +736,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x1D4, OpenPokenavForTutorial
 	script_special_handler 0x1D5, convert_pixel_width_to_tile_width
 	script_special_handler 0x1D6, CountPlayerTrainerStars
-	script_special_handler 0x1D7, sub_0813ACC8
+	script_special_handler 0x1D7, BufferBattleFrontierTutorMoveName
 	script_special_handler 0x1D8, CloseBattleFrontierTutorWindow
 	script_special_handler 0x1D9, ScrollableMultichoice_RedrawPersistentMenu
 	script_special_handler 0x1DA, ChooseMonForMoveTutor
@@ -752,7 +752,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x1E4, get_unknown_box_id
 	script_special_handler 0x1E5, ShouldShowBoxWasFullMessage
 	script_special_handler 0x1E6, SetMatchCallRegisteredFlag
-	script_special_handler 0x1E7, sub_08175184
+	script_special_handler 0x1E7, DoDomeConfetti
 	script_special_handler 0x1E8, CreateUnusualWeatherEvent
 	script_special_handler 0x1E9, GetUnusualWeatherMapNameAndType
 	script_special_handler 0x1EA, GetMartEmployeeObjectEventId
@@ -763,17 +763,17 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x1EF, ShouldDoBrailleRegicePuzzle
 	script_special_handler 0x1F0, EnableNationalPokedex
 	script_special_handler 0x1F1, display_text_and_get_width_internal
-	script_special_handler 0x1F2, sub_080E1D6C
+	script_special_handler 0x1F2, GetLilycoveSSTidalSelection
 	script_special_handler 0x1F3, TurnOnTVScreen
-	script_special_handler 0x1F4, sub_081D4110
+	script_special_handler 0x1F4, SetMewAboveGrass
 	script_special_handler 0x1F5, ShouldDistributeEonTicket
 	script_special_handler 0x1F6, LinkRetireStatusWithBattleTowerPartner
 	script_special_handler 0x1F7, BattleTowerReconnectLink
 	script_special_handler 0x1F8, CallTrainerHillFunction
 	script_special_handler 0x1F9, Script_DoRayquazaScene
 	script_special_handler 0x1FA, LoopWingFlapSE
-	script_special_handler 0x1FB, sub_081D426C
-	script_special_handler 0x1FC, sub_08022230
+	script_special_handler 0x1FB, DestroyMewEmergingGrassSprite
+	script_special_handler 0x1FC, ShowBerryCrushRankings
 	script_special_handler 0x1FD, TryBufferWaldaPhrase
 	script_special_handler 0x1FE, DoWaldaNamingScreen
 	script_special_handler 0x1FF, TryGetWallpaperWithWaldaPhrase
@@ -787,7 +787,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x207, sub_08071CF0
 	script_special_handler 0x208, TryPrepareSecondApproachingTrainer
 	script_special_handler 0x209, RemoveRecordsWindow
-	script_special_handler 0x20A, sub_08139C4C
+	script_special_handler 0x20A, CloseDeptStoreElevatorWindow
 	script_special_handler 0x20B, sub_080B331C
 	.if (. - gSpecials) != 0x830
 	.error "gSpecials size changed"

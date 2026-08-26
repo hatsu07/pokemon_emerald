@@ -491,16 +491,16 @@ gMenuRecord_Rom_5DF87E: @ 0x085DF87E
 	.byte 0x0C, 0x04
 	@ ANALYSIS: RAW_RANGE offset=0x5DF887, size=0x5
 	.byte 0x0D, 0x04, 0x00, 0x00, 0x00
-	.4byte unknown_item_menu_type
-	.4byte unknown_item_menu_type
+	.4byte Task_ItemContext_Normal
+	.4byte Task_ItemContext_Normal
 	.4byte item_menu_type_2
 	.4byte DisplaySellItemAskString
 	.4byte Task_FadeAndCloseBagMenu
-	.4byte unknown_item_menu_type
+	.4byte Task_ItemContext_Normal
 	.4byte DisplayDepositItemAskString
-	.4byte unknown_item_menu_type
-	.4byte unknown_item_menu_type
-	.4byte unknown_item_menu_type
+	.4byte Task_ItemContext_Normal
+	.4byte Task_ItemContext_Normal
+	.4byte Task_ItemContext_Normal
 	.4byte NULL
 	.4byte item_menu_type_b
 	.4byte BagMenu_ConfirmToss

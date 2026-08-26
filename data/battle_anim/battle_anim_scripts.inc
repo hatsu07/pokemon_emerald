@@ -480,14 +480,14 @@ Move_DOUBLE_EDGE:
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_TARGET, 4, -10, 0, 1, 0
 	ba_createsprite 0x0855A9A0, ANIM_ATTACKER, 2, 1, -32, 0, 0, 3
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_080D59B8, 2, 8, -256, 0, 0
-	ba_createvisualtask sub_080D59B8, 2, 8, -256, 1, 0
+	ba_createvisualtask AnimTask_RotateMonSpriteToSide, 2, 8, -256, 0, 0
+	ba_createvisualtask AnimTask_RotateMonSpriteToSide, 2, 8, -256, 1, 0
 	ba_createvisualtask AnimTask_ShakeMonInPlace, 2, 0, 4, 0, 12, 1
 	ba_createvisualtask AnimTask_ShakeMonInPlace, 2, 1, 4, 0, 12, 1
 	ba_createsprite 0x08572E58, ANIM_ATTACKER, 2, 1, 2, 16, 0, 0x7FFF
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_080D59B8, 2, 8, -256, 0, 1
-	ba_createvisualtask sub_080D59B8, 2, 8, -256, 1, 1
+	ba_createvisualtask AnimTask_RotateMonSpriteToSide, 2, 8, -256, 0, 1
+	ba_createvisualtask AnimTask_RotateMonSpriteToSide, 2, 8, -256, 1, 1
 	ba_waitforvisualfinish
 	ba_createsprite 0x0855A988, ANIM_ATTACKER, 2, 0, 0, 5
 	ba_delay 3
@@ -539,7 +539,7 @@ Move_FIRE_BLAST:
 	ba_call BattleAnimScript_08278575
 	ba_call BattleAnimScript_08278575
 	ba_delay 24
-	ba_createvisualtask sub_08116E70, 10, 1, 3, 0, 8, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 3, 0, 8, 0
 	ba_waitforvisualfinish
 	ba_delay 19
 	ba_createvisualtask AnimTask_ShakeMon, 2, 1, 5, 0, 20, 1
@@ -561,7 +561,7 @@ Move_FIRE_BLAST:
 	ba_delay 3
 	ba_call BattleAnimScript_082785B9
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 1, 2, 8, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 2, 8, 0, 0
 	ba_waitforvisualfinish
 	ba_end
 BattleAnimScript_08278575: @ 0x08278575
@@ -620,12 +620,12 @@ Move_MEGA_PUNCH:
 	ba_setalpha 12, 8
 	ba_playsewithpan 0x008C, SOUND_PAN_TARGET
 	ba_createsprite 0x08571B2C, ANIM_ATTACKER, 3, 0, 0, 0, 50
-	ba_createvisualtask sub_08116E70, 10, 4, 2, 0, 7, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 2, 0, 7, 0x7FFF
 	ba_delay 50
 	ba_call BattleAnimScript_08278775
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_ATTACKER, 2, 0, 0, 1, 0
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 1, 4, 0, 22, 1
-	ba_createvisualtask sub_08116E70, 10, 4, 2, 0, 0, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 2, 0, 0, 0x7FFF
 	ba_createsprite 0x08572E70, ANIM_ATTACKER, 2, 31, 3, 1, 0, 8, 0, 0
 	ba_playsewithpan 0x007B, SOUND_PAN_TARGET
 	ba_waitforvisualfinish
@@ -662,13 +662,13 @@ Move_MEGA_KICK:
 	ba_setalpha 12, 8
 	ba_playsewithpan 0x008C, SOUND_PAN_TARGET
 	ba_createsprite 0x08571B2C, ANIM_ATTACKER, 3, 0, 0, 1, 50
-	ba_createvisualtask sub_08116E70, 10, 4, 2, 0, 7, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 2, 0, 7, 0x7FFF
 	ba_delay 50
 	ba_playsewithpan 0x008D, SOUND_PAN_TARGET
 	ba_call BattleAnimScript_08278775
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_ATTACKER, 2, 0, 0, 1, 0
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 1, 4, 0, 22, 1
-	ba_createvisualtask sub_08116E70, 10, 4, 2, 0, 0, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 2, 0, 0, 0x7FFF
 	ba_createsprite 0x08572E70, ANIM_ATTACKER, 2, 31, 3, 1, 0, 8, 0, 0
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_TARGET
@@ -725,42 +725,42 @@ BattleAnimScript_08278916: @ 0x08278916
 Move_THUNDER_SHOCK:
 	ba_loadspritegfx 0x2711
 	ba_loadspritegfx 0x271B
-	ba_createvisualtask sub_08116E70, 10, 1, 0, 0, 6, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 0, 0, 6, 0
 	ba_waitforvisualfinish
 	ba_delay 10
-	ba_createvisualtask sub_0810B02C, 5, 0, -44, 0
+	ba_createvisualtask AnimTask_ElectricBolt, 5, 0, -44, 0
 	ba_playsewithpan 0x0076, SOUND_PAN_TARGET
 	ba_delay 9
-	ba_createvisualtask sub_08116E70, 10, 4, 0, 0, 13, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 0, 0, 13, 0
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 4, 0, 13, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 0, 13, 0, 0
 	ba_waitforvisualfinish
 	ba_delay 20
 	ba_call BattleAnimScript_08286171
 	ba_waitforvisualfinish
 	ba_delay 20
-	ba_createvisualtask sub_08116E70, 10, 1, 0, 6, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 0, 6, 0, 0
 	ba_waitforvisualfinish
 	ba_end
 Move_THUNDERBOLT:
 	ba_loadspritegfx 0x2711
 	ba_loadspritegfx 0x282A
 	ba_loadspritegfx 0x271B
-	ba_createvisualtask sub_08116E70, 10, 1, 0, 0, 6, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 0, 0, 6, 0
 	ba_waitforvisualfinish
 	ba_delay 10
-	ba_createvisualtask sub_0810B02C, 5, 24, -52, 0
+	ba_createvisualtask AnimTask_ElectricBolt, 5, 24, -52, 0
 	ba_playsewithpan 0x0076, SOUND_PAN_TARGET
 	ba_delay 7
-	ba_createvisualtask sub_0810B02C, 5, -24, -52, 0
+	ba_createvisualtask AnimTask_ElectricBolt, 5, -24, -52, 0
 	ba_playsewithpan 0x0076, SOUND_PAN_TARGET
 	ba_delay 7
-	ba_createvisualtask sub_0810B02C, 5, 0, -60, 1
+	ba_createvisualtask AnimTask_ElectricBolt, 5, 0, -60, 1
 	ba_playsewithpan 0x0076, SOUND_PAN_TARGET
 	ba_delay 9
-	ba_createvisualtask sub_08116E70, 10, 4, 0, 0, 13, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 0, 0, 13, 0
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 4, 0, 13, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 0, 13, 0, 0
 	ba_waitforvisualfinish
 	ba_delay 20
 	ba_createsprite 0x085713C4, ANIM_TARGET, 3, 44, 0, 0, 3
@@ -774,30 +774,30 @@ Move_THUNDERBOLT:
 	ba_createsprite 0x085713DC, ANIM_TARGET, 4, 0, 0, 16, 44, 224, 40, 2, 0x8003
 	ba_playsewithpan 0x00D7, SOUND_PAN_TARGET
 	ba_delay 0
-	ba_createvisualtask sub_08116E70, 10, 1, 0, 2, 2, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 0, 2, 2, 0
 	ba_delay 6
-	ba_createvisualtask sub_08116E70, 10, 1, 0, 6, 6, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 0, 6, 6, 0
 	ba_delay 6
-	ba_createvisualtask sub_08116E70, 10, 1, 0, 2, 2, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 0, 2, 2, 0
 	ba_delay 6
-	ba_createvisualtask sub_08116E70, 10, 1, 0, 6, 6, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 0, 6, 6, 0
 	ba_waitforvisualfinish
 	ba_delay 20
 	ba_waitplaysewithpan 0x0077, SOUND_PAN_TARGET, 19
 	ba_call BattleAnimScript_08286171
 	ba_waitforvisualfinish
 	ba_delay 20
-	ba_createvisualtask sub_08116E70, 10, 1, 0, 6, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 0, 6, 0, 0
 	ba_waitforvisualfinish
 	ba_end
 Move_THUNDER_WAVE:
 	ba_loadspritegfx 0x2711
 	ba_loadspritegfx 0x271B
 	ba_loadspritegfx 0x27BD
-	ba_createvisualtask sub_08116E70, 10, 1, 0, 0, 6, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 0, 0, 6, 0
 	ba_waitforvisualfinish
 	ba_delay 10
-	ba_createvisualtask sub_0810B02C, 5, 0, -48, 0
+	ba_createvisualtask AnimTask_ElectricBolt, 5, 0, -48, 0
 	ba_playsewithpan 0x008A, SOUND_PAN_TARGET
 	ba_delay 20
 	ba_loopsewithpan 0x0077, SOUND_PAN_TARGET, 10, 4
@@ -807,7 +807,7 @@ Move_THUNDER_WAVE:
 	ba_delay 4
 	ba_createsprite gElectricOrbsSpriteTemplate, ANIM_TARGET, 2, -16, 16
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 1, 0, 6, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 0, 6, 0, 0
 	ba_waitforvisualfinish
 	ba_end
 Move_BEAT_UP:
@@ -930,7 +930,7 @@ Move_REVERSAL:
 	ba_createsprite 0x08572E70, ANIM_ATTACKER, 2, 31, 3, 1, 0x7FFF, 8, 0, 0
 	ba_createsprite 0x08571A7C, ANIM_TARGET, 4, 0, 0, 10, 1, 0
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_TARGET, 3, 0, 0, 1, 1
-	ba_createvisualtask sub_080D5C0C, 5, 0, 1, 8, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 5, 0, 1, 8, 1, 0
 	ba_end
 Move_PURSUIT:
 	ba_loadspritegfx 0x2797
@@ -951,12 +951,12 @@ BattleAnimScript_08278F22: @ 0x08278F22
 BattleAnimScript_08278F2B: @ 0x08278F2B
 	ba_playsewithpan 0x008B, SOUND_PAN_TARGET
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_ATTACKER, 3, 0, 0, 1, 2
-	ba_createvisualtask sub_080D5C0C, 5, 0, 1, 6, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 5, 0, 1, 6, 1, 0
 	ba_goto BattleAnimScript_08278F22
 BattleAnimScript_08278F54: @ 0x08278F54
 	ba_playsewithpan 0x008B, SOUND_PAN_TARGET
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_ATTACKER, 3, 0, 0, 1, 1
-	ba_createvisualtask sub_080D5C0C, 5, 0, 1, 6, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 5, 0, 1, 6, 1, 0
 	ba_goto BattleAnimScript_08278F22
 Move_SPIKE_CANNON:
 	ba_loadspritegfx 0x27B1
@@ -989,7 +989,7 @@ Move_SWORDS_DANCE:
 	ba_createvisualtask AnimTask_TranslateMonEllipticalRespectSide, 2, 0, 16, 6, 1, 4
 	ba_createsprite gSwordsDanceBladeSpriteTemplate, ANIM_ATTACKER, 2, 0, 0
 	ba_delay 22
-	ba_createvisualtask sub_081165E4, 2, 0x2715, 2, 2, 0x7FF2, 16, 0, 0
+	ba_createvisualtask AnimTask_FlashAnimTagWithColor, 2, 0x2715, 2, 2, 0x7FF2, 16, 0, 0
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_ATTACKER
 	ba_blendoff
@@ -998,7 +998,7 @@ Move_SWORDS_DANCE:
 Move_PSYCH_UP:
 	ba_loadspritegfx 0x27D4
 	ba_monbg ANIM_ATK_PARTNER
-	ba_createvisualtask sub_0811635C, 2, 1, 2, 6, 1, 11, 0
+	ba_createvisualtask AnimTask_BlendColorCycleExclude, 2, 1, 2, 6, 1, 11, 0
 	ba_setalpha 12, 8
 	ba_loopsewithpan 0x00C8, SOUND_PAN_ATTACKER, 5, 10
 	ba_createsprite 0x0857212C, ANIM_ATTACKER, 2, 0, 0, 0, 0
@@ -1007,7 +1007,7 @@ Move_PSYCH_UP:
 	ba_delay 4
 	ba_playsewithpan 0x00BD, SOUND_PAN_ATTACKER
 	ba_createvisualtask AnimTask_ScaleMonAndRestore, 5, -5, -5, 10, 0, 1
-	ba_createvisualtask sub_08116E70, 9, 2, 2, 10, 0, 1023
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 9, 2, 2, 10, 0, 1023
 	ba_delay 30
 	ba_clearmonbg ANIM_ATK_PARTNER
 	ba_blendoff
@@ -1111,7 +1111,7 @@ BattleAnimScript_0827938B: @ 0x0827938B
 	ba_goto BattleAnimScript_0827931A
 Move_SELF_DESTRUCT:
 	ba_loadspritegfx 0x27D6
-	ba_createvisualtask sub_08116E70, 10, 2, 1, 0, 9, 31
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 1, 0, 9, 31
 	ba_createvisualtask AnimTask_ShakeMon2, 5, 4, 6, 0, 38, 1
 	ba_createvisualtask AnimTask_ShakeMon2, 5, 5, 6, 0, 38, 1
 	ba_createvisualtask AnimTask_ShakeMon2, 5, 6, 6, 0, 38, 1
@@ -1120,7 +1120,7 @@ Move_SELF_DESTRUCT:
 	ba_call BattleAnimScript_0827942B
 	ba_call BattleAnimScript_0827942B
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 2, 1, 9, 0, 31
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 1, 9, 0, 31
 	ba_end
 BattleAnimScript_0827942B: @ 0x0827942B
 	ba_playsewithpan 0x00B1, SOUND_PAN_ATTACKER
@@ -1183,7 +1183,7 @@ Move_DRILL_PECK:
 	ba_createsprite gPhysicalStrikeMovementSpriteTemplate, ANIM_ATTACKER, 2, 1
 	ba_delay 2
 	ba_loopsewithpan 0x00A6, SOUND_PAN_TARGET, 4, 8
-	ba_createvisualtask sub_0810F3D8, 5
+	ba_createvisualtask AnimTask_DrillPeckHitSplats, 5
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 1, 4, 0, 18, 1
 	ba_waitforvisualfinish
 	ba_createsprite gPhysicalStrikeMovementSpriteTemplate, ANIM_ATTACKER, 2, 2
@@ -1282,9 +1282,9 @@ Move_EXPLOSION:
 	ba_call BattleAnimScript_0827989E
 	ba_call BattleAnimScript_0827989E
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 1, 1, 16, 16, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 1, 16, 16, 0x7FFF
 	ba_delay 50
-	ba_createvisualtask sub_08116E70, 10, 1, 3, 16, 0, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 3, 16, 0, 0x7FFF
 	ba_end
 BattleAnimScript_0827989E: @ 0x0827989E
 	ba_playsewithpan 0x00B2, SOUND_PAN_ATTACKER
@@ -1327,14 +1327,14 @@ Move_DETECT:
 	ba_loadspritegfx 0x2757
 	ba_createsprite 0x08572E58, ANIM_ATTACKER, 2, 1, 2, 0, 9, 0
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 2, 1, 0, 9, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 1, 0, 9, 0x7FFF
 	ba_delay 18
 	ba_playsewithpan 0x00D1, SOUND_PAN_ATTACKER
 	ba_createsprite 0x085175C8, ANIM_ATTACKER, 13, 20, -20
 	ba_waitforvisualfinish
 	ba_delay 10
 	ba_createsprite 0x08572E58, ANIM_ATTACKER, 2, 1, 2, 9, 0, 0
-	ba_createvisualtask sub_08116E70, 10, 2, 2, 9, 0, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 2, 9, 0, 0x7FFF
 	ba_waitforvisualfinish
 	ba_end
 Move_FRUSTRATION:
@@ -1355,7 +1355,7 @@ BattleAnimScript_082799EB: @ 0x082799EB
 BattleAnimScript_082799F0: @ 0x082799F0
 	ba_playsewithpan 0x00AB, SOUND_PAN_ATTACKER
 	ba_createvisualtask AnimTask_ShakeMon2, 5, 0, 1, 0, 15, 1
-	ba_createvisualtask sub_08116E70, 10, 2, 3, 0, 9, 31
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 3, 0, 9, 31
 	ba_waitforvisualfinish
 	ba_delay 20
 	ba_playsewithpan 0x00C2, SOUND_PAN_ATTACKER
@@ -1386,12 +1386,12 @@ BattleAnimScript_082799F0: @ 0x082799F0
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_ATTACKER, 3, 18, -18, 1, 0
 	ba_playsewithpan 0x008B, SOUND_PAN_TARGET
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 2, 3, 9, 0, 31
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 3, 9, 0, 31
 	ba_goto BattleAnimScript_082799EB
 BattleAnimScript_08279AF6: @ 0x08279AF6
 	ba_playsewithpan 0x00AB, SOUND_PAN_ATTACKER
 	ba_createvisualtask AnimTask_ShakeMon2, 5, 0, 1, 0, 15, 1
-	ba_createvisualtask sub_08116E70, 10, 2, 3, 0, 9, 31
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 3, 0, 9, 31
 	ba_waitforvisualfinish
 	ba_delay 20
 	ba_playsewithpan 0x00C2, SOUND_PAN_ATTACKER
@@ -1412,7 +1412,7 @@ BattleAnimScript_08279AF6: @ 0x08279AF6
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_ATTACKER, 3, -12, -6, 1, 1
 	ba_createvisualtask AnimTask_ShakeMon2, 5, 1, 4, 0, 6, 1
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 2, 3, 9, 0, 31
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 3, 9, 0, 31
 	ba_goto BattleAnimScript_082799EB
 BattleAnimScript_08279BC3: @ 0x08279BC3
 	ba_playsewithpan 0x00C2, SOUND_PAN_ATTACKER
@@ -1506,7 +1506,7 @@ Move_GUILLOTINE:
 	ba_playsewithpan 0x009C, SOUND_PAN_TARGET
 	ba_createsprite gGuillotinePincerSpriteTemplate, ANIM_ATTACKER, 2, 0
 	ba_createsprite gGuillotinePincerSpriteTemplate, ANIM_ATTACKER, 2, 1
-	ba_createvisualtask sub_08116E70, 10, 4, 2, 0, 16, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 2, 0, 16, 0
 	ba_delay 9
 	ba_createvisualtask AnimTask_ShakeMon2, 5, 1, 2, 0, 23, 1
 	ba_delay 46
@@ -1858,7 +1858,7 @@ Move_ICY_WIND:
 	ba_loadspritegfx 0x279D
 	ba_loadspritegfx 0x279E
 	ba_monbg ANIM_DEF_PARTNER
-	ba_createvisualtask sub_08116E70, 10, 11, 4, 0, 4, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 11, 4, 0, 4, 0
 	ba_fadetobg BG_ICE
 	ba_waitbgfadeout
 	ba_playsewithpan 0x0089, 0x00
@@ -1875,7 +1875,7 @@ Move_ICY_WIND:
 	ba_clearmonbg ANIM_DEF_PARTNER
 	ba_restorebg
 	ba_waitbgfadeout
-	ba_createvisualtask sub_08116E70, 10, 11, 4, 4, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 11, 4, 4, 0, 0
 	ba_waitbgfadein
 	ba_end
 BattleAnimScript_0827A834: @ 0x0827A834
@@ -1895,7 +1895,7 @@ Move_SMOKESCREEN:
 	ba_playsewithpan 0x0087, SOUND_PAN_ATTACKER
 	ba_createsprite 0x085ACE58, ANIM_TARGET, 2, 20, 0, 0, 0, 35, -25
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_0815A09C, 2
+	ba_createvisualtask AnimTask_SmokescreenImpact, 2
 	ba_delay 2
 	ba_playsewithpan 0x009F, SOUND_PAN_TARGET
 	ba_createsprite 0x085ACE40, ANIM_TARGET, 4, 0, -12, 104, 0, 75
@@ -1955,9 +1955,9 @@ Move_CONVERSION:
 	ba_createsprite gConversionSpriteTemplate, ANIM_ATTACKER, 2, 24, 24
 	ba_delay 20
 	ba_playsewithpan 0x00D0, SOUND_PAN_ATTACKER
-	ba_createvisualtask sub_081165E4, 2, 0x2722, 1, 1, 0x37FF, 12, 0, 0
+	ba_createvisualtask AnimTask_FlashAnimTagWithColor, 2, 0x2722, 1, 1, 0x37FF, 12, 0, 0
 	ba_delay 6
-	ba_createvisualtask sub_08102B24, 5
+	ba_createvisualtask AnimTask_ConversionAlphaBlend, 5
 	ba_waitforvisualfinish
 	ba_delay 1
 	ba_clearmonbg ANIM_ATK_PARTNER
@@ -1986,7 +1986,7 @@ Move_CONVERSION_2:
 	ba_createsprite gConversion2SpriteTemplate, ANIM_ATTACKER, 2, -8, 24, 125
 	ba_createsprite gConversion2SpriteTemplate, ANIM_ATTACKER, 2, 8, 24, 130
 	ba_createsprite gConversion2SpriteTemplate, ANIM_ATTACKER, 2, 24, 24, 135
-	ba_createvisualtask sub_08102C30, 5
+	ba_createvisualtask AnimTask_Conversion2AlphaBlend, 5
 	ba_delay 60
 	ba_playsewithpan 0x00CE, SOUND_PAN_TARGET
 	ba_delay 10
@@ -2063,7 +2063,7 @@ Move_HORN_ATTACK:
 Move_FURY_ATTACK:
 	ba_loadspritegfx 0x2797
 	ba_loadspritegfx 0x2724
-	ba_createvisualtask sub_080D59B8, 2, 4, 256, 0, 2
+	ba_createvisualtask AnimTask_RotateMonSpriteToSide, 2, 4, 256, 0, 2
 	ba_choosetwoturnanim BattleAnimScript_0827AD44, BattleAnimScript_0827AD6A
 BattleAnimScript_0827AD31: @ 0x0827AD31
 	ba_createvisualtask AnimTask_ShakeMon, 2, 1, 5, 0, 6, 1
@@ -2166,7 +2166,7 @@ Move_THRASH:
 Move_SING:
 	ba_loadspritegfx 0x2758
 	ba_monbg ANIM_DEF_PARTNER
-	ba_createvisualtask sub_08103438, 2
+	ba_createvisualtask AnimTask_MusicNotesRainbowBlend, 2
 	ba_waitforvisualfinish
 	ba_panse_1B 0x00AC, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
 	ba_createsprite gSingMusicNoteSpriteTemplate, ANIM_TARGET, 2, 7, 0, 12
@@ -2205,7 +2205,7 @@ Move_LOW_KICK:
 	ba_createsprite 0x08571AC4, ANIM_TARGET, 2, -24, 28, 40, 8, 160, 0
 	ba_delay 4
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_TARGET, 2, -8, 8, 1, 2
-	ba_createvisualtask sub_080D59B8, 2, 6, 384, 1, 2
+	ba_createvisualtask AnimTask_RotateMonSpriteToSide, 2, 6, 384, 1, 2
 	ba_playsewithpan 0x007B, SOUND_PAN_TARGET
 	ba_waitforvisualfinish
 	ba_createsprite 0x0855A988, ANIM_ATTACKER, 2, 0, 1, 4
@@ -2237,7 +2237,7 @@ Move_FISSURE:
 	ba_delay 50
 	ba_fadetobg BG_FISSURE
 	ba_waitbgfadeout
-	ba_createvisualtask sub_08115E78, 5, 1, 5, 0xFFFF
+	ba_createvisualtask AnimTask_PositionFissureBgOnBattler, 5, 1, 5, 0xFFFF
 	ba_waitbgfadein
 	ba_delay 40
 	ba_restorebg
@@ -2308,7 +2308,7 @@ BattleAnimScript_0827B2F6: @ 0x0827B2F6
 	ba_return
 Move_MEDITATE:
 	ba_call BattleAnimScript_08286258
-	ba_createvisualtask sub_08110024, 2
+	ba_createvisualtask AnimTask_MeditateStretchAttacker, 2
 	ba_playsewithpan 0x00A2, SOUND_PAN_ATTACKER
 	ba_delay 16
 	ba_playsewithpan 0x0098, SOUND_PAN_ATTACKER
@@ -2366,21 +2366,21 @@ Move_RAGE:
 	ba_createsprite 0x0855A958, ANIM_ATTACKER, 2, 4, 6
 	ba_delay 4
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_ATTACKER, 2, 0, 0, 1, 2
-	ba_createvisualtask sub_080D5C0C, 2, 1, 1, 10, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 2, 1, 1, 10, 1, 0
 	ba_playsewithpan 0x007B, SOUND_PAN_TARGET
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_TARGET
 	ba_end
 Move_TELEPORT:
 	ba_call BattleAnimScript_08286258
-	ba_createvisualtask sub_0811008C, 2
+	ba_createvisualtask AnimTask_Teleport, 2
 	ba_playsewithpan 0x00CB, SOUND_PAN_ATTACKER
 	ba_delay 15
 	ba_call BattleAnimScript_08286264
 	ba_waitforvisualfinish
 	ba_end
 Move_DOUBLE_TEAM:
-	ba_createvisualtask sub_08103204, 2
+	ba_createvisualtask AnimTask_DoubleTeam, 2
 	ba_setalpha 12, 8
 	ba_monbg ANIM_ATK_PARTNER
 	ba_playsewithpan 0x0087, SOUND_PAN_ATTACKER
@@ -2436,14 +2436,14 @@ BattleAnimScript_0827B535: @ 0x0827B535
 	ba_createsprite 0x0855A9B8, ANIM_ATTACKER, 2, 0, -24, 0, 0, 10, 0
 	ba_playsewithpan 0x0098, SOUND_PAN_ATTACKER
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_080D59B8, 2, 16, 96, 0, 2
+	ba_createvisualtask AnimTask_RotateMonSpriteToSide, 2, 16, 96, 0, 2
 	ba_waitforvisualfinish
 	ba_createsprite 0x0855A9B8, ANIM_ATTACKER, 2, 0, 24, 0, 0, 10, 1
 	ba_waitforvisualfinish
 	ba_return
 BattleAnimScript_0827B572: @ 0x0827B572
 	ba_loadspritegfx 0x2797
-	ba_createvisualtask sub_081024E4, 2, 0
+	ba_createvisualtask AnimTask_SkullBashPosition, 2, 0
 	ba_playsewithpan 0x0098, SOUND_PAN_ATTACKER
 	ba_waitforvisualfinish
 	ba_playse 0x0014
@@ -2453,7 +2453,7 @@ BattleAnimScript_0827B572: @ 0x0827B572
 	ba_createsprite gBattleAnimSpriteTemplate_PiercingHit, ANIM_TARGET, 4, 0, 0, 1, 0
 	ba_loopsewithpan 0x008D, SOUND_PAN_TARGET, 8, 3
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_081024E4, 2, 1
+	ba_createvisualtask AnimTask_SkullBashPosition, 2, 1
 	ba_goto BattleAnimScript_0827B524
 Move_AMNESIA:
 	ba_loadspritegfx 0x276D
@@ -2490,7 +2490,7 @@ Move_GLARE:
 	ba_createvisualtask AnimTask_GlareEyeDots, 5, 0
 	ba_playsewithpan 0x00C8, SOUND_PAN_ATTACKER
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 5, 1, 0, 0, 16, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 5, 1, 0, 0, 16, 0
 	ba_waitforvisualfinish
 	ba_createsprite gGlareEyeSpriteTemplate, ANIM_ATTACKER, 0, -16, -8
 	ba_createsprite gGlareEyeSpriteTemplate, ANIM_ATTACKER, 0, 16, -8
@@ -2499,7 +2499,7 @@ Move_GLARE:
 	ba_delay 2
 	ba_createvisualtask sub_0810A8E4, 3, 20, 1, 0
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 5, 1, 0, 16, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 5, 1, 0, 16, 0, 0
 	ba_end
 Move_BARRAGE:
 	ba_loadspritegfx 0x280E
@@ -2522,34 +2522,34 @@ BattleAnimScript_0827B711: @ 0x0827B711
 	ba_jumpargeq 0x07, 0, BattleAnimScript_0827B72C
 	ba_goto BattleAnimScript_0827B7A3
 BattleAnimScript_0827B72C: @ 0x0827B72C
-	ba_createvisualtask sub_08116E70, 10, 27, 1, 0, 12, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 27, 1, 0, 12, 0
 	ba_waitforvisualfinish
 	ba_delay 12
-	ba_createvisualtask sub_08116E70, 10, 2, 1, 8, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 1, 8, 0, 0
 	ba_createvisualtask AnimTask_HorizontalShake, 5, 0, 2, 16
 	ba_loopsewithpan 0x00EF, SOUND_PAN_ATTACKER, 4, 8
-	ba_createvisualtask sub_08116E70, 10, 2, 1, 0, 15, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 1, 0, 15, 0x7FFF
 	ba_delay 20
-	ba_createvisualtask sub_08116E70, 10, 2, 1, 15, 0, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 1, 15, 0, 0x7FFF
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 25, 1, 8, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 25, 1, 8, 0, 0
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_DEF_PARTNER
 	ba_blendoff
 	ba_goto BattleAnimScript_0827B710
 BattleAnimScript_0827B7A3: @ 0x0827B7A3
-	ba_createvisualtask sub_08116EB4, 10, 1, 1, 0, 12, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPalExclude, 10, 1, 1, 0, 12, 0
 	ba_waitforvisualfinish
 	ba_delay 12
-	ba_createvisualtask sub_08116E70, 10, 2, 1, 8, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 1, 8, 0, 0
 	ba_createvisualtask AnimTask_HorizontalShake, 5, 0, 2, 16
 	ba_playsewithpan 0x00EF, SOUND_PAN_ATTACKER
 	ba_delay 8
-	ba_createvisualtask sub_08116E70, 10, 2, 1, 0, 15, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 1, 0, 15, 0x7FFF
 	ba_delay 20
-	ba_createvisualtask sub_08116E70, 10, 2, 1, 15, 0, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 1, 15, 0, 0x7FFF
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116EB4, 10, 4, 1, 8, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPalExclude, 10, 4, 1, 8, 0, 0
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_DEF_PARTNER
 	ba_blendoff
@@ -2559,9 +2559,9 @@ BattleAnimScript_0827B81A: @ 0x0827B81A
 	ba_loadspritegfx 0x282C
 	ba_call BattleAnimScript_0828626C
 	ba_monbg ANIM_ATTACKER
-	ba_createvisualtask sub_08116E70, 10, 2, 0, 0, 16, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 0, 0, 16, 0x7FFF
 	ba_delay 4
-	ba_createvisualtask sub_08113F38, 5, 0
+	ba_createvisualtask AnimTask_AttackerFadeToInvisible, 5, 0
 	ba_waitforvisualfinish
 	ba_createvisualtask sub_08159180, 5, 238, -64
 	ba_createsprite 0x085720F8, ANIM_TARGET, 2
@@ -2569,9 +2569,9 @@ BattleAnimScript_0827B81A: @ 0x0827B81A
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 1, 10, 0, 18, 1
 	ba_createvisualtask sub_0815914C, 5, 141, 63
 	ba_delay 20
-	ba_createvisualtask sub_08114034, 5, 1
+	ba_createvisualtask AnimTask_AttackerFadeFromInvisible, 5, 1
 	ba_delay 2
-	ba_createvisualtask sub_08116E70, 10, 2, 0, 15, 0, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 0, 15, 0, 0x7FFF
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_ATTACKER
 	ba_call BattleAnimScript_0828629C
@@ -2663,7 +2663,7 @@ Move_NIGHTMARE:
 	ba_waitbgfadein
 	ba_jumpifcontest BattleAnimScript_0827BA5B
 	ba_monbg ANIM_DEF_PARTNER
-	ba_createvisualtask sub_081124A0, 2
+	ba_createvisualtask AnimTask_NightmareClone, 2
 	ba_createvisualtask AnimTask_ShakeMon, 2, 1, 3, 0, 40, 1
 	ba_playsewithpan 0x0079, SOUND_PAN_TARGET
 	ba_waitforvisualfinish
@@ -2687,7 +2687,7 @@ Move_FLAIL:
 	ba_loopsewithpan 0x00A2, SOUND_PAN_ATTACKER, 8, 2
 	ba_waitforvisualfinish
 	ba_createsprite gBattleAnimSpriteTemplate_WaterHitRandomOffset, ANIM_TARGET, 3, 1, 3
-	ba_createvisualtask sub_080D5C0C, 2, 0, 1, 30, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 2, 0, 1, 30, 1, 0
 	ba_playsewithpan 0x008D, SOUND_PAN_TARGET
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_TARGET
@@ -2719,7 +2719,7 @@ BattleAnimScript_0827BB0A: @ 0x0827BB0A
 	ba_waitbgfadein
 	ba_delay 0
 	ba_setalpha 9, 8
-	ba_createvisualtask sub_080A848C, 2, 0x7128, 10
+	ba_createvisualtask AnimTask_AttackerPunchWithTrace, 2, 0x7128, 10
 	ba_playsewithpan 0x008F, SOUND_PAN_ATTACKER
 	ba_delay 6
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_TARGET, 3, 0, 0, 1, 1
@@ -2760,13 +2760,13 @@ Move_DESTINY_BOND:
 	ba_fadetobg BG_GHOST
 	ba_playsewithpan 0x00BD, SOUND_PAN_ATTACKER
 	ba_waitbgfadein
-	ba_createvisualtask sub_08112C14, 5, 0, 48
+	ba_createvisualtask AnimTask_DestinyBondWhiteShadow, 5, 0, 48
 	ba_playsewithpan 0x00C4, SOUND_PAN_ATTACKER
 	ba_delay 48
 	ba_createvisualtask AnimTask_ShakeMonInPlace, 2, 0, 2, 0, 24, 1
-	ba_createvisualtask sub_08116EB4, 2, 6, 1, 0, 12, 0x77BD
+	ba_createvisualtask AnimTask_BlendBattleAnimPalExclude, 2, 6, 1, 0, 12, 0x77BD
 	ba_delay 24
-	ba_createvisualtask sub_08116EB4, 2, 6, 1, 12, 0, 0x77BD
+	ba_createvisualtask AnimTask_BlendBattleAnimPalExclude, 2, 6, 1, 12, 0, 0x77BD
 	ba_playsewithpan 0x0079, SOUND_PAN_TARGET
 	ba_waitforvisualfinish
 	ba_restorebg
@@ -2819,7 +2819,7 @@ Move_ROLLOUT:
 	ba_setalpha 12, 8
 	ba_createvisualtask AnimTask_Rollout, 2
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_080D5C0C, 2, 0, 1, 30, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 2, 0, 1, 30, 1, 0
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_ATTACKER, 4, 0, 0, 1, 2
 	ba_playsewithpan 0x008D, SOUND_PAN_TARGET
 	ba_waitforvisualfinish
@@ -2919,7 +2919,7 @@ Move_RAPID_SPIN:
 	ba_loopsewithpan 0x00A0, SOUND_PAN_ATTACKER, 8, 4
 	ba_waitforvisualfinish
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_TARGET, 2, 0, 0, 1, 2
-	ba_createvisualtask sub_080D5C0C, 2, 0, 1, 10, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 2, 0, 1, 10, 1, 0
 	ba_playsewithpan 0x0086, SOUND_PAN_TARGET
 	ba_waitforvisualfinish
 	ba_delay 8
@@ -2949,7 +2949,7 @@ Move_MOONLIGHT:
 	ba_delay 30
 	ba_createsprite gBattleAnimSpriteTemplate_MoonlightSparkle, ANIM_ATTACKER, 40, 10, 0
 	ba_delay 20
-	ba_createvisualtask sub_08102E10, 2
+	ba_createvisualtask AnimTask_MoonlightEndFade, 2
 	ba_waitforvisualfinish
 	ba_call BattleAnimScript_08285F66
 	ba_waitforvisualfinish
@@ -2968,7 +2968,7 @@ BattleAnimScript_0827BFE1: @ 0x0827BFE1
 	ba_loopsewithpan 0x00A0, SOUND_PAN_ATTACKER, 8, 3
 	ba_waitforvisualfinish
 	ba_delay 1
-	ba_createvisualtask sub_081187B0, 2
+	ba_createvisualtask AnimTask_SetAttackerInvisibleWaitForSignal, 2
 	ba_monbg ANIM_TARGET
 	ba_setalpha 12, 8
 	ba_delay 18
@@ -3052,12 +3052,12 @@ Move_HAIL:
 BattleAnimScript_0827C202: @ 0x0827C202
 	ba_loadspritegfx 0x2817
 	ba_loadspritegfx 0x279D
-	ba_createvisualtask sub_08116E70, 10, 1, 3, 0, 6, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 3, 0, 6, 0
 	ba_waitforvisualfinish
 	ba_createvisualtask AnimTask_Hail1, 5
 	ba_loopsewithpan 0x00F2, 0x00, 8, 10
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 1, 3, 6, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 3, 6, 0, 0
 	ba_end
 Move_TORMENT:
 	ba_loadspritegfx 0x2767
@@ -3074,19 +3074,19 @@ Move_TORMENT:
 Move_MEMENTO:
 	ba_setalpha 0, 16
 	ba_delay 1
-	ba_createvisualtask sub_08114C10, 2
+	ba_createvisualtask AnimTask_InitMementoShadow, 2
 	ba_delay 1
-	ba_createvisualtask sub_081143FC, 5
+	ba_createvisualtask AnimTask_MoveAttackerMementoShadow, 5
 	ba_playsewithpan 0x00BD, SOUND_PAN_ATTACKER
 	ba_delay 48
 	ba_playsewithpan 0x00C8, SOUND_PAN_ATTACKER
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08114CC0, 2
+	ba_createvisualtask AnimTask_MementoHandleBg, 2
 	ba_delay 12
 	ba_setalpha 0, 16
 	ba_delay 1
 	ba_monbg_22 ANIM_TARGET
-	ba_createvisualtask sub_081146C8, 5
+	ba_createvisualtask AnimTask_MoveTargetMementoShadow, 5
 	ba_playsewithpan 0x00BD, SOUND_PAN_TARGET
 	ba_waitforvisualfinish
 	ba_clearmonbg_23 ANIM_TARGET
@@ -3131,7 +3131,7 @@ Move_CHARGE:
 	ba_setalpha 12, 8
 	ba_createsprite 0x08572E58, ANIM_ATTACKER, 2, 1, 2, 0, 4, 0
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_0810B34C, 2, 0, 60, 2, 12
+	ba_createvisualtask AnimTask_ElectricChargingParticles, 2, 0, 60, 2, 12
 	ba_playsewithpan 0x00D5, SOUND_PAN_ATTACKER
 	ba_delay 30
 	ba_playsewithpan 0x00D5, SOUND_PAN_ATTACKER
@@ -3341,11 +3341,11 @@ Move_ENDEAVOR:
 	ba_loopsewithpan 0x00A7, SOUND_PAN_ATTACKER, 24, 2
 	ba_createvisualtask AnimTask_BlendMonInAndOut, 5, 0, 703, 12, 1, 2
 	ba_delay 6
-	ba_createvisualtask sub_080D5C0C, 5, 0, 1, 8, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 5, 0, 1, 8, 1, 0
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_TARGET, 2, 12, -12, 1, 2
 	ba_playsewithpan 0x0086, SOUND_PAN_TARGET
 	ba_delay 24
-	ba_createvisualtask sub_080D5C0C, 5, 0, 1, 8, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 5, 0, 1, 8, 1, 0
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_TARGET, 2, -12, 12, 1, 2
 	ba_playsewithpan 0x008B, SOUND_PAN_TARGET
 	ba_end
@@ -3376,11 +3376,11 @@ Move_ERUPTION:
 Move_SKILL_SWAP:
 	ba_loadspritegfx 0x280B
 	ba_call BattleAnimScript_08286258
-	ba_createvisualtask sub_08110440, 3, 1
+	ba_createvisualtask AnimTask_SkillSwap, 3, 1
 	ba_createvisualtask AnimTask_BlendMonInAndOut, 5, 1, 0x7FFF, 12, 3, 1
 	ba_loopsewithpan 0x00D9, SOUND_PAN_ATTACKER, 24, 3
 	ba_delay 16
-	ba_createvisualtask sub_08110440, 3, 0
+	ba_createvisualtask AnimTask_SkillSwap, 3, 0
 	ba_createvisualtask AnimTask_BlendMonInAndOut, 5, 0, 0x7FFF, 12, 3, 1
 	ba_waitforvisualfinish
 	ba_call BattleAnimScript_08286264
@@ -3390,7 +3390,7 @@ Move_IMPRISON:
 	ba_loadspritegfx 0x280A
 	ba_call BattleAnimScript_08286258
 	ba_monbg ANIM_DEF_PARTNER
-	ba_createvisualtask sub_08110190, 5
+	ba_createvisualtask AnimTask_ImprisonOrbs, 5
 	ba_delay 8
 	ba_loopsewithpan 0x00A6, SOUND_PAN_ATTACKER, 8, 5
 	ba_waitforvisualfinish
@@ -3408,7 +3408,7 @@ Move_GRUDGE:
 	ba_fadetobg BG_GHOST
 	ba_playsewithpan 0x00BD, SOUND_PAN_ATTACKER
 	ba_waitbgfadein
-	ba_createvisualtask sub_081134BC, 3
+	ba_createvisualtask AnimTask_GrudgeFlames, 3
 	ba_loopsewithpan 0x0097, SOUND_PAN_ATTACKER, 16, 4
 	ba_delay 10
 	ba_delay 80
@@ -3424,13 +3424,13 @@ Move_CAMOUFLAGE:
 	ba_setalpha 16, 0
 	ba_createvisualtask AnimTask_SetCamouflageBlend, 5, 2, 3, 0, 14
 	ba_delay 16
-	ba_createvisualtask sub_08113F38, 2, 4
+	ba_createvisualtask AnimTask_AttackerFadeToInvisible, 2, 4
 	ba_playsewithpan 0x00BE, SOUND_PAN_ATTACKER
 	ba_waitforvisualfinish
 	ba_delay 8
 	ba_createvisualtask AnimTask_SetCamouflageBlend, 5, 2, 0, 0, 0
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08114034, 2, 1
+	ba_createvisualtask AnimTask_AttackerFadeFromInvisible, 2, 1
 	ba_waitforvisualfinish
 	ba_blendoff
 	ba_clearmonbg ANIM_ATK_PARTNER
@@ -3462,7 +3462,7 @@ Move_LUSTER_PURGE:
 	ba_playsewithpan 0x00C9, SOUND_PAN_ATTACKER
 	ba_createsprite 0x0857247C, ANIM_ATTACKER, 41, 0, 0, 0, 0
 	ba_delay 20
-	ba_createvisualtask sub_08116EB4, 5, 5, 2, 0, 16, 0xFFFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPalExclude, 5, 5, 2, 0, 16, 0xFFFF
 	ba_createvisualtask AnimTask_BlendParticle, 5, 0x281B, 2, 0, 16, 0xFFFF
 	ba_waitforvisualfinish
 	ba_createvisualtask AnimTask_BlendParticle, 5, 0x2797, 0, 12, 12, 0x5C00
@@ -3485,7 +3485,7 @@ Move_LUSTER_PURGE:
 	ba_createsprite gBattleAnimSpriteTemplate_WaterHitRandomOffset, ANIM_TARGET, 3, 1, 2
 	ba_createvisualtask sub_0815914C, 5, 215, 63
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116EB4, 5, 5, 2, 16, 0, 0xFFFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPalExclude, 5, 5, 2, 16, 0, 0xFFFF
 	ba_createvisualtask AnimTask_HorizontalShake, 5, 1, 5, 14
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_ATTACKER
@@ -3505,11 +3505,11 @@ Move_MIST_BALL:
 	ba_delay 0
 	ba_playsewithpan 0x00F6, 0x00
 	ba_createvisualtask AnimTask_LoadMistTiles, 5
-	ba_createvisualtask sub_08116E70, 10, 4, 3, 0, 16, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 3, 0, 16, 0x7FFF
 	ba_delay 8
 	ba_createvisualtask AnimTask_ShakeMon, 2, 1, 4, 0, 70, 0
 	ba_delay 70
-	ba_createvisualtask sub_08116E70, 10, 4, 2, 16, 0, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 2, 16, 0, 0x7FFF
 	ba_end
 Move_FEATHER_DANCE:
 	ba_loadspritegfx 0x281E
@@ -3694,7 +3694,7 @@ Move_AROMATHERAPY:
 	ba_createsprite 0x08572E58, ANIM_ATTACKER, 0, 1, 0, 7, 0, 0x33ED
 	ba_delay 1
 	ba_playsewithpan 0x00EF, SOUND_PAN_ATTACKER
-	ba_createvisualtask sub_0815DF08, 2, 1
+	ba_createvisualtask AnimTask_StatusClearedEffect, 2, 1
 	ba_waitforvisualfinish
 	ba_playsewithpan 0x00E4, SOUND_PAN_ATTACKER
 	ba_createsprite gAromatherapySparkleSpriteTemplate, ANIM_ATTACKER, 16, -15, 0, 0, 0, 32, 60, 1
@@ -3767,7 +3767,7 @@ Move_GRASS_WHISTLE:
 	ba_loadspritegfx 0x2758
 	ba_createsprite 0x08572E58, ANIM_ATTACKER, 2, 1, 2, 0, 4, 0x33F2
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08103438, 2
+	ba_createvisualtask AnimTask_MusicNotesRainbowBlend, 2
 	ba_waitforvisualfinish
 	ba_panse_1B 0x00E7, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
 	ba_createsprite gSingMusicNoteSpriteTemplate, ANIM_TARGET, 2, 7, 1, 0
@@ -3821,13 +3821,13 @@ Move_WATER_SPOUT:
 	ba_loadspritegfx 0x27A4
 	ba_monbg ANIM_DEF_PARTNER
 	ba_setalpha 12, 8
-	ba_createvisualtask sub_08108934, 5
+	ba_createvisualtask AnimTask_WaterSpoutLaunch, 5
 	ba_playsewithpan 0x00A2, SOUND_PAN_ATTACKER
 	ba_delay 44
 	ba_playsewithpan 0x00E9, SOUND_PAN_ATTACKER
 	ba_waitforvisualfinish
 	ba_delay 16
-	ba_createvisualtask sub_08108E18, 5
+	ba_createvisualtask AnimTask_WaterSpoutRain, 5
 	ba_playsewithpan 0x00A3, SOUND_PAN_TARGET
 	ba_clearmonbg ANIM_DEF_PARTNER
 	ba_blendoff
@@ -3839,7 +3839,7 @@ Move_SHADOW_PUNCH:
 	ba_waitbgfadein
 	ba_monbg ANIM_ATK_PARTNER
 	ba_setalpha 9, 8
-	ba_createvisualtask sub_080A848C, 2, 0, 13
+	ba_createvisualtask AnimTask_AttackerPunchWithTrace, 2, 0, 13
 	ba_playsewithpan 0x008F, SOUND_PAN_ATTACKER
 	ba_delay 6
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_TARGET, 3, 0, 0, 1, 1
@@ -3857,15 +3857,15 @@ Move_EXTRASENSORY:
 	ba_monbg ANIM_DEF_PARTNER
 	ba_setalpha 12, 8
 	ba_createvisualtask AnimTask_BlendMonInAndOut, 5, 0, 891, 12, 1, 1
-	ba_createvisualtask sub_08110664, 5, 0
+	ba_createvisualtask AnimTask_ExtrasensoryDistortion, 5, 0
 	ba_playsewithpan 0x00AA, SOUND_PAN_TARGET
 	ba_waitforvisualfinish
 	ba_createvisualtask AnimTask_BlendMonInAndOut, 5, 0, 891, 12, 1, 1
-	ba_createvisualtask sub_08110664, 5, 1
+	ba_createvisualtask AnimTask_ExtrasensoryDistortion, 5, 1
 	ba_playsewithpan 0x00AA, SOUND_PAN_TARGET
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08110884, 5, 0
-	ba_createvisualtask sub_08110664, 5, 2
+	ba_createvisualtask AnimTask_TransparentCloneGrowAndShrink, 5, 0
+	ba_createvisualtask AnimTask_ExtrasensoryDistortion, 5, 2
 	ba_playsewithpan 0x00C0, SOUND_PAN_ATTACKER
 	ba_waitforvisualfinish
 	ba_blendoff
@@ -3939,7 +3939,7 @@ Move_VOLT_TACKLE:
 	ba_loadspritegfx 0x27E5
 	ba_monbg ANIM_ATTACKER
 	ba_setalpha 12, 8
-	ba_createvisualtask sub_08116E70, 10, 1, 0, 0, 8, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 0, 0, 8, 0
 	ba_waitforvisualfinish
 	ba_createsprite 0x08571588, ANIM_ATTACKER, 1
 	ba_playsewithpan 0x00D5, SOUND_PAN_ATTACKER
@@ -3947,19 +3947,19 @@ Move_VOLT_TACKLE:
 	ba_clearmonbg ANIM_ATTACKER
 	ba_blendoff
 	ba_delay 8
-	ba_createvisualtask sub_0810B81C, 5, 0
+	ba_createvisualtask AnimTask_VoltTackleBolt, 5, 0
 	ba_playsewithpan 0x0076, SOUND_PAN_ATTACKER
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_0810B81C, 5, 1
+	ba_createvisualtask AnimTask_VoltTackleBolt, 5, 1
 	ba_playsewithpan 0x0076, SOUND_PAN_TARGET
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_0810B81C, 5, 2
+	ba_createvisualtask AnimTask_VoltTackleBolt, 5, 2
 	ba_playsewithpan 0x0076, SOUND_PAN_ATTACKER
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_0810B81C, 5, 3
+	ba_createvisualtask AnimTask_VoltTackleBolt, 5, 3
 	ba_playsewithpan 0x0076, SOUND_PAN_TARGET
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_0810B81C, 5, 4
+	ba_createvisualtask AnimTask_VoltTackleBolt, 5, 4
 	ba_playsewithpan 0x0076, SOUND_PAN_ATTACKER
 	ba_delay 8
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 1, 10, 0, 18, 1
@@ -3968,7 +3968,7 @@ Move_VOLT_TACKLE:
 	ba_delay 2
 	ba_createsprite 0x08571570, ANIM_ATTACKER, 2, 1, -16, -16
 	ba_delay 8
-	ba_createvisualtask sub_0810B6AC, 5
+	ba_createvisualtask AnimTask_VoltTackleAttackerReappear, 5
 	ba_waitforvisualfinish
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 0, 3, 0, 9, 1
 	ba_playsewithpan 0x0077, SOUND_PAN_ATTACKER
@@ -3976,12 +3976,12 @@ Move_VOLT_TACKLE:
 	ba_delay 2
 	ba_createsprite 0x08571570, ANIM_ATTACKER, 2, 0, -16, -16
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 1, 0, 8, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 0, 8, 0, 0
 	ba_waitforvisualfinish
 	ba_end
 Move_WATER_SPORT:
 	ba_loadspritegfx 0x281C
-	ba_createvisualtask sub_08109134, 5
+	ba_createvisualtask AnimTask_WaterSport, 5
 	ba_delay 8
 	ba_playsewithpan 0x00A3, SOUND_PAN_ATTACKER
 	ba_delay 44
@@ -3994,7 +3994,7 @@ Move_WATER_SPORT:
 Move_CALM_MIND:
 	ba_loadspritegfx 0x27DB
 	ba_monbg ANIM_ATK_PARTNER
-	ba_createvisualtask sub_08116EB4, 5, 0, 0, 0, 16, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPalExclude, 5, 0, 0, 0, 16, 0
 	ba_waitforvisualfinish
 	ba_createvisualtask AnimTask_SetAllNonAttackersInvisiblity, 5, 1
 	ba_waitforvisualfinish
@@ -4009,7 +4009,7 @@ Move_CALM_MIND:
 	ba_waitforvisualfinish
 	ba_createvisualtask AnimTask_SetAllNonAttackersInvisiblity, 5, 0
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116EB4, 5, 0, 0, 16, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPalExclude, 5, 0, 0, 16, 0, 0
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_ATK_PARTNER
 	ba_end
@@ -4042,7 +4042,7 @@ Move_DRAGON_DANCE:
 	ba_monbg ANIM_ATTACKER
 	ba_monbgprio_28 ANIM_ATTACKER
 	ba_delay 1
-	ba_createvisualtask sub_08113C38, 5
+	ba_createvisualtask AnimTask_DragonDanceWaver, 5
 	ba_playsewithpan 0x00CB, SOUND_PAN_ATTACKER
 	ba_delay 8
 	ba_createvisualtask AnimTask_BlendPalInAndOutByTag, 5, 0x2809, 0x4C00, 14, 0, 3
@@ -4069,22 +4069,22 @@ Move_SHOCK_WAVE:
 	ba_setalpha 12, 8
 	ba_createsprite 0x08572E58, ANIM_ATTACKER, 2, 1, 2, 0, 4, 0
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_0810B34C, 2, 0, 20, 0, 2
+	ba_createvisualtask AnimTask_ElectricChargingParticles, 2, 0, 20, 0, 2
 	ba_playsewithpan 0x00D5, SOUND_PAN_ATTACKER
 	ba_delay 12
 	ba_createsprite 0x085715FC, ANIM_ATTACKER, 2
 	ba_delay 30
-	ba_createvisualtask sub_0810BAEC, 5
+	ba_createvisualtask AnimTask_ShockWaveProgressingBolt, 5
 	ba_delay 12
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_0810BDAC, 5
+	ba_createvisualtask AnimTask_ShockWaveLightning, 5
 	ba_playsewithpan 0x00DD, SOUND_PAN_TARGET
 	ba_waitforvisualfinish
 	ba_createvisualtask AnimTask_ShakeMon, 2, 1, 0, 6, 18, 1
-	ba_createvisualtask sub_08116E70, 5, 1, 3, 16, 0, 0x7FFF
-	ba_createvisualtask sub_08116E70, 5, 4, 0, 16, 16, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 5, 1, 3, 16, 0, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 5, 4, 0, 16, 16, 0
 	ba_delay 4
-	ba_createvisualtask sub_08116E70, 5, 4, 0, 0, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 5, 4, 0, 0, 0, 0
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_ATTACKER
 	ba_blendoff
@@ -4097,7 +4097,7 @@ Move_HARDEN:
 Move_BELLY_DRUM:
 	ba_loadspritegfx 0x2758
 	ba_loadspritegfx 0x27D1
-	ba_createvisualtask sub_08103438, 2
+	ba_createvisualtask AnimTask_MusicNotesRainbowBlend, 2
 	ba_waitforvisualfinish
 	ba_call BattleAnimScript_0827DB32
 	ba_createsprite gBellyDrumMusicNoteSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0
@@ -4179,7 +4179,7 @@ Move_ICE_PUNCH:
 	ba_loadspritegfx 0x2797
 	ba_loadspritegfx 0x279F
 	ba_createsprite 0x08572E58, ANIM_ATTACKER, 2, 1, 1, 0, 7, 0
-	ba_createvisualtask sub_08116E70, 10, 4, 2, 0, 9, 0x7F4C
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 2, 0, 9, 0x7F4C
 	ba_delay 20
 	ba_playsewithpan 0x0081, SOUND_PAN_TARGET
 	ba_createsprite 0x085716CC, ANIM_ATTACKER, 2, 0
@@ -4201,7 +4201,7 @@ Move_ICE_PUNCH:
 	ba_delay 15
 	ba_call BattleAnimScript_08285CA7
 	ba_delay 5
-	ba_createvisualtask sub_08116E70, 10, 4, 2, 9, 0, 0x7F4C
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 2, 9, 0, 0x7F4C
 	ba_waitforvisualfinish
 	ba_createsprite 0x08572E58, ANIM_ATTACKER, 2, 1, 0, 7, 0, 0
 	ba_waitforvisualfinish
@@ -4277,7 +4277,7 @@ Move_THUNDER:
 	ba_waitbgfadein
 	ba_createsprite 0x08572E58, ANIM_ATTACKER, 2, 1, 2, 0, 16, 0
 	ba_delay 16
-	ba_createvisualtask sub_08116760, 2, 257, 257, 257
+	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_playsewithpan 0x008A, SOUND_PAN_TARGET
 	ba_delay 1
 	ba_createsprite gLightningSpriteTemplate, ANIM_TARGET, 2, 16, -36
@@ -4294,7 +4294,7 @@ Move_THUNDER:
 	ba_createsprite gLightningSpriteTemplate, ANIM_TARGET, 6, -16, 16
 	ba_playsewithpan 0x008A, SOUND_PAN_TARGET
 	ba_delay 5
-	ba_createvisualtask sub_08116760, 2, 257, 257, 257
+	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_delay 1
 	ba_createsprite gLightningSpriteTemplate, ANIM_TARGET, 2, 24, -32
 	ba_delay 1
@@ -4302,9 +4302,9 @@ Move_THUNDER:
 	ba_delay 1
 	ba_createsprite gLightningSpriteTemplate, ANIM_TARGET, 2, 24, 16
 	ba_delay 30
-	ba_createvisualtask sub_08116760, 2, 257, 257, 257
+	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_delay 5
-	ba_createvisualtask sub_08116760, 2, 257, 257, 257
+	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_delay 1
 	ba_createsprite gLightningSpriteTemplate, ANIM_TARGET, 2, 0, -32
 	ba_playsewithpan 0x00DD, SOUND_PAN_TARGET
@@ -4313,11 +4313,11 @@ Move_THUNDER:
 	ba_delay 1
 	ba_createsprite gLightningSpriteTemplate, ANIM_TARGET, 2, 0, 16
 	ba_delay 10
-	ba_createvisualtask sub_08116760, 2, 257, 257, 257
+	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_delay 1
 	ba_createvisualtask sub_0810A8E4, 2, 30, 3, 1, 0
 	ba_delay 2
-	ba_createvisualtask sub_08116760, 2, 257, 257, 257
+	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_delay 1
 	ba_createsprite 0x08572E58, ANIM_TARGET, 2, 1, 2, 16, 0, 0
 	ba_waitforvisualfinish
@@ -4338,7 +4338,7 @@ Move_THUNDER_PUNCH:
 	ba_createsprite 0x08571A7C, ANIM_TARGET, 4, 0, 0, 8, 1, 0
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_TARGET, 3, 0, 0, 1, 1
 	ba_delay 1
-	ba_createvisualtask sub_08116760, 2, 257, 257, 257
+	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_delay 1
 	ba_createsprite gLightningSpriteTemplate, ANIM_TARGET, 2, 0, -48
 	ba_delay 1
@@ -4347,7 +4347,7 @@ Move_THUNDER_PUNCH:
 	ba_createsprite gLightningSpriteTemplate, ANIM_ATTACKER, 2, 0, 16
 	ba_delay 1
 	ba_playsewithpan 0x00DD, SOUND_PAN_TARGET
-	ba_createvisualtask sub_08116760, 2, 257, 257, 257
+	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_delay 2
 	ba_createvisualtask AnimTask_ShakeMon, 2, 1, 0, 3, 15, 1
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_ATTACKER, 3, 0, 0, 1, 2
@@ -4374,12 +4374,12 @@ Move_SACRED_FIRE:
 	ba_delay 1
 	ba_createsprite 0x0857100C, ANIM_ATTACKER, 2, 20, 10, 50, 5, 1, 1
 	ba_delay 1
-	ba_createvisualtask sub_08116760, 2, 257, 257, 257
+	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_delay 1
 	ba_createsprite 0x0857100C, ANIM_ATTACKER, 2, 0, 16, 50, 5, 0, 1
 	ba_delay 1
 	ba_createsprite 0x0857100C, ANIM_ATTACKER, 2, -20, 10, 50, 5, 0xFFFF, 1
-	ba_createvisualtask sub_08116760, 2, 257, 257, 257
+	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_delay 1
 	ba_waitforvisualfinish
 	ba_playsewithpan 0x0096, SOUND_PAN_TARGET
@@ -4391,10 +4391,10 @@ Move_SACRED_FIRE:
 	ba_playsewithpan 0x0096, SOUND_PAN_TARGET
 	ba_createsprite 0x08570FDC, ANIM_TARGET, 2, 16, 0, 80, 16, 0, 1
 	ba_delay 1
-	ba_createvisualtask sub_08116760, 2, 257, 257, 257
+	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_delay 1
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116760, 2, 257, 257, 257
+	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_delay 1
 	ba_playsewithpan 0x0091, SOUND_PAN_TARGET
 	ba_createsprite 0x08570FF4, ANIM_TARGET, 2, 0, 0, 30, 30, 0xFFFF, 0
@@ -4435,7 +4435,7 @@ Move_DRAGON_BREATH:
 	ba_delay 2
 	ba_createsprite 0x08572AD8, ANIM_TARGET, 2, 0, 0, 0, 0, 20
 	ba_delay 2
-	ba_createvisualtask sub_08116E70, 10, 4, 1, 0, 9, 31
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 1, 0, 9, 31
 	ba_createsprite 0x08572AD8, ANIM_TARGET, 2, 0, 0, 0, 0, 20
 	ba_delay 2
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 1, 2, 0, 21, 1
@@ -4455,7 +4455,7 @@ Move_DRAGON_BREATH:
 	ba_delay 2
 	ba_createsprite 0x08572AD8, ANIM_TARGET, 2, 0, 0, 0, 0, 20
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 4, 1, 9, 0, 31
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 1, 9, 0, 31
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_DEF_PARTNER
 	ba_end
@@ -4647,12 +4647,12 @@ Move_FAINT_ATTACK:
 	ba_delay 0
 	ba_playsewithpan 0x00BE, SOUND_PAN_ATTACKER
 	ba_createvisualtask AnimTask_TranslateMonEllipticalRespectSide, 2, 0, 18, 6, 1, 3
-	ba_createvisualtask sub_08113F38, 2, 1
+	ba_createvisualtask AnimTask_AttackerFadeToInvisible, 2, 1
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_ATTACKER
 	ba_invisible ANIM_ATTACKER
 	ba_delay 1
-	ba_createvisualtask sub_081187B0, 2
+	ba_createvisualtask AnimTask_SetAttackerInvisibleWaitForSignal, 2
 	ba_setalpha 12, 8
 	ba_monbg ANIM_TARGET
 	ba_delay 1
@@ -4665,9 +4665,9 @@ Move_FAINT_ATTACK:
 	ba_delay 1
 	ba_setarg 0x07, 0x1000
 	ba_delay 32
-	ba_createvisualtask sub_081140D8, 2
+	ba_createvisualtask AnimTask_InitAttackerFadeFromInvisible, 2
 	ba_monbg ANIM_ATTACKER
-	ba_createvisualtask sub_08114034, 2, 1
+	ba_createvisualtask AnimTask_AttackerFadeFromInvisible, 2, 1
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_ATTACKER
 	ba_delay 1
@@ -4757,14 +4757,14 @@ Move_DRAGON_RAGE:
 Move_RAIN_DANCE:
 	ba_loadspritegfx 0x2783
 	ba_playsewithpan 0x007F, SOUND_PAN_ATTACKER
-	ba_createvisualtask sub_08116E70, 10, 1921, 2, 0, 4, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1921, 2, 0, 4, 0
 	ba_waitforvisualfinish
 	ba_createvisualtask AnimTask_CreateRaindrops, 2, 0, 3, 120
 	ba_createvisualtask AnimTask_CreateRaindrops, 2, 0, 3, 120
 	ba_delay 120
 	ba_delay 30
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 1921, 2, 4, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1921, 2, 4, 0, 0
 	ba_waitforvisualfinish
 	ba_end
 Move_BITE:
@@ -4964,7 +4964,7 @@ BattleAnimScript_0827EF6F: @ 0x0827EF6F
 	ba_delay 4
 	ba_createsprite 0x0856DDDC, ANIM_TARGET, 3, 15, 0, 20, 1
 	ba_delay 4
-	ba_createvisualtask sub_08116E70, 10, 4, 1, 0, 10, 1017
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 1, 0, 10, 1017
 	ba_createsprite 0x0856DDDC, ANIM_TARGET, 3, 15, 0, 20, 2
 	ba_delay 4
 	ba_createvisualtask AnimTask_ShakeMon2, 5, 1, 2, 0, 65, 1
@@ -4979,7 +4979,7 @@ BattleAnimScript_0827EF6F: @ 0x0827EF6F
 	ba_call BattleAnimScript_0827F041
 	ba_call BattleAnimScript_0827F041
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 4, 1, 10, 0, 1017
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 1, 10, 0, 1017
 	ba_call BattleAnimScript_082862DE
 	ba_goto BattleAnimScript_0827EE70
 BattleAnimScript_0827F041: @ 0x0827F041
@@ -5610,7 +5610,7 @@ Move_GUST:
 	ba_setalpha 12, 8
 	ba_playsewithpan 0x0084, SOUND_PAN_TARGET
 	ba_createsprite 0x08571E54, ANIM_ATTACKER, 2, 0, -16
-	ba_createvisualtask sub_0810E728, 5, 1, 70
+	ba_createvisualtask AnimTask_AnimateGustTornadoPalette, 5, 1, 70
 	ba_waitforvisualfinish
 	ba_createvisualtask AnimTask_ShakeMon2, 5, 1, 1, 0, 7, 1
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_ATTACKER, 2, 0, 0, 1, 2
@@ -5627,7 +5627,7 @@ Move_WING_ATTACK:
 	ba_setalpha 12, 8
 	ba_loopsewithpan 0x009D, SOUND_PAN_ATTACKER, 20, 2
 	ba_createvisualtask AnimTask_TranslateMonElliptical, 2, 0, 12, 4, 1, 4
-	ba_createvisualtask sub_0810E728, 5, 1, 70
+	ba_createvisualtask AnimTask_AnimateGustTornadoPalette, 5, 1, 70
 	ba_createsprite 0x08571E88, ANIM_ATTACKER, 2, -25, 0, 0, 0, 20
 	ba_createsprite 0x08571E88, ANIM_ATTACKER, 2, 25, 0, 0, 0, 20
 	ba_delay 24
@@ -5645,7 +5645,7 @@ Move_WING_ATTACK:
 Move_PECK:
 	ba_loadspritegfx 0x2797
 	ba_playsewithpan 0x00A6, SOUND_PAN_TARGET
-	ba_createvisualtask sub_080D5AB0, 2, 3, -768, 1, 2
+	ba_createvisualtask AnimTask_RotateMonToSideAndRestore, 2, 3, -768, 1, 2
 	ba_createsprite gBattleAnimSpriteTemplate_PiercingHit, ANIM_TARGET, 3, -12, 0, 1, 3
 	ba_waitforvisualfinish
 	ba_end
@@ -6148,7 +6148,7 @@ BattleAnimScript_08280C8E: @ 0x08280C8E
 	ba_loadspritegfx 0x27AD
 	ba_monbg ANIM_ATK_PARTNER
 	ba_setalpha 13, 3
-	ba_createvisualtask sub_08116E70, 10, 1921, 1, 0, 6, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1921, 1, 0, 6, 0x7FFF
 	ba_waitforvisualfinish
 	ba_panse_26 0x00CA, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 1, 0
 	ba_call BattleAnimScript_08280CDA
@@ -6156,7 +6156,7 @@ BattleAnimScript_08280C8E: @ 0x08280C8E
 	ba_call BattleAnimScript_08280CDA
 	ba_call BattleAnimScript_08280CDA
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 1921, 1, 6, 0, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1921, 1, 6, 0, 0x7FFF
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_ATK_PARTNER
 	ba_blendoff
@@ -6358,9 +6358,9 @@ Move_HAZE:
 	ba_playsewithpan 0x00F6, 0x00
 	ba_createvisualtask AnimTask_Haze1, 5
 	ba_delay 30
-	ba_createvisualtask sub_08116E70, 10, 1920, 2, 0, 16, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1920, 2, 0, 16, 0
 	ba_delay 90
-	ba_createvisualtask sub_08116E70, 10, 1920, 1, 16, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1920, 1, 16, 0, 0
 	ba_end
 Move_FIRE_PUNCH:
 	ba_loadspritegfx 0x279F
@@ -6368,7 +6368,7 @@ Move_FIRE_PUNCH:
 	ba_loadspritegfx 0x2797
 	ba_monbg ANIM_DEF_PARTNER
 	ba_setalpha 12, 8
-	ba_createvisualtask sub_08116E70, 10, 4, 2, 0, 9, 31
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 2, 0, 9, 31
 	ba_createsprite 0x08570F4C, ANIM_TARGET, 1, 0
 	ba_createsprite 0x08570F4C, ANIM_TARGET, 1, 64
 	ba_createsprite 0x08570F4C, ANIM_TARGET, 1, 128
@@ -6382,7 +6382,7 @@ Move_FIRE_PUNCH:
 	ba_delay 4
 	ba_playsewithpan 0x0093, SOUND_PAN_TARGET
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 4, 0, 9, 0, 31
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 0, 9, 0, 31
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_DEF_PARTNER
 	ba_blendoff
@@ -6626,7 +6626,7 @@ Move_STEEL_WING:
 	ba_setalpha 12, 8
 	ba_loopsewithpan 0x009D, SOUND_PAN_ATTACKER, 20, 2
 	ba_createvisualtask AnimTask_TranslateMonElliptical, 2, 0, 12, 4, 1, 4
-	ba_createvisualtask sub_0810E728, 5, 1, 70
+	ba_createvisualtask AnimTask_AnimateGustTornadoPalette, 5, 1, 70
 	ba_createsprite 0x08571E88, ANIM_ATTACKER, 2, -25, 0, 0, 0, 20
 	ba_createsprite 0x08571E88, ANIM_ATTACKER, 2, 25, 0, 0, 0, 20
 	ba_delay 24
@@ -6707,7 +6707,7 @@ Move_NIGHT_SHADE:
 	ba_waitbgfadein
 	ba_delay 10
 	ba_playsewithpan 0x00C0, SOUND_PAN_ATTACKER
-	ba_createvisualtask sub_081120DC, 5, 85
+	ba_createvisualtask AnimTask_NightShadeClone, 5, 85
 	ba_delay 70
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 1, 2, 0, 12, 1
 	ba_createvisualtask sub_08116254, 2, 4, 0, 2, 0, 13, 0
@@ -6789,7 +6789,7 @@ BattleAnimScript_08281CCC: @ 0x08281CCC
 	ba_monbg ANIM_DEF_PARTNER
 	ba_setalpha 12, 8
 	ba_loopsewithpan 0x0098, SOUND_PAN_ATTACKER, 9, 2
-	ba_createvisualtask sub_08116E70, 10, 2, 2, 0, 11, 31
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 2, 0, 11, 31
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 0, 1, 0, 32, 1
 	ba_waitforvisualfinish
 	ba_createsprite 0x0855A9A0, ANIM_ATTACKER, 2, 0, 24, 0, 0, 4
@@ -6808,7 +6808,7 @@ BattleAnimScript_08281CCC: @ 0x08281CCC
 	ba_delay 5
 	ba_createsprite 0x0855A988, ANIM_ATTACKER, 2, 0, 0, 7
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 2, 2, 11, 0, 31
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 2, 11, 0, 31
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_DEF_PARTNER
 	ba_blendoff
@@ -7014,7 +7014,7 @@ BattleAnimScript_08282182: @ 0x08282182
 	ba_loadspritegfx 0x27D7
 	ba_loadspritegfx 0x27D8
 	ba_monbg ANIM_ATK_PARTNER
-	ba_createvisualtask sub_08112FA8, 5
+	ba_createvisualtask AnimTask_CurseStretchingBlackBg, 5
 	ba_waitforvisualfinish
 	ba_delay 20
 	ba_createsprite 0x085729B4, ANIM_ATTACKER, 2
@@ -7078,7 +7078,7 @@ Move_HEAL_BELL:
 	ba_loadspritegfx 0x27DD
 	ba_loadspritegfx 0x27DE
 	ba_loadspritegfx 0x27DB
-	ba_createvisualtask sub_08116E70, 10, 10, 0, 0, 10, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 10, 0, 0, 10, 0x7FFF
 	ba_waitforvisualfinish
 	ba_createvisualtask AnimTask_LoadMusicNotesPals, 5
 	ba_createsprite gHealBellRingSpriteTemplate, ANIM_ATTACKER, 2, 0, -24, 0, 1
@@ -7115,13 +7115,13 @@ Move_HEAL_BELL:
 	ba_unloadspritegfx 0x2741
 	ba_loadspritegfx 0x27DB
 	ba_playsewithpan 0x0066, SOUND_PAN_ATTACKER
-	ba_createvisualtask sub_08116EB4, 10, 4, 3, 10, 0, 0x7B0C
-	ba_createvisualtask sub_08116E70, 10, 10, 3, 10, 0, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPalExclude, 10, 4, 3, 10, 0, 0x7B0C
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 10, 3, 10, 0, 0x7FFF
 	ba_createsprite gBlendThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 16, 0, 0, 0, 1
 	ba_end
 BattleAnimScript_0828247F: @ 0x0828247F
-	ba_createvisualtask sub_08116EB4, 10, 4, 3, 8, 0, 0x7B0C
-	ba_createvisualtask sub_08116E70, 10, 10, 3, 2, 10, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPalExclude, 10, 4, 3, 8, 0, 0x7B0C
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 10, 3, 2, 10, 0x7FFF
 	ba_createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, -24, 0, 1
 	ba_playsewithpan 0x00C3, SOUND_PAN_ATTACKER
 	ba_return
@@ -7410,7 +7410,7 @@ Move_TRI_ATTACK:
 	ba_createvisualtask sub_0810A8E4, 2, 20, 3, 1, 1
 	ba_waitforvisualfinish
 	ba_loadspritegfx 0x2735
-	ba_createvisualtask sub_08116760, 2, 257, 257, 257
+	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_playsewithpan 0x00DD, SOUND_PAN_TARGET
 	ba_createsprite gLightningSpriteTemplate, ANIM_TARGET, 2, 0, -48
 	ba_delay 1
@@ -7420,7 +7420,7 @@ Move_TRI_ATTACK:
 	ba_delay 20
 	ba_createvisualtask sub_0810A8E4, 2, 20, 3, 1, 0
 	ba_delay 2
-	ba_createvisualtask sub_08116760, 2, 257, 257, 257
+	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_waitforvisualfinish
 	ba_loadspritegfx 0x279D
 	ba_call BattleAnimScript_08285CA7
@@ -7568,7 +7568,7 @@ Move_SPIT_UP:
 	ba_jumpifmoveturn 3, BattleAnimScript_08283068
 BattleAnimScript_08283002: @ 0x08283002
 	ba_delay 5
-	ba_createvisualtask sub_080D5C0C, 2, 0, 1, 8, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 2, 0, 1, 8, 1, 0
 	ba_playsewithpan 0x0086, SOUND_PAN_TARGET
 	ba_createsprite gBattleAnimSpriteTemplate_PiercingHit, ANIM_TARGET, 3, -12, 10, 1, 1
 	ba_delay 5
@@ -7631,16 +7631,16 @@ Move_TRANSFORM:
 	ba_monbg ANIM_ATTACKER
 	ba_playsewithpan 0x00CB, SOUND_PAN_ATTACKER
 	ba_waitplaysewithpan 0x00CC, SOUND_PAN_ATTACKER, 48
-	ba_createvisualtask sub_0815B70C, 2, 0
+	ba_createvisualtask AnimTask_TransformMon, 2, 0
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_ATTACKER
 	ba_end
 Move_MORNING_SUN:
 	ba_loadspritegfx 0x2801
 	ba_loadspritegfx 0x272F
-	ba_createvisualtask sub_0815BAC0, 5
+	ba_createvisualtask AnimTask_MorningSunLightBeam, 5
 	ba_delay 8
-	ba_createvisualtask sub_08116E70, 10, 1921, 8, 0, 12, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1921, 8, 0, 12, 0x7FFF
 	ba_delay 14
 	ba_call BattleAnimScript_082831FF
 	ba_call BattleAnimScript_082831FF
@@ -7657,7 +7657,7 @@ Move_MORNING_SUN:
 	ba_call BattleAnimScript_082831FF
 	ba_call BattleAnimScript_082831FF
 	ba_call BattleAnimScript_082831FF
-	ba_createvisualtask sub_08116E70, 10, 1921, 3, 12, 0, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1921, 3, 12, 0, 0x7FFF
 	ba_waitforvisualfinish
 	ba_waitsound
 	ba_call BattleAnimScript_08285F66
@@ -7714,14 +7714,14 @@ Move_HYPER_BEAM:
 	ba_delay 30
 	ba_createsoundtask sub_08158B94, 247, -64, 63, 1, 15, 0, 5
 	ba_createvisualtask AnimTask_ShakeMon, 2, 0, 0, 4, 50, 1
-	ba_createvisualtask sub_081165E4, 2, 0x27A3, 1, 12, 31, 16, 0, 0
+	ba_createvisualtask AnimTask_FlashAnimTagWithColor, 2, 0x27A3, 1, 12, 31, 16, 0, 0
 	ba_call BattleAnimScript_08283428
 	ba_call BattleAnimScript_08283428
 	ba_call BattleAnimScript_08283428
 	ba_call BattleAnimScript_08283428
 	ba_call BattleAnimScript_08283428
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 1, 4, 0, 50, 1
-	ba_createvisualtask sub_08116E70, 10, 4, 2, 0, 11, 0x6739
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 2, 0, 11, 0x6739
 	ba_call BattleAnimScript_08283428
 	ba_call BattleAnimScript_08283428
 	ba_call BattleAnimScript_08283428
@@ -7743,7 +7743,7 @@ Move_HYPER_BEAM:
 	ba_call BattleAnimScript_08283428
 	ba_call BattleAnimScript_08283428
 	ba_call BattleAnimScript_08283428
-	ba_createvisualtask sub_08116E70, 10, 4, 2, 11, 0, 0x6739
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 2, 11, 0, 0x6739
 	ba_waitforvisualfinish
 	ba_createsprite 0x08572E58, ANIM_ATTACKER, 2, 1, 4, 16, 0, 0
 	ba_end
@@ -7798,7 +7798,7 @@ BattleAnimScript_08283522: @ 0x08283522
 	ba_return
 Move_ROLE_PLAY:
 	ba_monbg ANIM_ATK_PARTNER
-	ba_createvisualtask sub_08116E70, 10, 4, 2, 0, 16, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 2, 0, 16, 0x7FFF
 	ba_createsprite 0x08572E58, ANIM_ATTACKER, 2, 1, 2, 0, 10, 0
 	ba_waitforvisualfinish
 	ba_playsewithpan 0x00DC, SOUND_PAN_ATTACKER
@@ -7806,7 +7806,7 @@ Move_ROLE_PLAY:
 	ba_createvisualtask AnimTask_RolePlaySilhouette, 2
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_ATK_PARTNER
-	ba_createvisualtask sub_08116E70, 10, 4, 2, 16, 0, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 2, 16, 0, 0x7FFF
 	ba_delay 8
 	ba_createsprite 0x08572E58, ANIM_ATTACKER, 2, 1, 2, 10, 0, 0
 	ba_end
@@ -7814,7 +7814,7 @@ Move_REFRESH:
 	ba_loadspritegfx 0x27DB
 	ba_loadspritegfx 0x2741
 	ba_playsewithpan 0x00EF, SOUND_PAN_ATTACKER
-	ba_createvisualtask sub_0815DF08, 2, 0
+	ba_createvisualtask AnimTask_StatusClearedEffect, 2, 0
 	ba_waitforvisualfinish
 	ba_playsewithpan 0x00E4, SOUND_PAN_ATTACKER
 	ba_call BattleAnimScript_08285F3B
@@ -7831,12 +7831,12 @@ Move_BLAZE_KICK:
 	ba_setalpha 12, 8
 	ba_playsewithpan 0x0090, SOUND_PAN_TARGET
 	ba_createsprite 0x08571AF8, ANIM_TARGET, 3, 0, 0, 1, 30
-	ba_createvisualtask sub_08116E70, 10, 4, 2, 0, 7, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 2, 0, 7, 0x7FFF
 	ba_delay 30
 	ba_playsewithpan 0x0093, SOUND_PAN_TARGET
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_TARGET, 2, 0, 0, 1, 0
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 1, 3, 0, 14, 1
-	ba_createvisualtask sub_08116E70, 10, 4, 2, 0, 0, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 4, 2, 0, 0, 0x7FFF
 	ba_createsprite 0x08572E70, ANIM_ATTACKER, 2, 31, 3, 1, 0, 8, 0, 0
 	ba_call BattleAnimScript_0828129F
 	ba_waitforvisualfinish
@@ -7897,7 +7897,7 @@ Move_SHEER_COLD:
 	ba_monbg ANIM_DEF_PARTNER
 	ba_monbgprio_28 ANIM_TARGET
 	ba_setalpha 12, 8
-	ba_createvisualtask sub_080A97BC, 2
+	ba_createvisualtask AnimTask_FrozenIceCube, 2
 	ba_waitplaysewithpan 0x00F2, SOUND_PAN_TARGET, 17
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_DEF_PARTNER
@@ -7910,14 +7910,14 @@ Move_ARM_THRUST:
 	ba_loadspritegfx 0x2797
 	ba_monbgprio_28 ANIM_TARGET
 	ba_setalpha 12, 8
-	ba_createvisualtask sub_080D59B8, 5, 8, 5, 0, 0
+	ba_createvisualtask AnimTask_RotateMonSpriteToSide, 5, 8, 5, 0, 0
 	ba_delay 6
 	ba_createsprite 0x0855A958, ANIM_ATTACKER, 2, 4, 3
 	ba_delay 4
 	ba_playsewithpan 0x00C1, SOUND_PAN_TARGET
 	ba_createsprite 0x08571C18, ANIM_TARGET, 2, 10, -8, 14, 3
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_080D59B8, 5, 8, 5, 0, 1
+	ba_createvisualtask AnimTask_RotateMonSpriteToSide, 5, 8, 5, 0, 1
 	ba_playsewithpan 0x0086, SOUND_PAN_TARGET
 	ba_choosetwoturnanim BattleAnimScript_0828385B, BattleAnimScript_0828386F
 BattleAnimScript_08283847: @ 0x08283847
@@ -7964,7 +7964,7 @@ Move_DRAGON_CLAW:
 	ba_loadspritegfx 0x272D
 	ba_loadspritegfx 0x2737
 	ba_playsewithpan 0x0096, SOUND_PAN_ATTACKER
-	ba_createvisualtask sub_08116E70, 10, 2, 4, 0, 8, 639
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 4, 0, 8, 639
 	ba_createvisualtask AnimTask_ShakeMon, 5, 0, 0, 2, 15, 1
 	ba_call BattleAnimScript_08283B08
 	ba_call BattleAnimScript_08283B08
@@ -8001,7 +8001,7 @@ Move_DRAGON_CLAW:
 	ba_createsprite 0x0857276C, ANIM_ATTACKER, 2, 0, 28, 512, 25, 16, 46, 0
 	ba_delay 2
 	ba_createsprite 0x0857276C, ANIM_ATTACKER, 2, 0, 33, 464, 30, 15, -50, 0
-	ba_createvisualtask sub_08116E70, 10, 2, 4, 8, 0, 639
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 4, 8, 0, 639
 	ba_waitforvisualfinish
 	ba_end
 BattleAnimScript_08283B08: @ 0x08283B08
@@ -8429,7 +8429,7 @@ Move_BLAST_BURN:
 	ba_createsprite 0x0857100C, ANIM_ATTACKER, 66, 40, 20, 24, 0, 0, 0
 	ba_createsprite 0x0857100C, ANIM_ATTACKER, 2, 0, 32, 24, 0, 0, 0
 	ba_createsprite 0x0857100C, ANIM_ATTACKER, 2, -40, 20, 24, 0, 0, 0
-	ba_createvisualtask sub_08116760, 2, 257, 257, 257
+	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_delay 25
 	ba_playsewithpan 0x0091, SOUND_PAN_ATTACKER
 	ba_createsprite 0x0857100C, ANIM_ATTACKER, 2, -96, 0, 24, 0, 0, 0
@@ -8443,7 +8443,7 @@ Move_BLAST_BURN:
 	ba_createsprite 0x0857100C, ANIM_ATTACKER, 66, 60, 30, 24, 0, 0, 0
 	ba_createsprite 0x0857100C, ANIM_ATTACKER, 2, 0, 48, 24, 0, 0, 0
 	ba_createsprite 0x0857100C, ANIM_ATTACKER, 2, -60, 30, 24, 0, 0, 0
-	ba_createvisualtask sub_08116760, 2, 257, 257, 257
+	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_DEF_PARTNER
 	ba_blendoff
@@ -8487,7 +8487,7 @@ Move_SILVER_WIND:
 	ba_monbg ANIM_DEF_PARTNER
 	ba_monbgprio_29
 	ba_delay 0
-	ba_createvisualtask sub_08116EB4, 10, 1, 0, 0, 4, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPalExclude, 10, 1, 0, 0, 4, 0
 	ba_createvisualtask AnimTask_GetTargetSide, 2
 	ba_jumpargeq 0x07, 1, BattleAnimScript_08284A93
 	ba_fadetobg BG_BUG_OPPONENT
@@ -8495,7 +8495,7 @@ Move_SILVER_WIND:
 	ba_createvisualtask AnimTask_StartSlidingBg, 5, 1536, 0, 0, 0xFFFF
 BattleAnimScript_082848D9: @ 0x082848D9
 	ba_delay 0
-	ba_createvisualtask sub_08116E70, 10, 1, 0, 4, 4, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 0, 4, 4, 0
 	ba_waitbgfadein
 	ba_createsprite 0x0856E414, ANIM_TARGET, 66, -32, 16, 0, 6, 2, 3, 1
 	ba_createsprite 0x0856E414, ANIM_TARGET, 66, -8, 18, 64, 3, 2, 2, 1
@@ -8526,7 +8526,7 @@ BattleAnimScript_082848D9: @ 0x082848D9
 	ba_delay 0
 	ba_restorebg
 	ba_waitbgfadeout
-	ba_createvisualtask sub_08116EB4, 10, 1, 0, 4, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPalExclude, 10, 1, 0, 4, 0, 0
 	ba_setarg 0x07, 0xFFFF
 	ba_waitbgfadein
 	ba_end
@@ -8688,7 +8688,7 @@ Move_HYDRO_CANNON:
 	ba_playsewithpan 0x00A3, SOUND_PAN_ATTACKER
 	ba_createsprite 0x08570DA4, ANIM_TARGET, 2
 	ba_delay 10
-	ba_createvisualtask sub_08116760, 2, 257, 257, 257
+	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_delay 30
 	ba_panse_1B 0x00A4, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
 	ba_call BattleAnimScript_08284FD7
@@ -8705,7 +8705,7 @@ Move_HYDRO_CANNON:
 	ba_call BattleAnimScript_08284FD7
 	ba_createsprite gBattleAnimSpriteTemplate_WaterHit, ANIM_TARGET, 2, 0, 0, 1, 0
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116760, 2, 257, 257, 257
+	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_DEF_PARTNER
 	ba_blendoff
@@ -8744,7 +8744,7 @@ Move_SEISMIC_TOSS:
 	ba_delay 1
 	ba_fadetobg BG_IN_AIR
 	ba_waitbgfadeout
-	ba_createvisualtask sub_08111D7C, 3
+	ba_createvisualtask AnimTask_MoveSeismicTossBg, 3
 	ba_playsewithpan 0x00EE, 0x00
 	ba_waitbgfadein
 	ba_waitforvisualfinish
@@ -9077,7 +9077,7 @@ BattleAnimScript_082858A9: @ 0x082858A9
 	ba_waitbgfadein
 	ba_goto BattleAnimScript_082858A1
 BattleAnimScript_082858B3: @ 0x082858B3
-	ba_createvisualtask sub_080D5C0C, 2, 0, 1, 8, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 2, 0, 1, 8, 1, 0
 	ba_call BattleAnimScript_082859EE
 	ba_call BattleAnimScript_082859EE
 	ba_call BattleAnimScript_082859EE
@@ -9085,7 +9085,7 @@ BattleAnimScript_082858B3: @ 0x082858B3
 	ba_call BattleAnimScript_082859EE
 	ba_goto BattleAnimScript_08285890
 BattleAnimScript_082858E2: @ 0x082858E2
-	ba_createvisualtask sub_080D5C0C, 2, 0, 1, 10, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 2, 0, 1, 10, 1, 0
 	ba_call BattleAnimScript_082859EE
 	ba_call BattleAnimScript_082859EE
 	ba_call BattleAnimScript_082859EE
@@ -9095,7 +9095,7 @@ BattleAnimScript_082858E2: @ 0x082858E2
 	ba_call BattleAnimScript_082859EE
 	ba_goto BattleAnimScript_08285890
 BattleAnimScript_0828591B: @ 0x0828591B
-	ba_createvisualtask sub_080D5C0C, 2, 0, 1, 14, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 2, 0, 1, 14, 1, 0
 	ba_call BattleAnimScript_082859EE
 	ba_call BattleAnimScript_082859EE
 	ba_call BattleAnimScript_082859EE
@@ -9107,7 +9107,7 @@ BattleAnimScript_0828591B: @ 0x0828591B
 	ba_call BattleAnimScript_082859EE
 	ba_goto BattleAnimScript_08285890
 BattleAnimScript_0828595E: @ 0x0828595E
-	ba_createvisualtask sub_080D5C0C, 2, 0, 1, 18, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 2, 0, 1, 18, 1, 0
 	ba_call BattleAnimScript_082859EE
 	ba_call BattleAnimScript_082859EE
 	ba_call BattleAnimScript_082859EE
@@ -9120,7 +9120,7 @@ BattleAnimScript_0828595E: @ 0x0828595E
 	ba_call BattleAnimScript_082859EE
 	ba_goto BattleAnimScript_08285890
 BattleAnimScript_082859A6: @ 0x082859A6
-	ba_createvisualtask sub_080D5C0C, 2, 0, 1, 30, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 2, 0, 1, 30, 1, 0
 	ba_call BattleAnimScript_082859EE
 	ba_call BattleAnimScript_082859EE
 	ba_call BattleAnimScript_082859EE
@@ -9553,7 +9553,7 @@ Status_Freeze:
 	ba_monbg ANIM_DEF_PARTNER
 	ba_monbgprio_28 ANIM_TARGET
 	ba_waitplaysewithpan 0x00F2, SOUND_PAN_TARGET, 17
-	ba_createvisualtask sub_080A97BC, 2
+	ba_createvisualtask AnimTask_FrozenIceCube, 2
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_DEF_PARTNER
 	ba_end
@@ -9576,19 +9576,19 @@ Status_Nightmare:
 	ba_clearmonbg ANIM_DEF_PARTNER
 	ba_end
 General_CastformChange:
-	ba_createvisualtask sub_0815BA54, 2
+	ba_createvisualtask AnimTask_IsMonInvisible, 2
 	ba_jumpargeq 0x07, 1, BattleAnimScript_08286451
 	ba_goto BattleAnimScript_08286439
 BattleAnimScript_08286439: @ 0x08286439
 	ba_monbg ANIM_ATTACKER
 	ba_playsewithpan 0x00CB, SOUND_PAN_ATTACKER
 	ba_waitplaysewithpan 0x00CC, SOUND_PAN_ATTACKER, 48
-	ba_createvisualtask sub_0815B70C, 2, 1
+	ba_createvisualtask AnimTask_TransformMon, 2, 1
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_ATTACKER
 	ba_end
 BattleAnimScript_08286451: @ 0x08286451
-	ba_createvisualtask sub_0815BA94, 2, 1
+	ba_createvisualtask AnimTask_CastformGfxDataChange, 2, 1
 	ba_end
 General_StatsChange:
 	ba_createvisualtask AnimTask_StatsChange, 5
@@ -9597,13 +9597,13 @@ General_StatsChange:
 General_SubstituteFade:
 	ba_monbg ANIM_ATTACKER
 	ba_createvisualtask AnimTask_SubstituteFadeToInvisible, 5
-	ba_createvisualtask sub_08116E70, 10, 2, 0, 0, 16, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 0, 0, 16, 0x7FFF
 	ba_waitforvisualfinish
 	ba_delay 1
 	ba_clearmonbg ANIM_ATTACKER
 	ba_delay 2
 	ba_blendoff
-	ba_createvisualtask sub_08116E70, 10, 2, 0, 0, 0, 0x7FFF
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 2, 0, 0, 0, 0x7FFF
 	ba_createvisualtask AnimTask_SwapMonSpriteToFromSubstitute, 2, 1
 	ba_end
 General_SubstituteAppear:
@@ -9704,13 +9704,13 @@ General_HeldItemEffect:
 	ba_loadspritegfx 0x2741
 	ba_delay 0
 	ba_playsewithpan 0x0098, SOUND_PAN_ATTACKER
-	ba_createvisualtask sub_080D5AB0, 2, 16, 128, 0, 2
+	ba_createvisualtask AnimTask_RotateMonToSideAndRestore, 2, 16, 128, 0, 2
 	ba_waitforvisualfinish
 	ba_playsewithpan 0x0098, SOUND_PAN_ATTACKER
-	ba_createvisualtask sub_080D5AB0, 2, 16, 128, 0, 2
+	ba_createvisualtask AnimTask_RotateMonToSideAndRestore, 2, 16, 128, 0, 2
 	ba_waitforvisualfinish
 	ba_playsewithpan 0x0098, SOUND_PAN_ATTACKER
-	ba_createvisualtask sub_080D5AB0, 2, 16, 128, 0, 2
+	ba_createvisualtask AnimTask_RotateMonToSideAndRestore, 2, 16, 128, 0, 2
 	ba_waitforvisualfinish
 	ba_playsewithpan 0x00E4, SOUND_PAN_ATTACKER
 	ba_call BattleAnimScript_08285F3B
@@ -9738,7 +9738,7 @@ General_SmokeballEscape:
 	ba_createsprite 0x085AD53C, ANIM_ATTACKER, 124, 2, 14, -20, 30
 	ba_delay 4
 	ba_playsewithpan 0x000F, SOUND_PAN_TARGET
-	ba_createvisualtask sub_08113F38, 2, 2
+	ba_createvisualtask AnimTask_AttackerFadeToInvisible, 2, 2
 	ba_createsprite 0x085AD53C, ANIM_ATTACKER, 123, 3, 4, 4, 30
 	ba_delay 14
 	ba_playsewithpan 0x000F, SOUND_PAN_TARGET
@@ -9770,13 +9770,13 @@ General_FocusBand:
 General_Rain:
 	ba_loadspritegfx 0x2783
 	ba_playsewithpan 0x007F, SOUND_PAN_ATTACKER
-	ba_createvisualtask sub_08116E70, 10, 1921, 2, 0, 4, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1921, 2, 0, 4, 0
 	ba_waitforvisualfinish
 	ba_createvisualtask AnimTask_CreateRaindrops, 2, 0, 3, 60
 	ba_createvisualtask AnimTask_CreateRaindrops, 2, 0, 3, 60
 	ba_delay 50
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08116E70, 10, 1921, 2, 4, 0, 0
+	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1921, 2, 4, 0, 0
 	ba_waitforvisualfinish
 	ba_end
 General_Sun:
@@ -9802,7 +9802,7 @@ General_MonHit:
 	ba_end
 General_ItemSteal:
 	ba_loadspritegfx 0x27F0
-	ba_createvisualtask sub_08118780, 2
+	ba_createvisualtask AnimTask_SetAnimAttackerAndTargetForEffectAtk, 2
 	ba_createvisualtask AnimTask_TargetToEffectBattler, 2
 	ba_delay 1
 	ba_createsprite 0x0856E254, ANIM_ATTACKER, 2, 0, -5, 10, 2, 0xFFFF
@@ -9830,7 +9830,7 @@ BattleAnimScript_08286936: @ 0x08286936
 	ba_createvisualtask AnimTask_SnatchPartnerMove, 2
 	ba_goto BattleAnimScript_0828691F
 General_FutureSightHit:
-	ba_createvisualtask sub_08118760, 2
+	ba_createvisualtask AnimTask_SetAnimTargetToBattlerTarget, 2
 	ba_monbg ANIM_DEF_PARTNER
 	ba_playsewithpan 0x00BD, SOUND_PAN_ATTACKER
 	ba_call BattleAnimScript_08286258
@@ -9849,12 +9849,12 @@ General_FutureSightHit:
 	ba_call BattleAnimScript_08286264
 	ba_end
 General_DoomDesireHit:
-	ba_createvisualtask sub_08118760, 2
+	ba_createvisualtask AnimTask_SetAnimTargetToBattlerTarget, 2
 	ba_loadspritegfx 0x27D6
 	ba_createsprite 0x08572E58, ANIM_ATTACKER, 2, 1, 3, 0, 16, 0x7FFF
 	ba_waitforvisualfinish
 	ba_delay 10
-	ba_createvisualtask sub_0815BFE0, 5
+	ba_createvisualtask AnimTask_DoomDesireLightBeam, 5
 	ba_delay 9
 	ba_playsewithpan 0x00C4, SOUND_PAN_ATTACKER
 	ba_delay 9
@@ -9947,27 +9947,27 @@ BattleAnimScript_08286B5B: @ 0x08286B5B
 Special_LevelUp:
 BattleAnimScript_08286B6A: @ 0x08286B6A
 	ba_playsewithpan 0x005B, 0x00
-	ba_createvisualtask sub_08170704, 2
+	ba_createvisualtask AnimTask_LoadHealthboxPalsForLevelUp, 2
 	ba_delay 0
 	ba_createvisualtask sub_081707F0, 5, 0, 0
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_081707D0, 2
+	ba_createvisualtask AnimTask_FreeHealthboxPalsForLevelUp, 2
 	ba_end
 Special_SwitchOutPlayerMon:
 BattleAnimScript_08286B8B: @ 0x08286B8B
-	ba_createvisualtask sub_08170994, 2
+	ba_createvisualtask AnimTask_SwitchOutBallEffect, 2
 	ba_delay 10
-	ba_createvisualtask sub_081708E8, 2
+	ba_createvisualtask AnimTask_SwitchOutShrinkMon, 2
 	ba_end
 Special_SwitchOutOpponentMon:
 BattleAnimScript_08286B9C: @ 0x08286B9C
-	ba_createvisualtask sub_08170994, 2
+	ba_createvisualtask AnimTask_SwitchOutBallEffect, 2
 	ba_delay 10
-	ba_createvisualtask sub_081708E8, 2
+	ba_createvisualtask AnimTask_SwitchOutShrinkMon, 2
 	ba_end
 Special_BallThrow:
 BattleAnimScript_08286BAD: @ 0x08286BAD
-	ba_createvisualtask sub_08170AE0, 2
+	ba_createvisualtask AnimTask_LoadBallGfx, 2
 	ba_delay 0
 	ba_playsewithpan 0x003D, 0x00
 	ba_createvisualtask AnimTask_ThrowBall, 2
@@ -9975,7 +9975,7 @@ BattleAnimScript_08286BAD: @ 0x08286BAD
 	ba_jumpargeq 0x07, 0xFFFF, BattleAnimScript_08286BD9
 BattleAnimScript_08286BD0: @ 0x08286BD0
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08170B08, 2
+	ba_createvisualtask AnimTask_FreeBallGfx, 2
 	ba_end
 BattleAnimScript_08286BD9: @ 0x08286BD9
 	ba_loadspritegfx 0x2797
@@ -9991,11 +9991,11 @@ BattleAnimScript_08286BD9: @ 0x08286BD9
 	ba_goto BattleAnimScript_08286BD0
 Special_BallThrowWithTrainer:
 BattleAnimScript_08286C01: @ 0x08286C01
-	ba_createvisualtask sub_08170AE0, 2
+	ba_createvisualtask AnimTask_LoadBallGfx, 2
 	ba_delay 0
 	ba_createvisualtask AnimTask_ThrowBall_StandingTrainer, 2
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08170B08, 2
+	ba_createvisualtask AnimTask_FreeBallGfx, 2
 	ba_end
 Special_SubstituteToMon:
 BattleAnimScript_08286C1A: @ 0x08286C1A

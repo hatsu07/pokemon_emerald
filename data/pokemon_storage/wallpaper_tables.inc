@@ -734,7 +734,7 @@ sWaldaWallpaperIcons: @ 0x08555B00
 sUnusedColor: @ 0x08555B78
 	.2byte 0x23BA @ RGB(26, 29, 8)
 	.2byte 0x0000 @ alignment padding
-	@ pret/pokeemerald-jp direct xref for 0x08555B7C: pokemon_storage_system.s: sub_080CC8A8
+	@ pret/pokeemerald-jp direct xref for 0x08555B7C: pokemon_storage_system.s: CreateBoxScrollArrows
 	.globl sSpriteSheet_Arrow
 sSpriteSheet_Arrow: @ 0x08555B7C
 	@ Semantic alias for the 0x80-byte arrow graphics.

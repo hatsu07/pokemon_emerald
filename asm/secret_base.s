@@ -3951,8 +3951,8 @@ _080EB60A:
 	bx r1
 	thumb_func_end FindAvailableSecretBaseIndex
 
-	thumb_func_start sub_080EB610
-sub_080EB610: @ 0x080EB610
+	thumb_func_start FindUnregisteredSecretBaseIndex
+FindUnregisteredSecretBaseIndex: @ 0x080EB610
 	push {r4, lr}
 	movs r3, #1
 	ldr r0, _080EB63C
@@ -3993,10 +3993,10 @@ _080EB654:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080EB610
+	thumb_func_end FindUnregisteredSecretBaseIndex
 
-	thumb_func_start sub_080EB65C
-sub_080EB65C: @ 0x080EB65C
+	thumb_func_start TrySaveFriendsSecretBase
+TrySaveFriendsSecretBase: @ 0x080EB65C
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -4048,7 +4048,7 @@ _080EB6B8:
 	lsrs r4, r0, #0x18
 	cmp r4, #0
 	bne _080EB6D0
-	bl sub_080EB610
+	bl FindUnregisteredSecretBaseIndex
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	cmp r4, #0
@@ -4067,7 +4067,7 @@ _080EB6E0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080EB65C
+	thumb_func_end TrySaveFriendsSecretBase
 
 	thumb_func_start SortSecretBasesByRegistryStatus
 SortSecretBasesByRegistryStatus: @ 0x080EB6E8
@@ -4163,8 +4163,8 @@ _080EB790: .4byte 0x03005AEC
 _080EB794: .4byte 0x00001A9C
 	thumb_func_end SortSecretBasesByRegistryStatus
 
-	thumb_func_start sub_080EB798
-sub_080EB798: @ 0x080EB798
+	thumb_func_start TrySaveFriendsSecretBases
+TrySaveFriendsSecretBases: @ 0x080EB798
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	lsls r1, r1, #0x18
@@ -4182,7 +4182,7 @@ _080EB7A2:
 	bne _080EB7BC
 	ldr r1, [r5, #4]
 	adds r0, r2, #0
-	bl sub_080EB65C
+	bl TrySaveFriendsSecretBase
 _080EB7BC:
 	adds r0, r4, #1
 	lsls r0, r0, #0x10
@@ -4192,7 +4192,7 @@ _080EB7BC:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080EB798
+	thumb_func_end TrySaveFriendsSecretBases
 
 	thumb_func_start SecretBaseBelongsToPlayer
 SecretBaseBelongsToPlayer: @ 0x080EB7CC
@@ -4566,8 +4566,8 @@ _080EBA68:
 	.align 2, 0
 	thumb_func_end ClearDuplicateOwnedSecretBases
 
-	thumb_func_start sub_080EBA80
-sub_080EBA80: @ 0x080EBA80
+	thumb_func_start TrySaveRegisteredDuplicate
+TrySaveRegisteredDuplicate: @ 0x080EBA80
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r2, r1, #0
@@ -4578,14 +4578,14 @@ sub_080EBA80: @ 0x080EBA80
 	bne _080EBA9E
 	adds r0, r4, #0
 	adds r1, r2, #0
-	bl sub_080EB65C
+	bl TrySaveFriendsSecretBase
 	adds r0, r4, #0
 	bl ClearSecretBase
 _080EBA9E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080EBA80
+	thumb_func_end TrySaveRegisteredDuplicate
 
 	thumb_func_start sub_080EBAA4
 sub_080EBAA4: @ 0x080EBAA4
@@ -4599,15 +4599,15 @@ _080EBAAA:
 	ldr r0, [r5]
 	adds r0, r0, r4
 	ldr r1, [r5, #4]
-	bl sub_080EBA80
+	bl TrySaveRegisteredDuplicate
 	ldr r0, [r5, #8]
 	adds r0, r0, r4
 	ldr r1, [r5, #0xc]
-	bl sub_080EBA80
+	bl TrySaveRegisteredDuplicate
 	ldr r0, [r5, #0x10]
 	adds r0, r0, r4
 	ldr r1, [r5, #0x14]
-	bl sub_080EBA80
+	bl TrySaveRegisteredDuplicate
 	adds r0, r6, #1
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -4639,35 +4639,35 @@ sub_080EBAE0: @ 0x080EBAE0
 	bl sub_080EBAA4
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl sub_080EB65C
+	bl TrySaveFriendsSecretBase
 	ldr r0, [r4, #8]
 	ldr r1, [r4, #0xc]
-	bl sub_080EB65C
+	bl TrySaveFriendsSecretBase
 	ldr r0, [r4, #0x10]
 	ldr r1, [r4, #0x14]
-	bl sub_080EB65C
+	bl TrySaveFriendsSecretBase
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080EB798
+	bl TrySaveFriendsSecretBases
 	adds r6, r4, #0
 	adds r6, #8
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_080EB798
+	bl TrySaveFriendsSecretBases
 	adds r5, r4, #0
 	adds r5, #0x10
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080EB798
+	bl TrySaveFriendsSecretBases
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080EB798
+	bl TrySaveFriendsSecretBases
 	adds r0, r6, #0
 	movs r1, #0
-	bl sub_080EB798
+	bl TrySaveFriendsSecretBases
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_080EB798
+	bl TrySaveFriendsSecretBases
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0

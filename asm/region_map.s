@@ -3597,7 +3597,7 @@ _081247A8:
 	ldr r1, _081247EC
 	movs r0, #1
 	str r0, [r1]
-	bl sub_08124910
+	bl DrawFlyDestTextWindow
 	b _081248A8
 	.align 2, 0
 _081247E4: .4byte 0x02039E14
@@ -3646,7 +3646,7 @@ _08124818:
 _08124850: .4byte sRegionMapFramePal
 _08124854: .4byte 0x085C9398
 _08124858:
-	bl sub_08124A58
+	bl LoadFlyDestIcons
 	b _081248A8
 _0812485E:
 	movs r0, #1
@@ -3739,8 +3739,8 @@ sub_08124900: @ 0x08124900
 _0812490C: .4byte 0x02039E14
 	thumb_func_end sub_08124900
 
-	thumb_func_start sub_08124910
-sub_08124910: @ 0x08124910
+	thumb_func_start DrawFlyDestTextWindow
+DrawFlyDestTextWindow: @ 0x08124910
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r2, _081249B4
@@ -3891,10 +3891,10 @@ _08124A4A:
 	bx r0
 	.align 2, 0
 _08124A54: .4byte 0x03001180
-	thumb_func_end sub_08124910
+	thumb_func_end DrawFlyDestTextWindow
 
-	thumb_func_start sub_08124A58
-sub_08124A58: @ 0x08124A58
+	thumb_func_start LoadFlyDestIcons
+LoadFlyDestIcons: @ 0x08124A58
 	push {r4, r5, lr}
 	sub sp, #8
 	ldr r0, _08124AA4
@@ -3922,8 +3922,8 @@ sub_08124A58: @ 0x08124A58
 	bl LoadSpriteSheet
 	ldr r0, _08124AB8
 	bl LoadSpritePalette
-	bl sub_08124ABC
-	bl sub_08124BCC
+	bl CreateFlyDestIcons
+	bl TryCreateRedOutlineFlyDestIcons
 	add sp, #8
 	pop {r4, r5}
 	pop {r0}
@@ -3935,10 +3935,10 @@ _08124AAC: .4byte 0x0000088C
 _08124AB0: .4byte 0xFFFF0000
 _08124AB4: .4byte 0x0000FFFF
 _08124AB8: .4byte sFlyTargetIconsSpritePalette
-	thumb_func_end sub_08124A58
+	thumb_func_end LoadFlyDestIcons
 
-	thumb_func_start sub_08124ABC
-sub_08124ABC: @ 0x08124ABC
+	thumb_func_start CreateFlyDestIcons
+CreateFlyDestIcons: @ 0x08124ABC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4075,10 +4075,10 @@ _08124BA0:
 	bx r0
 	.align 2, 0
 _08124BC8: .4byte 0x020205AC
-	thumb_func_end sub_08124ABC
+	thumb_func_end CreateFlyDestIcons
 
-	thumb_func_start sub_08124BCC
-sub_08124BCC: @ 0x08124BCC
+	thumb_func_start TryCreateRedOutlineFlyDestIcons
+TryCreateRedOutlineFlyDestIcons: @ 0x08124BCC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4183,10 +4183,10 @@ _08124C94: .4byte sRedOutlineFlyDestinations
 _08124C98: .4byte 0x020205AC
 _08124C9C: .4byte sFlyDestIconSpriteTemplate
 _08124CA0: .4byte 0x08124CA5
-	thumb_func_end sub_08124BCC
+	thumb_func_end TryCreateRedOutlineFlyDestIcons
 
-	thumb_func_start sub_08124CA4
-sub_08124CA4: @ 0x08124CA4
+	thumb_func_start SpriteCB_FlyDestIcon
+SpriteCB_FlyDestIcon: @ 0x08124CA4
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _08124CE4
@@ -4233,10 +4233,10 @@ _08124CF6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08124CA4
+	thumb_func_end SpriteCB_FlyDestIcon
 
-	thumb_func_start sub_08124CFC
-sub_08124CFC: @ 0x08124CFC
+	thumb_func_start CB_FadeInFlyMap
+CB_FadeInFlyMap: @ 0x08124CFC
 	push {r4, lr}
 	sub sp, #4
 	ldr r4, _08124D10
@@ -4276,7 +4276,7 @@ _08124D3E:
 	bx r0
 	.align 2, 0
 _08124D48: .4byte 0x08124D4D
-	thumb_func_end sub_08124CFC
+	thumb_func_end CB_FadeInFlyMap
 
 	thumb_func_start sub_08124D4C
 sub_08124D4C: @ 0x08124D4C
@@ -4307,7 +4307,7 @@ _08124D78: @ jump table
 	.4byte _08124D96 @ case 4
 	.4byte _08124DC8 @ case 5
 _08124D90:
-	bl sub_08124910
+	bl DrawFlyDestTextWindow
 	b _08124DE0
 _08124D96:
 	ldr r4, _08124DBC

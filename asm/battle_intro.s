@@ -1946,8 +1946,8 @@ _08119802:
 	.align 2, 0
 	thumb_func_end BattleIntroSlidePartner
 
-	thumb_func_start sub_0811980C
-sub_0811980C: @ 0x0811980C
+	thumb_func_start DrawBattlerOnBg
+DrawBattlerOnBg: @ 0x0811980C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2054,7 +2054,7 @@ _081198B8:
 	.align 2, 0
 _081198DC: .4byte 0x02024178
 _081198E0: .4byte 0x02024188
-	thumb_func_end sub_0811980C
+	thumb_func_end DrawBattlerOnBg
 
 	thumb_func_start unref_sub_8119094
 unref_sub_8119094: @ 0x081198E4

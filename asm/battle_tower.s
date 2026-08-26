@@ -20,8 +20,8 @@ _08161EA0: .4byte sBattleTowerFuncs
 _08161EA4: .4byte 0x02037280
 	thumb_func_end sub_08161E88
 
-	thumb_func_start sub_08161EA8
-sub_08161EA8: @ 0x08161EA8
+	thumb_func_start InitTowerChallenge
+InitTowerChallenge: @ 0x08161EA8
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _08161F48
 	ldr r0, [r4]
@@ -107,10 +107,10 @@ _08161F58: .4byte 0x00000CDC
 _08161F5C: .4byte sWinStreakFlags
 _08161F60: .4byte 0x03005AEC
 _08161F64: .4byte 0x0203886A
-	thumb_func_end sub_08161EA8
+	thumb_func_end InitTowerChallenge
 
-	thumb_func_start sub_08161F68
-sub_08161F68: @ 0x08161F68
+	thumb_func_start GetTowerData
+GetTowerData: @ 0x08161F68
 	push {r4, r5, r6, lr}
 	ldr r5, _08161F98
 	ldr r0, [r5]
@@ -186,10 +186,10 @@ _08161FFC:
 	bx r0
 	.align 2, 0
 _08162004: .4byte 0x00000D07
-	thumb_func_end sub_08161F68
+	thumb_func_end GetTowerData
 
-	thumb_func_start sub_08162008
-sub_08162008: @ 0x08162008
+	thumb_func_start SetTowerData
+SetTowerData: @ 0x08162008
 	push {r4, r5, r6, r7, lr}
 	ldr r6, _08162038
 	ldr r0, [r6]
@@ -287,10 +287,10 @@ _081620C8:
 	bx r0
 	.align 2, 0
 _081620D0: .4byte 0x00000D07
-	thumb_func_end sub_08162008
+	thumb_func_end SetTowerData
 
-	thumb_func_start sub_081620D4
-sub_081620D4: @ 0x081620D4
+	thumb_func_start SetTowerBattleWon
+SetTowerBattleWon: @ 0x081620D4
 	push {r4, r5, lr}
 	ldr r0, _08162124
 	ldrh r1, [r0]
@@ -338,7 +338,7 @@ _08162130: .4byte 0x00000D04
 _08162134: .4byte 0x0000270E
 _08162138: .4byte 0x00000CB2
 _0816213C: .4byte 0x02037290
-	thumb_func_end sub_081620D4
+	thumb_func_end SetTowerBattleWon
 
 	thumb_func_start ChooseSpecialBattleTowerTrainer
 ChooseSpecialBattleTowerTrainer: @ 0x08162140
@@ -3298,8 +3298,8 @@ _08163830:
 _08163838: .4byte 0x02021C7C
 	thumb_func_end FrontierSpeechToString
 
-	thumb_func_start sub_0816383C
-sub_0816383C: @ 0x0816383C
+	thumb_func_start GetOpponentIntroSpeech
+GetOpponentIntroSpeech: @ 0x0816383C
 	push {lr}
 	bl SetFacilityPtrsGetLevel
 	ldr r0, _08163850
@@ -3370,7 +3370,7 @@ _081638C4:
 _081638D0:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0816383C
+	thumb_func_end GetOpponentIntroSpeech
 
 	thumb_func_start HandleSpecialTrainerBattleEnd
 HandleSpecialTrainerBattleEnd: @ 0x081638D4
@@ -3868,7 +3868,7 @@ _08163D28:
 	bl PlayMapChosenOrBattleBGM
 	movs r0, #7
 _08163D38:
-	bl sub_080B08F8
+	bl GetSpecialBattleTransition
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	bl BattleTransition_StartOnField
@@ -4180,7 +4180,7 @@ _08163FB6:
 	movs r2, #4
 	orrs r0, r2
 	strb r0, [r1]
-	bl sub_081A482C
+	bl SaveGameFrontier
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -4205,8 +4205,8 @@ BattleTowerNop2: @ 0x08164004
 	.align 2, 0
 	thumb_func_end BattleTowerNop2
 
-	thumb_func_start sub_08164008
-sub_08164008: @ 0x08164008
+	thumb_func_start GetApprenticeMultiPartnerParty
+GetApprenticeMultiPartnerParty: @ 0x08164008
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -4285,10 +4285,10 @@ _081640A0: .4byte 0x02024190
 _081640A4: .4byte 0x03005AF0
 _081640A8: .4byte 0xFFFFFE70
 _081640AC: .4byte 0x03005FD8
-	thumb_func_end sub_08164008
+	thumb_func_end GetApprenticeMultiPartnerParty
 
-	thumb_func_start sub_081640B0
-sub_081640B0: @ 0x081640B0
+	thumb_func_start GetRecordMixFriendMultiPartnerParty
+GetRecordMixFriendMultiPartnerParty: @ 0x081640B0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4420,10 +4420,10 @@ _081641B8: .4byte 0x02024190
 _081641BC: .4byte 0xFFFFFED4
 _081641C0: .4byte 0x0000076C
 _081641C4: .4byte 0x03005FD8
-	thumb_func_end sub_081640B0
+	thumb_func_end GetRecordMixFriendMultiPartnerParty
 
-	thumb_func_start sub_081641C8
-sub_081641C8: @ 0x081641C8
+	thumb_func_start LoadMultiPartnerCandidatesData
+LoadMultiPartnerCandidatesData: @ 0x081641C8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4751,7 +4751,7 @@ _08164408:
 	ldr r0, [r6]
 	adds r0, r0, r5
 	ldrh r0, [r0]
-	bl sub_08164008
+	bl GetApprenticeMultiPartnerParty
 _0816445A:
 	movs r0, #0
 	mov sl, r0
@@ -4924,7 +4924,7 @@ _08164588:
 	ldr r0, [r6]
 	adds r0, r0, r5
 	ldrh r0, [r0]
-	bl sub_081640B0
+	bl GetRecordMixFriendMultiPartnerParty
 _081645C8:
 	add sp, #0x4c
 	pop {r3, r4, r5}
@@ -4938,7 +4938,7 @@ _081645C8:
 _081645D8: .4byte 0x03005AF0
 _081645DC: .4byte 0x00000CC2
 _081645E0: .4byte 0x00000361
-	thumb_func_end sub_081641C8
+	thumb_func_end LoadMultiPartnerCandidatesData
 
 	thumb_func_start sub_081645E4
 sub_081645E4: @ 0x081645E4
@@ -5086,8 +5086,8 @@ _08164710: .4byte 0x02021C54
 _08164714: .4byte 0x082EA31C
 	thumb_func_end sub_081645E4
 
-	thumb_func_start sub_08164718
-sub_08164718: @ 0x08164718
+	thumb_func_start ShowPartnerCandidateMessage
+ShowPartnerCandidateMessage: @ 0x08164718
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5476,10 +5476,10 @@ _08164A44: .4byte 0x03005AF0
 _08164A48: .4byte 0xFFFFFE70
 _08164A4C: .4byte sPartnerApprenticeTextTables
 _08164A50: .4byte 0x02037282
-	thumb_func_end sub_08164718
+	thumb_func_end ShowPartnerCandidateMessage
 
-	thumb_func_start sub_08164A54
-sub_08164A54: @ 0x08164A54
+	thumb_func_start LoadLinkMultiOpponentsData
+LoadLinkMultiOpponentsData: @ 0x08164A54
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5748,10 +5748,10 @@ _08164C96:
 	.align 2, 0
 _08164CA4: .4byte 0x030031C4
 _08164CA8: .4byte 0x02037290
-	thumb_func_end sub_08164A54
+	thumb_func_end LoadLinkMultiOpponentsData
 
-	thumb_func_start sub_08164CAC
-sub_08164CAC: @ 0x08164CAC
+	thumb_func_start TowerTryCloseLink
+TowerTryCloseLink: @ 0x08164CAC
 	push {lr}
 	ldr r0, _08164CC0
 	ldrb r0, [r0]
@@ -5763,10 +5763,10 @@ _08164CBA:
 	bx r0
 	.align 2, 0
 _08164CC0: .4byte 0x0300319C
-	thumb_func_end sub_08164CAC
+	thumb_func_end TowerTryCloseLink
 
-	thumb_func_start sub_08164CC4
-sub_08164CC4: @ 0x08164CC4
+	thumb_func_start SetMultiPartnerGfx
+SetMultiPartnerGfx: @ 0x08164CC4
 	push {lr}
 	ldr r0, _08164CDC
 	ldr r0, [r0]
@@ -5780,10 +5780,10 @@ sub_08164CC4: @ 0x08164CC4
 	.align 2, 0
 _08164CDC: .4byte 0x03005AF0
 _08164CE0: .4byte 0x00000CD6
-	thumb_func_end sub_08164CC4
+	thumb_func_end SetMultiPartnerGfx
 
-	thumb_func_start sub_08164CE4
-sub_08164CE4: @ 0x08164CE4
+	thumb_func_start SetTowerInterviewData
+SetTowerInterviewData: @ 0x08164CE4
 	push {r4, r5, r6, lr}
 	ldr r0, _08164D70
 	bl VarGet
@@ -5865,7 +5865,7 @@ _08164D94: .4byte 0x00000BD4
 _08164D98: .4byte 0x02023D58
 _08164D9C: .4byte 0x02023FDE
 _08164DA0: .4byte 0x00000D06
-	thumb_func_end sub_08164CE4
+	thumb_func_end SetTowerInterviewData
 
 	thumb_func_start ValidateBattleTowerRecordChecksums
 ValidateBattleTowerRecordChecksums: @ 0x08164DA4

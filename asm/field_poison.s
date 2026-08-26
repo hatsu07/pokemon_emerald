@@ -202,7 +202,7 @@ _080F9F50:
 	lsls r4, r4, #0x18
 	cmp r4, #0
 	bne _080F9F76
-	bl sub_081D52F0
+	bl InTrainerHillChallenge
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080F9F80

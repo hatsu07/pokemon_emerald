@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_0812FDE0
-sub_0812FDE0: @ 0x0812FDE0
+	thumb_func_start SetContestWinnerForPainting
+SetContestWinnerForPainting: @ 0x0812FDE0
 	push {r4, r5, r6, r7, lr}
 	ldr r3, _0812FE10
 	ldr r4, _0812FE14
@@ -34,7 +34,7 @@ _0812FE14: .4byte 0x02039BFC
 _0812FE18: .4byte 0x03005AEC
 _0812FE1C: .4byte 0x02039BDC
 _0812FE20: .4byte 0x00002E90
-	thumb_func_end sub_0812FDE0
+	thumb_func_end SetContestWinnerForPainting
 
 	thumb_func_start CB2_ContestPainting
 CB2_ContestPainting: @ 0x0812FE24
@@ -637,8 +637,8 @@ VBlankCB_ContestPainting: @ 0x08130328
 	.align 2, 0
 	thumb_func_end VBlankCB_ContestPainting
 
-	thumb_func_start sub_08130340
-sub_08130340: @ 0x08130340
+	thumb_func_start InitContestMonPixels
+InitContestMonPixels: @ 0x08130340
 	push {r4, r5, r6, r7, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x10
@@ -704,7 +704,7 @@ _081303C4:
 _081303CC: .4byte 0x082D6148
 _081303D0: .4byte 0x02024178
 _081303D4: .4byte 0x03005ED0
-	thumb_func_end sub_08130340
+	thumb_func_end InitContestMonPixels
 
 	thumb_func_start _InitContestMonPixels
 _InitContestMonPixels: @ 0x081303D8
@@ -806,8 +806,8 @@ _08130450:
 	bx r0
 	thumb_func_end _InitContestMonPixels
 
-	thumb_func_start sub_08130488
-sub_08130488: @ 0x08130488
+	thumb_func_start LoadContestPaintingFrame
+LoadContestPaintingFrame: @ 0x08130488
 	push {r4, r5, r6, r7, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -1073,10 +1073,10 @@ _081306CE:
 _081306D4: .4byte gContestPaintingData_0858C050
 _081306D8: .4byte 0x0858EBB4
 _081306DC: .4byte 0x06006000
-	thumb_func_end sub_08130488
+	thumb_func_end LoadContestPaintingFrame
 
-	thumb_func_start sub_081306E0
-sub_081306E0: @ 0x081306E0
+	thumb_func_start InitPaintingMonOamData
+InitPaintingMonOamData: @ 0x081306E0
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1107,7 +1107,7 @@ _08130714: .4byte 0x03002360
 _08130718: .4byte 0x0858F640
 _0813071C: .4byte 0xFFFFFC00
 _08130720: .4byte 0xFFFFFE00
-	thumb_func_end sub_081306E0
+	thumb_func_end InitPaintingMonOamData
 
 	thumb_func_start sub_08130724
 sub_08130724: @ 0x08130724
@@ -1167,8 +1167,8 @@ _0813078A:
 	.align 2, 0
 	thumb_func_end sub_08130724
 
-	thumb_func_start sub_08130790
-sub_08130790: @ 0x08130790
+	thumb_func_start AllocPaintingResources
+AllocPaintingResources: @ 0x08130790
 	push {r4, lr}
 	ldr r4, _081307B0
 	movs r0, #0x80
@@ -1186,7 +1186,7 @@ sub_08130790: @ 0x08130790
 	.align 2, 0
 _081307B0: .4byte 0x03005F04
 _081307B4: .4byte 0x03005ED0
-	thumb_func_end sub_08130790
+	thumb_func_end AllocPaintingResources
 
 	thumb_func_start sub_081307B8
 sub_081307B8: @ 0x081307B8
@@ -1279,7 +1279,7 @@ _0813089E:
 	adds r0, r4, #0
 	bl sub_08124F14
 	adds r0, r4, #0
-	bl sub_0812618C
+	bl ApplyImageProcessingQuantization
 	adds r0, r4, #0
 	bl ConvertImageProcessingToGBA
 	ldr r0, _081308D8
@@ -1306,22 +1306,22 @@ sub_081308DC: @ 0x081308DC
 	lsrs r4, r4, #0x18
 	lsls r5, r5, #0x18
 	lsrs r5, r5, #0x18
-	bl sub_08130790
+	bl AllocPaintingResources
 	ldr r0, _0813091C
 	ldr r0, [r0]
 	ldrh r0, [r0, #8]
 	movs r1, #0
-	bl sub_08130340
+	bl InitContestMonPixels
 	adds r0, r4, #0
 	bl sub_08130724
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	bl sub_081307B8
 	adds r0, r4, #0
-	bl sub_081306E0
+	bl InitPaintingMonOamData
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_08130488
+	bl LoadContestPaintingFrame
 	pop {r4, r5}
 	pop {r0}
 	bx r0

@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x084E4E1C: faraway_island.s: sub_081D4110
+	@ pret/pokeemerald-jp direct xref for 0x084E4E1C: faraway_island.s: SetMewAboveGrass
 	.globl gFarawayIslandData_084E4E1C
 gFarawayIslandData_084E4E1C:
 	@ analyzed canonical ROM range 0x084E4E1C-0x084E5B2F

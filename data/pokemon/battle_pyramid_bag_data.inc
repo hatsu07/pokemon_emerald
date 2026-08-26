@@ -111,42 +111,42 @@ sSpriteTemplate_085EF824: @ 0x085EF824
 	.4byte GetMenuHandlerCallback
 	.4byte OpenPokenavMenuInitial
 	.4byte CreateMenuHandlerLoopedTask
-	.4byte sub_081C916C
+	.4byte IsMenuHandlerLoopedTaskActive
 	.4byte FreeMenuHandlerSubstruct1
 	.4byte FreeMenuHandlerSubstruct2
 	.4byte PokenavCallback_Init_MainMenuCursorOnMap
 	.4byte GetMenuHandlerCallback
 	.4byte OpenPokenavMenuNotInitial
 	.4byte CreateMenuHandlerLoopedTask
-	.4byte sub_081C916C
+	.4byte IsMenuHandlerLoopedTaskActive
 	.4byte FreeMenuHandlerSubstruct1
 	.4byte FreeMenuHandlerSubstruct2
 	.4byte PokenavCallback_Init_ConditionMenu
 	.4byte GetMenuHandlerCallback
 	.4byte OpenPokenavMenuNotInitial
 	.4byte CreateMenuHandlerLoopedTask
-	.4byte sub_081C916C
+	.4byte IsMenuHandlerLoopedTaskActive
 	.4byte FreeMenuHandlerSubstruct1
 	.4byte FreeMenuHandlerSubstruct2
 	.4byte PokenavCallback_Init_ConditionSearchMenu
 	.4byte GetMenuHandlerCallback
 	.4byte OpenPokenavMenuNotInitial
 	.4byte CreateMenuHandlerLoopedTask
-	.4byte sub_081C916C
+	.4byte IsMenuHandlerLoopedTaskActive
 	.4byte FreeMenuHandlerSubstruct1
 	.4byte FreeMenuHandlerSubstruct2
 	.4byte PokenavCallback_Init_MainMenuCursorOnMatchCall
 	.4byte GetMenuHandlerCallback
 	.4byte OpenPokenavMenuNotInitial
 	.4byte CreateMenuHandlerLoopedTask
-	.4byte sub_081C916C
+	.4byte IsMenuHandlerLoopedTaskActive
 	.4byte FreeMenuHandlerSubstruct1
 	.4byte FreeMenuHandlerSubstruct2
 	.4byte PokenavCallback_Init_MainMenuCursorOnRibbons
 	.4byte GetMenuHandlerCallback
 	.4byte OpenPokenavMenuNotInitial
 	.4byte CreateMenuHandlerLoopedTask
-	.4byte sub_081C916C
+	.4byte IsMenuHandlerLoopedTaskActive
 	.4byte FreeMenuHandlerSubstruct1
 	.4byte FreeMenuHandlerSubstruct2
 	.4byte sub_081CBC28
@@ -188,7 +188,7 @@ sSpriteTemplate_085EF824: @ 0x085EF824
 	.4byte GetMatchCallCallback
 	.4byte OpenMatchCall
 	.4byte CreateMatchCallLoopedTask
-	.4byte sub_081CAA70
+	.4byte IsMatchCallLoopedTaskActive
 	.4byte FreeMatchCallSubstruct1
 	.4byte FreeMatchCallSubstruct2
 	.4byte sub_081CF090
@@ -198,11 +198,11 @@ sSpriteTemplate_085EF824: @ 0x085EF824
 	.4byte sub_081CF544
 	.4byte sub_081CF11C
 	.4byte sub_081CF56C
-	.4byte sub_081CFB00
+	.4byte PokenavCallback_Init_RibbonsSummaryMenu
 	.4byte GetRibbonsSummaryMenuCallback
 	.4byte OpenRibbonsSummaryMenu
 	.4byte CreateRibbonsSummaryLoopedTask
-	.4byte sub_081D0090
+	.4byte IsRibbonsSummaryLoopedTaskActive
 	.4byte FreeRibbonsSummaryScreen1
 	.4byte FreeRibbonsSummaryScreen2
 	.4byte sub_081CF0D8

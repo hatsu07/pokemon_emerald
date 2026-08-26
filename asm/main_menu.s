@@ -2327,7 +2327,7 @@ _080306B0:
 	bl LoadMessageBoxGfx
 	movs r0, #0
 	movs r1, #1
-	bl sub_0803213C
+	bl NewGameBirchSpeech_ShowDialogueWindow
 	movs r0, #0
 	bl PutWindowTilemap
 	movs r0, #0
@@ -5642,8 +5642,8 @@ CreateYesNoMenuParameterized: @ 0x080320C4
 	bx r0
 	thumb_func_end CreateYesNoMenuParameterized
 
-	thumb_func_start sub_0803213C
-sub_0803213C: @ 0x0803213C
+	thumb_func_start NewGameBirchSpeech_ShowDialogueWindow
+NewGameBirchSpeech_ShowDialogueWindow: @ 0x0803213C
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -5669,7 +5669,7 @@ _0803216A:
 	bx r0
 	.align 2, 0
 _08032170: .4byte 0x08032175
-	thumb_func_end sub_0803213C
+	thumb_func_end NewGameBirchSpeech_ShowDialogueWindow
 
 	thumb_func_start sub_08032174
 sub_08032174: @ 0x08032174
@@ -6064,7 +6064,7 @@ Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox: @ 0x080324B4
 	bgt _080324DC
 	movs r0, #0
 	movs r1, #1
-	bl sub_0803213C
+	bl NewGameBirchSpeech_ShowDialogueWindow
 	ldr r0, _080324E8
 	str r0, [r4]
 _080324DC:

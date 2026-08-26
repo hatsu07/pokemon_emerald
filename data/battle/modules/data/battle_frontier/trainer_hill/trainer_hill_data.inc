@@ -221,7 +221,7 @@ sText_DexNav_NoInfo: @ 0x085FB961
 	.error "sText_DexNav_NoInfo must retain its original byte length"
 	.endif
 	.space 0x2, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085FB96C: trainer_hill.s: sub_081D56F0
+	@ pret/pokeemerald-jp direct xref for 0x085FB96C: trainer_hill.s: LoadTrainerHillObjectEventTemplates
 	@ Priority B: Trainer Hill runtime template, next-floor map numbers, and party slots.
 	@ The former B984 values were accidental constant-name collisions, not abilities/gender/CPSR.
 	.set TRAINER_HILL_TEMPLATE_GFX_RIVAL_BRENDAN_NORMAL, 0x64 @ OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL

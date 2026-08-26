@@ -413,7 +413,7 @@ gGiftRibbonDescriptionPart2_LoveForPokemon: @ 0x085F6280
 	.if (. - gGiftRibbonDescriptionPart2_LoveForPokemon) != 0xc
 	.error "gGiftRibbonDescriptionPart2_LoveForPokemon must retain its original byte length"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085F628C: pokenav_unk_10.s: sub_081D05AC
+	@ pret/pokeemerald-jp direct xref for 0x085F628C: pokenav_unk_10.s: PrintRibbonNameAndDescription
 	.globl gPokenavUnk10Data_085F628C
 gPokenavUnk10Data_085F628C: @ 0x085F628C
 	@ confirmed contiguous ROM pointer table: 128 entries from this address
@@ -548,7 +548,7 @@ sPointerTable_085F628C:
 	.4byte gGiftRibbonDescriptionPart2_LovedPokemon @ +0x1F4
 	.4byte gGiftRibbonDescriptionPart1_LoveForPokemon @ +0x1F8
 	.4byte gGiftRibbonDescriptionPart2_LoveForPokemon @ +0x1FC
-	@ pret/pokeemerald-jp direct xref for 0x085F648C: pokenav_unk_10.s: sub_081D011C
+	@ pret/pokeemerald-jp direct xref for 0x085F648C: pokenav_unk_10.s: LoopedTask_OpenRibbonsSummaryMenu
 	.globl gPokenavUnk10Data_085F648C
 gPokenavUnk10Data_085F648C: @ 0x085F648C
 	@ analyzed canonical ROM range 0x085F648C-0x085F64AB
@@ -570,7 +570,7 @@ gPokenavRibbonsSummaryBg_Tilemap:
 	.if (. - gPokenavRibbonsSummaryBg_Tilemap) != 0xCC
 	.error "gPokenavRibbonsSummaryBg_Tilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085F6674: pokenav_unk_10.s: sub_081D011C
+	@ pret/pokeemerald-jp direct xref for 0x085F6674: pokenav_unk_10.s: LoopedTask_OpenRibbonsSummaryMenu
 	.globl gPokenavUnk10Data_085F6674
 gPokenavUnk10Data_085F6674: @ 0x085F6674
 	@ analyzed canonical ROM range 0x085F6674-0x085F6713
@@ -586,7 +586,7 @@ gPokenavUnk10Data_085F6674: @ 0x085F6674
 	.byte 0x4D, 0x2B, 0xD6, 0x3B, 0x73, 0x56, 0x7B, 0x67, 0x00, 0x00, 0x31, 0x6A, 0xB2, 0x29, 0xB9, 0x32
 	.byte 0x18, 0x7B, 0x29, 0x29, 0x31, 0x4E, 0x7B, 0x73, 0xFF, 0x7F, 0xDE, 0x33, 0x18, 0x33, 0x73, 0x12
 	.byte 0x98, 0x22, 0x7F, 0x23, 0xF7, 0x1E, 0xBD, 0x23, 0x00, 0x00, 0x7D, 0x21, 0x2B, 0x72, 0xAB, 0x7E
-	@ pret/pokeemerald-jp direct xref for 0x085F6714: pokenav_unk_10.s: sub_081D011C
+	@ pret/pokeemerald-jp direct xref for 0x085F6714: pokenav_unk_10.s: LoopedTask_OpenRibbonsSummaryMenu
 	.globl gPokenavUnk10Data_085F6714
 gPokenavUnk10Data_085F6714: @ 0x085F6714
 	@ analyzed canonical ROM range 0x085F6714-0x085F6733
@@ -594,7 +594,7 @@ gPokenavUnk10Data_085F6714: @ 0x085F6714
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x00, 0x03, 0x3F, 0x6F, 0x00, 0x00, 0x39, 0x67, 0x00, 0x00, 0x65, 0x7F, 0x60, 0x55, 0x9F, 0x66
 	.byte 0x72, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F6734: pokenav_unk_10.s: sub_081D011C
+	@ pret/pokeemerald-jp direct xref for 0x085F6734: pokenav_unk_10.s: LoopedTask_OpenRibbonsSummaryMenu
 .globl sRibbonIconsSmall_Gfx
 sRibbonIconsSmall_Gfx: @ 0x085F6734
 	@ confirmed GBA LZ77 stream: compressed=0x1C5, decompressed=0x300
@@ -607,7 +607,7 @@ sRibbonIconsSmall_Gfx: @ 0x085F6734
 gLz77Asset_085F68FC: @ 0x085F68FC
 	.incbin "build/assets/lz77_raw/085F68FC.bin.lz"
 	.byte 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F7214: pokenav_unk_10.s: sub_081D011C
+	@ pret/pokeemerald-jp direct xref for 0x085F7214: pokenav_unk_10.s: LoopedTask_OpenRibbonsSummaryMenu
 	.globl gPokenavUnk10Data_085F7214
 gPokenavUnk10Data_085F7214: @ 0x085F7214
 	@ analyzed canonical ROM range 0x085F7214-0x085F721B
@@ -619,7 +619,7 @@ gPokenavUnk10Data_085F7214: @ 0x085F7214
 	.4byte LoopedTask_ExpandSelectedRibbon
 	.4byte LoopedTask_MoveRibbonsCursorExpanded
 	.4byte LoopedTask_ShrinkExpandedRibbon
-	.4byte sub_081D0304
+	.4byte LoopedTask_ExitRibbonsSummaryMenu
 	@ pret/pokeemerald-jp direct xref for 0x085F7234: pokenav_unk_10.s: AddRibbonCountWindow
 	.globl gPokenavUnk10Data_085F7234
 gPokenavUnk10Data_085F7234: @ 0x085F7234
@@ -627,7 +627,7 @@ gPokenavUnk10Data_085F7234: @ 0x085F7234
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0C02, 0x100D, 0x0104, 0x0014
-	@ pret/pokeemerald-jp direct xref for 0x085F723C: pokenav_unk_10.s: sub_081D0534, sub_081D05AC
+	@ pret/pokeemerald-jp direct xref for 0x085F723C: pokenav_unk_10.s: PrintCurrentMonRibbonCount, PrintRibbonNameAndDescription
 	.globl gPokenavUnk10Data_085F723C
 gPokenavUnk10Data_085F723C: @ 0x085F723C
 	@ analyzed canonical ROM range 0x085F723C-0x085F723F
@@ -662,14 +662,14 @@ gPokenavUnk10Data_085F7258: @ 0x085F7258
 	.2byte 0x0004, 0x0004, 0x0005, 0x0000, 0x0006, 0x0000, 0x0007, 0x0001
 	.2byte 0x0008, 0x0002, 0x0009, 0x0001, 0x0009, 0x0003, 0x0009, 0x0004
 	.2byte 0x000A, 0x0003, 0x000A, 0x0004, 0x000B, 0x0000, 0x000B, 0x0001
-	@ pret/pokeemerald-jp direct xref for 0x085F72D8: pokenav_unk_10.s: sub_081D0B18
+	@ pret/pokeemerald-jp direct xref for 0x085F72D8: pokenav_unk_10.s: CreateBigRibbonSprite
 	.globl gPokenavUnk10Data_085F72D8
 gPokenavUnk10Data_085F72D8: @ 0x085F72D8
 	@ analyzed canonical ROM range 0x085F72D8-0x085F72DF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0xFC, 0x68, 0x5F, 0x08, 0x00, 0x18, 0x09, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F72E0: pokenav_unk_10.s: sub_081D0B18
+	@ pret/pokeemerald-jp direct xref for 0x085F72E0: pokenav_unk_10.s: CreateBigRibbonSprite
 	.globl gPokenavUnk10Data_085F72E0
 gPokenavUnk10Data_085F72E0: @ 0x085F72E0
 	@ analyzed canonical ROM range 0x085F72E0-0x085F7363
@@ -684,7 +684,7 @@ gPokenavUnk10Data_085F72E0: @ 0x085F72E0
 	.2byte 0x0100, 0x0100, 0x0000, 0x0000, 0xFFE0, 0xFFE0, 0x0400, 0x0000
 	.2byte 0x7FFF, 0x0000, 0x0000, 0x0000, 0x7318, 0x085F, 0x7328, 0x085F
 	.2byte 0x7340, 0x085F
-	@ pret/pokeemerald-jp direct xref for 0x085F7364: pokenav_unk_10.s: sub_081D0B18
+	@ pret/pokeemerald-jp direct xref for 0x085F7364: pokenav_unk_10.s: CreateBigRibbonSprite
 	.globl gPokenavUnk10Data_085F7364
 gPokenavUnk10Data_085F7364: @ 0x085F7364
 	@ analyzed canonical ROM range 0x085F7364-0x085F737B

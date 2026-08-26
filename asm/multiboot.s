@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_081BA3A8
-sub_081BA3A8: @ 0x081BA3A8
+	thumb_func_start MultiBootMain
+MultiBootMain: @ 0x081BA3A8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -52,7 +52,7 @@ _081BA3FC:
 	cmp r0, #0xdf
 	bls _081BA44E
 	adds r0, r7, #0
-	bl sub_081BA8E0
+	bl MultiBootHandShake
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _081BA410
@@ -197,7 +197,7 @@ _081BA504:
 	cmp r0, r2
 	beq _081BA526
 	adds r0, r7, #0
-	bl sub_081BA7E4
+	bl MultiBootStartProbe
 	b _081BA52E
 	.align 2, 0
 _081BA51C: .4byte 0x04000120
@@ -349,7 +349,7 @@ _081BA62E:
 	adds r0, r2, #0
 	orrs r1, r0
 	adds r0, r7, #0
-	bl sub_081BA798
+	bl MultiBootSend
 	b _081BA788
 	.align 2, 0
 _081BA63C: .4byte 0x03001298
@@ -376,7 +376,7 @@ _081BA64E:
 	orrs r3, r0
 	adds r0, r7, #0
 	adds r1, r3, #0
-	bl sub_081BA798
+	bl MultiBootSend
 	b _081BA788
 _081BA672:
 	movs r5, #3
@@ -504,7 +504,7 @@ _081BA74E:
 	ldrb r1, [r0]
 	orrs r1, r2
 	adds r0, r7, #0
-	bl sub_081BA798
+	bl MultiBootSend
 	adds r5, r0, #0
 	cmp r5, #0
 	bne _081BA788
@@ -532,10 +532,10 @@ _081BA788:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081BA3A8
+	thumb_func_end MultiBootMain
 
-	thumb_func_start sub_081BA798
-sub_081BA798: @ 0x081BA798
+	thumb_func_start MultiBootSend
+MultiBootSend: @ 0x081BA798
 	push {r4, lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x10
@@ -572,10 +572,10 @@ _081BA7DC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081BA798
+	thumb_func_end MultiBootSend
 
-	thumb_func_start sub_081BA7E4
-sub_081BA7E4: @ 0x081BA7E4
+	thumb_func_start MultiBootStartProbe
+MultiBootStartProbe: @ 0x081BA7E4
 	push {lr}
 	adds r1, r0, #0
 	ldrb r0, [r1, #0x18]
@@ -595,10 +595,10 @@ _081BA802:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081BA7E4
+	thumb_func_end MultiBootStartProbe
 
-	thumb_func_start sub_081BA808
-sub_081BA808: @ 0x081BA808
+	thumb_func_start MultiBootStartMaster
+MultiBootStartMaster: @ 0x081BA808
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -695,7 +695,7 @@ _081BA8C4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081BA808
+	thumb_func_end MultiBootStartMaster
 
 	thumb_func_start MultiBootCheckComplete
 MultiBootCheckComplete: @ 0x081BA8CC
@@ -713,8 +713,8 @@ _081BA8DA:
 	.align 2, 0
 	thumb_func_end MultiBootCheckComplete
 
-	thumb_func_start sub_081BA8E0
-sub_081BA8E0: @ 0x081BA8E0
+	thumb_func_start MultiBootHandShake
+MultiBootHandShake: @ 0x081BA8E0
 	push {r4, r5, r6, lr}
 	adds r3, r0, #0
 	ldrb r0, [r3, #0x18]
@@ -786,7 +786,7 @@ _081BA95C:
 	ldrh r1, [r3]
 _081BA95E:
 	adds r0, r3, #0
-	bl sub_081BA798
+	bl MultiBootSend
 	b _081BA9C4
 	.align 2, 0
 _081BA968: .4byte 0x04000126
@@ -841,7 +841,7 @@ _081BA9C4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081BA8E0
+	thumb_func_end MultiBootHandShake
 
 	thumb_func_start MultiBootWaitCycles
 MultiBootWaitCycles: @ 0x081BA9CC

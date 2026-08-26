@@ -3,15 +3,15 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_08034AAC
-sub_08034AAC: @ 0x08034AAC
+	thumb_func_start DigitObjUtil_Init
+DigitObjUtil_Init: @ 0x08034AAC
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldr r5, _08034ACC
 	ldr r0, [r5]
 	cmp r0, #0
 	beq _08034ABC
-	bl sub_08034B20
+	bl DigitObjUtil_Free
 _08034ABC:
 	movs r0, #8
 	bl Alloc
@@ -65,10 +65,10 @@ _08034B18:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08034AAC
+	thumb_func_end DigitObjUtil_Init
 
-	thumb_func_start sub_08034B20
-sub_08034B20: @ 0x08034B20
+	thumb_func_start DigitObjUtil_Free
+DigitObjUtil_Free: @ 0x08034B20
 	push {r4, r5, lr}
 	ldr r2, _08034B68
 	ldr r1, [r2]
@@ -84,7 +84,7 @@ sub_08034B20: @ 0x08034B20
 	adds r5, r2, #0
 _08034B3A:
 	adds r0, r4, #0
-	bl sub_08035234
+	bl DigitObjUtil_DeletePrinter
 	adds r4, #1
 	ldr r0, [r5]
 	ldr r0, [r0]
@@ -107,10 +107,10 @@ _08034B60:
 	bx r0
 	.align 2, 0
 _08034B68: .4byte 0x02022AC4
-	thumb_func_end sub_08034B20
+	thumb_func_end DigitObjUtil_Free
 
-	thumb_func_start sub_08034B6C
-sub_08034B6C: @ 0x08034B6C
+	thumb_func_start DigitObjUtil_CreatePrinter
+DigitObjUtil_CreatePrinter: @ 0x08034B6C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -135,7 +135,7 @@ sub_08034B6C: @ 0x08034B6C
 	cmp r0, #0
 	bne _08034C2C
 	ldrb r0, [r5, #1]
-	bl sub_08035370
+	bl GetFirstOamId
 	ldr r1, [r6]
 	ldr r1, [r1, #4]
 	adds r1, r4, r1
@@ -335,10 +335,10 @@ _08034D22:
 	lsls r1, r1, #2
 	ldr r0, [r0, #4]
 	adds r0, r0, r1
-	bl sub_08034D54
+	bl CopyWorkToOam
 	mov r0, r8
 	mov r1, sl
-	bl sub_08034E9C
+	bl DigitObjUtil_PrintNumOn
 	movs r0, #1
 _08034D40:
 	add sp, #8
@@ -351,10 +351,10 @@ _08034D40:
 	bx r1
 	.align 2, 0
 _08034D50: .4byte 0x02022AC4
-	thumb_func_end sub_08034B6C
+	thumb_func_end DigitObjUtil_CreatePrinter
 
-	thumb_func_start sub_08034D54
-sub_08034D54: @ 0x08034D54
+	thumb_func_start CopyWorkToOam
+CopyWorkToOam: @ 0x08034D54
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -515,10 +515,10 @@ _08034E8C: .4byte 0x000001FF
 _08034E90: .4byte 0xFFFFFE00
 _08034E94: .4byte 0x000003FF
 _08034E98: .4byte 0xFFFFFC00
-	thumb_func_end sub_08034D54
+	thumb_func_end CopyWorkToOam
 
-	thumb_func_start sub_08034E9C
-sub_08034E9C: @ 0x08034E9C
+	thumb_func_start DigitObjUtil_PrintNumOn
+DigitObjUtil_PrintNumOn: @ 0x08034E9C
 	push {r4, r5, r6, lr}
 	adds r3, r0, #0
 	adds r4, r1, #0
@@ -561,24 +561,24 @@ _08034ED2:
 	beq _08034EFA
 _08034EEA:
 	adds r1, r4, #0
-	bl sub_08034F08
+	bl DrawNumObjsLeadingZeros
 	b _08034F00
 _08034EF2:
 	adds r1, r4, #0
-	bl sub_08034FBC
+	bl DrawNumObjsMinusInFront
 	b _08034F00
 _08034EFA:
 	adds r1, r4, #0
-	bl sub_08035118
+	bl DrawNumObjsMinusInBack
 _08034F00:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08034E9C
+	thumb_func_end DigitObjUtil_PrintNumOn
 
-	thumb_func_start sub_08034F08
-sub_08034F08: @ 0x08034F08
+	thumb_func_start DrawNumObjsLeadingZeros
+DrawNumObjsLeadingZeros: @ 0x08034F08
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -668,10 +668,10 @@ _08034FAC:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08034F08
+	thumb_func_end DrawNumObjsLeadingZeros
 
-	thumb_func_start sub_08034FBC
-sub_08034FBC: @ 0x08034FBC
+	thumb_func_start DrawNumObjsMinusInFront
+DrawNumObjsMinusInFront: @ 0x08034FBC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -843,10 +843,10 @@ _08035106:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08034FBC
+	thumb_func_end DrawNumObjsMinusInFront
 
-	thumb_func_start sub_08035118
-sub_08035118: @ 0x08035118
+	thumb_func_start DrawNumObjsMinusInBack
+DrawNumObjsMinusInBack: @ 0x08035118
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -992,10 +992,10 @@ _0803521E:
 	bx r0
 	.align 2, 0
 _08035230: .4byte 0x03002360
-	thumb_func_end sub_08035118
+	thumb_func_end DrawNumObjsMinusInBack
 
-	thumb_func_start sub_08035234
-sub_08035234: @ 0x08035234
+	thumb_func_start DigitObjUtil_DeletePrinter
+DigitObjUtil_DeletePrinter: @ 0x08035234
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldr r0, _080352CC
@@ -1076,10 +1076,10 @@ _080352C6:
 	.align 2, 0
 _080352CC: .4byte 0x02022AC4
 _080352D0: .4byte 0x03002360
-	thumb_func_end sub_08035234
+	thumb_func_end DigitObjUtil_DeletePrinter
 
-	thumb_func_start sub_080352D4
-sub_080352D4: @ 0x080352D4
+	thumb_func_start DigitObjUtil_HideOrShow
+DigitObjUtil_HideOrShow: @ 0x080352D4
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -1153,17 +1153,17 @@ _08035352:
 	adds r0, r0, r1
 	ldr r1, [r0, #0x18]
 	adds r0, r4, #0
-	bl sub_08034E9C
+	bl DigitObjUtil_PrintNumOn
 _08035364:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _0803536C: .4byte 0x03002360
-	thumb_func_end sub_080352D4
+	thumb_func_end DigitObjUtil_HideOrShow
 
-	thumb_func_start sub_08035370
-sub_08035370: @ 0x08035370
+	thumb_func_start GetFirstOamId
+GetFirstOamId: @ 0x08035370
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1214,7 +1214,7 @@ _080353C2:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08035370
+	thumb_func_end GetFirstOamId
 
 	thumb_func_start SharesTileWithAnyActive
 SharesTileWithAnyActive: @ 0x080353C8
@@ -1312,8 +1312,8 @@ sub_08035450: @ 0x08035450
 _0803545C: .4byte 0x082D2A58
 	thumb_func_end sub_08035450
 
-	thumb_func_start sub_08035460
-sub_08035460: @ 0x08035460
+	thumb_func_start UnusedBattleInit
+UnusedBattleInit: @ 0x08035460
 	push {lr}
 	bl ResetSpriteData
 	ldr r0, _08035494
@@ -1341,7 +1341,7 @@ sub_08035460: @ 0x08035460
 _08035494: .4byte 0x082EBAE0
 _08035498: .4byte 0x020205AC
 _0803549C: .4byte 0x080354A1
-	thumb_func_end sub_08035460
+	thumb_func_end UnusedBattleInit
 
 	thumb_func_start sub_080354A0
 sub_080354A0: @ 0x080354A0

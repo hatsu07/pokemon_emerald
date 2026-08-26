@@ -168,7 +168,7 @@ sPointerTable_085E1418:
 	.2byte 0x013D, 0x014C, 0x0103, 0x0107, 0x0122, 0x009C, 0x00D5, 0x00A8
 	.2byte 0x00D3, 0x011D, 0x0121, 0x013B, 0x000F, 0x0013, 0x0039, 0x0046
 	.2byte 0x0094, 0x00F9, 0x007F, 0x0123
-	@ pret/pokeemerald-jp direct xref for 0x085E14C0: party_menu.s: HandleMenuInput, sub_081B2E34
+	@ pret/pokeemerald-jp direct xref for 0x085E14C0: party_menu.s: HandleMenuInput, DisplaySelectionWindow
 	.globl gPartyMenuData_085E14C0
 gPartyMenuData_085E14C0: @ 0x085E14C0
 	@ confirmed contiguous ROM pointer table: 66 entries from this address

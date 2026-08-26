@@ -9,7 +9,7 @@ gText_NumPlayerLink: @ 0x0852B230
 	.space 0xa - (. - gText_NumPlayerLink)
 	.endif
 	.space 0x2, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x0852B23C: cable_club.s: sub_080B1F10
+	@ pret/pokeemerald-jp direct xref for 0x0852B23C: cable_club.s: Task_LinkupStart
 	.globl gCableClubData_0852B23C
 gCableClubData_0852B23C: @ 0x0852B23C
 	@ analyzed canonical ROM range 0x0852B23C-0x0852B23E

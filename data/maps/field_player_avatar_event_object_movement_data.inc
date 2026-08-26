@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x0846FA13: field_player_avatar.s: sub_0808CB6C, sub_0808CCFC
+	@ pret/pokeemerald-jp direct xref for 0x0846FA13: field_player_avatar.s: Task_DoPlayerSpinEntrance, sub_0808CCFC
 	.globl gFieldPlayerAvatarData_0846FA13
 gFieldPlayerAvatarData_0846FA13: @ 0x0846FA13
 	@ analyzed canonical ROM range 0x0846FA13-0x0846FA17

@@ -18,7 +18,7 @@ sub_080FA43C: @ 0x080FA43C
 	ldr r0, _080FA460
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080FA4B4
+	bl CreateComputerScreenEffectTask
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -41,7 +41,7 @@ sub_080FA464: @ 0x080FA464
 	ldr r0, _080FA488
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080FA4B4
+	bl CreateComputerScreenEffectTask
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -75,8 +75,8 @@ FldEffPoison_IsActive: @ 0x080FA4A0
 _080FA4B0: .4byte 0x080FA66D
 	thumb_func_end FldEffPoison_IsActive
 
-	thumb_func_start sub_080FA4B4
-sub_080FA4B4: @ 0x080FA4B4
+	thumb_func_start CreateComputerScreenEffectTask
+CreateComputerScreenEffectTask: @ 0x080FA4B4
 	push {r4, r5, lr}
 	lsls r1, r1, #0x10
 	lsrs r4, r1, #0x10
@@ -115,10 +115,10 @@ _080FA4EC:
 	bx r0
 	.align 2, 0
 _080FA4FC: .4byte 0x03005B60
-	thumb_func_end sub_080FA4B4
+	thumb_func_end CreateComputerScreenEffectTask
 
-	thumb_func_start sub_080FA500
-sub_080FA500: @ 0x080FA500
+	thumb_func_start Task_ComputerScreenOpenEffect
+Task_ComputerScreenOpenEffect: @ 0x080FA500
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -295,10 +295,10 @@ _080FA664:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080FA500
+	thumb_func_end Task_ComputerScreenOpenEffect
 
-	thumb_func_start sub_080FA66C
-sub_080FA66C: @ 0x080FA66C
+	thumb_func_start Task_ComputerScreenCloseEffect
+Task_ComputerScreenCloseEffect: @ 0x080FA66C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -472,7 +472,7 @@ _080FA7C4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080FA66C
+	thumb_func_end Task_ComputerScreenCloseEffect
 
 	thumb_func_start SetCurrentSecretBase
 SetCurrentSecretBase: @ 0x080FA7CC

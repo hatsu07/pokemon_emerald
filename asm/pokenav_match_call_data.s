@@ -591,7 +591,7 @@ MatchCall_GetMessage_Type1: @ 0x081D0FF8
 _081D100C:
 	ldr r0, [r3, #0x10]
 	ldrh r1, [r3, #4]
-	bl sub_081D109C
+	bl MatchCall_BufferCallMessageTextByRematchTeam
 _081D1014:
 	pop {r0}
 	bx r0
@@ -619,7 +619,7 @@ MatchCall_GetMessage_Type4: @ 0x081D1024
 MatchCall_GetMessage_Type3: @ 0x081D1030
 	push {lr}
 	adds r0, r1, #0
-	bl sub_08196C74
+	bl BufferPokedexRatingForMatchCall
 	pop {r0}
 	bx r0
 	thumb_func_end MatchCall_GetMessage_Type3
@@ -677,8 +677,8 @@ _081D1086:
 _081D1098: .4byte 0x0000FFFF
 	thumb_func_end sub_081D103C
 
-	thumb_func_start sub_081D109C
-sub_081D109C: @ 0x081D109C
+	thumb_func_start MatchCall_BufferCallMessageTextByRematchTeam
+MatchCall_BufferCallMessageTextByRematchTeam: @ 0x081D109C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -789,7 +789,7 @@ _081D115C:
 _081D116C: .4byte 0x00000864
 _081D1170: .4byte 0x03005AEC
 _081D1174: .4byte 0x000009CA
-	thumb_func_end sub_081D109C
+	thumb_func_end MatchCall_BufferCallMessageTextByRematchTeam
 
 	thumb_func_start MatchCall_GetNameAndDesc
 MatchCall_GetNameAndDesc: @ 0x081D1178

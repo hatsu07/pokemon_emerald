@@ -781,7 +781,7 @@ _080D7530:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080D75CA
-	bl sub_0800A8D4
+	bl SetLinkStandbyCallback
 	ldr r0, _080D7550
 	adds r1, r6, r5
 	lsls r1, r1, #3
@@ -1499,8 +1499,8 @@ _080D7B60: .4byte 0x02022ADC
 _080D7B64: .4byte 0x02022ADE
 	thumb_func_end vblank_cb_battle
 
-	thumb_func_start sub_080D7B68
-sub_080D7B68: @ 0x080D7B68
+	thumb_func_start Task_DisplayAppealNumberText
+Task_DisplayAppealNumberText: @ 0x080D7B68
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1598,10 +1598,10 @@ _080D7C46:
 	bx r0
 	.align 2, 0
 _080D7C4C: .4byte 0x080D7C51
-	thumb_func_end sub_080D7B68
+	thumb_func_end Task_DisplayAppealNumberText
 
-	thumb_func_start sub_080D7C50
-sub_080D7C50: @ 0x080D7C50
+	thumb_func_start Task_TryShowMoveSelectScreen
+Task_TryShowMoveSelectScreen: @ 0x080D7C50
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1653,10 +1653,10 @@ _080D7CAE:
 	.align 2, 0
 _080D7CB4: .4byte 0x03005B60
 _080D7CB8: .4byte 0x080D8091
-	thumb_func_end sub_080D7C50
+	thumb_func_end Task_TryShowMoveSelectScreen
 
-	thumb_func_start sub_080D7CBC
-sub_080D7CBC: @ 0x080D7CBC
+	thumb_func_start Task_ShowMoveSelectScreen
+Task_ShowMoveSelectScreen: @ 0x080D7CBC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1793,7 +1793,7 @@ _080D7DAA:
 	ldrb r0, [r0]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
-	bl sub_080D8038
+	bl DrawMoveSelectArrow
 	ldr r2, _080D7E30
 	ldr r0, [r4]
 	ldr r0, [r0]
@@ -1806,7 +1806,7 @@ _080D7DAA:
 	adds r2, #0x1e
 	adds r1, r1, r2
 	ldrh r0, [r1]
-	bl sub_080DAAD4
+	bl GetMoveEffectSymbolTileOffset
 	ldr r1, _080D7E38
 	mov r2, sl
 	lsls r0, r2, #2
@@ -1832,10 +1832,10 @@ _080D7E30: .4byte 0x02039AA0
 _080D7E34: .4byte 0x02039BC5
 _080D7E38: .4byte 0x03005B60
 _080D7E3C: .4byte 0x080D7E41
-	thumb_func_end sub_080D7CBC
+	thumb_func_end Task_ShowMoveSelectScreen
 
-	thumb_func_start sub_080D7E40
-sub_080D7E40: @ 0x080D7E40
+	thumb_func_start Task_HandleMoveSelectInput
+Task_HandleMoveSelectInput: @ 0x080D7E40
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -1991,7 +1991,7 @@ _080D7F82:
 	ldrb r0, [r0]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
-	bl sub_080D8038
+	bl DrawMoveSelectArrow
 	ldr r2, _080D7FC0
 	ldr r0, [r4]
 	ldr r0, [r0]
@@ -2004,7 +2004,7 @@ _080D7F82:
 	adds r2, #0x1e
 	adds r1, r1, r2
 	ldrh r0, [r1]
-	bl sub_080DAAD4
+	bl GetMoveEffectSymbolTileOffset
 	cmp r6, #1
 	bls _080D8026
 	movs r0, #5
@@ -2042,7 +2042,7 @@ _080D7FF0:
 	ldrb r0, [r0]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
-	bl sub_080D8038
+	bl DrawMoveSelectArrow
 	ldr r2, _080D8030
 	ldr r0, [r4]
 	ldr r0, [r0]
@@ -2055,7 +2055,7 @@ _080D7FF0:
 	adds r2, #0x1e
 	adds r1, r1, r2
 	ldrh r0, [r1]
-	bl sub_080DAAD4
+	bl GetMoveEffectSymbolTileOffset
 	cmp r6, #1
 	bls _080D8026
 	movs r0, #5
@@ -2068,10 +2068,10 @@ _080D8026:
 _080D802C: .4byte 0x02039BD4
 _080D8030: .4byte 0x02039AA0
 _080D8034: .4byte 0x02039BC5
-	thumb_func_end sub_080D7E40
+	thumb_func_end Task_HandleMoveSelectInput
 
-	thumb_func_start sub_080D8038
-sub_080D8038: @ 0x080D8038
+	thumb_func_start DrawMoveSelectArrow
+DrawMoveSelectArrow: @ 0x080D8038
 	push {lr}
 	sub sp, #0x10
 	adds r3, r0, #0
@@ -2093,7 +2093,7 @@ sub_080D8038: @ 0x080D8038
 	add sp, #0x10
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080D8038
+	thumb_func_end DrawMoveSelectArrow
 
 	thumb_func_start sub_080D8064
 sub_080D8064: @ 0x080D8064
@@ -2393,7 +2393,7 @@ Task_AppealSetup: @ 0x080D8284
 	adds r7, r3, #0
 	cmp r0, #0
 	beq _080D8304
-	bl sub_080DA094
+	bl IsPlayerLinkLeader
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080D8304
@@ -2446,8 +2446,8 @@ _080D832C: .4byte 0x02039BD0
 _080D8330: .4byte 0x080D8335
 	thumb_func_end Task_AppealSetup
 
-	thumb_func_start sub_080D8334
-sub_080D8334: @ 0x080D8334
+	thumb_func_start Task_DoAppeals
+Task_DoAppeals: @ 0x080D8334
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2585,7 +2585,7 @@ _080D8498:
 	movs r1, #4
 	orrs r0, r1
 	strb r0, [r2, #7]
-	bl sub_080DA094
+	bl IsPlayerLinkLeader
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080D84D0
@@ -2651,7 +2651,7 @@ _080D8540:
 	bl _080D98F0
 _080D8552:
 	adds r0, r6, #0
-	bl sub_080DE788
+	bl SetContestLiveUpdateFlags
 	bl ContestDebugPrintBitStrings
 	ldr r0, _080D8598
 	ldr r0, [r0]
@@ -5053,7 +5053,7 @@ _080D98F0:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080D8334
+	thumb_func_end Task_DoAppeals
 
 	thumb_func_start Task_EndWaitForLink
 Task_EndWaitForLink: @ 0x080D9900
@@ -5175,7 +5175,7 @@ _080D99B6:
 	movs r1, #4
 	orrs r0, r1
 	strb r0, [r2, #7]
-	bl sub_080DA094
+	bl IsPlayerLinkLeader
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080D99E4
@@ -5754,7 +5754,7 @@ _080D9E40: .4byte 0x02039BB0
 _080D9E44: .4byte 0x02039BCA
 _080D9E48: .4byte 0x02039BC5
 _080D9E4C:
-	bl sub_080DE958
+	bl CalculateContestLiveUpdateData
 	bl sub_080DEC00
 	bl ContestDebugPrintBitStrings
 _080D9E58:
@@ -6044,8 +6044,8 @@ _080DA08C: .4byte 0x02039BCA
 _080DA090: .4byte 0x02039BC5
 	thumb_func_end TryPutPlayerLast
 
-	thumb_func_start sub_080DA094
-sub_080DA094: @ 0x080DA094
+	thumb_func_start IsPlayerLinkLeader
+IsPlayerLinkLeader: @ 0x080DA094
 	push {lr}
 	ldr r0, _080DA0A8
 	ldr r1, _080DA0AC
@@ -6064,10 +6064,10 @@ _080DA0B2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080DA094
+	thumb_func_end IsPlayerLinkLeader
 
-	thumb_func_start sub_080DA0B8
-sub_080DA0B8: @ 0x080DA0B8
+	thumb_func_start CreateContestMonFromParty
+CreateContestMonFromParty: @ 0x080DA0B8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	lsls r0, r0, #0x18
@@ -6370,10 +6370,10 @@ _080DA2E8:
 	.align 2, 0
 _080DA328: .4byte 0x02039AA0
 _080DA32C: .4byte 0x02039BC5
-	thumb_func_end sub_080DA0B8
+	thumb_func_end CreateContestMonFromParty
 
-	thumb_func_start sub_080DA330
-sub_080DA330: @ 0x080DA330
+	thumb_func_start SetContestants
+SetContestants: @ 0x080DA330
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6517,7 +6517,7 @@ _080DA436:
 	ble _080DA3F4
 	ldr r0, _080DA45C
 	ldrb r0, [r0]
-	bl sub_080DA0B8
+	bl CreateContestMonFromParty
 	add sp, #0x64
 	pop {r3}
 	mov r8, r3
@@ -6528,7 +6528,7 @@ _080DA436:
 _080DA454: .4byte gContestData_08561028
 _080DA458: .4byte 0x02039AA0
 _080DA45C: .4byte 0x02039BC4
-	thumb_func_end sub_080DA330
+	thumb_func_end SetContestants
 
 	thumb_func_start sub_080DA460
 sub_080DA460: @ 0x080DA460
@@ -6689,8 +6689,8 @@ _080DA584: .4byte 0x02039BD0
 _080DA588: .4byte gContestData_08561028
 	thumb_func_end sub_080DA460
 
-	thumb_func_start sub_080DA58C
-sub_080DA58C: @ 0x080DA58C
+	thumb_func_start GetContestEntryEligibility
+GetContestEntryEligibility: @ 0x080DA58C
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2d
@@ -6770,7 +6770,7 @@ _080DA61A:
 	bx r1
 	.align 2, 0
 _080DA620: .4byte 0x02039BCE
-	thumb_func_end sub_080DA58C
+	thumb_func_end GetContestEntryEligibility
 
 	thumb_func_start DrawContestantWindowText
 DrawContestantWindowText: @ 0x080DA624
@@ -7374,8 +7374,8 @@ _080DAABA:
 _080DAAD0: .4byte 0x00009086
 	thumb_func_end sub_080DAA50
 
-	thumb_func_start sub_080DAAD4
-sub_080DAAD4: @ 0x080DAAD4
+	thumb_func_start GetMoveEffectSymbolTileOffset
+GetMoveEffectSymbolTileOffset: @ 0x080DAAD4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7546,7 +7546,7 @@ _080DAC34: .4byte 0x00005014
 _080DAC38: .4byte gContestMoveEffectDescriptionTable
 _080DAC3C: .4byte gContestMoves
 _080DAC40: .4byte 0x085C93FF
-	thumb_func_end sub_080DAAD4
+	thumb_func_end GetMoveEffectSymbolTileOffset
 
 	thumb_func_start DrawMoveEffectSymbol
 DrawMoveEffectSymbol: @ 0x080DAC44
@@ -13922,7 +13922,7 @@ _080DDC90:
 	movs r1, #4
 	orrs r0, r1
 	strb r0, [r2, #7]
-	bl sub_080DA094
+	bl IsPlayerLinkLeader
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080DDCB6
@@ -15331,8 +15331,8 @@ _080DE780: .4byte 0x00002E90
 _080DE784: .4byte gContestData_08560F28
 	thumb_func_end ClearContestWinnerPicsInContestHall
 
-	thumb_func_start sub_080DE788
-sub_080DE788: @ 0x080DE788
+	thumb_func_start SetContestLiveUpdateFlags
+SetContestLiveUpdateFlags: @ 0x080DE788
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -15575,10 +15575,10 @@ _080DE952:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080DE788
+	thumb_func_end SetContestLiveUpdateFlags
 
-	thumb_func_start sub_080DE958
-sub_080DE958: @ 0x080DE958
+	thumb_func_start CalculateContestLiveUpdateData
+CalculateContestLiveUpdateData: @ 0x080DE958
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -15934,7 +15934,7 @@ _080DEBC8:
 	bx r0
 	.align 2, 0
 _080DEBFC: .4byte 0x02039BD4
-	thumb_func_end sub_080DE958
+	thumb_func_end CalculateContestLiveUpdateData
 
 	thumb_func_start sub_080DEC00
 sub_080DEC00: @ 0x080DEC00

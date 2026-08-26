@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x085957A8: roulette.s: sub_08140694
+	@ pret/pokeemerald-jp direct xref for 0x085957A8: roulette.s: CB2_LoadRoulette
 	.globl gRouletteData_085957A8
 gRouletteData_085957A8: @ 0x085957A8
 	@ analyzed canonical ROM range 0x085957A8-0x085959A7
@@ -36,7 +36,7 @@ gRouletteData_085957A8: @ 0x085957A8
 	.byte 0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0x7F
 	.byte 0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0x7F
 	.byte 0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0x7F
-	@ pret/pokeemerald-jp direct xref for 0x085959A8: roulette.s: sub_08140450
+	@ pret/pokeemerald-jp direct xref for 0x085959A8: roulette.s: InitRouletteBgAndWindows
 	.globl sGrid_Tilemap
 sGrid_Tilemap: @ 0x085959A8
 	@ Semantic exact-LZ Roulette asset.
@@ -44,7 +44,7 @@ sGrid_Tilemap: @ 0x085959A8
 	.if (. - sGrid_Tilemap) != 0x1A4
 	.error "sGrid_Tilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x08595B4C: roulette.s: sub_08140694
+	@ pret/pokeemerald-jp direct xref for 0x08595B4C: roulette.s: CB2_LoadRoulette
 	.globl sWheel_Tilemap
 sWheel_Tilemap: @ 0x08595B4C
 	@ Semantic exact-LZ Roulette asset.
@@ -52,28 +52,28 @@ sWheel_Tilemap: @ 0x08595B4C
 	.if (. - sWheel_Tilemap) != 0x1A0
 	.error "sWheel_Tilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x08595CEC: roulette.s: sub_08140450
+	@ pret/pokeemerald-jp direct xref for 0x08595CEC: roulette.s: InitRouletteBgAndWindows
 	.globl gRouletteData_08595CEC
 gRouletteData_08595CEC: @ 0x08595CEC
 	@ analyzed canonical ROM range 0x08595CEC-0x08595CF7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x01F8, 0x0000, 0x1241, 0x0000, 0x2A66, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x08595CF8: roulette.s: sub_08140450
+	@ pret/pokeemerald-jp direct xref for 0x08595CF8: roulette.s: InitRouletteBgAndWindows
 	.globl gRouletteData_08595CF8
 gRouletteData_08595CF8: @ 0x08595CF8
 	@ analyzed canonical ROM range 0x08595CF8-0x08595CFF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0300, 0x180F, 0x0F04, 0x00D6
-	@ pret/pokeemerald-jp direct xref for 0x08595D00: roulette.s: sub_08140C98, sub_08140E34, sub_08141108, sub_08141B88, FlashSelectionOnWheel (+5 more)
+	@ pret/pokeemerald-jp direct xref for 0x08595D00: roulette.s: Task_SelectFirstEmptySquare, ProcessBetGridInput, Task_HandleBetGridInput, Task_EndTurn, FlashSelectionOnWheel (+5 more)
 	.globl gRouletteData_08595D00
 gRouletteData_08595D00: @ 0x08595D00
 	@ analyzed canonical ROM range 0x08595D00-0x08595D0B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x00FF, 0x0700, 0x0007, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x08595D0C: roulette.s: sub_08144AF0
+	@ pret/pokeemerald-jp direct xref for 0x08595D0C: roulette.s: SetBallStuck
 	.globl gRouletteData_08595D0C
 gRouletteData_08595D0C: @ 0x08595D0C
 	@ analyzed canonical ROM range 0x08595D0C-0x08595E8F
@@ -104,7 +104,7 @@ gRouletteData_08595D0C: @ 0x08595D0C
 	.2byte 0x0910, 0x0009, 0x0000, 0x0004, 0x0000, 0x0004, 0x2004, 0x0000
 	.2byte 0x4C0B, 0x1A03, 0x0910, 0x0009, 0x0000, 0x0008, 0x0000, 0x0008
 	.2byte 0x2800, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x08595E90: roulette.s: RecordHit, ShowHideGridIcons, sub_08144330
+	@ pret/pokeemerald-jp direct xref for 0x08595E90: roulette.s: RecordHit, ShowHideGridIcons, SpriteCB_RollBall_TryLand
 	.globl sRouletteSlots
 sRouletteSlots: @ 0x08595E90
 	@ struct RouletteSlot[12]: {id1, id2, gridSquare, padding, flag}.
@@ -148,12 +148,12 @@ sRouletteSlotFlagsBase: @ 0x08595E94
 	@ slot 11
 	.byte 11, 23, 19, 0
 	.4byte 0x00080000
-	@ pret/pokeemerald-jp direct xref for 0x08595EF0: roulette.s: Task_Roulette_0, sub_08140538, Task_PrintMinBet
+	@ pret/pokeemerald-jp direct xref for 0x08595EF0: roulette.s: Task_Roulette_0, InitRouletteTableData, Task_PrintMinBet
 	.globl sTableMinBets
 sTableMinBets: @ 0x08595EF0
 	@ Minimum-bet lookup: normal left/right tables, then special-rate left/right tables.
 	.byte 0x01, 0x03, 0x01, 0x06
-	@ pret/pokeemerald-jp direct xref for 0x08595EF4: roulette.s: sub_08140538, sub_08141254, sub_0814140C, SpriteCB_UnstickBall_Shroomish, sub_08144330 (+6 more)
+	@ pret/pokeemerald-jp direct xref for 0x08595EF4: roulette.s: InitRouletteTableData, GetRandomForBallTravelDistance, Task_InitBallRoll, SpriteCB_UnstickBall_Shroomish, SpriteCB_RollBall_TryLand (+6 more)
 	.globl sRouletteTables
 sRouletteTables: @ 0x08595EF4
 	@ Two 32-byte RouletteTable records for the left and right tables.
@@ -161,7 +161,7 @@ sRouletteTables: @ 0x08595EF4
 	.2byte 0x004B, 0x001B, 0x0018, 0x0000, 0x000A, 0x0168, 0x0000, 0xBF00
 	.2byte 0x1E03, 0x010F, 0x0000, 0x0000, 0x004B, 0x003C, 0x0002, 0x0000
 	.2byte 0x0000, 0x0036, 0x0030, 0x0000, 0x000A, 0x010E, 0x0000, 0xBF80
-	@ pret/pokeemerald-jp direct xref for 0x08595F34: roulette.s: sub_08140538
+	@ pret/pokeemerald-jp direct xref for 0x08595F34: roulette.s: InitRouletteTableData
 	.globl gRouletteData_08595F34
 gRouletteData_08595F34: @ 0x08595F34
 	@ analyzed canonical ROM range 0x08595F34-0x08595F9B
@@ -195,8 +195,8 @@ gText_Rom_595FB4: @ 0x08595FB4
 	.4byte Task_AcceptMinBet
 	.4byte Task_DeclineMinBet
 	.4byte sub_08140A30
-	.4byte sub_08140A5C
-	@ pret/pokeemerald-jp direct xref for 0x08595FCC: roulette.s: sub_08140538
+	.4byte Task_StopPlaying
+	@ pret/pokeemerald-jp direct xref for 0x08595FCC: roulette.s: InitRouletteTableData
 	.globl gRouletteData_08595FCC
 gRouletteData_08595FCC: @ 0x08595FCC
 	@ analyzed canonical ROM range 0x08595FCC-0x08595FD1
@@ -210,7 +210,7 @@ gRouletteData_08595FD2: @ 0x08595FD2
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0xFB, 0x05, 0xFF, 0x01
-	@ pret/pokeemerald-jp direct xref for 0x08595FD6: roulette.s: sub_0814140C
+	@ pret/pokeemerald-jp direct xref for 0x08595FD6: roulette.s: Task_InitBallRoll
 	.globl gRouletteData_08595FD6
 gRouletteData_08595FD6: @ 0x08595FD6
 	@ analyzed canonical ROM range 0x08595FD6-0x08595FDF
@@ -729,13 +729,13 @@ gRouletteData_0859752C: @ 0x0859752C
 	.2byte 0x0060, 0x000A, 0xFFFE, 0x0000, 0x0050, 0x004A, 0x0060, 0x004A
 	.2byte 0xFFFE, 0x0000, 0x7534, 0x0859, 0x7550, 0x0859, 0x7558, 0x0859
 	.2byte 0x7560, 0x0859, 0x756C, 0x0859, 0x7578, 0x0859, 0x7584, 0x0859
-	@ pret/pokeemerald-jp direct xref for 0x085975AC: roulette.s: sub_081447A8
+	@ pret/pokeemerald-jp direct xref for 0x085975AC: roulette.s: CreateShroomishSprite
 	.globl gRouletteData_085975AC
 gRouletteData_085975AC: @ 0x085975AC
 	@ analyzed canonical ROM range 0x085975AC-0x085975C3
 sSpriteTemplate_085975AC: @ 0x085975AC
 	rodata_sprite_template 0x000D, 0x0006, 0x0859751C, 0x08597590, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x085975C4: roulette.s: sub_08144984
+	@ pret/pokeemerald-jp direct xref for 0x085975C4: roulette.s: CreateTaillowSprite
 	.globl gRouletteData_085975C4
 gRouletteData_085975C4: @ 0x085975C4
 	@ analyzed canonical ROM range 0x085975C4-0x085975F3
@@ -758,7 +758,7 @@ gRouletteData_085975F4: @ 0x085975F4
 	.2byte 0x0100, 0x0100, 0x0000, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000
 	.2byte 0x7644, 0x0859, 0x0000, 0x0000, 0xFFFF, 0x0000, 0x0004, 0x0000
 	.2byte 0xFFFF, 0x0000, 0x7658, 0x0859, 0x7660, 0x0859
-	@ pret/pokeemerald-jp direct xref for 0x08597670: roulette.s: sub_081447A8
+	@ pret/pokeemerald-jp direct xref for 0x08597670: roulette.s: CreateShroomishSprite
 	.globl gRouletteData_08597670
 gRouletteData_08597670: @ 0x08597670
 	@ analyzed canonical ROM range 0x08597670-0x0859769F
@@ -777,7 +777,7 @@ gRouletteData_08597670: @ 0x08597670
 	.4byte 0 @ +0x24
 	.4byte gDummySpriteAffineAnimTable @ +0x28
 	.4byte SpriteCB_Shroomish @ +0x2C
-	@ pret/pokeemerald-jp direct xref for 0x085976A0: roulette.s: sub_08144984
+	@ pret/pokeemerald-jp direct xref for 0x085976A0: roulette.s: CreateTaillowSprite
 	.globl gRouletteData_085976A0
 gRouletteData_085976A0: @ 0x085976A0
 	@ analyzed canonical ROM range 0x085976A0-0x085976B7
@@ -790,14 +790,14 @@ gRouletteData_085976B8: @ 0x085976B8
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0x00, 0x01, 0x02, 0x03, 0x04, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085976BE: roulette.s: sub_081447A8
+	@ pret/pokeemerald-jp direct xref for 0x085976BE: roulette.s: CreateShroomishSprite
 	.globl gRouletteData_085976BE
 gRouletteData_085976BE: @ 0x085976BE
 	@ analyzed canonical ROM range 0x085976BE-0x085976C5
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0074, 0x002C, 0x0074, 0x0070
-	@ pret/pokeemerald-jp direct xref for 0x085976C6: roulette.s: sub_08144984
+	@ pret/pokeemerald-jp direct xref for 0x085976C6: roulette.s: CreateTaillowSprite
 	.globl gRouletteData_085976C6
 gRouletteData_085976C6: @ 0x085976C6
 	@ analyzed canonical ROM range 0x085976C6-0x085976CD

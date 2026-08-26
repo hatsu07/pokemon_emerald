@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_0811FE38
-sub_0811FE38: @ 0x0811FE38
+	thumb_func_start BufferMenuWindowTiles
+BufferMenuWindowTiles: @ 0x0811FE38
 	push {lr}
 	sub sp, #4
 	ldr r0, _0811FE70
@@ -36,10 +36,10 @@ _0811FE70: .4byte 0x03005AF0
 _0811FE74: .4byte 0x02039DF0
 _0811FE78: .4byte 0x000010B4
 _0811FE7C: .4byte 0x01000800
-	thumb_func_end sub_0811FE38
+	thumb_func_end BufferMenuWindowTiles
 
-	thumb_func_start sub_0811FE80
-sub_0811FE80: @ 0x0811FE80
+	thumb_func_start BufferMenuFrameTiles
+BufferMenuFrameTiles: @ 0x0811FE80
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _0811FEA0
 	ldr r1, [r0]
@@ -189,14 +189,14 @@ _0811FFAA:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811FE80
+	thumb_func_end BufferMenuFrameTiles
 
 	thumb_func_start BufferMonMarkingsMenuTiles
 BufferMonMarkingsMenuTiles: @ 0x0811FFB0
 	push {lr}
-	bl sub_0811FE38
+	bl BufferMenuWindowTiles
 _0811FFB6:
-	bl sub_0811FE80
+	bl BufferMenuFrameTiles
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811FFB6
@@ -204,8 +204,8 @@ _0811FFB6:
 	bx r0
 	thumb_func_end BufferMonMarkingsMenuTiles
 
-	thumb_func_start sub_0811FFC4
-sub_0811FFC4: @ 0x0811FFC4
+	thumb_func_start OpenMonMarkingsMenu
+OpenMonMarkingsMenu: @ 0x0811FFC4
 	push {r4, r5, r6, r7, lr}
 	lsls r1, r1, #0x10
 	lsrs r5, r1, #0x10
@@ -241,16 +241,16 @@ _0811FFE2:
 	ldr r3, [r7]
 	ldrh r2, [r3]
 	ldrh r3, [r3, #2]
-	bl sub_081201A0
+	bl CreateMonMarkingsMenuSprites
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _08120014: .4byte 0x02039DF0
-	thumb_func_end sub_0811FFC4
+	thumb_func_end OpenMonMarkingsMenu
 
-	thumb_func_start sub_08120018
-sub_08120018: @ 0x08120018
+	thumb_func_start FreeMonMarkingsMenu
+FreeMonMarkingsMenu: @ 0x08120018
 	push {r4, r5, r6, r7, lr}
 	movs r5, #0
 	ldr r4, _081200C0
@@ -336,10 +336,10 @@ _081200BA:
 	bx r0
 	.align 2, 0
 _081200C0: .4byte 0x02039DF0
-	thumb_func_end sub_08120018
+	thumb_func_end FreeMonMarkingsMenu
 
-	thumb_func_start sub_081200C4
-sub_081200C4: @ 0x081200C4
+	thumb_func_start HandleMonMarkingsMenuInput
+HandleMonMarkingsMenuInput: @ 0x081200C4
 	push {r4, r5, lr}
 	ldr r0, _081200F4
 	ldrh r1, [r0, #0x2e]
@@ -452,10 +452,10 @@ _08120198:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081200C4
+	thumb_func_end HandleMonMarkingsMenuInput
 
-	thumb_func_start sub_081201A0
-sub_081201A0: @ 0x081201A0
+	thumb_func_start CreateMonMarkingsMenuSprites
+CreateMonMarkingsMenuSprites: @ 0x081201A0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -789,7 +789,7 @@ _08120448:
 	bx r0
 	.align 2, 0
 _08120458: .4byte 0x02039DF0
-	thumb_func_end sub_081201A0
+	thumb_func_end CreateMonMarkingsMenuSprites
 
 	thumb_func_start TaskDummy7
 TaskDummy7: @ 0x0812045C
@@ -797,8 +797,8 @@ TaskDummy7: @ 0x0812045C
 	.align 2, 0
 	thumb_func_end TaskDummy7
 
-	thumb_func_start sub_08120460
-sub_08120460: @ 0x08120460
+	thumb_func_start SpriteCB_Marking
+SpriteCB_Marking: @ 0x08120460
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _08120488
@@ -828,7 +828,7 @@ _08120496:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08120460
+	thumb_func_end SpriteCB_Marking
 
 	thumb_func_start sub_0812049C
 sub_0812049C: @ 0x0812049C

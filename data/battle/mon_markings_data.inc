@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x0857AAA8: mon_markings.s: sub_081201A0
+	@ pret/pokeemerald-jp direct xref for 0x0857AAA8: mon_markings.s: CreateMonMarkingsMenuSprites
 	.globl gMonMarkingsData_0857AAA8
 gMonMarkingsData_0857AAA8: @ 0x0857AAA8
 	@ analyzed canonical ROM range 0x0857AAA8-0x0857AAFF
@@ -10,7 +10,7 @@ gMonMarkingsData_0857AAA8: @ 0x0857AAA8
 	.2byte 0x0005, 0x0005, 0xFFFF, 0x0000, 0x0006, 0x0005, 0xFFFF, 0x0000
 	.2byte 0x0007, 0x0005, 0xFFFF, 0x0000, 0x0008, 0x0005, 0xFFFF, 0x0000
 	.2byte 0x0009, 0x0005, 0xFFFF, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x0857AB00: mon_markings.s: sub_081201A0
+	@ pret/pokeemerald-jp direct xref for 0x0857AB00: mon_markings.s: CreateMonMarkingsMenuSprites
 	.globl gMonMarkingsData_0857AB00
 gMonMarkingsData_0857AB00: @ 0x0857AB00
 	@ confirmed contiguous ROM pointer table: 10 entries from this address
@@ -31,7 +31,7 @@ sPointerTable_0857AB00:
 	.4byte 0x0000FFFF @ +0x2C
 	.4byte 0x00050040 @ +0x30
 	.4byte 0x0000FFFF @ +0x34
-	@ pret/pokeemerald-jp direct xref for 0x0857AB38: mon_markings.s: sub_081201A0
+	@ pret/pokeemerald-jp direct xref for 0x0857AB38: mon_markings.s: CreateMonMarkingsMenuSprites
 	.globl gMonMarkingsData_0857AB38
 gMonMarkingsData_0857AB38: @ 0x0857AB38
 	@ analyzed canonical ROM range 0x0857AB38-0x0857AB3F

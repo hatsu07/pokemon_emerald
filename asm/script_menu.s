@@ -96,8 +96,8 @@ _080E136A:
 	.align 2, 0
 	thumb_func_end ScriptMenu_MultichoiceWithDefault
 
-	thumb_func_start sub_080E1378
-sub_080E1378: @ 0x080E1378
+	thumb_func_start GetLengthWithExpandedPlayerName
+GetLengthWithExpandedPlayerName: @ 0x080E1378
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -133,7 +133,7 @@ _080E13AC:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080E1378
+	thumb_func_end GetLengthWithExpandedPlayerName
 
 	thumb_func_start ScrSpecial_CreatePCMenu
 ScrSpecial_CreatePCMenu: @ 0x080E13BC
@@ -142,7 +142,7 @@ ScrSpecial_CreatePCMenu: @ 0x080E13BC
 	lsls r4, r1, #0x18
 	lsrs r4, r4, #0x18
 	ldr r0, [r7]
-	bl sub_080E1378
+	bl GetLengthWithExpandedPlayerName
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	movs r5, #1
@@ -152,7 +152,7 @@ _080E13D4:
 	lsls r0, r5, #3
 	adds r0, r0, r7
 	ldr r0, [r0]
-	bl sub_080E1378
+	bl GetLengthWithExpandedPlayerName
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r6, r0
@@ -259,7 +259,7 @@ DrawMultichoiceMenu: @ 0x080E13FC
 	adds r1, r6, #0
 	adds r2, r4, #0
 	mov r3, sb
-	bl sub_080E14CC
+	bl InitMultichoiceCheckWrap
 	add sp, #0x14
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -272,8 +272,8 @@ DrawMultichoiceMenu: @ 0x080E13FC
 _080E14C8: .4byte sMultichoiceLists
 	thumb_func_end DrawMultichoiceMenu
 
-	thumb_func_start sub_080E14CC
-sub_080E14CC: @ 0x080E14CC
+	thumb_func_start InitMultichoiceCheckWrap
+InitMultichoiceCheckWrap: @ 0x080E14CC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -350,7 +350,7 @@ _080E153E:
 	bx r0
 	.align 2, 0
 _080E1564: .4byte 0x03005B60
-	thumb_func_end sub_080E14CC
+	thumb_func_end InitMultichoiceCheckWrap
 
 	thumb_func_start Task_HandleMultichoiceInput
 Task_HandleMultichoiceInput: @ 0x080E1568
@@ -771,11 +771,11 @@ CreatePCMenu: @ 0x080E1880
 	movs r1, #1
 	bl GetFontAttribute
 	ldr r0, _080E18BC
-	bl sub_080E1378
+	bl GetLengthWithExpandedPlayerName
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
 	ldr r0, _080E18C0
-	bl sub_080E1378
+	bl GetLengthWithExpandedPlayerName
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	cmp r4, r0
@@ -921,7 +921,7 @@ _080E19B2:
 	mov r1, r8
 	adds r2, r6, #0
 	movs r3, #1
-	bl sub_080E14CC
+	bl InitMultichoiceCheckWrap
 	add sp, #0xc
 	pop {r3}
 	mov r8, r3
@@ -973,7 +973,7 @@ display_text_and_get_width_internal: @ 0x080E1A40
 	ldr r1, _080E1A64
 	movs r0, #0xff
 	strh r0, [r1]
-	bl sub_080E1A70
+	bl CreateLilycoveSSTidalMultichoice
 	movs r0, #1
 	b _080E1A6A
 	.align 2, 0
@@ -987,8 +987,8 @@ _080E1A6A:
 	.align 2, 0
 	thumb_func_end display_text_and_get_width_internal
 
-	thumb_func_start sub_080E1A70
-sub_080E1A70: @ 0x080E1A70
+	thumb_func_start CreateLilycoveSSTidalMultichoice
+CreateLilycoveSSTidalMultichoice: @ 0x080E1A70
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1252,7 +1252,7 @@ _080E1C7C:
 	ldr r1, _080E1C98
 	movs r0, #0xb
 	strh r0, [r1]
-	bl sub_0813A164
+	bl ShowScrollableMultichoice
 	b _080E1D54
 	.align 2, 0
 _080E1C94: .4byte 0x03001124
@@ -1338,7 +1338,7 @@ _080E1D1C:
 	adds r1, r7, #0
 	adds r2, r6, #0
 	movs r3, #8
-	bl sub_080E14CC
+	bl InitMultichoiceCheckWrap
 _080E1D54:
 	add sp, #0xc
 	pop {r3, r4}
@@ -1350,10 +1350,10 @@ _080E1D54:
 	.align 2, 0
 _080E1D64: .4byte 0x08564620
 _080E1D68: .4byte 0x03001124
-	thumb_func_end sub_080E1A70
+	thumb_func_end CreateLilycoveSSTidalMultichoice
 
-	thumb_func_start sub_080E1D6C
-sub_080E1D6C: @ 0x080E1D6C
+	thumb_func_start GetLilycoveSSTidalSelection
+GetLilycoveSSTidalSelection: @ 0x080E1D6C
 	push {lr}
 	ldr r2, _080E1D84
 	ldrh r0, [r2]
@@ -1370,7 +1370,7 @@ _080E1D80:
 	.align 2, 0
 _080E1D84: .4byte 0x02037290
 _080E1D88: .4byte 0x03001124
-	thumb_func_end sub_080E1D6C
+	thumb_func_end GetLilycoveSSTidalSelection
 
 	thumb_func_start Task_PokemonPicWindow
 Task_PokemonPicWindow: @ 0x080E1D8C

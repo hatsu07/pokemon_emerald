@@ -259,8 +259,8 @@ _080E2464: .4byte 0x00001E25
 _080E2468: .4byte 0x00001E30
 	thumb_func_end NamingScreen_Init
 
-	thumb_func_start sub_080E246C
-sub_080E246C: @ 0x080E246C
+	thumb_func_start SetSpritesVisible
+SetSpritesVisible: @ 0x080E246C
 	push {r4, r5, lr}
 	movs r3, #0
 	ldr r4, _080E24A8
@@ -287,13 +287,13 @@ _080E2490:
 	cmp r3, #0x3f
 	bls _080E2476
 	movs r0, #0
-	bl sub_080E3320
+	bl SetCursorInvisibility
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080E24A8: .4byte 0x020205AC
-	thumb_func_end sub_080E246C
+	thumb_func_end SetSpritesVisible
 
 	thumb_func_start NamingScreen_InitBGs
 NamingScreen_InitBGs: @ 0x080E24AC
@@ -534,7 +534,7 @@ _080E26A0: @ jump table
 	.4byte _080E2704 @ case 9
 _080E26C8:
 	bl MainState_BeginFadeIn
-	bl sub_080E246C
+	bl SetSpritesVisible
 	bl NamingScreen_InitDisplayMode
 	b _080E2708
 _080E26D6:
@@ -742,10 +742,10 @@ _080E2834:
 	movs r1, #1
 	bl sub_080E44A4
 _080E287A:
-	bl sub_080E4510
+	bl DrawTextEntry
 	bl sub_080E3E4C
 	bl sub_080E3E24
-	bl sub_080E46E4
+	bl PrintControls
 	movs r0, #1
 	bl CopyBgTilemapBufferToVram
 	movs r0, #2
@@ -799,7 +799,7 @@ MainState_WaitFadeIn: @ 0x080E28F0
 	movs r0, #1
 	bl SetInputState
 	movs r0, #1
-	bl sub_080E3378
+	bl SetCursorFlashing
 	ldr r0, _080E2924
 	ldr r1, [r0]
 	ldr r0, _080E2928
@@ -856,11 +856,11 @@ _080E2968: .4byte 0x00001E10
 	thumb_func_start MainState_6
 MainState_6: @ 0x080E296C
 	push {r4, lr}
-	bl sub_080E437C
+	bl SaveInputText
 	movs r0, #0
 	bl SetInputState
 	movs r0, #0
-	bl sub_080E3378
+	bl SetCursorFlashing
 	movs r0, #3
 	movs r1, #0
 	movs r2, #1
@@ -1138,7 +1138,7 @@ MainState_StartPageSwap: @ 0x080E2BD4
 	bl StartPageSwapButtonAnim
 	bl StartPageSwapAnim
 	movs r0, #1
-	bl sub_080E3320
+	bl SetCursorInvisibility
 	movs r0, #0
 	movs r1, #0
 	movs r2, #1
@@ -1184,11 +1184,11 @@ sub_080E2C14: @ 0x080E2C14
 	movs r1, #3
 	bl __umodsi3
 	strb r0, [r4]
-	bl sub_080E4648
+	bl DrawKeyboardPageOnDeck
 	movs r0, #1
 	bl SetInputState
 	movs r0, #0
-	bl sub_080E3320
+	bl SetCursorInvisibility
 _080E2C56:
 	movs r0, #0
 	pop {r4}
@@ -1522,7 +1522,7 @@ _080E2EC8:
 	beq _080E2EDA
 	lsls r0, r1, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080E3018
+	bl RestoreButtonColor
 _080E2EDA:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -1692,8 +1692,8 @@ GetButtonPalOffset: @ 0x080E2FA4
 _080E3014: .4byte 0x00000101
 	thumb_func_end GetButtonPalOffset
 
-	thumb_func_start sub_080E3018
-sub_080E3018: @ 0x080E3018
+	thumb_func_start RestoreButtonColor
+RestoreButtonColor: @ 0x080E3018
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1711,7 +1711,7 @@ sub_080E3018: @ 0x080E3018
 	.align 2, 0
 _080E3038: .4byte 0x020377B4
 _080E303C: .4byte 0x020373B4
-	thumb_func_end sub_080E3018
+	thumb_func_end RestoreButtonColor
 
 	thumb_func_start StartButtonFlash
 StartButtonFlash: @ 0x080E3040
@@ -1898,8 +1898,8 @@ _080E3176:
 _080E318C: .4byte sNamingScreenInputArrowXOffsets
 	thumb_func_end SpriteCB_InputArrow
 
-	thumb_func_start sub_080E3190
-sub_080E3190: @ 0x080E3190
+	thumb_func_start SpriteCB_Underscore
+SpriteCB_Underscore: @ 0x080E3190
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -1946,7 +1946,7 @@ _080E31E4:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080E3190
+	thumb_func_end SpriteCB_Underscore
 
 	thumb_func_start CreateSprites
 CreateSprites: @ 0x080E31EC
@@ -1975,7 +1975,7 @@ CursorInit: @ 0x080E3208
 	adds r1, r1, r4
 	strb r0, [r1]
 	movs r0, #1
-	bl sub_080E3320
+	bl SetCursorInvisibility
 	ldr r6, _080E3298
 	ldr r0, [r5]
 	adds r0, r0, r4
@@ -2104,8 +2104,8 @@ sub_080E3310: @ 0x080E3310
 	.align 2, 0
 	thumb_func_end sub_080E3310
 
-	thumb_func_start sub_080E3320
-sub_080E3320: @ 0x080E3320
+	thumb_func_start SetCursorInvisibility
+SetCursorInvisibility: @ 0x080E3320
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2146,10 +2146,10 @@ _080E3368: .4byte 0x020205AC
 _080E336C: .4byte 0x02039C34
 _080E3370: .4byte 0x00001E23
 _080E3374: .4byte 0xFFFFFF00
-	thumb_func_end sub_080E3320
+	thumb_func_end SetCursorInvisibility
 
-	thumb_func_start sub_080E3378
-sub_080E3378: @ 0x080E3378
+	thumb_func_start SetCursorFlashing
+SetCursorFlashing: @ 0x080E3378
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	ldr r5, _080E33B0
@@ -2182,7 +2182,7 @@ sub_080E3378: @ 0x080E3378
 _080E33B0: .4byte 0x020205AC
 _080E33B4: .4byte 0x02039C34
 _080E33B8: .4byte 0x00001E23
-	thumb_func_end sub_080E3378
+	thumb_func_end SetCursorFlashing
 
 	thumb_func_start SquishCursor
 SquishCursor: @ 0x080E33BC
@@ -3466,8 +3466,8 @@ _080E3D36:
 	bx r0
 	thumb_func_end HandleDpadMovement
 
-	thumb_func_start sub_080E3D50
-sub_080E3D50: @ 0x080E3D50
+	thumb_func_start DrawNormalTextEntryBox
+DrawNormalTextEntryBox: @ 0x080E3D50
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r5, _080E3D98
@@ -3504,10 +3504,10 @@ sub_080E3D50: @ 0x080E3D50
 _080E3D98: .4byte 0x02039C34
 _080E3D9C: .4byte 0x00001E14
 _080E3DA0: .4byte 0x00001E28
-	thumb_func_end sub_080E3D50
+	thumb_func_end DrawNormalTextEntryBox
 
-	thumb_func_start sub_080E3DA4
-sub_080E3DA4: @ 0x080E3DA4
+	thumb_func_start DrawMonTextEntryBox
+DrawMonTextEntryBox: @ 0x080E3DA4
 	push {r4, r5, lr}
 	sub sp, #0x2c
 	ldr r5, _080E3E10
@@ -3562,7 +3562,7 @@ _080E3E14: .4byte 0x00001E34
 _080E3E18: .4byte 0x082EA31C
 _080E3E1C: .4byte 0x00001E28
 _080E3E20: .4byte 0x00001E14
-	thumb_func_end sub_080E3DA4
+	thumb_func_end DrawMonTextEntryBox
 
 	thumb_func_start sub_080E3E24
 sub_080E3E24: @ 0x080E3E24
@@ -3621,8 +3621,8 @@ sub_080E3E78: @ 0x080E3E78
 	.align 2, 0
 	thumb_func_end sub_080E3E78
 
-	thumb_func_start sub_080E3E7C
-sub_080E3E7C: @ 0x080E3E7C
+	thumb_func_start DrawGenderIcon
+DrawGenderIcon: @ 0x080E3E7C
 	push {r4, r5, lr}
 	sub sp, #0x10
 	movs r4, #0
@@ -3672,7 +3672,7 @@ _080E3EDC: .4byte 0x00001E36
 _080E3EE0: .4byte 0x085C940C
 _080E3EE4: .4byte 0x00001E13
 _080E3EE8: .4byte sNamingScreenGenderColors
-	thumb_func_end sub_080E3E7C
+	thumb_func_end DrawGenderIcon
 
 	thumb_func_start GetCharAtKeyboardPos
 GetCharAtKeyboardPos: @ 0x080E3EEC
@@ -3807,7 +3807,7 @@ DeleteTextCharacter: @ 0x080E3FB8
 	adds r0, r0, r4
 	movs r1, #0
 	strb r1, [r0]
-	bl sub_080E4510
+	bl DrawTextEntry
 	bl sub_080E3E4C
 	movs r0, #3
 	bl CopyBgTilemapBufferToVram
@@ -3873,7 +3873,7 @@ _080E4056:
 	adds r0, r1, #0
 	bl AddTextCharacter
 _080E405C:
-	bl sub_080E4510
+	bl DrawTextEntry
 	bl sub_080E3E4C
 	movs r0, #3
 	bl CopyBgTilemapBufferToVram
@@ -3949,7 +3949,7 @@ _080E40EC:
 	cmp r0, #0xff
 	bne _080E40CC
 _080E40F6:
-	bl sub_080E4510
+	bl DrawTextEntry
 	bl sub_080E3E4C
 	movs r0, #3
 	bl CopyBgTilemapBufferToVram
@@ -4316,8 +4316,8 @@ _080E4364:
 _080E4378: .4byte 0x02039C34
 	thumb_func_end sub_080E4318
 
-	thumb_func_start sub_080E437C
-sub_080E437C: @ 0x080E437C
+	thumb_func_start SaveInputText
+SaveInputText: @ 0x080E437C
 	push {r4, r5, lr}
 	movs r2, #0
 	ldr r1, _080E4390
@@ -4374,7 +4374,7 @@ _080E43E2:
 	bx r0
 	.align 2, 0
 _080E43E8: .4byte 0x00001E28
-	thumb_func_end sub_080E437C
+	thumb_func_end SaveInputText
 
 	thumb_func_start choose_name_or_words_screen_load_bg_tile_patterns
 choose_name_or_words_screen_load_bg_tile_patterns: @ 0x080E43EC
@@ -4521,8 +4521,8 @@ _080E4504:
 _080E450C: .4byte sNamingScreenKeyboardPageBgPalettes
 	thumb_func_end sub_080E44A4
 
-	thumb_func_start sub_080E4510
-sub_080E4510: @ 0x080E4510
+	thumb_func_start DrawTextEntry
+DrawTextEntry: @ 0x080E4510
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4614,7 +4614,7 @@ _080E45C0: .4byte 0x02039C34
 _080E45C4: .4byte 0x00001E28
 _080E45C8: .4byte 0x00001E13
 _080E45CC: .4byte 0x085C8C24
-	thumb_func_end sub_080E4510
+	thumb_func_end DrawTextEntry
 
 	thumb_func_start PrintKeyboardKeys
 PrintKeyboardKeys: @ 0x080E45D0
@@ -4675,8 +4675,8 @@ _080E4640: .4byte sNamingScreenKeyboardTextColors
 _080E4644: .4byte sNamingScreenKeyboardText
 	thumb_func_end PrintKeyboardKeys
 
-	thumb_func_start sub_080E4648
-sub_080E4648: @ 0x080E4648
+	thumb_func_start DrawKeyboardPageOnDeck
+DrawKeyboardPageOnDeck: @ 0x080E4648
 	push {r4, r5, r6, r7, lr}
 	movs r0, #0xa
 	bl GetGpuReg
@@ -4743,10 +4743,10 @@ _080E46D4: .4byte 0x02039C34
 _080E46D8: .4byte 0x00001E12
 _080E46DC: .4byte sNamingScreenNextKeyboardPageTilemaps
 _080E46E0: .4byte 0x00001E22
-	thumb_func_end sub_080E4648
+	thumb_func_end DrawKeyboardPageOnDeck
 
-	thumb_func_start sub_080E46E4
-sub_080E46E4: @ 0x080E46E4
+	thumb_func_start PrintControls
+PrintControls: @ 0x080E46E4
 	push {r4, r5, lr}
 	sub sp, #0x10
 	ldr r1, _080E473C
@@ -4791,7 +4791,7 @@ _080E473C: .4byte sNamingScreenControlsTextColor
 _080E4740: .4byte 0x02039C34
 _080E4744: .4byte 0x00001E15
 _080E4748: .4byte sText_NamingScreenControls
-	thumb_func_end sub_080E46E4
+	thumb_func_end PrintControls
 
 	thumb_func_start CB2_NamingScreen
 CB2_NamingScreen: @ 0x080E474C

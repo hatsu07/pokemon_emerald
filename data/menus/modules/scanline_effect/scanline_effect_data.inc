@@ -44,5 +44,5 @@ gScanlineEffectData_0853741C: @ 0x0853741C
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0x51, 0x7E, 0x00, 0x00, 0x0F, 0x02
-	@ pret/pokeemerald-jp direct xref for 0x08537422: pokedex.s: LoadPokedexBgPalette, sub_080BF9E4
+	@ pret/pokeemerald-jp direct xref for 0x08537422: pokedex.s: LoadPokedexBgPalette, Task_HandleCaughtMonPageInput
 .endif

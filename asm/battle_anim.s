@@ -1525,7 +1525,7 @@ _080A3DF6:
 	movs r0, #1
 	movs r1, #0
 	movs r2, #0
-	bl sub_0811980C
+	bl DrawBattlerOnBg
 	bl IsContest
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1653,7 +1653,7 @@ _080A3ED6:
 	movs r0, #2
 	movs r1, #0
 	movs r2, #0
-	bl sub_0811980C
+	bl DrawBattlerOnBg
 _080A3F2E:
 	add sp, #0x28
 	pop {r3, r4}

@@ -1078,8 +1078,8 @@ _08146754: .4byte 0x085A860C
 _08146758: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Clockwise_BlackFade
 
-	thumb_func_start sub_0814675C
-sub_0814675C: @ 0x0814675C
+	thumb_func_start InitPatternWeaveTransition
+InitPatternWeaveTransition: @ 0x0814675C
 	push {r4, lr}
 	adds r4, r0, #0
 	bl InitTransitionData
@@ -1130,7 +1130,7 @@ _081467BC: .4byte 0x00003F41
 _081467C0: .4byte 0x020388C8
 _081467C4: .4byte 0x000008BE
 _081467C8: .4byte 0x08146FFD
-	thumb_func_end sub_0814675C
+	thumb_func_end InitPatternWeaveTransition
 
 	thumb_func_start Phase2_Aqua_Func1
 Phase2_Aqua_Func1: @ 0x081467CC
@@ -1141,7 +1141,7 @@ Phase2_Aqua_Func1: @ 0x081467CC
 	movs r0, #0x3c
 	strh r0, [r4, #0x18]
 	adds r0, r4, #0
-	bl sub_0814675C
+	bl InitPatternWeaveTransition
 	add r0, sp, #4
 	add r1, sp, #8
 	bl GetBg0TilesDst
@@ -1180,7 +1180,7 @@ Phase2_Magma_Func1: @ 0x08146820
 	movs r0, #0x3c
 	strh r0, [r4, #0x18]
 	adds r0, r4, #0
-	bl sub_0814675C
+	bl InitPatternWeaveTransition
 	add r0, sp, #4
 	add r1, sp, #8
 	bl GetBg0TilesDst
@@ -1219,7 +1219,7 @@ Phase2_Regi_Func1: @ 0x08146874
 	movs r0, #0x3c
 	strh r0, [r4, #0x18]
 	adds r0, r4, #0
-	bl sub_0814675C
+	bl InitPatternWeaveTransition
 	add r0, sp, #4
 	add r1, sp, #8
 	bl GetBg0TilesDst
@@ -1251,7 +1251,7 @@ Phase2_BigPokeball_Func1: @ 0x081468C0
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
-	bl sub_0814675C
+	bl InitPatternWeaveTransition
 	add r0, sp, #4
 	add r1, sp, #8
 	bl GetBg0TilesDst
@@ -8990,7 +8990,7 @@ Phase2_29_Func1: @ 0x0814A3E4
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
-	bl sub_0814675C
+	bl InitPatternWeaveTransition
 	add r0, sp, #4
 	add r1, sp, #8
 	bl GetBg0TilesDst

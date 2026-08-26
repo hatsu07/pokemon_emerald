@@ -59,8 +59,8 @@ _0810E722:
 	bx r0
 	thumb_func_end AnimEllipticalGust_Step
 
-	thumb_func_start sub_0810E728
-sub_0810E728: @ 0x0810E728
+	thumb_func_start AnimTask_AnimateGustTornadoPalette
+AnimTask_AnimateGustTornadoPalette: @ 0x0810E728
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -89,10 +89,10 @@ _0810E758: .4byte 0x03005B60
 _0810E75C: .4byte 0x020380BE
 _0810E760: .4byte 0x00002719
 _0810E764: .4byte 0x0810E769
-	thumb_func_end sub_0810E728
+	thumb_func_end AnimTask_AnimateGustTornadoPalette
 
-	thumb_func_start sub_0810E768
-sub_0810E768: @ 0x0810E768
+	thumb_func_start AnimTask_AnimateGustTornadoPalette_Step
+AnimTask_AnimateGustTornadoPalette_Step: @ 0x0810E768
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -163,7 +163,7 @@ _0810E7E8: .4byte 0x03005B60
 _0810E7EC: .4byte 0x020377B4
 _0810E7F0: .4byte 0x00000107
 _0810E7F4: .4byte 0x00000101
-	thumb_func_end sub_0810E768
+	thumb_func_end AnimTask_AnimateGustTornadoPalette_Step
 
 	thumb_func_start AnimGustToTarget
 AnimGustToTarget: @ 0x0810E7F8
@@ -494,8 +494,8 @@ _0810EA94: .4byte 0x020380D7
 _0810EA98: .4byte 0x0810EA9D
 	thumb_func_end AnimFlyBallAttack
 
-	thumb_func_start sub_0810EA9C
-sub_0810EA9C: @ 0x0810EA9C
+	thumb_func_start AnimFlyBallAttack_Step
+AnimFlyBallAttack_Step: @ 0x0810EA9C
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -557,10 +557,10 @@ _0810EB0C:
 	bx r0
 	.align 2, 0
 _0810EB14: .4byte 0x020205AC
-	thumb_func_end sub_0810EA9C
+	thumb_func_end AnimFlyBallAttack_Step
 
-	thumb_func_start sub_0810EB18
-sub_0810EB18: @ 0x0810EB18
+	thumb_func_start DestroyAnimSpriteAfterTimer
+DestroyAnimSpriteAfterTimer: @ 0x0810EB18
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -598,7 +598,7 @@ _0810EB58:
 	bx r0
 	.align 2, 0
 _0810EB60: .4byte 0x0203809E
-	thumb_func_end sub_0810EB18
+	thumb_func_end DestroyAnimSpriteAfterTimer
 
 	thumb_func_start AnimFallingFeather
 AnimFallingFeather: @ 0x0810EB64
@@ -861,8 +861,8 @@ _0810ED68: .4byte 0x02021B3C
 _0810ED6C: .4byte 0x0810ED71
 	thumb_func_end AnimFallingFeather
 
-	thumb_func_start sub_0810ED70
-sub_0810ED70: @ 0x0810ED70
+	thumb_func_start AnimFallingFeather_Step
+AnimFallingFeather_Step: @ 0x0810ED70
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1570,7 +1570,7 @@ _0810F286:
 	.align 2, 0
 _0810F294: .4byte 0x00007FFF
 _0810F298: .4byte 0x0810EB19
-	thumb_func_end sub_0810ED70
+	thumb_func_end AnimFallingFeather_Step
 
 	thumb_func_start AnimUnusedBubbleThrow
 AnimUnusedBubbleThrow: @ 0x0810F29C
@@ -1732,8 +1732,8 @@ _0810F3D2:
 	bx r0
 	thumb_func_end AnimWhirlwindLine_Step
 
-	thumb_func_start sub_0810F3D8
-sub_0810F3D8: @ 0x0810F3D8
+	thumb_func_start AnimTask_DrillPeckHitSplats
+AnimTask_DrillPeckHitSplats: @ 0x0810F3D8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1812,7 +1812,7 @@ _0810F474: .4byte 0x0203809E
 _0810F478: .4byte 0x020380BE
 _0810F47C: .4byte gBattleAnimSpriteTemplate_PiercingHit
 _0810F480: .4byte 0x020380D7
-	thumb_func_end sub_0810F3D8
+	thumb_func_end AnimTask_DrillPeckHitSplats
 
 	thumb_func_start AnimBounceBallShrink
 AnimBounceBallShrink: @ 0x0810F484

@@ -237,10 +237,10 @@ _0812500C:
 	bl ApplyImageEffect_Pointillism
 	b _0812509C
 _08125012:
-	bl sub_081252D0
+	bl ApplyImageEffect_Blur
 	b _0812509C
 _08125018:
-	bl sub_081254C8
+	bl ApplyImageEffect_BlackOutline
 	ldr r0, _08125028
 	ldrb r0, [r0]
 	bl sub_0812538C
@@ -248,54 +248,54 @@ _08125018:
 	.align 2, 0
 _08125028: .4byte 0x03005EB8
 _0812502C:
-	bl sub_081254C8
+	bl ApplyImageEffect_BlackOutline
 	bl sub_08125618
 	bl sub_08125430
 _08125038:
 	bl sub_08125618
 	b _0812509C
 _0812503E:
-	bl sub_081254C8
-	bl sub_081257E0
-	bl sub_081257E0
-	bl sub_08125888
+	bl ApplyImageEffect_BlackOutline
+	bl ApplyImageEffect_BlurRight
+	bl ApplyImageEffect_BlurRight
+	bl ApplyImageEffect_BlurDown
 	bl sub_08125430
 	b _0812509C
 _08125054:
-	bl sub_081256B0
+	bl ApplyImageEffect_Shimmer
 	b _0812509C
 _0812505A:
-	bl sub_081254C8
+	bl ApplyImageEffect_BlackOutline
 	b _0812509C
 _08125060:
-	bl sub_081257E0
+	bl ApplyImageEffect_BlurRight
 	b _0812509C
 _08125066:
-	bl sub_08125888
+	bl ApplyImageEffect_BlurDown
 	b _0812509C
 _0812506C:
-	bl sub_08125238
+	bl ApplyImageEffect_Grayscale
 	movs r0, #3
-	bl sub_081250A0
+	bl ApplyImageEffect_RedChannelGrayscale
 	b _0812509C
 _08125078:
-	bl sub_081254C8
-	bl sub_081257E0
-	bl sub_08125888
+	bl ApplyImageEffect_BlackOutline
+	bl ApplyImageEffect_BlurRight
+	bl ApplyImageEffect_BlurDown
 	bl sub_08125430
-	bl sub_081252D0
-	bl sub_081252D0
+	bl ApplyImageEffect_Blur
+	bl ApplyImageEffect_Blur
 	movs r0, #2
-	bl sub_081250A0
+	bl ApplyImageEffect_RedChannelGrayscale
 	movs r0, #4
-	bl sub_08125158
+	bl ApplyImageEffect_RedChannelGrayscaleHighlight
 _0812509C:
 	pop {r0}
 	bx r0
 	thumb_func_end sub_08124F14
 
-	thumb_func_start sub_081250A0
-sub_081250A0: @ 0x081250A0
+	thumb_func_start ApplyImageEffect_RedChannelGrayscale
+ApplyImageEffect_RedChannelGrayscale: @ 0x081250A0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -389,10 +389,10 @@ _08125148: .4byte 0x03005EBC
 _0812514C: .4byte 0x03005EA0
 _08125150: .4byte 0x03005EB4
 _08125154: .4byte 0x03005EA4
-	thumb_func_end sub_081250A0
+	thumb_func_end ApplyImageEffect_RedChannelGrayscale
 
-	thumb_func_start sub_08125158
-sub_08125158: @ 0x08125158
+	thumb_func_start ApplyImageEffect_RedChannelGrayscaleHighlight
+ApplyImageEffect_RedChannelGrayscaleHighlight: @ 0x08125158
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -489,7 +489,7 @@ _08125208: .4byte 0x03005EB4
 _0812520C: .4byte 0x03005EBC
 _08125210: .4byte 0x03005EA4
 _08125214: .4byte 0x03005EA0
-	thumb_func_end sub_08125158
+	thumb_func_end ApplyImageEffect_RedChannelGrayscaleHighlight
 
 	thumb_func_start ApplyImageEffect_Pointillism
 ApplyImageEffect_Pointillism: @ 0x08125218
@@ -499,7 +499,7 @@ ApplyImageEffect_Pointillism: @ 0x08125218
 _0812521E:
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_0812593C
+	bl AddPointillismPoints
 	adds r4, #1
 	cmp r4, r5
 	bls _0812521E
@@ -510,8 +510,8 @@ _0812521E:
 _08125234: .4byte 0x00000C7F
 	thumb_func_end ApplyImageEffect_Pointillism
 
-	thumb_func_start sub_08125238
-sub_08125238: @ 0x08125238
+	thumb_func_start ApplyImageEffect_Grayscale
+ApplyImageEffect_Grayscale: @ 0x08125238
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -586,10 +586,10 @@ _081252C0: .4byte 0x03005EB0
 _081252C4: .4byte 0x03005EB4
 _081252C8: .4byte 0x03005EBC
 _081252CC: .4byte 0x03005EA0
-	thumb_func_end sub_08125238
+	thumb_func_end ApplyImageEffect_Grayscale
 
-	thumb_func_start sub_081252D0
-sub_081252D0: @ 0x081252D0
+	thumb_func_start ApplyImageEffect_Blur
+ApplyImageEffect_Blur: @ 0x081252D0
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -682,7 +682,7 @@ _0812537C: .4byte 0x03005EBC
 _08125380: .4byte 0x03005EB4
 _08125384: .4byte 0x03005EA0
 _08125388: .4byte 0x03005EA8
-	thumb_func_end sub_081252D0
+	thumb_func_end ApplyImageEffect_Blur
 
 	thumb_func_start sub_0812538C
 sub_0812538C: @ 0x0812538C
@@ -846,8 +846,8 @@ _081254C0: .4byte 0x03005EBC
 _081254C4: .4byte 0x03005EA0
 	thumb_func_end sub_08125430
 
-	thumb_func_start sub_081254C8
-sub_081254C8: @ 0x081254C8
+	thumb_func_start ApplyImageEffect_BlackOutline
+ApplyImageEffect_BlackOutline: @ 0x081254C8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1011,7 +1011,7 @@ _08125608: .4byte 0x03005EB4
 _0812560C: .4byte 0x03005EBC
 _08125610: .4byte 0x03005EA0
 _08125614: .4byte 0x03005EB0
-	thumb_func_end sub_081254C8
+	thumb_func_end ApplyImageEffect_BlackOutline
 
 	thumb_func_start sub_08125618
 sub_08125618: @ 0x08125618
@@ -1091,8 +1091,8 @@ _081256A8: .4byte 0x03005EBC
 _081256AC: .4byte 0x03005EA0
 	thumb_func_end sub_08125618
 
-	thumb_func_start sub_081256B0
-sub_081256B0: @ 0x081256B0
+	thumb_func_start ApplyImageEffect_Shimmer
+ApplyImageEffect_Shimmer: @ 0x081256B0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1252,10 +1252,10 @@ _081257B8:
 	bx r0
 	.align 2, 0
 _081257DC: .4byte 0x03005EA4
-	thumb_func_end sub_081256B0
+	thumb_func_end ApplyImageEffect_Shimmer
 
-	thumb_func_start sub_081257E0
-sub_081257E0: @ 0x081257E0
+	thumb_func_start ApplyImageEffect_BlurRight
+ApplyImageEffect_BlurRight: @ 0x081257E0
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1338,10 +1338,10 @@ _08125878: .4byte 0x03005EB4
 _0812587C: .4byte 0x03005EBC
 _08125880: .4byte 0x03005EA0
 _08125884: .4byte 0x03005EB0
-	thumb_func_end sub_081257E0
+	thumb_func_end ApplyImageEffect_BlurRight
 
-	thumb_func_start sub_08125888
-sub_08125888: @ 0x08125888
+	thumb_func_start ApplyImageEffect_BlurDown
+ApplyImageEffect_BlurDown: @ 0x08125888
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1430,10 +1430,10 @@ _0812592C: .4byte 0x03005EBC
 _08125930: .4byte 0x03005EB4
 _08125934: .4byte 0x03005EA0
 _08125938: .4byte 0x03005EA8
-	thumb_func_end sub_08125888
+	thumb_func_end ApplyImageEffect_BlurDown
 
-	thumb_func_start sub_0812593C
-sub_0812593C: @ 0x0812593C
+	thumb_func_start AddPointillismPoints
+AddPointillismPoints: @ 0x0812593C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1688,7 +1688,7 @@ _08125AFE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0812593C
+	thumb_func_end AddPointillismPoints
 
 	thumb_func_start ConvertColorToGrayscale
 ConvertColorToGrayscale: @ 0x08125B10
@@ -2590,8 +2590,8 @@ _0812617C:
 	bx r0
 	thumb_func_end ConvertImageProcessingToGBA
 
-	thumb_func_start sub_0812618C
-sub_0812618C: @ 0x0812618C
+	thumb_func_start ApplyImageProcessingQuantization
+ApplyImageProcessingQuantization: @ 0x0812618C
 	push {lr}
 	ldr r2, _081261DC
 	ldrb r1, [r0, #0x18]
@@ -2652,35 +2652,35 @@ _08126204: @ jump table
 	.4byte _0812624A @ case 5
 _0812621C:
 	movs r0, #0
-	bl sub_0812638C
+	bl QuantizePalette_Standard
 	b _08126252
 _08126224:
 	movs r0, #1
-	bl sub_0812638C
+	bl QuantizePalette_Standard
 	b _08126252
 _0812622C:
-	bl sub_08126258
-	bl sub_081266FC
+	bl SetPresetPalette_PrimaryColors
+	bl QuantizePalette_PrimaryColors
 	b _08126252
 _08126236:
-	bl sub_08126358
+	bl SetPresetPalette_Grayscale
 	bl sub_0812664C
 	b _08126252
 _08126240:
-	bl sub_0812631C
-	bl sub_0812659C
+	bl SetPresetPalette_GrayscaleSmall
+	bl QuantizePalette_GrayscaleSmall
 	b _08126252
 _0812624A:
-	bl sub_08126300
+	bl SetPresetPalette_BlackAndWhite
 	bl sub_081264E4
 _08126252:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0812618C
+	thumb_func_end ApplyImageProcessingQuantization
 
-	thumb_func_start sub_08126258
-sub_08126258: @ 0x08126258
+	thumb_func_start SetPresetPalette_PrimaryColors
+SetPresetPalette_PrimaryColors: @ 0x08126258
 	ldr r2, _081262C0
 	ldr r1, [r2]
 	movs r0, #0
@@ -2749,10 +2749,10 @@ _081262F0: .4byte 0x00007566
 _081262F4: .4byte 0x00002CDD
 _081262F8: .4byte 0x00002FA6
 _081262FC: .4byte 0x000074CB
-	thumb_func_end sub_08126258
+	thumb_func_end SetPresetPalette_PrimaryColors
 
-	thumb_func_start sub_08126300
-sub_08126300: @ 0x08126300
+	thumb_func_start SetPresetPalette_BlackAndWhite
+SetPresetPalette_BlackAndWhite: @ 0x08126300
 	ldr r2, _08126314
 	ldr r0, [r2]
 	movs r1, #0
@@ -2766,10 +2766,10 @@ sub_08126300: @ 0x08126300
 	.align 2, 0
 _08126314: .4byte 0x03005EC0
 _08126318: .4byte 0x00007FFF
-	thumb_func_end sub_08126300
+	thumb_func_end SetPresetPalette_BlackAndWhite
 
-	thumb_func_start sub_0812631C
-sub_0812631C: @ 0x0812631C
+	thumb_func_start SetPresetPalette_GrayscaleSmall
+SetPresetPalette_GrayscaleSmall: @ 0x0812631C
 	push {r4, r5, lr}
 	ldr r1, _08126354
 	ldr r0, [r1]
@@ -2800,10 +2800,10 @@ _0812632E:
 	bx r0
 	.align 2, 0
 _08126354: .4byte 0x03005EC0
-	thumb_func_end sub_0812631C
+	thumb_func_end SetPresetPalette_GrayscaleSmall
 
-	thumb_func_start sub_08126358
-sub_08126358: @ 0x08126358
+	thumb_func_start SetPresetPalette_Grayscale
+SetPresetPalette_Grayscale: @ 0x08126358
 	push {r4, lr}
 	ldr r2, _08126388
 	ldr r1, [r2]
@@ -2830,10 +2830,10 @@ _08126366:
 	bx r0
 	.align 2, 0
 _08126388: .4byte 0x03005EC0
-	thumb_func_end sub_08126358
+	thumb_func_end SetPresetPalette_Grayscale
 
-	thumb_func_start sub_0812638C
-sub_0812638C: @ 0x0812638C
+	thumb_func_start QuantizePalette_Standard
+QuantizePalette_Standard: @ 0x0812638C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3006,7 +3006,7 @@ _081264CC:
 	.align 2, 0
 _081264DC: .4byte 0x03005EB0
 _081264E0: .4byte 0x03005EA8
-	thumb_func_end sub_0812638C
+	thumb_func_end QuantizePalette_Standard
 
 	thumb_func_start sub_081264E4
 sub_081264E4: @ 0x081264E4
@@ -3103,8 +3103,8 @@ _08126594: .4byte 0x03005EB0
 _08126598: .4byte 0x03005EA8
 	thumb_func_end sub_081264E4
 
-	thumb_func_start sub_0812659C
-sub_0812659C: @ 0x0812659C
+	thumb_func_start QuantizePalette_GrayscaleSmall
+QuantizePalette_GrayscaleSmall: @ 0x0812659C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3191,7 +3191,7 @@ _08126638:
 	.align 2, 0
 _08126644: .4byte 0x03005EB0
 _08126648: .4byte 0x03005EA8
-	thumb_func_end sub_0812659C
+	thumb_func_end QuantizePalette_GrayscaleSmall
 
 	thumb_func_start sub_0812664C
 sub_0812664C: @ 0x0812664C
@@ -3283,8 +3283,8 @@ _081266F4: .4byte 0x03005EB0
 _081266F8: .4byte 0x03005EA8
 	thumb_func_end sub_0812664C
 
-	thumb_func_start sub_081266FC
-sub_081266FC: @ 0x081266FC
+	thumb_func_start QuantizePalette_PrimaryColors
+QuantizePalette_PrimaryColors: @ 0x081266FC
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3371,7 +3371,7 @@ _08126798:
 	.align 2, 0
 _081267A4: .4byte 0x03005EB0
 _081267A8: .4byte 0x03005EA8
-	thumb_func_end sub_081266FC
+	thumb_func_end QuantizePalette_PrimaryColors
 
 	thumb_func_start QuantizePixel_Standard
 QuantizePixel_Standard: @ 0x081267AC

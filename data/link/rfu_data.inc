@@ -344,8 +344,8 @@ sASCII_RecoverCmds: @ char[5][16]
 	.globl sRfuShutdownTasks
 sRfuShutdownTasks:
 	.4byte Task_PlayerExchange @ Task_PlayerExchange
-	.4byte sub_080105A4 @ Task_PlayerExchangeUpdate
-	.4byte sub_080107FC @ Task_PlayerExchangeChat
+	.4byte Task_PlayerExchangeUpdate @ Task_PlayerExchangeUpdate
+	.4byte Task_PlayerExchangeChat @ Task_PlayerExchangeChat
 
 	.globl sASCII_RfuSourceFile
 sASCII_RfuSourceFile:

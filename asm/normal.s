@@ -244,8 +244,8 @@ _08116140: .4byte 0x020380BE
 _08116144: .4byte 0x08116149
 	thumb_func_end AnimComplexPaletteBlend
 
-	thumb_func_start sub_08116148
-sub_08116148: @ 0x08116148
+	thumb_func_start AnimComplexPaletteBlend_Step1
+AnimComplexPaletteBlend_Step1: @ 0x08116148
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x2e]
@@ -316,10 +316,10 @@ _081161CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08116148
+	thumb_func_end AnimComplexPaletteBlend_Step1
 
-	thumb_func_start sub_081161D4
-sub_081161D4: @ 0x081161D4
+	thumb_func_start AnimComplexPaletteBlend_Step2
+AnimComplexPaletteBlend_Step2: @ 0x081161D4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08116200
@@ -342,7 +342,7 @@ _081161FA:
 	bx r0
 	.align 2, 0
 _08116200: .4byte 0x02037C74
-	thumb_func_end sub_081161D4
+	thumb_func_end AnimComplexPaletteBlend_Step2
 
 	thumb_func_start AnimCirclingSparkle
 AnimCirclingSparkle: @ 0x08116204
@@ -412,7 +412,7 @@ sub_08116254: @ 0x08116254
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
 	movs r1, #0
-	bl sub_081162A4
+	bl BlendColorCycle
 	ldr r0, _081162A0
 	str r0, [r4]
 	pop {r4, r5}
@@ -424,8 +424,8 @@ _0811629C: .4byte 0x020380BE
 _081162A0: .4byte 0x081162F5
 	thumb_func_end sub_08116254
 
-	thumb_func_start sub_081162A4
-sub_081162A4: @ 0x081162A4
+	thumb_func_start BlendColorCycle
+BlendColorCycle: @ 0x081162A4
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r1, #0
@@ -464,7 +464,7 @@ sub_081162A4: @ 0x081162A4
 	bx r0
 	.align 2, 0
 _081162F0: .4byte 0x03005B60
-	thumb_func_end sub_081162A4
+	thumb_func_end BlendColorCycle
 
 	thumb_func_start sub_081162F4
 sub_081162F4: @ 0x081162F4
@@ -513,7 +513,7 @@ _08116338:
 	movs r2, #0
 _08116348:
 	adds r0, r4, #0
-	bl sub_081162A4
+	bl BlendColorCycle
 	b _08116356
 _08116350:
 	adds r0, r4, #0
@@ -524,8 +524,8 @@ _08116356:
 	bx r0
 	thumb_func_end sub_081162F4
 
-	thumb_func_start sub_0811635C
-sub_0811635C: @ 0x0811635C
+	thumb_func_start AnimTask_BlendColorCycleExclude
+AnimTask_BlendColorCycleExclude: @ 0x0811635C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -601,7 +601,7 @@ _081163D2:
 	ldrb r2, [r4, #0x10]
 	adds r0, r6, #0
 	movs r1, #0
-	bl sub_08116418
+	bl BlendColorCycleExclude
 	ldr r0, _08116414
 	str r0, [r4]
 	pop {r3, r4}
@@ -617,10 +617,10 @@ _08116408: .4byte 0x02023D10
 _0811640C: .4byte 0x020380D6
 _08116410: .4byte 0x020380D7
 _08116414: .4byte 0x08116469
-	thumb_func_end sub_0811635C
+	thumb_func_end AnimTask_BlendColorCycleExclude
 
-	thumb_func_start sub_08116418
-sub_08116418: @ 0x08116418
+	thumb_func_start BlendColorCycleExclude
+BlendColorCycleExclude: @ 0x08116418
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r1, #0
@@ -659,7 +659,7 @@ sub_08116418: @ 0x08116418
 	bx r0
 	.align 2, 0
 _08116464: .4byte 0x03005B60
-	thumb_func_end sub_08116418
+	thumb_func_end BlendColorCycleExclude
 
 	thumb_func_start sub_08116468
 sub_08116468: @ 0x08116468
@@ -708,7 +708,7 @@ _081164AC:
 	movs r2, #0
 _081164BC:
 	adds r0, r4, #0
-	bl sub_08116418
+	bl BlendColorCycleExclude
 	b _081164CA
 _081164C4:
 	adds r0, r4, #0
@@ -747,7 +747,7 @@ sub_081164D0: @ 0x081164D0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
 	movs r1, #0
-	bl sub_08116520
+	bl BlendColorCycleByTag
 	ldr r0, _0811651C
 	str r0, [r4]
 	pop {r4, r5}
@@ -759,8 +759,8 @@ _08116518: .4byte 0x020380BE
 _0811651C: .4byte 0x0811657D
 	thumb_func_end sub_081164D0
 
-	thumb_func_start sub_08116520
-sub_08116520: @ 0x08116520
+	thumb_func_start BlendColorCycleByTag
+BlendColorCycleByTag: @ 0x08116520
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r1, #0
@@ -804,7 +804,7 @@ sub_08116520: @ 0x08116520
 	bx r0
 	.align 2, 0
 _08116578: .4byte 0x03005B60
-	thumb_func_end sub_08116520
+	thumb_func_end BlendColorCycleByTag
 
 	thumb_func_start sub_0811657C
 sub_0811657C: @ 0x0811657C
@@ -853,7 +853,7 @@ _081165C0:
 	movs r2, #0
 _081165D0:
 	adds r0, r4, #0
-	bl sub_08116520
+	bl BlendColorCycleByTag
 	b _081165DE
 _081165D8:
 	adds r0, r4, #0
@@ -864,8 +864,8 @@ _081165DE:
 	bx r0
 	thumb_func_end sub_0811657C
 
-	thumb_func_start sub_081165E4
-sub_081165E4: @ 0x081165E4
+	thumb_func_start AnimTask_FlashAnimTagWithColor
+AnimTask_FlashAnimTagWithColor: @ 0x081165E4
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -916,10 +916,10 @@ sub_081165E4: @ 0x081165E4
 _08116644: .4byte 0x03005B60
 _08116648: .4byte 0x020380BE
 _0811664C: .4byte 0x08116651
-	thumb_func_end sub_081165E4
+	thumb_func_end AnimTask_FlashAnimTagWithColor
 
-	thumb_func_start sub_08116650
-sub_08116650: @ 0x08116650
+	thumb_func_start AnimTask_FlashAnimTagWithColor_Step1
+AnimTask_FlashAnimTagWithColor_Step1: @ 0x08116650
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1011,10 +1011,10 @@ _081166FC:
 	bx r0
 	.align 2, 0
 _08116704: .4byte 0x03005B60
-	thumb_func_end sub_08116650
+	thumb_func_end AnimTask_FlashAnimTagWithColor_Step1
 
-	thumb_func_start sub_08116708
-sub_08116708: @ 0x08116708
+	thumb_func_start AnimTask_FlashAnimTagWithColor_Step2
+AnimTask_FlashAnimTagWithColor_Step2: @ 0x08116708
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1055,10 +1055,10 @@ _0811674E:
 	.align 2, 0
 _08116758: .4byte 0x02037C74
 _0811675C: .4byte 0x03005B60
-	thumb_func_end sub_08116708
+	thumb_func_end AnimTask_FlashAnimTagWithColor_Step2
 
-	thumb_func_start sub_08116760
-sub_08116760: @ 0x08116760
+	thumb_func_start AnimTask_InvertScreenColor
+AnimTask_InvertScreenColor: @ 0x08116760
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1122,10 +1122,10 @@ _081167BE:
 _081167D8: .4byte 0x020380D6
 _081167DC: .4byte 0x020380D7
 _081167E0: .4byte 0x020380BE
-	thumb_func_end sub_08116760
+	thumb_func_end AnimTask_InvertScreenColor
 
-	thumb_func_start sub_081167E4
-sub_081167E4: @ 0x081167E4
+	thumb_func_start AnimTask_TintPalettes
+AnimTask_TintPalettes: @ 0x081167E4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1258,7 +1258,7 @@ _081168E4: .4byte 0x020380D7
 _081168E8: .4byte 0x0000FFFF
 _081168EC: .4byte 0x020205AC
 _081168F0: .4byte 0x03005AD0
-	thumb_func_end sub_081167E4
+	thumb_func_end AnimTask_TintPalettes
 
 	thumb_func_start AnimShakeMonOrBattlePlatforms
 AnimShakeMonOrBattlePlatforms: @ 0x081168F4
@@ -1333,7 +1333,7 @@ _0811695C:
 	lsrs r0, r0, #0x10
 	cmp r0, #1
 	bhi _08116980
-	bl sub_08116A44
+	bl AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled
 _08116980:
 	ldr r0, _08116994
 	str r0, [r4, #0x1c]
@@ -1346,8 +1346,8 @@ _08116990: .4byte 0x020380BE
 _08116994: .4byte 0x08116999
 	thumb_func_end AnimShakeMonOrBattlePlatforms
 
-	thumb_func_start sub_08116998
-sub_08116998: @ 0x08116998
+	thumb_func_start AnimShakeMonOrBattlePlatforms_Step
+AnimShakeMonOrBattlePlatforms_Step: @ 0x08116998
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	ldrh r1, [r3, #0x34]
@@ -1436,10 +1436,10 @@ _08116A32:
 _08116A38: .4byte 0x02023D10
 _08116A3C: .4byte 0x020205AC
 _08116A40: .4byte 0x02023E88
-	thumb_func_end sub_08116998
+	thumb_func_end AnimShakeMonOrBattlePlatforms_Step
 
-	thumb_func_start sub_08116A44
-sub_08116A44: @ 0x08116A44
+	thumb_func_start AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled
+AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled: @ 0x08116A44
 	push {r4, r5, r6, lr}
 	ldr r6, _08116AB8
 	ldr r4, _08116ABC
@@ -1527,7 +1527,7 @@ _08116AE8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08116A44
+	thumb_func_end AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled
 
 	thumb_func_start sub_08116AF4
 sub_08116AF4: @ 0x08116AF4
@@ -1570,8 +1570,8 @@ _08116B40: .4byte 0x02022AD6
 _08116B44: .4byte 0x08116B49
 	thumb_func_end sub_08116AF4
 
-	thumb_func_start sub_08116B48
-sub_08116B48: @ 0x08116B48
+	thumb_func_start AnimTask_ShakeBattlePlatforms_Step
+AnimTask_ShakeBattlePlatforms_Step: @ 0x08116B48
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1647,10 +1647,10 @@ _08116BD2:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08116B48
+	thumb_func_end AnimTask_ShakeBattlePlatforms_Step
 
-	thumb_func_start sub_08116BD8
-sub_08116BD8: @ 0x08116BD8
+	thumb_func_start AnimHitSplatBasic
+AnimHitSplatBasic: @ 0x08116BD8
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _08116BF8
@@ -1682,7 +1682,7 @@ _08116C04:
 	.align 2, 0
 _08116C18: .4byte 0x080A6085
 _08116C1C: .4byte 0x080A34C5
-	thumb_func_end sub_08116BD8
+	thumb_func_end AnimHitSplatBasic
 
 	thumb_func_start sub_08116C20
 sub_08116C20: @ 0x08116C20
@@ -1723,8 +1723,8 @@ _08116C68: .4byte 0x080A6085
 _08116C6C: .4byte 0x0810EB19
 	thumb_func_end sub_08116C20
 
-	thumb_func_start sub_08116C70
-sub_08116C70: @ 0x08116C70
+	thumb_func_start AnimHitSplatHandleInvert
+AnimHitSplatHandleInvert: @ 0x08116C70
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08116CA0
@@ -1743,17 +1743,17 @@ sub_08116C70: @ 0x08116C70
 	strh r0, [r1, #2]
 _08116C94:
 	adds r0, r4, #0
-	bl sub_08116BD8
+	bl AnimHitSplatBasic
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _08116CA0: .4byte 0x020380D6
 _08116CA4: .4byte 0x020380BE
-	thumb_func_end sub_08116C70
+	thumb_func_end AnimHitSplatHandleInvert
 
-	thumb_func_start sub_08116CA8
-sub_08116CA8: @ 0x08116CA8
+	thumb_func_start AnimHitSplatRandom
+AnimHitSplatRandom: @ 0x08116CA8
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, _08116CE0
@@ -1819,10 +1819,10 @@ _08116D30: .4byte 0x0000FFE8
 _08116D34: .4byte 0x0000FFF4
 _08116D38: .4byte 0x080A6015
 _08116D3C: .4byte 0x080A6085
-	thumb_func_end sub_08116CA8
+	thumb_func_end AnimHitSplatRandom
 
-	thumb_func_start sub_08116D40
-sub_08116D40: @ 0x08116D40
+	thumb_func_start AnimHitSplatOnMonEdge
+AnimHitSplatOnMonEdge: @ 0x08116D40
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, _08116DA0
@@ -1872,10 +1872,10 @@ _08116DA0: .4byte 0x020380BE
 _08116DA4: .4byte 0x020205AC
 _08116DA8: .4byte 0x080A6015
 _08116DAC: .4byte 0x080A6085
-	thumb_func_end sub_08116D40
+	thumb_func_end AnimHitSplatOnMonEdge
 
-	thumb_func_start sub_08116DB0
-sub_08116DB0: @ 0x08116DB0
+	thumb_func_start AnimCrossImpact
+AnimCrossImpact: @ 0x08116DB0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08116DC8
@@ -1909,10 +1909,10 @@ _08116DD4:
 _08116DEC: .4byte 0x020380BE
 _08116DF0: .4byte 0x080A34C5
 _08116DF4: .4byte 0x080A5D79
-	thumb_func_end sub_08116DB0
+	thumb_func_end AnimCrossImpact
 
-	thumb_func_start sub_08116DF8
-sub_08116DF8: @ 0x08116DF8
+	thumb_func_start AnimFlashingHitSplat
+AnimFlashingHitSplat: @ 0x08116DF8
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _08116E18
@@ -1940,7 +1940,7 @@ _08116E24:
 	bx r0
 	.align 2, 0
 _08116E30: .4byte 0x08116E35
-	thumb_func_end sub_08116DF8
+	thumb_func_end AnimFlashingHitSplat
 
 	thumb_func_start sub_08116E34
 sub_08116E34: @ 0x08116E34

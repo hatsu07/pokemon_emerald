@@ -8,7 +8,7 @@ IsWirelessAdapterConnected: @ 0x08008F68
 	push {lr}
 	bl SetWirelessCommType1
 	bl InitRFUAPI
-	bl sub_0800B97C
+	bl rfu_LMAN_REQBN_softReset_and_checkID
 	ldr r1, _08008F8C
 	cmp r0, r1
 	beq _08008F90
@@ -1546,8 +1546,8 @@ _08009B8C:
 	bx r1
 	thumb_func_end GetLinkPlayerCount
 
-	thumb_func_start sub_08009B90
-sub_08009B90: @ 0x08009B90
+	thumb_func_start AreAnyLinkPlayersUsingVersions
+AreAnyLinkPlayersUsingVersions: @ 0x08009B90
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -1585,7 +1585,7 @@ _08009BCC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08009B90
+	thumb_func_end AreAnyLinkPlayersUsingVersions
 
 	thumb_func_start sub_08009BD4
 sub_08009BD4: @ 0x08009BD4
@@ -1628,7 +1628,7 @@ IsFullLinkGroupWithNoRS: @ 0x08009C04
 	bne _08009C1E
 	movs r0, #2
 	movs r1, #1
-	bl sub_08009B90
+	bl AreAnyLinkPlayersUsingVersions
 	cmp r0, #0
 	bge _08009C22
 _08009C1E:
@@ -1646,7 +1646,7 @@ Link_AnyPartnersPlayingRubyOrSapphire: @ 0x08009C28
 	push {lr}
 	movs r0, #2
 	movs r1, #1
-	bl sub_08009B90
+	bl AreAnyLinkPlayersUsingVersions
 	cmp r0, #0
 	bge _08009C3A
 	movs r0, #0
@@ -1663,7 +1663,7 @@ Link_AnyPartnersPlayingFRLG_JP: @ 0x08009C40
 	push {lr}
 	movs r0, #4
 	movs r1, #5
-	bl sub_08009B90
+	bl AreAnyLinkPlayersUsingVersions
 	adds r2, r0, #0
 	cmp r2, #0
 	blt _08009C68
@@ -1774,7 +1774,7 @@ _08009CF8:
 	ldr r0, _08009D34
 	cmp r1, r0
 	bne _08009D60
-	bl sub_0807A198
+	bl GetGameProgressForLinkTrade
 	cmp r0, #1
 	beq _08009D48
 	cmp r0, #1
@@ -2257,7 +2257,7 @@ SendBlock: @ 0x0800A070
 _0800A088: .4byte 0x0300319C
 _0800A08C:
 	adds r0, r3, #0
-	bl sub_0800F968
+	bl Rfu_InitBlockSend
 _0800A092:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3401,8 +3401,8 @@ _0800A8CC: .4byte 0x030031E0
 _0800A8D0: .4byte 0x03003184
 	thumb_func_end LinkCB_WaitCloseLink
 
-	thumb_func_start sub_0800A8D4
-sub_0800A8D4: @ 0x0800A8D4
+	thumb_func_start SetLinkStandbyCallback
+SetLinkStandbyCallback: @ 0x0800A8D4
 	push {lr}
 	ldr r0, _0800A8E4
 	ldrb r0, [r0]
@@ -3430,7 +3430,7 @@ _0800A8FA:
 _0800A900: .4byte 0x030031E0
 _0800A904: .4byte 0x0800A90D
 _0800A908: .4byte 0x03003184
-	thumb_func_end sub_0800A8D4
+	thumb_func_end SetLinkStandbyCallback
 
 	thumb_func_start sub_0800A90C
 sub_0800A90C: @ 0x0800A90C
@@ -3454,8 +3454,8 @@ _0800A930: .4byte 0x030031E0
 _0800A934: .4byte 0x0800A939
 	thumb_func_end sub_0800A90C
 
-	thumb_func_start sub_0800A938
-sub_0800A938: @ 0x0800A938
+	thumb_func_start LinkCB_StandbyForAll
+LinkCB_StandbyForAll: @ 0x0800A938
 	push {r4, lr}
 	bl GetLinkPlayerCount
 	lsls r0, r0, #0x18
@@ -3501,7 +3501,7 @@ _0800A980:
 	.align 2, 0
 _0800A988: .4byte 0x0300318C
 _0800A98C: .4byte 0x030031E0
-	thumb_func_end sub_0800A938
+	thumb_func_end LinkCB_StandbyForAll
 
 	thumb_func_start CheckErrorStatus
 CheckErrorStatus: @ 0x0800A990
@@ -4038,8 +4038,8 @@ HasLinkErrorOccurred: @ 0x0800AE18
 _0800AE20: .4byte 0x0300310C
 	thumb_func_end HasLinkErrorOccurred
 
-	thumb_func_start sub_0800AE24
-sub_0800AE24: @ 0x0800AE24
+	thumb_func_start LocalLinkPlayerToBlock
+LocalLinkPlayerToBlock: @ 0x0800AE24
 	push {r4, r5, r6, lr}
 	bl InitLocalLinkPlayer
 	ldr r1, _0800AE70
@@ -4080,10 +4080,10 @@ _0800AE70: .4byte 0x030030D0
 _0800AE74: .4byte 0x02022684
 _0800AE78: .4byte 0x082BFF24
 _0800AE7C: .4byte 0x0202257C
-	thumb_func_end sub_0800AE24
+	thumb_func_end LocalLinkPlayerToBlock
 
-	thumb_func_start sub_0800AE80
-sub_0800AE80: @ 0x0800AE80
+	thumb_func_start LinkPlayerFromBlock
+LinkPlayerFromBlock: @ 0x0800AE80
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4127,7 +4127,7 @@ _0800AED0: .4byte 0x0202207C
 _0800AED4: .4byte 0x020226A0
 _0800AED8: .4byte 0x082BFF24
 _0800AEDC: .4byte 0x0800AA0D
-	thumb_func_end sub_0800AE80
+	thumb_func_end LinkPlayerFromBlock
 
 	thumb_func_start HandleLinkConnection
 HandleLinkConnection: @ 0x0800AEE0

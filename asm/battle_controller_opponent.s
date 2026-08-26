@@ -6325,8 +6325,8 @@ OpponentHandleUnknownYesNoBox: @ 0x08062114
 _08062128: .4byte 0x020229C0
 	thumb_func_end OpponentHandleUnknownYesNoBox
 
-	thumb_func_start sub_0806212C
-sub_0806212C: @ 0x0806212C
+	thumb_func_start OpponentHandleToggleUnkFlag
+OpponentHandleToggleUnkFlag: @ 0x0806212C
 	push {lr}
 	ldr r3, _08062150
 	ldr r1, [r3]
@@ -6345,7 +6345,7 @@ sub_0806212C: @ 0x0806212C
 	bx r0
 	.align 2, 0
 _08062150: .4byte 0x020229C0
-	thumb_func_end sub_0806212C
+	thumb_func_end OpponentHandleToggleUnkFlag
 
 	thumb_func_start sub_08062154
 sub_08062154: @ 0x08062154

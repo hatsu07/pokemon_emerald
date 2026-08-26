@@ -394,7 +394,7 @@ DecorationMenuAction_PutAway: @ 0x08126C6C
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	adds r0, r5, #0
-	bl sub_0812999C
+	bl HasDecorationsInUse
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08126CA0
@@ -2975,7 +2975,7 @@ _08128080:
 	adds r0, r5, #0
 	bl ConfigureCameraObjectForPlacingDecoration
 	adds r0, r6, #0
-	bl sub_08128240
+	bl SetUpDecorationShape
 	adds r0, r6, #0
 	adds r1, r5, #0
 	bl SetUpPlacingDecorationPlayerAvatar
@@ -3176,8 +3176,8 @@ _08128238: .4byte 0x0203A704
 _0812823C: .4byte 0x03005B30
 	thumb_func_end SetUpPlacingDecorationPlayerAvatar
 
-	thumb_func_start sub_08128240
-sub_08128240: @ 0x08128240
+	thumb_func_start SetUpDecorationShape
+SetUpDecorationShape: @ 0x08128240
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -3340,7 +3340,7 @@ _0812838A:
 	bx r0
 	.align 2, 0
 _08128390: .4byte 0x03005B60
-	thumb_func_end sub_08128240
+	thumb_func_end SetUpDecorationShape
 
 	thumb_func_start AttemptPlaceDecoration
 AttemptPlaceDecoration: @ 0x08128394
@@ -3373,7 +3373,7 @@ AttemptPlaceDecoration: @ 0x08128394
 	strh r2, [r0, #0x3c]
 	bl ResetCursorMovement
 	adds r0, r4, #0
-	bl sub_08128928
+	bl AttemptPlaceDecoration_
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -4074,8 +4074,8 @@ _08128916:
 	.align 2, 0
 	thumb_func_end CanPlaceDecoration
 
-	thumb_func_start sub_08128928
-sub_08128928: @ 0x08128928
+	thumb_func_start AttemptPlaceDecoration_
+AttemptPlaceDecoration_: @ 0x08128928
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -4131,10 +4131,10 @@ _0812899A:
 _081289A0: .4byte 0x02021C7C
 _081289A4: .4byte 0x085CA750
 _081289A8: .4byte 0x08129001
-	thumb_func_end sub_08128928
+	thumb_func_end AttemptPlaceDecoration_
 
-	thumb_func_start sub_081289AC
-sub_081289AC: @ 0x081289AC
+	thumb_func_start PlaceDecorationPrompt
+PlaceDecorationPrompt: @ 0x081289AC
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -4148,7 +4148,7 @@ sub_081289AC: @ 0x081289AC
 	bx r0
 	.align 2, 0
 _081289C8: .4byte 0x085821A8
-	thumb_func_end sub_081289AC
+	thumb_func_end PlaceDecorationPrompt
 
 	thumb_func_start sub_081289CC
 sub_081289CC: @ 0x081289CC
@@ -5869,8 +5869,8 @@ _081296C0:
 _081296D0: .4byte 0x020205AC
 	thumb_func_end AddDecorationIconObject
 
-	thumb_func_start sub_081296D4
-sub_081296D4: @ 0x081296D4
+	thumb_func_start ClearDecorationContextIndex
+ClearDecorationContextIndex: @ 0x081296D4
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r3, _081296EC
@@ -5884,7 +5884,7 @@ sub_081296D4: @ 0x081296D4
 	bx lr
 	.align 2, 0
 _081296EC: .4byte 0x02039E48
-	thumb_func_end sub_081296D4
+	thumb_func_end ClearDecorationContextIndex
 
 	thumb_func_start sub_081296F0
 sub_081296F0: @ 0x081296F0
@@ -5936,7 +5936,7 @@ _0812972C:
 	ldrh r0, [r4, #4]
 	strh r0, [r6]
 	ldrb r0, [r4]
-	bl sub_081296D4
+	bl ClearDecorationContextIndex
 	movs r1, #0
 	ldr r0, _08129794
 	ldr r0, [r0, #4]
@@ -5970,8 +5970,8 @@ _08129790: .4byte 0x0203A710
 _08129794: .4byte 0x02036FB8
 	thumb_func_end sub_081296F0
 
-	thumb_func_start sub_08129798
-sub_08129798: @ 0x08129798
+	thumb_func_start GetObjectEventLocalIdByFlag
+GetObjectEventLocalIdByFlag: @ 0x08129798
 	push {r4, r5, r6, lr}
 	movs r2, #0
 	ldr r0, _081297C4
@@ -6011,10 +6011,10 @@ _081297DC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08129798
+	thumb_func_end GetObjectEventLocalIdByFlag
 
-	thumb_func_start sub_081297E4
-sub_081297E4: @ 0x081297E4
+	thumb_func_start ClearRearrangementNonSprites
+ClearRearrangementNonSprites: @ 0x081297E4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6115,7 +6115,7 @@ _0812989E:
 	ldr r2, _081298C8
 	adds r0, r7, r2
 	ldrb r0, [r0]
-	bl sub_081296D4
+	bl ClearDecorationContextIndex
 _081298A8:
 	ldr r3, [sp, #4]
 	lsls r0, r3, #0x18
@@ -6139,10 +6139,10 @@ _081298CC: .4byte 0x02039E48
 _081298D0: .4byte 0x08580CD0
 _081298D4: .4byte 0x02036FB8
 _081298D8: .4byte 0x0203A790
-	thumb_func_end sub_081297E4
+	thumb_func_end ClearRearrangementNonSprites
 
-	thumb_func_start sub_081298DC
-sub_081298DC: @ 0x081298DC
+	thumb_func_start Task_PutAwayDecoration
+Task_PutAwayDecoration: @ 0x081298DC
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -6169,7 +6169,7 @@ _08129904:
 	beq _08129958
 	b _08129984
 _0812990E:
-	bl sub_081297E4
+	bl ClearRearrangementNonSprites
 	movs r0, #1
 	strh r0, [r4, #0xc]
 	b _08129984
@@ -6228,10 +6228,10 @@ _0812998C: .4byte 0x02021C7C
 _08129990: .4byte 0x085CA867
 _08129994: .4byte 0x08129D55
 _08129998: .4byte 0x02036FB8
-	thumb_func_end sub_081298DC
+	thumb_func_end Task_PutAwayDecoration
 
-	thumb_func_start sub_0812999C
-sub_0812999C: @ 0x0812999C
+	thumb_func_start HasDecorationsInUse
+HasDecorationsInUse: @ 0x0812999C
 	push {lr}
 	movs r1, #0
 	ldr r0, _081299B8
@@ -6259,7 +6259,7 @@ _081299C6:
 _081299C8:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0812999C
+	thumb_func_end HasDecorationsInUse
 
 	thumb_func_start SetUpPuttingAwayDecorationPlayerAvatar
 SetUpPuttingAwayDecorationPlayerAvatar: @ 0x081299CC
@@ -6278,7 +6278,7 @@ SetUpPuttingAwayDecorationPlayerAvatar: @ 0x081299CC
 	adds r0, r0, r2
 	ldrh r0, [r0, #0x2e]
 	strb r0, [r3]
-	bl sub_0812A3A8
+	bl LoadPlayerSpritePalette
 	ldr r0, _08129A20
 	movs r1, #0x78
 	movs r2, #0x50
@@ -6365,8 +6365,8 @@ _08129AA4: .4byte 0x0203A704
 _08129AA8: .4byte 0x03005B30
 	thumb_func_end SetUpPuttingAwayDecorationPlayerAvatar
 
-	thumb_func_start sub_08129AAC
-sub_08129AAC: @ 0x08129AAC
+	thumb_func_start Task_ContinuePuttingAwayDecorations
+Task_ContinuePuttingAwayDecorations: @ 0x08129AAC
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -6425,7 +6425,7 @@ _08129B1E:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08129AAC
+	thumb_func_end Task_ContinuePuttingAwayDecorations
 
 	thumb_func_start sub_08129B24
 sub_08129B24: @ 0x08129B24
@@ -6500,8 +6500,8 @@ _08129BB4: .4byte 0x03005B60
 _08129BB8: .4byte 0x08128DF9
 	thumb_func_end sub_08129B24
 
-	thumb_func_start sub_08129BBC
-sub_08129BBC: @ 0x08129BBC
+	thumb_func_start AttemptPutAwayDecoration
+AttemptPutAwayDecoration: @ 0x08129BBC
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -6515,16 +6515,16 @@ sub_08129BBC: @ 0x08129BBC
 	strh r1, [r0, #0x1c]
 	bl ResetCursorMovement
 	adds r0, r4, #0
-	bl sub_08129C64
+	bl AttemptPutAwayDecoration_
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _08129BE4: .4byte 0x03005B60
-	thumb_func_end sub_08129BBC
+	thumb_func_end AttemptPutAwayDecoration
 
-	thumb_func_start sub_08129BE8
-sub_08129BE8: @ 0x08129BE8
+	thumb_func_start AttemptCancelPutAwayDecoration
+AttemptCancelPutAwayDecoration: @ 0x08129BE8
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -6577,15 +6577,15 @@ _08129C54: .4byte 0x08007141
 _08129C58: .4byte 0x02021C7C
 _08129C5C: .4byte 0x085CA835
 _08129C60: .4byte 0x0812A1FD
-	thumb_func_end sub_08129BE8
+	thumb_func_end AttemptCancelPutAwayDecoration
 
-	thumb_func_start sub_08129C64
-sub_08129C64: @ 0x08129C64
+	thumb_func_start AttemptPutAwayDecoration_
+AttemptPutAwayDecoration_: @ 0x08129C64
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	adds r0, r5, #0
-	bl sub_0812A0F4
+	bl AttemptMarkDecorUnderCursorForRemoval
 	ldr r0, _08129C88
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -6683,10 +6683,10 @@ _08129D40:
 _08129D48: .4byte 0x02021C7C
 _08129D4C: .4byte 0x085CA842
 _08129D50: .4byte 0x08129D55
-	thumb_func_end sub_08129C64
+	thumb_func_end AttemptPutAwayDecoration_
 
-	thumb_func_start sub_08129D54
-sub_08129D54: @ 0x08129D54
+	thumb_func_start ContinuePuttingAwayDecorationsPrompt
+ContinuePuttingAwayDecorationsPrompt: @ 0x08129D54
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -6708,10 +6708,10 @@ _08129D74:
 	bx r0
 	.align 2, 0
 _08129D78: .4byte 0x03002360
-	thumb_func_end sub_08129D54
+	thumb_func_end ContinuePuttingAwayDecorationsPrompt
 
-	thumb_func_start sub_08129D7C
-sub_08129D7C: @ 0x08129D7C
+	thumb_func_start SetDecorRearrangementShape
+SetDecorRearrangementShape: @ 0x08129D7C
 	push {lr}
 	adds r3, r1, #0
 	lsls r0, r0, #0x18
@@ -6791,10 +6791,10 @@ _08129DFE:
 _08129E00:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08129D7C
+	thumb_func_end SetDecorRearrangementShape
 
-	thumb_func_start sub_08129E04
-sub_08129E04: @ 0x08129E04
+	thumb_func_start SetCameraSpritePosition
+SetCameraSpritePosition: @ 0x08129E04
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -6844,10 +6844,10 @@ _08129E5C: .4byte 0x020205AC
 _08129E60: .4byte 0x0203A704
 _08129E64: .4byte 0x08007141
 _08129E68: .4byte 0x0203A705
-	thumb_func_end sub_08129E04
+	thumb_func_end SetCameraSpritePosition
 
-	thumb_func_start sub_08129E6C
-sub_08129E6C: @ 0x08129E6C
+	thumb_func_start DecorationIsUnderCursor
+DecorationIsUnderCursor: @ 0x08129E6C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -6917,7 +6917,7 @@ _08129ECC:
 	subs r1, r6, r2
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
-	bl sub_08129E04
+	bl SetCameraSpritePosition
 	movs r0, #1
 	b _08129F0A
 	.align 2, 0
@@ -6933,10 +6933,10 @@ _08129F0A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08129E6C
+	thumb_func_end DecorationIsUnderCursor
 
-	thumb_func_start sub_08129F18
-sub_08129F18: @ 0x08129F18
+	thumb_func_start SetDecorRearrangementFlagIdIfFlagUnset
+SetDecorRearrangementFlagIdIfFlagUnset: @ 0x08129F18
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -7016,7 +7016,7 @@ _08129FB2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08129F18
+	thumb_func_end SetDecorRearrangementFlagIdIfFlagUnset
 
 	thumb_func_start sub_08129FC0
 sub_08129FC0: @ 0x08129FC0
@@ -7049,18 +7049,18 @@ _08129FD8:
 	ldr r5, _0812A028
 	adds r0, r1, #0
 	adds r1, r5, #0
-	bl sub_08129D7C
+	bl SetDecorRearrangementShape
 	lsls r1, r6, #0x18
 	lsrs r1, r1, #0x18
 	adds r0, r7, #0
 	adds r2, r5, #0
-	bl sub_08129E6C
+	bl DecorationIsUnderCursor
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	cmp r4, #1
 	bne _0812A030
 	strb r6, [r5]
-	bl sub_08129F18
+	bl SetDecorRearrangementFlagIdIfFlagUnset
 	ldr r0, _0812A02C
 	strb r4, [r0]
 	movs r0, #1
@@ -7147,7 +7147,7 @@ _0812A07C:
 	lsls r1, r1, #3
 	adds r1, r1, r0
 	strb r5, [r1]
-	bl sub_08129F18
+	bl SetDecorRearrangementFlagIdIfFlagUnset
 	ldrb r0, [r6]
 	adds r0, #1
 	strb r0, [r6]
@@ -7174,8 +7174,8 @@ _0812A0EC: .4byte 0x08580CD0
 _0812A0F0: .4byte 0x0203A710
 	thumb_func_end sub_0812A050
 
-	thumb_func_start sub_0812A0F4
-sub_0812A0F4: @ 0x0812A0F4
+	thumb_func_start AttemptMarkDecorUnderCursorForRemoval
+AttemptMarkDecorUnderCursorForRemoval: @ 0x0812A0F4
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -7203,11 +7203,11 @@ _0812A11A:
 	ldr r4, _0812A154
 	adds r0, r1, #0
 	adds r1, r4, #0
-	bl sub_08129D7C
+	bl SetDecorRearrangementShape
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_08129E6C
+	bl DecorationIsUnderCursor
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -7262,7 +7262,7 @@ _0812A198:
 _0812A1A0: .4byte 0x02039E48
 _0812A1A4: .4byte 0x0203A790
 _0812A1A8: .4byte 0x0203A710
-	thumb_func_end sub_0812A0F4
+	thumb_func_end AttemptMarkDecorUnderCursorForRemoval
 
 	thumb_func_start sub_0812A1AC
 sub_0812A1AC: @ 0x0812A1AC
@@ -7324,8 +7324,8 @@ sub_0812A1FC: @ 0x0812A1FC
 _0812A218: .4byte gDecorationData_08582234
 	thumb_func_end sub_0812A1FC
 
-	thumb_func_start sub_0812A21C
-sub_0812A21C: @ 0x0812A21C
+	thumb_func_start StopPuttingAwayDecorations
+StopPuttingAwayDecorations: @ 0x0812A21C
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -7338,7 +7338,7 @@ sub_0812A21C: @ 0x0812A21C
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0812A21C
+	thumb_func_end StopPuttingAwayDecorations
 
 	thumb_func_start sub_0812A238
 sub_0812A238: @ 0x0812A238
@@ -7366,8 +7366,8 @@ _0812A260: .4byte 0x03005B60
 _0812A264: .4byte 0x0812A269
 	thumb_func_end sub_0812A238
 
-	thumb_func_start sub_0812A268
-sub_0812A268: @ 0x0812A268
+	thumb_func_start Task_StopPuttingAwayDecorations
+Task_StopPuttingAwayDecorations: @ 0x0812A268
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -7416,10 +7416,10 @@ _0812A2BE:
 _0812A2C4: .4byte 0x03005B0C
 _0812A2C8: .4byte 0x0812A341
 _0812A2CC: .4byte 0x08085A31
-	thumb_func_end sub_0812A268
+	thumb_func_end Task_StopPuttingAwayDecorations
 
-	thumb_func_start sub_0812A2D0
-sub_0812A2D0: @ 0x0812A2D0
+	thumb_func_start Task_ReinitializeDecorationMenuHandler
+Task_ReinitializeDecorationMenuHandler: @ 0x0812A2D0
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -7478,10 +7478,10 @@ _0812A336:
 	bx r0
 	.align 2, 0
 _0812A33C: .4byte 0x08126B49
-	thumb_func_end sub_0812A2D0
+	thumb_func_end Task_ReinitializeDecorationMenuHandler
 
-	thumb_func_start sub_0812A340
-sub_0812A340: @ 0x0812A340
+	thumb_func_start FieldCB_StopPuttingAwayDecorations
+FieldCB_StopPuttingAwayDecorations: @ 0x0812A340
 	push {lr}
 	bl pal_fill_black
 	movs r0, #0
@@ -7505,7 +7505,7 @@ sub_0812A340: @ 0x0812A340
 	.align 2, 0
 _0812A370: .4byte 0x0812A2D1
 _0812A374: .4byte 0x03005B60
-	thumb_func_end sub_0812A340
+	thumb_func_end FieldCB_StopPuttingAwayDecorations
 
 	thumb_func_start InitializeCameraSprite1
 InitializeCameraSprite1: @ 0x0812A378
@@ -7537,8 +7537,8 @@ _0812A3A4:
 	bx r0
 	thumb_func_end InitializeCameraSprite1
 
-	thumb_func_start sub_0812A3A8
-sub_0812A3A8: @ 0x0812A3A8
+	thumb_func_start LoadPlayerSpritePalette
+LoadPlayerSpritePalette: @ 0x0812A3A8
 	push {lr}
 	ldr r0, _0812A3BC
 	ldr r0, [r0]
@@ -7559,7 +7559,7 @@ _0812A3CA:
 	bx r0
 	.align 2, 0
 _0812A3D0: .4byte gDecorationData_085822C4
-	thumb_func_end sub_0812A3A8
+	thumb_func_end LoadPlayerSpritePalette
 
 	thumb_func_start FreePlayerSpritePalette
 FreePlayerSpritePalette: @ 0x0812A3D4
@@ -7570,8 +7570,8 @@ FreePlayerSpritePalette: @ 0x0812A3D4
 	bx r0
 	thumb_func_end FreePlayerSpritePalette
 
-	thumb_func_start sub_0812A3E0
-sub_0812A3E0: @ 0x0812A3E0
+	thumb_func_start DecorationItemsMenuAction_AttemptToss
+DecorationItemsMenuAction_AttemptToss: @ 0x0812A3E0
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -7627,10 +7627,10 @@ _0812A454:
 _0812A45C: .4byte 0x02021C7C
 _0812A460: .4byte 0x085CA7F2
 _0812A464: .4byte 0x08127A0D
-	thumb_func_end sub_0812A3E0
+	thumb_func_end DecorationItemsMenuAction_AttemptToss
 
-	thumb_func_start sub_0812A468
-sub_0812A468: @ 0x0812A468
+	thumb_func_start TossDecorationPrompt
+TossDecorationPrompt: @ 0x0812A468
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -7644,7 +7644,7 @@ sub_0812A468: @ 0x0812A468
 	bx r0
 	.align 2, 0
 _0812A484: .4byte gDecorationData_08582300
-	thumb_func_end sub_0812A468
+	thumb_func_end TossDecorationPrompt
 
 	thumb_func_start sub_0812A488
 sub_0812A488: @ 0x0812A488

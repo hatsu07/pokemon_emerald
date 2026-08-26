@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_08103C98
-sub_08103C98: @ 0x08103C98
+	thumb_func_start AnimCirclingFinger
+AnimCirclingFinger: @ 0x08103C98
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl SetSpriteCoordsToAnimAttackerCoords
@@ -39,10 +39,10 @@ sub_08103C98: @ 0x08103C98
 _08103CDC: .4byte 0x020380BE
 _08103CE0: .4byte 0x080A6015
 _08103CE4: .4byte 0x080A5D19
-	thumb_func_end sub_08103C98
+	thumb_func_end AnimCirclingFinger
 
-	thumb_func_start sub_08103CE8
-sub_08103CE8: @ 0x08103CE8
+	thumb_func_start AnimBouncingMusicNote
+AnimBouncingMusicNote: @ 0x08103CE8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08103CFC
@@ -72,7 +72,7 @@ _08103D06:
 	.align 2, 0
 _08103D20: .4byte 0x020380D7
 _08103D24: .4byte 0x08103D29
-	thumb_func_end sub_08103CE8
+	thumb_func_end AnimBouncingMusicNote
 
 	thumb_func_start AnimBouncingMusicNote_Step
 AnimBouncingMusicNote_Step: @ 0x08103D28
@@ -133,8 +133,8 @@ _08103D88:
 	bx r0
 	thumb_func_end AnimBouncingMusicNote_Step
 
-	thumb_func_start sub_08103D8C
-sub_08103D8C: @ 0x08103D8C
+	thumb_func_start AnimVibrateBattlerBack_Step
+AnimVibrateBattlerBack_Step: @ 0x08103D8C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r3, _08103DD8
@@ -174,10 +174,10 @@ _08103DCA:
 	bx r0
 	.align 2, 0
 _08103DD8: .4byte 0x020205AC
-	thumb_func_end sub_08103D8C
+	thumb_func_end AnimVibrateBattlerBack_Step
 
-	thumb_func_start sub_08103DDC
-sub_08103DDC: @ 0x08103DDC
+	thumb_func_start AnimVibrateBattlerBack
+AnimVibrateBattlerBack: @ 0x08103DDC
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r4, _08103E24
@@ -245,10 +245,10 @@ _08103E3E:
 	.align 2, 0
 _08103E68: .4byte 0x020380BE
 _08103E6C: .4byte 0x08103D8D
-	thumb_func_end sub_08103DDC
+	thumb_func_end AnimVibrateBattlerBack
 
-	thumb_func_start sub_08103E70
-sub_08103E70: @ 0x08103E70
+	thumb_func_start AnimMovingClamp
+AnimMovingClamp: @ 0x08103E70
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #1
@@ -272,7 +272,7 @@ sub_08103E70: @ 0x08103E70
 _08103E9C: .4byte 0x020380BE
 _08103EA0: .4byte 0x080A5D79
 _08103EA4: .4byte 0x08103EA9
-	thumb_func_end sub_08103E70
+	thumb_func_end AnimMovingClamp
 
 	thumb_func_start AnimMovingClamp_Step
 AnimMovingClamp_Step: @ 0x08103EA8

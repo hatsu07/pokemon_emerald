@@ -27,7 +27,7 @@ sPokenavBgDotsTilemap:
 	.if (. - sPokenavBgDotsTilemap) != 0xA0
 	.error "sPokenavBgDotsTilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085F1710: pokenav_unk_2.s: sub_081C91BC
+	@ pret/pokeemerald-jp direct xref for 0x085F1710: pokenav_unk_2.s: LoopedTask_OpenMenu
 	.globl gPokenavUnk2Data_085F1710
 gPokenavUnk2Data_085F1710: @ 0x085F1710
 	@ analyzed canonical ROM range 0x085F1710-0x085F172F
@@ -49,7 +49,7 @@ gPokenavMessageBox_Tilemap:
 	.if (. - gPokenavMessageBox_Tilemap) != 0xB8
 	.error "gPokenavMessageBox_Tilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085F1838: pokenav_unk_2.s: sub_081C91BC
+	@ pret/pokeemerald-jp direct xref for 0x085F1838: pokenav_unk_2.s: LoopedTask_OpenMenu
 	.globl gPokenavUnk2Data_085F1838
 gPokenavUnk2Data_085F1838: @ 0x085F1838
 	@ analyzed canonical ROM range 0x085F1838-0x085F1857
@@ -64,7 +64,7 @@ sPokenavDeviceBgTiles:
 	.if (. - sPokenavDeviceBgTiles) != 0x288
 	.error "sPokenavDeviceBgTiles compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085F1AE0: pokenav_unk_2.s: sub_081C91BC
+	@ pret/pokeemerald-jp direct xref for 0x085F1AE0: pokenav_unk_2.s: LoopedTask_OpenMenu
 .globl sPokenavDeviceBgTilemap
 sPokenavDeviceBgTilemap: @ 0x085F1AE0
 	@ confirmed GBA LZ77 stream: compressed=0x10D, decompressed=0x500
@@ -92,7 +92,7 @@ gLz77Asset_085F1C90: @ 0x085F1C90
 	.globl gLz77Asset_085F268C
 gLz77Asset_085F268C: @ 0x085F268C
 	.incbin "build/graphics/pokenav/blue_light_rom_exact.4bpp.lz"
-	@ pret/pokeemerald-jp direct xref for 0x085F26FC: pokenav_unk_2.s: sub_081C91BC
+	@ pret/pokeemerald-jp direct xref for 0x085F26FC: pokenav_unk_2.s: LoopedTask_OpenMenu
 	.globl gPokenavUnk2Data_085F26FC
 gPokenavUnk2Data_085F26FC: @ 0x085F26FC
 	@ analyzed canonical ROM range 0x085F26FC-0x085F2707
@@ -107,7 +107,7 @@ gPokenavUnk2Data_085F26FC: @ 0x085F26FC
 	.4byte LoopedTask_ReturnToConditionMenu
 	.4byte LoopedTask_SelectRibbonsNoWinners
 	.4byte LoopedTask_ReShowDescription
-	.4byte sub_081C96D4
+	.4byte LoopedTask_OpenPokenavFeature
 	@ pret/pokeemerald-jp direct xref for 0x085F272C: pokenav_unk_2.s: LoadPokenavOptionPalettes
 	.globl gPokenavUnk2Data_085F272C
 gPokenavUnk2Data_085F272C: @ 0x085F272C
@@ -130,7 +130,7 @@ gPokenavUnk2Data_085F273C: @ 0x085F273C
 	.2byte 0x0040, 0x0004, 0x0060, 0x0002, 0x0080, 0x0003, 0x00A0, 0x0001
 	.2byte 0x00C0, 0x0001, 0x00E0, 0x0004, 0x0100, 0x0001, 0x0120, 0x0002
 	.2byte 0x0140, 0x0000, 0x0160, 0x0000, 0x0180, 0x0003
-	@ pret/pokeemerald-jp direct xref for 0x085F27A8: pokenav_unk_2.s: sub_081CA1E8
+	@ pret/pokeemerald-jp direct xref for 0x085F27A8: pokenav_unk_2.s: SetMenuOptionGlow
 	.globl gPokenavUnk2Data_085F27A8
 gPokenavUnk2Data_085F27A8: @ 0x085F27A8
 	@ analyzed canonical ROM range 0x085F27A8-0x085F27AB
@@ -198,14 +198,14 @@ gPokenavUnk2Data_085F2834: @ 0x085F2834
 	.4byte gText_Rom_5CB676
 	.4byte gText_Rom_5CB687
 	.4byte gText_Rom_5CB699
-	@ pret/pokeemerald-jp direct xref for 0x085F2874: pokenav_unk_2.s: sub_081C9EC0
+	@ pret/pokeemerald-jp direct xref for 0x085F2874: pokenav_unk_2.s: PrintCurrentOptionDescription
 	.globl gPokenavUnk2Data_085F2874
 gPokenavUnk2Data_085F2874: @ 0x085F2874
 	@ analyzed canonical ROM range 0x085F2874-0x085F2876
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x06, 0x08, 0x07
-	@ pret/pokeemerald-jp direct xref for 0x085F2877: pokenav_unk_2.s: sub_081C9F1C
+	@ pret/pokeemerald-jp direct xref for 0x085F2877: pokenav_unk_2.s: PrintNoRibbonWinners
 	.globl gPokenavUnk2Data_085F2877
 gPokenavUnk2Data_085F2877: @ 0x085F2877
 	@ analyzed canonical ROM range 0x085F2877-0x085F28B3
@@ -215,7 +215,7 @@ gPokenavUnk2Data_085F2877: @ 0x085F2877
 	.byte 0x01, 0x00, 0x00, 0x00, 0x00, 0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00
 	.byte 0x01, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x10, 0x00, 0x00, 0x12, 0x00, 0x00, 0xFF, 0x7F, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x84, 0x28, 0x5F, 0x08, 0x94, 0x28, 0x5F, 0x08
-	@ pret/pokeemerald-jp direct xref for 0x085F28B4: pokenav_unk_2.s: sub_081C97D8
+	@ pret/pokeemerald-jp direct xref for 0x085F28B4: pokenav_unk_2.s: CreateMenuOptionSprites
 	.globl gPokenavUnk2Data_085F28B4
 gPokenavUnk2Data_085F28B4: @ 0x085F28B4
 	@ analyzed canonical ROM range 0x085F28B4-0x085F28D3
@@ -231,13 +231,13 @@ gPokenavUnk2Data_085F28B4: @ 0x085F28B4
 	@ ANALYSIS: U32_TABLE size=0x8 entries=2
 	.4byte 0x80004000 @ +0x18
 	.4byte 0x00000800 @ +0x1C
-	@ pret/pokeemerald-jp direct xref for 0x085F28D4: pokenav_unk_2.s: sub_081C9DEC
+	@ pret/pokeemerald-jp direct xref for 0x085F28D4: pokenav_unk_2.s: CreateMatchCallBlueLightSprite
 	.globl gPokenavUnk2Data_085F28D4
 gPokenavUnk2Data_085F28D4: @ 0x085F28D4
 	@ analyzed canonical ROM range 0x085F28D4-0x085F28EB
 sSpriteTemplate_085F28D4: @ 0x085F28D4
 	rodata_sprite_template 0x0001, 0x0003, 0x085F28CC, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x085F28EC: pokenav_unk_2.s: sub_081CA0D8
+	@ pret/pokeemerald-jp direct xref for 0x085F28EC: pokenav_unk_2.s: SetupPokenavMenuScanlineEffects
 	.globl gPokenavUnk2Data_085F28EC
 gPokenavUnk2Data_085F28EC: @ 0x085F28EC
 	@ analyzed canonical ROM range 0x085F28EC-0x085F28F7

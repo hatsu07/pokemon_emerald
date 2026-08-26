@@ -286,7 +286,7 @@
 	.4byte gText_ApprenticeChallenge13
 	.4byte gText_ApprenticeChallenge14
 	.4byte gText_ApprenticeChallenge15
-	@ pret/pokeemerald-jp direct xref for 0x085DC99C: apprentice.s: sub_0819FE70
+	@ pret/pokeemerald-jp direct xref for 0x085DC99C: apprentice.s: GetRandomAlternateMove
 	.globl gApprenticeData_085DC99C
 gApprenticeData_085DC99C: @ 0x085DC99C
 	@ analyzed canonical ROM range 0x085DC99C-0x085DCAFE
@@ -315,7 +315,7 @@ gApprenticeData_085DC99C: @ 0x085DC99C
 	.byte 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x01, 0x00, 0x01, 0x01
 	.byte 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x01
 	.byte 0x01, 0x01, 0x01
-	@ pret/pokeemerald-jp direct xref for 0x085DCAFF: apprentice.s: sub_0819FC3C
+	@ pret/pokeemerald-jp direct xref for 0x085DCAFF: apprentice.s: SetRandomQuestionData
 	.globl gApprenticeData_085DCAFF
 gApprenticeData_085DCAFF: @ 0x085DCAFF
 	@ analyzed canonical ROM range 0x085DCAFF-0x085DCB0B
@@ -335,11 +335,11 @@ gApprenticeData_085DCAFF: @ 0x085DCAFF
 	.4byte sub_081A1544
 	.4byte ApprenticeGetQuestion
 	.4byte sub_081A087C
-	.4byte sub_081A0C08
-	.4byte sub_081A0C9C
-	.4byte sub_081A0EBC
+	.4byte SetApprenticePartyMon
+	.4byte InitQuestionData
+	.4byte FreeQuestionData
 	.4byte sub_081A0ED4
-	.4byte sub_081A0C48
+	.4byte SetApprenticeMonMove
 	.4byte SetLeadApprenticeMon
 	.4byte Script_ApprenticeOpenBagMenu
 	.4byte TrySetApprenticeHeldItem
@@ -503,16 +503,16 @@ gFrontierUtilData_085DD228: @ 0x085DD228
 	.4byte SetFrontierTrainers
 	.4byte SaveSelectedParty
 	.4byte ShowFacilityResultsWindow
-	.4byte sub_081A2F90
-	.4byte sub_081A337C
+	.4byte CheckPutFrontierTVShowOnAir
+	.4byte Script_GetFrontierBrainStatus
 	.4byte IsTrainerFrontierBrain
 	.4byte GiveBattlePoints
 	.4byte GetFacilitySymbolCount
 	.4byte GiveFacilitySymbol
 	.4byte CheckBattleTypeFlag
 	.4byte sub_081A3CF0
-	.4byte sub_081A3EB0
-	.4byte sub_081A3EBC
+	.4byte ValidateVisitingTrainer
+	.4byte IncrementWinStreak
 	.4byte RestoreHeldItems
 	.4byte PrintAligned
 	.4byte GetFrontierBrainTrainerClass

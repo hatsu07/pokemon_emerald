@@ -137,8 +137,8 @@ _0815171A:
 	bx r1
 	thumb_func_end RouletteFlash_Remove
 
-	thumb_func_start sub_08151720
-sub_08151720: @ 0x08151720
+	thumb_func_start RouletteFlash_FadePalette
+RouletteFlash_FadePalette: @ 0x08151720
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -416,10 +416,10 @@ _0815191A:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08151720
+	thumb_func_end RouletteFlash_FadePalette
 
-	thumb_func_start sub_08151928
-sub_08151928: @ 0x08151928
+	thumb_func_start RouletteFlash_FlashPalette
+RouletteFlash_FlashPalette: @ 0x08151928
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -498,7 +498,7 @@ _081519A6:
 	.align 2, 0
 _081519B0: .4byte 0x020377B4
 _081519B4: .4byte 0x020373B4
-	thumb_func_end sub_08151928
+	thumb_func_end RouletteFlash_FlashPalette
 
 	thumb_func_start task_tutorial_controls_fadein
 task_tutorial_controls_fadein: @ 0x081519B8
@@ -536,12 +536,12 @@ _081519C4:
 	beq _08151A00
 	adds r0, r3, #4
 	adds r0, r4, r0
-	bl sub_08151720
+	bl RouletteFlash_FadePalette
 	b _08151A08
 _08151A00:
 	adds r0, r3, #4
 	adds r0, r4, r0
-	bl sub_08151928
+	bl RouletteFlash_FlashPalette
 _08151A08:
 	adds r0, r6, r5
 	lsls r0, r0, #2

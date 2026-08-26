@@ -2718,8 +2718,8 @@ _081ABEB8: .4byte 0x081ABEC1
 _081ABEBC: .4byte 0x03005B60
 	thumb_func_end SwitchBagPocket
 
-	thumb_func_start sub_081ABEC0
-sub_081ABEC0: @ 0x081ABEC0
+	thumb_func_start Task_SwitchBagPocket
+Task_SwitchBagPocket: @ 0x081ABEC0
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -2865,7 +2865,7 @@ _081ABFF2:
 	.align 2, 0
 _081ABFF8: .4byte 0x0203CB29
 _081ABFFC: .4byte 0x03006050
-	thumb_func_end sub_081ABEC0
+	thumb_func_end Task_SwitchBagPocket
 
 	thumb_func_start bag_menu_leave_maybe
 bag_menu_leave_maybe: @ 0x081AC000
@@ -4009,8 +4009,8 @@ _081AC9A0: .4byte 0x085DF7EC
 _081AC9A4: .4byte 0x0203CB20
 	thumb_func_end sub_081AC938
 
-	thumb_func_start unknown_item_menu_type
-unknown_item_menu_type: @ 0x081AC9A8
+	thumb_func_start Task_ItemContext_Normal
+Task_ItemContext_Normal: @ 0x081AC9A8
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -4050,7 +4050,7 @@ _081AC9EC:
 	.align 2, 0
 _081AC9F4: .4byte 0x03005B60
 _081AC9F8: .4byte 0x081ACA71
-	thumb_func_end unknown_item_menu_type
+	thumb_func_end Task_ItemContext_Normal
 
 	thumb_func_start Task_HandleInBattleItemMenuInput
 Task_HandleInBattleItemMenuInput: @ 0x081AC9FC
@@ -4150,7 +4150,7 @@ _081ACAB4:
 	movs r1, #1
 	rsbs r1, r1, #0
 	movs r0, #0
-	bl sub_08199250
+	bl ChangeMenuGridCursorPosition
 	b _081ACBE8
 	.align 2, 0
 _081ACAC8: .4byte 0x03002360
@@ -4182,7 +4182,7 @@ _081ACAEA:
 	bl PlaySE
 	movs r0, #0
 	movs r1, #1
-	bl sub_08199250
+	bl ChangeMenuGridCursorPosition
 	b _081ACBE8
 	.align 2, 0
 _081ACB0C: .4byte 0x0203CB20
@@ -4246,7 +4246,7 @@ _081ACB66:
 	movs r0, #1
 _081ACB8A:
 	movs r1, #0
-	bl sub_08199250
+	bl ChangeMenuGridCursorPosition
 	b _081ACBE8
 _081ACB92:
 	ldrh r1, [r5, #0x2e]
@@ -5208,7 +5208,7 @@ _081AD348:
 	bl ScriptContext2_Enable
 	bl FreezeEventObjects
 	bl PlayerFreeze
-	bl sub_0808B658
+	bl StopPlayerAvatar
 	ldr r2, _081AD3B4
 	ldr r0, [r4]
 	adds r0, r0, r5
@@ -5755,7 +5755,7 @@ DisplayDepositItemAskString: @ 0x081AD800
 	cmp r0, #1
 	bne _081AD82C
 	adds r0, r2, #0
-	bl sub_081AD928
+	bl TryDepositItem
 	b _081AD872
 	.align 2, 0
 _081AD828: .4byte 0x03005B68
@@ -5803,8 +5803,8 @@ _081AD888: .4byte 0x085C94B9
 _081AD88C: .4byte 0x081AD891
 	thumb_func_end DisplayDepositItemAskString
 
-	thumb_func_start sub_081AD890
-sub_081AD890: @ 0x081AD890
+	thumb_func_start Task_ChooseHowManyToDeposit
+Task_ChooseHowManyToDeposit: @ 0x081AD890
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -5847,7 +5847,7 @@ _081AD8D4:
 	movs r0, #7
 	bl BagMenu_RemoveWindow
 	adds r0, r4, #0
-	bl sub_081AD928
+	bl TryDepositItem
 	b _081AD922
 	.align 2, 0
 _081AD8F4: .4byte 0x03002360
@@ -5872,10 +5872,10 @@ _081AD922:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081AD890
+	thumb_func_end Task_ChooseHowManyToDeposit
 
-	thumb_func_start sub_081AD928
-sub_081AD928: @ 0x081AD928
+	thumb_func_start TryDepositItem
+TryDepositItem: @ 0x081AD928
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5982,7 +5982,7 @@ _081ADA00:
 	.align 2, 0
 _081ADA10: .4byte 0x085C94DA
 _081ADA14: .4byte 0x081ADA19
-	thumb_func_end sub_081AD928
+	thumb_func_end TryDepositItem
 
 	thumb_func_start sub_081ADA18
 sub_081ADA18: @ 0x081ADA18

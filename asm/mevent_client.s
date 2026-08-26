@@ -412,7 +412,7 @@ _0801D58C:
 	b _0801D614
 _0801D598:
 	ldr r0, [r4, #0x18]
-	bl sub_0801ACE4
+	bl SaveWonderCard
 	b _0801D614
 _0801D5A0:
 	ldr r0, [r4, #0x18]
@@ -420,7 +420,7 @@ _0801D5A0:
 	cmp r0, #0
 	bne _0801D5BC
 	ldr r0, [r4, #0x18]
-	bl sub_0801AB50
+	bl SaveWonderNews
 	adds r0, r4, #0
 	movs r1, #0x13
 	movs r2, #0

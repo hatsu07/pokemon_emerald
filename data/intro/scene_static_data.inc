@@ -536,16 +536,16 @@ sGameFreakLettersMoveSpeed: @ 0x085C5FFC
 .globl sSpriteTemplate_GameFreakLetter
 sSpriteTemplate_GameFreakLetter: @ 0x085C6010
 	@ GAME FREAK letter sprites
-	rodata_sprite_template INTRO_TAG_PART1_SPRITES, INTRO_TAG_PART1_PALETTE, sOamData_GameFreakLetter, sAnims_GameFreakLetter, 0, sAffineAnims_GameFreak, sub_0816F91C
+	rodata_sprite_template INTRO_TAG_PART1_SPRITES, INTRO_TAG_PART1_PALETTE, sOamData_GameFreakLetter, sAnims_GameFreakLetter, 0, sAffineAnims_GameFreak, SpriteCB_LogoLetter
 
 .globl sSpriteTemplate_PresentsLetter
 sSpriteTemplate_PresentsLetter: @ 0x085C6028
 	@ PRESENTS letter sprites
-	rodata_sprite_template INTRO_TAG_PART1_SPRITES, INTRO_TAG_PART1_PALETTE, sOamData_PresentsLetter, sAnims_PresentsLetter, 0, gDummySpriteAffineAnimTable, sub_0816F91C
+	rodata_sprite_template INTRO_TAG_PART1_SPRITES, INTRO_TAG_PART1_PALETTE, sOamData_PresentsLetter, sAnims_PresentsLetter, 0, gDummySpriteAffineAnimTable, SpriteCB_LogoLetter
 
 .globl sSpriteTemplate_GameFreakLogo
 sSpriteTemplate_GameFreakLogo: @ 0x085C6040
-	rodata_sprite_template INTRO_TAG_PART1_SPRITES, INTRO_TAG_PART1_PALETTE, sOamData_GameFreakLogo, sAnims_GameFreakLogo, 0, sAffineAnims_GameFreak, sub_0816FB3C
+	rodata_sprite_template INTRO_TAG_PART1_SPRITES, INTRO_TAG_PART1_PALETTE, sOamData_GameFreakLogo, sAnims_GameFreakLogo, 0, sAffineAnims_GameFreak, SpriteCB_GameFreakLogo
 
 .globl sGameFreakLetterStartDelays
 sGameFreakLetterStartDelays: @ 0x085C6058

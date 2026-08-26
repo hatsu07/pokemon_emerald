@@ -1162,7 +1162,7 @@ _08019DD6:
 	cmp r0, #0
 	bne _08019E2A
 	adds r0, r4, #0
-	bl sub_08097724
+	bl IsVirtualObjectAnimating
 	cmp r0, #0
 	bne _08019E2A
 	ldrb r1, [r7, #0x1a]
@@ -1261,8 +1261,8 @@ _08019ECC:
 	bx r0
 	thumb_func_end CB2_RunWirelessCommunicationScreen
 
-	thumb_func_start sub_08019ED0
-sub_08019ED0: @ 0x08019ED0
+	thumb_func_start VBlankCB_WirelessCommunicationScreen
+VBlankCB_WirelessCommunicationScreen: @ 0x08019ED0
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -1270,7 +1270,7 @@ sub_08019ED0: @ 0x08019ED0
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08019ED0
+	thumb_func_end VBlankCB_WirelessCommunicationScreen
 
 	thumb_func_start ShowWirelessCommunicationScreen
 ShowWirelessCommunicationScreen: @ 0x08019EE4
@@ -1472,8 +1472,8 @@ _0801A09C:
 _0801A0B4: .4byte 0x082C2C10
 	thumb_func_end CyclePalette
 
-	thumb_func_start sub_0801A0B8
-sub_0801A0B8: @ 0x0801A0B8
+	thumb_func_start PrintHeaderTexts
+PrintHeaderTexts: @ 0x0801A0B8
 	push {r4, r5, lr}
 	sub sp, #8
 	movs r0, #0
@@ -1553,10 +1553,10 @@ _0801A0EE:
 	bx r0
 	.align 2, 0
 _0801A164: .4byte 0x082C3238
-	thumb_func_end sub_0801A0B8
+	thumb_func_end PrintHeaderTexts
 
-	thumb_func_start sub_0801A168
-sub_0801A168: @ 0x0801A168
+	thumb_func_start Task_WirelessCommunicationScreen
+Task_WirelessCommunicationScreen: @ 0x0801A168
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1592,7 +1592,7 @@ _0801A1A0: @ jump table
 	.4byte _0801A32C @ case 4
 	.4byte _0801A354 @ case 5
 _0801A1B8:
-	bl sub_0801A0B8
+	bl PrintHeaderTexts
 	ldr r0, _0801A1D0
 	lsls r1, r5, #2
 	adds r1, r1, r5
@@ -1645,7 +1645,7 @@ _0801A214:
 	adds r3, r0, #0
 	adds r3, #0x61
 	ldrb r3, [r3]
-	bl sub_0801A504
+	bl UpdateCommunicationCounts
 	lsls r1, r5, #2
 	mov sb, r1
 	cmp r0, #0
@@ -1807,7 +1807,7 @@ _0801A36C:
 	.align 2, 0
 _0801A37C: .4byte 0x02037C74
 _0801A380: .4byte 0x0801A03D
-	thumb_func_end sub_0801A168
+	thumb_func_end Task_WirelessCommunicationScreen
 
 	thumb_func_start WCSS_AddTextPrinterParameterized
 WCSS_AddTextPrinterParameterized: @ 0x0801A384
@@ -2024,8 +2024,8 @@ _0801A4FC:
 	.align 2, 0
 	thumb_func_end HaveCountsChanged
 
-	thumb_func_start sub_0801A504
-sub_0801A504: @ 0x0801A504
+	thumb_func_start UpdateCommunicationCounts
+UpdateCommunicationCounts: @ 0x0801A504
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2109,10 +2109,10 @@ _0801A59A:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801A504
+	thumb_func_end UpdateCommunicationCounts
 
-	thumb_func_start sub_0801A5A8
-sub_0801A5A8: @ 0x0801A5A8
+	thumb_func_start CB2_SetUpPartiesAndStartBattle
+CB2_SetUpPartiesAndStartBattle: @ 0x0801A5A8
 	push {r4, r5, r6, r7, lr}
 	movs r0, #0xa
 	bl StartUnionRoomBattle
@@ -2178,7 +2178,7 @@ _0801A62C: .4byte 0x020243E8
 _0801A630: .4byte 0x0203CBC4
 _0801A634: .4byte 0x0203886A
 _0801A638: .4byte 0x080365B5
-	thumb_func_end sub_0801A5A8
+	thumb_func_end CB2_SetUpPartiesAndStartBattle
 
 	thumb_func_start AddTextPrinterForUnionRoomBattle
 AddTextPrinterForUnionRoomBattle: @ 0x0801A63C
@@ -2239,8 +2239,8 @@ AddTextPrinterForUnionRoomBattle: @ 0x0801A63C
 _0801A6AC: .4byte 0x082C32C0
 	thumb_func_end AddTextPrinterForUnionRoomBattle
 
-	thumb_func_start sub_0801A6B0
-sub_0801A6B0: @ 0x0801A6B0
+	thumb_func_start PrintUnionRoomBattleMessage
+PrintUnionRoomBattleMessage: @ 0x0801A6B0
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2290,10 +2290,10 @@ _0801A70C:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801A6B0
+	thumb_func_end PrintUnionRoomBattleMessage
 
-	thumb_func_start sub_0801A714
-sub_0801A714: @ 0x0801A714
+	thumb_func_start VBlankCB_UnionRoomBattle
+VBlankCB_UnionRoomBattle: @ 0x0801A714
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -2301,7 +2301,7 @@ sub_0801A714: @ 0x0801A714
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0801A714
+	thumb_func_end VBlankCB_UnionRoomBattle
 
 	thumb_func_start sub_0801A728
 sub_0801A728: @ 0x0801A728
@@ -2450,7 +2450,7 @@ _0801A8D0:
 	ldr r0, [r0]
 	ldr r1, _0801A8F0
 	movs r2, #0
-	bl sub_0801A6B0
+	bl PrintUnionRoomBattleMessage
 	cmp r0, #0
 	bne _0801A8E2
 	b _0801AA82
@@ -2589,7 +2589,7 @@ _0801A9F8:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801AA82
-	bl sub_0800A8D4
+	bl SetLinkStandbyCallback
 	ldr r1, _0801AA10
 	movs r2, #0x87
 	lsls r2, r2, #3
@@ -2612,7 +2612,7 @@ _0801AA2C:
 	ldr r0, [r0]
 	ldr r1, _0801AA48
 	movs r2, #1
-	bl sub_0801A6B0
+	bl PrintUnionRoomBattleMessage
 	cmp r0, #0
 	beq _0801AA82
 	ldr r0, _0801AA4C
@@ -2642,7 +2642,7 @@ _0801AA6C:
 	ldr r0, [r0]
 	ldr r1, _0801AAA4
 	movs r2, #1
-	bl sub_0801A6B0
+	bl PrintUnionRoomBattleMessage
 	cmp r0, #0
 	beq _0801AA82
 	ldr r0, _0801AAA8

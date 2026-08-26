@@ -11,7 +11,7 @@ gText_Rom_5DC21C: @ 0x085DC21C
 	@ analyzed canonical ROM range 0x085DC221-0x085DC227
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x00, 0x00, 0x00, 0xC9, 0xBD, 0x43, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085DC228: apprentice.s: CreateMenuWithAnswers, sub_081A026C
+	@ pret/pokeemerald-jp direct xref for 0x085DC228: apprentice.s: CreateMenuWithAnswers, SaveApprenticeParty
 	.globl gApprenticeData_085DC228
 gApprenticeData_085DC228: @ 0x085DC228
 	@ analyzed canonical ROM range 0x085DC228-0x085DC23D

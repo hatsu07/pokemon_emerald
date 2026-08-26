@@ -2640,8 +2640,8 @@ CancelPlayerForcedMovement: @ 0x0808B64C
 	.align 2, 0
 	thumb_func_end CancelPlayerForcedMovement
 
-	thumb_func_start sub_0808B658
-sub_0808B658: @ 0x0808B658
+	thumb_func_start StopPlayerAvatar
+StopPlayerAvatar: @ 0x0808B658
 	push {r4, lr}
 	ldr r0, _0808B698
 	ldrb r0, [r0, #5]
@@ -2672,7 +2672,7 @@ _0808B690:
 	.align 2, 0
 _0808B698: .4byte 0x02037230
 _0808B69C: .4byte 0x02036FF0
-	thumb_func_end sub_0808B658
+	thumb_func_end StopPlayerAvatar
 
 	thumb_func_start GetPlayerAvatarGraphicsIdByStateIdAndGender
 GetPlayerAvatarGraphicsIdByStateIdAndGender: @ 0x0808B6A0
@@ -5211,8 +5211,8 @@ _0808C9FC:
 _0808CA00: .4byte 0x02036FEC
 	thumb_func_end sub_0808C9F0
 
-	thumb_func_start sub_0808CA04
-sub_0808CA04: @ 0x0808CA04
+	thumb_func_start Task_DoPlayerSpinExit
+Task_DoPlayerSpinExit: @ 0x0808CA04
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5337,7 +5337,7 @@ _0808CAFA:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0808CA04
+	thumb_func_end Task_DoPlayerSpinExit
 
 	thumb_func_start sub_0808CB04
 sub_0808CB04: @ 0x0808CB04
@@ -5399,8 +5399,8 @@ sub_0808CB58: @ 0x0808CB58
 _0808CB68: .4byte 0x0808CA05
 	thumb_func_end sub_0808CB58
 
-	thumb_func_start sub_0808CB6C
-sub_0808CB6C: @ 0x0808CB6C
+	thumb_func_start Task_DoPlayerSpinEntrance
+Task_DoPlayerSpinEntrance: @ 0x0808CB6C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5596,7 +5596,7 @@ _0808CCEE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0808CB6C
+	thumb_func_end Task_DoPlayerSpinEntrance
 
 	thumb_func_start sub_0808CCFC
 sub_0808CCFC: @ 0x0808CCFC

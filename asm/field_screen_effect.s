@@ -332,7 +332,7 @@ _080AEB58:
 	beq _080AEB94
 	b _080AEBAA
 _080AEB5E:
-	bl sub_0800A8D4
+	bl SetLinkStandbyCallback
 	b _080AEB8C
 _080AEB64:
 	bl IsLinkTaskFinished
@@ -398,7 +398,7 @@ _080AEBD8:
 	beq _080AEBF6
 	b _080AEC08
 _080AEBDE:
-	bl sub_0800A8D4
+	bl SetLinkStandbyCallback
 	b _080AEBEE
 _080AEBE4:
 	bl IsLinkTaskFinished
@@ -514,7 +514,7 @@ FieldCB_WarpExitFadeFromWhite: @ 0x080AECAC
 	thumb_func_start FieldCB_WarpExitFadeFromBlack
 FieldCB_WarpExitFadeFromBlack: @ 0x080AECC4
 	push {lr}
-	bl sub_081D5ED4
+	bl OnTrainerHillEReaderChallengeFloor
 	cmp r0, #0
 	bne _080AECD2
 	bl Overworld_PlaySpecialMapMusic

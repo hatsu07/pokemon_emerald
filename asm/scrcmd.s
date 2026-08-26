@@ -3736,7 +3736,7 @@ ScrCmd_showcontestwinner: @ 0x0809A7D0
 	cmp r2, #0
 	beq _0809A7E4
 	adds r0, r2, #0
-	bl sub_0812FDE0
+	bl SetContestWinnerForPainting
 _0809A7E4:
 	bl ShowContestWinner
 	bl ScriptContext1_Stop
@@ -4893,7 +4893,7 @@ ScrCmd_contestlinktransfer: @ 0x0809B08C
 	push {lr}
 	ldr r0, _0809B0A0
 	ldrb r0, [r0]
-	bl sub_080F8D48
+	bl ContestLinkTransfer
 	bl ScriptContext1_Stop
 	movs r0, #1
 	pop {r1}
@@ -5487,7 +5487,7 @@ _0809B4E4:
 	lsls r0, r0, #0x1f
 	cmp r0, #0
 	beq _0809B506
-	bl sub_08097FB8
+	bl FreezeForApproachingTrainers
 	ldr r1, _0809B518
 	adds r0, r4, #0
 	bl SetupNativeScript

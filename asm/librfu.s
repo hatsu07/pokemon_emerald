@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_082952F4
-sub_082952F4: @ 0x082952F4
+	thumb_func_start AgbRFU_checkID
+AgbRFU_checkID: @ 0x082952F4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -29,7 +29,7 @@ _08295310:
 	str r0, [r1]
 	ldr r0, _08295344
 	bl STWI_set_Callback_ID
-	bl sub_082953A8
+	bl Sio32IDInit
 	ldr r0, [r4]
 	ldrb r0, [r0, #0xa]
 	lsls r0, r0, #2
@@ -61,7 +61,7 @@ _0829535E:
 	lsrs r5, r0, #0x18
 	cmp r5, #0xff
 	beq _08295372
-	bl sub_0829541C
+	bl Sio32IDMain
 	adds r6, r0, #0
 	cmp r6, #0
 	beq _0829534C
@@ -90,10 +90,10 @@ _08295390:
 _0829539C: .4byte 0x04000208
 _082953A0: .4byte 0x04000200
 _082953A4: .4byte 0x03007608
-	thumb_func_end sub_082952F4
+	thumb_func_end AgbRFU_checkID
 
-	thumb_func_start sub_082953A8
-sub_082953A8: @ 0x082953A8
+	thumb_func_start Sio32IDInit
+Sio32IDInit: @ 0x082953A8
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r3, _08295400
@@ -145,10 +145,10 @@ _0829540C: .4byte 0x04000134
 _08295410: .4byte 0x03007640
 _08295414: .4byte 0x05000003
 _08295418: .4byte 0x04000202
-	thumb_func_end sub_082953A8
+	thumb_func_end Sio32IDInit
 
-	thumb_func_start sub_0829541C
-sub_0829541C: @ 0x0829541C
+	thumb_func_start Sio32IDMain
+Sio32IDMain: @ 0x0829541C
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _08295430
 	ldrb r1, [r0, #1]
@@ -268,7 +268,7 @@ _0829550A:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0829541C
+	thumb_func_end Sio32IDMain
 
 	thumb_func_start Sio32IDIntr
 Sio32IDIntr: @ 0x08295510

@@ -324,8 +324,8 @@ _08071012:
 	.align 2, 0
 	thumb_func_end sub_08070FA4
 
-	thumb_func_start sub_0807101C
-sub_0807101C: @ 0x0807101C
+	thumb_func_start CheckDaycareMonReceivedMail
+CheckDaycareMonReceivedMail: @ 0x0807101C
 	push {lr}
 	ldr r0, _08071038
 	ldr r0, [r0]
@@ -342,7 +342,7 @@ sub_0807101C: @ 0x0807101C
 _08071038: .4byte 0x03005AEC
 _0807103C: .4byte 0x00003030
 _08071040: .4byte 0x02037280
-	thumb_func_end sub_0807101C
+	thumb_func_end CheckDaycareMonReceivedMail
 
 	thumb_func_start EggHatchCreateMonSprite
 EggHatchCreateMonSprite: @ 0x08071044

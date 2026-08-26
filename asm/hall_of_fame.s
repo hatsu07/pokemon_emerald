@@ -1085,7 +1085,7 @@ Task_Hof_DoConfetti: @ 0x08173BA4
 	asrs r0, r0, #0x10
 	cmp r0, #0x6e
 	ble _08173C62
-	bl sub_08175100
+	bl CreateHofConfettiSprite
 	b _08173C62
 	.align 2, 0
 _08173BE4: .4byte 0x03005B60
@@ -1711,7 +1711,7 @@ Task_HofPC_CopySaveData: @ 0x08174108
 	movs r1, #0x1e
 	movs r2, #0
 	movs r3, #0xc
-	bl sub_081981B4
+	bl HofPCTopBar_AddWindow
 	movs r0, #3
 	bl Save_LoadGameData
 	lsls r0, r0, #0x18
@@ -2012,7 +2012,7 @@ _08174332:
 	adds r0, r5, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_081982E8
+	bl HofPCTopBar_PrintPair
 	b _081743B4
 	.align 2, 0
 _08174384: .4byte 0x03005B68
@@ -2030,7 +2030,7 @@ _081743A4:
 	adds r0, r5, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_081982E8
+	bl HofPCTopBar_PrintPair
 _081743B4:
 	ldr r0, _081743D8
 	ldr r1, [sp, #0x14]
@@ -2508,7 +2508,7 @@ Task_HofPC_PrintDataIsCorrupted: @ 0x08174784
 	ldr r0, _081747DC
 	movs r1, #8
 	movs r2, #1
-	bl sub_08198244
+	bl HofPCTopBar_Print
 	movs r0, #0
 	movs r1, #0
 	bl ClearDialogWindowAndFrame
@@ -3655,8 +3655,8 @@ _081750F6:
 _081750FC: .4byte 0x082FA8CC
 	thumb_func_end SpriteCB_HofConfetti
 
-	thumb_func_start sub_08175100
-sub_08175100: @ 0x08175100
+	thumb_func_start CreateHofConfettiSprite
+CreateHofConfettiSprite: @ 0x08175100
 	push {r4, lr}
 	bl Random
 	lsls r0, r0, #0x10
@@ -3716,10 +3716,10 @@ _0817517A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08175100
+	thumb_func_end CreateHofConfettiSprite
 
-	thumb_func_start sub_08175184
-sub_08175184: @ 0x08175184
+	thumb_func_start DoDomeConfetti
+DoDomeConfetti: @ 0x08175184
 	push {r4, lr}
 	ldr r4, _081751B4
 	movs r0, #0xb4
@@ -3749,7 +3749,7 @@ _081751B4: .4byte 0x02037280
 _081751B8: .4byte 0x08175269
 _081751BC: .4byte 0x03005B60
 _081751C0: .4byte 0x02037282
-	thumb_func_end sub_08175184
+	thumb_func_end DoDomeConfetti
 
 	thumb_func_start StopDomeConfetti
 StopDomeConfetti: @ 0x081751C4
@@ -3762,7 +3762,7 @@ StopDomeConfetti: @ 0x081751C4
 	beq _081751D8
 	bl DestroyTask
 _081751D8:
-	bl sub_08152230
+	bl ConfettiUtil_Free
 	ldr r4, _081751F4
 	adds r0, r4, #0
 	bl FreeSpriteTilesByTag
@@ -3776,8 +3776,8 @@ _081751F0: .4byte 0x08175269
 _081751F4: .4byte 0x000003E9
 	thumb_func_end StopDomeConfetti
 
-	thumb_func_start sub_081751F8
-sub_081751F8: @ 0x081751F8
+	thumb_func_start UpdateDomeConfetti
+UpdateDomeConfetti: @ 0x081751F8
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrh r1, [r5, #0xe]
@@ -3833,7 +3833,7 @@ _0817525C:
 	bx r0
 	.align 2, 0
 _08175264: .4byte 0x082FA8CC
-	thumb_func_end sub_081751F8
+	thumb_func_end UpdateDomeConfetti
 
 	thumb_func_start sub_08175268
 sub_08175268: @ 0x08175268
@@ -3868,7 +3868,7 @@ _0817529E:
 	b _081753B4
 _081752A0:
 	movs r0, #0x40
-	bl sub_0815219C
+	bl ConfettiUtil_Init
 	cmp r0, #0
 	bne _081752BC
 	adds r0, r4, #0
@@ -3935,7 +3935,7 @@ _081752E4:
 	adds r0, r1, #0
 	adds r1, r2, #0
 	adds r3, r5, #0
-	bl sub_081524A0
+	bl ConfettiUtil_AddNew
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
 	cmp r7, #0xff
@@ -3943,7 +3943,7 @@ _081752E4:
 	adds r4, r7, #0
 	ldr r1, _08175394
 	adds r0, r4, #0
-	bl sub_08152414
+	bl ConfettiUtil_SetCallback
 	bl Random
 	movs r1, #3
 	ands r1, r0
@@ -3952,17 +3952,17 @@ _081752E4:
 	adds r0, r4, #0
 	movs r1, #1
 	movs r2, #1
-	bl sub_08152450
+	bl ConfettiUtil_SetData
 _0817536C:
 	adds r0, r4, #0
 	movs r1, #7
 	mov r2, r8
-	bl sub_08152450
+	bl ConfettiUtil_SetData
 	ldrh r0, [r6, #0x1e]
 	adds r0, #1
 	strh r0, [r6, #0x1e]
 _0817537C:
-	bl sub_081522B0
+	bl ConfettiUtil_Update
 	ldrh r0, [r6, #2]
 	cmp r0, #0
 	beq _08175398

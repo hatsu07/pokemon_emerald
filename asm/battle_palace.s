@@ -24,8 +24,8 @@ _08195578: .4byte gBattlePalaceFunctions
 _0819557C: .4byte 0x02037280
 	thumb_func_end sub_08195574
 
-	thumb_func_start sub_08195580
-sub_08195580: @ 0x08195580
+	thumb_func_start InitPalaceChallenge
+InitPalaceChallenge: @ 0x08195580
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _08195614
 	ldr r0, [r4]
@@ -108,10 +108,10 @@ _08195628: .4byte gBattlePalaceWinStreakFlags
 _0819562C: .4byte 0x00000DC8
 _08195630: .4byte 0x03005AEC
 _08195634: .4byte 0x0203886A
-	thumb_func_end sub_08195580
+	thumb_func_end InitPalaceChallenge
 
-	thumb_func_start sub_08195638
-sub_08195638: @ 0x08195638
+	thumb_func_start GetPalaceData
+GetPalaceData: @ 0x08195638
 	push {r4, r5, r6, r7, lr}
 	ldr r5, _08195664
 	ldr r0, [r5]
@@ -193,10 +193,10 @@ _081956D0:
 _081956D8: .4byte 0x02037290
 _081956DC: .4byte 0x00000CDC
 _081956E0: .4byte gBattlePalaceWinStreakFlags
-	thumb_func_end sub_08195638
+	thumb_func_end GetPalaceData
 
-	thumb_func_start sub_081956E4
-sub_081956E4: @ 0x081956E4
+	thumb_func_start SetPalaceData
+SetPalaceData: @ 0x081956E4
 	push {r4, r5, r6, lr}
 	ldr r6, _08195710
 	ldr r0, [r6]
@@ -295,10 +295,10 @@ _081957A0:
 	.align 2, 0
 _081957A8: .4byte 0x00000CDC
 _081957AC: .4byte gBattlePalaceWinStreakMasks
-	thumb_func_end sub_081956E4
+	thumb_func_end SetPalaceData
 
-	thumb_func_start sub_081957B0
-sub_081957B0: @ 0x081957B0
+	thumb_func_start GetPalaceCommentId
+GetPalaceCommentId: @ 0x081957B0
 	push {r4, lr}
 	ldr r0, _081957EC
 	bl VarGet
@@ -351,10 +351,10 @@ _08195816:
 	bx r0
 	.align 2, 0
 _0819581C: .4byte 0x02037290
-	thumb_func_end sub_081957B0
+	thumb_func_end GetPalaceCommentId
 
-	thumb_func_start sub_08195820
-sub_08195820: @ 0x08195820
+	thumb_func_start SetPalaceOpponent
+SetPalaceOpponent: @ 0x08195820
 	push {r4, lr}
 	ldr r4, _0819584C
 	bl Random
@@ -376,10 +376,10 @@ sub_08195820: @ 0x08195820
 	bx r0
 	.align 2, 0
 _0819584C: .4byte 0x0203886A
-	thumb_func_end sub_08195820
+	thumb_func_end SetPalaceOpponent
 
-	thumb_func_start sub_08195850
-sub_08195850: @ 0x08195850
+	thumb_func_start BufferOpponentIntroSpeech
+BufferOpponentIntroSpeech: @ 0x08195850
 	push {lr}
 	ldr r3, _08195870
 	ldrh r1, [r3]
@@ -400,10 +400,10 @@ _0819586C:
 _08195870: .4byte 0x0203886A
 _08195874: .4byte 0x0000012B
 _08195878: .4byte 0x0203B954
-	thumb_func_end sub_08195850
+	thumb_func_end BufferOpponentIntroSpeech
 
-	thumb_func_start sub_0819587C
-sub_0819587C: @ 0x0819587C
+	thumb_func_start IncrementPalaceStreak
+IncrementPalaceStreak: @ 0x0819587C
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _081958D0
 	ldr r0, [r4]
@@ -453,10 +453,10 @@ _081958D4: .4byte 0x00000CA9
 _081958D8: .4byte 0x000040CE
 _081958DC: .4byte 0x00000DC8
 _081958E0: .4byte 0x0000270E
-	thumb_func_end sub_0819587C
+	thumb_func_end IncrementPalaceStreak
 
-	thumb_func_start sub_081958E4
-sub_081958E4: @ 0x081958E4
+	thumb_func_start SavePalaceChallenge
+SavePalaceChallenge: @ 0x081958E4
 	push {r4, lr}
 	ldr r4, _08195918
 	ldr r0, [r4]
@@ -476,7 +476,7 @@ sub_081958E4: @ 0x081958E4
 	movs r2, #4
 	orrs r0, r2
 	strb r0, [r1]
-	bl sub_081A482C
+	bl SaveGameFrontier
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -485,10 +485,10 @@ _08195918: .4byte 0x03005AF0
 _0819591C: .4byte 0x02037282
 _08195920: .4byte 0x00000CA8
 _08195924: .4byte 0x00000CA9
-	thumb_func_end sub_081958E4
+	thumb_func_end SavePalaceChallenge
 
-	thumb_func_start sub_08195928
-sub_08195928: @ 0x08195928
+	thumb_func_start SetRandomPalacePrize
+SetRandomPalacePrize: @ 0x08195928
 	push {r4, r5, lr}
 	ldr r0, _08195970
 	bl VarGet
@@ -551,7 +551,7 @@ _081959A6:
 	.align 2, 0
 _081959B0: .4byte gBattlePalaceVitaminPrizes
 _081959B4: .4byte 0x00000DC6
-	thumb_func_end sub_08195928
+	thumb_func_end SetRandomPalacePrize
 
 	thumb_func_start sub_081959B8
 sub_081959B8: @ 0x081959B8

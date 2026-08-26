@@ -363,7 +363,7 @@ _081BF194:
 	str r0, [sp]
 	adds r0, r4, #0
 	movs r3, #4
-	bl sub_081BA808
+	bl MultiBootStartMaster
 	strh r6, [r5, #2]
 	movs r0, #6
 	b _081BF270
@@ -377,7 +377,7 @@ _081BF1EC:
 	strh r0, [r5, #2]
 _081BF1F0:
 	adds r0, r4, #0
-	bl sub_081BA3A8
+	bl MultiBootMain
 	ldr r1, _081BF1FC
 	str r0, [r1]
 	b _081BF272
@@ -386,7 +386,7 @@ _081BF1FC: .4byte 0x03006074
 _081BF200:
 	ldr r4, _081BF220
 	adds r0, r4, #0
-	bl sub_081BA3A8
+	bl MultiBootMain
 	ldr r1, _081BF224
 	str r0, [r1]
 	adds r0, r4, #0

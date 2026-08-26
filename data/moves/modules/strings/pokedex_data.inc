@@ -8,7 +8,7 @@ gText_Rom_5C8FD6: @ 0x085C8FD6
 	.if (. - gText_Rom_5C8FD6) < 0x5
 	.space 0x5 - (. - gText_Rom_5C8FD6)
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085C8FDB: pokedex.s: sub_080BF0C8
+	@ pret/pokeemerald-jp direct xref for 0x085C8FDB: pokedex.s: Task_LoadSizeScreen
 	.globl gPokedexData_085C8FDB
 gPokedexData_085C8FDB: @ 0x085C8FDB
 	@ analyzed canonical ROM range 0x085C8FDB-0x085C8FDC

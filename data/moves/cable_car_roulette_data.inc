@@ -33,7 +33,7 @@ gLz77Asset_08DBC538: @ 0x08DBC538
 	.globl gLz77Asset_08DBC568
 gLz77Asset_08DBC568: @ 0x08DBC568
 	.incbin "build/graphics/cable_car/cable_rom_exact.4bpp.lz"
-	@ pret/pokeemerald-jp direct xref for 0x08DBC590: roulette.s: sub_08140694
+	@ pret/pokeemerald-jp direct xref for 0x08DBC590: roulette.s: CB2_LoadRoulette
 	.globl gRouletteMenu_Gfx
 gRouletteMenu_Gfx: @ 0x08DBC590
 	@ Semantic exact-LZ Roulette asset.

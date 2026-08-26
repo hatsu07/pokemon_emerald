@@ -460,7 +460,7 @@ sDigitalDisplay_SpriteCallbacks: @ 0x0858484C
 	.4byte SpriteCB_DigitalDisplay_BigBonus @ [31] DIG_DISPINFO_BIG_BONUS_N
 	.4byte SpriteCB_DigitalDisplay_BigBonus @ [32] DIG_DISPINFO_BIG_BONUS_U
 	.4byte SpriteCB_DigitalDisplay_BigBonus @ [33] DIG_DISPINFO_BIG_BONUS_S
-	.4byte sub_0812F658 @ [34] DIG_DISPINFO_A_BUTTON_START
+	.4byte SpriteCB_DigitalDisplay_AButtonStart @ [34] DIG_DISPINFO_A_BUTTON_START
 sDigitalDisplay_InsertBet: @ 0x085848D8
 	.byte 0x19, 0x22
 	.2byte 0x0000 @ DIG_SPRITE_EMPTY, DIG_DISPINFO_A_BUTTON_START, spriteId=0

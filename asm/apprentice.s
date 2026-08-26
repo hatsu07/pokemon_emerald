@@ -443,8 +443,8 @@ _0819FB94:
 _0819FBCC: .4byte 0x03005AF0
 	thumb_func_end ShuffleApprenticeSpecies
 
-	thumb_func_start sub_0819FBD0
-sub_0819FBD0: @ 0x0819FBD0
+	thumb_func_start GetMonIdForQuestion
+GetMonIdForQuestion: @ 0x0819FBD0
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -502,10 +502,10 @@ _0819FC32:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0819FBD0
+	thumb_func_end GetMonIdForQuestion
 
-	thumb_func_start sub_0819FC3C
-sub_0819FC3C: @ 0x0819FC3C
+	thumb_func_start SetRandomQuestionData
+SetRandomQuestionData: @ 0x0819FC3C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -656,7 +656,7 @@ _0819FD38:
 	ldrb r0, [r6]
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x18]
-	bl sub_0819FBD0
+	bl GetMonIdForQuestion
 	ldr r1, _0819FE6C
 	ldr r3, [r1]
 	add r3, r8
@@ -754,7 +754,7 @@ _0819FDEA:
 	ldrb r0, [r0]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1e
-	bl sub_0819FE70
+	bl GetRandomAlternateMove
 	ldr r1, [r6]
 	add r1, r8
 	adds r1, #0xba
@@ -784,10 +784,10 @@ _0819FE46:
 _0819FE64: .4byte gApprenticeData_085DCAFF
 _0819FE68: .4byte 0x0300602C
 _0819FE6C: .4byte 0x03005AF0
-	thumb_func_end sub_0819FC3C
+	thumb_func_end SetRandomQuestionData
 
-	thumb_func_start sub_0819FE70
-sub_0819FE70: @ 0x0819FE70
+	thumb_func_start GetRandomAlternateMove
+GetRandomAlternateMove: @ 0x0819FE70
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1013,7 +1013,7 @@ _081A001E:
 _081A0022:
 	ldr r0, [sp]
 	adds r1, r7, #0
-	bl sub_081A0070
+	bl TrySetMove
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081A0044
@@ -1050,10 +1050,10 @@ _081A004C:
 	.align 2, 0
 _081A0068: .4byte gApprenticeData_085DC99C
 _081A006C: .4byte 0x0300602C
-	thumb_func_end sub_0819FE70
+	thumb_func_end GetRandomAlternateMove
 
-	thumb_func_start sub_081A0070
-sub_081A0070: @ 0x081A0070
+	thumb_func_start TrySetMove
+TrySetMove: @ 0x081A0070
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1099,7 +1099,7 @@ _081A00BE:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081A0070
+	thumb_func_end TrySetMove
 
 	thumb_func_start GetLatestLearnedMoves
 GetLatestLearnedMoves: @ 0x081A00C4
@@ -1185,8 +1185,8 @@ _081A0158: .4byte 0x0000FFFF
 _081A015C: .4byte 0x000001FF
 	thumb_func_end GetLatestLearnedMoves
 
-	thumb_func_start sub_081A0160
-sub_081A0160: @ 0x081A0160
+	thumb_func_start GetDefaultMove
+GetDefaultMove: @ 0x081A0160
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1327,10 +1327,10 @@ _081A025A:
 	bx r1
 	.align 2, 0
 _081A0268: .4byte 0x085DC21C
-	thumb_func_end sub_081A0160
+	thumb_func_end GetDefaultMove
 
-	thumb_func_start sub_081A026C
-sub_081A026C: @ 0x081A026C
+	thumb_func_start SaveApprenticeParty
+SaveApprenticeParty: @ 0x081A026C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1507,7 +1507,7 @@ _081A03B6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081A026C
+	thumb_func_end SaveApprenticeParty
 
 	thumb_func_start CreateMenuWithAnswers
 CreateMenuWithAnswers: @ 0x081A03C4
@@ -2112,7 +2112,7 @@ sub_081A0840: @ 0x081A0840
 	thumb_func_start sub_081A084C
 sub_081A084C: @ 0x081A084C
 	push {lr}
-	bl sub_0819FC3C
+	bl SetRandomQuestionData
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -2524,7 +2524,7 @@ Script_PrintMessage: @ 0x081A0B64
 	bl ScriptContext2_Enable
 	bl FreezeEventObjects
 	bl PlayerFreeze
-	bl sub_0808B658
+	bl StopPlayerAvatar
 	movs r0, #0
 	movs r1, #1
 	bl ClearDialogWindowAndFrame
@@ -2604,8 +2604,8 @@ _081A0BFC:
 _081A0C04: .4byte 0x02037290
 	thumb_func_end ApprenticeGetQuestion
 
-	thumb_func_start sub_081A0C08
-sub_081A0C08: @ 0x081A0C08
+	thumb_func_start SetApprenticePartyMon
+SetApprenticePartyMon: @ 0x081A0C08
 	push {r4, lr}
 	ldr r0, _081A0C3C
 	ldrh r0, [r0]
@@ -2637,10 +2637,10 @@ _081A0C36:
 _081A0C3C: .4byte 0x02037282
 _081A0C40: .4byte 0x02037284
 _081A0C44: .4byte 0x03005AF0
-	thumb_func_end sub_081A0C08
+	thumb_func_end SetApprenticePartyMon
 
-	thumb_func_start sub_081A0C48
-sub_081A0C48: @ 0x081A0C48
+	thumb_func_start SetApprenticeMonMove
+SetApprenticeMonMove: @ 0x081A0C48
 	push {lr}
 	ldr r0, _081A0C80
 	ldr r3, [r0]
@@ -2683,10 +2683,10 @@ _081A0C96:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081A0C48
+	thumb_func_end SetApprenticeMonMove
 
-	thumb_func_start sub_081A0C9C
-sub_081A0C9C: @ 0x081A0C9C
+	thumb_func_start InitQuestionData
+InitQuestionData: @ 0x081A0C9C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2865,7 +2865,7 @@ _081A0D98:
 	lsrs r2, r2, #0x1e
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_081A0160
+	bl GetDefaultMove
 	mov r1, sb
 	ldr r2, [r1]
 	strh r0, [r2, #4]
@@ -2960,10 +2960,10 @@ _081A0EA8:
 	.align 2, 0
 _081A0EB4: .4byte 0x03005AF0
 _081A0EB8: .4byte 0x085DC21C
-	thumb_func_end sub_081A0C9C
+	thumb_func_end InitQuestionData
 
-	thumb_func_start sub_081A0EBC
-sub_081A0EBC: @ 0x081A0EBC
+	thumb_func_start FreeQuestionData
+FreeQuestionData: @ 0x081A0EBC
 	push {r4, lr}
 	ldr r4, _081A0ED0
 	ldr r0, [r4]
@@ -2975,7 +2975,7 @@ sub_081A0EBC: @ 0x081A0EBC
 	bx r0
 	.align 2, 0
 _081A0ED0: .4byte 0x03006030
-	thumb_func_end sub_081A0EBC
+	thumb_func_end FreeQuestionData
 
 	thumb_func_start sub_081A0ED4
 sub_081A0ED4: @ 0x081A0ED4
@@ -3622,7 +3622,7 @@ _081A13BA:
 	ldr r0, [r4]
 	adds r0, #0xdd
 	ldrb r0, [r0]
-	bl sub_081A026C
+	bl SaveApprenticeParty
 	movs r2, #0
 	adds r3, r4, #0
 	movs r4, #0x88
@@ -3838,8 +3838,8 @@ sub_081A1550: @ 0x081A1550
 _081A1558: .4byte 0x02037280
 	thumb_func_end sub_081A1550
 
-	thumb_func_start sub_081A155C
-sub_081A155C: @ 0x081A155C
+	thumb_func_start Task_SwitchToFollowupFuncAfterButtonPress
+Task_SwitchToFollowupFuncAfterButtonPress: @ 0x081A155C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -3861,7 +3861,7 @@ _081A157C:
 	bx r0
 	.align 2, 0
 _081A1580: .4byte 0x03002360
-	thumb_func_end sub_081A155C
+	thumb_func_end Task_SwitchToFollowupFuncAfterButtonPress
 
 	thumb_func_start Task_ExecuteFuncAfterButtonPress
 Task_ExecuteFuncAfterButtonPress: @ 0x081A1584

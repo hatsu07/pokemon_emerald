@@ -20,9 +20,9 @@
 	.4byte gText_Rom_5C9423
 	.4byte DecorationItemsMenuAction_AttemptPlace
 	.4byte DecorationItemsMenuAction_Cancel
-	.4byte sub_0812A3E0
+	.4byte DecorationItemsMenuAction_AttemptToss
 	.4byte DecorationItemsMenuAction_Cancel
-	.4byte sub_08133D54
+	.4byte DecorationItemsMenuAction_Trade
 	.4byte DecorationItemsMenuAction_Cancel
 	@ pret/pokeemerald-jp direct xref for 0x08581A74: decoration.s: sub_081269BC
 	.globl gDecorationData_08581A74
@@ -332,8 +332,8 @@ gDecorationData_085821A0: @ 0x085821A0
 	.4byte ContinueDecorating
 	.4byte AttemptPlaceDecoration
 	.4byte AttemptCancelPlaceDecoration
-	.4byte sub_08129BBC
-	.4byte sub_08129BE8
+	.4byte AttemptPutAwayDecoration
+	.4byte AttemptCancelPutAwayDecoration
 	@ pret/pokeemerald-jp direct xref for 0x085821C8: decoration.s: GetDecorationElevation
 	.globl gDecorationData_085821C8
 gDecorationData_085821C8: @ 0x085821C8
@@ -369,7 +369,7 @@ gDecorationData_08582234: @ 0x08582234
 	@ semantic recovery: rodata; byte-verified against linked ROM
 
 	@ proven function-pointer table
-	.4byte sub_0812A21C
+	.4byte StopPuttingAwayDecorations
 	.4byte sub_08129B24
 	.byte 0xE0, 0xEE, 0xEE, 0xEE, 0xEE, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00
 	.byte 0x0E, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00
@@ -379,14 +379,14 @@ gDecorationData_08582234: @ 0x08582234
 	.byte 0x0E, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00, 0xEE, 0x00, 0x00, 0x00, 0xE0, 0xEE, 0xEE, 0xEE
 	.byte 0x00, 0x00, 0x00, 0xE0, 0x00, 0x00, 0x00, 0xE0, 0x00, 0x00, 0x00, 0xE0, 0x00, 0x00, 0x00, 0xE0
 	.byte 0x00, 0x00, 0x00, 0xE0, 0x00, 0x00, 0x00, 0xE0, 0x00, 0x00, 0x00, 0xEE, 0xEE, 0xEE, 0xEE, 0x0E
-	@ pret/pokeemerald-jp direct xref for 0x085822BC: decoration.s: sub_0812A3A8
+	@ pret/pokeemerald-jp direct xref for 0x085822BC: decoration.s: LoadPlayerSpritePalette
 	.globl gDecorationData_085822BC
 gDecorationData_085822BC: @ 0x085822BC
 	@ analyzed canonical ROM range 0x085822BC-0x085822C3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x21EC, 0x0858, 0x0008, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085822C4: decoration.s: sub_0812A3A8
+	@ pret/pokeemerald-jp direct xref for 0x085822C4: decoration.s: LoadPlayerSpritePalette
 	.globl gDecorationData_085822C4
 gDecorationData_085822C4: @ 0x085822C4
 	@ analyzed canonical ROM range 0x085822C4-0x085822E7
@@ -401,7 +401,7 @@ gDecorationData_085822E8: @ 0x085822E8
 	@ analyzed canonical ROM range 0x085822E8-0x085822FF
 sSpriteTemplate_085822E8: @ 0x085822E8
 	rodata_sprite_template 0xFFFF, 0x0008, 0x085822CC, 0x085822DC, 0x085822E0, gDummySpriteAffineAnimTable, InitializeCameraSprite1
-	@ pret/pokeemerald-jp direct xref for 0x08582300: decoration.s: sub_0812A468
+	@ pret/pokeemerald-jp direct xref for 0x08582300: decoration.s: TossDecorationPrompt
 	.globl gDecorationData_08582300
 gDecorationData_08582300: @ 0x08582300
 	@ analyzed canonical ROM range 0x08582300-0x08582A2C

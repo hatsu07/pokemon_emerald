@@ -283,7 +283,7 @@ gEasyChatMode_Pal: @ 0x08573E64
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET
 	.2byte 0x0000, 0x3AFF, 0x1E3F, 0x19F9, 0x5BBF, 0x6BFF, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x18C5, 0x39CE, 0x5AF6, 0x6F5B, 0x7FFF
-	@ pret/pokeemerald-jp direct xref for 0x08573E84: easy_chat.s: sub_0811C868
+	@ pret/pokeemerald-jp direct xref for 0x08573E84: easy_chat.s: LoadEasyChatScreen
 	.globl gEasyChatWindow_Gfx
 gEasyChatWindow_Gfx: @ 0x08573E84
 	@ Semantic exact-LZ Easy Chat asset.
@@ -291,7 +291,7 @@ gEasyChatWindow_Gfx: @ 0x08573E84
 	.if (. - gEasyChatWindow_Gfx) != 0x260
 	.error "gEasyChatWindow_Gfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085740E4: easy_chat.s: sub_0811C868
+	@ pret/pokeemerald-jp direct xref for 0x085740E4: easy_chat.s: LoadEasyChatScreen
 	.globl gEasyChatWindow_Tilemap
 gEasyChatWindow_Tilemap: @ 0x085740E4
 	@ Semantic exact-LZ Easy Chat asset.
@@ -312,7 +312,7 @@ sTextInputFrameGreen_Pal: @ 0x0857425C
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET
 	@ Editable palette PNG: 1 row(s), 16 colors per row.
 	.incbin "build/graphics/semantic_palettes/ui/sTextInputFrameGreen_Pal.gbapal"
-	@ pret/pokeemerald-jp direct xref for 0x0857427C: easy_chat.s: sub_0811C868
+	@ pret/pokeemerald-jp direct xref for 0x0857427C: easy_chat.s: LoadEasyChatScreen
 	.globl sTextInputFrame_Gfx
 sTextInputFrame_Gfx: @ 0x0857427C
 	@ Semantic exact-LZ Easy Chat asset.
@@ -352,7 +352,7 @@ sPhraseFrameDimensions: @ 0x08574358
 	.byte 0xC1, 0x1C, 0x06, 0x03
 	@ [8] QUIZ_SET_QUESTION: left=1 top=2 width=28 height=6 footer=2
 	.byte 0x41, 0x1C, 0x06, 0x02
-	@ pret/pokeemerald-jp direct xref for 0x0857437C: easy_chat.s: sub_0811C868
+	@ pret/pokeemerald-jp direct xref for 0x0857437C: easy_chat.s: LoadEasyChatScreen
 	.globl sEasyChatBgTemplates
 sEasyChatBgTemplates: @ 0x0857437C
 	@ BG 0
@@ -363,7 +363,7 @@ sEasyChatBgTemplates: @ 0x0857437C
 	.byte 0xE2, 0x21, 0x20, 0x00
 	@ BG 3
 	.byte 0xFB, 0x31, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x0857438C: easy_chat.s: sub_0811C868
+	@ pret/pokeemerald-jp direct xref for 0x0857438C: easy_chat.s: LoadEasyChatScreen
 	.globl sEasyChatWindowTemplates
 sEasyChatWindowTemplates: @ 0x0857438C
 	@ TITLE
@@ -429,7 +429,7 @@ sCompressedSpriteSheets: @ 0x08574414
 
 sOamData_TriangleCursor: @ 0x08574434
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x0C, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x0857443C: easy_chat.s: sub_0811E6D8, sub_0811E9D0
+	@ pret/pokeemerald-jp direct xref for 0x0857443C: easy_chat.s: CreateMainCursorSprite, sub_0811E9D0
 	.globl sSpriteTemplate_TriangleCursor
 sSpriteTemplate_TriangleCursor: @ 0x0857443C
 	rodata_sprite_template 0x0000, 0x0000, sOamData_TriangleCursor, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_Cursor

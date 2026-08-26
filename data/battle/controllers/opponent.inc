@@ -45,7 +45,7 @@ sOpponentBufferCommands:
 	.4byte OpponentHandleStatusXor @ OpponentHandleClearUnkVar (Thumb)
 	.4byte OpponentHandleTwoReturnValues @ OpponentHandleSetUnkVar (Thumb)
 	.4byte OpponentHandleUnknownYesNoBox @ OpponentHandleClearUnkFlag (Thumb)
-	.4byte sub_0806212C @ OpponentHandleToggleUnkFlag (Thumb)
+	.4byte OpponentHandleToggleUnkFlag @ OpponentHandleToggleUnkFlag (Thumb)
 	.4byte sub_08062154 @ OpponentHandleHitAnimation (Thumb)
 	.4byte OpponentCmdEnd @ OpponentHandleCantSwitch (Thumb)
 	.4byte OpponentHandlePlaySE @ OpponentHandlePlaySE (Thumb)

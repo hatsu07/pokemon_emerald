@@ -168,7 +168,7 @@ gFieldSpecialsData_08592724: @ 0x08592724
 	@ ANALYSIS: U16_TABLE size=0x14 entries=10
 	.2byte 0x3815, 0x2315, 0xFFFF, 0xFFFF, 0x0402, 0x1507, 0x1507, 0x1C0E
 	.2byte 0x700D, 0x3807
-	@ pret/pokeemerald-jp direct xref for 0x08592738: field_specials.s: sub_0813A0BC
+	@ pret/pokeemerald-jp direct xref for 0x08592738: field_specials.s: BufferBattleTowerElevatorFloors
 	.globl gFieldSpecialsData_08592738
 gFieldSpecialsData_08592738: @ 0x08592738
 	@ analyzed canonical ROM range 0x08592738-0x0859274B
@@ -479,7 +479,7 @@ gBattleFrontierExchangeServiceHeldItemTextTable: @ 0x08592C2C
 	.4byte BattleFrontier_ExchangeServiceCorner_Text_FocusBandDescription
 	.4byte BattleFrontier_ExchangeServiceCorner_Text_ScopeLensDescription
 	.4byte gText_Exit
-	@ pret/pokeemerald-jp direct xref for 0x08592C54: field_specials.s: sub_0813ACC8, GetBattleFrontierTutorMoveIndex
+	@ pret/pokeemerald-jp direct xref for 0x08592C54: field_specials.s: BufferBattleFrontierTutorMoveName, GetBattleFrontierTutorMoveIndex
 	.globl gFieldSpecialsData_08592C54
 gFieldSpecialsData_08592C54: @ 0x08592C54
 	@ analyzed canonical ROM range 0x08592C54-0x08592C67
@@ -487,7 +487,7 @@ gFieldSpecialsData_08592C54: @ 0x08592C54
 	@ ANALYSIS: U16_TABLE size=0x14 entries=10
 	.2byte 0x0087, 0x0045, 0x008A, 0x0005, 0x0019, 0x0022, 0x009D, 0x0044
 	.2byte 0x0056, 0x000E
-	@ pret/pokeemerald-jp direct xref for 0x08592C68: field_specials.s: sub_0813ACC8, GetBattleFrontierTutorMoveIndex
+	@ pret/pokeemerald-jp direct xref for 0x08592C68: field_specials.s: BufferBattleFrontierTutorMoveName, GetBattleFrontierTutorMoveIndex
 	.globl gFieldSpecialsData_08592C68
 gFieldSpecialsData_08592C68: @ 0x08592C68
 	@ analyzed canonical ROM range 0x08592C68-0x08592C7B
@@ -495,7 +495,7 @@ gFieldSpecialsData_08592C68: @ 0x08592C68
 	@ ANALYSIS: U16_TABLE size=0x14 entries=10
 	.2byte 0x006F, 0x00AD, 0x00BD, 0x0081, 0x00C4, 0x00CB, 0x00F4, 0x0008
 	.2byte 0x0009, 0x0007
-	@ pret/pokeemerald-jp direct xref for 0x08592C7C: field_specials.s: sub_0813AD2C
+	@ pret/pokeemerald-jp direct xref for 0x08592C7C: field_specials.s: ShowBattleFrontierTutorWindow
 	.globl gFieldSpecialsData_08592C7C
 gFieldSpecialsData_08592C7C: @ 0x08592C7C
 	@ analyzed canonical ROM range 0x08592C7C-0x08592C83

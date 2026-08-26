@@ -2049,8 +2049,8 @@ _080D59B0:
 	.align 2, 0
 	thumb_func_end AnimTask_ScaleMonAndRestoreStep
 
-	thumb_func_start sub_080D59B8
-sub_080D59B8: @ 0x080D59B8
+	thumb_func_start AnimTask_RotateMonSpriteToSide
+AnimTask_RotateMonSpriteToSide: @ 0x080D59B8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2173,10 +2173,10 @@ _080D5A8C:
 _080D5AA4: .4byte 0x020380D7
 _080D5AA8: .4byte 0x03005B60
 _080D5AAC: .4byte 0x080D5B8D
-	thumb_func_end sub_080D59B8
+	thumb_func_end AnimTask_RotateMonSpriteToSide
 
-	thumb_func_start sub_080D5AB0
-sub_080D5AB0: @ 0x080D5AB0
+	thumb_func_start AnimTask_RotateMonToSideAndRestore
+AnimTask_RotateMonToSideAndRestore: @ 0x080D5AB0
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2283,10 +2283,10 @@ _080D5B4E:
 	.align 2, 0
 _080D5B84: .4byte 0x03005B60
 _080D5B88: .4byte 0x080D5B8D
-	thumb_func_end sub_080D5AB0
+	thumb_func_end AnimTask_RotateMonToSideAndRestore
 
-	thumb_func_start sub_080D5B8C
-sub_080D5B8C: @ 0x080D5B8C
+	thumb_func_start AnimTask_RotateMonSpriteToSide_Step
+AnimTask_RotateMonSpriteToSide_Step: @ 0x080D5B8C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2352,10 +2352,10 @@ _080D5C06:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080D5B8C
+	thumb_func_end AnimTask_RotateMonSpriteToSide_Step
 
-	thumb_func_start sub_080D5C0C
-sub_080D5C0C: @ 0x080D5C0C
+	thumb_func_start AnimTask_ShakeTargetBasedOnMovePowerOrDmg
+AnimTask_ShakeTargetBasedOnMovePowerOrDmg: @ 0x080D5C0C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2466,7 +2466,7 @@ _080D5CE0: .4byte 0x03005B60
 _080D5CE4: .4byte 0x020380A4
 _080D5CE8: .4byte 0x020205AC
 _080D5CEC: .4byte 0x080D5CF1
-	thumb_func_end sub_080D5C0C
+	thumb_func_end AnimTask_ShakeTargetBasedOnMovePowerOrDmg
 
 	thumb_func_start sub_080D5CF0
 sub_080D5CF0: @ 0x080D5CF0

@@ -3729,8 +3729,8 @@ _08139930: .4byte 0x00000B14
 _08139934: .4byte gFieldSpecialsData_08592604
 	thumb_func_end sub_081398CC
 
-	thumb_func_start sub_08139938
-sub_08139938: @ 0x08139938
+	thumb_func_start BufferTMHMMoveName
+BufferTMHMMoveName: @ 0x08139938
 	push {r4, lr}
 	ldr r1, _08139950
 	ldr r2, _08139954
@@ -3765,10 +3765,10 @@ _08139972:
 	.align 2, 0
 _08139978: .4byte 0x02021C54
 _0813997C: .4byte 0x082EACC4
-	thumb_func_end sub_08139938
+	thumb_func_end BufferTMHMMoveName
 
-	thumb_func_start sub_08139980
-sub_08139980: @ 0x08139980
+	thumb_func_start IsBadEggInParty
+IsBadEggInParty: @ 0x08139980
 	push {r4, r5, lr}
 	bl CalculatePlayerPartyCount
 	lsls r0, r0, #0x18
@@ -3802,7 +3802,7 @@ _081399B8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08139980
+	thumb_func_end IsBadEggInParty
 
 	thumb_func_start InMultiBattleRoom
 InMultiBattleRoom: @ 0x081399C0
@@ -4029,8 +4029,8 @@ _08139B42:
 _08139B64: .4byte gFieldSpecialsData_08592674
 	thumb_func_end ShakeScreenInElevator
 
-	thumb_func_start sub_08139B68
-sub_08139B68: @ 0x08139B68
+	thumb_func_start Task_MoveElevator
+Task_MoveElevator: @ 0x08139B68
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -4079,7 +4079,7 @@ _08139BC8:
 	bx r0
 	.align 2, 0
 _08139BD0: .4byte 0x03005B68
-	thumb_func_end sub_08139B68
+	thumb_func_end Task_MoveElevator
 
 	thumb_func_start sub_08139BD4
 sub_08139BD4: @ 0x08139BD4
@@ -4134,8 +4134,8 @@ _08139C44: .4byte 0x08592610
 _08139C48: .4byte 0x02037282
 	thumb_func_end sub_08139BD4
 
-	thumb_func_start sub_08139C4C
-sub_08139C4C: @ 0x08139C4C
+	thumb_func_start CloseDeptStoreElevatorWindow
+CloseDeptStoreElevatorWindow: @ 0x08139C4C
 	push {r4, lr}
 	ldr r4, _08139C64
 	ldrb r0, [r4]
@@ -4148,7 +4148,7 @@ sub_08139C4C: @ 0x08139C4C
 	bx r0
 	.align 2, 0
 _08139C64: .4byte 0x0203A82A
-	thumb_func_end sub_08139C4C
+	thumb_func_end CloseDeptStoreElevatorWindow
 
 	thumb_func_start sub_08139C68
 sub_08139C68: @ 0x08139C68
@@ -4706,8 +4706,8 @@ _0813A0B4: .4byte gFieldSpecialsData_08592724
 _0813A0B8: .4byte 0x085926AC
 	thumb_func_end ShowFrontierManiacMessage
 
-	thumb_func_start sub_0813A0BC
-sub_0813A0BC: @ 0x0813A0BC
+	thumb_func_start BufferBattleTowerElevatorFloors
+BufferBattleTowerElevatorFloors: @ 0x0813A0BC
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _0813A0F8
 	bl VarGet
@@ -4786,10 +4786,10 @@ _0813A154: .4byte 0x02037282
 _0813A158: .4byte 0x02037284
 _0813A15C: .4byte gFieldSpecialsData_08592738
 _0813A160: .4byte 0x03005AF0
-	thumb_func_end sub_0813A0BC
+	thumb_func_end BufferBattleTowerElevatorFloors
 
-	thumb_func_start sub_0813A164
-sub_0813A164: @ 0x0813A164
+	thumb_func_start ShowScrollableMultichoice
+ShowScrollableMultichoice: @ 0x0813A164
 	push {r4, lr}
 	ldr r0, _0813A194
 	movs r1, #8
@@ -5009,7 +5009,7 @@ _0813A30E:
 	bx r0
 	.align 2, 0
 _0813A314: .4byte 0x02037290
-	thumb_func_end sub_0813A164
+	thumb_func_end ShowScrollableMultichoice
 
 	thumb_func_start sub_0813A318
 sub_0813A318: @ 0x0813A318
@@ -5034,7 +5034,7 @@ sub_0813A318: @ 0x0813A318
 	bl FillFrontierExchangeCornerWindowAndItemIcon
 	ldrb r0, [r5, #0x1e]
 	movs r1, #0
-	bl sub_0813AD2C
+	bl ShowBattleFrontierTutorWindow
 	ldrb r2, [r5, #0xc]
 	ldrb r3, [r5, #0xe]
 	ldrb r0, [r5, #0x10]
@@ -6242,8 +6242,8 @@ _0813ACC0: .4byte 0x0203A838
 _0813ACC4: .4byte 0x020205AC
 	thumb_func_end HideFrontierExchangeCornerItemIcon
 
-	thumb_func_start sub_0813ACC8
-sub_0813ACC8: @ 0x0813ACC8
+	thumb_func_start BufferBattleFrontierTutorMoveName
+BufferBattleFrontierTutorMoveName: @ 0x0813ACC8
 	push {lr}
 	ldr r0, _0813ACEC
 	ldrh r0, [r0]
@@ -6287,10 +6287,10 @@ _0813AD1C: .4byte 0x02021C40
 _0813AD20: .4byte gFieldSpecialsData_08592C54
 _0813AD24: .4byte 0x02037280
 _0813AD28: .4byte 0x082EACC4
-	thumb_func_end sub_0813ACC8
+	thumb_func_end BufferBattleFrontierTutorMoveName
 
-	thumb_func_start sub_0813AD2C
-sub_0813AD2C: @ 0x0813AD2C
+	thumb_func_start ShowBattleFrontierTutorWindow
+ShowBattleFrontierTutorWindow: @ 0x0813AD2C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x10
@@ -6319,7 +6319,7 @@ _0813AD5C:
 	.align 2, 0
 _0813AD64: .4byte 0x0203A82A
 _0813AD68: .4byte gFieldSpecialsData_08592C7C
-	thumb_func_end sub_0813AD2C
+	thumb_func_end ShowBattleFrontierTutorWindow
 
 	thumb_func_start ShowBattleFrontierTutorMoveDescription
 ShowBattleFrontierTutorMoveDescription: @ 0x0813AD6C
@@ -7619,7 +7619,7 @@ _0813B7AA:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	bne _0813B7FE
-	bl sub_0800A8D4
+	bl SetLinkStandbyCallback
 	b _0813B7C8
 _0813B7BC:
 	bl IsLinkTaskFinished
@@ -7984,7 +7984,7 @@ _0813BA64: .4byte 0x0000141E
 	thumb_func_start TryLoseFansFromPlayTimeAfterLinkBattle
 TryLoseFansFromPlayTimeAfterLinkBattle: @ 0x0813BA68
 	push {lr}
-	bl sub_0813BF68
+	bl DidPlayerGetFirstFans
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0813BA8A
@@ -8019,7 +8019,7 @@ UpdateTrainerFanClubGameClear: @ 0x0813BA98
 	ands r0, r1
 	cmp r0, #0
 	bne _0813BAEE
-	bl sub_0813BF84
+	bl SetPlayerGotFirstFans
 	bl SetInitialFansOfPlayer
 	ldr r1, [r4]
 	ldr r0, _0813BAFC
@@ -8493,7 +8493,7 @@ _0813BE4C:
 	ldr r1, _0813BE64
 	adds r0, r0, r1
 	adds r1, r3, #0
-	bl sub_0813BE68
+	bl BufferFanClubTrainerName_
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -8501,8 +8501,8 @@ _0813BE60: .4byte 0x03005AEC
 _0813BE64: .4byte 0x00003150
 	thumb_func_end BufferStreakTrainerText
 
-	thumb_func_start sub_0813BE68
-sub_0813BE68: @ 0x0813BE68
+	thumb_func_start BufferFanClubTrainerName_
+BufferFanClubTrainerName_: @ 0x0813BE68
 	push {r4, lr}
 	lsls r1, r1, #0x18
 	lsls r2, r2, #0x18
@@ -8589,10 +8589,10 @@ _0813BF2A:
 	bx r0
 	.align 2, 0
 _0813BF30: .4byte 0x02021C40
-	thumb_func_end sub_0813BE68
+	thumb_func_end BufferFanClubTrainerName_
 
-	thumb_func_start sub_0813BF34
-sub_0813BF34: @ 0x0813BF34
+	thumb_func_start UpdateTrainerFansAfterLinkBattle
+UpdateTrainerFansAfterLinkBattle: @ 0x0813BF34
 	push {lr}
 	ldr r0, _0813BF58
 	bl VarGet
@@ -8615,10 +8615,10 @@ _0813BF60:
 _0813BF64:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0813BF34
+	thumb_func_end UpdateTrainerFansAfterLinkBattle
 
-	thumb_func_start sub_0813BF68
-sub_0813BF68: @ 0x0813BF68
+	thumb_func_start DidPlayerGetFirstFans
+DidPlayerGetFirstFans: @ 0x0813BF68
 	ldr r0, _0813BF7C
 	ldr r0, [r0]
 	ldr r1, _0813BF80
@@ -8631,10 +8631,10 @@ sub_0813BF68: @ 0x0813BF68
 	.align 2, 0
 _0813BF7C: .4byte 0x03005AEC
 _0813BF80: .4byte 0x0000141E
-	thumb_func_end sub_0813BF68
+	thumb_func_end DidPlayerGetFirstFans
 
-	thumb_func_start sub_0813BF84
-sub_0813BF84: @ 0x0813BF84
+	thumb_func_start SetPlayerGotFirstFans
+SetPlayerGotFirstFans: @ 0x0813BF84
 	ldr r0, _0813BF98
 	ldr r1, [r0]
 	ldr r0, _0813BF9C
@@ -8647,7 +8647,7 @@ sub_0813BF84: @ 0x0813BF84
 	.align 2, 0
 _0813BF98: .4byte 0x03005AEC
 _0813BF9C: .4byte 0x0000141E
-	thumb_func_end sub_0813BF84
+	thumb_func_end SetPlayerGotFirstFans
 
 	thumb_func_start sub_0813BFA0
 sub_0813BFA0: @ 0x0813BFA0

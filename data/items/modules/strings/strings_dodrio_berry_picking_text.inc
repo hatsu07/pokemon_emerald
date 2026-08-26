@@ -1,5 +1,5 @@
 
-	@ asm/dodrio_berry_picking.s:10321 sub_080293D4
+	@ asm/dodrio_berry_picking.s:10321 PrintRankedScores
 	.globl gText_Rom_5CCDE7
 gText_Rom_5CCDE7: @ 0x085CCDE7
 	.string "てん{EOS}"

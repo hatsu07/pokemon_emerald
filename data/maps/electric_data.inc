@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x085712A4: electric.s: sub_0810BE64
+	@ pret/pokeemerald-jp direct xref for 0x085712A4: electric.s: CreateShockWaveLightningSprite
 	.globl gLightningSpriteTemplate
 gLightningSpriteTemplate: @ 0x085712A4
 	@ analyzed canonical ROM range 0x085712A4-0x0857140B
@@ -26,7 +26,7 @@ sAffineAnims_UnusedSpinningFist:
 	.4byte gDummySpriteAnimTable @ +0x44
 	.4byte 0 @ +0x48
 	.4byte sAffineAnims_UnusedSpinningFist @ +0x4C
-	.4byte sub_0810AA64 @ +0x50
+	.4byte AnimUnusedSpinningFist @ +0x50
 sAnim_UnusedCirclingShock:
 	.4byte 0x00050000 @ +0x54
 	.4byte 0x00050010 @ +0x58
@@ -42,13 +42,13 @@ sAnims_UnusedCirclingShock:
 	.4byte sAnims_UnusedCirclingShock @ +0x7C
 	.4byte 0 @ +0x80
 	.4byte gDummySpriteAffineAnimTable @ +0x84
-	.4byte sub_0810AAC4 @ +0x88
+	.4byte AnimUnusedCirclingShock @ +0x88
 	.4byte 0x271B271B @ +0x8C
 	.4byte gOamData_AffineNormal_ObjNormal_16x16 @ +0x90
 	.4byte gDummySpriteAnimTable @ +0x94
 	.4byte 0 @ +0x98
 	.4byte gDummySpriteAffineAnimTable @ +0x9C
-	.4byte sub_0810AB58 @ +0xA0
+	.4byte AnimSparkElectricity @ +0xA0
 	.4byte 0x27BB27BB @ +0xA4
 	.4byte gOamData_AffineOff_ObjNormal_16x16 @ +0xA8
 	.4byte gDummySpriteAnimTable @ +0xAC
@@ -68,7 +68,7 @@ sAffineAnims_FlashingSpark:
 	.4byte gDummySpriteAnimTable @ +0xD8
 	.4byte 0 @ +0xDC
 	.4byte sAffineAnims_FlashingSpark @ +0xE0
-	.4byte sub_0810ACBC @ +0xE4
+	.4byte AnimZapCannonSpark @ +0xE4
 sAnim_ThunderboltOrb:
 	.4byte 0x00060000 @ +0xE8
 	.4byte 0x00060010 @ +0xEC
@@ -93,33 +93,33 @@ sAffineAnims_ThunderboltOrb:
 	.4byte sAnims_ThunderboltOrb @ +0x128
 	.4byte 0 @ +0x12C
 	.4byte sAffineAnims_ThunderboltOrb @ +0x130
-	.4byte sub_0810AE0C @ +0x134
+	.4byte AnimThunderboltOrb @ +0x134
 	.4byte 0x271B271B @ +0x138
 	.4byte gOamData_AffineNormal_ObjNormal_16x16 @ +0x13C
 	.4byte gDummySpriteAnimTable @ +0x140
 	.4byte 0 @ +0x144
 	.4byte sAffineAnims_FlashingSpark @ +0x148
-	.4byte sub_0810AE78 @ +0x14C
+	.4byte AnimSparkElectricityFlashing @ +0x14C
 	.4byte 0x271B271B @ +0x150
 	.4byte gOamData_AffineOff_ObjNormal_16x16 @ +0x154
 	.4byte gDummySpriteAnimTable @ +0x158
 	.4byte 0 @ +0x15C
 	.4byte gDummySpriteAffineAnimTable @ +0x160
-	.4byte sub_0810AFAC @ +0x164
-	@ pret/pokeemerald-jp direct xref for 0x0857140C: electric.s: sub_0810B084
+	.4byte AnimElectricity @ +0x164
+	@ pret/pokeemerald-jp direct xref for 0x0857140C: electric.s: AnimTask_ElectricBolt_Step
 	.globl gBattleAnimationEffectData
 gBattleAnimationEffectData: @ 0x0857140C
 	@ analyzed canonical ROM range 0x0857140C-0x08571423
 sBattleAnimationEffectSpriteTemplate: @ 0x0857140C
 	rodata_sprite_template 0x2711, 0x2711, gOamData_AffineOff_ObjNormal_8x8, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimElectricBoltSegment
-	@ pret/pokeemerald-jp direct xref for 0x08571424: electric.s: sub_0810B27C
+	@ pret/pokeemerald-jp direct xref for 0x08571424: electric.s: AnimThunderWave
 	.globl gElectricOrbsData
 gElectricOrbsData:
 	@ analyzed canonical ROM range 0x08571424-0x0857143B
 	.globl gElectricOrbsSpriteTemplate
 gElectricOrbsSpriteTemplate: @ 0x08571424
-	rodata_sprite_template 0x27BD, 0x27BD, gOamData_AffineOff_ObjNormal_32x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_0810B27C
-	@ pret/pokeemerald-jp direct xref for 0x0857143C: electric.s: sub_0810B3C8
+	rodata_sprite_template 0x27BD, 0x27BD, gOamData_AffineOff_ObjNormal_32x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimThunderWave
+	@ pret/pokeemerald-jp direct xref for 0x0857143C: electric.s: AnimTask_ElectricChargingParticles_Step
 	@ semantic battle-animation reconstruction: electric
 	@ ROM range 0x0857143C-0x0857174B
 .LElectricBattleAnimSectionStart:

@@ -96,8 +96,8 @@ _081B96F8: .4byte 0x02037284
 _081B96FC: .4byte 0x00000E6A
 	thumb_func_end sub_081B96E4
 
-	thumb_func_start sub_081B9700
-sub_081B9700: @ 0x081B9700
+	thumb_func_start SetVerdanturfTentTrainerGfx
+SetVerdanturfTentTrainerGfx: @ 0x081B9700
 	push {r4, lr}
 	ldr r4, _081B972C
 	bl Random
@@ -119,10 +119,10 @@ sub_081B9700: @ 0x081B9700
 	bx r0
 	.align 2, 0
 _081B972C: .4byte 0x0203886A
-	thumb_func_end sub_081B9700
+	thumb_func_end SetVerdanturfTentTrainerGfx
 
-	thumb_func_start sub_081B9730
-sub_081B9730: @ 0x081B9730
+	thumb_func_start BufferVerdanturfTentTrainerIntro
+BufferVerdanturfTentTrainerIntro: @ 0x081B9730
 	push {lr}
 	ldr r3, _081B9750
 	ldrh r1, [r3]
@@ -143,7 +143,7 @@ _081B974C:
 _081B9750: .4byte 0x0203886A
 _081B9754: .4byte 0x0000012B
 _081B9758: .4byte 0x0203B954
-	thumb_func_end sub_081B9730
+	thumb_func_end BufferVerdanturfTentTrainerIntro
 
 	thumb_func_start sub_081B975C
 sub_081B975C: @ 0x081B975C
@@ -166,7 +166,7 @@ sub_081B975C: @ 0x081B975C
 	movs r2, #4
 	orrs r0, r2
 	strb r0, [r1]
-	bl sub_081A482C
+	bl SaveGameFrontier
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -356,7 +356,7 @@ sub_081B98CC: @ 0x081B98CC
 	movs r2, #4
 	orrs r0, r2
 	strb r0, [r1]
-	bl sub_081A482C
+	bl SaveGameFrontier
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -432,8 +432,8 @@ _081B9986:
 _081B998C: .4byte 0x02037290
 	thumb_func_end sub_081B9938
 
-	thumb_func_start sub_081B9990
-sub_081B9990: @ 0x081B9990
+	thumb_func_start BufferFallarborTentTrainerName
+BufferFallarborTentTrainerName: @ 0x081B9990
 	push {lr}
 	ldr r0, _081B99A0
 	ldr r1, _081B99A4
@@ -444,7 +444,7 @@ sub_081B9990: @ 0x081B9990
 	.align 2, 0
 _081B99A0: .4byte 0x02021C40
 _081B99A4: .4byte 0x0203886A
-	thumb_func_end sub_081B9990
+	thumb_func_end BufferFallarborTentTrainerName
 
 	thumb_func_start sub_081B99A8
 sub_081B99A8: @ 0x081B99A8
@@ -560,7 +560,7 @@ sub_081B9A54: @ 0x081B9A54
 	movs r2, #4
 	orrs r0, r2
 	strb r0, [r1]
-	bl sub_081A482C
+	bl SaveGameFrontier
 	pop {r4}
 	pop {r0}
 	bx r0

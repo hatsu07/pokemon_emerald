@@ -1520,7 +1520,7 @@ _08084AF8:
 	bl InTrainerHill
 	cmp r0, #0
 	beq _08084B06
-	bl sub_081D56F0
+	bl LoadTrainerHillObjectEventTemplates
 	b _08084B0A
 _08084B06:
 	bl LoadEventObjTemplatesFromHeader
@@ -3721,7 +3721,7 @@ CB2_ContinueSavedGame: @ 0x08085B98
 	ldrh r0, [r0]
 	cmp r0, #0xff
 	bne _08085BB2
-	bl sub_081A36A0
+	bl ResetWinStreaks
 _08085BB2:
 	bl LoadSaveblockMapHeader
 	bl GetCurrentTrainerHillMapId

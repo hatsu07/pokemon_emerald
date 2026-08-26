@@ -733,7 +733,7 @@ gBasicHitSplatSpriteTemplate:
 	.4byte gDummySpriteAnimTable @ +0x8
 	.4byte 0 @ +0xC
 	.4byte sAffineAnims_HitSplat @ +0x10
-	.4byte sub_08116BD8 @ +0x14
+	.4byte AnimHitSplatBasic @ +0x14
 	.globl gBattleAnimSpriteTemplate_BasicHitFlipped
 gBattleAnimSpriteTemplate_BasicHitFlipped: @ 0x08572F54
 	.4byte 0x27972797 @ +0x18
@@ -741,4 +741,4 @@ gBattleAnimSpriteTemplate_BasicHitFlipped: @ 0x08572F54
 	.4byte gDummySpriteAnimTable @ +0x20
 	.4byte 0 @ +0x24
 	.4byte sAffineAnims_HitSplat @ +0x28
-	.4byte sub_08116C70 @ +0x2C
+	.4byte AnimHitSplatHandleInvert @ +0x2C

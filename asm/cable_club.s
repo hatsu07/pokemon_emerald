@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_080B1C58
-sub_080B1C58: @ 0x080B1C58
+	thumb_func_start CreateLinkupTask
+CreateLinkupTask: @ 0x080B1C58
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -36,10 +36,10 @@ _080B1C8C:
 	.align 2, 0
 _080B1C94: .4byte 0x080B1F11
 _080B1C98: .4byte 0x03005B60
-	thumb_func_end sub_080B1C58
+	thumb_func_end CreateLinkupTask
 
-	thumb_func_start sub_080B1C9C
-sub_080B1C9C: @ 0x080B1C9C
+	thumb_func_start PrintNumPlayersInLink
+PrintNumPlayersInLink: @ 0x080B1C9C
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -79,10 +79,10 @@ sub_080B1C9C: @ 0x080B1C9C
 _080B1CEC: .4byte 0x02021C40
 _080B1CF0: .4byte 0x02021C7C
 _080B1CF4: .4byte 0x0852B230
-	thumb_func_end sub_080B1C9C
+	thumb_func_end PrintNumPlayersInLink
 
-	thumb_func_start sub_080B1CF8
-sub_080B1CF8: @ 0x080B1CF8
+	thumb_func_start ClearLinkPlayerCountWindow
+ClearLinkPlayerCountWindow: @ 0x080B1CF8
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -97,10 +97,10 @@ sub_080B1CF8: @ 0x080B1CF8
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080B1CF8
+	thumb_func_end ClearLinkPlayerCountWindow
 
-	thumb_func_start sub_080B1D18
-sub_080B1D18: @ 0x080B1D18
+	thumb_func_start UpdateLinkPlayerCountDisplay
+UpdateLinkPlayerCountDisplay: @ 0x080B1D18
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -118,24 +118,24 @@ sub_080B1D18: @ 0x080B1D18
 	cmp r5, #1
 	bhi _080B1D44
 	ldrh r0, [r4, #0xa]
-	bl sub_080B1CF8
+	bl ClearLinkPlayerCountWindow
 	b _080B1D4C
 	.align 2, 0
 _080B1D40: .4byte 0x03005B68
 _080B1D44:
 	ldrh r0, [r4, #0xa]
 	adds r1, r5, #0
-	bl sub_080B1C9C
+	bl PrintNumPlayersInLink
 _080B1D4C:
 	strh r5, [r4, #6]
 _080B1D4E:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080B1D18
+	thumb_func_end UpdateLinkPlayerCountDisplay
 
-	thumb_func_start sub_080B1D54
-sub_080B1D54: @ 0x080B1D54
+	thumb_func_start ExchangeDataAndGetLinkupStatus
+ExchangeDataAndGetLinkupStatus: @ 0x080B1D54
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -197,10 +197,10 @@ _080B1DCE:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080B1D54
+	thumb_func_end ExchangeDataAndGetLinkupStatus
 
-	thumb_func_start sub_080B1DD4
-sub_080B1DD4: @ 0x080B1DD4
+	thumb_func_start CheckLinkErrored
+CheckLinkErrored: @ 0x080B1DD4
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -227,10 +227,10 @@ _080B1DFA:
 	.align 2, 0
 _080B1E00: .4byte 0x03005B60
 _080B1E04: .4byte 0x080B2609
-	thumb_func_end sub_080B1DD4
+	thumb_func_end CheckLinkErrored
 
-	thumb_func_start sub_080B1E08
-sub_080B1E08: @ 0x080B1E08
+	thumb_func_start CheckLinkCanceledBeforeConnection
+CheckLinkCanceledBeforeConnection: @ 0x080B1E08
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -267,10 +267,10 @@ _080B1E4E:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080B1E08
+	thumb_func_end CheckLinkCanceledBeforeConnection
 
-	thumb_func_start sub_080B1E54
-sub_080B1E54: @ 0x080B1E54
+	thumb_func_start CheckLinkCanceled
+CheckLinkCanceled: @ 0x080B1E54
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -311,10 +311,10 @@ _080B1E96:
 _080B1E9C: .4byte 0x0202267E
 _080B1EA0: .4byte 0x03005B60
 _080B1EA4: .4byte 0x080B25C9
-	thumb_func_end sub_080B1E54
+	thumb_func_end CheckLinkCanceled
 
-	thumb_func_start sub_080B1EA8
-sub_080B1EA8: @ 0x080B1EA8
+	thumb_func_start CheckSioErrored
+CheckSioErrored: @ 0x080B1EA8
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -341,10 +341,10 @@ _080B1ECE:
 	.align 2, 0
 _080B1ED4: .4byte 0x03005B60
 _080B1ED8: .4byte 0x080B2609
-	thumb_func_end sub_080B1EA8
+	thumb_func_end CheckSioErrored
 
-	thumb_func_start sub_080B1EDC
-sub_080B1EDC: @ 0x080B1EDC
+	thumb_func_start Task_DelayedBlockRequest
+Task_DelayedBlockRequest: @ 0x080B1EDC
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -370,10 +370,10 @@ _080B1F06:
 	bx r0
 	.align 2, 0
 _080B1F0C: .4byte 0x03005B60
-	thumb_func_end sub_080B1EDC
+	thumb_func_end Task_DelayedBlockRequest
 
-	thumb_func_start sub_080B1F10
-sub_080B1F10: @ 0x080B1F10
+	thumb_func_start Task_LinkupStart
+Task_LinkupStart: @ 0x080B1F10
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -412,10 +412,10 @@ _080B1F54:
 	bx r0
 	.align 2, 0
 _080B1F60: .4byte 0x080B1F65
-	thumb_func_end sub_080B1F10
+	thumb_func_end Task_LinkupStart
 
-	thumb_func_start sub_080B1F64
-sub_080B1F64: @ 0x080B1F64
+	thumb_func_start Task_LinkupAwaitConnection
+Task_LinkupAwaitConnection: @ 0x080B1F64
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -423,11 +423,11 @@ sub_080B1F64: @ 0x080B1F64
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	adds r0, r4, #0
-	bl sub_080B1E08
+	bl CheckLinkCanceledBeforeConnection
 	cmp r0, #1
 	beq _080B1FD8
 	adds r0, r4, #0
-	bl sub_080B1E54
+	bl CheckLinkCanceled
 	cmp r0, #1
 	beq _080B1FD8
 	cmp r5, #1
@@ -471,7 +471,7 @@ _080B1FD8:
 	.align 2, 0
 _080B1FE0: .4byte 0x08247CDA
 _080B1FE4: .4byte 0x080B21F5
-	thumb_func_end sub_080B1F64
+	thumb_func_end Task_LinkupAwaitConnection
 
 	thumb_func_start sub_080B1FE8
 sub_080B1FE8: @ 0x080B1FE8
@@ -479,15 +479,15 @@ sub_080B1FE8: @ 0x080B1FE8
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	adds r0, r4, #0
-	bl sub_080B1E08
+	bl CheckLinkCanceledBeforeConnection
 	cmp r0, #1
 	beq _080B2028
 	adds r0, r4, #0
-	bl sub_080B1EA8
+	bl CheckSioErrored
 	cmp r0, #1
 	beq _080B2028
 	adds r0, r4, #0
-	bl sub_080B1DD4
+	bl CheckLinkErrored
 	cmp r0, #1
 	beq _080B2028
 	bl GetFieldMessageBoxMode
@@ -512,8 +512,8 @@ _080B2030: .4byte 0x03005B60
 _080B2034: .4byte 0x080B2039
 	thumb_func_end sub_080B1FE8
 
-	thumb_func_start sub_080B2038
-sub_080B2038: @ 0x080B2038
+	thumb_func_start Task_LinkupAwaitConfirmation
+Task_LinkupAwaitConfirmation: @ 0x080B2038
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -532,21 +532,21 @@ sub_080B2038: @ 0x080B2038
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	adds r0, r4, #0
-	bl sub_080B1E08
+	bl CheckLinkCanceledBeforeConnection
 	cmp r0, #1
 	beq _080B20C0
 	adds r0, r4, #0
-	bl sub_080B1EA8
+	bl CheckSioErrored
 	cmp r0, #1
 	beq _080B20C0
 	adds r0, r4, #0
-	bl sub_080B1DD4
+	bl CheckLinkErrored
 	cmp r0, #1
 	beq _080B20C0
 	adds r6, r5, #0
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080B1D18
+	bl UpdateLinkPlayerCountDisplay
 	ldr r0, _080B20D0
 	ldrh r1, [r0, #0x2e]
 	movs r0, #1
@@ -560,7 +560,7 @@ sub_080B2038: @ 0x080B2038
 	adds r0, r6, #0
 	bl SaveLinkPlayers
 	ldrh r0, [r7, #0xa]
-	bl sub_080B1CF8
+	bl ClearLinkPlayerCountWindow
 	ldr r0, _080B20D4
 	adds r1, r5, #0
 	movs r2, #0
@@ -586,24 +586,24 @@ _080B20D0: .4byte 0x03002360
 _080B20D4: .4byte 0x02021C40
 _080B20D8: .4byte 0x08247CB5
 _080B20DC: .4byte 0x080B20E1
-	thumb_func_end sub_080B2038
+	thumb_func_end Task_LinkupAwaitConfirmation
 
-	thumb_func_start sub_080B20E0
-sub_080B20E0: @ 0x080B20E0
+	thumb_func_start Task_LinkupTryConfirmation
+Task_LinkupTryConfirmation: @ 0x080B20E0
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	adds r6, r5, #0
 	adds r0, r5, #0
-	bl sub_080B1E08
+	bl CheckLinkCanceledBeforeConnection
 	cmp r0, #1
 	beq _080B2174
 	adds r0, r5, #0
-	bl sub_080B1EA8
+	bl CheckSioErrored
 	cmp r0, #1
 	beq _080B2174
 	adds r0, r5, #0
-	bl sub_080B1DD4
+	bl CheckLinkErrored
 	cmp r0, #1
 	beq _080B2174
 	bl GetFieldMessageBoxMode
@@ -661,10 +661,10 @@ _080B2174:
 	.align 2, 0
 _080B217C: .4byte 0x03005B60
 _080B2180: .4byte 0x080B2185
-	thumb_func_end sub_080B20E0
+	thumb_func_end Task_LinkupTryConfirmation
 
-	thumb_func_start sub_080B2184
-sub_080B2184: @ 0x080B2184
+	thumb_func_start Task_LinkupConfirm
+Task_LinkupConfirm: @ 0x080B2184
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -676,7 +676,7 @@ sub_080B2184: @ 0x080B2184
 	ldrb r7, [r5, #0xa]
 	ldrb r6, [r5, #0xc]
 	adds r0, r4, #0
-	bl sub_080B1DD4
+	bl CheckLinkErrored
 	cmp r0, #1
 	beq _080B21E6
 	adds r0, r4, #0
@@ -701,7 +701,7 @@ _080B21D0:
 	ldr r4, _080B21EC
 	adds r0, r7, #0
 	adds r1, r6, #0
-	bl sub_080B1D54
+	bl ExchangeDataAndGetLinkupStatus
 	strh r0, [r4]
 	lsls r0, r0, #0x10
 	cmp r0, #0
@@ -716,10 +716,10 @@ _080B21E6:
 	.align 2, 0
 _080B21EC: .4byte 0x02037290
 _080B21F0: .4byte 0x080B22E5
-	thumb_func_end sub_080B2184
+	thumb_func_end Task_LinkupConfirm
 
-	thumb_func_start sub_080B21F4
-sub_080B21F4: @ 0x080B21F4
+	thumb_func_start Task_LinkupExchangeDataWithLeader
+Task_LinkupExchangeDataWithLeader: @ 0x080B21F4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -733,17 +733,17 @@ sub_080B21F4: @ 0x080B21F4
 	ldrb r6, [r7, #0xa]
 	ldrb r5, [r7, #0xc]
 	adds r0, r4, #0
-	bl sub_080B1E08
+	bl CheckLinkCanceledBeforeConnection
 	cmp r0, #1
 	beq _080B22C2
 	adds r0, r4, #0
-	bl sub_080B1DD4
+	bl CheckLinkErrored
 	cmp r0, #1
 	beq _080B22C2
 	ldr r4, _080B2250
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080B1D54
+	bl ExchangeDataAndGetLinkupStatus
 	adds r1, r0, #0
 	strh r1, [r4]
 	lsls r0, r1, #0x10
@@ -825,17 +825,17 @@ _080B22D4: .4byte 0x0202257C
 _080B22D8: .4byte 0x0203CBC4
 _080B22DC: .4byte 0x0202412C
 _080B22E0: .4byte 0x080B250D
-	thumb_func_end sub_080B21F4
+	thumb_func_end Task_LinkupExchangeDataWithLeader
 
-	thumb_func_start sub_080B22E4
-sub_080B22E4: @ 0x080B22E4
+	thumb_func_start Task_LinkupCheckStatusAfterConfirm
+Task_LinkupCheckStatusAfterConfirm: @ 0x080B22E4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
 	adds r0, r7, #0
-	bl sub_080B1DD4
+	bl CheckLinkErrored
 	cmp r0, #1
 	beq _080B23AA
 	ldr r0, _080B2310
@@ -931,10 +931,10 @@ _080B23C0: .4byte 0x0203CBC4
 _080B23C4: .4byte 0x0202412C
 _080B23C8: .4byte 0x03005B60
 _080B23CC: .4byte 0x080B250D
-	thumb_func_end sub_080B22E4
+	thumb_func_end Task_LinkupCheckStatusAfterConfirm
 
-	thumb_func_start sub_080B23D0
-sub_080B23D0: @ 0x080B23D0
+	thumb_func_start AreBattleTowerLinkSpeciesSame
+AreBattleTowerLinkSpeciesSame: @ 0x080B23D0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1014,7 +1014,7 @@ _080B2460: .4byte 0x02021C40
 _080B2464: .4byte 0x02021C54
 _080B2468: .4byte 0x082EA31C
 _080B246C: .4byte 0x02037282
-	thumb_func_end sub_080B23D0
+	thumb_func_end AreBattleTowerLinkSpeciesSame
 
 	thumb_func_start task_map_chg_seq_0807EC34
 task_map_chg_seq_0807EC34: @ 0x080B2470
@@ -1037,7 +1037,7 @@ _080B248E:
 	adds r0, r1, #0
 	adds r0, #0x54
 	adds r1, #0xb8
-	bl sub_080B23D0
+	bl AreBattleTowerLinkSpeciesSame
 	cmp r0, #0
 	beq _080B24C8
 	movs r0, #0xb
@@ -1064,7 +1064,7 @@ _080B24C8:
 	lsls r0, r0, #3
 	adds r0, r0, r1
 	ldrh r0, [r0, #0x12]
-	bl sub_080B1CF8
+	bl ClearLinkPlayerCountWindow
 	bl EnableBothScriptContexts
 	lsls r0, r4, #0x18
 	lsrs r0, r0, #0x18
@@ -1096,7 +1096,7 @@ Task_LinkupAwaitTrainerCardData: @ 0x080B250C
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	adds r0, r5, #0
-	bl sub_080B1DD4
+	bl CheckLinkErrored
 	cmp r0, #1
 	beq _080B2578
 	bl GetBlockReceivedStatus
@@ -1165,7 +1165,7 @@ Task_StopLinkup: @ 0x080B258C
 	lsls r4, r4, #3
 	adds r4, r4, r0
 	ldrh r0, [r4, #0x12]
-	bl sub_080B1CF8
+	bl ClearLinkPlayerCountWindow
 	bl EnableBothScriptContexts
 	ldrb r0, [r4, #0x12]
 	bl RemoveWindow
@@ -1195,7 +1195,7 @@ Task_LinkupFailed: @ 0x080B25C8
 	lsls r4, r4, #3
 	adds r4, r4, r0
 	ldrh r0, [r4, #0x12]
-	bl sub_080B1CF8
+	bl ClearLinkPlayerCountWindow
 	bl StopFieldMessage
 	ldrb r0, [r4, #0x12]
 	bl RemoveWindow
@@ -1225,7 +1225,7 @@ Task_LinkupConnectionError: @ 0x080B2608
 	lsls r4, r4, #3
 	adds r4, r4, r0
 	ldrh r0, [r4, #0x12]
-	bl sub_080B1CF8
+	bl ClearLinkPlayerCountWindow
 	ldrb r0, [r4, #0x12]
 	bl RemoveWindow
 	bl HideFieldMessageBox
@@ -1348,7 +1348,7 @@ _080B270C:
 _080B2710:
 	adds r0, r3, #0
 	adds r1, r2, #0
-	bl sub_080B1C58
+	bl CreateLinkupTask
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -1369,7 +1369,7 @@ TryTradeLinkup: @ 0x080B2728
 	str r0, [r1]
 	movs r0, #2
 	movs r1, #2
-	bl sub_080B1C58
+	bl CreateLinkupTask
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -1393,7 +1393,7 @@ TryRecordMixLinkup: @ 0x080B2750
 	str r0, [r1]
 	movs r0, #2
 	movs r1, #4
-	bl sub_080B1C58
+	bl CreateLinkupTask
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -1415,7 +1415,7 @@ TryBerryBlenderLinkup: @ 0x080B2784
 	str r0, [r1]
 	movs r0, #2
 	movs r1, #4
-	bl sub_080B1C58
+	bl CreateLinkupTask
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -1436,7 +1436,7 @@ TryContestGModeLinkup: @ 0x080B27AC
 	str r0, [r1]
 	movs r0, #4
 	movs r1, #4
-	bl sub_080B1C58
+	bl CreateLinkupTask
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -1457,7 +1457,7 @@ TryContestEModeLinkup: @ 0x080B27D4
 	str r0, [r1]
 	movs r0, #2
 	movs r1, #4
-	bl sub_080B1C58
+	bl CreateLinkupTask
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -1894,8 +1894,8 @@ _080B2B60: .4byte 0x03002360
 _080B2B64: .4byte 0x080B2D69
 	thumb_func_end Task_StartWiredCableClubBattle
 
-	thumb_func_start sub_080B2B68
-sub_080B2B68: @ 0x080B2B68
+	thumb_func_start Task_StartWirelessCableClubBattle
+Task_StartWirelessCableClubBattle: @ 0x080B2B68
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2018,7 +2018,7 @@ _080B2C58:
 	strh r0, [r5]
 	b _080B2CDA
 _080B2C6C:
-	bl sub_0800A8D4
+	bl SetLinkStandbyCallback
 	movs r0, #6
 	strh r0, [r5]
 	b _080B2CDA
@@ -2079,7 +2079,7 @@ _080B2CEC: .4byte 0x0203886A
 _080B2CF0: .4byte 0x080365B5
 _080B2CF4: .4byte 0x03002360
 _080B2CF8: .4byte 0x080B2D69
-	thumb_func_end sub_080B2B68
+	thumb_func_end Task_StartWirelessCableClubBattle
 
 	thumb_func_start sub_080B2CFC
 sub_080B2CFC: @ 0x080B2CFC
@@ -2137,8 +2137,8 @@ _080B2D5A:
 _080B2D64: .4byte 0x08085A31
 	thumb_func_end sub_080B2CFC
 
-	thumb_func_start sub_080B2D68
-sub_080B2D68: @ 0x080B2D68
+	thumb_func_start CB2_ReturnFromCableClubBattle
+CB2_ReturnFromCableClubBattle: @ 0x080B2D68
 	push {r4, r5, lr}
 	ldr r2, _080B2DB8
 	ldr r0, [r2]
@@ -2149,7 +2149,7 @@ sub_080B2D68: @ 0x080B2D68
 	bl Overworld_ResetMapMusic
 	bl LoadPlayerParty
 	bl SavePlayerBag
-	bl sub_0813BF34
+	bl UpdateTrainerFansAfterLinkBattle
 	ldr r0, _080B2DBC
 	ldrh r0, [r0]
 	subs r0, #1
@@ -2235,7 +2235,7 @@ _080B2E2C:
 _080B2E3C: .4byte 0x03002360
 _080B2E40: .4byte 0x08085AA9
 _080B2E44: .4byte 0x0809FDED
-	thumb_func_end sub_080B2D68
+	thumb_func_end CB2_ReturnFromCableClubBattle
 
 	thumb_func_start CleanupLinkRoomState
 CleanupLinkRoomState: @ 0x080B2E48
@@ -2504,7 +2504,7 @@ _080B3048:
 	strb r0, [r1]
 	strb r0, [r1, #1]
 	bl m4aMPlayAllStop
-	bl sub_0800A8D4
+	bl SetLinkStandbyCallback
 _080B3058:
 	ldrh r0, [r4]
 	adds r0, #1
@@ -2725,8 +2725,8 @@ _080B31FE:
 	bx r0
 	thumb_func_end task00_08081A90
 
-	thumb_func_start sub_080B3204
-sub_080B3204: @ 0x080B3204
+	thumb_func_start Task_WaitExitToScript
+Task_WaitExitToScript: @ 0x080B3204
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2743,10 +2743,10 @@ _080B321C:
 	bx r0
 	.align 2, 0
 _080B3224: .4byte 0x030031C4
-	thumb_func_end sub_080B3204
+	thumb_func_end Task_WaitExitToScript
 
-	thumb_func_start sub_080B3228
-sub_080B3228: @ 0x080B3228
+	thumb_func_start ExitLinkToScript
+ExitLinkToScript: @ 0x080B3228
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2765,10 +2765,10 @@ sub_080B3228: @ 0x080B3228
 	.align 2, 0
 _080B3248: .4byte 0x03005B60
 _080B324C: .4byte 0x080B3205
-	thumb_func_end sub_080B3228
+	thumb_func_end ExitLinkToScript
 
-	thumb_func_start sub_080B3250
-sub_080B3250: @ 0x080B3250
+	thumb_func_start Task_ReconnectWithLinkPlayers
+Task_ReconnectWithLinkPlayers: @ 0x080B3250
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2866,7 +2866,7 @@ _080B3310:
 	bx r0
 	.align 2, 0
 _080B3318: .4byte 0x030031C4
-	thumb_func_end sub_080B3250
+	thumb_func_end Task_ReconnectWithLinkPlayers
 
 	thumb_func_start sub_080B331C
 sub_080B331C: @ 0x080B331C

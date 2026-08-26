@@ -596,7 +596,7 @@ _08292874:
 	bl AgbRFU_SoftReset
 	bl rfu_STC_clearAPIVariables
 	movs r0, #8
-	bl sub_082952F4
+	bl AgbRFU_checkID
 	ldr r1, _082928C4
 	cmp r0, r1
 	bne _082928D8
@@ -693,7 +693,7 @@ _08292934:
 	bl AgbRFU_SoftReset
 	bl rfu_STC_clearAPIVariables
 	movs r0, #0x1e
-	bl sub_082952F4
+	bl AgbRFU_checkID
 	adds r2, r0, #0
 	cmp r2, #0
 	bne _08292952

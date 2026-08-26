@@ -304,7 +304,7 @@ gText_Rom_5C9766: @ 0x085C9766
 	.space 0x9 - (. - gText_Rom_5C9766)
 	.endif
 .elseif .L__inc_fragment_select_c243175f0c05 == 5
-	@ asm/berry_crush.s:4221 sub_08022A78 (+2 aliases)
+	@ asm/berry_crush.s:4221 Cmd_PrintMessage (+2 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5CC95C
 gText_Rom_5CC95C: @ 0x085CC95C
@@ -372,7 +372,7 @@ gText_TimeColon: @ 0x085CC9ED
 .elseif .L__inc_fragment_select_c243175f0c05 == 7
 	.space 0x1, 0x00
 
-	@ asm/berry_crush.s:2305 sub_08021ABC
+	@ asm/berry_crush.s:2305 PrintCrushingResults
 	.globl gText_Rom_5CCA0C
 gText_Rom_5CCA0C: @ 0x085CCA0C
 	.string "{0xFD}{0x02},{0xFD}{0x03}{EOS}"
@@ -391,7 +391,7 @@ gText_SpaceSec: @ 0x085CCA12
 	.error "gText_SpaceSec must retain its original byte length"
 	.endif
 
-	@ asm/berry_crush.s:2452 sub_08021ABC
+	@ asm/berry_crush.s:2452 PrintCrushingResults
 	.globl gText_Rom_5CCA18
 gText_Rom_5CCA18: @ 0x085CCA18
 	.string "{0xFD}{0x02},{0xFD}{0x03}{EOS}"
@@ -464,7 +464,7 @@ gText_PressingPowerRankings: @ 0x085CCA64
 	.endif
 .elseif .L__inc_fragment_select_c243175f0c05 == 8
 
-	@ asm/dodrio_berry_picking.s:10482 sub_080295A4
+	@ asm/dodrio_berry_picking.s:10482 ShowResults
 	.globl gText_Rom_5CCD45
 gText_Rom_5CCD45: @ 0x085CCD45
 	.string "10P　　30P　　50P　　{0xF9}{0xDD}50P{EOS}"
@@ -512,7 +512,7 @@ gText_FirstPlacePrize: @ 0x085CCD86
 gText_Rom_5CCD9F: @ 0x085CCD9F
 	@ Decoded text from ROM range: offset=0x5CCD9F, size=0xC
 	.string "{SE_M_HYPER_BEAM2}は　いっぱいです…{EOS}"
-	@ pret/pokeemerald-jp direct xref for 0x085CCDAB: dodrio_berry_picking.s: sub_080295A4
+	@ pret/pokeemerald-jp direct xref for 0x085CCDAB: dodrio_berry_picking.s: ShowResults
 	.globl gText_FilledStorageSpace
 gText_FilledStorageSpace: @ 0x085CCDAB
 	@ canonical pret/pokeemerald: gText_FilledStorageSpace

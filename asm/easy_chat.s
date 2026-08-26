@@ -180,7 +180,7 @@ _0811AB94:
 	.align 2, 0
 _0811ABBC: .4byte 0x0811AAE1
 _0811ABC0:
-	bl sub_0811B2EC
+	bl HandleEasyChatInput
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
 	adds r6, r4, #0
@@ -332,7 +332,7 @@ _0811ACEC:
 	bl ExitEasyChatScreen
 	b _0811AD10
 _0811AD00:
-	bl sub_0811C868
+	bl LoadEasyChatScreen
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0811AD10
@@ -1071,8 +1071,8 @@ _0811B2E2:
 _0811B2E8: .4byte 0x02039DE4
 	thumb_func_end EasyChat_FreeResources
 
-	thumb_func_start sub_0811B2EC
-sub_0811B2EC: @ 0x0811B2EC
+	thumb_func_start HandleEasyChatInput
+HandleEasyChatInput: @ 0x0811B2EC
 	push {lr}
 	ldr r0, _0811B304
 	ldr r0, [r0]
@@ -1103,7 +1103,7 @@ _0811B338:
 	bl sub_0811B384
 	b _0811B378
 _0811B33E:
-	bl sub_0811B4D4
+	bl HandleEasyChatInput_MainScreenButtons
 	b _0811B378
 _0811B344:
 	bl HandleEasyChatInput_Keyboard
@@ -1140,7 +1140,7 @@ _0811B37E:
 _0811B380:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811B2EC
+	thumb_func_end HandleEasyChatInput
 
 	thumb_func_start sub_0811B384
 sub_0811B384: @ 0x0811B384
@@ -1325,8 +1325,8 @@ _0811B4CE:
 	bx r1
 	thumb_func_end sub_0811B384
 
-	thumb_func_start sub_0811B4D4
-sub_0811B4D4: @ 0x0811B4D4
+	thumb_func_start HandleEasyChatInput_MainScreenButtons
+HandleEasyChatInput_MainScreenButtons: @ 0x0811B4D4
 	push {r4, r5, r6, lr}
 	ldr r2, _0811B4F4
 	ldrh r1, [r2, #0x2e]
@@ -1497,7 +1497,7 @@ _0811B60E:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811B4D4
+	thumb_func_end HandleEasyChatInput_MainScreenButtons
 
 	thumb_func_start HandleEasyChatInput_Keyboard
 HandleEasyChatInput_Keyboard: @ 0x0811B614
@@ -1765,7 +1765,7 @@ _0811B7DC:
 	.align 2, 0
 _0811B7EC: .4byte 0x02039DE4
 _0811B7F0:
-	bl sub_0811C68C
+	bl SetSpecialEasyChatResult
 	ldr r4, _0811B804
 	bl GetEasyChatCompleted
 	strh r0, [r4]
@@ -2167,7 +2167,7 @@ SelectKeyboardGroup: @ 0x0811BA80
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	movs r0, #0
-	bl sub_0811FAA0
+	bl SetSelectedWordGroup
 	b _0811BABC
 	.align 2, 0
 _0811BAA8: .4byte 0x02039DE4
@@ -2177,7 +2177,7 @@ _0811BAAC:
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
 	movs r0, #1
-	bl sub_0811FAA0
+	bl SetSelectedWordGroup
 _0811BABC:
 	bl sub_0811FB08
 	lsls r0, r0, #0x10
@@ -2282,7 +2282,7 @@ SelectNewWord: @ 0x0811BB64
 	bl sub_0811C140
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_0811FAD0
+	bl GetWordFromSelectedGroup
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
 	adds r0, r4, #0
@@ -2608,7 +2608,7 @@ _0811BDA0:
 	strb r0, [r2, #0xc]
 	movs r4, #0x10
 _0811BDA6:
-	bl sub_0811C17C
+	bl ReduceToValidKeyboardColumn
 	adds r0, r4, #0
 	b _0811BDFC
 _0811BDAE:
@@ -2637,7 +2637,7 @@ _0811BDCE:
 	bgt _0811BDF4
 	adds r0, r2, #1
 	strb r0, [r1, #0xa]
-	bl sub_0811C1CC
+	bl IsSelectedKeyboardIndexInvalid
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0811BD64
@@ -2686,7 +2686,7 @@ _0811BE30:
 	movs r0, #3
 _0811BE32:
 	strb r0, [r1, #0xb]
-	bl sub_0811C17C
+	bl ReduceToValidKeyboardColumn
 	b _0811BE8A
 _0811BE3A:
 	ldr r0, _0811BE4C
@@ -2709,7 +2709,7 @@ _0811BE54:
 	ldrb r0, [r1, #0xa]
 	adds r0, #1
 	strb r0, [r1, #0xa]
-	bl sub_0811C1CC
+	bl IsSelectedKeyboardIndexInvalid
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0811BE8A
@@ -2844,7 +2844,7 @@ SetKeyboardCursorToLastColumn: @ 0x0811BF38
 	bne _0811BF54
 	movs r0, #2
 	strb r0, [r1, #0xa]
-	bl sub_0811C17C
+	bl ReduceToValidKeyboardColumn
 	b _0811BF5E
 	.align 2, 0
 _0811BF50: .4byte 0x02039DE4
@@ -2932,7 +2932,7 @@ _0811BFE8:
 	strb r0, [r1, #0xe]
 	movs r4, #0x14
 _0811BFEE:
-	bl sub_0811C1A4
+	bl ReduceToValidWordSelectColumn
 	adds r0, r4, #0
 	b _0811C092
 _0811BFF6:
@@ -2951,7 +2951,7 @@ _0811C00C:
 	movs r0, #2
 _0811C00E:
 	strb r0, [r1, #0x10]
-	bl sub_0811C1A4
+	bl ReduceToValidWordSelectColumn
 _0811C014:
 	movs r0, #0x12
 	b _0811C092
@@ -3015,7 +3015,7 @@ _0811C060:
 	adds r0, #0xfd
 	strb r0, [r2, #0xe]
 _0811C084:
-	bl sub_0811C1A4
+	bl ReduceToValidWordSelectColumn
 	movs r0, #0x16
 	b _0811C092
 	.align 2, 0
@@ -3171,8 +3171,8 @@ _0811C178:
 	bx r1
 	thumb_func_end sub_0811C160
 
-	thumb_func_start sub_0811C17C
-sub_0811C17C: @ 0x0811C17C
+	thumb_func_start ReduceToValidKeyboardColumn
+ReduceToValidKeyboardColumn: @ 0x0811C17C
 	push {lr}
 	b _0811C192
 _0811C180:
@@ -3186,7 +3186,7 @@ _0811C180:
 	subs r0, r2, #1
 	strb r0, [r1, #0xa]
 _0811C192:
-	bl sub_0811C1CC
+	bl IsSelectedKeyboardIndexInvalid
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811C180
@@ -3195,10 +3195,10 @@ _0811C19C:
 	bx r0
 	.align 2, 0
 _0811C1A0: .4byte 0x02039DE4
-	thumb_func_end sub_0811C17C
+	thumb_func_end ReduceToValidKeyboardColumn
 
-	thumb_func_start sub_0811C1A4
-sub_0811C1A4: @ 0x0811C1A4
+	thumb_func_start ReduceToValidWordSelectColumn
+ReduceToValidWordSelectColumn: @ 0x0811C1A4
 	push {lr}
 	b _0811C1BA
 _0811C1A8:
@@ -3221,10 +3221,10 @@ _0811C1C4:
 	bx r0
 	.align 2, 0
 _0811C1C8: .4byte 0x02039DE4
-	thumb_func_end sub_0811C1A4
+	thumb_func_end ReduceToValidWordSelectColumn
 
-	thumb_func_start sub_0811C1CC
-sub_0811C1CC: @ 0x0811C1CC
+	thumb_func_start IsSelectedKeyboardIndexInvalid
+IsSelectedKeyboardIndexInvalid: @ 0x0811C1CC
 	push {r4, lr}
 	ldr r4, _0811C1F8
 	ldr r1, [r4]
@@ -3267,7 +3267,7 @@ _0811C218:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811C1CC
+	thumb_func_end IsSelectedKeyboardIndexInvalid
 
 	thumb_func_start IsSelectedWordIndexInvalid
 IsSelectedWordIndexInvalid: @ 0x0811C220
@@ -3926,8 +3926,8 @@ _0811C63C: .4byte 0x085CBC85
 _0811C640: .4byte gEasyChatData_085CBC7B
 	thumb_func_end sub_0811C5F4
 
-	thumb_func_start sub_0811C644
-sub_0811C644: @ 0x0811C644
+	thumb_func_start BufferCurrentPhraseToStringVar2
+BufferCurrentPhraseToStringVar2: @ 0x0811C644
 	push {r4, r5, lr}
 	ldr r0, _0811C654
 	ldr r0, [r0]
@@ -3964,10 +3964,10 @@ _0811C676:
 	bx r0
 	.align 2, 0
 _0811C688: .4byte 0x02039DE4
-	thumb_func_end sub_0811C644
+	thumb_func_end BufferCurrentPhraseToStringVar2
 
-	thumb_func_start sub_0811C68C
-sub_0811C68C: @ 0x0811C68C
+	thumb_func_start SetSpecialEasyChatResult
+SetSpecialEasyChatResult: @ 0x0811C68C
 	push {r4, r5, lr}
 	ldr r5, _0811C6A4
 	ldr r0, [r5]
@@ -4019,7 +4019,7 @@ _0811C6E8:
 	.align 2, 0
 _0811C6F0: .4byte 0x02037280
 _0811C6F4:
-	bl sub_0811C644
+	bl BufferCurrentPhraseToStringVar2
 	ldr r4, _0811C70C
 	ldr r0, [r5]
 	adds r0, #0x3c
@@ -4041,7 +4041,7 @@ _0811C718:
 	bx r0
 	.align 2, 0
 _0811C720: .4byte 0x02037280
-	thumb_func_end sub_0811C68C
+	thumb_func_end SetSpecialEasyChatResult
 
 	thumb_func_start sub_0811C724
 sub_0811C724: @ 0x0811C724
@@ -4215,7 +4215,7 @@ _0811C84A:
 	thumb_func_start InitEasyChatScreenControl
 InitEasyChatScreenControl: @ 0x0811C850
 	push {lr}
-	bl sub_0811D748
+	bl InitEasyChatScreenControl_
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0811C860
@@ -4229,8 +4229,8 @@ _0811C862:
 	.align 2, 0
 	thumb_func_end InitEasyChatScreenControl
 
-	thumb_func_start sub_0811C868
-sub_0811C868: @ 0x0811C868
+	thumb_func_start LoadEasyChatScreen
+LoadEasyChatScreen: @ 0x0811C868
 	push {r4, lr}
 	sub sp, #8
 	ldr r0, _0811C884
@@ -4312,8 +4312,8 @@ _0811C908:
 	movs r1, #0xbf
 	lsls r1, r1, #2
 	adds r0, r0, r1
-	bl sub_0811DCAC
-	bl sub_0811DB10
+	bl BufferFrameTilemap
+	bl AddPhraseWindow
 	movs r0, #3
 	bl CopyBgTilemapBufferToVram
 	b _0811C9E4
@@ -4335,7 +4335,7 @@ _0811C950:
 	.align 2, 0
 _0811C968: .4byte sTextInputFrame_Gfx
 _0811C96C:
-	bl sub_0811D87C
+	bl PrintTitle
 	bl PrintInitialInstructions
 	bl sub_0811DBA8
 	bl DrawLowerWindow
@@ -4347,7 +4347,7 @@ _0811C97E:
 	lsrs r0, r0, #0x18
 	cmp r0, #0x10
 	beq _0811C9E4
-	bl sub_0811E6D8
+	bl CreateMainCursorSprite
 	b _0811C9E4
 _0811C994:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -4375,7 +4375,7 @@ _0811C994:
 	bl ShowBg
 	bl CreateScrollIndicatorSprites
 	bl CreateStartSelectButtonSprites
-	bl sub_0811EF74
+	bl TryAddInterviewObjectEvents
 	b _0811C9E4
 _0811C9E0:
 	movs r0, #0
@@ -4395,7 +4395,7 @@ _0811C9F0:
 	bx r1
 	.align 2, 0
 _0811C9F8: .4byte 0x02039DE8
-	thumb_func_end sub_0811C868
+	thumb_func_end LoadEasyChatScreen
 
 	thumb_func_start FreeEasyChatScreenControl
 FreeEasyChatScreenControl: @ 0x0811C9FC
@@ -4746,9 +4746,9 @@ ShowConfirmExitPrompt: @ 0x0811CCB8
 	.align 2, 0
 _0811CCCC: .4byte 0x02039DE8
 _0811CCD0:
-	bl sub_0811E7A0
+	bl StopMainCursorAnim
 	movs r0, #2
-	bl sub_0811D9D8
+	bl PrintEasyChatStdMessage
 	movs r0, #1
 	bl sub_0811DAE4
 	ldr r1, [r4]
@@ -4783,9 +4783,9 @@ ShowConfirmPrompt: @ 0x0811CCFC
 	.align 2, 0
 _0811CD10: .4byte 0x02039DE8
 _0811CD14:
-	bl sub_0811E7A0
+	bl StopMainCursorAnim
 	movs r0, #3
-	bl sub_0811D9D8
+	bl PrintEasyChatStdMessage
 	movs r0, #0
 	bl sub_0811DAE4
 	ldr r1, [r4]
@@ -4820,9 +4820,9 @@ ShowConfirmDeleteAllPrompt: @ 0x0811CD40
 	.align 2, 0
 _0811CD54: .4byte 0x02039DE8
 _0811CD58:
-	bl sub_0811E7A0
+	bl StopMainCursorAnim
 	movs r0, #1
-	bl sub_0811D9D8
+	bl PrintEasyChatStdMessage
 	movs r0, #1
 	bl sub_0811DAE4
 	ldr r1, [r4]
@@ -4857,9 +4857,9 @@ ClosePrompt: @ 0x0811CD84
 	.align 2, 0
 _0811CD98: .4byte 0x02039DE8
 _0811CD9C:
-	bl sub_0811E7C0
+	bl StartMainCursorAnim
 	movs r0, #0
-	bl sub_0811D9D8
+	bl PrintEasyChatStdMessage
 	bl sub_0811DBA8
 	movs r0, #0
 	bl ShowBg
@@ -4896,9 +4896,9 @@ ClosePromptAfterDeleteAll: @ 0x0811CDCC
 	.align 2, 0
 _0811CDE0: .4byte 0x02039DE8
 _0811CDE4:
-	bl sub_0811E7C0
+	bl StartMainCursorAnim
 	movs r0, #0
-	bl sub_0811D9D8
+	bl PrintEasyChatStdMessage
 	bl sub_0811DBA8
 	ldr r1, [r4]
 	ldrh r0, [r1]
@@ -4937,7 +4937,7 @@ _0811CE28: @ jump table
 	.4byte _0811CE80 @ case 3
 	.4byte _0811CEA0 @ case 4
 _0811CE3C:
-	bl sub_0811E7A0
+	bl StopMainCursorAnim
 	movs r0, #0
 	bl HideBg
 	movs r0, #0
@@ -5060,7 +5060,7 @@ _0811CF44:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811CF6C
-	bl sub_0811E7C0
+	bl StartMainCursorAnim
 	movs r0, #0
 	bl ShowBg
 _0811CF58:
@@ -5172,7 +5172,7 @@ _0811D02E:
 	thumb_func_start UpdateKeyboardCursor
 UpdateKeyboardCursor: @ 0x0811D034
 	push {lr}
-	bl sub_0811E838
+	bl UpdateRectangleCursorPos
 	movs r0, #0
 	pop {r1}
 	bx r1
@@ -5204,7 +5204,7 @@ _0811D068:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D07E
-	bl sub_0811E838
+	bl UpdateRectangleCursorPos
 	bl UpdateScrollIndicatorsVisibility
 	movs r0, #0
 	b _0811D080
@@ -5417,7 +5417,7 @@ _0811D228:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D248
-	bl sub_0811E7C0
+	bl StartMainCursorAnim
 	ldr r0, _0811D244
 	ldr r1, [r0]
 	ldrh r0, [r1]
@@ -5483,7 +5483,7 @@ _0811D2B6:
 	cmp r0, #0
 	bne _0811D308
 	movs r0, #3
-	bl sub_0811D9D8
+	bl PrintEasyChatStdMessage
 	b _0811D2D8
 _0811D2C8:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -5506,7 +5506,7 @@ _0811D2E8:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D308
-	bl sub_0811E7C0
+	bl StartMainCursorAnim
 	ldr r0, _0811D304
 	ldr r1, [r0]
 	ldrh r0, [r1]
@@ -5894,9 +5894,9 @@ ShowCreateQuizMsg: @ 0x0811D5C8
 	.align 2, 0
 _0811D5DC: .4byte 0x02039DE8
 _0811D5E0:
-	bl sub_0811E7A0
+	bl StopMainCursorAnim
 	movs r0, #4
-	bl sub_0811D9D8
+	bl PrintEasyChatStdMessage
 	ldr r1, [r4]
 	ldrh r0, [r1]
 	adds r0, #1
@@ -5930,9 +5930,9 @@ ShowSelectAnswerMsg: @ 0x0811D608
 	.align 2, 0
 _0811D61C: .4byte 0x02039DE8
 _0811D620:
-	bl sub_0811E7A0
+	bl StopMainCursorAnim
 	movs r0, #5
-	bl sub_0811D9D8
+	bl PrintEasyChatStdMessage
 	ldr r1, [r4]
 	ldrh r0, [r1]
 	adds r0, #1
@@ -5966,9 +5966,9 @@ ShowSongTooShortMsg: @ 0x0811D648
 	.align 2, 0
 _0811D65C: .4byte 0x02039DE8
 _0811D660:
-	bl sub_0811E7A0
+	bl StopMainCursorAnim
 	movs r0, #6
-	bl sub_0811D9D8
+	bl PrintEasyChatStdMessage
 	ldr r1, [r4]
 	ldrh r0, [r1]
 	adds r0, #1
@@ -6002,9 +6002,9 @@ ShowCantDeleteLyricsMsg: @ 0x0811D688
 	.align 2, 0
 _0811D69C: .4byte 0x02039DE8
 _0811D6A0:
-	bl sub_0811E7A0
+	bl StopMainCursorAnim
 	movs r0, #7
-	bl sub_0811D9D8
+	bl PrintEasyChatStdMessage
 	ldr r1, [r4]
 	ldrh r0, [r1]
 	adds r0, #1
@@ -6038,9 +6038,9 @@ ShowCombineTwoWordsMsg: @ 0x0811D6C8
 	.align 2, 0
 _0811D6DC: .4byte 0x02039DE8
 _0811D6E0:
-	bl sub_0811E7A0
+	bl StopMainCursorAnim
 	movs r0, #8
-	bl sub_0811D9D8
+	bl PrintEasyChatStdMessage
 	ldr r1, [r4]
 	ldrh r0, [r1]
 	adds r0, #1
@@ -6074,9 +6074,9 @@ ShowCantExitMsg: @ 0x0811D708
 	.align 2, 0
 _0811D71C: .4byte 0x02039DE8
 _0811D720:
-	bl sub_0811E7A0
+	bl StopMainCursorAnim
 	movs r0, #9
-	bl sub_0811D9D8
+	bl PrintEasyChatStdMessage
 	ldr r1, [r4]
 	ldrh r0, [r1]
 	adds r0, #1
@@ -6096,8 +6096,8 @@ _0811D740:
 	.align 2, 0
 	thumb_func_end ShowCantExitMsg
 
-	thumb_func_start sub_0811D748
-sub_0811D748: @ 0x0811D748
+	thumb_func_start InitEasyChatScreenControl_
+InitEasyChatScreenControl_: @ 0x0811D748
 	push {r4, lr}
 	ldr r4, _0811D7A4
 	ldr r0, _0811D7A8
@@ -6150,7 +6150,7 @@ _0811D7AE:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811D748
+	thumb_func_end InitEasyChatScreenControl_
 
 	thumb_func_start InitEasyChatBgs
 InitEasyChatBgs: @ 0x0811D7B4
@@ -6239,8 +6239,8 @@ _0811D874: .4byte sTitleText_Pal
 _0811D878: .4byte sText_Pal
 	thumb_func_end LoadEasyChatPalettes
 
-	thumb_func_start sub_0811D87C
-sub_0811D87C: @ 0x0811D87C
+	thumb_func_start PrintTitle
+PrintTitle: @ 0x0811D87C
 	push {r4, r5, lr}
 	sub sp, #0x14
 	bl GetTitleText
@@ -6275,7 +6275,7 @@ sub_0811D87C: @ 0x0811D87C
 	movs r1, #1
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl sub_0811D920
+	bl PrintEasyChatTextWithColors
 	movs r0, #0
 	bl PutWindowTilemap
 	movs r0, #0
@@ -6286,10 +6286,10 @@ _0811D8D8:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0811D87C
+	thumb_func_end PrintTitle
 
-	thumb_func_start sub_0811D8E0
-sub_0811D8E0: @ 0x0811D8E0
+	thumb_func_start PrintEasyChatText
+PrintEasyChatText: @ 0x0811D8E0
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r6, r2, #0
@@ -6322,10 +6322,10 @@ _0811D908:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0811D8E0
+	thumb_func_end PrintEasyChatText
 
-	thumb_func_start sub_0811D920
-sub_0811D920: @ 0x0811D920
+	thumb_func_start PrintEasyChatTextWithColors
+PrintEasyChatTextWithColors: @ 0x0811D920
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -6382,7 +6382,7 @@ _0811D966:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0811D920
+	thumb_func_end PrintEasyChatTextWithColors
 
 	thumb_func_start PrintInitialInstructions
 PrintInitialInstructions: @ 0x0811D990
@@ -6408,7 +6408,7 @@ PrintInitialInstructions: @ 0x0811D990
 	movs r2, #0xe
 	bl DrawTextBorderOuter
 	movs r0, #0
-	bl sub_0811D9D8
+	bl PrintEasyChatStdMessage
 	movs r0, #1
 	bl PutWindowTilemap
 	movs r0, #0
@@ -6418,8 +6418,8 @@ PrintInitialInstructions: @ 0x0811D990
 	bx r0
 	thumb_func_end PrintInitialInstructions
 
-	thumb_func_start sub_0811D9D8
-sub_0811D9D8: @ 0x0811D9D8
+	thumb_func_start PrintEasyChatStdMessage
+PrintEasyChatStdMessage: @ 0x0811D9D8
 	push {lr}
 	sub sp, #0x14
 	lsls r0, r0, #0x18
@@ -6520,7 +6520,7 @@ _0811DA90:
 	movs r0, #1
 	movs r1, #1
 	movs r3, #0
-	bl sub_0811D8E0
+	bl PrintEasyChatText
 _0811DAB2:
 	ldr r2, [sp, #0x10]
 	cmp r2, #0
@@ -6534,7 +6534,7 @@ _0811DAB2:
 	movs r0, #1
 	movs r1, #1
 	movs r3, #0
-	bl sub_0811D8E0
+	bl PrintEasyChatText
 _0811DACE:
 	movs r0, #1
 	movs r1, #3
@@ -6545,7 +6545,7 @@ _0811DACE:
 	.align 2, 0
 _0811DADC: .4byte 0x085CBC62
 _0811DAE0: .4byte 0x085CBC6D
-	thumb_func_end sub_0811D9D8
+	thumb_func_end PrintEasyChatStdMessage
 
 	thumb_func_start sub_0811DAE4
 sub_0811DAE4: @ 0x0811DAE4
@@ -6571,8 +6571,8 @@ sub_0811DAE4: @ 0x0811DAE4
 _0811DB0C: .4byte sEasyChatYesNoWindowTemplate
 	thumb_func_end sub_0811DAE4
 
-	thumb_func_start sub_0811DB10
-sub_0811DB10: @ 0x0811DB10
+	thumb_func_start AddPhraseWindow
+AddPhraseWindow: @ 0x0811DB10
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	bl GetEasyChatScreenFrameId
@@ -6639,7 +6639,7 @@ _0811DB98: .4byte 0xFF00FFFF
 _0811DB9C: .4byte 0x00FFFFFF
 _0811DBA0: .4byte 0x0000FFFF
 _0811DBA4: .4byte 0x02039DE8
-	thumb_func_end sub_0811DB10
+	thumb_func_end AddPhraseWindow
 
 	thumb_func_start sub_0811DBA8
 sub_0811DBA8: @ 0x0811DBA8
@@ -6747,7 +6747,7 @@ _0811DC64:
 	str r1, [sp, #8]
 	movs r1, #1
 	movs r3, #0
-	bl sub_0811D8E0
+	bl PrintEasyChatText
 	mov r5, sb
 _0811DC86:
 	ldr r0, [sp, #0xc]
@@ -6770,8 +6770,8 @@ _0811DC86:
 _0811DCA8: .4byte 0x02039DE8
 	thumb_func_end sub_0811DBA8
 
-	thumb_func_start sub_0811DCAC
-sub_0811DCAC: @ 0x0811DCAC
+	thumb_func_start BufferFrameTilemap
+BufferFrameTilemap: @ 0x0811DCAC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6948,7 +6948,7 @@ _0811DE04: .4byte 0x00001007
 _0811DE08: .4byte 0x00001009
 _0811DE0C: .4byte 0x0000100A
 _0811DE10: .4byte 0x0000100B
-	thumb_func_end sub_0811DCAC
+	thumb_func_end BufferFrameTilemap
 
 	thumb_func_start AdjustBgTilemapForFooter
 AdjustBgTilemapForFooter: @ 0x0811DE14
@@ -7044,7 +7044,7 @@ InitLowerWindowText: @ 0x0811DEA0
 	beq _0811DECA
 	b _0811DECE
 _0811DEBE:
-	bl sub_0811DEFC
+	bl PrintKeyboardGroupNames
 	b _0811DECE
 _0811DEC4:
 	bl PrintKeyboardAlphabet
@@ -7079,8 +7079,8 @@ _0811DEF6:
 	.align 2, 0
 	thumb_func_end PrintKeyboardText
 
-	thumb_func_start sub_0811DEFC
-sub_0811DEFC: @ 0x0811DEFC
+	thumb_func_start PrintKeyboardGroupNames
+PrintKeyboardGroupNames: @ 0x0811DEFC
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7114,7 +7114,7 @@ _0811DF16:
 	str r0, [sp, #8]
 	movs r0, #2
 	movs r1, #1
-	bl sub_0811D8E0
+	bl PrintEasyChatText
 	movs r0, #0xe0
 	lsls r0, r0, #0x16
 	adds r4, r4, r0
@@ -7137,7 +7137,7 @@ _0811DF54:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0811DEFC
+	thumb_func_end PrintKeyboardGroupNames
 
 	thumb_func_start PrintKeyboardAlphabet
 PrintKeyboardAlphabet: @ 0x0811DF70
@@ -7158,7 +7158,7 @@ _0811DF7C:
 	movs r0, #2
 	movs r1, #1
 	movs r3, #8
-	bl sub_0811D8E0
+	bl PrintEasyChatText
 	movs r0, #0x80
 	lsls r0, r0, #0x15
 	adds r4, r4, r0
@@ -7324,7 +7324,7 @@ _0811E0BC:
 	lsls r0, r7, #0x10
 	lsrs r0, r0, #0x10
 	adds r7, #1
-	bl sub_0811FAD0
+	bl GetWordFromSelectedGroup
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
 	ldr r0, _0811E104
@@ -7351,7 +7351,7 @@ _0811E0BC:
 	str r1, [sp, #8]
 	movs r0, #2
 	movs r1, #1
-	bl sub_0811D8E0
+	bl PrintEasyChatText
 	b _0811E12E
 	.align 2, 0
 _0811E104: .4byte 0x0000FFFF
@@ -7372,7 +7372,7 @@ _0811E10C:
 	str r0, [sp, #0x10]
 	movs r0, #2
 	movs r1, #1
-	bl sub_0811D920
+	bl PrintEasyChatTextWithColors
 _0811E12E:
 	movs r2, #0x90
 	lsls r2, r2, #0x17
@@ -8122,8 +8122,8 @@ _0811E6D0: .4byte sSpritePalettes
 _0811E6D4: .4byte sCompressedSpriteSheets
 	thumb_func_end LoadEasyChatGfx
 
-	thumb_func_start sub_0811E6D8
-sub_0811E6D8: @ 0x0811E6D8
+	thumb_func_start CreateMainCursorSprite
+CreateMainCursorSprite: @ 0x0811E6D8
 	push {lr}
 	bl GetEasyChatScreenFrameId
 	lsls r0, r0, #0x18
@@ -8165,7 +8165,7 @@ _0811E724: .4byte sPhraseFrameDimensions
 _0811E728: .4byte sSpriteTemplate_TriangleCursor
 _0811E72C: .4byte 0x02039DE8
 _0811E730: .4byte 0x020205AC
-	thumb_func_end sub_0811E6D8
+	thumb_func_end CreateMainCursorSprite
 
 	thumb_func_start SpriteCB_Cursor
 SpriteCB_Cursor: @ 0x0811E734
@@ -8229,8 +8229,8 @@ sub_0811E76C: @ 0x0811E76C
 _0811E79C: .4byte 0x02039DE8
 	thumb_func_end sub_0811E76C
 
-	thumb_func_start sub_0811E7A0
-sub_0811E7A0: @ 0x0811E7A0
+	thumb_func_start StopMainCursorAnim
+StopMainCursorAnim: @ 0x0811E7A0
 	ldr r0, _0811E7BC
 	ldr r1, [r0]
 	movs r0, #0xb6
@@ -8246,10 +8246,10 @@ sub_0811E7A0: @ 0x0811E7A0
 	bx lr
 	.align 2, 0
 _0811E7BC: .4byte 0x02039DE8
-	thumb_func_end sub_0811E7A0
+	thumb_func_end StopMainCursorAnim
 
-	thumb_func_start sub_0811E7C0
-sub_0811E7C0: @ 0x0811E7C0
+	thumb_func_start StartMainCursorAnim
+StartMainCursorAnim: @ 0x0811E7C0
 	ldr r0, _0811E7D4
 	ldr r0, [r0]
 	movs r1, #0xb6
@@ -8261,7 +8261,7 @@ sub_0811E7C0: @ 0x0811E7C0
 	bx lr
 	.align 2, 0
 _0811E7D4: .4byte 0x02039DE8
-	thumb_func_end sub_0811E7C0
+	thumb_func_end StartMainCursorAnim
 
 	thumb_func_start sub_0811E7D8
 sub_0811E7D8: @ 0x0811E7D8
@@ -8284,7 +8284,7 @@ sub_0811E7D8: @ 0x0811E7D8
 	ldr r0, _0811E810
 	adds r1, r1, r0
 	str r1, [r2]
-	bl sub_0811E838
+	bl UpdateRectangleCursorPos
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -8314,8 +8314,8 @@ sub_0811E814: @ 0x0811E814
 _0811E834: .4byte 0x02039DE8
 	thumb_func_end sub_0811E814
 
-	thumb_func_start sub_0811E838
-sub_0811E838: @ 0x0811E838
+	thumb_func_start UpdateRectangleCursorPos
+UpdateRectangleCursorPos: @ 0x0811E838
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _0811E874
@@ -8358,7 +8358,7 @@ _0811E888:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0811E838
+	thumb_func_end UpdateRectangleCursorPos
 
 	thumb_func_start sub_0811E890
 sub_0811E890: @ 0x0811E890
@@ -9302,8 +9302,8 @@ HideStartSelectButtons: @ 0x0811EF44
 _0811EF70: .4byte 0x02039DE8
 	thumb_func_end HideStartSelectButtons
 
-	thumb_func_start sub_0811EF74
-sub_0811EF74: @ 0x0811EF74
+	thumb_func_start TryAddInterviewObjectEvents
+TryAddInterviewObjectEvents: @ 0x0811EF74
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	bl GetDisplayedPersonType
@@ -9410,7 +9410,7 @@ _0811F02E:
 _0811F038: .4byte 0x08007141
 _0811F03C: .4byte 0x020205AC
 _0811F040: .4byte 0x03005AF0
-	thumb_func_end sub_0811EF74
+	thumb_func_end TryAddInterviewObjectEvents
 
 	thumb_func_start IsEasyChatGroupUnlocked
 IsEasyChatGroupUnlocked: @ 0x0811F044
@@ -10463,7 +10463,7 @@ InitEasyChatScreenWordData: @ 0x0811F7E8
 	cmp r0, #0
 	beq _0811F80C
 	bl SetUnlockedEasyChatGroups
-	bl sub_0811F9C8
+	bl SetUnlockedWordsByAlphabet
 	movs r0, #1
 	b _0811F80E
 	.align 2, 0
@@ -10724,8 +10724,8 @@ _0811F9BC:
 	bx r1
 	thumb_func_end CopyEasyChatWordPadded
 
-	thumb_func_start sub_0811F9C8
-sub_0811F9C8: @ 0x0811F9C8
+	thumb_func_start SetUnlockedWordsByAlphabet
+SetUnlockedWordsByAlphabet: @ 0x0811F9C8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -10839,21 +10839,21 @@ _0811FA88:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0811F9C8
+	thumb_func_end SetUnlockedWordsByAlphabet
 
-	thumb_func_start sub_0811FAA0
-sub_0811FAA0: @ 0x0811FAA0
+	thumb_func_start SetSelectedWordGroup
+SetSelectedWordGroup: @ 0x0811FAA0
 	push {lr}
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
 	cmp r0, #0
 	bne _0811FAB2
 	adds r0, r1, #0
-	bl sub_0811FB1C
+	bl SetSelectedWordGroup_GroupMode
 	b _0811FAB8
 _0811FAB2:
 	adds r0, r1, #0
-	bl sub_0811FC10
+	bl SetSelectedWordGroup_AlphabetMode
 _0811FAB8:
 	ldr r1, _0811FAC8
 	ldr r1, [r1]
@@ -10865,10 +10865,10 @@ _0811FAB8:
 	.align 2, 0
 _0811FAC8: .4byte 0x02039DEC
 _0811FACC: .4byte 0x00002CE4
-	thumb_func_end sub_0811FAA0
+	thumb_func_end SetSelectedWordGroup
 
-	thumb_func_start sub_0811FAD0
-sub_0811FAD0: @ 0x0811FAD0
+	thumb_func_start GetWordFromSelectedGroup
+GetWordFromSelectedGroup: @ 0x0811FAD0
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
@@ -10896,7 +10896,7 @@ _0811FAFE:
 	bx r1
 	.align 2, 0
 _0811FB04: .4byte 0x0000FFFF
-	thumb_func_end sub_0811FAD0
+	thumb_func_end GetWordFromSelectedGroup
 
 	thumb_func_start sub_0811FB08
 sub_0811FB08: @ 0x0811FB08
@@ -10911,8 +10911,8 @@ _0811FB14: .4byte 0x02039DEC
 _0811FB18: .4byte 0x00002CE4
 	thumb_func_end sub_0811FB08
 
-	thumb_func_start sub_0811FB1C
-sub_0811FB1C: @ 0x0811FB1C
+	thumb_func_start SetSelectedWordGroup_GroupMode
+SetSelectedWordGroup_GroupMode: @ 0x0811FB1C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -10950,7 +10950,7 @@ _0811FB44:
 _0811FB5E:
 	ldrh r0, [r4]
 	lsrs r1, r6, #0x18
-	bl sub_0811FCB8
+	bl IsEasyChatIndexAndGroupUnlocked
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0811FB88
@@ -10997,7 +10997,7 @@ _0811FBBC:
 	adds r0, r4, #0
 	mov r2, sb
 	lsrs r1, r2, #0x18
-	bl sub_0811FCB8
+	bl IsEasyChatIndexAndGroupUnlocked
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0811FBE8
@@ -11033,10 +11033,10 @@ _0811FBF0:
 _0811FC04: .4byte 0x02039DEC
 _0811FC08: .4byte 0x00002AE4
 _0811FC0C: .4byte 0x000001FF
-	thumb_func_end sub_0811FB1C
+	thumb_func_end SetSelectedWordGroup_GroupMode
 
-	thumb_func_start sub_0811FC10
-sub_0811FC10: @ 0x0811FC10
+	thumb_func_start SetSelectedWordGroup_AlphabetMode
+SetSelectedWordGroup_AlphabetMode: @ 0x0811FC10
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -11094,10 +11094,10 @@ _0811FC6C:
 	.align 2, 0
 _0811FC78: .4byte 0x02039DEC
 _0811FC7C: .4byte 0x00002AE4
-	thumb_func_end sub_0811FC10
+	thumb_func_end SetSelectedWordGroup_AlphabetMode
 
-	thumb_func_start sub_0811FC80
-sub_0811FC80: @ 0x0811FC80
+	thumb_func_start IsEasyChatGroupUnlocked2
+IsEasyChatGroupUnlocked2: @ 0x0811FC80
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -11129,10 +11129,10 @@ _0811FCB2:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811FC80
+	thumb_func_end IsEasyChatGroupUnlocked2
 
-	thumb_func_start sub_0811FCB8
-sub_0811FCB8: @ 0x0811FCB8
+	thumb_func_start IsEasyChatIndexAndGroupUnlocked
+IsEasyChatIndexAndGroupUnlocked: @ 0x0811FCB8
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -11217,7 +11217,7 @@ _0811FD80:
 	bx r1
 	.align 2, 0
 _0811FD88: .4byte gEasyChatGroups
-	thumb_func_end sub_0811FCB8
+	thumb_func_end IsEasyChatIndexAndGroupUnlocked
 
 	thumb_func_start GetFooterOptionXOffset
 GetFooterOptionXOffset: @ 0x0811FD8C
@@ -11254,13 +11254,13 @@ IsEasyChatWordUnlocked: @ 0x0811FDB4
 	lsls r0, r0, #7
 	lsrs r4, r0, #0x17
 	adds r0, r5, #0
-	bl sub_0811FC80
+	bl IsEasyChatGroupUnlocked2
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0811FDD8
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0811FCB8
+	bl IsEasyChatIndexAndGroupUnlocked
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	b _0811FDDA

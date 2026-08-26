@@ -10,20 +10,20 @@ sPointerTable_085FB90C:
 	.4byte gText_Rom_5FB905 @ +0x8
 	.4byte gText_Rom_5FB905 + 0x3 @ +0xC
 	.4byte TrainerHillStartChallenge
-	.4byte sub_081D4F2C
-	.4byte sub_081D4F78
-	.4byte sub_081D5024
+	.4byte GetOwnerState
+	.4byte GiveChallengePrize
+	.4byte CheckFinalTime
 	.4byte TrainerHillResumeTimer
 	.4byte TrainerHillSetPlayerLost
 	.4byte TrainerHillGetChallengeStatus
-	.4byte sub_081D5164
-	.4byte sub_081D51F4
+	.4byte BufferChallengeTime
+	.4byte GetAllFloorsUsed
 	.4byte sub_081D5238
-	.4byte sub_081D5334
+	.4byte IsTrainerHillChallengeActive
 	.4byte ShowTrainerHillPostBattleText
 	.4byte sub_081D5E4C
 	.4byte sub_081D5E7C
-	.4byte sub_081D5E9C
-	.4byte nullsub_2
-	.4byte sub_081D5F08
+	.4byte SetGameSaved
+	.4byte ClearGameSaved
+	.4byte GetChallengeWon
 	.space 0x1, 0xAE

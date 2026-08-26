@@ -1063,8 +1063,8 @@ _081D410A:
 	bx r1
 	thumb_func_end ShouldMewShakeGrass
 
-	thumb_func_start sub_081D4110
-sub_081D4110: @ 0x081D4110
+	thumb_func_start SetMewAboveGrass
+SetMewAboveGrass: @ 0x081D4110
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	bl GetMewEventObjectId
@@ -1225,10 +1225,10 @@ _081D425C: .4byte gFarawayIslandData_084E4E1C
 _081D4260: .4byte gFieldEffectObjectTemplatePointers
 _081D4264: .4byte 0x0203CC1C
 _081D4268: .4byte 0x08007141
-	thumb_func_end sub_081D4110
+	thumb_func_end SetMewAboveGrass
 
-	thumb_func_start sub_081D426C
-sub_081D426C: @ 0x081D426C
+	thumb_func_start DestroyMewEmergingGrassSprite
+DestroyMewEmergingGrassSprite: @ 0x081D426C
 	push {lr}
 	ldr r1, _081D428C
 	ldrb r0, [r1]
@@ -1247,7 +1247,7 @@ _081D4286:
 	.align 2, 0
 _081D428C: .4byte 0x0203CC1C
 _081D4290: .4byte 0x020205AC
-	thumb_func_end sub_081D426C
+	thumb_func_end DestroyMewEmergingGrassSprite
 
 	thumb_func_start sub_081D4294
 sub_081D4294: @ 0x081D4294

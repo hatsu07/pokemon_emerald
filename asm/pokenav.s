@@ -484,8 +484,8 @@ VBlankCB_Pokenav: @ 0x081C6BD8
 	.align 2, 0
 	thumb_func_end VBlankCB_Pokenav
 
-	thumb_func_start sub_081C6BEC
-sub_081C6BEC: @ 0x081C6BEC
+	thumb_func_start Task_Pokenav
+Task_Pokenav: @ 0x081C6BEC
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -530,7 +530,7 @@ _081C6C3A:
 	.align 2, 0
 _081C6C4C: .4byte 0x000186A0
 _081C6C50:
-	bl sub_081C702C
+	bl IsActiveMenuLoopTaskActive
 	cmp r0, #0
 	bne _081C6D22
 	movs r0, #3
@@ -588,7 +588,7 @@ _081C6CC6:
 	beq _081C6D22
 	adds r0, r6, #0
 	bl RunMainMenuLoopedTask
-	bl sub_081C702C
+	bl IsActiveMenuLoopTaskActive
 	cmp r0, #0
 	beq _081C6D22
 	movs r0, #2
@@ -630,7 +630,7 @@ _081C6D22:
 	bx r0
 	.align 2, 0
 _081C6D28: .4byte 0x08085AFD
-	thumb_func_end sub_081C6BEC
+	thumb_func_end Task_Pokenav
 
 	thumb_func_start CanViewRibbonsMenu
 CanViewRibbonsMenu: @ 0x081C6D2C
@@ -691,7 +691,7 @@ _081C6D8E:
 	thumb_func_start sub_081C6D94
 sub_081C6D94: @ 0x081C6D94
 	push {lr}
-	bl sub_081C702C
+	bl IsActiveMenuLoopTaskActive
 	pop {r1}
 	bx r1
 	.align 2, 0
@@ -820,8 +820,8 @@ SetPokenavMode: @ 0x081C6E48
 _081C6E50: .4byte 0x0203CC0C
 	thumb_func_end SetPokenavMode
 
-	thumb_func_start sub_081C6E54
-sub_081C6E54: @ 0x081C6E54
+	thumb_func_start SetSelectedConditionSearch
+SetSelectedConditionSearch: @ 0x081C6E54
 	push {lr}
 	adds r1, r0, #0
 	cmp r1, #4
@@ -835,7 +835,7 @@ _081C6E5E:
 	bx r0
 	.align 2, 0
 _081C6E68: .4byte 0x0203CC0C
-	thumb_func_end sub_081C6E54
+	thumb_func_end SetSelectedConditionSearch
 
 	thumb_func_start sub_081C6E6C
 sub_081C6E6C: @ 0x081C6E6C

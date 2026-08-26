@@ -535,8 +535,8 @@ _081D4F24: .4byte 0x03005AF0
 _081D4F28: .4byte 0x02023FDE
 	thumb_func_end TrainerHillStartChallenge
 
-	thumb_func_start sub_081D4F2C
-sub_081D4F2C: @ 0x081D4F2C
+	thumb_func_start GetOwnerState
+GetOwnerState: @ 0x081D4F2C
 	push {lr}
 	bl ClearTrainerHillVBlankCounter
 	ldr r3, _081D4F6C
@@ -573,10 +573,10 @@ _081D4F5E:
 _081D4F6C: .4byte 0x02037290
 _081D4F70: .4byte 0x03005AEC
 _081D4F74: .4byte 0x00003D6E
-	thumb_func_end sub_081D4F2C
+	thumb_func_end GetOwnerState
 
-	thumb_func_start sub_081D4F78
-sub_081D4F78: @ 0x081D4F78
+	thumb_func_start GiveChallengePrize
+GiveChallengePrize: @ 0x081D4F78
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -655,10 +655,10 @@ _081D5014:
 	bx r0
 	.align 2, 0
 _081D5020: .4byte 0x02037290
-	thumb_func_end sub_081D4F78
+	thumb_func_end GiveChallengePrize
 
-	thumb_func_start sub_081D5024
-sub_081D5024: @ 0x081D5024
+	thumb_func_start CheckFinalTime
+CheckFinalTime: @ 0x081D5024
 	push {r4, r5, lr}
 	ldr r5, _081D5044
 	ldr r2, [r5]
@@ -719,7 +719,7 @@ _081D5086:
 _081D509C: .4byte 0x02037290
 _081D50A0: .4byte 0x03005AEC
 _081D50A4: .4byte 0x00003D6E
-	thumb_func_end sub_081D5024
+	thumb_func_end CheckFinalTime
 
 	thumb_func_start TrainerHillResumeTimer
 TrainerHillResumeTimer: @ 0x081D50A8
@@ -820,8 +820,8 @@ _081D5158:
 _081D5160: .4byte 0x02037290
 	thumb_func_end TrainerHillGetChallengeStatus
 
-	thumb_func_start sub_081D5164
-sub_081D5164: @ 0x081D5164
+	thumb_func_start BufferChallengeTime
+BufferChallengeTime: @ 0x081D5164
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _081D51D8
 	ldr r0, [r0]
@@ -881,10 +881,10 @@ _081D51E4: .4byte 0x00034BBF
 _081D51E8: .4byte 0x02021C40
 _081D51EC: .4byte 0x02021C54
 _081D51F0: .4byte 0x02021C68
-	thumb_func_end sub_081D5164
+	thumb_func_end BufferChallengeTime
 
-	thumb_func_start sub_081D51F4
-sub_081D51F4: @ 0x081D51F4
+	thumb_func_start GetAllFloorsUsed
+GetAllFloorsUsed: @ 0x081D51F4
 	push {lr}
 	bl SetUpDataStruct
 	ldr r0, _081D5218
@@ -914,7 +914,7 @@ _081D5228:
 	bx r0
 	.align 2, 0
 _081D5234: .4byte 0x02037290
-	thumb_func_end sub_081D51F4
+	thumb_func_end GetAllFloorsUsed
 
 	thumb_func_start sub_081D5238
 sub_081D5238: @ 0x081D5238
@@ -1003,8 +1003,8 @@ _081D52E2:
 _081D52EC: .4byte 0x02037290
 	thumb_func_end sub_081D5238
 
-	thumb_func_start sub_081D52F0
-sub_081D52F0: @ 0x081D52F0
+	thumb_func_start InTrainerHillChallenge
+InTrainerHillChallenge: @ 0x081D52F0
 	push {lr}
 	ldr r0, _081D5320
 	bl VarGet
@@ -1037,12 +1037,12 @@ _081D532E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081D52F0
+	thumb_func_end InTrainerHillChallenge
 
-	thumb_func_start sub_081D5334
-sub_081D5334: @ 0x081D5334
+	thumb_func_start IsTrainerHillChallengeActive
+IsTrainerHillChallengeActive: @ 0x081D5334
 	push {lr}
-	bl sub_081D52F0
+	bl InTrainerHillChallenge
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	cmp r1, #0
@@ -1061,7 +1061,7 @@ _081D5352:
 	bx r0
 	.align 2, 0
 _081D5358: .4byte 0x02037290
-	thumb_func_end sub_081D5334
+	thumb_func_end IsTrainerHillChallengeActive
 
 	thumb_func_start nullsub_129
 nullsub_129: @ 0x081D535C
@@ -1497,8 +1497,8 @@ SetTimerValue: @ 0x081D56EC
 	bx lr
 	thumb_func_end SetTimerValue
 
-	thumb_func_start sub_081D56F0
-sub_081D56F0: @ 0x081D56F0
+	thumb_func_start LoadTrainerHillObjectEventTemplates
+LoadTrainerHillObjectEventTemplates: @ 0x081D56F0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1654,7 +1654,7 @@ _081D5830: .4byte gTrainerHillTrainerObjectEventTemplate
 _081D5834: .4byte 0x000003BA
 _081D5838: .4byte 0x000003BB
 _081D583C: .4byte 0x08276D0C
-	thumb_func_end sub_081D56F0
+	thumb_func_end LoadTrainerHillObjectEventTemplates
 
 	thumb_func_start sub_081D5840
 sub_081D5840: @ 0x081D5840
@@ -1709,8 +1709,8 @@ _081D58A8: .4byte 0x00003D6E
 _081D58AC: .4byte 0x05000180
 	thumb_func_end sub_081D5840
 
-	thumb_func_start sub_081D58B0
-sub_081D58B0: @ 0x081D58B0
+	thumb_func_start GetMapDataForFloor
+GetMapDataForFloor: @ 0x081D58B0
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1756,7 +1756,7 @@ sub_081D58B0: @ 0x081D58B0
 	bx r1
 	.align 2, 0
 _081D5908: .4byte 0x0203CC20
-	thumb_func_end sub_081D58B0
+	thumb_func_end GetMapDataForFloor
 
 	thumb_func_start sub_081D590C
 sub_081D590C: @ 0x081D590C
@@ -1860,7 +1860,7 @@ _081D59D6:
 	adds r1, r5, #0
 	adds r2, r6, #0
 	movs r3, #0x10
-	bl sub_081D58B0
+	bl GetMapDataForFloor
 	strh r0, [r4]
 	adds r4, #2
 	adds r5, #1
@@ -2011,7 +2011,7 @@ SetWarpDestinationTrainerHillFinalFloor: @ 0x081D5AD0
 	.align 2, 0
 _081D5AE4: .4byte 0x02036FB8
 _081D5AE8:
-	bl sub_081D5E30
+	bl GetNumFloorsInTrainerHillChallenge
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
 	movs r1, #0xff
@@ -2282,7 +2282,7 @@ _081D5CB2:
 	bl CreateBattleTowerMon
 	adds r0, r4, #0
 	mov r1, sl
-	bl sub_081D5DCC
+	bl SetTrainerHillMonLevel
 	adds r5, #1
 	adds r7, #1
 	mov r0, sb
@@ -2398,8 +2398,8 @@ _081D5DC6:
 	bx r1
 	thumb_func_end GetTrainerEncounterMusicIdInTrainerHill
 
-	thumb_func_start sub_081D5DCC
-sub_081D5DCC: @ 0x081D5DCC
+	thumb_func_start SetTrainerHillMonLevel
+SetTrainerHillMonLevel: @ 0x081D5DCC
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -2445,10 +2445,10 @@ sub_081D5DCC: @ 0x081D5DCC
 	.align 2, 0
 _081D5E28: .4byte 0x082F00B4
 _081D5E2C: .4byte 0x082F0D54
-	thumb_func_end sub_081D5DCC
+	thumb_func_end SetTrainerHillMonLevel
 
-	thumb_func_start sub_081D5E30
-sub_081D5E30: @ 0x081D5E30
+	thumb_func_start GetNumFloorsInTrainerHillChallenge
+GetNumFloorsInTrainerHillChallenge: @ 0x081D5E30
 	push {r4, lr}
 	bl SetUpDataStruct
 	ldr r0, _081D5E48
@@ -2461,7 +2461,7 @@ sub_081D5E30: @ 0x081D5E30
 	bx r1
 	.align 2, 0
 _081D5E48: .4byte 0x0203CC20
-	thumb_func_end sub_081D5E30
+	thumb_func_end GetNumFloorsInTrainerHillChallenge
 
 	thumb_func_start sub_081D5E4C
 sub_081D5E4C: @ 0x081D5E4C
@@ -2480,7 +2480,7 @@ _081D5E5C: .4byte 0x03005AF0
 	thumb_func_start TryLoadTrainerHillEReaderPalette
 TryLoadTrainerHillEReaderPalette: @ 0x081D5E60
 	push {lr}
-	bl sub_081D5ED4
+	bl OnTrainerHillEReaderChallengeFloor
 	cmp r0, #1
 	bne _081D5E74
 	ldr r0, _081D5E78
@@ -2511,8 +2511,8 @@ _081D5E94: .4byte 0x03005AF0
 _081D5E98: .4byte 0x00000EF9
 	thumb_func_end sub_081D5E7C
 
-	thumb_func_start sub_081D5E9C
-sub_081D5E9C: @ 0x081D5E9C
+	thumb_func_start SetGameSaved
+SetGameSaved: @ 0x081D5E9C
 	ldr r0, _081D5EB0
 	ldr r1, [r0]
 	ldr r0, _081D5EB4
@@ -2525,10 +2525,10 @@ sub_081D5E9C: @ 0x081D5E9C
 	.align 2, 0
 _081D5EB0: .4byte 0x03005AF0
 _081D5EB4: .4byte 0x00000EF9
-	thumb_func_end sub_081D5E9C
+	thumb_func_end SetGameSaved
 
-	thumb_func_start nullsub_2
-nullsub_2: @ 0x081D5EB8
+	thumb_func_start ClearGameSaved
+ClearGameSaved: @ 0x081D5EB8
 	ldr r0, _081D5ECC
 	ldr r1, [r0]
 	ldr r0, _081D5ED0
@@ -2541,12 +2541,12 @@ nullsub_2: @ 0x081D5EB8
 	.align 2, 0
 _081D5ECC: .4byte 0x03005AF0
 _081D5ED0: .4byte 0x00000EF9
-	thumb_func_end nullsub_2
+	thumb_func_end ClearGameSaved
 
-	thumb_func_start sub_081D5ED4
-sub_081D5ED4: @ 0x081D5ED4
+	thumb_func_start OnTrainerHillEReaderChallengeFloor
+OnTrainerHillEReaderChallengeFloor: @ 0x081D5ED4
 	push {lr}
-	bl sub_081D52F0
+	bl InTrainerHillChallenge
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081D5F00
@@ -2570,10 +2570,10 @@ _081D5F02:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081D5ED4
+	thumb_func_end OnTrainerHillEReaderChallengeFloor
 
-	thumb_func_start sub_081D5F08
-sub_081D5F08: @ 0x081D5F08
+	thumb_func_start GetChallengeWon
+GetChallengeWon: @ 0x081D5F08
 	push {lr}
 	ldr r0, _081D5F24
 	ldr r0, [r0]
@@ -2600,10 +2600,10 @@ _081D5F34:
 	bx r0
 	.align 2, 0
 _081D5F3C: .4byte 0x02037290
-	thumb_func_end sub_081D5F08
+	thumb_func_end GetChallengeWon
 
-	thumb_func_start sub_081D5F40
-sub_081D5F40: @ 0x081D5F40
+	thumb_func_start GetPrizeListId
+GetPrizeListId: @ 0x081D5F40
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -2649,7 +2649,7 @@ _081D5F82:
 	bx r1
 	.align 2, 0
 _081D5F94: .4byte 0x0203CC20
-	thumb_func_end sub_081D5F40
+	thumb_func_end GetPrizeListId
 
 	thumb_func_start sub_081D5F98
 sub_081D5F98: @ 0x081D5F98
@@ -2703,7 +2703,7 @@ _081D5FF4: .4byte 0x00000864
 _081D5FF8:
 	movs r0, #0
 _081D5FFA:
-	bl sub_081D5F40
+	bl GetPrizeListId
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
 	ldr r1, _081D6050

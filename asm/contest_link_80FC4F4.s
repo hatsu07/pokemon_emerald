@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_080FCD64
-sub_080FCD64: @ 0x080FCD64
+	thumb_func_start LinkContest_SendBlock
+LinkContest_SendBlock: @ 0x080FCD64
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	lsls r4, r1, #0x10
@@ -33,7 +33,7 @@ _080FCD9A:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080FCD64
+	thumb_func_end LinkContest_SendBlock
 
 	thumb_func_start LinkContest_GetBlockReceived
 LinkContest_GetBlockReceived: @ 0x080FCDA0
@@ -82,8 +82,8 @@ _080FCDEA:
 	bx r1
 	thumb_func_end LinkContest_GetBlockReceivedFromAllPlayers
 
-	thumb_func_start sub_080FCDF0
-sub_080FCDF0: @ 0x080FCDF0
+	thumb_func_start Task_LinkContest_Init
+Task_LinkContest_Init: @ 0x080FCDF0
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -115,7 +115,7 @@ _080FCE00:
 _080FCE24: .4byte 0x03005B60
 _080FCE28: .4byte 0x080FCE31
 _080FCE2C: .4byte 0x0202207C
-	thumb_func_end sub_080FCDF0
+	thumb_func_end Task_LinkContest_Init
 
 	thumb_func_start sub_080FCE30
 sub_080FCE30: @ 0x080FCE30
@@ -134,8 +134,8 @@ _080FCE44: .4byte 0x03005B60
 _080FCE48: .4byte 0x080FCE4D
 	thumb_func_end sub_080FCE30
 
-	thumb_func_start sub_080FCE4C
-sub_080FCE4C: @ 0x080FCE4C
+	thumb_func_start Task_LinkContest_InitFlags
+Task_LinkContest_InitFlags: @ 0x080FCE4C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -206,10 +206,10 @@ _080FCED0: .4byte 0x02039BD0
 _080FCED4: .4byte 0x02039BCA
 _080FCED8: .4byte 0x0300319C
 _080FCEDC: .4byte 0x020226A0
-	thumb_func_end sub_080FCE4C
+	thumb_func_end Task_LinkContest_InitFlags
 
-	thumb_func_start sub_080FCEE0
-sub_080FCEE0: @ 0x080FCEE0
+	thumb_func_start LinkContest_TryLinkStandby
+LinkContest_TryLinkStandby: @ 0x080FCEE0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080FCF0C
@@ -239,7 +239,7 @@ _080FCF10:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080FCF24
-	bl sub_0800A8D4
+	bl SetLinkStandbyCallback
 _080FCF1E:
 	ldrh r0, [r4]
 	adds r0, #1
@@ -250,10 +250,10 @@ _080FCF26:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080FCEE0
+	thumb_func_end LinkContest_TryLinkStandby
 
-	thumb_func_start sub_080FCF2C
-sub_080FCF2C: @ 0x080FCF2C
+	thumb_func_start Task_LinkContest_CommunicateMonsRS
+Task_LinkContest_CommunicateMonsRS: @ 0x080FCF2C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -263,7 +263,7 @@ sub_080FCF2C: @ 0x080FCF2C
 	ldr r6, _080FCF60
 	adds r0, r4, r6
 	adds r0, #0x18
-	bl sub_080FCEE0
+	bl LinkContest_TryLinkStandby
 	cmp r0, #0
 	bne _080FCF48
 	b _080FD04C
@@ -396,10 +396,10 @@ _080FD04C:
 	bx r0
 	.align 2, 0
 _080FD054: .4byte 0x03005B60
-	thumb_func_end sub_080FCF2C
+	thumb_func_end Task_LinkContest_CommunicateMonsRS
 
-	thumb_func_start sub_080FD058
-sub_080FD058: @ 0x080FD058
+	thumb_func_start Task_LinkContest_CommunicateRngRS
+Task_LinkContest_CommunicateRngRS: @ 0x080FD058
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -432,7 +432,7 @@ _080FD084:
 	beq _080FD0D4
 	ldr r0, _080FD0A8
 	movs r1, #4
-	bl sub_080FCD64
+	bl LinkContest_SendBlock
 	cmp r0, #1
 	bne _080FD0D4
 	b _080FD0CE
@@ -465,10 +465,10 @@ _080FD0D4:
 _080FD0DC: .4byte 0x03005AE0
 _080FD0E0: .4byte 0x0202207C
 _080FD0E4: .4byte 0x03005E18
-	thumb_func_end sub_080FD058
+	thumb_func_end Task_LinkContest_CommunicateRngRS
 
-	thumb_func_start sub_080FD0E8
-sub_080FD0E8: @ 0x080FD0E8
+	thumb_func_start Task_LinkContest_CommunicateCategoryRS
+Task_LinkContest_CommunicateCategoryRS: @ 0x080FD0E8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -482,7 +482,7 @@ sub_080FD0E8: @ 0x080FD0E8
 	ldr r7, _080FD128
 	adds r0, r5, r7
 	adds r0, #0x18
-	bl sub_080FCEE0
+	bl LinkContest_TryLinkStandby
 	cmp r0, #0
 	beq _080FD1DA
 	movs r1, #8
@@ -597,10 +597,10 @@ _080FD1DA:
 	bx r0
 	.align 2, 0
 _080FD1E8: .4byte 0x03005B60
-	thumb_func_end sub_080FD0E8
+	thumb_func_end Task_LinkContest_CommunicateCategoryRS
 
-	thumb_func_start sub_080FD1EC
-sub_080FD1EC: @ 0x080FD1EC
+	thumb_func_start Task_LinkContest_CommunicateMonIdxs
+Task_LinkContest_CommunicateMonIdxs: @ 0x080FD1EC
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -629,7 +629,7 @@ _080FD218:
 	beq _080FD244
 	ldr r0, _080FD230
 	movs r1, #1
-	bl sub_080FCD64
+	bl LinkContest_SendBlock
 	cmp r0, #1
 	bne _080FD244
 	b _080FD23E
@@ -649,10 +649,10 @@ _080FD244:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080FD1EC
+	thumb_func_end Task_LinkContest_CommunicateMonIdxs
 
-	thumb_func_start sub_080FD24C
-sub_080FD24C: @ 0x080FD24C
+	thumb_func_start Task_LinkContest_CommunicateMoveSelections
+Task_LinkContest_CommunicateMoveSelections: @ 0x080FD24C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -695,7 +695,7 @@ _080FD284:
 	adds r0, r0, r1
 	adds r0, #6
 	movs r1, #2
-	bl sub_080FCD64
+	bl LinkContest_SendBlock
 	cmp r0, #1
 	bne _080FD306
 	ldrh r0, [r4, #8]
@@ -755,10 +755,10 @@ _080FD306:
 _080FD314: .4byte 0x02039BD0
 _080FD318: .4byte 0x02039BD4
 _080FD31C: .4byte 0x0202207C
-	thumb_func_end sub_080FD24C
+	thumb_func_end Task_LinkContest_CommunicateMoveSelections
 
-	thumb_func_start sub_080FD320
-sub_080FD320: @ 0x080FD320
+	thumb_func_start Task_LinkContest_CommunicateFinalStandings
+Task_LinkContest_CommunicateFinalStandings: @ 0x080FD320
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -908,7 +908,7 @@ _080FD45C:
 	ldr r0, _080FD484
 	movs r1, #4
 _080FD46A:
-	bl sub_080FCD64
+	bl LinkContest_SendBlock
 	cmp r0, #1
 	bne _080FD4D6
 	ldr r0, _080FD488
@@ -960,10 +960,10 @@ _080FD4D6:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080FD320
+	thumb_func_end Task_LinkContest_CommunicateFinalStandings
 
-	thumb_func_start sub_080FD4DC
-sub_080FD4DC: @ 0x080FD4DC
+	thumb_func_start Task_LinkContest_CommunicateAppealsState
+Task_LinkContest_CommunicateAppealsState: @ 0x080FD4DC
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1117,7 +1117,7 @@ _080FD61C:
 _080FD628:
 	movs r1, #4
 _080FD62A:
-	bl sub_080FCD64
+	bl LinkContest_SendBlock
 	cmp r0, #1
 	bne _080FD696
 	ldr r0, _080FD648
@@ -1170,10 +1170,10 @@ _080FD696:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080FD4DC
+	thumb_func_end Task_LinkContest_CommunicateAppealsState
 
-	thumb_func_start sub_080FD69C
-sub_080FD69C: @ 0x080FD69C
+	thumb_func_start Task_LinkContest_CommunicateLeaderIdsRS
+Task_LinkContest_CommunicateLeaderIdsRS: @ 0x080FD69C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1187,7 +1187,7 @@ sub_080FD69C: @ 0x080FD69C
 	ldr r7, _080FD6DC
 	adds r0, r5, r7
 	adds r0, #0x18
-	bl sub_080FCEE0
+	bl LinkContest_TryLinkStandby
 	cmp r0, #0
 	beq _080FD782
 	movs r1, #8
@@ -1297,10 +1297,10 @@ _080FD782:
 	bx r0
 	.align 2, 0
 _080FD790: .4byte 0x03005B60
-	thumb_func_end sub_080FD69C
+	thumb_func_end Task_LinkContest_CommunicateLeaderIdsRS
 
-	thumb_func_start sub_080FD794
-sub_080FD794: @ 0x080FD794
+	thumb_func_start Task_LinkContest_CommunicateRound1Points
+Task_LinkContest_CommunicateRound1Points: @ 0x080FD794
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1310,7 +1310,7 @@ sub_080FD794: @ 0x080FD794
 	ldr r6, _080FD7D0
 	adds r0, r4, r6
 	adds r0, #0x18
-	bl sub_080FCEE0
+	bl LinkContest_TryLinkStandby
 	cmp r0, #0
 	beq _080FD812
 	adds r0, r6, #0
@@ -1337,7 +1337,7 @@ _080FD7D4:
 	beq _080FD812
 	ldr r0, _080FD7EC
 	movs r1, #8
-	bl sub_080FCD64
+	bl LinkContest_SendBlock
 	cmp r0, #1
 	bne _080FD812
 	b _080FD80C
@@ -1368,7 +1368,7 @@ _080FD812:
 _080FD818: .4byte 0x02039BA0
 _080FD81C: .4byte 0x02039BCB
 _080FD820: .4byte 0x0202207C
-	thumb_func_end sub_080FD794
+	thumb_func_end Task_LinkContest_CommunicateRound1Points
 
 	thumb_func_start sub_080FD824
 sub_080FD824: @ 0x080FD824
@@ -1381,7 +1381,7 @@ sub_080FD824: @ 0x080FD824
 	ldr r6, _080FD860
 	adds r0, r4, r6
 	adds r0, #0x18
-	bl sub_080FCEE0
+	bl LinkContest_TryLinkStandby
 	cmp r0, #0
 	beq _080FD8A2
 	adds r0, r6, #0
@@ -1408,7 +1408,7 @@ _080FD864:
 	beq _080FD8A2
 	ldr r0, _080FD87C
 	movs r1, #4
-	bl sub_080FCD64
+	bl LinkContest_SendBlock
 	cmp r0, #1
 	bne _080FD8A2
 	b _080FD89C

@@ -5870,8 +5870,8 @@ _0816F8F6:
 _0816F918: .4byte 0x0203B998
 	thumb_func_end SpriteCB_IntroGraphicsFlygon
 
-	thumb_func_start sub_0816F91C
-sub_0816F91C: @ 0x0816F91C
+	thumb_func_start SpriteCB_LogoLetter
+SpriteCB_LogoLetter: @ 0x0816F91C
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x2e
@@ -6128,10 +6128,10 @@ _0816FB30:
 	bx r0
 	.align 2, 0
 _0816FB38: .4byte sGameFreakLettersMoveSpeed
-	thumb_func_end sub_0816F91C
+	thumb_func_end SpriteCB_LogoLetter
 
-	thumb_func_start sub_0816FB3C
-sub_0816FB3C: @ 0x0816FB3C
+	thumb_func_start SpriteCB_GameFreakLogo
+SpriteCB_GameFreakLogo: @ 0x0816FB3C
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -6194,7 +6194,7 @@ _0816FBA8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0816FB3C
+	thumb_func_end SpriteCB_GameFreakLogo
 
 	thumb_func_start CreatePart1Animations
 CreatePart1Animations: @ 0x0816FBB0

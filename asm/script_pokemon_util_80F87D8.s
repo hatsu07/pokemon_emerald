@@ -1168,7 +1168,7 @@ _080F9950:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080F9964
-	bl sub_0800A8D4
+	bl SetLinkStandbyCallback
 _080F995E:
 	ldrh r0, [r4, #8]
 	adds r0, #1

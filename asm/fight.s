@@ -1200,8 +1200,8 @@ _0810DFB8: .4byte 0xFFFFFC00
 _0810DFBC: .4byte 0x0810DFC1
 	thumb_func_end AnimSuperpowerRock
 
-	thumb_func_start sub_0810DFC0
-sub_0810DFC0: @ 0x0810DFC0
+	thumb_func_start AnimSuperpowerRock_Step1
+AnimSuperpowerRock_Step1: @ 0x0810DFC0
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1291,7 +1291,7 @@ _0810E068:
 _0810E074: .4byte 0x020380D6
 _0810E078: .4byte 0x020380D7
 _0810E07C: .4byte 0x0810E081
-	thumb_func_end sub_0810DFC0
+	thumb_func_end AnimSuperpowerRock_Step1
 
 	thumb_func_start AnimSuperpowerRock_Step2
 AnimSuperpowerRock_Step2: @ 0x0810E080

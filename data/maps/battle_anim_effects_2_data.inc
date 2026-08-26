@@ -34,7 +34,7 @@ gMetalSoundWaveSpriteTemplate: @ 0x0856F03C
 	rodata_sprite_template 0x2814, 0x2814, gOamData_AffineDouble_ObjNormal_32x64, gDummySpriteAnimTable, 0, gSoundWaveAffineAnims, TranslateAnimSpriteToTargetMonLocation
 	.globl gWaterPulseRingSpriteTemplate
 gWaterPulseRingSpriteTemplate: @ 0x0856F054
-	rodata_sprite_template 0x2830, 0x2830, gOamData_AffineDouble_ObjNormal_16x32, gDummySpriteAnimTable, 0, gSoundWaveAffineAnims_PulseOnly, sub_081094E4
+	rodata_sprite_template 0x2830, 0x2830, gOamData_AffineDouble_ObjNormal_16x32, gDummySpriteAnimTable, 0, gSoundWaveAffineAnims_PulseOnly, AnimWaterPulseRing
 	.globl gEggBombProjectileSpriteTemplate
 gEggBombProjectileSpriteTemplate: @ 0x0856F06C
 	rodata_sprite_template 0x27BF, 0x27BF, gOamData_AffineOff_ObjNormal_16x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimThrowProjectile

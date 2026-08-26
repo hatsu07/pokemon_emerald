@@ -786,8 +786,8 @@ _080FBF52:
 _080FBF58: .4byte 0x00004001
 	thumb_func_end Task_HandlePorthole
 
-	thumb_func_start sub_080FBF5C
-sub_080FBF5C: @ 0x080FBF5C
+	thumb_func_start ShowSSTidalWhileSailing
+ShowSSTidalWhileSailing: @ 0x080FBF5C
 	push {r4, lr}
 	sub sp, #4
 	ldr r1, _080FBFB0
@@ -843,12 +843,12 @@ _080FBFCE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080FBF5C
+	thumb_func_end ShowSSTidalWhileSailing
 
 	thumb_func_start sub_080FBFD8
 sub_080FBFD8: @ 0x080FBFD8
 	push {lr}
-	bl sub_080FBF5C
+	bl ShowSSTidalWhileSailing
 	ldr r2, _080FC008
 	ldr r0, _080FC00C
 	ldrb r1, [r0, #5]

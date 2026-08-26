@@ -3203,7 +3203,7 @@ SaveDomeChallenge: @ 0x0818FF54
 	movs r2, #4
 	orrs r0, r2
 	strb r0, [r1]
-	bl sub_081A482C
+	bl SaveGameFrontier
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -4776,7 +4776,7 @@ _08190BF8:
 	lsls r0, r2, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, #0x11
-	bl sub_08192B3C
+	bl BufferDomeWinString
 	ldr r0, _08190C4C
 	strh r5, [r0]
 	ldr r1, _08190C50
@@ -4815,7 +4815,7 @@ _08190C54:
 	lsls r0, r2, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, #0x11
-	bl sub_08192B3C
+	bl BufferDomeWinString
 	ldr r1, _08190CA0
 	movs r0, #0
 	strh r0, [r1]
@@ -5212,7 +5212,7 @@ _08190F98:
 	lsls r0, r2, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, #0x11
-	bl sub_08192B3C
+	bl BufferDomeWinString
 	ldr r0, _08190FE8
 	strh r5, [r0]
 	ldr r1, _08190FEC
@@ -5249,7 +5249,7 @@ _08190FF0:
 	lsls r0, r2, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, #0x11
-	bl sub_08192B3C
+	bl BufferDomeWinString
 	ldr r1, _08191038
 	movs r0, #0
 	strh r0, [r1]
@@ -8664,8 +8664,8 @@ _08192B06:
 _08192B38: .4byte gBattleDomeOpponentStatsTexts
 	thumb_func_end DisplayTrainerInfoOnCard
 
-	thumb_func_start sub_08192B3C
-sub_08192B3C: @ 0x08192B3C
+	thumb_func_start BufferDomeWinString
+BufferDomeWinString: @ 0x08192B3C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8944,7 +8944,7 @@ _08192D6C:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08192B3C
+	thumb_func_end BufferDomeWinString
 
 	thumb_func_start DisplayMatchInfoOnCard
 DisplayMatchInfoOnCard: @ 0x08192D7C
@@ -9016,7 +9016,7 @@ _08192DF2:
 	ldr r1, [r4]
 	adds r1, #0x11
 	adds r0, r6, #0
-	bl sub_08192B3C
+	bl BufferDomeWinString
 	str r0, [sp, #0x38]
 	movs r5, #0
 	mov r1, sp
@@ -12600,8 +12600,8 @@ _08194B50: .4byte 0x02021C40
 _08194B54: .4byte 0x00000D24
 	thumb_func_end BufferLastDomeWinnerName
 
-	thumb_func_start sub_08194B58
-sub_08194B58: @ 0x08194B58
+	thumb_func_start InitRandomTourneyTreeResults
+InitRandomTourneyTreeResults: @ 0x08194B58
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -13104,7 +13104,7 @@ _08194F3E:
 	.align 2, 0
 _08194F50: .4byte 0x03005AF0
 _08194F54: .4byte 0x00000CA9
-	thumb_func_end sub_08194B58
+	thumb_func_end InitRandomTourneyTreeResults
 
 	thumb_func_start TrainerIdToDomeTournamentId
 TrainerIdToDomeTournamentId: @ 0x08194F58
@@ -13208,7 +13208,7 @@ GetOpposingNPCTournamentIdByRound: @ 0x08194FE8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	mov r1, sp
-	bl sub_08192B3C
+	bl BufferDomeWinString
 	mov r0, sp
 	ldrb r0, [r0]
 	cmp r4, r0

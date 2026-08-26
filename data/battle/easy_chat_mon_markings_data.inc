@@ -41,7 +41,7 @@ gEasyChatData_08579F34: @ 0x08579F34
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x9A, 0x01, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08579F38: mon_markings.s: sub_081201A0
+	@ pret/pokeemerald-jp direct xref for 0x08579F38: mon_markings.s: CreateMonMarkingsMenuSprites
 	.globl gMonMarkingsMenu_Pal
 gMonMarkingsMenu_Pal: @ 0x08579F38
 	@ Semantic source: graphics/interface/mon_markings_menu.png

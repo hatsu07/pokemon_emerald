@@ -315,7 +315,7 @@ _081C4976:
 	bl AddScrollArrow
 	b _081C49AA
 _081C497C:
-	bl sub_081C67CC
+	bl CreateSwapLine
 	b _081C49AA
 _081C4982:
 	movs r0, #1
@@ -2173,7 +2173,7 @@ _081C5854:
 	movs r1, #1
 	rsbs r1, r1, #0
 	movs r0, #0
-	bl sub_08199250
+	bl ChangeMenuGridCursorPosition
 	b _081C598C
 	.align 2, 0
 _081C5868: .4byte 0x03002360
@@ -2206,7 +2206,7 @@ _081C588C:
 	bl PlaySE
 	movs r0, #0
 	movs r1, #1
-	bl sub_08199250
+	bl ChangeMenuGridCursorPosition
 	b _081C598C
 	.align 2, 0
 _081C58AC: .4byte 0x0203CBF8
@@ -2269,7 +2269,7 @@ _081C5902:
 	movs r0, #1
 _081C5926:
 	movs r1, #0
-	bl sub_08199250
+	bl ChangeMenuGridCursorPosition
 	b _081C598C
 _081C592E:
 	ldrh r1, [r5, #0x2e]
@@ -3227,7 +3227,7 @@ _081C6110:
 	adds r1, r4, #0
 	bl ListMenuGetScrollAndRow
 	movs r0, #0
-	bl sub_081C67E8
+	bl SetSwapLineInvisibility
 	subs r4, #8
 	ldrb r0, [r4, #6]
 	bl sub_081C680C
@@ -3315,7 +3315,7 @@ _081C61C0:
 	movs r1, #0xff
 	strb r1, [r0]
 	movs r0, #1
-	bl sub_081C67E8
+	bl SetSwapLineInvisibility
 	ldrb r0, [r5]
 	adds r1, r7, #0
 	mov r2, r8
@@ -3373,7 +3373,7 @@ CancelItemSwap: @ 0x081C622C
 	movs r1, #0xff
 	strb r1, [r0]
 	movs r0, #1
-	bl sub_081C67E8
+	bl SetSwapLineInvisibility
 	ldrb r0, [r4]
 	adds r1, r5, #0
 	adds r2, r7, #0
@@ -4059,8 +4059,8 @@ FreeItemIconSpriteByAltId: @ 0x081C67B8
 	bx r0
 	thumb_func_end FreeItemIconSpriteByAltId
 
-	thumb_func_start sub_081C67CC
-sub_081C67CC: @ 0x081C67CC
+	thumb_func_start CreateSwapLine
+CreateSwapLine: @ 0x081C67CC
 	push {lr}
 	ldr r0, _081C67E0
 	ldr r0, [r0]
@@ -4073,10 +4073,10 @@ sub_081C67CC: @ 0x081C67CC
 	.align 2, 0
 _081C67E0: .4byte 0x0203CBF8
 _081C67E4: .4byte 0x00000807
-	thumb_func_end sub_081C67CC
+	thumb_func_end CreateSwapLine
 
-	thumb_func_start sub_081C67E8
-sub_081C67E8: @ 0x081C67E8
+	thumb_func_start SetSwapLineInvisibility
+SetSwapLineInvisibility: @ 0x081C67E8
 	push {lr}
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
@@ -4092,7 +4092,7 @@ sub_081C67E8: @ 0x081C67E8
 	.align 2, 0
 _081C6804: .4byte 0x0203CBF8
 _081C6808: .4byte 0x00000807
-	thumb_func_end sub_081C67E8
+	thumb_func_end SetSwapLineInvisibility
 
 	thumb_func_start sub_081C680C
 sub_081C680C: @ 0x081C680C

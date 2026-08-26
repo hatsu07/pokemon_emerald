@@ -476,8 +476,8 @@ _08035930: .4byte gBattleInterface_Textbox_Tilemap
 _08035934: .4byte gBattleInterface_Textbox_Pal
 	thumb_func_end LoadBattleTextboxAndBackground
 
-	thumb_func_start sub_08035938
-sub_08035938: @ 0x08035938
+	thumb_func_start DrawLinkBattleParticipantPokeballs
+DrawLinkBattleParticipantPokeballs: @ 0x08035938
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -668,7 +668,7 @@ _08035A8A:
 	.align 2, 0
 _08035A98: .4byte 0x03005B60
 _08035A9C: .4byte 0x00006001
-	thumb_func_end sub_08035938
+	thumb_func_end DrawLinkBattleParticipantPokeballs
 
 	thumb_func_start sub_08035AA0
 sub_08035AA0: @ 0x08035AA0
@@ -905,7 +905,7 @@ _08035C6C:
 	movs r2, #1
 _08035C72:
 	movs r3, #2
-	bl sub_08035938
+	bl DrawLinkBattleParticipantPokeballs
 	b _08035C92
 _08035C7A:
 	add r0, sp, #4
@@ -917,7 +917,7 @@ _08035C7A:
 	adds r0, r7, #0
 	movs r2, #2
 	movs r3, #2
-	bl sub_08035938
+	bl DrawLinkBattleParticipantPokeballs
 _08035C92:
 	adds r4, #0x1c
 	subs r5, #1
@@ -968,13 +968,13 @@ _08035CBE:
 	adds r1, r5, #0
 	movs r2, #1
 	movs r3, #2
-	bl sub_08035938
+	bl DrawLinkBattleParticipantPokeballs
 	str r4, [sp]
 	adds r0, r7, #0
 	adds r1, r6, #0
 	movs r2, #2
 	movs r3, #2
-	bl sub_08035938
+	bl DrawLinkBattleParticipantPokeballs
 	mov r6, r8
 _08035D0C:
 	ldr r0, _08035D24

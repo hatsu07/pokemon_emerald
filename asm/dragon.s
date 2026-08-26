@@ -167,8 +167,8 @@ _08113948: .4byte 0x080A6015
 _0811394C: .4byte 0x080A5FA5
 	thumb_func_end AnimOutrageFlame
 
-	thumb_func_start sub_08113950
-sub_08113950: @ 0x08113950
+	thumb_func_start StartDragonFireTranslation
+StartDragonFireTranslation: @ 0x08113950
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl SetSpriteCoordsToAnimAttackerCoords
@@ -249,7 +249,7 @@ _081139DE:
 _081139F8: .4byte 0x020380BE
 _081139FC: .4byte 0x080A67B5
 _08113A00: .4byte 0x080A6015
-	thumb_func_end sub_08113950
+	thumb_func_end StartDragonFireTranslation
 
 	thumb_func_start AnimDragonRageFirePlume
 AnimDragonRageFirePlume: @ 0x08113A04
@@ -319,7 +319,7 @@ AnimDragonFireToTarget: @ 0x08113A74
 	bl StartSpriteAffineAnim
 _08113A8E:
 	adds r0, r4, #0
-	bl sub_08113950
+	bl StartDragonFireTranslation
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -532,8 +532,8 @@ _08113C32:
 	bx r0
 	thumb_func_end AnimDragonDanceOrb_Step
 
-	thumb_func_start sub_08113C38
-sub_08113C38: @ 0x08113C38
+	thumb_func_start AnimTask_DragonDanceWaver
+AnimTask_DragonDanceWaver: @ 0x08113C38
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -630,10 +630,10 @@ _08113CF8: .4byte 0xA2600001
 _08113CFC: .4byte 0x020380D6
 _08113D00: .4byte 0x020388C8
 _08113D04: .4byte 0x08113D09
-	thumb_func_end sub_08113C38
+	thumb_func_end AnimTask_DragonDanceWaver
 
-	thumb_func_start sub_08113D08
-sub_08113D08: @ 0x08113D08
+	thumb_func_start AnimTask_DragonDanceWaver_Step
+AnimTask_DragonDanceWaver_Step: @ 0x08113D08
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -709,7 +709,7 @@ _08113D98:
 	strh r0, [r2, #8]
 _08113D9E:
 	adds r0, r2, #0
-	bl sub_08113DC4
+	bl UpdateDragonDanceScanlineEffect
 	b _08113DBE
 _08113DA6:
 	ldr r1, _08113DB4
@@ -728,10 +728,10 @@ _08113DBE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08113D08
+	thumb_func_end AnimTask_DragonDanceWaver_Step
 
-	thumb_func_start sub_08113DC4
-sub_08113DC4: @ 0x08113DC4
+	thumb_func_start UpdateDragonDanceScanlineEffect
+UpdateDragonDanceScanlineEffect: @ 0x08113DC4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -791,7 +791,7 @@ _08113E1A:
 _08113E30: .4byte 0x020388C8
 _08113E34: .4byte 0x082FA8CC
 _08113E38: .4byte 0x020397C8
-	thumb_func_end sub_08113DC4
+	thumb_func_end UpdateDragonDanceScanlineEffect
 
 	thumb_func_start AnimOverheatFlame
 AnimOverheatFlame: @ 0x08113E3C

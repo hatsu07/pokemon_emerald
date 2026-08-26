@@ -145,7 +145,7 @@ _081BF382:
 	bne _081BF3A6
 	movs r0, #0
 	movs r1, #0
-	bl sub_0806ED30
+	bl CreateMonSpritesGfxManager
 _081BF3A6:
 	ldr r0, _081BF3C8
 	bl SetMainCallback2
@@ -425,7 +425,7 @@ _081BF5F4:
 _081BF604: .4byte 0x0203CBE8
 _081BF608: .4byte 0x000040C0
 _081BF60C:
-	bl sub_081BFC7C
+	bl SetDefaultTilemaps
 	ldr r1, _081BF61C
 	movs r0, #0x87
 	lsls r0, r0, #3
@@ -1173,8 +1173,8 @@ _081BFC74: .4byte 0x0203CBE8
 _081BFC78: .4byte 0x000040F0
 	thumb_func_end ExtractMonDataToSummaryStruct
 
-	thumb_func_start sub_081BFC7C
-sub_081BFC7C: @ 0x081BFC7C
+	thumb_func_start SetDefaultTilemaps
+SetDefaultTilemaps: @ 0x081BFC7C
 	push {r4, r5, r6, lr}
 	ldr r6, _081BFCA8
 	ldr r2, [r6]
@@ -1276,7 +1276,7 @@ _081BFD4A:
 	.align 2, 0
 _081BFD60: .4byte 0x000040C0
 _081BFD64: .4byte 0x0203CBE8
-	thumb_func_end sub_081BFC7C
+	thumb_func_end SetDefaultTilemaps
 
 	thumb_func_start sub_081BFD68
 sub_081BFD68: @ 0x081BFD68
@@ -1361,7 +1361,7 @@ CloseSummaryScreen: @ 0x081BFDB8
 	cmp r0, #0
 	bne _081BFE16
 	movs r0, #0
-	bl sub_0806EF00
+	bl DestroyMonSpritesGfxManager
 _081BFE16:
 	bl sub_081BFD68
 	adds r0, r5, #0
@@ -2598,7 +2598,7 @@ _081C07F8:
 	movs r0, #2
 	bl ScheduleBgCopyTilemapToVram
 	movs r0, #8
-	bl sub_081C4300
+	bl CreateMoveSelectorSprites
 	ldr r1, _081C0870
 	lsls r0, r7, #2
 	adds r0, r0, r7
@@ -2985,7 +2985,7 @@ CloseMoveSelectMode: @ 0x081C0B28
 	movs r1, #1
 	movs r2, #1
 	bl TilemapFiveMovesDisplay
-	bl sub_081C3888
+	bl AddAndFillMoveNamesWindow
 	ldr r0, [r4]
 	ldr r1, _081C0BC4
 	adds r0, r0, r1
@@ -3044,9 +3044,9 @@ SwitchToMovePositionSwitchMode: @ 0x081C0BD0
 	adds r0, r0, r2
 	strb r1, [r0]
 	movs r0, #1
-	bl sub_081C448C
+	bl SetMainMoveSelectorColor
 	movs r0, #0x12
-	bl sub_081C4300
+	bl CreateMoveSelectorSprites
 	ldr r1, _081C0C10
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -3172,7 +3172,7 @@ ExitMovePositionSwitchMode: @ 0x081C0CE4
 	movs r0, #5
 	bl PlaySE
 	movs r0, #0
-	bl sub_081C448C
+	bl SetMainMoveSelectorColor
 	movs r0, #0x12
 	bl DestroyMoveSelectorSprites
 	cmp r4, #1
@@ -3581,15 +3581,15 @@ _081C1048: .4byte 0x0203CBE8
 _081C104C: .4byte 0x082FA6AA
 	thumb_func_end SwapMonMoves
 
-	thumb_func_start sub_081C1050
-sub_081C1050: @ 0x081C1050
+	thumb_func_start Task_SetHandleReplaceMoveInput
+Task_SetHandleReplaceMoveInput: @ 0x081C1050
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	bl SetNewMoveTypeIcon
 	movs r0, #8
-	bl sub_081C4300
+	bl CreateMoveSelectorSprites
 	ldr r1, _081C1078
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -3603,7 +3603,7 @@ sub_081C1050: @ 0x081C1050
 	.align 2, 0
 _081C1078: .4byte 0x03005B60
 _081C107C: .4byte 0x081C1081
-	thumb_func_end sub_081C1050
+	thumb_func_end Task_SetHandleReplaceMoveInput
 
 	thumb_func_start HandleReplaceMoveInput
 HandleReplaceMoveInput: @ 0x081C1080
@@ -8540,8 +8540,8 @@ _081C3880: .4byte 0x02021C7C
 _081C3884: .4byte 0x085ED2E7
 	thumb_func_end PrintNewMoveDetailsOrCancelText
 
-	thumb_func_start sub_081C3888
-sub_081C3888: @ 0x081C3888
+	thumb_func_start AddAndFillMoveNamesWindow
+AddAndFillMoveNamesWindow: @ 0x081C3888
 	push {r4, lr}
 	sub sp, #8
 	ldr r0, _081C38C0
@@ -8568,7 +8568,7 @@ sub_081C3888: @ 0x081C3888
 	bx r0
 	.align 2, 0
 _081C38C0: .4byte gPokemonSummaryScreenData_085ED15C
-	thumb_func_end sub_081C3888
+	thumb_func_end AddAndFillMoveNamesWindow
 
 	thumb_func_start PrintEggOTName
 PrintEggOTName: @ 0x081C38C4
@@ -9894,8 +9894,8 @@ _081C42F8:
 	.align 2, 0
 	thumb_func_end CreateSetStatusSprite
 
-	thumb_func_start sub_081C4300
-sub_081C4300: @ 0x081C4300
+	thumb_func_start CreateMoveSelectorSprites
+CreateMoveSelectorSprites: @ 0x081C4300
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -10012,10 +10012,10 @@ _081C43DA:
 	bx r0
 	.align 2, 0
 _081C43E8: .4byte 0x081C43ED
-	thumb_func_end sub_081C4300
+	thumb_func_end CreateMoveSelectorSprites
 
-	thumb_func_start sub_081C43EC
-sub_081C43EC: @ 0x081C43EC
+	thumb_func_start SpriteCB_MoveSelector
+SpriteCB_MoveSelector: @ 0x081C43EC
 	push {lr}
 	adds r3, r0, #0
 	adds r0, #0x2a
@@ -10081,7 +10081,7 @@ _081C4452:
 	.align 2, 0
 _081C4460: .4byte 0x0203CBE8
 _081C4464: .4byte 0x000040C7
-	thumb_func_end sub_081C43EC
+	thumb_func_end SpriteCB_MoveSelector
 
 	thumb_func_start DestroyMoveSelectorSprites
 DestroyMoveSelectorSprites: @ 0x081C4468
@@ -10105,8 +10105,8 @@ _081C4470:
 	.align 2, 0
 	thumb_func_end DestroyMoveSelectorSprites
 
-	thumb_func_start sub_081C448C
-sub_081C448C: @ 0x081C448C
+	thumb_func_start SetMainMoveSelectorColor
+SetMainMoveSelectorColor: @ 0x081C448C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -10181,7 +10181,7 @@ _081C450A:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081C448C
+	thumb_func_end SetMainMoveSelectorColor
 
 	thumb_func_start sub_081C4520
 sub_081C4520: @ 0x081C4520

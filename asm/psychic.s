@@ -168,8 +168,8 @@ _0810FB80:
 _0810FB8C: .4byte 0x0810FB91
 	thumb_func_end AnimDefensiveWall
 
-	thumb_func_start sub_0810FB90
-sub_0810FB90: @ 0x0810FB90
+	thumb_func_start AnimDefensiveWall_Step1
+AnimDefensiveWall_Step1: @ 0x0810FB90
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #1
@@ -236,7 +236,7 @@ _0810FC06:
 _0810FC0C: .4byte 0x020205AC
 _0810FC10: .4byte 0x02023E88
 _0810FC14: .4byte 0x0810FC19
-	thumb_func_end sub_0810FB90
+	thumb_func_end AnimDefensiveWall_Step1
 
 	thumb_func_start AnimDefensiveWall_Step2
 AnimDefensiveWall_Step2: @ 0x0810FC18
@@ -271,8 +271,8 @@ _0810FC48:
 	.align 2, 0
 	thumb_func_end AnimDefensiveWall_Step2
 
-	thumb_func_start sub_0810FC50
-sub_0810FC50: @ 0x0810FC50
+	thumb_func_start AnimDefensiveWall_Step3
+AnimDefensiveWall_Step3: @ 0x0810FC50
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x30]
@@ -328,10 +328,10 @@ _0810FCAE:
 	.align 2, 0
 _0810FCB4: .4byte 0x020377B4
 _0810FCB8: .4byte 0x0810FCBD
-	thumb_func_end sub_0810FC50
+	thumb_func_end AnimDefensiveWall_Step3
 
-	thumb_func_start sub_0810FCBC
-sub_0810FCBC: @ 0x0810FCBC
+	thumb_func_start AnimDefensiveWall_Step4
+AnimDefensiveWall_Step4: @ 0x0810FCBC
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldrh r0, [r5, #0x34]
@@ -420,7 +420,7 @@ _0810FD62:
 _0810FD68: .4byte 0x020205AC
 _0810FD6C: .4byte 0x02023E88
 _0810FD70: .4byte 0x0810FD75
-	thumb_func_end sub_0810FCBC
+	thumb_func_end AnimDefensiveWall_Step4
 
 	thumb_func_start AnimDefensiveWall_Step5
 AnimDefensiveWall_Step5: @ 0x0810FD74
@@ -768,8 +768,8 @@ _0811001C:
 	.align 2, 0
 	thumb_func_end AnimQuestionMark_Step2
 
-	thumb_func_start sub_08110024
-sub_08110024: @ 0x08110024
+	thumb_func_start AnimTask_MeditateStretchAttacker
+AnimTask_MeditateStretchAttacker: @ 0x08110024
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -796,10 +796,10 @@ sub_08110024: @ 0x08110024
 _08110054: .4byte 0x03005B60
 _08110058: .4byte sAffineAnim_MeditateStretchAttacker
 _0811005C: .4byte 0x08110061
-	thumb_func_end sub_08110024
+	thumb_func_end AnimTask_MeditateStretchAttacker
 
-	thumb_func_start sub_08110060
-sub_08110060: @ 0x08110060
+	thumb_func_start AnimTask_MeditateStretchAttacker_Step
+AnimTask_MeditateStretchAttacker_Step: @ 0x08110060
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -820,10 +820,10 @@ _08110080:
 	bx r0
 	.align 2, 0
 _08110088: .4byte 0x03005B60
-	thumb_func_end sub_08110060
+	thumb_func_end AnimTask_MeditateStretchAttacker_Step
 
-	thumb_func_start sub_0811008C
-sub_0811008C: @ 0x0811008C
+	thumb_func_start AnimTask_Teleport
+AnimTask_Teleport: @ 0x0811008C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -864,10 +864,10 @@ _081100D8: .4byte 0x03005B60
 _081100DC: .4byte 0x020380D6
 _081100E0: .4byte sAffineAnim_Teleport
 _081100E4: .4byte 0x081100E9
-	thumb_func_end sub_0811008C
+	thumb_func_end AnimTask_Teleport
 
-	thumb_func_start sub_081100E8
-sub_081100E8: @ 0x081100E8
+	thumb_func_start AnimTask_Teleport_Step
+AnimTask_Teleport_Step: @ 0x081100E8
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -952,10 +952,10 @@ _08110186:
 	bx r0
 	.align 2, 0
 _0811018C: .4byte 0x020205AC
-	thumb_func_end sub_081100E8
+	thumb_func_end AnimTask_Teleport_Step
 
-	thumb_func_start sub_08110190
-sub_08110190: @ 0x08110190
+	thumb_func_start AnimTask_ImprisonOrbs
+AnimTask_ImprisonOrbs: @ 0x08110190
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1021,10 +1021,10 @@ _081101FA:
 _08110218: .4byte 0x03005B60
 _0811021C: .4byte 0x020380D6
 _08110220: .4byte 0x08110225
-	thumb_func_end sub_08110190
+	thumb_func_end AnimTask_ImprisonOrbs
 
-	thumb_func_start sub_08110224
-sub_08110224: @ 0x08110224
+	thumb_func_start AnimTask_ImprisonOrbs_Step
+AnimTask_ImprisonOrbs_Step: @ 0x08110224
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1234,7 +1234,7 @@ _081103AA:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08110224
+	thumb_func_end AnimTask_ImprisonOrbs_Step
 
 	thumb_func_start AnimRedX_Step
 AnimRedX_Step: @ 0x081103B0
@@ -1313,8 +1313,8 @@ _08110438: .4byte 0x020380D6
 _0811043C: .4byte 0x081103B1
 	thumb_func_end AnimRedX
 
-	thumb_func_start sub_08110440
-sub_08110440: @ 0x08110440
+	thumb_func_start AnimTask_SkillSwap
+AnimTask_SkillSwap: @ 0x08110440
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1458,10 +1458,10 @@ _0811056E:
 _08110580: .4byte 0x020380D6
 _08110584: .4byte 0x020380D7
 _08110588: .4byte 0x0811058D
-	thumb_func_end sub_08110440
+	thumb_func_end AnimTask_SkillSwap
 
-	thumb_func_start sub_0811058C
-sub_0811058C: @ 0x0811058C
+	thumb_func_start AnimTask_SkillSwap_Step
+AnimTask_SkillSwap_Step: @ 0x0811058C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1549,7 +1549,7 @@ _08110638:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0811058C
+	thumb_func_end AnimTask_SkillSwap_Step
 
 	thumb_func_start AnimSkillSwapOrb
 AnimSkillSwapOrb: @ 0x08110640
@@ -1571,8 +1571,8 @@ _0811065E:
 	bx r0
 	thumb_func_end AnimSkillSwapOrb
 
-	thumb_func_start sub_08110664
-sub_08110664: @ 0x08110664
+	thumb_func_start AnimTask_ExtrasensoryDistortion
+AnimTask_ExtrasensoryDistortion: @ 0x08110664
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -1717,10 +1717,10 @@ _08110774: .4byte 0x04000018
 _08110778: .4byte 0x020388C8
 _0811077C: .4byte 0xA2600001
 _08110780: .4byte 0x08110785
-	thumb_func_end sub_08110664
+	thumb_func_end AnimTask_ExtrasensoryDistortion
 
-	thumb_func_start sub_08110784
-sub_08110784: @ 0x08110784
+	thumb_func_start AnimTask_ExtrasensoryDistortion_Step
+AnimTask_ExtrasensoryDistortion_Step: @ 0x08110784
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1857,10 +1857,10 @@ _08110876:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08110784
+	thumb_func_end AnimTask_ExtrasensoryDistortion_Step
 
-	thumb_func_start sub_08110884
-sub_08110884: @ 0x08110884
+	thumb_func_start AnimTask_TransparentCloneGrowAndShrink
+AnimTask_TransparentCloneGrowAndShrink: @ 0x08110884
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1979,10 +1979,10 @@ _08110974: .4byte 0x020205AC
 _08110978: .4byte 0x08007141
 _0811097C: .4byte 0x020380BE
 _08110980: .4byte 0x08110985
-	thumb_func_end sub_08110884
+	thumb_func_end AnimTask_TransparentCloneGrowAndShrink
 
-	thumb_func_start sub_08110984
-sub_08110984: @ 0x08110984
+	thumb_func_start AnimTask_TransparentCloneGrowAndShrink_Step
+AnimTask_TransparentCloneGrowAndShrink_Step: @ 0x08110984
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2114,7 +2114,7 @@ _08110A88:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08110984
+	thumb_func_end AnimTask_TransparentCloneGrowAndShrink_Step
 
 	thumb_func_start AnimPsychoBoost
 AnimPsychoBoost: @ 0x08110A90

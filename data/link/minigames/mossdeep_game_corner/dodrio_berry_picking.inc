@@ -6,7 +6,7 @@
 	.2byte 0x0100, 0x1C06, 0x0D0D, 0x0067, 0x0100, 0x1C06, 0x0D07, 0x0067
 	.2byte 0x0100, 0x1308, 0x0D03, 0x0013, 0x1600, 0x0607, 0x0D04, 0x004C
 	.2byte 0x0400, 0x1606, 0x0D05, 0x0013, 0x0500, 0x1308, 0x0D03, 0x0013
-	@ pret/pokeemerald-jp direct xref for 0x082C7D28: dodrio_berry_picking.s: sub_080260EC, sub_08026748, sub_08026A50
+	@ pret/pokeemerald-jp direct xref for 0x082C7D28: dodrio_berry_picking.s: HandlePickBerries, UpdateBerrySprites, ReadyToEndGame_Member
 	.globl sDodrioBerryPickingActiveColumnMap
 sDodrioBerryPickingActiveColumnMap: @ 0x082C7D28
 	@ ANALYSIS: SEMANTIC_NUMERIC_DODRIO_BERRY_PICKING_TABLE
@@ -29,7 +29,7 @@ sDodrioBerryPickingActiveColumnMap: @ 0x082C7D28
 	.byte 0x01, 0x02, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x00, 0x01, 0x02, 0x03, 0x04, 0x06, 0x07, 0x08
 	.byte 0x09, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x08, 0x09, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05
 	.byte 0x06, 0x07, 0x08
-	@ pret/pokeemerald-jp direct xref for 0x082C7E3B: dodrio_berry_picking.s: sub_080263FC
+	@ pret/pokeemerald-jp direct xref for 0x082C7E3B: dodrio_berry_picking.s: TryPickBerry
 	.globl sDodrioBerryPickingHeadToColumnMap
 sDodrioBerryPickingHeadToColumnMap: @ 0x082C7E3B
 	@ ANALYSIS: SEMANTIC_NUMERIC_DODRIO_BERRY_PICKING_TABLE
@@ -39,7 +39,7 @@ sDodrioBerryPickingHeadToColumnMap: @ 0x082C7E3B
 	.byte 0x06, 0x06, 0x07, 0x02, 0x02, 0x03, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x04, 0x05
 	.byte 0x05, 0x06, 0x07, 0x07, 0x08, 0x01, 0x01, 0x02, 0x03, 0x00, 0x00, 0x00, 0x04, 0x05, 0x06, 0x06
 	.byte 0x07, 0x08, 0x08, 0x09, 0x00, 0x00, 0x01, 0x02, 0x02, 0x03, 0x04
-	@ pret/pokeemerald-jp direct xref for 0x082C7E86: dodrio_berry_picking.s: sub_08026B70
+	@ pret/pokeemerald-jp direct xref for 0x082C7E86: dodrio_berry_picking.s: GetNewBerryId
 	.globl sDodrioBerryPickingNeighborMap
 sDodrioBerryPickingNeighborMap: @ 0x082C7E86
 	@ ANALYSIS: SEMANTIC_NUMERIC_DODRIO_BERRY_PICKING_TABLE
@@ -50,7 +50,7 @@ sDodrioBerryPickingNeighborMap: @ 0x082C7E86
 	.byte 0x00, 0x01, 0x02, 0x01, 0x02, 0x03, 0x02, 0x03, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x01, 0x00
 	.byte 0x01, 0x02, 0x01, 0x02, 0x03, 0x02, 0x03, 0x04, 0x03, 0x04, 0x00
 	.balign 4, 0
-	@ pret/pokeemerald-jp direct xref for 0x082C7ED4: dodrio_berry_picking.s: sub_08026B4C
+	@ pret/pokeemerald-jp direct xref for 0x082C7ED4: dodrio_berry_picking.s: GetPlayerIdAtColumn
 	.globl sDodrioBerryPickingPlayerIdAtColumn
 sDodrioBerryPickingPlayerIdAtColumn: @ 0x082C7ED4
 	@ canonical pret/pokeemerald: sPlayerIdAtColumn
@@ -58,7 +58,7 @@ sDodrioBerryPickingPlayerIdAtColumn: @ 0x082C7ED4
 	.byte 0x01, 0x01, 0x00, 0x09, 0x09, 0x09, 0x09, 0x09, 0x02, 0x02, 0x00, 0x00, 0x01, 0x01, 0x01, 0x09
 	.byte 0x09, 0x09, 0x03, 0x03, 0x00, 0x00, 0x01, 0x01, 0x02, 0x02, 0x03, 0x09, 0x03, 0x03, 0x04, 0x04
 	.byte 0x00, 0x00, 0x01, 0x01, 0x02, 0x02, 0x03
-	@ pret/pokeemerald-jp direct xref for 0x082C7F0B: dodrio_berry_picking.s: sub_08026B70
+	@ pret/pokeemerald-jp direct xref for 0x082C7F0B: dodrio_berry_picking.s: GetNewBerryId
 	.globl gDodrioBerryPickingData_082C7F0B
 gDodrioBerryPickingData_082C7F0B: @ 0x082C7F0B
 	@ analyzed canonical ROM range 0x082C7F0B-0x082CB313
@@ -114,7 +114,7 @@ gLz77Asset_082CAE78: @ 0x082CAE78
 gLz77Asset_082CB0C8: @ 0x082CB0C8
 	.incbin "build/graphics/dodrio_berry_picking/tree_border_left_rom_exact.bin.lz"
 	.byte 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x082CB314: dodrio_berry_picking.s: sub_080260EC, sub_080264E4
+	@ pret/pokeemerald-jp direct xref for 0x082CB314: dodrio_berry_picking.s: HandlePickBerries, sub_080264E4
 	.globl sDodrioBerryPickingBerryFallDelays
 sDodrioBerryPickingBerryFallDelays: @ 0x082CB314
 	@ canonical pret/pokeemerald: sBerryFallDelays
@@ -122,19 +122,19 @@ sDodrioBerryPickingBerryFallDelays: @ 0x082CB314
 	.byte 32, 19, 10
 	.byte 22, 13, 7
 	.balign 4, 0
-	@ pret/pokeemerald-jp direct xref for 0x082CB320: dodrio_berry_picking.s: sub_0802602C
+	@ pret/pokeemerald-jp direct xref for 0x082CB320: dodrio_berry_picking.s: SlideTreeBordersOut
 	.globl sDodrioBerryPickingTreeBorderXPos
 sDodrioBerryPickingTreeBorderXPos: @ 0x082CB320
 	@ canonical pret/pokeemerald: sTreeBorderXPos
 	.byte 8, 5, 8, 11, 15
 	.balign 4, 0
-	@ pret/pokeemerald-jp direct xref for 0x082CB328: dodrio_berry_picking.s: sub_08026ADC
+	@ pret/pokeemerald-jp direct xref for 0x082CB328: dodrio_berry_picking.s: TryIncrementDifficulty
 	.globl sDodrioBerryPickingDifficultyThresholds
 sDodrioBerryPickingDifficultyThresholds: @ 0x082CB328
 	@ canonical pret/pokeemerald: sDifficultyThresholds
 	.byte 5, 10, 20, 30, 50, 70, 100
 	.balign 4, 0
-	@ pret/pokeemerald-jp direct xref for 0x082CB330: dodrio_berry_picking.s: sub_080271B0
+	@ pret/pokeemerald-jp direct xref for 0x082CB330: dodrio_berry_picking.s: SetRandomPrize
 	.globl sDodrioBerryPickingPrizeBerryIds
 sDodrioBerryPickingPrizeBerryIds: @ 0x082CB330
 	@ canonical pret/pokeemerald: sPrizeBerryIds
@@ -145,34 +145,34 @@ sDodrioBerryPickingPrizeBerryIds: @ 0x082CB330
 	.globl sDodrioBerryPickingLeaderFuncs
 sDodrioBerryPickingLeaderFuncs: @ 0x082CB350
 	@ canonical pret/pokeemerald: sLeaderFuncs
-	.4byte sub_08024B84
-	.4byte sub_08024BC8
-	.4byte sub_08024C00
-	.4byte sub_08024CD8
-	.4byte sub_08024D00
-	.4byte sub_08024F60
-	.4byte sub_080250EC
-	.4byte sub_08025238
-	.4byte sub_0802540C
-	.4byte sub_08025474
+	.4byte DoGameIntro
+	.4byte InitCountdown
+	.4byte DoCountdown
+	.4byte WaitGameStart
+	.4byte PlayGame_Leader
+	.4byte InitResults_Leader
+	.4byte DoResults
+	.4byte AskPlayAgain
+	.4byte EndLink
+	.4byte ExitGame
 	.4byte sub_08025520
-	.4byte sub_08024E9C
+	.4byte WaitEndGame_Leader
 	.globl sDodrioBerryPickingMemberFuncs
 sDodrioBerryPickingMemberFuncs: @ 0x082CB380
 	@ canonical pret/pokeemerald: sMemberFuncs
-	.4byte sub_08024B84
-	.4byte sub_08024BC8
-	.4byte sub_08024C00
-	.4byte sub_08024CD8
-	.4byte sub_08024DC4
-	.4byte sub_08024FF8
-	.4byte sub_080250EC
-	.4byte sub_08025238
-	.4byte sub_0802540C
-	.4byte sub_08025474
+	.4byte DoGameIntro
+	.4byte InitCountdown
+	.4byte DoCountdown
+	.4byte WaitGameStart
+	.4byte PlayGame_Member
+	.4byte InitResults_Member
+	.4byte DoResults
+	.4byte AskPlayAgain
+	.4byte EndLink
+	.4byte ExitGame
 	.4byte sub_08025520
 	.4byte WaitEndGame_Member
-	@ pret/pokeemerald-jp direct xref for 0x082CB3B0: dodrio_berry_picking.s: sub_08027480
+	@ pret/pokeemerald-jp direct xref for 0x082CB3B0: dodrio_berry_picking.s: GetScore
 	.globl sDodrioBerryPickingBerryScoreMultipliers
 sDodrioBerryPickingBerryScoreMultipliers: @ 0x082CB3B0
 	@ canonical pret/pokeemerald: sBerryScoreMultipliers
@@ -205,7 +205,7 @@ sDodrioBerryPickingRecordTextYCoords: @ 0x082CB3D0
 sDodrioBerryPickingRecordNumYCoords: @ 0x082CB3D6
 	@ canonical pret/pokeemerald: sRecordNumYCoords
 	.byte 26, 0, 42, 0, 72, 0
-	@ pret/pokeemerald-jp direct xref for 0x082CB3DC: dodrio_berry_picking.s: sub_08027A64
+	@ pret/pokeemerald-jp direct xref for 0x082CB3DC: dodrio_berry_picking.s: Debug_SetPlayerNamesAndResults
 	.globl sDodrioBerryPickingDebugBerryResults
 sDodrioBerryPickingDebugBerryResults: @ 0x082CB3DC
 	@ canonical pret/pokeemerald: sDebug_BerryResults
@@ -250,7 +250,7 @@ sText_Digits: @ 0x082CB414
 	.4byte gText_Rom_2CB404
 	.4byte sText_Letters
 	.4byte sText_Digits
-	@ pret/pokeemerald-jp direct xref for 0x082CB430: dodrio_berry_picking.s: sub_0802A49C
+	@ pret/pokeemerald-jp direct xref for 0x082CB430: dodrio_berry_picking.s: InitBgs
 	.globl gDodrioBerryPickingData_082CB430
 gDodrioBerryPickingData_082CB430: @ 0x082CB430
 	@ analyzed canonical ROM range 0x082CB430-0x082CB447
@@ -258,14 +258,14 @@ gDodrioBerryPickingData_082CB430: @ 0x082CB430
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
 	.2byte 0x01E0, 0x0000, 0x12C9, 0x0000, 0x12EA, 0x0000, 0x21FF, 0x0000
 	.2byte 0x00FF, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x082CB448: dodrio_berry_picking.s: sub_080295A4
+	@ pret/pokeemerald-jp direct xref for 0x082CB448: dodrio_berry_picking.s: ShowResults
 	.globl gDodrioBerryPickingData_082CB448
 gDodrioBerryPickingData_082CB448: @ 0x082CB448
 	@ analyzed canonical ROM range 0x082CB448-0x082CB457
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0100, 0x1C01, 0x0D03, 0x0013, 0x0100, 0x1C06, 0x0D0D, 0x0067
-	@ pret/pokeemerald-jp direct xref for 0x082CB458: dodrio_berry_picking.s: sub_080295A4
+	@ pret/pokeemerald-jp direct xref for 0x082CB458: dodrio_berry_picking.s: ShowResults
 	.globl gDodrioBerryPickingData_082CB458
 gDodrioBerryPickingData_082CB458: @ 0x082CB458
 	@ analyzed canonical ROM range 0x082CB458-0x082CB45F
@@ -279,14 +279,14 @@ gDodrioBerryPickingData_082CB460: @ 0x082CB460
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0100, 0x1308, 0x0D03, 0x0013, 0x1600, 0x0607, 0x0D04, 0x004C
-	@ pret/pokeemerald-jp direct xref for 0x082CB470: dodrio_berry_picking.s: sub_0802A27C
+	@ pret/pokeemerald-jp direct xref for 0x082CB470: dodrio_berry_picking.s: Msg_SomeoneDroppedOut
 	.globl gDodrioBerryPickingData_082CB470
 gDodrioBerryPickingData_082CB470: @ 0x082CB470
 	@ analyzed canonical ROM range 0x082CB470-0x082CB477
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0400, 0x1606, 0x0D05, 0x0013
-	@ pret/pokeemerald-jp direct xref for 0x082CB478: dodrio_berry_picking.s: sub_0802A148
+	@ pret/pokeemerald-jp direct xref for 0x082CB478: dodrio_berry_picking.s: Msg_CommunicationStandby
 	.globl gDodrioBerryPickingData_082CB478
 gDodrioBerryPickingData_082CB478: @ 0x082CB478
 	@ analyzed canonical ROM range 0x082CB478-0x082CB67B
@@ -369,7 +369,7 @@ gDodrioBerryPickingTreeBorderGfx:
 	.if (. - gDodrioBerryPickingTreeBorderGfx) != 0xDCC
 	.error "gDodrioBerryPickingTreeBorderGfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x082CCF6C: dodrio_berry_picking.s: sub_08028460
+	@ pret/pokeemerald-jp direct xref for 0x082CCF6C: dodrio_berry_picking.s: CreateStatusBarSprites
 	.globl gDodrioBerryPickingData_082CCF6C
 gDodrioBerryPickingData_082CCF6C:
 	.globl gDodrioBerryPickingStatusGfx
@@ -402,7 +402,7 @@ gDodrioBerryPickingDodrioGfx:
 	.if (. - gDodrioBerryPickingDodrioGfx) != 0x121C
 	.error "gDodrioBerryPickingDodrioGfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x082CE364: dodrio_berry_picking.s: sub_08029064
+	@ pret/pokeemerald-jp direct xref for 0x082CE364: dodrio_berry_picking.s: LoadGfx
 	.globl gDodrioBerryPickingData_082CE364
 gDodrioBerryPickingData_082CE364:
 	.globl gDodrioBerryPickingBgTilemap
@@ -413,7 +413,7 @@ gDodrioBerryPickingBgTilemap:
 	.if (. - gDodrioBerryPickingBgTilemap) != 0x26C
 	.error "gDodrioBerryPickingBgTilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x082CE5D0: dodrio_berry_picking.s: sub_08029064
+	@ pret/pokeemerald-jp direct xref for 0x082CE5D0: dodrio_berry_picking.s: LoadGfx
 	.globl gDodrioBerryPickingData_082CE5D0
 gDodrioBerryPickingData_082CE5D0:
 	.globl gDodrioBerryPickingTreeBorderRightTilemap
@@ -424,7 +424,7 @@ gDodrioBerryPickingTreeBorderRightTilemap:
 	.if (. - gDodrioBerryPickingTreeBorderRightTilemap) != 0x250
 	.error "gDodrioBerryPickingTreeBorderRightTilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x082CE820: dodrio_berry_picking.s: sub_08029064
+	@ pret/pokeemerald-jp direct xref for 0x082CE820: dodrio_berry_picking.s: LoadGfx
 	.globl gDodrioBerryPickingData_082CE820
 gDodrioBerryPickingData_082CE820:
 	.globl gDodrioBerryPickingTreeBorderLeftTilemap
@@ -435,7 +435,7 @@ gDodrioBerryPickingTreeBorderLeftTilemap:
 	.if (. - gDodrioBerryPickingTreeBorderLeftTilemap) != 0x24C
 	.error "gDodrioBerryPickingTreeBorderLeftTilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x082CEA6C: dodrio_berry_picking.s: sub_08028134
+	@ pret/pokeemerald-jp direct xref for 0x082CEA6C: dodrio_berry_picking.s: CreateDodrioSprite
 	.globl gDodrioBerryPickingData_082CEA6C
 gDodrioBerryPickingData_082CEA6C: @ 0x082CEA6C
 	@ analyzed canonical ROM range 0x082CEA6C-0x082CEAB3
@@ -446,7 +446,7 @@ gDodrioBerryPickingData_082CEA6C: @ 0x082CEA6C
 	.2byte 0x0000, 0x0014, 0xFFFE, 0x0000, 0x0040, 0x0014, 0xFFFE, 0x0000
 	.2byte 0x0080, 0x0014, 0xFFFE, 0x0000, 0x00C0, 0x0014, 0xFFFE, 0x0000
 	.2byte 0x0100, 0x0014, 0xFFFE, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x082CEAB4: dodrio_berry_picking.s: sub_08028134
+	@ pret/pokeemerald-jp direct xref for 0x082CEAB4: dodrio_berry_picking.s: CreateDodrioSprite
 	.globl gDodrioBerryPickingData_082CEAB4
 gDodrioBerryPickingData_082CEAB4: @ 0x082CEAB4
 	@ confirmed contiguous ROM pointer table: 5 entries from this address
@@ -480,7 +480,7 @@ sDodrioBerryPickingShinySpritePalette: @ 0x082CEB6C
 	.4byte sDodrioBerryPickingBgPalette + 0x60
 	.2byte 1
 	.2byte 0
-	@ pret/pokeemerald-jp direct xref for 0x082CEB74: dodrio_berry_picking.s: sub_08028460
+	@ pret/pokeemerald-jp direct xref for 0x082CEB74: dodrio_berry_picking.s: CreateStatusBarSprites
 	.globl sDodrioBerryPickingStatusSpritePalette
 sDodrioBerryPickingStatusSpritePalette: @ 0x082CEB74
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET
@@ -488,7 +488,7 @@ sDodrioBerryPickingStatusSpritePalette: @ 0x082CEB74
 	.4byte sDodrioBerryPickingBgPalette + 0x80
 	.2byte 2
 	.2byte 0
-	@ pret/pokeemerald-jp direct xref for 0x082CEB7C: dodrio_berry_picking.s: sub_08028460
+	@ pret/pokeemerald-jp direct xref for 0x082CEB7C: dodrio_berry_picking.s: CreateStatusBarSprites
 	.globl sDodrioBerryPickingStatusSpriteTemplate
 sDodrioBerryPickingStatusSpriteTemplate: @ 0x082CEB7C
 	@ canonical role: status-bar SpriteTemplate, followed by canonical sUnusedSounds
@@ -521,12 +521,12 @@ sDodrioBerryPickingBerrySpriteTemplate: @ 0x082CEBB0
 sDodrioBerryPickingBerryIconSpriteTemplate: @ 0x082CEBC8
 	@ canonical role: results-screen berry icon SpriteTemplate
 	rodata_sprite_template 0x0002, 0x0003, 0x082CEA74, 0x082CEB34, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x082CEBE0: dodrio_berry_picking.s: sub_08028A20
+	@ pret/pokeemerald-jp direct xref for 0x082CEBE0: dodrio_berry_picking.s: SpriteCB_Cloud
 	.globl sDodrioBerryPickingCloudMoveDelays
 sDodrioBerryPickingCloudMoveDelays: @ 0x082CEBE0
 	@ canonical role: SpriteCB_Cloud moveDelays
 	.byte 30, 20
-	@ pret/pokeemerald-jp direct xref for 0x082CEBE2: dodrio_berry_picking.s: sub_08028A70, sub_08028B28
+	@ pret/pokeemerald-jp direct xref for 0x082CEBE2: dodrio_berry_picking.s: sub_08028A70, ResetCloudPos
 	.globl sDodrioBerryPickingCloudStartCoords
 sDodrioBerryPickingCloudStartCoords: @ 0x082CEBE2
 	@ canonical role: canonical sCloudStartCoords
@@ -545,13 +545,13 @@ sDodrioBerryPickingCloudSpritePalette: @ 0x082CEBEC
 	.globl sDodrioBerryPickingCloudSpriteTemplate
 sDodrioBerryPickingCloudSpriteTemplate: @ 0x082CEBF4
 	@ canonical role: cloud SpriteTemplate
-	rodata_sprite_template 0x0005, 0x0006, 0x082CEA84, 0x082CEB60, 0, gDummySpriteAffineAnimTable, sub_08028A20
-	@ pret/pokeemerald-jp direct xref for 0x082CEC0C: dodrio_berry_picking.s: sub_0802916C, sub_080293D4, sub_080295A4
+	rodata_sprite_template 0x0005, 0x0006, 0x082CEA84, 0x082CEB60, 0, gDummySpriteAffineAnimTable, SpriteCB_Cloud
+	@ pret/pokeemerald-jp direct xref for 0x082CEC0C: dodrio_berry_picking.s: ShowNames, PrintRankedScores, ShowResults
 	.globl sDodrioBerryPickingTextColorTable
 sDodrioBerryPickingTextColorTable: @ 0x082CEC0C
 	@ canonical role: canonical sTextColorTable row COLORID_GRAY
 	.byte 1, 2, 3
-	@ pret/pokeemerald-jp direct xref for 0x082CEC0F: dodrio_berry_picking.s: sub_080295A4
+	@ pret/pokeemerald-jp direct xref for 0x082CEC0F: dodrio_berry_picking.s: ShowResults
 	.globl sDodrioBerryPickingTextColorTableRed
 sDodrioBerryPickingTextColorTableRed: @ 0x082CEC0F
 	@ canonical role: interior alias: canonical sTextColorTable[COLORID_RED], then blue/green and name-window coordinates
@@ -574,7 +574,7 @@ sDodrioBerryPickingNameWindowCoords4Players: @ 0x082CEC30
 sDodrioBerryPickingNameWindowCoords5Players: @ 0x082CEC40
 	.byte 12, 6, 0, 0, 18, 10, 0, 0, 23, 6, 0, 0, 1, 6, 0, 0
 	.byte 6, 10, 0, 0
-	@ pret/pokeemerald-jp direct xref for 0x082CEC54: dodrio_berry_picking.s: sub_0802916C
+	@ pret/pokeemerald-jp direct xref for 0x082CEC54: dodrio_berry_picking.s: ShowNames
 	.globl sDodrioBerryPickingNameWindowCoords
 sDodrioBerryPickingNameWindowCoords: @ 0x082CEC54
 	@ canonical role: canonical sNameWindowCoords
@@ -591,17 +591,17 @@ sDodrioBerryPickingRankingTexts: @ 0x082CEC68
 	.4byte gText_Rom_5CCD7D
 	.4byte gText_Rom_5CCD80
 	.4byte gText_Rom_5CCD83
-	@ pret/pokeemerald-jp direct xref for 0x082CEC7C: dodrio_berry_picking.s: sub_080295A4
+	@ pret/pokeemerald-jp direct xref for 0x082CEC7C: dodrio_berry_picking.s: ShowResults
 	.globl sDodrioBerryPickingResultsXCoords
 sDodrioBerryPickingResultsXCoords: @ 0x082CEC7C
 	@ canonical role: canonical sResultsXCoords (JP values preserved)
 	.2byte 92, 132, 172, 220
-	@ pret/pokeemerald-jp direct xref for 0x082CEC84: dodrio_berry_picking.s: sub_080295A4
+	@ pret/pokeemerald-jp direct xref for 0x082CEC84: dodrio_berry_picking.s: ShowResults
 	.globl sDodrioBerryPickingResultsYCoords
 sDodrioBerryPickingResultsYCoords: @ 0x082CEC84
 	@ canonical role: canonical sResultsYCoords (JP values preserved)
 	.2byte 30, 45, 60, 75, 90
-	@ pret/pokeemerald-jp direct xref for 0x082CEC8E: dodrio_berry_picking.s: sub_080293D4
+	@ pret/pokeemerald-jp direct xref for 0x082CEC8E: dodrio_berry_picking.s: PrintRankedScores
 	.globl sDodrioBerryPickingRankingYCoords
 sDodrioBerryPickingRankingYCoords: @ 0x082CEC8E
 	@ canonical role: canonical sRankingYCoords (JP values preserved)
@@ -610,26 +610,26 @@ sDodrioBerryPickingRankingYCoords: @ 0x082CEC8E
 sDodrioBerryPickingGfxFuncs: @ 0x082CEC98
 	@ canonical role: canonical sGfxFuncs
 	.space 0x4, 0
-	.4byte sub_08029064
+	.4byte LoadGfx
 	.4byte TYPE_FIGHT
-	.4byte sub_0802916C
+	.4byte ShowNames
 	.4byte TYPE_FLYING
-	.4byte sub_080295A4
+	.4byte ShowResults
 	.4byte TYPE_POISON
 	.4byte sub_08029D28
 	.4byte GROWTH_FAST
-	.4byte sub_0802A074
+	.4byte Msg_SavingDontTurnOff
 	.4byte TYPE_ROCK
-	.4byte sub_0802A148
+	.4byte Msg_CommunicationStandby
 	.4byte TYPE_BUG
 	.4byte sub_0802A228
 	.4byte TYPE_GHOST
-	.4byte sub_0802A27C
+	.4byte Msg_SomeoneDroppedOut
 	.4byte TYPE_STEEL
-	.4byte sub_0802A3F0
+	.4byte StopGfxFuncs
 	.4byte ABILITY_STATIC
 	.4byte sub_0802A41C
-	@ pret/pokeemerald-jp direct xref for 0x082CECE8: dodrio_berry_picking.s: sub_080293D4
+	@ pret/pokeemerald-jp direct xref for 0x082CECE8: dodrio_berry_picking.s: PrintRankedScores
 	.globl gDodrioBerryPickingData_082CECE8
 gDodrioBerryPickingData_082CECE8: @ 0x082CECE8
 	@ analyzed canonical ROM range 0x082CECE8-0x082CECEF

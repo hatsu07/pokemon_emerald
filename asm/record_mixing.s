@@ -123,7 +123,7 @@ PrepareUnknownExchangePacket: @ 0x080E647C
 	bl memcpy
 	ldr r2, _080E6520
 	adds r0, r5, r2
-	bl sub_080E81E0
+	bl GetRecordMixingDaycareMail
 	ldr r0, _080E6524
 	ldr r0, [r0]
 	ldr r2, _080E6528
@@ -203,7 +203,7 @@ PrepareExchangePacketForRubySapphire: @ 0x080E6530
 	ldr r2, _080E65F4
 	adds r4, r5, r2
 	adds r0, r4, #0
-	bl sub_080E81E0
+	bl GetRecordMixingDaycareMail
 	adds r0, r4, #0
 	bl SanitizeEmeraldBattleTowerRecord
 	ldr r0, _080E65F8
@@ -313,7 +313,7 @@ _080E6640:
 	ldr r0, [r5]
 	ldr r1, _080E671C
 	adds r0, r0, r1
-	bl sub_080E81E0
+	bl GetRecordMixingDaycareMail
 	ldr r0, [r5]
 	ldr r2, _080E6720
 	adds r0, r0, r2
@@ -2586,7 +2586,7 @@ _080E78D0:
 	strh r0, [r4, #8]
 	b _080E78F2
 _080E78D6:
-	bl sub_0800A8D4
+	bl SetLinkStandbyCallback
 _080E78DA:
 	ldrh r0, [r4, #8]
 	adds r0, #1
@@ -3785,8 +3785,8 @@ ReceiveRankingHallRecords: @ 0x080E8194
 	.align 2, 0
 	thumb_func_end ReceiveRankingHallRecords
 
-	thumb_func_start sub_080E81E0
-sub_080E81E0: @ 0x080E81E0
+	thumb_func_start GetRecordMixingDaycareMail
+GetRecordMixingDaycareMail: @ 0x080E81E0
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r5, _080E8228
@@ -3824,7 +3824,7 @@ _080E822C: .4byte 0x03005AEC
 _080E8230: .4byte 0x0000310C
 _080E8234: .4byte 0x00003030
 _080E8238: .4byte 0x03001148
-	thumb_func_end sub_080E81E0
+	thumb_func_end GetRecordMixingDaycareMail
 
 	thumb_func_start SanitizeEmeraldBattleTowerRecord
 SanitizeEmeraldBattleTowerRecord: @ 0x080E823C

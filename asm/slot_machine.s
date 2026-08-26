@@ -1222,7 +1222,7 @@ SlotAction_AwaitReelStop: @ 0x0812AE5C
 	bl StopSlotReel
 	ldr r0, [r4]
 	ldrb r0, [r0, #0x18]
-	bl sub_0812CD50
+	bl PressStopReelButton
 	ldr r1, [r4]
 	movs r0, #0xd
 	strb r0, [r1]
@@ -5380,8 +5380,8 @@ _0812CD44:
 	.align 2, 0
 	thumb_func_end DecideStop_NoBias_Reel3_Bet3
 
-	thumb_func_start sub_0812CD50
-sub_0812CD50: @ 0x0812CD50
+	thumb_func_start PressStopReelButton
+PressStopReelButton: @ 0x0812CD50
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -5405,7 +5405,7 @@ sub_0812CD50: @ 0x0812CD50
 	.align 2, 0
 _0812CD7C: .4byte 0x0812CD85
 _0812CD80: .4byte 0x03005B60
-	thumb_func_end sub_0812CD50
+	thumb_func_end PressStopReelButton
 
 	thumb_func_start sub_0812CD84
 sub_0812CD84: @ 0x0812CD84
@@ -10878,8 +10878,8 @@ _0812F64C:
 _0812F654: .4byte sSlotMachineDigitalDisplayBigBonusAngles
 	thumb_func_end SpriteCB_DigitalDisplay_BigBonus
 
-	thumb_func_start sub_0812F658
-sub_0812F658: @ 0x0812F658
+	thumb_func_start SpriteCB_DigitalDisplay_AButtonStart
+SpriteCB_DigitalDisplay_AButtonStart: @ 0x0812F658
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -11043,7 +11043,7 @@ _0812F77C:
 _0812F784: .4byte 0x0203A800
 _0812F788: .4byte 0x08007141
 _0812F78C: .4byte 0x0000C0E0
-	thumb_func_end sub_0812F658
+	thumb_func_end SpriteCB_DigitalDisplay_AButtonStart
 
 	thumb_func_start sub_0812F790
 sub_0812F790: @ 0x0812F790

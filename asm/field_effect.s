@@ -4771,8 +4771,8 @@ _080B763A:
 	bx r0
 	thumb_func_end EscapeRopeWarpInEffect_Init
 
-	thumb_func_start sub_080B7640
-sub_080B7640: @ 0x080B7640
+	thumb_func_start EscapeRopeWarpInEffect_Spin
+EscapeRopeWarpInEffect_Spin: @ 0x080B7640
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -4878,7 +4878,7 @@ _080B7718:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080B7640
+	thumb_func_end EscapeRopeWarpInEffect_Spin
 
 	thumb_func_start FldEff_TeleportWarpOut
 FldEff_TeleportWarpOut: @ 0x080B7720
@@ -4892,8 +4892,8 @@ FldEff_TeleportWarpOut: @ 0x080B7720
 _080B7730: .4byte 0x080B7735
 	thumb_func_end FldEff_TeleportWarpOut
 
-	thumb_func_start sub_080B7734
-sub_080B7734: @ 0x080B7734
+	thumb_func_start Task_TeleportWarpOut
+Task_TeleportWarpOut: @ 0x080B7734
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -4915,7 +4915,7 @@ sub_080B7734: @ 0x080B7734
 	.align 2, 0
 _080B775C: .4byte 0x08537138
 _080B7760: .4byte 0x03005B60
-	thumb_func_end sub_080B7734
+	thumb_func_end Task_TeleportWarpOut
 
 	thumb_func_start TeleportFieldEffectTask1
 TeleportFieldEffectTask1: @ 0x080B7764
@@ -8506,8 +8506,8 @@ StartEndingDeoxysRockCameraShake: @ 0x080B9328
 _080B933C: .4byte 0x03005B60
 	thumb_func_end StartEndingDeoxysRockCameraShake
 
-	thumb_func_start sub_080B9340
-sub_080B9340: @ 0x080B9340
+	thumb_func_start Task_DestroyDeoxysRock
+Task_DestroyDeoxysRock: @ 0x080B9340
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -8529,7 +8529,7 @@ sub_080B9340: @ 0x080B9340
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl _call_via_r2
-	thumb_func_end sub_080B9340
+	thumb_func_end Task_DestroyDeoxysRock
 
 	thumb_func_start sub_080B9370
 sub_080B9370: @ 0x080B9370

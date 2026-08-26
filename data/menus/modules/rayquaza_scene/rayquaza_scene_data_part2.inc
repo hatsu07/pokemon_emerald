@@ -39,7 +39,7 @@ gRayquazaSceneSpriteTemplate_ChasesAway_Kyogre: @ 0x085FBFA4
 	rodata_sprite_template 0x7768, 0x7768, gRayquazaSceneOam_32x32, gRayquazaSceneAnims_ChasesAway_Kyogre, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	.globl gRayquazaSceneSpriteTemplate_ChasesAway_Rayquaza
 gRayquazaSceneSpriteTemplate_ChasesAway_Rayquaza: @ 0x085FBFBC
-	rodata_sprite_template 0x7769, 0x7769, gRayquazaSceneOam_64x64, gRayquazaSceneAnims_ChasesAway_Rayquaza, 0, gDummySpriteAffineAnimTable, sub_081D8F58
+	rodata_sprite_template 0x7769, 0x7769, gRayquazaSceneOam_64x64, gRayquazaSceneAnims_ChasesAway_Rayquaza, 0, gDummySpriteAffineAnimTable, SpriteCB_ChasesAway_Rayquaza
 	.globl gRayquazaSceneSpriteTemplate_ChasesAway_RayquazaTail
 gRayquazaSceneSpriteTemplate_ChasesAway_RayquazaTail: @ 0x085FBFD4
 	rodata_sprite_template 0x776A, 0x7769, gRayquazaSceneOam_32x32, gRayquazaSceneAnims_ChasesAway_RayquazaTail, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy

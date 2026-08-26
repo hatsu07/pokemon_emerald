@@ -1,6 +1,6 @@
 .if .L__inc_fragment_select_3cb6dffd0a3d == 1
 
-	@ asm/berry_crush.s:4221 sub_08022A78 (+2 aliases)
+	@ asm/berry_crush.s:4221 Cmd_PrintMessage (+2 aliases)
 	.globl gText_Rom_5CC8A0
 gText_Rom_5CC8A0: @ 0x085CC8A0
 	.string "きのみクラッシュを　はじめます\nつかう　きのみを　えらんでください\p{EOS}"
@@ -19,7 +19,7 @@ gText_WaitForAllChooseBerry: @ 0x085CC8C3
 	.error "gText_WaitForAllChooseBerry must retain its original byte length"
 	.endif
 	.space 0x3, 0x00
-	@ asm/berry_crush.s:4221 sub_08022A78 (+1 aliases)
+	@ asm/berry_crush.s:4221 Cmd_PrintMessage (+1 aliases)
 	.globl gText_Rom_5CC8E4
 gText_Rom_5CC8E4: @ 0x085CC8E4
 	.string "{PAUSE_MUSIC}{PLAY_BGM}{0x6F}{0x01}サラサラな　こなが\n{0xFD}{0x02}　できた！{RESUME_MUSIC}\pごうけいで　こなの　りょうが\n{0xFD}{0x03}　になった！\p{EOS}"
@@ -67,7 +67,7 @@ gText_Silkiness: @ 0x085CC9FA
 	.if (. - gText_Silkiness) != 0xa
 	.error "gText_Silkiness must retain its original byte length"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085CCA04: berry_crush.s: sub_08021ABC
+	@ pret/pokeemerald-jp direct xref for 0x085CCA04: berry_crush.s: PrintCrushingResults
 	.globl gBerryCrushData_085CCA04
 gBerryCrushData_085CCA04: @ 0x085CCA04
 	@ analyzed canonical ROM range 0x085CCA04-0x085CCA06

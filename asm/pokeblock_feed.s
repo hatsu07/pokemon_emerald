@@ -1656,7 +1656,7 @@ _0817A7EA:
 	bl sub_0817AA20
 	ldrh r0, [r4]
 	strh r0, [r6]
-	bl sub_0817A90C
+	bl CalculateMonAnimMovementEnd
 	ldrh r0, [r4]
 	strh r0, [r6]
 	movs r0, #0
@@ -1739,8 +1739,8 @@ FreeMonSpriteOamMatrix: @ 0x0817A8F4
 _0817A908: .4byte 0x0203B9E4
 	thumb_func_end FreeMonSpriteOamMatrix
 
-	thumb_func_start sub_0817A90C
-sub_0817A90C: @ 0x0817A90C
+	thumb_func_start CalculateMonAnimMovementEnd
+CalculateMonAnimMovementEnd: @ 0x0817A90C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1875,7 +1875,7 @@ _0817AA10: .4byte 0x00001070
 _0817AA14: .4byte 0x00001078
 _0817AA18: .4byte 0x0000107A
 _0817AA1C: .4byte 0x0000107C
-	thumb_func_end sub_0817A90C
+	thumb_func_end CalculateMonAnimMovementEnd
 
 	thumb_func_start sub_0817AA20
 sub_0817AA20: @ 0x0817AA20

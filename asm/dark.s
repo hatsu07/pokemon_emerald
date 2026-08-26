@@ -43,8 +43,8 @@ _08113F30:
 	.align 2, 0
 	thumb_func_end sub_08113EEC
 
-	thumb_func_start sub_08113F38
-sub_08113F38: @ 0x08113F38
+	thumb_func_start AnimTask_AttackerFadeToInvisible
+AnimTask_AttackerFadeToInvisible: @ 0x08113F38
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -96,10 +96,10 @@ _08113F8C:
 _08113FA0: .4byte 0x00003F44
 _08113FA4: .4byte 0x03005B60
 _08113FA8: .4byte 0x08113FAD
-	thumb_func_end sub_08113F38
+	thumb_func_end AnimTask_AttackerFadeToInvisible
 
-	thumb_func_start sub_08113FAC
-sub_08113FAC: @ 0x08113FAC
+	thumb_func_start AnimTask_AttackerFadeToInvisible_Step
+AnimTask_AttackerFadeToInvisible_Step: @ 0x08113FAC
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -164,10 +164,10 @@ _0811402E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08113FAC
+	thumb_func_end AnimTask_AttackerFadeToInvisible_Step
 
-	thumb_func_start sub_08114034
-sub_08114034: @ 0x08114034
+	thumb_func_start AnimTask_AttackerFadeFromInvisible
+AnimTask_AttackerFadeFromInvisible: @ 0x08114034
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -192,10 +192,10 @@ sub_08114034: @ 0x08114034
 _08114060: .4byte 0x03005B60
 _08114064: .4byte 0x020380BE
 _08114068: .4byte 0x0811406D
-	thumb_func_end sub_08114034
+	thumb_func_end AnimTask_AttackerFadeFromInvisible
 
-	thumb_func_start sub_0811406C
-sub_0811406C: @ 0x0811406C
+	thumb_func_start AnimTask_AttackerFadeFromInvisible_Step
+AnimTask_AttackerFadeFromInvisible_Step: @ 0x0811406C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -248,10 +248,10 @@ _081140D2:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0811406C
+	thumb_func_end AnimTask_AttackerFadeFromInvisible_Step
 
-	thumb_func_start sub_081140D8
-sub_081140D8: @ 0x081140D8
+	thumb_func_start AnimTask_InitAttackerFadeFromInvisible
+AnimTask_InitAttackerFadeFromInvisible: @ 0x081140D8
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -285,7 +285,7 @@ _08114114:
 	bx r0
 	.align 2, 0
 _08114120: .4byte 0x00003F44
-	thumb_func_end sub_081140D8
+	thumb_func_end AnimTask_InitAttackerFadeFromInvisible
 
 	thumb_func_start AnimUnusedBagSteal
 AnimUnusedBagSteal: @ 0x08114124
@@ -661,8 +661,8 @@ _081143F4:
 	.align 2, 0
 	thumb_func_end AnimTearDrop_Step
 
-	thumb_func_start sub_081143FC
-sub_081143FC: @ 0x081143FC
+	thumb_func_start AnimTask_MoveAttackerMementoShadow
+AnimTask_MoveAttackerMementoShadow: @ 0x081143FC
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	lsls r0, r0, #0x18
@@ -794,7 +794,7 @@ _08114500:
 	strh r1, [r5, #0xa]
 	strh r1, [r5, #0xc]
 	movs r0, #3
-	bl sub_08114BC4
+	bl SetAllBattlersSpritePriority
 	movs r3, #0
 	ldr r4, _0811459C
 	movs r0, #0xf0
@@ -855,10 +855,10 @@ _081145A0: .4byte 0x00003F3F
 _081145A4: .4byte 0x02022AD8
 _081145A8: .4byte 0x02022ADA
 _081145AC: .4byte 0x081145B1
-	thumb_func_end sub_081143FC
+	thumb_func_end AnimTask_MoveAttackerMementoShadow
 
-	thumb_func_start sub_081145B0
-sub_081145B0: @ 0x081145B0
+	thumb_func_start AnimTask_MoveAttackerMementoShadow_Step
+AnimTask_MoveAttackerMementoShadow_Step: @ 0x081145B0
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -943,7 +943,7 @@ _08114652:
 	subs r0, #8
 	strh r0, [r4, #0x10]
 	adds r0, r4, #0
-	bl sub_08114A94
+	bl DoMementoShadowEffect
 	movs r0, #0x10
 	ldrsh r1, [r4, r0]
 	movs r2, #0x18
@@ -956,7 +956,7 @@ _0811466C:
 	subs r0, #8
 	strh r0, [r4, #0x10]
 	adds r0, r4, #0
-	bl sub_08114A94
+	bl DoMementoShadowEffect
 	ldrh r1, [r4, #0x24]
 	adds r1, #4
 	strh r1, [r4, #0x24]
@@ -1000,10 +1000,10 @@ _081146C2:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081145B0
+	thumb_func_end AnimTask_MoveAttackerMementoShadow_Step
 
-	thumb_func_start sub_081146C8
-sub_081146C8: @ 0x081146C8
+	thumb_func_start AnimTask_MoveTargetMementoShadow
+AnimTask_MoveTargetMementoShadow: @ 0x081146C8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	lsls r0, r0, #0x18
@@ -1118,7 +1118,7 @@ _081147B8:
 	bl FillPalette
 _081147C8:
 	movs r0, #3
-	bl sub_08114BC4
+	bl SetAllBattlersSpritePriority
 	b _08114894
 	.align 2, 0
 _081147D0: .4byte 0x02022AD2
@@ -1277,10 +1277,10 @@ _08114908: .4byte 0x02022AD8
 _0811490C: .4byte 0x02022ADA
 _08114910: .4byte 0x0000080C
 _08114914: .4byte 0x08114919
-	thumb_func_end sub_081146C8
+	thumb_func_end AnimTask_MoveTargetMementoShadow
 
-	thumb_func_start sub_08114918
-sub_08114918: @ 0x08114918
+	thumb_func_start AnimTask_MoveTargetMementoShadow_Step
+AnimTask_MoveTargetMementoShadow_Step: @ 0x08114918
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1323,7 +1323,7 @@ _08114958:
 	strh r2, [r4, #0x12]
 _0811496E:
 	adds r0, r4, #0
-	bl sub_08114A94
+	bl DoMementoShadowEffect
 	movs r0, #0x12
 	ldrsh r1, [r4, r0]
 	movs r2, #0x16
@@ -1371,7 +1371,7 @@ _081149A4:
 	strh r2, [r4, #0x10]
 _081149C6:
 	adds r0, r4, #0
-	bl sub_08114A94
+	bl DoMementoShadowEffect
 	movs r0, #0x10
 	ldrsh r1, [r4, r0]
 	movs r2, #0x14
@@ -1472,10 +1472,10 @@ _08114A82:
 _08114A88: .4byte 0x02022AD8
 _08114A8C: .4byte 0x02022ADA
 _08114A90: .4byte 0x00003F3F
-	thumb_func_end sub_08114918
+	thumb_func_end AnimTask_MoveTargetMementoShadow_Step
 
-	thumb_func_start sub_08114A94
-sub_08114A94: @ 0x08114A94
+	thumb_func_start DoMementoShadowEffect
+DoMementoShadowEffect: @ 0x08114A94
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1635,10 +1635,10 @@ _08114BB6:
 	bx r0
 	.align 2, 0
 _08114BC0: .4byte 0x020388C8
-	thumb_func_end sub_08114A94
+	thumb_func_end DoMementoShadowEffect
 
-	thumb_func_start sub_08114BC4
-sub_08114BC4: @ 0x08114BC4
+	thumb_func_start SetAllBattlersSpritePriority
+SetAllBattlersSpritePriority: @ 0x08114BC4
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1677,10 +1677,10 @@ _08114BFA:
 	bx r0
 	.align 2, 0
 _08114C0C: .4byte 0x020205AC
-	thumb_func_end sub_08114BC4
+	thumb_func_end SetAllBattlersSpritePriority
 
-	thumb_func_start sub_08114C10
-sub_08114C10: @ 0x08114C10
+	thumb_func_start AnimTask_InitMementoShadow
+AnimTask_InitMementoShadow: @ 0x08114C10
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1762,10 +1762,10 @@ _08114C9E:
 _08114CB4: .4byte 0x020380D6
 _08114CB8: .4byte 0x020205AC
 _08114CBC: .4byte 0x02023E88
-	thumb_func_end sub_08114C10
+	thumb_func_end AnimTask_InitMementoShadow
 
-	thumb_func_start sub_08114CC0
-sub_08114CC0: @ 0x08114CC0
+	thumb_func_start AnimTask_MementoHandleBg
+AnimTask_MementoHandleBg: @ 0x08114CC0
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -1800,7 +1800,7 @@ _08114CFC:
 	bx r0
 	.align 2, 0
 _08114D08: .4byte 0x020380D6
-	thumb_func_end sub_08114CC0
+	thumb_func_end AnimTask_MementoHandleBg
 
 	thumb_func_start AnimClawSlash
 AnimClawSlash: @ 0x08114D0C
@@ -1998,7 +1998,7 @@ _08114EAC:
 	ldrb r0, [r0]
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080A8290
+	bl CreateInvisibleSpriteCopy
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	mov r0, sp

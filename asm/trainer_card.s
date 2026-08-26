@@ -824,7 +824,7 @@ _080C239A:
 	.align 2, 0
 _080C23A0: .4byte 0x03002360
 _080C23A4:
-	bl sub_080C3B0C
+	bl LoadMonIconGfx
 	ldr r1, _080C23B4
 	movs r0, #0x87
 	lsls r0, r0, #3
@@ -836,7 +836,7 @@ _080C23B8:
 	bl LoadCardGfx
 	b _080C23EC
 _080C23BE:
-	bl sub_080C3C6C
+	bl LoadStickerGfx
 	ldr r1, _080C23CC
 	movs r0, #0x87
 	lsls r0, r0, #3
@@ -1538,8 +1538,8 @@ _080C2912:
 	.align 2, 0
 	thumb_func_end HandleGpuRegs
 
-	thumb_func_start sub_080C2918
-sub_080C2918: @ 0x080C2918
+	thumb_func_start UpdateCardFlipRegs
+UpdateCardFlipRegs: @ 0x080C2918
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1585,7 +1585,7 @@ _080C2932:
 _080C2970: .4byte 0x02039988
 _080C2974: .4byte 0x00000514
 _080C2978: .4byte 0x00007C94
-	thumb_func_end sub_080C2918
+	thumb_func_end UpdateCardFlipRegs
 
 	thumb_func_start ResetGpuRegs
 ResetGpuRegs: @ 0x080C297C
@@ -1685,7 +1685,7 @@ SetUpTrainerCardTask: @ 0x080C2A44
 	ldr r0, _080C2A64
 	movs r1, #0
 	bl CreateTask
-	bl sub_080C47EC
+	bl InitTrainerCardData
 	bl SetDataFromTrainerCard
 	pop {r0}
 	bx r0
@@ -3680,8 +3680,8 @@ _080C3B04: .4byte 0x00000516
 _080C3B08: .4byte 0x00000574
 	thumb_func_end TrainerCard_PrintPokemonIconsOnCard
 
-	thumb_func_start sub_080C3B0C
-sub_080C3B0C: @ 0x080C3B0C
+	thumb_func_start LoadMonIconGfx
+LoadMonIconGfx: @ 0x080C3B0C
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r0, _080C3B3C
@@ -3782,7 +3782,7 @@ _080C3BC4:
 _080C3BD8: .4byte 0x02039988
 _080C3BDC: .4byte 0x00000454
 _080C3BE0: .4byte 0x00000574
-	thumb_func_end sub_080C3B0C
+	thumb_func_end LoadMonIconGfx
 
 	thumb_func_start PrintNameOnCard2
 PrintNameOnCard2: @ 0x080C3BE4
@@ -3855,8 +3855,8 @@ _080C3C64: .4byte 0x02039988
 _080C3C68: .4byte 0x00000516
 	thumb_func_end PrintNameOnCard2
 
-	thumb_func_start sub_080C3C6C
-sub_080C3C6C: @ 0x080C3C6C
+	thumb_func_start LoadStickerGfx
+LoadStickerGfx: @ 0x080C3C6C
 	push {lr}
 	ldr r0, _080C3CB0
 	movs r1, #0xb0
@@ -3892,7 +3892,7 @@ _080C3CB8: .4byte gTrainerCardData_085461EC
 _080C3CBC: .4byte gTrainerCardData_0854620C
 _080C3CC0: .4byte 0x02039988
 _080C3CC4: .4byte 0x00001794
-	thumb_func_end sub_080C3C6C
+	thumb_func_end LoadStickerGfx
 
 	thumb_func_start PrintHofDebutStringOnCard
 PrintHofDebutStringOnCard: @ 0x080C3CC8
@@ -4732,7 +4732,7 @@ _080C4342:
 	adds r0, r0, r3
 	strh r1, [r0]
 	ldrh r0, [r2, #0xa]
-	bl sub_080C2918
+	bl UpdateCardFlipRegs
 	mov r4, r8
 	movs r0, #0xa
 	ldrsh r7, [r4, r0]
@@ -5072,7 +5072,7 @@ _080C45EA:
 	adds r0, r0, r3
 	strh r1, [r0]
 	ldrh r0, [r2, #0xa]
-	bl sub_080C2918
+	bl UpdateCardFlipRegs
 	mov r4, r8
 	movs r0, #0xa
 	ldrsh r7, [r4, r0]
@@ -5316,8 +5316,8 @@ _080C47E4: .4byte 0x020397F8
 _080C47E8: .4byte 0x080C22B5
 	thumb_func_end ShowTrainerCardInLink
 
-	thumb_func_start sub_080C47EC
-sub_080C47EC: @ 0x080C47EC
+	thumb_func_start InitTrainerCardData
+InitTrainerCardData: @ 0x080C47EC
 	push {r4, r5, lr}
 	ldr r4, _080C4848
 	ldr r0, [r4]
@@ -5367,7 +5367,7 @@ _080C4848: .4byte 0x02039988
 _080C484C: .4byte 0x03005AF0
 _080C4850: .4byte 0x00000514
 _080C4854: .4byte 0x00000516
-	thumb_func_end sub_080C47EC
+	thumb_func_end InitTrainerCardData
 
 	thumb_func_start GetSetCardType
 GetSetCardType: @ 0x080C4858

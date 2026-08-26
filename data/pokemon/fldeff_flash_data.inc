@@ -86,7 +86,7 @@ gFldeffFlashData_08592214: @ 0x08592214
 	@ ANALYSIS: MAP_PAIR_FADE_TABLE_END size=0x8 addr=0x08592294 parent=gFldeffFlashData_08592214 offset=0x80
 	@ ANALYSIS: SOURCE_RANGE addr=0x08592294 size=0x8
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x0859229C: fldeff_flash.s: sub_08137490, sub_0813757C, sub_08137648
+	@ pret/pokeemerald-jp direct xref for 0x0859229C: fldeff_flash.s: Task_ExitCaveTransition2, Task_ExitCaveTransition4, Task_EnterCaveTransition2
 	.globl gFldeffFlashData_0859229C
 gFldeffFlashData_0859229C: @ 0x0859229C
 	@ analyzed canonical ROM range 0x0859229C-0x085922BB
@@ -95,21 +95,21 @@ gFldeffFlashData_0859229C: @ 0x0859229C
 	.2byte 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF
 	.2byte 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF
 	.space 0x20, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085922DC: fldeff_flash.s: sub_081376E8
+	@ pret/pokeemerald-jp direct xref for 0x085922DC: fldeff_flash.s: Task_EnterCaveTransition3
 	.globl gFldeffFlashData_085922DC
 gFldeffFlashData_085922DC: @ 0x085922DC
 	@ analyzed canonical ROM range 0x085922DC-0x085922EB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x5712, 0x0842, 0x1084, 0x18C6, 0x2108, 0x294A, 0x318C, 0x39CE
-	@ pret/pokeemerald-jp direct xref for 0x085922EC: fldeff_flash.s: sub_08137490, sub_0813757C
+	@ pret/pokeemerald-jp direct xref for 0x085922EC: fldeff_flash.s: Task_ExitCaveTransition2, Task_ExitCaveTransition4
 	.globl gFldeffFlashData_085922EC
 gFldeffFlashData_085922EC: @ 0x085922EC
 	@ analyzed canonical ROM range 0x085922EC-0x085922FB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: LZ77_STREAM compressed_payload_size=0x10 decompressed_size=0x4A5242
 	.byte 0x10, 0x42, 0x52, 0x4A, 0x94, 0x52, 0xD6, 0x5A, 0x18, 0x63, 0x5A, 0x6B, 0x9C, 0x73, 0xFF, 0x7F
-	@ pret/pokeemerald-jp direct xref for 0x085922FC: fldeff_flash.s: sub_08137490, sub_08137648
+	@ pret/pokeemerald-jp direct xref for 0x085922FC: fldeff_flash.s: Task_ExitCaveTransition2, Task_EnterCaveTransition2
 	.globl sCaveTransitionTilemap
 sCaveTransitionTilemap: @ 0x085922FC
 	@ Semantic exact-LZ cave transition asset.
@@ -117,7 +117,7 @@ sCaveTransitionTilemap: @ 0x085922FC
 	.if (. - sCaveTransitionTilemap) != 0x1E0
 	.error "sCaveTransitionTilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085924DC: fldeff_flash.s: sub_08137490, sub_08137648
+	@ pret/pokeemerald-jp direct xref for 0x085924DC: fldeff_flash.s: Task_ExitCaveTransition2, Task_EnterCaveTransition2
 	.globl sCaveTransitionTiles
 sCaveTransitionTiles: @ 0x085924DC
 	@ Semantic exact-LZ cave transition asset.

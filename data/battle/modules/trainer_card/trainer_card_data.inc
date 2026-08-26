@@ -63,7 +63,7 @@ gText_DexSearchAlphaABC_Copy_Pokemon: @ 0x085443B3
 	.byte TYPE_BUG, TYPE_GHOST, TYPE_STEEL, TYPE_FIRE, TYPE_WATER, TYPE_GRASS
 	.byte TYPE_ELECTRIC, TYPE_PSYCHIC, TYPE_ICE, TYPE_DRAGON, TYPE_DARK
 	.balign 4, 0
-	@ pret/pokeemerald-jp direct xref for 0x085443CC: pokedex.s: sub_080C1104, sub_080C117C, sub_080C1918, sub_080C19BC, sub_080C1AF0 (+1 more)
+	@ pret/pokeemerald-jp direct xref for 0x085443CC: pokedex.s: sub_080C1104, sub_080C117C, sub_080C1918, sub_080C19BC, SearchParamCantScrollUp (+1 more)
 	.globl gPokedexData_085443CC
 gPokedexData_085443CC: @ 0x085443CC
 	@ analyzed canonical ROM range 0x085443CC-0x085443FB
@@ -104,14 +104,14 @@ gPokedexData_085443CC: @ 0x085443CC
 	@ ANALYSIS: SOURCE_RANGE addr=0x085443F8 size=0x4
 	.byte 2, 3 @ scrollDataIndex, cursorDataIndex
 	.2byte 2 @ entryCount
-	@ pret/pokeemerald-jp direct xref for 0x085443FC: pokedex.s: sub_080C0850
+	@ pret/pokeemerald-jp direct xref for 0x085443FC: pokedex.s: Task_LoadSearchMenu
 	.globl gPokedexData_085443FC
 gPokedexData_085443FC: @ 0x085443FC
 	@ analyzed canonical ROM range 0x085443FC-0x0854440B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x00C8, 0x0000, 0x10D1, 0x0000, 0x20EA, 0x0000, 0x30F3, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x0854440C: pokedex.s: sub_080C0850
+	@ pret/pokeemerald-jp direct xref for 0x0854440C: pokedex.s: Task_LoadSearchMenu
 	.globl gPokedexData_0854440C
 gPokedexData_0854440C: @ 0x0854440C
 	@ analyzed canonical ROM range 0x0854440C-0x0854441B
@@ -313,7 +313,7 @@ gTrainerCardData_0854618C: @ 0x0854618C
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x3991, 0x031E, 0x0299, 0x031E, 0x031E, 0x031E, 0x031E, 0x031E
 	.2byte 0x0000, 0x0000, 0x0A57, 0x2B5F, 0x0000, 0x0000, 0x0A57, 0x031E
-	@ pret/pokeemerald-jp direct xref for 0x085461AC: trainer_card.s: sub_080C3C6C
+	@ pret/pokeemerald-jp direct xref for 0x085461AC: trainer_card.s: LoadStickerGfx
 	.globl gTrainerCardData_085461AC
 gTrainerCardData_085461AC: @ 0x085461AC
 	@ analyzed canonical ROM range 0x085461AC-0x085461CB
@@ -321,7 +321,7 @@ gTrainerCardData_085461AC: @ 0x085461AC
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0xDF, 0x5F, 0xFF, 0x7F, 0x1F, 0x53, 0xDD, 0x7B, 0x7B, 0x73, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085461CC: trainer_card.s: sub_080C3C6C
+	@ pret/pokeemerald-jp direct xref for 0x085461CC: trainer_card.s: LoadStickerGfx
 	.globl gTrainerCardData_085461CC
 gTrainerCardData_085461CC: @ 0x085461CC
 	@ analyzed canonical ROM range 0x085461CC-0x085461EB
@@ -329,7 +329,7 @@ gTrainerCardData_085461CC: @ 0x085461CC
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0xDF, 0x5F, 0xFF, 0x7F, 0x0C, 0x77, 0xDD, 0x7B, 0x7B, 0x73, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085461EC: trainer_card.s: sub_080C3C6C
+	@ pret/pokeemerald-jp direct xref for 0x085461EC: trainer_card.s: LoadStickerGfx
 	.globl gTrainerCardData_085461EC
 gTrainerCardData_085461EC: @ 0x085461EC
 	@ analyzed canonical ROM range 0x085461EC-0x0854620B
@@ -337,7 +337,7 @@ gTrainerCardData_085461EC: @ 0x085461EC
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x5FDF, 0x7FFF, 0x279E, 0x7BDD, 0x737B, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x0854620C: trainer_card.s: sub_080C3C6C
+	@ pret/pokeemerald-jp direct xref for 0x0854620C: trainer_card.s: LoadStickerGfx
 	.globl gTrainerCardData_0854620C
 gTrainerCardData_0854620C: @ 0x0854620C
 	@ analyzed canonical ROM range 0x0854620C-0x0854622B

@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_081D2F00
-sub_081D2F00: @ 0x081D2F00
+	thumb_func_start GetTrainerHillUnkVal
+GetTrainerHillUnkVal: @ 0x081D2F00
 	push {lr}
 	ldr r0, _081D2F20
 	ldr r0, [r0]
@@ -23,7 +23,7 @@ sub_081D2F00: @ 0x081D2F00
 	.align 2, 0
 _081D2F20: .4byte 0x03005AEC
 _081D2F24: .4byte 0x00003D6D
-	thumb_func_end sub_081D2F00
+	thumb_func_end GetTrainerHillUnkVal
 
 	thumb_func_start Struct_Unk81D38FC_ValidateChecksum
 Struct_Unk81D38FC_ValidateChecksum: @ 0x081D2F28
@@ -159,7 +159,7 @@ _081D2FFE:
 	ldrb r0, [r1]
 	mov r1, sb
 	strb r0, [r1]
-	bl sub_081D2F00
+	bl GetTrainerHillUnkVal
 	mov r1, sb
 	strb r0, [r1, #1]
 	mov r1, r8
@@ -390,17 +390,17 @@ ReadTrainerHillAndValidate: @ 0x081D31B4
 	bx r1
 	thumb_func_end ReadTrainerHillAndValidate
 
-	thumb_func_start unref_sub_81D3B54
-unref_sub_81D3B54: @ 0x081D31D4
+	thumb_func_start EReader_Send
+EReader_Send: @ 0x081D31D4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
 	adds r5, r1, #0
-	bl sub_081D3820
+	bl EReaderHelper_SaveRegsState
 	movs r7, #2
 	ldr r4, _081D3214
 _081D31E4:
-	bl sub_081D37F0
+	bl GetKeyInput
 	ldr r0, _081D3218
 	ldrh r1, [r0]
 	movs r0, #2
@@ -453,7 +453,7 @@ _081D3242:
 	ldr r2, _081D3264
 	mov r0, sp
 	bl CpuSet
-	bl sub_081D3874
+	bl EReaderHelper_RestoreRegsState
 	adds r0, r4, #0
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -462,18 +462,18 @@ _081D3242:
 	.align 2, 0
 _081D3260: .4byte 0x030012C0
 _081D3264: .4byte 0x05000006
-	thumb_func_end unref_sub_81D3B54
+	thumb_func_end EReader_Send
 
-	thumb_func_start unref_sub_81D3BE8
-unref_sub_81D3BE8: @ 0x081D3268
+	thumb_func_start EReader_Recv
+EReader_Recv: @ 0x081D3268
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
-	bl sub_081D3820
+	bl EReaderHelper_SaveRegsState
 	movs r6, #2
 	ldr r4, _081D32A8
 _081D3276:
-	bl sub_081D37F0
+	bl GetKeyInput
 	ldr r0, _081D32AC
 	ldrh r1, [r0]
 	movs r0, #2
@@ -526,7 +526,7 @@ _081D32D6:
 	ldr r2, _081D32F8
 	mov r0, sp
 	bl CpuSet
-	bl sub_081D3874
+	bl EReaderHelper_RestoreRegsState
 	adds r0, r4, #0
 	add sp, #4
 	pop {r4, r5, r6}
@@ -535,7 +535,7 @@ _081D32D6:
 	.align 2, 0
 _081D32F4: .4byte 0x030012C0
 _081D32F8: .4byte 0x05000006
-	thumb_func_end unref_sub_81D3BE8
+	thumb_func_end EReader_Recv
 
 	thumb_func_start CloseSerial
 CloseSerial: @ 0x081D32FC
@@ -568,8 +568,8 @@ _081D3334: .4byte 0x04000128
 _081D3338: .4byte 0x04000202
 	thumb_func_end CloseSerial
 
-	thumb_func_start sub_081D333C
-sub_081D333C: @ 0x081D333C
+	thumb_func_start OpenSerialMulti
+OpenSerialMulti: @ 0x081D333C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r5, _081D3394
@@ -622,10 +622,10 @@ _081D33A4: .4byte 0x04000128
 _081D33A8: .4byte 0x00004003
 _081D33AC: .4byte 0x030012C0
 _081D33B0: .4byte 0x05000006
-	thumb_func_end sub_081D333C
+	thumb_func_end OpenSerialMulti
 
-	thumb_func_start sub_081D33B4
-sub_081D33B4: @ 0x081D33B4
+	thumb_func_start OpenSerial32
+OpenSerial32: @ 0x081D33B4
 	ldr r0, _081D33DC
 	movs r3, #0
 	strh r3, [r0]
@@ -652,7 +652,7 @@ _081D33E0: .4byte 0x04000128
 _081D33E4: .4byte 0x030031E4
 _081D33E8: .4byte 0x030012DE
 _081D33EC: .4byte 0x030012E0
-	thumb_func_end sub_081D33B4
+	thumb_func_end OpenSerial32
 
 	thumb_func_start sub_081D33F0
 sub_081D33F0: @ 0x081D33F0
@@ -685,7 +685,7 @@ _081D3418: @ jump table
 	.4byte _081D3504 @ case 5
 	.4byte _081D353C @ case 6
 _081D3434:
-	bl sub_081D333C
+	bl OpenSerialMulti
 	ldr r1, _081D3444
 	movs r0, #1
 	strb r0, [r1, #2]
@@ -695,7 +695,7 @@ _081D3434:
 _081D3444: .4byte 0x030012C0
 _081D3448:
 	adds r0, r2, #0
-	bl sub_081D3568
+	bl DetermineSendRecvState
 	lsls r0, r0, #0x10
 	cmp r0, #0
 	beq _081D3458
@@ -711,11 +711,11 @@ _081D3462:
 	.align 2, 0
 _081D3464: .4byte 0x030031E4
 _081D3468:
-	bl sub_081D33B4
+	bl OpenSerial32
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl sub_081D359C
+	bl SetUpTransferManager
 	ldr r1, _081D3490
 	movs r0, #3
 	strb r0, [r1, #1]
@@ -779,7 +779,7 @@ _081D34E4:
 	.align 2, 0
 _081D34F0: .4byte 0x030012C0
 _081D34F4:
-	bl sub_081D333C
+	bl OpenSerialMulti
 	ldr r1, _081D3500
 	movs r0, #5
 	strb r0, [r1, #1]
@@ -839,8 +839,8 @@ _081D354C:
 _081D3564: .4byte 0x030012C0
 	thumb_func_end sub_081D33F0
 
-	thumb_func_start sub_081D3568
-sub_081D3568: @ 0x081D3568
+	thumb_func_start DetermineSendRecvState
+DetermineSendRecvState: @ 0x081D3568
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -867,10 +867,10 @@ _081D3590:
 	bx r1
 	.align 2, 0
 _081D3598: .4byte 0x030012C0
-	thumb_func_end sub_081D3568
+	thumb_func_end DetermineSendRecvState
 
-	thumb_func_start sub_081D359C
-sub_081D359C: @ 0x081D359C
+	thumb_func_start SetUpTransferManager
+SetUpTransferManager: @ 0x081D359C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -906,7 +906,7 @@ _081D35DC:
 	bx r0
 	.align 2, 0
 _081D35E4: .4byte 0x04000128
-	thumb_func_end sub_081D359C
+	thumb_func_end SetUpTransferManager
 
 	thumb_func_start StartTm3
 StartTm3: @ 0x081D35E8
@@ -944,8 +944,8 @@ EReaderHelper_Timer3Callback: @ 0x081D361C
 	.align 2, 0
 	thumb_func_end EReaderHelper_Timer3Callback
 
-	thumb_func_start sub_081D362C
-sub_081D362C: @ 0x081D362C
+	thumb_func_start EReaderHelper_SerialCallback
+EReaderHelper_SerialCallback: @ 0x081D362C
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldr r2, _081D3644
@@ -1158,7 +1158,7 @@ _081D37AA:
 	.align 2, 0
 _081D37B4: .4byte 0x0400012A
 _081D37B8: .4byte 0x04000120
-	thumb_func_end sub_081D362C
+	thumb_func_end EReaderHelper_SerialCallback
 
 	thumb_func_start sub_081D37BC
 sub_081D37BC: @ 0x081D37BC
@@ -1191,8 +1191,8 @@ _081D37E8: .4byte 0x0400010C
 _081D37EC: .4byte 0x0000FDA7
 	thumb_func_end DisableTm3
 
-	thumb_func_start sub_081D37F0
-sub_081D37F0: @ 0x081D37F0
+	thumb_func_start GetKeyInput
+GetKeyInput: @ 0x081D37F0
 	push {r4, lr}
 	ldr r0, _081D3810
 	ldrh r0, [r0]
@@ -1214,10 +1214,10 @@ _081D3810: .4byte 0x04000130
 _081D3814: .4byte 0x000003FF
 _081D3818: .4byte 0x030012DA
 _081D381C: .4byte 0x030012D8
-	thumb_func_end sub_081D37F0
+	thumb_func_end GetKeyInput
 
-	thumb_func_start sub_081D3820
-sub_081D3820: @ 0x081D3820
+	thumb_func_start EReaderHelper_SaveRegsState
+EReaderHelper_SaveRegsState: @ 0x081D3820
 	ldr r1, _081D384C
 	ldr r0, _081D3850
 	ldrh r0, [r0]
@@ -1250,10 +1250,10 @@ _081D3864: .4byte 0x030012EA
 _081D3868: .4byte 0x04000128
 _081D386C: .4byte 0x030012EC
 _081D3870: .4byte 0x04000134
-	thumb_func_end sub_081D3820
+	thumb_func_end EReaderHelper_SaveRegsState
 
-	thumb_func_start sub_081D3874
-sub_081D3874: @ 0x081D3874
+	thumb_func_start EReaderHelper_RestoreRegsState
+EReaderHelper_RestoreRegsState: @ 0x081D3874
 	ldr r1, _081D38A0
 	ldr r0, _081D38A4
 	ldrh r0, [r0]
@@ -1282,7 +1282,7 @@ _081D38A8: .4byte 0x030012E6
 _081D38AC: .4byte 0x030012E8
 _081D38B0: .4byte 0x030012EA
 _081D38B4: .4byte 0x030012EC
-	thumb_func_end sub_081D3874
+	thumb_func_end EReaderHelper_RestoreRegsState
 
 	thumb_func_start sub_081D38B8
 sub_081D38B8: @ 0x081D38B8

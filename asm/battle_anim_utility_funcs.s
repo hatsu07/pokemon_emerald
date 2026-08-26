@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_08116E70
-sub_08116E70: @ 0x08116E70
+	thumb_func_start AnimTask_BlendBattleAnimPal
+AnimTask_BlendBattleAnimPal: @ 0x08116E70
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -35,10 +35,10 @@ sub_08116E70: @ 0x08116E70
 	bx r0
 	.align 2, 0
 _08116EB0: .4byte 0x020380BE
-	thumb_func_end sub_08116E70
+	thumb_func_end AnimTask_BlendBattleAnimPal
 
-	thumb_func_start sub_08116EB4
-sub_08116EB4: @ 0x08116EB4
+	thumb_func_start AnimTask_BlendBattleAnimPalExclude
+AnimTask_BlendBattleAnimPalExclude: @ 0x08116EB4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -161,7 +161,7 @@ _08116F8C:
 	bx r0
 	.align 2, 0
 _08116FA8: .4byte 0x020380D7
-	thumb_func_end sub_08116EB4
+	thumb_func_end AnimTask_BlendBattleAnimPalExclude
 
 	thumb_func_start AnimTask_SetCamouflageBlend
 AnimTask_SetCamouflageBlend: @ 0x08116FAC
@@ -845,7 +845,7 @@ _081174FC:
 	ldrb r0, [r0]
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080A8290
+	bl CreateInvisibleSpriteCopy
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
 	lsrs r5, r5, #0x18
@@ -1346,7 +1346,7 @@ StatsChangeAnimation_Step2: @ 0x0811793C
 	adds r1, r0, r6
 	ldrb r1, [r1]
 	ldrh r2, [r2, #0x14]
-	bl sub_080A8290
+	bl CreateInvisibleSpriteCopy
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
 	ldr r2, [r4]
@@ -1358,7 +1358,7 @@ StatsChangeAnimation_Step2: @ 0x0811793C
 	adds r1, r0, r6
 	ldrb r1, [r1]
 	ldrh r2, [r2, #0x14]
-	bl sub_080A8290
+	bl CreateInvisibleSpriteCopy
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	mov r8, r0
@@ -2442,7 +2442,7 @@ _081181F2:
 	ldrb r1, [r0]
 	adds r0, r7, #0
 	adds r2, r4, #0
-	bl sub_080A8290
+	bl CreateInvisibleSpriteCopy
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
 	mov r0, r8
@@ -2452,7 +2452,7 @@ _081181F2:
 	ldrb r1, [r0]
 	adds r0, r6, #0
 	adds r2, r4, #0
-	bl sub_080A8290
+	bl CreateInvisibleSpriteCopy
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	str r0, [sp, #0x20]
@@ -3134,8 +3134,8 @@ _0811874C:
 _0811875C: .4byte 0x020380BE
 	thumb_func_end AnimTask_IsTargetSameSide
 
-	thumb_func_start sub_08118760
-sub_08118760: @ 0x08118760
+	thumb_func_start AnimTask_SetAnimTargetToBattlerTarget
+AnimTask_SetAnimTargetToBattlerTarget: @ 0x08118760
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3149,10 +3149,10 @@ sub_08118760: @ 0x08118760
 	.align 2, 0
 _08118778: .4byte 0x020380D7
 _0811877C: .4byte 0x02023EB0
-	thumb_func_end sub_08118760
+	thumb_func_end AnimTask_SetAnimTargetToBattlerTarget
 
-	thumb_func_start sub_08118780
-sub_08118780: @ 0x08118780
+	thumb_func_start AnimTask_SetAnimAttackerAndTargetForEffectAtk
+AnimTask_SetAnimAttackerAndTargetForEffectAtk: @ 0x08118780
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3172,10 +3172,10 @@ _081187A0: .4byte 0x020380D6
 _081187A4: .4byte 0x02023EAF
 _081187A8: .4byte 0x020380D7
 _081187AC: .4byte 0x02023EB2
-	thumb_func_end sub_08118780
+	thumb_func_end AnimTask_SetAnimAttackerAndTargetForEffectAtk
 
-	thumb_func_start sub_081187B0
-sub_081187B0: @ 0x081187B0
+	thumb_func_start AnimTask_SetAttackerInvisibleWaitForSignal
+AnimTask_SetAttackerInvisibleWaitForSignal: @ 0x081187B0
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3227,7 +3227,7 @@ _08118810: .4byte 0x02024174
 _08118814: .4byte 0x020380D6
 _08118818: .4byte 0x08118821
 _0811881C: .4byte 0x0203809E
-	thumb_func_end sub_081187B0
+	thumb_func_end AnimTask_SetAttackerInvisibleWaitForSignal
 
 	thumb_func_start sub_08118820
 sub_08118820: @ 0x08118820

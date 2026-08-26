@@ -126,7 +126,7 @@ gStorageSystemMenu_Gfx:
 	.if (. - gStorageSystemMenu_Gfx) != 0x6C0
 	.error "gStorageSystemMenu_Gfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x0854C65C: pokemon_storage_system.s: sub_080C9F68
+	@ pret/pokeemerald-jp direct xref for 0x0854C65C: pokemon_storage_system.s: InitSupplementalTilemaps
 .globl gStorageSystemPartyMenu_Tilemap
 gStorageSystemPartyMenu_Tilemap: @ 0x0854C65C
 	@ confirmed GBA LZ77 stream: compressed=0xAF, decompressed=0x210
@@ -135,7 +135,7 @@ gStorageSystemPartyMenu_Tilemap: @ 0x0854C65C
 	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/pokemon_storage/party_menu_rom_exact.tilemap.lz"
 	.byte 0x00
-	@ pret/pokeemerald-jp direct xref for 0x0854C70C: pokemon_storage_system.s: sub_080C9F68
+	@ pret/pokeemerald-jp direct xref for 0x0854C70C: pokemon_storage_system.s: InitSupplementalTilemaps
 	.globl sPokemonStorageCloseBoxButton_Tilemap
 sPokemonStorageCloseBoxButton_Tilemap: @ 0x0854C70C
 	@ Close Box button 6x6 tilemap (36 u16 entries).
@@ -691,7 +691,7 @@ sWallpaperTilemap_Plain: @ 0x085515DC
 	.byte 0x22, 0xC4, 0x22, 0xC4, 0x22, 0xC4, 0x22, 0xC5, 0x22, 0xC8, 0x22, 0xC9, 0x22, 0xC9, 0x22, 0xC9
 	.byte 0x22, 0xC9, 0x22, 0xC9, 0x22, 0xC9, 0x22, 0xC9, 0x22, 0xC9, 0x22, 0xC9, 0x22, 0xC9, 0x22, 0xCA
 	.byte 0x22
-	@ pret/pokeemerald-jp direct xref for 0x08551824: pokemon_storage_system.s: sub_080CC3C4, sub_080CC57C, CycleBoxTitleColor
+	@ pret/pokeemerald-jp direct xref for 0x08551824: pokemon_storage_system.s: InitBoxTitle, CreateIncomingBoxTitle, CycleBoxTitleColor
 	@ Shadow/text colors for each wallpaper's box title.
 	@ 0x1CE7 = RGB(7,7,7), 0x7FFF = white.
 	.set STORAGE_BOX_TITLE_SHADOW_COLOR, 0x1CE7

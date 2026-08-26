@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x085CCDFB: pokemon_jump.s: sub_0802D884
+	@ pret/pokeemerald-jp direct xref for 0x085CCDFB: pokemon_jump.s: PrintScoreSuffixes
 	.globl gPokemonJumpData_085CCDFB
 gPokemonJumpData_085CCDFB: @ 0x085CCDFB
 	@ analyzed canonical ROM range 0x085CCDFB-0x085CCDFD

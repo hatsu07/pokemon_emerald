@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_081D43D0
-sub_081D43D0: @ 0x081D43D0
+	thumb_func_start EReader_Load
+EReader_Load: @ 0x081D43D0
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -23,7 +23,7 @@ sub_081D43D0: @ 0x081D43D0
 	str r0, [r1, #4]
 	ldr r0, _081D4430
 	str r0, [r1, #8]
-	bl sub_081D3820
+	bl EReaderHelper_SaveRegsState
 	bl sub_081D38B8
 	ldr r2, _081D4434
 	ldrh r0, [r2]
@@ -50,7 +50,7 @@ _081D4428: .4byte 0x030027B0
 _081D442C: .4byte 0x081D362D
 _081D4430: .4byte 0x081D361D
 _081D4434: .4byte 0x04000200
-	thumb_func_end sub_081D43D0
+	thumb_func_end EReader_Load
 
 	thumb_func_start EReader_Reset
 EReader_Reset: @ 0x081D4438
@@ -63,7 +63,7 @@ EReader_Reset: @ 0x081D4438
 	movs r0, #0
 	strh r0, [r4]
 	bl sub_081D38B8
-	bl sub_081D3874
+	bl EReaderHelper_RestoreRegsState
 	bl RestoreSerialTimer3IntrHandlers
 	mov r0, sp
 	ldrh r0, [r0]
@@ -76,8 +76,8 @@ EReader_Reset: @ 0x081D4438
 _081D4464: .4byte 0x04000208
 	thumb_func_end EReader_Reset
 
-	thumb_func_start sub_081D4468
-sub_081D4468: @ 0x081D4468
+	thumb_func_start EReader_Transfer
+EReader_Transfer: @ 0x081D4468
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -115,10 +115,10 @@ _081D449C:
 	bx r1
 	.align 2, 0
 _081D44AC: .4byte 0x030031E4
-	thumb_func_end sub_081D4468
+	thumb_func_end EReader_Transfer
 
-	thumb_func_start sub_081D44B0
-sub_081D44B0: @ 0x081D44B0
+	thumb_func_start OpenEReaderLink
+OpenEReaderLink: @ 0x081D44B0
 	push {lr}
 	ldr r0, _081D44D4
 	movs r2, #0x80
@@ -138,10 +138,10 @@ sub_081D44B0: @ 0x081D44B0
 _081D44D4: .4byte 0x0201C000
 _081D44D8: .4byte 0x0202267E
 _081D44DC: .4byte 0x00005503
-	thumb_func_end sub_081D44B0
+	thumb_func_end OpenEReaderLink
 
-	thumb_func_start sub_081D44E0
-sub_081D44E0: @ 0x081D44E0
+	thumb_func_start ValidateEReaderConnection
+ValidateEReaderConnection: @ 0x081D44E0
 	push {lr}
 	sub sp, #0xc
 	mov r1, sp
@@ -188,7 +188,7 @@ _081D453A:
 	add sp, #0xc
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D44E0
+	thumb_func_end ValidateEReaderConnection
 
 	thumb_func_start IsChildConnected
 IsChildConnected: @ 0x081D4540
@@ -212,8 +212,8 @@ _081D455E:
 	.align 2, 0
 	thumb_func_end IsChildConnected
 
-	thumb_func_start sub_081D4564
-sub_081D4564: @ 0x081D4564
+	thumb_func_start TryReceiveCard
+TryReceiveCard: @ 0x081D4564
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -363,7 +363,7 @@ _081D468E:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D4564
+	thumb_func_end TryReceiveCard
 
 	thumb_func_start task_add_00_ereader
 task_add_00_ereader: @ 0x081D4694
@@ -498,7 +498,7 @@ _081D47AC:
 	.align 2, 0
 _081D47B4: .4byte 0x085CCEEC
 _081D47B8:
-	bl sub_081D44B0
+	bl OpenEReaderLink
 	adds r0, r4, #0
 	bl sub_081D46DC
 	movs r0, #2
@@ -548,7 +548,7 @@ _081D4818:
 	bl UpdateTimer
 	cmp r0, #0
 	beq _081D482E
-	bl sub_081D44B0
+	bl OpenEReaderLink
 	movs r0, #6
 	strb r0, [r4, #8]
 	b _081D4B0A
@@ -596,7 +596,7 @@ _081D4874:
 	strb r0, [r4, #8]
 	b _081D4B0A
 _081D4890:
-	bl sub_081D44E0
+	bl ValidateEReaderConnection
 	cmp r0, #0
 	beq _081D48AE
 	movs r0, #5
@@ -616,7 +616,7 @@ _081D48AE:
 	b _081D4B0A
 _081D48BC:
 	bl CloseLink
-	bl sub_081D44B0
+	bl OpenEReaderLink
 	adds r0, r4, #0
 	bl sub_081D46DC
 	b _081D4B0A
@@ -641,7 +641,7 @@ _081D48E8:
 	ldr r1, _081D4908
 	ldr r2, _081D490C
 	subs r1, r1, r2
-	bl sub_081D43D0
+	bl EReader_Load
 	movs r0, #9
 	strb r0, [r4, #8]
 	b _081D4B0A
@@ -652,7 +652,7 @@ _081D4908: .4byte gMultiBootProgram_EReader_End
 _081D490C: .4byte gMultiBootProgram_EReader_Start
 _081D4910:
 	ldr r0, _081D4928
-	bl sub_081D4468
+	bl EReader_Transfer
 	strb r0, [r4, #0xe]
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -699,7 +699,7 @@ _081D496C:
 	strb r0, [r4, #8]
 	b _081D4B0A
 _081D4972:
-	bl sub_081D44B0
+	bl OpenEReaderLink
 	ldr r0, _081D4984
 	bl AddTextPrinterToWindow1
 _081D497C:
@@ -712,7 +712,7 @@ _081D4988:
 	adds r0, r4, #0
 	adds r0, #9
 	adds r1, r4, #0
-	bl sub_081D4564
+	bl TryReceiveCard
 	cmp r0, #5
 	bls _081D4998
 	b _081D4B0A

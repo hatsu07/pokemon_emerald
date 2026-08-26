@@ -327,8 +327,8 @@ _08159518: .4byte 0x02023D08
 _0815951C: .4byte 0x08007141
 	thumb_func_end CompleteWhenChosePokeblock
 
-	thumb_func_start sub_08159520
-sub_08159520: @ 0x08159520
+	thumb_func_start SafariSetBattleEndCallbacks
+SafariSetBattleEndCallbacks: @ 0x08159520
 	push {lr}
 	ldr r0, _08159550
 	ldrb r1, [r0, #7]
@@ -357,7 +357,7 @@ _08159550: .4byte 0x02037C74
 _08159554: .4byte 0x03002360
 _08159558: .4byte 0x00000439
 _0815955C: .4byte 0x03005A60
-	thumb_func_end sub_08159520
+	thumb_func_end SafariSetBattleEndCallbacks
 
 	thumb_func_start CompleteOnSpecialAnimDone
 CompleteOnSpecialAnimDone: @ 0x08159560

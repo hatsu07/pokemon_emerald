@@ -240,7 +240,7 @@ gText_Rom_5CA9EC: @ 0x085CA9EC
 	.endif
 .elseif .L__inc_fragment_select_6974679d7573 == 6
 
-	@ asm/field_specials.s:8549 sub_0813BE68
+	@ asm/field_specials.s:8549 BufferFanClubTrainerName_
 	.globl gText_Rom_5CA9F0
 gText_Rom_5CA9F0: @ 0x085CA9F0
 	.string "ナギ{EOS}"

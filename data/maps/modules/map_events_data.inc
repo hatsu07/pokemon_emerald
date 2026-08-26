@@ -13020,11 +13020,11 @@ sAnims_FlickeringOrb: @ 0x0851753C
 
 .globl sFlickeringOrbSpriteTemplate
 sFlickeringOrbSpriteTemplate: @ 0x08517540
-    semantic_sprite_template JP_ANIM_TAG_ORB, JP_ANIM_TAG_ORB, sOamData_AffineOff_ObjNormal_16x16, sAnims_FlickeringOrb, 0, gDummySpriteAffineAnimTable, sub_080A83B4
+    semantic_sprite_template JP_ANIM_TAG_ORB, JP_ANIM_TAG_ORB, sOamData_AffineOff_ObjNormal_16x16, sAnims_FlickeringOrb, 0, gDummySpriteAffineAnimTable, AnimTranslateLinearAndFlicker
 
 .globl sFlickeringOrbFlippedSpriteTemplate
 sFlickeringOrbFlippedSpriteTemplate: @ 0x08517558
-    semantic_sprite_template JP_ANIM_TAG_ORB, JP_ANIM_TAG_ORB, sOamData_AffineOff_ObjNormal_16x16, sAnims_FlickeringOrb, 0, gDummySpriteAffineAnimTable, sub_080A8334
+    semantic_sprite_template JP_ANIM_TAG_ORB, JP_ANIM_TAG_ORB, sOamData_AffineOff_ObjNormal_16x16, sAnims_FlickeringOrb, 0, gDummySpriteAffineAnimTable, AnimTranslateLinearAndFlicker_Flipped
 
 .globl sAnim_WeatherBallNormal
 sAnim_WeatherBallNormal: @ 0x08517570
@@ -13037,7 +13037,7 @@ sAnims_WeatherBallNormal: @ 0x08517578
 
 .globl gWeatherBallUpSpriteTemplate
 gWeatherBallUpSpriteTemplate: @ 0x0851757C
-    semantic_sprite_template JP_ANIM_TAG_WEATHER_BALL, JP_ANIM_TAG_WEATHER_BALL, sOamData_AffineOff_ObjNormal_32x32, sAnims_WeatherBallNormal, 0, gDummySpriteAffineAnimTable, sub_080A86F8
+    semantic_sprite_template JP_ANIM_TAG_WEATHER_BALL, JP_ANIM_TAG_WEATHER_BALL, sOamData_AffineOff_ObjNormal_32x32, sAnims_WeatherBallNormal, 0, gDummySpriteAffineAnimTable, AnimWeatherBallUp
 
 .globl gWeatherBallNormalDownSpriteTemplate
 gWeatherBallNormalDownSpriteTemplate: @ 0x08517594
@@ -13058,11 +13058,11 @@ sAnims_SpinningSparkle: @ 0x085175C4
 
 .globl gSpinningSparkleSpriteTemplate
 gSpinningSparkleSpriteTemplate: @ 0x085175C8
-    semantic_sprite_template JP_ANIM_TAG_SPARKLE_4, JP_ANIM_TAG_SPARKLE_4, sOamData_AffineOff_ObjNormal_32x32, sAnims_SpinningSparkle, 0, gDummySpriteAffineAnimTable, sub_080A842C
+    semantic_sprite_template JP_ANIM_TAG_SPARKLE_4, JP_ANIM_TAG_SPARKLE_4, sOamData_AffineOff_ObjNormal_32x32, sAnims_SpinningSparkle, 0, gDummySpriteAffineAnimTable, AnimSpinningSparkle
 
 .globl sFlickeringFootSpriteTemplate
 sFlickeringFootSpriteTemplate: @ 0x085175E0
-    semantic_sprite_template JP_ANIM_TAG_MONSTER_FOOT, JP_ANIM_TAG_MONSTER_FOOT, sOamData_AffineOff_ObjNormal_32x32, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_080A83B4
+    semantic_sprite_template JP_ANIM_TAG_MONSTER_FOOT, JP_ANIM_TAG_MONSTER_FOOT, sOamData_AffineOff_ObjNormal_32x32, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimTranslateLinearAndFlicker
 
 .globl sAnim_FlickeringImpact_0
 sAnim_FlickeringImpact_0: @ 0x085175F8
@@ -13087,7 +13087,7 @@ sAnims_FlickeringImpact: @ 0x08517610
 
 .globl sFlickeringImpactSpriteTemplate
 sFlickeringImpactSpriteTemplate: @ 0x0851761C
-    semantic_sprite_template JP_ANIM_TAG_IMPACT, JP_ANIM_TAG_IMPACT, sOamData_AffineOff_ObjNormal_32x32, sAnims_FlickeringImpact, 0, gDummySpriteAffineAnimTable, sub_080A83B4
+    semantic_sprite_template JP_ANIM_TAG_IMPACT, JP_ANIM_TAG_IMPACT, sOamData_AffineOff_ObjNormal_32x32, sAnims_FlickeringImpact, 0, gDummySpriteAffineAnimTable, AnimTranslateLinearAndFlicker
 
 .globl sAnim_FlickeringShrinkOrb
 sAnim_FlickeringShrinkOrb: @ 0x08517634
@@ -13110,7 +13110,7 @@ sAffineAnims_FlickeringShrinkOrb: @ 0x08517658
 
 .globl sFlickeringShrinkOrbSpriteTemplate
 sFlickeringShrinkOrbSpriteTemplate: @ 0x0851765C
-    semantic_sprite_template JP_ANIM_TAG_ORB, JP_ANIM_TAG_ORB, sOamData_AffineDouble_ObjNormal_16x16, sAnims_FlickeringShrinkOrb, 0, sAffineAnims_FlickeringShrinkOrb, sub_080A8334
+    semantic_sprite_template JP_ANIM_TAG_ORB, JP_ANIM_TAG_ORB, sOamData_AffineDouble_ObjNormal_16x16, sAnims_FlickeringShrinkOrb, 0, sAffineAnims_FlickeringShrinkOrb, AnimTranslateLinearAndFlicker_Flipped
 
 .globl sText_BattleAnimTaskOver
 sText_BattleAnimTaskOver: @ 0x08517674

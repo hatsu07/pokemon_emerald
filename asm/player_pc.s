@@ -366,7 +366,7 @@ _0816AEF0:
 	adds r0, r4, #0
 	bl ItemStorage_SetItemAndMailCount
 	ldrb r0, [r5, #5]
-	bl sub_081D1340
+	bl MailboxMenu_Alloc
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -1226,7 +1226,7 @@ Mailbox_ReturnToPlayerPC: @ 0x0816B5A4
 	bl DestroyListMenuTask
 	movs r0, #0
 	bl ScheduleBgCopyTilemapToVram
-	bl sub_081D1508
+	bl MailboxMenu_Free
 	adds r0, r5, #0
 	bl ReshowPlayerPC
 	pop {r4, r5}
@@ -1372,7 +1372,7 @@ Mailbox_FadeAndReadMail: @ 0x0816B6E4
 	ands r0, r1
 	cmp r0, #0
 	bne _0816B726
-	bl sub_081D1508
+	bl MailboxMenu_Free
 	bl CleanupOverworldWindowsAndTilemaps
 	ldr r2, _0816B730
 	ldr r1, _0816B734
@@ -1431,7 +1431,7 @@ pal_fill_for_maplights_or_black: @ 0x0816B760
 	lsrs r4, r0, #0x18
 	ldr r0, _0816B790
 	ldrb r0, [r0, #5]
-	bl sub_081D1340
+	bl MailboxMenu_Alloc
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -1673,7 +1673,7 @@ Mailbox_DoGiveMailPokeMenu: @ 0x0816B938
 	ands r0, r1
 	cmp r0, #0
 	bne _0816B95C
-	bl sub_081D1508
+	bl MailboxMenu_Free
 	bl CleanupOverworldWindowsAndTilemaps
 	bl ChooseMonToGiveMailFromMailbox
 	adds r0, r4, #0
@@ -1734,7 +1734,7 @@ _0816B9BE:
 	bl LoadMessageBoxAndBorderGfx
 	ldr r0, _0816B9E4
 	ldrb r0, [r0, #5]
-	bl sub_081D1340
+	bl MailboxMenu_Alloc
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -2074,7 +2074,7 @@ _0816BC6C:
 	bl ItemStorage_DrawItemIcon
 _0816BC72:
 	adds r0, r4, #0
-	bl sub_0816BD24
+	bl ItemStorage_PrintDescription
 _0816BC78:
 	pop {r4}
 	pop {r0}
@@ -2159,8 +2159,8 @@ _0816BD1C: .4byte 0x02021C7C
 _0816BD20: .4byte 0x085C943C
 	thumb_func_end fish4_goto_x5_or_x6
 
-	thumb_func_start sub_0816BD24
-sub_0816BD24: @ 0x0816BD24
+	thumb_func_start ItemStorage_PrintDescription
+ItemStorage_PrintDescription: @ 0x0816BD24
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r1, r0, #0
@@ -2211,7 +2211,7 @@ _0816BD66:
 	bx r0
 	.align 2, 0
 _0816BD90: .4byte 0x0000FFFF
-	thumb_func_end sub_0816BD24
+	thumb_func_end ItemStorage_PrintDescription
 
 	thumb_func_start ItemStorage_StartScrollIndicator
 ItemStorage_StartScrollIndicator: @ 0x0816BD94
@@ -2788,7 +2788,7 @@ ItemStorage_GoBackToPlayerPCMenu_InitStorage: @ 0x0816C1EC
 	lsls r1, r1, #3
 	adds r0, r0, r1
 	movs r1, #7
-	bl sub_081223BC
+	bl DestroySwapLineSprites
 	bl ItemStorage_Free
 	movs r0, #0
 	movs r1, #0

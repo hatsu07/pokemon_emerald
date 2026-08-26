@@ -62,8 +62,8 @@ _0810AA5E:
 	.align 2, 0
 	thumb_func_end AnimLightning_Step
 
-	thumb_func_start sub_0810AA64
-sub_0810AA64: @ 0x0810AA64
+	thumb_func_start AnimUnusedSpinningFist
+AnimUnusedSpinningFist: @ 0x0810AA64
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0810AA84
@@ -96,7 +96,7 @@ _0810AA96:
 	.align 2, 0
 _0810AAA0: .4byte 0x020380BE
 _0810AAA4: .4byte 0x0810AAA9
-	thumb_func_end sub_0810AA64
+	thumb_func_end AnimUnusedSpinningFist
 
 	thumb_func_start AnimUnusedSpinningFist_Step
 AnimUnusedSpinningFist_Step: @ 0x0810AAA8
@@ -116,8 +116,8 @@ _0810AABE:
 	.align 2, 0
 	thumb_func_end AnimUnusedSpinningFist_Step
 
-	thumb_func_start sub_0810AAC4
-sub_0810AAC4: @ 0x0810AAC4
+	thumb_func_start AnimUnusedCirclingShock
+AnimUnusedCirclingShock: @ 0x0810AAC4
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _0810AB08
@@ -185,10 +185,10 @@ _0810AB28:
 _0810AB4C: .4byte 0x020380BE
 _0810AB50: .4byte 0x080A6015
 _0810AB54: .4byte 0x080A5BB5
-	thumb_func_end sub_0810AAC4
+	thumb_func_end AnimUnusedCirclingShock
 
-	thumb_func_start sub_0810AB58
-sub_0810AB58: @ 0x0810AB58
+	thumb_func_start AnimSparkElectricity
+AnimSparkElectricity: @ 0x0810AB58
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, _0810AB70
@@ -363,10 +363,10 @@ _0810ACAC: .4byte 0x082FA8CC
 _0810ACB0: .4byte 0x020380BE
 _0810ACB4: .4byte 0x02021B3C
 _0810ACB8: .4byte 0x0810EB19
-	thumb_func_end sub_0810AB58
+	thumb_func_end AnimSparkElectricity
 
-	thumb_func_start sub_0810ACBC
-sub_0810ACBC: @ 0x0810ACBC
+	thumb_func_start AnimZapCannonSpark
+AnimZapCannonSpark: @ 0x0810ACBC
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r1, #1
@@ -426,7 +426,7 @@ _0810AD34: .4byte 0x020380D7
 _0810AD38: .4byte 0x000003FF
 _0810AD3C: .4byte 0xFFFFFC00
 _0810AD40: .4byte 0x0810AD45
-	thumb_func_end sub_0810ACBC
+	thumb_func_end AnimZapCannonSpark
 
 	thumb_func_start AnimZapCannonSpark_Step
 AnimZapCannonSpark_Step: @ 0x0810AD44
@@ -534,8 +534,8 @@ _0810AE06:
 	.align 2, 0
 	thumb_func_end AnimThunderboltOrb_Step
 
-	thumb_func_start sub_0810AE0C
-sub_0810AE0C: @ 0x0810AE0C
+	thumb_func_start AnimThunderboltOrb
+AnimThunderboltOrb: @ 0x0810AE0C
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	bl IsContest
@@ -586,10 +586,10 @@ _0810AE30:
 _0810AE6C: .4byte 0x020380D7
 _0810AE70: .4byte 0x020380BE
 _0810AE74: .4byte 0x0810ADBD
-	thumb_func_end sub_0810AE0C
+	thumb_func_end AnimThunderboltOrb
 
-	thumb_func_start sub_0810AE78
-sub_0810AE78: @ 0x0810AE78
+	thumb_func_start AnimSparkElectricityFlashing
+AnimSparkElectricityFlashing: @ 0x0810AE78
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r1, _0810AE94
@@ -681,7 +681,7 @@ _0810AF2C: .4byte 0x00007FFF
 _0810AF30: .4byte 0x000003FF
 _0810AF34: .4byte 0xFFFFFC00
 _0810AF38: .4byte 0x0810AF3D
-	thumb_func_end sub_0810AE78
+	thumb_func_end AnimSparkElectricityFlashing
 
 	thumb_func_start AnimSparkElectricityFlashing_Step
 AnimSparkElectricityFlashing_Step: @ 0x0810AF3C
@@ -741,8 +741,8 @@ _0810AFA4:
 	.align 2, 0
 	thumb_func_end AnimSparkElectricityFlashing_Step
 
-	thumb_func_start sub_0810AFAC
-sub_0810AFAC: @ 0x0810AFAC
+	thumb_func_start AnimElectricity
+AnimElectricity: @ 0x0810AFAC
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #0
@@ -803,10 +803,10 @@ _0810B006:
 _0810B020: .4byte 0x020380BE
 _0810B024: .4byte 0x080A5D79
 _0810B028: .4byte 0x080A34C5
-	thumb_func_end sub_0810AFAC
+	thumb_func_end AnimElectricity
 
-	thumb_func_start sub_0810B02C
-sub_0810B02C: @ 0x0810B02C
+	thumb_func_start AnimTask_ElectricBolt
+AnimTask_ElectricBolt: @ 0x0810B02C
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -846,10 +846,10 @@ _0810B074: .4byte 0x020380D7
 _0810B078: .4byte 0x03005B60
 _0810B07C: .4byte 0x020380BE
 _0810B080: .4byte 0x0810B085
-	thumb_func_end sub_0810B02C
+	thumb_func_end AnimTask_ElectricBolt
 
-	thumb_func_start sub_0810B084
-sub_0810B084: @ 0x0810B084
+	thumb_func_start AnimTask_ElectricBolt_Step
+AnimTask_ElectricBolt_Step: @ 0x0810B084
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1056,7 +1056,7 @@ _0810B21C: .4byte 0x020205AC
 _0810B220: .4byte 0x000003FF
 _0810B224: .4byte 0xFFFFFC00
 _0810B228: .4byte 0x03005B60
-	thumb_func_end sub_0810B084
+	thumb_func_end AnimTask_ElectricBolt_Step
 
 	thumb_func_start AnimElectricBoltSegment
 AnimElectricBoltSegment: @ 0x0810B22C
@@ -1104,8 +1104,8 @@ _0810B276:
 	.align 2, 0
 	thumb_func_end AnimElectricBoltSegment
 
-	thumb_func_start sub_0810B27C
-sub_0810B27C: @ 0x0810B27C
+	thumb_func_start AnimThunderWave
+AnimThunderWave: @ 0x0810B27C
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldr r0, _0810B2E4
@@ -1165,7 +1165,7 @@ _0810B2F0: .4byte 0x000003FF
 _0810B2F4: .4byte 0xFFFFFC00
 _0810B2F8: .4byte 0x0203809E
 _0810B2FC: .4byte 0x0810B301
-	thumb_func_end sub_0810B27C
+	thumb_func_end AnimThunderWave
 
 	thumb_func_start AnimThunderWave_Step
 AnimThunderWave_Step: @ 0x0810B300
@@ -1210,8 +1210,8 @@ _0810B348:
 	bx r0
 	thumb_func_end AnimThunderWave_Step
 
-	thumb_func_start sub_0810B34C
-sub_0810B34C: @ 0x0810B34C
+	thumb_func_start AnimTask_ElectricChargingParticles
+AnimTask_ElectricChargingParticles: @ 0x0810B34C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1268,10 +1268,10 @@ _0810B37A:
 _0810B3BC: .4byte 0x020380D7
 _0810B3C0: .4byte 0x020380BE
 _0810B3C4: .4byte 0x0810B3C9
-	thumb_func_end sub_0810B34C
+	thumb_func_end AnimTask_ElectricChargingParticles
 
-	thumb_func_start sub_0810B3C8
-sub_0810B3C8: @ 0x0810B3C8
+	thumb_func_start AnimTask_ElectricChargingParticles_Step
+AnimTask_ElectricChargingParticles_Step: @ 0x0810B3C8
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -1405,10 +1405,10 @@ _0810B4D6:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0810B3C8
+	thumb_func_end AnimTask_ElectricChargingParticles_Step
 
-	thumb_func_start sub_0810B4DC
-sub_0810B4DC: @ 0x0810B4DC
+	thumb_func_start AnimElectricChargingParticles_Step
+AnimElectricChargingParticles_Step: @ 0x0810B4DC
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimTranslateLinear
@@ -1433,7 +1433,7 @@ _0810B504:
 	bx r0
 	.align 2, 0
 _0810B50C: .4byte 0x03005B60
-	thumb_func_end sub_0810B4DC
+	thumb_func_end AnimElectricChargingParticles_Step
 
 	thumb_func_start AnimElectricChargingParticles
 AnimElectricChargingParticles: @ 0x0810B510
@@ -1589,8 +1589,8 @@ _0810B640: .4byte 0x020380D6
 _0810B644: .4byte 0x0810B649
 	thumb_func_end AnimVoltTackleOrbSlide
 
-	thumb_func_start sub_0810B648
-sub_0810B648: @ 0x0810B648
+	thumb_func_start AnimVoltTackleOrbSlide_Step
+AnimVoltTackleOrbSlide_Step: @ 0x0810B648
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -1642,10 +1642,10 @@ _0810B6A0:
 	bx r0
 	.align 2, 0
 _0810B6A8: .4byte 0x020205AC
-	thumb_func_end sub_0810B648
+	thumb_func_end AnimVoltTackleOrbSlide_Step
 
-	thumb_func_start sub_0810B6AC
-sub_0810B6AC: @ 0x0810B6AC
+	thumb_func_start AnimTask_VoltTackleAttackerReappear
+AnimTask_VoltTackleAttackerReappear: @ 0x0810B6AC
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1830,10 +1830,10 @@ _0810B810:
 	bx r0
 	.align 2, 0
 _0810B818: .4byte 0x020205AC
-	thumb_func_end sub_0810B6AC
+	thumb_func_end AnimTask_VoltTackleAttackerReappear
 
-	thumb_func_start sub_0810B81C
-sub_0810B81C: @ 0x0810B81C
+	thumb_func_start AnimTask_VoltTackleBolt
+AnimTask_VoltTackleBolt: @ 0x0810B81C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2008,13 +2008,13 @@ _0810B95C:
 	strh r0, [r5, #0xc]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0810B9A4
+	bl CreateVoltTackleBolt
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0810B988
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0810B9A4
+	bl CreateVoltTackleBolt
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0810B99E
@@ -2034,10 +2034,10 @@ _0810B99E:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0810B81C
+	thumb_func_end AnimTask_VoltTackleBolt
 
-	thumb_func_start sub_0810B9A4
-sub_0810B9A4: @ 0x0810B9A4
+	thumb_func_start CreateVoltTackleBolt
+CreateVoltTackleBolt: @ 0x0810B9A4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x18
@@ -2121,7 +2121,7 @@ _0810BA3A:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0810B9A4
+	thumb_func_end CreateVoltTackleBolt
 
 	thumb_func_start AnimVoltTackleBolt
 AnimVoltTackleBolt: @ 0x0810BA40
@@ -2214,8 +2214,8 @@ _0810BAE4:
 	.align 2, 0
 	thumb_func_end AnimGrowingShockWaveOrb
 
-	thumb_func_start sub_0810BAEC
-sub_0810BAEC: @ 0x0810BAEC
+	thumb_func_start AnimTask_ShockWaveProgressingBolt
+AnimTask_ShockWaveProgressingBolt: @ 0x0810BAEC
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -2319,7 +2319,7 @@ _0810BBBC:
 	strh r0, [r5, #0xa]
 	adds r0, r5, #0
 	adds r1, r2, #0
-	bl sub_0810BC80
+	bl CreateShockWaveBoltSprite
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0810BBEC
@@ -2417,10 +2417,10 @@ _0810BC78:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0810BAEC
+	thumb_func_end AnimTask_ShockWaveProgressingBolt
 
-	thumb_func_start sub_0810BC80
-sub_0810BC80: @ 0x0810BC80
+	thumb_func_start CreateShockWaveBoltSprite
+CreateShockWaveBoltSprite: @ 0x0810BC80
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x18
@@ -2541,7 +2541,7 @@ _0810BD64:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0810BC80
+	thumb_func_end CreateShockWaveBoltSprite
 
 	thumb_func_start AnimShockWaveProgressingBolt
 AnimShockWaveProgressingBolt: @ 0x0810BD6C
@@ -2579,8 +2579,8 @@ _0810BDA2:
 _0810BDA8: .4byte 0x03005B60
 	thumb_func_end AnimShockWaveProgressingBolt
 
-	thumb_func_start sub_0810BDAC
-sub_0810BDAC: @ 0x0810BDAC
+	thumb_func_start AnimTask_ShockWaveLightning
+AnimTask_ShockWaveLightning: @ 0x0810BDAC
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -2655,7 +2655,7 @@ _0810BE28:
 	strh r0, [r5, #0xa]
 	adds r0, r5, #0
 	adds r1, r2, #0
-	bl sub_0810BE64
+	bl CreateShockWaveLightningSprite
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0810BE5E
@@ -2675,10 +2675,10 @@ _0810BE5E:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0810BDAC
+	thumb_func_end AnimTask_ShockWaveLightning
 
-	thumb_func_start sub_0810BE64
-sub_0810BE64: @ 0x0810BE64
+	thumb_func_start CreateShockWaveLightningSprite
+CreateShockWaveLightningSprite: @ 0x0810BE64
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x18
@@ -2735,7 +2735,7 @@ _0810BECE:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0810BE64
+	thumb_func_end CreateShockWaveLightningSprite
 
 	thumb_func_start sub_0810BED4
 sub_0810BED4: @ 0x0810BED4

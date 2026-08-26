@@ -4,22 +4,22 @@
 
 	.globl sBattleTowerFuncs
 sBattleTowerFuncs: @ 0x085BE8B0
-	.4byte sub_08161EA8
-	.4byte sub_08161F68
-	.4byte sub_08162008
+	.4byte InitTowerChallenge
+	.4byte GetTowerData
+	.4byte SetTowerData
 	.4byte ChooseNextBattleTowerTrainer
-	.4byte sub_081620D4
+	.4byte SetTowerBattleWon
 	.4byte AwardBattleTowerRibbons
 	.4byte SaveBattleTowerProgress
-	.4byte sub_0816383C
+	.4byte GetOpponentIntroSpeech
 	.4byte BattleTowerNop1
 	.4byte BattleTowerNop2
-	.4byte sub_081641C8
-	.4byte sub_08164718
-	.4byte sub_08164A54
-	.4byte sub_08164CAC
-	.4byte sub_08164CC4
-	.4byte sub_08164CE4
+	.4byte LoadMultiPartnerCandidatesData
+	.4byte ShowPartnerCandidateMessage
+	.4byte LoadLinkMultiOpponentsData
+	.4byte TowerTryCloseLink
+	.4byte SetMultiPartnerGfx
+	.4byte SetTowerInterviewData
 	.if (. - sBattleTowerFuncs) != 0x40
 	.error "sBattleTowerFuncs size mismatch"
 	.endif

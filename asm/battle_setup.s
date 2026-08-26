@@ -113,7 +113,7 @@ DoStandardWildBattle: @ 0x080AFFB8
 	push {r4, lr}
 	bl ScriptContext2_Enable
 	bl FreezeEventObjects
-	bl sub_0808B658
+	bl StopPlayerAvatar
 	ldr r1, _080B0018
 	ldr r0, _080B001C
 	str r0, [r1, #8]
@@ -159,7 +159,7 @@ BattleSetup_StartRoamerBattle: @ 0x080B0028
 	push {lr}
 	bl ScriptContext2_Enable
 	bl FreezeEventObjects
-	bl sub_0808B658
+	bl StopPlayerAvatar
 	ldr r1, _080B006C
 	ldr r0, _080B0070
 	str r0, [r1, #8]
@@ -191,7 +191,7 @@ DoSafariBattle: @ 0x080B0078
 	push {lr}
 	bl ScriptContext2_Enable
 	bl FreezeEventObjects
-	bl sub_0808B658
+	bl StopPlayerAvatar
 	ldr r1, _080B00A4
 	ldr r0, _080B00A8
 	str r0, [r1, #8]
@@ -216,7 +216,7 @@ DoBattlePikeWildBattle: @ 0x080B00B0
 	push {lr}
 	bl ScriptContext2_Enable
 	bl FreezeEventObjects
-	bl sub_0808B658
+	bl StopPlayerAvatar
 	ldr r1, _080B00F4
 	ldr r0, _080B00F8
 	str r0, [r1, #8]
@@ -268,7 +268,7 @@ DoBattlePyramidTrainerHillBattle: @ 0x080B0124
 	cmp r0, #0
 	beq _080B0142
 	movs r0, #0xa
-	bl sub_080B08F8
+	bl GetSpecialBattleTransition
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0
@@ -276,7 +276,7 @@ DoBattlePyramidTrainerHillBattle: @ 0x080B0124
 	b _080B0152
 _080B0142:
 	movs r0, #0xb
-	bl sub_080B08F8
+	bl GetSpecialBattleTransition
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0
@@ -1256,8 +1256,8 @@ _080B08EC:
 _080B08F4: .4byte gBattleSetupData_0852AB2C
 	thumb_func_end GetTrainerBattleTransition
 
-	thumb_func_start sub_080B08F8
-sub_080B08F8: @ 0x080B08F8
+	thumb_func_start GetSpecialBattleTransition
+GetSpecialBattleTransition: @ 0x080B08F8
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _080B0928
@@ -1401,7 +1401,7 @@ _080B0A14: .4byte 0x03005AF0
 _080B0A18: .4byte 0x00000CB2
 _080B0A1C: .4byte 0x00000CB4
 _080B0A20: .4byte gBattleSetupData_0852AB34
-	thumb_func_end sub_080B08F8
+	thumb_func_end GetSpecialBattleTransition
 
 	thumb_func_start ChooseStarter
 ChooseStarter: @ 0x080B0A24
@@ -2323,7 +2323,7 @@ _080B1166:
 	.align 2, 0
 _080B116C: .4byte 0x0202444C
 _080B1170:
-	bl sub_081D52F0
+	bl InTrainerHillChallenge
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B11A4
@@ -2365,7 +2365,7 @@ _080B11A4:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080B11D4
-	bl sub_081D52F0
+	bl InTrainerHillChallenge
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B11F4
@@ -2407,7 +2407,7 @@ CB2_EndTrainerBattle: @ 0x080B1204
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080B1232
-	bl sub_081D52F0
+	bl InTrainerHillChallenge
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B1248
@@ -2432,7 +2432,7 @@ _080B1254:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080B1276
-	bl sub_081D52F0
+	bl InTrainerHillChallenge
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080B1276
@@ -2550,7 +2550,7 @@ _080B135C: .4byte 0x02036FF0
 _080B1360: .4byte 0x03005DF0
 _080B1364: .4byte 0x0203889C
 _080B1368:
-	bl sub_081D52F0
+	bl InTrainerHillChallenge
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B13D8

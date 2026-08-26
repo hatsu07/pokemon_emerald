@@ -28,7 +28,7 @@ gBirchDexRatingText_SoYouveSeenAndCaught: @ 0x08262E39
 	.if (. - gBirchDexRatingText_SoYouveSeenAndCaught) < 0x26
 	.space 0x26 - (. - gBirchDexRatingText_SoYouveSeenAndCaught)
 	.endif
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level00
 gMatchCallPokedexRatingText_Level00: @ 0x08262E5F
 	.string "もっと　くさむらに　はいって\nポケモンを　さがしてみると　いいな！{EOS}"
@@ -39,7 +39,7 @@ gMatchCallPokedexRatingText_Level00: @ 0x08262E5F
 	.space 0x22 - (. - gMatchCallPokedexRatingText_Level00)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level01
 gMatchCallPokedexRatingText_Level01: @ 0x08262E81
 	.string "ちょうしが　でてきた　みたいだね\nでも　これからが　たいへん　なんだぞ！{EOS}"
@@ -50,7 +50,7 @@ gMatchCallPokedexRatingText_Level01: @ 0x08262E81
 	.space 0x25 - (. - gMatchCallPokedexRatingText_Level01)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level02
 gMatchCallPokedexRatingText_Level02: @ 0x08262EA6
 	.string "きまった　ばしょでしか　みつからない\nポケモンは　しつこく　さがすしか　ないぞ！{EOS}"
@@ -61,7 +61,7 @@ gMatchCallPokedexRatingText_Level02: @ 0x08262EA6
 	.space 0x29 - (. - gMatchCallPokedexRatingText_Level02)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level03
 gMatchCallPokedexRatingText_Level03: @ 0x08262ECF
 	.string "ボリュームは　まだまだ　だけど\nすこしは　ポケモンずかん　らしく　なったぞ{EOS}"
@@ -72,7 +72,7 @@ gMatchCallPokedexRatingText_Level03: @ 0x08262ECF
 	.space 0x26 - (. - gMatchCallPokedexRatingText_Level03)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level04
 gMatchCallPokedexRatingText_Level04: @ 0x08262EF5
 	.string "なかなか　いい　かんじ　だな！\nこの　ちょうしで　がんばって　くれよ{EOS}"
@@ -83,7 +83,7 @@ gMatchCallPokedexRatingText_Level04: @ 0x08262EF5
 	.space 0x23 - (. - gMatchCallPokedexRatingText_Level04)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level05
 gMatchCallPokedexRatingText_Level05: @ 0x08262F18
 	.string "つりざおは　つかって　いるかな？\nうみにも　ポケモンは　たくさん　いるからな{EOS}"
@@ -94,7 +94,7 @@ gMatchCallPokedexRatingText_Level05: @ 0x08262F18
 	.space 0x27 - (. - gMatchCallPokedexRatingText_Level05)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level06
 gMatchCallPokedexRatingText_Level06: @ 0x08262F3F
 	.string "ポケモンを　つかまえる　だけでなく\nしんか　させるのは　どうだい？{EOS}"
@@ -105,7 +105,7 @@ gMatchCallPokedexRatingText_Level06: @ 0x08262F3F
 	.space 0x22 - (. - gMatchCallPokedexRatingText_Level06)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level07
 gMatchCallPokedexRatingText_Level07: @ 0x08262F61
 	.string "すばらしい　ポケモンずかんに　なりそうだ\nそんな　よかんが　して　たまらないね！{EOS}"
@@ -116,7 +116,7 @@ gMatchCallPokedexRatingText_Level07: @ 0x08262F61
 	.space 0x29 - (. - gMatchCallPokedexRatingText_Level07)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level08
 gMatchCallPokedexRatingText_Level08: @ 0x08262F8A
 	.string "ここまで　あつめるとは……\nきみの　さいのうは　たいした　ものだよ！{EOS}"
@@ -127,7 +127,7 @@ gMatchCallPokedexRatingText_Level08: @ 0x08262F8A
 	.space 0x23 - (. - gMatchCallPokedexRatingText_Level08)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level09
 gMatchCallPokedexRatingText_Level09: @ 0x08262FAD
 	.string "サファリゾーンには　いったかい？\nあそこでしか　つかまえられない\lポケモンも　いるって　はなし　だぞ！{EOS}"
@@ -138,7 +138,7 @@ gMatchCallPokedexRatingText_Level09: @ 0x08262FAD
 	.space 0x34 - (. - gMatchCallPokedexRatingText_Level09)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level10
 gMatchCallPokedexRatingText_Level10: @ 0x08262FE1
 	.string "とうとう　100しゅるい　こえたのか！\nポケモンずかん　として　みごとな　もんだね！{EOS}"
@@ -149,7 +149,7 @@ gMatchCallPokedexRatingText_Level10: @ 0x08262FE1
 	.space 0x2b - (. - gMatchCallPokedexRatingText_Level10)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level11
 gMatchCallPokedexRatingText_Level11: @ 0x0826300C
 	.string "……そういえば　いわくだきを　つかうことで\nみつかる　ポケモンも　いたっけ{EOS}"
@@ -160,7 +160,7 @@ gMatchCallPokedexRatingText_Level11: @ 0x0826300C
 	.space 0x26 - (. - gMatchCallPokedexRatingText_Level11)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level12
 gMatchCallPokedexRatingText_Level12: @ 0x08263032
 	.string "ポケモンこうかん　すれば\nもっと　あつまるかも　しれないな{EOS}"
@@ -171,7 +171,7 @@ gMatchCallPokedexRatingText_Level12: @ 0x08263032
 	.space 0x1e - (. - gMatchCallPokedexRatingText_Level12)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level13
 gMatchCallPokedexRatingText_Level13: @ 0x08263050
 	.string "なんでも　なついていると\nしんか　する　ポケモンも　いるそうだよ！{EOS}"
@@ -182,7 +182,7 @@ gMatchCallPokedexRatingText_Level13: @ 0x08263050
 	.space 0x22 - (. - gMatchCallPokedexRatingText_Level13)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level14
 gMatchCallPokedexRatingText_Level14: @ 0x08263072
 	.string "ホウエンちほう　には　こんなにも\nおおくの　ポケモンが　いたのか……{EOS}"
@@ -193,7 +193,7 @@ gMatchCallPokedexRatingText_Level14: @ 0x08263072
 	.space 0x23 - (. - gMatchCallPokedexRatingText_Level14)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level15
 gMatchCallPokedexRatingText_Level15: @ 0x08263095
 	.string "ときどき　たいりょうはっせい　する\nポケモンが　いるらしい\lその　チャンスを　のがさないようにな！{EOS}"
@@ -204,7 +204,7 @@ gMatchCallPokedexRatingText_Level15: @ 0x08263095
 	.space 0x32 - (. - gMatchCallPokedexRatingText_Level15)
 	.endif
 	.globl gMatchCallPokedexRatingText_Level16
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level16
 gMatchCallPokedexRatingText_Level16: @ 0x082630C7
 	.string "きみの　ずかんを　みれば\nホウエンちほうの　ポケモンの\lすべてが　わかるようだ！{EOS}"
@@ -215,7 +215,7 @@ gMatchCallPokedexRatingText_Level16: @ 0x082630C7
 	.space 0x29 - (. - gMatchCallPokedexRatingText_Level16)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level17
 gMatchCallPokedexRatingText_Level17: @ 0x082630F0
 	.string "きみは　ポケモンはかせ　としても\nゆうしゅう　なんだな{EOS}"
@@ -226,7 +226,7 @@ gMatchCallPokedexRatingText_Level17: @ 0x082630F0
 	.space 0x1c - (. - gMatchCallPokedexRatingText_Level17)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level18
 gMatchCallPokedexRatingText_Level18: @ 0x0826310C
 	.string "ここまで　ずかんが　できたら\nもはや　プロフェッショナル　だぞ！{EOS}"
@@ -237,7 +237,7 @@ gMatchCallPokedexRatingText_Level18: @ 0x0826310C
 	.space 0x21 - (. - gMatchCallPokedexRatingText_Level18)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level19
 gMatchCallPokedexRatingText_Level19: @ 0x0826312D
 	.string "いよいよ　かんせいに　ちかづいた！\nそんな　よかんが　してきたよ！{EOS}"
@@ -248,7 +248,7 @@ gMatchCallPokedexRatingText_Level19: @ 0x0826312D
 	.space 0x22 - (. - gMatchCallPokedexRatingText_Level19)
 	.endif
 
-	@ asm/match_call.s:2551 sub_08196C74 (+1 aliases)
+	@ asm/match_call.s:2551 BufferPokedexRatingForMatchCall (+1 aliases)
 	.globl gMatchCallPokedexRatingText_Level20
 gMatchCallPokedexRatingText_Level20: @ 0x0826314F
 	.string "おめでとう！！\nポケモンずかんの　かんせい　だよ！！{EOS}"

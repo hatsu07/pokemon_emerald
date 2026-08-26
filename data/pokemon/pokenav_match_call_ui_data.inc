@@ -15,7 +15,7 @@ gPokenavMatchCallUiData_085F15B8: @ 0x085F15B8
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x01, 0x04, 0x05
-	@ pret/pokeemerald-jp direct xref for 0x085F15BB: pokenav_match_call_ui.s: sub_081C85FC
+	@ pret/pokeemerald-jp direct xref for 0x085F15BB: pokenav_match_call_ui.s: PrintMatchCallFlavorText
 	.globl gPokenavMatchCallUiData_085F15BB
 gPokenavMatchCallUiData_085F15BB: @ 0x085F15BB
 	@ analyzed canonical ROM range 0x085F15BB-0x085F15BF
@@ -39,7 +39,7 @@ gPokenavMatchCallUiData_085F15C8: @ 0x085F15C8
 	.4byte gMatchCallRightArrowPal
 	.2byte 0x0014, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000 @ paletteTag + following JP-local fields
 	.2byte 0x8000, 0x0000, 0x0C00, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085F15E0: pokenav_match_call_ui.s: sub_081C86A4
+	@ pret/pokeemerald-jp direct xref for 0x085F15E0: pokenav_match_call_ui.s: CreateListArrowSprites
 	.globl gPokenavMatchCallUiData_085F15E0
 gPokenavMatchCallUiData_085F15E0: @ 0x085F15E0
 	@ analyzed canonical ROM range 0x085F15E0-0x085F15FF
@@ -53,7 +53,7 @@ gPokenavMatchCallUiData_085F15E0: @ 0x085F15E0
 	.4byte SpriteCB_MatchCallRightArrow @ +0x14
 	.4byte 0x00004000 @ +0x18
 	.4byte 0x00000800 @ +0x1C
-	@ pret/pokeemerald-jp direct xref for 0x085F1600: pokenav_match_call_ui.s: sub_081C86A4
+	@ pret/pokeemerald-jp direct xref for 0x085F1600: pokenav_match_call_ui.s: CreateListArrowSprites
 	.globl gPokenavMatchCallUiData_085F1600
 gPokenavMatchCallUiData_085F1600: @ 0x085F1600
 	@ analyzed canonical ROM range 0x085F1600-0x085F1617

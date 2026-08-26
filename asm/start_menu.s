@@ -806,7 +806,7 @@ ShowStartMenu: @ 0x0809F374
 	bne _0809F38A
 	bl FreezeEventObjects
 	bl PlayerFreeze
-	bl sub_0808B658
+	bl StopPlayerAvatar
 _0809F38A:
 	ldr r0, _0809F398
 	bl CreateStartMenuTask

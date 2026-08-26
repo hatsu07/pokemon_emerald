@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_08145420
-sub_08145420: @ 0x08145420
+	thumb_func_start LoadCryWaveformWindow
+LoadCryWaveformWindow: @ 0x08145420
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -95,7 +95,7 @@ _081454C4:
 _081454D4:
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_08145774
+	bl DrawWaveformSegment
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -132,10 +132,10 @@ _08145516:
 	bx r1
 	.align 2, 0
 _08145524: .4byte gPokedexCryScreenData_085987A4
-	thumb_func_end sub_08145420
+	thumb_func_end LoadCryWaveformWindow
 
-	thumb_func_start sub_08145528
-sub_08145528: @ 0x08145528
+	thumb_func_start UpdateCryWaveformWindow
+UpdateCryWaveformWindow: @ 0x08145528
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -143,7 +143,7 @@ sub_08145528: @ 0x08145528
 	adds r0, r4, #0
 	bl DrawWaveformWindow
 	adds r0, r4, #0
-	bl sub_08145714
+	bl AdvancePlayhead
 	ldr r2, _0814556C
 	ldr r1, [r2]
 	ldrb r0, [r1, #0x1b]
@@ -163,8 +163,8 @@ _0814554A:
 	cmp r0, #0
 	bne _08145570
 	ldrh r0, [r1, #0x18]
-	bl sub_08145654
-	bl sub_081456D8
+	bl PlayCryScreenCry
+	bl DrawWaveformFlatline
 	b _081455F6
 	.align 2, 0
 _0814556C: .4byte 0x0203A85C
@@ -174,14 +174,14 @@ _08145570:
 	ldrb r0, [r0, #0x10]
 	cmp r0, #0
 	bne _08145584
-	bl sub_081456D8
+	bl DrawWaveformFlatline
 	b _081455F6
 	.align 2, 0
 _08145580: .4byte 0x0203A85C
 _08145584:
 	cmp r0, #1
 	bne _0814558E
-	bl sub_08145674
+	bl BufferCryWaveformSegment
 	b _081455B2
 _0814558E:
 	cmp r0, #8
@@ -191,12 +191,12 @@ _0814558E:
 	lsrs r4, r0, #0x18
 	cmp r4, #0
 	bne _081455A8
-	bl sub_081456D8
+	bl DrawWaveformFlatline
 	ldr r0, [r5]
 	strb r4, [r0, #0x10]
 	b _081455F6
 _081455A8:
-	bl sub_08145674
+	bl BufferCryWaveformSegment
 	ldr r1, [r5]
 	movs r0, #1
 	strb r0, [r1, #0x10]
@@ -216,7 +216,7 @@ _081455B2:
 	lsrs r0, r0, #0x18
 	adds r1, r1, r4
 	ldrb r1, [r1]
-	bl sub_08145774
+	bl DrawWaveformSegment
 	ldr r1, [r5]
 	ldrb r0, [r1, #0x16]
 	lsls r0, r0, #3
@@ -228,7 +228,7 @@ _081455B2:
 	adds r4, #1
 	adds r1, r1, r4
 	ldrb r1, [r1]
-	bl sub_08145774
+	bl DrawWaveformSegment
 	ldr r1, [r5]
 	ldrb r0, [r1, #0x10]
 	adds r0, #1
@@ -239,10 +239,10 @@ _081455F6:
 	bx r0
 	.align 2, 0
 _081455FC: .4byte 0x0203A85C
-	thumb_func_end sub_08145528
+	thumb_func_end UpdateCryWaveformWindow
 
-	thumb_func_start sub_08145600
-sub_08145600: @ 0x08145600
+	thumb_func_start CryScreenPlayButton
+CryScreenPlayButton: @ 0x08145600
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -277,15 +277,15 @@ _08145640: .4byte 0x030074D0
 _08145644: .4byte 0x0203A85C
 _08145648:
 	adds r0, r5, #0
-	bl sub_08145654
+	bl PlayCryScreenCry
 _0814564E:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08145600
+	thumb_func_end CryScreenPlayButton
 
-	thumb_func_start sub_08145654
-sub_08145654: @ 0x08145654
+	thumb_func_start PlayCryScreenCry
+PlayCryScreenCry: @ 0x08145654
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -301,10 +301,10 @@ sub_08145654: @ 0x08145654
 	bx r0
 	.align 2, 0
 _08145670: .4byte 0x0203A85C
-	thumb_func_end sub_08145654
+	thumb_func_end PlayCryScreenCry
 
-	thumb_func_start sub_08145674
-sub_08145674: @ 0x08145674
+	thumb_func_start BufferCryWaveformSegment
+BufferCryWaveformSegment: @ 0x08145674
 	push {r4, lr}
 	ldr r3, _08145684
 	movs r0, #0
@@ -356,10 +356,10 @@ _081456AE:
 	.align 2, 0
 _081456D0: .4byte 0x03006120
 _081456D4: .4byte 0x0203A85C
-	thumb_func_end sub_08145674
+	thumb_func_end BufferCryWaveformSegment
 
-	thumb_func_start sub_081456D8
-sub_081456D8: @ 0x081456D8
+	thumb_func_start DrawWaveformFlatline
+DrawWaveformFlatline: @ 0x081456D8
 	push {r4, lr}
 	ldr r4, _08145710
 	ldr r1, [r4]
@@ -371,7 +371,7 @@ sub_081456D8: @ 0x081456D8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0
-	bl sub_08145774
+	bl DrawWaveformSegment
 	ldr r1, [r4]
 	ldrb r0, [r1, #0x16]
 	lsls r0, r0, #3
@@ -381,16 +381,16 @@ sub_081456D8: @ 0x081456D8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0
-	bl sub_08145774
+	bl DrawWaveformSegment
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _08145710: .4byte 0x0203A85C
-	thumb_func_end sub_081456D8
+	thumb_func_end DrawWaveformFlatline
 
-	thumb_func_start sub_08145714
-sub_08145714: @ 0x08145714
+	thumb_func_start AdvancePlayhead
+AdvancePlayhead: @ 0x08145714
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -437,10 +437,10 @@ _0814574A:
 	.align 2, 0
 _0814576C: .4byte 0x0203A85C
 _08145770: .4byte gPokedexCryScreenData_085987C4
-	thumb_func_end sub_08145714
+	thumb_func_end AdvancePlayhead
 
-	thumb_func_start sub_08145774
-sub_08145774: @ 0x08145774
+	thumb_func_start DrawWaveformSegment
+DrawWaveformSegment: @ 0x08145774
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -613,7 +613,7 @@ _081458D0: .4byte 0x0203A860
 _081458D4: .4byte gPokedexCryScreenData_08598324
 _081458D8: .4byte gPokedexCryScreenData_085987E6
 _081458DC: .4byte 0x0203A85C
-	thumb_func_end sub_08145774
+	thumb_func_end DrawWaveformSegment
 
 	thumb_func_start DrawWaveformWindow
 DrawWaveformWindow: @ 0x081458E0
@@ -651,8 +651,8 @@ _08145914:
 	.align 2, 0
 	thumb_func_end ShiftWaveformOver
 
-	thumb_func_start sub_0814591C
-sub_0814591C: @ 0x0814591C
+	thumb_func_start LoadCryMeter
+LoadCryMeter: @ 0x0814591C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -743,10 +743,10 @@ _081459D0: .4byte gPokedexCryScreenData_08598834
 _081459D4: .4byte gPokedexCryScreenData_08598844
 _081459D8: .4byte gPokedexCryScreenData_0859881C
 _081459DC: .4byte 0x0203A864
-	thumb_func_end sub_0814591C
+	thumb_func_end LoadCryMeter
 
-	thumb_func_start sub_081459E0
-sub_081459E0: @ 0x081459E0
+	thumb_func_start FreeCryScreen
+FreeCryScreen: @ 0x081459E0
 	push {r4, r5, r6, lr}
 	ldr r4, _08145A2C
 	ldr r6, _08145A30
@@ -784,10 +784,10 @@ sub_081459E0: @ 0x081459E0
 _08145A2C: .4byte 0x020205AC
 _08145A30: .4byte 0x0203A864
 _08145A34: .4byte 0x0203A85C
-	thumb_func_end sub_081459E0
+	thumb_func_end FreeCryScreen
 
-	thumb_func_start sub_08145A38
-sub_08145A38: @ 0x08145A38
+	thumb_func_start SpriteCB_CryMeterNeedle
+SpriteCB_CryMeterNeedle: @ 0x08145A38
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r7, r0, #0
@@ -1014,7 +1014,7 @@ _08145BD6:
 _08145BE4: .4byte 0xFFFF0000
 _08145BE8: .4byte 0x0000FFFF
 _08145BEC: .4byte 0x082FA8CC
-	thumb_func_end sub_08145A38
+	thumb_func_end SpriteCB_CryMeterNeedle
 
 	thumb_func_start sub_08145BF0
 sub_08145BF0: @ 0x08145BF0

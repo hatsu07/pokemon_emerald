@@ -10189,7 +10189,7 @@ _0806C668:
 	bne _0806C676
 	b _0806C7F4
 _0806C676:
-	bl sub_0806EB88
+	bl ShouldSkipFriendshipChange
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0806C682
@@ -10252,7 +10252,7 @@ _0806C6E4:
 	bne _0806C6F2
 	b _0806C7F4
 _0806C6F2:
-	bl sub_0806EB88
+	bl ShouldSkipFriendshipChange
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0806C7F4
@@ -10293,7 +10293,7 @@ _0806C72C:
 	cmp r1, #0
 	beq _0806C7F4
 _0806C746:
-	bl sub_0806EB88
+	bl ShouldSkipFriendshipChange
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0806C7F4
@@ -11822,8 +11822,8 @@ _0806D280: .4byte 0x02021C40
 _0806D284: .4byte 0x082EA31C
 	thumb_func_end sub_0806D23C
 
-	thumb_func_start sub_0806D288
-sub_0806D288: @ 0x0806D288
+	thumb_func_start GetPlayerFlankId
+GetPlayerFlankId: @ 0x0806D288
 	push {r4, r5, lr}
 	movs r5, #0
 	ldr r4, _0806D2B0
@@ -11858,7 +11858,7 @@ _0806D2BE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0806D288
+	thumb_func_end GetPlayerFlankId
 
 	thumb_func_start GetLinkTrainerFlankId
 GetLinkTrainerFlankId: @ 0x0806D2C8
@@ -11934,7 +11934,7 @@ GetTrainerEncounterMusicId: @ 0x0806D324
 	bl GetBattlePyramindTrainerEncounterMusicId
 	b _0806D362
 _0806D33E:
-	bl sub_081D52F0
+	bl InTrainerHillChallenge
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0806D35C
@@ -12022,7 +12022,7 @@ AdjustFriendship: @ 0x0806D3CC
 	adds r7, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r5, r1, #0x18
-	bl sub_0806EB88
+	bl ShouldSkipFriendshipChange
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0806D3E2
@@ -15158,8 +15158,8 @@ _0806EB7C:
 _0806EB84: .4byte 0x00000181
 	thumb_func_end HasTwoFramesAnimation
 
-	thumb_func_start sub_0806EB88
-sub_0806EB88: @ 0x0806EB88
+	thumb_func_start ShouldSkipFriendshipChange
+ShouldSkipFriendshipChange: @ 0x0806EB88
 	push {lr}
 	ldr r2, _0806EBCC
 	ldr r1, _0806EBD0
@@ -15205,7 +15205,7 @@ _0806EBDE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0806EB88
+	thumb_func_end ShouldSkipFriendshipChange
 
 	thumb_func_start InitMonSpritesGfx_Battle
 InitMonSpritesGfx_Battle: @ 0x0806EBE4
@@ -15388,8 +15388,8 @@ _0806ED28: .4byte 0x082FA8B4
 _0806ED2C: .4byte 0x082D2F9C
 	thumb_func_end InitMonSpritesGfx_FullParty
 
-	thumb_func_start sub_0806ED30
-sub_0806ED30: @ 0x0806ED30
+	thumb_func_start CreateMonSpritesGfxManager
+CreateMonSpritesGfxManager: @ 0x0806ED30
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -15629,10 +15629,10 @@ _0806EEF2:
 	bx r1
 	.align 2, 0
 _0806EEFC: .4byte 0x02024658
-	thumb_func_end sub_0806ED30
+	thumb_func_end CreateMonSpritesGfxManager
 
-	thumb_func_start sub_0806EF00
-sub_0806EF00: @ 0x0806EF00
+	thumb_func_start DestroyMonSpritesGfxManager
+DestroyMonSpritesGfxManager: @ 0x0806EF00
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -15694,7 +15694,7 @@ _0806EF74:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0806EF00
+	thumb_func_end DestroyMonSpritesGfxManager
 
 	thumb_func_start EvolutionRenameMon
 EvolutionRenameMon: @ 0x0806EF7C

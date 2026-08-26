@@ -378,7 +378,7 @@ StartMatchCall: @ 0x08195CA8
 	bl ScriptContext2_Enable
 	bl FreezeEventObjects
 	bl PlayerFreeze
-	bl sub_0808B658
+	bl StopPlayerAvatar
 _08195CC2:
 	ldr r0, _08195CD8
 	bl PlaySE
@@ -2487,8 +2487,8 @@ _08196C6E:
 	bx r1
 	thumb_func_end GetPokedexRatingLevel
 
-	thumb_func_start sub_08196C74
-sub_08196C74: @ 0x08196C74
+	thumb_func_start BufferPokedexRatingForMatchCall
+BufferPokedexRatingForMatchCall: @ 0x08196C74
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2599,7 +2599,7 @@ _08196D68: .4byte 0x08262DF5
 _08196D6C: .4byte 0x08262E39
 _08196D70: .4byte gMatchCallPokedexRatingTextTable
 _08196D74: .4byte 0x0826316A
-	thumb_func_end sub_08196C74
+	thumb_func_end BufferPokedexRatingForMatchCall
 
 	thumb_func_start sub_08196D78
 sub_08196D78: @ 0x08196D78

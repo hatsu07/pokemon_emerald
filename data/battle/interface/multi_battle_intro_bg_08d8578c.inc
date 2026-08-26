@@ -13,4 +13,4 @@ gMultiBattleIntroBg_Player_Tilemap: @ 0x08D85A00
 	.if (. - gMultiBattleIntroBg_Player_Tilemap) != 0x234
 	.error "gMultiBattleIntroBg_Player_Tilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x08D85C34: intro.s: sub_0816F91C
+	@ pret/pokeemerald-jp direct xref for 0x08D85C34: intro.s: SpriteCB_LogoLetter

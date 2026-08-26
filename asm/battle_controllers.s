@@ -139,13 +139,13 @@ InitBattleControllers: @ 0x08032600
 	cmp r0, #0
 	bne _0803261C
 	movs r0, #1
-	bl sub_08184C50
+	bl RecordedBattle_Init
 	b _08032622
 	.align 2, 0
 _08032618: .4byte 0x02022C90
 _0803261C:
 	movs r0, #2
-	bl sub_08184C50
+	bl RecordedBattle_Init
 _08032622:
 	ldr r4, _08032644
 	ldr r0, [r4]
@@ -2035,7 +2035,7 @@ TryReceiveLinkBattleData: @ 0x080334E0
 	ands r0, r1
 	cmp r0, #0
 	beq _080335D0
-	bl sub_080116BC
+	bl DestroyTask_RfuIdle
 	movs r4, #0
 	ldr r0, _08033514
 	mov sl, r0

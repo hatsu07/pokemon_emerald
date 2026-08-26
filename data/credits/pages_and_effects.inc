@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x085C7590: credits.s: sub_08175CAC
+	@ pret/pokeemerald-jp direct xref for 0x085C7590: credits.s: Task_UpdatePage
 	@ Credits pages: 45 pages x 5 CreditsEntry pointers
 	.globl sCreditsPages
 sCreditsPages: @ 0x085C7590
@@ -74,7 +74,7 @@ gCreditsData_085C7928: @ 0x085C7928
 	.2byte 0x0100, 0x0004, 0x0140, 0x0004, 0x0180, 0x0004, 0xFFFF, 0x0000
 	.2byte 0x0180, 0x001E, 0x0140, 0x001E, 0x0100, 0x001E, 0x0100, 0x001E
 	.2byte 0xFFFF, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085C797C: credits.s: sub_081768B8
+	@ pret/pokeemerald-jp direct xref for 0x085C797C: credits.s: LoadBikeScene
 	.globl gCreditsData_085C797C
 gCreditsData_085C797C: @ 0x085C797C
 	@ analyzed canonical ROM range 0x085C797C-0x085C79BB
@@ -84,7 +84,7 @@ gCreditsData_085C797C: @ 0x085C797C
 	.2byte 0x0000, 0x0008, 0x0040, 0x0008, 0x0080, 0x0008, 0x00C0, 0x0008
 	.2byte 0xFFFE, 0x0000, 0x0000, 0x0004, 0x0040, 0x0004, 0x0080, 0x0004
 	.2byte 0x00C0, 0x0004, 0xFFFE, 0x0000, 0x0000, 0x0004, 0xFFFF, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085C79BC: credits.s: sub_081768B8
+	@ pret/pokeemerald-jp direct xref for 0x085C79BC: credits.s: LoadBikeScene
 	.globl gCreditsData_085C79BC
 gCreditsData_085C79BC: @ 0x085C79BC
 	@ analyzed canonical ROM range 0x085C79BC-0x085C79C7
@@ -93,14 +93,14 @@ gCreditsData_085C79BC: @ 0x085C79BC
 	.4byte gCreditsData_085C797C + 0x10
 	.4byte gCreditsData_085C797C + 0x24
 	.4byte gCreditsData_085C797C + 0x38
-	@ pret/pokeemerald-jp direct xref for 0x085C79C8: credits.s: sub_081757EC
+	@ pret/pokeemerald-jp direct xref for 0x085C79C8: credits.s: Task_LoadShowMons
 	.globl gCreditsData_085C79C8
 gCreditsData_085C79C8: @ 0x085C79C8
 	@ analyzed canonical ROM range 0x085C79C8-0x085C79D7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0xC000, 0x0201, 0x1800, 0x03E9, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085C79D8: credits.s: sub_081757EC
+	@ pret/pokeemerald-jp direct xref for 0x085C79D8: credits.s: Task_LoadShowMons
 	.globl gCreditsData_085C79D8
 gCreditsData_085C79D8: @ 0x085C79D8
 	@ analyzed canonical ROM range 0x085C79D8-0x085C7A13
@@ -110,9 +110,9 @@ gCreditsData_085C79D8: @ 0x085C79D8
 	.2byte 0x00A0, 0xC000, 0x0400, 0x0000, 0x0000, 0x0008, 0xFFFF, 0x0000
 	.2byte 0x0040, 0x0008, 0xFFFF, 0x0000, 0x0080, 0x0008, 0xFFFF, 0x0000
 	.2byte 0x79F0, 0x085C, 0x79F8, 0x085C, 0x7A00, 0x085C
-	@ pret/pokeemerald-jp direct xref for 0x085C7A14: credits.s: sub_081770B0
+	@ pret/pokeemerald-jp direct xref for 0x085C7A14: credits.s: CreateCreditsMonSprite
 	.globl gCreditsData_085C7A14
 gCreditsData_085C7A14: @ 0x085C7A14
 	@ analyzed canonical ROM range 0x085C7A14-0x085C7A2B
 sSpriteTemplate_085C7A14: @ 0x085C7A14
-	rodata_sprite_template 0x03E9, 0x03E9, 0x085C79E8, 0x085C7A08, 0, gDummySpriteAffineAnimTable, sub_08177144
+	rodata_sprite_template 0x03E9, 0x03E9, 0x085C79E8, 0x085C7A08, 0, gDummySpriteAffineAnimTable, SpriteCB_CreditsMonBg

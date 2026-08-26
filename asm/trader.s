@@ -441,8 +441,8 @@ CreateAvailableDecorationsMenu: @ 0x08133D40
 _08133D50: .4byte 0x081271C1
 	thumb_func_end CreateAvailableDecorationsMenu
 
-	thumb_func_start sub_08133D54
-sub_08133D54: @ 0x08133D54
+	thumb_func_start DecorationItemsMenuAction_Trade
+DecorationItemsMenuAction_Trade: @ 0x08133D54
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -499,7 +499,7 @@ _08133DC0:
 	.align 2, 0
 _08133DD0: .4byte 0x02037284
 _08133DD4: .4byte 0x0000FFFF
-	thumb_func_end sub_08133D54
+	thumb_func_end DecorationItemsMenuAction_Trade
 
 	thumb_func_start ExitTraderMenu
 ExitTraderMenu: @ 0x08133DD8

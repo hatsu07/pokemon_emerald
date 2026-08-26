@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_08184C50
-sub_08184C50: @ 0x08184C50
+	thumb_func_start RecordedBattle_Init
+RecordedBattle_Init: @ 0x08184C50
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -89,7 +89,7 @@ _08184CF4: .4byte 0x0203C470
 _08184CF8: .4byte 0x02022C90
 _08184CFC: .4byte 0x0203C484
 _08184D00: .4byte 0x0202414C
-	thumb_func_end sub_08184C50
+	thumb_func_end RecordedBattle_Init
 
 	thumb_func_start sub_08184D04
 sub_08184D04: @ 0x08184D04
@@ -2096,8 +2096,8 @@ sub_08185CDC: @ 0x08185CDC
 _08185CE4: .4byte 0x0203C481
 	thumb_func_end sub_08185CDC
 
-	thumb_func_start sub_08185CE8
-sub_08185CE8: @ 0x08185CE8
+	thumb_func_start RecordedBattle_SetFrontierPassFlagFromHword
+RecordedBattle_SetFrontierPassFlagFromHword: @ 0x08185CE8
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	ldr r2, _08185D00
@@ -2112,7 +2112,7 @@ sub_08185CE8: @ 0x08185CE8
 	bx lr
 	.align 2, 0
 _08185D00: .4byte 0x0203C481
-	thumb_func_end sub_08185CE8
+	thumb_func_end RecordedBattle_SetFrontierPassFlagFromHword
 
 	thumb_func_start GetRecordedBattleFrontierFacility
 GetRecordedBattleFrontierFacility: @ 0x08185D04
@@ -2727,8 +2727,8 @@ sub_0818619C: @ 0x0818619C
 _081861A4: .4byte 0x0203C99C
 	thumb_func_end sub_0818619C
 
-	thumb_func_start sub_081861A8
-sub_081861A8: @ 0x081861A8
+	thumb_func_start RecordedBattle_CanStopPlayback
+RecordedBattle_CanStopPlayback: @ 0x081861A8
 	push {lr}
 	movs r1, #0
 	ldr r0, _081861BC
@@ -2742,7 +2742,7 @@ _081861B6:
 	bx r1
 	.align 2, 0
 _081861BC: .4byte 0x0203C99C
-	thumb_func_end sub_081861A8
+	thumb_func_end RecordedBattle_CanStopPlayback
 
 	thumb_func_start sub_081861C0
 sub_081861C0: @ 0x081861C0

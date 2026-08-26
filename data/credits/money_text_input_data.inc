@@ -203,7 +203,7 @@ sSpriteTemplate_InputArrow: @ 0x08565E68
 
 	.globl sSpriteTemplate_Underscore
 sSpriteTemplate_Underscore: @ 0x08565E80
-	rodata_sprite_template 0x000B, 0x0003, sNamingScreenOam_8x8, sNamingScreenAnims_Loop, 0, gDummySpriteAffineAnimTable, sub_080E3190
+	rodata_sprite_template 0x000B, 0x0003, sNamingScreenOam_8x8, sNamingScreenAnims_Loop, 0, gDummySpriteAffineAnimTable, SpriteCB_Underscore
 
 	.globl sSpriteTemplate_PCIcon
 sSpriteTemplate_PCIcon: @ 0x08565E98

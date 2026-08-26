@@ -2100,8 +2100,8 @@ UseTMHMYesNo: @ 0x080FE874
 _080FE888: .4byte gItemUseYesNoCallbacks
 	thumb_func_end UseTMHMYesNo
 
-	thumb_func_start sub_080FE88C
-sub_080FE88C: @ 0x080FE88C
+	thumb_func_start UseTMHM
+UseTMHM: @ 0x080FE88C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2114,7 +2114,7 @@ sub_080FE88C: @ 0x080FE88C
 	.align 2, 0
 _080FE8A0: .4byte 0x03006068
 _080FE8A4: .4byte 0x081B6A7D
-	thumb_func_end sub_080FE88C
+	thumb_func_end UseTMHM
 
 	thumb_func_start RemoveUsedItem
 RemoveUsedItem: @ 0x080FE8A8

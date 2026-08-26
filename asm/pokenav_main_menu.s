@@ -217,15 +217,15 @@ RunMainMenuLoopedTask: @ 0x081C7010
 	bx r0
 	thumb_func_end RunMainMenuLoopedTask
 
-	thumb_func_start sub_081C702C
-sub_081C702C: @ 0x081C702C
+	thumb_func_start IsActiveMenuLoopTaskActive
+IsActiveMenuLoopTaskActive: @ 0x081C702C
 	push {lr}
 	movs r0, #0
 	bl GetSubstructPtr
 	ldr r0, [r0, #4]
 	bl _call_via_r0
 	pop {r1}
-	thumb_func_end sub_081C702C
+	thumb_func_end IsActiveMenuLoopTaskActive
 
 	thumb_func_start IsPaletteFadeActive
 IsPaletteFadeActive: @ 0x081C703C

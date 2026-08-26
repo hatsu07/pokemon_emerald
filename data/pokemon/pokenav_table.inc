@@ -310,21 +310,21 @@
 	.4byte gText_MatchCallChampion_Wallace_Pokemon
 	.4byte gText_MatchCallChampion_Wallace_Intro1
 	.4byte gText_MatchCallChampion_Wallace_Intro2
-	@ pret/pokeemerald-jp direct xref for 0x085F3E94: pokenav_unk_3.s: sub_081CA2F0
+	@ pret/pokeemerald-jp direct xref for 0x085F3E94: pokenav_unk_3.s: CB2_HandleMatchCallInput
 	.globl gPokenavUnk3Data_085F3E94
 gPokenavUnk3Data_085F3E94: @ 0x085F3E94
 	@ analyzed canonical ROM range 0x085F3E94-0x085F3E95
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x00, 0x02
-	@ pret/pokeemerald-jp direct xref for 0x085F3E96: pokenav_unk_3.s: sub_081CA2F0
+	@ pret/pokeemerald-jp direct xref for 0x085F3E96: pokenav_unk_3.s: CB2_HandleMatchCallInput
 	.globl gPokenavUnk3Data_085F3E96
 gPokenavUnk3Data_085F3E96: @ 0x085F3E96
 	@ analyzed canonical ROM range 0x085F3E96-0x085F3E98
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x00, 0x01, 0x02
-	@ pret/pokeemerald-jp direct xref for 0x085F3E99: pokenav_unk_3.s: sub_081CA71C
+	@ pret/pokeemerald-jp direct xref for 0x085F3E99: pokenav_unk_3.s: GetMatchCallMessageText
 	.globl gPokenavUnk3Data_085F3E99
 gPokenavUnk3Data_085F3E99: @ 0x085F3E99
 	@ analyzed canonical ROM range 0x085F3E99-0x085F3EAF
@@ -332,7 +332,7 @@ gPokenavUnk3Data_085F3E99: @ 0x085F3E99
 	@ ANALYSIS: U8_DATA size=0x17 bytes=23
 	.byte 0x0A, 0x0A, 0x44, 0x1A, 0x00, 0x26, 0x47, 0x41, 0x0D, 0x0A, 0x14, 0x37, 0x00, 0x44, 0x07, 0x15
 	.byte 0x02, 0x26, 0x03, 0x41, 0xFF, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F3EB0: pokenav_unk_4.s: sub_081CAAC8
+	@ pret/pokeemerald-jp direct xref for 0x085F3EB0: pokenav_unk_4.s: LoopedTask_OpenMatchCall
 	.globl gPokenavUnk4Data_085F3EB0
 gPokenavUnk4Data_085F3EB0: @ 0x085F3EB0
 	@ analyzed canonical ROM range 0x085F3EB0-0x085F3ECF
@@ -347,7 +347,7 @@ sMatchCallUI_Gfx:
 	.if (. - sMatchCallUI_Gfx) != 0xA4
 	.error "sMatchCallUI_Gfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085F3F74: pokenav_unk_4.s: sub_081CAAC8
+	@ pret/pokeemerald-jp direct xref for 0x085F3F74: pokenav_unk_4.s: LoopedTask_OpenMatchCall
 .globl sMatchCallUI_Tilemap
 sMatchCallUI_Tilemap: @ 0x085F3F74
 	@ confirmed GBA LZ77 stream: compressed=0xC3, decompressed=0x500
@@ -361,7 +361,7 @@ sMatchCallUI_Tilemap: @ 0x085F3F74
 	.globl gLz77Asset_085F4058
 gLz77Asset_085F4058: @ 0x085F4058
 	.incbin "build/assets/lz77_raw/085F4058.bin.lz"
-	@ pret/pokeemerald-jp direct xref for 0x085F4080: pokenav_unk_4.s: sub_081CAAC8
+	@ pret/pokeemerald-jp direct xref for 0x085F4080: pokenav_unk_4.s: LoopedTask_OpenMatchCall
 	.globl gPokenavUnk4Data_085F4080
 gPokenavUnk4Data_085F4080: @ 0x085F4080
 	@ analyzed canonical ROM range 0x085F4080-0x085F409F
@@ -369,7 +369,7 @@ gPokenavUnk4Data_085F4080: @ 0x085F4080
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x0000, 0x7FFE, 0x0442, 0x737B, 0x001F, 0x001C, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085F40A0: pokenav_unk_4.s: sub_081CAAC8
+	@ pret/pokeemerald-jp direct xref for 0x085F40A0: pokenav_unk_4.s: LoopedTask_OpenMatchCall
 	.globl gPokenavUnk4Data_085F40A0
 gPokenavUnk4Data_085F40A0: @ 0x085F40A0
 	@ analyzed canonical ROM range 0x085F40A0-0x085F40BF
@@ -377,7 +377,7 @@ gPokenavUnk4Data_085F40A0: @ 0x085F40A0
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x0300, 0x3F1E, 0x7FFF, 0x3DCD, 0x093F, 0x0428, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085F40C0: pokenav_unk_4.s: sub_081CAAC8, sub_081CB3D4
+	@ pret/pokeemerald-jp direct xref for 0x085F40C0: pokenav_unk_4.s: LoopedTask_OpenMatchCall, Task_FlashPokeballIcons
 	.globl gPokenavUnk4Data_085F40C0
 gPokenavUnk4Data_085F40C0: @ 0x085F40C0
 	@ analyzed canonical ROM range 0x085F40C0-0x085F40FF
@@ -394,14 +394,14 @@ sOptionsCursor_Gfx:
 	.if (. - sOptionsCursor_Gfx) != 0x2C
 	.error "sOptionsCursor_Gfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085F412C: pokenav_unk_4.s: sub_081CAAC8
+	@ pret/pokeemerald-jp direct xref for 0x085F412C: pokenav_unk_4.s: LoopedTask_OpenMatchCall
 	.globl gPokenavUnk4Data_085F412C
 gPokenavUnk4Data_085F412C: @ 0x085F412C
 	@ analyzed canonical ROM range 0x085F412C-0x085F4133
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x11FD, 0x0000, 0x206A, 0x0020
-	@ pret/pokeemerald-jp direct xref for 0x085F4134: pokenav_unk_4.s: sub_081CB32C
+	@ pret/pokeemerald-jp direct xref for 0x085F4134: pokenav_unk_4.s: CreateMatchCallList
 	.globl gPokenavUnk4Data_085F4134
 gPokenavUnk4Data_085F4134: @ 0x085F4134
 	@ analyzed canonical ROM range 0x085F4134-0x085F4137
@@ -416,14 +416,14 @@ gPokenavUnk4Data_085F4134: @ 0x085F4134
 	.4byte SelectMatchCallEntry
 	.4byte MoveMatchCallOptionsCursor
 	.4byte CancelMatchCallSelection
-	.4byte sub_081CAF14
-	.4byte sub_081CAF98
-	.4byte sub_081CAFFC
+	.4byte DoMatchCallMessage
+	.4byte DoTrainerCloseByMessage
+	.4byte CloseMatchCallMessage
 	.4byte ShowCheckPage
-	.4byte sub_081CB248
-	.4byte sub_081CB13C
+	.4byte ShowCheckPageUp
+	.4byte ShowCheckPageDown
 	.4byte ExitCheckPage
-	.4byte sub_081CB2E8
+	.4byte ExitMatchCall
 	@ pret/pokeemerald-jp direct xref for 0x085F4178: pokenav_unk_4.s: DrawMatchCallLeftColumnWindows
 	.globl gPokenavUnk4Data_085F4178
 gPokenavUnk4Data_085F4178: @ 0x085F4178

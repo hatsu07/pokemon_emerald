@@ -571,10 +571,10 @@ gMusicNoteAnims: @ 0x0856E680
 	semantic_anim_table_entry gMusicNoteAnim_Frame12Flipped
 	.globl gMusicNoteSpriteTemplate
 gMusicNoteSpriteTemplate: @ 0x0856E6A8
-	rodata_sprite_template 0x2758, 0x2758, gOamData_AffineOff_ObjNormal_16x16, gMusicNoteAnims, 0, gDummySpriteAffineAnimTable, sub_0810166C
+	rodata_sprite_template 0x2758, 0x2758, gOamData_AffineOff_ObjNormal_16x16, gMusicNoteAnims, 0, gDummySpriteAffineAnimTable, AnimCirclingMusicNote
 	.globl gProtectShieldSpriteTemplate
 gProtectShieldSpriteTemplate: @ 0x0856E6C0
-	rodata_sprite_template 0x2828, 0x2828, gOamData_AffineOff_ObjBlend_64x64, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_08101740
+	rodata_sprite_template 0x2828, 0x2828, gOamData_AffineOff_ObjBlend_64x64, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimProtect
 	.globl gMilkDrinkDropletAffineAnim_Normal
 gMilkDrinkDropletAffineAnim_Normal: @ 0x0856E6D8
 	semantic_affine_animcmd_frame 0x0100, 0x0100, 0, 0
@@ -593,7 +593,7 @@ gMilkDrinkDropletAffineAnims: @ 0x0856E718
 	semantic_affine_anim_table_entry gMilkDrinkDropletAffineAnim_Wobble
 	.globl gMilkDrinkDropletSpriteTemplate
 gMilkDrinkDropletSpriteTemplate: @ 0x0856E720
-	rodata_sprite_template 0x2773, 0x2773, gOamData_AffineNormal_ObjBlend_32x32, gDummySpriteAnimTable, 0, gMilkDrinkDropletAffineAnims, sub_0810191C
+	rodata_sprite_template 0x2773, 0x2773, gOamData_AffineNormal_ObjBlend_32x32, gDummySpriteAnimTable, 0, gMilkDrinkDropletAffineAnims, AnimMilkBottle
 	.globl gHealingSparkleAnim
 gHealingSparkleAnim: @ 0x0856E738
 	rodata_anim_frame 0, 7
@@ -610,10 +610,10 @@ gHealingSparkleAnims: @ 0x0856E75C
 	semantic_anim_table_entry gHealingSparkleAnim
 	.globl gHealingSparkleSpriteTemplate
 gHealingSparkleSpriteTemplate: @ 0x0856E760
-	rodata_sprite_template 0x2741, 0x2741, gOamData_AffineOff_ObjNormal_32x32, gHealingSparkleAnims, 0, gDummySpriteAffineAnimTable, sub_08101B5C
+	rodata_sprite_template 0x2741, 0x2741, gOamData_AffineOff_ObjNormal_32x32, gHealingSparkleAnims, 0, gDummySpriteAffineAnimTable, AnimGrantingStars
 	.globl gAromatherapySparkleSpriteTemplate
 gAromatherapySparkleSpriteTemplate: @ 0x0856E778
-	rodata_sprite_template 0x2741, 0x2741, gOamData_AffineOff_ObjNormal_32x32, gHealingSparkleAnims, 0, gDummySpriteAffineAnimTable, sub_08101BAC
+	rodata_sprite_template 0x2741, 0x2741, gOamData_AffineOff_ObjNormal_32x32, gHealingSparkleAnims, 0, gDummySpriteAffineAnimTable, AnimSparklingStars
 	.globl sAnim_BubbleBurst
 sAnim_BubbleBurst: @ 0x0856E790
 	rodata_anim_frame 0, 10
@@ -642,7 +642,7 @@ sAnims_BubbleBurst: @ 0x0856E7D8
 	semantic_anim_table_entry sAnim_BubbleBurst_Flipped
 	.globl sBubbleBurstSpriteTemplate
 sBubbleBurstSpriteTemplate: @ 0x0856E7E0
-	rodata_sprite_template 0x2730, 0x2730, gOamData_AffineOff_ObjNormal_16x16, sAnims_BubbleBurst, 0, gDummySpriteAffineAnimTable, sub_08101C90
+	rodata_sprite_template 0x2730, 0x2730, gOamData_AffineOff_ObjNormal_16x16, sAnims_BubbleBurst, 0, gDummySpriteAffineAnimTable, AnimBubbleBurst
 	.globl gSleepZAnim
 gSleepZAnim: @ 0x0856E7F8
 	rodata_anim_frame 0, 40
@@ -672,13 +672,13 @@ gSleepZAffineAnims: @ 0x0856E864
 	semantic_affine_anim_table_entry gSleepZAffineAnim_Left
 	.globl gSleepZSpriteTemplate
 gSleepZSpriteTemplate: @ 0x0856E86C
-	rodata_sprite_template 0x27F4, 0x27F4, gOamData_AffineNormal_ObjNormal_32x32, gSleepZAnims, 0, gSleepZAffineAnims, sub_08101D44
+	rodata_sprite_template 0x27F4, 0x27F4, gOamData_AffineNormal_ObjNormal_32x32, gSleepZAnims, 0, gSleepZAffineAnims, AnimSleepLetterZ
 	.globl gLockOnTargetSpriteTemplate
 gLockOnTargetSpriteTemplate: @ 0x0856E884
 	rodata_sprite_template 0x271E, 0x271E, gOamData_AffineOff_ObjNormal_32x32, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimLockOnTarget
 	.globl gLockOnRingSpriteTemplate
 gLockOnRingSpriteTemplate: @ 0x0856E89C
-	rodata_sprite_template 0x271E, 0x271E, gOamData_AffineOff_ObjNormal_16x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_081020E8
+	rodata_sprite_template 0x271E, 0x271E, gOamData_AffineOff_ObjNormal_16x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimLockOnMoveTarget
 	.globl gLockOnRingOffsets
 gLockOnRingOffsets: @ 0x0856E8B4
 	.byte 64, 64
@@ -687,7 +687,7 @@ gLockOnRingOffsets: @ 0x0856E8B4
 	.byte 32, -32
 	.globl gPhysicalStrikeMovementSpriteTemplate
 gPhysicalStrikeMovementSpriteTemplate: @ 0x0856E8BC
-	rodata_sprite_template 0, 0, gDummyOamData, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_08102190
+	rodata_sprite_template 0, 0, gDummyOamData, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimBowMon
 	.globl sTipMonSpriteTemplate
 sTipMonSpriteTemplate: @ 0x0856E8D4
 	rodata_sprite_template 0, 0, gDummyOamData, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_081023E0
@@ -708,13 +708,13 @@ gSlashAnims: @ 0x0856E908
 	semantic_anim_table_entry gSlashAnim_LastFrame
 	.globl gSlashSpriteTemplate
 gSlashSpriteTemplate: @ 0x0856E910
-	rodata_sprite_template 0x27C7, 0x27C7, gOamData_AffineOff_ObjNormal_32x32, gSlashAnims, 0, gDummySpriteAffineAnimTable, sub_08102790
+	rodata_sprite_template 0x27C7, 0x27C7, gOamData_AffineOff_ObjNormal_32x32, gSlashAnims, 0, gDummySpriteAffineAnimTable, AnimSlashSlice
 	.globl gFalseSwipeSlashSpriteTemplate
 gFalseSwipeSlashSpriteTemplate: @ 0x0856E928
-	rodata_sprite_template 0x282E, 0x282E, gOamData_AffineOff_ObjNormal_32x32, gSlashAnims, 0, gDummySpriteAffineAnimTable, sub_081027F8
+	rodata_sprite_template 0x282E, 0x282E, gOamData_AffineOff_ObjNormal_32x32, gSlashAnims, 0, gDummySpriteAffineAnimTable, AnimFalseSwipeSlice
 	.globl gFalseSwipeSliceSpriteTemplate
 gFalseSwipeSliceSpriteTemplate: @ 0x0856E940
-	rodata_sprite_template 0x282E, 0x282E, gOamData_AffineOff_ObjNormal_32x32, gSlashAnims, 0, gDummySpriteAffineAnimTable, sub_08102840
+	rodata_sprite_template 0x282E, 0x282E, gOamData_AffineOff_ObjNormal_32x32, gSlashAnims, 0, gDummySpriteAffineAnimTable, AnimFalseSwipePositionedSlice
 	.globl gEndureFocusEnergyAnim
 gEndureFocusEnergyAnim: @ 0x0856E958
 	rodata_anim_frame 0, 4
@@ -727,7 +727,7 @@ gEndureFocusEnergyAnims: @ 0x0856E96C
 	semantic_anim_table_entry gEndureFocusEnergyAnim
 	.globl gEndureFocusEnergySpriteTemplate
 gEndureFocusEnergySpriteTemplate: @ 0x0856E970
-	rodata_sprite_template 0x27C8, 0x27C8, gOamData_AffineOff_ObjNormal_16x32, gEndureFocusEnergyAnims, 0, gDummySpriteAffineAnimTable, sub_08102928
+	rodata_sprite_template 0x27C8, 0x27C8, gOamData_AffineOff_ObjNormal_16x32, gEndureFocusEnergyAnims, 0, gDummySpriteAffineAnimTable, AnimEndureEnergy
 	.globl gSharpenAnim
 gSharpenAnim: @ 0x0856E988
 	rodata_anim_frame 0, 18
@@ -750,7 +750,7 @@ gSharpenAnims: @ 0x0856E9C4
 	semantic_anim_table_entry gSharpenAnim
 	.globl gSharpenSpriteTemplate
 gSharpenSpriteTemplate: @ 0x0856E9C8
-	rodata_sprite_template 0x27C9, 0x27C9, gOamData_AffineOff_ObjNormal_32x32, gSharpenAnims, 0, gDummySpriteAffineAnimTable, sub_081029CC
+	rodata_sprite_template 0x27C9, 0x27C9, gOamData_AffineOff_ObjNormal_32x32, gSharpenAnims, 0, gDummySpriteAffineAnimTable, AnimSharpenSphere
 	.globl gOctazookaSmokeSpriteTemplate
 gOctazookaSmokeSpriteTemplate: @ 0x0856E9E0
 	rodata_sprite_template 0x2721, 0x2721, gOamData_AffineOff_ObjNormal_8x8, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, TranslateAnimSpriteToTargetMonLocation
@@ -787,7 +787,7 @@ gConversionAffineAnims: @ 0x0856EA54
 	semantic_affine_anim_table_entry gConversionAffineAnim
 	.globl gConversionSpriteTemplate
 gConversionSpriteTemplate: @ 0x0856EA58
-	rodata_sprite_template 0x2722, 0x2722, gOamData_AffineDouble_ObjBlend_8x8, gConversionAnims, 0, gConversionAffineAnims, sub_08102AB8
+	rodata_sprite_template 0x2722, 0x2722, gOamData_AffineDouble_ObjBlend_8x8, gConversionAnims, 0, gConversionAffineAnims, AnimConversion
 	.globl gConversion2Anim
 gConversion2Anim: @ 0x0856EA70
 	rodata_anim_frame 0, 5
@@ -800,11 +800,11 @@ gConversion2Anims: @ 0x0856EA84
 	semantic_anim_table_entry gConversion2Anim
 	.globl gConversion2SpriteTemplate
 gConversion2SpriteTemplate: @ 0x0856EA88
-	rodata_sprite_template 0x2722, 0x2722, gOamData_AffineDouble_ObjBlend_8x8, gConversion2Anims, 0, gConversionAffineAnims, sub_08102B9C
-	@ pret/pokeemerald-jp direct xref for 0x0856EAA0: battle_anim_effects_1.s: sub_08102EF8
+	rodata_sprite_template 0x2722, 0x2722, gOamData_AffineDouble_ObjBlend_8x8, gConversion2Anims, 0, gConversionAffineAnims, AnimConversion2
+	@ pret/pokeemerald-jp direct xref for 0x0856EAA0: battle_anim_effects_1.s: AnimTask_MoonlightEndFade_Step
 	.globl gBattleAnimSpriteTemplate_MoonlightMoon
 gBattleAnimSpriteTemplate_MoonlightMoon: @ 0x0856EAA0
-	rodata_sprite_template 0x27D2, 0x27D2, gOamData_AffineOff_ObjBlend_64x64, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_08102D30
+	rodata_sprite_template 0x27D2, 0x27D2, gOamData_AffineOff_ObjBlend_64x64, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimMoon
 	.globl gMoonlightSparkleAnim
 gMoonlightSparkleAnim: @ 0x0856EAB8
 	rodata_anim_frame 0, 8
@@ -815,10 +815,10 @@ gMoonlightSparkleAnim: @ 0x0856EAB8
 	.globl gMoonlightSparkleAnims
 gMoonlightSparkleAnims: @ 0x0856EACC
 	semantic_anim_table_entry gMoonlightSparkleAnim
-	@ pret/pokeemerald-jp direct xref for 0x0856EAD0: battle_anim_effects_1.s: sub_08102EF8
+	@ pret/pokeemerald-jp direct xref for 0x0856EAD0: battle_anim_effects_1.s: AnimTask_MoonlightEndFade_Step
 	.globl gBattleAnimSpriteTemplate_MoonlightSparkle
 gBattleAnimSpriteTemplate_MoonlightSparkle: @ 0x0856EAD0
-	rodata_sprite_template 0x27D3, 0x27D3, gOamData_AffineOff_ObjNormal_16x16, gMoonlightSparkleAnims, 0, gDummySpriteAffineAnimTable, sub_08102D90
+	rodata_sprite_template 0x27D3, 0x27D3, gOamData_AffineOff_ObjNormal_16x16, gMoonlightSparkleAnims, 0, gDummySpriteAffineAnimTable, AnimMoonlightSparkle
 	.globl gHealingSparkleAnim_Tag272F
 gHealingSparkleAnim_Tag272F: @ 0x0856EAE8
 	rodata_anim_frame 0, 2
@@ -838,7 +838,7 @@ gHealingBlueStarSpriteTemplate: @ 0x0856EB10
 	rodata_sprite_template 0x272F, 0x272F, gOamData_AffineOff_ObjNormal_32x32, gHealingSparkleAnims_Tag272F, 0, gDummySpriteAffineAnimTable, AnimSpriteOnMonPos
 	.globl gHornHitSpriteTemplate
 gHornHitSpriteTemplate: @ 0x0856EB28
-	rodata_sprite_template 0x2724, 0x2724, gOamData_AffineOff_ObjNormal_32x32, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_08103094
+	rodata_sprite_template 0x2724, 0x2724, gOamData_AffineOff_ObjNormal_32x32, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimHornHit
 	.globl gSuperFangAnim
 gSuperFangAnim: @ 0x0856EB40
 	rodata_anim_frame 0, 2
@@ -904,8 +904,8 @@ gSingMusicNoteAffineAnims: @ 0x0856EBE8
 	semantic_affine_anim_table_entry gSingMusicNoteAffineAnim
 	.globl gSingMusicNoteSpriteTemplate
 gSingMusicNoteSpriteTemplate: @ 0x0856EBEC
-	rodata_sprite_template 0x2758, 0x2758, gOamData_AffineDouble_ObjNormal_16x16, gSingMusicNoteAnims, 0, gSingMusicNoteAffineAnims, sub_08103524
-	@ pret/pokeemerald-jp direct xref for 0x0856EC04: battle_anim_effects_1.s: sub_08103438, AnimTask_MusicNotesClearRainbowBlend, sub_08103524, AnimWavyMusicNotes_Step, sub_08103878
+	rodata_sprite_template 0x2758, 0x2758, gOamData_AffineDouble_ObjNormal_16x16, gSingMusicNoteAnims, 0, gSingMusicNoteAffineAnims, AnimWavyMusicNotes
+	@ pret/pokeemerald-jp direct xref for 0x0856EC04: battle_anim_effects_1.s: AnimTask_MusicNotesRainbowBlend, AnimTask_MusicNotesClearRainbowBlend, AnimWavyMusicNotes, AnimWavyMusicNotes_Step, AnimSlowFlyingMusicNotes
 	.globl gMusicNotePaletteVariants
 gMusicNotePaletteVariants: @ 0x0856EC04
 	@ Four palette variants, six BGR555 colors per variant.
@@ -944,10 +944,10 @@ gMusicNotePaletteVariants: @ 0x0856EC04
 	jp_music_note_color 12, 22, 31, 0
 	.globl gTeeterDanceMusicNoteSpriteTemplate
 gTeeterDanceMusicNoteSpriteTemplate: @ 0x0856EC34
-	rodata_sprite_template 0x2758, 0x2758, gOamData_AffineDouble_ObjNormal_16x16, gSingMusicNoteAnims, 0, gSingMusicNoteAffineAnims, sub_08103700
+	rodata_sprite_template 0x2758, 0x2758, gOamData_AffineDouble_ObjNormal_16x16, gSingMusicNoteAnims, 0, gSingMusicNoteAffineAnims, AnimFlyingMusicNotes
 	.globl gBellyDrumImpactSpriteTemplate
 gBellyDrumImpactSpriteTemplate: @ 0x0856EC4C
-	rodata_sprite_template 0x27D1, 0x27D1, gOamData_AffineOff_ObjNormal_32x32, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_08103808
+	rodata_sprite_template 0x27D1, 0x27D1, gOamData_AffineOff_ObjNormal_32x32, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimBellyDrumHand
 	.globl gBellyDrumMusicNoteAffineAnim
 gBellyDrumMusicNoteAffineAnim: @ 0x0856EC64
 	semantic_affine_animcmd_frame 160, 160, 0, 0
@@ -958,7 +958,7 @@ gBellyDrumMusicNoteAffineAnims: @ 0x0856EC7C
 	semantic_affine_anim_table_entry gBellyDrumMusicNoteAffineAnim
 	.globl gBellyDrumMusicNoteSpriteTemplate
 gBellyDrumMusicNoteSpriteTemplate: @ 0x0856EC80
-	rodata_sprite_template 0x2758, 0x2758, gOamData_AffineDouble_ObjNormal_16x16, gSingMusicNoteAnims, 0, gBellyDrumMusicNoteAffineAnims, sub_08103878
+	rodata_sprite_template 0x2758, 0x2758, gOamData_AffineDouble_ObjNormal_16x16, gSingMusicNoteAnims, 0, gBellyDrumMusicNoteAffineAnims, AnimSlowFlyingMusicNotes
 	.globl gFingerWagAnim_Left
 gFingerWagAnim_Left: @ 0x0856EC98
 	rodata_anim_frame 0, 2, 1

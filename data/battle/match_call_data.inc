@@ -269,7 +269,7 @@ gBattleDomeFunctions: @ 0x085D5B0C
 	.4byte GetDomeBrainTrainerPicId
 	.4byte GetPlayerSeededBeforeOpponent
 	.4byte BufferLastDomeWinnerName
-	.4byte sub_08194B58
+	.4byte InitRandomTourneyTreeResults
 	.4byte InitDomeTrainers
 	.globl gBattleDomeWinStreakFlags
 gBattleDomeWinStreakFlags: @ 0x085D5B68
@@ -630,15 +630,15 @@ gBattleDomeTourneyTreeLineSectionCounts: @ 0x085D688C
 	.endif
 	.globl gBattlePalaceFunctions
 gBattlePalaceFunctions: @ 0x085D68CC
-	.4byte sub_08195580
-	.4byte sub_08195638
-	.4byte sub_081956E4
-	.4byte sub_081957B0
-	.4byte sub_08195820
-	.4byte sub_08195850
-	.4byte sub_0819587C
-	.4byte sub_081958E4
-	.4byte sub_08195928
+	.4byte InitPalaceChallenge
+	.4byte GetPalaceData
+	.4byte SetPalaceData
+	.4byte GetPalaceCommentId
+	.4byte SetPalaceOpponent
+	.4byte BufferOpponentIntroSpeech
+	.4byte IncrementPalaceStreak
+	.4byte SavePalaceChallenge
+	.4byte SetRandomPalacePrize
 	.4byte sub_081959B8
 	.if (. - gBattlePalaceFunctions) != (10 * 4)
 	.error "Battle Palace function table has the wrong size"

@@ -15109,7 +15109,7 @@ _0804D4FC:
 	b _0804D6B2
 _0804D50A:
 	ldrb r0, [r5]
-	bl sub_0803B9E4
+	bl SwitchPartyOrder
 	b _0804D6B2
 	.align 2, 0
 _0804D514: .4byte 0x02022C90
@@ -15270,11 +15270,11 @@ _0804D644:
 	adds r1, r0, r1
 	adds r1, #0x5c
 	ldrb r1, [r1]
-	bl sub_08056DEC
+	bl SwitchPartyOrderInGameMulti
 	b _0804D666
 _0804D660:
 	ldrb r0, [r7]
-	bl sub_0803B9E4
+	bl SwitchPartyOrder
 _0804D666:
 	ldr r1, _0804D6C0
 	movs r5, #0xfd
@@ -18002,7 +18002,7 @@ _0804EC82:
 _0804EC8C: .4byte 0x03002360
 _0804EC90: .4byte 0x02024118
 _0804EC94:
-	bl sub_0804EF50
+	bl SlideOutLevelUpBanner
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0804ED0A
@@ -18336,8 +18336,8 @@ _0804EF2C:
 	bx r0
 	thumb_func_end PutLevelAndGenderOnLvlUpBox
 
-	thumb_func_start sub_0804EF50
-sub_0804EF50: @ 0x0804EF50
+	thumb_func_start SlideOutLevelUpBanner
+SlideOutLevelUpBanner: @ 0x0804EF50
 	push {lr}
 	ldr r0, _0804EF64
 	ldrh r1, [r0]
@@ -18374,7 +18374,7 @@ _0804EF7E:
 _0804EF8C:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0804EF50
+	thumb_func_end SlideOutLevelUpBanner
 
 	thumb_func_start PutMonIconOnLvlUpBox
 PutMonIconOnLvlUpBox: @ 0x0804EF90
@@ -22429,7 +22429,7 @@ _08050F88:
 	cmp r0, #0
 	bne _08050FA6
 	ldrb r0, [r4]
-	bl sub_0803B9E4
+	bl SwitchPartyOrder
 _08050FA6:
 	ldr r0, _08051014
 	ldr r2, [r0]
@@ -22478,7 +22478,7 @@ _08050FEE:
 	ldrb r0, [r0]
 	lsls r1, r6, #0x18
 	lsrs r1, r1, #0x18
-	bl sub_08056DEC
+	bl SwitchPartyOrderInGameMulti
 	b _08051024
 	.align 2, 0
 _0805100C: .4byte 0x02023EB0

@@ -72,8 +72,8 @@ DestroyWonderNews: @ 0x0801AB44
 	.align 2, 0
 	thumb_func_end DestroyWonderNews
 
-	thumb_func_start sub_0801AB50
-sub_0801AB50: @ 0x0801AB50
+	thumb_func_start SaveWonderNews
+SaveWonderNews: @ 0x0801AB50
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	bl ValidateWonderNews
@@ -109,7 +109,7 @@ _0801AB9A:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801AB50
+	thumb_func_end SaveWonderNews
 
 	thumb_func_start ValidateReceivedWonderNews
 ValidateReceivedWonderNews: @ 0x0801ABA0
@@ -272,7 +272,7 @@ DestroyWonderCard: @ 0x0801ACB0
 	push {lr}
 	bl ClearSavedWonderCard
 	bl ClearSavedWonderCardMetadata
-	bl sub_0801B524
+	bl ClearSavedTrainerIds
 	bl ClearRamScript
 	bl ClearMysteryGiftFlags
 	bl ClearMysteryGiftVars
@@ -288,8 +288,8 @@ _0801ACDC: .4byte 0x03005AF0
 _0801ACE0: .4byte 0x00000BEC
 	thumb_func_end DestroyWonderCard
 
-	thumb_func_start sub_0801ACE4
-sub_0801ACE4: @ 0x0801ACE4
+	thumb_func_start SaveWonderCard
+SaveWonderCard: @ 0x0801ACE4
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	bl ValidateWonderCard
@@ -331,7 +331,7 @@ _0801AD3A:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801ACE4
+	thumb_func_end SaveWonderCard
 
 	thumb_func_start ValidateReceivedWonderCard
 ValidateReceivedWonderCard: @ 0x0801AD40
@@ -1421,8 +1421,8 @@ _0801B51C: .4byte 0x000003F2
 _0801B520: .4byte 0x082C3338
 	thumb_func_end sub_0801B4A8
 
-	thumb_func_start sub_0801B524
-sub_0801B524: @ 0x0801B524
+	thumb_func_start ClearSavedTrainerIds
+ClearSavedTrainerIds: @ 0x0801B524
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -1441,7 +1441,7 @@ sub_0801B524: @ 0x0801B524
 _0801B544: .4byte 0x03005AEC
 _0801B548: .4byte 0x000033EC
 _0801B54C: .4byte 0x0500000A
-	thumb_func_end sub_0801B524
+	thumb_func_end ClearSavedTrainerIds
 
 	thumb_func_start RecordTrainerId
 RecordTrainerId: @ 0x0801B550

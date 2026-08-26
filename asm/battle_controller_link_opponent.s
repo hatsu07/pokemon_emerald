@@ -1063,8 +1063,8 @@ _080647F0:
 	.align 2, 0
 	thumb_func_end LinkOpponentHandleFaintingCry
 
-	thumb_func_start sub_080647F8
-sub_080647F8: @ 0x080647F8
+	thumb_func_start HideHealthboxAfterMonFaint
+HideHealthboxAfterMonFaint: @ 0x080647F8
 	push {lr}
 	ldr r2, _0806482C
 	ldr r0, _08064830
@@ -1094,7 +1094,7 @@ _0806482C: .4byte 0x020205AC
 _08064830: .4byte 0x02023E88
 _08064834: .4byte 0x02023D08
 _08064838: .4byte 0x03005AD0
-	thumb_func_end sub_080647F8
+	thumb_func_end HideHealthboxAfterMonFaint
 
 	thumb_func_start sub_0806483C
 sub_0806483C: @ 0x0806483C
