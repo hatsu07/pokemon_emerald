@@ -66,9 +66,9 @@ void Free(void *ptr);
 void FreeAllWindowBuffers(void);
 void DestroyTask(u8 taskId);
 void SetMainCallback2(void (*callback)(void));
-void sub_08085B50(void);
+void CB2_ReturnToFieldFadeFromBlack(void);
 u8 *StringCopy(u8 *dest, const u8 *src);
-u16 sub_080BFE9C(void);
+u16 HasAllMons(void);
 void SetGpuReg(u16 reg, u16 value);
 void PutWindowTilemap(u8 windowId);
 void CopyWindowToVram(u8 windowId, u8 mode);
@@ -120,7 +120,7 @@ void Task_DiplomaFadeOut(u8 taskId)
         Free(sDiplomaTilemapPtr_JP);
         FreeAllWindowBuffers();
         DestroyTask(taskId);
-        SetMainCallback2(sub_08085B50);
+        SetMainCallback2(CB2_ReturnToFieldFadeFromBlack);
     }
 }
 
@@ -140,7 +140,7 @@ void DisplayDiplomaText(void)
     PrintDiplomaText(gText_Rom_5C8BAE, 0x58, 2);
     PrintDiplomaText(gOptionMenuData_085C8BBB, 0, 0x22);
 
-    if (sub_080BFE9C())
+    if (HasAllMons())
     {
         SetGpuReg(0x14, 0x100);
         PrintDiplomaText(gText_DexNational, 0, 0x22);

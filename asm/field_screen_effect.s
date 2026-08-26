@@ -902,8 +902,8 @@ sub_080AEFD0: @ 0x080AEFD0
 _080AEFE8: .4byte 0x080AEFAD
 	thumb_func_end sub_080AEFD0
 
-	thumb_func_start sub_080AEFEC
-sub_080AEFEC: @ 0x080AEFEC
+	thumb_func_start FieldCB_ReturnToFieldNoScriptCheckMusic
+FieldCB_ReturnToFieldNoScriptCheckMusic: @ 0x080AEFEC
 	push {lr}
 	bl ScriptContext2_Enable
 	bl Overworld_PlaySpecialMapMusic
@@ -915,7 +915,7 @@ sub_080AEFEC: @ 0x080AEFEC
 	bx r0
 	.align 2, 0
 _080AF008: .4byte 0x080AEFAD
-	thumb_func_end sub_080AEFEC
+	thumb_func_end FieldCB_ReturnToFieldNoScriptCheckMusic
 
 	thumb_func_start PaletteFadeActive
 PaletteFadeActive: @ 0x080AF00C

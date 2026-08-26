@@ -4067,7 +4067,7 @@ sub_081C67CC: @ 0x081C67CC
 	ldr r1, _081C67E4
 	adds r0, r0, r1
 	movs r1, #8
-	bl sub_08122350
+	bl CreateSwapLineSprites
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -4086,7 +4086,7 @@ sub_081C67E8: @ 0x081C67E8
 	ldr r1, _081C6808
 	adds r0, r0, r1
 	movs r1, #8
-	bl sub_08122408
+	bl SetSwapLineSpritesInvisibility
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -4110,7 +4110,7 @@ sub_081C680C: @ 0x081C680C
 	lsrs r3, r3, #0x10
 	movs r1, #0x88
 	movs r2, #0x78
-	bl sub_08122454
+	bl UpdateSwapLineSpritesPos
 	pop {r0}
 	bx r0
 	.align 2, 0

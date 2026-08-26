@@ -2679,8 +2679,8 @@ _080ABCD8: .4byte 0x020380F4
 _080ABCDC: .4byte 0x000006C6
 	thumb_func_end sub_080ABCCC
 
-	thumb_func_start sub_080ABCE0
-sub_080ABCE0: @ 0x080ABCE0
+	thumb_func_start SetWeatherPalStateIdle
+SetWeatherPalStateIdle: @ 0x080ABCE0
 	ldr r0, _080ABCEC
 	ldr r1, _080ABCF0
 	adds r0, r0, r1
@@ -2690,7 +2690,7 @@ sub_080ABCE0: @ 0x080ABCE0
 	.align 2, 0
 _080ABCEC: .4byte 0x020380F4
 _080ABCF0: .4byte 0x000006C6
-	thumb_func_end sub_080ABCE0
+	thumb_func_end SetWeatherPalStateIdle
 
 	thumb_func_start PreservePaletteInWeather
 PreservePaletteInWeather: @ 0x080ABCF4

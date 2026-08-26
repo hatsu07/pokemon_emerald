@@ -312,7 +312,7 @@ CB2_InitCopyrightScreenAfterBootup: @ 0x0816CC90
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0816CCDE
-	bl sub_08153498
+	bl GetSaveBlocksPointersBaseOffset
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	bl SetSaveBlocksPointers

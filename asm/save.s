@@ -1841,8 +1841,8 @@ _0815348C:
 _08153494: .4byte 0x0201C000
 	thumb_func_end Save_LoadGameData
 
-	thumb_func_start sub_08153498
-sub_08153498: @ 0x08153498
+	thumb_func_start GetSaveBlocksPointersBaseOffset
+GetSaveBlocksPointersBaseOffset: @ 0x08153498
 	push {r4, r5, r6, r7, lr}
 	ldr r5, _081534AC
 	ldr r0, _081534B0
@@ -1905,7 +1905,7 @@ _08153506:
 _0815350C: .4byte 0x03005F60
 _08153510: .4byte 0x03005F40
 _08153514: .4byte 0x00000FF4
-	thumb_func_end sub_08153498
+	thumb_func_end GetSaveBlocksPointersBaseOffset
 
 	thumb_func_start TryReadSpecialSaveSection
 TryReadSpecialSaveSection: @ 0x08153518

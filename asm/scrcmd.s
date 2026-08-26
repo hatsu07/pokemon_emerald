@@ -3429,7 +3429,7 @@ ScrCmd_cmdDB: @ 0x0809A5C4
 	bne _0809A5D6
 	ldr r4, [r5, #0x64]
 _0809A5D6:
-	bl sub_08196F98
+	bl LoadMessageBoxAndBorderGfx
 	movs r0, #0
 	movs r1, #1
 	bl ClearDialogWindowAndFrame

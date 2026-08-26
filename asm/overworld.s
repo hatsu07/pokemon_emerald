@@ -3673,8 +3673,8 @@ _08085B48: .4byte 0x03005B0C
 _08085B4C: .4byte 0x080AEA65
 	thumb_func_end CB2_ReturnToFieldContinueScriptPlayMapMusic
 
-	thumb_func_start sub_08085B50
-sub_08085B50: @ 0x08085B50
+	thumb_func_start CB2_ReturnToFieldFadeFromBlack
+CB2_ReturnToFieldFadeFromBlack: @ 0x08085B50
 	push {lr}
 	bl FieldClearVBlankHBlankCallbacks
 	ldr r1, _08085B64
@@ -3686,7 +3686,7 @@ sub_08085B50: @ 0x08085B50
 	.align 2, 0
 _08085B64: .4byte 0x03005B0C
 _08085B68: .4byte 0x080AECC5
-	thumb_func_end sub_08085B50
+	thumb_func_end CB2_ReturnToFieldFadeFromBlack
 
 	thumb_func_start sub_08085B6C
 sub_08085B6C: @ 0x08085B6C

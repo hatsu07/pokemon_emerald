@@ -37,7 +37,7 @@ u8 FlagGet(u16 flag);
 void RtcCalcLocalTime(void);
 void VarSet(u16 id, u16 value);
 u16 *GetVarPointer(u16 id);
-u8 sub_0813B9F8(void);
+u8 InPokemonCenter(void);
 void ClearDailyFlags(void);
 void UpdateDewfordTrendPerDay(u16 days);
 void UpdateTVShowsPerDay(u16 days);
@@ -81,7 +81,7 @@ void InitTimeBasedEvents(void)
 
 void DoTimeBasedEvents(void)
 {
-    if (FlagGet(FLAG_SYS_CLOCK_SET) && !sub_0813B9F8())
+    if (FlagGet(FLAG_SYS_CLOCK_SET) && !InPokemonCenter())
     {
         RtcCalcLocalTime();
         UpdatePerDay(&gLocalTime_JP);

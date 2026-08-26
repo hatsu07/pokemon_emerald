@@ -68,7 +68,7 @@ bool8 FlagGet(u16 flag);
 void FlagSet(u16 flag);
 void FlagClear(u16 flag);
 void IncrementGameStat(u8 statId);
-void sub_080EEF6C(u8 caughtMons, u8 pokeblockUses);
+void TryPutSafariFanClubOnAir(u8 caughtMons, u8 pokeblockUses);
 void ScriptContext1_SetupScript(const u8 *script);
 void ScriptContext2_RunNewScript(const u8 *script);
 void ScriptContext1_Stop(void);
@@ -76,7 +76,7 @@ void SetMainCallback2(void (*callback)(void));
 void CB2_ReturnToField(void);
 void CB2_LoadMap(void);
 void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
-void sub_080AEFEC(void);
+void FieldCB_ReturnToFieldNoScriptCheckMusic(void);
 void WarpIntoMap(void);
 void *memset(void *dest, int value, unsigned long size);
 void GetXYCoordsOneStepInFrontOfPlayer(s16 *x, s16 *y);
@@ -116,7 +116,7 @@ void EnterSafariMode(void)
 
 void ExitSafariMode(void)
 {
-    sub_080EEF6C(sSafariZoneCaughtMons, sSafariZonePkblkUses);
+    TryPutSafariFanClubOnAir(sSafariZoneCaughtMons, sSafariZonePkblkUses);
     SafariZoneRetirePrompt();
     ClearAllPokeblockFeeders();
     gNumSafariBalls = 0;
@@ -159,7 +159,7 @@ void CB2_EndSafariBattle(void)
     {
         ScriptContext2_RunNewScript(EventScript_JP_082623AA);
         WarpIntoMap();
-        gFieldCallback = sub_080AEFEC;
+        gFieldCallback = FieldCB_ReturnToFieldNoScriptCheckMusic;
         SetMainCallback2(CB2_LoadMap);
     }
     else if (gBattleOutcome == 7)

@@ -39,7 +39,7 @@ u32 GetMonData(struct Pokemon *mon, s32 field);
 void SetMonData(struct Pokemon *mon, s32 field, const void *data);
 u8 GetRibbonCount(struct Pokemon *mon);
 void IncrementGameStat(u8 statId);
-void sub_080EEFFC(struct Pokemon *mon, u8 ribbonField);
+void TryPutSpotTheCutiesOnAir(struct Pokemon *mon, u8 ribbonField);
 void SetMainCallback2(void (*callback)(void));
 void CB2_DoHallOfFameScreen(void);
 void CB2_WhiteOut(void);
@@ -115,7 +115,7 @@ int GameClear(void)
         }
 
         if (ribbonCounts[0].count > 4)
-            sub_080EEFFC(&gPlayerParty[ribbonCounts[0].partyIndex], 0x43);
+            TryPutSpotTheCutiesOnAir(&gPlayerParty[ribbonCounts[0].partyIndex], 0x43);
     }
 
     SetMainCallback2(CB2_DoHallOfFameScreen);

@@ -432,7 +432,7 @@ _080C6B38:
 	adds r1, r5, #0
 	adds r1, #0x26
 	bl sub_080C6E88
-	bl sub_08196F98
+	bl LoadMessageBoxAndBorderGfx
 	movs r0, #0
 	movs r1, #0
 	bl ClearDialogWindowAndFrame
@@ -7590,7 +7590,7 @@ ShowYesNoWindow: @ 0x080CA600
 	movs r1, #1
 	movs r2, #2
 	movs r3, #2
-	bl sub_08198C08
+	bl CreateYesNoMenu
 	lsls r4, r4, #0x18
 	asrs r4, r4, #0x18
 	adds r0, r4, #0

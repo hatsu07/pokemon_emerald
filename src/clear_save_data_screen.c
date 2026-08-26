@@ -30,7 +30,7 @@ u8 SetupClearSaveDataScreen(void);
 u8 CreateTask(void (*func)(u8), u8 priority);
 void DrawStdFrameWithCustomTileAndPalette(u8 windowId, u8 copyToVram, u16 tileStart, u8 palette);
 void AddTextPrinterParameterized(u8 windowId, u8 fontId, const u8 *str, u8 x, u8 y, u8 speed, void *callback);
-void sub_08198C08(const struct WindowTemplateJP *template, u8 a1, u8 a2, u8 a3, u8 a4, u8 a5, u8 a6);
+void CreateYesNoMenu(const struct WindowTemplateJP *template, u8 a1, u8 a2, u8 a3, u8 a4, u8 a5, u8 a6);
 s8 Menu_ProcessInputNoWrapClearOnChoose(void);
 void FillWindowPixelBuffer(u8 windowId, u8 fillValue);
 void PlaySE(u16 songNum);
@@ -56,7 +56,7 @@ void Task_DoClearSaveDataScreenYesNo(u8 taskId)
 {
     DrawStdFrameWithCustomTileAndPalette(0, FALSE, 2, 14);
     AddTextPrinterParameterized(0, 1, gText_ClearAllSaveDataPrompt, 0, 2, 0, 0);
-    sub_08198C08(&gClearSaveDataMenuWindowTemplate, 1, 0, 2, 2, 14, 1);
+    CreateYesNoMenu(&gClearSaveDataMenuWindowTemplate, 1, 0, 2, 2, 14, 1);
     gTasks_JP[taskId].func = Task_ClearSaveDataScreenYesNoChoice;
 }
 

@@ -29,7 +29,7 @@ extern u8 gHeap[];
 
 void RegisterRamReset(u32 flags);
 void ClearGpuRegBits(u8 regOffset, u16 mask);
-u16 sub_08153498(void);
+u16 GetSaveBlocksPointersBaseOffset(void);
 void SetSaveBlocksPointers(u16 offset);
 void ResetMenuAndMonGlobals(void);
 void Save_ResetSaveCounters(void);
@@ -51,7 +51,7 @@ void ReloadSave(void)
 
     gMain.inBattle = FALSE;
 
-    SetSaveBlocksPointers(sub_08153498());
+    SetSaveBlocksPointers(GetSaveBlocksPointersBaseOffset());
     ResetMenuAndMonGlobals();
     Save_ResetSaveCounters();
     Save_LoadGameData(0);

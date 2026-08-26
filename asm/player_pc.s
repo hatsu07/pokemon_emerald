@@ -668,7 +668,7 @@ _0816B15C: .4byte 0x08085A31
 	thumb_func_start Mailbox_DoRedrawMailboxMenuAfterReturn
 Mailbox_DoRedrawMailboxMenuAfterReturn: @ 0x0816B160
 	push {lr}
-	bl sub_08196F98
+	bl LoadMessageBoxAndBorderGfx
 	movs r0, #0
 	movs r1, #1
 	bl ClearDialogWindowAndFrame
@@ -821,7 +821,7 @@ ItemStorage_WithdrawToss_Helper: @ 0x0816B254
 	lsls r1, r1, #3
 	adds r0, r0, r1
 	movs r1, #7
-	bl sub_08122350
+	bl CreateSwapLineSprites
 	movs r0, #0
 	movs r1, #0
 	bl DrawDialogueFrame
@@ -1423,7 +1423,7 @@ _0816B75C: .4byte 0x08085A31
 	thumb_func_start pal_fill_for_maplights_or_black
 pal_fill_for_maplights_or_black: @ 0x0816B760
 	push {r4, lr}
-	bl sub_08196F98
+	bl LoadMessageBoxAndBorderGfx
 	ldr r0, _0816B78C
 	movs r1, #0
 	bl CreateTask
@@ -1731,7 +1731,7 @@ Mailbox_UpdateMailListAfterDeposit: @ 0x0816B988
 _0816B9BE:
 	adds r0, r6, #0
 	bl ItemStorage_SetItemAndMailCount
-	bl sub_08196F98
+	bl LoadMessageBoxAndBorderGfx
 	ldr r0, _0816B9E4
 	ldrb r0, [r0, #5]
 	bl sub_081D1340
@@ -2942,7 +2942,7 @@ _0816C348:
 	adds r0, r0, r1
 	movs r1, #7
 	movs r2, #0
-	bl sub_08122408
+	bl SetSwapLineSpritesInvisibility
 	ldrb r0, [r4]
 	bl sub_0816C4A8
 	movs r0, #2
@@ -3053,7 +3053,7 @@ _0816C43A:
 	adds r0, r0, r1
 	movs r1, #7
 	movs r2, #1
-	bl sub_08122408
+	bl SetSwapLineSpritesInvisibility
 	ldr r0, [r4]
 	ldr r2, _0816C494
 	adds r0, r0, r2
@@ -3110,7 +3110,7 @@ sub_0816C4A8: @ 0x0816C4A8
 	lsrs r3, r3, #0x10
 	movs r1, #7
 	movs r2, #0x80
-	bl sub_08122454
+	bl UpdateSwapLineSpritesPos
 	pop {r0}
 	bx r0
 	.align 2, 0

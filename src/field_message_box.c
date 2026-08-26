@@ -36,7 +36,7 @@ extern struct TextFlagsJP gTextFlags;
 extern u8 gStringVar4[];
 extern struct Task gTasks[];
 
-void sub_08196F98(void);
+void LoadMessageBoxAndBorderGfx(void);
 void ClearDialogWindowAndFrame(u8 windowId, bool8 copyToVram);
 u16 RunTextPrintersAndIsPrinter0Active(void);
 u8 CreateTask(TaskFunc func, u8 priority);
@@ -72,7 +72,7 @@ void Task_DrawFieldMessage(u8 taskId)
     switch (task->data[0])
     {
     case 0:
-        sub_08196F98();
+        LoadMessageBoxAndBorderGfx();
         task->data[0]++;
         break;
     case 1:

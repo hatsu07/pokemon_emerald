@@ -42,7 +42,7 @@ sub_08196DF4: @ 0x08196DF4
 	movs r2, #0
 	bl ChangeBgY
 	bl DeactivateAllTextPrinters
-	bl sub_08196F98
+	bl LoadMessageBoxAndBorderGfx
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -249,8 +249,8 @@ _08196F90: .4byte 0x030030B4
 _08196F94: .4byte 0x02021C7C
 	thumb_func_end AddTextPrinterWithCustomSpeedForMessage
 
-	thumb_func_start sub_08196F98
-sub_08196F98: @ 0x08196F98
+	thumb_func_start LoadMessageBoxAndBorderGfx
+LoadMessageBoxAndBorderGfx: @ 0x08196F98
 	push {lr}
 	movs r1, #0x80
 	lsls r1, r1, #2
@@ -265,7 +265,7 @@ sub_08196F98: @ 0x08196F98
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08196F98
+	thumb_func_end LoadMessageBoxAndBorderGfx
 
 	thumb_func_start ClearDialogWindowAndFrame
 ClearDialogWindowAndFrame: @ 0x08196FB8
@@ -1156,7 +1156,7 @@ DisplayItemMessageOnField: @ 0x081976D0
 	adds r6, r2, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
-	bl sub_08196F98
+	bl LoadMessageBoxAndBorderGfx
 	bl GetPlayerTextSpeedDelay
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1196,7 +1196,7 @@ DisplayYesNoMenuDefaultYes: @ 0x08197714
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_08198C08
+	bl CreateYesNoMenu
 	add sp, #0xc
 	pop {r0}
 	bx r0
@@ -1221,7 +1221,7 @@ DisplayYesNoMenuWithDefault: @ 0x0819773C
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_08198C08
+	bl CreateYesNoMenu
 	add sp, #0xc
 	pop {r0}
 	bx r0
@@ -3932,8 +3932,8 @@ sub_08198BB4: @ 0x08198BB4
 	.align 2, 0
 	thumb_func_end sub_08198BB4
 
-	thumb_func_start sub_08198C08
-sub_08198C08: @ 0x08198C08
+	thumb_func_start CreateYesNoMenu
+CreateYesNoMenu: @ 0x08198C08
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4079,7 +4079,7 @@ sub_08198C08: @ 0x08198C08
 	.align 2, 0
 _08198D3C: .4byte 0x0203CA6B
 _08198D40: .4byte 0x085D7B40
-	thumb_func_end sub_08198C08
+	thumb_func_end CreateYesNoMenu
 
 	thumb_func_start sub_08198D44
 sub_08198D44: @ 0x08198D44
@@ -4096,7 +4096,7 @@ sub_08198D44: @ 0x08198D44
 	movs r2, #0
 	str r2, [sp, #8]
 	movs r3, #2
-	bl sub_08198C08
+	bl CreateYesNoMenu
 	add sp, #0xc
 	pop {r0}
 	bx r0

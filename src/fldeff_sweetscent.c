@@ -72,7 +72,7 @@ void BlendPalettes(u32 mask, u8 coeff, u16 color);
 u8 SweetScentWildEncounter(void);
 void DestroyTask(u8 taskId);
 void TryStartMirageTowerPulseBlendEffect(void);
-void sub_080ABCE0(void);
+void SetWeatherPalStateIdle(void);
 void ScriptContext1_SetupScript(const u8 *script);
 
 void FieldCallback_SweetScent(void);
@@ -158,7 +158,7 @@ void FailSweetScentEncounter(u8 taskId)
     if (!(gPaletteFade_JP.activeByte & 0x80))
     {
         CpuFastSet(gPaletteDecompressionBuffer_JP, gPlttBufferUnfaded_JP, PLTT_SIZE / 2);
-        sub_080ABCE0();
+        SetWeatherPalStateIdle();
         ScriptContext1_SetupScript(EventScript_FailSweetScent_JP);
         DestroyTask(taskId);
     }

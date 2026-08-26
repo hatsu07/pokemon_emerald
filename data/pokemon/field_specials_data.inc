@@ -590,7 +590,7 @@ gFieldSpecialsData_08592E7C: @ 0x08592E7C
 	.2byte 0x0402, 0x0401, 0x0104, 0x0005, 0x0601, 0x0103, 0x0608, 0x0901
 	.2byte 0x010D, 0x070A, 0x0B01, 0x0107, 0x040C, 0x0E01, 0x0105, 0x040F
 	.2byte 0x1A01, 0x0137
-	@ pret/pokeemerald-jp direct xref for 0x08592EA0: field_specials.s: sub_0813B9F8
+	@ pret/pokeemerald-jp direct xref for 0x08592EA0: field_specials.s: InPokemonCenter
 	.globl gFieldSpecialsData_08592EA0
 gFieldSpecialsData_08592EA0: @ 0x08592EA0
 	@ analyzed canonical ROM range 0x08592EA0-0x08592ECB

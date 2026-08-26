@@ -184,7 +184,7 @@ void LoadSpriteSheets(const struct SpriteSheet *sheets);
 u8 MapGridIsImpassableAt(s32 x, s32 y);
 void PlaySE(u16 songNum);
 void StartSpriteAffineAnim(struct Sprite *sprite, u8 animNum);
-void sub_08092960(s16 x, s16 y, s16 *destX, s16 *destY);
+void GetMapCoordsFromSpritePos(s16 x, s16 y, s16 *destX, s16 *destY);
 
 s32 GetCurrentMapRotatingGatePuzzleType(void);
 void RotatingGate_ResetAllGateOrientations(void);
@@ -324,7 +324,7 @@ u8 RotatingGate_CreateGate(u8 gateId, s16 deltaX, s16 deltaY)
     sprite->data[0] = gateId;
     sprite->coordOffsetEnabled = 1;
 
-    sub_08092960(x + deltaX, y + deltaY, &sprite->x, &sprite->y);
+    GetMapCoordsFromSpritePos(x + deltaX, y + deltaY, &sprite->x, &sprite->y);
     RotatingGate_HideGatesOutsideViewport(sprite);
     StartSpriteAffineAnim(sprite, RotatingGate_GetGateOrientation(gateId));
 

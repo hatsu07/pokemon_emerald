@@ -164,9 +164,9 @@ void LoadSpriteSheet(const struct SpriteSheet *sheet);
 void LoadSpritePalette(const struct SpritePalette *palette);
 void InitSpriteAffineAnim(struct Sprite *sprite);
 u8 AddItemIconSprite(u16 tilesTag, u16 paletteTag, u16 itemId);
-void sub_08122350(u8 *spriteIds, u8 count);
-void sub_08122408(u8 *spriteIds, u8 count, bool8 invisible);
-void sub_08122454(u8 *spriteIds, u8 count, s16 x, u16 y);
+void CreateSwapLineSprites(u8 *spriteIds, u8 count);
+void SetSwapLineSpritesInvisibility(u8 *spriteIds, u8 count, bool8 invisible);
+void UpdateSwapLineSpritesPos(u8 *spriteIds, u8 count, s16 x, u16 y);
 void *memset(void *dest, int value, unsigned long size);
 void *memcpy(void *dest, const void *src, unsigned long size);
 bool8 IsEnigmaBerryValid(void);
@@ -325,20 +325,20 @@ void RemoveBagItemIconSprite(u8 id)
 
 void CreateItemMenuSwapLine(void)
 {
-    sub_08122350(&gBagMenu->spriteIds[ITEMMENUSPRITE_SWAP_LINE],
+    CreateSwapLineSprites(&gBagMenu->spriteIds[ITEMMENUSPRITE_SWAP_LINE],
                  ITEMMENU_SWAP_LINE_LENGTH);
 }
 
 void SetItemMenuSwapLineInvisibility(bool8 invisible)
 {
-    sub_08122408(&gBagMenu->spriteIds[ITEMMENUSPRITE_SWAP_LINE],
+    SetSwapLineSpritesInvisibility(&gBagMenu->spriteIds[ITEMMENUSPRITE_SWAP_LINE],
                  ITEMMENU_SWAP_LINE_LENGTH,
                  invisible);
 }
 
 void UpdateItemMenuSwapLinePos(u8 y)
 {
-    sub_08122454(&gBagMenu->spriteIds[ITEMMENUSPRITE_SWAP_LINE],
+    UpdateSwapLineSpritesPos(&gBagMenu->spriteIds[ITEMMENUSPRITE_SWAP_LINE],
                  ITEMMENU_SWAP_LINE_LENGTH | SWAP_LINE_HAS_MARGIN,
                  120,
                  (y + 1) * 16);

@@ -20,7 +20,7 @@ void CB2_ReturnToField(void);
 void SetMainCallback2(void (*callback)(void));
 void ScriptContext2_Enable(void);
 void Overworld_PlaySpecialMapMusic(void);
-void sub_080E1850(void);
+void ScriptMenu_CreatePCMultichoice(void);
 void ScriptMenu_DisplayPCStartupPrompt(void);
 void BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 targetY, u16 blendColor);
 u8 CreateTask(void (*func)(u8), u8 priority);
@@ -45,7 +45,7 @@ void ReshowPCMenuAfterHallOfFamePC(void)
 {
     ScriptContext2_Enable();
     Overworld_PlaySpecialMapMusic();
-    sub_080E1850();
+    ScriptMenu_CreatePCMultichoice();
     ScriptMenu_DisplayPCStartupPrompt();
     BeginNormalPaletteFade((u32)-1, 0, 16, 0, 0);
     CreateTask(Task_WaitForPaletteFade, 10);

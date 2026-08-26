@@ -527,7 +527,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x103, ShowBerryBlenderRecordWindow
 	script_special_handler 0x104, SetTrickHouseEndRoomFlag
 	script_special_handler 0x105, ResetTrickHouseEndRoomFlag
-	script_special_handler 0x106, sub_080E1850
+	script_special_handler 0x106, ScriptMenu_CreatePCMultichoice
 	script_special_handler 0x107, AccessHallOfFamePC
 	script_special_handler 0x108, Special_ShowDiploma
 	script_special_handler 0x109, CheckLeadMonCool

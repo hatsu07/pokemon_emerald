@@ -1658,7 +1658,7 @@ InitBgsAndWindows: @ 0x080C29B8
 	ldr r0, _080C2A30
 	bl InitWindows
 	bl DeactivateAllTextPrinters
-	bl sub_08196F98
+	bl LoadMessageBoxAndBorderGfx
 	pop {r0}
 	bx r0
 	.align 2, 0

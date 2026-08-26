@@ -35,9 +35,9 @@ u8 *GetMonNickname(struct Pokemon *mon, u8 *dest);
 void FieldEffectActiveListRemove(u8 id);
 void EnableBothScriptContexts(void);
 
-void FldEff_UseStrength(void);
-bool8 sub_08145EEC(void);
-void sub_08145F34(void);
+void FieldCallback_Strength(void);
+bool8 FldEff_UseStrength(void);
+void StartStrengthFieldEffect(void);
 
 bool8 SetUpFieldMove_Strength(void)
 {
@@ -45,30 +45,30 @@ bool8 SetUpFieldMove_Strength(void)
     {
         gSpecialVar_Result = GetCursorSelectionMonId();
         gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
-        gPostMenuFieldCallback = FldEff_UseStrength;
+        gPostMenuFieldCallback = FieldCallback_Strength;
         return TRUE;
     }
 
     return FALSE;
 }
 
-void FldEff_UseStrength(void)
+void FieldCallback_Strength(void)
 {
     gFieldEffectArguments[0] = GetCursorSelectionMonId();
     ScriptContext1_SetupScript(EventScript_08256797);
 }
 
-bool8 sub_08145EEC(void)
+bool8 FldEff_UseStrength(void)
 {
     u8 taskId = oei_task_add();
 
-    gTasks[taskId].data[8] = (u32)sub_08145F34 >> 16;
-    gTasks[taskId].data[9] = (u32)sub_08145F34;
+    gTasks[taskId].data[8] = (u32)StartStrengthFieldEffect >> 16;
+    gTasks[taskId].data[9] = (u32)StartStrengthFieldEffect;
     GetMonNickname(&gPlayerParty[gFieldEffectArguments[0]], gStringVar1);
     return FALSE;
 }
 
-void sub_08145F34(void)
+void StartStrengthFieldEffect(void)
 {
     FieldEffectActiveListRemove(0x28);
     EnableBothScriptContexts();

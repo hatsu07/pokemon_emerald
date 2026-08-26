@@ -8766,7 +8766,7 @@ _08016B2C: .4byte 0x03005B68
 sub_08016B30: @ 0x08016B30
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08196F98
+	bl LoadMessageBoxAndBorderGfx
 	movs r0, #0
 	movs r1, #1
 	bl ClearDialogWindowAndFrame
@@ -8813,7 +8813,7 @@ PrintOnTextbox: @ 0x08016B74
 	beq _08016BAC
 	b _08016BBE
 _08016B86:
-	bl sub_08196F98
+	bl LoadMessageBoxAndBorderGfx
 	movs r0, #0
 	movs r1, #1
 	bl ClearDialogWindowAndFrame

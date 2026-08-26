@@ -275,7 +275,7 @@ CreateYesNoMenuWithCallbacks: @ 0x08121F84
 	str r5, [sp, #4]
 	movs r4, #0
 	str r4, [sp, #8]
-	bl sub_08198C08
+	bl CreateYesNoMenu
 	ldr r2, _08121FDC
 	ldr r0, [r7]
 	ldr r1, [r7, #4]
@@ -806,8 +806,8 @@ _08122348: .4byte gMenuHelpersData_0857B0E4
 _0812234C: .4byte gMenuHelpersData_0857B0EC
 	thumb_func_end LoadListMenuArrowsGfx
 
-	thumb_func_start sub_08122350
-sub_08122350: @ 0x08122350
+	thumb_func_start CreateSwapLineSprites
+CreateSwapLineSprites: @ 0x08122350
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -861,7 +861,7 @@ _081223A8:
 	.align 2, 0
 _081223B4: .4byte 0x020205AC
 _081223B8: .4byte gMenuHelpersData_0857B0F4
-	thumb_func_end sub_08122350
+	thumb_func_end CreateSwapLineSprites
 
 	thumb_func_start sub_081223BC
 sub_081223BC: @ 0x081223BC
@@ -907,8 +907,8 @@ _08122402:
 	bx r0
 	thumb_func_end sub_081223BC
 
-	thumb_func_start sub_08122408
-sub_08122408: @ 0x08122408
+	thumb_func_start SetSwapLineSpritesInvisibility
+SetSwapLineSpritesInvisibility: @ 0x08122408
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	lsls r1, r1, #0x18
@@ -949,10 +949,10 @@ _0812244A:
 	bx r0
 	.align 2, 0
 _08122450: .4byte 0x020205AC
-	thumb_func_end sub_08122408
+	thumb_func_end SetSwapLineSpritesInvisibility
 
-	thumb_func_start sub_08122454
-sub_08122454: @ 0x08122454
+	thumb_func_start UpdateSwapLineSpritesPos
+UpdateSwapLineSpritesPos: @ 0x08122454
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1027,5 +1027,5 @@ _081224D4:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08122454
+	thumb_func_end UpdateSwapLineSpritesPos
 

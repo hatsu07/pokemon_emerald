@@ -45,7 +45,7 @@ u8 GetCursorSelectionMonId(void);
 u8 oei_task_add(void);
 void SetPlayerAvatarTransitionFlags(u8 flags);
 void FieldEffectActiveListRemove(u8 id);
-void sub_080B7720(void);
+void FldEff_TeleportWarpOut(void);
 
 void FieldCallback_Teleport(void);
 void StartTeleportFieldEffect(void);
@@ -82,5 +82,5 @@ u8 FldEff_UseTeleport(void)
 void StartTeleportFieldEffect(void)
 {
     FieldEffectActiveListRemove(FLDEFF_USE_TELEPORT);
-    sub_080B7720();
+    FldEff_TeleportWarpOut();
 }

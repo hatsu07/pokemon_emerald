@@ -571,7 +571,7 @@ _0809F1B0:
 	.align 2, 0
 _0809F1B8: .4byte 0x020372B9
 _0809F1BC:
-	bl sub_08196F98
+	bl LoadMessageBoxAndBorderGfx
 	ldr r0, _0809F1DC
 	ldrb r0, [r0]
 	bl sub_081977C8

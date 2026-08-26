@@ -4025,7 +4025,7 @@ _080E83C8:
 	ldr r0, _080E83E0
 	bl InitWindows
 	bl DeactivateAllTextPrinters
-	bl sub_08196F98
+	bl LoadMessageBoxAndBorderGfx
 	ldr r1, _080E83E4
 	movs r0, #0x87
 	lsls r0, r0, #3
