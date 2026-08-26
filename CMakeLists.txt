@@ -7967,6 +7967,33 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${ROTATING_GATE_C_OBJECT}")
 # END MATCHING AGBCC ROTATING GATE BATCH349
+# BEGIN MATCHING AGBCC ITEM MENU ICONS BATCH352
+set(ITEM_MENU_ICONS_C_SOURCE "${CMAKE_SOURCE_DIR}/src/item_menu_icons.c")
+set(ITEM_MENU_ICONS_C_ASM "${C_BUILD_DIR}/item_menu_icons.s")
+set(ITEM_MENU_ICONS_C_OBJECT "${C_BUILD_DIR}/item_menu_icons.o")
+
+add_custom_command(
+    OUTPUT "${ITEM_MENU_ICONS_C_OBJECT}"
+    BYPRODUCTS "${ITEM_MENU_ICONS_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${ITEM_MENU_ICONS_C_SOURCE}"
+        --asm-output "${ITEM_MENU_ICONS_C_ASM}"
+        --object-output "${ITEM_MENU_ICONS_C_OBJECT}"
+        --symbol-size "UpdateSwitchPocketRotatingBallCoords=36"
+    DEPENDS
+        "${ITEM_MENU_ICONS_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${ITEM_MENU_ICONS_C_OBJECT}")
+# END MATCHING AGBCC ITEM MENU ICONS BATCH352
+
 
 
 
@@ -8804,6 +8831,42 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC ROTATING GATE LINKER BATCH349
+# BEGIN MATCHING AGBCC ITEM MENU ICONS LINKER BATCH352
+set(ITEM_MENU_ICONS_LD_ASM "${ASM_BUILD_DIR}/item_menu_icons.o(.text);")
+set(ITEM_MENU_ICONS_LD_C "${ITEM_MENU_ICONS_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${ITEM_MENU_ICONS_LD_ASM}"
+    ITEM_MENU_ICONS_LD_ASM_POS)
+if(ITEM_MENU_ICONS_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "item_menu_icons.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${ITEM_MENU_ICONS_LD_ASM}"
+    "${ITEM_MENU_ICONS_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+
+set(ITEM_MENU_ICONS_ABSOLUTE_BINDINGS
+    "gBagMenu = 0x0203CB20;\ngDecompressionBuffer = 0x0201C000;\n")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "SECTIONS"
+    ITEM_MENU_ICONS_SECTIONS_POS)
+if(ITEM_MENU_ICONS_SECTIONS_POS EQUAL -1)
+    message(FATAL_ERROR
+        "SECTIONS marker missing before item menu icons alias insertion")
+endif()
+
+string(REPLACE
+    "SECTIONS"
+    "${ITEM_MENU_ICONS_ABSOLUTE_BINDINGS}SECTIONS"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC ITEM MENU ICONS LINKER BATCH352
+
 
 
 
