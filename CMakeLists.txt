@@ -7882,6 +7882,34 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${POKEMON_ICON_C_OBJECT}")
 # END MATCHING AGBCC POKEMON ICON BATCH341
+# BEGIN MATCHING AGBCC ROAMER BATCH343
+set(ROAMER_C_SOURCE "${CMAKE_SOURCE_DIR}/src/roamer.c")
+set(ROAMER_C_ASM "${C_BUILD_DIR}/roamer.s")
+set(ROAMER_C_OBJECT "${C_BUILD_DIR}/roamer.o")
+
+add_custom_command(
+    OUTPUT "${ROAMER_C_OBJECT}"
+    BYPRODUCTS "${ROAMER_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${ROAMER_C_SOURCE}"
+        --asm-output "${ROAMER_C_ASM}"
+        --object-output "${ROAMER_C_OBJECT}"
+        --symbol-size "IsRoamerAt=64"
+        --symbol-size "TryStartRoamerEncounter=60"
+    DEPENDS
+        "${ROAMER_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${ROAMER_C_OBJECT}")
+# END MATCHING AGBCC ROAMER BATCH343
+
 
 
 
@@ -8611,6 +8639,42 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC POKEMON ICON LINKER BATCH341
+# BEGIN MATCHING AGBCC ROAMER LINKER BATCH343
+set(ROAMER_LD_ASM "${ASM_BUILD_DIR}/roamer.o(.text);")
+set(ROAMER_LD_C "${ROAMER_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${ROAMER_LD_ASM}"
+    ROAMER_LD_ASM_POS)
+if(ROAMER_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "roamer.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${ROAMER_LD_ASM}"
+    "${ROAMER_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+
+set(ROAMER_ABSOLUTE_BINDINGS
+    "gEnemyParty = 0x020243E8;\nsLocationHistory = 0x0203B94C;\nsRoamerLocation = 0x0203B952;\n")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "SECTIONS"
+    ROAMER_SECTIONS_POS)
+if(ROAMER_SECTIONS_POS EQUAL -1)
+    message(FATAL_ERROR
+        "SECTIONS marker missing before roamer alias insertion")
+endif()
+
+string(REPLACE
+    "SECTIONS"
+    "${ROAMER_ABSOLUTE_BINDINGS}SECTIONS"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC ROAMER LINKER BATCH343
+
 
 
 
