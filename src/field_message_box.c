@@ -191,7 +191,7 @@ bool8 IsFieldMessageBoxHidden(void)
     return FALSE;
 }
 
-void sub_08097CE0(void)
+void ClearFieldMessageBoxAndFrame(void)
 {
     task_del_textbox();
     ClearStdWindowAndFrame(0, TRUE);

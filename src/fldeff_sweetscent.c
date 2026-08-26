@@ -59,7 +59,7 @@ extern const u8 EventScript_JP_08256A14[];
 void FieldCallback_PrepareFadeInFromMenu(void);
 u32 FieldEffectStart(u8 id);
 u8 GetCursorSelectionMonId(void);
-void sub_080ABCCC(void);
+void SetWeatherPalStateScreenFadingOut(void);
 u8 oei_task_add(void);
 void PlaySE(u16 songNum);
 void CpuFastSet(const void *src, void *dest, u32 control);
@@ -97,7 +97,7 @@ u8 FldEff_SweetScent(void)
 {
     u8 taskId;
 
-    sub_080ABCCC();
+    SetWeatherPalStateScreenFadingOut();
     taskId = oei_task_add();
     gTasks_JP[taskId].data[8] = (u32)StartSweetScentFieldEffect >> 16;
     gTasks_JP[taskId].data[9] = (u32)StartSweetScentFieldEffect;

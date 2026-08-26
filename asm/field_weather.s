@@ -2666,8 +2666,8 @@ _080ABCC4: .4byte 0x020380F4
 _080ABCC8: .4byte 0x000006D3
 	thumb_func_end IsWeatherChangeComplete
 
-	thumb_func_start sub_080ABCCC
-sub_080ABCCC: @ 0x080ABCCC
+	thumb_func_start SetWeatherPalStateScreenFadingOut
+SetWeatherPalStateScreenFadingOut: @ 0x080ABCCC
 	ldr r0, _080ABCD8
 	ldr r1, _080ABCDC
 	adds r0, r0, r1
@@ -2677,7 +2677,7 @@ sub_080ABCCC: @ 0x080ABCCC
 	.align 2, 0
 _080ABCD8: .4byte 0x020380F4
 _080ABCDC: .4byte 0x000006C6
-	thumb_func_end sub_080ABCCC
+	thumb_func_end SetWeatherPalStateScreenFadingOut
 
 	thumb_func_start SetWeatherPalStateIdle
 SetWeatherPalStateIdle: @ 0x080ABCE0
