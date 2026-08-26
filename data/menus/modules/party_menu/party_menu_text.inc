@@ -1,5 +1,5 @@
 .if .L__inc_fragment_select_4c8625a551ab == 1
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	.globl gText_Rom_5CA036
 gText_Rom_5CA036: @ 0x085CA036
 	.string "ポケモンを　えらんで　ください{EOS}"
@@ -10,7 +10,7 @@ gText_Rom_5CA036: @ 0x085CA036
 	.space 0x10 - (. - gText_Rom_5CA036)
 	.endif
 
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	.globl gText_Rom_5CA046
 gText_Rom_5CA046: @ 0x085CA046
 	.string "どこに　いどうしますか？{EOS}"
@@ -21,7 +21,7 @@ gText_Rom_5CA046: @ 0x085CA046
 	.space 0xd - (. - gText_Rom_5CA046)
 	.endif
 
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	.globl gText_Rom_5CA053
 gText_Rom_5CA053: @ 0x085CA053
 	.string "どのポケモンに　おしえますか？{EOS}"
@@ -32,7 +32,7 @@ gText_Rom_5CA053: @ 0x085CA053
 	.space 0x10 - (. - gText_Rom_5CA053)
 	.endif
 
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	.globl gText_Rom_5CA063
 gText_Rom_5CA063: @ 0x085CA063
 	.string "どのポケモンに　つかいますか？{EOS}"
@@ -43,7 +43,7 @@ gText_Rom_5CA063: @ 0x085CA063
 	.space 0x10 - (. - gText_Rom_5CA063)
 	.endif
 
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	.globl gText_Rom_5CA073
 gText_Rom_5CA073: @ 0x085CA073
 	.string "どのポケモンに　もたせますか？{EOS}"
@@ -64,7 +64,7 @@ gText_DoWhatWithPokemon: @ 0x085CA083
 	.if (. - gText_DoWhatWithPokemon) < 0xa
 	.space 0xa - (. - gText_DoWhatWithPokemon)
 	.endif
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	.globl gText_Rom_5CA08D
 gText_Rom_5CA08D: @ 0x085CA08D
 	.string "きれるものが　ありません！{EOS}"
@@ -75,7 +75,7 @@ gText_Rom_5CA08D: @ 0x085CA08D
 	.space 0xe - (. - gText_Rom_5CA08D)
 	.endif
 
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5CA09B
 gText_Rom_5CA09B: @ 0x085CA09B
@@ -84,7 +84,7 @@ gText_Rom_5CA09B: @ 0x085CA09B
 	.error "gText_Rom_5CA09B must retain its original byte length"
 	.endif
 
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	.globl gText_Rom_5CA0A6
 gText_Rom_5CA0A6: @ 0x085CA0A6
 	.string "すでに　なみのり　しています{EOS}"
@@ -95,7 +95,7 @@ gText_Rom_5CA0A6: @ 0x085CA0A6
 	.space 0xf - (. - gText_Rom_5CA0A6)
 	.endif
 
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5CA0B5
 gText_Rom_5CA0B5: @ 0x085CA0B5
@@ -104,7 +104,7 @@ gText_Rom_5CA0B5: @ 0x085CA0B5
 	.error "gText_Rom_5CA0B5 must retain its original byte length"
 	.endif
 .elseif .L__inc_fragment_select_4c8625a551ab == 3
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	.globl gText_Rom_5CA0E4
 gText_Rom_5CA0E4: @ 0x085CA0E4
 	.string "これでは　たたかえません！{EOS}"
@@ -115,7 +115,7 @@ gText_Rom_5CA0E4: @ 0x085CA0E4
 	.space 0xe - (. - gText_Rom_5CA0E4)
 	.endif
 
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	.globl gText_Rom_5CA0F2
 gText_Rom_5CA0F2: @ 0x085CA0F2
 	.string "どのポケモンを　あずけますか？{EOS}"
@@ -126,7 +126,7 @@ gText_Rom_5CA0F2: @ 0x085CA0F2
 	.space 0x10 - (. - gText_Rom_5CA0F2)
 	.endif
 
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	.globl gText_Rom_5CA102
 gText_Rom_5CA102: @ 0x085CA102
 	.string "たいりょくが　たりません……{EOS}"
@@ -137,7 +137,7 @@ gText_Rom_5CA102: @ 0x085CA102
 	.space 0xf - (. - gText_Rom_5CA102)
 	.endif
 
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5CA111
 gText_Rom_5CA111: @ 0x085CA111
@@ -146,7 +146,7 @@ gText_Rom_5CA111: @ 0x085CA111
 	.error "gText_Rom_5CA111 must retain its original byte length"
 	.endif
 
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	.globl gText_Rom_5CA11F
 gText_Rom_5CA11F: @ 0x085CA11F
 	.string "おなじ　ポケモンが　います！{EOS}"
@@ -157,7 +157,7 @@ gText_Rom_5CA11F: @ 0x085CA11F
 	.space 0xf - (. - gText_Rom_5CA11F)
 	.endif
 
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	.globl gText_Rom_5CA12E
 gText_Rom_5CA12E: @ 0x085CA12E
 	.string "おなじ　どうぐを　もってます{EOS}"
@@ -168,7 +168,7 @@ gText_Rom_5CA12E: @ 0x085CA12E
 	.space 0xf - (. - gText_Rom_5CA12E)
 	.endif
 
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	.globl gText_Rom_5CA13D
 gText_Rom_5CA13D: @ 0x085CA13D
 	.string "ながれが　はやくて　ダメだ！{EOS}"
@@ -189,7 +189,7 @@ gText_DoWhatWithMail: @ 0x085CA14C
 	.if (. - gText_DoWhatWithMail) < 0xd
 	.space 0xd - (. - gText_DoWhatWithMail)
 	.endif
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	.globl gText_Rom_5CA159
 gText_Rom_5CA159: @ 0x085CA159
 	.string "ポケモンか　もどるを　せんたく{EOS}"
@@ -200,7 +200,7 @@ gText_Rom_5CA159: @ 0x085CA159
 	.space 0x10 - (. - gText_Rom_5CA159)
 	.endif
 
-	@ asm/party_menu.s:6232 display_pokemon_menu_message
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5CA169
 gText_Rom_5CA169: @ 0x085CA169
@@ -209,7 +209,7 @@ gText_Rom_5CA169: @ 0x085CA169
 	.error "gText_Rom_5CA169 must retain its original byte length"
 	.endif
 
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	.globl gText_Rom_5CA179
 gText_Rom_5CA179: @ 0x085CA179
 	.string "サイクリングを　たのしもう！{EOS}"
@@ -220,7 +220,7 @@ gText_Rom_5CA179: @ 0x085CA179
 	.space 0xf - (. - gText_Rom_5CA179)
 	.endif
 
-	@ asm/party_menu.s:6232 display_pokemon_menu_message (+1 aliases)
+	@ asm/party_menu.s:6232 DisplayPartyMenuStdMessage (+1 aliases)
 	.globl gText_Rom_5CA188
 gText_Rom_5CA188: @ 0x085CA188
 	.string "すでに　つかっています！{EOS}"

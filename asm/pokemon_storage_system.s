@@ -5943,7 +5943,7 @@ LoadPSSMenuGfx: @ 0x080C98B8
 	movs r0, #1
 	bl ShowBg
 	movs r0, #1
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	add sp, #4
 	pop {r4, r5}
 	pop {r0}
@@ -6161,7 +6161,7 @@ RefreshCursorMonData: @ 0x080C9AA4
 	bl PrintCursorMonInfo
 	bl sub_080C9EC0
 	movs r0, #0
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -6740,7 +6740,7 @@ _080C9F4A:
 	movs r0, #0
 	bl sub_080D21B8
 	movs r0, #1
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	add sp, #4
 	pop {r4}
 	pop {r0}
@@ -6822,7 +6822,7 @@ _080C9FF4:
 	bl sub_080D21B8
 _080CA016:
 	movs r0, #1
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r0, _080CA030
 	ldr r0, [r0]
 	ldr r1, _080CA034
@@ -6894,7 +6894,7 @@ ShowPartyMenu: @ 0x080CA070
 	movs r0, #1
 	bl sub_080D21B8
 	movs r0, #1
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	movs r0, #8
 	bl MovePartySprites
 	ldr r1, [r4]
@@ -7014,7 +7014,7 @@ HidePartyMenu: @ 0x080CA12C
 	cmp r0, #0x14
 	beq _080CA1B0
 	movs r0, #1
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	movs r0, #1
 	b _080CA1DA
 	.align 2, 0
@@ -7036,7 +7036,7 @@ _080CA1B0:
 	movs r0, #2
 	bl sub_080D21B8
 	movs r0, #1
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 _080CA1D8:
 	movs r0, #0
 _080CA1DA:
@@ -7073,7 +7073,7 @@ _080CA210:
 	movs r0, #2
 	bl sub_080D21B8
 	movs r0, #1
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	add sp, #4
 	pop {r0}
 	bx r0
@@ -7283,7 +7283,7 @@ UpdatePartySlotColors: @ 0x080CA384
 	movs r0, #1
 	bl sub_080D21B8
 	movs r0, #1
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	add sp, #4
 	pop {r0}
 	bx r0
@@ -7561,7 +7561,7 @@ _080CA594:
 	movs r1, #2
 	bl CopyWindowToVram
 	movs r0, #0
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	add sp, #0xc
 	pop {r4, r5, r6}
 	pop {r0}
@@ -7610,7 +7610,7 @@ ClearBottomWindow: @ 0x080CA638
 	movs r1, #0
 	bl ClearStdWindowAndFrameToTransparent
 	movs r0, #0
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	pop {r0}
 	bx r0
 	thumb_func_end ClearBottomWindow
@@ -18271,7 +18271,7 @@ AddMenu: @ 0x080CF84C
 	movs r3, #2
 	bl InitMenuDefaultCursorHeight
 	movs r0, #0
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r0, [r5]
 	ldr r2, _080CF944
 	adds r0, r0, r2
@@ -21580,7 +21580,7 @@ _080D1220:
 	movs r3, #0xc
 	bl FillBgTilemapBufferRect
 	movs r0, #0
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	movs r0, #1
 _080D1244:
 	add sp, #0x10
@@ -21652,7 +21652,7 @@ _080D128C:
 	movs r3, #0x14
 	bl FillBgTilemapBufferRect
 	movs r0, #0
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
 	pop {r0}

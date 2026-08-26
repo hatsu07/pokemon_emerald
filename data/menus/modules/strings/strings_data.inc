@@ -153,7 +153,7 @@ gText_PkmnAlreadyKnows: @ 0x085C9E79
 	.endif
 .elseif .L__inc_fragment_select_b2cc841df96b == 2
 
-	@ asm/fldeff_softboiled.s:234 sub_081615C4
+	@ asm/fldeff_softboiled.s:234 Task_DisplaySoftboiledHPRestoredMessage
 	.globl gText_Rom_5C9E8F
 gText_Rom_5C9E8F: @ 0x085C9E8F
 	.string "{0xFD}{0x02}の　たいりょくが\n{0xFD}{0x03}　かいふくした{PAUSE_UNTIL_PRESS}{EOS}"

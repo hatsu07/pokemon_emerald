@@ -2488,7 +2488,7 @@ FinalizeRegistryMenu: @ 0x080EAA60
 	adds r0, r5, #0
 	bl AddRegistryMenuScrollArrows
 	movs r0, #0
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -2580,7 +2580,7 @@ _080EAB28:
 	ldrb r0, [r4, #0xc]
 	bl RemoveWindow
 	movs r0, #0
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r0, _080EAB68
 	ldr r0, [r0]
 	bl Free
@@ -2640,7 +2640,7 @@ ShowRegistryMenuActions: @ 0x080EAB80
 	movs r3, #2
 	bl InitMenuNormal
 	movs r0, #0
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	subs r6, #8
 	adds r4, r4, r6
 	ldr r0, _080EABF4
@@ -2719,7 +2719,7 @@ ShowRegistryMenuDeleteConfirmation: @ 0x080EAC44
 	ldrb r0, [r4, #0xe]
 	bl RemoveWindow
 	movs r0, #0
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r0, _080EACA4
 	ldrb r1, [r4, #8]
 	bl GetSecretBaseMapName
@@ -2903,7 +2903,7 @@ ReturnToMainRegistryMenu: @ 0x080EADD4
 	ldrb r0, [r5, #0xe]
 	bl RemoveWindow
 	movs r0, #0
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	subs r6, #8
 	adds r4, r4, r6
 	ldr r0, _080EAE14

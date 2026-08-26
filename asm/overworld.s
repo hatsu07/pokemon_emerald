@@ -4488,11 +4488,11 @@ InitOverworldGraphicsRegisters: @ 0x080861DC
 	bl SetGpuReg
 	bl InitOverworldBgs
 	movs r0, #1
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	movs r0, #3
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	movs r0, #0
 	movs r1, #0
 	movs r2, #0

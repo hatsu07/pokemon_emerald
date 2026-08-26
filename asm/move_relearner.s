@@ -1113,7 +1113,7 @@ _08160EE4:
 	strb r2, [r4, #4]
 _08160EF4:
 	movs r0, #1
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	bl GetCurrentSelectedMove
 	bl MoveRelearnerShowHideHearts
 	b _08160F5C

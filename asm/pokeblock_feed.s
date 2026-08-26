@@ -284,7 +284,7 @@ HandleInitBackgrounds: @ 0x08179C54
 	bl SetBgTilemapBuffer
 	bl ResetAllBgsCoordinates
 	movs r0, #1
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	movs r1, #0x82
 	lsls r1, r1, #5
 	movs r0, #0
@@ -515,7 +515,7 @@ HandleInitWindows: @ 0x08179E64
 	movs r0, #0
 	bl PutWindowTilemap
 	movs r0, #0
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	pop {r0}
 	bx r0
 	.align 2, 0

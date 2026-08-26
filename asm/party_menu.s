@@ -497,7 +497,7 @@ _081B0108:
 	ldr r0, [r4]
 	ldrh r0, [r0, #0xa]
 	lsrs r0, r0, #2
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	b _081B015C
 	.align 2, 0
 _081B0120: .4byte 0x0203CB90
@@ -657,7 +657,7 @@ AllocPartyMenuBg: @ 0x081B0228
 	bl SetBgTilemapBuffer
 	bl ResetAllBgsCoordinates
 	movs r0, #1
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	movs r1, #0x82
 	lsls r1, r1, #5
 	movs r0, #0
@@ -1005,7 +1005,7 @@ _081B050E:
 	ldrb r0, [r0, #8]
 	bl PutWindowTilemap
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	b _081B0616
 	.align 2, 0
 _081B0530: .4byte 0x0203CBA8
@@ -1116,7 +1116,7 @@ _081B0604:
 	ldrb r0, [r0, #8]
 	bl PutWindowTilemap
 	movs r0, #0
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 _081B0616:
 	pop {r4, r5}
 	pop {r0}
@@ -2102,7 +2102,7 @@ _081B0DAA:
 	mov r1, r8
 	bl PartyMenuStartSpriteAnim
 	movs r0, #1
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 _081B0DB8:
 	add sp, #8
 	pop {r3}
@@ -2286,7 +2286,7 @@ DrawCancelConfirmButtons: @ 0x081B0EDC
 	movs r3, #0x12
 	bl CopyToBgTilemapBufferRect_ChangePalette
 	movs r0, #1
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	add sp, #0xc
 	pop {r4, r5, r6}
 	pop {r0}
@@ -2592,7 +2592,7 @@ _081B1156:
 	adds r0, #0xd
 	bl sub_081B2CB0
 	adds r0, r5, #0
-	bl sub_081614AC
+	bl Task_TryUseSoftboiledOnPartyMon
 	b _081B126E
 	.align 2, 0
 _081B1168: .4byte 0x0203CB90
@@ -3592,7 +3592,7 @@ Task_WaitForLinkAndReturnToChooseMon: @ 0x081B18B8
 	cmp r0, #1
 	beq _081B18DE
 	movs r0, #0
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	ldr r0, _081B18E4
 	lsls r1, r4, #2
 	adds r1, r1, r4
@@ -3642,7 +3642,7 @@ _081B1928: .4byte 0x03005B60
 _081B192C: .4byte 0x081B18B9
 _081B1930:
 	movs r0, #0
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	ldr r0, _081B194C
 	lsls r1, r5, #2
 	adds r1, r1, r5
@@ -3682,7 +3682,7 @@ DisplayGaveHeldItemMessage: @ 0x081B1954
 	adds r1, r5, #0
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -3715,7 +3715,7 @@ DisplayTookHeldItemMessage: @ 0x081B19A0
 	adds r1, r5, #0
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -3748,7 +3748,7 @@ DisplayAlreadyHoldingItemSwitchMessage: @ 0x081B19EC
 	adds r1, r5, #0
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -3783,7 +3783,7 @@ DisplaySwitchedHeldItemMessage: @ 0x081B1A38
 	adds r1, r5, #0
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -4365,7 +4365,7 @@ _081B1EAC:
 	movs r1, #0
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r1, _081B1ED8
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -4393,7 +4393,7 @@ CancelParticipationPrompt: @ 0x081B1EE0
 	movs r1, #1
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r1, _081B1F10
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -4776,7 +4776,7 @@ _081B21DA:
 	movs r1, #2
 	bl CopyWindowToVram
 	movs r0, #0
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 _081B21EE:
 	add sp, #0x14
 	pop {r4, r5}
@@ -6123,7 +6123,7 @@ sub_081B2CB0: @ 0x081B2CB0
 	movs r0, #0xff
 	strb r0, [r4]
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 _081B2CD0:
 	pop {r4}
 	pop {r0}
@@ -6131,8 +6131,8 @@ _081B2CD0:
 	.align 2, 0
 	thumb_func_end sub_081B2CB0
 
-	thumb_func_start display_pokemon_menu_message
-display_pokemon_menu_message: @ 0x081B2CD8
+	thumb_func_start DisplayPartyMenuStdMessage
+DisplayPartyMenuStdMessage: @ 0x081B2CD8
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -6243,7 +6243,7 @@ _081B2D88:
 	movs r3, #0
 	bl AddTextPrinterParameterized
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 _081B2DC0:
 	add sp, #0xc
 	pop {r4, r5, r6}
@@ -6252,7 +6252,7 @@ _081B2DC0:
 	.align 2, 0
 _081B2DC8: .4byte 0x02021C7C
 _081B2DCC: .4byte 0x085E13AC
-	thumb_func_end display_pokemon_menu_message
+	thumb_func_end DisplayPartyMenuStdMessage
 
 	thumb_func_start sub_081B2DD0
 sub_081B2DD0: @ 0x081B2DD0
@@ -6469,7 +6469,7 @@ _081B2F4E:
 	movs r3, #2
 	bl sub_0819844C
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r0, [r4]
 _081B2F74:
 	ldrb r0, [r0, #0xc]
@@ -6925,7 +6925,7 @@ CreateSelectionWindow: @ 0x081B32A8
 	movs r0, #0
 	bl sub_081B2E34
 	movs r0, #0x15
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	b _081B338A
 	.align 2, 0
 _081B3304: .4byte 0x0203CB94
@@ -6948,7 +6948,7 @@ _081B3314:
 	movs r1, #1
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r1, _081B3358
 	mov r2, r8
 	lsls r0, r2, #2
@@ -6980,7 +6980,7 @@ _081B3360:
 	adds r0, r6, #0
 	bl CopyItemName
 	movs r0, #0x1a
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 _081B338A:
 	movs r0, #1
 _081B338C:
@@ -7245,7 +7245,7 @@ CursorCb_Switch: @ 0x081B357C
 	adds r0, #0xc
 	bl sub_081B2CB0
 	movs r0, #3
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	ldrb r0, [r5, #9]
 	movs r1, #1
 	bl AnimatePartySlot
@@ -7776,7 +7776,7 @@ _081B39A0:
 	bl MoveAndBufferPartySlot
 _081B39CE:
 	movs r0, #0
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	add sp, #8
 	pop {r4, r5, r6}
 	pop {r0}
@@ -7954,7 +7954,7 @@ Task_SlideSelectedSlotsOnscreen: @ 0x081B3B00
 	ldrb r0, [r0, #8]
 	bl PutWindowTilemap
 	movs r0, #0
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r0, _081B3B7C
 	ldr r0, [r0]
 	bl Free
@@ -8196,7 +8196,7 @@ FinishTwoMonAction: @ 0x081B3D1C
 	movs r1, #1
 	bl AnimatePartySlot
 	movs r0, #0
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	ldr r1, _081B3D6C
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -8235,14 +8235,14 @@ CursorCb_Cancel1: @ 0x081B3D74
 	cmp r0, #6
 	bne _081B3DB0
 	movs r0, #0xf
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	b _081B3DB6
 	.align 2, 0
 _081B3DA8: .4byte 0x0203CB90
 _081B3DAC: .4byte 0x0203CB94
 _081B3DB0:
 	movs r0, #0
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 _081B3DB6:
 	ldr r0, _081B3DCC
 	lsls r1, r5, #2
@@ -8282,7 +8282,7 @@ CursorCb_Item: @ 0x081B3DD4
 	movs r0, #1
 	bl sub_081B2E34
 	movs r0, #0x18
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	ldr r1, _081B3E30
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -9048,7 +9048,7 @@ _081B4454:
 	bl DisplayPartyMenuMessage
 _081B445A:
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r0, _081B4478
 	lsls r1, r7, #2
 	adds r1, r1, r7
@@ -9340,7 +9340,7 @@ CursorCb_Mail: @ 0x081B46A8
 	movs r0, #2
 	bl sub_081B2E34
 	movs r0, #0x19
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	ldr r1, _081B4704
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -9775,7 +9775,7 @@ CursorCb_Cancel2: @ 0x081B4A18
 	movs r0, #0
 	bl sub_081B2E34
 	movs r0, #0x15
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	b _081B4AA2
 	.align 2, 0
 _081B4A78: .4byte 0x0203CB94
@@ -9792,7 +9792,7 @@ _081B4A84:
 	ldr r1, _081B4AC0
 	bl CopyItemName
 	movs r0, #0x1a
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 _081B4AA2:
 	ldr r1, _081B4AC4
 	mov r2, r8
@@ -9919,7 +9919,7 @@ _081B4B66:
 	bl MoveCursorToConfirm
 _081B4BA4:
 	movs r0, #0
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	ldr r0, _081B4BC8
 	mov r1, r8
 	str r0, [r1]
@@ -10099,7 +10099,7 @@ _081B4D0E:
 	blt _081B4CEE
 _081B4D18:
 	movs r0, #0
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	ldr r0, _081B4D44
 	mov r2, r8
 	adds r1, r7, r2
@@ -10607,7 +10607,7 @@ _081B5166:
 	cmp r0, #1
 	bhi _081B5184
 	movs r0, #0xd
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	b _081B52F6
 	.align 2, 0
 _081B517C: .4byte 0x0203CB90
@@ -10675,7 +10675,7 @@ _081B51F4: @ jump table
 	.4byte _081B5214 @ case 7
 _081B5214:
 	adds r0, r6, #0
-	bl sub_08161464
+	bl ChooseMonForSoftboiled
 	b _081B5304
 _081B521C:
 	ldr r0, _081B5248
@@ -10773,7 +10773,7 @@ _081B52EA:
 _081B52F0:
 	ldrb r0, [r5, #4]
 _081B52F2:
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 _081B52F6:
 	ldr r0, _081B530C
 	lsls r1, r6, #2
@@ -10993,13 +10993,13 @@ DisplayCantUseFlashMessage: @ 0x081B547C
 	cmp r0, #1
 	bne _081B5498
 	movs r0, #0xc
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	b _081B549E
 	.align 2, 0
 _081B5494: .4byte 0x00000888
 _081B5498:
 	movs r0, #0xd
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 _081B549E:
 	pop {r0}
 	bx r0
@@ -11065,11 +11065,11 @@ DisplayCantUseSurfMessage: @ 0x081B5504
 	cmp r0, #0
 	beq _081B551A
 	movs r0, #9
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	b _081B5520
 _081B551A:
 	movs r0, #8
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 _081B5520:
 	pop {r0}
 	bx r0
@@ -12938,7 +12938,7 @@ _081B6394:
 	movs r1, #1
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r1, _081B63C8
 	mov r2, sb
 	lsls r0, r2, #2
@@ -12985,7 +12985,7 @@ Task_DisplayHPRestoredMessage: @ 0x081B63CC
 	movs r1, #0
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	bl HandleBattleLowHpMusicChange
 	ldr r1, _081B642C
 	lsls r0, r5, #2
@@ -13163,7 +13163,7 @@ _081B6582:
 	movs r1, #1
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r1, _081B65B8
 	mov r2, sl
 	lsls r0, r2, #2
@@ -13402,7 +13402,7 @@ _081B673C:
 	movs r3, #2
 	bl InitMenuNormal
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	add sp, #0x10
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -13496,7 +13496,7 @@ _081B6814:
 	movs r0, #5
 	bl PlaySE
 	movs r0, #0x16
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	ldr r0, _081B683C
 	ldrb r0, [r0, #9]
 	bl sub_081B66B0
@@ -13561,7 +13561,7 @@ ReturnToUseOnWhichMon: @ 0x081B687C
 	adds r0, #0xc
 	bl sub_081B2CB0
 	movs r0, #5
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -13634,7 +13634,7 @@ _081B693A:
 	movs r1, #1
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r1, _081B6970
 	lsls r0, r6, #2
 	adds r0, r0, r6
@@ -13664,7 +13664,7 @@ dp05_pp_up: @ 0x081B6978
 	movs r0, #5
 	bl PlaySE
 	movs r0, #0x17
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	ldr r0, _081B69A8
 	ldrb r0, [r0, #9]
 	bl sub_081B66B0
@@ -13771,7 +13771,7 @@ sub_081B6A2C: @ 0x081B6A2C
 	movs r1, #1
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -13958,7 +13958,7 @@ _081B6BA4:
 	movs r1, #1
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r1, _081B6C08
 	lsls r0, r6, #2
 	adds r0, r0, r6
@@ -14365,7 +14365,7 @@ StopLearningMovePrompt: @ 0x081B6EE0
 	movs r1, #1
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r1, _081B6F3C
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -14623,7 +14623,7 @@ _081B7126:
 	movs r1, #1
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r1, _081B715C
 	lsls r0, r7, #2
 	adds r0, r0, r7
@@ -14669,7 +14669,7 @@ _081B7160:
 	movs r1, #1
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r1, _081B71F0
 	lsls r0, r7, #2
 	adds r0, r0, r7
@@ -14751,7 +14751,7 @@ _081B7234:
 	movs r1, #1
 	bl AnimatePartySlot
 	movs r0, #0
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -14872,7 +14872,7 @@ DisplayLevelUpStatsPg1: @ 0x081B7328
 	movs r1, #2
 	bl CopyWindowToVram
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	add sp, #8
 	pop {r4, r5}
 	pop {r0}
@@ -14903,7 +14903,7 @@ DisplayLevelUpStatsPg2: @ 0x081B7374
 	movs r1, #2
 	bl CopyWindowToVram
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	add sp, #4
 	pop {r4}
 	pop {r0}
@@ -15134,7 +15134,7 @@ sub_081B7528: @ 0x081B7528
 	movs r1, #1
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldrh r0, [r6]
 	mov r1, r8
 	strh r0, [r1, #0xe]
@@ -15197,7 +15197,7 @@ sub_081B75B8: @ 0x081B75B8
 	movs r1, #1
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	mov r0, r8
 	strh r5, [r0, #0xe]
 	ldr r1, _081B763C
@@ -15473,7 +15473,7 @@ _081B7826:
 	movs r1, #1
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	b _081B787C
 	.align 2, 0
 _081B7858: .4byte 0x0203CB90
@@ -15539,7 +15539,7 @@ Task_SacredAshDisplayHPRestored: @ 0x081B78B4
 	movs r1, #0
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r1, _081B7910
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -15587,7 +15587,7 @@ ItemUseCB_EvolutionStone: @ 0x081B7918
 	movs r1, #1
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r1, _081B7978
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -16490,7 +16490,7 @@ DisplayItemMustBeRemovedFirstMessage: @ 0x081B8058
 	movs r1, #1
 	bl DisplayPartyMenuMessage
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r1, _081B8088
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -16637,7 +16637,7 @@ _081B817C:
 	bl DisplayPartyMenuMessage
 _081B8192:
 	movs r0, #2
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r0, _081B81B0
 	lsls r1, r6, #2
 	adds r1, r1, r6
@@ -17004,7 +17004,7 @@ Task_ValidateChosenHalfParty: @ 0x081B843C
 	movs r0, #0x20
 	bl PlaySE
 	adds r0, r4, #0
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	ldr r0, _081B846C
 	lsls r1, r5, #2
 	adds r1, r1, r5
@@ -17047,7 +17047,7 @@ _081B84A2:
 	movs r0, #5
 	bl PlaySE
 	movs r0, #0
-	bl display_pokemon_menu_message
+	bl DisplayPartyMenuStdMessage
 	ldr r0, _081B84C8
 	lsls r1, r4, #2
 	adds r1, r1, r4

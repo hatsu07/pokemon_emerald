@@ -9,9 +9,9 @@ gText_WontHaveEffect: @ 0x085C9AF7
 	.if (. - gText_WontHaveEffect) < 0x10
 	.space 0x10 - (. - gText_WontHaveEffect)
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085C9B07: fldeff_softboiled.s: sub_081616BC
-	.globl gFldeffSoftboiledData_085C9B07
-gFldeffSoftboiledData_085C9B07: @ 0x085C9B07
+	@ pret/pokeemerald-jp direct xref for 0x085C9B07: fldeff_softboiled.s: CantUseSoftboiledOnMon
+	.globl gText_CantBeUsedOnPkmn
+gText_CantBeUsedOnPkmn: @ 0x085C9B07
 	@ analyzed canonical ROM range 0x085C9B07-0x085C9B19
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x13 bytes=19

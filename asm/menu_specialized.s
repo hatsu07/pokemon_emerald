@@ -1566,7 +1566,7 @@ _081D1EAA:
 	bl DrawStdFrameWithCustomTileAndPalette
 	bl sub_081D1EE0
 	movs r0, #1
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	pop {r4, r5}
 	pop {r0}
 	bx r0

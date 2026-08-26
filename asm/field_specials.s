@@ -5115,7 +5115,7 @@ _0813A3CE:
 	lsrs r0, r0, #0x18
 	strh r0, [r5, #0x24]
 	movs r0, #0
-	bl schedule_bg_copy_tilemap_to_vram
+	bl ScheduleBgCopyTilemapToVram
 	ldr r1, _0813A410
 	lsls r0, r7, #2
 	adds r0, r0, r7
