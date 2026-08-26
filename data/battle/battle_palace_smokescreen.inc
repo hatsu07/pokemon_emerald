@@ -33,14 +33,14 @@ gBattlePalaceNatureToMoveTarget: @ 0x082ECF8C
 	.byte 0 @ NATURE_QUIRKY: PALACE_TARGET_STRONGER
 	.byte 0, 0, 0 @ alignment
 
-	@ pret/pokeemerald-jp direct xref for 0x082ECFA8: smokescreen.s: sub_08074C24, sub_08074D78
+	@ pret/pokeemerald-jp direct xref for 0x082ECFA8: smokescreen.s: SmokescreenImpact, SpriteCB_SmokescreenImpactMain
 	.globl gSmokescreenData_082ECFA8
 gSmokescreenData_082ECFA8: @ 0x082ECFA8
 sSmokescreenImpactSpriteSheet:
 	.4byte gSmokescreenImpactTiles @ gSmokescreenImpactTiles
 	.2byte 0x0180, 0xD6EB @ size, TAG_SMOKESCREEN
 
-	@ pret/pokeemerald-jp direct xref for 0x082ECFB0: smokescreen.s: sub_08074C24, sub_08074D78
+	@ pret/pokeemerald-jp direct xref for 0x082ECFB0: smokescreen.s: SmokescreenImpact, SpriteCB_SmokescreenImpactMain
 	.globl gSmokescreenData_082ECFB0
 gSmokescreenData_082ECFB0: @ 0x082ECFB0
 sSmokescreenImpactSpritePalette:
@@ -83,7 +83,7 @@ sAnims_SmokescreenImpact: @ 0x082ED000
 	.4byte sAnim_SmokescreenImpact_2
 	.4byte sAnim_SmokescreenImpact_3
 
-	@ pret/pokeemerald-jp direct xref for 0x082ED010: smokescreen.s: sub_08074C24
+	@ pret/pokeemerald-jp direct xref for 0x082ED010: smokescreen.s: SmokescreenImpact
 	.globl gSmokescreenData_082ED010
 gSmokescreenData_082ED010: @ 0x082ED010
 sSmokescreenImpactSpriteTemplate:
@@ -92,7 +92,7 @@ sSmokescreenImpactSpriteTemplate:
 	.4byte sAnims_SmokescreenImpact @ anims
 	.4byte 0x00000000 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
-	.4byte sub_08074DBC @ callback
+	.4byte SpriteCB_SmokescreenImpact @ callback
 
 	@ pret/pokeemerald-jp direct xref for 0x082ED028: battle_gfx_sfx_util.s: LoadAndCreateEnemyShadowSprites
 	.globl gBattleGfxSfxUtilData_082ED028

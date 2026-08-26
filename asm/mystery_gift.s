@@ -2216,11 +2216,11 @@ _08019032:
 	cmp r0, #1
 	bne _08019046
 	movs r0, #1
-	bl GenerateRandomNews
+	bl WonderNews_SetReward
 	b _0801904C
 _08019046:
 	movs r0, #2
-	bl GenerateRandomNews
+	bl WonderNews_SetReward
 _0801904C:
 	ldr r0, [sp]
 	cmp r0, #0
@@ -2562,7 +2562,7 @@ _080192BC:
 	cmp r0, r1
 	bne _080192FA
 	movs r0, #3
-	bl GenerateRandomNews
+	bl WonderNews_SetReward
 _080192E0:
 	movs r0, #0x11
 	b _08018D22

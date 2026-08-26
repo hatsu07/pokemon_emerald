@@ -39,8 +39,8 @@ _0801AB14: .4byte 0x03005AEC
 _0801AB18: .4byte 0x000033BC
 	thumb_func_end sav1_get_mevent_buffer_2
 
-	thumb_func_start sub_0801AB1C
-sub_0801AB1C: @ 0x0801AB1C
+	thumb_func_start GetSavedWonderNewsMetadata
+GetSavedWonderNewsMetadata: @ 0x0801AB1C
 	ldr r0, _0801AB28
 	ldr r0, [r0]
 	ldr r1, _0801AB2C
@@ -49,7 +49,7 @@ sub_0801AB1C: @ 0x0801AB1C
 	.align 2, 0
 _0801AB28: .4byte 0x03005AEC
 _0801AB2C: .4byte 0x000033E8
-	thumb_func_end sub_0801AB1C
+	thumb_func_end GetSavedWonderNewsMetadata
 
 	thumb_func_start sub_0801AB30
 sub_0801AB30: @ 0x0801AB30
@@ -218,12 +218,12 @@ sub_0801AC50: @ 0x0801AC50
 	sub sp, #4
 	movs r0, #0
 	str r0, [sp]
-	bl sub_0801AB1C
+	bl GetSavedWonderNewsMetadata
 	adds r1, r0, #0
 	ldr r2, _0801AC70
 	mov r0, sp
 	bl CpuSet
-	bl sub_0801D9D0
+	bl WonderNews_Reset
 	add sp, #4
 	pop {r0}
 	bx r0

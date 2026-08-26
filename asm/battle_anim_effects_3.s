@@ -111,7 +111,7 @@ sub_0815A09C: @ 0x0815A09C
 	asrs r1, r1, #0x10
 	adds r0, r4, #0
 	movs r2, #0
-	bl sub_08074C24
+	bl SmokescreenImpact
 	adds r0, r5, #0
 	bl DestroyAnimVisualTask
 	pop {r4, r5, r6}

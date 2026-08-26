@@ -8175,6 +8175,61 @@ add_custom_command(
     WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}" VERBATIM)
 list(APPEND ALL_OBJECTS "${POISON_C_OBJECT}")
 # END MATCHING AGBCC SEMANTIC BATCH363V5
+# BEGIN MATCHING AGBCC SEMANTIC BATCH366
+
+set(SMOKESCREEN_C_SOURCE "${CMAKE_SOURCE_DIR}/src/smokescreen.c")
+set(SMOKESCREEN_C_ASM "${C_BUILD_DIR}/smokescreen.s")
+set(SMOKESCREEN_C_OBJECT "${C_BUILD_DIR}/smokescreen.o")
+add_custom_command(
+    OUTPUT "${SMOKESCREEN_C_OBJECT}"
+    BYPRODUCTS "${SMOKESCREEN_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}" --agbcc "${AGBCC_EXECUTABLE}" --as "${AS}"
+        --source "${SMOKESCREEN_C_SOURCE}"
+        --asm-output "${SMOKESCREEN_C_ASM}"
+        --object-output "${SMOKESCREEN_C_OBJECT}"
+    DEPENDS "${SMOKESCREEN_C_SOURCE}" "${AGBCC_COMPILE_DRIVER}" "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}" VERBATIM)
+list(APPEND ALL_OBJECTS "${SMOKESCREEN_C_OBJECT}")
+
+set(UNION_ROOM_PLAYER_AVATAR_C_SOURCE "${CMAKE_SOURCE_DIR}/src/union_room_player_avatar.c")
+set(UNION_ROOM_PLAYER_AVATAR_C_ASM "${C_BUILD_DIR}/union_room_player_avatar.s")
+set(UNION_ROOM_PLAYER_AVATAR_C_OBJECT "${C_BUILD_DIR}/union_room_player_avatar.o")
+add_custom_command(
+    OUTPUT "${UNION_ROOM_PLAYER_AVATAR_C_OBJECT}"
+    BYPRODUCTS "${UNION_ROOM_PLAYER_AVATAR_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}" --agbcc "${AGBCC_EXECUTABLE}" --as "${AS}"
+        --source "${UNION_ROOM_PLAYER_AVATAR_C_SOURCE}"
+        --asm-output "${UNION_ROOM_PLAYER_AVATAR_C_ASM}"
+        --object-output "${UNION_ROOM_PLAYER_AVATAR_C_OBJECT}"
+        --symbol-size "IsPlayerStandingStill=32"
+    DEPENDS "${UNION_ROOM_PLAYER_AVATAR_C_SOURCE}" "${AGBCC_COMPILE_DRIVER}" "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}" VERBATIM)
+list(APPEND ALL_OBJECTS "${UNION_ROOM_PLAYER_AVATAR_C_OBJECT}")
+
+set(MEVENT_NEWS_C_SOURCE "${CMAKE_SOURCE_DIR}/src/mevent_news.c")
+set(MEVENT_NEWS_C_ASM "${C_BUILD_DIR}/mevent_news.s")
+set(MEVENT_NEWS_C_OBJECT "${C_BUILD_DIR}/mevent_news.o")
+add_custom_command(
+    OUTPUT "${MEVENT_NEWS_C_OBJECT}"
+    BYPRODUCTS "${MEVENT_NEWS_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}" --agbcc "${AGBCC_EXECUTABLE}" --as "${AS}"
+        --source "${MEVENT_NEWS_C_SOURCE}"
+        --asm-output "${MEVENT_NEWS_C_ASM}"
+        --object-output "${MEVENT_NEWS_C_OBJECT}"
+        --symbol-size "WonderNews_SetReward=88"
+        --symbol-size "IncrementRewardCounter=52"
+    DEPENDS "${MEVENT_NEWS_C_SOURCE}" "${AGBCC_COMPILE_DRIVER}" "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}" VERBATIM)
+list(APPEND ALL_OBJECTS "${MEVENT_NEWS_C_OBJECT}")
+
+# END MATCHING AGBCC SEMANTIC BATCH366
+
 
 
 
@@ -9214,6 +9269,40 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC SEMANTIC LINKER BATCH363V5
+# BEGIN MATCHING AGBCC SEMANTIC LINKER BATCH366
+set(BATCH366_MODULES
+    "smokescreen"
+    "union_room_player_avatar"
+    "mevent_news")
+foreach(BATCH366_NAME IN LISTS BATCH366_MODULES)
+    set(OLD_PLACEMENT "${ASM_BUILD_DIR}/${BATCH366_NAME}.o(.text);")
+    set(NEW_PLACEMENT "${C_BUILD_DIR}/${BATCH366_NAME}.o(.text);")
+    string(FIND "${LINKER_SCRIPT_CONTENT}" "${OLD_PLACEMENT}" OLD_POS)
+    if(OLD_POS EQUAL -1)
+        message(FATAL_ERROR "Batch366 old placement missing: ${OLD_PLACEMENT}")
+    endif()
+    string(REPLACE "${OLD_PLACEMENT}" "${NEW_PLACEMENT}" LINKER_SCRIPT_CONTENT "${LINKER_SCRIPT_CONTENT}")
+endforeach()
+
+set(BATCH366_ABSOLUTE_BINDINGS [=[
+gPlayerAvatar = 0x02037230;
+sUnionRoomObjGfxIds = 0x082C2B7C;
+sUnionRoomPlayerCoords = 0x082C2B90;
+sUnionRoomGroupOffsets = 0x082C2BB0;
+gEventObjects = 0x02036FF0;
+sUnionRoomAssertFile = 0x082C2BDC;
+sUnionRoomAssertExpr = 0x082C2BF0;
+sUnionRoomLocalIds = 0x082C2BC4;
+sMEventNewsAssertFile = 0x082C5050;
+sMEventNewsAssertExpr = 0x082C5060;
+]=])
+string(REPLACE
+    "SECTIONS"
+    "${BATCH366_ABSOLUTE_BINDINGS}SECTIONS"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC SEMANTIC LINKER BATCH366
+
 
 
 

@@ -684,7 +684,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x1A0, sub_08019EE4
 	script_special_handler 0x1A1, sub_08016448
 	script_special_handler 0x1A2, sp182_move_string
-	script_special_handler 0x1A3, sub_0801DA30
+	script_special_handler 0x1A3, WonderNews_GetRewardInfo
 	script_special_handler 0x1A4, sub_081B85F8
 	script_special_handler 0x1A5, sub_08017B4C
 	script_special_handler 0x1A6, sub_08139980
