@@ -18,12 +18,12 @@
 	.4byte gText_Rom_5CA6E1
 	.4byte gText_Rom_5CA6F8
 	.4byte gText_Rom_5C9423
-	.4byte sub_08127F3C
-	.4byte sub_08127A3C
+	.4byte DecorationItemsMenuAction_AttemptPlace
+	.4byte DecorationItemsMenuAction_Cancel
 	.4byte sub_0812A3E0
-	.4byte sub_08127A3C
+	.4byte DecorationItemsMenuAction_Cancel
 	.4byte sub_08133D54
-	.4byte sub_08127A3C
+	.4byte DecorationItemsMenuAction_Cancel
 	@ pret/pokeemerald-jp direct xref for 0x08581A74: decoration.s: sub_081269BC
 	.globl gDecorationData_08581A74
 gDecorationData_08581A74: @ 0x08581A74
@@ -50,7 +50,7 @@ gDecorationData_08581AB4: @ 0x08581AB4
 
 	@ proven function-pointer table
 	.4byte DecorationItemsMenu_OnCursorMove
-	.4byte sub_08127450
+	.4byte DecorationItemsMenu_PrintDecorationInUse
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x08, 0x00, 0x2A, 0x31, 0x00, 0x01
 	@ pret/pokeemerald-jp direct xref for 0x08581ACC: decoration.s: AddDecorationIconObject, GetDecorationIconPicOrPalette
 	@ Decoration icon graphics / palette pairs
@@ -327,9 +327,9 @@ gDecorationData_085821A0: @ 0x085821A0
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0xE0, 0xA6, 0x03, 0x02, 0xE5, 0x0B, 0x00, 0x00
 	.4byte sub_081289CC
-	.4byte sub_08128FB8
-	.4byte sub_08128B80
-	.4byte sub_08128FB8
+	.4byte ContinueDecorating
+	.4byte CancelDecorating
+	.4byte ContinueDecorating
 	.4byte sub_08128394
 	.4byte sub_081283EC
 	.4byte sub_08129BBC

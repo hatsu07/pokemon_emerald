@@ -500,7 +500,7 @@ sub_08064318: @ 0x08064318
 	ldr r0, _08064504
 	adds r1, r1, r0
 	adds r0, r2, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _0806435A:
 	ldr r0, _08064508
 	ldr r0, [r0]
@@ -531,7 +531,7 @@ _0806435A:
 	ldr r0, _08064504
 	adds r1, r1, r0
 	adds r0, r3, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _08064398:
 	ldr r3, _080644F8
 	ldr r0, [r3]
@@ -597,7 +597,7 @@ _08064398:
 	mov r1, sb
 	ldrb r0, [r1]
 	eors r0, r7
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	mov r1, sb
 	ldrb r0, [r1]
 	eors r0, r7
@@ -621,7 +621,7 @@ _0806442E:
 	movs r2, #0
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r4]
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r4]
 	adds r0, r0, r5
 	ldrb r0, [r0]
@@ -976,7 +976,7 @@ sub_080646E8: @ 0x080646E8
 	ldr r0, _0806475C
 	adds r1, r1, r0
 	adds r0, r3, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 	b _0806479A
 	.align 2, 0
 _08064744: .4byte 0x020205AC
@@ -1419,7 +1419,7 @@ sub_08064A34: @ 0x08064A34
 	movs r2, #0
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r5]
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r5]
 	adds r0, r0, r4
 	ldrb r0, [r0]
@@ -1475,7 +1475,7 @@ sub_08064B24: @ 0x08064B24
 	ldr r0, _08064BD4
 	adds r1, r1, r0
 	adds r0, r2, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _08064B56:
 	ldr r4, _08064BD8
 	ldr r0, _08064BDC
@@ -4439,7 +4439,7 @@ _08066424:
 	lsls r0, r0, #4
 	cmp r1, r0
 	bne _0806643C
-	bl sub_08068688
+	bl GetUnionRoomTrainerPic
 	b _0806652C
 	.align 2, 0
 _08066438: .4byte 0x0203886A
@@ -5278,7 +5278,7 @@ _08066AEC:
 	cmp r0, #0
 	bne _08066BC8
 	movs r0, #0
-	bl sub_0805E7B8
+	bl SetBattlerSpriteAffineMode
 	adds r0, r4, #0
 	bl DoMoveAnim
 	ldr r0, [r7]
@@ -5300,7 +5300,7 @@ _08066B16:
 	cmp r0, #0
 	bne _08066BC8
 	movs r0, #1
-	bl sub_0805E7B8
+	bl SetBattlerSpriteAffineMode
 	ldr r0, [r7]
 	ldrb r2, [r6]
 	ldr r1, [r0]
@@ -5792,8 +5792,8 @@ LinkOpponentHandleOneReturnValue_Duplicate: @ 0x08066EC0
 	.align 2, 0
 	thumb_func_end LinkOpponentHandleOneReturnValue_Duplicate
 
-	thumb_func_start sub_08066ECC
-sub_08066ECC: @ 0x08066ECC
+	thumb_func_start LinkOpponentHandleClearUnkVar
+LinkOpponentHandleClearUnkVar: @ 0x08066ECC
 	push {lr}
 	ldr r2, _08066EE4
 	ldrb r1, [r2]
@@ -5806,7 +5806,7 @@ sub_08066ECC: @ 0x08066ECC
 	bx r0
 	.align 2, 0
 _08066EE4: .4byte 0x020229C0
-	thumb_func_end sub_08066ECC
+	thumb_func_end LinkOpponentHandleClearUnkVar
 
 	thumb_func_start LinkOpponentHandleCmd38
 LinkOpponentHandleCmd38: @ 0x08066EE8
@@ -6655,7 +6655,7 @@ LinkOpponentHandleLinkStandbyMsg: @ 0x08067588
 	lsls r0, r0, #9
 	ldr r1, _080675A4
 	adds r0, r0, r1
-	bl sub_08185008
+	bl RecordedBattle_RecordAllBattlerData
 	bl LinkOpponentBufferExecCompleted
 	pop {r0}
 	bx r0
@@ -6681,7 +6681,7 @@ LinkOpponentHandleCmd55: @ 0x080675B4
 	lsls r0, r0, #9
 	ldr r4, _080675DC
 	adds r0, r0, r4
-	bl sub_08185008
+	bl RecordedBattle_RecordAllBattlerData
 	ldrb r0, [r5]
 	lsls r0, r0, #9
 	subs r4, #3

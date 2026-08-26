@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x08572FFC: battle_anim_utility_funcs.s: sub_08117364
+	@ pret/pokeemerald-jp direct xref for 0x08572FFC: battle_anim_utility_funcs.s: AnimTask_DrawFallingWhiteLinesOnAttacker
 	.globl sCurseLinesPalette
 sCurseLinesPalette:
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET

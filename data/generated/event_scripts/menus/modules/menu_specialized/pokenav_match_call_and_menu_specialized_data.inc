@@ -39,11 +39,11 @@ gPokenavMatchCallDataData_085F79B4: @ 0x085F79B4
 	.4byte MatchCall_IsRematchable_Type1
 	.4byte MatchCall_IsRematchable_Type2
 	.4byte MatchCall_IsRematchable_Type4
-	.4byte sub_081D0F00
-	.4byte sub_081D0F5C
-	.4byte sub_081D0F60
-	.4byte sub_081D0F64
-	.4byte sub_081D0F68
+	.4byte MatchCall_IsRematchable_Birch
+	.4byte MatchCall_HasCheckPage_NPC
+	.4byte MatchCall_HasCheckPage_Trainer
+	.4byte MatchCall_HasCheckPage_Wally
+	.4byte MatchCall_HasCheckPage_Rival
 	.4byte MatchCall_IsRematchable_Type0
 	.4byte MatchCall_GetRematchTableIdx_Type3
 	.4byte MatchCall_GetRematchTableIdx_Type1
@@ -60,7 +60,7 @@ gPokenavMatchCallDataData_085F79B4: @ 0x085F79B4
 	.4byte MatchCall_GetNameAndDesc_Type2
 	.4byte MatchCall_GetNameAndDesc_Type4
 	.4byte MatchCall_GetNameAndDesc_Type0
-	@ pret/pokeemerald-jp direct xref for 0x085F7A94: pokenav_match_call_data.s: sub_081D0F04, sub_081D123C, sub_081D12CC
+	@ pret/pokeemerald-jp direct xref for 0x085F7A94: pokenav_match_call_data.s: MatchCall_HasCheckPage, sub_081D123C, sub_081D12CC
 	.globl gPokenavMatchCallDataData_085F7A94
 gPokenavMatchCallDataData_085F7A94: @ 0x085F7A94
 	@ analyzed canonical ROM range 0x085F7A94-0x085F7AF3

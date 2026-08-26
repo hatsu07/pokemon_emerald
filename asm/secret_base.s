@@ -2627,7 +2627,7 @@ ShowRegistryMenuActions: @ 0x080EAB80
 	movs r1, #1
 	movs r2, #0x10
 	movs r3, #2
-	bl sub_08198964
+	bl PrintMenuActionTextsAtTop
 	ldrb r0, [r5, #0xe]
 	movs r1, #0x10
 	str r1, [sp]
@@ -2638,7 +2638,7 @@ ShowRegistryMenuActions: @ 0x080EAB80
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	movs r0, #0
 	bl schedule_bg_copy_tilemap_to_vram
 	subs r6, #8
@@ -2806,7 +2806,7 @@ DeleteRegistry_Yes_Callback: @ 0x080EACD4
 	ldrb r3, [r6]
 	mov r0, sb
 	mov r1, sl
-	bl sub_08122268
+	bl SetCursorWithinListBounds
 	adds r0, r4, #0
 	bl FinalizeRegistryMenu
 	movs r0, #8
@@ -3067,7 +3067,7 @@ _080EAF28: .4byte 0x08245819
 PrepSecretBaseBattleFlags: @ 0x080EAF2C
 	push {lr}
 	movs r0, #1
-	bl sub_0813BB14
+	bl TryGainNewFanFromCounter
 	ldr r1, _080EAF48
 	movs r2, #0x80
 	lsls r2, r2, #3
@@ -3084,8 +3084,8 @@ _080EAF4C: .4byte 0x02022C90
 _080EAF50: .4byte 0x08000008
 	thumb_func_end PrepSecretBaseBattleFlags
 
-	thumb_func_start sub_080EAF54
-sub_080EAF54: @ 0x080EAF54
+	thumb_func_start SetBattledOwnerFromResult
+SetBattledOwnerFromResult: @ 0x080EAF54
 	push {lr}
 	ldr r0, _080EAF8C
 	bl VarGet
@@ -3117,7 +3117,7 @@ _080EAF8C: .4byte 0x00004054
 _080EAF90: .4byte 0x03005AEC
 _080EAF94: .4byte 0x02037290
 _080EAF98: .4byte 0x00001A9D
-	thumb_func_end sub_080EAF54
+	thumb_func_end SetBattledOwnerFromResult
 
 	thumb_func_start GetSecretBaseOwnerInteractionState
 GetSecretBaseOwnerInteractionState: @ 0x080EAF9C
@@ -4364,8 +4364,8 @@ _080EB8F4:
 	.align 2, 0
 	thumb_func_end DeleteFirstOldBaseFromPlayerInRecordMixingFriendsRecords
 
-	thumb_func_start sub_080EB904
-sub_080EB904: @ 0x080EB904
+	thumb_func_start ClearDuplicateOwnedSecretBase
+ClearDuplicateOwnedSecretBase: @ 0x080EB904
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4432,7 +4432,7 @@ _080EB97A:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080EB904
+	thumb_func_end ClearDuplicateOwnedSecretBase
 
 	thumb_func_start sub_080EB984
 sub_080EB984: @ 0x080EB984
@@ -4470,21 +4470,21 @@ _080EB9BE:
 	adds r0, r4, #0
 	adds r1, r7, #0
 	adds r2, r5, #0
-	bl sub_080EB904
+	bl ClearDuplicateOwnedSecretBase
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080EB9E8
 	adds r0, r4, #0
 	mov r1, r8
 	adds r2, r5, #0
-	bl sub_080EB904
+	bl ClearDuplicateOwnedSecretBase
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080EB9E8
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl sub_080EB904
+	bl ClearDuplicateOwnedSecretBase
 _080EB9E8:
 	adds r0, r5, #1
 	lsls r0, r0, #0x18
@@ -4509,14 +4509,14 @@ _080EB9F4:
 	adds r0, r4, #0
 	mov r1, r8
 	adds r2, r5, #0
-	bl sub_080EB904
+	bl ClearDuplicateOwnedSecretBase
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080EBA28
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl sub_080EB904
+	bl ClearDuplicateOwnedSecretBase
 _080EBA28:
 	adds r0, r5, #1
 	lsls r0, r0, #0x18
@@ -4542,7 +4542,7 @@ _080EBA3A:
 	adds r0, r1, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl sub_080EB904
+	bl ClearDuplicateOwnedSecretBase
 _080EBA5A:
 	adds r1, r4, r6
 	ldrb r0, [r1]
@@ -4931,8 +4931,8 @@ _080EBD3E:
 	bx r0
 	thumb_func_end ClearJapaneseSecretBases
 
-	thumb_func_start sub_080EBD4C
-sub_080EBD4C: @ 0x080EBD4C
+	thumb_func_start InitSecretBaseVars
+InitSecretBaseVars: @ 0x080EBD4C
 	push {lr}
 	ldr r0, _080EBD84
 	movs r1, #0
@@ -4975,10 +4975,10 @@ _080EBDA4:
 	.align 2, 0
 _080EBDB0: .4byte 0x000040F0
 _080EBDB4: .4byte 0x02039CE9
-	thumb_func_end sub_080EBD4C
+	thumb_func_end InitSecretBaseVars
 
-	thumb_func_start sub_080EBDB8
-sub_080EBDB8: @ 0x080EBDB8
+	thumb_func_start CheckLeftFriendsSecretBase
+CheckLeftFriendsSecretBase: @ 0x080EBDB8
 	push {r4, r5, r6, lr}
 	ldr r5, _080EBE18
 	adds r0, r5, #0
@@ -5026,10 +5026,10 @@ _080EBE20: .4byte 0x000040EC
 _080EBE24: .4byte 0x000040ED
 _080EBE28: .4byte 0x000040EE
 _080EBE2C: .4byte 0x000040EF
-	thumb_func_end sub_080EBDB8
+	thumb_func_end CheckLeftFriendsSecretBase
 
-	thumb_func_start sub_080EBE30
-sub_080EBE30: @ 0x080EBE30
+	thumb_func_start CheckInteractedWithFriendsDollDecor
+CheckInteractedWithFriendsDollDecor: @ 0x080EBE30
 	push {r4, lr}
 	ldr r0, _080EBE60
 	bl VarGet
@@ -5055,10 +5055,10 @@ _080EBE5A:
 	.align 2, 0
 _080EBE60: .4byte 0x00004054
 _080EBE64: .4byte 0x000040EF
-	thumb_func_end sub_080EBE30
+	thumb_func_end CheckInteractedWithFriendsDollDecor
 
-	thumb_func_start sub_080EBE68
-sub_080EBE68: @ 0x080EBE68
+	thumb_func_start CheckInteractedWithFriendsCushionDecor
+CheckInteractedWithFriendsCushionDecor: @ 0x080EBE68
 	push {r4, lr}
 	ldr r0, _080EBE98
 	bl VarGet
@@ -5084,10 +5084,10 @@ _080EBE92:
 	.align 2, 0
 _080EBE98: .4byte 0x00004054
 _080EBE9C: .4byte 0x000040EE
-	thumb_func_end sub_080EBE68
+	thumb_func_end CheckInteractedWithFriendsCushionDecor
 
-	thumb_func_start sub_080EBEA0
-sub_080EBEA0: @ 0x080EBEA0
+	thumb_func_start DeclinedSecretBaseBattle
+DeclinedSecretBaseBattle: @ 0x080EBEA0
 	push {r4, r5, lr}
 	ldr r0, _080EBEF4
 	bl VarGet
@@ -5129,10 +5129,10 @@ _080EBEF8: .4byte 0x000040EE
 _080EBEFC: .4byte 0x0000C7FF
 _080EBF00: .4byte 0x000040EF
 _080EBF04: .4byte 0x0000FFFE
-	thumb_func_end sub_080EBEA0
+	thumb_func_end DeclinedSecretBaseBattle
 
-	thumb_func_start sub_080EBF08
-sub_080EBF08: @ 0x080EBF08
+	thumb_func_start WonSecretBaseBattle
+WonSecretBaseBattle: @ 0x080EBF08
 	push {r4, r5, lr}
 	ldr r0, _080EBF5C
 	bl VarGet
@@ -5174,7 +5174,7 @@ _080EBF60: .4byte 0x000040EE
 _080EBF64: .4byte 0x0000C7FF
 _080EBF68: .4byte 0x000040EF
 _080EBF6C: .4byte 0x0000FFFE
-	thumb_func_end sub_080EBF08
+	thumb_func_end WonSecretBaseBattle
 
 	thumb_func_start CopyCurSecretBaseOwnerName_StrVar1
 CopyCurSecretBaseOwnerName_StrVar1: @ 0x080EBF70

@@ -1579,8 +1579,8 @@ _080FFCA2:
 	bx r0
 	thumb_func_end AnimConstrictBindingStep2
 
-	thumb_func_start sub_080FFCA8
-sub_080FFCA8: @ 0x080FFCA8
+	thumb_func_start AnimTask_ShrinkTargetCopy
+AnimTask_ShrinkTargetCopy: @ 0x080FFCA8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1686,10 +1686,10 @@ _080FFD7C: .4byte 0x03005B60
 _080FFD80: .4byte 0x020380D7
 _080FFD84: .4byte 0x020380BE
 _080FFD88: .4byte 0x080FFD8D
-	thumb_func_end sub_080FFCA8
+	thumb_func_end AnimTask_ShrinkTargetCopy
 
-	thumb_func_start sub_080FFD8C
-sub_080FFD8C: @ 0x080FFD8C
+	thumb_func_start AnimTask_DuplicateAndShrinkToPos_Step1
+AnimTask_DuplicateAndShrinkToPos_Step1: @ 0x080FFD8C
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1756,10 +1756,10 @@ _080FFE0C: .4byte 0x03005B60
 _080FFE10: .4byte 0x020205AC
 _080FFE14: .4byte 0x020380D7
 _080FFE18: .4byte 0x080FFE1D
-	thumb_func_end sub_080FFD8C
+	thumb_func_end AnimTask_DuplicateAndShrinkToPos_Step1
 
-	thumb_func_start sub_080FFE1C
-sub_080FFE1C: @ 0x080FFE1C
+	thumb_func_start AnimTask_DuplicateAndShrinkToPos_Step2
+AnimTask_DuplicateAndShrinkToPos_Step2: @ 0x080FFE1C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1857,7 +1857,7 @@ _080FFEDE:
 	bx r0
 	.align 2, 0
 _080FFEE4: .4byte 0x03005B60
-	thumb_func_end sub_080FFE1C
+	thumb_func_end AnimTask_DuplicateAndShrinkToPos_Step2
 
 	thumb_func_start AnimMimicOrb
 AnimMimicOrb: @ 0x080FFEE8
@@ -2254,8 +2254,8 @@ _08100200: .4byte 0x020380D6
 _08100204: .4byte 0x020380BE
 	thumb_func_end AnimIngrainOrb
 
-	thumb_func_start sub_08100208
-sub_08100208: @ 0x08100208
+	thumb_func_start InitItemBagData
+InitItemBagData: @ 0x08100208
 	push {r4, r5, lr}
 	movs r2, #0x20
 	ldrsh r4, [r0, r2]
@@ -2276,10 +2276,10 @@ sub_08100208: @ 0x08100208
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08100208
+	thumb_func_end InitItemBagData
 
-	thumb_func_start sub_08100230
-sub_08100230: @ 0x08100230
+	thumb_func_start moveAlongLinearPath
+moveAlongLinearPath: @ 0x08100230
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2364,10 +2364,10 @@ _081002C6:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08100230
+	thumb_func_end moveAlongLinearPath
 
-	thumb_func_start sub_081002D4
-sub_081002D4: @ 0x081002D4
+	thumb_func_start AnimItemSteal_Step2
+AnimItemSteal_Step2: @ 0x081002D4
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -2392,10 +2392,10 @@ _081002FC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081002D4
+	thumb_func_end AnimItemSteal_Step2
 
-	thumb_func_start sub_08100304
-sub_08100304: @ 0x08100304
+	thumb_func_start AnimItemSteal_Step1
+AnimItemSteal_Step1: @ 0x08100304
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #0x34
@@ -2431,7 +2431,7 @@ _0810032E:
 	bl Sin
 	strh r0, [r4, #0x26]
 	adds r0, r4, #0
-	bl sub_08100230
+	bl moveAlongLinearPath
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0810035E
@@ -2445,7 +2445,7 @@ _0810035E:
 	bx r0
 	.align 2, 0
 _08100364: .4byte 0x081002D5
-	thumb_func_end sub_08100304
+	thumb_func_end AnimItemSteal_Step1
 
 	thumb_func_start AnimPresent
 AnimPresent: @ 0x08100368
@@ -2477,7 +2477,7 @@ AnimPresent: @ 0x08100368
 	strh r0, [r5, #0x3c]
 	adds r0, r5, #0
 	movs r1, #0x3c
-	bl sub_08100208
+	bl InitItemBagData
 	movs r0, #1
 	b _081003CA
 	.align 2, 0
@@ -2490,7 +2490,7 @@ _081003B8:
 	strh r0, [r5, #0x3c]
 	adds r0, r5, #0
 	movs r1, #0x3c
-	bl sub_08100208
+	bl InitItemBagData
 	movs r0, #3
 _081003CA:
 	strh r0, [r5, #0x34]
@@ -2505,8 +2505,8 @@ _081003CA:
 _081003DC: .4byte 0x08100305
 	thumb_func_end AnimPresent
 
-	thumb_func_start sub_081003E0
-sub_081003E0: @ 0x081003E0
+	thumb_func_start AnimKnockOffOpponentsItem
+AnimKnockOffOpponentsItem: @ 0x081003E0
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #0x34
@@ -2542,7 +2542,7 @@ _0810040A:
 	bl Sin
 	strh r0, [r4, #0x26]
 	adds r0, r4, #0
-	bl sub_08100230
+	bl moveAlongLinearPath
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0810043C
@@ -2555,7 +2555,7 @@ _0810043C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081003E0
+	thumb_func_end AnimKnockOffOpponentsItem
 
 	thumb_func_start AnimKnockOffItem
 AnimKnockOffItem: @ 0x08100444
@@ -2579,7 +2579,7 @@ AnimKnockOffItem: @ 0x08100444
 	strh r0, [r5, #0x3c]
 	adds r0, r5, #0
 	movs r1, #0x28
-	bl sub_08100208
+	bl InitItemBagData
 	movs r0, #3
 	strh r0, [r5, #0x34]
 	movs r0, #0x3c
@@ -2604,7 +2604,7 @@ _08100488:
 _081004A0:
 	adds r0, r5, #0
 	movs r1, #0x28
-	bl sub_08100208
+	bl InitItemBagData
 	movs r0, #3
 	strh r0, [r5, #0x34]
 	movs r0, #0x3c
@@ -2687,7 +2687,7 @@ AnimItemSteal: @ 0x08100504
 	strh r0, [r5, #0x3c]
 	adds r0, r5, #0
 	movs r1, #0x3c
-	bl sub_08100208
+	bl InitItemBagData
 	movs r0, #1
 	b _08100566
 	.align 2, 0
@@ -2700,7 +2700,7 @@ _08100554:
 	strh r0, [r5, #0x3c]
 	adds r0, r5, #0
 	movs r1, #0x3c
-	bl sub_08100208
+	bl InitItemBagData
 	movs r0, #3
 _08100566:
 	strh r0, [r5, #0x34]
@@ -2763,7 +2763,7 @@ _081005A6:
 	bl PlaySE12WithPanning
 _081005DA:
 	adds r0, r4, #0
-	bl sub_08100230
+	bl moveAlongLinearPath
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08100602
@@ -3067,8 +3067,8 @@ _081007DE:
 	.align 2, 0
 	thumb_func_end AnimTrickBagStep3
 
-	thumb_func_start sub_08100810
-sub_08100810: @ 0x08100810
+	thumb_func_start AnimTask_LeafBlade
+AnimTask_LeafBlade: @ 0x08100810
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3210,7 +3210,7 @@ _081008B0:
 	adds r0, r0, r1
 	lsls r0, r0, #2
 	adds r0, r0, r4
-	bl sub_08100D54
+	bl LeafBladeGetPosFactor
 	movs r1, #0xc
 	ldrsh r2, [r5, r1]
 	lsls r1, r2, #4
@@ -3236,10 +3236,10 @@ _08100968: .4byte 0x020380D7
 _0810096C: .4byte gTrickBagItemSpriteTemplate
 _08100970: .4byte 0x020205AC
 _08100974: .4byte 0x08100979
-	thumb_func_end sub_08100810
+	thumb_func_end AnimTask_LeafBlade
 
-	thumb_func_start sub_08100978
-sub_08100978: @ 0x08100978
+	thumb_func_start AnimTask_LeafBlade_Step
+AnimTask_LeafBlade_Step: @ 0x08100978
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -3290,7 +3290,7 @@ _081009CA:
 _081009D0:
 	adds r0, r6, #0
 	adds r1, r2, #0
-	bl sub_08100D74
+	bl AnimTask_LeafBlade_Step2
 	adds r0, r4, #0
 	bl TranslateAnimHorizontalArc
 	lsls r0, r0, #0x18
@@ -3319,7 +3319,7 @@ _081009FE:
 _08100A04:
 	adds r0, r6, #0
 	adds r1, r2, #0
-	bl sub_08100D74
+	bl AnimTask_LeafBlade_Step2
 	adds r0, r4, #0
 	bl TranslateAnimHorizontalArc
 	lsls r0, r0, #0x18
@@ -3348,7 +3348,7 @@ _08100A34:
 _08100A36:
 	adds r0, r6, #0
 	adds r1, r2, #0
-	bl sub_08100D74
+	bl AnimTask_LeafBlade_Step2
 	adds r0, r4, #0
 	bl TranslateAnimHorizontalArc
 	lsls r0, r0, #0x18
@@ -3381,7 +3381,7 @@ _08100A54:
 	ldrh r0, [r6, #0x16]
 	strh r0, [r4, #0x36]
 	adds r0, r4, #0
-	bl sub_08100D54
+	bl LeafBladeGetPosFactor
 	strh r0, [r4, #0x38]
 	ldrh r0, [r6, #0x10]
 	adds r0, #2
@@ -3401,7 +3401,7 @@ _08100A54:
 _08100AA4:
 	adds r0, r6, #0
 	adds r1, r2, #0
-	bl sub_08100D74
+	bl AnimTask_LeafBlade_Step2
 	adds r0, r4, #0
 	bl TranslateAnimHorizontalArc
 	lsls r0, r0, #0x18
@@ -3454,7 +3454,7 @@ _08100AC2:
 	subs r0, r0, r1
 	strh r0, [r4, #0x36]
 	adds r0, r4, #0
-	bl sub_08100D54
+	bl LeafBladeGetPosFactor
 	strh r0, [r4, #0x38]
 	movs r0, #2
 	strh r0, [r6, #0xe]
@@ -3511,7 +3511,7 @@ _08100B38:
 	adds r0, r0, r1
 	strh r0, [r4, #0x36]
 	adds r0, r4, #0
-	bl sub_08100D54
+	bl LeafBladeGetPosFactor
 	strh r0, [r4, #0x38]
 	ldrh r1, [r6, #0x10]
 	subs r1, #2
@@ -3532,7 +3532,7 @@ _08100B38:
 _08100BB2:
 	adds r0, r6, #0
 	adds r1, r2, #0
-	bl sub_08100D74
+	bl AnimTask_LeafBlade_Step2
 	adds r0, r4, #0
 	bl TranslateAnimHorizontalArc
 	lsls r0, r0, #0x18
@@ -3565,7 +3565,7 @@ _08100BD0:
 	ldrh r0, [r6, #0x16]
 	strh r0, [r4, #0x36]
 	adds r0, r4, #0
-	bl sub_08100D54
+	bl LeafBladeGetPosFactor
 	strh r0, [r4, #0x38]
 	ldrh r1, [r6, #0x10]
 	adds r1, #2
@@ -3624,7 +3624,7 @@ _08100C22:
 	adds r0, r0, r3
 	strh r0, [r4, #0x36]
 	adds r0, r4, #0
-	bl sub_08100D54
+	bl LeafBladeGetPosFactor
 	strh r0, [r4, #0x38]
 	movs r0, #5
 	strh r0, [r6, #0xe]
@@ -3643,7 +3643,7 @@ _08100C22:
 _08100C98:
 	adds r0, r6, #0
 	adds r1, r2, #0
-	bl sub_08100D74
+	bl AnimTask_LeafBlade_Step2
 	adds r0, r4, #0
 	bl TranslateAnimHorizontalArc
 	lsls r0, r0, #0x18
@@ -3674,7 +3674,7 @@ _08100CB4:
 	ldrh r0, [r6, #0x1a]
 	strh r0, [r4, #0x36]
 	adds r0, r4, #0
-	bl sub_08100D54
+	bl LeafBladeGetPosFactor
 	strh r0, [r4, #0x38]
 	ldrh r1, [r6, #0x10]
 	subs r1, #2
@@ -3695,7 +3695,7 @@ _08100CB4:
 _08100D06:
 	adds r0, r6, #0
 	adds r1, r2, #0
-	bl sub_08100D74
+	bl AnimTask_LeafBlade_Step2
 	adds r0, r4, #0
 	bl TranslateAnimHorizontalArc
 	lsls r0, r0, #0x18
@@ -3732,10 +3732,10 @@ _08100D4C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08100978
+	thumb_func_end AnimTask_LeafBlade_Step
 
-	thumb_func_start sub_08100D54
-sub_08100D54: @ 0x08100D54
+	thumb_func_start LeafBladeGetPosFactor
+LeafBladeGetPosFactor: @ 0x08100D54
 	push {lr}
 	movs r2, #8
 	movs r3, #0x36
@@ -3753,10 +3753,10 @@ _08100D6A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08100D54
+	thumb_func_end LeafBladeGetPosFactor
 
-	thumb_func_start sub_08100D74
-sub_08100D74: @ 0x08100D74
+	thumb_func_start AnimTask_LeafBlade_Step2
+AnimTask_LeafBlade_Step2: @ 0x08100D74
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3841,10 +3841,10 @@ _08100E14: .4byte 0x020205AC
 _08100E18: .4byte gTrickBagItemSpriteTemplate
 _08100E1C: .4byte 0x03005B60
 _08100E20: .4byte 0x08100E25
-	thumb_func_end sub_08100D74
+	thumb_func_end AnimTask_LeafBlade_Step2
 
-	thumb_func_start sub_08100E24
-sub_08100E24: @ 0x08100E24
+	thumb_func_start AnimTask_LeafBlade_Step2_Callback
+AnimTask_LeafBlade_Step2_Callback: @ 0x08100E24
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -3899,10 +3899,10 @@ _08100E86:
 	bx r0
 	.align 2, 0
 _08100E8C: .4byte 0x03005B60
-	thumb_func_end sub_08100E24
+	thumb_func_end AnimTask_LeafBlade_Step2_Callback
 
-	thumb_func_start sub_08100E90
-sub_08100E90: @ 0x08100E90
+	thumb_func_start AnimFlyingParticle
+AnimFlyingParticle: @ 0x08100E90
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldr r0, _08100EA4
@@ -4036,10 +4036,10 @@ _08100F88:
 	.align 2, 0
 _08100F94: .4byte 0x020380D7
 _08100F98: .4byte 0x08100F9D
-	thumb_func_end sub_08100E90
+	thumb_func_end AnimFlyingParticle
 
-	thumb_func_start sub_08100F9C
-sub_08100F9C: @ 0x08100F9C
+	thumb_func_start AnimFlyingParticle_Step
+AnimFlyingParticle_Step: @ 0x08100F9C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x3c
@@ -4101,10 +4101,10 @@ _0810100C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08100F9C
+	thumb_func_end AnimFlyingParticle_Step
 
-	thumb_func_start sub_08101014
-sub_08101014: @ 0x08101014
+	thumb_func_start AnimTask_CycleMagicalLeafPal
+AnimTask_CycleMagicalLeafPal: @ 0x08101014
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -4206,10 +4206,10 @@ _081010DA:
 	.align 2, 0
 _081010E0: .4byte gMagicalLeafBlendColors
 _081010E4: .4byte 0x020380BE
-	thumb_func_end sub_08101014
+	thumb_func_end AnimTask_CycleMagicalLeafPal
 
-	thumb_func_start sub_081010E8
-sub_081010E8: @ 0x081010E8
+	thumb_func_start AnimNeedleArmSpike
+AnimNeedleArmSpike: @ 0x081010E8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -4338,10 +4338,10 @@ _081011DE:
 	.align 2, 0
 _081011E8: .4byte 0xFFFF8000
 _081011EC: .4byte 0x081011F1
-	thumb_func_end sub_081010E8
+	thumb_func_end AnimNeedleArmSpike
 
-	thumb_func_start sub_081011F0
-sub_081011F0: @ 0x081011F0
+	thumb_func_start AnimNeedleArmSpike_Step
+AnimNeedleArmSpike_Step: @ 0x081011F0
 	push {r4, lr}
 	adds r2, r0, #0
 	ldrh r3, [r2, #0x2e]
@@ -4373,10 +4373,10 @@ _08101226:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081011F0
+	thumb_func_end AnimNeedleArmSpike_Step
 
-	thumb_func_start sub_0810122C
-sub_0810122C: @ 0x0810122C
+	thumb_func_start AnimWhipHit_WaitEnd
+AnimWhipHit_WaitEnd: @ 0x0810122C
 	push {lr}
 	adds r2, r0, #0
 	adds r0, #0x3f
@@ -4391,10 +4391,10 @@ _08101242:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0810122C
+	thumb_func_end AnimWhipHit_WaitEnd
 
-	thumb_func_start sub_08101248
-sub_08101248: @ 0x08101248
+	thumb_func_start AnimSlidingHit
+AnimSlidingHit: @ 0x08101248
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08101268
@@ -4436,10 +4436,10 @@ _0810127C:
 _08101294: .4byte 0x020380BE
 _08101298: .4byte 0x080A60A1
 _0810129C: .4byte 0x080A34C5
-	thumb_func_end sub_08101248
+	thumb_func_end AnimSlidingHit
 
-	thumb_func_start sub_081012A0
-sub_081012A0: @ 0x081012A0
+	thumb_func_start AnimWhipHit
+AnimWhipHit: @ 0x081012A0
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _081012D8
@@ -4470,10 +4470,10 @@ _081012BA:
 _081012D8: .4byte 0x020380D6
 _081012DC: .4byte 0x0810122D
 _081012E0: .4byte 0x020380BE
-	thumb_func_end sub_081012A0
+	thumb_func_end AnimWhipHit
 
-	thumb_func_start sub_081012E4
-sub_081012E4: @ 0x081012E4
+	thumb_func_start AnimFlickeringPunch
+AnimFlickeringPunch: @ 0x081012E4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, _08101324
@@ -4508,7 +4508,7 @@ sub_081012E4: @ 0x081012E4
 _08101324: .4byte 0x020380BE
 _08101328: .4byte 0x080A6015
 _0810132C: .4byte 0x080A5FA5
-	thumb_func_end sub_081012E4
+	thumb_func_end AnimFlickeringPunch
 
 	thumb_func_start AnimCuttingSlice
 AnimCuttingSlice: @ 0x08101330
@@ -4596,8 +4596,8 @@ _081013CE:
 _081013D4: .4byte 0xFFFFFC00
 	thumb_func_end AnimCuttingSlice
 
-	thumb_func_start sub_081013D8
-sub_081013D8: @ 0x081013D8
+	thumb_func_start AnimAirCutterSlice
+AnimAirCutterSlice: @ 0x081013D8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4757,7 +4757,7 @@ _0810150E:
 	bx r0
 	.align 2, 0
 _08101518: .4byte 0xFFFFFC00
-	thumb_func_end sub_081013D8
+	thumb_func_end AnimAirCutterSlice
 
 	thumb_func_start AnimSliceStep
 AnimSliceStep: @ 0x0810151C
@@ -6194,7 +6194,7 @@ _08101FF4:
 	movs r1, #1
 	movs r2, #1
 	movs r3, #1
-	bl sub_080A6E74
+	bl GetBattlePalettesMask
 	ldrh r1, [r4, #0x30]
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -8097,7 +8097,7 @@ sub_08102E10: @ 0x08102E10
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080A6E74
+	bl GetBattlePalettesMask
 	mov r8, r0
 	ldr r0, _08102EE0
 	mov r1, r8
@@ -8126,7 +8126,7 @@ sub_08102E10: @ 0x08102E10
 	movs r1, #1
 	movs r2, #1
 	movs r3, #1
-	bl sub_080A6F8C
+	bl GetBattleMonSpritePalettesMask
 	mov sl, r0
 	mov r1, r8
 	orrs r1, r0

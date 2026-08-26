@@ -44,7 +44,7 @@ sPlayerBufferCommands:
 	.4byte PlayerHandleCmd39
 	.4byte PlayerHandleCmd40
 	.4byte sub_0805C50C
-	.4byte sub_0805C57C
+	.4byte PlayerHandleCantSwitch
 	.4byte PlayerHandlePlaySE
 	.4byte PlayerHandlePlayFanfareOrBGM
 	.4byte PlayerHandleFaintingCry

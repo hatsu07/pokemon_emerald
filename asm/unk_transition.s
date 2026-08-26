@@ -9,7 +9,7 @@ sub_081D9F50: @ 0x081D9F50
 	sub sp, #8
 	add r1, sp, #4
 	mov r0, sp
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	ldr r0, _081D9F88
 	ldr r1, [sp, #4]
 	bl LZ77UnCompVram
@@ -678,8 +678,8 @@ _081DA45C: .4byte gBattleTransitionFrontierCirclesMeet_Funcs
 _081DA460: .4byte 0x03005B60
 	thumb_func_end Phase2Task_34
 
-	thumb_func_start sub_081DA464
-sub_081DA464: @ 0x081DA464
+	thumb_func_start CirclesMeet_CreateSprites
+CirclesMeet_CreateSprites: @ 0x081DA464
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -731,10 +731,10 @@ sub_081DA464: @ 0x081DA464
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081DA464
+	thumb_func_end CirclesMeet_CreateSprites
 
-	thumb_func_start sub_081DA4D0
-sub_081DA4D0: @ 0x081DA4D0
+	thumb_func_start CirclesMeet_End
+CirclesMeet_End: @ 0x081DA4D0
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081DA4FC
@@ -757,7 +757,7 @@ _081DA4F4:
 	.align 2, 0
 _081DA4FC: .4byte 0x02037C74
 _081DA500: .4byte 0x081DA42D
-	thumb_func_end sub_081DA4D0
+	thumb_func_end CirclesMeet_End
 
 	thumb_func_start Phase2Task_35
 Phase2Task_35: @ 0x081DA504
@@ -789,8 +789,8 @@ _081DA534: .4byte gBattleTransitionFrontierCirclesCross_Funcs
 _081DA538: .4byte 0x03005B60
 	thumb_func_end Phase2Task_35
 
-	thumb_func_start sub_081DA53C
-sub_081DA53C: @ 0x081DA53C
+	thumb_func_start CirclesCross_CreateSprites
+CirclesCross_CreateSprites: @ 0x081DA53C
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -842,10 +842,10 @@ sub_081DA53C: @ 0x081DA53C
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081DA53C
+	thumb_func_end CirclesCross_CreateSprites
 
-	thumb_func_start sub_081DA5A8
-sub_081DA5A8: @ 0x081DA5A8
+	thumb_func_start CirclesCross_End
+CirclesCross_End: @ 0x081DA5A8
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081DA5D4
@@ -868,7 +868,7 @@ _081DA5CC:
 	.align 2, 0
 _081DA5D4: .4byte 0x02037C74
 _081DA5D8: .4byte 0x081DA505
-	thumb_func_end sub_081DA5A8
+	thumb_func_end CirclesCross_End
 
 	thumb_func_start Phase2Task_36
 Phase2Task_36: @ 0x081DA5DC
@@ -900,8 +900,8 @@ _081DA60C: .4byte gBattleTransitionFrontierCirclesAsymmetricSpiral_Funcs
 _081DA610: .4byte 0x03005B60
 	thumb_func_end Phase2Task_36
 
-	thumb_func_start sub_081DA614
-sub_081DA614: @ 0x081DA614
+	thumb_func_start CirclesAsymmetricSpiral_CreateSprites
+CirclesAsymmetricSpiral_CreateSprites: @ 0x081DA614
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -963,10 +963,10 @@ sub_081DA614: @ 0x081DA614
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081DA614
+	thumb_func_end CirclesAsymmetricSpiral_CreateSprites
 
-	thumb_func_start sub_081DA694
-sub_081DA694: @ 0x081DA694
+	thumb_func_start CirclesAsymmetricSpiral_End
+CirclesAsymmetricSpiral_End: @ 0x081DA694
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081DA6C0
@@ -989,7 +989,7 @@ _081DA6B8:
 	.align 2, 0
 _081DA6C0: .4byte 0x02037C74
 _081DA6C4: .4byte 0x081DA5DD
-	thumb_func_end sub_081DA694
+	thumb_func_end CirclesAsymmetricSpiral_End
 
 	thumb_func_start Phase2Task_37
 Phase2Task_37: @ 0x081DA6C8
@@ -1021,8 +1021,8 @@ _081DA6F8: .4byte gBattleTransitionFrontierCirclesSymmetricSpiral_Funcs
 _081DA6FC: .4byte 0x03005B60
 	thumb_func_end Phase2Task_37
 
-	thumb_func_start sub_081DA700
-sub_081DA700: @ 0x081DA700
+	thumb_func_start CirclesSymmetricSpiral_CreateSprites
+CirclesSymmetricSpiral_CreateSprites: @ 0x081DA700
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -1086,10 +1086,10 @@ sub_081DA700: @ 0x081DA700
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081DA700
+	thumb_func_end CirclesSymmetricSpiral_CreateSprites
 
-	thumb_func_start sub_081DA784
-sub_081DA784: @ 0x081DA784
+	thumb_func_start CirclesSymmetricSpiral_End
+CirclesSymmetricSpiral_End: @ 0x081DA784
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081DA7B0
@@ -1112,7 +1112,7 @@ _081DA7A8:
 	.align 2, 0
 _081DA7B0: .4byte 0x02037C74
 _081DA7B4: .4byte 0x081DA6C9
-	thumb_func_end sub_081DA784
+	thumb_func_end CirclesSymmetricSpiral_End
 
 	thumb_func_start Phase2Task_38
 Phase2Task_38: @ 0x081DA7B8
@@ -1144,8 +1144,8 @@ _081DA7E8: .4byte gBattleTransitionFrontierCirclesMeetInSeq_Funcs
 _081DA7EC: .4byte 0x03005B60
 	thumb_func_end Phase2Task_38
 
-	thumb_func_start sub_081DA7F0
-sub_081DA7F0: @ 0x081DA7F0
+	thumb_func_start CirclesMeetInSeq_CreateSprites
+CirclesMeetInSeq_CreateSprites: @ 0x081DA7F0
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -1216,10 +1216,10 @@ _081DA86A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081DA7F0
+	thumb_func_end CirclesMeetInSeq_CreateSprites
 
-	thumb_func_start sub_081DA87C
-sub_081DA87C: @ 0x081DA87C
+	thumb_func_start CirclesMeetInSeq_End
+CirclesMeetInSeq_End: @ 0x081DA87C
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081DA8A8
@@ -1242,7 +1242,7 @@ _081DA8A0:
 	.align 2, 0
 _081DA8A8: .4byte 0x02037C74
 _081DA8AC: .4byte 0x081DA7B9
-	thumb_func_end sub_081DA87C
+	thumb_func_end CirclesMeetInSeq_End
 
 	thumb_func_start Phase2Task_39
 Phase2Task_39: @ 0x081DA8B0
@@ -1274,8 +1274,8 @@ _081DA8E0: .4byte gBattleTransitionFrontierCirclesCrossInSeq_Funcs
 _081DA8E4: .4byte 0x03005B60
 	thumb_func_end Phase2Task_39
 
-	thumb_func_start sub_081DA8E8
-sub_081DA8E8: @ 0x081DA8E8
+	thumb_func_start CirclesCrossInSeq_CreateSprites
+CirclesCrossInSeq_CreateSprites: @ 0x081DA8E8
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -1346,10 +1346,10 @@ _081DA962:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081DA8E8
+	thumb_func_end CirclesCrossInSeq_CreateSprites
 
-	thumb_func_start sub_081DA974
-sub_081DA974: @ 0x081DA974
+	thumb_func_start CirclesCrossInSeq_End
+CirclesCrossInSeq_End: @ 0x081DA974
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081DA9A0
@@ -1372,7 +1372,7 @@ _081DA998:
 	.align 2, 0
 _081DA9A0: .4byte 0x02037C74
 _081DA9A4: .4byte 0x081DA8B1
-	thumb_func_end sub_081DA974
+	thumb_func_end CirclesCrossInSeq_End
 
 	thumb_func_start Phase2Task_40
 Phase2Task_40: @ 0x081DA9A8
@@ -1404,8 +1404,8 @@ _081DA9D8: .4byte gBattleTransitionFrontierCirclesAsymmetricSpiralInSeq_Funcs
 _081DA9DC: .4byte 0x03005B60
 	thumb_func_end Phase2Task_40
 
-	thumb_func_start sub_081DA9E0
-sub_081DA9E0: @ 0x081DA9E0
+	thumb_func_start CirclesAsymmetricSpiralInSeq_CreateSprites
+CirclesAsymmetricSpiralInSeq_CreateSprites: @ 0x081DA9E0
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -1480,10 +1480,10 @@ _081DAA62:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081DA9E0
+	thumb_func_end CirclesAsymmetricSpiralInSeq_CreateSprites
 
-	thumb_func_start sub_081DAA74
-sub_081DAA74: @ 0x081DAA74
+	thumb_func_start CirclesAsymmetricSpiralInSeq_End
+CirclesAsymmetricSpiralInSeq_End: @ 0x081DAA74
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081DAAA0
@@ -1506,7 +1506,7 @@ _081DAA98:
 	.align 2, 0
 _081DAAA0: .4byte 0x02037C74
 _081DAAA4: .4byte 0x081DA9A9
-	thumb_func_end sub_081DAA74
+	thumb_func_end CirclesAsymmetricSpiralInSeq_End
 
 	thumb_func_start Phase2Task_41
 Phase2Task_41: @ 0x081DAAA8

@@ -274,8 +274,8 @@ _080878B0:
 	.align 2, 0
 	thumb_func_end InitBackupMapLayoutConnections
 
-	thumb_func_start sub_080878B8
-sub_080878B8: @ 0x080878B8
+	thumb_func_start FillConnection
+FillConnection: @ 0x080878B8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -326,7 +326,7 @@ _0808790A:
 	.align 2, 0
 _08087914: .4byte 0x03005B20
 _08087918: .4byte 0x001FFFFF
-	thumb_func_end sub_080878B8
+	thumb_func_end FillConnection
 
 	thumb_func_start FillSouthConnection
 FillSouthConnection: @ 0x0808791C
@@ -375,7 +375,7 @@ _08087960:
 	adds r1, r7, #0
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl sub_080878B8
+	bl FillConnection
 _08087976:
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
@@ -429,7 +429,7 @@ _080879C4:
 	movs r1, #0
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl sub_080878B8
+	bl FillConnection
 _080879D8:
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
@@ -483,7 +483,7 @@ _08087A24:
 	adds r1, r2, #0
 	adds r2, r5, #0
 	adds r3, r7, #0
-	bl sub_080878B8
+	bl FillConnection
 _08087A38:
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
@@ -539,7 +539,7 @@ _08087A88:
 	adds r1, r2, #0
 	adds r2, r5, #0
 	movs r3, #0
-	bl sub_080878B8
+	bl FillConnection
 _08087A9C:
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
@@ -1179,8 +1179,8 @@ _08087F20: .4byte 0x02036FB8
 _08087F24: .4byte 0x02031FB8
 	thumb_func_end LoadSavedMapView
 
-	thumb_func_start sub_08087F28
-sub_08087F28: @ 0x08087F28
+	thumb_func_start MoveMapViewToBackup
+MoveMapViewToBackup: @ 0x08087F28
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1296,7 +1296,7 @@ _08087FE6:
 	bx r0
 	.align 2, 0
 _08087FFC: .4byte 0x02031FB8
-	thumb_func_end sub_08087F28
+	thumb_func_end MoveMapViewToBackup
 
 	thumb_func_start GetMapBorderIdAt
 GetMapBorderIdAt: @ 0x08088000
@@ -1484,8 +1484,8 @@ _08088156:
 	bx r1
 	thumb_func_end CanCameraMoveInDirection
 
-	thumb_func_start sub_0808815C
-sub_0808815C: @ 0x0808815C
+	thumb_func_start SetPositionFromConnection
+SetPositionFromConnection: @ 0x0808815C
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1555,7 +1555,7 @@ _080881D6:
 	bx r0
 	.align 2, 0
 _080881DC: .4byte 0x03005AEC
-	thumb_func_end sub_0808815C
+	thumb_func_end SetPositionFromConnection
 
 	thumb_func_start CameraMove
 CameraMove: @ 0x080881E0
@@ -1607,12 +1607,12 @@ _08088228:
 	mov r0, r8
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl sub_080882B4
+	bl GetIncomingConnection
 	adds r4, r0, #0
 	adds r1, r7, #0
 	mov r2, sl
 	mov r3, sb
-	bl sub_0808815C
+	bl SetPositionFromConnection
 	ldrb r0, [r4, #8]
 	ldrb r1, [r4, #9]
 	bl LoadMapFromCameraTransition
@@ -1641,7 +1641,7 @@ _08088228:
 	add r0, sb
 	strh r0, [r1, #2]
 	mov r0, r8
-	bl sub_08087F28
+	bl MoveMapViewToBackup
 _08088296:
 	ldr r0, _080882B0
 	ldrb r0, [r0]
@@ -1659,8 +1659,8 @@ _080882AC: .4byte 0x03005AEC
 _080882B0: .4byte 0x02036FD4
 	thumb_func_end CameraMove
 
-	thumb_func_start sub_080882B4
-sub_080882B4: @ 0x080882B4
+	thumb_func_start GetIncomingConnection
+GetIncomingConnection: @ 0x080882B4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1684,7 +1684,7 @@ _080882D2:
 	mov r1, sb
 	mov r2, r8
 	adds r3, r4, #0
-	bl sub_0808830C
+	bl IsPosInIncomingConnectingMap
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -1708,10 +1708,10 @@ _080882FE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080882B4
+	thumb_func_end GetIncomingConnection
 
-	thumb_func_start sub_0808830C
-sub_0808830C: @ 0x0808830C
+	thumb_func_start IsPosInIncomingConnectingMap
+IsPosInIncomingConnectingMap: @ 0x0808830C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1749,7 +1749,7 @@ _08088344:
 	ldr r3, [r5, #4]
 	mov r0, r8
 _08088356:
-	bl sub_08088370
+	bl IsCoordInIncomingConnectingMap
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	b _08088366
@@ -1763,10 +1763,10 @@ _08088366:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0808830C
+	thumb_func_end IsPosInIncomingConnectingMap
 
-	thumb_func_start sub_08088370
-sub_08088370: @ 0x08088370
+	thumb_func_start IsCoordInIncomingConnectingMap
+IsCoordInIncomingConnectingMap: @ 0x08088370
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r2, #0
@@ -1793,10 +1793,10 @@ _08088394:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08088370
+	thumb_func_end IsCoordInIncomingConnectingMap
 
-	thumb_func_start sub_0808839C
-sub_0808839C: @ 0x0808839C
+	thumb_func_start IsCoordInConnectingMap
+IsCoordInConnectingMap: @ 0x0808839C
 	push {lr}
 	cmp r0, #0
 	blt _080883AA
@@ -1809,10 +1809,10 @@ _080883AA:
 _080883AC:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0808839C
+	thumb_func_end IsCoordInConnectingMap
 
-	thumb_func_start sub_080883B0
-sub_080883B0: @ 0x080883B0
+	thumb_func_start IsPosInConnectingMap
+IsPosInConnectingMap: @ 0x080883B0
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -1828,7 +1828,7 @@ sub_080883B0: @ 0x080883B0
 	subs r0, r5, r0
 	ldr r1, [r1]
 	ldr r1, [r1]
-	bl sub_0808839C
+	bl IsCoordInConnectingMap
 	b _080883EA
 _080883D6:
 	cmp r0, #4
@@ -1837,7 +1837,7 @@ _080883D6:
 	subs r0, r6, r0
 	ldr r1, [r1]
 	ldr r1, [r1, #4]
-	bl sub_0808839C
+	bl IsCoordInConnectingMap
 	b _080883EA
 _080883E8:
 	movs r0, #0
@@ -1845,10 +1845,10 @@ _080883EA:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080883B0
+	thumb_func_end IsPosInConnectingMap
 
-	thumb_func_start sub_080883F0
-sub_080883F0: @ 0x080883F0
+	thumb_func_start GetMapConnectionAtPos
+GetMapConnectionAtPos: @ 0x080883F0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1926,7 +1926,7 @@ _08088476:
 	subs r1, #7
 	adds r0, r4, #0
 	subs r2, r5, #7
-	bl sub_080883B0
+	bl IsPosInConnectingMap
 	cmp r0, #1
 	beq _08088414
 _08088486:
@@ -1945,10 +1945,10 @@ _08088490:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080883F0
+	thumb_func_end GetMapConnectionAtPos
 
-	thumb_func_start sub_080884A0
-sub_080884A0: @ 0x080884A0
+	thumb_func_start SetCameraFocusCoords
+SetCameraFocusCoords: @ 0x080884A0
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	lsls r1, r1, #0x10
@@ -1962,7 +1962,7 @@ sub_080884A0: @ 0x080884A0
 	bx lr
 	.align 2, 0
 _080884B8: .4byte 0x03005AEC
-	thumb_func_end sub_080884A0
+	thumb_func_end SetCameraFocusCoords
 
 	thumb_func_start GetCameraFocusCoords
 GetCameraFocusCoords: @ 0x080884BC
@@ -2003,8 +2003,8 @@ GetCameraCoords: @ 0x080884E4
 _080884F4: .4byte 0x03005AEC
 	thumb_func_end GetCameraCoords
 
-	thumb_func_start sub_080884F8
-sub_080884F8: @ 0x080884F8
+	thumb_func_start MapGridSetMetatileImpassabilityAt
+MapGridSetMetatileImpassabilityAt: @ 0x080884F8
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r3, r1, #0
@@ -2053,7 +2053,7 @@ _0808854A:
 	bx r0
 	.align 2, 0
 _08088550: .4byte 0x0000F3FF
-	thumb_func_end sub_080884F8
+	thumb_func_end MapGridSetMetatileImpassabilityAt
 
 	thumb_func_start SkipCopyingMetatileFromSavedMap
 SkipCopyingMetatileFromSavedMap: @ 0x08088554
@@ -2079,7 +2079,7 @@ _08088574:
 	ldr r0, _0808858C
 	ands r0, r1
 	adds r1, r2, #0
-	bl sub_080FB654
+	bl IsLargeBreakableDecoration
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -2173,17 +2173,17 @@ _08088618:
 	bx r0
 	thumb_func_end copy_tileset_patterns_to_vram2
 
-	thumb_func_start nullsub_90
-nullsub_90: @ 0x08088620
+	thumb_func_start ApplyGlobalTintToPaletteEntries
+ApplyGlobalTintToPaletteEntries: @ 0x08088620
 	bx lr
 	.align 2, 0
-	thumb_func_end nullsub_90
+	thumb_func_end ApplyGlobalTintToPaletteEntries
 
-	thumb_func_start nullsub_3
-nullsub_3: @ 0x08088624
+	thumb_func_start ApplyGlobalTintToPaletteSlot
+ApplyGlobalTintToPaletteSlot: @ 0x08088624
 	bx lr
 	.align 2, 0
-	thumb_func_end nullsub_3
+	thumb_func_end ApplyGlobalTintToPaletteSlot
 
 	thumb_func_start apply_map_tileset_palette
 apply_map_tileset_palette: @ 0x08088628
@@ -2224,7 +2224,7 @@ apply_map_tileset_palette: @ 0x08088628
 	lsrs r4, r4, #0x10
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl nullsub_90
+	bl ApplyGlobalTintToPaletteEntries
 	b _080886A6
 _0808867C:
 	cmp r0, #1
@@ -2236,7 +2236,7 @@ _0808867C:
 	bl LoadPalette
 	lsrs r1, r6, #0x11
 	adds r0, r5, #0
-	bl nullsub_90
+	bl ApplyGlobalTintToPaletteEntries
 	b _080886A6
 _08088696:
 	ldr r0, [r4, #8]
@@ -2244,7 +2244,7 @@ _08088696:
 	bl LoadCompressedPalette
 	lsrs r1, r6, #0x11
 	mov r0, r8
-	bl nullsub_90
+	bl ApplyGlobalTintToPaletteEntries
 _080886A6:
 	add sp, #4
 	pop {r3}

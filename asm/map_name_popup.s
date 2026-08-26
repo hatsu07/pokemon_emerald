@@ -334,8 +334,8 @@ _080D429C:
 _080D42F8: .4byte 0x02036FB8
 	thumb_func_end ShowMapNamePopUpWindow
 
-	thumb_func_start sub_080D42FC
-sub_080D42FC: @ 0x080D42FC
+	thumb_func_start DrawMapNamePopUpFrame
+DrawMapNamePopUpFrame: @ 0x080D42FC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -504,7 +504,7 @@ _080D4454: .4byte 0x0000022B
 _080D4458: .4byte 0x0000022D
 _080D445C: .4byte 0x0000022E
 _080D4460: .4byte 0x0000022F
-	thumb_func_end sub_080D42FC
+	thumb_func_end DrawMapNamePopUpFrame
 
 	thumb_func_start LoadMapNamePopUpWindowBg
 LoadMapNamePopUpWindowBg: @ 0x080D4464

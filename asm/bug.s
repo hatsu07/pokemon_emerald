@@ -237,7 +237,7 @@ _08110D98:
 	bl SetAverageBattlerPositions
 _08110DAA:
 	adds r0, r5, #0
-	bl sub_080A689C
+	bl InitAnimLinearTranslationWithSpeed
 	ldr r0, _08110DC4
 	ldrh r0, [r0, #6]
 	strh r0, [r5, #0x38]
@@ -252,8 +252,8 @@ _08110DC4: .4byte 0x020380BE
 _08110DC8: .4byte 0x08110DCD
 	thumb_func_end AnimTranslateWebThread
 
-	thumb_func_start sub_08110DCC
-sub_08110DCC: @ 0x08110DCC
+	thumb_func_start AnimTranslateWebThread_Step
+AnimTranslateWebThread_Step: @ 0x08110DCC
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimTranslateLinear
@@ -281,7 +281,7 @@ _08110DFE:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08110DCC
+	thumb_func_end AnimTranslateWebThread_Step
 
 	thumb_func_start AnimStringWrap
 AnimStringWrap: @ 0x08110E04
@@ -344,8 +344,8 @@ _08110E78: .4byte 0x020380D7
 _08110E7C: .4byte 0x08110E81
 	thumb_func_end AnimStringWrap
 
-	thumb_func_start sub_08110E80
-sub_08110E80: @ 0x08110E80
+	thumb_func_start AnimStringWrap_Step
+AnimStringWrap_Step: @ 0x08110E80
 	push {lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x2e]
@@ -385,7 +385,7 @@ _08110EB4:
 _08110EC8:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08110E80
+	thumb_func_end AnimStringWrap_Step
 
 	thumb_func_start AnimSpiderWeb
 AnimSpiderWeb: @ 0x08110ECC
@@ -409,8 +409,8 @@ AnimSpiderWeb: @ 0x08110ECC
 _08110EF0: .4byte 0x08110EF5
 	thumb_func_end AnimSpiderWeb
 
-	thumb_func_start sub_08110EF4
-sub_08110EF4: @ 0x08110EF4
+	thumb_func_start AnimSpiderWeb_Step
+AnimSpiderWeb_Step: @ 0x08110EF4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x32]
@@ -458,10 +458,10 @@ _08110F46:
 	bx r0
 	.align 2, 0
 _08110F4C: .4byte 0x08110F51
-	thumb_func_end sub_08110EF4
+	thumb_func_end AnimSpiderWeb_Step
 
-	thumb_func_start sub_08110F50
-sub_08110F50: @ 0x08110F50
+	thumb_func_start AnimSpiderWeb_End
+AnimSpiderWeb_End: @ 0x08110F50
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x50
@@ -475,7 +475,7 @@ sub_08110F50: @ 0x08110F50
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08110F50
+	thumb_func_end AnimSpiderWeb_End
 
 	thumb_func_start AnimTranslateStinger
 AnimTranslateStinger: @ 0x08110F70

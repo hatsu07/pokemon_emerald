@@ -246,7 +246,7 @@ _08179C1E:
 CB2_PreparePokeblockFeedScene: @ 0x08179C28
 	push {lr}
 _08179C2A:
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -256,7 +256,7 @@ _08179C2A:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	beq _08179C4E
-	bl sub_081221B8
+	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -611,7 +611,7 @@ _08179F40:
 	ldr r1, _08179F60
 	adds r0, r0, r1
 	strh r3, [r0]
-	bl sub_0817A484
+	bl CalculateMonAnimLength
 	b _08179FBC
 	.align 2, 0
 _08179F58: .4byte 0x0203B9E4
@@ -668,7 +668,7 @@ _08179FBC:
 	ldrh r0, [r0]
 	cmp r1, r0
 	bhs _08179FE0
-	bl sub_0817A4EC
+	bl UpdateMonAnim
 	b _08179FF0
 	.align 2, 0
 _08179FD8: .4byte 0x0203B9E4
@@ -1067,8 +1067,8 @@ _0817A318: .4byte 0x0000FFF8
 _0817A31C: .4byte 0x0817A321
 	thumb_func_end PrepareMonToMoveToPokeblock
 
-	thumb_func_start sub_0817A320
-sub_0817A320: @ 0x0817A320
+	thumb_func_start SpriteCB_MonJumpForPokeblock
+SpriteCB_MonJumpForPokeblock: @ 0x0817A320
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x20]
@@ -1100,7 +1100,7 @@ _0817A352:
 	bx r0
 	.align 2, 0
 _0817A358: .4byte 0x08007141
-	thumb_func_end sub_0817A320
+	thumb_func_end SpriteCB_MonJumpForPokeblock
 
 	thumb_func_start CreatePokeblockCaseSpriteForFeeding
 CreatePokeblockCaseSpriteForFeeding: @ 0x0817A35C
@@ -1255,8 +1255,8 @@ _0817A47E:
 	.align 2, 0
 	thumb_func_end SpriteCB_ThrownPokeblock
 
-	thumb_func_start sub_0817A484
-sub_0817A484: @ 0x0817A484
+	thumb_func_start CalculateMonAnimLength
+CalculateMonAnimLength: @ 0x0817A484
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _0817A4D8
 	ldr r1, [r0]
@@ -1307,10 +1307,10 @@ _0817A4DC: .4byte 0x00001056
 _0817A4E0: .4byte gPokeblockFeedNatureAnimationInfo
 _0817A4E4: .4byte 0x0000105A
 _0817A4E8: .4byte gPokeblockFeedMotionSteps + 0x12
-	thumb_func_end sub_0817A484
+	thumb_func_end CalculateMonAnimLength
 
-	thumb_func_start sub_0817A4EC
-sub_0817A4EC: @ 0x0817A4EC
+	thumb_func_start UpdateMonAnim
+UpdateMonAnim: @ 0x0817A4EC
 	push {r4, lr}
 	ldr r0, _0817A508
 	ldr r4, [r0]
@@ -1458,7 +1458,7 @@ _0817A6C4: .4byte 0x0000105B
 _0817A6C8: .4byte 0x020205AC
 _0817A6CC: .4byte 0x00001050
 _0817A6D0:
-	bl sub_0817A7D4
+	bl InitMonAnimStage
 	ldr r1, _0817A73C
 	ldr r3, _0817A740
 	adds r0, r4, r3
@@ -1523,7 +1523,7 @@ _0817A750:
 	bl StartSpriteAffineAnim
 	b _0817A780
 _0817A75A:
-	bl sub_0817A89C
+	bl DoMonAnimStep
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -1539,7 +1539,7 @@ _0817A75A:
 	ldrb r0, [r1]
 	adds r0, #1
 	strb r0, [r1]
-	bl sub_0817A7D4
+	bl InitMonAnimStage
 _0817A780:
 	ldr r0, _0817A794
 	adds r1, r4, r0
@@ -1579,10 +1579,10 @@ _0817A7C6:
 	.align 2, 0
 _0817A7CC: .4byte 0x00001051
 _0817A7D0: .4byte 0x00001050
-	thumb_func_end sub_0817A4EC
+	thumb_func_end UpdateMonAnim
 
-	thumb_func_start sub_0817A7D4
-sub_0817A7D4: @ 0x0817A7D4
+	thumb_func_start InitMonAnimStage
+InitMonAnimStage: @ 0x0817A7D4
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _0817A878
 	ldr r5, [r0]
@@ -1675,10 +1675,10 @@ _0817A896:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0817A7D4
+	thumb_func_end InitMonAnimStage
 
-	thumb_func_start sub_0817A89C
-sub_0817A89C: @ 0x0817A89C
+	thumb_func_start DoMonAnimStep
+DoMonAnimStep: @ 0x0817A89C
 	push {r4, r5, lr}
 	ldr r0, _0817A8E0
 	ldr r2, [r0]
@@ -1723,7 +1723,7 @@ _0817A8EE:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0817A89C
+	thumb_func_end DoMonAnimStep
 
 	thumb_func_start FreeMonSpriteOamMatrix
 FreeMonSpriteOamMatrix: @ 0x0817A8F4

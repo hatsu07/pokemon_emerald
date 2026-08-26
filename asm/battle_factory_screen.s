@@ -1251,7 +1251,7 @@ _0819AB04:
 	movs r2, #0xa8
 	lsls r2, r2, #2
 	adds r1, r1, r2
-	bl sub_0819F330
+	bl HideMonPic
 	bl Select_DestroyAllSprites
 	ldr r4, _0819AB78
 	ldr r0, [r4]
@@ -1465,7 +1465,7 @@ _0819AD08: .4byte 0x03005B60
 _0819AD0C:
 	cmp r0, #0xa
 	bne _0819ADBA
-	bl sub_0819C19C
+	bl Select_ShowChosenMons
 	movs r0, #4
 	strh r0, [r5, #8]
 	b _0819ADBA
@@ -1490,7 +1490,7 @@ _0819AD24:
 	ldrb r4, [r0, #7]
 	cmp r4, #0
 	bne _0819AD66
-	bl sub_0819C250
+	bl Select_HideChosenMons
 	strh r4, [r5, #8]
 	ldr r0, _0819AD54
 	str r0, [r5]
@@ -1507,8 +1507,8 @@ _0819AD58:
 	bl PlaySE
 _0819AD66:
 	movs r0, #4
-	bl sub_0819B5F8
-	bl sub_0819B940
+	bl Select_ErasePopupMenu
+	bl Select_DeclineChosenMons
 	ldr r0, [r7]
 	ldr r1, _0819AD84
 	adds r0, r0, r1
@@ -1602,7 +1602,7 @@ _0819AE28:
 	lsls r7, r7, #2
 	adds r1, r1, r7
 	movs r2, #0
-	bl sub_0819F1A0
+	bl OpenMonPic
 _0819AE42:
 	ldr r0, _0819AE58
 	lsls r1, r5, #2
@@ -1724,9 +1724,9 @@ _0819AF1C:
 	adds r2, #8
 	adds r1, r1, r2
 	movs r2, #0
-	bl sub_0819F2E4
+	bl CloseMonPic
 	movs r0, #3
-	bl sub_0819B5F8
+	bl Select_ErasePopupMenu
 	ldr r0, [r4]
 	ldr r1, _0819AF64
 	adds r0, r0, r1
@@ -1946,7 +1946,7 @@ _0819B0E0:
 	ldr r0, [r0]
 	adds r1, r1, r7
 	movs r2, #0
-	bl sub_0819F2E4
+	bl CloseMonPic
 	bl Select_PrintSelectMonString
 	ldr r0, [r5]
 	ldr r1, _0819B120
@@ -2573,8 +2573,8 @@ _0819B5F0: .4byte 0x03001278
 _0819B5F4: .4byte 0x020205AC
 	thumb_func_end Select_ShowYesNoOptions
 
-	thumb_func_start sub_0819B5F8
-sub_0819B5F8: @ 0x0819B5F8
+	thumb_func_start Select_ErasePopupMenu
+Select_ErasePopupMenu: @ 0x0819B5F8
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2616,7 +2616,7 @@ sub_0819B5F8: @ 0x0819B5F8
 	.align 2, 0
 _0819B64C: .4byte 0x020205AC
 _0819B650: .4byte 0x03001278
-	thumb_func_end sub_0819B5F8
+	thumb_func_end Select_ErasePopupMenu
 
 	thumb_func_start Select_PrintRentalPkmnString
 Select_PrintRentalPkmnString: @ 0x0819B654
@@ -2946,7 +2946,7 @@ Select_OptionRentDeselect: @ 0x0819B8D4
 	bne _0819B904
 	bl Select_PrintCantSelectSameMon
 	movs r0, #3
-	bl sub_0819B5F8
+	bl Select_ErasePopupMenu
 	movs r0, #3
 	b _0819B93A
 	.align 2, 0
@@ -2961,11 +2961,11 @@ _0819B904:
 	adds r2, #8
 	adds r1, r1, r2
 	movs r2, #0
-	bl sub_0819F2E4
+	bl CloseMonPic
 	bl Select_HandleMonSelectionChange
 	bl Select_PrintSelectMonString
 	movs r0, #3
-	bl sub_0819B5F8
+	bl Select_ErasePopupMenu
 	ldr r0, [r4]
 	ldrb r0, [r0, #5]
 	cmp r0, #3
@@ -2982,14 +2982,14 @@ _0819B93A:
 	bx r1
 	thumb_func_end Select_OptionRentDeselect
 
-	thumb_func_start sub_0819B940
-sub_0819B940: @ 0x0819B940
+	thumb_func_start Select_DeclineChosenMons
+Select_DeclineChosenMons: @ 0x0819B940
 	push {lr}
-	bl sub_0819C250
+	bl Select_HideChosenMons
 	bl Select_HandleMonSelectionChange
 	bl Select_PrintSelectMonString
 	movs r0, #3
-	bl sub_0819B5F8
+	bl Select_ErasePopupMenu
 	ldr r0, _0819B964
 	ldr r0, [r0]
 	ldrb r0, [r0, #5]
@@ -3005,7 +3005,7 @@ _0819B96A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0819B940
+	thumb_func_end Select_DeclineChosenMons
 
 	thumb_func_start Select_OptionSummary
 Select_OptionSummary: @ 0x0819B970
@@ -3025,9 +3025,9 @@ Select_OptionOthers: @ 0x0819B974
 	adds r2, #8
 	adds r1, r1, r2
 	movs r2, #0
-	bl sub_0819F2E4
+	bl CloseMonPic
 	movs r0, #3
-	bl sub_0819B5F8
+	bl Select_ErasePopupMenu
 	movs r0, #1
 	pop {r1}
 	bx r1
@@ -3212,8 +3212,8 @@ _0819BB00: .4byte 0x0000FFFF
 _0819BB04: .4byte 0x020205AC
 	thumb_func_end Summary_ShowMonSprite
 
-	thumb_func_start sub_0819BB08
-sub_0819BB08: @ 0x0819BB08
+	thumb_func_start Select_SetMonPicAnimating
+Select_SetMonPicAnimating: @ 0x0819BB08
 	ldr r1, _0819BB18
 	ldr r1, [r1]
 	movs r2, #0xa8
@@ -3223,7 +3223,7 @@ sub_0819BB08: @ 0x0819BB08
 	bx lr
 	.align 2, 0
 _0819BB18: .4byte 0x03001278
-	thumb_func_end sub_0819BB08
+	thumb_func_end Select_SetMonPicAnimating
 
 	thumb_func_start Select_ShowSummaryMonSprite
 Select_ShowSummaryMonSprite: @ 0x0819BB1C
@@ -3481,8 +3481,8 @@ _0819BCFA:
 _0819BD24: .4byte 0x03001278
 	thumb_func_end Select_ShowChosenMonsSprites
 
-	thumb_func_start sub_0819BD28
-sub_0819BD28: @ 0x0819BD28
+	thumb_func_start SpriteCB_OpenChosenMonPics
+SpriteCB_OpenChosenMonPics: @ 0x0819BD28
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r0, #0x3f
@@ -3571,10 +3571,10 @@ _0819BDD8: .4byte 0x0000029D
 _0819BDDC: .4byte 0x0819BEB9
 _0819BDE0: .4byte 0x03005B60
 _0819BDE4: .4byte 0x08007141
-	thumb_func_end sub_0819BD28
+	thumb_func_end SpriteCB_OpenChosenMonPics
 
-	thumb_func_start sub_0819BDE8
-sub_0819BDE8: @ 0x0819BDE8
+	thumb_func_start SpriteCB_CloseChosenMonPics
+SpriteCB_CloseChosenMonPics: @ 0x0819BDE8
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r0, #0x3f
@@ -3671,10 +3671,10 @@ _0819BEA8: .4byte 0x020205AC
 _0819BEAC: .4byte 0x03001278
 _0819BEB0: .4byte 0x00000295
 _0819BEB4: .4byte 0x0000029D
-	thumb_func_end sub_0819BDE8
+	thumb_func_end SpriteCB_CloseChosenMonPics
 
-	thumb_func_start sub_0819BEB8
-sub_0819BEB8: @ 0x0819BEB8
+	thumb_func_start Select_Task_OpenChosenMonPics
+Select_Task_OpenChosenMonPics: @ 0x0819BEB8
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -3799,10 +3799,10 @@ _0819BFB4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0819BEB8
+	thumb_func_end Select_Task_OpenChosenMonPics
 
-	thumb_func_start sub_0819BFBC
-sub_0819BFBC: @ 0x0819BFBC
+	thumb_func_start Select_Task_CloseChosenMonPics
+Select_Task_CloseChosenMonPics: @ 0x0819BFBC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4031,10 +4031,10 @@ _0819C18C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0819BFBC
+	thumb_func_end Select_Task_CloseChosenMonPics
 
-	thumb_func_start sub_0819C19C
-sub_0819C19C: @ 0x0819C19C
+	thumb_func_start Select_ShowChosenMons
+Select_ShowChosenMons: @ 0x0819C19C
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -4114,10 +4114,10 @@ _0819C240: .4byte 0x0000029D
 _0819C244: .4byte 0x020205AC
 _0819C248: .4byte 0x0819BD29
 _0819C24C: .4byte 0x08007141
-	thumb_func_end sub_0819C19C
+	thumb_func_end Select_ShowChosenMons
 
-	thumb_func_start sub_0819C250
-sub_0819C250: @ 0x0819C250
+	thumb_func_start Select_HideChosenMons
+Select_HideChosenMons: @ 0x0819C250
 	push {r4, lr}
 	ldr r4, _0819C2AC
 	ldr r0, [r4]
@@ -4163,7 +4163,7 @@ sub_0819C250: @ 0x0819C250
 _0819C2AC: .4byte 0x03001278
 _0819C2B0: .4byte 0x0819BFBD
 _0819C2B4: .4byte 0x03005B60
-	thumb_func_end sub_0819C250
+	thumb_func_end Select_HideChosenMons
 
 	thumb_func_start Select_SetWinRegs
 Select_SetWinRegs: @ 0x0819C2B8
@@ -4638,7 +4638,7 @@ _0819C638:
 	ldr r1, [r4]
 	ldr r0, [r1, #0x2c]
 	adds r1, #0x30
-	bl sub_0819F330
+	bl HideMonPic
 	bl Swap_DestroyAllSprites
 	ldr r4, _0819C69C
 	ldr r0, [r4]
@@ -4928,8 +4928,8 @@ _0819C8BE:
 	bx r0
 	thumb_func_end Task_HandleSwapScreenYesNo
 
-	thumb_func_start sub_0819C8C4
-sub_0819C8C4: @ 0x0819C8C4
+	thumb_func_start Swap_HandleQuitSwappingResponse
+Swap_HandleQuitSwappingResponse: @ 0x0819C8C4
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4966,10 +4966,10 @@ _0819C8FE:
 	.align 2, 0
 _0819C904: .4byte 0x0819CB29
 _0819C908: .4byte 0x0819D459
-	thumb_func_end sub_0819C8C4
+	thumb_func_end Swap_HandleQuitSwappingResponse
 
-	thumb_func_start sub_0819C90C
-sub_0819C90C: @ 0x0819C90C
+	thumb_func_start Swap_AskQuitSwapping
+Swap_AskQuitSwapping: @ 0x0819C90C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5006,10 +5006,10 @@ _0819C94C: .4byte 0x085DC0FB
 _0819C950: .4byte 0x03001280
 _0819C954: .4byte 0x0819C8C5
 _0819C958: .4byte 0x0819C805
-	thumb_func_end sub_0819C90C
+	thumb_func_end Swap_AskQuitSwapping
 
-	thumb_func_start sub_0819C95C
-sub_0819C95C: @ 0x0819C95C
+	thumb_func_start Swap_HandleAcceptMonResponse
+Swap_HandleAcceptMonResponse: @ 0x0819C95C
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -5019,7 +5019,7 @@ sub_0819C95C: @ 0x0819C95C
 	ldr r0, [r1, #0x2c]
 	adds r1, #0x30
 	movs r2, #1
-	bl sub_0819F2E4
+	bl CloseMonPic
 	ldr r1, _0819C990
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -5055,10 +5055,10 @@ _0819C9AA:
 	.align 2, 0
 _0819C9B4: .4byte 0x0819CB29
 _0819C9B8: .4byte 0x0819D459
-	thumb_func_end sub_0819C95C
+	thumb_func_end Swap_HandleAcceptMonResponse
 
-	thumb_func_start sub_0819C9BC
-sub_0819C9BC: @ 0x0819C9BC
+	thumb_func_start Swap_AskAcceptMon
+Swap_AskAcceptMon: @ 0x0819C9BC
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5077,7 +5077,7 @@ sub_0819C9BC: @ 0x0819C9BC
 	adds r0, #0x2d
 	adds r1, #0x30
 	movs r2, #1
-	bl sub_0819F1A0
+	bl OpenMonPic
 	ldr r0, _0819CA10
 	bl Swap_PrintOnInfoWindow
 	ldr r0, [r4]
@@ -5102,7 +5102,7 @@ _0819CA0C: .4byte 0x03001280
 _0819CA10: .4byte 0x085DC12B
 _0819CA14: .4byte 0x0819C95D
 _0819CA18: .4byte 0x0819C805
-	thumb_func_end sub_0819C9BC
+	thumb_func_end Swap_AskAcceptMon
 
 	thumb_func_start Task_HandleSwapScreenMenu
 Task_HandleSwapScreenMenu: @ 0x0819CA1C
@@ -5141,7 +5141,7 @@ _0819CA4E:
 	adds r0, #0x2d
 	adds r1, #0x30
 	movs r2, #1
-	bl sub_0819F1A0
+	bl OpenMonPic
 _0819CA64:
 	movs r0, #9
 	strh r0, [r5, #8]
@@ -5195,7 +5195,7 @@ _0819CAC0:
 	ldr r0, [r1, #0x2c]
 	adds r1, #0x30
 	movs r2, #1
-	bl sub_0819F2E4
+	bl CloseMonPic
 	movs r0, #3
 	bl sub_0819E76C
 	strh r4, [r5, #8]
@@ -5619,8 +5619,8 @@ _0819CE0C: .4byte 0x020373B4
 _0819CE10: .4byte 0x020377B4
 	thumb_func_end Task_SwapFadeSpeciesName2
 
-	thumb_func_start sub_0819CE14
-sub_0819CE14: @ 0x0819CE14
+	thumb_func_start Swap_Task_SlideCycleBalls
+Swap_Task_SlideCycleBalls: @ 0x0819CE14
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5880,10 +5880,10 @@ _0819CFF8:
 	bx r0
 	.align 2, 0
 _0819D008: .4byte 0x03001280
-	thumb_func_end sub_0819CE14
+	thumb_func_end Swap_Task_SlideCycleBalls
 
-	thumb_func_start sub_0819D00C
-sub_0819D00C: @ 0x0819D00C
+	thumb_func_start Swap_Task_SlideButtonOnOffScreen
+Swap_Task_SlideButtonOnOffScreen: @ 0x0819D00C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6197,10 +6197,10 @@ _0819D258:
 	.align 2, 0
 _0819D268: .4byte 0x020205AC
 _0819D26C: .4byte 0x03001280
-	thumb_func_end sub_0819D00C
+	thumb_func_end Swap_Task_SlideButtonOnOffScreen
 
-	thumb_func_start sub_0819D270
-sub_0819D270: @ 0x0819D270
+	thumb_func_start Swap_Task_ScreenInfoTransitionOut
+Swap_Task_ScreenInfoTransitionOut: @ 0x0819D270
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6432,10 +6432,10 @@ _0819D44A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0819D270
+	thumb_func_end Swap_Task_ScreenInfoTransitionOut
 
-	thumb_func_start sub_0819D458
-sub_0819D458: @ 0x0819D458
+	thumb_func_start Swap_Task_ScreenInfoTransitionIn
+Swap_Task_ScreenInfoTransitionIn: @ 0x0819D458
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6736,10 +6736,10 @@ _0819D6C0:
 	.align 2, 0
 _0819D6CC: .4byte 0x03001280
 _0819D6D0: .4byte 0x03005B60
-	thumb_func_end sub_0819D458
+	thumb_func_end Swap_Task_ScreenInfoTransitionIn
 
-	thumb_func_start sub_0819D6D4
-sub_0819D6D4: @ 0x0819D6D4
+	thumb_func_start Swap_Task_SwitchPartyScreen
+Swap_Task_SwitchPartyScreen: @ 0x0819D6D4
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -6973,7 +6973,7 @@ _0819D8B2:
 	.align 2, 0
 _0819D8B8: .4byte 0x0819CB29
 _0819D8BC: .4byte 0x0819D459
-	thumb_func_end sub_0819D6D4
+	thumb_func_end Swap_Task_SwitchPartyScreen
 
 	thumb_func_start Swap_InitStruct
 Swap_InitStruct: @ 0x0819D8C0
@@ -8206,7 +8206,7 @@ Swap_HandleActionCursorChange: @ 0x0819E310
 	rsbs r1, r1, #0
 	ands r1, r2
 	strb r1, [r0]
-	bl sub_0819E5F4
+	bl Swap_HideActionButtonHighlights
 	ldr r0, [r5]
 	ldrb r2, [r0, #4]
 	lsls r1, r2, #4
@@ -8245,7 +8245,7 @@ _0819E364:
 	lsls r0, r6, #3
 	adds r0, r0, r1
 	ldrb r0, [r0]
-	bl sub_0819E540
+	bl Swap_HighlightActionButton
 _0819E38C:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -8489,8 +8489,8 @@ _0819E50A:
 _0819E53C: .4byte 0x020205AC
 	thumb_func_end Swap_UpdateMenuCursorPosition
 
-	thumb_func_start sub_0819E540
-sub_0819E540: @ 0x0819E540
+	thumb_func_start Swap_HighlightActionButton
+Swap_HighlightActionButton: @ 0x0819E540
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -8584,10 +8584,10 @@ _0819E5DC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0819E540
+	thumb_func_end Swap_HighlightActionButton
 
-	thumb_func_start sub_0819E5F4
-sub_0819E5F4: @ 0x0819E5F4
+	thumb_func_start Swap_HideActionButtonHighlights
+Swap_HideActionButtonHighlights: @ 0x0819E5F4
 	push {r4, r5, r6, lr}
 	movs r2, #0
 	ldr r5, _0819E644
@@ -8633,7 +8633,7 @@ _0819E634:
 	.align 2, 0
 _0819E644: .4byte 0x020205AC
 _0819E648: .4byte 0x03001280
-	thumb_func_end sub_0819E5F4
+	thumb_func_end Swap_HideActionButtonHighlights
 
 	thumb_func_start Swap_ShowMenuOptions
 Swap_ShowMenuOptions: @ 0x0819E64C
@@ -9804,8 +9804,8 @@ _0819EFB0: .4byte 0x085DC158
 _0819EFB4: .4byte 0x03001280
 	thumb_func_end Swap_RunMenuOptionFunc
 
-	thumb_func_start sub_0819EFB8
-sub_0819EFB8: @ 0x0819EFB8
+	thumb_func_start Swap_OptionSwap
+Swap_OptionSwap: @ 0x0819EFB8
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -9815,7 +9815,7 @@ sub_0819EFB8: @ 0x0819EFB8
 	ldr r0, [r1, #0x2c]
 	adds r1, #0x30
 	movs r2, #1
-	bl sub_0819F2E4
+	bl CloseMonPic
 	ldr r0, [r5]
 	ldrb r1, [r0, #3]
 	movs r5, #0
@@ -9837,10 +9837,10 @@ sub_0819EFB8: @ 0x0819EFB8
 _0819EFF4: .4byte 0x03001280
 _0819EFF8: .4byte 0x03005B60
 _0819EFFC: .4byte 0x0819D6D5
-	thumb_func_end sub_0819EFB8
+	thumb_func_end Swap_OptionSwap
 
-	thumb_func_start sub_0819F000
-sub_0819F000: @ 0x0819F000
+	thumb_func_start Swap_OptionSummary
+Swap_OptionSummary: @ 0x0819F000
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _0819F018
@@ -9856,10 +9856,10 @@ sub_0819F000: @ 0x0819F000
 	.align 2, 0
 _0819F018: .4byte 0x03005B60
 _0819F01C: .4byte 0x0819C5F5
-	thumb_func_end sub_0819F000
+	thumb_func_end Swap_OptionSummary
 
-	thumb_func_start sub_0819F020
-sub_0819F020: @ 0x0819F020
+	thumb_func_start Swap_OptionRechoose
+Swap_OptionRechoose: @ 0x0819F020
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -9869,7 +9869,7 @@ sub_0819F020: @ 0x0819F020
 	ldr r0, [r1, #0x2c]
 	adds r1, #0x30
 	movs r2, #1
-	bl sub_0819F2E4
+	bl CloseMonPic
 	movs r0, #3
 	bl sub_0819E76C
 	ldr r1, _0819F064
@@ -9895,7 +9895,7 @@ _0819F060: .4byte 0x03001280
 _0819F064: .4byte 0x03005B60
 _0819F068: .4byte 0x0819CB29
 _0819F06C: .4byte 0x0819D459
-	thumb_func_end sub_0819F020
+	thumb_func_end Swap_OptionRechoose
 
 	thumb_func_start Swap_RunActionFunc
 Swap_RunActionFunc: @ 0x0819F070
@@ -10007,7 +10007,7 @@ _0819F12C:
 	adds r0, #0x2d
 	adds r1, #0x30
 	movs r2, #1
-	bl sub_0819F1A0
+	bl OpenMonPic
 	ldr r1, _0819F15C
 	lsls r0, r6, #2
 	adds r0, r0, r6
@@ -10053,8 +10053,8 @@ _0819F198: .4byte 0x0819C9BD
 _0819F19C: .4byte 0x0819D271
 	thumb_func_end Swap_ActionMon
 
-	thumb_func_start sub_0819F1A0
-sub_0819F1A0: @ 0x0819F1A0
+	thumb_func_start OpenMonPic
+OpenMonPic: @ 0x0819F1A0
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -10091,7 +10091,7 @@ sub_0819F1A0: @ 0x0819F1A0
 _0819F1E4: .4byte gBattleFactoryScreenData_085DC09C
 _0819F1E8: .4byte 0x020205AC
 _0819F1EC: .4byte 0x0819F4ED
-	thumb_func_end sub_0819F1A0
+	thumb_func_end OpenMonPic
 
 	thumb_func_start Swap_ShowSummaryMonSprite
 Swap_ShowSummaryMonSprite: @ 0x0819F1F0
@@ -10209,8 +10209,8 @@ _0819F2DC: .4byte 0x02024190
 _0819F2E0: .4byte 0x0000FFFF
 	thumb_func_end Swap_ShowSummaryMonSprite
 
-	thumb_func_start sub_0819F2E4
-sub_0819F2E4: @ 0x0819F2E4
+	thumb_func_start CloseMonPic
+CloseMonPic: @ 0x0819F2E4
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -10244,10 +10244,10 @@ sub_0819F2E4: @ 0x0819F2E4
 	.align 2, 0
 _0819F328: .4byte 0x0819F6A1
 _0819F32C: .4byte 0x03005B60
-	thumb_func_end sub_0819F2E4
+	thumb_func_end CloseMonPic
 
-	thumb_func_start sub_0819F330
-sub_0819F330: @ 0x0819F330
+	thumb_func_start HideMonPic
+HideMonPic: @ 0x0819F330
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -10278,7 +10278,7 @@ sub_0819F330: @ 0x0819F330
 	bx r0
 	.align 2, 0
 _0819F370: .4byte 0x020205AC
-	thumb_func_end sub_0819F330
+	thumb_func_end HideMonPic
 
 	thumb_func_start Task_SwapCantHaveSameMons
 Task_SwapCantHaveSameMons: @ 0x0819F374
@@ -10348,7 +10348,7 @@ _0819F3F8:
 	ldr r0, [r1, #0x2c]
 	adds r1, #0x30
 	movs r2, #1
-	bl sub_0819F2E4
+	bl CloseMonPic
 	b _0819F43A
 	.align 2, 0
 _0819F410: .4byte 0x03002360
@@ -10459,8 +10459,8 @@ _0819F4E4:
 	.align 2, 0
 	thumb_func_end Swap_AlreadyHasSameSpecies
 
-	thumb_func_start sub_0819F4EC
-sub_0819F4EC: @ 0x0819F4EC
+	thumb_func_start SpriteCB_OpenMonPic
+SpriteCB_OpenMonPic: @ 0x0819F4EC
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x3f
@@ -10499,10 +10499,10 @@ _0819F52C:
 _0819F534: .4byte 0x0819F589
 _0819F538: .4byte 0x03005B60
 _0819F53C: .4byte 0x08007141
-	thumb_func_end sub_0819F4EC
+	thumb_func_end SpriteCB_OpenMonPic
 
-	thumb_func_start sub_0819F540
-sub_0819F540: @ 0x0819F540
+	thumb_func_start SpriteCB_CloseMonPic
+SpriteCB_CloseMonPic: @ 0x0819F540
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x3f
@@ -10529,7 +10529,7 @@ sub_0819F540: @ 0x0819F540
 _0819F570: .4byte 0x03001280
 _0819F574:
 	movs r0, #0
-	bl sub_0819BB08
+	bl Select_SetMonPicAnimating
 _0819F57A:
 	adds r0, r4, #0
 	bl DestroySprite
@@ -10538,10 +10538,10 @@ _0819F580:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0819F540
+	thumb_func_end SpriteCB_CloseMonPic
 
-	thumb_func_start sub_0819F588
-sub_0819F588: @ 0x0819F588
+	thumb_func_start Task_OpenMonPic
+Task_OpenMonPic: @ 0x0819F588
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -10676,10 +10676,10 @@ _0819F698:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0819F588
+	thumb_func_end Task_OpenMonPic
 
-	thumb_func_start sub_0819F6A0
-sub_0819F6A0: @ 0x0819F6A0
+	thumb_func_start Task_CloseMonPic
+Task_CloseMonPic: @ 0x0819F6A0
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -10824,7 +10824,7 @@ _0819F7C4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0819F6A0
+	thumb_func_end Task_CloseMonPic
 
 	thumb_func_start Swap_ShowMonSprite
 Swap_ShowMonSprite: @ 0x0819F7CC

@@ -509,8 +509,8 @@ _082927CE:
 	bx r1
 	thumb_func_end rfu_getRFUStatus
 
-	thumb_func_start sub_082927D4
-sub_082927D4: @ 0x082927D4
+	thumb_func_start rfu_MBOOT_CHILD_inheritanceLinkStatus
+rfu_MBOOT_CHILD_inheritanceLinkStatus: @ 0x082927D4
 	push {lr}
 	ldr r2, _082927DC
 	ldr r3, _082927E0
@@ -571,7 +571,7 @@ _08292846:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_082927D4
+	thumb_func_end rfu_MBOOT_CHILD_inheritanceLinkStatus
 
 	thumb_func_start rfu_REQ_stopMode
 rfu_REQ_stopMode: @ 0x0829284C
@@ -1323,8 +1323,8 @@ rfu_REQ_pollSearchParent: @ 0x08292DC4
 _08292DD4: .4byte 0x08292DD9
 	thumb_func_end rfu_REQ_pollSearchParent
 
-	thumb_func_start sub_08292DD8
-sub_08292DD8: @ 0x08292DD8
+	thumb_func_start rfu_CB_pollSearchParent
+rfu_CB_pollSearchParent: @ 0x08292DD8
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1342,7 +1342,7 @@ _08292DEC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08292DD8
+	thumb_func_end rfu_CB_pollSearchParent
 
 	thumb_func_start rfu_REQ_endSearchParent
 rfu_REQ_endSearchParent: @ 0x08292DFC
@@ -2866,8 +2866,8 @@ rfu_REQ_CHILD_endConnectRecovery: @ 0x08293968
 _08293978: .4byte rfu_CB_CHILD_pollConnectRecovery
 	thumb_func_end rfu_REQ_CHILD_endConnectRecovery
 
-	thumb_func_start sub_0829397C
-sub_0829397C: @ 0x0829397C
+	thumb_func_start rfu_STC_fastCopy
+rfu_STC_fastCopy: @ 0x0829397C
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -2894,7 +2894,7 @@ _082939A0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0829397C
+	thumb_func_end rfu_STC_fastCopy
 
 	thumb_func_start rfu_REQ_changeMasterSlave
 rfu_REQ_changeMasterSlave: @ 0x082939AC
@@ -4195,7 +4195,7 @@ _08294308:
 	b _082943D6
 	.align 2, 0
 _0829432C: .4byte gRfuIwram_JP_03007638
-_08294330: .4byte sub_08294488
+_08294330: .4byte rfu_CB_sendData3
 _08294334:
 	ldr r0, [r4]
 	adds r0, #0x68
@@ -4366,8 +4366,8 @@ rfu_CB_sendData2: @ 0x08294478
 	bx r0
 	thumb_func_end rfu_CB_sendData2
 
-	thumb_func_start sub_08294488
-sub_08294488: @ 0x08294488
+	thumb_func_start rfu_CB_sendData3
+rfu_CB_sendData3: @ 0x08294488
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4388,7 +4388,7 @@ _082944AA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08294488
+	thumb_func_end rfu_CB_sendData3
 
 	thumb_func_start rfu_constructSendLLFrame
 rfu_constructSendLLFrame: @ 0x082944B0

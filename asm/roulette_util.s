@@ -561,8 +561,8 @@ _08151A1C:
 	.align 2, 0
 	thumb_func_end task_tutorial_controls_fadein
 
-	thumb_func_start sub_08151A24
-sub_08151A24: @ 0x08151A24
+	thumb_func_start RouletteFlash_Enable
+RouletteFlash_Enable: @ 0x08151A24
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	lsls r1, r1, #0x10
@@ -607,10 +607,10 @@ _08151A68:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08151A24
+	thumb_func_end RouletteFlash_Enable
 
-	thumb_func_start sub_08151A78
-sub_08151A78: @ 0x08151A78
+	thumb_func_start RouletteFlash_Stop
+RouletteFlash_Stop: @ 0x08151A78
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -693,7 +693,7 @@ _08151B0C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08151A78
+	thumb_func_end RouletteFlash_Stop
 
 	thumb_func_start InitPulseBlend
 InitPulseBlend: @ 0x08151B18

@@ -22,8 +22,8 @@ _08097D26:
 	.align 2, 0
 	thumb_func_end walkrun_is_standing_still
 
-	thumb_func_start sub_08097D2C
-sub_08097D2C: @ 0x08097D2C
+	thumb_func_start Task_FreezePlayer
+Task_FreezePlayer: @ 0x08097D2C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -31,17 +31,17 @@ sub_08097D2C: @ 0x08097D2C
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08097D46
-	bl sub_0808B1C8
+	bl PlayerFreeze
 	adds r0, r4, #0
 	bl DestroyTask
 _08097D46:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08097D2C
+	thumb_func_end Task_FreezePlayer
 
-	thumb_func_start sub_08097D4C
-sub_08097D4C: @ 0x08097D4C
+	thumb_func_start IsFreezePlayerFinished
+IsFreezePlayerFinished: @ 0x08097D4C
 	push {lr}
 	ldr r0, _08097D64
 	bl FuncIsActiveTask
@@ -59,7 +59,7 @@ _08097D6A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08097D4C
+	thumb_func_end IsFreezePlayerFinished
 
 	thumb_func_start ScriptFreezeEventObjects
 ScriptFreezeEventObjects: @ 0x08097D70
@@ -74,8 +74,8 @@ ScriptFreezeEventObjects: @ 0x08097D70
 _08097D84: .4byte 0x08097D2D
 	thumb_func_end ScriptFreezeEventObjects
 
-	thumb_func_start sub_08097D88
-sub_08097D88: @ 0x08097D88
+	thumb_func_start Task_FreezeSelectedObjectAndPlayer
+Task_FreezeSelectedObjectAndPlayer: @ 0x08097D88
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -93,7 +93,7 @@ sub_08097D88: @ 0x08097D88
 	lsrs r4, r0, #0x18
 	cmp r4, #1
 	bne _08097DB2
-	bl sub_0808B1C8
+	bl PlayerFreeze
 	strh r4, [r5, #8]
 _08097DB2:
 	movs r1, #0xa
@@ -134,10 +134,10 @@ _08097DF0:
 _08097DF8: .4byte 0x03005B60
 _08097DFC: .4byte 0x02036FF0
 _08097E00: .4byte 0x03005B50
-	thumb_func_end sub_08097D88
+	thumb_func_end Task_FreezeSelectedObjectAndPlayer
 
-	thumb_func_start sub_08097E04
-sub_08097E04: @ 0x08097E04
+	thumb_func_start IsFreezeSelectedObjectAndPlayerFinished
+IsFreezeSelectedObjectAndPlayerFinished: @ 0x08097E04
 	push {lr}
 	ldr r0, _08097E1C
 	bl FuncIsActiveTask
@@ -155,7 +155,7 @@ _08097E22:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08097E04
+	thumb_func_end IsFreezeSelectedObjectAndPlayerFinished
 
 	thumb_func_start LockSelectedEventObject
 LockSelectedEventObject: @ 0x08097E28
@@ -214,7 +214,7 @@ ScriptUnfreezeEventObjects: @ 0x08097E7C
 	ldr r1, _08097EA8
 	adds r0, r0, r1
 	bl MovementAction_AcroEndWheelieFaceLeft_Step0
-	bl sub_080D2C2C
+	bl ScriptMovement_UnfreezeObjectEvents
 	bl UnfreezeEventObjects
 	pop {r0}
 	bx r0
@@ -251,7 +251,7 @@ _08097ECA:
 	lsls r0, r0, #2
 	adds r0, r0, r4
 	bl MovementAction_AcroEndWheelieFaceLeft_Step0
-	bl sub_080D2C2C
+	bl ScriptMovement_UnfreezeObjectEvents
 	bl UnfreezeEventObjects
 	pop {r4}
 	pop {r0}
@@ -320,7 +320,7 @@ sub_08097F44: @ 0x08097F44
 	lsrs r4, r0, #0x18
 	cmp r4, #1
 	bne _08097F70
-	bl sub_0808B1C8
+	bl PlayerFreeze
 	strh r4, [r5, #8]
 _08097F70:
 	movs r1, #0xa
@@ -381,7 +381,7 @@ sub_08097FB8: @ 0x08097FB8
 	adds r5, r0, #0
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080979FC
+	bl FreezeObjectEventsExceptTwo
 	ldr r7, _0809805C
 	adds r0, r7, #0
 	movs r1, #0x50

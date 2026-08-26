@@ -442,7 +442,7 @@ _0801CE92:
 	ldr r0, [r5, #0x20]
 	movs r1, #1
 _0801CE96:
-	bl sub_0801B160
+	bl MysteryGift_ValidateLinkGameData
 	str r0, [r5, #4]
 	b _0801D238
 	.align 2, 0
@@ -478,7 +478,7 @@ _0801CED8:
 	bl mevent_first_if_not_null_else_second
 	adds r2, r0, #0
 	ldr r1, [r5, #0x20]
-	bl sub_0801B1AC
+	bl MysteryGift_CompareCardFlags
 	str r0, [r5, #4]
 	b _0801D238
 	.align 2, 0
@@ -530,7 +530,7 @@ _0801CF48:
 	bl mevent_first_if_not_null_else_second
 	adds r2, r0, #0
 	ldr r1, [r5, #0x20]
-	bl sub_0801B1C8
+	bl MysteryGift_CheckStamps
 	str r0, [r5, #4]
 	b _0801D238
 	.align 2, 0

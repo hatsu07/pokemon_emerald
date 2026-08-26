@@ -25,7 +25,7 @@ sub_08116E70: @ 0x08116E70
 	ands r2, r4
 	asrs r3, r3, #0x1a
 	ands r3, r4
-	bl sub_080A6F8C
+	bl GetBattleMonSpritePalettesMask
 	orrs r6, r0
 	adds r0, r5, #0
 	adds r1, r6, #0
@@ -139,7 +139,7 @@ _08116F62:
 	cmp r0, #0
 	beq _08116F8C
 	adds r0, r4, #0
-	bl sub_080A7074
+	bl GetSpritePalIdxByBattler
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0x80
@@ -421,8 +421,8 @@ _081171A4:
 	bx r0
 	thumb_func_end AnimTask_BlendSpriteColor_Step2
 
-	thumb_func_start sub_081171B0
-sub_081171B0: @ 0x081171B0
+	thumb_func_start AnimTask_HardwarePaletteFade
+AnimTask_HardwarePaletteFade: @ 0x081171B0
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -451,10 +451,10 @@ sub_081171B0: @ 0x081171B0
 _081171E4: .4byte 0x020380BE
 _081171E8: .4byte 0x03005B60
 _081171EC: .4byte 0x081171F1
-	thumb_func_end sub_081171B0
+	thumb_func_end AnimTask_HardwarePaletteFade
 
-	thumb_func_start sub_081171F0
-sub_081171F0: @ 0x081171F0
+	thumb_func_start AnimTask_HardwarePaletteFade_Step
+AnimTask_HardwarePaletteFade_Step: @ 0x081171F0
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -471,10 +471,10 @@ _08117208:
 	bx r0
 	.align 2, 0
 _0811720C: .4byte 0x02037C74
-	thumb_func_end sub_081171F0
+	thumb_func_end AnimTask_HardwarePaletteFade_Step
 
-	thumb_func_start sub_08117210
-sub_08117210: @ 0x08117210
+	thumb_func_start AnimTask_TraceMonBlended
+AnimTask_TraceMonBlended: @ 0x08117210
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r1, r0, #2
@@ -501,10 +501,10 @@ sub_08117210: @ 0x08117210
 _0811723C: .4byte 0x03005B60
 _08117240: .4byte 0x020380BE
 _08117244: .4byte 0x08117249
-	thumb_func_end sub_08117210
+	thumb_func_end AnimTask_TraceMonBlended
 
-	thumb_func_start sub_08117248
-sub_08117248: @ 0x08117248
+	thumb_func_start AnimTask_TraceMonBlended_Step
+AnimTask_TraceMonBlended_Step: @ 0x08117248
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -613,10 +613,10 @@ _0811731A:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08117248
+	thumb_func_end AnimTask_TraceMonBlended_Step
 
-	thumb_func_start sub_08117320
-sub_08117320: @ 0x08117320
+	thumb_func_start AnimMonTrace
+AnimMonTrace: @ 0x08117320
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x2e]
@@ -651,10 +651,10 @@ _08117358:
 	bx r0
 	.align 2, 0
 _08117360: .4byte 0x03005B60
-	thumb_func_end sub_08117320
+	thumb_func_end AnimMonTrace
 
-	thumb_func_start sub_08117364
-sub_08117364: @ 0x08117364
+	thumb_func_start AnimTask_DrawFallingWhiteLinesOnAttacker
+AnimTask_DrawFallingWhiteLinesOnAttacker: @ 0x08117364
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -850,11 +850,11 @@ _081174FC:
 	lsls r5, r5, #0x18
 	lsrs r5, r5, #0x18
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	ldr r1, _08117594
 	mov r0, sp
 	movs r2, #0
-	bl sub_080A6628
+	bl AnimLoadCompressedBgTilemapHandleContest
 	mov r0, sp
 	ldrb r0, [r0, #9]
 	ldr r1, _08117598
@@ -912,10 +912,10 @@ _081175A4: .4byte 0x020205AC
 _081175A8: .4byte 0x02022ACE
 _081175AC: .4byte 0x03005B60
 _081175B0: .4byte 0x081175B5
-	thumb_func_end sub_08117364
+	thumb_func_end AnimTask_DrawFallingWhiteLinesOnAttacker
 
-	thumb_func_start sub_081175B4
-sub_081175B4: @ 0x081175B4
+	thumb_func_start AnimTask_DrawFallingWhiteLinesOnAttacker_Step
+AnimTask_DrawFallingWhiteLinesOnAttacker_Step: @ 0x081175B4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -954,7 +954,7 @@ sub_081175B4: @ 0x081175B4
 	cmp r0, #4
 	bne _081176D6
 	movs r0, #0
-	bl sub_080A4044
+	bl ResetBattleAnimBg
 	ldr r0, _081176EC
 	mov r1, r8
 	strh r1, [r0]
@@ -1012,10 +1012,10 @@ _08117646:
 	adds r0, r0, r4
 	bl DestroySprite
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	mov r0, sp
 	ldrb r0, [r0, #9]
-	bl sub_080A6530
+	bl ClearBattleAnimBg
 	movs r1, #0x14
 	ldrsh r0, [r5, r1]
 	cmp r0, #1
@@ -1064,10 +1064,10 @@ _081176F4: .4byte 0x00003F3F
 _081176F8: .4byte 0x020205AC
 _081176FC: .4byte 0x02023E88
 _08117700: .4byte 0x020380D6
-	thumb_func_end sub_081175B4
+	thumb_func_end AnimTask_DrawFallingWhiteLinesOnAttacker_Step
 
-	thumb_func_start sub_08117704
-sub_08117704: @ 0x08117704
+	thumb_func_start InitStatsChangeAnimation
+InitStatsChangeAnimation: @ 0x08117704
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1105,10 +1105,10 @@ _08117744: .4byte 0x02039DDC
 _08117748: .4byte 0x020380BE
 _0811774C: .4byte 0x03005B60
 _08117750: .4byte 0x08117755
-	thumb_func_end sub_08117704
+	thumb_func_end InitStatsChangeAnimation
 
-	thumb_func_start sub_08117754
-sub_08117754: @ 0x08117754
+	thumb_func_start StatsChangeAnimation_Step1
+StatsChangeAnimation_Step1: @ 0x08117754
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -1327,10 +1327,10 @@ _0811792C: .4byte 0x02023D12
 _08117930: .4byte 0x02024190
 _08117934: .4byte 0x03005B60
 _08117938: .4byte 0x0811793D
-	thumb_func_end sub_08117754
+	thumb_func_end StatsChangeAnimation_Step1
 
-	thumb_func_start sub_0811793C
-sub_0811793C: @ 0x0811793C
+	thumb_func_start StatsChangeAnimation_Step2
+StatsChangeAnimation_Step2: @ 0x0811793C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1364,7 +1364,7 @@ sub_0811793C: @ 0x0811793C
 	mov r8, r0
 _0811797E:
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	ldr r0, [r4]
 	movs r4, #4
 	ldrsh r0, [r0, r4]
@@ -1373,7 +1373,7 @@ _0811797E:
 	ldr r1, _081179A4
 	mov r0, sp
 	movs r2, #0
-	bl sub_080A6628
+	bl AnimLoadCompressedBgTilemapHandleContest
 	b _081179B2
 	.align 2, 0
 _0811799C: .4byte 0x02023E88
@@ -1383,7 +1383,7 @@ _081179A8:
 	ldr r1, _081179D8
 	mov r0, sp
 	movs r2, #0
-	bl sub_080A6628
+	bl AnimLoadCompressedBgTilemapHandleContest
 _081179B2:
 	mov r0, sp
 	ldrb r0, [r0, #9]
@@ -1574,10 +1574,10 @@ _08117B30:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0811793C
+	thumb_func_end StatsChangeAnimation_Step2
 
-	thumb_func_start sub_08117B3C
-sub_08117B3C: @ 0x08117B3C
+	thumb_func_start StatsChangeAnimation_Step3
+StatsChangeAnimation_Step3: @ 0x08117B3C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -1677,7 +1677,7 @@ _08117BC8:
 	cmp r0, #0
 	bne _08117CC8
 	movs r0, #0
-	bl sub_080A4044
+	bl ResetBattleAnimBg
 _08117BFE:
 	ldrh r0, [r5, #0x26]
 	adds r0, #1
@@ -1782,10 +1782,10 @@ _08117CD4: .4byte 0x02022ADA
 _08117CD8: .4byte 0x00003F3F
 _08117CDC: .4byte 0x020205AC
 _08117CE0: .4byte 0x02039DDC
-	thumb_func_end sub_08117B3C
+	thumb_func_end StatsChangeAnimation_Step3
 
-	thumb_func_start sub_08117CE4
-sub_08117CE4: @ 0x08117CE4
+	thumb_func_start AnimTask_Flash
+AnimTask_Flash: @ 0x08117CE4
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -1795,10 +1795,10 @@ sub_08117CE4: @ 0x08117CE4
 	movs r1, #1
 	movs r2, #1
 	movs r3, #1
-	bl sub_080A6F8C
+	bl GetBattleMonSpritePalettesMask
 	adds r6, r0, #0
 	movs r1, #0
-	bl sub_08117E14
+	bl SetPalettesToColor
 	ldr r0, _08117D44
 	lsls r4, r5, #2
 	adds r4, r4, r5
@@ -1814,12 +1814,12 @@ sub_08117CE4: @ 0x08117CE4
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080A6E74
+	bl GetBattlePalettesMask
 	adds r6, r0, #0
 	ldr r1, _08117D48
 	ands r6, r1
 	adds r0, r6, #0
-	bl sub_08117E14
+	bl SetPalettesToColor
 	strh r6, [r4, #0x26]
 	strh r5, [r4, #8]
 	strh r5, [r4, #0xa]
@@ -1833,10 +1833,10 @@ sub_08117CE4: @ 0x08117CE4
 _08117D44: .4byte 0x03005B60
 _08117D48: .4byte 0x0000FFFF
 _08117D4C: .4byte 0x08117D51
-	thumb_func_end sub_08117CE4
+	thumb_func_end AnimTask_Flash
 
-	thumb_func_start sub_08117D50
-sub_08117D50: @ 0x08117D50
+	thumb_func_start AnimTask_Flash_Step
+AnimTask_Flash_Step: @ 0x08117D50
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1940,10 +1940,10 @@ _08117E0E:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08117D50
+	thumb_func_end AnimTask_Flash_Step
 
-	thumb_func_start sub_08117E14
-sub_08117E14: @ 0x08117E14
+	thumb_func_start SetPalettesToColor
+SetPalettesToColor: @ 0x08117E14
 	push {r4, r5, r6, lr}
 	adds r3, r0, #0
 	lsls r1, r1, #0x10
@@ -1984,10 +1984,10 @@ _08117E4A:
 	bx r0
 	.align 2, 0
 _08117E5C: .4byte 0x020377B4
-	thumb_func_end sub_08117E14
+	thumb_func_end SetPalettesToColor
 
-	thumb_func_start sub_08117E60
-sub_08117E60: @ 0x08117E60
+	thumb_func_start AnimTask_BlendNonAttackerPalettes
+AnimTask_BlendNonAttackerPalettes: @ 0x08117E60
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -2028,15 +2028,15 @@ _08117E8C:
 	.align 2, 0
 _08117EA8: .4byte 0x020380D6
 _08117EAC: .4byte 0x020380BE
-	thumb_func_end sub_08117E60
+	thumb_func_end AnimTask_BlendNonAttackerPalettes
 
-	thumb_func_start sub_08117EB0
-sub_08117EB0: @ 0x08117EB0
+	thumb_func_start AnimTask_StartSlidingBg
+AnimTask_StartSlidingBg: @ 0x08117EB0
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	movs r0, #0
-	bl sub_080A6674
+	bl UpdateAnimBg3ScreenSize
 	ldr r0, _08117F18
 	movs r1, #5
 	bl CreateTask
@@ -2085,10 +2085,10 @@ _08117F18: .4byte 0x08117F29
 _08117F1C: .4byte 0x020380BE
 _08117F20: .4byte 0x020380D6
 _08117F24: .4byte 0x03005B60
-	thumb_func_end sub_08117EB0
+	thumb_func_end AnimTask_StartSlidingBg
 
-	thumb_func_start sub_08117F28
-sub_08117F28: @ 0x08117F28
+	thumb_func_start AnimTask_UpdateSlidingBg
+AnimTask_UpdateSlidingBg: @ 0x08117F28
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2135,7 +2135,7 @@ sub_08117F28: @ 0x08117F28
 	strh r0, [r6]
 	strh r0, [r4]
 	movs r0, #1
-	bl sub_080A6674
+	bl UpdateAnimBg3ScreenSize
 	adds r0, r5, #0
 	bl DestroyTask
 _08117F8E:
@@ -2147,7 +2147,7 @@ _08117F94: .4byte 0x03005B60
 _08117F98: .4byte 0x02022AD4
 _08117F9C: .4byte 0x02022AD6
 _08117FA0: .4byte 0x020380BE
-	thumb_func_end sub_08117F28
+	thumb_func_end AnimTask_UpdateSlidingBg
 
 	thumb_func_start AnimTask_GetAttackerSide
 AnimTask_GetAttackerSide: @ 0x08117FA4
@@ -2224,8 +2224,8 @@ _0811802C: .4byte 0x020380D6
 _08118030: .4byte 0x020380D7
 	thumb_func_end AnimTask_GetTargetIsAttackerPartner
 
-	thumb_func_start sub_08118034
-sub_08118034: @ 0x08118034
+	thumb_func_start AnimTask_SetAllNonAttackersInvisiblity
+AnimTask_SetAllNonAttackersInvisiblity: @ 0x08118034
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2278,10 +2278,10 @@ _08118094: .4byte 0x020205AC
 _08118098: .4byte 0x020380D6
 _0811809C: .4byte 0x02023E88
 _081180A0: .4byte 0x020380BE
-	thumb_func_end sub_08118034
+	thumb_func_end AnimTask_SetAllNonAttackersInvisiblity
 
-	thumb_func_start sub_081180A4
-sub_081180A4: @ 0x081180A4
+	thumb_func_start StartMonScrollingBgMask
+StartMonScrollingBgMask: @ 0x081180A4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2458,11 +2458,11 @@ _081181F2:
 	str r0, [sp, #0x20]
 _0811821C:
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	mov r0, sp
 	ldr r1, [sp, #0x58]
 	movs r2, #0
-	bl sub_080A6628
+	bl AnimLoadCompressedBgTilemapHandleContest
 	mov r0, sp
 	ldrb r0, [r0, #9]
 	mov r1, sp
@@ -2521,10 +2521,10 @@ _081182A0: .4byte 0x02022ACC
 _081182A4: .4byte 0x02022ACE
 _081182A8: .4byte 0x03005B60
 _081182AC: .4byte 0x081182B1
-	thumb_func_end sub_081180A4
+	thumb_func_end StartMonScrollingBgMask
 
-	thumb_func_start sub_081182B0
-sub_081182B0: @ 0x081182B0
+	thumb_func_start UpdateMonScrollingBgMask
+UpdateMonScrollingBgMask: @ 0x081182B0
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -2663,7 +2663,7 @@ _08118384:
 	cmp r4, #0
 	bne _0811845C
 	movs r0, #0
-	bl sub_080A4044
+	bl ResetBattleAnimBg
 	ldr r0, _08118464
 	strh r4, [r0]
 	ldr r0, _08118468
@@ -2743,7 +2743,7 @@ _08118464: .4byte 0x02022AD8
 _08118468: .4byte 0x02022ADA
 _0811846C: .4byte 0x00003F3F
 _08118470: .4byte 0x020205AC
-	thumb_func_end sub_081182B0
+	thumb_func_end UpdateMonScrollingBgMask
 
 	thumb_func_start AnimTask_GetBattleTerrain
 AnimTask_GetBattleTerrain: @ 0x08118474
@@ -2762,8 +2762,8 @@ _0811848C: .4byte 0x020380BE
 _08118490: .4byte 0x02022C94
 	thumb_func_end AnimTask_GetBattleTerrain
 
-	thumb_func_start sub_08118494
-sub_08118494: @ 0x08118494
+	thumb_func_start AnimTask_AllocBackupPalBuffer
+AnimTask_AllocBackupPalBuffer: @ 0x08118494
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2784,10 +2784,10 @@ sub_08118494: @ 0x08118494
 	bx r0
 	.align 2, 0
 _081184BC: .4byte 0x02024178
-	thumb_func_end sub_08118494
+	thumb_func_end AnimTask_AllocBackupPalBuffer
 
-	thumb_func_start sub_081184C0
-sub_081184C0: @ 0x081184C0
+	thumb_func_start AnimTask_FreeBackupPalBuffer
+AnimTask_FreeBackupPalBuffer: @ 0x081184C0
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2810,10 +2810,10 @@ sub_081184C0: @ 0x081184C0
 	bx r0
 	.align 2, 0
 _081184EC: .4byte 0x02024178
-	thumb_func_end sub_081184C0
+	thumb_func_end AnimTask_FreeBackupPalBuffer
 
-	thumb_func_start sub_081184F0
-sub_081184F0: @ 0x081184F0
+	thumb_func_start AnimTask_CopyPalUnfadedToBackup
+AnimTask_CopyPalUnfadedToBackup: @ 0x081184F0
 	push {r4, r5, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -2831,7 +2831,7 @@ sub_081184F0: @ 0x081184F0
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080A6E74
+	bl GetBattlePalettesMask
 	adds r1, r0, #0
 	movs r0, #1
 	ands r0, r1
@@ -2891,10 +2891,10 @@ _0811857C: .4byte 0x020380D7
 _08118580: .4byte 0x02024178
 _08118584: .4byte 0x020380BE
 _08118588: .4byte 0x020373B4
-	thumb_func_end sub_081184F0
+	thumb_func_end AnimTask_CopyPalUnfadedToBackup
 
-	thumb_func_start sub_0811858C
-sub_0811858C: @ 0x0811858C
+	thumb_func_start AnimTask_CopyPalUnfadedFromBackup
+AnimTask_CopyPalUnfadedFromBackup: @ 0x0811858C
 	push {r4, r5, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -2912,7 +2912,7 @@ sub_0811858C: @ 0x0811858C
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080A6E74
+	bl GetBattlePalettesMask
 	adds r1, r0, #0
 	movs r0, #1
 	ands r0, r1
@@ -2972,10 +2972,10 @@ _08118618: .4byte 0x020380D7
 _0811861C: .4byte 0x020373B4
 _08118620: .4byte 0x02024178
 _08118624: .4byte 0x020380BE
-	thumb_func_end sub_0811858C
+	thumb_func_end AnimTask_CopyPalUnfadedFromBackup
 
-	thumb_func_start sub_08118628
-sub_08118628: @ 0x08118628
+	thumb_func_start AnimTask_CopyPalFadedToUnfaded
+AnimTask_CopyPalFadedToUnfaded: @ 0x08118628
 	push {r4, r5, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -2993,7 +2993,7 @@ sub_08118628: @ 0x08118628
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080A6E74
+	bl GetBattlePalettesMask
 	adds r1, r0, #0
 	movs r0, #1
 	ands r0, r1
@@ -3043,7 +3043,7 @@ _08118684:
 _081186A4: .4byte 0x020380D7
 _081186A8: .4byte 0x020373B4
 _081186AC: .4byte 0x020377B4
-	thumb_func_end sub_08118628
+	thumb_func_end AnimTask_CopyPalFadedToUnfaded
 
 	thumb_func_start AnimTask_IsContest
 AnimTask_IsContest: @ 0x081186B0
@@ -3074,8 +3074,8 @@ _081186D4:
 _081186E0: .4byte 0x020380BE
 	thumb_func_end AnimTask_IsContest
 
-	thumb_func_start sub_081186E4
-sub_081186E4: @ 0x081186E4
+	thumb_func_start AnimTask_SetAnimAttackerAndTargetForEffectTgt
+AnimTask_SetAnimAttackerAndTargetForEffectTgt: @ 0x081186E4
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3095,7 +3095,7 @@ _08118704: .4byte 0x020380D6
 _08118708: .4byte 0x02023EB0
 _0811870C: .4byte 0x020380D7
 _08118710: .4byte 0x02023EB2
-	thumb_func_end sub_081186E4
+	thumb_func_end AnimTask_SetAnimAttackerAndTargetForEffectTgt
 
 	thumb_func_start AnimTask_IsTargetSameSide
 AnimTask_IsTargetSameSide: @ 0x08118714

@@ -20,7 +20,7 @@ sPointerTable_085FB90C:
 	.4byte sub_081D51F4
 	.4byte sub_081D5238
 	.4byte sub_081D5334
-	.4byte sub_081D5C50
+	.4byte ShowTrainerHillPostBattleText
 	.4byte sub_081D5E4C
 	.4byte sub_081D5E7C
 	.4byte sub_081D5E9C

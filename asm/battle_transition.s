@@ -516,7 +516,7 @@ Phase2_Swirl_Func1: @ 0x081462FC
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
-	bl sub_08149FC8
+	bl InitTransitionData
 	bl ScanlineEffect_Clear
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -536,7 +536,7 @@ Phase2_Swirl_Func1: @ 0x081462FC
 	str r2, [sp, #4]
 	movs r2, #0
 	movs r3, #2
-	bl sub_0814A058
+	bl SetSinWave
 	ldr r0, _08146360
 	bl SetVBlankCallback
 	ldr r0, _08146364
@@ -586,7 +586,7 @@ Phase2_Swirl_Func2: @ 0x08146368
 	str r0, [sp, #4]
 	adds r0, r3, #0
 	movs r3, #2
-	bl sub_0814A058
+	bl SetSinWave
 	ldr r0, _081463D8
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -704,7 +704,7 @@ Phase2_Shuffle_Func1: @ 0x0814647C
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
-	bl sub_08149FC8
+	bl InitTransitionData
 	bl ScanlineEffect_Clear
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -1082,7 +1082,7 @@ _08146758: .4byte 0x03005B60
 sub_0814675C: @ 0x0814675C
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08149FC8
+	bl InitTransitionData
 	bl ScanlineEffect_Clear
 	movs r1, #0
 	movs r0, #0x10
@@ -1144,7 +1144,7 @@ Phase2_Aqua_Func1: @ 0x081467CC
 	bl sub_0814675C
 	add r0, sp, #4
 	add r1, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	mov r0, sp
 	strh r5, [r0]
 	ldr r1, [sp, #4]
@@ -1183,7 +1183,7 @@ Phase2_Magma_Func1: @ 0x08146820
 	bl sub_0814675C
 	add r0, sp, #4
 	add r1, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	mov r0, sp
 	strh r5, [r0]
 	ldr r1, [sp, #4]
@@ -1222,7 +1222,7 @@ Phase2_Regi_Func1: @ 0x08146874
 	bl sub_0814675C
 	add r0, sp, #4
 	add r1, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	mov r0, sp
 	strh r5, [r0]
 	ldr r1, [sp, #4]
@@ -1254,7 +1254,7 @@ Phase2_BigPokeball_Func1: @ 0x081468C0
 	bl sub_0814675C
 	add r0, sp, #4
 	add r1, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	mov r1, sp
 	movs r0, #0
 	strh r0, [r1]
@@ -1295,7 +1295,7 @@ Phase2_BigPokeball_Func2: @ 0x08146914
 	adds r7, r0, #0
 	add r1, sp, #0xc
 	add r0, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	ldr r5, _0814699C
 	movs r1, #0
 	ldr r0, [sp, #8]
@@ -1343,7 +1343,7 @@ _08146940:
 	mov r0, r8
 	movs r1, #0
 	movs r3, #0x84
-	bl sub_0814A058
+	bl SetSinWave
 	ldrh r0, [r7, #8]
 	adds r0, #1
 	strh r0, [r7, #8]
@@ -1367,7 +1367,7 @@ Phase2_Aqua_Func2: @ 0x081469A4
 	adds r4, r0, #0
 	add r1, sp, #0xc
 	add r0, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	ldr r0, _081469E4
 	ldr r1, [sp, #8]
 	bl LZ77UnCompVram
@@ -1381,7 +1381,7 @@ Phase2_Aqua_Func2: @ 0x081469A4
 	str r1, [sp, #4]
 	movs r1, #0
 	movs r3, #0x84
-	bl sub_0814A058
+	bl SetSinWave
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
@@ -1402,7 +1402,7 @@ Phase2_Magma_Func2: @ 0x081469EC
 	adds r4, r0, #0
 	add r1, sp, #0xc
 	add r0, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	ldr r0, _08146A2C
 	ldr r1, [sp, #8]
 	bl LZ77UnCompVram
@@ -1416,7 +1416,7 @@ Phase2_Magma_Func2: @ 0x081469EC
 	str r1, [sp, #4]
 	movs r1, #0
 	movs r3, #0x84
-	bl sub_0814A058
+	bl SetSinWave
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
@@ -1437,7 +1437,7 @@ Phase2_Regice_Func2: @ 0x08146A34
 	adds r4, r0, #0
 	add r1, sp, #0xc
 	add r0, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	ldr r0, _08146A80
 	movs r1, #0xf0
 	movs r2, #0x20
@@ -1457,7 +1457,7 @@ Phase2_Regice_Func2: @ 0x08146A34
 	str r1, [sp, #4]
 	movs r1, #0
 	movs r3, #0x84
-	bl sub_0814A058
+	bl SetSinWave
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
@@ -1479,7 +1479,7 @@ Phase2_Registeel_Func2: @ 0x08146A8C
 	adds r4, r0, #0
 	add r1, sp, #0xc
 	add r0, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	ldr r0, _08146AD8
 	movs r1, #0xf0
 	movs r2, #0x20
@@ -1499,7 +1499,7 @@ Phase2_Registeel_Func2: @ 0x08146A8C
 	str r1, [sp, #4]
 	movs r1, #0
 	movs r3, #0x84
-	bl sub_0814A058
+	bl SetSinWave
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
@@ -1521,7 +1521,7 @@ Phase2_Regirock_Func2: @ 0x08146AE4
 	adds r4, r0, #0
 	add r1, sp, #0xc
 	add r0, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	ldr r0, _08146B30
 	movs r1, #0xf0
 	movs r2, #0x20
@@ -1541,7 +1541,7 @@ Phase2_Regirock_Func2: @ 0x08146AE4
 	str r1, [sp, #4]
 	movs r1, #0
 	movs r3, #0x84
-	bl sub_0814A058
+	bl SetSinWave
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
@@ -1563,7 +1563,7 @@ Phase2_Kyogre_Func3: @ 0x08146B3C
 	adds r4, r0, #0
 	add r0, sp, #4
 	add r1, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	mov r1, sp
 	movs r0, #0
 	strh r0, [r1]
@@ -1729,7 +1729,7 @@ Phase2_WeatherDuo_Func7: @ 0x08146C68
 	ands r0, r2
 	strh r0, [r1, #0xa]
 	ldrh r0, [r1, #0xa]
-	bl sub_0814A044
+	bl FadeScreenBlack
 	ldr r0, [r4]
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -1807,7 +1807,7 @@ _08146D02:
 	str r1, [sp, #4]
 	movs r1, #0
 	movs r3, #0x84
-	bl sub_0814A058
+	bl SetSinWave
 	ldr r1, [r4]
 	ldrb r0, [r1]
 	adds r0, #1
@@ -1884,7 +1884,7 @@ _08146D96:
 	str r1, [sp, #4]
 	movs r1, #0
 	movs r3, #0x84
-	bl sub_0814A058
+	bl SetSinWave
 	ldr r1, [r4]
 	ldrb r0, [r1]
 	adds r0, #1
@@ -1929,7 +1929,7 @@ Phase2_BigPokeball_Func5: @ 0x08146DE0
 	str r5, [sp, #4]
 	movs r1, #0
 	movs r3, #0x84
-	bl sub_0814A058
+	bl SetSinWave
 	movs r1, #0x12
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
@@ -2062,7 +2062,7 @@ _08146EF4:
 	ldrsh r3, [r4, r1]
 	movs r1, #0x78
 	movs r2, #0x50
-	bl sub_0814A0D4
+	bl SetCircularMask
 	movs r2, #0xa
 	ldrsh r0, [r4, r2]
 	cmp r0, #0
@@ -2079,7 +2079,7 @@ _08146EF4:
 	ands r0, r2
 	strh r0, [r1, #0xa]
 	ldrh r0, [r1, #0xa]
-	bl sub_0814A044
+	bl FadeScreenBlack
 	ldr r0, [r4]
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -2258,7 +2258,7 @@ Phase2_PokeballsTrail_Func1: @ 0x0814708C
 	adds r4, r0, #0
 	add r0, sp, #4
 	add r1, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	ldr r0, _081470CC
 	ldr r1, [sp, #8]
 	movs r2, #0x20
@@ -2364,7 +2364,7 @@ Phase2_PokeballsTrail_Func3: @ 0x08147164
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08147184
-	bl sub_0814A044
+	bl FadeScreenBlack
 	ldr r0, _0814718C
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -2430,8 +2430,8 @@ _081471F4: .4byte 0x020205AC
 _081471F8: .4byte 0x0000FFFF
 	thumb_func_end FldEff_Pokeball
 
-	thumb_func_start sub_081471FC
-sub_081471FC: @ 0x081471FC
+	thumb_func_start SpriteCB_FldEffPokeballTrail
+SpriteCB_FldEffPokeballTrail: @ 0x081471FC
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2531,7 +2531,7 @@ _081472B2:
 	.align 2, 0
 _081472BC: .4byte 0x04000008
 _081472C0: .4byte 0x0000F001
-	thumb_func_end sub_081471FC
+	thumb_func_end SpriteCB_FldEffPokeballTrail
 
 	thumb_func_start Phase2Task_Groudon
 Phase2Task_Groudon: @ 0x081472C4
@@ -2567,7 +2567,7 @@ _081472F8: .4byte 0x03005B60
 Phase2_Clockwise_BlackFade_Func1: @ 0x081472FC
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08149FC8
+	bl InitTransitionData
 	bl ScanlineEffect_Clear
 	ldr r0, _08147350
 	ldr r1, [r0]
@@ -2635,7 +2635,7 @@ Phase2_Clockwise_BlackFade_Func2: @ 0x08147364
 	str r1, [sp, #8]
 	movs r1, #0x78
 	movs r2, #0x50
-	bl sub_0814A26C
+	bl InitBlackWipe
 	ldr r5, _081473F0
 _08147394:
 	ldr r4, _081473EC
@@ -2654,7 +2654,7 @@ _08147394:
 	adds r0, #0x24
 	movs r1, #1
 	movs r2, #1
-	bl sub_0814A2E8
+	bl UpdateBlackWipe
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08147394
@@ -2715,7 +2715,7 @@ Phase2_Clockwise_BlackFade_Func3: @ 0x081473F4
 	movs r1, #0x78
 	movs r2, #0x50
 	movs r3, #0xf0
-	bl sub_0814A26C
+	bl InitBlackWipe
 	mov sb, r4
 	mov r7, sb
 	add r5, sp, #0xc
@@ -2751,7 +2751,7 @@ _0814744A:
 	adds r0, #0x24
 	movs r1, #1
 	movs r2, #1
-	bl sub_0814A2E8
+	bl UpdateBlackWipe
 	strb r0, [r5]
 	b _08147432
 	.align 2, 0
@@ -2836,7 +2836,7 @@ Phase2_Clockwise_BlackFade_Func4: @ 0x081474E8
 	str r1, [sp, #8]
 	movs r1, #0x78
 	movs r2, #0x50
-	bl sub_0814A26C
+	bl InitBlackWipe
 	ldr r5, _0814756C
 _08147516:
 	ldr r4, _08147568
@@ -2853,7 +2853,7 @@ _08147516:
 	adds r0, #0x24
 	movs r1, #1
 	movs r2, #1
-	bl sub_0814A2E8
+	bl UpdateBlackWipe
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08147516
@@ -2914,7 +2914,7 @@ Phase2_Clockwise_BlackFade_Func5: @ 0x08147570
 	movs r1, #0x78
 	movs r2, #0x50
 	movs r3, #0
-	bl sub_0814A26C
+	bl InitBlackWipe
 	ldr r7, _081475FC
 	mov sl, r7
 	ldr r0, _081475F8
@@ -2952,7 +2952,7 @@ _081475D4:
 	adds r0, #0x24
 	movs r1, #1
 	movs r2, #1
-	bl sub_0814A2E8
+	bl UpdateBlackWipe
 	strb r0, [r6]
 	b _081475B4
 	.align 2, 0
@@ -3039,7 +3039,7 @@ Phase2_Clockwise_BlackFade_Func6: @ 0x08147670
 	str r1, [sp, #8]
 	movs r1, #0x78
 	movs r2, #0x50
-	bl sub_0814A26C
+	bl InitBlackWipe
 	ldr r6, _08147704
 _0814769C:
 	movs r2, #0x78
@@ -3066,7 +3066,7 @@ _081476B0:
 	adds r0, #0x24
 	movs r1, #1
 	movs r2, #1
-	bl sub_0814A2E8
+	bl UpdateBlackWipe
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0814769C
@@ -3110,7 +3110,7 @@ Phase2_Clockwise_BlackFade_Func7: @ 0x08147708
 	ands r0, r2
 	strh r0, [r1, #0xa]
 	ldrh r0, [r1, #0xa]
-	bl sub_0814A044
+	bl FadeScreenBlack
 	ldr r0, _08147744
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -3227,7 +3227,7 @@ _0814780C: .4byte 0x03005B60
 Phase2_Ripple_Func1: @ 0x08147810
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	bl sub_08149FC8
+	bl InitTransitionData
 	bl ScanlineEffect_Clear
 	movs r2, #0
 	ldr r4, _08147858
@@ -3462,7 +3462,7 @@ _081479E0: .4byte 0x03005B60
 Phase2_Wave_Func1: @ 0x081479E4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08149FC8
+	bl InitTransitionData
 	bl ScanlineEffect_Clear
 	ldr r0, _08147A30
 	ldr r1, [r0]
@@ -3598,7 +3598,7 @@ Phase2_Wave_Func3: @ 0x08147AD8
 	ands r0, r2
 	strh r0, [r1, #0xa]
 	ldrh r0, [r1, #0xa]
-	bl sub_0814A044
+	bl FadeScreenBlack
 	ldr r0, _08147B14
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -3807,7 +3807,7 @@ _08147C78: .4byte 0x03005B60
 Phase2_Mugshot_Func1: @ 0x08147C7C
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08149FC8
+	bl InitTransitionData
 	bl ScanlineEffect_Clear
 	adds r0, r4, #0
 	bl Mugshots_CreateOpponentPlayerSprites
@@ -3863,7 +3863,7 @@ Phase2_Mugshot_Func2: @ 0x08147CE4
 	ldr r6, _08147D8C
 	add r1, sp, #4
 	mov r0, sp
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	ldr r0, _08147D90
 	ldr r1, [sp, #4]
 	movs r2, #0xf0
@@ -4109,14 +4109,14 @@ _08147EA4:
 	movs r1, #0x22
 	ldrsh r0, [r4, r1]
 	movs r1, #0
-	bl sub_08148544
+	bl SetTrainerPicSlideDirection
 	movs r1, #0x24
 	ldrsh r0, [r4, r1]
 	movs r1, #1
-	bl sub_08148544
+	bl SetTrainerPicSlideDirection
 	movs r1, #0x22
 	ldrsh r0, [r4, r1]
-	bl sub_0814855C
+	bl IncrementTrainerPicState
 	movs r0, #0x68
 	bl PlaySE
 	ldr r1, [r5]
@@ -4147,7 +4147,7 @@ Phase2_Mugshot_Func5: @ 0x08147F0C
 	strh r0, [r1, #0x1a]
 	movs r1, #0x22
 	ldrsh r0, [r4, r1]
-	bl sub_08148578
+	bl IsTrainerPicSlideDone
 	lsls r0, r0, #0x10
 	cmp r0, #0
 	beq _08147F3C
@@ -4156,7 +4156,7 @@ Phase2_Mugshot_Func5: @ 0x08147F0C
 	strh r0, [r4, #8]
 	movs r1, #0x24
 	ldrsh r0, [r4, r1]
-	bl sub_0814855C
+	bl IncrementTrainerPicState
 _08147F3C:
 	movs r0, #0
 	pop {r4}
@@ -4184,7 +4184,7 @@ Phase2_Mugshot_Func6: @ 0x08147F48
 	strh r0, [r1, #0x1a]
 	movs r1, #0x24
 	ldrsh r0, [r6, r1]
-	bl sub_08148578
+	bl IsTrainerPicSlideDone
 	lsls r0, r0, #0x10
 	cmp r0, #0
 	beq _08147FDC
@@ -4444,7 +4444,7 @@ Phase2_Mugshot_Func10: @ 0x0814814C
 	ands r0, r2
 	strh r0, [r1, #0xa]
 	ldrh r0, [r1, #0xa]
-	bl sub_0814A044
+	bl FadeScreenBlack
 	ldr r0, [r4]
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -4782,8 +4782,8 @@ _08148438: .4byte gBattleTransitionData_085A86AA
 _0814843C: .4byte 0xFFFFFE00
 	thumb_func_end Mugshots_CreateOpponentPlayerSprites
 
-	thumb_func_start sub_08148440
-sub_08148440: @ 0x08148440
+	thumb_func_start SpriteCB_MugshotTrainerPic
+SpriteCB_MugshotTrainerPic: @ 0x08148440
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, _08148464
@@ -4803,16 +4803,16 @@ _08148446:
 	bx r0
 	.align 2, 0
 _08148464: .4byte 0x085A86D4
-	thumb_func_end sub_08148440
+	thumb_func_end SpriteCB_MugshotTrainerPic
 
-	thumb_func_start sub_08148468
-sub_08148468: @ 0x08148468
+	thumb_func_start MugshotTrainerPic_Pause
+MugshotTrainerPic_Pause: @ 0x08148468
 	movs r0, #0
 	bx lr
-	thumb_func_end sub_08148468
+	thumb_func_end MugshotTrainerPic_Pause
 
-	thumb_func_start sub_0814846C
-sub_0814846C: @ 0x0814846C
+	thumb_func_start MugshotTrainerPic_Init
+MugshotTrainerPic_Init: @ 0x0814846C
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -4848,10 +4848,10 @@ sub_0814846C: @ 0x0814846C
 	.align 2, 0
 _081484B0: .4byte 0x085A86F0
 _081484B4: .4byte gBattleTransitionData_085A86F4
-	thumb_func_end sub_0814846C
+	thumb_func_end MugshotTrainerPic_Init
 
-	thumb_func_start sub_081484B8
-sub_081484B8: @ 0x081484B8
+	thumb_func_start MugshotTrainerPic_Slide
+MugshotTrainerPic_Slide: @ 0x081484B8
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x30]
@@ -4881,10 +4881,10 @@ _081484E4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081484B8
+	thumb_func_end MugshotTrainerPic_Slide
 
-	thumb_func_start sub_081484EC
-sub_081484EC: @ 0x081484EC
+	thumb_func_start MugshotTrainerPic_SlideSlow
+MugshotTrainerPic_SlideSlow: @ 0x081484EC
 	push {lr}
 	adds r2, r0, #0
 	ldrh r3, [r2, #0x32]
@@ -4908,10 +4908,10 @@ _08148512:
 	movs r0, #0
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081484EC
+	thumb_func_end MugshotTrainerPic_SlideSlow
 
-	thumb_func_start sub_08148518
-sub_08148518: @ 0x08148518
+	thumb_func_start MugshotTrainerPic_SlideOffscreen
+MugshotTrainerPic_SlideOffscreen: @ 0x08148518
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x32]
@@ -4935,10 +4935,10 @@ _0814853C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08148518
+	thumb_func_end MugshotTrainerPic_SlideOffscreen
 
-	thumb_func_start sub_08148544
-sub_08148544: @ 0x08148544
+	thumb_func_start SetTrainerPicSlideDirection
+SetTrainerPicSlideDirection: @ 0x08148544
 	ldr r3, _08148558
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
@@ -4950,10 +4950,10 @@ sub_08148544: @ 0x08148544
 	bx lr
 	.align 2, 0
 _08148558: .4byte 0x020205AC
-	thumb_func_end sub_08148544
+	thumb_func_end SetTrainerPicSlideDirection
 
-	thumb_func_start sub_0814855C
-sub_0814855C: @ 0x0814855C
+	thumb_func_start IncrementTrainerPicState
+IncrementTrainerPicState: @ 0x0814855C
 	ldr r2, _08148574
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
@@ -4967,10 +4967,10 @@ sub_0814855C: @ 0x0814855C
 	bx lr
 	.align 2, 0
 _08148574: .4byte 0x020205AC
-	thumb_func_end sub_0814855C
+	thumb_func_end IncrementTrainerPicState
 
-	thumb_func_start sub_08148578
-sub_08148578: @ 0x08148578
+	thumb_func_start IsTrainerPicSlideDone
+IsTrainerPicSlideDone: @ 0x08148578
 	ldr r2, _0814858C
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
@@ -4983,7 +4983,7 @@ sub_08148578: @ 0x08148578
 	bx lr
 	.align 2, 0
 _0814858C: .4byte 0x020205AC
-	thumb_func_end sub_08148578
+	thumb_func_end IsTrainerPicSlideDone
 
 	thumb_func_start Phase2Task_Rayquaza
 Phase2Task_Rayquaza: @ 0x08148590
@@ -5019,7 +5019,7 @@ _081485C4: .4byte 0x03005B60
 Phase2_Slice_Func1: @ 0x081485C8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
-	bl sub_08149FC8
+	bl InitTransitionData
 	bl ScanlineEffect_Clear
 	movs r4, #0
 	movs r3, #0
@@ -5202,7 +5202,7 @@ Phase2_Slice_Func3: @ 0x0814871C
 	ands r0, r2
 	strh r0, [r1, #0xa]
 	ldrh r0, [r1, #0xa]
-	bl sub_0814A044
+	bl FadeScreenBlack
 	ldr r0, _08148758
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -5348,7 +5348,7 @@ Phase2_ShredSplit_Func1: @ 0x08148858
 	mov r6, r8
 	push {r6, r7}
 	adds r6, r0, #0
-	bl sub_08149FC8
+	bl InitTransitionData
 	bl ScanlineEffect_Clear
 	ldr r0, _08148914
 	ldr r1, [r0]
@@ -5812,7 +5812,7 @@ Phase2_ShredSplit_Func4: @ 0x08148BD4
 	ands r0, r2
 	strh r0, [r1, #0xa]
 	ldrh r0, [r1, #0xa]
-	bl sub_0814A044
+	bl FadeScreenBlack
 	ldr r0, _08148C10
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -5892,7 +5892,7 @@ _08148C80: .4byte 0x03005B60
 Phase2_Blackhole_Func1: @ 0x08148C84
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	bl sub_08149FC8
+	bl InitTransitionData
 	bl ScanlineEffect_Clear
 	ldr r0, _08148CD8
 	ldr r1, [r0]
@@ -6006,14 +6006,14 @@ _08148D68:
 	ldrsh r3, [r4, r2]
 	movs r1, #0x78
 	movs r2, #0x50
-	bl sub_0814A0D4
+	bl SetCircularMask
 	movs r1, #0xa
 	ldrsh r0, [r4, r1]
 	cmp r0, #0xa0
 	bne _08148D94
 	movs r0, #1
 	strh r0, [r4, #0x16]
-	bl sub_0814A044
+	bl FadeScreenBlack
 	b _08148D9E
 	.align 2, 0
 _08148D88: .4byte 0x0203A86C
@@ -6076,7 +6076,7 @@ _08148DCA:
 	ldrsh r3, [r4, r1]
 	movs r1, #0x78
 	movs r2, #0x50
-	bl sub_0814A0D4
+	bl SetCircularMask
 	movs r2, #0xa
 	ldrsh r0, [r4, r2]
 	cmp r0, #8
@@ -6133,7 +6133,7 @@ _08148E5A:
 	ldrsh r3, [r4, r2]
 	movs r1, #0x78
 	movs r2, #0x50
-	bl sub_0814A0D4
+	bl SetCircularMask
 	movs r1, #0xa
 	ldrsh r0, [r4, r1]
 	cmp r0, #0xa0
@@ -6148,7 +6148,7 @@ _08148E5A:
 	ands r0, r2
 	strh r0, [r1, #0xa]
 	ldrh r0, [r1, #0xa]
-	bl sub_0814A044
+	bl FadeScreenBlack
 	ldr r0, [r4]
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -6255,7 +6255,7 @@ Phase2_RectangularSpiral_Func1: @ 0x08148F4C
 	adds r5, r0, #0
 	add r0, sp, #4
 	add r1, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	ldr r4, _08148FF0
 	ldr r1, [sp, #8]
 	adds r0, r4, #0
@@ -6347,7 +6347,7 @@ Phase2_RectangularSpiral_Func2: @ 0x0814900C
 	movs r7, #1
 	add r1, sp, #4
 	mov r0, sp
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	movs r0, #0
 _08149022:
 	movs r5, #0
@@ -6364,7 +6364,7 @@ _08149026:
 	ldr r2, _081490BC
 	adds r4, r1, r2
 	adds r1, r4, #0
-	bl sub_08149108
+	bl UpdateRectangularSpiralLine
 	lsls r0, r0, #0x10
 	cmp r0, #0
 	beq _0814908A
@@ -6449,7 +6449,7 @@ Phase2_RectangularSpiral_Func3: @ 0x081490C8
 	ands r0, r2
 	strh r0, [r1, #0xa]
 	ldrh r0, [r1, #0xa]
-	bl sub_0814A044
+	bl FadeScreenBlack
 	ldr r0, [r4]
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -6465,8 +6465,8 @@ _08149100: .4byte 0x0000C5FF
 _08149104: .4byte 0x00007FFF
 	thumb_func_end Phase2_RectangularSpiral_Func3
 
-	thumb_func_start sub_08149108
-sub_08149108: @ 0x08149108
+	thumb_func_start UpdateRectangularSpiralLine
+UpdateRectangularSpiralLine: @ 0x08149108
 	push {r4, lr}
 	adds r2, r1, #0
 	ldrb r1, [r2]
@@ -6603,7 +6603,7 @@ _081491F8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08149108
+	thumb_func_end UpdateRectangularSpiralLine
 
 	thumb_func_start Phase2Task_Ripple
 Phase2Task_Ripple: @ 0x08149200
@@ -6642,7 +6642,7 @@ Phase2_Groudon_Func3: @ 0x08149238
 	adds r4, r0, #0
 	add r0, sp, #4
 	add r1, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	mov r1, sp
 	movs r0, #0
 	strh r0, [r1]
@@ -6801,14 +6801,14 @@ Phase2_Rayquaza_Func3: @ 0x08149374
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
-	bl sub_08149FC8
+	bl InitTransitionData
 	bl ScanlineEffect_Clear
 	ldr r1, _081493FC
 	movs r0, #8
 	bl SetGpuReg
 	add r0, sp, #4
 	add r1, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	mov r1, sp
 	movs r0, #0
 	strh r0, [r1]
@@ -6875,7 +6875,7 @@ Phase2_Rayquaza_Func4: @ 0x08149418
 	adds r4, r0, #0
 	add r1, sp, #4
 	mov r0, sp
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	ldr r0, _08149444
 	ldr r1, [sp]
 	movs r2, #0x80
@@ -7183,7 +7183,7 @@ _0814966C: .4byte 0x03005B60
 Phase2_WhiteFade_Func1: @ 0x08149670
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	bl sub_08149FC8
+	bl InitTransitionData
 	bl ScanlineEffect_Clear
 	ldr r0, _081496D8
 	ldr r1, [r0]
@@ -7385,7 +7385,7 @@ Phase2_WhiteFade_Func5: @ 0x08149800
 	lsrs r0, r0, #0x10
 	cmp r0, #0x10
 	bls _08149826
-	bl sub_0814A044
+	bl FadeScreenBlack
 	ldr r0, _08149830
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -7517,8 +7517,8 @@ _0814991C: .4byte 0x020388C8
 _08149920: .4byte 0x04000006
 	thumb_func_end HBlankCB_Phase2_WhiteFade
 
-	thumb_func_start sub_08149924
-sub_08149924: @ 0x08149924
+	thumb_func_start SpriteCB_WhiteBarFade
+SpriteCB_WhiteBarFade: @ 0x08149924
 	push {r4, r5, r6, lr}
 	adds r3, r0, #0
 	ldrh r1, [r3, #0x38]
@@ -7647,7 +7647,7 @@ _08149A0C:
 	.align 2, 0
 _08149A14: .4byte 0x020388C8
 _08149A18: .4byte 0x0203A86C
-	thumb_func_end sub_08149924
+	thumb_func_end SpriteCB_WhiteBarFade
 
 	thumb_func_start Phase2Task_Shuffle
 Phase2Task_Shuffle: @ 0x08149A1C
@@ -7686,7 +7686,7 @@ Phase2_GridSquares_Func1: @ 0x08149A54
 	adds r4, r0, #0
 	add r0, sp, #4
 	add r1, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	ldr r0, _08149A9C
 	ldr r1, [sp, #8]
 	movs r2, #0x10
@@ -7728,7 +7728,7 @@ Phase2_GridSquares_Func2: @ 0x08149AA8
 	cmp r0, #0
 	bne _08149AEA
 	mov r0, sp
-	bl sub_0814A000
+	bl GetBg0TilemapDst
 	movs r0, #3
 	strh r0, [r4, #0xa]
 	ldrh r0, [r4, #0xc]
@@ -7773,7 +7773,7 @@ Phase2_GridSquares_Func3: @ 0x08149B00
 	lsls r1, r1, #0x10
 	cmp r1, #0
 	bne _08149B20
-	bl sub_0814A044
+	bl FadeScreenBlack
 	ldr r0, _08149B28
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -7821,7 +7821,7 @@ _08149B60: .4byte 0x03005B60
 Phase2_Shards_Func1: @ 0x08149B64
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	bl sub_08149FC8
+	bl InitTransitionData
 	bl ScanlineEffect_Clear
 	ldr r0, _08149BBC
 	ldr r1, [r0]
@@ -7901,7 +7901,7 @@ Phase2_Shards_Func2: @ 0x08149BC8
 	movs r4, #1
 	str r4, [sp, #4]
 	str r4, [sp, #8]
-	bl sub_0814A26C
+	bl InitBlackWipe
 	mov r0, r8
 	movs r2, #0xa
 	ldrsh r1, [r0, r2]
@@ -8015,7 +8015,7 @@ _08149CDC:
 	adds r0, #0x24
 	movs r1, #1
 	movs r2, #1
-	bl sub_0814A2E8
+	bl UpdateBlackWipe
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
 	mov r1, r8
@@ -8067,7 +8067,7 @@ Phase2_Shards_Func4: @ 0x08149D20
 	ands r0, r2
 	strh r0, [r1, #0xa]
 	ldrh r0, [r1, #0xa]
-	bl sub_0814A044
+	bl FadeScreenBlack
 	ldr r0, _08149D68
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -8406,8 +8406,8 @@ _08149FBE:
 	.align 2, 0
 	thumb_func_end Phase1_TransitionAll_Func2
 
-	thumb_func_start sub_08149FC8
-sub_08149FC8: @ 0x08149FC8
+	thumb_func_start InitTransitionData
+InitTransitionData: @ 0x08149FC8
 	push {r4, lr}
 	ldr r4, _08149FE8
 	ldr r0, [r4]
@@ -8418,13 +8418,13 @@ sub_08149FC8: @ 0x08149FC8
 	adds r0, r1, #0
 	adds r0, #0x14
 	adds r1, #0x16
-	bl sub_0808956C
+	bl GetCameraOffsetWithPan
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _08149FE8: .4byte 0x0203A86C
-	thumb_func_end sub_08149FC8
+	thumb_func_end InitTransitionData
 
 	thumb_func_start VBlankCB_BattleTransition
 VBlankCB_BattleTransition: @ 0x08149FEC
@@ -8437,8 +8437,8 @@ VBlankCB_BattleTransition: @ 0x08149FEC
 	.align 2, 0
 	thumb_func_end VBlankCB_BattleTransition
 
-	thumb_func_start sub_0814A000
-sub_0814A000: @ 0x0814A000
+	thumb_func_start GetBg0TilemapDst
+GetBg0TilemapDst: @ 0x0814A000
 	ldr r1, _0814A014
 	ldrh r1, [r1]
 	lsrs r1, r1, #2
@@ -8451,10 +8451,10 @@ sub_0814A000: @ 0x0814A000
 	bx lr
 	.align 2, 0
 _0814A014: .4byte 0x04000008
-	thumb_func_end sub_0814A000
+	thumb_func_end GetBg0TilemapDst
 
-	thumb_func_start sub_0814A018
-sub_0814A018: @ 0x0814A018
+	thumb_func_start GetBg0TilesDst
+GetBg0TilesDst: @ 0x0814A018
 	push {r4, lr}
 	ldr r3, _0814A040
 	ldrh r2, [r3]
@@ -8476,10 +8476,10 @@ sub_0814A018: @ 0x0814A018
 	bx r0
 	.align 2, 0
 _0814A040: .4byte 0x04000008
-	thumb_func_end sub_0814A018
+	thumb_func_end GetBg0TilesDst
 
-	thumb_func_start sub_0814A044
-sub_0814A044: @ 0x0814A044
+	thumb_func_start FadeScreenBlack
+FadeScreenBlack: @ 0x0814A044
 	push {lr}
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -8489,10 +8489,10 @@ sub_0814A044: @ 0x0814A044
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0814A044
+	thumb_func_end FadeScreenBlack
 
-	thumb_func_start sub_0814A058
-sub_0814A058: @ 0x0814A058
+	thumb_func_start SetSinWave
+SetSinWave: @ 0x0814A058
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8555,10 +8555,10 @@ _0814A0C0:
 	bx r0
 	.align 2, 0
 _0814A0D0: .4byte 0xFFFF0000
-	thumb_func_end sub_0814A058
+	thumb_func_end SetSinWave
 
-	thumb_func_start sub_0814A0D4
-sub_0814A0D4: @ 0x0814A0D4
+	thumb_func_start SetCircularMask
+SetCircularMask: @ 0x0814A0D4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8774,10 +8774,10 @@ _0814A256:
 	bx r0
 	.align 2, 0
 _0814A268: .4byte 0xFFFF0000
-	thumb_func_end sub_0814A0D4
+	thumb_func_end SetCircularMask
 
-	thumb_func_start sub_0814A26C
-sub_0814A26C: @ 0x0814A26C
+	thumb_func_start InitBlackWipe
+InitBlackWipe: @ 0x0814A26C
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r0, [sp, #0x14]
@@ -8842,10 +8842,10 @@ _0814A2DC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0814A26C
+	thumb_func_end InitBlackWipe
 
-	thumb_func_start sub_0814A2E8
-sub_0814A2E8: @ 0x0814A2E8
+	thumb_func_start UpdateBlackWipe
+UpdateBlackWipe: @ 0x0814A2E8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8983,7 +8983,7 @@ _0814A3D6:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0814A2E8
+	thumb_func_end UpdateBlackWipe
 
 	thumb_func_start Phase2_29_Func1
 Phase2_29_Func1: @ 0x0814A3E4
@@ -8993,7 +8993,7 @@ Phase2_29_Func1: @ 0x0814A3E4
 	bl sub_0814675C
 	add r0, sp, #4
 	add r1, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	mov r1, sp
 	movs r0, #0
 	strh r0, [r1]
@@ -9029,7 +9029,7 @@ Phase2_29_Func2: @ 0x0814A434
 	adds r4, r0, #0
 	add r1, sp, #0xc
 	add r0, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	ldr r0, _0814A474
 	ldr r1, [sp, #8]
 	bl LZ77UnCompVram
@@ -9043,7 +9043,7 @@ Phase2_29_Func2: @ 0x0814A434
 	str r1, [sp, #4]
 	movs r1, #0
 	movs r3, #0x84
-	bl sub_0814A058
+	bl SetSinWave
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
@@ -9122,7 +9122,7 @@ Phase2_30_Func1: @ 0x0814A4EC
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
-	bl sub_08149FC8
+	bl InitTransitionData
 	bl ScanlineEffect_Clear
 	movs r1, #0xc0
 	lsls r1, r1, #7
@@ -9156,7 +9156,7 @@ Phase2_30_Func1: @ 0x0814A4EC
 	strh r0, [r1]
 	add r0, sp, #4
 	add r1, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	mov r0, sp
 	strh r5, [r0]
 	ldr r1, [sp, #4]
@@ -9197,7 +9197,7 @@ Phase2_30_Func2: @ 0x0814A594
 	adds r4, r0, #0
 	add r1, sp, #4
 	mov r0, sp
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	ldr r0, _0814A5BC
 	ldr r1, [sp]
 	bl LZ77UnCompVram
@@ -9564,7 +9564,7 @@ Phase2_31_Func1: @ 0x0814A858
 	mov r8, r0
 	add r1, sp, #0x10
 	add r0, sp, #0xc
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	ldr r0, _0814A8E0
 	ldr r1, [sp, #0x10]
 	bl LZ77UnCompVram
@@ -9688,7 +9688,7 @@ Phase2_31_Func3: @ 0x0814A958
 	adds r4, r0, #0
 	add r1, sp, #0xc
 	add r0, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	ldrh r0, [r4, #0x14]
 	adds r1, r0, #1
 	strh r1, [r4, #0x14]
@@ -9794,7 +9794,7 @@ Phase2_33_Func1: @ 0x0814AA20
 	mov r8, r0
 	add r1, sp, #0x10
 	add r0, sp, #0xc
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	ldr r0, _0814AABC
 	ldr r1, [sp, #0x10]
 	bl LZ77UnCompVram
@@ -10098,8 +10098,8 @@ Phase2_31_33_Func5: @ 0x0814AC60
 	.align 2, 0
 	thumb_func_end Phase2_31_33_Func5
 
-	thumb_func_start sub_0814ACA4
-sub_0814ACA4: @ 0x0814ACA4
+	thumb_func_start Task_ScrollBg
+Task_ScrollBg: @ 0x0814ACA4
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -10138,7 +10138,7 @@ _0814ACE4:
 _0814ACEC: .4byte 0x03005B60
 _0814ACF0: .4byte 0x02022AC8
 _0814ACF4: .4byte 0x02022ACA
-	thumb_func_end sub_0814ACA4
+	thumb_func_end Task_ScrollBg
 
 	thumb_func_start Phase2_32_Func1
 Phase2_32_Func1: @ 0x0814ACF8
@@ -10148,7 +10148,7 @@ Phase2_32_Func1: @ 0x0814ACF8
 	movs r5, #0
 	add r1, sp, #0xc
 	add r0, sp, #8
-	bl sub_0814A018
+	bl GetBg0TilesDst
 	ldr r0, _0814AD74
 	ldr r1, [sp, #0xc]
 	bl LZ77UnCompVram

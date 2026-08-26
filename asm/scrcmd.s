@@ -1355,7 +1355,7 @@ ScrCmd_animateflash: @ 0x080995F8
 	adds r1, #1
 	str r1, [r0, #8]
 	adds r0, r2, #0
-	bl sub_080AF998
+	bl AnimateFlash
 	bl ScriptContext1_Stop
 	movs r0, #1
 	pop {r1}
@@ -1972,7 +1972,7 @@ ScrCmd_warpteleport: @ 0x08099A50
 	adds r2, r6, #0
 	adds r3, r4, #0
 	bl SetWarpDestination
-	bl sub_080AF144
+	bl DoTeleportTileWarp
 	bl ResetInitialPlayerAvatarState
 	movs r0, #1
 	add sp, #4
@@ -2037,7 +2037,7 @@ ScrCmd_warpD7: @ 0x08099AD8
 	adds r2, r6, #0
 	adds r3, r4, #0
 	bl SetWarpDestination
-	bl sub_080AF178
+	bl DoMossdeepGymWarp
 	bl ResetInitialPlayerAvatarState
 	movs r0, #1
 	add sp, #4
@@ -3039,7 +3039,7 @@ ScrCmd_setobjectpriority: @ 0x0809A2C0
 	adds r3, #0x53
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
-	bl sub_0808E0FC
+	bl SetObjectSubpriority
 	movs r0, #0
 	pop {r4, r5}
 	pop {r1}
@@ -3064,7 +3064,7 @@ ScrCmd_resetobjectpriority: @ 0x0809A2FC
 	str r3, [r4, #8]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_0808E154
+	bl ResetObjectSubpriority
 	movs r0, #0
 	pop {r4}
 	pop {r1}
@@ -3216,7 +3216,7 @@ ScrCmd_turnvobject: @ 0x0809A430
 	adds r2, #1
 	str r2, [r0, #8]
 	adds r0, r3, #0
-	bl sub_080974E8
+	bl TurnVirtualObject
 	movs r0, #0
 	pop {r1}
 	bx r1
@@ -3307,7 +3307,7 @@ ScrCmd_releaseall: @ 0x0809A4CC
 	ldr r1, _0809A500
 	adds r0, r0, r1
 	bl MovementAction_AcroEndWheelieFaceLeft_Step0
-	bl sub_080D2C2C
+	bl ScriptMovement_UnfreezeObjectEvents
 	bl UnfreezeEventObjects
 	movs r0, #0
 	pop {r1}
@@ -3346,7 +3346,7 @@ _0809A526:
 	lsls r0, r0, #2
 	adds r0, r0, r4
 	bl MovementAction_AcroEndWheelieFaceLeft_Step0
-	bl sub_080D2C2C
+	bl ScriptMovement_UnfreezeObjectEvents
 	bl UnfreezeEventObjects
 	movs r0, #0
 	pop {r4}
@@ -5420,14 +5420,14 @@ ScrCmd_mossdeepgym1: @ 0x0809B468
 _0809B488: .4byte 0x0203726A
 	thumb_func_end ScrCmd_mossdeepgym1
 
-	thumb_func_start sub_0809B48C
-sub_0809B48C: @ 0x0809B48C
+	thumb_func_start ScrCmd_turnrotatingtileobjects
+ScrCmd_turnrotatingtileobjects: @ 0x0809B48C
 	push {lr}
 	bl MossdeepGym_TurnEvents
 	movs r0, #0
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0809B48C
+	thumb_func_end ScrCmd_turnrotatingtileobjects
 
 	thumb_func_start ScrCmd_mossdeepgym3
 ScrCmd_mossdeepgym3: @ 0x0809B498
@@ -5637,7 +5637,7 @@ ScrCmd_warpD1: @ 0x0809B5B4
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	bl sub_0808C9E4
-	bl sub_080AFB40
+	bl DoSpinEnterWarp
 	bl ResetInitialPlayerAvatarState
 	movs r0, #1
 	add sp, #4
@@ -5760,14 +5760,14 @@ ScrCmd_buffertrainername: @ 0x0809B6E4
 _0809B71C: .4byte gScrcmdData_084E8918
 	thumb_func_end ScrCmd_buffertrainername
 
-	thumb_func_start sub_0809B720
-sub_0809B720: @ 0x0809B720
+	thumb_func_start SetMovingNpcId
+SetMovingNpcId: @ 0x0809B720
 	ldr r1, _0809B728
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
 _0809B728: .4byte 0x0203726A
-	thumb_func_end sub_0809B720
+	thumb_func_end SetMovingNpcId
 
 	thumb_func_start ScrCmd_warpE0
 ScrCmd_warpE0: @ 0x0809B72C
@@ -5821,7 +5821,7 @@ ScrCmd_warpE0: @ 0x0809B72C
 	adds r2, r6, #0
 	adds r3, r4, #0
 	bl SetWarpDestination
-	bl sub_080AF098
+	bl DoWhiteFadeWarp
 	bl ResetInitialPlayerAvatarState
 	movs r0, #1
 	add sp, #4

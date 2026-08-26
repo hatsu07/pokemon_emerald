@@ -296,8 +296,8 @@ _0807F402:
 	bx r1
 	thumb_func_end LoadBerryBlenderGfx
 
-	thumb_func_start sub_0807F408
-sub_0807F408: @ 0x0807F408
+	thumb_func_start DrawBlenderBg
+DrawBlenderBg: @ 0x0807F408
 	push {lr}
 	sub sp, #8
 	movs r0, #0x1e
@@ -339,7 +339,7 @@ sub_0807F408: @ 0x0807F408
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0807F408
+	thumb_func_end DrawBlenderBg
 
 	thumb_func_start InitBerryBlenderWindows
 InitBerryBlenderWindows: @ 0x0807F46C
@@ -415,8 +415,8 @@ _0807F4F8: .4byte 0x02037280
 _0807F4FC: .4byte 0x0807F501
 	thumb_func_end DoBerryBlending
 
-	thumb_func_start sub_0807F500
-sub_0807F500: @ 0x0807F500
+	thumb_func_start CB2_LoadBerryBlender
+CB2_LoadBerryBlender: @ 0x0807F500
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	ldr r1, _0807F51C
@@ -506,7 +506,7 @@ _0807F540:
 	adds r0, r3, r4
 	strh r2, [r0]
 	strb r1, [r3, #1]
-	bl sub_08082744
+	bl UpdateBlenderCenter
 	b _0807F71A
 	.align 2, 0
 _0807F5D8: .4byte gBerryBlenderData_0830F864
@@ -582,10 +582,10 @@ _0807F670:
 	movs r2, #0x10
 	movs r3, #0
 	bl BeginNormalPaletteFade
-	bl sub_08082744
+	bl UpdateBlenderCenter
 	b _0807F6D8
 _0807F686:
-	bl sub_0807F408
+	bl DrawBlenderBg
 	ldr r0, _0807F698
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -649,7 +649,7 @@ _0807F6E8:
 	movs r0, #0
 	bl SetVBlankCallback
 	ldr r0, _0807F738
-	bl sub_081AA968
+	bl ChooseBerryForMachine
 	ldr r0, _0807F73C
 	ldr r0, [r0]
 	strb r4, [r0]
@@ -666,10 +666,10 @@ _0807F71A:
 _0807F734: .4byte 0x02037C74
 _0807F738: .4byte 0x0807F9AD
 _0807F73C: .4byte 0x02031F44
-	thumb_func_end sub_0807F500
+	thumb_func_end CB2_LoadBerryBlender
 
-	thumb_func_start sub_0807F740
-sub_0807F740: @ 0x0807F740
+	thumb_func_start SpriteCB_Berry
+SpriteCB_Berry: @ 0x0807F740
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x3a]
@@ -716,10 +716,10 @@ _0807F78E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0807F740
+	thumb_func_end SpriteCB_Berry
 
-	thumb_func_start sub_0807F79C
-sub_0807F79C: @ 0x0807F79C
+	thumb_func_start SetBerrySpriteData
+SetBerrySpriteData: @ 0x0807F79C
 	push {r4, r5, r6, lr}
 	ldr r5, [sp, #0x10]
 	ldr r6, [sp, #0x14]
@@ -742,7 +742,7 @@ sub_0807F79C: @ 0x0807F79C
 	bx r0
 	.align 2, 0
 _0807F7C4: .4byte 0x0807F741
-	thumb_func_end sub_0807F79C
+	thumb_func_end SetBerrySpriteData
 
 	thumb_func_start sub_0807F7C8
 sub_0807F7C8: @ 0x0807F7C8
@@ -799,7 +799,7 @@ sub_0807F7C8: @ 0x0807F7C8
 	ldrsh r0, [r4, r5]
 	str r0, [sp, #4]
 	mov r0, r8
-	bl sub_0807F79C
+	bl SetBerrySpriteData
 	add sp, #8
 	pop {r3}
 	mov r8, r3
@@ -1079,7 +1079,7 @@ _0807FA44: @ jump table
 	.4byte _0807FEF2 @ case 20
 	.4byte _0807FF10 @ case 21
 _0807FA9C:
-	bl sub_0807FF90
+	bl InitBlenderBgs
 	ldr r1, _0807FAFC
 	ldr r2, _0807FB00
 	adds r0, r2, #0
@@ -1143,7 +1143,7 @@ _0807FB14:
 	ldrb r0, [r1]
 	adds r0, #1
 	strb r0, [r1]
-	bl sub_08082744
+	bl UpdateBlenderCenter
 	b _0807FF4E
 	.align 2, 0
 _0807FB24: .4byte 0x02031F44
@@ -1213,7 +1213,7 @@ _0807FBA4:
 	bl BeginNormalPaletteFade
 	b _0807FF00
 _0807FBB6:
-	bl sub_0807F408
+	bl DrawBlenderBg
 	ldr r0, _0807FBCC
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -1297,7 +1297,7 @@ _0807FC5C:
 	b _0807FF00
 _0807FC6C:
 	movs r0, #4
-	bl sub_0800A09C
+	bl SendBlockRequest
 	b _0807FF00
 _0807FC74:
 	ldr r6, _0807FCB0
@@ -1317,7 +1317,7 @@ _0807FC8A:
 	bl ClearDialogWindowAndFrameToTransparent
 	bl GetBlockReceivedStatus
 	adds r4, r0, #0
-	bl sub_0800A59C
+	bl GetLinkPlayerCountAsBitFlags
 	lsls r4, r4, #0x18
 	lsls r0, r0, #0x18
 	cmp r4, r0
@@ -1495,7 +1495,7 @@ _0807FDE8:
 	movs r2, #0xa0
 	lsls r2, r2, #1
 	adds r0, r0, r2
-	bl sub_080826D0
+	bl DrawBlenderCenter
 	movs r0, #0x2b
 	bl PlaySE
 	movs r0, #2
@@ -1563,7 +1563,7 @@ _0807FE10:
 	str r0, [r1]
 	movs r0, #0x34
 	bl PlaySE
-	bl sub_08080154
+	bl SetPlayerIdMaps
 	bl Blender_PrintPlayerNames
 _0807FE94:
 	ldr r0, [r4]
@@ -1573,7 +1573,7 @@ _0807FE98: .4byte 0x02031F44
 _0807FE9C: .4byte gBerryBlenderData_0830F8CC
 _0807FEA0: .4byte gBerryBlenderData_0830F8D4
 _0807FEA4:
-	bl sub_08082D9C
+	bl UpdateBlenderLandScreenShake
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0807FEC2
@@ -1594,7 +1594,7 @@ _0807FEC6:
 	movs r1, #0xa0
 	lsls r1, r1, #1
 	adds r0, r0, r1
-	bl sub_080826D0
+	bl DrawBlenderCenter
 	b _0807FF4E
 	.align 2, 0
 _0807FED4: .4byte 0x02031F44
@@ -1616,7 +1616,7 @@ _0807FEF2:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0807FF4E
-	bl sub_08009FDC
+	bl SetBerryBlenderLinkCallback
 _0807FF00:
 	ldr r0, _0807FF0C
 	ldr r1, [r0]
@@ -1684,8 +1684,8 @@ _0807FF88: .4byte 0x080812B5
 _0807FF8C: .4byte 0x00000193
 	thumb_func_end sub_0807FA20
 
-	thumb_func_start sub_0807FF90
-sub_0807FF90: @ 0x0807FF90
+	thumb_func_start InitBlenderBgs
+InitBlenderBgs: @ 0x0807FF90
 	push {r4, lr}
 	movs r0, #0
 	movs r1, #0
@@ -1748,10 +1748,10 @@ _0808001C: .4byte 0x0807F19D
 _08080020: .4byte gBerryBlenderData_0830F864
 _08080024: .4byte 0x02031F44
 _08080028: .4byte 0x000009B4
-	thumb_func_end sub_0807FF90
+	thumb_func_end InitBlenderBgs
 
-	thumb_func_start sub_0808002C
-sub_0808002C: @ 0x0808002C
+	thumb_func_start GetArrowProximity
+GetArrowProximity: @ 0x0808002C
 	push {lr}
 	lsls r0, r0, #0x10
 	lsls r1, r1, #0x18
@@ -1793,7 +1793,7 @@ _08080076:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0808002C
+	thumb_func_end GetArrowProximity
 
 	thumb_func_start Blender_SetOpponentsBerryData
 Blender_SetOpponentsBerryData: @ 0x0808007C
@@ -1909,8 +1909,8 @@ _0808014C: .4byte 0x02037280
 _08080150: .4byte gBerryBlenderData_0830FBAE
 	thumb_func_end Blender_SetOpponentsBerryData
 
-	thumb_func_start sub_08080154
-sub_08080154: @ 0x08080154
+	thumb_func_start SetPlayerIdMaps
+SetPlayerIdMaps: @ 0x08080154
 	push {r4, r5, r6, r7, lr}
 	movs r4, #0
 	ldr r7, _080801BC
@@ -1970,7 +1970,7 @@ _080801AA:
 	.align 2, 0
 _080801BC: .4byte 0x02031F44
 _080801C0: .4byte gBerryBlenderData_0830F8C0
-	thumb_func_end sub_08080154
+	thumb_func_end SetPlayerIdMaps
 
 	thumb_func_start Blender_PrintPlayerNames
 Blender_PrintPlayerNames: @ 0x080801C4
@@ -2164,8 +2164,8 @@ _08080314: @ jump table
 	.4byte _080806CA @ case 20
 	.4byte _080806E0 @ case 21
 _0808036C:
-	bl sub_0800AF94
-	bl sub_0807FF90
+	bl SetWirelessCommType0
+	bl InitBlenderBgs
 	ldr r4, _080803F0
 	ldrh r1, [r4]
 	movs r0, #0
@@ -2243,7 +2243,7 @@ _0808040C:
 	ldrb r0, [r1]
 	adds r0, #1
 	strb r0, [r1]
-	bl sub_08082744
+	bl UpdateBlenderCenter
 	b _080807CA
 	.align 2, 0
 _0808041C: .4byte 0x02031F44
@@ -2318,7 +2318,7 @@ _080804A0:
 	str r0, [r1]
 	cmp r0, #2
 	bne _080804B8
-	bl sub_0807F408
+	bl DrawBlenderBg
 _080804B8:
 	ldr r0, _080804D4
 	ldrb r1, [r0, #7]
@@ -2465,14 +2465,14 @@ _080805CC:
 	ldrb r0, [r1]
 	adds r0, #1
 	strb r0, [r1]
-	bl sub_08080154
+	bl SetPlayerIdMaps
 	movs r0, #0x2b
 	bl PlaySE
 	ldr r0, [r4]
 	movs r5, #0xa0
 	lsls r5, r5, #1
 	adds r0, r0, r5
-	bl sub_080826D0
+	bl DrawBlenderCenter
 	movs r0, #2
 	bl ShowBg
 	b _080807CA
@@ -2544,14 +2544,14 @@ _08080678:
 	movs r5, #0xa0
 	lsls r5, r5, #1
 	adds r0, r0, r5
-	bl sub_080826D0
+	bl DrawBlenderCenter
 	b _080807CA
 	.align 2, 0
 _08080688: .4byte 0x02031F44
 _0808068C: .4byte gBerryBlenderData_0830F8CC
 _08080690: .4byte gBerryBlenderData_0830F8D4
 _08080694:
-	bl sub_08082D9C
+	bl UpdateBlenderLandScreenShake
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080806A8
@@ -2566,7 +2566,7 @@ _080806A8:
 	movs r1, #0xa0
 	lsls r1, r1, #1
 	adds r0, r0, r1
-	bl sub_080826D0
+	bl DrawBlenderCenter
 	b _080807CA
 	.align 2, 0
 _080806B8: .4byte 0x02031F44
@@ -2749,8 +2749,8 @@ _08080834: .4byte 0x030031B0
 _08080838: .4byte 0x03003130
 	thumb_func_end sub_08080814
 
-	thumb_func_start sub_0808083C
-sub_0808083C: @ 0x0808083C
+	thumb_func_start Task_OpponentMiss
+Task_OpponentMiss: @ 0x0808083C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -2786,10 +2786,10 @@ _08080874:
 _0808087C: .4byte 0x03005B60
 _08080880: .4byte 0x03003130
 _08080884: .4byte 0x00002345
-	thumb_func_end sub_0808083C
+	thumb_func_end Task_OpponentMiss
 
-	thumb_func_start sub_08080888
-sub_08080888: @ 0x08080888
+	thumb_func_start CreateOpponentMissTask
+CreateOpponentMissTask: @ 0x08080888
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -2815,10 +2815,10 @@ sub_08080888: @ 0x08080888
 	.align 2, 0
 _080808B8: .4byte 0x0808083D
 _080808BC: .4byte 0x03005B60
-	thumb_func_end sub_08080888
+	thumb_func_end CreateOpponentMissTask
 
-	thumb_func_start sub_080808C0
-sub_080808C0: @ 0x080808C0
+	thumb_func_start Task_HandleOpponent1
+Task_HandleOpponent1: @ 0x080808C0
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2827,7 +2827,7 @@ sub_080808C0: @ 0x080808C0
 	adds r0, #0x4a
 	ldrh r0, [r0]
 	movs r1, #1
-	bl sub_0808002C
+	bl GetArrowProximity
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #2
@@ -2934,7 +2934,7 @@ _080809A8:
 _080809AC:
 	movs r0, #1
 	movs r1, #5
-	bl sub_08080888
+	bl CreateOpponentMissTask
 	b _080809BC
 _080809B6:
 	ldr r1, _080809C8
@@ -2967,10 +2967,10 @@ _080809E2:
 	bx r0
 	.align 2, 0
 _080809E8: .4byte 0x03005B60
-	thumb_func_end sub_080808C0
+	thumb_func_end Task_HandleOpponent1
 
-	thumb_func_start sub_080809EC
-sub_080809EC: @ 0x080809EC
+	thumb_func_start Task_HandleOpponent2
+Task_HandleOpponent2: @ 0x080809EC
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3073,7 +3073,7 @@ _08080AC0:
 	bhi _08080ACC
 	movs r0, #2
 	movs r1, #5
-	bl sub_08080888
+	bl CreateOpponentMissTask
 _08080ACC:
 	ldr r0, _08080AE4
 	adds r1, r5, r4
@@ -3111,10 +3111,10 @@ _08080B0A:
 	bx r0
 	.align 2, 0
 _08080B10: .4byte 0x03005B60
-	thumb_func_end sub_080809EC
+	thumb_func_end Task_HandleOpponent2
 
-	thumb_func_start sub_08080B14
-sub_08080B14: @ 0x08080B14
+	thumb_func_start Task_HandleOpponent3
+Task_HandleOpponent3: @ 0x08080B14
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3220,7 +3220,7 @@ _08080BEE:
 	bhi _08080BFA
 	movs r0, #3
 	movs r1, #5
-	bl sub_08080888
+	bl CreateOpponentMissTask
 _08080BFA:
 	ldr r0, _08080C10
 	adds r1, r6, r4
@@ -3257,10 +3257,10 @@ _08080C36:
 	bx r0
 	.align 2, 0
 _08080C3C: .4byte 0x03005B60
-	thumb_func_end sub_08080B14
+	thumb_func_end Task_HandleOpponent3
 
-	thumb_func_start sub_08080C40
-sub_08080C40: @ 0x08080C40
+	thumb_func_start Task_HandleBerryMaster
+Task_HandleBerryMaster: @ 0x08080C40
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3269,7 +3269,7 @@ sub_08080C40: @ 0x08080C40
 	adds r0, #0x4a
 	ldrh r0, [r0]
 	movs r1, #1
-	bl sub_0808002C
+	bl GetArrowProximity
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #2
@@ -3308,10 +3308,10 @@ _08080C9A:
 	bx r0
 	.align 2, 0
 _08080CA0: .4byte 0x03005B60
-	thumb_func_end sub_08080C40
+	thumb_func_end Task_HandleBerryMaster
 
-	thumb_func_start sub_08080CA4
-sub_08080CA4: @ 0x08080CA4
+	thumb_func_start CreateScoreSymbolSprite
+CreateScoreSymbolSprite: @ 0x08080CA4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3404,7 +3404,7 @@ _08080D58:
 	movs r0, #0x20
 	bl PlaySE
 _08080D74:
-	bl sub_080828A0
+	bl CreateParticleSprites
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7}
@@ -3413,10 +3413,10 @@ _08080D74:
 	.align 2, 0
 _08080D84: .4byte 0x00002345
 _08080D88: .4byte 0x020205AC
-	thumb_func_end sub_08080CA4
+	thumb_func_end CreateScoreSymbolSprite
 
-	thumb_func_start sub_08080D8C
-sub_08080D8C: @ 0x08080D8C
+	thumb_func_start UpdateSpeedFromHit
+UpdateSpeedFromHit: @ 0x08080D8C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -3491,7 +3491,7 @@ _08080DFC:
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
 	adds r0, r4, #0
-	bl sub_08082CD8
+	bl ShakeBgCoordForHit
 	ldr r0, [r7]
 	movs r1, #0x8f
 	lsls r1, r1, #1
@@ -3506,7 +3506,7 @@ _08080DFC:
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
 	adds r0, r4, #0
-	bl sub_08082CD8
+	bl ShakeBgCoordForHit
 	b _08080EBC
 	.align 2, 0
 _08080E54: .4byte gBerryBlenderData_0830FBB3
@@ -3566,10 +3566,10 @@ _08080EBC:
 	.align 2, 0
 _08080EC4: .4byte 0x02031F44
 _08080EC8: .4byte gBerryBlenderData_0830FBB3
-	thumb_func_end sub_08080D8C
+	thumb_func_end UpdateSpeedFromHit
 
-	thumb_func_start sub_08080ECC
-sub_08080ECC: @ 0x08080ECC
+	thumb_func_start CheckRecvCmdMatches
+CheckRecvCmdMatches: @ 0x08080ECC
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -3606,10 +3606,10 @@ _08080F0A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08080ECC
+	thumb_func_end CheckRecvCmdMatches
 
-	thumb_func_start sub_08080F10
-sub_08080F10: @ 0x08080F10
+	thumb_func_start UpdateOpponentScores
+UpdateOpponentScores: @ 0x08080F10
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3676,7 +3676,7 @@ _08080F7E:
 	ldr r1, _08080FFC
 	movs r2, #0x88
 	lsls r2, r2, #7
-	bl sub_08080ECC
+	bl CheckRecvCmdMatches
 	cmp r0, #0
 	bne _08080F92
 	b _080810EE
@@ -3693,7 +3693,7 @@ _08080F92:
 	cmp r4, r1
 	bne _08081010
 	adds r0, r1, #0
-	bl sub_08080D8C
+	bl UpdateSpeedFromHit
 	ldr r0, [r6]
 	movs r2, #0x8b
 	lsls r2, r2, #1
@@ -3717,7 +3717,7 @@ _08080FD6:
 	lsls r1, r5, #0x18
 	lsrs r1, r1, #0x18
 	ldr r0, _08081008
-	bl sub_08080CA4
+	bl CreateScoreSymbolSprite
 	ldr r1, [r6]
 	movs r2, #0x92
 	lsls r2, r2, #1
@@ -3739,7 +3739,7 @@ _08081010:
 	cmp r4, sl
 	bne _0808104E
 	mov r0, sl
-	bl sub_08080D8C
+	bl UpdateSpeedFromHit
 	ldr r0, [r6]
 	movs r1, #0x8b
 	lsls r1, r1, #1
@@ -3755,7 +3755,7 @@ _08081010:
 	lsls r1, r5, #0x18
 	lsrs r1, r1, #0x18
 	mov r0, sl
-	bl sub_08080CA4
+	bl CreateScoreSymbolSprite
 	ldr r1, [r6]
 	movs r0, #0x93
 	lsls r0, r0, #1
@@ -3771,9 +3771,9 @@ _0808104E:
 	lsls r1, r5, #0x18
 	lsrs r1, r1, #0x18
 	adds r0, r4, #0
-	bl sub_08080CA4
+	bl CreateScoreSymbolSprite
 	adds r0, r4, #0
-	bl sub_08080D8C
+	bl UpdateSpeedFromHit
 	ldr r0, [r6]
 	movs r1, #0x94
 	lsls r1, r1, #1
@@ -3895,10 +3895,10 @@ _08081150: .4byte 0x030074D0
 _08081154: .4byte 0x02031F44
 _08081158: .4byte 0x02037280
 _0808115C: .4byte 0x03003130
-	thumb_func_end sub_08080F10
+	thumb_func_end UpdateOpponentScores
 
-	thumb_func_start sub_08081160
-sub_08081160: @ 0x08081160
+	thumb_func_start HandlePlayerInput
+HandlePlayerInput: @ 0x08081160
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	movs r6, #0
@@ -3980,7 +3980,7 @@ _080811D6:
 	adds r0, #0x4a
 	ldrh r0, [r0]
 	adds r1, r6, #0
-	bl sub_0808002C
+	bl GetArrowProximity
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #2
@@ -4063,12 +4063,12 @@ _080812A4: .4byte 0x00002345
 _080812A8: .4byte 0x02031F75
 _080812AC: .4byte 0x03002360
 _080812B0: .4byte 0x00000123
-	thumb_func_end sub_08081160
+	thumb_func_end HandlePlayerInput
 
-	thumb_func_start sub_080812B4
-sub_080812B4: @ 0x080812B4
+	thumb_func_start CB2_PlayBlender
+CB2_PlayBlender: @ 0x080812B4
 	push {r4, r5, r6, lr}
-	bl sub_08082744
+	bl UpdateBlenderCenter
 	ldr r4, _0808136C
 	ldr r0, [r4]
 	movs r1, #0x82
@@ -4081,7 +4081,7 @@ sub_080812B4: @ 0x080812B4
 	adds r0, r1, #1
 	str r0, [r2]
 _080812D0:
-	bl sub_08081160
+	bl HandlePlayerInput
 	ldr r1, [r4]
 	adds r0, r1, #0
 	adds r0, #0x4c
@@ -4091,20 +4091,20 @@ _080812D0:
 	adds r1, r1, r5
 	ldrh r1, [r1]
 	bl SetLinkDebugValues
-	bl sub_08080F10
+	bl UpdateOpponentScores
 	ldr r0, [r4]
 	adds r0, r0, r5
 	ldrh r0, [r0]
 	movs r6, #0xfa
 	lsls r6, r6, #2
 	adds r1, r6, #0
-	bl sub_08082B5C
+	bl TryUpdateProgressBar
 	ldr r0, [r4]
 	adds r0, #0x4c
 	ldrh r0, [r0]
-	bl sub_08082C4C
-	bl sub_08082D28
-	bl sub_080824F0
+	bl UpdateRPM
+	bl RestoreBgCoords
+	bl ProcessLinkPlayerCmds
 	ldr r2, [r4]
 	adds r3, r2, #0
 	adds r3, #0x63
@@ -4151,7 +4151,7 @@ _0808136C: .4byte 0x02031F44
 _08081370: .4byte 0x00057E03
 _08081374: .4byte 0x000003E7
 _08081378: .4byte 0x080819E5
-	thumb_func_end sub_080812B4
+	thumb_func_end CB2_PlayBlender
 
 	thumb_func_start Blender_DummiedOutFunc
 Blender_DummiedOutFunc: @ 0x0808137C
@@ -4159,8 +4159,8 @@ Blender_DummiedOutFunc: @ 0x0808137C
 	.align 2, 0
 	thumb_func_end Blender_DummiedOutFunc
 
-	thumb_func_start sub_08081380
-sub_08081380: @ 0x08081380
+	thumb_func_start AreBlenderBerriesSame
+AreBlenderBerriesSame: @ 0x08081380
 	push {r4, r5, lr}
 	lsls r1, r1, #0x18
 	lsls r2, r2, #0x18
@@ -4203,7 +4203,7 @@ _080813CE:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08081380
+	thumb_func_end AreBlenderBerriesSame
 
 	thumb_func_start Blender_GetPokeblockColor
 Blender_GetPokeblockColor: @ 0x080813D4
@@ -4277,7 +4277,7 @@ _08081438:
 	mov r7, r8
 	lsrs r1, r7, #0x18
 	str r3, [sp, #0xc]
-	bl sub_08081380
+	bl AreBlenderBerriesSame
 	lsls r0, r0, #0x18
 	ldr r3, [sp, #0xc]
 	cmp r0, #0
@@ -4498,43 +4498,43 @@ _080815BA:
 	.align 2, 0
 	thumb_func_end Blender_GetPokeblockColor
 
-	thumb_func_start sub_080815CC
-sub_080815CC: @ 0x080815CC
+	thumb_func_start Debug_SetMaxRPMStage
+Debug_SetMaxRPMStage: @ 0x080815CC
 	ldr r1, _080815D4
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
 _080815D4: .4byte 0x03000E04
-	thumb_func_end sub_080815CC
+	thumb_func_end Debug_SetMaxRPMStage
 
-	thumb_func_start sub_080815D8
-sub_080815D8: @ 0x080815D8
+	thumb_func_start Debug_GetMaxRPMStage
+Debug_GetMaxRPMStage: @ 0x080815D8
 	ldr r0, _080815E0
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bx lr
 	.align 2, 0
 _080815E0: .4byte 0x03000E04
-	thumb_func_end sub_080815D8
+	thumb_func_end Debug_GetMaxRPMStage
 
-	thumb_func_start sub_080815E4
-sub_080815E4: @ 0x080815E4
+	thumb_func_start Debug_SetGameTimeStage
+Debug_SetGameTimeStage: @ 0x080815E4
 	ldr r1, _080815EC
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
 _080815EC: .4byte 0x03000E06
-	thumb_func_end sub_080815E4
+	thumb_func_end Debug_SetGameTimeStage
 
-	thumb_func_start sub_080815F0
-sub_080815F0: @ 0x080815F0
+	thumb_func_start Debug_GetGameTimeStage
+Debug_GetGameTimeStage: @ 0x080815F0
 	ldr r0, _080815F8
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bx lr
 	.align 2, 0
 _080815F8: .4byte 0x03000E06
-	thumb_func_end sub_080815F0
+	thumb_func_end Debug_GetGameTimeStage
 
 	thumb_func_start Blender_CalculatePokeblock
 Blender_CalculatePokeblock: @ 0x080815FC
@@ -4837,8 +4837,8 @@ BlenderDebug_CalculatePokeblock: @ 0x08081820
 	bx r0
 	thumb_func_end BlenderDebug_CalculatePokeblock
 
-	thumb_func_start sub_0808183C
-sub_0808183C: @ 0x0808183C
+	thumb_func_start Debug_SetStageVars
+Debug_SetStageVars: @ 0x0808183C
 	push {r4, r5, r6, lr}
 	ldr r0, _0808185C
 	ldr r0, [r0]
@@ -4903,7 +4903,7 @@ _080818A8:
 _080818B6:
 	lsls r0, r2, #0x10
 	asrs r0, r0, #0x10
-	bl sub_080815E4
+	bl Debug_SetGameTimeStage
 	movs r2, #0
 	cmp r4, #0x40
 	bhi _08081998
@@ -5019,17 +5019,17 @@ _08081990:
 _08081998:
 	lsls r0, r2, #0x10
 	asrs r0, r0, #0x10
-	bl sub_080815CC
+	bl Debug_SetMaxRPMStage
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080819A8: .4byte 0x00000257
 _080819AC: .4byte 0x0000FFF6
-	thumb_func_end sub_0808183C
+	thumb_func_end Debug_SetStageVars
 
-	thumb_func_start sub_080819B0
-sub_080819B0: @ 0x080819B0
+	thumb_func_start SendContinuePromptResponse
+SendContinuePromptResponse: @ 0x080819B0
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, _080819CC
@@ -5055,7 +5055,7 @@ _080819D6:
 	bx r0
 	.align 2, 0
 _080819E0: .4byte 0x00002FFF
-	thumb_func_end sub_080819B0
+	thumb_func_end SendContinuePromptResponse
 
 	thumb_func_start CB2_HandleBlenderEndGame
 CB2_HandleBlenderEndGame: @ 0x080819E4
@@ -5068,7 +5068,7 @@ CB2_HandleBlenderEndGame: @ 0x080819E4
 	ldrb r0, [r0]
 	cmp r0, #2
 	bhi _080819FA
-	bl sub_08082744
+	bl UpdateBlenderCenter
 _080819FA:
 	bl GetMultiplayerId
 	ldr r0, [r4]
@@ -5443,7 +5443,7 @@ _08081D00:
 	movs r1, #1
 	movs r2, #1
 	movs r3, #0xd
-	bl sub_08198D44
+	bl CreateYesNoMenuInTopLeft
 	ldr r1, [r4]
 	b _08081E78
 	.align 2, 0
@@ -5538,7 +5538,7 @@ _08081DC8: .4byte 0x02031F44
 _08081DCC:
 	ldr r6, _08081DFC
 	adds r0, r6, #0
-	bl sub_080819B0
+	bl SendContinuePromptResponse
 	ldr r4, _08081E00
 	ldr r2, [r4]
 	adds r0, r2, #0
@@ -5653,13 +5653,13 @@ _08081E88:
 _08081EB8:
 	strb r1, [r0]
 _08081EBA:
-	bl sub_08082D28
+	bl RestoreBgCoords
 	ldr r4, _08081F08
 	ldr r0, [r4]
 	adds r0, #0x4c
 	ldrh r0, [r0]
-	bl sub_08082C4C
-	bl sub_080824F0
+	bl UpdateRPM
+	bl ProcessLinkPlayerCmds
 	ldr r1, [r4]
 	movs r2, #0x8e
 	lsls r2, r2, #1
@@ -6161,7 +6161,7 @@ _080822E2:
 	ldr r0, _08082338
 	bl SetMainCallback2
 _080822F8:
-	bl sub_080824F0
+	bl ProcessLinkPlayerCmds
 	ldr r0, _0808233C
 	ldr r1, [r0]
 	movs r2, #0x8e
@@ -6356,7 +6356,7 @@ _08082492:
 	movs r0, #0
 	str r0, [r4]
 _080824AE:
-	bl sub_080824F0
+	bl ProcessLinkPlayerCmds
 	ldr r0, _080824EC
 	ldr r1, [r0]
 	movs r2, #0x8e
@@ -6383,8 +6383,8 @@ _080824E8: .4byte 0x08085B35
 _080824EC: .4byte 0x02031F44
 	thumb_func_end CB2_HandlePlayerPlayAgainChoice
 
-	thumb_func_start sub_080824F0
-sub_080824F0: @ 0x080824F0
+	thumb_func_start ProcessLinkPlayerCmds
+ProcessLinkPlayerCmds: @ 0x080824F0
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _08082528
 	ldrb r0, [r0]
@@ -6397,7 +6397,7 @@ _080824FC:
 	ldr r1, _08082530
 	movs r2, #0xbc
 	lsls r2, r2, #6
-	bl sub_08080ECC
+	bl CheckRecvCmdMatches
 	cmp r0, #0
 	beq _08082582
 	ldrh r1, [r4, #2]
@@ -6491,7 +6491,7 @@ _080825B8:
 	ldr r1, _080825E8
 	movs r2, #0xbc
 	lsls r2, r2, #6
-	bl sub_08080ECC
+	bl CheckRecvCmdMatches
 	cmp r0, #0
 	beq _0808260A
 	adds r0, r6, #2
@@ -6589,7 +6589,7 @@ _0808266A:
 _08082686:
 	ldr r4, _080826A4
 	adds r0, r4, #0
-	bl sub_080819B0
+	bl SendContinuePromptResponse
 	bl GetLinkPlayerCount
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -6620,10 +6620,10 @@ _080826C0:
 	.align 2, 0
 _080826C8: .4byte 0x00001111
 _080826CC: .4byte 0x02031F44
-	thumb_func_end sub_080824F0
+	thumb_func_end ProcessLinkPlayerCmds
 
-	thumb_func_start sub_080826D0
-sub_080826D0: @ 0x080826D0
+	thumb_func_start DrawBlenderCenter
+DrawBlenderCenter: @ 0x080826D0
 	push {r4, lr}
 	sub sp, #0x14
 	movs r1, #0xf0
@@ -6673,7 +6673,7 @@ sub_080826D0: @ 0x080826D0
 	bx r0
 	.align 2, 0
 _08082730: .4byte 0x02031F44
-	thumb_func_end sub_080826D0
+	thumb_func_end DrawBlenderCenter
 
 	thumb_func_start GetBlenderArrowPosition
 GetBlenderArrowPosition: @ 0x08082734
@@ -6686,8 +6686,8 @@ GetBlenderArrowPosition: @ 0x08082734
 _08082740: .4byte 0x02031F44
 	thumb_func_end GetBlenderArrowPosition
 
-	thumb_func_start sub_08082744
-sub_08082744: @ 0x08082744
+	thumb_func_start UpdateBlenderCenter
+UpdateBlenderCenter: @ 0x08082744
 	push {r4, lr}
 	movs r1, #0
 	ldr r4, _0808279C
@@ -6728,7 +6728,7 @@ _08082758:
 	movs r1, #0xa0
 	lsls r1, r1, #1
 	adds r0, r3, r1
-	bl sub_080826D0
+	bl DrawBlenderCenter
 	b _08082806
 	.align 2, 0
 _0808279C: .4byte 0x030031C4
@@ -6759,7 +6759,7 @@ _080827AC:
 	movs r1, #0xa0
 	lsls r1, r1, #1
 	adds r0, r2, r1
-	bl sub_080826D0
+	bl DrawBlenderCenter
 	b _08082806
 	.align 2, 0
 _080827E0: .4byte 0x03003130
@@ -6778,14 +6778,14 @@ _080827E8:
 	movs r4, #0xa0
 	lsls r4, r4, #1
 	adds r0, r1, r4
-	bl sub_080826D0
+	bl DrawBlenderCenter
 _08082806:
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _0808280C: .4byte 0x02031F44
-	thumb_func_end sub_08082744
+	thumb_func_end UpdateBlenderCenter
 
 	thumb_func_start BerryBlender_SetBackgroundsPos
 BerryBlender_SetBackgroundsPos: @ 0x08082810
@@ -6822,8 +6822,8 @@ BerryBlender_SetBackgroundsPos: @ 0x08082810
 _08082854: .4byte 0x02031F44
 	thumb_func_end BerryBlender_SetBackgroundsPos
 
-	thumb_func_start sub_08082858
-sub_08082858: @ 0x08082858
+	thumb_func_start SpriteCB_Particle
+SpriteCB_Particle: @ 0x08082858
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x2e]
@@ -6862,10 +6862,10 @@ _08082884:
 _0808289C:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08082858
+	thumb_func_end SpriteCB_Particle
 
-	thumb_func_start sub_080828A0
-sub_080828A0: @ 0x080828A0
+	thumb_func_start CreateParticleSprites
+CreateParticleSprites: @ 0x080828A0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6972,10 +6972,10 @@ _08082974: .4byte 0x02031F44
 _08082978: .4byte gBerryBlenderData_0830FAD0
 _0808297C: .4byte 0x020205C8
 _08082980: .4byte 0x08082859
-	thumb_func_end sub_080828A0
+	thumb_func_end CreateParticleSprites
 
-	thumb_func_start sub_08082984
-sub_08082984: @ 0x08082984
+	thumb_func_start SpriteCB_ScoreSymbol
+SpriteCB_ScoreSymbol: @ 0x08082984
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -7001,10 +7001,10 @@ _080829B0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08082984
+	thumb_func_end SpriteCB_ScoreSymbol
 
-	thumb_func_start sub_080829B8
-sub_080829B8: @ 0x080829B8
+	thumb_func_start SpriteCB_ScoreSymbolBest
+SpriteCB_ScoreSymbolBest: @ 0x080829B8
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x2e]
@@ -7038,7 +7038,7 @@ _080829F0:
 	bx r0
 	.align 2, 0
 _080829F4: .4byte 0x0000FFF4
-	thumb_func_end sub_080829B8
+	thumb_func_end SpriteCB_ScoreSymbolBest
 
 	thumb_func_start Blender_SetParticipantBerryData
 Blender_SetParticipantBerryData: @ 0x080829F8
@@ -7068,8 +7068,8 @@ Blender_SetParticipantBerryData: @ 0x080829F8
 _08082A28: .4byte 0x02031F44
 	thumb_func_end Blender_SetParticipantBerryData
 
-	thumb_func_start sub_08082A2C
-sub_08082A2C: @ 0x08082A2C
+	thumb_func_start SpriteCB_CountdownNumber
+SpriteCB_CountdownNumber: @ 0x08082A2C
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -7159,10 +7159,10 @@ _08082ACE:
 	bx r0
 	.align 2, 0
 _08082AD8: .4byte 0x0000FFF0
-	thumb_func_end sub_08082A2C
+	thumb_func_end SpriteCB_CountdownNumber
 
-	thumb_func_start sub_08082ADC
-sub_08082ADC: @ 0x08082ADC
+	thumb_func_start SpriteCB_Start
+SpriteCB_Start: @ 0x08082ADC
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -7229,10 +7229,10 @@ _08082B4C:
 	bx r0
 	.align 2, 0
 _08082B58: .4byte 0x02031F44
-	thumb_func_end sub_08082ADC
+	thumb_func_end SpriteCB_Start
 
-	thumb_func_start sub_08082B5C
-sub_08082B5C: @ 0x08082B5C
+	thumb_func_start TryUpdateProgressBar
+TryUpdateProgressBar: @ 0x08082B5C
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -7250,16 +7250,16 @@ sub_08082B5C: @ 0x08082B5C
 	strh r0, [r1]
 	ldrh r0, [r1]
 	adds r1, r3, #0
-	bl sub_08082B8C
+	bl UpdateProgressBar
 _08082B82:
 	pop {r0}
 	bx r0
 	.align 2, 0
 _08082B88: .4byte 0x02031F44
-	thumb_func_end sub_08082B5C
+	thumb_func_end TryUpdateProgressBar
 
-	thumb_func_start sub_08082B8C
-sub_08082B8C: @ 0x08082B8C
+	thumb_func_start UpdateProgressBar
+UpdateProgressBar: @ 0x08082B8C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsls r1, r1, #0x10
@@ -7343,10 +7343,10 @@ _08082C1C: .4byte 0x06006000
 _08082C20: .4byte 0x000080E9
 _08082C24: .4byte 0xFFFF80E1
 _08082C28: .4byte 0x000080E1
-	thumb_func_end sub_08082B8C
+	thumb_func_end UpdateProgressBar
 
-	thumb_func_start sub_08082C2C
-sub_08082C2C: @ 0x08082C2C
+	thumb_func_start ArrowSpeedToRPM
+ArrowSpeedToRPM: @ 0x08082C2C
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -7363,15 +7363,15 @@ _08082C3E:
 	.align 2, 0
 _08082C44: .4byte 0x00057E40
 _08082C48: .4byte 0x0000FFFF
-	thumb_func_end sub_08082C2C
+	thumb_func_end ArrowSpeedToRPM
 
-	thumb_func_start sub_08082C4C
-sub_08082C4C: @ 0x08082C4C
+	thumb_func_start UpdateRPM
+UpdateRPM: @ 0x08082C4C
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_08082C2C
+	bl ArrowSpeedToRPM
 	adds r5, r0, #0
 	ldr r0, _08082CCC
 	ldr r0, [r0]
@@ -7434,10 +7434,10 @@ _08082C6C:
 _08082CCC: .4byte 0x02031F44
 _08082CD0: .4byte 0x06006458
 _08082CD4: .4byte 0x00008072
-	thumb_func_end sub_08082C4C
+	thumb_func_end UpdateRPM
 
-	thumb_func_start sub_08082CD8
-sub_08082CD8: @ 0x08082CD8
+	thumb_func_start ShakeBgCoordForHit
+ShakeBgCoordForHit: @ 0x08082CD8
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	lsls r4, r1, #0x10
@@ -7459,10 +7459,10 @@ _08082CFC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08082CD8
+	thumb_func_end ShakeBgCoordForHit
 
-	thumb_func_start sub_08082D04
-sub_08082D04: @ 0x08082D04
+	thumb_func_start RestoreBgCoord
+RestoreBgCoord: @ 0x08082D04
 	push {lr}
 	adds r1, r0, #0
 	ldrh r2, [r1]
@@ -7483,31 +7483,31 @@ _08082D16:
 _08082D24:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08082D04
+	thumb_func_end RestoreBgCoord
 
-	thumb_func_start sub_08082D28
-sub_08082D28: @ 0x08082D28
+	thumb_func_start RestoreBgCoords
+RestoreBgCoords: @ 0x08082D28
 	push {r4, lr}
 	ldr r4, _08082D4C
 	ldr r0, [r4]
 	movs r1, #0x8e
 	lsls r1, r1, #1
 	adds r0, r0, r1
-	bl sub_08082D04
+	bl RestoreBgCoord
 	ldr r0, [r4]
 	movs r1, #0x8f
 	lsls r1, r1, #1
 	adds r0, r0, r1
-	bl sub_08082D04
+	bl RestoreBgCoord
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _08082D4C: .4byte 0x02031F44
-	thumb_func_end sub_08082D28
+	thumb_func_end RestoreBgCoords
 
-	thumb_func_start sub_08082D50
-sub_08082D50: @ 0x08082D50
+	thumb_func_start BlenderLandShakeBgCoord
+BlenderLandShakeBgCoord: @ 0x08082D50
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
@@ -7549,10 +7549,10 @@ _08082D94:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08082D50
+	thumb_func_end BlenderLandShakeBgCoord
 
-	thumb_func_start sub_08082D9C
-sub_08082D9C: @ 0x08082D9C
+	thumb_func_start UpdateBlenderLandScreenShake
+UpdateBlenderLandScreenShake: @ 0x08082D9C
 	push {r4, r5, lr}
 	ldr r5, _08082DF4
 	ldr r2, [r5]
@@ -7580,14 +7580,14 @@ _08082DBC:
 	adds r0, r0, r2
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
-	bl sub_08082D50
+	bl BlenderLandShakeBgCoord
 	ldr r1, [r5]
 	movs r3, #0x8f
 	lsls r3, r3, #1
 	adds r0, r1, r3
 	adds r1, r1, r4
 	ldrh r1, [r1]
-	bl sub_08082D50
+	bl BlenderLandShakeBgCoord
 	ldr r2, [r5]
 	adds r0, r2, r4
 	ldr r0, [r0]
@@ -7613,10 +7613,10 @@ _08082E0C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08082D9C
+	thumb_func_end UpdateBlenderLandScreenShake
 
-	thumb_func_start sub_08082E14
-sub_08082E14: @ 0x08082E14
+	thumb_func_start SpriteCB_PlayerArrow
+SpriteCB_PlayerArrow: @ 0x08082E14
 	ldr r1, _08082E30
 	ldr r2, [r1]
 	movs r3, #0x8e
@@ -7633,7 +7633,7 @@ sub_08082E14: @ 0x08082E14
 	bx lr
 	.align 2, 0
 _08082E30: .4byte 0x02031F44
-	thumb_func_end sub_08082E14
+	thumb_func_end SpriteCB_PlayerArrow
 
 	thumb_func_start TryUpdateBerryBlenderRecord
 TryUpdateBerryBlenderRecord: @ 0x08082E34
@@ -8076,7 +8076,7 @@ _080831DE:
 	lsrs r6, r0, #0x10
 	cmp r6, #3
 	bls _080831AA
-	bl sub_0808183C
+	bl Debug_SetStageVars
 	ldr r4, _08083250
 	ldr r3, [r4]
 	movs r1, #0xac
@@ -8104,7 +8104,7 @@ _080831DE:
 	ldr r0, _08083254
 	movs r1, #6
 	bl CreateTask
-	bl sub_080EF7F0
+	bl IncrementDailyBerryBlender
 	ldr r0, _08083258
 	ldrh r0, [r0]
 	movs r1, #1

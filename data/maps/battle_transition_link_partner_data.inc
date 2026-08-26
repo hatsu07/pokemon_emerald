@@ -493,12 +493,12 @@ gBattleTransitionData_085A863C: @ 0x085A863C
 gBattleTransitionPokeballsTrailYStarts: @ 0x085A863C
 	@ starting y offsets for Phase2_PokeballsTrail_Func2
 	.2byte 0x0000, 0x0020, 0x0040, 0x0012, 0x0030
-	@ pret/pokeemerald-jp direct xref for 0x085A8646: battle_transition.s: sub_081471FC
+	@ pret/pokeemerald-jp direct xref for 0x085A8646: battle_transition.s: SpriteCB_FldEffPokeballTrail
 	.globl gBattleTransitionData_085A8646
 gBattleTransitionData_085A8646: @ 0x085A8646
 	@ analyzed canonical ROM range 0x085A8646-0x085A864B
 gBattleTransitionPokeballFieldEffectDeltas: @ 0x085A8646
-	@ signed movement deltas used by sub_081471FC
+	@ signed movement deltas used by SpriteCB_FldEffPokeballTrail
 	.byte 0x08, 0x00, 0xF8, 0xFF, 0x00, 0x00
 	.4byte Phase2_Clockwise_BlackFade_Func1
 	.4byte Phase2_Clockwise_BlackFade_Func2
@@ -545,23 +545,23 @@ gBattleTransitionMugshotSpriteOffsetValues: @ 0x085A86BE
 	@ sprite position offsets used while creating the mugshot opponent/player sprites
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0xFFFC, 0x0004, 0x0000, 0x0005
 	.2byte 0xFFF8, 0x0007, 0x0000
-	.4byte sub_08148468
-	.4byte sub_0814846C
-	.4byte sub_081484B8
-	.4byte sub_081484EC
-	.4byte sub_08148468
-	.4byte sub_08148518
-	.4byte sub_08148468
+	.4byte MugshotTrainerPic_Pause
+	.4byte MugshotTrainerPic_Init
+	.4byte MugshotTrainerPic_Slide
+	.4byte MugshotTrainerPic_SlideSlow
+	.4byte MugshotTrainerPic_Pause
+	.4byte MugshotTrainerPic_SlideOffscreen
+	.4byte MugshotTrainerPic_Pause
 	.globl gText_Rom_5A86F0
 gText_Rom_5A86F0: @ 0x085A86F0
 	@ Decoded text from ROM range: offset=0x5A86F0, size=0x4
 	.string "し　ä{EOS}"
-	@ pret/pokeemerald-jp direct xref for 0x085A86F4: battle_transition.s: sub_0814846C
+	@ pret/pokeemerald-jp direct xref for 0x085A86F4: battle_transition.s: MugshotTrainerPic_Init
 	.globl gBattleTransitionData_085A86F4
 gBattleTransitionData_085A86F4: @ 0x085A86F4
 	@ analyzed canonical ROM range 0x085A86F4-0x085A86F7
 gBattleTransitionMugshotSpriteVelocityPairs: @ 0x085A86F4
-	@ signed velocity pair table used by sub_0814846C
+	@ signed velocity pair table used by MugshotTrainerPic_Init
 	.byte 0xFF, 0xFF, 0x01, 0x00
 	.4byte Phase2_Slice_Func1
 	.4byte Phase2_Slice_Func2
@@ -708,7 +708,7 @@ gBattleTransitionPokeballFieldEffectResources: @ 0x085A8918
 	.4byte gBattleTransitionMagmaPhaseData + 0x18 @ +0x8
 	.4byte gBattleTransitionMagmaPhaseData + 0x8 @ +0xC
 	.4byte gBattleTransitionMagmaPhaseData + 0x3C @ +0x10
-	.4byte sub_081471FC @ +0x14
+	.4byte SpriteCB_FldEffPokeballTrail @ +0x14
 	.4byte 0xC0000000 @ +0x18
 	.4byte 0 @ +0x1C
 	.4byte gBattleTransitionMugshotTiles_Continuation + 0xF3 @ +0x20
@@ -723,13 +723,13 @@ gBattleTransitionPokeballFieldEffectResources: @ 0x085A8918
 	.4byte gBattleTransitionPokeballFieldEffectResources + 0x38 @ +0x44
 	.4byte gBattleTransitionPokeballFieldEffectResources + 0x20 @ +0x48
 	.4byte gDummySpriteAffineAnimTable @ +0x4C
-	.4byte sub_08148440 @ +0x50
+	.4byte SpriteCB_MugshotTrainerPic @ +0x50
 	.4byte 0x100AFFFF @ +0x54
 	.4byte gBattleTransitionPokeballFieldEffectResources + 0x18 @ +0x58
 	.4byte gBattleTransitionPokeballFieldEffectResources + 0x38 @ +0x5C
 	.4byte gBattleTransitionPokeballFieldEffectResources + 0x28 @ +0x60
 	.4byte gDummySpriteAffineAnimTable @ +0x64
-	.4byte sub_08148440 @ +0x68
+	.4byte SpriteCB_MugshotTrainerPic @ +0x68
 	@ pret/pokeemerald-jp direct xref for 0x085A8984: battle_transition.s: Phase2_BigPokeball_Func1, Phase2_GridSquares_Func1, Phase2_PokeballsTrail_Func1, Phase2_RectangularSpiral_Func1
 	.globl gBattleTransitionData_085A8984
 gBattleTransitionData_085A8984: @ 0x085A8984

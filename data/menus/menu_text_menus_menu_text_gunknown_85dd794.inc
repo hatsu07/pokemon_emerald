@@ -9,7 +9,7 @@
 	.4byte InitArenaChallenge
 	.4byte GetArenaData
 	.4byte SetArenaData
-	.4byte sub_081A56B4
+	.4byte SaveArenaChallenge
 	.4byte SetArenaRewardItem
 	.4byte GiveArenaRewardItem
 	.4byte BufferArenaOpponentName
@@ -49,9 +49,9 @@ sPointerTable_085DD93C:
 	.4byte InitFactoryChallenge
 	.4byte GetBattleFactoryData
 	.4byte SetBattleFactoryData
-	.4byte sub_081A5ED4
+	.4byte SaveFactoryChallenge
 	.4byte SwapRentalMons
-	.4byte nullsub_123
+	.4byte FactoryDummy2
 	.4byte SelectInitialRentalMons
 	.4byte sub_081A5F30
 	.4byte SetPerformedRentalSwap

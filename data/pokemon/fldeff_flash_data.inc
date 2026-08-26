@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x08592214: fldeff_flash.s: GetMapPairFadeFromType, GetMapPairFadeToType, sub_08137374
+	@ pret/pokeemerald-jp direct xref for 0x08592214: fldeff_flash.s: GetMapPairFadeFromType, GetMapPairFadeToType, TryDoMapTransition
 	.globl gFldeffFlashData_08592214
 gFldeffFlashData_08592214: @ 0x08592214
 	@ analyzed canonical ROM range 0x08592214-0x0859229B

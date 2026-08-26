@@ -354,7 +354,7 @@ _0818E920: .4byte 0x02037290
 _0818E924: .4byte 0x03005AF0
 _0818E928: .4byte 0x00000D08
 _0818E92C:
-	bl sub_081B81F8
+	bl ClearSelectedPartyOrder
 	ldr r2, _0818E948
 	ldr r0, _0818E94C
 	ldr r0, [r0]
@@ -927,7 +927,7 @@ _0818EDE0:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0
-	bl sub_0816245C
+	bl GetRandomScaledFrontierTrainerId
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
 	movs r5, #1
@@ -997,7 +997,7 @@ _0818EE88:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0
-	bl sub_0816245C
+	bl GetRandomScaledFrontierTrainerId
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
 	movs r5, #1
@@ -2303,30 +2303,30 @@ GetDomeTrainerMonCountInBits: @ 0x0818F8D4
 	beq _0818F8FE
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0818F918
+	bl SelectOpponentMons_Good
 	cmp r0, #0
 	bne _0818F912
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_0818FA14
+	bl SelectOpponentMons_Bad
 	b _0818F912
 _0818F8FE:
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_0818FA14
+	bl SelectOpponentMons_Bad
 	cmp r0, #0
 	bne _0818F912
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_0818F918
+	bl SelectOpponentMons_Good
 _0818F912:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 	thumb_func_end GetDomeTrainerMonCountInBits
 
-	thumb_func_start sub_0818F918
-sub_0818F918: @ 0x0818F918
+	thumb_func_start SelectOpponentMons_Good
+SelectOpponentMons_Good: @ 0x0818F918
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2436,7 +2436,7 @@ _0818F9BC:
 	ble _0818F93A
 	mov r0, sp
 	ldr r1, [sp, #0xc]
-	bl sub_0818FB10
+	bl SelectOpponentMonsFromParty
 	add sp, #0x1c
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -2449,10 +2449,10 @@ _0818F9BC:
 _0818FA08: .4byte 0x00000D64
 _0818FA0C: .4byte 0x0203B958
 _0818FA10: .4byte 0x02024190
-	thumb_func_end sub_0818F918
+	thumb_func_end SelectOpponentMons_Good
 
-	thumb_func_start sub_0818FA14
-sub_0818FA14: @ 0x0818FA14
+	thumb_func_start SelectOpponentMons_Bad
+SelectOpponentMons_Bad: @ 0x0818FA14
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2562,7 +2562,7 @@ _0818FAB8:
 	ble _0818FA36
 	mov r0, sp
 	ldr r1, [sp, #0xc]
-	bl sub_0818FB10
+	bl SelectOpponentMonsFromParty
 	add sp, #0x1c
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -2575,10 +2575,10 @@ _0818FAB8:
 _0818FB04: .4byte 0x00000D64
 _0818FB08: .4byte 0x0203B958
 _0818FB0C: .4byte 0x02024190
-	thumb_func_end sub_0818FA14
+	thumb_func_end SelectOpponentMons_Bad
 
-	thumb_func_start sub_0818FB10
-sub_0818FB10: @ 0x0818FB10
+	thumb_func_start SelectOpponentMonsFromParty
+SelectOpponentMonsFromParty: @ 0x0818FB10
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2722,7 +2722,7 @@ _0818FC06:
 	bx r1
 	.align 2, 0
 _0818FC18: .4byte 0x082FACB4
-	thumb_func_end sub_0818FB10
+	thumb_func_end SelectOpponentMonsFromParty
 
 	thumb_func_start GetTypeEffectivenessPoints
 GetTypeEffectivenessPoints: @ 0x0818FC1C
@@ -3182,8 +3182,8 @@ SetDomeOpponentGraphicsId: @ 0x0818FF40
 _0818FF50: .4byte 0x0203886A
 	thumb_func_end SetDomeOpponentGraphicsId
 
-	thumb_func_start sub_0818FF54
-sub_0818FF54: @ 0x0818FF54
+	thumb_func_start SaveDomeChallenge
+SaveDomeChallenge: @ 0x0818FF54
 	push {r4, lr}
 	ldr r4, _0818FF88
 	ldr r0, [r4]
@@ -3212,7 +3212,7 @@ _0818FF88: .4byte 0x03005AF0
 _0818FF8C: .4byte 0x02037282
 _0818FF90: .4byte 0x00000CA8
 _0818FF94: .4byte 0x00000CA9
-	thumb_func_end sub_0818FF54
+	thumb_func_end SaveDomeChallenge
 
 	thumb_func_start UpdateDomeStreaks
 UpdateDomeStreaks: @ 0x0818FF98
@@ -4222,8 +4222,8 @@ _08190790:
 _08190798: .4byte 0x0203CA44
 	thumb_func_end SpriteCb_MonIconCardScrollRight
 
-	thumb_func_start sub_0819079C
-sub_0819079C: @ 0x0819079C
+	thumb_func_start SpriteCB_HorizontalScrollArrow
+SpriteCB_HorizontalScrollArrow: @ 0x0819079C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4376,10 +4376,10 @@ _081908B8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0819079C
+	thumb_func_end SpriteCB_HorizontalScrollArrow
 
-	thumb_func_start sub_081908C8
-sub_081908C8: @ 0x081908C8
+	thumb_func_start SpriteCB_VerticalScrollArrow
+SpriteCB_VerticalScrollArrow: @ 0x081908C8
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #0x2e
@@ -4434,10 +4434,10 @@ _0819092A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081908C8
+	thumb_func_end SpriteCB_VerticalScrollArrow
 
-	thumb_func_start sub_08190930
-sub_08190930: @ 0x08190930
+	thumb_func_start Task_HandleInfoCardInput
+Task_HandleInfoCardInput: @ 0x08190930
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4534,7 +4534,7 @@ _081909FC: .4byte 0x02037C74
 _08190A00: .4byte 0x03005B60
 _08190A04:
 	mov r0, r8
-	bl sub_08191E78
+	bl Task_GetInfoCardInput
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	cmp r6, #8
@@ -7020,10 +7020,10 @@ _08191E5E:
 	.align 2, 0
 _08191E70: .4byte 0x08193E01
 _08191E74: .4byte 0x03005B60
-	thumb_func_end sub_08190930
+	thumb_func_end Task_HandleInfoCardInput
 
-	thumb_func_start sub_08191E78
-sub_08191E78: @ 0x08191E78
+	thumb_func_start Task_GetInfoCardInput
+Task_GetInfoCardInput: @ 0x08191E78
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7388,7 +7388,7 @@ _08192128:
 	bx r1
 	.align 2, 0
 _08192138: .4byte 0x03005B60
-	thumb_func_end sub_08191E78
+	thumb_func_end Task_GetInfoCardInput
 
 	thumb_func_start DisplayTrainerInfoOnCard
 DisplayTrainerInfoOnCard: @ 0x0819213C
@@ -9901,8 +9901,8 @@ _08193534: .4byte 0x03005B60
 _08193538: .4byte 0x08194755
 	thumb_func_end ShowPreviousDomeResultsTourneyTree
 
-	thumb_func_start sub_0819353C
-sub_0819353C: @ 0x0819353C
+	thumb_func_start Task_HandleTourneyTreeInput
+Task_HandleTourneyTreeInput: @ 0x0819353C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -10195,7 +10195,7 @@ _081937AC: .4byte 0x02037C74
 _081937B0: .4byte 0x0203CA48
 _081937B4: .4byte 0x08085B35
 _081937B8: .4byte 0x03005B60
-	thumb_func_end sub_0819353C
+	thumb_func_end Task_HandleTourneyTreeInput
 
 	thumb_func_start UpdateTourneyTreeCursor
 UpdateTourneyTreeCursor: @ 0x081937BC

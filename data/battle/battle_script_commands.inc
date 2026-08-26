@@ -390,13 +390,13 @@ sMoveEffectBS_Ptrs:
 sUnusedWinTemplate: @ 0x082ECC44
 	.byte 0, 1, 3, 7, 15, 31; .2byte 0x003F
 
-	@ pret/pokeemerald-jp direct xref for 0x082ECC4C: battle_script_commands.s: sub_0804ED94
+	@ pret/pokeemerald-jp direct xref for 0x082ECC4C: battle_script_commands.s: InitLevelUpBanner
 	.globl gBattleScriptCommandsData_082ECC4C
 gBattleScriptCommandsData_082ECC4C: @ 0x082ECC4C
 sLevelUpBanner_Pal:
 	.incbin "build/graphics/battle_interface/level_up_banner.gbapal"
 
-	@ pret/pokeemerald-jp direct xref for 0x082ECC6C: battle_script_commands.s: sub_0804ED94
+	@ pret/pokeemerald-jp direct xref for 0x082ECC6C: battle_script_commands.s: InitLevelUpBanner
 	.globl gBattleScriptCommandsData_082ECC6C
 gBattleScriptCommandsData_082ECC6C: @ 0x082ECC6C
 sLevelUpBanner_Gfx:

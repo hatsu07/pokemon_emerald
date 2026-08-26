@@ -270,8 +270,8 @@ _0812A718: .4byte 0x0812A75D
 _0812A71C: .4byte 0x03005B60
 	thumb_func_end PlaySlotMachine_Internal
 
-	thumb_func_start sub_0812A720
-sub_0812A720: @ 0x0812A720
+	thumb_func_start SlotMachine_InitFromTask
+SlotMachine_InitFromTask: @ 0x0812A720
 	push {lr}
 	ldr r0, _0812A750
 	bl FindTaskIdByFunc
@@ -297,7 +297,7 @@ sub_0812A720: @ 0x0812A720
 _0812A750: .4byte 0x0812A75D
 _0812A754: .4byte 0x03005B60
 _0812A758: .4byte 0x0203A800
-	thumb_func_end sub_0812A720
+	thumb_func_end SlotMachine_InitFromTask
 
 	thumb_func_start SlotMachineDummyTask
 SlotMachineDummyTask: @ 0x0812A75C
@@ -485,7 +485,7 @@ SlotMachineSetup_0_1: @ 0x0812A8D4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
-	bl sub_0812A720
+	bl SlotMachine_InitFromTask
 	ldr r5, _0812A9B4
 	ldr r0, [r5]
 	movs r4, #0
@@ -687,10 +687,10 @@ SlotMachineSetup_5_0: @ 0x0812AA58
 	thumb_func_start SlotMachineSetup_10_0
 SlotMachineSetup_10_0: @ 0x0812AA88
 	push {lr}
-	bl sub_0812E0F4
-	bl sub_0812E1D8
-	bl sub_0812CF04
-	bl sub_0812E310
+	bl CreateReelSymbolSprites
+	bl CreateCreditPayoutNumberSprites
+	bl CreateInvisibleFlashMatchLineSprites
+	bl CreateReelBackgroundSprite
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -1114,7 +1114,7 @@ SlotAction9: @ 0x0812AD90
 	bl ReelTasks_SetUnkTaskData
 	movs r0, #2
 	bl ReelTasks_SetUnkTaskData
-	bl sub_080EF784
+	bl IncrementDailySlotsUses
 	movs r0, #0
 	strh r0, [r4, #8]
 	ldr r4, _0812ADD0
@@ -1219,7 +1219,7 @@ SlotAction_AwaitReelStop: @ 0x0812AE5C
 	ldr r4, _0812AE94
 	ldr r0, [r4]
 	ldrb r0, [r0, #0x18]
-	bl sub_0812BEEC
+	bl StopSlotReel
 	ldr r0, [r4]
 	ldrb r0, [r0, #0x18]
 	bl sub_0812CD50
@@ -1576,11 +1576,11 @@ _0812B114: .4byte 0x0203A800
 SlotAction_Loop: @ 0x0812B118
 	push {lr}
 	movs r0, #0
-	bl sub_0812CEC8
+	bl DarkenBetTiles
 	movs r0, #1
-	bl sub_0812CEC8
+	bl DarkenBetTiles
 	movs r0, #2
-	bl sub_0812CEC8
+	bl DarkenBetTiles
 	ldr r0, _0812B13C
 	ldr r1, [r0]
 	movs r0, #2
@@ -1672,11 +1672,11 @@ SlotAction_SeeIfPlayerQuits: @ 0x0812B1C0
 	movs r1, #1
 	bl DrawDialogueFrame
 	movs r0, #0
-	bl sub_0812CEC8
+	bl DarkenBetTiles
 	movs r0, #1
-	bl sub_0812CEC8
+	bl DarkenBetTiles
 	movs r0, #2
-	bl sub_0812CEC8
+	bl DarkenBetTiles
 	ldr r0, _0812B1F8
 	ldr r1, [r0]
 	ldrh r0, [r1, #0x12]
@@ -2558,7 +2558,7 @@ CheckMatch_CenterRow: @ 0x0812B86C
 	orrs r0, r1
 	strh r0, [r2, #8]
 	movs r0, #0
-	bl sub_0812CF44
+	bl FlashMatchLine
 _0812B8CC:
 	pop {r4, r5}
 	pop {r0}
@@ -2614,7 +2614,7 @@ _0812B91C:
 	orrs r0, r1
 	strh r0, [r2, #8]
 	movs r0, #1
-	bl sub_0812CF44
+	bl FlashMatchLine
 _0812B940:
 	movs r0, #0
 	movs r1, #3
@@ -2658,7 +2658,7 @@ _0812B97A:
 	orrs r0, r1
 	strh r0, [r2, #8]
 	movs r0, #2
-	bl sub_0812CF44
+	bl FlashMatchLine
 _0812B99E:
 	pop {r4, r5}
 	pop {r0}
@@ -2713,7 +2713,7 @@ CheckMatch_Diagonals: @ 0x0812B9B0
 	strh r0, [r2, #8]
 _0812BA08:
 	movs r0, #3
-	bl sub_0812CF44
+	bl FlashMatchLine
 _0812BA0E:
 	movs r0, #0
 	movs r1, #3
@@ -2756,7 +2756,7 @@ _0812BA0E:
 	strh r0, [r2, #8]
 _0812BA64:
 	movs r0, #4
-	bl sub_0812CF44
+	bl FlashMatchLine
 _0812BA6A:
 	pop {r4, r5}
 	pop {r0}
@@ -2888,7 +2888,7 @@ _0812BB40: .4byte 0x03005B60
 AwardPayoutAction0: @ 0x0812BB44
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_0812CF7C
+	bl IsMatchLineDoneFlashingBeforePayout
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0812BB70
@@ -3013,7 +3013,7 @@ _0812BC2C: .4byte 0x0000270F
 	thumb_func_start AwardPayoutAction_FreeTask
 AwardPayoutAction_FreeTask: @ 0x0812BC30
 	push {lr}
-	bl sub_0812CFC8
+	bl TryStopMatchLinesFlashing
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0812BC4A
@@ -3381,8 +3381,8 @@ _0812BEE4: .4byte 0x03005B60
 _0812BEE8: .4byte 0x0203A800
 	thumb_func_end ReelTasks_SetUnkTaskData
 
-	thumb_func_start sub_0812BEEC
-sub_0812BEEC: @ 0x0812BEEC
+	thumb_func_start StopSlotReel
+StopSlotReel: @ 0x0812BEEC
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _0812BF0C
@@ -3401,7 +3401,7 @@ sub_0812BEEC: @ 0x0812BEEC
 	.align 2, 0
 _0812BF0C: .4byte 0x03005B60
 _0812BF10: .4byte 0x0203A800
-	thumb_func_end sub_0812BEEC
+	thumb_func_end StopSlotReel
 
 	thumb_func_start IsSlotReelMoving
 IsSlotReelMoving: @ 0x0812BF14
@@ -5536,8 +5536,8 @@ _0812CE5C: .4byte sLitMatchLinePalTable
 _0812CE60: .4byte sMatchLinePalOffsets
 	thumb_func_end LoadLitTile
 
-	thumb_func_start sub_0812CE64
-sub_0812CE64: @ 0x0812CE64
+	thumb_func_start DarkenMatchLine
+DarkenMatchLine: @ 0x0812CE64
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5556,7 +5556,7 @@ sub_0812CE64: @ 0x0812CE64
 	.align 2, 0
 _0812CE84: .4byte sDarkMatchLinePalTable
 _0812CE88: .4byte sMatchLinePalOffsets
-	thumb_func_end sub_0812CE64
+	thumb_func_end DarkenMatchLine
 
 	thumb_func_start LoadBetTiles
 LoadBetTiles: @ 0x0812CE8C
@@ -5591,8 +5591,8 @@ _0812CEC0: .4byte sMatchLinesPerBet
 _0812CEC4: .4byte sBetToMatchLineIds
 	thumb_func_end LoadBetTiles
 
-	thumb_func_start sub_0812CEC8
-sub_0812CEC8: @ 0x0812CEC8
+	thumb_func_start DarkenBetTiles
+DarkenBetTiles: @ 0x0812CEC8
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -5609,7 +5609,7 @@ _0812CEE0:
 	adds r0, r4, r5
 	adds r0, r0, r7
 	ldrb r0, [r0]
-	bl sub_0812CE64
+	bl DarkenMatchLine
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -5622,10 +5622,10 @@ _0812CEF4:
 	.align 2, 0
 _0812CEFC: .4byte sMatchLinesPerBet
 _0812CF00: .4byte sBetToMatchLineIds
-	thumb_func_end sub_0812CEC8
+	thumb_func_end DarkenBetTiles
 
-	thumb_func_start sub_0812CF04
-sub_0812CF04: @ 0x0812CF04
+	thumb_func_start CreateInvisibleFlashMatchLineSprites
+CreateInvisibleFlashMatchLineSprites: @ 0x0812CF04
 	push {r4, r5, lr}
 	movs r4, #0
 	ldr r5, _0812CF38
@@ -5656,10 +5656,10 @@ _0812CF0A:
 _0812CF38: .4byte 0x020205AC
 _0812CF3C: .4byte 0x0812D035
 _0812CF40: .4byte 0x0203A800
-	thumb_func_end sub_0812CF04
+	thumb_func_end CreateInvisibleFlashMatchLineSprites
 
-	thumb_func_start sub_0812CF44
-sub_0812CF44: @ 0x0812CF44
+	thumb_func_start FlashMatchLine
+FlashMatchLine: @ 0x0812CF44
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _0812CF74
@@ -5686,10 +5686,10 @@ sub_0812CF44: @ 0x0812CF44
 	.align 2, 0
 _0812CF74: .4byte 0x0203A800
 _0812CF78: .4byte 0x020205AC
-	thumb_func_end sub_0812CF44
+	thumb_func_end FlashMatchLine
 
-	thumb_func_start sub_0812CF7C
-sub_0812CF7C: @ 0x0812CF7C
+	thumb_func_start IsMatchLineDoneFlashingBeforePayout
+IsMatchLineDoneFlashingBeforePayout: @ 0x0812CF7C
 	push {r4, r5, lr}
 	movs r2, #0
 	ldr r0, _0812CFAC
@@ -5729,10 +5729,10 @@ _0812CFC0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0812CF7C
+	thumb_func_end IsMatchLineDoneFlashingBeforePayout
 
-	thumb_func_start sub_0812CFC8
-sub_0812CFC8: @ 0x0812CFC8
+	thumb_func_start TryStopMatchLinesFlashing
+TryStopMatchLinesFlashing: @ 0x0812CFC8
 	push {r4, lr}
 	movs r4, #0
 _0812CFCC:
@@ -5741,7 +5741,7 @@ _0812CFCC:
 	adds r0, #0x44
 	adds r0, r0, r4
 	ldrb r0, [r0]
-	bl sub_0812CFFC
+	bl TryStopMatchLineFlashing
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0812CFE8
@@ -5761,10 +5761,10 @@ _0812CFF4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0812CFC8
+	thumb_func_end TryStopMatchLinesFlashing
 
-	thumb_func_start sub_0812CFFC
-sub_0812CFFC: @ 0x0812CFFC
+	thumb_func_start TryStopMatchLineFlashing
+TryStopMatchLineFlashing: @ 0x0812CFFC
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5796,10 +5796,10 @@ _0812D02E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0812CFFC
+	thumb_func_end TryStopMatchLineFlashing
 
-	thumb_func_start sub_0812D034
-sub_0812D034: @ 0x0812D034
+	thumb_func_start SpriteCB_FlashMatchingLines
+SpriteCB_FlashMatchingLines: @ 0x0812D034
 	push {r4, r5, r6, r7, lr}
 	adds r2, r0, #0
 	movs r1, #0x30
@@ -5874,7 +5874,7 @@ _0812D0B6:
 	bx r0
 	.align 2, 0
 _0812D0BC: .4byte sMatchLinePalOffsets
-	thumb_func_end sub_0812D034
+	thumb_func_end SpriteCB_FlashMatchingLines
 
 	thumb_func_start FlashSlotMachineLights
 FlashSlotMachineLights: @ 0x0812D0C0
@@ -6521,10 +6521,10 @@ ReelTime_Init: @ 0x0812D52C
 	movs r1, #0
 	bl LoadReelTimeWindowTilemap
 	bl CreateReelTimeMachineSprites
-	bl sub_0812E34C
+	bl CreateReelTimePikachuSprite
 	bl CreateReelTimeNumberSprites
-	bl sub_0812E71C
-	bl sub_0812E7DC
+	bl CreateReelTimeShadowSprites
+	bl CreateReelTimeNumberGapSprite
 	bl GetReeltimeDraw
 	bl StopMapMusic
 	movs r0, #0xc4
@@ -6663,7 +6663,7 @@ ReelTime_PikachuSpeedUp1: @ 0x0812D64C
 	mov r1, r8
 	movs r2, #0
 	ldrsh r0, [r1, r2]
-	bl sub_0812EA54
+	bl SetReelTimeBoltDelay
 	adds r6, r6, r4
 	movs r1, #0
 	ldrsh r0, [r6, r1]
@@ -6927,7 +6927,7 @@ ReelTime_PikachuReact: @ 0x0812D880
 	cmp r0, #0x3b
 	ble _0812D924
 	bl StopMapMusic
-	bl sub_0812EA8C
+	bl DestroyReelTimeBoltSprites
 	bl sub_0812EBDC
 	ldrh r0, [r4, #8]
 	adds r0, #1
@@ -7090,9 +7090,9 @@ ReelTime_DestroySprites: @ 0x0812D9B4
 	ldr r1, [r4]
 	movs r0, #8
 	strh r0, [r1, #0x1a]
-	bl sub_0812E3F8
-	bl sub_0812E83C
-	bl sub_0812E8D4
+	bl DestroyReelTimePikachuSprite
+	bl DestroyReelTimeMachineSprites
+	bl DestroyReelTimeShadowSprites
 	ldr r0, [r4]
 	adds r0, #0x60
 	ldrh r0, [r0]
@@ -7193,8 +7193,8 @@ _0812DA9C: .4byte 0x0812D4FD
 ReelTime_ExplodeMachine: @ 0x0812DAA0
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	bl sub_0812E83C
-	bl sub_0812EA8C
+	bl DestroyReelTimeMachineSprites
+	bl DestroyReelTimeBoltSprites
 	bl sub_0812EBDC
 	bl sub_0812EC30
 	ldr r5, _0812DB08
@@ -7349,9 +7349,9 @@ ReelTime_EndFailure: @ 0x0812DBCC
 	adds r0, #0x60
 	ldrh r0, [r0]
 	bl PlayNewMapMusic
-	bl sub_0812E3F8
-	bl sub_0812E908
-	bl sub_0812E8D4
+	bl DestroyReelTimePikachuSprite
+	bl DestroyBrokenReelTimeMachineSprite
+	bl DestroyReelTimeShadowSprites
 	bl sub_0812ED9C
 	ldr r0, _0812DC14
 	bl FindTaskIdByFunc
@@ -7828,8 +7828,8 @@ _0812DF70: .4byte 0x03005B60
 _0812DF74: .4byte sDigitalDisplayScenes
 	thumb_func_end CreateDigitalDisplayScene
 
-	thumb_func_start sub_0812DF78
-sub_0812DF78: @ 0x0812DF78
+	thumb_func_start AddDigitalDisplaySprite
+AddDigitalDisplaySprite: @ 0x0812DF78
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7889,7 +7889,7 @@ _0812DFDE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0812DF78
+	thumb_func_end AddDigitalDisplaySprite
 
 	thumb_func_start DestroyDigitalDisplayScene
 DestroyDigitalDisplayScene: @ 0x0812DFEC
@@ -8033,8 +8033,8 @@ DigitalDisplay_Idle: @ 0x0812E0F0
 	.align 2, 0
 	thumb_func_end DigitalDisplay_Idle
 
-	thumb_func_start sub_0812E0F4
-sub_0812E0F4: @ 0x0812E0F4
+	thumb_func_start CreateReelSymbolSprites
+CreateReelSymbolSprites: @ 0x0812E0F4
 	push {r4, r5, r6, r7, lr}
 	movs r6, #0
 	movs r0, #0x30
@@ -8089,10 +8089,10 @@ _0812E100:
 _0812E158: .4byte sSpriteTemplate_ReelSymbol
 _0812E15C: .4byte 0x020205AC
 _0812E160: .4byte 0x0000FFFF
-	thumb_func_end sub_0812E0F4
+	thumb_func_end CreateReelSymbolSprites
 
-	thumb_func_start sub_0812E164
-sub_0812E164: @ 0x0812E164
+	thumb_func_start SpriteCB_ReelSymbol
+SpriteCB_ReelSymbol: @ 0x0812E164
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _0812E1D4
@@ -8146,10 +8146,10 @@ sub_0812E164: @ 0x0812E164
 	bx r0
 	.align 2, 0
 _0812E1D4: .4byte 0x0203A800
-	thumb_func_end sub_0812E164
+	thumb_func_end SpriteCB_ReelSymbol
 
-	thumb_func_start sub_0812E1D8
-sub_0812E1D8: @ 0x0812E1D8
+	thumb_func_start CreateCreditPayoutNumberSprites
+CreateCreditPayoutNumberSprites: @ 0x0812E1D8
 	push {r4, r5, r6, lr}
 	movs r4, #0xcb
 	movs r5, #1
@@ -8163,7 +8163,7 @@ _0812E1E0:
 	movs r1, #0x17
 	movs r2, #0
 	adds r3, r5, #0
-	bl sub_0812E240
+	bl CreateCoinNumberSprite
 	lsls r0, r5, #2
 	adds r0, r0, r5
 	lsls r0, r0, #0x11
@@ -8186,7 +8186,7 @@ _0812E20E:
 	movs r1, #0x17
 	movs r2, #1
 	adds r3, r5, #0
-	bl sub_0812E240
+	bl CreateCoinNumberSprite
 	lsls r0, r5, #2
 	adds r0, r0, r5
 	lsls r0, r0, #0x11
@@ -8202,10 +8202,10 @@ _0812E20E:
 	bx r0
 	.align 2, 0
 _0812E23C: .4byte 0x0000270F
-	thumb_func_end sub_0812E1D8
+	thumb_func_end CreateCreditPayoutNumberSprites
 
-	thumb_func_start sub_0812E240
-sub_0812E240: @ 0x0812E240
+	thumb_func_start CreateCoinNumberSprite
+CreateCoinNumberSprite: @ 0x0812E240
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -8262,10 +8262,10 @@ sub_0812E240: @ 0x0812E240
 _0812E2AC: .4byte sSpriteTemplate_CoinNumber
 _0812E2B0: .4byte 0x020205AC
 _0812E2B4: .4byte 0x0000FFFF
-	thumb_func_end sub_0812E240
+	thumb_func_end CreateCoinNumberSprite
 
-	thumb_func_start sub_0812E2B8
-sub_0812E2B8: @ 0x0812E2B8
+	thumb_func_start SpriteCB_CoinNumber
+SpriteCB_CoinNumber: @ 0x0812E2B8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0812E30C
@@ -8308,10 +8308,10 @@ _0812E306:
 	bx r0
 	.align 2, 0
 _0812E30C: .4byte 0x0203A800
-	thumb_func_end sub_0812E2B8
+	thumb_func_end SpriteCB_CoinNumber
 
-	thumb_func_start sub_0812E310
-sub_0812E310: @ 0x0812E310
+	thumb_func_start CreateReelBackgroundSprite
+CreateReelBackgroundSprite: @ 0x0812E310
 	push {lr}
 	ldr r0, _0812E340
 	movs r1, #0x58
@@ -8338,10 +8338,10 @@ sub_0812E310: @ 0x0812E310
 _0812E340: .4byte sSpriteTemplate_ReelBackground
 _0812E344: .4byte 0x020205AC
 _0812E348: .4byte sSubspriteTable_ReelBackground
-	thumb_func_end sub_0812E310
+	thumb_func_end CreateReelBackgroundSprite
 
-	thumb_func_start sub_0812E34C
-sub_0812E34C: @ 0x0812E34C
+	thumb_func_start CreateReelTimePikachuSprite
+CreateReelTimePikachuSprite: @ 0x0812E34C
 	push {r4, r5, lr}
 	sub sp, #0x18
 	ldr r4, _0812E3E4
@@ -8423,10 +8423,10 @@ _0812E3E8: .4byte 0x0203A7A4
 _0812E3EC: .4byte sSpriteTemplate_ReelTimePikachu
 _0812E3F0: .4byte 0x020205AC
 _0812E3F4: .4byte 0x0203A800
-	thumb_func_end sub_0812E34C
+	thumb_func_end CreateReelTimePikachuSprite
 
-	thumb_func_start sub_0812E3F8
-sub_0812E3F8: @ 0x0812E3F8
+	thumb_func_start DestroyReelTimePikachuSprite
+DestroyReelTimePikachuSprite: @ 0x0812E3F8
 	push {r4, lr}
 	ldr r0, _0812E428
 	ldr r0, [r0]
@@ -8453,10 +8453,10 @@ _0812E420:
 _0812E428: .4byte 0x0203A800
 _0812E42C: .4byte 0x020205AC
 _0812E430: .4byte 0x0203A7B0
-	thumb_func_end sub_0812E3F8
+	thumb_func_end DestroyReelTimePikachuSprite
 
-	thumb_func_start sub_0812E434
-sub_0812E434: @ 0x0812E434
+	thumb_func_start SpriteCB_ReelTimePikachu
+SpriteCB_ReelTimePikachu: @ 0x0812E434
 	push {lr}
 	adds r2, r0, #0
 	movs r0, #0
@@ -8499,7 +8499,7 @@ _0812E47A:
 	bx r0
 	.align 2, 0
 _0812E480: .4byte 0x0000FFF8
-	thumb_func_end sub_0812E434
+	thumb_func_end SpriteCB_ReelTimePikachu
 
 	thumb_func_start CreateReelTimeMachineSprites
 CreateReelTimeMachineSprites: @ 0x0812E484
@@ -8786,8 +8786,8 @@ _0812E6CC: .4byte 0x020205AC
 _0812E6D0: .4byte 0x0203A800
 	thumb_func_end CreateReelTimeNumberSprites
 
-	thumb_func_start sub_0812E6D4
-sub_0812E6D4: @ 0x0812E6D4
+	thumb_func_start SpriteCB_ReelTimeNumbers
+SpriteCB_ReelTimeNumbers: @ 0x0812E6D4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0812E718
@@ -8819,10 +8819,10 @@ sub_0812E6D4: @ 0x0812E6D4
 	bx r0
 	.align 2, 0
 _0812E718: .4byte 0x0203A800
-	thumb_func_end sub_0812E6D4
+	thumb_func_end SpriteCB_ReelTimeNumbers
 
-	thumb_func_start sub_0812E71C
-sub_0812E71C: @ 0x0812E71C
+	thumb_func_start CreateReelTimeShadowSprites
+CreateReelTimeShadowSprites: @ 0x0812E71C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8911,10 +8911,10 @@ _0812E7CC: .4byte sSpriteTemplate_ReelTimeShadow
 _0812E7D0: .4byte 0x020205AC
 _0812E7D4: .4byte sSubspriteTable_ReelTimeShadow
 _0812E7D8: .4byte 0x0203A800
-	thumb_func_end sub_0812E71C
+	thumb_func_end CreateReelTimeShadowSprites
 
-	thumb_func_start sub_0812E7DC
-sub_0812E7DC: @ 0x0812E7DC
+	thumb_func_start CreateReelTimeNumberGapSprite
+CreateReelTimeNumberGapSprite: @ 0x0812E7DC
 	push {r4, lr}
 	ldr r0, _0812E82C
 	movs r1, #0xb8
@@ -8957,10 +8957,10 @@ _0812E82C: .4byte sSpriteTemplate_ReelTimeNumberGap
 _0812E830: .4byte 0x020205AC
 _0812E834: .4byte sSubspriteTable_ReelTimeNumberGap
 _0812E838: .4byte 0x0203A800
-	thumb_func_end sub_0812E7DC
+	thumb_func_end CreateReelTimeNumberGapSprite
 
-	thumb_func_start sub_0812E83C
-sub_0812E83C: @ 0x0812E83C
+	thumb_func_start DestroyReelTimeMachineSprites
+DestroyReelTimeMachineSprites: @ 0x0812E83C
 	push {r4, lr}
 	ldr r0, _0812E8C4
 	ldr r0, [r0]
@@ -9032,10 +9032,10 @@ _0812E8C4: .4byte 0x0203A800
 _0812E8C8: .4byte 0x020205AC
 _0812E8CC: .4byte 0x0203A7B4
 _0812E8D0: .4byte 0x0203A7B8
-	thumb_func_end sub_0812E83C
+	thumb_func_end DestroyReelTimeMachineSprites
 
-	thumb_func_start sub_0812E8D4
-sub_0812E8D4: @ 0x0812E8D4
+	thumb_func_start DestroyReelTimeShadowSprites
+DestroyReelTimeShadowSprites: @ 0x0812E8D4
 	push {r4, lr}
 	movs r4, #0
 _0812E8D8:
@@ -9061,10 +9061,10 @@ _0812E8D8:
 	.align 2, 0
 _0812E900: .4byte 0x0203A800
 _0812E904: .4byte 0x020205AC
-	thumb_func_end sub_0812E8D4
+	thumb_func_end DestroyReelTimeShadowSprites
 
-	thumb_func_start sub_0812E908
-sub_0812E908: @ 0x0812E908
+	thumb_func_start DestroyBrokenReelTimeMachineSprite
+DestroyBrokenReelTimeMachineSprite: @ 0x0812E908
 	push {r4, lr}
 	ldr r0, _0812E938
 	ldr r0, [r0]
@@ -9091,7 +9091,7 @@ _0812E930:
 _0812E938: .4byte 0x0203A800
 _0812E93C: .4byte 0x020205AC
 _0812E940: .4byte 0x0203A7BC
-	thumb_func_end sub_0812E908
+	thumb_func_end DestroyBrokenReelTimeMachineSprite
 
 	thumb_func_start CreateReelTimeSprites1
 CreateReelTimeSprites1: @ 0x0812E944
@@ -9182,8 +9182,8 @@ _0812E9F0: .4byte 0x0203A800
 _0812E9F4: .4byte 0x0000FFFF
 	thumb_func_end CreateReelTimeSprites1
 
-	thumb_func_start sub_0812E9F8
-sub_0812E9F8: @ 0x0812E9F8
+	thumb_func_start SpriteCB_ReelTimeBolt
+SpriteCB_ReelTimeBolt: @ 0x0812E9F8
 	push {r4, lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x2e]
@@ -9232,10 +9232,10 @@ _0812EA4E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0812E9F8
+	thumb_func_end SpriteCB_ReelTimeBolt
 
-	thumb_func_start sub_0812EA54
-sub_0812EA54: @ 0x0812EA54
+	thumb_func_start SetReelTimeBoltDelay
+SetReelTimeBoltDelay: @ 0x0812EA54
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -9263,10 +9263,10 @@ sub_0812EA54: @ 0x0812EA54
 	.align 2, 0
 _0812EA84: .4byte 0x020205AC
 _0812EA88: .4byte 0x0203A800
-	thumb_func_end sub_0812EA54
+	thumb_func_end SetReelTimeBoltDelay
 
-	thumb_func_start sub_0812EA8C
-sub_0812EA8C: @ 0x0812EA8C
+	thumb_func_start DestroyReelTimeBoltSprites
+DestroyReelTimeBoltSprites: @ 0x0812EA8C
 	push {r4, lr}
 	movs r4, #0
 _0812EA90:
@@ -9292,7 +9292,7 @@ _0812EA90:
 	.align 2, 0
 _0812EAB8: .4byte 0x0203A800
 _0812EABC: .4byte 0x020205AC
-	thumb_func_end sub_0812EA8C
+	thumb_func_end DestroyReelTimeBoltSprites
 
 	thumb_func_start CreateReelTimeSprite2
 CreateReelTimeSprite2: @ 0x0812EAC0
@@ -10973,7 +10973,7 @@ _0812F6F0:
 	movs r0, #5
 	movs r2, #0xd0
 	movs r3, #0x74
-	bl sub_0812DF78
+	bl AddDigitalDisplaySprite
 	ldr r2, [r6]
 	adds r1, r2, #0
 	adds r1, #0x58

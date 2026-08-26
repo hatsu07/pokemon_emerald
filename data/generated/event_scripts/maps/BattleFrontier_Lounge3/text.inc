@@ -20,7 +20,7 @@ BattleFrontier_Lounge3_Text_YouLookToughExplainGambling: @ 0x0823799B
 	.if (. - BattleFrontier_Lounge3_Text_YouLookToughExplainGambling) < 0x11a
 	.space 0x11a - (. - BattleFrontier_Lounge3_Text_YouLookToughExplainGambling)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry00
 gBattleFrontierLounge3TextPointerTable_Entry00: @ 0x08237AB5
 	.string "ちょうど　いまは　よぉ\nバトルタワーの　シングル　バトルルームに\lちょうせんする　トレーナーを\lさがしてん　だけどよ……\pピンとくる　トレーナーが　いなくてなぁ……\nなぁ……"
@@ -31,7 +31,7 @@ gBattleFrontierLounge3TextPointerTable_Entry00: @ 0x08237AB5
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry00) < 0x58
 	.space 0x58 - (. - gBattleFrontierLounge3TextPointerTable_Entry00)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry01
 gBattleFrontierLounge3TextPointerTable_Entry01: @ 0x08237B0D
 	.string "ちょうど　いまは　よぉ\nバトルタワーの　ダブル　バトルルームに\lちょうせんする　トレーナーを\lさがしてん　だけどよ……\pピンとくる　トレーナーが　いなくてなぁ……\nなぁ……"
@@ -42,7 +42,7 @@ gBattleFrontierLounge3TextPointerTable_Entry01: @ 0x08237B0D
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry01) < 0x57
 	.space 0x57 - (. - gBattleFrontierLounge3TextPointerTable_Entry01)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry02
 gBattleFrontierLounge3TextPointerTable_Entry02: @ 0x08237B64
 	.string "ちょうど　いまは　よぉ\nバトルタワーの　マルチ　バトルルームに\lちょうせんする　トレーナーを\lさがしてん　だけどよ……\pピンとくる　トレーナーが　いなくてなぁ……\nなぁ……"
@@ -53,7 +53,7 @@ gBattleFrontierLounge3TextPointerTable_Entry02: @ 0x08237B64
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry02) < 0x57
 	.space 0x57 - (. - gBattleFrontierLounge3TextPointerTable_Entry02)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry03
 gBattleFrontierLounge3TextPointerTable_Entry03: @ 0x08237BBB
 	.string "ちょうど　いまは　よぉ\nバトルドームで　やってる\lシングル　バトルトーナメントに\lちょうせんする　トレーナーを\lさがしてん　だけどよ……\pピンとくる　トレーナーが　いなくてなぁ……\nなぁ……"
@@ -64,7 +64,7 @@ gBattleFrontierLounge3TextPointerTable_Entry03: @ 0x08237BBB
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry03) < 0x60
 	.space 0x60 - (. - gBattleFrontierLounge3TextPointerTable_Entry03)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry04
 gBattleFrontierLounge3TextPointerTable_Entry04: @ 0x08237C1B
 	.string "ちょうど　いまは　よぉ\nバトルドームで　やってる\lダブル　バトルトーナメントに\lちょうせんする　トレーナーを\lさがしてん　だけどよ……\pピンとくる　トレーナーが　いなくてなぁ……\nなぁ……"
@@ -75,7 +75,7 @@ gBattleFrontierLounge3TextPointerTable_Entry04: @ 0x08237C1B
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry04) < 0x5f
 	.space 0x5f - (. - gBattleFrontierLounge3TextPointerTable_Entry04)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry05
 gBattleFrontierLounge3TextPointerTable_Entry05: @ 0x08237C7A
 	.string "ちょうど　いまは　よぉ\nバトルファクトリーで　やってる\lバトルトレード　シングルに\lちょうせんする　トレーナーを\lさがしてん　だけどよ……\pピンとくる　トレーナーが　いなくてなぁ……\nなぁ……"
@@ -86,7 +86,7 @@ gBattleFrontierLounge3TextPointerTable_Entry05: @ 0x08237C7A
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry05) < 0x61
 	.space 0x61 - (. - gBattleFrontierLounge3TextPointerTable_Entry05)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry06
 gBattleFrontierLounge3TextPointerTable_Entry06: @ 0x08237CDB
 	.string "ちょうど　いまは　よぉ\nバトルファクトリーで　やってる\lバトルトレード　ダブルに\lちょうせんする　トレーナーを\lさがしてん　だけどよ……\pピンとくる　トレーナーが　いなくてなぁ……\nなぁ……"
@@ -97,7 +97,7 @@ gBattleFrontierLounge3TextPointerTable_Entry06: @ 0x08237CDB
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry06) < 0x60
 	.space 0x60 - (. - gBattleFrontierLounge3TextPointerTable_Entry06)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry07
 gBattleFrontierLounge3TextPointerTable_Entry07: @ 0x08237D3B
 	.string "ちょうど　いまは　よぉ\nバトルパレスの\lシングル　バトルホールに\lちょうせんする　トレーナーを\lさがしてん　だけどよ……\pピンとくる　トレーナーが　いなくてなぁ……\nなぁ……"
@@ -108,7 +108,7 @@ gBattleFrontierLounge3TextPointerTable_Entry07: @ 0x08237D3B
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry07) < 0x58
 	.space 0x58 - (. - gBattleFrontierLounge3TextPointerTable_Entry07)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry08
 gBattleFrontierLounge3TextPointerTable_Entry08: @ 0x08237D93
 	.string "ちょうど　いまは　よぉ\nバトルパレスの\lダブル　バトルホールに\lちょうせんする　トレーナーを\lさがしてん　だけどよ……\pピンとくる　トレーナーが　いなくてなぁ……\nなぁ……"
@@ -119,7 +119,7 @@ gBattleFrontierLounge3TextPointerTable_Entry08: @ 0x08237D93
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry08) < 0x57
 	.space 0x57 - (. - gBattleFrontierLounge3TextPointerTable_Entry08)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry09
 gBattleFrontierLounge3TextPointerTable_Entry09: @ 0x08237DEA
 	.string "ちょうど　いまは　よぉ\nバトルアリーナで　やってる\lかちぬきチームバトルに\lちょうせんする　トレーナーを\lさがしてん　だけどよ……\pピンとくる　トレーナーが　いなくてなぁ……\nなぁ……"
@@ -130,7 +130,7 @@ gBattleFrontierLounge3TextPointerTable_Entry09: @ 0x08237DEA
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry09) < 0x5d
 	.space 0x5d - (. - gBattleFrontierLounge3TextPointerTable_Entry09)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry10
 gBattleFrontierLounge3TextPointerTable_Entry10: @ 0x08237E47
 	.string "ちょうど　いまは　よぉ\nバトルチューブで　やってる\lバトルゲームに\lちょうせんする　トレーナーを\lさがしてん　だけどよ……\pピンとくる　トレーナーが　いなくてなぁ……\nなぁ……"
@@ -141,7 +141,7 @@ gBattleFrontierLounge3TextPointerTable_Entry10: @ 0x08237E47
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry10) < 0x59
 	.space 0x59 - (. - gBattleFrontierLounge3TextPointerTable_Entry10)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry11
 gBattleFrontierLounge3TextPointerTable_Entry11: @ 0x08237EA0
 	.string "ちょうど　いまは　よぉ\nバトルピラミッドで　やってる\lバトルアドベンチャーに\lちょうせんする　トレーナーを\lさがしてん　だけどよ……\pピンとくる　トレーナーが　いなくてなぁ……\nなぁ……"
@@ -207,7 +207,7 @@ BattleFrontier_Lounge3_Text_ThanksOffYouGo: @ 0x08237FBE
 	.if (. - BattleFrontier_Lounge3_Text_ThanksOffYouGo) < 0x16
 	.space 0x16 - (. - BattleFrontier_Lounge3_Text_ThanksOffYouGo)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry12
 gBattleFrontierLounge3TextPointerTable_Entry12: @ 0x08237FD4
 	.string "サクサクッと\nバトルタワーの　シングル　バトルルームに\lいってきて　ちょーだいっ！\pがんばれ　よぉー！\nまちがえんな　よぉー！\lおれと　あんたの　みらいの　ためだかんな！"
@@ -218,7 +218,7 @@ gBattleFrontierLounge3TextPointerTable_Entry12: @ 0x08237FD4
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry12) < 0x56
 	.space 0x56 - (. - gBattleFrontierLounge3TextPointerTable_Entry12)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry13
 gBattleFrontierLounge3TextPointerTable_Entry13: @ 0x0823802A
 	.string "サクサクッと\nバトルタワーの　ダブル　バトルルームに\lいってきて　ちょーだいっ！\pがんばれ　よぉー！\nまちがえんな　よぉー！\lおれと　あんたの　みらいの　ためだかんな！"
@@ -229,7 +229,7 @@ gBattleFrontierLounge3TextPointerTable_Entry13: @ 0x0823802A
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry13) < 0x55
 	.space 0x55 - (. - gBattleFrontierLounge3TextPointerTable_Entry13)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry14
 gBattleFrontierLounge3TextPointerTable_Entry14: @ 0x0823807F
 	.string "サクサクッと\nバトルタワーの　マルチ　バトルルームに\lいってきて　ちょーだいっ！\pがんばれ　よぉー！\nまちがえんな　よぉー！\lおれと　あんたの　みらいの　ためだかんな！"
@@ -240,7 +240,7 @@ gBattleFrontierLounge3TextPointerTable_Entry14: @ 0x0823807F
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry14) < 0x55
 	.space 0x55 - (. - gBattleFrontierLounge3TextPointerTable_Entry14)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry15
 gBattleFrontierLounge3TextPointerTable_Entry15: @ 0x082380D4
 	.string "サクサクッと　バトルドームの\nシングル　バトルトーナメントに\lいってきて　ちょーだいっ！\pがんばれ　よぉー！\nまちがえんな　よぉー！\lおれと　あんたの　みらいの　ためだかんな！"
@@ -251,7 +251,7 @@ gBattleFrontierLounge3TextPointerTable_Entry15: @ 0x082380D4
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry15) < 0x59
 	.space 0x59 - (. - gBattleFrontierLounge3TextPointerTable_Entry15)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry16
 gBattleFrontierLounge3TextPointerTable_Entry16: @ 0x0823812D
 	.string "サクサクッと　バトルドームの\nダブル　バトルトーナメントに\lいってきて　ちょーだいっ！\pがんばれ　よぉー！\nまちがえんな　よぉー！\lおれと　あんたの　みらいの　ためだかんな！"
@@ -262,7 +262,7 @@ gBattleFrontierLounge3TextPointerTable_Entry16: @ 0x0823812D
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry16) < 0x58
 	.space 0x58 - (. - gBattleFrontierLounge3TextPointerTable_Entry16)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry17
 gBattleFrontierLounge3TextPointerTable_Entry17: @ 0x08238185
 	.string "サクサクッと　バトルファクトリーの\nバトルトレード　シングルに\lいってきて　ちょーだいっ！\pがんばれ　よぉー！\nまちがえんな　よぉー！\lおれと　あんたの　みらいの　ためだかんな！"
@@ -273,7 +273,7 @@ gBattleFrontierLounge3TextPointerTable_Entry17: @ 0x08238185
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry17) < 0x5a
 	.space 0x5a - (. - gBattleFrontierLounge3TextPointerTable_Entry17)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry18
 gBattleFrontierLounge3TextPointerTable_Entry18: @ 0x082381DF
 	.string "サクサクッと　バトルファクトリーの\nバトルトレード　ダブルに\lいってきて　ちょーだいっ！\pがんばれ　よぉー！\nまちがえんな　よぉー！\lおれと　あんたの　みらいの　ためだかんな！"
@@ -284,7 +284,7 @@ gBattleFrontierLounge3TextPointerTable_Entry18: @ 0x082381DF
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry18) < 0x59
 	.space 0x59 - (. - gBattleFrontierLounge3TextPointerTable_Entry18)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry19
 gBattleFrontierLounge3TextPointerTable_Entry19: @ 0x08238238
 	.string "サクサクッと　バトルパレスの\nシングル　バトルホールに\lいってきて　ちょーだいっ！\pがんばれ　よぉー！\nまちがえんな　よぉー！\lおれと　あんたの　みらいの　ためだかんな！"
@@ -295,7 +295,7 @@ gBattleFrontierLounge3TextPointerTable_Entry19: @ 0x08238238
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry19) < 0x56
 	.space 0x56 - (. - gBattleFrontierLounge3TextPointerTable_Entry19)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry20
 gBattleFrontierLounge3TextPointerTable_Entry20: @ 0x0823828E
 	.string "サクサクッと　バトルパレスの\nダブル　バトルホールに\lいってきて　ちょーだいっ！\pがんばれ　よぉー！\nまちがえんな　よぉー！\lおれと　あんたの　みらいの　ためだかんな！"
@@ -306,7 +306,7 @@ gBattleFrontierLounge3TextPointerTable_Entry20: @ 0x0823828E
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry20) < 0x55
 	.space 0x55 - (. - gBattleFrontierLounge3TextPointerTable_Entry20)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry21
 gBattleFrontierLounge3TextPointerTable_Entry21: @ 0x082382E3
 	.string "サクサクッと　バトルアリーナの\nかちぬきチームバトルに\lいってきて　ちょーだいっ！\pがんばれ　よぉー！\nまちがえんな　よぉー！\lおれと　あんたの　みらいの　ためだかんな！"
@@ -317,7 +317,7 @@ gBattleFrontierLounge3TextPointerTable_Entry21: @ 0x082382E3
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry21) < 0x56
 	.space 0x56 - (. - gBattleFrontierLounge3TextPointerTable_Entry21)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry22
 gBattleFrontierLounge3TextPointerTable_Entry22: @ 0x08238339
 	.string "サクサクッと　バトルチューブの\nバトルゲームに\lいってきて　ちょーだいっ！\pがんばれ　よぉー！\nまちがえんな　よぉー！\lおれと　あんたの　みらいの　ためだかんな！"
@@ -328,7 +328,7 @@ gBattleFrontierLounge3TextPointerTable_Entry22: @ 0x08238339
 	.if (. - gBattleFrontierLounge3TextPointerTable_Entry22) < 0x52
 	.space 0x52 - (. - gBattleFrontierLounge3TextPointerTable_Entry22)
 	.endif
-	@ asm/field_specials.s:5669 sub_0813A828 (+1 aliases)
+	@ asm/field_specials.s:5669 ShowFrontierGamblerLookingMessage (+1 aliases)
 	.globl gBattleFrontierLounge3TextPointerTable_Entry23
 gBattleFrontierLounge3TextPointerTable_Entry23: @ 0x0823838B
 	.string "サクサクッと　バトルピラミッドの\nバトルアドベンチャーに\lいってきて　ちょーだいっ！\pがんばれ　よぉー！\nまちがえんな　よぉー！\lおれと　あんたの　みらいの　ためだかんな！"

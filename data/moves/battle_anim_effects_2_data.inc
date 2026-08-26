@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x08D93914: battle_anim_effects_2.s: sub_08106D48
+	@ pret/pokeemerald-jp direct xref for 0x08D93914: battle_anim_effects_2.s: AnimTask_ScaryFace
 .globl gBattleAnimBgTilemap_ScaryFaceContest
 gBattleAnimBgTilemap_ScaryFaceContest: @ 0x08D93914
 	@ confirmed GBA LZ77 stream: compressed=0x1E2, decompressed=0x800

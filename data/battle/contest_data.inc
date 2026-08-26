@@ -47,16 +47,16 @@ gContestData_08562828: @ 0x08562828
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0200
 	.2byte 0x0202, 0x0202, 0x0202, 0x0202, 0x0000, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0200, 0x0202, 0x0202, 0x0202, 0x0202
-	@ pret/pokeemerald-jp direct xref for 0x08562888: contest.s: sub_080DC150
+	@ pret/pokeemerald-jp direct xref for 0x08562888: contest.s: CreateContestantBoxBlinkSprites
 
 	.globl sSpriteSheets_ContestantsTurnBlinkEffect
 sSpriteSheets_ContestantsTurnBlinkEffect: @ 0x08562888
-	@ struct CompressedSpriteSheet[4]; indexed by contestant in sub_080DC150.
+	@ struct CompressedSpriteSheet[4]; indexed by contestant in CreateContestantBoxBlinkSprites.
 	rodata_compressed_sprite_sheet gBlankGfxCompressed, 0x1000, 0x80E8
 	rodata_compressed_sprite_sheet gBlankGfxCompressed, 0x1000, 0x80E9
 	rodata_compressed_sprite_sheet gBlankGfxCompressed, 0x1000, 0x80EA
 	rodata_compressed_sprite_sheet gBlankGfxCompressed, 0x1000, 0x80EB
-	@ pret/pokeemerald-jp direct xref for 0x085628A8: contest.s: sub_080DC150
+	@ pret/pokeemerald-jp direct xref for 0x085628A8: contest.s: CreateContestantBoxBlinkSprites
 	.globl gContestData_085628A8
 gContestData_085628A8: @ 0x085628A8
 	@ analyzed canonical ROM range 0x085628A8-0x0856290F
@@ -69,7 +69,7 @@ gContestData_085628A8: @ 0x085628A8
 	.byte 0xFD, 0xFF, 0xFD, 0xFF, 0x00, 0x0F, 0x00, 0x00, 0x03, 0x00, 0x03, 0x00, 0x00, 0x0F, 0x00, 0x00
 	.byte 0xFD, 0xFF, 0xFD, 0xFF, 0x00, 0x0F, 0x00, 0x00, 0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0xD0, 0x28, 0x56, 0x08, 0xE0, 0x28, 0x56, 0x08
-	@ pret/pokeemerald-jp direct xref for 0x08562910: contest.s: sub_080DC150
+	@ pret/pokeemerald-jp direct xref for 0x08562910: contest.s: CreateContestantBoxBlinkSprites
 	.globl gContestData_08562910
 gContestData_08562910: @ 0x08562910
 	@ analyzed canonical ROM range 0x08562910-0x0856296F

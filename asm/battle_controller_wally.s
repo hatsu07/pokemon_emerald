@@ -370,7 +370,7 @@ sub_08168454: @ 0x08168454
 	ldr r0, _081685FC
 	adds r1, r1, r0
 	adds r0, r2, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _0816848C:
 	ldr r1, [r4]
 	ldrb r0, [r5]
@@ -395,7 +395,7 @@ _0816848C:
 	ldr r0, _081685FC
 	adds r1, r1, r0
 	adds r0, r2, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _081684BE:
 	ldr r0, [r4]
 	ldrb r2, [r5]
@@ -485,7 +485,7 @@ _081684DA:
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r5]
 	eors r0, r6
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r5]
 	eors r0, r6
 	adds r0, r0, r4
@@ -518,7 +518,7 @@ _08168582:
 	movs r2, #0
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r4]
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r4]
 	adds r0, r0, r5
 	ldrb r0, [r0]
@@ -3799,7 +3799,7 @@ _0816A0FE:
 	cmp r0, #0
 	bne _0816A1B4
 	movs r0, #0
-	bl sub_0805E7B8
+	bl SetBattlerSpriteAffineMode
 	adds r0, r4, #0
 	bl DoMoveAnim
 	ldr r0, [r7]
@@ -3821,7 +3821,7 @@ _0816A128:
 	cmp r0, #0
 	bne _0816A1B4
 	movs r0, #1
-	bl sub_0805E7B8
+	bl SetBattlerSpriteAffineMode
 	ldr r0, [r7]
 	ldrb r2, [r6]
 	ldr r1, [r0]
@@ -4398,14 +4398,14 @@ WallyHandleCmd38: @ 0x0816A578
 	.align 2, 0
 	thumb_func_end WallyHandleCmd38
 
-	thumb_func_start sub_0816A584
-sub_0816A584: @ 0x0816A584
+	thumb_func_start WallyHandleClearUnkFlag
+WallyHandleClearUnkFlag: @ 0x0816A584
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0816A584
+	thumb_func_end WallyHandleClearUnkFlag
 
 	thumb_func_start WallyHandleCmd40
 WallyHandleCmd40: @ 0x0816A590

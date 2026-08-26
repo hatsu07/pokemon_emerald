@@ -589,7 +589,7 @@ sub_0815A468: @ 0x0815A468
 	push {r6, r7}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_080A665C
+	bl GetBattleBgPaletteNum
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	ldr r7, _0815A4F4
@@ -693,7 +693,7 @@ sub_0815A52C: @ 0x0815A52C
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	mov r8, r0
-	bl sub_080A665C
+	bl GetBattleBgPaletteNum
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
 	ldr r5, _0815A5EC
@@ -1116,8 +1116,8 @@ _0815A860:
 _0815A86C: .4byte 0x020380BE
 	thumb_func_end AnimTask_IsHealingMove
 
-	thumb_func_start sub_0815A870
-sub_0815A870: @ 0x0815A870
+	thumb_func_start AnimSpotlight
+AnimSpotlight: @ 0x0815A870
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r1, _0815A8CC
@@ -1164,10 +1164,10 @@ _0815A8CC: .4byte 0x00001F3F
 _0815A8D0: .4byte 0x02022AD8
 _0815A8D4: .4byte 0x02022ADA
 _0815A8D8: .4byte 0x0815A8DD
-	thumb_func_end sub_0815A870
+	thumb_func_end AnimSpotlight
 
-	thumb_func_start sub_0815A8DC
-sub_0815A8DC: @ 0x0815A8DC
+	thumb_func_start AnimSpotlight_Step1
+AnimSpotlight_Step1: @ 0x0815A8DC
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -1269,10 +1269,10 @@ _0815A99C:
 	bx r0
 	.align 2, 0
 _0815A9A4: .4byte 0x0815A9A9
-	thumb_func_end sub_0815A8DC
+	thumb_func_end AnimSpotlight_Step1
 
-	thumb_func_start sub_0815A9A8
-sub_0815A9A8: @ 0x0815A9A8
+	thumb_func_start AnimSpotlight_Step2
+AnimSpotlight_Step2: @ 0x0815A9A8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, _0815A9DC
@@ -1296,10 +1296,10 @@ sub_0815A9A8: @ 0x0815A9A8
 	bx r0
 	.align 2, 0
 _0815A9DC: .4byte 0x00003F3F
-	thumb_func_end sub_0815A9A8
+	thumb_func_end AnimSpotlight_Step2
 
-	thumb_func_start sub_0815A9E0
-sub_0815A9E0: @ 0x0815A9E0
+	thumb_func_start AnimClappingHand
+AnimClappingHand: @ 0x0815A9E0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, _0815AA54
@@ -1387,10 +1387,10 @@ _0815AA82:
 _0815AA8C: .4byte 0x0000FFFE
 _0815AA90: .4byte 0x020380BE
 _0815AA94: .4byte 0x0815AA99
-	thumb_func_end sub_0815A9E0
+	thumb_func_end AnimClappingHand
 
-	thumb_func_start sub_0815AA98
-sub_0815AA98: @ 0x0815AA98
+	thumb_func_start AnimClappingHand_Step
+AnimClappingHand_Step: @ 0x0815AA98
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r2, [r4, #0x32]
@@ -1450,10 +1450,10 @@ _0815AB04:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0815AA98
+	thumb_func_end AnimClappingHand_Step
 
-	thumb_func_start sub_0815AB0C
-sub_0815AB0C: @ 0x0815AB0C
+	thumb_func_start AnimClappingHand2
+AnimClappingHand2: @ 0x0815AB0C
 	push {lr}
 	ldrb r2, [r0, #1]
 	movs r1, #0xd
@@ -1464,13 +1464,13 @@ sub_0815AB0C: @ 0x0815AB0C
 	strb r1, [r0, #1]
 	movs r1, #0xff
 	strh r1, [r0, #0x34]
-	bl sub_0815A9E0
+	bl AnimClappingHand
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0815AB0C
+	thumb_func_end AnimClappingHand2
 
-	thumb_func_start sub_0815AB28
-sub_0815AB28: @ 0x0815AB28
+	thumb_func_start AnimTask_CreateSpotlight
+AnimTask_CreateSpotlight: @ 0x0815AB28
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1536,10 +1536,10 @@ _0815ABB8: .4byte 0x00001F3F
 _0815ABBC: .4byte 0x02022ADC
 _0815ABC0: .4byte 0x02022ADE
 _0815ABC4: .4byte 0x000078A0
-	thumb_func_end sub_0815AB28
+	thumb_func_end AnimTask_CreateSpotlight
 
-	thumb_func_start sub_0815ABC8
-sub_0815ABC8: @ 0x0815ABC8
+	thumb_func_start AnimTask_RemoveSpotlight
+AnimTask_RemoveSpotlight: @ 0x0815ABC8
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1569,10 +1569,10 @@ _0815ABF4:
 _0815AC00: .4byte 0x00003F3F
 _0815AC04: .4byte 0x02022ADC
 _0815AC08: .4byte 0x02022ADE
-	thumb_func_end sub_0815ABC8
+	thumb_func_end AnimTask_RemoveSpotlight
 
-	thumb_func_start sub_0815AC0C
-sub_0815AC0C: @ 0x0815AC0C
+	thumb_func_start AnimRapidSpin
+AnimRapidSpin: @ 0x0815AC0C
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, _0815AC20
@@ -1632,10 +1632,10 @@ _0815AC62:
 _0815AC7C: .4byte 0x020380D7
 _0815AC80: .4byte 0x020380BE
 _0815AC84: .4byte 0x0815AC89
-	thumb_func_end sub_0815AC0C
+	thumb_func_end AnimRapidSpin
 
-	thumb_func_start sub_0815AC88
-sub_0815AC88: @ 0x0815AC88
+	thumb_func_start AnimRapidSpin_Step
+AnimRapidSpin_Step: @ 0x0815AC88
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x32]
@@ -1685,10 +1685,10 @@ _0815ACE6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0815AC88
+	thumb_func_end AnimRapidSpin_Step
 
-	thumb_func_start sub_0815ACEC
-sub_0815ACEC: @ 0x0815ACEC
+	thumb_func_start AnimTask_RapinSpinMonElevation
+AnimTask_RapinSpinMonElevation: @ 0x0815ACEC
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -1834,10 +1834,10 @@ _0815ADDE:
 _0815AE08: .4byte 0x04000018
 _0815AE0C: .4byte 0xA2600001
 _0815AE10: .4byte 0x0815AE15
-	thumb_func_end sub_0815ACEC
+	thumb_func_end AnimTask_RapinSpinMonElevation
 
-	thumb_func_start sub_0815AE14
-sub_0815AE14: @ 0x0815AE14
+	thumb_func_start RapinSpinMonElevation_Step
+RapinSpinMonElevation_Step: @ 0x0815AE14
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -1988,10 +1988,10 @@ _0815AF1C:
 	.align 2, 0
 _0815AF24: .4byte 0x020388C8
 _0815AF28: .4byte 0x020397C8
-	thumb_func_end sub_0815AE14
+	thumb_func_end RapinSpinMonElevation_Step
 
-	thumb_func_start sub_0815AF2C
-sub_0815AF2C: @ 0x0815AF2C
+	thumb_func_start AnimTask_TormentAttacker
+AnimTask_TormentAttacker: @ 0x0815AF2C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2036,10 +2036,10 @@ _0815AF80: .4byte 0x03005B60
 _0815AF84: .4byte 0x020380D6
 _0815AF88: .4byte 0x0000FFEC
 _0815AF8C: .4byte 0x0815AF91
-	thumb_func_end sub_0815AF2C
+	thumb_func_end AnimTask_TormentAttacker
 
-	thumb_func_start sub_0815AF90
-sub_0815AF90: @ 0x0815AF90
+	thumb_func_start TormentAttacker_Step
+TormentAttacker_Step: @ 0x0815AF90
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2283,10 +2283,10 @@ _0815B16A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0815AF90
+	thumb_func_end TormentAttacker_Step
 
-	thumb_func_start sub_0815B178
-sub_0815B178: @ 0x0815B178
+	thumb_func_start TormentAttacker_Callback
+TormentAttacker_Callback: @ 0x0815B178
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x3f
@@ -2318,10 +2318,10 @@ _0815B1AC:
 	bx r0
 	.align 2, 0
 _0815B1B4: .4byte 0x03005B60
-	thumb_func_end sub_0815B178
+	thumb_func_end TormentAttacker_Callback
 
-	thumb_func_start sub_0815B1B8
-sub_0815B1B8: @ 0x0815B1B8
+	thumb_func_start AnimTriAttackTriangle
+AnimTriAttackTriangle: @ 0x0815B1B8
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x2e
@@ -2415,10 +2415,10 @@ _0815B260:
 _0815B268: .4byte 0x080A34C5
 _0815B26C: .4byte 0x020380D7
 _0815B270: .4byte 0x080A67B5
-	thumb_func_end sub_0815B1B8
+	thumb_func_end AnimTriAttackTriangle
 
-	thumb_func_start sub_0815B274
-sub_0815B274: @ 0x0815B274
+	thumb_func_start AnimTask_DefenseCurlDeformMon
+AnimTask_DefenseCurlDeformMon: @ 0x0815B274
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2463,10 +2463,10 @@ _0815B2CA:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0815B274
+	thumb_func_end AnimTask_DefenseCurlDeformMon
 
-	thumb_func_start sub_0815B2D0
-sub_0815B2D0: @ 0x0815B2D0
+	thumb_func_start AnimBatonPassPokeball
+AnimBatonPassPokeball: @ 0x0815B2D0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #0
@@ -2597,10 +2597,10 @@ _0815B3D2:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0815B2D0
+	thumb_func_end AnimBatonPassPokeball
 
-	thumb_func_start sub_0815B3D8
-sub_0815B3D8: @ 0x0815B3D8
+	thumb_func_start AnimWishStar
+AnimWishStar: @ 0x0815B3D8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0815B3F0
@@ -2628,10 +2628,10 @@ _0815B3FC:
 	bx r0
 	.align 2, 0
 _0815B40C: .4byte 0x0815B411
-	thumb_func_end sub_0815B3D8
+	thumb_func_end AnimWishStar
 
-	thumb_func_start sub_0815B410
-sub_0815B410: @ 0x0815B410
+	thumb_func_start AnimWishStar_Step
+AnimWishStar_Step: @ 0x0815B410
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -2710,7 +2710,7 @@ _0815B4A2:
 	bx r0
 	.align 2, 0
 _0815B4A8: .4byte sSpriteTemplate_085AD1A8
-	thumb_func_end sub_0815B410
+	thumb_func_end AnimWishStar_Step
 
 	thumb_func_start AnimMiniTwinklingStar
 AnimMiniTwinklingStar: @ 0x0815B4AC
@@ -3151,7 +3151,7 @@ _0815B7E4:
 	bl HandleSpeciesGfxDataChange
 	ldrb r1, [r5]
 	mov r0, sp
-	bl sub_080A64C4
+	bl GetBgDataForTransform
 	bl IsContest
 	lsls r0, r0, #0x18
 	mov sb, r4
@@ -3544,11 +3544,11 @@ _0815BB04:
 	bl SetAnimBgAttribute
 _0815BB3E:
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	ldr r1, _0815BB64
 	mov r0, sp
 	movs r2, #0
-	bl sub_080A6628
+	bl AnimLoadCompressedBgTilemapHandleContest
 	bl IsContest
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -3743,10 +3743,10 @@ _0815BCCA:
 	b _0815BD2E
 _0815BCE2:
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	mov r0, sp
 	ldrb r0, [r0, #9]
-	bl sub_080A6530
+	bl ClearBattleAnimBg
 	bl IsContest
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -4179,11 +4179,11 @@ _0815C028:
 	bl SetAnimBgAttribute
 _0815C060:
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	ldr r1, _0815C08C
 	mov r0, sp
 	movs r2, #0
-	bl sub_080A6628
+	bl AnimLoadCompressedBgTilemapHandleContest
 	bl IsContest
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -4441,10 +4441,10 @@ _0815C266:
 	b _0815C2D2
 _0815C286:
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	mov r0, sp
 	ldrb r0, [r0, #9]
-	bl sub_080A6530
+	bl ClearBattleAnimBg
 	bl IsContest
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -6163,7 +6163,7 @@ _0815CF96:
 	ldr r1, [sp, #0x1c]
 	movs r2, #0
 	adds r3, r4, #0
-	bl sub_080A7C5C
+	bl CreateAdditionalMonSpriteForMoveAnim
 	adds r6, r0, #0
 	lsls r6, r6, #0x18
 	lsrs r6, r6, #0x18
@@ -6342,7 +6342,7 @@ AnimTask_RolePlaySilhouetteStep2: @ 0x0815D0F8
 	cmp r0, #9
 	bne _0815D166
 	adds r0, r6, #0
-	bl sub_080A6D64
+	bl ResetSpriteRotScale_PreserveAffine
 	adds r0, r6, #0
 	bl DestroySpriteAndFreeResources_
 	ldr r0, _0815D178
@@ -7205,8 +7205,8 @@ _0815D80C: .4byte 0x020380D6
 _0815D810: .4byte 0x0810EB19
 	thumb_func_end AnimSmokeBallEscapeCloud
 
-	thumb_func_start sub_0815D814
-sub_0815D814: @ 0x0815D814
+	thumb_func_start AnimTask_SlideMonForFocusBand_Step2
+AnimTask_SlideMonForFocusBand_Step2: @ 0x0815D814
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7378,10 +7378,10 @@ _0815D94E:
 	bx r0
 	.align 2, 0
 _0815D958: .4byte 0x0203809E
-	thumb_func_end sub_0815D814
+	thumb_func_end AnimTask_SlideMonForFocusBand_Step2
 
-	thumb_func_start sub_0815D95C
-sub_0815D95C: @ 0x0815D95C
+	thumb_func_start AnimTask_SlideMonForFocusBand_Step1
+AnimTask_SlideMonForFocusBand_Step1: @ 0x0815D95C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -7573,10 +7573,10 @@ _0815DABC:
 	bx r0
 	.align 2, 0
 _0815DAC8: .4byte 0x0815D815
-	thumb_func_end sub_0815D95C
+	thumb_func_end AnimTask_SlideMonForFocusBand_Step1
 
-	thumb_func_start sub_0815DACC
-sub_0815DACC: @ 0x0815DACC
+	thumb_func_start AnimTask_SlideMonForFocusBand
+AnimTask_SlideMonForFocusBand: @ 0x0815DACC
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7708,7 +7708,7 @@ _0815DBB0:
 _0815DBD4: .4byte 0x03005B60
 _0815DBD8: .4byte 0xFFFF8000
 _0815DBDC: .4byte 0x0815D95D
-	thumb_func_end sub_0815DACC
+	thumb_func_end AnimTask_SlideMonForFocusBand
 
 	thumb_func_start AnimTask_SquishAndSweatDroplets
 AnimTask_SquishAndSweatDroplets: @ 0x0815DBE0
@@ -7980,8 +7980,8 @@ _0815DDF0: .4byte gBattleAnimEffects3Data_085AD574
 _0815DDF4: .4byte 0x0000FFFF
 	thumb_func_end CreateSweatDroplets
 
-	thumb_func_start sub_0815DDF8
-sub_0815DDF8: @ 0x0815DDF8
+	thumb_func_start AnimFacadeSweatDrop
+AnimFacadeSweatDrop: @ 0x0815DDF8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x30]
@@ -8022,7 +8022,7 @@ _0815DE3E:
 	bx r0
 	.align 2, 0
 _0815DE44: .4byte 0x03005B60
-	thumb_func_end sub_0815DDF8
+	thumb_func_end AnimFacadeSweatDrop
 
 	thumb_func_start AnimTask_FacadeColorBlend
 AnimTask_FacadeColorBlend: @ 0x0815DE48
@@ -8149,7 +8149,7 @@ sub_0815DF08: @ 0x0815DF08
 	subs r1, #0x20
 	str r1, [sp, #0x18]
 	movs r1, #0
-	bl sub_081180A4
+	bl StartMonScrollingBgMask
 	add sp, #0x1c
 	pop {r0}
 	bx r0
@@ -9124,8 +9124,8 @@ _0815E6AA:
 _0815E6B8: .4byte 0x0815E6BD
 	thumb_func_end AnimSmellingSaltsHand
 
-	thumb_func_start sub_0815E6BC
-sub_0815E6BC: @ 0x0815E6BC
+	thumb_func_start AnimSmellingSaltsHand_Step
+AnimSmellingSaltsHand_Step: @ 0x0815E6BC
 	push {lr}
 	adds r2, r0, #0
 	movs r0, #0x2e
@@ -9228,7 +9228,7 @@ _0815E76E:
 _0815E774:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0815E6BC
+	thumb_func_end AnimSmellingSaltsHand_Step
 
 	thumb_func_start AnimTask_SmellingSaltsSquish
 AnimTask_SmellingSaltsSquish: @ 0x0815E778
@@ -11723,7 +11723,7 @@ _0815FA88:
 	adds r0, r6, #0
 	adds r1, r7, #0
 	movs r2, #0
-	bl sub_080A7C5C
+	bl CreateAdditionalMonSpriteForMoveAnim
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	ldr r0, _0815FB14
@@ -12088,8 +12088,8 @@ _0815FDB0: .4byte 0x020205AC
 _0815FDB4: .4byte 0x03005B60
 	thumb_func_end AnimTask_SnatchOpposingMonMove
 
-	thumb_func_start sub_0815FDB8
-sub_0815FDB8: @ 0x0815FDB8
+	thumb_func_start AnimUnusedItemBagSteal
+AnimUnusedItemBagSteal: @ 0x0815FDB8
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x3c
@@ -12246,7 +12246,7 @@ _0815FEF4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0815FDB8
+	thumb_func_end AnimUnusedItemBagSteal
 
 	thumb_func_start AnimTask_SnatchPartnerMove
 AnimTask_SnatchPartnerMove: @ 0x0815FEFC

@@ -622,18 +622,18 @@ _080F6542:
 	bl InterviewAfter
 _080F6570:
 	movs r0, #2
-	bl sub_0813BB14
+	bl TryGainNewFanFromCounter
 	ldr r0, _080F65E4
 	ldrb r0, [r0]
-	bl sub_080DE4B0
+	bl SaveContestWinner
 	movs r0, #0xfe
-	bl sub_080DE4B0
+	bl SaveContestWinner
 	ldr r1, _080F65E8
 	movs r0, #1
 	strb r0, [r1]
 	movs r0, #0xfe
 	movs r1, #0
-	bl sub_080DE6B0
+	bl GetContestWinnerSaveIdx
 	ldr r1, _080F65EC
 	strb r0, [r1]
 	ldr r5, _080F65F0
@@ -756,18 +756,18 @@ _080F6690:
 _080F66AA:
 	ldr r0, _080F66E0
 	ldrb r0, [r0]
-	bl sub_080DE4B0
+	bl SaveContestWinner
 	movs r0, #0xfe
-	bl sub_080DE4B0
+	bl SaveContestWinner
 	ldr r0, _080F66E4
 	strb r5, [r0]
 	movs r0, #0xfe
 	movs r1, #0
-	bl sub_080DE6B0
+	bl GetContestWinnerSaveIdx
 	ldr r1, _080F66E8
 	strb r0, [r1]
 	movs r0, #2
-	bl sub_0813BB14
+	bl TryGainNewFanFromCounter
 	ldr r0, _080F66EC
 _080F66D0:
 	str r0, [r4]

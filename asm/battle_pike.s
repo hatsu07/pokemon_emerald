@@ -475,28 +475,28 @@ _081A7178: .4byte 0x02037290
 _081A717C: .4byte 0x03001288
 	thumb_func_end GetRoomType
 
-	thumb_func_start sub_081A7180
-sub_081A7180: @ 0x081A7180
+	thumb_func_start SetInWildMonRoom
+SetInWildMonRoom: @ 0x081A7180
 	ldr r1, _081A7188
 	movs r0, #1
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
 _081A7188: .4byte 0x0300128A
-	thumb_func_end sub_081A7180
+	thumb_func_end SetInWildMonRoom
 
-	thumb_func_start sub_081A718C
-sub_081A718C: @ 0x081A718C
+	thumb_func_start ClearInWildMonRoom
+ClearInWildMonRoom: @ 0x081A718C
 	ldr r1, _081A7194
 	movs r0, #0
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
 _081A7194: .4byte 0x0300128A
-	thumb_func_end sub_081A718C
+	thumb_func_end ClearInWildMonRoom
 
-	thumb_func_start sub_081A7198
-sub_081A7198: @ 0x081A7198
+	thumb_func_start SavePikeChallenge
+SavePikeChallenge: @ 0x081A7198
 	push {r4, lr}
 	ldr r4, _081A71D0
 	ldr r0, [r4]
@@ -527,19 +527,19 @@ _081A71D0: .4byte 0x03005AF0
 _081A71D4: .4byte 0x02037282
 _081A71D8: .4byte 0x00000CA8
 _081A71DC: .4byte 0x00000CA9
-	thumb_func_end sub_081A7198
+	thumb_func_end SavePikeChallenge
 
-	thumb_func_start sub_081A71E0
-sub_081A71E0: @ 0x081A71E0
+	thumb_func_start PikeDummy1
+PikeDummy1: @ 0x081A71E0
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_081A71E0
+	thumb_func_end PikeDummy1
 
-	thumb_func_start nullsub_124
-nullsub_124: @ 0x081A71E4
+	thumb_func_start PikeDummy2
+PikeDummy2: @ 0x081A71E4
 	bx lr
 	.align 2, 0
-	thumb_func_end nullsub_124
+	thumb_func_end PikeDummy2
 
 	thumb_func_start GetRoomInflictedStatus
 GetRoomInflictedStatus: @ 0x081A71E8
@@ -1496,14 +1496,14 @@ _081A78FC: .4byte 0x03001290
 _081A7900: .4byte 0x085DDB54
 	thumb_func_end GetNPCRoomGraphicsId
 
-	thumb_func_start sub_081A7904
-sub_081A7904: @ 0x081A7904
+	thumb_func_start GetInWildMonRoom
+GetInWildMonRoom: @ 0x081A7904
 	ldr r0, _081A790C
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
 _081A790C: .4byte 0x0300128A
-	thumb_func_end sub_081A7904
+	thumb_func_end GetInWildMonRoom
 
 	thumb_func_start TryGenerateBattlePikeWildMon
 TryGenerateBattlePikeWildMon: @ 0x081A7910
@@ -2472,7 +2472,7 @@ _081A8052:
 	lsls r0, r6, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, r7, #0
-	bl sub_0816245C
+	bl GetRandomScaledFrontierTrainerId
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
 	movs r3, #0
@@ -2571,7 +2571,7 @@ _081A8120:
 	lsls r0, r5, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #1
-	bl sub_0816245C
+	bl GetRandomScaledFrontierTrainerId
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
 	movs r3, #0
@@ -2634,7 +2634,7 @@ _081A81A4:
 _081A81A6:
 	lsrs r0, r7, #0x18
 	movs r1, #1
-	bl sub_0816245C
+	bl GetRandomScaledFrontierTrainerId
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
 	movs r3, #0

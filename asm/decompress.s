@@ -286,8 +286,8 @@ Unused_LZDecompressWramIndirect: @ 0x08034568
 	bx r0
 	thumb_func_end Unused_LZDecompressWramIndirect
 
-	thumb_func_start sub_08034574
-sub_08034574: @ 0x08034574
+	thumb_func_start StitchObjectsOn8x8Canvas
+StitchObjectsOn8x8Canvas: @ 0x08034574
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -625,7 +625,7 @@ _080347BC:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08034574
+	thumb_func_end StitchObjectsOn8x8Canvas
 
 	thumb_func_start GetDecompressedDataSize
 GetDecompressedDataSize: @ 0x080347CC

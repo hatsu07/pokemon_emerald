@@ -152,7 +152,7 @@ gPokemonSummaryScreenData_085ECE88: @ 0x085ECE88
 	.2byte 0x1823, 0x1824, 0x1824, 0x1824, 0x1824, 0x103D, 0x103D, 0x103D
 	.2byte 0x103D, 0x182E, 0x182D, 0x182D, 0x182D, 0x182D, 0x182D, 0x182D
 	.2byte 0x182D, 0x182D
-	@ pret/pokeemerald-jp direct xref for 0x085ECFBC: pokemon_summary_screen.s: sub_081C1AC8
+	@ pret/pokeemerald-jp direct xref for 0x085ECFBC: pokemon_summary_screen.s: TilemapFiveMovesDisplay
 	.globl gPokemonSummaryScreenData_085ECFBC
 gPokemonSummaryScreenData_085ECFBC: @ 0x085ECFBC
 	@ analyzed canonical ROM range 0x085ECFBC-0x085ED033
@@ -166,35 +166,35 @@ gPokemonSummaryScreenData_085ECFBC: @ 0x085ECFBC
 	.2byte 0x003E, 0x0021, 0x0021, 0x0021, 0x0021, 0x0021, 0x0021, 0x0021
 	.2byte 0x0021, 0x0021, 0x0021, 0x0021, 0x0021, 0x0021, 0x0021, 0x0021
 	.2byte 0x0021, 0x0021, 0x0021, 0x0021
-	@ pret/pokeemerald-jp direct xref for 0x085ED034: pokemon_summary_screen.s: sub_081C19A8, sub_081C1A24
+	@ pret/pokeemerald-jp direct xref for 0x085ED034: pokemon_summary_screen.s: PositionStatusSlidingWindow, Task_SlideStatusWindow
 	.globl gPokemonSummaryScreenData_085ED034
 gPokemonSummaryScreenData_085ED034: @ 0x085ED034
 	@ analyzed canonical ROM range 0x085ED034-0x085ED03F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0xCE98, 0x085E, 0x0001, 0x020A, 0x1100, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085ED040: pokemon_summary_screen.s: sub_081C19A8, sub_081C1A24
+	@ pret/pokeemerald-jp direct xref for 0x085ED040: pokemon_summary_screen.s: PositionStatusSlidingWindow, Task_SlideStatusWindow
 	.globl gPokemonSummaryScreenData_085ED040
 gPokemonSummaryScreenData_085ED040: @ 0x085ED040
 	@ analyzed canonical ROM range 0x085ED040-0x085ED04B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0xCE98, 0x085E, 0x0001, 0x020A, 0x3100, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085ED04C: pokemon_summary_screen.s: sub_081C16D8, sub_081C1754
+	@ pret/pokeemerald-jp direct xref for 0x085ED04C: pokemon_summary_screen.s: PositionPowerAccSlidingWindow, Task_SlidePowerAccWindow
 	.globl gPokemonSummaryScreenData_085ED04C
 gPokemonSummaryScreenData_085ED04C: @ 0x085ED04C
 	@ analyzed canonical ROM range 0x085ED04C-0x085ED057
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0xCEC0, 0x085E, 0x0000, 0x0709, 0x2D01, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085ED058: pokemon_summary_screen.s: sub_081C1830, sub_081C18B4
+	@ pret/pokeemerald-jp direct xref for 0x085ED058: pokemon_summary_screen.s: PositionAppealJamSlidingWindow, Task_SlideAppealJamWindow
 	.globl gPokemonSummaryScreenData_085ED058
 gPokemonSummaryScreenData_085ED058: @ 0x085ED058
 	@ analyzed canonical ROM range 0x085ED058-0x085ED063
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0xCF3E, 0x085E, 0x0000, 0x0709, 0x2D01, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085ED064: pokemon_summary_screen.s: sub_081C02E8
+	@ pret/pokeemerald-jp direct xref for 0x085ED064: pokemon_summary_screen.s: AdvanceMultiBattleMonIndex
 	.globl gPokemonSummaryScreenData_085ED064
 gPokemonSummaryScreenData_085ED064: @ 0x085ED064
 	@ analyzed canonical ROM range 0x085ED064-0x085ED06B

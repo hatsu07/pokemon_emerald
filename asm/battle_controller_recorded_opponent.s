@@ -2779,7 +2779,7 @@ _08188622:
 	lsls r0, r0, #4
 	cmp r1, r0
 	bne _0818863C
-	bl sub_08068688
+	bl GetUnionRoomTrainerPic
 	b _08188654
 	.align 2, 0
 _08188638: .4byte 0x0203886A
@@ -3366,7 +3366,7 @@ _08188AD0:
 	cmp r0, #0
 	bne _08188BAC
 	movs r0, #0
-	bl sub_0805E7B8
+	bl SetBattlerSpriteAffineMode
 	adds r0, r4, #0
 	bl DoMoveAnim
 	ldr r0, [r7]
@@ -3388,7 +3388,7 @@ _08188AFA:
 	cmp r0, #0
 	bne _08188BAC
 	movs r0, #1
-	bl sub_0805E7B8
+	bl SetBattlerSpriteAffineMode
 	ldr r0, [r7]
 	ldrb r2, [r6]
 	ldr r1, [r0]

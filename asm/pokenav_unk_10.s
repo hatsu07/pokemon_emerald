@@ -935,7 +935,7 @@ _081D01C2:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #1
-	bl sub_08199A88
+	bl BgDmaFill
 	ldr r1, _081D0214
 	str r4, [sp]
 	movs r0, #1
@@ -1021,7 +1021,7 @@ _081D0288:
 	adds r0, r5, #0
 	bl sub_081D09F4
 	movs r0, #0xa
-	bl sub_081C7364
+	bl PrintHelpBarText
 	movs r0, #0
 	b _081D02FA
 _081D0298:
@@ -1054,7 +1054,7 @@ _081D0298:
 	movs r0, #3
 	bl HideBg
 	movs r0, #1
-	bl sub_081C7280
+	bl PokenavFadeScreen
 	movs r0, #0
 	b _081D02FA
 _081D02EC:
@@ -1086,7 +1086,7 @@ _081D0310:
 	movs r0, #5
 	bl PlaySE
 	movs r0, #0
-	bl sub_081C7280
+	bl PokenavFadeScreen
 	movs r0, #0
 	b _081D032E
 _081D0320:
@@ -1216,7 +1216,7 @@ _081D040C:
 	adds r0, r5, #0
 	bl sub_081D05AC
 	movs r0, #0xb
-	bl sub_081C7364
+	bl PrintHelpBarText
 	movs r0, #0
 	b _081D0436
 _081D0426:
@@ -1330,7 +1330,7 @@ _081D04E0:
 	adds r0, r5, #0
 	bl sub_081D0534
 	movs r0, #0xa
-	bl sub_081C7364
+	bl PrintHelpBarText
 	movs r0, #0
 	b _081D050A
 _081D04FA:
@@ -1765,7 +1765,7 @@ sub_081D0864: @ 0x081D0864
 	strh r0, [r4, #0x10]
 	movs r0, #0xf
 	movs r1, #0
-	bl sub_081C7150
+	bl PokenavFillPalette
 	add sp, #0xc
 	pop {r4}
 	pop {r0}

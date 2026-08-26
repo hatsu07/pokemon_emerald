@@ -118,7 +118,7 @@ EvolutionScene: @ 0x0813DB90
 	ldr r1, _0813DE38
 	movs r0, #9
 	strb r0, [r1]
-	bl sub_08035528
+	bl InitBattleBgsVideo
 	bl LoadBattleTextboxAndBackground
 	bl ResetSpriteData
 	bl ScanlineEffect_Stop
@@ -438,7 +438,7 @@ CB2_EvolutionSceneLoadGraphics: @ 0x0813DE80
 	ldr r1, _0813E048
 	movs r0, #9
 	strb r0, [r1]
-	bl sub_08035528
+	bl InitBattleBgsVideo
 	bl LoadBattleTextboxAndBackground
 	bl ResetSpriteData
 	bl FreeAllSpritePalettes
@@ -659,7 +659,7 @@ _0813E170: .4byte 0x0813FDA1
 _0813E174: .4byte 0x0813FE2D
 _0813E178: .4byte 0x03002360
 _0813E17C:
-	bl sub_0807EBD4
+	bl LoadTradeAnimGfx
 	b _0813E284
 _0813E182:
 	movs r0, #0x20
@@ -1252,7 +1252,7 @@ Task_EvolutionScene: @ 0x0813E638
 	lsls r0, r0, #3
 	adds r0, r0, r5
 	strh r2, [r0, #0x18]
-	bl sub_081401FC
+	bl StopBgAnimation
 	bl _0813F26C
 	.align 2, 0
 _0813E6A8: .4byte 0x03005B60
@@ -1511,7 +1511,7 @@ _0813E906:
 	ldr r1, [r0]
 	ldrb r0, [r1]
 	ldrb r1, [r1, #1]
-	bl sub_0817C260
+	bl CycleEvolutionMonSprite
 	strb r0, [r4, #2]
 	mov r0, r8
 	adds r1, r0, r7
@@ -1624,7 +1624,7 @@ _0813E9EE:
 	adds r1, #4
 	movs r2, #0x60
 	bl memcpy
-	bl sub_0814023C
+	bl RestoreBgAfterAnim
 	movs r0, #0
 	str r0, [sp]
 	movs r0, #0x1c
@@ -2362,7 +2362,7 @@ _0813F05E:
 	beq _0813F068
 	b _0813F26C
 _0813F068:
-	bl sub_081C14C8
+	bl GetMoveSlotToReplace
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	cmp r6, #4
@@ -2668,7 +2668,7 @@ _0813F320:
 	movs r0, #0
 	adds r1, r4, #0
 	movs r2, #1
-	bl sub_0807EBE0
+	bl DrawTextOnTradeWindow
 	ldr r1, _0813F348
 	lsls r0, r7, #2
 	adds r0, r0, r7
@@ -2835,7 +2835,7 @@ _0813F49E:
 	ldr r1, [r0]
 	ldrb r0, [r1]
 	ldrb r1, [r1, #1]
-	bl sub_0817C260
+	bl CycleEvolutionMonSprite
 	strb r0, [r4, #2]
 	b _0813F768
 	.align 2, 0
@@ -2963,7 +2963,7 @@ _0813F5AE:
 	movs r0, #0
 	adds r1, r4, #0
 	movs r2, #1
-	bl sub_0807EBE0
+	bl DrawTextOnTradeWindow
 	ldr r0, _0813F624
 	bl PlayFanfare
 	ldr r2, _0813F628
@@ -3077,7 +3077,7 @@ _0813F6B8:
 	ldr r1, _0813F6D8
 	movs r0, #0
 	movs r2, #1
-	bl sub_0807EBE0
+	bl DrawTextOnTradeWindow
 	ldr r0, _0813F6DC
 	mov r2, r8
 	adds r1, r2, r7
@@ -3209,7 +3209,7 @@ _0813F7D0:
 	movs r0, #0
 	adds r1, r4, #0
 	movs r2, #1
-	bl sub_0807EBE0
+	bl DrawTextOnTradeWindow
 	ldr r1, _0813F800
 	lsls r0, r7, #2
 	adds r0, r0, r7
@@ -3246,7 +3246,7 @@ _0813F81E:
 	ldr r1, _0813F858
 	movs r0, #0
 	movs r2, #1
-	bl sub_0807EBE0
+	bl DrawTextOnTradeWindow
 	ldr r0, _0813F85C
 	lsls r1, r7, #2
 	adds r1, r1, r7
@@ -3350,7 +3350,7 @@ _0813F90E:
 	ldr r1, _0813F938
 	movs r0, #0
 	movs r2, #1
-	bl sub_0807EBE0
+	bl DrawTextOnTradeWindow
 	ldr r0, _0813F93C
 	mov r2, r8
 	adds r1, r2, r7
@@ -3383,7 +3383,7 @@ _0813F95A:
 	ldr r1, _0813F980
 	movs r0, #0
 	movs r2, #1
-	bl sub_0807EBE0
+	bl DrawTextOnTradeWindow
 	ldr r0, _0813F984
 	mov r2, r8
 	adds r1, r2, r7
@@ -3412,7 +3412,7 @@ _0813F988:
 	ldr r1, _0813FA24
 	movs r0, #0
 	movs r2, #1
-	bl sub_0807EBE0
+	bl DrawTextOnTradeWindow
 	ldr r0, _0813FA28
 	mov r2, r8
 	adds r1, r2, r7
@@ -3502,7 +3502,7 @@ _0813FA54:
 	ldr r1, _0813FAA4
 	movs r0, #0
 	movs r2, #1
-	bl sub_0807EBE0
+	bl DrawTextOnTradeWindow
 	ldr r1, _0813FAA8
 	mov r2, r8
 	adds r0, r2, r7
@@ -3543,7 +3543,7 @@ _0813FAAC:
 	ldr r1, _0813FAE4
 	movs r0, #0
 	movs r2, #1
-	bl sub_0807EBE0
+	bl DrawTextOnTradeWindow
 	ldr r1, _0813FAE8
 	mov r2, r8
 	adds r0, r2, r7
@@ -3627,7 +3627,7 @@ _0813FB7E:
 	beq _0813FB8A
 	b _0813FD8C
 _0813FB8A:
-	bl sub_081C14C8
+	bl GetMoveSlotToReplace
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	cmp r6, #4
@@ -3663,7 +3663,7 @@ _0813FBB4:
 	ldr r1, _0813FBFC
 	movs r0, #0
 	movs r2, #1
-	bl sub_0807EBE0
+	bl DrawTextOnTradeWindow
 	ldr r1, _0813FC00
 	mov r2, r8
 	adds r0, r2, r7
@@ -3707,7 +3707,7 @@ _0813FC04:
 	ldr r1, _0813FC64
 	movs r0, #0
 	movs r2, #1
-	bl sub_0807EBE0
+	bl DrawTextOnTradeWindow
 	ldr r0, _0813FC68
 	mov r2, r8
 	adds r1, r2, r7
@@ -3742,7 +3742,7 @@ _0813FC86:
 	ldr r1, _0813FCAC
 	movs r0, #0
 	movs r2, #1
-	bl sub_0807EBE0
+	bl DrawTextOnTradeWindow
 	ldr r0, _0813FCB0
 	mov r2, r8
 	adds r1, r2, r7
@@ -3774,7 +3774,7 @@ _0813FCB4:
 	ldr r1, _0813FCF8
 	movs r0, #0
 	movs r2, #1
-	bl sub_0807EBE0
+	bl DrawTextOnTradeWindow
 	ldr r1, _0813FCFC
 	mov r2, r8
 	adds r0, r2, r7
@@ -3794,7 +3794,7 @@ _0813FD00:
 	ldr r1, _0813FD30
 	movs r0, #0
 	movs r2, #1
-	bl sub_0807EBE0
+	bl DrawTextOnTradeWindow
 	ldr r1, _0813FD34
 	mov r2, r8
 	adds r0, r2, r7
@@ -3818,7 +3818,7 @@ _0813FD38:
 	ldr r1, _0813FD60
 	movs r0, #0
 	movs r2, #1
-	bl sub_0807EBE0
+	bl DrawTextOnTradeWindow
 	ldr r1, _0813FD64
 	mov r2, r8
 	adds r0, r2, r7
@@ -3972,8 +3972,8 @@ _0813FEAC: .4byte 0x02022AD4
 _0813FEB0: .4byte 0x02022AD6
 	thumb_func_end VBlankCB_TradeEvolutionScene
 
-	thumb_func_start sub_0813FEB4
-sub_0813FEB4: @ 0x0813FEB4
+	thumb_func_start Task_UpdateBgPalette
+Task_UpdateBgPalette: @ 0x0813FEB4
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -4067,10 +4067,10 @@ _0813FF62:
 	bx r0
 	.align 2, 0
 _0813FF68: .4byte 0x0203A850
-	thumb_func_end sub_0813FEB4
+	thumb_func_end Task_UpdateBgPalette
 
-	thumb_func_start sub_0813FF6C
-sub_0813FF6C: @ 0x0813FF6C
+	thumb_func_start CreateBgAnimTask
+CreateBgAnimTask: @ 0x0813FF6C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -4105,10 +4105,10 @@ _0813FFA6:
 	bx r0
 	.align 2, 0
 _0813FFAC: .4byte 0x03005B60
-	thumb_func_end sub_0813FF6C
+	thumb_func_end CreateBgAnimTask
 
-	thumb_func_start sub_0813FFB0
-sub_0813FFB0: @ 0x0813FFB0
+	thumb_func_start Task_AnimateBg
+Task_AnimateBg: @ 0x0813FFB0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4207,7 +4207,7 @@ _0814006E:
 _0814007C: .4byte 0x02022AD4
 _08140080: .4byte 0x02022AD6
 _08140084: .4byte 0x0813FEB5
-	thumb_func_end sub_0813FFB0
+	thumb_func_end Task_AnimateBg
 
 	thumb_func_start InitMovingBgValues
 InitMovingBgValues: @ 0x08140088
@@ -4341,7 +4341,7 @@ _081401A6:
 	movs r1, #5
 	bl CreateTask
 	adds r0, r5, #0
-	bl sub_0813FF6C
+	bl CreateBgAnimTask
 	add sp, #4
 	pop {r4, r5, r6}
 	pop {r0}
@@ -4352,8 +4352,8 @@ _081401C0: .4byte 0x00000808
 _081401C4: .4byte 0x0813FEB5
 	thumb_func_end InitMovingBackgroundTask
 
-	thumb_func_start sub_081401C8
-sub_081401C8: @ 0x081401C8
+	thumb_func_start PauseBgPaletteAnim
+PauseBgPaletteAnim: @ 0x081401C8
 	push {lr}
 	ldr r0, _081401F4
 	bl FindTaskIdByFunc
@@ -4378,10 +4378,10 @@ _081401E6:
 	.align 2, 0
 _081401F4: .4byte 0x0813FEB5
 _081401F8: .4byte 0x03005B60
-	thumb_func_end sub_081401C8
+	thumb_func_end PauseBgPaletteAnim
 
-	thumb_func_start sub_081401FC
-sub_081401FC: @ 0x081401FC
+	thumb_func_start StopBgAnimation
+StopBgAnimation: @ 0x081401FC
 	push {lr}
 	ldr r0, _08140234
 	bl FindTaskIdByFunc
@@ -4403,16 +4403,16 @@ _08140222:
 	movs r1, #0xa0
 	movs r2, #0x20
 	bl FillPalette
-	bl sub_0814023C
+	bl RestoreBgAfterAnim
 	pop {r0}
 	bx r0
 	.align 2, 0
 _08140234: .4byte 0x0813FEB5
 _08140238: .4byte 0x0813FFB1
-	thumb_func_end sub_081401FC
+	thumb_func_end StopBgAnimation
 
-	thumb_func_start sub_0814023C
-sub_0814023C: @ 0x0814023C
+	thumb_func_start RestoreBgAfterAnim
+RestoreBgAfterAnim: @ 0x0814023C
 	push {lr}
 	movs r0, #0x50
 	movs r1, #0
@@ -4456,7 +4456,7 @@ _08140298: .4byte 0x02022ACC
 _0814029C: .4byte 0x02022ACE
 _081402A0: .4byte 0x02022AD0
 _081402A4: .4byte 0x0203A850
-	thumb_func_end sub_0814023C
+	thumb_func_end RestoreBgAfterAnim
 
 	thumb_func_start EvoScene_DoMonAnimation
 EvoScene_DoMonAnimation: @ 0x081402A8

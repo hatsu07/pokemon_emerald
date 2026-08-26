@@ -148,7 +148,7 @@ LaunchBattleAnimation: @ 0x080A3310
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080A33B0
-	bl sub_080A7B40
+	bl InitPrioritiesForVisibleBattlers
 	movs r0, #0
 	bl UpdateOamPriorityInAllHealthboxes
 	movs r4, #0
@@ -953,7 +953,7 @@ _080A3936:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080A3964
-	bl sub_080A7B40
+	bl InitPrioritiesForVisibleBattlers
 	movs r0, #1
 	bl UpdateOamPriorityInAllHealthboxes
 _080A3964:
@@ -999,8 +999,8 @@ ScriptCmd_playse: @ 0x080A3994
 _080A39B8: .4byte 0x02038090
 	thumb_func_end ScriptCmd_playse
 
-	thumb_func_start sub_080A39BC
-sub_080A39BC: @ 0x080A39BC
+	thumb_func_start Task_InitUpdateMonBg
+Task_InitUpdateMonBg: @ 0x080A39BC
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1108,7 +1108,7 @@ _080A3A90: .4byte 0x02022AD0
 _080A3A94: .4byte 0x02022AD2
 _080A3A98: .4byte 0x03005B60
 _080A3A9C: .4byte 0x020380D0
-	thumb_func_end sub_080A39BC
+	thumb_func_end Task_InitUpdateMonBg
 
 	thumb_func_start ScriptCmd_monbg
 ScriptCmd_monbg: @ 0x080A3AA0
@@ -1378,7 +1378,7 @@ _080A3CA4:
 	bl RequestDma3Fill
 _080A3CC0:
 	add r0, sp, #0x10
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	add r0, sp, #0x20
 	movs r1, #0
 	strh r1, [r0]
@@ -1532,7 +1532,7 @@ _080A3DF6:
 	bne _080A3E20
 	b _080A3F2E
 _080A3E20:
-	bl sub_080A3F68
+	bl FlipBattlerBgTiles
 	b _080A3F2E
 _080A3E26:
 	ldr r1, _080A3F3C
@@ -1550,7 +1550,7 @@ _080A3E26:
 	bl RequestDma3Fill
 	add r0, sp, #0x10
 	movs r1, #2
-	bl sub_080A6458
+	bl GetBattleAnimBgData
 	add r0, sp, #0x24
 	movs r4, #0
 	strh r4, [r0]
@@ -1676,8 +1676,8 @@ _080A3F60: .4byte 0x05000120
 _080A3F64: .4byte 0x04000008
 	thumb_func_end MoveBattlerSpriteToBG
 
-	thumb_func_start sub_080A3F68
-sub_080A3F68: @ 0x080A3F68
+	thumb_func_start FlipBattlerBgTiles
+FlipBattlerBgTiles: @ 0x080A3F68
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	ldr r0, _080A3FE4
@@ -1689,7 +1689,7 @@ sub_080A3F68: @ 0x080A3F68
 	cmp r0, #0
 	beq _080A3FDA
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	ldr r6, [sp, #4]
 	movs r5, #0
 	movs r0, #7
@@ -1744,10 +1744,10 @@ _080A3FDA:
 	bx r0
 	.align 2, 0
 _080A3FE4: .4byte 0x02039BD4
-	thumb_func_end sub_080A3F68
+	thumb_func_end FlipBattlerBgTiles
 
-	thumb_func_start sub_080A3FE8
-sub_080A3FE8: @ 0x080A3FE8
+	thumb_func_start RelocateBattleBgPal
+RelocateBattleBgPal: @ 0x080A3FE8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1797,17 +1797,17 @@ _080A4034:
 	bx r0
 	.align 2, 0
 _080A4040: .4byte 0x00000FFF
-	thumb_func_end sub_080A3FE8
+	thumb_func_end RelocateBattleBgPal
 
-	thumb_func_start sub_080A4044
-sub_080A4044: @ 0x080A4044
+	thumb_func_start ResetBattleAnimBg
+ResetBattleAnimBg: @ 0x080A4044
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	cmp r4, #0
 	beq _080A4064
 	bl IsContest
@@ -1817,7 +1817,7 @@ sub_080A4044: @ 0x080A4044
 	beq _080A4080
 _080A4064:
 	movs r0, #1
-	bl sub_080A6530
+	bl ClearBattleAnimBg
 	ldr r0, _080A4078
 	movs r1, #0
 	strh r1, [r0]
@@ -1829,7 +1829,7 @@ _080A4078: .4byte 0x02022ACC
 _080A407C: .4byte 0x02022ACE
 _080A4080:
 	movs r0, #2
-	bl sub_080A6530
+	bl ClearBattleAnimBg
 	ldr r0, _080A4098
 	strh r4, [r0]
 	ldr r0, _080A409C
@@ -1842,7 +1842,7 @@ _080A408E:
 	.align 2, 0
 _080A4098: .4byte 0x02022AD0
 _080A409C: .4byte 0x02022AD2
-	thumb_func_end sub_080A4044
+	thumb_func_end ResetBattleAnimBg
 
 	thumb_func_start task_pA_ma0A_obj_to_bg_pal
 task_pA_ma0A_obj_to_bg_pal: @ 0x080A40A0
@@ -1858,7 +1858,7 @@ task_pA_ma0A_obj_to_bg_pal: @ 0x080A40A0
 	ldrb r4, [r5, #8]
 	ldrb r6, [r5, #0x14]
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	ldr r0, _080A4120
 	lsls r1, r4, #4
 	adds r1, r1, r4
@@ -2053,8 +2053,8 @@ _080A4240: .4byte 0x03005B60
 _080A4244: .4byte 0x02038090
 	thumb_func_end ScriptCmd_clearmonbg
 
-	thumb_func_start sub_080A4248
-sub_080A4248: @ 0x080A4248
+	thumb_func_start Task_ClearMonBg
+Task_ClearMonBg: @ 0x080A4248
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2096,7 +2096,7 @@ _080A428E:
 	cmp r0, #0xff
 	beq _080A42A6
 	adds r0, r4, #0
-	bl sub_080A4044
+	bl ResetBattleAnimBg
 	ldrb r0, [r6]
 	bl DestroyTask
 	movs r0, #0xff
@@ -2114,7 +2114,7 @@ _080A42A6:
 	movs r0, #1
 	eors r4, r0
 	adds r0, r4, #0
-	bl sub_080A4044
+	bl ResetBattleAnimBg
 	ldrb r0, [r6, #1]
 	bl DestroyTask
 	movs r0, #0xff
@@ -2129,7 +2129,7 @@ _080A42D2:
 	.align 2, 0
 _080A42D8: .4byte 0x020380D0
 _080A42DC: .4byte 0x03005B60
-	thumb_func_end sub_080A4248
+	thumb_func_end Task_ClearMonBg
 
 	thumb_func_start ScriptCmd_monbg_22
 ScriptCmd_monbg_22: @ 0x080A42E0
@@ -2347,8 +2347,8 @@ _080A4470: .4byte 0x03005B60
 _080A4474: .4byte 0x02038090
 	thumb_func_end ScriptCmd_clearmonbg_23
 
-	thumb_func_start sub_080A4478
-sub_080A4478: @ 0x080A4478
+	thumb_func_start Task_ClearMonBgStatic
+Task_ClearMonBgStatic: @ 0x080A4478
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -2392,7 +2392,7 @@ _080A44C2:
 	cmp r0, #0
 	beq _080A44D4
 	adds r0, r5, #0
-	bl sub_080A4044
+	bl ResetBattleAnimBg
 _080A44D4:
 	ldr r0, _080A450C
 	lsls r1, r6, #2
@@ -2413,7 +2413,7 @@ _080A44D4:
 	movs r0, #1
 	eors r5, r0
 	adds r0, r5, #0
-	bl sub_080A4044
+	bl ResetBattleAnimBg
 _080A4500:
 	adds r0, r6, #0
 	bl DestroyTask
@@ -2423,7 +2423,7 @@ _080A4506:
 	bx r0
 	.align 2, 0
 _080A450C: .4byte 0x03005B60
-	thumb_func_end sub_080A4478
+	thumb_func_end Task_ClearMonBgStatic
 
 	thumb_func_start ScriptCmd_setalpha
 ScriptCmd_setalpha: @ 0x080A4510
@@ -2924,14 +2924,14 @@ LoadMoveBg: @ 0x080A4890
 	ldr r5, _080A4904
 	adds r1, r5, #0
 	bl LZDecompressVram
-	bl sub_080A665C
+	bl GetBattleBgPaletteNum
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r2, #0x80
 	lsls r2, r2, #1
 	adds r1, r5, #0
 	movs r3, #0
-	bl sub_080A3FE8
+	bl RelocateBattleBgPal
 	ldr r1, _080A4908
 	ldr r0, _080A490C
 	str r5, [r0]
@@ -2946,7 +2946,7 @@ LoadMoveBg: @ 0x080A4890
 	adds r6, #4
 	adds r4, r4, r6
 	ldr r4, [r4]
-	bl sub_080A665C
+	bl GetBattleBgPaletteNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x14
@@ -4439,13 +4439,13 @@ _080A5458:
 	cmp r4, #1
 	bne _080A5468
 	movs r0, #0
-	bl sub_080A4044
+	bl ResetBattleAnimBg
 	b _080A546E
 	.align 2, 0
 _080A5464: .4byte 0x020205AC
 _080A5468:
 	movs r0, #1
-	bl sub_080A4044
+	bl ResetBattleAnimBg
 _080A546E:
 	pop {r4, r5, r6, r7}
 	pop {r0}

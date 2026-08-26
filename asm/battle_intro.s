@@ -312,8 +312,8 @@ _08118AD4: .4byte 0x08573008
 _08118AD8: .4byte 0x03005B60
 	thumb_func_end HandleIntroSlide
 
-	thumb_func_start sub_08118ADC
-sub_08118ADC: @ 0x08118ADC
+	thumb_func_start BattleIntroSlideEnd
+BattleIntroSlideEnd: @ 0x08118ADC
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -352,7 +352,7 @@ _08118B2C: .4byte 0x02022ACE
 _08118B30: .4byte 0x02022AD0
 _08118B34: .4byte 0x02022AD2
 _08118B38: .4byte 0x00003F3F
-	thumb_func_end sub_08118ADC
+	thumb_func_end BattleIntroSlideEnd
 
 	thumb_func_start BattleIntroSlide1
 BattleIntroSlide1: @ 0x08118B3C
@@ -633,7 +633,7 @@ _08118D6C: .4byte 0x0600E000
 _08118D70: .4byte 0x05000200
 _08118D74:
 	adds r0, r4, #0
-	bl sub_08118ADC
+	bl BattleIntroSlideEnd
 _08118D7A:
 	add sp, #4
 	pop {r3, r4}
@@ -1004,7 +1004,7 @@ _0811905C: .4byte 0x0600E000
 _08119060: .4byte 0x05000200
 _08119064:
 	adds r0, r5, #0
-	bl sub_08118ADC
+	bl BattleIntroSlideEnd
 _0811906A:
 	ldr r0, _08119090
 	adds r1, r6, r5
@@ -1312,7 +1312,7 @@ _081192D8: .4byte 0x0600E000
 _081192DC: .4byte 0x05000200
 _081192E0:
 	adds r0, r5, #0
-	bl sub_08118ADC
+	bl BattleIntroSlideEnd
 _081192E6:
 	ldr r0, _0811930C
 	lsls r1, r5, #2
@@ -1657,7 +1657,7 @@ _0811959C: .4byte 0x020388C8
 _081195A0: .4byte 0x03005B60
 _081195A4:
 	adds r0, r6, #0
-	bl sub_08118ADC
+	bl BattleIntroSlideEnd
 _081195AA:
 	add sp, #8
 	pop {r3, r4}
@@ -1937,7 +1937,7 @@ _081197F4: .4byte 0x020397C8
 _081197F8: .4byte 0x03005B60
 _081197FC:
 	adds r0, r4, #0
-	bl sub_08118ADC
+	bl BattleIntroSlideEnd
 _08119802:
 	add sp, #4
 	pop {r4, r5, r6}

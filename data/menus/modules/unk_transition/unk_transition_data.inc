@@ -68,58 +68,58 @@ gBattleTransitionFrontierLogoCirclesSpriteTemplate: @ 0x085FCA40
 	.globl gBattleTransitionFrontierCirclesMeet_Funcs
 gBattleTransitionFrontierCirclesMeet_Funcs: @ 0x085FCA58
 	.4byte sub_081DA31C @ Circles_Init
-	.4byte sub_081DA464 @ CirclesMeet_CreateSprites
+	.4byte CirclesMeet_CreateSprites @ CirclesMeet_CreateSprites
 	.4byte sub_081DA40C @ WaitForLogoCirclesAnim
 	.4byte sub_081DA39C @ FadeInCenterLogoCircle
-	.4byte sub_081DA4D0 @ CirclesMeet_End
+	.4byte CirclesMeet_End @ CirclesMeet_End
 
 	.globl gBattleTransitionFrontierCirclesCross_Funcs
 gBattleTransitionFrontierCirclesCross_Funcs: @ 0x085FCA6C
 	.4byte sub_081DA31C @ Circles_Init
-	.4byte sub_081DA53C @ CirclesCross_CreateSprites
+	.4byte CirclesCross_CreateSprites @ CirclesCross_CreateSprites
 	.4byte sub_081DA40C @ WaitForLogoCirclesAnim
 	.4byte sub_081DA39C @ FadeInCenterLogoCircle
-	.4byte sub_081DA5A8 @ CirclesCross_End
+	.4byte CirclesCross_End @ CirclesCross_End
 
 	.globl gBattleTransitionFrontierCirclesAsymmetricSpiral_Funcs
 gBattleTransitionFrontierCirclesAsymmetricSpiral_Funcs: @ 0x085FCA80
 	.4byte sub_081DA31C @ Circles_Init
-	.4byte sub_081DA614 @ CirclesAsymmetricSpiral_CreateSprites
+	.4byte CirclesAsymmetricSpiral_CreateSprites @ CirclesAsymmetricSpiral_CreateSprites
 	.4byte sub_081DA40C @ WaitForLogoCirclesAnim
 	.4byte sub_081DA39C @ FadeInCenterLogoCircle
-	.4byte sub_081DA694 @ CirclesAsymmetricSpiral_End
+	.4byte CirclesAsymmetricSpiral_End @ CirclesAsymmetricSpiral_End
 
 	.globl gBattleTransitionFrontierCirclesSymmetricSpiral_Funcs
 gBattleTransitionFrontierCirclesSymmetricSpiral_Funcs: @ 0x085FCA94
 	.4byte sub_081DA31C @ Circles_Init
-	.4byte sub_081DA700 @ CirclesSymmetricSpiral_CreateSprites
+	.4byte CirclesSymmetricSpiral_CreateSprites @ CirclesSymmetricSpiral_CreateSprites
 	.4byte sub_081DA40C @ WaitForLogoCirclesAnim
 	.4byte sub_081DA39C @ FadeInCenterLogoCircle
-	.4byte sub_081DA784 @ CirclesSymmetricSpiral_End
+	.4byte CirclesSymmetricSpiral_End @ CirclesSymmetricSpiral_End
 
 	.globl gBattleTransitionFrontierCirclesMeetInSeq_Funcs
 gBattleTransitionFrontierCirclesMeetInSeq_Funcs: @ 0x085FCAA8
 	.4byte sub_081DA31C @ Circles_Init
-	.4byte sub_081DA7F0 @ CirclesMeetInSeq_CreateSprites
+	.4byte CirclesMeetInSeq_CreateSprites @ CirclesMeetInSeq_CreateSprites
 	.4byte sub_081DA40C @ WaitForLogoCirclesAnim
 	.4byte sub_081DA39C @ FadeInCenterLogoCircle
-	.4byte sub_081DA87C @ CirclesMeetInSeq_End
+	.4byte CirclesMeetInSeq_End @ CirclesMeetInSeq_End
 
 	.globl gBattleTransitionFrontierCirclesCrossInSeq_Funcs
 gBattleTransitionFrontierCirclesCrossInSeq_Funcs: @ 0x085FCABC
 	.4byte sub_081DA31C @ Circles_Init
-	.4byte sub_081DA8E8 @ CirclesCrossInSeq_CreateSprites
+	.4byte CirclesCrossInSeq_CreateSprites @ CirclesCrossInSeq_CreateSprites
 	.4byte sub_081DA40C @ WaitForLogoCirclesAnim
 	.4byte sub_081DA39C @ FadeInCenterLogoCircle
-	.4byte sub_081DA974 @ CirclesCrossInSeq_End
+	.4byte CirclesCrossInSeq_End @ CirclesCrossInSeq_End
 
 	.globl gBattleTransitionFrontierCirclesAsymmetricSpiralInSeq_Funcs
 gBattleTransitionFrontierCirclesAsymmetricSpiralInSeq_Funcs: @ 0x085FCAD0
 	.4byte sub_081DA31C @ Circles_Init
-	.4byte sub_081DA9E0 @ CirclesAsymmetricSpiralInSeq_CreateSprites
+	.4byte CirclesAsymmetricSpiralInSeq_CreateSprites @ CirclesAsymmetricSpiralInSeq_CreateSprites
 	.4byte sub_081DA40C @ WaitForLogoCirclesAnim
 	.4byte sub_081DA39C @ FadeInCenterLogoCircle
-	.4byte sub_081DAA74 @ CirclesAsymmetricSpiralInSeq_End
+	.4byte CirclesAsymmetricSpiralInSeq_End @ CirclesAsymmetricSpiralInSeq_End
 
 	.globl gBattleTransitionFrontierCirclesSymmetricSpiralInSeq_Funcs
 gBattleTransitionFrontierCirclesSymmetricSpiralInSeq_Funcs: @ 0x085FCAE4

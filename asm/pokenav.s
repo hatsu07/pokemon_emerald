@@ -199,7 +199,7 @@ Task_RunLoopedTask_LinkMode: @ 0x081C69A4
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
-	bl sub_08086EFC
+	bl Overworld_IsRecvQueueAtMax
 	cmp r0, #0
 	bne _081C6A0A
 	adds r0, r5, #0
@@ -285,8 +285,8 @@ _081C6A5C: .4byte 0x081C6BC1
 _081C6A60: .4byte 0x081C6BD9
 	thumb_func_end CB2_InitPokeNav
 
-	thumb_func_start sub_081C6A64
-sub_081C6A64: @ 0x081C6A64
+	thumb_func_start OpenPokenavForTutorial
+OpenPokenavForTutorial: @ 0x081C6A64
 	push {lr}
 	ldr r0, _081C6A78
 	bl SetMainCallback2
@@ -297,10 +297,10 @@ sub_081C6A64: @ 0x081C6A64
 	bx r0
 	.align 2, 0
 _081C6A78: .4byte 0x081C6A7D
-	thumb_func_end sub_081C6A64
+	thumb_func_end OpenPokenavForTutorial
 
-	thumb_func_start sub_081C6A7C
-sub_081C6A7C: @ 0x081C6A7C
+	thumb_func_start CB2_InitPokenavForTutorial
+CB2_InitPokenavForTutorial: @ 0x081C6A7C
 	push {r4, lr}
 	bl UpdatePaletteFade
 	ldr r0, _081C6AA4
@@ -347,7 +347,7 @@ _081C6AE0:
 _081C6AE8: .4byte 0x081C6BED
 _081C6AEC: .4byte 0x081C6BC1
 _081C6AF0: .4byte 0x081C6BD9
-	thumb_func_end sub_081C6A7C
+	thumb_func_end CB2_InitPokenavForTutorial
 
 	thumb_func_start FreePokenavResources
 FreePokenavResources: @ 0x081C6AF4

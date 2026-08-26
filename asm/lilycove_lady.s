@@ -16,8 +16,8 @@ _0818D6E4: .4byte 0x03005AEC
 _0818D6E8: .4byte 0x00003B58
 	thumb_func_end GetLilycoveLadyId
 
-	thumb_func_start sub_0818D6EC
-sub_0818D6EC: @ 0x0818D6EC
+	thumb_func_start SetLilycoveLadyGfx
+SetLilycoveLadyGfx: @ 0x0818D6EC
 	push {r4, r5, lr}
 	ldr r5, _0818D730
 	ldr r4, _0818D734
@@ -65,7 +65,7 @@ _0818D750:
 	bx r0
 	.align 2, 0
 _0818D758: .4byte 0x02037290
-	thumb_func_end sub_0818D6EC
+	thumb_func_end SetLilycoveLadyGfx
 
 	thumb_func_start SetLilycoveLady
 SetLilycoveLady: @ 0x0818D75C
@@ -108,8 +108,8 @@ _0818D79E:
 	.align 2, 0
 	thumb_func_end SetLilycoveLady
 
-	thumb_func_start sub_0818D7A4
-sub_0818D7A4: @ 0x0818D7A4
+	thumb_func_start ResetLilycoveLadyForRecordMix
+ResetLilycoveLadyForRecordMix: @ 0x0818D7A4
 	push {lr}
 	bl GetLilycoveLadyId
 	lsls r0, r0, #0x18
@@ -129,15 +129,15 @@ _0818D7C2:
 	bl sub_0818DD10
 	b _0818D7D2
 _0818D7C8:
-	bl sub_0818D8F0
+	bl ResetFavorLadyForRecordMix
 	b _0818D7D2
 _0818D7CE:
-	bl sub_0818E2D0
+	bl ResetContestLadyForRecordMix
 _0818D7D2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0818D7A4
+	thumb_func_end ResetLilycoveLadyForRecordMix
 
 	thumb_func_start SetLilycoveLadyRandomly
 SetLilycoveLadyRandomly: @ 0x0818D7D8
@@ -175,8 +175,8 @@ _0818D812:
 	.align 2, 0
 	thumb_func_end SetLilycoveLadyRandomly
 
-	thumb_func_start sub_0818D818
-sub_0818D818: @ 0x0818D818
+	thumb_func_start Script_GetLilycoveLadyId
+Script_GetLilycoveLadyId: @ 0x0818D818
 	push {r4, lr}
 	ldr r4, _0818D82C
 	bl GetLilycoveLadyId
@@ -188,10 +188,10 @@ sub_0818D818: @ 0x0818D818
 	bx r0
 	.align 2, 0
 _0818D82C: .4byte 0x02037290
-	thumb_func_end sub_0818D818
+	thumb_func_end Script_GetLilycoveLadyId
 
-	thumb_func_start sub_0818D830
-sub_0818D830: @ 0x0818D830
+	thumb_func_start GetNumAcceptedItems
+GetNumAcceptedItems: @ 0x0818D830
 	push {lr}
 	adds r1, r0, #0
 	movs r2, #0
@@ -208,10 +208,10 @@ _0818D840:
 	adds r0, r2, #0
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0818D830
+	thumb_func_end GetNumAcceptedItems
 
-	thumb_func_start sub_0818D84C
-sub_0818D84C: @ 0x0818D84C
+	thumb_func_start FavorLadyPickFavorAndBestItem
+FavorLadyPickFavorAndBestItem: @ 0x0818D84C
 	push {r4, r5, r6, lr}
 	bl Random
 	ldr r5, _0818D8A0
@@ -227,7 +227,7 @@ sub_0818D84C: @ 0x0818D84C
 	lsls r0, r0, #2
 	adds r0, r0, r6
 	ldr r0, [r0]
-	bl sub_0818D830
+	bl GetNumAcceptedItems
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
@@ -252,7 +252,7 @@ sub_0818D84C: @ 0x0818D84C
 	.align 2, 0
 _0818D8A0: .4byte 0x0203CA30
 _0818D8A4: .4byte gFavorLadyAcceptedItemListPointers
-	thumb_func_end sub_0818D84C
+	thumb_func_end FavorLadyPickFavorAndBestItem
 
 	thumb_func_start SetLilycoveFavourLady
 SetLilycoveFavourLady: @ 0x0818D8A8
@@ -280,7 +280,7 @@ SetLilycoveFavourLady: @ 0x0818D8A8
 	ldr r0, _0818D8EC
 	ldrb r0, [r0]
 	strb r0, [r1, #0x12]
-	bl sub_0818D84C
+	bl FavorLadyPickFavorAndBestItem
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -290,8 +290,8 @@ _0818D8E8: .4byte 0x00003B58
 _0818D8EC: .4byte gGameLanguage
 	thumb_func_end SetLilycoveFavourLady
 
-	thumb_func_start sub_0818D8F0
-sub_0818D8F0: @ 0x0818D8F0
+	thumb_func_start ResetFavorLadyForRecordMix
+ResetFavorLadyForRecordMix: @ 0x0818D8F0
 	ldr r3, _0818D908
 	ldr r0, _0818D90C
 	ldr r0, [r0]
@@ -308,10 +308,10 @@ sub_0818D8F0: @ 0x0818D8F0
 _0818D908: .4byte 0x0203CA30
 _0818D90C: .4byte 0x03005AEC
 _0818D910: .4byte 0x00003B58
-	thumb_func_end sub_0818D8F0
+	thumb_func_end ResetFavorLadyForRecordMix
 
-	thumb_func_start sub_0818D914
-sub_0818D914: @ 0x0818D914
+	thumb_func_start GetFavorLadyState
+GetFavorLadyState: @ 0x0818D914
 	push {lr}
 	ldr r1, _0818D92C
 	ldr r0, _0818D930
@@ -339,7 +339,7 @@ _0818D942:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0818D914
+	thumb_func_end GetFavorLadyState
 
 	thumb_func_start sub_0818D948
 sub_0818D948: @ 0x0818D948
@@ -510,14 +510,14 @@ _0818DA80: .4byte 0x00003B58
 	thumb_func_start sub_0818DA84
 sub_0818DA84: @ 0x0818DA84
 	push {lr}
-	bl sub_081AA9C8
+	bl FavorLadyOpenBagMenu
 	pop {r0}
 	bx r0
 	.align 2, 0
 	thumb_func_end sub_0818DA84
 
-	thumb_func_start sub_0818DA90
-sub_0818DA90: @ 0x0818DA90
+	thumb_func_start DoesFavorLadyLikeItem
+DoesFavorLadyLikeItem: @ 0x0818DA90
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -535,7 +535,7 @@ sub_0818DA90: @ 0x0818DA90
 	lsls r0, r0, #2
 	add r0, r8
 	ldr r0, [r0]
-	bl sub_0818D830
+	bl GetNumAcceptedItems
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	ldr r1, [r4]
@@ -607,24 +607,24 @@ _0818DB42:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0818DA90
+	thumb_func_end DoesFavorLadyLikeItem
 
-	thumb_func_start sub_0818DB50
-sub_0818DB50: @ 0x0818DB50
+	thumb_func_start Script_DoesFavorLadyLikeItem
+Script_DoesFavorLadyLikeItem: @ 0x0818DB50
 	push {lr}
 	ldr r0, _0818DB64
 	ldrh r0, [r0]
-	bl sub_0818DA90
+	bl DoesFavorLadyLikeItem
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r1}
 	bx r1
 	.align 2, 0
 _0818DB64: .4byte 0x0203CB48
-	thumb_func_end sub_0818DB50
+	thumb_func_end Script_DoesFavorLadyLikeItem
 
-	thumb_func_start sub_0818DB68
-sub_0818DB68: @ 0x0818DB68
+	thumb_func_start IsFavorLadyThresholdMet
+IsFavorLadyThresholdMet: @ 0x0818DB68
 	push {lr}
 	ldr r1, _0818DB88
 	ldr r0, _0818DB8C
@@ -645,10 +645,10 @@ _0818DB80:
 _0818DB88: .4byte 0x0203CA30
 _0818DB8C: .4byte 0x03005AEC
 _0818DB90: .4byte 0x00003B58
-	thumb_func_end sub_0818DB68
+	thumb_func_end IsFavorLadyThresholdMet
 
-	thumb_func_start sub_0818DB94
-sub_0818DB94: @ 0x0818DB94
+	thumb_func_start FavorLadyBufferPrizeName
+FavorLadyBufferPrizeName: @ 0x0818DB94
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x10
@@ -659,10 +659,10 @@ sub_0818DB94: @ 0x0818DB94
 	bx r0
 	.align 2, 0
 _0818DBA8: .4byte 0x02021C54
-	thumb_func_end sub_0818DB94
+	thumb_func_end FavorLadyBufferPrizeName
 
-	thumb_func_start sub_0818DBAC
-sub_0818DBAC: @ 0x0818DBAC
+	thumb_func_start FavorLadyGetPrize
+FavorLadyGetPrize: @ 0x0818DBAC
 	push {r4, r5, lr}
 	ldr r5, _0818DBD8
 	ldr r0, _0818DBDC
@@ -676,7 +676,7 @@ sub_0818DBAC: @ 0x0818DBAC
 	adds r0, r0, r1
 	ldrh r4, [r0]
 	adds r0, r4, #0
-	bl sub_0818DB94
+	bl FavorLadyBufferPrizeName
 	ldr r1, [r5]
 	movs r0, #2
 	strb r0, [r1, #1]
@@ -689,10 +689,10 @@ _0818DBD8: .4byte 0x0203CA30
 _0818DBDC: .4byte 0x03005AEC
 _0818DBE0: .4byte 0x00003B58
 _0818DBE4: .4byte gFavorLadyPrizes
-	thumb_func_end sub_0818DBAC
+	thumb_func_end FavorLadyGetPrize
 
-	thumb_func_start sub_0818DBE8
-sub_0818DBE8: @ 0x0818DBE8
+	thumb_func_start SetFavorLadyState_Complete
+SetFavorLadyState_Complete: @ 0x0818DBE8
 	push {lr}
 	bl SetLilycoveFavourLady
 	ldr r0, _0818DBFC
@@ -703,19 +703,19 @@ sub_0818DBE8: @ 0x0818DBE8
 	bx r0
 	.align 2, 0
 _0818DBFC: .4byte 0x0203CA30
-	thumb_func_end sub_0818DBE8
+	thumb_func_end SetFavorLadyState_Complete
 
-	thumb_func_start sub_0818DC00
-sub_0818DC00: @ 0x0818DC00
+	thumb_func_start FieldCallback_FavorLadyEnableScriptContexts
+FieldCallback_FavorLadyEnableScriptContexts: @ 0x0818DC00
 	push {lr}
 	bl EnableBothScriptContexts
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0818DC00
+	thumb_func_end FieldCallback_FavorLadyEnableScriptContexts
 
-	thumb_func_start sub_0818DC0C
-sub_0818DC0C: @ 0x0818DC0C
+	thumb_func_start QuizLadyPickQuestion
+QuizLadyPickQuestion: @ 0x0818DC0C
 	push {r4, r5, r6, r7, lr}
 	bl Random
 	lsls r0, r0, #0x10
@@ -765,7 +765,7 @@ _0818DC64: .4byte 0x0203CA34
 _0818DC68: .4byte gQuizLadyQuestionPointers
 _0818DC6C: .4byte gQuizLadyAnswers
 _0818DC70: .4byte gQuizLadyPrizes
-	thumb_func_end sub_0818DC0C
+	thumb_func_end QuizLadyPickQuestion
 
 	thumb_func_start SetLilycoveQuizLady
 SetLilycoveQuizLady: @ 0x0818DC74
@@ -833,7 +833,7 @@ _0818DCC0:
 	ldrb r1, [r6]
 	adds r0, #0x2d
 	strb r1, [r0]
-	bl sub_0818DC0C
+	bl QuizLadyPickQuestion
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -1084,8 +1084,8 @@ _0818DEC4:
 	bx r1
 	thumb_func_end sub_0818DEB4
 
-	thumb_func_start sub_0818DED0
-sub_0818DED0: @ 0x0818DED0
+	thumb_func_start BufferQuizPrizeName
+BufferQuizPrizeName: @ 0x0818DED0
 	push {r4, lr}
 	ldr r4, _0818DEEC
 	ldr r0, _0818DEF0
@@ -1101,10 +1101,10 @@ sub_0818DED0: @ 0x0818DED0
 	.align 2, 0
 _0818DEEC: .4byte 0x02021C40
 _0818DEF0: .4byte 0x0203CA34
-	thumb_func_end sub_0818DED0
+	thumb_func_end BufferQuizPrizeName
 
-	thumb_func_start sub_0818DEF4
-sub_0818DEF4: @ 0x0818DEF4
+	thumb_func_start BufferQuizAuthorNameAndCheckIfLady
+BufferQuizAuthorNameAndCheckIfLady: @ 0x0818DEF4
 	push {r4, lr}
 	ldr r4, _0818DF10
 	ldr r0, _0818DF14
@@ -1135,10 +1135,10 @@ _0818DF28:
 	bx r1
 	.align 2, 0
 _0818DF30: .4byte gGameLanguage
-	thumb_func_end sub_0818DEF4
+	thumb_func_end BufferQuizAuthorNameAndCheckIfLady
 
-	thumb_func_start sub_0818DF34
-sub_0818DF34: @ 0x0818DF34
+	thumb_func_start IsQuizLadyWaitingForChallenger
+IsQuizLadyWaitingForChallenger: @ 0x0818DF34
 	ldr r2, _0818DF48
 	ldr r0, _0818DF4C
 	ldr r0, [r0]
@@ -1154,19 +1154,19 @@ _0818DF48: .4byte 0x0203CA34
 _0818DF4C: .4byte 0x03005AEC
 _0818DF50: .4byte 0x00003B58
 _0818DF54: .4byte 0x00003B82
-	thumb_func_end sub_0818DF34
+	thumb_func_end IsQuizLadyWaitingForChallenger
 
-	thumb_func_start sub_0818DF58
-sub_0818DF58: @ 0x0818DF58
+	thumb_func_start QuizLadyGetPlayerAnswer
+QuizLadyGetPlayerAnswer: @ 0x0818DF58
 	push {lr}
 	bl ShowEasyChatScreen
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0818DF58
+	thumb_func_end QuizLadyGetPlayerAnswer
 
-	thumb_func_start sub_0818DF64
-sub_0818DF64: @ 0x0818DF64
+	thumb_func_start IsQuizAnswerCorrect
+IsQuizAnswerCorrect: @ 0x0818DF64
 	push {r4, r5, r6, lr}
 	ldr r5, _0818DFA0
 	ldr r0, _0818DFA4
@@ -1201,10 +1201,10 @@ _0818DFA4: .4byte 0x03005AEC
 _0818DFA8: .4byte 0x00003B58
 _0818DFAC: .4byte 0x02021C40
 _0818DFB0: .4byte 0x02021C54
-	thumb_func_end sub_0818DF64
+	thumb_func_end IsQuizAnswerCorrect
 
-	thumb_func_start sub_0818DFB4
-sub_0818DFB4: @ 0x0818DFB4
+	thumb_func_start BufferQuizPrizeItem
+BufferQuizPrizeItem: @ 0x0818DFB4
 	ldr r1, _0818DFC8
 	ldr r0, _0818DFCC
 	ldr r0, [r0]
@@ -1220,10 +1220,10 @@ _0818DFC8: .4byte 0x0203CA34
 _0818DFCC: .4byte 0x03005AEC
 _0818DFD0: .4byte 0x00003B58
 _0818DFD4: .4byte 0x02037282
-	thumb_func_end sub_0818DFB4
+	thumb_func_end BufferQuizPrizeItem
 
-	thumb_func_start sub_0818DFD8
-sub_0818DFD8: @ 0x0818DFD8
+	thumb_func_start SetQuizLadyState_Complete
+SetQuizLadyState_Complete: @ 0x0818DFD8
 	ldr r1, _0818DFEC
 	ldr r0, _0818DFF0
 	ldr r0, [r0]
@@ -1237,10 +1237,10 @@ sub_0818DFD8: @ 0x0818DFD8
 _0818DFEC: .4byte 0x0203CA34
 _0818DFF0: .4byte 0x03005AEC
 _0818DFF4: .4byte 0x00003B58
-	thumb_func_end sub_0818DFD8
+	thumb_func_end SetQuizLadyState_Complete
 
-	thumb_func_start sub_0818DFF8
-sub_0818DFF8: @ 0x0818DFF8
+	thumb_func_start SetQuizLadyState_GivePrize
+SetQuizLadyState_GivePrize: @ 0x0818DFF8
 	ldr r1, _0818E00C
 	ldr r0, _0818E010
 	ldr r0, [r0]
@@ -1254,10 +1254,10 @@ sub_0818DFF8: @ 0x0818DFF8
 _0818E00C: .4byte 0x0203CA34
 _0818E010: .4byte 0x03005AEC
 _0818E014: .4byte 0x00003B58
-	thumb_func_end sub_0818DFF8
+	thumb_func_end SetQuizLadyState_GivePrize
 
-	thumb_func_start sub_0818E018
-sub_0818E018: @ 0x0818E018
+	thumb_func_start ClearQuizLadyPlayerAnswer
+ClearQuizLadyPlayerAnswer: @ 0x0818E018
 	ldr r1, _0818E02C
 	ldr r0, _0818E030
 	ldr r0, [r0]
@@ -1272,19 +1272,19 @@ _0818E02C: .4byte 0x0203CA34
 _0818E030: .4byte 0x03005AEC
 _0818E034: .4byte 0x00003B58
 _0818E038: .4byte 0x0000FFFF
-	thumb_func_end sub_0818E018
+	thumb_func_end ClearQuizLadyPlayerAnswer
 
-	thumb_func_start sub_0818E03C
-sub_0818E03C: @ 0x0818E03C
+	thumb_func_start Script_QuizLadyOpenBagMenu
+Script_QuizLadyOpenBagMenu: @ 0x0818E03C
 	push {lr}
-	bl sub_081AA9E8
+	bl QuizLadyOpenBagMenu
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0818E03C
+	thumb_func_end Script_QuizLadyOpenBagMenu
 
-	thumb_func_start sub_0818E048
-sub_0818E048: @ 0x0818E048
+	thumb_func_start QuizLadyPickNewQuestion
+QuizLadyPickNewQuestion: @ 0x0818E048
 	push {r4, lr}
 	ldr r4, _0818E06C
 	ldr r0, _0818E070
@@ -1292,7 +1292,7 @@ sub_0818E048: @ 0x0818E048
 	ldr r1, _0818E074
 	adds r0, r0, r1
 	str r0, [r4]
-	bl sub_0818DEF4
+	bl BufferQuizAuthorNameAndCheckIfLady
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0818E078
@@ -1312,15 +1312,15 @@ _0818E078:
 	movs r1, #0x10
 _0818E07E:
 	strb r1, [r0]
-	bl sub_0818DC0C
+	bl QuizLadyPickQuestion
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0818E048
+	thumb_func_end QuizLadyPickNewQuestion
 
-	thumb_func_start sub_0818E08C
-sub_0818E08C: @ 0x0818E08C
+	thumb_func_start ClearQuizLadyQuestionAndAnswer
+ClearQuizLadyQuestionAndAnswer: @ 0x0818E08C
 	push {r4, r5, lr}
 	ldr r1, _0818E0C8
 	ldr r0, _0818E0CC
@@ -1357,10 +1357,10 @@ _0818E0C8: .4byte 0x0203CA34
 _0818E0CC: .4byte 0x03005AEC
 _0818E0D0: .4byte 0x00003B58
 _0818E0D4: .4byte 0x0000FFFF
-	thumb_func_end sub_0818E08C
+	thumb_func_end ClearQuizLadyQuestionAndAnswer
 
-	thumb_func_start sub_0818E0D8
-sub_0818E0D8: @ 0x0818E0D8
+	thumb_func_start QuizLadySetCustomQuestion
+QuizLadySetCustomQuestion: @ 0x0818E0D8
 	push {lr}
 	ldr r1, _0818E0E8
 	movs r0, #0x11
@@ -1370,10 +1370,10 @@ sub_0818E0D8: @ 0x0818E0D8
 	bx r0
 	.align 2, 0
 _0818E0E8: .4byte 0x02037280
-	thumb_func_end sub_0818E0D8
+	thumb_func_end QuizLadySetCustomQuestion
 
-	thumb_func_start sub_0818E0EC
-sub_0818E0EC: @ 0x0818E0EC
+	thumb_func_start QuizLadyTakePrizeForCustomQuiz
+QuizLadyTakePrizeForCustomQuiz: @ 0x0818E0EC
 	push {lr}
 	ldr r0, _0818E0FC
 	ldrh r0, [r0]
@@ -1383,10 +1383,10 @@ sub_0818E0EC: @ 0x0818E0EC
 	bx r0
 	.align 2, 0
 _0818E0FC: .4byte 0x0203CB48
-	thumb_func_end sub_0818E0EC
+	thumb_func_end QuizLadyTakePrizeForCustomQuiz
 
-	thumb_func_start sub_0818E100
-sub_0818E100: @ 0x0818E100
+	thumb_func_start QuizLadyRecordCustomQuizData
+QuizLadyRecordCustomQuizData: @ 0x0818E100
 	push {r4, r5, r6, lr}
 	ldr r2, _0818E154
 	ldr r0, _0818E158
@@ -1436,10 +1436,10 @@ _0818E15C: .4byte 0x00003B58
 _0818E160: .4byte 0x0203CB48
 _0818E164: .4byte 0x03005AF0
 _0818E168: .4byte gGameLanguage
-	thumb_func_end sub_0818E100
+	thumb_func_end QuizLadyRecordCustomQuizData
 
-	thumb_func_start sub_0818E16C
-sub_0818E16C: @ 0x0818E16C
+	thumb_func_start QuizLadySetWaitingForChallenger
+QuizLadySetWaitingForChallenger: @ 0x0818E16C
 	ldr r2, _0818E184
 	ldr r0, _0818E188
 	ldr r0, [r0]
@@ -1456,10 +1456,10 @@ _0818E184: .4byte 0x0203CA34
 _0818E188: .4byte 0x03005AEC
 _0818E18C: .4byte 0x00003B58
 _0818E190: .4byte 0x00003B82
-	thumb_func_end sub_0818E16C
+	thumb_func_end QuizLadySetWaitingForChallenger
 
-	thumb_func_start sub_0818E194
-sub_0818E194: @ 0x0818E194
+	thumb_func_start BufferQuizCorrectAnswer
+BufferQuizCorrectAnswer: @ 0x0818E194
 	push {lr}
 	ldr r2, _0818E1B0
 	ldr r0, _0818E1B4
@@ -1477,19 +1477,19 @@ _0818E1B0: .4byte 0x0203CA34
 _0818E1B4: .4byte 0x03005AEC
 _0818E1B8: .4byte 0x00003B58
 _0818E1BC: .4byte 0x02021C68
-	thumb_func_end sub_0818E194
+	thumb_func_end BufferQuizCorrectAnswer
 
-	thumb_func_start sub_0818E1C0
-sub_0818E1C0: @ 0x0818E1C0
+	thumb_func_start FieldCallback_QuizLadyEnableScriptContexts
+FieldCallback_QuizLadyEnableScriptContexts: @ 0x0818E1C0
 	push {lr}
 	bl EnableBothScriptContexts
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0818E1C0
+	thumb_func_end FieldCallback_QuizLadyEnableScriptContexts
 
-	thumb_func_start sub_0818E1CC
-sub_0818E1CC: @ 0x0818E1CC
+	thumb_func_start QuizLadyClearQuestionForRecordMix
+QuizLadyClearQuestionForRecordMix: @ 0x0818E1CC
 	push {r4, r5, r6, r7, lr}
 	ldr r2, _0818E250
 	ldr r1, _0818E254
@@ -1563,10 +1563,10 @@ _0818E250: .4byte 0x0203CA34
 _0818E254: .4byte 0x03005AEC
 _0818E258: .4byte 0x00003B58
 _0818E25C: .4byte 0x00003B83
-	thumb_func_end sub_0818E1CC
+	thumb_func_end QuizLadyClearQuestionForRecordMix
 
-	thumb_func_start sub_0818E260
-sub_0818E260: @ 0x0818E260
+	thumb_func_start ResetContestLadyContestData
+ResetContestLadyContestData: @ 0x0818E260
 	push {r4, lr}
 	ldr r4, _0818E290
 	ldr r1, [r4]
@@ -1591,7 +1591,7 @@ sub_0818E260: @ 0x0818E260
 	bx r0
 	.align 2, 0
 _0818E290: .4byte 0x0203CA38
-	thumb_func_end sub_0818E260
+	thumb_func_end ResetContestLadyContestData
 
 	thumb_func_start SetLilycoveContestLady
 SetLilycoveContestLady: @ 0x0818E294
@@ -1607,7 +1607,7 @@ SetLilycoveContestLady: @ 0x0818E294
 	strb r1, [r0]
 	ldr r0, [r4]
 	strb r2, [r0, #1]
-	bl sub_0818E260
+	bl ResetContestLadyContestData
 	ldr r1, [r4]
 	ldr r0, _0818E2CC
 	ldrb r0, [r0]
@@ -1622,8 +1622,8 @@ _0818E2C8: .4byte 0x00003B58
 _0818E2CC: .4byte gGameLanguage
 	thumb_func_end SetLilycoveContestLady
 
-	thumb_func_start sub_0818E2D0
-sub_0818E2D0: @ 0x0818E2D0
+	thumb_func_start ResetContestLadyForRecordMix
+ResetContestLadyForRecordMix: @ 0x0818E2D0
 	push {lr}
 	ldr r2, _0818E300
 	ldr r0, _0818E304
@@ -1644,7 +1644,7 @@ sub_0818E2D0: @ 0x0818E2D0
 	cmp r0, #5
 	bne _0818E2FA
 _0818E2F6:
-	bl sub_0818E260
+	bl ResetContestLadyContestData
 _0818E2FA:
 	pop {r0}
 	bx r0
@@ -1652,10 +1652,10 @@ _0818E2FA:
 _0818E300: .4byte 0x0203CA38
 _0818E304: .4byte 0x03005AEC
 _0818E308: .4byte 0x00003B58
-	thumb_func_end sub_0818E2D0
+	thumb_func_end ResetContestLadyForRecordMix
 
-	thumb_func_start sub_0818E30C
-sub_0818E30C: @ 0x0818E30C
+	thumb_func_start ContestLadySavePlayerNameIfHighSheen
+ContestLadySavePlayerNameIfHighSheen: @ 0x0818E30C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1694,7 +1694,7 @@ _0818E350: .4byte 0x03005AEC
 _0818E354: .4byte 0x00003B58
 _0818E358: .4byte 0x03005AF0
 _0818E35C: .4byte gGameLanguage
-	thumb_func_end sub_0818E30C
+	thumb_func_end ContestLadySavePlayerNameIfHighSheen
 
 	thumb_func_start GivePokeblockToContestLady
 GivePokeblockToContestLady: @ 0x0818E360
@@ -1751,7 +1751,7 @@ _0818E3C6:
 	cmp r4, #1
 	bne _0818E3E0
 	adds r0, r3, #0
-	bl sub_0818E30C
+	bl ContestLadySavePlayerNameIfHighSheen
 	ldr r0, _0818E3DC
 	ldr r1, [r0]
 	ldrb r0, [r1, #2]

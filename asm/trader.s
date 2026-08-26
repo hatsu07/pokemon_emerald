@@ -206,7 +206,7 @@ _08133B48:
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	movs r0, #0
 	bl schedule_bg_copy_tilemap_to_vram
 	add sp, #0xc

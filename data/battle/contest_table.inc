@@ -1,18 +1,18 @@
-	@ pret/pokeemerald-jp direct xref for 0x085609D0: contest.s: sub_080DBA20, sub_080DBBB0
+	@ pret/pokeemerald-jp direct xref for 0x085609D0: contest.s: CreateSliderHeartSprites, UpdateSliderHeartSpriteYPositions
 	.globl gContestData_085609D0
 gContestData_085609D0: @ 0x085609D0
 	@ analyzed canonical ROM range 0x085609D0-0x085609D3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x24, 0x4C, 0x74, 0x9C
-	@ pret/pokeemerald-jp direct xref for 0x085609D4: contest.s: sub_080DBC54, sub_080DD76C
+	@ pret/pokeemerald-jp direct xref for 0x085609D4: contest.s: CreateNextTurnSprites, ShowHideNextTurnGfx
 	.globl gContestData_085609D4
 gContestData_085609D4: @ 0x085609D4
 	@ analyzed canonical ROM range 0x085609D4-0x085609D7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x24, 0x4C, 0x74, 0x9C
-	@ pret/pokeemerald-jp direct xref for 0x085609D8: contest.s: sub_080DBA20
+	@ pret/pokeemerald-jp direct xref for 0x085609D8: contest.s: CreateSliderHeartSprites
 	.globl gContestData_085609D8
 gContestData_085609D8: @ 0x085609D8
 	@ analyzed canonical ROM range 0x085609D8-0x08560A33
@@ -24,30 +24,30 @@ gContestData_085609D8: @ 0x085609D8
 	.2byte 0x7FFF, 0x0000, 0x0000, 0x0000, 0x0038, 0x0038, 0x0000, 0x0000
 	.2byte 0x000A, 0x000A, 0x1414, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000
 	.2byte 0x09E8, 0x0856, 0x09F8, 0x0856, 0x0A10, 0x0856
-	@ pret/pokeemerald-jp direct xref for 0x08560A34: contest.s: sub_080DBA20
+	@ pret/pokeemerald-jp direct xref for 0x08560A34: contest.s: CreateSliderHeartSprites
 	.globl gContestData_08560A34
 gContestData_08560A34: @ 0x08560A34
 	@ analyzed canonical ROM range 0x08560A34-0x08560A4B
 sSpriteTemplate_08560A34: @ 0x08560A34
 	rodata_sprite_template 0x4E20, 0xABE0, 0x085609E0, gDummySpriteAnimTable, 0, 0x08560A28, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x08560A4C: contest.s: sub_080DBC54
+	@ pret/pokeemerald-jp direct xref for 0x08560A4C: contest.s: CreateNextTurnSprites
 
 	.globl sSpriteSheet_NextTurn
 sSpriteSheet_NextTurn: @ 0x08560A4C
-	@ struct CompressedSpriteSheet[4]; loaded by sub_080DBC54 with an 8-byte stride.
+	@ struct CompressedSpriteSheet[4]; loaded by CreateNextTurnSprites with an 8-byte stride.
 	@ JP graphics size is 0x00A0 per record; keep JP-local ROM bytes.
 	rodata_compressed_sprite_sheet gLz77Asset_08D8E920, 0x00A0, 0x4E22
 	rodata_compressed_sprite_sheet gLz77Asset_08D8E920, 0x00A0, 0x4E23
 	rodata_compressed_sprite_sheet gLz77Asset_08D8E920, 0x00A0, 0x4E24
 	rodata_compressed_sprite_sheet gLz77Asset_08D8E920, 0x00A0, 0x4E25
-	@ pret/pokeemerald-jp direct xref for 0x08560A6C: contest.s: sub_080DBC54
+	@ pret/pokeemerald-jp direct xref for 0x08560A6C: contest.s: CreateNextTurnSprites
 	.globl gContestData_08560A6C
 gContestData_08560A6C: @ 0x08560A6C
 	@ analyzed canonical ROM range 0x08560A6C-0x08560A7B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x10 bytes=16
 	.byte 0x58, 0xEC, 0xD8, 0x08, 0x22, 0x4E, 0x00, 0x00, 0x00, 0x40, 0x00, 0x40, 0x00, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08560A7C: contest.s: sub_080DBC54
+	@ pret/pokeemerald-jp direct xref for 0x08560A7C: contest.s: CreateNextTurnSprites
 	.globl gContestData_08560A7C
 gContestData_08560A7C: @ 0x08560A7C
 	@ analyzed canonical ROM range 0x08560A7C-0x08560AE3
@@ -82,7 +82,7 @@ gContestData_08560A7C: @ 0x08560A7C
 	.4byte SpriteCallbackDummy @ +0x5C
 	.4byte 0x0005FCEC @ +0x60
 	.4byte 0x0040FC0C @ +0x64
-	@ pret/pokeemerald-jp direct xref for 0x08560AE4: contest.s: sub_080DBC54
+	@ pret/pokeemerald-jp direct xref for 0x08560AE4: contest.s: CreateNextTurnSprites
 	.globl gContestData_08560AE4
 gContestData_08560AE4: @ 0x08560AE4
 	@ analyzed canonical ROM range 0x08560AE4-0x08560B13
@@ -173,7 +173,7 @@ gContestData_08560B7C: @ 0x08560B7C
 	@ analyzed canonical ROM range 0x08560B7C-0x08560B93
 sSpriteTemplate_08560B7C: @ 0x08560B7C
 	rodata_sprite_template 0xABE0, 0xABE0, gOamData_AffineOff_ObjNormal_16x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x08560B94: contest.s: sub_080D7058
+	@ pret/pokeemerald-jp direct xref for 0x08560B94: contest.s: LoadContestPalettes
 	.globl gContestData_08560B94
 gContestData_08560B94: @ 0x08560B94
 	@ analyzed canonical ROM range 0x08560B94-0x08560BB3
@@ -265,7 +265,7 @@ gContestCategoryNameTable: @ 0x08560CAC
 	.4byte gText_Rom_24B436
 	.4byte gText_Rom_24B44F
 	.4byte gText_Rom_24B45C
-	@ pret/pokeemerald-jp direct xref for 0x08560CF4: contest.s: sub_080D9BBC
+	@ pret/pokeemerald-jp direct xref for 0x08560CF4: contest.s: Task_PrintRoundResultText
 	.globl gContestData_08560CF4
 gContestData_08560CF4: @ 0x08560CF4
 	@ confirmed contiguous ROM pointer table: 32 entries from this address

@@ -2826,8 +2826,8 @@ _08007B2A:
 	bx r1
 	thumb_func_end GetSpriteMatrixNum
 
-	thumb_func_start sub_08007B30
-sub_08007B30: @ 0x08007B30
+	thumb_func_start SetSpriteMatrixAnchor
+SetSpriteMatrixAnchor: @ 0x08007B30
 	strh r1, [r0, #0x3a]
 	strh r2, [r0, #0x3c]
 	adds r0, #0x3f
@@ -2836,10 +2836,10 @@ sub_08007B30: @ 0x08007B30
 	orrs r1, r2
 	strb r1, [r0]
 	bx lr
-	thumb_func_end sub_08007B30
+	thumb_func_end SetSpriteMatrixAnchor
 
-	thumb_func_start sub_08007B40
-sub_08007B40: @ 0x08007B40
+	thumb_func_start GetAnchorCoord
+GetAnchorCoord: @ 0x08007B40
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	adds r5, r2, #0
@@ -2863,7 +2863,7 @@ _08007B56:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08007B40
+	thumb_func_end GetAnchorCoord
 
 	thumb_func_start obj_update_pos2
 obj_update_pos2: @ 0x08007B6C
@@ -2902,7 +2902,7 @@ obj_update_pos2: @ 0x08007B6C
 	adds r1, r0, #0
 	adds r0, r4, #0
 	adds r2, r6, #0
-	bl sub_08007B40
+	bl GetAnchorCoord
 	strh r0, [r5, #0x24]
 _08007BBA:
 	cmp r8, sb
@@ -2929,7 +2929,7 @@ _08007BBA:
 	adds r1, r0, #0
 	adds r0, r4, #0
 	mov r2, r8
-	bl sub_08007B40
+	bl GetAnchorCoord
 	strh r0, [r5, #0x26]
 _08007BF2:
 	pop {r3, r4}

@@ -59,7 +59,7 @@ sub_08161EA8: @ 0x08161EA8
 	rsbs r0, r0, #0
 	ands r0, r2
 	strb r0, [r1]
-	bl sub_081A3864
+	bl ResetFrontierTrainerIds
 	ldr r4, [r4]
 	ldr r0, _08161F58
 	adds r3, r4, r0
@@ -579,7 +579,7 @@ ChooseNextBattleTowerTrainer: @ 0x08162304
 	lsrs r0, r0, #0x1e
 	cmp r0, #2
 	bne _08162328
-	bl sub_08165C24
+	bl SetNextBattleTentOpponent
 	b _08162444
 	.align 2, 0
 _08162320: .4byte 0x03005AF0
@@ -660,7 +660,7 @@ _081623CE:
 	adds r0, r0, r6
 	ldrb r1, [r0]
 	lsrs r0, r7, #0x18
-	bl sub_0816245C
+	bl GetRandomScaledFrontierTrainerId
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
 	movs r4, #0
@@ -727,8 +727,8 @@ _08162454: .4byte 0x03005AF0
 _08162458: .4byte 0x0203886A
 	thumb_func_end ChooseNextBattleTowerTrainer
 
-	thumb_func_start sub_0816245C
-sub_0816245C: @ 0x0816245C
+	thumb_func_start GetRandomScaledFrontierTrainerId
+GetRandomScaledFrontierTrainerId: @ 0x0816245C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -783,10 +783,10 @@ _0816249E:
 	bx r1
 	.align 2, 0
 _081624C4: .4byte sFrontierTrainerIdRanges
-	thumb_func_end sub_0816245C
+	thumb_func_end GetRandomScaledFrontierTrainerId
 
-	thumb_func_start sub_081624C8
-sub_081624C8: @ 0x081624C8
+	thumb_func_start GetRandomScaledFrontierTrainerIdRange
+GetRandomScaledFrontierTrainerIdRange: @ 0x081624C8
 	push {r4, lr}
 	adds r4, r2, #0
 	lsls r0, r0, #0x18
@@ -837,7 +837,7 @@ _08162518:
 	bx r0
 	.align 2, 0
 _08162524: .4byte sFrontierTrainerIdRanges
-	thumb_func_end sub_081624C8
+	thumb_func_end GetRandomScaledFrontierTrainerIdRange
 
 	thumb_func_start SetBattleFacilityTrainerGfxId
 SetBattleFacilityTrainerGfxId: @ 0x08162528
@@ -3243,7 +3243,7 @@ FrontierSpeechToString: @ 0x081637CC
 	movs r1, #3
 	movs r2, #2
 	movs r3, #0x14
-	bl sub_0811F2A4
+	bl CanPhraseFitInXRowsYCols
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08163824
@@ -3960,8 +3960,8 @@ _08163E04: .4byte 0x00000CA9
 _08163E08: .4byte 0x000040CE
 	thumb_func_end SaveCurrentWinStreak
 
-	thumb_func_start sub_08163E0C
-sub_08163E0C: @ 0x08163E0C
+	thumb_func_start SaveBattleTowerRecord
+SaveBattleTowerRecord: @ 0x08163E0C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4090,7 +4090,7 @@ _08163EF4:
 	muls r1, r4, r1
 	adds r1, #0x34
 	adds r1, r5, r1
-	bl sub_0806823C
+	bl ConvertPokemonToBattleTowerPokemon
 _08163F1C:
 	adds r4, #1
 	cmp r4, #3
@@ -4120,7 +4120,7 @@ _08163F58: .4byte 0x00000CAA
 _08163F5C: .4byte 0x0202412C
 _08163F60: .4byte gGameLanguage
 _08163F64: .4byte 0x0000064C
-	thumb_func_end sub_08163E0C
+	thumb_func_end SaveBattleTowerRecord
 
 	thumb_func_start SaveBattleTowerProgress
 SaveBattleTowerProgress: @ 0x08163F68
@@ -4160,7 +4160,7 @@ SaveBattleTowerProgress: @ 0x08163F68
 	cmp r0, #0
 	beq _08163FB6
 _08163FB2:
-	bl sub_08163E0C
+	bl SaveBattleTowerRecord
 _08163FB6:
 	ldr r4, _08163FE8
 	ldr r0, [r4]
@@ -4485,7 +4485,7 @@ _08164242:
 	mov r1, sl
 	lsrs r0, r1, #0x18
 	movs r1, #0
-	bl sub_0816245C
+	bl GetRandomScaledFrontierTrainerId
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	mov r8, r0
@@ -5351,7 +5351,7 @@ _08164940:
 	lsrs r0, r3, #0x18
 	mov r4, r8
 	lsrs r1, r4, #0x18
-	bl sub_0816245C
+	bl GetRandomScaledFrontierTrainerId
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
 	ldr r0, _081649C8
@@ -5598,7 +5598,7 @@ _08164B54:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsrs r1, r7, #0x18
-	bl sub_0816245C
+	bl GetRandomScaledFrontierTrainerId
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
 	movs r2, #0
@@ -6264,7 +6264,7 @@ _08165082:
 	muls r1, r4, r1
 	adds r1, #0x34
 	adds r1, r7, r1
-	bl sub_0806823C
+	bl ConvertPokemonToBattleTowerPokemon
 	adds r4, #1
 	cmp r4, #2
 	ble _08165082
@@ -6499,8 +6499,8 @@ _08165240: .4byte 0x03005AF0
 _08165244: .4byte 0x00000C08
 	thumb_func_end CopyEReaderTrainerFarewellMessage
 
-	thumb_func_start sub_08165248
-sub_08165248: @ 0x08165248
+	thumb_func_start TryHideBattleTowerReporter
+TryHideBattleTowerReporter: @ 0x08165248
 	push {lr}
 	ldr r0, _08165278
 	ldr r0, [r0]
@@ -6509,7 +6509,7 @@ sub_08165248: @ 0x08165248
 	ldrb r0, [r0]
 	cmp r0, #1
 	bne _0816525C
-	bl sub_080F0C84
+	bl HideBattleTowerReporter
 _0816525C:
 	movs r0, #0x77
 	bl FlagGet
@@ -6517,7 +6517,7 @@ _0816525C:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	bne _08165274
-	bl sub_080F0C84
+	bl HideBattleTowerReporter
 	movs r0, #0x77
 	bl FlagClear
 _08165274:
@@ -6526,7 +6526,7 @@ _08165274:
 	.align 2, 0
 _08165278: .4byte 0x03005AF0
 _0816527C: .4byte 0x00000CA8
-	thumb_func_end sub_08165248
+	thumb_func_end TryHideBattleTowerReporter
 
 	thumb_func_start FillPartnerParty
 FillPartnerParty: @ 0x08165280
@@ -7676,8 +7676,8 @@ _08165B46:
 	bx r1
 	thumb_func_end GetFrontierTrainerFixedIvs
 
-	thumb_func_start sub_08165B4C
-sub_08165B4C: @ 0x08165B4C
+	thumb_func_start GetBattleTentTrainerId
+GetBattleTentTrainerId: @ 0x08165B4C
 	push {lr}
 	ldr r0, _08165B78
 	bl VarGet
@@ -7706,7 +7706,7 @@ _08165B7E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08165B4C
+	thumb_func_end GetBattleTentTrainerId
 
 	thumb_func_start SetTentPtrsGetLevel
 SetTentPtrsGetLevel: @ 0x08165B84
@@ -7781,12 +7781,12 @@ _08165C1C: .4byte 0x0203B958
 _08165C20: .4byte gBattleFrontierMons
 	thumb_func_end SetTentPtrsGetLevel
 
-	thumb_func_start sub_08165C24
-sub_08165C24: @ 0x08165C24
+	thumb_func_start SetNextBattleTentOpponent
+SetNextBattleTentOpponent: @ 0x08165C24
 	push {r4, r5, lr}
 	ldr r5, _08165CA0
 _08165C28:
-	bl sub_08165B4C
+	bl GetBattleTentTrainerId
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
 	movs r3, #0
@@ -7851,7 +7851,7 @@ _08165CA0: .4byte 0x03005AF0
 _08165CA4: .4byte 0x00000CB2
 _08165CA8: .4byte 0x00000CB4
 _08165CAC: .4byte 0x0203886A
-	thumb_func_end sub_08165C24
+	thumb_func_end SetNextBattleTentOpponent
 
 	thumb_func_start FillTentTrainerParty_
 FillTentTrainerParty_: @ 0x08165CB0

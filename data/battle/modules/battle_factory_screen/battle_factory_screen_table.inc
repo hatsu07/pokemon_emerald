@@ -19,9 +19,9 @@ gText_SamePkmnInPartyAlready: @ 0x085DC141
 	.error "gText_SamePkmnInPartyAlready must retain its original byte length"
 	.endif
 	.space 0x3, 0x00
-	.4byte sub_0819F000
-	.4byte sub_0819EFB8
-	.4byte sub_0819F020
+	.4byte Swap_OptionSummary
+	.4byte Swap_OptionSwap
+	.4byte Swap_OptionRechoose
 	@ pret/pokeemerald-jp direct xref for 0x085DC164: battle_factory_screen.s: CB2_InitSwapScreen
 	.globl gBattleFactoryScreenData_085DC164
 gBattleFactoryScreenData_085DC164: @ 0x085DC164
@@ -40,7 +40,7 @@ gBattleFactoryScreenData_085DC174: @ 0x085DC174
 	.2byte 0x1700, 0x030E, 0x0F04, 0x0097, 0x1602, 0x080F, 0x0E05, 0x0067
 	.2byte 0x0A02, 0x0402, 0x0E02, 0x00A3, 0x1800, 0x0802, 0x0F02, 0x00AB
 	.2byte 0x1400, 0x0900, 0x0F02, 0x00BB, 0x00FF, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085DC1C4: battle_factory_screen.s: CB2_InitSwapScreen, Swap_PrintMonSpecies2, Swap_PrintMonSpecies3, sub_0819D270
+	@ pret/pokeemerald-jp direct xref for 0x085DC1C4: battle_factory_screen.s: CB2_InitSwapScreen, Swap_PrintMonSpecies2, Swap_PrintMonSpecies3, Swap_Task_ScreenInfoTransitionOut
 	.globl gBattleFactoryScreenData_085DC1C4
 gBattleFactoryScreenData_085DC1C4: @ 0x085DC1C4
 	@ analyzed canonical ROM range 0x085DC1C4-0x085DC1CD

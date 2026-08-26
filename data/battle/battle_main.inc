@@ -27,7 +27,7 @@ gUnusedBattleInitSprite: @ 0x082EBAE0
 	.4byte gDummySpriteAnimTable @ gDummySpriteAnimTable
 	.4byte 0
 	.4byte gDummySpriteAffineAnimTable @ gDummySpriteAffineAnimTable
-	.4byte sub_08038204 @ SpriteCB_UnusedBattleInit (Thumb)
+	.4byte SpriteCB_UnusedBattleInit @ SpriteCB_UnusedBattleInit (Thumb)
 
 	.globl gOamData_BattleSpriteOpponentSide
 gOamData_BattleSpriteOpponentSide: @ 0x082EBAF8

@@ -309,7 +309,7 @@ _080A8E68: .4byte 0x030031C4
 _080A8E6C:
 	ldr r0, _080A8EAC
 	bl SetVBlankCallback
-	bl sub_080A8EBC
+	bl ClearBattleBgCntBaseBlocks
 	movs r0, #1
 	str r0, [sp]
 	movs r0, #0xff
@@ -324,7 +324,7 @@ _080A8E6C:
 	strb r0, [r2, #8]
 	ldr r0, _080A8EB4
 	bl SetMainCallback2
-	bl sub_0805EB30
+	bl FillAroundBattleWindows
 _080A8E9A:
 	ldr r1, _080A8EB8
 	adds r1, #0x21
@@ -342,8 +342,8 @@ _080A8EB4: .4byte 0x080380FD
 _080A8EB8: .4byte 0x02024118
 	thumb_func_end CB2_ReshowBattleScreenAfterMenu
 
-	thumb_func_start sub_080A8EBC
-sub_080A8EBC: @ 0x080A8EBC
+	thumb_func_start ClearBattleBgCntBaseBlocks
+ClearBattleBgCntBaseBlocks: @ 0x080A8EBC
 	ldr r3, _080A8ED4
 	ldrb r2, [r3]
 	movs r1, #0xd
@@ -359,7 +359,7 @@ sub_080A8EBC: @ 0x080A8EBC
 	.align 2, 0
 _080A8ED4: .4byte 0x0400000A
 _080A8ED8: .4byte 0x0400000C
-	thumb_func_end sub_080A8EBC
+	thumb_func_end ClearBattleBgCntBaseBlocks
 
 	thumb_func_start LoadBattlerSpriteGfx
 LoadBattlerSpriteGfx: @ 0x080A8EDC

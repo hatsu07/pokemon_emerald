@@ -155,7 +155,7 @@ gCreditsLatiasGfx: @ 0x085D20F8
 
 	.globl gIntroCreditsSceneSpriteTemplate
 gIntroCreditsSceneSpriteTemplate: @ 0x085D251C
-	rodata_sprite_template 0x7D0, TAG_NONE, gDummyOamData, gDummySpriteAnimTable, NULL, gDummySpriteAffineAnimTable, sub_0817B4EC
+	rodata_sprite_template 0x7D0, TAG_NONE, gDummyOamData, gDummySpriteAnimTable, NULL, gDummySpriteAffineAnimTable, SpriteCB_MovingScenery
 	.globl gIntroCreditsCloudsSpriteSheet
 gIntroCreditsCloudsSpriteSheet: @ 0x085D2534
 	.4byte gIntroCreditsCloudsObjGfx
@@ -303,11 +303,11 @@ gIntroCreditsBicycleSpriteAnimTable: @ 0x085D2708
 
 	.globl gIntroCreditsBrendanBicycleSpriteTemplate
 gIntroCreditsBrendanBicycleSpriteTemplate: @ 0x085D270C
-	rodata_sprite_template 0x3E9, 0x3EA, gIntroCreditsBicycleOamData, gIntroCreditsBicycleSpriteAnimTable, NULL, gDummySpriteAffineAnimTable, sub_0817B684
+	rodata_sprite_template 0x3E9, 0x3EA, gIntroCreditsBicycleOamData, gIntroCreditsBicycleSpriteAnimTable, NULL, gDummySpriteAffineAnimTable, SpriteCB_Bicycle
 
 	.globl gIntroCreditsMayBicycleSpriteTemplate
 gIntroCreditsMayBicycleSpriteTemplate: @ 0x085D2724
-	rodata_sprite_template 0x3E9, 0x3EB, gIntroCreditsBicycleOamData, gIntroCreditsBicycleSpriteAnimTable, NULL, gDummySpriteAffineAnimTable, sub_0817B684
+	rodata_sprite_template 0x3E9, 0x3EB, gIntroCreditsBicycleOamData, gIntroCreditsBicycleSpriteAnimTable, NULL, gDummySpriteAffineAnimTable, SpriteCB_Bicycle
 
 gIntroCreditsFlygonOamData: @ 0x085D273C
 	rodata_sprite_oam_data DISPLAY_HEIGHT, 0, 0, 0, 0, 0, 0, 0, 3, 0, 1, 0, 0

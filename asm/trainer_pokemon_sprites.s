@@ -871,8 +871,8 @@ _0818D380: .4byte 0x020205AC
 _0818D384: .4byte gDummyPicData
 	thumb_func_end FreeAndDestroyPicSpriteInternal
 
-	thumb_func_start sub_0818D388
-sub_0818D388: @ 0x0818D388
+	thumb_func_start LoadPicSpriteInWindow
+LoadPicSpriteInWindow: @ 0x0818D388
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -928,10 +928,10 @@ _0818D3E6:
 	bx r1
 	.align 2, 0
 _0818D3F4: .4byte 0x0000FFFF
-	thumb_func_end sub_0818D388
+	thumb_func_end LoadPicSpriteInWindow
 
-	thumb_func_start sub_0818D3F8
-sub_0818D3F8: @ 0x0818D3F8
+	thumb_func_start CreateTrainerCardSprite
+CreateTrainerCardSprite: @ 0x0818D3F8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1015,7 +1015,7 @@ _0818D490:
 	bx r1
 	.align 2, 0
 _0818D4A0: .4byte 0x0000FFFF
-	thumb_func_end sub_0818D3F8
+	thumb_func_end CreateTrainerCardSprite
 
 	thumb_func_start CreateMonPicSprite
 CreateMonPicSprite: @ 0x0818D4A4
@@ -1120,8 +1120,8 @@ FreeAndDestroyMonPicSprite: @ 0x0818D54C
 	.align 2, 0
 	thumb_func_end FreeAndDestroyMonPicSprite
 
-	thumb_func_start sub_0818D560
-sub_0818D560: @ 0x0818D560
+	thumb_func_start LoadMonPicInWindow
+LoadMonPicInWindow: @ 0x0818D560
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r4, [sp, #0x18]
@@ -1138,17 +1138,17 @@ sub_0818D560: @ 0x0818D560
 	str r5, [sp, #4]
 	movs r4, #0
 	str r4, [sp, #8]
-	bl sub_0818D388
+	bl LoadPicSpriteInWindow
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	add sp, #0xc
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0818D560
+	thumb_func_end LoadMonPicInWindow
 
-	thumb_func_start sub_0818D590
-sub_0818D590: @ 0x0818D590
+	thumb_func_start CreateTrainerCardMonIconSprite
+CreateTrainerCardMonIconSprite: @ 0x0818D590
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1175,7 +1175,7 @@ sub_0818D590: @ 0x0818D590
 	str r7, [sp, #0xc]
 	movs r4, #0
 	str r4, [sp, #0x10]
-	bl sub_0818D3F8
+	bl CreateTrainerCardSprite
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	add sp, #0x14
@@ -1184,7 +1184,7 @@ sub_0818D590: @ 0x0818D590
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0818D590
+	thumb_func_end CreateTrainerCardMonIconSprite
 
 	thumb_func_start CreateTrainerPicSprite
 CreateTrainerPicSprite: @ 0x0818D5D8
@@ -1236,8 +1236,8 @@ FreeAndDestroyTrainerPicSprite: @ 0x0818D61C
 	.align 2, 0
 	thumb_func_end FreeAndDestroyTrainerPicSprite
 
-	thumb_func_start sub_0818D630
-sub_0818D630: @ 0x0818D630
+	thumb_func_start LoadTrainerPicInWindow
+LoadTrainerPicInWindow: @ 0x0818D630
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
@@ -1256,17 +1256,17 @@ sub_0818D630: @ 0x0818D630
 	movs r1, #0
 	movs r2, #0
 	adds r3, r4, #0
-	bl sub_0818D388
+	bl LoadPicSpriteInWindow
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	add sp, #0xc
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0818D630
+	thumb_func_end LoadTrainerPicInWindow
 
-	thumb_func_start sub_0818D664
-sub_0818D664: @ 0x0818D664
+	thumb_func_start CreateTrainerCardTrainerPicSprite
+CreateTrainerCardTrainerPicSprite: @ 0x0818D664
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r5, r1, #0
@@ -1293,14 +1293,14 @@ sub_0818D664: @ 0x0818D664
 	movs r1, #0
 	movs r2, #0
 	adds r3, r5, #0
-	bl sub_0818D3F8
+	bl CreateTrainerCardSprite
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	add sp, #0x14
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0818D664
+	thumb_func_end CreateTrainerCardTrainerPicSprite
 
 	thumb_func_start PlayerGenderToFrontTrainerPicId_Debug
 PlayerGenderToFrontTrainerPicId_Debug: @ 0x0818D6A8

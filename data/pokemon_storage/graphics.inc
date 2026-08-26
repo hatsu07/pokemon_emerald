@@ -8,7 +8,7 @@ sText_OutOf30: @ 0x0854B258
 	.if (. - sText_OutOf30) < 0x4
 	.space 0x4 - (. - sText_OutOf30)
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x0854B25C: pokemon_storage_system.s: sub_080C7080
+	@ pret/pokeemerald-jp direct xref for 0x0854B25C: pokemon_storage_system.s: LoadChooseBoxMenuGfx
 	.globl sChooseBoxMenu_Pal
 sChooseBoxMenu_Pal: @ 0x0854B25C
 	@ Shared choose-box popup palette from graphics/pokemon_storage/box_selection_popup_center.png.
@@ -57,7 +57,7 @@ sDisplayMenu_Tilemap:
 	.if (. - sDisplayMenu_Tilemap) != 0xFC
 	.error "sDisplayMenu_Tilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x0854BEBC: pokemon_storage_system.s: sub_080C7734
+	@ pret/pokeemerald-jp direct xref for 0x0854BEBC: pokemon_storage_system.s: ResetForPokeStorage
 	@ Pokémon Storage UI tilemap/palette data, identified against the
 	@ canonical pokemon_storage_system layout and local direct xrefs.
 	.macro storage_tilemap_row t0, t1, t2, t3, t4, t5, t6, t7

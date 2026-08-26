@@ -56,7 +56,7 @@ _080DF032:
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	ldrb r0, [r4, #0xe]
 	bl PutWindowTilemap
 	ldrb r0, [r4, #0xe]

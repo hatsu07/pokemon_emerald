@@ -8,7 +8,7 @@ FieldScriptText_226D53: @ 0x08226D53
 	.if (. - FieldScriptText_226D53) < 0xe
 	.space 0xe - (. - FieldScriptText_226D53)
 	.endif
-	@ asm/field_specials.s:7592 sub_0813B5B4
+	@ asm/field_specials.s:7592 Task_LinkRetireStatusWithBattleTowerPartner
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_226D61
 gText_Rom_226D61: @ 0x08226D61

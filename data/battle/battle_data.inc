@@ -1774,7 +1774,7 @@ gBattleFrontierMons: @ 0x085B8700
 	.error "gBattleFrontierMons size mismatch"
 	.endif
 
-	@ pret/pokeemerald-jp direct xref for 0x085BBE20: apprentice.s: Script_SetPlayerApprenticeTrainerGfxId, sub_081A1418; battle_tower.s: FacilityClassToGraphicsId, FillEReaderTrainerWithPlayerData, GetBattleFacilityTrainerGfxId, SetBattleFacilityTrainerGfxId, sub_08163E0C
+	@ pret/pokeemerald-jp direct xref for 0x085BBE20: apprentice.s: Script_SetPlayerApprenticeTrainerGfxId, SetSavedApprenticeTrainerGfxId; battle_tower.s: FacilityClassToGraphicsId, FillEReaderTrainerWithPlayerData, GetBattleFacilityTrainerGfxId, SetBattleFacilityTrainerGfxId, SaveBattleTowerRecord
 	.include "data/battle_frontier/battle_tower_tables.inc"
 
 	.include "data/battle_frontier/battle_tent.inc"

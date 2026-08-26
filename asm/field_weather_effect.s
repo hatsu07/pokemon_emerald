@@ -477,7 +477,7 @@ _080AC0A0:
 _080AC0B4: .4byte gWeatherPtr
 _080AC0B8: .4byte 0x000006CC
 _080AC0BC:
-	bl sub_080AB8EC
+	bl DroughtStateInit
 	ldr r0, _080AC0CC
 	ldr r1, [r0]
 	ldr r2, _080AC0D0
@@ -487,7 +487,7 @@ _080AC0BC:
 _080AC0CC: .4byte gWeatherPtr
 _080AC0D0: .4byte 0x000006CC
 _080AC0D4:
-	bl sub_080AB918
+	bl DroughtStateRun
 	ldr r0, _080AC0FC
 	ldr r2, [r0]
 	ldr r1, _080AC100
@@ -513,7 +513,7 @@ _080AC100: .4byte 0x0000073C
 _080AC104: .4byte 0x000006D2
 _080AC108: .4byte 0x000006CC
 _080AC10C:
-	bl sub_080AB918
+	bl DroughtStateRun
 _080AC110:
 	pop {r0}
 	bx r0
@@ -2464,7 +2464,7 @@ _080AD008:
 	strh r0, [r2]
 _080AD026:
 	movs r0, #0x13
-	bl sub_080AB544
+	bl ApplyWeatherColorMapIfIdle
 	ldr r0, _080AD070
 	ldr r1, [r0]
 	ldr r2, _080AD07C
@@ -2518,7 +2518,7 @@ _080AD084:
 	b _080AD1F6
 _080AD09A:
 	movs r0, #3
-	bl sub_080AB544
+	bl ApplyWeatherColorMapIfIdle
 	ldr r2, _080AD0D8
 	adds r1, r4, r2
 	movs r0, #1
@@ -2622,7 +2622,7 @@ _080AD160:
 	movs r0, #0x64
 	bl SetThunderCounter
 	movs r0, #0x13
-	bl sub_080AB544
+	bl ApplyWeatherColorMapIfIdle
 	bl Random
 	movs r1, #0xf
 	ands r1, r0
@@ -2651,7 +2651,7 @@ _080AD1A4:
 	movs r0, #0x13
 	movs r1, #3
 	movs r2, #5
-	bl sub_080AB578
+	bl ApplyWeatherColorMapIfIdle_Gradual
 	ldr r0, _080AD1D4
 	adds r1, r4, r0
 	ldrh r0, [r1]

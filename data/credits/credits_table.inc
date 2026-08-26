@@ -56,10 +56,10 @@ sNamingScreenButtonKeyRoles: @ 0x08565A70
 
 	.globl sNamingScreenPageSwapSpriteFuncs
 sNamingScreenPageSwapSpriteFuncs: @ 0x08565A74
-	.4byte sub_080E356C
-	.4byte sub_080E35C0
-	.4byte sub_080E35C4
-	.4byte sub_080E3638
+	.4byte PageSwapSprite_Init
+	.4byte PageSwapSprite_Idle
+	.4byte PageSwapSprite_SlideOff
+	.4byte PageSwapSprite_SlideOn
 
 	.globl sNamingScreenPageSwapPalTags
 sNamingScreenPageSwapPalTags: @ 0x08565A84

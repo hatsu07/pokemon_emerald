@@ -1664,8 +1664,8 @@ _080AB53C:
 	.align 2, 0
 	thumb_func_end LightenSpritePaletteInFog
 
-	thumb_func_start sub_080AB544
-sub_080AB544: @ 0x080AB544
+	thumb_func_start ApplyWeatherColorMapIfIdle
+ApplyWeatherColorMapIfIdle: @ 0x080AB544
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1691,10 +1691,10 @@ _080AB56A:
 	.align 2, 0
 _080AB570: .4byte 0x020380F4
 _080AB574: .4byte 0x000006C6
-	thumb_func_end sub_080AB544
+	thumb_func_end ApplyWeatherColorMapIfIdle
 
-	thumb_func_start sub_080AB578
-sub_080AB578: @ 0x080AB578
+	thumb_func_start ApplyWeatherColorMapIfIdle_Gradual
+ApplyWeatherColorMapIfIdle_Gradual: @ 0x080AB578
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1725,7 +1725,7 @@ sub_080AB578: @ 0x080AB578
 	strb r6, [r0]
 	lsls r0, r4, #0x18
 	asrs r0, r0, #0x18
-	bl sub_080AB544
+	bl ApplyWeatherColorMapIfIdle
 _080AB5B8:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -1734,7 +1734,7 @@ _080AB5B8:
 _080AB5C0: .4byte 0x020380F4
 _080AB5C4: .4byte 0x000006C6
 _080AB5C8: .4byte 0x000006C2
-	thumb_func_end sub_080AB578
+	thumb_func_end ApplyWeatherColorMapIfIdle_Gradual
 
 	thumb_func_start FadeScreen
 FadeScreen: @ 0x080AB5CC
@@ -2038,8 +2038,8 @@ ApplyWeatherGammaShiftToPal: @ 0x080AB7FC
 _080AB818: .4byte 0x020380F4
 	thumb_func_end ApplyWeatherGammaShiftToPal
 
-	thumb_func_start sub_080AB81C
-sub_080AB81C: @ 0x080AB81C
+	thumb_func_start IsFirstFrameOfWeatherFadeIn
+IsFirstFrameOfWeatherFadeIn: @ 0x080AB81C
 	push {lr}
 	ldr r1, _080AB830
 	ldr r2, _080AB834
@@ -2061,7 +2061,7 @@ _080AB83E:
 	bx r1
 	.align 2, 0
 _080AB844: .4byte 0x000006CA
-	thumb_func_end sub_080AB81C
+	thumb_func_end IsFirstFrameOfWeatherFadeIn
 
 	thumb_func_start LoadCustomWeatherSpritePalette
 LoadCustomWeatherSpritePalette: @ 0x080AB848
@@ -2144,19 +2144,19 @@ _080AB8D6:
 	bx r1
 	thumb_func_end LoadDroughtWeatherPalettes
 
-	thumb_func_start sub_080AB8DC
-sub_080AB8DC: @ 0x080AB8DC
+	thumb_func_start SetDroughtColorMap
+SetDroughtColorMap: @ 0x080AB8DC
 	push {lr}
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	mvns r0, r0
-	bl sub_080AB544
+	bl ApplyWeatherColorMapIfIdle
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080AB8DC
+	thumb_func_end SetDroughtColorMap
 
-	thumb_func_start sub_080AB8EC
-sub_080AB8EC: @ 0x080AB8EC
+	thumb_func_start DroughtStateInit
+DroughtStateInit: @ 0x080AB8EC
 	ldr r1, _080AB90C
 	ldr r2, _080AB910
 	adds r0, r1, r2
@@ -2177,10 +2177,10 @@ sub_080AB8EC: @ 0x080AB8EC
 _080AB90C: .4byte 0x020380F4
 _080AB910: .4byte 0x0000073C
 _080AB914: .4byte 0x0000073E
-	thumb_func_end sub_080AB8EC
+	thumb_func_end DroughtStateInit
 
-	thumb_func_start sub_080AB918
-sub_080AB918: @ 0x080AB918
+	thumb_func_start DroughtStateRun
+DroughtStateRun: @ 0x080AB918
 	push {r4, r5, r6, r7, lr}
 	ldr r5, _080AB934
 	ldr r0, _080AB938
@@ -2220,7 +2220,7 @@ _080AB942:
 	strh r1, [r4]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
-	bl sub_080AB8DC
+	bl SetDroughtColorMap
 	ldrh r1, [r4]
 	movs r2, #0
 	ldrsh r0, [r4, r2]
@@ -2268,7 +2268,7 @@ _080AB98C:
 	beq _080AB9CC
 	lsls r0, r2, #0x18
 	asrs r0, r0, #0x18
-	bl sub_080AB8DC
+	bl SetDroughtColorMap
 _080AB9CC:
 	ldrh r0, [r6]
 	strh r0, [r4]
@@ -2297,7 +2297,7 @@ _080AB9E0:
 	strh r0, [r4]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
-	bl sub_080AB8DC
+	bl SetDroughtColorMap
 	movs r2, #0
 	ldrsh r0, [r4, r2]
 	cmp r0, #3
@@ -2309,7 +2309,7 @@ _080ABA14:
 	bx r0
 	.align 2, 0
 _080ABA1C: .4byte 0x0000073C
-	thumb_func_end sub_080AB918
+	thumb_func_end DroughtStateRun
 
 	thumb_func_start Weather_SetBlendCoeffs
 Weather_SetBlendCoeffs: @ 0x080ABA20
@@ -2483,8 +2483,8 @@ _080ABB6A:
 	bx r1
 	thumb_func_end Weather_UpdateBlend
 
-	thumb_func_start sub_080ABB70
-sub_080ABB70: @ 0x080ABB70
+	thumb_func_start SetFieldWeather
+SetFieldWeather: @ 0x080ABB70
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2552,7 +2552,7 @@ _080ABC02:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080ABB70
+	thumb_func_end SetFieldWeather
 
 	thumb_func_start GetCurrentWeather
 GetCurrentWeather: @ 0x080ABC08

@@ -143,7 +143,7 @@ gTriAttackTriangleSpriteTemplate: @ 0x085AD100
 	.4byte gTriAttackTriangleAnimTable
 	.4byte 0
 	.4byte gTriAttackTriangleAffineAnimTable
-	.4byte sub_0815B1B8
+	.4byte AnimTriAttackTriangle
 	.globl gEclipsingOrbAnimCmds
 gEclipsingOrbAnimCmds: @ 0x085AD118
 	.2byte 0x0000, 0x0003
@@ -183,4 +183,4 @@ gBatonPassPokeballSpriteTemplate: @ 0x085AD178
 	.4byte gDummySpriteAnimTable
 	.4byte 0
 	.4byte gDummySpriteAffineAnimTable
-	.4byte sub_0815B2D0
+	.4byte AnimBatonPassPokeball

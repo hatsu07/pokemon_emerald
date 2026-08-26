@@ -526,9 +526,9 @@ gPlayerAvatarGraphicsIdToStateFlagTable: @ 0x0846F92C
 	.4byte MetatileBehavior_IsNorthArrowWarp
 	.4byte MetatileBehavior_IsWestArrowWarp
 	.4byte MetatileBehavior_IsEastArrowWarp
-	.4byte sub_0808BD08
+	.4byte PushBoulder_Start
 	.4byte do_boulder_dust
-	.4byte sub_0808BDE8
+	.4byte PushBoulder_End
 	.4byte PlayerAvatar_DoSecretBaseMatJump
 	.4byte PlayerAvatar_SecretBaseMatSpinStep0
 	.4byte PlayerAvatar_SecretBaseMatSpinStep1

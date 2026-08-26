@@ -174,7 +174,7 @@ UnpackSelectedBattleAnimPalettes: @ 0x0811608C
 	str r5, [sp, #4]
 	str r0, [sp, #8]
 	mov r0, r8
-	bl sub_080A6E74
+	bl GetBattlePalettesMask
 	add sp, #0xc
 	pop {r3}
 	mov r8, r3
@@ -1085,7 +1085,7 @@ sub_08116760: @ 0x08116760
 	movs r0, #1
 	movs r1, #0
 	movs r3, #0
-	bl sub_080A6E74
+	bl GetBattlePalettesMask
 	adds r2, r0, #0
 _0811679A:
 	ldrh r1, [r4, #2]

@@ -468,7 +468,7 @@ _08121950:
 	.align 2, 0
 _08121968: .4byte 0x02039E00
 _0812196C:
-	bl sub_08086EFC
+	bl Overworld_IsRecvQueueAtMax
 	cmp r0, #1
 	bne _08121A44
 	b _08121A52
@@ -601,7 +601,7 @@ _08121A62:
 	.align 2, 0
 _08121A78: .4byte 0x08121C75
 _08121A7C:
-	bl sub_081221B8
+	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1

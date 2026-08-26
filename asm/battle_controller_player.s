@@ -1401,8 +1401,8 @@ _08057BC4: .4byte 0x02023D08
 _08057BC8: .4byte 0x08057D49
 	thumb_func_end HandleInputChooseMove
 
-	thumb_func_start sub_08057BCC
-sub_08057BCC: @ 0x08057BCC
+	thumb_func_start HandleMoveInputUnused
+HandleMoveInputUnused: @ 0x08057BCC
 	push {r4, r5, r6, r7, lr}
 	movs r7, #0
 	ldr r4, _08057D30
@@ -1579,7 +1579,7 @@ _08057D38: .4byte 0x02022ACA
 _08057D3C: .4byte 0x02024154
 _08057D40: .4byte 0x02023D08
 _08057D44: .4byte 0x03005AD8
-	thumb_func_end sub_08057BCC
+	thumb_func_end HandleMoveInputUnused
 
 	thumb_func_start HandleMoveSwitching
 HandleMoveSwitching: @ 0x08057D48
@@ -2525,7 +2525,7 @@ sub_080584C4: @ 0x080584C4
 	ldr r0, _08058530
 	ldr r0, [r0]
 	ldrb r0, [r0, #8]
-	bl sub_0805DBFC
+	bl BattleGfxSfxDummy3
 	ldrb r0, [r4]
 	adds r0, r0, r5
 	ldrb r1, [r0]
@@ -2847,7 +2847,7 @@ sub_08058750: @ 0x08058750
 	ldr r0, _08058908
 	adds r1, r1, r0
 	adds r0, r2, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _08058790:
 	ldr r1, [r4]
 	ldrb r0, [r7]
@@ -2872,7 +2872,7 @@ _08058790:
 	ldr r0, _08058908
 	adds r1, r1, r0
 	adds r0, r2, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _080587C2:
 	ldr r0, [r4]
 	ldrb r2, [r7]
@@ -2931,7 +2931,7 @@ _080587C2:
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r7]
 	eors r0, r6
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r7]
 	eors r0, r6
 	adds r0, r0, r4
@@ -2954,7 +2954,7 @@ _08058848:
 	movs r2, #0
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r4]
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r4]
 	adds r0, r0, r5
 	ldrb r0, [r0]
@@ -3435,7 +3435,7 @@ sub_08058C3C: @ 0x08058C3C
 	ldr r0, _08058CF4
 	adds r1, r1, r0
 	adds r0, r2, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _08058C6E:
 	ldr r4, _08058CF8
 	ldr r0, _08058CFC
@@ -3480,7 +3480,7 @@ _08058C6E:
 	movs r2, #0
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r5]
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r5]
 	adds r0, r0, r4
 	ldrb r0, [r0]
@@ -4237,7 +4237,7 @@ sub_080592B8: @ 0x080592B8
 	bl GetMonData
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_0805DB50
+	bl BattleGfxSfxDummy2
 	ldrb r0, [r4]
 	adds r0, r0, r5
 	ldrb r1, [r0]
@@ -4463,7 +4463,7 @@ OpenBagAndChooseItem: @ 0x080594B4
 	str r1, [r0]
 	bl nullsub_35
 	bl FreeAllWindowBuffers
-	bl sub_081AA928
+	bl CB2_BagMenuFromBattle
 _080594DC:
 	pop {r0}
 	bx r0
@@ -9044,7 +9044,7 @@ _0805BAB0:
 	cmp r0, #0
 	bne _0805BB8C
 	movs r0, #0
-	bl sub_0805E7B8
+	bl SetBattlerSpriteAffineMode
 	adds r0, r4, #0
 	bl DoMoveAnim
 	ldr r0, [r7]
@@ -9066,7 +9066,7 @@ _0805BADA:
 	cmp r0, #0
 	bne _0805BB8C
 	movs r0, #1
-	bl sub_0805E7B8
+	bl SetBattlerSpriteAffineMode
 	ldr r0, [r7]
 	ldrb r2, [r6]
 	ldr r1, [r0]
@@ -10376,14 +10376,14 @@ _0805C574: .4byte 0x03005AC0
 _0805C578: .4byte 0x08059569
 	thumb_func_end sub_0805C50C
 
-	thumb_func_start sub_0805C57C
-sub_0805C57C: @ 0x0805C57C
+	thumb_func_start PlayerHandleCantSwitch
+PlayerHandleCantSwitch: @ 0x0805C57C
 	push {lr}
 	bl PlayerBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0805C57C
+	thumb_func_end PlayerHandleCantSwitch
 
 	thumb_func_start PlayerHandlePlaySE
 PlayerHandlePlaySE: @ 0x0805C588
@@ -10697,8 +10697,8 @@ _0805C814: .4byte 0x03005AC0
 _0805C818: .4byte 0x08057069
 	thumb_func_end PlayerHandleIntroTrainerBallThrow
 
-	thumb_func_start sub_0805C81C
-sub_0805C81C: @ 0x0805C81C
+	thumb_func_start SpriteCB_FreePlayerSpriteLoadMonSprite
+SpriteCB_FreePlayerSpriteLoadMonSprite: @ 0x0805C81C
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrh r4, [r5, #0x38]
@@ -10741,7 +10741,7 @@ _0805C874: .4byte 0x02023D12
 _0805C878: .4byte 0x02024190
 _0805C87C: .4byte 0x02023E88
 _0805C880: .4byte 0x020205AC
-	thumb_func_end sub_0805C81C
+	thumb_func_end SpriteCB_FreePlayerSpriteLoadMonSprite
 
 	thumb_func_start task05_08033660
 task05_08033660: @ 0x0805C884
@@ -11172,7 +11172,7 @@ PlayerHandleLinkStandbyMsg: @ 0x0805CBE4
 	lsls r0, r0, #9
 	ldr r4, _0805CC10
 	adds r0, r0, r4
-	bl sub_08185008
+	bl RecordedBattle_RecordAllBattlerData
 	ldrb r0, [r5]
 	lsls r0, r0, #9
 	subs r4, #1
@@ -11279,7 +11279,7 @@ PlayerHandleCmd55: @ 0x0805CCB0
 	lsls r0, r0, #9
 	ldr r4, _0805CD18
 	adds r0, r0, r4
-	bl sub_08185008
+	bl RecordedBattle_RecordAllBattlerData
 	ldr r2, _0805CD1C
 	ldrb r0, [r5]
 	lsls r0, r0, #9

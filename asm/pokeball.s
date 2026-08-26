@@ -358,17 +358,17 @@ _080750D4: .4byte 0x03005B60
 _080750D8: .4byte 0x080750DD
 	thumb_func_end SpriteCB_TestBallThrow
 
-	thumb_func_start sub_080750DC
-sub_080750DC: @ 0x080750DC
+	thumb_func_start SpriteCB_BallThrow_ReachMon
+SpriteCB_BallThrow_ReachMon: @ 0x080750DC
 	ldr r1, _080750E4
 	str r1, [r0, #0x1c]
 	bx lr
 	.align 2, 0
 _080750E4: .4byte 0x080750E9
-	thumb_func_end sub_080750DC
+	thumb_func_end SpriteCB_BallThrow_ReachMon
 
-	thumb_func_start sub_080750E8
-sub_080750E8: @ 0x080750E8
+	thumb_func_start SpriteCB_BallThrow_StartShrinkMon
+SpriteCB_BallThrow_StartShrinkMon: @ 0x080750E8
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldrh r0, [r6, #0x38]
@@ -420,10 +420,10 @@ _08075142:
 _08075148: .4byte 0x08075155
 _0807514C: .4byte 0x02023E88
 _08075150: .4byte 0x020205AC
-	thumb_func_end sub_080750E8
+	thumb_func_end SpriteCB_BallThrow_StartShrinkMon
 
-	thumb_func_start sub_08075154
-sub_08075154: @ 0x08075154
+	thumb_func_start SpriteCB_BallThrow_ShrinkMon
+SpriteCB_BallThrow_ShrinkMon: @ 0x08075154
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x38]
@@ -499,10 +499,10 @@ _080751E4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08075154
+	thumb_func_end SpriteCB_BallThrow_ShrinkMon
 
-	thumb_func_start sub_080751EC
-sub_080751EC: @ 0x080751EC
+	thumb_func_start SpriteCB_BallThrow_Close
+SpriteCB_BallThrow_Close: @ 0x080751EC
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x3f
@@ -543,10 +543,10 @@ _08075234:
 	bx r0
 	.align 2, 0
 _0807523C: .4byte 0x08075241
-	thumb_func_end sub_080751EC
+	thumb_func_end SpriteCB_BallThrow_Close
 
-	thumb_func_start sub_08075240
-sub_08075240: @ 0x08075240
+	thumb_func_start SpriteCB_BallThrow_FallToGround
+SpriteCB_BallThrow_FallToGround: @ 0x08075240
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -674,10 +674,10 @@ _0807532E:
 	bx r0
 	.align 2, 0
 _08075334: .4byte 0x08075339
-	thumb_func_end sub_08075240
+	thumb_func_end SpriteCB_BallThrow_FallToGround
 
-	thumb_func_start sub_08075338
-sub_08075338: @ 0x08075338
+	thumb_func_start SpriteCB_BallThrow_StartShakes
+SpriteCB_BallThrow_StartShakes: @ 0x08075338
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x34]
@@ -708,10 +708,10 @@ _0807536C:
 	bx r0
 	.align 2, 0
 _08075374: .4byte 0x08075379
-	thumb_func_end sub_08075338
+	thumb_func_end SpriteCB_BallThrow_StartShakes
 
-	thumb_func_start sub_08075378
-sub_08075378: @ 0x08075378
+	thumb_func_start SpriteCB_BallThrow_Shake
+SpriteCB_BallThrow_Shake: @ 0x08075378
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x34]
@@ -879,7 +879,7 @@ _080754BE:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08075378
+	thumb_func_end SpriteCB_BallThrow_Shake
 
 	thumb_func_start Task_PlayCryWhenReleasedFromBall
 Task_PlayCryWhenReleasedFromBall: @ 0x080754C4
@@ -1465,8 +1465,8 @@ _080759B4: .4byte 0x02023E88
 _080759B8: .4byte 0x020205AC
 	thumb_func_end SpriteCB_ReleaseMonFromBall
 
-	thumb_func_start sub_080759BC
-sub_080759BC: @ 0x080759BC
+	thumb_func_start SpriteCB_BallThrow_StartCaptureMon
+SpriteCB_BallThrow_StartCaptureMon: @ 0x080759BC
 	adds r3, r0, #0
 	adds r3, #0x2c
 	ldrb r1, [r3]
@@ -1482,7 +1482,7 @@ sub_080759BC: @ 0x080759BC
 	bx lr
 	.align 2, 0
 _080759D8: .4byte 0x08075B01
-	thumb_func_end sub_080759BC
+	thumb_func_end SpriteCB_BallThrow_StartCaptureMon
 
 	thumb_func_start HandleBallAnimEnd
 HandleBallAnimEnd: @ 0x080759DC
@@ -1632,8 +1632,8 @@ _08075AF8: .4byte 0x0202415D
 _08075AFC: .4byte 0x02024174
 	thumb_func_end HandleBallAnimEnd
 
-	thumb_func_start sub_08075B00
-sub_08075B00: @ 0x08075B00
+	thumb_func_start SpriteCB_BallThrow_CaptureMon
+SpriteCB_BallThrow_CaptureMon: @ 0x08075B00
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldrh r0, [r6, #0x3a]
@@ -1718,7 +1718,7 @@ _08075BAC: .4byte 0x02023E88
 _08075BB0: .4byte 0x03002360
 _08075BB4: .4byte 0x00000439
 _08075BB8: .4byte 0x02024174
-	thumb_func_end sub_08075B00
+	thumb_func_end SpriteCB_BallThrow_CaptureMon
 
 	thumb_func_start SpriteCB_PlayerMonSendOut_1
 SpriteCB_PlayerMonSendOut_1: @ 0x08075BBC
@@ -2165,8 +2165,8 @@ _08075F24: .4byte 0x020205AC
 _08075F28: .4byte 0x08075F2D
 	thumb_func_end CreatePokeballSpriteToReleaseMon
 
-	thumb_func_start sub_08075F2C
-sub_08075F2C: @ 0x08075F2C
+	thumb_func_start SpriteCB_PokeballReleaseMon
+SpriteCB_PokeballReleaseMon: @ 0x08075F2C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2259,10 +2259,10 @@ _08075FDC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08075F2C
+	thumb_func_end SpriteCB_PokeballReleaseMon
 
-	thumb_func_start sub_08075FE8
-sub_08075FE8: @ 0x08075FE8
+	thumb_func_start SpriteCB_ReleasedMonFlyOut
+SpriteCB_ReleasedMonFlyOut: @ 0x08075FE8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2424,10 +2424,10 @@ _08076116:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08075FE8
+	thumb_func_end SpriteCB_ReleasedMonFlyOut
 
-	thumb_func_start sub_08076124
-sub_08076124: @ 0x08076124
+	thumb_func_start CreateTradePokeballSprite
+CreateTradePokeballSprite: @ 0x08076124
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2513,10 +2513,10 @@ _080761CC: .4byte 0x082FCE6C
 _080761D0: .4byte 0x082FCF94
 _080761D4: .4byte 0x020205AC
 _080761D8: .4byte 0x080761DD
-	thumb_func_end sub_08076124
+	thumb_func_end CreateTradePokeballSprite
 
-	thumb_func_start sub_080761DC
-sub_080761DC: @ 0x080761DC
+	thumb_func_start SpriteCB_TradePokeball
+SpriteCB_TradePokeball: @ 0x080761DC
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2599,10 +2599,10 @@ _08076278:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080761DC
+	thumb_func_end SpriteCB_TradePokeball
 
-	thumb_func_start sub_08076284
-sub_08076284: @ 0x08076284
+	thumb_func_start SpriteCB_TradePokeballSendOff
+SpriteCB_TradePokeballSendOff: @ 0x08076284
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrh r0, [r5, #0x38]
@@ -2660,10 +2660,10 @@ _080762F0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08076284
+	thumb_func_end SpriteCB_TradePokeballSendOff
 
-	thumb_func_start sub_080762F8
-sub_080762F8: @ 0x080762F8
+	thumb_func_start SpriteCB_TradePokeballEnd
+SpriteCB_TradePokeballEnd: @ 0x080762F8
 	push {lr}
 	adds r2, r0, #0
 	adds r0, #0x3f
@@ -2679,7 +2679,7 @@ _0807630C:
 	bx r0
 	.align 2, 0
 _08076310: .4byte 0x08007141
-	thumb_func_end sub_080762F8
+	thumb_func_end SpriteCB_TradePokeballEnd
 
 	thumb_func_start Unref_DestroySpriteAndFreeResources
 Unref_DestroySpriteAndFreeResources: @ 0x08076314
@@ -2690,8 +2690,8 @@ Unref_DestroySpriteAndFreeResources: @ 0x08076314
 	.align 2, 0
 	thumb_func_end Unref_DestroySpriteAndFreeResources
 
-	thumb_func_start sub_08076320
-sub_08076320: @ 0x08076320
+	thumb_func_start StartHealthboxSlideIn
+StartHealthboxSlideIn: @ 0x08076320
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2759,10 +2759,10 @@ _080763A0: .4byte 0x03005AD0
 _080763A4: .4byte 0x020205AC
 _080763A8: .4byte 0x080763D5
 _080763AC: .4byte 0x080763B1
-	thumb_func_end sub_08076320
+	thumb_func_end StartHealthboxSlideIn
 
-	thumb_func_start sub_080763B0
-sub_080763B0: @ 0x080763B0
+	thumb_func_start SpriteCB_HealthboxSlideInDelayed
+SpriteCB_HealthboxSlideInDelayed: @ 0x080763B0
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x30]
@@ -2781,10 +2781,10 @@ _080763CA:
 	bx r0
 	.align 2, 0
 _080763D0: .4byte 0x080763D5
-	thumb_func_end sub_080763B0
+	thumb_func_end SpriteCB_HealthboxSlideInDelayed
 
-	thumb_func_start sub_080763D4
-sub_080763D4: @ 0x080763D4
+	thumb_func_start SpriteCB_HealthboxSlideIn
+SpriteCB_HealthboxSlideIn: @ 0x080763D4
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x24]
@@ -2805,7 +2805,7 @@ _080763F2:
 	bx r0
 	.align 2, 0
 _080763F8: .4byte 0x08007141
-	thumb_func_end sub_080763D4
+	thumb_func_end SpriteCB_HealthboxSlideIn
 
 	thumb_func_start DoHitAnimHealthboxEffect
 DoHitAnimHealthboxEffect: @ 0x080763FC

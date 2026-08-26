@@ -7,7 +7,7 @@
 RecordMixingPlayerSpotTriggered: @ 0x080E63C4
 	push {lr}
 	ldr r0, _080E63D0
-	bl sub_080B2F30
+	bl CreateTask_EnterCableClubSeat
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -245,7 +245,7 @@ _080E6600: .4byte 0x000011C8
 PrepareExchangePacket: @ 0x080E6604
 	push {r4, r5, lr}
 	bl SetPlayerSecretBaseParty
-	bl sub_080F1694
+	bl DeactivateAllNormalTVShows
 	bl SetSrcLookupPointers
 	bl Link_AnyPartnersPlayingRubyOrSapphire
 	cmp r0, #0
@@ -336,7 +336,7 @@ _080E66D2:
 	adds r0, r0, r1
 	ldr r1, _080E6730
 	ldr r1, [r1]
-	bl sub_080E78F8
+	bl GetSavedApprentices
 	ldr r0, [r5]
 	ldr r2, _080E6734
 	adds r0, r0, r2
@@ -381,7 +381,7 @@ ReceiveExchangePacket: @ 0x080E6738
 	lsls r1, r1, #4
 	mov r8, r1
 	add r0, r8
-	bl sub_080E72FC
+	bl CalculateDaycareMailRandSum
 	ldr r0, [r5]
 	ldr r6, _080E67D0
 	lsls r4, r4, #0x18
@@ -447,7 +447,7 @@ _080E67EC:
 	lsls r1, r1, #4
 	mov r8, r1
 	add r0, r8
-	bl sub_080E72FC
+	bl CalculateDaycareMailRandSum
 	ldr r0, [r5]
 	ldr r6, _080E68A4
 	lsls r4, r4, #0x18
@@ -760,7 +760,7 @@ _080E6A98:
 	ldr r0, _080E6AF0
 	ldr r0, [r0]
 	bl Free
-	bl sub_08086C00
+	bl SetLinkWaitingForScript
 	ldr r0, _080E6AF4
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -1125,7 +1125,7 @@ _080E6DA8:
 	cmp r0, #0
 	bne _080E6DD4
 	movs r0, #1
-	bl sub_0800A09C
+	bl SendBlockRequest
 	b _080E6DD4
 _080E6DBA:
 	ldrh r0, [r5, #0x10]
@@ -1195,7 +1195,7 @@ Task_CopyReceiveBuffer: @ 0x080E6E08
 	str r0, [sp, #4]
 	movs r2, #0
 	str r2, [sp, #8]
-	bl sub_0800A59C
+	bl GetLinkPlayerCountAsBitFlags
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r3, [sp, #4]
@@ -1326,8 +1326,8 @@ _080E6F3C: .4byte 0x0300115C
 _080E6F40: .4byte 0x03005B60
 	thumb_func_end Task_CopyReceiveBuffer
 
-	thumb_func_start sub_080E6F44
-sub_080E6F44: @ 0x080E6F44
+	thumb_func_start Task_WaitReceivePacket
+Task_WaitReceivePacket: @ 0x080E6F44
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1353,7 +1353,7 @@ _080E6F6C:
 	bx r0
 	.align 2, 0
 _080E6F74: .4byte 0x03005B60
-	thumb_func_end sub_080E6F44
+	thumb_func_end Task_WaitReceivePacket
 
 	thumb_func_start Task_ReceivePacket
 Task_ReceivePacket: @ 0x080E6F78
@@ -1736,11 +1736,11 @@ _080E7232:
 	add r1, r8
 	movs r2, #0x40
 	bl memcpy
-	bl sub_0818D7A4
+	bl ResetLilycoveLadyForRecordMix
 	cmp r4, #0
 	beq _080E725A
 	adds r0, r4, #0
-	bl sub_0818E1CC
+	bl QuizLadyClearQuestionForRecordMix
 	adds r0, r4, #0
 	bl Free
 _080E725A:
@@ -1754,16 +1754,16 @@ _080E725A:
 _080E7268: .4byte 0x03001150
 	thumb_func_end ReceiveLilycoveLadyData
 
-	thumb_func_start sub_080E726C
-sub_080E726C: @ 0x080E726C
+	thumb_func_start GetDaycareMailItemId
+GetDaycareMailItemId: @ 0x080E726C
 	ldrh r0, [r0, #0x20]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	bx lr
-	thumb_func_end sub_080E726C
+	thumb_func_end GetDaycareMailItemId
 
-	thumb_func_start sub_080E7274
-sub_080E7274: @ 0x080E7274
+	thumb_func_start SwapDaycareMail
+SwapDaycareMail: @ 0x080E7274
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -1829,10 +1829,10 @@ sub_080E7274: @ 0x080E7274
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080E7274
+	thumb_func_end SwapDaycareMail
 
-	thumb_func_start sub_080E72FC
-sub_080E72FC: @ 0x080E72FC
+	thumb_func_start CalculateDaycareMailRandSum
+CalculateDaycareMailRandSum: @ 0x080E72FC
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -1853,16 +1853,16 @@ _080E7306:
 	bx r0
 	.align 2, 0
 _080E7320: .4byte 0x03001160
-	thumb_func_end sub_080E72FC
+	thumb_func_end CalculateDaycareMailRandSum
 
-	thumb_func_start sub_080E7324
-sub_080E7324: @ 0x080E7324
+	thumb_func_start GetDaycareMailRandSum
+GetDaycareMailRandSum: @ 0x080E7324
 	ldr r0, _080E732C
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
 _080E732C: .4byte 0x03001160
-	thumb_func_end sub_080E7324
+	thumb_func_end GetDaycareMailRandSum
 
 	thumb_func_start ReceiveDaycareMailData
 ReceiveDaycareMailData: @ 0x080E7330
@@ -2235,13 +2235,13 @@ _080E75CE:
 	mov r2, r8
 	strb r2, [r0]
 	adds r0, r7, #0
-	bl sub_080E726C
+	bl GetDaycareMailItemId
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r7, #0
 	adds r0, #0x38
-	bl sub_080E726C
+	bl GetDaycareMailItemId
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	cmp r4, #0
@@ -2305,7 +2305,7 @@ _080E765C:
 	mov r8, r0
 	cmp r0, #3
 	bls _080E765C
-	bl sub_080E7324
+	bl GetDaycareMailRandSum
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #3
@@ -2332,7 +2332,7 @@ _080E769C:
 	ldr r0, [sp, #0x2c]
 	ldr r1, [sp, #0x30]
 	movs r3, #0
-	bl sub_080E7274
+	bl SwapDaycareMail
 	b _080E7704
 _080E76AE:
 	ldr r0, _080E76CC
@@ -2346,7 +2346,7 @@ _080E76AE:
 	str r0, [sp]
 	ldr r0, [sp, #0x2c]
 	ldr r1, [sp, #0x30]
-	bl sub_080E7274
+	bl SwapDaycareMail
 	b _080E7704
 	.align 2, 0
 _080E76CC: .4byte sDaycareMailSwapIds_3Player
@@ -2363,7 +2363,7 @@ _080E76D0:
 	ldr r0, [sp, #0x2c]
 	ldr r1, [sp, #0x30]
 	adds r2, r6, #0
-	bl sub_080E7274
+	bl SwapDaycareMail
 	adds r0, r4, #2
 	adds r0, r5, r0
 	ldrb r3, [r0]
@@ -2374,7 +2374,7 @@ _080E76D0:
 	ldr r0, [sp, #0x2c]
 	ldr r1, [sp, #0x30]
 	adds r2, r6, #0
-	bl sub_080E7274
+	bl SwapDaycareMail
 _080E7704:
 	ldr r1, [sp, #0x2c]
 	ldr r2, [sp, #0x40]
@@ -2553,7 +2553,7 @@ _080E7878:
 _080E7888: .4byte 0x030031C4
 _080E788C:
 	movs r0, #0
-	bl sub_0800FF8C
+	bl Rfu_SetLinkRecovery
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080E78F2
@@ -2574,7 +2574,7 @@ _080E78A8:
 	cmp r0, #0
 	beq _080E78D0
 	movs r0, #1
-	bl sub_0800FF8C
+	bl Rfu_SetLinkRecovery
 	movs r0, #8
 	strh r0, [r4, #8]
 	b _080E78F2
@@ -2605,8 +2605,8 @@ _080E78F2:
 	bx r0
 	thumb_func_end Task_DoRecordMixing
 
-	thumb_func_start sub_080E78F8
-sub_080E78F8: @ 0x080E78F8
+	thumb_func_start GetSavedApprentices
+GetSavedApprentices: @ 0x080E78F8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2772,7 +2772,7 @@ _080E7A34:
 	bx r0
 	.align 2, 0
 _080E7A44: .4byte 0x03005AF0
-	thumb_func_end sub_080E78F8
+	thumb_func_end GetSavedApprentices
 
 	thumb_func_start GetPlayerHallRecords
 GetPlayerHallRecords: @ 0x080E7A48
@@ -2988,8 +2988,8 @@ _080E7BFC: .4byte 0x00000E1E
 _080E7C00: .4byte 0x00000CFC
 	thumb_func_end GetPlayerHallRecords
 
-	thumb_func_start sub_080E7C04
-sub_080E7C04: @ 0x080E7C04
+	thumb_func_start IsApprenticeAlreadySaved
+IsApprenticeAlreadySaved: @ 0x080E7C04
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3029,7 +3029,7 @@ _080E7C46:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080E7C04
+	thumb_func_end IsApprenticeAlreadySaved
 
 	thumb_func_start ReceiveApprenticeData
 ReceiveApprenticeData: @ 0x080E7C50
@@ -3064,7 +3064,7 @@ _080E7C7E:
 	adds r1, #0xdc
 	adds r0, r4, #0
 	str r3, [sp, #0x10]
-	bl sub_080E7C04
+	bl IsApprenticeAlreadySaved
 	ldr r3, [sp, #0x10]
 	cmp r0, #0
 	bne _080E7C9C
@@ -3171,8 +3171,8 @@ _080E7D4E:
 _080E7D5C: .4byte 0x03005AF0
 	thumb_func_end ReceiveApprenticeData
 
-	thumb_func_start sub_080E7D60
-sub_080E7D60: @ 0x080E7D60
+	thumb_func_start GetNewHallRecords
+GetNewHallRecords: @ 0x080E7D60
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3576,10 +3576,10 @@ _080E804C:
 _080E805C: .4byte 0x03005AF0
 _080E8060: .4byte 0x03001168
 _080E8064: .4byte 0x0000057C
-	thumb_func_end sub_080E7D60
+	thumb_func_end GetNewHallRecords
 
-	thumb_func_start sub_080E8068
-sub_080E8068: @ 0x080E8068
+	thumb_func_start FillWinStreakRecords1P
+FillWinStreakRecords1P: @ 0x080E8068
 	push {r4, r5, r6, r7, lr}
 	mov ip, r0
 	adds r7, r1, #0
@@ -3622,10 +3622,10 @@ _080E80A8:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080E8068
+	thumb_func_end FillWinStreakRecords1P
 
-	thumb_func_start sub_080E80B4
-sub_080E80B4: @ 0x080E80B4
+	thumb_func_start FillWinStreakRecords2P
+FillWinStreakRecords2P: @ 0x080E80B4
 	push {r4, r5, r6, r7, lr}
 	mov ip, r0
 	adds r6, r1, #0
@@ -3674,10 +3674,10 @@ _080E8100:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080E80B4
+	thumb_func_end FillWinStreakRecords2P
 
-	thumb_func_start sub_080E810C
-sub_080E810C: @ 0x080E810C
+	thumb_func_start SaveHighestWinStreakRecords
+SaveHighestWinStreakRecords: @ 0x080E810C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3707,7 +3707,7 @@ _080E8138:
 	adds r0, r0, r7
 	adds r0, r0, r6
 	adds r1, r4, #0
-	bl sub_080E8068
+	bl FillWinStreakRecords1P
 	adds r4, #0x60
 	adds r6, #0x30
 	subs r5, #1
@@ -3732,7 +3732,7 @@ _080E815A:
 	lsls r2, r2, #3
 	adds r1, r1, r2
 	add r1, sb
-	bl sub_080E80B4
+	bl FillWinStreakRecords2P
 	adds r5, #1
 	cmp r5, #1
 	ble _080E815A
@@ -3746,7 +3746,7 @@ _080E815A:
 	.align 2, 0
 _080E818C: .4byte 0x03005AF0
 _080E8190: .4byte 0x0000057C
-	thumb_func_end sub_080E810C
+	thumb_func_end SaveHighestWinStreakRecords
 
 	thumb_func_start ReceiveRankingHallRecords
 ReceiveRankingHallRecords: @ 0x080E8194
@@ -3770,9 +3770,9 @@ ReceiveRankingHallRecords: @ 0x080E8194
 	adds r1, r6, #0
 	mov r2, r8
 	mov r3, sb
-	bl sub_080E7D60
+	bl GetNewHallRecords
 	adds r0, r5, #0
-	bl sub_080E810C
+	bl SaveHighestWinStreakRecords
 	adds r0, r5, #0
 	bl Free
 	add sp, #4
@@ -5144,7 +5144,7 @@ sub_080E8AA0: @ 0x080E8AA0
 	movs r1, #1
 	movs r2, #0
 	movs r3, #0
-	bl sub_081984F0
+	bl InitMenuDefaultCursorHeight
 	ldr r1, _080E8D60
 	ldr r2, [sp, #0xb4]
 	lsls r0, r2, #2

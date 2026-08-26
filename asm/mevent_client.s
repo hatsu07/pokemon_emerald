@@ -396,7 +396,7 @@ _0801D568:
 _0801D574:
 	ldr r0, [r4, #0x14]
 	ldr r1, [r4, #0x4c]
-	bl sub_0801B040
+	bl MysteryGift_LoadLinkGameData
 	adds r0, r4, #0
 	adds r0, #0x24
 	ldr r2, [r4, #0x14]
@@ -437,7 +437,7 @@ _0801D5C8:
 	b _0801D60E
 _0801D5CC:
 	ldr r0, [r4, #0x18]
-	bl sub_0801AFC8
+	bl MysteryGift_TrySaveStamp
 	b _0801D614
 _0801D5D4:
 	ldr r0, [r4, #0x18]
@@ -508,14 +508,14 @@ mainseq_6: @ 0x0801D638
 	b _0801D668
 _0801D648:
 	ldr r0, [r4, #0x18]
-	bl sub_081537AC
+	bl InitMysteryEventScriptContext
 	ldr r0, [r4, #0xc]
 	adds r0, #1
 	str r0, [r4, #0xc]
 	b _0801D668
 _0801D656:
 	adds r0, r4, #4
-	bl sub_081537C0
+	bl RunMysteryEventScriptContextCommand
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _0801D668

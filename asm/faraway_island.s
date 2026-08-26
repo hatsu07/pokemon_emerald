@@ -729,7 +729,7 @@ _081D3E74:
 	b _081D3C2A
 _081D3E8C:
 	movs r0, #0
-	bl sub_081D3F10
+	bl GetValidMewMoveDirection
 _081D3E92:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -796,8 +796,8 @@ _081D3F08:
 	.align 2, 0
 	thumb_func_end CanMewWalkToCoords
 
-	thumb_func_start sub_081D3F10
-sub_081D3F10: @ 0x081D3F10
+	thumb_func_start GetValidMewMoveDirection
+GetValidMewMoveDirection: @ 0x081D3F10
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -928,7 +928,7 @@ _081D4008:
 	.align 2, 0
 _081D4010: .4byte 0x030012F4
 _081D4014: .4byte 0x0000403A
-	thumb_func_end sub_081D3F10
+	thumb_func_end GetValidMewMoveDirection
 
 	thumb_func_start UpdateFarawayIslandStepCounter
 UpdateFarawayIslandStepCounter: @ 0x081D4018
@@ -1166,7 +1166,7 @@ _081D41BA:
 	adds r1, r4, #0
 	movs r2, #8
 	movs r3, #8
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _081D4260
 	ldr r0, [r0, #0x3c]
 	mov r1, sp

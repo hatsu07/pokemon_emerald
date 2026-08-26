@@ -188,7 +188,7 @@ _081CAB84:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #1
-	bl sub_08199A88
+	bl BgDmaFill
 	adds r1, r5, #0
 	adds r1, #0x24
 	movs r0, #1
@@ -290,16 +290,16 @@ _081CAC4A:
 	movs r0, #3
 	movs r1, #1
 	movs r2, #0
-	bl sub_081C7748
+	bl ShowLeftHeaderGfx
 	movs r0, #1
-	bl sub_081C7280
+	bl PokenavFadeScreen
 	movs r0, #0
 	b _081CACAA
 _081CAC8E:
 	bl IsDma3ManagerBusyWithBgCopy_
 	cmp r0, #0
 	bne _081CAC9E
-	bl sub_081C77B8
+	bl AreLeftHeaderSpritesMoving
 	cmp r0, #0
 	beq _081CACA2
 _081CAC9E:
@@ -353,7 +353,7 @@ _081CACF0:
 	movs r0, #7
 	b _081CAD18
 _081CACF4:
-	bl sub_081C7DD8
+	bl PokenavList_IsMoveWindowTaskActive
 	cmp r0, #0
 	bne _081CAD12
 _081CACFC:
@@ -415,7 +415,7 @@ _081CAD5C:
 	movs r0, #7
 	b _081CAD84
 _081CAD60:
-	bl sub_081C7DD8
+	bl PokenavList_IsMoveWindowTaskActive
 	cmp r0, #0
 	bne _081CAD7E
 _081CAD68:
@@ -477,7 +477,7 @@ _081CADC8:
 	movs r0, #7
 	b _081CADF0
 _081CADCC:
-	bl sub_081C7DD8
+	bl PokenavList_IsMoveWindowTaskActive
 	cmp r0, #0
 	bne _081CADEA
 _081CADD4:
@@ -539,7 +539,7 @@ _081CAE34:
 	movs r0, #7
 	b _081CAE5C
 _081CAE38:
-	bl sub_081C7DD8
+	bl PokenavList_IsMoveWindowTaskActive
 	cmp r0, #0
 	bne _081CAE56
 _081CAE40:
@@ -584,7 +584,7 @@ _081CAE7A:
 	adds r0, r5, #0
 	bl sub_081CB6AC
 	movs r0, #7
-	bl sub_081C7364
+	bl PrintHelpBarText
 	movs r0, #0
 	b _081CAEA0
 _081CAE90:
@@ -641,7 +641,7 @@ _081CAEE6:
 	adds r0, r5, #0
 	bl sub_081CB73C
 	movs r0, #6
-	bl sub_081C7364
+	bl PrintHelpBarText
 	movs r0, #0
 	b _081CAF0C
 _081CAEFC:
@@ -842,16 +842,16 @@ _081CB06C:
 	movs r6, #2
 _081CB078:
 	movs r0, #6
-	bl sub_081C7364
+	bl PrintHelpBarText
 	b _081CB0A8
 _081CB080:
-	bl sub_081C73A8
+	bl WaitForHelpBar
 	cmp r0, #0
 	bne _081CB060
 	ldrb r0, [r4, #0xf]
 	cmp r0, #0
 	beq _081CB0A0
-	bl sub_081C7FE0
+	bl PokenavList_DrawCurrentItemIcon
 	movs r6, #1
 	b _081CB0A8
 _081CB096:
@@ -893,13 +893,13 @@ _081CB0CA:
 _081CB0D4:
 	movs r0, #5
 	bl PlaySE
-	bl sub_081C7F24
+	bl PokenavList_EraseListForCheckPage
 	adds r0, r5, #0
 	bl sub_081CB760
 	movs r0, #0
 	b _081CB134
 _081CB0E8:
-	bl sub_081C7FC8
+	bl PokenavList_IsTaskActive
 	cmp r0, #0
 	bne _081CB12E
 	adds r0, r5, #0
@@ -907,25 +907,25 @@ _081CB0E8:
 	cmp r0, #0
 	bne _081CB12E
 	movs r0, #8
-	bl sub_081C7364
+	bl PrintHelpBarText
 	movs r0, #0
 	b _081CB134
 _081CB104:
 	movs r0, #0
-	bl sub_081C7F54
+	bl PrintCheckPageInfo
 	adds r0, r5, #0
 	bl sub_081CBAF0
 	movs r0, #0
 	b _081CB134
 _081CB114:
-	bl sub_081C7FC8
+	bl PokenavList_IsTaskActive
 	cmp r0, #0
 	bne _081CB12E
 	adds r0, r5, #0
 	bl sub_081CBB80
 	cmp r0, #0
 	bne _081CB12E
-	bl sub_081C73A8
+	bl WaitForHelpBar
 	cmp r0, #0
 	beq _081CB132
 _081CB12E:
@@ -989,7 +989,7 @@ _081CB190:
 _081CB1A8:
 	movs r1, #0x16
 	ldrsh r0, [r4, r1]
-	bl sub_081C7F54
+	bl PrintCheckPageInfo
 	movs r0, #0
 	b _081CB1D6
 _081CB1B4:
@@ -998,7 +998,7 @@ _081CB1B4:
 	movs r0, #0
 	b _081CB1D6
 _081CB1BE:
-	bl sub_081C7FC8
+	bl PokenavList_IsTaskActive
 	cmp r0, #0
 	bne _081CB1D0
 	adds r0, r4, #0
@@ -1039,11 +1039,11 @@ _081CB1FC:
 	bl PlaySE
 	adds r0, r5, #0
 	bl sub_081CBB74
-	bl sub_081C7F98
+	bl PokenavList_ReshowListFromCheckPage
 	movs r0, #0
 	b _081CB242
 _081CB210:
-	bl sub_081C7FC8
+	bl PokenavList_IsTaskActive
 	cmp r0, #0
 	bne _081CB23C
 	adds r0, r5, #0
@@ -1051,7 +1051,7 @@ _081CB210:
 	cmp r0, #0
 	bne _081CB23C
 	movs r0, #6
-	bl sub_081C7364
+	bl PrintHelpBarText
 	adds r0, r5, #0
 	bl sub_081CB530
 	movs r0, #0
@@ -1121,7 +1121,7 @@ _081CB29C:
 _081CB2B4:
 	movs r1, #0x16
 	ldrsh r0, [r4, r1]
-	bl sub_081C7F54
+	bl PrintCheckPageInfo
 	movs r0, #0
 	b _081CB2E2
 _081CB2C0:
@@ -1130,7 +1130,7 @@ _081CB2C0:
 	movs r0, #0
 	b _081CB2E2
 _081CB2CA:
-	bl sub_081C7FC8
+	bl PokenavList_IsTaskActive
 	cmp r0, #0
 	bne _081CB2DC
 	adds r0, r4, #0
@@ -1162,7 +1162,7 @@ _081CB2F4:
 	movs r0, #0
 	bl sub_081CB3A8
 	movs r0, #0
-	bl sub_081C7280
+	bl PokenavFadeScreen
 	bl sub_081C7060
 	movs r0, #0
 	b _081CB328
@@ -1177,7 +1177,7 @@ _081CB31E:
 	movs r0, #2
 	b _081CB328
 _081CB322:
-	bl sub_081C7784
+	bl SetLeftHeaderSpritesInvisibility
 _081CB326:
 	movs r0, #4
 _081CB328:
@@ -1308,7 +1308,7 @@ sub_081CB3D4: @ 0x081CB3D4
 	str r4, [sp, #4]
 	movs r2, #0x10
 	movs r3, #0x10
-	bl sub_081C717C
+	bl PokenavCopyPalette
 	ldr r0, _081CB450
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -1761,7 +1761,7 @@ sub_081CB780: @ 0x081CB780
 	movs r1, #1
 	movs r2, #4
 	bl sub_08196D78
-	bl sub_081C7300
+	bl FadeToBlackExceptPrimary
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -2400,7 +2400,7 @@ _081CBC48: .4byte 0x00000884
 _081CBC4C:
 	ldr r0, _081CBC60
 	ldrb r0, [r0, #0x14]
-	bl sub_08124674
+	bl IsEventIslandMapSecId
 	str r0, [r4, #0xc]
 	cmp r0, #0
 	bne _081CBC68
@@ -2425,7 +2425,7 @@ _081CBC74: .4byte 0x081CBD09
 	thumb_func_start sub_081CBC78
 sub_081CBC78: @ 0x081CBC78
 	push {lr}
-	bl sub_08124664
+	bl IsRegionMapZoomed
 	ldr r1, _081CBCA4
 	ldr r3, [r1]
 	movs r1, #1
@@ -2481,7 +2481,7 @@ _081CBCDC:
 	movs r0, #1
 	b _081CBD02
 _081CBCE0:
-	bl sub_08124664
+	bl IsRegionMapZoomed
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081CBCEE
@@ -2739,7 +2739,7 @@ _081CBE88:
 	lsrs r2, r2, #0x18
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08122D04
+	bl InitRegionMapData
 	bl sub_081CC114
 _081CBED0:
 	movs r0, #0
@@ -2747,7 +2747,7 @@ _081CBED0:
 	.align 2, 0
 _081CBED4: .4byte gPokenavUnk4Data_085F4CFC
 _081CBED8:
-	bl sub_08122DBC
+	bl LoadRegionMapGfx
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081CBF8E
@@ -2760,12 +2760,12 @@ _081CBED8:
 	movs r0, #5
 	movs r1, #0xa
 	bl CreateRegionMapCursor
-	bl sub_08124558
+	bl TrySetPlayerIconBlink
 	b _081CBED0
 _081CBF00:
 	movs r0, #0
 	movs r1, #6
-	bl sub_0812303C
+	bl BlendRegionMap
 	b _081CBED0
 _081CBF0A:
 	bl sub_081CC450
@@ -2785,7 +2785,7 @@ _081CBF22:
 	bne _081CBF8E
 	adds r0, r5, #0
 	bl sub_081CC260
-	bl sub_081C7300
+	bl FadeToBlackExceptPrimary
 	b _081CBED0
 _081CBF36:
 	adds r0, r5, #0
@@ -2814,15 +2814,15 @@ _081CBF66:
 	adds r0, r4, #0
 	movs r1, #1
 	movs r2, #1
-	bl sub_081C7748
+	bl ShowLeftHeaderGfx
 	movs r0, #1
-	bl sub_081C7280
+	bl PokenavFadeScreen
 	b _081CBED0
 _081CBF7E:
 	bl IsDma3ManagerBusyWithBgCopy_
 	cmp r0, #0
 	bne _081CBF8E
-	bl sub_081C77B8
+	bl AreLeftHeaderSpritesMoving
 	cmp r0, #0
 	beq _081CBF0E
 _081CBF8E:
@@ -2885,11 +2885,11 @@ _081CBFE2:
 	bl PlaySE
 	movs r0, #0
 	bl sub_081CC39C
-	bl sub_08123424
+	bl SetRegionMapDataForZoom
 	movs r0, #0
 	b _081CC026
 _081CBFF6:
-	bl sub_08123520
+	bl UpdateRegionMapZoom
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081CC01A
@@ -2897,11 +2897,11 @@ _081CBFF6:
 	cmp r0, #0
 	bne _081CC01A
 	movs r0, #1
-	bl sub_081C7364
+	bl PrintHelpBarText
 	movs r0, #0
 	b _081CC026
 _081CC012:
-	bl sub_081C73A8
+	bl WaitForHelpBar
 	cmp r0, #0
 	beq _081CC01E
 _081CC01A:
@@ -2909,7 +2909,7 @@ _081CC01A:
 	b _081CC026
 _081CC01E:
 	movs r0, #4
-	bl sub_081C75D4
+	bl UpdateRegionMapRightHeaderTiles
 _081CC024:
 	movs r0, #4
 _081CC026:
@@ -2952,11 +2952,11 @@ _081CC060:
 	bne _081CC09C
 	movs r0, #1
 	bl sub_081CC39C
-	bl sub_08123424
+	bl SetRegionMapDataForZoom
 	movs r0, #0
 	b _081CC0A8
 _081CC078:
-	bl sub_08123520
+	bl UpdateRegionMapZoom
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081CC09C
@@ -2964,11 +2964,11 @@ _081CC078:
 	cmp r0, #0
 	bne _081CC09C
 	movs r0, #2
-	bl sub_081C7364
+	bl PrintHelpBarText
 	movs r0, #0
 	b _081CC0A8
 _081CC094:
-	bl sub_081C73A8
+	bl WaitForHelpBar
 	cmp r0, #0
 	beq _081CC0A0
 _081CC09C:
@@ -2976,7 +2976,7 @@ _081CC09C:
 	b _081CC0A8
 _081CC0A0:
 	movs r0, #5
-	bl sub_081C75D4
+	bl UpdateRegionMapRightHeaderTiles
 _081CC0A6:
 	movs r0, #4
 _081CC0A8:
@@ -3004,14 +3004,14 @@ _081CC0C6:
 	movs r0, #5
 	bl PlaySE
 	movs r0, #0
-	bl sub_081C7280
+	bl PokenavFadeScreen
 	movs r0, #0
 	b _081CC10E
 _081CC0D6:
 	bl IsDma3ManagerBusyWithBgCopy_
 	cmp r0, #0
 	bne _081CC0F2
-	bl sub_081C7784
+	bl SetLeftHeaderSpritesInvisibility
 	bl sub_081C7060
 	movs r0, #0
 	b _081CC10E
@@ -3096,12 +3096,12 @@ sub_081CC170: @ 0x081CC170
 	movs r1, #0
 	movs r2, #0x40
 	movs r3, #1
-	bl sub_08199A88
+	bl BgDmaFill
 	movs r0, #1
 	movs r1, #0x11
 	movs r2, #0x41
 	movs r3, #1
-	bl sub_08199A88
+	bl BgDmaFill
 	add r1, sp, #4
 	movs r2, #0x82
 	lsls r2, r2, #5
@@ -3151,7 +3151,7 @@ sub_081CC170: @ 0x081CC170
 	movs r1, #0x30
 	movs r2, #0x20
 	bl CopyPaletteIntoBufferUnfaded
-	bl sub_08124664
+	bl IsRegionMapZoomed
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081CC234
@@ -3623,7 +3623,7 @@ sub_081CC598: @ 0x081CC598
 	movs r0, #4
 	bl GetSubstructPtr
 	adds r4, r0, #0
-	bl sub_08124664
+	bl IsRegionMapZoomed
 	lsls r0, r0, #0x18
 	movs r2, #0x84
 	cmp r0, #0
@@ -5977,12 +5977,12 @@ _081CD7D4:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #1
-	bl sub_08199A88
+	bl BgDmaFill
 	movs r0, #1
 	movs r1, #0x11
 	movs r2, #1
 	movs r3, #1
-	bl sub_08199A88
+	bl BgDmaFill
 	movs r0, #0
 	str r0, [sp, #8]
 	ldr r2, _081CD808
@@ -6135,11 +6135,11 @@ _081CD928:
 	b _081CD710
 _081CD944:
 	movs r0, #4
-	bl sub_081C7364
+	bl PrintHelpBarText
 	b _081CD710
 _081CD94C:
 	movs r0, #1
-	bl sub_081C7280
+	bl PokenavFadeScreen
 	bl sub_081CD4BC
 	cmp r0, #0
 	beq _081CD95C
@@ -6150,11 +6150,11 @@ _081CD95C:
 	movs r0, #1
 	movs r1, #1
 	movs r2, #0
-	bl sub_081C7748
+	bl ShowLeftHeaderGfx
 	movs r0, #6
 	movs r1, #1
 	movs r2, #0
-	bl sub_081C7748
+	bl ShowLeftHeaderGfx
 	b _081CD710
 _081CD978:
 	bl IsDma3ManagerBusyWithBgCopy_
@@ -6163,7 +6163,7 @@ _081CD978:
 	bl sub_081CD4BC
 	cmp r0, #0
 	bne _081CD990
-	bl sub_081C77B8
+	bl AreLeftHeaderSpritesMoving
 	cmp r0, #0
 	bne _081CDA20
 _081CD990:
@@ -6192,14 +6192,14 @@ _081CD9C2:
 	bl sub_081CD3D0
 	ldr r2, _081CDA14
 	adds r1, r5, r2
-	bl sub_081D27A8
+	bl ConditionMenu_UpdateMonEnter
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081CDA20
 	ldr r0, _081CDA18
 	adds r6, r5, r0
 	adds r0, r6, #0
-	bl sub_081D2A94
+	bl ResetConditionSparkleSprites
 	bl sub_081CD4BC
 	cmp r0, #1
 	beq _081CD9F8
@@ -6220,7 +6220,7 @@ _081CD9F8:
 	lsrs r2, r2, #0x18
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_081D2AB0
+	bl CreateConditionSparkleSprites
 	b _081CDA24
 	.align 2, 0
 _081CDA14: .4byte 0x00001814
@@ -6263,7 +6263,7 @@ _081CDA54:
 	bl sub_081CE5FC
 	ldr r1, _081CDA64
 	adds r0, r5, r1
-	bl sub_081D2B50
+	bl DestroyConditionSparkleSprites
 	movs r0, #1
 	b _081CDAD6
 	.align 2, 0
@@ -6272,7 +6272,7 @@ _081CDA68:
 	bl sub_081CD3D0
 	ldr r2, _081CDA84
 	adds r1, r5, r2
-	bl sub_081D27D4
+	bl ConditionMenu_UpdateMonExit
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081CDAAE
@@ -6284,7 +6284,7 @@ _081CDA68:
 _081CDA84: .4byte 0x00001814
 _081CDA88:
 	movs r0, #0
-	bl sub_081C7280
+	bl PokenavFadeScreen
 	bl sub_081CD4BC
 	cmp r0, #0
 	bne _081CDA9A
@@ -6305,7 +6305,7 @@ _081CDAAE:
 _081CDAB2:
 	ldr r1, _081CDAD0
 	adds r0, r5, r1
-	bl nullsub_79
+	bl FreeConditionSparkles
 	movs r0, #1
 	bl HideBg
 	movs r0, #2
@@ -6370,7 +6370,7 @@ _081CDB3A:
 	bl sub_081CCC88
 	ldr r1, _081CDB4C
 	adds r0, r6, r1
-	bl sub_081D2B50
+	bl DestroyConditionSparkleSprites
 	b _081CDB36
 	.align 2, 0
 _081CDB4C: .4byte 0x000028E0
@@ -6381,7 +6381,7 @@ _081CDB50:
 _081CDB58:
 	ldr r1, _081CDB74
 	adds r0, r6, r1
-	bl sub_081D2780
+	bl MoveConditionMonOffscreen
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081CDC2C
@@ -6437,13 +6437,13 @@ _081CDBC8:
 	ldr r0, _081CDC20
 	adds r1, r6, r0
 	adds r0, r2, #0
-	bl sub_081D27A8
+	bl ConditionMenu_UpdateMonEnter
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081CDC2C
 	ldr r1, _081CDC24
 	adds r0, r6, r1
-	bl sub_081D2A94
+	bl ResetConditionSparkleSprites
 	bl sub_081CD4BC
 	cmp r0, #1
 	beq _081CDC00
@@ -6466,7 +6466,7 @@ _081CDC00:
 	lsrs r2, r2, #0x18
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_081D2AB0
+	bl CreateConditionSparkleSprites
 	b _081CDB36
 	.align 2, 0
 _081CDC20: .4byte 0x00001814
@@ -6573,14 +6573,14 @@ _081CDCF2:
 	bl sub_081CD3D0
 	ldr r2, _081CDD2C
 	adds r1, r5, r2
-	bl sub_081D27A8
+	bl ConditionMenu_UpdateMonEnter
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081CDD38
 	ldr r0, _081CDD30
 	adds r4, r5, r0
 	adds r0, r4, #0
-	bl sub_081D2A94
+	bl ResetConditionSparkleSprites
 	ldr r1, _081CDD34
 	adds r0, r5, r1
 	ldrb r5, [r0]
@@ -6590,7 +6590,7 @@ _081CDCF2:
 	lsrs r2, r2, #0x18
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_081D2AB0
+	bl CreateConditionSparkleSprites
 	movs r0, #1
 	b _081CDD3E
 	.align 2, 0
@@ -6648,7 +6648,7 @@ _081CDD92:
 	bl sub_081CCC88
 	ldr r1, _081CDDA4
 	adds r0, r5, r1
-	bl sub_081D2B50
+	bl DestroyConditionSparkleSprites
 	b _081CDD8E
 	.align 2, 0
 _081CDDA4: .4byte 0x000028E0
@@ -6656,7 +6656,7 @@ _081CDDA8:
 	bl sub_081CD3D0
 	ldr r2, _081CDDBC
 	adds r1, r5, r2
-	bl sub_081D27D4
+	bl ConditionMenu_UpdateMonExit
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081CDD8E
@@ -6739,10 +6739,10 @@ _081CDE42:
 	b _081CDE5C
 _081CDE46:
 	movs r0, #5
-	bl sub_081C7364
+	bl PrintHelpBarText
 	b _081CDE42
 _081CDE4E:
-	bl sub_081C73A8
+	bl WaitForHelpBar
 	cmp r0, #1
 	bne _081CDE42
 	movs r0, #2
@@ -6775,10 +6775,10 @@ _081CDE7A:
 	b _081CDE94
 _081CDE7E:
 	movs r0, #4
-	bl sub_081C7364
+	bl PrintHelpBarText
 	b _081CDE7A
 _081CDE86:
-	bl sub_081C73A8
+	bl WaitForHelpBar
 	cmp r0, #1
 	bne _081CDE7A
 	movs r0, #2
@@ -7132,7 +7132,7 @@ sub_081CE118: @ 0x081CE118
 	mov r0, sp
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_081D284C
+	bl LoadConditionSelectionIcons
 	bl sub_081CD4BC
 	adds r7, r4, #0
 	mov sl, r5
@@ -7169,7 +7169,7 @@ sub_081CE118: @ 0x081CE118
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0
-	bl sub_081C7150
+	bl PokenavFillPalette
 	add r3, sp, #0x50
 	mov r8, r3
 	b _081CE2FA
@@ -7346,7 +7346,7 @@ _081CE2F0:
 _081CE2FA:
 	mov r0, r8
 	mov r1, sl
-	bl sub_081D28E0
+	bl LoadConditionSparkle
 	mov r0, r8
 	bl LoadSpriteSheet
 	movs r0, #0
@@ -7475,7 +7475,7 @@ _081CE414: .4byte 0x00001821
 _081CE418: .4byte 0x00001822
 _081CE41C: .4byte 0x00001823
 _081CE420:
-	bl sub_081C7784
+	bl SetLeftHeaderSpritesInvisibility
 _081CE424:
 	movs r1, #0x8a
 	lsls r1, r1, #5
@@ -7530,7 +7530,7 @@ sub_081CE464: @ 0x081CE464
 	adds r0, r5, #0
 	mov r1, sp
 	adds r2, r4, #0
-	bl sub_081D2800
+	bl LoadConditionMonPicTemplate
 	adds r0, r6, #0
 	bl sub_081CD414
 	str r0, [sp, #0x18]
@@ -8554,7 +8554,7 @@ _081CEC14:
 	adds r0, r5, #0
 	bl sub_081CEEBC
 	movs r0, #3
-	bl sub_081C7364
+	bl PrintHelpBarText
 	b _081CEBCC
 _081CEC2A:
 	bl free_temp_tile_data_buffers_if_possible
@@ -8588,20 +8588,20 @@ _081CEC2A:
 	adds r0, r4, #0
 	movs r1, #1
 	movs r2, #0
-	bl sub_081C7748
+	bl ShowLeftHeaderGfx
 	movs r0, #1
 	movs r1, #1
 	movs r2, #0
-	bl sub_081C7748
+	bl ShowLeftHeaderGfx
 _081CEC86:
 	movs r0, #1
-	bl sub_081C7280
+	bl PokenavFadeScreen
 	b _081CEBCC
 _081CEC8E:
 	bl IsDma3ManagerBusyWithBgCopy_
 	cmp r0, #0
 	bne _081CEC9E
-	bl sub_081C77B8
+	bl AreLeftHeaderSpritesMoving
 	cmp r0, #0
 	beq _081CECA2
 _081CEC9E:
@@ -8651,7 +8651,7 @@ _081CECE8:
 	movs r0, #7
 	b _081CED0E
 _081CECEC:
-	bl sub_081C7DD8
+	bl PokenavList_IsMoveWindowTaskActive
 	cmp r0, #0
 	bne _081CED08
 _081CECF4:
@@ -8711,7 +8711,7 @@ _081CED50:
 	movs r0, #7
 	b _081CED76
 _081CED54:
-	bl sub_081C7DD8
+	bl PokenavList_IsMoveWindowTaskActive
 	cmp r0, #0
 	bne _081CED70
 _081CED5C:
@@ -8771,7 +8771,7 @@ _081CEDB8:
 	movs r0, #7
 	b _081CEDDE
 _081CEDBC:
-	bl sub_081C7DD8
+	bl PokenavList_IsMoveWindowTaskActive
 	cmp r0, #0
 	bne _081CEDD8
 _081CEDC4:
@@ -8831,7 +8831,7 @@ _081CEE20:
 	movs r0, #7
 	b _081CEE46
 _081CEE24:
-	bl sub_081C7DD8
+	bl PokenavList_IsMoveWindowTaskActive
 	cmp r0, #0
 	bne _081CEE40
 _081CEE2C:
@@ -8868,7 +8868,7 @@ _081CEE58:
 	movs r0, #5
 	bl PlaySE
 	movs r0, #0
-	bl sub_081C7280
+	bl PokenavFadeScreen
 	bl sub_081C7060
 	movs r0, #0
 	b _081CEE86
@@ -8883,7 +8883,7 @@ _081CEE7C:
 	movs r0, #2
 	b _081CEE86
 _081CEE80:
-	bl sub_081C7784
+	bl SetLeftHeaderSpritesInvisibility
 _081CEE84:
 	movs r0, #4
 _081CEE86:
@@ -8904,7 +8904,7 @@ _081CEE98:
 	movs r0, #5
 	bl PlaySE
 	movs r0, #0
-	bl sub_081C7280
+	bl PokenavFadeScreen
 	movs r0, #0
 	b _081CEEB6
 _081CEEA8:
@@ -9959,9 +9959,9 @@ _081CF678:
 	movs r0, #3
 	bl HideBg
 	movs r0, #9
-	bl sub_081C7364
+	bl PrintHelpBarText
 	movs r0, #1
-	bl sub_081C7280
+	bl PokenavFadeScreen
 	ldr r0, [r5, #0xc]
 	cmp r0, #0
 	bne _081CF606
@@ -9970,13 +9970,13 @@ _081CF678:
 	movs r0, #2
 	movs r1, #1
 	movs r2, #0
-	bl sub_081C7748
+	bl ShowLeftHeaderGfx
 	b _081CF606
 _081CF6B2:
 	bl IsDma3ManagerBusyWithBgCopy_
 	cmp r0, #0
 	bne _081CF6C2
-	bl sub_081C77B8
+	bl AreLeftHeaderSpritesMoving
 	cmp r0, #0
 	beq _081CF6C6
 _081CF6C2:
@@ -10026,7 +10026,7 @@ _081CF70C:
 	movs r0, #7
 	b _081CF732
 _081CF710:
-	bl sub_081C7DD8
+	bl PokenavList_IsMoveWindowTaskActive
 	cmp r0, #0
 	bne _081CF72C
 _081CF718:
@@ -10086,7 +10086,7 @@ _081CF774:
 	movs r0, #7
 	b _081CF79A
 _081CF778:
-	bl sub_081C7DD8
+	bl PokenavList_IsMoveWindowTaskActive
 	cmp r0, #0
 	bne _081CF794
 _081CF780:
@@ -10146,7 +10146,7 @@ _081CF7DC:
 	movs r0, #7
 	b _081CF802
 _081CF7E0:
-	bl sub_081C7DD8
+	bl PokenavList_IsMoveWindowTaskActive
 	cmp r0, #0
 	bne _081CF7FC
 _081CF7E8:
@@ -10206,7 +10206,7 @@ _081CF844:
 	movs r0, #7
 	b _081CF86A
 _081CF848:
-	bl sub_081C7DD8
+	bl PokenavList_IsMoveWindowTaskActive
 	cmp r0, #0
 	bne _081CF864
 _081CF850:
@@ -10243,7 +10243,7 @@ _081CF87C:
 	movs r0, #5
 	bl PlaySE
 	movs r0, #0
-	bl sub_081C7280
+	bl PokenavFadeScreen
 	bl sub_081C7060
 	movs r0, #0
 	b _081CF8AA
@@ -10258,7 +10258,7 @@ _081CF8A0:
 	movs r0, #2
 	b _081CF8AA
 _081CF8A4:
-	bl sub_081C7784
+	bl SetLeftHeaderSpritesInvisibility
 _081CF8A8:
 	movs r0, #4
 _081CF8AA:
@@ -10279,7 +10279,7 @@ _081CF8BC:
 	movs r0, #5
 	bl PlaySE
 	movs r0, #0
-	bl sub_081C7280
+	bl PokenavFadeScreen
 	movs r0, #0
 	b _081CF8DA
 _081CF8CC:

@@ -281,8 +281,8 @@ IsPlayersApprenticeActive: @ 0x0819FA88
 _0819FA9C: .4byte 0x03005AF0
 	thumb_func_end IsPlayersApprenticeActive
 
-	thumb_func_start sub_0819FAA0
-sub_0819FAA0: @ 0x0819FAA0
+	thumb_func_start SetApprenticeId
+SetApprenticeId: @ 0x0819FAA0
 	push {r4, r5, lr}
 	ldr r2, _0819FAE0
 	ldr r0, [r2]
@@ -344,7 +344,7 @@ _0819FB10:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0819FAA0
+	thumb_func_end SetApprenticeId
 
 	thumb_func_start SetPlayersApprenticeLvlMode
 SetPlayersApprenticeLvlMode: @ 0x0819FB18
@@ -365,8 +365,8 @@ SetPlayersApprenticeLvlMode: @ 0x0819FB18
 _0819FB34: .4byte 0x03005AF0
 	thumb_func_end SetPlayersApprenticeLvlMode
 
-	thumb_func_start sub_0819FB38
-sub_0819FB38: @ 0x0819FB38
+	thumb_func_start ShuffleApprenticeSpecies
+ShuffleApprenticeSpecies: @ 0x0819FB38
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	movs r5, #0
@@ -441,7 +441,7 @@ _0819FB94:
 	bx r0
 	.align 2, 0
 _0819FBCC: .4byte 0x03005AF0
-	thumb_func_end sub_0819FB38
+	thumb_func_end ShuffleApprenticeSpecies
 
 	thumb_func_start sub_0819FBD0
 sub_0819FBD0: @ 0x0819FBD0
@@ -1753,7 +1753,7 @@ _081A05A2:
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	movs r0, #1
 	adds r1, r7, #0
 	adds r2, r5, #0
@@ -1967,7 +1967,7 @@ _081A0740: .4byte 0x02037280
 	thumb_func_start Script_ResetPlayerApprentice
 Script_ResetPlayerApprentice: @ 0x081A0744
 	push {r4, r5, r6, r7, lr}
-	bl sub_0819FAA0
+	bl SetApprenticeId
 	ldr r3, _081A0800
 	ldr r1, [r3]
 	adds r1, #0xb1
@@ -2103,7 +2103,7 @@ _081A083C: .4byte 0x02037282
 	thumb_func_start sub_081A0840
 sub_081A0840: @ 0x081A0840
 	push {lr}
-	bl sub_0819FAA0
+	bl SetApprenticeId
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -2523,7 +2523,7 @@ Script_PrintMessage: @ 0x081A0B64
 	push {lr}
 	bl ScriptContext2_Enable
 	bl FreezeEventObjects
-	bl sub_0808B1C8
+	bl PlayerFreeze
 	bl sub_0808B658
 	movs r0, #0
 	movs r1, #1
@@ -2534,8 +2534,8 @@ Script_PrintMessage: @ 0x081A0B64
 	.align 2, 0
 	thumb_func_end Script_PrintMessage
 
-	thumb_func_start sub_081A0B88
-sub_081A0B88: @ 0x081A0B88
+	thumb_func_start ApprenticeGetQuestion
+ApprenticeGetQuestion: @ 0x081A0B88
 	push {lr}
 	ldr r0, _081A0BA4
 	ldr r2, [r0]
@@ -2602,7 +2602,7 @@ _081A0BFC:
 	bx r0
 	.align 2, 0
 _081A0C04: .4byte 0x02037290
-	thumb_func_end sub_081A0B88
+	thumb_func_end ApprenticeGetQuestion
 
 	thumb_func_start sub_081A0C08
 sub_081A0C08: @ 0x081A0C08
@@ -3271,14 +3271,14 @@ _081A1120: .4byte 0x02037282
 	thumb_func_start sub_081A1124
 sub_081A1124: @ 0x081A1124
 	push {lr}
-	bl sub_081AA9A0
+	bl ApprenticeOpenBagMenu
 	pop {r0}
 	bx r0
 	.align 2, 0
 	thumb_func_end sub_081A1124
 
-	thumb_func_start sub_081A1130
-sub_081A1130: @ 0x081A1130
+	thumb_func_start TrySetApprenticeHeldItem
+TrySetApprenticeHeldItem: @ 0x081A1130
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3449,10 +3449,10 @@ _081A126E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081A1130
+	thumb_func_end TrySetApprenticeHeldItem
 
-	thumb_func_start sub_081A127C
-sub_081A127C: @ 0x081A127C
+	thumb_func_start ShiftSavedApprentices
+ShiftSavedApprentices: @ 0x081A127C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3553,10 +3553,10 @@ _081A132E:
 	.align 2, 0
 _081A133C: .4byte 0x0000FFFF
 _081A1340: .4byte 0x03005AF0
-	thumb_func_end sub_081A127C
+	thumb_func_end ShiftSavedApprentices
 
-	thumb_func_start sub_081A1344
-sub_081A1344: @ 0x081A1344
+	thumb_func_start SaveApprentice
+SaveApprentice: @ 0x081A1344
 	push {r4, r5, lr}
 	ldr r4, _081A1384
 	ldr r2, [r4]
@@ -3662,10 +3662,10 @@ _081A13CE:
 _081A140C: .4byte 0x03005AF0
 _081A1410: .4byte gGameLanguage
 _081A1414: .4byte 0x0000011B
-	thumb_func_end sub_081A1344
+	thumb_func_end SaveApprentice
 
-	thumb_func_start sub_081A1418
-sub_081A1418: @ 0x081A1418
+	thumb_func_start SetSavedApprenticeTrainerGfxId
+SetSavedApprenticeTrainerGfxId: @ 0x081A1418
 	push {lr}
 	ldr r2, _081A1460
 	ldr r0, _081A1464
@@ -3740,7 +3740,7 @@ _081A14A0:
 _081A14A4: .4byte gTowerFemaleFacilityClasses
 _081A14A8: .4byte gTowerFemaleTrainerGfxIds
 _081A14AC: .4byte 0x00004010
-	thumb_func_end sub_081A1418
+	thumb_func_end SetSavedApprenticeTrainerGfxId
 
 	thumb_func_start Script_SetPlayerApprenticeTrainerGfxId
 Script_SetPlayerApprenticeTrainerGfxId: @ 0x081A14B0

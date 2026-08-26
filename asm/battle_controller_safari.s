@@ -1405,7 +1405,7 @@ SafariHandleIntroTrainerBallThrow: @ 0x08159CCC
 	movs r2, #0xa
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r4]
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r4]
 	adds r0, r0, r5
 	ldrb r0, [r0]

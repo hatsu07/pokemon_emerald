@@ -354,8 +354,8 @@ _081A5ECC: .4byte 0x00000DF2
 _081A5ED0: .4byte 0x02037284
 	thumb_func_end SetBattleFactoryData
 
-	thumb_func_start sub_081A5ED4
-sub_081A5ED4: @ 0x081A5ED4
+	thumb_func_start SaveFactoryChallenge
+SaveFactoryChallenge: @ 0x081A5ED4
 	push {r4, lr}
 	ldr r4, _081A5F08
 	ldr r0, [r4]
@@ -384,7 +384,7 @@ _081A5F08: .4byte 0x03005AF0
 _081A5F0C: .4byte 0x02037282
 _081A5F10: .4byte 0x00000CA8
 _081A5F14: .4byte 0x00000CA9
-	thumb_func_end sub_081A5ED4
+	thumb_func_end SaveFactoryChallenge
 
 	thumb_func_start SwapRentalMons
 SwapRentalMons: @ 0x081A5F18
@@ -392,11 +392,11 @@ SwapRentalMons: @ 0x081A5F18
 	.align 2, 0
 	thumb_func_end SwapRentalMons
 
-	thumb_func_start nullsub_123
-nullsub_123: @ 0x081A5F1C
+	thumb_func_start FactoryDummy2
+FactoryDummy2: @ 0x081A5F1C
 	bx lr
 	.align 2, 0
-	thumb_func_end nullsub_123
+	thumb_func_end FactoryDummy2
 
 	thumb_func_start SelectInitialRentalMons
 SelectInitialRentalMons: @ 0x081A5F20
@@ -470,7 +470,7 @@ _081A5F92:
 	ldrb r1, [r0]
 	mov r2, r8
 	lsrs r0, r2, #0x18
-	bl sub_0816245C
+	bl GetRandomScaledFrontierTrainerId
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
 	movs r7, #0

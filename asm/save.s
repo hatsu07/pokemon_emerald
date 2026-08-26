@@ -452,8 +452,8 @@ _081529A8: .4byte 0x03005F48
 _081529AC: .4byte 0x03005F3C
 	thumb_func_end RestoreSaveBackupVars
 
-	thumb_func_start sub_081529B0
-sub_081529B0: @ 0x081529B0
+	thumb_func_start HandleWriteIncrementalSector
+HandleWriteIncrementalSector: @ 0x081529B0
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -497,10 +497,10 @@ _08152A06:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081529B0
+	thumb_func_end HandleWriteIncrementalSector
 
-	thumb_func_start sub_08152A10
-sub_08152A10: @ 0x08152A10
+	thumb_func_start HandleReplaceSectorAndVerify
+HandleReplaceSectorAndVerify: @ 0x08152A10
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	movs r4, #1
@@ -533,7 +533,7 @@ _08152A4C: .4byte 0x03005F30
 _08152A50: .4byte 0x03005F38
 _08152A54: .4byte 0x03005F40
 _08152A58: .4byte 0x03005F34
-	thumb_func_end sub_08152A10
+	thumb_func_end HandleReplaceSectorAndVerify
 
 	thumb_func_start ClearSaveData_2
 ClearSaveData_2: @ 0x08152A5C
@@ -1271,8 +1271,8 @@ _08153024: .4byte 0x03005F40
 _08153028: .4byte 0x03005F30
 	thumb_func_end GetSaveValidStatus
 
-	thumb_func_start sub_0815302C
-sub_0815302C: @ 0x0815302C
+	thumb_func_start TryLoadSaveSector
+TryLoadSaveSector: @ 0x0815302C
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	lsls r0, r0, #0x18
@@ -1328,7 +1328,7 @@ _08153096:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0815302C
+	thumb_func_end TryLoadSaveSector
 
 	thumb_func_start DoReadFlashWholeSection
 DoReadFlashWholeSection: @ 0x0815309C
@@ -1596,8 +1596,8 @@ _081532B2:
 _081532B8: .4byte 0x03005FD4
 	thumb_func_end TrySavingData
 
-	thumb_func_start sub_081532BC
-sub_081532BC: @ 0x081532BC
+	thumb_func_start LinkFullSave_Init
+LinkFullSave_Init: @ 0x081532BC
 	push {lr}
 	ldr r0, _081532D8
 	ldr r0, [r0]
@@ -1618,14 +1618,14 @@ _081532E2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081532BC
+	thumb_func_end LinkFullSave_Init
 
-	thumb_func_start sub_081532E8
-sub_081532E8: @ 0x081532E8
+	thumb_func_start LinkFullSave_WriteSector
+LinkFullSave_WriteSector: @ 0x081532E8
 	push {r4, lr}
 	ldr r1, _0815330C
 	movs r0, #0xe
-	bl sub_081529B0
+	bl HandleWriteIncrementalSector
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	ldr r0, _08153310
@@ -1648,14 +1648,14 @@ _08153316:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081532E8
+	thumb_func_end LinkFullSave_WriteSector
 
-	thumb_func_start sub_0815331C
-sub_0815331C: @ 0x0815331C
+	thumb_func_start LinkFullSave_ReplaceLastSector
+LinkFullSave_ReplaceLastSector: @ 0x0815331C
 	push {lr}
 	ldr r1, _0815333C
 	movs r0, #0xe
-	bl sub_08152A10
+	bl HandleReplaceSectorAndVerify
 	ldr r0, _08153340
 	ldr r0, [r0]
 	cmp r0, #0
@@ -1669,10 +1669,10 @@ _08153334:
 	.align 2, 0
 _0815333C: .4byte 0x03005F60
 _08153340: .4byte 0x03005F3C
-	thumb_func_end sub_0815331C
+	thumb_func_end LinkFullSave_ReplaceLastSector
 
-	thumb_func_start sub_08153344
-sub_08153344: @ 0x08153344
+	thumb_func_start LinkFullSave_SetLastSectorSignature
+LinkFullSave_SetLastSectorSignature: @ 0x08153344
 	push {lr}
 	ldr r1, _08153364
 	movs r0, #0xe
@@ -1690,7 +1690,7 @@ _0815335C:
 	.align 2, 0
 _08153364: .4byte 0x03005F60
 _08153368: .4byte 0x03005F3C
-	thumb_func_end sub_08153344
+	thumb_func_end LinkFullSave_SetLastSectorSignature
 
 	thumb_func_start FullSaveGame
 FullSaveGame: @ 0x0815336C
@@ -1710,7 +1710,7 @@ FullSaveGame: @ 0x0815336C
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	adds r1, r4, #0
-	bl sub_08152A10
+	bl HandleReplaceSectorAndVerify
 	movs r0, #0
 	b _081533AA
 	.align 2, 0
@@ -1742,7 +1742,7 @@ CheckSaveFile: @ 0x081533B0
 	lsrs r0, r0, #0x10
 	ldr r4, _081533E0
 	adds r1, r4, #0
-	bl sub_08152A10
+	bl HandleReplaceSectorAndVerify
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl sub_08152C94
@@ -1820,7 +1820,7 @@ _08153464:
 	movs r0, #0x1c
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl sub_0815302C
+	bl TryLoadSaveSector
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	cmp r4, #1
@@ -1828,7 +1828,7 @@ _08153464:
 	adds r1, r5, r6
 	movs r0, #0x1d
 	adds r2, r6, #0
-	bl sub_0815302C
+	bl TryLoadSaveSector
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 _0815348A:
@@ -2074,7 +2074,7 @@ _08153656:
 	bne _08153662
 	bl SetContinueGameWarpStatusToDynamicWarp
 _08153662:
-	bl sub_081532BC
+	bl LinkFullSave_Init
 	b _0815368E
 _08153668:
 	ldrh r0, [r4, #2]
@@ -2089,7 +2089,7 @@ _08153668:
 	strh r1, [r4]
 	b _081536FE
 _0815367E:
-	bl sub_081532E8
+	bl LinkFullSave_WriteSector
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0815368E
@@ -2101,7 +2101,7 @@ _0815368E:
 	strh r0, [r4]
 	b _081536FE
 _08153694:
-	bl sub_0815331C
+	bl LinkFullSave_ReplaceLastSector
 	movs r0, #7
 	strh r0, [r4]
 	b _081536FE
@@ -2121,7 +2121,7 @@ _081536B4:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081536FE
-	bl sub_08153344
+	bl LinkFullSave_SetLastSectorSignature
 	movs r0, #9
 	strh r0, [r4]
 	b _081536FE

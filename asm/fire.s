@@ -675,8 +675,8 @@ _08109C2C: .4byte 0x080A5D79
 _08109C30: .4byte 0x08109C35
 	thumb_func_end AnimFireSpiralOutward
 
-	thumb_func_start sub_08109C34
-sub_08109C34: @ 0x08109C34
+	thumb_func_start AnimFireSpiralOutward_Step1
+AnimFireSpiralOutward_Step1: @ 0x08109C34
 	push {lr}
 	adds r3, r0, #0
 	adds r3, #0x3e
@@ -696,10 +696,10 @@ sub_08109C34: @ 0x08109C34
 	bx r0
 	.align 2, 0
 _08109C58: .4byte 0x08109C5D
-	thumb_func_end sub_08109C34
+	thumb_func_end AnimFireSpiralOutward_Step1
 
-	thumb_func_start sub_08109C5C
-sub_08109C5C: @ 0x08109C5C
+	thumb_func_start AnimFireSpiralOutward_Step2
+AnimFireSpiralOutward_Step2: @ 0x08109C5C
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x30
@@ -740,10 +740,10 @@ _08109CA8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08109C5C
+	thumb_func_end AnimFireSpiralOutward_Step2
 
-	thumb_func_start sub_08109CB0
-sub_08109CB0: @ 0x08109CB0
+	thumb_func_start AnimTask_EruptionLaunchRocks
+AnimTask_EruptionLaunchRocks: @ 0x08109CB0
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -793,10 +793,10 @@ _08109D10: .4byte 0x03005B60
 _08109D14: .4byte 0x020205AC
 _08109D18: .4byte 0x020380D6
 _08109D1C: .4byte 0x08109D21
-	thumb_func_end sub_08109CB0
+	thumb_func_end AnimTask_EruptionLaunchRocks
 
-	thumb_func_start sub_08109D20
-sub_08109D20: @ 0x08109D20
+	thumb_func_start AnimTask_EruptionLaunchRocks_Step
+AnimTask_EruptionLaunchRocks_Step: @ 0x08109D20
 	push {r4, r5, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -843,7 +843,7 @@ _08109D6C:
 	str r0, [sp, #8]
 	adds r0, r4, #0
 	adds r2, r3, #0
-	bl sub_080A7924
+	bl PrepareEruptAnimTaskData
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
@@ -912,7 +912,7 @@ _08109DDA:
 	strh r1, [r0, #0x22]
 _08109E08:
 	adds r0, r4, #0
-	bl sub_080A7990
+	bl UpdateEruptAnimTask
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	cmp r5, #0
@@ -966,7 +966,7 @@ _08109E54:
 	str r0, [sp, #8]
 	adds r0, r4, #0
 	movs r2, #0xe0
-	bl sub_080A7924
+	bl PrepareEruptAnimTaskData
 	b _08109E9E
 _08109E7E:
 	ldrh r1, [r4, #0x26]
@@ -983,14 +983,14 @@ _08109E7E:
 	str r0, [sp, #8]
 	adds r0, r4, #0
 	movs r2, #0xe0
-	bl sub_080A7924
+	bl PrepareEruptAnimTaskData
 _08109E9E:
 	movs r0, #0
 	strh r0, [r4, #0xa]
 	b _08109FE0
 _08109EA4:
 	adds r0, r4, #0
-	bl sub_080A7990
+	bl UpdateEruptAnimTask
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08109EB2
@@ -1001,7 +1001,7 @@ _08109EB2:
 	lsrs r0, r0, #0x18
 	adds r1, r5, #0
 	movs r2, #6
-	bl sub_0810A004
+	bl CreateEruptionLaunchRocks
 	b _08109FE0
 _08109EC2:
 	ldrh r0, [r4, #0xa]
@@ -1069,7 +1069,7 @@ _08109F10:
 	str r0, [sp, #8]
 	adds r0, r4, #0
 	movs r3, #0xf0
-	bl sub_080A7924
+	bl PrepareEruptAnimTaskData
 	b _08109F6A
 	.align 2, 0
 _08109F48: .4byte 0x020205AC
@@ -1087,7 +1087,7 @@ _08109F4C:
 	str r0, [sp, #8]
 	adds r0, r4, #0
 	movs r3, #0xc0
-	bl sub_080A7924
+	bl PrepareEruptAnimTaskData
 _08109F6A:
 	ldrh r1, [r4, #0xc]
 	movs r0, #1
@@ -1129,7 +1129,7 @@ _08109F98:
 	strh r1, [r0, #0x22]
 _08109FB4:
 	adds r0, r4, #0
-	bl sub_080A7990
+	bl UpdateEruptAnimTask
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	cmp r5, #0
@@ -1168,10 +1168,10 @@ _08109FFA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08109D20
+	thumb_func_end AnimTask_EruptionLaunchRocks_Step
 
-	thumb_func_start sub_0810A004
-sub_0810A004: @ 0x0810A004
+	thumb_func_start CreateEruptionLaunchRocks
+CreateEruptionLaunchRocks: @ 0x0810A004
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1187,7 +1187,7 @@ sub_0810A004: @ 0x0810A004
 	lsrs r2, r2, #0x18
 	mov r8, r2
 	adds r0, r4, #0
-	bl sub_0810A180
+	bl GetEruptionLaunchRockInitialYPos
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	mov sb, r0
@@ -1286,7 +1286,7 @@ _0810A0CE:
 	movs r3, #0
 	ldrsh r2, [r2, r3]
 	adds r0, r4, #0
-	bl sub_0810A1D4
+	bl InitEruptionLaunchRockCoordData
 	strh r7, [r4, #0x3a]
 	mov r0, r8
 	strh r0, [r4, #0x3c]
@@ -1321,13 +1321,13 @@ _0810A12C: .4byte 0x000003FF
 _0810A130: .4byte 0xFFFFFC00
 _0810A134: .4byte sEruptionLaunchRockSpeeds + 2
 _0810A138: .4byte 0x03005B68
-	thumb_func_end sub_0810A004
+	thumb_func_end CreateEruptionLaunchRocks
 
-	thumb_func_start sub_0810A13C
-sub_0810A13C: @ 0x0810A13C
+	thumb_func_start AnimEruptionLaunchRock
+AnimEruptionLaunchRock: @ 0x0810A13C
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_0810A1F0
+	bl UpdateEruptionLaunchRockPos
 	adds r0, r4, #0
 	adds r0, #0x3e
 	ldrb r1, [r0]
@@ -1358,10 +1358,10 @@ _0810A176:
 	bx r0
 	.align 2, 0
 _0810A17C: .4byte 0x03005B60
-	thumb_func_end sub_0810A13C
+	thumb_func_end AnimEruptionLaunchRock
 
-	thumb_func_start sub_0810A180
-sub_0810A180: @ 0x0810A180
+	thumb_func_start GetEruptionLaunchRockInitialYPos
+GetEruptionLaunchRockInitialYPos: @ 0x0810A180
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1404,10 +1404,10 @@ _0810A1C6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0810A180
+	thumb_func_end GetEruptionLaunchRockInitialYPos
 
-	thumb_func_start sub_0810A1D4
-sub_0810A1D4: @ 0x0810A1D4
+	thumb_func_start InitEruptionLaunchRockCoordData
+InitEruptionLaunchRockCoordData: @ 0x0810A1D4
 	movs r3, #0
 	strh r3, [r0, #0x2e]
 	strh r3, [r0, #0x30]
@@ -1422,10 +1422,10 @@ sub_0810A1D4: @ 0x0810A1D4
 	lsls r2, r2, #3
 	strh r2, [r0, #0x38]
 	bx lr
-	thumb_func_end sub_0810A1D4
+	thumb_func_end InitEruptionLaunchRockCoordData
 
-	thumb_func_start sub_0810A1F0
-sub_0810A1F0: @ 0x0810A1F0
+	thumb_func_start UpdateEruptionLaunchRockPos
+UpdateEruptionLaunchRockPos: @ 0x0810A1F0
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x2e]
@@ -1485,10 +1485,10 @@ _0810A250:
 _0810A25C:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0810A1F0
+	thumb_func_end UpdateEruptionLaunchRockPos
 
-	thumb_func_start sub_0810A260
-sub_0810A260: @ 0x0810A260
+	thumb_func_start AnimEruptionFallingRock
+AnimEruptionFallingRock: @ 0x0810A260
 	push {r4, r5, lr}
 	ldr r3, _0810A2A4
 	ldrh r1, [r3]
@@ -1527,10 +1527,10 @@ _0810A2A4: .4byte 0x020380BE
 _0810A2A8: .4byte 0x000003FF
 _0810A2AC: .4byte 0xFFFFFC00
 _0810A2B0: .4byte 0x0810A2B5
-	thumb_func_end sub_0810A260
+	thumb_func_end AnimEruptionFallingRock
 
-	thumb_func_start sub_0810A2B4
-sub_0810A2B4: @ 0x0810A2B4
+	thumb_func_start AnimEruptionFallingRock_Step
+AnimEruptionFallingRock_Step: @ 0x0810A2B4
 	push {r4, lr}
 	adds r2, r0, #0
 	movs r1, #0x2e
@@ -1615,10 +1615,10 @@ _0810A344:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0810A2B4
+	thumb_func_end AnimEruptionFallingRock_Step
 
-	thumb_func_start sub_0810A34C
-sub_0810A34C: @ 0x0810A34C
+	thumb_func_start AnimWillOWispOrb
+AnimWillOWispOrb: @ 0x0810A34C
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x2e
@@ -1773,7 +1773,7 @@ _0810A41E:
 	lsrs r0, r0, #0x18
 	strh r0, [r5, #0x36]
 	adds r0, r5, #0
-	bl sub_080A689C
+	bl InitAnimLinearTranslationWithSpeed
 	ldr r0, _0810A498
 	str r0, [r5, #0x1c]
 _0810A48E:
@@ -1783,10 +1783,10 @@ _0810A48E:
 	.align 2, 0
 _0810A494: .4byte 0x020380D7
 _0810A498: .4byte 0x0810A49D
-	thumb_func_end sub_0810A34C
+	thumb_func_end AnimWillOWispOrb
 
-	thumb_func_start sub_0810A49C
-sub_0810A49C: @ 0x0810A49C
+	thumb_func_start AnimWillOWispOrb_Step
+AnimWillOWispOrb_Step: @ 0x0810A49C
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimTranslateLinear
@@ -1835,10 +1835,10 @@ _0810A4FA:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0810A49C
+	thumb_func_end AnimWillOWispOrb_Step
 
-	thumb_func_start sub_0810A500
-sub_0810A500: @ 0x0810A500
+	thumb_func_start AnimWillOWispFire
+AnimWillOWispFire: @ 0x0810A500
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x2e]
@@ -1973,10 +1973,10 @@ _0810A606:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0810A500
+	thumb_func_end AnimWillOWispFire
 
-	thumb_func_start sub_0810A60C
-sub_0810A60C: @ 0x0810A60C
+	thumb_func_start AnimTask_MoveHeatWaveTargets
+AnimTask_MoveHeatWaveTargets: @ 0x0810A60C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2026,10 +2026,10 @@ _0810A66C: .4byte 0x03005B60
 _0810A670: .4byte 0x020380D6
 _0810A674: .4byte 0x020380D7
 _0810A678: .4byte 0x0810A67D
-	thumb_func_end sub_0810A60C
+	thumb_func_end AnimTask_MoveHeatWaveTargets
 
-	thumb_func_start sub_0810A67C
-sub_0810A67C: @ 0x0810A67C
+	thumb_func_start AnimTask_MoveHeatWaveTargets_Step
+AnimTask_MoveHeatWaveTargets_Step: @ 0x0810A67C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2331,7 +2331,7 @@ _0810A8A4:
 	bx r0
 	.align 2, 0
 _0810A8AC: .4byte 0x020205AC
-	thumb_func_end sub_0810A67C
+	thumb_func_end AnimTask_MoveHeatWaveTargets_Step
 
 	thumb_func_start AnimTask_BlendBackground
 AnimTask_BlendBackground: @ 0x0810A8B0
@@ -2341,7 +2341,7 @@ AnimTask_BlendBackground: @ 0x0810A8B0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	mov r0, sp
 	ldrb r0, [r0, #8]
 	lsls r0, r0, #4

@@ -69,7 +69,7 @@
 	.4byte WallyHandleOneReturnValue_Duplicate
 	.4byte WallyHandleCmd37
 	.4byte WallyHandleCmd38
-	.4byte sub_0816A584
+	.4byte WallyHandleClearUnkFlag
 	.4byte WallyHandleCmd40
 	.4byte WallyHandleHitAnimation
 	.4byte WallyHandleCmd42
@@ -171,7 +171,7 @@ gPlayerPcData_085C0C28: @ 0x085C0C28
 	.4byte ItemStorage_MoveCursor
 	.4byte fish4_goto_x5_or_x6
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x08, 0x00, 0x2A, 0x31, 0x00, 0x01
-	@ pret/pokeemerald-jp direct xref for 0x085C0C40: player_pc.s: sub_0816BABC
+	@ pret/pokeemerald-jp direct xref for 0x085C0C40: player_pc.s: ItemStorage_AddWindow
 	.globl gPlayerPcData_085C0C40
 gPlayerPcData_085C0C40: @ 0x085C0C40
 	@ analyzed canonical ROM range 0x085C0C40-0x085C0C67
@@ -187,7 +187,7 @@ gPlayerPcData_085C0C68: @ 0x085C0C68
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0800, 0x0507, 0x0F04, 0x01BC
-	@ pret/pokeemerald-jp direct xref for 0x085C0C70: player_pc.s: sub_0816BE14
+	@ pret/pokeemerald-jp direct xref for 0x085C0C70: player_pc.s: ItemStorage_DrawSwapArrow
 	.globl gPlayerPcData_085C0C70
 gPlayerPcData_085C0C70: @ 0x085C0C70
 	@ analyzed canonical ROM range 0x085C0C70-0x085C0C73

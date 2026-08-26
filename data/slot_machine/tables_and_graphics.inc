@@ -826,22 +826,22 @@ sAffineAnims_PikaPowerBolt: @ 0x08584C60
 
 	.globl sSpriteTemplate_ReelSymbol
 sSpriteTemplate_ReelSymbol: @ 0x08584C64
-	rodata_sprite_template 0x0000, 0x0000, 0x085849E0, 0x08584B7C, 0, gDummySpriteAffineAnimTable, sub_0812E164
-	@ pret/pokeemerald-jp direct xref for 0x08584C7C: slot_machine.s: sub_0812E240
+	rodata_sprite_template 0x0000, 0x0000, 0x085849E0, 0x08584B7C, 0, gDummySpriteAffineAnimTable, SpriteCB_ReelSymbol
+	@ pret/pokeemerald-jp direct xref for 0x08584C7C: slot_machine.s: CreateCoinNumberSprite
 	@ analyzed canonical ROM range 0x08584C7C-0x08584C93
 	.globl sSpriteTemplate_CoinNumber
 sSpriteTemplate_CoinNumber: @ 0x08584C7C
-	rodata_sprite_template 0x0007, 0x0004, 0x085849C8, 0x08584B7C, 0, gDummySpriteAffineAnimTable, sub_0812E2B8
-	@ pret/pokeemerald-jp direct xref for 0x08584C94: slot_machine.s: sub_0812E310
+	rodata_sprite_template 0x0007, 0x0004, 0x085849C8, 0x08584B7C, 0, gDummySpriteAffineAnimTable, SpriteCB_CoinNumber
+	@ pret/pokeemerald-jp direct xref for 0x08584C94: slot_machine.s: CreateReelBackgroundSprite
 	@ analyzed canonical ROM range 0x08584C94-0x08584CAB
 	.globl sSpriteTemplate_ReelBackground
 sSpriteTemplate_ReelBackground: @ 0x08584C94
 	rodata_sprite_template 0x0011, 0x0000, 0x085849F8, 0x08584B7C, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x08584CAC: slot_machine.s: sub_0812E34C
+	@ pret/pokeemerald-jp direct xref for 0x08584CAC: slot_machine.s: CreateReelTimePikachuSprite
 	@ analyzed canonical ROM range 0x08584CAC-0x08584CC3
 	.globl sSpriteTemplate_ReelTimePikachu
 sSpriteTemplate_ReelTimePikachu: @ 0x08584CAC
-	rodata_sprite_template 0xFFFF, 0x0001, 0x085849F8, 0x08584B84, 0, gDummySpriteAffineAnimTable, sub_0812E434
+	rodata_sprite_template 0xFFFF, 0x0001, 0x085849F8, 0x08584B84, 0, gDummySpriteAffineAnimTable, SpriteCB_ReelTimePikachu
 	@ pret/pokeemerald-jp direct xref for 0x08584CC4: slot_machine.s: CreateReelTimeMachineSprites
 	@ analyzed canonical ROM range 0x08584CC4-0x08584CDB
 	.globl sSpriteTemplate_ReelTimeMachineAntennae
@@ -861,13 +861,13 @@ sSpriteTemplate_BrokenReelTimeMachine: @ 0x08584CF4
 	@ analyzed canonical ROM range 0x08584D0C-0x08584D23
 	.globl sSpriteTemplate_ReelTimeNumbers
 sSpriteTemplate_ReelTimeNumbers: @ 0x08584D0C
-	rodata_sprite_template 0xFFFF, 0x0004, 0x085849D0, 0x08584B9C, 0x08584A00, gDummySpriteAffineAnimTable, sub_0812E6D4
-	@ pret/pokeemerald-jp direct xref for 0x08584D24: slot_machine.s: sub_0812E71C
+	rodata_sprite_template 0xFFFF, 0x0004, 0x085849D0, 0x08584B9C, 0x08584A00, gDummySpriteAffineAnimTable, SpriteCB_ReelTimeNumbers
+	@ pret/pokeemerald-jp direct xref for 0x08584D24: slot_machine.s: CreateReelTimeShadowSprites
 	@ analyzed canonical ROM range 0x08584D24-0x08584D3B
 	.globl sSpriteTemplate_ReelTimeShadow
 sSpriteTemplate_ReelTimeShadow: @ 0x08584D24
 	rodata_sprite_template 0xFFFF, 0x0004, 0x085849D0, 0x08584B7C, 0x08584A30, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x08584D3C: slot_machine.s: sub_0812E7DC
+	@ pret/pokeemerald-jp direct xref for 0x08584D3C: slot_machine.s: CreateReelTimeNumberGapSprite
 	@ analyzed canonical ROM range 0x08584D3C-0x08584D53
 	.globl sSpriteTemplate_ReelTimeNumberGap
 sSpriteTemplate_ReelTimeNumberGap: @ 0x08584D3C
@@ -876,7 +876,7 @@ sSpriteTemplate_ReelTimeNumberGap: @ 0x08584D3C
 	@ analyzed canonical ROM range 0x08584D54-0x08584D6B
 	.globl sSpriteTemplate_ReelTimeBolt
 sSpriteTemplate_ReelTimeBolt: @ 0x08584D54
-	rodata_sprite_template 0xFFFF, 0x0004, 0x085849D8, 0x08584BB4, 0x08584A40, gDummySpriteAffineAnimTable, sub_0812E9F8
+	rodata_sprite_template 0xFFFF, 0x0004, 0x085849D8, 0x08584BB4, 0x08584A40, gDummySpriteAffineAnimTable, SpriteCB_ReelTimeBolt
 	@ pret/pokeemerald-jp direct xref for 0x08584D6C: slot_machine.s: CreateReelTimeSprite2
 	@ analyzed canonical ROM range 0x08584D6C-0x08584D83
 	.globl sSpriteTemplate_ReelTimePikachuAura

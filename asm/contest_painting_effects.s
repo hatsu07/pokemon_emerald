@@ -124,7 +124,7 @@ _08124EC8:
 	rsbs r2, r2, #0
 	bl SetWarpDestinationToMapWarp
 _08124EE2:
-	bl sub_080B6134
+	bl ReturnToFieldFromFlyMapSelect
 	b _08124EEE
 _08124EE8:
 	ldr r0, _08124F0C
@@ -877,7 +877,7 @@ _081254DE:
 	adds r4, r5, #2
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08125C80
+	bl QuantizePixel_BlackOutline
 	strh r0, [r5]
 	movs r6, #1
 	adds r5, r4, #0
@@ -891,11 +891,11 @@ _08125516:
 	adds r4, r5, #2
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08125C80
+	bl QuantizePixel_BlackOutline
 	strh r0, [r5]
 	subs r1, r5, #2
 	adds r0, r5, #0
-	bl sub_08125C80
+	bl QuantizePixel_BlackOutline
 	strh r0, [r5]
 	adds r0, r6, #1
 	lsls r0, r0, #0x18
@@ -909,7 +909,7 @@ _08125516:
 _0812553E:
 	subs r1, r5, #2
 	adds r0, r5, #0
-	bl sub_08125C80
+	bl QuantizePixel_BlackOutline
 	strh r0, [r5]
 	lsls r0, r7, #0x18
 	lsrs r7, r0, #0x18
@@ -945,7 +945,7 @@ _08125566:
 	lsls r1, r1, #1
 	adds r1, r5, r1
 	adds r0, r5, #0
-	bl sub_08125C80
+	bl QuantizePixel_BlackOutline
 	strh r0, [r5]
 	movs r7, #1
 	mov r1, r8
@@ -964,13 +964,13 @@ _081255A6:
 	lsls r1, r1, #1
 	adds r1, r5, r1
 	adds r0, r5, #0
-	bl sub_08125C80
+	bl QuantizePixel_BlackOutline
 	strh r0, [r5]
 	ldrb r1, [r4]
 	lsls r1, r1, #1
 	subs r1, r5, r1
 	adds r0, r5, #0
-	bl sub_08125C80
+	bl QuantizePixel_BlackOutline
 	strh r0, [r5]
 	adds r0, r7, #1
 	lsls r0, r0, #0x18
@@ -989,7 +989,7 @@ _081255D8:
 	lsls r1, r1, #1
 	subs r1, r5, r1
 	adds r0, r5, #0
-	bl sub_08125C80
+	bl QuantizePixel_BlackOutline
 	strh r0, [r5]
 	lsls r0, r6, #0x18
 	lsrs r6, r0, #0x18
@@ -1892,8 +1892,8 @@ _08125C76:
 _08125C7C: .4byte 0x00007FFF
 	thumb_func_end ConvertToBlackOrWhite
 
-	thumb_func_start sub_08125C80
-sub_08125C80: @ 0x08125C80
+	thumb_func_start QuantizePixel_BlackOutline
+QuantizePixel_BlackOutline: @ 0x08125C80
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r3, [r4]
@@ -1921,7 +1921,7 @@ _08125CAA:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08125C80
+	thumb_func_end QuantizePixel_BlackOutline
 
 	thumb_func_start InvertColor
 InvertColor: @ 0x08125CB0

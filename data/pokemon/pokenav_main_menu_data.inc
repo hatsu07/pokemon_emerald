@@ -101,14 +101,14 @@ gPokenavMainMenuData_085F13C8: @ 0x085F13C8
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x50, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F13CC: pokenav_main_menu.s: sub_081C7334
+	@ pret/pokeemerald-jp direct xref for 0x085F13CC: pokenav_main_menu.s: InitHelpBar
 	.globl gPokenavMainMenuData_085F13CC
 gPokenavMainMenuData_085F13CC: @ 0x085F13CC
 	@ analyzed canonical ROM range 0x085F13CC-0x085F13DB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0100, 0x1016, 0x0002, 0x0036, 0x00FF, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085F13DC: pokenav_main_menu.s: sub_081C7364
+	@ pret/pokeemerald-jp direct xref for 0x085F13DC: pokenav_main_menu.s: PrintHelpBarText
 	.globl gPokenavMainMenuData_085F13DC
 gPokenavMainMenuData_085F13DC: @ 0x085F13DC
 	@ confirmed contiguous ROM pointer table: 12 entries from this address
@@ -127,7 +127,7 @@ sPointerTable_085F13DC:
 	.4byte gText_Rom_5CB77B + 0x4 @ +0x24
 	.4byte gText_Rom_5CB78A + 0x4 @ +0x28
 	.4byte gText_Rom_5CB798 + 0x4 @ +0x2C
-	@ pret/pokeemerald-jp direct xref for 0x085F140C: pokenav_main_menu.s: sub_081C7364
+	@ pret/pokeemerald-jp direct xref for 0x085F140C: pokenav_main_menu.s: PrintHelpBarText
 	.globl gPokenavMainMenuData_085F140C
 gPokenavMainMenuData_085F140C: @ 0x085F140C
 	@ analyzed canonical ROM range 0x085F140C-0x085F140F

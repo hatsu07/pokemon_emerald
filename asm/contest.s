@@ -111,7 +111,7 @@ LoadContestBgAfterMoveAnim: @ 0x080D6F50
 	lsls r2, r2, #2
 	movs r1, #0
 	bl LoadCompressedPalette
-	bl sub_080D7058
+	bl LoadContestPalettes
 	movs r4, #0
 	movs r5, #0xa0
 _080D6F8A:
@@ -212,8 +212,8 @@ _080D704E:
 _080D7054: .4byte 0x030030B4
 	thumb_func_end InitContestWindows
 
-	thumb_func_start sub_080D7058
-sub_080D7058: @ 0x080D7058
+	thumb_func_start LoadContestPalettes
+LoadContestPalettes: @ 0x080D7058
 	push {r4, r5, lr}
 	ldr r0, _080D709C
 	movs r1, #0xf0
@@ -248,7 +248,7 @@ _080D7074:
 _080D709C: .4byte gContestData_08560B94
 _080D70A0: .4byte 0x02037596
 _080D70A4: .4byte 0x00007E3F
-	thumb_func_end sub_080D7058
+	thumb_func_end LoadContestPalettes
 
 	thumb_func_start InitContestResources
 InitContestResources: @ 0x080D70A8
@@ -655,7 +655,7 @@ _080D7422:
 	.align 2, 0
 _080D742C: .4byte 0x02039BD4
 _080D7430:
-	bl sub_080DD988
+	bl SetBgForCurtainDrop
 	ldr r0, _080D7488
 	movs r1, #0
 	strh r1, [r0]
@@ -704,8 +704,8 @@ _080D74A0: .4byte 0x080D7A69
 _080D74A4: .4byte 0x02039BCA
 	thumb_func_end CB2_StartContest
 
-	thumb_func_start sub_080D74A8
-sub_080D74A8: @ 0x080D74A8
+	thumb_func_start Task_StartContestWaitFade
+Task_StartContestWaitFade: @ 0x080D74A8
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -732,10 +732,10 @@ _080D74CE:
 _080D74D4: .4byte 0x02037C74
 _080D74D8: .4byte 0x03005B60
 _080D74DC: .4byte 0x080D74E1
-	thumb_func_end sub_080D74A8
+	thumb_func_end Task_StartContestWaitFade
 
-	thumb_func_start sub_080D74E0
-sub_080D74E0: @ 0x080D74E0
+	thumb_func_start Task_TryStartLinkContest
+Task_TryStartLinkContest: @ 0x080D74E0
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -855,10 +855,10 @@ _080D75CA:
 	.align 2, 0
 _080D75D0: .4byte 0x03005B60
 _080D75D4: .4byte 0x080D78F5
-	thumb_func_end sub_080D74E0
+	thumb_func_end Task_TryStartLinkContest
 
-	thumb_func_start sub_080D75D8
-sub_080D75D8: @ 0x080D75D8
+	thumb_func_start Task_CommunicateMonIdxs
+Task_CommunicateMonIdxs: @ 0x080D75D8
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -870,10 +870,10 @@ sub_080D75D8: @ 0x080D75D8
 	.align 2, 0
 _080D75EC: .4byte 0x080FD1ED
 _080D75F0: .4byte 0x080D75F5
-	thumb_func_end sub_080D75D8
+	thumb_func_end Task_CommunicateMonIdxs
 
-	thumb_func_start sub_080D75F4
-sub_080D75F4: @ 0x080D75F4
+	thumb_func_start Task_EndCommunicateMonIdxs
+Task_EndCommunicateMonIdxs: @ 0x080D75F4
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _080D760C
@@ -889,10 +889,10 @@ sub_080D75F4: @ 0x080D75F4
 	.align 2, 0
 _080D760C: .4byte 0x03005B60
 _080D7610: .4byte 0x080D7615
-	thumb_func_end sub_080D75F4
+	thumb_func_end Task_EndCommunicateMonIdxs
 
-	thumb_func_start sub_080D7614
-sub_080D7614: @ 0x080D7614
+	thumb_func_start Task_ReadyStartLinkContest
+Task_ReadyStartLinkContest: @ 0x080D7614
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -934,7 +934,7 @@ _080D7660: .4byte 0x02039BD4
 _080D7664: .4byte 0x080D78F5
 _080D7668: .4byte 0x03005AE0
 _080D766C: .4byte 0x03005E18
-	thumb_func_end sub_080D7614
+	thumb_func_end Task_ReadyStartLinkContest
 
 	thumb_func_start SetupContestGraphics
 SetupContestGraphics: @ 0x080D7670
@@ -1120,7 +1120,7 @@ _080D77A8:
 	ldr r1, _080D782C
 	str r1, [r0, #8]
 	ldr r0, [r0, #8]
-	bl sub_080D7058
+	bl LoadContestPalettes
 	b _080D78DA
 	.align 2, 0
 _080D7810: .4byte gContestInterfaceAudiencePalette
@@ -1141,11 +1141,11 @@ _080D7830:
 	ldr r1, [r1]
 	movs r4, #0
 	strb r0, [r1, #0x12]
-	bl sub_080DBA20
-	bl sub_080DBC54
+	bl CreateSliderHeartSprites
+	bl CreateNextTurnSprites
 	bl CreateApplauseMeterSprite
-	bl sub_080DBD4C
-	bl sub_080DBF50
+	bl CreateJudgeAttentionEyeTask
+	bl CreateUnusedBlendTask
 	ldr r1, _080D78BC
 	strb r4, [r1]
 	movs r0, #1
@@ -1165,7 +1165,7 @@ _080D7830:
 	ldrb r1, [r4]
 	adds r1, r1, r2
 	strb r0, [r1]
-	bl sub_080DE184
+	bl CreateInvisibleBattleTargetSprite
 	movs r0, #3
 	bl CopyBgTilemapBufferToVram
 	movs r0, #2
@@ -1211,8 +1211,8 @@ _080D78E4:
 	bx r1
 	thumb_func_end SetupContestGraphics
 
-	thumb_func_start sub_080D78F4
-sub_080D78F4: @ 0x080D78F4
+	thumb_func_start Task_WaitToRaiseCurtainAtStart
+Task_WaitToRaiseCurtainAtStart: @ 0x080D78F4
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1244,10 +1244,10 @@ _080D7924:
 _080D7928: .4byte 0x02037C74
 _080D792C: .4byte 0x03005B60
 _080D7930: .4byte 0x080D7935
-	thumb_func_end sub_080D78F4
+	thumb_func_end Task_WaitToRaiseCurtainAtStart
 
-	thumb_func_start sub_080D7934
-sub_080D7934: @ 0x080D7934
+	thumb_func_start Task_RaiseCurtainAtStart
+Task_RaiseCurtainAtStart: @ 0x080D7934
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1314,7 +1314,7 @@ _080D79A2:
 	.align 2, 0
 _080D79BC: .4byte 0x02022ACE
 _080D79C0:
-	bl sub_080DDAB4
+	bl UpdateContestantBoxOrder
 	ldr r0, _080D79D8
 	lsls r1, r5, #2
 	adds r1, r1, r5
@@ -1393,7 +1393,7 @@ _080D7A58:
 	.align 2, 0
 _080D7A60: .4byte 0x02039BD4
 _080D7A64: .4byte 0x080D7B69
-	thumb_func_end sub_080D7934
+	thumb_func_end Task_RaiseCurtainAtStart
 
 	thumb_func_start CB2_ContestMain
 CB2_ContestMain: @ 0x080D7A68
@@ -1624,7 +1624,7 @@ _080D7C68:
 	cmp r0, #0
 	bne _080D7CA0
 	movs r0, #1
-	bl sub_080DBBF4
+	bl SetBottomSliderHeartsInvisibility
 	ldr r0, _080D7C98
 	lsls r1, r4, #2
 	adds r1, r1, r4
@@ -1697,7 +1697,7 @@ _080D7CE2:
 	cmp r0, #0
 	beq _080D7D78
 	adds r0, r2, #0
-	bl sub_080DD94C
+	bl IsContestantAllowedToCombo
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080D7D78
@@ -1904,7 +1904,7 @@ _080D7EBE:
 	movs r0, #5
 	bl PlaySE
 	movs r0, #0
-	bl sub_080DBBF4
+	bl SetBottomSliderHeartsInvisibility
 	ldr r0, _080D7EF8
 	ldr r1, _080D7EFC
 	ldr r1, [r1]
@@ -2161,7 +2161,7 @@ sub_080D8090: @ 0x080D8090
 	str r1, [r0]
 	bl ContestPrintLinkStandby
 	movs r0, #0
-	bl sub_080DBBF4
+	bl SetBottomSliderHeartsInvisibility
 	b _080D811A
 	.align 2, 0
 _080D80EC: .4byte 0x02039BCA
@@ -2226,7 +2226,7 @@ sub_080D8158: @ 0x080D8158
 	ldr r0, _080D81E4
 	strh r1, [r0]
 	movs r0, #0
-	bl sub_080DBBF4
+	bl SetBottomSliderHeartsInvisibility
 	movs r6, #0
 	movs r5, #0x90
 	lsls r5, r5, #0x14
@@ -2317,7 +2317,7 @@ sub_080D8200: @ 0x080D8200
 	bne _080D823E
 	bl TryMoveApplauseMeterOffscreen
 	movs r0, #1
-	bl sub_080DDE00
+	bl AnimateSliderHearts
 	ldr r0, _080D8248
 	str r0, [r4]
 _080D823E:
@@ -2592,7 +2592,7 @@ _080D8498:
 	ldr r0, [r4]
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x11]
-	bl sub_080DC7E4
+	bl CalculateAppealMoveImpact
 _080D84D0:
 	ldr r4, _080D8504
 	adds r0, r4, #0
@@ -2619,7 +2619,7 @@ _080D8508: .4byte 0x080D9901
 _080D850C: .4byte 0x03005B60
 _080D8510:
 	adds r0, r6, #0
-	bl sub_080DC7E4
+	bl CalculateAppealMoveImpact
 	ldr r0, _080D8528
 	mov r1, sl
 	add r1, r8
@@ -2721,7 +2721,7 @@ _080D85CC:
 	ldr r0, [r5]
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x11]
-	bl sub_080DE140
+	bl SetMoveAnimAttackerData
 	ldr r4, _080D8660
 	ldr r0, [r5]
 	ldr r0, [r0]
@@ -2765,11 +2765,11 @@ _080D85CC:
 	ldr r0, [r1]
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x11]
-	bl sub_080DC150
+	bl CreateContestantBoxBlinkSprites
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0
-	bl sub_080DC34C
+	bl BlinkContestantBox
 	strh r7, [r4, #8]
 	bl _080D98F0
 	.align 2, 0
@@ -2938,11 +2938,11 @@ _080D87B0:
 	ldr r0, [r5]
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x11]
-	bl sub_080DDFC8
+	bl SetMoveSpecificAnimData
 	ldr r0, [r5]
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x11]
-	bl sub_080DE140
+	bl SetMoveAnimAttackerData
 	adds r0, r4, #0
 	bl SelectContestMoveBankTarget
 	adds r0, r4, #0
@@ -2969,7 +2969,7 @@ _080D8808:
 	bl _080D98F0
 _080D881C:
 	adds r0, r6, #0
-	bl sub_080DE114
+	bl ClearMoveAnimData
 	ldr r0, _080D8850
 	ldr r1, [r0]
 	ldr r0, [r1]
@@ -3004,9 +3004,9 @@ _080D8858:
 	cmp r0, #0
 	bne _080D8872
 	adds r0, r6, #0
-	bl sub_080DBDD8
+	bl StopFlashJudgeAttentionEye
 _080D8872:
-	bl sub_080DD890
+	bl DrawUnnervedSymbols
 	ldr r0, _080D8880
 	mov r4, r8
 	lsls r1, r4, #2
@@ -3057,7 +3057,7 @@ _080D88AC:
 	beq _080D88F2
 	ldrb r1, [r3, #0x13]
 	adds r0, r6, #0
-	bl sub_080DCBC0
+	bl PrintAppealMoveResultText
 	mov r1, sb
 	ldr r0, [r1]
 	ldr r0, [r0, #4]
@@ -3106,7 +3106,7 @@ _080D8924:
 	adds r0, r4, r0
 	ldrb r1, [r0, #0x14]
 	adds r0, r6, #0
-	bl sub_080DCBC0
+	bl PrintAppealMoveResultText
 	mov r1, sb
 	ldr r0, [r1]
 	ldr r0, [r0, #4]
@@ -3167,19 +3167,19 @@ _080D899C:
 	cmp r3, #1
 	bne _080D89BC
 	movs r0, #5
-	bl sub_080DCE84
+	bl DoJudgeSpeechBubble
 	b _080D89D2
 _080D89BC:
 	cmp r3, #2
 	bne _080D89C8
 	movs r0, #6
-	bl sub_080DCE84
+	bl DoJudgeSpeechBubble
 	b _080D89D2
 _080D89C8:
 	cmp r3, #3
 	bne _080D8A00
 	movs r0, #7
-	bl sub_080DCE84
+	bl DoJudgeSpeechBubble
 _080D89D2:
 	ldr r0, _080D89E8
 	mov r2, r8
@@ -3213,7 +3213,7 @@ _080D8A00:
 	bl _080D98F0
 _080D8A12:
 	movs r0, #1
-	bl sub_080DD76C
+	bl ShowHideNextTurnGfx
 	ldr r0, _080D8A2C
 	mov r2, r8
 	lsls r1, r2, #2
@@ -3237,7 +3237,7 @@ _080D8A30:
 	ldrsh r1, [r0, r4]
 	movs r0, #0
 	adds r2, r6, #0
-	bl sub_080DB78C
+	bl UpdateAppealHearts
 	ldr r1, _080D8A60
 	mov r5, r8
 	lsls r0, r5, #2
@@ -3286,7 +3286,7 @@ _080D8A92:
 	cmp r0, #0x10
 	bne _080D8AB0
 	movs r0, #8
-	bl sub_080DCE84
+	bl DoJudgeSpeechBubble
 _080D8AB0:
 	ldr r0, _080D8AC4
 	mov r3, r8
@@ -3489,7 +3489,7 @@ _080D8C1A:
 	lsls r4, r4, #2
 	adds r1, r4, r1
 	ldrb r1, [r1, #0x13]
-	bl sub_080DCBC0
+	bl PrintAppealMoveResultText
 	mov r1, sb
 	ldr r0, [r1]
 	ldr r0, [r0, #4]
@@ -3568,7 +3568,7 @@ _080D8CC2:
 	rsbs r1, r1, #0
 	lsls r2, r7, #0x18
 	lsrs r2, r2, #0x18
-	bl sub_080DB78C
+	bl UpdateAppealHearts
 	ldr r1, _080D8CFC
 	mov r0, sl
 	add r0, r8
@@ -3754,7 +3754,7 @@ _080D8E3A:
 	cmp r0, #0
 	beq _080D8E68
 	lsrs r0, r6, #0x18
-	bl sub_080DBDD8
+	bl StopFlashJudgeAttentionEye
 	ldr r0, [r5]
 	ldr r1, [r0, #4]
 	adds r1, r4, r1
@@ -3921,7 +3921,7 @@ _080D8FAC:
 	bl Contest_StartTextPrinter
 _080D8FB4:
 	movs r0, #3
-	bl sub_080DCE84
+	bl DoJudgeSpeechBubble
 	ldr r1, _080D8FD0
 	mov r5, r8
 	lsls r0, r5, #2
@@ -3949,7 +3949,7 @@ _080D8FD4:
 	movs r1, #1
 	bl Contest_StartTextPrinter
 	movs r0, #2
-	bl sub_080DCE84
+	bl DoJudgeSpeechBubble
 	ldr r1, _080D9024
 	mov r2, r8
 	lsls r0, r2, #2
@@ -3979,7 +3979,7 @@ _080D9028:
 	bl _080D98F0
 _080D903C:
 	ldrb r0, [r2, #0x11]
-	bl sub_080DC118
+	bl StartStopFlashJudgeAttentionEye
 	ldr r1, _080D9058
 	mov r4, r8
 	lsls r0, r4, #2
@@ -4029,7 +4029,7 @@ _080D9086:
 	ldrsh r0, [r2, r1]
 	ldrb r1, [r2, #0x17]
 	adds r2, r6, #0
-	bl sub_080DB78C
+	bl UpdateAppealHearts
 	ldr r0, [r7]
 	ldr r1, [r0, #4]
 	adds r1, r5, r1
@@ -4102,7 +4102,7 @@ _080D90FC:
 	adds r4, r4, r0
 	movs r0, #0
 	strh r0, [r4, #0x1c]
-	bl sub_080DCE84
+	bl DoJudgeSpeechBubble
 	movs r0, #0x2e
 	strh r0, [r4, #8]
 	b _080D98F0
@@ -4158,7 +4158,7 @@ _080D91A0:
 	ldrb r1, [r1, #0x18]
 	rsbs r1, r1, #0
 	adds r2, r6, #0
-	bl sub_080DB78C
+	bl UpdateAppealHearts
 	ldr r0, [r5]
 	ldr r0, [r0, #4]
 	adds r4, r4, r0
@@ -4413,7 +4413,7 @@ _080D93C8:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #1
-	bl sub_080DD634
+	bl BlendAudienceBackground
 	ldr r0, _080D93DC
 	bl PlayFanfare
 	b _080D9436
@@ -4464,7 +4464,7 @@ _080D942A:
 	movs r1, #1
 	rsbs r1, r1, #0
 	adds r0, r1, #0
-	bl sub_080DD634
+	bl BlendAudienceBackground
 _080D9436:
 	ldrh r0, [r4, #0x1c]
 	adds r0, #1
@@ -4534,7 +4534,7 @@ _080D94A8:
 	beq _080D94BA
 	b _080D98F0
 _080D94BA:
-	bl sub_080DD570
+	bl AnimateAudience
 	movs r0, #0xdf
 	bl PlaySE
 	movs r0, #1
@@ -4579,7 +4579,7 @@ _080D94FA:
 	lsls r1, r1, #0x18
 	asrs r1, r1, #0x18
 	adds r2, r6, #0
-	bl sub_080DB78C
+	bl UpdateAppealHearts
 	mov r2, sb
 	ldr r1, [r2]
 	ldr r0, [r1, #4]
@@ -4620,7 +4620,7 @@ _080D955A:
 	rsbs r1, r1, #0
 	movs r0, #1
 _080D9560:
-	bl sub_080DD634
+	bl BlendAudienceBackground
 _080D9564:
 	ldr r0, _080D9578
 	mov r1, sl
@@ -4789,7 +4789,7 @@ _080D96B0:
 	strb r0, [r2, #0x15]
 _080D96D0:
 	adds r0, r6, #0
-	bl sub_080DC118
+	bl StartStopFlashJudgeAttentionEye
 	ldr r0, _080D971C
 	lsls r1, r6, #6
 	ldr r2, _080D9720
@@ -5105,8 +5105,8 @@ _080D994C:
 _080D9950: .4byte 0x08007141
 	thumb_func_end sub_080D9924
 
-	thumb_func_start sub_080D9954
-sub_080D9954: @ 0x080D9954
+	thumb_func_start SpriteCB_MonSlideOut
+SpriteCB_MonSlideOut: @ 0x080D9954
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x24]
@@ -5133,10 +5133,10 @@ _080D997E:
 	bx r0
 	.align 2, 0
 _080D9984: .4byte 0x08007141
-	thumb_func_end sub_080D9954
+	thumb_func_end SpriteCB_MonSlideOut
 
-	thumb_func_start sub_080D9988
-sub_080D9988: @ 0x080D9988
+	thumb_func_start Task_FinishRoundOfAppeals
+Task_FinishRoundOfAppeals: @ 0x080D9988
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5180,7 +5180,7 @@ _080D99B6:
 	cmp r0, #0
 	beq _080D99E4
 	bl RankContestants
-	bl sub_080DB17C
+	bl SetAttentionLevels
 _080D99E4:
 	ldr r4, _080D9A0C
 	adds r0, r4, #0
@@ -5201,7 +5201,7 @@ _080D9A0C: .4byte 0x080FD4DD
 _080D9A10: .4byte 0x080D9901
 _080D9A14:
 	bl RankContestants
-	bl sub_080DB17C
+	bl SetAttentionLevels
 	b _080D9A2E
 _080D9A1E:
 	ldr r0, _080D9A34
@@ -5229,16 +5229,16 @@ _080D9A40:
 	bx r0
 	.align 2, 0
 _080D9A48: .4byte 0x080D9A4D
-	thumb_func_end sub_080D9988
+	thumb_func_end Task_FinishRoundOfAppeals
 
-	thumb_func_start sub_080D9A4C
-sub_080D9A4C: @ 0x080D9A4C
+	thumb_func_start Task_ReadyUpdateHeartSliders
+Task_ReadyUpdateHeartSliders: @ 0x080D9A4C
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	movs r0, #0
-	bl sub_080DD76C
+	bl ShowHideNextTurnGfx
 	ldr r1, _080D9A74
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -5255,10 +5255,10 @@ sub_080D9A4C: @ 0x080D9A4C
 	.align 2, 0
 _080D9A74: .4byte 0x03005B60
 _080D9A78: .4byte 0x080D9A7D
-	thumb_func_end sub_080D9A4C
+	thumb_func_end Task_ReadyUpdateHeartSliders
 
-	thumb_func_start sub_080D9A7C
-sub_080D9A7C: @ 0x080D9A7C
+	thumb_func_start Task_UpdateHeartSliders
+Task_UpdateHeartSliders: @ 0x080D9A7C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5291,7 +5291,7 @@ _080D9AAA:
 	cmp r0, #0x14
 	ble _080D9B02
 	movs r0, #2
-	bl sub_080DDE00
+	bl AnimateSliderHearts
 	strh r5, [r4, #0xa]
 	b _080D9AE6
 _080D9AC2:
@@ -5321,7 +5321,7 @@ _080D9AE6:
 	.align 2, 0
 _080D9AF0: .4byte 0x02039BD4
 _080D9AF4:
-	bl sub_080DBB10
+	bl UpdateHeartSliders
 	movs r0, #0
 	strh r0, [r4, #8]
 	strh r0, [r4, #0xa]
@@ -5333,14 +5333,14 @@ _080D9B02:
 	bx r0
 	.align 2, 0
 _080D9B08: .4byte 0x080D9B0D
-	thumb_func_end sub_080D9A7C
+	thumb_func_end Task_UpdateHeartSliders
 
-	thumb_func_start sub_080D9B0C
-sub_080D9B0C: @ 0x080D9B0C
+	thumb_func_start Task_WaitForHeartSliders
+Task_WaitForHeartSliders: @ 0x080D9B0C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_080DBB28
+	bl SlidersDoneUpdating
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080D9B2A
@@ -5358,10 +5358,10 @@ _080D9B2A:
 	.align 2, 0
 _080D9B30: .4byte 0x03005B60
 _080D9B34: .4byte 0x080D9B39
-	thumb_func_end sub_080D9B0C
+	thumb_func_end Task_WaitForHeartSliders
 
-	thumb_func_start sub_080D9B38
-sub_080D9B38: @ 0x080D9B38
+	thumb_func_start Task_RestorePlttBufferUnfaded
+Task_RestorePlttBufferUnfaded: @ 0x080D9B38
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _080D9B64
@@ -5391,10 +5391,10 @@ _080D9B6C: .4byte 0x040000D4
 _080D9B70: .4byte 0x84000100
 _080D9B74: .4byte 0x03005B60
 _080D9B78: .4byte 0x080D9B7D
-	thumb_func_end sub_080D9B38
+	thumb_func_end Task_RestorePlttBufferUnfaded
 
-	thumb_func_start sub_080D9B7C
-sub_080D9B7C: @ 0x080D9B7C
+	thumb_func_start Task_WaitPrintRoundResult
+Task_WaitPrintRoundResult: @ 0x080D9B7C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5426,10 +5426,10 @@ _080D9BAE:
 	.align 2, 0
 _080D9BB4: .4byte 0x03005B60
 _080D9BB8: .4byte 0x080D9BBD
-	thumb_func_end sub_080D9B7C
+	thumb_func_end Task_WaitPrintRoundResult
 
-	thumb_func_start sub_080D9BBC
-sub_080D9BBC: @ 0x080D9BBC
+	thumb_func_start Task_PrintRoundResultText
+Task_PrintRoundResultText: @ 0x080D9BBC
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5495,10 +5495,10 @@ _080D9C4A:
 	bx r0
 	.align 2, 0
 _080D9C50: .4byte 0x080D9C55
-	thumb_func_end sub_080D9BBC
+	thumb_func_end Task_PrintRoundResultText
 
-	thumb_func_start sub_080D9C54
-sub_080D9C54: @ 0x080D9C54
+	thumb_func_start Task_ReUpdateHeartSliders
+Task_ReUpdateHeartSliders: @ 0x080D9C54
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5516,7 +5516,7 @@ sub_080D9C54: @ 0x080D9C54
 	ble _080D9C7E
 	movs r0, #0
 	strh r0, [r4, #8]
-	bl sub_080DBB10
+	bl UpdateHeartSliders
 	ldr r0, _080D9C88
 	str r0, [r4]
 _080D9C7E:
@@ -5526,14 +5526,14 @@ _080D9C7E:
 	.align 2, 0
 _080D9C84: .4byte 0x03005B60
 _080D9C88: .4byte 0x080D9C8D
-	thumb_func_end sub_080D9C54
+	thumb_func_end Task_ReUpdateHeartSliders
 
-	thumb_func_start sub_080D9C8C
-sub_080D9C8C: @ 0x080D9C8C
+	thumb_func_start Task_WaitForHeartSlidersAgain
+Task_WaitForHeartSlidersAgain: @ 0x080D9C8C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_080DBB28
+	bl SlidersDoneUpdating
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080D9CAE
@@ -5553,15 +5553,15 @@ _080D9CAE:
 	.align 2, 0
 _080D9CB4: .4byte 0x03005B60
 _080D9CB8: .4byte 0x080D9CBD
-	thumb_func_end sub_080D9C8C
+	thumb_func_end Task_WaitForHeartSlidersAgain
 
-	thumb_func_start sub_080D9CBC
-sub_080D9CBC: @ 0x080D9CBC
+	thumb_func_start Task_DropCurtainAtRoundEnd
+Task_DropCurtainAtRoundEnd: @ 0x080D9CBC
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
-	bl sub_080DD988
+	bl SetBgForCurtainDrop
 	ldr r1, _080D9CDC
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -5575,15 +5575,15 @@ sub_080D9CBC: @ 0x080D9CBC
 	.align 2, 0
 _080D9CDC: .4byte 0x03005B60
 _080D9CE0: .4byte 0x080DDB89
-	thumb_func_end sub_080D9CBC
+	thumb_func_end Task_DropCurtainAtRoundEnd
 
-	thumb_func_start sub_080D9CE4
-sub_080D9CE4: @ 0x080D9CE4
+	thumb_func_start Task_UpdateContestantBoxOrder
+Task_UpdateContestantBoxOrder: @ 0x080D9CE4
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
-	bl sub_080DDAB4
+	bl UpdateContestantBoxOrder
 	ldr r1, _080D9D04
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -5597,10 +5597,10 @@ sub_080D9CE4: @ 0x080D9CE4
 	.align 2, 0
 _080D9D04: .4byte 0x03005B60
 _080D9D08: .4byte 0x080D9D0D
-	thumb_func_end sub_080D9CE4
+	thumb_func_end Task_UpdateContestantBoxOrder
 
-	thumb_func_start sub_080D9D0C
-sub_080D9D0C: @ 0x080D9D0C
+	thumb_func_start Task_TryStartNextRoundOfAppeals
+Task_TryStartNextRoundOfAppeals: @ 0x080D9D0C
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -5670,10 +5670,10 @@ _080D9D90:
 	.align 2, 0
 _080D9D9C: .4byte 0x03005B60
 _080D9DA0: .4byte 0x080D9DA5
-	thumb_func_end sub_080D9D0C
+	thumb_func_end Task_TryStartNextRoundOfAppeals
 
-	thumb_func_start sub_080D9DA4
-sub_080D9DA4: @ 0x080D9DA4
+	thumb_func_start Task_StartNewRoundOfAppeals
+Task_StartNewRoundOfAppeals: @ 0x080D9DA4
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -5699,10 +5699,10 @@ _080D9DC8:
 _080D9DCC: .4byte 0x02039BD4
 _080D9DD0: .4byte 0x03005B60
 _080D9DD4: .4byte 0x080D7B69
-	thumb_func_end sub_080D9DA4
+	thumb_func_end Task_StartNewRoundOfAppeals
 
-	thumb_func_start sub_080D9DD8
-sub_080D9DD8: @ 0x080D9DD8
+	thumb_func_start Task_EndAppeals
+Task_EndAppeals: @ 0x080D9DD8
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -5726,7 +5726,7 @@ _080D9DF0:
 	subs r1, #1
 	cmp r1, #0
 	bge _080D9DF0
-	bl sub_080DB47C
+	bl CalculateFinalScores
 	bl sub_080DB000
 	ldr r0, _080D9E44
 	ldrb r1, [r0]
@@ -5788,10 +5788,10 @@ _080D9E94: .4byte 0x02021C7C
 _080D9E98: .4byte 0x0824B36F
 _080D9E9C: .4byte 0x03005B60
 _080D9EA0: .4byte 0x080D9EA5
-	thumb_func_end sub_080D9DD8
+	thumb_func_end Task_EndAppeals
 
-	thumb_func_start sub_080D9EA4
-sub_080D9EA4: @ 0x080D9EA4
+	thumb_func_start Task_WaitForOutOfTimeMsg
+Task_WaitForOutOfTimeMsg: @ 0x080D9EA4
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -5799,7 +5799,7 @@ sub_080D9EA4: @ 0x080D9EA4
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080D9EDA
-	bl sub_080DD988
+	bl SetBgForCurtainDrop
 	ldr r0, _080D9EE0
 	strh r4, [r0]
 	ldr r1, _080D9EE4
@@ -5825,10 +5825,10 @@ _080D9EE0: .4byte 0x02022ACC
 _080D9EE4: .4byte 0x02022ACE
 _080D9EE8: .4byte 0x03005B60
 _080D9EEC: .4byte 0x080D9EF1
-	thumb_func_end sub_080D9EA4
+	thumb_func_end Task_WaitForOutOfTimeMsg
 
-	thumb_func_start sub_080D9EF0
-sub_080D9EF0: @ 0x080D9EF0
+	thumb_func_start Task_DropCurtainAtAppealsEnd
+Task_DropCurtainAtAppealsEnd: @ 0x080D9EF0
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -5860,10 +5860,10 @@ _080D9F1E:
 _080D9F24: .4byte 0x02022ACE
 _080D9F28: .4byte 0x03005B60
 _080D9F2C: .4byte 0x080D9F31
-	thumb_func_end sub_080D9EF0
+	thumb_func_end Task_DropCurtainAtAppealsEnd
 
-	thumb_func_start sub_080D9F30
-sub_080D9F30: @ 0x080D9F30
+	thumb_func_start Task_TryCommunicateFinalStandings
+Task_TryCommunicateFinalStandings: @ 0x080D9F30
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -5912,10 +5912,10 @@ _080D9F84:
 	bx r0
 	.align 2, 0
 _080D9F8C: .4byte 0x080DA021
-	thumb_func_end sub_080D9F30
+	thumb_func_end Task_TryCommunicateFinalStandings
 
-	thumb_func_start sub_080D9F90
-sub_080D9F90: @ 0x080D9F90
+	thumb_func_start Task_CommunicateFinalStandings
+Task_CommunicateFinalStandings: @ 0x080D9F90
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -5938,7 +5938,7 @@ sub_080D9F90: @ 0x080D9F90
 	str r1, [r0]
 	bl ContestPrintLinkStandby
 	movs r0, #0
-	bl sub_080DBBF4
+	bl SetBottomSliderHeartsInvisibility
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -5947,10 +5947,10 @@ _080D9FCC: .4byte 0x080FD321
 _080D9FD0: .4byte 0x080D9FDD
 _080D9FD4: .4byte 0x03005B60
 _080D9FD8: .4byte 0x080D6E95
-	thumb_func_end sub_080D9F90
+	thumb_func_end Task_CommunicateFinalStandings
 
-	thumb_func_start sub_080D9FDC
-sub_080D9FDC: @ 0x080D9FDC
+	thumb_func_start Task_EndCommunicateFinalStandings
+Task_EndCommunicateFinalStandings: @ 0x080D9FDC
 	push {lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -5981,10 +5981,10 @@ sub_080D9FDC: @ 0x080D9FDC
 _080DA014: .4byte 0x03005B60
 _080DA018: .4byte 0x02039BD4
 _080DA01C: .4byte 0x080DA021
-	thumb_func_end sub_080D9FDC
+	thumb_func_end Task_EndCommunicateFinalStandings
 
-	thumb_func_start sub_080DA020
-sub_080DA020: @ 0x080DA020
+	thumb_func_start Task_ContestReturnToField
+Task_ContestReturnToField: @ 0x080DA020
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -6012,17 +6012,17 @@ _080DA054: .4byte 0x02037C74
 _080DA058: .4byte 0x03005B0C
 _080DA05C: .4byte 0x080DA065
 _080DA060: .4byte 0x08085A31
-	thumb_func_end sub_080DA020
+	thumb_func_end Task_ContestReturnToField
 
-	thumb_func_start sub_080DA064
-sub_080DA064: @ 0x080DA064
+	thumb_func_start FieldCB_ContestReturnToField
+FieldCB_ContestReturnToField: @ 0x080DA064
 	push {lr}
 	bl ScriptContext2_Disable
 	bl EnableBothScriptContexts
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080DA064
+	thumb_func_end FieldCB_ContestReturnToField
 
 	thumb_func_start TryPutPlayerLast
 TryPutPlayerLast: @ 0x080DA074
@@ -6632,7 +6632,7 @@ _080DA4F6:
 	bge _080DA572
 	ldr r7, _080DA580
 _080DA518:
-	bl sub_080F98CC
+	bl GetContestRand
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	adds r1, r6, #0
@@ -8258,8 +8258,8 @@ _080DB15C:
 	.align 2, 0
 	thumb_func_end RankContestants
 
-	thumb_func_start sub_080DB17C
-sub_080DB17C: @ 0x080DB17C
+	thumb_func_start SetAttentionLevels
+SetAttentionLevels: @ 0x080DB17C
 	push {r4, r5, lr}
 	ldr r4, _080DB194
 	movs r2, #0
@@ -8303,7 +8303,7 @@ _080DB1B6:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080DB17C
+	thumb_func_end SetAttentionLevels
 
 	thumb_func_start ContestantCanUseTurn
 ContestantCanUseTurn: @ 0x080DB1CC
@@ -8340,8 +8340,8 @@ _080DB1FE:
 	.align 2, 0
 	thumb_func_end ContestantCanUseTurn
 
-	thumb_func_start sub_080DB204
-sub_080DB204: @ 0x080DB204
+	thumb_func_start SetContestantStatusesForNextRound
+SetContestantStatusesForNextRound: @ 0x080DB204
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8607,7 +8607,7 @@ _080DB3A0:
 	bx r0
 	.align 2, 0
 _080DB408: .4byte 0x02039BD4
-	thumb_func_end sub_080DB204
+	thumb_func_end SetContestantStatusesForNextRound
 
 	thumb_func_start Contest_IsMonsTurnDisabled
 Contest_IsMonsTurnDisabled: @ 0x080DB40C
@@ -8644,14 +8644,14 @@ _080DB43E:
 	.align 2, 0
 	thumb_func_end Contest_IsMonsTurnDisabled
 
-	thumb_func_start sub_080DB444
-sub_080DB444: @ 0x080DB444
+	thumb_func_start CalculateTotalPointsForContestant
+CalculateTotalPointsForContestant: @ 0x080DB444
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r4, #0
-	bl sub_080DB498
+	bl GetContestantRound2Points
 	ldr r1, _080DB470
 	lsls r4, r4, #1
 	adds r1, r4, r1
@@ -8670,16 +8670,16 @@ sub_080DB444: @ 0x080DB444
 _080DB470: .4byte 0x02039BB8
 _080DB474: .4byte 0x02039BA8
 _080DB478: .4byte 0x02039BA0
-	thumb_func_end sub_080DB444
+	thumb_func_end CalculateTotalPointsForContestant
 
-	thumb_func_start sub_080DB47C
-sub_080DB47C: @ 0x080DB47C
+	thumb_func_start CalculateFinalScores
+CalculateFinalScores: @ 0x080DB47C
 	push {r4, lr}
 	movs r4, #0
 _080DB480:
 	lsls r0, r4, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080DB444
+	bl CalculateTotalPointsForContestant
 	adds r4, #1
 	cmp r4, #3
 	ble _080DB480
@@ -8687,10 +8687,10 @@ _080DB480:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080DB47C
+	thumb_func_end CalculateFinalScores
 
-	thumb_func_start sub_080DB498
-sub_080DB498: @ 0x080DB498
+	thumb_func_start GetContestantRound2Points
+GetContestantRound2Points: @ 0x080DB498
 	lsls r0, r0, #0x18
 	ldr r1, _080DB4AC
 	lsrs r0, r0, #0x17
@@ -8702,7 +8702,7 @@ sub_080DB498: @ 0x080DB498
 	bx lr
 	.align 2, 0
 _080DB4AC: .4byte 0x02039BB0
-	thumb_func_end sub_080DB498
+	thumb_func_end GetContestantRound2Points
 
 	thumb_func_start DetermineFinalStandings
 DetermineFinalStandings: @ 0x080DB4B0
@@ -8819,7 +8819,7 @@ _080DB580:
 	mov r0, sl
 	adds r1, r4, #0
 	ldr r2, [sp, #0x64]
-	bl sub_080DB694
+	bl DidContestantPlaceHigher
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080DB5EE
@@ -8952,8 +8952,8 @@ _080DB68C: .4byte 0x00000624
 _080DB690: .4byte 0x0000270F
 	thumb_func_end SaveLinkContestResults
 
-	thumb_func_start sub_080DB694
-sub_080DB694: @ 0x080DB694
+	thumb_func_start DidContestantPlaceHigher
+DidContestantPlaceHigher: @ 0x080DB694
 	push {lr}
 	lsls r0, r0, #4
 	adds r0, r0, r2
@@ -8986,7 +8986,7 @@ _080DB6C6:
 	adds r0, r2, #0
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080DB694
+	thumb_func_end DidContestantPlaceHigher
 
 	thumb_func_start ContestPrintLinkStandby
 ContestPrintLinkStandby: @ 0x080DB6CC
@@ -9040,8 +9040,8 @@ _080DB6FE:
 	.align 2, 0
 	thumb_func_end FillContestantWindowBgs
 
-	thumb_func_start sub_080DB72C
-sub_080DB72C: @ 0x080DB72C
+	thumb_func_start GetAppealHeartTileOffset
+GetAppealHeartTileOffset: @ 0x080DB72C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -9066,10 +9066,10 @@ _080DB750: .4byte 0x00005011
 _080DB754: .4byte 0x00006011
 _080DB758: .4byte 0x00008011
 _080DB75C: .4byte 0x00007011
-	thumb_func_end sub_080DB72C
+	thumb_func_end GetAppealHeartTileOffset
 
-	thumb_func_start sub_080DB760
-sub_080DB760: @ 0x080DB760
+	thumb_func_start GetNumHeartsFromAppealPoints
+GetNumHeartsFromAppealPoints: @ 0x080DB760
 	push {lr}
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
@@ -9093,10 +9093,10 @@ _080DB784:
 	asrs r0, r0, #0x18
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080DB760
+	thumb_func_end GetNumHeartsFromAppealPoints
 
-	thumb_func_start sub_080DB78C
-sub_080DB78C: @ 0x080DB78C
+	thumb_func_start UpdateAppealHearts
+UpdateAppealHearts: @ 0x080DB78C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -9126,7 +9126,7 @@ sub_080DB78C: @ 0x080DB78C
 	lsls r5, r5, #0x10
 	asrs r5, r5, #0x10
 	adds r0, r5, #0
-	bl sub_080DB760
+	bl GetNumHeartsFromAppealPoints
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
@@ -9136,14 +9136,14 @@ sub_080DB78C: @ 0x080DB78C
 	lsls r5, r5, #0x10
 	asrs r5, r5, #0x10
 	adds r0, r5, #0
-	bl sub_080DB760
+	bl GetNumHeartsFromAppealPoints
 	lsls r4, r4, #0x18
 	asrs r4, r4, #0x18
 	subs r0, r0, r4
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	mov r0, r8
-	bl sub_080DB72C
+	bl GetAppealHeartTileOffset
 	ldr r2, _080DB828
 	lsls r3, r7, #2
 	adds r0, r3, r7
@@ -9195,10 +9195,10 @@ _080DB83A:
 	.align 2, 0
 _080DB850: .4byte 0x03005B60
 _080DB854: .4byte 0x0000FFFF
-	thumb_func_end sub_080DB78C
+	thumb_func_end UpdateAppealHearts
 
-	thumb_func_start sub_080DB858
-sub_080DB858: @ 0x080DB858
+	thumb_func_start Task_UpdateAppealHearts
+Task_UpdateAppealHearts: @ 0x080DB858
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -9257,7 +9257,7 @@ _080DB8C0:
 	cmp r0, #0
 	bge _080DB8DE
 	mov r0, sb
-	bl sub_080DB72C
+	bl GetAppealHeartTileOffset
 	adds r0, #2
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -9266,7 +9266,7 @@ _080DB8C0:
 	b _080DB8EC
 _080DB8DE:
 	mov r0, sb
-	bl sub_080DB72C
+	bl GetAppealHeartTileOffset
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
 	ldrh r0, [r4, #0xa]
@@ -9303,7 +9303,7 @@ _080DB908:
 	adds r0, r2, #1
 	strh r0, [r4, #0xa]
 	mov r0, sb
-	bl sub_080DB72C
+	bl GetAppealHeartTileOffset
 	adds r0, #2
 	b _080DB970
 _080DB930:
@@ -9339,7 +9339,7 @@ _080DB95C:
 	subs r0, r2, #1
 	strh r0, [r4, #0xa]
 	mov r0, sb
-	bl sub_080DB72C
+	bl GetAppealHeartTileOffset
 _080DB970:
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -9426,10 +9426,10 @@ _080DBA0C:
 	bx r0
 	.align 2, 0
 _080DBA1C: .4byte 0x03005B60
-	thumb_func_end sub_080DB858
+	thumb_func_end Task_UpdateAppealHearts
 
-	thumb_func_start sub_080DBA20
-sub_080DBA20: @ 0x080DBA20
+	thumb_func_start CreateSliderHeartSprites
+CreateSliderHeartSprites: @ 0x080DBA20
 	push {r4, r5, lr}
 	ldr r0, _080DBA58
 	bl LoadSpriteSheet
@@ -9463,10 +9463,10 @@ _080DBA5C: .4byte gContestData_085609D0
 _080DBA60: .4byte 0x02039BC6
 _080DBA64: .4byte gContestData_08560A34
 _080DBA68: .4byte 0x02039BD4
-	thumb_func_end sub_080DBA20
+	thumb_func_end CreateSliderHeartSprites
 
-	thumb_func_start sub_080DBA6C
-sub_080DBA6C: @ 0x080DBA6C
+	thumb_func_start UpdateHeartSlider
+UpdateHeartSlider: @ 0x080DBA6C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -9549,26 +9549,26 @@ _080DBAF2:
 	.align 2, 0
 _080DBB08: .4byte 0x0000FFFF
 _080DBB0C: .4byte 0x080DBB6D
-	thumb_func_end sub_080DBA6C
+	thumb_func_end UpdateHeartSlider
 
-	thumb_func_start sub_080DBB10
-sub_080DBB10: @ 0x080DBB10
+	thumb_func_start UpdateHeartSliders
+UpdateHeartSliders: @ 0x080DBB10
 	push {r4, lr}
 	movs r4, #0
 _080DBB14:
 	lsls r0, r4, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080DBA6C
+	bl UpdateHeartSlider
 	adds r4, #1
 	cmp r4, #3
 	ble _080DBB14
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080DBB10
+	thumb_func_end UpdateHeartSliders
 
-	thumb_func_start sub_080DBB28
-sub_080DBB28: @ 0x080DBB28
+	thumb_func_start SlidersDoneUpdating
+SlidersDoneUpdating: @ 0x080DBB28
 	push {r4, lr}
 	movs r2, #0
 	ldr r3, _080DBB60
@@ -9606,10 +9606,10 @@ _080DBB66:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080DBB28
+	thumb_func_end SlidersDoneUpdating
 
-	thumb_func_start sub_080DBB6C
-sub_080DBB6C: @ 0x080DBB6C
+	thumb_func_start SpriteCB_UpdateHeartSlider
+SpriteCB_UpdateHeartSlider: @ 0x080DBB6C
 	push {r4, lr}
 	adds r3, r0, #0
 	ldrh r2, [r3, #0x24]
@@ -9645,10 +9645,10 @@ _080DBBAA:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080DBB6C
+	thumb_func_end SpriteCB_UpdateHeartSlider
 
-	thumb_func_start sub_080DBBB0
-sub_080DBBB0: @ 0x080DBBB0
+	thumb_func_start UpdateSliderHeartSpriteYPositions
+UpdateSliderHeartSpriteYPositions: @ 0x080DBBB0
 	push {r4, r5, r6, lr}
 	movs r2, #0
 	ldr r6, _080DBBE4
@@ -9681,10 +9681,10 @@ _080DBBE4: .4byte 0x020205AC
 _080DBBE8: .4byte 0x02039BD4
 _080DBBEC: .4byte gContestData_085609D0
 _080DBBF0: .4byte 0x02039BC6
-	thumb_func_end sub_080DBBB0
+	thumb_func_end UpdateSliderHeartSpriteYPositions
 
-	thumb_func_start sub_080DBBF4
-sub_080DBBF4: @ 0x080DBBF4
+	thumb_func_start SetBottomSliderHeartsInvisibility
+SetBottomSliderHeartsInvisibility: @ 0x080DBBF4
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -9735,10 +9735,10 @@ _080DBC46:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080DBBF4
+	thumb_func_end SetBottomSliderHeartsInvisibility
 
-	thumb_func_start sub_080DBC54
-sub_080DBC54: @ 0x080DBC54
+	thumb_func_start CreateNextTurnSprites
+CreateNextTurnSprites: @ 0x080DBC54
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -9811,7 +9811,7 @@ _080DBCE8: .4byte gContestData_08560A7C
 _080DBCEC: .4byte gContestData_085609D4
 _080DBCF0: .4byte 0x02039BC6
 _080DBCF4: .4byte gContestData_08560AE4
-	thumb_func_end sub_080DBC54
+	thumb_func_end CreateNextTurnSprites
 
 	thumb_func_start CreateApplauseMeterSprite
 CreateApplauseMeterSprite: @ 0x080DBCF8
@@ -9852,8 +9852,8 @@ _080DBD44: .4byte 0x020205AC
 _080DBD48: .4byte 0x02039BD4
 	thumb_func_end CreateApplauseMeterSprite
 
-	thumb_func_start sub_080DBD4C
-sub_080DBD4C: @ 0x080DBD4C
+	thumb_func_start CreateJudgeAttentionEyeTask
+CreateJudgeAttentionEyeTask: @ 0x080DBD4C
 	push {r4, lr}
 	ldr r0, _080DBD88
 	movs r1, #0x1e
@@ -9887,10 +9887,10 @@ _080DBD6E:
 _080DBD88: .4byte 0x080DBE8D
 _080DBD8C: .4byte 0x02039BD4
 _080DBD90: .4byte 0x03005B68
-	thumb_func_end sub_080DBD4C
+	thumb_func_end CreateJudgeAttentionEyeTask
 
-	thumb_func_start sub_080DBD94
-sub_080DBD94: @ 0x080DBD94
+	thumb_func_start StartFlashJudgeAttentionEye
+StartFlashJudgeAttentionEye: @ 0x080DBD94
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -9924,10 +9924,10 @@ sub_080DBD94: @ 0x080DBD94
 	.align 2, 0
 _080DBDD0: .4byte 0x03005B60
 _080DBDD4: .4byte 0x02039BD4
-	thumb_func_end sub_080DBD94
+	thumb_func_end StartFlashJudgeAttentionEye
 
-	thumb_func_start sub_080DBDD8
-sub_080DBDD8: @ 0x080DBDD8
+	thumb_func_start StopFlashJudgeAttentionEye
+StopFlashJudgeAttentionEye: @ 0x080DBDD8
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -9949,10 +9949,10 @@ sub_080DBDD8: @ 0x080DBDD8
 	.align 2, 0
 _080DBE00: .4byte 0x080DBE09
 _080DBE04: .4byte 0x03005B60
-	thumb_func_end sub_080DBDD8
+	thumb_func_end StopFlashJudgeAttentionEye
 
-	thumb_func_start sub_080DBE08
-sub_080DBE08: @ 0x080DBE08
+	thumb_func_start Task_StopFlashJudgeAttentionEye
+Task_StopFlashJudgeAttentionEye: @ 0x080DBE08
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -10017,10 +10017,10 @@ _080DBE7A:
 _080DBE80: .4byte 0x03005B60
 _080DBE84: .4byte 0x02039BD4
 _080DBE88: .4byte 0x00004BFF
-	thumb_func_end sub_080DBE08
+	thumb_func_end Task_StopFlashJudgeAttentionEye
 
-	thumb_func_start sub_080DBE8C
-sub_080DBE8C: @ 0x080DBE8C
+	thumb_func_start Task_FlashJudgeAttentionEye
+Task_FlashJudgeAttentionEye: @ 0x080DBE8C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -10122,10 +10122,10 @@ _080DBF2E:
 	.align 2, 0
 _080DBF48: .4byte 0x02039BD4
 _080DBF4C: .4byte 0x00004BFF
-	thumb_func_end sub_080DBE8C
+	thumb_func_end Task_FlashJudgeAttentionEye
 
-	thumb_func_start sub_080DBF50
-sub_080DBF50: @ 0x080DBF50
+	thumb_func_start CreateUnusedBlendTask
+CreateUnusedBlendTask: @ 0x080DBF50
 	push {r4, lr}
 	ldr r0, _080DBF78
 	movs r1, #0x1e
@@ -10138,7 +10138,7 @@ sub_080DBF50: @ 0x080DBF50
 _080DBF64:
 	lsls r0, r4, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080DBF80
+	bl InitUnusedBlendTaskData
 	adds r4, #1
 	cmp r4, #3
 	ble _080DBF64
@@ -10148,10 +10148,10 @@ _080DBF64:
 	.align 2, 0
 _080DBF78: .4byte 0x080DC035
 _080DBF7C: .4byte 0x02039BD4
-	thumb_func_end sub_080DBF50
+	thumb_func_end CreateUnusedBlendTask
 
-	thumb_func_start sub_080DBF80
-sub_080DBF80: @ 0x080DBF80
+	thumb_func_start InitUnusedBlendTaskData
+InitUnusedBlendTaskData: @ 0x080DBF80
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -10186,32 +10186,32 @@ sub_080DBF80: @ 0x080DBF80
 	.align 2, 0
 _080DBFC0: .4byte 0x03005B60
 _080DBFC4: .4byte 0x02039BD4
-	thumb_func_end sub_080DBF80
+	thumb_func_end InitUnusedBlendTaskData
 
-	thumb_func_start sub_080DBFC8
-sub_080DBFC8: @ 0x080DBFC8
+	thumb_func_start UpdateBlendTaskContestantsData
+UpdateBlendTaskContestantsData: @ 0x080DBFC8
 	push {r4, lr}
 	movs r4, #0
 _080DBFCC:
 	lsls r0, r4, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080DBFE0
+	bl UpdateBlendTaskContestantData
 	adds r4, #1
 	cmp r4, #3
 	ble _080DBFCC
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080DBFC8
+	thumb_func_end UpdateBlendTaskContestantsData
 
-	thumb_func_start sub_080DBFE0
-sub_080DBFE0: @ 0x080DBFE0
+	thumb_func_start UpdateBlendTaskContestantData
+UpdateBlendTaskContestantData: @ 0x080DBFE0
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r4, #0
-	bl sub_080DBF80
+	bl InitUnusedBlendTaskData
 	adds r0, r4, #5
 	lsls r2, r0, #5
 	ldr r3, _080DC024
@@ -10244,10 +10244,10 @@ _080DC024: .4byte 0x020373C8
 _080DC028: .4byte 0x020377C8
 _080DC02C: .4byte 0x040000D4
 _080DC030: .4byte 0x80000001
-	thumb_func_end sub_080DBFE0
+	thumb_func_end UpdateBlendTaskContestantData
 
-	thumb_func_start sub_080DC034
-sub_080DC034: @ 0x080DC034
+	thumb_func_start Task_UnusedBlend
+Task_UnusedBlend: @ 0x080DC034
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -10363,10 +10363,10 @@ _080DC0FA:
 	bx r0
 	.align 2, 0
 _080DC114: .4byte 0x03005B60
-	thumb_func_end sub_080DC034
+	thumb_func_end Task_UnusedBlend
 
-	thumb_func_start sub_080DC118
-sub_080DC118: @ 0x080DC118
+	thumb_func_start StartStopFlashJudgeAttentionEye
+StartStopFlashJudgeAttentionEye: @ 0x080DC118
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -10383,21 +10383,21 @@ sub_080DC118: @ 0x080DC118
 	cmp r0, #0
 	beq _080DC144
 	adds r0, r2, #0
-	bl sub_080DBD94
+	bl StartFlashJudgeAttentionEye
 	b _080DC14A
 	.align 2, 0
 _080DC140: .4byte 0x02039BD4
 _080DC144:
 	adds r0, r2, #0
-	bl sub_080DBDD8
+	bl StopFlashJudgeAttentionEye
 _080DC14A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080DC118
+	thumb_func_end StartStopFlashJudgeAttentionEye
 
-	thumb_func_start sub_080DC150
-sub_080DC150: @ 0x080DC150
+	thumb_func_start CreateContestantBoxBlinkSprites
+CreateContestantBoxBlinkSprites: @ 0x080DC150
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -10574,10 +10574,10 @@ _080DC2CC: .4byte 0x02039BD4
 _080DC2D0: .4byte 0x0600E036
 _080DC2D4: .4byte 0x050000C0
 _080DC2D8: .4byte 0x06010000
-	thumb_func_end sub_080DC150
+	thumb_func_end CreateContestantBoxBlinkSprites
 
-	thumb_func_start sub_080DC2DC
-sub_080DC2DC: @ 0x080DC2DC
+	thumb_func_start DestroyContestantBoxBlinkSprites
+DestroyContestantBoxBlinkSprites: @ 0x080DC2DC
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -10604,10 +10604,10 @@ sub_080DC2DC: @ 0x080DC2DC
 	bx r0
 	.align 2, 0
 _080DC314: .4byte 0x020205AC
-	thumb_func_end sub_080DC2DC
+	thumb_func_end DestroyContestantBoxBlinkSprites
 
-	thumb_func_start sub_080DC318
-sub_080DC318: @ 0x080DC318
+	thumb_func_start SetBlendForContestantBoxBlink
+SetBlendForContestantBoxBlink: @ 0x080DC318
 	push {lr}
 	movs r1, #0xfd
 	lsls r1, r1, #6
@@ -10620,10 +10620,10 @@ sub_080DC318: @ 0x080DC318
 	bx r0
 	.align 2, 0
 _080DC330: .4byte 0x00000907
-	thumb_func_end sub_080DC318
+	thumb_func_end SetBlendForContestantBoxBlink
 
-	thumb_func_start sub_080DC334
-sub_080DC334: @ 0x080DC334
+	thumb_func_start ResetBlendForContestantBoxBlink
+ResetBlendForContestantBoxBlink: @ 0x080DC334
 	push {lr}
 	movs r0, #0x50
 	movs r1, #0
@@ -10634,10 +10634,10 @@ sub_080DC334: @ 0x080DC334
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080DC334
+	thumb_func_end ResetBlendForContestantBoxBlink
 
-	thumb_func_start sub_080DC34C
-sub_080DC34C: @ 0x080DC34C
+	thumb_func_start BlinkContestantBox
+BlinkContestantBox: @ 0x080DC34C
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -10650,7 +10650,7 @@ sub_080DC34C: @ 0x080DC34C
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	mov sb, r0
-	bl sub_080DC318
+	bl SetBlendForContestantBoxBlink
 	ldr r0, _080DC3C4
 	ldr r1, [r0]
 	ldr r2, _080DC3C8
@@ -10710,10 +10710,10 @@ _080DC3DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080DC34C
+	thumb_func_end BlinkContestantBox
 
-	thumb_func_start sub_080DC3E8
-sub_080DC3E8: @ 0x080DC3E8
+	thumb_func_start SpriteCB_BlinkContestantBox
+SpriteCB_BlinkContestantBox: @ 0x080DC3E8
 	push {lr}
 	mov ip, r0
 	adds r0, #0x3f
@@ -10756,10 +10756,10 @@ _080DC430:
 	.align 2, 0
 _080DC434: .4byte 0x020205AC
 _080DC438: .4byte 0x080DC43D
-	thumb_func_end sub_080DC3E8
+	thumb_func_end SpriteCB_BlinkContestantBox
 
-	thumb_func_start sub_080DC43C
-sub_080DC43C: @ 0x080DC43C
+	thumb_func_start SpriteCB_EndBlinkContestantBox
+SpriteCB_EndBlinkContestantBox: @ 0x080DC43C
 	push {lr}
 	ldr r1, _080DC468
 	ldr r1, [r1]
@@ -10776,13 +10776,13 @@ sub_080DC43C: @ 0x080DC43C
 	ldrh r0, [r0, #0x2e]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080DC2DC
-	bl sub_080DC334
+	bl DestroyContestantBoxBlinkSprites
+	bl ResetBlendForContestantBoxBlink
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080DC468: .4byte 0x02039BD4
-	thumb_func_end sub_080DC43C
+	thumb_func_end SpriteCB_EndBlinkContestantBox
 
 	thumb_func_start ContestDebugTogglePointTotal
 ContestDebugTogglePointTotal: @ 0x080DC46C
@@ -11249,8 +11249,8 @@ _080DC7DC: .4byte 0x0201A004
 _080DC7E0: .4byte 0x02039BC6
 	thumb_func_end DrawContestantWindows
 
-	thumb_func_start sub_080DC7E4
-sub_080DC7E4: @ 0x080DC7E4
+	thumb_func_start CalculateAppealMoveImpact
+CalculateAppealMoveImpact: @ 0x080DC7E4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -11467,7 +11467,7 @@ _080DC96A:
 	ands r0, r2
 	strb r0, [r1, #0x15]
 	adds r0, r6, #0
-	bl sub_080DD94C
+	bl IsContestantAllowedToCombo
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080DCA46
@@ -11686,7 +11686,7 @@ _080DCB28:
 	bx r0
 	.align 2, 0
 _080DCB34: .4byte 0x02039BD4
-	thumb_func_end sub_080DC7E4
+	thumb_func_end CalculateAppealMoveImpact
 
 	thumb_func_start SetContestantEffectStringID
 SetContestantEffectStringID: @ 0x080DCB38
@@ -11766,8 +11766,8 @@ _080DCBBA:
 	.align 2, 0
 	thumb_func_end SetStartledString
 
-	thumb_func_start sub_080DCBC0
-sub_080DCBC0: @ 0x080DCBC0
+	thumb_func_start PrintAppealMoveResultText
+PrintAppealMoveResultText: @ 0x080DCBC0
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -11878,7 +11878,7 @@ _080DCCB4: .4byte 0x02021C68
 _080DCCB8: .4byte 0x0824C0E6
 _080DCCBC: .4byte 0x02021C7C
 _080DCCC0: .4byte gContestTextPointerTable
-	thumb_func_end sub_080DCBC0
+	thumb_func_end PrintAppealMoveResultText
 
 	thumb_func_start MakeContestantNervous
 MakeContestantNervous: @ 0x080DCCC4
@@ -12087,8 +12087,8 @@ _080DCE38: .4byte 0x02039BC6
 _080DCE3C: .4byte 0x02039BD4
 	thumb_func_end ApplyNextTurnOrder
 
-	thumb_func_start sub_080DCE40
-sub_080DCE40: @ 0x080DCE40
+	thumb_func_start SpriteCB_JudgeSpeechBubble
+SpriteCB_JudgeSpeechBubble: @ 0x080DCE40
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x30]
@@ -12122,10 +12122,10 @@ _080DCE76:
 	.align 2, 0
 _080DCE7C: .4byte 0x08007141
 _080DCE80: .4byte 0x02039BD4
-	thumb_func_end sub_080DCE40
+	thumb_func_end SpriteCB_JudgeSpeechBubble
 
-	thumb_func_start sub_080DCE84
-sub_080DCE84: @ 0x080DCE84
+	thumb_func_start DoJudgeSpeechBubble
+DoJudgeSpeechBubble: @ 0x080DCE84
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -12365,7 +12365,7 @@ _080DD094: .4byte 0x000003FF
 _080DD098: .4byte 0xFFFFFC00
 _080DD09C: .4byte 0x080DCE41
 _080DD0A0: .4byte 0x02039BD4
-	thumb_func_end sub_080DCE84
+	thumb_func_end DoJudgeSpeechBubble
 
 	thumb_func_start UpdateApplauseMeter
 UpdateApplauseMeter: @ 0x080DD0A4
@@ -13002,8 +13002,8 @@ _080DD568: .4byte 0x020205AC
 _080DD56C: .4byte 0x02039BD4
 	thumb_func_end ShowApplauseMeterNoAnim
 
-	thumb_func_start sub_080DD570
-sub_080DD570: @ 0x080DD570
+	thumb_func_start AnimateAudience
+AnimateAudience: @ 0x080DD570
 	push {lr}
 	ldr r0, _080DD58C
 	movs r1, #0xf
@@ -13020,10 +13020,10 @@ sub_080DD570: @ 0x080DD570
 	.align 2, 0
 _080DD58C: .4byte 0x080DD595
 _080DD590: .4byte 0x02039BD4
-	thumb_func_end sub_080DD570
+	thumb_func_end AnimateAudience
 
-	thumb_func_start sub_080DD594
-sub_080DD594: @ 0x080DD594
+	thumb_func_start Task_AnimateAudience
+Task_AnimateAudience: @ 0x080DD594
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -13098,10 +13098,10 @@ _080DD624: .4byte 0x02018000
 _080DD628: .4byte 0x06002000
 _080DD62C: .4byte 0x03005B60
 _080DD630: .4byte 0x02039BD4
-	thumb_func_end sub_080DD594
+	thumb_func_end Task_AnimateAudience
 
-	thumb_func_start sub_080DD634
-sub_080DD634: @ 0x080DD634
+	thumb_func_start BlendAudienceBackground
+BlendAudienceBackground: @ 0x080DD634
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -13188,10 +13188,10 @@ _080DD6B2:
 	.align 2, 0
 _080DD6DC: .4byte 0x02039BD4
 _080DD6E0: .4byte 0x03005B60
-	thumb_func_end sub_080DD634
+	thumb_func_end BlendAudienceBackground
 
-	thumb_func_start sub_080DD6E4
-sub_080DD6E4: @ 0x080DD6E4
+	thumb_func_start Task_BlendAudienceBackground
+Task_BlendAudienceBackground: @ 0x080DD6E4
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -13258,10 +13258,10 @@ _080DD760:
 	bx r0
 	.align 2, 0
 _080DD768: .4byte 0x02039BD4
-	thumb_func_end sub_080DD6E4
+	thumb_func_end Task_BlendAudienceBackground
 
-	thumb_func_start sub_080DD76C
-sub_080DD76C: @ 0x080DD76C
+	thumb_func_start ShowHideNextTurnGfx
+ShowHideNextTurnGfx: @ 0x080DD76C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -13374,7 +13374,7 @@ _080DD83A:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080DD76C
+	thumb_func_end ShowHideNextTurnGfx
 
 	thumb_func_start GetTurnOrderNumberGfx
 GetTurnOrderNumberGfx: @ 0x080DD854
@@ -13410,8 +13410,8 @@ _080DD886:
 _080DD88C: .4byte gContestData_08D8E9FC
 	thumb_func_end GetTurnOrderNumberGfx
 
-	thumb_func_start sub_080DD890
-sub_080DD890: @ 0x080DD890
+	thumb_func_start DrawUnnervedSymbols
+DrawUnnervedSymbols: @ 0x080DD890
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -13502,10 +13502,10 @@ _080DD92E:
 	.align 2, 0
 _080DD944: .4byte 0x02039BD4
 _080DD948: .4byte 0x02039BC6
-	thumb_func_end sub_080DD890
+	thumb_func_end DrawUnnervedSymbols
 
-	thumb_func_start sub_080DD94C
-sub_080DD94C: @ 0x080DD94C
+	thumb_func_start IsContestantAllowedToCombo
+IsContestantAllowedToCombo: @ 0x080DD94C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -13538,10 +13538,10 @@ _080DD982:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080DD94C
+	thumb_func_end IsContestantAllowedToCombo
 
-	thumb_func_start sub_080DD988
-sub_080DD988: @ 0x080DD988
+	thumb_func_start SetBgForCurtainDrop
+SetBgForCurtainDrop: @ 0x080DD988
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -13677,10 +13677,10 @@ _080DDAA4: .4byte 0x02039BD4
 _080DDAA8: .4byte 0x05000400
 _080DDAAC: .4byte gContestCurtainTilemap
 _080DDAB0: .4byte 0x020205AC
-	thumb_func_end sub_080DD988
+	thumb_func_end SetBgForCurtainDrop
 
-	thumb_func_start sub_080DDAB4
-sub_080DDAB4: @ 0x080DDAB4
+	thumb_func_start UpdateContestantBoxOrder
+UpdateContestantBoxOrder: @ 0x080DDAB4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	ldr r1, _080DDB70
@@ -13777,10 +13777,10 @@ _080DDB78: .4byte 0x05000400
 _080DDB7C: .4byte 0x02022ACC
 _080DDB80: .4byte 0x02022ACE
 _080DDB84: .4byte 0x020205AC
-	thumb_func_end sub_080DDAB4
+	thumb_func_end UpdateContestantBoxOrder
 
-	thumb_func_start sub_080DDB88
-sub_080DDB88: @ 0x080DDB88
+	thumb_func_start Task_StartDropCurtainAtRoundEnd
+Task_StartDropCurtainAtRoundEnd: @ 0x080DDB88
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -13809,10 +13809,10 @@ _080DDBB8: .4byte 0x02022ACC
 _080DDBBC: .4byte 0x02022ACE
 _080DDBC0: .4byte 0x03005B60
 _080DDBC4: .4byte 0x080DDBC9
-	thumb_func_end sub_080DDB88
+	thumb_func_end Task_StartDropCurtainAtRoundEnd
 
-	thumb_func_start sub_080DDBC8
-sub_080DDBC8: @ 0x080DDBC8
+	thumb_func_start Task_UpdateCurtainDropAtRoundEnd
+Task_UpdateCurtainDropAtRoundEnd: @ 0x080DDBC8
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -13846,10 +13846,10 @@ _080DDBFA:
 _080DDC00: .4byte 0x02022ACE
 _080DDC04: .4byte 0x03005B60
 _080DDC08: .4byte 0x080DDC0D
-	thumb_func_end sub_080DDBC8
+	thumb_func_end Task_UpdateCurtainDropAtRoundEnd
 
-	thumb_func_start sub_080DDC0C
-sub_080DDC0C: @ 0x080DDC0C
+	thumb_func_start Task_ResetForNextRound
+Task_ResetForNextRound: @ 0x080DDC0C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -13892,12 +13892,12 @@ _080DDC46:
 	cmp r2, #3
 	ble _080DDC46
 	bl FillContestantWindowBgs
-	bl sub_080DBFC8
+	bl UpdateBlendTaskContestantsData
 	bl sub_080DAE00
 	bl DrawContestantWindows
 	movs r0, #1
-	bl sub_080DD76C
-	bl sub_080DBBB0
+	bl ShowHideNextTurnGfx
+	bl UpdateSliderHeartSpriteYPositions
 	ldr r0, _080DDC8C
 	adds r1, r6, r4
 	lsls r1, r1, #3
@@ -13926,7 +13926,7 @@ _080DDC90:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080DDCB6
-	bl sub_080DB204
+	bl SetContestantStatusesForNextRound
 _080DDCB6:
 	ldr r4, _080DDCE0
 	adds r0, r4, #0
@@ -13947,7 +13947,7 @@ _080DDCDC: .4byte 0x02039BD4
 _080DDCE0: .4byte 0x080FD4DD
 _080DDCE4: .4byte 0x080D9901
 _080DDCE8:
-	bl sub_080DB204
+	bl SetContestantStatusesForNextRound
 	b _080DDCFE
 _080DDCEE:
 	ldr r0, _080DDD04
@@ -13977,10 +13977,10 @@ _080DDD18:
 	bx r0
 	.align 2, 0
 _080DDD20: .4byte 0x080DDD59
-	thumb_func_end sub_080DDC0C
+	thumb_func_end Task_ResetForNextRound
 
-	thumb_func_start sub_080DDD24
-sub_080DDD24: @ 0x080DDD24
+	thumb_func_start Task_UpdateRaiseCurtainAtRoundEnd
+Task_UpdateRaiseCurtainAtRoundEnd: @ 0x080DDD24
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -14006,10 +14006,10 @@ _080DDD48:
 _080DDD4C: .4byte 0x02022ACE
 _080DDD50: .4byte 0x03005B60
 _080DDD54: .4byte 0x080D9CE5
-	thumb_func_end sub_080DDD24
+	thumb_func_end Task_UpdateRaiseCurtainAtRoundEnd
 
-	thumb_func_start sub_080DDD58
-sub_080DDD58: @ 0x080DDD58
+	thumb_func_start Task_WaitRaiseCurtainAtRoundEnd
+Task_WaitRaiseCurtainAtRoundEnd: @ 0x080DDD58
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -14067,10 +14067,10 @@ _080DDDB8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080DDD58
+	thumb_func_end Task_WaitRaiseCurtainAtRoundEnd
 
-	thumb_func_start sub_080DDDC0
-sub_080DDDC0: @ 0x080DDDC0
+	thumb_func_start Task_StartRaiseCurtainAtRoundEnd
+Task_StartRaiseCurtainAtRoundEnd: @ 0x080DDDC0
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -14103,10 +14103,10 @@ _080DDDF4:
 	bx r0
 	.align 2, 0
 _080DDDFC: .4byte 0x080DDD25
-	thumb_func_end sub_080DDDC0
+	thumb_func_end Task_StartRaiseCurtainAtRoundEnd
 
-	thumb_func_start sub_080DDE00
-sub_080DDE00: @ 0x080DDE00
+	thumb_func_start AnimateSliderHearts
+AnimateSliderHearts: @ 0x080DDE00
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -14226,10 +14226,10 @@ _080DDEE8: .4byte 0x020205AC
 _080DDEEC: .4byte 0x02039BD4
 _080DDEF0: .4byte 0x080DDEF9
 _080DDEF4: .4byte 0x03005B60
-	thumb_func_end sub_080DDE00
+	thumb_func_end AnimateSliderHearts
 
-	thumb_func_start sub_080DDEF8
-sub_080DDEF8: @ 0x080DDEF8
+	thumb_func_start Task_WaitForSliderHeartAnim
+Task_WaitForSliderHeartAnim: @ 0x080DDEF8
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -14310,7 +14310,7 @@ _080DDF86:
 _080DDF8C: .4byte 0x020205AC
 _080DDF90: .4byte 0x02039BD4
 _080DDF94: .4byte 0x03005B60
-	thumb_func_end sub_080DDEF8
+	thumb_func_end Task_WaitForSliderHeartAnim
 
 	thumb_func_start SanitizeMove
 SanitizeMove: @ 0x080DDF98
@@ -14346,8 +14346,8 @@ _080DDFBE:
 _080DDFC4: .4byte 0x0000019B
 	thumb_func_end SanitizeSpecies
 
-	thumb_func_start sub_080DDFC8
-sub_080DDFC8: @ 0x080DDFC8
+	thumb_func_start SetMoveSpecificAnimData
+SetMoveSpecificAnimData: @ 0x080DDFC8
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -14504,16 +14504,16 @@ _080DE100:
 _080DE104:
 	strb r0, [r1]
 _080DE106:
-	bl sub_080DE1C0
+	bl SetBattleTargetSpritePosition
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080DE110: .4byte 0x020380D2
-	thumb_func_end sub_080DDFC8
+	thumb_func_end SetMoveSpecificAnimData
 
-	thumb_func_start sub_080DE114
-sub_080DE114: @ 0x080DE114
+	thumb_func_start ClearMoveAnimData
+ClearMoveAnimData: @ 0x080DE114
 	push {r4, lr}
 	ldr r4, _080DE13C
 	ldr r0, [r4]
@@ -14536,10 +14536,10 @@ _080DE136:
 	bx r0
 	.align 2, 0
 _080DE13C: .4byte 0x02039BD4
-	thumb_func_end sub_080DE114
+	thumb_func_end ClearMoveAnimData
 
-	thumb_func_start sub_080DE140
-sub_080DE140: @ 0x080DE140
+	thumb_func_start SetMoveAnimAttackerData
+SetMoveAnimAttackerData: @ 0x080DE140
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -14572,10 +14572,10 @@ sub_080DE140: @ 0x080DE140
 	.align 2, 0
 _080DE17C: .4byte 0x02039BD4
 _080DE180: .4byte 0x02039AA0
-	thumb_func_end sub_080DE140
+	thumb_func_end SetMoveAnimAttackerData
 
-	thumb_func_start sub_080DE184
-sub_080DE184: @ 0x080DE184
+	thumb_func_start CreateInvisibleBattleTargetSprite
+CreateInvisibleBattleTargetSprite: @ 0x080DE184
 	push {lr}
 	ldr r0, _080DE1B0
 	bl CreateInvisibleSpriteWithCallback
@@ -14591,7 +14591,7 @@ sub_080DE184: @ 0x080DE184
 	ldr r1, _080DE1BC
 	adds r0, r0, r1
 	bl InitSpriteAffineAnim
-	bl sub_080DE1C0
+	bl SetBattleTargetSpritePosition
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -14599,10 +14599,10 @@ _080DE1B0: .4byte 0x08007141
 _080DE1B4: .4byte 0x02023E88
 _080DE1B8: .4byte 0x02023EB0
 _080DE1BC: .4byte 0x020205AC
-	thumb_func_end sub_080DE184
+	thumb_func_end CreateInvisibleBattleTargetSprite
 
-	thumb_func_start sub_080DE1C0
-sub_080DE1C0: @ 0x080DE1C0
+	thumb_func_start SetBattleTargetSpritePosition
+SetBattleTargetSpritePosition: @ 0x080DE1C0
 	push {r4, lr}
 	ldr r0, _080DE204
 	ldrb r0, [r0, #3]
@@ -14637,7 +14637,7 @@ sub_080DE1C0: @ 0x080DE1C0
 	.align 2, 0
 _080DE204: .4byte 0x02023E88
 _080DE208: .4byte 0x020205AC
-	thumb_func_end sub_080DE1C0
+	thumb_func_end SetBattleTargetSpritePosition
 
 	thumb_func_start SelectContestMoveBankTarget
 SelectContestMoveBankTarget: @ 0x080DE20C
@@ -14968,8 +14968,8 @@ _080DE4A8: .4byte 0x03005AF0
 _080DE4AC: .4byte 0x00000624
 	thumb_func_end ResetContestLinkResults
 
-	thumb_func_start sub_080DE4B0
-sub_080DE4B0: @ 0x080DE4B0
+	thumb_func_start SaveContestWinner
+SaveContestWinner: @ 0x080DE4B0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -15059,7 +15059,7 @@ _080DE554:
 _080DE55C:
 	adds r0, r1, #0
 	movs r1, #1
-	bl sub_080DE6B0
+	bl GetContestWinnerSaveIdx
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	mov sb, r0
@@ -15215,10 +15215,10 @@ _080DE698:
 	.align 2, 0
 _080DE6A8: .4byte 0x02039BDC
 _080DE6AC: .4byte 0x02039AA0
-	thumb_func_end sub_080DE4B0
+	thumb_func_end SaveContestWinner
 
-	thumb_func_start sub_080DE6B0
-sub_080DE6B0: @ 0x080DE6B0
+	thumb_func_start GetContestWinnerSaveIdx
+GetContestWinnerSaveIdx: @ 0x080DE6B0
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -15295,7 +15295,7 @@ _080DE742:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080DE6B0
+	thumb_func_end GetContestWinnerSaveIdx
 
 	thumb_func_start ClearContestWinnerPicsInContestHall
 ClearContestWinnerPicsInContestHall: @ 0x080DE748

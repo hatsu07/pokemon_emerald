@@ -83,8 +83,8 @@ _080BAAA4: .4byte 0x020397F0
 _080BAAA8: .4byte 0x020397F2
 	thumb_func_end ResetPokedexScrollPositions
 
-	thumb_func_start sub_080BAAAC
-sub_080BAAAC: @ 0x080BAAAC
+	thumb_func_start VBlankCB_Pokedex
+VBlankCB_Pokedex: @ 0x080BAAAC
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -92,7 +92,7 @@ sub_080BAAAC: @ 0x080BAAAC
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080BAAAC
+	thumb_func_end VBlankCB_Pokedex
 
 	thumb_func_start ResetPokedexView
 ResetPokedexView: @ 0x080BAAC0
@@ -329,7 +329,7 @@ _080BAC94:
 	movs r0, #0
 	bl SetVBlankCallback
 	movs r0, #0
-	bl sub_080BFF08
+	bl ResetOtherVideoRegisters
 	movs r3, #0xc0
 	lsls r3, r3, #0x13
 	movs r4, #0xc0
@@ -538,7 +538,7 @@ _080BAE58:
 	ldr r2, _080BAEA4
 	adds r1, r1, r2
 	ldrb r1, [r1]
-	bl sub_080BC010
+	bl CreatePokedexList
 	ldr r0, _080BAEA8
 	ldr r1, _080BAEAC
 	movs r2, #0x80
@@ -572,8 +572,8 @@ sub_080BAEB0: @ 0x080BAEB0
 	.align 2, 0
 	thumb_func_end sub_080BAEB0
 
-	thumb_func_start sub_080BAEC8
-sub_080BAEC8: @ 0x080BAEC8
+	thumb_func_start Task_OpenPokedexMainPage
+Task_OpenPokedexMainPage: @ 0x080BAEC8
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -587,7 +587,7 @@ sub_080BAEC8: @ 0x080BAEC8
 	ands r0, r2
 	strb r0, [r1]
 	movs r0, #0
-	bl sub_080BBC50
+	bl LoadPokedexListPage
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080BAEFA
@@ -607,10 +607,10 @@ _080BAF00: .4byte 0x020397EC
 _080BAF04: .4byte 0x0000064C
 _080BAF08: .4byte 0x03005B60
 _080BAF0C: .4byte 0x080BAF11
-	thumb_func_end sub_080BAEC8
+	thumb_func_end Task_OpenPokedexMainPage
 
-	thumb_func_start sub_080BAF10
-sub_080BAF10: @ 0x080BAF10
+	thumb_func_start Task_HandlePokedexInput
+Task_HandlePokedexInput: @ 0x080BAF10
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -656,7 +656,7 @@ _080BAF4C:
 	lsls r0, r0, #0x1f
 	cmp r0, #0
 	beq _080BAFE0
-	bl sub_080BD070
+	bl UpdateSelectedMonSpriteId
 	ldr r4, _080BAFCC
 	ldr r0, [r7]
 	ldr r5, _080BAFD0
@@ -805,7 +805,7 @@ _080BB038:
 	movs r0, #2
 _080BB0B2:
 	bl PlaySE
-	bl sub_080BBFCC
+	bl FreeWindowAndBgBuffers
 	b _080BB142
 	.align 2, 0
 _080BB0BC: .4byte 0x03005B60
@@ -848,7 +848,7 @@ _080BB114:
 	adds r0, r0, r4
 	ldrh r0, [r0]
 	movs r1, #0xe
-	bl sub_080BCE3C
+	bl TryDoPokedexScroll
 	ldr r1, [r5]
 	adds r4, r1, r4
 	strh r0, [r4]
@@ -878,10 +878,10 @@ _080BB154: .4byte 0x0000060E
 _080BB158: .4byte 0x0000062E
 _080BB15C: .4byte 0x03005B60
 _080BB160: .4byte 0x080BB165
-	thumb_func_end sub_080BAF10
+	thumb_func_end Task_HandlePokedexInput
 
-	thumb_func_start sub_080BB164
-sub_080BB164: @ 0x080BB164
+	thumb_func_start Task_WaitForScroll
+Task_WaitForScroll: @ 0x080BB164
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -896,7 +896,7 @@ sub_080BB164: @ 0x080BB164
 	adds r3, #2
 	adds r2, r2, r3
 	ldrb r2, [r2]
-	bl sub_080BCBA4
+	bl UpdateDexListScroll
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080BB198
@@ -917,10 +917,10 @@ _080BB1A4: .4byte 0x0000062F
 _080BB1A8: .4byte 0x00000634
 _080BB1AC: .4byte 0x03005B60
 _080BB1B0: .4byte 0x080BAF11
-	thumb_func_end sub_080BB164
+	thumb_func_end Task_WaitForScroll
 
-	thumb_func_start sub_080BB1B4
-sub_080BB1B4: @ 0x080BB1B4
+	thumb_func_start Task_HandlePokedexStartMenuInput
+Task_HandlePokedexStartMenuInput: @ 0x080BB1B4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -995,7 +995,7 @@ _080BB230:
 	adds r1, r3, r2
 _080BB248:
 	strb r0, [r1]
-	bl sub_080BD1E0
+	bl ClearMonSprites
 	ldr r0, [r6]
 	adds r0, r0, r4
 	ldrh r0, [r0]
@@ -1103,10 +1103,10 @@ _080BB324:
 	bx r0
 	.align 2, 0
 _080BB32C: .4byte 0x020397EC
-	thumb_func_end sub_080BB1B4
+	thumb_func_end Task_HandlePokedexStartMenuInput
 
-	thumb_func_start sub_080BB330
-sub_080BB330: @ 0x080BB330
+	thumb_func_start Task_OpenInfoScreenAfterMonMovement
+Task_OpenInfoScreenAfterMonMovement: @ 0x080BB330
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1165,10 +1165,10 @@ _080BB3A0: .4byte 0x0000064A
 _080BB3A4: .4byte 0x0000064B
 _080BB3A8: .4byte 0x03005B60
 _080BB3AC: .4byte 0x080BB3B1
-	thumb_func_end sub_080BB330
+	thumb_func_end Task_OpenInfoScreenAfterMonMovement
 
-	thumb_func_start sub_080BB3B0
-sub_080BB3B0: @ 0x080BB3B0
+	thumb_func_start Task_WaitForExitInfoScreen
+Task_WaitForExitInfoScreen: @ 0x080BB3B0
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1198,7 +1198,7 @@ sub_080BB3B0: @ 0x080BB3B0
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080BB438
-	bl sub_080BD0D0
+	bl TryDoInfoScreenScroll
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080BB438
@@ -1242,10 +1242,10 @@ _080BB448: .4byte 0x0000060E
 _080BB44C: .4byte 0x020397F2
 _080BB450: .4byte 0x0000062C
 _080BB454: .4byte 0x080BAEC9
-	thumb_func_end sub_080BB3B0
+	thumb_func_end Task_WaitForExitInfoScreen
 
-	thumb_func_start sub_080BB458
-sub_080BB458: @ 0x080BB458
+	thumb_func_start Task_WaitForExitSearch
+Task_WaitForExitSearch: @ 0x080BB458
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1263,7 +1263,7 @@ sub_080BB458: @ 0x080BB458
 	ldrb r4, [r0, #4]
 	cmp r4, #0
 	bne _080BB506
-	bl sub_080BD1E0
+	bl ClearMonSprites
 	ldr r5, _080BB4A4
 	ldr r2, [r5]
 	ldr r1, _080BB4A8
@@ -1339,10 +1339,10 @@ _080BB514: .4byte 0x00000614
 _080BB518: .4byte 0x00000612
 _080BB51C: .4byte 0x00000616
 _080BB520: .4byte 0x080BAEC9
-	thumb_func_end sub_080BB458
+	thumb_func_end Task_WaitForExitSearch
 
-	thumb_func_start sub_080BB524
-sub_080BB524: @ 0x080BB524
+	thumb_func_start Task_ClosePokedex
+Task_ClosePokedex: @ 0x080BB524
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -1373,8 +1373,8 @@ _080BB554:
 	adds r0, r0, r2
 	ldrh r0, [r0]
 	strb r0, [r1, #0x18]
-	bl sub_080BD1E0
-	bl sub_080BBFCC
+	bl ClearMonSprites
+	bl FreeWindowAndBgBuffers
 	adds r0, r6, #0
 	bl DestroyTask
 	ldr r0, _080BB5A0
@@ -1399,10 +1399,10 @@ _080BB59C: .4byte 0x00000616
 _080BB5A0: .4byte 0x08085AFD
 _080BB5A4: .4byte 0x030074D0
 _080BB5A8: .4byte 0x0000FFFF
-	thumb_func_end sub_080BB524
+	thumb_func_end Task_ClosePokedex
 
-	thumb_func_start sub_080BB5AC
-sub_080BB5AC: @ 0x080BB5AC
+	thumb_func_start Task_OpenSearchResults
+Task_OpenSearchResults: @ 0x080BB5AC
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1415,7 +1415,7 @@ sub_080BB5AC: @ 0x080BB5AC
 	orrs r0, r2
 	strb r0, [r1]
 	movs r0, #3
-	bl sub_080BBC50
+	bl LoadPokedexListPage
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080BB5DC
@@ -1435,10 +1435,10 @@ _080BB5E4: .4byte 0x020397EC
 _080BB5E8: .4byte 0x0000064C
 _080BB5EC: .4byte 0x03005B60
 _080BB5F0: .4byte 0x080BB5F5
-	thumb_func_end sub_080BB5AC
+	thumb_func_end Task_OpenSearchResults
 
-	thumb_func_start sub_080BB5F4
-sub_080BB5F4: @ 0x080BB5F4
+	thumb_func_start Task_HandleSearchResultsInput
+Task_HandleSearchResultsInput: @ 0x080BB5F4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1480,7 +1480,7 @@ _080BB628:
 	lsls r0, r0, #0x1f
 	cmp r0, #0
 	beq _080BB6AC
-	bl sub_080BD070
+	bl UpdateSelectedMonSpriteId
 	ldr r3, _080BB698
 	ldr r0, [r5]
 	ldr r2, _080BB69C
@@ -1595,7 +1595,7 @@ _080BB704:
 	movs r0, #2
 _080BB746:
 	bl PlaySE
-	bl sub_080BBFCC
+	bl FreeWindowAndBgBuffers
 	b _080BB7C6
 	.align 2, 0
 _080BB750: .4byte 0x03005B60
@@ -1634,7 +1634,7 @@ _080BB798:
 	adds r0, r0, r4
 	ldrh r0, [r0]
 	movs r1, #0xe
-	bl sub_080BCE3C
+	bl TryDoPokedexScroll
 	ldr r1, [r5]
 	adds r4, r1, r4
 	strh r0, [r4]
@@ -1661,10 +1661,10 @@ _080BB7D4: .4byte 0x0000060E
 _080BB7D8: .4byte 0x0000062E
 _080BB7DC: .4byte 0x03005B60
 _080BB7E0: .4byte 0x080BB7E5
-	thumb_func_end sub_080BB5F4
+	thumb_func_end Task_HandleSearchResultsInput
 
-	thumb_func_start sub_080BB7E4
-sub_080BB7E4: @ 0x080BB7E4
+	thumb_func_start Task_WaitForSearchResultsScroll
+Task_WaitForSearchResultsScroll: @ 0x080BB7E4
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1679,7 +1679,7 @@ sub_080BB7E4: @ 0x080BB7E4
 	adds r3, #2
 	adds r2, r2, r3
 	ldrb r2, [r2]
-	bl sub_080BCBA4
+	bl UpdateDexListScroll
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080BB818
@@ -1700,7 +1700,7 @@ _080BB824: .4byte 0x0000062F
 _080BB828: .4byte 0x00000634
 _080BB82C: .4byte 0x03005B60
 _080BB830: .4byte 0x080BB5F5
-	thumb_func_end sub_080BB7E4
+	thumb_func_end Task_WaitForSearchResultsScroll
 
 	thumb_func_start HandleButtonPress_StartMenu
 HandleButtonPress_StartMenu: @ 0x080BB834
@@ -1791,7 +1791,7 @@ _080BB8D0:
 	adds r2, r2, r1
 	strb r0, [r2]
 _080BB8EE:
-	bl sub_080BD1E0
+	bl ClearMonSprites
 	ldr r0, [r5]
 	adds r0, r0, r4
 	ldrh r0, [r0]
@@ -1925,8 +1925,8 @@ _080BBA04:
 _080BBA0C: .4byte 0x020397EC
 	thumb_func_end HandleButtonPress_StartMenu
 
-	thumb_func_start sub_080BBA10
-sub_080BBA10: @ 0x080BBA10
+	thumb_func_start Task_OpenSearchResultsInfoScreenAfterMonMovement
+Task_OpenSearchResultsInfoScreenAfterMonMovement: @ 0x080BBA10
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -1990,10 +1990,10 @@ _080BBA8C: .4byte 0x0000064B
 _080BBA90: .4byte 0x03005B60
 _080BBA94: .4byte 0x0000FFFF
 _080BBA98: .4byte 0x080BBA9D
-	thumb_func_end sub_080BBA10
+	thumb_func_end Task_OpenSearchResultsInfoScreenAfterMonMovement
 
-	thumb_func_start sub_080BBA9C
-sub_080BBA9C: @ 0x080BBA9C
+	thumb_func_start Task_WaitForExitSearchResultsInfoScreen
+Task_WaitForExitSearchResultsInfoScreen: @ 0x080BBA9C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2023,7 +2023,7 @@ sub_080BBA9C: @ 0x080BBA9C
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080BBB0C
-	bl sub_080BD0D0
+	bl TryDoInfoScreenScroll
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080BBB0C
@@ -2050,10 +2050,10 @@ _080BBB0C:
 	bx r0
 	.align 2, 0
 _080BBB14: .4byte 0x080BB5AD
-	thumb_func_end sub_080BBA9C
+	thumb_func_end Task_WaitForExitSearchResultsInfoScreen
 
-	thumb_func_start sub_080BBB18
-sub_080BBB18: @ 0x080BBB18
+	thumb_func_start Task_ReturnToPokedexFromSearchResults
+Task_ReturnToPokedexFromSearchResults: @ 0x080BBB18
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2108,8 +2108,8 @@ _080BBB66:
 	adds r0, r0, r1
 	ldr r1, _080BBBB4
 	str r1, [r0]
-	bl sub_080BD1E0
-	bl sub_080BBFCC
+	bl ClearMonSprites
+	bl FreeWindowAndBgBuffers
 _080BBB8C:
 	pop {r4, r5}
 	pop {r0}
@@ -2124,10 +2124,10 @@ _080BBBA8: .4byte 0x00000612
 _080BBBAC: .4byte 0x00000616
 _080BBBB0: .4byte 0x03005B60
 _080BBBB4: .4byte 0x080BAEC9
-	thumb_func_end sub_080BBB18
+	thumb_func_end Task_ReturnToPokedexFromSearchResults
 
-	thumb_func_start sub_080BBBB8
-sub_080BBBB8: @ 0x080BBBB8
+	thumb_func_start Task_ClosePokedexFromSearchResultsStartMenu
+Task_ClosePokedexFromSearchResultsStartMenu: @ 0x080BBBB8
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2196,10 +2196,10 @@ _080BBC40: .4byte 0x00000612
 _080BBC44: .4byte 0x00000616
 _080BBC48: .4byte 0x03005B60
 _080BBC4C: .4byte 0x080BB525
-	thumb_func_end sub_080BBBB8
+	thumb_func_end Task_ClosePokedexFromSearchResultsStartMenu
 
-	thumb_func_start sub_080BBC50
-sub_080BBC50: @ 0x080BBC50
+	thumb_func_start LoadPokedexListPage
+LoadPokedexListPage: @ 0x080BBC50
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -2247,7 +2247,7 @@ _080BBCAA:
 	adds r0, r0, r1
 	strb r5, [r0]
 	movs r0, #0
-	bl sub_080BFF08
+	bl ResetOtherVideoRegisters
 	ldr r0, [r4]
 	ldr r2, _080BBD64
 	adds r0, r0, r2
@@ -2412,7 +2412,7 @@ _080BBE40:
 	adds r2, #4
 	adds r1, r1, r2
 	ldrb r1, [r1]
-	bl sub_080BC010
+	bl CreatePokedexList
 _080BBE58:
 	ldr r4, _080BBE94
 	ldr r0, [r4]
@@ -2541,7 +2541,7 @@ _080BBF76:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080BBC50
+	thumb_func_end LoadPokedexListPage
 
 	thumb_func_start LoadPokedexBgPalette
 LoadPokedexBgPalette: @ 0x080BBF80
@@ -2582,8 +2582,8 @@ _080BBFB6:
 _080BBFC8: .4byte gPokedexData_085375A2
 	thumb_func_end LoadPokedexBgPalette
 
-	thumb_func_start sub_080BBFCC
-sub_080BBFCC: @ 0x080BBFCC
+	thumb_func_start FreeWindowAndBgBuffers
+FreeWindowAndBgBuffers: @ 0x080BBFCC
 	push {lr}
 	bl FreeAllWindowBuffers
 	movs r0, #0
@@ -2613,10 +2613,10 @@ _080BC00A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080BBFCC
+	thumb_func_end FreeWindowAndBgBuffers
 
-	thumb_func_start sub_080BC010
-sub_080BC010: @ 0x080BC010
+	thumb_func_start CreatePokedexList
+CreatePokedexList: @ 0x080BC010
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3287,7 +3287,7 @@ _080BC558: .4byte 0x0000060C
 _080BC55C: .4byte 0x00000181
 _080BC560: .4byte gPokedexData_0853962E
 _080BC564: .4byte 0x0000FFFF
-	thumb_func_end sub_080BC010
+	thumb_func_end CreatePokedexList
 
 	thumb_func_start PrintMonDexNumAndName
 PrintMonDexNumAndName: @ 0x080BC568
@@ -3970,7 +3970,7 @@ _080BCA7A:
 	beq _080BCAD4
 	movs r1, #0x60
 	movs r2, #0x50
-	bl sub_080BD26C
+	bl CreatePokedexMonSprite
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	ldr r3, _080BCB90
@@ -3994,7 +3994,7 @@ _080BCAD4:
 	beq _080BCB06
 	movs r1, #0x60
 	movs r2, #0x50
-	bl sub_080BD26C
+	bl CreatePokedexMonSprite
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	ldr r3, _080BCB90
@@ -4020,7 +4020,7 @@ _080BCB06:
 	beq _080BCB3C
 	movs r1, #0x60
 	movs r2, #0x50
-	bl sub_080BD26C
+	bl CreatePokedexMonSprite
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	ldr r3, _080BCB90
@@ -4078,8 +4078,8 @@ _080BCB9C: .4byte 0x0000062D
 _080BCBA0: .4byte 0x00000632
 	thumb_func_end CreateInitialPokemonSprites
 
-	thumb_func_start sub_080BCBA4
-sub_080BCBA4: @ 0x080BCBA4
+	thumb_func_start UpdateDexListScroll
+UpdateDexListScroll: @ 0x080BCBA4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4279,7 +4279,7 @@ _080BCD38:
 	bx r1
 	.align 2, 0
 _080BCD44: .4byte 0x0000062D
-	thumb_func_end sub_080BCBA4
+	thumb_func_end UpdateDexListScroll
 
 	thumb_func_start CreateNewPokemonSprite
 CreateNewPokemonSprite: @ 0x080BCD48
@@ -4318,7 +4318,7 @@ _080BCD78:
 	adds r0, r1, #0
 	movs r1, #0x60
 	movs r2, #0x50
-	bl sub_080BD26C
+	bl CreatePokedexMonSprite
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	ldr r3, _080BCDC8
@@ -4364,7 +4364,7 @@ _080BCDD8:
 	adds r0, r1, #0
 	movs r1, #0x60
 	movs r2, #0x50
-	bl sub_080BD26C
+	bl CreatePokedexMonSprite
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	ldr r3, _080BCE28
@@ -4404,8 +4404,8 @@ _080BCE34:
 	.align 2, 0
 	thumb_func_end CreateNewPokemonSprite
 
-	thumb_func_start sub_080BCE3C
-sub_080BCE3C: @ 0x080BCE3C
+	thumb_func_start TryDoPokedexScroll
+TryDoPokedexScroll: @ 0x080BCE3C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4438,7 +4438,7 @@ sub_080BCE3C: @ 0x080BCE3C
 	movs r0, #1
 	adds r1, r7, #0
 	movs r2, #0
-	bl sub_080C0364
+	bl GetNextPosition
 	adds r7, r0, #0
 	movs r0, #1
 	adds r1, r7, #0
@@ -4470,7 +4470,7 @@ _080BCE9C:
 	movs r0, #0
 	adds r1, r7, #0
 	movs r2, #0
-	bl sub_080C0364
+	bl GetNextPosition
 	adds r7, r0, #0
 	movs r0, #2
 	adds r1, r7, #0
@@ -4508,7 +4508,7 @@ _080BCEFE:
 	movs r0, #1
 	adds r1, r7, #0
 	movs r2, #0
-	bl sub_080C0364
+	bl GetNextPosition
 	adds r7, r0, #0
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -4523,7 +4523,7 @@ _080BCEFE:
 	ldrb r2, [r1]
 	adds r0, r0, r2
 	strb r0, [r1]
-	bl sub_080BD1E0
+	bl ClearMonSprites
 	adds r0, r7, #0
 	movs r1, #0xe
 	bl CreateInitialPokemonSprites
@@ -4562,7 +4562,7 @@ _080BCF72:
 	movs r0, #0
 	adds r1, r7, #0
 	movs r2, #0
-	bl sub_080C0364
+	bl GetNextPosition
 	adds r7, r0, #0
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -4577,7 +4577,7 @@ _080BCF72:
 	ldrb r3, [r1]
 	adds r0, r0, r3
 	strb r0, [r1]
-	bl sub_080BD1E0
+	bl ClearMonSprites
 	adds r0, r7, #0
 	movs r1, #0xe
 	bl CreateInitialPokemonSprites
@@ -4641,7 +4641,7 @@ _080BCFDC:
 	ldrb r1, [r4]
 	add r2, r8
 	ldrb r2, [r2]
-	bl sub_080BCBA4
+	bl UpdateDexListScroll
 	ldr r0, [r6]
 	mov r2, sb
 	adds r1, r0, r2
@@ -4667,10 +4667,10 @@ _080BD060: .4byte 0x0000062E
 _080BD064: .4byte 0x00000636
 _080BD068: .4byte 0x00000634
 _080BD06C: .4byte 0x0000062F
-	thumb_func_end sub_080BCE3C
+	thumb_func_end TryDoPokedexScroll
 
-	thumb_func_start sub_080BD070
-sub_080BD070: @ 0x080BD070
+	thumb_func_start UpdateSelectedMonSpriteId
+UpdateSelectedMonSpriteId: @ 0x080BD070
 	push {r4, r5, r6, r7, lr}
 	movs r4, #0
 	ldr r0, _080BD0BC
@@ -4717,10 +4717,10 @@ _080BD0C0: .4byte 0x020205AC
 _080BD0C4: .4byte 0x0000FFFF
 _080BD0C8: .4byte 0x0000061E
 _080BD0CC: .4byte 0x00000626
-	thumb_func_end sub_080BD070
+	thumb_func_end UpdateSelectedMonSpriteId
 
-	thumb_func_start sub_080BD0D0
-sub_080BD0D0: @ 0x080BD0D0
+	thumb_func_start TryDoInfoScreenScroll
+TryDoInfoScreenScroll: @ 0x080BD0D0
 	push {r4, r5, r6, lr}
 	ldr r3, _080BD130
 	ldr r0, [r3]
@@ -4748,7 +4748,7 @@ _080BD0F0:
 	movs r0, #1
 	adds r1, r2, #0
 	movs r2, #0
-	bl sub_080C0364
+	bl GetNextPosition
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
 	ldr r0, [r5]
@@ -4815,7 +4815,7 @@ _080BD176:
 	movs r0, #0
 	adds r1, r2, #0
 	movs r2, #0
-	bl sub_080C0364
+	bl GetNextPosition
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
 	ldr r1, [r6]
@@ -4858,10 +4858,10 @@ _080BD1DA:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080BD0D0
+	thumb_func_end TryDoInfoScreenScroll
 
-	thumb_func_start sub_080BD1E0
-sub_080BD1E0: @ 0x080BD1E0
+	thumb_func_start ClearMonSprites
+ClearMonSprites: @ 0x080BD1E0
 	push {r4, r5, r6, r7, lr}
 	movs r5, #0
 	ldr r6, _080BD220
@@ -4898,7 +4898,7 @@ _080BD20C:
 _080BD220: .4byte 0x020397EC
 _080BD224: .4byte 0x0000FFFF
 _080BD228: .4byte 0x0000061E
-	thumb_func_end sub_080BD1E0
+	thumb_func_end ClearMonSprites
 
 	thumb_func_start GetPokemonSpriteToDisplay
 GetPokemonSpriteToDisplay: @ 0x080BD22C
@@ -4938,8 +4938,8 @@ _080BD266:
 	.align 2, 0
 	thumb_func_end GetPokemonSpriteToDisplay
 
-	thumb_func_start sub_080BD26C
-sub_080BD26C: @ 0x080BD26C
+	thumb_func_start CreatePokedexMonSprite
+CreatePokedexMonSprite: @ 0x080BD26C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5025,7 +5025,7 @@ _080BD30C:
 	bx r1
 	.align 2, 0
 _080BD318: .4byte 0x0000FFFF
-	thumb_func_end sub_080BD26C
+	thumb_func_end CreatePokedexMonSprite
 
 	thumb_func_start CreateInterfaceSprites
 CreateInterfaceSprites: @ 0x080BD31C
@@ -6050,14 +6050,14 @@ _080BDBCC:
 _080BDBE4: .4byte gPokedexData_08539BA4
 	thumb_func_end CreateInterfaceSprites
 
-	thumb_func_start nullsub_38
-nullsub_38: @ 0x080BDBE8
+	thumb_func_start SpriteCB_EndMoveMonForInfoScreen
+SpriteCB_EndMoveMonForInfoScreen: @ 0x080BDBE8
 	bx lr
 	.align 2, 0
-	thumb_func_end nullsub_38
+	thumb_func_end SpriteCB_EndMoveMonForInfoScreen
 
-	thumb_func_start sub_080BDBEC
-sub_080BDBEC: @ 0x080BDBEC
+	thumb_func_start SpriteCB_SeenOwnInfo
+SpriteCB_SeenOwnInfo: @ 0x080BDBEC
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, _080BDC08
@@ -6075,10 +6075,10 @@ _080BDC04:
 	.align 2, 0
 _080BDC08: .4byte 0x020397EC
 _080BDC0C: .4byte 0x0000064A
-	thumb_func_end sub_080BDBEC
+	thumb_func_end SpriteCB_SeenOwnInfo
 
-	thumb_func_start sub_080BDC10
-sub_080BDC10: @ 0x080BDC10
+	thumb_func_start SpriteCB_MoveMonForInfoScreen
+SpriteCB_MoveMonForInfoScreen: @ 0x080BDC10
 	push {lr}
 	adds r2, r0, #0
 	ldrb r1, [r2, #5]
@@ -6140,10 +6140,10 @@ _080BDC78:
 	bx r0
 	.align 2, 0
 _080BDC7C: .4byte 0x080BDBE9
-	thumb_func_end sub_080BDC10
+	thumb_func_end SpriteCB_MoveMonForInfoScreen
 
-	thumb_func_start sub_080BDC80
-sub_080BDC80: @ 0x080BDC80
+	thumb_func_start SpriteCB_PokedexListMonSprite
+SpriteCB_PokedexListMonSprite: @ 0x080BDC80
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -6287,7 +6287,7 @@ _080BDD90:
 _080BDD98: .4byte 0x020397EC
 _080BDD9C: .4byte 0x0000061E
 _080BDDA0: .4byte 0x0000FFFF
-	thumb_func_end sub_080BDC80
+	thumb_func_end SpriteCB_PokedexListMonSprite
 
 	thumb_func_start SpriteCB_Scrollbar
 SpriteCB_Scrollbar: @ 0x080BDDA4
@@ -6331,8 +6331,8 @@ _080BDDF0: .4byte 0x0000060E
 _080BDDF4: .4byte 0x0000060C
 	thumb_func_end SpriteCB_Scrollbar
 
-	thumb_func_start sub_080BDDF8
-sub_080BDDF8: @ 0x080BDDF8
+	thumb_func_start SpriteCB_ScrollArrow
+SpriteCB_ScrollArrow: @ 0x080BDDF8
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	ldr r1, _080BDE18
@@ -6468,10 +6468,10 @@ _080BDEF0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080BDDF8
+	thumb_func_end SpriteCB_ScrollArrow
 
-	thumb_func_start sub_080BDEF8
-sub_080BDEF8: @ 0x080BDEF8
+	thumb_func_start SpriteCB_DexListInterfaceText
+SpriteCB_DexListInterfaceText: @ 0x080BDEF8
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, _080BDF18
@@ -6491,7 +6491,7 @@ _080BDF14:
 	.align 2, 0
 _080BDF18: .4byte 0x020397EC
 _080BDF1C: .4byte 0x0000064A
-	thumb_func_end sub_080BDEF8
+	thumb_func_end SpriteCB_DexListInterfaceText
 
 	thumb_func_start sub_080BDF20
 sub_080BDF20: @ 0x080BDF20
@@ -6913,7 +6913,7 @@ _080BE25E:
 	orrs r2, r0
 _080BE26E:
 	adds r0, r2, #0
-	bl sub_080BFF08
+	bl ResetOtherVideoRegisters
 	movs r2, #0x87
 	lsls r2, r2, #3
 	adds r0, r5, r2
@@ -6950,7 +6950,7 @@ _080BE294:
 	ldr r0, [r0]
 	ldrh r1, [r0]
 	movs r0, #1
-	bl sub_080C0288
+	bl DrawFootprint
 	movs r0, #1
 	movs r1, #2
 	bl CopyWindowToVram
@@ -6966,14 +6966,14 @@ _080BE2EC: .4byte 0x020397F4
 _080BE2F0: .4byte 0x03002360
 _080BE2F4:
 	movs r0, #0xd
-	bl sub_080BF598
+	bl LoadScreenSelectBarMain
 	ldr r4, _080BE324
 	ldr r0, [r4]
 	ldr r1, _080BE328
 	adds r0, r0, r1
 	ldrb r0, [r0]
 	movs r1, #0xd
-	bl sub_080BF5C8
+	bl HighlightScreenSelectBarItem
 	ldr r0, [r4]
 	ldr r2, _080BE32C
 	adds r0, r0, r2
@@ -7555,7 +7555,7 @@ _080BE7C8:
 	adds r0, r0, r4
 	ldrb r0, [r0]
 	movs r1, #0xd
-	bl sub_080BF5C8
+	bl HighlightScreenSelectBarItem
 	movs r0, #0x6d
 	bl PlaySE
 	b _080BE83E
@@ -7593,7 +7593,7 @@ _080BE81A:
 	adds r0, r0, r3
 	ldrb r0, [r0]
 	movs r1, #0xd
-	bl sub_080BF5C8
+	bl HighlightScreenSelectBarItem
 	movs r0, #0x6d
 	bl PlaySE
 _080BE83E:
@@ -7760,7 +7760,7 @@ _080BE94C:
 	bl SetVBlankCallback
 	movs r0, #0x80
 	lsls r0, r0, #2
-	bl sub_080BFF08
+	bl ResetOtherVideoRegisters
 	ldr r0, [r4]
 	ldr r1, _080BE9A0
 	adds r0, r0, r1
@@ -7777,10 +7777,10 @@ _080BE99C: .4byte 0x03005E14
 _080BE9A0: .4byte 0x0000064D
 _080BE9A4:
 	movs r0, #0xd
-	bl sub_080BF5B0
+	bl LoadScreenSelectBarSubmenu
 	movs r0, #0
 	movs r1, #0xd
-	bl sub_080BF638
+	bl HighlightSubmenuScreenSelectBarItem
 	ldr r0, _080BE9D8
 	ldr r0, [r0]
 	ldr r1, _080BE9DC
@@ -7979,7 +7979,7 @@ _080BEB3A:
 	bl SetVBlankCallback
 	movs r0, #0x80
 	lsls r0, r0, #2
-	bl sub_080BFF08
+	bl ResetOtherVideoRegisters
 	ldr r0, [r5]
 	ldr r1, _080BEB90
 	adds r0, r0, r1
@@ -8032,10 +8032,10 @@ _080BEBDC: .4byte gPokedexCryScreen_Tilemap
 _080BEBE0: .4byte 0x03002360
 _080BEBE4:
 	movs r0, #0xd
-	bl sub_080BF5B0
+	bl LoadScreenSelectBarSubmenu
 	movs r0, #1
 	movs r1, #0xd
-	bl sub_080BF638
+	bl HighlightSubmenuScreenSelectBarItem
 	ldr r0, _080BEC08
 	ldr r0, [r0]
 	ldr r4, _080BEC0C
@@ -8657,7 +8657,7 @@ _080BF12A:
 	bl SetVBlankCallback
 	movs r0, #0x80
 	lsls r0, r0, #2
-	bl sub_080BFF08
+	bl ResetOtherVideoRegisters
 	ldr r0, [r4]
 	ldr r2, _080BF170
 	adds r0, r0, r2
@@ -8700,10 +8700,10 @@ _080BF1A4: .4byte gPokedexMenu_Gfx
 _080BF1A8: .4byte gPokedexSizeScreen_Tilemap
 _080BF1AC:
 	movs r0, #0xd
-	bl sub_080BF5B0
+	bl LoadScreenSelectBarSubmenu
 	movs r0, #2
 	movs r1, #0xd
-	bl sub_080BF638
+	bl HighlightSubmenuScreenSelectBarItem
 	ldr r0, _080BF1D0
 	ldr r0, [r0]
 	ldr r1, _080BF1D4
@@ -9154,8 +9154,8 @@ _080BF58C:
 _080BF594: .4byte 0x080BEAD5
 	thumb_func_end sub_080BF534
 
-	thumb_func_start sub_080BF598
-sub_080BF598: @ 0x080BF598
+	thumb_func_start LoadScreenSelectBarMain
+LoadScreenSelectBarMain: @ 0x080BF598
 	push {lr}
 	ldr r1, _080BF5AC
 	movs r0, #1
@@ -9166,10 +9166,10 @@ sub_080BF598: @ 0x080BF598
 	bx r0
 	.align 2, 0
 _080BF5AC: .4byte gPokedexScreenSelectBarMain_Tilemap
-	thumb_func_end sub_080BF598
+	thumb_func_end LoadScreenSelectBarMain
 
-	thumb_func_start sub_080BF5B0
-sub_080BF5B0: @ 0x080BF5B0
+	thumb_func_start LoadScreenSelectBarSubmenu
+LoadScreenSelectBarSubmenu: @ 0x080BF5B0
 	push {lr}
 	ldr r1, _080BF5C4
 	movs r0, #1
@@ -9180,10 +9180,10 @@ sub_080BF5B0: @ 0x080BF5B0
 	bx r0
 	.align 2, 0
 _080BF5C4: .4byte gPokedexScreenSelectBarSubmenu_Tilemap
-	thumb_func_end sub_080BF5B0
+	thumb_func_end LoadScreenSelectBarSubmenu
 
-	thumb_func_start sub_080BF5C8
-sub_080BF5C8: @ 0x080BF5C8
+	thumb_func_start HighlightScreenSelectBarItem
+HighlightScreenSelectBarItem: @ 0x080BF5C8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -9241,10 +9241,10 @@ _080BF5FA:
 	bx r0
 	.align 2, 0
 _080BF634: .4byte 0x00000FFF
-	thumb_func_end sub_080BF5C8
+	thumb_func_end HighlightScreenSelectBarItem
 
-	thumb_func_start sub_080BF638
-sub_080BF638: @ 0x080BF638
+	thumb_func_start HighlightSubmenuScreenSelectBarItem
+HighlightSubmenuScreenSelectBarItem: @ 0x080BF638
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -9307,7 +9307,7 @@ _080BF670:
 	bx r0
 	.align 2, 0
 _080BF6AC: .4byte 0x00000FFF
-	thumb_func_end sub_080BF638
+	thumb_func_end HighlightSubmenuScreenSelectBarItem
 
 	thumb_func_start CreateDexDisplayMonDataTask
 CreateDexDisplayMonDataTask: @ 0x080BF6B0
@@ -9394,7 +9394,7 @@ _080BF74E:
 	bl SetVBlankCallback
 	movs r0, #0x80
 	lsls r0, r0, #1
-	bl sub_080BFF08
+	bl ResetOtherVideoRegisters
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
 	ldr r1, _080BF7BC
@@ -9459,7 +9459,7 @@ _080BF7C8:
 	adds r4, r4, r0
 	ldrh r1, [r4, #0xa]
 	movs r0, #1
-	bl sub_080C0288
+	bl DrawFootprint
 	movs r0, #1
 	movs r1, #2
 	bl CopyWindowToVram
@@ -10215,8 +10215,8 @@ _080BFDE4:
 	bx r1
 	thumb_func_end GetHoennPokedexCount
 
-	thumb_func_start sub_080BFDF4
-sub_080BFDF4: @ 0x080BFDF4
+	thumb_func_start GetKantoPokedexCount
+GetKantoPokedexCount: @ 0x080BFDF4
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -10257,7 +10257,7 @@ _080BFE2C:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080BFDF4
+	thumb_func_end GetKantoPokedexCount
 
 	thumb_func_start HasAllHoennMons
 HasAllHoennMons: @ 0x080BFE3C
@@ -10290,8 +10290,8 @@ _080BFE68:
 	.align 2, 0
 	thumb_func_end HasAllHoennMons
 
-	thumb_func_start sub_080BFE70
-sub_080BFE70: @ 0x080BFE70
+	thumb_func_start HasAllKantoMons
+HasAllKantoMons: @ 0x080BFE70
 	push {r4, lr}
 	movs r0, #0
 _080BFE74:
@@ -10316,7 +10316,7 @@ _080BFE94:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080BFE70
+	thumb_func_end HasAllKantoMons
 
 	thumb_func_start HasAllMons
 HasAllMons: @ 0x080BFE9C
@@ -10378,8 +10378,8 @@ _080BFF00:
 	.align 2, 0
 	thumb_func_end HasAllMons
 
-	thumb_func_start sub_080BFF08
-sub_080BFF08: @ 0x080BFF08
+	thumb_func_start ResetOtherVideoRegisters
+ResetOtherVideoRegisters: @ 0x080BFF08
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -10474,7 +10474,7 @@ _080BFFD6:
 	bx r0
 	.align 2, 0
 _080BFFDC: .4byte 0x030030BC
-	thumb_func_end sub_080BFF08
+	thumb_func_end ResetOtherVideoRegisters
 
 	thumb_func_start sub_080BFFE0
 sub_080BFFE0: @ 0x080BFFE0
@@ -10833,8 +10833,8 @@ _080C0230:
 	bx r0
 	thumb_func_end sub_080C01C8
 
-	thumb_func_start sub_080C0288
-sub_080C0288: @ 0x080C0288
+	thumb_func_start DrawFootprint
+DrawFootprint: @ 0x080C0288
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -10907,10 +10907,10 @@ _080C02DC:
 	bx r0
 	.align 2, 0
 _080C0314: .4byte 0x08543168
-	thumb_func_end sub_080C0288
+	thumb_func_end DrawFootprint
 
-	thumb_func_start sub_080C0318
-sub_080C0318: @ 0x080C0318
+	thumb_func_start RS_DrawFootprint
+RS_DrawFootprint: @ 0x080C0318
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsls r1, r1, #0x10
@@ -10945,10 +10945,10 @@ _080C0354: .4byte 0x06000232
 _080C0358: .4byte 0x06000234
 _080C035C: .4byte 0x06000272
 _080C0360: .4byte 0x06000274
-	thumb_func_end sub_080C0318
+	thumb_func_end RS_DrawFootprint
 
-	thumb_func_start sub_080C0364
-sub_080C0364: @ 0x080C0364
+	thumb_func_start GetNextPosition
+GetNextPosition: @ 0x080C0364
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -11005,10 +11005,10 @@ _080C03B8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080C0364
+	thumb_func_end GetNextPosition
 
-	thumb_func_start sub_080C03C0
-sub_080C03C0: @ 0x080C03C0
+	thumb_func_start GetPokedexMonPersonality
+GetPokedexMonPersonality: @ 0x080C03C0
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -11037,7 +11037,7 @@ _080C03EE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080C03C0
+	thumb_func_end GetPokedexMonPersonality
 
 	thumb_func_start CreateMonSpriteFromNationalDexNumber
 CreateMonSpriteFromNationalDexNumber: @ 0x080C03F4
@@ -11058,7 +11058,7 @@ CreateMonSpriteFromNationalDexNumber: @ 0x080C03F4
 	adds r1, r0, #0
 	adds r0, r1, #0
 	str r1, [sp, #0x10]
-	bl sub_080C03C0
+	bl GetPokedexMonPersonality
 	adds r2, r0, #0
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
@@ -11142,7 +11142,7 @@ sub_080C0488: @ 0x080C0488
 	lsls r5, r5, #0x18
 	lsrs r5, r5, #0x18
 	mov sl, r5
-	bl sub_080BC010
+	bl CreatePokedexList
 	movs r5, #0
 	movs r6, #0
 	ldr r4, _080C069C
@@ -11670,7 +11670,7 @@ _080C08A2:
 	movs r1, #2
 	strb r1, [r0]
 	movs r0, #0
-	bl sub_080BFF08
+	bl ResetOtherVideoRegisters
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
 	ldr r1, _080C0944

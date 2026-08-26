@@ -397,14 +397,14 @@ MatchCall_IsRematchable_Type4: @ 0x081D0EFC
 	bx lr
 	thumb_func_end MatchCall_IsRematchable_Type4
 
-	thumb_func_start sub_081D0F00
-sub_081D0F00: @ 0x081D0F00
+	thumb_func_start MatchCall_IsRematchable_Birch
+MatchCall_IsRematchable_Birch: @ 0x081D0F00
 	movs r0, #0
 	bx lr
-	thumb_func_end sub_081D0F00
+	thumb_func_end MatchCall_IsRematchable_Birch
 
-	thumb_func_start sub_081D0F04
-sub_081D0F04: @ 0x081D0F04
+	thumb_func_start MatchCall_HasCheckPage
+MatchCall_HasCheckPage: @ 0x081D0F04
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	cmp r5, #0x14
@@ -449,31 +449,31 @@ _081D0F50:
 	bx r1
 	.align 2, 0
 _081D0F58: .4byte gPokenavMatchCallDataData_085F7A94
-	thumb_func_end sub_081D0F04
+	thumb_func_end MatchCall_HasCheckPage
 
-	thumb_func_start sub_081D0F5C
-sub_081D0F5C: @ 0x081D0F5C
+	thumb_func_start MatchCall_HasCheckPage_NPC
+MatchCall_HasCheckPage_NPC: @ 0x081D0F5C
 	movs r0, #0
 	bx lr
-	thumb_func_end sub_081D0F5C
+	thumb_func_end MatchCall_HasCheckPage_NPC
 
-	thumb_func_start sub_081D0F60
-sub_081D0F60: @ 0x081D0F60
+	thumb_func_start MatchCall_HasCheckPage_Trainer
+MatchCall_HasCheckPage_Trainer: @ 0x081D0F60
 	movs r0, #1
 	bx lr
-	thumb_func_end sub_081D0F60
+	thumb_func_end MatchCall_HasCheckPage_Trainer
 
-	thumb_func_start sub_081D0F64
-sub_081D0F64: @ 0x081D0F64
+	thumb_func_start MatchCall_HasCheckPage_Wally
+MatchCall_HasCheckPage_Wally: @ 0x081D0F64
 	movs r0, #1
 	bx lr
-	thumb_func_end sub_081D0F64
+	thumb_func_end MatchCall_HasCheckPage_Wally
 
-	thumb_func_start sub_081D0F68
-sub_081D0F68: @ 0x081D0F68
+	thumb_func_start MatchCall_HasCheckPage_Rival
+MatchCall_HasCheckPage_Rival: @ 0x081D0F68
 	movs r0, #0
 	bx lr
-	thumb_func_end sub_081D0F68
+	thumb_func_end MatchCall_HasCheckPage_Rival
 
 	thumb_func_start MatchCall_IsRematchable_Type0
 MatchCall_IsRematchable_Type0: @ 0x081D0F6C
@@ -1017,8 +1017,8 @@ _081D12F0:
 	bx r1
 	thumb_func_end sub_081D12CC
 
-	thumb_func_start sub_081D12F4
-sub_081D12F4: @ 0x081D12F4
+	thumb_func_start MatchCall_HasRematchId
+MatchCall_HasRematchId: @ 0x081D12F4
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -1041,7 +1041,7 @@ _081D1314:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081D12F4
+	thumb_func_end MatchCall_HasRematchId
 
 	thumb_func_start SetMatchCallRegisteredFlag
 SetMatchCallRegisteredFlag: @ 0x081D131C

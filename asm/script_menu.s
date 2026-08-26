@@ -243,7 +243,7 @@ DrawMultichoiceMenu: @ 0x080E13FC
 	adds r0, r4, #0
 	movs r1, #1
 	movs r3, #2
-	bl sub_081988CC
+	bl PrintMenuActionTextsWithSpacing
 	str r5, [sp]
 	str r6, [sp, #4]
 	mov r2, r8
@@ -252,7 +252,7 @@ DrawMultichoiceMenu: @ 0x080E13FC
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	movs r0, #0
 	bl schedule_bg_copy_tilemap_to_vram
 	mov r0, sl
@@ -341,7 +341,7 @@ _080E153E:
 	strh r1, [r0, #0x14]
 	strh r4, [r0, #0x16]
 	adds r0, r4, #0
-	bl sub_080E1F88
+	bl DrawLinkServicesMultichoiceMenu
 	pop {r3, r4}
 	mov r8, r3
 	mov sb, r4
@@ -398,7 +398,7 @@ _080E15B2:
 	cmp r0, #0
 	beq _080E15C8
 	ldrb r0, [r5, #0xe]
-	bl sub_080E1F88
+	bl DrawLinkServicesMultichoiceMenu
 _080E15C8:
 	lsls r0, r4, #0x18
 	asrs r1, r0, #0x18
@@ -644,7 +644,7 @@ sp106_CreateStartMenu: @ 0x080E16E0
 	movs r1, #1
 	movs r2, #8
 	movs r3, #2
-	bl sub_08198DA4
+	bl PrintMenuActionGridText
 	ldrb r0, [r5, #0x14]
 	str r4, [sp]
 	str r7, [sp, #4]
@@ -913,7 +913,7 @@ _080E19B2:
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	adds r0, r6, #0
 	movs r1, #3
 	bl CopyWindowToVram
@@ -940,7 +940,7 @@ ScriptMenu_DisplayPCStartupPrompt: @ 0x080E1A0C
 	sub sp, #0x10
 	movs r0, #0
 	movs r1, #1
-	bl sub_08197650
+	bl LoadMessageBoxAndFrameGfx
 	ldr r2, _080E1A3C
 	movs r0, #0
 	str r0, [sp]
@@ -1330,7 +1330,7 @@ _080E1D1C:
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	adds r0, r6, #0
 	movs r1, #3
 	bl CopyWindowToVram
@@ -1637,8 +1637,8 @@ ClearToTransparentAndRemoveWindow: @ 0x080E1F6C
 	bx r0
 	thumb_func_end ClearToTransparentAndRemoveWindow
 
-	thumb_func_start sub_080E1F88
-sub_080E1F88: @ 0x080E1F88
+	thumb_func_start DrawLinkServicesMultichoiceMenu
+DrawLinkServicesMultichoiceMenu: @ 0x080E1F88
 	push {r4, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -1747,7 +1747,7 @@ _080E2064:
 	bx r0
 	.align 2, 0
 _080E206C: .4byte 0x08564680
-	thumb_func_end sub_080E1F88
+	thumb_func_end DrawLinkServicesMultichoiceMenu
 
 	thumb_func_start convert_pixel_width_to_tile_width
 convert_pixel_width_to_tile_width: @ 0x080E2070
@@ -1900,7 +1900,7 @@ CreateStartMenu: @ 0x080E20A0
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	movs r0, #0
 	movs r1, #8
 	adds r2, r4, #0

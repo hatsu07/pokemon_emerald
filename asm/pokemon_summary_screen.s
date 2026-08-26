@@ -228,7 +228,7 @@ FreeSummaryScreen: @ 0x081BF430
 SummaryScreen_LoadingCB2: @ 0x081BF444
 	push {lr}
 _081BF446:
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -238,7 +238,7 @@ _081BF446:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	beq _081BF46A
-	bl sub_081221B8
+	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -1188,11 +1188,11 @@ sub_081BFC7C: @ 0x081BFC7C
 	bls _081BFCB0
 	movs r0, #0
 	movs r1, #0xff
-	bl sub_081C16D8
+	bl PositionPowerAccSlidingWindow
 	movs r0, #0
 	movs r1, #0xff
 	movs r2, #0
-	bl sub_081C1830
+	bl PositionAppealJamSlidingWindow
 	b _081BFD0C
 	.align 2, 0
 _081BFCA8: .4byte 0x0203CBE8
@@ -1212,13 +1212,13 @@ _081BFCB0:
 	adds r0, r0, r5
 	movs r1, #3
 	movs r2, #0
-	bl sub_081C1AC8
+	bl TilemapFiveMovesDisplay
 	ldr r0, [r6]
 	ldr r4, _081BFD2C
 	adds r0, r0, r4
 	movs r1, #1
 	movs r2, #0
-	bl sub_081C1AC8
+	bl TilemapFiveMovesDisplay
 	ldr r1, [r6]
 	adds r1, r1, r4
 	movs r0, #1
@@ -1246,7 +1246,7 @@ _081BFD0C:
 	bne _081BFD34
 	movs r0, #0
 	movs r1, #0xff
-	bl sub_081C19A8
+	bl PositionStatusSlidingWindow
 	b _081BFD4A
 	.align 2, 0
 _081BFD24: .4byte 0x000040C6
@@ -1326,7 +1326,7 @@ CloseSummaryScreen: @ 0x081BFDB8
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -1385,7 +1385,7 @@ HandleInput: @ 0x081BFE44
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -1480,7 +1480,7 @@ _081BFF0C:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r4, #0
-	bl sub_081C077C
+	bl SwitchToMoveSelection
 	b _081BFF32
 _081BFF1A:
 	movs r0, #2
@@ -1552,7 +1552,7 @@ _081BFF90:
 	adds r2, r2, r3
 	ldrb r2, [r2]
 	adds r3, r4, #0
-	bl sub_080D19EC
+	bl AdvanceStorageMonIndex
 	b _081BFFCA
 	.align 2, 0
 _081BFFA8: .4byte 0x000040BE
@@ -1564,12 +1564,12 @@ _081BFFAC:
 	bne _081BFFC2
 	lsls r0, r5, #0x18
 	asrs r0, r0, #0x18
-	bl sub_081C02E8
+	bl AdvanceMultiBattleMonIndex
 	b _081BFFCA
 _081BFFC2:
 	lsls r0, r4, #0x18
 	asrs r0, r0, #0x18
-	bl sub_081C022C
+	bl AdvanceMonIndex
 _081BFFCA:
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1596,7 +1596,7 @@ _081BFFCA:
 	bl schedule_bg_copy_tilemap_to_vram
 	movs r0, #0
 	movs r1, #2
-	bl sub_081C19A8
+	bl PositionStatusSlidingWindow
 _081C0008:
 	ldr r0, [r5]
 	ldr r1, _081C002C
@@ -1622,8 +1622,8 @@ _081C0030: .4byte 0x03005B60
 _081C0034: .4byte 0x081C0039
 	thumb_func_end ChangeSummaryPokemon
 
-	thumb_func_start sub_081C0038
-sub_081C0038: @ 0x081C0038
+	thumb_func_start Task_ChangeSummaryMon
+Task_ChangeSummaryMon: @ 0x081C0038
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1743,7 +1743,7 @@ _081C0134:
 	movs r1, #2
 	rsbs r1, r1, #0
 	movs r0, #0xa
-	bl sub_081C19A8
+	bl PositionStatusSlidingWindow
 _081C014A:
 	ldr r0, [r4]
 	adds r0, #0xc
@@ -1821,7 +1821,7 @@ _081C01E4: .4byte 0x020205AC
 _081C01E8: .4byte 0x0203CBE8
 _081C01EC: .4byte 0x000040D3
 _081C01F0:
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081C0226
@@ -1849,10 +1849,10 @@ _081C0226:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081C0038
+	thumb_func_end Task_ChangeSummaryMon
 
-	thumb_func_start sub_081C022C
-sub_081C022C: @ 0x081C022C
+	thumb_func_start AdvanceMonIndex
+AdvanceMonIndex: @ 0x081C022C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1947,10 +1947,10 @@ _081C02E2:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081C022C
+	thumb_func_end AdvanceMonIndex
 
-	thumb_func_start sub_081C02E8
-sub_081C02E8: @ 0x081C02E8
+	thumb_func_start AdvanceMultiBattleMonIndex
+AdvanceMultiBattleMonIndex: @ 0x081C02E8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2010,7 +2010,7 @@ _081C0336:
 	movs r0, #0x64
 	muls r0, r4, r0
 	add r0, r8
-	bl sub_081C0384
+	bl IsValidToViewInMulti
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -2031,10 +2031,10 @@ _081C0378:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C02E8
+	thumb_func_end AdvanceMultiBattleMonIndex
 
-	thumb_func_start sub_081C0384
-sub_081C0384: @ 0x081C0384
+	thumb_func_start IsValidToViewInMulti
+IsValidToViewInMulti: @ 0x081C0384
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0xb
@@ -2065,7 +2065,7 @@ _081C03BA:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081C0384
+	thumb_func_end IsValidToViewInMulti
 
 	thumb_func_start ChangePage
 ChangePage: @ 0x081C03C0
@@ -2515,8 +2515,8 @@ _081C0774: .4byte 0x0203CBE8
 _081C0778: .4byte 0x000040C0
 	thumb_func_end CheckExperienceProgressBar
 
-	thumb_func_start sub_081C077C
-sub_081C077C: @ 0x081C077C
+	thumb_func_start SwitchToMoveSelection
+SwitchToMoveSelection: @ 0x081C077C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2559,11 +2559,11 @@ _081C07CA:
 	rsbs r4, r4, #0
 	movs r0, #9
 	adds r1, r4, #0
-	bl sub_081C16D8
+	bl PositionPowerAccSlidingWindow
 	movs r0, #9
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl sub_081C1830
+	bl PositionAppealJamSlidingWindow
 	ldr r0, [r5]
 	ldr r1, _081C0864
 	adds r0, r0, r1
@@ -2580,13 +2580,13 @@ _081C07F8:
 	adds r0, r0, r1
 	movs r1, #3
 	movs r2, #0
-	bl sub_081C1AC8
+	bl TilemapFiveMovesDisplay
 	ldr r0, [r5]
 	ldr r1, _081C086C
 	adds r0, r0, r1
 	movs r1, #1
 	movs r2, #0
-	bl sub_081C1AC8
+	bl TilemapFiveMovesDisplay
 	mov r0, r8
 	bl PrintMoveDetails
 	bl PrintNewMoveDetailsOrCancelText
@@ -2621,7 +2621,7 @@ _081C0868: .4byte 0x000020BC
 _081C086C: .4byte 0x000030BC
 _081C0870: .4byte 0x03005B60
 _081C0874: .4byte 0x081C0879
-	thumb_func_end sub_081C077C
+	thumb_func_end SwitchToMoveSelection
 
 	thumb_func_start HandleInput_MoveSelect
 HandleInput_MoveSelect: @ 0x081C0878
@@ -2634,7 +2634,7 @@ HandleInput_MoveSelect: @ 0x081C0878
 	lsls r0, r0, #3
 	ldr r1, _081C08BC
 	adds r4, r0, r1
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -2884,11 +2884,11 @@ _081C0A76:
 	rsbs r4, r4, #0
 	movs r0, #9
 	adds r1, r4, #0
-	bl sub_081C16D8
+	bl PositionPowerAccSlidingWindow
 	movs r0, #9
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_081C1830
+	bl PositionAppealJamSlidingWindow
 _081C0A92:
 	mov r1, r8
 	ldrb r0, [r1]
@@ -2913,11 +2913,11 @@ _081C0A92:
 	bl schedule_bg_copy_tilemap_to_vram
 	movs r0, #0
 	movs r1, #3
-	bl sub_081C16D8
+	bl PositionPowerAccSlidingWindow
 	movs r0, #0
 	movs r1, #3
 	movs r2, #0
-	bl sub_081C1830
+	bl PositionAppealJamSlidingWindow
 _081C0AD4:
 	mov r0, r8
 	strb r6, [r0]
@@ -2978,13 +2978,13 @@ sub_081C0B28: @ 0x081C0B28
 	adds r0, r0, r1
 	movs r1, #3
 	movs r2, #1
-	bl sub_081C1AC8
+	bl TilemapFiveMovesDisplay
 	ldr r0, [r4]
 	ldr r1, _081C0BC0
 	adds r0, r0, r1
 	movs r1, #1
 	movs r2, #1
-	bl sub_081C1AC8
+	bl TilemapFiveMovesDisplay
 	bl sub_081C3888
 	ldr r0, [r4]
 	ldr r1, _081C0BC4
@@ -2998,11 +2998,11 @@ sub_081C0B28: @ 0x081C0B28
 	bl ClearWindowTilemap
 	movs r0, #0
 	movs r1, #3
-	bl sub_081C16D8
+	bl PositionPowerAccSlidingWindow
 	movs r0, #0
 	movs r1, #3
 	movs r2, #0
-	bl sub_081C1830
+	bl PositionAppealJamSlidingWindow
 _081C0B92:
 	movs r0, #0
 	bl schedule_bg_copy_tilemap_to_vram
@@ -3075,7 +3075,7 @@ sub_081C0C18: @ 0x081C0C18
 	lsls r0, r0, #3
 	ldr r1, _081C0C5C
 	adds r4, r0, r1
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -3238,7 +3238,7 @@ _081C0D64:
 	ldrb r0, [r0]
 	adds r1, r1, r4
 	ldrb r1, [r1]
-	bl sub_081C3D8C
+	bl SwapMovesTypeSprites
 	ldr r0, [r5]
 	adds r4, r0, r4
 	ldrb r1, [r4]
@@ -3615,7 +3615,7 @@ HandleReplaceMoveInput: @ 0x081C1080
 	lsls r0, r0, #3
 	ldr r1, _081C10D4
 	adds r4, r0, r1
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -3822,11 +3822,11 @@ ShowHMMovesCantBeForgottenWindow: @ 0x081C1228
 	bl schedule_bg_copy_tilemap_to_vram
 	movs r0, #0
 	movs r1, #3
-	bl sub_081C16D8
+	bl PositionPowerAccSlidingWindow
 	movs r0, #0
 	movs r1, #3
 	movs r2, #0
-	bl sub_081C1830
+	bl PositionAppealJamSlidingWindow
 	bl PrintHMMovesCantBeForgotten
 	ldr r1, _081C126C
 	lsls r0, r4, #2
@@ -4039,11 +4039,11 @@ _081C1402:
 	rsbs r4, r4, #0
 	movs r0, #9
 	adds r1, r4, #0
-	bl sub_081C16D8
+	bl PositionPowerAccSlidingWindow
 	movs r0, #9
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_081C1830
+	bl PositionAppealJamSlidingWindow
 	b _081C14A8
 	.align 2, 0
 _081C1420: .4byte 0x0203CBE8
@@ -4094,11 +4094,11 @@ _081C146C:
 	rsbs r4, r4, #0
 	movs r0, #9
 	adds r1, r4, #0
-	bl sub_081C16D8
+	bl PositionPowerAccSlidingWindow
 	movs r0, #9
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_081C1830
+	bl PositionAppealJamSlidingWindow
 _081C149E:
 	mov r0, sb
 	subs r0, #8
@@ -4120,14 +4120,14 @@ _081C14C0: .4byte 0x000040C6
 _081C14C4: .4byte 0x081C1081
 	thumb_func_end HandleHMMovesCantBeForgottenInput
 
-	thumb_func_start sub_081C14C8
-sub_081C14C8: @ 0x081C14C8
+	thumb_func_start GetMoveSlotToReplace
+GetMoveSlotToReplace: @ 0x081C14C8
 	ldr r0, _081C14D0
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
 _081C14D0: .4byte 0x0203CBED
-	thumb_func_end sub_081C14C8
+	thumb_func_end GetMoveSlotToReplace
 
 	thumb_func_start DrawPagination
 DrawPagination: @ 0x081C14D4
@@ -4273,8 +4273,8 @@ _081C15AC:
 	.align 2, 0
 	thumb_func_end DrawPagination
 
-	thumb_func_start sub_081C15E4
-sub_081C15E4: @ 0x081C15E4
+	thumb_func_start CopyNColumnsToTilemap
+CopyNColumnsToTilemap: @ 0x081C15E4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4396,10 +4396,10 @@ _081C16BE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C15E4
+	thumb_func_end CopyNColumnsToTilemap
 
-	thumb_func_start sub_081C16D8
-sub_081C16D8: @ 0x081C16D8
+	thumb_func_start PositionPowerAccSlidingWindow
+PositionPowerAccSlidingWindow: @ 0x081C16D8
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -4427,7 +4427,7 @@ _081C16FA:
 	lsrs r2, r2, #0x18
 	adds r0, r3, #0
 	movs r3, #1
-	bl sub_081C15E4
+	bl CopyNColumnsToTilemap
 	b _081C1746
 	.align 2, 0
 _081C1710: .4byte gPokemonSummaryScreenData_085ED04C
@@ -4461,10 +4461,10 @@ _081C1746:
 	.align 2, 0
 _081C174C: .4byte 0x081C1755
 _081C1750: .4byte 0x03005B60
-	thumb_func_end sub_081C16D8
+	thumb_func_end PositionPowerAccSlidingWindow
 
-	thumb_func_start sub_081C1754
-sub_081C1754: @ 0x081C1754
+	thumb_func_start Task_SlidePowerAccWindow
+Task_SlidePowerAccWindow: @ 0x081C1754
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -4504,7 +4504,7 @@ _081C1794:
 	ldrb r2, [r4, #2]
 	adds r0, r7, #0
 	movs r3, #1
-	bl sub_081C15E4
+	bl CopyNColumnsToTilemap
 	movs r1, #2
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
@@ -4567,10 +4567,10 @@ _081C1814:
 	.align 2, 0
 _081C1828: .4byte 0x020205AC
 _081C182C: .4byte 0x000040D5
-	thumb_func_end sub_081C1754
+	thumb_func_end Task_SlidePowerAccWindow
 
-	thumb_func_start sub_081C1830
-sub_081C1830: @ 0x081C1830
+	thumb_func_start PositionAppealJamSlidingWindow
+PositionAppealJamSlidingWindow: @ 0x081C1830
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r7, r0, #0x10
@@ -4600,7 +4600,7 @@ _081C1856:
 	lsrs r2, r2, #0x18
 	adds r0, r3, #0
 	movs r3, #1
-	bl sub_081C15E4
+	bl CopyNColumnsToTilemap
 	b _081C18A4
 	.align 2, 0
 _081C186C: .4byte gPokemonSummaryScreenData_085ED058
@@ -4635,10 +4635,10 @@ _081C18A4:
 	.align 2, 0
 _081C18AC: .4byte 0x081C18B5
 _081C18B0: .4byte 0x03005B60
-	thumb_func_end sub_081C1830
+	thumb_func_end PositionAppealJamSlidingWindow
 
-	thumb_func_start sub_081C18B4
-sub_081C18B4: @ 0x081C18B4
+	thumb_func_start Task_SlideAppealJamWindow
+Task_SlideAppealJamWindow: @ 0x081C18B4
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -4678,7 +4678,7 @@ _081C18F4:
 	ldrb r2, [r4, #2]
 	adds r0, r7, #0
 	movs r3, #1
-	bl sub_081C15E4
+	bl CopyNColumnsToTilemap
 	movs r1, #2
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
@@ -4750,10 +4750,10 @@ _081C198C:
 	.align 2, 0
 _081C19A0: .4byte 0x020205AC
 _081C19A4: .4byte 0x000040D5
-	thumb_func_end sub_081C18B4
+	thumb_func_end Task_SlideAppealJamWindow
 
-	thumb_func_start sub_081C19A8
-sub_081C19A8: @ 0x081C19A8
+	thumb_func_start PositionStatusSlidingWindow
+PositionStatusSlidingWindow: @ 0x081C19A8
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -4781,13 +4781,13 @@ _081C19CA:
 	adds r0, r3, #0
 	adds r2, r4, #0
 	movs r3, #0
-	bl sub_081C15E4
+	bl CopyNColumnsToTilemap
 	ldr r0, _081C19F8
 	ldr r1, [r5]
 	adds r1, #0xbc
 	adds r2, r4, #0
 	movs r3, #0
-	bl sub_081C15E4
+	bl CopyNColumnsToTilemap
 	b _081C1A16
 	.align 2, 0
 _081C19F0: .4byte gPokemonSummaryScreenData_085ED034
@@ -4813,10 +4813,10 @@ _081C1A16:
 	.align 2, 0
 _081C1A1C: .4byte 0x081C1A25
 _081C1A20: .4byte 0x03005B60
-	thumb_func_end sub_081C19A8
+	thumb_func_end PositionStatusSlidingWindow
 
-	thumb_func_start sub_081C1A24
-sub_081C1A24: @ 0x081C1A24
+	thumb_func_start Task_SlideStatusWindow
+Task_SlideStatusWindow: @ 0x081C1A24
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -4855,13 +4855,13 @@ _081C1A64:
 	ldrb r2, [r5, #2]
 	adds r0, r7, #0
 	movs r3, #0
-	bl sub_081C15E4
+	bl CopyNColumnsToTilemap
 	ldr r0, _081C1AC4
 	ldr r1, [r4]
 	adds r1, #0xbc
 	ldrb r2, [r5, #2]
 	movs r3, #0
-	bl sub_081C15E4
+	bl CopyNColumnsToTilemap
 	movs r0, #3
 	bl schedule_bg_copy_tilemap_to_vram
 	movs r1, #2
@@ -4892,10 +4892,10 @@ _081C1AB4:
 _081C1ABC: .4byte gPokemonSummaryScreenData_085ED034
 _081C1AC0: .4byte 0x0203CBE8
 _081C1AC4: .4byte gPokemonSummaryScreenData_085ED040
-	thumb_func_end sub_081C1A24
+	thumb_func_end Task_SlideStatusWindow
 
-	thumb_func_start sub_081C1AC8
-sub_081C1AC8: @ 0x081C1AC8
+	thumb_func_start TilemapFiveMovesDisplay
+TilemapFiveMovesDisplay: @ 0x081C1AC8
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	lsls r2, r2, #0x18
@@ -4971,7 +4971,7 @@ _081C1B50:
 	bx r0
 	.align 2, 0
 _081C1B58: .4byte gPokemonSummaryScreenData_085ECFBC
-	thumb_func_end sub_081C1AC8
+	thumb_func_end TilemapFiveMovesDisplay
 
 	thumb_func_start DrawPokerusCuredSymbol
 DrawPokerusCuredSymbol: @ 0x081C1B5C
@@ -5035,7 +5035,7 @@ Summary_SetDexNumberColor: @ 0x081C1BC0
 	movs r1, #1
 	movs r2, #4
 	movs r3, #8
-	bl sub_081998C8
+	bl SetBgTilemapPalette
 	b _081C1BF4
 _081C1BE0:
 	movs r0, #8
@@ -5046,7 +5046,7 @@ _081C1BE0:
 	movs r1, #1
 	movs r2, #4
 	movs r3, #8
-	bl sub_081998C8
+	bl SetBgTilemapPalette
 _081C1BF4:
 	movs r0, #3
 	bl schedule_bg_copy_tilemap_to_vram
@@ -6725,7 +6725,7 @@ _081C2998:
 	bhi _081C29C4
 	adds r1, r0, #0
 	adds r0, r5, #0
-	bl sub_0812461C
+	bl GetMapNameHandleAquaHideout
 	movs r0, #4
 	adds r1, r5, #0
 	bl DynamicPlaceholderTextUtil_SetPlaceholderPtr
@@ -9197,8 +9197,8 @@ _081C3D84:
 _081C3D88: .4byte gContestMoves
 	thumb_func_end SetNewMoveTypeIcon
 
-	thumb_func_start sub_081C3D8C
-sub_081C3D8C: @ 0x081C3D8C
+	thumb_func_start SwapMovesTypeSprites
+SwapMovesTypeSprites: @ 0x081C3D8C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -9266,7 +9266,7 @@ sub_081C3D8C: @ 0x081C3D8C
 _081C3E0C: .4byte 0x0203CBE8
 _081C3E10: .4byte 0x000040D3
 _081C3E14: .4byte 0x020205AC
-	thumb_func_end sub_081C3D8C
+	thumb_func_end SwapMovesTypeSprites
 
 	thumb_func_start CreatePokemonSprite
 CreatePokemonSprite: @ 0x081C3E18
@@ -9305,7 +9305,7 @@ _081C3E44:
 	adds r0, r2, r1
 	ldrb r1, [r0]
 	movs r0, #3
-	bl sub_08068438
+	bl ShouldIgnoreDeoxysForm
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081C3E8C

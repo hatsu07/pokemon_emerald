@@ -475,11 +475,11 @@
 	.byte 0x53
 	.endm
 
-	.macro nullsub_54
+	.macro TryInitBattleTowerAwardManObjectEvent
 	.byte 0x54
 	.endm
 
-	.macro nullsub_55
+	.macro ShowGlassWorkshopMenu
 	.byte 0x55
 	.endm
 

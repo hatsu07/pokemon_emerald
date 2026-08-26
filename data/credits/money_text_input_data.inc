@@ -175,7 +175,7 @@ sNamingScreenAnims_PCIcon: @ 0x08565DD4
 
 	.globl sSpriteTemplate_PageSwapFrame
 sSpriteTemplate_PageSwapFrame: @ 0x08565DD8
-	rodata_sprite_template 0x0002, 0x0004, sNamingScreenOam_8x8, sNamingScreenAnims_Loop, 0, gDummySpriteAffineAnimTable, sub_080E3544
+	rodata_sprite_template 0x0002, 0x0004, sNamingScreenOam_8x8, sNamingScreenAnims_Loop, 0, gDummySpriteAffineAnimTable, SpriteCB_PageSwap
 
 	.globl sSpriteTemplate_PageSwapButton
 sSpriteTemplate_PageSwapButton: @ 0x08565DF0

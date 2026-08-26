@@ -61,7 +61,7 @@ _0810D6E0:
 	movs r0, #0
 	strh r0, [r4, #0xc]
 	adds r0, r5, #0
-	bl sub_080A7200
+	bl AnimTravelDiagonally
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -319,8 +319,8 @@ _0810D900: .4byte 0x08007141
 _0810D904: .4byte 0x0810D909
 	thumb_func_end AnimFistOrFootRandomPos
 
-	thumb_func_start sub_0810D908
-sub_0810D908: @ 0x0810D908
+	thumb_func_start AnimFistOrFootRandomPos_Step
+AnimFistOrFootRandomPos_Step: @ 0x0810D908
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrh r1, [r5, #0x2e]
@@ -363,7 +363,7 @@ _0810D954:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0810D908
+	thumb_func_end AnimFistOrFootRandomPos_Step
 
 	thumb_func_start AnimCrossChopHand
 AnimCrossChopHand: @ 0x0810D95C
@@ -411,8 +411,8 @@ _0810D9AC: .4byte 0x080A67B5
 _0810D9B0: .4byte 0x0810D9B5
 	thumb_func_end AnimCrossChopHand
 
-	thumb_func_start sub_0810D9B4
-sub_0810D9B4: @ 0x0810D9B4
+	thumb_func_start AnimCrossChopHand_Step
+AnimCrossChopHand_Step: @ 0x0810D9B4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldrh r0, [r5, #0x38]
@@ -451,7 +451,7 @@ _0810D9F4:
 	.align 2, 0
 _0810D9FC: .4byte 0x080A67B5
 _0810DA00: .4byte 0x080A34C5
-	thumb_func_end sub_0810D9B4
+	thumb_func_end AnimCrossChopHand_Step
 
 	thumb_func_start AnimSlidingKick
 AnimSlidingKick: @ 0x0810DA04
@@ -522,8 +522,8 @@ _0810DA88: .4byte 0x020380BE
 _0810DA8C: .4byte 0x0810DA91
 	thumb_func_end AnimSlidingKick
 
-	thumb_func_start sub_0810DA90
-sub_0810DA90: @ 0x0810DA90
+	thumb_func_start AnimSlidingKick_Step
+AnimSlidingKick_Step: @ 0x0810DA90
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimTranslateLinear
@@ -551,7 +551,7 @@ _0810DAC2:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0810DA90
+	thumb_func_end AnimSlidingKick_Step
 
 	thumb_func_start AnimSpinningKickOrPunch
 AnimSpinningKickOrPunch: @ 0x0810DAC8
@@ -1643,7 +1643,7 @@ sub_0810E30C: @ 0x0810E30C
 	cmp r0, #0
 	bne _0810E35E
 	movs r0, #0
-	bl sub_080A6674
+	bl UpdateAnimBg3ScreenSize
 	ldr r0, _0810E340
 	ldrh r0, [r0]
 	strh r0, [r4, #0x18]
@@ -1731,7 +1731,7 @@ _0810E3B0:
 	strh r5, [r7]
 	strh r5, [r3]
 	movs r0, #1
-	bl sub_080A6674
+	bl UpdateAnimBg3ScreenSize
 	adds r0, r6, #0
 	bl DestroyAnimVisualTask
 _0810E3E8:

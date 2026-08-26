@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x08595475: evolution_scene.s: sub_0813FEB4
+	@ pret/pokeemerald-jp direct xref for 0x08595475: evolution_scene.s: Task_UpdateBgPalette
 	.globl gEvolutionSceneData_08595475
 gEvolutionSceneData_08595475: @ 0x08595475
 	@ analyzed canonical ROM range 0x08595475-0x08595484

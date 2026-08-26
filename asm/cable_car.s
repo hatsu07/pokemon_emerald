@@ -89,7 +89,7 @@ _0814FCFC:
 	movs r0, #0
 	bl SetVBlankCallback
 	movs r0, #0
-	bl sub_08150B48
+	bl SetBgRegs
 	bl ScanlineEffect_Stop
 	movs r3, #0xc0
 	lsls r3, r3, #0x13
@@ -604,7 +604,7 @@ _0815016C:
 	movs r1, #1
 	bl FadeInNewBGM
 	movs r0, #1
-	bl sub_08150B48
+	bl SetBgRegs
 	ldr r1, _081501A0
 	movs r3, #0x87
 	lsls r3, r3, #3
@@ -698,7 +698,7 @@ CleanupCableCar: @ 0x08150234
 	movs r0, #3
 	bl HideBg
 	movs r0, #0
-	bl sub_08150B48
+	bl SetBgRegs
 	ldr r0, _08150394
 	strh r4, [r0]
 	movs r0, #0
@@ -855,8 +855,8 @@ _081503B8: .4byte 0x03005B0C
 _081503BC: .4byte 0x08085935
 	thumb_func_end CleanupCableCar
 
-	thumb_func_start sub_081503C0
-sub_081503C0: @ 0x081503C0
+	thumb_func_start Task_CableCar
+Task_CableCar: @ 0x081503C0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1045,10 +1045,10 @@ _0815051E:
 	bx r0
 	.align 2, 0
 _08150528: .4byte 0x08150235
-	thumb_func_end sub_081503C0
+	thumb_func_end Task_CableCar
 
-	thumb_func_start sub_0815052C
-sub_0815052C: @ 0x0815052C
+	thumb_func_start Task_AnimateBgGoingUp
+Task_AnimateBgGoingUp: @ 0x0815052C
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	ldr r6, _08150580
@@ -1187,10 +1187,10 @@ _08150622:
 _08150634: .4byte 0x00004108
 _08150638: .4byte 0x0000410C
 _0815063C: .4byte 0x02021B38
-	thumb_func_end sub_0815052C
+	thumb_func_end Task_AnimateBgGoingUp
 
-	thumb_func_start sub_08150640
-sub_08150640: @ 0x08150640
+	thumb_func_start Task_AnimateBgGoingDown
+Task_AnimateBgGoingDown: @ 0x08150640
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r7, _08150694
@@ -1390,7 +1390,7 @@ _081507C2:
 	.align 2, 0
 _081507D4: .4byte gWeatherPtr
 _081507D8: .4byte 0x000006FC
-	thumb_func_end sub_08150640
+	thumb_func_end Task_AnimateBgGoingDown
 
 	thumb_func_start CableCarVblankCallback
 CableCarVblankCallback: @ 0x081507DC
@@ -1434,14 +1434,14 @@ CableCarVblankCallback: @ 0x081507DC
 _0815083C: .4byte 0x0203A878
 	thumb_func_end CableCarVblankCallback
 
-	thumb_func_start nullsub_58
-nullsub_58: @ 0x08150840
+	thumb_func_start SpriteCB_Cable
+SpriteCB_Cable: @ 0x08150840
 	bx lr
 	.align 2, 0
-	thumb_func_end nullsub_58
+	thumb_func_end SpriteCB_Cable
 
-	thumb_func_start sub_08150844
-sub_08150844: @ 0x08150844
+	thumb_func_start SpriteCB_CableCar
+SpriteCB_CableCar: @ 0x08150844
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, _081508AC
@@ -1537,7 +1537,7 @@ _08150910:
 _08150918: .4byte 0x47800000
 _0815091C: .4byte 0x3E0F5C29
 _08150920: .4byte 0x3D89374C
-	thumb_func_end sub_08150844
+	thumb_func_end SpriteCB_CableCar
 
 	thumb_func_start sub_08150924
 sub_08150924: @ 0x08150924
@@ -1673,8 +1673,8 @@ _08150A3C:
 	.align 2, 0
 	thumb_func_end sub_08150924
 
-	thumb_func_start sub_08150A44
-sub_08150A44: @ 0x08150A44
+	thumb_func_start SpriteCB_HikerGoingUp
+SpriteCB_HikerGoingUp: @ 0x08150A44
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #0x2e
@@ -1750,10 +1750,10 @@ _08150ACA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08150A44
+	thumb_func_end SpriteCB_HikerGoingUp
 
-	thumb_func_start sub_08150AD0
-sub_08150AD0: @ 0x08150AD0
+	thumb_func_start SpriteCB_HikerGoingDown
+SpriteCB_HikerGoingDown: @ 0x08150AD0
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #0x2e
@@ -1819,10 +1819,10 @@ _08150B36:
 _08150B44:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08150AD0
+	thumb_func_end SpriteCB_HikerGoingDown
 
-	thumb_func_start sub_08150B48
-sub_08150B48: @ 0x08150B48
+	thumb_func_start SetBgRegs
+SetBgRegs: @ 0x08150B48
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2006,7 +2006,7 @@ _08150CF8:
 	bx r0
 	.align 2, 0
 _08150D00: .4byte 0x0203A878
-	thumb_func_end sub_08150B48
+	thumb_func_end SetBgRegs
 
 	thumb_func_start LoadCableCarSprites
 LoadCableCarSprites: @ 0x08150D04

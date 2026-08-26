@@ -265,8 +265,8 @@ _081563DC:
 	.align 2, 0
 	thumb_func_end ContestAI_DoAIProcessing
 
-	thumb_func_start sub_081563E8
-sub_081563E8: @ 0x081563E8
+	thumb_func_start GetContestantIdByTurn
+GetContestantIdByTurn: @ 0x081563E8
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -294,7 +294,7 @@ _0815640E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081563E8
+	thumb_func_end GetContestantIdByTurn
 
 	thumb_func_start ContestAICmd_score
 ContestAICmd_score: @ 0x08156418
@@ -3172,7 +3172,7 @@ ContestAICmd_get_condition: @ 0x081578C4
 	ldr r4, _08157900
 	ldr r0, [r4]
 	ldrb r0, [r0, #1]
-	bl sub_081563E8
+	bl GetContestantIdByTurn
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _08157904
@@ -3356,11 +3356,11 @@ ContestAICmd_get_used_combo_starter: @ 0x08157A18
 	ldr r5, _08157A68
 	ldr r0, [r5]
 	ldrb r0, [r0, #1]
-	bl sub_081563E8
+	bl GetContestantIdByTurn
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	adds r0, r4, #0
-	bl sub_080DD94C
+	bl IsContestantAllowedToCombo
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08157A54
@@ -3550,7 +3550,7 @@ ContestAICmd_check_can_participate: @ 0x08157B84
 	ldr r0, _08157BA8
 	ldr r0, [r0]
 	ldrb r0, [r0, #1]
-	bl sub_081563E8
+	bl GetContestantIdByTurn
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	bl Contest_IsMonsTurnDisabled
@@ -3669,7 +3669,7 @@ ContestAICmd_get_val_812A188: @ 0x08157C60
 	ldr r4, _08157C94
 	ldr r0, [r4]
 	ldrb r0, [r0, #1]
-	bl sub_081563E8
+	bl GetContestantIdByTurn
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _08157C98
@@ -3781,7 +3781,7 @@ ContestAICmd_get_points_diff: @ 0x08157D2C
 	ldr r4, _08157D70
 	ldr r0, [r4]
 	ldrb r0, [r0, #1]
-	bl sub_081563E8
+	bl GetContestantIdByTurn
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _08157D74
@@ -3980,7 +3980,7 @@ ContestAICmd_get_preliminary_points_diff: @ 0x08157E98
 	ldr r4, _08157ED0
 	ldr r0, [r4]
 	ldrb r0, [r0, #1]
-	bl sub_081563E8
+	bl GetContestantIdByTurn
 	lsls r0, r0, #0x18
 	ldr r1, _08157ED4
 	ldr r1, [r1]
@@ -4175,7 +4175,7 @@ ContestAICmd_get_used_moves_effect: @ 0x08157FFC
 	ldr r5, _08158038
 	ldr r0, [r5]
 	ldrb r0, [r0, #1]
-	bl sub_081563E8
+	bl GetContestantIdByTurn
 	lsls r0, r0, #0x18
 	ldr r3, [r5]
 	ldrb r2, [r3, #2]
@@ -4359,7 +4359,7 @@ ContestAICmd_get_used_moves_excitement: @ 0x08158154
 	ldr r5, _08158188
 	ldr r0, [r5]
 	ldrb r0, [r0, #1]
-	bl sub_081563E8
+	bl GetContestantIdByTurn
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r3, [r5]
@@ -4539,7 +4539,7 @@ ContestAICmd_get_used_moves_effect_type: @ 0x081582A0
 	ldr r5, _081582E4
 	ldr r0, [r5]
 	ldrb r0, [r0, #1]
-	bl sub_081563E8
+	bl GetContestantIdByTurn
 	lsls r0, r0, #0x18
 	ldr r3, [r5]
 	ldrb r2, [r3, #2]

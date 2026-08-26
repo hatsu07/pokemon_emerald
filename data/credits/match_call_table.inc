@@ -11,11 +11,11 @@ sText_PokenavCallEllipsis: @ 0x085D79EE
 	.4byte LoadMatchCallWindowGfx
 	.4byte MoveMatchCallWindowToVram
 	.4byte PrintMatchCallIntroEllipsis
-	.4byte sub_08195EB0
-	.4byte sub_08195ED8
-	.4byte sub_08195F30
-	.4byte sub_08195F90
-	.4byte sub_08195FF0
+	.4byte MatchCall_SlideWindowIn
+	.4byte MatchCall_PrintIntro
+	.4byte MatchCall_PrintMessage
+	.4byte MatchCall_SlideWindowOut
+	.4byte MatchCall_EndCall
 	@ pret/pokeemerald-jp direct xref for 0x085D7A14: match_call.s: LoadMatchCallWindowGfx
 	.globl gMatchCallData_085D7A14
 gMatchCallData_085D7A14: @ 0x085D7A14
@@ -101,7 +101,7 @@ gMatchCallPokedexRatingTextTable: @ 0x085D7AB0
 	.4byte gMatchCallPokedexRatingText_Level18
 	.4byte gMatchCallPokedexRatingText_Level19
 	.4byte gMatchCallPokedexRatingText_Level20
-	@ pret/pokeemerald-jp direct xref for 0x085D7B04: battle_pyramid_bag.s: sub_081C63F0; diploma.s: InitClearSaveDataScreenWindows; item_menu.s: SetupBagMenu_Textboxes; link.s: CB2_LinkError; menu.s: Menu_LoadStdPalAt, sub_08197680, sub_081976AC, sub_081976B4; menu_specialized.s: InitMoveR...
+	@ pret/pokeemerald-jp direct xref for 0x085D7B04: battle_pyramid_bag.s: InitPyramidBagWindows; diploma.s: InitClearSaveDataScreenWindows; item_menu.s: SetupBagMenu_Textboxes; link.s: CB2_LinkError; menu.s: Menu_LoadStdPalAt, Menu_LoadStdPal, Menu_GetStdPal, Menu_GetStdPalColor; menu_specialized.s: InitMoveR...
 	.globl gStandardMenuPalette
 gStandardMenuPalette: @ 0x085D7B04
 	@ analyzed canonical ROM range 0x085D7B04-0x085D7B23

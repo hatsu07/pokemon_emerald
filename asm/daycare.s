@@ -3254,7 +3254,7 @@ _08070D4C: .4byte 0x03005B60
 	thumb_func_start ChooseSendDaycareMon
 ChooseSendDaycareMon: @ 0x08070D50
 	push {lr}
-	bl sub_081B8FC8
+	bl ChooseMonForDaycare
 	ldr r1, _08070D60
 	ldr r0, _08070D64
 	str r0, [r1, #8]

@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x0856DCC8: item_use.s: sub_080FDD58, sub_080FE330
+	@ pret/pokeemerald-jp direct xref for 0x0856DCC8: item_use.s: Task_UseItemfinder, Task_StandingOnHiddenItem
 	.globl gItemUseFacingDirectionOrder
 gItemUseFacingDirectionOrder: @ 0x0856DCC8
 	@ analyzed canonical ROM range 0x0856DCC8-0x0856DCCB

@@ -361,7 +361,7 @@ sub_080B1EDC: @ 0x080B1EDC
 	cmp r0, #0xa
 	bne _080B1F06
 	movs r0, #2
-	bl sub_0800A09C
+	bl SendBlockRequest
 	adds r0, r4, #0
 	bl DestroyTask
 _080B1F06:
@@ -387,7 +387,7 @@ sub_080B1F10: @ 0x080B1F10
 	cmp r2, #0
 	bne _080B1F48
 	bl OpenLinkTimed
-	bl sub_0800A75C
+	bl ResetLinkPlayerCount
 	bl ResetLinkPlayers
 	ldr r0, _080B1F44
 	bl AddWindow
@@ -558,7 +558,7 @@ sub_080B2038: @ 0x080B2038
 	cmp r5, r0
 	blt _080B20C0
 	adds r0, r6, #0
-	bl sub_0800A5C8
+	bl SaveLinkPlayers
 	ldrh r0, [r7, #0xa]
 	bl sub_080B1CF8
 	ldr r0, _080B20D4
@@ -783,7 +783,7 @@ _080B2270:
 	ldr r1, _080B22D0
 	strb r0, [r1]
 	ldrb r0, [r4]
-	bl sub_0800A5C8
+	bl SaveLinkPlayers
 	ldr r4, _080B22D4
 	adds r0, r4, #0
 	bl TrainerCard_GenerateCardForPlayer
@@ -882,7 +882,7 @@ _080B2348:
 	ldr r1, _080B23B8
 	strb r0, [r1]
 	ldrb r0, [r4]
-	bl sub_0800A5C8
+	bl SaveLinkPlayers
 	ldr r4, _080B23BC
 	adds r0, r4, #0
 	bl TrainerCard_GenerateCardForPlayer
@@ -916,7 +916,7 @@ _080B2348:
 	ldr r1, _080B23CC
 	str r1, [r0]
 	movs r0, #2
-	bl sub_0800A09C
+	bl SendBlockRequest
 _080B23AA:
 	pop {r3}
 	mov r8, r3
@@ -1101,7 +1101,7 @@ sub_080B250C: @ 0x080B250C
 	beq _080B2578
 	bl GetBlockReceivedStatus
 	adds r4, r0, #0
-	bl sub_0800A56C
+	bl GetSavedLinkPlayerCountAsBitFlags
 	lsls r4, r4, #0x18
 	lsls r0, r0, #0x18
 	cmp r4, r0
@@ -1704,8 +1704,8 @@ sub_080B29CC: @ 0x080B29CC
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	bne _080B29F4
-	bl sub_0800A6DC
-	bl sub_08009AB0
+	bl CheckLinkPlayersMatchSaved
+	bl StartSendingKeysToLink
 	adds r0, r4, #0
 	bl DestroyTask
 _080B29F4:
@@ -1969,7 +1969,7 @@ _080B2C00: .4byte 0x02022684
 _080B2C04:
 	bl GetBlockReceivedStatus
 	adds r4, r0, #0
-	bl sub_0800A59C
+	bl GetLinkPlayerCountAsBitFlags
 	lsls r4, r4, #0x18
 	lsls r0, r0, #0x18
 	cmp r4, r0
@@ -2104,7 +2104,7 @@ _080B2D1C:
 	b _080B2D5A
 _080B2D22:
 	bl sub_0800A7F8
-	bl sub_08009C40
+	bl Link_AnyPartnersPlayingFRLG_JP
 	cmp r0, #0
 	beq _080B2D34
 	movs r0, #2
@@ -2273,8 +2273,8 @@ ExitLinkRoom: @ 0x080B2E78
 	.align 2, 0
 	thumb_func_end ExitLinkRoom
 
-	thumb_func_start sub_080B2E84
-sub_080B2E84: @ 0x080B2E84
+	thumb_func_start Task_EnterCableClubSeat
+Task_EnterCableClubSeat: @ 0x080B2E84
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2313,7 +2313,7 @@ _080B2EC8:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B2F28
-	bl sub_08086BEC
+	bl SetInCableClubSeat
 	ldr r0, _080B2EE4
 	ldrb r0, [r0]
 	bl SetLocalLinkPlayerId
@@ -2323,7 +2323,7 @@ _080B2EC8:
 	.align 2, 0
 _080B2EE4: .4byte 0x02037282
 _080B2EE8:
-	bl sub_08086B78
+	bl GetCableClubPartnersReady
 	cmp r0, #1
 	beq _080B2EFA
 	cmp r0, #1
@@ -2335,7 +2335,7 @@ _080B2EFA:
 	bl HideFieldMessageBox
 	movs r0, #0
 	strh r0, [r5, #8]
-	bl sub_08086C28
+	bl SetStartedCableClubActivity
 	adds r0, r4, #0
 	bl SwitchTaskToFollowupFunc
 	b _080B2F28
@@ -2344,9 +2344,9 @@ _080B2F0E:
 	strh r0, [r5, #8]
 	b _080B2F28
 _080B2F14:
-	bl sub_08086C00
+	bl SetLinkWaitingForScript
 	movs r0, #1
-	bl sub_081978F0
+	bl EraseFieldMessageBox
 	adds r0, r4, #0
 	bl DestroyTask
 	bl EnableBothScriptContexts
@@ -2355,10 +2355,10 @@ _080B2F28:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080B2E84
+	thumb_func_end Task_EnterCableClubSeat
 
-	thumb_func_start sub_080B2F30
-sub_080B2F30: @ 0x080B2F30
+	thumb_func_start CreateTask_EnterCableClubSeat
+CreateTask_EnterCableClubSeat: @ 0x080B2F30
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _080B2F54
@@ -2376,10 +2376,10 @@ sub_080B2F30: @ 0x080B2F30
 	bx r0
 	.align 2, 0
 _080B2F54: .4byte 0x080B2E85
-	thumb_func_end sub_080B2F30
+	thumb_func_end CreateTask_EnterCableClubSeat
 
-	thumb_func_start sub_080B2F58
-sub_080B2F58: @ 0x080B2F58
+	thumb_func_start Task_StartWiredTrade
+Task_StartWiredTrade: @ 0x080B2F58
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2452,10 +2452,10 @@ _080B2FE0:
 	.align 2, 0
 _080B2FE8: .4byte 0x030031C4
 _080B2FEC: .4byte 0x08076DB5
-	thumb_func_end sub_080B2F58
+	thumb_func_end Task_StartWiredTrade
 
-	thumb_func_start sub_080B2FF0
-sub_080B2FF0: @ 0x080B2FF0
+	thumb_func_start Task_StartWirelessTrade
+Task_StartWirelessTrade: @ 0x080B2FF0
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2517,7 +2517,7 @@ _080B3064:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B3078
-	bl sub_08013A80
+	bl CreateTask_CreateTradeMenu
 	adds r0, r5, #0
 	bl DestroyTask
 _080B3078:
@@ -2525,7 +2525,7 @@ _080B3078:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080B2FF0
+	thumb_func_end Task_StartWirelessTrade
 
 	thumb_func_start PlayerEnteredTradeSeat
 PlayerEnteredTradeSeat: @ 0x080B3080
@@ -2535,14 +2535,14 @@ PlayerEnteredTradeSeat: @ 0x080B3080
 	cmp r0, #0
 	beq _080B309C
 	ldr r0, _080B3098
-	bl sub_080B2F30
+	bl CreateTask_EnterCableClubSeat
 	b _080B30A2
 	.align 2, 0
 _080B3094: .4byte 0x0300319C
 _080B3098: .4byte 0x080B2FF1
 _080B309C:
 	ldr r0, _080B30A8
-	bl sub_080B2F30
+	bl CreateTask_EnterCableClubSeat
 _080B30A2:
 	pop {r0}
 	bx r0
@@ -2550,8 +2550,8 @@ _080B30A2:
 _080B30A8: .4byte 0x080B2F59
 	thumb_func_end PlayerEnteredTradeSeat
 
-	thumb_func_start sub_080B30AC
-sub_080B30AC: @ 0x080B30AC
+	thumb_func_start CreateTask_StartWiredTrade
+CreateTask_StartWiredTrade: @ 0x080B30AC
 	push {lr}
 	ldr r0, _080B30BC
 	movs r1, #0x50
@@ -2560,13 +2560,13 @@ sub_080B30AC: @ 0x080B30AC
 	bx r0
 	.align 2, 0
 _080B30BC: .4byte 0x080B2F59
-	thumb_func_end sub_080B30AC
+	thumb_func_end CreateTask_StartWiredTrade
 
-	thumb_func_start nullsub_37
-nullsub_37: @ 0x080B30C0
+	thumb_func_start Script_StartWiredTrade
+Script_StartWiredTrade: @ 0x080B30C0
 	bx lr
 	.align 2, 0
-	thumb_func_end nullsub_37
+	thumb_func_end Script_StartWiredTrade
 
 	thumb_func_start ColosseumPlayerSpotTriggered
 ColosseumPlayerSpotTriggered: @ 0x080B30C4
@@ -2580,7 +2580,7 @@ ColosseumPlayerSpotTriggered: @ 0x080B30C4
 	cmp r0, #0
 	beq _080B30F0
 	ldr r0, _080B30EC
-	bl sub_080B2F30
+	bl CreateTask_EnterCableClubSeat
 	b _080B30F6
 	.align 2, 0
 _080B30E0: .4byte 0x0202267E
@@ -2589,7 +2589,7 @@ _080B30E8: .4byte 0x0300319C
 _080B30EC: .4byte 0x080B2B69
 _080B30F0:
 	ldr r0, _080B30FC
-	bl sub_080B2F30
+	bl CreateTask_EnterCableClubSeat
 _080B30F6:
 	pop {r0}
 	bx r0
@@ -2597,8 +2597,8 @@ _080B30F6:
 _080B30FC: .4byte 0x080B2A61
 	thumb_func_end ColosseumPlayerSpotTriggered
 
-	thumb_func_start sub_080B3100
-sub_080B3100: @ 0x080B3100
+	thumb_func_start CreateTask_EnterCableClubSeatNoFollowup
+CreateTask_EnterCableClubSeatNoFollowup: @ 0x080B3100
 	push {lr}
 	ldr r0, _080B3114
 	movs r1, #0x50
@@ -2608,7 +2608,7 @@ sub_080B3100: @ 0x080B3100
 	bx r0
 	.align 2, 0
 _080B3114: .4byte 0x080B2E85
-	thumb_func_end sub_080B3100
+	thumb_func_end CreateTask_EnterCableClubSeatNoFollowup
 
 	thumb_func_start sp02A_crash_sound
 sp02A_crash_sound: @ 0x080B3118
@@ -2700,7 +2700,7 @@ _080B31BA:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080B31F8
-	bl sub_0800A624
+	bl DoesLinkPlayerCountMatchSaved
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080B31DE

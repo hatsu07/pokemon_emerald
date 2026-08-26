@@ -394,7 +394,7 @@ gText_Rom_30F860: @ 0x0830F860
 	.space 0x2 - (. - gText_Rom_30F860)
 	.endif
 	.space 0x2, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x0830F864: berry_blender.s: sub_0807F500, sub_0807FF90
+	@ pret/pokeemerald-jp direct xref for 0x0830F864: berry_blender.s: CB2_LoadBerryBlender, InitBlenderBgs
 	.globl gBerryBlenderData_0830F864
 gBerryBlenderData_0830F864: @ 0x0830F864
 	@ analyzed canonical ROM range 0x0830F864-0x0830F86F
@@ -418,21 +418,21 @@ gBerryBlenderData_0830F8A8: @ 0x0830F8A8
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x1500, 0x0509, 0x0E04, 0x00B8
-	@ pret/pokeemerald-jp direct xref for 0x0830F8B0: berry_blender.s: sub_08080CA4
+	@ pret/pokeemerald-jp direct xref for 0x0830F8B0: berry_blender.s: CreateScoreSymbolSprite
 	.globl gBerryBlenderData_0830F8B0
 gBerryBlenderData_0830F8B0: @ 0x0830F8B0
 	@ analyzed canonical ROM range 0x0830F8B0-0x0830F8B7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0xFF, 0xFF, 0x01, 0xFF, 0xFF, 0x01, 0x01, 0x01
-	@ pret/pokeemerald-jp direct xref for 0x0830F8B8: berry_blender.s: sub_0807F500, sub_0807FA20, sub_080802F0, sub_08080CA4
+	@ pret/pokeemerald-jp direct xref for 0x0830F8B8: berry_blender.s: CB2_LoadBerryBlender, sub_0807FA20, sub_080802F0, CreateScoreSymbolSprite
 	.globl gBerryBlenderData_0830F8B8
 gBerryBlenderData_0830F8B8: @ 0x0830F8B8
 	@ analyzed canonical ROM range 0x0830F8B8-0x0830F8BF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0x48, 0x20, 0xA8, 0x20, 0x48, 0x80, 0xA8, 0x80
-	@ pret/pokeemerald-jp direct xref for 0x0830F8C0: berry_blender.s: sub_0807FA20, sub_08080154, sub_080802F0
+	@ pret/pokeemerald-jp direct xref for 0x0830F8C0: berry_blender.s: sub_0807FA20, SetPlayerIdMaps, sub_080802F0
 	.globl gBerryBlenderData_0830F8C0
 gBerryBlenderData_0830F8C0: @ 0x0830F8C0
 	@ analyzed canonical ROM range 0x0830F8C0-0x0830F8CB
@@ -453,7 +453,7 @@ gBerryBlenderData_0830F8D4: @ 0x0830F8D4
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x01, 0x01, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x0830F8D7: berry_blender.s: sub_0808002C, sub_080809EC, sub_08080B14
+	@ pret/pokeemerald-jp direct xref for 0x0830F8D7: berry_blender.s: GetArrowProximity, Task_HandleOpponent2, Task_HandleOpponent3
 	.globl gBerryBlenderData_0830F8D7
 gBerryBlenderData_0830F8D7: @ 0x0830F8D7
 	@ analyzed canonical ROM range 0x0830F8D7-0x0830F8DB
@@ -467,9 +467,9 @@ gBerryBlenderData_0830F8DC: @ 0x0830F8DC
 	@ semantic recovery: rodata; byte-verified against linked ROM
 
 	@ proven function-pointer table
-	.4byte sub_080808C0
-	.4byte sub_080809EC
-	.4byte sub_08080B14
+	.4byte Task_HandleOpponent1
+	.4byte Task_HandleOpponent2
+	.4byte Task_HandleOpponent3
 	.byte 0x00, 0x00, 0x00, 0x80, 0x00, 0x04, 0x00, 0x00, 0x10, 0x00, 0xC5, 0x00, 0xFF, 0xFF, 0x00, 0x00
 	.byte 0x10, 0x00, 0x85, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x10, 0x00, 0x45, 0x00, 0xFF, 0xFF, 0x00, 0x00
 	.byte 0x10, 0x00, 0x05, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x30, 0x00, 0xC2, 0x00, 0x20, 0x00, 0xC5, 0x00
@@ -573,7 +573,7 @@ gBerryBlenderStartSpriteSheet: @ 0x0830FB48
 gBerryBlenderData_0830FB50: @ 0x0830FB50
 	@ analyzed canonical ROM range 0x0830FB50-0x0830FB67
 sSpriteTemplate_0830FB50: @ 0x0830FB50
-	rodata_sprite_template 0x303A, 0xB5D2, 0x0830FB34, 0x0830FB44, 0, gDummySpriteAffineAnimTable, sub_08082ADC
+	rodata_sprite_template 0x303A, 0xB5D2, 0x0830FB34, 0x0830FB44, 0, gDummySpriteAffineAnimTable, SpriteCB_Start
 	@ pret/pokeemerald-jp direct xref for 0x0830FB68: berry_blender.s: sub_0807F7C8
 	.globl gBerryBlenderData_0830FB68
 gBerryBlenderData_0830FB68: @ 0x0830FB68
@@ -598,7 +598,7 @@ gBerryBlenderData_0830FBAE: @ 0x0830FBAE
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x1E, 0x1F, 0x20, 0x21, 0x22
-	@ pret/pokeemerald-jp direct xref for 0x0830FBB3: berry_blender.s: sub_08080D8C
+	@ pret/pokeemerald-jp direct xref for 0x0830FBB3: berry_blender.s: UpdateSpeedFromHit
 	.globl gBerryBlenderData_0830FBB3
 gBerryBlenderData_0830FBB3: @ 0x0830FBB3
 	@ analyzed canonical ROM range 0x0830FBB3-0x0830FBB7

@@ -307,7 +307,7 @@ _081662A8:
 	ldr r0, [r0]
 	ldr r1, _081662C0
 	adds r0, r0, r1
-	bl sub_081D275C
+	bl MoveConditionMonOnscreen
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08166362
@@ -447,7 +447,7 @@ _081663CC:
 	ldr r0, [r4]
 	ldr r1, _0816642C
 	adds r0, r0, r1
-	bl sub_081D2A94
+	bl ResetConditionSparkleSprites
 	ldr r4, [r4]
 	ldr r2, _08166430
 	adds r0, r4, r2
@@ -471,7 +471,7 @@ _081663CC:
 	subs r3, #0xc
 	adds r1, r4, r3
 	ldrb r1, [r1]
-	bl sub_081D2AB0
+	bl CreateConditionSparkleSprites
 _08166416:
 	ldr r0, _0816643C
 	bl sub_08166178
@@ -533,7 +533,7 @@ _08166484:
 	ldr r0, [r0]
 	ldr r1, _081664BC
 	adds r0, r0, r1
-	bl sub_081D2B50
+	bl DestroyConditionSparkleSprites
 	ldr r0, _081664C0
 	ldr r0, [r0]
 	adds r0, #0x50
@@ -557,7 +557,7 @@ _081664C4:
 	ldr r0, [r0]
 	ldr r2, _081664F4
 	adds r0, r0, r2
-	bl sub_081D2B50
+	bl DestroyConditionSparkleSprites
 	ldr r0, _081664F8
 	ldr r0, [r0]
 	adds r0, #0x50
@@ -936,7 +936,7 @@ _08166800:
 	ldr r0, [r0]
 	ldr r1, _08166834
 	adds r0, r0, r1
-	bl sub_081D2A94
+	bl ResetConditionSparkleSprites
 	ldr r0, _08166838
 	bl sub_08166178
 	ldr r0, _0816683C
@@ -1001,7 +1001,7 @@ _0816687C:
 	str r1, [r4, #0xc]
 	ldr r3, _081668B4
 	adds r0, r0, r3
-	bl sub_081D2B50
+	bl DestroyConditionSparkleSprites
 	b _081669B6
 	.align 2, 0
 _081668A8: .4byte 0x02024190
@@ -1021,7 +1021,7 @@ _081668C6:
 	.align 2, 0
 _081668C8: .4byte 0x03002360
 _081668CC:
-	bl sub_08166F08
+	bl CalculateConditionEnhancements
 	ldr r6, _0816690C
 	ldr r0, [r6]
 	adds r0, #0x5c
@@ -1094,7 +1094,7 @@ _08166920:
 	subs r4, #0xc
 	adds r1, r3, r4
 	ldrb r1, [r1]
-	bl sub_081D2AB0
+	bl CreateConditionSparkleSprites
 _08166978:
 	ldr r1, _0816699C
 	ldr r0, [r1]
@@ -1221,7 +1221,7 @@ _08166A68:
 	ldr r0, [r0]
 	ldr r1, _08166B30
 	adds r0, r0, r1
-	bl nullsub_79
+	bl FreeConditionSparkles
 	movs r4, #0
 _08166A7C:
 	ldr r5, _08166B2C
@@ -1368,7 +1368,7 @@ sub_08166B50: @ 0x08166B50
 	movs r1, #1
 	movs r2, #0x91
 	movs r3, #0xe
-	bl sub_08198D44
+	bl CreateYesNoMenuInTopLeft
 	add sp, #0x4c
 	pop {r4}
 	pop {r0}
@@ -1701,8 +1701,8 @@ _08166E32:
 _08166E54: .4byte sConditionToMonData
 	thumb_func_end Pokeblock_GetMonContestStats
 
-	thumb_func_start sub_08166E58
-sub_08166E58: @ 0x08166E58
+	thumb_func_start AddPokeblockToConditions
+AddPokeblockToConditions: @ 0x08166E58
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1716,7 +1716,7 @@ sub_08166E58: @ 0x08166E58
 	beq _08166EF4
 	mov r0, r8
 	adds r1, r5, #0
-	bl sub_08166F88
+	bl CalculatePokeblockEffectiveness
 	movs r4, #0
 	mov r7, sp
 _08166E7C:
@@ -1789,10 +1789,10 @@ _08166EF4:
 	.align 2, 0
 _08166F00: .4byte sConditionToMonData
 _08166F04: .4byte 0x0203B95C
-	thumb_func_end sub_08166E58
+	thumb_func_end AddPokeblockToConditions
 
-	thumb_func_start sub_08166F08
-sub_08166F08: @ 0x08166F08
+	thumb_func_start CalculateConditionEnhancements
+CalculateConditionEnhancements: @ 0x08166F08
 	push {r4, r5, lr}
 	ldr r5, _08166F74
 	ldr r0, _08166F78
@@ -1816,7 +1816,7 @@ sub_08166F08: @ 0x08166F08
 	ldr r0, [r4]
 	ldr r0, [r0, #8]
 	adds r1, r5, #0
-	bl sub_08166E58
+	bl AddPokeblockToConditions
 	ldr r1, [r4]
 	adds r1, #0x5c
 	adds r0, r5, #0
@@ -1850,10 +1850,10 @@ _08166F78: .4byte 0x0203B978
 _08166F7C: .4byte 0x00008041
 _08166F80: .4byte 0x00007FB9
 _08166F84: .4byte 0x0203B95C
-	thumb_func_end sub_08166F08
+	thumb_func_end CalculateConditionEnhancements
 
-	thumb_func_start sub_08166F88
-sub_08166F88: @ 0x08166F88
+	thumb_func_start CalculatePokeblockEffectiveness
+CalculatePokeblockEffectiveness: @ 0x08166F88
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1967,7 +1967,7 @@ _08167054:
 	.align 2, 0
 _08167064: .4byte 0x0203B95C
 _08167068: .4byte sConditionToFlavor
-	thumb_func_end sub_08166F88
+	thumb_func_end CalculatePokeblockEffectiveness
 
 	thumb_func_start IsSheenMaxed
 IsSheenMaxed: @ 0x0816706C
@@ -2411,7 +2411,7 @@ sub_08167340: @ 0x08167340
 	str r2, [sp, #0xc]
 	adds r2, r7, #0
 	mov r3, sl
-	bl sub_081D25A8
+	bl GetConditionMenuMonConditions
 	lsls r0, r4, #0xd
 	movs r1, #0xc1
 	lsls r1, r1, #2
@@ -2428,7 +2428,7 @@ sub_08167340: @ 0x08167340
 	str r2, [sp, #8]
 	adds r2, r7, #0
 	mov r3, sl
-	bl sub_081D26C4
+	bl GetConditionMenuMonGfx
 	add sp, #0x10
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -2469,7 +2469,7 @@ sub_0816740C: @ 0x0816740C
 	adds r0, r5, #0
 	mov r1, sp
 	adds r2, r4, #0
-	bl sub_081D2800
+	bl LoadConditionMonPicTemplate
 	lsls r0, r6, #0xd
 	movs r1, #0xc1
 	lsls r1, r1, #2
@@ -2621,7 +2621,7 @@ sub_08167564: @ 0x08167564
 	mov r0, sp
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_081D284C
+	bl LoadConditionSelectionIcons
 	mov r0, sp
 	bl LoadSpriteSheets
 	adds r0, r4, #0
@@ -2814,7 +2814,7 @@ _081676F8:
 _08167706:
 	mov r0, sb
 	mov r1, sl
-	bl sub_081D28E0
+	bl LoadConditionSparkle
 	mov r0, sb
 	bl LoadSpriteSheet
 	mov r0, sl
@@ -3417,7 +3417,7 @@ _08167C26:
 	lsrs r4, r1, #0x1f
 	ldr r1, _08167C6C
 	adds r0, r0, r1
-	bl sub_081D2B50
+	bl DestroyConditionSparkleSprites
 	mov r2, r8
 	cmp r2, #0
 	bne _08167C78
@@ -3515,7 +3515,7 @@ _08167D10:
 	adds r0, r1, r2
 	ldr r6, _08167D44
 	adds r1, r1, r6
-	bl sub_081D27A8
+	bl ConditionMenu_UpdateMonEnter
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08167DA4
@@ -3543,7 +3543,7 @@ _08167D4C: .4byte 0x00007FB6
 _08167D50:
 	ldr r2, _08167D98
 	adds r0, r1, r2
-	bl sub_081D2A94
+	bl ResetConditionSparkleSprites
 	ldr r3, [r4]
 	ldr r6, _08167D9C
 	adds r0, r3, r6
@@ -3567,7 +3567,7 @@ _08167D50:
 	subs r6, #0xc
 	adds r1, r3, r6
 	ldrb r1, [r1]
-	bl sub_081D2AB0
+	bl CreateConditionSparkleSprites
 _08167D8A:
 	ldr r0, [r4]
 	adds r0, r0, r5
@@ -3616,7 +3616,7 @@ _08167DDA:
 	adds r0, r1, r2
 	ldr r2, _08167DF4
 	adds r1, r1, r2
-	bl sub_081D27D4
+	bl ConditionMenu_UpdateMonExit
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08167E46
@@ -3704,7 +3704,7 @@ _08167E7E:
 	ldr r0, [r4]
 	ldr r6, _08167EA8
 	adds r0, r0, r6
-	bl sub_081D2780
+	bl MoveConditionMonOffscreen
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08167F68
@@ -3740,7 +3740,7 @@ _08167ED4:
 	adds r0, r1, r2
 	ldr r6, _08167F08
 	adds r1, r1, r6
-	bl sub_081D27A8
+	bl ConditionMenu_UpdateMonEnter
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08167F68
@@ -3768,7 +3768,7 @@ _08167F10: .4byte 0x00007FB6
 _08167F14:
 	ldr r2, _08167F5C
 	adds r0, r1, r2
-	bl sub_081D2A94
+	bl ResetConditionSparkleSprites
 	ldr r3, [r4]
 	ldr r6, _08167F60
 	adds r0, r3, r6
@@ -3792,7 +3792,7 @@ _08167F14:
 	subs r6, #0xc
 	adds r1, r3, r6
 	ldrb r1, [r1]
-	bl sub_081D2AB0
+	bl CreateConditionSparkleSprites
 _08167F4E:
 	ldr r0, [r4]
 	adds r0, r0, r5

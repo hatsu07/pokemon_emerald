@@ -143,7 +143,7 @@ AddDecorationActionsWindow: @ 0x08126A28
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	add sp, #0xc
 	pop {r4, r5, r6}
 	pop {r0}
@@ -581,7 +581,7 @@ sub_08126DC4: @ 0x08126DC4
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	ldr r1, _08126E14
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -623,7 +623,7 @@ sub_08126E1C: @ 0x08126E1C
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	ldr r1, _08126E70
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -1155,8 +1155,8 @@ _08127276:
 _0812727C: .4byte 0x000003D9
 	thumb_func_end InitDecorationItemsMenuLimits
 
-	thumb_func_start sub_08127280
-sub_08127280: @ 0x08127280
+	thumb_func_start InitDecorationItemsMenuScrollAndCursor
+InitDecorationItemsMenuScrollAndCursor: @ 0x08127280
 	push {r4, lr}
 	ldr r0, _081272A0
 	ldr r1, _081272A4
@@ -1168,7 +1168,7 @@ sub_08127280: @ 0x08127280
 	subs r4, #1
 	adds r3, r3, r4
 	ldrb r3, [r3]
-	bl sub_08122268
+	bl SetCursorWithinListBounds
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -1177,10 +1177,10 @@ _081272A0: .4byte 0x02039E3C
 _081272A4: .4byte 0x02039E3A
 _081272A8: .4byte 0x02039E58
 _081272AC: .4byte 0x000003D9
-	thumb_func_end sub_08127280
+	thumb_func_end InitDecorationItemsMenuScrollAndCursor
 
-	thumb_func_start sub_081272B0
-sub_081272B0: @ 0x081272B0
+	thumb_func_start InitDecorationItemsMenuScrollAndCursor2
+InitDecorationItemsMenuScrollAndCursor2: @ 0x081272B0
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _081272D8
@@ -1195,7 +1195,7 @@ sub_081272B0: @ 0x081272B0
 	ldrb r3, [r3]
 	movs r4, #8
 	str r4, [sp]
-	bl sub_081222A4
+	bl SetCursorScrollWithinListBounds
 	add sp, #4
 	pop {r4}
 	pop {r0}
@@ -1205,7 +1205,7 @@ _081272D8: .4byte 0x02039E3C
 _081272DC: .4byte 0x02039E3A
 _081272E0: .4byte 0x02039E58
 _081272E4: .4byte 0x000003D9
-	thumb_func_end sub_081272B0
+	thumb_func_end InitDecorationItemsMenuScrollAndCursor2
 
 	thumb_func_start PrintDecorationItemMenuItems
 PrintDecorationItemMenuItems: @ 0x081272E8
@@ -1384,8 +1384,8 @@ _08127442:
 	.align 2, 0
 	thumb_func_end DecorationItemsMenu_OnCursorMove
 
-	thumb_func_start sub_08127450
-sub_08127450: @ 0x08127450
+	thumb_func_start DecorationItemsMenu_PrintDecorationInUse
+DecorationItemsMenu_PrintDecorationInUse: @ 0x08127450
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1403,7 +1403,7 @@ sub_08127450: @ 0x08127450
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	adds r0, r4, #0
-	bl sub_0812776C
+	bl IsDecorationIndexInSecretBase
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -1416,7 +1416,7 @@ sub_08127450: @ 0x08127450
 	b _081274A6
 _0812748C:
 	adds r0, r4, #0
-	bl sub_08127798
+	bl IsDecorationIndexInPlayersRoom
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -1432,7 +1432,7 @@ _081274A6:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08127450
+	thumb_func_end DecorationItemsMenu_PrintDecorationInUse
 
 	thumb_func_start AddDecorationItemsScrollIndicators
 AddDecorationItemsScrollIndicators: @ 0x081274B0
@@ -1503,8 +1503,8 @@ _08127528: .4byte 0x02039E58
 _0812752C: .4byte 0x000003DA
 	thumb_func_end RemoveDecorationItemsScrollIndicators
 
-	thumb_func_start sub_08127530
-sub_08127530: @ 0x08127530
+	thumb_func_start AddDecorationItemsWindow
+AddDecorationItemsWindow: @ 0x08127530
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1517,7 +1517,7 @@ sub_08127530: @ 0x08127530
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08127530
+	thumb_func_end AddDecorationItemsWindow
 
 	thumb_func_start InitDecorationItemsWindow
 InitDecorationItemsWindow: @ 0x0812754C
@@ -1545,8 +1545,8 @@ InitDecorationItemsWindow: @ 0x0812754C
 	movs r1, #0xff
 	strb r1, [r0]
 	bl InitDecorationItemsMenuLimits
-	bl sub_08127280
-	bl sub_081272B0
+	bl InitDecorationItemsMenuScrollAndCursor
+	bl InitDecorationItemsMenuScrollAndCursor2
 	adds r0, r4, #0
 	bl PrintDecorationItemMenuItems
 	ldr r0, _081275C0
@@ -1774,8 +1774,8 @@ RemoveDecorationItemsOtherWindows: @ 0x08127758
 	.align 2, 0
 	thumb_func_end RemoveDecorationItemsOtherWindows
 
-	thumb_func_start sub_0812776C
-sub_0812776C: @ 0x0812776C
+	thumb_func_start IsDecorationIndexInSecretBase
+IsDecorationIndexInSecretBase: @ 0x0812776C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1800,10 +1800,10 @@ _08127788:
 _08127794:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0812776C
+	thumb_func_end IsDecorationIndexInSecretBase
 
-	thumb_func_start sub_08127798
-sub_08127798: @ 0x08127798
+	thumb_func_start IsDecorationIndexInPlayersRoom
+IsDecorationIndexInPlayersRoom: @ 0x08127798
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1828,7 +1828,7 @@ _081277B4:
 _081277C0:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08127798
+	thumb_func_end IsDecorationIndexInPlayersRoom
 
 	thumb_func_start IdentifyOwnedDecorationsCurrentlyInUseInternal
 IdentifyOwnedDecorationsCurrentlyInUseInternal: @ 0x081277C4
@@ -1973,7 +1973,7 @@ _081278C8:
 	bne _08127938
 	lsls r0, r4, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_0812776C
+	bl IsDecorationIndexInSecretBase
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -2095,8 +2095,8 @@ _081279BC:
 	.align 2, 0
 	thumb_func_end IsSelectedDecorInThePC
 
-	thumb_func_start sub_081279C4
-sub_081279C4: @ 0x081279C4
+	thumb_func_start Task_ShowDecorationItemsWindow
+Task_ShowDecorationItemsWindow: @ 0x081279C4
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2109,10 +2109,10 @@ sub_081279C4: @ 0x081279C4
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081279C4
+	thumb_func_end Task_ShowDecorationItemsWindow
 
-	thumb_func_start sub_081279E0
-sub_081279E0: @ 0x081279E0
+	thumb_func_start DontTossDecoration
+DontTossDecoration: @ 0x081279E0
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2133,10 +2133,10 @@ sub_081279E0: @ 0x081279E0
 	.align 2, 0
 _08127A04: .4byte 0x03005B60
 _08127A08: .4byte 0x081279C5
-	thumb_func_end sub_081279E0
+	thumb_func_end DontTossDecoration
 
-	thumb_func_start sub_08127A0C
-sub_08127A0C: @ 0x08127A0C
+	thumb_func_start ReturnToDecorationItemsAfterInvalidSelection
+ReturnToDecorationItemsAfterInvalidSelection: @ 0x08127A0C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2159,10 +2159,10 @@ _08127A32:
 	bx r0
 	.align 2, 0
 _08127A38: .4byte 0x03002360
-	thumb_func_end sub_08127A0C
+	thumb_func_end ReturnToDecorationItemsAfterInvalidSelection
 
-	thumb_func_start sub_08127A3C
-sub_08127A3C: @ 0x08127A3C
+	thumb_func_start DecorationItemsMenuAction_Cancel
+DecorationItemsMenuAction_Cancel: @ 0x08127A3C
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -2189,10 +2189,10 @@ sub_08127A3C: @ 0x08127A3C
 	.align 2, 0
 _08127A74: .4byte 0x03005B68
 _08127A78: .4byte 0x02039E58
-	thumb_func_end sub_08127A3C
+	thumb_func_end DecorationItemsMenuAction_Cancel
 
-	thumb_func_start sub_08127A7C
-sub_08127A7C: @ 0x08127A7C
+	thumb_func_start SetInitialPositions
+SetInitialPositions: @ 0x08127A7C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2218,10 +2218,10 @@ sub_08127A7C: @ 0x08127A7C
 	.align 2, 0
 _08127AAC: .4byte 0x03005B60
 _08127AB0: .4byte 0x03005AEC
-	thumb_func_end sub_08127A7C
+	thumb_func_end SetInitialPositions
 
-	thumb_func_start sub_08127AB4
-sub_08127AB4: @ 0x08127AB4
+	thumb_func_start WarpToInitialPosition
+WarpToInitialPosition: @ 0x08127AB4
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -2257,7 +2257,7 @@ sub_08127AB4: @ 0x08127AB4
 	.align 2, 0
 _08127AFC: .4byte 0x03005AEC
 _08127B00: .4byte 0x03005B60
-	thumb_func_end sub_08127AB4
+	thumb_func_end WarpToInitialPosition
 
 	thumb_func_start GetDecorationElevation
 GetDecorationElevation: @ 0x08127B04
@@ -2811,8 +2811,8 @@ _08127F38:
 	bx r1
 	thumb_func_end sub_08127F0C
 
-	thumb_func_start sub_08127F3C
-sub_08127F3C: @ 0x08127F3C
+	thumb_func_start DecorationItemsMenuAction_AttemptPlace
+DecorationItemsMenuAction_AttemptPlace: @ 0x08127F3C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2918,10 +2918,10 @@ _08128020:
 _08128028: .4byte 0x02021C7C
 _0812802C: .4byte 0x085CA768
 _08128030: .4byte 0x08127A0D
-	thumb_func_end sub_08127F3C
+	thumb_func_end DecorationItemsMenuAction_AttemptPlace
 
-	thumb_func_start sub_08128034
-sub_08128034: @ 0x08128034
+	thumb_func_start Task_PlaceDecoration
+Task_PlaceDecoration: @ 0x08128034
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -2953,7 +2953,7 @@ _08128062:
 	cmp r0, #0
 	bne _081280E6
 	adds r0, r6, #0
-	bl sub_08127A7C
+	bl SetInitialPositions
 	movs r0, #1
 	strh r0, [r7, #0xc]
 	b _081280E6
@@ -3001,12 +3001,12 @@ _081280D0:
 	movs r0, #0
 	strh r0, [r7, #0x20]
 	adds r0, r6, #0
-	bl sub_08128FB8
+	bl ContinueDecorating
 _081280E6:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08128034
+	thumb_func_end Task_PlaceDecoration
 
 	thumb_func_start ConfigureCameraObjectForPlacingDecoration
 ConfigureCameraObjectForPlacingDecoration: @ 0x081280EC
@@ -3371,7 +3371,7 @@ sub_08128394: @ 0x08128394
 	lsls r0, r0, #2
 	adds r0, r0, r3
 	strh r2, [r0, #0x3c]
-	bl sub_08128DC0
+	bl ResetCursorMovement
 	adds r0, r4, #0
 	bl sub_08128928
 	pop {r4}
@@ -3413,7 +3413,7 @@ sub_081283EC: @ 0x081283EC
 	lsls r0, r0, #2
 	adds r0, r0, r3
 	strh r2, [r0, #0x3c]
-	bl sub_08128DC0
+	bl ResetCursorMovement
 	ldr r5, _08128450
 	ldr r1, _08128454
 	adds r0, r5, #0
@@ -4223,7 +4223,7 @@ _08128A44:
 	bl TV_PutSecretBaseVisitOnTheAir
 _08128A64:
 	adds r0, r4, #0
-	bl sub_08128B9C
+	bl CancelDecorating_
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -4367,8 +4367,8 @@ sub_08128B60: @ 0x08128B60
 _08128B7C: .4byte 0x085821B0
 	thumb_func_end sub_08128B60
 
-	thumb_func_start sub_08128B80
-sub_08128B80: @ 0x08128B80
+	thumb_func_start CancelDecorating
+CancelDecorating: @ 0x08128B80
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -4377,14 +4377,14 @@ sub_08128B80: @ 0x08128B80
 	movs r1, #0
 	bl DrawDialogueFrame
 	adds r0, r4, #0
-	bl sub_08128B9C
+	bl CancelDecorating_
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08128B80
+	thumb_func_end CancelDecorating
 
-	thumb_func_start sub_08128B9C
-sub_08128B9C: @ 0x08128B9C
+	thumb_func_start CancelDecorating_
+CancelDecorating_: @ 0x08128B9C
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -4407,7 +4407,7 @@ sub_08128B9C: @ 0x08128B9C
 	.align 2, 0
 _08128BC4: .4byte 0x03005B60
 _08128BC8: .4byte 0x08128BCD
-	thumb_func_end sub_08128B9C
+	thumb_func_end CancelDecorating_
 
 	thumb_func_start c1_overworld_prev_quest
 c1_overworld_prev_quest: @ 0x08128BCC
@@ -4437,7 +4437,7 @@ _08128BF0:
 	cmp r0, #0
 	bne _08128C2C
 	adds r0, r4, #0
-	bl sub_08127AB4
+	bl WarpToInitialPosition
 	movs r0, #1
 	strh r0, [r5, #0xc]
 	b _08128C2C
@@ -4465,8 +4465,8 @@ _08128C3C: .4byte 0x08128CB5
 _08128C40: .4byte 0x08085A31
 	thumb_func_end c1_overworld_prev_quest
 
-	thumb_func_start sub_08128C44
-sub_08128C44: @ 0x08128C44
+	thumb_func_start Task_InitDecorationItemsWindow
+Task_InitDecorationItemsWindow: @ 0x08128C44
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4525,10 +4525,10 @@ _08128CAA:
 	bx r0
 	.align 2, 0
 _08128CB0: .4byte 0x081275F9
-	thumb_func_end sub_08128C44
+	thumb_func_end Task_InitDecorationItemsWindow
 
-	thumb_func_start sub_08128CB4
-sub_08128CB4: @ 0x08128CB4
+	thumb_func_start FieldCB_InitDecorationItemsWindow
+FieldCB_InitDecorationItemsWindow: @ 0x08128CB4
 	push {r4, lr}
 	bl ScriptContext2_Enable
 	bl pal_fill_black
@@ -4539,7 +4539,7 @@ sub_08128CB4: @ 0x08128CB4
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r4, #0
-	bl sub_08127530
+	bl AddDecorationItemsWindow
 	ldr r1, _08128CEC
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -4553,10 +4553,10 @@ sub_08128CB4: @ 0x08128CB4
 	.align 2, 0
 _08128CE8: .4byte 0x08128C45
 _08128CEC: .4byte 0x03005B60
-	thumb_func_end sub_08128CB4
+	thumb_func_end FieldCB_InitDecorationItemsWindow
 
-	thumb_func_start sub_08128CF0
-sub_08128CF0: @ 0x08128CF0
+	thumb_func_start ApplyCursorMovement_IsInvalid
+ApplyCursorMovement_IsInvalid: @ 0x08128CF0
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4645,10 +4645,10 @@ _08128D8E:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08128CF0
+	thumb_func_end ApplyCursorMovement_IsInvalid
 
-	thumb_func_start sub_08128D94
-sub_08128D94: @ 0x08128D94
+	thumb_func_start IsHoldingDirection
+IsHoldingDirection: @ 0x08128D94
 	push {lr}
 	ldr r0, _08128DB4
 	ldrh r0, [r0, #0x2c]
@@ -4672,10 +4672,10 @@ _08128DBA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08128D94
+	thumb_func_end IsHoldingDirection
 
-	thumb_func_start sub_08128DC0
-sub_08128DC0: @ 0x08128DC0
+	thumb_func_start ResetCursorMovement
+ResetCursorMovement: @ 0x08128DC0
 	push {r4, lr}
 	ldr r1, _08128DEC
 	movs r0, #0
@@ -4702,10 +4702,10 @@ sub_08128DC0: @ 0x08128DC0
 _08128DEC: .4byte 0x0203A706
 _08128DF0: .4byte 0x020205AC
 _08128DF4: .4byte 0x0203A704
-	thumb_func_end sub_08128DC0
+	thumb_func_end ResetCursorMovement
 
-	thumb_func_start sub_08128DF8
-sub_08128DF8: @ 0x08128DF8
+	thumb_func_start Task_SelectLocation
+Task_SelectLocation: @ 0x08128DF8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4863,17 +4863,17 @@ _08128EFC:
 	adds r0, #1
 	strh r0, [r4]
 _08128F2C:
-	bl sub_08128D94
+	bl IsHoldingDirection
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08128F42
 	mov r0, r8
-	bl sub_08128CF0
+	bl ApplyCursorMovement_IsInvalid
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08128F46
 _08128F42:
-	bl sub_08128DC0
+	bl ResetCursorMovement
 _08128F46:
 	ldr r0, _08128FA8
 	ldrb r0, [r0]
@@ -4931,10 +4931,10 @@ _08128FA8: .4byte 0x0203A706
 _08128FAC: .4byte 0x0000FFFE
 _08128FB0: .4byte 0x020205AC
 _08128FB4: .4byte 0x0203A704
-	thumb_func_end sub_08128DF8
+	thumb_func_end Task_SelectLocation
 
-	thumb_func_start sub_08128FB8
-sub_08128FB8: @ 0x08128FB8
+	thumb_func_start ContinueDecorating
+ContinueDecorating: @ 0x08128FB8
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -4967,10 +4967,10 @@ _08128FF0: .4byte 0x020205AC
 _08128FF4: .4byte 0x0203A704
 _08128FF8: .4byte 0x03005B60
 _08128FFC: .4byte 0x08128DF9
-	thumb_func_end sub_08128FB8
+	thumb_func_end ContinueDecorating
 
-	thumb_func_start sub_08129000
-sub_08129000: @ 0x08129000
+	thumb_func_start CantPlaceDecorationPrompt
+CantPlaceDecorationPrompt: @ 0x08129000
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -4986,16 +4986,16 @@ sub_08129000: @ 0x08129000
 	beq _08129020
 _0812901A:
 	adds r0, r2, #0
-	bl sub_08128FB8
+	bl ContinueDecorating
 _08129020:
 	pop {r0}
 	bx r0
 	.align 2, 0
 _08129024: .4byte 0x03002360
-	thumb_func_end sub_08129000
+	thumb_func_end CantPlaceDecorationPrompt
 
-	thumb_func_start sub_08129028
-sub_08129028: @ 0x08129028
+	thumb_func_start ClearPlaceDecorationGraphicsDataBuffer
+ClearPlaceDecorationGraphicsDataBuffer: @ 0x08129028
 	push {lr}
 	sub sp, #4
 	adds r1, r0, #0
@@ -5010,10 +5010,10 @@ sub_08129028: @ 0x08129028
 	bx r0
 	.align 2, 0
 _08129044: .4byte 0x01000452
-	thumb_func_end sub_08129028
+	thumb_func_end ClearPlaceDecorationGraphicsDataBuffer
 
-	thumb_func_start sub_08129048
-sub_08129048: @ 0x08129048
+	thumb_func_start CopyPalette
+CopyPalette: @ 0x08129048
 	push {lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x10
@@ -5029,10 +5029,10 @@ sub_08129048: @ 0x08129048
 	bx r0
 	.align 2, 0
 _08129064: .4byte gDecorationData_083B8094
-	thumb_func_end sub_08129048
+	thumb_func_end CopyPalette
 
-	thumb_func_start sub_08129068
-sub_08129068: @ 0x08129068
+	thumb_func_start CopyTile
+CopyTile: @ 0x08129068
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	adds r7, r0, #0
@@ -5181,10 +5181,10 @@ _0812917A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08129068
+	thumb_func_end CopyTile
 
-	thumb_func_start sub_08129184
-sub_08129184: @ 0x08129184
+	thumb_func_start SetDecorSelectionBoxTiles
+SetDecorSelectionBoxTiles: @ 0x08129184
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -5196,7 +5196,7 @@ _0812918A:
 	adds r1, r5, #4
 	adds r1, r1, r2
 	ldrh r1, [r1]
-	bl sub_08129068
+	bl CopyTile
 	adds r0, r4, #1
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -5205,10 +5205,10 @@ _0812918A:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08129184
+	thumb_func_end SetDecorSelectionBoxTiles
 
-	thumb_func_start sub_081291AC
-sub_081291AC: @ 0x081291AC
+	thumb_func_start GetMetatile
+GetMetatile: @ 0x081291AC
 	lsls r0, r0, #0x10
 	ldr r1, _081291C0
 	ldr r1, [r1]
@@ -5222,10 +5222,10 @@ sub_081291AC: @ 0x081291AC
 	.align 2, 0
 _081291C0: .4byte gDecorationData_083B8098
 _081291C4: .4byte 0x00000FFF
-	thumb_func_end sub_081291AC
+	thumb_func_end GetMetatile
 
-	thumb_func_start sub_081291C8
-sub_081291C8: @ 0x081291C8
+	thumb_func_start SetDecorSelectionMetatiles
+SetDecorSelectionMetatiles: @ 0x081291C8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5262,7 +5262,7 @@ _081291E4:
 	adds r0, r0, r1
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_081291AC
+	bl GetMetatile
 	adds r2, r5, r7
 	ldr r1, [r2]
 	adds r1, r1, r6
@@ -5284,7 +5284,7 @@ _0812922C:
 	bx r0
 	.align 2, 0
 _08129238: .4byte sDecorTilemaps
-	thumb_func_end sub_081291C8
+	thumb_func_end SetDecorSelectionMetatiles
 
 	thumb_func_start SetDecorSelectionBoxOamAttributes
 SetDecorSelectionBoxOamAttributes: @ 0x0812923C
@@ -5345,8 +5345,8 @@ _081292A8: .4byte 0xFFFFFE00
 _081292AC: .4byte 0xFFFFFC00
 	thumb_func_end SetDecorSelectionBoxOamAttributes
 
-	thumb_func_start sub_081292B0
-sub_081292B0: @ 0x081292B0
+	thumb_func_start InitializePuttingAwayCursorSprite
+InitializePuttingAwayCursorSprite: @ 0x081292B0
 	movs r1, #0
 	strh r1, [r0, #0x32]
 	strh r1, [r0, #0x34]
@@ -5359,10 +5359,10 @@ sub_081292B0: @ 0x081292B0
 	bx lr
 	.align 2, 0
 _081292C4: .4byte 0x081292C9
-	thumb_func_end sub_081292B0
+	thumb_func_end InitializePuttingAwayCursorSprite
 
-	thumb_func_start sub_081292C8
-sub_081292C8: @ 0x081292C8
+	thumb_func_start InitializePuttingAwayCursorSprite2
+InitializePuttingAwayCursorSprite2: @ 0x081292C8
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #0x3c
@@ -5405,7 +5405,7 @@ _0812930E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081292C8
+	thumb_func_end InitializePuttingAwayCursorSprite2
 
 	thumb_func_start gpu_pal_decompress_alloc_tag_and_upload
 gpu_pal_decompress_alloc_tag_and_upload: @ 0x08129314
@@ -5414,7 +5414,7 @@ gpu_pal_decompress_alloc_tag_and_upload: @ 0x08129314
 	adds r5, r0, #0
 	lsls r4, r1, #0x18
 	lsrs r4, r4, #0x18
-	bl sub_08129028
+	bl ClearPlaceDecorationGraphicsDataBuffer
 	lsls r0, r4, #3
 	subs r0, r0, r4
 	lsls r0, r0, #2
@@ -5427,12 +5427,12 @@ gpu_pal_decompress_alloc_tag_and_upload: @ 0x08129314
 	ldr r0, _08129384
 	bl FreeSpritePaletteByTag
 	adds r0, r5, #0
-	bl sub_081291C8
+	bl SetDecorSelectionMetatiles
 	ldr r0, [r5]
 	ldrb r0, [r0, #0xd]
 	bl SetDecorSelectionBoxOamAttributes
 	adds r0, r5, #0
-	bl sub_08129184
+	bl SetDecorSelectionBoxTiles
 	ldr r1, _08129388
 	adds r0, r5, r1
 	ldr r1, _0812938C
@@ -5445,7 +5445,7 @@ gpu_pal_decompress_alloc_tag_and_upload: @ 0x08129314
 	adds r1, r1, r2
 	ldrh r1, [r1, #0xe]
 	lsrs r1, r1, #0xc
-	bl sub_08129048
+	bl CopyPalette
 	ldr r0, _08129390
 	bl LoadSpritePalette
 	ldr r0, _08129394
@@ -5609,7 +5609,7 @@ AddDecorationIconObjectFromEventObject: @ 0x081294A4
 	lsrs r4, r4, #0x18
 	ldr r6, _08129570
 	adds r0, r6, #0
-	bl sub_08129028
+	bl ClearPlaceDecorationGraphicsDataBuffer
 	lsls r0, r4, #3
 	subs r0, r0, r4
 	lsls r0, r0, #2
@@ -5620,12 +5620,12 @@ AddDecorationIconObjectFromEventObject: @ 0x081294A4
 	cmp r0, #4
 	beq _0812958C
 	adds r0, r6, #0
-	bl sub_081291C8
+	bl SetDecorSelectionMetatiles
 	ldr r0, [r6]
 	ldrb r0, [r0, #0xd]
 	bl SetDecorSelectionBoxOamAttributes
 	adds r0, r6, #0
-	bl sub_08129184
+	bl SetDecorSelectionBoxTiles
 	ldr r0, _08129578
 	adds r5, r6, r0
 	ldr r0, _0812957C
@@ -5639,7 +5639,7 @@ AddDecorationIconObjectFromEventObject: @ 0x081294A4
 	ldrh r1, [r0, #0xe]
 	lsrs r1, r1, #0xc
 	adds r0, r5, #0
-	bl sub_08129048
+	bl CopyPalette
 	adds r0, r6, #0
 	adds r0, #0x84
 	str r0, [sp, #4]
@@ -6398,7 +6398,7 @@ _08129ADA:
 	cmp r0, #0
 	bne _08129B1E
 	adds r0, r5, #0
-	bl sub_08127A7C
+	bl SetInitialPositions
 	movs r0, #1
 	strh r0, [r4, #4]
 	strh r0, [r4, #0xc]
@@ -6513,7 +6513,7 @@ sub_08129BBC: @ 0x08129BBC
 	adds r0, r0, r1
 	movs r1, #0
 	strh r1, [r0, #0x1c]
-	bl sub_08128DC0
+	bl ResetCursorMovement
 	adds r0, r4, #0
 	bl sub_08129C64
 	pop {r4}
@@ -6536,7 +6536,7 @@ sub_08129BE8: @ 0x08129BE8
 	adds r0, r0, r1
 	movs r1, #0
 	strh r1, [r0, #0x1c]
-	bl sub_08128DC0
+	bl ResetCursorMovement
 	ldr r3, _08129C4C
 	ldr r5, _08129C50
 	ldrb r1, [r5]
@@ -7393,7 +7393,7 @@ _0812A28C:
 	cmp r0, #0
 	bne _0812A2BE
 	adds r0, r4, #0
-	bl sub_08127AB4
+	bl WarpToInitialPosition
 	movs r0, #1
 	strh r0, [r5, #0xc]
 	b _0812A2BE

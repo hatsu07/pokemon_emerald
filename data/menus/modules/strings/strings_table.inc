@@ -2,7 +2,7 @@
 	.4byte GetTrainerApproachDistanceNorth
 	.4byte GetTrainerApproachDistanceWest
 	.4byte GetTrainerApproachDistanceEast
-	.4byte sub_080B38D0
+	.4byte TrainerSeeIdle
 	.4byte TrainerExclamationMark
 	.4byte WaitTrainerExclamationMark
 	.4byte TrainerMoveToPlayer

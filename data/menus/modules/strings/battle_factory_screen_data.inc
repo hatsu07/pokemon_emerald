@@ -152,7 +152,7 @@ gBattleFactoryScreenData_085DBE28: @ 0x085DBE28
 	@ analyzed canonical ROM range 0x085DBE28-0x085DBE3F
 sSpriteTemplate_085DBE28: @ 0x085DBE28
 	rodata_sprite_template 0x0067, 0x0066, 0x085DBC94, 0x085DBD04, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x085DBE40: battle_factory_screen.s: Select_ShowSummaryMonSprite, sub_0819C19C
+	@ pret/pokeemerald-jp direct xref for 0x085DBE40: battle_factory_screen.s: Select_ShowSummaryMonSprite, Select_ShowChosenMons
 	.globl gBattleFactoryScreenData_085DBE40
 gBattleFactoryScreenData_085DBE40: @ 0x085DBE40
 	@ analyzed canonical ROM range 0x085DBE40-0x085DBE57
@@ -231,7 +231,7 @@ gBattleFactoryScreenData_085DC084: @ 0x085DC084
 	@ analyzed canonical ROM range 0x085DC084-0x085DC09B
 sSpriteTemplate_085DC084: @ 0x085DC084
 	rodata_sprite_template 0x0067, 0x0066, 0x085DBEF0, 0x085DBF60, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x085DC09C: battle_factory_screen.s: Swap_ShowSummaryMonSprite, sub_0819F1A0
+	@ pret/pokeemerald-jp direct xref for 0x085DC09C: battle_factory_screen.s: Swap_ShowSummaryMonSprite, OpenMonPic
 	.globl gBattleFactoryScreenData_085DC09C
 gBattleFactoryScreenData_085DC09C: @ 0x085DC09C
 	@ analyzed canonical ROM range 0x085DC09C-0x085DC0B3

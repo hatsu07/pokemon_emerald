@@ -58,8 +58,8 @@ _08035520: .4byte 0x02024118
 _08035524: .4byte 0x082EB9F8
 	thumb_func_end BattleInitBgsAndWindows
 
-	thumb_func_start sub_08035528
-sub_08035528: @ 0x08035528
+	thumb_func_start InitBattleBgsVideo
+InitBattleBgsVideo: @ 0x08035528
 	push {lr}
 	movs r0, #2
 	bl DisableInterrupts
@@ -82,7 +82,7 @@ sub_08035528: @ 0x08035528
 	bx r0
 	.align 2, 0
 _08035560: .4byte 0x0000B040
-	thumb_func_end sub_08035528
+	thumb_func_end InitBattleBgsVideo
 
 	thumb_func_start LoadBattleMenuWindowGfx
 LoadBattleMenuWindowGfx: @ 0x08035564

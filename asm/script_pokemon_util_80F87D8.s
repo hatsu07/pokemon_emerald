@@ -34,8 +34,8 @@ _080F909C: .4byte 0x02039AA0
 _080F90A0: .4byte 0x000013BC
 	thumb_func_end SetContestTrainerGfxIds
 
-	thumb_func_start sub_080F90A4
-sub_080F90A4: @ 0x080F90A4
+	thumb_func_start GetNpcContestantLocalId
+GetNpcContestantLocalId: @ 0x080F90A4
 	push {lr}
 	ldr r0, _080F90BC
 	ldrb r0, [r0]
@@ -71,10 +71,10 @@ _080F90D4:
 	bx r0
 	.align 2, 0
 _080F90DC: .4byte 0x02037280
-	thumb_func_end sub_080F90A4
+	thumb_func_end GetNpcContestantLocalId
 
-	thumb_func_start sub_080F90E0
-sub_080F90E0: @ 0x080F90E0
+	thumb_func_start BufferContestTrainerAndMonNames
+BufferContestTrainerAndMonNames: @ 0x080F90E0
 	push {lr}
 	bl sub_080F8AF4
 	bl sub_080F8B18
@@ -82,10 +82,10 @@ sub_080F90E0: @ 0x080F90E0
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080F90E0
+	thumb_func_end BufferContestTrainerAndMonNames
 
-	thumb_func_start sub_080F90F4
-sub_080F90F4: @ 0x080F90F4
+	thumb_func_start DoesContestCategoryHaveMuseumPainting
+DoesContestCategoryHaveMuseumPainting: @ 0x080F90F4
 	push {lr}
 	ldr r0, _080F9108
 	ldrh r0, [r0]
@@ -145,19 +145,19 @@ _080F9162:
 	bx r0
 	.align 2, 0
 _080F9168: .4byte 0x02037280
-	thumb_func_end sub_080F90F4
+	thumb_func_end DoesContestCategoryHaveMuseumPainting
 
-	thumb_func_start sub_080F916C
-sub_080F916C: @ 0x080F916C
+	thumb_func_start SaveMuseumContestPainting
+SaveMuseumContestPainting: @ 0x080F916C
 	push {lr}
 	movs r0, #0xff
-	bl sub_080DE4B0
+	bl SaveContestWinner
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080F916C
+	thumb_func_end SaveMuseumContestPainting
 
-	thumb_func_start sub_080F9178
-sub_080F9178: @ 0x080F9178
+	thumb_func_start ShouldReadyContestArtist
+ShouldReadyContestArtist: @ 0x080F9178
 	push {lr}
 	ldr r0, _080F91A8
 	ldr r1, _080F91AC
@@ -197,7 +197,7 @@ _080F91C4:
 	bx r0
 	.align 2, 0
 _080F91CC: .4byte 0x02037280
-	thumb_func_end sub_080F9178
+	thumb_func_end ShouldReadyContestArtist
 
 	thumb_func_start CountPlayerContestPaintings
 CountPlayerContestPaintings: @ 0x080F91D0
@@ -228,8 +228,8 @@ _080F91F8: .4byte 0x03005AEC
 _080F91FC: .4byte 0x00002F98
 	thumb_func_end CountPlayerContestPaintings
 
-	thumb_func_start sub_080F9200
-sub_080F9200: @ 0x080F9200
+	thumb_func_start GetContestantNamesAtRank
+GetContestantNamesAtRank: @ 0x080F9200
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -411,7 +411,7 @@ _080F9346:
 	bx r0
 	.align 2, 0
 _080F9358: .4byte 0x02037284
-	thumb_func_end sub_080F9200
+	thumb_func_end GetContestantNamesAtRank
 
 	thumb_func_start ShowContestWinnerCleanup
 ShowContestWinnerCleanup: @ 0x080F935C
@@ -440,8 +440,8 @@ _080F9384: .4byte 0x03002360
 _080F9388: .4byte 0x080F935D
 	thumb_func_end ShowContestWinner
 
-	thumb_func_start sub_080F938C
-sub_080F938C: @ 0x080F938C
+	thumb_func_start SetLinkContestPlayerGfx
+SetLinkContestPlayerGfx: @ 0x080F938C
 	push {r4, r5, lr}
 	ldr r0, _080F93C0
 	ldrb r1, [r0]
@@ -512,10 +512,10 @@ _080F9414: .4byte 0x00004010
 _080F9418: .4byte 0x00004011
 _080F941C: .4byte 0x00004012
 _080F9420: .4byte 0x00004013
-	thumb_func_end sub_080F938C
+	thumb_func_end SetLinkContestPlayerGfx
 
-	thumb_func_start sub_080F9424
-sub_080F9424: @ 0x080F9424
+	thumb_func_start LoadLinkContestPlayerPalettes
+LoadLinkContestPlayerPalettes: @ 0x080F9424
 	push {r4, r5, r6, r7, lr}
 	ldr r1, _080F9498
 	movs r0, #0xc
@@ -625,7 +625,7 @@ _080F94FE:
 	.align 2, 0
 _080F9504: .4byte gObjectEventPal_Brendan
 _080F9508: .4byte 0x02039BD0
-	thumb_func_end sub_080F9424
+	thumb_func_end LoadLinkContestPlayerPalettes
 
 	thumb_func_start GiveMonArtistRibbon
 GiveMonArtistRibbon: @ 0x080F950C
@@ -707,11 +707,11 @@ _080F95AA:
 	.align 2, 0
 	thumb_func_end GiveMonArtistRibbon
 
-	thumb_func_start sub_080F95B4
-sub_080F95B4: @ 0x080F95B4
+	thumb_func_start IsContestDebugActive
+IsContestDebugActive: @ 0x080F95B4
 	movs r0, #0
 	bx lr
-	thumb_func_end sub_080F95B4
+	thumb_func_end IsContestDebugActive
 
 	thumb_func_start ShowContestEntryMonPic
 ShowContestEntryMonPic: @ 0x080F95B8
@@ -899,8 +899,8 @@ _080F9740: .4byte 0x03005B60
 _080F9744: .4byte 0x08007141
 	thumb_func_end ShowContestEntryMonPic
 
-	thumb_func_start sub_080F9748
-sub_080F9748: @ 0x080F9748
+	thumb_func_start HideContestEntryMonPic
+HideContestEntryMonPic: @ 0x080F9748
 	push {lr}
 	ldr r0, _080F9770
 	bl FindTaskIdByFunc
@@ -923,10 +923,10 @@ _080F976C:
 	.align 2, 0
 _080F9770: .4byte 0x080F9779
 _080F9774: .4byte 0x03005B60
-	thumb_func_end sub_080F9748
+	thumb_func_end HideContestEntryMonPic
 
-	thumb_func_start sub_080F9778
-sub_080F9778: @ 0x080F9778
+	thumb_func_start Task_ShowContestEntryMonPic
+Task_ShowContestEntryMonPic: @ 0x080F9778
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1012,7 +1012,7 @@ _080F9828:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080F9778
+	thumb_func_end Task_ShowContestEntryMonPic
 
 	thumb_func_start ScriptGetMultiplayerId
 ScriptGetMultiplayerId: @ 0x080F9830
@@ -1094,8 +1094,8 @@ _080F98BA:
 _080F98C8: .4byte 0x02037290
 	thumb_func_end ScriptRandom
 
-	thumb_func_start sub_080F98CC
-sub_080F98CC: @ 0x080F98CC
+	thumb_func_start GetContestRand
+GetContestRand: @ 0x080F98CC
 	ldr r2, _080F98E0
 	ldr r1, [r2]
 	ldr r0, _080F98E4
@@ -1109,10 +1109,10 @@ sub_080F98CC: @ 0x080F98CC
 _080F98E0: .4byte 0x03005E18
 _080F98E4: .4byte 0x41C64E6D
 _080F98E8: .4byte 0x00006073
-	thumb_func_end sub_080F98CC
+	thumb_func_end GetContestRand
 
-	thumb_func_start sub_080F98EC
-sub_080F98EC: @ 0x080F98EC
+	thumb_func_start LinkContestWaitForConnection
+LinkContestWaitForConnection: @ 0x080F98EC
 	push {lr}
 	ldr r0, _080F9900
 	ldrb r1, [r0]
@@ -1134,10 +1134,10 @@ _080F990E:
 	bx r1
 	.align 2, 0
 _080F9914: .4byte 0x080F9919
-	thumb_func_end sub_080F98EC
+	thumb_func_end LinkContestWaitForConnection
 
-	thumb_func_start sub_080F9918
-sub_080F9918: @ 0x080F9918
+	thumb_func_start Task_LinkContestWaitForConnection
+Task_LinkContestWaitForConnection: @ 0x080F9918
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1178,10 +1178,10 @@ _080F9964:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080F9918
+	thumb_func_end Task_LinkContestWaitForConnection
 
-	thumb_func_start sub_080F996C
-sub_080F996C: @ 0x080F996C
+	thumb_func_start LinkContestTryShowWirelessIndicator
+LinkContestTryShowWirelessIndicator: @ 0x080F996C
 	push {lr}
 	ldr r0, _080F9994
 	ldrb r1, [r0]
@@ -1203,10 +1203,10 @@ _080F998E:
 	.align 2, 0
 _080F9994: .4byte 0x02039BCA
 _080F9998: .4byte 0x030031C4
-	thumb_func_end sub_080F996C
+	thumb_func_end LinkContestTryShowWirelessIndicator
 
-	thumb_func_start sub_080F999C
-sub_080F999C: @ 0x080F999C
+	thumb_func_start LinkContestTryHideWirelessIndicator
+LinkContestTryHideWirelessIndicator: @ 0x080F999C
 	push {lr}
 	ldr r0, _080F99BC
 	ldrb r1, [r0]
@@ -1225,10 +1225,10 @@ _080F99B6:
 	.align 2, 0
 _080F99BC: .4byte 0x02039BCA
 _080F99C0: .4byte 0x030031C4
-	thumb_func_end sub_080F999C
+	thumb_func_end LinkContestTryHideWirelessIndicator
 
-	thumb_func_start sub_080F99C4
-sub_080F99C4: @ 0x080F99C4
+	thumb_func_start IsContestWithRSPlayer
+IsContestWithRSPlayer: @ 0x080F99C4
 	push {lr}
 	ldr r0, _080F99D8
 	ldrb r1, [r0]
@@ -1246,20 +1246,20 @@ _080F99DE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080F99C4
+	thumb_func_end IsContestWithRSPlayer
 
-	thumb_func_start sub_080F99E4
-sub_080F99E4: @ 0x080F99E4
+	thumb_func_start ClearLinkContestFlags
+ClearLinkContestFlags: @ 0x080F99E4
 	ldr r1, _080F99EC
 	movs r0, #0
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
 _080F99EC: .4byte 0x02039BCA
-	thumb_func_end sub_080F99E4
+	thumb_func_end ClearLinkContestFlags
 
-	thumb_func_start sub_080F99F0
-sub_080F99F0: @ 0x080F99F0
+	thumb_func_start IsWirelessContest
+IsWirelessContest: @ 0x080F99F0
 	push {lr}
 	ldr r0, _080F9A04
 	ldrb r1, [r0]
@@ -1277,7 +1277,7 @@ _080F9A0A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080F99F0
+	thumb_func_end IsWirelessContest
 
 	thumb_func_start HealPlayerParty
 HealPlayerParty: @ 0x080F9A10
@@ -1536,8 +1536,8 @@ _080F9BF8:
 	.align 2, 0
 	thumb_func_end CheckPartyMonHasHeldItem
 
-	thumb_func_start sub_080F9C00
-sub_080F9C00: @ 0x080F9C00
+	thumb_func_start DoesPartyHaveEnigmaBerry
+DoesPartyHaveEnigmaBerry: @ 0x080F9C00
 	push {r4, lr}
 	movs r0, #0xaf
 	bl CheckPartyMonHasHeldItem
@@ -1559,7 +1559,7 @@ _080F9C22:
 	bx r1
 	.align 2, 0
 _080F9C2C: .4byte 0x02021C40
-	thumb_func_end sub_080F9C00
+	thumb_func_end DoesPartyHaveEnigmaBerry
 
 	thumb_func_start CreateScriptedWildMon
 CreateScriptedWildMon: @ 0x080F9C30
@@ -1687,8 +1687,8 @@ _080F9D18: .4byte 0x02037290
 _080F9D1C: .4byte 0x08085B35
 	thumb_func_end CB2_ReturnFromChooseHalfParty
 
-	thumb_func_start sub_080F9D20
-sub_080F9D20: @ 0x080F9D20
+	thumb_func_start ChoosePartyForBattleFrontier
+ChoosePartyForBattleFrontier: @ 0x080F9D20
 	push {lr}
 	ldr r1, _080F9D3C
 	ldr r0, _080F9D40
@@ -1705,10 +1705,10 @@ sub_080F9D20: @ 0x080F9D20
 _080F9D3C: .4byte 0x03002360
 _080F9D40: .4byte 0x080F9D49
 _080F9D44: .4byte 0x02037280
-	thumb_func_end sub_080F9D20
+	thumb_func_end ChoosePartyForBattleFrontier
 
-	thumb_func_start sub_080F9D48
-sub_080F9D48: @ 0x080F9D48
+	thumb_func_start CB2_ReturnFromChooseBattleFrontierParty
+CB2_ReturnFromChooseBattleFrontierParty: @ 0x080F9D48
 	push {lr}
 	ldr r0, _080F9D58
 	ldrb r1, [r0]
@@ -1732,7 +1732,7 @@ _080F9D66:
 	.align 2, 0
 _080F9D70: .4byte 0x02037290
 _080F9D74: .4byte 0x08085B35
-	thumb_func_end sub_080F9D48
+	thumb_func_end CB2_ReturnFromChooseBattleFrontierParty
 
 	thumb_func_start ReducePlayerPartyToSelectedMons
 ReducePlayerPartyToSelectedMons: @ 0x080F9D78

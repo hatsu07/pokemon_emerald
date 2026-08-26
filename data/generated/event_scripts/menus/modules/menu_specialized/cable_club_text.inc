@@ -868,7 +868,7 @@ gText_Rom_24B354: @ 0x0824B354
 	.if (. - gText_Rom_24B354) < 0x1b
 	.space 0x1b - (. - gText_Rom_24B354)
 	.endif
-	@ asm/contest.s:5766 sub_080D9DD8
+	@ asm/contest.s:5766 Task_EndAppeals
 	.globl gText_Rom_24B36F
 gText_Rom_24B36F: @ 0x0824B36F
 	.string "アピールタイム　しゅうりょう！{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{EOS}"

@@ -154,7 +154,7 @@ gPokedexInterface_Gfx: @ 0x085388EC
 	.if (. - gPokedexInterface_Gfx) != 0x708
 	.error "gPokedexInterface_Gfx compressed slot size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x08538FF4: pokedex.s: sub_080BC010
+	@ pret/pokeemerald-jp direct xref for 0x08538FF4: pokedex.s: CreatePokedexList
 	.globl gPokedexData_08538FF4
 gPokedexData_08538FF4: @ 0x08538FF4
 	@ analyzed canonical ROM range 0x08538FF4-0x08539329
@@ -212,7 +212,7 @@ gPokedexData_08538FF4: @ 0x08538FF4
 	.2byte 0x00D9, 0x007C, 0x00F9, 0x0151, 0x012A, 0x0110, 0x0052, 0x017A
 	.2byte 0x017B, 0x0179, 0x0180, 0x00A6, 0x00A5, 0x0025, 0x013B, 0x0100
 	.2byte 0x00BD, 0x009E, 0x0042
-	@ pret/pokeemerald-jp direct xref for 0x0853932A: pokedex.s: sub_080BC010
+	@ pret/pokeemerald-jp direct xref for 0x0853932A: pokedex.s: CreatePokedexList
 	.globl gPokedexData_0853932A
 gPokedexData_0853932A: @ 0x0853932A
 	@ analyzed canonical ROM range 0x0853932A-0x0853962D
@@ -267,7 +267,7 @@ gPokedexData_0853932A: @ 0x0853932A
 	.2byte 0x005F, 0x0095, 0x00F9, 0x0083, 0x0143, 0x00E2, 0x0179, 0x0082
 	.2byte 0x0129, 0x016A, 0x004C, 0x017E, 0x0132, 0x0141, 0x00D0, 0x008F
 	.2byte 0x0178, 0x017F
-	@ pret/pokeemerald-jp direct xref for 0x0853962E: pokedex.s: sub_080BC010
+	@ pret/pokeemerald-jp direct xref for 0x0853962E: pokedex.s: CreatePokedexList
 	.globl gPokedexData_0853962E
 gPokedexData_0853962E: @ 0x0853962E
 	@ analyzed canonical ROM range 0x0853962E-0x08539AE3
@@ -360,13 +360,13 @@ sSpriteTemplate_08539AE4: @ 0x08539AE4
 gPokedexData_08539AFC: @ 0x08539AFC
 	@ analyzed canonical ROM range 0x08539AFC-0x08539B13
 sSpriteTemplate_08539AFC: @ 0x08539AFC
-	rodata_sprite_template 0x1000, 0x1000, 0x0853993C, 0x08539A68, 0, gDummySpriteAffineAnimTable, sub_080BDDF8
+	rodata_sprite_template 0x1000, 0x1000, 0x0853993C, 0x08539A68, 0, gDummySpriteAffineAnimTable, SpriteCB_ScrollArrow
 	@ pret/pokeemerald-jp direct xref for 0x08539B14: pokedex.s: CreateInterfaceSprites
 	.globl gPokedexData_08539B14
 gPokedexData_08539B14: @ 0x08539B14
 	@ analyzed canonical ROM range 0x08539B14-0x08539B2B
 sSpriteTemplate_08539B14: @ 0x08539B14
-	rodata_sprite_template 0x1000, 0x1000, 0x08539944, 0x08539A70, 0, gDummySpriteAffineAnimTable, sub_080BDEF8
+	rodata_sprite_template 0x1000, 0x1000, 0x08539944, 0x08539A70, 0, gDummySpriteAffineAnimTable, SpriteCB_DexListInterfaceText
 	@ pret/pokeemerald-jp direct xref for 0x08539B2C: pokedex.s: CreateInterfaceSprites
 	.globl gPokedexData_08539B2C
 gPokedexData_08539B2C: @ 0x08539B2C
@@ -378,67 +378,67 @@ sSpriteTemplate_08539B2C: @ 0x08539B2C
 gPokedexData_08539B44: @ 0x08539B44
 	@ analyzed canonical ROM range 0x08539B44-0x08539B5B
 sSpriteTemplate_08539B44: @ 0x08539B44
-	rodata_sprite_template 0x1000, 0x1000, 0x08539954, 0x08539A80, 0, gDummySpriteAffineAnimTable, sub_080BDBEC
+	rodata_sprite_template 0x1000, 0x1000, 0x08539954, 0x08539A80, 0, gDummySpriteAffineAnimTable, SpriteCB_SeenOwnInfo
 	@ pret/pokeemerald-jp direct xref for 0x08539B5C: pokedex.s: CreateInterfaceSprites
 	.globl gPokedexData_08539B5C
 gPokedexData_08539B5C: @ 0x08539B5C
 	@ analyzed canonical ROM range 0x08539B5C-0x08539B73
 sSpriteTemplate_08539B5C: @ 0x08539B5C
-	rodata_sprite_template 0x1000, 0x1000, 0x08539944, 0x08539A88, 0, gDummySpriteAffineAnimTable, sub_080BDBEC
+	rodata_sprite_template 0x1000, 0x1000, 0x08539944, 0x08539A88, 0, gDummySpriteAffineAnimTable, SpriteCB_SeenOwnInfo
 	@ pret/pokeemerald-jp direct xref for 0x08539B74: pokedex.s: CreateInterfaceSprites
 	.globl gPokedexData_08539B74
 gPokedexData_08539B74: @ 0x08539B74
 	@ analyzed canonical ROM range 0x08539B74-0x08539B8B
 sSpriteTemplate_08539B74: @ 0x08539B74
-	rodata_sprite_template 0x1000, 0x1000, 0x0853995C, 0x08539A90, 0, gDummySpriteAffineAnimTable, sub_080BDBEC
+	rodata_sprite_template 0x1000, 0x1000, 0x0853995C, 0x08539A90, 0, gDummySpriteAffineAnimTable, SpriteCB_SeenOwnInfo
 	@ pret/pokeemerald-jp direct xref for 0x08539B8C: pokedex.s: CreateInterfaceSprites
 	.globl gPokedexData_08539B8C
 gPokedexData_08539B8C: @ 0x08539B8C
 	@ analyzed canonical ROM range 0x08539B8C-0x08539BA3
 sSpriteTemplate_08539B8C: @ 0x08539B8C
-	rodata_sprite_template 0x1000, 0x1000, 0x0853995C, 0x08539AB8, 0, gDummySpriteAffineAnimTable, sub_080BDBEC
+	rodata_sprite_template 0x1000, 0x1000, 0x0853995C, 0x08539AB8, 0, gDummySpriteAffineAnimTable, SpriteCB_SeenOwnInfo
 	@ pret/pokeemerald-jp direct xref for 0x08539BA4: pokedex.s: CreateInterfaceSprites
 	.globl gPokedexData_08539BA4
 gPokedexData_08539BA4: @ 0x08539BA4
 	@ analyzed canonical ROM range 0x08539BA4-0x08539BBB
 sSpriteTemplate_08539BA4: @ 0x08539BA4
 	rodata_sprite_template 0x1000, 0x1000, 0x0853995C, 0x08539AE0, 0, gDummySpriteAffineAnimTable, sub_080BDFD4
-	@ pret/pokeemerald-jp direct xref for 0x08539BBC: pokedex.s: sub_080BBC50, sub_080C0850
+	@ pret/pokeemerald-jp direct xref for 0x08539BBC: pokedex.s: LoadPokedexListPage, sub_080C0850
 	.globl gPokedexData_08539BBC
 gPokedexData_08539BBC: @ 0x08539BBC
 	@ analyzed canonical ROM range 0x08539BBC-0x08539BCB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x88EC, 0x0853, 0x2000, 0x1000, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x08539BCC: pokedex.s: sub_080BBC50, sub_080C0850
+	@ pret/pokeemerald-jp direct xref for 0x08539BCC: pokedex.s: LoadPokedexListPage, sub_080C0850
 	.globl gPokedexData_08539BCC
 gPokedexData_08539BCC: @ 0x08539BCC
 	@ analyzed canonical ROM range 0x08539BCC-0x08539BDB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x7420, 0x0853, 0x1000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x08539BDC: pokedex.s: sub_080BCE3C
+	@ pret/pokeemerald-jp direct xref for 0x08539BDC: pokedex.s: TryDoPokedexScroll
 	.globl gPokedexData_08539BDC
 gPokedexData_08539BDC: @ 0x08539BDC
 	@ analyzed canonical ROM range 0x08539BDC-0x08539BE0
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x04, 0x08, 0x10, 0x20, 0x20
-	@ pret/pokeemerald-jp direct xref for 0x08539BE1: pokedex.s: sub_080BCE3C
+	@ pret/pokeemerald-jp direct xref for 0x08539BE1: pokedex.s: TryDoPokedexScroll
 	.globl gPokedexData_08539BE1
 gPokedexData_08539BE1: @ 0x08539BE1
 	@ analyzed canonical ROM range 0x08539BE1-0x08539BE7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x7 bytes=7
 	.byte 0x08, 0x04, 0x02, 0x01, 0x01, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08539BE8: pokedex.s: sub_080BBC50
+	@ pret/pokeemerald-jp direct xref for 0x08539BE8: pokedex.s: LoadPokedexListPage
 	.globl gPokedexData_08539BE8
 gPokedexData_08539BE8: @ 0x08539BE8
 	@ analyzed canonical ROM range 0x08539BE8-0x08539BF7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x00C0, 0x0000, 0x10D1, 0x0000, 0x20EA, 0x0000, 0x30F3, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x08539BF8: pokedex.s: sub_080BBC50
+	@ pret/pokeemerald-jp direct xref for 0x08539BF8: pokedex.s: LoadPokedexListPage
 	.globl gPokedexData_08539BF8
 gPokedexData_08539BF8: @ 0x08539BF8
 	@ analyzed canonical ROM range 0x08539BF8-0x08539C07

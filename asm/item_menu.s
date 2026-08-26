@@ -39,8 +39,8 @@ CB2_BagMenuFromStartMenu: @ 0x081AA914
 _081AA924: .4byte 0x08085AFD
 	thumb_func_end CB2_BagMenuFromStartMenu
 
-	thumb_func_start sub_081AA928
-sub_081AA928: @ 0x081AA928
+	thumb_func_start CB2_BagMenuFromBattle
+CB2_BagMenuFromBattle: @ 0x081AA928
 	push {lr}
 	bl InBattlePyramid
 	lsls r0, r0, #0x18
@@ -56,13 +56,13 @@ _081AA940: .4byte 0x0805996D
 _081AA944:
 	ldr r1, _081AA950
 	movs r0, #1
-	bl sub_081C47A0
+	bl GoToBattlePyramidBagMenu
 _081AA94C:
 	pop {r0}
 	bx r0
 	.align 2, 0
 _081AA950: .4byte 0x0805996D
-	thumb_func_end sub_081AA928
+	thumb_func_end CB2_BagMenuFromBattle
 
 	thumb_func_start CB2_ChooseBerry
 CB2_ChooseBerry: @ 0x081AA954
@@ -77,8 +77,8 @@ CB2_ChooseBerry: @ 0x081AA954
 _081AA964: .4byte 0x08085B19
 	thumb_func_end CB2_ChooseBerry
 
-	thumb_func_start sub_081AA968
-sub_081AA968: @ 0x081AA968
+	thumb_func_start ChooseBerryForMachine
+ChooseBerryForMachine: @ 0x081AA968
 	push {lr}
 	adds r2, r0, #0
 	movs r0, #5
@@ -86,7 +86,7 @@ sub_081AA968: @ 0x081AA968
 	bl GoToBagMenu
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081AA968
+	thumb_func_end ChooseBerryForMachine
 
 	thumb_func_start CB2_GoToSellMenu
 CB2_GoToSellMenu: @ 0x081AA978
@@ -101,8 +101,8 @@ CB2_GoToSellMenu: @ 0x081AA978
 _081AA988: .4byte 0x080DF195
 	thumb_func_end CB2_GoToSellMenu
 
-	thumb_func_start sub_081AA98C
-sub_081AA98C: @ 0x081AA98C
+	thumb_func_start CB2_GoToItemDepositMenu
+CB2_GoToItemDepositMenu: @ 0x081AA98C
 	push {lr}
 	ldr r2, _081AA99C
 	movs r0, #6
@@ -112,10 +112,10 @@ sub_081AA98C: @ 0x081AA98C
 	bx r0
 	.align 2, 0
 _081AA99C: .4byte 0x0816B141
-	thumb_func_end sub_081AA98C
+	thumb_func_end CB2_GoToItemDepositMenu
 
-	thumb_func_start sub_081AA9A0
-sub_081AA9A0: @ 0x081AA9A0
+	thumb_func_start ApprenticeOpenBagMenu
+ApprenticeOpenBagMenu: @ 0x081AA9A0
 	push {lr}
 	ldr r2, _081AA9BC
 	movs r0, #9
@@ -132,10 +132,10 @@ sub_081AA9A0: @ 0x081AA9A0
 _081AA9BC: .4byte 0x081ADC79
 _081AA9C0: .4byte 0x02037282
 _081AA9C4: .4byte 0x02037290
-	thumb_func_end sub_081AA9A0
+	thumb_func_end ApprenticeOpenBagMenu
 
-	thumb_func_start sub_081AA9C8
-sub_081AA9C8: @ 0x081AA9C8
+	thumb_func_start FavorLadyOpenBagMenu
+FavorLadyOpenBagMenu: @ 0x081AA9C8
 	push {lr}
 	ldr r2, _081AA9E0
 	movs r0, #7
@@ -149,10 +149,10 @@ sub_081AA9C8: @ 0x081AA9C8
 	.align 2, 0
 _081AA9E0: .4byte 0x081ADCC9
 _081AA9E4: .4byte 0x02037290
-	thumb_func_end sub_081AA9C8
+	thumb_func_end FavorLadyOpenBagMenu
 
-	thumb_func_start sub_081AA9E8
-sub_081AA9E8: @ 0x081AA9E8
+	thumb_func_start QuizLadyOpenBagMenu
+QuizLadyOpenBagMenu: @ 0x081AA9E8
 	push {lr}
 	ldr r2, _081AAA00
 	movs r0, #8
@@ -166,7 +166,7 @@ sub_081AA9E8: @ 0x081AA9E8
 	.align 2, 0
 _081AAA00: .4byte 0x081ADD0D
 _081AAA04: .4byte 0x02037290
-	thumb_func_end sub_081AA9E8
+	thumb_func_end QuizLadyOpenBagMenu
 
 	thumb_func_start GoToBagMenu
 GoToBagMenu: @ 0x081AAA08
@@ -295,7 +295,7 @@ vblank_cb_bag_menu: @ 0x081AAAF0
 CB2_Bag: @ 0x081AAB04
 	push {lr}
 _081AAB06:
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -305,7 +305,7 @@ _081AAB06:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	beq _081AAB2A
-	bl sub_081221B8
+	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -400,7 +400,7 @@ _081AABF6:
 	adds r1, r2, r0
 	b _081AAD8A
 _081AABFE:
-	bl sub_081221B8
+	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081AAC0C
@@ -448,9 +448,9 @@ _081AAC52:
 	.align 2, 0
 _081AAC60: .4byte 0x03002360
 _081AAC64:
-	bl sub_081AB818
+	bl UpdatePocketItemLists
 	bl SetPocketListPositions
-	bl sub_081AB88C
+	bl InitPocketScrollPositions
 	b _081AAD82
 _081AAC72:
 	bl AllocateBagItemListBuffers
@@ -492,7 +492,7 @@ _081AACC0: .4byte 0x03002360
 _081AACC4:
 	ldr r4, _081AAD04
 	ldrb r0, [r4, #4]
-	bl sub_081AAF60
+	bl CreateBagInputHandlerTask
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
 	lsrs r5, r5, #0x18
@@ -800,8 +800,8 @@ _081AAF56:
 	.align 2, 0
 	thumb_func_end LoadBagMenu_Graphics
 
-	thumb_func_start sub_081AAF60
-sub_081AAF60: @ 0x081AAF60
+	thumb_func_start CreateBagInputHandlerTask
+CreateBagInputHandlerTask: @ 0x081AAF60
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -822,7 +822,7 @@ _081AAF76:
 	bx r1
 	.align 2, 0
 _081AAF84: .4byte 0x081ABAB5
-	thumb_func_end sub_081AAF60
+	thumb_func_end CreateBagInputHandlerTask
 
 	thumb_func_start AllocateBagItemListBuffers
 AllocateBagItemListBuffers: @ 0x081AAF88
@@ -1594,8 +1594,8 @@ _081AB5C8: .4byte 0x0203CB24
 _081AB5CC: .4byte 0x00000829
 	thumb_func_end bag_menu_add_pocket_scroll_arrow_indicators_maybe
 
-	thumb_func_start sub_081AB5D0
-sub_081AB5D0: @ 0x081AB5D0
+	thumb_func_start BagDestroyPocketScrollArrowPair
+BagDestroyPocketScrollArrowPair: @ 0x081AB5D0
 	push {r4, lr}
 	ldr r4, _081AB5F8
 	ldr r0, [r4]
@@ -1611,14 +1611,14 @@ sub_081AB5D0: @ 0x081AB5D0
 	movs r1, #0xff
 	strb r1, [r0]
 _081AB5EE:
-	bl sub_081AB648
+	bl DestroyPocketSwitchArrowPair
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _081AB5F8: .4byte 0x0203CB20
 _081AB5FC: .4byte 0x0000081E
-	thumb_func_end sub_081AB5D0
+	thumb_func_end BagDestroyPocketScrollArrowPair
 
 	thumb_func_start bag_menu_add_list_scroll_arrow_indicators_maybe
 bag_menu_add_list_scroll_arrow_indicators_maybe: @ 0x081AB600
@@ -1656,8 +1656,8 @@ _081AB640: .4byte 0x085DF8CC
 _081AB644: .4byte 0x0203CB2A
 	thumb_func_end bag_menu_add_list_scroll_arrow_indicators_maybe
 
-	thumb_func_start sub_081AB648
-sub_081AB648: @ 0x081AB648
+	thumb_func_start DestroyPocketSwitchArrowPair
+DestroyPocketSwitchArrowPair: @ 0x081AB648
 	push {r4, lr}
 	ldr r4, _081AB66C
 	ldr r0, [r4]
@@ -1679,7 +1679,7 @@ _081AB666:
 	.align 2, 0
 _081AB66C: .4byte 0x0203CB20
 _081AB670: .4byte 0x0000081F
-	thumb_func_end sub_081AB648
+	thumb_func_end DestroyPocketSwitchArrowPair
 
 	thumb_func_start FreeBagItemListBuffers
 FreeBagItemListBuffers: @ 0x081AB674
@@ -1702,8 +1702,8 @@ _081AB69C: .4byte 0x0203CB40
 _081AB6A0: .4byte 0x0203CB20
 	thumb_func_end FreeBagItemListBuffers
 
-	thumb_func_start unknown_ItemMenu_Confirm
-unknown_ItemMenu_Confirm: @ 0x081AB6A4
+	thumb_func_start Task_FadeAndCloseBagMenu
+Task_FadeAndCloseBagMenu: @ 0x081AB6A4
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -1730,7 +1730,7 @@ unknown_ItemMenu_Confirm: @ 0x081AB6A4
 	.align 2, 0
 _081AB6D4: .4byte 0x03005B60
 _081AB6D8: .4byte 0x081AB6DD
-	thumb_func_end unknown_ItemMenu_Confirm
+	thumb_func_end Task_FadeAndCloseBagMenu
 
 	thumb_func_start TaskCloseBagMenu_2
 TaskCloseBagMenu_2: @ 0x081AB6DC
@@ -1775,7 +1775,7 @@ _081AB730:
 	ldr r0, [r4]
 	bl SetMainCallback2
 _081AB736:
-	bl sub_081AB5D0
+	bl BagDestroyPocketScrollArrowPair
 	bl ResetSpriteData
 	bl FreeAllSpritePalettes
 	bl FreeBagItemListBuffers
@@ -1788,8 +1788,8 @@ _081AB74C:
 	.align 2, 0
 	thumb_func_end TaskCloseBagMenu_2
 
-	thumb_func_start sub_081AB754
-sub_081AB754: @ 0x081AB754
+	thumb_func_start UpdatePocketItemList
+UpdatePocketItemList: @ 0x081AB754
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1889,15 +1889,15 @@ _081AB80C:
 	bx r0
 	.align 2, 0
 _081AB814: .4byte 0x0000082E
-	thumb_func_end sub_081AB754
+	thumb_func_end UpdatePocketItemList
 
-	thumb_func_start sub_081AB818
-sub_081AB818: @ 0x081AB818
+	thumb_func_start UpdatePocketItemLists
+UpdatePocketItemLists: @ 0x081AB818
 	push {r4, lr}
 	movs r4, #0
 _081AB81C:
 	adds r0, r4, #0
-	bl sub_081AB754
+	bl UpdatePocketItemList
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1907,7 +1907,7 @@ _081AB81C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081AB818
+	thumb_func_end UpdatePocketItemLists
 
 	thumb_func_start SetInitialScrollAndCursorPositions
 SetInitialScrollAndCursorPositions: @ 0x081AB834
@@ -1930,7 +1930,7 @@ SetInitialScrollAndCursorPositions: @ 0x081AB834
 	adds r3, r3, r0
 	ldrb r3, [r3]
 	adds r0, r4, #0
-	bl sub_08122268
+	bl SetCursorWithinListBounds
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -1958,8 +1958,8 @@ _081AB874:
 	.align 2, 0
 	thumb_func_end SetPocketListPositions
 
-	thumb_func_start sub_081AB88C
-sub_081AB88C: @ 0x081AB88C
+	thumb_func_start InitPocketScrollPositions
+InitPocketScrollPositions: @ 0x081AB88C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	movs r5, #0
@@ -1982,7 +1982,7 @@ _081AB898:
 	ldrb r3, [r3]
 	movs r4, #8
 	str r4, [sp]
-	bl sub_081222A4
+	bl SetCursorScrollWithinListBounds
 	adds r0, r5, #1
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1996,7 +1996,7 @@ _081AB898:
 _081AB8CC: .4byte 0x0203CB36
 _081AB8D0: .4byte 0x0203CB20
 _081AB8D4: .4byte 0x0000082E
-	thumb_func_end sub_081AB88C
+	thumb_func_end InitPocketScrollPositions
 
 	thumb_func_start GetItemListPosition
 GetItemListPosition: @ 0x081AB8D8
@@ -2102,7 +2102,7 @@ BagMenu_InitListsMenu: @ 0x081AB968
 	adds r2, r4, #0
 	bl DestroyListMenuTask
 	ldrb r0, [r7, #5]
-	bl sub_081AB754
+	bl UpdatePocketItemList
 	ldrb r0, [r7, #5]
 	bl SetInitialScrollAndCursorPositions
 	ldrb r0, [r7, #5]
@@ -2256,7 +2256,7 @@ Task_BagMenu: @ 0x081ABAB4
 	subs r1, #0xa
 	adds r0, r0, r1
 	mov r8, r0
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -2287,7 +2287,7 @@ _081ABB00:
 	mov sl, r0
 	cmp r0, #0
 	beq _081ABB9C
-	bl sub_081AC084
+	bl CanSwapItems
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -2384,7 +2384,7 @@ _081ABBF0: .4byte 0x081AB6A5
 _081ABBF4:
 	movs r0, #5
 	bl PlaySE
-	bl sub_081AB5D0
+	bl BagDestroyPocketScrollArrowPair
 	ldrb r0, [r6]
 	movs r1, #2
 	bl BagMenu_PrintCursor_
@@ -2605,7 +2605,7 @@ SwitchBagPocket: @ 0x081ABD34
 	movs r2, #4
 	orrs r1, r2
 	strb r1, [r0]
-	bl sub_081AB5D0
+	bl BagDestroyPocketScrollArrowPair
 _081ABDB6:
 	ldr r6, _081ABE00
 	ldrb r1, [r6, #5]
@@ -2728,7 +2728,7 @@ sub_081ABEC0: @ 0x081ABEC0
 	lsls r0, r0, #3
 	ldr r1, _081ABEF8
 	adds r6, r0, r1
-	bl sub_081221B8
+	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081ABF38
@@ -2936,8 +2936,8 @@ _081AC072:
 _081AC080: .4byte 0x0000102B
 	thumb_func_end BagMenu_DrawPocketIndicatorSquare
 
-	thumb_func_start sub_081AC084
-sub_081AC084: @ 0x081AC084
+	thumb_func_start CanSwapItems
+CanSwapItems: @ 0x081AC084
 	push {lr}
 	ldr r1, _081AC0A0
 	ldrb r0, [r1, #4]
@@ -2959,7 +2959,7 @@ _081AC0A6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081AC084
+	thumb_func_end CanSwapItems
 
 	thumb_func_start BagMenu_SwapItems
 BagMenu_SwapItems: @ 0x081AC0AC
@@ -3029,7 +3029,7 @@ BagMenu_SwapItems: @ 0x081AC0AC
 	bl BagMenu_Print
 	ldrb r0, [r6, #2]
 	bl UpdateItemMenuSwapLinePos
-	bl sub_081AB648
+	bl DestroyPocketSwitchArrowPair
 	ldrb r0, [r6]
 	movs r1, #2
 	bl BagMenu_PrintCursor_
@@ -3057,8 +3057,8 @@ _081AC17C: .4byte 0x085C947F
 _081AC180: .4byte 0x081AC185
 	thumb_func_end BagMenu_SwapItems
 
-	thumb_func_start sub_081AC184
-sub_081AC184: @ 0x081AC184
+	thumb_func_start Task_HandleSwappingItemsInput
+Task_HandleSwappingItemsInput: @ 0x081AC184
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3069,7 +3069,7 @@ sub_081AC184: @ 0x081AC184
 	lsls r0, r0, #3
 	ldr r1, _081AC1D0
 	adds r4, r0, r1
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -3141,7 +3141,7 @@ _081AC224:
 	beq _081AC23E
 _081AC236:
 	adds r0, r6, #0
-	bl sub_081AC25C
+	bl DoItemSwap
 	b _081AC252
 _081AC23E:
 	adds r0, r6, #0
@@ -3151,17 +3151,17 @@ _081AC246:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r6, #0
-	bl sub_081AC25C
+	bl DoItemSwap
 _081AC252:
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081AC184
+	thumb_func_end Task_HandleSwappingItemsInput
 
-	thumb_func_start sub_081AC25C
-sub_081AC25C: @ 0x081AC25C
+	thumb_func_start DoItemSwap
+DoItemSwap: @ 0x081AC25C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3274,7 +3274,7 @@ _081AC344: .4byte 0x0203CB2C
 _081AC348: .4byte 0x03006050
 _081AC34C: .4byte 0x03005B68
 _081AC350: .4byte 0x081ABAB5
-	thumb_func_end sub_081AC25C
+	thumb_func_end DoItemSwap
 
 	thumb_func_start sub_081AC354
 sub_081AC354: @ 0x081AC354
@@ -3572,7 +3572,7 @@ _081AC5E4: .4byte 0x0203CB20
 _081AC5E8: .4byte 0x085DF87E
 _081AC5EC: .4byte 0x00000828
 _081AC5F0:
-	bl sub_081221B8
+	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -3587,7 +3587,7 @@ _081AC604:
 	beq _081AC61A
 	ldr r0, _081AC634
 	ldrh r0, [r0]
-	bl sub_08122154
+	bl IsHoldingItemAllowed
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081AC644
@@ -3940,7 +3940,7 @@ sub_081AC8BC: @ 0x081AC8BC
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	add sp, #0x14
 	pop {r3}
 	mov r8, r3
@@ -3986,7 +3986,7 @@ sub_081AC938: @ 0x081AC938
 	movs r1, #1
 	movs r2, #8
 	movs r3, #2
-	bl sub_08198ECC
+	bl PrintMenuActionGrid
 	mov r0, r8
 	str r0, [sp]
 	str r4, [sp, #4]
@@ -4058,7 +4058,7 @@ Task_HandleInBattleItemMenuInput: @ 0x081AC9FC
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	adds r6, r5, #0
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -4114,7 +4114,7 @@ Task_HandleOutOfBattleItemMenuInput: @ 0x081ACA70
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -4139,7 +4139,7 @@ _081ACAA2:
 	subs r0, #2
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
-	bl sub_081ACBF4
+	bl IsValidContextMenuPos
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081ACAB4
@@ -4174,7 +4174,7 @@ _081ACAEA:
 	adds r0, r1, #2
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
-	bl sub_081ACBF4
+	bl IsValidContextMenuPos
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081ACBE8
@@ -4207,7 +4207,7 @@ _081ACB28:
 	subs r0, r1, #1
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
-	bl sub_081ACBF4
+	bl IsValidContextMenuPos
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081ACBE8
@@ -4237,7 +4237,7 @@ _081ACB66:
 	adds r0, r1, #1
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
-	bl sub_081ACBF4
+	bl IsValidContextMenuPos
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081ACBE8
@@ -4296,8 +4296,8 @@ _081ACBE8:
 _081ACBF0: .4byte 0x085DF7EC
 	thumb_func_end Task_HandleOutOfBattleItemMenuInput
 
-	thumb_func_start sub_081ACBF4
-sub_081ACBF4: @ 0x081ACBF4
+	thumb_func_start IsValidContextMenuPos
+IsValidContextMenuPos: @ 0x081ACBF4
 	push {lr}
 	lsls r0, r0, #0x18
 	asrs r1, r0, #0x18
@@ -4329,7 +4329,7 @@ _081ACC2A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081ACBF4
+	thumb_func_end IsValidContextMenuPos
 
 	thumb_func_start BagMenu_RemoveSomeWindow
 BagMenu_RemoveSomeWindow: @ 0x081ACC30
@@ -4416,7 +4416,7 @@ _081ACCD8: .4byte 0x0203CB24
 _081ACCDC: .4byte 0x0203CB48
 _081ACCE0:
 	adds r0, r4, #0
-	bl sub_080FE564
+	bl ItemUseOutOfBattle_Berry
 _081ACCE6:
 	pop {r4, r5}
 	pop {r0}
@@ -4737,7 +4737,7 @@ Task_ActuallyToss: @ 0x081ACF48
 	adds r2, r7, #0
 	bl DestroyListMenuTask
 	ldrb r0, [r4, #5]
-	bl sub_081AB754
+	bl UpdatePocketItemList
 	ldrb r0, [r4, #5]
 	bl SetInitialScrollAndCursorPositions
 	ldrb r0, [r4, #5]
@@ -4875,7 +4875,7 @@ _081AD0C2:
 	ldr r0, _081AD0D8
 	str r0, [r1]
 	adds r0, r4, #0
-	bl unknown_ItemMenu_Confirm
+	bl Task_FadeAndCloseBagMenu
 	b _081AD0E2
 	.align 2, 0
 _081AD0D4: .4byte 0x0203CB20
@@ -4935,8 +4935,8 @@ _081AD140: .4byte 0x085C948E
 _081AD144: .4byte 0x081AD149
 	thumb_func_end BagMenu_PrintItemCantBeHeld
 
-	thumb_func_start sub_081AD148
-sub_081AD148: @ 0x081AD148
+	thumb_func_start HandleErrorMessage
+HandleErrorMessage: @ 0x081AD148
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -4956,7 +4956,7 @@ _081AD166:
 	bx r0
 	.align 2, 0
 _081AD16C: .4byte 0x03002360
-	thumb_func_end sub_081AD148
+	thumb_func_end HandleErrorMessage
 
 	thumb_func_start ItemMenu_CheckTag
 ItemMenu_CheckTag: @ 0x081AD170
@@ -4967,7 +4967,7 @@ ItemMenu_CheckTag: @ 0x081AD170
 	ldr r2, [r1]
 	ldr r1, _081AD18C
 	str r1, [r2]
-	bl unknown_ItemMenu_Confirm
+	bl Task_FadeAndCloseBagMenu
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -5064,7 +5064,7 @@ _081AD23C: .4byte 0x085C945C
 _081AD240: .4byte 0x081AD149
 _081AD244:
 	ldrh r0, [r4]
-	bl sub_08122154
+	bl IsHoldingItemAllowed
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081AD280
@@ -5097,7 +5097,7 @@ _081AD280:
 	cmp r0, #0
 	bne _081AD2A0
 	adds r0, r5, #0
-	bl unknown_ItemMenu_Confirm
+	bl Task_FadeAndCloseBagMenu
 	b _081AD2A6
 	.align 2, 0
 _081AD29C: .4byte 0x0203CB24
@@ -5207,7 +5207,7 @@ _081AD348:
 	bne _081AD3BC
 	bl ScriptContext2_Enable
 	bl FreezeEventObjects
-	bl sub_0808B1C8
+	bl PlayerFreeze
 	bl sub_0808B658
 	ldr r2, _081AD3B4
 	ldr r0, [r4]
@@ -5295,7 +5295,7 @@ _081AD42C:
 	bne _081AD444
 	bl bag_menu_AddMoney_window
 	adds r0, r5, #0
-	bl sub_081AD478
+	bl DisplaySellItemPriceAndConfirm
 	b _081AD462
 _081AD444:
 	ldrh r0, [r6]
@@ -5321,8 +5321,8 @@ _081AD470: .4byte 0x085C9A5D
 _081AD474: .4byte 0x081AD529
 	thumb_func_end DisplaySellItemAskString
 
-	thumb_func_start sub_081AD478
-sub_081AD478: @ 0x081AD478
+	thumb_func_start DisplaySellItemPriceAndConfirm
+DisplaySellItemPriceAndConfirm: @ 0x081AD478
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -5364,10 +5364,10 @@ _081AD4CC: .4byte 0x0203CB48
 _081AD4D0: .4byte 0x02021C7C
 _081AD4D4: .4byte 0x085C9A6C
 _081AD4D8: .4byte 0x081AD4DD
-	thumb_func_end sub_081AD478
+	thumb_func_end DisplaySellItemPriceAndConfirm
 
-	thumb_func_start sub_081AD4DC
-sub_081AD4DC: @ 0x081AD4DC
+	thumb_func_start AskSellItems
+AskSellItems: @ 0x081AD4DC
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5378,7 +5378,7 @@ sub_081AD4DC: @ 0x081AD4DC
 	bx r0
 	.align 2, 0
 _081AD4F0: .4byte 0x085DF8C4
-	thumb_func_end sub_081AD4DC
+	thumb_func_end AskSellItems
 
 	thumb_func_start BagMenu_CancelSell
 BagMenu_CancelSell: @ 0x081AD4F4
@@ -5522,7 +5522,7 @@ _081AD608:
 	movs r0, #8
 	bl BagMenu_RemoveWindow
 	adds r0, r4, #0
-	bl sub_081AD478
+	bl DisplaySellItemPriceAndConfirm
 	b _081AD658
 	.align 2, 0
 _081AD628: .4byte 0x03002360
@@ -5604,8 +5604,8 @@ _081AD6D4: .4byte 0x085C9A88
 _081AD6D8: .4byte 0x081AD6DD
 	thumb_func_end BagMenu_ConfirmSell
 
-	thumb_func_start sub_081AD6DC
-sub_081AD6DC: @ 0x081AD6DC
+	thumb_func_start SellItem
+SellItem: @ 0x081AD6DC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5659,7 +5659,7 @@ sub_081AD6DC: @ 0x081AD6DC
 	adds r2, r5, #0
 	bl DestroyListMenuTask
 	ldrb r0, [r7, #5]
-	bl sub_081AB754
+	bl UpdatePocketItemList
 	ldrb r0, [r7, #5]
 	bl SetInitialScrollAndCursorPositions
 	ldrb r0, [r7, #5]
@@ -5711,10 +5711,10 @@ _081AD7C4: .4byte 0x03006050
 _081AD7C8: .4byte 0x0203CB20
 _081AD7CC: .4byte 0x00000819
 _081AD7D0: .4byte 0x081AD7D5
-	thumb_func_end sub_081AD6DC
+	thumb_func_end SellItem
 
-	thumb_func_start unknown_ItemMenu_Show
-unknown_ItemMenu_Show: @ 0x081AD7D4
+	thumb_func_start WaitAfterItemSell
+WaitAfterItemSell: @ 0x081AD7D4
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -5735,7 +5735,7 @@ _081AD7F6:
 	bx r0
 	.align 2, 0
 _081AD7FC: .4byte 0x03002360
-	thumb_func_end unknown_ItemMenu_Show
+	thumb_func_end WaitAfterItemSell
 
 	thumb_func_start DisplayDepositItemAskString
 DisplayDepositItemAskString: @ 0x081AD800
@@ -6249,7 +6249,7 @@ _081ADC18:
 	bl DestroyListMenuTask
 	bl RestoreBagAfterWallyTutorial
 	adds r0, r5, #0
-	bl unknown_ItemMenu_Confirm
+	bl Task_FadeAndCloseBagMenu
 	b _081ADC3E
 _081ADC38:
 	ldrh r0, [r4, #0x10]
@@ -6261,8 +6261,8 @@ _081ADC3E:
 	bx r0
 	thumb_func_end Task_WallyTutorialBagMenu
 
-	thumb_func_start sub_081ADC44
-sub_081ADC44: @ 0x081ADC44
+	thumb_func_start ItemMenu_Show
+ItemMenu_Show: @ 0x081ADC44
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -6276,7 +6276,7 @@ sub_081ADC44: @ 0x081ADC44
 	strh r0, [r1]
 	bl BagMenu_RemoveSomeWindow
 	adds r0, r4, #0
-	bl unknown_ItemMenu_Confirm
+	bl Task_FadeAndCloseBagMenu
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -6284,7 +6284,7 @@ sub_081ADC44: @ 0x081ADC44
 _081ADC6C: .4byte 0x02037282
 _081ADC70: .4byte 0x0203CB48
 _081ADC74: .4byte 0x02037290
-	thumb_func_end sub_081ADC44
+	thumb_func_end ItemMenu_Show
 
 	thumb_func_start bag_menu_leave_maybe_3
 bag_menu_leave_maybe_3: @ 0x081ADC78
@@ -6317,7 +6317,7 @@ unknown_ItemMenu_Give2: @ 0x081ADC98
 	strh r0, [r1]
 	bl BagMenu_RemoveSomeWindow
 	adds r0, r4, #0
-	bl unknown_ItemMenu_Confirm
+	bl Task_FadeAndCloseBagMenu
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -6353,7 +6353,7 @@ unknown_ItemMenu_Confirm2: @ 0x081ADCE8
 	strh r0, [r1]
 	bl BagMenu_RemoveSomeWindow
 	adds r0, r4, #0
-	bl unknown_ItemMenu_Confirm
+	bl Task_FadeAndCloseBagMenu
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -6393,7 +6393,7 @@ SetupBagMenu_Textboxes: @ 0x081ADD2C
 	bl LoadMessageBoxGfx
 	movs r0, #0xc0
 	movs r1, #1
-	bl sub_08199F54
+	bl ListMenuLoadStdPalAt
 	ldr r0, _081ADD90
 	movs r1, #0xf0
 	movs r2, #0x20
@@ -6477,8 +6477,8 @@ BagMenu_Print: @ 0x081ADD94
 _081ADDF8: .4byte 0x085DFA1C
 	thumb_func_end BagMenu_Print
 
-	thumb_func_start sub_081ADDFC
-sub_081ADDFC: @ 0x081ADDFC
+	thumb_func_start BagMenu_GetWindowId
+BagMenu_GetWindowId: @ 0x081ADDFC
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _081ADE10
@@ -6491,7 +6491,7 @@ sub_081ADDFC: @ 0x081ADDFC
 	bx lr
 	.align 2, 0
 _081ADE10: .4byte 0x0203CB20
-	thumb_func_end sub_081ADDFC
+	thumb_func_end BagMenu_GetWindowId
 
 	thumb_func_start BagMenu_AddWindow
 BagMenu_AddWindow: @ 0x081ADE14

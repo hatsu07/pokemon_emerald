@@ -1,20 +1,20 @@
 .if .L__inc_fragment_select_dc7866d6dd89 == 1
-	@ pret/pokeemerald-jp direct xref for 0x085AD190: battle_anim_special.s: sub_08172DD0
+	@ pret/pokeemerald-jp direct xref for 0x085AD190: battle_anim_special.s: Task_ShinyStars
 	.globl gBattleAnimSpecialData_085AD190
 gBattleAnimSpecialData_085AD190:
 	@ analyzed canonical ROM range 0x085AD190-0x085AD1A7
 	.globl sSpriteTemplate_085AD190
 sSpriteTemplate_085AD190: @ 0x085AD190
-	rodata_sprite_template 0x27F9, 0x27F9, gOamData_AffineOff_ObjNormal_16x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_0815B3D8
+	rodata_sprite_template 0x27F9, 0x27F9, gOamData_AffineOff_ObjNormal_16x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimWishStar
 .elseif .L__inc_fragment_select_dc7866d6dd89 == 2
-	@ pret/pokeemerald-jp direct xref for 0x085C6144: battle_anim_special.s: sub_081717D0
+	@ pret/pokeemerald-jp direct xref for 0x085C6144: battle_anim_special.s: MakeCaptureStars
 	.globl gBattleAnimSpecialData_085C6144
 gBattleAnimSpecialData_085C6144: @ 0x085C6144
 	@ analyzed canonical ROM range 0x085C6144-0x085C614F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x020A, 0x00FD, 0x000F, 0x00FC, 0x02F6, 0x00FC
-	@ pret/pokeemerald-jp direct xref for 0x085C6150: battle_anim_special.s: DestroyBallOpenAnimationParticle, sub_08171B44
+	@ pret/pokeemerald-jp direct xref for 0x085C6150: battle_anim_special.s: DestroyBallOpenAnimationParticle, LoadBallParticleGfx
 	.globl gBallOpenParticleSpriteSheets
 gBallOpenParticleSpriteSheets: @ 0x085C6150
 	@ analyzed canonical ROM range 0x085C6150-0x085C61AF
@@ -33,7 +33,7 @@ gBallOpenParticleSpriteSheets: @ 0x085C6150
 	compressed_sprite_sheet gBattleAnimSpriteGfx_Particles, 0x100, 0xD6F5
 	compressed_sprite_sheet gBattleAnimSpriteGfx_Particles, 0x100, 0xD6F6
 	compressed_sprite_sheet gBattleAnimSpriteGfx_Particles, 0x100, 0xD6F7
-	@ pret/pokeemerald-jp direct xref for 0x085C61B0: battle_anim_special.s: DestroyBallOpenAnimationParticle, sub_08171B44
+	@ pret/pokeemerald-jp direct xref for 0x085C61B0: battle_anim_special.s: DestroyBallOpenAnimationParticle, LoadBallParticleGfx
 	.globl gBallOpenParticleSpritePalettes
 gBallOpenParticleSpritePalettes: @ 0x085C61B0
 	@ analyzed canonical ROM range 0x085C61B0-0x085C626F
@@ -137,7 +137,7 @@ gBattleAnimSpecialData_085C62AC: @ 0x085C62AC
 	.4byte 0 @ +0x54
 	.4byte gDummySpriteAffineAnimTable @ +0x58
 	.4byte SpriteCallbackDummy @ +0x5C
-	@ Ball-open particle SpriteTemplate passed directly to CreateSprite by sub_081717D0.
+	@ Ball-open particle SpriteTemplate passed directly to CreateSprite by MakeCaptureStars.
 	.globl sSpriteTemplate_BallOpenParticle_085C630C
 sSpriteTemplate_BallOpenParticle_085C630C: @ 0x085C630C
 	@ ANALYSIS: SEMANTIC_SPRITE_TEMPLATE addr=0x085C630C size=0x18
@@ -185,7 +185,7 @@ sSpriteTemplate_BallOpenParticle_085C630C: @ 0x085C630C
 	.4byte 0 @ +0xB4
 	.4byte gDummySpriteAffineAnimTable @ +0xB8
 	.4byte SpriteCallbackDummy @ +0xBC
-	@ pret/pokeemerald-jp direct xref for 0x085C63CC: battle_anim_special.s: LaunchBallFadeMonTask, sub_08172894, sub_08172974
+	@ pret/pokeemerald-jp direct xref for 0x085C63CC: battle_anim_special.s: LaunchBallFadeMonTask, Task_FadeMon_ToBallColor, Task_FadeMon_ToNormal_Step
 	.globl gBattleAnimSpecialData_085C63CC
 gBattleAnimSpecialData_085C63CC: @ 0x085C63CC
 	@ analyzed canonical ROM range 0x085C63CC-0x085C642F
@@ -228,7 +228,7 @@ gPokeblockSpriteTemplate: @ 0x085C63F4
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085C6404 size=0x4 source=v54_multi_pointer
 	.4byte gDummySpriteAffineAnimTable
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085C6408 size=0x4 source=v54_multi_pointer
-	.4byte sub_081730F0
+	.4byte SpriteCB_PokeBlock_Throw
 	.globl gBattleAnimSpecialSpriteAnim
 gBattleAnimSpecialSpriteAnim: @ 0x085C640C
 	.2byte 0x0040, 0x0001 @ ANIMCMD_FRAME(0x40, 1)
@@ -245,5 +245,5 @@ gBattleAnimSpecialSpriteTemplate: @ 0x085C6418
 	.4byte gBattleAnimSpecialSpriteAnimTable @ anims
 	.4byte 0 @ images = NULL
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
-	.4byte sub_081730F0 @ callback
+	.4byte SpriteCB_PokeBlock_Throw @ callback
 .endif

@@ -854,7 +854,7 @@ _0808D372:
 	lsrs r5, r0, #0x18
 	ldrh r0, [r7, #2]
 	adds r1, r5, #0
-	bl sub_0808E420
+	bl _PatchObjectPalette
 _0808D386:
 	ldrb r0, [r6, #6]
 	cmp r0, #0x4c
@@ -1427,7 +1427,7 @@ sprite_new: @ 0x0808D77C
 	adds r1, r6, #0
 	movs r2, #8
 	movs r3, #0x10
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	mov r2, r8
 	movs r0, #0
 	ldrsh r1, [r2, r0]
@@ -1514,7 +1514,7 @@ _0808D888:
 	lsrs r2, r1, #0x1c
 	movs r1, #0xf0
 	orrs r1, r2
-	bl sub_0808E420
+	bl _PatchObjectPalette
 _0808D89C:
 	ldr r1, [sp, #0x1c]
 	cmp r1, #0
@@ -1816,8 +1816,8 @@ _0808DAD0:
 _0808DAD8: .4byte 0x03005AEC
 	thumb_func_end RemoveEventObjectIfOutsideView
 
-	thumb_func_start sub_0808DADC
-sub_0808DADC: @ 0x0808DADC
+	thumb_func_start SpawnObjectEventsOnReturnToField
+SpawnObjectEventsOnReturnToField: @ 0x0808DADC
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -1842,7 +1842,7 @@ _0808DAF6:
 	adds r0, r6, #0
 	asrs r1, r4, #0x10
 	asrs r2, r5, #0x10
-	bl sub_0808DB28
+	bl SpawnObjectEventOnReturnToField
 _0808DB10:
 	adds r0, r6, #1
 	lsls r0, r0, #0x18
@@ -1855,10 +1855,10 @@ _0808DB10:
 	bx r0
 	.align 2, 0
 _0808DB24: .4byte 0x02036FF0
-	thumb_func_end sub_0808DADC
+	thumb_func_end SpawnObjectEventsOnReturnToField
 
-	thumb_func_start sub_0808DB28
-sub_0808DB28: @ 0x0808DB28
+	thumb_func_start SpawnObjectEventOnReturnToField
+SpawnObjectEventOnReturnToField: @ 0x0808DB28
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1953,7 +1953,7 @@ _0808DBD8:
 	mov r8, r0
 	ldrh r0, [r5, #2]
 	mov r1, r8
-	bl sub_0808E420
+	bl _PatchObjectPalette
 _0808DBEE:
 	mov r1, sp
 	ldr r2, _0808DCF4
@@ -2066,7 +2066,7 @@ _0808DC8E:
 	bl StartSpriteAnim
 _0808DCD2:
 	adds r0, r6, #0
-	bl sub_0808DCFC
+	bl ResetObjectEventFldEffData
 	ldrb r0, [r6, #0xb]
 	lsrs r0, r0, #4
 	adds r1, r4, #0
@@ -2084,10 +2084,10 @@ _0808DCE4:
 	.align 2, 0
 _0808DCF4: .4byte 0x0000FFFF
 _0808DCF8: .4byte 0x020205AC
-	thumb_func_end sub_0808DB28
+	thumb_func_end SpawnObjectEventOnReturnToField
 
-	thumb_func_start sub_0808DCFC
-sub_0808DCFC: @ 0x0808DCFC
+	thumb_func_start ResetObjectEventFldEffData
+ResetObjectEventFldEffData: @ 0x0808DCFC
 	push {lr}
 	ldrb r2, [r0]
 	movs r3, #3
@@ -2115,7 +2115,7 @@ sub_0808DCFC: @ 0x0808DCFC
 	bl EventObjectClearHeldMovement
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0808DCFC
+	thumb_func_end ResetObjectEventFldEffData
 
 	thumb_func_start SetPlayerAvatarEventObjectIdAndObjectId
 SetPlayerAvatarEventObjectIdAndObjectId: @ 0x0808DD34
@@ -2189,7 +2189,7 @@ _0808DDB2:
 	lsrs r5, r0, #0x18
 	ldrh r0, [r6, #2]
 	adds r1, r5, #0
-	bl sub_0808E420
+	bl _PatchObjectPalette
 _0808DDC6:
 	ldr r0, [r6, #0x10]
 	ldrb r2, [r0, #1]
@@ -2603,8 +2603,8 @@ EventObjectGetLocalIdAndMap: @ 0x0808E0B8
 	bx r0
 	thumb_func_end EventObjectGetLocalIdAndMap
 
-	thumb_func_start sub_0808E0CC
-sub_0808E0CC: @ 0x0808E0CC
+	thumb_func_start AllowObjectAtPosTriggerGroundEffects
+AllowObjectAtPosTriggerGroundEffects: @ 0x0808E0CC
 	push {lr}
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
@@ -2629,10 +2629,10 @@ _0808E0F4:
 	bx r0
 	.align 2, 0
 _0808E0F8: .4byte 0x02036FF0
-	thumb_func_end sub_0808E0CC
+	thumb_func_end AllowObjectAtPosTriggerGroundEffects
 
-	thumb_func_start sub_0808E0FC
-sub_0808E0FC: @ 0x0808E0FC
+	thumb_func_start SetObjectSubpriority
+SetObjectSubpriority: @ 0x0808E0FC
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -2675,10 +2675,10 @@ _0808E142:
 	.align 2, 0
 _0808E14C: .4byte 0x02036FF0
 _0808E150: .4byte 0x020205AC
-	thumb_func_end sub_0808E0FC
+	thumb_func_end SetObjectSubpriority
 
-	thumb_func_start sub_0808E154
-sub_0808E154: @ 0x0808E154
+	thumb_func_start ResetObjectSubpriority
+ResetObjectSubpriority: @ 0x0808E154
 	push {lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -2714,10 +2714,10 @@ _0808E190:
 	bx r0
 	.align 2, 0
 _0808E198: .4byte 0x02036FF0
-	thumb_func_end sub_0808E154
+	thumb_func_end ResetObjectSubpriority
 
-	thumb_func_start sub_0808E19C
-sub_0808E19C: @ 0x0808E19C
+	thumb_func_start SetObjectEventSpritePosByLocalIdAndMap
+SetObjectEventSpritePosByLocalIdAndMap: @ 0x0808E19C
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r4, [sp, #0x10]
@@ -2759,7 +2759,7 @@ _0808E1E0:
 	.align 2, 0
 _0808E1E8: .4byte 0x02036FF0
 _0808E1EC: .4byte 0x020205AC
-	thumb_func_end sub_0808E19C
+	thumb_func_end SetObjectEventSpritePosByLocalIdAndMap
 
 	thumb_func_start FreeAndReserveObjectSpritePalettes
 FreeAndReserveObjectSpritePalettes: @ 0x0808E1F0
@@ -2788,7 +2788,7 @@ LoadEventObjectPalette: @ 0x0808E204
 	lsls r0, r1, #3
 	ldr r1, _0808E22C
 	adds r0, r0, r1
-	bl sub_0808E264
+	bl LoadSpritePaletteIfTagExists
 _0808E222:
 	pop {r0}
 	bx r0
@@ -2828,8 +2828,8 @@ _0808E25A:
 _0808E260: .4byte 0x000011FF
 	thumb_func_end Unused_LoadEventObjectPaletteSet
 
-	thumb_func_start sub_0808E264
-sub_0808E264: @ 0x0808E264
+	thumb_func_start LoadSpritePaletteIfTagExists
+LoadSpritePaletteIfTagExists: @ 0x0808E264
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #4]
@@ -2850,7 +2850,7 @@ _0808E284:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0808E264
+	thumb_func_end LoadSpritePaletteIfTagExists
 
 	thumb_func_start PatchObjectPalette
 PatchObjectPalette: @ 0x0808E28C
@@ -3067,8 +3067,8 @@ _0808E418:
 	.align 2, 0
 	thumb_func_end LoadSpecialObjectReflectionPalette
 
-	thumb_func_start sub_0808E420
-sub_0808E420: @ 0x0808E420
+	thumb_func_start _PatchObjectPalette
+_PatchObjectPalette: @ 0x0808E420
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -3078,7 +3078,7 @@ sub_0808E420: @ 0x0808E420
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0808E420
+	thumb_func_end _PatchObjectPalette
 
 	thumb_func_start unref_sub_808EAC4
 unref_sub_808EAC4: @ 0x0808E434
@@ -3190,7 +3190,7 @@ MoveEventObjectToMapCoords: @ 0x0808E478
 	adds r0, r0, r1
 	strh r0, [r7, #0x22]
 	adds r0, r6, #0
-	bl sub_0808DCFC
+	bl ResetObjectEventFldEffData
 	ldrb r0, [r6, #1]
 	lsrs r0, r0, #7
 	cmp r0, #0
@@ -3908,8 +3908,8 @@ GetEventObjectFlagIdByEventObjectId: @ 0x0808E9C8
 _0808E9EC: .4byte 0x02036FF0
 	thumb_func_end GetEventObjectFlagIdByEventObjectId
 
-	thumb_func_start sub_0808E9F0
-sub_0808E9F0: @ 0x0808E9F0
+	thumb_func_start GetObjectTrainerTypeByLocalIdAndMap
+GetObjectTrainerTypeByLocalIdAndMap: @ 0x0808E9F0
 	push {lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -3940,10 +3940,10 @@ _0808EA26:
 	add sp, #4
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0808E9F0
+	thumb_func_end GetObjectTrainerTypeByLocalIdAndMap
 
-	thumb_func_start sub_0808EA2C
-sub_0808EA2C: @ 0x0808EA2C
+	thumb_func_start GetObjectTrainerTypeByObjectEventId
+GetObjectTrainerTypeByObjectEventId: @ 0x0808EA2C
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _0808EA40
@@ -3955,10 +3955,10 @@ sub_0808EA2C: @ 0x0808EA2C
 	bx lr
 	.align 2, 0
 _0808EA40: .4byte 0x02036FF0
-	thumb_func_end sub_0808EA2C
+	thumb_func_end GetObjectTrainerTypeByObjectEventId
 
-	thumb_func_start sub_0808EA44
-sub_0808EA44: @ 0x0808EA44
+	thumb_func_start GetObjectEventBerryTreeIdByLocalIdAndMap
+GetObjectEventBerryTreeIdByLocalIdAndMap: @ 0x0808EA44
 	push {lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -3989,7 +3989,7 @@ _0808EA7A:
 	add sp, #4
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0808EA44
+	thumb_func_end GetObjectEventBerryTreeIdByLocalIdAndMap
 
 	thumb_func_start EventObjectGetBerryTreeId
 EventObjectGetBerryTreeId: @ 0x0808EA80
@@ -10994,7 +10994,7 @@ CopyablePlayerMovement_GoSpeed2: @ 0x08091ACC
 	adds r3, r5, #0
 	bl EventObjectMoveDestCoords
 	adds r0, r6, #0
-	bl sub_08092D7C
+	bl GetWalkFasterMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -11933,7 +11933,7 @@ MovementType_RunInPlace_Step0: @ 0x080921D8
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092F60
+	bl GetWalkInPlaceFasterMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -12250,8 +12250,8 @@ GetWalkSlowMovementAction: @ 0x080923AC
 _080923B8: .4byte gEventObjectMovementData_084E5F9E
 	thumb_func_end GetWalkSlowMovementAction
 
-	thumb_func_start sub_080923BC
-sub_080923BC: @ 0x080923BC
+	thumb_func_start GetStepAnimTable
+GetStepAnimTable: @ 0x080923BC
 	push {lr}
 	adds r2, r0, #0
 	ldr r1, _080923C4
@@ -12274,7 +12274,7 @@ _080923D4:
 _080923DC:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080923BC
+	thumb_func_end GetStepAnimTable
 
 	thumb_func_start npc_apply_anim_looping
 npc_apply_anim_looping: @ 0x080923E0
@@ -12290,7 +12290,7 @@ npc_apply_anim_looping: @ 0x080923E0
 	adds r0, #0x2a
 	strb r2, [r0]
 	ldr r0, [r4, #8]
-	bl sub_080923BC
+	bl GetStepAnimTable
 	adds r1, r4, #0
 	adds r1, #0x2b
 	cmp r0, #0
@@ -12332,7 +12332,7 @@ obj_npc_animation_step: @ 0x08092428
 	adds r0, #0x2a
 	strb r2, [r0]
 	ldr r0, [r4, #8]
-	bl sub_080923BC
+	bl GetStepAnimTable
 	adds r2, r0, #0
 	cmp r2, #0
 	beq _08092460
@@ -12904,8 +12904,8 @@ _0809285A:
 	bx r1
 	thumb_func_end IsBerryTreeSparkling
 
-	thumb_func_start sub_08092860
-sub_08092860: @ 0x08092860
+	thumb_func_start SetBerryTreeJustPicked
+SetBerryTreeJustPicked: @ 0x08092860
 	push {lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -12943,7 +12943,7 @@ _0809289E:
 	.align 2, 0
 _080928A4: .4byte 0x020205AC
 _080928A8: .4byte 0x02036FF0
-	thumb_func_end sub_08092860
+	thumb_func_end SetBerryTreeJustPicked
 
 	thumb_func_start MoveCoords
 MoveCoords: @ 0x080928AC
@@ -12967,8 +12967,8 @@ MoveCoords: @ 0x080928AC
 _080928CC: .4byte gEventObjectMovementData_084E5FD0
 	thumb_func_end MoveCoords
 
-	thumb_func_start sub_080928D0
-sub_080928D0: @ 0x080928D0
+	thumb_func_start MoveCoordsInMapCoordIncrement
+MoveCoordsInMapCoordIncrement: @ 0x080928D0
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	ldr r3, _080928F4
@@ -12989,7 +12989,7 @@ sub_080928D0: @ 0x080928D0
 	bx r0
 	.align 2, 0
 _080928F4: .4byte gEventObjectMovementData_084E5FD0
-	thumb_func_end sub_080928D0
+	thumb_func_end MoveCoordsInMapCoordIncrement
 
 	thumb_func_start MoveCoordsInDirection
 MoveCoordsInDirection: @ 0x080928F8
@@ -13174,8 +13174,8 @@ _08092A48: .4byte 0xFFF00000
 _08092A4C: .4byte 0x03005AEC
 	thumb_func_end SetSpritePosToMapCoords
 
-	thumb_func_start sub_08092A50
-sub_08092A50: @ 0x08092A50
+	thumb_func_start SetSpritePosToOffsetMapCoords
+SetSpritePosToOffsetMapCoords: @ 0x08092A50
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -13213,7 +13213,7 @@ sub_08092A50: @ 0x08092A50
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08092A50
+	thumb_func_end SetSpritePosToOffsetMapCoords
 
 	thumb_func_start GetEventObjectMovingCameraOffset
 GetEventObjectMovingCameraOffset: @ 0x08092A9C
@@ -13646,8 +13646,8 @@ _08092D68:
 _08092D78: .4byte gEventObjectMovementData_084E6008
 	thumb_func_end sub_08092D50
 
-	thumb_func_start sub_08092D7C
-sub_08092D7C: @ 0x08092D7C
+	thumb_func_start GetWalkFasterMovementAction
+GetWalkFasterMovementAction: @ 0x08092D7C
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -13669,7 +13669,7 @@ _08092D94:
 	bx r1
 	.align 2, 0
 _08092DA4: .4byte gEventObjectMovementData_084E600D
-	thumb_func_end sub_08092D7C
+	thumb_func_end GetWalkFasterMovementAction
 
 	thumb_func_start sub_08092DA8
 sub_08092DA8: @ 0x08092DA8
@@ -13921,8 +13921,8 @@ _08092F4C:
 _08092F5C: .4byte gEventObjectMovementData_084E603F
 	thumb_func_end sub_08092F34
 
-	thumb_func_start sub_08092F60
-sub_08092F60: @ 0x08092F60
+	thumb_func_start GetWalkInPlaceFasterMovementAction
+GetWalkInPlaceFasterMovementAction: @ 0x08092F60
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -13944,7 +13944,7 @@ _08092F78:
 	bx r1
 	.align 2, 0
 _08092F88: .4byte gEventObjectMovementData_084E6044
-	thumb_func_end sub_08092F60
+	thumb_func_end GetWalkInPlaceFasterMovementAction
 
 	thumb_func_start EventObjectFaceOppositeDirection
 EventObjectFaceOppositeDirection: @ 0x08092F8C
@@ -14648,8 +14648,8 @@ _0809345A:
 	bx r1
 	thumb_func_end npc_obj_ministep_stop_on_arrival
 
-	thumb_func_start sub_08093460
-sub_08093460: @ 0x08093460
+	thumb_func_start InitNpcForWalkSlow
+InitNpcForWalkSlow: @ 0x08093460
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -14681,7 +14681,7 @@ sub_08093460: @ 0x08093460
 	bl ShiftEventObjectCoords
 	mov r0, r8
 	adds r1, r5, #0
-	bl sub_0809704C
+	bl SetWalkSlowSpriteData
 	mov r2, r8
 	adds r2, #0x2c
 	ldrb r1, [r2]
@@ -14702,16 +14702,16 @@ sub_08093460: @ 0x08093460
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08093460
+	thumb_func_end InitNpcForWalkSlow
 
-	thumb_func_start sub_080934D0
-sub_080934D0: @ 0x080934D0
+	thumb_func_start InitWalkSlow
+InitWalkSlow: @ 0x080934D0
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
-	bl sub_08093460
+	bl InitNpcForWalkSlow
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
@@ -14725,7 +14725,7 @@ sub_080934D0: @ 0x080934D0
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080934D0
+	thumb_func_end InitWalkSlow
 
 	thumb_func_start an_walk_any_2
 an_walk_any_2: @ 0x080934FC
@@ -14733,7 +14733,7 @@ an_walk_any_2: @ 0x080934FC
 	adds r4, r0, #0
 	adds r5, r1, #0
 	adds r0, r5, #0
-	bl sub_0809705C
+	bl UpdateWalkSlowAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08093512
@@ -14765,7 +14765,7 @@ MovementAction_WalkSlowDiagonalUpLeft_Step0: @ 0x08093534
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r2, #7
-	bl sub_080934D0
+	bl InitWalkSlow
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl sub_08093554
@@ -14804,7 +14804,7 @@ MovementAction_WalkSlowDiagonalUpRight_Step0: @ 0x08093574
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r2, #8
-	bl sub_080934D0
+	bl InitWalkSlow
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkSlowDiagonalUpRight_Step1
@@ -14843,7 +14843,7 @@ MovementAction_WalkSlowDiagonalDownLeft_Step0: @ 0x080935B4
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r2, #5
-	bl sub_080934D0
+	bl InitWalkSlow
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkSlowDiagonalDownLeft_Step1
@@ -14882,7 +14882,7 @@ MovementAction_WalkSlowDiagonalDownRight_Step0: @ 0x080935F4
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r2, #6
-	bl sub_080934D0
+	bl InitWalkSlow
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkSlowDiagonalDownRight_Step1
@@ -14921,7 +14921,7 @@ MovementAction_WalkSlowDown_Step0: @ 0x08093634
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r2, #1
-	bl sub_080934D0
+	bl InitWalkSlow
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkSlowDown_Step1
@@ -14960,7 +14960,7 @@ MovementAction_WalkSlowUp_Step0: @ 0x08093674
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r2, #2
-	bl sub_080934D0
+	bl InitWalkSlow
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkSlowUp_Step1
@@ -14999,7 +14999,7 @@ MovementAction_WalkSlowLeft_Step0: @ 0x080936B4
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r2, #3
-	bl sub_080934D0
+	bl InitWalkSlow
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkSlowLeft_Step1
@@ -15038,7 +15038,7 @@ MovementAction_WalkSlowRight_Step0: @ 0x080936F4
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r2, #4
-	bl sub_080934D0
+	bl InitWalkSlow
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkSlowRight_Step1
@@ -15383,8 +15383,8 @@ _0809392C:
 	.align 2, 0
 	thumb_func_end MovementAction_WalkNormalRight_Step1
 
-	thumb_func_start sub_08093934
-sub_08093934: @ 0x08093934
+	thumb_func_start InitJump
+InitJump: @ 0x08093934
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -15445,7 +15445,7 @@ sub_08093934: @ 0x08093934
 	adds r1, r4, #0
 	mov r2, r8
 	mov r3, sb
-	bl sub_080971AC
+	bl SetJumpSpriteData
 	movs r0, #1
 	mov r1, sl
 	strh r0, [r1, #0x32]
@@ -15474,7 +15474,7 @@ sub_08093934: @ 0x08093934
 	bx r0
 	.align 2, 0
 _080939EC: .4byte gEventObjectMovementData_084E6410
-	thumb_func_end sub_08093934
+	thumb_func_end InitJump
 
 	thumb_func_start maybe_shadow_1
 maybe_shadow_1: @ 0x080939F0
@@ -15491,7 +15491,7 @@ maybe_shadow_1: @ 0x080939F0
 	lsrs r0, r0, #0x18
 	str r0, [sp]
 	adds r0, r4, #0
-	bl sub_08093934
+	bl InitJump
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
@@ -15510,8 +15510,8 @@ maybe_shadow_1: @ 0x080939F0
 	bx r0
 	thumb_func_end maybe_shadow_1
 
-	thumb_func_start sub_08093A34
-sub_08093A34: @ 0x08093A34
+	thumb_func_start UpdateJumpAnim
+UpdateJumpAnim: @ 0x08093A34
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -15606,38 +15606,38 @@ _08093AE8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08093A34
+	thumb_func_end UpdateJumpAnim
 
-	thumb_func_start sub_08093AF8
-sub_08093AF8: @ 0x08093AF8
+	thumb_func_start DoJumpAnimStep
+DoJumpAnimStep: @ 0x08093AF8
 	push {lr}
 	ldr r2, _08093B08
-	bl sub_08093A34
+	bl UpdateJumpAnim
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08093B08: .4byte 0x080971CD
-	thumb_func_end sub_08093AF8
+	thumb_func_end DoJumpAnimStep
 
-	thumb_func_start sub_08093B0C
-sub_08093B0C: @ 0x08093B0C
+	thumb_func_start DoJumpSpecialAnimStep
+DoJumpSpecialAnimStep: @ 0x08093B0C
 	push {lr}
 	ldr r2, _08093B1C
-	bl sub_08093A34
+	bl UpdateJumpAnim
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08093B1C: .4byte 0x08097255
-	thumb_func_end sub_08093B0C
+	thumb_func_end DoJumpSpecialAnimStep
 
-	thumb_func_start sub_08093B20
-sub_08093B20: @ 0x08093B20
+	thumb_func_start DoJumpAnim
+DoJumpAnim: @ 0x08093B20
 	push {lr}
-	bl sub_08093AF8
+	bl DoJumpAnimStep
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #0xff
@@ -15649,12 +15649,12 @@ _08093B32:
 _08093B34:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08093B20
+	thumb_func_end DoJumpAnim
 
-	thumb_func_start sub_08093B38
-sub_08093B38: @ 0x08093B38
+	thumb_func_start DoJumpSpecialAnim
+DoJumpSpecialAnim: @ 0x08093B38
 	push {lr}
-	bl sub_08093B0C
+	bl DoJumpSpecialAnimStep
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #0xff
@@ -15666,14 +15666,14 @@ _08093B4A:
 _08093B4C:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08093B38
+	thumb_func_end DoJumpSpecialAnim
 
-	thumb_func_start sub_08093B50
-sub_08093B50: @ 0x08093B50
+	thumb_func_start DoJumpInPlaceAnim
+DoJumpInPlaceAnim: @ 0x08093B50
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093AF8
+	bl DoJumpAnimStep
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -15708,7 +15708,7 @@ _08093B98:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08093B50
+	thumb_func_end DoJumpInPlaceAnim
 
 	thumb_func_start MovementAction_Jump2Down_Step0
 MovementAction_Jump2Down_Step0: @ 0x08093BA0
@@ -15739,7 +15739,7 @@ MovementAction_Jump2Down_Step1: @ 0x08093BCC
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08093BE0
@@ -15790,7 +15790,7 @@ MovementAction_Jump2Up_Step1: @ 0x08093C24
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08093C38
@@ -15841,7 +15841,7 @@ MovementAction_Jump2Left_Step1: @ 0x08093C7C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08093C90
@@ -15892,7 +15892,7 @@ MovementAction_Jump2Right_Step1: @ 0x08093CD4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08093CE8
@@ -15914,13 +15914,13 @@ _08093CF8:
 	.align 2, 0
 	thumb_func_end MovementAction_Jump2Right_Step1
 
-	thumb_func_start sub_08093D00
-sub_08093D00: @ 0x08093D00
+	thumb_func_start InitMovementDelay
+InitMovementDelay: @ 0x08093D00
 	movs r2, #1
 	strh r2, [r0, #0x32]
 	strh r1, [r0, #0x34]
 	bx lr
-	thumb_func_end sub_08093D00
+	thumb_func_end InitMovementDelay
 
 	thumb_func_start MovementAction_Delay_Step1
 MovementAction_Delay_Step1: @ 0x08093D08
@@ -15949,7 +15949,7 @@ MovementAction_Delay1_Step0: @ 0x08093D24
 	adds r4, r1, #0
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08093D00
+	bl InitMovementDelay
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl MovementAction_Delay_Step1
@@ -15967,7 +15967,7 @@ MovementAction_Delay2_Step0: @ 0x08093D44
 	adds r4, r1, #0
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_08093D00
+	bl InitMovementDelay
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl MovementAction_Delay_Step1
@@ -15985,7 +15985,7 @@ MovementAction_Delay4_Step0: @ 0x08093D64
 	adds r4, r1, #0
 	adds r0, r4, #0
 	movs r1, #4
-	bl sub_08093D00
+	bl InitMovementDelay
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl MovementAction_Delay_Step1
@@ -16003,7 +16003,7 @@ MovementAction_Delay8_Step0: @ 0x08093D84
 	adds r4, r1, #0
 	adds r0, r4, #0
 	movs r1, #8
-	bl sub_08093D00
+	bl InitMovementDelay
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl MovementAction_Delay_Step1
@@ -16021,7 +16021,7 @@ MovementAction_Delay16_Step0: @ 0x08093DA4
 	adds r4, r1, #0
 	adds r0, r4, #0
 	movs r1, #0x10
-	bl sub_08093D00
+	bl InitMovementDelay
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl MovementAction_Delay_Step1
@@ -16188,8 +16188,8 @@ _08093EBC:
 	.align 2, 0
 	thumb_func_end MovementAction_WalkFastRight_Step1
 
-	thumb_func_start sub_08093EC4
-sub_08093EC4: @ 0x08093EC4
+	thumb_func_start InitMoveInPlace
+InitMoveInPlace: @ 0x08093EC4
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -16224,7 +16224,7 @@ sub_08093EC4: @ 0x08093EC4
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08093EC4
+	thumb_func_end InitMoveInPlace
 
 	thumb_func_start MovementAction_WalkInPlace_Step1
 MovementAction_WalkInPlace_Step1: @ 0x08093F0C
@@ -16302,7 +16302,7 @@ MovementAction_WalkInPlaceSlowDown_Step0: @ 0x08093F70
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #1
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlaceSlow_Step1
@@ -16331,7 +16331,7 @@ MovementAction_WalkInPlaceSlowUp_Step0: @ 0x08093FA8
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #2
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlaceSlow_Step1
@@ -16360,7 +16360,7 @@ MovementAction_WalkInPlaceSlowLeft_Step0: @ 0x08093FE0
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #3
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlaceSlow_Step1
@@ -16389,7 +16389,7 @@ MovementAction_WalkInPlaceSlowRight_Step0: @ 0x08094018
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #4
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlaceSlow_Step1
@@ -16418,7 +16418,7 @@ MovementAction_WalkInPlaceNormalDown_Step0: @ 0x08094050
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #1
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlace_Step1
@@ -16447,7 +16447,7 @@ MovementAction_WalkInPlaceNormalUp_Step0: @ 0x08094088
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #2
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlace_Step1
@@ -16476,7 +16476,7 @@ MovementAction_WalkInPlaceNormalLeft_Step0: @ 0x080940C0
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #3
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlace_Step1
@@ -16505,7 +16505,7 @@ MovementAction_WalkInPlaceNormalRight_Step0: @ 0x080940F8
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #4
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlace_Step1
@@ -16534,7 +16534,7 @@ MovementAction_WalkInPlaceFastDown_Step0: @ 0x08094130
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #1
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlace_Step1
@@ -16563,7 +16563,7 @@ MovementAction_WalkInPlaceFastUp_Step0: @ 0x08094168
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #2
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlace_Step1
@@ -16592,7 +16592,7 @@ MovementAction_WalkInPlaceFastLeft_Step0: @ 0x080941A0
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #3
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlace_Step1
@@ -16621,7 +16621,7 @@ MovementAction_WalkInPlaceFastRight_Step0: @ 0x080941D8
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #4
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlace_Step1
@@ -16650,7 +16650,7 @@ MovementAction_WalkInPlaceFastestDown_Step0: @ 0x08094210
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #1
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlace_Step1
@@ -16679,7 +16679,7 @@ MovementAction_WalkInPlaceFastestUp_Step0: @ 0x08094248
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #2
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlace_Step1
@@ -16708,7 +16708,7 @@ MovementAction_WalkInPlaceFastestLeft_Step0: @ 0x08094280
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #3
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlace_Step1
@@ -16737,7 +16737,7 @@ MovementAction_WalkInPlaceFastestRight_Step0: @ 0x080942B8
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #4
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlace_Step1
@@ -17434,8 +17434,8 @@ _0809474E:
 	bx r1
 	thumb_func_end MovementAction_WaitSpriteAnim
 
-	thumb_func_start sub_08094754
-sub_08094754: @ 0x08094754
+	thumb_func_start InitJumpSpecial
+InitJumpSpecial: @ 0x08094754
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r1, #0
@@ -17446,7 +17446,7 @@ sub_08094754: @ 0x08094754
 	adds r1, r5, #0
 	adds r2, r4, #0
 	movs r3, #1
-	bl sub_08093934
+	bl InitJump
 	adds r0, r4, #0
 	bl GetRideWaterCurrentMovementAction
 	adds r1, r0, #0
@@ -17459,7 +17459,7 @@ sub_08094754: @ 0x08094754
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08094754
+	thumb_func_end InitJumpSpecial
 
 	thumb_func_start MovementAction_JumpSpecialDown_Step0
 MovementAction_JumpSpecialDown_Step0: @ 0x08094788
@@ -17467,7 +17467,7 @@ MovementAction_JumpSpecialDown_Step0: @ 0x08094788
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r2, #1
-	bl sub_08094754
+	bl InitJumpSpecial
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_JumpSpecialDown_Step1
@@ -17484,7 +17484,7 @@ MovementAction_JumpSpecialDown_Step1: @ 0x080947A8
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B38
+	bl DoJumpSpecialAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080947BC
@@ -17510,7 +17510,7 @@ MovementAction_JumpSpecialUp_Step0: @ 0x080947D0
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r2, #2
-	bl sub_08094754
+	bl InitJumpSpecial
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_JumpSpecialUp_Step1
@@ -17527,7 +17527,7 @@ MovementAction_JumpSpecialUp_Step1: @ 0x080947F0
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B38
+	bl DoJumpSpecialAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08094804
@@ -17553,7 +17553,7 @@ MovementAction_JumpSpecialLeft_Step0: @ 0x08094818
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r2, #3
-	bl sub_08094754
+	bl InitJumpSpecial
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_JumpSpecialLeft_Step1
@@ -17570,7 +17570,7 @@ MovementAction_JumpSpecialLeft_Step1: @ 0x08094838
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B38
+	bl DoJumpSpecialAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0809484C
@@ -17596,7 +17596,7 @@ MovementAction_JumpSpecialRight_Step0: @ 0x08094860
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r2, #4
-	bl sub_08094754
+	bl InitJumpSpecial
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_JumpSpecialRight_Step1
@@ -17613,7 +17613,7 @@ MovementAction_JumpSpecialRight_Step1: @ 0x08094880
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B38
+	bl DoJumpSpecialAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08094894
@@ -17783,7 +17783,7 @@ MovementAction_JumpDown_Step1: @ 0x080949B4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080949C8
@@ -17834,7 +17834,7 @@ MovementAction_JumpUp_Step1: @ 0x08094A0C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08094A20
@@ -17885,7 +17885,7 @@ MovementAction_JumpLeft_Step1: @ 0x08094A64
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08094A78
@@ -17936,7 +17936,7 @@ MovementAction_JumpRight_Step1: @ 0x08094ABC
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08094AD0
@@ -17987,7 +17987,7 @@ MovementAction_JumpInPlaceDown_Step1: @ 0x08094B14
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08094B28
@@ -18038,7 +18038,7 @@ MovementAction_JumpInPlaceUp_Step1: @ 0x08094B6C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08094B80
@@ -18089,7 +18089,7 @@ MovementAction_JumpInPlaceLeft_Step1: @ 0x08094BC4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08094BD8
@@ -18140,7 +18140,7 @@ MovementAction_JumpInPlaceRight_Step1: @ 0x08094C1C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08094C30
@@ -18191,7 +18191,7 @@ MovementAction_JumpInPlaceDownUp_Step1: @ 0x08094C74
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B50
+	bl DoJumpInPlaceAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08094C88
@@ -18242,7 +18242,7 @@ MovementAction_JumpInPlaceUpDown_Step1: @ 0x08094CCC
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B50
+	bl DoJumpInPlaceAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08094CE0
@@ -18293,7 +18293,7 @@ MovementAction_JumpInPlaceLeftRight_Step1: @ 0x08094D24
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B50
+	bl DoJumpInPlaceAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08094D38
@@ -18344,7 +18344,7 @@ MovementAction_JumpInPlaceRightLeft_Step1: @ 0x08094D7C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B50
+	bl DoJumpInPlaceAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08094D90
@@ -18546,7 +18546,7 @@ MovementAction_RevealTrainer_Step0: @ 0x08094EB8
 	cmp r0, #0x3f
 	bne _08094ECE
 	adds r0, r4, #0
-	bl sub_080B3CD0
+	bl SetBuriedTrainerMovement
 	movs r0, #0
 	b _08094EF6
 _08094ECE:
@@ -18556,7 +18556,7 @@ _08094ECE:
 	cmp r0, #1
 	bhi _08094EF0
 	adds r0, r4, #0
-	bl sub_08155CB4
+	bl StartRevealDisguise
 	movs r0, #1
 	strh r0, [r5, #0x32]
 	adds r0, r4, #0
@@ -18579,7 +18579,7 @@ _08094EF6:
 MovementAction_RevealTrainer_Step1: @ 0x08094EFC
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_08155CDC
+	bl UpdateRevealDisguise
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08094F0E
@@ -18845,7 +18845,7 @@ MovementAction_WalkDownStartAffine_Step0: @ 0x080950B0
 	adds r5, r0, #0
 	adds r4, r1, #0
 	movs r2, #1
-	bl sub_080934D0
+	bl InitWalkSlow
 	adds r2, r4, #0
 	adds r2, #0x2c
 	ldrb r1, [r2]
@@ -18899,7 +18899,7 @@ MovementAction_WalkDownAffine_Step0: @ 0x08095110
 	adds r5, r0, #0
 	adds r4, r1, #0
 	movs r2, #1
-	bl sub_080934D0
+	bl InitWalkSlow
 	adds r2, r4, #0
 	adds r2, #0x2c
 	ldrb r1, [r2]
@@ -19055,8 +19055,8 @@ _08095228:
 	.align 2, 0
 	thumb_func_end MovementAction_WalkRightAffine_Step1
 
-	thumb_func_start sub_08095230
-sub_08095230: @ 0x08095230
+	thumb_func_start AcroWheelieFaceDirection
+AcroWheelieFaceDirection: @ 0x08095230
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -19085,13 +19085,13 @@ sub_08095230: @ 0x08095230
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08095230
+	thumb_func_end AcroWheelieFaceDirection
 
 	thumb_func_start MovementAction_AcroWheelieFaceDown_Step0
 MovementAction_AcroWheelieFaceDown_Step0: @ 0x08095270
 	push {lr}
 	movs r2, #1
-	bl sub_08095230
+	bl AcroWheelieFaceDirection
 	movs r0, #1
 	pop {r1}
 	bx r1
@@ -19102,7 +19102,7 @@ MovementAction_AcroWheelieFaceDown_Step0: @ 0x08095270
 MovementAction_AcroWheelieFaceUp_Step0: @ 0x08095280
 	push {lr}
 	movs r2, #2
-	bl sub_08095230
+	bl AcroWheelieFaceDirection
 	movs r0, #1
 	pop {r1}
 	bx r1
@@ -19113,7 +19113,7 @@ MovementAction_AcroWheelieFaceUp_Step0: @ 0x08095280
 MovementAction_AcroWheelieFaceLeft_Step0: @ 0x08095290
 	push {lr}
 	movs r2, #3
-	bl sub_08095230
+	bl AcroWheelieFaceDirection
 	movs r0, #1
 	pop {r1}
 	bx r1
@@ -19124,7 +19124,7 @@ MovementAction_AcroWheelieFaceLeft_Step0: @ 0x08095290
 MovementAction_AcroWheelieFaceRight_Step0: @ 0x080952A0
 	push {lr}
 	movs r2, #4
-	bl sub_08095230
+	bl AcroWheelieFaceDirection
 	movs r0, #1
 	pop {r1}
 	bx r1
@@ -19371,12 +19371,12 @@ MovementAction_UnusedAcroActionRight_Step0: @ 0x0809543C
 	bx r1
 	thumb_func_end MovementAction_UnusedAcroActionRight_Step0
 
-	thumb_func_start sub_08095460
-sub_08095460: @ 0x08095460
+	thumb_func_start InitFigure8Anim
+InitFigure8Anim: @ 0x08095460
 	push {r4, lr}
 	adds r4, r1, #0
 	adds r0, r4, #0
-	bl sub_080970C0
+	bl InitSpriteForFigure8Anim
 	adds r4, #0x2c
 	ldrb r1, [r4]
 	movs r0, #0x41
@@ -19386,15 +19386,15 @@ sub_08095460: @ 0x08095460
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08095460
+	thumb_func_end InitFigure8Anim
 
-	thumb_func_start sub_0809547C
-sub_0809547C: @ 0x0809547C
+	thumb_func_start DoFigure8Anim
+DoFigure8Anim: @ 0x0809547C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
 	adds r0, r5, #0
-	bl sub_080970C8
+	bl AnimateSpriteInFigure8
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08095492
@@ -19418,14 +19418,14 @@ _080954AE:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0809547C
+	thumb_func_end DoFigure8Anim
 
 	thumb_func_start MovementAction_Figure8_Step0
 MovementAction_Figure8_Step0: @ 0x080954B4
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl sub_08095460
+	bl InitFigure8Anim
 	movs r0, #1
 	strh r0, [r4, #0x32]
 	adds r0, r5, #0
@@ -19442,7 +19442,7 @@ MovementAction_Figure8_Step0: @ 0x080954B4
 sub_080954D4: @ 0x080954D4
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_0809547C
+	bl DoFigure8Anim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080954E6
@@ -19459,8 +19459,8 @@ _080954EC:
 	.align 2, 0
 	thumb_func_end sub_080954D4
 
-	thumb_func_start sub_080954F4
-sub_080954F4: @ 0x080954F4
+	thumb_func_start InitAcroWheelieJump
+InitAcroWheelieJump: @ 0x080954F4
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -19476,7 +19476,7 @@ sub_080954F4: @ 0x080954F4
 	str r0, [sp]
 	adds r0, r6, #0
 	adds r2, r4, #0
-	bl sub_08093934
+	bl InitJump
 	adds r0, r4, #0
 	bl GetSlideMovementAction
 	adds r1, r0, #0
@@ -19491,7 +19491,7 @@ sub_080954F4: @ 0x080954F4
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080954F4
+	thumb_func_end InitAcroWheelieJump
 
 	thumb_func_start MovementAction_AcroWheelieHopFaceDown_Step0
 MovementAction_AcroWheelieHopFaceDown_Step0: @ 0x08095538
@@ -19504,7 +19504,7 @@ MovementAction_AcroWheelieHopFaceDown_Step0: @ 0x08095538
 	adds r0, r4, #0
 	movs r2, #1
 	movs r3, #0
-	bl sub_080954F4
+	bl InitAcroWheelieJump
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroWheelieHopFaceDown_Step1
@@ -19522,7 +19522,7 @@ MovementAction_AcroWheelieHopFaceDown_Step1: @ 0x08095564
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08095578
@@ -19555,7 +19555,7 @@ MovementAction_AcroWheelieHopFaceUp_Step0: @ 0x08095590
 	adds r0, r4, #0
 	movs r2, #2
 	movs r3, #0
-	bl sub_080954F4
+	bl InitAcroWheelieJump
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroWheelieHopFaceUp_Step1
@@ -19573,7 +19573,7 @@ MovementAction_AcroWheelieHopFaceUp_Step1: @ 0x080955BC
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080955D0
@@ -19606,7 +19606,7 @@ MovementAction_AcroWheelieHopFaceLeft_Step0: @ 0x080955E8
 	adds r0, r4, #0
 	movs r2, #3
 	movs r3, #0
-	bl sub_080954F4
+	bl InitAcroWheelieJump
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroWheelieHopFaceLeft_Step1
@@ -19624,7 +19624,7 @@ MovementAction_AcroWheelieHopFaceLeft_Step1: @ 0x08095614
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08095628
@@ -19657,7 +19657,7 @@ MovementAction_AcroWheelieHopFaceRight_Step0: @ 0x08095640
 	adds r0, r4, #0
 	movs r2, #4
 	movs r3, #0
-	bl sub_080954F4
+	bl InitAcroWheelieJump
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroWheelieHopFaceRight_Step1
@@ -19675,7 +19675,7 @@ MovementAction_AcroWheelieHopFaceRight_Step1: @ 0x0809566C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08095680
@@ -19708,7 +19708,7 @@ MovementAction_AcroWheelieHopDown_Step0: @ 0x08095698
 	adds r0, r4, #0
 	movs r2, #1
 	movs r3, #1
-	bl sub_080954F4
+	bl InitAcroWheelieJump
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroWheelieHopDown_Step1
@@ -19726,7 +19726,7 @@ MovementAction_AcroWheelieHopDown_Step1: @ 0x080956C4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080956D8
@@ -19759,7 +19759,7 @@ MovementAction_AcroWheelieHopUp_Step0: @ 0x080956F0
 	adds r0, r4, #0
 	movs r2, #2
 	movs r3, #1
-	bl sub_080954F4
+	bl InitAcroWheelieJump
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroWheelieHopUp_Step1
@@ -19777,7 +19777,7 @@ MovementAction_AcroWheelieHopUp_Step1: @ 0x0809571C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08095730
@@ -19810,7 +19810,7 @@ MovementAction_AcroWheelieHopLeft_Step0: @ 0x08095748
 	adds r0, r4, #0
 	movs r2, #3
 	movs r3, #1
-	bl sub_080954F4
+	bl InitAcroWheelieJump
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroWheelieHopLeft_Step1
@@ -19828,7 +19828,7 @@ MovementAction_AcroWheelieHopLeft_Step1: @ 0x08095774
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08095788
@@ -19861,7 +19861,7 @@ MovementAction_AcroWheelieHopRight_Step0: @ 0x080957A0
 	adds r0, r4, #0
 	movs r2, #4
 	movs r3, #1
-	bl sub_080954F4
+	bl InitAcroWheelieJump
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroWheelieHopRight_Step1
@@ -19879,7 +19879,7 @@ MovementAction_AcroWheelieHopRight_Step1: @ 0x080957CC
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080957E0
@@ -19912,7 +19912,7 @@ MovementAction_AcroWheelieJumpDown_Step0: @ 0x080957F8
 	adds r0, r4, #0
 	movs r2, #1
 	movs r3, #2
-	bl sub_080954F4
+	bl InitAcroWheelieJump
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroWheelieJumpDown_Step1
@@ -19930,7 +19930,7 @@ MovementAction_AcroWheelieJumpDown_Step1: @ 0x08095824
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08095838
@@ -19963,7 +19963,7 @@ MovementAction_AcroWheelieJumpUp_Step0: @ 0x08095850
 	adds r0, r4, #0
 	movs r2, #2
 	movs r3, #2
-	bl sub_080954F4
+	bl InitAcroWheelieJump
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroWheelieJumpUp_Step1
@@ -19981,7 +19981,7 @@ MovementAction_AcroWheelieJumpUp_Step1: @ 0x0809587C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08095890
@@ -20014,7 +20014,7 @@ MovementAction_AcroWheelieJumpLeft_Step0: @ 0x080958A8
 	adds r0, r4, #0
 	movs r2, #3
 	movs r3, #2
-	bl sub_080954F4
+	bl InitAcroWheelieJump
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroWheelieJumpLeft_Step1
@@ -20032,7 +20032,7 @@ MovementAction_AcroWheelieJumpLeft_Step1: @ 0x080958D4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080958E8
@@ -20065,7 +20065,7 @@ MovementAction_AcroWheelieJumpRight_Step0: @ 0x08095900
 	adds r0, r4, #0
 	movs r2, #4
 	movs r3, #2
-	bl sub_080954F4
+	bl InitAcroWheelieJump
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroWheelieJumpRight_Step1
@@ -20083,7 +20083,7 @@ MovementAction_AcroWheelieJumpRight_Step1: @ 0x0809592C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093B20
+	bl DoJumpAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08095940
@@ -20121,7 +20121,7 @@ MovementAction_AcroWheelieInPlaceDown_Step0: @ 0x08095958
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #1
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlace_Step1
@@ -20150,7 +20150,7 @@ MovementAction_AcroWheelieInPlaceUp_Step0: @ 0x08095990
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #2
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlace_Step1
@@ -20179,7 +20179,7 @@ MovementAction_AcroWheelieInPlaceLeft_Step0: @ 0x080959C8
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #3
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlace_Step1
@@ -20208,7 +20208,7 @@ MovementAction_AcroWheelieInPlaceRight_Step0: @ 0x08095A00
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #4
-	bl sub_08093EC4
+	bl InitMoveInPlace
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_WalkInPlace_Step1
@@ -20221,8 +20221,8 @@ MovementAction_AcroWheelieInPlaceRight_Step0: @ 0x08095A00
 	.align 2, 0
 	thumb_func_end MovementAction_AcroWheelieInPlaceRight_Step0
 
-	thumb_func_start sub_08095A38
-sub_08095A38: @ 0x08095A38
+	thumb_func_start InitAcroPopWheelie
+InitAcroPopWheelie: @ 0x08095A38
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -20247,7 +20247,7 @@ sub_08095A38: @ 0x08095A38
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08095A38
+	thumb_func_end InitAcroPopWheelie
 
 	thumb_func_start sub_08095A70
 sub_08095A70: @ 0x08095A70
@@ -20256,7 +20256,7 @@ sub_08095A70: @ 0x08095A70
 	adds r5, r1, #0
 	movs r2, #1
 	movs r3, #1
-	bl sub_08095A38
+	bl InitAcroPopWheelie
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroPopWheelieMoveDown_Step1
@@ -20295,7 +20295,7 @@ sub_08095AB0: @ 0x08095AB0
 	adds r5, r1, #0
 	movs r2, #2
 	movs r3, #1
-	bl sub_08095A38
+	bl InitAcroPopWheelie
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroPopWheelieMoveUp_Step1
@@ -20334,7 +20334,7 @@ sub_08095AF0: @ 0x08095AF0
 	adds r5, r1, #0
 	movs r2, #3
 	movs r3, #1
-	bl sub_08095A38
+	bl InitAcroPopWheelie
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroPopWheelieMoveLeft_Step1
@@ -20373,7 +20373,7 @@ sub_08095B30: @ 0x08095B30
 	adds r5, r1, #0
 	movs r2, #4
 	movs r3, #1
-	bl sub_08095A38
+	bl InitAcroPopWheelie
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroPopWheelieMoveRight_Step1
@@ -20405,8 +20405,8 @@ _08095B68:
 	.align 2, 0
 	thumb_func_end MovementAction_AcroPopWheelieMoveRight_Step1
 
-	thumb_func_start sub_08095B70
-sub_08095B70: @ 0x08095B70
+	thumb_func_start InitAcroWheelieMove
+InitAcroWheelieMove: @ 0x08095B70
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -20428,7 +20428,7 @@ sub_08095B70: @ 0x08095B70
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08095B70
+	thumb_func_end InitAcroWheelieMove
 
 	thumb_func_start MovementAction_AcroWheelieMoveDown_Step0
 MovementAction_AcroWheelieMoveDown_Step0: @ 0x08095BA0
@@ -20437,7 +20437,7 @@ MovementAction_AcroWheelieMoveDown_Step0: @ 0x08095BA0
 	adds r5, r1, #0
 	movs r2, #1
 	movs r3, #1
-	bl sub_08095B70
+	bl InitAcroWheelieMove
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroWheelieMoveDown_Step1
@@ -20476,7 +20476,7 @@ MovementAction_AcroWheelieMoveUp_Step0: @ 0x08095BE0
 	adds r5, r1, #0
 	movs r2, #2
 	movs r3, #1
-	bl sub_08095B70
+	bl InitAcroWheelieMove
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroWheelieMoveUp_Step1
@@ -20515,7 +20515,7 @@ MovementAction_AcroWheelieMoveLeft_Step0: @ 0x08095C20
 	adds r5, r1, #0
 	movs r2, #3
 	movs r3, #1
-	bl sub_08095B70
+	bl InitAcroWheelieMove
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroWheelieMoveLeft_Step1
@@ -20554,7 +20554,7 @@ MovementAction_AcroWheelieMoveRight_Step0: @ 0x08095C60
 	adds r5, r1, #0
 	movs r2, #4
 	movs r3, #1
-	bl sub_08095B70
+	bl InitAcroWheelieMove
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroWheelieMoveRight_Step1
@@ -20586,8 +20586,8 @@ _08095C98:
 	.align 2, 0
 	thumb_func_end MovementAction_AcroWheelieMoveRight_Step1
 
-	thumb_func_start sub_08095CA0
-sub_08095CA0: @ 0x08095CA0
+	thumb_func_start InitAcroEndWheelie
+InitAcroEndWheelie: @ 0x08095CA0
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -20612,7 +20612,7 @@ sub_08095CA0: @ 0x08095CA0
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08095CA0
+	thumb_func_end InitAcroEndWheelie
 
 	thumb_func_start MovementAction_AcroEndWheelieMoveDown_Step0
 MovementAction_AcroEndWheelieMoveDown_Step0: @ 0x08095CD8
@@ -20621,7 +20621,7 @@ MovementAction_AcroEndWheelieMoveDown_Step0: @ 0x08095CD8
 	adds r5, r1, #0
 	movs r2, #1
 	movs r3, #1
-	bl sub_08095CA0
+	bl InitAcroEndWheelie
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroEndWheelieMoveDown_Step1
@@ -20660,7 +20660,7 @@ MovementAction_AcroEndWheelieMoveUp_Step0: @ 0x08095D18
 	adds r5, r1, #0
 	movs r2, #2
 	movs r3, #1
-	bl sub_08095CA0
+	bl InitAcroEndWheelie
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroEndWheelieMoveUp_Step1
@@ -20699,7 +20699,7 @@ MovementAction_AcroEndWheelieMoveLeft_Step0: @ 0x08095D58
 	adds r5, r1, #0
 	movs r2, #3
 	movs r3, #1
-	bl sub_08095CA0
+	bl InitAcroEndWheelie
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroEndWheelieMoveLeft_Step1
@@ -20738,7 +20738,7 @@ MovementAction_AcroEndWheelieMoveRight_Step0: @ 0x08095D98
 	adds r5, r1, #0
 	movs r2, #4
 	movs r3, #1
-	bl sub_08095CA0
+	bl InitAcroEndWheelie
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MovementAction_AcroEndWheelieMoveRight_Step1
@@ -20892,7 +20892,7 @@ UpdateEventObjectVisibility: @ 0x08095E88
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08095EA0
+	bl UpdateObjectEventOffscreen
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl UpdateEventObjSpriteVisibility
@@ -20901,8 +20901,8 @@ UpdateEventObjectVisibility: @ 0x08095E88
 	bx r0
 	thumb_func_end UpdateEventObjectVisibility
 
-	thumb_func_start sub_08095EA0
-sub_08095EA0: @ 0x08095EA0
+	thumb_func_start UpdateObjectEventOffscreen
+UpdateObjectEventOffscreen: @ 0x08095EA0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -21019,7 +21019,7 @@ _08095F78:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08095EA0
+	thumb_func_end UpdateObjectEventOffscreen
 
 	thumb_func_start UpdateEventObjSpriteVisibility
 UpdateEventObjSpriteVisibility: @ 0x08095F80
@@ -21919,7 +21919,7 @@ SetEventObjectSpriteOamTableForLongGrass: @ 0x080965D8
 	strb r0, [r4]
 	ldrb r0, [r5, #0xb]
 	lsrs r0, r0, #4
-	bl sub_08096718
+	bl ElevationToPriority
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -22063,8 +22063,8 @@ _08096710: .4byte gEventObjectMovementData_084E6A98
 _08096714: .4byte gEventObjectMovementData_084E6A88
 	thumb_func_end InitObjectPriorityByZCoord
 
-	thumb_func_start sub_08096718
-sub_08096718: @ 0x08096718
+	thumb_func_start ElevationToPriority
+ElevationToPriority: @ 0x08096718
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _08096724
@@ -22073,7 +22073,7 @@ sub_08096718: @ 0x08096718
 	bx lr
 	.align 2, 0
 _08096724: .4byte gEventObjectMovementData_084E6A88
-	thumb_func_end sub_08096718
+	thumb_func_end ElevationToPriority
 
 	thumb_func_start EventObjectUpdateZCoord
 EventObjectUpdateZCoord: @ 0x08096728
@@ -23372,8 +23372,8 @@ _08097046:
 	bx r1
 	thumb_func_end obj_npc_ministep
 
-	thumb_func_start sub_0809704C
-sub_0809704C: @ 0x0809704C
+	thumb_func_start SetWalkSlowSpriteData
+SetWalkSlowSpriteData: @ 0x0809704C
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	movs r2, #0
@@ -23382,10 +23382,10 @@ sub_0809704C: @ 0x0809704C
 	strh r2, [r0, #0x38]
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_0809704C
+	thumb_func_end SetWalkSlowSpriteData
 
-	thumb_func_start sub_0809705C
-sub_0809705C: @ 0x0809705C
+	thumb_func_start UpdateWalkSlowAnim
+UpdateWalkSlowAnim: @ 0x0809705C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x36]
@@ -23418,10 +23418,10 @@ _08097090:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0809705C
+	thumb_func_end UpdateWalkSlowAnim
 
-	thumb_func_start sub_08097098
-sub_08097098: @ 0x08097098
+	thumb_func_start GetFigure8YOffset
+GetFigure8YOffset: @ 0x08097098
 	ldr r1, _080970A8
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
@@ -23432,10 +23432,10 @@ sub_08097098: @ 0x08097098
 	bx lr
 	.align 2, 0
 _080970A8: .4byte gEventObjectMovementData_084E6C0E
-	thumb_func_end sub_08097098
+	thumb_func_end GetFigure8YOffset
 
-	thumb_func_start sub_080970AC
-sub_080970AC: @ 0x080970AC
+	thumb_func_start GetFigure8XOffset
+GetFigure8XOffset: @ 0x080970AC
 	ldr r1, _080970BC
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
@@ -23446,18 +23446,18 @@ sub_080970AC: @ 0x080970AC
 	bx lr
 	.align 2, 0
 _080970BC: .4byte gEventObjectMovementData_084E6BC6
-	thumb_func_end sub_080970AC
+	thumb_func_end GetFigure8XOffset
 
-	thumb_func_start sub_080970C0
-sub_080970C0: @ 0x080970C0
+	thumb_func_start InitSpriteForFigure8Anim
+InitSpriteForFigure8Anim: @ 0x080970C0
 	movs r1, #0
 	strh r1, [r0, #0x3a]
 	strh r1, [r0, #0x3c]
 	bx lr
-	thumb_func_end sub_080970C0
+	thumb_func_end InitSpriteForFigure8Anim
 
-	thumb_func_start sub_080970C8
-sub_080970C8: @ 0x080970C8
+	thumb_func_start AnimateSpriteInFigure8
+AnimateSpriteInFigure8: @ 0x080970C8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r6, #0
@@ -23479,7 +23479,7 @@ _080970E0:
 _080970EA:
 	movs r2, #0x3a
 	ldrsh r0, [r5, r2]
-	bl sub_080970AC
+	bl GetFigure8XOffset
 	ldrh r1, [r5, #0x24]
 	adds r0, r0, r1
 	strh r0, [r5, #0x24]
@@ -23492,7 +23492,7 @@ _080970FE:
 	subs r0, r4, r0
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
-	bl sub_080970AC
+	bl GetFigure8XOffset
 	ldrh r1, [r5, #0x24]
 	subs r1, r1, r0
 	strh r1, [r5, #0x24]
@@ -23501,14 +23501,14 @@ _080970FE:
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08097098
+	bl GetFigure8YOffset
 	ldrh r2, [r5, #0x26]
 	adds r0, r0, r2
 	b _08097160
 _08097126:
 	movs r1, #0x3a
 	ldrsh r0, [r5, r1]
-	bl sub_080970AC
+	bl GetFigure8XOffset
 	ldrh r1, [r5, #0x24]
 	subs r1, r1, r0
 	strh r1, [r5, #0x24]
@@ -23521,7 +23521,7 @@ _0809713A:
 	subs r0, r4, r0
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
-	bl sub_080970AC
+	bl GetFigure8XOffset
 	ldrh r2, [r5, #0x24]
 	adds r0, r0, r2
 	strh r0, [r5, #0x24]
@@ -23531,7 +23531,7 @@ _0809713A:
 	asrs r4, r4, #0x10
 	adds r0, r4, #0
 _08097158:
-	bl sub_08097098
+	bl GetFigure8YOffset
 	ldrh r1, [r5, #0x26]
 	adds r0, r0, r1
 _08097160:
@@ -23562,10 +23562,10 @@ _08097188:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080970C8
+	thumb_func_end AnimateSpriteInFigure8
 
-	thumb_func_start sub_08097190
-sub_08097190: @ 0x08097190
+	thumb_func_start GetJumpY
+GetJumpY: @ 0x08097190
 	lsls r1, r1, #0x18
 	ldr r2, _080971A8
 	lsrs r1, r1, #0x16
@@ -23579,10 +23579,10 @@ sub_08097190: @ 0x08097190
 	bx lr
 	.align 2, 0
 _080971A8: .4byte gEventObjectMovementData_084E6C88
-	thumb_func_end sub_08097190
+	thumb_func_end GetJumpY
 
-	thumb_func_start sub_080971AC
-sub_080971AC: @ 0x080971AC
+	thumb_func_start SetJumpSpriteData
+SetJumpSpriteData: @ 0x080971AC
 	push {r4, lr}
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -23599,10 +23599,10 @@ sub_080971AC: @ 0x080971AC
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080971AC
+	thumb_func_end SetJumpSpriteData
 
-	thumb_func_start sub_080971CC
-sub_080971CC: @ 0x080971CC
+	thumb_func_start DoJumpSpriteMovement
+DoJumpSpriteMovement: @ 0x080971CC
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -23636,7 +23636,7 @@ _080971FE:
 	ldrh r1, [r4, #0x38]
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
-	bl sub_08097190
+	bl GetJumpY
 	strh r0, [r4, #0x26]
 	ldrh r1, [r4, #0x3a]
 	adds r1, #1
@@ -23669,10 +23669,10 @@ _08097242:
 	.align 2, 0
 _0809724C: .4byte gEventObjectMovementData_084E6C94
 _08097250: .4byte gEventObjectMovementData_084E6C9A
-	thumb_func_end sub_080971CC
+	thumb_func_end DoJumpSpriteMovement
 
-	thumb_func_start sub_08097254
-sub_08097254: @ 0x08097254
+	thumb_func_start DoJumpSpecialSpriteMovement
+DoJumpSpecialSpriteMovement: @ 0x08097254
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -23711,7 +23711,7 @@ _08097290:
 	ldrh r1, [r5, #0x38]
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
-	bl sub_08097190
+	bl GetJumpY
 	strh r0, [r5, #0x26]
 	ldrh r1, [r5, #0x3a]
 	adds r1, #1
@@ -23744,7 +23744,7 @@ _080972D4:
 	.align 2, 0
 _080972E0: .4byte gEventObjectMovementData_084E6C9E
 _080972E4: .4byte gEventObjectMovementData_084E6CA4
-	thumb_func_end sub_08097254
+	thumb_func_end DoJumpSpecialSpriteMovement
 
 	thumb_func_start SetMovementDelay
 SetMovementDelay: @ 0x080972E8
@@ -23963,8 +23963,8 @@ UpdateEventObjectSpriteSubpriorityAndVisibility: @ 0x08097438
 	bx r0
 	thumb_func_end UpdateEventObjectSpriteSubpriorityAndVisibility
 
-	thumb_func_start sub_08097460
-sub_08097460: @ 0x08097460
+	thumb_func_start DestroyVirtualObjects
+DestroyVirtualObjects: @ 0x08097460
 	push {r4, r5, lr}
 	movs r5, #0
 	movs r4, #0x3f
@@ -23995,10 +23995,10 @@ _08097486:
 	.align 2, 0
 _08097494: .4byte 0x020205AC
 _08097498: .4byte 0x08097439
-	thumb_func_end sub_08097460
+	thumb_func_end DestroyVirtualObjects
 
-	thumb_func_start sub_0809749C
-sub_0809749C: @ 0x0809749C
+	thumb_func_start GetVirtualObjectSpriteId
+GetVirtualObjectSpriteId: @ 0x0809749C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -24038,16 +24038,16 @@ _080974E2:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0809749C
+	thumb_func_end GetVirtualObjectSpriteId
 
-	thumb_func_start sub_080974E8
-sub_080974E8: @ 0x080974E8
+	thumb_func_start TurnVirtualObject
+TurnVirtualObject: @ 0x080974E8
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r1, r1, #0x18
 	lsrs r5, r1, #0x18
-	bl sub_0809749C
+	bl GetVirtualObjectSpriteId
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #0x40
@@ -24070,16 +24070,16 @@ _0809751A:
 	bx r0
 	.align 2, 0
 _08097520: .4byte 0x020205AC
-	thumb_func_end sub_080974E8
+	thumb_func_end TurnVirtualObject
 
-	thumb_func_start sub_08097524
-sub_08097524: @ 0x08097524
+	thumb_func_start SetVirtualObjectGraphics
+SetVirtualObjectGraphics: @ 0x08097524
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r1, r1, #0x18
 	lsrs r5, r1, #0x18
-	bl sub_0809749C
+	bl GetVirtualObjectSpriteId
 	adds r1, r0, #0
 	cmp r1, #0x40
 	beq _080975AE
@@ -24143,15 +24143,15 @@ _080975AE:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08097524
+	thumb_func_end SetVirtualObjectGraphics
 
-	thumb_func_start sub_080975B4
-sub_080975B4: @ 0x080975B4
+	thumb_func_start SetVirtualObjectInvisibility
+SetVirtualObjectInvisibility: @ 0x080975B4
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_0809749C
+	bl GetVirtualObjectSpriteId
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
 	adds r3, r2, #0
@@ -24182,14 +24182,14 @@ _080975F0:
 	bx r0
 	.align 2, 0
 _080975F8: .4byte 0x020205AC
-	thumb_func_end sub_080975B4
+	thumb_func_end SetVirtualObjectInvisibility
 
-	thumb_func_start sub_080975FC
-sub_080975FC: @ 0x080975FC
+	thumb_func_start IsVirtualObjectInvisible
+IsVirtualObjectInvisible: @ 0x080975FC
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_0809749C
+	bl GetVirtualObjectSpriteId
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
 	cmp r2, #0x40
@@ -24215,16 +24215,16 @@ _0809762A:
 	bx r1
 	.align 2, 0
 _08097630: .4byte 0x020205AC
-	thumb_func_end sub_080975FC
+	thumb_func_end IsVirtualObjectInvisible
 
-	thumb_func_start sub_08097634
-sub_08097634: @ 0x08097634
+	thumb_func_start SetVirtualObjectSpriteAnim
+SetVirtualObjectSpriteAnim: @ 0x08097634
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r1, r1, #0x18
 	lsrs r4, r1, #0x18
-	bl sub_0809749C
+	bl GetVirtualObjectSpriteId
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
 	cmp r2, #0x40
@@ -24243,7 +24243,7 @@ _0809765A:
 	bx r0
 	.align 2, 0
 _08097660: .4byte 0x020205AC
-	thumb_func_end sub_08097634
+	thumb_func_end SetVirtualObjectSpriteAnim
 
 	thumb_func_start sub_08097664
 sub_08097664: @ 0x08097664
@@ -24363,7 +24363,7 @@ sub_08097724: @ 0x08097724
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_0809749C
+	bl GetVirtualObjectSpriteId
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
 	cmp r2, #0x40
@@ -24759,8 +24759,8 @@ DestroyExtraMovementTask: @ 0x080979CC
 _080979F8: .4byte 0x03005B60
 	thumb_func_end DestroyExtraMovementTask
 
-	thumb_func_start sub_080979FC
-sub_080979FC: @ 0x080979FC
+	thumb_func_start FreezeObjectEventsExceptTwo
+FreezeObjectEventsExceptTwo: @ 0x080979FC
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -24799,7 +24799,7 @@ _08097A30:
 	.align 2, 0
 _08097A40: .4byte 0x02036FF0
 _08097A44: .4byte 0x02037230
-	thumb_func_end sub_080979FC
+	thumb_func_end FreezeObjectEventsExceptTwo
 
 	thumb_func_start MovementAction_FlyUp_Step0
 MovementAction_FlyUp_Step0: @ 0x08097A48

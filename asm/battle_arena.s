@@ -772,8 +772,8 @@ _081A5454:
 	.align 2, 0
 	thumb_func_end BattleArena_DeductMindPoints
 
-	thumb_func_start sub_081A545C
-sub_081A545C: @ 0x081A545C
+	thumb_func_start UpdateHPAtStart
+UpdateHPAtStart: @ 0x081A545C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -809,7 +809,7 @@ _081A5494:
 	.align 2, 0
 _081A549C: .4byte 0x02024140
 _081A54A0: .4byte 0x02023D28
-	thumb_func_end sub_081A545C
+	thumb_func_end UpdateHPAtStart
 
 	thumb_func_start InitArenaChallenge
 InitArenaChallenge: @ 0x081A54A4
@@ -1080,8 +1080,8 @@ _081A56AA:
 _081A56B0: .4byte 0x00000CDC
 	thumb_func_end SetArenaData
 
-	thumb_func_start sub_081A56B4
-sub_081A56B4: @ 0x081A56B4
+	thumb_func_start SaveArenaChallenge
+SaveArenaChallenge: @ 0x081A56B4
 	push {r4, lr}
 	ldr r4, _081A56E8
 	ldr r0, [r4]
@@ -1110,7 +1110,7 @@ _081A56E8: .4byte 0x03005AF0
 _081A56EC: .4byte 0x02037282
 _081A56F0: .4byte 0x00000CA8
 _081A56F4: .4byte 0x00000CA9
-	thumb_func_end sub_081A56B4
+	thumb_func_end SaveArenaChallenge
 
 	thumb_func_start SetArenaRewardItem
 SetArenaRewardItem: @ 0x081A56F8

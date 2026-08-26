@@ -449,7 +449,7 @@ sub_0810FD74: @ 0x0810FD74
 	cmp r0, #0
 	beq _0810FDB2
 	adds r0, r5, #0
-	bl sub_080A4044
+	bl ResetBattleAnimBg
 _0810FDB2:
 	movs r0, #2
 	eors r4, r0
@@ -461,7 +461,7 @@ _0810FDB2:
 	movs r0, #1
 	eors r5, r0
 	adds r0, r5, #0
-	bl sub_080A4044
+	bl ResetBattleAnimBg
 _0810FDCC:
 	ldr r0, _0810FDD8
 	str r0, [r6, #0x1c]

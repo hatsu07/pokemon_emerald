@@ -122,7 +122,7 @@ _080E2340:
 	bl choose_name_or_words_screen_load_bg_tile_patterns
 	b _080E2352
 _080E2346:
-	bl sub_080E31EC
+	bl CreateSprites
 	bl UpdatePaletteFade
 	bl SetCursorPos
 _080E2352:
@@ -137,7 +137,7 @@ _080E2352:
 	.align 2, 0
 _080E2364: .4byte 0x03002360
 _080E2368:
-	bl sub_080E4450
+	bl CreateHelperTasks
 	bl sub_080E265C
 _080E2370:
 	pop {r0}
@@ -406,7 +406,7 @@ _080E24D2:
 	movs r2, #0
 	bl ChangeBgY
 	bl InitStandardTextBoxWindows
-	bl sub_08196DF4
+	bl InitTextBoxGfxAndPrinters
 _080E25A0:
 	lsls r0, r4, #3
 	ldr r1, _080E264C
@@ -555,7 +555,7 @@ _080E26F2:
 	bl MainState_6
 	b _080E2708
 _080E26F8:
-	bl sub_080E2B98
+	bl MainState_WaitSentToPCMessage
 	b _080E2708
 _080E26FE:
 	bl MainState_BeginFadeInOut
@@ -864,7 +864,7 @@ MainState_6: @ 0x080E296C
 	movs r0, #3
 	movs r1, #0
 	movs r2, #1
-	bl sub_080E2E78
+	bl TryStartButtonFlash
 	ldr r4, _080E29B4
 	ldr r0, [r4]
 	ldr r1, _080E29B8
@@ -985,7 +985,7 @@ DisplaySentToPCMessage: @ 0x080E2A78
 	push {r4, r5, lr}
 	sub sp, #0x10
 	movs r5, #0
-	bl sub_0813B298
+	bl IsDestinationBoxFull
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080E2AC8
@@ -1099,8 +1099,8 @@ _080E2B90: .4byte sTransferredToPCMessages
 _080E2B94: .4byte 0x030030B4
 	thumb_func_end DisplaySentToPCMessage
 
-	thumb_func_start sub_080E2B98
-sub_080E2B98: @ 0x080E2B98
+	thumb_func_start MainState_WaitSentToPCMessage
+MainState_WaitSentToPCMessage: @ 0x080E2B98
 	push {lr}
 	bl RunTextPrinters
 	movs r0, #0
@@ -1128,21 +1128,21 @@ _080E2BC2:
 _080E2BC8: .4byte 0x03002360
 _080E2BCC: .4byte 0x02039C34
 _080E2BD0: .4byte 0x00001E10
-	thumb_func_end sub_080E2B98
+	thumb_func_end MainState_WaitSentToPCMessage
 
 	thumb_func_start MainState_StartPageSwap
 MainState_StartPageSwap: @ 0x080E2BD4
 	push {lr}
 	movs r0, #0
 	bl SetInputState
-	bl sub_080E3510
+	bl StartPageSwapButtonAnim
 	bl StartPageSwapAnim
 	movs r0, #1
 	bl sub_080E3320
 	movs r0, #0
 	movs r1, #0
 	movs r2, #1
-	bl sub_080E2E78
+	bl TryStartButtonFlash
 	movs r0, #6
 	bl PlaySE
 	ldr r0, _080E2C0C
@@ -1474,8 +1474,8 @@ _080E2E70: .4byte 0x080E2EED
 _080E2E74: .4byte 0x03005B60
 	thumb_func_end MoveCursorToOKButton
 
-	thumb_func_start sub_080E2E78
-sub_080E2E78: @ 0x080E2E78
+	thumb_func_start TryStartButtonFlash
+TryStartButtonFlash: @ 0x080E2E78
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1533,7 +1533,7 @@ _080E2EE4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080E2E78
+	thumb_func_end TryStartButtonFlash
 
 	thumb_func_start Task_80E39BC
 Task_80E39BC: @ 0x080E2EEC
@@ -1556,7 +1556,7 @@ Task_80E39BC: @ 0x080E2EEC
 	beq _080E2F9E
 	lsls r0, r1, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080E2FA4
+	bl GetButtonPalOffset
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	ldrb r3, [r4, #0xe]
@@ -1635,8 +1635,8 @@ _080E2F9E:
 	bx r0
 	thumb_func_end Task_80E39BC
 
-	thumb_func_start sub_080E2FA4
-sub_080E2FA4: @ 0x080E2FA4
+	thumb_func_start GetButtonPalOffset
+GetButtonPalOffset: @ 0x080E2FA4
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -1690,14 +1690,14 @@ sub_080E2FA4: @ 0x080E2FA4
 	bx r1
 	.align 2, 0
 _080E3014: .4byte 0x00000101
-	thumb_func_end sub_080E2FA4
+	thumb_func_end GetButtonPalOffset
 
 	thumb_func_start sub_080E3018
 sub_080E3018: @ 0x080E3018
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080E2FA4
+	bl GetButtonPalOffset
 	lsls r0, r0, #0x10
 	ldr r2, _080E3038
 	lsrs r0, r0, #0xf
@@ -1948,8 +1948,8 @@ _080E31E4:
 	bx r0
 	thumb_func_end sub_080E3190
 
-	thumb_func_start sub_080E31EC
-sub_080E31EC: @ 0x080E31EC
+	thumb_func_start CreateSprites
+CreateSprites: @ 0x080E31EC
 	push {lr}
 	bl CursorInit
 	bl CreatePageSwitcherSprites
@@ -1959,7 +1959,7 @@ sub_080E31EC: @ 0x080E31EC
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080E31EC
+	thumb_func_end CreateSprites
 
 	thumb_func_start CursorInit
 CursorInit: @ 0x080E3208
@@ -2184,8 +2184,8 @@ _080E33B4: .4byte 0x02039C34
 _080E33B8: .4byte 0x00001E23
 	thumb_func_end sub_080E3378
 
-	thumb_func_start sub_080E33BC
-sub_080E33BC: @ 0x080E33BC
+	thumb_func_start SquishCursor
+SquishCursor: @ 0x080E33BC
 	push {lr}
 	ldr r0, _080E33DC
 	ldr r0, [r0]
@@ -2205,7 +2205,7 @@ sub_080E33BC: @ 0x080E33BC
 _080E33DC: .4byte 0x02039C34
 _080E33E0: .4byte 0x00001E23
 _080E33E4: .4byte 0x020205AC
-	thumb_func_end sub_080E33BC
+	thumb_func_end SquishCursor
 
 	thumb_func_start IsCursorAnimFinished
 IsCursorAnimFinished: @ 0x080E33E8
@@ -2351,8 +2351,8 @@ _080E3508: .4byte sSubspriteTable_PageSwapText
 _080E350C: .4byte sSpriteTemplate_PageSwapButton
 	thumb_func_end CreatePageSwitcherSprites
 
-	thumb_func_start sub_080E3510
-sub_080E3510: @ 0x080E3510
+	thumb_func_start StartPageSwapButtonAnim
+StartPageSwapButtonAnim: @ 0x080E3510
 	ldr r0, _080E3534
 	ldr r2, [r0]
 	ldr r1, _080E3538
@@ -2375,10 +2375,10 @@ _080E3534: .4byte 0x02039C34
 _080E3538: .4byte 0x00001E24
 _080E353C: .4byte 0x020205AC
 _080E3540: .4byte 0x00001E22
-	thumb_func_end sub_080E3510
+	thumb_func_end StartPageSwapButtonAnim
 
-	thumb_func_start sub_080E3544
-sub_080E3544: @ 0x080E3544
+	thumb_func_start SpriteCB_PageSwap
+SpriteCB_PageSwap: @ 0x080E3544
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, _080E3568
@@ -2398,10 +2398,10 @@ _080E354A:
 	bx r0
 	.align 2, 0
 _080E3568: .4byte sNamingScreenPageSwapSpriteFuncs
-	thumb_func_end sub_080E3544
+	thumb_func_end SpriteCB_PageSwap
 
-	thumb_func_start sub_080E356C
-sub_080E356C: @ 0x080E356C
+	thumb_func_start PageSwapSprite_Init
+PageSwapSprite_Init: @ 0x080E356C
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r1, #0x3a
@@ -2427,7 +2427,7 @@ sub_080E356C: @ 0x080E356C
 	lsrs r0, r0, #0x18
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_080E3678
+	bl SetPageSwapButtonGfx
 	ldrh r0, [r6, #0x2e]
 	adds r0, #1
 	strh r0, [r6, #0x2e]
@@ -2439,16 +2439,16 @@ sub_080E356C: @ 0x080E356C
 _080E35B4: .4byte 0x020205AC
 _080E35B8: .4byte 0x02039C34
 _080E35BC: .4byte 0x00001E22
-	thumb_func_end sub_080E356C
+	thumb_func_end PageSwapSprite_Init
 
-	thumb_func_start sub_080E35C0
-sub_080E35C0: @ 0x080E35C0
+	thumb_func_start PageSwapSprite_Idle
+PageSwapSprite_Idle: @ 0x080E35C0
 	movs r0, #0
 	bx lr
-	thumb_func_end sub_080E35C0
+	thumb_func_end PageSwapSprite_Idle
 
-	thumb_func_start sub_080E35C4
-sub_080E35C4: @ 0x080E35C4
+	thumb_func_start PageSwapSprite_SlideOff
+PageSwapSprite_SlideOff: @ 0x080E35C4
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	movs r0, #0x3a
@@ -2495,7 +2495,7 @@ sub_080E35C4: @ 0x080E35C4
 	lsrs r0, r0, #0x18
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080E3678
+	bl SetPageSwapButtonGfx
 _080E3628:
 	movs r0, #0
 	pop {r4, r5}
@@ -2504,10 +2504,10 @@ _080E3628:
 	.align 2, 0
 _080E3630: .4byte 0x020205AC
 _080E3634: .4byte 0x0000FFFC
-	thumb_func_end sub_080E35C4
+	thumb_func_end PageSwapSprite_SlideOff
 
-	thumb_func_start sub_080E3638
-sub_080E3638: @ 0x080E3638
+	thumb_func_start PageSwapSprite_SlideOn
+PageSwapSprite_SlideOn: @ 0x080E3638
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x3a
@@ -2541,10 +2541,10 @@ _080E366C:
 	bx r1
 	.align 2, 0
 _080E3674: .4byte 0x020205AC
-	thumb_func_end sub_080E3638
+	thumb_func_end PageSwapSprite_SlideOn
 
-	thumb_func_start sub_080E3678
-sub_080E3678: @ 0x080E3678
+	thumb_func_start SetPageSwapButtonGfx
+SetPageSwapButtonGfx: @ 0x080E3678
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -2590,7 +2590,7 @@ sub_080E3678: @ 0x080E3678
 	.align 2, 0
 _080E36D0: .4byte sNamingScreenPageSwapPalTags
 _080E36D4: .4byte sNamingScreenPageSwapGfxTags
-	thumb_func_end sub_080E3678
+	thumb_func_end SetPageSwapButtonGfx
 
 	thumb_func_start CreateBackOkSprites
 CreateBackOkSprites: @ 0x080E36D8
@@ -2946,7 +2946,7 @@ HandleKeyboardEvent: @ 0x080E3988
 	lsrs r0, r0, #0x18
 	cmp r4, #8
 	bne _080E39A6
-	bl sub_080E3AB8
+	bl SwapKeyboardPage
 	b _080E39CC
 _080E39A6:
 	cmp r4, #6
@@ -2992,14 +2992,14 @@ KeyboardKeyHandler_Character: @ 0x080E39E4
 	movs r0, #3
 	movs r1, #0
 	movs r2, #0
-	bl sub_080E2E78
+	bl TryStartButtonFlash
 	cmp r4, #5
 	bne _080E3A1E
 	bl sub_080E4018
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
-	bl sub_080E33BC
+	bl SquishCursor
 	cmp r4, #0
 	beq _080E3A1E
 	movs r0, #2
@@ -3029,13 +3029,13 @@ KeyboardKeyHandler_Page: @ 0x080E3A30
 	movs r0, #0
 	movs r1, #1
 	movs r2, #0
-	bl sub_080E2E78
+	bl TryStartButtonFlash
 	cmp r4, #5
 	beq _080E3A4A
 	movs r0, #0
 	b _080E3A52
 _080E3A4A:
-	bl sub_080E3AB8
+	bl SwapKeyboardPage
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 _080E3A52:
@@ -3053,7 +3053,7 @@ KeyboardKeyHandler_Backspace: @ 0x080E3A58
 	movs r0, #1
 	movs r1, #1
 	movs r2, #0
-	bl sub_080E2E78
+	bl TryStartButtonFlash
 	cmp r4, #5
 	bne _080E3A72
 	bl DeleteTextCharacter
@@ -3074,7 +3074,7 @@ KeyboardKeyHandler_OK: @ 0x080E3A7C
 	movs r0, #2
 	movs r1, #1
 	movs r2, #0
-	bl sub_080E2E78
+	bl TryStartButtonFlash
 	cmp r4, #5
 	beq _080E3A96
 	movs r0, #0
@@ -3098,8 +3098,8 @@ _080E3AB0: .4byte 0x02039C34
 _080E3AB4: .4byte 0x00001E10
 	thumb_func_end KeyboardKeyHandler_OK
 
-	thumb_func_start sub_080E3AB8
-sub_080E3AB8: @ 0x080E3AB8
+	thumb_func_start SwapKeyboardPage
+SwapKeyboardPage: @ 0x080E3AB8
 	ldr r0, _080E3AC8
 	ldr r0, [r0]
 	ldr r1, _080E3ACC
@@ -3111,7 +3111,7 @@ sub_080E3AB8: @ 0x080E3AB8
 	.align 2, 0
 _080E3AC8: .4byte 0x02039C34
 _080E3ACC: .4byte 0x00001E10
-	thumb_func_end sub_080E3AB8
+	thumb_func_end SwapKeyboardPage
 
 	thumb_func_start InputInit
 InputInit: @ 0x080E3AD0
@@ -3827,7 +3827,7 @@ _080E3FFC:
 	movs r0, #1
 	movs r1, #0
 	movs r2, #1
-	bl sub_080E2E78
+	bl TryStartButtonFlash
 _080E4006:
 	movs r0, #0x17
 	bl PlaySE
@@ -4420,15 +4420,15 @@ _080E4448: .4byte sNamingScreenSpriteSheets
 _080E444C: .4byte sNamingScreenSpritePalettes
 	thumb_func_end choose_name_or_words_screen_load_bg_tile_patterns
 
-	thumb_func_start sub_080E4450
-sub_080E4450: @ 0x080E4450
+	thumb_func_start CreateHelperTasks
+CreateHelperTasks: @ 0x080E4450
 	push {lr}
 	bl InputInit
 	bl MoveCursorToOKButton
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080E4450
+	thumb_func_end CreateHelperTasks
 
 	thumb_func_start choose_name_or_words_screen_apply_bg_pals
 choose_name_or_words_screen_apply_bg_pals: @ 0x080E4460

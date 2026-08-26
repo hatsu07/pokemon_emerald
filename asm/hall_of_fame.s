@@ -74,7 +74,7 @@ _081733C0: .4byte 0x0203B9A8
 _081733C4: .4byte 0x00002014
 _081733C8: .4byte 0x03002360
 _081733CC:
-	bl sub_08174E74
+	bl LoadHofGfx
 	b _08173426
 _081733D2:
 	ldr r1, _081733FC
@@ -87,7 +87,7 @@ _081733D2:
 	movs r0, #0x54
 	movs r1, #0
 	bl SetGpuReg
-	bl sub_08174EB0
+	bl InitHofBgs
 	ldr r0, _08173400
 	ldr r1, [r0]
 	movs r0, #0
@@ -97,7 +97,7 @@ _081733D2:
 _081733FC: .4byte 0x00003F42
 _08173400: .4byte 0x0203B9A8
 _08173404:
-	bl sub_08174F28
+	bl LoadHofBgs
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	cmp r4, #0
@@ -1055,8 +1055,8 @@ _08173B9C: .4byte 0x03005B60
 _08173BA0: .4byte 0x08173BA5
 	thumb_func_end Task_Hof_PaletteFadeAndPrintWelcomeText
 
-	thumb_func_start sub_08173BA4
-sub_08173BA4: @ 0x08173BA4
+	thumb_func_start Task_Hof_DoConfetti
+Task_Hof_DoConfetti: @ 0x08173BA4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1165,10 +1165,10 @@ _08173C78: .4byte 0x020205AC
 _08173C7C: .4byte 0x000063B0
 _08173C80: .4byte 0x03005B60
 _08173C84: .4byte 0x08173C89
-	thumb_func_end sub_08173BA4
+	thumb_func_end Task_Hof_DoConfetti
 
-	thumb_func_start sub_08173C88
-sub_08173C88: @ 0x08173C88
+	thumb_func_start Task_Hof_WaitToDisplayPlayer
+Task_Hof_WaitToDisplayPlayer: @ 0x08173C88
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1201,10 +1201,10 @@ _08173CC2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08173C88
+	thumb_func_end Task_Hof_WaitToDisplayPlayer
 
-	thumb_func_start sub_08173CC8
-sub_08173CC8: @ 0x08173CC8
+	thumb_func_start Task_Hof_DisplayPlayer
+Task_Hof_DisplayPlayer: @ 0x08173CC8
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -1270,7 +1270,7 @@ _08173D58: .4byte 0x03005B60
 _08173D5C: .4byte gHallOfFameData_085C643C
 _08173D60: .4byte 0x0000021D
 _08173D64: .4byte 0x08173D69
-	thumb_func_end sub_08173CC8
+	thumb_func_end Task_Hof_DisplayPlayer
 
 	thumb_func_start Task_Hof_WaitAndPrintPlayerInfo
 Task_Hof_WaitAndPrintPlayerInfo: @ 0x08173D68
@@ -1574,7 +1574,7 @@ _08173FD8: .4byte 0x0203B9A8
 _08173FDC: .4byte 0x00002014
 _08173FE0: .4byte 0x03002360
 _08173FE4:
-	bl sub_08174E74
+	bl LoadHofGfx
 	ldr r1, _08173FF4
 	movs r3, #0x87
 	lsls r3, r3, #3
@@ -1592,7 +1592,7 @@ _08173FF8:
 	movs r0, #0x54
 	movs r1, #0
 	bl SetGpuReg
-	bl sub_08174EB0
+	bl InitHofBgs
 	ldr r1, _08174020
 	movs r4, #0x87
 	lsls r4, r4, #3
@@ -1601,7 +1601,7 @@ _08173FF8:
 	.align 2, 0
 _08174020: .4byte 0x03002360
 _08174024:
-	bl sub_08174F28
+	bl LoadHofBgs
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081740EC
@@ -2459,7 +2459,7 @@ _0817470C:
 	bl HideBg
 	movs r0, #3
 	bl HideBg
-	bl sub_08198418
+	bl HofPCTopBar_RemoveWindow
 	bl FreeAllWindowBuffers
 	movs r0, #1
 	bl UnsetBgTilemapBuffer
@@ -3339,8 +3339,8 @@ _08174E6C: .4byte 0x81000800
 _08174E70: .4byte gHallOfFameData_085C65A4
 	thumb_func_end ClearVramOamPltt_LoadHofPal
 
-	thumb_func_start sub_08174E74
-sub_08174E74: @ 0x08174E74
+	thumb_func_start LoadHofGfx
+LoadHofGfx: @ 0x08174E74
 	push {lr}
 	bl ScanlineEffect_Stop
 	bl ResetTasks
@@ -3361,10 +3361,10 @@ sub_08174E74: @ 0x08174E74
 _08174EA4: .4byte 0x030030BC
 _08174EA8: .4byte gHallOfFameData_085C6450
 _08174EAC: .4byte gHallOfFameData_085C6460
-	thumb_func_end sub_08174E74
+	thumb_func_end LoadHofGfx
 
-	thumb_func_start sub_08174EB0
-sub_08174EB0: @ 0x08174EB0
+	thumb_func_start InitHofBgs
+InitHofBgs: @ 0x08174EB0
 	push {r4, lr}
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
@@ -3413,10 +3413,10 @@ sub_08174EB0: @ 0x08174EB0
 _08174F1C: .4byte gHallOfFameData_085C6430
 _08174F20: .4byte 0x0203B9A8
 _08174F24: .4byte 0x00001012
-	thumb_func_end sub_08174EB0
+	thumb_func_end InitHofBgs
 
-	thumb_func_start sub_08174F28
-sub_08174F28: @ 0x08174F28
+	thumb_func_start LoadHofBgs
+LoadHofBgs: @ 0x08174F28
 	push {r4, lr}
 	sub sp, #8
 	ldr r0, _08174F40
@@ -3495,7 +3495,7 @@ _08174F80:
 	b _0817500C
 _08174FD6:
 	bl InitStandardTextBoxWindows
-	bl sub_08196DF4
+	bl InitTextBoxGfxAndPrinters
 	b _0817500C
 _08174FE0:
 	movs r1, #0x82
@@ -3530,7 +3530,7 @@ _08175018:
 	bx r1
 	.align 2, 0
 _08175020: .4byte 0x0203B9A8
-	thumb_func_end sub_08174F28
+	thumb_func_end LoadHofBgs
 
 	thumb_func_start SpriteCB_GetOnScreenAndAnimate
 SpriteCB_GetOnScreenAndAnimate: @ 0x08175024

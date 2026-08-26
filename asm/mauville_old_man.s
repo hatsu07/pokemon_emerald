@@ -367,7 +367,7 @@ _08120868: .4byte 0x00002E28
 	thumb_func_start ScrSpecial_HipsterTeachWord
 ScrSpecial_HipsterTeachWord: @ 0x0812086C
 	push {lr}
-	bl sub_0811F4FC
+	bl UnlockRandomTrendySaying
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
 	ldr r0, _08120884
@@ -672,7 +672,7 @@ _08120ADE:
 	lsls r0, r1, #2
 	add r0, sp
 	ldrh r0, [r0]
-	bl sub_0811F370
+	bl GetRandomEasyChatWordFromUnlockedGroup
 	mov r2, sb
 	adds r1, r2, r6
 	strh r0, [r1]
@@ -802,15 +802,15 @@ _08120BC8: .4byte 0x08120C2D
 _08120BCC: .4byte 0x03005B60
 	thumb_func_end StartBardSong
 
-	thumb_func_start sub_08120BD0
-sub_08120BD0: @ 0x08120BD0
+	thumb_func_start EnableTextPrinters
+EnableTextPrinters: @ 0x08120BD0
 	ldr r1, _08120BD8
 	movs r0, #0
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
 _08120BD8: .4byte 0x03003024
-	thumb_func_end sub_08120BD0
+	thumb_func_end EnableTextPrinters
 
 	thumb_func_start BardSong_TextSubPrinter
 BardSong_TextSubPrinter: @ 0x08120BDC
@@ -1018,7 +1018,7 @@ _08120D70: .4byte 0x02021C7C
 _08120D74:
 	cmp r5, #0
 	bne _08120D8A
-	bl sub_08120BD0
+	bl EnableTextPrinters
 	ldrh r0, [r4, #0xe]
 	adds r0, #1
 	strh r0, [r4, #0xe]
@@ -1063,7 +1063,7 @@ _08120DC4:
 	beq _08120DE2
 	b _08120E0C
 _08120DCA:
-	bl sub_08120BD0
+	bl EnableTextPrinters
 	b _08120DDA
 _08120DD0:
 	adds r0, r4, #0
@@ -1888,7 +1888,7 @@ _08121392:
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984F0
+	bl InitMenuDefaultCursorHeight
 	ldrb r0, [r4]
 	movs r1, #3
 	bl CopyWindowToVram
@@ -1984,8 +1984,8 @@ ScrSpecial_StorytellerStoryListMenu: @ 0x08121478
 _08121488: .4byte 0x081213ED
 	thumb_func_end ScrSpecial_StorytellerStoryListMenu
 
-	thumb_func_start sub_0812148C
-sub_0812148C: @ 0x0812148C
+	thumb_func_start Script_StorytellerDisplayStory
+Script_StorytellerDisplayStory: @ 0x0812148C
 	push {lr}
 	ldr r0, _0812149C
 	ldrb r0, [r0]
@@ -1994,7 +1994,7 @@ sub_0812148C: @ 0x0812148C
 	bx r0
 	.align 2, 0
 _0812149C: .4byte 0x03001178
-	thumb_func_end sub_0812148C
+	thumb_func_end Script_StorytellerDisplayStory
 
 	thumb_func_start ScrSpecial_StorytellerInitializeRandomStat
 ScrSpecial_StorytellerInitializeRandomStat: @ 0x081214A0

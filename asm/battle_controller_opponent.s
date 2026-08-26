@@ -528,7 +528,7 @@ sub_0805F14C: @ 0x0805F14C
 	ldr r0, _0805F340
 	adds r1, r1, r0
 	adds r0, r2, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _0805F192:
 	ldr r0, _0805F344
 	ldr r0, [r0]
@@ -563,7 +563,7 @@ _0805F192:
 	ldr r0, _0805F340
 	adds r1, r1, r0
 	adds r0, r3, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _0805F1DA:
 	ldr r2, _0805F334
 	ldr r0, [r2]
@@ -629,7 +629,7 @@ _0805F1DA:
 	mov r1, r8
 	ldrb r0, [r1]
 	eors r0, r7
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	mov r1, r8
 	ldrb r0, [r1]
 	eors r0, r7
@@ -653,7 +653,7 @@ _0805F270:
 	movs r2, #0
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r4]
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r4]
 	adds r0, r0, r5
 	ldrb r0, [r0]
@@ -1037,7 +1037,7 @@ sub_0805F580: @ 0x0805F580
 	ldr r0, _0805F650
 	adds r1, r1, r0
 	adds r0, r3, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _0805F5CC:
 	ldr r2, _0805F63C
 	ldr r0, _0805F640
@@ -1501,7 +1501,7 @@ sub_0805F8EC: @ 0x0805F8EC
 	movs r2, #0
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r5]
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r5]
 	adds r0, r0, r4
 	ldrb r0, [r0]
@@ -1557,7 +1557,7 @@ sub_0805F9DC: @ 0x0805F9DC
 	ldr r0, _0805FA8C
 	adds r1, r1, r0
 	adds r0, r2, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _0805FA0E:
 	ldr r4, _0805FA90
 	ldr r0, _0805FA94
@@ -5421,7 +5421,7 @@ _08061A2C:
 	cmp r0, #0
 	bne _08061B08
 	movs r0, #0
-	bl sub_0805E7B8
+	bl SetBattlerSpriteAffineMode
 	adds r0, r4, #0
 	bl DoMoveAnim
 	ldr r0, [r7]
@@ -5443,7 +5443,7 @@ _08061A56:
 	cmp r0, #0
 	bne _08061B08
 	movs r0, #1
-	bl sub_0805E7B8
+	bl SetBattlerSpriteAffineMode
 	ldr r0, [r7]
 	ldrb r2, [r6]
 	ldr r1, [r0]

@@ -2055,15 +2055,15 @@ _08176458: @ jump table
 	.4byte _0817647C @ case 4
 _0817646C:
 	movs r0, #0
-	bl sub_0817B400
+	bl CycleSceneryPalette
 	b _08176482
 _08176474:
 	movs r0, #1
-	bl sub_0817B400
+	bl CycleSceneryPalette
 	b _08176482
 _0817647C:
 	movs r0, #2
-	bl sub_0817B400
+	bl CycleSceneryPalette
 _08176482:
 	pop {r0}
 	bx r0
@@ -2665,7 +2665,7 @@ _08176938:
 	movs r0, #0
 	strh r0, [r1]
 	adds r0, r4, #0
-	bl sub_0817B088
+	bl LoadCreditsSceneGraphics
 	ldrb r0, [r6]
 	adds r0, #1
 	strb r0, [r6]
@@ -2801,7 +2801,7 @@ _08176A88:
 	adds r1, r5, #0
 	bl sub_08176488
 	adds r0, r4, #0
-	bl sub_0817B268
+	bl SetCreditsSceneBgCnt
 	movs r0, #0
 	strb r0, [r6]
 	movs r0, #1

@@ -102,8 +102,8 @@ _08089564: .4byte 0x03000E28
 _08089568: .4byte 0x03000E2A
 	thumb_func_end FieldUpdateBgTilemapScroll
 
-	thumb_func_start sub_0808956C
-sub_0808956C: @ 0x0808956C
+	thumb_func_start GetCameraOffsetWithPan
+GetCameraOffsetWithPan: @ 0x0808956C
 	push {r4, lr}
 	ldr r3, _0808958C
 	ldr r2, _08089590
@@ -124,7 +124,7 @@ sub_0808956C: @ 0x0808956C
 _0808958C: .4byte 0x03000E20
 _08089590: .4byte 0x03000E28
 _08089594: .4byte 0x03000E2A
-	thumb_func_end sub_0808956C
+	thumb_func_end GetCameraOffsetWithPan
 
 	thumb_func_start DrawWholeMapView
 DrawWholeMapView: @ 0x08089598

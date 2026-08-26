@@ -78,20 +78,20 @@ gCableCarData_085AC9A4: @ 0x085AC9A4
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0x10
-	.4byte sub_08150844 @ +0x14
+	.4byte SpriteCB_CableCar @ +0x14
 	.4byte 0x00010002 @ +0x18
 	.4byte gCableCarData_085AC97C + 0x18 @ +0x1C
 	.4byte gDummySpriteAnimTable @ +0x20
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0x28
-	.4byte sub_08150844 @ +0x2C
+	.4byte SpriteCB_CableCar @ +0x2C
 	@ pret/pokeemerald-jp direct xref for 0x085AC9D4: cable_car.s: LoadCableCarSprites
 	.globl gCableCarData_085AC9D4
 gCableCarData_085AC9D4: @ 0x085AC9D4
 	@ analyzed canonical ROM range 0x085AC9D4-0x085AC9EB
 sSpriteTemplate_085AC9D4: @ 0x085AC9D4
-	rodata_sprite_template 0x0003, 0x0001, 0x085AC99C, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, nullsub_58
+	rodata_sprite_template 0x0003, 0x0001, 0x085AC99C, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_Cable
 	@ pret/pokeemerald-jp direct xref for 0x085AC9EC: cable_car.s: LoadCableCarSprites
 	.globl gCableCarData_085AC9EC
 gCableCarData_085AC9EC: @ 0x085AC9EC
@@ -120,5 +120,5 @@ gCableCarData_085AC9FA: @ 0x085AC9FA
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0x00, 0x3C, 0x78, 0xAA, 0x00, 0x00
-	.4byte sub_08150A44
-	.4byte sub_08150AD0
+	.4byte SpriteCB_HikerGoingUp
+	.4byte SpriteCB_HikerGoingDown

@@ -1851,7 +1851,7 @@ _0814F108:
 	lsls r0, r0, #4
 	cmp r2, r0
 	bne _0814F124
-	bl sub_080686F0
+	bl GetUnionRoomTrainerClass
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	b _0814F5BC

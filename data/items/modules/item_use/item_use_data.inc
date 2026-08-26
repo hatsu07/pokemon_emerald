@@ -10,7 +10,7 @@ sText_CantDismountBike: @ 0x085C957F
 	.if (. - sText_CantDismountBike) < 0xf
 	.space 0xf - (. - sText_CantDismountBike)
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085C958E: item_use.s: sub_080FE2E8
+	@ pret/pokeemerald-jp direct xref for 0x085C958E: item_use.s: Task_HiddenItemNearby
 	.globl gItemUseData_085C958E
 gItemUseData_085C958E: @ 0x085C958E
 	@ analyzed canonical ROM range 0x085C958E-0x085C95B5

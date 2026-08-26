@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x085EF704: battle_pyramid_bag.s: sub_081C49E4
+	@ pret/pokeemerald-jp direct xref for 0x085EF704: battle_pyramid_bag.s: InitPyramidBagBgs
 	.globl gBattlePyramidBagData_085EF704
 gBattlePyramidBagData_085EF704: @ 0x085EF704
 	@ analyzed canonical ROM range 0x085EF704-0x085EF70F
@@ -62,7 +62,7 @@ gBattlePyramidBagData_085EF76C: @ 0x085EF76C
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x0200, 0x0003, 0x0103, 0x0201, 0x0003, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085EF778: battle_pyramid_bag.s: sub_081C63F0
+	@ pret/pokeemerald-jp direct xref for 0x085EF778: battle_pyramid_bag.s: InitPyramidBagWindows
 	.globl gBattlePyramidBagData_085EF778
 gBattlePyramidBagData_085EF778: @ 0x085EF778
 	@ analyzed canonical ROM range 0x085EF778-0x085EF79F
@@ -91,7 +91,7 @@ gBattlePyramidBagData_085EF7C0: @ 0x085EF7C0
 	.2byte 0x02FE, 0x0000, 0x0000, 0x0000, 0x0402, 0x0000, 0x0000, 0x0000
 	.2byte 0x04FE, 0x0000, 0x0000, 0x0000, 0x0202, 0x0000, 0x7FFF, 0x0000
 	.2byte 0x0000, 0x0000, 0xF7DC, 0x085E, 0xF7EC, 0x085E
-	@ pret/pokeemerald-jp direct xref for 0x085EF81C: battle_pyramid_bag.s: sub_081C4A40
+	@ pret/pokeemerald-jp direct xref for 0x085EF81C: battle_pyramid_bag.s: LoadPyramidBagGfx
 	.globl gBattlePyramidBagData_085EF81C
 gBattlePyramidBagData_085EF81C: @ 0x085EF81C
 	@ analyzed canonical ROM range 0x085EF81C-0x085EF823
@@ -101,7 +101,7 @@ gBattlePyramidBagData_085EF81C: @ 0x085EF81C
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085EF820 parent=gBattlePyramidBagData_085EF81C sheetSize=0x800 tag=0x1024
 	@ ANALYSIS: SOURCE_RANGE addr=0x085EF820 size=0x4
 	.2byte 0x800, 0x1024 @ size, tag
-	@ pret/pokeemerald-jp direct xref for 0x085EF824: battle_pyramid_bag.s: sub_081C66B4
+	@ pret/pokeemerald-jp direct xref for 0x085EF824: battle_pyramid_bag.s: CreatePyramidBagSprite
 	.globl gBattlePyramidBagData_085EF824
 gBattlePyramidBagData_085EF824: @ 0x085EF824
 	@ analyzed canonical ROM range 0x085EF824-0x085EF83B

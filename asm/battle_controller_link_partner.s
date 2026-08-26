@@ -114,7 +114,7 @@ sub_0814B014: @ 0x0814B014
 	cmp r1, r0
 	bne _0814B064
 	movs r0, #0
-	bl sub_0805DBFC
+	bl BattleGfxSfxDummy3
 	ldrb r0, [r4]
 	adds r0, r0, r5
 	ldrb r1, [r0]
@@ -416,7 +416,7 @@ _0814B1F6:
 	ldrb r0, [r7]
 	mov r1, r8
 	eors r0, r1
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r7]
 	mov r1, r8
 	eors r0, r1
@@ -450,7 +450,7 @@ _0814B2B0:
 	movs r2, #0
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r4]
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r4]
 	adds r0, r0, r5
 	ldrb r0, [r0]
@@ -611,7 +611,7 @@ sub_0814B400: @ 0x0814B400
 	bl GetMonData
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_0805DB50
+	bl BattleGfxSfxDummy2
 	ldrb r0, [r4]
 	adds r0, r0, r5
 	ldrb r1, [r0]
@@ -956,7 +956,7 @@ sub_0814B668: @ 0x0814B668
 	movs r2, #0
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r7]
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r7]
 	adds r0, r0, r4
 	ldrb r0, [r0]
@@ -1012,7 +1012,7 @@ sub_0814B75C: @ 0x0814B75C
 	ldr r0, _0814B7E8
 	adds r1, r1, r0
 	adds r0, r2, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _0814B78E:
 	ldr r5, _0814B7EC
 	ldr r0, _0814B7F0
@@ -4600,7 +4600,7 @@ _0814D564:
 	cmp r0, #0
 	bne _0814D640
 	movs r0, #0
-	bl sub_0805E7B8
+	bl SetBattlerSpriteAffineMode
 	adds r0, r4, #0
 	bl DoMoveAnim
 	ldr r0, [r7]
@@ -4622,7 +4622,7 @@ _0814D58E:
 	cmp r0, #0
 	bne _0814D640
 	movs r0, #1
-	bl sub_0805E7B8
+	bl SetBattlerSpriteAffineMode
 	ldr r0, [r7]
 	ldrb r2, [r6]
 	ldr r1, [r0]
@@ -6068,7 +6068,7 @@ LinkPartnerHandleLinkStandbyMsg: @ 0x0814E0D4
 	lsls r0, r0, #9
 	ldr r1, _0814E0F0
 	adds r0, r0, r1
-	bl sub_08185008
+	bl RecordedBattle_RecordAllBattlerData
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
 	bx r0
@@ -6094,7 +6094,7 @@ LinkPartnerHandleCmd55: @ 0x0814E100
 	lsls r0, r0, #9
 	ldr r4, _0814E168
 	adds r0, r0, r4
-	bl sub_08185008
+	bl RecordedBattle_RecordAllBattlerData
 	ldr r2, _0814E16C
 	ldrb r0, [r5]
 	lsls r0, r0, #9

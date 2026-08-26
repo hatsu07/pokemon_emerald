@@ -727,7 +727,7 @@ _0811446E:
 	bne _081144D0
 	add r4, sp, #0xc
 	adds r0, r4, #0
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	ldr r0, _081144C0
 	ldrh r0, [r0]
 	strh r0, [r5, #0x1c]
@@ -1095,7 +1095,7 @@ _08114790:
 	cmp r0, #1
 	bne _081147B8
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	ldr r0, _081147B4
 	ldrh r0, [r0]
 	strh r0, [r5, #0x1c]
@@ -1780,7 +1780,7 @@ sub_08114CC0: @ 0x08114CC0
 	orrs r1, r0
 	lsrs r5, r1, #0x1f
 	adds r0, r5, #0
-	bl sub_080A4044
+	bl ResetBattleAnimBg
 	ldrb r1, [r4]
 	movs r0, #2
 	eors r0, r1
@@ -1791,7 +1791,7 @@ sub_08114CC0: @ 0x08114CC0
 	movs r0, #1
 	eors r5, r0
 	adds r0, r5, #0
-	bl sub_080A4044
+	bl ResetBattleAnimBg
 _08114CFC:
 	adds r0, r6, #0
 	bl DestroyAnimVisualTask
@@ -2002,7 +2002,7 @@ _08114EAC:
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	mov r0, sp
 	ldrb r0, [r0, #9]
 	ldr r1, _08114F3C
@@ -2091,8 +2091,8 @@ _08114F90: .4byte 0x020380BE
 _08114F94: .4byte 0x08114F99
 	thumb_func_end AnimTask_MetallicShine
 
-	thumb_func_start sub_08114F98
-sub_08114F98: @ 0x08114F98
+	thumb_func_start AnimTask_MetallicShine_Step
+AnimTask_MetallicShine_Step: @ 0x08114F98
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -2157,10 +2157,10 @@ _08115008:
 	adds r0, r0, r5
 	bl DestroySprite
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	mov r0, sp
 	ldrb r0, [r0, #9]
-	bl sub_080A6530
+	bl ClearBattleAnimBg
 	movs r1, #0x14
 	ldrsh r0, [r4, r1]
 	cmp r0, #1
@@ -2246,7 +2246,7 @@ _081150D6:
 _081150E0: .4byte 0x02022AD8
 _081150E4: .4byte 0x02022ADA
 _081150E8: .4byte 0x00003F3F
-	thumb_func_end sub_08114F98
+	thumb_func_end AnimTask_MetallicShine_Step
 
 	thumb_func_start AnimTask_SetGreyscaleOrOriginalPal
 AnimTask_SetGreyscaleOrOriginalPal: @ 0x081150EC

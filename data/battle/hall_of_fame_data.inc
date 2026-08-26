@@ -1,11 +1,11 @@
-	@ pret/pokeemerald-jp direct xref for 0x085C6430: hall_of_fame.s: sub_08174EB0
+	@ pret/pokeemerald-jp direct xref for 0x085C6430: hall_of_fame.s: InitHofBgs
 	.globl gHallOfFameData_085C6430
 gHallOfFameData_085C6430: @ 0x085C6430
 	@ analyzed canonical ROM range 0x085C6430-0x085C643B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x01F8, 0x0000, 0x11E1, 0x0000, 0x31D3, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085C643C: hall_of_fame.s: sub_08173CC8
+	@ pret/pokeemerald-jp direct xref for 0x085C643C: hall_of_fame.s: Task_Hof_DisplayPlayer
 	.globl gHallOfFameData_085C643C
 gHallOfFameData_085C643C: @ 0x085C643C
 	@ analyzed canonical ROM range 0x085C643C-0x085C6443
@@ -26,14 +26,14 @@ gHallOfFameData_085C6448: @ 0x085C6448
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0200, 0x0003, 0x0504, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085C6450: hall_of_fame.s: sub_08174E74, sub_08175268
+	@ pret/pokeemerald-jp direct xref for 0x085C6450: hall_of_fame.s: LoadHofGfx, sub_08175268
 	.globl gHallOfFameData_085C6450
 gHallOfFameData_085C6450: @ 0x085C6450
 	@ analyzed canonical ROM range 0x085C6450-0x085C645F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0xD4CC, 0x08C2, 0x0220, 0x03E9, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085C6460: hall_of_fame.s: sub_08174E74, sub_08175268
+	@ pret/pokeemerald-jp direct xref for 0x085C6460: hall_of_fame.s: LoadHofGfx, sub_08175268
 	.globl gHallOfFameData_085C6460
 gHallOfFameData_085C6460: @ 0x085C6460
 	@ analyzed canonical ROM range 0x085C6460-0x085C646F
@@ -99,7 +99,7 @@ gHallOfFameData_085C65A4: @ 0x085C65A4
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x0000, 0x0000, 0x63B0, 0x109F, 0x5B6E, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x2108, 0x7FFF
-	@ pret/pokeemerald-jp direct xref for 0x085C65C4: hall_of_fame.s: sub_08174F28
+	@ pret/pokeemerald-jp direct xref for 0x085C65C4: hall_of_fame.s: LoadHofBgs
 	.globl sHallOfFame_Gfx
 sHallOfFame_Gfx: @ 0x085C65C4
 	@ Semantic exact-LZ asset; source: graphics/misc/japanese_hof.png.

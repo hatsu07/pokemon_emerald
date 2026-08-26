@@ -1,6 +1,6 @@
 .if .L__inc_fragment_select_b2cc841df96b == 1
 
-	@ asm/party_menu.s:3711 sub_081B19A0
+	@ asm/party_menu.s:3711 DisplayTookHeldItemMessage
 	.globl gText_Rom_5C9CC6
 gText_Rom_5C9CC6: @ 0x085C9CC6
 	.string "{0xFD}{0x02}から\n{0xFD}{0x03}を　あずかりました！{PAUSE_UNTIL_PRESS}{EOS}"
@@ -308,7 +308,7 @@ gText_PkmnAdoresBaseVar2Fell: @ 0x085C9F9B
 	.endif
 .elseif .L__inc_fragment_select_b2cc841df96b == 3
 
-	@ asm/party_menu.s:13150 sub_081B6468
+	@ asm/party_menu.s:13150 ItemUseCB_ReduceEV
 	.globl gText_Rom_5C9FC1
 gText_Rom_5C9FC1: @ 0x085C9FC1
 	.string "{0xFD}{0x02}は　ちょっと　なついた！\n{0xFD}{0x03}の　きそポイントは　もうさがらない！{PAUSE_UNTIL_PRESS}{EOS}"

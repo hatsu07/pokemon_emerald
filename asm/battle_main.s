@@ -192,7 +192,7 @@ _08036712:
 	movs r0, #8
 	strb r0, [r2]
 _08036752:
-	bl sub_08035528
+	bl InitBattleBgsVideo
 	bl LoadBattleTextboxAndBackground
 	bl ResetSpriteData
 	bl ResetTasks
@@ -331,8 +331,8 @@ _080368A8: .4byte 0x02024190
 _080368AC: .4byte 0x02023FD6
 	thumb_func_end CB2_InitBattleInternal
 
-	thumb_func_start sub_080368B0
-sub_080368B0: @ 0x080368B0
+	thumb_func_start BufferPartyVsScreenHealth_AtStart
+BufferPartyVsScreenHealth_AtStart: @ 0x080368B0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -446,7 +446,7 @@ _08036988: .4byte 0x02024190
 _0803698C: .4byte 0x02024140
 _08036990: .4byte 0x00000183
 _08036994: .4byte 0x000008D2
-	thumb_func_end sub_080368B0
+	thumb_func_end BufferPartyVsScreenHealth_AtStart
 
 	thumb_func_start SetPlayerBerryDataInBattleStruct
 SetPlayerBerryDataInBattleStruct: @ 0x08036998
@@ -901,8 +901,8 @@ _08036D04: .4byte 0x020240A8
 _08036D08: .4byte 0x02022080
 	thumb_func_end SetAllPlayersBerryData
 
-	thumb_func_start sub_08036D0C
-sub_08036D0C: @ 0x08036D0C
+	thumb_func_start FindLinkBattleMaster
+FindLinkBattleMaster: @ 0x08036D0C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1037,7 +1037,7 @@ _08036DF4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08036D0C
+	thumb_func_end FindLinkBattleMaster
 
 	thumb_func_start CB2_HandleStartBattle
 CB2_HandleStartBattle: @ 0x08036E00
@@ -1102,7 +1102,7 @@ _08036E90:
 	bl ShowBg
 	movs r0, #3
 	bl ShowBg
-	bl sub_0805EB30
+	bl FillAroundBattleWindows
 	ldr r1, _08036ECC
 	movs r0, #1
 	strb r0, [r1]
@@ -1148,7 +1148,7 @@ _08036EEC:
 	adds r1, r0, r2
 	movs r0, #3
 	strb r0, [r1]
-	bl sub_080368B0
+	bl BufferPartyVsScreenHealth_AtStart
 	bl SetPlayerBerryDataInBattleStruct
 	ldr r0, _08036F68
 	ldrh r1, [r0]
@@ -1219,7 +1219,7 @@ _08036FA6:
 	bl ResetBlockReceivedFlags
 	movs r0, #2
 	adds r1, r5, #0
-	bl sub_08036D0C
+	bl FindLinkBattleMaster
 	bl SetAllPlayersBerryData
 	ldr r0, _08037018
 	movs r1, #0
@@ -1389,7 +1389,7 @@ _08037128: .4byte 0x02024578
 _0803712C: .4byte 0x0202207C
 _08037130: .4byte 0x02023FD6
 _08037134:
-	bl sub_08032600
+	bl InitBattleControllers
 	bl sub_08184D04
 	ldr r2, _0803717C
 	movs r0, #0
@@ -1600,7 +1600,7 @@ _080372FC:
 	bl ShowBg
 	movs r0, #3
 	bl ShowBg
-	bl sub_0805EB30
+	bl FillAroundBattleWindows
 	ldr r1, _080373D0
 	movs r0, #1
 	strb r0, [r1]
@@ -1661,7 +1661,7 @@ _0803734C:
 	adds r1, r0, r2
 	movs r0, #3
 	strb r0, [r1]
-	bl sub_080368B0
+	bl BufferPartyVsScreenHealth_AtStart
 	bl SetPlayerBerryDataInBattleStruct
 	bl bitmask_all_link_players_but_self
 	lsls r0, r0, #0x18
@@ -1722,7 +1722,7 @@ _08037422:
 	bl ResetBlockReceivedFlags
 	movs r0, #2
 	adds r1, r6, #0
-	bl sub_08036D0C
+	bl FindLinkBattleMaster
 	bl SetAllPlayersBerryData
 	ldr r0, _08037460
 	movs r1, #0
@@ -1996,7 +1996,7 @@ _08037658:
 _0803767C: .4byte 0x02024578
 _08037680: .4byte 0x0202207C
 _08037684:
-	bl sub_08032600
+	bl InitBattleControllers
 	bl sub_08184D04
 	ldr r2, _080376A8
 	movs r0, #0
@@ -2369,7 +2369,7 @@ _0803797E:
 	str r0, [r2]
 	ldr r0, _080379B0
 	str r0, [r1, #8]
-	bl sub_081B8DF0
+	bl ShowPartyMenuToShowcaseMultiBattleParty
 	b _08037A5A
 	.align 2, 0
 _080379A0: .4byte 0x02022C9C
@@ -2408,7 +2408,7 @@ _080379EE:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08037A34
-	bl sub_08010000
+	bl IsLinkRfuTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08037A5A
@@ -2510,7 +2510,7 @@ _08037AB4:
 	str r0, [r7]
 	ldr r0, _08037AF0
 	str r0, [r1, #8]
-	bl sub_081B8DF0
+	bl ShowPartyMenuToShowcaseMultiBattleParty
 	b _08037B26
 	.align 2, 0
 _08037AE4: .4byte 0x02022CFC
@@ -2610,7 +2610,7 @@ _08037BB4:
 	bl ShowBg
 	movs r0, #3
 	bl ShowBg
-	bl sub_0805EB30
+	bl FillAroundBattleWindows
 	ldr r1, _08037BF0
 	movs r0, #1
 	strb r0, [r1]
@@ -2655,7 +2655,7 @@ _08037C0E:
 	adds r1, r0, r2
 	movs r0, #3
 	strb r0, [r1]
-	bl sub_080368B0
+	bl BufferPartyVsScreenHealth_AtStart
 	bl SetPlayerBerryDataInBattleStruct
 	bl bitmask_all_link_players_but_self
 	lsls r0, r0, #0x18
@@ -2714,7 +2714,7 @@ _08037CAE:
 	bl ResetBlockReceivedFlags
 	movs r0, #4
 	adds r1, r7, #0
-	bl sub_08036D0C
+	bl FindLinkBattleMaster
 	bl SetAllPlayersBerryData
 	bl SetDeoxysStats
 	ldr r0, _08037D14
@@ -3109,7 +3109,7 @@ _08037F92:
 	.align 2, 0
 _08037FA4: .4byte 0x020245DC
 _08037FA8:
-	bl sub_08032600
+	bl InitBattleControllers
 	bl sub_08184D04
 	ldr r3, _08037FF0
 	movs r0, #0
@@ -3384,8 +3384,8 @@ _080381FC: .4byte 0x03007550
 _08038200: .4byte 0x03002360
 	thumb_func_end CB2_QuitRecordedBattle
 
-	thumb_func_start sub_08038204
-sub_08038204: @ 0x08038204
+	thumb_func_start SpriteCB_UnusedBattleInit
+SpriteCB_UnusedBattleInit: @ 0x08038204
 	movs r1, #0
 	strh r1, [r0, #0x2e]
 	ldr r1, _08038210
@@ -3393,10 +3393,10 @@ sub_08038204: @ 0x08038204
 	bx lr
 	.align 2, 0
 _08038210: .4byte 0x08038215
-	thumb_func_end sub_08038204
+	thumb_func_end SpriteCB_UnusedBattleInit
 
-	thumb_func_start sub_08038214
-sub_08038214: @ 0x08038214
+	thumb_func_start SpriteCB_UnusedBattleInit_Main
+SpriteCB_UnusedBattleInit_Main: @ 0x08038214
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	ldr r5, _0803822C
@@ -3488,7 +3488,7 @@ _080382B8:
 	bx r0
 	.align 2, 0
 _080382C0: .4byte 0x080365B5
-	thumb_func_end sub_08038214
+	thumb_func_end SpriteCB_UnusedBattleInit_Main
 
 	thumb_func_start CreateNPCTrainerParty
 CreateNPCTrainerParty: @ 0x080382C4
@@ -4534,7 +4534,7 @@ _08038ACE:
 	strh r4, [r0]
 	ldr r0, _08038BA8
 	strh r4, [r0]
-	bl sub_08035528
+	bl InitBattleBgsVideo
 	ldr r0, _08038BAC
 	movs r1, #0
 	movs r2, #0x40
@@ -5060,7 +5060,7 @@ sub_08038F5C: @ 0x08038F5C
 	strh r4, [r0]
 	ldr r0, _0803901C
 	strh r4, [r0]
-	bl sub_08035528
+	bl InitBattleBgsVideo
 	movs r1, #0x82
 	lsls r1, r1, #5
 	movs r0, #0
@@ -5637,7 +5637,7 @@ SpriteCb_WildMonShowHealthbox: @ 0x0803947C
 	ldrh r0, [r4, #0x2e]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldr r1, _080394CC
 	movs r2, #0x2e
 	ldrsh r0, [r4, r2]
@@ -5696,8 +5696,8 @@ SpriteCallbackDummy_2: @ 0x080394FC
 	.align 2, 0
 	thumb_func_end SpriteCallbackDummy_2
 
-	thumb_func_start sub_08039500
-sub_08039500: @ 0x08039500
+	thumb_func_start SpriteCB_InitFlicker
+SpriteCB_InitFlicker: @ 0x08039500
 	movs r1, #6
 	strh r1, [r0, #0x34]
 	movs r1, #1
@@ -5707,10 +5707,10 @@ sub_08039500: @ 0x08039500
 	bx lr
 	.align 2, 0
 _08039510: .4byte 0x08039515
-	thumb_func_end sub_08039500
+	thumb_func_end SpriteCB_InitFlicker
 
-	thumb_func_start sub_08039514
-sub_08039514: @ 0x08039514
+	thumb_func_start SpriteCB_Flicker
+SpriteCB_Flicker: @ 0x08039514
 	push {r4, lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x36]
@@ -5760,7 +5760,7 @@ _08039568:
 	.align 2, 0
 _08039570: .4byte 0x080394FD
 _08039574: .4byte 0x02022C2C
-	thumb_func_end sub_08039514
+	thumb_func_end SpriteCB_Flicker
 
 	thumb_func_start SpriteCB_FaintOpponentMon
 SpriteCB_FaintOpponentMon: @ 0x08039578
@@ -5977,8 +5977,8 @@ _08039714: .4byte 0x02024178
 _08039718: .4byte 0x02024188
 	thumb_func_end SpriteCB_AnimFaintOpponent
 
-	thumb_func_start sub_0803971C
-sub_0803971C: @ 0x0803971C
+	thumb_func_start SpriteCB_ShowAsMoveTarget
+SpriteCB_ShowAsMoveTarget: @ 0x0803971C
 	movs r1, #8
 	strh r1, [r0, #0x34]
 	adds r1, r0, #0
@@ -5992,10 +5992,10 @@ sub_0803971C: @ 0x0803971C
 	bx lr
 	.align 2, 0
 _08039734: .4byte 0x08039739
-	thumb_func_end sub_0803971C
+	thumb_func_end SpriteCB_ShowAsMoveTarget
 
-	thumb_func_start sub_08039738
-sub_08039738: @ 0x08039738
+	thumb_func_start SpriteCB_BlinkVisible
+SpriteCB_BlinkVisible: @ 0x08039738
 	push {lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x34]
@@ -6025,10 +6025,10 @@ _0803976A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08039738
+	thumb_func_end SpriteCB_BlinkVisible
 
-	thumb_func_start sub_08039770
-sub_08039770: @ 0x08039770
+	thumb_func_start SpriteCB_HideAsMoveTarget
+SpriteCB_HideAsMoveTarget: @ 0x08039770
 	movs r1, #0x3e
 	adds r1, r1, r0
 	mov ip, r1
@@ -6051,10 +6051,10 @@ sub_08039770: @ 0x08039770
 	bx lr
 	.align 2, 0
 _08039798: .4byte 0x080394FD
-	thumb_func_end sub_08039770
+	thumb_func_end SpriteCB_HideAsMoveTarget
 
-	thumb_func_start sub_0803979C
-sub_0803979C: @ 0x0803979C
+	thumb_func_start SpriteCB_OpponentMonFromBall
+SpriteCB_OpponentMonFromBall: @ 0x0803979C
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x3f
@@ -6098,16 +6098,16 @@ _080397E4:
 _080397EC: .4byte 0x02023F24
 _080397F0: .4byte 0x02022C90
 _080397F4: .4byte 0x02000002
-	thumb_func_end sub_0803979C
+	thumb_func_end SpriteCB_OpponentMonFromBall
 
-	thumb_func_start sub_080397F8
-sub_080397F8: @ 0x080397F8
+	thumb_func_start SpriteCB_BattleSpriteStartSlideLeft
+SpriteCB_BattleSpriteStartSlideLeft: @ 0x080397F8
 	ldr r1, _08039800
 	str r1, [r0, #0x1c]
 	bx lr
 	.align 2, 0
 _08039800: .4byte 0x08039805
-	thumb_func_end sub_080397F8
+	thumb_func_end SpriteCB_BattleSpriteStartSlideLeft
 
 	thumb_func_start oac_poke_ally_
 oac_poke_ally_: @ 0x08039804
@@ -6137,14 +6137,14 @@ _0803982C: .4byte 0x020240A0
 _08039830: .4byte 0x08039841
 	thumb_func_end oac_poke_ally_
 
-	thumb_func_start sub_08039834
-sub_08039834: @ 0x08039834
+	thumb_func_start SetIdleSpriteCallback
+SetIdleSpriteCallback: @ 0x08039834
 	ldr r1, _0803983C
 	str r1, [r0, #0x1c]
 	bx lr
 	.align 2, 0
 _0803983C: .4byte 0x08039841
-	thumb_func_end sub_08039834
+	thumb_func_end SetIdleSpriteCallback
 
 	thumb_func_start SpriteCallbackDummy_3
 SpriteCallbackDummy_3: @ 0x08039840
@@ -6152,8 +6152,8 @@ SpriteCallbackDummy_3: @ 0x08039840
 	.align 2, 0
 	thumb_func_end SpriteCallbackDummy_3
 
-	thumb_func_start sub_08039844
-sub_08039844: @ 0x08039844
+	thumb_func_start SpriteCB_FaintSlideAnim
+SpriteCB_FaintSlideAnim: @ 0x08039844
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _08039868
@@ -6175,7 +6175,7 @@ _08039864:
 	bx r0
 	.align 2, 0
 _08039868: .4byte 0x020240A0
-	thumb_func_end sub_08039844
+	thumb_func_end SpriteCB_FaintSlideAnim
 
 	thumb_func_start DoBounceEffect
 DoBounceEffect: @ 0x0803986C
@@ -6454,8 +6454,8 @@ _08039A58:
 _08039A84: .4byte 0x020205AC
 	thumb_func_end SpriteCB_BounceEffect
 
-	thumb_func_start sub_08039A88
-sub_08039A88: @ 0x08039A88
+	thumb_func_start SpriteCB_PlayerMonFromBall
+SpriteCB_PlayerMonFromBall: @ 0x08039A88
 	push {lr}
 	adds r2, r0, #0
 	adds r0, #0x3f
@@ -6470,13 +6470,13 @@ sub_08039A88: @ 0x08039A88
 _08039AA0:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08039A88
+	thumb_func_end SpriteCB_PlayerMonFromBall
 
-	thumb_func_start sub_08039AA4
-sub_08039AA4: @ 0x08039AA4
+	thumb_func_start SpriteCB_TrainerThrowObject_Main
+SpriteCB_TrainerThrowObject_Main: @ 0x08039AA4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08039AE0
+	bl AnimSetCenterToCornerVecX
 	adds r0, r4, #0
 	adds r0, #0x3f
 	ldrb r1, [r0]
@@ -6492,10 +6492,10 @@ _08039ABE:
 	bx r0
 	.align 2, 0
 _08039AC4: .4byte 0x08039841
-	thumb_func_end sub_08039AA4
+	thumb_func_end SpriteCB_TrainerThrowObject_Main
 
-	thumb_func_start sub_08039AC8
-sub_08039AC8: @ 0x08039AC8
+	thumb_func_start SpriteCB_TrainerThrowObject
+SpriteCB_TrainerThrowObject: @ 0x08039AC8
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #1
@@ -6507,10 +6507,10 @@ sub_08039AC8: @ 0x08039AC8
 	bx r0
 	.align 2, 0
 _08039ADC: .4byte 0x08039AA5
-	thumb_func_end sub_08039AC8
+	thumb_func_end SpriteCB_TrainerThrowObject
 
-	thumb_func_start sub_08039AE0
-sub_08039AE0: @ 0x08039AE0
+	thumb_func_start AnimSetCenterToCornerVecX
+AnimSetCenterToCornerVecX: @ 0x08039AE0
 	push {lr}
 	adds r2, r0, #0
 	adds r0, #0x2c
@@ -6533,13 +6533,13 @@ _08039B02:
 	bx r0
 	.align 2, 0
 _08039B08: .4byte 0x082EBB30
-	thumb_func_end sub_08039AE0
+	thumb_func_end AnimSetCenterToCornerVecX
 
-	thumb_func_start nullsub_20
-nullsub_20: @ 0x08039B0C
+	thumb_func_start BeginBattleIntroDummy
+BeginBattleIntroDummy: @ 0x08039B0C
 	bx lr
 	.align 2, 0
-	thumb_func_end nullsub_20
+	thumb_func_end BeginBattleIntroDummy
 
 	thumb_func_start BeginBattleIntro
 BeginBattleIntro: @ 0x08039B10
@@ -9135,8 +9135,8 @@ _0803AFE8: .4byte 0x03005A64
 _0803AFEC: .4byte 0x0803B011
 	thumb_func_end BattleIntroRecordMonsToDex
 
-	thumb_func_start sub_0803AFF0
-sub_0803AFF0: @ 0x0803AFF0
+	thumb_func_start BattleIntroSkipRecordMonsToDex
+BattleIntroSkipRecordMonsToDex: @ 0x0803AFF0
 	push {lr}
 	ldr r0, _0803B004
 	ldr r0, [r0]
@@ -9152,7 +9152,7 @@ _0803B000:
 _0803B004: .4byte 0x02023D0C
 _0803B008: .4byte 0x03005A64
 _0803B00C: .4byte 0x0803B011
-	thumb_func_end sub_0803AFF0
+	thumb_func_end BattleIntroSkipRecordMonsToDex
 
 	thumb_func_start BattleIntroPrintPlayerSendsOut
 BattleIntroPrintPlayerSendsOut: @ 0x0803B010
@@ -9387,8 +9387,8 @@ _0803B1D4: .4byte 0x03005A64
 _0803B1D8: .4byte 0x0803B26D
 	thumb_func_end BattleIntroPlayer1SendsOutMonAnimation
 
-	thumb_func_start sub_0803B1DC
-sub_0803B1DC: @ 0x0803B1DC
+	thumb_func_start BattleIntroSwitchInPlayerMons
+BattleIntroSwitchInPlayerMons: @ 0x0803B1DC
 	push {r4, r5, lr}
 	ldr r0, _0803B250
 	ldr r1, [r0]
@@ -9456,7 +9456,7 @@ _0803B25C: .4byte 0x02023D12
 _0803B260: .4byte 0x02024140
 _0803B264: .4byte 0x03005A64
 _0803B268: .4byte 0x0803B26D
-	thumb_func_end sub_0803B1DC
+	thumb_func_end BattleIntroSwitchInPlayerMons
 
 	thumb_func_start TryDoEventsBeforeFirstTurn
 TryDoEventsBeforeFirstTurn: @ 0x0803B26C
@@ -10433,7 +10433,7 @@ _0803BA00:
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	adds r0, r4, #0
-	bl sub_081B8C50
+	bl SwitchPartyMonSlots
 	ldr r0, _0803BA8C
 	ldr r0, [r0]
 	movs r1, #1
@@ -11660,11 +11660,11 @@ _0803C4C2:
 	adds r1, r3, r2
 	movs r0, #2
 	strb r0, [r1]
-	bl sub_0803CA3C
+	bl UpdateBattlerPartyOrdersOnSwitch
 	b _0803C9B4
 _0803C4CE:
 	movs r0, #2
-	bl sub_08185D94
+	bl RecordedBattle_CheckMovesetChanges
 	ldr r4, _0803C504
 	ldr r6, _0803C508
 	ldrb r3, [r6]
@@ -11836,7 +11836,7 @@ _0803C63C: .4byte 0x02023508
 _0803C640: .4byte 0x02023D08
 _0803C644: .4byte 0x02023FD6
 _0803C648:
-	bl sub_0803CA3C
+	bl UpdateBattlerPartyOrdersOnSwitch
 	b _0803C7B2
 _0803C64E:
 	ldr r2, _0803C664
@@ -12225,7 +12225,7 @@ _0803C962:
 	cmp r0, r1
 	bne _0803C9B4
 	movs r0, #1
-	bl sub_08185D94
+	bl RecordedBattle_CheckMovesetChanges
 	ldr r1, _0803C9E8
 	ldr r0, _0803C9EC
 	str r0, [r1]
@@ -12325,8 +12325,8 @@ _0803CA36:
 	bx r1
 	thumb_func_end AllAtActionConfirmed
 
-	thumb_func_start sub_0803CA3C
-sub_0803CA3C: @ 0x0803CA3C
+	thumb_func_start UpdateBattlerPartyOrdersOnSwitch
+UpdateBattlerPartyOrdersOnSwitch: @ 0x0803CA3C
 	push {r4, r5, r6, r7, lr}
 	ldr r7, _0803CB10
 	ldrb r0, [r7]
@@ -12438,7 +12438,7 @@ _0803CB10: .4byte 0x02023D08
 _0803CB14: .4byte 0x02024140
 _0803CB18: .4byte 0x02023508
 _0803CB1C: .4byte 0x02022C90
-	thumb_func_end sub_0803CA3C
+	thumb_func_end UpdateBattlerPartyOrdersOnSwitch
 
 	thumb_func_start SwapTurnOrder
 SwapTurnOrder: @ 0x0803CB20
@@ -14253,7 +14253,7 @@ _0803D9F6:
 	ands r0, r1
 	cmp r0, #0
 	beq _0803DA12
-	bl sub_080EECA4
+	bl TryPutBreakingNewsOnAir
 _0803DA12:
 	bl sub_0818619C
 	movs r0, #3

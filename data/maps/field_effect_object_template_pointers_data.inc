@@ -2787,7 +2787,7 @@ gEventObjectMovementData_084E1900:
 sObjectEventGraphicsResources: @ 0x084E1900
 	@ ObjectEvent graphics resource tables plus 245 proven struct ObjectEventGraphicsInfo objects.
 	@ preserved non-ObjectEventGraphicsInfo data: 0x084E1900-0x084E1DA7
-	@ ObjectEvent animation table lookup entries used by sub_080923BC.
+	@ ObjectEvent animation table lookup entries used by GetStepAnimTable.
 
 	@ Priority C: struct StepAnimTable[].
 	@ Layout: const union AnimCmd *const *anims; u8 animPos[4].

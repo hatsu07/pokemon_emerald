@@ -159,7 +159,7 @@ _081C6FBC:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081C6FD8
-	bl sub_081C7334
+	bl InitHelpBar
 	movs r0, #0
 	b _081C6FEC
 _081C6FCE:
@@ -393,8 +393,8 @@ _081C7148:
 	.align 2, 0
 	thumb_func_end Pokenav_AllocAndLoadPalettes
 
-	thumb_func_start sub_081C7150
-sub_081C7150: @ 0x081C7150
+	thumb_func_start PokenavFillPalette
+PokenavFillPalette: @ 0x081C7150
 	push {lr}
 	sub sp, #4
 	adds r3, r0, #0
@@ -415,10 +415,10 @@ sub_081C7150: @ 0x081C7150
 	.align 2, 0
 _081C7174: .4byte 0x020379B4
 _081C7178: .4byte 0x01000010
-	thumb_func_end sub_081C7150
+	thumb_func_end PokenavFillPalette
 
-	thumb_func_start sub_081C717C
-sub_081C717C: @ 0x081C717C
+	thumb_func_start PokenavCopyPalette
+PokenavCopyPalette: @ 0x081C717C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -551,10 +551,10 @@ _081C726E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C717C
+	thumb_func_end PokenavCopyPalette
 
-	thumb_func_start sub_081C7280
-sub_081C7280: @ 0x081C7280
+	thumb_func_start PokenavFadeScreen
+PokenavFadeScreen: @ 0x081C7280
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -616,7 +616,7 @@ _081C72EC:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081C7280
+	thumb_func_end PokenavFadeScreen
 
 	thumb_func_start IsDma3ManagerBusyWithBgCopy_
 IsDma3ManagerBusyWithBgCopy_: @ 0x081C72F4
@@ -628,8 +628,8 @@ IsDma3ManagerBusyWithBgCopy_: @ 0x081C72F4
 _081C72FC: .4byte 0x02037C74
 	thumb_func_end IsDma3ManagerBusyWithBgCopy_
 
-	thumb_func_start sub_081C7300
-sub_081C7300: @ 0x081C7300
+	thumb_func_start FadeToBlackExceptPrimary
+FadeToBlackExceptPrimary: @ 0x081C7300
 	push {lr}
 	ldr r0, _081C7310
 	movs r1, #0x10
@@ -639,7 +639,7 @@ sub_081C7300: @ 0x081C7300
 	bx r0
 	.align 2, 0
 _081C7310: .4byte 0xFFFEFFFE
-	thumb_func_end sub_081C7300
+	thumb_func_end FadeToBlackExceptPrimary
 
 	thumb_func_start InitBgTemplates
 InitBgTemplates: @ 0x081C7314
@@ -662,8 +662,8 @@ _081C732C:
 	.align 2, 0
 	thumb_func_end InitBgTemplates
 
-	thumb_func_start sub_081C7334
-sub_081C7334: @ 0x081C7334
+	thumb_func_start InitHelpBar
+InitHelpBar: @ 0x081C7334
 	push {r4, lr}
 	movs r0, #0
 	bl GetSubstructPtr
@@ -672,7 +672,7 @@ sub_081C7334: @ 0x081C7334
 	bl InitWindows
 	movs r0, #0
 	str r0, [r4, #0x10]
-	bl sub_081C73B8
+	bl DrawHelpBar
 	ldrb r0, [r4, #0x10]
 	bl PutWindowTilemap
 	ldrb r0, [r4, #0x10]
@@ -683,10 +683,10 @@ sub_081C7334: @ 0x081C7334
 	bx r0
 	.align 2, 0
 _081C7360: .4byte gPokenavMainMenuData_085F13CC
-	thumb_func_end sub_081C7334
+	thumb_func_end InitHelpBar
 
-	thumb_func_start sub_081C7364
-sub_081C7364: @ 0x081C7364
+	thumb_func_start PrintHelpBarText
+PrintHelpBarText: @ 0x081C7364
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -694,7 +694,7 @@ sub_081C7364: @ 0x081C7364
 	bl GetSubstructPtr
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
-	bl sub_081C73B8
+	bl DrawHelpBar
 	ldrb r0, [r5, #0x10]
 	ldr r1, _081C73A0
 	str r1, [sp]
@@ -716,10 +716,10 @@ sub_081C7364: @ 0x081C7364
 	.align 2, 0
 _081C73A0: .4byte gPokenavMainMenuData_085F140C
 _081C73A4: .4byte gPokenavMainMenuData_085F13DC
-	thumb_func_end sub_081C7364
+	thumb_func_end PrintHelpBarText
 
-	thumb_func_start sub_081C73A8
-sub_081C73A8: @ 0x081C73A8
+	thumb_func_start WaitForHelpBar
+WaitForHelpBar: @ 0x081C73A8
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -727,10 +727,10 @@ sub_081C73A8: @ 0x081C73A8
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C73A8
+	thumb_func_end WaitForHelpBar
 
-	thumb_func_start sub_081C73B8
-sub_081C73B8: @ 0x081C73B8
+	thumb_func_start DrawHelpBar
+DrawHelpBar: @ 0x081C73B8
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -753,7 +753,7 @@ sub_081C73B8: @ 0x081C73B8
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C73B8
+	thumb_func_end DrawHelpBar
 
 	thumb_func_start InitPokenavMainMenuResources
 InitPokenavMainMenuResources: @ 0x081C73E8
@@ -1003,8 +1003,8 @@ _081C75CE:
 	.align 2, 0
 	thumb_func_end LoadLeftHeaderGfxForIndex
 
-	thumb_func_start sub_081C75D4
-sub_081C75D4: @ 0x081C75D4
+	thumb_func_start UpdateRegionMapRightHeaderTiles
+UpdateRegionMapRightHeaderTiles: @ 0x081C75D4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -1037,7 +1037,7 @@ _081C75FA:
 	.align 2, 0
 _081C7610: .4byte 0x000003FF
 _081C7614: .4byte 0xFFFFFC00
-	thumb_func_end sub_081C75D4
+	thumb_func_end UpdateRegionMapRightHeaderTiles
 
 	thumb_func_start LoadLeftHeaderGfxForMenu
 LoadLeftHeaderGfxForMenu: @ 0x081C7618
@@ -1179,8 +1179,8 @@ _081C7740: .4byte 0x0201D000
 _081C7744: .4byte 0x06010800
 	thumb_func_end LoadLeftHeaderGfxForSubMenu
 
-	thumb_func_start sub_081C7748
-sub_081C7748: @ 0x081C7748
+	thumb_func_start ShowLeftHeaderGfx
+ShowLeftHeaderGfx: @ 0x081C7748
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #0x10
@@ -1200,10 +1200,10 @@ _081C7766:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C7748
+	thumb_func_end ShowLeftHeaderGfx
 
-	thumb_func_start sub_081C776C
-sub_081C776C: @ 0x081C776C
+	thumb_func_start HideMainOrSubMenuLeftHeader
+HideMainOrSubMenuLeftHeader: @ 0x081C776C
 	push {lr}
 	cmp r0, #5
 	bhi _081C777A
@@ -1216,10 +1216,10 @@ _081C777A:
 _081C7780:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081C776C
+	thumb_func_end HideMainOrSubMenuLeftHeader
 
-	thumb_func_start sub_081C7784
-sub_081C7784: @ 0x081C7784
+	thumb_func_start SetLeftHeaderSpritesInvisibility
+SetLeftHeaderSpritesInvisibility: @ 0x081C7784
 	push {r4, lr}
 	movs r0, #0
 	bl GetSubstructPtr
@@ -1246,10 +1246,10 @@ _081C7794:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C7784
+	thumb_func_end SetLeftHeaderSpritesInvisibility
 
-	thumb_func_start sub_081C77B8
-sub_081C77B8: @ 0x081C77B8
+	thumb_func_start AreLeftHeaderSpritesMoving
+AreLeftHeaderSpritesMoving: @ 0x081C77B8
 	push {lr}
 	movs r0, #0
 	bl GetSubstructPtr
@@ -1273,7 +1273,7 @@ _081C77DE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C77B8
+	thumb_func_end AreLeftHeaderSpritesMoving
 
 	thumb_func_start ShowLeftHeaderSprites
 ShowLeftHeaderSprites: @ 0x081C77E4

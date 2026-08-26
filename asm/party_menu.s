@@ -223,7 +223,7 @@ PartyMenuVBlankCallback: @ 0x081AFEA4
 PartyMenuInitCallback: @ 0x081AFEB8
 	push {lr}
 _081AFEBA:
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -233,7 +233,7 @@ _081AFEBA:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	beq _081AFEDE
-	bl sub_081221B8
+	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -332,7 +332,7 @@ _081AFFB2:
 	.align 2, 0
 _081AFFC0: .4byte 0x03002360
 _081AFFC4:
-	bl sub_081221B8
+	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081AFFD0
@@ -341,7 +341,7 @@ _081AFFD0:
 	bl ResetTasks
 	b _081B015C
 _081AFFD6:
-	bl sub_081B1D6C
+	bl SetPartyMonsAllowedInMinigame
 	ldr r1, _081AFFE4
 	movs r0, #0x87
 	lsls r0, r0, #3
@@ -465,7 +465,7 @@ _081B00B8:
 	.align 2, 0
 _081B00D4: .4byte 0x0203CB90
 _081B00D8:
-	bl sub_081B0BF8
+	bl CreateCancelConfirmPokeballSprites
 	ldr r1, _081B00E8
 	movs r0, #0x87
 	lsls r0, r0, #3
@@ -1065,7 +1065,7 @@ _081B05A4:
 	cmp r1, #0xb
 	bne _081B05B0
 	adds r0, r5, #0
-	bl sub_081B0870
+	bl DisplayPartyPokemonDataForWirelessMinigame
 	b _081B05CE
 _081B05B0:
 	cmp r1, #0xc
@@ -1075,7 +1075,7 @@ _081B05B0:
 	b _081B05CE
 _081B05BC:
 	adds r0, r5, #0
-	bl sub_081B08D4
+	bl DisplayPartyPokemonDataForMoveTutorOrEvolutionItem
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081B05CE
@@ -1090,7 +1090,7 @@ _081B05CE:
 	bne _081B05E8
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 	b _081B0602
 	.align 2, 0
 _081B05E4: .4byte 0x0203CB94
@@ -1101,12 +1101,12 @@ _081B05E8:
 	bne _081B05FA
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 	b _081B0602
 _081B05FA:
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 _081B0602:
 	lsls r5, r5, #4
 _081B0604:
@@ -1330,7 +1330,7 @@ _081B07C0:
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 _081B07C6:
-	bl sub_081B84D0
+	bl GetMaxBattleEntries
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r4, r0
@@ -1417,13 +1417,13 @@ _081B0868:
 	.align 2, 0
 	thumb_func_end DisplayPartyPokemonSelectForRelearner
 
-	thumb_func_start sub_081B0870
-sub_081B0870: @ 0x081B0870
+	thumb_func_start DisplayPartyPokemonDataForWirelessMinigame
+DisplayPartyPokemonDataForWirelessMinigame: @ 0x081B0870
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	adds r0, r4, #0
-	bl sub_081B1E5C
+	bl IsMonAllowedInMinigame
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -1440,7 +1440,7 @@ _081B0896:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081B0870
+	thumb_func_end DisplayPartyPokemonDataForWirelessMinigame
 
 	thumb_func_start DisplayPartyPokemonSelectHeldItemRelated
 DisplayPartyPokemonSelectHeldItemRelated: @ 0x081B089C
@@ -1472,8 +1472,8 @@ _081B08CC:
 	.align 2, 0
 	thumb_func_end DisplayPartyPokemonSelectHeldItemRelated
 
-	thumb_func_start sub_081B08D4
-sub_081B08D4: @ 0x081B08D4
+	thumb_func_start DisplayPartyPokemonDataForMoveTutorOrEvolutionItem
+DisplayPartyPokemonDataForMoveTutorOrEvolutionItem: @ 0x081B08D4
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1547,7 +1547,7 @@ _081B0964:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081B08D4
+	thumb_func_end DisplayPartyPokemonDataForMoveTutorOrEvolutionItem
 
 	thumb_func_start DisplayPartyPokemonSelectToTeachMove
 DisplayPartyPokemonSelectToTeachMove: @ 0x081B096C
@@ -1881,8 +1881,8 @@ _081B0BF2:
 	bx r1
 	thumb_func_end party_menu_add_per_mon_objects
 
-	thumb_func_start sub_081B0BF8
-sub_081B0BF8: @ 0x081B0BF8
+	thumb_func_start CreateCancelConfirmPokeballSprites
+CreateCancelConfirmPokeballSprites: @ 0x081B0BF8
 	push {r4, lr}
 	sub sp, #0xc
 	ldr r0, _081B0C20
@@ -1913,7 +1913,7 @@ _081B0C24:
 	beq _081B0C64
 	movs r0, #0xbf
 	movs r1, #0x88
-	bl sub_081B5C14
+	bl CreateSmallPokeballButtonSprite
 	ldr r3, [r4]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1925,10 +1925,10 @@ _081B0C24:
 	ands r1, r2
 	orrs r1, r0
 	strh r1, [r3, #8]
-	bl sub_081B0EDC
+	bl DrawCancelConfirmButtons
 	movs r0, #0xbf
 	movs r1, #0x98
-	bl sub_081B5C14
+	bl CreateSmallPokeballButtonSprite
 	b _081B0C6C
 	.align 2, 0
 _081B0C5C: .4byte 0x0203CB90
@@ -1936,7 +1936,7 @@ _081B0C60: .4byte 0xFFFFF80F
 _081B0C64:
 	movs r0, #0xc6
 	movs r1, #0x94
-	bl sub_081B5BD4
+	bl CreatePokeballButtonSprite
 _081B0C6C:
 	ldr r3, [r4]
 	lsls r0, r0, #0x18
@@ -1952,7 +1952,7 @@ _081B0C6C:
 	ldr r0, _081B0C98
 	ldrb r0, [r0, #9]
 	movs r1, #1
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 _081B0C8C:
 	add sp, #0xc
 	pop {r4}
@@ -1961,10 +1961,10 @@ _081B0C8C:
 	.align 2, 0
 _081B0C94: .4byte 0xFFFC07FF
 _081B0C98: .4byte 0x0203CB94
-	thumb_func_end sub_081B0BF8
+	thumb_func_end CreateCancelConfirmPokeballSprites
 
-	thumb_func_start sub_081B0C9C
-sub_081B0C9C: @ 0x081B0C9C
+	thumb_func_start AnimatePartySlot
+AnimatePartySlot: @ 0x081B0C9C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2007,7 +2007,7 @@ sub_081B0C9C: @ 0x081B0C9C
 	adds r5, r5, r0
 	ldrb r0, [r5, #0xb]
 	mov r1, r8
-	bl sub_081B5C38
+	bl PartyMenuStartSpriteAnim
 	b _081B0DB8
 	.align 2, 0
 _081B0D00: .4byte 0x02024190
@@ -2023,7 +2023,7 @@ _081B0D08:
 	movs r1, #0x17
 	movs r2, #0x10
 	movs r3, #7
-	bl sub_081998C8
+	bl SetBgTilemapPalette
 	b _081B0D34
 _081B0D22:
 	movs r0, #2
@@ -2033,7 +2033,7 @@ _081B0D22:
 	movs r1, #0x17
 	movs r2, #0x10
 	movs r3, #7
-	bl sub_081998C8
+	bl SetBgTilemapPalette
 _081B0D34:
 	ldr r0, _081B0D40
 	ldr r0, [r0]
@@ -2081,7 +2081,7 @@ _081B0D76:
 	movs r2, #0x12
 _081B0D88:
 	movs r3, #7
-	bl sub_081998C8
+	bl SetBgTilemapPalette
 	b _081B0DA2
 _081B0D90:
 	movs r0, #2
@@ -2091,7 +2091,7 @@ _081B0D90:
 	movs r1, #0x17
 	movs r2, #0x12
 	movs r3, #7
-	bl sub_081998C8
+	bl SetBgTilemapPalette
 _081B0DA2:
 	ldr r0, _081B0DC4
 	ldr r0, [r0]
@@ -2100,7 +2100,7 @@ _081B0DA2:
 _081B0DAA:
 	lsrs r0, r0, #0x19
 	mov r1, r8
-	bl sub_081B5C38
+	bl PartyMenuStartSpriteAnim
 	movs r0, #1
 	bl schedule_bg_copy_tilemap_to_vram
 _081B0DB8:
@@ -2112,7 +2112,7 @@ _081B0DB8:
 	bx r0
 	.align 2, 0
 _081B0DC4: .4byte 0x0203CB90
-	thumb_func_end sub_081B0C9C
+	thumb_func_end AnimatePartySlot
 
 	thumb_func_start GetPartyBoxPalBitfield
 GetPartyBoxPalBitfield: @ 0x081B0DC8
@@ -2236,7 +2236,7 @@ _081B0E84:
 	cmp r0, #0
 	beq _081B0EC6
 	adds r0, r2, #0
-	bl sub_081B8BD8
+	bl GetPartyIdFromBattleSlot
 	ldr r1, _081B0ED8
 	ldr r1, [r1]
 	movs r2, #0xa8
@@ -2262,8 +2262,8 @@ _081B0ED4: .4byte 0x00000439
 _081B0ED8: .4byte 0x02024140
 	thumb_func_end PartyBoxPal_ParnterOrDisqualifiedInArena
 
-	thumb_func_start sub_081B0EDC
-sub_081B0EDC: @ 0x081B0EDC
+	thumb_func_start DrawCancelConfirmButtons
+DrawCancelConfirmButtons: @ 0x081B0EDC
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	ldr r1, _081B0F18
@@ -2294,7 +2294,7 @@ sub_081B0EDC: @ 0x081B0EDC
 	.align 2, 0
 _081B0F18: .4byte 0x085E107C
 _081B0F1C: .4byte 0x085E1098
-	thumb_func_end sub_081B0EDC
+	thumb_func_end DrawCancelConfirmButtons
 
 	thumb_func_start IsMultiBattle
 IsMultiBattle: @ 0x081B0F20
@@ -2327,8 +2327,8 @@ _081B0F52:
 	.align 2, 0
 	thumb_func_end IsMultiBattle
 
-	thumb_func_start sub_081B0F58
-sub_081B0F58: @ 0x081B0F58
+	thumb_func_start SwapPartyPokemon
+SwapPartyPokemon: @ 0x081B0F58
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -2352,10 +2352,10 @@ sub_081B0F58: @ 0x081B0F58
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081B0F58
+	thumb_func_end SwapPartyPokemon
 
-	thumb_func_start sub_081B0F90
-sub_081B0F90: @ 0x081B0F90
+	thumb_func_start Task_ClosePartyMenu
+Task_ClosePartyMenu: @ 0x081B0F90
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2382,7 +2382,7 @@ sub_081B0F90: @ 0x081B0F90
 	.align 2, 0
 _081B0FC0: .4byte 0x03005B60
 _081B0FC4: .4byte 0x081B0FC9
-	thumb_func_end sub_081B0F90
+	thumb_func_end Task_ClosePartyMenu
 
 	thumb_func_start c3_0811FAB4
 c3_0811FAB4: @ 0x081B0FC8
@@ -2401,7 +2401,7 @@ c3_0811FAB4: @ 0x081B0FC8
 	ands r0, r1
 	cmp r0, #1
 	bne _081B0FEA
-	bl sub_081B8D20
+	bl UpdatePartyToFieldOrder
 _081B0FEA:
 	ldr r0, _081B1004
 	ldr r0, [r0]
@@ -2438,8 +2438,8 @@ GetCursorSelectionMonId: @ 0x081B1024
 _081B102C: .4byte 0x0203CB94
 	thumb_func_end GetCursorSelectionMonId
 
-	thumb_func_start sub_081B1030
-sub_081B1030: @ 0x081B1030
+	thumb_func_start GetPartyMenuType
+GetPartyMenuType: @ 0x081B1030
 	ldr r0, _081B103C
 	ldrb r0, [r0, #8]
 	lsls r0, r0, #0x1c
@@ -2447,10 +2447,10 @@ sub_081B1030: @ 0x081B1030
 	bx lr
 	.align 2, 0
 _081B103C: .4byte 0x0203CB94
-	thumb_func_end sub_081B1030
+	thumb_func_end GetPartyMenuType
 
-	thumb_func_start sub_081B1040
-sub_081B1040: @ 0x081B1040
+	thumb_func_start Task_HandleChooseMonInput
+Task_HandleChooseMonInput: @ 0x081B1040
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2461,12 +2461,12 @@ sub_081B1040: @ 0x081B1040
 	ands r0, r1
 	cmp r0, #0
 	bne _081B10B0
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	beq _081B10B0
-	bl sub_081B10BC
+	bl GetCurrentPartySlotPtr
 	adds r4, r0, #0
 	bl PartyMenuButtonHandler
 	lsls r0, r0, #0x10
@@ -2487,12 +2487,12 @@ _081B1080:
 _081B1086:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_081B10DC
+	bl HandleChooseMonSelection
 	b _081B10B0
 _081B1090:
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_081B12A0
+	bl HandleChooseMonCancel
 	b _081B10B0
 _081B109A:
 	ldr r0, _081B10B8
@@ -2503,17 +2503,17 @@ _081B109A:
 	beq _081B10B0
 	movs r0, #5
 	bl PlaySE
-	bl sub_081B4C28
+	bl MoveCursorToConfirm
 _081B10B0:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _081B10B8: .4byte 0x0203CB90
-	thumb_func_end sub_081B1040
+	thumb_func_end Task_HandleChooseMonInput
 
-	thumb_func_start sub_081B10BC
-sub_081B10BC: @ 0x081B10BC
+	thumb_func_start GetCurrentPartySlotPtr
+GetCurrentPartySlotPtr: @ 0x081B10BC
 	push {lr}
 	ldr r0, _081B10D0
 	ldrb r1, [r0, #0xb]
@@ -2532,10 +2532,10 @@ _081B10D6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081B10BC
+	thumb_func_end GetCurrentPartySlotPtr
 
-	thumb_func_start sub_081B10DC
-sub_081B10DC: @ 0x081B10DC
+	thumb_func_start HandleChooseMonSelection
+HandleChooseMonSelection: @ 0x081B10DC
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -2581,7 +2581,7 @@ _081B111C: @ jump table
 	.4byte _081B124C @ case 10
 _081B1148:
 	adds r0, r4, #0
-	bl sub_081B1274
+	bl IsSelectedMonNotEgg
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081B1156
@@ -2598,7 +2598,7 @@ _081B1156:
 _081B1168: .4byte 0x0203CB90
 _081B116C:
 	adds r0, r4, #0
-	bl sub_081B1274
+	bl IsSelectedMonNotEgg
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081B117A
@@ -2632,7 +2632,7 @@ _081B11B0: .4byte 0x03006068
 _081B11B4: .4byte 0x081B6435
 _081B11B8:
 	adds r0, r4, #0
-	bl sub_081B1274
+	bl IsSelectedMonNotEgg
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081B126E
@@ -2649,7 +2649,7 @@ _081B11B8:
 _081B11DC: .4byte 0x0203CB90
 _081B11E0:
 	adds r0, r4, #0
-	bl sub_081B1274
+	bl IsSelectedMonNotEgg
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081B126E
@@ -2660,13 +2660,13 @@ _081B11E0:
 	adds r0, #0xd
 	bl sub_081B2CB0
 	adds r0, r5, #0
-	bl sub_081B8114
+	bl TryGiveMailToSelectedMon
 	b _081B126E
 	.align 2, 0
 _081B1204: .4byte 0x0203CB90
 _081B1208:
 	adds r0, r4, #0
-	bl sub_081B1274
+	bl IsSelectedMonNotEgg
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081B126E
@@ -2677,7 +2677,7 @@ _081B1208:
 	adds r0, #0xd
 	bl sub_081B2CB0
 	adds r0, r5, #0
-	bl sub_081B7C4C
+	bl TryGiveItemOrMailToSelectedMon
 	b _081B126E
 	.align 2, 0
 _081B122C: .4byte 0x0203CB90
@@ -2685,37 +2685,37 @@ _081B1230:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r5, #0
-	bl sub_081B35D8
+	bl SwitchSelectedMons
 	b _081B126E
 _081B123E:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r5, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 	b _081B126E
 _081B124C:
 	adds r0, r4, #0
-	bl sub_081B1274
+	bl IsSelectedMonNotEgg
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081B126E
 	ldrb r1, [r4]
 	adds r0, r5, #0
-	bl sub_081B1E7C
+	bl TryEnterMonForMinigame
 	b _081B126E
 _081B1262:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r5, #0
-	bl sub_081B339C
+	bl Task_TryCreateSelectionWindow
 _081B126E:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081B10DC
+	thumb_func_end HandleChooseMonSelection
 
-	thumb_func_start sub_081B1274
-sub_081B1274: @ 0x081B1274
+	thumb_func_start IsSelectedMonNotEgg
+IsSelectedMonNotEgg: @ 0x081B1274
 	push {lr}
 	ldrb r1, [r0]
 	movs r0, #0x64
@@ -2737,10 +2737,10 @@ _081B1294:
 _081B129C:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081B1274
+	thumb_func_end IsSelectedMonNotEgg
 
-	thumb_func_start sub_081B12A0
-sub_081B12A0: @ 0x081B12A0
+	thumb_func_start HandleChooseMonCancel
+HandleChooseMonCancel: @ 0x081B12A0
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	lsls r0, r0, #0x18
@@ -2770,24 +2770,24 @@ _081B12D2:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r4, #0
-	bl sub_081B3D1C
+	bl FinishTwoMonAction
 	b _081B1322
 _081B12E0:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r4, #0
-	bl sub_081B1EE0
+	bl CancelParticipationPrompt
 	b _081B1322
 _081B12EE:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r4, #0
-	bl sub_081B1330
+	bl DisplayCancelChooseMonYesNo
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	beq _081B1322
-	bl sub_081221B8
+	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081B1312
@@ -2801,7 +2801,7 @@ _081B1312:
 	movs r0, #7
 	strb r0, [r5]
 	adds r0, r4, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 _081B1322:
 	pop {r4, r5}
 	pop {r0}
@@ -2809,10 +2809,10 @@ _081B1322:
 	.align 2, 0
 _081B1328: .4byte 0x02037280
 _081B132C: .4byte 0x0203CBB4
-	thumb_func_end sub_081B12A0
+	thumb_func_end HandleChooseMonCancel
 
-	thumb_func_start sub_081B1330
-sub_081B1330: @ 0x081B1330
+	thumb_func_start DisplayCancelChooseMonYesNo
+DisplayCancelChooseMonYesNo: @ 0x081B1330
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -2831,7 +2831,7 @@ _081B134C: .4byte 0x085CA210
 _081B1350:
 	cmp r1, #4
 	bne _081B135A
-	bl sub_081B855C
+	bl GetFacilityCancelString
 	adds r5, r0, #0
 _081B135A:
 	cmp r5, #0
@@ -2846,7 +2846,7 @@ _081B135A:
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B1394
 	lsls r0, r6, #2
 	adds r0, r0, r6
@@ -2867,14 +2867,14 @@ _081B139E:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081B1330
+	thumb_func_end DisplayCancelChooseMonYesNo
 
-	thumb_func_start sub_081B13A4
-sub_081B13A4: @ 0x081B13A4
+	thumb_func_start Task_CancelChooseMonYesNo
+Task_CancelChooseMonYesNo: @ 0x081B13A4
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -2894,10 +2894,10 @@ _081B13C8:
 	.align 2, 0
 _081B13D0: .4byte 0x03005B60
 _081B13D4: .4byte 0x081B13D9
-	thumb_func_end sub_081B13A4
+	thumb_func_end Task_CancelChooseMonYesNo
 
-	thumb_func_start sub_081B13D8
-sub_081B13D8: @ 0x081B13D8
+	thumb_func_start Task_HandleCancelChooseMonYesNoInput
+Task_HandleCancelChooseMonYesNoInput: @ 0x081B13D8
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2923,9 +2923,9 @@ _081B13FE:
 	ldr r1, _081B1418
 	movs r0, #7
 	strb r0, [r1, #9]
-	bl sub_081B81F8
+	bl ClearSelectedPartyOrder
 	adds r0, r4, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 	b _081B1428
 	.align 2, 0
 _081B1414: .4byte 0x0203CBB4
@@ -2935,13 +2935,13 @@ _081B141C:
 	bl PlaySE
 _081B1422:
 	adds r0, r4, #0
-	bl sub_081B18EC
+	bl Task_ReturnToChooseMonAfterText
 _081B1428:
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081B13D8
+	thumb_func_end Task_HandleCancelChooseMonYesNoInput
 
 	thumb_func_start PartyMenuButtonHandler
 PartyMenuButtonHandler: @ 0x081B1430
@@ -2978,7 +2978,7 @@ _081B1462:
 	movs r1, #2
 	b _081B1482
 _081B1466:
-	bl sub_08122118
+	bl GetLRKeysPressedAndHeld
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -3071,10 +3071,10 @@ _081B14FA:
 	bl PlaySE
 	lsrs r0, r4, #0x18
 	movs r1, #0
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 	ldrb r0, [r5]
 	movs r1, #1
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 _081B151C:
 	pop {r4, r5}
 	pop {r0}
@@ -3293,7 +3293,7 @@ _081B1694:
 	ldrsb r0, [r4, r0]
 	lsls r1, r2, #0x18
 	asrs r1, r1, #0x18
-	bl sub_081B17D0
+	bl GetNewSlotDoubleLayout
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
 	asrs r0, r0, #0x18
@@ -3321,7 +3321,7 @@ _081B16C8:
 	movs r0, #0
 	ldrsb r0, [r4, r0]
 	movs r1, #1
-	bl sub_081B17D0
+	bl GetNewSlotDoubleLayout
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
 	asrs r0, r0, #0x18
@@ -3452,8 +3452,8 @@ _081B17C4:
 _081B17CC: .4byte 0x0203CB90
 	thumb_func_end SetNewPartySelectTarget2
 
-	thumb_func_start sub_081B17D0
-sub_081B17D0: @ 0x081B17D0
+	thumb_func_start GetNewSlotDoubleLayout
+GetNewSlotDoubleLayout: @ 0x081B17D0
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -3490,7 +3490,7 @@ _081B180C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081B17D0
+	thumb_func_end GetNewSlotDoubleLayout
 
 	thumb_func_start GetMonNickname
 GetMonNickname: @ 0x081B1814
@@ -3506,8 +3506,8 @@ GetMonNickname: @ 0x081B1814
 	bx r1
 	thumb_func_end GetMonNickname
 
-	thumb_func_start sub_081B182C
-sub_081B182C: @ 0x081B182C
+	thumb_func_start DisplayPartyMenuMessage
+DisplayPartyMenuMessage: @ 0x081B182C
 	push {r4, lr}
 	lsls r4, r1, #0x18
 	lsrs r4, r4, #0x18
@@ -3529,10 +3529,10 @@ sub_081B182C: @ 0x081B182C
 	.align 2, 0
 _081B1854: .4byte 0x081B185D
 _081B1858: .4byte 0x03005B60
-	thumb_func_end sub_081B182C
+	thumb_func_end DisplayPartyMenuMessage
 
-	thumb_func_start sub_081B185C
-sub_081B185C: @ 0x081B185C
+	thumb_func_start Task_PrintAndWaitForText
+Task_PrintAndWaitForText: @ 0x081B185C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3566,10 +3566,10 @@ _081B1898:
 	bx r0
 	.align 2, 0
 _081B18A0: .4byte 0x03005B60
-	thumb_func_end sub_081B185C
+	thumb_func_end Task_PrintAndWaitForText
 
-	thumb_func_start sub_081B18A4
-sub_081B18A4: @ 0x081B18A4
+	thumb_func_start IsPartyMenuTextPrinterActive
+IsPartyMenuTextPrinterActive: @ 0x081B18A4
 	push {lr}
 	ldr r0, _081B18B4
 	bl FuncIsActiveTask
@@ -3579,14 +3579,14 @@ sub_081B18A4: @ 0x081B18A4
 	bx r1
 	.align 2, 0
 _081B18B4: .4byte 0x081B185D
-	thumb_func_end sub_081B18A4
+	thumb_func_end IsPartyMenuTextPrinterActive
 
-	thumb_func_start sub_081B18B8
-sub_081B18B8: @ 0x081B18B8
+	thumb_func_start Task_WaitForLinkAndReturnToChooseMon
+Task_WaitForLinkAndReturnToChooseMon: @ 0x081B18B8
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -3607,15 +3607,15 @@ _081B18DE:
 	.align 2, 0
 _081B18E4: .4byte 0x03005B60
 _081B18E8: .4byte 0x081B1041
-	thumb_func_end sub_081B18B8
+	thumb_func_end Task_WaitForLinkAndReturnToChooseMon
 
-	thumb_func_start sub_081B18EC
-sub_081B18EC: @ 0x081B18EC
+	thumb_func_start Task_ReturnToChooseMonAfterText
+Task_ReturnToChooseMonAfterText: @ 0x081B18EC
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	adds r5, r4, #0
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -3625,7 +3625,7 @@ sub_081B18EC: @ 0x081B18EC
 	bl ClearStdWindowAndFrameToTransparent
 	movs r0, #6
 	bl ClearWindowTilemap
-	bl sub_081221B8
+	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -3658,10 +3658,10 @@ _081B1944:
 	.align 2, 0
 _081B194C: .4byte 0x03005B60
 _081B1950: .4byte 0x081B1041
-	thumb_func_end sub_081B18EC
+	thumb_func_end Task_ReturnToChooseMonAfterText
 
-	thumb_func_start sub_081B1954
-sub_081B1954: @ 0x081B1954
+	thumb_func_start DisplayGaveHeldItemMessage
+DisplayGaveHeldItemMessage: @ 0x081B1954
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
@@ -3680,7 +3680,7 @@ sub_081B1954: @ 0x081B1954
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	pop {r4, r5}
@@ -3691,10 +3691,10 @@ _081B1990: .4byte 0x02021C40
 _081B1994: .4byte 0x02021C54
 _081B1998: .4byte 0x02021C7C
 _081B199C: .4byte 0x085C9C76
-	thumb_func_end sub_081B1954
+	thumb_func_end DisplayGaveHeldItemMessage
 
-	thumb_func_start sub_081B19A0
-sub_081B19A0: @ 0x081B19A0
+	thumb_func_start DisplayTookHeldItemMessage
+DisplayTookHeldItemMessage: @ 0x081B19A0
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
@@ -3713,7 +3713,7 @@ sub_081B19A0: @ 0x081B19A0
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	pop {r4, r5}
@@ -3724,10 +3724,10 @@ _081B19DC: .4byte 0x02021C40
 _081B19E0: .4byte 0x02021C54
 _081B19E4: .4byte 0x02021C7C
 _081B19E8: .4byte 0x085C9CC6
-	thumb_func_end sub_081B19A0
+	thumb_func_end DisplayTookHeldItemMessage
 
-	thumb_func_start sub_081B19EC
-sub_081B19EC: @ 0x081B19EC
+	thumb_func_start DisplayAlreadyHoldingItemSwitchMessage
+DisplayAlreadyHoldingItemSwitchMessage: @ 0x081B19EC
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
@@ -3746,7 +3746,7 @@ sub_081B19EC: @ 0x081B19EC
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	pop {r4, r5}
@@ -3757,10 +3757,10 @@ _081B1A28: .4byte 0x02021C40
 _081B1A2C: .4byte 0x02021C54
 _081B1A30: .4byte 0x02021C7C
 _081B1A34: .4byte 0x085C9C86
-	thumb_func_end sub_081B19EC
+	thumb_func_end DisplayAlreadyHoldingItemSwitchMessage
 
-	thumb_func_start sub_081B1A38
-sub_081B1A38: @ 0x081B1A38
+	thumb_func_start DisplaySwitchedHeldItemMessage
+DisplaySwitchedHeldItemMessage: @ 0x081B1A38
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
@@ -3781,7 +3781,7 @@ sub_081B1A38: @ 0x081B1A38
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	pop {r4, r5}
@@ -3792,10 +3792,10 @@ _081B1A78: .4byte 0x02021C40
 _081B1A7C: .4byte 0x02021C54
 _081B1A80: .4byte 0x02021C7C
 _081B1A84: .4byte 0x085C9CEF
-	thumb_func_end sub_081B1A38
+	thumb_func_end DisplaySwitchedHeldItemMessage
 
-	thumb_func_start sub_081B1A88
-sub_081B1A88: @ 0x081B1A88
+	thumb_func_start GiveItemToMon
+GiveItemToMon: @ 0x081B1A88
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -3831,7 +3831,7 @@ _081B1AC6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081B1A88
+	thumb_func_end GiveItemToMon
 
 	thumb_func_start TryTakeMonItem
 TryTakeMonItem: @ 0x081B1AD0
@@ -3886,8 +3886,8 @@ _081B1B28: .4byte 0x02021C7C
 _081B1B2C: .4byte 0x085C9D47
 	thumb_func_end pokemon_item_not_removed
 
-	thumb_func_start sub_081B1B30
-sub_081B1B30: @ 0x081B1B30
+	thumb_func_start Task_PartyMenuModifyHP
+Task_PartyMenuModifyHP: @ 0x081B1B30
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3975,10 +3975,10 @@ _081B1BD8: .4byte 0x03005B68
 _081B1BDC: .4byte 0x02024190
 _081B1BE0: .4byte 0x0203CBA8
 _081B1BE4: .4byte 0x02021C54
-	thumb_func_end sub_081B1B30
+	thumb_func_end Task_PartyMenuModifyHP
 
-	thumb_func_start sub_081B1BE8
-sub_081B1BE8: @ 0x081B1BE8
+	thumb_func_start PartyMenuModifyHP
+PartyMenuModifyHP: @ 0x081B1BE8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4045,10 +4045,10 @@ sub_081B1BE8: @ 0x081B1BE8
 _081B1C6C: .4byte 0x02024190
 _081B1C70: .4byte 0x03005B68
 _081B1C74: .4byte 0x081B1B31
-	thumb_func_end sub_081B1BE8
+	thumb_func_end PartyMenuModifyHP
 
-	thumb_func_start sub_081B1C78
-sub_081B1C78: @ 0x081B1C78
+	thumb_func_start ResetHPTaskData
+ResetHPTaskData: @ 0x081B1C78
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -4102,7 +4102,7 @@ _081B1CDA:
 	bx r0
 	.align 2, 0
 _081B1CE0: .4byte 0x081B1B31
-	thumb_func_end sub_081B1C78
+	thumb_func_end ResetHPTaskData
 
 	thumb_func_start pokemon_ailments_get_primary
 pokemon_ailments_get_primary: @ 0x081B1CE4
@@ -4185,8 +4185,8 @@ _081B1D66:
 	bx r1
 	thumb_func_end GetMonAilment
 
-	thumb_func_start sub_081B1D6C
-sub_081B1D6C: @ 0x081B1D6C
+	thumb_func_start SetPartyMonsAllowedInMinigame
+SetPartyMonsAllowedInMinigame: @ 0x081B1D6C
 	push {r4, r5, lr}
 	ldr r2, _081B1DBC
 	ldrb r1, [r2, #8]
@@ -4212,7 +4212,7 @@ _081B1D94:
 	muls r0, r4, r0
 	ldr r1, _081B1DC8
 	adds r0, r0, r1
-	bl sub_081B1E04
+	bl IsMonAllowedInPokemonJump
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	lsls r0, r4
@@ -4240,7 +4240,7 @@ _081B1DD0:
 	muls r0, r4, r0
 	ldr r1, _081B1DFC
 	adds r0, r0, r1
-	bl sub_081B1E34
+	bl IsMonAllowedInDodrioBerryPicking
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	lsls r0, r4
@@ -4262,10 +4262,10 @@ _081B1DF6:
 	.align 2, 0
 _081B1DFC: .4byte 0x02024190
 _081B1E00: .4byte 0x0202418D
-	thumb_func_end sub_081B1D6C
+	thumb_func_end SetPartyMonsAllowedInMinigame
 
-	thumb_func_start sub_081B1E04
-sub_081B1E04: @ 0x081B1E04
+	thumb_func_start IsMonAllowedInPokemonJump
+IsMonAllowedInPokemonJump: @ 0x081B1E04
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2d
@@ -4289,10 +4289,10 @@ _081B1E2C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081B1E04
+	thumb_func_end IsMonAllowedInPokemonJump
 
-	thumb_func_start sub_081B1E34
-sub_081B1E34: @ 0x081B1E34
+	thumb_func_start IsMonAllowedInDodrioBerryPicking
+IsMonAllowedInDodrioBerryPicking: @ 0x081B1E34
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2d
@@ -4313,10 +4313,10 @@ _081B1E54:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081B1E34
+	thumb_func_end IsMonAllowedInDodrioBerryPicking
 
-	thumb_func_start sub_081B1E5C
-sub_081B1E5C: @ 0x081B1E5C
+	thumb_func_start IsMonAllowedInMinigame
+IsMonAllowedInMinigame: @ 0x081B1E5C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4334,17 +4334,17 @@ _081B1E74:
 	bx r1
 	.align 2, 0
 _081B1E78: .4byte 0x0203CB94
-	thumb_func_end sub_081B1E5C
+	thumb_func_end IsMonAllowedInMinigame
 
-	thumb_func_start sub_081B1E7C
-sub_081B1E7C: @ 0x081B1E7C
+	thumb_func_start TryEnterMonForMinigame
+TryEnterMonForMinigame: @ 0x081B1E7C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	lsls r1, r1, #0x18
 	lsrs r5, r1, #0x18
 	adds r0, r5, #0
-	bl sub_081B1E5C
+	bl IsMonAllowedInMinigame
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -4354,7 +4354,7 @@ sub_081B1E7C: @ 0x081B1E7C
 	ldr r0, _081B1EA8
 	strh r5, [r0]
 	adds r0, r4, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 	b _081B1ECE
 	.align 2, 0
 _081B1EA8: .4byte 0x02037280
@@ -4363,7 +4363,7 @@ _081B1EAC:
 	bl PlaySE
 	ldr r0, _081B1ED4
 	movs r1, #0
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r1, _081B1ED8
@@ -4381,17 +4381,17 @@ _081B1ECE:
 _081B1ED4: .4byte 0x085CA1FB
 _081B1ED8: .4byte 0x03005B60
 _081B1EDC: .4byte 0x081B18ED
-	thumb_func_end sub_081B1E7C
+	thumb_func_end TryEnterMonForMinigame
 
-	thumb_func_start sub_081B1EE0
-sub_081B1EE0: @ 0x081B1EE0
+	thumb_func_start CancelParticipationPrompt
+CancelParticipationPrompt: @ 0x081B1EE0
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	ldr r0, _081B1F0C
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r1, _081B1F10
@@ -4408,14 +4408,14 @@ sub_081B1EE0: @ 0x081B1EE0
 _081B1F0C: .4byte 0x085CA210
 _081B1F10: .4byte 0x03005B60
 _081B1F14: .4byte 0x081B1F19
-	thumb_func_end sub_081B1EE0
+	thumb_func_end CancelParticipationPrompt
 
-	thumb_func_start sub_081B1F18
-sub_081B1F18: @ 0x081B1F18
+	thumb_func_start Task_CancelParticipationYesNo
+Task_CancelParticipationYesNo: @ 0x081B1F18
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -4435,10 +4435,10 @@ _081B1F3C:
 	.align 2, 0
 _081B1F44: .4byte 0x03005B60
 _081B1F48: .4byte 0x081B1F4D
-	thumb_func_end sub_081B1F18
+	thumb_func_end Task_CancelParticipationYesNo
 
-	thumb_func_start sub_081B1F4C
-sub_081B1F4C: @ 0x081B1F4C
+	thumb_func_start Task_HandleCancelParticipationYesNoInput
+Task_HandleCancelParticipationYesNoInput: @ 0x081B1F4C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -4463,7 +4463,7 @@ _081B1F72:
 	movs r0, #7
 	strh r0, [r1]
 	adds r0, r4, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 	b _081B1F98
 	.align 2, 0
 _081B1F80: .4byte 0x02037280
@@ -4485,7 +4485,7 @@ _081B1F98:
 	.align 2, 0
 _081B1FA0: .4byte 0x03005B60
 _081B1FA4: .4byte 0x081B18ED
-	thumb_func_end sub_081B1F4C
+	thumb_func_end Task_HandleCancelParticipationYesNoInput
 
 	thumb_func_start CanMonLearnTMTutor
 CanMonLearnTMTutor: @ 0x081B1FA8
@@ -6588,8 +6588,8 @@ sub_081B3034: @ 0x081B3034
 _081B3050: .4byte 0x0203CB90
 	thumb_func_end sub_081B3034
 
-	thumb_func_start sub_081B3054
-sub_081B3054: @ 0x081B3054
+	thumb_func_start SetPartyMonSelectionActions
+SetPartyMonSelectionActions: @ 0x081B3054
 	push {r4, lr}
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -6637,7 +6637,7 @@ _081B30A0:
 _081B30A8: .4byte 0x0203CB90
 _081B30AC: .4byte gPartyMenuData_085E1628
 _081B30B0: .4byte gPartyMenuData_085E15F0
-	thumb_func_end sub_081B3054
+	thumb_func_end SetPartyMonSelectionActions
 
 	thumb_func_start CreateActionList
 CreateActionList: @ 0x081B30B4
@@ -6785,8 +6785,8 @@ _081B31B8:
 _081B31D8: .4byte 0x0203CB90
 	thumb_func_end CreateActionList
 
-	thumb_func_start sub_081B31DC
-sub_081B31DC: @ 0x081B31DC
+	thumb_func_start GetPartyMenuActionsType
+GetPartyMenuActionsType: @ 0x081B31DC
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, _081B31F8
@@ -6834,14 +6834,14 @@ _081B324C:
 	b _081B32A0
 _081B3250:
 	adds r0, r4, #0
-	bl sub_081B86CC
+	bl GetPartyMenuActionsTypeInBattle
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	b _081B32A0
 _081B325C:
 	movs r0, #9
 	ldrsb r0, [r2, r0]
-	bl sub_081B820C
+	bl GetPartySlotEntryStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #0
@@ -6884,10 +6884,10 @@ _081B32A0:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081B31DC
+	thumb_func_end GetPartyMenuActionsType
 
-	thumb_func_start sub_081B32A8
-sub_081B32A8: @ 0x081B32A8
+	thumb_func_start CreateSelectionWindow
+CreateSelectionWindow: @ 0x081B32A8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6915,13 +6915,13 @@ sub_081B32A8: @ 0x081B32A8
 	beq _081B3314
 	ldrb r4, [r4, #9]
 	adds r0, r5, #0
-	bl sub_081B31DC
+	bl GetPartyMenuActionsType
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl sub_081B3054
+	bl SetPartyMonSelectionActions
 	movs r0, #0
 	bl sub_081B2E34
 	movs r0, #0x15
@@ -6946,7 +6946,7 @@ _081B3314:
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r1, _081B3358
@@ -6967,13 +6967,13 @@ _081B335C: .4byte 0x081B433D
 _081B3360:
 	ldrb r4, [r4, #9]
 	adds r0, r5, #0
-	bl sub_081B31DC
+	bl GetPartyMenuActionsType
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl sub_081B3054
+	bl SetPartyMonSelectionActions
 	movs r0, #1
 	bl sub_081B2E34
 	ldr r1, _081B3398
@@ -6991,15 +6991,15 @@ _081B338C:
 	bx r1
 	.align 2, 0
 _081B3398: .4byte 0x02021C54
-	thumb_func_end sub_081B32A8
+	thumb_func_end CreateSelectionWindow
 
-	thumb_func_start sub_081B339C
-sub_081B339C: @ 0x081B339C
+	thumb_func_start Task_TryCreateSelectionWindow
+Task_TryCreateSelectionWindow: @ 0x081B339C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	adds r0, r4, #0
-	bl sub_081B32A8
+	bl CreateSelectionWindow
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081B33C0
@@ -7019,7 +7019,7 @@ _081B33C0:
 	.align 2, 0
 _081B33C8: .4byte 0x03005B60
 _081B33CC: .4byte 0x081B33D1
-	thumb_func_end sub_081B339C
+	thumb_func_end Task_TryCreateSelectionWindow
 
 	thumb_func_start HandleMenuInput
 HandleMenuInput: @ 0x081B33D0
@@ -7032,7 +7032,7 @@ HandleMenuInput: @ 0x081B33D0
 	ands r0, r1
 	cmp r0, #0
 	bne _081B348E
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -7130,7 +7130,7 @@ CursorCb_Give: @ 0x081B349C
 	ldr r0, _081B34C4
 	str r0, [r1, #4]
 	adds r0, r4, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -7139,8 +7139,8 @@ _081B34C0: .4byte 0x0203CB90
 _081B34C4: .4byte 0x081B34C9
 	thumb_func_end CursorCb_Give
 
-	thumb_func_start sub_081B34C8
-sub_081B34C8: @ 0x081B34C8
+	thumb_func_start CB2_ShowPokemonSummaryScreen
+CB2_ShowPokemonSummaryScreen: @ 0x081B34C8
 	push {r4, lr}
 	sub sp, #4
 	ldr r4, _081B34F8
@@ -7188,10 +7188,10 @@ _081B3520:
 _081B3528: .4byte 0x02024190
 _081B352C: .4byte 0x0202418D
 _081B3530: .4byte 0x081B3535
-	thumb_func_end sub_081B34C8
+	thumb_func_end CB2_ShowPokemonSummaryScreen
 
-	thumb_func_start sub_081B3534
-sub_081B3534: @ 0x081B3534
+	thumb_func_start CB2_ReturnToPartyMenuFromSummaryScreen
+CB2_ReturnToPartyMenuFromSummaryScreen: @ 0x081B3534
 	push {lr}
 	sub sp, #0xc
 	ldr r2, _081B356C
@@ -7224,7 +7224,7 @@ _081B356C: .4byte 0x02037C74
 _081B3570: .4byte 0x0203CB94
 _081B3574: .4byte 0x0203CBEC
 _081B3578: .4byte 0x081B339D
-	thumb_func_end sub_081B3534
+	thumb_func_end CB2_ReturnToPartyMenuFromSummaryScreen
 
 	thumb_func_start CursorCb_Switch
 CursorCb_Switch: @ 0x081B357C
@@ -7248,7 +7248,7 @@ CursorCb_Switch: @ 0x081B357C
 	bl display_pokemon_menu_message
 	ldrb r0, [r5, #9]
 	movs r1, #1
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 	ldrb r0, [r5, #9]
 	strb r0, [r5, #0xa]
 	ldr r1, _081B35D0
@@ -7268,8 +7268,8 @@ _081B35D0: .4byte 0x03005B60
 _081B35D4: .4byte 0x081B1041
 	thumb_func_end CursorCb_Switch
 
-	thumb_func_start sub_081B35D8
-sub_081B35D8: @ 0x081B35D8
+	thumb_func_start SwitchSelectedMons
+SwitchSelectedMons: @ 0x081B35D8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -7287,7 +7287,7 @@ sub_081B35D8: @ 0x081B35D8
 	cmp r1, r0
 	bne _081B3608
 	adds r0, r7, #0
-	bl sub_081B3D1C
+	bl FinishTwoMonAction
 	b _081B375A
 	.align 2, 0
 _081B3600: .4byte 0x03005B68
@@ -7412,7 +7412,7 @@ _081B36CE:
 	ldrb r0, [r6, #6]
 	str r0, [sp, #4]
 	movs r0, #0
-	bl sub_08199954
+	bl CopyToBufferFromBgTilemap
 	ldr r1, [r5]
 	ldrb r2, [r6, #8]
 	ldrb r3, [r6, #0xa]
@@ -7421,7 +7421,7 @@ _081B36CE:
 	ldrb r0, [r6, #0xe]
 	str r0, [sp, #4]
 	movs r0, #0
-	bl sub_08199954
+	bl CopyToBufferFromBgTilemap
 	add r0, sp, #8
 	ldrb r0, [r0]
 	bl ClearWindowTilemap
@@ -7433,12 +7433,12 @@ _081B36CE:
 	strb r0, [r4, #0xb]
 	ldrb r0, [r4, #9]
 	movs r1, #1
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 	ldrb r0, [r4, #0xa]
 	movs r1, #1
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 	adds r0, r7, #0
-	bl sub_081B3960
+	bl SlidePartyMenuBoxOneStep
 	ldr r1, _081B3770
 	lsls r0, r7, #2
 	adds r0, r0, r7
@@ -7457,10 +7457,10 @@ _081B3768: .4byte 0x0203CBC0
 _081B376C: .4byte 0x0203CB94
 _081B3770: .4byte 0x03005B60
 _081B3774: .4byte 0x081B39E9
-	thumb_func_end sub_081B35D8
+	thumb_func_end SwitchSelectedMons
 
-	thumb_func_start sub_081B3778
-sub_081B3778: @ 0x081B3778
+	thumb_func_start TryMovePartySlot
+TryMovePartySlot: @ 0x081B3778
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7519,10 +7519,10 @@ _081B37D4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081B3778
+	thumb_func_end TryMovePartySlot
 
-	thumb_func_start sub_081B37E0
-sub_081B37E0: @ 0x081B37E0
+	thumb_func_start MoveAndBufferPartySlot
+MoveAndBufferPartySlot: @ 0x081B37E0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7557,7 +7557,7 @@ sub_081B37E0: @ 0x081B37E0
 	mov r1, r8
 	add r2, sp, #0x24
 	adds r3, r5, #0
-	bl sub_081B3778
+	bl TryMovePartySlot
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081B389A
@@ -7586,7 +7586,7 @@ sub_081B37E0: @ 0x081B37E0
 	mov r1, r8
 	add r2, sp, #0x24
 	adds r3, r5, #0
-	bl sub_081B3778
+	bl TryMovePartySlot
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081B389A
@@ -7622,10 +7622,10 @@ _081B389A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081B37E0
+	thumb_func_end MoveAndBufferPartySlot
 
-	thumb_func_start sub_081B38AC
-sub_081B38AC: @ 0x081B38AC
+	thumb_func_start MovePartyMenuBoxSprites
+MovePartyMenuBoxSprites: @ 0x081B38AC
 	push {r4, lr}
 	ldr r4, _081B38FC
 	ldrb r2, [r0, #0xb]
@@ -7667,10 +7667,10 @@ sub_081B38AC: @ 0x081B38AC
 	bx r0
 	.align 2, 0
 _081B38FC: .4byte 0x020205AC
-	thumb_func_end sub_081B38AC
+	thumb_func_end MovePartyMenuBoxSprites
 
-	thumb_func_start sub_081B3900
-sub_081B3900: @ 0x081B3900
+	thumb_func_start SlidePartyMenuBoxSpritesOneStep
+SlidePartyMenuBoxSpritesOneStep: @ 0x081B3900
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -7692,7 +7692,7 @@ sub_081B3900: @ 0x081B3900
 	adds r0, r0, r1
 	movs r2, #0x14
 	ldrsh r1, [r4, r2]
-	bl sub_081B38AC
+	bl MovePartyMenuBoxSprites
 _081B392E:
 	movs r1, #0x16
 	ldrsh r0, [r4, r1]
@@ -7707,7 +7707,7 @@ _081B392E:
 	adds r0, r0, r1
 	movs r2, #0x16
 	ldrsh r1, [r4, r2]
-	bl sub_081B38AC
+	bl MovePartyMenuBoxSprites
 _081B394C:
 	pop {r4}
 	pop {r0}
@@ -7716,10 +7716,10 @@ _081B394C:
 _081B3954: .4byte 0x03005B68
 _081B3958: .4byte 0x0203CBA8
 _081B395C: .4byte 0x0203CB94
-	thumb_func_end sub_081B3900
+	thumb_func_end SlidePartyMenuBoxSpritesOneStep
 
-	thumb_func_start sub_081B3960
-sub_081B3960: @ 0x081B3960
+	thumb_func_start SlidePartyMenuBoxOneStep
+SlidePartyMenuBoxOneStep: @ 0x081B3960
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -7750,7 +7750,7 @@ sub_081B3960: @ 0x081B3960
 	movs r6, #0x14
 	ldrsh r4, [r5, r6]
 	str r4, [sp, #4]
-	bl sub_081B37E0
+	bl MoveAndBufferPartySlot
 _081B39A0:
 	movs r1, #0x16
 	ldrsh r0, [r5, r1]
@@ -7773,7 +7773,7 @@ _081B39A0:
 	movs r6, #0x16
 	ldrsh r4, [r5, r6]
 	str r4, [sp, #4]
-	bl sub_081B37E0
+	bl MoveAndBufferPartySlot
 _081B39CE:
 	movs r0, #0
 	bl schedule_bg_copy_tilemap_to_vram
@@ -7785,10 +7785,10 @@ _081B39CE:
 _081B39DC: .4byte 0x03005B68
 _081B39E0: .4byte 0x0203CBBC
 _081B39E4: .4byte 0x0203CBC0
-	thumb_func_end sub_081B3960
+	thumb_func_end SlidePartyMenuBoxOneStep
 
-	thumb_func_start sub_081B39E8
-sub_081B39E8: @ 0x081B39E8
+	thumb_func_start Task_SlideSelectedSlotsOffscreen
+Task_SlideSelectedSlotsOffscreen: @ 0x081B39E8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7803,9 +7803,9 @@ sub_081B39E8: @ 0x081B39E8
 	mov r8, r0
 	adds r6, r7, r0
 	adds r0, r4, #0
-	bl sub_081B3960
+	bl SlidePartyMenuBoxOneStep
 	adds r0, r4, #0
-	bl sub_081B3900
+	bl SlidePartyMenuBoxSpritesOneStep
 	ldrh r1, [r6, #0x14]
 	ldrh r2, [r6, #0x10]
 	adds r1, r1, r2
@@ -7869,7 +7869,7 @@ sub_081B39E8: @ 0x081B39E8
 	ldrb r0, [r6, #6]
 	str r0, [sp, #4]
 	movs r0, #0
-	bl sub_08199954
+	bl CopyToBufferFromBgTilemap
 	ldr r0, _081B3AF8
 	ldr r1, [r0]
 	ldrb r2, [r6, #8]
@@ -7879,7 +7879,7 @@ sub_081B39E8: @ 0x081B39E8
 	ldrb r0, [r6, #0xe]
 	str r0, [sp, #4]
 	movs r0, #0
-	bl sub_08199954
+	bl CopyToBufferFromBgTilemap
 	movs r0, #9
 	ldrsb r0, [r4, r0]
 	ldr r1, [r5]
@@ -7913,10 +7913,10 @@ _081B3AF0: .4byte 0x0203CBA8
 _081B3AF4: .4byte 0x0203CBBC
 _081B3AF8: .4byte 0x0203CBC0
 _081B3AFC: .4byte 0x081B3B01
-	thumb_func_end sub_081B39E8
+	thumb_func_end Task_SlideSelectedSlotsOffscreen
 
-	thumb_func_start sub_081B3B00
-sub_081B3B00: @ 0x081B3B00
+	thumb_func_start Task_SlideSelectedSlotsOnscreen
+Task_SlideSelectedSlotsOnscreen: @ 0x081B3B00
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -7926,9 +7926,9 @@ sub_081B3B00: @ 0x081B3B00
 	ldr r1, _081B3B70
 	adds r4, r0, r1
 	adds r0, r6, #0
-	bl sub_081B3960
+	bl SlidePartyMenuBoxOneStep
 	adds r0, r6, #0
-	bl sub_081B3900
+	bl SlidePartyMenuBoxSpritesOneStep
 	movs r1, #0x14
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
@@ -7962,7 +7962,7 @@ sub_081B3B00: @ 0x081B3B00
 	ldr r0, [r0]
 	bl Free
 	adds r0, r6, #0
-	bl sub_081B3D1C
+	bl FinishTwoMonAction
 	b _081B3BA8
 	.align 2, 0
 _081B3B70: .4byte 0x03005B68
@@ -7995,7 +7995,7 @@ _081B3BA8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081B3B00
+	thumb_func_end Task_SlideSelectedSlotsOnscreen
 
 	thumb_func_start oamt_swap_pos
 oamt_swap_pos: @ 0x081B3BB0
@@ -8174,8 +8174,8 @@ _081B3D14: .4byte 0x0203CB94
 _081B3D18: .4byte 0x02024190
 	thumb_func_end swap_pokemon_and_oams
 
-	thumb_func_start sub_081B3D1C
-sub_081B3D1C: @ 0x081B3D1C
+	thumb_func_start FinishTwoMonAction
+FinishTwoMonAction: @ 0x081B3D1C
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -8189,12 +8189,12 @@ sub_081B3D1C: @ 0x081B3D1C
 	strb r0, [r4, #0xb]
 	ldrb r0, [r4, #9]
 	movs r1, #0
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 	ldrb r0, [r4, #0xa]
 	strb r0, [r4, #9]
 	ldrb r0, [r4, #0xa]
 	movs r1, #1
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 	movs r0, #0
 	bl display_pokemon_menu_message
 	ldr r1, _081B3D6C
@@ -8212,7 +8212,7 @@ _081B3D64: .4byte 0x0203CB90
 _081B3D68: .4byte 0x0203CB94
 _081B3D6C: .4byte 0x03005B60
 _081B3D70: .4byte 0x081B1041
-	thumb_func_end sub_081B3D1C
+	thumb_func_end FinishTwoMonAction
 
 	thumb_func_start CursorCb_Cancel1
 CursorCb_Cancel1: @ 0x081B3D74
@@ -8278,7 +8278,7 @@ CursorCb_Item: @ 0x081B3DD4
 	ldr r1, _081B3E2C
 	ldrb r1, [r1, #9]
 	movs r2, #8
-	bl sub_081B3054
+	bl SetPartyMonSelectionActions
 	movs r0, #1
 	bl sub_081B2E34
 	movs r0, #0x18
@@ -8316,7 +8316,7 @@ CursorCb_Summary: @ 0x081B3E38
 	ldr r0, _081B3E60
 	str r0, [r1, #4]
 	adds r0, r4, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -8325,8 +8325,8 @@ _081B3E5C: .4byte 0x0203CB90
 _081B3E60: .4byte 0x081B3E65
 	thumb_func_end CursorCb_Summary
 
-	thumb_func_start sub_081B3E64
-sub_081B3E64: @ 0x081B3E64
+	thumb_func_start CB2_SelectBagItemToGive
+CB2_SelectBagItemToGive: @ 0x081B3E64
 	push {lr}
 	bl InBattlePyramid
 	lsls r0, r0, #0x18
@@ -8342,13 +8342,13 @@ _081B3E7C: .4byte 0x081B3E91
 _081B3E80:
 	ldr r1, _081B3E8C
 	movs r0, #2
-	bl sub_081C47A0
+	bl GoToBattlePyramidBagMenu
 _081B3E88:
 	pop {r0}
 	bx r0
 	.align 2, 0
 _081B3E8C: .4byte 0x081B3E91
-	thumb_func_end sub_081B3E64
+	thumb_func_end CB2_SelectBagItemToGive
 
 	thumb_func_start c2_8123744
 c2_8123744: @ 0x081B3E90
@@ -8429,8 +8429,8 @@ _081B3F18:
 	adds r0, r1, #0
 	adds r0, r0, r7
 	ldrh r1, [r6]
-	bl sub_081B1A88
-	bl sub_081B41CC
+	bl GiveItemToMon
+	bl CB2_WriteMailToGiveMon
 	b _081B3F60
 _081B3F44:
 	ldrb r0, [r5, #8]
@@ -8457,8 +8457,8 @@ _081B3F60:
 _081B3F6C: .4byte 0x081B3F71
 	thumb_func_end c2_8123744
 
-	thumb_func_start sub_081B3F70
-sub_081B3F70: @ 0x081B3F70
+	thumb_func_start Task_GiveHoldItem
+Task_GiveHoldItem: @ 0x081B3F70
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -8484,14 +8484,14 @@ sub_081B3F70: @ 0x081B3F70
 	adds r1, r4, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_081B1954
+	bl DisplayGaveHeldItemMessage
 	mov r1, r8
 	movs r0, #9
 	ldrsb r0, [r1, r0]
 	muls r0, r6, r0
 	adds r0, r0, r5
 	adds r1, r4, #0
-	bl sub_081B1A88
+	bl GiveItemToMon
 	adds r0, r4, #0
 	movs r1, #1
 	bl RemoveBagItem
@@ -8515,10 +8515,10 @@ _081B3FE0: .4byte 0x0203CB94
 _081B3FE4: .4byte 0x02024190
 _081B3FE8: .4byte 0x03005B60
 _081B3FEC: .4byte 0x081B433D
-	thumb_func_end sub_081B3F70
+	thumb_func_end Task_GiveHoldItem
 
-	thumb_func_start sub_081B3FF0
-sub_081B3FF0: @ 0x081B3FF0
+	thumb_func_start Task_SwitchHoldItemsPrompt
+Task_SwitchHoldItemsPrompt: @ 0x081B3FF0
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -8538,7 +8538,7 @@ sub_081B3FF0: @ 0x081B3FF0
 	ldr r1, _081B403C
 	ldrh r1, [r1]
 	movs r2, #1
-	bl sub_081B19EC
+	bl DisplayAlreadyHoldingItemSwitchMessage
 	ldr r1, _081B4040
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -8557,14 +8557,14 @@ _081B4038: .4byte 0x02024190
 _081B403C: .4byte 0x0203CBC8
 _081B4040: .4byte 0x03005B60
 _081B4044: .4byte 0x081B4049
-	thumb_func_end sub_081B3FF0
+	thumb_func_end Task_SwitchHoldItemsPrompt
 
-	thumb_func_start sub_081B4048
-sub_081B4048: @ 0x081B4048
+	thumb_func_start Task_SwitchItemsYesNo
+Task_SwitchItemsYesNo: @ 0x081B4048
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -8584,10 +8584,10 @@ _081B406C:
 	.align 2, 0
 _081B4074: .4byte 0x03005B60
 _081B4078: .4byte 0x081B407D
-	thumb_func_end sub_081B4048
+	thumb_func_end Task_SwitchItemsYesNo
 
-	thumb_func_start sub_081B407C
-sub_081B407C: @ 0x081B407C
+	thumb_func_start Task_HandleSwitchItemsYesNoInput
+Task_HandleSwitchItemsYesNoInput: @ 0x081B407C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -8626,7 +8626,7 @@ _081B40A2:
 	bl pokemon_item_not_removed
 	ldr r0, _081B40EC
 	movs r1, #0
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B40F0
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -8655,7 +8655,7 @@ _081B40F8:
 	ldr r1, _081B412C
 	adds r0, r0, r1
 	ldrh r1, [r5]
-	bl sub_081B1A88
+	bl GiveItemToMon
 	ldr r1, _081B4130
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -8678,11 +8678,11 @@ _081B4138:
 	ldr r1, _081B416C
 	adds r0, r0, r1
 	ldrh r1, [r5]
-	bl sub_081B1A88
+	bl GiveItemToMon
 	ldrh r0, [r5]
 	ldrh r1, [r6]
 	movs r2, #1
-	bl sub_081B1A38
+	bl DisplaySwitchedHeldItemMessage
 	ldr r1, _081B4170
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -8714,14 +8714,14 @@ _081B418C:
 	.align 2, 0
 _081B4194: .4byte 0x03005B60
 _081B4198: .4byte 0x081B18ED
-	thumb_func_end sub_081B407C
+	thumb_func_end Task_HandleSwitchItemsYesNoInput
 
-	thumb_func_start sub_081B419C
-sub_081B419C: @ 0x081B419C
+	thumb_func_start Task_WriteMailToGiveMonAfterText
+Task_WriteMailToGiveMonAfterText: @ 0x081B419C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -8731,7 +8731,7 @@ sub_081B419C: @ 0x081B419C
 	ldr r0, _081B41C8
 	str r0, [r1, #4]
 	adds r0, r4, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 _081B41BC:
 	pop {r4}
 	pop {r0}
@@ -8739,10 +8739,10 @@ _081B41BC:
 	.align 2, 0
 _081B41C4: .4byte 0x0203CB90
 _081B41C8: .4byte 0x081B41CD
-	thumb_func_end sub_081B419C
+	thumb_func_end Task_WriteMailToGiveMonAfterText
 
-	thumb_func_start sub_081B41CC
-sub_081B41CC: @ 0x081B41CC
+	thumb_func_start CB2_WriteMailToGiveMon
+CB2_WriteMailToGiveMon: @ 0x081B41CC
 	push {lr}
 	ldr r0, _081B4204
 	movs r1, #9
@@ -8775,10 +8775,10 @@ _081B4208: .4byte 0x02024190
 _081B420C: .4byte 0x03005AEC
 _081B4210: .4byte 0x00002BE0
 _081B4214: .4byte 0x081B4219
-	thumb_func_end sub_081B41CC
+	thumb_func_end CB2_WriteMailToGiveMon
 
-	thumb_func_start sub_081B4218
-sub_081B4218: @ 0x081B4218
+	thumb_func_start CB2_ReturnToPartyMenuFromWritingMail
+CB2_ReturnToPartyMenuFromWritingMail: @ 0x081B4218
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -8855,10 +8855,10 @@ _081B42B4:
 	bx r0
 	.align 2, 0
 _081B42C0: .4byte 0x081B42C5
-	thumb_func_end sub_081B4218
+	thumb_func_end CB2_ReturnToPartyMenuFromWritingMail
 
-	thumb_func_start sub_081B42C4
-sub_081B42C4: @ 0x081B42C4
+	thumb_func_start Task_DisplayGaveMailFromPartyMessage
+Task_DisplayGaveMailFromPartyMessage: @ 0x081B42C4
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -8883,7 +8883,7 @@ sub_081B42C4: @ 0x081B42C4
 	ldrh r1, [r1]
 	movs r2, #0
 	movs r3, #0
-	bl sub_081B1954
+	bl DisplayGaveHeldItemMessage
 	b _081B431C
 	.align 2, 0
 _081B42FC: .4byte 0x02037C74
@@ -8896,7 +8896,7 @@ _081B4310:
 	ldrh r0, [r0]
 	ldrh r1, [r1]
 	movs r2, #0
-	bl sub_081B1A38
+	bl DisplaySwitchedHeldItemMessage
 _081B431C:
 	ldr r0, _081B4334
 	lsls r1, r4, #2
@@ -8913,10 +8913,10 @@ _081B432A:
 _081B4330: .4byte 0x0203CB48
 _081B4334: .4byte 0x03005B60
 _081B4338: .4byte 0x081B433D
-	thumb_func_end sub_081B42C4
+	thumb_func_end Task_DisplayGaveMailFromPartyMessage
 
-	thumb_func_start sub_081B433C
-sub_081B433C: @ 0x081B433C
+	thumb_func_start Task_UpdateHeldItemSprite
+Task_UpdateHeldItemSprite: @ 0x081B433C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -8927,7 +8927,7 @@ sub_081B433C: @ 0x081B433C
 	muls r1, r0, r1
 	ldr r0, _081B439C
 	adds r6, r1, r0
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -8939,7 +8939,7 @@ sub_081B433C: @ 0x081B433C
 	ldr r1, [r5]
 	adds r1, r1, r0
 	adds r0, r6, #0
-	bl sub_081B5934
+	bl UpdatePartyMonHeldItemSprite
 	ldrb r1, [r4, #8]
 	movs r0, #0xf
 	ands r0, r1
@@ -8974,13 +8974,13 @@ _081B43A4:
 	bl DisplayPartyPokemonOtherText
 _081B43B6:
 	adds r0, r7, #0
-	bl sub_081B18EC
+	bl Task_ReturnToChooseMonAfterText
 _081B43BC:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081B433C
+	thumb_func_end Task_UpdateHeldItemSprite
 
 	thumb_func_start CursorCb_TakeItem
 CursorCb_TakeItem: @ 0x081B43C4
@@ -9019,7 +9019,7 @@ CursorCb_TakeItem: @ 0x081B43C4
 	adds r0, r5, #0
 	adds r1, r6, #0
 	movs r2, #1
-	bl sub_081B19A0
+	bl DisplayTookHeldItemMessage
 	b _081B445A
 	.align 2, 0
 _081B441C: .4byte 0x0203CB94
@@ -9045,7 +9045,7 @@ _081B444C:
 	ldr r0, _081B4474
 _081B4454:
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 _081B445A:
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
@@ -9102,7 +9102,7 @@ CursorCb_Toss: @ 0x081B4480
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B44FC
 	lsls r0, r6, #2
 	adds r0, r0, r6
@@ -9129,7 +9129,7 @@ _081B4504:
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B4540
 	lsls r0, r6, #2
 	adds r0, r0, r6
@@ -9149,12 +9149,12 @@ _081B4540: .4byte 0x03005B60
 _081B4544: .4byte 0x081B4549
 	thumb_func_end CursorCb_Toss
 
-	thumb_func_start sub_081B4548
-sub_081B4548: @ 0x081B4548
+	thumb_func_start Task_TossHeldItemYesNo
+Task_TossHeldItemYesNo: @ 0x081B4548
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -9174,10 +9174,10 @@ _081B456C:
 	.align 2, 0
 _081B4574: .4byte 0x03005B60
 _081B4578: .4byte 0x081B457D
-	thumb_func_end sub_081B4548
+	thumb_func_end Task_TossHeldItemYesNo
 
-	thumb_func_start sub_081B457C
-sub_081B457C: @ 0x081B457C
+	thumb_func_start Task_HandleTossHeldItemYesNoInput
+Task_HandleTossHeldItemYesNoInput: @ 0x081B457C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -9221,7 +9221,7 @@ _081B45BA:
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B45FC
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -9254,10 +9254,10 @@ _081B4618:
 	.align 2, 0
 _081B4620: .4byte 0x03005B60
 _081B4624: .4byte 0x081B18ED
-	thumb_func_end sub_081B457C
+	thumb_func_end Task_HandleTossHeldItemYesNoInput
 
-	thumb_func_start sub_081B4628
-sub_081B4628: @ 0x081B4628
+	thumb_func_start Task_TossHeldItem
+Task_TossHeldItem: @ 0x081B4628
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -9269,7 +9269,7 @@ sub_081B4628: @ 0x081B4628
 	muls r1, r0, r1
 	ldr r0, _081B4698
 	adds r5, r1, r0
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -9288,7 +9288,7 @@ sub_081B4628: @ 0x081B4628
 	ldr r1, [r4]
 	adds r1, r1, r0
 	adds r0, r5, #0
-	bl sub_081B5934
+	bl UpdatePartyMonHeldItemSprite
 	movs r0, #9
 	ldrsb r0, [r6, r0]
 	lsls r0, r0, #4
@@ -9315,7 +9315,7 @@ _081B4698: .4byte 0x02024190
 _081B469C: .4byte 0x0203CBA8
 _081B46A0: .4byte 0x03005B60
 _081B46A4: .4byte 0x081B18ED
-	thumb_func_end sub_081B4628
+	thumb_func_end Task_TossHeldItem
 
 	thumb_func_start CursorCb_Mail
 CursorCb_Mail: @ 0x081B46A8
@@ -9336,7 +9336,7 @@ CursorCb_Mail: @ 0x081B46A8
 	ldr r1, _081B4700
 	ldrb r1, [r1, #9]
 	movs r2, #9
-	bl sub_081B3054
+	bl SetPartyMonSelectionActions
 	movs r0, #2
 	bl sub_081B2E34
 	movs r0, #0x19
@@ -9374,7 +9374,7 @@ CursorCb_Read: @ 0x081B470C
 	ldr r0, _081B4734
 	str r0, [r1, #4]
 	adds r0, r4, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -9383,8 +9383,8 @@ _081B4730: .4byte 0x0203CB90
 _081B4734: .4byte 0x081B4739
 	thumb_func_end CursorCb_Read
 
-	thumb_func_start sub_081B4738
-sub_081B4738: @ 0x081B4738
+	thumb_func_start CB2_ReadHeldMail
+CB2_ReadHeldMail: @ 0x081B4738
 	push {lr}
 	ldr r0, _081B476C
 	movs r1, #9
@@ -9414,10 +9414,10 @@ _081B4770: .4byte 0x02024190
 _081B4774: .4byte 0x03005AEC
 _081B4778: .4byte 0x00002BE0
 _081B477C: .4byte 0x081B4781
-	thumb_func_end sub_081B4738
+	thumb_func_end CB2_ReadHeldMail
 
-	thumb_func_start sub_081B4780
-sub_081B4780: @ 0x081B4780
+	thumb_func_start CB2_ReturnToPartyMenuFromReadingMail
+CB2_ReturnToPartyMenuFromReadingMail: @ 0x081B4780
 	push {lr}
 	sub sp, #0xc
 	ldr r2, _081B47B4
@@ -9446,7 +9446,7 @@ sub_081B4780: @ 0x081B4780
 _081B47B4: .4byte 0x02037C74
 _081B47B8: .4byte 0x0203CB94
 _081B47BC: .4byte 0x081B339D
-	thumb_func_end sub_081B4780
+	thumb_func_end CB2_ReturnToPartyMenuFromReadingMail
 
 	thumb_func_start CursorCb_TakeMail
 CursorCb_TakeMail: @ 0x081B47C0
@@ -9465,7 +9465,7 @@ CursorCb_TakeMail: @ 0x081B47C0
 	bl sub_081B2CB0
 	ldr r0, _081B4800
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B4804
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -9483,12 +9483,12 @@ _081B4804: .4byte 0x03005B60
 _081B4808: .4byte 0x081B480D
 	thumb_func_end CursorCb_TakeMail
 
-	thumb_func_start sub_081B480C
-sub_081B480C: @ 0x081B480C
+	thumb_func_start Task_SendMailToPCYesNo
+Task_SendMailToPCYesNo: @ 0x081B480C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -9508,10 +9508,10 @@ _081B4830:
 	.align 2, 0
 _081B4838: .4byte 0x03005B60
 _081B483C: .4byte 0x081B4841
-	thumb_func_end sub_081B480C
+	thumb_func_end Task_SendMailToPCYesNo
 
-	thumb_func_start sub_081B4840
-sub_081B4840: @ 0x081B4840
+	thumb_func_start Task_HandleSendMailToPCYesNoInput
+Task_HandleSendMailToPCYesNoInput: @ 0x081B4840
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -9546,7 +9546,7 @@ _081B4866:
 	beq _081B48AC
 	ldr r0, _081B48A0
 	movs r1, #0
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B48A4
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -9563,7 +9563,7 @@ _081B48A8: .4byte 0x081B433D
 _081B48AC:
 	ldr r0, _081B48C4
 	movs r1, #0
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B48C8
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -9581,7 +9581,7 @@ _081B48D0:
 _081B48D6:
 	ldr r0, _081B48F4
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B48F8
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -9598,14 +9598,14 @@ _081B48EC:
 _081B48F4: .4byte 0x085C9C39
 _081B48F8: .4byte 0x03005B60
 _081B48FC: .4byte 0x081B4901
-	thumb_func_end sub_081B4840
+	thumb_func_end Task_HandleSendMailToPCYesNoInput
 
-	thumb_func_start sub_081B4900
-sub_081B4900: @ 0x081B4900
+	thumb_func_start Task_LoseMailMessageYesNo
+Task_LoseMailMessageYesNo: @ 0x081B4900
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -9625,10 +9625,10 @@ _081B4924:
 	.align 2, 0
 _081B492C: .4byte 0x03005B60
 _081B4930: .4byte 0x081B4935
-	thumb_func_end sub_081B4900
+	thumb_func_end Task_LoseMailMessageYesNo
 
-	thumb_func_start sub_081B4934
-sub_081B4934: @ 0x081B4934
+	thumb_func_start Task_HandleLoseMailMessageYesNoInput
+Task_HandleLoseMailMessageYesNoInput: @ 0x081B4934
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -9679,7 +9679,7 @@ _081B495E:
 	bl TakeMailFromMon
 	ldr r0, _081B49B8
 	movs r1, #0
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B49BC
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -9699,7 +9699,7 @@ _081B49C4:
 	bl pokemon_item_not_removed
 	ldr r0, _081B49E4
 	movs r1, #0
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B49E8
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -9732,7 +9732,7 @@ _081B4A04:
 	.align 2, 0
 _081B4A10: .4byte 0x03005B60
 _081B4A14: .4byte 0x081B18ED
-	thumb_func_end sub_081B4934
+	thumb_func_end Task_HandleLoseMailMessageYesNoInput
 
 	thumb_func_start CursorCb_Cancel2
 CursorCb_Cancel2: @ 0x081B4A18
@@ -9760,13 +9760,13 @@ CursorCb_Cancel2: @ 0x081B4A18
 	bl sub_081B2CB0
 	ldrb r4, [r5, #9]
 	adds r0, r7, #0
-	bl sub_081B31DC
+	bl GetPartyMenuActionsType
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_081B3054
+	bl SetPartyMonSelectionActions
 	ldrb r1, [r5, #8]
 	movs r0, #0xf
 	ands r0, r1
@@ -9826,13 +9826,13 @@ CursorCb_SendMon: @ 0x081B4ACC
 	ldr r0, [r5]
 	adds r0, #0xc
 	bl sub_081B2CB0
-	bl sub_081B871C
+	bl TrySwitchInPokemon
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	bne _081B4AFC
 	adds r0, r4, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 	b _081B4B1A
 	.align 2, 0
 _081B4AF8: .4byte 0x0203CB90
@@ -9842,7 +9842,7 @@ _081B4AFC:
 	bl sub_081B2CB0
 	ldr r0, _081B4B20
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B4B24
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -9875,7 +9875,7 @@ CursorCb_Enter: @ 0x081B4B2C
 	ldr r0, [r4]
 	adds r0, #0xd
 	bl sub_081B2CB0
-	bl sub_081B84D0
+	bl GetMaxBattleEntries
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	movs r5, #0
@@ -9916,7 +9916,7 @@ _081B4B66:
 	subs r0, r6, #1
 	cmp r5, r0
 	bne _081B4BA4
-	bl sub_081B4C28
+	bl MoveCursorToConfirm
 _081B4BA4:
 	movs r0, #0
 	bl display_pokemon_menu_message
@@ -9951,7 +9951,7 @@ _081B4BD6:
 	bl PlaySE
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B4C20
 	lsls r0, r7, #2
 	adds r0, r0, r7
@@ -9974,23 +9974,23 @@ _081B4C20: .4byte 0x03005B60
 _081B4C24: .4byte 0x081B18ED
 	thumb_func_end CursorCb_Enter
 
-	thumb_func_start sub_081B4C28
-sub_081B4C28: @ 0x081B4C28
+	thumb_func_start MoveCursorToConfirm
+MoveCursorToConfirm: @ 0x081B4C28
 	push {r4, lr}
 	ldr r4, _081B4C44
 	ldrb r0, [r4, #9]
 	movs r1, #0
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 	movs r0, #6
 	strb r0, [r4, #9]
 	movs r1, #1
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _081B4C44: .4byte 0x0203CB94
-	thumb_func_end sub_081B4C28
+	thumb_func_end MoveCursorToConfirm
 
 	thumb_func_start CursorCb_NoEntry
 CursorCb_NoEntry: @ 0x081B4C48
@@ -10009,7 +10009,7 @@ CursorCb_NoEntry: @ 0x081B4C48
 	ldr r0, [r4]
 	adds r0, #0xd
 	bl sub_081B2CB0
-	bl sub_081B84D0
+	bl GetMaxBattleEntries
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	movs r4, #0
@@ -10129,7 +10129,7 @@ CursorCb_Store: @ 0x081B4D4C
 	movs r0, #5
 	bl PlaySE
 	adds r0, r4, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -10185,12 +10185,12 @@ CursorCb_Register: @ 0x081B4D68
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
-	bl sub_0800F29C
+	bl GetHostRfuGameData
 	ldr r0, [r0]
 	adds r1, r6, #0
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl sub_0807A340
+	bl CanRegisterMonForTradingBoard
 	cmp r0, #1
 	beq _081B4DFC
 	cmp r0, #2
@@ -10198,7 +10198,7 @@ CursorCb_Register: @ 0x081B4D68
 	movs r0, #5
 	bl PlaySE
 	adds r0, r7, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 	b _081B4E50
 	.align 2, 0
 _081B4DF4: .4byte 0x0203CB94
@@ -10231,7 +10231,7 @@ _081B4E18:
 	bl StringAppend
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B4E6C
 	lsls r0, r7, #2
 	adds r0, r0, r7
@@ -10300,7 +10300,7 @@ CursorCb_Trade1: @ 0x081B4E74
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
-	bl sub_0800F29C
+	bl GetHostRfuGameData
 	ldr r0, [r0]
 	ldr r1, _081B4F44
 	ldr r1, [r1]
@@ -10312,7 +10312,7 @@ CursorCb_Trade1: @ 0x081B4E74
 	str r5, [sp, #4]
 	str r4, [sp, #8]
 	mov r2, sb
-	bl sub_0807A250
+	bl GetUnionRoomTradeMessageId
 	cmp r0, #0
 	beq _081B4F68
 	ldr r5, _081B4F50
@@ -10337,7 +10337,7 @@ CursorCb_Trade1: @ 0x081B4E74
 	bl StringAppend
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B4F60
 	lsls r0, r7, #2
 	adds r0, r0, r7
@@ -10362,7 +10362,7 @@ _081B4F68:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r7, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 _081B4F74:
 	add sp, #0xc
 	pop {r3, r4}
@@ -10393,7 +10393,7 @@ CursorCb_Trade2: @ 0x081B4F84
 	asrs r1, r1, #0x18
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
-	bl sub_0807A388
+	bl CanSpinTradeMon
 	cmp r0, #2
 	beq _081B4FE0
 	cmp r0, #2
@@ -10451,7 +10451,7 @@ _081B5008:
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B5058
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -10476,7 +10476,7 @@ _081B5060:
 	bl StringAppend
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B5094
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -10495,12 +10495,12 @@ _081B5094: .4byte 0x03005B60
 _081B5098: .4byte 0x081B18ED
 	thumb_func_end CursorCb_Trade2
 
-	thumb_func_start sub_081B509C
-sub_081B509C: @ 0x081B509C
+	thumb_func_start Task_SpinTradeYesNo
+Task_SpinTradeYesNo: @ 0x081B509C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -10520,10 +10520,10 @@ _081B50C0:
 	.align 2, 0
 _081B50C8: .4byte 0x03005B60
 _081B50CC: .4byte 0x081B50D1
-	thumb_func_end sub_081B509C
+	thumb_func_end Task_SpinTradeYesNo
 
-	thumb_func_start sub_081B50D0
-sub_081B50D0: @ 0x081B50D0
+	thumb_func_start Task_HandleSpinTradeYesNoInput
+Task_HandleSpinTradeYesNoInput: @ 0x081B50D0
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -10545,19 +10545,19 @@ _081B50F0:
 	b _081B510A
 _081B50F6:
 	adds r0, r4, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 	b _081B510A
 _081B50FE:
 	movs r0, #5
 	bl PlaySE
 _081B5104:
 	adds r0, r4, #0
-	bl sub_081B18EC
+	bl Task_ReturnToChooseMonAfterText
 _081B510A:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081B50D0
+	thumb_func_end Task_HandleSpinTradeYesNoInput
 
 	thumb_func_start CursorCb_FieldMove
 CursorCb_FieldMove: @ 0x081B5110
@@ -10591,7 +10591,7 @@ _081B5142:
 	ldr r0, [r5]
 	adds r0, #0xd
 	bl sub_081B2CB0
-	bl sub_081221B8
+	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -10627,7 +10627,7 @@ _081B5188:
 	beq _081B51C4
 	ldr r0, _081B51B8
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B51BC
 	lsls r0, r6, #2
 	adds r0, r0, r6
@@ -10693,7 +10693,7 @@ _081B521C:
 	adds r1, r0, #0
 	ldr r0, _081B524C
 	ldrb r1, [r1, #0x14]
-	bl sub_081245E8
+	bl GetMapNameGeneric
 	ldr r0, _081B5250
 	ldr r1, _081B5254
 	b _081B5288
@@ -10722,13 +10722,13 @@ _081B5258:
 	adds r1, r0, #0
 	ldr r0, _081B52A4
 	ldrb r1, [r1, #0x14]
-	bl sub_081245E8
+	bl GetMapNameGeneric
 	ldr r0, _081B52A8
 	ldr r1, _081B52AC
 _081B5288:
 	bl StringExpandPlaceholders
 	adds r0, r6, #0
-	bl sub_081B5314
+	bl DisplayFieldMoveExitAreaMessage
 	ldr r0, _081B52B0
 	ldr r0, [r0]
 	movs r1, #0x86
@@ -10755,7 +10755,7 @@ _081B52C4:
 _081B52C8:
 	str r0, [r1]
 	adds r0, r6, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 	b _081B5304
 	.align 2, 0
 _081B52D4: .4byte 0x0203CB94
@@ -10765,10 +10765,10 @@ _081B52DC:
 	beq _081B52EA
 	cmp r4, #4
 	bne _081B52F0
-	bl sub_081B5504
+	bl DisplayCantUseSurfMessage
 	b _081B52F6
 _081B52EA:
-	bl sub_081B547C
+	bl DisplayCantUseFlashMessage
 	b _081B52F6
 _081B52F0:
 	ldrb r0, [r5, #4]
@@ -10791,15 +10791,15 @@ _081B530C: .4byte 0x03005B60
 _081B5310: .4byte 0x081B5455
 	thumb_func_end CursorCb_FieldMove
 
-	thumb_func_start sub_081B5314
-sub_081B5314: @ 0x081B5314
+	thumb_func_start DisplayFieldMoveExitAreaMessage
+DisplayFieldMoveExitAreaMessage: @ 0x081B5314
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	ldr r0, _081B5338
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B533C
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -10814,14 +10814,14 @@ sub_081B5314: @ 0x081B5314
 _081B5338: .4byte 0x02021C7C
 _081B533C: .4byte 0x03005B60
 _081B5340: .4byte 0x081B5345
-	thumb_func_end sub_081B5314
+	thumb_func_end DisplayFieldMoveExitAreaMessage
 
-	thumb_func_start sub_081B5344
-sub_081B5344: @ 0x081B5344
+	thumb_func_start Task_FieldMoveExitAreaYesNo
+Task_FieldMoveExitAreaYesNo: @ 0x081B5344
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -10841,10 +10841,10 @@ _081B5368:
 	.align 2, 0
 _081B5370: .4byte 0x03005B60
 _081B5374: .4byte 0x081B5379
-	thumb_func_end sub_081B5344
+	thumb_func_end Task_FieldMoveExitAreaYesNo
 
-	thumb_func_start sub_081B5378
-sub_081B5378: @ 0x081B5378
+	thumb_func_start Task_HandleFieldMoveExitAreaYesNoInput
+Task_HandleFieldMoveExitAreaYesNoInput: @ 0x081B5378
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -10869,7 +10869,7 @@ _081B539E:
 	ldr r0, _081B53B0
 	str r0, [r1]
 	adds r0, r4, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 	b _081B53CA
 	.align 2, 0
 _081B53AC: .4byte 0x0203CB94
@@ -10884,7 +10884,7 @@ _081B53BA:
 	ldr r0, _081B53D4
 	str r1, [r0]
 	adds r0, r4, #0
-	bl sub_081B18EC
+	bl Task_ReturnToChooseMonAfterText
 _081B53CA:
 	pop {r4}
 	pop {r0}
@@ -10892,7 +10892,7 @@ _081B53CA:
 	.align 2, 0
 _081B53D0: .4byte 0x03005B10
 _081B53D4: .4byte 0x0203CBB8
-	thumb_func_end sub_081B5378
+	thumb_func_end Task_HandleFieldMoveExitAreaYesNoInput
 
 	thumb_func_start FieldCallback_PrepareFadeInFromMenu
 FieldCallback_PrepareFadeInFromMenu: @ 0x081B53D8
@@ -10983,8 +10983,8 @@ _081B5474:
 _081B5478: .4byte 0x03002360
 	thumb_func_end task_brm_cancel_1_on_keypad_a_or_b
 
-	thumb_func_start sub_081B547C
-sub_081B547C: @ 0x081B547C
+	thumb_func_start DisplayCantUseFlashMessage
+DisplayCantUseFlashMessage: @ 0x081B547C
 	push {lr}
 	ldr r0, _081B5494
 	bl FlagGet
@@ -11004,7 +11004,7 @@ _081B549E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081B547C
+	thumb_func_end DisplayCantUseFlashMessage
 
 	thumb_func_start hm_surf_run_dp02scr
 hm_surf_run_dp02scr: @ 0x081B54A4
@@ -11056,8 +11056,8 @@ _081B54FE:
 	.align 2, 0
 	thumb_func_end SetUpFieldMove_Surf
 
-	thumb_func_start sub_081B5504
-sub_081B5504: @ 0x081B5504
+	thumb_func_start DisplayCantUseSurfMessage
+DisplayCantUseSurfMessage: @ 0x081B5504
 	push {lr}
 	movs r0, #8
 	bl TestPlayerAvatarFlags
@@ -11073,7 +11073,7 @@ _081B551A:
 _081B5520:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081B5504
+	thumb_func_end DisplayCantUseSurfMessage
 
 	thumb_func_start SetUpFieldMove_Fly
 SetUpFieldMove_Fly: @ 0x081B5524
@@ -11097,8 +11097,8 @@ _081B5542:
 	.align 2, 0
 	thumb_func_end SetUpFieldMove_Fly
 
-	thumb_func_start sub_081B5548
-sub_081B5548: @ 0x081B5548
+	thumb_func_start CB2_ReturnToPartyMenuFromFlyMap
+CB2_ReturnToPartyMenuFromFlyMap: @ 0x081B5548
 	push {lr}
 	sub sp, #0xc
 	movs r0, #0
@@ -11118,7 +11118,7 @@ sub_081B5548: @ 0x081B5548
 	.align 2, 0
 _081B556C: .4byte 0x081B1041
 _081B5570: .4byte 0x08085AFD
-	thumb_func_end sub_081B5548
+	thumb_func_end CB2_ReturnToPartyMenuFromFlyMap
 
 	thumb_func_start hm2_waterfall
 hm2_waterfall: @ 0x081B5574
@@ -11186,8 +11186,8 @@ _081B55EE:
 	.align 2, 0
 	thumb_func_end SetUpFieldMove_Waterfall
 
-	thumb_func_start sub_081B55F8
-sub_081B55F8: @ 0x081B55F8
+	thumb_func_start FieldCallback_Dive
+FieldCallback_Dive: @ 0x081B55F8
 	push {lr}
 	bl GetCursorSelectionMonId
 	ldr r1, _081B5610
@@ -11200,7 +11200,7 @@ sub_081B55F8: @ 0x081B55F8
 	bx r0
 	.align 2, 0
 _081B5610: .4byte 0x020388A8
-	thumb_func_end sub_081B55F8
+	thumb_func_end FieldCallback_Dive
 
 	thumb_func_start SetUpFieldMove_Dive
 SetUpFieldMove_Dive: @ 0x081B5614
@@ -11280,7 +11280,7 @@ _081B568A:
 	bl party_menu_link_mon_icon_anim
 	ldrb r0, [r7, #9]
 	adds r1, r5, #0
-	bl sub_081B57D8
+	bl UpdatePartyMonHPBar
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -11341,8 +11341,8 @@ _081B5724: .4byte 0x080D28B5
 _081B5728: .4byte 0x020205AC
 	thumb_func_end party_menu_link_mon_icon_anim
 
-	thumb_func_start sub_081B572C
-sub_081B572C: @ 0x081B572C
+	thumb_func_start UpdateHPBar
+UpdateHPBar: @ 0x081B572C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -11424,10 +11424,10 @@ _081B57CC:
 	bx r0
 	.align 2, 0
 _081B57D4: .4byte 0x020205AC
-	thumb_func_end sub_081B572C
+	thumb_func_end UpdateHPBar
 
-	thumb_func_start sub_081B57D8
-sub_081B57D8: @ 0x081B57D8
+	thumb_func_start UpdatePartyMonHPBar
+UpdatePartyMonHPBar: @ 0x081B57D8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -11447,11 +11447,11 @@ sub_081B57D8: @ 0x081B57D8
 	lsrs r2, r2, #0x10
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_081B572C
+	bl UpdateHPBar
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081B57D8
+	thumb_func_end UpdatePartyMonHPBar
 
 	thumb_func_start AnimateSelectedPartyIcon
 AnimateSelectedPartyIcon: @ 0x081B580C
@@ -11566,7 +11566,7 @@ party_menu_held_item_object: @ 0x081B58B4
 	strb r0, [r4, #0xa]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_081B5934
+	bl UpdatePartyMonHeldItemSprite
 _081B58DC:
 	pop {r4, r5}
 	pop {r0}
@@ -11604,7 +11604,7 @@ party_menu_link_mon_held_item_object: @ 0x081B58E8
 	strb r0, [r1, #5]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_081B5950
+	bl ShowOrHideHeldItemSprite
 _081B5924:
 	pop {r4, r5}
 	pop {r0}
@@ -11614,8 +11614,8 @@ _081B592C: .4byte gPartyMenuData_085E1778
 _081B5930: .4byte 0x020205AC
 	thumb_func_end party_menu_link_mon_held_item_object
 
-	thumb_func_start sub_081B5934
-sub_081B5934: @ 0x081B5934
+	thumb_func_start UpdatePartyMonHeldItemSprite
+UpdatePartyMonHeldItemSprite: @ 0x081B5934
 	push {r4, lr}
 	adds r4, r1, #0
 	movs r1, #0xc
@@ -11623,15 +11623,15 @@ sub_081B5934: @ 0x081B5934
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	adds r1, r4, #0
-	bl sub_081B5950
+	bl ShowOrHideHeldItemSprite
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081B5934
+	thumb_func_end UpdatePartyMonHeldItemSprite
 
-	thumb_func_start sub_081B5950
-sub_081B5950: @ 0x081B5950
+	thumb_func_start ShowOrHideHeldItemSprite
+ShowOrHideHeldItemSprite: @ 0x081B5950
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x10
@@ -11695,7 +11695,7 @@ _081B59C4:
 	bx r0
 	.align 2, 0
 _081B59CC: .4byte 0x020205AC
-	thumb_func_end sub_081B5950
+	thumb_func_end ShowOrHideHeldItemSprite
 
 	thumb_func_start LoadHeldItemIcons
 LoadHeldItemIcons: @ 0x081B59D0
@@ -11711,8 +11711,8 @@ _081B59E4: .4byte gPartyMenuData_085E1768
 _081B59E8: .4byte gPartyMenuData_085E1770
 	thumb_func_end LoadHeldItemIcons
 
-	thumb_func_start sub_081B59EC
-sub_081B59EC: @ 0x081B59EC
+	thumb_func_start DrawHeldItemIconsForTrade
+DrawHeldItemIconsForTrade: @ 0x081B59EC
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -11747,7 +11747,7 @@ _081B5A08:
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	adds r0, r4, #0
-	bl sub_081B5A90
+	bl CreateHeldItemSpriteForTrade
 _081B5A34:
 	adds r0, r5, #1
 	lsls r0, r0, #0x10
@@ -11780,7 +11780,7 @@ _081B5A4C:
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	adds r0, r4, #0
-	bl sub_081B5A90
+	bl CreateHeldItemSpriteForTrade
 _081B5A78:
 	adds r0, r5, #1
 	lsls r0, r0, #0x10
@@ -11795,10 +11795,10 @@ _081B5A84:
 	bx r0
 	.align 2, 0
 _081B5A8C: .4byte 0x020243E8
-	thumb_func_end sub_081B59EC
+	thumb_func_end DrawHeldItemIconsForTrade
 
-	thumb_func_start sub_081B5A90
-sub_081B5A90: @ 0x081B5A90
+	thumb_func_start CreateHeldItemSpriteForTrade
+CreateHeldItemSpriteForTrade: @ 0x081B5A90
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -11859,7 +11859,7 @@ sub_081B5A90: @ 0x081B5A90
 _081B5B08: .4byte 0x020205AC
 _081B5B0C: .4byte gPartyMenuData_085E1778
 _081B5B10: .4byte 0x081B5B15
-	thumb_func_end sub_081B5A90
+	thumb_func_end CreateHeldItemSpriteForTrade
 
 	thumb_func_start SpriteCB_HeldItem
 SpriteCB_HeldItem: @ 0x081B5B14
@@ -11967,8 +11967,8 @@ _081B5BCC: .4byte gPartyMenuData_085E17C0
 _081B5BD0: .4byte 0x020205AC
 	thumb_func_end party_menu_link_mon_pokeball_object
 
-	thumb_func_start sub_081B5BD4
-sub_081B5BD4: @ 0x081B5BD4
+	thumb_func_start CreatePokeballButtonSprite
+CreatePokeballButtonSprite: @ 0x081B5BD4
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -11999,10 +11999,10 @@ sub_081B5BD4: @ 0x081B5BD4
 	.align 2, 0
 _081B5C0C: .4byte gPartyMenuData_085E17C0
 _081B5C10: .4byte 0x020205AC
-	thumb_func_end sub_081B5BD4
+	thumb_func_end CreatePokeballButtonSprite
 
-	thumb_func_start sub_081B5C14
-sub_081B5C14: @ 0x081B5C14
+	thumb_func_start CreateSmallPokeballButtonSprite
+CreateSmallPokeballButtonSprite: @ 0x081B5C14
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -12020,10 +12020,10 @@ sub_081B5C14: @ 0x081B5C14
 	bx r1
 	.align 2, 0
 _081B5C34: .4byte gPartyMenuData_085E1830
-	thumb_func_end sub_081B5C14
+	thumb_func_end CreateSmallPokeballButtonSprite
 
-	thumb_func_start sub_081B5C38
-sub_081B5C38: @ 0x081B5C38
+	thumb_func_start PartyMenuStartSpriteAnim
+PartyMenuStartSpriteAnim: @ 0x081B5C38
 	push {lr}
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
@@ -12040,10 +12040,10 @@ sub_081B5C38: @ 0x081B5C38
 	bx r0
 	.align 2, 0
 _081B5C58: .4byte 0x020205AC
-	thumb_func_end sub_081B5C38
+	thumb_func_end PartyMenuStartSpriteAnim
 
-	thumb_func_start sub_081B5C5C
-sub_081B5C5C: @ 0x081B5C5C
+	thumb_func_start SpriteCB_BounceConfirmCancelButton
+SpriteCB_BounceConfirmCancelButton: @ 0x081B5C5C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -12106,7 +12106,7 @@ _081B5CCC:
 	.align 2, 0
 _081B5CD8: .4byte 0x020205AC
 _081B5CDC: .4byte 0x0000FFFC
-	thumb_func_end sub_081B5C5C
+	thumb_func_end SpriteCB_BounceConfirmCancelButton
 
 	thumb_func_start LoadPartyMenuPokeballGfx
 LoadPartyMenuPokeballGfx: @ 0x081B5CE0
@@ -12273,8 +12273,8 @@ _081B5E14: .4byte gPartyMenuData_085E18B0
 _081B5E18: .4byte gPartyMenuData_085E18B8
 	thumb_func_end LoadPartyMenuAilmentGfx
 
-	thumb_func_start sub_081B5E1C
-sub_081B5E1C: @ 0x081B5E1C
+	thumb_func_start CB2_ShowPartyMenuForItemUse
+CB2_ShowPartyMenuForItemUse: @ 0x081B5E1C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -12290,7 +12290,7 @@ sub_081B5E1C: @ 0x081B5E1C
 	cmp r0, #0
 	beq _081B5E5C
 	movs r7, #1
-	bl sub_081B8624
+	bl GetPartyLayoutFromBattleType
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	b _081B5E60
@@ -12379,7 +12379,7 @@ _081B5ED0:
 	bx r0
 	.align 2, 0
 _081B5EF0: .4byte 0x081B1041
-	thumb_func_end sub_081B5E1C
+	thumb_func_end CB2_ShowPartyMenuForItemUse
 
 	thumb_func_start c2_815ABFC
 c2_815ABFC: @ 0x081B5EF4
@@ -12397,7 +12397,7 @@ _081B5F0C:
 	ldr r0, _081B5F1C
 	ldr r1, [r0]
 	movs r0, #4
-	bl sub_081C47A0
+	bl GoToBattlePyramidBagMenu
 _081B5F16:
 	pop {r0}
 	bx r0
@@ -12405,8 +12405,8 @@ _081B5F16:
 _081B5F1C: .4byte 0x0203CBFC
 	thumb_func_end c2_815ABFC
 
-	thumb_func_start sub_081B5F20
-sub_081B5F20: @ 0x081B5F20
+	thumb_func_start Task_SetSacredAshCB
+Task_SetSacredAshCB: @ 0x081B5F20
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -12442,7 +12442,7 @@ _081B5F60: .4byte 0x0203CB90
 _081B5F64: .4byte 0x081B8DE1
 _081B5F68: .4byte 0x03006068
 _081B5F6C: .4byte 0x081B6435
-	thumb_func_end sub_081B5F20
+	thumb_func_end Task_SetSacredAshCB
 
 	thumb_func_start IsHPRecoveryItem
 IsHPRecoveryItem: @ 0x081B5F70
@@ -12749,7 +12749,7 @@ _081B61F8:
 	ldr r0, _081B6224
 	adds r4, r4, r0
 	adds r0, r3, #0
-	bl sub_081B8BD8
+	bl GetPartyIdFromBattleSlot
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -12901,7 +12901,7 @@ _081B6334:
 	bne _081B6348
 	ldrb r0, [r7, #9]
 	movs r1, #1
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 _081B6348:
 	adds r0, r5, #0
 	movs r1, #0x39
@@ -12916,11 +12916,11 @@ _081B6348:
 	str r0, [sp]
 	mov r0, sb
 	movs r2, #1
-	bl sub_081B1BE8
+	bl PartyMenuModifyHP
 	mov r0, sb
 	movs r1, #0
 	mov r2, sl
-	bl sub_081B1C78
+	bl ResetHPTaskData
 	b _081B63B0
 	.align 2, 0
 _081B6374: .4byte 0x0203CBA8
@@ -12936,7 +12936,7 @@ _081B6384:
 	ldr r0, _081B63C4
 _081B6394:
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r1, _081B63C8
@@ -12962,8 +12962,8 @@ _081B63C4: .4byte 0x02021C7C
 _081B63C8: .4byte 0x03005B60
 	thumb_func_end ItemUseCB_Medicine
 
-	thumb_func_start sub_081B63CC
-sub_081B63CC: @ 0x081B63CC
+	thumb_func_start Task_DisplayHPRestoredMessage
+Task_DisplayHPRestoredMessage: @ 0x081B63CC
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -12983,7 +12983,7 @@ sub_081B63CC: @ 0x081B63CC
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	bl HandleBattleLowHpMusicChange
@@ -13005,14 +13005,14 @@ _081B6424: .4byte 0x02021C7C
 _081B6428: .4byte 0x085C9E8F
 _081B642C: .4byte 0x03005B60
 _081B6430: .4byte 0x081B6435
-	thumb_func_end sub_081B63CC
+	thumb_func_end Task_DisplayHPRestoredMessage
 
-	thumb_func_start sub_081B6434
-sub_081B6434: @ 0x081B6434
+	thumb_func_start Task_ClosePartyMenuAfterText
+Task_ClosePartyMenuAfterText: @ 0x081B6434
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -13026,7 +13026,7 @@ sub_081B6434: @ 0x081B6434
 	str r1, [r0, #4]
 _081B6454:
 	adds r0, r4, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 _081B645A:
 	pop {r4}
 	pop {r0}
@@ -13034,10 +13034,10 @@ _081B645A:
 	.align 2, 0
 _081B6460: .4byte 0x0203CBB4
 _081B6464: .4byte 0x0203CB90
-	thumb_func_end sub_081B6434
+	thumb_func_end Task_ClosePartyMenuAfterText
 
-	thumb_func_start sub_081B6468
-sub_081B6468: @ 0x081B6468
+	thumb_func_start ItemUseCB_ReduceEV
+ItemUseCB_ReduceEV: @ 0x081B6468
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -13161,7 +13161,7 @@ _081B6580:
 	ldr r0, _081B65B0
 _081B6582:
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r1, _081B65B8
@@ -13184,7 +13184,7 @@ _081B6582:
 _081B65B0: .4byte 0x02021C7C
 _081B65B4: .4byte 0x085C9F9B
 _081B65B8: .4byte 0x03005B60
-	thumb_func_end sub_081B6468
+	thumb_func_end ItemUseCB_ReduceEV
 
 	thumb_func_start ItemEffectToMonEv
 ItemEffectToMonEv: @ 0x081B65BC
@@ -13400,7 +13400,7 @@ _081B673C:
 	mov r1, r8
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	add sp, #0x10
@@ -13435,7 +13435,7 @@ ether_effect_related_3: @ 0x081B677C
 	movs r0, #5
 	bl PlaySE
 	adds r0, r4, #0
-	bl sub_081B687C
+	bl ReturnToUseOnWhichMon
 	b _081B67B8
 _081B67A8:
 	ldr r0, _081B67C0
@@ -13542,8 +13542,8 @@ _081B6874: .4byte 0x0203CB90
 _081B6878: .4byte 0x0203CB94
 	thumb_func_end ether_effect_related_2
 
-	thumb_func_start sub_081B687C
-sub_081B687C: @ 0x081B687C
+	thumb_func_start ReturnToUseOnWhichMon
+ReturnToUseOnWhichMon: @ 0x081B687C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -13568,7 +13568,7 @@ sub_081B687C: @ 0x081B687C
 _081B68A8: .4byte 0x03005B60
 _081B68AC: .4byte 0x081B1041
 _081B68B0: .4byte 0x0203CB90
-	thumb_func_end sub_081B687C
+	thumb_func_end ReturnToUseOnWhichMon
 
 	thumb_func_start ether_effect_related
 ether_effect_related: @ 0x081B68B4
@@ -13632,7 +13632,7 @@ _081B68F4:
 	ldr r0, _081B696C
 _081B693A:
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r1, _081B6970
@@ -13769,7 +13769,7 @@ sub_081B6A2C: @ 0x081B6A2C
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	pop {r4}
@@ -13956,7 +13956,7 @@ _081B6BA4:
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r1, _081B6C08
@@ -13987,7 +13987,7 @@ sub_081B6C10: @ 0x081B6C10
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -14051,7 +14051,7 @@ _081B6C8C:
 	strh r2, [r0]
 _081B6C94:
 	adds r0, r5, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 _081B6C9A:
 	pop {r4, r5}
 	pop {r0}
@@ -14065,7 +14065,7 @@ sub_081B6CA4: @ 0x081B6CA4
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -14111,7 +14111,7 @@ _081B6CF8:
 _081B6CFE:
 	ldr r0, _081B6D18
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	ldr r1, _081B6D1C
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -14142,7 +14142,7 @@ sub_081B6D38: @ 0x081B6D38
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -14152,7 +14152,7 @@ sub_081B6D38: @ 0x081B6D38
 	ldr r0, _081B6D64
 	str r0, [r1, #4]
 	adds r0, r4, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 _081B6D58:
 	pop {r4}
 	pop {r0}
@@ -14225,7 +14225,7 @@ sub_081B6DCC: @ 0x081B6DCC
 	ands r0, r1
 	cmp r0, #0
 	bne _081B6DFE
-	bl sub_081C14C8
+	bl GetMoveSlotToReplace
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #4
@@ -14258,7 +14258,7 @@ sub_081B6E04: @ 0x081B6E04
 	muls r5, r0, r5
 	ldr r0, _081B6E68
 	adds r5, r5, r0
-	bl sub_081C14C8
+	bl GetMoveSlotToReplace
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -14305,7 +14305,7 @@ sub_081B6E84: @ 0x081B6E84
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -14318,14 +14318,14 @@ sub_081B6E84: @ 0x081B6E84
 	muls r4, r0, r4
 	ldr r0, _081B6EDC
 	adds r4, r4, r0
-	bl sub_081C14C8
+	bl GetMoveSlotToReplace
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	adds r0, r4, #0
 	bl RemoveMonPPBonus
 	ldrh r5, [r5, #0xe]
-	bl sub_081C14C8
+	bl GetMoveSlotToReplace
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -14363,7 +14363,7 @@ sub_081B6EE0: @ 0x081B6EE0
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r1, _081B6F3C
@@ -14391,7 +14391,7 @@ sub_081B6F44: @ 0x081B6F44
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -14461,7 +14461,7 @@ _081B6FB6:
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r1, #0x10
 	ldrsh r0, [r7, r1]
 	cmp r0, #1
@@ -14543,7 +14543,7 @@ sub_081B7090: @ 0x081B7090
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -14621,7 +14621,7 @@ _081B7126:
 	strb r0, [r1]
 	ldr r0, _081B7158
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r1, _081B715C
@@ -14644,7 +14644,7 @@ _081B7160:
 	ldr r0, _081B71D8
 	ldrb r0, [r0, #9]
 	adds r1, r5, #0
-	bl sub_081B71F8
+	bl UpdateMonDisplayInfoAfterRareCandy
 	ldr r0, _081B71DC
 	ldrh r0, [r0]
 	movs r1, #1
@@ -14667,7 +14667,7 @@ _081B7160:
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r1, _081B71F0
@@ -14697,8 +14697,8 @@ _081B71F0: .4byte 0x03005B60
 _081B71F4: .4byte 0x081B7281
 	thumb_func_end dp05_rare_candy
 
-	thumb_func_start sub_081B71F8
-sub_081B71F8: @ 0x081B71F8
+	thumb_func_start UpdateMonDisplayInfoAfterRareCandy
+UpdateMonDisplayInfoAfterRareCandy: @ 0x081B71F8
 	push {r4, r5, r6, r7, lr}
 	adds r5, r1, #0
 	lsls r0, r0, #0x18
@@ -14746,10 +14746,10 @@ _081B7234:
 	adds r0, r4, r0
 	ldrb r0, [r0, #9]
 	adds r1, r5, #0
-	bl sub_081B57D8
+	bl UpdatePartyMonHPBar
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 	movs r0, #0
 	bl schedule_bg_copy_tilemap_to_vram
 	pop {r4, r5, r6, r7}
@@ -14758,10 +14758,10 @@ _081B7234:
 	.align 2, 0
 _081B7278: .4byte 0x0203CBA8
 _081B727C: .4byte 0x020205AC
-	thumb_func_end sub_081B71F8
+	thumb_func_end UpdateMonDisplayInfoAfterRareCandy
 
-	thumb_func_start sub_081B7280
-sub_081B7280: @ 0x081B7280
+	thumb_func_start Task_DisplayLevelUpStatsPg1
+Task_DisplayLevelUpStatsPg1: @ 0x081B7280
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -14770,7 +14770,7 @@ sub_081B7280: @ 0x081B7280
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081B72CC
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -14789,7 +14789,7 @@ _081B72B2:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r4, #0
-	bl sub_081B7328
+	bl DisplayLevelUpStatsPg1
 	ldr r0, _081B72D8
 	lsls r1, r4, #2
 	adds r1, r1, r4
@@ -14805,10 +14805,10 @@ _081B72CC:
 _081B72D4: .4byte 0x03002360
 _081B72D8: .4byte 0x03005B60
 _081B72DC: .4byte 0x081B72E1
-	thumb_func_end sub_081B7280
+	thumb_func_end Task_DisplayLevelUpStatsPg1
 
-	thumb_func_start sub_081B72E0
-sub_081B72E0: @ 0x081B72E0
+	thumb_func_start Task_DisplayLevelUpStatsPg2
+Task_DisplayLevelUpStatsPg2: @ 0x081B72E0
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -14826,7 +14826,7 @@ _081B72FA:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r4, #0
-	bl sub_081B7374
+	bl DisplayLevelUpStatsPg2
 	ldr r0, _081B7320
 	lsls r1, r4, #2
 	adds r1, r1, r4
@@ -14842,10 +14842,10 @@ _081B7314:
 _081B731C: .4byte 0x03002360
 _081B7320: .4byte 0x03005B60
 _081B7324: .4byte 0x081B73B1
-	thumb_func_end sub_081B72E0
+	thumb_func_end Task_DisplayLevelUpStatsPg2
 
-	thumb_func_start sub_081B7328
-sub_081B7328: @ 0x081B7328
+	thumb_func_start DisplayLevelUpStatsPg1
+DisplayLevelUpStatsPg1: @ 0x081B7328
 	push {r4, r5, lr}
 	sub sp, #8
 	ldr r0, _081B7370
@@ -14879,10 +14879,10 @@ sub_081B7328: @ 0x081B7328
 	bx r0
 	.align 2, 0
 _081B7370: .4byte 0x0203CB90
-	thumb_func_end sub_081B7328
+	thumb_func_end DisplayLevelUpStatsPg1
 
-	thumb_func_start sub_081B7374
-sub_081B7374: @ 0x081B7374
+	thumb_func_start DisplayLevelUpStatsPg2
+DisplayLevelUpStatsPg2: @ 0x081B7374
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _081B73AC
@@ -14910,10 +14910,10 @@ sub_081B7374: @ 0x081B7374
 	bx r0
 	.align 2, 0
 _081B73AC: .4byte 0x0203CB90
-	thumb_func_end sub_081B7374
+	thumb_func_end DisplayLevelUpStatsPg2
 
-	thumb_func_start sub_081B73B0
-sub_081B73B0: @ 0x081B73B0
+	thumb_func_start Task_TryLearnNewMoves
+Task_TryLearnNewMoves: @ 0x081B73B0
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -14994,7 +14994,7 @@ _081B7452:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081B73B0
+	thumb_func_end Task_TryLearnNewMoves
 
 	thumb_func_start sub_081B7458
 sub_081B7458: @ 0x081B7458
@@ -15132,7 +15132,7 @@ sub_081B7528: @ 0x081B7528
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	ldrh r0, [r6]
@@ -15195,7 +15195,7 @@ sub_081B75B8: @ 0x081B75B8
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	mov r0, r8
@@ -15281,7 +15281,7 @@ sub_081B768C: @ 0x081B768C
 	lsls r3, r3, #2
 	adds r2, r2, r3
 	strh r1, [r2]
-	bl sub_081B76CC
+	bl UseSacredAsh
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -15291,8 +15291,8 @@ _081B76C4: .4byte 0x0000021A
 _081B76C8: .4byte 0x0203CB94
 	thumb_func_end sub_081B768C
 
-	thumb_func_start sub_081B76CC
-sub_081B76CC: @ 0x081B76CC
+	thumb_func_start UseSacredAsh
+UseSacredAsh: @ 0x081B76CC
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -15379,10 +15379,10 @@ _081B777A:
 	adds r0, r0, r1
 	ldrb r0, [r0]
 	movs r1, #0
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 	ldrb r0, [r6, #9]
 	movs r1, #1
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 	adds r0, r5, #0
 	movs r1, #0x39
 	bl GetMonData
@@ -15395,11 +15395,11 @@ _081B777A:
 	str r0, [sp]
 	mov r0, r8
 	movs r2, #1
-	bl sub_081B1BE8
+	bl PartyMenuModifyHP
 	mov r0, r8
 	movs r1, #0
 	adds r2, r7, #0
-	bl sub_081B1C78
+	bl ResetHPTaskData
 	ldr r0, [r4]
 	movs r2, #0x86
 	lsls r2, r2, #2
@@ -15422,14 +15422,14 @@ _081B77E0: .4byte 0x020205AC
 _081B77E4: .4byte 0x0203CB90
 _081B77E8: .4byte 0x081B78B5
 _081B77EC: .4byte 0x0000021A
-	thumb_func_end sub_081B76CC
+	thumb_func_end UseSacredAsh
 
 	thumb_func_start task_sacred_ash_party_loop
 task_sacred_ash_party_loop: @ 0x081B77F0
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -15471,7 +15471,7 @@ _081B7826:
 	strb r1, [r0]
 	ldr r0, _081B7868
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	b _081B787C
@@ -15509,15 +15509,15 @@ _081B78A0: .4byte 0x081B6435
 _081B78A4: .4byte 0x0203CB94
 _081B78A8:
 	adds r0, r4, #0
-	bl sub_081B76CC
+	bl UseSacredAsh
 _081B78AE:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 	thumb_func_end task_sacred_ash_party_loop
 
-	thumb_func_start sub_081B78B4
-sub_081B78B4: @ 0x081B78B4
+	thumb_func_start Task_SacredAshDisplayHPRestored
+Task_SacredAshDisplayHPRestored: @ 0x081B78B4
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -15537,7 +15537,7 @@ sub_081B78B4: @ 0x081B78B4
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r1, _081B7910
@@ -15558,10 +15558,10 @@ _081B7908: .4byte 0x02021C7C
 _081B790C: .4byte 0x085C9E8F
 _081B7910: .4byte 0x03005B60
 _081B7914: .4byte 0x081B77F1
-	thumb_func_end sub_081B78B4
+	thumb_func_end Task_SacredAshDisplayHPRestored
 
-	thumb_func_start sub_081B7918
-sub_081B7918: @ 0x081B7918
+	thumb_func_start ItemUseCB_EvolutionStone
+ItemUseCB_EvolutionStone: @ 0x081B7918
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	lsls r0, r0, #0x18
@@ -15585,7 +15585,7 @@ sub_081B7918: @ 0x081B7918
 	strb r0, [r1]
 	ldr r0, _081B7974
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r1, _081B7978
@@ -15612,7 +15612,7 @@ _081B7988:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081B7918
+	thumb_func_end ItemUseCB_EvolutionStone
 
 	thumb_func_start GetItemEffectType
 GetItemEffectType: @ 0x081B7990
@@ -15947,8 +15947,8 @@ _081B7BF8: .4byte 0x081B1041
 _081B7BFC: .4byte 0x08085AFD
 	thumb_func_end CB2_PartyMenuFromStartMenu
 
-	thumb_func_start sub_081B7C00
-sub_081B7C00: @ 0x081B7C00
+	thumb_func_start CB2_ChooseMonToGiveItem
+CB2_ChooseMonToGiveItem: @ 0x081B7C00
 	push {lr}
 	sub sp, #0xc
 	bl InBattlePyramid
@@ -15981,10 +15981,10 @@ _081B7C3C: .4byte 0x081B5EF5
 _081B7C40: .4byte 0x081B1041
 _081B7C44: .4byte 0x0203CB94
 _081B7C48: .4byte 0x0203CB48
-	thumb_func_end sub_081B7C00
+	thumb_func_end CB2_ChooseMonToGiveItem
 
-	thumb_func_start sub_081B7C4C
-sub_081B7C4C: @ 0x081B7C4C
+	thumb_func_start TryGiveItemOrMailToSelectedMon
+TryGiveItemOrMailToSelectedMon: @ 0x081B7C4C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -16012,7 +16012,7 @@ sub_081B7C4C: @ 0x081B7C4C
 	cmp r0, #0
 	bne _081B7C98
 	adds r0, r4, #0
-	bl sub_081B7CE4
+	bl GiveItemOrMailToSelectedMon
 	b _081B7CD0
 	.align 2, 0
 _081B7C8C: .4byte 0x0203CBC8
@@ -16025,7 +16025,7 @@ _081B7C98:
 	cmp r0, #0
 	beq _081B7CAC
 	adds r0, r4, #0
-	bl sub_081B8058
+	bl DisplayItemMustBeRemovedFirstMessage
 	b _081B7CD0
 _081B7CAC:
 	mov r1, sb
@@ -16037,7 +16037,7 @@ _081B7CAC:
 	adds r0, r0, r7
 	ldrh r1, [r5]
 	movs r2, #1
-	bl sub_081B19EC
+	bl DisplayAlreadyHoldingItemSwitchMessage
 	ldr r1, _081B7CDC
 	lsls r0, r6, #2
 	adds r0, r0, r6
@@ -16055,10 +16055,10 @@ _081B7CD0:
 	.align 2, 0
 _081B7CDC: .4byte 0x03005B60
 _081B7CE0: .4byte 0x081B7F41
-	thumb_func_end sub_081B7C4C
+	thumb_func_end TryGiveItemOrMailToSelectedMon
 
-	thumb_func_start sub_081B7CE4
-sub_081B7CE4: @ 0x081B7CE4
+	thumb_func_start GiveItemOrMailToSelectedMon
+GiveItemOrMailToSelectedMon: @ 0x081B7CE4
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -16069,13 +16069,13 @@ sub_081B7CE4: @ 0x081B7CE4
 	cmp r0, #0
 	beq _081B7D1C
 	ldrh r0, [r5, #0xc]
-	bl sub_081B8090
+	bl RemoveItemToGiveFromBag
 	ldr r0, _081B7D14
 	ldr r1, [r0]
 	ldr r0, _081B7D18
 	str r0, [r1, #4]
 	adds r0, r4, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 	b _081B7D22
 	.align 2, 0
 _081B7D10: .4byte 0x0203CB94
@@ -16083,15 +16083,15 @@ _081B7D14: .4byte 0x0203CB90
 _081B7D18: .4byte 0x081B7DED
 _081B7D1C:
 	adds r0, r4, #0
-	bl sub_081B7D28
+	bl GiveItemToSelectedMon
 _081B7D22:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081B7CE4
+	thumb_func_end GiveItemOrMailToSelectedMon
 
-	thumb_func_start sub_081B7D28
-sub_081B7D28: @ 0x081B7D28
+	thumb_func_start GiveItemToSelectedMon
+GiveItemToSelectedMon: @ 0x081B7D28
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -16117,7 +16117,7 @@ sub_081B7D28: @ 0x081B7D28
 	adds r1, r5, #0
 	movs r2, #0
 	movs r3, #1
-	bl sub_081B1954
+	bl DisplayGaveHeldItemMessage
 	movs r0, #9
 	ldrsb r0, [r4, r0]
 	mov r1, r8
@@ -16125,9 +16125,9 @@ sub_081B7D28: @ 0x081B7D28
 	adds r0, r1, #0
 	adds r0, r0, r6
 	adds r1, r5, #0
-	bl sub_081B1A88
+	bl GiveItemToMon
 	adds r0, r5, #0
-	bl sub_081B8090
+	bl RemoveItemToGiveFromBag
 	ldr r1, _081B7D9C
 	lsls r0, r7, #2
 	adds r0, r0, r7
@@ -16147,16 +16147,16 @@ _081B7D94: .4byte 0x0203CB94
 _081B7D98: .4byte 0x02024190
 _081B7D9C: .4byte 0x03005B60
 _081B7DA0: .4byte 0x081B7DA5
-	thumb_func_end sub_081B7D28
+	thumb_func_end GiveItemToSelectedMon
 
-	thumb_func_start sub_081B7DA4
-sub_081B7DA4: @ 0x081B7DA4
+	thumb_func_start Task_UpdateHeldItemSpriteAndClosePartyMenu
+Task_UpdateHeldItemSpriteAndClosePartyMenu: @ 0x081B7DA4
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	ldr r0, _081B7DE0
 	ldrb r4, [r0, #9]
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -16171,9 +16171,9 @@ sub_081B7DA4: @ 0x081B7DA4
 	lsls r2, r2, #4
 	ldr r1, [r1]
 	adds r1, r1, r2
-	bl sub_081B5934
+	bl UpdatePartyMonHeldItemSprite
 	adds r0, r5, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 _081B7DD8:
 	pop {r4, r5}
 	pop {r0}
@@ -16182,10 +16182,10 @@ _081B7DD8:
 _081B7DE0: .4byte 0x0203CB94
 _081B7DE4: .4byte 0x02024190
 _081B7DE8: .4byte 0x0203CBA8
-	thumb_func_end sub_081B7DA4
+	thumb_func_end Task_UpdateHeldItemSpriteAndClosePartyMenu
 
-	thumb_func_start sub_081B7DEC
-sub_081B7DEC: @ 0x081B7DEC
+	thumb_func_start CB2_WriteMailToGiveMonFromBag
+CB2_WriteMailToGiveMonFromBag: @ 0x081B7DEC
 	push {r4, r5, r6, lr}
 	ldr r4, _081B7E34
 	movs r0, #9
@@ -16195,7 +16195,7 @@ sub_081B7DEC: @ 0x081B7DEC
 	ldr r5, _081B7E38
 	adds r0, r0, r5
 	ldrh r1, [r4, #0xc]
-	bl sub_081B1A88
+	bl GiveItemToMon
 	movs r0, #9
 	ldrsb r0, [r4, r0]
 	muls r0, r6, r0
@@ -16225,10 +16225,10 @@ _081B7E38: .4byte 0x02024190
 _081B7E3C: .4byte 0x03005AEC
 _081B7E40: .4byte 0x00002BE0
 _081B7E44: .4byte 0x081B7E49
-	thumb_func_end sub_081B7DEC
+	thumb_func_end CB2_WriteMailToGiveMonFromBag
 
-	thumb_func_start sub_081B7E48
-sub_081B7E48: @ 0x081B7E48
+	thumb_func_start CB2_ReturnToPartyOrBagMenuFromWritingMail
+CB2_ReturnToPartyOrBagMenuFromWritingMail: @ 0x081B7E48
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r6, _081B7E98
@@ -16258,7 +16258,7 @@ sub_081B7E48: @ 0x081B7E48
 	movs r1, #1
 	bl RemoveBagItem
 	adds r0, r7, #0
-	bl sub_081B80BC
+	bl ReturnGiveItemToBagOrPC
 	ldr r0, [r6]
 	bl SetMainCallback2
 	b _081B7EC4
@@ -16288,10 +16288,10 @@ _081B7EC4:
 	bx r0
 	.align 2, 0
 _081B7ECC: .4byte 0x081B7ED1
-	thumb_func_end sub_081B7E48
+	thumb_func_end CB2_ReturnToPartyOrBagMenuFromWritingMail
 
-	thumb_func_start sub_081B7ED0
-sub_081B7ED0: @ 0x081B7ED0
+	thumb_func_start Task_DisplayGaveMailFromBagMessage
+Task_DisplayGaveMailFromBagMessage: @ 0x081B7ED0
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -16309,7 +16309,7 @@ sub_081B7ED0: @ 0x081B7ED0
 	ldrh r0, [r0, #0xc]
 	ldrh r1, [r1]
 	movs r2, #0
-	bl sub_081B1A38
+	bl DisplaySwitchedHeldItemMessage
 	b _081B7F1C
 	.align 2, 0
 _081B7EF8: .4byte 0x02037C74
@@ -16326,7 +16326,7 @@ _081B7F04:
 	ldrh r1, [r2, #0xc]
 	movs r2, #0
 	movs r3, #1
-	bl sub_081B1954
+	bl DisplayGaveHeldItemMessage
 _081B7F1C:
 	ldr r0, _081B7F38
 	lsls r1, r4, #2
@@ -16344,14 +16344,14 @@ _081B7F30: .4byte 0x0203CB94
 _081B7F34: .4byte 0x02024190
 _081B7F38: .4byte 0x03005B60
 _081B7F3C: .4byte 0x081B7DA5
-	thumb_func_end sub_081B7ED0
+	thumb_func_end Task_DisplayGaveMailFromBagMessage
 
-	thumb_func_start sub_081B7F40
-sub_081B7F40: @ 0x081B7F40
+	thumb_func_start Task_SwitchItemsFromBagYesNo
+Task_SwitchItemsFromBagYesNo: @ 0x081B7F40
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -16371,10 +16371,10 @@ _081B7F64:
 	.align 2, 0
 _081B7F6C: .4byte 0x03005B60
 _081B7F70: .4byte 0x081B7F75
-	thumb_func_end sub_081B7F40
+	thumb_func_end Task_SwitchItemsFromBagYesNo
 
-	thumb_func_start sub_081B7F74
-sub_081B7F74: @ 0x081B7F74
+	thumb_func_start Task_HandleSwitchItemsFromBagYesNoInput
+Task_HandleSwitchItemsFromBagYesNoInput: @ 0x081B7F74
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -16398,7 +16398,7 @@ _081B7F9A:
 	ldr r7, _081B7FCC
 	ldrh r4, [r7, #0xc]
 	adds r0, r4, #0
-	bl sub_081B8090
+	bl RemoveItemToGiveFromBag
 	ldr r6, _081B7FD0
 	ldrh r0, [r6]
 	movs r1, #1
@@ -16407,12 +16407,12 @@ _081B7F9A:
 	cmp r0, #0
 	bne _081B7FD8
 	adds r0, r4, #0
-	bl sub_081B80BC
+	bl ReturnGiveItemToBagOrPC
 	ldrh r0, [r6]
 	bl pokemon_item_not_removed
 	ldr r0, _081B7FD4
 	movs r1, #0
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	b _081B8018
 	.align 2, 0
 _081B7FCC: .4byte 0x0203CB94
@@ -16429,7 +16429,7 @@ _081B7FD8:
 	ldr r0, _081B7FF8
 	str r0, [r1, #4]
 	adds r0, r5, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 	b _081B8048
 	.align 2, 0
 _081B7FF4: .4byte 0x0203CB90
@@ -16442,11 +16442,11 @@ _081B7FFC:
 	ldr r1, _081B8028
 	adds r0, r0, r1
 	adds r1, r4, #0
-	bl sub_081B1A88
+	bl GiveItemToMon
 	ldrh r1, [r6]
 	adds r0, r4, #0
 	movs r2, #1
-	bl sub_081B1A38
+	bl DisplaySwitchedHeldItemMessage
 _081B8018:
 	ldr r1, _081B802C
 	lsls r0, r5, #2
@@ -16478,17 +16478,17 @@ _081B8048:
 	.align 2, 0
 _081B8050: .4byte 0x03005B60
 _081B8054: .4byte 0x081B7DA5
-	thumb_func_end sub_081B7F74
+	thumb_func_end Task_HandleSwitchItemsFromBagYesNoInput
 
-	thumb_func_start sub_081B8058
-sub_081B8058: @ 0x081B8058
+	thumb_func_start DisplayItemMustBeRemovedFirstMessage
+DisplayItemMustBeRemovedFirstMessage: @ 0x081B8058
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	ldr r0, _081B8084
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r1, _081B8088
@@ -16505,10 +16505,10 @@ sub_081B8058: @ 0x081B8058
 _081B8084: .4byte 0x085C9C5C
 _081B8088: .4byte 0x03005B60
 _081B808C: .4byte 0x081B7DA5
-	thumb_func_end sub_081B8058
+	thumb_func_end DisplayItemMustBeRemovedFirstMessage
 
-	thumb_func_start sub_081B8090
-sub_081B8090: @ 0x081B8090
+	thumb_func_start RemoveItemToGiveFromBag
+RemoveItemToGiveFromBag: @ 0x081B8090
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -16530,10 +16530,10 @@ _081B80B0:
 _081B80B8:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081B8090
+	thumb_func_end RemoveItemToGiveFromBag
 
-	thumb_func_start sub_081B80BC
-sub_081B80BC: @ 0x081B80BC
+	thumb_func_start ReturnGiveItemToBagOrPC
+ReturnGiveItemToBagOrPC: @ 0x081B80BC
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -16556,10 +16556,10 @@ _081B80E0:
 	lsrs r0, r0, #0x18
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081B80BC
+	thumb_func_end ReturnGiveItemToBagOrPC
 
-	thumb_func_start sub_081B80E8
-sub_081B80E8: @ 0x081B80E8
+	thumb_func_start ChooseMonToGiveMailFromMailbox
+ChooseMonToGiveMailFromMailbox: @ 0x081B80E8
 	push {lr}
 	sub sp, #0xc
 	movs r0, #6
@@ -16579,10 +16579,10 @@ sub_081B80E8: @ 0x081B80E8
 	.align 2, 0
 _081B810C: .4byte 0x081B1041
 _081B8110: .4byte 0x0816B969
-	thumb_func_end sub_081B80E8
+	thumb_func_end ChooseMonToGiveMailFromMailbox
 
-	thumb_func_start sub_081B8114
-sub_081B8114: @ 0x081B8114
+	thumb_func_start TryGiveMailToSelectedMon
+TryGiveMailToSelectedMon: @ 0x081B8114
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -16616,7 +16616,7 @@ sub_081B8114: @ 0x081B8114
 	beq _081B817C
 	ldr r0, _081B8178
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	b _081B8192
 	.align 2, 0
 _081B8160: .4byte 0x0203CB94
@@ -16634,7 +16634,7 @@ _081B817C:
 	bl ClearMailStruct
 	ldr r0, _081B81AC
 	movs r1, #1
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 _081B8192:
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
@@ -16652,13 +16652,13 @@ _081B8192:
 _081B81AC: .4byte 0x085C9D32
 _081B81B0: .4byte 0x03005B60
 _081B81B4: .4byte 0x081B7DA5
-	thumb_func_end sub_081B8114
+	thumb_func_end TryGiveMailToSelectedMon
 
 	thumb_func_start InitChooseHalfPartyForBattle
 InitChooseHalfPartyForBattle: @ 0x081B81B8
 	push {lr}
 	sub sp, #0xc
-	bl sub_081B81F8
+	bl ClearSelectedPartyOrder
 	movs r0, #0
 	str r0, [sp]
 	ldr r0, _081B81E8
@@ -16684,8 +16684,8 @@ _081B81F0: .4byte 0x0203CB94
 _081B81F4: .4byte 0x081B843D
 	thumb_func_end InitChooseHalfPartyForBattle
 
-	thumb_func_start sub_081B81F8
-sub_081B81F8: @ 0x081B81F8
+	thumb_func_start ClearSelectedPartyOrder
+ClearSelectedPartyOrder: @ 0x081B81F8
 	push {lr}
 	ldr r0, _081B8208
 	movs r1, #0
@@ -16695,10 +16695,10 @@ sub_081B81F8: @ 0x081B81F8
 	bx r0
 	.align 2, 0
 _081B8208: .4byte 0x0203CBC4
-	thumb_func_end sub_081B81F8
+	thumb_func_end ClearSelectedPartyOrder
 
-	thumb_func_start sub_081B820C
-sub_081B820C: @ 0x081B820C
+	thumb_func_start GetPartySlotEntryStatus
+GetPartySlotEntryStatus: @ 0x081B820C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	asrs r4, r0, #0x18
@@ -16718,7 +16718,7 @@ _081B822C:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_081B8410
+	bl HasPartySlotAlreadyBeenSelected
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -16732,7 +16732,7 @@ _081B8244:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081B820C
+	thumb_func_end GetPartySlotEntryStatus
 
 	thumb_func_start GetBattleEntryEligibility
 GetBattleEntryEligibility: @ 0x081B824C
@@ -16747,7 +16747,7 @@ GetBattleEntryEligibility: @ 0x081B824C
 	movs r1, #0x38
 	bl GetMonData
 	adds r4, r0, #0
-	bl sub_081B8528
+	bl GetBattleEntryLevelCap
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r4, r0
@@ -16821,14 +16821,14 @@ _081B82F4: .4byte gFrontierBannedSpecies
 _081B82F8: .4byte 0x0000FFFF
 	thumb_func_end GetBattleEntryEligibility
 
-	thumb_func_start sub_081B82FC
-sub_081B82FC: @ 0x081B82FC
+	thumb_func_start CheckBattleEntriesAndGetMessage
+CheckBattleEntriesAndGetMessage: @ 0x081B82FC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
 	mov r5, r8
 	push {r5, r6, r7}
-	bl sub_081B84FC
+	bl GetMinBattleEntries
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
 	adds r1, r2, #0
@@ -16873,7 +16873,7 @@ _081B835C:
 	movs r0, #0x13
 	b _081B83F8
 _081B8360:
-	bl sub_081B84D0
+	bl GetMaxBattleEntries
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	mov r8, r0
@@ -16961,10 +16961,10 @@ _081B83F8:
 	.align 2, 0
 _081B8408: .4byte 0x0203CBC4
 _081B840C: .4byte 0x02024190
-	thumb_func_end sub_081B82FC
+	thumb_func_end CheckBattleEntriesAndGetMessage
 
-	thumb_func_start sub_081B8410
-sub_081B8410: @ 0x081B8410
+	thumb_func_start HasPartySlotAlreadyBeenSelected
+HasPartySlotAlreadyBeenSelected: @ 0x081B8410
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -16989,14 +16989,14 @@ _081B842C:
 _081B8438:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081B8410
+	thumb_func_end HasPartySlotAlreadyBeenSelected
 
-	thumb_func_start sub_081B843C
-sub_081B843C: @ 0x081B843C
+	thumb_func_start Task_ValidateChosenHalfParty
+Task_ValidateChosenHalfParty: @ 0x081B843C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
-	bl sub_081B82FC
+	bl CheckBattleEntriesAndGetMessage
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	cmp r4, #0xff
@@ -17020,16 +17020,16 @@ _081B8474:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r5, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 _081B8480:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081B843C
+	thumb_func_end Task_ValidateChosenHalfParty
 
-	thumb_func_start sub_081B8488
-sub_081B8488: @ 0x081B8488
+	thumb_func_start Task_ContinueChoosingHalfParty
+Task_ContinueChoosingHalfParty: @ 0x081B8488
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -17063,10 +17063,10 @@ _081B84BC:
 _081B84C4: .4byte 0x03002360
 _081B84C8: .4byte 0x03005B60
 _081B84CC: .4byte 0x081B1041
-	thumb_func_end sub_081B8488
+	thumb_func_end Task_ContinueChoosingHalfParty
 
-	thumb_func_start sub_081B84D0
-sub_081B84D0: @ 0x081B84D0
+	thumb_func_start GetMaxBattleEntries
+GetMaxBattleEntries: @ 0x081B84D0
 	push {lr}
 	ldr r0, _081B84E8
 	bl VarGet
@@ -17091,10 +17091,10 @@ _081B84F4:
 	bx r1
 	.align 2, 0
 _081B84F8: .4byte 0x02037282
-	thumb_func_end sub_081B84D0
+	thumb_func_end GetMaxBattleEntries
 
-	thumb_func_start sub_081B84FC
-sub_081B84FC: @ 0x081B84FC
+	thumb_func_start GetMinBattleEntries
+GetMinBattleEntries: @ 0x081B84FC
 	push {lr}
 	ldr r0, _081B8514
 	bl VarGet
@@ -17119,10 +17119,10 @@ _081B8520:
 	bx r1
 	.align 2, 0
 _081B8524: .4byte 0x02037282
-	thumb_func_end sub_081B84FC
+	thumb_func_end GetMinBattleEntries
 
-	thumb_func_start sub_081B8528
-sub_081B8528: @ 0x081B8528
+	thumb_func_start GetBattleEntryLevelCap
+GetBattleEntryLevelCap: @ 0x081B8528
 	push {lr}
 	ldr r0, _081B8540
 	bl VarGet
@@ -17151,10 +17151,10 @@ _081B8552:
 	bx r1
 	.align 2, 0
 _081B8558: .4byte 0x02037280
-	thumb_func_end sub_081B8528
+	thumb_func_end GetBattleEntryLevelCap
 
-	thumb_func_start sub_081B855C
-sub_081B855C: @ 0x081B855C
+	thumb_func_start GetFacilityCancelString
+GetFacilityCancelString: @ 0x081B855C
 	push {lr}
 	ldr r0, _081B8578
 	bl VarGet
@@ -17190,10 +17190,10 @@ _081B859A:
 	bx r1
 	.align 2, 0
 _081B85A0: .4byte 0x085CA238
-	thumb_func_end sub_081B855C
+	thumb_func_end GetFacilityCancelString
 
-	thumb_func_start sub_081B85A4
-sub_081B85A4: @ 0x081B85A4
+	thumb_func_start ChooseMonForTradingBoard
+ChooseMonForTradingBoard: @ 0x081B85A4
 	push {lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -17212,10 +17212,10 @@ sub_081B85A4: @ 0x081B85A4
 	bx r0
 	.align 2, 0
 _081B85C8: .4byte 0x081B1041
-	thumb_func_end sub_081B85A4
+	thumb_func_end ChooseMonForTradingBoard
 
-	thumb_func_start sub_081B85CC
-sub_081B85CC: @ 0x081B85CC
+	thumb_func_start ChooseMonForMoveTutor
+ChooseMonForMoveTutor: @ 0x081B85CC
 	push {lr}
 	sub sp, #0xc
 	movs r0, #4
@@ -17235,10 +17235,10 @@ sub_081B85CC: @ 0x081B85CC
 	.align 2, 0
 _081B85F0: .4byte 0x081B1041
 _081B85F4: .4byte 0x08085B35
-	thumb_func_end sub_081B85CC
+	thumb_func_end ChooseMonForMoveTutor
 
-	thumb_func_start sub_081B85F8
-sub_081B85F8: @ 0x081B85F8
+	thumb_func_start ChooseMonForWirelessMinigame
+ChooseMonForWirelessMinigame: @ 0x081B85F8
 	push {lr}
 	sub sp, #0xc
 	movs r0, #1
@@ -17258,10 +17258,10 @@ sub_081B85F8: @ 0x081B85F8
 	.align 2, 0
 _081B861C: .4byte 0x081B1041
 _081B8620: .4byte 0x08085B35
-	thumb_func_end sub_081B85F8
+	thumb_func_end ChooseMonForWirelessMinigame
 
-	thumb_func_start sub_081B8624
-sub_081B8624: @ 0x081B8624
+	thumb_func_start GetPartyLayoutFromBattleType
+GetPartyLayoutFromBattleType: @ 0x081B8624
 	push {lr}
 	bl IsDoubleBattle
 	lsls r0, r0, #0x18
@@ -17283,7 +17283,7 @@ _081B8646:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081B8624
+	thumb_func_end GetPartyLayoutFromBattleType
 
 	thumb_func_start OpenPartyMenuInBattle
 OpenPartyMenuInBattle: @ 0x081B864C
@@ -17292,7 +17292,7 @@ OpenPartyMenuInBattle: @ 0x081B864C
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
-	bl sub_081B8624
+	bl GetPartyLayoutFromBattleType
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -17317,11 +17317,11 @@ _081B8688: .4byte 0x081B1041
 _081B868C: .4byte 0x0805995D
 	thumb_func_end OpenPartyMenuInBattle
 
-	thumb_func_start sub_081B8690
-sub_081B8690: @ 0x081B8690
+	thumb_func_start ChooseMonForInBattleItem
+ChooseMonForInBattleItem: @ 0x081B8690
 	push {lr}
 	sub sp, #0xc
-	bl sub_081B8624
+	bl GetPartyLayoutFromBattleType
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -17343,10 +17343,10 @@ sub_081B8690: @ 0x081B8690
 	.align 2, 0
 _081B86C4: .4byte 0x081B1041
 _081B86C8: .4byte 0x081B5EF5
-	thumb_func_end sub_081B8690
+	thumb_func_end ChooseMonForInBattleItem
 
-	thumb_func_start sub_081B86CC
-sub_081B86CC: @ 0x081B86CC
+	thumb_func_start GetPartyMenuActionsTypeInBattle
+GetPartyMenuActionsTypeInBattle: @ 0x081B86CC
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081B86F4
@@ -17386,10 +17386,10 @@ _081B8716:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081B86CC
+	thumb_func_end GetPartyMenuActionsTypeInBattle
 
-	thumb_func_start sub_081B871C
-sub_081B871C: @ 0x081B871C
+	thumb_func_start TrySwitchInPokemon
+TrySwitchInPokemon: @ 0x081B871C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -17452,7 +17452,7 @@ _081B879C:
 	cmp r0, #0
 	bne _081B87BE
 	adds r0, r5, #0
-	bl sub_081B8BD8
+	bl GetPartyIdFromBattleSlot
 	lsls r0, r0, #0x18
 	ldr r2, _081B87EC
 	lsls r1, r4, #1
@@ -17492,7 +17492,7 @@ _081B87F8: .4byte 0x02021C7C
 _081B87FC: .4byte 0x085C9B9D
 _081B8800:
 	adds r0, r5, #0
-	bl sub_081B8BD8
+	bl GetPartyIdFromBattleSlot
 	ldr r1, _081B8824
 	ldr r1, [r1]
 	adds r1, #0x8b
@@ -17525,7 +17525,7 @@ _081B8848:
 	cmp r0, #2
 	beq _081B88C0
 	adds r0, r5, #0
-	bl sub_081B8BD8
+	bl GetPartyIdFromBattleSlot
 	ldr r1, _081B888C
 	strb r0, [r1]
 	ldr r1, _081B8890
@@ -17543,12 +17543,12 @@ _081B8848:
 	lsrs r4, r4, #0x18
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_081B8C50
+	bl SwitchPartyMonSlots
 	adds r0, r4, #0
 	muls r0, r7, r0
 	add r0, r8
 	adds r1, r6, #0
-	bl sub_081B0F58
+	bl SwapPartyPokemon
 	movs r0, #1
 	b _081B88E8
 	.align 2, 0
@@ -17603,10 +17603,10 @@ _081B88F8: .4byte 0x02023D12
 _081B88FC: .4byte 0x02021C40
 _081B8900: .4byte 0x02021C7C
 _081B8904: .4byte 0x085C9B1A
-	thumb_func_end sub_081B871C
+	thumb_func_end TrySwitchInPokemon
 
-	thumb_func_start sub_081B8908
-sub_081B8908: @ 0x081B8908
+	thumb_func_start BufferBattlePartyCurrentOrder
+BufferBattlePartyCurrentOrder: @ 0x081B8908
 	push {r4, lr}
 	ldr r4, _081B8924
 	bl sub_0806D288
@@ -17614,16 +17614,16 @@ sub_081B8908: @ 0x081B8908
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	adds r0, r4, #0
-	bl sub_081B8928
+	bl BufferBattlePartyOrder
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _081B8924: .4byte 0x0203CBCC
-	thumb_func_end sub_081B8908
+	thumb_func_end BufferBattlePartyCurrentOrder
 
-	thumb_func_start sub_081B8928
-sub_081B8928: @ 0x081B8928
+	thumb_func_start BufferBattlePartyOrder
+BufferBattlePartyOrder: @ 0x081B8928
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -17739,10 +17739,10 @@ _081B89F8:
 	bx r0
 	.align 2, 0
 _081B8A00: .4byte 0x02023D12
-	thumb_func_end sub_081B8928
+	thumb_func_end BufferBattlePartyOrder
 
-	thumb_func_start sub_081B8A04
-sub_081B8A04: @ 0x081B8A04
+	thumb_func_start BufferBattlePartyCurrentOrderBySide
+BufferBattlePartyCurrentOrderBySide: @ 0x081B8A04
 	push {lr}
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
@@ -17755,15 +17755,15 @@ sub_081B8A04: @ 0x081B8A04
 	adds r3, #0x60
 	ldr r0, [r0]
 	adds r0, r0, r3
-	bl sub_081B8A28
+	bl BufferBattlePartyOrderBySide
 	pop {r0}
 	bx r0
 	.align 2, 0
 _081B8A24: .4byte 0x02024140
-	thumb_func_end sub_081B8A04
+	thumb_func_end BufferBattlePartyCurrentOrderBySide
 
-	thumb_func_start sub_081B8A28
-sub_081B8A28: @ 0x081B8A28
+	thumb_func_start BufferBattlePartyOrderBySide
+BufferBattlePartyOrderBySide: @ 0x081B8A28
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -17892,10 +17892,10 @@ _081B8B12:
 	bx r0
 	.align 2, 0
 _081B8B1C: .4byte 0x02023D12
-	thumb_func_end sub_081B8A28
+	thumb_func_end BufferBattlePartyOrderBySide
 
-	thumb_func_start sub_081B8B20
-sub_081B8B20: @ 0x081B8B20
+	thumb_func_start SwitchPartyOrderLinkMulti
+SwitchPartyOrderLinkMulti: @ 0x081B8B20
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -17990,10 +17990,10 @@ _081B8BCE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081B8B20
+	thumb_func_end SwitchPartyOrderLinkMulti
 
-	thumb_func_start sub_081B8BD8
-sub_081B8BD8: @ 0x081B8BD8
+	thumb_func_start GetPartyIdFromBattleSlot
+GetPartyIdFromBattleSlot: @ 0x081B8BD8
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -18021,10 +18021,10 @@ _081B8C00:
 	bx r1
 	.align 2, 0
 _081B8C08: .4byte 0x0203CBCC
-	thumb_func_end sub_081B8BD8
+	thumb_func_end GetPartyIdFromBattleSlot
 
-	thumb_func_start sub_081B8C0C
-sub_081B8C0C: @ 0x081B8C0C
+	thumb_func_start SetPartyIdAtBattleSlot
+SetPartyIdAtBattleSlot: @ 0x081B8C0C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -18060,10 +18060,10 @@ _081B8C44:
 	bx r0
 	.align 2, 0
 _081B8C4C: .4byte 0x0203CBCC
-	thumb_func_end sub_081B8C0C
+	thumb_func_end SetPartyIdAtBattleSlot
 
-	thumb_func_start sub_081B8C50
-sub_081B8C50: @ 0x081B8C50
+	thumb_func_start SwitchPartyMonSlots
+SwitchPartyMonSlots: @ 0x081B8C50
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -18072,25 +18072,25 @@ sub_081B8C50: @ 0x081B8C50
 	lsls r6, r6, #0x18
 	lsrs r6, r6, #0x18
 	adds r0, r5, #0
-	bl sub_081B8BD8
+	bl GetPartyIdFromBattleSlot
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r6, #0
-	bl sub_081B8BD8
+	bl GetPartyIdFromBattleSlot
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	adds r0, r5, #0
-	bl sub_081B8C0C
+	bl SetPartyIdAtBattleSlot
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_081B8C0C
+	bl SetPartyIdAtBattleSlot
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081B8C50
+	thumb_func_end SwitchPartyMonSlots
 
 	thumb_func_start pokemon_order_func
 pokemon_order_func: @ 0x081B8C8C
@@ -18174,8 +18174,8 @@ _081B8CEA:
 _081B8D1C: .4byte 0x02024190
 	thumb_func_end pokemon_change_order
 
-	thumb_func_start sub_081B8D20
-sub_081B8D20: @ 0x081B8D20
+	thumb_func_start UpdatePartyToFieldOrder
+UpdatePartyToFieldOrder: @ 0x081B8D20
 	push {r4, r5, r6, lr}
 	movs r4, #0x96
 	lsls r4, r4, #2
@@ -18189,7 +18189,7 @@ sub_081B8D20: @ 0x081B8D20
 	movs r6, #0x64
 _081B8D3A:
 	adds r0, r4, #0
-	bl sub_081B8BD8
+	bl GetPartyIdFromBattleSlot
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	muls r0, r6, r0
@@ -18212,10 +18212,10 @@ _081B8D3A:
 	bx r0
 	.align 2, 0
 _081B8D6C: .4byte 0x02024190
-	thumb_func_end sub_081B8D20
+	thumb_func_end UpdatePartyToFieldOrder
 
-	thumb_func_start sub_081B8D70
-sub_081B8D70: @ 0x081B8D70
+	thumb_func_start SwitchAliveMonIntoLeadSlot
+SwitchAliveMonIntoLeadSlot: @ 0x081B8D70
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -18225,7 +18225,7 @@ sub_081B8D70: @ 0x081B8D70
 	mov r8, r0
 _081B8D7E:
 	adds r0, r6, #0
-	bl sub_081B8BD8
+	bl GetPartyIdFromBattleSlot
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	muls r0, r7, r0
@@ -18242,18 +18242,18 @@ _081B8D7E:
 	cmp r0, #0
 	beq _081B8DCC
 	movs r0, #0
-	bl sub_081B8BD8
+	bl GetPartyIdFromBattleSlot
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	movs r0, #0
 	adds r1, r6, #0
-	bl sub_081B8C50
+	bl SwitchPartyMonSlots
 	adds r0, r4, #0
 	muls r0, r7, r0
 	add r0, r8
 	adds r1, r5, #0
-	bl sub_081B0F58
+	bl SwapPartyPokemon
 	b _081B8DD6
 	.align 2, 0
 _081B8DC8: .4byte 0x02024190
@@ -18269,10 +18269,10 @@ _081B8DD6:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081B8D70
+	thumb_func_end SwitchAliveMonIntoLeadSlot
 
-	thumb_func_start sub_081B8DE0
-sub_081B8DE0: @ 0x081B8DE0
+	thumb_func_start CB2_SetUpExitToBattleScreen
+CB2_SetUpExitToBattleScreen: @ 0x081B8DE0
 	push {lr}
 	ldr r0, _081B8DEC
 	bl SetMainCallback2
@@ -18280,10 +18280,10 @@ sub_081B8DE0: @ 0x081B8DE0
 	bx r0
 	.align 2, 0
 _081B8DEC: .4byte 0x0805995D
-	thumb_func_end sub_081B8DE0
+	thumb_func_end CB2_SetUpExitToBattleScreen
 
-	thumb_func_start sub_081B8DF0
-sub_081B8DF0: @ 0x081B8DF0
+	thumb_func_start ShowPartyMenuToShowcaseMultiBattleParty
+ShowPartyMenuToShowcaseMultiBattleParty: @ 0x081B8DF0
 	push {lr}
 	sub sp, #0xc
 	movs r0, #0x7f
@@ -18304,10 +18304,10 @@ sub_081B8DF0: @ 0x081B8DF0
 	.align 2, 0
 _081B8E14: .4byte 0x081B8E1D
 _081B8E18: .4byte 0x03002360
-	thumb_func_end sub_081B8DF0
+	thumb_func_end ShowPartyMenuToShowcaseMultiBattleParty
 
-	thumb_func_start sub_081B8E1C
-sub_081B8E1C: @ 0x081B8E1C
+	thumb_func_start Task_InitMultiPartnerPartySlideIn
+Task_InitMultiPartnerPartySlideIn: @ 0x081B8E1C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -18319,7 +18319,7 @@ sub_081B8E1C: @ 0x081B8E1C
 	movs r1, #0x80
 	lsls r1, r1, #1
 	strh r1, [r4, #8]
-	bl sub_081B8F34
+	bl SlideMultiPartyMenuBoxSpritesOneStep
 	movs r1, #0x80
 	lsls r1, r1, #9
 	movs r0, #2
@@ -18333,10 +18333,10 @@ sub_081B8E1C: @ 0x081B8E1C
 	.align 2, 0
 _081B8E4C: .4byte 0x03005B60
 _081B8E50: .4byte 0x081B8E55
-	thumb_func_end sub_081B8E1C
+	thumb_func_end Task_InitMultiPartnerPartySlideIn
 
-	thumb_func_start sub_081B8E54
-sub_081B8E54: @ 0x081B8E54
+	thumb_func_start Task_MultiPartnerPartySlideIn
+Task_MultiPartnerPartySlideIn: @ 0x081B8E54
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -18355,7 +18355,7 @@ sub_081B8E54: @ 0x081B8E54
 	subs r0, #8
 	strh r0, [r4]
 	adds r0, r5, #0
-	bl sub_081B8F34
+	bl SlideMultiPartyMenuBoxSpritesOneStep
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
@@ -18401,10 +18401,10 @@ _081B8ED0: .4byte 0x02022C9C
 _081B8ED4: .4byte 0x0203CBA8
 _081B8ED8: .4byte 0x03005B60
 _081B8EDC: .4byte 0x081B8EE1
-	thumb_func_end sub_081B8E54
+	thumb_func_end Task_MultiPartnerPartySlideIn
 
-	thumb_func_start sub_081B8EE0
-sub_081B8EE0: @ 0x081B8EE0
+	thumb_func_start Task_WaitAfterMultiPartnerPartySlideIn
+Task_WaitAfterMultiPartnerPartySlideIn: @ 0x081B8EE0
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -18422,16 +18422,16 @@ sub_081B8EE0: @ 0x081B8EE0
 	cmp r1, r0
 	bne _081B8F06
 	adds r0, r2, #0
-	bl sub_081B0F90
+	bl Task_ClosePartyMenu
 _081B8F06:
 	pop {r0}
 	bx r0
 	.align 2, 0
 _081B8F0C: .4byte 0x03005B68
-	thumb_func_end sub_081B8EE0
+	thumb_func_end Task_WaitAfterMultiPartnerPartySlideIn
 
-	thumb_func_start sub_081B8F10
-sub_081B8F10: @ 0x081B8F10
+	thumb_func_start MoveMultiPartyMenuBoxSprite
+MoveMultiPartyMenuBoxSprite: @ 0x081B8F10
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -18450,10 +18450,10 @@ _081B8F2A:
 	bx r0
 	.align 2, 0
 _081B8F30: .4byte 0x020205AC
-	thumb_func_end sub_081B8F10
+	thumb_func_end MoveMultiPartyMenuBoxSprite
 
-	thumb_func_start sub_081B8F34
-sub_081B8F34: @ 0x081B8F34
+	thumb_func_start SlideMultiPartyMenuBoxSpritesOneStep
+SlideMultiPartyMenuBoxSpritesOneStep: @ 0x081B8F34
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -18480,7 +18480,7 @@ _081B8F48:
 	subs r1, #8
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
-	bl sub_081B8F10
+	bl MoveMultiPartyMenuBoxSprite
 	ldr r0, [r7]
 	adds r0, r4, r0
 	ldrb r0, [r0, #0xa]
@@ -18488,7 +18488,7 @@ _081B8F48:
 	subs r1, #8
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
-	bl sub_081B8F10
+	bl MoveMultiPartyMenuBoxSprite
 	ldr r0, [r7]
 	adds r0, r4, r0
 	ldrb r0, [r0, #0xb]
@@ -18496,7 +18496,7 @@ _081B8F48:
 	subs r1, #8
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
-	bl sub_081B8F10
+	bl MoveMultiPartyMenuBoxSprite
 	ldr r0, [r7]
 	adds r4, r4, r0
 	ldrb r0, [r4, #0xc]
@@ -18504,7 +18504,7 @@ _081B8F48:
 	subs r1, #8
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
-	bl sub_081B8F10
+	bl MoveMultiPartyMenuBoxSprite
 _081B8FA0:
 	adds r0, r6, #1
 	lsls r0, r0, #0x18
@@ -18523,10 +18523,10 @@ _081B8FA0:
 _081B8FBC: .4byte 0x03005B68
 _081B8FC0: .4byte 0x0203CBA8
 _081B8FC4: .4byte 0x02022C9C
-	thumb_func_end sub_081B8F34
+	thumb_func_end SlideMultiPartyMenuBoxSpritesOneStep
 
-	thumb_func_start sub_081B8FC8
-sub_081B8FC8: @ 0x081B8FC8
+	thumb_func_start ChooseMonForDaycare
+ChooseMonForDaycare: @ 0x081B8FC8
 	push {lr}
 	sub sp, #0xc
 	movs r0, #0xf
@@ -18546,10 +18546,10 @@ sub_081B8FC8: @ 0x081B8FC8
 	.align 2, 0
 _081B8FEC: .4byte 0x081B1041
 _081B8FF0: .4byte 0x081B9031
-	thumb_func_end sub_081B8FC8
+	thumb_func_end ChooseMonForDaycare
 
-	thumb_func_start sub_081B8FF4
-sub_081B8FF4: @ 0x081B8FF4
+	thumb_func_start ChoosePartyMonByMenuType
+ChoosePartyMonByMenuType: @ 0x081B8FF4
 	push {lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -18575,10 +18575,10 @@ _081B9020: .4byte 0x03005B10
 _081B9024: .4byte 0x081B9069
 _081B9028: .4byte 0x081B1041
 _081B902C: .4byte 0x08085A31
-	thumb_func_end sub_081B8FF4
+	thumb_func_end ChoosePartyMonByMenuType
 
-	thumb_func_start sub_081B9030
-sub_081B9030: @ 0x081B9030
+	thumb_func_start BufferMonSelection
+BufferMonSelection: @ 0x081B9030
 	push {r4, lr}
 	ldr r4, _081B9058
 	bl GetCursorSelectionMonId
@@ -18603,7 +18603,7 @@ _081B9058: .4byte 0x02037280
 _081B905C: .4byte 0x03005B10
 _081B9060: .4byte 0x081B9069
 _081B9064: .4byte 0x08085A31
-	thumb_func_end sub_081B9030
+	thumb_func_end BufferMonSelection
 
 	thumb_func_start hm_add_c3_without_phase_2
 hm_add_c3_without_phase_2: @ 0x081B9068

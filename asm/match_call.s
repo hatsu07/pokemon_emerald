@@ -377,7 +377,7 @@ StartMatchCall: @ 0x08195CA8
 	bne _08195CC2
 	bl ScriptContext2_Enable
 	bl FreezeEventObjects
-	bl sub_0808B1C8
+	bl PlayerFreeze
 	bl sub_0808B658
 _08195CC2:
 	ldr r0, _08195CD8
@@ -617,8 +617,8 @@ _08195EA4:
 _08195EAC: .4byte 0x085D79EC
 	thumb_func_end PrintMatchCallIntroEllipsis
 
-	thumb_func_start sub_08195EB0
-sub_08195EB0: @ 0x08195EB0
+	thumb_func_start MatchCall_SlideWindowIn
+MatchCall_SlideWindowIn: @ 0x08195EB0
 	push {lr}
 	movs r1, #0xc0
 	lsls r1, r1, #3
@@ -639,10 +639,10 @@ _08195ED2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08195EB0
+	thumb_func_end MatchCall_SlideWindowIn
 
-	thumb_func_start sub_08195ED8
-sub_08195ED8: @ 0x08195ED8
+	thumb_func_start MatchCall_PrintIntro
+MatchCall_PrintIntro: @ 0x08195ED8
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -683,10 +683,10 @@ _08195F2A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08195ED8
+	thumb_func_end MatchCall_PrintIntro
 
-	thumb_func_start sub_08195F30
-sub_08195F30: @ 0x08195F30
+	thumb_func_start MatchCall_PrintMessage
+MatchCall_PrintMessage: @ 0x08195F30
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -730,10 +730,10 @@ _08195F8A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08195F30
+	thumb_func_end MatchCall_PrintMessage
 
-	thumb_func_start sub_08195F90
-sub_08195F90: @ 0x08195F90
+	thumb_func_start MatchCall_SlideWindowOut
+MatchCall_SlideWindowOut: @ 0x08195F90
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -778,10 +778,10 @@ _08195FE8:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08195F90
+	thumb_func_end MatchCall_SlideWindowOut
 
-	thumb_func_start sub_08195FF0
-sub_08195FF0: @ 0x08195FF0
+	thumb_func_start MatchCall_EndCall
+MatchCall_EndCall: @ 0x08195FF0
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -813,7 +813,7 @@ sub_08195FF0: @ 0x08195FF0
 	ldr r1, _08196050
 	adds r0, r0, r1
 	bl MovementAction_AcroEndWheelieFaceLeft_Step0
-	bl sub_080D2C2C
+	bl ScriptMovement_UnfreezeObjectEvents
 	bl UnfreezeEventObjects
 	bl ScriptContext2_Disable
 _08196046:
@@ -828,7 +828,7 @@ _08196056:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08195FF0
+	thumb_func_end MatchCall_EndCall
 
 	thumb_func_start DrawMatchCallTextBoxBorder
 DrawMatchCallTextBoxBorder: @ 0x0819605C
@@ -1108,8 +1108,8 @@ _08196278:
 _08196290: .4byte 0x030030B4
 	thumb_func_end ExecuteMatchCallTextPrinter
 
-	thumb_func_start sub_08196294
-sub_08196294: @ 0x08196294
+	thumb_func_start Task_SpinPokenavIcon
+Task_SpinPokenavIcon: @ 0x08196294
 	push {lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -1169,7 +1169,7 @@ _081962FC:
 _08196304: .4byte 0x03005B68
 _08196308: .4byte 0x00000279
 _0819630C: .4byte 0xFFFFF000
-	thumb_func_end sub_08196294
+	thumb_func_end Task_SpinPokenavIcon
 
 	thumb_func_start TrainerIsEligibleForRematch
 TrainerIsEligibleForRematch: @ 0x08196310
@@ -1231,8 +1231,8 @@ _0819635E:
 _08196370: .4byte gRematchTable
 	thumb_func_end GetNumRematchTrainersFought
 
-	thumb_func_start sub_08196374
-sub_08196374: @ 0x08196374
+	thumb_func_start GetNthRematchTrainerFought
+GetNthRematchTrainerFought: @ 0x08196374
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	movs r4, #0
@@ -1263,7 +1263,7 @@ _081963A4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08196374
+	thumb_func_end GetNthRematchTrainerFought
 
 	thumb_func_start SelectMatchCallMessage
 SelectMatchCallMessage: @ 0x081963AC
@@ -1295,7 +1295,7 @@ _081963E4: .4byte 0x0203CA54
 _081963E8: .4byte 0x02036FB8
 _081963EC:
 	adds r0, r5, #0
-	bl sub_08196968
+	bl ShouldTrainerRequestBattle
 	cmp r0, #0
 	beq _0819640A
 	adds r0, r5, #0
@@ -2065,8 +2065,8 @@ _08196960:
 	bx r1
 	thumb_func_end GetNumOwnedBadges
 
-	thumb_func_start sub_08196968
-sub_08196968: @ 0x08196968
+	thumb_func_start ShouldTrainerRequestBattle
+ShouldTrainerRequestBattle: @ 0x08196968
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2109,7 +2109,7 @@ sub_08196968: @ 0x08196968
 	bl __modsi3
 	cmp r0, sb
 	bge _081969E8
-	bl sub_08196374
+	bl GetNthRematchTrainerFought
 	cmp r0, r7
 	bne _081969E8
 	movs r0, #1
@@ -2129,7 +2129,7 @@ _081969EA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08196968
+	thumb_func_end ShouldTrainerRequestBattle
 
 	thumb_func_start GetFrontierStreakInfo
 GetFrontierStreakInfo: @ 0x081969F8

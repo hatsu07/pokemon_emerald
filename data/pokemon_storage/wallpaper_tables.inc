@@ -842,7 +842,7 @@ sHandCursorShadow_Gfx: @ 0x08556414
 	.4byte MonPlaceChange_Move
 	.4byte MonPlaceChange_Place
 	.4byte MonPlaceChange_Shift
-	@ pret/pokeemerald-jp direct xref for 0x085564A0: pokemon_storage_system.s: sub_080CDBCC
+	@ pret/pokeemerald-jp direct xref for 0x085564A0: pokemon_storage_system.s: GetRestrictedReleaseMoves
 	@ Moves that must remain available before a Pokémon may be released.
 	@ Canonical struct: {s8 mapGroup, s8 mapNum, u16 move}.
 	.set STORAGE_RELEASE_ANY_MAP_GROUP, 0x22
@@ -898,7 +898,7 @@ sPokemonStorageInputFuncs: @ 0x085564B8
 	.endif
 	.purgem storage_input_func_entry
 
-	@ pret/pokeemerald-jp direct xref for 0x085564E0: pokemon_storage_system.s: sub_080CF490
+	@ pret/pokeemerald-jp direct xref for 0x085564E0: pokemon_storage_system.s: CreateCursorSprites
 	@ Hand cursor and shadow graphics registrations.
 	.set STORAGE_GFXTAG_CURSOR, 0
 	.set STORAGE_GFXTAG_CURSOR_SHADOW, 1
@@ -977,7 +977,7 @@ sPokemonStorageSpriteTemplate_Cursor: @ 0x0855654C
 
 	.globl sPokemonStorageSpriteTemplate_CursorShadow
 sPokemonStorageSpriteTemplate_CursorShadow: @ 0x08556564
-	rodata_sprite_template 0x0001, 0xDACA, sPokemonStorageOamData_CursorShadow, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_080CF470
+	rodata_sprite_template 0x0001, 0xDACA, sPokemonStorageOamData_CursorShadow, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_CursorShadow
 
 	@ pret/pokeemerald-jp direct xref for 0x0855657C: pokemon_storage_system.s: SetMenuText
 	.globl sPokemonStorageMenuTexts

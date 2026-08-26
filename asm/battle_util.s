@@ -587,8 +587,8 @@ _0803F488: .4byte 0x02023D0C
 _0803F48C: .4byte 0x082FACB4
 	thumb_func_end MarkBattlerForControllerExec
 
-	thumb_func_start sub_0803F490
-sub_0803F490: @ 0x0803F490
+	thumb_func_start MarkBattlerReceivedLinkData
+MarkBattlerReceivedLinkData: @ 0x0803F490
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -627,7 +627,7 @@ _0803F4BA:
 	bx r0
 	.align 2, 0
 _0803F4DC: .4byte 0x02023D0C
-	thumb_func_end sub_0803F490
+	thumb_func_end MarkBattlerReceivedLinkData
 
 	thumb_func_start CancelMultiTurnMoves
 CancelMultiTurnMoves: @ 0x0803F4E0
@@ -805,8 +805,8 @@ _0803F624: .4byte 0x082FACB4
 _0803F628: .4byte 0x02023D12
 	thumb_func_end ResetSentPokesToOpponentValue
 
-	thumb_func_start sub_0803F62C
-sub_0803F62C: @ 0x0803F62C
+	thumb_func_start OpponentSwitchInResetSentPokesToOpponentValue
+OpponentSwitchInResetSentPokesToOpponentValue: @ 0x0803F62C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -871,10 +871,10 @@ _0803F6A0: .4byte 0x02023D10
 _0803F6A4: .4byte 0x02023EB4
 _0803F6A8: .4byte 0x082FACB4
 _0803F6AC: .4byte 0x02023D12
-	thumb_func_end sub_0803F62C
+	thumb_func_end OpponentSwitchInResetSentPokesToOpponentValue
 
-	thumb_func_start sub_0803F6B0
-sub_0803F6B0: @ 0x0803F6B0
+	thumb_func_start UpdateSentPokesToOpponentValue
+UpdateSentPokesToOpponentValue: @ 0x0803F6B0
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -885,7 +885,7 @@ sub_0803F6B0: @ 0x0803F6B0
 	cmp r0, #1
 	bne _0803F6CC
 	adds r0, r4, #0
-	bl sub_0803F62C
+	bl OpponentSwitchInResetSentPokesToOpponentValue
 	b _0803F702
 _0803F6CC:
 	movs r3, #1
@@ -925,7 +925,7 @@ _0803F708: .4byte 0x02023D10
 _0803F70C: .4byte 0x020240A2
 _0803F710: .4byte 0x082FACB4
 _0803F714: .4byte 0x02023D12
-	thumb_func_end sub_0803F6B0
+	thumb_func_end UpdateSentPokesToOpponentValue
 
 	thumb_func_start BattleScriptPush
 BattleScriptPush: @ 0x0803F718
@@ -4641,7 +4641,7 @@ _080414DC: .4byte 0x02023D12
 _080414E0:
 	ldr r0, _0804150C
 	ldrb r0, [r0]
-	bl sub_0803F62C
+	bl OpponentSwitchInResetSentPokesToOpponentValue
 	ldr r2, _08041510
 	ldr r1, [r2]
 	adds r1, #0x4e

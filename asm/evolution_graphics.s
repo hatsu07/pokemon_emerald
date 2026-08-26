@@ -1272,8 +1272,8 @@ EvoSparkle_DummySpriteCb: @ 0x0817C25C
 	.align 2, 0
 	thumb_func_end EvoSparkle_DummySpriteCb
 
-	thumb_func_start sub_0817C260
-sub_0817C260: @ 0x0817C260
+	thumb_func_start CycleEvolutionMonSprite
+CycleEvolutionMonSprite: @ 0x0817C260
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1430,10 +1430,10 @@ _0817C39C: .4byte 0x03005B60
 _0817C3A0: .4byte 0x020205AC
 _0817C3A4: .4byte 0x0817C25D
 _0817C3A8: .4byte 0x020379B4
-	thumb_func_end sub_0817C260
+	thumb_func_end CycleEvolutionMonSprite
 
-	thumb_func_start sub_0817C3AC
-sub_0817C3AC: @ 0x0817C3AC
+	thumb_func_start Task_CycleEvolutionMonSprite_Init
+Task_CycleEvolutionMonSprite_Init: @ 0x0817C3AC
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _0817C3C8
@@ -1451,10 +1451,10 @@ sub_0817C3AC: @ 0x0817C3AC
 	.align 2, 0
 _0817C3C8: .4byte 0x03005B60
 _0817C3CC: .4byte 0x0817C3D1
-	thumb_func_end sub_0817C3AC
+	thumb_func_end Task_CycleEvolutionMonSprite_Init
 
-	thumb_func_start sub_0817C3D0
-sub_0817C3D0: @ 0x0817C3D0
+	thumb_func_start Task_CycleEvolutionMonSprite_TryEnd
+Task_CycleEvolutionMonSprite_TryEnd: @ 0x0817C3D0
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1496,10 +1496,10 @@ _0817C416:
 	bx r0
 	.align 2, 0
 _0817C41C: .4byte 0x0817C421
-	thumb_func_end sub_0817C3D0
+	thumb_func_end Task_CycleEvolutionMonSprite_TryEnd
 
-	thumb_func_start sub_0817C420
-sub_0817C420: @ 0x0817C420
+	thumb_func_start Task_CycleEvolutionMonSprite_UpdateSize
+Task_CycleEvolutionMonSprite_UpdateSize: @ 0x0817C420
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1647,7 +1647,7 @@ _0817C530:
 	bx r0
 	.align 2, 0
 _0817C538: .4byte 0x0817C3D1
-	thumb_func_end sub_0817C420
+	thumb_func_end Task_CycleEvolutionMonSprite_UpdateSize
 
 	thumb_func_start PreEvoInvisible_PostEvoVisible_KillTask
 PreEvoInvisible_PostEvoVisible_KillTask: @ 0x0817C53C

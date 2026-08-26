@@ -576,7 +576,7 @@ gEventObjectMovementData_084E6008:
 gWalkInPlaceNormalMovementActions: @ 0x084E6008
 	@ Indexed by direction id 0-4.
 	.byte 0x29, 0x29, 0x2A, 0x2B, 0x2C
-	@ pret/pokeemerald-jp direct xref for 0x084E600D: event_object_movement.s: sub_08092D7C
+	@ pret/pokeemerald-jp direct xref for 0x084E600D: event_object_movement.s: GetWalkFasterMovementAction
 	.globl gEventObjectMovementData_084E600D
 gEventObjectMovementData_084E600D:
 gWalkInPlaceFastMovementActions: @ 0x084E600D
@@ -642,7 +642,7 @@ gEventObjectMovementData_084E603F:
 gPlayerJumpMovementActions: @ 0x084E603F
 	@ Indexed by direction id 0-4.
 	.byte 0x21, 0x21, 0x22, 0x23, 0x24
-	@ pret/pokeemerald-jp direct xref for 0x084E6044: event_object_movement.s: sub_08092F60
+	@ pret/pokeemerald-jp direct xref for 0x084E6044: event_object_movement.s: GetWalkInPlaceFasterMovementAction
 	.globl gEventObjectMovementData_084E6044
 gEventObjectMovementData_084E6044:
 gJumpInPlaceFastMovementActions: @ 0x084E6044
@@ -975,17 +975,17 @@ sMovementActionFuncs_WalkNormalRight: @ 0x084E6404
 	.4byte MovementAction_WalkNormalRight_Step0
 	.4byte MovementAction_WalkNormalRight_Step1
 	.4byte MovementAction_PauseSpriteAnim
-	@ pret/pokeemerald-jp direct xref for 0x084E6410: event_object_movement.s: sub_08093934
+	@ pret/pokeemerald-jp direct xref for 0x084E6410: event_object_movement.s: InitJump
 	.globl gEventObjectMovementData_084E6410
 gEventObjectMovementData_084E6410:
 gMovementActionCoordUpdateOffsets1: @ 0x084E6410
-	@ sub_08093934 indexes this as three signed halfwords.
+	@ InitJump indexes this as three signed halfwords.
 	.2byte 0, 1, 1
-	@ pret/pokeemerald-jp direct xref for 0x084E6416: event_object_movement.s: sub_08093A34
+	@ pret/pokeemerald-jp direct xref for 0x084E6416: event_object_movement.s: UpdateJumpAnim
 	.globl gEventObjectMovementData_084E6416
 gEventObjectMovementData_084E6416:
 gMovementActionCoordUpdateOffsets2: @ 0x084E6416
-	@ sub_08093A34 indexes this as three signed halfwords.
+	@ UpdateJumpAnim indexes this as three signed halfwords.
 	.2byte 0, 0, 1
 
 	@ proven function-pointer table
@@ -1544,7 +1544,7 @@ gEventObjectMovementData_084E6A78:
 gObjectSubpriorityOffsetsByZCoord: @ 0x084E6A78
 	@ Indexed by Z coord in SetObjectSubpriorityByZCoord.
 	.byte 0x73, 0x73, 0x53, 0x73, 0x53, 0x73, 0x53, 0x73, 0x53, 0x73, 0x53, 0x73, 0x53, 0x00, 0x00, 0x73
-	@ pret/pokeemerald-jp direct xref for 0x084E6A88: event_object_movement.s: InitObjectPriorityByZCoord, UpdateEventObjectZCoordAndPriority, sub_08096718
+	@ pret/pokeemerald-jp direct xref for 0x084E6A88: event_object_movement.s: InitObjectPriorityByZCoord, UpdateEventObjectZCoordAndPriority, ElevationToPriority
 	.globl gEventObjectMovementData_084E6A88
 gEventObjectMovementData_084E6A88:
 gObjectOamPrioritiesByZCoord: @ 0x084E6A88
@@ -1648,7 +1648,7 @@ gMiniStepCallbackSequencesByDurationSlot: @ 0x084E6BA8
 gEventObjectMovementData_084E6BBC:
 gMiniStepDurations: @ 0x084E6BBC
 	.2byte 16, 8, 6, 4, 2
-	@ pret/pokeemerald-jp direct xref for 0x084E6BC6: event_object_movement.s: sub_080970AC
+	@ pret/pokeemerald-jp direct xref for 0x084E6BC6: event_object_movement.s: GetFigure8XOffset
 	.globl gEventObjectMovementData_084E6BC6
 gEventObjectMovementData_084E6BC6:
 gMovementOffsetTable1: @ 0x084E6BC6
@@ -1661,7 +1661,7 @@ gMovementOffsetTable1: @ 0x084E6BC6
 	.byte 0x00, 0x01, 0x01, 0x01, 0x00, 0x01, 0x01, 0x00
 	.byte 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00
 	.byte 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x084E6C0E: event_object_movement.s: sub_08097098
+	@ pret/pokeemerald-jp direct xref for 0x084E6C0E: event_object_movement.s: GetFigure8YOffset
 	.globl gEventObjectMovementData_084E6C0E
 gEventObjectMovementData_084E6C0E:
 gMovementOffsetTable2: @ 0x084E6C0E
@@ -1684,31 +1684,31 @@ sMovementOffsetSequence_084E6C76: @ 0x084E6C76
 	.byte 0xFE, 0xFC, 0xFA, 0xF8, 0xF7, 0xF6, 0xF6, 0xF6
 	.byte 0xF7, 0xF8, 0xFA, 0xFB, 0xFD, 0xFE, 0x00, 0x00
 	.byte 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x084E6C88: event_object_movement.s: sub_08097190
+	@ pret/pokeemerald-jp direct xref for 0x084E6C88: event_object_movement.s: GetJumpY
 	.globl gEventObjectMovementData_084E6C88
 gEventObjectMovementData_084E6C88:
 gMovementOffsetSequences: @ 0x084E6C88
-	@ Signed offset sequences indexed by sub_08097190.
+	@ Signed offset sequences indexed by GetJumpY.
 	.4byte sMovementOffsetSequence_084E6C56
 	.4byte sMovementOffsetSequence_084E6C66
 	.4byte sMovementOffsetSequence_084E6C76
-	@ pret/pokeemerald-jp direct xref for 0x084E6C94: event_object_movement.s: sub_080971CC
+	@ pret/pokeemerald-jp direct xref for 0x084E6C94: event_object_movement.s: DoJumpSpriteMovement
 	.globl gEventObjectMovementData_084E6C94
 gEventObjectMovementData_084E6C94:
 gMovementOffsetDurations1: @ 0x084E6C94
 	.2byte 16, 16, 32
-	@ pret/pokeemerald-jp direct xref for 0x084E6C9A: event_object_movement.s: sub_080971CC
+	@ pret/pokeemerald-jp direct xref for 0x084E6C9A: event_object_movement.s: DoJumpSpriteMovement
 	.globl gEventObjectMovementData_084E6C9A
 gEventObjectMovementData_084E6C9A:
 gMovementOffsetShiftCounts1: @ 0x084E6C9A
 	.byte 0, 0, 1
 	.byte 0 @ padding
-	@ pret/pokeemerald-jp direct xref for 0x084E6C9E: event_object_movement.s: sub_08097254
+	@ pret/pokeemerald-jp direct xref for 0x084E6C9E: event_object_movement.s: DoJumpSpecialSpriteMovement
 	.globl gEventObjectMovementData_084E6C9E
 gEventObjectMovementData_084E6C9E:
 gMovementOffsetDurations2: @ 0x084E6C9E
 	.2byte 32, 32, 64
-	@ pret/pokeemerald-jp direct xref for 0x084E6CA4: event_object_movement.s: sub_08097254
+	@ pret/pokeemerald-jp direct xref for 0x084E6CA4: event_object_movement.s: DoJumpSpecialSpriteMovement
 	.globl gEventObjectMovementData_084E6CA4
 gEventObjectMovementData_084E6CA4:
 gMovementOffsetShiftCounts2: @ 0x084E6CA4

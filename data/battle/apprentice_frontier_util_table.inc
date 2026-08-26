@@ -325,7 +325,7 @@ gApprenticeData_085DCAFF: @ 0x085DCAFF
 	.4byte Script_IsPlayersApprenticeActive
 	.4byte Script_CreateApprenticeMenu
 	.4byte sub_081A0840
-	.4byte sub_0819FB38
+	.4byte ShuffleApprenticeSpecies
 	.4byte sub_081A084C
 	.4byte sub_081A0858
 	.4byte sub_081A0898
@@ -333,7 +333,7 @@ gApprenticeData_085DCAFF: @ 0x085DCAFF
 	.4byte Script_PrintMessage
 	.4byte Script_ResetPlayerApprentice
 	.4byte sub_081A1544
-	.4byte sub_081A0B88
+	.4byte ApprenticeGetQuestion
 	.4byte sub_081A087C
 	.4byte sub_081A0C08
 	.4byte sub_081A0C9C
@@ -342,13 +342,13 @@ gApprenticeData_085DCAFF: @ 0x085DCAFF
 	.4byte sub_081A0C48
 	.4byte sub_081A1104
 	.4byte sub_081A1124
-	.4byte sub_081A1130
-	.4byte sub_081A1344
-	.4byte sub_081A1418
+	.4byte TrySetApprenticeHeldItem
+	.4byte SaveApprentice
+	.4byte SetSavedApprenticeTrainerGfxId
 	.4byte Script_SetPlayerApprenticeTrainerGfxId
 	.4byte sub_081A1550
-	.4byte sub_081A127C
-	@ pret/pokeemerald-jp direct xref for 0x085DCB74: apprentice.s: sub_0819FAA0
+	.4byte ShiftSavedApprentices
+	@ pret/pokeemerald-jp direct xref for 0x085DCB74: apprentice.s: SetApprenticeId
 	.globl gApprenticeData_085DCB74
 gApprenticeData_085DCB74: @ 0x085DCB74
 	@ analyzed canonical ROM range 0x085DCB74-0x085DCB7B
@@ -428,7 +428,7 @@ gFrontierUtilData_085DCBA4: @ 0x085DCBA4
 	.2byte 0x014C, 0x0073, 0x0091, 0x008D, 0x101F, 0x0006, 0xFCFC, 0x0000
 	.2byte 0x0057, 0x00C5, 0x0041, 0x0071, 0x0092, 0x00B3, 0x101F, 0x0006
 	.2byte 0xFCFC, 0x0000, 0x007E, 0x003F, 0x014C, 0x00DB
-	@ pret/pokeemerald-jp direct xref for 0x085DCEE0: frontier_util.s: sub_081A38FC
+	@ pret/pokeemerald-jp direct xref for 0x085DCEE0: frontier_util.s: GiveBattlePoints
 	.globl gFrontierUtilData_085DCEE0
 gFrontierUtilData_085DCEE0: @ 0x085DCEE0
 	@ analyzed canonical ROM range 0x085DCEE0-0x085DD227
@@ -500,23 +500,23 @@ gFrontierUtilData_085DD228: @ 0x085DD228
 	.4byte sub_081A1810
 	.4byte sub_081A197C
 	.4byte DoSoftReset_
-	.4byte sub_081A19D0
-	.4byte sub_081A19E0
+	.4byte SetFrontierTrainers
+	.4byte SaveSelectedParty
 	.4byte ShowFacilityResultsWindow
 	.4byte sub_081A2F90
 	.4byte sub_081A337C
-	.4byte sub_081A3898
-	.4byte sub_081A38FC
-	.4byte sub_081A3AC8
+	.4byte IsTrainerFrontierBrain
+	.4byte GiveBattlePoints
+	.4byte GetFacilitySymbolCount
 	.4byte sub_081A3AF0
 	.4byte sub_081A3B38
 	.4byte sub_081A3CF0
 	.4byte sub_081A3EB0
 	.4byte sub_081A3EBC
-	.4byte sub_081A4034
+	.4byte RestoreHeldItems
 	.4byte PrintAligned
 	.4byte GetFrontierBrainTrainerClass
-	.4byte sub_081A4108
+	.4byte ResetSketchedMoves
 	.4byte GetFrontierBrainTrainerPicIndex
 	@ pret/pokeemerald-jp direct xref for 0x085DD2A0: frontier_util.s: ShowTowerResultsWindow
 	.globl gFrontierUtilData_085DD2A0

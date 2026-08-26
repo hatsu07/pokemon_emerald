@@ -2004,7 +2004,7 @@ MoveRelearnerCreateYesNoMenu: @ 0x081D2264
 	movs r1, #1
 	movs r2, #1
 	movs r3, #0xe
-	bl sub_08198D44
+	bl CreateYesNoMenuInTopLeft
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -2441,8 +2441,8 @@ _081D25A2:
 	bx r0
 	thumb_func_end sub_081D2504
 
-	thumb_func_start sub_081D25A8
-sub_081D25A8: @ 0x081D25A8
+	thumb_func_start GetConditionMenuMonConditions
+GetConditionMenuMonConditions: @ 0x081D25A8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2582,10 +2582,10 @@ _081D26B6:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081D25A8
+	thumb_func_end GetConditionMenuMonConditions
 
-	thumb_func_start sub_081D26C4
-sub_081D26C4: @ 0x081D26C4
+	thumb_func_start GetConditionMenuMonGfx
+GetConditionMenuMonGfx: @ 0x081D26C4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2658,10 +2658,10 @@ _081D274A:
 	bx r0
 	.align 2, 0
 _081D2758: .4byte 0x082DDA1C
-	thumb_func_end sub_081D26C4
+	thumb_func_end GetConditionMenuMonGfx
 
-	thumb_func_start sub_081D275C
-sub_081D275C: @ 0x081D275C
+	thumb_func_start MoveConditionMonOnscreen
+MoveConditionMonOnscreen: @ 0x081D275C
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1]
@@ -2681,10 +2681,10 @@ _081D2770:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081D275C
+	thumb_func_end MoveConditionMonOnscreen
 
-	thumb_func_start sub_081D2780
-sub_081D2780: @ 0x081D2780
+	thumb_func_start MoveConditionMonOffscreen
+MoveConditionMonOffscreen: @ 0x081D2780
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1]
@@ -2706,10 +2706,10 @@ _081D2798:
 	lsrs r0, r0, #0x1f
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D2780
+	thumb_func_end MoveConditionMonOffscreen
 
-	thumb_func_start sub_081D27A8
-sub_081D27A8: @ 0x081D27A8
+	thumb_func_start ConditionMenu_UpdateMonEnter
+ConditionMenu_UpdateMonEnter: @ 0x081D27A8
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	bl sub_081D16BC
@@ -2717,7 +2717,7 @@ sub_081D27A8: @ 0x081D27A8
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r5, #0
-	bl sub_081D275C
+	bl MoveConditionMonOnscreen
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0
@@ -2732,10 +2732,10 @@ _081D27CC:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D27A8
+	thumb_func_end ConditionMenu_UpdateMonEnter
 
-	thumb_func_start sub_081D27D4
-sub_081D27D4: @ 0x081D27D4
+	thumb_func_start ConditionMenu_UpdateMonExit
+ConditionMenu_UpdateMonExit: @ 0x081D27D4
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	bl sub_081D16BC
@@ -2743,7 +2743,7 @@ sub_081D27D4: @ 0x081D27D4
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r5, #0
-	bl sub_081D2780
+	bl MoveConditionMonOffscreen
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0
@@ -2758,10 +2758,10 @@ _081D27F8:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D27D4
+	thumb_func_end ConditionMenu_UpdateMonExit
 
-	thumb_func_start sub_081D2800
-sub_081D2800: @ 0x081D2800
+	thumb_func_start LoadConditionMonPicTemplate
+LoadConditionMonPicTemplate: @ 0x081D2800
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	ldr r3, _081D2840
@@ -2797,10 +2797,10 @@ sub_081D2800: @ 0x081D2800
 _081D2840: .4byte gMenuSpecializedData_085FA898
 _081D2844: .4byte gMenuSpecializedData_085FA8A0
 _081D2848: .4byte 0x085FA8B8
-	thumb_func_end sub_081D2800
+	thumb_func_end LoadConditionMonPicTemplate
 
-	thumb_func_start sub_081D284C
-sub_081D284C: @ 0x081D284C
+	thumb_func_start LoadConditionSelectionIcons
+LoadConditionSelectionIcons: @ 0x081D284C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2874,10 +2874,10 @@ _081D28AA:
 _081D28D4: .4byte gMenuSpecializedData_085FA8C0
 _081D28D8: .4byte gMenuSpecializedData_085FA8E0
 _081D28DC: .4byte gMenuSpecializedData_085FA8F8
-	thumb_func_end sub_081D284C
+	thumb_func_end LoadConditionSelectionIcons
 
-	thumb_func_start sub_081D28E0
-sub_081D28E0: @ 0x081D28E0
+	thumb_func_start LoadConditionSparkle
+LoadConditionSparkle: @ 0x081D28E0
 	push {r4, r5, lr}
 	ldr r2, _081D28FC
 	ldr r4, [r2]
@@ -2895,10 +2895,10 @@ sub_081D28E0: @ 0x081D28E0
 	.align 2, 0
 _081D28FC: .4byte gMenuSpecializedData_085FA910
 _081D2900: .4byte gMenuSpecializedData_085FA918
-	thumb_func_end sub_081D28E0
+	thumb_func_end LoadConditionSparkle
 
-	thumb_func_start sub_081D2904
-sub_081D2904: @ 0x081D2904
+	thumb_func_start SpriteCB_ConditionSparkle_DoNextAfterDelay
+SpriteCB_ConditionSparkle_DoNextAfterDelay: @ 0x081D2904
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x30]
@@ -2911,14 +2911,14 @@ sub_081D2904: @ 0x081D2904
 	movs r0, #0
 	strh r0, [r1, #0x30]
 	adds r0, r1, #0
-	bl sub_081D2A38
+	bl SetNextConditionSparkle
 _081D2920:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081D2904
+	thumb_func_end SpriteCB_ConditionSparkle_DoNextAfterDelay
 
-	thumb_func_start sub_081D2924
-sub_081D2924: @ 0x081D2924
+	thumb_func_start SpriteCB_ConditionSparkle_WaitForAllAnim
+SpriteCB_ConditionSparkle_WaitForAllAnim: @ 0x081D2924
 	push {lr}
 	adds r2, r0, #0
 	adds r0, #0x3f
@@ -2936,10 +2936,10 @@ _081D293C:
 	bx r0
 	.align 2, 0
 _081D2940: .4byte 0x081D2905
-	thumb_func_end sub_081D2924
+	thumb_func_end SpriteCB_ConditionSparkle_WaitForAllAnim
 
-	thumb_func_start sub_081D2944
-sub_081D2944: @ 0x081D2944
+	thumb_func_start SetConditionSparklePosition
+SetConditionSparklePosition: @ 0x081D2944
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #0x36
@@ -2999,10 +2999,10 @@ _081D29AE:
 	bx r0
 	.align 2, 0
 _081D29B8: .4byte gMenuSpecializedData_085FA97C
-	thumb_func_end sub_081D2944
+	thumb_func_end SetConditionSparklePosition
 
-	thumb_func_start sub_081D29BC
-sub_081D29BC: @ 0x081D29BC
+	thumb_func_start InitConditionSparkles
+InitConditionSparkles: @ 0x081D29BC
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3041,9 +3041,9 @@ _081D29F4:
 _081D29FC: .4byte 0x081D2B95
 _081D2A00:
 	ldr r0, [r4]
-	bl sub_081D2944
+	bl SetConditionSparklePosition
 	ldr r0, [r4]
-	bl sub_081D2C18
+	bl ShowAllConditionSparkles
 	ldr r2, [r4]
 	ldr r0, _081D2A34
 	str r0, [r2, #0x1c]
@@ -3067,10 +3067,10 @@ _081D2A20:
 	bx r0
 	.align 2, 0
 _081D2A34: .4byte 0x081D2925
-	thumb_func_end sub_081D29BC
+	thumb_func_end InitConditionSparkles
 
-	thumb_func_start sub_081D2A38
-sub_081D2A38: @ 0x081D2A38
+	thumb_func_start SetNextConditionSparkle
+SetNextConditionSparkle: @ 0x081D2A38
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x38]
@@ -3117,10 +3117,10 @@ _081D2A84:
 	.align 2, 0
 _081D2A8C: .4byte 0x020205AC
 _081D2A90: .4byte 0x081D2B95
-	thumb_func_end sub_081D2A38
+	thumb_func_end SetNextConditionSparkle
 
-	thumb_func_start sub_081D2A94
-sub_081D2A94: @ 0x081D2A94
+	thumb_func_start ResetConditionSparkleSprites
+ResetConditionSparkleSprites: @ 0x081D2A94
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #0
@@ -3136,10 +3136,10 @@ _081D2A9C:
 	bls _081D2A9C
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081D2A94
+	thumb_func_end ResetConditionSparkleSprites
 
-	thumb_func_start sub_081D2AB0
-sub_081D2AB0: @ 0x081D2AB0
+	thumb_func_start CreateConditionSparkleSprites
+CreateConditionSparkleSprites: @ 0x081D2AB0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3212,7 +3212,7 @@ _081D2B2E:
 	adds r0, r7, #0
 	movs r1, #1
 	mov r2, r8
-	bl sub_081D29BC
+	bl InitConditionSparkles
 	pop {r3, r4, r5}
 	mov r8, r3
 	mov sb, r4
@@ -3220,10 +3220,10 @@ _081D2B2E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081D2AB0
+	thumb_func_end CreateConditionSparkleSprites
 
-	thumb_func_start sub_081D2B50
-sub_081D2B50: @ 0x081D2B50
+	thumb_func_start DestroyConditionSparkleSprites
+DestroyConditionSparkleSprites: @ 0x081D2B50
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r5, #0
@@ -3247,12 +3247,12 @@ _081D2B74:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081D2B50
+	thumb_func_end DestroyConditionSparkleSprites
 
-	thumb_func_start nullsub_79
-nullsub_79: @ 0x081D2B7C
+	thumb_func_start FreeConditionSparkles
+FreeConditionSparkles: @ 0x081D2B7C
 	push {lr}
-	bl sub_081D2B50
+	bl DestroyConditionSparkleSprites
 	movs r0, #0x68
 	bl FreeSpriteTilesByTag
 	movs r0, #0x68
@@ -3260,10 +3260,10 @@ nullsub_79: @ 0x081D2B7C
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end nullsub_79
+	thumb_func_end FreeConditionSparkles
 
-	thumb_func_start sub_081D2B94
-sub_081D2B94: @ 0x081D2B94
+	thumb_func_start SpriteCB_ConditionSparkle
+SpriteCB_ConditionSparkle: @ 0x081D2B94
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x30]
@@ -3288,7 +3288,7 @@ sub_081D2B94: @ 0x081D2B94
 	strb r0, [r2]
 _081D2BC2:
 	adds r0, r4, #0
-	bl sub_081D2944
+	bl SetConditionSparklePosition
 	adds r0, r4, #0
 	adds r0, #0x3f
 	ldrb r1, [r0]
@@ -3311,7 +3311,7 @@ _081D2BC2:
 	cmp r1, #9
 	bne _081D2C00
 	adds r0, r4, #0
-	bl sub_081D2C18
+	bl ShowAllConditionSparkles
 	ldr r0, _081D2BFC
 	b _081D2C0A
 	.align 2, 0
@@ -3331,10 +3331,10 @@ _081D2C0C:
 	bx r0
 	.align 2, 0
 _081D2C14: .4byte 0x08007141
-	thumb_func_end sub_081D2B94
+	thumb_func_end SpriteCB_ConditionSparkle
 
-	thumb_func_start sub_081D2C18
-sub_081D2C18: @ 0x081D2C18
+	thumb_func_start ShowAllConditionSparkles
+ShowAllConditionSparkles: @ 0x081D2C18
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldrh r0, [r6, #0x38]
@@ -3380,7 +3380,7 @@ _081D2C66:
 	bx r0
 	.align 2, 0
 _081D2C6C: .4byte 0x020205AC
-	thumb_func_end sub_081D2C18
+	thumb_func_end ShowAllConditionSparkles
 
 	thumb_func_start DrawLevelUpWindowPg1
 DrawLevelUpWindowPg1: @ 0x081D2C70

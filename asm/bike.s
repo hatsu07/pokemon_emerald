@@ -1307,11 +1307,11 @@ _0811A362:
 	b _0811A37C
 _0811A36A:
 	adds r0, r4, #0
-	bl sub_0808B2E4
+	bl PlayerWheelieInPlace
 	b _0811A37C
 _0811A372:
 	adds r0, r6, #0
-	bl sub_0808B320
+	bl PlayerWheelieMove
 	movs r0, #2
 	strb r0, [r7, #2]
 _0811A37C:
@@ -1379,11 +1379,11 @@ _0811A3F2:
 	b _0811A40C
 _0811A3FA:
 	adds r0, r4, #0
-	bl sub_0808B2E4
+	bl PlayerWheelieInPlace
 	b _0811A40C
 _0811A402:
 	adds r0, r6, #0
-	bl sub_0808B308
+	bl PlayerPopWheelieWhileMoving
 	movs r0, #2
 	strb r0, [r7, #2]
 _0811A40C:
@@ -1446,7 +1446,7 @@ _0811A46E:
 	b _0811A486
 _0811A480:
 	adds r0, r6, #0
-	bl sub_0808B338
+	bl PlayerEndWheelieWhileMoving
 _0811A486:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -2254,7 +2254,7 @@ Bike_HandleBumpySlopeJump: @ 0x0811A9D8
 	bl GetPlayerMovementDirection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_0808BB18
+	bl PlayerUseAcroBikeOnBumpySlope
 _0811AA20:
 	add sp, #4
 	pop {r4, r5}

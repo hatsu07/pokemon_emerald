@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x085AD1A8: battle_anim_effects_3.s: AnimMeteorMashStarStep, sub_0815B410; battle_anim_special.s: sub_08172DD0
+	@ pret/pokeemerald-jp direct xref for 0x085AD1A8: battle_anim_effects_3.s: AnimMeteorMashStarStep, AnimWishStar_Step; battle_anim_special.s: Task_ShinyStars
 	.globl sSpriteTemplate_085AD1A8
 	@ analyzed canonical ROM range 0x085AD1A8-0x085AD1BF
 sSpriteTemplate_085AD1A8: @ 0x085AD1A8
@@ -281,7 +281,7 @@ gBattleAnimEffects3Data_085AD554: @ 0x085AD554
 gBattleAnimEffects3Data_085AD574: @ 0x085AD574
 	@ analyzed canonical ROM range 0x085AD574-0x085AD58B
 sSpriteTemplate_085AD574: @ 0x085AD574
-	rodata_sprite_template 0x2803, 0x2803, gOamData_AffineOff_ObjNormal_8x8, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_0815DDF8
+	rodata_sprite_template 0x2803, 0x2803, gOamData_AffineOff_ObjNormal_8x8, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimFacadeSweatDrop
 	.globl gFacadeBlendColors
 gFacadeBlendColors: @ 0x085AD58C
 	.2byte 0x073C, 0x16BC, 0x225B, 0x2DDB
@@ -410,7 +410,7 @@ gBattleAnimEffects3Data_085AD684: @ 0x085AD684
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0x88
-	.4byte sub_08106A14 @ +0x8C
+	.4byte AnimParticleBurst @ +0x8C
 	.4byte 0x280A280A @ +0x90
 	.4byte gOamData_AffineOff_ObjNormal_64x64 @ +0x94
 	.4byte gDummySpriteAnimTable @ +0x98
@@ -424,7 +424,7 @@ gBattleAnimEffects3Data_085AD684: @ 0x085AD684
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0xB8
-	.4byte sub_0815FDB8 @ +0xBC
+	.4byte AnimUnusedItemBagSteal @ +0xBC
 	.4byte 0x00040000 @ +0xC0
 	.4byte 0x00040040 @ +0xC4
 	.4byte 0x0000FFFF @ +0xC8

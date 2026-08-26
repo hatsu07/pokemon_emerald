@@ -142,8 +142,8 @@ _080AFFEE:
 	bl IncrementGameStat
 	movs r0, #8
 	bl IncrementGameStat
-	bl sub_080EF7CC
-	bl sub_080B0B04
+	bl IncrementDailyWildBattles
+	bl TryUpdateGymLeaderRematchFromWild
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -176,8 +176,8 @@ BattleSetup_StartRoamerBattle: @ 0x080B0028
 	bl IncrementGameStat
 	movs r0, #8
 	bl IncrementGameStat
-	bl sub_080EF7CC
-	bl sub_080B0B04
+	bl IncrementDailyWildBattles
+	bl TryUpdateGymLeaderRematchFromWild
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -233,8 +233,8 @@ DoBattlePikeWildBattle: @ 0x080B00B0
 	bl IncrementGameStat
 	movs r0, #8
 	bl IncrementGameStat
-	bl sub_080EF7CC
-	bl sub_080B0B04
+	bl IncrementDailyWildBattles
+	bl TryUpdateGymLeaderRematchFromWild
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -255,13 +255,13 @@ DoTrainerBattle: @ 0x080B0100
 	bl IncrementGameStat
 	movs r0, #9
 	bl IncrementGameStat
-	bl sub_080B0B20
+	bl TryUpdateGymLeaderRematchFromTrainer
 	pop {r0}
 	bx r0
 	thumb_func_end DoTrainerBattle
 
-	thumb_func_start sub_080B0124
-sub_080B0124: @ 0x080B0124
+	thumb_func_start DoBattlePyramidTrainerHillBattle
+DoBattlePyramidTrainerHillBattle: @ 0x080B0124
 	push {lr}
 	bl InBattlePyramid
 	lsls r0, r0, #0x18
@@ -286,11 +286,11 @@ _080B0152:
 	bl IncrementGameStat
 	movs r0, #9
 	bl IncrementGameStat
-	bl sub_080B0B20
+	bl TryUpdateGymLeaderRematchFromTrainer
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080B0124
+	thumb_func_end DoBattlePyramidTrainerHillBattle
 
 	thumb_func_start StartWallyTutorialBattle
 StartWallyTutorialBattle: @ 0x080B0168
@@ -339,8 +339,8 @@ BattleSetup_StartScriptedWildBattle: @ 0x080B01A4
 	bl IncrementGameStat
 	movs r0, #8
 	bl IncrementGameStat
-	bl sub_080EF7CC
-	bl sub_080B0B04
+	bl IncrementDailyWildBattles
+	bl TryUpdateGymLeaderRematchFromWild
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -369,8 +369,8 @@ BattleSetup_StartLatiBattle: @ 0x080B01E8
 	bl IncrementGameStat
 	movs r0, #8
 	bl IncrementGameStat
-	bl sub_080EF7CC
-	bl sub_080B0B04
+	bl IncrementDailyWildBattles
+	bl TryUpdateGymLeaderRematchFromWild
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -481,8 +481,8 @@ _080B02FA:
 	bl IncrementGameStat
 	movs r0, #8
 	bl IncrementGameStat
-	bl sub_080EF7CC
-	bl sub_080B0B04
+	bl IncrementDailyWildBattles
+	bl TryUpdateGymLeaderRematchFromWild
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -523,8 +523,8 @@ _080B0356:
 	bl IncrementGameStat
 	movs r0, #8
 	bl IncrementGameStat
-	bl sub_080EF7CC
-	bl sub_080B0B04
+	bl IncrementDailyWildBattles
+	bl TryUpdateGymLeaderRematchFromWild
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -587,8 +587,8 @@ _080B03D2:
 	bl IncrementGameStat
 	movs r0, #8
 	bl IncrementGameStat
-	bl sub_080EF7CC
-	bl sub_080B0B04
+	bl IncrementDailyWildBattles
+	bl TryUpdateGymLeaderRematchFromWild
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -1479,8 +1479,8 @@ CB2_StartFirstBattle: @ 0x080B0A94
 	bl IncrementGameStat
 	movs r0, #8
 	bl IncrementGameStat
-	bl sub_080EF7CC
-	bl sub_080B0B04
+	bl IncrementDailyWildBattles
+	bl TryUpdateGymLeaderRematchFromWild
 _080B0ADC:
 	pop {r0}
 	bx r0
@@ -1503,8 +1503,8 @@ CB2_EndFirstBattle: @ 0x080B0AF0
 _080B0B00: .4byte 0x08085B35
 	thumb_func_end CB2_EndFirstBattle
 
-	thumb_func_start sub_080B0B04
-sub_080B0B04: @ 0x080B0B04
+	thumb_func_start TryUpdateGymLeaderRematchFromWild
+TryUpdateGymLeaderRematchFromWild: @ 0x080B0B04
 	push {lr}
 	movs r0, #8
 	bl GetGameStat
@@ -1517,10 +1517,10 @@ _080B0B1A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080B0B04
+	thumb_func_end TryUpdateGymLeaderRematchFromWild
 
-	thumb_func_start sub_080B0B20
-sub_080B0B20: @ 0x080B0B20
+	thumb_func_start TryUpdateGymLeaderRematchFromTrainer
+TryUpdateGymLeaderRematchFromTrainer: @ 0x080B0B20
 	push {lr}
 	movs r0, #9
 	bl GetGameStat
@@ -1533,7 +1533,7 @@ _080B0B36:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080B0B20
+	thumb_func_end TryUpdateGymLeaderRematchFromTrainer
 
 	thumb_func_start TrainerBattleLoadArg32
 TrainerBattleLoadArg32: @ 0x080B0B3C
@@ -2370,7 +2370,7 @@ _080B11A4:
 	cmp r0, #0
 	beq _080B11F4
 _080B11D4:
-	bl sub_080B0124
+	bl DoBattlePyramidTrainerHillBattle
 	b _080B11F8
 	.align 2, 0
 _080B11DC: .4byte 0x02038899
@@ -2978,8 +2978,8 @@ _080B1678:
 	.align 2, 0
 	thumb_func_end TrainerIdToRematchTableId
 
-	thumb_func_start sub_080B1680
-sub_080B1680: @ 0x080B1680
+	thumb_func_start IsRematchForbidden
+IsRematchForbidden: @ 0x080B1680
 	push {lr}
 	cmp r0, #0x48
 	ble _080B168A
@@ -3003,7 +3003,7 @@ _080B16A2:
 _080B16A4:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080B1680
+	thumb_func_end IsRematchForbidden
 
 	thumb_func_start SetRematchIdForTrainer
 SetRematchIdForTrainer: @ 0x080B16A8
@@ -3067,7 +3067,7 @@ _080B1706:
 	cmp r0, r8
 	bne _080B1760
 	adds r0, r5, #0
-	bl sub_080B1680
+	bl IsRematchForbidden
 	cmp r0, #0
 	bne _080B1760
 	ldr r0, _080B1778

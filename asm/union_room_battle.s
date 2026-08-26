@@ -564,7 +564,7 @@ _0801993A:
 	strb r0, [r5]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080975B4
+	bl SetVirtualObjectInvisibility
 	adds r6, #2
 	adds r7, #1
 	cmp r7, #4
@@ -624,7 +624,7 @@ _080199D4:
 	ldr r0, [sp]
 	ldr r1, [sp, #4]
 	movs r2, #0
-	bl sub_080884F8
+	bl MapGridSetMetatileImpassabilityAt
 	adds r4, #1
 	cmp r4, #4
 	ble _080199D4
@@ -675,7 +675,7 @@ sub_08019A28: @ 0x08019A28
 	subs r0, #0x38
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080975FC
+	bl IsVirtualObjectInvisible
 	pop {r1}
 	bx r1
 	thumb_func_end sub_08019A28
@@ -706,17 +706,17 @@ sub_08019A40: @ 0x08019A40
 	lsrs r4, r4, #0x18
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080975B4
+	bl SetVirtualObjectInvisibility
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08097634
+	bl SetVirtualObjectSpriteAnim
 _08019A7E:
 	adds r0, r7, #0
 	subs r0, #0x38
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	mov r1, r8
-	bl sub_08097524
+	bl SetVirtualObjectGraphics
 	adds r0, r6, #0
 	adds r1, r5, #0
 	mov r2, sb
@@ -735,7 +735,7 @@ _08019A7E:
 	ldr r0, [sp]
 	ldr r1, [sp, #4]
 	movs r2, #1
-	bl sub_080884F8
+	bl MapGridSetMetatileImpassabilityAt
 	add sp, #8
 	pop {r3, r4}
 	mov r8, r3
@@ -758,7 +758,7 @@ sub_08019AC8: @ 0x08019AC8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #2
-	bl sub_08097634
+	bl SetVirtualObjectSpriteAnim
 	add r3, sp, #4
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -767,7 +767,7 @@ sub_08019AC8: @ 0x08019AC8
 	ldr r0, [sp]
 	ldr r1, [sp, #4]
 	movs r2, #0
-	bl sub_080884F8
+	bl MapGridSetMetatileImpassabilityAt
 	add sp, #8
 	pop {r4, r5}
 	pop {r0}
@@ -800,7 +800,7 @@ sub_08019B00: @ 0x08019B00
 	subs r0, #0x38
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080975FC
+	bl IsVirtualObjectInvisible
 	mov sl, r6
 	mov sb, r4
 	adds r6, r5, #0
@@ -1158,7 +1158,7 @@ _08019DD6:
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	adds r0, r4, #0
-	bl sub_080975FC
+	bl IsVirtualObjectInvisible
 	cmp r0, #0
 	bne _08019E2A
 	adds r0, r4, #0
@@ -1218,7 +1218,7 @@ sub_08019E68: @ 0x08019E68
 	adds r0, r0, r4
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080974E8
+	bl TurnVirtualObject
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -2115,7 +2115,7 @@ _0801A59A:
 sub_0801A5A8: @ 0x0801A5A8
 	push {r4, r5, r6, r7, lr}
 	movs r0, #0xa
-	bl sub_08013D18
+	bl StartUnionRoomBattle
 	movs r4, #0
 	movs r7, #0x64
 	ldr r6, _0801A628
@@ -2431,7 +2431,7 @@ _0801A860:
 	movs r1, #1
 	movs r2, #0xd0
 	bl LoadUserWindowBorderGfx_
-	bl sub_08197680
+	bl Menu_LoadStdPal
 	ldr r0, _0801A8C8
 	bl SetVBlankCallback
 	ldr r1, _0801A8CC

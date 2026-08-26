@@ -1040,7 +1040,7 @@ _080E5362:
 	beq _080E53AC
 	lsls r0, r5, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080DD94C
+	bl IsContestantAllowedToCombo
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080E53AC

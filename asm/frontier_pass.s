@@ -663,11 +663,11 @@ _080C4F20:
 	movs r1, #0xf0
 	movs r2, #0x20
 	bl LoadPalette
-	bl sub_080C5B88
+	bl DrawFrontierPassBg
 	ldr r1, [r5]
 	ldrb r0, [r1, #0xc]
 	ldrb r1, [r1, #0xd]
-	bl sub_080C59F0
+	bl UpdateAreaHighlight
 	ldr r5, [r5]
 	ldrb r0, [r5, #0xe]
 	movs r1, #0xe
@@ -1346,7 +1346,7 @@ _080C5484:
 	ldr r1, [r4]
 	ldrb r0, [r1, #0xc]
 	ldrb r1, [r1, #0xd]
-	bl sub_080C59F0
+	bl UpdateAreaHighlight
 _080C54C6:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -1396,7 +1396,7 @@ _080C5510:
 	bne _080C5548
 	movs r0, #1
 	movs r1, #0
-	bl sub_080C5844
+	bl ShowHideZoomingArea
 	movs r1, #0x80
 	lsls r1, r1, #1
 	adds r0, r1, #0
@@ -1546,7 +1546,7 @@ _080C565C: .4byte 0x080C5231
 _080C5660:
 	movs r0, #0
 	movs r1, #0
-	bl sub_080C5844
+	bl ShowHideZoomingArea
 	ldr r2, [r7]
 	ldrb r1, [r2, #0xe]
 	movs r0, #0xf
@@ -1774,8 +1774,8 @@ _080C583C: .4byte gFrontierPassTextColors_Map
 _080C5840: .4byte gFrontierPassAreaDescriptions
 	thumb_func_end PrintAreaDescription
 
-	thumb_func_start sub_080C5844
-sub_080C5844: @ 0x080C5844
+	thumb_func_start ShowHideZoomingArea
+ShowHideZoomingArea: @ 0x080C5844
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1981,10 +1981,10 @@ _080C59DA:
 	.align 2, 0
 _080C59E8: .4byte gFrontierPassBgAffineCoords
 _080C59EC: .4byte 0x0203998C
-	thumb_func_end sub_080C5844
+	thumb_func_end ShowHideZoomingArea
 
-	thumb_func_start sub_080C59F0
-sub_080C59F0: @ 0x080C59F0
+	thumb_func_start UpdateAreaHighlight
+UpdateAreaHighlight: @ 0x080C59F0
 	push {r4, r5, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -2190,10 +2190,10 @@ _080C5B80:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080C59F0
+	thumb_func_end UpdateAreaHighlight
 
-	thumb_func_start sub_080C5B88
-sub_080C5B88: @ 0x080C5B88
+	thumb_func_start DrawFrontierPassBg
+DrawFrontierPassBg: @ 0x080C5B88
 	push {r4, lr}
 	ldr r1, _080C5BC0
 	movs r0, #1
@@ -2204,13 +2204,13 @@ sub_080C5B88: @ 0x080C5B88
 	ldr r1, [r4]
 	ldrb r0, [r1, #0xc]
 	ldrb r1, [r1, #0xd]
-	bl sub_080C59F0
+	bl UpdateAreaHighlight
 	ldr r0, [r4]
 	ldrb r1, [r0, #0xe]
 	lsls r1, r1, #0x1c
 	lsrs r1, r1, #0x1d
 	movs r0, #1
-	bl sub_080C5844
+	bl ShowHideZoomingArea
 	bl ShowAndPrintWindows
 	movs r0, #1
 	bl CopyBgTilemapBufferToVram
@@ -2220,7 +2220,7 @@ sub_080C5B88: @ 0x080C5B88
 	.align 2, 0
 _080C5BC0: .4byte gFrontierPassBg_Tilemap
 _080C5BC4: .4byte 0x0203998C
-	thumb_func_end sub_080C5B88
+	thumb_func_end DrawFrontierPassBg
 
 	thumb_func_start LoadCursorAndSymbolSprites
 LoadCursorAndSymbolSprites: @ 0x080C5BC8

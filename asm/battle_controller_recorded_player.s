@@ -114,7 +114,7 @@ sub_0818971C: @ 0x0818971C
 	cmp r1, r0
 	bne _0818976C
 	movs r0, #0
-	bl sub_0805DBFC
+	bl BattleGfxSfxDummy3
 	ldrb r0, [r4]
 	adds r0, r0, r5
 	ldrb r1, [r0]
@@ -541,7 +541,7 @@ sub_08189A6C: @ 0x08189A6C
 	ldr r0, _08189C54
 	adds r1, r1, r0
 	adds r0, r2, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _08189AB8:
 	ldr r2, [r5]
 	ldrb r1, [r4]
@@ -566,7 +566,7 @@ _08189AB8:
 	ldr r0, _08189C54
 	adds r1, r1, r0
 	adds r0, r3, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _08189AEA:
 	ldr r3, _08189C4C
 	ldr r0, [r3]
@@ -632,7 +632,7 @@ _08189AEA:
 	mov r1, sb
 	ldrb r0, [r1]
 	eors r0, r7
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	mov r1, sb
 	ldrb r0, [r1]
 	eors r0, r7
@@ -656,7 +656,7 @@ _08189B80:
 	movs r2, #0
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r4]
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r4]
 	adds r0, r0, r5
 	ldrb r0, [r0]
@@ -1005,7 +1005,7 @@ sub_08189E40: @ 0x08189E40
 	bl GetMonData
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_0805DB50
+	bl BattleGfxSfxDummy2
 	ldrb r0, [r4]
 	adds r0, r0, r5
 	ldrb r1, [r0]
@@ -1350,7 +1350,7 @@ sub_0818A0A8: @ 0x0818A0A8
 	movs r2, #0
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r7]
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r7]
 	adds r0, r0, r4
 	ldrb r0, [r0]
@@ -1406,7 +1406,7 @@ sub_0818A19C: @ 0x0818A19C
 	ldr r0, _0818A228
 	adds r1, r1, r0
 	adds r0, r2, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _0818A1CE:
 	ldr r5, _0818A22C
 	ldr r0, _0818A230
@@ -5097,7 +5097,7 @@ _0818C07C:
 	cmp r0, #0
 	bne _0818C158
 	movs r0, #0
-	bl sub_0805E7B8
+	bl SetBattlerSpriteAffineMode
 	adds r0, r4, #0
 	bl DoMoveAnim
 	ldr r0, [r7]
@@ -5119,7 +5119,7 @@ _0818C0A6:
 	cmp r0, #0
 	bne _0818C158
 	movs r0, #1
-	bl sub_0805E7B8
+	bl SetBattlerSpriteAffineMode
 	ldr r0, [r7]
 	ldrb r2, [r6]
 	ldr r1, [r0]

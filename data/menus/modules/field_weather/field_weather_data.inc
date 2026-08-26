@@ -2073,7 +2073,7 @@ gWeatherGammaShiftPlane5: @ 0x08524DE8
 	.2byte 0x7FD2, 0x7FD4, 0x7FF6, 0x7FF8, 0x7FFB, 0x7FFD, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF
 	.2byte 0x7FE9, 0x7FEB, 0x7FED, 0x7FEF, 0x7FF2, 0x7FF4, 0x7FF6, 0x7FF8, 0x7FFB, 0x7FFD, 0x7FFF, 0x7FFF
 	.2byte 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF
-	@ pret/pokeemerald-jp direct xref for 0x08526DE8: cable_car.s: CableCarMainCallback_Setup, CleanupCableCar, sub_081503C0, sub_08150640; field_weather_effect.s: Ash_Finish, Ash_InitAll, Ash_InitVars, Ash_Main, Bubbles_InitAll (+69 more)
+	@ pret/pokeemerald-jp direct xref for 0x08526DE8: cable_car.s: CableCarMainCallback_Setup, CleanupCableCar, Task_CableCar, Task_AnimateBgGoingDown; field_weather_effect.s: Ash_Finish, Ash_InitAll, Ash_InitVars, Ash_Main, Bubbles_InitAll (+69 more)
 	.globl gWeatherPtr
 gWeatherPtr: @ 0x08526DE8
 	@ const pointer used by field weather/effects and cable car code.

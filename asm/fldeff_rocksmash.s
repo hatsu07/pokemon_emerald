@@ -111,7 +111,7 @@ _0813554C: .4byte 0x02036FB8
 _08135550: .4byte 0x03005B60
 _08135554: .4byte 0x081355CD
 _08135558:
-	bl sub_0808BA78
+	bl SetPlayerAvatarFieldMove
 	adds r0, r4, #0
 	movs r1, #0x39
 	bl EventObjectSetHeldMovement
@@ -132,8 +132,8 @@ _08135578: .4byte 0x03005B60
 _0813557C: .4byte 0x08135581
 	thumb_func_end task08_080C9820
 
-	thumb_func_start sub_08135580
-sub_08135580: @ 0x08135580
+	thumb_func_start Task_DoFieldMove_ShowMonAfterPose
+Task_DoFieldMove_ShowMonAfterPose: @ 0x08135580
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -167,10 +167,10 @@ _081355BC: .4byte 0x02037230
 _081355C0: .4byte 0x02036FF0
 _081355C4: .4byte 0x03005B60
 _081355C8: .4byte 0x081355CD
-	thumb_func_end sub_08135580
+	thumb_func_end Task_DoFieldMove_ShowMonAfterPose
 
-	thumb_func_start sub_081355CC
-sub_081355CC: @ 0x081355CC
+	thumb_func_start Task_DoFieldMove_WaitForMon
+Task_DoFieldMove_WaitForMon: @ 0x081355CC
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -246,10 +246,10 @@ _08135660: .4byte 0x02036FF0
 _08135664: .4byte 0x020205AC
 _08135668: .4byte 0x03005B60
 _0813566C: .4byte 0x08135671
-	thumb_func_end sub_081355CC
+	thumb_func_end Task_DoFieldMove_WaitForMon
 
-	thumb_func_start sub_08135670
-sub_08135670: @ 0x08135670
+	thumb_func_start Task_DoFieldMove_RunFunc
+Task_DoFieldMove_RunFunc: @ 0x08135670
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -275,7 +275,7 @@ sub_08135670: @ 0x08135670
 	.align 2, 0
 _081356A0: .4byte 0x03005B60
 _081356A4: .4byte 0x02037230
-	thumb_func_end sub_08135670
+	thumb_func_end Task_DoFieldMove_RunFunc
 
 	thumb_func_start SetUpFieldMove_RockSmash
 SetUpFieldMove_RockSmash: @ 0x081356A8
@@ -330,8 +330,8 @@ _08135710: .4byte 0x0203CBB8
 _08135714: .4byte 0x08135719
 	thumb_func_end SetUpFieldMove_RockSmash
 
-	thumb_func_start sub_08135718
-sub_08135718: @ 0x08135718
+	thumb_func_start FieldCallback_RockSmash
+FieldCallback_RockSmash: @ 0x08135718
 	push {lr}
 	bl GetCursorSelectionMonId
 	ldr r1, _08135730
@@ -345,7 +345,7 @@ sub_08135718: @ 0x08135718
 	.align 2, 0
 _08135730: .4byte 0x020388A8
 _08135734: .4byte 0x082566C6
-	thumb_func_end sub_08135718
+	thumb_func_end FieldCallback_RockSmash
 
 	thumb_func_start FldEff_UseRockSmash
 FldEff_UseRockSmash: @ 0x08135738

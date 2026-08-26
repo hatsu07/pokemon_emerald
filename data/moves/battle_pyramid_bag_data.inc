@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x08D9B13C: battle_pyramid_bag.s: sub_081C4A40
+	@ pret/pokeemerald-jp direct xref for 0x08D9B13C: battle_pyramid_bag.s: LoadPyramidBagGfx
 .globl gBattlePyramidBagInterface_Pal
 gBattlePyramidBagInterface_Pal: @ 0x08D9B13C
 	@ confirmed GBA LZ77 stream: compressed=0x28, decompressed=0x20

@@ -76,7 +76,7 @@ Task_Truck1: @ 0x080FB968
 	str r0, [sp]
 	movs r0, #1
 	movs r3, #3
-	bl sub_0808E19C
+	bl SetObjectEventSpritePosByLocalIdAndMap
 	movs r3, #0
 	ldrsh r0, [r5, r3]
 	bl GetTruckBoxMovement
@@ -90,7 +90,7 @@ Task_Truck1: @ 0x080FB968
 	str r0, [sp]
 	movs r0, #2
 	movs r3, #0
-	bl sub_0808E19C
+	bl SetObjectEventSpritePosByLocalIdAndMap
 	movs r1, #0
 	ldrsh r0, [r5, r1]
 	bl GetTruckBoxMovement
@@ -104,7 +104,7 @@ Task_Truck1: @ 0x080FB968
 	asrs r0, r0, #0x10
 	str r0, [sp]
 	movs r0, #3
-	bl sub_0808E19C
+	bl SetObjectEventSpritePosByLocalIdAndMap
 	ldrh r0, [r5]
 	adds r0, #1
 	strh r0, [r5]
@@ -220,7 +220,7 @@ _080FBA7C:
 	asrs r0, r0, #0x10
 	str r0, [sp]
 	movs r0, #1
-	bl sub_0808E19C
+	bl SetObjectEventSpritePosByLocalIdAndMap
 	movs r1, #4
 	ldrsh r0, [r7, r1]
 	bl GetTruckBoxMovement
@@ -236,7 +236,7 @@ _080FBA7C:
 	asrs r0, r0, #0x10
 	str r0, [sp]
 	movs r0, #2
-	bl sub_0808E19C
+	bl SetObjectEventSpritePosByLocalIdAndMap
 	movs r1, #4
 	ldrsh r0, [r7, r1]
 	bl GetTruckBoxMovement
@@ -253,7 +253,7 @@ _080FBA7C:
 	asrs r0, r0, #0x10
 	str r0, [sp]
 	movs r0, #3
-	bl sub_0808E19C
+	bl SetObjectEventSpritePosByLocalIdAndMap
 _080FBB18:
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -321,7 +321,7 @@ _080FBB74:
 	movs r0, #3
 	str r0, [sp]
 	movs r0, #1
-	bl sub_0808E19C
+	bl SetObjectEventSpritePosByLocalIdAndMap
 	ldr r0, [r5]
 	ldrb r1, [r0, #5]
 	ldrb r2, [r0, #4]
@@ -330,7 +330,7 @@ _080FBB74:
 	subs r4, #3
 	str r4, [sp]
 	movs r0, #2
-	bl sub_0808E19C
+	bl SetObjectEventSpritePosByLocalIdAndMap
 	ldr r0, [r5]
 	ldrb r1, [r0, #5]
 	ldrb r2, [r0, #4]
@@ -339,7 +339,7 @@ _080FBB74:
 	str r3, [sp]
 	movs r0, #3
 	adds r3, r4, #0
-	bl sub_0808E19C
+	bl SetObjectEventSpritePosByLocalIdAndMap
 _080FBBC8:
 	add sp, #4
 	pop {r3}
@@ -584,7 +584,7 @@ EndTruckSequence: @ 0x080FBDB0
 	str r0, [sp]
 	movs r0, #1
 	movs r3, #3
-	bl sub_0808E19C
+	bl SetObjectEventSpritePosByLocalIdAndMap
 	ldr r0, [r4]
 	ldrb r1, [r0, #5]
 	ldrb r2, [r0, #4]
@@ -593,14 +593,14 @@ EndTruckSequence: @ 0x080FBDB0
 	str r5, [sp]
 	movs r0, #2
 	movs r3, #0
-	bl sub_0808E19C
+	bl SetObjectEventSpritePosByLocalIdAndMap
 	ldr r0, [r4]
 	ldrb r1, [r0, #5]
 	ldrb r2, [r0, #4]
 	str r6, [sp]
 	movs r0, #3
 	adds r3, r5, #0
-	bl sub_0808E19C
+	bl SetObjectEventSpritePosByLocalIdAndMap
 _080FBDFA:
 	add sp, #4
 	pop {r4, r5, r6}
@@ -611,8 +611,8 @@ _080FBE04: .4byte 0x080FBBDD
 _080FBE08: .4byte 0x03005AEC
 	thumb_func_end EndTruckSequence
 
-	thumb_func_start sub_080FBE0C
-sub_080FBE0C: @ 0x080FBE0C
+	thumb_func_start TrySetPortholeWarpDestination
+TrySetPortholeWarpDestination: @ 0x080FBE0C
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	mov r4, sp
@@ -651,7 +651,7 @@ _080FBE50:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080FBE0C
+	thumb_func_end TrySetPortholeWarpDestination
 
 	thumb_func_start Task_HandlePorthole
 Task_HandlePorthole: @ 0x080FBE58
@@ -893,8 +893,8 @@ sub_080FC014: @ 0x080FC014
 	rsbs r3, r3, #0
 	movs r0, #0
 	bl SetDynamicWarp
-	bl sub_080FBE0C
-	bl sub_080AF1B4
+	bl TrySetPortholeWarpDestination
+	bl DoPortholeWarp
 	pop {r0}
 	bx r0
 	.align 2, 0

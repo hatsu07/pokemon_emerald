@@ -324,7 +324,7 @@ gRayquazaSceneSpritePal_TakesFlight_Smoke: @ 0x085FBD94
 	rodata_sprite_palette gPriorityARayTakesFlightSmokePal, 0x775B
 	.globl gRayquazaSceneSpriteTemplate_TakesFlight_Smoke
 gRayquazaSceneSpriteTemplate_TakesFlight_Smoke: @ 0x085FBD9C
-	rodata_sprite_template 0x775B, 0x775B, gRayquazaSceneOam_32x16, gRayquazaSceneAnims_TakesFlight_Smoke, 0, gRayquazaSceneAffineAnims_TakesFlight_Smoke, sub_081D7B9C
+	rodata_sprite_template 0x775B, 0x775B, gRayquazaSceneOam_32x16, gRayquazaSceneAnims_TakesFlight_Smoke, 0, gRayquazaSceneAffineAnims_TakesFlight_Smoke, SpriteCB_TakesFlight_Smoke
 	.globl gRayquazaSceneTakesFlight_SmokeCoords
 gRayquazaSceneTakesFlight_SmokeCoords: @ 0x085FBDB4
 	.byte -1, 5

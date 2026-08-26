@@ -160,7 +160,7 @@ gFieldSpecialsData_08592686: @ 0x08592686
 	.4byte BattleFrontier_Lounge2_Text_PyramidKingIsThere
 	.4byte BattleFrontier_Lounge2_Text_PyramidKingSilverMons
 	.4byte BattleFrontier_Lounge2_Text_PyramidKingGoldMons
-	@ pret/pokeemerald-jp direct xref for 0x08592724: field_specials.s: sub_08139F5C
+	@ pret/pokeemerald-jp direct xref for 0x08592724: field_specials.s: ShowFrontierManiacMessage
 	.globl gFieldSpecialsData_08592724
 gFieldSpecialsData_08592724: @ 0x08592724
 	@ analyzed canonical ROM range 0x08592724-0x08592737
@@ -176,7 +176,7 @@ gFieldSpecialsData_08592738: @ 0x08592738
 	@ ANALYSIS: U16_TABLE size=0x14 entries=10
 	.2byte 0x0007, 0x000E, 0x0015, 0x001C, 0x0023, 0x0031, 0x003F, 0x004D
 	.2byte 0x005B, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x0859274C: field_specials.s: sub_0813A318, sub_0813AE0C
+	@ pret/pokeemerald-jp direct xref for 0x0859274C: field_specials.s: sub_0813A318, ScrollableMultichoice_RedrawPersistentMenu
 	.globl gFieldSpecialsData_0859274C
 gFieldSpecialsData_0859274C: @ 0x0859274C
 	@ analyzed canonical ROM range 0x0859274C-0x08592A8B
@@ -320,14 +320,14 @@ gFieldSpecialsData_0859274C: @ 0x0859274C
 	.4byte gText_Exit @ +0x318
 	@ ANALYSIS: ZERO_PADDING size=0x24
 	.space 0x24, 0
-	@ pret/pokeemerald-jp direct xref for 0x08592A8C: field_specials.s: sub_0813A69C
+	@ pret/pokeemerald-jp direct xref for 0x08592A8C: field_specials.s: ScrollableMultichoice_UpdateScrollArrows
 	.globl gFieldSpecialsData_08592A8C
 gFieldSpecialsData_08592A8C: @ 0x08592A8C
 	@ analyzed canonical ROM range 0x08592A8C-0x08592A9B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0002, 0x0300, 0x0000, 0x0000, 0x0000, 0x07D0, 0x0064, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x08592A9C: field_specials.s: sub_0813A7C0
+	@ pret/pokeemerald-jp direct xref for 0x08592A9C: field_specials.s: ShowNatureGirlMessage
 	.globl gFieldSpecialsData_08592A9C
 gFieldSpecialsData_08592A9C: @ 0x08592A9C
 	@ confirmed contiguous ROM pointer table: 25 entries from this address
@@ -479,7 +479,7 @@ gBattleFrontierExchangeServiceHeldItemTextTable: @ 0x08592C2C
 	.4byte BattleFrontier_ExchangeServiceCorner_Text_FocusBandDescription
 	.4byte BattleFrontier_ExchangeServiceCorner_Text_ScopeLensDescription
 	.4byte gText_Exit
-	@ pret/pokeemerald-jp direct xref for 0x08592C54: field_specials.s: sub_0813ACC8, sub_0813AEEC
+	@ pret/pokeemerald-jp direct xref for 0x08592C54: field_specials.s: sub_0813ACC8, GetBattleFrontierTutorMoveIndex
 	.globl gFieldSpecialsData_08592C54
 gFieldSpecialsData_08592C54: @ 0x08592C54
 	@ analyzed canonical ROM range 0x08592C54-0x08592C67
@@ -487,7 +487,7 @@ gFieldSpecialsData_08592C54: @ 0x08592C54
 	@ ANALYSIS: U16_TABLE size=0x14 entries=10
 	.2byte 0x0087, 0x0045, 0x008A, 0x0005, 0x0019, 0x0022, 0x009D, 0x0044
 	.2byte 0x0056, 0x000E
-	@ pret/pokeemerald-jp direct xref for 0x08592C68: field_specials.s: sub_0813ACC8, sub_0813AEEC
+	@ pret/pokeemerald-jp direct xref for 0x08592C68: field_specials.s: sub_0813ACC8, GetBattleFrontierTutorMoveIndex
 	.globl gFieldSpecialsData_08592C68
 gFieldSpecialsData_08592C68: @ 0x08592C68
 	@ analyzed canonical ROM range 0x08592C68-0x08592C7B
@@ -524,7 +524,7 @@ gFieldSpecialsData_08592C7C: @ 0x08592C7C
 	.4byte gText_Rom_23A1F5
 	.4byte gText_Rom_23A210
 	.4byte gText_Exit
-	@ pret/pokeemerald-jp direct xref for 0x08592CDC: field_specials.s: ChangeDeoxysRockLevel, sub_0813B208
+	@ pret/pokeemerald-jp direct xref for 0x08592CDC: field_specials.s: ChangeDeoxysRockLevel, SetDeoxysRockPalette
 	.globl gFieldSpecialsData_08592CDC
 gFieldSpecialsData_08592CDC: @ 0x08592CDC
 	@ analyzed canonical ROM range 0x08592CDC-0x08592E3B
@@ -581,7 +581,7 @@ gFieldSpecialsData_08592E6C: @ 0x08592E6C
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x1D1D, 0x1E1E, 0x1F1F, 0x2121, 0x1414, 0x2828, 0x2A2A, 0x2C2C
-	@ pret/pokeemerald-jp direct xref for 0x08592E7C: field_specials.s: sub_0813B4C8
+	@ pret/pokeemerald-jp direct xref for 0x08592E7C: field_specials.s: GetMartEmployeeObjectEventId
 	.globl gFieldSpecialsData_08592E7C
 gFieldSpecialsData_08592E7C: @ 0x08592E7C
 	@ analyzed canonical ROM range 0x08592E7C-0x08592E9F
@@ -599,21 +599,21 @@ gFieldSpecialsData_08592EA0: @ 0x08592EA0
 	.2byte 0x0202, 0x0301, 0x0405, 0x0504, 0x0604, 0x0700, 0x0804, 0x090B
 	.2byte 0x0A05, 0x0B05, 0x0C02, 0x0D06, 0x0E03, 0x0F02, 0x100C, 0x100A
 	.2byte 0x1A35, 0x1918, 0x1919, 0x191A, 0x191B, 0xFFFF
-	@ pret/pokeemerald-jp direct xref for 0x08592ECC: field_specials.s: sub_0813BB14
+	@ pret/pokeemerald-jp direct xref for 0x08592ECC: field_specials.s: TryGainNewFanFromCounter
 	.globl gFieldSpecialsData_08592ECC
 gFieldSpecialsData_08592ECC: @ 0x08592ECC
 	@ analyzed canonical ROM range 0x08592ECC-0x08592ECF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x02, 0x01, 0x02, 0x01
-	@ pret/pokeemerald-jp direct xref for 0x08592ED0: field_specials.s: sub_0813BBAC
+	@ pret/pokeemerald-jp direct xref for 0x08592ED0: field_specials.s: PlayerGainRandomTrainerFan
 	.globl gFieldSpecialsData_08592ED0
 gFieldSpecialsData_08592ED0: @ 0x08592ED0
 	@ analyzed canonical ROM range 0x08592ED0-0x08592ED7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0908, 0x0B0A, 0x0D0C, 0x0F0E
-	@ pret/pokeemerald-jp direct xref for 0x08592ED8: field_specials.s: sub_0813BC38
+	@ pret/pokeemerald-jp direct xref for 0x08592ED8: field_specials.s: PlayerLoseRandomTrainerFan
 	.globl gFieldSpecialsData_08592ED8
 gFieldSpecialsData_08592ED8: @ 0x08592ED8
 	@ analyzed canonical ROM range 0x08592ED8-0x08592EDF

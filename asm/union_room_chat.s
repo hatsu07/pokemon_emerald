@@ -769,7 +769,7 @@ _0801E1BA:
 	.align 2, 0
 _0801E1CC: .4byte 0x02022938
 _0801E1D0:
-	bl sub_0800FFB0
+	bl Rfu_StopPartnerSearch
 	ldr r4, _0801E1F4
 	ldr r0, [r4]
 	movs r1, #0xc8
@@ -2320,7 +2320,7 @@ sub_0801ED8C: @ 0x0801ED8C
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x13]
 	strb r0, [r4, #9]
-	bl sub_08011540
+	bl RfuSetNormalDisconnectMode
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -2966,7 +2966,7 @@ _0801F258:
 	lsrs r0, r0, #0x18
 	cmp r0, #2
 	bne _0801F284
-	bl sub_0800FFB0
+	bl Rfu_StopPartnerSearch
 	ldr r1, [r6]
 	movs r0, #1
 	b _0801F2AA
@@ -3011,7 +3011,7 @@ _0801F2B8:
 	cmp r0, #0
 	bne _0801F2D0
 	ldrb r0, [r1, #0xd]
-	bl sub_08010BA8
+	bl SetUnionRoomChatPlayerData
 _0801F2D0:
 	movs r0, #1
 _0801F2D2:
@@ -4355,7 +4355,7 @@ sub_0801FBEC: @ 0x0801FBEC
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 _0801FCB8:
 	add sp, #0x14
 	pop {r3}
@@ -4920,7 +4920,7 @@ sub_080200D8: @ 0x080200D8
 	movs r1, #1
 	movs r2, #0xd
 	movs r3, #6
-	bl sub_08198964
+	bl PrintMenuActionTextsAtTop
 	bl sub_0801EEB0
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4933,7 +4933,7 @@ sub_080200D8: @ 0x080200D8
 	movs r1, #1
 	movs r2, #0
 	movs r3, #0
-	bl sub_081984B0
+	bl InitMenuNormal
 	movs r0, #3
 	bl PutWindowTilemap
 	add sp, #0xc

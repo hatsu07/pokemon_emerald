@@ -1807,7 +1807,7 @@ TryStartWarpEventScript: @ 0x0809C574
 	cmp r0, #1
 	bne _0809C5D0
 	adds r0, r4, #0
-	bl sub_080AF108
+	bl DoEscalatorWarp
 	movs r0, #1
 	b _0809C664
 	.align 2, 0
@@ -1819,7 +1819,7 @@ _0809C5D0:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	bne _0809C5E6
-	bl sub_080AF124
+	bl DoLavaridgeGymB1FWarp
 	movs r0, #1
 	b _0809C664
 _0809C5E6:
@@ -1829,7 +1829,7 @@ _0809C5E6:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	bne _0809C5FC
-	bl sub_080AF134
+	bl DoLavaridgeGym1FWarp
 	movs r0, #1
 	b _0809C664
 _0809C5FC:
@@ -1839,7 +1839,7 @@ _0809C5FC:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	bne _0809C612
-	bl sub_080AF144
+	bl DoTeleportTileWarp
 	movs r0, #1
 	b _0809C664
 _0809C612:
@@ -1849,7 +1849,7 @@ _0809C612:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	bne _0809C628
-	bl sub_080AFB64
+	bl DoSpinExitWarp
 	movs r0, #1
 	b _0809C664
 _0809C628:
@@ -1872,7 +1872,7 @@ _0809C644:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	bne _0809C65A
-	bl sub_080AF178
+	bl DoMossdeepGymWarp
 	movs r0, #1
 	b _0809C664
 _0809C65A:
@@ -2065,7 +2065,7 @@ SetupWarp: @ 0x0809C788
 	.align 2, 0
 _0809C7BC: .4byte 0x02036FB8
 _0809C7C0:
-	bl sub_081D5ABC
+	bl SetWarpDestinationTrainerHill4F
 	adds r5, r0, #0
 	b _0809C7E6
 _0809C7C8:
@@ -2073,7 +2073,7 @@ _0809C7C8:
 	bne _0809C7D8
 	lsls r4, r4, #0x18
 	lsrs r0, r4, #0x18
-	bl sub_081D5AD0
+	bl SetWarpDestinationTrainerHillFinalFloor
 	adds r5, r0, #0
 	b _0809C7E6
 _0809C7D8:

@@ -53,14 +53,14 @@ sPointerTable_084E8C2C:
 	.4byte StartMenuBattlePyramidRetireCallback @ +0x5C
 	.4byte gText_Rom_4E8B61 @ +0x60
 	.4byte StartMenuBattlePyramidBagCallback @ +0x64
-	@ pret/pokeemerald-jp direct xref for 0x084E8C94: start_menu.s: sub_0809FCBC
+	@ pret/pokeemerald-jp direct xref for 0x084E8C94: start_menu.s: InitSaveWindowAfterLinkBattle
 	.globl gStartMenuData_084E8C94
 gStartMenuData_084E8C94: @ 0x084E8C94
 	@ analyzed canonical ROM range 0x084E8C94-0x084E8C97
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0xF8, 0x01, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x084E8C98: start_menu.s: sub_0809FCBC
+	@ pret/pokeemerald-jp direct xref for 0x084E8C98: start_menu.s: InitSaveWindowAfterLinkBattle
 	.globl gStartMenuData_084E8C98
 gStartMenuData_084E8C98: @ 0x084E8C98
 	@ analyzed canonical ROM range 0x084E8C98-0x084E8CA7

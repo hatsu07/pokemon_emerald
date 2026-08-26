@@ -270,8 +270,8 @@ _0801ACAA:
 	thumb_func_start DestroyWonderCard
 DestroyWonderCard: @ 0x0801ACB0
 	push {lr}
-	bl sub_0801ADF0
-	bl sub_0801AE28
+	bl ClearSavedWonderCard
+	bl ClearSavedWonderCardMetadata
 	bl sub_0801B524
 	bl ClearRamScript
 	bl ClearMysteryGiftFlags
@@ -434,8 +434,8 @@ _0801ADEA:
 	.align 2, 0
 	thumb_func_end WonderCard_Test_Unk_08_6
 
-	thumb_func_start sub_0801ADF0
-sub_0801ADF0: @ 0x0801ADF0
+	thumb_func_start ClearSavedWonderCard
+ClearSavedWonderCard: @ 0x0801ADF0
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r5, #0
@@ -460,10 +460,10 @@ _0801AE18: .4byte 0x03005AEC
 _0801AE1C: .4byte 0x00003314
 _0801AE20: .4byte 0x05000029
 _0801AE24: .4byte 0x00003310
-	thumb_func_end sub_0801ADF0
+	thumb_func_end ClearSavedWonderCard
 
-	thumb_func_start sub_0801AE28
-sub_0801AE28: @ 0x0801AE28
+	thumb_func_start ClearSavedWonderCardMetadata
+ClearSavedWonderCardMetadata: @ 0x0801AE28
 	push {r4, lr}
 	sub sp, #4
 	movs r4, #0
@@ -486,7 +486,7 @@ sub_0801AE28: @ 0x0801AE28
 _0801AE50: .4byte 0x05000009
 _0801AE54: .4byte 0x03005AEC
 _0801AE58: .4byte 0x000033B8
-	thumb_func_end sub_0801AE28
+	thumb_func_end ClearSavedWonderCardMetadata
 
 	thumb_func_start GetWonderCardFlagID
 GetWonderCardFlagID: @ 0x0801AE5C
@@ -582,8 +582,8 @@ _0801AEF2:
 	bx r1
 	thumb_func_end CheckReceivedGiftFromWonderCard
 
-	thumb_func_start sub_0801AEF8
-sub_0801AEF8: @ 0x0801AEF8
+	thumb_func_start GetNumStampsInMetadata
+GetNumStampsInMetadata: @ 0x0801AEF8
 	push {lr}
 	movs r3, #0
 	cmp r3, r1
@@ -607,10 +607,10 @@ _0801AF1A:
 	adds r0, r3, #0
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801AEF8
+	thumb_func_end GetNumStampsInMetadata
 
-	thumb_func_start sub_0801AF20
-sub_0801AF20: @ 0x0801AF20
+	thumb_func_start IsStampInMetadata
+IsStampInMetadata: @ 0x0801AF20
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -650,10 +650,10 @@ _0801AF5C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801AF20
+	thumb_func_end IsStampInMetadata
 
-	thumb_func_start sub_0801AF64
-sub_0801AF64: @ 0x0801AF64
+	thumb_func_start ValidateStamp
+ValidateStamp: @ 0x0801AF64
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #2]
@@ -675,10 +675,10 @@ _0801AF86:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801AF64
+	thumb_func_end ValidateStamp
 
-	thumb_func_start sub_0801AF8C
-sub_0801AF8C: @ 0x0801AF8C
+	thumb_func_start GetNumStampsInSavedCard
+GetNumStampsInSavedCard: @ 0x0801AF8C
 	push {lr}
 	bl ValidateReceivedWonderCard
 	cmp r0, #0
@@ -695,7 +695,7 @@ sub_0801AF8C: @ 0x0801AF8C
 	ldr r1, _0801AFBC
 	adds r0, r3, r1
 	ldrb r1, [r2, #9]
-	bl sub_0801AEF8
+	bl GetNumStampsInMetadata
 	b _0801AFC2
 	.align 2, 0
 _0801AFB4: .4byte 0x03005AEC
@@ -707,10 +707,10 @@ _0801AFC2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801AF8C
+	thumb_func_end GetNumStampsInSavedCard
 
-	thumb_func_start sub_0801AFC8
-sub_0801AFC8: @ 0x0801AFC8
+	thumb_func_start MysteryGift_TrySaveStamp
+MysteryGift_TrySaveStamp: @ 0x0801AFC8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, _0801AFF4
@@ -719,7 +719,7 @@ sub_0801AFC8: @ 0x0801AFC8
 	adds r0, r0, r1
 	ldrb r4, [r0, #9]
 	adds r0, r5, #0
-	bl sub_0801AF64
+	bl ValidateStamp
 	cmp r0, #0
 	beq _0801B032
 	ldr r0, [r6]
@@ -727,7 +727,7 @@ sub_0801AFC8: @ 0x0801AFC8
 	adds r0, r0, r1
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_0801AF20
+	bl IsStampInMetadata
 	cmp r0, #0
 	beq _0801B00C
 	b _0801B032
@@ -772,10 +772,10 @@ _0801B034:
 	bx r1
 	.align 2, 0
 _0801B03C: .4byte 0x000033C4
-	thumb_func_end sub_0801AFC8
+	thumb_func_end MysteryGift_TrySaveStamp
 
-	thumb_func_start sub_0801B040
-sub_0801B040: @ 0x0801B040
+	thumb_func_start MysteryGift_LoadLinkGameData
+MysteryGift_LoadLinkGameData: @ 0x0801B040
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -911,10 +911,10 @@ _0801B150: .4byte 0x000033E0
 _0801B154: .4byte 0x00002BB0
 _0801B158: .4byte 0x080000AC
 _0801B15C: .4byte 0x080000BC
-	thumb_func_end sub_0801B040
+	thumb_func_end MysteryGift_LoadLinkGameData
 
-	thumb_func_start sub_0801B160
-sub_0801B160: @ 0x0801B160
+	thumb_func_start MysteryGift_ValidateLinkGameData
+MysteryGift_ValidateLinkGameData: @ 0x0801B160
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r4, r1, #0
@@ -956,10 +956,10 @@ _0801B1A6:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801B160
+	thumb_func_end MysteryGift_ValidateLinkGameData
 
-	thumb_func_start sub_0801B1AC
-sub_0801B1AC: @ 0x0801B1AC
+	thumb_func_start MysteryGift_CompareCardFlags
+MysteryGift_CompareCardFlags: @ 0x0801B1AC
 	push {lr}
 	ldrh r1, [r1, #0x14]
 	cmp r1, #0
@@ -977,10 +977,10 @@ _0801B1C2:
 _0801B1C4:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801B1AC
+	thumb_func_end MysteryGift_CompareCardFlags
 
-	thumb_func_start sub_0801B1C8
-sub_0801B1C8: @ 0x0801B1C8
+	thumb_func_start MysteryGift_CheckStamps
+MysteryGift_CheckStamps: @ 0x0801B1C8
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -989,7 +989,7 @@ sub_0801B1C8: @ 0x0801B1C8
 	adds r4, #0x44
 	ldrb r1, [r4]
 	adds r0, r5, #0
-	bl sub_0801AEF8
+	bl GetNumStampsInMetadata
 	ldrb r2, [r4]
 	subs r4, r2, r0
 	cmp r4, #0
@@ -999,7 +999,7 @@ sub_0801B1C8: @ 0x0801B1C8
 _0801B1E8:
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_0801AF20
+	bl IsStampInMetadata
 	cmp r0, #0
 	beq _0801B1F8
 	movs r0, #3
@@ -1015,7 +1015,7 @@ _0801B202:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801B1C8
+	thumb_func_end MysteryGift_CheckStamps
 
 	thumb_func_start MysteryGift_DoesQuestionnaireMatch
 MysteryGift_DoesQuestionnaireMatch: @ 0x0801B208
@@ -1044,18 +1044,18 @@ _0801B228:
 	.align 2, 0
 	thumb_func_end MysteryGift_DoesQuestionnaireMatch
 
-	thumb_func_start sub_0801B230
-sub_0801B230: @ 0x0801B230
+	thumb_func_start GetNumStampsInLinkData
+GetNumStampsInLinkData: @ 0x0801B230
 	push {lr}
 	adds r2, r0, #0
 	adds r2, #0x20
 	adds r0, #0x44
 	ldrb r1, [r0]
 	adds r0, r2, #0
-	bl sub_0801AEF8
+	bl GetNumStampsInMetadata
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801B230
+	thumb_func_end GetNumStampsInLinkData
 
 	thumb_func_start MysteryGift_GetCardStatFromLinkData
 MysteryGift_GetCardStatFromLinkData: @ 0x0801B244
@@ -1087,7 +1087,7 @@ _0801B278:
 	b _0801B29E
 _0801B27C:
 	adds r0, r2, #0
-	bl sub_0801B230
+	bl GetNumStampsInLinkData
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	b _0801B29E
@@ -1275,7 +1275,7 @@ _0801B3F4:
 	ands r0, r1
 	cmp r0, #1
 	bne _0801B438
-	bl sub_0801AF8C
+	bl GetNumStampsInSavedCard
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	b _0801B446

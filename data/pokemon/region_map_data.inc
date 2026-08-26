@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x0857CD6C: pokedex_area_screen.s: CreateAreaMarkerSprites; region_map.s: GetMapName, RegionMap_InitializeStateBasedOnPlayerLocation, RegionMap_InitializeStateBasedOnSSTidalLocation, sub_0812463C
+	@ pret/pokeemerald-jp direct xref for 0x0857CD6C: pokedex_area_screen.s: CreateAreaMarkerSprites; region_map.s: GetMapName, RegionMap_InitializeStateBasedOnPlayerLocation, RegionMap_InitializeStateBasedOnSSTidalLocation, GetMapSecDimensions
 .macro region_map_location_entry x, y, width, height, name
 	.byte \x, \y, \width, \height
 	.4byte \name

@@ -16,7 +16,7 @@ HandleLinkBattleSetup: @ 0x080324EC
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08032506
-	bl sub_0800AF5C
+	bl SetWirelessCommType1
 _08032506:
 	ldr r0, _0803252C
 	ldrb r0, [r0]
@@ -128,8 +128,8 @@ _080325F8: .4byte 0x02022C98
 _080325FC: .4byte 0x02023F30
 	thumb_func_end SetUpBattleVarsAndBirchZigzagoon
 
-	thumb_func_start sub_08032600
-sub_08032600: @ 0x08032600
+	thumb_func_start InitBattleControllers
+InitBattleControllers: @ 0x08032600
 	push {r4, r5, lr}
 	ldr r0, _08032618
 	ldr r0, [r0]
@@ -185,7 +185,7 @@ _08032668:
 	lsls r0, r4, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0
-	bl sub_081B8A04
+	bl BufferBattlePartyCurrentOrderBySide
 	adds r4, #1
 	ldrb r0, [r5]
 	cmp r4, r0
@@ -224,7 +224,7 @@ _0803269C:
 _080326B0: .4byte 0x02022C90
 _080326B4: .4byte 0x02023D10
 _080326B8: .4byte 0x02024140
-	thumb_func_end sub_08032600
+	thumb_func_end InitBattleControllers
 
 	thumb_func_start InitSinglePlayerBtlControllers
 InitSinglePlayerBtlControllers: @ 0x080326BC
@@ -285,16 +285,16 @@ _08032716:
 	strb r0, [r1]
 	movs r0, #0
 	movs r1, #0
-	bl sub_081B8A04
+	bl BufferBattlePartyCurrentOrderBySide
 	movs r0, #1
 	movs r1, #0
-	bl sub_081B8A04
+	bl BufferBattlePartyCurrentOrderBySide
 	movs r0, #2
 	movs r1, #1
-	bl sub_081B8A04
+	bl BufferBattlePartyCurrentOrderBySide
 	movs r0, #3
 	movs r1, #1
-	bl sub_081B8A04
+	bl BufferBattlePartyCurrentOrderBySide
 	ldr r0, _08032778
 	movs r1, #0
 	strh r1, [r0]
@@ -488,16 +488,16 @@ _080328B8:
 	strb r0, [r2]
 	movs r0, #0
 	movs r1, #0
-	bl sub_081B8A04
+	bl BufferBattlePartyCurrentOrderBySide
 	movs r0, #1
 	movs r1, #0
-	bl sub_081B8A04
+	bl BufferBattlePartyCurrentOrderBySide
 	movs r0, #2
 	movs r1, #1
-	bl sub_081B8A04
+	bl BufferBattlePartyCurrentOrderBySide
 	movs r0, #3
 	movs r1, #1
-	bl sub_081B8A04
+	bl BufferBattlePartyCurrentOrderBySide
 	ldr r0, _08032934
 	strh r5, [r0]
 	strh r5, [r0, #2]
@@ -558,7 +558,7 @@ _08032980:
 	adds r0, r4, r0
 	ldrb r0, [r0, #0x18]
 	movs r1, #0
-	bl sub_081B8A04
+	bl BufferBattlePartyCurrentOrderBySide
 	b _0803299E
 	.align 2, 0
 _08032990: .4byte 0x020226A0
@@ -566,7 +566,7 @@ _08032994:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #1
-	bl sub_081B8A04
+	bl BufferBattlePartyCurrentOrderBySide
 _0803299E:
 	cmp sl, r5
 	bne _080329EE
@@ -981,16 +981,16 @@ _08032CC6:
 	strb r4, [r0]
 	movs r0, #0
 	movs r1, #0
-	bl sub_081B8A04
+	bl BufferBattlePartyCurrentOrderBySide
 	movs r0, #1
 	movs r1, #0
-	bl sub_081B8A04
+	bl BufferBattlePartyCurrentOrderBySide
 	movs r0, #2
 	movs r1, #1
-	bl sub_081B8A04
+	bl BufferBattlePartyCurrentOrderBySide
 	movs r0, #3
 	movs r1, #1
-	bl sub_081B8A04
+	bl BufferBattlePartyCurrentOrderBySide
 	ldr r0, _08032D20
 	movs r1, #0
 	strh r1, [r0]
@@ -1055,7 +1055,7 @@ _08032D7C:
 	adds r0, r4, r0
 	ldrb r0, [r0, #0x18]
 	movs r1, #0
-	bl sub_081B8A04
+	bl BufferBattlePartyCurrentOrderBySide
 	b _08032D9A
 	.align 2, 0
 _08032D8C: .4byte 0x020226A0
@@ -1063,7 +1063,7 @@ _08032D90:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #1
-	bl sub_081B8A04
+	bl BufferBattlePartyCurrentOrderBySide
 _08032D9A:
 	cmp sl, r5
 	bne _08032DEA
@@ -2235,7 +2235,7 @@ _0803366A:
 	adds r2, r6, #0
 	bl memcpy
 	adds r0, r4, #0
-	bl sub_0803F490
+	bl MarkBattlerReceivedLinkData
 	ldr r0, _080336E0
 	ldr r0, [r0]
 	movs r1, #4
@@ -3938,7 +3938,7 @@ BtlController_EmitLinkStandbyMsg: @ 0x080342BC
 	cmp r2, #0
 	beq _080342E4
 	adds r0, r4, #4
-	bl sub_08184F3C
+	bl RecordedBattle_BufferNewBattlerData
 	strb r0, [r4, #2]
 	strb r0, [r4, #3]
 	b _080342E8
@@ -4001,7 +4001,7 @@ BtlController_EmitCmd55: @ 0x08034320
 	lsrs r0, r0, #0x1f
 	strb r0, [r4, #3]
 	adds r0, r4, #6
-	bl sub_08184F3C
+	bl RecordedBattle_BufferNewBattlerData
 	strb r0, [r4, #4]
 	strb r0, [r4, #5]
 	ldrb r2, [r4, #4]

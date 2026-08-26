@@ -830,8 +830,8 @@ _0816D116:
 	bx r0
 	thumb_func_end Task_IntroWaterDrops_3
 
-	thumb_func_start sub_0816D11C
-sub_0816D11C: @ 0x0816D11C
+	thumb_func_start SpriteCB_Sparkle
+SpriteCB_Sparkle: @ 0x0816D11C
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x2e]
@@ -846,7 +846,7 @@ sub_0816D11C: @ 0x0816D11C
 _0816D134:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0816D11C
+	thumb_func_end SpriteCB_Sparkle
 
 	thumb_func_start Task_IntroScrollDownAndShowFlygon
 Task_IntroScrollDownAndShowFlygon: @ 0x0816D138
@@ -1168,7 +1168,7 @@ _0816D37C:
 	lsrs r0, r0, #0x18
 	strh r0, [r4, #8]
 	movs r0, #1
-	bl sub_0817B010
+	bl SetIntroPart2BgCnt
 	ldr r0, _0816D430
 	str r0, [r4]
 	add sp, #4
@@ -1364,7 +1364,7 @@ _0816D558:
 	strh r0, [r4, #0xe]
 _0816D584:
 	movs r0, #0
-	bl sub_0817B400
+	bl CycleSceneryPalette
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -1413,8 +1413,8 @@ _0816D5F8: .4byte 0x03005B60
 _0816D5FC: .4byte 0x0816D991
 	thumb_func_end Task_IntroWaitToSetupPart2
 
-	thumb_func_start sub_0816D600
-sub_0816D600: @ 0x0816D600
+	thumb_func_start SpriteCB_Volbeat
+SpriteCB_Volbeat: @ 0x0816D600
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x34]
@@ -1626,10 +1626,10 @@ _0816D79E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0816D600
+	thumb_func_end SpriteCB_Volbeat
 
-	thumb_func_start sub_0816D7A4
-sub_0816D7A4: @ 0x0816D7A4
+	thumb_func_start SpriteCB_Torchic
+SpriteCB_Torchic: @ 0x0816D7A4
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -1781,10 +1781,10 @@ _0816D8BE:
 	.align 2, 0
 _0816D8C4: .4byte 0x03005FE0
 _0816D8C8: .4byte 0x0000073F
-	thumb_func_end sub_0816D7A4
+	thumb_func_end SpriteCB_Torchic
 
-	thumb_func_start sub_0816D8CC
-sub_0816D8CC: @ 0x0816D8CC
+	thumb_func_start SpriteCB_Manectric
+SpriteCB_Manectric: @ 0x0816D8CC
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -1889,7 +1889,7 @@ _0816D988:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0816D8CC
+	thumb_func_end SpriteCB_Manectric
 
 	thumb_func_start Task_IntroLoadPart3Graphics
 Task_IntroLoadPart3Graphics: @ 0x0816D990
@@ -6336,8 +6336,8 @@ _0816FCCC: .4byte sGameFreakLetterStartDelays
 _0816FCD0: .4byte sSpriteTemplate_GameFreakLogo
 	thumb_func_end CreatePart1Animations
 
-	thumb_func_start sub_0816FCD4
-sub_0816FCD4: @ 0x0816FCD4
+	thumb_func_start SpriteCB_FlygonSilhouette
+SpriteCB_FlygonSilhouette: @ 0x0816FCD4
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -6518,7 +6518,7 @@ _0816FE30:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0816FCD4
+	thumb_func_end SpriteCB_FlygonSilhouette
 
 	thumb_func_start SpriteCB_IntroRayquazaHyperbeam
 SpriteCB_IntroRayquazaHyperbeam: @ 0x0816FE38

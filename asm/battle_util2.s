@@ -350,7 +350,7 @@ _08056E0E:
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	adds r0, r4, #0
-	bl sub_081B8C50
+	bl SwitchPartyMonSlots
 	movs r2, #0
 	ldr r4, _08056E68
 	ldr r3, _08056E64

@@ -58,7 +58,7 @@ gText_Rom_5A9CFB: @ 0x085A9CFB
 	.if (. - gText_Rom_5A9CFB) != 0x1a
 	.error "gText_Rom_5A9CFB must retain its original byte length"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085A9D15: pokemon.s: sub_0806CA3C
+	@ pret/pokeemerald-jp direct xref for 0x085A9D15: pokemon.s: UseStatIncreaseItem
 	.globl gPokemonData_085A9D15
 gPokemonData_085A9D15:
 	.globl gPokemonData_085A9D15
@@ -73,7 +73,7 @@ gText_Rom_5A9D26: @ 0x085A9D26
 	.if (. - gText_Rom_5A9D26) != 0x13
 	.error "gText_Rom_5A9D26 must retain its original byte length"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085A9D39: pokemon.s: sub_0806CA3C
+	@ pret/pokeemerald-jp direct xref for 0x085A9D39: pokemon.s: UseStatIncreaseItem
 	.globl gPokemonData_085A9D39
 gPokemonData_085A9D39:
 	.globl gPokemonData_085A9D39
@@ -189,7 +189,7 @@ gText_StatFell: @ 0x085AA883
 	@ analyzed canonical ROM range 0x085AA889-0x085AA893
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xFD, 0x0F, 0x19, 0xFE, 0xFD, 0x00, 0x37, 0x00, 0xFD, 0x01, 0xFF
-	@ pret/pokeemerald-jp direct xref for 0x085AA894: pokemon.s: sub_0806C9E8
+	@ pret/pokeemerald-jp direct xref for 0x085AA894: pokemon.s: BufferStatRoseMessage
 	.globl gPokemonData_085AA894
 gPokemonData_085AA894:
 	.globl gPokemonData_085AA894

@@ -371,10 +371,10 @@ gAromatherapyFlowerAffineAnims: @ 0x0856E38C
 	semantic_affine_anim_table_entry gAromatherapyFlowerAffineAnim
 	.globl gAromatherapySmallFlowerSpriteTemplate
 gAromatherapySmallFlowerSpriteTemplate: @ 0x0856E390
-	rodata_sprite_template 0x27AF, 0x27AF, gOamData_AffineOff_ObjNormal_8x8, gPetalDanceSmallFlowerAnims, 0, gDummySpriteAffineAnimTable, sub_08100E90
+	rodata_sprite_template 0x27AF, 0x27AF, gOamData_AffineOff_ObjNormal_8x8, gPetalDanceSmallFlowerAnims, 0, gDummySpriteAffineAnimTable, AnimFlyingParticle
 	.globl gAromatherapyBigFlowerSpriteTemplate
 gAromatherapyBigFlowerSpriteTemplate: @ 0x0856E3A8
-	rodata_sprite_template 0x27AF, 0x27AF, gOamData_AffineNormal_ObjNormal_16x16, gPetalDanceBigFlowerAnims, 0, gAromatherapyFlowerAffineAnims, sub_08100E90
+	rodata_sprite_template 0x27AF, 0x27AF, gOamData_AffineNormal_ObjNormal_16x16, gPetalDanceBigFlowerAnims, 0, gAromatherapyFlowerAffineAnims, AnimFlyingParticle
 	.globl gSilverWindParticleAffineAnim_Small
 gSilverWindParticleAffineAnim_Small: @ 0x0856E3C0
 	semantic_affine_animcmd_frame 0x100, 0x100, 0, 0
@@ -401,20 +401,20 @@ gSilverWindParticleAffineAnims_Large: @ 0x0856E410
 	semantic_affine_anim_table_entry gSilverWindParticleAffineAnim_Large
 	.globl gSilverWindParticleSpriteTemplate_Small
 gSilverWindParticleSpriteTemplate_Small: @ 0x0856E414
-	rodata_sprite_template 0x281F, 0x281F, gOamData_AffineNormal_ObjNormal_16x16, gDummySpriteAnimTable, 0, gSilverWindParticleAffineAnims_Small, sub_08100E90
+	rodata_sprite_template 0x281F, 0x281F, gOamData_AffineNormal_ObjNormal_16x16, gDummySpriteAnimTable, 0, gSilverWindParticleAffineAnims_Small, AnimFlyingParticle
 	.globl gSilverWindParticleSpriteTemplate_Medium
 gSilverWindParticleSpriteTemplate_Medium: @ 0x0856E42C
-	rodata_sprite_template 0x281F, 0x281F, gOamData_AffineNormal_ObjNormal_16x16, gDummySpriteAnimTable, 0, gSilverWindParticleAffineAnims_Medium, sub_08100E90
+	rodata_sprite_template 0x281F, 0x281F, gOamData_AffineNormal_ObjNormal_16x16, gDummySpriteAnimTable, 0, gSilverWindParticleAffineAnims_Medium, AnimFlyingParticle
 	.globl gSilverWindParticleSpriteTemplate_Large
 gSilverWindParticleSpriteTemplate_Large: @ 0x0856E444
-	rodata_sprite_template 0x281F, 0x281F, gOamData_AffineNormal_ObjNormal_16x16, gDummySpriteAnimTable, 0, gSilverWindParticleAffineAnims_Large, sub_08100E90
+	rodata_sprite_template 0x281F, 0x281F, gOamData_AffineNormal_ObjNormal_16x16, gDummySpriteAnimTable, 0, gSilverWindParticleAffineAnims_Large, AnimFlyingParticle
 	.globl gMagicalLeafBlendColors
 gMagicalLeafBlendColors: @ 0x0856E45C
 	.2byte 0x001F, 0x027F, 0x03FF, 0x03E0, 0x7DC5, 0x7D56, 0x7EB6
 	.2byte 0
 	.globl gNeedleArmSpikeSpriteTemplate
 gNeedleArmSpikeSpriteTemplate: @ 0x0856E46C
-	rodata_sprite_template 0x281A, 0x281A, gOamData_AffineNormal_ObjNormal_16x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_081010E8
+	rodata_sprite_template 0x281A, 0x281A, gOamData_AffineNormal_ObjNormal_16x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimNeedleArmSpike
 	.globl gSlamVineWhipAnim_Normal
 gSlamVineWhipAnim_Normal: @ 0x0856E484
 	rodata_anim_frame 64, 3
@@ -435,10 +435,10 @@ gSlamVineWhipAnims: @ 0x0856E4AC
 	semantic_anim_table_entry gSlamVineWhipAnim_Flipped
 	.globl gSlamImpactSpriteTemplate
 gSlamImpactSpriteTemplate: @ 0x0856E4B4
-	rodata_sprite_template 0x2748, 0x2748, gOamData_AffineOff_ObjNormal_32x32, gSlamVineWhipAnims, 0, gDummySpriteAffineAnimTable, sub_081012A0
+	rodata_sprite_template 0x2748, 0x2748, gOamData_AffineOff_ObjNormal_32x32, gSlamVineWhipAnims, 0, gDummySpriteAffineAnimTable, AnimWhipHit
 	.globl gVineWhipImpactSpriteTemplate
 gVineWhipImpactSpriteTemplate: @ 0x0856E4CC
-	rodata_sprite_template 0x282F, 0x282F, gOamData_AffineOff_ObjNormal_32x32, gSlamVineWhipAnims, 0, gDummySpriteAffineAnimTable, sub_081012A0
+	rodata_sprite_template 0x282F, 0x282F, gOamData_AffineOff_ObjNormal_32x32, gSlamVineWhipAnims, 0, gDummySpriteAffineAnimTable, AnimWhipHit
 	.globl sAnim_SlidingHit
 sAnim_SlidingHit: @ 0x0856E4E4
 	rodata_anim_frame 0, 4
@@ -452,10 +452,10 @@ sAnims_SlidingHit: @ 0x0856E4FC
 	semantic_anim_table_entry sAnim_SlidingHit
 	.globl sSlidingHit1SpriteTemplate
 sSlidingHit1SpriteTemplate: @ 0x0856E500
-	rodata_sprite_template 0x2725, 0x2725, gOamData_AffineOff_ObjNormal_32x32, sAnims_SlidingHit, 0, gDummySpriteAffineAnimTable, sub_08101248
+	rodata_sprite_template 0x2725, 0x2725, gOamData_AffineOff_ObjNormal_32x32, sAnims_SlidingHit, 0, gDummySpriteAffineAnimTable, AnimSlidingHit
 	.globl sSlidingHit2SpriteTemplate
 sSlidingHit2SpriteTemplate: @ 0x0856E518
-	rodata_sprite_template 0x2726, 0x2726, gOamData_AffineOff_ObjNormal_32x32, sAnims_SlidingHit, 0, gDummySpriteAffineAnimTable, sub_08101248
+	rodata_sprite_template 0x2726, 0x2726, gOamData_AffineOff_ObjNormal_32x32, sAnims_SlidingHit, 0, gDummySpriteAffineAnimTable, AnimSlidingHit
 	.globl gBattleAnimEffects1AffineAnim_Rot00
 gBattleAnimEffects1AffineAnim_Rot00: @ 0x0856E530
 	semantic_affine_animcmd_frame 0x0100, 0x0100, 0x00, 0x00
@@ -500,7 +500,7 @@ gBattleAnimEffects1AffineAnims_RotationSet: @ 0x0856E5B0
 	semantic_affine_anim_table_entry gBattleAnimEffects1AffineAnim_RotE0
 	.globl sFlickeringPunchSpriteTemplate
 sFlickeringPunchSpriteTemplate: @ 0x0856E5D0
-	rodata_sprite_template 0x279F, 0x279F, gOamData_AffineNormal_ObjNormal_32x32, gDummySpriteAnimTable, 0, gBattleAnimEffects1AffineAnims_RotationSet, sub_081012E4
+	rodata_sprite_template 0x279F, 0x279F, gOamData_AffineNormal_ObjNormal_32x32, gDummySpriteAnimTable, 0, gBattleAnimEffects1AffineAnims_RotationSet, AnimFlickeringPunch
 	.globl gCuttingSliceAnim
 gCuttingSliceAnim: @ 0x0856E5E8
 	rodata_anim_frame 0, 5
@@ -516,7 +516,7 @@ gCuttingSliceSpriteTemplate: @ 0x0856E600
 	rodata_sprite_template 0x279A, 0x279A, gOamData_AffineOff_ObjBlend_32x32, gCuttingSliceAnims, 0, gDummySpriteAffineAnimTable, AnimCuttingSlice
 	.globl gAirCutterSliceSpriteTemplate
 gAirCutterSliceSpriteTemplate: @ 0x0856E618
-	rodata_sprite_template 0x279A, 0x279A, gOamData_AffineOff_ObjBlend_32x32, gCuttingSliceAnims, 0, gDummySpriteAffineAnimTable, sub_081013D8
+	rodata_sprite_template 0x279A, 0x279A, gOamData_AffineOff_ObjBlend_32x32, gCuttingSliceAnims, 0, gDummySpriteAffineAnimTable, AnimAirCutterSlice
 	.globl gMusicNoteAnim_Frame0
 gMusicNoteAnim_Frame0: @ 0x0856E630
 	rodata_anim_frame 0, 1

@@ -1833,7 +1833,7 @@ DoSecretBaseGlitterMatSparkle: @ 0x080FB240
 	adds r1, r4, #0
 	movs r2, #8
 	movs r3, #4
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _080FB2E0
 	ldr r0, [r0, #0x58]
 	mov r1, sp
@@ -2294,8 +2294,8 @@ _080FB64C: .4byte 0x00004054
 _080FB650: .4byte 0x000040EE
 	thumb_func_end GetShieldToyTVDecorationInfo
 
-	thumb_func_start sub_080FB654
-sub_080FB654: @ 0x080FB654
+	thumb_func_start IsLargeBreakableDecoration
+IsLargeBreakableDecoration: @ 0x080FB654
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -2339,7 +2339,7 @@ _080FB69A:
 	.align 2, 0
 _080FB6A0: .4byte 0x0000028D
 _080FB6A4: .4byte 0x0000023F
-	thumb_func_end sub_080FB654
+	thumb_func_end IsLargeBreakableDecoration
 
 	thumb_func_start Task_FieldPoisonEffect
 Task_FieldPoisonEffect: @ 0x080FB6A8
@@ -2475,7 +2475,7 @@ _080FB78C:
 	bl GetPlayerFacingDirection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_0808BB8C
+	bl SetPlayerAvatarWatering
 	bl GetPlayerFacingDirection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2563,7 +2563,7 @@ Task_WateringBerryTreeAnim_3: @ 0x080FB844
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
-	bl sub_0808B634
+	bl GetPlayerAvatarFlags
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	bl SetPlayerAvatarTransitionFlags

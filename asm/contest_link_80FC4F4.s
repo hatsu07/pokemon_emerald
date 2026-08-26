@@ -66,7 +66,7 @@ sub_080FCDCC: @ 0x080FCDCC
 	push {r4, lr}
 	bl GetBlockReceivedStatus
 	adds r4, r0, #0
-	bl sub_0800A59C
+	bl GetLinkPlayerCountAsBitFlags
 	lsls r4, r4, #0x18
 	lsls r0, r0, #0x18
 	cmp r4, r0
@@ -373,7 +373,7 @@ _080FD018:
 	cmp r0, r1
 	ble _080FD04C
 	movs r0, #2
-	bl sub_0800A09C
+	bl SendBlockRequest
 _080FD02E:
 	movs r0, #1
 	strh r0, [r4, #8]
@@ -572,7 +572,7 @@ _080FD1A8:
 	cmp r0, #0xa
 	ble _080FD1DA
 	movs r0, #2
-	bl sub_0800A09C
+	bl SendBlockRequest
 	movs r0, #1
 	strh r0, [r4, #8]
 	b _080FD1DA
@@ -1272,7 +1272,7 @@ _080FD750:
 	cmp r0, #0xa
 	ble _080FD782
 	movs r0, #2
-	bl sub_0800A09C
+	bl SendBlockRequest
 	movs r0, #1
 	strh r0, [r4, #8]
 	b _080FD782

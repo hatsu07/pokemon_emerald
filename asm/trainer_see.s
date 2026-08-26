@@ -655,8 +655,8 @@ _080B3818: .4byte 0x03005E08
 _080B381C: .4byte 0x03005B60
 	thumb_func_end TrainerApproachPlayer
 
-	thumb_func_start sub_080B3820
-sub_080B3820: @ 0x080B3820
+	thumb_func_start StartTrainerApproach
+StartTrainerApproach: @ 0x080B3820
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	ldr r0, _080B3834
@@ -693,7 +693,7 @@ _080B3840:
 _080B3864: .4byte 0x03005DF0
 _080B3868: .4byte 0x080B3871
 _080B386C: .4byte 0x03005B60
-	thumb_func_end sub_080B3820
+	thumb_func_end StartTrainerApproach
 
 	thumb_func_start Task_RunTrainerSeeFuncList
 Task_RunTrainerSeeFuncList: @ 0x080B3870
@@ -745,11 +745,11 @@ _080B38C4:
 _080B38CC: .4byte 0x0852B3E8
 	thumb_func_end Task_RunTrainerSeeFuncList
 
-	thumb_func_start sub_080B38D0
-sub_080B38D0: @ 0x080B38D0
+	thumb_func_start TrainerSeeIdle
+TrainerSeeIdle: @ 0x080B38D0
 	movs r0, #0
 	bx lr
-	thumb_func_end sub_080B38D0
+	thumb_func_end TrainerSeeIdle
 
 	thumb_func_start TrainerExclamationMark
 TrainerExclamationMark: @ 0x080B38D4
@@ -1192,8 +1192,8 @@ _080B3C18:
 	bx r1
 	thumb_func_end WaitRevealHiddenTrainer
 
-	thumb_func_start sub_080B3C20
-sub_080B3C20: @ 0x080B3C20
+	thumb_func_start Task_SetBuriedTrainerMovement
+Task_SetBuriedTrainerMovement: @ 0x080B3C20
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1275,10 +1275,10 @@ _080B3CC6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080B3C20
+	thumb_func_end Task_SetBuriedTrainerMovement
 
-	thumb_func_start sub_080B3CD0
-sub_080B3CD0: @ 0x080B3CD0
+	thumb_func_start SetBuriedTrainerMovement
+SetBuriedTrainerMovement: @ 0x080B3CD0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080B3CFC
@@ -1301,13 +1301,13 @@ sub_080B3CD0: @ 0x080B3CD0
 	.align 2, 0
 _080B3CFC: .4byte 0x080B3C21
 _080B3D00: .4byte 0x03005B68
-	thumb_func_end sub_080B3CD0
+	thumb_func_end SetBuriedTrainerMovement
 
 	thumb_func_start EndTrainerApproach
 EndTrainerApproach: @ 0x080B3D04
 	push {lr}
 	ldr r0, _080B3D10
-	bl sub_080B3820
+	bl StartTrainerApproach
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -1701,7 +1701,7 @@ _080B3FC8:
 	bl ScriptMovement_StartObjectMovementScript
 _080B3FF6:
 	movs r0, #0xff
-	bl sub_0809B720
+	bl SetMovingNpcId
 	pop {r0}
 	bx r0
 	.align 2, 0

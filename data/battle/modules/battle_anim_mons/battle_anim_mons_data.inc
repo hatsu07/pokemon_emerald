@@ -59,7 +59,7 @@ sSpriteTemplates_MoveEffectMons: @ 0x084FE69C
 	.endif
 	.globl gBattleAnimMonsData_084FE69C
 	.set gBattleAnimMonsData_084FE69C, sSpriteTemplates_MoveEffectMons
-	@ pret/pokeemerald-jp direct xref for 0x084FE6CC: battle_anim_mons.s: sub_080A7C5C
+	@ pret/pokeemerald-jp direct xref for 0x084FE6CC: battle_anim_mons.s: CreateAdditionalMonSpriteForMoveAnim
 .include "asm/macros/semantic_raw_structs.inc"
 
 @ Semantic aliases for empty MapEvents retained as raw zero blocks

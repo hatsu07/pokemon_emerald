@@ -84,8 +84,8 @@ AnimRainDrop: @ 0x08107A6C
 _08107A74: .4byte 0x08107A79
 	thumb_func_end AnimRainDrop
 
-	thumb_func_start sub_08107A78
-sub_08107A78: @ 0x08107A78
+	thumb_func_start AnimRainDrop_Step
+AnimRainDrop_Step: @ 0x08107A78
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x2e]
@@ -115,7 +115,7 @@ _08107AAA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08107A78
+	thumb_func_end AnimRainDrop_Step
 
 	thumb_func_start AnimWaterBubbleProjectile
 AnimWaterBubbleProjectile: @ 0x08107AB0
@@ -249,8 +249,8 @@ _08107BC8: .4byte 0x020205AC
 _08107BCC: .4byte 0x08107BD1
 	thumb_func_end AnimWaterBubbleProjectile
 
-	thumb_func_start sub_08107BD0
-sub_08107BD0: @ 0x08107BD0
+	thumb_func_start AnimWaterBubbleProjectile_Step1
+AnimWaterBubbleProjectile_Step1: @ 0x08107BD0
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -316,10 +316,10 @@ _08107C46:
 	bx r0
 	.align 2, 0
 _08107C54: .4byte 0x08107C59
-	thumb_func_end sub_08107BD0
+	thumb_func_end AnimWaterBubbleProjectile_Step1
 
-	thumb_func_start sub_08107C58
-sub_08107C58: @ 0x08107C58
+	thumb_func_start AnimWaterBubbleProjectile_Step2
+AnimWaterBubbleProjectile_Step2: @ 0x08107C58
 	push {lr}
 	adds r3, r0, #0
 	adds r3, #0x2c
@@ -337,10 +337,10 @@ sub_08107C58: @ 0x08107C58
 	.align 2, 0
 _08107C78: .4byte 0x080A60A1
 _08107C7C: .4byte 0x08107C81
-	thumb_func_end sub_08107C58
+	thumb_func_end AnimWaterBubbleProjectile_Step2
 
-	thumb_func_start sub_08107C80
-sub_08107C80: @ 0x08107C80
+	thumb_func_start AnimWaterBubbleProjectile_Step3
+AnimWaterBubbleProjectile_Step3: @ 0x08107C80
 	push {lr}
 	movs r1, #0xa
 	strh r1, [r0, #0x2e]
@@ -353,7 +353,7 @@ sub_08107C80: @ 0x08107C80
 	.align 2, 0
 _08107C94: .4byte 0x080A5D79
 _08107C98: .4byte 0x080A6015
-	thumb_func_end sub_08107C80
+	thumb_func_end AnimWaterBubbleProjectile_Step3
 
 	thumb_func_start AnimAuroraBeamRings
 AnimAuroraBeamRings: @ 0x08107C9C
@@ -426,8 +426,8 @@ _08107D2C: .4byte 0x020380D7
 _08107D30: .4byte 0x08107D35
 	thumb_func_end AnimAuroraBeamRings
 
-	thumb_func_start sub_08107D34
-sub_08107D34: @ 0x08107D34
+	thumb_func_start AnimAuroraBeamRings_Step
+AnimAuroraBeamRings_Step: @ 0x08107D34
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08107D70
@@ -459,10 +459,10 @@ _08107D68:
 	.align 2, 0
 _08107D70: .4byte 0x020380BE
 _08107D74: .4byte 0x0000FFFF
-	thumb_func_end sub_08107D34
+	thumb_func_end AnimAuroraBeamRings_Step
 
-	thumb_func_start sub_08107D78
-sub_08107D78: @ 0x08107D78
+	thumb_func_start AnimTask_RotateAuroraRingColors
+AnimTask_RotateAuroraRingColors: @ 0x08107D78
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -492,10 +492,10 @@ _08107DAC: .4byte 0x03005B60
 _08107DB0: .4byte 0x020380BE
 _08107DB4: .4byte 0x0000279C
 _08107DB8: .4byte 0x08107DBD
-	thumb_func_end sub_08107D78
+	thumb_func_end AnimTask_RotateAuroraRingColors
 
-	thumb_func_start sub_08107DBC
-sub_08107DBC: @ 0x08107DBC
+	thumb_func_start AnimTask_RotateAuroraRingColors_Step
+AnimTask_RotateAuroraRingColors_Step: @ 0x08107DBC
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -561,7 +561,7 @@ _08107E2E:
 	.align 2, 0
 _08107E34: .4byte 0x03005B60
 _08107E38: .4byte 0x020377B4
-	thumb_func_end sub_08107DBC
+	thumb_func_end AnimTask_RotateAuroraRingColors_Step
 
 	thumb_func_start AnimToTargetInSinWave
 AnimToTargetInSinWave: @ 0x08107E3C
@@ -629,8 +629,8 @@ _08107EB0:
 _08107EC0: .4byte 0x08107EC5
 	thumb_func_end AnimToTargetInSinWave
 
-	thumb_func_start sub_08107EC4
-sub_08107EC4: @ 0x08107EC4
+	thumb_func_start AnimToTargetInSinWave_Step
+AnimToTargetInSinWave_Step: @ 0x08107EC4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimTranslateLinear
@@ -673,10 +673,10 @@ _08107F10:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08107EC4
+	thumb_func_end AnimToTargetInSinWave_Step
 
-	thumb_func_start sub_08107F18
-sub_08107F18: @ 0x08107F18
+	thumb_func_start AnimTask_StartSinAnimTimer
+AnimTask_StartSinAnimTimer: @ 0x08107F18
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _08107F38
@@ -696,10 +696,10 @@ sub_08107F18: @ 0x08107F18
 _08107F38: .4byte 0x03005B60
 _08107F3C: .4byte 0x020380BE
 _08107F40: .4byte 0x08107F45
-	thumb_func_end sub_08107F18
+	thumb_func_end AnimTask_StartSinAnimTimer
 
-	thumb_func_start sub_08107F44
-sub_08107F44: @ 0x08107F44
+	thumb_func_start AnimTask_RunSinAnimTimer
+AnimTask_RunSinAnimTimer: @ 0x08107F44
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -728,7 +728,7 @@ _08107F72:
 	.align 2, 0
 _08107F78: .4byte 0x020380BE
 _08107F7C: .4byte 0x03005B60
-	thumb_func_end sub_08107F44
+	thumb_func_end AnimTask_RunSinAnimTimer
 
 	thumb_func_start AnimHydroCannonCharge
 AnimHydroCannonCharge: @ 0x08107F80
@@ -789,8 +789,8 @@ _08107FDE:
 _08107FF0: .4byte 0x08107FF5
 	thumb_func_end AnimHydroCannonCharge
 
-	thumb_func_start sub_08107FF4
-sub_08107FF4: @ 0x08107FF4
+	thumb_func_start AnimHydroCannonCharge_Step
+AnimHydroCannonCharge_Step: @ 0x08107FF4
 	push {lr}
 	adds r2, r0, #0
 	adds r0, #0x3f
@@ -805,7 +805,7 @@ _0810800A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08107FF4
+	thumb_func_end AnimHydroCannonCharge_Step
 
 	thumb_func_start AnimHydroCannonBeam
 AnimHydroCannonBeam: @ 0x08108010
@@ -971,8 +971,8 @@ _08108154: .4byte 0x020380BE
 _08108158: .4byte 0x0810815D
 	thumb_func_end AnimSmallBubblePair
 
-	thumb_func_start sub_0810815C
-sub_0810815C: @ 0x0810815C
+	thumb_func_start AnimSmallBubblePair_Step
+AnimSmallBubblePair_Step: @ 0x0810815C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -1008,7 +1008,7 @@ _0810819C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0810815C
+	thumb_func_end AnimSmallBubblePair_Step
 
 	thumb_func_start AnimTask_CreateSurfWave
 AnimTask_CreateSurfWave: @ 0x081081A4
@@ -1037,7 +1037,7 @@ AnimTask_CreateSurfWave: @ 0x081081A4
 	movs r2, #1
 	bl SetAnimBgAttribute
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	bl IsContest
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1074,7 +1074,7 @@ _08108230:
 	ldr r1, _08108264
 	mov r0, sp
 	movs r2, #1
-	bl sub_080A6628
+	bl AnimLoadCompressedBgTilemapHandleContest
 _0810823A:
 	mov r0, sp
 	ldrb r0, [r0, #9]
@@ -1283,7 +1283,7 @@ sub_081083D4: @ 0x081083D4
 	adds r0, r0, r1
 	strh r0, [r2]
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	ldrh r0, [r4, #0xa]
 	ldrh r3, [r4, #0xc]
 	adds r0, r0, r3
@@ -1446,9 +1446,9 @@ sub_08108514: @ 0x08108514
 	cmp r0, #0
 	bne _08108558
 	movs r0, #1
-	bl sub_080A6530
+	bl ClearBattleAnimBg
 	movs r0, #2
-	bl sub_080A6530
+	bl ClearBattleAnimBg
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
@@ -2070,7 +2070,7 @@ _081089E0:
 	str r0, [sp, #8]
 	adds r0, r4, #0
 	adds r2, r3, #0
-	bl sub_080A7924
+	bl PrepareEruptAnimTaskData
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
@@ -2124,7 +2124,7 @@ _08108A50:
 	strh r1, [r0, #0x24]
 _08108A62:
 	adds r0, r4, #0
-	bl sub_080A7990
+	bl UpdateEruptAnimTask
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	cmp r5, #0
@@ -2172,13 +2172,13 @@ _08108AA8:
 	str r0, [sp, #8]
 	adds r0, r4, #0
 	movs r2, #0xe0
-	bl sub_080A7924
+	bl PrepareEruptAnimTaskData
 	movs r0, #0
 	strh r0, [r4, #0xe]
 	b _08108BAE
 _08108ACE:
 	adds r0, r4, #0
-	bl sub_080A7990
+	bl UpdateEruptAnimTask
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #0
@@ -2251,7 +2251,7 @@ _08108B3A:
 	str r0, [sp, #8]
 	adds r0, r4, #0
 	movs r3, #0xe0
-	bl sub_080A7924
+	bl PrepareEruptAnimTaskData
 	movs r0, #0
 	strh r0, [r4, #0xe]
 	strh r0, [r4, #0x10]
@@ -2270,7 +2270,7 @@ _08108B70:
 	subs r1, #1
 	strh r1, [r0, #0x22]
 	adds r0, r4, #0
-	bl sub_080A7990
+	bl UpdateEruptAnimTask
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	cmp r5, #0

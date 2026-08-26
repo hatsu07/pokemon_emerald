@@ -1964,8 +1964,8 @@ _081D5A94:
 	.align 2, 0
 	thumb_func_end GetCurrentTrainerHillMapId
 
-	thumb_func_start sub_081D5A9C
-sub_081D5A9C: @ 0x081D5A9C
+	thumb_func_start OnTrainerHillRoof
+OnTrainerHillRoof: @ 0x081D5A9C
 	push {lr}
 	ldr r0, _081D5AB4
 	ldrh r1, [r0, #0x12]
@@ -1981,10 +1981,10 @@ _081D5AAC:
 	.align 2, 0
 _081D5AB4: .4byte 0x02036FB8
 _081D5AB8: .4byte 0x000001A3
-	thumb_func_end sub_081D5A9C
+	thumb_func_end OnTrainerHillRoof
 
-	thumb_func_start sub_081D5ABC
-sub_081D5ABC: @ 0x081D5ABC
+	thumb_func_start SetWarpDestinationTrainerHill4F
+SetWarpDestinationTrainerHill4F: @ 0x081D5ABC
 	push {lr}
 	movs r0, #0x1a
 	movs r1, #0x40
@@ -1994,10 +1994,10 @@ sub_081D5ABC: @ 0x081D5ABC
 	adds r0, #8
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D5ABC
+	thumb_func_end SetWarpDestinationTrainerHill4F
 
-	thumb_func_start sub_081D5AD0
-sub_081D5AD0: @ 0x081D5AD0
+	thumb_func_start SetWarpDestinationTrainerHillFinalFloor
+SetWarpDestinationTrainerHillFinalFloor: @ 0x081D5AD0
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2036,7 +2036,7 @@ _081D5B12:
 	bx r1
 	.align 2, 0
 _081D5B18: .4byte gTrainerHillNextFloorMapNums
-	thumb_func_end sub_081D5AD0
+	thumb_func_end SetWarpDestinationTrainerHillFinalFloor
 
 	thumb_func_start LocalIdToHillTrainerId
 LocalIdToHillTrainerId: @ 0x081D5B1C
@@ -2200,8 +2200,8 @@ GetTrainerHillTrainerScript: @ 0x081D5C48
 _081D5C4C: .4byte 0x08276D0C
 	thumb_func_end GetTrainerHillTrainerScript
 
-	thumb_func_start sub_081D5C50
-sub_081D5C50: @ 0x081D5C50
+	thumb_func_start ShowTrainerHillPostBattleText
+ShowTrainerHillPostBattleText: @ 0x081D5C50
 	push {lr}
 	ldr r0, _081D5C64
 	ldrh r1, [r0]
@@ -2212,10 +2212,10 @@ sub_081D5C50: @ 0x081D5C50
 	bx r0
 	.align 2, 0
 _081D5C64: .4byte 0x02037292
-	thumb_func_end sub_081D5C50
+	thumb_func_end ShowTrainerHillPostBattleText
 
-	thumb_func_start sub_081D5C68
-sub_081D5C68: @ 0x081D5C68
+	thumb_func_start CreateNPCTrainerHillParty
+CreateNPCTrainerHillParty: @ 0x081D5C68
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2303,7 +2303,7 @@ _081D5D06:
 _081D5D14: .4byte gTrainerHillTrainerPartySlots
 _081D5D18: .4byte 0x020243E8
 _081D5D1C: .4byte 0x0203CC20
-	thumb_func_end sub_081D5C68
+	thumb_func_end CreateNPCTrainerHillParty
 
 	thumb_func_start FillHillTrainerParty
 FillHillTrainerParty: @ 0x081D5D20
@@ -2312,7 +2312,7 @@ FillHillTrainerParty: @ 0x081D5D20
 	ldr r0, _081D5D34
 	ldrh r0, [r0]
 	movs r1, #0
-	bl sub_081D5C68
+	bl CreateNPCTrainerHillParty
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -2326,11 +2326,11 @@ FillHillTrainersParties: @ 0x081D5D38
 	ldr r0, _081D5D58
 	ldrh r0, [r0]
 	movs r1, #0
-	bl sub_081D5C68
+	bl CreateNPCTrainerHillParty
 	ldr r0, _081D5D5C
 	ldrh r0, [r0]
 	movs r1, #3
-	bl sub_081D5C68
+	bl CreateNPCTrainerHillParty
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -2338,11 +2338,11 @@ _081D5D58: .4byte 0x0203886A
 _081D5D5C: .4byte 0x0203886C
 	thumb_func_end FillHillTrainersParties
 
-	thumb_func_start sub_081D5D60
-sub_081D5D60: @ 0x081D5D60
+	thumb_func_start GetTrainerHillAIFlags
+GetTrainerHillAIFlags: @ 0x081D5D60
 	movs r0, #7
 	bx lr
-	thumb_func_end sub_081D5D60
+	thumb_func_end GetTrainerHillAIFlags
 
 	thumb_func_start GetTrainerEncounterMusicIdInTrainerHill
 GetTrainerEncounterMusicIdInTrainerHill: @ 0x081D5D64

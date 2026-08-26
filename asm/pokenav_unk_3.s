@@ -110,7 +110,7 @@ _081CA330:
 	cmp r0, #0
 	beq _081CA35A
 	ldrh r0, [r1, #0x1e]
-	bl sub_081D0F04
+	bl MatchCall_HasCheckPage
 	cmp r0, #0
 	beq _081CA36C
 _081CA35A:
@@ -402,7 +402,7 @@ _081CA548:
 	movs r7, #0
 _081CA54E:
 	ldrh r0, [r4, #8]
-	bl sub_081D12F4
+	bl MatchCall_HasRematchId
 	cmp r0, #0
 	bne _081CA588
 	ldrh r0, [r4, #8]
@@ -886,7 +886,7 @@ _081CA8A4:
 	cmp r0, #0
 	beq _081CA8B4
 	ldrh r0, [r4, #2]
-	bl sub_081D0F04
+	bl MatchCall_HasCheckPage
 	cmp r0, #0
 	beq _081CA8B8
 _081CA8B4:
@@ -927,7 +927,7 @@ _081CA8E8:
 	cmp r0, #0
 	beq _081CA8F8
 	ldrh r0, [r4, #2]
-	bl sub_081D0F04
+	bl MatchCall_HasCheckPage
 	cmp r0, #0
 	beq _081CA8FC
 _081CA8F8:

@@ -3790,7 +3790,7 @@ gTradeData_083008DC: @ 0x083008DC
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x08BC, 0x0830, 0x133D, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x083008E4: trade.s: sub_08078650
+	@ pret/pokeemerald-jp direct xref for 0x083008E4: trade.s: GetNewCursorPosition
 	.globl gTradeData_083008E4
 gTradeData_083008E4: @ 0x083008E4
 	@ analyzed canonical ROM range 0x083008E4-0x08300A1B
@@ -4266,7 +4266,7 @@ sGbaAffineMapWireless: @ 0x08309AE4
 	@ ANALYSIS: EDITABLE_AFFINE_TILEMAP_U8 addr=0x08309AE4 size=0x100
 	.incbin "graphics/trade/gba_affine_map_wireless.tilemap.u8"
 .elseif .L__inc_fragment_select_826ea214a185 == 6
-	@ pret/pokeemerald-jp direct xref for 0x08309BE4: trade.s: sub_0807B064
+	@ pret/pokeemerald-jp direct xref for 0x08309BE4: trade.s: SetTradeSequenceBgGpuRegs
 	.globl sGbaMapWireless
 sGbaMapWireless: @ 0x08309BE4
 	@ 64x32 regular BG tilemap, 2048 u16 entries.
@@ -4321,7 +4321,7 @@ sWirelessSignal_Gfx: @ 0x0830C104
 	.if (. - sWirelessSignal_Gfx) != 0x690
 	.error "sWirelessSignal_Gfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x0830C794: trade.s: sub_0807B064
+	@ pret/pokeemerald-jp direct xref for 0x0830C794: trade.s: SetTradeSequenceBgGpuRegs
 .globl sWirelessSignal_Tilemap
 sWirelessSignal_Tilemap: @ 0x0830C794
 	@ confirmed GBA LZ77 stream: compressed=0x6F2, decompressed=0x800
@@ -4361,7 +4361,7 @@ sPokeBallSpritePalette: @ 0x0830CF64
 sSpriteTemplate_Pokeball: @ 0x0830CF6C
 	@ OAM/anims/affine data live in the still-opaque preceding Trade residual;
 	@ exact JP pointers are intentionally retained for those three fields.
-	rodata_sprite_template 0x15B5, 0x15B6, 0x0830CE88, 0x0830CF08, 0, 0x0830CF50, sub_0807DF94
+	rodata_sprite_template 0x15B5, 0x15B6, 0x0830CE88, 0x0830CF08, 0, 0x0830CF50, SpriteCB_BouncingPokeball
 
 	.globl sOamData_LinkMonGlow
 sOamData_LinkMonGlow: @ 0x0830CF84
@@ -4405,7 +4405,7 @@ sSpritePalette_Gba: @ 0x0830CFC4
 
 	.globl sSpriteTemplate_LinkMonGlow
 sSpriteTemplate_LinkMonGlow: @ 0x0830CFCC
-	rodata_sprite_template 0x15AE, 0x15AF, sOamData_LinkMonGlow, sAnims_LinkMonGlow, 0, sAffineAnims_LinkMonGlow, sub_0807A498
+	rodata_sprite_template 0x15AE, 0x15AF, sOamData_LinkMonGlow, sAnims_LinkMonGlow, 0, sAffineAnims_LinkMonGlow, SpriteCB_LinkMonGlow
 
 	.globl sOamData_LinkMonShadow
 sOamData_LinkMonShadow: @ 0x0830CFE4
@@ -4432,7 +4432,7 @@ sSpriteSheet_LinkMonShadow: @ 0x0830D004
 
 	.globl sSpriteTemplate_LinkMonShadow
 sSpriteTemplate_LinkMonShadow: @ 0x0830D00C
-	rodata_sprite_template 0x15B0, 0x15AF, sOamData_LinkMonShadow, sAnims_LinkMonShadow, 0, gDummySpriteAffineAnimTable, sub_0807A4EC
+	rodata_sprite_template 0x15B0, 0x15AF, sOamData_LinkMonShadow, sAnims_LinkMonShadow, 0, gDummySpriteAffineAnimTable, SpriteCB_LinkMonShadow
 
 	.globl sOamData_CableEnd
 sOamData_CableEnd: @ 0x0830D024
@@ -4454,7 +4454,7 @@ sSpriteSheet_CableEnd: @ 0x0830D038
 
 	.globl sSpriteTemplate_CableEnd
 sSpriteTemplate_CableEnd: @ 0x0830D040
-	rodata_sprite_template 0x15B2, 0x15B3, sOamData_CableEnd, sAnims_CableEnd, 0, gDummySpriteAffineAnimTable, sub_0807A52C
+	rodata_sprite_template 0x15B2, 0x15B3, sOamData_CableEnd, sAnims_CableEnd, 0, gDummySpriteAffineAnimTable, SpriteCB_CableEndSending
 
 	.globl sOamData_GbaScreen
 sOamData_GbaScreen: @ 0x0830D058
@@ -4490,16 +4490,16 @@ sSpriteSheet_GbaScreen: @ 0x0830D0B0
 sSpriteTemplate_GbaScreenFlash_Long: @ 0x0830D0B8
 	@ Canonical trade GBA-screen flash sprite template using sAnims_GbaScreen_Long.
 	rodata_sprite_template 0x15B4, 0x15B3, sOamData_GbaScreen, sAnims_GbaScreen_Long, 0, gDummySpriteAffineAnimTable, sub_0807A574
-	@ pret/pokeemerald-jp direct xref for 0x0830D0D0: trade.s: sub_0807CA00
+	@ pret/pokeemerald-jp direct xref for 0x0830D0D0: trade.s: DoTradeAnim_Wireless
 	.globl sSpriteTemplate_GbaScreenFlash_Short
 sSpriteTemplate_GbaScreenFlash_Short: @ 0x0830D0D0
 	@ Canonical trade GBA-screen flash sprite template using sAnims_GbaScreen_Short.
 	rodata_sprite_template 0x15B4, 0x15B3, sOamData_GbaScreen, sAnims_GbaScreen_Short, 0, gDummySpriteAffineAnimTable, sub_0807A574
-	@ pret/pokeemerald-jp direct xref for 0x0830D0E8: trade.s: sub_0807A4EC
+	@ pret/pokeemerald-jp direct xref for 0x0830D0E8: trade.s: SpriteCB_LinkMonShadow
 	.globl sLinkMonShadow_Pal
 sLinkMonShadow_Pal: @ 0x0830D0E8
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET
-	@ 12 palette colors stepped one at a time by sub_0807A4EC.
+	@ 12 palette colors stepped one at a time by SpriteCB_LinkMonShadow.
 	.2byte 0x7F12, 0x7F12, 0x7F12, 0x7FFF, 0x7FFF, 0x7FFF, 0x7F12, 0x7F12
 	.2byte 0x7F12, 0x7FFF, 0x7FFF, 0x7FFF
 
@@ -4634,7 +4634,7 @@ sIngameTradeMail: @ 0x0830D204
 
 	.globl gText_Rom_30D240
 .elseif .L__inc_fragment_select_826ea214a185 == 7
-	@ asm/trade.s:9631 sub_0807B624
+	@ asm/trade.s:9631 DoTradeAnim_Cable
 	.globl gText_Rom_30D240
 gText_Rom_30D240: @ 0x0830D240
 	.string "{0xFD}{0x02}に\n{0xFD}{0x03}を　おくります！{EOS}"
@@ -4645,7 +4645,7 @@ gText_Rom_30D240: @ 0x0830D240
 	.space 0xf - (. - gText_Rom_30D240)
 	.endif
 
-	@ asm/trade.s:9700 sub_0807B624
+	@ asm/trade.s:9700 DoTradeAnim_Cable
 	.globl gText_Rom_30D24F
 gText_Rom_30D24F: @ 0x0830D24F
 	.string "ばいばい　{0xFD}{0x03}！{EOS}"
@@ -4656,7 +4656,7 @@ gText_Rom_30D24F: @ 0x0830D24F
 	.space 0x9 - (. - gText_Rom_30D24F)
 	.endif
 
-	@ asm/trade.s:11177 sub_0807B624
+	@ asm/trade.s:11177 DoTradeAnim_Cable
 	.globl gText_Rom_30D258
 gText_Rom_30D258: @ 0x0830D258
 	.string "{0xFD}{0x02}から\n{0xFD}{0x04}が　おくられてきた！{EOS}"
@@ -4667,7 +4667,7 @@ gText_Rom_30D258: @ 0x0830D258
 	.space 0x12 - (. - gText_Rom_30D258)
 	.endif
 
-	@ asm/trade.s:11253 sub_0807B624
+	@ asm/trade.s:11253 DoTradeAnim_Cable
 	.globl gText_Rom_30D26A
 gText_Rom_30D26A: @ 0x0830D26A
 	.string "{0xFD}{0x04}を　かわいがって　あげてね！{EOS}"

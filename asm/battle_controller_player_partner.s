@@ -94,8 +94,8 @@ _081BAB2C: .4byte 0x02023D08
 _081BAB30: .4byte 0x08007141
 	thumb_func_end CompleteOnBattlerSpriteCallbackDummy
 
-	thumb_func_start sub_081BAB34
-sub_081BAB34: @ 0x081BAB34
+	thumb_func_start FreeTrainerSpriteAfterSlide
+FreeTrainerSpriteAfterSlide: @ 0x081BAB34
 	push {r4, r5, r6, lr}
 	ldr r6, _081BAB8C
 	ldr r5, _081BAB90
@@ -114,7 +114,7 @@ sub_081BAB34: @ 0x081BAB34
 	cmp r1, r0
 	bne _081BAB84
 	movs r0, #0
-	bl sub_0805DBFC
+	bl BattleGfxSfxDummy3
 	ldrb r0, [r4]
 	adds r0, r0, r5
 	ldrb r1, [r0]
@@ -141,10 +141,10 @@ _081BAB8C: .4byte 0x020205AC
 _081BAB90: .4byte 0x02023E88
 _081BAB94: .4byte 0x02023D08
 _081BAB98: .4byte 0x08007141
-	thumb_func_end sub_081BAB34
+	thumb_func_end FreeTrainerSpriteAfterSlide
 
-	thumb_func_start sub_081BAB9C
-sub_081BAB9C: @ 0x081BAB9C
+	thumb_func_start Intro_DelayAndEnd
+Intro_DelayAndEnd: @ 0x081BAB9C
 	push {r4, lr}
 	ldr r4, _081BABDC
 	ldr r1, [r4]
@@ -179,10 +179,10 @@ _081BABD4:
 	.align 2, 0
 _081BABDC: .4byte 0x02024174
 _081BABE0: .4byte 0x02023D08
-	thumb_func_end sub_081BAB9C
+	thumb_func_end Intro_DelayAndEnd
 
-	thumb_func_start sub_081BABE4
-sub_081BABE4: @ 0x081BABE4
+	thumb_func_start Intro_WaitForHealthbox
+Intro_WaitForHealthbox: @ 0x081BABE4
 	push {r4, r5, r6, lr}
 	movs r6, #0
 	bl IsDoubleBattle
@@ -290,10 +290,10 @@ _081BACB8: .4byte 0x08007141
 _081BACBC: .4byte 0x02024174
 _081BACC0: .4byte 0x03005AC0
 _081BACC4: .4byte 0x081BAB9D
-	thumb_func_end sub_081BABE4
+	thumb_func_end Intro_WaitForHealthbox
 
-	thumb_func_start sub_081BACC8
-sub_081BACC8: @ 0x081BACC8
+	thumb_func_start Intro_ShowHealthbox
+Intro_ShowHealthbox: @ 0x081BACC8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -416,7 +416,7 @@ _081BAD16:
 	ldrb r0, [r7]
 	mov r1, r8
 	eors r0, r1
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r7]
 	mov r1, r8
 	eors r0, r1
@@ -450,7 +450,7 @@ _081BADD0:
 	movs r2, #0
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r4]
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r4]
 	adds r0, r0, r5
 	ldrb r0, [r0]
@@ -490,10 +490,10 @@ _081BAE60: .4byte 0x02023D12
 _081BAE64: .4byte 0x02024190
 _081BAE68: .4byte 0x03005AC0
 _081BAE6C: .4byte 0x081BABE5
-	thumb_func_end sub_081BACC8
+	thumb_func_end Intro_ShowHealthbox
 
-	thumb_func_start sub_081BAE70
-sub_081BAE70: @ 0x081BAE70
+	thumb_func_start WaitForMonAnimAfterLoad
+WaitForMonAnimAfterLoad: @ 0x081BAE70
 	push {lr}
 	ldr r2, _081BAEA4
 	ldr r1, _081BAEA8
@@ -523,7 +523,7 @@ _081BAE9E:
 _081BAEA4: .4byte 0x020205AC
 _081BAEA8: .4byte 0x02023E88
 _081BAEAC: .4byte 0x02023D08
-	thumb_func_end sub_081BAE70
+	thumb_func_end WaitForMonAnimAfterLoad
 
 	thumb_func_start CompleteOnHealthbarDone
 CompleteOnHealthbarDone: @ 0x081BAEB0
@@ -872,8 +872,8 @@ _081BB178: .4byte 0x03005AD0
 _081BB17C: .4byte 0x081BB181
 	thumb_func_end Task_PrepareToGiveExpWithExpBar
 
-	thumb_func_start sub_081BB180
-sub_081BB180: @ 0x081BB180
+	thumb_func_start Task_GiveExpWithExpBar
+Task_GiveExpWithExpBar: @ 0x081BB180
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1022,7 +1022,7 @@ _081BB2AC:
 	.align 2, 0
 _081BB2BC: .4byte 0x03005AC0
 _081BB2C0: .4byte 0x081BAF21
-	thumb_func_end sub_081BB180
+	thumb_func_end Task_GiveExpWithExpBar
 
 	thumb_func_start sub_081BB2C4
 sub_081BB2C4: @ 0x081BB2C4
@@ -1197,8 +1197,8 @@ _081BB420: .4byte 0x03005AC0
 _081BB424: .4byte 0x081BAF21
 	thumb_func_end DestroyExpTaskAndCompleteOnInactiveTextPrinter
 
-	thumb_func_start sub_081BB428
-sub_081BB428: @ 0x081BB428
+	thumb_func_start FreeMonSpriteAfterFaintAnim
+FreeMonSpriteAfterFaintAnim: @ 0x081BB428
 	push {r4, r5, r6, lr}
 	ldr r6, _081BB4AC
 	ldr r5, _081BB4B0
@@ -1229,7 +1229,7 @@ sub_081BB428: @ 0x081BB428
 	bl GetMonData
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_0805DB50
+	bl BattleGfxSfxDummy2
 	ldrb r0, [r4]
 	adds r0, r0, r5
 	ldrb r1, [r0]
@@ -1266,10 +1266,10 @@ _081BB4B4: .4byte 0x02023D08
 _081BB4B8: .4byte 0x02023D12
 _081BB4BC: .4byte 0x02024190
 _081BB4C0: .4byte 0x03005AD0
-	thumb_func_end sub_081BB428
+	thumb_func_end FreeMonSpriteAfterFaintAnim
 
-	thumb_func_start sub_081BB4C4
-sub_081BB4C4: @ 0x081BB4C4
+	thumb_func_start FreeMonSpriteAfterSwitchOutAnim
+FreeMonSpriteAfterSwitchOutAnim: @ 0x081BB4C4
 	push {r4, r5, r6, lr}
 	ldr r0, _081BB520
 	ldr r0, [r0]
@@ -1318,7 +1318,7 @@ _081BB524: .4byte 0x02023D08
 _081BB528: .4byte 0x02023E88
 _081BB52C: .4byte 0x020205AC
 _081BB530: .4byte 0x03005AD0
-	thumb_func_end sub_081BB4C4
+	thumb_func_end FreeMonSpriteAfterSwitchOutAnim
 
 	thumb_func_start CompleteOnInactiveTextPrinter2
 CompleteOnInactiveTextPrinter2: @ 0x081BB534
@@ -1399,8 +1399,8 @@ _081BB5C2:
 	bx r0
 	thumb_func_end DoHitAnimBlinkSpriteEffect
 
-	thumb_func_start sub_081BB5C8
-sub_081BB5C8: @ 0x081BB5C8
+	thumb_func_start SwitchIn_ShowSubstitute
+SwitchIn_ShowSubstitute: @ 0x081BB5C8
 	push {r4, lr}
 	ldr r2, _081BB620
 	ldr r0, _081BB624
@@ -1453,10 +1453,10 @@ _081BB62C: .4byte 0x08007141
 _081BB630: .4byte 0x02024174
 _081BB634: .4byte 0x03005AC0
 _081BB638: .4byte 0x081BB63D
-	thumb_func_end sub_081BB5C8
+	thumb_func_end SwitchIn_ShowSubstitute
 
-	thumb_func_start sub_081BB63C
-sub_081BB63C: @ 0x081BB63C
+	thumb_func_start SwitchIn_WaitAndEnd
+SwitchIn_WaitAndEnd: @ 0x081BB63C
 	push {lr}
 	ldr r0, _081BB67C
 	ldr r1, [r0]
@@ -1495,10 +1495,10 @@ _081BB680: .4byte 0x02023D08
 _081BB684: .4byte 0x020205AC
 _081BB688: .4byte 0x02023E88
 _081BB68C: .4byte 0x08007141
-	thumb_func_end sub_081BB63C
+	thumb_func_end SwitchIn_WaitAndEnd
 
-	thumb_func_start sub_081BB690
-sub_081BB690: @ 0x081BB690
+	thumb_func_start SwitchIn_ShowHealthbox
+SwitchIn_ShowHealthbox: @ 0x081BB690
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1574,7 +1574,7 @@ sub_081BB690: @ 0x081BB690
 	movs r2, #0
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r7]
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r7]
 	adds r0, r0, r4
 	ldrb r0, [r0]
@@ -1603,10 +1603,10 @@ _081BB774: .4byte 0x020205AC
 _081BB778: .4byte 0x03005AD0
 _081BB77C: .4byte 0x03005AC0
 _081BB780: .4byte 0x081BB5C9
-	thumb_func_end sub_081BB690
+	thumb_func_end SwitchIn_ShowHealthbox
 
-	thumb_func_start sub_081BB784
-sub_081BB784: @ 0x081BB784
+	thumb_func_start SwitchIn_TryShinyAnim
+SwitchIn_TryShinyAnim: @ 0x081BB784
 	push {r4, r5, r6, lr}
 	ldr r6, _081BB804
 	ldr r0, [r6]
@@ -1630,7 +1630,7 @@ sub_081BB784: @ 0x081BB784
 	ldr r0, _081BB810
 	adds r1, r1, r0
 	adds r0, r2, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _081BB7B6:
 	ldr r5, _081BB814
 	ldr r0, _081BB818
@@ -1680,7 +1680,7 @@ _081BB818: .4byte 0x03005ADC
 _081BB81C: .4byte 0x08007141
 _081BB820: .4byte 0x03005AC0
 _081BB824: .4byte 0x081BB691
-	thumb_func_end sub_081BB784
+	thumb_func_end SwitchIn_TryShinyAnim
 
 	thumb_func_start PlayerPartnerBufferExecCompleted
 PlayerPartnerBufferExecCompleted: @ 0x081BB828
@@ -5263,7 +5263,7 @@ _081BD5FC:
 	cmp r0, #0
 	bne _081BD6D8
 	movs r0, #0
-	bl sub_0805E7B8
+	bl SetBattlerSpriteAffineMode
 	adds r0, r4, #0
 	bl DoMoveAnim
 	ldr r0, [r7]
@@ -5285,7 +5285,7 @@ _081BD626:
 	cmp r0, #0
 	bne _081BD6D8
 	movs r0, #1
-	bl sub_0805E7B8
+	bl SetBattlerSpriteAffineMode
 	ldr r0, [r7]
 	ldrb r2, [r6]
 	ldr r1, [r0]

@@ -922,7 +922,7 @@ _0809E8A2:
 	bl ResetSpriteData
 	bl ResetTasks
 	bl ResetPaletteFade
-	bl sub_0809E920
+	bl InitResetRtcScreenBgAndWindows
 	ldr r0, _0809E914
 	bl SetVBlankCallback
 	ldr r0, _0809E918
@@ -943,8 +943,8 @@ _0809E918: .4byte 0x0809E969
 _0809E91C: .4byte 0x0809EAD9
 	thumb_func_end CB2_InitResetRtcScreen
 
-	thumb_func_start sub_0809E920
-sub_0809E920: @ 0x0809E920
+	thumb_func_start InitResetRtcScreenBgAndWindows
+InitResetRtcScreenBgAndWindows: @ 0x0809E920
 	push {lr}
 	bl clear_scheduled_bg_copies_to_vram
 	movs r0, #0
@@ -970,7 +970,7 @@ sub_0809E920: @ 0x0809E920
 	.align 2, 0
 _0809E960: .4byte gResetRtcScreenData_084E8A48
 _0809E964: .4byte gResetRtcScreenData_084E8A4C
-	thumb_func_end sub_0809E920
+	thumb_func_end InitResetRtcScreenBgAndWindows
 
 	thumb_func_start CB2_ResetRtcScreen
 CB2_ResetRtcScreen: @ 0x0809E968

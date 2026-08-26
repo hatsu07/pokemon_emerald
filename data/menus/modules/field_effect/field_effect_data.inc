@@ -38,7 +38,7 @@ sHofMonitorSmall_Gfx: @ 0x085359DC
 
 sHofMonitor_Pal: @ 0x08535ADC
 	.incbin "build/graphics/field_effects/palettes/hof_monitor.gbapal"
-	@ pret/pokeemerald-jp direct xref for 0x08535AFC: field_effect.s: sub_080B7D50
+	@ pret/pokeemerald-jp direct xref for 0x08535AFC: field_effect.s: FieldMoveShowMonOutdoorsEffect_LoadGfx
 	.globl gFieldEffectData_08535AFC
 gFieldEffectData_08535AFC: @ 0x08535AFC
 	@ analyzed canonical ROM range 0x08535AFC-0x08535CFB
@@ -196,7 +196,7 @@ gFieldEffectData_0853603C: @ 0x0853603C
 	.2byte 0x0802, 0x0802, 0x0802, 0x0802, 0x0802, 0x0802, 0x0802, 0x0802
 	.2byte 0x0802, 0x0802, 0x0802, 0x0802, 0x0802, 0x0802, 0x0802, 0x0802
 	.2byte 0x0802, 0x0802, 0x0802, 0x0802, 0x0802, 0x0802, 0x0802, 0x0802
-	@ pret/pokeemerald-jp direct xref for 0x085362BC: field_effect.s: sub_080B86F0
+	@ pret/pokeemerald-jp direct xref for 0x085362BC: field_effect.s: FldEff_RayquazaSpotlight
 	.globl gFieldEffectData_085362BC
 gFieldEffectData_085362BC: @ 0x085362BC
 	@ analyzed canonical ROM range 0x085362BC-0x085362DB
@@ -204,7 +204,7 @@ gFieldEffectData_085362BC: @ 0x085362BC
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x3DCE, 0x03FF, 0x037B, 0x03BD, 0x035A, 0x039C, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085362DC: field_effect.s: sub_080B86F0
+	@ pret/pokeemerald-jp direct xref for 0x085362DC: field_effect.s: FldEff_RayquazaSpotlight
 	.globl gFieldEffectData_085362DC
 gFieldEffectData_085362DC: @ 0x085362DC
 	@ analyzed canonical ROM range 0x085362DC-0x08536E9B
@@ -564,52 +564,52 @@ gFieldEffectData_0853706C: @ 0x0853706C
 	.globl gMenuRecord_Rom_537070
 gMenuRecord_Rom_537070: @ 0x08537070
 	.space 0x4, 0x00
-	.4byte sub_080B6324
-	.4byte sub_080B63CC
-	.4byte sub_080B63E8
-	.4byte sub_080B645C
-	.4byte sub_080B6514
-	.4byte sub_080B6530
-	.4byte sub_080B6570
-	.4byte sub_080B6618
-	.4byte sub_080B6638
-	.4byte sub_080B66A8
-	.4byte sub_080B66CC
-	.4byte sub_080B66DC
-	.4byte sub_080B6700
-	.4byte sub_080B686C
-	.4byte sub_080B68E8
-	.4byte sub_080B6928
-	.4byte sub_080B6988
-	.4byte sub_080B69C8
-	.4byte sub_080B6A28
-	.4byte sub_080B6A4C
+	.4byte FallWarpEffect_Init
+	.4byte FallWarpEffect_WaitWeather
+	.4byte FallWarpEffect_StartFall
+	.4byte FallWarpEffect_Fall
+	.4byte FallWarpEffect_Land
+	.4byte FallWarpEffect_CameraShake
+	.4byte FallWarpEffect_End
+	.4byte EscalatorWarpOut_Init
+	.4byte EscalatorWarpOut_WaitForPlayer
+	.4byte EscalatorWarpOut_Up_Ride
+	.4byte EscalatorWarpOut_Up_End
+	.4byte EscalatorWarpOut_Down_Ride
+	.4byte EscalatorWarpOut_Down_End
+	.4byte EscalatorWarpIn_Init
+	.4byte EscalatorWarpIn_Down_Init
+	.4byte EscalatorWarpIn_Down_Ride
+	.4byte EscalatorWarpIn_Up_Init
+	.4byte EscalatorWarpIn_Up_Ride
+	.4byte EscalatorWarpIn_WaitForMovement
+	.4byte EscalatorWarpIn_End
 	.4byte sub_080B6B28
 	.4byte waterfall_1_do_anim_probably
 	.4byte waterfall_2_wait_anim_finish_probably
-	.4byte sub_080B6BA8
-	.4byte sub_080B6BD0
+	.4byte WaterfallFieldEffect_RideUp
+	.4byte WaterfallFieldEffect_ContinueRideOrEnd
 	.4byte dive_1_lock
 	.4byte dive_2_unknown
 	.4byte dive_3_unknown
-	.4byte sub_080B6DA4
-	.4byte sub_080B6DDC
-	.4byte sub_080B6E10
-	.4byte sub_080B6E5C
-	.4byte sub_080B6F50
-	.4byte sub_080B6F6C
-	.4byte sub_080B7044
-	.4byte sub_080B7074
-	.4byte sub_080B70C0
-	.4byte sub_080B7114
-	.4byte sub_080B7240
-	.4byte sub_080B7270
-	.4byte sub_080B72EC
-	.4byte sub_080B7324
-	.4byte sub_080B734C
+	.4byte LavaridgeGymB1FWarpEffect_Init
+	.4byte LavaridgeGymB1FWarpEffect_CameraShake
+	.4byte LavaridgeGymB1FWarpEffect_Launch
+	.4byte LavaridgeGymB1FWarpEffect_Rise
+	.4byte LavaridgeGymB1FWarpEffect_FadeOut
+	.4byte LavaridgeGymB1FWarpEffect_Warp
+	.4byte LavaridgeGymB1FWarpExitEffect_Init
+	.4byte LavaridgeGymB1FWarpExitEffect_StartPopOut
+	.4byte LavaridgeGymB1FWarpExitEffect_PopOut
+	.4byte LavaridgeGymB1FWarpExitEffect_End
+	.4byte LavaridgeGym1FWarpEffect_Init
+	.4byte LavaridgeGym1FWarpEffect_AshPuff
+	.4byte LavaridgeGym1FWarpEffect_Disappear
+	.4byte LavaridgeGym1FWarpEffect_FadeOut
+	.4byte LavaridgeGym1FWarpEffect_Warp
 	.4byte EscapeRopeFieldEffect_Step0
 	.4byte EscapeRopeFieldEffect_Step1
-	@ pret/pokeemerald-jp direct xref for 0x08537128: field_effect.s: EscapeRopeFieldEffect_Step1, TeleportFieldEffectTask2, TeleportFieldEffectTask3, sub_080B7640, sub_080B7A64 (+1 more)
+	@ pret/pokeemerald-jp direct xref for 0x08537128: field_effect.s: EscapeRopeFieldEffect_Step1, TeleportFieldEffectTask2, TeleportFieldEffectTask3, sub_080B7640, TeleportWarpInFieldEffect_SpinEnter (+1 more)
 	.globl gFieldEffectData_08537128
 gFieldEffectData_08537128: @ 0x08537128
 	@ analyzed canonical ROM range 0x08537128-0x0853712F
@@ -622,15 +622,15 @@ gFieldEffectData_08537128: @ 0x08537128
 	.4byte TeleportFieldEffectTask2
 	.4byte TeleportFieldEffectTask3
 	.4byte TeleportFieldEffectTask4
-	.4byte sub_080B79D8
-	.4byte sub_080B7A64
-	.4byte sub_080B7B68
-	.4byte sub_080B7CDC
-	.4byte sub_080B7D50
-	.4byte sub_080B7DB8
-	.4byte sub_080B7E44
-	.4byte sub_080B7E74
-	.4byte sub_080B7EC8
+	.4byte TeleportWarpInFieldEffect_Init
+	.4byte TeleportWarpInFieldEffect_SpinEnter
+	.4byte TeleportWarpInFieldEffect_SpinGround
+	.4byte FieldMoveShowMonOutdoorsEffect_Init
+	.4byte FieldMoveShowMonOutdoorsEffect_LoadGfx
+	.4byte FieldMoveShowMonOutdoorsEffect_CreateBanner
+	.4byte FieldMoveShowMonOutdoorsEffect_WaitForMon
+	.4byte FieldMoveShowMonOutdoorsEffect_ShrinkBanner
+	.4byte FieldMoveShowMonOutdoorsEffect_RestoreBg
 	.4byte overworld_bg_setup_2
 	.4byte sub_080B803C
 	.4byte sub_080B8078
@@ -639,12 +639,12 @@ gFieldEffectData_08537128: @ 0x08537128
 	.4byte sub_080B8164
 	.4byte sub_080B819C
 	.4byte sub_080B81BC
-	.4byte sub_080B850C
-	.4byte sub_080B856C
-	.4byte sub_080B85B8
-	.4byte sub_080B8600
-	.4byte sub_080B867C
-	@ pret/pokeemerald-jp direct xref for 0x085371A0: field_effect.s: sub_080B892C
+	.4byte SurfFieldEffect_Init
+	.4byte SurfFieldEffect_FieldMovePose
+	.4byte SurfFieldEffect_ShowMon
+	.4byte SurfFieldEffect_JumpOnSurfBlob
+	.4byte SurfFieldEffect_End
+	@ pret/pokeemerald-jp direct xref for 0x085371A0: field_effect.s: Task_FlyOut
 	.globl gFieldEffectData_085371A0
 gFieldEffectData_085371A0: @ 0x085371A0
 	@ confirmed contiguous ROM pointer table: 9 entries from this address
@@ -653,19 +653,19 @@ sPointerTable_085371A0:
 	@ semantic recovery: rodata; byte-verified against linked ROM
 
 	@ proven function-pointer table
-	.4byte sub_080B895C
-	.4byte sub_080B89B4
-	.4byte sub_080B89F8
-	.4byte sub_080B8A50
-	.4byte sub_080B8A94
-	.4byte sub_080B8AE8
-	.4byte sub_080B8B70
-	.4byte sub_080B8BCC
-	.4byte sub_080B8BEC
+	.4byte FlyOutFieldEffect_FieldMovePose
+	.4byte FlyOutFieldEffect_ShowMon
+	.4byte FlyOutFieldEffect_BirdLeaveBall
+	.4byte FlyOutFieldEffect_WaitBirdLeave
+	.4byte FlyOutFieldEffect_BirdSwoopDown
+	.4byte FlyOutFieldEffect_JumpOnBird
+	.4byte FlyOutFieldEffect_FlyOffWithBird
+	.4byte FlyOutFieldEffect_WaitFlyOff
+	.4byte FlyOutFieldEffect_End
 	.byte 0x08, 0x00, 0x08, 0x00, 0xE2, 0x00, 0x00, 0x00, 0x1C, 0x00, 0x1C, 0x00, 0x00, 0x1E, 0x00, 0x00
 	.byte 0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x01, 0x40, 0x00, 0x00, 0x00
 	.byte 0xF6, 0xFF, 0xF6, 0xFF, 0x00, 0x16, 0x00, 0x00, 0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085371F4: field_effect.s: sub_080B8CD4, sub_080B8E08
+	@ pret/pokeemerald-jp direct xref for 0x085371F4: field_effect.s: SpriteCB_FlyBirdLeaveBall, SpriteCB_FlyBirdReturnToBall
 	.globl gFieldEffectData_085371F4
 gFieldEffectData_085371F4: @ 0x085371F4
 	@ analyzed canonical ROM range 0x085371F4-0x085371FB
@@ -673,14 +673,14 @@ gFieldEffectData_085371F4: @ 0x085371F4
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8
 	.4byte gFieldEffectData_085371A0 + 0x24
 	.4byte gFieldEffectData_085371A0 + 0x3C
-	.4byte sub_080B8F5C
-	.4byte sub_080B9010
-	.4byte sub_080B907C
-	.4byte sub_080B90D0
-	.4byte sub_080B9148
-	.4byte sub_080B9180
-	.4byte sub_080B91B8
-	@ pret/pokeemerald-jp direct xref for 0x08537218: field_effect.s: sub_080B907C
+	.4byte FlyInFieldEffect_BirdSwoopDown
+	.4byte FlyInFieldEffect_FlyInWithBird
+	.4byte FlyInFieldEffect_JumpOffBird
+	.4byte FlyInFieldEffect_FieldMovePose
+	.4byte FlyInFieldEffect_BirdReturnToBall
+	.4byte FlyInFieldEffect_WaitBirdReturn
+	.4byte FlyInFieldEffect_End
+	@ pret/pokeemerald-jp direct xref for 0x08537218: field_effect.s: FlyInFieldEffect_JumpOffBird
 	.globl gFieldEffectData_08537218
 gFieldEffectData_08537218: @ 0x08537218
 	@ analyzed canonical ROM range 0x08537218-0x0853723B

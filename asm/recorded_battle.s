@@ -376,8 +376,8 @@ GetRecordedBattleApprenticeId: @ 0x08184F30
 _08184F38: .4byte 0x0203C478
 	thumb_func_end GetRecordedBattleApprenticeId
 
-	thumb_func_start sub_08184F3C
-sub_08184F3C: @ 0x08184F3C
+	thumb_func_start RecordedBattle_BufferNewBattlerData
+RecordedBattle_BufferNewBattlerData: @ 0x08184F3C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -482,10 +482,10 @@ _08184FDE:
 _08184FFC: .4byte 0x0203C460
 _08185000: .4byte 0x0203C468
 _08185004: .4byte 0x0203BA00
-	thumb_func_end sub_08184F3C
+	thumb_func_end RecordedBattle_BufferNewBattlerData
 
-	thumb_func_start sub_08185008
-sub_08185008: @ 0x08185008
+	thumb_func_start RecordedBattle_RecordAllBattlerData
+RecordedBattle_RecordAllBattlerData: @ 0x08185008
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -535,13 +535,13 @@ _08185062:
 	adds r0, r7, #0
 	mov r1, sp
 	adds r2, r4, #0
-	bl sub_081850D8
+	bl GetNextRecordedDataByte
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	adds r0, r7, #0
 	mov r1, sp
 	adds r2, r4, #0
-	bl sub_081850D8
+	bl GetNextRecordedDataByte
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
 	cmp r2, #0
@@ -559,7 +559,7 @@ _08185092:
 	mov r1, sp
 	mov r2, r8
 	str r3, [sp, #4]
-	bl sub_081850D8
+	bl GetNextRecordedDataByte
 	ldrh r1, [r4]
 	adds r2, r1, #1
 	strh r2, [r4]
@@ -588,10 +588,10 @@ _081850BE:
 _081850CC: .4byte 0x02022C90
 _081850D0: .4byte 0x0203BA00
 _081850D4: .4byte 0x0203C470
-	thumb_func_end sub_08185008
+	thumb_func_end RecordedBattle_RecordAllBattlerData
 
-	thumb_func_start sub_081850D8
-sub_081850D8: @ 0x081850D8
+	thumb_func_start GetNextRecordedDataByte
+GetNextRecordedDataByte: @ 0x081850D8
 	ldrb r3, [r2]
 	subs r3, #1
 	strb r3, [r2]
@@ -604,7 +604,7 @@ sub_081850D8: @ 0x081850D8
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_081850D8
+	thumb_func_end GetNextRecordedDataByte
 
 	thumb_func_start CanCopyRecordedBattleSaveData
 CanCopyRecordedBattleSaveData: @ 0x081850F0
@@ -2194,8 +2194,8 @@ _08185D8C: .4byte 0x0203C93C
 _08185D90: .4byte 0x02023D34
 	thumb_func_end RecordedBattle_CopyBattlerMoves
 
-	thumb_func_start sub_08185D94
-sub_08185D94: @ 0x08185D94
+	thumb_func_start RecordedBattle_CheckMovesetChanges
+RecordedBattle_CheckMovesetChanges: @ 0x08185D94
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2706,7 +2706,7 @@ _08186180: .4byte 0x02024190
 _08186184: .4byte 0x02023F18
 _08186188: .4byte 0x02024140
 _0818618C: .4byte 0x02023D10
-	thumb_func_end sub_08185D94
+	thumb_func_end RecordedBattle_CheckMovesetChanges
 
 	thumb_func_start GetAiScriptsInRecordedBattle
 GetAiScriptsInRecordedBattle: @ 0x08186190
@@ -3284,7 +3284,7 @@ sub_08186598: @ 0x08186598
 	ldr r0, _0818675C
 	adds r1, r1, r0
 	adds r0, r2, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _081865D8:
 	ldr r1, [r4]
 	ldrb r0, [r7]
@@ -3309,7 +3309,7 @@ _081865D8:
 	ldr r0, _0818675C
 	adds r1, r1, r0
 	adds r0, r2, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _0818660A:
 	ldr r0, [r4]
 	ldrb r2, [r7]
@@ -3368,7 +3368,7 @@ _0818660A:
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r7]
 	eors r0, r6
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r7]
 	eors r0, r6
 	adds r0, r0, r4
@@ -3391,7 +3391,7 @@ _08186690:
 	movs r2, #0
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r4]
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r4]
 	adds r0, r0, r5
 	ldrb r0, [r0]
@@ -3763,7 +3763,7 @@ sub_08186974: @ 0x08186974
 	ldr r0, _081869E8
 	adds r1, r1, r0
 	adds r0, r3, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 	b _08186A26
 	.align 2, 0
 _081869D0: .4byte 0x020205AC
@@ -4206,7 +4206,7 @@ sub_08186CC0: @ 0x08186CC0
 	movs r2, #0
 	bl UpdateHealthboxAttribute
 	ldrb r0, [r5]
-	bl sub_08076320
+	bl StartHealthboxSlideIn
 	ldrb r0, [r5]
 	adds r0, r0, r4
 	ldrb r0, [r0]
@@ -4262,7 +4262,7 @@ sub_08186DB0: @ 0x08186DB0
 	ldr r0, _08186E60
 	adds r1, r1, r0
 	adds r0, r2, #0
-	bl sub_08172CD4
+	bl TryShinyAnimation
 _08186DE2:
 	ldr r4, _08186E64
 	ldr r0, _08186E68

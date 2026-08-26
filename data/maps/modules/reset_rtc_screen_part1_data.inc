@@ -1,9 +1,9 @@
-	@ pret/pokeemerald-jp direct xref for 0x084E8A48: reset_rtc_screen.s: sub_0809E920
+	@ pret/pokeemerald-jp direct xref for 0x084E8A48: reset_rtc_screen.s: InitResetRtcScreenBgAndWindows
 	.globl gResetRtcScreenData_084E8A48
 gResetRtcScreenData_084E8A48: @ 0x084E8A48
 gResetRtcBgTemplate: @ 0x084E8A48
 	bg_template 0, 0, 31, 0, 0, 0, 0
-	@ pret/pokeemerald-jp direct xref for 0x084E8A4C: reset_rtc_screen.s: sub_0809E920
+	@ pret/pokeemerald-jp direct xref for 0x084E8A4C: reset_rtc_screen.s: InitResetRtcScreenBgAndWindows
 	.globl gResetRtcScreenData_084E8A4C
 gResetRtcScreenData_084E8A4C: @ 0x084E8A4C
 gResetRtcWindowTemplates: @ 0x084E8A4C

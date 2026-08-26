@@ -9,7 +9,7 @@ VblankCb_TrainerCard: @ 0x080C1CBC
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
 	bl TransferPlttBuffer
-	bl sub_080C41FC
+	bl BlinkTimeColon
 	ldr r0, _080C1CF0
 	ldr r0, [r0]
 	ldrb r0, [r0, #9]
@@ -105,8 +105,8 @@ _080C1D84: .4byte 0x02039988
 _080C1D88: .4byte 0x0000051C
 	thumb_func_end CloseTrainerCard
 
-	thumb_func_start sub_080C1D8C
-sub_080C1D8C: @ 0x080C1D8C
+	thumb_func_start Task_TrainerCard
+Task_TrainerCard: @ 0x080C1D8C
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -303,7 +303,7 @@ _080C1F36:
 	ands r0, r1
 	cmp r0, #0
 	beq _080C1F68
-	bl sub_080C424C
+	bl FlipTrainerCard
 	movs r0, #0xf9
 	bl PlaySE
 	ldr r0, _080C1F64
@@ -344,13 +344,13 @@ _080C1F8C:
 _080C1F94: .4byte 0x030031C4
 _080C1F98: .4byte 0x02039988
 _080C1F9C:
-	bl sub_080C4274
+	bl IsCardFlipTaskActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C1FA8
 	b _080C20F6
 _080C1FA8:
-	bl sub_08086EFC
+	bl Overworld_IsRecvQueueAtMax
 	cmp r0, #1
 	bne _080C1FB2
 	b _080C20F6
@@ -396,7 +396,7 @@ _080C1FFC: .4byte 0x03002360
 _080C2000: .4byte 0x030031C4
 _080C2004: .4byte 0x02039988
 _080C2008:
-	bl sub_080C424C
+	bl FlipTrainerCard
 	ldr r0, _080C201C
 	ldr r1, [r0]
 	movs r0, #0xd
@@ -495,11 +495,11 @@ _080C20C4:
 	bl CloseTrainerCard
 	b _080C20F6
 _080C20D6:
-	bl sub_080C4274
+	bl IsCardFlipTaskActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080C20F6
-	bl sub_08086EFC
+	bl Overworld_IsRecvQueueAtMax
 	cmp r0, #1
 	beq _080C20F6
 	ldr r0, _080C2100
@@ -515,7 +515,7 @@ _080C20F6:
 	bx r0
 	.align 2, 0
 _080C2100: .4byte 0x02039988
-	thumb_func_end sub_080C1D8C
+	thumb_func_end Task_TrainerCard
 
 	thumb_func_start LoadCardGfx
 LoadCardGfx: @ 0x080C2104
@@ -752,7 +752,7 @@ _080C22DC: @ jump table
 	.4byte _080C23E8 @ case 10
 _080C2308:
 	bl ResetGpuRegs
-	bl sub_080C2A44
+	bl SetUpTrainerCardTask
 	ldr r1, _080C231C
 	movs r0, #0x87
 	lsls r0, r0, #3
@@ -1677,8 +1677,8 @@ SetTrainerCardCb2: @ 0x080C2A34
 _080C2A40: .4byte 0x080C1D3D
 	thumb_func_end SetTrainerCardCb2
 
-	thumb_func_start sub_080C2A44
-sub_080C2A44: @ 0x080C2A44
+	thumb_func_start SetUpTrainerCardTask
+SetUpTrainerCardTask: @ 0x080C2A44
 	push {lr}
 	bl ResetTasks
 	bl ScanlineEffect_Stop
@@ -1691,7 +1691,7 @@ sub_080C2A44: @ 0x080C2A44
 	bx r0
 	.align 2, 0
 _080C2A64: .4byte 0x080C1D8D
-	thumb_func_end sub_080C2A44
+	thumb_func_end SetUpTrainerCardTask
 
 	thumb_func_start PrintAllOnCardPage1
 PrintAllOnCardPage1: @ 0x080C2A68
@@ -4361,8 +4361,8 @@ _080C4078: .4byte 0x00000517
 _080C407C: .4byte 0x00000521
 	thumb_func_end TrainerCard_PrintStarsAndBadgesOnCard
 
-	thumb_func_start sub_080C4080
-sub_080C4080: @ 0x080C4080
+	thumb_func_start DrawCardBackStats
+DrawCardBackStats: @ 0x080C4080
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	ldr r6, _080C4128
@@ -4541,10 +4541,10 @@ _080C41EA:
 	bx r0
 	.align 2, 0
 _080C41F8: .4byte 0x0000053C
-	thumb_func_end sub_080C4080
+	thumb_func_end DrawCardBackStats
 
-	thumb_func_start sub_080C41FC
-sub_080C41FC: @ 0x080C41FC
+	thumb_func_start BlinkTimeColon
+BlinkTimeColon: @ 0x080C41FC
 	push {lr}
 	ldr r3, _080C4230
 	ldr r1, [r3]
@@ -4574,7 +4574,7 @@ _080C422A:
 	.align 2, 0
 _080C4230: .4byte 0x02039988
 _080C4234: .4byte 0x00000515
-	thumb_func_end sub_080C41FC
+	thumb_func_end BlinkTimeColon
 
 	thumb_func_start GetTrainerCardStars
 GetTrainerCardStars: @ 0x080C4238
@@ -4590,8 +4590,8 @@ GetTrainerCardStars: @ 0x080C4238
 _080C4248: .4byte 0x020397F8
 	thumb_func_end GetTrainerCardStars
 
-	thumb_func_start sub_080C424C
-sub_080C424C: @ 0x080C424C
+	thumb_func_start FlipTrainerCard
+FlipTrainerCard: @ 0x080C424C
 	push {r4, lr}
 	ldr r4, _080C426C
 	adds r0, r4, #0
@@ -4608,10 +4608,10 @@ sub_080C424C: @ 0x080C424C
 	.align 2, 0
 _080C426C: .4byte 0x080C4295
 _080C4270: .4byte 0x080C1D01
-	thumb_func_end sub_080C424C
+	thumb_func_end FlipTrainerCard
 
-	thumb_func_start sub_080C4274
-sub_080C4274: @ 0x080C4274
+	thumb_func_start IsCardFlipTaskActive
+IsCardFlipTaskActive: @ 0x080C4274
 	push {lr}
 	ldr r0, _080C4288
 	bl FindTaskIdByFunc
@@ -4629,10 +4629,10 @@ _080C428E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080C4274
+	thumb_func_end IsCardFlipTaskActive
 
-	thumb_func_start sub_080C4294
-sub_080C4294: @ 0x080C4294
+	thumb_func_start Task_DoCardFlipTask
+Task_DoCardFlipTask: @ 0x080C4294
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4659,7 +4659,7 @@ _080C42A6:
 	.align 2, 0
 _080C42C4: .4byte sTrainerCardFlipTasks
 _080C42C8: .4byte 0x03005B60
-	thumb_func_end sub_080C4294
+	thumb_func_end Task_DoCardFlipTask
 
 	thumb_func_start Task_BeginCardFlip
 Task_BeginCardFlip: @ 0x080C42CC
@@ -4861,7 +4861,7 @@ Task_DrawFlippedCardSide: @ 0x080C443C
 	ldr r1, [r4]
 	movs r0, #0
 	strb r0, [r1, #9]
-	bl sub_08086EFC
+	bl Overworld_IsRecvQueueAtMax
 	adds r2, r4, #0
 	cmp r0, #1
 	beq _080C453C
@@ -4936,7 +4936,7 @@ _080C44E4:
 	ldrb r0, [r0, #8]
 	cmp r0, #0
 	bne _080C44F8
-	bl sub_080C4080
+	bl DrawCardBackStats
 	b _080C452A
 	.align 2, 0
 _080C44F4: .4byte 0x02039988
@@ -5502,7 +5502,7 @@ sub_080C48F4: @ 0x080C48F4
 	movs r1, #2
 	str r1, [sp, #4]
 	movs r1, #1
-	bl sub_0818D664
+	bl CreateTrainerCardTrainerPicSprite
 	b _080C49B0
 	.align 2, 0
 _080C494C: .4byte 0x030031C4
@@ -5548,7 +5548,7 @@ _080C4960:
 	movs r1, #2
 	str r1, [sp, #4]
 	movs r1, #1
-	bl sub_0818D664
+	bl CreateTrainerCardTrainerPicSprite
 _080C49B0:
 	add sp, #8
 	pop {r4, r5, r6}

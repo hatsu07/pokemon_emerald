@@ -2021,8 +2021,8 @@ _080B612C:
 _080B6130: .4byte 0x03005B60
 	thumb_func_end SpriteCB_HallOfFameMonitor
 
-	thumb_func_start sub_080B6134
-sub_080B6134: @ 0x080B6134
+	thumb_func_start ReturnToFieldFromFlyMapSelect
+ReturnToFieldFromFlyMapSelect: @ 0x080B6134
 	push {lr}
 	ldr r0, _080B6148
 	bl SetMainCallback2
@@ -2035,7 +2035,7 @@ sub_080B6134: @ 0x080B6134
 _080B6148: .4byte 0x08085A31
 _080B614C: .4byte 0x03005B0C
 _080B6150: .4byte 0x080B6155
-	thumb_func_end sub_080B6134
+	thumb_func_end ReturnToFieldFromFlyMapSelect
 
 	thumb_func_start mapldr_080842E8
 mapldr_080842E8: @ 0x080B6154
@@ -2207,8 +2207,8 @@ _080B62B8: .4byte 0x03005B60
 _080B62BC: .4byte 0x02037C74
 	thumb_func_end c3_080843F8
 
-	thumb_func_start sub_080B62C0
-sub_080B62C0: @ 0x080B62C0
+	thumb_func_start FieldCB_FallWarpExit
+FieldCB_FallWarpExit: @ 0x080B62C0
 	push {lr}
 	bl Overworld_PlaySpecialMapMusic
 	bl pal_fill_for_maplights
@@ -2225,10 +2225,10 @@ sub_080B62C0: @ 0x080B62C0
 	.align 2, 0
 _080B62E4: .4byte 0x080B62ED
 _080B62E8: .4byte 0x03005B0C
-	thumb_func_end sub_080B62C0
+	thumb_func_end FieldCB_FallWarpExit
 
-	thumb_func_start sub_080B62EC
-sub_080B62EC: @ 0x080B62EC
+	thumb_func_start Task_FallWarpFieldEffect
+Task_FallWarpFieldEffect: @ 0x080B62EC
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2255,10 +2255,10 @@ _080B62FE:
 	.align 2, 0
 _080B631C: .4byte 0x03005B60
 _080B6320: .4byte 0x08537074
-	thumb_func_end sub_080B62EC
+	thumb_func_end Task_FallWarpFieldEffect
 
-	thumb_func_start sub_080B6324
-sub_080B6324: @ 0x080B6324
+	thumb_func_start FallWarpEffect_Init
+FallWarpEffect_Init: @ 0x080B6324
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -2336,10 +2336,10 @@ sub_080B6324: @ 0x080B6324
 _080B63C0: .4byte 0x02037230
 _080B63C4: .4byte 0x02036FF0
 _080B63C8: .4byte 0x020205AC
-	thumb_func_end sub_080B6324
+	thumb_func_end FallWarpEffect_Init
 
-	thumb_func_start sub_080B63CC
-sub_080B63CC: @ 0x080B63CC
+	thumb_func_start FallWarpEffect_WaitWeather
+FallWarpEffect_WaitWeather: @ 0x080B63CC
 	push {r4, lr}
 	adds r4, r0, #0
 	bl IsWeatherNotFadingIn
@@ -2354,10 +2354,10 @@ _080B63E0:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080B63CC
+	thumb_func_end FallWarpEffect_WaitWeather
 
-	thumb_func_start sub_080B63E8
-sub_080B63E8: @ 0x080B63E8
+	thumb_func_start FallWarpEffect_StartFall
+FallWarpEffect_StartFall: @ 0x080B63E8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, _080B644C
@@ -2411,10 +2411,10 @@ _080B644C: .4byte 0x02037230
 _080B6450: .4byte 0x020205AC
 _080B6454: .4byte 0x02021B3A
 _080B6458: .4byte 0x02036FF0
-	thumb_func_end sub_080B63E8
+	thumb_func_end FallWarpEffect_StartFall
 
-	thumb_func_start sub_080B645C
-sub_080B645C: @ 0x080B645C
+	thumb_func_start FallWarpEffect_Fall
+FallWarpEffect_Fall: @ 0x080B645C
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r2, _080B6508
@@ -2507,10 +2507,10 @@ _080B6500:
 _080B6508: .4byte 0x02037230
 _080B650C: .4byte 0x02036FF0
 _080B6510: .4byte 0x020205AC
-	thumb_func_end sub_080B645C
+	thumb_func_end FallWarpEffect_Fall
 
-	thumb_func_start sub_080B6514
-sub_080B6514: @ 0x080B6514
+	thumb_func_start FallWarpEffect_Land
+FallWarpEffect_Land: @ 0x080B6514
 	push {lr}
 	ldrh r1, [r0, #8]
 	adds r1, #1
@@ -2524,10 +2524,10 @@ sub_080B6514: @ 0x080B6514
 	movs r0, #1
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080B6514
+	thumb_func_end FallWarpEffect_Land
 
-	thumb_func_start sub_080B6530
-sub_080B6530: @ 0x080B6530
+	thumb_func_start FallWarpEffect_CameraShake
+FallWarpEffect_CameraShake: @ 0x080B6530
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xa
@@ -2561,10 +2561,10 @@ _080B6566:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080B6530
+	thumb_func_end FallWarpEffect_CameraShake
 
-	thumb_func_start sub_080B6570
-sub_080B6570: @ 0x080B6570
+	thumb_func_start FallWarpEffect_End
+FallWarpEffect_End: @ 0x080B6570
 	push {lr}
 	ldr r1, _080B659C
 	movs r0, #0
@@ -2584,10 +2584,10 @@ sub_080B6570: @ 0x080B6570
 	.align 2, 0
 _080B659C: .4byte 0x02037230
 _080B65A0: .4byte 0x080B62ED
-	thumb_func_end sub_080B6570
+	thumb_func_end FallWarpEffect_End
 
-	thumb_func_start sub_080B65A4
-sub_080B65A4: @ 0x080B65A4
+	thumb_func_start StartEscalatorWarp
+StartEscalatorWarp: @ 0x080B65A4
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2616,10 +2616,10 @@ _080B65D0:
 	.align 2, 0
 _080B65D8: .4byte 0x080B65E1
 _080B65DC: .4byte 0x03005B60
-	thumb_func_end sub_080B65A4
+	thumb_func_end StartEscalatorWarp
 
-	thumb_func_start sub_080B65E0
-sub_080B65E0: @ 0x080B65E0
+	thumb_func_start Task_EscalatorWarpOut
+Task_EscalatorWarpOut: @ 0x080B65E0
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2646,10 +2646,10 @@ _080B65F2:
 	.align 2, 0
 _080B6610: .4byte 0x03005B60
 _080B6614: .4byte 0x08537090
-	thumb_func_end sub_080B65E0
+	thumb_func_end Task_EscalatorWarpOut
 
-	thumb_func_start sub_080B6618
-sub_080B6618: @ 0x080B6618
+	thumb_func_start EscalatorWarpOut_Init
+EscalatorWarpOut_Init: @ 0x080B6618
 	push {r4, lr}
 	adds r4, r0, #0
 	bl FreezeEventObjects
@@ -2663,10 +2663,10 @@ sub_080B6618: @ 0x080B6618
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080B6618
+	thumb_func_end EscalatorWarpOut_Init
 
-	thumb_func_start sub_080B6638
-sub_080B6638: @ 0x080B6638
+	thumb_func_start EscalatorWarpOut_WaitForPlayer
+EscalatorWarpOut_WaitForPlayer: @ 0x080B6638
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _080B66A0
@@ -2718,18 +2718,18 @@ _080B6696:
 	.align 2, 0
 _080B66A0: .4byte 0x02037230
 _080B66A4: .4byte 0x02036FF0
-	thumb_func_end sub_080B6638
+	thumb_func_end EscalatorWarpOut_WaitForPlayer
 
-	thumb_func_start sub_080B66A8
-sub_080B66A8: @ 0x080B66A8
+	thumb_func_start EscalatorWarpOut_Up_Ride
+EscalatorWarpOut_Up_Ride: @ 0x080B66A8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080B6710
+	bl RideUpEscalatorOut
 	movs r1, #0xc
 	ldrsh r0, [r4, r1]
 	cmp r0, #3
 	ble _080B66C2
-	bl sub_080B67A8
+	bl FadeOutAtEndOfEscalator
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
@@ -2739,28 +2739,28 @@ _080B66C2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080B66A8
+	thumb_func_end EscalatorWarpOut_Up_Ride
 
-	thumb_func_start sub_080B66CC
-sub_080B66CC: @ 0x080B66CC
+	thumb_func_start EscalatorWarpOut_Up_End
+EscalatorWarpOut_Up_End: @ 0x080B66CC
 	push {lr}
-	bl sub_080B6710
-	bl sub_080B67B8
+	bl RideUpEscalatorOut
+	bl WarpAtEndOfEscalator
 	movs r0, #0
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080B66CC
+	thumb_func_end EscalatorWarpOut_Up_End
 
-	thumb_func_start sub_080B66DC
-sub_080B66DC: @ 0x080B66DC
+	thumb_func_start EscalatorWarpOut_Down_Ride
+EscalatorWarpOut_Down_Ride: @ 0x080B66DC
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080B675C
+	bl RideDownEscalatorOut
 	movs r1, #0xc
 	ldrsh r0, [r4, r1]
 	cmp r0, #3
 	ble _080B66F6
-	bl sub_080B67A8
+	bl FadeOutAtEndOfEscalator
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
@@ -2770,20 +2770,20 @@ _080B66F6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080B66DC
+	thumb_func_end EscalatorWarpOut_Down_Ride
 
-	thumb_func_start sub_080B6700
-sub_080B6700: @ 0x080B6700
+	thumb_func_start EscalatorWarpOut_Down_End
+EscalatorWarpOut_Down_End: @ 0x080B6700
 	push {lr}
-	bl sub_080B675C
-	bl sub_080B67B8
+	bl RideDownEscalatorOut
+	bl WarpAtEndOfEscalator
 	movs r0, #0
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080B6700
+	thumb_func_end EscalatorWarpOut_Down_End
 
-	thumb_func_start sub_080B6710
-sub_080B6710: @ 0x080B6710
+	thumb_func_start RideUpEscalatorOut
+RideUpEscalatorOut: @ 0x080B6710
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _080B6754
@@ -2820,10 +2820,10 @@ _080B674E:
 	.align 2, 0
 _080B6754: .4byte 0x02037230
 _080B6758: .4byte 0x020205AC
-	thumb_func_end sub_080B6710
+	thumb_func_end RideUpEscalatorOut
 
-	thumb_func_start sub_080B675C
-sub_080B675C: @ 0x080B675C
+	thumb_func_start RideDownEscalatorOut
+RideDownEscalatorOut: @ 0x080B675C
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _080B67A0
@@ -2860,20 +2860,20 @@ _080B679A:
 	.align 2, 0
 _080B67A0: .4byte 0x02037230
 _080B67A4: .4byte 0x020205AC
-	thumb_func_end sub_080B675C
+	thumb_func_end RideDownEscalatorOut
 
-	thumb_func_start sub_080B67A8
-sub_080B67A8: @ 0x080B67A8
+	thumb_func_start FadeOutAtEndOfEscalator
+FadeOutAtEndOfEscalator: @ 0x080B67A8
 	push {lr}
 	bl TryFadeOutOldMapMusic
 	bl WarpFadeScreen
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080B67A8
+	thumb_func_end FadeOutAtEndOfEscalator
 
-	thumb_func_start sub_080B67B8
-sub_080B67B8: @ 0x080B67B8
+	thumb_func_start WarpAtEndOfEscalator
+WarpAtEndOfEscalator: @ 0x080B67B8
 	push {lr}
 	ldr r0, _080B67F8
 	ldrb r1, [r0, #7]
@@ -2907,10 +2907,10 @@ _080B67FC: .4byte 0x03005B0C
 _080B6800: .4byte 0x080B680D
 _080B6804: .4byte 0x08085935
 _080B6808: .4byte 0x080B65E1
-	thumb_func_end sub_080B67B8
+	thumb_func_end WarpAtEndOfEscalator
 
-	thumb_func_start sub_080B680C
-sub_080B680C: @ 0x080B680C
+	thumb_func_start FieldCallback_EscalatorWarpIn
+FieldCallback_EscalatorWarpIn: @ 0x080B680C
 	push {lr}
 	bl Overworld_PlaySpecialMapMusic
 	bl pal_fill_for_maplights
@@ -2926,10 +2926,10 @@ sub_080B680C: @ 0x080B680C
 	.align 2, 0
 _080B682C: .4byte 0x080B6835
 _080B6830: .4byte 0x03005B0C
-	thumb_func_end sub_080B680C
+	thumb_func_end FieldCallback_EscalatorWarpIn
 
-	thumb_func_start sub_080B6834
-sub_080B6834: @ 0x080B6834
+	thumb_func_start Task_EscalatorWarpIn
+Task_EscalatorWarpIn: @ 0x080B6834
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2956,10 +2956,10 @@ _080B6846:
 	.align 2, 0
 _080B6864: .4byte 0x03005B60
 _080B6868: .4byte 0x085370A8
-	thumb_func_end sub_080B6834
+	thumb_func_end Task_EscalatorWarpIn
 
-	thumb_func_start sub_080B686C
-sub_080B686C: @ 0x080B686C
+	thumb_func_start EscalatorWarpIn_Init
+EscalatorWarpIn_Init: @ 0x080B686C
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -3016,10 +3016,10 @@ _080B68D6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080B686C
+	thumb_func_end EscalatorWarpIn_Init
 
-	thumb_func_start sub_080B68E8
-sub_080B68E8: @ 0x080B68E8
+	thumb_func_start EscalatorWarpIn_Down_Init
+EscalatorWarpIn_Down_Init: @ 0x080B68E8
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _080B6920
@@ -3049,10 +3049,10 @@ sub_080B68E8: @ 0x080B68E8
 	.align 2, 0
 _080B6920: .4byte 0x02037230
 _080B6924: .4byte 0x020205AC
-	thumb_func_end sub_080B68E8
+	thumb_func_end EscalatorWarpIn_Down_Init
 
-	thumb_func_start sub_080B6928
-sub_080B6928: @ 0x080B6928
+	thumb_func_start EscalatorWarpIn_Down_Ride
+EscalatorWarpIn_Down_Ride: @ 0x080B6928
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, _080B6980
@@ -3099,10 +3099,10 @@ _080B6976:
 	.align 2, 0
 _080B6980: .4byte 0x02037230
 _080B6984: .4byte 0x020205AC
-	thumb_func_end sub_080B6928
+	thumb_func_end EscalatorWarpIn_Down_Ride
 
-	thumb_func_start sub_080B6988
-sub_080B6988: @ 0x080B6988
+	thumb_func_start EscalatorWarpIn_Up_Init
+EscalatorWarpIn_Up_Init: @ 0x080B6988
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _080B69C0
@@ -3132,10 +3132,10 @@ sub_080B6988: @ 0x080B6988
 	.align 2, 0
 _080B69C0: .4byte 0x02037230
 _080B69C4: .4byte 0x020205AC
-	thumb_func_end sub_080B6988
+	thumb_func_end EscalatorWarpIn_Up_Init
 
-	thumb_func_start sub_080B69C8
-sub_080B69C8: @ 0x080B69C8
+	thumb_func_start EscalatorWarpIn_Up_Ride
+EscalatorWarpIn_Up_Ride: @ 0x080B69C8
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, _080B6A20
@@ -3183,10 +3183,10 @@ _080B6A18:
 	.align 2, 0
 _080B6A20: .4byte 0x02037230
 _080B6A24: .4byte 0x020205AC
-	thumb_func_end sub_080B69C8
+	thumb_func_end EscalatorWarpIn_Up_Ride
 
-	thumb_func_start sub_080B6A28
-sub_080B6A28: @ 0x080B6A28
+	thumb_func_start EscalatorWarpIn_WaitForMovement
+EscalatorWarpIn_WaitForMovement: @ 0x080B6A28
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_080E0AD0
@@ -3205,10 +3205,10 @@ _080B6A46:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080B6A28
+	thumb_func_end EscalatorWarpIn_WaitForMovement
 
-	thumb_func_start sub_080B6A4C
-sub_080B6A4C: @ 0x080B6A4C
+	thumb_func_start EscalatorWarpIn_End
+EscalatorWarpIn_End: @ 0x080B6A4C
 	push {r4, lr}
 	ldr r0, _080B6A98
 	ldrb r1, [r0, #5]
@@ -3245,7 +3245,7 @@ _080B6A90:
 _080B6A98: .4byte 0x02037230
 _080B6A9C: .4byte 0x02036FF0
 _080B6AA0: .4byte 0x080B6835
-	thumb_func_end sub_080B6A4C
+	thumb_func_end EscalatorWarpIn_End
 
 	thumb_func_start FldEff_UseWaterfall
 FldEff_UseWaterfall: @ 0x080B6AA4
@@ -3391,8 +3391,8 @@ _080B6BA0:
 	.align 2, 0
 	thumb_func_end waterfall_2_wait_anim_finish_probably
 
-	thumb_func_start sub_080B6BA8
-sub_080B6BA8: @ 0x080B6BA8
+	thumb_func_start WaterfallFieldEffect_RideUp
+WaterfallFieldEffect_RideUp: @ 0x080B6BA8
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -3411,10 +3411,10 @@ sub_080B6BA8: @ 0x080B6BA8
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080B6BA8
+	thumb_func_end WaterfallFieldEffect_RideUp
 
-	thumb_func_start sub_080B6BD0
-sub_080B6BD0: @ 0x080B6BD0
+	thumb_func_start WaterfallFieldEffect_ContinueRideOrEnd
+WaterfallFieldEffect_ContinueRideOrEnd: @ 0x080B6BD0
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -3455,7 +3455,7 @@ _080B6C22:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080B6BD0
+	thumb_func_end WaterfallFieldEffect_ContinueRideOrEnd
 
 	thumb_func_start FldEff_UseDive
 FldEff_UseDive: @ 0x080B6C28
@@ -3594,8 +3594,8 @@ _080B6D28: .4byte 0x02037230
 _080B6D2C: .4byte 0x080B6C65
 	thumb_func_end dive_3_unknown
 
-	thumb_func_start sub_080B6D30
-sub_080B6D30: @ 0x080B6D30
+	thumb_func_start StartLavaridgeGymB1FWarp
+StartLavaridgeGymB1FWarp: @ 0x080B6D30
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -3606,10 +3606,10 @@ sub_080B6D30: @ 0x080B6D30
 	bx r0
 	.align 2, 0
 _080B6D44: .4byte 0x080B6D49
-	thumb_func_end sub_080B6D30
+	thumb_func_end StartLavaridgeGymB1FWarp
 
-	thumb_func_start sub_080B6D48
-sub_080B6D48: @ 0x080B6D48
+	thumb_func_start Task_LavaridgeGymB1FWarp
+Task_LavaridgeGymB1FWarp: @ 0x080B6D48
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3652,10 +3652,10 @@ _080B6D94: .4byte 0x03005B60
 _080B6D98: .4byte 0x02037230
 _080B6D9C: .4byte 0x02036FF0
 _080B6DA0: .4byte 0x020205AC
-	thumb_func_end sub_080B6D48
+	thumb_func_end Task_LavaridgeGymB1FWarp
 
-	thumb_func_start sub_080B6DA4
-sub_080B6DA4: @ 0x080B6DA4
+	thumb_func_start LavaridgeGymB1FWarpEffect_Init
+LavaridgeGymB1FWarpEffect_Init: @ 0x080B6DA4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -3680,10 +3680,10 @@ sub_080B6DA4: @ 0x080B6DA4
 	bx r1
 	.align 2, 0
 _080B6DD8: .4byte 0x02037230
-	thumb_func_end sub_080B6DA4
+	thumb_func_end LavaridgeGymB1FWarpEffect_Init
 
-	thumb_func_start sub_080B6DDC
-sub_080B6DDC: @ 0x080B6DDC
+	thumb_func_start LavaridgeGymB1FWarpEffect_CameraShake
+LavaridgeGymB1FWarpEffect_CameraShake: @ 0x080B6DDC
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xa
@@ -3710,10 +3710,10 @@ _080B6E08:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080B6DDC
+	thumb_func_end LavaridgeGymB1FWarpEffect_CameraShake
 
-	thumb_func_start sub_080B6E10
-sub_080B6E10: @ 0x080B6E10
+	thumb_func_start LavaridgeGymB1FWarpEffect_Launch
+LavaridgeGymB1FWarpEffect_Launch: @ 0x080B6E10
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -3749,10 +3749,10 @@ sub_080B6E10: @ 0x080B6E10
 	bx r1
 	.align 2, 0
 _080B6E58: .4byte 0x020388A8
-	thumb_func_end sub_080B6E10
+	thumb_func_end LavaridgeGymB1FWarpEffect_Launch
 
-	thumb_func_start sub_080B6E5C
-sub_080B6E5C: @ 0x080B6E5C
+	thumb_func_start LavaridgeGymB1FWarpEffect_Rise
+LavaridgeGymB1FWarpEffect_Rise: @ 0x080B6E5C
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -3881,10 +3881,10 @@ _080B6F48:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080B6E5C
+	thumb_func_end LavaridgeGymB1FWarpEffect_Rise
 
-	thumb_func_start sub_080B6F50
-sub_080B6F50: @ 0x080B6F50
+	thumb_func_start LavaridgeGymB1FWarpEffect_FadeOut
+LavaridgeGymB1FWarpEffect_FadeOut: @ 0x080B6F50
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TryFadeOutOldMapMusic
@@ -3897,10 +3897,10 @@ sub_080B6F50: @ 0x080B6F50
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080B6F50
+	thumb_func_end LavaridgeGymB1FWarpEffect_FadeOut
 
-	thumb_func_start sub_080B6F6C
-sub_080B6F6C: @ 0x080B6F6C
+	thumb_func_start LavaridgeGymB1FWarpEffect_Warp
+LavaridgeGymB1FWarpEffect_Warp: @ 0x080B6F6C
 	push {lr}
 	ldr r0, _080B6FAC
 	ldrb r1, [r0, #7]
@@ -3934,7 +3934,7 @@ _080B6FB0: .4byte 0x03005B0C
 _080B6FB4: .4byte 0x080B6FC1
 _080B6FB8: .4byte 0x08085935
 _080B6FBC: .4byte 0x080B6D49
-	thumb_func_end sub_080B6F6C
+	thumb_func_end LavaridgeGymB1FWarpEffect_Warp
 
 	thumb_func_start mapldr_080851BC
 mapldr_080851BC: @ 0x080B6FC0
@@ -3954,8 +3954,8 @@ _080B6FE0: .4byte 0x03005B0C
 _080B6FE4: .4byte 0x080B6FE9
 	thumb_func_end mapldr_080851BC
 
-	thumb_func_start sub_080B6FE8
-sub_080B6FE8: @ 0x080B6FE8
+	thumb_func_start Task_LavaridgeGymB1FWarpExit
+Task_LavaridgeGymB1FWarpExit: @ 0x080B6FE8
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3998,10 +3998,10 @@ _080B7034: .4byte 0x03005B60
 _080B7038: .4byte 0x02037230
 _080B703C: .4byte 0x02036FF0
 _080B7040: .4byte 0x020205AC
-	thumb_func_end sub_080B6FE8
+	thumb_func_end Task_LavaridgeGymB1FWarpExit
 
-	thumb_func_start sub_080B7044
-sub_080B7044: @ 0x080B7044
+	thumb_func_start LavaridgeGymB1FWarpExitEffect_Init
+LavaridgeGymB1FWarpExitEffect_Init: @ 0x080B7044
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -4023,10 +4023,10 @@ sub_080B7044: @ 0x080B7044
 	bx r1
 	.align 2, 0
 _080B7070: .4byte 0x02037230
-	thumb_func_end sub_080B7044
+	thumb_func_end LavaridgeGymB1FWarpExitEffect_Init
 
-	thumb_func_start sub_080B7074
-sub_080B7074: @ 0x080B7074
+	thumb_func_start LavaridgeGymB1FWarpExitEffect_StartPopOut
+LavaridgeGymB1FWarpExitEffect_StartPopOut: @ 0x080B7074
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -4064,10 +4064,10 @@ _080B70B4:
 	bx r1
 	.align 2, 0
 _080B70BC: .4byte 0x020388A8
-	thumb_func_end sub_080B7074
+	thumb_func_end LavaridgeGymB1FWarpExitEffect_StartPopOut
 
-	thumb_func_start sub_080B70C0
-sub_080B70C0: @ 0x080B70C0
+	thumb_func_start LavaridgeGymB1FWarpExitEffect_PopOut
+LavaridgeGymB1FWarpExitEffect_PopOut: @ 0x080B70C0
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r4, r1, #0
@@ -4107,10 +4107,10 @@ _080B7108:
 	bx r1
 	.align 2, 0
 _080B7110: .4byte 0x020205AC
-	thumb_func_end sub_080B70C0
+	thumb_func_end LavaridgeGymB1FWarpExitEffect_PopOut
 
-	thumb_func_start sub_080B7114
-sub_080B7114: @ 0x080B7114
+	thumb_func_start LavaridgeGymB1FWarpExitEffect_End
+LavaridgeGymB1FWarpExitEffect_End: @ 0x080B7114
 	push {lr}
 	adds r0, r1, #0
 	bl MovementAction_AcroEndWheelieFaceLeft_Step0
@@ -4134,7 +4134,7 @@ _080B713E:
 	.align 2, 0
 _080B7144: .4byte 0x02037230
 _080B7148: .4byte 0x080B6FE9
-	thumb_func_end sub_080B7114
+	thumb_func_end LavaridgeGymB1FWarpExitEffect_End
 
 	thumb_func_start FldEff_LavaridgeGymWarp
 FldEff_LavaridgeGymWarp: @ 0x080B714C
@@ -4144,7 +4144,7 @@ FldEff_LavaridgeGymWarp: @ 0x080B714C
 	adds r0, r4, #0
 	movs r2, #8
 	movs r3, #8
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _080B71A8
 	adds r0, #0x84
 	ldr r0, [r0]
@@ -4185,8 +4185,8 @@ _080B71A8: .4byte gFieldEffectObjectTemplatePointers
 _080B71AC: .4byte 0x020205AC
 	thumb_func_end FldEff_LavaridgeGymWarp
 
-	thumb_func_start sub_080B71B0
-sub_080B71B0: @ 0x080B71B0
+	thumb_func_start SpriteCB_AshLaunch
+SpriteCB_AshLaunch: @ 0x080B71B0
 	push {lr}
 	adds r2, r0, #0
 	adds r0, #0x3f
@@ -4201,10 +4201,10 @@ sub_080B71B0: @ 0x080B71B0
 _080B71C8:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080B71B0
+	thumb_func_end SpriteCB_AshLaunch
 
-	thumb_func_start sub_080B71CC
-sub_080B71CC: @ 0x080B71CC
+	thumb_func_start StartLavaridgeGym1FWarp
+StartLavaridgeGym1FWarp: @ 0x080B71CC
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -4215,10 +4215,10 @@ sub_080B71CC: @ 0x080B71CC
 	bx r0
 	.align 2, 0
 _080B71E0: .4byte 0x080B71E5
-	thumb_func_end sub_080B71CC
+	thumb_func_end StartLavaridgeGym1FWarp
 
-	thumb_func_start sub_080B71E4
-sub_080B71E4: @ 0x080B71E4
+	thumb_func_start Task_LavaridgeGym1FWarp
+Task_LavaridgeGym1FWarp: @ 0x080B71E4
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4261,10 +4261,10 @@ _080B7230: .4byte 0x03005B60
 _080B7234: .4byte 0x02037230
 _080B7238: .4byte 0x02036FF0
 _080B723C: .4byte 0x020205AC
-	thumb_func_end sub_080B71E4
+	thumb_func_end Task_LavaridgeGym1FWarp
 
-	thumb_func_start sub_080B7240
-sub_080B7240: @ 0x080B7240
+	thumb_func_start LavaridgeGym1FWarpEffect_Init
+LavaridgeGym1FWarpEffect_Init: @ 0x080B7240
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -4286,10 +4286,10 @@ sub_080B7240: @ 0x080B7240
 	bx r1
 	.align 2, 0
 _080B726C: .4byte 0x02037230
-	thumb_func_end sub_080B7240
+	thumb_func_end LavaridgeGym1FWarpEffect_Init
 
-	thumb_func_start sub_080B7270
-sub_080B7270: @ 0x080B7270
+	thumb_func_start LavaridgeGym1FWarpEffect_AshPuff
+LavaridgeGym1FWarpEffect_AshPuff: @ 0x080B7270
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -4335,7 +4335,7 @@ _080B72C4:
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092F60
+	bl GetWalkInPlaceFasterMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -4348,10 +4348,10 @@ _080B72E4:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080B7270
+	thumb_func_end LavaridgeGym1FWarpEffect_AshPuff
 
-	thumb_func_start sub_080B72EC
-sub_080B72EC: @ 0x080B72EC
+	thumb_func_start LavaridgeGym1FWarpEffect_Disappear
+LavaridgeGym1FWarpEffect_Disappear: @ 0x080B72EC
 	push {r4, lr}
 	adds r3, r0, #0
 	adds r4, r1, #0
@@ -4380,10 +4380,10 @@ _080B7316:
 	bx r1
 	.align 2, 0
 _080B7320: .4byte 0x020205AC
-	thumb_func_end sub_080B72EC
+	thumb_func_end LavaridgeGym1FWarpEffect_Disappear
 
-	thumb_func_start sub_080B7324
-sub_080B7324: @ 0x080B7324
+	thumb_func_start LavaridgeGym1FWarpEffect_FadeOut
+LavaridgeGym1FWarpEffect_FadeOut: @ 0x080B7324
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x31
@@ -4402,10 +4402,10 @@ _080B7342:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080B7324
+	thumb_func_end LavaridgeGym1FWarpEffect_FadeOut
 
-	thumb_func_start sub_080B734C
-sub_080B734C: @ 0x080B734C
+	thumb_func_start LavaridgeGym1FWarpEffect_Warp
+LavaridgeGym1FWarpEffect_Warp: @ 0x080B734C
 	push {lr}
 	ldr r0, _080B738C
 	ldrb r1, [r0, #7]
@@ -4439,7 +4439,7 @@ _080B7390: .4byte 0x03005B0C
 _080B7394: .4byte 0x080B62C1
 _080B7398: .4byte 0x08085935
 _080B739C: .4byte 0x080B71E5
-	thumb_func_end sub_080B734C
+	thumb_func_end LavaridgeGym1FWarpEffect_Warp
 
 	thumb_func_start FldEff_PopOutOfAsh
 FldEff_PopOutOfAsh: @ 0x080B73A0
@@ -4449,7 +4449,7 @@ FldEff_PopOutOfAsh: @ 0x080B73A0
 	adds r0, r4, #0
 	movs r2, #8
 	movs r3, #8
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _080B73FC
 	adds r0, #0x80
 	ldr r0, [r0]
@@ -4490,8 +4490,8 @@ _080B73FC: .4byte gFieldEffectObjectTemplatePointers
 _080B7400: .4byte 0x020205AC
 	thumb_func_end FldEff_PopOutOfAsh
 
-	thumb_func_start sub_080B7404
-sub_080B7404: @ 0x080B7404
+	thumb_func_start SpriteCB_AshPuff
+SpriteCB_AshPuff: @ 0x080B7404
 	push {lr}
 	adds r2, r0, #0
 	adds r0, #0x3f
@@ -4506,7 +4506,7 @@ sub_080B7404: @ 0x080B7404
 _080B741C:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080B7404
+	thumb_func_end SpriteCB_AshPuff
 
 	thumb_func_start StartEscapeRopeFieldEffect
 StartEscapeRopeFieldEffect: @ 0x080B7420
@@ -5197,8 +5197,8 @@ _080B79A0: .4byte 0x02037230
 _080B79A4: .4byte 0x080B79A9
 	thumb_func_end mapldr_08085D88
 
-	thumb_func_start sub_080B79A8
-sub_080B79A8: @ 0x080B79A8
+	thumb_func_start Task_TeleportWarpIn
+Task_TeleportWarpIn: @ 0x080B79A8
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -5220,10 +5220,10 @@ sub_080B79A8: @ 0x080B79A8
 	.align 2, 0
 _080B79D0: .4byte 0x08537148
 _080B79D4: .4byte 0x03005B60
-	thumb_func_end sub_080B79A8
+	thumb_func_end Task_TeleportWarpIn
 
-	thumb_func_start sub_080B79D8
-sub_080B79D8: @ 0x080B79D8
+	thumb_func_start TeleportWarpInFieldEffect_Init
+TeleportWarpInFieldEffect_Init: @ 0x080B79D8
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	bl IsWeatherNotFadingIn
@@ -5289,10 +5289,10 @@ _080B7A54: .4byte 0x02037230
 _080B7A58: .4byte 0x020205AC
 _080B7A5C: .4byte 0x02021B3A
 _080B7A60: .4byte 0x02036FF0
-	thumb_func_end sub_080B79D8
+	thumb_func_end TeleportWarpInFieldEffect_Init
 
-	thumb_func_start sub_080B7A64
-sub_080B7A64: @ 0x080B7A64
+	thumb_func_start TeleportWarpInFieldEffect_SpinEnter
+TeleportWarpInFieldEffect_SpinEnter: @ 0x080B7A64
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -5423,10 +5423,10 @@ _080B7B5E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080B7A64
+	thumb_func_end TeleportWarpInFieldEffect_SpinEnter
 
-	thumb_func_start sub_080B7B68
-sub_080B7B68: @ 0x080B7B68
+	thumb_func_start TeleportWarpInFieldEffect_SpinGround
+TeleportWarpInFieldEffect_SpinGround: @ 0x080B7B68
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -5488,7 +5488,7 @@ _080B7BE4: .4byte gFieldEffectData_08537128
 _080B7BE8: .4byte 0x02037230
 _080B7BEC: .4byte 0x02036FF0
 _080B7BF0: .4byte 0x080B79A9
-	thumb_func_end sub_080B7B68
+	thumb_func_end TeleportWarpInFieldEffect_SpinGround
 
 	thumb_func_start FldEff_FieldMoveShowMon
 FldEff_FieldMoveShowMon: @ 0x080B7BF4
@@ -5578,8 +5578,8 @@ _080B7CA4: .4byte 0x020388A8
 _080B7CA8: .4byte 0x02024190
 	thumb_func_end FldEff_FieldMoveShowMonInit
 
-	thumb_func_start sub_080B7CAC
-sub_080B7CAC: @ 0x080B7CAC
+	thumb_func_start Task_FieldMoveShowMonOutdoors
+Task_FieldMoveShowMonOutdoors: @ 0x080B7CAC
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -5601,10 +5601,10 @@ sub_080B7CAC: @ 0x080B7CAC
 	.align 2, 0
 _080B7CD4: .4byte 0x08537154
 _080B7CD8: .4byte 0x03005B60
-	thumb_func_end sub_080B7CAC
+	thumb_func_end Task_FieldMoveShowMonOutdoors
 
-	thumb_func_start sub_080B7CDC
-sub_080B7CDC: @ 0x080B7CDC
+	thumb_func_start FieldMoveShowMonOutdoorsEffect_Init
+FieldMoveShowMonOutdoorsEffect_Init: @ 0x080B7CDC
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080B7D38
@@ -5652,10 +5652,10 @@ _080B7D40: .4byte 0x03002360
 _080B7D44: .4byte 0x0000F0F1
 _080B7D48: .4byte 0x00005051
 _080B7D4C: .4byte 0x080B7F65
-	thumb_func_end sub_080B7CDC
+	thumb_func_end FieldMoveShowMonOutdoorsEffect_Init
 
-	thumb_func_start sub_080B7D50
-sub_080B7D50: @ 0x080B7D50
+	thumb_func_start FieldMoveShowMonOutdoorsEffect_LoadGfx
+FieldMoveShowMonOutdoorsEffect_LoadGfx: @ 0x080B7D50
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -5700,10 +5700,10 @@ _080B7DA8: .4byte 0x04000008
 _080B7DAC: .4byte gFieldEffectData_08535AFC
 _080B7DB0: .4byte 0x05000200
 _080B7DB4: .4byte 0x08535CFC
-	thumb_func_end sub_080B7D50
+	thumb_func_end FieldMoveShowMonOutdoorsEffect_LoadGfx
 
-	thumb_func_start sub_080B7DB8
-sub_080B7DB8: @ 0x080B7DB8
+	thumb_func_start FieldMoveShowMonOutdoorsEffect_CreateBanner
+FieldMoveShowMonOutdoorsEffect_CreateBanner: @ 0x080B7DB8
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x12]
@@ -5776,10 +5776,10 @@ _080B7E34:
 	.align 2, 0
 _080B7E3C: .4byte 0x020205AC
 _080B7E40: .4byte 0x080B8419
-	thumb_func_end sub_080B7DB8
+	thumb_func_end FieldMoveShowMonOutdoorsEffect_CreateBanner
 
-	thumb_func_start sub_080B7E44
-sub_080B7E44: @ 0x080B7E44
+	thumb_func_start FieldMoveShowMonOutdoorsEffect_WaitForMon
+FieldMoveShowMonOutdoorsEffect_WaitForMon: @ 0x080B7E44
 	push {lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x12]
@@ -5804,10 +5804,10 @@ _080B7E6A:
 	bx r0
 	.align 2, 0
 _080B7E70: .4byte 0x020205AC
-	thumb_func_end sub_080B7E44
+	thumb_func_end FieldMoveShowMonOutdoorsEffect_WaitForMon
 
-	thumb_func_start sub_080B7E74
-sub_080B7E74: @ 0x080B7E74
+	thumb_func_start FieldMoveShowMonOutdoorsEffect_ShrinkBanner
+FieldMoveShowMonOutdoorsEffect_ShrinkBanner: @ 0x080B7E74
 	push {r4, lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x12]
@@ -5853,10 +5853,10 @@ _080B7EC2:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080B7E74
+	thumb_func_end FieldMoveShowMonOutdoorsEffect_ShrinkBanner
 
-	thumb_func_start sub_080B7EC8
-sub_080B7EC8: @ 0x080B7EC8
+	thumb_func_start FieldMoveShowMonOutdoorsEffect_RestoreBg
+FieldMoveShowMonOutdoorsEffect_RestoreBg: @ 0x080B7EC8
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5891,7 +5891,7 @@ sub_080B7EC8: @ 0x080B7EC8
 	.align 2, 0
 _080B7F08: .4byte 0x04000008
 _080B7F0C: .4byte 0x05000200
-	thumb_func_end sub_080B7EC8
+	thumb_func_end FieldMoveShowMonOutdoorsEffect_RestoreBg
 
 	thumb_func_start overworld_bg_setup_2
 overworld_bg_setup_2: @ 0x080B7F10
@@ -5903,7 +5903,7 @@ overworld_bg_setup_2: @ 0x080B7F10
 	bl LoadWordFromTwoHalfwords
 	ldr r0, [sp]
 	bl SetVBlankCallback
-	bl sub_08196DF4
+	bl InitTextBoxGfxAndPrinters
 	movs r0, #0x26
 	ldrsh r1, [r4, r0]
 	lsls r0, r1, #4
@@ -6257,7 +6257,7 @@ sub_080B81BC: @ 0x080B81BC
 	bl LoadWordFromTwoHalfwords
 	ldr r0, [sp, #4]
 	bl SetVBlankCallback
-	bl sub_08196DF4
+	bl InitTextBoxGfxAndPrinters
 	movs r0, #0x26
 	ldrsh r1, [r4, r0]
 	lsls r0, r1, #4
@@ -6657,8 +6657,8 @@ _080B84D4: .4byte 0x020388A8
 _080B84D8: .4byte 0x0000016D
 	thumb_func_end FldEff_UseSurf
 
-	thumb_func_start sub_080B84DC
-sub_080B84DC: @ 0x080B84DC
+	thumb_func_start Task_SurfFieldEffect
+Task_SurfFieldEffect: @ 0x080B84DC
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -6680,10 +6680,10 @@ sub_080B84DC: @ 0x080B84DC
 	.align 2, 0
 _080B8504: .4byte 0x0853718C
 _080B8508: .4byte 0x03005B60
-	thumb_func_end sub_080B84DC
+	thumb_func_end Task_SurfFieldEffect
 
-	thumb_func_start sub_080B850C
-sub_080B850C: @ 0x080B850C
+	thumb_func_start SurfFieldEffect_Init
+SurfFieldEffect_Init: @ 0x080B850C
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -6725,10 +6725,10 @@ sub_080B850C: @ 0x080B850C
 	.align 2, 0
 _080B8564: .4byte 0x02037230
 _080B8568: .4byte 0x02036FF0
-	thumb_func_end sub_080B850C
+	thumb_func_end SurfFieldEffect_Init
 
-	thumb_func_start sub_080B856C
-sub_080B856C: @ 0x080B856C
+	thumb_func_start SurfFieldEffect_FieldMovePose
+SurfFieldEffect_FieldMovePose: @ 0x080B856C
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _080B85B0
@@ -6749,7 +6749,7 @@ sub_080B856C: @ 0x080B856C
 	cmp r0, #0
 	beq _080B85A8
 _080B8596:
-	bl sub_0808BA78
+	bl SetPlayerAvatarFieldMove
 	adds r0, r4, #0
 	movs r1, #0x39
 	bl EventObjectSetHeldMovement
@@ -6763,10 +6763,10 @@ _080B85A8:
 	.align 2, 0
 _080B85B0: .4byte 0x02037230
 _080B85B4: .4byte 0x02036FF0
-	thumb_func_end sub_080B856C
+	thumb_func_end SurfFieldEffect_FieldMovePose
 
-	thumb_func_start sub_080B85B8
-sub_080B85B8: @ 0x080B85B8
+	thumb_func_start SurfFieldEffect_ShowMon
+SurfFieldEffect_ShowMon: @ 0x080B85B8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080B85F4
@@ -6800,10 +6800,10 @@ _080B85EE:
 _080B85F4: .4byte 0x02037230
 _080B85F8: .4byte 0x02036FF0
 _080B85FC: .4byte 0x020388A8
-	thumb_func_end sub_080B85B8
+	thumb_func_end SurfFieldEffect_ShowMon
 
-	thumb_func_start sub_080B8600
-sub_080B8600: @ 0x080B8600
+	thumb_func_start SurfFieldEffect_JumpOnSurfBlob
+SurfFieldEffect_JumpOnSurfBlob: @ 0x080B8600
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r0, #6
@@ -6858,10 +6858,10 @@ _080B866A:
 _080B8670: .4byte 0x02037230
 _080B8674: .4byte 0x02036FF0
 _080B8678: .4byte 0x020388A8
-	thumb_func_end sub_080B8600
+	thumb_func_end SurfFieldEffect_JumpOnSurfBlob
 
-	thumb_func_start sub_080B867C
-sub_080B867C: @ 0x080B867C
+	thumb_func_start SurfFieldEffect_End
+SurfFieldEffect_End: @ 0x080B867C
 	push {r4, r5, lr}
 	ldr r5, _080B86E4
 	ldrb r1, [r5, #5]
@@ -6891,7 +6891,7 @@ sub_080B867C: @ 0x080B867C
 	bl EventObjectSetHeldMovement
 	ldrb r0, [r4, #0x1a]
 	movs r1, #1
-	bl sub_081554E8
+	bl SetSurfBlob_BobState
 	bl UnfreezeEventObjects
 	bl ScriptContext2_Disable
 	movs r0, #9
@@ -6909,10 +6909,10 @@ _080B86DC:
 _080B86E4: .4byte 0x02037230
 _080B86E8: .4byte 0x02036FF0
 _080B86EC: .4byte 0x080B84DD
-	thumb_func_end sub_080B867C
+	thumb_func_end SurfFieldEffect_End
 
-	thumb_func_start sub_080B86F0
-sub_080B86F0: @ 0x080B86F0
+	thumb_func_start FldEff_RayquazaSpotlight
+FldEff_RayquazaSpotlight: @ 0x080B86F0
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7054,7 +7054,7 @@ _080B8814: .4byte 0x0000BFF4
 _080B8818: .4byte gFieldEffectData_085362DC
 _080B881C: .4byte 0x06008020
 _080B8820: .4byte 0x06008022
-	thumb_func_end sub_080B86F0
+	thumb_func_end FldEff_RayquazaSpotlight
 
 	thumb_func_start FldEff_NPCFlyOut
 FldEff_NPCFlyOut: @ 0x080B8824
@@ -7100,8 +7100,8 @@ _080B8878: .4byte 0x080B8881
 _080B887C: .4byte 0x020388A8
 	thumb_func_end FldEff_NPCFlyOut
 
-	thumb_func_start sub_080B8880
-sub_080B8880: @ 0x080B8880
+	thumb_func_start SpriteCB_NPCFlyOut
+SpriteCB_NPCFlyOut: @ 0x080B8880
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #0x32
@@ -7163,7 +7163,7 @@ _080B88F2:
 	bx r0
 	.align 2, 0
 _080B88F8: .4byte 0x020205AC
-	thumb_func_end sub_080B8880
+	thumb_func_end SpriteCB_NPCFlyOut
 
 	thumb_func_start FldEff_UseFly
 FldEff_UseFly: @ 0x080B88FC
@@ -7190,8 +7190,8 @@ _080B8924: .4byte 0x03005B60
 _080B8928: .4byte 0x020388A8
 	thumb_func_end FldEff_UseFly
 
-	thumb_func_start sub_080B892C
-sub_080B892C: @ 0x080B892C
+	thumb_func_start Task_FlyOut
+Task_FlyOut: @ 0x080B892C
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -7213,10 +7213,10 @@ sub_080B892C: @ 0x080B892C
 	.align 2, 0
 _080B8954: .4byte gFieldEffectData_085371A0
 _080B8958: .4byte 0x03005B60
-	thumb_func_end sub_080B892C
+	thumb_func_end Task_FlyOut
 
-	thumb_func_start sub_080B895C
-sub_080B895C: @ 0x080B895C
+	thumb_func_start FlyOutFieldEffect_FieldMovePose
+FlyOutFieldEffect_FieldMovePose: @ 0x080B895C
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, _080B89AC
@@ -7242,7 +7242,7 @@ _080B8986:
 	movs r0, #1
 	strb r0, [r6, #6]
 	bl SetPlayerAvatarStateMask
-	bl sub_0808BA78
+	bl SetPlayerAvatarFieldMove
 	adds r0, r4, #0
 	movs r1, #0x39
 	bl EventObjectSetHeldMovement
@@ -7256,10 +7256,10 @@ _080B89A4:
 	.align 2, 0
 _080B89AC: .4byte 0x02037230
 _080B89B0: .4byte 0x02036FF0
-	thumb_func_end sub_080B895C
+	thumb_func_end FlyOutFieldEffect_FieldMovePose
 
-	thumb_func_start sub_080B89B4
-sub_080B89B4: @ 0x080B89B4
+	thumb_func_start FlyOutFieldEffect_ShowMon
+FlyOutFieldEffect_ShowMon: @ 0x080B89B4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080B89EC
@@ -7290,10 +7290,10 @@ _080B89E4:
 _080B89EC: .4byte 0x02037230
 _080B89F0: .4byte 0x02036FF0
 _080B89F4: .4byte 0x020388A8
-	thumb_func_end sub_080B89B4
+	thumb_func_end FlyOutFieldEffect_ShowMon
 
-	thumb_func_start sub_080B89F8
-sub_080B89F8: @ 0x080B89F8
+	thumb_func_start FlyOutFieldEffect_BirdLeaveBall
+FlyOutFieldEffect_BirdLeaveBall: @ 0x080B89F8
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -7315,12 +7315,12 @@ sub_080B89F8: @ 0x080B89F8
 	beq _080B8A30
 	ldrb r0, [r5, #0x1a]
 	movs r1, #2
-	bl sub_081554E8
+	bl SetSurfBlob_BobState
 	ldrb r0, [r5, #0x1a]
 	movs r1, #0
-	bl sub_08155514
+	bl SetSurfBlob_DontSyncAnim
 _080B8A30:
-	bl sub_080B8C1C
+	bl CreateFlyBirdSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4, #0xa]
@@ -7334,14 +7334,14 @@ _080B8A40:
 	.align 2, 0
 _080B8A48: .4byte 0x02037230
 _080B8A4C: .4byte 0x02036FF0
-	thumb_func_end sub_080B89F8
+	thumb_func_end FlyOutFieldEffect_BirdLeaveBall
 
-	thumb_func_start sub_080B8A50
-sub_080B8A50: @ 0x080B8A50
+	thumb_func_start FlyOutFieldEffect_WaitBirdLeave
+FlyOutFieldEffect_WaitBirdLeave: @ 0x080B8A50
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #0xa]
-	bl sub_080B8C60
+	bl GetFlyBirdAnimCompleted
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B8A84
@@ -7368,10 +7368,10 @@ _080B8A84:
 	.align 2, 0
 _080B8A8C: .4byte 0x02037230
 _080B8A90: .4byte 0x02036FF0
-	thumb_func_end sub_080B8A50
+	thumb_func_end FlyOutFieldEffect_WaitBirdLeave
 
-	thumb_func_start sub_080B8A94
-sub_080B8A94: @ 0x080B8A94
+	thumb_func_start FlyOutFieldEffect_BirdSwoopDown
+FlyOutFieldEffect_BirdSwoopDown: @ 0x080B8A94
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080B8AE0
@@ -7403,7 +7403,7 @@ _080B8ABA:
 	movs r0, #0x9e
 	bl PlaySE
 	ldrb r0, [r4, #0xa]
-	bl sub_080B8C7C
+	bl StartFlyBirdSwoopDown
 _080B8AD8:
 	pop {r4}
 	pop {r0}
@@ -7411,10 +7411,10 @@ _080B8AD8:
 	.align 2, 0
 _080B8AE0: .4byte 0x02037230
 _080B8AE4: .4byte 0x02036FF0
-	thumb_func_end sub_080B8A94
+	thumb_func_end FlyOutFieldEffect_BirdSwoopDown
 
-	thumb_func_start sub_080B8AE8
-sub_080B8AE8: @ 0x080B8AE8
+	thumb_func_start FlyOutFieldEffect_JumpOnBird
+FlyOutFieldEffect_JumpOnBird: @ 0x080B8AE8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldrh r0, [r5, #0xc]
@@ -7478,10 +7478,10 @@ _080B8B5E:
 _080B8B64: .4byte 0x02037230
 _080B8B68: .4byte 0x02036FF0
 _080B8B6C: .4byte 0x020205AC
-	thumb_func_end sub_080B8AE8
+	thumb_func_end FlyOutFieldEffect_JumpOnBird
 
-	thumb_func_start sub_080B8B70
-sub_080B8B70: @ 0x080B8B70
+	thumb_func_start FlyOutFieldEffect_FlyOffWithBird
+FlyOutFieldEffect_FlyOffWithBird: @ 0x080B8B70
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrh r0, [r5, #0xc]
@@ -7512,7 +7512,7 @@ sub_080B8B70: @ 0x080B8B70
 	strb r0, [r4, #2]
 	ldrb r0, [r5, #0xa]
 	ldrb r1, [r4, #4]
-	bl sub_080B8CB8
+	bl SetFlyBirdPlayerSpriteId
 	bl CameraObjectReset2
 	ldrh r0, [r5, #8]
 	adds r0, #1
@@ -7524,14 +7524,14 @@ _080B8BBC:
 	.align 2, 0
 _080B8BC4: .4byte 0x02037230
 _080B8BC8: .4byte 0x02036FF0
-	thumb_func_end sub_080B8B70
+	thumb_func_end FlyOutFieldEffect_FlyOffWithBird
 
-	thumb_func_start sub_080B8BCC
-sub_080B8BCC: @ 0x080B8BCC
+	thumb_func_start FlyOutFieldEffect_WaitFlyOff
+FlyOutFieldEffect_WaitFlyOff: @ 0x080B8BCC
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #0xa]
-	bl sub_080B8C60
+	bl GetFlyBirdAnimCompleted
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B8BE6
@@ -7543,10 +7543,10 @@ _080B8BE6:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080B8BCC
+	thumb_func_end FlyOutFieldEffect_WaitFlyOff
 
-	thumb_func_start sub_080B8BEC
-sub_080B8BEC: @ 0x080B8BEC
+	thumb_func_start FlyOutFieldEffect_End
+FlyOutFieldEffect_End: @ 0x080B8BEC
 	push {lr}
 	ldr r0, _080B8C14
 	ldrb r1, [r0, #7]
@@ -7567,10 +7567,10 @@ _080B8C0E:
 	.align 2, 0
 _080B8C14: .4byte 0x02037C74
 _080B8C18: .4byte 0x080B892D
-	thumb_func_end sub_080B8BEC
+	thumb_func_end FlyOutFieldEffect_End
 
-	thumb_func_start sub_080B8C1C
-sub_080B8C1C: @ 0x080B8C1C
+	thumb_func_start CreateFlyBirdSprite
+CreateFlyBirdSprite: @ 0x080B8C1C
 	push {lr}
 	ldr r0, _080B8C54
 	ldr r0, [r0, #0x68]
@@ -7602,10 +7602,10 @@ sub_080B8C1C: @ 0x080B8C1C
 _080B8C54: .4byte gFieldEffectObjectTemplatePointers
 _080B8C58: .4byte 0x020205AC
 _080B8C5C: .4byte 0x080B8CD5
-	thumb_func_end sub_080B8C1C
+	thumb_func_end CreateFlyBirdSprite
 
-	thumb_func_start sub_080B8C60
-sub_080B8C60: @ 0x080B8C60
+	thumb_func_start GetFlyBirdAnimCompleted
+GetFlyBirdAnimCompleted: @ 0x080B8C60
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _080B8C78
@@ -7619,10 +7619,10 @@ sub_080B8C60: @ 0x080B8C60
 	bx lr
 	.align 2, 0
 _080B8C78: .4byte 0x020205AC
-	thumb_func_end sub_080B8C60
+	thumb_func_end GetFlyBirdAnimCompleted
 
-	thumb_func_start sub_080B8C7C
-sub_080B8C7C: @ 0x080B8C7C
+	thumb_func_start StartFlyBirdSwoopDown
+StartFlyBirdSwoopDown: @ 0x080B8C7C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -7651,10 +7651,10 @@ sub_080B8C7C: @ 0x080B8C7C
 	.align 2, 0
 _080B8CB0: .4byte 0x020205AC
 _080B8CB4: .4byte 0x080B8D95
-	thumb_func_end sub_080B8C7C
+	thumb_func_end StartFlyBirdSwoopDown
 
-	thumb_func_start sub_080B8CB8
-sub_080B8CB8: @ 0x080B8CB8
+	thumb_func_start SetFlyBirdPlayerSpriteId
+SetFlyBirdPlayerSpriteId: @ 0x080B8CB8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -7668,10 +7668,10 @@ sub_080B8CB8: @ 0x080B8CB8
 	bx lr
 	.align 2, 0
 _080B8CD0: .4byte 0x020205AC
-	thumb_func_end sub_080B8CB8
+	thumb_func_end SetFlyBirdPlayerSpriteId
 
-	thumb_func_start sub_080B8CD4
-sub_080B8CD4: @ 0x080B8CD4
+	thumb_func_start SpriteCB_FlyBirdLeaveBall
+SpriteCB_FlyBirdLeaveBall: @ 0x080B8CD4
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x3c
@@ -7762,10 +7762,10 @@ _080B8D80:
 _080B8D88: .4byte gFieldEffectData_085371F4
 _080B8D8C: .4byte 0x0000FFD0
 _080B8D90: .4byte 0x000007FF
-	thumb_func_end sub_080B8CD4
+	thumb_func_end SpriteCB_FlyBirdLeaveBall
 
-	thumb_func_start sub_080B8D94
-sub_080B8D94: @ 0x080B8D94
+	thumb_func_start SpriteCB_FlyBirdSwoopDown
+SpriteCB_FlyBirdSwoopDown: @ 0x080B8D94
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #0x32
@@ -7824,10 +7824,10 @@ _080B8DFE:
 	bx r0
 	.align 2, 0
 _080B8E04: .4byte 0x020205AC
-	thumb_func_end sub_080B8D94
+	thumb_func_end SpriteCB_FlyBirdSwoopDown
 
-	thumb_func_start sub_080B8E08
-sub_080B8E08: @ 0x080B8E08
+	thumb_func_start SpriteCB_FlyBirdReturnToBall
+SpriteCB_FlyBirdReturnToBall: @ 0x080B8E08
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x3c
@@ -7940,16 +7940,16 @@ _080B8EDC:
 	.align 2, 0
 _080B8EE4: .4byte gFieldEffectData_085371F4
 _080B8EE8: .4byte 0x0000FFE0
-	thumb_func_end sub_080B8E08
+	thumb_func_end SpriteCB_FlyBirdReturnToBall
 
-	thumb_func_start sub_080B8EEC
-sub_080B8EEC: @ 0x080B8EEC
+	thumb_func_start StartFlyBirdReturnToBall
+StartFlyBirdReturnToBall: @ 0x080B8EEC
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r4, #0
-	bl sub_080B8C7C
+	bl StartFlyBirdSwoopDown
 	ldr r1, _080B8F10
 	lsls r0, r4, #4
 	adds r0, r0, r4
@@ -7964,7 +7964,7 @@ sub_080B8EEC: @ 0x080B8EEC
 	.align 2, 0
 _080B8F10: .4byte 0x020205AC
 _080B8F14: .4byte 0x080B8E09
-	thumb_func_end sub_080B8EEC
+	thumb_func_end StartFlyBirdReturnToBall
 
 	thumb_func_start FldEff_FlyIn
 FldEff_FlyIn: @ 0x080B8F18
@@ -7979,8 +7979,8 @@ FldEff_FlyIn: @ 0x080B8F18
 _080B8F28: .4byte 0x080B8F2D
 	thumb_func_end FldEff_FlyIn
 
-	thumb_func_start sub_080B8F2C
-sub_080B8F2C: @ 0x080B8F2C
+	thumb_func_start Task_FlyIn
+Task_FlyIn: @ 0x080B8F2C
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -8002,10 +8002,10 @@ sub_080B8F2C: @ 0x080B8F2C
 	.align 2, 0
 _080B8F54: .4byte 0x085371FC
 _080B8F58: .4byte 0x03005B60
-	thumb_func_end sub_080B8F2C
+	thumb_func_end Task_FlyIn
 
-	thumb_func_start sub_080B8F5C
-sub_080B8F5C: @ 0x080B8F5C
+	thumb_func_start FlyInFieldEffect_BirdSwoopDown
+FlyInFieldEffect_BirdSwoopDown: @ 0x080B8F5C
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, _080B9004
@@ -8043,7 +8043,7 @@ _080B8F86:
 	beq _080B8FAE
 	ldrb r0, [r4, #0x1a]
 	movs r1, #0
-	bl sub_081554E8
+	bl SetSurfBlob_BobState
 _080B8FAE:
 	movs r0, #3
 	bl GetPlayerAvatarGraphicsIdByStateId
@@ -8069,14 +8069,14 @@ _080B8FAE:
 	rsbs r0, r0, #0
 	ands r0, r1
 	strb r0, [r4, #1]
-	bl sub_080B8C1C
+	bl CreateFlyBirdSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r5, #0xa]
-	bl sub_080B8C7C
+	bl StartFlyBirdSwoopDown
 	ldrb r0, [r5, #0xa]
 	ldrb r1, [r4, #4]
-	bl sub_080B8CB8
+	bl SetFlyBirdPlayerSpriteId
 _080B8FFE:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -8085,10 +8085,10 @@ _080B8FFE:
 _080B9004: .4byte 0x02037230
 _080B9008: .4byte 0x02036FF0
 _080B900C: .4byte 0x020205AC
-	thumb_func_end sub_080B8F5C
+	thumb_func_end FlyInFieldEffect_BirdSwoopDown
 
-	thumb_func_start sub_080B9010
-sub_080B9010: @ 0x080B9010
+	thumb_func_start FlyInFieldEffect_FlyInWithBird
+FlyInFieldEffect_FlyInWithBird: @ 0x080B9010
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrh r1, [r5, #0xc]
@@ -8117,7 +8117,7 @@ _080B9028:
 	adds r4, r4, r0
 	ldrb r0, [r5, #0xa]
 	movs r1, #0x40
-	bl sub_080B8CB8
+	bl SetFlyBirdPlayerSpriteId
 	ldrh r0, [r4, #0x24]
 	ldrh r1, [r4, #0x20]
 	adds r0, r0, r1
@@ -8141,10 +8141,10 @@ _080B9068:
 _080B9070: .4byte 0x02037230
 _080B9074: .4byte 0x02036FF0
 _080B9078: .4byte 0x020205AC
-	thumb_func_end sub_080B9010
+	thumb_func_end FlyInFieldEffect_FlyInWithBird
 
-	thumb_func_start sub_080B907C
-sub_080B907C: @ 0x080B907C
+	thumb_func_start FlyInFieldEffect_JumpOffBird
+FlyInFieldEffect_JumpOffBird: @ 0x080B907C
 	push {r4, lr}
 	sub sp, #0x24
 	adds r4, r0, #0
@@ -8184,14 +8184,14 @@ _080B90BA:
 _080B90C4: .4byte gFieldEffectData_08537218
 _080B90C8: .4byte 0x02037230
 _080B90CC: .4byte 0x020205AC
-	thumb_func_end sub_080B907C
+	thumb_func_end FlyInFieldEffect_JumpOffBird
 
-	thumb_func_start sub_080B90D0
-sub_080B90D0: @ 0x080B90D0
+	thumb_func_start FlyInFieldEffect_FieldMovePose
+FlyInFieldEffect_FieldMovePose: @ 0x080B90D0
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldrb r0, [r6, #0xa]
-	bl sub_080B8C60
+	bl GetFlyBirdAnimCompleted
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B9134
@@ -8227,7 +8227,7 @@ sub_080B90D0: @ 0x080B90D0
 	movs r1, #2
 	orrs r0, r1
 	strb r0, [r4]
-	bl sub_0808BA78
+	bl SetPlayerAvatarFieldMove
 	adds r0, r5, #0
 	movs r1, #0x39
 	bl EventObjectSetHeldMovement
@@ -8242,10 +8242,10 @@ _080B9134:
 _080B913C: .4byte 0x02037230
 _080B9140: .4byte 0x02036FF0
 _080B9144: .4byte 0x020205AC
-	thumb_func_end sub_080B90D0
+	thumb_func_end FlyInFieldEffect_FieldMovePose
 
-	thumb_func_start sub_080B9148
-sub_080B9148: @ 0x080B9148
+	thumb_func_start FlyInFieldEffect_BirdReturnToBall
+FlyInFieldEffect_BirdReturnToBall: @ 0x080B9148
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080B9178
@@ -8263,7 +8263,7 @@ sub_080B9148: @ 0x080B9148
 	adds r0, #1
 	strh r0, [r4, #8]
 	ldrb r0, [r4, #0xa]
-	bl sub_080B8EEC
+	bl StartFlyBirdReturnToBall
 _080B9170:
 	pop {r4}
 	pop {r0}
@@ -8271,14 +8271,14 @@ _080B9170:
 	.align 2, 0
 _080B9178: .4byte 0x02037230
 _080B917C: .4byte 0x02036FF0
-	thumb_func_end sub_080B9148
+	thumb_func_end FlyInFieldEffect_BirdReturnToBall
 
-	thumb_func_start sub_080B9180
-sub_080B9180: @ 0x080B9180
+	thumb_func_start FlyInFieldEffect_WaitBirdReturn
+FlyInFieldEffect_WaitBirdReturn: @ 0x080B9180
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #0xa]
-	bl sub_080B8C60
+	bl GetFlyBirdAnimCompleted
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B91AC
@@ -8301,10 +8301,10 @@ _080B91AC:
 	bx r0
 	.align 2, 0
 _080B91B4: .4byte 0x020205AC
-	thumb_func_end sub_080B9180
+	thumb_func_end FlyInFieldEffect_WaitBirdReturn
 
-	thumb_func_start sub_080B91B8
-sub_080B91B8: @ 0x080B91B8
+	thumb_func_start FlyInFieldEffect_End
+FlyInFieldEffect_End: @ 0x080B91B8
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldrh r0, [r5, #0xa]
@@ -8329,7 +8329,7 @@ sub_080B91B8: @ 0x080B91B8
 	movs r7, #3
 	ldrb r0, [r4, #0x1a]
 	movs r1, #1
-	bl sub_081554E8
+	bl SetSurfBlob_BobState
 _080B91EC:
 	adds r0, r7, #0
 	bl GetPlayerAvatarGraphicsIdByStateId
@@ -8360,10 +8360,10 @@ _080B9222:
 _080B9228: .4byte 0x02037230
 _080B922C: .4byte 0x02036FF0
 _080B9230: .4byte 0x080B8F2D
-	thumb_func_end sub_080B91B8
+	thumb_func_end FlyInFieldEffect_End
 
-	thumb_func_start sub_080B9234
-sub_080B9234: @ 0x080B9234
+	thumb_func_start FldEff_DestroyDeoxysRock
+FldEff_DestroyDeoxysRock: @ 0x080B9234
 	push {r4, lr}
 	sub sp, #4
 	ldr r4, _080B9278
@@ -8408,7 +8408,7 @@ _080B928A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080B9234
+	thumb_func_end FldEff_DestroyDeoxysRock
 
 	thumb_func_start sub_080B9294
 sub_080B9294: @ 0x080B9294

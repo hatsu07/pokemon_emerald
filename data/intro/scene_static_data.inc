@@ -62,7 +62,7 @@ sAnims_Sparkle: @ 0x085C5B68
 .globl sSpriteTemplate_Sparkle
 sSpriteTemplate_Sparkle: @ 0x085C5B6C
 	@ callback is upstream SpriteCB_Sparkle.
-	rodata_sprite_template INTRO_TAG_SPARKLE, INTRO_TAG_SPARKLE, sOamData_Sparkle, sAnims_Sparkle, 0, gDummySpriteAffineAnimTable, sub_0816D11C
+	rodata_sprite_template INTRO_TAG_SPARKLE, INTRO_TAG_SPARKLE, sOamData_Sparkle, sAnims_Sparkle, 0, gDummySpriteAffineAnimTable, SpriteCB_Sparkle
 
 .globl sSparkleCoords
 sSparkleCoords: @ 0x085C5B84
@@ -111,7 +111,7 @@ sAnims_Volbeat: @ 0x085C5BF0
 .globl sSpriteTemplate_Volbeat
 sSpriteTemplate_Volbeat: @ 0x085C5BF4
 	@ callback is upstream SpriteCB_Volbeat.
-	rodata_sprite_template INTRO_TAG_VOLBEAT, INTRO_TAG_VOLBEAT, sOamData_Volbeat, sAnims_Volbeat, 0, gDummySpriteAffineAnimTable, sub_0816D600
+	rodata_sprite_template INTRO_TAG_VOLBEAT, INTRO_TAG_VOLBEAT, sOamData_Volbeat, sAnims_Volbeat, 0, gDummySpriteAffineAnimTable, SpriteCB_Volbeat
 
 sOamData_Torchic: @ 0x085C5C0C
 	rodata_sprite_oam_data 160, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0
@@ -144,7 +144,7 @@ sAnims_Torchic: @ 0x085C5C4C
 .globl sSpriteTemplate_Torchic
 sSpriteTemplate_Torchic: @ 0x085C5C58
 	@ callback is upstream SpriteCB_Torchic.
-	rodata_sprite_template INTRO_TAG_TORCHIC, INTRO_TAG_TORCHIC, sOamData_Torchic, sAnims_Torchic, 0, gDummySpriteAffineAnimTable, sub_0816D7A4
+	rodata_sprite_template INTRO_TAG_TORCHIC, INTRO_TAG_TORCHIC, sOamData_Torchic, sAnims_Torchic, 0, gDummySpriteAffineAnimTable, SpriteCB_Torchic
 
 sOamData_Manectric: @ 0x085C5C70
 	rodata_sprite_oam_data 160, 0, 0, 0, 0, 0, 0, 0, 3, 0, 1, 0, 0
@@ -162,7 +162,7 @@ sAnims_Manectric: @ 0x085C5C8C
 .globl sSpriteTemplate_Manectric
 sSpriteTemplate_Manectric: @ 0x085C5C90
 	@ callback is upstream SpriteCB_Manectric.
-	rodata_sprite_template INTRO_TAG_MANECTRIC, INTRO_TAG_MANECTRIC, sOamData_Manectric, sAnims_Manectric, 0, gDummySpriteAffineAnimTable, sub_0816D8CC
+	rodata_sprite_template INTRO_TAG_MANECTRIC, INTRO_TAG_MANECTRIC, sOamData_Manectric, sAnims_Manectric, 0, gDummySpriteAffineAnimTable, SpriteCB_Manectric
 
 .globl sSpriteSheet_Lightning
 sSpriteSheet_Lightning: @ 0x085C5CA8
@@ -566,7 +566,7 @@ sAnims_FlygonSilhouette: @ 0x085C6074
 
 .globl sSpriteTemplate_FlygonSilhouette
 sSpriteTemplate_FlygonSilhouette: @ 0x085C6078
-	rodata_sprite_template INTRO_TAG_FLYGON_SILHOUETTE, INTRO_TAG_FLYGON_SILHOUETTE, sOamData_FlygonSilhouette, sAnims_FlygonSilhouette, 0, gDummySpriteAffineAnimTable, sub_0816FCD4
+	rodata_sprite_template INTRO_TAG_FLYGON_SILHOUETTE, INTRO_TAG_FLYGON_SILHOUETTE, sOamData_FlygonSilhouette, sAnims_FlygonSilhouette, 0, gDummySpriteAffineAnimTable, SpriteCB_FlygonSilhouette
 
 .globl sSpriteSheet_WaterDropsAndLogo
 sSpriteSheet_WaterDropsAndLogo: @ 0x085C6090

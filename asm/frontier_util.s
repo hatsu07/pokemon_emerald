@@ -411,7 +411,7 @@ _081A1978: .4byte gFrontierUtilData_085DD228
 	thumb_func_start sub_081A197C
 sub_081A197C: @ 0x081A197C
 	push {r4, r5, r6, r7, lr}
-	bl sub_081B81F8
+	bl ClearSelectedPartyOrder
 	movs r3, #0
 	ldr r4, _081A19B4
 	ldrh r0, [r4]
@@ -453,8 +453,8 @@ DoSoftReset_: @ 0x081A19C4
 	.align 2, 0
 	thumb_func_end DoSoftReset_
 
-	thumb_func_start sub_081A19D0
-sub_081A19D0: @ 0x081A19D0
+	thumb_func_start SetFrontierTrainers
+SetFrontierTrainers: @ 0x081A19D0
 	ldr r1, _081A19D8
 	ldr r0, _081A19DC
 	str r0, [r1]
@@ -462,10 +462,10 @@ sub_081A19D0: @ 0x081A19D0
 	.align 2, 0
 _081A19D8: .4byte 0x0203B954
 _081A19DC: .4byte gBattleFrontierTrainers
-	thumb_func_end sub_081A19D0
+	thumb_func_end SetFrontierTrainers
 
-	thumb_func_start sub_081A19E0
-sub_081A19E0: @ 0x081A19E0
+	thumb_func_start SaveSelectedParty
+SaveSelectedParty: @ 0x081A19E0
 	push {r4, r5, lr}
 	movs r4, #0
 	movs r5, #0x64
@@ -511,7 +511,7 @@ _081A1A30: .4byte 0x03005AF0
 _081A1A34: .4byte 0x00000CAA
 _081A1A38: .4byte 0x03005AEC
 _081A1A3C: .4byte 0x02024190
-	thumb_func_end sub_081A19E0
+	thumb_func_end SaveSelectedParty
 
 	thumb_func_start ShowFacilityResultsWindow
 ShowFacilityResultsWindow: @ 0x081A1A40
@@ -4187,8 +4187,8 @@ _081A385E:
 	bx r1
 	thumb_func_end GetCurrentFacilityWinStreak
 
-	thumb_func_start sub_081A3864
-sub_081A3864: @ 0x081A3864
+	thumb_func_start ResetFrontierTrainerIds
+ResetFrontierTrainerIds: @ 0x081A3864
 	push {r4, r5, lr}
 	movs r2, #0
 	ldr r5, _081A388C
@@ -4213,10 +4213,10 @@ _081A3870:
 _081A388C: .4byte 0x03005AF0
 _081A3890: .4byte 0x00000CB4
 _081A3894: .4byte 0x0000FFFF
-	thumb_func_end sub_081A3864
+	thumb_func_end ResetFrontierTrainerIds
 
-	thumb_func_start sub_081A3898
-sub_081A3898: @ 0x081A3898
+	thumb_func_start IsTrainerFrontierBrain
+IsTrainerFrontierBrain: @ 0x081A3898
 	push {lr}
 	ldr r0, _081A38AC
 	ldrh r1, [r0]
@@ -4239,7 +4239,7 @@ _081A38BC:
 	bx r0
 	.align 2, 0
 _081A38C4: .4byte 0x02037290
-	thumb_func_end sub_081A3898
+	thumb_func_end IsTrainerFrontierBrain
 
 	thumb_func_start GetPlayerSymbolCountForFacility
 GetPlayerSymbolCountForFacility: @ 0x081A38C8
@@ -4267,8 +4267,8 @@ _081A38F4: .4byte 0x000008C4
 _081A38F8: .4byte 0x000008C5
 	thumb_func_end GetPlayerSymbolCountForFacility
 
-	thumb_func_start sub_081A38FC
-sub_081A38FC: @ 0x081A38FC
+	thumb_func_start GiveBattlePoints
+GiveBattlePoints: @ 0x081A38FC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4446,14 +4446,14 @@ _081A3A66:
 	ldrh r5, [r0]
 	ldrb r0, [r7]
 	adds r5, r5, r0
-	bl sub_080EF864
+	bl IncrementDailyBattlePoints
 	mov r2, sb
 	ldrh r0, [r2]
 	cmp r0, r8
 	bne _081A3A86
 	adds r5, #0xa
 	movs r0, #0xa
-	bl sub_080EF864
+	bl IncrementDailyBattlePoints
 _081A3A86:
 	ldr r0, _081A3AC4
 	cmp r5, r0
@@ -4480,10 +4480,10 @@ _081A3AB8: .4byte 0x02021C40
 _081A3ABC: .4byte 0x0000270F
 _081A3AC0: .4byte 0x00000EBA
 _081A3AC4: .4byte 0x0000FFFF
-	thumb_func_end sub_081A38FC
+	thumb_func_end GiveBattlePoints
 
-	thumb_func_start sub_081A3AC8
-sub_081A3AC8: @ 0x081A3AC8
+	thumb_func_start GetFacilitySymbolCount
+GetFacilitySymbolCount: @ 0x081A3AC8
 	push {r4, lr}
 	ldr r0, _081A3AE8
 	bl VarGet
@@ -4500,7 +4500,7 @@ sub_081A3AC8: @ 0x081A3AC8
 	.align 2, 0
 _081A3AE8: .4byte 0x000040CF
 _081A3AEC: .4byte 0x02037290
-	thumb_func_end sub_081A3AC8
+	thumb_func_end GetFacilitySymbolCount
 
 	thumb_func_start sub_081A3AF0
 sub_081A3AF0: @ 0x081A3AF0
@@ -5175,8 +5175,8 @@ _081A402C: .4byte 0x00000E1A
 _081A4030: .4byte 0x0000270E
 	thumb_func_end sub_081A3EBC
 
-	thumb_func_start sub_081A4034
-sub_081A4034: @ 0x081A4034
+	thumb_func_start RestoreHeldItems
+RestoreHeldItems: @ 0x081A4034
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	movs r4, #0
@@ -5226,7 +5226,7 @@ _081A408C: .4byte 0x03005AEC
 _081A4090: .4byte 0x03005AF0
 _081A4094: .4byte 0x00000CAA
 _081A4098: .4byte 0x02024190
-	thumb_func_end sub_081A4034
+	thumb_func_end RestoreHeldItems
 
 	thumb_func_start PrintAligned
 PrintAligned: @ 0x081A409C
@@ -5285,8 +5285,8 @@ _081A4100: .4byte 0x02021C54
 _081A4104: .4byte 0x0203886A
 	thumb_func_end GetFrontierBrainTrainerClass
 
-	thumb_func_start sub_081A4108
-sub_081A4108: @ 0x081A4108
+	thumb_func_start ResetSketchedMoves
+ResetSketchedMoves: @ 0x081A4108
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5413,7 +5413,7 @@ _081A41F8: .4byte 0x03005AF0
 _081A41FC: .4byte 0x00000CAA
 _081A4200: .4byte 0x02024190
 _081A4204: .4byte 0x03005AEC
-	thumb_func_end sub_081A4108
+	thumb_func_end ResetSketchedMoves
 
 	thumb_func_start GetFrontierBrainTrainerPicIndex
 GetFrontierBrainTrainerPicIndex: @ 0x081A4208

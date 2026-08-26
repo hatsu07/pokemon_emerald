@@ -180,7 +180,7 @@ _0816AD12:
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	movs r0, #0
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r1, _0816ADA8
@@ -497,7 +497,7 @@ InitItemStorageMenu: @ 0x0816AFA8
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	movs r0, #0
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r0, _0816B03C
@@ -638,7 +638,7 @@ Task_ItemStorage_Deposit: @ 0x0816B114
 	cmp r0, #0
 	bne _0816B134
 	bl CleanupOverworldWindowsAndTilemaps
-	bl sub_081AA98C
+	bl CB2_GoToItemDepositMenu
 	adds r0, r4, #0
 	bl DestroyTask
 _0816B134:
@@ -649,8 +649,8 @@ _0816B134:
 _0816B13C: .4byte 0x02037C74
 	thumb_func_end Task_ItemStorage_Deposit
 
-	thumb_func_start sub_0816B140
-sub_0816B140: @ 0x0816B140
+	thumb_func_start CB2_PlayerPCExitBagMenu
+CB2_PlayerPCExitBagMenu: @ 0x0816B140
 	push {lr}
 	ldr r0, _0816B154
 	ldr r1, _0816B158
@@ -663,7 +663,7 @@ sub_0816B140: @ 0x0816B140
 _0816B154: .4byte 0x03005B0C
 _0816B158: .4byte 0x0816B161
 _0816B15C: .4byte 0x08085A31
-	thumb_func_end sub_0816B140
+	thumb_func_end CB2_PlayerPCExitBagMenu
 
 	thumb_func_start Mailbox_DoRedrawMailboxMenuAfterReturn
 Mailbox_DoRedrawMailboxMenuAfterReturn: @ 0x0816B160
@@ -736,7 +736,7 @@ ItemStorage_Withdraw: @ 0x0816B1BC
 _0816B1E4: .4byte 0x03005B68
 _0816B1E8:
 	adds r0, r5, #0
-	bl sub_0816B300
+	bl ItemStorage_EraseMainMenu
 	ldr r1, _0816B200
 	ldr r2, _0816B204
 	adds r0, r5, #0
@@ -774,7 +774,7 @@ ItemStorage_Toss: @ 0x0816B208
 _0816B230: .4byte 0x03005B68
 _0816B234:
 	adds r0, r5, #0
-	bl sub_0816B300
+	bl ItemStorage_EraseMainMenu
 	ldr r1, _0816B24C
 	ldr r2, _0816B250
 	adds r0, r5, #0
@@ -803,7 +803,7 @@ ItemStorage_WithdrawToss_Helper: @ 0x0816B254
 	adds r0, r5, r6
 	strh r1, [r0, #6]
 	adds r0, r4, #0
-	bl sub_0816B300
+	bl ItemStorage_EraseMainMenu
 	ldr r1, _0816B2BC
 	movs r0, #0
 	strh r0, [r1]
@@ -812,7 +812,7 @@ ItemStorage_WithdrawToss_Helper: @ 0x0816B254
 	strb r0, [r1, #9]
 	adds r0, r4, #0
 	bl ItemStorage_SetItemAndMailCount
-	bl sub_0816BA54
+	bl ItemStorage_Init
 	bl FreeAndReserveObjectSpritePalettes
 	bl LoadListMenuArrowsGfx
 	ldr r0, _0816B2C0
@@ -846,7 +846,7 @@ ItemStorage_Exit: @ 0x0816B2C8
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r4, #0
-	bl sub_0816B300
+	bl ItemStorage_EraseMainMenu
 	adds r0, r4, #0
 	bl ReshowPlayerPC
 	pop {r4}
@@ -874,8 +874,8 @@ _0816B2FA:
 	bx r0
 	thumb_func_end ItemStorage_SetItemAndMailCount
 
-	thumb_func_start sub_0816B300
-sub_0816B300: @ 0x0816B300
+	thumb_func_start ItemStorage_EraseMainMenu
+ItemStorage_EraseMainMenu: @ 0x0816B300
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -898,7 +898,7 @@ sub_0816B300: @ 0x0816B300
 	bx r0
 	.align 2, 0
 _0816B330: .4byte 0x03005B68
-	thumb_func_end sub_0816B300
+	thumb_func_end ItemStorage_EraseMainMenu
 
 	thumb_func_start GetMailboxMailCount
 GetMailboxMailCount: @ 0x0816B334
@@ -1276,7 +1276,7 @@ Mailbox_PrintMailOptions: @ 0x0816B5E8
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	movs r0, #0
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r1, _0816B664
@@ -1675,7 +1675,7 @@ Mailbox_DoGiveMailPokeMenu: @ 0x0816B938
 	bne _0816B95C
 	bl sub_081D1508
 	bl CleanupOverworldWindowsAndTilemaps
-	bl sub_081B80E8
+	bl ChooseMonToGiveMailFromMailbox
 	adds r0, r4, #0
 	bl DestroyTask
 _0816B95C:
@@ -1800,8 +1800,8 @@ _0816BA4C: .4byte 0x03005B60
 _0816BA50: .4byte 0x0816B489
 	thumb_func_end Mailbox_Cancel
 
-	thumb_func_start sub_0816BA54
-sub_0816BA54: @ 0x0816BA54
+	thumb_func_start ItemStorage_Init
+ItemStorage_Init: @ 0x0816BA54
 	push {r4, lr}
 	ldr r4, _0816BA8C
 	movs r0, #0xce
@@ -1832,16 +1832,16 @@ sub_0816BA54: @ 0x0816BA54
 _0816BA8C: .4byte 0x0203B990
 _0816BA90: .4byte 0x00000666
 _0816BA94: .4byte 0x00000667
-	thumb_func_end sub_0816BA54
+	thumb_func_end ItemStorage_Init
 
-	thumb_func_start sub_0816BA98
-sub_0816BA98: @ 0x0816BA98
+	thumb_func_start ItemStorage_Free
+ItemStorage_Free: @ 0x0816BA98
 	push {r4, lr}
 	movs r4, #0
 _0816BA9C:
 	lsls r0, r4, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_0816BB04
+	bl ItemStorage_RemoveWindow
 	adds r4, #1
 	cmp r4, #5
 	bls _0816BA9C
@@ -1853,10 +1853,10 @@ _0816BA9C:
 	bx r0
 	.align 2, 0
 _0816BAB8: .4byte 0x0203B990
-	thumb_func_end sub_0816BA98
+	thumb_func_end ItemStorage_Free
 
-	thumb_func_start sub_0816BABC
-sub_0816BABC: @ 0x0816BABC
+	thumb_func_start ItemStorage_AddWindow
+ItemStorage_AddWindow: @ 0x0816BABC
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1890,10 +1890,10 @@ _0816BAF4:
 	.align 2, 0
 _0816BAFC: .4byte 0x0203B990
 _0816BB00: .4byte gPlayerPcData_085C0C40
-	thumb_func_end sub_0816BABC
+	thumb_func_end ItemStorage_AddWindow
 
-	thumb_func_start sub_0816BB04
-sub_0816BB04: @ 0x0816BB04
+	thumb_func_start ItemStorage_RemoveWindow
+ItemStorage_RemoveWindow: @ 0x0816BB04
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1922,7 +1922,7 @@ _0816BB38:
 	bx r0
 	.align 2, 0
 _0816BB40: .4byte 0x0203B990
-	thumb_func_end sub_0816BB04
+	thumb_func_end ItemStorage_RemoveWindow
 
 	thumb_func_start ItemStorage_RefreshListMenu
 ItemStorage_RefreshListMenu: @ 0x0816BB44
@@ -1998,7 +1998,7 @@ _0816BB98:
 	ldm r0!, {r2, r3, r6}
 	stm r1!, {r2, r3, r6}
 	movs r0, #0
-	bl sub_0816BABC
+	bl ItemStorage_AddWindow
 	strb r0, [r4, #0x10]
 	ldr r1, _0816BBF0
 	ldrb r0, [r1, #5]
@@ -2050,7 +2050,7 @@ _0816BC2E:
 	ldrb r0, [r0]
 	cmp r0, #0xff
 	bne _0816BC78
-	bl sub_0816BEFC
+	bl ItemStorage_EraseItemIcon
 	movs r0, #2
 	rsbs r0, r0, #0
 	cmp r4, r0
@@ -2063,7 +2063,7 @@ _0816BC2E:
 	lsls r1, r1, #3
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	bl sub_0816BE94
+	bl ItemStorage_DrawItemIcon
 	b _0816BC72
 	.align 2, 0
 _0816BC60: .4byte 0x0203B990
@@ -2071,7 +2071,7 @@ _0816BC64: .4byte 0x00000666
 _0816BC68: .4byte 0x03005AEC
 _0816BC6C:
 	ldr r0, _0816BC80
-	bl sub_0816BE94
+	bl ItemStorage_DrawItemIcon
 _0816BC72:
 	adds r0, r4, #0
 	bl sub_0816BD24
@@ -2110,7 +2110,7 @@ fish4_goto_x5_or_x6: @ 0x0816BC84
 	adds r0, r5, #0
 	movs r1, #0
 	movs r2, #0xff
-	bl sub_0816BE14
+	bl ItemStorage_DrawSwapArrow
 	b _0816BCCE
 	.align 2, 0
 _0816BCBC: .4byte 0x0203B990
@@ -2119,7 +2119,7 @@ _0816BCC4:
 	adds r0, r5, #0
 	movs r1, #0xff
 	movs r2, #0xff
-	bl sub_0816BE14
+	bl ItemStorage_DrawSwapArrow
 _0816BCCE:
 	ldr r0, _0816BD10
 	ldr r1, _0816BD14
@@ -2264,8 +2264,8 @@ _0816BDE2:
 _0816BDE8: .4byte 0x0203B984
 	thumb_func_end ItemStorage_RemoveScrollIndicator
 
-	thumb_func_start sub_0816BDEC
-sub_0816BDEC: @ 0x0816BDEC
+	thumb_func_start ItemStorage_SetSwapArrow
+ItemStorage_SetSwapArrow: @ 0x0816BDEC
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
@@ -2280,14 +2280,14 @@ sub_0816BDEC: @ 0x0816BDEC
 	lsrs r0, r0, #0x18
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_0816BE14
+	bl ItemStorage_DrawSwapArrow
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0816BDEC
+	thumb_func_end ItemStorage_SetSwapArrow
 
-	thumb_func_start sub_0816BE14
-sub_0816BE14: @ 0x0816BE14
+	thumb_func_start ItemStorage_DrawSwapArrow
+ItemStorage_DrawSwapArrow: @ 0x0816BE14
 	push {r4, r5, r6, lr}
 	sub sp, #0x14
 	lsls r0, r0, #0x18
@@ -2349,10 +2349,10 @@ _0816BE84:
 	.align 2, 0
 _0816BE8C: .4byte gPlayerPcData_085C0C70
 _0816BE90: .4byte 0x085C9421
-	thumb_func_end sub_0816BE14
+	thumb_func_end ItemStorage_DrawSwapArrow
 
-	thumb_func_start sub_0816BE94
-sub_0816BE94: @ 0x0816BE94
+	thumb_func_start ItemStorage_DrawItemIcon
+ItemStorage_DrawItemIcon: @ 0x0816BE94
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -2400,10 +2400,10 @@ _0816BEEC: .4byte 0x0203B990
 _0816BEF0: .4byte 0x00000667
 _0816BEF4: .4byte 0x000013F6
 _0816BEF8: .4byte 0x020205AC
-	thumb_func_end sub_0816BE94
+	thumb_func_end ItemStorage_DrawItemIcon
 
-	thumb_func_start sub_0816BEFC
-sub_0816BEFC: @ 0x0816BEFC
+	thumb_func_start ItemStorage_EraseItemIcon
+ItemStorage_EraseItemIcon: @ 0x0816BEFC
 	push {r4, r5, lr}
 	ldr r0, _0816BF34
 	ldr r0, [r0]
@@ -2435,10 +2435,10 @@ _0816BF34: .4byte 0x0203B990
 _0816BF38: .4byte 0x00000667
 _0816BF3C: .4byte 0x000013F6
 _0816BF40: .4byte 0x020205AC
-	thumb_func_end sub_0816BEFC
+	thumb_func_end ItemStorage_EraseItemIcon
 
-	thumb_func_start sub_0816BF44
-sub_0816BF44: @ 0x0816BF44
+	thumb_func_start ItemStorage_CompactList
+ItemStorage_CompactList: @ 0x0816BF44
 	push {lr}
 	sub sp, #4
 	bl CompactPCItems
@@ -2452,28 +2452,28 @@ sub_0816BF44: @ 0x0816BF44
 	movs r1, #8
 	str r1, [sp]
 	movs r1, #0x32
-	bl sub_08122218
+	bl SetItemListPerPageCount
 	add sp, #4
 	pop {r0}
 	bx r0
 	.align 2, 0
 _0816BF6C: .4byte 0x03005AEC
 _0816BF70: .4byte 0x0203B988
-	thumb_func_end sub_0816BF44
+	thumb_func_end ItemStorage_CompactList
 
-	thumb_func_start sub_0816BF74
-sub_0816BF74: @ 0x0816BF74
+	thumb_func_start ItemStorage_CompactCursor
+ItemStorage_CompactCursor: @ 0x0816BF74
 	push {lr}
 	ldr r0, _0816BF88
 	subs r1, r0, #2
 	ldrb r2, [r1, #4]
 	ldrb r3, [r1, #5]
-	bl sub_08122268
+	bl SetCursorWithinListBounds
 	pop {r0}
 	bx r0
 	.align 2, 0
 _0816BF88: .4byte 0x0203B986
-	thumb_func_end sub_0816BF74
+	thumb_func_end ItemStorage_CompactCursor
 
 	thumb_func_start ItemStorage_ProcessWithdrawTossInput
 ItemStorage_ProcessWithdrawTossInput: @ 0x0816BF8C
@@ -2490,7 +2490,7 @@ ItemStorage_ProcessWithdrawTossInput: @ 0x0816BF8C
 _0816BFA0:
 	lsls r0, r4, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_0816BABC
+	bl ItemStorage_AddWindow
 	adds r4, #1
 	cmp r4, #3
 	bls _0816BFA0
@@ -2540,8 +2540,8 @@ _0816C002:
 	ldrb r0, [r0]
 	movs r1, #2
 	bl CopyWindowToVram
-	bl sub_0816BF44
-	bl sub_0816BF74
+	bl ItemStorage_CompactList
+	bl ItemStorage_CompactCursor
 	bl ItemStorage_RefreshListMenu
 	ldr r0, _0816C060
 	ldr r2, _0816C064
@@ -2776,7 +2776,7 @@ ItemStorage_GoBackToPlayerPCMenu_InitStorage: @ 0x0816C1EC
 	lsls r4, r4, #3
 	ldr r0, _0816C23C
 	adds r4, r4, r0
-	bl sub_0816BEFC
+	bl ItemStorage_EraseItemIcon
 	bl ItemStorage_RemoveScrollIndicator
 	ldrb r0, [r4, #0xa]
 	movs r1, #0
@@ -2789,7 +2789,7 @@ ItemStorage_GoBackToPlayerPCMenu_InitStorage: @ 0x0816C1EC
 	adds r0, r0, r1
 	movs r1, #7
 	bl sub_081223BC
-	bl sub_0816BA98
+	bl ItemStorage_Free
 	movs r0, #0
 	movs r1, #0
 	bl ClearDialogWindowAndFrame
@@ -2857,11 +2857,11 @@ ItemStorage_ItemSwapChoosePrompt: @ 0x0816C268
 	ldrb r0, [r1, #0xa]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0816BDEC
+	bl ItemStorage_SetSwapArrow
 	ldr r0, [r6]
 	adds r0, r0, r5
 	ldrb r0, [r0]
-	bl sub_0816C4A8
+	bl ItemStorage_UpdateSwapLinePos
 	ldr r0, _0816C304
 	ldr r1, [r0]
 	ldr r0, [r6]
@@ -2901,8 +2901,8 @@ _0816C30C: .4byte 0x0000FFF7
 _0816C310: .4byte 0x0816C315
 	thumb_func_end ItemStorage_ItemSwapChoosePrompt
 
-	thumb_func_start sub_0816C314
-sub_0816C314: @ 0x0816C314
+	thumb_func_start ItemStorage_ProcessItemSwapInput
+ItemStorage_ProcessItemSwapInput: @ 0x0816C314
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2944,7 +2944,7 @@ _0816C348:
 	movs r2, #0
 	bl SetSwapLineSpritesInvisibility
 	ldrb r0, [r4]
-	bl sub_0816C4A8
+	bl ItemStorage_UpdateSwapLinePos
 	movs r0, #2
 	rsbs r0, r0, #0
 	cmp r6, r0
@@ -2980,7 +2980,7 @@ _0816C3B2:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0816C314
+	thumb_func_end ItemStorage_ProcessItemSwapInput
 
 	thumb_func_start ItemStorage_DoItemSwap
 ItemStorage_DoItemSwap: @ 0x0816C3B8
@@ -3093,8 +3093,8 @@ _0816C4A0: .4byte 0x03005B60
 _0816C4A4: .4byte 0x0816C155
 	thumb_func_end ItemStorage_DoItemSwap
 
-	thumb_func_start sub_0816C4A8
-sub_0816C4A8: @ 0x0816C4A8
+	thumb_func_start ItemStorage_UpdateSwapLinePos
+ItemStorage_UpdateSwapLinePos: @ 0x0816C4A8
 	push {lr}
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
@@ -3115,10 +3115,10 @@ sub_0816C4A8: @ 0x0816C4A8
 	bx r0
 	.align 2, 0
 _0816C4D0: .4byte 0x0203B990
-	thumb_func_end sub_0816C4A8
+	thumb_func_end ItemStorage_UpdateSwapLinePos
 
-	thumb_func_start sub_0816C4D4
-sub_0816C4D4: @ 0x0816C4D4
+	thumb_func_start ItemStorage_PrintItemQuantity
+ItemStorage_PrintItemQuantity: @ 0x0816C4D4
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -3162,7 +3162,7 @@ sub_0816C4D4: @ 0x0816C4D4
 _0816C528: .4byte 0x02021C40
 _0816C52C: .4byte 0x02021C7C
 _0816C530: .4byte 0x085C943C
-	thumb_func_end sub_0816C4D4
+	thumb_func_end ItemStorage_PrintItemQuantity
 
 	thumb_func_start ItemStorage_DoItemAction
 ItemStorage_DoItemAction: @ 0x0816C534
@@ -3247,7 +3247,7 @@ _0816C5D4:
 	bl ItemStorage_PrintItemPcResponse
 _0816C5EC:
 	movs r0, #4
-	bl sub_0816BABC
+	bl ItemStorage_AddWindow
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldrh r1, [r6, #4]
@@ -3257,7 +3257,7 @@ _0816C5EC:
 	str r2, [sp, #4]
 	movs r2, #2
 	movs r3, #8
-	bl sub_0816C4D4
+	bl ItemStorage_PrintItemQuantity
 	ldr r1, _0816C628
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -3310,7 +3310,7 @@ ItemStorage_HandleQuantityRolling: @ 0x0816C630
 	cmp r0, #1
 	bne _0816C69C
 	movs r0, #4
-	bl sub_0816BABC
+	bl ItemStorage_AddWindow
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldrh r1, [r5, #4]
@@ -3320,7 +3320,7 @@ ItemStorage_HandleQuantityRolling: @ 0x0816C630
 	str r2, [sp, #4]
 	movs r2, #2
 	movs r3, #8
-	bl sub_0816C4D4
+	bl ItemStorage_PrintItemQuantity
 	b _0816C6FE
 	.align 2, 0
 _0816C68C: .4byte 0x03005B68
@@ -3337,7 +3337,7 @@ _0816C69C:
 	movs r0, #5
 	bl PlaySE
 	movs r0, #4
-	bl sub_0816BB04
+	bl ItemStorage_RemoveWindow
 	movs r1, #6
 	ldrsh r0, [r5, r1]
 	cmp r0, #0
@@ -3359,7 +3359,7 @@ _0816C6D0:
 	movs r0, #5
 	bl PlaySE
 	movs r0, #4
-	bl sub_0816BB04
+	bl ItemStorage_RemoveWindow
 	ldr r0, [r7]
 	adds r0, r0, r6
 	movs r2, #0x93
@@ -3646,8 +3646,8 @@ ItemStorage_HandleRemoveItem: @ 0x0816C914
 	adds r1, r4, #2
 	adds r2, r4, #0
 	bl DestroyListMenuTask
-	bl sub_0816BF44
-	bl sub_0816BF74
+	bl ItemStorage_CompactList
+	bl ItemStorage_CompactCursor
 	bl ItemStorage_RefreshListMenu
 	ldr r0, _0816C980
 	ldrh r1, [r4, #2]

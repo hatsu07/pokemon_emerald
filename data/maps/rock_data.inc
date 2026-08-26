@@ -1,10 +1,10 @@
-	@ pret/pokeemerald-jp direct xref for 0x0857280C: rock.s: sub_08111A64
+	@ pret/pokeemerald-jp direct xref for 0x0857280C: rock.s: CreateRolloutDirtSprite
 	.globl gMoveTwisterParticleData
 gMoveTwisterParticleData: @ 0x0857280C
 	@ analyzed canonical ROM range 0x0857280C-0x08572823
 gRolloutMudSpriteTemplate: @ 0x0857280C
 	rodata_sprite_template 0x275A, 0x275A, gOamData_AffineOff_ObjNormal_8x8, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimRolloutParticle
-	@ pret/pokeemerald-jp direct xref for 0x08572824: rock.s: sub_08111A64
+	@ pret/pokeemerald-jp direct xref for 0x08572824: rock.s: CreateRolloutDirtSprite
 	@ semantic battle-animation reconstruction: rock_b
 	@ ROM range 0x08572824-0x0857299B
 .LRockBattleAnimTemplateBoundary:

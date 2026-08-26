@@ -777,7 +777,7 @@ FldEff_TallGrass: @ 0x081543E8
 	adds r1, r4, #0
 	movs r2, #8
 	movs r3, #8
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _08154484
 	ldr r0, [r0, #0x10]
 	mov r1, sp
@@ -985,7 +985,7 @@ FldEff_JumpTallGrass: @ 0x08154594
 	adds r0, r4, #0
 	movs r2, #8
 	movs r3, #0xc
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _081545FC
 	ldr r0, [r0, #0x28]
 	movs r2, #0
@@ -1127,7 +1127,7 @@ FldEff_LongGrass: @ 0x08154694
 	adds r1, r4, #0
 	movs r2, #8
 	movs r3, #8
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _08154734
 	ldr r0, [r0, #0x3c]
 	mov r1, sp
@@ -1153,7 +1153,7 @@ FldEff_LongGrass: @ 0x08154694
 	orrs r0, r1
 	strb r0, [r2]
 	ldrb r0, [r5, #8]
-	bl sub_08096718
+	bl ElevationToPriority
 	movs r1, #3
 	ands r1, r0
 	lsls r1, r1, #2
@@ -1328,7 +1328,7 @@ FldEff_JumpLongGrass: @ 0x08154838
 	adds r0, r4, #0
 	movs r2, #8
 	movs r3, #8
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _081548A0
 	ldr r0, [r0, #0x40]
 	movs r2, #0
@@ -1592,7 +1592,7 @@ FldEff_SandFootprints: @ 0x08154A40
 	adds r0, r4, #0
 	movs r2, #8
 	movs r3, #8
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _08154AAC
 	ldr r0, [r0, #0x2c]
 	movs r2, #0
@@ -1649,7 +1649,7 @@ FldEff_DeepSandFootprints: @ 0x08154AB4
 	adds r0, r4, #0
 	movs r2, #8
 	movs r3, #8
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _08154B20
 	ldr r0, [r0, #0x5c]
 	movs r2, #0
@@ -1707,7 +1707,7 @@ FldEff_BikeTireTracks: @ 0x08154B28
 	adds r0, r4, #0
 	movs r2, #8
 	movs r3, #8
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _08154B94
 	ldr r0, [r0, #0x6c]
 	movs r2, #0
@@ -1995,7 +1995,7 @@ FldEff_JumpSmallSplash: @ 0x08154D58
 	adds r0, r4, #0
 	movs r2, #8
 	movs r3, #0xc
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _08154DC0
 	ldr r0, [r0, #0x38]
 	movs r2, #0
@@ -2052,7 +2052,7 @@ FldEff_JumpBigSplash: @ 0x08154DC8
 	adds r0, r4, #0
 	movs r2, #8
 	movs r3, #8
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _08154E30
 	ldr r0, [r0, #0x30]
 	movs r2, #0
@@ -2489,7 +2489,7 @@ FldEff_Unknown19: @ 0x0815512C
 	adds r0, r4, #0
 	movs r2, #8
 	movs r3, #8
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _08155190
 	ldr r0, [r0, #0x44]
 	movs r2, #0
@@ -2544,7 +2544,7 @@ FldEff_Unknown20: @ 0x08155198
 	adds r0, r4, #0
 	movs r2, #8
 	movs r3, #8
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _081551FC
 	ldr r0, [r0, #0x48]
 	movs r2, #0
@@ -2599,7 +2599,7 @@ FldEff_Unknown21: @ 0x08155204
 	adds r0, r4, #0
 	movs r2, #8
 	movs r3, #8
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _08155268
 	ldr r0, [r0, #0x4c]
 	movs r2, #0
@@ -2654,7 +2654,7 @@ FldEff_Unknown22: @ 0x08155270
 	adds r0, r4, #0
 	movs r2, #8
 	movs r3, #8
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _081552D4
 	ldr r0, [r0, #0x50]
 	movs r2, #0
@@ -2746,7 +2746,7 @@ FldEff_Ash: @ 0x08155310
 	adds r1, r4, #0
 	movs r2, #8
 	movs r3, #8
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _08155394
 	ldr r0, [r0, #0x18]
 	mov r1, sp
@@ -2926,7 +2926,7 @@ FldEff_SurfBlob: @ 0x08155470
 	adds r0, r4, #0
 	movs r2, #8
 	movs r3, #8
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _081554DC
 	ldr r0, [r0, #0x1c]
 	movs r2, #0
@@ -2977,8 +2977,8 @@ _081554E0: .4byte 0x020205AC
 _081554E4: .4byte 0x0000FFFF
 	thumb_func_end FldEff_SurfBlob
 
-	thumb_func_start sub_081554E8
-sub_081554E8: @ 0x081554E8
+	thumb_func_start SetSurfBlob_BobState
+SetSurfBlob_BobState: @ 0x081554E8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -3000,10 +3000,10 @@ sub_081554E8: @ 0x081554E8
 	bx lr
 	.align 2, 0
 _08155510: .4byte 0x020205AC
-	thumb_func_end sub_081554E8
+	thumb_func_end SetSurfBlob_BobState
 
-	thumb_func_start sub_08155514
-sub_08155514: @ 0x08155514
+	thumb_func_start SetSurfBlob_DontSyncAnim
+SetSurfBlob_DontSyncAnim: @ 0x08155514
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -3025,10 +3025,10 @@ sub_08155514: @ 0x08155514
 	bx lr
 	.align 2, 0
 _0815553C: .4byte 0x020205AC
-	thumb_func_end sub_08155514
+	thumb_func_end SetSurfBlob_DontSyncAnim
 
-	thumb_func_start sub_08155540
-sub_08155540: @ 0x08155540
+	thumb_func_start SetSurfBlob_PlayerOffset
+SetSurfBlob_PlayerOffset: @ 0x08155540
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3054,35 +3054,35 @@ sub_08155540: @ 0x08155540
 	.align 2, 0
 _0815556C: .4byte 0x020205AC
 _08155570: .4byte 0xFFFFF0FF
-	thumb_func_end sub_08155540
+	thumb_func_end SetSurfBlob_PlayerOffset
 
-	thumb_func_start sub_08155574
-sub_08155574: @ 0x08155574
+	thumb_func_start GetSurfBlob_BobState
+GetSurfBlob_BobState: @ 0x08155574
 	ldrh r1, [r0, #0x2e]
 	movs r0, #0xf
 	ands r0, r1
 	bx lr
-	thumb_func_end sub_08155574
+	thumb_func_end GetSurfBlob_BobState
 
-	thumb_func_start sub_0815557C
-sub_0815557C: @ 0x0815557C
+	thumb_func_start GetSurfBlob_DontSyncAnim
+GetSurfBlob_DontSyncAnim: @ 0x0815557C
 	ldrh r1, [r0, #0x2e]
 	movs r0, #0xf0
 	ands r0, r1
 	lsrs r0, r0, #4
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_0815557C
+	thumb_func_end GetSurfBlob_DontSyncAnim
 
-	thumb_func_start sub_08155588
-sub_08155588: @ 0x08155588
+	thumb_func_start GetSurfBlob_HasPlayerOffset
+GetSurfBlob_HasPlayerOffset: @ 0x08155588
 	ldrh r1, [r0, #0x2e]
 	movs r0, #0xf0
 	lsls r0, r0, #4
 	ands r0, r1
 	lsrs r0, r0, #8
 	bx lr
-	thumb_func_end sub_08155588
+	thumb_func_end GetSurfBlob_HasPlayerOffset
 
 	thumb_func_start UpdateSurfBlobFieldEffect
 UpdateSurfBlobFieldEffect: @ 0x08155594
@@ -3106,7 +3106,7 @@ UpdateSurfBlobFieldEffect: @ 0x08155594
 	bl SynchroniseSurfAnim
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_08155624
+	bl SynchronizeSurfPosition
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
@@ -3139,7 +3139,7 @@ SynchroniseSurfAnim: @ 0x081555EC
 	movs r2, #9
 	bl memcpy
 	adds r0, r4, #0
-	bl sub_0815557C
+	bl GetSurfBlob_DontSyncAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08155618
@@ -3158,8 +3158,8 @@ _08155618:
 _08155620: .4byte gFieldEffectHelpersData_085ACA68
 	thumb_func_end SynchroniseSurfAnim
 
-	thumb_func_start sub_08155624
-sub_08155624: @ 0x08155624
+	thumb_func_start SynchronizeSurfPosition
+SynchronizeSurfPosition: @ 0x08155624
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3236,7 +3236,7 @@ _081556AC:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08155624
+	thumb_func_end SynchronizeSurfPosition
 
 	thumb_func_start CreateBobbingEffect
 CreateBobbingEffect: @ 0x081556B8
@@ -3249,7 +3249,7 @@ CreateBobbingEffect: @ 0x081556B8
 	movs r2, #4
 	bl memcpy
 	adds r0, r4, #0
-	bl sub_08155574
+	bl GetSurfBlob_BobState
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r2, r0, #0
@@ -3283,7 +3283,7 @@ _08155708:
 	cmp r2, #2
 	beq _08155732
 	adds r0, r4, #0
-	bl sub_08155588
+	bl GetSurfBlob_HasPlayerOffset
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08155720
@@ -3310,8 +3310,8 @@ _08155732:
 	.align 2, 0
 	thumb_func_end CreateBobbingEffect
 
-	thumb_func_start sub_0815573C
-sub_0815573C: @ 0x0815573C
+	thumb_func_start StartUnderwaterSurfBlobBobbing
+StartUnderwaterSurfBlobBobbing: @ 0x0815573C
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -3348,10 +3348,10 @@ sub_0815573C: @ 0x0815573C
 _08155780: .4byte gDummySpriteTemplate
 _08155784: .4byte 0x020205AC
 _08155788: .4byte 0x0815578D
-	thumb_func_end sub_0815573C
+	thumb_func_end StartUnderwaterSurfBlobBobbing
 
-	thumb_func_start sub_0815578C
-sub_0815578C: @ 0x0815578C
+	thumb_func_start SpriteCB_UnderwaterSurfBlob
+SpriteCB_UnderwaterSurfBlob: @ 0x0815578C
 	push {lr}
 	adds r2, r0, #0
 	movs r0, #0x2e
@@ -3386,7 +3386,7 @@ _081557C4:
 	bx r0
 	.align 2, 0
 _081557C8: .4byte 0x020205AC
-	thumb_func_end sub_0815578C
+	thumb_func_end SpriteCB_UnderwaterSurfBlob
 
 	thumb_func_start FldEff_Dust
 FldEff_Dust: @ 0x081557CC
@@ -3396,7 +3396,7 @@ FldEff_Dust: @ 0x081557CC
 	adds r0, r4, #0
 	movs r2, #8
 	movs r3, #0xc
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _08155834
 	ldr r0, [r0, #0x24]
 	movs r2, #0
@@ -3650,7 +3650,7 @@ FldEff_Bubbles: @ 0x081559C4
 	adds r0, r4, #0
 	movs r2, #8
 	movs r3, #0
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _08155A20
 	adds r0, #0x88
 	ldr r0, [r0]
@@ -3735,7 +3735,7 @@ FldEff_BerryTreeGrowthSparkle: @ 0x08155A68
 	adds r0, r4, #0
 	movs r2, #8
 	movs r3, #4
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _08155AD4
 	ldr r0, [r0, #0x58]
 	movs r2, #0
@@ -4036,8 +4036,8 @@ _08155CAC: .4byte 0x02036FF0
 _08155CB0: .4byte 0x020205AC
 	thumb_func_end UpdateDisguiseFieldEffect
 
-	thumb_func_start sub_08155CB4
-sub_08155CB4: @ 0x08155CB4
+	thumb_func_start StartRevealDisguise
+StartRevealDisguise: @ 0x08155CB4
 	push {lr}
 	adds r1, r0, #0
 	adds r0, #0x21
@@ -4058,10 +4058,10 @@ _08155CD2:
 	bx r0
 	.align 2, 0
 _08155CD8: .4byte 0x020205AC
-	thumb_func_end sub_08155CB4
+	thumb_func_end StartRevealDisguise
 
-	thumb_func_start sub_08155CDC
-sub_08155CDC: @ 0x08155CDC
+	thumb_func_start UpdateRevealDisguise
+UpdateRevealDisguise: @ 0x08155CDC
 	push {lr}
 	adds r2, r0, #0
 	adds r2, #0x21
@@ -4095,7 +4095,7 @@ _08155D12:
 _08155D14:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08155CDC
+	thumb_func_end UpdateRevealDisguise
 
 	thumb_func_start FldEff_Sparkle
 FldEff_Sparkle: @ 0x08155D18
@@ -4111,7 +4111,7 @@ FldEff_Sparkle: @ 0x08155D18
 	adds r0, r4, #0
 	movs r2, #8
 	movs r3, #8
-	bl sub_08092A50
+	bl SetSpritePosToOffsetMapCoords
 	ldr r0, _08155D84
 	adds r0, #0x8c
 	ldr r0, [r0]
@@ -4202,16 +4202,16 @@ _08155DD6:
 	.align 2, 0
 	thumb_func_end UpdateSparkleFieldEffect
 
-	thumb_func_start sub_08155DDC
-sub_08155DDC: @ 0x08155DDC
+	thumb_func_start InitRayquazaForFigure8Anim
+InitRayquazaForFigure8Anim: @ 0x08155DDC
 	movs r1, #0
 	strh r1, [r0, #0x3a]
 	strh r1, [r0, #0x3c]
 	bx lr
-	thumb_func_end sub_08155DDC
+	thumb_func_end InitRayquazaForFigure8Anim
 
-	thumb_func_start sub_08155DE4
-sub_08155DE4: @ 0x08155DE4
+	thumb_func_start AnimateRayquazaInFigure8
+AnimateRayquazaInFigure8: @ 0x08155DE4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r6, #0
@@ -4233,7 +4233,7 @@ _08155DFC:
 _08155E06:
 	movs r2, #0x3a
 	ldrsh r0, [r5, r2]
-	bl sub_080970AC
+	bl GetFigure8XOffset
 	ldrh r1, [r5, #0x24]
 	adds r0, r0, r1
 	strh r0, [r5, #0x24]
@@ -4246,7 +4246,7 @@ _08155E1A:
 	subs r0, r4, r0
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
-	bl sub_080970AC
+	bl GetFigure8XOffset
 	ldrh r1, [r5, #0x24]
 	subs r1, r1, r0
 	strh r1, [r5, #0x24]
@@ -4255,14 +4255,14 @@ _08155E1A:
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08097098
+	bl GetFigure8YOffset
 	ldrh r2, [r5, #0x26]
 	adds r0, r0, r2
 	b _08155E7C
 _08155E42:
 	movs r1, #0x3a
 	ldrsh r0, [r5, r1]
-	bl sub_080970AC
+	bl GetFigure8XOffset
 	ldrh r1, [r5, #0x24]
 	subs r1, r1, r0
 	strh r1, [r5, #0x24]
@@ -4275,7 +4275,7 @@ _08155E56:
 	subs r0, r4, r0
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
-	bl sub_080970AC
+	bl GetFigure8XOffset
 	ldrh r2, [r5, #0x24]
 	adds r0, r0, r2
 	strh r0, [r5, #0x24]
@@ -4285,7 +4285,7 @@ _08155E56:
 	asrs r4, r4, #0x10
 	adds r0, r4, #0
 _08155E74:
-	bl sub_08097098
+	bl GetFigure8YOffset
 	ldrh r1, [r5, #0x26]
 	adds r0, r0, r1
 _08155E7C:
@@ -4323,10 +4323,10 @@ _08155EB2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08155DE4
+	thumb_func_end AnimateRayquazaInFigure8
 
-	thumb_func_start sub_08155EBC
-sub_08155EBC: @ 0x08155EBC
+	thumb_func_start UpdateRayquazaSpotlightEffect
+UpdateRayquazaSpotlightEffect: @ 0x08155EBC
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r1, #0x32
@@ -4498,13 +4498,13 @@ _08155FFC:
 	b _08156092
 _08156010:
 	adds r0, r5, #0
-	bl sub_08155DDC
+	bl InitRayquazaForFigure8Anim
 	movs r1, #0
 	movs r0, #6
 	b _08156056
 _0815601C:
 	adds r0, r5, #0
-	bl sub_08155DE4
+	bl AnimateRayquazaInFigure8
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08156092
@@ -4518,7 +4518,7 @@ _0815601C:
 	cmp r0, #2
 	bgt _08156042
 	adds r0, r5, #0
-	bl sub_08155DDC
+	bl InitRayquazaForFigure8Anim
 	b _08156092
 _08156042:
 	strh r1, [r5, #0x38]
@@ -4599,10 +4599,10 @@ _081560C0:
 	bx r0
 	.align 2, 0
 _081560CC: .4byte 0x0600F800
-	thumb_func_end sub_08155EBC
+	thumb_func_end UpdateRayquazaSpotlightEffect
 
-	thumb_func_start sub_081560D0
-sub_081560D0: @ 0x081560D0
+	thumb_func_start UpdateJumpImpactEffect
+UpdateJumpImpactEffect: @ 0x081560D0
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x3f
@@ -4632,7 +4632,7 @@ _08156104:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081560D0
+	thumb_func_end UpdateJumpImpactEffect
 
 	thumb_func_start WaitFieldEffectSpriteAnim
 WaitFieldEffectSpriteAnim: @ 0x0815610C

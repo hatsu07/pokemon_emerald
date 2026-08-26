@@ -50,7 +50,7 @@ gText_PkmnAlreadySelected: @ 0x085C9B43
 	.if (. - gText_PkmnAlreadySelected) < 0x16
 	.space 0x16 - (. - gText_PkmnAlreadySelected)
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085C9B59: party_menu.s: sub_081B871C
+	@ pret/pokeemerald-jp direct xref for 0x085C9B59: party_menu.s: TrySwitchInPokemon
 	.globl gPartyMenuData_085C9B59
 gPartyMenuData_085C9B59: @ 0x085C9B59
 	@ analyzed canonical ROM range 0x085C9B59-0x085C9B75

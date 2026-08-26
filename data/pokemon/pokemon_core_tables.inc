@@ -915,20 +915,20 @@ sHoldEffectToType: @ 0x082FA702
 
 	.globl gBattlerSpriteTemplates
 gBattlerSpriteTemplates: @ 0x082FA724
-	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gBattlerPicTable_PlayerLeft, gAffineAnims_BattleSpritePlayerSide, sub_080397F8 @ entry 0
+	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gBattlerPicTable_PlayerLeft, gAffineAnims_BattleSpritePlayerSide, SpriteCB_BattleSpriteStartSlideLeft @ entry 0
 	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpriteOpponentSide, NULL, gBattlerPicTable_OpponentLeft, gAffineAnims_BattleSpriteOpponentSide, SpriteCb_WildMon @ entry 1
-	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gBattlerPicTable_PlayerRight, gAffineAnims_BattleSpritePlayerSide, sub_080397F8 @ entry 2
+	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gBattlerPicTable_PlayerRight, gAffineAnims_BattleSpritePlayerSide, SpriteCB_BattleSpriteStartSlideLeft @ entry 2
 	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpriteOpponentSide, NULL, gBattlerPicTable_OpponentRight, gAffineAnims_BattleSpriteOpponentSide, SpriteCb_WildMon @ entry 3
 
 sTrainerBackSpriteTemplates: @ 0x082FA784
-	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gTrainerBackPicTable_Brendan, gAffineAnims_BattleSpritePlayerSide, sub_080397F8 @ entry 0
-	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gTrainerBackPicTable_May, gAffineAnims_BattleSpritePlayerSide, sub_080397F8 @ entry 1
-	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gTrainerBackPicTable_Red, gAffineAnims_BattleSpritePlayerSide, sub_080397F8 @ entry 2
-	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gTrainerBackPicTable_Leaf, gAffineAnims_BattleSpritePlayerSide, sub_080397F8 @ entry 3
-	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gTrainerBackPicTable_RubySapphireBrendan, gAffineAnims_BattleSpritePlayerSide, sub_080397F8 @ entry 4
-	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gTrainerBackPicTable_RubySapphireMay, gAffineAnims_BattleSpritePlayerSide, sub_080397F8 @ entry 5
-	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gTrainerBackPicTable_Wally, gAffineAnims_BattleSpritePlayerSide, sub_080397F8 @ entry 6
-	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gTrainerBackPicTable_Steven, gAffineAnims_BattleSpritePlayerSide, sub_080397F8 @ entry 7
+	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gTrainerBackPicTable_Brendan, gAffineAnims_BattleSpritePlayerSide, SpriteCB_BattleSpriteStartSlideLeft @ entry 0
+	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gTrainerBackPicTable_May, gAffineAnims_BattleSpritePlayerSide, SpriteCB_BattleSpriteStartSlideLeft @ entry 1
+	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gTrainerBackPicTable_Red, gAffineAnims_BattleSpritePlayerSide, SpriteCB_BattleSpriteStartSlideLeft @ entry 2
+	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gTrainerBackPicTable_Leaf, gAffineAnims_BattleSpritePlayerSide, SpriteCB_BattleSpriteStartSlideLeft @ entry 3
+	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gTrainerBackPicTable_RubySapphireBrendan, gAffineAnims_BattleSpritePlayerSide, SpriteCB_BattleSpriteStartSlideLeft @ entry 4
+	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gTrainerBackPicTable_RubySapphireMay, gAffineAnims_BattleSpritePlayerSide, SpriteCB_BattleSpriteStartSlideLeft @ entry 5
+	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gTrainerBackPicTable_Wally, gAffineAnims_BattleSpritePlayerSide, SpriteCB_BattleSpriteStartSlideLeft @ entry 6
+	rodata_sprite_template TAG_NONE, 0, gOamData_BattleSpritePlayerSide, NULL, gTrainerBackPicTable_Steven, gAffineAnims_BattleSpritePlayerSide, SpriteCB_BattleSpriteStartSlideLeft @ entry 7
 
 sSecretBaseFacilityClasses: @ 0x082FA844
 	@ Male classes

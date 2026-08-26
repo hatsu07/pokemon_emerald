@@ -1,4 +1,4 @@
-	@ asm/contest.s:11866 sub_080DCBC0 (+1 aliases)
+	@ asm/contest.s:11866 PrintAppealMoveResultText (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_24C10D
 gText_Rom_24C10D: @ 0x0824C10D
@@ -6,7 +6,7 @@ gText_Rom_24C10D: @ 0x0824C10D
 	.if (. - gText_Rom_24C10D) != 0x9
 	.error "gText_Rom_24C10D must retain its original byte length"
 	.endif
-	@ asm/contest.s:11866 sub_080DCBC0 (+1 aliases)
+	@ asm/contest.s:11866 PrintAppealMoveResultText (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_24C116
 gText_Rom_24C116: @ 0x0824C116
@@ -14,7 +14,7 @@ gText_Rom_24C116: @ 0x0824C116
 	.if (. - gText_Rom_24C116) != 0x9
 	.error "gText_Rom_24C116 must retain its original byte length"
 	.endif
-	@ asm/contest.s:11866 sub_080DCBC0 (+1 aliases)
+	@ asm/contest.s:11866 PrintAppealMoveResultText (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_24C11F
 gText_Rom_24C11F: @ 0x0824C11F
@@ -22,7 +22,7 @@ gText_Rom_24C11F: @ 0x0824C11F
 	.if (. - gText_Rom_24C11F) != 0x8
 	.error "gText_Rom_24C11F must retain its original byte length"
 	.endif
-	@ asm/contest.s:11866 sub_080DCBC0 (+1 aliases)
+	@ asm/contest.s:11866 PrintAppealMoveResultText (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_24C127
 gText_Rom_24C127: @ 0x0824C127
@@ -30,7 +30,7 @@ gText_Rom_24C127: @ 0x0824C127
 	.if (. - gText_Rom_24C127) != 0x8
 	.error "gText_Rom_24C127 must retain its original byte length"
 	.endif
-	@ asm/contest.s:11866 sub_080DCBC0 (+1 aliases)
+	@ asm/contest.s:11866 PrintAppealMoveResultText (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_24C12F
 gText_Rom_24C12F: @ 0x0824C12F
@@ -38,7 +38,7 @@ gText_Rom_24C12F: @ 0x0824C12F
 	.if (. - gText_Rom_24C12F) != 0x9
 	.error "gText_Rom_24C12F must retain its original byte length"
 	.endif
-	@ asm/contest.s:11866 sub_080DCBC0 (+1 aliases)
+	@ asm/contest.s:11866 PrintAppealMoveResultText (+1 aliases)
 	.globl gText_Rom_24C138
 gText_Rom_24C138: @ 0x0824C138
 	.string "？？？{EOS}"

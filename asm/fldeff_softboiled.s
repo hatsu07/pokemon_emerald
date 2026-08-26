@@ -62,7 +62,7 @@ sub_08161464: @ 0x08161464
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #1
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 	movs r0, #5
 	bl display_pokemon_menu_message
 	ldr r1, _081614A4
@@ -162,7 +162,7 @@ _0816152C:
 	str r0, [sp]
 	ldr r0, [sp, #4]
 	mov r1, r8
-	bl sub_081B1BE8
+	bl PartyMenuModifyHP
 _0816155C:
 	add sp, #8
 	pop {r3, r4, r5}
@@ -204,7 +204,7 @@ sub_08161570: @ 0x08161570
 	str r0, [sp]
 	adds r0, r4, #0
 	movs r2, #1
-	bl sub_081B1BE8
+	bl PartyMenuModifyHP
 	add sp, #4
 	pop {r4, r5}
 	pop {r0}
@@ -236,7 +236,7 @@ sub_081615C4: @ 0x081615C4
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r1, _08161620
@@ -264,7 +264,7 @@ sub_08161628: @ 0x08161628
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -274,12 +274,12 @@ sub_08161628: @ 0x08161628
 	strb r0, [r4, #0xb]
 	ldrb r0, [r4, #9]
 	movs r1, #0
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 	ldrb r0, [r4, #0xa]
 	strb r0, [r4, #9]
 	ldrb r0, [r4, #0xa]
 	movs r1, #1
-	bl sub_081B0C9C
+	bl AnimatePartySlot
 	movs r0, #6
 	movs r1, #0
 	bl ClearStdWindowAndFrameToTransparent
@@ -309,7 +309,7 @@ sub_08161688: @ 0x08161688
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_081B18A4
+	bl IsPartyMenuTextPrinterActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -342,7 +342,7 @@ sub_081616BC: @ 0x081616BC
 	bl PlaySE
 	ldr r0, _081616EC
 	movs r1, #0
-	bl sub_081B182C
+	bl DisplayPartyMenuMessage
 	movs r0, #2
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r1, _081616F0

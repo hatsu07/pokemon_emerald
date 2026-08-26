@@ -38,7 +38,7 @@ sLinkOpponentBufferCommands:
 	.4byte LinkOpponentHandleChosenMonReturnValue
 	.4byte LinkOpponentHandleOneReturnValue
 	.4byte LinkOpponentHandleOneReturnValue_Duplicate
-	.4byte sub_08066ECC
+	.4byte LinkOpponentHandleClearUnkVar
 	.4byte LinkOpponentHandleCmd38
 	.4byte LinkOpponentHandleCmd39
 	.4byte LinkOpponentHandleCmd40

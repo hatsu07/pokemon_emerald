@@ -1505,7 +1505,7 @@ _0802B1F4:
 	ldrh r1, [r1]
 	adds r2, #0x72
 	ldrh r2, [r2]
-	bl sub_0802E04C
+	bl TryUpdateRecords
 	ldr r1, [r4]
 	ldrh r0, [r1, #8]
 	adds r0, #1
@@ -1581,7 +1581,7 @@ _0802B282:
 	ldrh r1, [r1]
 	adds r2, #0x72
 	ldrh r2, [r2]
-	bl sub_0802E04C
+	bl TryUpdateRecords
 	ldr r0, [r4]
 	adds r1, r0, #0
 	adds r1, #0x45
@@ -1825,7 +1825,7 @@ _0802B448:
 	ldrh r1, [r1]
 	adds r2, #0x72
 	ldrh r2, [r2]
-	bl sub_0802E04C
+	bl TryUpdateRecords
 	movs r0, #5
 	bl sub_0802CDBC
 	ldr r1, [r4]
@@ -5916,7 +5916,7 @@ sub_0802D28C: @ 0x0802D28C
 _0802D2A0: .4byte 0x020229B4
 _0802D2A4:
 	bl sub_0802D704
-	bl sub_08198D88
+	bl EraseYesNoWindow
 	movs r0, #0
 	bl CopyBgTilemapBufferToVram
 	ldr r1, [r5]
@@ -7742,8 +7742,8 @@ ResetPokeJumpResults: @ 0x0802E034
 	bx r0
 	thumb_func_end ResetPokeJumpResults
 
-	thumb_func_start sub_0802E04C
-sub_0802E04C: @ 0x0802E04C
+	thumb_func_start TryUpdateRecords
+TryUpdateRecords: @ 0x0802E04C
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
@@ -7787,7 +7787,7 @@ _0802E090:
 	.align 2, 0
 _0802E098: .4byte 0x00018696
 _0802E09C: .4byte 0x0000270F
-	thumb_func_end sub_0802E04C
+	thumb_func_end TryUpdateRecords
 
 	thumb_func_start sub_0802E0A0
 sub_0802E0A0: @ 0x0802E0A0
@@ -8907,7 +8907,7 @@ _0802E948:
 	lsls r1, r1, #4
 	adds r0, r4, #0
 	movs r2, #0x1a
-	bl sub_08007B30
+	bl SetSpriteMatrixAnchor
 	ldrh r0, [r4, #0x2e]
 	adds r0, #1
 	strh r0, [r4, #0x2e]

@@ -280,7 +280,7 @@ _08111460:
 	movs r0, #0x16
 	bl SetGpuReg
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	mov r0, sp
 	ldrb r0, [r0, #9]
 	ldr r1, _081114E4
@@ -290,7 +290,7 @@ _08111460:
 	ldr r1, _081114E8
 	mov r0, sp
 	movs r2, #0
-	bl sub_080A6628
+	bl AnimLoadCompressedBgTilemapHandleContest
 	ldr r0, _081114EC
 	mov r1, sp
 	ldrb r1, [r1, #8]
@@ -335,8 +335,8 @@ _081114F8: .4byte 0x03005B60
 _081114FC: .4byte 0x08111501
 	thumb_func_end AnimTask_LoadSandstormBackground
 
-	thumb_func_start sub_08111500
-sub_08111500: @ 0x08111500
+	thumb_func_start AnimTask_LoadSandstormBackground_Step
+AnimTask_LoadSandstormBackground_Step: @ 0x08111500
 	push {r4, r5, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -482,10 +482,10 @@ _081115E8:
 	b _0811168A
 _0811162A:
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	mov r0, sp
 	ldrb r0, [r0, #9]
-	bl sub_080A6530
+	bl ClearBattleAnimBg
 	ldr r0, _08111648
 	adds r1, r4, r5
 	lsls r1, r1, #3
@@ -532,7 +532,7 @@ _0811168A:
 	.align 2, 0
 _08111694: .4byte 0x02022ACC
 _08111698: .4byte 0x02022ACE
-	thumb_func_end sub_08111500
+	thumb_func_end AnimTask_LoadSandstormBackground_Step
 
 	thumb_func_start AnimDirtParticleAcrossScreen
 AnimDirtParticleAcrossScreen: @ 0x0811169C
@@ -682,8 +682,8 @@ _081117BC: .4byte 0x080A67B5
 _081117C0: .4byte 0x080A34C5
 	thumb_func_end AnimRaiseSprite
 
-	thumb_func_start sub_081117C4
-sub_081117C4: @ 0x081117C4
+	thumb_func_start AnimTask_Rollout
+AnimTask_Rollout: @ 0x081117C4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -737,7 +737,7 @@ sub_081117C4: @ 0x081117C4
 	bne _08111834
 	mov r8, r7
 _08111834:
-	bl sub_08111BAC
+	bl GetRolloutCounter
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	cmp r5, #1
@@ -826,10 +826,10 @@ _0811186E:
 	bx r0
 	.align 2, 0
 _081118F0: .4byte 0x081118F5
-	thumb_func_end sub_081117C4
+	thumb_func_end AnimTask_Rollout
 
-	thumb_func_start sub_081118F4
-sub_081118F4: @ 0x081118F4
+	thumb_func_start AnimTask_Rollout_Step
+AnimTask_Rollout_Step: @ 0x081118F4
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -982,7 +982,7 @@ _081119FC:
 	movs r0, #0
 	strh r0, [r4, #0x1a]
 	adds r0, r4, #0
-	bl sub_08111A64
+	bl CreateRolloutDirtSprite
 	ldrh r1, [r4, #0x24]
 	ldrh r0, [r4, #0x22]
 	adds r1, r1, r0
@@ -1015,10 +1015,10 @@ _08111A5C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081118F4
+	thumb_func_end AnimTask_Rollout_Step
 
-	thumb_func_start sub_08111A64
-sub_08111A64: @ 0x08111A64
+	thumb_func_start CreateRolloutDirtSprite
+CreateRolloutDirtSprite: @ 0x08111A64
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0xa]
@@ -1144,7 +1144,7 @@ _08111B5C: .4byte gRolloutRockSpriteTemplate
 _08111B60: .4byte 0x020205AC
 _08111B64: .4byte 0x000003FF
 _08111B68: .4byte 0xFFFFFC00
-	thumb_func_end sub_08111A64
+	thumb_func_end CreateRolloutDirtSprite
 
 	thumb_func_start AnimRolloutParticle
 AnimRolloutParticle: @ 0x08111B6C
@@ -1180,8 +1180,8 @@ _08111BA4: .4byte 0x081118F5
 _08111BA8: .4byte 0x03005B60
 	thumb_func_end AnimRolloutParticle
 
-	thumb_func_start sub_08111BAC
-sub_08111BAC: @ 0x08111BAC
+	thumb_func_start GetRolloutCounter
+GetRolloutCounter: @ 0x08111BAC
 	push {lr}
 	ldr r0, _08111BD4
 	ldr r0, [r0]
@@ -1205,7 +1205,7 @@ _08111BCE:
 	bx r1
 	.align 2, 0
 _08111BD4: .4byte 0x020380A0
-	thumb_func_end sub_08111BAC
+	thumb_func_end GetRolloutCounter
 
 	thumb_func_start AnimRockTomb
 AnimRockTomb: @ 0x08111BD8
@@ -1241,8 +1241,8 @@ _08111C10: .4byte 0x020380BE
 _08111C14: .4byte 0x08111C19
 	thumb_func_end AnimRockTomb
 
-	thumb_func_start sub_08111C18
-sub_08111C18: @ 0x08111C18
+	thumb_func_start AnimRockTomb_Step
+AnimRockTomb_Step: @ 0x08111C18
 	push {lr}
 	adds r2, r0, #0
 	adds r3, r2, #0
@@ -1284,7 +1284,7 @@ _08111C62:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08111C18
+	thumb_func_end AnimRockTomb_Step
 
 	thumb_func_start AnimRockBlastRock
 AnimRockBlastRock: @ 0x08111C68
@@ -1352,8 +1352,8 @@ _08111CE4: .4byte 0x020380BE
 _08111CE8: .4byte 0x08111CED
 	thumb_func_end AnimRockScatter
 
-	thumb_func_start sub_08111CEC
-sub_08111CEC: @ 0x08111CEC
+	thumb_func_start AnimRockScatter_Step
+AnimRockScatter_Step: @ 0x08111CEC
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -1392,7 +1392,7 @@ _08111D36:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08111CEC
+	thumb_func_end AnimRockScatter_Step
 
 	thumb_func_start AnimTask_GetSeismicTossDamageLevel
 AnimTask_GetSeismicTossDamageLevel: @ 0x08111D3C
@@ -1446,7 +1446,7 @@ sub_08111D7C: @ 0x08111D7C
 	cmp r0, #0
 	bne _08111D9E
 	movs r0, #0
-	bl sub_080A6674
+	bl UpdateAnimBg3ScreenSize
 	movs r0, #0xc8
 	strh r0, [r5, #0xa]
 _08111D9E:
@@ -1466,7 +1466,7 @@ _08111D9E:
 	cmp r0, #0x78
 	bne _08111DCA
 	movs r0, #1
-	bl sub_080A6674
+	bl UpdateAnimBg3ScreenSize
 	adds r0, r6, #0
 	bl DestroyAnimVisualTask
 _08111DCA:
@@ -1497,7 +1497,7 @@ sub_08111DE0: @ 0x08111DE0
 	cmp r0, #0
 	bne _08111E0C
 	movs r0, #0
-	bl sub_080A6674
+	bl UpdateAnimBg3ScreenSize
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
@@ -1527,7 +1527,7 @@ _08111E0C:
 	movs r0, #0
 	strh r0, [r6]
 	movs r0, #1
-	bl sub_080A6674
+	bl UpdateAnimBg3ScreenSize
 	adds r0, r5, #0
 	bl DestroyAnimVisualTask
 _08111E44:

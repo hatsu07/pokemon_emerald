@@ -407,8 +407,8 @@ _08115506:
 	.align 2, 0
 	thumb_func_end AnimMudSportDirtFalling
 
-	thumb_func_start sub_0811550C
-sub_0811550C: @ 0x0811550C
+	thumb_func_start AnimTask_DigDownMovement
+AnimTask_DigDownMovement: @ 0x0811550C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -439,10 +439,10 @@ _0811553A:
 	bx r0
 	.align 2, 0
 _08115548: .4byte 0x08115705
-	thumb_func_end sub_0811550C
+	thumb_func_end AnimTask_DigDownMovement
 
-	thumb_func_start sub_0811554C
-sub_0811554C: @ 0x0811554C
+	thumb_func_start AnimTask_DigBounceMovement
+AnimTask_DigBounceMovement: @ 0x0811554C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -541,7 +541,7 @@ _08115614:
 	ldrsh r1, [r4, r2]
 	movs r3, #0x26
 	ldrsh r2, [r4, r3]
-	bl sub_08115930
+	bl SetDigScanlineEffect
 	b _081156CE
 _08115624:
 	ldrh r0, [r4, #0xc]
@@ -660,10 +660,10 @@ _081156FA:
 	bx r0
 	.align 2, 0
 _08115700: .4byte 0x020205AC
-	thumb_func_end sub_0811554C
+	thumb_func_end AnimTask_DigBounceMovement
 
-	thumb_func_start sub_08115704
-sub_08115704: @ 0x08115704
+	thumb_func_start AnimTask_DigEndBounceMovementSetInvisible
+AnimTask_DigEndBounceMovementSetInvisible: @ 0x08115704
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -709,10 +709,10 @@ _08115752:
 	bx r0
 	.align 2, 0
 _08115760: .4byte 0x02022AD2
-	thumb_func_end sub_08115704
+	thumb_func_end AnimTask_DigEndBounceMovementSetInvisible
 
-	thumb_func_start sub_08115764
-sub_08115764: @ 0x08115764
+	thumb_func_start AnimTask_DigUpMovement
+AnimTask_DigUpMovement: @ 0x08115764
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -743,10 +743,10 @@ _08115792:
 	bx r0
 	.align 2, 0
 _081157A0: .4byte 0x08115829
-	thumb_func_end sub_08115764
+	thumb_func_end AnimTask_DigUpMovement
 
-	thumb_func_start sub_081157A4
-sub_081157A4: @ 0x081157A4
+	thumb_func_start AnimTask_DigSetVisibleUnderground
+AnimTask_DigSetVisibleUnderground: @ 0x081157A4
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -813,10 +813,10 @@ _08115822:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081157A4
+	thumb_func_end AnimTask_DigSetVisibleUnderground
 
-	thumb_func_start sub_08115828
-sub_08115828: @ 0x08115828
+	thumb_func_start AnimTask_DigRiseUpFromHole
+AnimTask_DigRiseUpFromHole: @ 0x08115828
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -886,7 +886,7 @@ _081158BC:
 	movs r1, #0x26
 	ldrsh r2, [r4, r1]
 	movs r1, #0
-	bl sub_08115930
+	bl SetDigScanlineEffect
 	b _08115912
 _081158CA:
 	ldr r2, _081158E0
@@ -940,10 +940,10 @@ _0811592A:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08115828
+	thumb_func_end AnimTask_DigRiseUpFromHole
 
-	thumb_func_start sub_08115930
-sub_08115930: @ 0x08115930
+	thumb_func_start SetDigScanlineEffect
+SetDigScanlineEffect: @ 0x08115930
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -1042,7 +1042,7 @@ _081159E0: .4byte 0x02022AD0
 _081159E4: .4byte 0x04000018
 _081159E8: .4byte 0x020388C8
 _081159EC: .4byte 0xA2600001
-	thumb_func_end sub_08115930
+	thumb_func_end SetDigScanlineEffect
 
 	thumb_func_start AnimFissureDirtPlumeParticle
 AnimFissureDirtPlumeParticle: @ 0x081159F0
@@ -1201,8 +1201,8 @@ _08115B24: .4byte 0x080A34C5
 _08115B28: .4byte 0x080A5D79
 	thumb_func_end AnimDigDirtMound
 
-	thumb_func_start sub_08115B2C
-sub_08115B2C: @ 0x08115B2C
+	thumb_func_start AnimTask_HorizontalShake
+AnimTask_HorizontalShake: @ 0x08115B2C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1308,10 +1308,10 @@ _08115BF0:
 	bx r0
 	.align 2, 0
 _08115BF8: .4byte 0x08115CF5
-	thumb_func_end sub_08115B2C
+	thumb_func_end AnimTask_HorizontalShake
 
-	thumb_func_start sub_08115BFC
-sub_08115BFC: @ 0x08115BFC
+	thumb_func_start AnimTask_ShakePlatforms
+AnimTask_ShakePlatforms: @ 0x08115BFC
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1443,10 +1443,10 @@ _08115CEC:
 	bx r0
 	.align 2, 0
 _08115CF0: .4byte 0x02022AD4
-	thumb_func_end sub_08115BFC
+	thumb_func_end AnimTask_ShakePlatforms
 
-	thumb_func_start sub_08115CF4
-sub_08115CF4: @ 0x08115CF4
+	thumb_func_start AnimTask_ShakeBattlers
+AnimTask_ShakeBattlers: @ 0x08115CF4
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1480,7 +1480,7 @@ _08115D22:
 	ble _08115DCE
 	strh r5, [r4, #0xa]
 	adds r0, r4, #0
-	bl sub_08115DD8
+	bl SetBattlersXOffsetForShake
 	ldrh r0, [r4, #0xc]
 	adds r0, #1
 	strh r0, [r4, #0xc]
@@ -1506,7 +1506,7 @@ _08115D54:
 	ble _08115DCE
 	strh r5, [r4, #0xa]
 	adds r0, r4, #0
-	bl sub_08115DD8
+	bl SetBattlersXOffsetForShake
 	ldrh r0, [r4, #0xc]
 	adds r0, #1
 	strh r0, [r4, #0xc]
@@ -1565,10 +1565,10 @@ _08115DCE:
 	bx r0
 	.align 2, 0
 _08115DD4: .4byte 0x020205AC
-	thumb_func_end sub_08115CF4
+	thumb_func_end AnimTask_ShakeBattlers
 
-	thumb_func_start sub_08115DD8
-sub_08115DD8: @ 0x08115DD8
+	thumb_func_start SetBattlersXOffsetForShake
+SetBattlersXOffsetForShake: @ 0x08115DD8
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	ldrh r1, [r3, #0xc]
@@ -1632,7 +1632,7 @@ _08115E44:
 	bx r0
 	.align 2, 0
 _08115E4C: .4byte 0x020205AC
-	thumb_func_end sub_08115DD8
+	thumb_func_end SetBattlersXOffsetForShake
 
 	thumb_func_start AnimTask_IsPowerOver99
 AnimTask_IsPowerOver99: @ 0x08115E50

@@ -155,7 +155,7 @@ _0805CE58:
 	mov r5, sl
 _0805CE66:
 	ldrh r0, [r5]
-	bl sub_0805D0C4
+	bl GetBattlePalaceMoveGroup
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r7, r0
@@ -220,7 +220,7 @@ _0805CEDA:
 	mov r4, sl
 _0805CEE2:
 	ldrh r0, [r4]
-	bl sub_0805D0C4
+	bl GetBattlePalaceMoveGroup
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0805CEFA
@@ -232,7 +232,7 @@ _0805CEE2:
 	adds r5, #1
 _0805CEFA:
 	ldrh r0, [r4]
-	bl sub_0805D0C4
+	bl GetBattlePalaceMoveGroup
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -245,7 +245,7 @@ _0805CEFA:
 	adds r5, #0x10
 _0805CF14:
 	ldrh r0, [r4]
-	bl sub_0805D0C4
+	bl GetBattlePalaceMoveGroup
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #2
@@ -346,7 +346,7 @@ _0805CFB6:
 	lsls r0, r4, #1
 	add r0, sl
 	ldrh r0, [r0]
-	bl sub_0805D0C4
+	bl GetBattlePalaceMoveGroup
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r6, r0
@@ -466,8 +466,8 @@ _0805D0B2:
 _0805D0C0: .4byte 0x02023D08
 	thumb_func_end ChooseMoveAndTargetInBattlePalace
 
-	thumb_func_start sub_0805D0C4
-sub_0805D0C4: @ 0x0805D0C4
+	thumb_func_start GetBattlePalaceMoveGroup
+GetBattlePalaceMoveGroup: @ 0x0805D0C4
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
@@ -575,7 +575,7 @@ _0805D20A:
 _0805D20C:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0805D0C4
+	thumb_func_end GetBattlePalaceMoveGroup
 
 	thumb_func_start BattlePalaceGetTargetRetValue
 BattlePalaceGetTargetRetValue: @ 0x0805D210
@@ -725,8 +725,8 @@ _0805D320:
 _0805D32C: .4byte 0x02023D08
 	thumb_func_end BattlePalaceGetTargetRetValue
 
-	thumb_func_start sub_0805D330
-sub_0805D330: @ 0x0805D330
+	thumb_func_start SpriteCB_WaitForBattlerBallReleaseAnim
+SpriteCB_WaitForBattlerBallReleaseAnim: @ 0x0805D330
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x30]
@@ -774,10 +774,10 @@ _0805D382:
 	bx r0
 	.align 2, 0
 _0805D388: .4byte 0x08007141
-	thumb_func_end sub_0805D330
+	thumb_func_end SpriteCB_WaitForBattlerBallReleaseAnim
 
-	thumb_func_start sub_0805D38C
-sub_0805D38C: @ 0x0805D38C
+	thumb_func_start UnusedDoBattleSpriteAffineAnim
+UnusedDoBattleSpriteAffineAnim: @ 0x0805D38C
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x18
@@ -807,10 +807,10 @@ _0805D3BC:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0805D38C
+	thumb_func_end UnusedDoBattleSpriteAffineAnim
 
-	thumb_func_start sub_0805D3C8
-sub_0805D3C8: @ 0x0805D3C8
+	thumb_func_start SpriteCB_TrainerSlideIn
+SpriteCB_TrainerSlideIn: @ 0x0805D3C8
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _0805D3F4
@@ -844,10 +844,10 @@ _0805D400:
 	bx r0
 	.align 2, 0
 _0805D404: .4byte 0x08007141
-	thumb_func_end sub_0805D3C8
+	thumb_func_end SpriteCB_TrainerSlideIn
 
-	thumb_func_start sub_0805D408
-sub_0805D408: @ 0x0805D408
+	thumb_func_start SpriteCB_TrainerSlideVertical
+SpriteCB_TrainerSlideVertical: @ 0x0805D408
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x26]
@@ -863,7 +863,7 @@ _0805D41C:
 	bx r0
 	.align 2, 0
 _0805D420: .4byte 0x08007141
-	thumb_func_end sub_0805D408
+	thumb_func_end SpriteCB_TrainerSlideVertical
 
 	thumb_func_start InitAndLaunchChosenStatusAnimation
 InitAndLaunchChosenStatusAnimation: @ 0x0805D424
@@ -1610,7 +1610,7 @@ _0805D9E4:
 	lsrs r7, r0, #0x18
 	movs r0, #1
 	mov r1, r8
-	bl sub_08068438
+	bl ShouldIgnoreDeoxysForm
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	mov r1, r8
@@ -1762,17 +1762,17 @@ _0805DB44: .4byte 0x020373B4
 _0805DB48: .4byte 0x04000008
 	thumb_func_end BattleLoadPlayerMonSpriteGfx
 
-	thumb_func_start nullsub_25
-nullsub_25: @ 0x0805DB4C
+	thumb_func_start BattleGfxSfxDummy1
+BattleGfxSfxDummy1: @ 0x0805DB4C
 	bx lr
 	.align 2, 0
-	thumb_func_end nullsub_25
+	thumb_func_end BattleGfxSfxDummy1
 
-	thumb_func_start sub_0805DB50
-sub_0805DB50: @ 0x0805DB50
+	thumb_func_start BattleGfxSfxDummy2
+BattleGfxSfxDummy2: @ 0x0805DB50
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_0805DB50
+	thumb_func_end BattleGfxSfxDummy2
 
 	thumb_func_start DecompressTrainerFrontPic
 DecompressTrainerFrontPic: @ 0x0805DB54
@@ -1854,11 +1854,11 @@ _0805DBF4: .4byte 0x02024178
 _0805DBF8: .4byte 0x082D961C
 	thumb_func_end DecompressTrainerBackPic
 
-	thumb_func_start sub_0805DBFC
-sub_0805DBFC: @ 0x0805DBFC
+	thumb_func_start BattleGfxSfxDummy3
+BattleGfxSfxDummy3: @ 0x0805DBFC
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_0805DBFC
+	thumb_func_end BattleGfxSfxDummy3
 
 	thumb_func_start FreeTrainerFrontPicPalette
 FreeTrainerFrontPicPalette: @ 0x0805DC00
@@ -2280,7 +2280,7 @@ _0805DF50: .4byte 0x020243E8
 _0805DF54: .4byte 0x02023D10
 _0805DF58:
 	bl LoadAndCreateEnemyShadowSprites
-	bl sub_081B8908
+	bl BufferBattlePartyCurrentOrder
 	movs r6, #1
 _0805DF62:
 	adds r0, r6, #0
@@ -3308,8 +3308,8 @@ _0805E7B0: .4byte 0x02023D12
 _0805E7B4: .4byte 0x02024190
 	thumb_func_end HandleBattleLowHpMusicChange
 
-	thumb_func_start sub_0805E7B8
-sub_0805E7B8: @ 0x0805E7B8
+	thumb_func_start SetBattlerSpriteAffineMode
+SetBattlerSpriteAffineMode: @ 0x0805E7B8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3423,7 +3423,7 @@ _0805E888:
 	.align 2, 0
 _0805E898: .4byte 0x02024174
 _0805E89C: .4byte 0x02023D10
-	thumb_func_end sub_0805E7B8
+	thumb_func_end SetBattlerSpriteAffineMode
 
 	thumb_func_start LoadAndCreateEnemyShadowSprites
 LoadAndCreateEnemyShadowSprites: @ 0x0805E8A0
@@ -3757,8 +3757,8 @@ _0805EB28: .4byte 0x02024174
 _0805EB2C: .4byte 0x0805EA65
 	thumb_func_end HideBattlerShadowSprite
 
-	thumb_func_start sub_0805EB30
-sub_0805EB30: @ 0x0805EB30
+	thumb_func_start FillAroundBattleWindows
+FillAroundBattleWindows: @ 0x0805EB30
 	push {r4, r5, r6, lr}
 	ldr r3, _0805EB9C
 	movs r0, #0
@@ -3820,7 +3820,7 @@ _0805EB86:
 	bx r0
 	.align 2, 0
 _0805EB9C: .4byte 0x06000240
-	thumb_func_end sub_0805EB30
+	thumb_func_end FillAroundBattleWindows
 
 	thumb_func_start ClearTemporarySpeciesSpriteData
 ClearTemporarySpeciesSpriteData: @ 0x0805EBA0

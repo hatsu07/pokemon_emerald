@@ -91,8 +91,8 @@ _0813721C: .4byte 0x03005B60
 _08137220: .4byte 0x08137225
 	thumb_func_end hm2_flash
 
-	thumb_func_start sub_08137224
-sub_08137224: @ 0x08137224
+	thumb_func_start FldEff_UseFlash
+FldEff_UseFlash: @ 0x08137224
 	push {lr}
 	movs r0, #0xcf
 	bl PlaySE
@@ -105,10 +105,10 @@ sub_08137224: @ 0x08137224
 	.align 2, 0
 _0813723C: .4byte 0x00000888
 _08137240: .4byte 0x08257EE2
-	thumb_func_end sub_08137224
+	thumb_func_end FldEff_UseFlash
 
-	thumb_func_start sub_08137244
-sub_08137244: @ 0x08137244
+	thumb_func_start CB2_ChangeMapMain
+CB2_ChangeMapMain: @ 0x08137244
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -117,10 +117,10 @@ sub_08137244: @ 0x08137244
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08137244
+	thumb_func_end CB2_ChangeMapMain
 
-	thumb_func_start sub_0813725C
-sub_0813725C: @ 0x0813725C
+	thumb_func_start VBC_ChangeMapVBlank
+VBC_ChangeMapVBlank: @ 0x0813725C
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -128,7 +128,7 @@ sub_0813725C: @ 0x0813725C
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0813725C
+	thumb_func_end VBC_ChangeMapVBlank
 
 	thumb_func_start c2_change_map
 c2_change_map: @ 0x08137270
@@ -212,7 +212,7 @@ c2_change_map: @ 0x08137270
 	bl SetVBlankCallback
 	ldr r0, _0813736C
 	bl SetMainCallback2
-	bl sub_08137374
+	bl TryDoMapTransition
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08137342
@@ -237,8 +237,8 @@ _0813736C: .4byte 0x08137245
 _08137370: .4byte 0x03002360
 	thumb_func_end c2_change_map
 
-	thumb_func_start sub_08137374
-sub_08137374: @ 0x08137374
+	thumb_func_start TryDoMapTransition
+TryDoMapTransition: @ 0x08137374
 	push {r4, r5, r6, r7, lr}
 	bl GetLastUsedWarpMapType
 	lsls r0, r0, #0x18
@@ -286,7 +286,7 @@ _081373CA:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08137374
+	thumb_func_end TryDoMapTransition
 
 	thumb_func_start GetMapPairFadeToType
 GetMapPairFadeToType: @ 0x081373D0

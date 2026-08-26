@@ -226,8 +226,8 @@ _080C69A6:
 	.align 2, 0
 	thumb_func_end StringCopyAndFillWithSpaces
 
-	thumb_func_start sub_080C69B4
-sub_080C69B4: @ 0x080C69B4
+	thumb_func_start UnusedWriteRectCpu
+UnusedWriteRectCpu: @ 0x080C69B4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -291,10 +291,10 @@ _080C6A24:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080C69B4
+	thumb_func_end UnusedWriteRectCpu
 
-	thumb_func_start sub_080C6A30
-sub_080C6A30: @ 0x080C6A30
+	thumb_func_start UnusedWriteRectDma
+UnusedWriteRectDma: @ 0x080C6A30
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -394,7 +394,7 @@ _080C6ADA:
 	.align 2, 0
 _080C6AEC: .4byte 0x040000D4
 _080C6AF0: .4byte 0x81000800
-	thumb_func_end sub_080C6A30
+	thumb_func_end UnusedWriteRectDma
 
 	thumb_func_start Task_PokemonStorageSystemPC
 Task_PokemonStorageSystemPC: @ 0x080C6AF4
@@ -881,7 +881,7 @@ sub_080C6E88: @ 0x080C6E88
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	mov r0, sl
 	strh r5, [r0]
 	add sp, #0xc
@@ -1090,8 +1090,8 @@ _080C705A:
 _080C707C: .4byte 0x085CB584
 	thumb_func_end ResetPokemonStorageSystem
 
-	thumb_func_start sub_080C7080
-sub_080C7080: @ 0x080C7080
+	thumb_func_start LoadChooseBoxMenuGfx
+LoadChooseBoxMenuGfx: @ 0x080C7080
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1170,10 +1170,10 @@ _080C7118: .4byte 0xFFFF0000
 _080C711C: .4byte sChooseBoxMenuCenter_Gfx
 _080C7120: .4byte sChooseBoxMenuSides_Gfx
 _080C7124: .4byte 0x020399A4
-	thumb_func_end sub_080C7080
+	thumb_func_end LoadChooseBoxMenuGfx
 
-	thumb_func_start sub_080C7128
-sub_080C7128: @ 0x080C7128
+	thumb_func_start FreeChooseBoxMenu
+FreeChooseBoxMenu: @ 0x080C7128
 	push {r4, r5, lr}
 	ldr r5, _080C7168
 	ldr r1, [r5]
@@ -1206,10 +1206,10 @@ _080C7144:
 	bx r0
 	.align 2, 0
 _080C7168: .4byte 0x020399A4
-	thumb_func_end sub_080C7128
+	thumb_func_end FreeChooseBoxMenu
 
-	thumb_func_start sub_080C716C
-sub_080C716C: @ 0x080C716C
+	thumb_func_start CreateChooseBoxMenuSprites
+CreateChooseBoxMenuSprites: @ 0x080C716C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1217,16 +1217,16 @@ sub_080C716C: @ 0x080C716C
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080C716C
+	thumb_func_end CreateChooseBoxMenuSprites
 
-	thumb_func_start sub_080C717C
-sub_080C717C: @ 0x080C717C
+	thumb_func_start DestroyChooseBoxMenuSprites
+DestroyChooseBoxMenuSprites: @ 0x080C717C
 	push {lr}
 	bl sub_080C73D0
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080C717C
+	thumb_func_end DestroyChooseBoxMenuSprites
 
 	thumb_func_start HandleBoxChooseSelectionInput
 HandleBoxChooseSelectionInput: @ 0x080C7188
@@ -1464,7 +1464,7 @@ _080C7338:
 	str r1, [sp]
 	movs r1, #0x58
 	movs r3, #0
-	bl sub_080CCB64
+	bl CreateChooseBoxArrows
 	adds r2, r0, #0
 	ldr r0, [r5]
 	lsls r1, r4, #2
@@ -1808,7 +1808,7 @@ Cb2_PSS: @ 0x080C75F0
 	bl RunTasks
 	bl do_scheduled_bg_tilemap_copies_to_vram
 	bl ScrollBackground
-	bl sub_080CA278
+	bl UpdateCloseBoxButtonFlash
 	bl AnimateSprites
 	bl BuildOamBuffer
 	pop {r0}
@@ -1946,8 +1946,8 @@ ResetAllBgCoords: @ 0x080C76EC
 	.align 2, 0
 	thumb_func_end ResetAllBgCoords
 
-	thumb_func_start sub_080C7734
-sub_080C7734: @ 0x080C7734
+	thumb_func_start ResetForPokeStorage
+ResetForPokeStorage: @ 0x080C7734
 	push {r4, lr}
 	sub sp, #4
 	bl ResetPaletteFade
@@ -1999,12 +1999,12 @@ _080C77A8: .4byte 0x020399A8
 _080C77AC: .4byte 0x03002350
 _080C77B0: .4byte sPkmnData_Tilemap
 _080C77B4: .4byte 0x000002C7
-	thumb_func_end sub_080C7734
+	thumb_func_end ResetForPokeStorage
 
-	thumb_func_start sub_080C77B8
-sub_080C77B8: @ 0x080C77B8
+	thumb_func_start InitStartingPosData
+InitStartingPosData: @ 0x080C77B8
 	push {lr}
-	bl sub_080CD488
+	bl ClearSavedCursorPos
 	ldr r2, _080C77DC
 	movs r1, #0
 	ldr r0, _080C77E0
@@ -2024,10 +2024,10 @@ _080C77CE:
 _080C77DC: .4byte 0x020399AC
 _080C77E0: .4byte 0x020399A8
 _080C77E4: .4byte 0x020399AE
-	thumb_func_end sub_080C77B8
+	thumb_func_end InitStartingPosData
 
-	thumb_func_start sub_080C77E8
-sub_080C77E8: @ 0x080C77E8
+	thumb_func_start SetMonIconTransparency
+SetMonIconTransparency: @ 0x080C77E8
 	push {lr}
 	ldr r0, _080C7814
 	ldr r0, [r0]
@@ -2051,7 +2051,7 @@ _080C7806:
 	.align 2, 0
 _080C7814: .4byte 0x020399A8
 _080C7818: .4byte 0x00000B07
-	thumb_func_end sub_080C77E8
+	thumb_func_end SetMonIconTransparency
 
 	thumb_func_start SetPSSCallback
 SetPSSCallback: @ 0x080C781C
@@ -2112,7 +2112,7 @@ _080C7894:
 	movs r0, #0
 	movs r1, #0
 	bl SetGpuReg
-	bl sub_080C7734
+	bl ResetForPokeStorage
 	ldr r0, _080C78C4
 	ldr r0, [r0]
 	ldrb r0, [r0, #3]
@@ -2135,10 +2135,10 @@ _080C78CC:
 	beq _080C78DE
 	b _080C78E2
 _080C78D2:
-	bl sub_080CE00C
+	bl LoadSavedMovingMon
 	b _080C78E2
 _080C78D8:
-	bl sub_080CE160
+	bl SetSelectionAfterSummaryScreen
 	b _080C78E2
 _080C78DE:
 	bl GiveChosenBagItem
@@ -2182,26 +2182,26 @@ _080C7928:
 	beq _080C7938
 	b _080C7A34
 _080C7938:
-	bl sub_080C77B8
+	bl InitStartingPosData
 	b _080C7A34
 	.align 2, 0
 _080C7940: .4byte 0x020399A8
 _080C7944:
-	bl sub_080CA778
+	bl InitMonIconFields
 	ldr r0, _080C7958
 	ldr r0, [r0]
 	ldrb r0, [r0, #3]
 	cmp r0, #0
 	bne _080C795C
-	bl sub_080CCBE8
+	bl InitCursor
 	b _080C7A34
 	.align 2, 0
 _080C7958: .4byte 0x020399A8
 _080C795C:
-	bl sub_080CCC68
+	bl InitCursorOnReopen
 	b _080C7A34
 _080C7962:
-	bl sub_080CFA04
+	bl MultiMove_Init
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C7978
@@ -2213,10 +2213,10 @@ _080C796C:
 _080C7974: .4byte 0x080C96ED
 _080C7978:
 	bl SetScrollingBackground
-	bl sub_080CA480
+	bl InitPokeStorageBg0
 	b _080C7A34
 _080C7982:
-	bl sub_080C994C
+	bl InitPalettesAndSprites
 	b _080C7A34
 _080C7988:
 	bl sub_080C9F68
@@ -2225,10 +2225,10 @@ _080C798E:
 	bl StorageGetCurrentBox
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080CBBA0
+	bl CreateInitBoxTask
 	b _080C7A34
 _080C799C:
-	bl sub_080CBBD0
+	bl IsInitBoxActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C7A3E
@@ -2254,11 +2254,11 @@ _080C79D0: .4byte 0x00000DA4
 _080C79D4: .4byte 0x00000DA6
 _080C79D8: .4byte 0x0000DACE
 _080C79DC:
-	bl sub_080D0500
-	bl sub_080CA720
+	bl CreateItemIconSprites
+	bl InitCursorItemIcon
 	b _080C7A34
 _080C79E6:
-	bl sub_080C77E8
+	bl SetMonIconTransparency
 	ldr r0, _080C7A08
 	ldr r0, [r0]
 	ldrb r0, [r0, #3]
@@ -2538,7 +2538,7 @@ _080C7C34:
 	.align 2, 0
 _080C7C54: .4byte 0x020399A8
 _080C7C58:
-	bl sub_080CD488
+	bl ClearSavedCursorPos
 	ldr r0, _080C7C64
 	bl SetPSSCallback
 	b _080C803A
@@ -2657,7 +2657,7 @@ _080C7D42:
 _080C7D50: .4byte 0x020399A8
 _080C7D54: .4byte 0x000002CA
 _080C7D58:
-	bl sub_080CF724
+	bl TryHideItemAtCursor
 	ldr r1, [r4]
 	movs r0, #0xa
 	strb r0, [r1]
@@ -2768,7 +2768,7 @@ _080C7E4C:
 	b _080C7E9C
 _080C7E56:
 	movs r0, #1
-	bl sub_080CFA70
+	bl MultiMove_SetFunction
 	ldr r0, _080C7E68
 	ldr r1, [r0]
 	movs r0, #8
@@ -2789,7 +2789,7 @@ _080C7E7A:
 	bl PlaySE
 	movs r0, #4
 _080C7E82:
-	bl sub_080CFA70
+	bl MultiMove_SetFunction
 	ldr r0, _080C7E90
 	ldr r1, [r0]
 	movs r0, #9
@@ -2802,7 +2802,7 @@ _080C7E94:
 	bl PlaySE
 	movs r0, #5
 _080C7E9C:
-	bl sub_080CFA70
+	bl MultiMove_SetFunction
 	ldr r0, _080C7EAC
 	ldr r1, [r0]
 	movs r0, #7
@@ -2815,7 +2815,7 @@ _080C7EB0:
 	bl PlaySE
 	b _080C803A
 _080C7EB8:
-	bl sub_080CCDD0
+	bl UpdateCursorPos
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080C7EC4
@@ -2825,10 +2825,10 @@ _080C7EC4:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080C7ED4
-	bl sub_080CA224
+	bl StartFlashingCloseBoxButton
 	b _080C7ED8
 _080C7ED4:
-	bl sub_080CA250
+	bl StopFlashingCloseBoxButton
 _080C7ED8:
 	ldr r4, _080C7EF0
 	ldr r0, [r4]
@@ -2865,7 +2865,7 @@ _080C7F04:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C7F2C
-	bl sub_080CD888
+	bl RefreshDisplayMon
 	bl BoxSetMosaic
 _080C7F2C:
 	ldr r4, _080C7F44
@@ -2873,7 +2873,7 @@ _080C7F2C:
 	ldrb r0, [r1, #1]
 	cmp r0, #3
 	bne _080C7F64
-	bl sub_080CF748
+	bl TryShowItemAtCursor
 	ldr r1, [r4]
 	movs r0, #0xb
 	strb r0, [r1]
@@ -2932,10 +2932,10 @@ _080C7F98:
 _080C7FB0: .4byte 0x03002360
 _080C7FB4: .4byte 0x080C7B49
 _080C7FB8:
-	bl sub_080CFA84
+	bl MultiMove_RunFunction
 	b _080C802C
 _080C7FBE:
-	bl sub_080CFA84
+	bl MultiMove_RunFunction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C803A
@@ -2946,7 +2946,7 @@ _080C7FC8:
 	.align 2, 0
 _080C7FD0: .4byte 0x080C842D
 _080C7FD4:
-	bl sub_080CFA84
+	bl MultiMove_RunFunction
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	cmp r4, #0
@@ -2967,7 +2967,7 @@ _080C7FF2:
 _080C7FF8: .4byte 0x020399A8
 _080C7FFC: .4byte 0x00000CEA
 _080C8000:
-	bl sub_080D0AB8
+	bl IsItemIconAnimActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C803A
@@ -2986,7 +2986,7 @@ _080C8012:
 _080C8020: .4byte 0x020399A8
 _080C8024: .4byte 0x000002CA
 _080C8028:
-	bl sub_080D0AB8
+	bl IsItemIconAnimActive
 _080C802C:
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -3067,10 +3067,10 @@ _080C80B2:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C80F2
-	bl sub_080CD4A8
+	bl GetSavedCursorPos
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080CD474
+	bl SetCursorBoxPosition
 _080C80C8:
 	ldr r1, [r4]
 	ldrb r0, [r1]
@@ -3078,7 +3078,7 @@ _080C80C8:
 	strb r0, [r1]
 	b _080C80F2
 _080C80D2:
-	bl sub_080CCDD0
+	bl UpdateCursorPos
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C80F2
@@ -3128,7 +3128,7 @@ _080C8120: @ jump table
 	.4byte _080C83E2 @ case 5
 	.4byte _080C8408 @ case 6
 _080C813C:
-	bl sub_080C9B2C
+	bl IsDisplayMosaicActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080C8148
@@ -3622,7 +3622,7 @@ _080C8564:
 	.align 2, 0
 _080C8580: .4byte 0x020399A8
 _080C8584:
-	bl sub_080CD494
+	bl SaveCursorPos
 	movs r0, #0
 	bl InitMonPlaceChange
 	ldr r0, _080C8598
@@ -3668,7 +3668,7 @@ _080C85E4:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C860A
-	bl sub_080CA384
+	bl UpdatePartySlotColors
 _080C85F2:
 	ldr r0, _080C8600
 	ldr r1, [r0]
@@ -3725,10 +3725,10 @@ _080C864C:
 	str r1, [sp]
 	movs r1, #0xa
 	movs r3, #3
-	bl sub_080C7080
+	bl LoadChooseBoxMenuGfx
 	ldr r0, _080C8684
 	ldrb r0, [r0]
-	bl sub_080C716C
+	bl CreateChooseBoxMenuSprites
 	ldr r1, [r4]
 	ldrb r0, [r1]
 	adds r0, #1
@@ -3748,8 +3748,8 @@ _080C8688:
 	cmp r0, #0xc9
 	bne _080C86A8
 	bl ClearBottomWindow
-	bl sub_080C717C
-	bl sub_080C7128
+	bl DestroyChooseBoxMenuSprites
+	bl FreeChooseBoxMenu
 	b _080C8716
 _080C86A8:
 	adds r0, r4, #0
@@ -3760,8 +3760,8 @@ _080C86A8:
 	ldr r0, _080C86CC
 	strb r4, [r0]
 	bl ClearBottomWindow
-	bl sub_080C717C
-	bl sub_080C7128
+	bl DestroyChooseBoxMenuSprites
+	bl FreeChooseBoxMenu
 	ldr r0, _080C86D0
 	ldr r1, [r0]
 	movs r0, #2
@@ -3780,7 +3780,7 @@ _080C86D4:
 _080C86E4: .4byte 0x020399A8
 _080C86E8:
 	bl CompactPartySlots
-	bl sub_080CB1C4
+	bl CompactPartySprites
 	ldr r0, _080C86FC
 	ldr r1, [r0]
 	ldrb r0, [r1]
@@ -3793,9 +3793,9 @@ _080C8700:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C873E
-	bl sub_080CDAA8
+	bl ResetSelectionAfterDeposit
 	bl BoxSetMosaic
-	bl sub_080CA384
+	bl UpdatePartySlotColors
 _080C8716:
 	ldr r0, _080C8720
 	bl SetPSSCallback
@@ -3894,11 +3894,11 @@ _080C87E2:
 _080C87E8:
 	bl ClearBottomWindow
 	bl InitCanRelaseMonVars
-	bl sub_080CDACC
+	bl InitReleaseMon
 	b _080C88F8
 _080C87F6:
 	bl RunCanReleaseMon
-	bl sub_080CDB24
+	bl TryHideReleaseMon
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080C8806
@@ -3947,7 +3947,7 @@ _080C8840:
 	cmp r0, #0
 	beq _080C886C
 	bl CompactPartySlots
-	bl sub_080CB1C4
+	bl CompactPartySprites
 	b _080C88F8
 	.align 2, 0
 _080C8864: .4byte 0x03002360
@@ -3965,9 +3965,9 @@ _080C887C:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C8932
-	bl sub_080CD888
+	bl RefreshDisplayMon
 	bl BoxSetMosaic
-	bl sub_080CA384
+	bl UpdatePartySlotColors
 	b _080C88F8
 _080C8894:
 	ldr r0, _080C889C
@@ -3997,16 +3997,16 @@ _080C88B8:
 	cmp r0, #0
 	beq _080C8932
 	bl ClearBottomWindow
-	bl sub_080CB8D8
+	bl ReshowReleaseMon
 	b _080C88F8
 	.align 2, 0
 _080C88D0: .4byte 0x03002360
 _080C88D4:
-	bl sub_080CB914
+	bl ResetReleaseMonSpritePtr
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C8932
-	bl sub_080CDBA0
+	bl TrySetCursorFistAnim
 	movs r0, #0x13
 	b _080C88F4
 _080C88E6:
@@ -4157,13 +4157,13 @@ _080C8A04:
 _080C8A0C: .4byte 0x080C8F55
 _080C8A10:
 	movs r0, #2
-	bl sub_080CF6D0
+	bl StartCursorAnim
 	ldr r0, _080C8A34
 	ldrb r0, [r0]
 	rsbs r4, r0, #0
 	orrs r4, r0
 	lsrs r4, r4, #0x1f
-	bl sub_080CF684
+	bl GetCursorPosition
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -4173,14 +4173,14 @@ _080C8A10:
 	.align 2, 0
 _080C8A34: .4byte 0x020399AC
 _080C8A38:
-	bl sub_080D0AB8
+	bl IsItemIconAnimActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C8A6E
 	movs r0, #3
-	bl sub_080CF6D0
+	bl StartCursorAnim
 	bl ClearBottomWindow
-	bl sub_080CD888
+	bl RefreshDisplayMon
 	bl PrintCursorMonInfo
 _080C8A54:
 	ldr r1, [r5]
@@ -4227,13 +4227,13 @@ _080C8A98: @ jump table
 	.4byte _080C8B18 @ case 4
 _080C8AAC:
 	movs r0, #2
-	bl sub_080CF6D0
+	bl StartCursorAnim
 	ldr r0, _080C8AD0
 	ldrb r0, [r0]
 	rsbs r4, r0, #0
 	orrs r4, r0
 	lsrs r4, r4, #0x1f
-	bl sub_080CF684
+	bl GetCursorPosition
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -4243,13 +4243,13 @@ _080C8AAC:
 	.align 2, 0
 _080C8AD0: .4byte 0x020399AC
 _080C8AD4:
-	bl sub_080D0AB8
+	bl IsItemIconAnimActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C8B28
 	movs r0, #0
-	bl sub_080CF6D0
-	bl sub_080CD888
+	bl StartCursorAnim
+	bl RefreshDisplayMon
 	bl PrintCursorMonInfo
 	movs r0, #0x1c
 	bl PrintStorageActionText
@@ -4341,7 +4341,7 @@ _080C8B98:
 	rsbs r4, r0, #0
 	orrs r4, r0
 	lsrs r4, r4, #0x1f
-	bl sub_080CF684
+	bl GetCursorPosition
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -4354,7 +4354,7 @@ _080C8B98:
 	.align 2, 0
 _080C8BC0: .4byte 0x020399AC
 _080C8BC4:
-	bl sub_080D0AB8
+	bl IsItemIconAnimActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C8C3E
@@ -4375,7 +4375,7 @@ _080C8BE4:
 	cmp r0, #0
 	beq _080C8C3E
 	bl ClearBottomWindow
-	bl sub_080CD888
+	bl RefreshDisplayMon
 	bl PrintCursorMonInfo
 	ldr r0, _080C8C0C
 	ldr r1, [r0]
@@ -4459,13 +4459,13 @@ _080C8CA0:
 _080C8CA8: .4byte 0x080C8F55
 _080C8CAC:
 	movs r0, #2
-	bl sub_080CF6D0
+	bl StartCursorAnim
 	ldr r0, _080C8CD0
 	ldrb r0, [r0]
 	rsbs r4, r0, #0
 	orrs r4, r0
 	lsrs r4, r4, #0x1f
-	bl sub_080CF684
+	bl GetCursorPosition
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -4475,13 +4475,13 @@ _080C8CAC:
 	.align 2, 0
 _080C8CD0: .4byte 0x020399AC
 _080C8CD4:
-	bl sub_080D0AB8
+	bl IsItemIconAnimActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C8D28
 	movs r0, #3
-	bl sub_080CF6D0
-	bl sub_080CD888
+	bl StartCursorAnim
+	bl RefreshDisplayMon
 	bl PrintCursorMonInfo
 	movs r0, #0x1d
 	bl PrintStorageActionText
@@ -4706,7 +4706,7 @@ _080C8E9E:
 _080C8EB8: .4byte 0x03002360
 _080C8EBC: .4byte 0x020399A8
 _080C8EC0:
-	bl sub_080D0A34
+	bl MoveItemFromCursorToBag
 	ldr r0, _080C8ED0
 	ldr r1, [r0]
 	movs r0, #4
@@ -4715,12 +4715,12 @@ _080C8EC0:
 	.align 2, 0
 _080C8ED0: .4byte 0x020399A8
 _080C8ED4:
-	bl sub_080D0AB8
+	bl IsItemIconAnimActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C8F00
 	movs r0, #0
-	bl sub_080CF6D0
+	bl StartCursorAnim
 _080C8EE4:
 	ldr r0, _080C8EEC
 	bl SetPSSCallback
@@ -4742,8 +4742,8 @@ _080C8F00:
 _080C8F08: .4byte 0x080C7B49
 	thumb_func_end Cb_CloseBoxWhileHoldingItem
 
-	thumb_func_start sub_080C8F0C
-sub_080C8F0C: @ 0x080C8F0C
+	thumb_func_start Task_HandleMovingMonFromParty
+Task_HandleMovingMonFromParty: @ 0x080C8F0C
 	push {r4, lr}
 	ldr r4, _080C8F20
 	ldr r0, [r4]
@@ -4757,7 +4757,7 @@ sub_080C8F0C: @ 0x080C8F0C
 _080C8F20: .4byte 0x020399A8
 _080C8F24:
 	bl CompactPartySlots
-	bl sub_080CB1C4
+	bl CompactPartySprites
 	ldr r1, [r4]
 	ldrb r0, [r1]
 	adds r0, #1
@@ -4768,7 +4768,7 @@ _080C8F36:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C8F4A
-	bl sub_080CA384
+	bl UpdatePartySlotColors
 	ldr r0, _080C8F50
 	bl SetPSSCallback
 _080C8F4A:
@@ -4777,7 +4777,7 @@ _080C8F4A:
 	bx r0
 	.align 2, 0
 _080C8F50: .4byte 0x080C7B49
-	thumb_func_end sub_080C8F0C
+	thumb_func_end Task_HandleMovingMonFromParty
 
 	thumb_func_start Cb_PrintCantStoreMail
 Cb_PrintCantStoreMail: @ 0x080C8F54
@@ -4908,7 +4908,7 @@ _080C902C: @ jump table
 	.4byte _080C9078 @ case 12
 _080C9060:
 	movs r0, #1
-	bl sub_080CCA24
+	bl AnimateBoxScrollArrows
 	bl ClearBottomWindow
 	ldr r0, _080C9074
 	bl SetPSSCallback
@@ -5024,13 +5024,13 @@ _080C915C:
 	b _080C9268
 _080C9162:
 	movs r0, #1
-	bl sub_080CCA24
+	bl AnimateBoxScrollArrows
 	bl ClearBottomWindow
 	b _080C923C
 _080C916E:
 	movs r0, #5
 	bl PlaySE
-	bl sub_080CF9DC
+	bl RemoveMenu
 	ldr r1, [r4]
 	adds r2, r1, r5
 	ldrh r0, [r2]
@@ -5048,7 +5048,7 @@ _080C9188:
 	adds r0, r0, r1
 	movs r1, #0x10
 	strh r1, [r0]
-	bl sub_080CF9DC
+	bl RemoveMenu
 	bl ClearBottomWindow
 	ldr r1, [r4]
 	movs r0, #6
@@ -5118,7 +5118,7 @@ _080C922C:
 	cmp r0, #0
 	bne _080C9268
 	movs r0, #1
-	bl sub_080CCA24
+	bl AnimateBoxScrollArrows
 _080C923C:
 	ldr r0, _080C9244
 	bl SetPSSCallback
@@ -5181,11 +5181,11 @@ _080C929A:
 	str r4, [sp]
 	movs r1, #0xa
 	movs r3, #3
-	bl sub_080C7080
+	bl LoadChooseBoxMenuGfx
 	bl StorageGetCurrentBox
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080C716C
+	bl CreateChooseBoxMenuSprites
 	b _080C932A
 	.align 2, 0
 _080C92C0: .4byte 0x00001E5C
@@ -5203,8 +5203,8 @@ _080C92C8:
 	cmp r0, #0xc8
 	beq _080C9354
 	bl ClearBottomWindow
-	bl sub_080C717C
-	bl sub_080C7128
+	bl DestroyChooseBoxMenuSprites
+	bl FreeChooseBoxMenu
 	ldr r0, [r5]
 	ldr r2, _080C9318
 	adds r1, r0, r2
@@ -5220,7 +5220,7 @@ _080C92C8:
 	bne _080C932A
 _080C9308:
 	movs r0, #1
-	bl sub_080CCA24
+	bl AnimateBoxScrollArrows
 	ldr r0, _080C931C
 	bl SetPSSCallback
 	b _080C9354
@@ -5277,7 +5277,7 @@ Cb_NameBox: @ 0x080C9364
 	.align 2, 0
 _080C9378: .4byte 0x020399A8
 _080C937C:
-	bl sub_080CDFDC
+	bl SaveMovingMon
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r4, [sp]
@@ -5327,7 +5327,7 @@ Cb_ShowMonSummary: @ 0x080C93C4
 	.align 2, 0
 _080C93D8: .4byte 0x020399A8
 _080C93DC:
-	bl sub_080CE064
+	bl InitSummaryScreenData
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r4, [sp]
@@ -5534,7 +5534,7 @@ _080C9580:
 	lsrs r4, r0, #0x18
 	cmp r4, #0
 	bne _080C95A4
-	bl sub_080CA444
+	bl UpdateBoxToSendMons
 	bl CalculatePlayerPartyCount
 	ldr r1, _080C95AC
 	strb r0, [r1]
@@ -5676,7 +5676,7 @@ _080C96B4:
 	lsrs r4, r0, #0x18
 	cmp r4, #0
 	bne _080C96D8
-	bl sub_080CA444
+	bl UpdateBoxToSendMons
 	bl CalculatePlayerPartyCount
 	ldr r1, _080C96E0
 	strb r0, [r1]
@@ -5818,7 +5818,7 @@ GiveChosenBagItem: @ 0x080C97E0
 	strh r1, [r0]
 	cmp r1, #0
 	beq _080C9834
-	bl sub_080CF684
+	bl GetCursorPosition
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	ldr r0, _080C9818
@@ -5858,7 +5858,7 @@ _080C9834:
 FreePSSData: @ 0x080C983C
 	push {r4, lr}
 	bl sub_080D1E90
-	bl sub_080CFA58
+	bl MultiMove_Free
 	ldr r4, _080C985C
 	ldr r0, [r4]
 	bl Free
@@ -5988,8 +5988,8 @@ LoadWaveformSpritePalette: @ 0x080C993C
 _080C9948: .4byte sPokemonStorageWaveformSpritePalette
 	thumb_func_end LoadWaveformSpritePalette
 
-	thumb_func_start sub_080C994C
-sub_080C994C: @ 0x080C994C
+	thumb_func_start InitPalettesAndSprites
+InitPalettesAndSprites: @ 0x080C994C
 	push {lr}
 	ldr r0, _080C9984
 	movs r1, #0
@@ -6029,18 +6029,18 @@ _080C99A2:
 	movs r0, #0xa
 	bl SetGpuReg
 	bl LoadCursorMonSprite
-	bl sub_080C99C8
-	bl sub_080C9A38
+	bl CreateMarkingComboSprite
+	bl CreateWaveformSprites
 	bl RefreshCursorMonData
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080C99C0: .4byte sScrollingBgMoveItems_Pal
 _080C99C4: .4byte 0x00001E05
-	thumb_func_end sub_080C994C
+	thumb_func_end InitPalettesAndSprites
 
-	thumb_func_start sub_080C99C8
-sub_080C99C8: @ 0x080C99C8
+	thumb_func_start CreateMarkingComboSprite
+CreateMarkingComboSprite: @ 0x080C99C8
 	push {r4, lr}
 	ldr r1, _080C9A28
 	movs r0, #0x10
@@ -6091,10 +6091,10 @@ _080C9A28: .4byte 0x0000DAC8
 _080C9A2C: .4byte 0x020399A8
 _080C9A30: .4byte 0x00000D94
 _080C9A34: .4byte 0x06010000
-	thumb_func_end sub_080C99C8
+	thumb_func_end CreateMarkingComboSprite
 
-	thumb_func_start sub_080C9A38
-sub_080C9A38: @ 0x080C9A38
+	thumb_func_start CreateWaveformSprites
+CreateWaveformSprites: @ 0x080C9A38
 	push {r4, lr}
 	sub sp, #8
 	ldr r0, _080C9A90
@@ -6144,7 +6144,7 @@ _080C9A94: .4byte sPokemonStorageSpriteTemplate_Waveform
 _080C9A98: .4byte 0x020399A8
 _080C9A9C: .4byte 0x00000D98
 _080C9AA0: .4byte 0x020205AC
-	thumb_func_end sub_080C9A38
+	thumb_func_end CreateWaveformSprites
 
 	thumb_func_start RefreshCursorMonData
 RefreshCursorMonData: @ 0x080C9AA4
@@ -6215,8 +6215,8 @@ _080C9B24: .4byte 0x020399A8
 _080C9B28: .4byte 0x080C9B45
 	thumb_func_end BoxSetMosaic
 
-	thumb_func_start sub_080C9B2C
-sub_080C9B2C: @ 0x080C9B2C
+	thumb_func_start IsDisplayMosaicActive
+IsDisplayMosaicActive: @ 0x080C9B2C
 	ldr r0, _080C9B40
 	ldr r0, [r0]
 	movs r1, #0x89
@@ -6229,10 +6229,10 @@ sub_080C9B2C: @ 0x080C9B2C
 	bx lr
 	.align 2, 0
 _080C9B40: .4byte 0x020399A8
-	thumb_func_end sub_080C9B2C
+	thumb_func_end IsDisplayMosaicActive
 
-	thumb_func_start sub_080C9B44
-sub_080C9B44: @ 0x080C9B44
+	thumb_func_start SpriteCB_DisplayMonMosaic
+SpriteCB_DisplayMonMosaic: @ 0x080C9B44
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -6270,7 +6270,7 @@ _080C9B82:
 	bx r0
 	.align 2, 0
 _080C9B88: .4byte 0x08007141
-	thumb_func_end sub_080C9B44
+	thumb_func_end SpriteCB_DisplayMonMosaic
 
 	thumb_func_start LoadCursorMonSprite
 LoadCursorMonSprite: @ 0x080C9B8C
@@ -6786,13 +6786,13 @@ sub_080C9F68: @ 0x080C9F68
 	movs r1, #0x15
 	movs r2, #0
 	bl sub_080D2010
-	bl sub_080CA2D8
+	bl SetPartySlotTilemaps
 	ldr r0, _080C9FF0
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080C9FF4
 	movs r0, #1
-	bl sub_080CA1E8
+	bl UpdateCloseBoxButtonTilemap
 	movs r0, #1
 	bl CreatePartyMonsSprites
 	movs r0, #2
@@ -6815,7 +6815,7 @@ _080C9FF4:
 	movs r3, #0xc
 	bl sub_080D204C
 	movs r0, #1
-	bl sub_080CA1E8
+	bl UpdateCloseBoxButtonTilemap
 	movs r0, #1
 	bl sub_080D21B8
 	movs r0, #2
@@ -6896,7 +6896,7 @@ ShowPartyMenu: @ 0x080CA070
 	movs r0, #1
 	bl schedule_bg_copy_tilemap_to_vram
 	movs r0, #8
-	bl sub_080CB364
+	bl MovePartySprites
 	ldr r1, [r4]
 	ldr r0, _080CA0D0
 	adds r1, r1, r0
@@ -6949,7 +6949,7 @@ SetUpHidePartyMenu: @ 0x080CA0EC
 	ldrb r0, [r0, #1]
 	cmp r0, #3
 	bne _080CA118
-	bl sub_080D0A6C
+	bl MoveHeldItemWithPartyMenu
 _080CA118:
 	pop {r4}
 	pop {r0}
@@ -7002,7 +7002,7 @@ HidePartyMenu: @ 0x080CA12C
 	bl FillBgTilemapBufferRect_Palette0
 	movs r0, #8
 	rsbs r0, r0, #0
-	bl sub_080CB364
+	bl MovePartySprites
 	ldr r1, [r5]
 	ldr r0, _080CA1A8
 	adds r1, r1, r0
@@ -7048,8 +7048,8 @@ _080CA1DA:
 _080CA1E4: .4byte 0x020399AC
 	thumb_func_end HidePartyMenu
 
-	thumb_func_start sub_080CA1E8
-sub_080CA1E8: @ 0x080CA1E8
+	thumb_func_start UpdateCloseBoxButtonTilemap
+UpdateCloseBoxButtonTilemap: @ 0x080CA1E8
 	push {lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -7078,10 +7078,10 @@ _080CA210:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080CA1E8
+	thumb_func_end UpdateCloseBoxButtonTilemap
 
-	thumb_func_start sub_080CA224
-sub_080CA224: @ 0x080CA224
+	thumb_func_start StartFlashingCloseBoxButton
+StartFlashingCloseBoxButton: @ 0x080CA224
 	ldr r2, _080CA244
 	ldr r0, [r2]
 	ldr r1, _080CA248
@@ -7102,10 +7102,10 @@ sub_080CA224: @ 0x080CA224
 _080CA244: .4byte 0x020399A8
 _080CA248: .4byte 0x000002C7
 _080CA24C: .4byte 0x000002C9
-	thumb_func_end sub_080CA224
+	thumb_func_end StartFlashingCloseBoxButton
 
-	thumb_func_start sub_080CA250
-sub_080CA250: @ 0x080CA250
+	thumb_func_start StopFlashingCloseBoxButton
+StopFlashingCloseBoxButton: @ 0x080CA250
 	push {lr}
 	ldr r0, _080CA270
 	ldr r0, [r0]
@@ -7117,17 +7117,17 @@ sub_080CA250: @ 0x080CA250
 	movs r0, #0
 	strb r0, [r1]
 	movs r0, #1
-	bl sub_080CA1E8
+	bl UpdateCloseBoxButtonTilemap
 _080CA26A:
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080CA270: .4byte 0x020399A8
 _080CA274: .4byte 0x000002C7
-	thumb_func_end sub_080CA250
+	thumb_func_end StopFlashingCloseBoxButton
 
-	thumb_func_start sub_080CA278
-sub_080CA278: @ 0x080CA278
+	thumb_func_start UpdateCloseBoxButtonFlash
+UpdateCloseBoxButtonFlash: @ 0x080CA278
 	push {r4, lr}
 	ldr r3, _080CA2CC
 	ldr r1, [r3]
@@ -7165,7 +7165,7 @@ _080CA2B8:
 	ldr r0, [r3]
 	adds r0, r0, r4
 	ldrb r0, [r0]
-	bl sub_080CA1E8
+	bl UpdateCloseBoxButtonTilemap
 _080CA2C4:
 	pop {r4}
 	pop {r0}
@@ -7174,10 +7174,10 @@ _080CA2C4:
 _080CA2CC: .4byte 0x020399A8
 _080CA2D0: .4byte 0x000002C7
 _080CA2D4: .4byte 0x000002C9
-	thumb_func_end sub_080CA278
+	thumb_func_end UpdateCloseBoxButtonFlash
 
-	thumb_func_start sub_080CA2D8
-sub_080CA2D8: @ 0x080CA2D8
+	thumb_func_start SetPartySlotTilemaps
+SetPartySlotTilemaps: @ 0x080CA2D8
 	push {r4, lr}
 	movs r4, #1
 _080CA2DC:
@@ -7191,7 +7191,7 @@ _080CA2DC:
 	orrs r1, r0
 	lsrs r1, r1, #0x1f
 	adds r0, r4, #0
-	bl sub_080CA30C
+	bl SetPartySlotTilemap
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -7202,10 +7202,10 @@ _080CA2DC:
 	bx r0
 	.align 2, 0
 _080CA308: .4byte 0x02024190
-	thumb_func_end sub_080CA2D8
+	thumb_func_end SetPartySlotTilemaps
 
-	thumb_func_start sub_080CA30C
-sub_080CA30C: @ 0x080CA30C
+	thumb_func_start SetPartySlotTilemap
+SetPartySlotTilemap: @ 0x080CA30C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -7266,13 +7266,13 @@ _080CA344:
 _080CA378: .4byte sPokemonStoragePartySlotEmpty_Tilemap
 _080CA37C: .4byte sPokemonStoragePartySlotFilled_Tilemap
 _080CA380: .4byte 0x020399A8
-	thumb_func_end sub_080CA30C
+	thumb_func_end SetPartySlotTilemap
 
-	thumb_func_start sub_080CA384
-sub_080CA384: @ 0x080CA384
+	thumb_func_start UpdatePartySlotColors
+UpdatePartySlotColors: @ 0x080CA384
 	push {lr}
 	sub sp, #4
-	bl sub_080CA2D8
+	bl SetPartySlotTilemaps
 	movs r0, #0x16
 	str r0, [sp]
 	movs r0, #1
@@ -7288,7 +7288,7 @@ sub_080CA384: @ 0x080CA384
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080CA384
+	thumb_func_end UpdatePartySlotColors
 
 	thumb_func_start SetUpDoShowPartyMenu
 SetUpDoShowPartyMenu: @ 0x080CA3B0
@@ -7336,10 +7336,10 @@ _080CA3FE:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080CA43C
-	bl sub_080CD41C
+	bl SetCursorInParty
 	b _080CA428
 _080CA40E:
-	bl sub_080CCDD0
+	bl UpdateCursorPos
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080CA43C
@@ -7370,8 +7370,8 @@ _080CA43E:
 	bx r1
 	thumb_func_end DoShowPartyMenu
 
-	thumb_func_start sub_080CA444
-sub_080CA444: @ 0x080CA444
+	thumb_func_start UpdateBoxToSendMons
+UpdateBoxToSendMons: @ 0x080CA444
 	push {r4, lr}
 	ldr r4, _080CA474
 	bl StorageGetCurrentBox
@@ -7397,10 +7397,10 @@ _080CA46E:
 _080CA474: .4byte 0x020399B0
 _080CA478: .4byte 0x000008D7
 _080CA47C: .4byte 0x00004036
-	thumb_func_end sub_080CA444
+	thumb_func_end UpdateBoxToSendMons
 
-	thumb_func_start sub_080CA480
-sub_080CA480: @ 0x080CA480
+	thumb_func_start InitPokeStorageBg0
+InitPokeStorageBg0: @ 0x080CA480
 	push {lr}
 	sub sp, #0xc
 	movs r1, #0xe8
@@ -7427,7 +7427,7 @@ sub_080CA480: @ 0x080CA480
 	add sp, #0xc
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080CA480
+	thumb_func_end InitPokeStorageBg0
 
 	thumb_func_start PrintStorageActionText
 PrintStorageActionText: @ 0x080CA4BC
@@ -7713,8 +7713,8 @@ GetCurrentBoxOption: @ 0x080CA714
 _080CA71C: .4byte 0x020399AD
 	thumb_func_end GetCurrentBoxOption
 
-	thumb_func_start sub_080CA720
-sub_080CA720: @ 0x080CA720
+	thumb_func_start InitCursorItemIcon
+InitCursorItemIcon: @ 0x080CA720
 	push {lr}
 	bl IsCursorOnBox
 	lsls r0, r0, #0x18
@@ -7724,39 +7724,39 @@ sub_080CA720: @ 0x080CA720
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CA74C
-	bl sub_080CF684
+	bl GetCursorPosition
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	movs r0, #1
-	bl sub_080D062C
+	bl TryLoadItemIconAtPos
 	b _080CA75C
 	.align 2, 0
 _080CA748: .4byte 0x020399AC
 _080CA74C:
-	bl sub_080CF684
+	bl GetCursorPosition
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	movs r0, #0
-	bl sub_080D062C
+	bl TryLoadItemIconAtPos
 _080CA75C:
 	ldr r1, _080CA774
 	ldrh r0, [r1]
 	cmp r0, #0
 	beq _080CA76E
-	bl sub_080D07D8
+	bl InitItemIconInCursor
 	movs r0, #3
-	bl sub_080CF6D0
+	bl StartCursorAnim
 _080CA76E:
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080CA774: .4byte 0x020399B2
-	thumb_func_end sub_080CA720
+	thumb_func_end InitCursorItemIcon
 
-	thumb_func_start sub_080CA778
-sub_080CA778: @ 0x080CA778
+	thumb_func_start InitMonIconFields
+InitMonIconFields: @ 0x080CA778
 	push {r4, r5, r6, lr}
 	bl LoadMonIconPalettes
 	movs r2, #0
@@ -7839,10 +7839,10 @@ _080CA810: .4byte 0x00000B58
 _080CA814: .4byte 0x00000A88
 _080CA818: .4byte 0x00000A6C
 _080CA81C: .4byte 0x0000078C
-	thumb_func_end sub_080CA778
+	thumb_func_end InitMonIconFields
 
-	thumb_func_start sub_080CA820
-sub_080CA820: @ 0x080CA820
+	thumb_func_start GetMonIconPriorityByCursorPos
+GetMonIconPriorityByCursorPos: @ 0x080CA820
 	push {lr}
 	bl IsCursorInBox
 	lsls r0, r0, #0x18
@@ -7855,7 +7855,7 @@ _080CA830:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080CA820
+	thumb_func_end GetMonIconPriorityByCursorPos
 
 	thumb_func_start CreateMovingMonIcon
 CreateMovingMonIcon: @ 0x080CA838
@@ -7875,7 +7875,7 @@ CreateMovingMonIcon: @ 0x080CA838
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
-	bl sub_080CA820
+	bl GetMonIconPriorityByCursorPos
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	str r0, [sp]
@@ -7903,8 +7903,8 @@ _080CA894: .4byte 0x00000A6C
 _080CA898: .4byte 0x080CB975
 	thumb_func_end CreateMovingMonIcon
 
-	thumb_func_start sub_080CA89C
-sub_080CA89C: @ 0x080CA89C
+	thumb_func_start InitBoxMonSprites
+InitBoxMonSprites: @ 0x080CA89C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8045,10 +8045,10 @@ _080CA99A:
 	.align 2, 0
 _080CA9AC: .4byte 0x020399A8
 _080CA9B0: .4byte 0x00000A88
-	thumb_func_end sub_080CA89C
+	thumb_func_end InitBoxMonSprites
 
-	thumb_func_start sub_080CA9B4
-sub_080CA9B4: @ 0x080CA9B4
+	thumb_func_start CreateBoxMonIconAtPos
+CreateBoxMonIconAtPos: @ 0x080CA9B4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -8131,10 +8131,10 @@ _080CAA4E:
 	.align 2, 0
 _080CAA5C: .4byte 0x020399A8
 _080CAA60: .4byte 0x00000A88
-	thumb_func_end sub_080CA9B4
+	thumb_func_end CreateBoxMonIconAtPos
 
-	thumb_func_start sub_080CAA64
-sub_080CAA64: @ 0x080CAA64
+	thumb_func_start StartBoxMonIconsScrollOut
+StartBoxMonIconsScrollOut: @ 0x080CAA64
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -8169,10 +8169,10 @@ _080CAA8C:
 _080CAA9C: .4byte 0x020399A8
 _080CAAA0: .4byte 0x00000A88
 _080CAAA4: .4byte 0x080CAAED
-	thumb_func_end sub_080CAA64
+	thumb_func_end StartBoxMonIconsScrollOut
 
-	thumb_func_start sub_080CAAA8
-sub_080CAAA8: @ 0x080CAAA8
+	thumb_func_start SpriteCB_BoxMonIconScrollIn
+SpriteCB_BoxMonIconScrollIn: @ 0x080CAAA8
 	push {lr}
 	adds r2, r0, #0
 	ldrh r1, [r2, #0x30]
@@ -8206,10 +8206,10 @@ _080CAADA:
 _080CAAE0: .4byte 0x020399A8
 _080CAAE4: .4byte 0x00000C66
 _080CAAE8: .4byte 0x08007141
-	thumb_func_end sub_080CAAA8
+	thumb_func_end SpriteCB_BoxMonIconScrollIn
 
-	thumb_func_start sub_080CAAEC
-sub_080CAAEC: @ 0x080CAAEC
+	thumb_func_start SpriteCB_BoxMonIconScrollOut
+SpriteCB_BoxMonIconScrollOut: @ 0x080CAAEC
 	push {lr}
 	adds r2, r0, #0
 	ldrh r1, [r2, #0x36]
@@ -8240,7 +8240,7 @@ _080CAB1C:
 	bx r0
 	.align 2, 0
 _080CAB20: .4byte 0x08007141
-	thumb_func_end sub_080CAAEC
+	thumb_func_end SpriteCB_BoxMonIconScrollOut
 
 	thumb_func_start DestroyAllIconsInRow
 DestroyAllIconsInRow: @ 0x080CAB24
@@ -8282,8 +8282,8 @@ _080CAB64: .4byte 0x020399A8
 _080CAB68: .4byte 0x00000A88
 	thumb_func_end DestroyAllIconsInRow
 
-	thumb_func_start sub_080CAB6C
-sub_080CAB6C: @ 0x080CAB6C
+	thumb_func_start CreateBoxMonIconsInColumn
+CreateBoxMonIconsInColumn: @ 0x080CAB6C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8513,10 +8513,10 @@ _080CAD30: .4byte 0x00000BE4
 _080CAD34: .4byte 0x00000A88
 _080CAD38: .4byte 0x080CAAA9
 _080CAD3C: .4byte 0x00000C5C
-	thumb_func_end sub_080CAB6C
+	thumb_func_end CreateBoxMonIconsInColumn
 
-	thumb_func_start sub_080CAD40
-sub_080CAD40: @ 0x080CAD40
+	thumb_func_start InitBoxMonIconScroll
+InitBoxMonIconScroll: @ 0x080CAD40
 	push {r4, r5, r6, r7, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -8593,7 +8593,7 @@ _080CADC0:
 	adds r2, r2, r7
 	movs r1, #0
 	ldrsh r0, [r2, r1]
-	bl sub_080CAA64
+	bl StartBoxMonIconsScrollOut
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -8601,10 +8601,10 @@ _080CADC0:
 _080CADEC: .4byte 0x00000C68
 _080CADF0: .4byte 0x020399A8
 _080CADF4: .4byte 0x00000C62
-	thumb_func_end sub_080CAD40
+	thumb_func_end InitBoxMonIconScroll
 
-	thumb_func_start sub_080CADF8
-sub_080CADF8: @ 0x080CADF8
+	thumb_func_start UpdateBoxMonIconScroll
+UpdateBoxMonIconScroll: @ 0x080CADF8
 	push {r4, r5, r6, lr}
 	ldr r5, _080CAE24
 	ldr r0, [r5]
@@ -8696,7 +8696,7 @@ _080CAE90:
 	ldrh r1, [r1]
 	movs r3, #0
 	ldrsh r2, [r2, r3]
-	bl sub_080CAB6C
+	bl CreateBoxMonIconsInColumn
 	ldr r2, [r5]
 	ldr r3, _080CAF00
 	adds r1, r2, r3
@@ -8782,7 +8782,7 @@ _080CAF5E:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080CADF8
+	thumb_func_end UpdateBoxMonIconScroll
 
 	thumb_func_start SetBoxSpeciesAndPersonalities
 SetBoxSpeciesAndPersonalities: @ 0x080CAF64
@@ -9099,8 +9099,8 @@ _080CB1BC: .4byte 0x020399A8
 _080CB1C0: .4byte 0x02024190
 	thumb_func_end CreatePartyMonsSprites
 
-	thumb_func_start sub_080CB1C4
-sub_080CB1C4: @ 0x080CB1C4
+	thumb_func_start CompactPartySprites
+CompactPartySprites: @ 0x080CB1C4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r0, _080CB228
@@ -9126,7 +9126,7 @@ _080CB1DE:
 	beq _080CB20E
 	adds r1, r6, #0
 	str r3, [sp]
-	bl sub_080CB244
+	bl MovePartySpriteToNextSlot
 	ldr r3, [sp]
 	ldr r2, [r3]
 	adds r0, r2, r7
@@ -9155,7 +9155,7 @@ _080CB214:
 	.align 2, 0
 _080CB228: .4byte 0x020399A8
 _080CB22C: .4byte 0x00000C5E
-	thumb_func_end sub_080CB1C4
+	thumb_func_end CompactPartySprites
 
 	thumb_func_start GetWaldaWallpaperPatternId
 GetWaldaWallpaperPatternId: @ 0x080CB230
@@ -9170,8 +9170,8 @@ _080CB23C: .4byte 0x020399A8
 _080CB240: .4byte 0x00000C5E
 	thumb_func_end GetWaldaWallpaperPatternId
 
-	thumb_func_start sub_080CB244
-sub_080CB244: @ 0x080CB244
+	thumb_func_start MovePartySpriteToNextSlot
+MovePartySpriteToNextSlot: @ 0x080CB244
 	push {r4, lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x10
@@ -9229,10 +9229,10 @@ _080CB298:
 	bx r0
 	.align 2, 0
 _080CB2AC: .4byte 0x080CB2B1
-	thumb_func_end sub_080CB244
+	thumb_func_end MovePartySpriteToNextSlot
 
-	thumb_func_start sub_080CB2B0
-sub_080CB2B0: @ 0x080CB2B0
+	thumb_func_start SpriteCB_MovePartyMonToNextSlot
+SpriteCB_MovePartyMonToNextSlot: @ 0x080CB2B0
 	push {r4, lr}
 	adds r3, r0, #0
 	ldrh r2, [r3, #0x3a]
@@ -9303,7 +9303,7 @@ _080CB326:
 _080CB32C: .4byte 0x08007141
 _080CB330: .4byte 0x020399A8
 _080CB334: .4byte 0x00000C5E
-	thumb_func_end sub_080CB2B0
+	thumb_func_end SpriteCB_MovePartyMonToNextSlot
 
 	thumb_func_start DestroyMovingMonIcon
 DestroyMovingMonIcon: @ 0x080CB338
@@ -9330,8 +9330,8 @@ _080CB35C: .4byte 0x020399A8
 _080CB360: .4byte 0x00000A6C
 	thumb_func_end DestroyMovingMonIcon
 
-	thumb_func_start sub_080CB364
-sub_080CB364: @ 0x080CB364
+	thumb_func_start MovePartySprites
+MovePartySprites: @ 0x080CB364
 	push {r4, r5, r6, lr}
 	movs r3, #0
 	ldr r6, _080CB3BC
@@ -9394,7 +9394,7 @@ _080CB3CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080CB364
+	thumb_func_end MovePartySprites
 
 	thumb_func_start DestroyPartyMonIcon
 DestroyPartyMonIcon: @ 0x080CB3DC
@@ -9495,8 +9495,8 @@ _080CB480:
 _080CB484: .4byte 0x020399A8
 	thumb_func_end SetPartyMonIconObjMode
 
-	thumb_func_start sub_080CB488
-sub_080CB488: @ 0x080CB488
+	thumb_func_start SetMovingMonSprite
+SetMovingMonSprite: @ 0x080CB488
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -9543,7 +9543,7 @@ _080CB4D4:
 	ldr r1, [r0]
 	ldr r0, _080CB51C
 	str r0, [r1, #0x1c]
-	bl sub_080CA820
+	bl GetMonIconPriorityByCursorPos
 	ldr r1, [r5]
 	adds r1, r1, r4
 	ldr r3, [r1]
@@ -9571,10 +9571,10 @@ _080CB510: .4byte 0x020399A8
 _080CB514: .4byte 0x00000A6C
 _080CB518: .4byte 0x00000A88
 _080CB51C: .4byte 0x080CB975
-	thumb_func_end sub_080CB488
+	thumb_func_end SetMovingMonSprite
 
-	thumb_func_start sub_080CB520
-sub_080CB520: @ 0x080CB520
+	thumb_func_start SetPlacedMonSprite
+SetPlacedMonSprite: @ 0x080CB520
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -9658,10 +9658,10 @@ _080CB5C0: .4byte 0x020399A8
 _080CB5C4: .4byte 0x00000A88
 _080CB5C8: .4byte 0x00000A6C
 _080CB5CC: .4byte 0x08007141
-	thumb_func_end sub_080CB520
+	thumb_func_end SetPlacedMonSprite
 
-	thumb_func_start sub_080CB5D0
-sub_080CB5D0: @ 0x080CB5D0
+	thumb_func_start SaveMonSpriteAtPos
+SaveMonSpriteAtPos: @ 0x080CB5D0
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -9711,10 +9711,10 @@ _080CB628: .4byte 0x00000A88
 _080CB62C: .4byte 0x00000A6C
 _080CB630: .4byte 0x08007141
 _080CB634: .4byte 0x00000C5D
-	thumb_func_end sub_080CB5D0
+	thumb_func_end SaveMonSpriteAtPos
 
-	thumb_func_start sub_080CB638
-sub_080CB638: @ 0x080CB638
+	thumb_func_start MoveShiftingMons
+MoveShiftingMons: @ 0x080CB638
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -9824,7 +9824,7 @@ _080CB6CE:
 	ldrb r0, [r0]
 	adds r1, #0x43
 	strb r0, [r1]
-	bl sub_080CA820
+	bl GetMonIconPriorityByCursorPos
 	ldr r1, [r6]
 	adds r1, r1, r7
 	ldr r1, [r1]
@@ -9884,10 +9884,10 @@ _080CB778: .4byte 0x00000A6C
 _080CB77C: .4byte 0x082FA8CC
 _080CB780: .4byte 0x080CB975
 _080CB784: .4byte 0x08007141
-	thumb_func_end sub_080CB638
+	thumb_func_end MoveShiftingMons
 
-	thumb_func_start sub_080CB788
-sub_080CB788: @ 0x080CB788
+	thumb_func_start SetReleaseMon
+SetReleaseMon: @ 0x080CB788
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -9983,10 +9983,10 @@ _080CB83C: .4byte 0x020399A8
 _080CB840: .4byte 0x00000B04
 _080CB844: .4byte 0x00000A6C
 _080CB848: .4byte sPokemonStorageAffineAnims_ReleaseMon
-	thumb_func_end sub_080CB788
+	thumb_func_end SetReleaseMon
 
-	thumb_func_start sub_080CB84C
-sub_080CB84C: @ 0x080CB84C
+	thumb_func_start TryHideReleaseMonSprite
+TryHideReleaseMonSprite: @ 0x080CB84C
 	push {lr}
 	ldr r0, _080CB870
 	ldr r0, [r0]
@@ -10026,10 +10026,10 @@ _080CB88E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080CB84C
+	thumb_func_end TryHideReleaseMonSprite
 
-	thumb_func_start sub_080CB894
-sub_080CB894: @ 0x080CB894
+	thumb_func_start DestroyReleaseMonIcon
+DestroyReleaseMonIcon: @ 0x080CB894
 	push {r4, lr}
 	ldr r4, _080CB8D0
 	ldr r0, [r4]
@@ -10062,10 +10062,10 @@ _080CB8CA:
 	.align 2, 0
 _080CB8D0: .4byte 0x020399A8
 _080CB8D4: .4byte 0x00000B04
-	thumb_func_end sub_080CB894
+	thumb_func_end DestroyReleaseMonIcon
 
-	thumb_func_start sub_080CB8D8
-sub_080CB8D8: @ 0x080CB8D8
+	thumb_func_start ReshowReleaseMon
+ReshowReleaseMon: @ 0x080CB8D8
 	push {lr}
 	ldr r3, _080CB90C
 	ldr r0, [r3]
@@ -10095,10 +10095,10 @@ _080CB908:
 	.align 2, 0
 _080CB90C: .4byte 0x020399A8
 _080CB910: .4byte 0x00000B04
-	thumb_func_end sub_080CB8D8
+	thumb_func_end ReshowReleaseMon
 
-	thumb_func_start sub_080CB914
-sub_080CB914: @ 0x080CB914
+	thumb_func_start ResetReleaseMonSpritePtr
+ResetReleaseMonSpritePtr: @ 0x080CB914
 	push {lr}
 	ldr r0, _080CB928
 	ldr r0, [r0]
@@ -10127,7 +10127,7 @@ _080CB942:
 _080CB944:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080CB914
+	thumb_func_end ResetReleaseMonSpritePtr
 
 	thumb_func_start SetMovingMonPriority
 SetMovingMonPriority: @ 0x080CB948
@@ -10439,8 +10439,8 @@ DestroyBoxMonIcon: @ 0x080CBB88
 	.align 2, 0
 	thumb_func_end DestroyBoxMonIcon
 
-	thumb_func_start sub_080CBBA0
-sub_080CBBA0: @ 0x080CBBA0
+	thumb_func_start CreateInitBoxTask
+CreateInitBoxTask: @ 0x080CBBA0
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -10462,10 +10462,10 @@ sub_080CBBA0: @ 0x080CBBA0
 	.align 2, 0
 _080CBBC8: .4byte 0x080CBBE5
 _080CBBCC: .4byte 0x03005B60
-	thumb_func_end sub_080CBBA0
+	thumb_func_end CreateInitBoxTask
 
-	thumb_func_start sub_080CBBD0
-sub_080CBBD0: @ 0x080CBBD0
+	thumb_func_start IsInitBoxActive
+IsInitBoxActive: @ 0x080CBBD0
 	push {lr}
 	ldr r0, _080CBBE0
 	bl FuncIsActiveTask
@@ -10475,10 +10475,10 @@ sub_080CBBD0: @ 0x080CBBD0
 	bx r1
 	.align 2, 0
 _080CBBE0: .4byte 0x080CBBE5
-	thumb_func_end sub_080CBBD0
+	thumb_func_end IsInitBoxActive
 
-	thumb_func_start sub_080CBBE4
-sub_080CBBE4: @ 0x080CBBE4
+	thumb_func_start Task_InitBox
+Task_InitBox: @ 0x080CBBE4
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -10565,7 +10565,7 @@ _080CBC9A:
 	bl sub_080CC3C4
 	bl sub_080CC8A8
 	ldrb r0, [r4, #0xc]
-	bl sub_080CA89C
+	bl InitBoxMonSprites
 	ldr r1, _080CBCBC
 	movs r0, #0xc
 	bl SetGpuReg
@@ -10588,7 +10588,7 @@ _080CBCD2:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080CBBE4
+	thumb_func_end Task_InitBox
 
 	thumb_func_start SetUpScrollToBox
 SetUpScrollToBox: @ 0x080CBCD8
@@ -10599,7 +10599,7 @@ SetUpScrollToBox: @ 0x080CBCD8
 	lsrs r4, r0, #0x18
 	mov r8, r4
 	adds r0, r4, #0
-	bl sub_080CBEB8
+	bl DetermineBoxScrollDirection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r6, r0, #0
@@ -10757,7 +10757,7 @@ _080CBE08:
 	ldrb r1, [r1]
 	lsls r1, r1, #0x18
 	asrs r1, r1, #0x18
-	bl sub_080CAD40
+	bl InitBoxMonIconScroll
 	ldr r1, [r6]
 	adds r4, r1, r4
 	ldrb r0, [r4]
@@ -10778,7 +10778,7 @@ _080CBE4C: .4byte 0x00000A64
 _080CBE50: .4byte 0x020399A8
 _080CBE54: .4byte 0x00000A65
 _080CBE58:
-	bl sub_080CADF8
+	bl UpdateBoxMonIconScroll
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	ldr r2, [r4]
@@ -10804,7 +10804,7 @@ _080CBE58:
 	cmp r0, #0
 	bne _080CBEA6
 	bl sub_080CC76C
-	bl sub_080CC9D4
+	bl StopBoxScrollArrowsSlide
 _080CBE94:
 	adds r0, r5, #0
 	b _080CBEA8
@@ -10827,8 +10827,8 @@ _080CBEB0: .4byte 0x020399A8
 _080CBEB4: .4byte 0x00000A63
 	thumb_func_end ScrollToBox
 
-	thumb_func_start sub_080CBEB8
-sub_080CBEB8: @ 0x080CBEB8
+	thumb_func_start DetermineBoxScrollDirection
+DetermineBoxScrollDirection: @ 0x080CBEB8
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -10862,7 +10862,7 @@ _080CBEEC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080CBEB8
+	thumb_func_end DetermineBoxScrollDirection
 
 	thumb_func_start SetWallpaperForCurrentBox
 SetWallpaperForCurrentBox: @ 0x080CBEF4
@@ -12120,7 +12120,7 @@ _080CC904:
 	cmp r0, #0
 	beq _080CC91E
 	movs r0, #1
-	bl sub_080CCA24
+	bl AnimateBoxScrollArrows
 _080CC91E:
 	pop {r4, r5}
 	pop {r0}
@@ -12218,8 +12218,8 @@ _080CC9AC:
 _080CC9D0: .4byte 0x00000734
 	thumb_func_end sub_080CC934
 
-	thumb_func_start sub_080CC9D4
-sub_080CC9D4: @ 0x080CC9D4
+	thumb_func_start StopBoxScrollArrowsSlide
+StopBoxScrollArrowsSlide: @ 0x080CC9D4
 	push {r4, r5, r6, lr}
 	movs r3, #0
 	movs r5, #0
@@ -12253,16 +12253,16 @@ _080CC9E0:
 	cmp r3, #1
 	bls _080CC9E0
 	movs r0, #1
-	bl sub_080CCA24
+	bl AnimateBoxScrollArrows
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080CCA20: .4byte 0x020399A8
-	thumb_func_end sub_080CC9D4
+	thumb_func_end StopBoxScrollArrowsSlide
 
-	thumb_func_start sub_080CCA24
-sub_080CCA24: @ 0x080CCA24
+	thumb_func_start AnimateBoxScrollArrows
+AnimateBoxScrollArrows: @ 0x080CCA24
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -12318,7 +12318,7 @@ _080CCA80:
 	bx r0
 	.align 2, 0
 _080CCA88: .4byte 0x020399A8
-	thumb_func_end sub_080CCA24
+	thumb_func_end AnimateBoxScrollArrows
 
 	thumb_func_start SpriteCB_Arrow
 SpriteCB_Arrow: @ 0x080CCA8C
@@ -12432,8 +12432,8 @@ _080CCB5C: .4byte 0x020399A8
 _080CCB60: .4byte 0x000002CE
 	thumb_func_end SpriteCB_Arrow
 
-	thumb_func_start sub_080CCB64
-sub_080CCB64: @ 0x080CCB64
+	thumb_func_start CreateChooseBoxArrows
+CreateChooseBoxArrows: @ 0x080CCB64
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -12497,10 +12497,10 @@ _080CCBDE:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080CCB64
+	thumb_func_end CreateChooseBoxArrows
 
-	thumb_func_start sub_080CCBE8
-sub_080CCBE8: @ 0x080CCBE8
+	thumb_func_start InitCursor
+InitCursor: @ 0x080CCBE8
 	push {lr}
 	ldr r0, _080CCBFC
 	ldr r0, [r0]
@@ -12529,8 +12529,8 @@ _080CCC08:
 	strb r1, [r0]
 	ldr r0, _080CCC58
 	strb r1, [r0]
-	bl sub_080CD488
-	bl sub_080CF490
+	bl ClearSavedCursorPos
+	bl CreateCursorSprites
 	ldr r2, _080CCC5C
 	ldr r0, [r2]
 	ldr r1, _080CCC60
@@ -12542,7 +12542,7 @@ _080CCC08:
 	ldr r1, _080CCC64
 	adds r0, r0, r1
 	strb r3, [r0]
-	bl sub_080CE3BC
+	bl TryRefreshDisplayMon
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -12555,13 +12555,13 @@ _080CCC58: .4byte 0x02039A1D
 _080CCC5C: .4byte 0x020399A8
 _080CCC60: .4byte 0x00000CD6
 _080CCC64: .4byte 0x000021FF
-	thumb_func_end sub_080CCBE8
+	thumb_func_end InitCursor
 
-	thumb_func_start sub_080CCC68
-sub_080CCC68: @ 0x080CCC68
+	thumb_func_start InitCursorOnReopen
+InitCursorOnReopen: @ 0x080CCC68
 	push {lr}
-	bl sub_080CF490
-	bl sub_080CE458
+	bl CreateCursorSprites
+	bl ReshowDisplayMon
 	ldr r3, _080CCCA8
 	ldr r0, [r3]
 	ldr r1, _080CCCAC
@@ -12594,10 +12594,10 @@ _080CCCB0: .4byte 0x000021FF
 _080CCCB4: .4byte 0x02039A1A
 _080CCCB8: .4byte 0x000020A4
 _080CCCBC: .4byte 0x020399B4
-	thumb_func_end sub_080CCC68
+	thumb_func_end InitCursorOnReopen
 
-	thumb_func_start sub_080CCCC0
-sub_080CCCC0: @ 0x080CCCC0
+	thumb_func_start GetCursorCoordsByPos
+GetCursorCoordsByPos: @ 0x080CCCC0
 	push {r4, r5, r6, lr}
 	adds r4, r2, #0
 	adds r6, r3, #0
@@ -12697,10 +12697,10 @@ _080CCD78:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080CCCC0
+	thumb_func_end GetCursorCoordsByPos
 
-	thumb_func_start sub_080CCD80
-sub_080CCD80: @ 0x080CCD80
+	thumb_func_start GetSpeciesAtCursorPosition
+GetSpeciesAtCursorPosition: @ 0x080CCD80
 	push {lr}
 	ldr r0, _080CCDA8
 	ldrb r0, [r0]
@@ -12741,10 +12741,10 @@ _080CCDCA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080CCD80
+	thumb_func_end GetSpeciesAtCursorPosition
 
-	thumb_func_start sub_080CCDD0
-sub_080CCDD0: @ 0x080CCDD0
+	thumb_func_start UpdateCursorPos
+UpdateCursorPos: @ 0x080CCDD0
 	push {r4, r5, r6, r7, lr}
 	ldr r7, _080CCDEC
 	ldr r5, [r7]
@@ -12762,7 +12762,7 @@ sub_080CCDD0: @ 0x080CCDD0
 	.align 2, 0
 _080CCDEC: .4byte 0x020399A8
 _080CCDF0:
-	bl sub_080D0AB8
+	bl IsItemIconAnimActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	b _080CCF16
@@ -12907,7 +12907,7 @@ _080CCEF8:
 	adds r0, r5, r2
 	ldrh r0, [r0]
 	strh r0, [r1, #0x22]
-	bl sub_080CD2E4
+	bl DoCursorNewPosUpdate
 _080CCF14:
 	movs r0, #1
 _080CCF16:
@@ -12918,10 +12918,10 @@ _080CCF16:
 _080CCF1C: .4byte 0x00000CB4
 _080CCF20: .4byte 0x00000CCC
 _080CCF24: .4byte 0x00000CCE
-	thumb_func_end sub_080CCDD0
+	thumb_func_end UpdateCursorPos
 
-	thumb_func_start sub_080CCF28
-sub_080CCF28: @ 0x080CCF28
+	thumb_func_start InitNewCursorPos
+InitNewCursorPos: @ 0x080CCF28
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -12936,7 +12936,7 @@ sub_080CCF28: @ 0x080CCF28
 	adds r1, r5, #0
 	mov r2, sp
 	adds r3, r6, #0
-	bl sub_080CCCC0
+	bl GetCursorCoordsByPos
 	ldr r1, _080CCF78
 	ldr r0, [r1]
 	ldr r2, _080CCF7C
@@ -12965,10 +12965,10 @@ _080CCF78: .4byte 0x020399A8
 _080CCF7C: .4byte 0x00000CD4
 _080CCF80: .4byte 0x00000CD5
 _080CCF84: .4byte 0x00000CCE
-	thumb_func_end sub_080CCF28
+	thumb_func_end InitNewCursorPos
 
-	thumb_func_start sub_080CCF88
-sub_080CCF88: @ 0x080CCF88
+	thumb_func_start InitCursorMove
+InitCursorMove: @ 0x080CCF88
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080CCFA4
 	ldr r2, [r0]
@@ -13157,10 +13157,10 @@ _080CD100: .4byte 0x00000CB4
 _080CD104: .4byte 0x00000CC4
 _080CD108: .4byte 0x00000CC8
 _080CD10C: .4byte 0x00000CBC
-	thumb_func_end sub_080CCF88
+	thumb_func_end InitCursorMove
 
-	thumb_func_start sub_080CD110
-sub_080CD110: @ 0x080CD110
+	thumb_func_start SetCursorPosition
+SetCursorPosition: @ 0x080CD110
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -13168,8 +13168,8 @@ sub_080CD110: @ 0x080CD110
 	lsrs r6, r1, #0x18
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080CCF28
-	bl sub_080CCF88
+	bl InitNewCursorPos
+	bl InitCursorMove
 	ldr r5, _080CD150
 	ldr r1, [r5]
 	ldrb r0, [r1, #1]
@@ -13221,7 +13221,7 @@ _080CD178:
 	ldr r0, _080CD1A8
 	ldrb r1, [r0]
 	movs r0, #0
-	bl sub_080D06F0
+	bl TryHideItemIconAtPos
 	b _080CD1BA
 	.align 2, 0
 _080CD19C: .4byte 0x00000CB4
@@ -13234,13 +13234,13 @@ _080CD1AC:
 	ldr r0, _080CD1C8
 	ldrb r1, [r0]
 	movs r0, #1
-	bl sub_080D06F0
+	bl TryHideItemIconAtPos
 _080CD1BA:
 	cmp r4, #0
 	bne _080CD1CC
 	movs r0, #0
 	adds r1, r6, #0
-	bl sub_080D062C
+	bl TryLoadItemIconAtPos
 	b _080CD1D8
 	.align 2, 0
 _080CD1C8: .4byte 0x02039A19
@@ -13249,7 +13249,7 @@ _080CD1CC:
 	bne _080CD204
 	movs r0, #1
 	adds r1, r6, #0
-	bl sub_080D062C
+	bl TryLoadItemIconAtPos
 _080CD1D8:
 	cmp r4, #1
 	bne _080CD204
@@ -13377,10 +13377,10 @@ _080CD2D2:
 _080CD2D8: .4byte 0x00000CB4
 _080CD2DC: .4byte 0x02039A18
 _080CD2E0: .4byte 0x02039A1A
-	thumb_func_end sub_080CD110
+	thumb_func_end SetCursorPosition
 
-	thumb_func_start sub_080CD2E4
-sub_080CD2E4: @ 0x080CD2E4
+	thumb_func_start DoCursorNewPosUpdate
+DoCursorNewPosUpdate: @ 0x080CD2E4
 	push {r4, lr}
 	ldr r1, _080CD324
 	ldr r4, _080CD328
@@ -13431,7 +13431,7 @@ _080CD33C:
 	movs r1, #0
 	bl StartSpriteAnim
 _080CD354:
-	bl sub_080CE3BC
+	bl TryRefreshDisplayMon
 	ldr r0, _080CD374
 	ldrb r0, [r0]
 	lsls r0, r0, #0x18
@@ -13454,7 +13454,7 @@ _080CD378:
 	b _080CD39A
 _080CD382:
 	movs r0, #1
-	bl sub_080CCA24
+	bl AnimateBoxScrollArrows
 	b _080CD406
 _080CD38A:
 	ldr r0, _080CD3A4
@@ -13526,10 +13526,10 @@ _080CD40C: .4byte 0x020399A8
 _080CD410: .4byte 0x000021FF
 _080CD414: .4byte 0x00000CB4
 _080CD418: .4byte 0x00000CB8
-	thumb_func_end sub_080CD2E4
+	thumb_func_end DoCursorNewPosUpdate
 
-	thumb_func_start sub_080CD41C
-sub_080CD41C: @ 0x080CD41C
+	thumb_func_start SetCursorInParty
+SetCursorInParty: @ 0x080CD41C
 	push {lr}
 	ldr r0, _080CD42C
 	ldrb r0, [r0]
@@ -13565,40 +13565,40 @@ _080CD43E:
 _080CD45C:
 	movs r0, #1
 	adds r1, r3, #0
-	bl sub_080CD110
+	bl SetCursorPosition
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080CD468: .4byte 0x020399A8
 _080CD46C: .4byte 0x00000CB4
 _080CD470: .4byte 0x00000CD7
-	thumb_func_end sub_080CD41C
+	thumb_func_end SetCursorInParty
 
-	thumb_func_start sub_080CD474
-sub_080CD474: @ 0x080CD474
+	thumb_func_start SetCursorBoxPosition
+SetCursorBoxPosition: @ 0x080CD474
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	movs r0, #0
-	bl sub_080CD110
+	bl SetCursorPosition
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080CD474
+	thumb_func_end SetCursorBoxPosition
 
-	thumb_func_start sub_080CD488
-sub_080CD488: @ 0x080CD488
+	thumb_func_start ClearSavedCursorPos
+ClearSavedCursorPos: @ 0x080CD488
 	ldr r1, _080CD490
 	movs r0, #0
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
 _080CD490: .4byte 0x02039A1E
-	thumb_func_end sub_080CD488
+	thumb_func_end ClearSavedCursorPos
 
-	thumb_func_start sub_080CD494
-sub_080CD494: @ 0x080CD494
+	thumb_func_start SaveCursorPos
+SaveCursorPos: @ 0x080CD494
 	ldr r0, _080CD4A0
 	ldr r1, _080CD4A4
 	ldrb r1, [r1]
@@ -13607,16 +13607,16 @@ sub_080CD494: @ 0x080CD494
 	.align 2, 0
 _080CD4A0: .4byte 0x02039A1E
 _080CD4A4: .4byte 0x02039A19
-	thumb_func_end sub_080CD494
+	thumb_func_end SaveCursorPos
 
-	thumb_func_start sub_080CD4A8
-sub_080CD4A8: @ 0x080CD4A8
+	thumb_func_start GetSavedCursorPos
+GetSavedCursorPos: @ 0x080CD4A8
 	ldr r0, _080CD4B0
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
 _080CD4B0: .4byte 0x02039A1E
-	thumb_func_end sub_080CD4A8
+	thumb_func_end GetSavedCursorPos
 
 	thumb_func_start InitMonPlaceChange
 InitMonPlaceChange: @ 0x080CD4B4
@@ -13642,8 +13642,8 @@ _080CD4D8: .4byte 0x00000D8C
 _080CD4DC: .4byte 0x08556494
 	thumb_func_end InitMonPlaceChange
 
-	thumb_func_start sub_080CD4E0
-sub_080CD4E0: @ 0x080CD4E0
+	thumb_func_start InitMultiMonPlaceChange
+InitMultiMonPlaceChange: @ 0x080CD4E0
 	push {lr}
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -13678,7 +13678,7 @@ _080CD50A:
 _080CD51C: .4byte 0x020399A8
 _080CD520: .4byte 0x00000D8C
 _080CD524: .4byte 0x080CD741
-	thumb_func_end sub_080CD4E0
+	thumb_func_end InitMultiMonPlaceChange
 
 	thumb_func_start DoMonPlaceChange
 DoMonPlaceChange: @ 0x080CD528
@@ -13746,7 +13746,7 @@ _080CD584:
 	.align 2, 0
 _080CD594: .4byte 0x00000CB4
 _080CD598:
-	bl sub_080CD750
+	bl MonPlaceChange_CursorDown
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080CD5D0
@@ -13761,7 +13761,7 @@ _080CD598:
 	.align 2, 0
 _080CD5B8: .4byte 0x00000CB4
 _080CD5BC:
-	bl sub_080CD784
+	bl MonPlaceChange_CursorUp
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080CD5D0
@@ -13802,7 +13802,7 @@ _080CD5F8:
 	beq _080CD648
 	b _080CD64C
 _080CD5FE:
-	bl sub_080CD750
+	bl MonPlaceChange_CursorDown
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080CD64C
@@ -13817,7 +13817,7 @@ _080CD5FE:
 	.align 2, 0
 _080CD61C: .4byte 0x00000CB4
 _080CD620:
-	bl sub_080CD784
+	bl MonPlaceChange_CursorUp
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080CD64C
@@ -13905,7 +13905,7 @@ _080CD6A6:
 	ldrb r0, [r0]
 	ldr r1, _080CD6E0
 	ldrb r1, [r1]
-	bl sub_080CB5D0
+	bl SaveMonSpriteAtPos
 	ldr r1, [r4]
 	movs r0, #0xd9
 	lsls r0, r0, #4
@@ -13917,7 +13917,7 @@ _080CD6D8: .4byte 0x020399A8
 _080CD6DC: .4byte 0x00000CB4
 _080CD6E0: .4byte 0x02039A19
 _080CD6E4:
-	bl sub_080CB638
+	bl MoveShiftingMons
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080CD728
@@ -13956,30 +13956,30 @@ _080CD72A:
 	bx r1
 	thumb_func_end MonPlaceChange_Shift
 
-	thumb_func_start sub_080CD730
-sub_080CD730: @ 0x080CD730
+	thumb_func_start MultiMonPlaceChange_Down
+MultiMonPlaceChange_Down: @ 0x080CD730
 	push {lr}
-	bl sub_080CD750
+	bl MonPlaceChange_CursorDown
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080CD730
+	thumb_func_end MultiMonPlaceChange_Down
 
-	thumb_func_start sub_080CD740
-sub_080CD740: @ 0x080CD740
+	thumb_func_start MultiMonPlaceChange_Up
+MultiMonPlaceChange_Up: @ 0x080CD740
 	push {lr}
-	bl sub_080CD784
+	bl MonPlaceChange_CursorUp
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080CD740
+	thumb_func_end MultiMonPlaceChange_Up
 
-	thumb_func_start sub_080CD750
-sub_080CD750: @ 0x080CD750
+	thumb_func_start MonPlaceChange_CursorDown
+MonPlaceChange_CursorDown: @ 0x080CD750
 	push {lr}
 	ldr r0, _080CD770
 	ldr r0, [r0]
@@ -14009,10 +14009,10 @@ _080CD77E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080CD750
+	thumb_func_end MonPlaceChange_CursorDown
 
-	thumb_func_start sub_080CD784
-sub_080CD784: @ 0x080CD784
+	thumb_func_start MonPlaceChange_CursorUp
+MonPlaceChange_CursorUp: @ 0x080CD784
 	push {lr}
 	ldr r0, _080CD7A4
 	ldr r0, [r0]
@@ -14037,7 +14037,7 @@ _080CD7AE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080CD784
+	thumb_func_end MonPlaceChange_CursorUp
 
 	thumb_func_start MoveMon
 MoveMon: @ 0x080CD7B4
@@ -14056,7 +14056,7 @@ MoveMon: @ 0x080CD7B4
 	bl SetMovedMonData
 	ldrb r1, [r4]
 	movs r0, #0
-	bl sub_080CB488
+	bl SetMovingMonSprite
 	b _080CD80A
 	.align 2, 0
 _080CD7DC: .4byte 0x02039A18
@@ -14077,7 +14077,7 @@ _080CD7E4:
 	bl SetMovedMonData
 	ldrb r1, [r4]
 	movs r0, #1
-	bl sub_080CB488
+	bl SetMovingMonSprite
 _080CD80A:
 	ldr r1, _080CD824
 	movs r0, #1
@@ -14110,7 +14110,7 @@ PlaceMon: @ 0x080CD828
 	bl SetPlacedMonData
 	ldrb r1, [r4]
 	movs r0, #0xe
-	bl sub_080CB520
+	bl SetPlacedMonSprite
 	b _080CD874
 	.align 2, 0
 _080CD850: .4byte 0x02039A18
@@ -14126,7 +14126,7 @@ _080CD858:
 	bl SetPlacedMonData
 	ldrb r1, [r5]
 	adds r0, r4, #0
-	bl sub_080CB520
+	bl SetPlacedMonSprite
 _080CD874:
 	ldr r1, _080CD884
 	movs r0, #0
@@ -14140,14 +14140,14 @@ _080CD880: .4byte 0x02039A19
 _080CD884: .4byte 0x02039A1A
 	thumb_func_end PlaceMon
 
-	thumb_func_start sub_080CD888
-sub_080CD888: @ 0x080CD888
+	thumb_func_start RefreshDisplayMon
+RefreshDisplayMon: @ 0x080CD888
 	push {lr}
-	bl sub_080CE3BC
+	bl TryRefreshDisplayMon
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080CD888
+	thumb_func_end RefreshDisplayMon
 
 	thumb_func_start SetMovedMonData
 SetMovedMonData: @ 0x080CD894
@@ -14383,7 +14383,7 @@ _080CDA72:
 	cmp r6, r0
 	bne _080CDA84
 	lsrs r0, r4, #0x18
-	bl sub_080CA9B4
+	bl CreateBoxMonIconAtPos
 _080CDA84:
 	ldr r0, _080CDAA0
 	ldr r0, [r0]
@@ -14403,8 +14403,8 @@ _080CDAA0: .4byte 0x020399A8
 _080CDAA4: .4byte 0x00000CB4
 	thumb_func_end TryStorePartyMonInBox
 
-	thumb_func_start sub_080CDAA8
-sub_080CDAA8: @ 0x080CDAA8
+	thumb_func_start ResetSelectionAfterDeposit
+ResetSelectionAfterDeposit: @ 0x080CDAA8
 	push {lr}
 	ldr r0, _080CDAC4
 	ldr r0, [r0]
@@ -14413,16 +14413,16 @@ sub_080CDAA8: @ 0x080CDAA8
 	ldr r0, [r0]
 	movs r1, #0
 	bl StartSpriteAnim
-	bl sub_080CE3BC
+	bl TryRefreshDisplayMon
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080CDAC4: .4byte 0x020399A8
 _080CDAC8: .4byte 0x00000CB4
-	thumb_func_end sub_080CDAA8
+	thumb_func_end ResetSelectionAfterDeposit
 
-	thumb_func_start sub_080CDACC
-sub_080CDACC: @ 0x080CDACC
+	thumb_func_start InitReleaseMon
+InitReleaseMon: @ 0x080CDACC
 	push {lr}
 	ldr r0, _080CDADC
 	ldrb r0, [r0]
@@ -14445,7 +14445,7 @@ _080CDAF0:
 	ldr r0, _080CDB14
 	ldrb r1, [r0]
 	adds r0, r2, #0
-	bl sub_080CB788
+	bl SetReleaseMon
 	ldr r0, _080CDB18
 	ldr r1, [r0]
 	ldr r2, _080CDB1C
@@ -14461,12 +14461,12 @@ _080CDB14: .4byte 0x02039A19
 _080CDB18: .4byte 0x020399A8
 _080CDB1C: .4byte 0x000021E0
 _080CDB20: .4byte 0x00000CEE
-	thumb_func_end sub_080CDACC
+	thumb_func_end InitReleaseMon
 
-	thumb_func_start sub_080CDB24
-sub_080CDB24: @ 0x080CDB24
+	thumb_func_start TryHideReleaseMon
+TryHideReleaseMon: @ 0x080CDB24
 	push {lr}
-	bl sub_080CB84C
+	bl TryHideReleaseMonSprite
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080CDB34
@@ -14487,12 +14487,12 @@ _080CDB46:
 	.align 2, 0
 _080CDB4C: .4byte 0x020399A8
 _080CDB50: .4byte 0x00000CB4
-	thumb_func_end sub_080CDB24
+	thumb_func_end TryHideReleaseMon
 
 	thumb_func_start ReleaseMon
 ReleaseMon: @ 0x080CDB54
 	push {lr}
-	bl sub_080CB894
+	bl DestroyReleaseMonIcon
 	ldr r1, _080CDB68
 	ldrb r0, [r1]
 	cmp r0, #0
@@ -14523,15 +14523,15 @@ _080CDB88:
 	adds r0, r2, #0
 	bl PurgeMonOrBoxMon
 _080CDB92:
-	bl sub_080CE3BC
+	bl TryRefreshDisplayMon
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080CDB9C: .4byte 0x02039A19
 	thumb_func_end ReleaseMon
 
-	thumb_func_start sub_080CDBA0
-sub_080CDBA0: @ 0x080CDBA0
+	thumb_func_start TrySetCursorFistAnim
+TrySetCursorFistAnim: @ 0x080CDBA0
 	push {lr}
 	ldr r0, _080CDBC0
 	ldrb r0, [r0]
@@ -14551,10 +14551,10 @@ _080CDBBA:
 _080CDBC0: .4byte 0x02039A1A
 _080CDBC4: .4byte 0x020399A8
 _080CDBC8: .4byte 0x00000CB4
-	thumb_func_end sub_080CDBA0
+	thumb_func_end TrySetCursorFistAnim
 
-	thumb_func_start sub_080CDBCC
-sub_080CDBCC: @ 0x080CDBCC
+	thumb_func_start GetRestrictedReleaseMoves
+GetRestrictedReleaseMoves: @ 0x080CDBCC
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	movs r5, #0
@@ -14595,7 +14595,7 @@ _080CDBFA:
 _080CDC10: .4byte sPokemonStorageRestrictedReleaseMoves
 _080CDC14: .4byte 0x03005AEC
 _080CDC18: .4byte 0x00000163
-	thumb_func_end sub_080CDBCC
+	thumb_func_end GetRestrictedReleaseMoves
 
 	thumb_func_start InitCanRelaseMonVars
 InitCanRelaseMonVars: @ 0x080CDC1C
@@ -14712,7 +14712,7 @@ _080CDD10:
 	ldr r0, [r5]
 	ldr r4, _080CDD58
 	adds r0, r0, r4
-	bl sub_080CDBCC
+	bl GetRestrictedReleaseMoves
 	ldr r2, [r5]
 	ldr r1, _080CDD4C
 	adds r0, r2, r1
@@ -15062,8 +15062,8 @@ _080CDFD4: .4byte 0x0000216D
 _080CDFD8: .4byte 0x0000216C
 	thumb_func_end RunCanReleaseMon
 
-	thumb_func_start sub_080CDFDC
-sub_080CDFDC: @ 0x080CDFDC
+	thumb_func_start SaveMovingMon
+SaveMovingMon: @ 0x080CDFDC
 	push {lr}
 	ldr r0, _080CDFFC
 	ldrb r0, [r0]
@@ -15084,10 +15084,10 @@ _080CDFFC: .4byte 0x02039A1A
 _080CE000: .4byte 0x020399B4
 _080CE004: .4byte 0x020399A8
 _080CE008: .4byte 0x000020A4
-	thumb_func_end sub_080CDFDC
+	thumb_func_end SaveMovingMon
 
-	thumb_func_start sub_080CE00C
-sub_080CE00C: @ 0x080CE00C
+	thumb_func_start LoadSavedMovingMon
+LoadSavedMovingMon: @ 0x080CE00C
 	push {lr}
 	ldr r0, _080CE030
 	ldrb r0, [r0]
@@ -15126,16 +15126,16 @@ _080CE054:
 _080CE058: .4byte 0x020399A8
 _080CE05C: .4byte 0x000020A4
 _080CE060: .4byte 0x020399B4
-	thumb_func_end sub_080CE00C
+	thumb_func_end LoadSavedMovingMon
 
-	thumb_func_start sub_080CE064
-sub_080CE064: @ 0x080CE064
+	thumb_func_start InitSummaryScreenData
+InitSummaryScreenData: @ 0x080CE064
 	push {r4, r5, lr}
 	ldr r0, _080CE098
 	ldrb r5, [r0]
 	cmp r5, #0
 	beq _080CE0B4
-	bl sub_080CDFDC
+	bl SaveMovingMon
 	ldr r3, _080CE09C
 	ldr r1, [r3]
 	ldr r0, _080CE0A0
@@ -15237,16 +15237,16 @@ _080CE150: .4byte 0x0000218C
 _080CE154: .4byte 0x02039A19
 _080CE158: .4byte 0x00002187
 _080CE15C: .4byte 0x00002186
-	thumb_func_end sub_080CE064
+	thumb_func_end InitSummaryScreenData
 
-	thumb_func_start sub_080CE160
-sub_080CE160: @ 0x080CE160
+	thumb_func_start SetSelectionAfterSummaryScreen
+SetSelectionAfterSummaryScreen: @ 0x080CE160
 	push {lr}
 	ldr r0, _080CE170
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CE174
-	bl sub_080CE00C
+	bl LoadSavedMovingMon
 	b _080CE17C
 	.align 2, 0
 _080CE170: .4byte 0x02039A1A
@@ -15261,7 +15261,7 @@ _080CE17C:
 	.align 2, 0
 _080CE180: .4byte 0x02039A19
 _080CE184: .4byte 0x0203CBEC
-	thumb_func_end sub_080CE160
+	thumb_func_end SetSelectionAfterSummaryScreen
 
 	thumb_func_start CompactPartySlots
 CompactPartySlots: @ 0x080CE188
@@ -15568,8 +15568,8 @@ _080CE3B2:
 _080CE3B8: .4byte 0x02039A18
 	thumb_func_end IsCursorInBox
 
-	thumb_func_start sub_080CE3BC
-sub_080CE3BC: @ 0x080CE3BC
+	thumb_func_start TryRefreshDisplayMon
+TryRefreshDisplayMon: @ 0x080CE3BC
 	push {r4, lr}
 	ldr r0, _080CE3F0
 	ldr r1, [r0]
@@ -15643,10 +15643,10 @@ _080CE44C:
 	bx r0
 	.align 2, 0
 _080CE454: .4byte 0x02039A19
-	thumb_func_end sub_080CE3BC
+	thumb_func_end TryRefreshDisplayMon
 
-	thumb_func_start sub_080CE458
-sub_080CE458: @ 0x080CE458
+	thumb_func_start ReshowDisplayMon
+ReshowDisplayMon: @ 0x080CE458
 	push {lr}
 	ldr r0, _080CE46C
 	ldrb r0, [r0]
@@ -15660,11 +15660,11 @@ sub_080CE458: @ 0x080CE458
 _080CE46C: .4byte 0x02039A1A
 _080CE470: .4byte 0x020399B4
 _080CE474:
-	bl sub_080CE3BC
+	bl TryRefreshDisplayMon
 _080CE478:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080CE458
+	thumb_func_end ReshowDisplayMon
 
 	thumb_func_start SetCursorMonData
 SetCursorMonData: @ 0x080CE47C
@@ -16394,7 +16394,7 @@ _080CEA9C:
 	ands r0, r1
 	cmp r0, #0
 	beq _080CEB60
-	bl sub_080CF2D8
+	bl SetSelectionMenuTexts
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080CEB60
@@ -16417,7 +16417,7 @@ _080CEAC0:
 	bne _080CEB50
 _080CEAD0:
 	movs r0, #0
-	bl sub_080CF814
+	bl GetMenuItemTextId
 	subs r0, #1
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
@@ -16520,7 +16520,7 @@ _080CEBA2:
 	ands r0, r1
 	cmp r0, #0
 	beq _080CEBB4
-	bl sub_080CF640
+	bl ToggleCursorAutoAction
 	movs r0, #0
 	b _080CEBE2
 _080CEBB4:
@@ -16548,7 +16548,7 @@ _080CEBD4:
 	beq _080CEBE0
 	mov r0, r8
 	adds r1, r4, #0
-	bl sub_080CD110
+	bl SetCursorPosition
 _080CEBE0:
 	adds r0, r6, #0
 _080CEBE2:
@@ -16642,7 +16642,7 @@ _080CEC8A:
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	movs r0, #0
-	bl sub_080CD110
+	bl SetCursorPosition
 	movs r0, #0x15
 	b _080CED18
 	.align 2, 0
@@ -16654,7 +16654,7 @@ _080CECA0:
 	movs r0, #0
 	b _080CED18
 _080CECA4:
-	bl sub_080D0444
+	bl MultiMove_GetOrigin
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _080CECE0
@@ -16725,7 +16725,7 @@ InBoxInput_MovingMultiple: @ 0x080CED2C
 	cmp r0, #0
 	beq _080CED58
 	movs r0, #0
-	bl sub_080CFE20
+	bl MultiMove_TryMoveGroup
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080CEE04
@@ -16742,7 +16742,7 @@ _080CED58:
 	cmp r0, #0
 	beq _080CED78
 	movs r0, #1
-	bl sub_080CFE20
+	bl MultiMove_TryMoveGroup
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080CEE04
@@ -16758,7 +16758,7 @@ _080CED78:
 	cmp r0, #0
 	beq _080CED98
 	movs r0, #2
-	bl sub_080CFE20
+	bl MultiMove_TryMoveGroup
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080CEE1E
@@ -16776,7 +16776,7 @@ _080CED98:
 	cmp r4, #0
 	beq _080CEDC8
 	movs r0, #3
-	bl sub_080CFE20
+	bl MultiMove_TryMoveGroup
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080CEE32
@@ -16787,7 +16787,7 @@ _080CEDB6:
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	movs r0, #0
-	bl sub_080CD110
+	bl SetCursorPosition
 	movs r0, #0x19
 	b _080CEE38
 	.align 2, 0
@@ -16798,7 +16798,7 @@ _080CEDC8:
 	ands r0, r1
 	cmp r0, #0
 	beq _080CEDFC
-	bl sub_080D0460
+	bl MultiMove_CanPlaceSelection
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080CEE04
@@ -16992,7 +16992,7 @@ _080CEF3A:
 	mov r8, r0
 	b _080CEFD8
 _080CEF40:
-	bl sub_080CF2D8
+	bl SetSelectionMenuTexts
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080CEFD8
@@ -17006,7 +17006,7 @@ _080CEF40:
 _080CEF58: .4byte 0x02039A1D
 _080CEF5C:
 	movs r0, #0
-	bl sub_080CF814
+	bl GetMenuItemTextId
 	subs r0, #1
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
@@ -17096,7 +17096,7 @@ _080CF010:
 	ands r0, r1
 	cmp r0, #0
 	beq _080CF042
-	bl sub_080CF640
+	bl ToggleCursorAutoAction
 	movs r0, #0
 	b _080CF054
 _080CF024:
@@ -17124,7 +17124,7 @@ _080CF046:
 	beq _080CF052
 	mov r0, sb
 	adds r1, r4, #0
-	bl sub_080CD110
+	bl SetCursorPosition
 _080CF052:
 	adds r0, r7, #0
 _080CF054:
@@ -17214,7 +17214,7 @@ _080CF0EE:
 	cmp r0, #0
 	beq _080CF106
 	movs r0, #0
-	bl sub_080CCA24
+	bl AnimateBoxScrollArrows
 	bl AddBoxMenu
 	movs r0, #7
 	b _080CF14E
@@ -17230,7 +17230,7 @@ _080CF112:
 	ands r0, r1
 	cmp r0, #0
 	beq _080CF122
-	bl sub_080CF640
+	bl ToggleCursorAutoAction
 	movs r0, #0
 	b _080CF14E
 _080CF122:
@@ -17250,12 +17250,12 @@ _080CF132:
 	cmp r1, #2
 	beq _080CF142
 	movs r0, #0
-	bl sub_080CCA24
+	bl AnimateBoxScrollArrows
 _080CF142:
 	lsrs r0, r5, #0x18
 	lsls r1, r6, #0x18
 	lsrs r1, r1, #0x18
-	bl sub_080CD110
+	bl SetCursorPosition
 _080CF14C:
 	adds r0, r4, #0
 _080CF14E:
@@ -17368,7 +17368,7 @@ _080CF21A:
 	ands r0, r1
 	cmp r0, #0
 	beq _080CF22A
-	bl sub_080CF640
+	bl ToggleCursorAutoAction
 	movs r0, #0
 	b _080CF25E
 _080CF22A:
@@ -17399,7 +17399,7 @@ _080CF250:
 	beq _080CF25C
 	mov r0, r8
 	adds r1, r2, #0
-	bl sub_080CD110
+	bl SetCursorPosition
 _080CF25C:
 	adds r0, r7, #0
 _080CF25E:
@@ -17471,8 +17471,8 @@ AddBoxMenu: @ 0x080CF2B4
 	.align 2, 0
 	thumb_func_end AddBoxMenu
 
-	thumb_func_start sub_080CF2D8
-sub_080CF2D8: @ 0x080CF2D8
+	thumb_func_start SetSelectionMenuTexts
+SetSelectionMenuTexts: @ 0x080CF2D8
 	push {lr}
 	bl InitMenu
 	ldr r0, _080CF2F0
@@ -17480,23 +17480,23 @@ sub_080CF2D8: @ 0x080CF2D8
 	ldrb r0, [r0, #1]
 	cmp r0, #3
 	bne _080CF2F4
-	bl sub_080CF3C0
+	bl SetMenuTexts_Item
 	b _080CF2F8
 	.align 2, 0
 _080CF2F0: .4byte 0x020399A8
 _080CF2F4:
-	bl sub_080CF300
+	bl SetMenuTexts_Mon
 _080CF2F8:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080CF2D8
+	thumb_func_end SetSelectionMenuTexts
 
-	thumb_func_start sub_080CF300
-sub_080CF300: @ 0x080CF300
+	thumb_func_start SetMenuTexts_Mon
+SetMenuTexts_Mon: @ 0x080CF300
 	push {lr}
-	bl sub_080CCD80
+	bl GetSpeciesAtCursorPosition
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
 	ldr r0, _080CF320
@@ -17587,10 +17587,10 @@ _080CF3BA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080CF300
+	thumb_func_end SetMenuTexts_Mon
 
-	thumb_func_start sub_080CF3C0
-sub_080CF3C0: @ 0x080CF3C0
+	thumb_func_start SetMenuTexts_Item
+SetMenuTexts_Item: @ 0x080CF3C0
 	push {r4, r5, lr}
 	ldr r4, _080CF3FC
 	ldr r0, [r4]
@@ -17674,10 +17674,10 @@ _080CF468:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080CF3C0
+	thumb_func_end SetMenuTexts_Item
 
-	thumb_func_start sub_080CF470
-sub_080CF470: @ 0x080CF470
+	thumb_func_start SpriteCB_CursorShadow
+SpriteCB_CursorShadow: @ 0x080CF470
 	ldr r1, _080CF488
 	ldr r1, [r1]
 	ldr r2, _080CF48C
@@ -17693,10 +17693,10 @@ sub_080CF470: @ 0x080CF470
 	.align 2, 0
 _080CF488: .4byte 0x020399A8
 _080CF48C: .4byte 0x00000CB4
-	thumb_func_end sub_080CF470
+	thumb_func_end SpriteCB_CursorShadow
 
-	thumb_func_start sub_080CF490
-sub_080CF490: @ 0x080CF490
+	thumb_func_start CreateCursorSprites
+CreateCursorSprites: @ 0x080CF490
 	push {r4, r5, r6, lr}
 	sub sp, #0x2c
 	mov r1, sp
@@ -17738,7 +17738,7 @@ sub_080CF490: @ 0x080CF490
 	adds r5, #0x2a
 	adds r2, r4, #0
 	adds r3, r5, #0
-	bl sub_080CCCC0
+	bl GetCursorCoordsByPos
 	ldr r0, _080CF580
 	movs r2, #0
 	ldrsh r1, [r4, r2]
@@ -17891,10 +17891,10 @@ _080CF630:
 	.align 2, 0
 _080CF638: .4byte 0x020399A8
 _080CF63C: .4byte 0x00000CB8
-	thumb_func_end sub_080CF490
+	thumb_func_end CreateCursorSprites
 
-	thumb_func_start sub_080CF640
-sub_080CF640: @ 0x080CF640
+	thumb_func_start ToggleCursorAutoAction
+ToggleCursorAutoAction: @ 0x080CF640
 	push {lr}
 	ldr r2, _080CF674
 	movs r1, #0
@@ -17927,19 +17927,19 @@ _080CF674: .4byte 0x02039A1D
 _080CF678: .4byte 0x020399A8
 _080CF67C: .4byte 0x00000CB4
 _080CF680: .4byte 0x00000CD8
-	thumb_func_end sub_080CF640
+	thumb_func_end ToggleCursorAutoAction
 
-	thumb_func_start sub_080CF684
-sub_080CF684: @ 0x080CF684
+	thumb_func_start GetCursorPosition
+GetCursorPosition: @ 0x080CF684
 	ldr r0, _080CF68C
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
 _080CF68C: .4byte 0x02039A19
-	thumb_func_end sub_080CF684
+	thumb_func_end GetCursorPosition
 
-	thumb_func_start sub_080CF690
-sub_080CF690: @ 0x080CF690
+	thumb_func_start GetCursorBoxColumnAndRow
+GetCursorBoxColumnAndRow: @ 0x080CF690
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -17971,10 +17971,10 @@ _080CF6C8:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080CF690
+	thumb_func_end GetCursorBoxColumnAndRow
 
-	thumb_func_start sub_080CF6D0
-sub_080CF6D0: @ 0x080CF6D0
+	thumb_func_start StartCursorAnim
+StartCursorAnim: @ 0x080CF6D0
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -17990,19 +17990,19 @@ sub_080CF6D0: @ 0x080CF6D0
 	.align 2, 0
 _080CF6EC: .4byte 0x020399A8
 _080CF6F0: .4byte 0x00000CB4
-	thumb_func_end sub_080CF6D0
+	thumb_func_end StartCursorAnim
 
-	thumb_func_start sub_080CF6F4
-sub_080CF6F4: @ 0x080CF6F4
+	thumb_func_start GetMovingMonOriginalBoxId
+GetMovingMonOriginalBoxId: @ 0x080CF6F4
 	ldr r0, _080CF6FC
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
 _080CF6FC: .4byte 0x02039A1B
-	thumb_func_end sub_080CF6F4
+	thumb_func_end GetMovingMonOriginalBoxId
 
-	thumb_func_start sub_080CF700
-sub_080CF700: @ 0x080CF700
+	thumb_func_start SetCursorPriorityTo1
+SetCursorPriorityTo1: @ 0x080CF700
 	ldr r0, _080CF71C
 	ldr r0, [r0]
 	ldr r1, _080CF720
@@ -18019,10 +18019,10 @@ sub_080CF700: @ 0x080CF700
 	.align 2, 0
 _080CF71C: .4byte 0x020399A8
 _080CF720: .4byte 0x00000CB4
-	thumb_func_end sub_080CF700
+	thumb_func_end SetCursorPriorityTo1
 
-	thumb_func_start sub_080CF724
-sub_080CF724: @ 0x080CF724
+	thumb_func_start TryHideItemAtCursor
+TryHideItemAtCursor: @ 0x080CF724
 	push {lr}
 	ldr r0, _080CF740
 	ldrb r0, [r0]
@@ -18033,17 +18033,17 @@ sub_080CF724: @ 0x080CF724
 	ldr r0, _080CF744
 	ldrb r1, [r0]
 	movs r0, #0
-	bl sub_080D06F0
+	bl TryHideItemIconAtPos
 _080CF73C:
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080CF740: .4byte 0x02039A18
 _080CF744: .4byte 0x02039A19
-	thumb_func_end sub_080CF724
+	thumb_func_end TryHideItemAtCursor
 
-	thumb_func_start sub_080CF748
-sub_080CF748: @ 0x080CF748
+	thumb_func_start TryShowItemAtCursor
+TryShowItemAtCursor: @ 0x080CF748
 	push {lr}
 	ldr r0, _080CF764
 	ldrb r0, [r0]
@@ -18054,14 +18054,14 @@ sub_080CF748: @ 0x080CF748
 	ldr r0, _080CF768
 	ldrb r1, [r0]
 	movs r0, #0
-	bl sub_080D062C
+	bl TryLoadItemIconAtPos
 _080CF760:
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080CF764: .4byte 0x02039A18
 _080CF768: .4byte 0x02039A19
-	thumb_func_end sub_080CF748
+	thumb_func_end TryShowItemAtCursor
 
 	thumb_func_start InitMenu
 InitMenu: @ 0x080CF76C
@@ -18148,8 +18148,8 @@ _080CF80C: .4byte sPokemonStorageMenuTexts
 _080CF810: .4byte 0x00000CAD
 	thumb_func_end SetMenuText
 
-	thumb_func_start sub_080CF814
-sub_080CF814: @ 0x080CF814
+	thumb_func_start GetMenuItemTextId
+GetMenuItemTextId: @ 0x080CF814
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -18177,7 +18177,7 @@ _080CF844:
 _080CF848:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080CF814
+	thumb_func_end GetMenuItemTextId
 
 	thumb_func_start AddMenu
 AddMenu: @ 0x080CF84C
@@ -18269,7 +18269,7 @@ AddMenu: @ 0x080CF84C
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984F0
+	bl InitMenuDefaultCursorHeight
 	movs r0, #0
 	bl schedule_bg_copy_tilemap_to_vram
 	ldr r0, [r5]
@@ -18352,7 +18352,7 @@ _080CF9AA:
 	rsbs r0, r0, #0
 	cmp r5, r0
 	beq _080CF9B6
-	bl sub_080CF9DC
+	bl RemoveMenu
 _080CF9B6:
 	cmp r5, #0
 	blt _080CF9C8
@@ -18374,8 +18374,8 @@ _080CF9D4: .4byte 0x020399A8
 _080CF9D8: .4byte 0x00000C78
 	thumb_func_end sub_080CF94C
 
-	thumb_func_start sub_080CF9DC
-sub_080CF9DC: @ 0x080CF9DC
+	thumb_func_start RemoveMenu
+RemoveMenu: @ 0x080CF9DC
 	push {r4, r5, lr}
 	ldr r5, _080CFA00
 	ldr r0, [r5]
@@ -18394,10 +18394,10 @@ sub_080CF9DC: @ 0x080CF9DC
 	bx r0
 	.align 2, 0
 _080CFA00: .4byte 0x020399A8
-	thumb_func_end sub_080CF9DC
+	thumb_func_end RemoveMenu
 
-	thumb_func_start sub_080CFA04
-sub_080CFA04: @ 0x080CFA04
+	thumb_func_start MultiMove_Init
+MultiMove_Init: @ 0x080CFA04
 	push {r4, lr}
 	ldr r4, _080CFA40
 	ldr r0, _080CFA44
@@ -18435,10 +18435,10 @@ _080CFA52:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080CFA04
+	thumb_func_end MultiMove_Init
 
-	thumb_func_start sub_080CFA58
-sub_080CFA58: @ 0x080CFA58
+	thumb_func_start MultiMove_Free
+MultiMove_Free: @ 0x080CFA58
 	push {lr}
 	ldr r0, _080CFA6C
 	ldr r0, [r0]
@@ -18450,10 +18450,10 @@ _080CFA66:
 	bx r0
 	.align 2, 0
 _080CFA6C: .4byte 0x02039A20
-	thumb_func_end sub_080CFA58
+	thumb_func_end MultiMove_Free
 
-	thumb_func_start sub_080CFA70
-sub_080CFA70: @ 0x080CFA70
+	thumb_func_start MultiMove_SetFunction
+MultiMove_SetFunction: @ 0x080CFA70
 	ldr r2, _080CFA80
 	ldr r1, [r2]
 	movs r3, #0
@@ -18463,10 +18463,10 @@ sub_080CFA70: @ 0x080CFA70
 	bx lr
 	.align 2, 0
 _080CFA80: .4byte 0x02039A20
-	thumb_func_end sub_080CFA70
+	thumb_func_end MultiMove_SetFunction
 
-	thumb_func_start sub_080CFA84
-sub_080CFA84: @ 0x080CFA84
+	thumb_func_start MultiMove_RunFunction
+MultiMove_RunFunction: @ 0x080CFA84
 	push {lr}
 	ldr r0, _080CFA9C
 	ldr r0, [r0]
@@ -18489,22 +18489,22 @@ _080CFAA4: @ jump table
 	.4byte _080CFAD4 @ case 4
 	.4byte _080CFADA @ case 5
 _080CFABC:
-	bl sub_080CFAEC
+	bl MultiMove_Start
 	b _080CFADE
 _080CFAC2:
-	bl sub_080CFBE4
+	bl MultiMove_Cancel
 	b _080CFADE
 _080CFAC8:
-	bl sub_080CFC50
+	bl MultiMove_ChangeSelection
 	b _080CFADE
 _080CFACE:
-	bl sub_080CFCC0
+	bl MultiMove_GrabSelection
 	b _080CFADE
 _080CFAD4:
-	bl sub_080CFD40
+	bl MultiMove_MoveMons
 	b _080CFADE
 _080CFADA:
-	bl sub_080CFD68
+	bl MultiMove_PlaceMons
 _080CFADE:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -18515,10 +18515,10 @@ _080CFAE6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080CFA84
+	thumb_func_end MultiMove_RunFunction
 
-	thumb_func_start sub_080CFAEC
-sub_080CFAEC: @ 0x080CFAEC
+	thumb_func_start MultiMove_Start
+MultiMove_Start: @ 0x080CFAEC
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldr r6, _080CFB04
@@ -18546,7 +18546,7 @@ _080CFB0E:
 _080CFB1C:
 	adds r0, r1, #2
 	adds r1, #3
-	bl sub_080CF690
+	bl GetCursorBoxColumnAndRow
 	ldr r1, [r6]
 	ldrb r0, [r1, #2]
 	strb r0, [r1, #4]
@@ -18581,7 +18581,7 @@ _080CFB1C:
 	ldr r1, [r6]
 	ldrb r0, [r1, #2]
 	ldrb r1, [r1, #3]
-	bl sub_080D0050
+	bl MultiMove_SetIconToBg
 	movs r0, #0
 	movs r1, #4
 	movs r2, #1
@@ -18601,7 +18601,7 @@ _080CFB1C:
 	movs r1, #8
 	bl BlendPalettes
 	movs r0, #2
-	bl sub_080CF6D0
+	bl StartCursorAnim
 	movs r0, #8
 	movs r1, #0x80
 	bl SetGpuRegBits
@@ -18632,10 +18632,10 @@ _080CFBDA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080CFAEC
+	thumb_func_end MultiMove_Start
 
-	thumb_func_start sub_080CFBE4
-sub_080CFBE4: @ 0x080CFBE4
+	thumb_func_start MultiMove_Cancel
+MultiMove_Cancel: @ 0x080CFBE4
 	push {r4, lr}
 	ldr r4, _080CFBFC
 	ldr r0, [r4]
@@ -18658,9 +18658,9 @@ _080CFC06:
 	bl HideBg
 	b _080CFC18
 _080CFC0E:
-	bl sub_080D03FC
+	bl MultiMove_ResetBg
 	movs r0, #0
-	bl sub_080CF6D0
+	bl StartCursorAnim
 _080CFC18:
 	ldr r1, [r4]
 	ldrb r0, [r1, #1]
@@ -18672,7 +18672,7 @@ _080CFC22:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080CFC48
-	bl sub_080CF700
+	bl SetCursorPriorityTo1
 	movs r0, #3
 	bl stdpal_get
 	movs r1, #0xd0
@@ -18688,10 +18688,10 @@ _080CFC4A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080CFBE4
+	thumb_func_end MultiMove_Cancel
 
-	thumb_func_start sub_080CFC50
-sub_080CFC50: @ 0x080CFC50
+	thumb_func_start MultiMove_ChangeSelection
+MultiMove_ChangeSelection: @ 0x080CFC50
 	push {r4, lr}
 	ldr r4, _080CFC64
 	ldr r0, [r4]
@@ -18704,15 +18704,15 @@ sub_080CFC50: @ 0x080CFC50
 	.align 2, 0
 _080CFC64: .4byte 0x02039A20
 _080CFC68:
-	bl sub_080CCDD0
+	bl UpdateCursorPos
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080CFCB6
 	ldr r1, [r4]
 	adds r0, r1, #6
 	adds r1, #7
-	bl sub_080CF690
-	bl sub_080CFECC
+	bl GetCursorBoxColumnAndRow
+	bl MultiMove_UpdateSelectedIcons
 	ldr r1, [r4]
 	ldrb r0, [r1, #6]
 	strb r0, [r1, #4]
@@ -18746,10 +18746,10 @@ _080CFCB8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080CFC50
+	thumb_func_end MultiMove_ChangeSelection
 
-	thumb_func_start sub_080CFCC0
-sub_080CFCC0: @ 0x080CFCC0
+	thumb_func_start MultiMove_GrabSelection
+MultiMove_GrabSelection: @ 0x080CFCC0
 	push {r4, lr}
 	ldr r4, _080CFCD8
 	ldr r0, [r4]
@@ -18768,8 +18768,8 @@ _080CFCDC:
 	beq _080CFD1A
 	b _080CFD38
 _080CFCE2:
-	bl sub_080D016C
-	bl sub_080D0244
+	bl MultiMove_GetMonsFromSelection
+	bl MultiMove_RemoveMonsFromBox
 	movs r0, #0
 	b _080CFD0C
 _080CFCEE:
@@ -18778,22 +18778,22 @@ _080CFCEE:
 	cmp r0, #0
 	bne _080CFD38
 	movs r0, #3
-	bl sub_080CF6D0
+	bl StartCursorAnim
 	movs r1, #0x80
 	lsls r1, r1, #1
 	movs r0, #0
 	movs r2, #8
-	bl sub_080D0124
+	bl MultiMove_InitMove
 	movs r0, #1
 _080CFD0C:
-	bl sub_080CD4E0
+	bl InitMultiMonPlaceChange
 	ldr r1, [r4]
 	ldrb r0, [r1, #1]
 	adds r0, #1
 	strb r0, [r1, #1]
 	b _080CFD38
 _080CFD1A:
-	bl sub_080D0134
+	bl MultiMove_UpdateMove
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
@@ -18812,16 +18812,16 @@ _080CFD3A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080CFCC0
+	thumb_func_end MultiMove_GrabSelection
 
-	thumb_func_start sub_080CFD40
-sub_080CFD40: @ 0x080CFD40
+	thumb_func_start MultiMove_MoveMons
+MultiMove_MoveMons: @ 0x080CFD40
 	push {r4, lr}
-	bl sub_080CCDD0
+	bl UpdateCursorPos
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
-	bl sub_080D0134
+	bl MultiMove_UpdateMove
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r4, #0
@@ -18836,10 +18836,10 @@ _080CFD62:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080CFD40
+	thumb_func_end MultiMove_MoveMons
 
-	thumb_func_start sub_080CFD68
-sub_080CFD68: @ 0x080CFD68
+	thumb_func_start MultiMove_PlaceMons
+MultiMove_PlaceMons: @ 0x080CFD68
 	push {r4, lr}
 	ldr r4, _080CFD80
 	ldr r0, [r4]
@@ -18860,29 +18860,29 @@ _080CFD84:
 	beq _080CFDF0
 	b _080CFE16
 _080CFD8E:
-	bl sub_080D034C
+	bl MultiMove_SetPlacedMonData
 	movs r1, #0xff
 	lsls r1, r1, #8
 	movs r0, #0
 	movs r2, #8
-	bl sub_080D0124
+	bl MultiMove_InitMove
 	movs r0, #0
-	bl sub_080CD4E0
+	bl InitMultiMonPlaceChange
 	b _080CFDE6
 _080CFDA6:
 	bl DoMonPlaceChange
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080CFE16
-	bl sub_080D0134
+	bl MultiMove_UpdateMove
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080CFE16
-	bl sub_080D02BC
+	bl MultiMove_CreatePlacedMonIcons
 	movs r0, #2
-	bl sub_080CF6D0
+	bl StartCursorAnim
 	movs r0, #1
-	bl sub_080CD4E0
+	bl InitMultiMonPlaceChange
 	movs r0, #0
 	bl HideBg
 	b _080CFDE6
@@ -18892,8 +18892,8 @@ _080CFDD2:
 	cmp r0, #0
 	bne _080CFE16
 	movs r0, #0
-	bl sub_080CF6D0
-	bl sub_080D03FC
+	bl StartCursorAnim
+	bl MultiMove_ResetBg
 _080CFDE6:
 	ldr r1, [r4]
 	ldrb r0, [r1, #1]
@@ -18910,7 +18910,7 @@ _080CFDF0:
 	movs r1, #0xd0
 	movs r2, #0x20
 	bl LoadPalette
-	bl sub_080CF700
+	bl SetCursorPriorityTo1
 	movs r0, #0
 	bl ShowBg
 	movs r0, #0
@@ -18922,10 +18922,10 @@ _080CFE18:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080CFD68
+	thumb_func_end MultiMove_PlaceMons
 
-	thumb_func_start sub_080CFE20
-sub_080CFE20: @ 0x080CFE20
+	thumb_func_start MultiMove_TryMoveGroup
+MultiMove_TryMoveGroup: @ 0x080CFE20
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -18986,7 +18986,7 @@ _080CFE7C:
 	movs r1, #0
 _080CFE90:
 	movs r2, #6
-	bl sub_080D0124
+	bl MultiMove_InitMove
 	b _080CFEC4
 	.align 2, 0
 _080CFE98: .4byte 0x02039A20
@@ -19010,17 +19010,17 @@ _080CFEB4:
 	lsls r0, r0, #8
 	movs r1, #0
 	movs r2, #6
-	bl sub_080D0124
+	bl MultiMove_InitMove
 _080CFEC4:
 	movs r0, #1
 _080CFEC6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080CFE20
+	thumb_func_end MultiMove_TryMoveGroup
 
-	thumb_func_start sub_080CFECC
-sub_080CFECC: @ 0x080CFECC
+	thumb_func_start MultiMove_UpdateSelectedIcons
+MultiMove_UpdateSelectedIcons: @ 0x080CFECC
 	push {r4, r5, r6, r7, lr}
 	ldr r6, _080CFF6C
 	ldr r2, [r6]
@@ -19061,7 +19061,7 @@ _080CFF04:
 	cmp r4, #0
 	ble _080CFF18
 	adds r0, r5, #0
-	bl sub_080CFF70
+	bl MultiMove_SelectColumn
 _080CFF18:
 	cmp r4, #0
 	bge _080CFF34
@@ -19069,12 +19069,12 @@ _080CFF18:
 	ldrb r0, [r2, #4]
 	ldrb r1, [r2, #3]
 	ldrb r2, [r2, #5]
-	bl sub_080CFFE0
+	bl MultiMove_DeselectColumn
 	ldr r2, [r6]
 	ldrb r0, [r2, #6]
 	ldrb r1, [r2, #3]
 	ldrb r2, [r2, #5]
-	bl sub_080CFF70
+	bl MultiMove_SelectColumn
 _080CFF34:
 	lsls r0, r7, #0x10
 	asrs r4, r0, #0x10
@@ -19084,7 +19084,7 @@ _080CFF34:
 	ldrb r0, [r2, #7]
 	ldrb r1, [r2, #2]
 	ldrb r2, [r2, #4]
-	bl sub_080CFFA8
+	bl MultiMove_SelectRow
 _080CFF48:
 	cmp r4, #0
 	bge _080CFF64
@@ -19092,22 +19092,22 @@ _080CFF48:
 	ldrb r0, [r2, #5]
 	ldrb r1, [r2, #2]
 	ldrb r2, [r2, #4]
-	bl sub_080D0018
+	bl MultiMove_DeselectRow
 	ldr r2, [r6]
 	ldrb r0, [r2, #7]
 	ldrb r1, [r2, #2]
 	ldrb r2, [r2, #4]
-	bl sub_080CFFA8
+	bl MultiMove_SelectRow
 _080CFF64:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080CFF6C: .4byte 0x02039A20
-	thumb_func_end sub_080CFECC
+	thumb_func_end MultiMove_UpdateSelectedIcons
 
-	thumb_func_start sub_080CFF70
-sub_080CFF70: @ 0x080CFF70
+	thumb_func_start MultiMove_SelectColumn
+MultiMove_SelectColumn: @ 0x080CFF70
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -19129,7 +19129,7 @@ _080CFF8E:
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	adds r0, r6, #0
-	bl sub_080D0050
+	bl MultiMove_SetIconToBg
 	cmp r4, r5
 	bls _080CFF8E
 _080CFFA0:
@@ -19137,10 +19137,10 @@ _080CFFA0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080CFF70
+	thumb_func_end MultiMove_SelectColumn
 
-	thumb_func_start sub_080CFFA8
-sub_080CFFA8: @ 0x080CFFA8
+	thumb_func_start MultiMove_SelectRow
+MultiMove_SelectRow: @ 0x080CFFA8
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -19162,7 +19162,7 @@ _080CFFC6:
 	lsls r1, r1, #0x18
 	lsrs r4, r1, #0x18
 	adds r1, r6, #0
-	bl sub_080D0050
+	bl MultiMove_SetIconToBg
 	cmp r4, r5
 	bls _080CFFC6
 _080CFFD8:
@@ -19170,10 +19170,10 @@ _080CFFD8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080CFFA8
+	thumb_func_end MultiMove_SelectRow
 
-	thumb_func_start sub_080CFFE0
-sub_080CFFE0: @ 0x080CFFE0
+	thumb_func_start MultiMove_DeselectColumn
+MultiMove_DeselectColumn: @ 0x080CFFE0
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -19195,7 +19195,7 @@ _080CFFFE:
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	adds r0, r6, #0
-	bl sub_080D00D4
+	bl MultiMove_ClearIconFromBg
 	cmp r4, r5
 	bls _080CFFFE
 _080D0010:
@@ -19203,10 +19203,10 @@ _080D0010:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080CFFE0
+	thumb_func_end MultiMove_DeselectColumn
 
-	thumb_func_start sub_080D0018
-sub_080D0018: @ 0x080D0018
+	thumb_func_start MultiMove_DeselectRow
+MultiMove_DeselectRow: @ 0x080D0018
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -19228,7 +19228,7 @@ _080D0036:
 	lsls r1, r1, #0x18
 	lsrs r4, r1, #0x18
 	adds r1, r6, #0
-	bl sub_080D00D4
+	bl MultiMove_ClearIconFromBg
 	cmp r4, r5
 	bls _080D0036
 _080D0048:
@@ -19236,10 +19236,10 @@ _080D0048:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080D0018
+	thumb_func_end MultiMove_DeselectRow
 
-	thumb_func_start sub_080D0050
-sub_080D0050: @ 0x080D0050
+	thumb_func_start MultiMove_SetIconToBg
+MultiMove_SetIconToBg: @ 0x080D0050
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	lsls r0, r0, #0x18
@@ -19302,10 +19302,10 @@ _080D00C8:
 	bx r0
 	.align 2, 0
 _080D00D0: .4byte 0x020399A8
-	thumb_func_end sub_080D0050
+	thumb_func_end MultiMove_SetIconToBg
 
-	thumb_func_start sub_080D00D4
-sub_080D00D4: @ 0x080D00D4
+	thumb_func_start MultiMove_ClearIconFromBg
+MultiMove_ClearIconFromBg: @ 0x080D00D4
 	push {r4, r5, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -19345,10 +19345,10 @@ _080D0118:
 	bx r0
 	.align 2, 0
 _080D0120: .4byte 0x020399A8
-	thumb_func_end sub_080D00D4
+	thumb_func_end MultiMove_ClearIconFromBg
 
-	thumb_func_start sub_080D0124
-sub_080D0124: @ 0x080D0124
+	thumb_func_start MultiMove_InitMove
+MultiMove_InitMove: @ 0x080D0124
 	ldr r3, _080D0130
 	ldr r3, [r3]
 	strh r0, [r3, #0xc]
@@ -19357,10 +19357,10 @@ sub_080D0124: @ 0x080D0124
 	bx lr
 	.align 2, 0
 _080D0130: .4byte 0x02039A20
-	thumb_func_end sub_080D0124
+	thumb_func_end MultiMove_InitMove
 
-	thumb_func_start sub_080D0134
-sub_080D0134: @ 0x080D0134
+	thumb_func_start MultiMove_UpdateMove
+MultiMove_UpdateMove: @ 0x080D0134
 	push {r4, lr}
 	ldr r4, _080D0168
 	ldr r1, [r4]
@@ -19388,10 +19388,10 @@ _080D015E:
 	bx r1
 	.align 2, 0
 _080D0168: .4byte 0x02039A20
-	thumb_func_end sub_080D0134
+	thumb_func_end MultiMove_UpdateMove
 
-	thumb_func_start sub_080D016C
-sub_080D016C: @ 0x080D016C
+	thumb_func_start MultiMove_GetMonsFromSelection
+MultiMove_GetMonsFromSelection: @ 0x080D016C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -19504,10 +19504,10 @@ _080D0230:
 	bx r0
 	.align 2, 0
 _080D0240: .4byte 0x02039A20
-	thumb_func_end sub_080D016C
+	thumb_func_end MultiMove_GetMonsFromSelection
 
-	thumb_func_start sub_080D0244
-sub_080D0244: @ 0x080D0244
+	thumb_func_start MultiMove_RemoveMonsFromBox
+MultiMove_RemoveMonsFromBox: @ 0x080D0244
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -19569,10 +19569,10 @@ _080D02AC:
 	bx r0
 	.align 2, 0
 _080D02B8: .4byte 0x02039A20
-	thumb_func_end sub_080D0244
+	thumb_func_end MultiMove_RemoveMonsFromBox
 
-	thumb_func_start sub_080D02BC
-sub_080D02BC: @ 0x080D02BC
+	thumb_func_start MultiMove_CreatePlacedMonIcons
+MultiMove_CreatePlacedMonIcons: @ 0x080D02BC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -19622,7 +19622,7 @@ _080D0302:
 	cmp r0, #0
 	beq _080D0320
 	adds r0, r5, #0
-	bl sub_080CA9B4
+	bl CreateBoxMonIconAtPos
 _080D0320:
 	adds r0, r6, #1
 	lsls r0, r0, #0x18
@@ -19647,10 +19647,10 @@ _080D0338:
 	bx r0
 	.align 2, 0
 _080D0348: .4byte 0x02039A20
-	thumb_func_end sub_080D02BC
+	thumb_func_end MultiMove_CreatePlacedMonIcons
 
-	thumb_func_start sub_080D034C
-sub_080D034C: @ 0x080D034C
+	thumb_func_start MultiMove_SetPlacedMonData
+MultiMove_SetPlacedMonData: @ 0x080D034C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -19740,10 +19740,10 @@ _080D03E6:
 	bx r0
 	.align 2, 0
 _080D03F8: .4byte 0x02039A20
-	thumb_func_end sub_080D034C
+	thumb_func_end MultiMove_SetPlacedMonData
 
-	thumb_func_start sub_080D03FC
-sub_080D03FC: @ 0x080D03FC
+	thumb_func_start MultiMove_ResetBg
+MultiMove_ResetBg: @ 0x080D03FC
 	push {lr}
 	sub sp, #8
 	movs r0, #0
@@ -19774,10 +19774,10 @@ sub_080D03FC: @ 0x080D03FC
 	add sp, #8
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080D03FC
+	thumb_func_end MultiMove_ResetBg
 
-	thumb_func_start sub_080D0444
-sub_080D0444: @ 0x080D0444
+	thumb_func_start MultiMove_GetOrigin
+MultiMove_GetOrigin: @ 0x080D0444
 	ldr r0, _080D045C
 	ldr r2, [r0]
 	ldrb r1, [r2, #3]
@@ -19791,10 +19791,10 @@ sub_080D0444: @ 0x080D0444
 	bx lr
 	.align 2, 0
 _080D045C: .4byte 0x02039A20
-	thumb_func_end sub_080D0444
+	thumb_func_end MultiMove_GetOrigin
 
-	thumb_func_start sub_080D0460
-sub_080D0460: @ 0x080D0460
+	thumb_func_start MultiMove_CanPlaceSelection
+MultiMove_CanPlaceSelection: @ 0x080D0460
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -19879,10 +19879,10 @@ _080D04F0:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080D0460
+	thumb_func_end MultiMove_CanPlaceSelection
 
-	thumb_func_start sub_080D0500
-sub_080D0500: @ 0x080D0500
+	thumb_func_start CreateItemIconSprites
+CreateItemIconSprites: @ 0x080D0500
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -20019,10 +20019,10 @@ _080D061C: .4byte 0x00002204
 _080D0620: .4byte 0x020205AC
 _080D0624: .4byte 0x00002210
 _080D0628: .4byte 0x00002234
-	thumb_func_end sub_080D0500
+	thumb_func_end CreateItemIconSprites
 
-	thumb_func_start sub_080D062C
-sub_080D062C: @ 0x080D062C
+	thumb_func_start TryLoadItemIconAtPos
+TryLoadItemIconAtPos: @ 0x080D062C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -20038,7 +20038,7 @@ sub_080D062C: @ 0x080D062C
 	bne _080D06E2
 	mov r0, r8
 	adds r1, r7, #0
-	bl sub_080D0BC4
+	bl IsItemIconAtPosition
 	cmp r0, #0
 	bne _080D06E2
 	mov r0, r8
@@ -20086,24 +20086,24 @@ _080D069C:
 	adds r0, r4, #0
 	bl GetItemIconPalette
 	adds r5, r0, #0
-	bl sub_080D0B88
+	bl GetNewItemIconIdx
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r4, #0
 	mov r1, r8
 	adds r2, r7, #0
-	bl sub_080D0CAC
+	bl SetItemIconPosition
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl sub_080D0DC4
+	bl LoadItemIconGfx
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080D0E74
+	bl SetItemIconAffineAnim
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080D0FE0
+	bl SetItemIconActive
 _080D06E2:
 	pop {r3}
 	mov r8, r3
@@ -20112,10 +20112,10 @@ _080D06E2:
 	bx r0
 	.align 2, 0
 _080D06EC: .4byte 0x02024190
-	thumb_func_end sub_080D062C
+	thumb_func_end TryLoadItemIconAtPos
 
-	thumb_func_start sub_080D06F0
-sub_080D06F0: @ 0x080D06F0
+	thumb_func_start TryHideItemIconAtPos
+TryHideItemIconAtPos: @ 0x080D06F0
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -20128,25 +20128,25 @@ sub_080D06F0: @ 0x080D06F0
 	bne _080D0726
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080D0C10
+	bl GetItemIconIdxByPosition
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_080D0E74
+	bl SetItemIconAffineAnim
 	adds r0, r4, #0
 	movs r1, #0
 	adds r2, r6, #0
 	adds r3, r5, #0
-	bl sub_080D0EA4
+	bl SetItemIconCallback
 _080D0726:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080D072C: .4byte 0x020399A8
-	thumb_func_end sub_080D06F0
+	thumb_func_end TryHideItemIconAtPos
 
 	thumb_func_start Item_FromMonToMoving
 Item_FromMonToMoving: @ 0x080D0730
@@ -20164,7 +20164,7 @@ Item_FromMonToMoving: @ 0x080D0730
 	bne _080D07C0
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080D0C10
+	bl GetItemIconIdxByPosition
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
@@ -20173,16 +20173,16 @@ Item_FromMonToMoving: @ 0x080D0730
 	strh r1, [r0]
 	adds r0, r4, #0
 	movs r1, #3
-	bl sub_080D0E74
+	bl SetItemIconAffineAnim
 	adds r0, r4, #0
 	movs r1, #1
 	adds r2, r6, #0
 	adds r3, r5, #0
-	bl sub_080D0EA4
+	bl SetItemIconCallback
 	adds r0, r4, #0
 	movs r1, #2
 	movs r2, #0
-	bl sub_080D0CAC
+	bl SetItemIconPosition
 	cmp r6, #0
 	bne _080D0798
 	adds r0, r5, #0
@@ -20227,8 +20227,8 @@ _080D07D0: .4byte 0x00000CE6
 _080D07D4: .4byte 0x00002234
 	thumb_func_end Item_FromMonToMoving
 
-	thumb_func_start sub_080D07D8
-sub_080D07D8: @ 0x080D07D8
+	thumb_func_start InitItemIconInCursor
+InitItemIconInCursor: @ 0x080D07D8
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -20241,29 +20241,29 @@ sub_080D07D8: @ 0x080D07D8
 	adds r0, r5, #0
 	bl GetItemIconPalette
 	adds r6, r0, #0
-	bl sub_080D0B88
+	bl GetNewItemIconIdx
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r4, #0
 	mov r1, r8
 	adds r2, r6, #0
-	bl sub_080D0DC4
+	bl LoadItemIconGfx
 	adds r0, r4, #0
 	movs r1, #6
-	bl sub_080D0E74
+	bl SetItemIconAffineAnim
 	adds r0, r4, #0
 	movs r1, #1
 	movs r2, #0
 	movs r3, #0
-	bl sub_080D0EA4
+	bl SetItemIconCallback
 	adds r0, r4, #0
 	movs r1, #2
 	movs r2, #0
-	bl sub_080D0CAC
+	bl SetItemIconPosition
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080D0FE0
+	bl SetItemIconActive
 	ldr r0, _080D0844
 	ldr r0, [r0]
 	ldr r1, _080D0848
@@ -20277,7 +20277,7 @@ sub_080D07D8: @ 0x080D07D8
 	.align 2, 0
 _080D0844: .4byte 0x020399A8
 _080D0848: .4byte 0x00002234
-	thumb_func_end sub_080D07D8
+	thumb_func_end InitItemIconInCursor
 
 	thumb_func_start Item_SwitchMonsWithMoving
 Item_SwitchMonsWithMoving: @ 0x080D084C
@@ -20298,17 +20298,17 @@ Item_SwitchMonsWithMoving: @ 0x080D084C
 	bne _080D090A
 	mov r0, sb
 	adds r1, r7, #0
-	bl sub_080D0C10
+	bl GetItemIconIdxByPosition
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	adds r0, r4, #0
 	movs r1, #3
-	bl sub_080D0E74
+	bl SetItemIconAffineAnim
 	adds r0, r4, #0
 	movs r1, #3
 	movs r2, #2
 	movs r3, #0
-	bl sub_080D0EA4
+	bl SetItemIconCallback
 	mov r1, sb
 	cmp r1, #0
 	bne _080D08BC
@@ -20356,17 +20356,17 @@ _080D08E8:
 	strh r6, [r0]
 	movs r0, #2
 	movs r1, #0
-	bl sub_080D0C10
+	bl GetItemIconIdxByPosition
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	adds r0, r4, #0
 	movs r1, #4
-	bl sub_080D0E74
+	bl SetItemIconAffineAnim
 	adds r0, r4, #0
 	movs r1, #4
 	mov r2, sb
 	adds r3, r7, #0
-	bl sub_080D0EA4
+	bl SetItemIconCallback
 _080D090A:
 	pop {r3, r4}
 	mov r8, r3
@@ -20396,18 +20396,18 @@ Item_GiveMovingToMon: @ 0x080D0920
 	bne _080D09A0
 	movs r0, #2
 	movs r1, #0
-	bl sub_080D0C10
+	bl GetItemIconIdxByPosition
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r4, #0
 	movs r1, #4
-	bl sub_080D0E74
+	bl SetItemIconAffineAnim
 	adds r0, r4, #0
 	movs r1, #2
 	adds r2, r7, #0
 	adds r3, r5, #0
-	bl sub_080D0EA4
+	bl SetItemIconCallback
 	cmp r7, #0
 	bne _080D0980
 	ldr r2, [r6]
@@ -20468,18 +20468,18 @@ Item_TakeMons: @ 0x080D09B4
 	strh r1, [r0]
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080D0C10
+	bl GetItemIconIdxByPosition
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_080D0E74
+	bl SetItemIconAffineAnim
 	adds r0, r4, #0
 	movs r1, #0
 	adds r2, r6, #0
 	adds r3, r5, #0
-	bl sub_080D0EA4
+	bl SetItemIconCallback
 	cmp r6, #0
 	bne _080D0A10
 	adds r0, r5, #0
@@ -20512,8 +20512,8 @@ _080D0A28:
 _080D0A30: .4byte 0x02024190
 	thumb_func_end Item_TakeMons
 
-	thumb_func_start sub_080D0A34
-sub_080D0A34: @ 0x080D0A34
+	thumb_func_start MoveItemFromCursorToBag
+MoveItemFromCursorToBag: @ 0x080D0A34
 	push {r4, lr}
 	ldr r0, _080D0A68
 	ldr r0, [r0]
@@ -20522,28 +20522,28 @@ sub_080D0A34: @ 0x080D0A34
 	bne _080D0A62
 	movs r0, #2
 	movs r1, #0
-	bl sub_080D0C10
+	bl GetItemIconIdxByPosition
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r4, #0
 	movs r1, #5
-	bl sub_080D0E74
+	bl SetItemIconAffineAnim
 	adds r0, r4, #0
 	movs r1, #0
 	movs r2, #2
 	movs r3, #0
-	bl sub_080D0EA4
+	bl SetItemIconCallback
 _080D0A62:
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080D0A68: .4byte 0x020399A8
-	thumb_func_end sub_080D0A34
+	thumb_func_end MoveItemFromCursorToBag
 
-	thumb_func_start sub_080D0A6C
-sub_080D0A6C: @ 0x080D0A6C
+	thumb_func_start MoveHeldItemWithPartyMenu
+MoveHeldItemWithPartyMenu: @ 0x080D0A6C
 	push {r4, lr}
 	ldr r0, _080D0AB0
 	ldr r0, [r0]
@@ -20571,7 +20571,7 @@ _080D0A7A:
 	movs r1, #7
 	movs r2, #2
 	movs r3, #0
-	bl sub_080D0EA4
+	bl SetItemIconCallback
 _080D0AA4:
 	adds r4, #1
 	cmp r4, #2
@@ -20583,10 +20583,10 @@ _080D0AAA:
 	.align 2, 0
 _080D0AB0: .4byte 0x020399A8
 _080D0AB4: .4byte 0x00002210
-	thumb_func_end sub_080D0A6C
+	thumb_func_end MoveHeldItemWithPartyMenu
 
-	thumb_func_start sub_080D0AB8
-sub_080D0AB8: @ 0x080D0AB8
+	thumb_func_start IsItemIconAnimActive
+IsItemIconAnimActive: @ 0x080D0AB8
 	push {r4, r5, lr}
 	movs r5, #0
 	ldr r0, _080D0AF4
@@ -20636,7 +20636,7 @@ _080D0B14:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080D0AB8
+	thumb_func_end IsItemIconAnimActive
 
 	thumb_func_start IsActiveItemMoving
 IsActiveItemMoving: @ 0x080D0B1C
@@ -20703,8 +20703,8 @@ _080D0B80: .4byte 0x020399A8
 _080D0B84: .4byte 0x00002234
 	thumb_func_end GetMovingItem
 
-	thumb_func_start sub_080D0B88
-sub_080D0B88: @ 0x080D0B88
+	thumb_func_start GetNewItemIconIdx
+GetNewItemIconIdx: @ 0x080D0B88
 	push {r4, r5, lr}
 	movs r2, #0
 	ldr r5, _080D0BA8
@@ -20736,10 +20736,10 @@ _080D0BBC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080D0B88
+	thumb_func_end GetNewItemIconIdx
 
-	thumb_func_start sub_080D0BC4
-sub_080D0BC4: @ 0x080D0BC4
+	thumb_func_start IsItemIconAtPosition
+IsItemIconAtPosition: @ 0x080D0BC4
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -20779,10 +20779,10 @@ _080D0C0A:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080D0BC4
+	thumb_func_end IsItemIconAtPosition
 
-	thumb_func_start sub_080D0C10
-sub_080D0C10: @ 0x080D0C10
+	thumb_func_start GetItemIconIdxByPosition
+GetItemIconIdxByPosition: @ 0x080D0C10
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -20826,10 +20826,10 @@ _080D0C5C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080D0C10
+	thumb_func_end GetItemIconIdxByPosition
 
-	thumb_func_start sub_080D0C64
-sub_080D0C64: @ 0x080D0C64
+	thumb_func_start GetItemIconIdxBySprite
+GetItemIconIdxBySprite: @ 0x080D0C64
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r2, #0
@@ -20867,10 +20867,10 @@ _080D0CA4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080D0C64
+	thumb_func_end GetItemIconIdxBySprite
 
-	thumb_func_start sub_080D0CAC
-sub_080D0CAC: @ 0x080D0CAC
+	thumb_func_start SetItemIconPosition
+SetItemIconPosition: @ 0x080D0CAC
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -21008,10 +21008,10 @@ _080D0DB4: .4byte 0x020399A8
 _080D0DB8: .4byte 0x00002204
 _080D0DBC: .4byte 0x0000220E
 _080D0DC0: .4byte 0x0000220F
-	thumb_func_end sub_080D0CAC
+	thumb_func_end SetItemIconPosition
 
-	thumb_func_start sub_080D0DC4
-sub_080D0DC4: @ 0x080D0DC4
+	thumb_func_start LoadItemIconGfx
+LoadItemIconGfx: @ 0x080D0DC4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -21090,10 +21090,10 @@ _080D0E64: .4byte 0x01000080
 _080D0E68: .4byte 0x000022C4
 _080D0E6C: .4byte 0x00002208
 _080D0E70: .4byte 0x0000220C
-	thumb_func_end sub_080D0DC4
+	thumb_func_end LoadItemIconGfx
 
-	thumb_func_start sub_080D0E74
-sub_080D0E74: @ 0x080D0E74
+	thumb_func_start SetItemIconAffineAnim
+SetItemIconAffineAnim: @ 0x080D0E74
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -21116,10 +21116,10 @@ _080D0E96:
 	.align 2, 0
 _080D0E9C: .4byte 0x020399A8
 _080D0EA0: .4byte 0x00002204
-	thumb_func_end sub_080D0E74
+	thumb_func_end SetItemIconAffineAnim
 
-	thumb_func_start sub_080D0EA4
-sub_080D0EA4: @ 0x080D0EA4
+	thumb_func_start SetItemIconCallback
+SetItemIconCallback: @ 0x080D0EA4
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -21268,10 +21268,10 @@ _080D0FCE:
 _080D0FD4: .4byte 0x020399A8
 _080D0FD8: .4byte 0x00002204
 _080D0FDC: .4byte 0x080D156D
-	thumb_func_end sub_080D0EA4
+	thumb_func_end SetItemIconCallback
 
-	thumb_func_start sub_080D0FE0
-sub_080D0FE0: @ 0x080D0FE0
+	thumb_func_start SetItemIconActive
+SetItemIconActive: @ 0x080D0FE0
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -21313,7 +21313,7 @@ _080D1020:
 _080D1028: .4byte 0x020399A8
 _080D102C: .4byte 0x00002210
 _080D1030: .4byte 0x00002204
-	thumb_func_end sub_080D0FE0
+	thumb_func_end SetItemIconActive
 
 	thumb_func_start GetItemIconPic
 GetItemIconPic: @ 0x080D1034
@@ -21677,7 +21677,7 @@ sub_080D12E8: @ 0x080D12E8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0
-	bl sub_080D0FE0
+	bl SetItemIconActive
 	ldr r0, _080D1310
 	str r0, [r4, #0x1c]
 _080D1308:
@@ -21826,7 +21826,7 @@ _080D13E2:
 	cmp r0, #0xb
 	ble _080D142A
 	adds r0, r4, #0
-	bl sub_080D0C64
+	bl GetItemIconIdxBySprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldrh r1, [r4, #0x3a]
@@ -21835,7 +21835,7 @@ _080D13E2:
 	ldrh r2, [r4, #0x3c]
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
-	bl sub_080D0CAC
+	bl SetItemIconPosition
 	ldr r0, _080D1430
 	str r0, [r4, #0x1c]
 _080D142A:
@@ -21904,7 +21904,7 @@ _080D1462:
 	cmp r0, #0xb
 	ble _080D14C0
 	adds r0, r4, #0
-	bl sub_080D0C64
+	bl GetItemIconIdxBySprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldrh r1, [r4, #0x3a]
@@ -21913,7 +21913,7 @@ _080D1462:
 	ldrh r2, [r4, #0x3c]
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
-	bl sub_080D0CAC
+	bl SetItemIconPosition
 	movs r0, #0
 	strh r0, [r4, #0x24]
 	ldr r0, _080D14CC
@@ -21986,7 +21986,7 @@ _080D14FE:
 	cmp r0, #0xb
 	ble _080D155E
 	adds r0, r4, #0
-	bl sub_080D0C64
+	bl GetItemIconIdxBySprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldrh r1, [r4, #0x3a]
@@ -21995,7 +21995,7 @@ _080D14FE:
 	ldrh r2, [r4, #0x3c]
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
-	bl sub_080D0CAC
+	bl SetItemIconPosition
 	ldr r0, _080D1568
 	str r0, [r4, #0x1c]
 	movs r0, #0
@@ -22028,11 +22028,11 @@ sub_080D156C: @ 0x080D156C
 	ldr r0, _080D15A0
 	str r0, [r2, #0x1c]
 	adds r0, r2, #0
-	bl sub_080D0C64
+	bl GetItemIconIdxBySprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0
-	bl sub_080D0FE0
+	bl SetItemIconActive
 _080D159C:
 	pop {r0}
 	bx r0
@@ -22667,8 +22667,8 @@ _080D19E4: .4byte 0x03005AF4
 _080D19E8: .4byte 0x000083C2
 	thumb_func_end SetBoxWallpaper
 
-	thumb_func_start sub_080D19EC
-sub_080D19EC: @ 0x080D19EC
+	thumb_func_start AdvanceStorageMonIndex
+AdvanceStorageMonIndex: @ 0x080D19EC
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -22778,7 +22778,7 @@ _080D1AAC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080D19EC
+	thumb_func_end AdvanceStorageMonIndex
 
 	thumb_func_start CheckFreePokemonStorageSpace
 CheckFreePokemonStorageSpace: @ 0x080D1AB8

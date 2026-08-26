@@ -564,7 +564,7 @@ Task_StarterChoose4: @ 0x08134348
 	lsls r2, r2, #2
 	movs r1, #1
 	movs r3, #0xd
-	bl sub_08198D44
+	bl CreateYesNoMenuInTopLeft
 	ldr r0, _081343B4
 	str r0, [r4]
 	add sp, #0xc
@@ -947,8 +947,8 @@ _081346A8: .4byte 0x03005B60
 _081346AC: .4byte 0x081346B1
 	thumb_func_end Task_MoveStarterChooseCursor
 
-	thumb_func_start sub_081346B0
-sub_081346B0: @ 0x081346B0
+	thumb_func_start Task_CreateStarterLabel
+Task_CreateStarterLabel: @ 0x081346B0
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -967,7 +967,7 @@ sub_081346B0: @ 0x081346B0
 	.align 2, 0
 _081346D0: .4byte 0x03005B60
 _081346D4: .4byte 0x08134215
-	thumb_func_end sub_081346B0
+	thumb_func_end Task_CreateStarterLabel
 
 	thumb_func_start CreatePokemonFrontSprite
 CreatePokemonFrontSprite: @ 0x081346D8
@@ -1009,8 +1009,8 @@ _0813471C: .4byte 0x0000FFFF
 _08134720: .4byte 0x020205AC
 	thumb_func_end CreatePokemonFrontSprite
 
-	thumb_func_start sub_08134724
-sub_08134724: @ 0x08134724
+	thumb_func_start SpriteCB_SelectionHand
+SpriteCB_SelectionHand: @ 0x08134724
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r2, _0813477C
@@ -1056,10 +1056,10 @@ sub_08134724: @ 0x08134724
 	.align 2, 0
 _0813477C: .4byte 0x08590C38
 _08134780: .4byte 0x03005B60
-	thumb_func_end sub_08134724
+	thumb_func_end SpriteCB_SelectionHand
 
-	thumb_func_start sub_08134784
-sub_08134784: @ 0x08134784
+	thumb_func_start SpriteCB_Pokeball
+SpriteCB_Pokeball: @ 0x08134784
 	push {lr}
 	adds r3, r0, #0
 	ldr r2, _081347AC
@@ -1088,7 +1088,7 @@ _081347B0:
 _081347B8:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08134784
+	thumb_func_end SpriteCB_Pokeball
 
 	thumb_func_start StarterPokemonSpriteCallback
 StarterPokemonSpriteCallback: @ 0x081347BC

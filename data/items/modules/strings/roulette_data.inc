@@ -66,7 +66,7 @@ gRouletteData_08595CF8: @ 0x08595CF8
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0300, 0x180F, 0x0F04, 0x00D6
-	@ pret/pokeemerald-jp direct xref for 0x08595D00: roulette.s: sub_08140C98, sub_08140E34, sub_08141108, sub_08141B88, sub_0814234C (+5 more)
+	@ pret/pokeemerald-jp direct xref for 0x08595D00: roulette.s: sub_08140C98, sub_08140E34, sub_08141108, sub_08141B88, FlashSelectionOnWheel (+5 more)
 	.globl gRouletteData_08595D00
 gRouletteData_08595D00: @ 0x08595D00
 	@ analyzed canonical ROM range 0x08595D00-0x08595D0B
@@ -104,7 +104,7 @@ gRouletteData_08595D0C: @ 0x08595D0C
 	.2byte 0x0910, 0x0009, 0x0000, 0x0004, 0x0000, 0x0004, 0x2004, 0x0000
 	.2byte 0x4C0B, 0x1A03, 0x0910, 0x0009, 0x0000, 0x0008, 0x0000, 0x0008
 	.2byte 0x2800, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x08595E90: roulette.s: sub_08142198, sub_08142F3C, sub_08144330
+	@ pret/pokeemerald-jp direct xref for 0x08595E90: roulette.s: RecordHit, ShowHideGridIcons, sub_08144330
 	.globl sRouletteSlots
 sRouletteSlots: @ 0x08595E90
 	@ struct RouletteSlot[12]: {id1, id2, gridSquare, padding, flag}.
@@ -148,12 +148,12 @@ sRouletteSlotFlagsBase: @ 0x08595E94
 	@ slot 11
 	.byte 11, 23, 19, 0
 	.4byte 0x00080000
-	@ pret/pokeemerald-jp direct xref for 0x08595EF0: roulette.s: Task_Roulette_0, sub_08140538, sub_08142AB8
+	@ pret/pokeemerald-jp direct xref for 0x08595EF0: roulette.s: Task_Roulette_0, sub_08140538, Task_PrintMinBet
 	.globl sTableMinBets
 sTableMinBets: @ 0x08595EF0
 	@ Minimum-bet lookup: normal left/right tables, then special-rate left/right tables.
 	.byte 0x01, 0x03, 0x01, 0x06
-	@ pret/pokeemerald-jp direct xref for 0x08595EF4: roulette.s: sub_08140538, sub_08141254, sub_0814140C, sub_08143EE0, sub_08144330 (+6 more)
+	@ pret/pokeemerald-jp direct xref for 0x08595EF4: roulette.s: sub_08140538, sub_08141254, sub_0814140C, SpriteCB_UnstickBall_Shroomish, sub_08144330 (+6 more)
 	.globl sRouletteTables
 sRouletteTables: @ 0x08595EF4
 	@ Two 32-byte RouletteTable records for the left and right tables.
@@ -174,7 +174,7 @@ gRouletteData_08595F34: @ 0x08595F34
 	.byte 0x00, 0x80, 0x85, 0x00, 0x01, 0x01, 0xFF, 0x48, 0x00, 0x80, 0x95, 0x00, 0x01, 0x01, 0xFF, 0x48
 	.byte 0x00, 0x80, 0x9A, 0x00, 0x01, 0x01, 0xFF, 0x48, 0x00, 0x80, 0xA5, 0x00, 0x01, 0x01, 0xFF, 0x48
 	.byte 0xD6, 0x77, 0x28, 0x00, 0x02, 0x0A, 0xFF, 0x4E
-	@ pret/pokeemerald-jp direct xref for 0x08595F9C: roulette.s: sub_0814234C
+	@ pret/pokeemerald-jp direct xref for 0x08595F9C: roulette.s: FlashSelectionOnWheel
 	.globl gRouletteData_08595F9C
 gRouletteData_08595F9C: @ 0x08595F9C
 	@ analyzed canonical ROM range 0x08595F9C-0x08595FB3
@@ -192,8 +192,8 @@ gText_Rom_595FB4: @ 0x08595FB4
 	.space 0x5 - (. - gText_Rom_595FB4)
 	.endif
 	.space 0x3, 0x00
-	.4byte sub_081429E0
-	.4byte sub_08142A44
+	.4byte Task_AcceptMinBet
+	.4byte Task_DeclineMinBet
 	.4byte sub_08140A30
 	.4byte sub_08140A5C
 	@ pret/pokeemerald-jp direct xref for 0x08595FCC: roulette.s: sub_08140538
@@ -217,21 +217,21 @@ gRouletteData_08595FD6: @ 0x08595FD6
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xA entries=5
 	.2byte 0x0000, 0x00B4, 0x005A, 0x010E, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x08595FE0: roulette.s: sub_08142198
+	@ pret/pokeemerald-jp direct xref for 0x08595FE0: roulette.s: RecordHit
 	.globl gRouletteData_08595FE0
 gRouletteData_08595FE0: @ 0x08595FE0
 	@ analyzed canonical ROM range 0x08595FE0-0x08595FEF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0842, 0x0001, 0x1084, 0x0002, 0x2108, 0x0004, 0x4210, 0x0008
-	@ pret/pokeemerald-jp direct xref for 0x08595FF0: roulette.s: sub_08142198
+	@ pret/pokeemerald-jp direct xref for 0x08595FF0: roulette.s: RecordHit
 	.globl gRouletteData_08595FF0
 gRouletteData_08595FF0: @ 0x08595FF0
 	@ analyzed canonical ROM range 0x08595FF0-0x08595FFB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xC bytes=12
 	.byte 0xE0, 0x03, 0x00, 0x00, 0x00, 0x7C, 0x00, 0x00, 0x00, 0x80, 0x0F, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08595FFC: roulette.s: sub_08142820
+	@ pret/pokeemerald-jp direct xref for 0x08595FFC: roulette.s: GetMultiplier
 	.globl gRouletteData_08595FFC
 gRouletteData_08595FFC: @ 0x08595FFC
 	@ analyzed canonical ROM range 0x08595FFC-0x08596F37
@@ -294,7 +294,7 @@ gLz77Asset_08596E44: @ 0x08596E44
 	.globl gLz77Asset_08596EDC
 gLz77Asset_08596EDC: @ 0x08596EDC
 	.incbin "build/assets/lz77_raw/08596EDC.bin.lz"
-	@ pret/pokeemerald-jp direct xref for 0x08596F38: roulette.s: sub_08142CD8
+	@ pret/pokeemerald-jp direct xref for 0x08596F38: roulette.s: LoadOrFreeMiscSpritePalettesAndSheets
 	.globl gRouletteData_08596F38
 gRouletteData_08596F38: @ 0x08596F38
 	@ analyzed canonical ROM range 0x08596F38-0x08596FCF
@@ -310,7 +310,7 @@ gRouletteData_08596F38: @ 0x08596F38
 	.byte 0x00, 0x00, 0x00, 0x40, 0x00, 0x04, 0x00, 0x00, 0x3C, 0x83, 0x00, 0x80, 0x00, 0x08, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0xB8, 0x6F, 0x59, 0x08, 0xFF, 0x7F, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0xC4, 0x6F, 0x59, 0x08
-	@ pret/pokeemerald-jp direct xref for 0x08596FD0: roulette.s: sub_081432B0
+	@ pret/pokeemerald-jp direct xref for 0x08596FD0: roulette.s: CreateWheelIconSprites
 	.globl gRouletteData_08596FD0
 gRouletteData_08596FD0: @ 0x08596FD0
 	@ analyzed canonical ROM range 0x08596FD0-0x0859703B
@@ -323,14 +323,14 @@ gRouletteData_08596FD0: @ 0x08596FD0
 	.byte 0xDC, 0x6F, 0x59, 0x08, 0xE0, 0x6F, 0x59, 0x08, 0xE4, 0x6F, 0x59, 0x08, 0xE8, 0x6F, 0x59, 0x08
 	.byte 0xEC, 0x6F, 0x59, 0x08, 0xF0, 0x6F, 0x59, 0x08, 0xF4, 0x6F, 0x59, 0x08, 0xF8, 0x6F, 0x59, 0x08
 	.byte 0xFC, 0x6F, 0x59, 0x08, 0x00, 0x70, 0x59, 0x08, 0x04, 0x70, 0x59, 0x08
-	@ pret/pokeemerald-jp direct xref for 0x0859703C: roulette.s: sub_08142D9C
+	@ pret/pokeemerald-jp direct xref for 0x0859703C: roulette.s: CreateGridSprites
 	.globl gRouletteData_0859703C
 gRouletteData_0859703C: @ 0x0859703C
 	@ analyzed canonical ROM range 0x0859703C-0x08597043
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0xE0, 0xE0, 0xDB, 0x08, 0x00, 0x16, 0x04, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08597044: roulette.s: sub_08142D9C
+	@ pret/pokeemerald-jp direct xref for 0x08597044: roulette.s: CreateGridSprites
 	.globl gRouletteData_08597044
 gRouletteData_08597044: @ 0x08597044
 	@ analyzed canonical ROM range 0x08597044-0x085970BB
@@ -344,7 +344,7 @@ gRouletteData_08597044: @ 0x08597044
 	.2byte 0x7054, 0x0859, 0x705C, 0x0859, 0x7064, 0x0859, 0x706C, 0x0859
 	.2byte 0x7070, 0x0859, 0x7074, 0x0859, 0x707C, 0x0859, 0x7080, 0x0859
 	.2byte 0x7084, 0x0859, 0x7088, 0x0859
-	@ pret/pokeemerald-jp direct xref for 0x085970BC: roulette.s: sub_08142D9C
+	@ pret/pokeemerald-jp direct xref for 0x085970BC: roulette.s: CreateGridSprites
 	.globl gRouletteData_085970BC
 gRouletteData_085970BC: @ 0x085970BC
 	@ analyzed canonical ROM range 0x085970BC-0x0859711B
@@ -355,29 +355,29 @@ gRouletteData_085970BC: @ 0x085970BC
 	.4byte gRouletteData_08597044 + 0x4C @ +0x8
 	.4byte 0 @ +0xC
 	.4byte gDummySpriteAffineAnimTable @ +0x10
-	.4byte sub_081439D8 @ +0x14
+	.4byte SpriteCB_GridSquare @ +0x14
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080004 @ +0x18
 	.4byte gRouletteData_08596F38 + 0x68 @ +0x1C
 	.4byte gRouletteData_08597044 + 0x50 @ +0x20
 	.4byte 0 @ +0x24
 	.4byte gDummySpriteAffineAnimTable @ +0x28
-	.4byte sub_081439D8 @ +0x2C
+	.4byte SpriteCB_GridSquare @ +0x2C
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080004 @ +0x30
 	.4byte gRouletteData_08596F38 + 0x68 @ +0x34
 	.4byte gRouletteData_08597044 + 0x54 @ +0x38
 	.4byte 0 @ +0x3C
 	.4byte gDummySpriteAffineAnimTable @ +0x40
-	.4byte sub_081439D8 @ +0x44
+	.4byte SpriteCB_GridSquare @ +0x44
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080004 @ +0x48
 	.4byte gRouletteData_08596F38 + 0x68 @ +0x4C
 	.4byte gRouletteData_08597044 + 0x58 @ +0x50
 	.4byte 0 @ +0x54
 	.4byte gDummySpriteAffineAnimTable @ +0x58
-	.4byte sub_081439D8 @ +0x5C
-	@ pret/pokeemerald-jp direct xref for 0x0859711C: roulette.s: sub_08142D9C
+	.4byte SpriteCB_GridSquare @ +0x5C
+	@ pret/pokeemerald-jp direct xref for 0x0859711C: roulette.s: CreateGridSprites
 	.globl gRouletteData_0859711C
 gRouletteData_0859711C: @ 0x0859711C
 	@ analyzed canonical ROM range 0x0859711C-0x08597163
@@ -388,22 +388,22 @@ gRouletteData_0859711C: @ 0x0859711C
 	.4byte gRouletteData_08597044 + 0x5C @ +0x8
 	.4byte 0 @ +0xC
 	.4byte gDummySpriteAffineAnimTable @ +0x10
-	.4byte sub_081439D8 @ +0x14
+	.4byte SpriteCB_GridSquare @ +0x14
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080004 @ +0x18
 	.4byte gRouletteData_08596F38 + 0x68 @ +0x1C
 	.4byte gRouletteData_08597044 + 0x60 @ +0x20
 	.4byte 0 @ +0x24
 	.4byte gDummySpriteAffineAnimTable @ +0x28
-	.4byte sub_081439D8 @ +0x2C
+	.4byte SpriteCB_GridSquare @ +0x2C
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080004 @ +0x30
 	.4byte gRouletteData_08596F38 + 0x68 @ +0x34
 	.4byte gRouletteData_08597044 + 0x64 @ +0x38
 	.4byte 0 @ +0x3C
 	.4byte gDummySpriteAffineAnimTable @ +0x40
-	.4byte sub_081439D8 @ +0x44
-	@ pret/pokeemerald-jp direct xref for 0x08597164: roulette.s: sub_08142D9C
+	.4byte SpriteCB_GridSquare @ +0x44
+	@ pret/pokeemerald-jp direct xref for 0x08597164: roulette.s: CreateGridSprites
 	.globl gRouletteData_08597164
 gRouletteData_08597164: @ 0x08597164
 	@ analyzed canonical ROM range 0x08597164-0x085971C3
@@ -414,29 +414,29 @@ gRouletteData_08597164: @ 0x08597164
 	.4byte gRouletteData_08597044 + 0x68 @ +0x8
 	.4byte 0 @ +0xC
 	.4byte gDummySpriteAffineAnimTable @ +0x10
-	.4byte sub_081439D8 @ +0x14
+	.4byte SpriteCB_GridSquare @ +0x14
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080005 @ +0x18
 	.4byte gRouletteData_08596F38 + 0x70 @ +0x1C
 	.4byte gRouletteData_08597044 + 0x6C @ +0x20
 	.4byte 0 @ +0x24
 	.4byte gDummySpriteAffineAnimTable @ +0x28
-	.4byte sub_081439D8 @ +0x2C
+	.4byte SpriteCB_GridSquare @ +0x2C
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080005 @ +0x30
 	.4byte gRouletteData_08596F38 + 0x70 @ +0x34
 	.4byte gRouletteData_08597044 + 0x70 @ +0x38
 	.4byte 0 @ +0x3C
 	.4byte gDummySpriteAffineAnimTable @ +0x40
-	.4byte sub_081439D8 @ +0x44
+	.4byte SpriteCB_GridSquare @ +0x44
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080005 @ +0x48
 	.4byte gRouletteData_08596F38 + 0x70 @ +0x4C
 	.4byte gRouletteData_08597044 + 0x74 @ +0x50
 	.4byte 0 @ +0x54
 	.4byte gDummySpriteAffineAnimTable @ +0x58
-	.4byte sub_081439D8 @ +0x5C
-	@ pret/pokeemerald-jp direct xref for 0x085971C4: roulette.s: sub_081432B0
+	.4byte SpriteCB_GridSquare @ +0x5C
+	@ pret/pokeemerald-jp direct xref for 0x085971C4: roulette.s: CreateWheelIconSprites
 	.globl gRouletteData_085971C4
 gRouletteData_085971C4: @ 0x085971C4
 	@ analyzed canonical ROM range 0x085971C4-0x08597303
@@ -447,84 +447,84 @@ gRouletteData_085971C4: @ 0x085971C4
 	.4byte gRouletteData_08596FD0 + 0x3C @ +0x8
 	.4byte 0 @ +0xC
 	.4byte gDummySpriteAffineAnimTable @ +0x10
-	.4byte sub_0814334C @ +0x14
+	.4byte SpriteCB_WheelIcon @ +0x14
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x000A0000 @ +0x18
 	.4byte gRouletteData_08596F38 + 0x78 @ +0x1C
 	.4byte gRouletteData_08596FD0 + 0x40 @ +0x20
 	.4byte 0 @ +0x24
 	.4byte gDummySpriteAffineAnimTable @ +0x28
-	.4byte sub_0814334C @ +0x2C
+	.4byte SpriteCB_WheelIcon @ +0x2C
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x000B0000 @ +0x30
 	.4byte gRouletteData_08596F38 + 0x78 @ +0x34
 	.4byte gRouletteData_08596FD0 + 0x44 @ +0x38
 	.4byte 0 @ +0x3C
 	.4byte gDummySpriteAffineAnimTable @ +0x40
-	.4byte sub_0814334C @ +0x44
+	.4byte SpriteCB_WheelIcon @ +0x44
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x000C0000 @ +0x48
 	.4byte gRouletteData_08596F38 + 0x78 @ +0x4C
 	.4byte gRouletteData_08596FD0 + 0x48 @ +0x50
 	.4byte 0 @ +0x54
 	.4byte gDummySpriteAffineAnimTable @ +0x58
-	.4byte sub_0814334C @ +0x5C
+	.4byte SpriteCB_WheelIcon @ +0x5C
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00090000 @ +0x60
 	.4byte gRouletteData_08596F38 + 0x78 @ +0x64
 	.4byte gRouletteData_08596FD0 + 0x4C @ +0x68
 	.4byte 0 @ +0x6C
 	.4byte gDummySpriteAffineAnimTable @ +0x70
-	.4byte sub_0814334C @ +0x74
+	.4byte SpriteCB_WheelIcon @ +0x74
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x000A0000 @ +0x78
 	.4byte gRouletteData_08596F38 + 0x78 @ +0x7C
 	.4byte gRouletteData_08596FD0 + 0x50 @ +0x80
 	.4byte 0 @ +0x84
 	.4byte gDummySpriteAffineAnimTable @ +0x88
-	.4byte sub_0814334C @ +0x8C
+	.4byte SpriteCB_WheelIcon @ +0x8C
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x000B0000 @ +0x90
 	.4byte gRouletteData_08596F38 + 0x78 @ +0x94
 	.4byte gRouletteData_08596FD0 + 0x54 @ +0x98
 	.4byte 0 @ +0x9C
 	.4byte gDummySpriteAffineAnimTable @ +0xA0
-	.4byte sub_0814334C @ +0xA4
+	.4byte SpriteCB_WheelIcon @ +0xA4
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x000C0000 @ +0xA8
 	.4byte gRouletteData_08596F38 + 0x78 @ +0xAC
 	.4byte gRouletteData_08596FD0 + 0x58 @ +0xB0
 	.4byte 0 @ +0xB4
 	.4byte gDummySpriteAffineAnimTable @ +0xB8
-	.4byte sub_0814334C @ +0xBC
+	.4byte SpriteCB_WheelIcon @ +0xBC
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00090000 @ +0xC0
 	.4byte gRouletteData_08596F38 + 0x78 @ +0xC4
 	.4byte gRouletteData_08596FD0 + 0x5C @ +0xC8
 	.4byte 0 @ +0xCC
 	.4byte gDummySpriteAffineAnimTable @ +0xD0
-	.4byte sub_0814334C @ +0xD4
+	.4byte SpriteCB_WheelIcon @ +0xD4
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x000A0000 @ +0xD8
 	.4byte gRouletteData_08596F38 + 0x78 @ +0xDC
 	.4byte gRouletteData_08596FD0 + 0x60 @ +0xE0
 	.4byte 0 @ +0xE4
 	.4byte gDummySpriteAffineAnimTable @ +0xE8
-	.4byte sub_0814334C @ +0xEC
+	.4byte SpriteCB_WheelIcon @ +0xEC
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x000B0000 @ +0xF0
 	.4byte gRouletteData_08596F38 + 0x78 @ +0xF4
 	.4byte gRouletteData_08596FD0 + 0x64 @ +0xF8
 	.4byte 0 @ +0xFC
 	.4byte gDummySpriteAffineAnimTable @ +0x100
-	.4byte sub_0814334C @ +0x104
+	.4byte SpriteCB_WheelIcon @ +0x104
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x000C0000 @ +0x108
 	.4byte gRouletteData_08596F38 + 0x78 @ +0x10C
 	.4byte gRouletteData_08596FD0 + 0x68 @ +0x110
 	.4byte 0 @ +0x114
 	.4byte gDummySpriteAffineAnimTable @ +0x118
-	.4byte sub_0814334C @ +0x11C
+	.4byte SpriteCB_WheelIcon @ +0x11C
 	@ ANALYSIS: U32_TABLE size=0x20 entries=8
 	.4byte 0xC0004000 @ +0x120
 	.4byte 0x00000400 @ +0x124
@@ -627,7 +627,7 @@ sSpriteTemplate_085973B0: @ 0x085973B0
 gRouletteData_085973C8: @ 0x085973C8
 	@ analyzed canonical ROM range 0x085973C8-0x085973DF
 sSpriteTemplate_085973C8: @ 0x085973C8
-	rodata_sprite_template 0x0009, 0x0005, 0x085972F4, 0x08597378, 0, gDummySpriteAffineAnimTable, sub_081439D8
+	rodata_sprite_template 0x0009, 0x0005, 0x085972F4, 0x08597378, 0, gDummySpriteAffineAnimTable, SpriteCB_GridSquare
 	@ pret/pokeemerald-jp direct xref for 0x085973E0: roulette.s: sub_081433E0
 	.globl gRouletteData_085973E0
 gRouletteData_085973E0: @ 0x085973E0
@@ -648,7 +648,7 @@ gRouletteData_085973F8: @ 0x085973F8
 	.4byte SpriteCallbackDummy @ +0x14
 	.4byte 0x40000000 @ +0x18
 	.4byte 0x00000800 @ +0x1C
-	@ pret/pokeemerald-jp direct xref for 0x08597418: roulette.s: sub_08142CD8
+	@ pret/pokeemerald-jp direct xref for 0x08597418: roulette.s: LoadOrFreeMiscSpritePalettesAndSheets
 	.globl gRouletteData_08597418
 gRouletteData_08597418: @ 0x08597418
 	@ analyzed canonical ROM range 0x08597418-0x085974DB
@@ -667,7 +667,7 @@ gRouletteData_08597418: @ 0x08597418
 	.2byte 0x7420, 0x0859, 0x7434, 0x0859, 0x7448, 0x0859, 0x745C, 0x0859
 	.2byte 0x74A4, 0x0859, 0x7470, 0x0859, 0x7488, 0x0859, 0x7488, 0x0859
 	.2byte 0x749C, 0x0859
-	@ pret/pokeemerald-jp direct xref for 0x085974DC: roulette.s: sub_08143048, sub_08143A94
+	@ pret/pokeemerald-jp direct xref for 0x085974DC: roulette.s: CreateGridBallSprites, CreateWheelBallSprites
 	.globl gRouletteData_085974DC
 gRouletteData_085974DC: @ 0x085974DC
 	@ analyzed canonical ROM range 0x085974DC-0x085974FB
@@ -682,7 +682,7 @@ gRouletteData_085974DC: @ 0x085974DC
 	@ ANALYSIS: U32_TABLE size=0x8 entries=2
 	.4byte 0xC0000351 @ +0x18
 	.4byte 0x00000800 @ +0x1C
-	@ pret/pokeemerald-jp direct xref for 0x085974FC: roulette.s: sub_081439E8
+	@ pret/pokeemerald-jp direct xref for 0x085974FC: roulette.s: CreateWheelCenterSprite
 	.globl gRouletteData_085974FC
 gRouletteData_085974FC: @ 0x085974FC
 	@ struct CompressedSpriteSheet for the roulette wheel center.
@@ -691,7 +691,7 @@ gRouletteWheelCenterSpriteSheet:
 	.4byte gRouletteCenter_Gfx @ data
 	.2byte 0x0800 @ uncompressed size
 	.2byte 0x0006 @ tag
-	@ pret/pokeemerald-jp direct xref for 0x08597504: roulette.s: sub_081439E8
+	@ pret/pokeemerald-jp direct xref for 0x08597504: roulette.s: CreateWheelCenterSprite
 	.globl gRouletteData_08597504
 gRouletteData_08597504: @ 0x08597504
 	@ analyzed canonical ROM range 0x08597504-0x0859752B
@@ -707,7 +707,7 @@ gRouletteWheelCenterSpriteTemplate:
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x08597514 size=0x4 source=v54_multi_pointer
 	.4byte gDummySpriteAffineAnimTable
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x08597518 size=0x4 source=v54_multi_pointer
-	.4byte sub_08143A68
+	.4byte SpriteCB_WheelCenter
 	@ OamData for the two unstick helper Pokémon sprites.
 	.globl gRouletteShroomishOam
 gRouletteShroomishOam:
@@ -715,7 +715,7 @@ gRouletteShroomishOam:
 	.globl gRouletteTaillowOam
 gRouletteTaillowOam:
 	.2byte 0x0000, 0x8000, 0x0800, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x0859752C: roulette.s: sub_08142CD8
+	@ pret/pokeemerald-jp direct xref for 0x0859752C: roulette.s: LoadOrFreeMiscSpritePalettesAndSheets
 	.globl gRouletteData_0859752C
 gRouletteData_0859752C: @ 0x0859752C
 	@ analyzed canonical ROM range 0x0859752C-0x085975AB
@@ -744,7 +744,7 @@ gRouletteData_085975C4: @ 0x085975C4
 	.byte 0x0D, 0x00, 0x07, 0x00, 0x24, 0x75, 0x59, 0x08, 0x94, 0x75, 0x59, 0x08, 0x00, 0x00, 0x00, 0x00
 	.byte 0x10, 0xF3, 0x2B, 0x08, 0x61, 0x53, 0x14, 0x08, 0x00, 0x00, 0x00, 0x40, 0x00, 0x08, 0x00, 0x00
 	.byte 0x00, 0x40, 0x00, 0x80, 0x00, 0x08, 0x00, 0x00, 0x00, 0x41, 0x00, 0x80, 0x00, 0x08, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085975F4: roulette.s: sub_08142CD8
+	@ pret/pokeemerald-jp direct xref for 0x085975F4: roulette.s: LoadOrFreeMiscSpritePalettesAndSheets
 	.globl gRouletteData_085975F4
 gRouletteData_085975F4: @ 0x085975F4
 	@ analyzed canonical ROM range 0x085975F4-0x0859766F
@@ -783,7 +783,7 @@ gRouletteData_085976A0: @ 0x085976A0
 	@ analyzed canonical ROM range 0x085976A0-0x085976B7
 sSpriteTemplate_085976A0: @ 0x085976A0
 	rodata_sprite_template 0x000E, 0x0001, 0x085975EC, 0x0859766C, 0, 0x08597640, sub_08145360
-	@ pret/pokeemerald-jp direct xref for 0x085976B8: roulette.s: sub_081436E0
+	@ pret/pokeemerald-jp direct xref for 0x085976B8: roulette.s: GetMultiplierAnimId
 	.globl gRouletteData_085976B8
 gRouletteData_085976B8: @ 0x085976B8
 	@ analyzed canonical ROM range 0x085976B8-0x085976BD

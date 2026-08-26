@@ -13923,8 +13923,8 @@ _0804CB30:
 _0804CB3C: .4byte 0x02023EB8
 	thumb_func_end atk4F_jumpifcantswitch
 
-	thumb_func_start sub_0804CB40
-sub_0804CB40: @ 0x0804CB40
+	thumb_func_start ChooseMonToSendOut
+ChooseMonToSendOut: @ 0x0804CB40
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r2, r0, #0
@@ -13979,7 +13979,7 @@ _0804CBA8: .4byte 0x02023D08
 _0804CBAC: .4byte 0x02024140
 _0804CBB0: .4byte 0x02023D12
 _0804CBB4: .4byte 0x082FACB4
-	thumb_func_end sub_0804CB40
+	thumb_func_end ChooseMonToSendOut
 
 	thumb_func_start atk50_openpartyscreen
 atk50_openpartyscreen: @ 0x0804CBB8
@@ -14090,7 +14090,7 @@ _0804CC84:
 	cmp r0, #0
 	blt _0804CCC8
 	movs r0, #6
-	bl sub_0804CB40
+	bl ChooseMonToSendOut
 	ldrb r1, [r4]
 	lsls r0, r1, #2
 	adds r0, r0, r1
@@ -14189,7 +14189,7 @@ _0804CD50:
 	ldr r0, [r0]
 	adds r0, #0x5e
 	ldrb r0, [r0]
-	bl sub_0804CB40
+	bl ChooseMonToSendOut
 	ldrb r1, [r4]
 	lsls r0, r1, #2
 	adds r0, r0, r1
@@ -14274,7 +14274,7 @@ _0804CE08:
 	ldr r0, [r0]
 	adds r0, #0x5c
 	ldrb r0, [r0]
-	bl sub_0804CB40
+	bl ChooseMonToSendOut
 	ldrb r1, [r4]
 	lsls r0, r1, #2
 	adds r0, r0, r1
@@ -14358,7 +14358,7 @@ _0804CEC0:
 	ldr r0, [r0]
 	adds r0, #0x5f
 	ldrb r0, [r0]
-	bl sub_0804CB40
+	bl ChooseMonToSendOut
 	ldrb r1, [r4]
 	lsls r0, r1, #2
 	adds r0, r0, r1
@@ -14445,7 +14445,7 @@ _0804CF7C:
 	ldr r0, [r0]
 	adds r0, #0x5d
 	ldrb r0, [r0]
-	bl sub_0804CB40
+	bl ChooseMonToSendOut
 	ldrb r1, [r4]
 	lsls r0, r1, #2
 	adds r0, r0, r1
@@ -14647,7 +14647,7 @@ _0804D128:
 	ldr r0, [r0]
 	adds r0, #0x5c
 	ldrb r0, [r0]
-	bl sub_0804CB40
+	bl ChooseMonToSendOut
 	ldrb r1, [r6]
 	lsls r0, r1, #2
 	adds r0, r0, r1
@@ -14726,7 +14726,7 @@ _0804D1D8:
 	ldr r0, [r0]
 	adds r0, #0x5d
 	ldrb r0, [r0]
-	bl sub_0804CB40
+	bl ChooseMonToSendOut
 	ldrb r1, [r5]
 	lsls r0, r1, #2
 	adds r0, r0, r1
@@ -15349,7 +15349,7 @@ atk52_switchineffects: @ 0x0804D6DC
 	ldr r4, _0804D818
 	strb r0, [r4]
 	ldrb r0, [r4]
-	bl sub_0803F6B0
+	bl UpdateSentPokesToOpponentValue
 	ldr r1, _0804D81C
 	mov r8, r1
 	ldr r1, _0804D820
@@ -16227,7 +16227,7 @@ _0804DE22:
 	beq _0804DE2E
 	b _0804DFE8
 _0804DE2E:
-	bl sub_081C14C8
+	bl GetMoveSlotToReplace
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	cmp r5, #4
@@ -17888,7 +17888,7 @@ _0804EB80:
 	bl SetBgAttribute
 	movs r0, #2
 	bl ShowBg
-	bl sub_0804ED94
+	bl InitLevelUpBanner
 	ldr r1, _0804EBA8
 	movs r0, #2
 	strb r0, [r1, #0x1e]
@@ -17897,7 +17897,7 @@ _0804EB80:
 _0804EBA4: .4byte 0x02022AD2
 _0804EBA8: .4byte 0x02024118
 _0804EBAC:
-	bl sub_0804EDE4
+	bl SlideInLevelUpBanner
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0804EBB8
@@ -18119,8 +18119,8 @@ _0804ED8C: .4byte 0x02024140
 _0804ED90: .4byte 0x02024190
 	thumb_func_end DrawLevelUpWindow2
 
-	thumb_func_start sub_0804ED94
-sub_0804ED94: @ 0x0804ED94
+	thumb_func_start InitLevelUpBanner
+InitLevelUpBanner: @ 0x0804ED94
 	push {lr}
 	ldr r1, _0804EDD4
 	movs r0, #0
@@ -18152,10 +18152,10 @@ _0804EDD4: .4byte 0x02022AD2
 _0804EDD8: .4byte 0x02022AD0
 _0804EDDC: .4byte gBattleScriptCommandsData_082ECC4C
 _0804EDE0: .4byte gBattleScriptCommandsData_082ECC6C
-	thumb_func_end sub_0804ED94
+	thumb_func_end InitLevelUpBanner
 
-	thumb_func_start sub_0804EDE4
-sub_0804EDE4: @ 0x0804EDE4
+	thumb_func_start SlideInLevelUpBanner
+SlideInLevelUpBanner: @ 0x0804EDE4
 	push {r4, r5, lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -18201,7 +18201,7 @@ _0804EE2E:
 	bx r1
 	.align 2, 0
 _0804EE34: .4byte 0x01FF0000
-	thumb_func_end sub_0804EDE4
+	thumb_func_end SlideInLevelUpBanner
 
 	thumb_func_start PutLevelAndGenderOnLvlUpBox
 PutLevelAndGenderOnLvlUpBox: @ 0x0804EE38
@@ -22459,13 +22459,13 @@ _08050FD0:
 	lsrs r4, r4, #0x18
 	adds r1, r4, #0
 	movs r2, #0
-	bl sub_081B8B20
+	bl SwitchPartyOrderLinkMulti
 	ldrb r1, [r5]
 	movs r0, #2
 	eors r0, r1
 	adds r1, r4, #0
 	movs r2, #1
-	bl sub_081B8B20
+	bl SwitchPartyOrderLinkMulti
 _08050FEE:
 	ldr r0, _08051014
 	ldr r0, [r0]
@@ -32930,7 +32930,7 @@ atkF0_givecaughtmon: @ 0x080562B8
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080563A2
-	bl sub_0813B254
+	bl ShouldShowBoxWasFullMessage
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	cmp r1, #0
@@ -33263,7 +33263,7 @@ _080565CC: .4byte 0x03005B60
 _080565D0: .4byte 0x02023FD6
 _080565D4: .4byte 0x080386DD
 _080565D8:
-	bl sub_08035528
+	bl InitBattleBgsVideo
 	bl LoadBattleTextboxAndBackground
 	ldr r1, _080565EC
 	movs r2, #0x80

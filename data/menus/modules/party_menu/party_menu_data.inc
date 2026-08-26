@@ -251,7 +251,7 @@ sPointerTable_085E14C0:
 	.4byte 0x02001002 @ +0x124
 	.4byte 0x05020011 @ +0x128
 	.4byte 0x00000212 @ +0x12C
-	@ pret/pokeemerald-jp direct xref for 0x085E15F0: party_menu.s: sub_081B3054
+	@ pret/pokeemerald-jp direct xref for 0x085E15F0: party_menu.s: SetPartyMonSelectionActions
 	.globl gPartyMenuData_085E15F0
 gPartyMenuData_085E15F0: @ 0x085E15F0
 	@ analyzed canonical ROM range 0x085E15F0-0x085E1627
@@ -271,7 +271,7 @@ gPartyMenuData_085E15F0: @ 0x085E15F0
 	.4byte gPartyMenuData_085E14C0 + 0x125
 	.4byte gPartyMenuData_085E14C0 + 0x128
 	.4byte gPartyMenuData_085E14C0 + 0x12B
-	@ pret/pokeemerald-jp direct xref for 0x085E1628: party_menu.s: sub_081B3054
+	@ pret/pokeemerald-jp direct xref for 0x085E1628: party_menu.s: SetPartyMonSelectionActions
 	.globl gPartyMenuData_085E1628
 gPartyMenuData_085E1628: @ 0x085E1628
 	@ analyzed canonical ROM range 0x085E1628-0x085E1635
@@ -347,7 +347,7 @@ gPartyMenuData_085E1770: @ 0x085E1770
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0x28, 0x17, 0x5E, 0x08, 0x50, 0xD7, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085E1778: party_menu.s: party_menu_held_item_object, party_menu_link_mon_held_item_object, sub_081B5A90
+	@ pret/pokeemerald-jp direct xref for 0x085E1778: party_menu.s: party_menu_held_item_object, party_menu_link_mon_held_item_object, CreateHeldItemSpriteForTrade
 	.globl gPartyMenuData_085E1778
 gPartyMenuData_085E1778: @ 0x085E1778
 	@ analyzed canonical ROM range 0x085E1778-0x085E17AF
@@ -377,7 +377,7 @@ gPartyMenuData_085E17B8: @ 0x085E17B8
 	@ ANALYSIS: COMPRESSED_SPRITE_PALETTE_META size=0x4 addr=0x085E17BC parent=gPartyMenuData_085E17B8 tag=0x4B0 padding=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085E17BC size=0x4
 	.2byte 0x4B0, 0 @ tag, padding
-	@ pret/pokeemerald-jp direct xref for 0x085E17C0: party_menu.s: party_menu_link_mon_pokeball_object, party_menu_pokeball_object, sub_081B5BD4
+	@ pret/pokeemerald-jp direct xref for 0x085E17C0: party_menu.s: party_menu_link_mon_pokeball_object, party_menu_pokeball_object, CreatePokeballButtonSprite
 	.globl gPartyMenuData_085E17C0
 gPartyMenuData_085E17C0: @ 0x085E17C0
 	@ analyzed canonical ROM range 0x085E17C0-0x085E1827
@@ -400,7 +400,7 @@ gPartyMenuData_085E1828: @ 0x085E1828
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085E182C parent=gPartyMenuData_085E1828 sheetSize=0x300 tag=0x4B1
 	@ ANALYSIS: SOURCE_RANGE addr=0x085E182C size=0x4
 	.2byte 0x300, 0x4B1 @ size, tag
-	@ pret/pokeemerald-jp direct xref for 0x085E1830: party_menu.s: sub_081B5C14
+	@ pret/pokeemerald-jp direct xref for 0x085E1830: party_menu.s: CreateSmallPokeballButtonSprite
 	.globl gPartyMenuData_085E1830
 gPartyMenuData_085E1830: @ 0x085E1830
 	@ analyzed canonical ROM range 0x085E1830-0x085E18AF

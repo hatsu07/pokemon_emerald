@@ -9,8 +9,8 @@ DummiedOutFunction: @ 0x08071D14
 	bx lr
 	thumb_func_end DummiedOutFunction
 
-	thumb_func_start sub_08071D18
-sub_08071D18: @ 0x08071D18
+	thumb_func_start Debug_DrawNumber
+Debug_DrawNumber: @ 0x08071D18
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -231,10 +231,10 @@ _08071EA6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08071D18
+	thumb_func_end Debug_DrawNumber
 
-	thumb_func_start sub_08071EB8
-sub_08071EB8: @ 0x08071EB8
+	thumb_func_start Debug_DrawNumberPair
+Debug_DrawNumberPair: @ 0x08071EB8
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -247,19 +247,19 @@ sub_08071EB8: @ 0x08071EB8
 	asrs r0, r0, #0x10
 	adds r1, r5, #0
 	movs r2, #0
-	bl sub_08071D18
+	bl Debug_DrawNumber
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	adds r5, #0xa
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #1
-	bl sub_08071D18
+	bl Debug_DrawNumber
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08071EB8
+	thumb_func_end Debug_DrawNumberPair
 
 	thumb_func_start CreateBattlerHealthboxSprites
 CreateBattlerHealthboxSprites: @ 0x08071EEC
@@ -3292,8 +3292,8 @@ _080736FC: .4byte 0x03005B60
 _08073700: .4byte 0x08073895
 	thumb_func_end Task_HidePartyStatusSummary
 
-	thumb_func_start sub_08073704
-sub_08073704: @ 0x08073704
+	thumb_func_start Task_HidePartyStatusSummary_BattleStart_1
+Task_HidePartyStatusSummary_BattleStart_1: @ 0x08073704
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3339,10 +3339,10 @@ _08073750:
 	.align 2, 0
 _08073758: .4byte 0x03005B60
 _0807375C: .4byte 0x08073761
-	thumb_func_end sub_08073704
+	thumb_func_end Task_HidePartyStatusSummary_BattleStart_1
 
-	thumb_func_start sub_08073760
-sub_08073760: @ 0x08073760
+	thumb_func_start Task_HidePartyStatusSummary_BattleStart_2
+Task_HidePartyStatusSummary_BattleStart_2: @ 0x08073760
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -3490,10 +3490,10 @@ _08073886:
 	bx r0
 	.align 2, 0
 _08073890: .4byte 0x02024174
-	thumb_func_end sub_08073760
+	thumb_func_end Task_HidePartyStatusSummary_BattleStart_2
 
-	thumb_func_start sub_08073894
-sub_08073894: @ 0x08073894
+	thumb_func_start Task_HidePartyStatusSummary_DuringBattle
+Task_HidePartyStatusSummary_DuringBattle: @ 0x08073894
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -3603,7 +3603,7 @@ _08073966:
 	bx r0
 	.align 2, 0
 _08073970: .4byte 0x02024174
-	thumb_func_end sub_08073894
+	thumb_func_end Task_HidePartyStatusSummary_DuringBattle
 
 	thumb_func_start SpriteCB_StatusSummaryBar
 SpriteCB_StatusSummaryBar: @ 0x08073974
@@ -3622,8 +3622,8 @@ _08073988:
 	bx r0
 	thumb_func_end SpriteCB_StatusSummaryBar
 
-	thumb_func_start sub_0807398C
-sub_0807398C: @ 0x0807398C
+	thumb_func_start SpriteCB_StatusSummaryBar_Exit
+SpriteCB_StatusSummaryBar_Exit: @ 0x0807398C
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x30]
@@ -3652,7 +3652,7 @@ _080739B2:
 	strh r0, [r2, #0x30]
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0807398C
+	thumb_func_end SpriteCB_StatusSummaryBar_Exit
 
 	thumb_func_start SpriteCB_StatusSummaryBallsOnBattleStart
 SpriteCB_StatusSummaryBallsOnBattleStart: @ 0x080739C0
@@ -3736,8 +3736,8 @@ _08073A4A:
 _08073A50: .4byte 0x08007141
 	thumb_func_end SpriteCB_StatusSummaryBallsOnBattleStart
 
-	thumb_func_start sub_08073A54
-sub_08073A54: @ 0x08073A54
+	thumb_func_start SpriteCB_StatusSummaryBalls_Exit
+SpriteCB_StatusSummaryBalls_Exit: @ 0x08073A54
 	push {r4, lr}
 	adds r3, r0, #0
 	ldrh r1, [r3, #0x30]
@@ -3797,7 +3797,7 @@ _08073AB8:
 	bx r0
 	.align 2, 0
 _08073AC0: .4byte 0x08007141
-	thumb_func_end sub_08073A54
+	thumb_func_end SpriteCB_StatusSummaryBalls_Exit
 
 	thumb_func_start SpriteCB_StatusSummaryBallsOnSwitchout
 SpriteCB_StatusSummaryBallsOnSwitchout: @ 0x08073AC4
@@ -5805,8 +5805,8 @@ _08074AAE:
 	.align 2, 0
 	thumb_func_end CalcBarFilledPixels
 
-	thumb_func_start sub_08074AB8
-sub_08074AB8: @ 0x08074AB8
+	thumb_func_start Debug_TestHealthBar
+Debug_TestHealthBar: @ 0x08074AB8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5829,7 +5829,7 @@ sub_08074AB8: @ 0x08074AB8
 	adds r0, r5, #0
 	adds r1, r6, #0
 	adds r2, r4, #0
-	bl sub_08074B18
+	bl Debug_TestHealthBar_Helper
 	ldr r0, [r5]
 	cmp r0, #0x2f
 	bgt _08074AF8
@@ -5854,10 +5854,10 @@ _08074AFA:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08074AB8
+	thumb_func_end Debug_TestHealthBar
 
-	thumb_func_start sub_08074B18
-sub_08074B18: @ 0x08074B18
+	thumb_func_start Debug_TestHealthBar_Helper
+Debug_TestHealthBar_Helper: @ 0x08074B18
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5905,7 +5905,7 @@ _08074B44:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08074B18
+	thumb_func_end Debug_TestHealthBar_Helper
 
 	thumb_func_start GetScaledExpFraction
 GetScaledExpFraction: @ 0x08074B78

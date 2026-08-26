@@ -15,7 +15,7 @@ sText_ID:
 	.string "{ID}{EOS}"
 	.byte 0 @ alignment
 
-	@ asm/union_room.s:5239 sub_08014A50
+	@ asm/union_room.s:5239 Task_CardOrNewsWithFriend
 	.globl gText_Rom_2C064C
 gText_Rom_2C064C: @ 0x082C064C
 	.string "もういちど　さいしょから\nてつづきを　やりなおして　ください{EOS}"
@@ -400,7 +400,7 @@ sPlayerDisconnectedTexts: @ 0x082C0A84
 	.4byte 0 @ RFU_STATUS_LEAVE_GROUP_NOTICE
 	.4byte sText_StoppedBeingMember @ RFU_STATUS_LEAVE_GROUP
 
-	@ asm/union_room.s:5578 sub_08014DFC
+	@ asm/union_room.s:5578 Task_CardOrNewsOverWireless
 sText_WirelessLinkEstablished:
 	.string "ジョイスポットとの　せつぞくに\nせいこう　しました！{EOS}"
 	.if (. - sText_WirelessLinkEstablished) > 0x1b
@@ -1080,7 +1080,7 @@ sText_BButtonCancel_Copy_Text: @ 0x082C19C6
 	.error "sText_BButtonCancel_Copy_Text must retain its original byte length"
 	.endif
 
-	@ asm/union_room.s:4950 sub_08014A50
+	@ asm/union_room.s:4950 Task_CardOrNewsWithFriend
 .Lbatch81_text_start_gText_Rom_2C19CC: @ 0x082C19CC
 sText_ChooseTrainer:
 	.string "ともだちを　えらんでください{EOS}"
@@ -1167,7 +1167,7 @@ sChooseTrainerTexts:
 	.4byte sText_ChooseLeaderBattleTowerLv50 @ LINK_GROUP_BATTLE_TOWER
 	.4byte sText_ChooseLeaderBattleTowerOpenLv @ LINK_GROUP_BATTLE_TOWER_OPEN
 
-	@ asm/union_room.s:5364 sub_08014DFC
+	@ asm/union_room.s:5364 Task_CardOrNewsOverWireless
 	@ Preserve exact byte length: semantic suffix text pointer.
 .Lbatch81_text_start_gText_Rom_2C1C3C: @ 0x082C1C3C
 sText_SearchingForWirelessSystemWait:
@@ -1204,7 +1204,7 @@ sText_PlayerHasBeenAskedToRegisterYouPleaseWait:
 	.endif
 	.space 0x2, 0x00
 
-	@ asm/union_room.s:5523 sub_08014DFC
+	@ asm/union_room.s:5523 Task_CardOrNewsOverWireless
 .Lbatch81_text_start_gText_Rom_2C1CB8: @ 0x082C1CB8
 sText_AwaitingResponseFromWirelessSystem:
 	.string "ジョイスポットからの\nへんじを　まっています{EOS}"
@@ -1763,7 +1763,7 @@ sUnionRoomGroupsMenuItems: @ 0x082C208C
 sListMenuTemplate_UnionRoomGroups:
 	.4byte sUnionRoomGroupsMenuItems @ items
 	.4byte ListMenuDefaultCursorMoveFunc @ ListMenuDefaultCursorMoveFunc + 1 @ moveCursorFunc
-	.4byte sub_080138FC @ ListMenuItemPrintFunc_UnionRoomGroups + 1 @ itemPrintFunc
+	.4byte ListMenuItemPrintFunc_UnionRoomGroups @ ListMenuItemPrintFunc_UnionRoomGroups + 1 @ itemPrintFunc
 	.2byte 16 @ totalItems
 	.2byte 5 @ maxShowed
 	.byte 0x00, 0x00, 0x08, 0x01, 0x21, 0x31, 0x40, 0x01 @ packed window/cursor/font fields

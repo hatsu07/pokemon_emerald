@@ -813,8 +813,8 @@ _080D5034: .4byte 0x03005B60
 _080D5038: .4byte 0x080D503D
 	thumb_func_end AnimTask_TranslateMonElliptical
 
-	thumb_func_start sub_080D503C
-sub_080D503C: @ 0x080D503C
+	thumb_func_start AnimTask_TranslateMonElliptical_Step
+AnimTask_TranslateMonElliptical_Step: @ 0x080D503C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -873,7 +873,7 @@ _080D50A6:
 	.align 2, 0
 _080D50AC: .4byte 0x03005B60
 _080D50B0: .4byte 0x020205AC
-	thumb_func_end sub_080D503C
+	thumb_func_end AnimTask_TranslateMonElliptical_Step
 
 	thumb_func_start AnimTask_TranslateMonEllipticalRespectSide
 AnimTask_TranslateMonEllipticalRespectSide: @ 0x080D50B4
@@ -1275,8 +1275,8 @@ _080D53C4: .4byte 0x080A34C5
 _080D53C8: .4byte 0x080A5F49
 	thumb_func_end SlideMonToOffset
 
-	thumb_func_start sub_080D53CC
-sub_080D53CC: @ 0x080D53CC
+	thumb_func_start SlideMonToOffsetAndBack
+SlideMonToOffsetAndBack: @ 0x080D53CC
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r2, r6, #0
@@ -1378,10 +1378,10 @@ _080D5490:
 	.align 2, 0
 _080D549C: .4byte 0x080D54A5
 _080D54A0: .4byte 0x080A5F49
-	thumb_func_end sub_080D53CC
+	thumb_func_end SlideMonToOffsetAndBack
 
-	thumb_func_start sub_080D54A4
-sub_080D54A4: @ 0x080D54A4
+	thumb_func_start SlideMonToOffsetAndBack_End
+SlideMonToOffsetAndBack_End: @ 0x080D54A4
 	push {r4, lr}
 	ldr r4, _080D54D0
 	movs r1, #0x38
@@ -1405,7 +1405,7 @@ sub_080D54A4: @ 0x080D54A4
 	bx r0
 	.align 2, 0
 _080D54D0: .4byte 0x020205AC
-	thumb_func_end sub_080D54A4
+	thumb_func_end SlideMonToOffsetAndBack_End
 
 	thumb_func_start AnimTask_WindUpLunge
 AnimTask_WindUpLunge: @ 0x080D54D4
@@ -1584,8 +1584,8 @@ _080D5628:
 _080D5630: .4byte 0x020205AC
 	thumb_func_end AnimTask_WindUpLungePart2
 
-	thumb_func_start sub_080D5634
-sub_080D5634: @ 0x080D5634
+	thumb_func_start AnimTask_SlideOffScreen
+AnimTask_SlideOffScreen: @ 0x080D5634
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -1677,10 +1677,10 @@ _080D56DC:
 _080D56E4: .4byte 0x020380BE
 _080D56E8: .4byte 0x03005B60
 _080D56EC: .4byte 0x080D56F1
-	thumb_func_end sub_080D5634
+	thumb_func_end AnimTask_SlideOffScreen
 
-	thumb_func_start sub_080D56F0
-sub_080D56F0: @ 0x080D56F0
+	thumb_func_start AnimTask_SlideOffScreen_Step
+AnimTask_SlideOffScreen_Step: @ 0x080D56F0
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1718,7 +1718,7 @@ _080D572E:
 	.align 2, 0
 _080D5734: .4byte 0x03005B60
 _080D5738: .4byte 0x020205AC
-	thumb_func_end sub_080D56F0
+	thumb_func_end AnimTask_SlideOffScreen_Step
 
 	thumb_func_start AnimTask_SwayMon
 AnimTask_SwayMon: @ 0x080D573C

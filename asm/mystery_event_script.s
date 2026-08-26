@@ -97,8 +97,8 @@ _081537A6:
 	bx r1
 	thumb_func_end RunMysteryEventScriptCommand
 
-	thumb_func_start sub_081537AC
-sub_081537AC: @ 0x081537AC
+	thumb_func_start InitMysteryEventScriptContext
+InitMysteryEventScriptContext: @ 0x081537AC
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, _081537BC
@@ -107,10 +107,10 @@ sub_081537AC: @ 0x081537AC
 	bx r0
 	.align 2, 0
 _081537BC: .4byte 0x0203B88C
-	thumb_func_end sub_081537AC
+	thumb_func_end InitMysteryEventScriptContext
 
-	thumb_func_start sub_081537C0
-sub_081537C0: @ 0x081537C0
+	thumb_func_start RunMysteryEventScriptContextCommand
+RunMysteryEventScriptContextCommand: @ 0x081537C0
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _081537D8
@@ -123,7 +123,7 @@ sub_081537C0: @ 0x081537C0
 	bx r1
 	.align 2, 0
 _081537D8: .4byte 0x0203B88C
-	thumb_func_end sub_081537C0
+	thumb_func_end RunMysteryEventScriptContextCommand
 
 	thumb_func_start RunMysteryEventScript
 RunMysteryEventScript: @ 0x081537DC
@@ -643,7 +643,7 @@ MEScrCmd_addrareword: @ 0x08153BAC
 	ldrb r0, [r1]
 	adds r1, #1
 	str r1, [r4, #8]
-	bl sub_0811F4A0
+	bl UnlockTrendySaying
 	ldr r0, _08153BD0
 	ldr r1, _08153BD4
 	bl StringExpandPlaceholders

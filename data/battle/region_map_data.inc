@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x0857B30C: region_map.s: sub_08122DBC
+	@ pret/pokeemerald-jp direct xref for 0x0857B30C: region_map.s: LoadRegionMapGfx
 	.globl gRegionMapData_0857B30C
 gRegionMapData_0857B30C: @ 0x0857B30C
 	@ analyzed canonical ROM range 0x0857B30C-0x0857B34B

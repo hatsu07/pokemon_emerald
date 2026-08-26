@@ -4860,7 +4860,7 @@ NewGameBirchSpeech_ShowGenderMenu: @ 0x08031AB4
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	movs r0, #1
 	bl PutWindowTilemap
 	movs r0, #1

@@ -3269,8 +3269,8 @@ _081395CA:
 	.align 2, 0
 	thumb_func_end IsPokerusInParty
 
-	thumb_func_start sub_081395D0
-sub_081395D0: @ 0x081395D0
+	thumb_func_start ShakeCamera
+ShakeCamera: @ 0x081395D0
 	push {lr}
 	ldr r0, _08139614
 	movs r1, #9
@@ -3309,10 +3309,10 @@ _0813961C: .4byte 0x02037282
 _08139620: .4byte 0x02037284
 _08139624: .4byte 0x02037286
 _08139628: .4byte 0x02037280
-	thumb_func_end sub_081395D0
+	thumb_func_end ShakeCamera
 
-	thumb_func_start sub_0813962C
-sub_0813962C: @ 0x0813962C
+	thumb_func_start Task_ShakeCamera
+Task_ShakeCamera: @ 0x0813962C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -3351,7 +3351,7 @@ sub_0813962C: @ 0x0813962C
 	cmp r0, #0
 	bne _08139684
 	adds r0, r5, #0
-	bl sub_08139690
+	bl StopCameraShake
 	bl InstallCameraPanAheadCallback
 _08139684:
 	pop {r4, r5}
@@ -3359,10 +3359,10 @@ _08139684:
 	bx r0
 	.align 2, 0
 _0813968C: .4byte 0x03005B68
-	thumb_func_end sub_0813962C
+	thumb_func_end Task_ShakeCamera
 
-	thumb_func_start sub_08139690
-sub_08139690: @ 0x08139690
+	thumb_func_start StopCameraShake
+StopCameraShake: @ 0x08139690
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3371,7 +3371,7 @@ sub_08139690: @ 0x08139690
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08139690
+	thumb_func_end StopCameraShake
 
 	thumb_func_start FoundBlackGlasses
 FoundBlackGlasses: @ 0x081396A4
@@ -3491,11 +3491,11 @@ _08139770: .4byte 0x02037280
 _08139774: .4byte 0x02024190
 	thumb_func_end ScriptGetPartyMonSpecies
 
-	thumb_func_start nullsub_54
-nullsub_54: @ 0x08139778
+	thumb_func_start TryInitBattleTowerAwardManObjectEvent
+TryInitBattleTowerAwardManObjectEvent: @ 0x08139778
 	bx lr
 	.align 2, 0
-	thumb_func_end nullsub_54
+	thumb_func_end TryInitBattleTowerAwardManObjectEvent
 
 	thumb_func_start GetDaysUntilPacifidlogTMAvailable
 GetDaysUntilPacifidlogTMAvailable: @ 0x0813977C
@@ -3833,8 +3833,8 @@ _081399EE:
 	.align 2, 0
 	thumb_func_end InMultiBattleRoom
 
-	thumb_func_start sub_081399F4
-sub_081399F4: @ 0x081399F4
+	thumb_func_start OffsetCameraForBattle
+OffsetCameraForBattle: @ 0x081399F4
 	push {lr}
 	movs r0, #0
 	bl SetCameraPanningCallback
@@ -3843,7 +3843,7 @@ sub_081399F4: @ 0x081399F4
 	bl SetCameraPanning
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081399F4
+	thumb_func_end OffsetCameraForBattle
 
 	thumb_func_start SetDepartmentStoreFloorVar
 SetDepartmentStoreFloorVar: @ 0x08139A08
@@ -3897,8 +3897,8 @@ _08139A5A:
 _08139A64: .4byte 0x00004043
 	thumb_func_end SetDepartmentStoreFloorVar
 
-	thumb_func_start sub_08139A68
-sub_08139A68: @ 0x08139A68
+	thumb_func_start GetDeptStoreDefaultFloorChoice
+GetDeptStoreDefaultFloorChoice: @ 0x08139A68
 	push {r4, lr}
 	ldr r2, _08139A98
 	movs r0, #0
@@ -3965,7 +3965,7 @@ _08139AE2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08139A68
+	thumb_func_end GetDeptStoreDefaultFloorChoice
 
 	thumb_func_start ShakeScreenInElevator
 ShakeScreenInElevator: @ 0x08139AEC
@@ -4335,8 +4335,8 @@ _08139DB8:
 _08139DD0: .4byte gFieldSpecialsData_08592662
 	thumb_func_end MoveElevatorWindowLights
 
-	thumb_func_start sub_08139DD4
-sub_08139DD4: @ 0x08139DD4
+	thumb_func_start BufferVarsForIVRater
+BufferVarsForIVRater: @ 0x08139DD4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	ldr r6, _08139E7C
@@ -4447,7 +4447,7 @@ _08139EAA:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08139DD4
+	thumb_func_end BufferVarsForIVRater
 
 	thumb_func_start warp0_in_pokecenter
 warp0_in_pokecenter: @ 0x08139EBC
@@ -4494,8 +4494,8 @@ _08139F04:
 	.align 2, 0
 	thumb_func_end warp0_in_pokecenter
 
-	thumb_func_start sub_08139F0C
-sub_08139F0C: @ 0x08139F0C
+	thumb_func_start PlayerNotAtTrainerHillEntrance
+PlayerNotAtTrainerHillEntrance: @ 0x08139F0C
 	push {lr}
 	ldr r0, _08139F20
 	ldr r0, [r0]
@@ -4514,7 +4514,7 @@ _08139F2A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08139F0C
+	thumb_func_end PlayerNotAtTrainerHillEntrance
 
 	thumb_func_start UpdateFrontierManiac
 UpdateFrontierManiac: @ 0x08139F30
@@ -4539,8 +4539,8 @@ UpdateFrontierManiac: @ 0x08139F30
 _08139F58: .4byte 0x0000402F
 	thumb_func_end UpdateFrontierManiac
 
-	thumb_func_start sub_08139F5C
-sub_08139F5C: @ 0x08139F5C
+	thumb_func_start ShowFrontierManiacMessage
+ShowFrontierManiacMessage: @ 0x08139F5C
 	push {r4, r5, r6, r7, lr}
 	movs r4, #0
 	ldr r0, _08139F7C
@@ -4704,7 +4704,7 @@ _0813A09E:
 	.align 2, 0
 _0813A0B4: .4byte gFieldSpecialsData_08592724
 _0813A0B8: .4byte 0x085926AC
-	thumb_func_end sub_08139F5C
+	thumb_func_end ShowFrontierManiacMessage
 
 	thumb_func_start sub_0813A0BC
 sub_0813A0BC: @ 0x0813A0BC
@@ -5106,7 +5106,7 @@ _0813A3CE:
 	ldrh r0, [r5, #0x22]
 	strb r0, [r4, #0x10]
 	adds r0, r7, #0
-	bl sub_0813A69C
+	bl ScrollableMultichoice_UpdateScrollArrows
 	ldrh r1, [r5, #0x16]
 	ldrh r2, [r5, #0x18]
 	adds r0, r4, #0
@@ -5232,8 +5232,8 @@ _0813A4EC: .4byte 0x0203A834
 _0813A4F0: .4byte 0x0203A836
 	thumb_func_end sub_0813A474
 
-	thumb_func_start sub_0813A4F4
-sub_0813A4F4: @ 0x0813A4F4
+	thumb_func_start ScrollableMultichoice_ProcessInput
+ScrollableMultichoice_ProcessInput: @ 0x0813A4F4
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -5282,13 +5282,13 @@ _0813A538:
 	bne _0813A560
 _0813A554:
 	adds r0, r5, #0
-	bl sub_0813A578
+	bl CloseScrollableMultichoice
 	b _0813A56E
 	.align 2, 0
 _0813A55C: .4byte 0x02037290
 _0813A560:
 	adds r0, r5, #0
-	bl sub_0813A740
+	bl ScrollableMultichoice_RemoveScrollArrows
 	ldr r0, _0813A574
 	str r0, [r6]
 	bl EnableBothScriptContexts
@@ -5298,10 +5298,10 @@ _0813A56E:
 	bx r0
 	.align 2, 0
 _0813A574: .4byte 0x0813A609
-	thumb_func_end sub_0813A4F4
+	thumb_func_end ScrollableMultichoice_ProcessInput
 
-	thumb_func_start sub_0813A578
-sub_0813A578: @ 0x0813A578
+	thumb_func_start CloseScrollableMultichoice
+CloseScrollableMultichoice: @ 0x0813A578
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -5322,7 +5322,7 @@ sub_0813A578: @ 0x0813A578
 	ldrh r1, [r1]
 	bl sub_0813AC90
 	adds r0, r5, #0
-	bl sub_0813A740
+	bl ScrollableMultichoice_RemoveScrollArrows
 	ldrh r0, [r4, #0x24]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5361,10 +5361,10 @@ sub_0813A578: @ 0x0813A578
 	.align 2, 0
 _0813A600: .4byte 0x03005B60
 _0813A604: .4byte 0x0203A830
-	thumb_func_end sub_0813A578
+	thumb_func_end CloseScrollableMultichoice
 
-	thumb_func_start sub_0813A608
-sub_0813A608: @ 0x0813A608
+	thumb_func_start Task_ScrollableMultichoice_WaitReturnToList
+Task_ScrollableMultichoice_WaitReturnToList: @ 0x0813A608
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5389,10 +5389,10 @@ _0813A62C:
 	.align 2, 0
 _0813A630: .4byte 0x03005B60
 _0813A634: .4byte 0x0813A66D
-	thumb_func_end sub_0813A608
+	thumb_func_end Task_ScrollableMultichoice_WaitReturnToList
 
-	thumb_func_start sub_0813A638
-sub_0813A638: @ 0x0813A638
+	thumb_func_start ScrollableMultichoice_TryReturnToList
+ScrollableMultichoice_TryReturnToList: @ 0x0813A638
 	push {lr}
 	ldr r0, _0813A650
 	bl FindTaskIdByFunc
@@ -5418,17 +5418,17 @@ _0813A664:
 	bx r0
 	.align 2, 0
 _0813A668: .4byte 0x03005B60
-	thumb_func_end sub_0813A638
+	thumb_func_end ScrollableMultichoice_TryReturnToList
 
-	thumb_func_start sub_0813A66C
-sub_0813A66C: @ 0x0813A66C
+	thumb_func_start Task_ScrollableMultichoice_ReturnToList
+Task_ScrollableMultichoice_ReturnToList: @ 0x0813A66C
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	bl ScriptContext2_Enable
 	adds r0, r4, #0
-	bl sub_0813A69C
+	bl ScrollableMultichoice_UpdateScrollArrows
 	ldr r1, _0813A694
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -5442,10 +5442,10 @@ sub_0813A66C: @ 0x0813A66C
 	.align 2, 0
 _0813A694: .4byte 0x03005B60
 _0813A698: .4byte 0x0813A4F5
-	thumb_func_end sub_0813A66C
+	thumb_func_end Task_ScrollableMultichoice_ReturnToList
 
-	thumb_func_start sub_0813A69C
-sub_0813A69C: @ 0x0813A69C
+	thumb_func_start ScrollableMultichoice_UpdateScrollArrows
+ScrollableMultichoice_UpdateScrollArrows: @ 0x0813A69C
 	push {r4, r5, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -5526,10 +5526,10 @@ _0813A72C:
 _0813A734: .4byte 0x03005B60
 _0813A738: .4byte gFieldSpecialsData_08592A8C
 _0813A73C: .4byte 0x0203A834
-	thumb_func_end sub_0813A69C
+	thumb_func_end ScrollableMultichoice_UpdateScrollArrows
 
-	thumb_func_start sub_0813A740
-sub_0813A740: @ 0x0813A740
+	thumb_func_start ScrollableMultichoice_RemoveScrollArrows
+ScrollableMultichoice_RemoveScrollArrows: @ 0x0813A740
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5553,16 +5553,16 @@ _0813A766:
 	bx r0
 	.align 2, 0
 _0813A76C: .4byte 0x03005B60
-	thumb_func_end sub_0813A740
+	thumb_func_end ScrollableMultichoice_RemoveScrollArrows
 
-	thumb_func_start nullsub_55
-nullsub_55: @ 0x0813A770
+	thumb_func_start ShowGlassWorkshopMenu
+ShowGlassWorkshopMenu: @ 0x0813A770
 	bx lr
 	.align 2, 0
-	thumb_func_end nullsub_55
+	thumb_func_end ShowGlassWorkshopMenu
 
-	thumb_func_start sub_0813A774
-sub_0813A774: @ 0x0813A774
+	thumb_func_start SetBattleTowerLinkPlayerGfx
+SetBattleTowerLinkPlayerGfx: @ 0x0813A774
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	ldr r6, _0813A79C
@@ -5600,10 +5600,10 @@ _0813A7B0:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0813A774
+	thumb_func_end SetBattleTowerLinkPlayerGfx
 
-	thumb_func_start sub_0813A7C0
-sub_0813A7C0: @ 0x0813A7C0
+	thumb_func_start ShowNatureGirlMessage
+ShowNatureGirlMessage: @ 0x0813A7C0
 	push {lr}
 	ldr r1, _0813A7F0
 	ldrh r0, [r1]
@@ -5630,7 +5630,7 @@ _0813A7CE:
 _0813A7F0: .4byte 0x02037280
 _0813A7F4: .4byte 0x02024190
 _0813A7F8: .4byte gFieldSpecialsData_08592A9C
-	thumb_func_end sub_0813A7C0
+	thumb_func_end ShowNatureGirlMessage
 
 	thumb_func_start UpdateFrontierGambler
 UpdateFrontierGambler: @ 0x0813A7FC
@@ -5655,8 +5655,8 @@ UpdateFrontierGambler: @ 0x0813A7FC
 _0813A824: .4byte 0x00004030
 	thumb_func_end UpdateFrontierGambler
 
-	thumb_func_start sub_0813A828
-sub_0813A828: @ 0x0813A828
+	thumb_func_start ShowFrontierGamblerLookingMessage
+ShowFrontierGamblerLookingMessage: @ 0x0813A828
 	push {r4, lr}
 	ldr r0, _0813A850
 	bl VarGet
@@ -5678,7 +5678,7 @@ sub_0813A828: @ 0x0813A828
 _0813A850: .4byte 0x00004030
 _0813A854: .4byte gBattleFrontierLounge3TextPointerTable
 _0813A858: .4byte 0x00004031
-	thumb_func_end sub_0813A828
+	thumb_func_end ShowFrontierGamblerLookingMessage
 
 	thumb_func_start sub_0813A85C
 sub_0813A85C: @ 0x0813A85C
@@ -6404,8 +6404,8 @@ sub_0813ADF0: @ 0x0813ADF0
 _0813AE08: .4byte 0x0203A82A
 	thumb_func_end sub_0813ADF0
 
-	thumb_func_start sub_0813AE0C
-sub_0813AE0C: @ 0x0813AE0C
+	thumb_func_start ScrollableMultichoice_RedrawPersistentMenu
+ScrollableMultichoice_RedrawPersistentMenu: @ 0x0813AE0C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -6508,10 +6508,10 @@ _0813AEDC: .4byte 0x03005B60
 _0813AEE0: .4byte gFieldSpecialsData_0859274C
 _0813AEE4: .4byte 0x02037280
 _0813AEE8: .4byte 0x085C9299
-	thumb_func_end sub_0813AE0C
+	thumb_func_end ScrollableMultichoice_RedrawPersistentMenu
 
-	thumb_func_start sub_0813AEEC
-sub_0813AEEC: @ 0x0813AEEC
+	thumb_func_start GetBattleFrontierTutorMoveIndex
+GetBattleFrontierTutorMoveIndex: @ 0x0813AEEC
 	push {r4, lr}
 	movs r1, #0
 	ldr r0, _0813AF30
@@ -6582,10 +6582,10 @@ _0813AF70:
 	.align 2, 0
 _0813AF78: .4byte 0x085E08C4
 _0813AF7C: .4byte gFieldSpecialsData_08592C54
-	thumb_func_end sub_0813AEEC
+	thumb_func_end GetBattleFrontierTutorMoveIndex
 
-	thumb_func_start sub_0813AF80
-sub_0813AF80: @ 0x0813AF80
+	thumb_func_start ScrollableMultichoice_ClosePersistentMenu
+ScrollableMultichoice_ClosePersistentMenu: @ 0x0813AF80
 	push {r4, r5, lr}
 	ldr r0, _0813AFF4
 	bl FindTaskIdByFunc
@@ -6640,7 +6640,7 @@ _0813AFEE:
 _0813AFF4: .4byte 0x0813A609
 _0813AFF8: .4byte 0x03005B60
 _0813AFFC: .4byte 0x0203A830
-	thumb_func_end sub_0813AF80
+	thumb_func_end ScrollableMultichoice_ClosePersistentMenu
 
 	thumb_func_start DoDeoxysRockInteraction
 DoDeoxysRockInteraction: @ 0x0813B000
@@ -6893,8 +6893,8 @@ _0813B200:
 	.align 2, 0
 	thumb_func_end IncrementBirthIslandRockStepCount
 
-	thumb_func_start sub_0813B208
-sub_0813B208: @ 0x0813B208
+	thumb_func_start SetDeoxysRockPalette
+SetDeoxysRockPalette: @ 0x0813B208
 	push {lr}
 	ldr r0, _0813B234
 	bl VarGet
@@ -6916,7 +6916,7 @@ sub_0813B208: @ 0x0813B208
 	.align 2, 0
 _0813B234: .4byte 0x00004035
 _0813B238: .4byte gFieldSpecialsData_08592CDC
-	thumb_func_end sub_0813B208
+	thumb_func_end SetDeoxysRockPalette
 
 	thumb_func_start set_unknown_box_id
 set_unknown_box_id: @ 0x0813B23C
@@ -6936,8 +6936,8 @@ get_unknown_box_id: @ 0x0813B248
 _0813B250: .4byte 0x0203A83B
 	thumb_func_end get_unknown_box_id
 
-	thumb_func_start sub_0813B254
-sub_0813B254: @ 0x0813B254
+	thumb_func_start ShouldShowBoxWasFullMessage
+ShouldShowBoxWasFullMessage: @ 0x0813B254
 	push {r4, r5, lr}
 	ldr r5, _0813B288
 	adds r0, r5, #0
@@ -6968,10 +6968,10 @@ _0813B292:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0813B254
+	thumb_func_end ShouldShowBoxWasFullMessage
 
-	thumb_func_start sub_0813B298
-sub_0813B298: @ 0x0813B298
+	thumb_func_start IsDestinationBoxFull
+IsDestinationBoxFull: @ 0x0813B298
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _0813B2F0
 	bl VarGet
@@ -7006,7 +7006,7 @@ _0813B2DE:
 	ldr r0, _0813B2F0
 	lsrs r1, r7, #0x10
 	bl VarSet
-	bl sub_0813B254
+	bl ShouldShowBoxWasFullMessage
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	b _0813B314
@@ -7033,7 +7033,7 @@ _0813B314:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0813B298
+	thumb_func_end IsDestinationBoxFull
 
 	thumb_func_start CreateUnusualWeatherEvent
 CreateUnusualWeatherEvent: @ 0x0813B31C
@@ -7249,8 +7249,8 @@ Unused_SetWeatherSunny: @ 0x0813B4BC
 	bx r0
 	thumb_func_end Unused_SetWeatherSunny
 
-	thumb_func_start sub_0813B4C8
-sub_0813B4C8: @ 0x0813B4C8
+	thumb_func_start GetMartEmployeeObjectEventId
+GetMartEmployeeObjectEventId: @ 0x0813B4C8
 	push {r4, r5, r6, r7, lr}
 	movs r3, #0
 	ldr r0, _0813B4FC
@@ -7293,10 +7293,10 @@ _0813B510:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0813B4C8
+	thumb_func_end GetMartEmployeeObjectEventId
 
-	thumb_func_start sub_0813B518
-sub_0813B518: @ 0x0813B518
+	thumb_func_start IsTrainerRegistered
+IsTrainerRegistered: @ 0x0813B518
 	push {lr}
 	ldr r0, _0813B540
 	ldrh r0, [r0]
@@ -7323,10 +7323,10 @@ _0813B546:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0813B518
+	thumb_func_end IsTrainerRegistered
 
-	thumb_func_start sub_0813B54C
-sub_0813B54C: @ 0x0813B54C
+	thumb_func_start ShouldDistributeEonTicket
+ShouldDistributeEonTicket: @ 0x0813B54C
 	push {lr}
 	ldr r0, _0813B560
 	bl VarGet
@@ -7343,10 +7343,10 @@ _0813B566:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0813B54C
+	thumb_func_end ShouldDistributeEonTicket
 
-	thumb_func_start sub_0813B56C
-sub_0813B56C: @ 0x0813B56C
+	thumb_func_start BattleTowerReconnectLink
+BattleTowerReconnectLink: @ 0x0813B56C
 	push {lr}
 	ldr r2, _0813B590
 	ldr r1, _0813B594
@@ -7369,10 +7369,10 @@ _0813B590: .4byte 0x0203A83C
 _0813B594: .4byte 0x02022C90
 _0813B598: .4byte 0x030031C4
 _0813B59C: .4byte 0x080B3251
-	thumb_func_end sub_0813B56C
+	thumb_func_end BattleTowerReconnectLink
 
-	thumb_func_start sub_0813B5A0
-sub_0813B5A0: @ 0x0813B5A0
+	thumb_func_start LinkRetireStatusWithBattleTowerPartner
+LinkRetireStatusWithBattleTowerPartner: @ 0x0813B5A0
 	push {lr}
 	ldr r0, _0813B5B0
 	movs r1, #5
@@ -7381,10 +7381,10 @@ sub_0813B5A0: @ 0x0813B5A0
 	bx r0
 	.align 2, 0
 _0813B5B0: .4byte 0x0813B5B5
-	thumb_func_end sub_0813B5A0
+	thumb_func_end LinkRetireStatusWithBattleTowerPartner
 
-	thumb_func_start sub_0813B5B4
-sub_0813B5B4: @ 0x0813B5B4
+	thumb_func_start Task_LinkRetireStatusWithBattleTowerPartner
+Task_LinkRetireStatusWithBattleTowerPartner: @ 0x0813B5B4
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -7661,10 +7661,10 @@ _0813B7FE:
 _0813B804: .4byte 0x0300319C
 _0813B808: .4byte 0x02022C90
 _0813B80C: .4byte 0x0203A83C
-	thumb_func_end sub_0813B5B4
+	thumb_func_end Task_LinkRetireStatusWithBattleTowerPartner
 
-	thumb_func_start sub_0813B810
-sub_0813B810: @ 0x0813B810
+	thumb_func_start Script_DoRayquazaScene
+Script_DoRayquazaScene: @ 0x0813B810
 	push {lr}
 	ldr r0, _0813B828
 	ldrh r0, [r0]
@@ -7688,10 +7688,10 @@ _0813B83A:
 	bx r0
 	.align 2, 0
 _0813B840: .4byte 0x08085B35
-	thumb_func_end sub_0813B810
+	thumb_func_end Script_DoRayquazaScene
 
-	thumb_func_start sub_0813B844
-sub_0813B844: @ 0x0813B844
+	thumb_func_start LoopWingFlapSE
+LoopWingFlapSE: @ 0x0813B844
 	push {lr}
 	ldr r0, _0813B858
 	movs r1, #8
@@ -7702,10 +7702,10 @@ sub_0813B844: @ 0x0813B844
 	bx r0
 	.align 2, 0
 _0813B858: .4byte 0x0813B85D
-	thumb_func_end sub_0813B844
+	thumb_func_end LoopWingFlapSE
 
-	thumb_func_start sub_0813B85C
-sub_0813B85C: @ 0x0813B85C
+	thumb_func_start Task_LoopWingFlapSE
+Task_LoopWingFlapSE: @ 0x0813B85C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -7749,10 +7749,10 @@ _0813B8A4:
 _0813B8AC: .4byte 0x03005B68
 _0813B8B0: .4byte 0x02037282
 _0813B8B4: .4byte 0x02037280
-	thumb_func_end sub_0813B85C
+	thumb_func_end Task_LoopWingFlapSE
 
-	thumb_func_start sub_0813B8B8
-sub_0813B8B8: @ 0x0813B8B8
+	thumb_func_start CloseBattlePikeCurtain
+CloseBattlePikeCurtain: @ 0x0813B8B8
 	push {lr}
 	ldr r0, _0813B8E0
 	movs r1, #8
@@ -7775,7 +7775,7 @@ sub_0813B8B8: @ 0x0813B8B8
 	.align 2, 0
 _0813B8E0: .4byte 0x0813B8E9
 _0813B8E4: .4byte 0x03005B60
-	thumb_func_end sub_0813B8B8
+	thumb_func_end CloseBattlePikeCurtain
 
 	thumb_func_start sub_0813B8E8
 sub_0813B8E8: @ 0x0813B8E8
@@ -7870,8 +7870,8 @@ _0813B998: .4byte 0x03005AEC
 _0813B99C: .4byte 0x00000201
 	thumb_func_end sub_0813B8E8
 
-	thumb_func_start sub_0813B9A0
-sub_0813B9A0: @ 0x0813B9A0
+	thumb_func_start GetBattlePyramidHint
+GetBattlePyramidHint: @ 0x0813B9A0
 	push {r4, r5, lr}
 	ldr r5, _0813B9D0
 	ldr r0, _0813B9D4
@@ -7896,10 +7896,10 @@ sub_0813B9A0: @ 0x0813B9A0
 	.align 2, 0
 _0813B9D0: .4byte 0x02037290
 _0813B9D4: .4byte 0x02037280
-	thumb_func_end sub_0813B9A0
+	thumb_func_end GetBattlePyramidHint
 
-	thumb_func_start sub_0813B9D8
-sub_0813B9D8: @ 0x0813B9D8
+	thumb_func_start ResetHealLocationFromDewford
+ResetHealLocationFromDewford: @ 0x0813B9D8
 	push {lr}
 	ldr r0, _0813B9F4
 	ldr r0, [r0]
@@ -7915,7 +7915,7 @@ _0813B9EE:
 	bx r0
 	.align 2, 0
 _0813B9F4: .4byte 0x03005AEC
-	thumb_func_end sub_0813B9D8
+	thumb_func_end ResetHealLocationFromDewford
 
 	thumb_func_start InPokemonCenter
 InPokemonCenter: @ 0x0813B9F8
@@ -7981,8 +7981,8 @@ _0813BA60: .4byte 0x03005AEC
 _0813BA64: .4byte 0x0000141E
 	thumb_func_end ResetFanClub
 
-	thumb_func_start sub_0813BA68
-sub_0813BA68: @ 0x0813BA68
+	thumb_func_start TryLoseFansFromPlayTimeAfterLinkBattle
+TryLoseFansFromPlayTimeAfterLinkBattle: @ 0x0813BA68
 	push {lr}
 	bl sub_0813BF68
 	lsls r0, r0, #0x18
@@ -8004,10 +8004,10 @@ _0813BA8A:
 	.align 2, 0
 _0813BA90: .4byte 0x03005AEC
 _0813BA94: .4byte 0x03005AF0
-	thumb_func_end sub_0813BA68
+	thumb_func_end TryLoseFansFromPlayTimeAfterLinkBattle
 
-	thumb_func_start sub_0813BA98
-sub_0813BA98: @ 0x0813BA98
+	thumb_func_start UpdateTrainerFanClubGameClear
+UpdateTrainerFanClubGameClear: @ 0x0813BA98
 	push {r4, lr}
 	ldr r4, _0813BAF4
 	ldr r0, [r4]
@@ -8020,7 +8020,7 @@ sub_0813BA98: @ 0x0813BA98
 	cmp r0, #0
 	bne _0813BAEE
 	bl sub_0813BF84
-	bl sub_0813BDBC
+	bl SetInitialFansOfPlayer
 	ldr r1, [r4]
 	ldr r0, _0813BAFC
 	ldr r0, [r0]
@@ -8056,10 +8056,10 @@ _0813BB04: .4byte 0x00000316
 _0813BB08: .4byte 0x00000317
 _0813BB0C: .4byte 0x000002DA
 _0813BB10: .4byte 0x00004095
-	thumb_func_end sub_0813BA98
+	thumb_func_end UpdateTrainerFanClubGameClear
 
-	thumb_func_start sub_0813BB14
-sub_0813BB14: @ 0x0813BB14
+	thumb_func_start TryGainNewFanFromCounter
+TryGainNewFanFromCounter: @ 0x0813BB14
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -8087,7 +8087,7 @@ sub_0813BB14: @ 0x0813BB14
 	lsrs r0, r0, #0x10
 	cmp r0, #2
 	bhi _0813BB74
-	bl sub_0813BBAC
+	bl PlayerGainRandomTrainerFan
 	ldr r0, [r4]
 	adds r0, r0, r5
 	ldrh r2, [r0]
@@ -8130,10 +8130,10 @@ _0813BB90:
 	.align 2, 0
 _0813BBA4: .4byte 0x03005AEC
 _0813BBA8: .4byte 0x0000141E
-	thumb_func_end sub_0813BB14
+	thumb_func_end TryGainNewFanFromCounter
 
-	thumb_func_start sub_0813BBAC
-sub_0813BBAC: @ 0x0813BBAC
+	thumb_func_start PlayerGainRandomTrainerFan
+PlayerGainRandomTrainerFan: @ 0x0813BBAC
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	movs r3, #0
@@ -8202,10 +8202,10 @@ _0813BC22:
 _0813BC2C: .4byte 0x03005AEC
 _0813BC30: .4byte 0x0000141E
 _0813BC34: .4byte gFieldSpecialsData_08592ED0
-	thumb_func_end sub_0813BBAC
+	thumb_func_end PlayerGainRandomTrainerFan
 
-	thumb_func_start sub_0813BC38
-sub_0813BC38: @ 0x0813BC38
+	thumb_func_start PlayerLoseRandomTrainerFan
+PlayerLoseRandomTrainerFan: @ 0x0813BC38
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8292,7 +8292,7 @@ _0813BCC6:
 _0813BCD4: .4byte 0x03005AEC
 _0813BCD8: .4byte 0x0000141E
 _0813BCDC: .4byte gFieldSpecialsData_08592ED8
-	thumb_func_end sub_0813BC38
+	thumb_func_end PlayerLoseRandomTrainerFan
 
 	thumb_func_start GetNumMovedLilycoveFanClubMembers
 GetNumMovedLilycoveFanClubMembers: @ 0x0813BCE0
@@ -8358,7 +8358,7 @@ _0813BD3C:
 	subs r1, r1, r0
 	cmp r1, #0xb
 	ble _0813BD90
-	bl sub_0813BC38
+	bl PlayerLoseRandomTrainerFan
 	ldr r0, [r4]
 	movs r1, #0xa1
 	lsls r1, r1, #5
@@ -8415,8 +8415,8 @@ _0813BDB4: .4byte 0x0000141E
 _0813BDB8: .4byte 0x02037280
 	thumb_func_end ShouldMoveLilycoveFanClubMember
 
-	thumb_func_start sub_0813BDBC
-sub_0813BDBC: @ 0x0813BDBC
+	thumb_func_start SetInitialFansOfPlayer
+SetInitialFansOfPlayer: @ 0x0813BDBC
 	ldr r0, _0813BDE4
 	ldr r2, [r0]
 	ldr r0, _0813BDE8
@@ -8439,7 +8439,7 @@ sub_0813BDBC: @ 0x0813BDBC
 	.align 2, 0
 _0813BDE4: .4byte 0x03005AEC
 _0813BDE8: .4byte 0x0000141E
-	thumb_func_end sub_0813BDBC
+	thumb_func_end SetInitialFansOfPlayer
 
 	thumb_func_start BufferStreakTrainerText
 BufferStreakTrainerText: @ 0x0813BDEC
@@ -8600,18 +8600,18 @@ sub_0813BF34: @ 0x0813BF34
 	lsrs r0, r0, #0x10
 	cmp r0, #2
 	bne _0813BF64
-	bl sub_0813BA68
+	bl TryLoseFansFromPlayTimeAfterLinkBattle
 	ldr r0, _0813BF5C
 	ldrb r0, [r0]
 	cmp r0, #1
 	bne _0813BF60
-	bl sub_0813BBAC
+	bl PlayerGainRandomTrainerFan
 	b _0813BF64
 	.align 2, 0
 _0813BF58: .4byte 0x00004095
 _0813BF5C: .4byte 0x02023FDE
 _0813BF60:
-	bl sub_0813BC38
+	bl PlayerLoseRandomTrainerFan
 _0813BF64:
 	pop {r0}
 	bx r0
@@ -8654,7 +8654,7 @@ sub_0813BFA0: @ 0x0813BFA0
 	push {lr}
 	ldr r0, _0813BFB4
 	ldrb r0, [r0]
-	bl sub_0813BB14
+	bl TryGainNewFanFromCounter
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r1}

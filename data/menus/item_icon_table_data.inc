@@ -7,11 +7,11 @@
 	.4byte GetInFinalRoom
 	.4byte SetupRoomEventObjects
 	.4byte GetRoomType
-	.4byte sub_081A7180
-	.4byte sub_081A718C
-	.4byte sub_081A7198
-	.4byte sub_081A71E0
-	.4byte nullsub_124
+	.4byte SetInWildMonRoom
+	.4byte ClearInWildMonRoom
+	.4byte SavePikeChallenge
+	.4byte PikeDummy1
+	.4byte PikeDummy2
 	.4byte GetRoomInflictedStatus
 	.4byte GetRoomInflictedStatusMon
 	.4byte HealOneOrTwoMons
@@ -391,7 +391,7 @@ sBattlePyramidFunctions: @ 0x085DF718
 	.4byte InitPyramidChallenge
 	.4byte GetBattlePyramidData
 	.4byte SetBattlePyramidData
-	.4byte sub_081A8EB4
+	.4byte SavePyramidChallenge
 	.4byte SetBattlePyramidRewardItem
 	.4byte GiveBattlePyramidRewardItem
 	.4byte SeedPyramidFloor
@@ -404,7 +404,7 @@ sBattlePyramidFunctions: @ 0x085DF718
 	.4byte UpdatePyramidLightRadius
 	.4byte ClearPyramidPartyHeldItems
 	.4byte SetPyramidFloorPalette
-	.4byte sub_081A95A0
+	.4byte BattlePyramidStartMenu
 	.4byte RestorePyramidPlayerParty
 	@ ANALYSIS: RAW_RANGE offset=0x5DF760, size=0xC
 	.byte 0x3F, 0x00, 0x40, 0x00, 0x41, 0x00, 0x43, 0x00, 0x42, 0x00, 0x46, 0x00
@@ -457,9 +457,9 @@ sPointerTable_085DF7EC:
 	.4byte gText_Rom_5C93B5 @ ROM pointer 0x085C93B5
 	.4byte ItemMenu_CheckTag @ ROM pointer 0x081AD171
 	.4byte gMenuText_Confirm_Copy_Rom_5C93BB @ ROM pointer 0x085C93BB
-	.4byte unknown_ItemMenu_Confirm @ ROM pointer 0x081AB6A5
+	.4byte Task_FadeAndCloseBagMenu @ ROM pointer 0x081AB6A5
 	.4byte gText_Rom_5C93CC @ ROM pointer 0x085C93CC
-	.4byte sub_081ADC44 @ ROM pointer 0x081ADC45
+	.4byte ItemMenu_Show @ ROM pointer 0x081ADC45
 	.4byte gText_Rom_5C9438 @ ROM pointer 0x085C9438
 	.4byte unknown_ItemMenu_Give2 @ ROM pointer 0x081ADC99
 	.4byte gMenuText_Confirm_Copy_Rom_5C93BB @ ROM pointer 0x085C93BB
@@ -495,7 +495,7 @@ gMenuRecord_Rom_5DF87E: @ 0x085DF87E
 	.4byte unknown_item_menu_type
 	.4byte item_menu_type_2
 	.4byte DisplaySellItemAskString
-	.4byte unknown_ItemMenu_Confirm
+	.4byte Task_FadeAndCloseBagMenu
 	.4byte unknown_item_menu_type
 	.4byte DisplayDepositItemAskString
 	.4byte unknown_item_menu_type

@@ -10,7 +10,7 @@ gText_Rom_5AB055: @ 0x085AB055
 	.if (. - gText_Rom_5AB055) < 0x2
 	.space 0x2 - (. - gText_Rom_5AB055)
 	.endif
-	@ asm/pokemon.s:10677 sub_0806C9E8 (+2 aliases)
+	@ asm/pokemon.s:10677 BufferStatRoseMessage (+2 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5AB057
 gText_Rom_5AB057: @ 0x085AB057
@@ -19,7 +19,7 @@ gText_Rom_5AB057: @ 0x085AB057
 	.error "gText_Rom_5AB057 must retain its original byte length"
 	.endif
 
-	@ asm/pokemon.s:10677 sub_0806C9E8
+	@ asm/pokemon.s:10677 BufferStatRoseMessage
 	.globl gText_Rom_5AB05D
 gText_Rom_5AB05D: @ 0x085AB05D
 	.string "こうげきりょく{EOS}"
@@ -30,7 +30,7 @@ gText_Rom_5AB05D: @ 0x085AB05D
 	.space 0x8 - (. - gText_Rom_5AB05D)
 	.endif
 
-	@ asm/pokemon.s:10677 sub_0806C9E8
+	@ asm/pokemon.s:10677 BufferStatRoseMessage
 	.globl gText_Rom_5AB065
 gText_Rom_5AB065: @ 0x085AB065
 	.string "ぼうぎょりょく{EOS}"
@@ -41,7 +41,7 @@ gText_Rom_5AB065: @ 0x085AB065
 	.space 0x8 - (. - gText_Rom_5AB065)
 	.endif
 
-	@ asm/pokemon.s:10677 sub_0806C9E8 (+5 aliases)
+	@ asm/pokemon.s:10677 BufferStatRoseMessage (+5 aliases)
 	.globl gText_Rom_5AB06D
 gText_Rom_5AB06D: @ 0x085AB06D
 	.string "すばやさ{EOS}"
@@ -52,7 +52,7 @@ gText_Rom_5AB06D: @ 0x085AB06D
 	.space 0x5 - (. - gText_Rom_5AB06D)
 	.endif
 
-	@ asm/pokemon.s:10677 sub_0806C9E8 (+6 aliases)
+	@ asm/pokemon.s:10677 BufferStatRoseMessage (+6 aliases)
 	.globl gText_Rom_5AB072
 gText_Rom_5AB072: @ 0x085AB072
 	.string "とくこう{EOS}"
@@ -63,7 +63,7 @@ gText_Rom_5AB072: @ 0x085AB072
 	.space 0x5 - (. - gText_Rom_5AB072)
 	.endif
 
-	@ asm/pokemon.s:10677 sub_0806C9E8 (+6 aliases)
+	@ asm/pokemon.s:10677 BufferStatRoseMessage (+6 aliases)
 	.globl gText_Rom_5AB077
 gText_Rom_5AB077: @ 0x085AB077
 	.string "とくぼう{EOS}"
@@ -74,7 +74,7 @@ gText_Rom_5AB077: @ 0x085AB077
 	.space 0x5 - (. - gText_Rom_5AB077)
 	.endif
 
-	@ asm/pokemon.s:10677 sub_0806C9E8 (+1 aliases)
+	@ asm/pokemon.s:10677 BufferStatRoseMessage (+1 aliases)
 	.globl gText_Rom_5AB07C
 gText_Rom_5AB07C: @ 0x085AB07C
 	.string "めいちゅうりつ{EOS}"
@@ -85,7 +85,7 @@ gText_Rom_5AB07C: @ 0x085AB07C
 	.space 0x8 - (. - gText_Rom_5AB07C)
 	.endif
 
-	@ asm/pokemon.s:10677 sub_0806C9E8 (+1 aliases)
+	@ asm/pokemon.s:10677 BufferStatRoseMessage (+1 aliases)
 	.globl gText_Rom_5AB084
 gText_Rom_5AB084: @ 0x085AB084
 	.string "かいひりつ{EOS}"

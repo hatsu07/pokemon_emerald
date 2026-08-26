@@ -98,25 +98,25 @@ _081C7A24: @ jump table
 	.4byte _081C7A74 @ case 4
 _081C7A38:
 	adds r0, r2, #0
-	bl sub_081C7A8C
+	bl InitPokenavListBg
 	movs r0, #0
 	b _081C7A80
 _081C7A42:
 	adds r0, r2, #0
-	bl sub_081C7B04
+	bl InitPokenavListWindow
 	movs r0, #0
 	b _081C7A80
 _081C7A4C:
 	ldr r1, _081C7A5C
 	adds r0, r2, r1
 	adds r1, r2, #0
-	bl sub_081C7B24
+	bl InitListItems
 	movs r0, #0
 	b _081C7A80
 	.align 2, 0
 _081C7A5C: .4byte 0x00000888
 _081C7A60:
-	bl sub_081C7B88
+	bl IsPrintListItemsTaskActive
 	cmp r0, #0
 	beq _081C7A6C
 _081C7A68:
@@ -141,8 +141,8 @@ _081C7A80:
 _081C7A88: .4byte 0x00000888
 	thumb_func_end LoopedTask_sub_81C8254
 
-	thumb_func_start sub_081C7A8C
-sub_081C7A8C: @ 0x081C7A8C
+	thumb_func_start InitPokenavListBg
+InitPokenavListBg: @ 0x081C7A8C
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -156,13 +156,13 @@ sub_081C7A8C: @ 0x081C7A8C
 	ldrh r2, [r5, #6]
 	movs r1, #0x11
 	movs r3, #1
-	bl sub_08199A88
+	bl BgDmaFill
 	ldrb r0, [r5]
 	ldrh r2, [r5, #6]
 	adds r2, #1
 	movs r1, #0x44
 	movs r3, #1
-	bl sub_08199A88
+	bl BgDmaFill
 	ldrb r0, [r5]
 	adds r1, r5, #0
 	adds r1, #0x88
@@ -195,10 +195,10 @@ sub_081C7A8C: @ 0x081C7A8C
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C7A8C
+	thumb_func_end InitPokenavListBg
 
-	thumb_func_start sub_081C7B04
-sub_081C7B04: @ 0x081C7B04
+	thumb_func_start InitPokenavListWindow
+InitPokenavListWindow: @ 0x081C7B04
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #8]
@@ -212,10 +212,10 @@ sub_081C7B04: @ 0x081C7B04
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081C7B04
+	thumb_func_end InitPokenavListWindow
 
-	thumb_func_start sub_081C7B24
-sub_081C7B24: @ 0x081C7B24
+	thumb_func_start InitListItems
+InitListItems: @ 0x081C7B24
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r3, r0, #0
@@ -234,16 +234,16 @@ _081C7B3A:
 	str r1, [sp]
 	str r5, [sp, #4]
 	adds r1, r4, #0
-	bl sub_081C7B54
+	bl PrintListItems
 	add sp, #8
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C7B24
+	thumb_func_end InitListItems
 
-	thumb_func_start sub_081C7B54
-sub_081C7B54: @ 0x081C7B54
+	thumb_func_start PrintListItems
+PrintListItems: @ 0x081C7B54
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -270,10 +270,10 @@ _081C7B7E:
 	bx r0
 	.align 2, 0
 _081C7B84: .4byte 0x081C7B99
-	thumb_func_end sub_081C7B54
+	thumb_func_end PrintListItems
 
-	thumb_func_start sub_081C7B88
-sub_081C7B88: @ 0x081C7B88
+	thumb_func_start IsPrintListItemsTaskActive
+IsPrintListItemsTaskActive: @ 0x081C7B88
 	push {lr}
 	ldr r0, _081C7B94
 	bl FuncIsActiveLoopedTask
@@ -281,7 +281,7 @@ sub_081C7B88: @ 0x081C7B88
 	bx r1
 	.align 2, 0
 _081C7B94: .4byte 0x081C7B99
-	thumb_func_end sub_081C7B88
+	thumb_func_end IsPrintListItemsTaskActive
 
 	thumb_func_start LoopedTask_sub_81C83F0
 LoopedTask_sub_81C83F0: @ 0x081C7B98
@@ -445,7 +445,7 @@ _081C7CB2:
 	ldr r3, [r5, #0xc]
 	str r6, [sp]
 	str r7, [sp, #4]
-	bl sub_081C7B54
+	bl PrintListItems
 	b _081C7CF6
 	.align 2, 0
 _081C7CC8: .4byte 0x00000888
@@ -470,11 +470,11 @@ _081C7CE4:
 	str r7, [sp, #4]
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl sub_081C7B54
+	bl PrintListItems
 _081C7CF6:
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl sub_081C7D10
+	bl CreateMoveListWindowTask
 	ldrh r0, [r5]
 	adds r0, r0, r6
 	strh r0, [r5]
@@ -486,8 +486,8 @@ _081C7CF6:
 _081C7D0C: .4byte 0x0203CC10
 	thumb_func_end MatchCall_MoveWindow
 
-	thumb_func_start sub_081C7D10
-sub_081C7D10: @ 0x081C7D10
+	thumb_func_start CreateMoveListWindowTask
+CreateMoveListWindowTask: @ 0x081C7D10
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -515,7 +515,7 @@ _081C7D2E:
 	bx r0
 	.align 2, 0
 _081C7D44: .4byte 0x081C7D49
-	thumb_func_end sub_081C7D10
+	thumb_func_end CreateMoveListWindowTask
 
 	thumb_func_start LoopedTask_sub_81C85A0
 LoopedTask_sub_81C85A0: @ 0x081C7D48
@@ -531,7 +531,7 @@ LoopedTask_sub_81C85A0: @ 0x081C7D48
 	movs r0, #4
 	b _081C7DD2
 _081C7D60:
-	bl sub_081C7B88
+	bl IsPrintListItemsTaskActive
 	cmp r0, #0
 	bne _081C7DD0
 	movs r0, #1
@@ -597,8 +597,8 @@ _081C7DD2:
 	bx r1
 	thumb_func_end LoopedTask_sub_81C85A0
 
-	thumb_func_start sub_081C7DD8
-sub_081C7DD8: @ 0x081C7DD8
+	thumb_func_start PokenavList_IsMoveWindowTaskActive
+PokenavList_IsMoveWindowTaskActive: @ 0x081C7DD8
 	push {lr}
 	movs r0, #0x11
 	bl GetSubstructPtr
@@ -607,7 +607,7 @@ sub_081C7DD8: @ 0x081C7DD8
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C7DD8
+	thumb_func_end PokenavList_IsMoveWindowTaskActive
 
 	thumb_func_start GetMatchCallWindowStruct
 GetMatchCallWindowStruct: @ 0x081C7DEC
@@ -796,8 +796,8 @@ GetMatchCallListTopIndex: @ 0x081C7F18
 	bx r1
 	thumb_func_end GetMatchCallListTopIndex
 
-	thumb_func_start sub_081C7F24
-sub_081C7F24: @ 0x081C7F24
+	thumb_func_start PokenavList_EraseListForCheckPage
+PokenavList_EraseListForCheckPage: @ 0x081C7F24
 	push {r4, lr}
 	movs r0, #0x11
 	bl GetSubstructPtr
@@ -819,10 +819,10 @@ sub_081C7F24: @ 0x081C7F24
 	.align 2, 0
 _081C7F4C: .4byte 0x0000089C
 _081C7F50: .4byte 0x081C8019
-	thumb_func_end sub_081C7F24
+	thumb_func_end PokenavList_EraseListForCheckPage
 
-	thumb_func_start sub_081C7F54
-sub_081C7F54: @ 0x081C7F54
+	thumb_func_start PrintCheckPageInfo
+PrintCheckPageInfo: @ 0x081C7F54
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
@@ -853,10 +853,10 @@ sub_081C7F54: @ 0x081C7F54
 _081C7F8C: .4byte 0x00000888
 _081C7F90: .4byte 0x0000089C
 _081C7F94: .4byte 0x081C8101
-	thumb_func_end sub_081C7F54
+	thumb_func_end PrintCheckPageInfo
 
-	thumb_func_start sub_081C7F98
-sub_081C7F98: @ 0x081C7F98
+	thumb_func_start PokenavList_ReshowListFromCheckPage
+PokenavList_ReshowListFromCheckPage: @ 0x081C7F98
 	push {r4, lr}
 	movs r0, #0x11
 	bl GetSubstructPtr
@@ -878,10 +878,10 @@ sub_081C7F98: @ 0x081C7F98
 	.align 2, 0
 _081C7FC0: .4byte 0x0000089C
 _081C7FC4: .4byte 0x081C81D1
-	thumb_func_end sub_081C7F98
+	thumb_func_end PokenavList_ReshowListFromCheckPage
 
-	thumb_func_start sub_081C7FC8
-sub_081C7FC8: @ 0x081C7FC8
+	thumb_func_start PokenavList_IsTaskActive
+PokenavList_IsTaskActive: @ 0x081C7FC8
 	push {lr}
 	movs r0, #0x11
 	bl GetSubstructPtr
@@ -892,10 +892,10 @@ sub_081C7FC8: @ 0x081C7FC8
 	bl IsLoopedTaskActive
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081C7FC8
+	thumb_func_end PokenavList_IsTaskActive
 
-	thumb_func_start sub_081C7FE0
-sub_081C7FE0: @ 0x081C7FE0
+	thumb_func_start PokenavList_DrawCurrentItemIcon
+PokenavList_DrawCurrentItemIcon: @ 0x081C7FE0
 	push {r4, lr}
 	movs r0, #0x11
 	bl GetSubstructPtr
@@ -920,7 +920,7 @@ sub_081C7FE0: @ 0x081C7FE0
 	bx r0
 	.align 2, 0
 _081C8014: .4byte 0x00000888
-	thumb_func_end sub_081C7FE0
+	thumb_func_end PokenavList_DrawCurrentItemIcon
 
 	thumb_func_start LoopedTask_sub_81C8870
 LoopedTask_sub_81C8870: @ 0x081C8018
@@ -1016,7 +1016,7 @@ _081C80C0:
 	.align 2, 0
 _081C80DC: .4byte 0x0000088E
 _081C80E0:
-	bl sub_081C7DD8
+	bl PokenavList_IsMoveWindowTaskActive
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _081C80EE
@@ -1241,7 +1241,7 @@ _081C8290:
 	.align 2, 0
 _081C82A0: .4byte 0x0000089C
 _081C82A4:
-	bl sub_081C7DD8
+	bl PokenavList_IsMoveWindowTaskActive
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _081C824E
@@ -1264,13 +1264,13 @@ _081C82BC:
 	str r2, [sp]
 	str r4, [sp, #4]
 	movs r2, #1
-	bl sub_081C7B54
+	bl PrintListItems
 	movs r0, #0
 	b _081C830E
 	.align 2, 0
 _081C82D8: .4byte 0x0000089C
 _081C82DC:
-	bl sub_081C7B88
+	bl IsPrintListItemsTaskActive
 	cmp r0, #0
 	bne _081C824E
 	ldr r0, _081C8300

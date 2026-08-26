@@ -979,7 +979,7 @@ EventObjectInteractionRemoveBerryTree: @ 0x080E11E8
 	ldr r2, [r1]
 	ldrb r1, [r2, #5]
 	ldrb r2, [r2, #4]
-	bl sub_08092860
+	bl SetBerryTreeJustPicked
 	pop {r0}
 	bx r0
 	.align 2, 0

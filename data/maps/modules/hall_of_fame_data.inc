@@ -9,7 +9,7 @@ gText_DexSearchDontSpecify: @ 0x085C928E
 	@ Decoded text from ROM range: offset=0x5C9296, size=0x3
 	.string "なし{EOS}"
 
-	@ asm/field_specials.s:6476 sub_0813AE0C
+	@ asm/field_specials.s:6476 ScrollableMultichoice_RedrawPersistentMenu
 	.globl gText_Rom_5C9299
 gText_Rom_5C9299: @ 0x085C9299
 	.string "▶{EOS}"

@@ -546,7 +546,7 @@ _080D33B6:
 	bl SetCutGrassMetatile
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0808E0CC
+	bl AllowObjectAtPosTriggerGroundEffects
 _080D3404:
 	adds r0, r6, #1
 	lsls r0, r0, #0x18

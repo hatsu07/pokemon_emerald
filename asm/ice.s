@@ -67,7 +67,7 @@ AnimUnusedIceCrystalThrow: @ 0x0810BF14
 	adds r0, r7, r0
 	strh r0, [r5, #0x36]
 	adds r0, r5, #0
-	bl sub_080A5DB4
+	bl ConvertPosDataToTranslateLinearData
 	adds r4, #0x20
 	movs r0, #0x98
 	lsls r0, r0, #1
@@ -176,7 +176,7 @@ _0810C05A:
 	mov r3, r8
 	strh r3, [r5, #0x36]
 	adds r0, r5, #0
-	bl sub_080A5DB4
+	bl ConvertPosDataToTranslateLinearData
 	mov r7, sl
 	ldrh r0, [r7, #0xa]
 	strh r0, [r5, #0x34]
@@ -1320,7 +1320,7 @@ _0810C932:
 	movs r0, #0x16
 	bl SetGpuReg
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	mov r0, sp
 	ldrb r0, [r0, #9]
 	ldr r1, _0810C9A0
@@ -1332,7 +1332,7 @@ _0810C932:
 	ldr r1, _0810C9A4
 	mov r0, sp
 	movs r2, #0
-	bl sub_080A6628
+	bl AnimLoadCompressedBgTilemapHandleContest
 	ldr r0, _0810C9A8
 	mov r1, sp
 	ldrb r1, [r1, #8]
@@ -1499,11 +1499,11 @@ _0810CA86:
 	b _0810CB2A
 _0810CACA:
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	movs r0, #1
-	bl sub_080A6530
+	bl ClearBattleAnimBg
 	movs r0, #2
-	bl sub_080A6530
+	bl ClearBattleAnimBg
 	ldr r0, _0810CB34
 	lsls r1, r4, #2
 	adds r1, r1, r4
@@ -1619,7 +1619,7 @@ _0810CBB6:
 	movs r0, #0x16
 	bl SetGpuReg
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	mov r0, sp
 	ldrb r0, [r0, #9]
 	ldr r1, _0810CC28
@@ -1631,7 +1631,7 @@ _0810CBB6:
 	ldr r1, _0810CC2C
 	mov r0, sp
 	movs r2, #0
-	bl sub_080A6628
+	bl AnimLoadCompressedBgTilemapHandleContest
 	ldr r0, _0810CC30
 	mov r1, sp
 	ldrb r1, [r1, #8]
@@ -1788,11 +1788,11 @@ _0810CCF6:
 	b _0810CD9A
 _0810CD3A:
 	mov r0, sp
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	movs r0, #1
-	bl sub_080A6530
+	bl ClearBattleAnimBg
 	movs r0, #2
-	bl sub_080A6530
+	bl ClearBattleAnimBg
 	ldr r0, _0810CDA4
 	lsls r1, r4, #2
 	adds r1, r1, r4
@@ -2273,7 +2273,7 @@ _0810D106:
 	strh r1, [r4, #0x26]
 	strh r1, [r4, #0x24]
 	adds r0, r4, #0
-	bl sub_080A689C
+	bl InitAnimLinearTranslationWithSpeed
 	b _0810D15C
 	.align 2, 0
 _0810D11C: .4byte 0x0000FFF0

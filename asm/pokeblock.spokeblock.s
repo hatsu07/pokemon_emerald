@@ -171,7 +171,7 @@ sub_08135988: @ 0x08135988
 sub_0813599C: @ 0x0813599C
 	push {lr}
 _0813599E:
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -181,7 +181,7 @@ _0813599E:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	beq _081359C2
-	bl sub_081221B8
+	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -1737,7 +1737,7 @@ sub_08136608: @ 0x08136608
 	beq _08136634
 	b _08136748
 _08136634:
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -1882,7 +1882,7 @@ sub_0813675C: @ 0x0813675C
 	lsls r0, r0, #3
 	ldr r1, _081367A0
 	adds r7, r0, r1
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -2195,7 +2195,7 @@ _081369B2:
 	movs r1, #1
 	movs r2, #0
 	movs r3, #2
-	bl sub_081984B0
+	bl InitMenuNormal
 	ldrb r0, [r7, #2]
 	bl PutWindowTilemap
 	movs r0, #1
@@ -2230,7 +2230,7 @@ sub_08136A50: @ 0x08136A50
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	adds r6, r5, #0
-	bl sub_081221F8
+	bl MenuHelpers_ShouldWaitForLinkRecv
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1

@@ -1548,7 +1548,7 @@ _0813D5FC:
 	ldr r0, [r0]
 	ldr r2, _0813D620
 	adds r0, r0, r2
-	bl sub_08122D94
+	bl ShowRegionMapForPokedexAreaScreen
 	movs r0, #1
 	movs r1, #1
 	bl CreateRegionMapPlayerIcon
@@ -1734,7 +1734,7 @@ _0813D756:
 	ldr r1, [r0]
 	ldrh r0, [r6, #0xa]
 	strb r0, [r1]
-	bl sub_0813D7B8
+	bl ResetPokedexAreaMapBg
 	adds r0, r5, #0
 	bl DestroyTask
 	bl FreePokedexAreaMapBgNum
@@ -1763,8 +1763,8 @@ _0813D7AC:
 _0813D7B4: .4byte 0x03005B60
 	thumb_func_end Task_PokedexAreaScreen_1
 
-	thumb_func_start sub_0813D7B8
-sub_0813D7B8: @ 0x0813D7B8
+	thumb_func_start ResetPokedexAreaMapBg
+ResetPokedexAreaMapBg: @ 0x0813D7B8
 	push {lr}
 	movs r0, #3
 	movs r1, #1
@@ -1777,7 +1777,7 @@ sub_0813D7B8: @ 0x0813D7B8
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0813D7B8
+	thumb_func_end ResetPokedexAreaMapBg
 
 	thumb_func_start CreateAreaMarkerSprites
 CreateAreaMarkerSprites: @ 0x0813D7D4

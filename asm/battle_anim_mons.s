@@ -984,8 +984,8 @@ _080A5C8A:
 	bx r0
 	thumb_func_end TranslateSpriteInGrowingCircleOverDuration
 
-	thumb_func_start sub_080A5C90
-sub_080A5C90: @ 0x080A5C90
+	thumb_func_start TranslateSpriteInLissajousCurve
+TranslateSpriteInLissajousCurve: @ 0x080A5C90
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x34
@@ -1058,7 +1058,7 @@ _080A5D12:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080A5C90
+	thumb_func_end TranslateSpriteInLissajousCurve
 
 	thumb_func_start TranslateSpriteInEllipseOverDuration
 TranslateSpriteInEllipseOverDuration: @ 0x080A5D18
@@ -1135,11 +1135,11 @@ _080A5D92:
 	.align 2, 0
 	thumb_func_end WaitAnimForDuration
 
-	thumb_func_start sub_080A5D98
-sub_080A5D98: @ 0x080A5D98
+	thumb_func_start AnimPosToTranslateLinear
+AnimPosToTranslateLinear: @ 0x080A5D98
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080A5DB4
+	bl ConvertPosDataToTranslateLinearData
 	ldr r1, _080A5DB0
 	str r1, [r4, #0x1c]
 	adds r0, r4, #0
@@ -1149,10 +1149,10 @@ sub_080A5D98: @ 0x080A5D98
 	bx r0
 	.align 2, 0
 _080A5DB0: .4byte 0x080A5E05
-	thumb_func_end sub_080A5D98
+	thumb_func_end AnimPosToTranslateLinear
 
-	thumb_func_start sub_080A5DB4
-sub_080A5DB4: @ 0x080A5DB4
+	thumb_func_start ConvertPosDataToTranslateLinearData
+ConvertPosDataToTranslateLinearData: @ 0x080A5DB4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x30
@@ -1193,7 +1193,7 @@ _080A5DE4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080A5DB4
+	thumb_func_end ConvertPosDataToTranslateLinearData
 
 	thumb_func_start TranslateSpriteLinear
 TranslateSpriteLinear: @ 0x080A5E04
@@ -1297,8 +1297,8 @@ _080A5EA6:
 	.align 2, 0
 	thumb_func_end TranslateSpriteLinearFixedPointIconFrame
 
-	thumb_func_start sub_080A5EB4
-sub_080A5EB4: @ 0x080A5EB4
+	thumb_func_start TranslateSpriteToBattleTargetPos
+TranslateSpriteToBattleTargetPos: @ 0x080A5EB4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x24]
@@ -1330,7 +1330,7 @@ sub_080A5EB4: @ 0x080A5EB4
 	.align 2, 0
 _080A5EF0: .4byte 0x020380D7
 _080A5EF4: .4byte 0x080A5D99
-	thumb_func_end sub_080A5EB4
+	thumb_func_end TranslateSpriteToBattleTargetPos
 
 	thumb_func_start TranslateMonSpriteLinear
 TranslateMonSpriteLinear: @ 0x080A5EF8
@@ -1499,8 +1499,8 @@ DestroySpriteAndMatrix: @ 0x080A6014
 	bx r0
 	thumb_func_end DestroySpriteAndMatrix
 
-	thumb_func_start sub_080A6028
-sub_080A6028: @ 0x080A6028
+	thumb_func_start TranslateSpriteToBattleAttackerPos
+TranslateSpriteToBattleAttackerPos: @ 0x080A6028
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x24]
@@ -1532,10 +1532,10 @@ sub_080A6028: @ 0x080A6028
 	.align 2, 0
 _080A6064: .4byte 0x020380D6
 _080A6068: .4byte 0x080A5D99
-	thumb_func_end sub_080A6028
+	thumb_func_end TranslateSpriteToBattleAttackerPos
 
-	thumb_func_start sub_080A606C
-sub_080A606C: @ 0x080A606C
+	thumb_func_start EndUnkPaletteAnim
+EndUnkPaletteAnim: @ 0x080A606C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x38]
@@ -1546,7 +1546,7 @@ sub_080A606C: @ 0x080A606C
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080A606C
+	thumb_func_end EndUnkPaletteAnim
 
 	thumb_func_start RunStoredCallbackWhenAffineAnimEnds
 RunStoredCallbackWhenAffineAnimEnds: @ 0x080A6084
@@ -2037,8 +2037,8 @@ IsDoubleBattle: @ 0x080A63E8
 _080A63F4: .4byte 0x02022C90
 	thumb_func_end IsDoubleBattle
 
-	thumb_func_start sub_080A63F8
-sub_080A63F8: @ 0x080A63F8
+	thumb_func_start GetBattleAnimBg1Data
+GetBattleAnimBg1Data: @ 0x080A63F8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl IsContest
@@ -2084,10 +2084,10 @@ _080A6446:
 	.align 2, 0
 _080A6450: .4byte 0x02022D00
 _080A6454: .4byte 0x02022D04
-	thumb_func_end sub_080A63F8
+	thumb_func_end GetBattleAnimBg1Data
 
-	thumb_func_start sub_080A6458
-sub_080A6458: @ 0x080A6458
+	thumb_func_start GetBattleAnimBgData
+GetBattleAnimBgData: @ 0x080A6458
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -2116,7 +2116,7 @@ _080A648C:
 	cmp r5, #1
 	bne _080A6498
 	adds r0, r4, #0
-	bl sub_080A63F8
+	bl GetBattleAnimBg1Data
 	b _080A64B4
 _080A6498:
 	ldr r0, _080A64BC
@@ -2141,10 +2141,10 @@ _080A64B4:
 	.align 2, 0
 _080A64BC: .4byte 0x02022D00
 _080A64C0: .4byte 0x02022D04
-	thumb_func_end sub_080A6458
+	thumb_func_end GetBattleAnimBgData
 
-	thumb_func_start sub_080A64C4
-sub_080A64C4: @ 0x080A64C4
+	thumb_func_start GetBgDataForTransform
+GetBgDataForTransform: @ 0x080A64C4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, _080A64F0
@@ -2200,15 +2200,15 @@ _080A6528:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080A64C4
+	thumb_func_end GetBgDataForTransform
 
-	thumb_func_start sub_080A6530
-sub_080A6530: @ 0x080A6530
+	thumb_func_start ClearBattleAnimBg
+ClearBattleAnimBg: @ 0x080A6530
 	push {lr}
 	sub sp, #0x20
 	adds r1, r0, #0
 	add r0, sp, #0xc
-	bl sub_080A6458
+	bl GetBattleAnimBgData
 	movs r0, #0
 	str r0, [sp, #0x1c]
 	add r0, sp, #0x1c
@@ -2243,7 +2243,7 @@ sub_080A6530: @ 0x080A6530
 	bx r0
 	.align 2, 0
 _080A6584: .4byte 0x05000800
-	thumb_func_end sub_080A6530
+	thumb_func_end ClearBattleAnimBg
 
 	thumb_func_start AnimLoadCompressedBgGfx
 AnimLoadCompressedBgGfx: @ 0x080A6588
@@ -2329,8 +2329,8 @@ AnimLoadCompressedBgTilemap: @ 0x080A6610
 	bx r0
 	thumb_func_end AnimLoadCompressedBgTilemap
 
-	thumb_func_start sub_080A6628
-sub_080A6628: @ 0x080A6628
+	thumb_func_start AnimLoadCompressedBgTilemapHandleContest
+AnimLoadCompressedBgTilemapHandleContest: @ 0x080A6628
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r2, #0
@@ -2346,7 +2346,7 @@ sub_080A6628: @ 0x080A6628
 	lsls r3, r5, #0x18
 	lsrs r3, r3, #0x18
 	movs r2, #0
-	bl sub_080A3FE8
+	bl RelocateBattleBgPal
 _080A664E:
 	ldrb r0, [r4, #9]
 	bl CopyBgTilemapBufferToVram
@@ -2354,10 +2354,10 @@ _080A664E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080A6628
+	thumb_func_end AnimLoadCompressedBgTilemapHandleContest
 
-	thumb_func_start sub_080A665C
-sub_080A665C: @ 0x080A665C
+	thumb_func_start GetBattleBgPaletteNum
+GetBattleBgPaletteNum: @ 0x080A665C
 	push {lr}
 	bl IsContest
 	lsls r0, r0, #0x18
@@ -2371,10 +2371,10 @@ _080A666E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080A665C
+	thumb_func_end GetBattleBgPaletteNum
 
-	thumb_func_start sub_080A6674
-sub_080A6674: @ 0x080A6674
+	thumb_func_start UpdateAnimBg3ScreenSize
+UpdateAnimBg3ScreenSize: @ 0x080A6674
 	push {lr}
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2405,10 +2405,10 @@ _080A669C:
 _080A66B0:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080A6674
+	thumb_func_end UpdateAnimBg3ScreenSize
 
-	thumb_func_start sub_080A66B4
-sub_080A66B4: @ 0x080A66B4
+	thumb_func_start Trade_MoveSelectedMonToTarget
+Trade_MoveSelectedMonToTarget: @ 0x080A66B4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x20]
@@ -2426,7 +2426,7 @@ sub_080A66B4: @ 0x080A66B4
 	bx r0
 	.align 2, 0
 _080A66D8: .4byte 0x080A5E71
-	thumb_func_end sub_080A66B4
+	thumb_func_end Trade_MoveSelectedMonToTarget
 
 	thumb_func_start InitSpriteDataForLinearTranslation
 InitSpriteDataForLinearTranslation: @ 0x080A66DC
@@ -2566,8 +2566,8 @@ InitAndRunAnimFastLinearTranslation: @ 0x080A67B4
 _080A67D8: .4byte 0x080A6861
 	thumb_func_end InitAndRunAnimFastLinearTranslation
 
-	thumb_func_start sub_080A67DC
-sub_080A67DC: @ 0x080A67DC
+	thumb_func_start StartAnimLinearTranslation_SetCornerVecX
+StartAnimLinearTranslation_SetCornerVecX: @ 0x080A67DC
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x20]
@@ -2585,7 +2585,7 @@ sub_080A67DC: @ 0x080A67DC
 	bx r0
 	.align 2, 0
 _080A6800: .4byte 0x080A687D
-	thumb_func_end sub_080A67DC
+	thumb_func_end StartAnimLinearTranslation_SetCornerVecX
 
 	thumb_func_start AnimTranslateLinear
 AnimTranslateLinear: @ 0x080A6804
@@ -2643,8 +2643,8 @@ _080A6858:
 	.align 2, 0
 	thumb_func_end AnimTranslateLinear
 
-	thumb_func_start sub_080A6860
-sub_080A6860: @ 0x080A6860
+	thumb_func_start AnimTranslateLinear_WithFollowup
+AnimTranslateLinear_WithFollowup: @ 0x080A6860
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimTranslateLinear
@@ -2658,13 +2658,13 @@ _080A6874:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080A6860
+	thumb_func_end AnimTranslateLinear_WithFollowup
 
-	thumb_func_start sub_080A687C
-sub_080A687C: @ 0x080A687C
+	thumb_func_start AnimTranslateLinear_WithFollowup_SetCornerVecX
+AnimTranslateLinear_WithFollowup_SetCornerVecX: @ 0x080A687C
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08039AE0
+	bl AnimSetCenterToCornerVecX
 	adds r0, r4, #0
 	bl AnimTranslateLinear
 	lsls r0, r0, #0x18
@@ -2676,10 +2676,10 @@ _080A6896:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080A687C
+	thumb_func_end AnimTranslateLinear_WithFollowup_SetCornerVecX
 
-	thumb_func_start sub_080A689C
-sub_080A689C: @ 0x080A689C
+	thumb_func_start InitAnimLinearTranslationWithSpeed
+InitAnimLinearTranslationWithSpeed: @ 0x080A689C
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x32
@@ -2701,10 +2701,10 @@ _080A68B0:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080A689C
+	thumb_func_end InitAnimLinearTranslationWithSpeed
 
-	thumb_func_start sub_080A68C8
-sub_080A68C8: @ 0x080A68C8
+	thumb_func_start InitAnimLinearTranslationWithSpeedAndPos
+InitAnimLinearTranslationWithSpeedAndPos: @ 0x080A68C8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x20]
@@ -2712,7 +2712,7 @@ sub_080A68C8: @ 0x080A68C8
 	ldrh r0, [r4, #0x22]
 	strh r0, [r4, #0x34]
 	adds r0, r4, #0
-	bl sub_080A689C
+	bl InitAnimLinearTranslationWithSpeed
 	ldr r1, _080A68EC
 	str r1, [r4, #0x1c]
 	adds r0, r4, #0
@@ -2722,7 +2722,7 @@ sub_080A68C8: @ 0x080A68C8
 	bx r0
 	.align 2, 0
 _080A68EC: .4byte 0x080A6861
-	thumb_func_end sub_080A68C8
+	thumb_func_end InitAnimLinearTranslationWithSpeedAndPos
 
 	thumb_func_start InitAnimFastLinearTranslation
 InitAnimFastLinearTranslation: @ 0x080A68F0
@@ -2884,8 +2884,8 @@ _080A6A04:
 	.align 2, 0
 	thumb_func_end AnimFastTranslateLinear
 
-	thumb_func_start sub_080A6A0C
-sub_080A6A0C: @ 0x080A6A0C
+	thumb_func_start AnimFastTranslateLinearWaitEnd
+AnimFastTranslateLinearWaitEnd: @ 0x080A6A0C
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimFastTranslateLinear
@@ -2899,7 +2899,7 @@ _080A6A20:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080A6A0C
+	thumb_func_end AnimFastTranslateLinearWaitEnd
 
 	thumb_func_start InitAnimFastLinearTranslationWithSpeed
 InitAnimFastLinearTranslationWithSpeed: @ 0x080A6A28
@@ -2926,8 +2926,8 @@ _080A6A3C:
 	bx r0
 	thumb_func_end InitAnimFastLinearTranslationWithSpeed
 
-	thumb_func_start sub_080A6A54
-sub_080A6A54: @ 0x080A6A54
+	thumb_func_start InitAnimFastLinearTranslationWithSpeedAndPos
+InitAnimFastLinearTranslationWithSpeedAndPos: @ 0x080A6A54
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x20]
@@ -2945,7 +2945,7 @@ sub_080A6A54: @ 0x080A6A54
 	bx r0
 	.align 2, 0
 _080A6A78: .4byte 0x080A6A0D
-	thumb_func_end sub_080A6A54
+	thumb_func_end InitAnimFastLinearTranslationWithSpeedAndPos
 
 	thumb_func_start SetSpriteRotScale
 SetSpriteRotScale: @ 0x080A6A7C
@@ -2965,7 +2965,7 @@ SetSpriteRotScale: @ 0x080A6A7C
 	ands r0, r5
 	orrs r0, r3
 	str r0, [sp, #4]
-	bl sub_080A6B00
+	bl ShouldRotScaleSpeciesBeFlipped
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080A6AB8
@@ -3014,8 +3014,8 @@ _080A6AF8: .4byte 0x020205AC
 _080A6AFC: .4byte 0x02021B3C
 	thumb_func_end SetSpriteRotScale
 
-	thumb_func_start sub_080A6B00
-sub_080A6B00: @ 0x080A6B00
+	thumb_func_start ShouldRotScaleSpeciesBeFlipped
+ShouldRotScaleSpeciesBeFlipped: @ 0x080A6B00
 	push {r4, lr}
 	bl IsContest
 	lsls r0, r0, #0x18
@@ -3044,7 +3044,7 @@ _080A6B32:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080A6B00
+	thumb_func_end ShouldRotScaleSpeciesBeFlipped
 
 	thumb_func_start PrepareBattlerSpriteForRotScale
 PrepareBattlerSpriteForRotScale: @ 0x080A6B38
@@ -3285,7 +3285,7 @@ _080A6CF6:
 	mov r1, r8
 	orrs r0, r1
 	str r0, [sp, #4]
-	bl sub_080A6B00
+	bl ShouldRotScaleSpeciesBeFlipped
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080A6D24
@@ -3331,8 +3331,8 @@ _080A6D5C: .4byte 0xFFFF0000
 _080A6D60: .4byte 0x02021B3C
 	thumb_func_end TrySetSpriteRotScale
 
-	thumb_func_start sub_080A6D64
-sub_080A6D64: @ 0x080A6D64
+	thumb_func_start ResetSpriteRotScale_PreserveAffine
+ResetSpriteRotScale_PreserveAffine: @ 0x080A6D64
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -3363,7 +3363,7 @@ sub_080A6D64: @ 0x080A6D64
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080A6D64
+	thumb_func_end ResetSpriteRotScale_PreserveAffine
 
 	thumb_func_start ArcTan2_
 ArcTan2_: @ 0x080A6DA4
@@ -3475,8 +3475,8 @@ _080A6E6C: .4byte 0x020377B4
 _080A6E70: .4byte 0x04000008
 	thumb_func_end SetGreyscaleOrOriginalPalette
 
-	thumb_func_start sub_080A6E74
-sub_080A6E74: @ 0x080A6E74
+	thumb_func_start GetBattlePalettesMask
+GetBattlePalettesMask: @ 0x080A6E74
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3514,7 +3514,7 @@ sub_080A6E74: @ 0x080A6E74
 	movs r4, #0xe
 	b _080A6ECA
 _080A6EBE:
-	bl sub_080A665C
+	bl GetBattleBgPaletteNum
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r4, #1
@@ -3619,10 +3619,10 @@ _080A6F78:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080A6E74
+	thumb_func_end GetBattlePalettesMask
 
-	thumb_func_start sub_080A6F8C
-sub_080A6F8C: @ 0x080A6F8C
+	thumb_func_start GetBattleMonSpritePalettesMask
+GetBattleMonSpritePalettesMask: @ 0x080A6F8C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3731,15 +3731,15 @@ _080A7068:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080A6F8C
+	thumb_func_end GetBattleMonSpritePalettesMask
 
-	thumb_func_start sub_080A7074
-sub_080A7074: @ 0x080A7074
+	thumb_func_start GetSpritePalIdxByBattler
+GetSpritePalIdxByBattler: @ 0x080A7074
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_080A7074
+	thumb_func_end GetSpritePalIdxByBattler
 
 	thumb_func_start GetBattlerAtPosition_
 GetBattlerAtPosition_: @ 0x080A707C
@@ -3924,8 +3924,8 @@ _080A71DC: .4byte 0x020380D7
 _080A71E0: .4byte 0x080A71E5
 	thumb_func_end AnimThrowProjectile
 
-	thumb_func_start sub_080A71E4
-sub_080A71E4: @ 0x080A71E4
+	thumb_func_start AnimThrowProjectile_Step
+AnimThrowProjectile_Step: @ 0x080A71E4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TranslateAnimHorizontalArc
@@ -3939,10 +3939,10 @@ _080A71F8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080A71E4
+	thumb_func_end AnimThrowProjectile_Step
 
-	thumb_func_start sub_080A7200
-sub_080A7200: @ 0x080A7200
+	thumb_func_start AnimTravelDiagonally
+AnimTravelDiagonally: @ 0x080A7200
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, _080A7214
@@ -4024,7 +4024,7 @@ _080A72A0: .4byte 0x020380D6
 _080A72A4: .4byte 0x020380BE
 _080A72A8: .4byte 0x080A67B5
 _080A72AC: .4byte 0x080A34C5
-	thumb_func_end sub_080A7200
+	thumb_func_end AnimTravelDiagonally
 
 	thumb_func_start CloneBattlerSpriteWithBlend
 CloneBattlerSpriteWithBlend: @ 0x080A72B0
@@ -4104,8 +4104,8 @@ obj_delete_but_dont_free_vram: @ 0x080A7324
 	.align 2, 0
 	thumb_func_end obj_delete_but_dont_free_vram
 
-	thumb_func_start sub_080A733C
-sub_080A733C: @ 0x080A733C
+	thumb_func_start AnimTask_AlphaFadeIn
+AnimTask_AlphaFadeIn: @ 0x080A733C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -4174,10 +4174,10 @@ _080A73B4: .4byte 0x020380BE
 _080A73B8: .4byte 0x0000FFFF
 _080A73BC: .4byte 0x03005B60
 _080A73C0: .4byte 0x080A73C5
-	thumb_func_end sub_080A733C
+	thumb_func_end AnimTask_AlphaFadeIn
 
-	thumb_func_start sub_080A73C4
-sub_080A73C4: @ 0x080A73C4
+	thumb_func_start AnimTask_AlphaFadeIn_Step
+AnimTask_AlphaFadeIn_Step: @ 0x080A73C4
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -4256,7 +4256,7 @@ _080A7458:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080A73C4
+	thumb_func_end AnimTask_AlphaFadeIn_Step
 
 	thumb_func_start AnimTask_BlendMonInAndOut
 AnimTask_BlendMonInAndOut: @ 0x080A7460
@@ -4406,8 +4406,8 @@ _080A7574:
 	.align 2, 0
 	thumb_func_end AnimTask_BlendMonInAndOutStep
 
-	thumb_func_start sub_080A757C
-sub_080A757C: @ 0x080A757C
+	thumb_func_start AnimTask_BlendPalInAndOutByTag
+AnimTask_BlendPalInAndOutByTag: @ 0x080A757C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -4441,7 +4441,7 @@ _080A75B6:
 	.align 2, 0
 _080A75BC: .4byte 0x03005B60
 _080A75C0: .4byte 0x00000101
-	thumb_func_end sub_080A757C
+	thumb_func_end AnimTask_BlendPalInAndOutByTag
 
 	thumb_func_start PrepareAffineAnimInTaskData
 PrepareAffineAnimInTaskData: @ 0x080A75C4
@@ -4899,8 +4899,8 @@ LoadPointerFromVars: @ 0x080A7918
 	.align 2, 0
 	thumb_func_end LoadPointerFromVars
 
-	thumb_func_start sub_080A7924
-sub_080A7924: @ 0x080A7924
+	thumb_func_start PrepareEruptAnimTaskData
+PrepareEruptAnimTaskData: @ 0x080A7924
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -4953,10 +4953,10 @@ sub_080A7924: @ 0x080A7924
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080A7924
+	thumb_func_end PrepareEruptAnimTaskData
 
-	thumb_func_start sub_080A7990
-sub_080A7990: @ 0x080A7990
+	thumb_func_start UpdateEruptAnimTask
+UpdateEruptAnimTask: @ 0x080A7990
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x18]
@@ -5021,7 +5021,7 @@ _080A79FE:
 	bx r1
 	.align 2, 0
 _080A7A04: .4byte 0x020205AC
-	thumb_func_end sub_080A7990
+	thumb_func_end UpdateEruptAnimTask
 
 	thumb_func_start AnimTask_GetFrustrationPowerLevel
 AnimTask_GetFrustrationPowerLevel: @ 0x080A7A08
@@ -5052,8 +5052,8 @@ _080A7A34: .4byte 0x020380BA
 _080A7A38: .4byte 0x020380BE
 	thumb_func_end AnimTask_GetFrustrationPowerLevel
 
-	thumb_func_start sub_080A7A3C
-sub_080A7A3C: @ 0x080A7A3C
+	thumb_func_start SetPriorityForVisibleBattlers
+SetPriorityForVisibleBattlers: @ 0x080A7A3C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5180,10 +5180,10 @@ _080A7B30: .4byte 0x020380D7
 _080A7B34: .4byte 0x020205AC
 _080A7B38: .4byte 0x02023E88
 _080A7B3C: .4byte 0x020380D6
-	thumb_func_end sub_080A7A3C
+	thumb_func_end SetPriorityForVisibleBattlers
 
-	thumb_func_start sub_080A7B40
-sub_080A7B40: @ 0x080A7B40
+	thumb_func_start InitPrioritiesForVisibleBattlers
+InitPrioritiesForVisibleBattlers: @ 0x080A7B40
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	ldr r0, _080A7BA0
@@ -5237,7 +5237,7 @@ _080A7B9A:
 _080A7BA0: .4byte 0x02023D10
 _080A7BA4: .4byte 0x020205AC
 _080A7BA8: .4byte 0x02023E88
-	thumb_func_end sub_080A7B40
+	thumb_func_end InitPrioritiesForVisibleBattlers
 
 	thumb_func_start GetBattlerSpriteSubpriority
 GetBattlerSpriteSubpriority: @ 0x080A7BAC
@@ -5344,8 +5344,8 @@ _080A7C54:
 	.align 2, 0
 	thumb_func_end GetBattlerSpriteBGPriorityRank
 
-	thumb_func_start sub_080A7C5C
-sub_080A7C5C: @ 0x080A7C5C
+	thumb_func_start CreateAdditionalMonSpriteForMoveAnim
+CreateAdditionalMonSpriteForMoveAnim: @ 0x080A7C5C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5428,7 +5428,7 @@ _080A7CDA:
 	lsls r1, r0, #0x18
 	lsrs r1, r1, #0x18
 	movs r0, #5
-	bl sub_08068438
+	bl ShouldIgnoreDeoxysForm
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -5498,7 +5498,7 @@ _080A7D78:
 	lsls r1, r2, #0x18
 	lsrs r1, r1, #0x18
 	movs r0, #5
-	bl sub_08068438
+	bl ShouldIgnoreDeoxysForm
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -5642,7 +5642,7 @@ _080A7EC8: .4byte sSpriteTemplates_MoveEffectMons
 _080A7ECC: .4byte 0x082D5A68
 _080A7ED0: .4byte 0x020205AC
 _080A7ED4: .4byte 0x082D2F50
-	thumb_func_end sub_080A7C5C
+	thumb_func_end CreateAdditionalMonSpriteForMoveAnim
 
 	thumb_func_start DestroySpriteAndFreeResources_
 DestroySpriteAndFreeResources_: @ 0x080A7ED8

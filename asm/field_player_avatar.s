@@ -49,7 +49,7 @@ player_step: @ 0x0808A324
 	ldr r1, _0808A398
 	adds r5, r0, r1
 	adds r0, r5, #0
-	bl sub_0808BBE4
+	bl HideShowWarpArrow
 	ldrb r0, [r4, #6]
 	cmp r0, #0
 	bne _0808A38A
@@ -126,7 +126,7 @@ _0808A3E0:
 	b _0808A3F6
 _0808A3E8:
 	adds r0, r6, #0
-	bl sub_0808A98C
+	bl CheckForPlayerAvatarStaticCollision
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808A3E0
@@ -928,8 +928,8 @@ _0808A984: .4byte 0x02037230
 _0808A988: .4byte 0x02036FF0
 	thumb_func_end CheckForPlayerAvatarCollision
 
-	thumb_func_start sub_0808A98C
-sub_0808A98C: @ 0x0808A98C
+	thumb_func_start CheckForPlayerAvatarStaticCollision
+CheckForPlayerAvatarStaticCollision: @ 0x0808A98C
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -969,7 +969,7 @@ sub_0808A98C: @ 0x0808A98C
 	str r0, [sp]
 	adds r0, r4, #0
 	adds r3, r6, #0
-	bl sub_0808AAC8
+	bl CheckForObjectEventStaticCollision
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	add sp, #8
@@ -979,7 +979,7 @@ sub_0808A98C: @ 0x0808A98C
 	.align 2, 0
 _0808A9F0: .4byte 0x02037230
 _0808A9F4: .4byte 0x02036FF0
-	thumb_func_end sub_0808A98C
+	thumb_func_end CheckForPlayerAvatarStaticCollision
 
 	thumb_func_start CheckForEventObjectCollision
 CheckForEventObjectCollision: @ 0x0808A9F8
@@ -1015,7 +1015,7 @@ CheckForEventObjectCollision: @ 0x0808A9F8
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl sub_0808AB20
+	bl CanStopSurfing
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808AA48
@@ -1046,7 +1046,7 @@ _0808AA6C:
 	mov r0, r8
 	adds r1, r7, #0
 	adds r2, r6, #0
-	bl sub_0808AB9C
+	bl TryPushBoulder
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808AA88
@@ -1088,8 +1088,8 @@ _0808AAB6:
 	.align 2, 0
 	thumb_func_end CheckForEventObjectCollision
 
-	thumb_func_start sub_0808AAC8
-sub_0808AAC8: @ 0x0808AAC8
+	thumb_func_start CheckForObjectEventStaticCollision
+CheckForObjectEventStaticCollision: @ 0x0808AAC8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r4, [sp, #0x18]
@@ -1134,10 +1134,10 @@ _0808AB16:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0808AAC8
+	thumb_func_end CheckForObjectEventStaticCollision
 
-	thumb_func_start sub_0808AB20
-sub_0808AB20: @ 0x0808AB20
+	thumb_func_start CanStopSurfing
+CanStopSurfing: @ 0x0808AB20
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -1169,7 +1169,7 @@ sub_0808AB20: @ 0x0808AB20
 	cmp r0, #0x10
 	bne _0808AB70
 	adds r0, r6, #0
-	bl sub_0808C0B4
+	bl CreateStopSurfingTask
 	movs r0, #1
 	b _0808AB72
 	.align 2, 0
@@ -1180,7 +1180,7 @@ _0808AB72:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0808AB20
+	thumb_func_end CanStopSurfing
 
 	thumb_func_start ShouldJumpLedge
 ShouldJumpLedge: @ 0x0808AB78
@@ -1205,8 +1205,8 @@ _0808AB96:
 	.align 2, 0
 	thumb_func_end ShouldJumpLedge
 
-	thumb_func_start sub_0808AB9C
-sub_0808AB9C: @ 0x0808AB9C
+	thumb_func_start TryPushBoulder
+TryPushBoulder: @ 0x0808AB9C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	mov r3, sp
@@ -1287,7 +1287,7 @@ _0808AC3E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0808AB9C
+	thumb_func_end TryPushBoulder
 
 	thumb_func_start check_acro_bike_metatile
 check_acro_bike_metatile: @ 0x0808AC48
@@ -1586,7 +1586,7 @@ PlayerAvatarTransition_Surfing: @ 0x0808AE3C
 	lsrs r0, r0, #0x18
 	strb r0, [r4, #0x1a]
 	movs r1, #1
-	bl sub_081554E8
+	bl SetSurfBlob_BobState
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -1613,7 +1613,7 @@ PlayerAvatarTransition_Underwater: @ 0x0808AE98
 	movs r0, #0x10
 	bl SetPlayerAvatarStateMask
 	ldrb r0, [r4, #4]
-	bl sub_0815573C
+	bl StartUnderwaterSurfBlobBobbing
 	strb r0, [r4, #0x1a]
 	pop {r4}
 	pop {r0}
@@ -1632,8 +1632,8 @@ PlayerAvatarTransition_ReturnToField: @ 0x0808AECC
 _0808AED8: .4byte 0x02037230
 	thumb_func_end PlayerAvatarTransition_ReturnToField
 
-	thumb_func_start sub_0808AEDC
-sub_0808AEDC: @ 0x0808AEDC
+	thumb_func_start UpdatePlayerAvatarTransitionState
+UpdatePlayerAvatarTransitionState: @ 0x0808AEDC
 	push {r4, lr}
 	ldr r4, _0808AF08
 	movs r0, #0
@@ -1666,7 +1666,7 @@ _0808AF1A:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0808AEDC
+	thumb_func_end UpdatePlayerAvatarTransitionState
 
 	thumb_func_start player_is_anim_in_certain_ranges
 player_is_anim_in_certain_ranges: @ 0x0808AF20
@@ -1816,8 +1816,8 @@ _0808B018: .4byte 0x02036FF0
 _0808B01C: .4byte 0x02037230
 	thumb_func_end PlayerGetCopyableMovement
 
-	thumb_func_start sub_0808B020
-sub_0808B020: @ 0x0808B020
+	thumb_func_start PlayerForceSetHeldMovement
+PlayerForceSetHeldMovement: @ 0x0808B020
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -1835,7 +1835,7 @@ sub_0808B020: @ 0x0808B020
 	.align 2, 0
 _0808B040: .4byte 0x02037230
 _0808B044: .4byte 0x02036FF0
-	thumb_func_end sub_0808B020
+	thumb_func_end PlayerForceSetHeldMovement
 
 	thumb_func_start PlayerSetAnimId
 PlayerSetAnimId: @ 0x0808B048
@@ -1915,7 +1915,7 @@ PlayerGoSpeed4: @ 0x0808B0CC
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092D7C
+	bl GetWalkFasterMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #2
@@ -2051,8 +2051,8 @@ PlayerJumpLedge: @ 0x0808B1A4
 	bx r0
 	thumb_func_end PlayerJumpLedge
 
-	thumb_func_start sub_0808B1C8
-sub_0808B1C8: @ 0x0808B1C8
+	thumb_func_start PlayerFreeze
+PlayerFreeze: @ 0x0808B1C8
 	push {r4, lr}
 	ldr r4, _0808B204
 	ldrb r0, [r4, #3]
@@ -2077,7 +2077,7 @@ _0808B1D6:
 	bl sub_08092CA0
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_0808B020
+	bl PlayerForceSetHeldMovement
 _0808B1FE:
 	pop {r4}
 	pop {r0}
@@ -2085,7 +2085,7 @@ _0808B1FE:
 	.align 2, 0
 _0808B204: .4byte 0x02037230
 _0808B208: .4byte 0x02036FF0
-	thumb_func_end sub_0808B1C8
+	thumb_func_end PlayerFreeze
 
 	thumb_func_start PlayerIdleWheelie
 PlayerIdleWheelie: @ 0x0808B20C
@@ -2205,8 +2205,8 @@ PlayerAcroTurnJump: @ 0x0808B2C0
 	bx r0
 	thumb_func_end PlayerAcroTurnJump
 
-	thumb_func_start sub_0808B2E4
-sub_0808B2E4: @ 0x0808B2E4
+	thumb_func_start PlayerWheelieInPlace
+PlayerWheelieInPlace: @ 0x0808B2E4
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2222,10 +2222,10 @@ sub_0808B2E4: @ 0x0808B2E4
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0808B2E4
+	thumb_func_end PlayerWheelieInPlace
 
-	thumb_func_start sub_0808B308
-sub_0808B308: @ 0x0808B308
+	thumb_func_start PlayerPopWheelieWhileMoving
+PlayerPopWheelieWhileMoving: @ 0x0808B308
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2236,10 +2236,10 @@ sub_0808B308: @ 0x0808B308
 	bl PlayerSetAnimId
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0808B308
+	thumb_func_end PlayerPopWheelieWhileMoving
 
-	thumb_func_start sub_0808B320
-sub_0808B320: @ 0x0808B320
+	thumb_func_start PlayerWheelieMove
+PlayerWheelieMove: @ 0x0808B320
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2250,10 +2250,10 @@ sub_0808B320: @ 0x0808B320
 	bl PlayerSetAnimId
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0808B320
+	thumb_func_end PlayerWheelieMove
 
-	thumb_func_start sub_0808B338
-sub_0808B338: @ 0x0808B338
+	thumb_func_start PlayerEndWheelieWhileMoving
+PlayerEndWheelieWhileMoving: @ 0x0808B338
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2264,7 +2264,7 @@ sub_0808B338: @ 0x0808B338
 	bl PlayerSetAnimId
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0808B338
+	thumb_func_end PlayerEndWheelieWhileMoving
 
 	thumb_func_start PlayCollisionSoundIfNotFacingWarp
 PlayCollisionSoundIfNotFacingWarp: @ 0x0808B350
@@ -2577,8 +2577,8 @@ _0808B5EC: .4byte 0x02036FF0
 _0808B5F0: .4byte 0x02037230
 	thumb_func_end PlayerGetZCoord
 
-	thumb_func_start sub_0808B5F4
-sub_0808B5F4: @ 0x0808B5F4
+	thumb_func_start MovePlayerToMapCoords
+MovePlayerToMapCoords: @ 0x0808B5F4
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -2600,7 +2600,7 @@ sub_0808B5F4: @ 0x0808B5F4
 	.align 2, 0
 _0808B61C: .4byte 0x02037230
 _0808B620: .4byte 0x02036FF0
-	thumb_func_end sub_0808B5F4
+	thumb_func_end MovePlayerToMapCoords
 
 	thumb_func_start TestPlayerAvatarFlags
 TestPlayerAvatarFlags: @ 0x0808B624
@@ -2613,14 +2613,14 @@ TestPlayerAvatarFlags: @ 0x0808B624
 _0808B630: .4byte 0x02037230
 	thumb_func_end TestPlayerAvatarFlags
 
-	thumb_func_start sub_0808B634
-sub_0808B634: @ 0x0808B634
+	thumb_func_start GetPlayerAvatarFlags
+GetPlayerAvatarFlags: @ 0x0808B634
 	ldr r0, _0808B63C
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
 _0808B63C: .4byte 0x02037230
-	thumb_func_end sub_0808B634
+	thumb_func_end GetPlayerAvatarFlags
 
 	thumb_func_start GetPlayerAvatarObjectId
 GetPlayerAvatarObjectId: @ 0x0808B640
@@ -3171,8 +3171,8 @@ _0808BA04: .4byte 0x02036FF0
 _0808BA08: .4byte 0x02037230
 	thumb_func_end InitPlayerAvatar
 
-	thumb_func_start sub_0808BA0C
-sub_0808BA0C: @ 0x0808BA0C
+	thumb_func_start SetPlayerInvisibility
+SetPlayerInvisibility: @ 0x0808BA0C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3224,10 +3224,10 @@ _0808BA64:
 _0808BA6C: .4byte 0x02036FF0
 _0808BA70: .4byte 0x02037230
 _0808BA74: .4byte 0x020205AC
-	thumb_func_end sub_0808BA0C
+	thumb_func_end SetPlayerInvisibility
 
-	thumb_func_start sub_0808BA78
-sub_0808BA78: @ 0x0808BA78
+	thumb_func_start SetPlayerAvatarFieldMove
+SetPlayerAvatarFieldMove: @ 0x0808BA78
 	push {r4, r5, lr}
 	ldr r5, _0808BAB4
 	ldrb r0, [r5, #5]
@@ -3258,10 +3258,10 @@ sub_0808BA78: @ 0x0808BA78
 _0808BAB4: .4byte 0x02037230
 _0808BAB8: .4byte 0x02036FF0
 _0808BABC: .4byte 0x020205AC
-	thumb_func_end sub_0808BA78
+	thumb_func_end SetPlayerAvatarFieldMove
 
-	thumb_func_start sub_0808BAC0
-sub_0808BAC0: @ 0x0808BAC0
+	thumb_func_start SetPlayerAvatarFishing
+SetPlayerAvatarFishing: @ 0x0808BAC0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -3300,10 +3300,10 @@ sub_0808BAC0: @ 0x0808BAC0
 _0808BB0C: .4byte 0x02037230
 _0808BB10: .4byte 0x02036FF0
 _0808BB14: .4byte 0x020205AC
-	thumb_func_end sub_0808BAC0
+	thumb_func_end SetPlayerAvatarFishing
 
-	thumb_func_start sub_0808BB18
-sub_0808BB18: @ 0x0808BB18
+	thumb_func_start PlayerUseAcroBikeOnBumpySlope
+PlayerUseAcroBikeOnBumpySlope: @ 0x0808BB18
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -3354,10 +3354,10 @@ sub_0808BB18: @ 0x0808BB18
 _0808BB80: .4byte 0x02037230
 _0808BB84: .4byte 0x02036FF0
 _0808BB88: .4byte 0x020205AC
-	thumb_func_end sub_0808BB18
+	thumb_func_end PlayerUseAcroBikeOnBumpySlope
 
-	thumb_func_start sub_0808BB8C
-sub_0808BB8C: @ 0x0808BB8C
+	thumb_func_start SetPlayerAvatarWatering
+SetPlayerAvatarWatering: @ 0x0808BB8C
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -3396,10 +3396,10 @@ sub_0808BB8C: @ 0x0808BB8C
 _0808BBD8: .4byte 0x02037230
 _0808BBDC: .4byte 0x02036FF0
 _0808BBE0: .4byte 0x020205AC
-	thumb_func_end sub_0808BB8C
+	thumb_func_end SetPlayerAvatarWatering
 
-	thumb_func_start sub_0808BBE4
-sub_0808BBE4: @ 0x0808BBE4
+	thumb_func_start HideShowWarpArrow
+HideShowWarpArrow: @ 0x0808BBE4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3471,7 +3471,7 @@ _0808BC66:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0808BBE4
+	thumb_func_end HideShowWarpArrow
 
 	thumb_func_start StartStrengthAnim
 StartStrengthAnim: @ 0x0808BC74
@@ -3549,8 +3549,8 @@ _0808BD00: .4byte 0x02036FF0
 _0808BD04: .4byte 0x02037230
 	thumb_func_end Task_BumpBoulder
 
-	thumb_func_start sub_0808BD08
-sub_0808BD08: @ 0x0808BD08
+	thumb_func_start PushBoulder_Start
+PushBoulder_Start: @ 0x0808BD08
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptContext2_Enable
@@ -3566,7 +3566,7 @@ sub_0808BD08: @ 0x0808BD08
 	bx r1
 	.align 2, 0
 _0808BD24: .4byte 0x02037230
-	thumb_func_end sub_0808BD08
+	thumb_func_end PushBoulder_Start
 
 	thumb_func_start do_boulder_dust
 do_boulder_dust: @ 0x0808BD28
@@ -3655,8 +3655,8 @@ _0808BDE0: .4byte 0x020388A8
 _0808BDE4: .4byte 0x020205AC
 	thumb_func_end do_boulder_dust
 
-	thumb_func_start sub_0808BDE8
-sub_0808BDE8: @ 0x0808BDE8
+	thumb_func_start PushBoulder_End
+PushBoulder_End: @ 0x0808BDE8
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
@@ -3691,7 +3691,7 @@ _0808BE2A:
 	.align 2, 0
 _0808BE34: .4byte 0x02037230
 _0808BE38: .4byte 0x0808BCB1
-	thumb_func_end sub_0808BDE8
+	thumb_func_end PushBoulder_End
 
 	thumb_func_start DoPlayerMatJump
 DoPlayerMatJump: @ 0x0808BE3C
@@ -4019,8 +4019,8 @@ _0808C0AC: .4byte 0x02037230
 _0808C0B0: .4byte 0x0808BF35
 	thumb_func_end PlayerAvatar_SecretBaseMatSpinStep3
 
-	thumb_func_start sub_0808C0B4
-sub_0808C0B4: @ 0x0808C0B4
+	thumb_func_start CreateStopSurfingTask
+CreateStopSurfingTask: @ 0x0808C0B4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -4057,7 +4057,7 @@ sub_0808C0B4: @ 0x0808C0B4
 _0808C100: .4byte 0x02037230
 _0808C104: .4byte 0x0808C10D
 _0808C108: .4byte 0x03005B60
-	thumb_func_end sub_0808C0B4
+	thumb_func_end CreateStopSurfingTask
 
 	thumb_func_start taskFF_0805D1D4
 taskFF_0805D1D4: @ 0x0808C10C
@@ -4084,7 +4084,7 @@ taskFF_0805D1D4: @ 0x0808C10C
 _0808C138:
 	ldrb r0, [r5, #0x1a]
 	movs r1, #2
-	bl sub_081554E8
+	bl SetSurfBlob_BobState
 	ldr r0, _0808C170
 	lsls r4, r6, #2
 	adds r4, r4, r6
@@ -4110,8 +4110,8 @@ _0808C170: .4byte 0x03005B60
 _0808C174: .4byte 0x0808C179
 	thumb_func_end taskFF_0805D1D4
 
-	thumb_func_start sub_0808C178
-sub_0808C178: @ 0x0808C178
+	thumb_func_start Task_WaitStopSurfing
+Task_WaitStopSurfing: @ 0x0808C178
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -4163,7 +4163,7 @@ _0808C1DE:
 _0808C1E4: .4byte 0x02037230
 _0808C1E8: .4byte 0x02036FF0
 _0808C1EC: .4byte 0x020205AC
-	thumb_func_end sub_0808C178
+	thumb_func_end Task_WaitStopSurfing
 
 	thumb_func_start StartFishing
 StartFishing: @ 0x0808C1F0
@@ -4295,7 +4295,7 @@ Fishing2: @ 0x0808C27C
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_0808BAC0
+	bl SetPlayerAvatarFishing
 	ldrh r0, [r5, #8]
 	adds r0, #1
 	strh r0, [r5, #8]
@@ -4339,7 +4339,7 @@ Fishing4: @ 0x0808C338
 	adds r4, r0, #0
 	movs r0, #0
 	movs r1, #1
-	bl sub_08197650
+	bl LoadMessageBoxAndFrameGfx
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	movs r1, #0
@@ -4768,7 +4768,7 @@ _0808C62C:
 	ldrb r0, [r1, #0x1a]
 	movs r1, #0
 	movs r2, #0
-	bl sub_08155540
+	bl SetSurfBlob_PlayerOffset
 _0808C68A:
 	ldr r2, _0808C6BC
 	ldrb r1, [r7, #4]
@@ -4809,7 +4809,7 @@ _0808C6C8:
 	lsrs r0, r0, #0x18
 	bl FishingWildEncounter
 	movs r0, #1
-	bl sub_080EE470
+	bl RecordFishingAttemptForTV
 	ldr r0, _0808C700
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -4993,7 +4993,7 @@ Fishing15: @ 0x0808C7FC
 	ldrb r0, [r1, #0x1a]
 	movs r1, #0
 	movs r2, #0
-	bl sub_08155540
+	bl SetSurfBlob_PlayerOffset
 _0808C862:
 	ldrb r1, [r5, #4]
 	lsls r0, r1, #4
@@ -5042,7 +5042,7 @@ Fishing16: @ 0x0808C89C
 	movs r1, #1
 	bl DrawDialogueFrame
 	movs r0, #0
-	bl sub_080EE470
+	bl RecordFishingAttemptForTV
 	ldr r0, _0808C8E4
 	bl FindTaskIdByFunc
 	lsls r0, r0, #0x18
@@ -5175,7 +5175,7 @@ _0808C9AA:
 	movs r1, #0x26
 	ldrsh r2, [r4, r1]
 	movs r1, #1
-	bl sub_08155540
+	bl SetSurfBlob_PlayerOffset
 _0808C9CE:
 	pop {r4, r5, r6, r7}
 	pop {r0}

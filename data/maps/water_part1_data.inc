@@ -586,7 +586,7 @@ sWeatherBallIceDownSpriteTemplate_2: @ 0x08571180
 gWeatherBallIceDownData: @ 0x08571198
 	@ analyzed canonical ROM range 0x08571198-0x085711AF
 sWeatherBallIceDownSpriteTemplate_3: @ 0x08571198
-	rodata_sprite_template 0x27D9, 0x27D9, gOamData_AffineOff_ObjNormal_16x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_0810A13C
+	rodata_sprite_template 0x27D9, 0x27D9, gOamData_AffineOff_ObjNormal_16x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimEruptionLaunchRock
 	@ Eruption launch-rock initial speeds. Canonical layout: static const s16 [7][2].
 	.globl sEruptionLaunchRockSpeeds
 sEruptionLaunchRockSpeeds: @ 0x085711B0
@@ -600,7 +600,7 @@ sEruptionLaunchRockSpeeds: @ 0x085711B0
 	.2byte 4, -7
 sFireEffectSpriteTemplate: @ 0x085711CC
 	@ ANALYSIS: SEMANTIC_SPRITE_TEMPLATE addr=0x085711CC size=0x18
-	rodata_sprite_template 0x27D9, 0x27D9, gOamData_AffineOff_ObjNormal_32x32, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_0810A260
+	rodata_sprite_template 0x27D9, 0x27D9, gOamData_AffineOff_ObjNormal_32x32, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimEruptionFallingRock
 	@ Fire AnimCmd sequences used by sFireEffectSpriteTemplate_2.
 	@ ANALYSIS: SEMANTIC_ANIM_CMD_TABLE addr=0x085711E4 size=0x3C count=4
 sAnim_FireEffect: @ 0x085711E4
@@ -625,7 +625,7 @@ sAnims_FireEffect: @ 0x08571210
 	.4byte sAnim_FireEffect_4
 sFireEffectSpriteTemplate_2: @ 0x08571220
 	@ ANALYSIS: SEMANTIC_SPRITE_TEMPLATE addr=0x08571220 size=0x18
-	rodata_sprite_template 0x27F7, 0x27F7, gOamData_AffineOff_ObjNormal_16x16, sAnims_FireEffect, 0, gDummySpriteAffineAnimTable, sub_0810A34C
+	rodata_sprite_template 0x27F7, 0x27F7, gOamData_AffineOff_ObjNormal_16x16, sAnims_FireEffect, 0, gDummySpriteAffineAnimTable, AnimWillOWispOrb
 	@ Fire AnimCmd sequence used by sFireEffectSpriteTemplate_3.
 	@ ANALYSIS: SEMANTIC_ANIM_CMD_TABLE addr=0x08571238 size=0x18 count=1
 sAnim_FireEffect_5: @ 0x08571238
@@ -638,7 +638,7 @@ sAnims_FireEffect_2: @ 0x0857124C
 	.4byte sAnim_FireEffect_5
 sFireEffectSpriteTemplate_3: @ 0x08571250
 	@ ANALYSIS: SEMANTIC_SPRITE_TEMPLATE addr=0x08571250 size=0x18
-	rodata_sprite_template 0x27F8, 0x27F8, gOamData_AffineOff_ObjNormal_32x32, sAnims_FireEffect_2, 0, gDummySpriteAffineAnimTable, sub_0810A500
+	rodata_sprite_template 0x27F8, 0x27F8, gOamData_AffineOff_ObjNormal_32x32, sAnims_FireEffect_2, 0, gDummySpriteAffineAnimTable, AnimWillOWispFire
 	@ Shake direction pattern 0; only indices 0..9 are accessed by sub_0810A8E4.
 	.globl sShakeDirsPattern0
 sShakeDirsPattern0: @ 0x08571268

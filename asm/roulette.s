@@ -32,7 +32,7 @@ sub_0814032C: @ 0x0814032C
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
 	bl TransferPlttBuffer
-	bl sub_081428DC
+	bl UpdateWheelPosition
 	ldr r4, _081403A0
 	ldr r0, [r4]
 	ldrh r0, [r0, #0x26]
@@ -195,7 +195,7 @@ sub_08140450: @ 0x08140450
 	bl SetBgTilemapBuffer
 	ldr r0, _081404D0
 	bl InitWindows
-	bl sub_08196DF4
+	bl InitTextBoxGfxAndPrinters
 	ldr r0, _081404D4
 	strb r5, [r0]
 	ldr r0, _081404D8
@@ -526,13 +526,13 @@ _08140770:
 _08140784: .4byte sWheel_Tilemap
 _08140788:
 	movs r0, #0
-	bl sub_08142CD8
-	bl sub_08143A94
-	bl sub_081439E8
+	bl LoadOrFreeMiscSpritePalettesAndSheets
+	bl CreateWheelBallSprites
+	bl CreateWheelCenterSprite
 	bl sub_081433E0
-	bl sub_08142D9C
-	bl sub_08143048
-	bl sub_081432B0
+	bl CreateGridSprites
+	bl CreateGridBallSprites
+	bl CreateWheelIconSprites
 	b _081408C0
 _081407A8:
 	bl AnimateSprites
@@ -540,13 +540,13 @@ _081407A8:
 	bl GetCoins
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_081435E0
+	bl SetCreditDigits
 	movs r0, #6
-	bl sub_081437F8
+	bl SetBallCounterNumLeft
 	movs r0, #0
-	bl sub_0814379C
+	bl SetMultiplierSprite
 	movs r0, #0
-	bl sub_081425C4
+	bl DrawGridBackground
 	ldr r4, _08140808
 	ldrb r0, [r4]
 	movs r1, #0
@@ -764,18 +764,18 @@ sub_08140970: @ 0x08140970
 	adds r0, r0, r1
 	strh r5, [r0, #0x14]
 	adds r0, r4, #0
-	bl sub_081420BC
-	bl sub_08142138
-	bl sub_08143B0C
+	bl ResetBallDataForNewSpin
+	bl ResetHits
+	bl HideWheelBalls
 	movs r0, #0
-	bl sub_081425C4
+	bl DrawGridBackground
 	movs r0, #6
-	bl sub_081437F8
+	bl SetBallCounterNumLeft
 	ldr r1, _081409D4
 	ldr r2, _081409D8
 	adds r0, r4, #0
 	movs r3, #3
-	bl sub_08142044
+	bl StartTaskAfterDelayOrInput
 _081409C6:
 	pop {r4, r5}
 	pop {r0}
@@ -862,7 +862,7 @@ sub_08140A5C: @ 0x08140A5C
 	ldrb r0, [r0]
 	bl DestroyTask
 	adds r0, r4, #0
-	bl sub_08141EAC
+	bl ExitRoulette
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -1074,7 +1074,7 @@ sub_08140C2C: @ 0x08140C2C
 	lsls r4, r4, #3
 	adds r4, r4, r1
 	ldrb r0, [r4, #0x10]
-	bl sub_0814379C
+	bl SetMultiplierSprite
 	ldrb r0, [r4, #0x10]
 	bl sub_08140A80
 	pop {r4}
@@ -1208,13 +1208,13 @@ _08140D36:
 	movs r5, #0
 	strh r3, [r4, #0x10]
 	adds r0, r6, #0
-	bl sub_081420BC
+	bl ResetBallDataForNewSpin
 	ldrb r0, [r4, #0x10]
-	bl sub_081425C4
+	bl DrawGridBackground
 	ldrb r0, [r4, #0x10]
-	bl sub_0814379C
+	bl SetMultiplierSprite
 	ldrb r0, [r4, #0x10]
-	bl sub_0814234C
+	bl FlashSelectionOnWheel
 	strh r5, [r4, #0xa]
 	ldr r0, _08140D6C
 	str r0, [r4]
@@ -1430,7 +1430,7 @@ _08140EE8:
 	lsls r4, r4, #3
 	adds r4, r4, r0
 	ldrb r0, [r4, #0x10]
-	bl sub_081425C4
+	bl DrawGridBackground
 	adds r0, r7, #0
 	bl sub_08140C2C
 	mov r1, sb
@@ -1441,7 +1441,7 @@ _08140EE8:
 	ldr r0, [r5]
 	adds r0, #0xb8
 	ldr r1, _08141020
-	bl sub_08151A78
+	bl RouletteFlash_Stop
 	ldr r5, [r5]
 	movs r2, #0xb8
 	lsls r2, r2, #1
@@ -1465,7 +1465,7 @@ _08140EE8:
 	ands r1, r0
 	strb r1, [r2]
 	ldrb r0, [r4, #0x10]
-	bl sub_0814234C
+	bl FlashSelectionOnWheel
 	movs r4, #0
 	mov sb, r6
 	ldr r1, _08141024
@@ -1586,7 +1586,7 @@ sub_08141034: @ 0x08141034
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_080EF7A8
+	bl IncrementDailyRouletteUses
 	ldr r0, _08141054
 	ldr r1, [r0]
 	movs r0, #0xff
@@ -1654,7 +1654,7 @@ sub_0814108C: @ 0x0814108C
 	adds r1, #0x1b
 	adds r1, r1, r0
 	ldrb r0, [r1]
-	bl sub_08142820
+	bl GetMultiplier
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r5, #0xc]
@@ -1665,7 +1665,7 @@ sub_0814108C: @ 0x0814108C
 	adds r1, #0x1b
 	adds r1, r1, r0
 	ldrb r0, [r1]
-	bl sub_0814379C
+	bl SetMultiplierSprite
 	ldr r0, [r4]
 	ldrb r1, [r0, #0x19]
 	ldrh r0, [r5, #0x22]
@@ -1678,7 +1678,7 @@ sub_0814108C: @ 0x0814108C
 	strh r0, [r5, #0x22]
 _081410EC:
 	ldrh r0, [r5, #0x22]
-	bl sub_081435E0
+	bl SetCreditDigits
 	ldr r0, _08141104
 	str r0, [r5]
 	pop {r4, r5}
@@ -1844,10 +1844,10 @@ _0814122C: .4byte 0x08007141
 _08141230:
 	movs r0, #1
 	movs r1, #0xff
-	bl sub_08142F3C
+	bl ShowHideGridIcons
 	movs r0, #1
 	movs r1, #0xff
-	bl sub_08143104
+	bl ShowHideGridBalls
 	ldr r0, _08141250
 	str r0, [r4]
 	movs r0, #0
@@ -2379,7 +2379,7 @@ sub_08141624: @ 0x08141624
 	subs r0, r0, r1
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_081437F8
+	bl SetBallCounterNumLeft
 	movs r0, #0x5c
 	bl m4aSongNumStart
 	ldr r0, _08141698
@@ -2444,7 +2444,7 @@ _081416DC:
 	adds r0, #0x7e
 	ldrb r1, [r0]
 	adds r0, r4, #0
-	bl sub_08142198
+	bl RecordHit
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, [r6]
@@ -2454,7 +2454,7 @@ _081416DC:
 	adds r2, #0x1b
 	adds r2, r2, r1
 	ldrb r1, [r2]
-	bl sub_081422B0
+	bl IsHitInBetSelection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r5, #0x12]
@@ -2464,7 +2464,7 @@ _081416DC:
 	adds r0, #0xb8
 	movs r1, #0x80
 	lsls r1, r1, #5
-	bl sub_08151A24
+	bl RouletteFlash_Enable
 _08141728:
 	ldr r0, _08141750
 	adds r1, r7, r4
@@ -2499,18 +2499,18 @@ _08141758:
 	adds r1, #0x1b
 	adds r1, r1, r0
 	ldrb r0, [r1]
-	bl sub_081425C4
+	bl DrawGridBackground
 	ldrh r1, [r4, #0x20]
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	movs r0, #0
-	bl sub_08142F3C
+	bl ShowHideGridIcons
 	ldrb r1, [r4, #0x14]
 	subs r1, #1
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	movs r0, #0
-	bl sub_08143104
+	bl ShowHideGridBalls
 	movs r0, #0x20
 	strh r0, [r4, #0xa]
 	ldr r0, _08141798
@@ -2580,7 +2580,7 @@ _08141808:
 	ldrh r0, [r4, #0x20]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_0814321C
+	bl ShowHideWinSlotCursor
 	movs r1, #0x12
 	ldrsh r0, [r4, r1]
 	cmp r0, #1
@@ -2642,10 +2642,10 @@ _0814186A:
 	bne _081418BC
 	movs r0, #0
 	movs r1, #0xff
-	bl sub_08142F3C
+	bl ShowHideGridIcons
 	movs r0, #0
 	movs r1, #0xff
-	bl sub_08143104
+	bl ShowHideGridBalls
 	b _081418BC
 	.align 2, 0
 _08141890: .4byte 0x03005B60
@@ -2654,20 +2654,20 @@ _08141894:
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	movs r0, #0
-	bl sub_08142F3C
+	bl ShowHideGridIcons
 	ldrb r1, [r4, #0x14]
 	subs r1, #1
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	movs r0, #0
-	bl sub_08143104
+	bl ShowHideGridBalls
 	b _081418BC
 _081418B0:
 	ldr r1, _081418C4
 	adds r0, r2, #0
 	movs r2, #0x1e
 	movs r3, #0
-	bl sub_08142044
+	bl StartTaskAfterDelayOrInput
 _081418BC:
 	pop {r4}
 	pop {r0}
@@ -2716,7 +2716,7 @@ _08141910:
 	ldr r2, _08141928
 	adds r0, r5, #0
 	movs r3, #3
-	bl sub_08142044
+	bl StartTaskAfterDelayOrInput
 	b _08141950
 	.align 2, 0
 _08141920: .4byte 0x03005B60
@@ -2738,7 +2738,7 @@ _0814192C:
 	ldr r2, _08141960
 	adds r0, r5, #0
 	movs r3, #3
-	bl sub_08142044
+	bl StartTaskAfterDelayOrInput
 _08141950:
 	pop {r4, r5}
 	pop {r0}
@@ -2883,7 +2883,7 @@ _08141A74:
 	movs r0, #0x15
 	bl m4aSongNumStart
 	ldrh r0, [r4, #0x22]
-	bl sub_081435E0
+	bl SetCreditDigits
 	movs r2, #0x22
 	ldrsh r1, [r4, r2]
 	ldr r0, _08141A94
@@ -2920,7 +2920,7 @@ _08141AAE:
 	ldr r2, _08141ADC
 	adds r0, r6, #0
 	movs r3, #3
-	bl sub_08142044
+	bl StartTaskAfterDelayOrInput
 _08141ACC:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -3018,7 +3018,7 @@ sub_08141B88: @ 0x08141B88
 	ldr r0, [r5]
 	adds r0, #0xb8
 	ldr r1, _08141C0C
-	bl sub_08151A78
+	bl RouletteFlash_Stop
 	ldr r6, [r5]
 	movs r0, #0xb8
 	lsls r0, r0, #1
@@ -3107,7 +3107,7 @@ sub_08141C20: @ 0x08141C20
 	adds r1, r1, r0
 	strb r2, [r1]
 	movs r0, #0
-	bl sub_081425C4
+	bl DrawGridBackground
 	ldr r3, _08141D08
 	ldr r0, [r4]
 	adds r0, #0x6c
@@ -3230,7 +3230,7 @@ _08141D56:
 	ldr r2, _08141D74
 	adds r0, r6, #0
 	movs r3, #3
-	bl sub_08142044
+	bl StartTaskAfterDelayOrInput
 	b _08141DBA
 	.align 2, 0
 _08141D64: .4byte 0x0000270F
@@ -3267,7 +3267,7 @@ _08141D84:
 	adds r0, r6, #0
 	movs r2, #0x3c
 	movs r3, #3
-	bl sub_08142044
+	bl StartTaskAfterDelayOrInput
 _08141DBA:
 	add sp, #0xc
 	pop {r3}
@@ -3295,13 +3295,13 @@ dp01t_12_3_battle_menu: @ 0x08141DD4
 	adds r0, r0, r1
 	strh r4, [r0, #0x14]
 	adds r0, r5, #0
-	bl sub_081420BC
-	bl sub_08142138
-	bl sub_08143B0C
+	bl ResetBallDataForNewSpin
+	bl ResetHits
+	bl HideWheelBalls
 	movs r0, #0
-	bl sub_081425C4
+	bl DrawGridBackground
 	movs r0, #6
-	bl sub_081437F8
+	bl SetBallCounterNumLeft
 	ldr r7, _08141E80
 	ldr r3, _08141E84
 	movs r6, #5
@@ -3357,7 +3357,7 @@ _08141E0C:
 	ldr r2, _08141E98
 	adds r0, r5, #0
 	movs r3, #3
-	bl sub_08142044
+	bl StartTaskAfterDelayOrInput
 	b _08141EA0
 	.align 2, 0
 _08141E7C: .4byte 0x03005B60
@@ -3380,8 +3380,8 @@ _08141EA0:
 _08141EA8: .4byte 0x081409DD
 	thumb_func_end dp01t_12_3_battle_menu
 
-	thumb_func_start sub_08141EAC
-sub_08141EAC: @ 0x08141EAC
+	thumb_func_start ExitRoulette
+ExitRoulette: @ 0x08141EAC
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -3390,7 +3390,7 @@ sub_08141EAC: @ 0x08141EAC
 	ldr r0, [r4]
 	adds r0, #0xb8
 	ldr r1, _08141EF4
-	bl sub_08151A78
+	bl RouletteFlash_Stop
 	ldr r0, [r4]
 	adds r0, #0xb8
 	bl sub_08151654
@@ -3447,10 +3447,10 @@ _08141F04:
 _08141F38: .4byte 0x02037280
 _08141F3C: .4byte 0x03005B60
 _08141F40: .4byte 0x08141F45
-	thumb_func_end sub_08141EAC
+	thumb_func_end ExitRoulette
 
-	thumb_func_start sub_08141F44
-sub_08141F44: @ 0x08141F44
+	thumb_func_start Task_ExitRoulette
+Task_ExitRoulette: @ 0x08141F44
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -3497,10 +3497,10 @@ _08141FB0: .4byte 0x02021B3A
 _08141FB4: .4byte 0x03005B0C
 _08141FB8: .4byte 0x080AEA65
 _08141FBC: .4byte 0x08085A31
-	thumb_func_end sub_08141F44
+	thumb_func_end Task_ExitRoulette
 
-	thumb_func_start sub_08141FC0
-sub_08141FC0: @ 0x08141FC0
+	thumb_func_start Task_WaitForNextTask
+Task_WaitForNextTask: @ 0x08141FC0
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3566,10 +3566,10 @@ _08142034: .4byte 0x0203A854
 _08142038: .4byte 0x03002360
 _0814203C: .4byte 0x03005B60
 _08142040: .4byte 0x0000FFFF
-	thumb_func_end sub_08141FC0
+	thumb_func_end Task_WaitForNextTask
 
-	thumb_func_start sub_08142044
-sub_08142044: @ 0x08142044
+	thumb_func_start StartTaskAfterDelayOrInput
+StartTaskAfterDelayOrInput: @ 0x08142044
 	push {r4, r5, r6, r7, lr}
 	adds r5, r1, #0
 	lsls r0, r0, #0x18
@@ -3631,10 +3631,10 @@ _081420A6:
 	bx r0
 	.align 2, 0
 _081420B8: .4byte 0x08141FC1
-	thumb_func_end sub_08142044
+	thumb_func_end StartTaskAfterDelayOrInput
 
-	thumb_func_start sub_081420BC
-sub_081420BC: @ 0x081420BC
+	thumb_func_start ResetBallDataForNewSpin
+ResetBallDataForNewSpin: @ 0x081420BC
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -3696,10 +3696,10 @@ _081420FE:
 	.align 2, 0
 _08142130: .4byte 0x0203A854
 _08142134: .4byte 0x03005B60
-	thumb_func_end sub_081420BC
+	thumb_func_end ResetBallDataForNewSpin
 
-	thumb_func_start sub_08142138
-sub_08142138: @ 0x08142138
+	thumb_func_start ResetHits
+ResetHits: @ 0x08142138
 	push {lr}
 	ldr r2, _08142194
 	ldr r1, [r2]
@@ -3745,15 +3745,15 @@ _08142176:
 	bls _08142176
 	movs r0, #1
 	movs r1, #0xff
-	bl sub_08143104
+	bl ShowHideGridBalls
 	pop {r0}
 	bx r0
 	.align 2, 0
 _08142194: .4byte 0x0203A854
-	thumb_func_end sub_08142138
+	thumb_func_end ResetHits
 
-	thumb_func_start sub_08142198
-sub_08142198: @ 0x08142198
+	thumb_func_start RecordHit
+RecordHit: @ 0x08142198
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3896,10 +3896,10 @@ _081422A0: .4byte 0x0203A854
 _081422A4: .4byte 0x03005B60
 _081422A8: .4byte sRouletteSlots
 _081422AC: .4byte sRouletteSlotFlagsBase
-	thumb_func_end sub_08142198
+	thumb_func_end RecordHit
 
-	thumb_func_start sub_081422B0
-sub_081422B0: @ 0x081422B0
+	thumb_func_start IsHitInBetSelection
+IsHitInBetSelection: @ 0x081422B0
 	push {lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -3970,10 +3970,10 @@ _08142346:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081422B0
+	thumb_func_end IsHitInBetSelection
 
-	thumb_func_start sub_0814234C
-sub_0814234C: @ 0x0814234C
+	thumb_func_start FlashSelectionOnWheel
+FlashSelectionOnWheel: @ 0x0814234C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4037,7 +4037,7 @@ _081423B0:
 	ands r3, r1
 	str r3, [sp, #0x18]
 	adds r1, r3, #0
-	bl sub_08151A24
+	bl RouletteFlash_Enable
 	b _081425AA
 	.align 2, 0
 _081423C8: .4byte 0x0203A854
@@ -4273,7 +4273,7 @@ _0814258C:
 	orrs r2, r1
 	str r2, [sp, #0x18]
 	adds r1, r2, #0
-	bl sub_08151A24
+	bl RouletteFlash_Enable
 _081425AA:
 	add sp, #0x20
 	pop {r3, r4, r5}
@@ -4286,10 +4286,10 @@ _081425AA:
 	.align 2, 0
 _081425BC: .4byte gRouletteData_08595D00
 _081425C0: .4byte 0x0203A854
-	thumb_func_end sub_0814234C
+	thumb_func_end FlashSelectionOnWheel
 
-	thumb_func_start sub_081425C4
-sub_081425C4: @ 0x081425C4
+	thumb_func_start DrawGridBackground
+DrawGridBackground: @ 0x081425C4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4304,7 +4304,7 @@ sub_081425C4: @ 0x081425C4
 	strh r0, [r1, #0x2a]
 	movs r0, #0
 	movs r1, #0
-	bl sub_08142F3C
+	bl ShowHideGridIcons
 	ldr r1, [r4]
 	ldr r2, _08142614
 	adds r0, r1, r2
@@ -4579,10 +4579,10 @@ _08142810: .4byte gRouletteData_08595D00
 _08142814: .4byte 0x0203A854
 _08142818: .4byte 0x0000117C
 _0814281C: .4byte 0x0000397C
-	thumb_func_end sub_081425C4
+	thumb_func_end DrawGridBackground
 
-	thumb_func_start sub_08142820
-sub_08142820: @ 0x08142820
+	thumb_func_start GetMultiplier
+GetMultiplier: @ 0x08142820
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -4679,10 +4679,10 @@ _081428D2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08142820
+	thumb_func_end GetMultiplier
 
-	thumb_func_start sub_081428DC
-sub_081428DC: @ 0x081428DC
+	thumb_func_start UpdateWheelPosition
+UpdateWheelPosition: @ 0x081428DC
 	push {r4, r5, r6, lr}
 	ldr r4, _0814297C
 	ldr r0, [r4]
@@ -4759,10 +4759,10 @@ _0814297C: .4byte 0x0203A854
 _08142980: .4byte 0x02021B3A
 _08142984: .4byte 0x02021B38
 _08142988: .4byte 0x0FFF0000
-	thumb_func_end sub_081428DC
+	thumb_func_end UpdateWheelPosition
 
-	thumb_func_start sub_0814298C
-sub_0814298C: @ 0x0814298C
+	thumb_func_start Task_ShowMinBetYesNo
+Task_ShowMinBetYesNo: @ 0x0814298C
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -4776,10 +4776,10 @@ sub_0814298C: @ 0x0814298C
 	bx r0
 	.align 2, 0
 _081429A8: .4byte 0x08595FBC
-	thumb_func_end sub_0814298C
+	thumb_func_end Task_ShowMinBetYesNo
 
-	thumb_func_start sub_081429AC
-sub_081429AC: @ 0x081429AC
+	thumb_func_start Task_FadeToRouletteGame
+Task_FadeToRouletteGame: @ 0x081429AC
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -4802,10 +4802,10 @@ _081429D0:
 	.align 2, 0
 _081429D8: .4byte 0x02037C74
 _081429DC: .4byte 0x08140695
-	thumb_func_end sub_081429AC
+	thumb_func_end Task_FadeToRouletteGame
 
-	thumb_func_start sub_081429E0
-sub_081429E0: @ 0x081429E0
+	thumb_func_start Task_AcceptMinBet
+Task_AcceptMinBet: @ 0x081429E0
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4849,10 +4849,10 @@ sub_081429E0: @ 0x081429E0
 _08142A38: .4byte 0x02037C74
 _08142A3C: .4byte 0x03005B60
 _08142A40: .4byte 0x081429AD
-	thumb_func_end sub_081429E0
+	thumb_func_end Task_AcceptMinBet
 
-	thumb_func_start sub_08142A44
-sub_08142A44: @ 0x08142A44
+	thumb_func_start Task_DeclineMinBet
+Task_DeclineMinBet: @ 0x08142A44
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -4867,10 +4867,10 @@ sub_08142A44: @ 0x08142A44
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08142A44
+	thumb_func_end Task_DeclineMinBet
 
-	thumb_func_start sub_08142A68
-sub_08142A68: @ 0x08142A68
+	thumb_func_start Task_NotEnoughForMinBet
+Task_NotEnoughForMinBet: @ 0x08142A68
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -4906,10 +4906,10 @@ _08142AA6:
 _08142AAC: .4byte 0x03005B60
 _08142AB0: .4byte 0x03002360
 _08142AB4: .4byte 0x02037280
-	thumb_func_end sub_08142A68
+	thumb_func_end Task_NotEnoughForMinBet
 
-	thumb_func_start sub_08142AB8
-sub_08142AB8: @ 0x08142AB8
+	thumb_func_start Task_PrintMinBet
+Task_PrintMinBet: @ 0x08142AB8
 	push {r4, r5, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -4975,7 +4975,7 @@ _08142B40: .4byte 0x02021C7C
 _08142B44: .4byte 0x08262CF3
 _08142B48: .4byte 0x03005B60
 _08142B4C: .4byte 0x0814298D
-	thumb_func_end sub_08142AB8
+	thumb_func_end Task_PrintMinBet
 
 	thumb_func_start Task_Roulette_0
 Task_Roulette_0: @ 0x08142B50
@@ -5152,8 +5152,8 @@ _08142CD0: .4byte 0x08142B51
 _08142CD4: .4byte 0x03005B60
 	thumb_func_end PlayRoulette
 
-	thumb_func_start sub_08142CD8
-sub_08142CD8: @ 0x08142CD8
+	thumb_func_start LoadOrFreeMiscSpritePalettesAndSheets
+LoadOrFreeMiscSpritePalettesAndSheets: @ 0x08142CD8
 	push {lr}
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5185,10 +5185,10 @@ _08142D26:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08142CD8
+	thumb_func_end LoadOrFreeMiscSpritePalettesAndSheets
 
-	thumb_func_start sub_08142D2C
-sub_08142D2C: @ 0x08142D2C
+	thumb_func_start CreateWheelIconSprite
+CreateWheelIconSprite: @ 0x08142D2C
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	adds r6, r2, #0
@@ -5243,10 +5243,10 @@ _08142D88:
 _08142D90: .4byte 0x020205AC
 _08142D94: .4byte 0x01670000
 _08142D98: .4byte 0xFFFFFEB6
-	thumb_func_end sub_08142D2C
+	thumb_func_end CreateWheelIconSprite
 
-	thumb_func_start sub_08142D9C
-sub_08142D9C: @ 0x08142D9C
+	thumb_func_start CreateGridSprites
+CreateGridSprites: @ 0x08142D9C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5419,7 +5419,7 @@ _08142EF8: .4byte gRouletteData_08597164
 _08142EFC: .4byte 0x0203A854
 _08142F00: .4byte gRouletteData_085970BC
 _08142F04: .4byte gRouletteData_0859711C
-	thumb_func_end sub_08142D9C
+	thumb_func_end CreateGridSprites
 
 	thumb_func_start unref_sub_8142E3C
 unref_sub_8142E3C: @ 0x08142F08
@@ -5450,8 +5450,8 @@ _08142F34: .4byte 0x0203A854
 _08142F38: .4byte 0x020205AC
 	thumb_func_end unref_sub_8142E3C
 
-	thumb_func_start sub_08142F3C
-sub_08142F3C: @ 0x08142F3C
+	thumb_func_start ShowHideGridIcons
+ShowHideGridIcons: @ 0x08142F3C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5587,10 +5587,10 @@ _08143032:
 	.align 2, 0
 _08143040: .4byte 0x020205AC
 _08143044: .4byte 0x0203A854
-	thumb_func_end sub_08142F3C
+	thumb_func_end ShowHideGridIcons
 
-	thumb_func_start sub_08143048
-sub_08143048: @ 0x08143048
+	thumb_func_start CreateGridBallSprites
+CreateGridBallSprites: @ 0x08143048
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5681,10 +5681,10 @@ _081430F4: .4byte 0x0203A854
 _081430F8: .4byte 0x020205AC
 _081430FC: .4byte gRouletteData_085974DC
 _08143100: .4byte 0x081439D9
-	thumb_func_end sub_08143048
+	thumb_func_end CreateGridBallSprites
 
-	thumb_func_start sub_08143104
-sub_08143104: @ 0x08143104
+	thumb_func_start ShowHideGridBalls
+ShowHideGridBalls: @ 0x08143104
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5827,10 +5827,10 @@ _0814320E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08143104
+	thumb_func_end ShowHideGridBalls
 
-	thumb_func_start sub_0814321C
-sub_0814321C: @ 0x0814321C
+	thumb_func_start ShowHideWinSlotCursor
+ShowHideWinSlotCursor: @ 0x0814321C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -5903,10 +5903,10 @@ _0814329C:
 _081432A4: .4byte 0x020205AC
 _081432A8: .4byte 0x0203A854
 _081432AC: .4byte gRouletteData_08595D00
-	thumb_func_end sub_0814321C
+	thumb_func_end ShowHideWinSlotCursor
 
-	thumb_func_start sub_081432B0
-sub_081432B0: @ 0x081432B0
+	thumb_func_start CreateWheelIconSprites
+CreateWheelIconSprites: @ 0x081432B0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r4, _08143338
@@ -5940,7 +5940,7 @@ _081432E2:
 	adds r0, r0, r1
 	movs r1, #0x28
 	mov r2, sp
-	bl sub_08142D2C
+	bl CreateWheelIconSprite
 	ldr r1, _08143348
 	ldr r1, [r1]
 	adds r2, r4, #7
@@ -5980,10 +5980,10 @@ _0814333C: .4byte 0x0201C000
 _08143340: .4byte 0x020205AC
 _08143344: .4byte gRouletteData_085971C4
 _08143348: .4byte 0x0203A854
-	thumb_func_end sub_081432B0
+	thumb_func_end CreateWheelIconSprites
 
-	thumb_func_start sub_0814334C
-sub_0814334C: @ 0x0814334C
+	thumb_func_start SpriteCB_WheelIcon
+SpriteCB_WheelIcon: @ 0x0814334C
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, _081433D0
@@ -6056,7 +6056,7 @@ _081433D0: .4byte 0x0203A854
 _081433D4: .4byte 0x00000167
 _081433D8: .4byte 0xFFFFFE98
 _081433DC: .4byte 0x02021B3C
-	thumb_func_end sub_0814334C
+	thumb_func_end SpriteCB_WheelIcon
 
 	thumb_func_start sub_081433E0
 sub_081433E0: @ 0x081433E0
@@ -6304,8 +6304,8 @@ _081435D8: .4byte gRouletteData_085973E0
 _081435DC: .4byte gRouletteData_085973F8
 	thumb_func_end sub_081433E0
 
-	thumb_func_start sub_081435E0
-sub_081435E0: @ 0x081435E0
+	thumb_func_start SetCreditDigits
+SetCreditDigits: @ 0x081435E0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6429,10 +6429,10 @@ _081436D0: .4byte 0x0203A854
 _081436D4: .4byte 0x020205B4
 _081436D8: .4byte 0x000003FF
 _081436DC: .4byte 0xFFFFFC00
-	thumb_func_end sub_081435E0
+	thumb_func_end SetCreditDigits
 
-	thumb_func_start sub_081436E0
-sub_081436E0: @ 0x081436E0
+	thumb_func_start GetMultiplierAnimId
+GetMultiplierAnimId: @ 0x081436E0
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -6529,10 +6529,10 @@ _08143792:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081436E0
+	thumb_func_end GetMultiplierAnimId
 
-	thumb_func_start sub_0814379C
-sub_0814379C: @ 0x0814379C
+	thumb_func_start SetMultiplierSprite
+SetMultiplierSprite: @ 0x0814379C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -6545,7 +6545,7 @@ sub_0814379C: @ 0x0814379C
 	lsls r1, r1, #2
 	ldr r2, _081437EC
 	adds r4, r1, r2
-	bl sub_081436E0
+	bl GetMultiplierAnimId
 	adds r3, r4, #0
 	adds r3, #0x2b
 	strb r0, [r3]
@@ -6575,10 +6575,10 @@ _081437E8: .4byte 0x0203A854
 _081437EC: .4byte 0x020205AC
 _081437F0: .4byte 0x000003FF
 _081437F4: .4byte 0xFFFFFC00
-	thumb_func_end sub_0814379C
+	thumb_func_end SetMultiplierSprite
 
-	thumb_func_start sub_081437F8
-sub_081437F8: @ 0x081437F8
+	thumb_func_start SetBallCounterNumLeft
+SetBallCounterNumLeft: @ 0x081437F8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6816,10 +6816,10 @@ _081439C0:
 _081439CC: .4byte 0x020205AC
 _081439D0: .4byte 0xFFFFFC00
 _081439D4: .4byte 0x000003FF
-	thumb_func_end sub_081437F8
+	thumb_func_end SetBallCounterNumLeft
 
-	thumb_func_start sub_081439D8
-sub_081439D8: @ 0x081439D8
+	thumb_func_start SpriteCB_GridSquare
+SpriteCB_GridSquare: @ 0x081439D8
 	ldr r1, _081439E4
 	ldr r1, [r1]
 	ldrh r1, [r1, #0x26]
@@ -6827,10 +6827,10 @@ sub_081439D8: @ 0x081439D8
 	bx lr
 	.align 2, 0
 _081439E4: .4byte 0x0203A854
-	thumb_func_end sub_081439D8
+	thumb_func_end SpriteCB_GridSquare
 
-	thumb_func_start sub_081439E8
-sub_081439E8: @ 0x081439E8
+	thumb_func_start CreateWheelCenterSprite
+CreateWheelCenterSprite: @ 0x081439E8
 	push {r4, r5, lr}
 	sub sp, #8
 	ldr r4, _08143A54
@@ -6887,10 +6887,10 @@ _08143A58: .4byte 0x0201C000
 _08143A5C: .4byte gRouletteData_08597504
 _08143A60: .4byte 0x020205AC
 _08143A64: .4byte 0x0203A854
-	thumb_func_end sub_081439E8
+	thumb_func_end CreateWheelCenterSprite
 
-	thumb_func_start sub_08143A68
-sub_08143A68: @ 0x08143A68
+	thumb_func_start SpriteCB_WheelCenter
+SpriteCB_WheelCenter: @ 0x08143A68
 	ldrb r0, [r0, #3]
 	lsls r0, r0, #0x1a
 	lsrs r0, r0, #0x1b
@@ -6911,10 +6911,10 @@ sub_08143A68: @ 0x08143A68
 	.align 2, 0
 _08143A8C: .4byte 0x02021B3C
 _08143A90: .4byte 0x0203A854
-	thumb_func_end sub_08143A68
+	thumb_func_end SpriteCB_WheelCenter
 
-	thumb_func_start sub_08143A94
-sub_08143A94: @ 0x08143A94
+	thumb_func_start CreateWheelBallSprites
+CreateWheelBallSprites: @ 0x08143A94
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	ldr r5, _08143B00
@@ -6974,10 +6974,10 @@ _08143AF0:
 _08143B00: .4byte 0x0203A854
 _08143B04: .4byte 0x020205AC
 _08143B08: .4byte gRouletteData_085974DC
-	thumb_func_end sub_08143A94
+	thumb_func_end CreateWheelBallSprites
 
-	thumb_func_start sub_08143B0C
-sub_08143B0C: @ 0x08143B0C
+	thumb_func_start HideWheelBalls
+HideWheelBalls: @ 0x08143B0C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7044,10 +7044,10 @@ _08143B58:
 _08143B88: .4byte 0x0203A854
 _08143B8C: .4byte 0x020205AC
 _08143B90: .4byte 0x08007141
-	thumb_func_end sub_08143B0C
+	thumb_func_end HideWheelBalls
 
-	thumb_func_start sub_08143B94
-sub_08143B94: @ 0x08143B94
+	thumb_func_start UpdateBallRelativeWheelAngle
+UpdateBallRelativeWheelAngle: @ 0x08143B94
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	ldr r0, _08143BC4
@@ -7087,12 +7087,12 @@ _08143BD4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08143B94
+	thumb_func_end UpdateBallRelativeWheelAngle
 
-	thumb_func_start sub_08143BE0
-sub_08143BE0: @ 0x08143BE0
+	thumb_func_start UpdateSlotBelowBall
+UpdateSlotBelowBall: @ 0x08143BE0
 	push {r4, r5, lr}
-	bl sub_08143B94
+	bl UpdateBallRelativeWheelAngle
 	ldr r5, _08143C0C
 	ldr r4, [r5]
 	lsls r0, r0, #0x10
@@ -7112,13 +7112,13 @@ sub_08143BE0: @ 0x08143BE0
 	.align 2, 0
 _08143C0C: .4byte 0x0203A854
 _08143C10: .4byte 0x41F00000
-	thumb_func_end sub_08143BE0
+	thumb_func_end UpdateSlotBelowBall
 
-	thumb_func_start sub_08143C14
-sub_08143C14: @ 0x08143C14
+	thumb_func_start GetBallDistanceToSlotMidpoint
+GetBallDistanceToSlotMidpoint: @ 0x08143C14
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08143B94
+	bl UpdateBallRelativeWheelAngle
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	movs r1, #0x1e
@@ -7148,10 +7148,10 @@ _08143C4A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08143C14
+	thumb_func_end GetBallDistanceToSlotMidpoint
 
-	thumb_func_start sub_08143C50
-sub_08143C50: @ 0x08143C50
+	thumb_func_start UpdateBallPos
+UpdateBallPos: @ 0x08143C50
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7269,10 +7269,10 @@ _08143D4C: .4byte 0x00000000
 _08143D50: .4byte 0x03007510
 _08143D54: .4byte 0x0000FFFF
 _08143D58: .4byte 0x03007550
-	thumb_func_end sub_08143C50
+	thumb_func_end UpdateBallPos
 
-	thumb_func_start sub_08143D5C
-sub_08143D5C: @ 0x08143D5C
+	thumb_func_start SpriteCB_BallLandInSlot
+SpriteCB_BallLandInSlot: @ 0x08143D5C
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _08143DB8
@@ -7322,13 +7322,13 @@ _08143DB8: .4byte 0x0203A854
 _08143DBC: .4byte 0x01670000
 _08143DC0: .4byte 0xFFFFFE98
 _08143DC4: .4byte 0x02021B3A
-	thumb_func_end sub_08143D5C
+	thumb_func_end SpriteCB_BallLandInSlot
 
-	thumb_func_start sub_08143DC8
-sub_08143DC8: @ 0x08143DC8
+	thumb_func_start SpriteCB_UnstickBall_ShroomishBallFall
+SpriteCB_UnstickBall_ShroomishBallFall: @ 0x08143DC8
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
-	bl sub_08143C50
+	bl UpdateBallPos
 	ldrh r0, [r5, #0x32]
 	adds r0, #1
 	strh r0, [r5, #0x32]
@@ -7413,11 +7413,11 @@ _08143E58:
 	adds r0, r5, #0
 	bl StartSpriteAnim
 	adds r0, r5, #0
-	bl sub_08143BE0
+	bl UpdateSlotBelowBall
 	movs r0, #0x1e
 	strh r0, [r5, #0x36]
 	adds r0, r5, #0
-	bl sub_08143B94
+	bl UpdateBallRelativeWheelAngle
 	movs r1, #0x3a
 	ldrsh r0, [r5, r1]
 	movs r1, #0x1e
@@ -7454,17 +7454,17 @@ _08143ED0: .4byte 0x40000000
 _08143ED4: .4byte 0x08143D5D
 _08143ED8: .4byte 0x00000000
 _08143EDC: .4byte 0xBF800000
-	thumb_func_end sub_08143DC8
+	thumb_func_end SpriteCB_UnstickBall_ShroomishBallFall
 
-	thumb_func_start sub_08143EE0
-sub_08143EE0: @ 0x08143EE0
+	thumb_func_start SpriteCB_UnstickBall_Shroomish
+SpriteCB_UnstickBall_Shroomish: @ 0x08143EE0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
 	mov r5, r8
 	push {r5, r6, r7}
 	adds r7, r0, #0
-	bl sub_08143C50
+	bl UpdateBallPos
 	movs r1, #0x34
 	ldrsh r0, [r7, r1]
 	cmp r0, #0
@@ -7634,10 +7634,10 @@ _08144060: .4byte 0x0203A854
 _08144064: .4byte 0x40000000
 _08144068: .4byte 0x00000000
 _0814406C: .4byte 0x08143DC9
-	thumb_func_end sub_08143EE0
+	thumb_func_end SpriteCB_UnstickBall_Shroomish
 
-	thumb_func_start sub_08144070
-sub_08144070: @ 0x08144070
+	thumb_func_start SpriteCB_UnstickBall_TaillowDrop
+SpriteCB_UnstickBall_TaillowDrop: @ 0x08144070
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x32
@@ -7681,11 +7681,11 @@ sub_08144070: @ 0x08144070
 	adds r0, r5, #0
 	bl StartSpriteAnim
 	adds r0, r5, #0
-	bl sub_08143BE0
+	bl UpdateSlotBelowBall
 	movs r0, #0x1e
 	strh r0, [r5, #0x36]
 	adds r0, r5, #0
-	bl sub_08143B94
+	bl UpdateBallRelativeWheelAngle
 	movs r1, #0x3a
 	ldrsh r0, [r5, r1]
 	movs r1, #0x1e
@@ -7714,10 +7714,10 @@ _0814410A:
 _08144110: .4byte 0x3D4CCCCD
 _08144114: .4byte 0x0203A854
 _08144118: .4byte 0x08143D5D
-	thumb_func_end sub_08144070
+	thumb_func_end SpriteCB_UnstickBall_TaillowDrop
 
-	thumb_func_start sub_0814411C
-sub_0814411C: @ 0x0814411C
+	thumb_func_start SpriteCB_UnstickBall_TaillowPickUp
+SpriteCB_UnstickBall_TaillowPickUp: @ 0x0814411C
 	push {r4, lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x32]
@@ -7826,13 +7826,13 @@ _081441EA:
 	bx r0
 	.align 2, 0
 _081441F0: .4byte 0x08144071
-	thumb_func_end sub_0814411C
+	thumb_func_end SpriteCB_UnstickBall_TaillowPickUp
 
-	thumb_func_start sub_081441F4
-sub_081441F4: @ 0x081441F4
+	thumb_func_start SpriteCB_UnstickBall_Taillow
+SpriteCB_UnstickBall_Taillow: @ 0x081441F4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08143C50
+	bl UpdateBallPos
 	movs r0, #0x34
 	ldrsh r1, [r4, r0]
 	cmp r1, #0x5a
@@ -7864,13 +7864,13 @@ _08144228:
 	bx r0
 	.align 2, 0
 _08144230: .4byte 0x0814411D
-	thumb_func_end sub_081441F4
+	thumb_func_end SpriteCB_UnstickBall_Taillow
 
-	thumb_func_start sub_08144234
-sub_08144234: @ 0x08144234
+	thumb_func_start SpriteCB_UnstickBall
+SpriteCB_UnstickBall: @ 0x08144234
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08143C50
+	bl UpdateBallPos
 	ldr r0, _08144258
 	ldr r0, [r0]
 	ldrb r0, [r0, #3]
@@ -7899,13 +7899,13 @@ _08144268:
 	bx r0
 	.align 2, 0
 _08144270: .4byte 0x081441F5
-	thumb_func_end sub_08144234
+	thumb_func_end SpriteCB_UnstickBall
 
 	thumb_func_start prev_quest_read_x24_hm_usage
 prev_quest_read_x24_hm_usage: @ 0x08144274
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	bl sub_08143C50
+	bl UpdateBallPos
 	ldrh r0, [r5, #0x32]
 	subs r0, #1
 	strh r0, [r5, #0x32]
@@ -7948,11 +7948,11 @@ _0814429A:
 	adds r0, r5, #0
 	bl StartSpriteAnim
 	adds r0, r5, #0
-	bl sub_08143BE0
+	bl UpdateSlotBelowBall
 	movs r0, #0x1e
 	strh r0, [r5, #0x36]
 	adds r0, r5, #0
-	bl sub_08143B94
+	bl UpdateBallRelativeWheelAngle
 	movs r1, #0x3a
 	ldrsh r0, [r5, r1]
 	movs r1, #0x1e
@@ -7997,11 +7997,11 @@ sub_08144330: @ 0x08144330
 	mov r7, r8
 	push {r7}
 	adds r6, r0, #0
-	bl sub_08143C50
+	bl UpdateBallPos
 	movs r0, #0
 	strh r0, [r6, #0x32]
 	adds r0, r6, #0
-	bl sub_08143BE0
+	bl UpdateSlotBelowBall
 	ldr r1, _081443BC
 	ldr r4, _081443C0
 	ldr r2, [r4]
@@ -8034,11 +8034,11 @@ sub_08144330: @ 0x08144330
 	adds r0, r6, #0
 	bl StartSpriteAnim
 	adds r0, r6, #0
-	bl sub_08143BE0
+	bl UpdateSlotBelowBall
 	movs r0, #0x1e
 	strh r0, [r6, #0x36]
 	adds r0, r6, #0
-	bl sub_08143B94
+	bl UpdateBallRelativeWheelAngle
 	movs r1, #0x3a
 	ldrsh r0, [r6, r1]
 	movs r1, #0x1e
@@ -8204,7 +8204,7 @@ sub_081444DC: @ 0x081444DC
 	mov r6, r8
 	push {r6, r7}
 	adds r6, r0, #0
-	bl sub_08143C50
+	bl UpdateBallPos
 	ldr r4, _08144570
 	ldr r0, [r4]
 	adds r0, #0x8c
@@ -8214,9 +8214,9 @@ sub_081444DC: @ 0x081444DC
 	cmp r0, #0
 	bgt _081445C6
 	adds r0, r6, #0
-	bl sub_08143BE0
+	bl UpdateSlotBelowBall
 	adds r0, r6, #0
-	bl sub_08143C14
+	bl GetBallDistanceToSlotMidpoint
 	lsls r0, r0, #0x10
 	cmp r0, #0
 	bne _08144588
@@ -8317,7 +8317,7 @@ sub_081445E0: @ 0x081445E0
 	mov r7, r8
 	push {r7}
 	adds r6, r0, #0
-	bl sub_08143C50
+	bl UpdateBallPos
 	ldr r0, _08144690
 	ldr r5, [r0]
 	adds r0, r5, #0
@@ -8407,7 +8407,7 @@ sub_081446A4: @ 0x081446A4
 	mov r7, r8
 	push {r7}
 	adds r6, r0, #0
-	bl sub_08143C50
+	bl UpdateBallPos
 	ldr r4, _08144760
 	ldr r0, [r4]
 	adds r0, #0x94
@@ -8507,7 +8507,7 @@ sub_08144778: @ 0x08144778
 	strh r0, [r4, #0x30]
 	strh r1, [r4, #0x32]
 	adds r0, r4, #0
-	bl sub_08143C50
+	bl UpdateBallPos
 	adds r2, r4, #0
 	adds r2, #0x3e
 	ldrb r1, [r2]

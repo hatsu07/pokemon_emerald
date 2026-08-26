@@ -1466,8 +1466,8 @@ _0806821A:
 	.align 2, 0
 	thumb_func_end CreateMonWithEVSpreadNatureOTID
 
-	thumb_func_start sub_0806823C
-sub_0806823C: @ 0x0806823C
+	thumb_func_start ConvertPokemonToBattleTowerPokemon
+ConvertPokemonToBattleTowerPokemon: @ 0x0806823C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1659,7 +1659,7 @@ _08068278:
 _080683DC: .4byte 0xFFFFFC1F
 _080683E0: .4byte 0xFFF07FFF
 _080683E4: .4byte 0xFFFFFE0F
-	thumb_func_end sub_0806823C
+	thumb_func_end ConvertPokemonToBattleTowerPokemon
 
 	thumb_func_start CreateObedientMon
 CreateObedientMon: @ 0x080683E8
@@ -1703,8 +1703,8 @@ CreateObedientMon: @ 0x080683E8
 	.align 2, 0
 	thumb_func_end CreateObedientMon
 
-	thumb_func_start sub_08068438
-sub_08068438: @ 0x08068438
+	thumb_func_start ShouldIgnoreDeoxysForm
+ShouldIgnoreDeoxysForm: @ 0x08068438
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1836,7 +1836,7 @@ _08068542:
 	.align 2, 0
 _08068548: .4byte 0x03002360
 _0806854C: .4byte 0x00000439
-	thumb_func_end sub_08068438
+	thumb_func_end ShouldIgnoreDeoxysForm
 
 	thumb_func_start GetDeoxysStat
 GetDeoxysStat: @ 0x08068550
@@ -1990,8 +1990,8 @@ _08068674:
 _08068684: .4byte 0x02024190
 	thumb_func_end SetDeoxysStats
 
-	thumb_func_start sub_08068688
-sub_08068688: @ 0x08068688
+	thumb_func_start GetUnionRoomTrainerPic
+GetUnionRoomTrainerPic: @ 0x08068688
 	push {lr}
 	ldr r0, _080686A4
 	ldr r0, [r0]
@@ -2040,10 +2040,10 @@ _080686B8:
 	.align 2, 0
 _080686E8: .4byte 0x020226A0
 _080686EC: .4byte 0x082FA6E2
-	thumb_func_end sub_08068688
+	thumb_func_end GetUnionRoomTrainerPic
 
-	thumb_func_start sub_080686F0
-sub_080686F0: @ 0x080686F0
+	thumb_func_start GetUnionRoomTrainerClass
+GetUnionRoomTrainerClass: @ 0x080686F0
 	push {lr}
 	ldr r0, _0806870C
 	ldr r0, [r0]
@@ -2093,7 +2093,7 @@ _08068720:
 _0806874C: .4byte 0x020226A0
 _08068750: .4byte gFacilityClassToTrainerClass
 _08068754: .4byte 0x082FA6E2
-	thumb_func_end sub_080686F0
+	thumb_func_end GetUnionRoomTrainerClass
 
 	thumb_func_start CreateObedientEnemyMon
 CreateObedientEnemyMon: @ 0x08068758
@@ -8355,7 +8355,7 @@ _0806B776:
 	adds r0, r0, r1
 	str r2, [r0]
 	ldr r0, [sp, #0x14]
-	bl sub_0803F6B0
+	bl UpdateSentPokesToOpponentValue
 	ldr r0, [sp, #0x14]
 	movs r1, #0
 	bl ClearTemporarySpeciesSpriteData
@@ -10660,8 +10660,8 @@ _0806C9E0:
 	.align 2, 0
 	thumb_func_end GetItemEffectParamOffset
 
-	thumb_func_start sub_0806C9E8
-sub_0806C9E8: @ 0x0806C9E8
+	thumb_func_start BufferStatRoseMessage
+BufferStatRoseMessage: @ 0x0806C9E8
 	push {lr}
 	ldr r2, _0806CA1C
 	ldr r1, _0806CA20
@@ -10693,10 +10693,10 @@ _0806CA2C: .4byte 0x082FA854
 _0806CA30: .4byte 0x02022C1C
 _0806CA34: .4byte 0x085AA877
 _0806CA38: .4byte gPokemonData_085AA894
-	thumb_func_end sub_0806C9E8
+	thumb_func_end BufferStatRoseMessage
 
-	thumb_func_start sub_0806CA3C
-sub_0806CA3C: @ 0x0806CA3C
+	thumb_func_start UseStatIncreaseItem
+UseStatIncreaseItem: @ 0x0806CA3C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -10758,7 +10758,7 @@ _0806CAAA:
 	cmp r0, #0
 	beq _0806CABC
 	adds r0, r6, #0
-	bl sub_0806C9E8
+	bl BufferStatRoseMessage
 _0806CABC:
 	ldrb r1, [r4]
 	movs r0, #0xf0
@@ -10768,7 +10768,7 @@ _0806CABC:
 	cmp r5, #0
 	beq _0806CAE4
 	adds r0, r6, #1
-	bl sub_0806C9E8
+	bl BufferStatRoseMessage
 	b _0806CAF2
 	.align 2, 0
 _0806CAD4: .4byte 0x082EEF14
@@ -10811,7 +10811,7 @@ _0806CB24: .4byte gPokemonData_085A9D39
 _0806CB28: .4byte 0x02023EAF
 _0806CB2C: .4byte gPokemonData_085A9D15
 _0806CB30: .4byte 0x02022AE0
-	thumb_func_end sub_0806CA3C
+	thumb_func_end UseStatIncreaseItem
 
 	thumb_func_start GetNature
 GetNature: @ 0x0806CB34
@@ -11480,8 +11480,8 @@ _0806D002:
 	.align 2, 0
 	thumb_func_end SpeciesToCryId
 
-	thumb_func_start sub_0806D008
-sub_0806D008: @ 0x0806D008
+	thumb_func_start DrawSpindaSpotsUnused
+DrawSpindaSpotsUnused: @ 0x0806D008
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -11632,7 +11632,7 @@ _0806D116:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0806D008
+	thumb_func_end DrawSpindaSpotsUnused
 
 	thumb_func_start DrawSpindaSpots
 DrawSpindaSpots: @ 0x0806D128
@@ -13775,8 +13775,8 @@ _0806E150: .4byte 0x0806E159
 _0806E154: .4byte 0x03005B60
 	thumb_func_end GetMonFlavorRelation
 
-	thumb_func_start sub_0806E158
-sub_0806E158: @ 0x0806E158
+	thumb_func_start Task_PlayMapChosenOrBattleBGM
+Task_PlayMapChosenOrBattleBGM: @ 0x0806E158
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -13805,7 +13805,7 @@ _0806E188:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0806E158
+	thumb_func_end Task_PlayMapChosenOrBattleBGM
 
 	thumb_func_start GetMonFrontSpritePal
 GetMonFrontSpritePal: @ 0x0806E194
@@ -14871,8 +14871,8 @@ _0806E988:
 _0806E990: .4byte 0x080394FD
 	thumb_func_end BattleAnimateBackSprite
 
-	thumb_func_start sub_0806E994
-sub_0806E994: @ 0x0806E994
+	thumb_func_start GetOwnOpposingLinkMultiBattlerId
+GetOwnOpposingLinkMultiBattlerId: @ 0x0806E994
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -14938,10 +14938,10 @@ _0806EA00:
 	bx r1
 	.align 2, 0
 _0806EA0C: .4byte 0x020226A0
-	thumb_func_end sub_0806E994
+	thumb_func_end GetOwnOpposingLinkMultiBattlerId
 
-	thumb_func_start sub_0806EA10
-sub_0806EA10: @ 0x0806EA10
+	thumb_func_start GetOpposingLinkMultiBattlerId
+GetOpposingLinkMultiBattlerId: @ 0x0806EA10
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -15001,7 +15001,7 @@ _0806EA72:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0806EA10
+	thumb_func_end GetOpposingLinkMultiBattlerId
 
 	thumb_func_start FacilityClassToPicIndex
 FacilityClassToPicIndex: @ 0x0806EA7C

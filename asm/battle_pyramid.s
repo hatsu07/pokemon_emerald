@@ -352,8 +352,8 @@ _081A8EAC: .4byte 0x02037284
 _081A8EB0: .4byte 0x00000E2A
 	thumb_func_end SetBattlePyramidData
 
-	thumb_func_start sub_081A8EB4
-sub_081A8EB4: @ 0x081A8EB4
+	thumb_func_start SavePyramidChallenge
+SavePyramidChallenge: @ 0x081A8EB4
 	push {r4, lr}
 	ldr r4, _081A8EEC
 	ldr r0, [r4]
@@ -384,7 +384,7 @@ _081A8EEC: .4byte 0x03005AF0
 _081A8EF0: .4byte 0x02037282
 _081A8EF4: .4byte 0x00000CA8
 _081A8EF8: .4byte 0x00000CA9
-	thumb_func_end sub_081A8EB4
+	thumb_func_end SavePyramidChallenge
 
 	thumb_func_start SetBattlePyramidRewardItem
 SetBattlePyramidRewardItem: @ 0x081A8EFC
@@ -1241,14 +1241,14 @@ _081A9598: .4byte gBattlePyramidData_08D856AC
 _081A959C: .4byte 0x02037474
 	thumb_func_end Task_SetPyramidFloorPalette
 
-	thumb_func_start sub_081A95A0
-sub_081A95A0: @ 0x081A95A0
+	thumb_func_start BattlePyramidStartMenu
+BattlePyramidStartMenu: @ 0x081A95A0
 	push {lr}
-	bl sub_0809F6AC
+	bl ShowBattlePyramidStartMenu
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081A95A0
+	thumb_func_end BattlePyramidStartMenu
 
 	thumb_func_start RestorePyramidPlayerParty
 RestorePyramidPlayerParty: @ 0x081A95AC
@@ -2070,8 +2070,8 @@ _081A9C00: .4byte 0x02036FB8
 _081A9C04: .4byte 0x00000169
 	thumb_func_end InBattlePyramid_
 
-	thumb_func_start sub_081A9C08
-sub_081A9C08: @ 0x081A9C08
+	thumb_func_start PausePyramidChallenge
+PausePyramidChallenge: @ 0x081A9C08
 	push {lr}
 	bl InBattlePyramid
 	lsls r0, r0, #0x18
@@ -2095,7 +2095,7 @@ _081A9C30:
 _081A9C34: .4byte 0x03005AF0
 _081A9C38: .4byte 0x00000CA8
 _081A9C3C: .4byte 0x0000400E
-	thumb_func_end sub_081A9C08
+	thumb_func_end PausePyramidChallenge
 
 	thumb_func_start SoftResetInBattlePyramid
 SoftResetInBattlePyramid: @ 0x081A9C40
@@ -2202,8 +2202,8 @@ _081A9CF2:
 	bx r1
 	thumb_func_end GetBattlePyramindTrainerEncounterMusicId
 
-	thumb_func_start sub_081A9CF8
-sub_081A9CF8: @ 0x081A9CF8
+	thumb_func_start BattlePyramidRetireChallenge
+BattlePyramidRetireChallenge: @ 0x081A9CF8
 	push {lr}
 	ldr r0, _081A9D04
 	bl ScriptContext1_SetupScript
@@ -2211,7 +2211,7 @@ sub_081A9CF8: @ 0x081A9CF8
 	bx r0
 	.align 2, 0
 _081A9D04: .4byte 0x0822D751
-	thumb_func_end sub_081A9CF8
+	thumb_func_end BattlePyramidRetireChallenge
 
 	thumb_func_start GetUniqueTrainerId
 GetUniqueTrainerId: @ 0x081A9D08
@@ -2248,7 +2248,7 @@ _081A9D44:
 	lsrs r0, r7, #0x18
 	mov r2, r8
 	lsrs r1, r2, #0x18
-	bl sub_0816245C
+	bl GetRandomScaledFrontierTrainerId
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
 	movs r2, #0
@@ -2291,7 +2291,7 @@ _081A9D9E:
 	lsrs r0, r7, #0x18
 	mov r2, r8
 	lsrs r1, r2, #0x18
-	bl sub_0816245C
+	bl GetRandomScaledFrontierTrainerId
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
 	movs r2, #0

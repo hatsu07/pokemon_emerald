@@ -2224,11 +2224,11 @@ _08004118:
 _08004128: .4byte 0x02020004
 	thumb_func_end GetNumActiveWindowsOnBg
 
-	thumb_func_start nullsub_8
-nullsub_8: @ 0x0800412C
+	thumb_func_start DummyWindowBgTilemap8Bit
+DummyWindowBgTilemap8Bit: @ 0x0800412C
 	bx lr
 	.align 2, 0
-	thumb_func_end nullsub_8
+	thumb_func_end DummyWindowBgTilemap8Bit
 
 	thumb_func_start AddWindow8Bit
 AddWindow8Bit: @ 0x08004130

@@ -574,7 +574,7 @@ _0809F1BC:
 	bl LoadMessageBoxAndBorderGfx
 	ldr r0, _0809F1DC
 	ldrb r0, [r0]
-	bl sub_081977C8
+	bl AddStartMenuWindow
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0
@@ -632,7 +632,7 @@ _0809F224:
 	movs r1, #1
 	movs r2, #0
 	movs r3, #0xa
-	bl sub_081984B0
+	bl InitMenuNormal
 	strb r0, [r4]
 	bl GetStartMenuWindowId
 	lsls r0, r0, #0x18
@@ -713,13 +713,13 @@ _0809F2D0: .4byte 0x020372B9
 _0809F2D4: .4byte 0x0809F28D
 	thumb_func_end CreateStartMenuTask
 
-	thumb_func_start sub_0809F2D8
-sub_0809F2D8: @ 0x0809F2D8
+	thumb_func_start FieldCB_ReturnToFieldStartMenu
+FieldCB_ReturnToFieldStartMenu: @ 0x0809F2D8
 	push {lr}
 	bl InitStartMenuStep
 	cmp r0, #0
 	beq _0809F2EA
-	bl sub_080AEF84
+	bl ReturnToFieldOpenStartMenu
 	movs r0, #1
 	b _0809F2EC
 _0809F2EA:
@@ -727,10 +727,10 @@ _0809F2EA:
 _0809F2EC:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0809F2D8
+	thumb_func_end FieldCB_ReturnToFieldStartMenu
 
-	thumb_func_start sub_0809F2F0
-sub_0809F2F0: @ 0x0809F2F0
+	thumb_func_start ShowReturnToFieldStartMenu
+ShowReturnToFieldStartMenu: @ 0x0809F2F0
 	ldr r1, _0809F300
 	movs r0, #0
 	strb r0, [r1]
@@ -743,10 +743,10 @@ sub_0809F2F0: @ 0x0809F2F0
 _0809F300: .4byte 0x020372B9
 _0809F304: .4byte 0x03005B10
 _0809F308: .4byte 0x0809F2D9
-	thumb_func_end sub_0809F2F0
+	thumb_func_end ShowReturnToFieldStartMenu
 
-	thumb_func_start sub_0809F30C
-sub_0809F30C: @ 0x0809F30C
+	thumb_func_start Task_ShowStartMenu
+Task_ShowStartMenu: @ 0x0809F30C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -796,7 +796,7 @@ _0809F36A:
 	bx r0
 	.align 2, 0
 _0809F370: .4byte 0x03005B54
-	thumb_func_end sub_0809F30C
+	thumb_func_end Task_ShowStartMenu
 
 	thumb_func_start ShowStartMenu
 ShowStartMenu: @ 0x0809F374
@@ -805,7 +805,7 @@ ShowStartMenu: @ 0x0809F374
 	cmp r0, #0
 	bne _0809F38A
 	bl FreezeEventObjects
-	bl sub_0808B1C8
+	bl PlayerFreeze
 	bl sub_0808B658
 _0809F38A:
 	ldr r0, _0809F398
@@ -1206,8 +1206,8 @@ _0809F6A4: .4byte 0x03005B54
 _0809F6A8: .4byte 0x0809F775
 	thumb_func_end StartMenuBattlePyramidRetireCallback
 
-	thumb_func_start sub_0809F6AC
-sub_0809F6AC: @ 0x0809F6AC
+	thumb_func_start ShowBattlePyramidStartMenu
+ShowBattlePyramidStartMenu: @ 0x0809F6AC
 	push {lr}
 	movs r0, #0
 	movs r1, #0
@@ -1220,7 +1220,7 @@ sub_0809F6AC: @ 0x0809F6AC
 	bx r0
 	.align 2, 0
 _0809F6C8: .4byte 0x0809F30D
-	thumb_func_end sub_0809F6AC
+	thumb_func_end ShowBattlePyramidStartMenu
 
 	thumb_func_start StartMenuBattlePyramidBagCallback
 StartMenuBattlePyramidBagCallback: @ 0x0809F6CC
@@ -1449,7 +1449,7 @@ ShowSaveMessage: @ 0x0809F870
 	bl StringExpandPlaceholders
 	movs r0, #0
 	movs r1, #1
-	bl sub_08197650
+	bl LoadMessageBoxAndFrameGfx
 	movs r0, #1
 	bl AddTextPrinterForMessage_2
 	ldr r1, _0809F8A0
@@ -1505,8 +1505,8 @@ _0809F8E2:
 _0809F8E8: .4byte 0x02037290
 	thumb_func_end SaveGameTask
 
-	thumb_func_start sub_0809F8EC
-sub_0809F8EC: @ 0x0809F8EC
+	thumb_func_start HideSaveMessageWindow
+HideSaveMessageWindow: @ 0x0809F8EC
 	push {lr}
 	movs r0, #0
 	movs r1, #1
@@ -1514,7 +1514,7 @@ sub_0809F8EC: @ 0x0809F8EC
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0809F8EC
+	thumb_func_end HideSaveMessageWindow
 
 	thumb_func_start HideSaveInfoWindow
 HideSaveInfoWindow: @ 0x0809F8FC
@@ -1695,7 +1695,7 @@ _0809FA38: .4byte 0x020372BC
 _0809FA3C: .4byte 0x0809FB0D
 _0809FA40:
 	bl HideSaveInfoWindow
-	bl sub_0809F8EC
+	bl HideSaveMessageWindow
 	movs r0, #2
 	b _0809FA4E
 _0809FA4C:
@@ -1794,7 +1794,7 @@ _0809FAF0: .4byte 0x020372BC
 _0809FAF4: .4byte 0x0809FB0D
 _0809FAF8:
 	bl HideSaveInfoWindow
-	bl sub_0809F8EC
+	bl HideSaveMessageWindow
 	movs r0, #2
 	b _0809FB06
 _0809FB04:
@@ -1824,7 +1824,7 @@ SaveDoSaveCallback: @ 0x0809FB24
 	push {r4, lr}
 	movs r0, #0
 	bl IncrementGameStat
-	bl sub_081A9C08
+	bl PausePyramidChallenge
 	ldr r4, _0809FB48
 	ldrb r0, [r4]
 	cmp r0, #1
@@ -2025,7 +2025,7 @@ _0809FC9E:
 	movs r0, #2
 	b _0809FCAC
 _0809FCA2:
-	bl sub_0809F8EC
+	bl HideSaveMessageWindow
 	movs r0, #1
 	b _0809FCAC
 _0809FCAA:
@@ -2035,17 +2035,17 @@ _0809FCAC:
 	bx r1
 	thumb_func_end BattlePyramidRetireInputCallback
 
-	thumb_func_start sub_0809FCB0
-sub_0809FCB0: @ 0x0809FCB0
+	thumb_func_start VBlankCB_LinkBattleSave
+VBlankCB_LinkBattleSave: @ 0x0809FCB0
 	push {lr}
 	bl TransferPlttBuffer
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0809FCB0
+	thumb_func_end VBlankCB_LinkBattleSave
 
-	thumb_func_start sub_0809FCBC
-sub_0809FCBC: @ 0x0809FCBC
+	thumb_func_start InitSaveWindowAfterLinkBattle
+InitSaveWindowAfterLinkBattle: @ 0x0809FCBC
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2182,13 +2182,13 @@ _0809FDDE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0809FCBC
+	thumb_func_end InitSaveWindowAfterLinkBattle
 
-	thumb_func_start sub_0809FDEC
-sub_0809FDEC: @ 0x0809FDEC
+	thumb_func_start CB2_SetUpSaveAfterLinkBattle
+CB2_SetUpSaveAfterLinkBattle: @ 0x0809FDEC
 	push {lr}
 	ldr r0, _0809FE0C
-	bl sub_0809FCBC
+	bl InitSaveWindowAfterLinkBattle
 	cmp r0, #0
 	beq _0809FE06
 	ldr r0, _0809FE10
@@ -2203,20 +2203,20 @@ _0809FE06:
 _0809FE0C: .4byte 0x03002798
 _0809FE10: .4byte 0x0809FE29
 _0809FE14: .4byte 0x0809FE19
-	thumb_func_end sub_0809FDEC
+	thumb_func_end CB2_SetUpSaveAfterLinkBattle
 
-	thumb_func_start sub_0809FE18
-sub_0809FE18: @ 0x0809FE18
+	thumb_func_start CB2_SaveAfterLinkBattle
+CB2_SaveAfterLinkBattle: @ 0x0809FE18
 	push {lr}
 	bl RunTasks
 	bl UpdatePaletteFade
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0809FE18
+	thumb_func_end CB2_SaveAfterLinkBattle
 
-	thumb_func_start sub_0809FE28
-sub_0809FE28: @ 0x0809FE28
+	thumb_func_start Task_SaveAfterLinkBattle
+Task_SaveAfterLinkBattle: @ 0x0809FE28
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -2297,7 +2297,7 @@ _0809FE84:
 	bl InUnionRoom
 	cmp r0, #0
 	beq _0809FEF8
-	bl sub_08009C40
+	bl Link_AnyPartnersPlayingFRLG_JP
 	cmp r0, #0
 	beq _0809FEF4
 	strh r6, [r5]
@@ -2379,7 +2379,7 @@ _0809FF80:
 	bx r0
 	.align 2, 0
 _0809FF88: .4byte 0x081535C5
-	thumb_func_end sub_0809FE28
+	thumb_func_end Task_SaveAfterLinkBattle
 
 	thumb_func_start ShowSaveInfoWindow
 ShowSaveInfoWindow: @ 0x0809FF8C
@@ -2602,8 +2602,8 @@ RemoveSaveInfoWindow: @ 0x080A0150
 _080A0168: .4byte 0x020372C2
 	thumb_func_end RemoveSaveInfoWindow
 
-	thumb_func_start sub_080A016C
-sub_080A016C: @ 0x080A016C
+	thumb_func_start Task_WaitForBattleTowerLinkSave
+Task_WaitForBattleTowerLinkSave: @ 0x080A016C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2621,10 +2621,10 @@ _080A0188:
 	bx r0
 	.align 2, 0
 _080A0190: .4byte 0x081535C5
-	thumb_func_end sub_080A016C
+	thumb_func_end Task_WaitForBattleTowerLinkSave
 
-	thumb_func_start sub_080A0194
-sub_080A0194: @ 0x080A0194
+	thumb_func_start SaveForBattleTowerLink
+SaveForBattleTowerLink: @ 0x080A0194
 	push {r4, r5, lr}
 	ldr r0, _080A01D0
 	movs r1, #5
@@ -2656,7 +2656,7 @@ sub_080A0194: @ 0x080A0194
 _080A01D0: .4byte 0x081535C5
 _080A01D4: .4byte 0x03005B60
 _080A01D8: .4byte 0x080A016D
-	thumb_func_end sub_080A0194
+	thumb_func_end SaveForBattleTowerLink
 
 	thumb_func_start HideStartMenuWindow
 HideStartMenuWindow: @ 0x080A01DC

@@ -236,11 +236,11 @@ gBattleDomeTourneyTreeHorizontalArrowAnims: @ 0x085D5AC4
 	sprite_anim_sequence gBattleDomeTourneyTreeHorizontalArrowAnim1
 	.globl gBattleDomeTourneyTreeHorizontalArrowSpriteTemplate
 gBattleDomeTourneyTreeHorizontalArrowSpriteTemplate: @ 0x085D5ACC
-	rodata_sprite_template 0, TAG_NONE, gBattleDomeTourneyTreeHorizontalScrollArrowOam, gBattleDomeTourneyTreeHorizontalArrowAnims, NULL, gDummySpriteAffineAnimTable, sub_0819079C
+	rodata_sprite_template 0, TAG_NONE, gBattleDomeTourneyTreeHorizontalScrollArrowOam, gBattleDomeTourneyTreeHorizontalArrowAnims, NULL, gDummySpriteAffineAnimTable, SpriteCB_HorizontalScrollArrow
 
 	.globl gBattleDomeTourneyTreeVerticalArrowSpriteTemplate
 gBattleDomeTourneyTreeVerticalArrowSpriteTemplate: @ 0x085D5AE4
-	rodata_sprite_template 0, TAG_NONE, gBattleDomeTourneyTreeVerticalScrollArrowOam, gBattleDomeTourneyTreeVerticalArrowAnims, NULL, gDummySpriteAffineAnimTable, sub_081908C8
+	rodata_sprite_template 0, TAG_NONE, gBattleDomeTourneyTreeVerticalScrollArrowOam, gBattleDomeTourneyTreeVerticalArrowAnims, NULL, gDummySpriteAffineAnimTable, SpriteCB_VerticalScrollArrow
 	@ Maps the 16 first-round tree slots to their tournament trainer IDs.
 	.globl gBattleDomeTourneyTreeTrainerIds
 gBattleDomeTourneyTreeTrainerIds: @ 0x085D5AFC
@@ -261,7 +261,7 @@ gBattleDomeFunctions: @ 0x085D5B0C
 	.4byte SetDomeOpponentGraphicsId
 	.4byte ShowNonInteractiveDomeTourneyTree
 	.4byte ResolveDomeRoundWinners
-	.4byte sub_0818FF54
+	.4byte SaveDomeChallenge
 	.4byte UpdateDomeStreaks
 	.4byte InitDomeFacilityTrainersAndMons
 	.4byte RestoreDomePlayerParty

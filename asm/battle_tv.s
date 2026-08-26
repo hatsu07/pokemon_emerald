@@ -3320,7 +3320,7 @@ _0817E4E6:
 	ldr r1, _0817E504
 	adds r1, #0x25
 	ldrb r1, [r1]
-	bl sub_0806EA10
+	bl GetOpposingLinkMultiBattlerId
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, r4, #0

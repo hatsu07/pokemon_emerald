@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x0856ECF8: battle_anim_effects_3.s: sub_0815AF90
+	@ pret/pokeemerald-jp direct xref for 0x0856ECF8: battle_anim_effects_3.s: TormentAttacker_Step
 	.globl gBattleAnimSpriteTemplate_FingerWag
 gBattleAnimSpriteTemplate_FingerWag: @ 0x0856ECF8
 	rodata_sprite_template 0x27E1, 0x27E1, gOamData_AffineOff_ObjNormal_32x32, gFingerWagAnims, 0, gDummySpriteAffineAnimTable, sub_081039B4

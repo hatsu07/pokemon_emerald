@@ -470,8 +470,8 @@ _08122114:
 	bx r1
 	thumb_func_end GetLRKeysState
 
-	thumb_func_start sub_08122118
-sub_08122118: @ 0x08122118
+	thumb_func_start GetLRKeysPressedAndHeld
+GetLRKeysPressedAndHeld: @ 0x08122118
 	push {lr}
 	ldr r0, _08122138
 	ldr r0, [r0]
@@ -503,10 +503,10 @@ _0812214E:
 _08122150:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08122118
+	thumb_func_end GetLRKeysPressedAndHeld
 
-	thumb_func_start sub_08122154
-sub_08122154: @ 0x08122154
+	thumb_func_start IsHoldingItemAllowed
+IsHoldingItemAllowed: @ 0x08122154
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -533,7 +533,7 @@ _08122182:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08122154
+	thumb_func_end IsHoldingItemAllowed
 
 	thumb_func_start itemid_80BF6D8_mail_related
 itemid_80BF6D8_mail_related: @ 0x08122188
@@ -563,8 +563,8 @@ _081221B2:
 	bx r1
 	thumb_func_end itemid_80BF6D8_mail_related
 
-	thumb_func_start sub_081221B8
-sub_081221B8: @ 0x081221B8
+	thumb_func_start MenuHelpers_IsLinkActive
+MenuHelpers_IsLinkActive: @ 0x081221B8
 	push {lr}
 	bl IsUpdateLinkStateCBActive
 	cmp r0, #1
@@ -584,16 +584,16 @@ _081221D6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081221B8
+	thumb_func_end MenuHelpers_IsLinkActive
 
-	thumb_func_start sub_081221DC
-sub_081221DC: @ 0x081221DC
+	thumb_func_start IsActiveOverworldLinkBusy
+IsActiveOverworldLinkBusy: @ 0x081221DC
 	push {lr}
-	bl sub_081221B8
+	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081221F2
-	bl sub_08086EFC
+	bl Overworld_IsRecvQueueAtMax
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	b _081221F4
@@ -602,12 +602,12 @@ _081221F2:
 _081221F4:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081221DC
+	thumb_func_end IsActiveOverworldLinkBusy
 
-	thumb_func_start sub_081221F8
-sub_081221F8: @ 0x081221F8
+	thumb_func_start MenuHelpers_ShouldWaitForLinkRecv
+MenuHelpers_ShouldWaitForLinkRecv: @ 0x081221F8
 	push {lr}
-	bl sub_081221DC
+	bl IsActiveOverworldLinkBusy
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -623,10 +623,10 @@ _08122212:
 _08122214:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081221F8
+	thumb_func_end MenuHelpers_ShouldWaitForLinkRecv
 
-	thumb_func_start sub_08122218
-sub_08122218: @ 0x08122218
+	thumb_func_start SetItemListPerPageCount
+SetItemListPerPageCount: @ 0x08122218
 	push {r4, r5, r6, lr}
 	adds r6, r2, #0
 	ldr r2, [sp, #0x10]
@@ -672,10 +672,10 @@ _08122260:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08122218
+	thumb_func_end SetItemListPerPageCount
 
-	thumb_func_start sub_08122268
-sub_08122268: @ 0x08122268
+	thumb_func_start SetCursorWithinListBounds
+SetCursorWithinListBounds: @ 0x08122268
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -709,10 +709,10 @@ _0812229C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08122268
+	thumb_func_end SetCursorWithinListBounds
 
-	thumb_func_start sub_081222A4
-sub_081222A4: @ 0x081222A4
+	thumb_func_start SetCursorScrollWithinListBounds
+SetCursorScrollWithinListBounds: @ 0x081222A4
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -790,7 +790,7 @@ _0812232E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081222A4
+	thumb_func_end SetCursorScrollWithinListBounds
 
 	thumb_func_start LoadListMenuArrowsGfx
 LoadListMenuArrowsGfx: @ 0x08122334

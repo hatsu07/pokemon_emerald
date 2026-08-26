@@ -10,7 +10,7 @@ InitDewfordTrend: @ 0x081224E0
 	ldr r5, _08122514
 _081224E6:
 	movs r0, #0xa
-	bl sub_0811F318
+	bl GetRandomEasyChatWordFromGroup
 	ldr r1, [r5]
 	lsls r4, r6, #3
 	adds r1, r1, r4
@@ -23,7 +23,7 @@ _081224E6:
 	cmp r1, #0
 	beq _08122520
 	movs r0, #0xc
-	bl sub_0811F318
+	bl GetRandomEasyChatWordFromGroup
 	ldr r1, [r5]
 	adds r1, r1, r4
 	ldr r7, _0812251C
@@ -35,7 +35,7 @@ _08122518: .4byte 0x00002E6C
 _0812251C: .4byte 0x00002E6E
 _08122520:
 	movs r0, #0xd
-	bl sub_0811F318
+	bl GetRandomEasyChatWordFromGroup
 	ldr r1, [r5]
 	adds r1, r1, r4
 	ldr r2, _0812257C
@@ -61,7 +61,7 @@ _0812252E:
 	adds r1, r4, r0
 	ldr r0, [r5]
 	adds r0, r0, r1
-	bl sub_08122B34
+	bl SeedTrendRng
 	adds r0, r6, #1
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -73,7 +73,7 @@ _0812252E:
 	adds r0, r0, r1
 	movs r1, #5
 	movs r2, #0
-	bl sub_08122810
+	bl SortTrends
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -249,7 +249,7 @@ _081226BA:
 	adds r0, r0, r1
 	movs r1, #5
 	movs r2, #0
-	bl sub_08122810
+	bl SortTrends
 _081226CA:
 	add sp, #8
 	pop {r3, r4, r5}
@@ -264,8 +264,8 @@ _081226DC: .4byte 0x03005AEC
 _081226E0: .4byte 0x00002E68
 	thumb_func_end UpdateDewfordTrendPerDay
 
-	thumb_func_start sub_081226E4
-sub_081226E4: @ 0x081226E4
+	thumb_func_start TrySetTrendyPhrase
+TrySetTrendyPhrase: @ 0x081226E4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -327,7 +327,7 @@ _08122750:
 	orrs r0, r1
 	str r0, [sp]
 	mov r0, sp
-	bl sub_08122B34
+	bl SeedTrendRng
 	movs r5, #0
 _0812276E:
 	ldr r6, _081227D8
@@ -338,7 +338,7 @@ _0812276E:
 	adds r1, r1, r0
 	mov r0, sp
 	movs r2, #0
-	bl sub_08122A64
+	bl CompareTrends
 	lsls r0, r0, #0x18
 	adds r7, r4, #0
 	cmp r0, #0
@@ -377,7 +377,7 @@ _081227B2:
 	cmp r5, #4
 	bne _081227CE
 	mov r0, r8
-	bl sub_080EE780
+	bl TryPutTrendWatcherOnAir
 _081227CE:
 	movs r0, #0
 	cmp r5, #0
@@ -401,7 +401,7 @@ _081227E0:
 	str r0, [r2]
 	str r1, [r2, #4]
 	mov r0, r8
-	bl sub_080EE780
+	bl TryPutTrendWatcherOnAir
 _081227FE:
 	movs r0, #0
 _08122800:
@@ -413,10 +413,10 @@ _08122800:
 	bx r1
 	.align 2, 0
 _0812280C: .4byte 0x00002E88
-	thumb_func_end sub_081226E4
+	thumb_func_end TrySetTrendyPhrase
 
-	thumb_func_start sub_08122810
-sub_08122810: @ 0x08122810
+	thumb_func_start SortTrends
+SortTrends: @ 0x08122810
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -448,7 +448,7 @@ _0812283E:
 	adds r0, r4, #0
 	adds r1, r6, #0
 	mov r2, sl
-	bl sub_08122A64
+	bl CompareTrends
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08122864
@@ -481,7 +481,7 @@ _08122878:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08122810
+	thumb_func_end SortTrends
 
 	thumb_func_start ReceiveEasyChatPairsData
 ReceiveEasyChatPairsData: @ 0x08122888
@@ -591,7 +591,7 @@ _08122952:
 	adds r0, r7, #0
 	adds r1, r3, #0
 	movs r2, #2
-	bl sub_08122810
+	bl SortTrends
 	adds r4, r7, #0
 	ldr r0, _0812299C
 	ldr r0, [r0]
@@ -726,8 +726,8 @@ _08122A5C: .4byte 0x03005AEC
 _08122A60: .4byte 0x00002E6C
 	thumb_func_end GetDewfordHallPaintingNameIndex
 
-	thumb_func_start sub_08122A64
-sub_08122A64: @ 0x08122A64
+	thumb_func_start CompareTrends
+CompareTrends: @ 0x08122A64
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	adds r5, r1, #0
@@ -840,10 +840,10 @@ _08122B2E:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08122A64
+	thumb_func_end CompareTrends
 
-	thumb_func_start sub_08122B34
-sub_08122B34: @ 0x08122B34
+	thumb_func_start SeedTrendRng
+SeedTrendRng: @ 0x08122B34
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl Random
@@ -903,7 +903,7 @@ _08122B76:
 	bx r0
 	.align 2, 0
 _08122BB8: .4byte 0xFFFFC07F
-	thumb_func_end sub_08122B34
+	thumb_func_end SeedTrendRng
 
 	thumb_func_start SB1ContainsWords
 SB1ContainsWords: @ 0x08122BBC
