@@ -7909,6 +7909,34 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${ROAMER_C_OBJECT}")
 # END MATCHING AGBCC ROAMER BATCH343
+# BEGIN MATCHING AGBCC LOAD SAVE BATCH346
+set(LOAD_SAVE_C_SOURCE "${CMAKE_SOURCE_DIR}/src/load_save.c")
+set(LOAD_SAVE_C_ASM "${C_BUILD_DIR}/load_save.s")
+set(LOAD_SAVE_C_OBJECT "${C_BUILD_DIR}/load_save.o")
+
+add_custom_command(
+    OUTPUT "${LOAD_SAVE_C_OBJECT}"
+    BYPRODUCTS "${LOAD_SAVE_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${LOAD_SAVE_C_SOURCE}"
+        --asm-output "${LOAD_SAVE_C_ASM}"
+        --object-output "${LOAD_SAVE_C_OBJECT}"
+        --symbol-size "SaveSerializedGame=16"
+        --symbol-size "LoadSerializedGame=16"
+    DEPENDS
+        "${LOAD_SAVE_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${LOAD_SAVE_C_OBJECT}")
+# END MATCHING AGBCC LOAD SAVE BATCH346
+
 
 
 
@@ -8674,6 +8702,42 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC ROAMER LINKER BATCH343
+# BEGIN MATCHING AGBCC LOAD SAVE LINKER BATCH346
+set(LOAD_SAVE_LD_ASM "${ASM_BUILD_DIR}/load_save.o(.text);")
+set(LOAD_SAVE_LD_C "${LOAD_SAVE_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${LOAD_SAVE_LD_ASM}"
+    LOAD_SAVE_LD_ASM_POS)
+if(LOAD_SAVE_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "load_save.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${LOAD_SAVE_LD_ASM}"
+    "${LOAD_SAVE_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+
+set(LOAD_SAVE_ABSOLUTE_BINDINGS
+    "gSaveblock1 = 0x020256A4;\ngPlayerPartyCount = 0x0202418D;\ngPlayerParty = 0x02024190;\ngObjectEvents = 0x02036FF0;\ngLoadedSaveData = 0x020318FC;\ngLastEncryptionKey = 0x02031E24;\n")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "SECTIONS"
+    LOAD_SAVE_SECTIONS_POS)
+if(LOAD_SAVE_SECTIONS_POS EQUAL -1)
+    message(FATAL_ERROR
+        "SECTIONS marker missing before load_save alias insertion")
+endif()
+
+string(REPLACE
+    "SECTIONS"
+    "${LOAD_SAVE_ABSOLUTE_BINDINGS}SECTIONS"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC LOAD SAVE LINKER BATCH346
+
 
 
 
