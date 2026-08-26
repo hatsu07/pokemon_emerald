@@ -3383,7 +3383,7 @@ ScrCmd_pokenavcall: @ 0x0809A578
 	bne _0809A586
 	ldr r0, [r4, #0x64]
 _0809A586:
-	bl sub_08097BC0
+	bl ShowPokenavFieldMessage
 	movs r0, #0
 	pop {r4}
 	pop {r1}

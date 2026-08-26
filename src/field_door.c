@@ -91,7 +91,7 @@ void door_build_blockdef(u16 *tiles, u16 tileNum, const u8 *paletteNums);
 void DrawCurrentDoorAnimFrame(const struct DoorGraphics *gfx, u32 x, u32 y, const u8 *paletteNums);
 void DrawClosedDoorTiles(const struct DoorGraphics *gfx, u32 x, u32 y);
 void DrawDoor(const struct DoorGraphics *gfx, const struct DoorAnimFrame *frame, u32 x, u32 y);
-s32 sub_08089F54(struct DoorGraphics *gfx, struct DoorAnimFrame *frames, s16 *data);
+s32 AnimateDoorFrame(struct DoorGraphics *gfx, struct DoorAnimFrame *frames, s16 *data);
 void Task_AnimateDoor(u8 taskId);
 const struct DoorAnimFrame *GetLastDoorFrame(const struct DoorAnimFrame *frame, const void *unused);
 const struct DoorGraphics *GetDoorGraphics(const struct DoorGraphics *gfx, u16 metatileNum);
@@ -101,14 +101,14 @@ void DrawOpenedDoor(const struct DoorGraphics *gfx, u32 x, u32 y);
 s8 StartDoorOpenAnimation(const struct DoorGraphics *gfx, u32 x, u32 y);
 s8 StartDoorCloseAnimation(const struct DoorGraphics *gfx, u32 x, u32 y);
 s8 cur_mapdata_get_door_x2_at(const struct DoorGraphics *gfx, u32 x, u32 y);
-void unref_sub_808A83C(u32 x, u32 y);
+void Debug_FieldAnimateDoorOpen(u32 x, u32 y);
 void FieldSetDoorOpened(u32 x, u32 y);
 void FieldSetDoorClosed(u32 x, u32 y);
 s8 FieldAnimateDoorClose(u32 x, u32 y);
 s8 FieldAnimateDoorOpen(u32 x, u32 y);
 u8 FieldIsDoorAnimationRunning(void);
 u32 GetDoorSoundEffect(u32 x, u32 y);
-u8 sub_0808A2C8(void);
+u8 ShouldUseMultiCorridorDoor(void);
 
 void CopyDoorTilesToVram(const struct DoorGraphics *gfx, const struct DoorAnimFrame *frame)
 {
@@ -181,14 +181,14 @@ void DrawDoor(const struct DoorGraphics *gfx, const struct DoorAnimFrame *frame,
     if (frame->offset == 0xFFFF)
     {
         DrawClosedDoorTiles(gfx, x, y);
-        if (sub_0808A2C8())
+        if (ShouldUseMultiCorridorDoor())
             DrawClosedDoorTiles(gfx, gSpecialVar_0x8004 + MAP_OFFSET, gSpecialVar_0x8005 + MAP_OFFSET);
     }
     else
     {
         CopyDoorTilesToVram(gfx, frame);
         DrawCurrentDoorAnimFrame(gfx, x, y, gfx->palettes);
-        if (sub_0808A2C8())
+        if (ShouldUseMultiCorridorDoor())
             DrawCurrentDoorAnimFrame(gfx, gSpecialVar_0x8004 + MAP_OFFSET, gSpecialVar_0x8005 + MAP_OFFSET, gfx->palettes);
     }
 }
@@ -202,7 +202,7 @@ void DrawDoor(const struct DoorGraphics *gfx, const struct DoorAnimFrame *frame,
 #define tX data[6]
 #define tY data[7]
 
-s32 sub_08089F54(struct DoorGraphics *gfx, struct DoorAnimFrame *frames, s16 *data)
+s32 AnimateDoorFrame(struct DoorGraphics *gfx, struct DoorAnimFrame *frames, s16 *data)
 {
     if (tCounter == 0)
         DrawDoor(gfx, &frames[tFrameId], tX, tY);
@@ -227,7 +227,7 @@ void Task_AnimateDoor(u8 taskId)
     struct DoorAnimFrame *frames = (struct DoorAnimFrame *)((data[0] << 16) | data[1]);
     struct DoorGraphics *gfx = (struct DoorGraphics *)((data[2] << 16) | data[3]);
 
-    if (sub_08089F54(gfx, frames, (s16 *)data) == FALSE)
+    if (AnimateDoorFrame(gfx, frames, (s16 *)data) == FALSE)
         DestroyTask(taskId);
 }
 
@@ -319,7 +319,7 @@ s8 cur_mapdata_get_door_x2_at(const struct DoorGraphics *gfx, u32 x, u32 y)
         return gfx->sound;
 }
 
-void unref_sub_808A83C(u32 x, u32 y)
+void Debug_FieldAnimateDoorOpen(u32 x, u32 y)
 {
     StartDoorOpenAnimation(gDoorAnimGraphicsTable, x, y);
 }
@@ -371,7 +371,7 @@ u32 GetDoorSoundEffect(u32 x, u32 y)
         return SE_DOOR;
 }
 
-u8 sub_0808A2C8(void)
+u8 ShouldUseMultiCorridorDoor(void)
 {
     if (FlagGet(FLAG_ENABLE_MULTI_CORRIDOR_DOOR))
     {

@@ -167,7 +167,7 @@ const u16 *GetOverworldTextboxPalettePtr(void)
     return gTextWindowData_084E8840;
 }
 
-void sub_080985F4(u8 bg, u16 destOffset, u8 palOffset)
+void LoadUserWindowBorderGfxOnBg(u8 bg, u16 destOffset, u8 palOffset)
 {
     LoadBgTiles(bg,
                 gTextWindowData_084E8860[gSaveBlock2Ptr->options >> 3].tiles,

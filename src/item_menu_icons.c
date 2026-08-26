@@ -182,7 +182,7 @@ void SpriteCB_SwitchPocketRotatingBallInit(struct Sprite *sprite);
 void SpriteCB_SwitchPocketRotatingBallContinue(struct Sprite *sprite);
 void RemoveBagSprite(u8 id);
 void LoadBerryGfx(u8 berryId);
-void sub_080D489C(void *src, void *dest);
+void ArrangeBerryGfx(void *src, void *dest);
 
 void RemoveBagSprite(u8 id)
 {
@@ -323,20 +323,20 @@ void RemoveBagItemIconSprite(u8 id)
     RemoveBagSprite(id + ITEMMENUSPRITE_ITEM);
 }
 
-void sub_080D4830(void)
+void CreateItemMenuSwapLine(void)
 {
     sub_08122350(&gBagMenu->spriteIds[ITEMMENUSPRITE_SWAP_LINE],
                  ITEMMENU_SWAP_LINE_LENGTH);
 }
 
-void sub_080D484C(bool8 invisible)
+void SetItemMenuSwapLineInvisibility(bool8 invisible)
 {
     sub_08122408(&gBagMenu->spriteIds[ITEMMENUSPRITE_SWAP_LINE],
                  ITEMMENU_SWAP_LINE_LENGTH,
                  invisible);
 }
 
-void sub_080D4870(u8 y)
+void UpdateItemMenuSwapLinePos(u8 y)
 {
     sub_08122454(&gBagMenu->spriteIds[ITEMMENUSPRITE_SWAP_LINE],
                  ITEMMENU_SWAP_LINE_LENGTH | SWAP_LINE_HAS_MARGIN,
@@ -344,7 +344,7 @@ void sub_080D4870(u8 y)
                  (y + 1) * 16);
 }
 
-void sub_080D489C(void *src, void *dest)
+void ArrangeBerryGfx(void *src, void *dest)
 {
     u8 i, j;
 
@@ -380,7 +380,7 @@ void LoadBerryGfx(u8 berryId)
     LoadCompressedSpritePalette(&pal);
 
     LZDecompressVram(gBerryPicTable[berryId].tiles, &gDecompressionBuffer[0x1000]);
-    sub_080D489C(&gDecompressionBuffer[0x1000], &gDecompressionBuffer[0]);
+    ArrangeBerryGfx(&gDecompressionBuffer[0x1000], &gDecompressionBuffer[0]);
 }
 
 u8 CreateBerryTagSprite(u8 id, s16 x, s16 y)

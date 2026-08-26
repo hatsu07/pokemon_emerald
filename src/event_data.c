@@ -133,7 +133,7 @@ s32 IsMysteryGiftEnabled(void)
     return FlagGet(FLAG_SYS_MYSTERY_GIFT_ENABLE);
 }
 
-void sub_0809CDB0(void)
+void ClearMysteryGiftFlags(void)
 {
     FlagClear(0x01E4);
     FlagClear(0x01E5);
@@ -153,7 +153,7 @@ void sub_0809CDB0(void)
     FlagClear(0x01F3);
 }
 
-void sub_0809CE48(void)
+void ClearMysteryGiftVars(void)
 {
     VarSet(0x40DD, 0);
     VarSet(0x40DE, 0);

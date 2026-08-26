@@ -536,7 +536,7 @@ _081AAD10:
 _081AAD24: .4byte 0x0203CB24
 _081AAD28: .4byte 0x03002360
 _081AAD2C:
-	bl sub_080D4830
+	bl CreateItemMenuSwapLine
 	b _081AAD82
 _081AAD32:
 	bl bag_menu_add_pocket_scroll_arrow_indicators_maybe
@@ -3028,7 +3028,7 @@ BagMenu_SwapItems: @ 0x081AC0AC
 	movs r3, #0
 	bl BagMenu_Print
 	ldrb r0, [r6, #2]
-	bl sub_080D4870
+	bl UpdateItemMenuSwapLinePos
 	bl sub_081AB648
 	ldrb r0, [r6]
 	movs r1, #2
@@ -3114,12 +3114,12 @@ _081AC1DC:
 	adds r2, r2, r4
 	bl ListMenuGetScrollAndRow
 	movs r0, #0
-	bl sub_080D484C
+	bl SetItemMenuSwapLineInvisibility
 	ldrb r0, [r5, #5]
 	lsls r0, r0, #1
 	adds r0, r0, r4
 	ldrb r0, [r0]
-	bl sub_080D4870
+	bl UpdateItemMenuSwapLinePos
 	movs r0, #2
 	rsbs r0, r0, #0
 	cmp r7, r0
@@ -3251,7 +3251,7 @@ _081AC2FC:
 	mov r1, sb
 	strh r0, [r1]
 	movs r0, #1
-	bl sub_080D484C
+	bl SetItemMenuSwapLineInvisibility
 	bl bag_menu_add_list_scroll_arrow_indicators_maybe
 	ldr r0, _081AC34C
 	subs r0, #8
@@ -3337,7 +3337,7 @@ _081AC3B6:
 	lsrs r0, r0, #0x18
 	strh r0, [r7]
 	movs r0, #1
-	bl sub_080D484C
+	bl SetItemMenuSwapLineInvisibility
 	bl bag_menu_add_list_scroll_arrow_indicators_maybe
 	mov r0, sl
 	subs r0, #8

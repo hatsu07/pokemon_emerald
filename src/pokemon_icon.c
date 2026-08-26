@@ -156,7 +156,7 @@ void LoadPalette(const void *src, u16 destOffset, u16 size);
 u16 MailSpeciesToSpecies(u16 mailSpecies, u16 *unownSpecies);
 
 u8 CreateMonIconSprite(struct MonIconSpriteTemplate *iconTemplate, s16 x, s16 y, u8 subpriority);
-void sub_080D2B2C(struct Sprite *sprite);
+void FreeAndDestroyMonIconSprite_(struct Sprite *sprite);
 u8 UpdateMonIconFrame(struct Sprite *sprite);
 u16 GetIconSpecies(u16 species, u32 personality);
 u16 GetUnownLetterByPersonality(u32 personality);
@@ -184,7 +184,7 @@ u8 CreateMonIcon(u16 species, SpriteCallback callback, s16 x, s16 y, u8 subprior
     return spriteId;
 }
 
-u8 sub_080D2618(u16 species, SpriteCallback callback, s16 x, s16 y, u8 subpriority, bool32 handleDeoxys)
+u8 CreateMonIconNoPersonality(u16 species, SpriteCallback callback, s16 x, s16 y, u8 subpriority, bool32 handleDeoxys)
 {
     u8 spriteId;
     struct MonIconSpriteTemplate iconTemplate =
@@ -238,7 +238,7 @@ u16 GetUnownLetterByPersonality(u32 personality)
                | (personality & 0x00000003)) % 28);
 }
 
-u16 sub_080D2724(u16 species)
+u16 GetIconSpeciesNoPersonality(u16 species)
 {
     u16 value;
 
@@ -263,9 +263,9 @@ const u8 *GetMonIconPtr(u16 species, u32 personality, bool32 handleDeoxys)
     return GetMonIconTiles(GetIconSpecies(species, personality), handleDeoxys);
 }
 
-void sub_080D2798(struct Sprite *sprite)
+void FreeAndDestroyMonIconSprite(struct Sprite *sprite)
 {
-    sub_080D2B2C(sprite);
+    FreeAndDestroyMonIconSprite_(sprite);
 }
 
 void LoadMonIconPalettes(void)
@@ -315,7 +315,7 @@ void FreeMonIconPalette(u16 species)
     FreeSpritePaletteByTag(gMonIconPaletteTable[palIndex].tag);
 }
 
-void sub_080D28B4(struct Sprite *sprite)
+void SpriteCB_MonIcon(struct Sprite *sprite)
 {
     UpdateMonIconFrame(sprite);
 }
@@ -328,7 +328,7 @@ const u8 *GetMonIconTiles(u16 species, bool32 handleDeoxys)
     return iconSprite;
 }
 
-void sub_080D28EC(u16 offset)
+void TryLoadAllMonIconPalettesAtOffset(u16 offset)
 {
     s32 i;
     if (offset <= 0xA0)
@@ -419,7 +419,7 @@ u8 CreateMonIconSprite(struct MonIconSpriteTemplate *iconTemplate, s16 x, s16 y,
     return spriteId;
 }
 
-void sub_080D2B2C(struct Sprite *sprite)
+void FreeAndDestroyMonIconSprite_(struct Sprite *sprite)
 {
     struct SpriteFrameImage image =
     {
@@ -430,7 +430,7 @@ void sub_080D2B2C(struct Sprite *sprite)
     DestroySprite(sprite);
 }
 
-void sub_080D2B68(struct Sprite *sprite, u8 animNum)
+void SetPartyHPBarSprite(struct Sprite *sprite, u8 animNum)
 {
     sprite->animNum = animNum;
     sprite->animDelayCounter = 0;

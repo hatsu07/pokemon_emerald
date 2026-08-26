@@ -3929,7 +3929,7 @@ _0800AD3C:
 	ldr r1, _0800AD80
 	movs r0, #0
 	strb r0, [r1, #6]
-	bl sub_0816FEF0
+	bl ReloadSave
 	b _0800AD9E
 	.align 2, 0
 _0800AD70: .4byte 0x082BFF74

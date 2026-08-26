@@ -1196,7 +1196,7 @@ sub_080B25C8: @ 0x080B25C8
 	adds r4, r4, r0
 	ldrh r0, [r4, #0x12]
 	bl sub_080B1CF8
-	bl sub_08097CFC
+	bl StopFieldMessage
 	ldrb r0, [r4, #0x12]
 	bl RemoveWindow
 	bl EnableBothScriptContexts

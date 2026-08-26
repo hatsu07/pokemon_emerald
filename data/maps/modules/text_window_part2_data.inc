@@ -118,7 +118,7 @@ gOverworldTextboxPalette: @ 0x084E8840
 	rodata_rgb5  0, 31, 19 @ [13] raw=0x4FE0
 	rodata_rgb5  0, 25, 23 @ [14] raw=0x5F20
 	rodata_rgb5  9, 14, 20 @ [15] raw=0x51C9
-	@ pret/pokeemerald-jp direct xref for 0x084E8860: text_window.s: GetWindowFrameTilesPal, LoadWindowGfx, sub_080985F4
+	@ pret/pokeemerald-jp direct xref for 0x084E8860: text_window.s: GetWindowFrameTilesPal, LoadWindowGfx, LoadUserWindowBorderGfxOnBg
 	.globl gTextWindowData_084E8860
 gTextWindowData_084E8860: @ 0x084E8860
 	@ 20-entry table of {tiles, palette} pairs indexed by window frame type.

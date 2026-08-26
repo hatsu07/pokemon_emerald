@@ -40,7 +40,7 @@ void InitHeap(void *heap, u32 size);
 void SetMainCallback2(void (*callback)(void));
 void CB2_ContinueSavedGame(void);
 
-void sub_0816FEF0(void)
+void ReloadSave(void)
 {
     u16 imeBackup = REG_IME;
 

@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x085570CC: pokemon_icon.s: CreateMonIcon, sub_080D2618
+	@ pret/pokeemerald-jp direct xref for 0x085570CC: pokemon_icon.s: CreateMonIcon, CreateMonIconNoPersonality
 	.globl sMonIconOamData
 sMonIconOamData: @ 0x085570CC
 	@ Mon icon OAM data (6-byte OamData plus linker alignment).

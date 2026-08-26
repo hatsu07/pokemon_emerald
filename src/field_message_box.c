@@ -49,10 +49,10 @@ void AddTextPrinterForMessage(bool8 allowSkippingDelayWithButtonPress);
 void DrawDialogueFrame(u8 windowId, bool8 copyToVram);
 void ClearStdWindowAndFrame(u8 windowId, bool8 copyToVram);
 
-void sub_08097ADC(u8 taskId);
+void Task_DrawFieldMessage(u8 taskId);
 void task_add_textbox(void);
 void task_del_textbox(void);
-void sub_08097B9C(u8 taskId);
+void Task_HidePokenavMessageWhenDone(u8 taskId);
 void textbox_fdecode_auto_and_task_add(const u8 *str, bool32 allowSkippingDelayWithButtonPress);
 void textbox_auto_and_task_add(void);
 
@@ -65,7 +65,7 @@ void InitFieldMessageBox(void)
     gTextFlags.forceMidTextSpeed = FALSE;
 }
 
-void sub_08097ADC(u8 taskId)
+void Task_DrawFieldMessage(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
 
@@ -91,12 +91,12 @@ void sub_08097ADC(u8 taskId)
 
 void task_add_textbox(void)
 {
-    CreateTask(sub_08097ADC, 0x50);
+    CreateTask(Task_DrawFieldMessage, 0x50);
 }
 
 void task_del_textbox(void)
 {
-    u8 taskId = FindTaskIdByFunc(sub_08097ADC);
+    u8 taskId = FindTaskIdByFunc(Task_DrawFieldMessage);
     if (taskId != TASK_NONE)
         DestroyTask(taskId);
 }
@@ -111,7 +111,7 @@ bool8 ShowFieldMessage(const u8 *str)
     return TRUE;
 }
 
-void sub_08097B9C(u8 taskId)
+void Task_HidePokenavMessageWhenDone(u8 taskId)
 {
     if (!IsMatchCallTaskActive())
     {
@@ -120,13 +120,13 @@ void sub_08097B9C(u8 taskId)
     }
 }
 
-bool8 sub_08097BC0(const u8 *str)
+bool8 ShowPokenavFieldMessage(const u8 *str)
 {
     if (sFieldMessageBoxMode != FIELD_MESSAGE_BOX_HIDDEN)
         return FALSE;
 
     StringExpandPlaceholders(gStringVar4, str);
-    CreateTask(sub_08097B9C, 0);
+    CreateTask(Task_HidePokenavMessageWhenDone, 0);
     StartMatchCallFromScript(str);
     sFieldMessageBoxMode = FIELD_MESSAGE_BOX_NORMAL;
     return TRUE;
@@ -142,14 +142,14 @@ bool8 ShowFieldAutoScrollMessage(const u8 *str)
     return TRUE;
 }
 
-bool8 sub_08097C28(const u8 *str)
+bool8 ForceShowFieldAutoScrollMessage(const u8 *str)
 {
     sFieldMessageBoxMode = FIELD_MESSAGE_BOX_AUTO_SCROLL;
     textbox_fdecode_auto_and_task_add(str, TRUE);
     return TRUE;
 }
 
-bool8 sub_08097C40(void)
+bool8 ShowFieldMessageFromBuffer(void)
 {
     if (sFieldMessageBoxMode != FIELD_MESSAGE_BOX_HIDDEN)
         return FALSE;
@@ -198,7 +198,7 @@ void sub_08097CE0(void)
     sFieldMessageBoxMode = FIELD_MESSAGE_BOX_HIDDEN;
 }
 
-void sub_08097CFC(void)
+void StopFieldMessage(void)
 {
     task_del_textbox();
     sFieldMessageBoxMode = FIELD_MESSAGE_BOX_HIDDEN;
