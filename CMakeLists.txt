@@ -7851,6 +7851,38 @@ add_custom_command(
 
 list(APPEND ALL_OBJECTS "${UTIL_C_OBJECT}")
 # END MATCHING AGBCC UTIL BATCH339
+# BEGIN MATCHING AGBCC POKEMON ICON BATCH341
+set(POKEMON_ICON_C_SOURCE "${CMAKE_SOURCE_DIR}/src/pokemon_icon.c")
+set(POKEMON_ICON_C_ASM "${C_BUILD_DIR}/pokemon_icon.s")
+set(POKEMON_ICON_C_OBJECT "${C_BUILD_DIR}/pokemon_icon.o")
+
+add_custom_command(
+    OUTPUT "${POKEMON_ICON_C_OBJECT}"
+    BYPRODUCTS "${POKEMON_ICON_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}" "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${POKEMON_ICON_C_SOURCE}"
+        --asm-output "${POKEMON_ICON_C_ASM}"
+        --object-output "${POKEMON_ICON_C_OBJECT}"
+        --symbol-size "GetIconSpecies=64"
+        --symbol-size "sub_080D2724=88"
+        --symbol-size "sub_080D2798=12"
+        --symbol-size "sub_080D28B4=12"
+        --symbol-size "UpdateMonIconFrame=216"
+        --symbol-size "sub_080D2B68=32"
+    DEPENDS
+        "${POKEMON_ICON_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS "${POKEMON_ICON_C_OBJECT}")
+# END MATCHING AGBCC POKEMON ICON BATCH341
+
 
 
 
@@ -8561,6 +8593,25 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC UTIL LINKER BATCH339
+# BEGIN MATCHING AGBCC POKEMON ICON LINKER BATCH341
+set(POKEMON_ICON_LD_ASM "${ASM_BUILD_DIR}/pokemon_icon.o(.text);")
+set(POKEMON_ICON_LD_C "${POKEMON_ICON_C_OBJECT}(.text);")
+
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${POKEMON_ICON_LD_ASM}"
+    POKEMON_ICON_LD_ASM_POS)
+if(POKEMON_ICON_LD_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "pokemon_icon.o(.text) placement missing from linker script content")
+endif()
+
+string(REPLACE
+    "${POKEMON_ICON_LD_ASM}"
+    "${POKEMON_ICON_LD_C}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC POKEMON ICON LINKER BATCH341
+
 
 
 
