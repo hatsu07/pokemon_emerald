@@ -760,7 +760,7 @@ _080BB038:
 	movs r2, #0
 	movs r3, #0x10
 	bl BeginNormalPaletteFade
-	bl sub_080C07B4
+	bl LoadSearchMenu
 	ldr r1, _080BB0BC
 	lsls r3, r6, #2
 	adds r3, r3, r6
@@ -1575,7 +1575,7 @@ _080BB704:
 	movs r2, #0
 	movs r3, #0x10
 	bl BeginNormalPaletteFade
-	bl sub_080C07B4
+	bl LoadSearchMenu
 	ldr r2, _080BB750
 	lsls r1, r6, #2
 	adds r1, r1, r6
@@ -3385,7 +3385,7 @@ _080BC60E:
 	lsrs r1, r1, #0x18
 	movs r0, #0x11
 	adds r2, r7, #0
-	bl sub_080BCA2C
+	bl ClearMonListEntry
 	b _080BC6A0
 	.align 2, 0
 _080BC620: .4byte 0x00000181
@@ -3398,7 +3398,7 @@ _080BC62C:
 	movs r0, #0x11
 	adds r1, r4, #0
 	adds r2, r7, #0
-	bl sub_080BCA2C
+	bl ClearMonListEntry
 	mov r1, r8
 	ldr r0, [r1]
 	adds r0, r0, r6
@@ -3496,7 +3496,7 @@ _080BC6F4:
 	lsrs r1, r1, #0x18
 	movs r0, #0x11
 	adds r2, r7, #0
-	bl sub_080BCA2C
+	bl ClearMonListEntry
 	ldr r1, [r6]
 	adds r0, r1, r4
 	ldrb r0, [r0, #2]
@@ -3615,7 +3615,7 @@ _080BC7EE:
 	lsrs r1, r1, #0x18
 	movs r0, #0x11
 	adds r2, r7, #0
-	bl sub_080BCA2C
+	bl ClearMonListEntry
 	b _080BC87A
 	.align 2, 0
 _080BC7FC: .4byte 0x020397EC
@@ -3627,7 +3627,7 @@ _080BC808:
 	movs r0, #0x11
 	adds r1, r4, #0
 	adds r2, r7, #0
-	bl sub_080BCA2C
+	bl ClearMonListEntry
 	mov r3, r8
 	ldr r0, [r3]
 	adds r0, r0, r6
@@ -3897,8 +3897,8 @@ _080BCA0E:
 	.align 2, 0
 	thumb_func_end sub_080BC978
 
-	thumb_func_start sub_080BCA2C
-sub_080BCA2C: @ 0x080BCA2C
+	thumb_func_start ClearMonListEntry
+ClearMonListEntry: @ 0x080BCA2C
 	push {lr}
 	sub sp, #8
 	adds r2, r0, #0
@@ -3918,7 +3918,7 @@ sub_080BCA2C: @ 0x080BCA2C
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080BCA2C
+	thumb_func_end ClearMonListEntry
 
 	thumb_func_start CreateInitialPokemonSprites
 CreateInitialPokemonSprites: @ 0x080BCA54
@@ -7014,7 +7014,7 @@ _080BE33C:
 	movs r0, #0
 	movs r2, #0xd
 	movs r3, #3
-	bl sub_080C0020
+	bl UnusedPrintNum
 	b _080BE384
 	.align 2, 0
 _080BE368: .4byte 0x020397EC
@@ -7027,7 +7027,7 @@ _080BE374:
 	movs r0, #0
 	movs r2, #0xd
 	movs r3, #3
-	bl sub_080C0020
+	bl UnusedPrintNum
 _080BE384:
 	ldr r5, _080BE420
 	ldr r0, [r5]
@@ -8328,11 +8328,11 @@ sub_080BEE68: @ 0x080BEE68
 	cmp r0, #0
 	beq _080BEE88
 	movs r0, #1
-	bl sub_080BF098
+	bl LoadPlayArrowPalette
 	b _080BEE8E
 _080BEE88:
 	movs r0, #0
-	bl sub_080BF098
+	bl LoadPlayArrowPalette
 _080BEE8E:
 	ldr r1, _080BEEB8
 	ldrh r2, [r1, #0x2e]
@@ -8342,7 +8342,7 @@ _080BEE8E:
 	cmp r0, #0
 	beq _080BEEC0
 	movs r0, #1
-	bl sub_080BF098
+	bl LoadPlayArrowPalette
 	ldr r0, _080BEEBC
 	ldr r0, [r0]
 	ldrh r0, [r0]
@@ -8575,8 +8575,8 @@ _080BF08C:
 _080BF094: .4byte 0x080BF0C9
 	thumb_func_end sub_080BF02C
 
-	thumb_func_start sub_080BF098
-sub_080BF098: @ 0x080BF098
+	thumb_func_start LoadPlayArrowPalette
+LoadPlayArrowPalette: @ 0x080BF098
 	push {lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -8600,7 +8600,7 @@ _080BF0AE:
 	bx r0
 	.align 2, 0
 _080BF0C4: .4byte 0x000002AF
-	thumb_func_end sub_080BF098
+	thumb_func_end LoadPlayArrowPalette
 
 	thumb_func_start sub_080BF0C8
 sub_080BF0C8: @ 0x080BF0C8
@@ -8761,7 +8761,7 @@ _080BF22E:
 	movs r1, #0x98
 	movs r2, #0x38
 	movs r3, #0
-	bl sub_080C0450
+	bl CreateSizeScreenTrainerPic
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	ldr r0, _080BF2D0
@@ -9496,7 +9496,7 @@ _080BF83E:
 	movs r0, #0
 	movs r2, #0xd
 	movs r3, #3
-	bl sub_080C0020
+	bl UnusedPrintNum
 	b _080BF878
 	.align 2, 0
 _080BF868: .4byte 0x085C8FE7
@@ -9505,7 +9505,7 @@ _080BF86C:
 	adds r1, r5, #0
 	movs r2, #0xd
 	movs r3, #3
-	bl sub_080C0020
+	bl UnusedPrintNum
 _080BF878:
 	movs r0, #0
 	adds r1, r5, #0
@@ -9821,8 +9821,8 @@ _080BFB20: .4byte 0x03005B60
 _080BFB24: .4byte 0x020205AC
 	thumb_func_end blockset_load_palette_to_gpu
 
-	thumb_func_start sub_080BFB28
-sub_080BFB28: @ 0x080BFB28
+	thumb_func_start SpriteCB_SlideCaughtMonToCenter
+SpriteCB_SlideCaughtMonToCenter: @ 0x080BFB28
 	push {lr}
 	adds r1, r0, #0
 	ldrh r2, [r1, #0x20]
@@ -9859,7 +9859,7 @@ _080BFB56:
 _080BFB64:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080BFB28
+	thumb_func_end SpriteCB_SlideCaughtMonToCenter
 
 	thumb_func_start sub_080BFB68
 sub_080BFB68: @ 0x080BFB68
@@ -10511,8 +10511,8 @@ sub_080BFFE0: @ 0x080BFFE0
 	bx r0
 	thumb_func_end sub_080BFFE0
 
-	thumb_func_start sub_080C0020
-sub_080C0020: @ 0x080C0020
+	thumb_func_start UnusedPrintNum
+UnusedPrintNum: @ 0x080C0020
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -10572,7 +10572,7 @@ sub_080C0020: @ 0x080C0020
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080C0020
+	thumb_func_end UnusedPrintNum
 
 	thumb_func_start sub_080C00A0
 sub_080C00A0: @ 0x080C00A0
@@ -11086,8 +11086,8 @@ CreateMonSpriteFromNationalDexNumber: @ 0x080C03F4
 _080C044C: .4byte 0x0000FFFF
 	thumb_func_end CreateMonSpriteFromNationalDexNumber
 
-	thumb_func_start sub_080C0450
-sub_080C0450: @ 0x080C0450
+	thumb_func_start CreateSizeScreenTrainerPic
+CreateSizeScreenTrainerPic: @ 0x080C0450
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r1, #0
@@ -11115,7 +11115,7 @@ sub_080C0450: @ 0x080C0450
 	bx r1
 	.align 2, 0
 _080C0484: .4byte 0x0000FFFF
-	thumb_func_end sub_080C0450
+	thumb_func_end CreateSizeScreenTrainerPic
 
 	thumb_func_start sub_080C0488
 sub_080C0488: @ 0x080C0488
@@ -11538,8 +11538,8 @@ _080C07AC: .4byte 0x00000181
 _080C07B0: .4byte 0x0000FFFF
 	thumb_func_end sub_080C0488
 
-	thumb_func_start sub_080C07B4
-sub_080C07B4: @ 0x080C07B4
+	thumb_func_start LoadSearchMenu
+LoadSearchMenu: @ 0x080C07B4
 	push {lr}
 	ldr r0, _080C07C8
 	movs r1, #0
@@ -11550,7 +11550,7 @@ sub_080C07B4: @ 0x080C07B4
 	bx r1
 	.align 2, 0
 _080C07C8: .4byte 0x080C0851
-	thumb_func_end sub_080C07B4
+	thumb_func_end LoadSearchMenu
 
 	thumb_func_start sub_080C07CC
 sub_080C07CC: @ 0x080C07CC
@@ -12987,8 +12987,8 @@ _080C13D0:
 _080C13D8: .4byte 0x02037C74
 	thumb_func_end sub_080C13B4
 
-	thumb_func_start sub_080C13DC
-sub_080C13DC: @ 0x080C13DC
+	thumb_func_start SetSearchRectHighlight
+SetSearchRectHighlight: @ 0x080C13DC
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -13039,10 +13039,10 @@ _080C1430:
 	bx r0
 	.align 2, 0
 _080C143C: .4byte 0x00000FFF
-	thumb_func_end sub_080C13DC
+	thumb_func_end SetSearchRectHighlight
 
-	thumb_func_start sub_080C1440
-sub_080C1440: @ 0x080C1440
+	thumb_func_start DrawSearchMenuItemBgHighlight
+DrawSearchMenuItemBgHighlight: @ 0x080C1440
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -13096,7 +13096,7 @@ _080C14A8:
 	ldrb r2, [r0, #5]
 	ldrb r3, [r0, #6]
 	adds r0, r5, #0
-	bl sub_080C13DC
+	bl SetSearchRectHighlight
 _080C14C0:
 	ldr r2, _080C14D4
 	subs r1, r4, #3
@@ -13137,7 +13137,7 @@ _080C1506:
 	ldrb r3, [r0, #6]
 _080C1508:
 	adds r0, r5, #0
-	bl sub_080C13DC
+	bl SetSearchRectHighlight
 	b _080C152C
 	.align 2, 0
 _080C1510: .4byte gPokedexData_0854414C
@@ -13152,17 +13152,17 @@ _080C1514:
 	ldrb r2, [r0, #5]
 	ldrb r3, [r0, #6]
 	adds r0, r5, #0
-	bl sub_080C13DC
+	bl SetSearchRectHighlight
 _080C152C:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080C1534: .4byte gPokedexData_0854414C
-	thumb_func_end sub_080C1440
+	thumb_func_end DrawSearchMenuItemBgHighlight
 
-	thumb_func_start sub_080C1538
-sub_080C1538: @ 0x080C1538
+	thumb_func_start SetInitialSearchMenuBgHighlights
+SetInitialSearchMenuBgHighlights: @ 0x080C1538
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -13182,31 +13182,31 @@ _080C1554:
 	movs r0, #0
 	movs r1, #0
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #1
 	movs r1, #1
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #2
 	movs r1, #1
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #3
 	movs r1, #1
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #4
 	movs r1, #1
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #0xa
 	movs r1, #1
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #5
 	movs r1, #1
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #6
 	movs r1, #1
 	movs r2, #0
@@ -13215,98 +13215,98 @@ _080C15A2:
 	movs r0, #0
 	movs r1, #1
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #1
 	movs r1, #0
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #2
 	movs r1, #1
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #3
 	movs r1, #1
 	movs r2, #1
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #4
 	movs r1, #1
 	movs r2, #1
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #0xa
 	movs r1, #1
 	movs r2, #1
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #5
 	movs r1, #1
 	movs r2, #1
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #6
 	movs r1, #1
 	movs r2, #1
 _080C15EE:
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #7
 	movs r1, #1
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #8
 	movs r1, #1
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #9
 	movs r1, #1
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	b _080C1680
 _080C1612:
 	movs r0, #0
 	movs r1, #1
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #1
 	movs r1, #1
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #2
 	movs r1, #0
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #3
 	movs r1, #1
 	movs r2, #1
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #4
 	movs r1, #1
 	movs r2, #1
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #0xa
 	movs r1, #1
 	movs r2, #1
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #5
 	movs r1, #1
 	movs r2, #1
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #6
 	movs r1, #1
 	movs r2, #1
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #7
 	movs r1, #1
 	movs r2, #1
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #8
 	movs r1, #1
 	movs r2, #1
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #9
 	movs r1, #1
 	movs r2, #1
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 _080C1680:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080C1538
+	thumb_func_end SetInitialSearchMenuBgHighlights
 
 	thumb_func_start sub_080C1684
 sub_080C1684: @ 0x080C1684
@@ -13315,7 +13315,7 @@ sub_080C1684: @ 0x080C1684
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r4, #0
-	bl sub_080C1538
+	bl SetInitialSearchMenuBgHighlights
 	movs r0, #0
 	movs r1, #0xe
 	movs r2, #0x1d
@@ -13342,7 +13342,7 @@ sub_080C16B8: @ 0x080C16B8
 	lsrs r0, r0, #0x18
 	lsls r1, r1, #0x18
 	lsrs r4, r1, #0x18
-	bl sub_080C1538
+	bl SetInitialSearchMenuBgHighlights
 	cmp r4, #6
 	bhi _080C1732
 	lsls r0, r4, #2
@@ -13370,14 +13370,14 @@ _080C16FC:
 	movs r0, #0xa
 	movs r1, #0
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #5
 	b _080C171E
 _080C170A:
 	movs r0, #0xa
 	movs r1, #0
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	movs r0, #6
 	b _080C171E
 _080C1718:
@@ -13388,13 +13388,13 @@ _080C171C:
 _080C171E:
 	movs r1, #0
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 	b _080C1732
 _080C1728:
 	movs r0, #9
 	movs r1, #0
 	movs r2, #0
-	bl sub_080C1440
+	bl DrawSearchMenuItemBgHighlight
 _080C1732:
 	movs r0, #0
 	movs r1, #0xe

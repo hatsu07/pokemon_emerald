@@ -537,8 +537,8 @@ _081D32F4: .4byte 0x030012C0
 _081D32F8: .4byte 0x05000006
 	thumb_func_end unref_sub_81D3BE8
 
-	thumb_func_start sub_081D32FC
-sub_081D32FC: @ 0x081D32FC
+	thumb_func_start CloseSerial
+CloseSerial: @ 0x081D32FC
 	push {r4, lr}
 	ldr r4, _081D3328
 	movs r3, #0
@@ -566,7 +566,7 @@ _081D332C: .4byte 0x04000200
 _081D3330: .4byte 0x0000FF3F
 _081D3334: .4byte 0x04000128
 _081D3338: .4byte 0x04000202
-	thumb_func_end sub_081D32FC
+	thumb_func_end CloseSerial
 
 	thumb_func_start sub_081D333C
 sub_081D333C: @ 0x081D333C
@@ -819,7 +819,7 @@ _081D353C:
 	ldrb r0, [r4, #2]
 	cmp r0, #0
 	beq _081D354C
-	bl sub_081D32FC
+	bl CloseSerial
 	movs r0, #0
 _081D354A:
 	strb r0, [r4, #2]
@@ -889,7 +889,7 @@ sub_081D359C: @ 0x081D359C
 	lsrs r0, r4, #2
 	adds r0, #1
 	str r0, [r3, #0x10]
-	bl sub_081D35E8
+	bl StartTm3
 	b _081D35DC
 	.align 2, 0
 _081D35C8: .4byte 0x030012C0
@@ -908,8 +908,8 @@ _081D35DC:
 _081D35E4: .4byte 0x04000128
 	thumb_func_end sub_081D359C
 
-	thumb_func_start sub_081D35E8
-sub_081D35E8: @ 0x081D35E8
+	thumb_func_start StartTm3
+StartTm3: @ 0x081D35E8
 	ldr r1, _081D360C
 	ldr r2, _081D3610
 	adds r0, r2, #0
@@ -932,12 +932,12 @@ _081D360C: .4byte 0x0400010C
 _081D3610: .4byte 0x0000FDA7
 _081D3614: .4byte 0x0400010E
 _081D3618: .4byte 0x04000208
-	thumb_func_end sub_081D35E8
+	thumb_func_end StartTm3
 
 	thumb_func_start sub_081D361C
 sub_081D361C: @ 0x081D361C
 	push {lr}
-	bl sub_081D37CC
+	bl DisableTm3
 	bl sub_081D37BC
 	pop {r0}
 	bx r0
@@ -1172,8 +1172,8 @@ sub_081D37BC: @ 0x081D37BC
 _081D37C8: .4byte 0x04000128
 	thumb_func_end sub_081D37BC
 
-	thumb_func_start sub_081D37CC
-sub_081D37CC: @ 0x081D37CC
+	thumb_func_start DisableTm3
+DisableTm3: @ 0x081D37CC
 	ldr r2, _081D37E0
 	ldrh r1, [r2]
 	ldr r0, _081D37E4
@@ -1189,7 +1189,7 @@ _081D37E0: .4byte 0x0400010E
 _081D37E4: .4byte 0x0000FF7F
 _081D37E8: .4byte 0x0400010C
 _081D37EC: .4byte 0x0000FDA7
-	thumb_func_end sub_081D37CC
+	thumb_func_end DisableTm3
 
 	thumb_func_start sub_081D37F0
 sub_081D37F0: @ 0x081D37F0

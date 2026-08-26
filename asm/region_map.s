@@ -3696,8 +3696,8 @@ _081248C4: .4byte 0x081248E1
 _081248C8: .4byte 0x03002360
 	thumb_func_end MCB2_FlyMap
 
-	thumb_func_start sub_081248CC
-sub_081248CC: @ 0x081248CC
+	thumb_func_start VBlankCB_FlyMap
+VBlankCB_FlyMap: @ 0x081248CC
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -3705,7 +3705,7 @@ sub_081248CC: @ 0x081248CC
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081248CC
+	thumb_func_end VBlankCB_FlyMap
 
 	thumb_func_start sub_081248E0
 sub_081248E0: @ 0x081248E0

@@ -48,14 +48,14 @@ sCreditsPages: @ 0x085C7590
 	credits_page sCreditsEntry_EmptyString, sCreditsEntry_ExecutiveDirector, sCreditsEntry_SatoshiTajiri, sCreditsEntry_EmptyString, sCreditsEntry_EmptyString @ page 42
 	credits_page sCreditsEntry_EmptyString, sCreditsEntry_ExecProducers, sCreditsEntry_SatoruIwata, sCreditsEntry_EmptyString, sCreditsEntry_EmptyString @ page 43
 	credits_page sCreditsEntry_EmptyString, sCreditsEntry_ExecProducers, sCreditsEntry_TsunekazIshihara, sCreditsEntry_EmptyString, sCreditsEntry_EmptyString @ page 44
-	@ pret/pokeemerald-jp direct xref for 0x085C7914: credits.s: sub_0817544C
+	@ pret/pokeemerald-jp direct xref for 0x085C7914: credits.s: InitCreditsBgsAndWindows
 	.globl gCreditsData_085C7914
 gCreditsData_085C7914: @ 0x085C7914
 	@ analyzed canonical ROM range 0x085C7914-0x085C7917
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0xC8, 0x01, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085C7918: credits.s: sub_0817544C
+	@ pret/pokeemerald-jp direct xref for 0x085C7918: credits.s: InitCreditsBgsAndWindows
 	.globl gCreditsData_085C7918
 gCreditsData_085C7918: @ 0x085C7918
 	@ analyzed canonical ROM range 0x085C7918-0x085C7927

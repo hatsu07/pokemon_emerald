@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x08578D14: easy_chat.s: EasyChat_GetNumWordsInGroup, GetEasyChatWord, sub_0811F0C0, GetRandomEasyChatWordFromGroup, GetRandomUnlockedEasyChatPokemon (+2 more)
+	@ pret/pokeemerald-jp direct xref for 0x08578D14: easy_chat.s: EasyChat_GetNumWordsInGroup, GetEasyChatWord, IsEasyChatWordInvalid, GetRandomEasyChatWordFromGroup, GetRandomUnlockedEasyChatPokemon (+2 more)
 	.globl gEasyChatGroups
 gEasyChatGroups: @ 0x08578D14
 	@ analyzed canonical ROM range 0x08578D14-0x08579D03

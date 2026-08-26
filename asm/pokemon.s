@@ -15207,8 +15207,8 @@ _0806EBDE:
 	.align 2, 0
 	thumb_func_end sub_0806EB88
 
-	thumb_func_start sub_0806EBE4
-sub_0806EBE4: @ 0x0806EBE4
+	thumb_func_start InitMonSpritesGfx_Battle
+InitMonSpritesGfx_Battle: @ 0x0806EBE4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -15291,10 +15291,10 @@ _0806EC6E:
 	bx r0
 	.align 2, 0
 _0806EC7C: .4byte 0x082FA724
-	thumb_func_end sub_0806EBE4
+	thumb_func_end InitMonSpritesGfx_Battle
 
-	thumb_func_start sub_0806EC80
-sub_0806EC80: @ 0x0806EC80
+	thumb_func_start InitMonSpritesGfx_FullParty
+InitMonSpritesGfx_FullParty: @ 0x0806EC80
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -15386,7 +15386,7 @@ _0806ED1A:
 	.align 2, 0
 _0806ED28: .4byte 0x082FA8B4
 _0806ED2C: .4byte 0x082D2F9C
-	thumb_func_end sub_0806EC80
+	thumb_func_end InitMonSpritesGfx_FullParty
 
 	thumb_func_start sub_0806ED30
 sub_0806ED30: @ 0x0806ED30
@@ -15560,11 +15560,11 @@ _0806EE66:
 	cmp r0, #2
 	bne _0806EE7E
 	adds r0, r4, #0
-	bl sub_0806EC80
+	bl InitMonSpritesGfx_FullParty
 	b _0806EE84
 _0806EE7E:
 	adds r0, r4, #0
-	bl sub_0806EBE4
+	bl InitMonSpritesGfx_Battle
 _0806EE84:
 	movs r0, #2
 	ands r0, r7

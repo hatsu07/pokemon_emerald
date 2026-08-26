@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_08152084
-sub_08152084: @ 0x08152084
+	thumb_func_start FillTilemapRect_Unused
+FillTilemapRect_Unused: @ 0x08152084
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -79,10 +79,10 @@ _081520FE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08152084
+	thumb_func_end FillTilemapRect_Unused
 
-	thumb_func_start sub_08152110
-sub_08152110: @ 0x08152110
+	thumb_func_start SetTilemapRect_Unused
+SetTilemapRect_Unused: @ 0x08152110
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -157,7 +157,7 @@ _0815218A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08152110
+	thumb_func_end SetTilemapRect_Unused
 
 	thumb_func_start sub_0815219C
 sub_0815219C: @ 0x0815219C
@@ -453,8 +453,8 @@ _081523C8: .4byte 0x03002598
 _081523CC: .4byte 0x0203A884
 	thumb_func_end sub_081522B0
 
-	thumb_func_start sub_081523D0
-sub_081523D0: @ 0x081523D0
+	thumb_func_start SetAnimAndTileNum
+SetAnimAndTileNum: @ 0x081523D0
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x18
@@ -489,7 +489,7 @@ _0815240E:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081523D0
+	thumb_func_end SetAnimAndTileNum
 
 	thumb_func_start sub_08152414
 sub_08152414: @ 0x08152414
@@ -703,7 +703,7 @@ _0815253E:
 _08152592:
 	adds r0, r5, #0
 	ldr r1, [sp, #0xc]
-	bl sub_081523D0
+	bl SetAnimAndTileNum
 	ldrb r0, [r5, #0x16]
 _0815259C:
 	add sp, #0x10

@@ -4008,8 +4008,8 @@ _080386B0: .4byte 0x082E383C
 _080386B4: .4byte 0x02022C90
 	thumb_func_end CreateNPCTrainerParty
 
-	thumb_func_start sub_080386B8
-sub_080386B8: @ 0x080386B8
+	thumb_func_start HBlankCB_Battle
+HBlankCB_Battle: @ 0x080386B8
 	push {lr}
 	ldr r0, _080386D8
 	ldrh r0, [r0]
@@ -4027,7 +4027,7 @@ _080386D2:
 	bx r0
 	.align 2, 0
 _080386D8: .4byte 0x04000006
-	thumb_func_end sub_080386B8
+	thumb_func_end HBlankCB_Battle
 
 	thumb_func_start VBlankCB_Battle
 VBlankCB_Battle: @ 0x080386DC

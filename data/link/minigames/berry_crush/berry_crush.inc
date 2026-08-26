@@ -111,7 +111,7 @@ gBerryCrushData_082C5F5C: @ 0x082C5F5C
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0806, 0x0B09, 0x0E0C, 0x100F
-	@ pret/pokeemerald-jp direct xref for 0x082C5F64: berry_crush.s: sub_08021674, sub_08021758, sub_08021ABC, sub_08021FC0
+	@ pret/pokeemerald-jp direct xref for 0x082C5F64: berry_crush.s: FramesToMinSec, sub_08021758, sub_08021ABC, sub_08021FC0
 	.globl sBerryCrushPressingSpeedConversionTable
 sBerryCrushPressingSpeedConversionTable: @ 0x082C5F64
 	@ canonical pret/pokeemerald sPressingSpeedConversionTable[8]
@@ -221,7 +221,7 @@ sBerryCrushPlayerCoords: @ 0x082C7A1C
 sBerryCrushImpactCoords: @ 0x082C7A58
 	@ canonical pret/pokeemerald sImpactCoords base
 	.space 0x1, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x082C7A59: berry_crush.s: sub_08021410
+	@ pret/pokeemerald-jp direct xref for 0x082C7A59: berry_crush.s: UpdateInputEffects
 	.globl sBerryCrushImpactCoordsYField
 sBerryCrushImpactCoordsYField: @ 0x082C7A59
 	@ interior field base: canonical sImpactCoords[0][1], then interleaved x/y pairs
@@ -230,13 +230,13 @@ sBerryCrushImpactCoordsYField: @ 0x082C7A59
 sBerryCrushSparkleCoords: @ 0x082C7A5E
 	@ canonical pret/pokeemerald sSparkleCoords base
 	.space 0x1, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x082C7A5F: berry_crush.s: sub_08021410
+	@ pret/pokeemerald-jp direct xref for 0x082C7A5F: berry_crush.s: UpdateInputEffects
 	.globl sBerryCrushSparkleCoordsYField
 sBerryCrushSparkleCoordsYField: @ 0x082C7A5F
 	@ interior field base: canonical sSparkleCoords[0][1], then interleaved x/y pairs
 	.byte 0x00, 0xF0, 0xFC, 0x10, 0xFC, 0xF8, 0xFE, 0x08, 0xFE, 0xE8, 0xF8, 0x18, 0xF8, 0xE0, 0xF4, 0x20
 	.byte 0xF4, 0xD8, 0xF0, 0x28, 0xF0
-	@ pret/pokeemerald-jp direct xref for 0x082C7A74: berry_crush.s: sub_080211D4, sub_080213D8
+	@ pret/pokeemerald-jp direct xref for 0x082C7A74: berry_crush.s: sub_080211D4, BerryCrushFreeBerrySpriteGfx
 	.globl sBerryCrushPlayerBerrySpriteTags
 sBerryCrushPlayerBerrySpriteTags: @ 0x082C7A74
 	@ canonical pret/pokeemerald sPlayerBerrySpriteTags[5] plus alignment
@@ -284,7 +284,7 @@ sSpriteTemplate_082C7B98: @ 0x082C7B98
 gBerryCrushData_082C7BB0: @ 0x082C7BB0
 	@ analyzed canonical ROM range 0x082C7BB0-0x082C7BC7
 sSpriteTemplate_082C7BB0: @ 0x082C7BB0
-	rodata_sprite_template 0x0002, 0x0002, gOamData_AffineOff_ObjNormal_32x32, 0x082C7B78, 0, gDummySpriteAffineAnimTable, sub_08022784
+	rodata_sprite_template 0x0002, 0x0002, gOamData_AffineOff_ObjNormal_32x32, 0x082C7B78, 0, gDummySpriteAffineAnimTable, SpriteCB_Impact
 	@ pret/pokeemerald-jp direct xref for 0x082C7BC8: berry_crush.s: sub_08022494
 	.globl gBerryCrushData_082C7BC8
 gBerryCrushData_082C7BC8: @ 0x082C7BC8
@@ -325,19 +325,19 @@ sBerryCrushCommands: @ 0x082C7C58
 	@ canonical pret/pokeemerald sBerryCrushCommands[26]
 	.4byte NULL
 	.4byte sub_080229BC
-	.4byte sub_08022A14
+	.4byte Cmd_WaitPaletteFade
 	.4byte sub_08022A78
 	.4byte sub_08022B80
 	.4byte sub_08022BA0
-	.4byte sub_08022BC0
-	.4byte sub_08022C10
-	.4byte sub_08022C68
+	.4byte Cmd_SignalReadyToBegin
+	.4byte Cmd_AskPickBerry
+	.4byte Cmd_GoToBerryPouch
 	.4byte sub_08022C80
 	.4byte sub_08022DDC
 	.4byte sub_08022F24
 	.4byte sub_08023058
-	.4byte sub_08023684
-	.4byte sub_0802372C
+	.4byte Cmd_PlayGame_Leader
+	.4byte Cmd_PlayGame_Member
 	.4byte sub_080237C4
 	.4byte sub_08023954
 	.4byte sub_08023A40

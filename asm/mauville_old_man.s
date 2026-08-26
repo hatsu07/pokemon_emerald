@@ -1176,8 +1176,8 @@ _08120E86:
 _08120E8C: .4byte 0x085CCEC5
 	thumb_func_end StorytellerDisplayStory
 
-	thumb_func_start sub_08120E90
-sub_08120E90: @ 0x08120E90
+	thumb_func_start SetMauvilleOldManLanguage
+SetMauvilleOldManLanguage: @ 0x08120E90
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1287,7 +1287,7 @@ _08120F48:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08120E90
+	thumb_func_end SetMauvilleOldManLanguage
 
 	thumb_func_start StorytellerSetup
 StorytellerSetup: @ 0x08120F54

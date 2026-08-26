@@ -343,8 +343,8 @@ _08114198: .4byte 0x0000FFD8
 _0811419C: .4byte 0x081141A1
 	thumb_func_end AnimUnusedBagSteal
 
-	thumb_func_start sub_081141A0
-sub_081141A0: @ 0x081141A0
+	thumb_func_start AnimUnusedBagSteal_Step
+AnimUnusedBagSteal_Step: @ 0x081141A0
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldrh r5, [r4, #0x30]
@@ -416,7 +416,7 @@ _08114224:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081141A0
+	thumb_func_end AnimUnusedBagSteal_Step
 
 	thumb_func_start AnimBite
 AnimBite: @ 0x0811422C
@@ -450,8 +450,8 @@ _08114260: .4byte 0x020380BE
 _08114264: .4byte 0x08114269
 	thumb_func_end AnimBite
 
-	thumb_func_start sub_08114268
-sub_08114268: @ 0x08114268
+	thumb_func_start AnimBite_Step1
+AnimBite_Step1: @ 0x08114268
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x2e]
@@ -484,10 +484,10 @@ _0811429E:
 	bx r0
 	.align 2, 0
 _081142A4: .4byte 0x081142A9
-	thumb_func_end sub_08114268
+	thumb_func_end AnimBite_Step1
 
-	thumb_func_start sub_081142A8
-sub_081142A8: @ 0x081142A8
+	thumb_func_start AnimBite_Step2
+AnimBite_Step2: @ 0x081142A8
 	push {lr}
 	adds r3, r0, #0
 	ldrh r1, [r3, #0x36]
@@ -516,7 +516,7 @@ _081142DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081142A8
+	thumb_func_end AnimBite_Step2
 
 	thumb_func_start AnimTearDrop
 AnimTearDrop: @ 0x081142E0
@@ -644,8 +644,8 @@ _081143D8: .4byte 0x0000FFF4
 _081143DC: .4byte 0x081143E1
 	thumb_func_end AnimTearDrop
 
-	thumb_func_start sub_081143E0
-sub_081143E0: @ 0x081143E0
+	thumb_func_start AnimTearDrop_Step
+AnimTearDrop_Step: @ 0x081143E0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TranslateAnimHorizontalArc
@@ -659,7 +659,7 @@ _081143F4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081143E0
+	thumb_func_end AnimTearDrop_Step
 
 	thumb_func_start sub_081143FC
 sub_081143FC: @ 0x081143FC

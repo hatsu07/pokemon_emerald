@@ -615,12 +615,12 @@ gPokenavUnk10Data_085F7214: @ 0x085F7214
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x107D, 0x0000, 0x2066, 0x0000
 	.4byte NULL
-	.4byte sub_081D0334
-	.4byte sub_081D03DC
-	.4byte sub_081D043C
-	.4byte sub_081D04B0
+	.4byte LoopedTask_SwitchRibbonsSummaryMon
+	.4byte LoopedTask_ExpandSelectedRibbon
+	.4byte LoopedTask_MoveRibbonsCursorExpanded
+	.4byte LoopedTask_ShrinkExpandedRibbon
 	.4byte sub_081D0304
-	@ pret/pokeemerald-jp direct xref for 0x085F7234: pokenav_unk_10.s: sub_081D0510
+	@ pret/pokeemerald-jp direct xref for 0x085F7234: pokenav_unk_10.s: AddRibbonCountWindow
 	.globl gPokenavUnk10Data_085F7234
 gPokenavUnk10Data_085F7234: @ 0x085F7234
 	@ analyzed canonical ROM range 0x085F7234-0x085F723B
@@ -634,7 +634,7 @@ gPokenavUnk10Data_085F723C: @ 0x085F723C
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x04, 0x02, 0x03, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F7240: pokenav_unk_10.s: sub_081D067C
+	@ pret/pokeemerald-jp direct xref for 0x085F7240: pokenav_unk_10.s: AddRibbonSummaryMonNameWindow
 	.globl gPokenavUnk10Data_085F7240
 gPokenavUnk10Data_085F7240: @ 0x085F7240
 	@ analyzed canonical ROM range 0x085F7240-0x085F7247
@@ -648,7 +648,7 @@ gPokenavUnk10Data_085F7248: @ 0x085F7248
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0102, 0x0305, 0x0102, 0x006C, 0x0402, 0x0405, 0x0102, 0x0072
-	@ pret/pokeemerald-jp direct xref for 0x085F7258: pokenav_unk_10.s: sub_081D0AD8, sub_081D0B64
+	@ pret/pokeemerald-jp direct xref for 0x085F7258: pokenav_unk_10.s: BufferSmallRibbonGfxData, UpdateAndZoomInSelectedRibbon
 	.globl gPokenavUnk10Data_085F7258
 gPokenavUnk10Data_085F7258: @ 0x085F7258
 	@ analyzed canonical ROM range 0x085F7258-0x085F72D7

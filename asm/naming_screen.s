@@ -138,7 +138,7 @@ _080E2352:
 _080E2364: .4byte 0x03002360
 _080E2368:
 	bl CreateHelperTasks
-	bl sub_080E265C
+	bl CreateNamingScreenTask
 _080E2370:
 	pop {r0}
 	bx r0
@@ -487,8 +487,8 @@ _080E2654: .4byte 0x00001E11
 _080E2658: .4byte 0x0000080C
 	thumb_func_end NamingScreen_InitBGs
 
-	thumb_func_start sub_080E265C
-sub_080E265C: @ 0x080E265C
+	thumb_func_start CreateNamingScreenTask
+CreateNamingScreenTask: @ 0x080E265C
 	push {lr}
 	ldr r0, _080E2670
 	movs r1, #2
@@ -500,7 +500,7 @@ sub_080E265C: @ 0x080E265C
 	.align 2, 0
 _080E2670: .4byte 0x080E2679
 _080E2674: .4byte 0x080E474D
-	thumb_func_end sub_080E265C
+	thumb_func_end CreateNamingScreenTask
 
 	thumb_func_start sub_080E2678
 sub_080E2678: @ 0x080E2678
@@ -667,7 +667,7 @@ MainState_BeginFadeIn: @ 0x080E27B8
 	sub sp, #4
 	ldr r1, _080E2818
 	movs r0, #3
-	bl sub_080E4490
+	bl DrawBgTilemap
 	bl sub_080E270C
 	adds r1, r0, #0
 	cmp r1, #0
@@ -680,22 +680,22 @@ MainState_BeginFadeIn: @ 0x080E27B8
 	strb r1, [r0]
 	ldr r1, _080E2824
 	movs r0, #2
-	bl sub_080E4490
+	bl DrawBgTilemap
 	ldr r1, _080E2828
 	movs r0, #1
-	bl sub_080E4490
+	bl DrawBgTilemap
 	ldr r0, [r4]
 	ldr r2, _080E282C
 	adds r0, r0, r2
 	ldrb r0, [r0]
 	movs r1, #0
-	bl sub_080E45D0
+	bl PrintKeyboardKeys
 	ldr r0, [r4]
 	ldr r1, _080E2830
 	adds r0, r0, r1
 	ldrb r0, [r0]
 	movs r1, #1
-	bl sub_080E45D0
+	bl PrintKeyboardKeys
 	movs r0, #2
 	movs r1, #0
 	bl sub_080E44A4
@@ -719,22 +719,22 @@ _080E2834:
 	strb r1, [r0]
 	ldr r1, _080E28DC
 	movs r0, #1
-	bl sub_080E4490
+	bl DrawBgTilemap
 	ldr r1, _080E28E0
 	movs r0, #2
-	bl sub_080E4490
+	bl DrawBgTilemap
 	ldr r0, [r4]
 	ldr r1, _080E28E4
 	adds r0, r0, r1
 	ldrb r0, [r0]
 	movs r1, #0
-	bl sub_080E45D0
+	bl PrintKeyboardKeys
 	ldr r0, [r4]
 	ldr r2, _080E28E8
 	adds r0, r0, r2
 	ldrb r0, [r0]
 	movs r1, #1
-	bl sub_080E45D0
+	bl PrintKeyboardKeys
 	movs r0, #1
 	movs r1, #0
 	bl sub_080E44A4
@@ -1527,7 +1527,7 @@ _080E2EDA:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r7, #0
-	bl sub_080E3040
+	bl StartButtonFlash
 _080E2EE4:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -1713,8 +1713,8 @@ _080E3038: .4byte 0x020377B4
 _080E303C: .4byte 0x020373B4
 	thumb_func_end sub_080E3018
 
-	thumb_func_start sub_080E3040
-sub_080E3040: @ 0x080E3040
+	thumb_func_start StartButtonFlash
+StartButtonFlash: @ 0x080E3040
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	lsls r2, r2, #0x18
@@ -1731,7 +1731,7 @@ sub_080E3040: @ 0x080E3040
 	strh r3, [r0, #0x12]
 	strh r2, [r0, #0x14]
 	bx lr
-	thumb_func_end sub_080E3040
+	thumb_func_end StartButtonFlash
 
 	thumb_func_start sub_080E3060
 sub_080E3060: @ 0x080E3060
@@ -1856,8 +1856,8 @@ _080E313A:
 _080E3140: .4byte 0x01010000
 	thumb_func_end sub_080E3060
 
-	thumb_func_start sub_080E3144
-sub_080E3144: @ 0x080E3144
+	thumb_func_start SpriteCB_InputArrow
+SpriteCB_InputArrow: @ 0x080E3144
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -1896,7 +1896,7 @@ _080E3176:
 	bx r0
 	.align 2, 0
 _080E318C: .4byte sNamingScreenInputArrowXOffsets
-	thumb_func_end sub_080E3144
+	thumb_func_end SpriteCB_InputArrow
 
 	thumb_func_start sub_080E3190
 sub_080E3190: @ 0x080E3190
@@ -4453,8 +4453,8 @@ _080E4488: .4byte gNamingScreenMenu_Pal
 _080E448C: .4byte sKeyboard_Pal
 	thumb_func_end choose_name_or_words_screen_apply_bg_pals
 
-	thumb_func_start sub_080E4490
-sub_080E4490: @ 0x080E4490
+	thumb_func_start DrawBgTilemap
+DrawBgTilemap: @ 0x080E4490
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4464,7 +4464,7 @@ sub_080E4490: @ 0x080E4490
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080E4490
+	thumb_func_end DrawBgTilemap
 
 	thumb_func_start sub_080E44A4
 sub_080E44A4: @ 0x080E44A4
@@ -4563,7 +4563,7 @@ _080E454A:
 	mov r0, sb
 	strb r0, [r5, #1]
 	ldrb r0, [r5]
-	bl sub_080E4830
+	bl IsWideLetter
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0
@@ -4616,8 +4616,8 @@ _080E45C8: .4byte 0x00001E13
 _080E45CC: .4byte 0x085C8C24
 	thumb_func_end sub_080E4510
 
-	thumb_func_start sub_080E45D0
-sub_080E45D0: @ 0x080E45D0
+	thumb_func_start PrintKeyboardKeys
+PrintKeyboardKeys: @ 0x080E45D0
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4673,7 +4673,7 @@ _080E45FA:
 _080E463C: .4byte sNamingScreenFillValues
 _080E4640: .4byte sNamingScreenKeyboardTextColors
 _080E4644: .4byte sNamingScreenKeyboardText
-	thumb_func_end sub_080E45D0
+	thumb_func_end PrintKeyboardKeys
 
 	thumb_func_start sub_080E4648
 sub_080E4648: @ 0x080E4648
@@ -4720,13 +4720,13 @@ _080E4682:
 	adds r1, r1, r4
 	ldr r1, [r1]
 	adds r0, r6, #0
-	bl sub_080E4490
+	bl DrawBgTilemap
 	bl NamingScreen_CurrentPageToNextKeyboardId
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	adds r0, r5, #0
-	bl sub_080E45D0
+	bl PrintKeyboardKeys
 	bl NamingScreen_CurrentPageToNextKeyboardId
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -4793,8 +4793,8 @@ _080E4744: .4byte 0x00001E15
 _080E4748: .4byte sText_NamingScreenControls
 	thumb_func_end sub_080E46E4
 
-	thumb_func_start sub_080E474C
-sub_080E474C: @ 0x080E474C
+	thumb_func_start CB2_NamingScreen
+CB2_NamingScreen: @ 0x080E474C
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -4803,7 +4803,7 @@ sub_080E474C: @ 0x080E474C
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080E474C
+	thumb_func_end CB2_NamingScreen
 
 	thumb_func_start NamingScreen_TurnOffScreen
 NamingScreen_TurnOffScreen: @ 0x080E4764
@@ -4900,8 +4900,8 @@ SetCursorPos: @ 0x080E4810
 	.align 2, 0
 	thumb_func_end SetCursorPos
 
-	thumb_func_start sub_080E4830
-sub_080E4830: @ 0x080E4830
+	thumb_func_start IsWideLetter
+IsWideLetter: @ 0x080E4830
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -4931,7 +4931,7 @@ _080E485A:
 	bx r1
 	.align 2, 0
 _080E4864: .4byte sText_AlphabetUpperLower
-	thumb_func_end sub_080E4830
+	thumb_func_end IsWideLetter
 
 	thumb_func_start sub_080E4868
 sub_080E4868: @ 0x080E4868

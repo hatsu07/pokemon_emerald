@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_081D9F50
-sub_081D9F50: @ 0x081D9F50
+	thumb_func_start LoadLogoGfx
+LoadLogoGfx: @ 0x081D9F50
 	push {lr}
 	sub sp, #8
 	add r1, sp, #4
@@ -33,7 +33,7 @@ _081D9F8C: .4byte gBattleTransitionFrontierLogoCenter_Tilemap
 _081D9F90: .4byte gBattleTransitionFrontierLogoCircles_Pal
 _081D9F94: .4byte gBattleTransitionFrontierLogoCirclesSpriteSheet
 _081D9F98: .4byte gBattleTransitionFrontierLogoCirclesSpritePalette
-	thumb_func_end sub_081D9F50
+	thumb_func_end LoadLogoGfx
 
 	thumb_func_start sub_081D9F9C
 sub_081D9F9C: @ 0x081D9F9C
@@ -167,8 +167,8 @@ _081DA090: .4byte 0x020205AC
 _081DA094: .4byte 0x081DA099
 	thumb_func_end sub_081D9F9C
 
-	thumb_func_start sub_081DA098
-sub_081DA098: @ 0x081DA098
+	thumb_func_start SpriteCB_LogoCircleSlide
+SpriteCB_LogoCircleSlide: @ 0x081DA098
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	adds r2, r3, #0
@@ -231,7 +231,7 @@ _081DA104:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081DA098
+	thumb_func_end SpriteCB_LogoCircleSlide
 
 	thumb_func_start sub_081DA10C
 sub_081DA10C: @ 0x081DA10C
@@ -366,8 +366,8 @@ _081DA204: .4byte 0x020205AC
 _081DA208: .4byte 0x081DA20D
 	thumb_func_end sub_081DA10C
 
-	thumb_func_start sub_081DA20C
-sub_081DA20C: @ 0x081DA20C
+	thumb_func_start SpriteCB_LogoCircleSpiral
+SpriteCB_LogoCircleSpiral: @ 0x081DA20C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x32]
@@ -417,7 +417,7 @@ _081DA266:
 	bx r0
 	.align 2, 0
 _081DA26C: .4byte 0x08007141
-	thumb_func_end sub_081DA20C
+	thumb_func_end SpriteCB_LogoCircleSpiral
 
 	thumb_func_start sub_081DA270
 sub_081DA270: @ 0x081DA270
@@ -506,15 +506,15 @@ _081DA316:
 	bx r1
 	thumb_func_end sub_081DA2C4
 
-	thumb_func_start sub_081DA31C
-sub_081DA31C: @ 0x081DA31C
+	thumb_func_start Circles_Init
+Circles_Init: @ 0x081DA31C
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0xa
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
 	beq _081DA370
-	bl sub_081D9F50
+	bl LoadLogoGfx
 	ldr r1, _081DA36C
 	movs r0, #0x50
 	bl SetGpuReg
@@ -565,10 +565,10 @@ _081DA396:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081DA31C
+	thumb_func_end Circles_Init
 
-	thumb_func_start sub_081DA39C
-sub_081DA39C: @ 0x081DA39C
+	thumb_func_start FadeInCenterLogoCircle
+FadeInCenterLogoCircle: @ 0x081DA39C
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -626,10 +626,10 @@ _081DA400:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081DA39C
+	thumb_func_end FadeInCenterLogoCircle
 
-	thumb_func_start sub_081DA40C
-sub_081DA40C: @ 0x081DA40C
+	thumb_func_start WaitForLogoCirclesAnim
+WaitForLogoCirclesAnim: @ 0x081DA40C
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_081DA2C4
@@ -646,7 +646,7 @@ _081DA422:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081DA40C
+	thumb_func_end WaitForLogoCirclesAnim
 
 	thumb_func_start Phase2Task_34
 Phase2Task_34: @ 0x081DA42C
@@ -1538,8 +1538,8 @@ _081DAAD8: .4byte gBattleTransitionFrontierCirclesSymmetricSpiralInSeq_Funcs
 _081DAADC: .4byte 0x03005B60
 	thumb_func_end Phase2Task_41
 
-	thumb_func_start sub_081DAAE0
-sub_081DAAE0: @ 0x081DAAE0
+	thumb_func_start CirclesSymmetricSpiralInSeq_CreateSprites
+CirclesSymmetricSpiralInSeq_CreateSprites: @ 0x081DAAE0
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -1616,7 +1616,7 @@ _081DAB66:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081DAAE0
+	thumb_func_end CirclesSymmetricSpiralInSeq_CreateSprites
 
 	thumb_func_start sub_081DAB78
 sub_081DAB78: @ 0x081DAB78

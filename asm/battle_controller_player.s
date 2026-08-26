@@ -5044,8 +5044,8 @@ SetCB2ToReshowScreenAfterMenu2: @ 0x0805995C
 _08059968: .4byte 0x080A8BC1
 	thumb_func_end SetCB2ToReshowScreenAfterMenu2
 
-	thumb_func_start sub_0805996C
-sub_0805996C: @ 0x0805996C
+	thumb_func_start CB2_SetUpReshowBattleScreenAfterMenu
+CB2_SetUpReshowBattleScreenAfterMenu: @ 0x0805996C
 	push {lr}
 	ldr r0, _08059978
 	bl SetMainCallback2
@@ -5053,7 +5053,7 @@ sub_0805996C: @ 0x0805996C
 	bx r0
 	.align 2, 0
 _08059978: .4byte 0x080A8BC1
-	thumb_func_end sub_0805996C
+	thumb_func_end CB2_SetUpReshowBattleScreenAfterMenu
 
 	thumb_func_start sub_0805997C
 sub_0805997C: @ 0x0805997C

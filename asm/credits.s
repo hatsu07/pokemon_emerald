@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_081753CC
-sub_081753CC: @ 0x081753CC
+	thumb_func_start VBlankCB_Credits
+VBlankCB_Credits: @ 0x081753CC
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -12,7 +12,7 @@ sub_081753CC: @ 0x081753CC
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081753CC
+	thumb_func_end VBlankCB_Credits
 
 	thumb_func_start sub_081753E0
 sub_081753E0: @ 0x081753E0
@@ -40,7 +40,7 @@ sub_081753E0: @ 0x081753E0
 	ldr r0, _08175444
 	cmp r1, r0
 	bne _08175426
-	bl sub_081753CC
+	bl VBlankCB_Credits
 	bl RunTasks
 	bl AnimateSprites
 	ldr r1, _08175448
@@ -60,8 +60,8 @@ _08175444: .4byte 0x0817567D
 _08175448: .4byte 0x0203B9B1
 	thumb_func_end sub_081753E0
 
-	thumb_func_start sub_0817544C
-sub_0817544C: @ 0x0817544C
+	thumb_func_start InitCreditsBgsAndWindows
+InitCreditsBgsAndWindows: @ 0x0817544C
 	push {lr}
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
@@ -95,10 +95,10 @@ sub_0817544C: @ 0x0817544C
 _0817549C: .4byte gCreditsData_085C7914
 _081754A0: .4byte gCreditsData_085C67AC
 _081754A4: .4byte gCreditsData_085C7918
-	thumb_func_end sub_0817544C
+	thumb_func_end InitCreditsBgsAndWindows
 
-	thumb_func_start sub_081754A8
-sub_081754A8: @ 0x081754A8
+	thumb_func_start FreeCreditsBgsAndWindows
+FreeCreditsBgsAndWindows: @ 0x081754A8
 	push {lr}
 	bl FreeAllWindowBuffers
 	movs r0, #0
@@ -109,7 +109,7 @@ sub_081754A8: @ 0x081754A8
 _081754BC:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081754A8
+	thumb_func_end FreeCreditsBgsAndWindows
 
 	thumb_func_start sub_081754C0
 sub_081754C0: @ 0x081754C0
@@ -184,7 +184,7 @@ _081754FE:
 sub_0817553C: @ 0x0817553C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
-	bl sub_08175BF0
+	bl ResetGpuAndVram
 	movs r0, #0
 	bl SetVBlankCallback
 	ldr r0, _08175620
@@ -193,7 +193,7 @@ sub_0817553C: @ 0x0817553C
 	bl InitHeap
 	bl ResetPaletteFade
 	bl ResetTasks
-	bl sub_0817544C
+	bl InitCreditsBgsAndWindows
 	ldr r0, _08175624
 	movs r1, #0
 	bl CreateTask
@@ -781,7 +781,7 @@ sub_08175A24: @ 0x08175A24
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
-	bl sub_08175BF0
+	bl ResetGpuAndVram
 	bl ResetPaletteFade
 	movs r1, #0xe0
 	lsls r1, r1, #6
@@ -884,7 +884,7 @@ sub_08175AE4: @ 0x08175AE4
 	movs r0, #0xe0
 	lsls r0, r0, #6
 	movs r1, #0
-	bl sub_08176CCC
+	bl DrawTheEnd
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r4, [sp]
@@ -1005,8 +1005,8 @@ _08175BE8:
 _08175BEC: .4byte 0x02037C74
 	thumb_func_end sub_08175BD4
 
-	thumb_func_start sub_08175BF0
-sub_08175BF0: @ 0x08175BF0
+	thumb_func_start ResetGpuAndVram
+ResetGpuAndVram: @ 0x08175BF0
 	push {lr}
 	sub sp, #8
 	movs r0, #0
@@ -1084,7 +1084,7 @@ _08175C9C: .4byte 0x8100C000
 _08175CA0: .4byte 0x85000100
 _08175CA4: .4byte 0x05000002
 _08175CA8: .4byte 0x810001FF
-	thumb_func_end sub_08175BF0
+	thumb_func_end ResetGpuAndVram
 
 	thumb_func_start sub_08175CAC
 sub_08175CAC: @ 0x08175CAC
@@ -1376,7 +1376,7 @@ _08175EDC:
 	strh r1, [r0, #0x10]
 	adds r0, r6, #0
 	bl DestroyTask
-	bl sub_081754A8
+	bl FreeCreditsBgsAndWindows
 	ldr r4, _08175F18
 	ldr r0, [r4]
 	bl Free
@@ -2992,8 +2992,8 @@ _08176BFC: .4byte 0x060002C8
 _08176C00: .4byte 0x06000348
 	thumb_func_end sub_08176B24
 
-	thumb_func_start sub_08176C04
-sub_08176C04: @ 0x08176C04
+	thumb_func_start GetLetterMapTile
+GetLetterMapTile: @ 0x08176C04
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -3032,10 +3032,10 @@ _08176C42:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08176C04
+	thumb_func_end GetLetterMapTile
 
-	thumb_func_start sub_08176C48
-sub_08176C48: @ 0x08176C48
+	thumb_func_start DrawLetterMapTiles
+DrawLetterMapTiles: @ 0x08176C48
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3075,7 +3075,7 @@ _08176C88:
 	ldr r2, [sp]
 	adds r0, r2, r0
 	ldrb r0, [r0]
-	bl sub_08176C04
+	bl GetLetterMapTile
 	mov r2, sl
 	adds r1, r2, r4
 	lsls r1, r1, #1
@@ -3103,10 +3103,10 @@ _08176C88:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08176C48
+	thumb_func_end DrawLetterMapTiles
 
-	thumb_func_start sub_08176CCC
-sub_08176CCC: @ 0x08176CCC
+	thumb_func_start DrawTheEnd
+DrawTheEnd: @ 0x08176CCC
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x10
@@ -3137,38 +3137,38 @@ _08176CEA:
 	movs r1, #3
 	movs r2, #7
 	adds r3, r5, #0
-	bl sub_08176C48
+	bl DrawLetterMapTiles
 	ldr r0, _08176D64
 	str r6, [sp]
 	movs r1, #7
 	movs r2, #7
 	adds r3, r5, #0
-	bl sub_08176C48
+	bl DrawLetterMapTiles
 	ldr r4, _08176D68
 	str r6, [sp]
 	adds r0, r4, #0
 	movs r1, #0xb
 	movs r2, #7
 	adds r3, r5, #0
-	bl sub_08176C48
+	bl DrawLetterMapTiles
 	str r6, [sp]
 	adds r0, r4, #0
 	movs r1, #0x10
 	movs r2, #7
 	adds r3, r5, #0
-	bl sub_08176C48
+	bl DrawLetterMapTiles
 	ldr r0, _08176D6C
 	str r6, [sp]
 	movs r1, #0x14
 	movs r2, #7
 	adds r3, r5, #0
-	bl sub_08176C48
+	bl DrawLetterMapTiles
 	ldr r0, _08176D70
 	str r6, [sp]
 	movs r1, #0x18
 	movs r2, #7
 	adds r3, r5, #0
-	bl sub_08176C48
+	bl DrawLetterMapTiles
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -3180,7 +3180,7 @@ _08176D64: .4byte gCreditsData_085C6C77
 _08176D68: .4byte gCreditsData_085C6C86
 _08176D6C: .4byte gCreditsData_085C6C95
 _08176D70: .4byte gCreditsData_085C6CA4
-	thumb_func_end sub_08176CCC
+	thumb_func_end DrawTheEnd
 
 	thumb_func_start sub_08176D74
 sub_08176D74: @ 0x08176D74

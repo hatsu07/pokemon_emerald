@@ -22,7 +22,7 @@ gPokenavMatchCallUiData_085F15BB: @ 0x085F15BB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x02, 0x04, 0x06, 0x07, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F15C0: pokenav_match_call_ui.s: sub_081C867C
+	@ pret/pokeemerald-jp direct xref for 0x085F15C0: pokenav_match_call_ui.s: LoadListArrowGfx
 	.globl gPokenavMatchCallUiData_085F15C0
 gPokenavMatchCallUiData_085F15C0: @ 0x085F15C0
 	@ analyzed canonical ROM range 0x085F15C0-0x085F15C7
@@ -30,7 +30,7 @@ gPokenavMatchCallUiData_085F15C0: @ 0x085F15C0
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.4byte gMatchCallRightArrowGfx
 	.2byte 0x00C0, 0x000A @ size, tileTag
-	@ pret/pokeemerald-jp direct xref for 0x085F15C8: pokenav_match_call_ui.s: sub_081C867C
+	@ pret/pokeemerald-jp direct xref for 0x085F15C8: pokenav_match_call_ui.s: LoadListArrowGfx
 	.globl gPokenavMatchCallUiData_085F15C8
 gPokenavMatchCallUiData_085F15C8: @ 0x085F15C8
 	@ analyzed canonical ROM range 0x085F15C8-0x085F15DF

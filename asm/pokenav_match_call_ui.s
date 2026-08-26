@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_081C797C
-sub_081C797C: @ 0x081C797C
+	thumb_func_start CreatePokenavList
+CreatePokenavList: @ 0x081C797C
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -18,7 +18,7 @@ sub_081C797C: @ 0x081C797C
 	ldr r1, _081C79BC
 	adds r0, r4, r1
 	adds r1, r5, #0
-	bl sub_081C8914
+	bl InitPokenavListWindowState
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
@@ -41,7 +41,7 @@ _081C79C6:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081C797C
+	thumb_func_end CreatePokenavList
 
 	thumb_func_start sub_081C79CC
 sub_081C79CC: @ 0x081C79CC
@@ -54,13 +54,13 @@ sub_081C79CC: @ 0x081C79CC
 _081C79D8: .4byte 0x081C79FD
 	thumb_func_end sub_081C79CC
 
-	thumb_func_start sub_081C79DC
-sub_081C79DC: @ 0x081C79DC
+	thumb_func_start DestroyPokenavList
+DestroyPokenavList: @ 0x081C79DC
 	push {r4, lr}
 	movs r0, #0x11
 	bl GetSubstructPtr
 	adds r4, r0, #0
-	bl sub_081C8794
+	bl DestroyListArrows
 	ldrb r0, [r4, #8]
 	bl RemoveWindow
 	movs r0, #0x11
@@ -68,7 +68,7 @@ sub_081C79DC: @ 0x081C79DC
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081C79DC
+	thumb_func_end DestroyPokenavList
 
 	thumb_func_start LoopedTask_sub_81C8254
 LoopedTask_sub_81C8254: @ 0x081C79FC
@@ -123,7 +123,7 @@ _081C7A68:
 	movs r0, #2
 	b _081C7A80
 _081C7A6C:
-	bl sub_081C867C
+	bl LoadListArrowGfx
 	movs r0, #1
 	b _081C7A80
 _081C7A74:
@@ -959,7 +959,7 @@ _081C8054:
 	beq _081C806C
 	adds r0, r4, #0
 	movs r2, #1
-	bl sub_081C8318
+	bl EraseListEntry
 _081C806C:
 	ldr r0, [r5]
 	adds r0, #1
@@ -996,7 +996,7 @@ _081C80A4:
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r1, r3, #0
-	bl sub_081C8318
+	bl EraseListEntry
 	b _081C8072
 	.align 2, 0
 _081C80BC: .4byte 0x0000088E
@@ -1194,7 +1194,7 @@ _081C8230:
 	bge _081C8258
 	adds r0, r2, #0
 	movs r2, #1
-	bl sub_081C8318
+	bl EraseListEntry
 _081C824E:
 	movs r0, #2
 	b _081C830E
@@ -1225,7 +1225,7 @@ _081C827C:
 	adds r0, r2, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_081C8318
+	bl EraseListEntry
 	strh r4, [r6, #6]
 	str r5, [r7]
 	movs r0, #0
@@ -1303,8 +1303,8 @@ _081C830E:
 	.align 2, 0
 	thumb_func_end LoopedTask_sub_81C8A28
 
-	thumb_func_start sub_081C8318
-sub_081C8318: @ 0x081C8318
+	thumb_func_start EraseListEntry
+EraseListEntry: @ 0x081C8318
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1398,7 +1398,7 @@ _081C83D4:
 	mov r1, sb
 	ldrh r0, [r1, #8]
 	adds r1, r7, #0
-	bl sub_081CB4B8
+	bl ClearRematchPokeballIcon
 	adds r7, #1
 	ands r7, r5
 	subs r6, #1
@@ -1420,10 +1420,10 @@ _081C83E8:
 	.align 2, 0
 _081C8404: .4byte 0x11111111
 _081C8408: .4byte 0x001FFFFF
-	thumb_func_end sub_081C8318
+	thumb_func_end EraseListEntry
 
-	thumb_func_start sub_081C840C
-sub_081C840C: @ 0x081C840C
+	thumb_func_start SetListMarginTile
+SetListMarginTile: @ 0x081C840C
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1464,7 +1464,7 @@ _081C8446:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C840C
+	thumb_func_end SetListMarginTile
 
 	thumb_func_start sub_081C845C
 sub_081C845C: @ 0x081C845C
@@ -1524,7 +1524,7 @@ sub_081C8484: @ 0x081C8484
 	bl AddTextPrinterParameterized3
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081C840C
+	bl SetListMarginTile
 	ldrh r0, [r4, #8]
 	ldrh r3, [r4, #0xa]
 	lsls r3, r3, #1
@@ -1591,7 +1591,7 @@ sub_081C8510: @ 0x081C8510
 	bl AddTextPrinterParameterized
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_081C840C
+	bl SetListMarginTile
 	ldrb r0, [r4, #8]
 	movs r1, #3
 	bl CopyWindowToVram
@@ -1691,7 +1691,7 @@ sub_081C85FC: @ 0x081C85FC
 	movs r2, #0xf
 	ands r7, r2
 	ldrh r0, [r0]
-	bl sub_081CA77C
+	bl GetMatchCallFlavorText
 	adds r6, r0, #0
 	cmp r6, #0
 	beq _081C8634
@@ -1743,8 +1743,8 @@ _081C8674:
 	bx r0
 	thumb_func_end sub_081C85FC
 
-	thumb_func_start sub_081C867C
-sub_081C867C: @ 0x081C867C
+	thumb_func_start LoadListArrowGfx
+LoadListArrowGfx: @ 0x081C867C
 	push {r4, r5, lr}
 	movs r5, #0
 	ldr r4, _081C869C
@@ -1763,7 +1763,7 @@ _081C8682:
 	.align 2, 0
 _081C869C: .4byte gPokenavMatchCallUiData_085F15C0
 _081C86A0: .4byte gPokenavMatchCallUiData_085F15C8
-	thumb_func_end sub_081C867C
+	thumb_func_end LoadListArrowGfx
 
 	thumb_func_start sub_081C86A4
 sub_081C86A4: @ 0x081C86A4
@@ -1879,8 +1879,8 @@ _081C878C: .4byte 0x081C8855
 _081C8790: .4byte 0x081C88A9
 	thumb_func_end sub_081C86A4
 
-	thumb_func_start sub_081C8794
-sub_081C8794: @ 0x081C8794
+	thumb_func_start DestroyListArrows
+DestroyListArrows: @ 0x081C8794
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x3c]
@@ -1896,7 +1896,7 @@ sub_081C8794: @ 0x081C8794
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081C8794
+	thumb_func_end DestroyListArrows
 
 	thumb_func_start ToggleMatchCallArrows
 ToggleMatchCallArrows: @ 0x081C87BC
@@ -2089,8 +2089,8 @@ ToggleMatchCallVerticalArrows: @ 0x081C88FC
 	bx r0
 	thumb_func_end ToggleMatchCallVerticalArrows
 
-	thumb_func_start sub_081C8914
-sub_081C8914: @ 0x081C8914
+	thumb_func_start InitPokenavListWindowState
+InitPokenavListWindowState: @ 0x081C8914
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	ldr r0, [r1]
@@ -2132,7 +2132,7 @@ _081C895A:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081C8914
+	thumb_func_end InitPokenavListWindowState
 
 	thumb_func_start sub_081C8960
 sub_081C8960: @ 0x081C8960

@@ -62,7 +62,7 @@ _081A1690:
 _081A1694:
 	movs r0, #1
 _081A1696:
-	bl sub_0813A880
+	bl FrontierGamblerSetWonOrLost
 	movs r0, #0x80
 	lsls r0, r0, #7
 	ldr r1, _081A16B0
@@ -3583,7 +3583,7 @@ sub_081A337C: @ 0x081A337C
 	ldr r0, _081A3398
 	bl VarGet
 	ldr r4, _081A339C
-	bl sub_081A33A0
+	bl GetFrontierBrainStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4]
@@ -3595,8 +3595,8 @@ _081A3398: .4byte 0x000040CF
 _081A339C: .4byte 0x02037290
 	thumb_func_end sub_081A337C
 
-	thumb_func_start sub_081A33A0
-sub_081A33A0: @ 0x081A33A0
+	thumb_func_start GetFrontierBrainStatus
+GetFrontierBrainStatus: @ 0x081A33A0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3693,7 +3693,7 @@ _081A3452:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081A33A0
+	thumb_func_end GetFrontierBrainStatus
 
 	thumb_func_start CopyFrontierTrainerText
 CopyFrontierTrainerText: @ 0x081A3460

@@ -1618,8 +1618,8 @@ _08009BFC:
 	.align 2, 0
 	thumb_func_end sub_08009BD4
 
-	thumb_func_start sub_08009C04
-sub_08009C04: @ 0x08009C04
+	thumb_func_start IsFullLinkGroupWithNoRS
+IsFullLinkGroupWithNoRS: @ 0x08009C04
 	push {lr}
 	bl GetLinkPlayerCount
 	lsls r0, r0, #0x18
@@ -1639,7 +1639,7 @@ _08009C22:
 _08009C24:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08009C04
+	thumb_func_end IsFullLinkGroupWithNoRS
 
 	thumb_func_start Link_AnyPartnersPlayingRubyOrSapphire
 Link_AnyPartnersPlayingRubyOrSapphire: @ 0x08009C28
@@ -4261,8 +4261,8 @@ _0800AFD4:
 	bx r1
 	thumb_func_end GetLinkRecvQueueLength
 
-	thumb_func_start sub_0800AFD8
-sub_0800AFD8: @ 0x0800AFD8
+	thumb_func_start IsLinkRecvQueueAtOverworldMax
+IsLinkRecvQueueAtOverworldMax: @ 0x0800AFD8
 	push {lr}
 	bl GetLinkRecvQueueLength
 	cmp r0, #2
@@ -4274,7 +4274,7 @@ _0800AFE6:
 _0800AFE8:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0800AFD8
+	thumb_func_end IsLinkRecvQueueAtOverworldMax
 
 	thumb_func_start sub_0800AFEC
 sub_0800AFEC: @ 0x0800AFEC

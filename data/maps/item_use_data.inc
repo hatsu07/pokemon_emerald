@@ -3,7 +3,7 @@
 gItemUseFacingDirectionOrder: @ 0x0856DCC8
 	@ analyzed canonical ROM range 0x0856DCC8-0x0856DCCB
 	.byte 0x02, 0x04, 0x01, 0x03
-	@ pret/pokeemerald-jp direct xref for 0x0856DCCC: item_use.s: sub_080FE874
+	@ pret/pokeemerald-jp direct xref for 0x0856DCCC: item_use.s: UseTMHMYesNo
 	.globl gItemUseYesNoCallbacks
 gItemUseYesNoCallbacks: @ 0x0856DCCC
 	@ analyzed canonical ROM range 0x0856DCCC-0x0856DCD3

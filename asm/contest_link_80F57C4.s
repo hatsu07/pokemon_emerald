@@ -354,8 +354,8 @@ _080F62F0: .4byte 0x085C93FF
 _080F62F4: .4byte 0x02039AAD
 	thumb_func_end sub_080F626C
 
-	thumb_func_start sub_080F62F8
-sub_080F62F8: @ 0x080F62F8
+	thumb_func_start LoadAllContestMonNames
+LoadAllContestMonNames: @ 0x080F62F8
 	push {r4, lr}
 	movs r4, #0
 _080F62FC:
@@ -371,7 +371,7 @@ _080F62FC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080F62F8
+	thumb_func_end LoadAllContestMonNames
 
 	thumb_func_start sub_080F6318
 sub_080F6318: @ 0x080F6318
@@ -396,7 +396,7 @@ sub_080F6318: @ 0x080F6318
 	movs r0, #0
 	movs r1, #1
 	bl LoadAllContestMonIcons
-	bl sub_080F62F8
+	bl LoadAllContestMonNames
 	ldr r4, _080F63DC
 	ldr r0, [r4]
 	ldr r0, [r0]
@@ -475,8 +475,8 @@ _080F6404:
 _080F6414: .4byte 0x080F643D
 	thumb_func_end sub_080F6318
 
-	thumb_func_start sub_080F6418
-sub_080F6418: @ 0x080F6418
+	thumb_func_start CB2_ShowContestResults
+CB2_ShowContestResults: @ 0x080F6418
 	push {lr}
 	bl AnimateSprites
 	bl BuildOamBuffer
@@ -489,7 +489,7 @@ sub_080F6418: @ 0x080F6418
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080F6418
+	thumb_func_end CB2_ShowContestResults
 
 	thumb_func_start sub_080F643C
 sub_080F643C: @ 0x080F643C
@@ -5582,8 +5582,8 @@ _080F8C4C: .4byte 0x02021C40
 _080F8C50: .4byte 0x02039AA2
 	thumb_func_end sub_080F8C14
 
-	thumb_func_start sub_080F8C54
-sub_080F8C54: @ 0x080F8C54
+	thumb_func_start CB2_SetStartContestCallback
+CB2_SetStartContestCallback: @ 0x080F8C54
 	push {lr}
 	ldr r0, _080F8C60
 	bl SetMainCallback2
@@ -5591,7 +5591,7 @@ sub_080F8C54: @ 0x080F8C54
 	bx r0
 	.align 2, 0
 _080F8C60: .4byte 0x080D7351
-	thumb_func_end sub_080F8C54
+	thumb_func_end CB2_SetStartContestCallback
 
 	thumb_func_start sub_080F8C64
 sub_080F8C64: @ 0x080F8C64
@@ -5962,8 +5962,8 @@ _080F8F34: .4byte 0x080FD795
 _080F8F38: .4byte 0x080F8F3D
 	thumb_func_end sub_080F8E40
 
-	thumb_func_start sub_080F8F3C
-sub_080F8F3C: @ 0x080F8F3C
+	thumb_func_start Task_LinkContest_CalculateTurnOrderRS
+Task_LinkContest_CalculateTurnOrderRS: @ 0x080F8F3C
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -5980,7 +5980,7 @@ sub_080F8F3C: @ 0x080F8F3C
 	.align 2, 0
 _080F8F5C: .4byte 0x080FD825
 _080F8F60: .4byte 0x080F8F99
-	thumb_func_end sub_080F8F3C
+	thumb_func_end Task_LinkContest_CalculateTurnOrderRS
 
 	thumb_func_start sub_080F8F64
 sub_080F8F64: @ 0x080F8F64

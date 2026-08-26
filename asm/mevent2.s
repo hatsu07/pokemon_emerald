@@ -212,8 +212,8 @@ _0801AC48: .4byte 0x03005AEC
 _0801AC4C: .4byte 0x0000322C
 	thumb_func_end s_DestroyWonderNews
 
-	thumb_func_start sub_0801AC50
-sub_0801AC50: @ 0x0801AC50
+	thumb_func_start ClearSavedWonderNewsMetadata
+ClearSavedWonderNewsMetadata: @ 0x0801AC50
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -229,7 +229,7 @@ sub_0801AC50: @ 0x0801AC50
 	bx r0
 	.align 2, 0
 _0801AC70: .4byte 0x05000001
-	thumb_func_end sub_0801AC50
+	thumb_func_end ClearSavedWonderNewsMetadata
 
 	thumb_func_start sub_0801AC74
 sub_0801AC74: @ 0x0801AC74
@@ -292,7 +292,7 @@ _0801ACE0: .4byte 0x00000BEC
 sub_0801ACE4: @ 0x0801ACE4
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
-	bl sub_0801AD8C
+	bl ValidateWonderCard
 	cmp r0, #0
 	beq _0801AD38
 	bl DestroyWonderCard
@@ -352,7 +352,7 @@ ValidateReceivedWonderCard: @ 0x0801AD40
 	ldr r0, [r5]
 	ldr r1, _0801AD80
 	adds r0, r0, r1
-	bl sub_0801AD8C
+	bl ValidateWonderCard
 	cmp r0, #0
 	beq _0801AD84
 	bl ValidateSavedRamScript
@@ -372,8 +372,8 @@ _0801AD86:
 	bx r1
 	thumb_func_end ValidateReceivedWonderCard
 
-	thumb_func_start sub_0801AD8C
-sub_0801AD8C: @ 0x0801AD8C
+	thumb_func_start ValidateWonderCard
+ValidateWonderCard: @ 0x0801AD8C
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2]
@@ -407,7 +407,7 @@ _0801ADC2:
 _0801ADC4:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801AD8C
+	thumb_func_end ValidateWonderCard
 
 	thumb_func_start WonderCard_Test_Unk_08_6
 WonderCard_Test_Unk_08_6: @ 0x0801ADC8
@@ -1443,8 +1443,8 @@ _0801B548: .4byte 0x000033EC
 _0801B54C: .4byte 0x0500000A
 	thumb_func_end sub_0801B524
 
-	thumb_func_start sub_0801B550
-sub_0801B550: @ 0x0801B550
+	thumb_func_start RecordTrainerId
+RecordTrainerId: @ 0x0801B550
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1505,7 +1505,7 @@ _0801B5B0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801B550
+	thumb_func_end RecordTrainerId
 
 	thumb_func_start sub_0801B5B8
 sub_0801B5B8: @ 0x0801B5B8
@@ -1514,7 +1514,7 @@ sub_0801B5B8: @ 0x0801B5B8
 	adds r0, r1, #0
 	adds r1, r2, #0
 	adds r2, r3, #0
-	bl sub_0801B550
+	bl RecordTrainerId
 	cmp r0, #0
 	beq _0801B5D0
 	adds r0, r4, #0

@@ -234,7 +234,7 @@ _08124F80: @ jump table
 	.4byte _0812509C @ case 33
 	.4byte _08125078 @ case 34
 _0812500C:
-	bl sub_08125218
+	bl ApplyImageEffect_Pointillism
 	b _0812509C
 _08125012:
 	bl sub_081252D0
@@ -491,8 +491,8 @@ _08125210: .4byte 0x03005EA4
 _08125214: .4byte 0x03005EA0
 	thumb_func_end sub_08125158
 
-	thumb_func_start sub_08125218
-sub_08125218: @ 0x08125218
+	thumb_func_start ApplyImageEffect_Pointillism
+ApplyImageEffect_Pointillism: @ 0x08125218
 	push {r4, r5, lr}
 	movs r4, #0
 	ldr r5, _08125234
@@ -508,7 +508,7 @@ _0812521E:
 	bx r0
 	.align 2, 0
 _08125234: .4byte 0x00000C7F
-	thumb_func_end sub_08125218
+	thumb_func_end ApplyImageEffect_Pointillism
 
 	thumb_func_start sub_08125238
 sub_08125238: @ 0x08125238
@@ -644,7 +644,7 @@ _0812531E:
 	mov r0, sp
 	adds r1, r4, #0
 	str r3, [sp, #4]
-	bl sub_08125E00
+	bl QuantizePixel_Blur
 	strh r0, [r4]
 	mov r1, sp
 	strh r0, [r1]
@@ -1158,7 +1158,7 @@ _08125714:
 	mov r0, sp
 	adds r1, r4, #0
 	str r3, [sp, #4]
-	bl sub_08125F20
+	bl QuantizePixel_BlurHard
 	strh r0, [r4]
 	ldr r3, [sp, #4]
 	strh r0, [r3]
@@ -1195,7 +1195,7 @@ _0812575C:
 	adds r1, r4, #0
 	adds r2, r5, #0
 	str r3, [sp, #4]
-	bl sub_08125F20
+	bl QuantizePixel_BlurHard
 	strh r0, [r4]
 	ldr r3, [sp, #4]
 	strh r0, [r3]
@@ -1303,7 +1303,7 @@ _0812582E:
 	bne _08125844
 	mov r0, sp
 	adds r1, r4, #0
-	bl sub_08125CDC
+	bl QuantizePixel_MotionBlur
 	strh r0, [r4]
 	mov r1, sp
 	strh r0, [r1]
@@ -1392,7 +1392,7 @@ _081258DA:
 	mov r0, sp
 	adds r1, r4, #0
 	str r2, [sp, #4]
-	bl sub_08125CDC
+	bl QuantizePixel_MotionBlur
 	strh r0, [r4]
 	mov r1, sp
 	strh r0, [r1]
@@ -1949,8 +1949,8 @@ InvertColor: @ 0x08125CB0
 	bx r1
 	thumb_func_end InvertColor
 
-	thumb_func_start sub_08125CDC
-sub_08125CDC: @ 0x08125CDC
+	thumb_func_start QuantizePixel_MotionBlur
+QuantizePixel_MotionBlur: @ 0x08125CDC
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r7, r1, #0
@@ -2108,10 +2108,10 @@ _08125DF8:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08125CDC
+	thumb_func_end QuantizePixel_MotionBlur
 
-	thumb_func_start sub_08125E00
-sub_08125E00: @ 0x08125E00
+	thumb_func_start QuantizePixel_Blur
+QuantizePixel_Blur: @ 0x08125E00
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2258,10 +2258,10 @@ _08125F10:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08125E00
+	thumb_func_end QuantizePixel_Blur
 
-	thumb_func_start sub_08125F20
-sub_08125F20: @ 0x08125F20
+	thumb_func_start QuantizePixel_BlurHard
+QuantizePixel_BlurHard: @ 0x08125F20
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2408,10 +2408,10 @@ _0812602E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08125F20
+	thumb_func_end QuantizePixel_BlurHard
 
-	thumb_func_start sub_08126040
-sub_08126040: @ 0x08126040
+	thumb_func_start ConvertImageProcessingToGBA
+ConvertImageProcessingToGBA: @ 0x08126040
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2588,7 +2588,7 @@ _0812617C:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08126040
+	thumb_func_end ConvertImageProcessingToGBA
 
 	thumb_func_start sub_0812618C
 sub_0812618C: @ 0x0812618C
@@ -2928,7 +2928,7 @@ _08126444: .4byte 0x03005EB0
 _08126448: .4byte 0x03005EC4
 _0812644C:
 	adds r0, r4, #0
-	bl sub_081267AC
+	bl QuantizePixel_Standard
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
 	movs r3, #1
@@ -3160,7 +3160,7 @@ _08126608: .4byte 0x03005EC4
 _0812660C:
 	adds r0, r4, #0
 	str r2, [sp]
-	bl sub_081268F0
+	bl QuantizePixel_GrayscaleSmall
 	ldrh r1, [r6]
 	adds r0, r0, r1
 	strh r0, [r4]
@@ -3340,7 +3340,7 @@ _08126768: .4byte 0x03005EC4
 _0812676C:
 	adds r0, r4, #0
 	str r2, [sp]
-	bl sub_08126820
+	bl QuantizePixel_PrimaryColors
 	ldrh r1, [r6]
 	adds r0, r0, r1
 	strh r0, [r4]
@@ -3373,8 +3373,8 @@ _081267A4: .4byte 0x03005EB0
 _081267A8: .4byte 0x03005EA8
 	thumb_func_end sub_081266FC
 
-	thumb_func_start sub_081267AC
-sub_081267AC: @ 0x081267AC
+	thumb_func_start QuantizePixel_Standard
+QuantizePixel_Standard: @ 0x081267AC
 	push {r4, lr}
 	ldrh r0, [r0]
 	movs r1, #0x1f
@@ -3442,10 +3442,10 @@ _08126810:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081267AC
+	thumb_func_end QuantizePixel_Standard
 
-	thumb_func_start sub_08126820
-sub_08126820: @ 0x08126820
+	thumb_func_start QuantizePixel_PrimaryColors
+QuantizePixel_PrimaryColors: @ 0x08126820
 	push {lr}
 	ldrh r0, [r0]
 	movs r1, #0x1f
@@ -3572,10 +3572,10 @@ _081268EA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08126820
+	thumb_func_end QuantizePixel_PrimaryColors
 
-	thumb_func_start sub_081268F0
-sub_081268F0: @ 0x081268F0
+	thumb_func_start QuantizePixel_GrayscaleSmall
+QuantizePixel_GrayscaleSmall: @ 0x081268F0
 	push {lr}
 	ldrh r1, [r0]
 	movs r3, #0x1f
@@ -3603,7 +3603,7 @@ _0812691E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081268F0
+	thumb_func_end QuantizePixel_GrayscaleSmall
 
 	thumb_func_start sub_08126924
 sub_08126924: @ 0x08126924

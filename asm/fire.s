@@ -181,8 +181,8 @@ _08109870: .4byte 0x020380BE
 _08109874: .4byte 0x08109879
 	thumb_func_end AnimLargeFlame
 
-	thumb_func_start sub_08109878
-sub_08109878: @ 0x08109878
+	thumb_func_start AnimLargeFlame_Step
+AnimLargeFlame_Step: @ 0x08109878
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x2e]
@@ -214,7 +214,7 @@ _0810989E:
 _081098B0:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08109878
+	thumb_func_end AnimLargeFlame_Step
 
 	thumb_func_start AnimUnusedSmallEmber
 AnimUnusedSmallEmber: @ 0x081098B4
@@ -274,8 +274,8 @@ _08109920: .4byte 0x020380BE
 _08109924: .4byte 0x08109929
 	thumb_func_end AnimUnusedSmallEmber
 
-	thumb_func_start sub_08109928
-sub_08109928: @ 0x08109928
+	thumb_func_start AnimUnusedSmallEmber_Step
+AnimUnusedSmallEmber_Step: @ 0x08109928
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x34
@@ -351,7 +351,7 @@ _081099B6:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08109928
+	thumb_func_end AnimUnusedSmallEmber_Step
 
 	thumb_func_start AnimSunlight
 AnimSunlight: @ 0x081099BC

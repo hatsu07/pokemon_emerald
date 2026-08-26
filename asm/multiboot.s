@@ -843,8 +843,8 @@ _081BA9C4:
 	.align 2, 0
 	thumb_func_end sub_081BA8E0
 
-	thumb_func_start sub_081BA9CC
-sub_081BA9CC: @ 0x081BA9CC
+	thumb_func_start MultiBootWaitCycles
+MultiBootWaitCycles: @ 0x081BA9CC
 	mov r2, pc
 	lsrs r2, r2, #0x18
 	movs r1, #0xc
@@ -858,7 +858,7 @@ _081BA9DE:
 	subs r0, r0, r1
 	bgt _081BA9DE
 	bx lr
-	thumb_func_end sub_081BA9CC
+	thumb_func_end MultiBootWaitCycles
 
 	thumb_func_start sub_081BA9E4
 sub_081BA9E4: @ 0x081BA9E4
@@ -884,7 +884,7 @@ _081BA9F8:
 _081BAA08:
 	movs r0, #0x96
 	lsls r0, r0, #2
-	bl sub_081BA9CC
+	bl MultiBootWaitCycles
 	pop {r4, r5}
 	pop {r0}
 	bx r0

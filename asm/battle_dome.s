@@ -1497,7 +1497,7 @@ _0818F282:
 	mov r2, sl
 	cmp r2, #0xe
 	ble _0818F1E6
-	bl sub_081A33A0
+	bl GetFrontierBrainStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0818F34A
@@ -10946,7 +10946,7 @@ _08193D7A:
 	lsls r1, r2, #0x18
 	lsrs r1, r1, #0x18
 	lsrs r0, r5, #0x18
-	bl sub_08194FE8
+	bl GetOpposingNPCTournamentIdByRound
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
 	movs r3, #0xec
@@ -11397,7 +11397,7 @@ _0819417C:
 _0819418A:
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
-	bl sub_08194490
+	bl DrawTourneyAdvancementLine
 	b _081941D4
 	.align 2, 0
 _08194194: .4byte 0x03005AF0
@@ -11430,7 +11430,7 @@ _081941C8:
 	lsrs r0, r2, #0x18
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
-	bl sub_08194490
+	bl DrawTourneyAdvancementLine
 _081941D4:
 	ldr r0, [sp, #0x1c]
 	add r0, r8
@@ -11768,8 +11768,8 @@ _08194488: .4byte 0x00001F09
 _0819448C: .4byte 0x00000836
 	thumb_func_end Task_ShowTourneyTree
 
-	thumb_func_start sub_08194490
-sub_08194490: @ 0x08194490
+	thumb_func_start DrawTourneyAdvancementLine
+DrawTourneyAdvancementLine: @ 0x08194490
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -11818,7 +11818,7 @@ _081944DC:
 	.align 2, 0
 _081944EC: .4byte 0x085D678C
 _081944F0: .4byte 0x085D688C
-	thumb_func_end sub_08194490
+	thumb_func_end DrawTourneyAdvancementLine
 
 	thumb_func_start sub_081944F4
 sub_081944F4: @ 0x081944F4
@@ -12034,7 +12034,7 @@ _0819468A:
 	lsrs r0, r0, #0x18
 	lsls r1, r4, #0x18
 	lsrs r1, r1, #0x18
-	bl sub_08194490
+	bl DrawTourneyAdvancementLine
 _081946B2:
 	mov r7, sl
 	cmp r7, #0xf
@@ -13186,8 +13186,8 @@ _08194FE0: .4byte 0x03005AF0
 _08194FE4: .4byte 0x00000D24
 	thumb_func_end TrainerIdToTournamentId
 
-	thumb_func_start sub_08194FE8
-sub_08194FE8: @ 0x08194FE8
+	thumb_func_start GetOpposingNPCTournamentIdByRound
+GetOpposingNPCTournamentIdByRound: @ 0x08194FE8
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -13227,7 +13227,7 @@ _08195030:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08194FE8
+	thumb_func_end GetOpposingNPCTournamentIdByRound
 
 	thumb_func_start DecideRoundWinners
 DecideRoundWinners: @ 0x08195038

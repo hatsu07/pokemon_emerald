@@ -18,8 +18,8 @@ _0815164C: .4byte 0x00010000
 _08151650: .4byte 0x00000000
 	thumb_func_end sub_08151638
 
-	thumb_func_start sub_08151654
-sub_08151654: @ 0x08151654
+	thumb_func_start RouletteFlash_Reset
+RouletteFlash_Reset: @ 0x08151654
 	push {lr}
 	movs r1, #0
 	strb r1, [r0]
@@ -29,10 +29,10 @@ sub_08151654: @ 0x08151654
 	bl memset
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08151654
+	thumb_func_end RouletteFlash_Reset
 
-	thumb_func_start sub_08151668
-sub_08151668: @ 0x08151668
+	thumb_func_start RouletteFlash_Add
+RouletteFlash_Add: @ 0x08151668
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	lsls r1, r1, #0x18
@@ -104,10 +104,10 @@ _081516E6:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08151668
+	thumb_func_end RouletteFlash_Add
 
-	thumb_func_start sub_081516EC
-sub_081516EC: @ 0x081516EC
+	thumb_func_start RouletteFlash_Remove
+RouletteFlash_Remove: @ 0x081516EC
 	push {r4, lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x18
@@ -135,7 +135,7 @@ _0815171A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081516EC
+	thumb_func_end RouletteFlash_Remove
 
 	thumb_func_start sub_08151720
 sub_08151720: @ 0x08151720
@@ -1367,8 +1367,8 @@ _08151FD2:
 	.align 2, 0
 	thumb_func_end UpdatePulseBlend
 
-	thumb_func_start sub_08151FE4
-sub_08151FE4: @ 0x08151FE4
+	thumb_func_start FillTilemapRect
+FillTilemapRect: @ 0x08151FE4
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r0, [sp, #0x14]
@@ -1413,7 +1413,7 @@ _0815202E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08151FE4
+	thumb_func_end FillTilemapRect
 
 	thumb_func_start sub_08152034
 sub_08152034: @ 0x08152034

@@ -791,8 +791,8 @@ _081D1170: .4byte 0x03005AEC
 _081D1174: .4byte 0x000009CA
 	thumb_func_end sub_081D109C
 
-	thumb_func_start sub_081D1178
-sub_081D1178: @ 0x081D1178
+	thumb_func_start MatchCall_GetNameAndDesc
+MatchCall_GetNameAndDesc: @ 0x081D1178
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	adds r6, r2, #0
@@ -819,7 +819,7 @@ _081D11A2:
 	.align 2, 0
 _081D11A8: .4byte gPokenavMatchCallDataData_085F79B4
 _081D11AC: .4byte 0x085F7A80
-	thumb_func_end sub_081D1178
+	thumb_func_end MatchCall_GetNameAndDesc
 
 	thumb_func_start MatchCall_GetNameAndDesc_Type3
 MatchCall_GetNameAndDesc_Type3: @ 0x081D11B0
@@ -912,8 +912,8 @@ _081D1234: .4byte 0x082E383C
 _081D1238: .4byte 0x082E3564
 	thumb_func_end MatchCall_GetNameAndDescByRematchIdx
 
-	thumb_func_start sub_081D123C
-sub_081D123C: @ 0x081D123C
+	thumb_func_start MatchCall_GetOverrideFlavorText
+MatchCall_GetOverrideFlavorText: @ 0x081D123C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -989,10 +989,10 @@ _081D12C0:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D123C
+	thumb_func_end MatchCall_GetOverrideFlavorText
 
-	thumb_func_start sub_081D12CC
-sub_081D12CC: @ 0x081D12CC
+	thumb_func_start MatchCall_GetOverrideFacilityClass
+MatchCall_GetOverrideFacilityClass: @ 0x081D12CC
 	push {lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -1015,7 +1015,7 @@ _081D12E4:
 _081D12F0:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D12CC
+	thumb_func_end MatchCall_GetOverrideFacilityClass
 
 	thumb_func_start MatchCall_HasRematchId
 MatchCall_HasRematchId: @ 0x081D12F4

@@ -616,7 +616,7 @@ gFieldEffectData_08537128: @ 0x08537128
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0301, 0x0204, 0x0001, 0x0000
-	.4byte sub_080B761C
+	.4byte EscapeRopeWarpInEffect_Init
 	.4byte sub_080B7640
 	.4byte TeleportFieldEffectTask1
 	.4byte TeleportFieldEffectTask2

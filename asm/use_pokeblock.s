@@ -120,8 +120,8 @@ _08166108: .4byte 0x08166371
 _0816610C: .4byte 0x08166111
 	thumb_func_end sub_081660DC
 
-	thumb_func_start sub_08166110
-sub_08166110: @ 0x08166110
+	thumb_func_start CB2_ShowUsePokeblockMenuForResults
+CB2_ShowUsePokeblockMenuForResults: @ 0x08166110
 	push {lr}
 	bl ShowUsePokeblockMenuForResults
 	bl AnimateSprites
@@ -130,7 +130,7 @@ sub_08166110: @ 0x08166110
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08166110
+	thumb_func_end CB2_ShowUsePokeblockMenuForResults
 
 	thumb_func_start sub_08166128
 sub_08166128: @ 0x08166128
@@ -233,7 +233,7 @@ _081661F4:
 	ldr r0, [r2]
 	ldr r2, _08166214
 	adds r0, r0, r2
-	bl sub_081D151C
+	bl ConditionGraph_Init
 	b _08166348
 	.align 2, 0
 _0816620C: .4byte 0x0203B978
@@ -325,7 +325,7 @@ _081662C8:
 	adds r0, r1, r4
 	ldr r2, _081662EC
 	adds r1, r1, r2
-	bl sub_081D1D70
+	bl ConditionGraph_CalcPositions
 	ldr r0, [r5]
 	adds r0, r0, r4
 	bl sub_081D16F4
@@ -339,7 +339,7 @@ _081662F0:
 	ldr r0, [r4]
 	ldr r1, _08166318
 	adds r0, r0, r1
-	bl sub_081D1704
+	bl ConditionGraph_ResetScanline
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08166362
@@ -349,7 +349,7 @@ _081662F0:
 	adds r1, #0x14
 	adds r2, r2, r1
 	adds r1, r2, #0
-	bl sub_081D15CC
+	bl ConditionGraph_SetNewPositions
 	b _08166348
 	.align 2, 0
 _08166314: .4byte 0x0203B978
@@ -359,7 +359,7 @@ _0816631C:
 	ldr r0, [r0]
 	ldr r2, _08166330
 	adds r0, r0, r2
-	bl sub_081D1878
+	bl ConditionGraph_Update
 	b _08166348
 	.align 2, 0
 _0816632C: .4byte 0x0203B978
@@ -698,7 +698,7 @@ _08166600:
 	ands r0, r1
 	cmp r0, #0
 	beq _0816661A
-	bl sub_08166D98
+	bl EraseMenuWindow
 _08166610:
 	ldr r0, _08166624
 	ldr r0, [r0]
@@ -1029,7 +1029,7 @@ _081668CC:
 	ldr r1, [r4]
 	ldr r5, _08166914
 	adds r1, r1, r5
-	bl sub_081D1D70
+	bl ConditionGraph_CalcPositions
 	ldr r2, [r4]
 	ldr r4, _08166918
 	adds r0, r2, r4
@@ -1044,7 +1044,7 @@ _081668CC:
 	adds r1, r1, r4
 	adds r1, r2, r1
 	adds r2, r2, r5
-	bl sub_081D15CC
+	bl ConditionGraph_SetNewPositions
 	bl sub_0816713C
 	ldr r1, [r6]
 	b _081669B8
@@ -1059,7 +1059,7 @@ _08166920:
 	ldr r0, [r5]
 	ldr r1, _08166988
 	adds r0, r0, r1
-	bl sub_081D16BC
+	bl ConditionGraph_TryUpdate
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	cmp r6, #0
@@ -1597,8 +1597,8 @@ sub_08166D5C: @ 0x08166D5C
 _08166D94: .4byte 0x085CBD57
 	thumb_func_end sub_08166D5C
 
-	thumb_func_start sub_08166D98
-sub_08166D98: @ 0x08166D98
+	thumb_func_start EraseMenuWindow
+EraseMenuWindow: @ 0x08166D98
 	push {lr}
 	movs r0, #2
 	bl rbox_fill_rectangle
@@ -1610,7 +1610,7 @@ sub_08166D98: @ 0x08166D98
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08166D98
+	thumb_func_end EraseMenuWindow
 
 	thumb_func_start Pokeblock_MenuWindowTextPrint
 Pokeblock_MenuWindowTextPrint: @ 0x08166DB4
@@ -3067,7 +3067,7 @@ _0816793C:
 	movs r2, #0x20
 	bl LoadPalette
 	movs r0, #2
-	bl sub_081D1824
+	bl ConditionGraph_InitWindow
 	b _08167982
 	.align 2, 0
 _0816796C: .4byte 0x0203B978
@@ -3260,7 +3260,7 @@ _08167AD0:
 	lsls r3, r3, #2
 	adds r3, r3, r4
 	adds r2, r2, r3
-	bl sub_081D15CC
+	bl ConditionGraph_SetNewPositions
 	ldr r4, [r5]
 	ldr r1, _08167B94
 	adds r0, r4, r1
@@ -3700,7 +3700,7 @@ _08167E74:
 _08167E7E:
 	ldr r2, _08167EA4
 	adds r0, r1, r2
-	bl sub_081D16BC
+	bl ConditionGraph_TryUpdate
 	ldr r0, [r4]
 	ldr r6, _08167EA8
 	adds r0, r0, r6
@@ -3934,8 +3934,8 @@ _08168046:
 	.align 2, 0
 	thumb_func_end sub_08167FFC
 
-	thumb_func_start sub_08168050
-sub_08168050: @ 0x08168050
+	thumb_func_start LoadConditionGfx
+LoadConditionGfx: @ 0x08168050
 	push {lr}
 	sub sp, #0x10
 	ldr r0, _0816808C
@@ -3968,7 +3968,7 @@ _0816808C: .4byte sSpritePalette_Condition
 _08168090: .4byte gUsePokeblockCondition_Gfx
 _08168094: .4byte 0xFFFF0000
 _08168098: .4byte 0x0000FFFF
-	thumb_func_end sub_08168050
+	thumb_func_end LoadConditionGfx
 
 	thumb_func_start sub_0816809C
 sub_0816809C: @ 0x0816809C
@@ -4061,7 +4061,7 @@ sub_08168130: @ 0x08168130
 _08168148: .4byte 0x0203B978
 _0816814C: .4byte 0x00008048
 _08168150:
-	bl sub_08168050
+	bl LoadConditionGfx
 	ldr r1, [r4]
 	ldr r0, _08168164
 	adds r1, r1, r0

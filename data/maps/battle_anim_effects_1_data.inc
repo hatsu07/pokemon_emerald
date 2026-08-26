@@ -675,7 +675,7 @@ gSleepZSpriteTemplate: @ 0x0856E86C
 	rodata_sprite_template 0x27F4, 0x27F4, gOamData_AffineNormal_ObjNormal_32x32, gSleepZAnims, 0, gSleepZAffineAnims, sub_08101D44
 	.globl gLockOnTargetSpriteTemplate
 gLockOnTargetSpriteTemplate: @ 0x0856E884
-	rodata_sprite_template 0x271E, 0x271E, gOamData_AffineOff_ObjNormal_32x32, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_08101DFC
+	rodata_sprite_template 0x271E, 0x271E, gOamData_AffineOff_ObjNormal_32x32, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimLockOnTarget
 	.globl gLockOnRingSpriteTemplate
 gLockOnRingSpriteTemplate: @ 0x0856E89C
 	rodata_sprite_template 0x271E, 0x271E, gOamData_AffineOff_ObjNormal_16x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_081020E8
@@ -851,7 +851,7 @@ gSuperFangAnims: @ 0x0856EB54
 	semantic_anim_table_entry gSuperFangAnim
 	.globl gSuperFangSpriteTemplate
 gSuperFangSpriteTemplate: @ 0x0856EB58
-	rodata_sprite_template 0x27D0, 0x27D0, gOamData_AffineOff_ObjNormal_32x32, gSuperFangAnims, 0, gDummySpriteAffineAnimTable, sub_0810341C
+	rodata_sprite_template 0x27D0, 0x27D0, gOamData_AffineOff_ObjNormal_32x32, gSuperFangAnims, 0, gDummySpriteAffineAnimTable, AnimSuperFang
 	.globl gSingMusicNoteAnim_0
 gSingMusicNoteAnim_0: @ 0x0856EB70
 	rodata_anim_frame 0, 10
@@ -905,7 +905,7 @@ gSingMusicNoteAffineAnims: @ 0x0856EBE8
 	.globl gSingMusicNoteSpriteTemplate
 gSingMusicNoteSpriteTemplate: @ 0x0856EBEC
 	rodata_sprite_template 0x2758, 0x2758, gOamData_AffineDouble_ObjNormal_16x16, gSingMusicNoteAnims, 0, gSingMusicNoteAffineAnims, sub_08103524
-	@ pret/pokeemerald-jp direct xref for 0x0856EC04: battle_anim_effects_1.s: sub_08103438, sub_081034F0, sub_08103524, sub_08103634, sub_08103878
+	@ pret/pokeemerald-jp direct xref for 0x0856EC04: battle_anim_effects_1.s: sub_08103438, AnimTask_MusicNotesClearRainbowBlend, sub_08103524, AnimWavyMusicNotes_Step, sub_08103878
 	.globl gMusicNotePaletteVariants
 gMusicNotePaletteVariants: @ 0x0856EC04
 	@ Four palette variants, six BGR555 colors per variant.

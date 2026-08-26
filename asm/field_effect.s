@@ -4750,8 +4750,8 @@ _080B7614: .4byte 0x08537130
 _080B7618: .4byte 0x03005B60
 	thumb_func_end ExecuteTeleportFieldEffectTask
 
-	thumb_func_start sub_080B761C
-sub_080B761C: @ 0x080B761C
+	thumb_func_start EscapeRopeWarpInEffect_Init
+EscapeRopeWarpInEffect_Init: @ 0x080B761C
 	push {r4, lr}
 	adds r4, r0, #0
 	bl IsWeatherNotFadingIn
@@ -4769,7 +4769,7 @@ _080B763A:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080B761C
+	thumb_func_end EscapeRopeWarpInEffect_Init
 
 	thumb_func_start sub_080B7640
 sub_080B7640: @ 0x080B7640

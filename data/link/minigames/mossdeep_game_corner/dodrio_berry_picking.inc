@@ -171,7 +171,7 @@ sDodrioBerryPickingMemberFuncs: @ 0x082CB380
 	.4byte sub_0802540C
 	.4byte sub_08025474
 	.4byte sub_08025520
-	.4byte sub_08024F20
+	.4byte WaitEndGame_Member
 	@ pret/pokeemerald-jp direct xref for 0x082CB3B0: dodrio_berry_picking.s: sub_08027480
 	.globl sDodrioBerryPickingBerryScoreMultipliers
 sDodrioBerryPickingBerryScoreMultipliers: @ 0x082CB3B0
@@ -391,7 +391,7 @@ gDodrioBerryPickingCloudGfx:
 	.if (. - gDodrioBerryPickingCloudGfx) != 0x148
 	.error "gDodrioBerryPickingCloudGfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x082CD148: dodrio_berry_picking.s: sub_080280D4
+	@ pret/pokeemerald-jp direct xref for 0x082CD148: dodrio_berry_picking.s: LoadDodrioGfx
 	.globl gDodrioBerryPickingData_082CD148
 gDodrioBerryPickingData_082CD148:
 	.globl gDodrioBerryPickingDodrioGfx
@@ -464,7 +464,7 @@ sPointerTable_082CEAB4:
 	.byte 0xEC, 0xEA, 0x2C, 0x08, 0xF4, 0xEA, 0x2C, 0x08, 0xFC, 0xEA, 0x2C, 0x08, 0x04, 0xEB, 0x2C, 0x08
 	.byte 0x0C, 0xEB, 0x2C, 0x08, 0x14, 0xEB, 0x2C, 0x08, 0x1C, 0xEB, 0x2C, 0x08, 0x24, 0xEB, 0x2C, 0x08
 	.byte 0x2C, 0xEB, 0x2C, 0x08, 0x00, 0x00, 0x14, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x58, 0xEB, 0x2C, 0x08
-	@ pret/pokeemerald-jp direct xref for 0x082CEB64: dodrio_berry_picking.s: sub_080280D4
+	@ pret/pokeemerald-jp direct xref for 0x082CEB64: dodrio_berry_picking.s: LoadDodrioGfx
 	.globl sDodrioBerryPickingNormalSpritePalette
 sDodrioBerryPickingNormalSpritePalette: @ 0x082CEB64
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET
@@ -472,7 +472,7 @@ sDodrioBerryPickingNormalSpritePalette: @ 0x082CEB64
 	.4byte sDodrioBerryPickingBgPalette + 0x40
 	.2byte 0
 	.2byte 0
-	@ pret/pokeemerald-jp direct xref for 0x082CEB6C: dodrio_berry_picking.s: sub_080280D4
+	@ pret/pokeemerald-jp direct xref for 0x082CEB6C: dodrio_berry_picking.s: LoadDodrioGfx
 	.globl sDodrioBerryPickingShinySpritePalette
 sDodrioBerryPickingShinySpritePalette: @ 0x082CEB6C
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET

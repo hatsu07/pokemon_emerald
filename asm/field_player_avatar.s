@@ -2631,14 +2631,14 @@ GetPlayerAvatarObjectId: @ 0x0808B640
 _0808B648: .4byte 0x02037230
 	thumb_func_end GetPlayerAvatarObjectId
 
-	thumb_func_start sub_0808B64C
-sub_0808B64C: @ 0x0808B64C
+	thumb_func_start CancelPlayerForcedMovement
+CancelPlayerForcedMovement: @ 0x0808B64C
 	push {lr}
 	bl ForcedMovement_None
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0808B64C
+	thumb_func_end CancelPlayerForcedMovement
 
 	thumb_func_start sub_0808B658
 sub_0808B658: @ 0x0808B658

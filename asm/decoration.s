@@ -4444,7 +4444,7 @@ _08128BF0:
 	.align 2, 0
 _08128C0C: .4byte 0x02037C74
 _08128C10:
-	bl sub_0812A3D4
+	bl FreePlayerSpritePalette
 	ldr r0, _08128C34
 	bl FreeSpritePaletteByTag
 	ldr r1, _08128C38
@@ -7400,7 +7400,7 @@ _0812A28C:
 	.align 2, 0
 _0812A2A4: .4byte 0x02037C74
 _0812A2A8:
-	bl sub_0812A3D4
+	bl FreePlayerSpritePalette
 	ldr r0, _0812A2C4
 	ldr r1, _0812A2C8
 	str r1, [r0]
@@ -7507,8 +7507,8 @@ _0812A370: .4byte 0x0812A2D1
 _0812A374: .4byte 0x03005B60
 	thumb_func_end sub_0812A340
 
-	thumb_func_start sub_0812A378
-sub_0812A378: @ 0x0812A378
+	thumb_func_start InitializeCameraSprite1
+InitializeCameraSprite1: @ 0x0812A378
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x2e]
@@ -7535,7 +7535,7 @@ _0812A398:
 _0812A3A4:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0812A378
+	thumb_func_end InitializeCameraSprite1
 
 	thumb_func_start sub_0812A3A8
 sub_0812A3A8: @ 0x0812A3A8
@@ -7561,14 +7561,14 @@ _0812A3CA:
 _0812A3D0: .4byte gDecorationData_085822C4
 	thumb_func_end sub_0812A3A8
 
-	thumb_func_start sub_0812A3D4
-sub_0812A3D4: @ 0x0812A3D4
+	thumb_func_start FreePlayerSpritePalette
+FreePlayerSpritePalette: @ 0x0812A3D4
 	push {lr}
 	movs r0, #8
 	bl FreeSpritePaletteByTag
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0812A3D4
+	thumb_func_end FreePlayerSpritePalette
 
 	thumb_func_start sub_0812A3E0
 sub_0812A3E0: @ 0x0812A3E0

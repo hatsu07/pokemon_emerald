@@ -958,7 +958,7 @@ _08012808:
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
 	adds r0, r4, #0
-	bl sub_080118AC
+	bl RequestDisconnectSlotByTrainerNameAndId
 	ldr r1, [r5]
 	ldrb r0, [r5, #0x13]
 	lsls r0, r0, #5
@@ -4677,7 +4677,7 @@ _0801486C:
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
 	adds r0, r4, #0
-	bl sub_080118AC
+	bl RequestDisconnectSlotByTrainerNameAndId
 	ldr r1, [r5]
 	ldrb r0, [r5, #0x13]
 	lsls r0, r0, #5
@@ -6174,7 +6174,7 @@ _080155B2:
 	movs r2, #0
 	bl SetTradeBoardRegisteredMonInfo
 	adds r0, r6, #0
-	bl sub_08017C98
+	bl GetActivePartnersInfo
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -6270,7 +6270,7 @@ _08015680:
 	strb r4, [r6, #0x14]
 	b _080156C6
 _080156A2:
-	bl sub_0801167C
+	bl IsUnionRoomListenTaskActive
 	cmp r0, #1
 	bne _080156B8
 	ldr r0, _080156B4
@@ -6468,7 +6468,7 @@ _08015854:
 	ldrh r1, [r0]
 	movs r0, #0x3f
 	ands r0, r1
-	bl sub_08017440
+	bl GetResponseIdx_InviteToURoomActivity
 	adds r5, r0, #0
 	adds r0, r6, #0
 	adds r0, #0x16
@@ -6766,7 +6766,7 @@ _08015AFC:
 	movs r1, #0
 	movs r2, #1
 	bl UpdateGameData_SetActivity
-	bl sub_0801167C
+	bl IsUnionRoomListenTaskActive
 	cmp r0, #1
 	bne _08015B30
 	ldr r0, _08015B2C
@@ -6808,7 +6808,7 @@ _08015B52:
 	movs r1, #0
 	movs r2, #1
 	bl UpdateGameData_SetActivity
-	bl sub_0801167C
+	bl IsUnionRoomListenTaskActive
 	cmp r0, #1
 	bne _08015B8C
 	ldr r0, _08015B88
@@ -8938,8 +8938,8 @@ sub_08016C28: @ 0x08016C28
 _08016C74: .4byte 0x082C1D60
 	thumb_func_end sub_08016C28
 
-	thumb_func_start sub_08016C78
-sub_08016C78: @ 0x08016C78
+	thumb_func_start DeleteTradeBoardWindow
+DeleteTradeBoardWindow: @ 0x08016C78
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -8947,7 +8947,7 @@ sub_08016C78: @ 0x08016C78
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08016C78
+	thumb_func_end DeleteTradeBoardWindow
 
 	thumb_func_start sub_08016C88
 sub_08016C88: @ 0x08016C88
@@ -9140,7 +9140,7 @@ _08016DFA:
 	bl RemoveWindow
 	mov r7, r8
 	ldrb r0, [r7]
-	bl sub_08016C78
+	bl DeleteTradeBoardWindow
 	movs r0, #0
 	strb r0, [r6]
 	movs r0, #2
@@ -9166,7 +9166,7 @@ _08016E24:
 	bl RemoveWindow
 	mov r3, r8
 	ldrb r0, [r3]
-	bl sub_08016C78
+	bl DeleteTradeBoardWindow
 	mov r7, sb
 	strb r7, [r6]
 	adds r0, r4, #0
@@ -9976,8 +9976,8 @@ _08017436:
 	.align 2, 0
 	thumb_func_end sub_080173FC
 
-	thumb_func_start sub_08017440
-sub_08017440: @ 0x08017440
+	thumb_func_start GetResponseIdx_InviteToURoomActivity
+GetResponseIdx_InviteToURoomActivity: @ 0x08017440
 	push {lr}
 	cmp r0, #4
 	beq _08017458
@@ -10003,7 +10003,7 @@ _08017462:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08017440
+	thumb_func_end GetResponseIdx_InviteToURoomActivity
 
 	thumb_func_start sub_08017468
 sub_08017468: @ 0x08017468
@@ -11107,8 +11107,8 @@ sub_08017C88: @ 0x08017C88
 	.align 2, 0
 	thumb_func_end sub_08017C88
 
-	thumb_func_start sub_08017C98
-sub_08017C98: @ 0x08017C98
+	thumb_func_start GetActivePartnersInfo
+GetActivePartnersInfo: @ 0x08017C98
 	push {r4, lr}
 	movs r3, #0x80
 	movs r2, #0
@@ -11146,7 +11146,7 @@ _08017CD2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08017C98
+	thumb_func_end GetActivePartnersInfo
 
 	thumb_func_start sub_08017CDC
 sub_08017CDC: @ 0x08017CDC

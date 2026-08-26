@@ -245,7 +245,7 @@ _081D94CC:
 	adds r1, r7, #0
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl sub_081D9640
+	bl SetWallpaperDataFromLetter
 	adds r6, #8
 	adds r5, #6
 	subs r4, #1
@@ -254,19 +254,19 @@ _081D94CC:
 	add r0, sp, #4
 	movs r1, #9
 	movs r2, #0x15
-	bl sub_081D9574
+	bl RotateWallpaperDataLeft
 	add r0, sp, #4
 	ldrb r0, [r0, #8]
 	movs r2, #0xf
 	ands r2, r0
 	add r0, sp, #4
 	movs r1, #8
-	bl sub_081D9574
+	bl RotateWallpaperDataLeft
 	add r0, sp, #4
 	ldrb r2, [r0, #8]
 	lsrs r2, r2, #4
 	movs r1, #8
-	bl sub_081D95C0
+	bl MaskWallpaperData
 	add r0, sp, #4
 	ldrb r2, [r0, #6]
 	adds r1, r0, #0
@@ -323,8 +323,8 @@ _081D9564:
 	bx r1
 	thumb_func_end TryCalculateWallpaper
 
-	thumb_func_start sub_081D9574
-sub_081D9574: @ 0x081D9574
+	thumb_func_start RotateWallpaperDataLeft
+RotateWallpaperDataLeft: @ 0x081D9574
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	mov ip, r1
@@ -367,10 +367,10 @@ _081D95BA:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081D9574
+	thumb_func_end RotateWallpaperDataLeft
 
-	thumb_func_start sub_081D95C0
-sub_081D95C0: @ 0x081D95C0
+	thumb_func_start MaskWallpaperData
+MaskWallpaperData: @ 0x081D95C0
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -397,10 +397,10 @@ _081D95E8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081D95C0
+	thumb_func_end MaskWallpaperData
 
-	thumb_func_start sub_081D95F0
-sub_081D95F0: @ 0x081D95F0
+	thumb_func_start GetWallpaperDataBit
+GetWallpaperDataBit: @ 0x081D95F0
 	push {lr}
 	lsrs r3, r1, #3
 	movs r2, #7
@@ -416,10 +416,10 @@ sub_081D95F0: @ 0x081D95F0
 _081D9608:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D95F0
+	thumb_func_end GetWallpaperDataBit
 
-	thumb_func_start sub_081D960C
-sub_081D960C: @ 0x081D960C
+	thumb_func_start SetWallpaperDataBit
+SetWallpaperDataBit: @ 0x081D960C
 	lsrs r3, r1, #3
 	movs r2, #7
 	ands r2, r1
@@ -432,10 +432,10 @@ sub_081D960C: @ 0x081D960C
 	orrs r1, r2
 	strb r1, [r0]
 	bx lr
-	thumb_func_end sub_081D960C
+	thumb_func_end SetWallpaperDataBit
 
-	thumb_func_start sub_081D9624
-sub_081D9624: @ 0x081D9624
+	thumb_func_start ClearWallpaperDataBit
+ClearWallpaperDataBit: @ 0x081D9624
 	lsrs r3, r1, #3
 	movs r2, #7
 	ands r2, r1
@@ -450,10 +450,10 @@ sub_081D9624: @ 0x081D9624
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_081D9624
+	thumb_func_end ClearWallpaperDataBit
 
-	thumb_func_start sub_081D9640
-sub_081D9640: @ 0x081D9640
+	thumb_func_start SetWallpaperDataFromLetter
+SetWallpaperDataFromLetter: @ 0x081D9640
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -471,18 +471,18 @@ _081D965A:
 	mov r0, r8
 	adds r1, r0, r5
 	mov r0, sb
-	bl sub_081D95F0
+	bl GetWallpaperDataBit
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081D9674
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_081D960C
+	bl SetWallpaperDataBit
 	b _081D967C
 _081D9674:
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_081D9624
+	bl ClearWallpaperDataBit
 _081D967C:
 	adds r4, #1
 	adds r5, #1
@@ -495,7 +495,7 @@ _081D9684:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081D9640
+	thumb_func_end SetWallpaperDataFromLetter
 
 	thumb_func_start sub_081D9690
 sub_081D9690: @ 0x081D9690

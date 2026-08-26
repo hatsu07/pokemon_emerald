@@ -4434,8 +4434,8 @@ _080EB97A:
 	bx r1
 	thumb_func_end ClearDuplicateOwnedSecretBase
 
-	thumb_func_start sub_080EB984
-sub_080EB984: @ 0x080EB984
+	thumb_func_start ClearDuplicateOwnedSecretBases
+ClearDuplicateOwnedSecretBases: @ 0x080EB984
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4564,7 +4564,7 @@ _080EBA68:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080EB984
+	thumb_func_end ClearDuplicateOwnedSecretBases
 
 	thumb_func_start sub_080EBA80
 sub_080EBA80: @ 0x080EBA80
@@ -4634,7 +4634,7 @@ sub_080EBAE0: @ 0x080EBAE0
 	ldr r1, [r4]
 	ldr r2, [r4, #8]
 	ldr r3, [r4, #0x10]
-	bl sub_080EB984
+	bl ClearDuplicateOwnedSecretBases
 	adds r0, r4, #0
 	bl sub_080EBAA4
 	ldr r0, [r4]

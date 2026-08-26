@@ -7479,7 +7479,7 @@ _0819DD68: .4byte 0x03001280
 _0819DD6C: .4byte 0x03005B60
 _0819DD70: .4byte 0x0819CB29
 _0819DD74:
-	bl sub_0819E844
+	bl Swap_EraseActionFadeWindow
 	ldr r4, _0819DDBC
 	ldr r2, [r6]
 	adds r0, r2, #0
@@ -8886,8 +8886,8 @@ sub_0819E7FC: @ 0x0819E7FC
 _0819E840: .4byte 0x085DC13C
 	thumb_func_end sub_0819E7FC
 
-	thumb_func_start sub_0819E844
-sub_0819E844: @ 0x0819E844
+	thumb_func_start Swap_EraseActionFadeWindow
+Swap_EraseActionFadeWindow: @ 0x0819E844
 	push {lr}
 	bl sub_0819E7C8
 	movs r0, #5
@@ -8900,7 +8900,7 @@ sub_0819E844: @ 0x0819E844
 	bl CopyWindowToVram
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0819E844
+	thumb_func_end Swap_EraseActionFadeWindow
 
 	thumb_func_start Swap_PrintPkmnSwap
 Swap_PrintPkmnSwap: @ 0x0819E864

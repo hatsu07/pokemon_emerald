@@ -4985,8 +4985,8 @@ _081016C8: .4byte 0x020380BE
 _081016CC: .4byte 0x081016D1
 	thumb_func_end sub_0810166C
 
-	thumb_func_start sub_081016D0
-sub_081016D0: @ 0x081016D0
+	thumb_func_start AnimCirclingMusicNote_Step
+AnimCirclingMusicNote_Step: @ 0x081016D0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -5043,7 +5043,7 @@ _08101738:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081016D0
+	thumb_func_end AnimCirclingMusicNote_Step
 
 	thumb_func_start sub_08101740
 sub_08101740: @ 0x08101740
@@ -5336,8 +5336,8 @@ _08101980: .4byte 0x0000FFE8
 _08101984: .4byte 0x08101989
 	thumb_func_end sub_0810191C
 
-	thumb_func_start sub_08101988
-sub_08101988: @ 0x08101988
+	thumb_func_start AnimMilkBottle_Step1
+AnimMilkBottle_Step1: @ 0x08101988
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -5430,7 +5430,7 @@ _08101A38:
 	adds r0, r4, #0
 	movs r1, #0x10
 	movs r2, #4
-	bl sub_08101AE8
+	bl AnimMilkBottle_Step2
 	ldrh r0, [r4, #0x30]
 	adds r0, #1
 	strh r0, [r4, #0x30]
@@ -5517,10 +5517,10 @@ _08101AE0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08101988
+	thumb_func_end AnimMilkBottle_Step1
 
-	thumb_func_start sub_08101AE8
-sub_08101AE8: @ 0x08101AE8
+	thumb_func_start AnimMilkBottle_Step2
+AnimMilkBottle_Step2: @ 0x08101AE8
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #0x34
@@ -5582,7 +5582,7 @@ _08101B54:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08101AE8
+	thumb_func_end AnimMilkBottle_Step2
 
 	thumb_func_start sub_08101B5C
 sub_08101B5C: @ 0x08101B5C
@@ -5781,8 +5781,8 @@ _08101CE8: .4byte 0x020380BE
 _08101CEC: .4byte 0x08101CF1
 	thumb_func_end sub_08101C90
 
-	thumb_func_start sub_08101CF0
-sub_08101CF0: @ 0x08101CF0
+	thumb_func_start AnimBubbleBurst_Step
+AnimBubbleBurst_Step: @ 0x08101CF0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -5824,7 +5824,7 @@ _08101D3C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08101CF0
+	thumb_func_end AnimBubbleBurst_Step
 
 	thumb_func_start sub_08101D44
 sub_08101D44: @ 0x08101D44
@@ -5879,8 +5879,8 @@ _08101DA8: .4byte 0x0000FFFF
 _08101DAC: .4byte 0x08101DB1
 	thumb_func_end sub_08101D44
 
-	thumb_func_start sub_08101DB0
-sub_08101DB0: @ 0x08101DB0
+	thumb_func_start AnimSleepLetterZ_Step
+AnimSleepLetterZ_Step: @ 0x08101DB0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -5917,10 +5917,10 @@ _08101DF4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08101DB0
+	thumb_func_end AnimSleepLetterZ_Step
 
-	thumb_func_start sub_08101DFC
-sub_08101DFC: @ 0x08101DFC
+	thumb_func_start AnimLockOnTarget
+AnimLockOnTarget: @ 0x08101DFC
 	push {lr}
 	ldrh r1, [r0, #0x20]
 	subs r1, #0x20
@@ -5939,10 +5939,10 @@ sub_08101DFC: @ 0x08101DFC
 	.align 2, 0
 _08101E1C: .4byte 0x080A5D79
 _08101E20: .4byte 0x08101E25
-	thumb_func_end sub_08101DFC
+	thumb_func_end AnimLockOnTarget
 
-	thumb_func_start sub_08101E24
-sub_08101E24: @ 0x08101E24
+	thumb_func_start AnimLockOnTarget_Step1
+AnimLockOnTarget_Step1: @ 0x08101E24
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldrh r6, [r5, #0x38]
@@ -6026,10 +6026,10 @@ _08101EBA:
 _08101EC8: .4byte gLockOnRingOffsets
 _08101ECC: .4byte 0x080A67B5
 _08101ED0: .4byte 0x08101ED5
-	thumb_func_end sub_08101E24
+	thumb_func_end AnimLockOnTarget_Step1
 
-	thumb_func_start sub_08101ED4
-sub_08101ED4: @ 0x08101ED4
+	thumb_func_start AnimLockOnTarget_Step2
+AnimLockOnTarget_Step2: @ 0x08101ED4
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x38]
@@ -6056,7 +6056,7 @@ _08101F00:
 	bx r0
 	.align 2, 0
 _08101F04: .4byte 0x08101E25
-	thumb_func_end sub_08101ED4
+	thumb_func_end AnimLockOnTarget_Step2
 
 	thumb_func_start sub_08101F08
 sub_08101F08: @ 0x08101F08
@@ -6267,8 +6267,8 @@ _08102090: .4byte 0x0000FFFF
 _08102094: .4byte 0x08102099
 	thumb_func_end sub_08102070
 
-	thumb_func_start sub_08102098
-sub_08102098: @ 0x08102098
+	thumb_func_start AnimLockOnTarget_Step6
+AnimLockOnTarget_Step6: @ 0x08102098
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -6309,7 +6309,7 @@ _081020E0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08102098
+	thumb_func_end AnimLockOnTarget_Step6
 
 	thumb_func_start sub_081020E8
 sub_081020E8: @ 0x081020E8
@@ -6604,8 +6604,8 @@ _0810230C: .4byte 0x081023D5
 _08102310: .4byte 0x080A5EF9
 	thumb_func_end sub_081022C4
 
-	thumb_func_start sub_08102314
-sub_08102314: @ 0x08102314
+	thumb_func_start AnimBowMon_Step3
+AnimBowMon_Step3: @ 0x08102314
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x2e]
@@ -6624,7 +6624,7 @@ _0810232E:
 	bx r0
 	.align 2, 0
 _08102334: .4byte 0x08102339
-	thumb_func_end sub_08102314
+	thumb_func_end AnimBowMon_Step3
 
 	thumb_func_start sub_08102338
 sub_08102338: @ 0x08102338
@@ -6705,14 +6705,14 @@ _081023C8:
 _081023D0: .4byte 0x081023D5
 	thumb_func_end sub_08102338
 
-	thumb_func_start sub_081023D4
-sub_081023D4: @ 0x081023D4
+	thumb_func_start AnimBowMon_Step4
+AnimBowMon_Step4: @ 0x081023D4
 	push {lr}
 	bl DestroyAnimSprite
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081023D4
+	thumb_func_end AnimBowMon_Step4
 
 	thumb_func_start sub_081023E0
 sub_081023E0: @ 0x081023E0
@@ -7334,8 +7334,8 @@ _0810288C: .4byte 0x0000FFD0
 _08102890: .4byte 0x081028DD
 	thumb_func_end sub_08102840
 
-	thumb_func_start sub_08102894
-sub_08102894: @ 0x08102894
+	thumb_func_start AnimFalseSwipeSlice_Step1
+AnimFalseSwipeSlice_Step1: @ 0x08102894
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -7363,7 +7363,7 @@ _081028BE:
 	.align 2, 0
 _081028C4: .4byte 0x081028CD
 _081028C8: .4byte 0x080A5E05
-	thumb_func_end sub_08102894
+	thumb_func_end AnimFalseSwipeSlice_Step1
 
 	thumb_func_start sub_081028CC
 sub_081028CC: @ 0x081028CC
@@ -7377,8 +7377,8 @@ sub_081028CC: @ 0x081028CC
 _081028D8: .4byte 0x081028DD
 	thumb_func_end sub_081028CC
 
-	thumb_func_start sub_081028DC
-sub_081028DC: @ 0x081028DC
+	thumb_func_start AnimFalseSwipeSlice_Step3
+AnimFalseSwipeSlice_Step3: @ 0x081028DC
 	push {lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x2e]
@@ -7417,7 +7417,7 @@ sub_081028DC: @ 0x081028DC
 _08102924:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081028DC
+	thumb_func_end AnimFalseSwipeSlice_Step3
 
 	thumb_func_start sub_08102928
 sub_08102928: @ 0x08102928
@@ -7468,8 +7468,8 @@ _08102984: .4byte 0x020380BE
 _08102988: .4byte 0x0810298D
 	thumb_func_end sub_08102928
 
-	thumb_func_start sub_0810298C
-sub_0810298C: @ 0x0810298C
+	thumb_func_start AnimEndureEnergy_Step
+AnimEndureEnergy_Step: @ 0x0810298C
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x2e]
@@ -7503,7 +7503,7 @@ _081029AC:
 _081029C8:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0810298C
+	thumb_func_end AnimEndureEnergy_Step
 
 	thumb_func_start sub_081029CC
 sub_081029CC: @ 0x081029CC
@@ -7545,8 +7545,8 @@ _08102A14: .4byte 0x020380D6
 _08102A18: .4byte 0x08102A1D
 	thumb_func_end sub_081029CC
 
-	thumb_func_start sub_08102A1C
-sub_08102A1C: @ 0x08102A1C
+	thumb_func_start AnimSharpenSphere_Step
+AnimSharpenSphere_Step: @ 0x08102A1C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -7626,7 +7626,7 @@ _08102AB2:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08102A1C
+	thumb_func_end AnimSharpenSphere_Step
 
 	thumb_func_start sub_08102AB8
 sub_08102AB8: @ 0x08102AB8
@@ -7994,8 +7994,8 @@ _08102D70: .4byte 0x020380BE
 _08102D74: .4byte 0x08102D79
 	thumb_func_end sub_08102D30
 
-	thumb_func_start sub_08102D78
-sub_08102D78: @ 0x08102D78
+	thumb_func_start AnimMoon_Step
+AnimMoon_Step: @ 0x08102D78
 	push {lr}
 	adds r1, r0, #0
 	movs r2, #0x2e
@@ -8008,7 +8008,7 @@ _08102D8A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08102D78
+	thumb_func_end AnimMoon_Step
 
 	thumb_func_start sub_08102D90
 sub_08102D90: @ 0x08102D90
@@ -8044,8 +8044,8 @@ _08102DCC: .4byte 0x020380BE
 _08102DD0: .4byte 0x08102DD5
 	thumb_func_end sub_08102D90
 
-	thumb_func_start sub_08102DD4
-sub_08102DD4: @ 0x08102DD4
+	thumb_func_start AnimMoonlightSparkle_Step
+AnimMoonlightSparkle_Step: @ 0x08102DD4
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x30]
@@ -8077,7 +8077,7 @@ _08102DFE:
 _08102E0C:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08102DD4
+	thumb_func_end AnimMoonlightSparkle_Step
 
 	thumb_func_start sub_08102E10
 sub_08102E10: @ 0x08102E10
@@ -8547,8 +8547,8 @@ _081031B4: .4byte 0xFFFFEC00
 _081031B8: .4byte 0x081031BD
 	thumb_func_end sub_08103094
 
-	thumb_func_start sub_081031BC
-sub_081031BC: @ 0x081031BC
+	thumb_func_start AnimHornHit_Step
+AnimHornHit_Step: @ 0x081031BC
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x34]
@@ -8586,7 +8586,7 @@ _081031F2:
 _08103200:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081031BC
+	thumb_func_end AnimHornHit_Step
 
 	thumb_func_start sub_08103204
 sub_08103204: @ 0x08103204
@@ -8856,8 +8856,8 @@ _08103412:
 _08103418: .4byte 0x082FA8CC
 	thumb_func_end sub_0810338C
 
-	thumb_func_start sub_0810341C
-sub_0810341C: @ 0x0810341C
+	thumb_func_start AnimSuperFang
+AnimSuperFang: @ 0x0810341C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, _08103430
@@ -8870,7 +8870,7 @@ sub_0810341C: @ 0x0810341C
 	.align 2, 0
 _08103430: .4byte 0x080A34C5
 _08103434: .4byte 0x080A60A1
-	thumb_func_end sub_0810341C
+	thumb_func_end AnimSuperFang
 
 	thumb_func_start sub_08103438
 sub_08103438: @ 0x08103438
@@ -8968,8 +8968,8 @@ _081034E8: .4byte gMusicNotePaletteVariants
 _081034EC: .4byte 0x020377B4
 	thumb_func_end sub_08103438
 
-	thumb_func_start sub_081034F0
-sub_081034F0: @ 0x081034F0
+	thumb_func_start AnimTask_MusicNotesClearRainbowBlend
+AnimTask_MusicNotesClearRainbowBlend: @ 0x081034F0
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -8994,7 +8994,7 @@ _081034FA:
 	bx r0
 	.align 2, 0
 _08103520: .4byte gMusicNotePaletteVariants
-	thumb_func_end sub_081034F0
+	thumb_func_end AnimTask_MusicNotesClearRainbowBlend
 
 	thumb_func_start sub_08103524
 sub_08103524: @ 0x08103524
@@ -9073,7 +9073,7 @@ _0810359E:
 	adds r3, #0x3c
 	movs r4, #0x28
 	str r4, [sp]
-	bl sub_081035DC
+	bl AnimWavyMusicNotes_CalcVelocity
 	ldr r0, _081035D8
 	str r0, [r5, #0x1c]
 	add sp, #4
@@ -9085,8 +9085,8 @@ _081035D4: .4byte 0x020380D7
 _081035D8: .4byte 0x08103635
 	thumb_func_end sub_08103524
 
-	thumb_func_start sub_081035DC
-sub_081035DC: @ 0x081035DC
+	thumb_func_start AnimWavyMusicNotes_CalcVelocity
+AnimWavyMusicNotes_CalcVelocity: @ 0x081035DC
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -9130,10 +9130,10 @@ _08103612:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081035DC
+	thumb_func_end AnimWavyMusicNotes_CalcVelocity
 
-	thumb_func_start sub_08103634
-sub_08103634: @ 0x08103634
+	thumb_func_start AnimWavyMusicNotes_Step
+AnimWavyMusicNotes_Step: @ 0x08103634
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -9238,7 +9238,7 @@ _081036F6:
 	bx r0
 	.align 2, 0
 _081036FC: .4byte gMusicNotePaletteVariants
-	thumb_func_end sub_08103634
+	thumb_func_end AnimWavyMusicNotes_Step
 
 	thumb_func_start sub_08103700
 sub_08103700: @ 0x08103700
@@ -9309,8 +9309,8 @@ _08103788: .4byte 0x020380BE
 _0810378C: .4byte 0x08103791
 	thumb_func_end sub_08103700
 
-	thumb_func_start sub_08103790
-sub_08103790: @ 0x08103790
+	thumb_func_start AnimFlyingMusicNotes_Step
+AnimFlyingMusicNotes_Step: @ 0x08103790
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x3a]
@@ -9370,7 +9370,7 @@ _08103802:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08103790
+	thumb_func_end AnimFlyingMusicNotes_Step
 
 	thumb_func_start sub_08103808
 sub_08103808: @ 0x08103808
@@ -9494,8 +9494,8 @@ _081038F8: .4byte 0x0000FFE0
 _081038FC: .4byte 0x08103901
 	thumb_func_end sub_08103878
 
-	thumb_func_start sub_08103900
-sub_08103900: @ 0x08103900
+	thumb_func_start AnimSlowFlyingMusicNotes_Step
+AnimSlowFlyingMusicNotes_Step: @ 0x08103900
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimTranslateLinear
@@ -9541,10 +9541,10 @@ _08103956:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08103900
+	thumb_func_end AnimSlowFlyingMusicNotes_Step
 
-	thumb_func_start sub_0810395C
-sub_0810395C: @ 0x0810395C
+	thumb_func_start SetSpriteNextToMonHead
+SetSpriteNextToMonHead: @ 0x0810395C
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	lsls r0, r0, #0x18
@@ -9587,7 +9587,7 @@ _081039A8:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0810395C
+	thumb_func_end SetSpriteNextToMonHead
 
 	thumb_func_start sub_081039B4
 sub_081039B4: @ 0x081039B4
@@ -9609,7 +9609,7 @@ _081039D2:
 	ldrb r4, [r0]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0810395C
+	bl SetSpriteNextToMonHead
 	adds r0, r4, #0
 	bl GetBattlerSide
 	lsls r0, r0, #0x18
@@ -9639,8 +9639,8 @@ _08103A18: .4byte 0x08103A21
 _08103A1C: .4byte 0x080A60A1
 	thumb_func_end sub_081039B4
 
-	thumb_func_start sub_08103A20
-sub_08103A20: @ 0x08103A20
+	thumb_func_start AnimThoughtBubble_Step
+AnimThoughtBubble_Step: @ 0x08103A20
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -9666,7 +9666,7 @@ _08103A48:
 	.align 2, 0
 _08103A50: .4byte 0x080A34C5
 _08103A54: .4byte 0x080A60A1
-	thumb_func_end sub_08103A20
+	thumb_func_end AnimThoughtBubble_Step
 
 	thumb_func_start sub_08103A58
 sub_08103A58: @ 0x08103A58
@@ -9687,7 +9687,7 @@ _08103A74:
 _08103A76:
 	ldrb r0, [r0]
 	adds r1, r4, #0
-	bl sub_0810395C
+	bl SetSpriteNextToMonHead
 	movs r0, #0
 	strh r0, [r4, #0x2e]
 	ldr r1, _08103A98
@@ -9704,8 +9704,8 @@ _08103A98: .4byte 0x08103AA1
 _08103A9C: .4byte 0x080A6085
 	thumb_func_end sub_08103A58
 
-	thumb_func_start sub_08103AA0
-sub_08103AA0: @ 0x08103AA0
+	thumb_func_start AnimMetronomeFinger_Step
+AnimMetronomeFinger_Step: @ 0x08103AA0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -9730,7 +9730,7 @@ _08103AC6:
 	.align 2, 0
 _08103ACC: .4byte 0x080A6015
 _08103AD0: .4byte 0x080A6085
-	thumb_func_end sub_08103AA0
+	thumb_func_end AnimMetronomeFinger_Step
 
 	thumb_func_start sub_08103AD4
 sub_08103AD4: @ 0x08103AD4
@@ -9793,8 +9793,8 @@ _08103B48: .4byte 0x08103B51
 _08103B4C: .4byte 0x080A6085
 	thumb_func_end sub_08103AD4
 
-	thumb_func_start sub_08103B50
-sub_08103B50: @ 0x08103B50
+	thumb_func_start AnimFollowMeFinger_Step1
+AnimFollowMeFinger_Step1: @ 0x08103B50
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x36]
@@ -9811,10 +9811,10 @@ _08103B66:
 	bx r0
 	.align 2, 0
 _08103B6C: .4byte 0x08103B71
-	thumb_func_end sub_08103B50
+	thumb_func_end AnimFollowMeFinger_Step1
 
-	thumb_func_start sub_08103B70
-sub_08103B70: @ 0x08103B70
+	thumb_func_start AnimFollowMeFinger_Step2
+AnimFollowMeFinger_Step2: @ 0x08103B70
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x30]
@@ -9876,7 +9876,7 @@ _08103BD8:
 	bx r0
 	.align 2, 0
 _08103BDC: .4byte 0x082FA8CC
-	thumb_func_end sub_08103B70
+	thumb_func_end AnimFollowMeFinger_Step2
 
 	thumb_func_start sub_08103BE0
 sub_08103BE0: @ 0x08103BE0
@@ -9898,7 +9898,7 @@ _08103BFE:
 	ldrb r4, [r0]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0810395C
+	bl SetSpriteNextToMonHead
 	adds r0, r4, #0
 	bl GetBattlerSide
 	lsls r0, r0, #0x18
@@ -9927,8 +9927,8 @@ _08103C2E:
 _08103C3C: .4byte 0x08103C41
 	thumb_func_end sub_08103BE0
 
-	thumb_func_start sub_08103C40
-sub_08103C40: @ 0x08103C40
+	thumb_func_start AnimTauntFinger_Step1
+AnimTauntFinger_Step1: @ 0x08103C40
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x30]
@@ -9957,7 +9957,7 @@ _08103C6E:
 	.align 2, 0
 _08103C74: .4byte 0x08103C7D
 _08103C78: .4byte 0x080A60A1
-	thumb_func_end sub_08103C40
+	thumb_func_end AnimTauntFinger_Step1
 
 	thumb_func_start sub_08103C7C
 sub_08103C7C: @ 0x08103C7C

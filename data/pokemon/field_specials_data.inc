@@ -385,7 +385,7 @@ gBattleFrontierLounge3TextPointerTable:
 	.4byte gBattleFrontierLounge3TextPointerTable_Entry21
 	.4byte gBattleFrontierLounge3TextPointerTable_Entry22
 	.4byte gBattleFrontierLounge3TextPointerTable_Entry23
-	@ pret/pokeemerald-jp direct xref for 0x08592B60: field_specials.s: sub_0813A880
+	@ pret/pokeemerald-jp direct xref for 0x08592B60: field_specials.s: FrontierGamblerSetWonOrLost
 	.globl gFieldSpecialsData_08592B60
 gFieldSpecialsData_08592B60: @ 0x08592B60
 	@ analyzed canonical ROM range 0x08592B60-0x08592B77

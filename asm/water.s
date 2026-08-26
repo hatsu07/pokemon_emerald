@@ -1933,8 +1933,8 @@ _081088E0: .4byte 0x000001FF
 _081088E4: .4byte 0x081088E9
 	thumb_func_end AnimSmallDriftingBubbles
 
-	thumb_func_start sub_081088E8
-sub_081088E8: @ 0x081088E8
+	thumb_func_start AnimSmallDriftingBubbles_Step
+AnimSmallDriftingBubbles_Step: @ 0x081088E8
 	push {r4, lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x30]
@@ -1975,7 +1975,7 @@ _0810892E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081088E8
+	thumb_func_end AnimSmallDriftingBubbles_Step
 
 	thumb_func_start sub_08108934
 sub_08108934: @ 0x08108934
@@ -3302,8 +3302,8 @@ _08109374: .4byte 0x020205AC
 _08109378: .4byte 0x0810937D
 	thumb_func_end sub_08109310
 
-	thumb_func_start sub_0810937C
-sub_0810937C: @ 0x0810937C
+	thumb_func_start AnimWaterSportDroplet
+AnimWaterSportDroplet: @ 0x0810937C
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	bl TranslateAnimHorizontalArc
@@ -3351,7 +3351,7 @@ _081093D6:
 	.align 2, 0
 _081093DC: .4byte 0x0000FFF0
 _081093E0: .4byte 0x081093E5
-	thumb_func_end sub_0810937C
+	thumb_func_end AnimWaterSportDroplet
 
 	thumb_func_start sub_081093E4
 sub_081093E4: @ 0x081093E4
@@ -3417,8 +3417,8 @@ _08109450: .4byte 0x020380BE
 _08109454: .4byte 0x08109459
 	thumb_func_end AnimWaterPulseBubble
 
-	thumb_func_start sub_08109458
-sub_08109458: @ 0x08109458
+	thumb_func_start AnimWaterPulseBubble_Step
+AnimWaterPulseBubble_Step: @ 0x08109458
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x36]
@@ -3455,7 +3455,7 @@ _0810949C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08109458
+	thumb_func_end AnimWaterPulseBubble_Step
 
 	thumb_func_start AnimWaterPulseRingBubble
 AnimWaterPulseRingBubble: @ 0x081094A4
@@ -3527,8 +3527,8 @@ _08109524: .4byte 0x020380BE
 _08109528: .4byte 0x0810952D
 	thumb_func_end sub_081094E4
 
-	thumb_func_start sub_0810952C
-sub_0810952C: @ 0x0810952C
+	thumb_func_start AnimWaterPulseRing_Step
+AnimWaterPulseRing_Step: @ 0x0810952C
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #0x30
@@ -3587,7 +3587,7 @@ _08109596:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0810952C
+	thumb_func_end AnimWaterPulseRing_Step
 
 	thumb_func_start sub_081095A4
 sub_081095A4: @ 0x081095A4

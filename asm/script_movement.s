@@ -501,8 +501,8 @@ _080D2EF8: .4byte 0x03005B68
 _080D2EFC: .4byte 0x02036FF0
 	thumb_func_end UnfreezeObjects
 
-	thumb_func_start sub_080D2F00
-sub_080D2F00: @ 0x080D2F00
+	thumb_func_start ScriptMovement_MoveObjects
+ScriptMovement_MoveObjects: @ 0x080D2F00
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -536,7 +536,7 @@ _080D2F30:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080D2F00
+	thumb_func_end ScriptMovement_MoveObjects
 
 	thumb_func_start sub_080D2F44
 sub_080D2F44: @ 0x080D2F44

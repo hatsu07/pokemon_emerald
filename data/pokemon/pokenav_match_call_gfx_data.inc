@@ -9,21 +9,21 @@ sText_CallingDots: @ 0x085F4194
 	.space 0x13 - (. - sText_CallingDots)
 	.endif
 	.space 0x1, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F41A8: pokenav_unk_4.s: sub_081CB780
+	@ pret/pokeemerald-jp direct xref for 0x085F41A8: pokenav_unk_4.s: LoadCallWindowAndFade
 	.globl gPokenavUnk4Data_085F41A8
 gPokenavUnk4Data_085F41A8: @ 0x085F41A8
 	@ analyzed canonical ROM range 0x085F41A8-0x085F41AF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0101, 0x1C0C, 0x0104, 0x000A
-	@ pret/pokeemerald-jp direct xref for 0x085F41B0: pokenav_unk_4.s: sub_081CB968
+	@ pret/pokeemerald-jp direct xref for 0x085F41B0: pokenav_unk_4.s: AllocMatchCallSprites
 	.globl gPokenavUnk4Data_085F41B0
 gPokenavUnk4Data_085F41B0: @ 0x085F41B0
 	@ analyzed canonical ROM range 0x085F41B0-0x085F41B7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0x58, 0x40, 0x5F, 0x08, 0x40, 0x00, 0x07, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F41B8: pokenav_unk_4.s: sub_081CB968
+	@ pret/pokeemerald-jp direct xref for 0x085F41B8: pokenav_unk_4.s: AllocMatchCallSprites
 	.globl gPokenavUnk4Data_085F41B8
 gPokenavUnk4Data_085F41B8: @ 0x085F41B8
 	@ analyzed canonical ROM range 0x085F41B8-0x085F41CF
@@ -42,7 +42,7 @@ gPokenavUnk4Data_085F41D0: @ 0x085F41D0
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0x10
-	.4byte sub_081CBAA0 @ +0x14
+	.4byte SpriteCB_OptionsCursor @ +0x14
 	.4byte 0xC0000000 @ +0x18
 	.4byte 0x00000400 @ +0x1C
 	@ pret/pokeemerald-jp direct xref for 0x085F41F0: pokenav_unk_4.s: sub_081CBAC4

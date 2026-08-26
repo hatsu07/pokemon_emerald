@@ -90,7 +90,7 @@ gHallOfFameData_085C64B8:
 gHallOfFameData_085C658C: @ 0x085C658C
 	@ analyzed canonical ROM range 0x085C658C-0x085C65A3
 sSpriteTemplate_085C658C: @ 0x085C658C
-	rodata_sprite_template 0x03E9, 0x03E9, gHallOfFameData_085C64B8, 0x085C6548, 0, gDummySpriteAffineAnimTable, sub_081750A8
+	rodata_sprite_template 0x03E9, 0x03E9, gHallOfFameData_085C64B8, 0x085C6548, 0, gDummySpriteAffineAnimTable, SpriteCB_HofConfetti
 	@ pret/pokeemerald-jp direct xref for 0x085C65A4: hall_of_fame.s: ClearVramOamPltt_LoadHofPal
 	.globl gHallOfFameData_085C65A4
 gHallOfFameData_085C65A4: @ 0x085C65A4

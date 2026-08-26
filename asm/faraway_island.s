@@ -1032,8 +1032,8 @@ _081D40D2:
 	.align 2, 0
 	thumb_func_end IsMewPlayingHideAndSeek
 
-	thumb_func_start sub_081D40D8
-sub_081D40D8: @ 0x081D40D8
+	thumb_func_start ShouldMewShakeGrass
+ShouldMewShakeGrass: @ 0x081D40D8
 	push {r4, lr}
 	ldr r4, _081D4100
 	adds r0, r4, #0
@@ -1061,7 +1061,7 @@ _081D410A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D40D8
+	thumb_func_end ShouldMewShakeGrass
 
 	thumb_func_start sub_081D4110
 sub_081D4110: @ 0x081D4110

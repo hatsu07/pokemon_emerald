@@ -5680,8 +5680,8 @@ _0813A854: .4byte gBattleFrontierLounge3TextPointerTable
 _0813A858: .4byte 0x00004031
 	thumb_func_end ShowFrontierGamblerLookingMessage
 
-	thumb_func_start sub_0813A85C
-sub_0813A85C: @ 0x0813A85C
+	thumb_func_start ShowFrontierGamblerGoMessage
+ShowFrontierGamblerGoMessage: @ 0x0813A85C
 	push {r4, lr}
 	ldr r4, _0813A878
 	ldr r0, _0813A87C
@@ -5697,10 +5697,10 @@ sub_0813A85C: @ 0x0813A85C
 	.align 2, 0
 _0813A878: .4byte gBattleFrontierLounge3TextPointerTable + 0x30
 _0813A87C: .4byte 0x00004031
-	thumb_func_end sub_0813A85C
+	thumb_func_end ShowFrontierGamblerGoMessage
 
-	thumb_func_start sub_0813A880
-sub_0813A880: @ 0x0813A880
+	thumb_func_start FrontierGamblerSetWonOrLost
+FrontierGamblerSetWonOrLost: @ 0x0813A880
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5758,7 +5758,7 @@ _0813A8F8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0813A880
+	thumb_func_end FrontierGamblerSetWonOrLost
 
 	thumb_func_start sub_0813A904
 sub_0813A904: @ 0x0813A904

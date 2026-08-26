@@ -321,7 +321,7 @@ _0811ACD2:
 	bl EasyChat_AllocateResources
 	b _0811ACEC
 _0811ACE8:
-	bl sub_0811C850
+	bl InitEasyChatScreenControl
 _0811ACEC:
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2965,7 +2965,7 @@ _0811C018:
 	bgt _0811C036
 	adds r0, r2, #1
 	strb r0, [r1, #0x10]
-	bl sub_0811C220
+	bl IsSelectedWordIndexInvalid
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0811C014
@@ -3212,7 +3212,7 @@ _0811C1A8:
 	subs r0, r2, #1
 	strb r0, [r1, #0x10]
 _0811C1BA:
-	bl sub_0811C220
+	bl IsSelectedWordIndexInvalid
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811C1A8
@@ -3269,8 +3269,8 @@ _0811C218:
 	.align 2, 0
 	thumb_func_end sub_0811C1CC
 
-	thumb_func_start sub_0811C220
-sub_0811C220: @ 0x0811C220
+	thumb_func_start IsSelectedWordIndexInvalid
+IsSelectedWordIndexInvalid: @ 0x0811C220
 	push {r4, lr}
 	bl sub_0811C140
 	adds r4, r0, #0
@@ -3286,7 +3286,7 @@ _0811C238:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811C220
+	thumb_func_end IsSelectedWordIndexInvalid
 
 	thumb_func_start FooterHasFourOptions
 FooterHasFourOptions: @ 0x0811C240
@@ -4031,7 +4031,7 @@ _0811C6F4:
 	.align 2, 0
 _0811C70C: .4byte 0x02037280
 _0811C710:
-	bl sub_0811C764
+	bl DidPlayerInputABerryMasterWifePhrase
 	ldr r1, _0811C720
 _0811C716:
 	strh r0, [r1]
@@ -4081,8 +4081,8 @@ _0811C758:
 _0811C760: .4byte sEasyChatJpPhraseData1
 	thumb_func_end sub_0811C744
 
-	thumb_func_start sub_0811C764
-sub_0811C764: @ 0x0811C764
+	thumb_func_start DidPlayerInputABerryMasterWifePhrase
+DidPlayerInputABerryMasterWifePhrase: @ 0x0811C764
 	push {r4, r5, lr}
 	movs r4, #0
 	movs r5, #0x80
@@ -4112,7 +4112,7 @@ _0811C796:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811C764
+	thumb_func_end DidPlayerInputABerryMasterWifePhrase
 
 	thumb_func_start sub_0811C79C
 sub_0811C79C: @ 0x0811C79C
@@ -4212,8 +4212,8 @@ _0811C84A:
 	.align 2, 0
 	thumb_func_end sub_0811C820
 
-	thumb_func_start sub_0811C850
-sub_0811C850: @ 0x0811C850
+	thumb_func_start InitEasyChatScreenControl
+InitEasyChatScreenControl: @ 0x0811C850
 	push {lr}
 	bl sub_0811D748
 	lsls r0, r0, #0x18
@@ -4227,7 +4227,7 @@ _0811C862:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0811C850
+	thumb_func_end InitEasyChatScreenControl
 
 	thumb_func_start sub_0811C868
 sub_0811C868: @ 0x0811C868
@@ -4277,8 +4277,8 @@ _0811C8A4:
 	ldr r0, _0811C900
 	bl InitWindows
 	bl DeactivateAllTextPrinters
-	bl sub_0811D814
-	bl sub_0811D7B4
+	bl LoadEasyChatPalettes
+	bl InitEasyChatBgs
 	movs r0, #0
 	str r0, [sp, #4]
 	movs r1, #0xe0
@@ -4336,7 +4336,7 @@ _0811C950:
 _0811C968: .4byte sTextInputFrame_Gfx
 _0811C96C:
 	bl sub_0811D87C
-	bl sub_0811D990
+	bl PrintInitialInstructions
 	bl sub_0811DBA8
 	bl DrawLowerWindow
 	b _0811C9E4
@@ -6152,8 +6152,8 @@ _0811D7AE:
 	bx r1
 	thumb_func_end sub_0811D748
 
-	thumb_func_start sub_0811D7B4
-sub_0811D7B4: @ 0x0811D7B4
+	thumb_func_start InitEasyChatBgs
+InitEasyChatBgs: @ 0x0811D7B4
 	push {lr}
 	movs r0, #3
 	movs r1, #0
@@ -6193,10 +6193,10 @@ sub_0811D7B4: @ 0x0811D7B4
 	bl SetGpuReg
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0811D7B4
+	thumb_func_end InitEasyChatBgs
 
-	thumb_func_start sub_0811D814
-sub_0811D814: @ 0x0811D814
+	thumb_func_start LoadEasyChatPalettes
+LoadEasyChatPalettes: @ 0x0811D814
 	push {r4, lr}
 	bl ResetPaletteFade
 	ldr r0, _0811D868
@@ -6237,7 +6237,7 @@ _0811D86C: .4byte sTextInputFrameOrange_Pal
 _0811D870: .4byte sTextInputFrameGreen_Pal
 _0811D874: .4byte sTitleText_Pal
 _0811D878: .4byte sText_Pal
-	thumb_func_end sub_0811D814
+	thumb_func_end LoadEasyChatPalettes
 
 	thumb_func_start sub_0811D87C
 sub_0811D87C: @ 0x0811D87C
@@ -6384,8 +6384,8 @@ _0811D966:
 	bx r0
 	thumb_func_end sub_0811D920
 
-	thumb_func_start sub_0811D990
-sub_0811D990: @ 0x0811D990
+	thumb_func_start PrintInitialInstructions
+PrintInitialInstructions: @ 0x0811D990
 	push {lr}
 	sub sp, #0xc
 	movs r0, #0x20
@@ -6416,7 +6416,7 @@ sub_0811D990: @ 0x0811D990
 	add sp, #0xc
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0811D990
+	thumb_func_end PrintInitialInstructions
 
 	thumb_func_start sub_0811D9D8
 sub_0811D9D8: @ 0x0811D9D8
@@ -8167,8 +8167,8 @@ _0811E72C: .4byte 0x02039DE8
 _0811E730: .4byte 0x020205AC
 	thumb_func_end sub_0811E6D8
 
-	thumb_func_start sub_0811E734
-sub_0811E734: @ 0x0811E734
+	thumb_func_start SpriteCB_Cursor
+SpriteCB_Cursor: @ 0x0811E734
 	push {lr}
 	adds r1, r0, #0
 	movs r2, #0x30
@@ -8197,7 +8197,7 @@ _0811E762:
 	bx r0
 	.align 2, 0
 _0811E768: .4byte 0x0000FFFA
-	thumb_func_end sub_0811E734
+	thumb_func_end SpriteCB_Cursor
 
 	thumb_func_start sub_0811E76C
 sub_0811E76C: @ 0x0811E76C
@@ -8567,8 +8567,8 @@ _0811EA1C: .4byte 0x020205AC
 _0811EA20: .4byte 0x0811EA25
 	thumb_func_end sub_0811E9D0
 
-	thumb_func_start sub_0811EA24
-sub_0811EA24: @ 0x0811EA24
+	thumb_func_start SpriteCB_WordSelectCursor
+SpriteCB_WordSelectCursor: @ 0x0811EA24
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x2e]
@@ -8593,7 +8593,7 @@ _0811EA4A:
 	bx r0
 	.align 2, 0
 _0811EA50: .4byte 0x0000FFFA
-	thumb_func_end sub_0811EA24
+	thumb_func_end SpriteCB_WordSelectCursor
 
 	thumb_func_start sub_0811EA54
 sub_0811EA54: @ 0x0811EA54
@@ -9412,8 +9412,8 @@ _0811F03C: .4byte 0x020205AC
 _0811F040: .4byte 0x03005AF0
 	thumb_func_end sub_0811EF74
 
-	thumb_func_start sub_0811F044
-sub_0811F044: @ 0x0811F044
+	thumb_func_start IsEasyChatGroupUnlocked
+IsEasyChatGroupUnlocked: @ 0x0811F044
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -9450,7 +9450,7 @@ _0811F082:
 _0811F084:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811F044
+	thumb_func_end IsEasyChatGroupUnlocked
 
 	thumb_func_start EasyChat_GetNumWordsInGroup
 EasyChat_GetNumWordsInGroup: @ 0x0811F088
@@ -9466,7 +9466,7 @@ EasyChat_GetNumWordsInGroup: @ 0x0811F088
 	lsrs r0, r0, #0x10
 	b _0811F0B6
 _0811F0A0:
-	bl sub_0811F044
+	bl IsEasyChatGroupUnlocked
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811F0AE
@@ -9485,8 +9485,8 @@ _0811F0B6:
 _0811F0BC: .4byte gEasyChatGroups
 	thumb_func_end EasyChat_GetNumWordsInGroup
 
-	thumb_func_start sub_0811F0C0
-sub_0811F0C0: @ 0x0811F0C0
+	thumb_func_start IsEasyChatWordInvalid
+IsEasyChatWordInvalid: @ 0x0811F0C0
 	push {r4, r5, lr}
 	lsls r2, r0, #0x10
 	lsrs r1, r2, #0x10
@@ -9546,7 +9546,7 @@ _0811F126:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0811F0C0
+	thumb_func_end IsEasyChatWordInvalid
 
 	thumb_func_start GetEasyChatWord
 GetEasyChatWord: @ 0x0811F12C
@@ -9605,7 +9605,7 @@ CopyEasyChatWord: @ 0x0811F180
 	lsls r6, r1, #0x10
 	lsrs r0, r6, #0x10
 	adds r4, r0, #0
-	bl sub_0811F0C0
+	bl IsEasyChatWordInvalid
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0811F19C
@@ -9731,7 +9731,7 @@ GetEasyChatWordStringLength: @ 0x0811F25C
 _0811F270: .4byte 0x0000FFFF
 _0811F274:
 	adds r0, r4, #0
-	bl sub_0811F0C0
+	bl IsEasyChatWordInvalid
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811F290
@@ -9877,7 +9877,7 @@ GetRandomEasyChatWordFromUnlockedGroup: @ 0x0811F370
 	adds r4, r0, #0
 	lsls r0, r4, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_0811F044
+	bl IsEasyChatGroupUnlocked
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811F390
@@ -11300,8 +11300,8 @@ _0811FE08: .4byte 0xFFFF0000
 _0811FE0C: .4byte 0x0000FFFF
 	thumb_func_end InitializeEasyChatWordArray
 
-	thumb_func_start sub_0811FE10
-sub_0811FE10: @ 0x0811FE10
+	thumb_func_start InitQuestionnaireWords
+InitQuestionnaireWords: @ 0x0811FE10
 	push {lr}
 	bl sub_0801AB30
 	ldr r1, _0811FE28
@@ -11316,7 +11316,7 @@ _0811FE1C:
 	bx r0
 	.align 2, 0
 _0811FE28: .4byte 0x0000FFFF
-	thumb_func_end sub_0811FE10
+	thumb_func_end InitQuestionnaireWords
 
 	thumb_func_start unref_sub_811BBF4
 unref_sub_811BBF4: @ 0x0811FE2C

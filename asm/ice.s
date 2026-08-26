@@ -196,8 +196,8 @@ _0810C05A:
 _0810C094: .4byte 0x0810C099
 	thumb_func_end AnimUnusedIceCrystalThrow
 
-	thumb_func_start sub_0810C098
-sub_0810C098: @ 0x0810C098
+	thumb_func_start AnimUnusedIceCrystalThrow_Step
+AnimUnusedIceCrystalThrow_Step: @ 0x0810C098
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -247,7 +247,7 @@ _0810C0F6:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0810C098
+	thumb_func_end AnimUnusedIceCrystalThrow_Step
 
 	thumb_func_start AnimIcePunchSwirlingParticle
 AnimIcePunchSwirlingParticle: @ 0x0810C0FC

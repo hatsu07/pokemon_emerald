@@ -846,8 +846,8 @@ sub_0812049C: @ 0x0812049C
 _081204B0: .4byte 0x02039DF0
 	thumb_func_end sub_0812049C
 
-	thumb_func_start sub_081204B4
-sub_081204B4: @ 0x081204B4
+	thumb_func_start CreateMonMarkingAllCombosSprite
+CreateMonMarkingAllCombosSprite: @ 0x081204B4
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -863,10 +863,10 @@ _081204C4:
 	bx r1
 	.align 2, 0
 _081204D0: .4byte sMonMarkings_Pal
-	thumb_func_end sub_081204B4
+	thumb_func_end CreateMonMarkingAllCombosSprite
 
-	thumb_func_start sub_081204D4
-sub_081204D4: @ 0x081204D4
+	thumb_func_start CreateMonMarkingComboSprite
+CreateMonMarkingComboSprite: @ 0x081204D4
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -882,7 +882,7 @@ _081204E4:
 	bx r1
 	.align 2, 0
 _081204F0: .4byte sMonMarkings_Pal
-	thumb_func_end sub_081204D4
+	thumb_func_end CreateMonMarkingComboSprite
 
 	thumb_func_start sub_081204F4
 sub_081204F4: @ 0x081204F4

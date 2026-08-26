@@ -3416,8 +3416,8 @@ _0800D33E:
 _0800D344: .4byte 0x0000057B
 	thumb_func_end sub_0800D294
 
-	thumb_func_start sub_0800D348
-sub_0800D348: @ 0x0800D348
+	thumb_func_start RfuSendQueue_Enqueue
+RfuSendQueue_Enqueue: @ 0x0800D348
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -3508,7 +3508,7 @@ _0800D3EA:
 	bx r0
 	.align 2, 0
 _0800D3F0: .4byte 0x00000233
-	thumb_func_end sub_0800D348
+	thumb_func_end RfuSendQueue_Enqueue
 
 	thumb_func_start sub_0800D3F4
 sub_0800D3F4: @ 0x0800D3F4
@@ -5785,7 +5785,7 @@ _0800E500:
 	ldrb r0, [r4, #0xf]
 	cmp r0, #0
 	bne _0800E556
-	bl sub_08011D68
+	bl Debug_PrintEmpty
 	ldrb r0, [r4, #0xf]
 	adds r0, #1
 	strb r0, [r4, #0xf]
@@ -7225,7 +7225,7 @@ _0800F080:
 	lsls r1, r1, #3
 	adds r0, r6, r1
 	adds r1, r4, #0
-	bl sub_0800D348
+	bl RfuSendQueue_Enqueue
 	movs r1, #0
 	movs r2, #0
 _0800F0B4:
@@ -7326,7 +7326,7 @@ _0800F160:
 	ble _0800F160
 	ldr r0, _0800F1B4
 	mov r1, ip
-	bl sub_0800D348
+	bl RfuSendQueue_Enqueue
 	movs r1, #1
 	lsls r1, r5
 	mov r2, sb
@@ -7875,7 +7875,7 @@ _0800F56C:
 	b _0800F6EC
 _0800F574:
 	ldr r0, _0800F580
-	bl sub_08010568
+	bl ValidateAndReceivePokemonSioInfo
 	b _0800F6EC
 	.align 2, 0
 _0800F57C: .4byte 0x030050A0
@@ -10015,8 +10015,8 @@ _08010560: .4byte 0x00000996
 _08010564: .4byte 0x020226A0
 	thumb_func_end sub_08010514
 
-	thumb_func_start sub_08010568
-sub_08010568: @ 0x08010568
+	thumb_func_start ValidateAndReceivePokemonSioInfo
+ValidateAndReceivePokemonSioInfo: @ 0x08010568
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -10043,7 +10043,7 @@ _08010594:
 	.align 2, 0
 _0801059C: .4byte 0x082C0564
 _080105A0: .4byte 0x0100007E
-	thumb_func_end sub_08010568
+	thumb_func_end ValidateAndReceivePokemonSioInfo
 
 	thumb_func_start sub_080105A4
 sub_080105A4: @ 0x080105A4
@@ -12186,8 +12186,8 @@ _080115CC: .4byte 0x03003130
 _080115D0: .4byte 0x05000014
 	thumb_func_end sub_080115B4
 
-	thumb_func_start sub_080115D4
-sub_080115D4: @ 0x080115D4
+	thumb_func_start VBlank_RfuIdle
+VBlank_RfuIdle: @ 0x080115D4
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -12195,7 +12195,7 @@ sub_080115D4: @ 0x080115D4
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080115D4
+	thumb_func_end VBlank_RfuIdle
 
 	thumb_func_start sub_080115E8
 sub_080115E8: @ 0x080115E8
@@ -12254,8 +12254,8 @@ _08011674: .4byte 0x03005AF0
 _08011678: .4byte 0x080116E5
 	thumb_func_end sub_080115E8
 
-	thumb_func_start sub_0801167C
-sub_0801167C: @ 0x0801167C
+	thumb_func_start IsUnionRoomListenTaskActive
+IsUnionRoomListenTaskActive: @ 0x0801167C
 	push {lr}
 	ldr r0, _0801168C
 	bl FuncIsActiveTask
@@ -12265,7 +12265,7 @@ sub_0801167C: @ 0x0801167C
 	bx r1
 	.align 2, 0
 _0801168C: .4byte 0x0800E609
-	thumb_func_end sub_0801167C
+	thumb_func_end IsUnionRoomListenTaskActive
 
 	thumb_func_start sub_08011690
 sub_08011690: @ 0x08011690
@@ -12312,8 +12312,8 @@ _080116DC: .4byte 0x08011FD5
 _080116E0: .4byte 0x030050A0
 	thumb_func_end sub_080116BC
 
-	thumb_func_start sub_080116E4
-sub_080116E4: @ 0x080116E4
+	thumb_func_start CB2_RfuIdle
+CB2_RfuIdle: @ 0x080116E4
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -12322,7 +12322,7 @@ sub_080116E4: @ 0x080116E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080116E4
+	thumb_func_end CB2_RfuIdle
 
 	thumb_func_start sub_080116FC
 sub_080116FC: @ 0x080116FC
@@ -12536,8 +12536,8 @@ _080118A4: .4byte 0x00000992
 _080118A8: .4byte 0x0000093F
 	thumb_func_end sub_08011858
 
-	thumb_func_start sub_080118AC
-sub_080118AC: @ 0x080118AC
+	thumb_func_start RequestDisconnectSlotByTrainerNameAndId
+RequestDisconnectSlotByTrainerNameAndId: @ 0x080118AC
 	push {lr}
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -12553,7 +12553,7 @@ _080118C6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080118AC
+	thumb_func_end RequestDisconnectSlotByTrainerNameAndId
 
 	thumb_func_start sub_080118CC
 sub_080118CC: @ 0x080118CC
@@ -13151,8 +13151,8 @@ _08011D60:
 	.align 2, 0
 	thumb_func_end sub_08011D2C
 
-	thumb_func_start sub_08011D68
-sub_08011D68: @ 0x08011D68
+	thumb_func_start Debug_PrintEmpty
+Debug_PrintEmpty: @ 0x08011D68
 	push {r4, lr}
 	movs r4, #0
 _08011D6C:
@@ -13169,7 +13169,7 @@ _08011D6C:
 	bx r0
 	.align 2, 0
 _08011D84: .4byte 0x082C05A8
-	thumb_func_end sub_08011D68
+	thumb_func_end Debug_PrintEmpty
 
 	thumb_func_start sub_08011D88
 sub_08011D88: @ 0x08011D88

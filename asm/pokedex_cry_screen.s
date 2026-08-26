@@ -65,7 +65,7 @@ _0814546A:
 	asrs r1, r1, #0x10
 	adds r0, r7, #0
 	movs r2, #1
-	bl sub_081458F0
+	bl ShiftWaveformOver
 	movs r4, #0
 _0814549E:
 	adds r0, r7, #0
@@ -115,7 +115,7 @@ _081454F8: .4byte 0x0203A85C
 _081454FC: .4byte 0x03005F2C
 _08145500:
 	adds r0, r7, #0
-	bl sub_081458E0
+	bl DrawWaveformWindow
 	ldr r0, _08145524
 	ldrb r1, [r6, #3]
 	lsls r1, r1, #4
@@ -141,7 +141,7 @@ sub_08145528: @ 0x08145528
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r4, #0
-	bl sub_081458E0
+	bl DrawWaveformWindow
 	adds r0, r4, #0
 	bl sub_08145714
 	ldr r2, _0814556C
@@ -399,7 +399,7 @@ sub_08145714: @ 0x08145714
 	ldrb r1, [r0, #0x11]
 	adds r0, r6, #0
 	movs r2, #0
-	bl sub_081458F0
+	bl ShiftWaveformOver
 	ldr r1, [r4]
 	ldrb r0, [r1, #0x11]
 	adds r0, #2
@@ -615,8 +615,8 @@ _081458D8: .4byte gPokedexCryScreenData_085987E6
 _081458DC: .4byte 0x0203A85C
 	thumb_func_end sub_08145774
 
-	thumb_func_start sub_081458E0
-sub_081458E0: @ 0x081458E0
+	thumb_func_start DrawWaveformWindow
+DrawWaveformWindow: @ 0x081458E0
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -624,10 +624,10 @@ sub_081458E0: @ 0x081458E0
 	bl CopyWindowToVram
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081458E0
+	thumb_func_end DrawWaveformWindow
 
-	thumb_func_start sub_081458F0
-sub_081458F0: @ 0x081458F0
+	thumb_func_start ShiftWaveformOver
+ShiftWaveformOver: @ 0x081458F0
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -649,7 +649,7 @@ _08145914:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081458F0
+	thumb_func_end ShiftWaveformOver
 
 	thumb_func_start sub_0814591C
 sub_0814591C: @ 0x0814591C

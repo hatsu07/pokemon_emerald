@@ -238,8 +238,8 @@ _0810FC10: .4byte 0x02023E88
 _0810FC14: .4byte 0x0810FC19
 	thumb_func_end sub_0810FB90
 
-	thumb_func_start sub_0810FC18
-sub_0810FC18: @ 0x0810FC18
+	thumb_func_start AnimDefensiveWall_Step2
+AnimDefensiveWall_Step2: @ 0x0810FC18
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x34]
@@ -269,7 +269,7 @@ _0810FC48:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0810FC18
+	thumb_func_end AnimDefensiveWall_Step2
 
 	thumb_func_start sub_0810FC50
 sub_0810FC50: @ 0x0810FC50
@@ -422,8 +422,8 @@ _0810FD6C: .4byte 0x02023E88
 _0810FD70: .4byte 0x0810FD75
 	thumb_func_end sub_0810FCBC
 
-	thumb_func_start sub_0810FD74
-sub_0810FD74: @ 0x0810FD74
+	thumb_func_start AnimDefensiveWall_Step5
+AnimDefensiveWall_Step5: @ 0x0810FD74
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	bl IsContest
@@ -470,7 +470,7 @@ _0810FDCC:
 	bx r0
 	.align 2, 0
 _0810FDD8: .4byte 0x080A34C5
-	thumb_func_end sub_0810FD74
+	thumb_func_end AnimDefensiveWall_Step5
 
 	thumb_func_start AnimWallSparkle
 AnimWallSparkle: @ 0x0810FDDC
@@ -688,8 +688,8 @@ _0810FF88: .4byte 0x0810FF91
 _0810FF8C: .4byte 0x080A60A1
 	thumb_func_end AnimQuestionMark
 
-	thumb_func_start sub_0810FF90
-sub_0810FF90: @ 0x0810FF90
+	thumb_func_start AnimQuestionMark_Step1
+AnimQuestionMark_Step1: @ 0x0810FF90
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r1, [r4, #1]
@@ -713,10 +713,10 @@ sub_0810FF90: @ 0x0810FF90
 	.align 2, 0
 _0810FFBC: .4byte sAffineAnims_QuestionMark
 _0810FFC0: .4byte 0x0810FFC5
-	thumb_func_end sub_0810FF90
+	thumb_func_end AnimQuestionMark_Step1
 
-	thumb_func_start sub_0810FFC4
-sub_0810FFC4: @ 0x0810FFC4
+	thumb_func_start AnimQuestionMark_Step2
+AnimQuestionMark_Step2: @ 0x0810FFC4
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -766,7 +766,7 @@ _0811001C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0810FFC4
+	thumb_func_end AnimQuestionMark_Step2
 
 	thumb_func_start sub_08110024
 sub_08110024: @ 0x08110024
@@ -1236,8 +1236,8 @@ _081103AA:
 	bx r0
 	thumb_func_end sub_08110224
 
-	thumb_func_start sub_081103B0
-sub_081103B0: @ 0x081103B0
+	thumb_func_start AnimRedX_Step
+AnimRedX_Step: @ 0x081103B0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x30
@@ -1275,7 +1275,7 @@ _081103EC:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081103B0
+	thumb_func_end AnimRedX_Step
 
 	thumb_func_start AnimRedX
 AnimRedX: @ 0x081103F8

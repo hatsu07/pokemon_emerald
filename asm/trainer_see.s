@@ -925,7 +925,7 @@ _080B39D2:
 	cmp r0, #0
 	beq _080B3A60
 _080B3A2A:
-	bl sub_0808B64C
+	bl CancelPlayerForcedMovement
 	ldr r0, _080B3A68
 	ldrb r0, [r0, #5]
 	lsls r4, r0, #3

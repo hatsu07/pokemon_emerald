@@ -60,7 +60,7 @@ _08103D04:
 _08103D06:
 	ldrb r0, [r0]
 	adds r1, r4, #0
-	bl sub_0810395C
+	bl SetSpriteNextToMonHead
 	movs r0, #0
 	strh r0, [r4, #0x2e]
 	strh r0, [r4, #0x30]
@@ -74,8 +74,8 @@ _08103D20: .4byte 0x020380D7
 _08103D24: .4byte 0x08103D29
 	thumb_func_end sub_08103CE8
 
-	thumb_func_start sub_08103D28
-sub_08103D28: @ 0x08103D28
+	thumb_func_start AnimBouncingMusicNote_Step
+AnimBouncingMusicNote_Step: @ 0x08103D28
 	push {lr}
 	adds r1, r0, #0
 	movs r2, #0x2e
@@ -131,7 +131,7 @@ _08103D74:
 _08103D88:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08103D28
+	thumb_func_end AnimBouncingMusicNote_Step
 
 	thumb_func_start sub_08103D8C
 sub_08103D8C: @ 0x08103D8C
@@ -274,8 +274,8 @@ _08103EA0: .4byte 0x080A5D79
 _08103EA4: .4byte 0x08103EA9
 	thumb_func_end sub_08103E70
 
-	thumb_func_start sub_08103EA8
-sub_08103EA8: @ 0x08103EA8
+	thumb_func_start AnimMovingClamp_Step
+AnimMovingClamp_Step: @ 0x08103EA8
 	push {lr}
 	ldrh r1, [r0, #0x30]
 	strh r1, [r0, #0x2e]
@@ -293,10 +293,10 @@ sub_08103EA8: @ 0x08103EA8
 	.align 2, 0
 _08103EC8: .4byte 0x080A67B5
 _08103ECC: .4byte 0x08103ED1
-	thumb_func_end sub_08103EA8
+	thumb_func_end AnimMovingClamp_Step
 
-	thumb_func_start sub_08103ED0
-sub_08103ED0: @ 0x08103ED0
+	thumb_func_start AnimMovingClamp_End
+AnimMovingClamp_End: @ 0x08103ED0
 	push {lr}
 	adds r1, r0, #0
 	ldrh r2, [r1, #0x38]
@@ -314,7 +314,7 @@ _08103EEA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08103ED0
+	thumb_func_end AnimMovingClamp_End
 
 	thumb_func_start AnimTask_Withdraw
 AnimTask_Withdraw: @ 0x08103EF0

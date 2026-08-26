@@ -395,8 +395,8 @@ _08113B02:
 _08113B2C: .4byte 0x08113B31
 	thumb_func_end AnimDragonDanceOrb
 
-	thumb_func_start sub_08113B30
-sub_08113B30: @ 0x08113B30
+	thumb_func_start AnimDragonDanceOrb_Step
+AnimDragonDanceOrb_Step: @ 0x08113B30
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x2e
@@ -530,7 +530,7 @@ _08113C32:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08113B30
+	thumb_func_end AnimDragonDanceOrb_Step
 
 	thumb_func_start sub_08113C38
 sub_08113C38: @ 0x08113C38

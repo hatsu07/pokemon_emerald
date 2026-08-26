@@ -2965,7 +2965,7 @@ CloseMoveSelectMode: @ 0x081C0B28
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	movs r0, #8
-	bl sub_081C4468
+	bl DestroyMoveSelectorSprites
 	movs r0, #6
 	bl ClearWindowTilemap
 	movs r0, #5
@@ -3174,7 +3174,7 @@ ExitMovePositionSwitchMode: @ 0x081C0CE4
 	movs r0, #0
 	bl sub_081C448C
 	movs r0, #0x12
-	bl sub_081C4468
+	bl DestroyMoveSelectorSprites
 	cmp r4, #1
 	bne _081C0D98
 	ldr r0, _081C0D34
@@ -9722,7 +9722,7 @@ CreateMonMarkingsSprite: @ 0x081C418C
 	ldr r1, _081C41DC
 	ldr r2, _081C41E0
 	adds r0, r1, #0
-	bl sub_081204B4
+	bl CreateMonMarkingAllCombosSprite
 	adds r4, r0, #0
 	ldr r6, _081C41E4
 	ldr r0, [r6]
@@ -10083,8 +10083,8 @@ _081C4460: .4byte 0x0203CBE8
 _081C4464: .4byte 0x000040C7
 	thumb_func_end sub_081C43EC
 
-	thumb_func_start sub_081C4468
-sub_081C4468: @ 0x081C4468
+	thumb_func_start DestroyMoveSelectorSprites
+DestroyMoveSelectorSprites: @ 0x081C4468
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -10103,7 +10103,7 @@ _081C4470:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C4468
+	thumb_func_end DestroyMoveSelectorSprites
 
 	thumb_func_start sub_081C448C
 sub_081C448C: @ 0x081C448C

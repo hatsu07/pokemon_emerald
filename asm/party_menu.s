@@ -387,7 +387,7 @@ _081B002C:
 	ldrb r0, [r0, #8]
 	lsls r0, r0, #0x1a
 	lsrs r0, r0, #0x1e
-	bl sub_081B206C
+	bl InitPartyMenuWindows
 	b _081B015C
 	.align 2, 0
 _081B003C: .4byte 0x0203CB94
@@ -4277,7 +4277,7 @@ IsMonAllowedInPokemonJump: @ 0x081B1E04
 	bl GetMonData
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_0802C5FC
+	bl IsSpeciesAllowedInPokemonJump
 	cmp r0, #0
 	beq _081B1E2A
 	movs r0, #1
@@ -4598,8 +4598,8 @@ _081B2066:
 	.align 2, 0
 	thumb_func_end CanLearnTutorMove
 
-	thumb_func_start sub_081B206C
-sub_081B206C: @ 0x081B206C
+	thumb_func_start InitPartyMenuWindows
+InitPartyMenuWindows: @ 0x081B206C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4666,7 +4666,7 @@ _081B20B8:
 	.align 2, 0
 _081B20F0: .4byte 0x085E1188
 _081B20F4: .4byte gStandardMenuPalette
-	thumb_func_end sub_081B206C
+	thumb_func_end InitPartyMenuWindows
 
 	thumb_func_start sub_081B20F8
 sub_081B20F8: @ 0x081B20F8
@@ -14538,8 +14538,8 @@ _081B7088: .4byte 0x03005B60
 _081B708C: .4byte 0x081B6CA5
 	thumb_func_end sub_081B6F78
 
-	thumb_func_start sub_081B7090
-sub_081B7090: @ 0x081B7090
+	thumb_func_start Task_TryLearningNextMoveAfterText
+Task_TryLearningNextMoveAfterText: @ 0x081B7090
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -14555,7 +14555,7 @@ _081B70A8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081B7090
+	thumb_func_end Task_TryLearningNextMoveAfterText
 
 	thumb_func_start dp05_rare_candy
 dp05_rare_candy: @ 0x081B70B0

@@ -52,8 +52,8 @@ _081D4430: .4byte 0x081D361D
 _081D4434: .4byte 0x04000200
 	thumb_func_end sub_081D43D0
 
-	thumb_func_start sub_081D4438
-sub_081D4438: @ 0x081D4438
+	thumb_func_start EReader_Reset
+EReader_Reset: @ 0x081D4438
 	push {r4, lr}
 	sub sp, #4
 	mov r1, sp
@@ -74,7 +74,7 @@ sub_081D4438: @ 0x081D4438
 	bx r0
 	.align 2, 0
 _081D4464: .4byte 0x04000208
-	thumb_func_end sub_081D4438
+	thumb_func_end EReader_Reset
 
 	thumb_func_start sub_081D4468
 sub_081D4468: @ 0x081D4468
@@ -190,8 +190,8 @@ _081D453A:
 	bx r1
 	thumb_func_end sub_081D44E0
 
-	thumb_func_start sub_081D4540
-sub_081D4540: @ 0x081D4540
+	thumb_func_start IsChildConnected
+IsChildConnected: @ 0x081D4540
 	push {lr}
 	bl IsLinkMaster
 	lsls r0, r0, #0x18
@@ -210,7 +210,7 @@ _081D455E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081D4540
+	thumb_func_end IsChildConnected
 
 	thumb_func_start sub_081D4564
 sub_081D4564: @ 0x081D4564
@@ -410,8 +410,8 @@ sub_081D46DC: @ 0x081D46DC
 	.align 2, 0
 	thumb_func_end sub_081D46DC
 
-	thumb_func_start sub_081D46E4
-sub_081D46E4: @ 0x081D46E4
+	thumb_func_start UpdateTimer
+UpdateTimer: @ 0x081D46E4
 	push {lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x10
@@ -430,7 +430,7 @@ _081D46FA:
 _081D4700:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D46E4
+	thumb_func_end UpdateTimer
 
 	thumb_func_start sub_081D4704
 sub_081D4704: @ 0x081D4704
@@ -507,7 +507,7 @@ _081D47B8:
 _081D47C8:
 	adds r0, r4, #0
 	movs r1, #0xa
-	bl sub_081D46E4
+	bl UpdateTimer
 	cmp r0, #0
 	bne _081D47D6
 	b _081D4B0A
@@ -516,7 +516,7 @@ _081D47D6:
 	strb r0, [r4, #8]
 	b _081D4B0A
 _081D47DC:
-	bl sub_081D4540
+	bl IsChildConnected
 	cmp r0, #0
 	beq _081D47E6
 	b _081D497C
@@ -545,7 +545,7 @@ _081D4814: .4byte 0x085CCF2A
 _081D4818:
 	adds r0, r4, #0
 	movs r1, #0x5a
-	bl sub_081D46E4
+	bl UpdateTimer
 	cmp r0, #0
 	beq _081D482E
 	bl sub_081D44B0
@@ -610,7 +610,7 @@ _081D4890:
 _081D48AE:
 	adds r0, r4, #0
 	movs r1, #0xa
-	bl sub_081D46E4
+	bl UpdateTimer
 	cmp r0, #0
 	bne _081D48BC
 	b _081D4B0A
@@ -666,7 +666,7 @@ _081D4920:
 _081D4928: .4byte 0x03006110
 _081D492C:
 	ldr r0, _081D4954
-	bl sub_081D4438
+	bl EReader_Reset
 	ldrb r0, [r4, #0xe]
 	cmp r0, #3
 	bne _081D493A
@@ -690,7 +690,7 @@ _081D495C:
 	movs r1, #0xd2
 	lsls r1, r1, #2
 	adds r0, r4, #0
-	bl sub_081D46E4
+	bl UpdateTimer
 	cmp r0, #0
 	bne _081D496C
 	b _081D4B0A
@@ -821,7 +821,7 @@ _081D4A6C:
 _081D4A72:
 	adds r0, r4, #0
 	movs r1, #0x78
-	bl sub_081D46E4
+	bl UpdateTimer
 	cmp r0, #0
 	beq _081D4B0A
 	ldr r0, _081D4A94

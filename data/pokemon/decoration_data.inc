@@ -400,7 +400,7 @@ gDecorationData_085822C4: @ 0x085822C4
 gDecorationData_085822E8: @ 0x085822E8
 	@ analyzed canonical ROM range 0x085822E8-0x085822FF
 sSpriteTemplate_085822E8: @ 0x085822E8
-	rodata_sprite_template 0xFFFF, 0x0008, 0x085822CC, 0x085822DC, 0x085822E0, gDummySpriteAffineAnimTable, sub_0812A378
+	rodata_sprite_template 0xFFFF, 0x0008, 0x085822CC, 0x085822DC, 0x085822E0, gDummySpriteAffineAnimTable, InitializeCameraSprite1
 	@ pret/pokeemerald-jp direct xref for 0x08582300: decoration.s: sub_0812A468
 	.globl gDecorationData_08582300
 gDecorationData_08582300: @ 0x08582300

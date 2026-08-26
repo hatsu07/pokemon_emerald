@@ -671,7 +671,7 @@ sub_08130340: @ 0x08130340
 	ldr r1, [r7]
 	ldr r2, _0813039C
 	ldr r2, [r2]
-	bl sub_081303D8
+	bl _InitContestMonPixels
 	b _081303C4
 	.align 2, 0
 _0813038C: .4byte 0x03005F00
@@ -695,7 +695,7 @@ _081303A0:
 	ldr r1, [r7]
 	ldr r2, _081303D4
 	ldr r2, [r2]
-	bl sub_081303D8
+	bl _InitContestMonPixels
 _081303C4:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -706,8 +706,8 @@ _081303D0: .4byte 0x02024178
 _081303D4: .4byte 0x03005ED0
 	thumb_func_end sub_08130340
 
-	thumb_func_start sub_081303D8
-sub_081303D8: @ 0x081303D8
+	thumb_func_start _InitContestMonPixels
+_InitContestMonPixels: @ 0x081303D8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -804,7 +804,7 @@ _08130450:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081303D8
+	thumb_func_end _InitContestMonPixels
 
 	thumb_func_start sub_08130488
 sub_08130488: @ 0x08130488
@@ -1281,7 +1281,7 @@ _0813089E:
 	adds r0, r4, #0
 	bl sub_0812618C
 	adds r0, r4, #0
-	bl sub_08126040
+	bl ConvertImageProcessingToGBA
 	ldr r0, _081308D8
 	ldr r0, [r0]
 	movs r1, #0x80

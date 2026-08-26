@@ -273,8 +273,8 @@ _081D99DC: .4byte 0x080FD795
 _081D99E0: .4byte 0x081D99E5
 	thumb_func_end sub_081D99B8
 
-	thumb_func_start sub_081D99E4
-sub_081D99E4: @ 0x081D99E4
+	thumb_func_start Task_LinkContest_CalculateTurnOrderEm
+Task_LinkContest_CalculateTurnOrderEm: @ 0x081D99E4
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -291,7 +291,7 @@ sub_081D99E4: @ 0x081D99E4
 	.align 2, 0
 _081D9A04: .4byte 0x080FD825
 _081D9A08: .4byte 0x080F8F99
-	thumb_func_end sub_081D99E4
+	thumb_func_end Task_LinkContest_CalculateTurnOrderEm
 
 	thumb_func_start sub_081D9A0C
 sub_081D9A0C: @ 0x081D9A0C
@@ -346,7 +346,7 @@ _081D9A4C:
 _081D9A74: .4byte 0x02039BC5
 _081D9A78: .4byte 0x02039AA0
 _081D9A7C:
-	bl sub_080FCDCC
+	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081D9ABE
@@ -439,7 +439,7 @@ _081D9B14:
 _081D9B38: .4byte 0x03005AE0
 _081D9B3C:
 	movs r0, #0
-	bl sub_080FCDA0
+	bl LinkContest_GetBlockReceived
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081D9B64
@@ -523,7 +523,7 @@ _081D9BC8:
 	strh r0, [r4, #8]
 	b _081D9C2E
 _081D9BEA:
-	bl sub_080FCDCC
+	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081D9C2E
@@ -629,7 +629,7 @@ _081D9C98:
 	strh r0, [r4, #8]
 	b _081D9CFE
 _081D9CBA:
-	bl sub_080FCDCC
+	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081D9CFE
@@ -736,7 +736,7 @@ _081D9D88: .4byte 0x02039BD0
 _081D9D8C: .4byte 0x02039AA0
 _081D9D90:
 	movs r0, #0
-	bl sub_080FCDA0
+	bl LinkContest_GetBlockReceived
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081D9DB8

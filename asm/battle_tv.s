@@ -127,7 +127,7 @@ _0817C8F8:
 	cmp r0, #3
 	bls _0817C948
 	ldr r0, [sp]
-	bl sub_0817DF64
+	bl IsNotSpecialBattleString
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0817C948
@@ -2604,8 +2604,8 @@ _0817DF52:
 	.align 2, 0
 	thumb_func_end sub_0817D9BC
 
-	thumb_func_start sub_0817DF64
-sub_0817DF64: @ 0x0817DF64
+	thumb_func_start IsNotSpecialBattleString
+IsNotSpecialBattleString: @ 0x0817DF64
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -2642,7 +2642,7 @@ _0817DFA2:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0817DF64
+	thumb_func_end IsNotSpecialBattleString
 
 	thumb_func_start BattleTv_SetDataBasedOnMove
 BattleTv_SetDataBasedOnMove: @ 0x0817DFA8

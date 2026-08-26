@@ -1750,8 +1750,8 @@ _080C7588: .4byte 0x020399A4
 _080C758C: .4byte 0x06010000
 	thumb_func_end sub_080C7528
 
-	thumb_func_start sub_080C7590
-sub_080C7590: @ 0x080C7590
+	thumb_func_start SpriteCB_ChooseBoxArrow
+SpriteCB_ChooseBoxArrow: @ 0x080C7590
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x30]
@@ -1779,7 +1779,7 @@ sub_080C7590: @ 0x080C7590
 _080C75C0:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080C7590
+	thumb_func_end SpriteCB_ChooseBoxArrow
 
 	thumb_func_start VblankCb_PSS
 VblankCb_PSS: @ 0x080C75C4
@@ -6045,7 +6045,7 @@ CreateMarkingComboSprite: @ 0x080C99C8
 	ldr r1, _080C9A28
 	movs r0, #0x10
 	movs r2, #0
-	bl sub_081204D4
+	bl CreateMonMarkingComboSprite
 	ldr r4, _080C9A2C
 	ldr r1, [r4]
 	ldr r3, _080C9A30
@@ -24100,8 +24100,8 @@ _080D2416:
 	.align 2, 0
 	thumb_func_end sub_080D238C
 
-	thumb_func_start sub_080D2428
-sub_080D2428: @ 0x080D2428
+	thumb_func_start UnkUtil_CpuRun
+UnkUtil_CpuRun: @ 0x080D2428
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -24131,7 +24131,7 @@ _080D2452:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080D2428
+	thumb_func_end UnkUtil_CpuRun
 
 	thumb_func_start sub_080D2460
 sub_080D2460: @ 0x080D2460

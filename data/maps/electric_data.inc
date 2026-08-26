@@ -111,7 +111,7 @@ sAffineAnims_ThunderboltOrb:
 gBattleAnimationEffectData: @ 0x0857140C
 	@ analyzed canonical ROM range 0x0857140C-0x08571423
 sBattleAnimationEffectSpriteTemplate: @ 0x0857140C
-	rodata_sprite_template 0x2711, 0x2711, gOamData_AffineOff_ObjNormal_8x8, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_0810B22C
+	rodata_sprite_template 0x2711, 0x2711, gOamData_AffineOff_ObjNormal_8x8, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimElectricBoltSegment
 	@ pret/pokeemerald-jp direct xref for 0x08571424: electric.s: sub_0810B27C
 	.globl gElectricOrbsData
 gElectricOrbsData:

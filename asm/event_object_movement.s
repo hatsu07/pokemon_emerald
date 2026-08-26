@@ -3080,8 +3080,8 @@ _PatchObjectPalette: @ 0x0808E420
 	.align 2, 0
 	thumb_func_end _PatchObjectPalette
 
-	thumb_func_start unref_sub_808EAC4
-unref_sub_808EAC4: @ 0x0808E434
+	thumb_func_start IncrementObjectEventCoords
+IncrementObjectEventCoords: @ 0x0808E434
 	push {r4, lr}
 	ldrh r3, [r0, #0x10]
 	strh r3, [r0, #0x14]
@@ -3098,7 +3098,7 @@ unref_sub_808EAC4: @ 0x0808E434
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end unref_sub_808EAC4
+	thumb_func_end IncrementObjectEventCoords
 
 	thumb_func_start ShiftEventObjectCoords
 ShiftEventObjectCoords: @ 0x0808E454
@@ -22755,7 +22755,7 @@ DoFlaggedGroundEffects: @ 0x08096BD0
 	cmp r0, #1
 	bne _08096BF4
 	adds r0, r6, #0
-	bl sub_081D40D8
+	bl ShouldMewShakeGrass
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08096C1C

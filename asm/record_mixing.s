@@ -102,7 +102,7 @@ PrepareUnknownExchangePacket: @ 0x080E647C
 	adds r0, r4, #0
 	bl memcpy
 	adds r0, r4, #0
-	bl sub_080F1CE4
+	bl SanitizeTVShowLocationsForRuby
 	ldr r1, _080E6508
 	adds r0, r5, r1
 	ldr r1, _080E650C
@@ -178,7 +178,7 @@ PrepareExchangePacketForRubySapphire: @ 0x080E6530
 	bl memcpy
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_080F1A40
+	bl TranslateShowNames
 	ldr r1, _080E65DC
 	adds r0, r5, r1
 	ldr r1, _080E65E0
@@ -1557,7 +1557,7 @@ ReceiveOldManData: @ 0x080E709C
 	ldrh r3, [r1, #0x1a]
 	movs r1, #1
 	movs r2, #2
-	bl sub_08120E90
+	bl SetMauvilleOldManLanguage
 	b _080E70F8
 	.align 2, 0
 _080E70E4: .4byte 0x020226A0
@@ -1568,7 +1568,7 @@ _080E70E8:
 	ldrh r3, [r1, #0x1a]
 	movs r1, #1
 	adds r2, r3, #0
-	bl sub_08120E90
+	bl SetMauvilleOldManLanguage
 _080E70F8:
 	ldr r0, _080E7118
 	ldr r0, [r0]

@@ -4194,7 +4194,7 @@ _08085FBA:
 	b _08085FE6
 _08085FD2:
 	bl InitViewGraphics
-	bl sub_081D5E60
+	bl TryLoadTrainerHillEReaderPalette
 	b _08085FE6
 _08085FDC:
 	bl map_post_load_hook_exec

@@ -203,7 +203,7 @@ gRouletteData_08595FCC: @ 0x08595FCC
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0x98, 0x28, 0x6A, 0x1A, 0x98, 0x28
-	@ pret/pokeemerald-jp direct xref for 0x08595FD2: roulette.s: sub_08140D70
+	@ pret/pokeemerald-jp direct xref for 0x08595FD2: roulette.s: CanMoveSelectionInDir
 	.globl gRouletteData_08595FD2
 gRouletteData_08595FD2: @ 0x08595FD2
 	@ analyzed canonical ROM range 0x08595FD2-0x08595FD5

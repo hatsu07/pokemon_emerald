@@ -334,7 +334,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x042, special_0x45
 	script_special_handler 0x043, InterviewBefore
 	script_special_handler 0x044, InterviewAfter
-	script_special_handler 0x045, sub_080F03E4
+	script_special_handler 0x045, IsLeadMonNicknamedOrNotEnglish
 	script_special_handler 0x046, SetContestCategoryStringVarForInterview
 	script_special_handler 0x047, special_0x4a
 	script_special_handler 0x048, TV_IsScriptShowKindAlreadyInQueue
@@ -681,7 +681,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x19D, BerryBlenderLinkBecomeLeader
 	script_special_handler 0x19E, BerryBlenderLinkJoinGroup
 	script_special_handler 0x19F, UnionRoomSpecial
-	script_special_handler 0x1A0, sub_08019EE4
+	script_special_handler 0x1A0, ShowWirelessCommunicationScreen
 	script_special_handler 0x1A1, sub_08016448
 	script_special_handler 0x1A2, sp182_move_string
 	script_special_handler 0x1A3, WonderNews_GetRewardInfo
@@ -691,9 +691,9 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x1A7, ValidateReceivedWonderCard
 	script_special_handler 0x1A8, HasAtLeastOneBerry
 	script_special_handler 0x1A9, sub_0802C614
-	script_special_handler 0x1AA, sub_0802E0BC
+	script_special_handler 0x1AA, ShowPokemonJumpRecords
 	script_special_handler 0x1AB, sub_0802781C
-	script_special_handler 0x1AC, sub_0802786C
+	script_special_handler 0x1AC, ShowDodrioBerryPickingRecords
 	script_special_handler 0x1AD, OffsetCameraForBattle
 	script_special_handler 0x1AE, GetDeptStoreDefaultFloorChoice
 	script_special_handler 0x1AF, BufferVarsForIVRater
@@ -731,7 +731,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x1CF, TakeBerryPowder
 	script_special_handler 0x1D0, PrintPlayerBerryPowderAmount
 	script_special_handler 0x1D1, ShowFrontierGamblerLookingMessage
-	script_special_handler 0x1D2, sub_0813A85C
+	script_special_handler 0x1D2, ShowFrontierGamblerGoMessage
 	script_special_handler 0x1D3, Script_DoRayquazaScene
 	script_special_handler 0x1D4, OpenPokenavForTutorial
 	script_special_handler 0x1D5, convert_pixel_width_to_tile_width

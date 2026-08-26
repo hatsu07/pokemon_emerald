@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_081CA294
-sub_081CA294: @ 0x081CA294
+	thumb_func_start PokenavCallback_Init_MatchCall
+PokenavCallback_Init_MatchCall: @ 0x081CA294
 	push {r4, lr}
 	movs r1, #0xd4
 	lsls r1, r1, #1
@@ -33,10 +33,10 @@ _081CA2CA:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CA294
+	thumb_func_end PokenavCallback_Init_MatchCall
 
-	thumb_func_start sub_081CA2D0
-sub_081CA2D0: @ 0x081CA2D0
+	thumb_func_start GetMatchCallCallback
+GetMatchCallCallback: @ 0x081CA2D0
 	push {lr}
 	movs r0, #5
 	bl GetSubstructPtr
@@ -45,16 +45,16 @@ sub_081CA2D0: @ 0x081CA2D0
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CA2D0
+	thumb_func_end GetMatchCallCallback
 
-	thumb_func_start sub_081CA2E4
-sub_081CA2E4: @ 0x081CA2E4
+	thumb_func_start FreeMatchCallSubstruct1
+FreeMatchCallSubstruct1: @ 0x081CA2E4
 	push {lr}
 	movs r0, #5
 	bl FreePokenavSubstruct
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CA2E4
+	thumb_func_end FreeMatchCallSubstruct1
 
 	thumb_func_start sub_081CA2F0
 sub_081CA2F0: @ 0x081CA2F0
@@ -406,7 +406,7 @@ _081CA54E:
 	cmp r0, #0
 	bne _081CA588
 	ldrh r0, [r4, #8]
-	bl sub_081CA5B4
+	bl IsRematchEntryRegistered
 	cmp r0, #0
 	beq _081CA588
 	ldrh r0, [r4, #0xa]
@@ -419,7 +419,7 @@ _081CA54E:
 	adds r0, r4, r0
 	strb r7, [r0, #0x1c]
 	adds r0, r5, #0
-	bl sub_081CA86C
+	bl GetMatchTableMapSectionId
 	ldrh r1, [r4, #0xa]
 	lsls r1, r1, #2
 	adds r1, r4, r1
@@ -456,8 +456,8 @@ _081CA5AE:
 	bx r1
 	thumb_func_end sub_081CA4CC
 
-	thumb_func_start sub_081CA5B4
-sub_081CA5B4: @ 0x081CA5B4
+	thumb_func_start IsRematchEntryRegistered
+IsRematchEntryRegistered: @ 0x081CA5B4
 	push {lr}
 	cmp r0, #0x4d
 	ble _081CA5BE
@@ -475,10 +475,10 @@ _081CA5BE:
 _081CA5D0:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CA5B4
+	thumb_func_end IsRematchEntryRegistered
 
-	thumb_func_start sub_081CA5D4
-sub_081CA5D4: @ 0x081CA5D4
+	thumb_func_start IsMatchCallListInitFinished
+IsMatchCallListInitFinished: @ 0x081CA5D4
 	push {lr}
 	movs r0, #5
 	bl GetSubstructPtr
@@ -486,10 +486,10 @@ sub_081CA5D4: @ 0x081CA5D4
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CA5D4
+	thumb_func_end IsMatchCallListInitFinished
 
-	thumb_func_start sub_081CA5E4
-sub_081CA5E4: @ 0x081CA5E4
+	thumb_func_start GetNumberRegistered
+GetNumberRegistered: @ 0x081CA5E4
 	push {lr}
 	movs r0, #5
 	bl GetSubstructPtr
@@ -497,10 +497,10 @@ sub_081CA5E4: @ 0x081CA5E4
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CA5E4
+	thumb_func_end GetNumberRegistered
 
-	thumb_func_start sub_081CA5F4
-sub_081CA5F4: @ 0x081CA5F4
+	thumb_func_start GetNumSpecialTrainers
+GetNumSpecialTrainers: @ 0x081CA5F4
 	push {lr}
 	movs r0, #5
 	bl GetSubstructPtr
@@ -508,10 +508,10 @@ sub_081CA5F4: @ 0x081CA5F4
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CA5F4
+	thumb_func_end GetNumSpecialTrainers
 
-	thumb_func_start unref_sub_81CAE58
-unref_sub_81CAE58: @ 0x081CA604
+	thumb_func_start GetNumNormalTrainers
+GetNumNormalTrainers: @ 0x081CA604
 	push {lr}
 	movs r0, #5
 	bl GetSubstructPtr
@@ -521,10 +521,10 @@ unref_sub_81CAE58: @ 0x081CA604
 	subs r0, r0, r1
 	pop {r1}
 	bx r1
-	thumb_func_end unref_sub_81CAE58
+	thumb_func_end GetNumNormalTrainers
 
-	thumb_func_start unref_sub_81CAE6C
-unref_sub_81CAE6C: @ 0x081CA618
+	thumb_func_start GetNormalTrainerHeaderId
+GetNormalTrainerHeaderId: @ 0x081CA618
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #5
@@ -546,10 +546,10 @@ _081CA638:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end unref_sub_81CAE6C
+	thumb_func_end GetNormalTrainerHeaderId
 
-	thumb_func_start sub_081CA640
-sub_081CA640: @ 0x081CA640
+	thumb_func_start GetMatchCallList
+GetMatchCallList: @ 0x081CA640
 	push {lr}
 	movs r0, #5
 	bl GetSubstructPtr
@@ -557,10 +557,10 @@ sub_081CA640: @ 0x081CA640
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CA640
+	thumb_func_end GetMatchCallList
 
-	thumb_func_start sub_081CA650
-sub_081CA650: @ 0x081CA650
+	thumb_func_start GetMatchCallMapSec
+GetMatchCallMapSec: @ 0x081CA650
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #5
@@ -572,7 +572,7 @@ sub_081CA650: @ 0x081CA650
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CA650
+	thumb_func_end GetMatchCallMapSec
 
 	thumb_func_start sub_081CA668
 sub_081CA668: @ 0x081CA668
@@ -644,7 +644,7 @@ _081CA6DC:
 	cmp r4, #0x4e
 	bne _081CA700
 	adds r0, r5, #0
-	bl sub_081D12CC
+	bl MatchCall_GetOverrideFacilityClass
 	adds r4, r0, #0
 	ldr r0, _081CA6FC
 	adds r0, r4, r0
@@ -717,8 +717,8 @@ _081CA772:
 _081CA778: .4byte 0x02021C7C
 	thumb_func_end sub_081CA71C
 
-	thumb_func_start sub_081CA77C
-sub_081CA77C: @ 0x081CA77C
+	thumb_func_start GetMatchCallFlavorText
+GetMatchCallFlavorText: @ 0x081CA77C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -736,7 +736,7 @@ sub_081CA77C: @ 0x081CA77C
 	bne _081CA7AA
 	ldrh r0, [r4, #0x1e]
 	adds r1, r5, #0
-	bl sub_081D123C
+	bl MatchCall_GetOverrideFlavorText
 	b _081CA7B6
 _081CA7A8:
 	ldrh r1, [r4, #0x1e]
@@ -753,10 +753,10 @@ _081CA7B6:
 	bx r1
 	.align 2, 0
 _081CA7BC: .4byte 0x085F39B4
-	thumb_func_end sub_081CA77C
+	thumb_func_end GetMatchCallFlavorText
 
-	thumb_func_start sub_081CA7C0
-sub_081CA7C0: @ 0x081CA7C0
+	thumb_func_start GetMatchCallOptionCursorPos
+GetMatchCallOptionCursorPos: @ 0x081CA7C0
 	push {lr}
 	movs r0, #5
 	bl GetSubstructPtr
@@ -764,10 +764,10 @@ sub_081CA7C0: @ 0x081CA7C0
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CA7C0
+	thumb_func_end GetMatchCallOptionCursorPos
 
-	thumb_func_start sub_081CA7D0
-sub_081CA7D0: @ 0x081CA7D0
+	thumb_func_start GetMatchCallOptionId
+GetMatchCallOptionId: @ 0x081CA7D0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #5
@@ -787,7 +787,7 @@ _081CA7EC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CA7D0
+	thumb_func_end GetMatchCallOptionId
 
 	thumb_func_start sub_081CA7F4
 sub_081CA7F4: @ 0x081CA7F4
@@ -823,7 +823,7 @@ _081CA834:
 	ldrh r0, [r4, #2]
 	add r2, sp, #4
 	mov r1, sp
-	bl sub_081D1178
+	bl MatchCall_GetNameAndDesc
 _081CA83E:
 	ldr r1, [sp]
 	cmp r1, #0
@@ -849,8 +849,8 @@ _081CA864:
 	bx r0
 	thumb_func_end sub_081CA7F4
 
-	thumb_func_start sub_081CA86C
-sub_081CA86C: @ 0x081CA86C
+	thumb_func_start GetMatchTableMapSectionId
+GetMatchTableMapSectionId: @ 0x081CA86C
 	push {lr}
 	ldr r1, _081CA884
 	lsls r0, r0, #4
@@ -864,10 +864,10 @@ sub_081CA86C: @ 0x081CA86C
 	bx r1
 	.align 2, 0
 _081CA884: .4byte gRematchTable
-	thumb_func_end sub_081CA86C
+	thumb_func_end GetMatchTableMapSectionId
 
-	thumb_func_start sub_081CA888
-sub_081CA888: @ 0x081CA888
+	thumb_func_start GetIndexDeltaOfNextCheckPageDown
+GetIndexDeltaOfNextCheckPageDown: @ 0x081CA888
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #5
@@ -905,10 +905,10 @@ _081CA8C6:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CA888
+	thumb_func_end GetIndexDeltaOfNextCheckPageDown
 
-	thumb_func_start sub_081CA8CC
-sub_081CA8CC: @ 0x081CA8CC
+	thumb_func_start GetIndexDeltaOfNextCheckPageUp
+GetIndexDeltaOfNextCheckPageUp: @ 0x081CA8CC
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #5
@@ -946,7 +946,7 @@ _081CA908:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CA8CC
+	thumb_func_end GetIndexDeltaOfNextCheckPageUp
 
 	thumb_func_start unref_sub_81CB16C
 unref_sub_81CB16C: @ 0x081CA910
@@ -954,7 +954,7 @@ unref_sub_81CB16C: @ 0x081CA910
 	movs r4, #0
 _081CA914:
 	adds r0, r4, #0
-	bl sub_081CA5B4
+	bl IsRematchEntryRegistered
 	cmp r0, #0
 	beq _081CA92E
 	ldr r0, _081CA95C
@@ -1017,7 +1017,7 @@ sub_081CA974: @ 0x081CA974
 	cmp r0, #0
 	bne _081CA9BC
 	adds r0, r1, #0
-	bl sub_081CA650
+	bl GetMatchCallMapSec
 	ldr r1, _081CA9B0
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1041,7 +1041,7 @@ _081CA9BC:
 	cmp r0, #0xb
 	bne _081CA9FC
 	adds r0, r1, #0
-	bl sub_081CA650
+	bl GetMatchCallMapSec
 	ldr r1, _081CA9F4
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10

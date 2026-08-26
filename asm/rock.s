@@ -62,8 +62,8 @@ _081112B8: .4byte 0x081112C1
 _081112BC: .4byte 0x080A5D19
 	thumb_func_end AnimFallingRock
 
-	thumb_func_start sub_081112C0
-sub_081112C0: @ 0x081112C0
+	thumb_func_start AnimFallingRock_Step
+AnimFallingRock_Step: @ 0x081112C0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x38]
@@ -93,7 +93,7 @@ sub_081112C0: @ 0x081112C0
 _081112F8: .4byte 0x0000FFE8
 _081112FC: .4byte 0x080A6015
 _08111300: .4byte 0x080A5D19
-	thumb_func_end sub_081112C0
+	thumb_func_end AnimFallingRock_Step
 
 	thumb_func_start AnimRockFragment
 AnimRockFragment: @ 0x08111304
@@ -197,8 +197,8 @@ _081113C8: .4byte 0x020380BE
 _081113CC: .4byte 0x081113D1
 	thumb_func_end AnimParticleInVortex
 
-	thumb_func_start sub_081113D0
-sub_081113D0: @ 0x081113D0
+	thumb_func_start AnimParticleInVortex_Step
+AnimParticleInVortex_Step: @ 0x081113D0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x30]
@@ -236,7 +236,7 @@ _08111416:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081113D0
+	thumb_func_end AnimParticleInVortex_Step
 
 	thumb_func_start AnimTask_LoadSandstormBackground
 AnimTask_LoadSandstormBackground: @ 0x0811141C

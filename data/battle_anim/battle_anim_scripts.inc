@@ -2195,7 +2195,7 @@ Move_SING:
 	ba_delay 4
 	ba_waitforvisualfinish
 	ba_clearmonbg ANIM_DEF_PARTNER
-	ba_createvisualtask sub_081034F0, 2
+	ba_createvisualtask AnimTask_MusicNotesClearRainbowBlend, 2
 	ba_waitforvisualfinish
 	ba_end
 Move_LOW_KICK:
@@ -3795,7 +3795,7 @@ Move_GRASS_WHISTLE:
 	ba_createsprite gSingMusicNoteSpriteTemplate, ANIM_TARGET, 2, 5, 1, 0
 	ba_delay 4
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_081034F0, 2
+	ba_createvisualtask AnimTask_MusicNotesClearRainbowBlend, 2
 	ba_createsprite 0x08572E58, ANIM_ATTACKER, 2, 1, 4, 4, 0, 0x33F2
 	ba_waitforvisualfinish
 	ba_end
@@ -4123,7 +4123,7 @@ Move_BELLY_DRUM:
 	ba_createsprite gBellyDrumMusicNoteSpriteTemplate, ANIM_ATTACKER, 2, 1, 0, 3, 0
 	ba_playsewithpan 0x00B9, SOUND_PAN_ATTACKER
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_081034F0, 2
+	ba_createvisualtask AnimTask_MusicNotesClearRainbowBlend, 2
 	ba_waitforvisualfinish
 	ba_end
 BattleAnimScript_0827DB17: @ 0x0827DB17

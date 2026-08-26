@@ -9,7 +9,7 @@ sub_081C9080: @ 0x081C9080
 	movs r4, #0
 _081C9084:
 	adds r0, r4, #0
-	bl sub_081CA86C
+	bl GetMatchTableMapSectionId
 	ldr r1, _081C90B4
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -17,7 +17,7 @@ _081C9084:
 	cmp r0, r1
 	bne _081C90C0
 	adds r0, r4, #0
-	bl sub_081CA5B4
+	bl IsRematchEntryRegistered
 	cmp r0, #0
 	beq _081C90C0
 	ldr r0, _081C90B8
@@ -46,10 +46,10 @@ _081C90C8:
 	.align 2, 0
 	thumb_func_end sub_081C9080
 
-	thumb_func_start sub_081C90D0
-sub_081C90D0: @ 0x081C90D0
+	thumb_func_start OpenPokenavMenuInitial
+OpenPokenavMenuInitial: @ 0x081C90D0
 	push {lr}
-	bl sub_081C9104
+	bl OpenPokenavMenu
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _081C90E4
@@ -63,12 +63,12 @@ _081C90E6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C90D0
+	thumb_func_end OpenPokenavMenuInitial
 
-	thumb_func_start sub_081C90EC
-sub_081C90EC: @ 0x081C90EC
+	thumb_func_start OpenPokenavMenuNotInitial
+OpenPokenavMenuNotInitial: @ 0x081C90EC
 	push {lr}
-	bl sub_081C9104
+	bl OpenPokenavMenu
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _081C90FE
@@ -80,10 +80,10 @@ _081C90FE:
 _081C9100:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081C90EC
+	thumb_func_end OpenPokenavMenuNotInitial
 
-	thumb_func_start sub_081C9104
-sub_081C9104: @ 0x081C9104
+	thumb_func_start OpenPokenavMenu
+OpenPokenavMenu: @ 0x081C9104
 	push {r4, lr}
 	ldr r1, _081C9130
 	movs r0, #2
@@ -108,10 +108,10 @@ _081C9126:
 _081C9130: .4byte 0x0000088C
 _081C9134: .4byte 0x081C91BD
 _081C9138: .4byte 0x081C91A9
-	thumb_func_end sub_081C9104
+	thumb_func_end OpenPokenavMenu
 
-	thumb_func_start sub_081C913C
-sub_081C913C: @ 0x081C913C
+	thumb_func_start CreateMenuHandlerLoopedTask
+CreateMenuHandlerLoopedTask: @ 0x081C913C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #2
@@ -132,7 +132,7 @@ sub_081C913C: @ 0x081C913C
 	.align 2, 0
 _081C9164: .4byte 0x085F2708
 _081C9168: .4byte 0x081C91A9
-	thumb_func_end sub_081C913C
+	thumb_func_end CreateMenuHandlerLoopedTask
 
 	thumb_func_start sub_081C916C
 sub_081C916C: @ 0x081C916C
@@ -150,23 +150,23 @@ sub_081C917C: @ 0x081C917C
 	.align 2, 0
 	thumb_func_end sub_081C917C
 
-	thumb_func_start sub_081C9180
-sub_081C9180: @ 0x081C9180
+	thumb_func_start FreeMenuHandlerSubstruct2
+FreeMenuHandlerSubstruct2: @ 0x081C9180
 	push {r4, lr}
 	movs r0, #2
 	bl GetSubstructPtr
 	adds r4, r0, #0
-	bl sub_081C9FA0
+	bl DestroyMovingDotsBgTask
 	ldrb r0, [r4, #8]
 	bl RemoveWindow
-	bl sub_081C9798
-	bl sub_081CA140
+	bl FreeAndDestroyMainMenuSprites
+	bl DestroyMenuOptionGlowTask
 	movs r0, #2
 	bl FreePokenavSubstruct
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081C9180
+	thumb_func_end FreeMenuHandlerSubstruct2
 
 	thumb_func_start sub_081C91A8
 sub_081C91A8: @ 0x081C91A8
@@ -323,14 +323,14 @@ _081C92EA:
 	movs r1, #0x30
 	movs r2, #0x20
 	bl CopyPaletteIntoBufferUnfaded
-	bl sub_081C9040
+	bl GetPokenavMenuType
 	cmp r0, #3
 	beq _081C9322
-	bl sub_081C9040
+	bl GetPokenavMenuType
 	cmp r0, #4
 	bne _081C9282
 _081C9322:
-	bl sub_081C9FFC
+	bl ChangeBgDotsColorToPurple
 	b _081C9282
 	.align 2, 0
 _081C9328: .4byte sPokenavBgDotsTiles
@@ -341,19 +341,19 @@ _081C9334:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081C9408
-	bl sub_081C9E8C
-	bl sub_081C9F80
+	bl AddOptionDescriptionWindow
+	bl CreateMovingBgDotsTask
 _081C9346:
 	movs r0, #1
 	b _081C940E
 _081C934A:
-	bl sub_081C9770
+	bl LoadPokenavOptionPalettes
 	b _081C9346
 _081C9350:
 	bl sub_081C9EC0
 	bl sub_081C97D8
 	bl sub_081C9DEC
-	bl sub_081C9874
+	bl DrawCurrentMenuOptionLabels
 	b _081C9282
 _081C9362:
 	bl sub_081C9F70
@@ -379,7 +379,7 @@ _081C938C:
 	movs r0, #3
 	bl PokenavFadeScreen
 _081C9398:
-	bl sub_081C9040
+	bl GetPokenavMenuType
 	cmp r0, #3
 	beq _081C93AA
 	cmp r0, #4
@@ -398,7 +398,7 @@ _081C93BA:
 	bl IsDma3ManagerBusyWithBgCopy_
 	cmp r0, #0
 	bne _081C9408
-	bl sub_081C9040
+	bl GetPokenavMenuType
 	cmp r0, #3
 	beq _081C93D8
 	cmp r0, #4
@@ -419,11 +419,11 @@ _081C93E4:
 	movs r2, #0
 	bl ShowLeftHeaderGfx
 _081C93EE:
-	bl sub_081C99B8
+	bl StartOptionAnimations_Enter
 	bl sub_081CA0D8
 	b _081C9346
 _081C93F8:
-	bl sub_081C9AD0
+	bl AreMenuOptionSpritesMoving
 	cmp r0, #0
 	bne _081C9408
 	bl AreLeftHeaderSpritesMoving
@@ -442,8 +442,8 @@ _081C940E:
 	.align 2, 0
 	thumb_func_end sub_081C91BC
 
-	thumb_func_start sub_081C9418
-sub_081C9418: @ 0x081C9418
+	thumb_func_start LoopedTask_MoveMenuCursor
+LoopedTask_MoveMenuCursor: @ 0x081C9418
 	push {lr}
 	cmp r0, #0
 	beq _081C9424
@@ -452,14 +452,14 @@ sub_081C9418: @ 0x081C9418
 	b _081C944E
 _081C9424:
 	bl sub_081CA1E8
-	bl sub_081C9A24
+	bl StartOptionAnimations_CursorMoved
 	bl sub_081C9EC0
 	movs r0, #5
 	bl PlaySE
 	movs r0, #0
 	b _081C9450
 _081C943A:
-	bl sub_081C9AD0
+	bl AreMenuOptionSpritesMoving
 	cmp r0, #0
 	bne _081C944A
 	bl sub_081C9F70
@@ -473,10 +473,10 @@ _081C944E:
 _081C9450:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081C9418
+	thumb_func_end LoopedTask_MoveMenuCursor
 
-	thumb_func_start sub_081C9454
-sub_081C9454: @ 0x081C9454
+	thumb_func_start LoopedTask_OpenConditionMenu
+LoopedTask_OpenConditionMenu: @ 0x081C9454
 	push {lr}
 	cmp r0, #1
 	beq _081C9488
@@ -492,8 +492,8 @@ _081C9464:
 	beq _081C94C0
 	b _081C94E8
 _081C946E:
-	bl sub_081CA174
-	bl sub_081C9A88
+	bl ResetBldCnt
+	bl StartOptionAnimations_Exit
 	movs r0, #0
 	movs r1, #0
 	bl HideMainOrSubMenuLeftHeader
@@ -502,35 +502,35 @@ _081C946E:
 	movs r0, #0
 	b _081C94EA
 _081C9488:
-	bl sub_081C9AD0
+	bl AreMenuOptionSpritesMoving
 	cmp r0, #0
 	bne _081C94E0
 	bl AreLeftHeaderSpritesMoving
 	cmp r0, #0
 	bne _081C94E0
-	bl sub_081C9874
+	bl DrawCurrentMenuOptionLabels
 	movs r0, #1
 	bl LoadLeftHeaderGfxForIndex
 	movs r0, #0
 	b _081C94EA
 _081C94A6:
-	bl sub_081C99B8
+	bl StartOptionAnimations_Enter
 	movs r0, #1
 	movs r1, #0
 	movs r2, #0
 	bl ShowLeftHeaderGfx
-	bl sub_081C9FC4
+	bl CreateBgDotPurplePalTask
 	bl sub_081C9EC0
 	movs r0, #0
 	b _081C94EA
 _081C94C0:
-	bl sub_081C9AD0
+	bl AreMenuOptionSpritesMoving
 	cmp r0, #0
 	bne _081C94E0
 	bl AreLeftHeaderSpritesMoving
 	cmp r0, #0
 	bne _081C94E0
-	bl sub_081CA048
+	bl IsTaskActive_UpdateBgDotsPalette
 	cmp r0, #0
 	bne _081C94E0
 	bl sub_081C9F70
@@ -540,17 +540,17 @@ _081C94E0:
 	movs r0, #2
 	b _081C94EA
 _081C94E4:
-	bl sub_081CA184
+	bl InitMenuOptionGlow
 _081C94E8:
 	movs r0, #4
 _081C94EA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C9454
+	thumb_func_end LoopedTask_OpenConditionMenu
 
-	thumb_func_start sub_081C94F0
-sub_081C94F0: @ 0x081C94F0
+	thumb_func_start LoopedTask_ReturnToMainMenu
+LoopedTask_ReturnToMainMenu: @ 0x081C94F0
 	push {lr}
 	cmp r0, #1
 	beq _081C951E
@@ -566,43 +566,43 @@ _081C9500:
 	beq _081C9556
 	b _081C957E
 _081C950A:
-	bl sub_081CA174
-	bl sub_081C9A88
+	bl ResetBldCnt
+	bl StartOptionAnimations_Exit
 	movs r0, #1
 	movs r1, #0
 	bl HideMainOrSubMenuLeftHeader
 	movs r0, #0
 	b _081C9580
 _081C951E:
-	bl sub_081C9AD0
+	bl AreMenuOptionSpritesMoving
 	cmp r0, #0
 	bne _081C9576
 	bl AreLeftHeaderSpritesMoving
 	cmp r0, #0
 	bne _081C9576
-	bl sub_081C9874
+	bl DrawCurrentMenuOptionLabels
 	movs r0, #0
 	bl LoadLeftHeaderGfxForIndex
 	movs r0, #0
 	b _081C9580
 _081C953C:
-	bl sub_081C99B8
+	bl StartOptionAnimations_Enter
 	movs r0, #0
 	movs r1, #0
 	movs r2, #0
 	bl ShowLeftHeaderGfx
-	bl sub_081CA010
+	bl CreateBgDotLightBluePalTask
 	bl sub_081C9EC0
 	movs r0, #0
 	b _081C9580
 _081C9556:
-	bl sub_081C9AD0
+	bl AreMenuOptionSpritesMoving
 	cmp r0, #0
 	bne _081C9576
 	bl AreLeftHeaderSpritesMoving
 	cmp r0, #0
 	bne _081C9576
-	bl sub_081CA048
+	bl IsTaskActive_UpdateBgDotsPalette
 	cmp r0, #0
 	bne _081C9576
 	bl sub_081C9F70
@@ -612,16 +612,16 @@ _081C9576:
 	movs r0, #2
 	b _081C9580
 _081C957A:
-	bl sub_081CA184
+	bl InitMenuOptionGlow
 _081C957E:
 	movs r0, #4
 _081C9580:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081C94F0
+	thumb_func_end LoopedTask_ReturnToMainMenu
 
-	thumb_func_start sub_081C9584
-sub_081C9584: @ 0x081C9584
+	thumb_func_start LoopedTask_OpenConditionSearchMenu
+LoopedTask_OpenConditionSearchMenu: @ 0x081C9584
 	push {lr}
 	cmp r0, #1
 	beq _081C95B0
@@ -637,23 +637,23 @@ _081C9594:
 	beq _081C95DC
 	b _081C95FC
 _081C959E:
-	bl sub_081CA174
-	bl sub_081C9A88
+	bl ResetBldCnt
+	bl StartOptionAnimations_Exit
 	movs r0, #5
 	bl PlaySE
 	movs r0, #0
 	b _081C95FE
 _081C95B0:
-	bl sub_081C9AD0
+	bl AreMenuOptionSpritesMoving
 	cmp r0, #0
 	bne _081C95F4
 	movs r0, #7
 	bl LoadLeftHeaderGfxForIndex
-	bl sub_081C9874
+	bl DrawCurrentMenuOptionLabels
 	movs r0, #0
 	b _081C95FE
 _081C95C6:
-	bl sub_081C99B8
+	bl StartOptionAnimations_Enter
 	movs r0, #7
 	movs r1, #0
 	movs r2, #0
@@ -662,30 +662,30 @@ _081C95C6:
 	movs r0, #0
 	b _081C95FE
 _081C95DC:
-	bl sub_081C9AD0
+	bl AreMenuOptionSpritesMoving
 	cmp r0, #0
 	bne _081C95F4
 	bl AreLeftHeaderSpritesMoving
 	cmp r0, #0
 	bne _081C95F4
-	bl sub_081CA048
+	bl IsTaskActive_UpdateBgDotsPalette
 	cmp r0, #0
 	beq _081C95F8
 _081C95F4:
 	movs r0, #2
 	b _081C95FE
 _081C95F8:
-	bl sub_081CA184
+	bl InitMenuOptionGlow
 _081C95FC:
 	movs r0, #4
 _081C95FE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C9584
+	thumb_func_end LoopedTask_OpenConditionSearchMenu
 
-	thumb_func_start sub_081C9604
-sub_081C9604: @ 0x081C9604
+	thumb_func_start LoopedTask_ReturnToConditionMenu
+LoopedTask_ReturnToConditionMenu: @ 0x081C9604
 	push {lr}
 	cmp r0, #1
 	beq _081C9632
@@ -701,49 +701,49 @@ _081C9614:
 	beq _081C9656
 	b _081C966E
 _081C961E:
-	bl sub_081CA174
-	bl sub_081C9A88
+	bl ResetBldCnt
+	bl StartOptionAnimations_Exit
 	movs r0, #7
 	movs r1, #0
 	bl HideMainOrSubMenuLeftHeader
 	movs r0, #0
 	b _081C9670
 _081C9632:
-	bl sub_081C9AD0
+	bl AreMenuOptionSpritesMoving
 	cmp r0, #0
 	bne _081C9666
 	bl AreLeftHeaderSpritesMoving
 	cmp r0, #0
 	bne _081C9666
-	bl sub_081C9874
+	bl DrawCurrentMenuOptionLabels
 	movs r0, #0
 	b _081C9670
 _081C964A:
-	bl sub_081C99B8
+	bl StartOptionAnimations_Enter
 	bl sub_081C9EC0
 	movs r0, #0
 	b _081C9670
 _081C9656:
-	bl sub_081C9AD0
+	bl AreMenuOptionSpritesMoving
 	cmp r0, #0
 	bne _081C9666
-	bl sub_081CA048
+	bl IsTaskActive_UpdateBgDotsPalette
 	cmp r0, #0
 	beq _081C966A
 _081C9666:
 	movs r0, #2
 	b _081C9670
 _081C966A:
-	bl sub_081CA184
+	bl InitMenuOptionGlow
 _081C966E:
 	movs r0, #4
 _081C9670:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081C9604
+	thumb_func_end LoopedTask_ReturnToConditionMenu
 
-	thumb_func_start sub_081C9674
-sub_081C9674: @ 0x081C9674
+	thumb_func_start LoopedTask_SelectRibbonsNoWinners
+LoopedTask_SelectRibbonsNoWinners: @ 0x081C9674
 	push {lr}
 	cmp r0, #0
 	beq _081C9680
@@ -769,10 +769,10 @@ _081C969E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C9674
+	thumb_func_end LoopedTask_SelectRibbonsNoWinners
 
-	thumb_func_start sub_081C96A4
-sub_081C96A4: @ 0x081C96A4
+	thumb_func_start LoopedTask_ReShowDescription
+LoopedTask_ReShowDescription: @ 0x081C96A4
 	push {lr}
 	cmp r0, #0
 	beq _081C96B0
@@ -798,7 +798,7 @@ _081C96CE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C96A4
+	thumb_func_end LoopedTask_ReShowDescription
 
 	thumb_func_start sub_081C96D4
 sub_081C96D4: @ 0x081C96D4
@@ -828,9 +828,9 @@ _081C96FE:
 	cmp r0, #0
 	bne _081C9764
 	bl sub_081C7040
-	bl sub_081CA174
-	bl sub_081C9A88
-	bl sub_081C9040
+	bl ResetBldCnt
+	bl StartOptionAnimations_Exit
+	bl GetPokenavMenuType
 	cmp r0, #3
 	beq _081C9726
 	cmp r0, #4
@@ -853,7 +853,7 @@ _081C9738:
 	movs r0, #0
 	b _081C976A
 _081C9742:
-	bl sub_081C9AD0
+	bl AreMenuOptionSpritesMoving
 	cmp r0, #0
 	bne _081C9764
 	bl AreLeftHeaderSpritesMoving
@@ -878,8 +878,8 @@ _081C976A:
 	.align 2, 0
 	thumb_func_end sub_081C96D4
 
-	thumb_func_start sub_081C9770
-sub_081C9770: @ 0x081C9770
+	thumb_func_start LoadPokenavOptionPalettes
+LoadPokenavOptionPalettes: @ 0x081C9770
 	push {r4, r5, lr}
 	movs r5, #0
 	ldr r4, _081C9790
@@ -898,10 +898,10 @@ _081C9776:
 	.align 2, 0
 _081C9790: .4byte gPokenavUnk2Data_085F272C
 _081C9794: .4byte gPokenavUnk2Data_085F273C
-	thumb_func_end sub_081C9770
+	thumb_func_end LoadPokenavOptionPalettes
 
-	thumb_func_start sub_081C9798
-sub_081C9798: @ 0x081C9798
+	thumb_func_start FreeAndDestroyMainMenuSprites
+FreeAndDestroyMainMenuSprites: @ 0x081C9798
 	push {lr}
 	movs r0, #3
 	bl FreeSpriteTilesByTag
@@ -919,12 +919,12 @@ sub_081C9798: @ 0x081C9798
 	bl FreeSpritePaletteByTag
 	movs r0, #3
 	bl FreeSpritePaletteByTag
-	bl sub_081C9840
-	bl sub_081C9E44
+	bl DestroyMenuOptionSprites
+	bl DestroyRematchBlueLightSprite
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C9798
+	thumb_func_end FreeAndDestroyMainMenuSprites
 
 	thumb_func_start sub_081C97D8
 sub_081C97D8: @ 0x081C97D8
@@ -980,8 +980,8 @@ _081C9838: .4byte gPokenavUnk2Data_085F28B4
 _081C983C: .4byte 0x020205AC
 	thumb_func_end sub_081C97D8
 
-	thumb_func_start sub_081C9840
-sub_081C9840: @ 0x081C9840
+	thumb_func_start DestroyMenuOptionSprites
+DestroyMenuOptionSprites: @ 0x081C9840
 	push {r4, r5, r6, r7, lr}
 	movs r0, #2
 	bl GetSubstructPtr
@@ -1007,12 +1007,12 @@ _081C9856:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081C9840
+	thumb_func_end DestroyMenuOptionSprites
 
-	thumb_func_start sub_081C9874
-sub_081C9874: @ 0x081C9874
+	thumb_func_start DrawCurrentMenuOptionLabels
+DrawCurrentMenuOptionLabels: @ 0x081C9874
 	push {lr}
-	bl sub_081C9040
+	bl GetPokenavMenuType
 	lsls r2, r0, #3
 	subs r2, r2, r0
 	lsls r2, r2, #2
@@ -1022,15 +1022,15 @@ sub_081C9874: @ 0x081C9874
 	adds r2, r2, r1
 	ldrh r1, [r2]
 	ldrh r2, [r2, #2]
-	bl sub_081C9898
+	bl DrawOptionLabelGfx
 	pop {r0}
 	bx r0
 	.align 2, 0
 _081C9894: .4byte gPokenavUnk2Data_085F27AC
-	thumb_func_end sub_081C9874
+	thumb_func_end DrawCurrentMenuOptionLabels
 
-	thumb_func_start sub_081C9898
-sub_081C9898: @ 0x081C9898
+	thumb_func_start DrawOptionLabelGfx
+DrawOptionLabelGfx: @ 0x081C9898
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1176,17 +1176,17 @@ _081C9998:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C9898
+	thumb_func_end DrawOptionLabelGfx
 
-	thumb_func_start sub_081C99B8
-sub_081C99B8: @ 0x081C99B8
+	thumb_func_start StartOptionAnimations_Enter
+StartOptionAnimations_Enter: @ 0x081C99B8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
 	movs r0, #2
 	bl GetSubstructPtr
 	adds r6, r0, #0
-	bl sub_081C9050
+	bl GetPokenavCursorPos
 	mov r8, r0
 	movs r7, #0
 	movs r5, #0
@@ -1214,15 +1214,15 @@ _081C99F2:
 	movs r1, #0x80
 	lsls r1, r1, #1
 	movs r3, #0xc
-	bl sub_081C9B08
+	bl StartOptionSlide
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_081C9BF4
+	bl SetOptionInvisibility
 	b _081C9A10
 _081C9A08:
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_081C9BF4
+	bl SetOptionInvisibility
 _081C9A10:
 	adds r4, #0x10
 	adds r5, #1
@@ -1234,15 +1234,15 @@ _081C9A10:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C99B8
+	thumb_func_end StartOptionAnimations_Enter
 
-	thumb_func_start sub_081C9A24
-sub_081C9A24: @ 0x081C9A24
+	thumb_func_start StartOptionAnimations_CursorMoved
+StartOptionAnimations_CursorMoved: @ 0x081C9A24
 	push {r4, r5, lr}
 	movs r0, #2
 	bl GetSubstructPtr
 	adds r4, r0, #0
-	bl sub_081C9050
+	bl GetPokenavCursorPos
 	adds r3, r0, #0
 	movs r2, #0
 	movs r5, #0
@@ -1275,22 +1275,22 @@ _081C9A5E:
 	movs r1, #0x82
 	movs r2, #0x8c
 	movs r3, #4
-	bl sub_081C9B08
+	bl StartOptionSlide
 	lsls r0, r5, #4
 	adds r0, #0x2c
 	adds r0, r4, r0
 	movs r1, #0x8c
 	movs r2, #0x82
 	movs r3, #4
-	bl sub_081C9B08
+	bl StartOptionSlide
 	strb r5, [r4, #0xb]
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081C9A24
+	thumb_func_end StartOptionAnimations_CursorMoved
 
-	thumb_func_start sub_081C9A88
-sub_081C9A88: @ 0x081C9A88
+	thumb_func_start StartOptionAnimations_Exit
+StartOptionAnimations_Exit: @ 0x081C9A88
 	push {r4, r5, r6, lr}
 	movs r0, #2
 	bl GetSubstructPtr
@@ -1314,7 +1314,7 @@ _081C9A98:
 	movs r2, #0x80
 	lsls r2, r2, #1
 	movs r3, #8
-	bl sub_081C9B08
+	bl StartOptionSlide
 	b _081C9AC2
 _081C9ABC:
 	adds r0, r4, #0
@@ -1327,10 +1327,10 @@ _081C9AC2:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081C9A88
+	thumb_func_end StartOptionAnimations_Exit
 
-	thumb_func_start sub_081C9AD0
-sub_081C9AD0: @ 0x081C9AD0
+	thumb_func_start AreMenuOptionSpritesMoving
+AreMenuOptionSpritesMoving: @ 0x081C9AD0
 	push {r4, lr}
 	movs r0, #2
 	bl GetSubstructPtr
@@ -1361,10 +1361,10 @@ _081C9B02:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081C9AD0
+	thumb_func_end AreMenuOptionSpritesMoving
 
-	thumb_func_start sub_081C9B08
-sub_081C9B08: @ 0x081C9B08
+	thumb_func_start StartOptionSlide
+StartOptionSlide: @ 0x081C9B08
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1408,7 +1408,7 @@ _081C9B2C:
 	bx r0
 	.align 2, 0
 _081C9B5C: .4byte 0x081C9C21
-	thumb_func_end sub_081C9B08
+	thumb_func_end StartOptionSlide
 
 	thumb_func_start sub_081C9B60
 sub_081C9B60: @ 0x081C9B60
@@ -1482,8 +1482,8 @@ _081C9BEC: .4byte 0x081C9D2D
 _081C9BF0: .4byte 0x03005B60
 	thumb_func_end sub_081C9B60
 
-	thumb_func_start sub_081C9BF4
-sub_081C9BF4: @ 0x081C9BF4
+	thumb_func_start SetOptionInvisibility
+SetOptionInvisibility: @ 0x081C9BF4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #1
@@ -1507,10 +1507,10 @@ _081C9C04:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C9BF4
+	thumb_func_end SetOptionInvisibility
 
-	thumb_func_start sub_081C9C20
-sub_081C9C20: @ 0x081C9C20
+	thumb_func_start SpriteCB_OptionSlide
+SpriteCB_OptionSlide: @ 0x081C9C20
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x2e]
@@ -1540,10 +1540,10 @@ _081C9C4E:
 	bx r0
 	.align 2, 0
 _081C9C54: .4byte 0x08007141
-	thumb_func_end sub_081C9C20
+	thumb_func_end SpriteCB_OptionSlide
 
-	thumb_func_start sub_081C9C58
-sub_081C9C58: @ 0x081C9C58
+	thumb_func_start SpriteCB_OptionZoom
+SpriteCB_OptionZoom: @ 0x081C9C58
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x2e]
@@ -1657,7 +1657,7 @@ _081C9D24:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C9C58
+	thumb_func_end SpriteCB_OptionZoom
 
 	thumb_func_start sub_081C9D2C
 sub_081C9D2C: @ 0x081C9D2C
@@ -1803,8 +1803,8 @@ _081C9E3C:
 	.align 2, 0
 	thumb_func_end sub_081C9DEC
 
-	thumb_func_start sub_081C9E44
-sub_081C9E44: @ 0x081C9E44
+	thumb_func_start DestroyRematchBlueLightSprite
+DestroyRematchBlueLightSprite: @ 0x081C9E44
 	push {lr}
 	movs r0, #2
 	bl GetSubstructPtr
@@ -1813,10 +1813,10 @@ sub_081C9E44: @ 0x081C9E44
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C9E44
+	thumb_func_end DestroyRematchBlueLightSprite
 
-	thumb_func_start sub_081C9E58
-sub_081C9E58: @ 0x081C9E58
+	thumb_func_start SpriteCB_BlinkingBlueLight
+SpriteCB_BlinkingBlueLight: @ 0x081C9E58
 	push {lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x2e]
@@ -1844,10 +1844,10 @@ _081C9E86:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C9E58
+	thumb_func_end SpriteCB_BlinkingBlueLight
 
-	thumb_func_start sub_081C9E8C
-sub_081C9E8C: @ 0x081C9E8C
+	thumb_func_start AddOptionDescriptionWindow
+AddOptionDescriptionWindow: @ 0x081C9E8C
 	push {r4, lr}
 	movs r0, #2
 	bl GetSubstructPtr
@@ -1869,7 +1869,7 @@ sub_081C9E8C: @ 0x081C9E8C
 	bx r0
 	.align 2, 0
 _081C9EBC: .4byte gPokenavUnk2Data_085F2834
-	thumb_func_end sub_081C9E8C
+	thumb_func_end AddOptionDescriptionWindow
 
 	thumb_func_start sub_081C9EC0
 sub_081C9EC0: @ 0x081C9EC0
@@ -1878,7 +1878,7 @@ sub_081C9EC0: @ 0x081C9EC0
 	movs r0, #2
 	bl GetSubstructPtr
 	adds r5, r0, #0
-	bl sub_081C9060
+	bl GetCurrentMenuItemId
 	ldr r1, _081C9F14
 	lsls r0, r0, #2
 	adds r0, r0, r1
@@ -1966,8 +1966,8 @@ sub_081C9F70: @ 0x081C9F70
 	.align 2, 0
 	thumb_func_end sub_081C9F70
 
-	thumb_func_start sub_081C9F80
-sub_081C9F80: @ 0x081C9F80
+	thumb_func_start CreateMovingBgDotsTask
+CreateMovingBgDotsTask: @ 0x081C9F80
 	push {r4, lr}
 	movs r0, #2
 	bl GetSubstructPtr
@@ -1981,10 +1981,10 @@ sub_081C9F80: @ 0x081C9F80
 	bx r0
 	.align 2, 0
 _081C9F9C: .4byte 0x081C9FB5
-	thumb_func_end sub_081C9F80
+	thumb_func_end CreateMovingBgDotsTask
 
-	thumb_func_start sub_081C9FA0
-sub_081C9FA0: @ 0x081C9FA0
+	thumb_func_start DestroyMovingDotsBgTask
+DestroyMovingDotsBgTask: @ 0x081C9FA0
 	push {lr}
 	movs r0, #2
 	bl GetSubstructPtr
@@ -1993,10 +1993,10 @@ sub_081C9FA0: @ 0x081C9FA0
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C9FA0
+	thumb_func_end DestroyMovingDotsBgTask
 
-	thumb_func_start sub_081C9FB4
-sub_081C9FB4: @ 0x081C9FB4
+	thumb_func_start Task_MoveBgDots
+Task_MoveBgDots: @ 0x081C9FB4
 	push {lr}
 	movs r0, #3
 	movs r1, #0x80
@@ -2004,10 +2004,10 @@ sub_081C9FB4: @ 0x081C9FB4
 	bl ChangeBgX
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081C9FB4
+	thumb_func_end Task_MoveBgDots
 
-	thumb_func_start sub_081C9FC4
-sub_081C9FC4: @ 0x081C9FC4
+	thumb_func_start CreateBgDotPurplePalTask
+CreateBgDotPurplePalTask: @ 0x081C9FC4
 	push {r4, r5, lr}
 	ldr r0, _081C9FF4
 	movs r1, #3
@@ -2031,10 +2031,10 @@ sub_081C9FC4: @ 0x081C9FC4
 	.align 2, 0
 _081C9FF4: .4byte 0x081CA05D
 _081C9FF8: .4byte gPokenavUnk2Data_085F163E
-	thumb_func_end sub_081C9FC4
+	thumb_func_end CreateBgDotPurplePalTask
 
-	thumb_func_start sub_081C9FFC
-sub_081C9FFC: @ 0x081C9FFC
+	thumb_func_start ChangeBgDotsColorToPurple
+ChangeBgDotsColorToPurple: @ 0x081C9FFC
 	push {lr}
 	ldr r0, _081CA00C
 	movs r1, #0x31
@@ -2044,10 +2044,10 @@ sub_081C9FFC: @ 0x081C9FFC
 	bx r0
 	.align 2, 0
 _081CA00C: .4byte gPokenavUnk2Data_085F164A
-	thumb_func_end sub_081C9FFC
+	thumb_func_end ChangeBgDotsColorToPurple
 
-	thumb_func_start sub_081CA010
-sub_081CA010: @ 0x081CA010
+	thumb_func_start CreateBgDotLightBluePalTask
+CreateBgDotLightBluePalTask: @ 0x081CA010
 	push {r4, r5, lr}
 	ldr r0, _081CA040
 	movs r1, #3
@@ -2071,10 +2071,10 @@ sub_081CA010: @ 0x081CA010
 	.align 2, 0
 _081CA040: .4byte 0x081CA05D
 _081CA044: .4byte gPokenavUnk2Data_085F164A
-	thumb_func_end sub_081CA010
+	thumb_func_end CreateBgDotLightBluePalTask
 
-	thumb_func_start sub_081CA048
-sub_081CA048: @ 0x081CA048
+	thumb_func_start IsTaskActive_UpdateBgDotsPalette
+IsTaskActive_UpdateBgDotsPalette: @ 0x081CA048
 	push {lr}
 	ldr r0, _081CA058
 	bl FuncIsActiveTask
@@ -2084,7 +2084,7 @@ sub_081CA048: @ 0x081CA048
 	bx r1
 	.align 2, 0
 _081CA058: .4byte 0x081CA05D
-	thumb_func_end sub_081CA048
+	thumb_func_end IsTaskActive_UpdateBgDotsPalette
 
 	thumb_func_start sub_081CA05C
 sub_081CA05C: @ 0x081CA05C
@@ -2136,8 +2136,8 @@ _081CA0B4:
 _081CA0BC: .4byte 0x03005B68
 	thumb_func_end sub_081CA05C
 
-	thumb_func_start sub_081CA0C0
-sub_081CA0C0: @ 0x081CA0C0
+	thumb_func_start VBlankCB_PokenavMainMenu
+VBlankCB_PokenavMainMenu: @ 0x081CA0C0
 	push {lr}
 	bl TransferPlttBuffer
 	bl LoadOam
@@ -2146,7 +2146,7 @@ sub_081CA0C0: @ 0x081CA0C0
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081CA0C0
+	thumb_func_end VBlankCB_PokenavMainMenu
 
 	thumb_func_start sub_081CA0D8
 sub_081CA0D8: @ 0x081CA0D8
@@ -2190,8 +2190,8 @@ _081CA138: .4byte 0x081CA0C1
 _081CA13C: .4byte 0x081CA199
 	thumb_func_end sub_081CA0D8
 
-	thumb_func_start sub_081CA140
-sub_081CA140: @ 0x081CA140
+	thumb_func_start DestroyMenuOptionGlowTask
+DestroyMenuOptionGlowTask: @ 0x081CA140
 	push {lr}
 	movs r0, #0x50
 	movs r1, #0
@@ -2211,10 +2211,10 @@ sub_081CA140: @ 0x081CA140
 	bx r0
 	.align 2, 0
 _081CA170: .4byte 0x081CA199
-	thumb_func_end sub_081CA140
+	thumb_func_end DestroyMenuOptionGlowTask
 
-	thumb_func_start sub_081CA174
-sub_081CA174: @ 0x081CA174
+	thumb_func_start ResetBldCnt
+ResetBldCnt: @ 0x081CA174
 	push {lr}
 	movs r0, #0x50
 	movs r1, #0
@@ -2222,10 +2222,10 @@ sub_081CA174: @ 0x081CA174
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081CA174
+	thumb_func_end ResetBldCnt
 
-	thumb_func_start sub_081CA184
-sub_081CA184: @ 0x081CA184
+	thumb_func_start InitMenuOptionGlow
+InitMenuOptionGlow: @ 0x081CA184
 	push {lr}
 	bl sub_081CA1E8
 	movs r0, #0x50
@@ -2234,7 +2234,7 @@ sub_081CA184: @ 0x081CA184
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081CA184
+	thumb_func_end InitMenuOptionGlow
 
 	thumb_func_start sub_081CA198
 sub_081CA198: @ 0x081CA198
@@ -2286,9 +2286,9 @@ sub_081CA1E8: @ 0x081CA1E8
 	mov r5, r8
 	push {r5, r6}
 	sub sp, #8
-	bl sub_081C9040
+	bl GetPokenavMenuType
 	adds r4, r0, #0
-	bl sub_081C9050
+	bl GetPokenavCursorPos
 	ldr r2, _081CA274
 	lsls r1, r4, #3
 	subs r1, r1, r4
@@ -2355,7 +2355,7 @@ _081CA284: .4byte 0x01000010
 	thumb_func_start sub_081CA288
 sub_081CA288: @ 0x081CA288
 	push {lr}
-	bl sub_081CA174
+	bl ResetBldCnt
 	pop {r0}
 	bx r0
 	.align 2, 0

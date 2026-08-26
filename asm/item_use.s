@@ -2086,8 +2086,8 @@ _080FE86C: .4byte 0x085C961D
 _080FE870: .4byte 0x080FE875
 	thumb_func_end task08_0809AD8C
 
-	thumb_func_start sub_080FE874
-sub_080FE874: @ 0x080FE874
+	thumb_func_start UseTMHMYesNo
+UseTMHMYesNo: @ 0x080FE874
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2098,7 +2098,7 @@ sub_080FE874: @ 0x080FE874
 	bx r0
 	.align 2, 0
 _080FE888: .4byte gItemUseYesNoCallbacks
-	thumb_func_end sub_080FE874
+	thumb_func_end UseTMHMYesNo
 
 	thumb_func_start sub_080FE88C
 sub_080FE88C: @ 0x080FE88C

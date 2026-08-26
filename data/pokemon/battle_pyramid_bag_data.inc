@@ -107,48 +107,48 @@ gBattlePyramidBagData_085EF824: @ 0x085EF824
 	@ analyzed canonical ROM range 0x085EF824-0x085EF83B
 sSpriteTemplate_085EF824: @ 0x085EF824
 	rodata_sprite_template 0x1024, 0x1024, 0x085EF7C8, 0x085EF7D8, 0, 0x085EF814, SpriteCallbackDummy
-	.4byte sub_081C8A44
-	.4byte sub_081C8BC8
-	.4byte sub_081C90D0
-	.4byte sub_081C913C
+	.4byte PokenavCallback_Init_MainMenuCursorOnMap
+	.4byte GetMenuHandlerCallback
+	.4byte OpenPokenavMenuInitial
+	.4byte CreateMenuHandlerLoopedTask
 	.4byte sub_081C916C
-	.4byte sub_081C8BDC
-	.4byte sub_081C9180
-	.4byte sub_081C8A44
-	.4byte sub_081C8BC8
-	.4byte sub_081C90EC
-	.4byte sub_081C913C
+	.4byte FreeMenuHandlerSubstruct1
+	.4byte FreeMenuHandlerSubstruct2
+	.4byte PokenavCallback_Init_MainMenuCursorOnMap
+	.4byte GetMenuHandlerCallback
+	.4byte OpenPokenavMenuNotInitial
+	.4byte CreateMenuHandlerLoopedTask
 	.4byte sub_081C916C
-	.4byte sub_081C8BDC
-	.4byte sub_081C9180
-	.4byte sub_081C8AE4
-	.4byte sub_081C8BC8
-	.4byte sub_081C90EC
-	.4byte sub_081C913C
+	.4byte FreeMenuHandlerSubstruct1
+	.4byte FreeMenuHandlerSubstruct2
+	.4byte PokenavCallback_Init_ConditionMenu
+	.4byte GetMenuHandlerCallback
+	.4byte OpenPokenavMenuNotInitial
+	.4byte CreateMenuHandlerLoopedTask
 	.4byte sub_081C916C
-	.4byte sub_081C8BDC
-	.4byte sub_081C9180
-	.4byte sub_081C8B14
-	.4byte sub_081C8BC8
-	.4byte sub_081C90EC
-	.4byte sub_081C913C
+	.4byte FreeMenuHandlerSubstruct1
+	.4byte FreeMenuHandlerSubstruct2
+	.4byte PokenavCallback_Init_ConditionSearchMenu
+	.4byte GetMenuHandlerCallback
+	.4byte OpenPokenavMenuNotInitial
+	.4byte CreateMenuHandlerLoopedTask
 	.4byte sub_081C916C
-	.4byte sub_081C8BDC
-	.4byte sub_081C9180
-	.4byte sub_081C8A78
-	.4byte sub_081C8BC8
-	.4byte sub_081C90EC
-	.4byte sub_081C913C
+	.4byte FreeMenuHandlerSubstruct1
+	.4byte FreeMenuHandlerSubstruct2
+	.4byte PokenavCallback_Init_MainMenuCursorOnMatchCall
+	.4byte GetMenuHandlerCallback
+	.4byte OpenPokenavMenuNotInitial
+	.4byte CreateMenuHandlerLoopedTask
 	.4byte sub_081C916C
-	.4byte sub_081C8BDC
-	.4byte sub_081C9180
-	.4byte sub_081C8AB0
-	.4byte sub_081C8BC8
-	.4byte sub_081C90EC
-	.4byte sub_081C913C
+	.4byte FreeMenuHandlerSubstruct1
+	.4byte FreeMenuHandlerSubstruct2
+	.4byte PokenavCallback_Init_MainMenuCursorOnRibbons
+	.4byte GetMenuHandlerCallback
+	.4byte OpenPokenavMenuNotInitial
+	.4byte CreateMenuHandlerLoopedTask
 	.4byte sub_081C916C
-	.4byte sub_081C8BDC
-	.4byte sub_081C9180
+	.4byte FreeMenuHandlerSubstruct1
+	.4byte FreeMenuHandlerSubstruct2
 	.4byte sub_081CBC28
 	.4byte sub_081CBCA8
 	.4byte sub_081CBD48
@@ -184,13 +184,13 @@ sSpriteTemplate_085EF824: @ 0x085EF824
 	.4byte sub_081CEB04
 	.4byte sub_081CE724
 	.4byte sub_081CEB2C
-	.4byte sub_081CA294
-	.4byte sub_081CA2D0
-	.4byte sub_081CAA04
-	.4byte sub_081CAA40
+	.4byte PokenavCallback_Init_MatchCall
+	.4byte GetMatchCallCallback
+	.4byte OpenMatchCall
+	.4byte CreateMatchCallLoopedTask
 	.4byte sub_081CAA70
-	.4byte sub_081CA2E4
-	.4byte sub_081CAA84
+	.4byte FreeMatchCallSubstruct1
+	.4byte FreeMatchCallSubstruct2
 	.4byte sub_081CF090
 	.4byte sub_081CF108
 	.4byte sub_081CF4A4
@@ -199,12 +199,12 @@ sSpriteTemplate_085EF824: @ 0x085EF824
 	.4byte sub_081CF11C
 	.4byte sub_081CF56C
 	.4byte sub_081CFB00
-	.4byte sub_081CFB50
-	.4byte sub_081D0028
-	.4byte sub_081D0060
+	.4byte GetRibbonsSummaryMenuCallback
+	.4byte OpenRibbonsSummaryMenu
+	.4byte CreateRibbonsSummaryLoopedTask
 	.4byte sub_081D0090
-	.4byte sub_081CFB68
-	.4byte sub_081D00A4
+	.4byte FreeRibbonsSummaryScreen1
+	.4byte FreeRibbonsSummaryScreen2
 	.4byte sub_081CF0D8
 	.4byte sub_081CF108
 	.4byte sub_081CF4DC

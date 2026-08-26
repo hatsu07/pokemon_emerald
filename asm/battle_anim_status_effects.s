@@ -238,8 +238,8 @@ _080A9706:
 	bx r0
 	thumb_func_end sub_080A967C
 
-	thumb_func_start sub_080A970C
-sub_080A970C: @ 0x080A970C
+	thumb_func_start AnimFlashingCircleImpact
+AnimFlashingCircleImpact: @ 0x080A970C
 	push {lr}
 	adds r2, r0, #0
 	ldrh r1, [r2, #0x3a]
@@ -267,10 +267,10 @@ _080A9738:
 _080A973C:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080A970C
+	thumb_func_end AnimFlashingCircleImpact
 
-	thumb_func_start sub_080A9740
-sub_080A9740: @ 0x080A9740
+	thumb_func_start AnimFlashingCircleImpact_Step
+AnimFlashingCircleImpact_Step: @ 0x080A9740
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -333,7 +333,7 @@ _080A97B4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080A9740
+	thumb_func_end AnimFlashingCircleImpact_Step
 
 	thumb_func_start sub_080A97BC
 sub_080A97BC: @ 0x080A97BC

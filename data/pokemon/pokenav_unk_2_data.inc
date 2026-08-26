@@ -1,11 +1,11 @@
-	@ pret/pokeemerald-jp direct xref for 0x085F163E: pokenav_unk_2.s: sub_081C9FC4
+	@ pret/pokeemerald-jp direct xref for 0x085F163E: pokenav_unk_2.s: CreateBgDotPurplePalTask
 	.globl gPokenavUnk2Data_085F163E
 gPokenavUnk2Data_085F163E: @ 0x085F163E
 	@ analyzed canonical ROM range 0x085F163E-0x085F1649
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xC bytes=12
 	.byte 0xFF, 0x7F, 0xFB, 0x7B, 0x18, 0x67, 0x5E, 0x02, 0x1E, 0x1B, 0xBF, 0x33
-	@ pret/pokeemerald-jp direct xref for 0x085F164A: pokenav_unk_2.s: sub_081C9FFC, sub_081CA010
+	@ pret/pokeemerald-jp direct xref for 0x085F164A: pokenav_unk_2.s: ChangeBgDotsColorToPurple, CreateBgDotLightBluePalTask
 	.globl gPokenavUnk2Data_085F164A
 gPokenavUnk2Data_085F164A: @ 0x085F164A
 	@ analyzed canonical ROM range 0x085F164A-0x085F165B
@@ -100,24 +100,24 @@ gPokenavUnk2Data_085F26FC: @ 0x085F26FC
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x10F5, 0x0000, 0x217A, 0x0000, 0x31FF, 0x0000
 	.4byte NULL
-	.4byte sub_081C9418
-	.4byte sub_081C9454
-	.4byte sub_081C94F0
-	.4byte sub_081C9584
-	.4byte sub_081C9604
-	.4byte sub_081C9674
-	.4byte sub_081C96A4
+	.4byte LoopedTask_MoveMenuCursor
+	.4byte LoopedTask_OpenConditionMenu
+	.4byte LoopedTask_ReturnToMainMenu
+	.4byte LoopedTask_OpenConditionSearchMenu
+	.4byte LoopedTask_ReturnToConditionMenu
+	.4byte LoopedTask_SelectRibbonsNoWinners
+	.4byte LoopedTask_ReShowDescription
 	.4byte sub_081C96D4
-	@ pret/pokeemerald-jp direct xref for 0x085F272C: pokenav_unk_2.s: sub_081C9770
+	@ pret/pokeemerald-jp direct xref for 0x085F272C: pokenav_unk_2.s: LoadPokenavOptionPalettes
 	.globl gPokenavUnk2Data_085F272C
 gPokenavUnk2Data_085F272C: @ 0x085F272C
 	@ analyzed canonical ROM range 0x085F272C-0x085F273B
 	@ structured u16 table (semantic role inferred only to scalar width)
-	@ struct CompressedSpriteSheet[2]; sub_081C9770 loads both entries.
+	@ struct CompressedSpriteSheet[2]; LoadPokenavOptionPalettes loads both entries.
 	@ ANALYSIS: SEMANTIC_COMPRESSED_SPRITE_SHEET_TABLE addr=0x085F272C size=0x10 count=2
 	compressed_sprite_sheet gLz77Asset_085F1C90, 0x3400, 0x0003
 	compressed_sprite_sheet gLz77Asset_085F268C, 0x100, 0x0001
-	@ pret/pokeemerald-jp direct xref for 0x085F273C: pokenav_unk_2.s: sub_081C9770
+	@ pret/pokeemerald-jp direct xref for 0x085F273C: pokenav_unk_2.s: LoadPokenavOptionPalettes
 	.globl gPokenavUnk2Data_085F273C
 gPokenavUnk2Data_085F273C: @ 0x085F273C
 	@ analyzed canonical ROM range 0x085F273C-0x085F27A7
@@ -137,7 +137,7 @@ gPokenavUnk2Data_085F27A8: @ 0x085F27A8
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x2A, 0x00, 0x14, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F27AC: pokenav_unk_2.s: sub_081C9874
+	@ pret/pokeemerald-jp direct xref for 0x085F27AC: pokenav_unk_2.s: DrawCurrentMenuOptionLabels
 	.globl gPokenavUnk2Data_085F27AC
 gPokenavUnk2Data_085F27AC: @ 0x085F27AC
 	@ analyzed canonical ROM range 0x085F27AC-0x085F2833
@@ -177,7 +177,7 @@ gPokenavUnk2Data_085F27AC: @ 0x085F27AC
 	.4byte gPokenavUnk2Data_085F273C + 0x60 @ +0x7C
 	.4byte gPokenavUnk2Data_085F273C + 0x64 @ +0x80
 	.4byte gPokenavUnk2Data_085F273C + 0x68 @ +0x84
-	@ pret/pokeemerald-jp direct xref for 0x085F2834: pokenav_unk_2.s: sub_081C9E8C
+	@ pret/pokeemerald-jp direct xref for 0x085F2834: pokenav_unk_2.s: AddOptionDescriptionWindow
 	.globl gPokenavUnk2Data_085F2834
 gPokenavUnk2Data_085F2834: @ 0x085F2834
 	@ analyzed canonical ROM range 0x085F2834-0x085F283B

@@ -413,8 +413,8 @@ _080A14DC: .4byte 0x04000100
 _080A14E0: .4byte 0x02037C84
 	thumb_func_end BeginNormalPaletteFade
 
-	thumb_func_start unref_sub_80A1C1C
-unref_sub_80A1C1C: @ 0x080A14E4
+	thumb_func_start BeginPlttFade
+BeginPlttFade: @ 0x080A14E4
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -449,7 +449,7 @@ unref_sub_80A1C1C: @ 0x080A14E4
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end unref_sub_80A1C1C
+	thumb_func_end BeginPlttFade
 
 	thumb_func_start unref_sub_80A1C64
 unref_sub_80A1C64: @ 0x080A152C

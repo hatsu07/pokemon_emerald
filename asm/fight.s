@@ -815,8 +815,8 @@ _0810DCC4: .4byte 0x020380BE
 _0810DCC8: .4byte 0x0810DCCD
 	thumb_func_end AnimBrickBreakWall
 
-	thumb_func_start sub_0810DCCC
-sub_0810DCCC: @ 0x0810DCCC
+	thumb_func_start AnimBrickBreakWall_Step
+AnimBrickBreakWall_Step: @ 0x0810DCCC
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2e
@@ -882,7 +882,7 @@ _0810DD3C:
 	bx r0
 	.align 2, 0
 _0810DD40: .4byte 0x0000FFFE
-	thumb_func_end sub_0810DCCC
+	thumb_func_end AnimBrickBreakWall_Step
 
 	thumb_func_start AnimBrickBreakWallShard
 AnimBrickBreakWallShard: @ 0x0810DD44
@@ -1002,8 +1002,8 @@ _0810DE22:
 _0810DE28: .4byte 0x0810DE2D
 	thumb_func_end AnimBrickBreakWallShard
 
-	thumb_func_start sub_0810DE2C
-sub_0810DE2C: @ 0x0810DE2C
+	thumb_func_start AnimBrickBreakWallShard_Step
+AnimBrickBreakWallShard_Step: @ 0x0810DE2C
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x3a]
@@ -1026,7 +1026,7 @@ sub_0810DE2C: @ 0x0810DE2C
 _0810DE54:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0810DE2C
+	thumb_func_end AnimBrickBreakWallShard_Step
 
 	thumb_func_start AnimSuperpowerOrb
 AnimSuperpowerOrb: @ 0x0810DE58
@@ -1103,8 +1103,8 @@ _0810DEF0: .4byte 0x020380D6
 _0810DEF4: .4byte 0x0810DEF9
 	thumb_func_end AnimSuperpowerOrb
 
-	thumb_func_start sub_0810DEF8
-sub_0810DEF8: @ 0x0810DEF8
+	thumb_func_start AnimSuperpowerOrb_Step
+AnimSuperpowerOrb_Step: @ 0x0810DEF8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -1153,7 +1153,7 @@ _0810DF54:
 	.align 2, 0
 _0810DF5C: .4byte 0x080A6015
 _0810DF60: .4byte 0x080A6861
-	thumb_func_end sub_0810DEF8
+	thumb_func_end AnimSuperpowerOrb_Step
 
 	thumb_func_start AnimSuperpowerRock
 AnimSuperpowerRock: @ 0x0810DF64
@@ -1293,8 +1293,8 @@ _0810E078: .4byte 0x020380D7
 _0810E07C: .4byte 0x0810E081
 	thumb_func_end sub_0810DFC0
 
-	thumb_func_start sub_0810E080
-sub_0810E080: @ 0x0810E080
+	thumb_func_start AnimSuperpowerRock_Step2
+AnimSuperpowerRock_Step2: @ 0x0810E080
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x2e]
@@ -1330,7 +1330,7 @@ _0810E0BA:
 _0810E0C0:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0810E080
+	thumb_func_end AnimSuperpowerRock_Step2
 
 	thumb_func_start AnimSuperpowerFireball
 AnimSuperpowerFireball: @ 0x0810E0C4
@@ -1445,8 +1445,8 @@ _0810E1A8: .4byte 0x080A34C5
 _0810E1AC: .4byte 0x080A6861
 	thumb_func_end AnimSuperpowerFireball
 
-	thumb_func_start sub_0810E1B0
-sub_0810E1B0: @ 0x0810E1B0
+	thumb_func_start AnimArmThrustHit_Step
+AnimArmThrustHit_Step: @ 0x0810E1B0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x2e
@@ -1465,7 +1465,7 @@ _0810E1C6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0810E1B0
+	thumb_func_end AnimArmThrustHit_Step
 
 	thumb_func_start AnimArmThrustHit
 AnimArmThrustHit: @ 0x0810E1D4

@@ -25,8 +25,8 @@ AnimEllipticalGust: @ 0x0810E6C0
 _0810E6E4: .4byte 0x0810E6E9
 	thumb_func_end AnimEllipticalGust
 
-	thumb_func_start sub_0810E6E8
-sub_0810E6E8: @ 0x0810E6E8
+	thumb_func_start AnimEllipticalGust_Step
+AnimEllipticalGust_Step: @ 0x0810E6E8
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x30
@@ -57,7 +57,7 @@ _0810E722:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0810E6E8
+	thumb_func_end AnimEllipticalGust_Step
 
 	thumb_func_start sub_0810E728
 sub_0810E728: @ 0x0810E728
@@ -224,8 +224,8 @@ _0810E870: .4byte 0x080A6085
 _0810E874: .4byte 0x0810E879
 	thumb_func_end AnimGustToTarget
 
-	thumb_func_start sub_0810E878
-sub_0810E878: @ 0x0810E878
+	thumb_func_start AnimGustToTarget_Step
+AnimGustToTarget_Step: @ 0x0810E878
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimTranslateLinear
@@ -239,7 +239,7 @@ _0810E88C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0810E878
+	thumb_func_end AnimGustToTarget_Step
 
 	thumb_func_start AnimAirWaveCrescent
 AnimAirWaveCrescent: @ 0x0810E894
@@ -393,8 +393,8 @@ _0810E9CC: .4byte 0x0810E9D5
 _0810E9D0: .4byte 0x020205AC
 	thumb_func_end AnimFlyBallUp
 
-	thumb_func_start sub_0810E9D4
-sub_0810E9D4: @ 0x0810E9D4
+	thumb_func_start AnimFlyBallUp_Step
+AnimFlyBallUp_Step: @ 0x0810E9D4
 	push {lr}
 	adds r2, r0, #0
 	ldrh r1, [r2, #0x2e]
@@ -431,7 +431,7 @@ _0810EA12:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0810E9D4
+	thumb_func_end AnimFlyBallUp_Step
 
 	thumb_func_start AnimFlyBallAttack
 AnimFlyBallAttack: @ 0x0810EA18
@@ -1692,8 +1692,8 @@ _0810F388: .4byte 0x00000CCC
 _0810F38C: .4byte 0x0810F391
 	thumb_func_end AnimWhirlwindLine
 
-	thumb_func_start sub_0810F390
-sub_0810F390: @ 0x0810F390
+	thumb_func_start AnimWhirlwindLine_Step
+AnimWhirlwindLine_Step: @ 0x0810F390
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x30]
@@ -1730,7 +1730,7 @@ _0810F3D2:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0810F390
+	thumb_func_end AnimWhirlwindLine_Step
 
 	thumb_func_start sub_0810F3D8
 sub_0810F3D8: @ 0x0810F3D8
@@ -1983,8 +1983,8 @@ _0810F5B8: .4byte 0x0810F5C1
 _0810F5BC: .4byte 0x020205AC
 	thumb_func_end AnimDiveBall
 
-	thumb_func_start sub_0810F5C0
-sub_0810F5C0: @ 0x0810F5C0
+	thumb_func_start AnimDiveBall_Step1
+AnimDiveBall_Step1: @ 0x0810F5C0
 	push {lr}
 	adds r2, r0, #0
 	ldrh r1, [r2, #0x2e]
@@ -2036,10 +2036,10 @@ _0810F618:
 	bx r0
 	.align 2, 0
 _0810F61C: .4byte 0x0810F621
-	thumb_func_end sub_0810F5C0
+	thumb_func_end AnimDiveBall_Step1
 
-	thumb_func_start sub_0810F620
-sub_0810F620: @ 0x0810F620
+	thumb_func_start AnimDiveBall_Step2
+AnimDiveBall_Step2: @ 0x0810F620
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x32]
@@ -2075,7 +2075,7 @@ _0810F65E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0810F620
+	thumb_func_end AnimDiveBall_Step2
 
 	thumb_func_start AnimDiveWaterSplash
 AnimDiveWaterSplash: @ 0x0810F664
@@ -2286,8 +2286,8 @@ _0810F7F0: .4byte 0x020380D7
 _0810F7F4: .4byte 0x0810F7F9
 	thumb_func_end AnimSprayWaterDroplet
 
-	thumb_func_start sub_0810F7F8
-sub_0810F7F8: @ 0x0810F7F8
+	thumb_func_start AnimSprayWaterDroplet_Step
+AnimSprayWaterDroplet_Step: @ 0x0810F7F8
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x32
@@ -2337,7 +2337,7 @@ _0810F84E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0810F7F8
+	thumb_func_end AnimSprayWaterDroplet_Step
 
 	thumb_func_start AnimUnusedFlashingLight
 AnimUnusedFlashingLight: @ 0x0810F854
@@ -2352,8 +2352,8 @@ AnimUnusedFlashingLight: @ 0x0810F854
 _0810F864: .4byte 0x0810F869
 	thumb_func_end AnimUnusedFlashingLight
 
-	thumb_func_start sub_0810F868
-sub_0810F868: @ 0x0810F868
+	thumb_func_start AnimUnusedFlashingLight_Step
+AnimUnusedFlashingLight_Step: @ 0x0810F868
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #0x2e
@@ -2410,7 +2410,7 @@ _0810F8CE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0810F868
+	thumb_func_end AnimUnusedFlashingLight_Step
 
 	thumb_func_start AnimSkyAttackBird
 AnimSkyAttackBird: @ 0x0810F8D4
@@ -2502,8 +2502,8 @@ _0810F988: .4byte 0x020380D6
 _0810F98C: .4byte 0x0810F991
 	thumb_func_end AnimSkyAttackBird
 
-	thumb_func_start sub_0810F990
-sub_0810F990: @ 0x0810F990
+	thumb_func_start AnimSkyAttackBird_Step
+AnimSkyAttackBird_Step: @ 0x0810F990
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x3a]
@@ -2539,7 +2539,7 @@ _0810F9CA:
 _0810F9D0:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0810F990
+	thumb_func_end AnimSkyAttackBird_Step
 
 	thumb_func_start unref_sub_810F184
 unref_sub_810F184: @ 0x0810F9D4

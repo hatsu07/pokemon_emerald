@@ -78,7 +78,7 @@ WaitForPokenavShutdownFade: @ 0x081C6EF8
 	.align 2, 0
 _081C6F0C: .4byte 0x02037C74
 _081C6F10:
-	bl sub_081C9180
+	bl FreeMenuHandlerSubstruct2
 	bl CleanupPokenavMainMenuResources
 	bl FreeAllWindowBuffers
 	movs r0, #0
@@ -184,8 +184,8 @@ _081C6FEC:
 	bx r1
 	thumb_func_end LoopedTask_InitPokenavMenu
 
-	thumb_func_start sub_081C6FF4
-sub_081C6FF4: @ 0x081C6FF4
+	thumb_func_start SetActiveMenuLoopTasks
+SetActiveMenuLoopTasks: @ 0x081C6FF4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -199,10 +199,10 @@ sub_081C6FF4: @ 0x081C6FF4
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C6FF4
+	thumb_func_end SetActiveMenuLoopTasks
 
-	thumb_func_start sub_081C7010
-sub_081C7010: @ 0x081C7010
+	thumb_func_start RunMainMenuLoopedTask
+RunMainMenuLoopedTask: @ 0x081C7010
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -215,7 +215,7 @@ sub_081C7010: @ 0x081C7010
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081C7010
+	thumb_func_end RunMainMenuLoopedTask
 
 	thumb_func_start sub_081C702C
 sub_081C702C: @ 0x081C702C

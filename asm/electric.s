@@ -98,8 +98,8 @@ _0810AAA0: .4byte 0x020380BE
 _0810AAA4: .4byte 0x0810AAA9
 	thumb_func_end sub_0810AA64
 
-	thumb_func_start sub_0810AAA8
-sub_0810AAA8: @ 0x0810AAA8
+	thumb_func_start AnimUnusedSpinningFist_Step
+AnimUnusedSpinningFist_Step: @ 0x0810AAA8
 	push {lr}
 	adds r2, r0, #0
 	adds r0, #0x3f
@@ -114,7 +114,7 @@ _0810AABE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0810AAA8
+	thumb_func_end AnimUnusedSpinningFist_Step
 
 	thumb_func_start sub_0810AAC4
 sub_0810AAC4: @ 0x0810AAC4
@@ -428,8 +428,8 @@ _0810AD3C: .4byte 0xFFFFFC00
 _0810AD40: .4byte 0x0810AD45
 	thumb_func_end sub_0810ACBC
 
-	thumb_func_start sub_0810AD44
-sub_0810AD44: @ 0x0810AD44
+	thumb_func_start AnimZapCannonSpark_Step
+AnimZapCannonSpark_Step: @ 0x0810AD44
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimTranslateLinear
@@ -487,10 +487,10 @@ _0810ADB4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0810AD44
+	thumb_func_end AnimZapCannonSpark_Step
 
-	thumb_func_start sub_0810ADBC
-sub_0810ADBC: @ 0x0810ADBC
+	thumb_func_start AnimThunderboltOrb_Step
+AnimThunderboltOrb_Step: @ 0x0810ADBC
 	push {lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x38]
@@ -532,7 +532,7 @@ _0810AE06:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0810ADBC
+	thumb_func_end AnimThunderboltOrb_Step
 
 	thumb_func_start sub_0810AE0C
 sub_0810AE0C: @ 0x0810AE0C
@@ -683,8 +683,8 @@ _0810AF34: .4byte 0xFFFFFC00
 _0810AF38: .4byte 0x0810AF3D
 	thumb_func_end sub_0810AE78
 
-	thumb_func_start sub_0810AF3C
-sub_0810AF3C: @ 0x0810AF3C
+	thumb_func_start AnimSparkElectricityFlashing_Step
+AnimSparkElectricityFlashing_Step: @ 0x0810AF3C
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x3c
@@ -739,7 +739,7 @@ _0810AFA4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0810AF3C
+	thumb_func_end AnimSparkElectricityFlashing_Step
 
 	thumb_func_start sub_0810AFAC
 sub_0810AFAC: @ 0x0810AFAC
@@ -1058,8 +1058,8 @@ _0810B224: .4byte 0xFFFFFC00
 _0810B228: .4byte 0x03005B60
 	thumb_func_end sub_0810B084
 
-	thumb_func_start sub_0810B22C
-sub_0810B22C: @ 0x0810B22C
+	thumb_func_start AnimElectricBoltSegment
+AnimElectricBoltSegment: @ 0x0810B22C
 	push {lr}
 	adds r3, r0, #0
 	movs r1, #0x2e
@@ -1102,7 +1102,7 @@ _0810B276:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0810B22C
+	thumb_func_end AnimElectricBoltSegment
 
 	thumb_func_start sub_0810B27C
 sub_0810B27C: @ 0x0810B27C
@@ -1167,8 +1167,8 @@ _0810B2F8: .4byte 0x0203809E
 _0810B2FC: .4byte 0x0810B301
 	thumb_func_end sub_0810B27C
 
-	thumb_func_start sub_0810B300
-sub_0810B300: @ 0x0810B300
+	thumb_func_start AnimThunderWave_Step
+AnimThunderWave_Step: @ 0x0810B300
 	push {lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x2e]
@@ -1208,7 +1208,7 @@ _0810B334:
 _0810B348:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0810B300
+	thumb_func_end AnimThunderWave_Step
 
 	thumb_func_start sub_0810B34C
 sub_0810B34C: @ 0x0810B34C
@@ -1435,8 +1435,8 @@ _0810B504:
 _0810B50C: .4byte 0x03005B60
 	thumb_func_end sub_0810B4DC
 
-	thumb_func_start sub_0810B510
-sub_0810B510: @ 0x0810B510
+	thumb_func_start AnimElectricChargingParticles
+AnimElectricChargingParticles: @ 0x0810B510
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #1
@@ -1448,7 +1448,7 @@ sub_0810B510: @ 0x0810B510
 	bx r0
 	.align 2, 0
 _0810B524: .4byte 0x0810B4DD
-	thumb_func_end sub_0810B510
+	thumb_func_end AnimElectricChargingParticles
 
 	thumb_func_start AnimGrowingChargeOrb
 AnimGrowingChargeOrb: @ 0x0810B528

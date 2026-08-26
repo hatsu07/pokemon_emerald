@@ -612,7 +612,7 @@ MenuHelpers_ShouldWaitForLinkRecv: @ 0x081221F8
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	beq _0812220E
-	bl sub_0800AFD8
+	bl IsLinkRecvQueueAtOverworldMax
 	cmp r0, #1
 	bne _08122212
 _0812220E:

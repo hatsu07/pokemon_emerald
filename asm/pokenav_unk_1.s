@@ -29,8 +29,8 @@ _081C8A36:
 _081C8A40: .4byte 0x0000089B
 	thumb_func_end GetPokenavMainMenuType
 
-	thumb_func_start sub_081C8A44
-sub_081C8A44: @ 0x081C8A44
+	thumb_func_start PokenavCallback_Init_MainMenuCursorOnMap
+PokenavCallback_Init_MainMenuCursorOnMap: @ 0x081C8A44
 	push {r4, lr}
 	movs r0, #1
 	movs r1, #0x10
@@ -47,7 +47,7 @@ sub_081C8A44: @ 0x081C8A44
 	strh r1, [r4, #4]
 	strh r1, [r4, #6]
 	adds r0, r4, #0
-	bl sub_081C8B48
+	bl SetMenuInputHandler
 	movs r0, #1
 	b _081C8A72
 _081C8A70:
@@ -56,10 +56,10 @@ _081C8A72:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081C8A44
+	thumb_func_end PokenavCallback_Init_MainMenuCursorOnMap
 
-	thumb_func_start sub_081C8A78
-sub_081C8A78: @ 0x081C8A78
+	thumb_func_start PokenavCallback_Init_MainMenuCursorOnMatchCall
+PokenavCallback_Init_MainMenuCursorOnMatchCall: @ 0x081C8A78
 	push {r4, lr}
 	movs r0, #1
 	movs r1, #0x10
@@ -77,7 +77,7 @@ sub_081C8A78: @ 0x081C8A78
 	strh r0, [r4, #4]
 	strh r1, [r4, #6]
 	adds r0, r4, #0
-	bl sub_081C8B48
+	bl SetMenuInputHandler
 	movs r0, #1
 	b _081C8AA8
 _081C8AA6:
@@ -87,10 +87,10 @@ _081C8AA8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C8A78
+	thumb_func_end PokenavCallback_Init_MainMenuCursorOnMatchCall
 
-	thumb_func_start sub_081C8AB0
-sub_081C8AB0: @ 0x081C8AB0
+	thumb_func_start PokenavCallback_Init_MainMenuCursorOnRibbons
+PokenavCallback_Init_MainMenuCursorOnRibbons: @ 0x081C8AB0
 	push {r4, lr}
 	movs r0, #1
 	movs r1, #0x10
@@ -106,7 +106,7 @@ sub_081C8AB0: @ 0x081C8AB0
 	strh r0, [r4, #2]
 	strh r0, [r4, #4]
 	adds r0, r4, #0
-	bl sub_081C8B48
+	bl SetMenuInputHandler
 	movs r0, #1
 	b _081C8ADC
 _081C8ADA:
@@ -116,10 +116,10 @@ _081C8ADC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C8AB0
+	thumb_func_end PokenavCallback_Init_MainMenuCursorOnRibbons
 
-	thumb_func_start sub_081C8AE4
-sub_081C8AE4: @ 0x081C8AE4
+	thumb_func_start PokenavCallback_Init_ConditionMenu
+PokenavCallback_Init_ConditionMenu: @ 0x081C8AE4
 	push {lr}
 	movs r0, #1
 	movs r1, #0x10
@@ -135,7 +135,7 @@ sub_081C8AE4: @ 0x081C8AE4
 	strh r1, [r2, #4]
 	strh r0, [r2, #6]
 	adds r0, r2, #0
-	bl sub_081C8B48
+	bl SetMenuInputHandler
 	movs r0, #1
 	b _081C8B0E
 _081C8B0C:
@@ -144,10 +144,10 @@ _081C8B0E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C8AE4
+	thumb_func_end PokenavCallback_Init_ConditionMenu
 
-	thumb_func_start sub_081C8B14
-sub_081C8B14: @ 0x081C8B14
+	thumb_func_start PokenavCallback_Init_ConditionSearchMenu
+PokenavCallback_Init_ConditionSearchMenu: @ 0x081C8B14
 	push {r4, r5, lr}
 	movs r0, #1
 	movs r1, #0x10
@@ -164,7 +164,7 @@ sub_081C8B14: @ 0x081C8B14
 	strh r0, [r5, #4]
 	strh r4, [r5, #6]
 	adds r0, r5, #0
-	bl sub_081C8B48
+	bl SetMenuInputHandler
 	movs r0, #1
 	b _081C8B42
 _081C8B40:
@@ -173,10 +173,10 @@ _081C8B42:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081C8B14
+	thumb_func_end PokenavCallback_Init_ConditionSearchMenu
 
-	thumb_func_start sub_081C8B48
-sub_081C8B48: @ 0x081C8B48
+	thumb_func_start SetMenuInputHandler
+SetMenuInputHandler: @ 0x081C8B48
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4]
@@ -199,7 +199,7 @@ _081C8B74:
 	movs r0, #0
 	bl SetPokenavMode
 _081C8B7A:
-	bl sub_081C8B98
+	bl GetMainMenuInputHandler
 	b _081C8B8A
 _081C8B80:
 	ldr r0, _081C8B84
@@ -216,10 +216,10 @@ _081C8B8C:
 	bx r0
 	.align 2, 0
 _081C8B94: .4byte 0x081C8EA9
-	thumb_func_end sub_081C8B48
+	thumb_func_end SetMenuInputHandler
 
-	thumb_func_start sub_081C8B98
-sub_081C8B98: @ 0x081C8B98
+	thumb_func_start GetMainMenuInputHandler
+GetMainMenuInputHandler: @ 0x081C8B98
 	push {lr}
 	bl GetPokenavMode
 	cmp r0, #1
@@ -245,10 +245,10 @@ _081C8BBE:
 	bx r1
 	.align 2, 0
 _081C8BC4: .4byte 0x081C8D35
-	thumb_func_end sub_081C8B98
+	thumb_func_end GetMainMenuInputHandler
 
-	thumb_func_start sub_081C8BC8
-sub_081C8BC8: @ 0x081C8BC8
+	thumb_func_start GetMenuHandlerCallback
+GetMenuHandlerCallback: @ 0x081C8BC8
 	push {lr}
 	movs r0, #1
 	bl GetSubstructPtr
@@ -257,16 +257,16 @@ sub_081C8BC8: @ 0x081C8BC8
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C8BC8
+	thumb_func_end GetMenuHandlerCallback
 
-	thumb_func_start sub_081C8BDC
-sub_081C8BDC: @ 0x081C8BDC
+	thumb_func_start FreeMenuHandlerSubstruct1
+FreeMenuHandlerSubstruct1: @ 0x081C8BDC
 	push {lr}
 	movs r0, #1
 	bl FreePokenavSubstruct
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081C8BDC
+	thumb_func_end FreeMenuHandlerSubstruct1
 
 	thumb_func_start sub_081C8BE8
 sub_081C8BE8: @ 0x081C8BE8
@@ -514,7 +514,7 @@ sub_081C8DAC: @ 0x081C8DAC
 	bl sub_081C8FC0
 	cmp r0, #0
 	beq _081C8DC2
-	bl sub_081C8B98
+	bl GetMainMenuInputHandler
 	str r0, [r4, #0xc]
 	movs r0, #1
 	b _081C8DE0
@@ -530,7 +530,7 @@ _081C8DC2:
 	.align 2, 0
 _081C8DD4: .4byte 0x03002360
 _081C8DD8:
-	bl sub_081C8B98
+	bl GetMainMenuInputHandler
 	str r0, [r4, #0xc]
 	movs r0, #7
 _081C8DE0:
@@ -629,7 +629,7 @@ _081C8E90:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r4, #0
-	bl sub_081C8F6C
+	bl ReturnToMainMenu
 	movs r0, #3
 	b _081C8EA2
 _081C8EA0:
@@ -706,7 +706,7 @@ _081C8F2C:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r4, #0
-	bl sub_081C8FA4
+	bl ReturnToConditionMenu
 	movs r0, #5
 	b _081C8F3E
 _081C8F3C:
@@ -720,7 +720,7 @@ _081C8F3E:
 	thumb_func_start sub_081C8F44
 sub_081C8F44: @ 0x081C8F44
 	push {lr}
-	bl sub_081C8F6C
+	bl ReturnToMainMenu
 	movs r0, #3
 	pop {r1}
 	bx r1
@@ -729,7 +729,7 @@ sub_081C8F44: @ 0x081C8F44
 	thumb_func_start sub_081C8F50
 sub_081C8F50: @ 0x081C8F50
 	push {lr}
-	bl sub_081C8FA4
+	bl ReturnToConditionMenu
 	movs r0, #5
 	pop {r1}
 	bx r1
@@ -751,8 +751,8 @@ sub_081C8F68: @ 0x081C8F68
 	bx lr
 	thumb_func_end sub_081C8F68
 
-	thumb_func_start sub_081C8F6C
-sub_081C8F6C: @ 0x081C8F6C
+	thumb_func_start ReturnToMainMenu
+ReturnToMainMenu: @ 0x081C8F6C
 	push {r4, lr}
 	adds r4, r0, #0
 	bl GetPokenavMainMenuType
@@ -778,10 +778,10 @@ sub_081C8F6C: @ 0x081C8F6C
 	.align 2, 0
 _081C8F9C: .4byte gPokenavUnk1Data_085F161D
 _081C8FA0: .4byte 0x081C8BE9
-	thumb_func_end sub_081C8F6C
+	thumb_func_end ReturnToMainMenu
 
-	thumb_func_start sub_081C8FA4
-sub_081C8FA4: @ 0x081C8FA4
+	thumb_func_start ReturnToConditionMenu
+ReturnToConditionMenu: @ 0x081C8FA4
 	movs r1, #3
 	strh r1, [r0]
 	movs r1, #1
@@ -795,7 +795,7 @@ sub_081C8FA4: @ 0x081C8FA4
 	.align 2, 0
 _081C8FB8: .4byte gPokenavUnk1Data_085F161D
 _081C8FBC: .4byte 0x081C8DE9
-	thumb_func_end sub_081C8FA4
+	thumb_func_end ReturnToConditionMenu
 
 	thumb_func_start sub_081C8FC0
 sub_081C8FC0: @ 0x081C8FC0
@@ -866,8 +866,8 @@ _081C903A:
 	bx r1
 	thumb_func_end sub_081C8FC0
 
-	thumb_func_start sub_081C9040
-sub_081C9040: @ 0x081C9040
+	thumb_func_start GetPokenavMenuType
+GetPokenavMenuType: @ 0x081C9040
 	push {lr}
 	movs r0, #1
 	bl GetSubstructPtr
@@ -875,10 +875,10 @@ sub_081C9040: @ 0x081C9040
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C9040
+	thumb_func_end GetPokenavMenuType
 
-	thumb_func_start sub_081C9050
-sub_081C9050: @ 0x081C9050
+	thumb_func_start GetPokenavCursorPos
+GetPokenavCursorPos: @ 0x081C9050
 	push {lr}
 	movs r0, #1
 	bl GetSubstructPtr
@@ -886,10 +886,10 @@ sub_081C9050: @ 0x081C9050
 	ldrsh r0, [r0, r1]
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081C9050
+	thumb_func_end GetPokenavCursorPos
 
-	thumb_func_start sub_081C9060
-sub_081C9060: @ 0x081C9060
+	thumb_func_start GetCurrentMenuItemId
+GetCurrentMenuItemId: @ 0x081C9060
 	push {lr}
 	movs r0, #1
 	bl GetSubstructPtr
@@ -897,7 +897,7 @@ sub_081C9060: @ 0x081C9060
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C9060
+	thumb_func_end GetCurrentMenuItemId
 
 	thumb_func_start sub_081C9070
 sub_081C9070: @ 0x081C9070

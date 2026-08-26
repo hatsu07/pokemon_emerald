@@ -692,7 +692,7 @@ _081C4C7E:
 	ldrb r1, [r0]
 	movs r0, #1
 	eors r0, r1
-	bl sub_081C67B8
+	bl FreeItemIconSpriteByAltId
 	movs r0, #2
 	rsbs r0, r0, #0
 	cmp r4, r0
@@ -4046,8 +4046,8 @@ _081C67B0: .4byte 0x00001025
 _081C67B4: .4byte 0x020205AC
 	thumb_func_end ShowItemImage
 
-	thumb_func_start sub_081C67B8
-sub_081C67B8: @ 0x081C67B8
+	thumb_func_start FreeItemIconSpriteByAltId
+FreeItemIconSpriteByAltId: @ 0x081C67B8
 	push {lr}
 	lsls r0, r0, #0x18
 	movs r1, #0x80
@@ -4057,7 +4057,7 @@ sub_081C67B8: @ 0x081C67B8
 	bl FreeItemIconSprite
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081C67B8
+	thumb_func_end FreeItemIconSpriteByAltId
 
 	thumb_func_start sub_081C67CC
 sub_081C67CC: @ 0x081C67CC

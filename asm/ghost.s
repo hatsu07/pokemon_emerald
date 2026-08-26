@@ -55,7 +55,7 @@ _08111EC0: .4byte 0x08111EC5
 sub_08111EC4: @ 0x08111EC4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08111FB4
+	bl UpdateConfuseRayBallBlend
 	adds r0, r4, #0
 	bl AnimTranslateLinear
 	lsls r0, r0, #0x18
@@ -110,8 +110,8 @@ _08111F2E:
 _08111F34: .4byte 0x020380E0
 	thumb_func_end sub_08111EC4
 
-	thumb_func_start sub_08111F38
-sub_08111F38: @ 0x08111F38
+	thumb_func_start AnimConfuseRayBallBounce_Step2
+AnimConfuseRayBallBounce_Step2: @ 0x08111F38
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -168,15 +168,15 @@ _08111F8A:
 _08111FA4: .4byte 0x080A60BD
 _08111FA8:
 	adds r0, r4, #0
-	bl sub_08111FB4
+	bl UpdateConfuseRayBallBlend
 _08111FAE:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08111F38
+	thumb_func_end AnimConfuseRayBallBounce_Step2
 
-	thumb_func_start sub_08111FB4
-sub_08111FB4: @ 0x08111FB4
+	thumb_func_start UpdateConfuseRayBallBlend
+UpdateConfuseRayBallBlend: @ 0x08111FB4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r2, [r4, #0x3a]
@@ -253,7 +253,7 @@ _0811203E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08111FB4
+	thumb_func_end UpdateConfuseRayBallBlend
 
 	thumb_func_start AnimConfuseRayBallSpiral
 AnimConfuseRayBallSpiral: @ 0x08112044
@@ -272,8 +272,8 @@ AnimConfuseRayBallSpiral: @ 0x08112044
 _08112060: .4byte 0x08112065
 	thumb_func_end AnimConfuseRayBallSpiral
 
-	thumb_func_start sub_08112064
-sub_08112064: @ 0x08112064
+	thumb_func_start AnimConfuseRayBallSpiral_Step
+AnimConfuseRayBallSpiral_Step: @ 0x08112064
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -334,7 +334,7 @@ _081120D4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08112064
+	thumb_func_end AnimConfuseRayBallSpiral_Step
 
 	thumb_func_start sub_081120DC
 sub_081120DC: @ 0x081120DC
@@ -741,8 +741,8 @@ AnimLick: @ 0x081123EC
 _08112400: .4byte 0x08112405
 	thumb_func_end AnimLick
 
-	thumb_func_start sub_08112404
-sub_08112404: @ 0x08112404
+	thumb_func_start AnimLick_Step
+AnimLick_Step: @ 0x08112404
 	push {r4, r5, r6, lr}
 	adds r3, r0, #0
 	movs r5, #0
@@ -828,7 +828,7 @@ _0811249A:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08112404
+	thumb_func_end AnimLick_Step
 
 	thumb_func_start sub_081124A0
 sub_081124A0: @ 0x081124A0
@@ -1738,8 +1738,8 @@ _08112BCC: .4byte 0x020380BE
 _08112BD0: .4byte 0x08112BD5
 	thumb_func_end AnimDestinyBondWhiteShadow
 
-	thumb_func_start sub_08112BD4
-sub_08112BD4: @ 0x08112BD4
+	thumb_func_start AnimDestinyBondWhiteShadow_Step
+AnimDestinyBondWhiteShadow_Step: @ 0x08112BD4
 	push {r4, lr}
 	adds r2, r0, #0
 	ldrh r3, [r2, #0x36]
@@ -1773,7 +1773,7 @@ _08112C0C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08112BD4
+	thumb_func_end AnimDestinyBondWhiteShadow_Step
 
 	thumb_func_start sub_08112C14
 sub_08112C14: @ 0x08112C14
@@ -2576,8 +2576,8 @@ _08113294: .4byte 0x0000FFE8
 _08113298: .4byte 0x0811329D
 	thumb_func_end AnimCurseNail
 
-	thumb_func_start sub_0811329C
-sub_0811329C: @ 0x0811329C
+	thumb_func_start AnimCurseNail_Step1
+AnimCurseNail_Step1: @ 0x0811329C
 	push {r4, lr}
 	adds r3, r0, #0
 	ldrh r1, [r3, #0x2e]
@@ -2642,10 +2642,10 @@ _08113314:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0811329C
+	thumb_func_end AnimCurseNail_Step1
 
-	thumb_func_start sub_0811331C
-sub_0811331C: @ 0x0811331C
+	thumb_func_start AnimCurseNail_Step2
+AnimCurseNail_Step2: @ 0x0811331C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x2e
@@ -2706,7 +2706,7 @@ _0811338A:
 	bx r0
 	.align 2, 0
 _08113390: .4byte 0x08113395
-	thumb_func_end sub_0811331C
+	thumb_func_end AnimCurseNail_Step2
 
 	thumb_func_start sub_08113394
 sub_08113394: @ 0x08113394
@@ -2841,8 +2841,8 @@ _08113490:
 _08113498: .4byte 0x0811349D
 	thumb_func_end AnimGhostStatusSprite
 
-	thumb_func_start sub_0811349C
-sub_0811349C: @ 0x0811349C
+	thumb_func_start AnimGhostStatusSprite_Step
+AnimGhostStatusSprite_Step: @ 0x0811349C
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x50
@@ -2856,7 +2856,7 @@ sub_0811349C: @ 0x0811349C
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0811349C
+	thumb_func_end AnimGhostStatusSprite_Step
 
 	thumb_func_start sub_081134BC
 sub_081134BC: @ 0x081134BC

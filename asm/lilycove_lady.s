@@ -1875,8 +1875,8 @@ _0818E4BC: .4byte 0x03005AEC
 _0818E4C0: .4byte 0x00003B58
 	thumb_func_end sub_0818E4A4
 
-	thumb_func_start sub_0818E4C4
-sub_0818E4C4: @ 0x0818E4C4
+	thumb_func_start BufferContestName
+BufferContestName: @ 0x0818E4C4
 	push {lr}
 	lsls r1, r1, #0x18
 	ldr r2, _0818E4D8
@@ -1888,7 +1888,7 @@ sub_0818E4C4: @ 0x0818E4C4
 	bx r0
 	.align 2, 0
 _0818E4D8: .4byte gContestLadyCategoryTextPointers
-	thumb_func_end sub_0818E4C4
+	thumb_func_end BufferContestName
 
 	thumb_func_start sub_0818E4DC
 sub_0818E4DC: @ 0x0818E4DC

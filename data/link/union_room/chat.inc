@@ -142,7 +142,7 @@ gUnionRoomChat_Background_Tilemap:
 	.4byte MAIN_RGB_WHITE
 	@ ANALYSIS: ZERO_PADDING size=0x18
 	.space 0x18, 0
-	@ pret/pokeemerald-jp direct xref for 0x082C56D4: union_room_chat.s: sub_080203C0
+	@ pret/pokeemerald-jp direct xref for 0x082C56D4: union_room_chat.s: LoadChatMessagesWindow
 	.globl gUnionRoomChatData_082C56D4
 gUnionRoomChatData_082C56D4: @ 0x082C56D4
 	@ analyzed canonical ROM range 0x082C56D4-0x082C56F3
@@ -175,25 +175,25 @@ gUnionRoomChatData_082C5704: @ 0x082C5704
 	.4byte GROWTH_FAST
 	.4byte sub_0801F540
 	.4byte TYPE_ROCK
-	.4byte sub_0801F578
+	.4byte Display_SwitchPages
 	.4byte TYPE_FIGHT
 	.4byte sub_0801F5E4
 	.4byte TYPE_BUG
 	.4byte sub_0801F5F0
 	.4byte TYPE_GHOST
-	.4byte sub_0801F63C
+	.4byte Display_DestroyYesNoDialog
 	.4byte TYPE_STEEL
-	.4byte sub_0801F680
+	.4byte Display_UpdateMessageBuffer
 	.4byte ABILITY_STATIC
 	.4byte sub_0801F6EC
 	.4byte TYPE_FIRE
 	.4byte sub_0801F794
 	.4byte TYPE_WATER
-	.4byte sub_0801F83C
+	.4byte Display_ReturnToKeyboard
 	.4byte TYPE_GRASS
 	.4byte sub_0801F878
 	.4byte TYPE_FLYING
-	.4byte sub_0801F954
+	.4byte Display_AnimateKeyboardCursor
 	.4byte TYPE_ELECTRIC
 	.4byte sub_0801F980
 	.4byte PSR_IRQ_MODE
@@ -265,7 +265,7 @@ gUnionRoomChatData_082C5858: @ 0x082C5858
 	@ ANALYSIS: SOURCE_RANGE addr=0x082C5884 size=0x6
 	.4byte 0 @ MenuAction callback union
 	.2byte 0x3313
-	@ pret/pokeemerald-jp direct xref for 0x082C588A: union_room_chat.s: sub_080206C4
+	@ pret/pokeemerald-jp direct xref for 0x082C588A: union_room_chat.s: SetRegisteredTextPalette
 	.globl gUnionRoomChatData_082C588A
 gUnionRoomChatData_082C588A: @ 0x082C588A
 	@ analyzed canonical ROM range 0x082C588A-0x082C5D4B
@@ -352,7 +352,7 @@ gUnionRoomChatData_082C5DB4: @ 0x082C5DB4
 gUnionRoomChatData_082C5DD4: @ 0x082C5DD4
 	@ analyzed canonical ROM range 0x082C5DD4-0x082C5DEB
 sSpriteTemplate_082C5DD4: @ 0x082C5DD4
-	rodata_sprite_template 0x0002, 0x0000, 0x082C5DCC, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_080207D4
+	rodata_sprite_template 0x0002, 0x0000, 0x082C5DCC, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_TextEntryCursor
 	@ pret/pokeemerald-jp direct xref for 0x082C5DEC: union_room_chat.s: sub_08020780
 	.globl gUnionRoomChatData_082C5DEC
 gUnionRoomChatData_082C5DEC: @ 0x082C5DEC
@@ -370,7 +370,7 @@ gUnionRoomChatData_082C5DEC: @ 0x082C5DEC
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082C5DFC size=0x4 source=v54_multi_pointer
 	.4byte gDummySpriteAffineAnimTable
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082C5E00 size=0x4 source=v54_multi_pointer
-	.4byte sub_0802080C
+	.4byte SpriteCB_TextEntryArrow
 	@ ANALYSIS: UNION_ROOM_CHAT_RBUTTON_OAM_ANIMS size=0x40 addr=0x082C5E04 layout=oamIcon,oamLabel,4xAnimCmd,animTable
 	@ ANALYSIS: SOURCE_RANGE addr=0x082C5E04 size=0x40
 	@ ANALYSIS: OAM_DATA size=0x8 addr=0x082C5E04 role=RButtonIcon

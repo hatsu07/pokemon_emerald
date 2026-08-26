@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x0890EEDC: librfu.s: sub_08295510
+	@ pret/pokeemerald-jp direct xref for 0x0890EEDC: librfu.s: Sio32IDIntr
 	.globl gLibrfuData_0890EEDC
 gLibrfuData_0890EEDC: @ 0x0890EEDC
 	@ analyzed canonical ROM range 0x0890EEDC-0x0890EEF3

@@ -270,8 +270,8 @@ _0829550A:
 	bx r1
 	thumb_func_end sub_0829541C
 
-	thumb_func_start sub_08295510
-sub_08295510: @ 0x08295510
+	thumb_func_start Sio32IDIntr
+Sio32IDIntr: @ 0x08295510
 	push {r4, r5, lr}
 	ldr r0, _08295558
 	ldr r5, [r0]
@@ -392,5 +392,5 @@ _082955F0: .4byte 0x04000120
 _082955F4: .4byte 0x0000494E
 _082955F8: .4byte 0x00000257
 _082955FC: .4byte 0x04000128
-	thumb_func_end sub_08295510
+	thumb_func_end Sio32IDIntr
 

@@ -199,7 +199,7 @@ sSpriteTemplate_Cursor: @ 0x08565E50
 
 	.globl sSpriteTemplate_InputArrow
 sSpriteTemplate_InputArrow: @ 0x08565E68
-	rodata_sprite_template 0x000A, 0x0003, sNamingScreenOam_8x8, sNamingScreenAnims_Loop, 0, gDummySpriteAffineAnimTable, sub_080E3144
+	rodata_sprite_template 0x000A, 0x0003, sNamingScreenOam_8x8, sNamingScreenAnims_Loop, 0, gDummySpriteAffineAnimTable, SpriteCB_InputArrow
 
 	.globl sSpriteTemplate_Underscore
 sSpriteTemplate_Underscore: @ 0x08565E80

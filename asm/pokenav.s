@@ -587,7 +587,7 @@ _081C6CC6:
 	cmp r6, #0
 	beq _081C6D22
 	adds r0, r6, #0
-	bl sub_081C7010
+	bl RunMainMenuLoopedTask
 	bl sub_081C702C
 	cmp r0, #0
 	beq _081C6D22
@@ -611,7 +611,7 @@ _081C6CEC:
 	rsbs r4, r0, #0
 	orrs r4, r0
 	lsrs r4, r4, #0x1f
-	bl sub_081C8BDC
+	bl FreeMenuHandlerSubstruct1
 	bl FreePokenavResources
 	cmp r4, #0
 	beq _081C6D1C
@@ -666,7 +666,7 @@ SetActivePokenavMenu: @ 0x081C6D48
 	adds r1, #0x10
 	adds r1, r4, r1
 	ldr r1, [r1]
-	bl sub_081C6FF4
+	bl SetActiveMenuLoopTasks
 	ldr r0, _081C6D88
 	ldr r1, [r0]
 	adds r0, r5, #4

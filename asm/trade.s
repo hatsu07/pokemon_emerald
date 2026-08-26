@@ -37,8 +37,8 @@ _08076BAA:
 _08076BB0: .4byte 0x030041E0
 	thumb_func_end sub_08076B78
 
-	thumb_func_start sub_08076BB4
-sub_08076BB4: @ 0x08076BB4
+	thumb_func_start RequestLinkData
+RequestLinkData: @ 0x08076BB4
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -46,7 +46,7 @@ sub_08076BB4: @ 0x08076BB4
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08076BB4
+	thumb_func_end RequestLinkData
 
 	thumb_func_start sub_08076BC4
 sub_08076BC4: @ 0x08076BC4
@@ -2318,7 +2318,7 @@ _08077EFC:
 	cmp r5, #0
 	bne _08077F06
 	movs r0, #1
-	bl sub_08076BB4
+	bl RequestLinkData
 _08077F06:
 	ldr r0, _08077F0C
 	ldr r1, [r0]
@@ -2364,7 +2364,7 @@ _08077F60:
 	cmp r5, #0
 	bne _08077F6A
 	movs r0, #1
-	bl sub_08076BB4
+	bl RequestLinkData
 _08077F6A:
 	ldr r0, _08077F70
 	ldr r1, [r0]
@@ -2410,7 +2410,7 @@ _08077FC4:
 	cmp r5, #0
 	bne _08077FCE
 	movs r0, #1
-	bl sub_08076BB4
+	bl RequestLinkData
 _08077FCE:
 	ldr r0, _08077FD4
 	ldr r1, [r0]
@@ -2460,7 +2460,7 @@ _08078034:
 	cmp r5, #0
 	bne _0807803E
 	movs r0, #3
-	bl sub_08076BB4
+	bl RequestLinkData
 _0807803E:
 	ldr r0, _08078044
 	ldr r1, [r0]
@@ -2508,7 +2508,7 @@ _080780A4:
 	cmp r5, #0
 	bne _080780AE
 	movs r0, #4
-	bl sub_08076BB4
+	bl RequestLinkData
 _080780AE:
 	ldr r0, _080780B4
 	ldr r1, [r0]

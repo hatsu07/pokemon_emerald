@@ -363,7 +363,7 @@ _081405F0:
 	ldr r0, _08140668
 	ldr r0, [r0]
 	adds r0, #0xb8
-	bl sub_08151654
+	bl RouletteFlash_Reset
 	movs r4, #0
 _08140616:
 	ldr r5, _08140668
@@ -373,7 +373,7 @@ _08140616:
 	ldr r1, _0814066C
 	adds r2, r2, r1
 	adds r1, r4, #0
-	bl sub_08151668
+	bl RouletteFlash_Add
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -919,7 +919,7 @@ _08140AE0:
 	movs r1, #0
 	movs r2, #0xe
 	movs r3, #7
-	bl sub_08151FE4
+	bl FillTilemapRect
 	b _08140C16
 	.align 2, 0
 _08140B00: .4byte 0x0203A854
@@ -942,7 +942,7 @@ _08140B04:
 	movs r1, #0
 	movs r2, #0xe
 	movs r3, #7
-	bl sub_08151FE4
+	bl FillTilemapRect
 	ldr r0, [r5]
 	adds r4, r0, r4
 	ldr r1, _08140B50
@@ -983,7 +983,7 @@ _08140B58:
 	movs r1, #0
 	movs r2, #0xe
 	movs r3, #7
-	bl sub_08151FE4
+	bl FillTilemapRect
 	ldr r0, [r5]
 	adds r4, r0, r4
 	ldr r1, _08140BAC
@@ -1035,7 +1035,7 @@ _08140BB0:
 	movs r1, #0
 	movs r2, #0xe
 	movs r3, #7
-	bl sub_08151FE4
+	bl FillTilemapRect
 	ldr r0, [r5]
 	adds r4, r0, r4
 	ldr r1, _08140C28
@@ -1227,8 +1227,8 @@ _08140D68: .4byte 0x03005B60
 _08140D6C: .4byte 0x08140C55
 	thumb_func_end sub_08140C98
 
-	thumb_func_start sub_08140D70
-sub_08140D70: @ 0x08140D70
+	thumb_func_start CanMoveSelectionInDir
+CanMoveSelectionInDir: @ 0x08140D70
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1329,7 +1329,7 @@ _08140E26:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08140D70
+	thumb_func_end CanMoveSelectionInDir
 
 	thumb_func_start sub_08140E34
 sub_08140E34: @ 0x08140E34
@@ -1357,7 +1357,7 @@ sub_08140E34: @ 0x08140E34
 	adds r0, r0, r1
 	adds r0, #8
 	movs r1, #0
-	bl sub_08140D70
+	bl CanMoveSelectionInDir
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08140E70
@@ -1376,7 +1376,7 @@ _08140E70:
 	adds r0, r0, r1
 	adds r0, #8
 	movs r1, #1
-	bl sub_08140D70
+	bl CanMoveSelectionInDir
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08140E96
@@ -1395,7 +1395,7 @@ _08140E96:
 	adds r0, r0, r1
 	adds r0, #8
 	movs r1, #2
-	bl sub_08140D70
+	bl CanMoveSelectionInDir
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08140EBC
@@ -1414,7 +1414,7 @@ _08140EBC:
 	adds r0, r0, r1
 	adds r0, #8
 	movs r1, #3
-	bl sub_08140D70
+	bl CanMoveSelectionInDir
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08140EE2
@@ -3393,7 +3393,7 @@ ExitRoulette: @ 0x08141EAC
 	bl RouletteFlash_Stop
 	ldr r0, [r4]
 	adds r0, #0xb8
-	bl sub_08151654
+	bl RouletteFlash_Reset
 	ldr r1, _08141EF8
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -4177,7 +4177,7 @@ _0814249C:
 	adds r2, r3, r0
 	adds r0, r1, #0
 	movs r1, #0xd
-	bl sub_08151668
+	bl RouletteFlash_Add
 	b _0814258C
 	.align 2, 0
 _081424EC: .4byte 0x020205AC
@@ -4232,7 +4232,7 @@ _08142502:
 	mov r5, sp
 	adds r2, r5, r0
 	adds r0, r3, #0
-	bl sub_08151668
+	bl RouletteFlash_Add
 	mov r0, sb
 	cmp r0, #3
 	bne _0814256A
@@ -8498,8 +8498,8 @@ _08144770: .4byte 0x3F800000
 _08144774: .4byte 0x081445E1
 	thumb_func_end sub_081446A4
 
-	thumb_func_start sub_08144778
-sub_08144778: @ 0x08144778
+	thumb_func_start SpriteCB_RollBall_Start
+SpriteCB_RollBall_Start: @ 0x08144778
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0
@@ -8522,7 +8522,7 @@ sub_08144778: @ 0x08144778
 	bx r0
 	.align 2, 0
 _081447A4: .4byte 0x081446A5
-	thumb_func_end sub_08144778
+	thumb_func_end SpriteCB_RollBall_Start
 
 	thumb_func_start sub_081447A8
 sub_081447A8: @ 0x081447A8
@@ -9634,8 +9634,8 @@ _08145058: .4byte 0x08144E61
 _0814505C: .4byte 0x08007141
 	thumb_func_end SpriteCB_Shroomish
 
-	thumb_func_start sub_08145060
-sub_08145060: @ 0x08145060
+	thumb_func_start SpriteCB_TaillowShadow_Flash
+SpriteCB_TaillowShadow_Flash: @ 0x08145060
 	adds r0, #0x3e
 	ldrb r3, [r0]
 	lsls r1, r3, #0x1d
@@ -9650,7 +9650,7 @@ sub_08145060: @ 0x08145060
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_08145060
+	thumb_func_end SpriteCB_TaillowShadow_Flash
 
 	thumb_func_start sub_0814507C
 sub_0814507C: @ 0x0814507C

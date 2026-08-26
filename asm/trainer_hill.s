@@ -2477,8 +2477,8 @@ sub_081D5E4C: @ 0x081D5E4C
 _081D5E5C: .4byte 0x03005AF0
 	thumb_func_end sub_081D5E4C
 
-	thumb_func_start sub_081D5E60
-sub_081D5E60: @ 0x081D5E60
+	thumb_func_start TryLoadTrainerHillEReaderPalette
+TryLoadTrainerHillEReaderPalette: @ 0x081D5E60
 	push {lr}
 	bl sub_081D5ED4
 	cmp r0, #1
@@ -2492,7 +2492,7 @@ _081D5E74:
 	bx r0
 	.align 2, 0
 _081D5E78: .4byte 0x085FB8C0
-	thumb_func_end sub_081D5E60
+	thumb_func_end TryLoadTrainerHillEReaderPalette
 
 	thumb_func_start sub_081D5E7C
 sub_081D5E7C: @ 0x081D5E7C

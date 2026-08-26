@@ -164,12 +164,12 @@ _08020A28:
 	str r4, [sp, #8]
 	movs r1, #1
 	movs r3, #0
-	bl sub_080243D0
+	bl SetPaletteFadeArgs
 	ldr r2, [r6]
 	adds r2, #0x36
 	movs r0, #4
 	movs r1, #1
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	ldr r0, _08020A98
 	bl SetMainCallback2
 	ldr r0, _08020A9C
@@ -244,12 +244,12 @@ _08020AC8:
 	str r3, [sp, #4]
 	str r3, [sp, #8]
 	movs r1, #0
-	bl sub_080243D0
+	bl SetPaletteFadeArgs
 	ldr r2, [r4]
 	adds r2, #0x36
 	movs r0, #4
 	movs r1, #1
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	ldr r0, _08020B30
 	movs r1, #8
 	bl CreateTask
@@ -284,8 +284,8 @@ _08020B50: .4byte 0x02022944
 _08020B54: .4byte 0x08020AA5
 	thumb_func_end sub_08020B38
 
-	thumb_func_start sub_08020B58
-sub_08020B58: @ 0x08020B58
+	thumb_func_start BerryCrush_SetVBlankCB
+BerryCrush_SetVBlankCB: @ 0x08020B58
 	push {lr}
 	ldr r0, _08020B64
 	bl SetVBlankCallback
@@ -293,16 +293,16 @@ sub_08020B58: @ 0x08020B58
 	bx r0
 	.align 2, 0
 _08020B64: .4byte 0x08020C91
-	thumb_func_end sub_08020B58
+	thumb_func_end BerryCrush_SetVBlankCB
 
-	thumb_func_start sub_08020B68
-sub_08020B68: @ 0x08020B68
+	thumb_func_start BerryCrush_InitVBlankCB
+BerryCrush_InitVBlankCB: @ 0x08020B68
 	push {lr}
 	movs r0, #0
 	bl SetVBlankCallback
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08020B68
+	thumb_func_end BerryCrush_InitVBlankCB
 
 	thumb_func_start sub_08020B74
 sub_08020B74: @ 0x08020B74
@@ -856,7 +856,7 @@ _08020FE0:
 	lsls r1, r1, #5
 	movs r0, #0
 	bl SetGpuRegBits
-	bl sub_08020B58
+	bl BerryCrush_SetVBlankCB
 	movs r0, #0
 	strb r0, [r5, #0xc]
 	movs r0, #1
@@ -876,8 +876,8 @@ _08021030:
 	bx r1
 	thumb_func_end sub_08020D74
 
-	thumb_func_start sub_08021038
-sub_08021038: @ 0x08021038
+	thumb_func_start HideGameDisplay
+HideGameDisplay: @ 0x08021038
 	push {r4, r5, lr}
 	sub sp, #8
 	bl sub_08020918
@@ -1018,7 +1018,7 @@ _08021172:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08021038
+	thumb_func_end HideGameDisplay
 
 	thumb_func_start sub_0802117C
 sub_0802117C: @ 0x0802117C
@@ -1041,7 +1041,7 @@ sub_0802117C: @ 0x0802117C
 	lsls r1, r1, #1
 	adds r0, r4, r1
 	ldrh r1, [r4, #0x28]
-	bl sub_08022284
+	bl PrintTimer
 _080211A8:
 	movs r0, #0
 	pop {r4}
@@ -1244,8 +1244,8 @@ _08021330: .4byte 0x0000FFF0
 _08021334: .4byte 0xFFFF8000
 	thumb_func_end sub_080211D4
 
-	thumb_func_start sub_08021338
-sub_08021338: @ 0x08021338
+	thumb_func_start SpriteCB_DropBerryIntoCrusher
+SpriteCB_DropBerryIntoCrusher: @ 0x08021338
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -1324,10 +1324,10 @@ _080213CA:
 	.align 2, 0
 _080213D0: .4byte 0x00007FFF
 _080213D4: .4byte 0x08007141
-	thumb_func_end sub_08021338
+	thumb_func_end SpriteCB_DropBerryIntoCrusher
 
-	thumb_func_start sub_080213D8
-sub_080213D8: @ 0x080213D8
+	thumb_func_start BerryCrushFreeBerrySpriteGfx
+BerryCrushFreeBerrySpriteGfx: @ 0x080213D8
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	movs r5, #0
@@ -1355,10 +1355,10 @@ _08021404:
 	bx r0
 	.align 2, 0
 _0802140C: .4byte sBerryCrushPlayerBerrySpriteTags
-	thumb_func_end sub_080213D8
+	thumb_func_end BerryCrushFreeBerrySpriteGfx
 
-	thumb_func_start sub_08021410
-sub_08021410: @ 0x08021410
+	thumb_func_start UpdateInputEffects
+UpdateInputEffects: @ 0x08021410
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1615,10 +1615,10 @@ _080215F4:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08021410
+	thumb_func_end UpdateInputEffects
 
-	thumb_func_start sub_08021604
-sub_08021604: @ 0x08021604
+	thumb_func_start AreEffectsFinished
+AreEffectsFinished: @ 0x08021604
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -1682,10 +1682,10 @@ _0802166C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08021604
+	thumb_func_end AreEffectsFinished
 
-	thumb_func_start sub_08021674
-sub_08021674: @ 0x08021674
+	thumb_func_start FramesToMinSec
+FramesToMinSec: @ 0x08021674
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	lsls r4, r1, #0x10
@@ -1747,7 +1747,7 @@ _080216D6:
 	.align 2, 0
 _080216F0: .4byte sBerryCrushPressingSpeedConversionTable
 _080216F4: .4byte 0x000F4240
-	thumb_func_end sub_08021674
+	thumb_func_end FramesToMinSec
 
 	thumb_func_start sub_080216F8
 sub_080216F8: @ 0x080216F8
@@ -2247,7 +2247,7 @@ sub_08021ABC: @ 0x08021ABC
 	add r0, r8
 	ldr r2, [sp, #0x10]
 	ldrh r1, [r2, #4]
-	bl sub_08021674
+	bl FramesToMinSec
 	ldrb r0, [r4]
 	ldr r4, _08021CF4
 	str r4, [sp]
@@ -2607,7 +2607,7 @@ _08021E18:
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	adds r0, r6, #0
-	bl sub_080222B4
+	bl HideTimer
 	ldrh r0, [r4, #0x12]
 	lsls r0, r0, #3
 	ldr r2, _08021E40
@@ -3142,13 +3142,13 @@ _0802227C: .4byte 0x03005B60
 _08022280: .4byte 0x03005AF0
 	thumb_func_end sub_08022230
 
-	thumb_func_start sub_08022284
-sub_08022284: @ 0x08022284
+	thumb_func_start PrintTimer
+PrintTimer: @ 0x08022284
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
-	bl sub_08021674
+	bl FramesToMinSec
 	movs r0, #4
 	ldrsh r1, [r4, r0]
 	movs r0, #0
@@ -3164,10 +3164,10 @@ sub_08022284: @ 0x08022284
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08022284
+	thumb_func_end PrintTimer
 
-	thumb_func_start sub_080222B4
-sub_080222B4: @ 0x080222B4
+	thumb_func_start HideTimer
+HideTimer: @ 0x080222B4
 	push {lr}
 	ldr r2, [r0, #0x78]
 	adds r2, #0x3e
@@ -3191,7 +3191,7 @@ sub_080222B4: @ 0x080222B4
 	bl sub_080352D4
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080222B4
+	thumb_func_end HideTimer
 
 	thumb_func_start sub_080222E8
 sub_080222E8: @ 0x080222E8
@@ -3655,7 +3655,7 @@ _080225F2:
 	movs r4, #0x92
 	lsls r4, r4, #1
 	adds r0, r6, r4
-	bl sub_080222B4
+	bl HideTimer
 _0802268C:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -3766,8 +3766,8 @@ _0802277C:
 	.align 2, 0
 	thumb_func_end sub_080226C4
 
-	thumb_func_start sub_08022784
-sub_08022784: @ 0x08022784
+	thumb_func_start SpriteCB_Impact
+SpriteCB_Impact: @ 0x08022784
 	push {lr}
 	adds r3, r0, #0
 	adds r0, #0x3f
@@ -3791,10 +3791,10 @@ _080227AA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08022784
+	thumb_func_end SpriteCB_Impact
 
-	thumb_func_start sub_080227B0
-sub_080227B0: @ 0x080227B0
+	thumb_func_start SpriteCB_Sparkle_End
+SpriteCB_Sparkle_End: @ 0x080227B0
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	movs r1, #0
@@ -3831,7 +3831,7 @@ _080227BE:
 	bx r0
 	.align 2, 0
 _080227F4: .4byte 0x08007141
-	thumb_func_end sub_080227B0
+	thumb_func_end SpriteCB_Sparkle_End
 
 	thumb_func_start sub_080227F8
 sub_080227F8: @ 0x080227F8
@@ -3911,8 +3911,8 @@ _08022884: .4byte 0x00007FFF
 _08022888: .4byte 0x080227B1
 	thumb_func_end sub_080227F8
 
-	thumb_func_start sub_0802288C
-sub_0802288C: @ 0x0802288C
+	thumb_func_start SpriteCB_Sparkle_Init
+SpriteCB_Sparkle_Init: @ 0x0802288C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4006,10 +4006,10 @@ _0802290A:
 	.align 2, 0
 _08022948: .4byte 0xFFFF8000
 _0802294C: .4byte 0x080227F9
-	thumb_func_end sub_0802288C
+	thumb_func_end SpriteCB_Sparkle_Init
 
-	thumb_func_start sub_08022950
-sub_08022950: @ 0x08022950
+	thumb_func_start RunOrScheduleCommand
+RunOrScheduleCommand: @ 0x08022950
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4068,7 +4068,7 @@ _080229AE:
 	bx r0
 	.align 2, 0
 _080229B8: .4byte 0x082C7C58
-	thumb_func_end sub_08022950
+	thumb_func_end RunOrScheduleCommand
 
 	thumb_func_start sub_080229BC
 sub_080229BC: @ 0x080229BC
@@ -4116,8 +4116,8 @@ sub_080229BC: @ 0x080229BC
 _08022A10: .4byte 0x02037C74
 	thumb_func_end sub_080229BC
 
-	thumb_func_start sub_08022A14
-sub_08022A14: @ 0x08022A14
+	thumb_func_start Cmd_WaitPaletteFade
+Cmd_WaitPaletteFade: @ 0x08022A14
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -4158,7 +4158,7 @@ _08022A5A:
 	ldrb r0, [r4, #0xf]
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	movs r0, #0
 	strb r0, [r4, #0xc]
 	b _08022A72
@@ -4173,7 +4173,7 @@ _08022A72:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08022A14
+	thumb_func_end Cmd_WaitPaletteFade
 
 	thumb_func_start sub_08022A78
 sub_08022A78: @ 0x08022A78
@@ -4295,7 +4295,7 @@ _08022B5E:
 	ldrb r0, [r7, #0xe]
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	ldrb r0, [r5, #4]
 	b _08022B70
 _08022B6C:
@@ -4324,7 +4324,7 @@ sub_08022B80: @ 0x08022B80
 	adds r2, r4, #0
 	adds r2, #0x36
 	movs r1, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 _08022B98:
 	movs r0, #0
 	pop {r4}
@@ -4336,14 +4336,14 @@ _08022B98:
 sub_08022BA0: @ 0x08022BA0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08021038
+	bl HideGameDisplay
 	cmp r0, #0
 	beq _08022BB8
 	ldrb r0, [r4, #0xe]
 	adds r2, r4, #0
 	adds r2, #0x36
 	movs r1, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 _08022BB8:
 	movs r0, #0
 	pop {r4}
@@ -4351,8 +4351,8 @@ _08022BB8:
 	bx r1
 	thumb_func_end sub_08022BA0
 
-	thumb_func_start sub_08022BC0
-sub_08022BC0: @ 0x08022BC0
+	thumb_func_start Cmd_SignalReadyToBegin
+Cmd_SignalReadyToBegin: @ 0x08022BC0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #0xc]
@@ -4374,7 +4374,7 @@ _08022BD6:
 	movs r0, #7
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	movs r1, #0
 	movs r0, #3
 	strh r0, [r4, #0x12]
@@ -4392,10 +4392,10 @@ _08022C06:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08022BC0
+	thumb_func_end Cmd_SignalReadyToBegin
 
-	thumb_func_start sub_08022C10
-sub_08022C10: @ 0x08022C10
+	thumb_func_start Cmd_AskPickBerry
+Cmd_AskPickBerry: @ 0x08022C10
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4422,7 +4422,7 @@ _08022C26:
 	movs r0, #3
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	b _08022C5E
 _08022C4C:
 	movs r0, #8
@@ -4430,7 +4430,7 @@ _08022C4C:
 	movs r0, #5
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	movs r0, #2
 _08022C5C:
 	strb r0, [r4, #0xc]
@@ -4440,10 +4440,10 @@ _08022C5E:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08022C10
+	thumb_func_end Cmd_AskPickBerry
 
-	thumb_func_start sub_08022C68
-sub_08022C68: @ 0x08022C68
+	thumb_func_start Cmd_GoToBerryPouch
+Cmd_GoToBerryPouch: @ 0x08022C68
 	push {lr}
 	movs r1, #0
 	str r1, [r0, #4]
@@ -4454,7 +4454,7 @@ sub_08022C68: @ 0x08022C68
 	bx r1
 	.align 2, 0
 _08022C7C: .4byte 0x08020B39
-	thumb_func_end sub_08022C68
+	thumb_func_end Cmd_GoToBerryPouch
 
 	thumb_func_start sub_08022C80
 sub_08022C80: @ 0x08022C80
@@ -4494,7 +4494,7 @@ _08022CB8:
 	movs r0, #3
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	b _08022DD2
 _08022CD8:
 	bl Rfu_SetLinkStandbyCallback
@@ -4608,7 +4608,7 @@ _08022DB0:
 	movs r0, #0xa
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	movs r1, #0
 	movs r0, #4
 	strh r0, [r5, #0x12]
@@ -4753,7 +4753,7 @@ _08022EDE:
 	lsls r3, r3, #1
 	adds r1, r4, r3
 	adds r0, r4, #0
-	bl sub_080213D8
+	bl BerryCrushFreeBerrySpriteGfx
 	bl Rfu_SetLinkStandbyCallback
 	b _08022F14
 _08022EF0:
@@ -4766,7 +4766,7 @@ _08022EF0:
 	movs r0, #0xb
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	movs r1, #0
 	movs r0, #5
 	strh r0, [r4, #0x12]
@@ -4921,7 +4921,7 @@ _0802302A:
 	movs r0, #0xc
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	movs r1, #0
 	movs r0, #6
 	strh r0, [r4, #0x12]
@@ -5005,7 +5005,7 @@ _080230A4:
 	movs r0, #0xd
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	b _080230EE
 	.align 2, 0
 _080230E0: .4byte 0x00000125
@@ -5013,7 +5013,7 @@ _080230E4:
 	movs r0, #0xe
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 _080230EE:
 	movs r1, #0
 	movs r0, #7
@@ -5760,7 +5760,7 @@ _08023640:
 	lsls r0, r0, #1
 	adds r1, r5, r0
 	adds r0, r5, #0
-	bl sub_08021410
+	bl UpdateInputEffects
 	ldrb r1, [r4, #4]
 	movs r0, #1
 	ands r0, r1
@@ -5778,8 +5778,8 @@ _0802367E:
 	bx r0
 	thumb_func_end sub_080235EC
 
-	thumb_func_start sub_08023684
-sub_08023684: @ 0x08023684
+	thumb_func_start Cmd_PlayGame_Leader
+Cmd_PlayGame_Leader: @ 0x08023684
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x5c
@@ -5827,7 +5827,7 @@ sub_08023684: @ 0x08023684
 	movs r0, #0x10
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	b _08023702
 	.align 2, 0
 _080236F4: .4byte 0x00008C9F
@@ -5835,7 +5835,7 @@ _080236F8:
 	movs r0, #0xf
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 _08023702:
 	movs r1, #0
 	movs r0, #0
@@ -5857,10 +5857,10 @@ _08023726:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08023684
+	thumb_func_end Cmd_PlayGame_Leader
 
-	thumb_func_start sub_0802372C
-sub_0802372C: @ 0x0802372C
+	thumb_func_start Cmd_PlayGame_Member
+Cmd_PlayGame_Member: @ 0x0802372C
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x5c
@@ -5908,7 +5908,7 @@ sub_0802372C: @ 0x0802372C
 	movs r0, #0x10
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	b _080237AA
 	.align 2, 0
 _0802379C: .4byte 0x00008C9F
@@ -5916,7 +5916,7 @@ _080237A0:
 	movs r0, #0xf
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 _080237AA:
 	movs r1, #0
 	movs r0, #0
@@ -5932,7 +5932,7 @@ _080237BC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0802372C
+	thumb_func_end Cmd_PlayGame_Member
 
 	thumb_func_start sub_080237C4
 sub_080237C4: @ 0x080237C4
@@ -6093,7 +6093,7 @@ _0802390E:
 	lsls r2, r2, #1
 	adds r1, r4, r2
 	adds r0, r4, #0
-	bl sub_08021604
+	bl AreEffectsFinished
 	cmp r0, #0
 	beq _0802394C
 	bl Rfu_SetLinkStandbyCallback
@@ -6108,7 +6108,7 @@ _08023928:
 	movs r0, #0x11
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	movs r1, #0
 	movs r0, #0
 	strh r0, [r4, #0x10]
@@ -6186,7 +6186,7 @@ _080239BE:
 	lsls r0, r0, #1
 	adds r1, r5, r0
 	adds r0, r5, #0
-	bl sub_08021604
+	bl AreEffectsFinished
 	cmp r0, #0
 	beq _08023A36
 	bl Rfu_SetLinkStandbyCallback
@@ -6224,7 +6224,7 @@ _080239F0:
 	movs r0, #3
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	movs r0, #0
 	strh r4, [r5, #0x10]
 	b _08023A34
@@ -6706,7 +6706,7 @@ _08023DD4:
 	movs r0, #0x12
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	movs r0, #0
 	movs r1, #0xb
 	mov r6, r8
@@ -6833,7 +6833,7 @@ _08023EA4:
 	movs r0, #3
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	strb r4, [r5, #0xc]
 	b _08023EF2
 	.align 2, 0
@@ -6881,7 +6881,7 @@ _08023F2C:
 	movs r1, #0x92
 	lsls r1, r1, #1
 	adds r0, r5, r1
-	bl sub_080222B4
+	bl HideTimer
 _08023F3E:
 	movs r0, #1
 	str r0, [sp]
@@ -6896,7 +6896,7 @@ _08023F3E:
 	movs r0, #3
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	strb r4, [r5, #0xc]
 	b _08023FE6
 	.align 2, 0
@@ -6948,7 +6948,7 @@ _08023FCC:
 	movs r0, #0x14
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	movs r1, #0
 	movs r0, #0xf
 	strh r0, [r5, #0x12]
@@ -6997,7 +6997,7 @@ _0802400E:
 	movs r0, #3
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	movs r0, #0
 	strb r0, [r5, #0xc]
 	b _080240A0
@@ -7048,7 +7048,7 @@ _0802406E:
 	movs r0, #3
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	strb r4, [r5, #0xc]
 	b _0802409E
 _08024098:
@@ -7148,7 +7148,7 @@ _0802413C:
 	movs r0, #0x17
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	b _08024162
 	.align 2, 0
 _08024150: .4byte sBerryCrushReceivedPlayerBitmasks
@@ -7157,7 +7157,7 @@ _08024158:
 	movs r0, #0x16
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 _08024162:
 	bl ResetBlockReceivedFlags
 	movs r1, #0
@@ -7237,7 +7237,7 @@ _080241E2:
 	movs r0, #7
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	movs r0, #0
 	strh r4, [r5, #0x12]
 	b _08024200
@@ -7341,7 +7341,7 @@ _080242B0:
 	movs r0, #0x18
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	strb r4, [r5, #0xc]
 	b _080242C4
 _080242BE:
@@ -7393,7 +7393,7 @@ _08024300:
 	movs r0, #5
 	movs r1, #1
 	movs r2, #0
-	bl sub_08022950
+	bl RunOrScheduleCommand
 	strb r4, [r5, #0xc]
 	b _08024326
 	.align 2, 0
@@ -7496,8 +7496,8 @@ _08024380:
 _080243CC: .4byte 0x0000FFFF
 	thumb_func_end sub_08024340
 
-	thumb_func_start sub_080243D0
-sub_080243D0: @ 0x080243D0
+	thumb_func_start SetPaletteFadeArgs
+SetPaletteFadeArgs: @ 0x080243D0
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	str r2, [sp, #4]
@@ -7530,7 +7530,7 @@ sub_080243D0: @ 0x080243D0
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080243D0
+	thumb_func_end SetPaletteFadeArgs
 
 	thumb_func_start sub_08024410
 sub_08024410: @ 0x08024410

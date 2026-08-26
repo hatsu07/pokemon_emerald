@@ -355,7 +355,7 @@ gApprenticeData_085DCB74: @ 0x085DCB74
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x0302, 0x0706, 0x0908
-	@ pret/pokeemerald-jp direct xref for 0x085DCB7C: frontier_util.s: GetFronterBrainSymbol, sub_081A33A0
+	@ pret/pokeemerald-jp direct xref for 0x085DCB7C: frontier_util.s: GetFronterBrainSymbol, GetFrontierBrainStatus
 	.globl gFrontierUtilData_085DCB7C
 gFrontierUtilData_085DCB7C: @ 0x085DCB7C
 	@ analyzed canonical ROM range 0x085DCB7C-0x085DCB97

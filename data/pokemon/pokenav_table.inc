@@ -413,25 +413,25 @@ gPokenavUnk4Data_085F4134: @ 0x085F4134
 	.4byte sub_081CAD20
 	.4byte sub_081CAD8C
 	.4byte sub_081CADF8
-	.4byte sub_081CAE64
-	.4byte sub_081CAEA8
-	.4byte sub_081CAED0
+	.4byte SelectMatchCallEntry
+	.4byte MoveMatchCallOptionsCursor
+	.4byte CancelMatchCallSelection
 	.4byte sub_081CAF14
 	.4byte sub_081CAF98
 	.4byte sub_081CAFFC
-	.4byte sub_081CB0B0
+	.4byte ShowCheckPage
 	.4byte sub_081CB248
 	.4byte sub_081CB13C
-	.4byte sub_081CB1DC
+	.4byte ExitCheckPage
 	.4byte sub_081CB2E8
-	@ pret/pokeemerald-jp direct xref for 0x085F4178: pokenav_unk_4.s: sub_081CB4E8
+	@ pret/pokeemerald-jp direct xref for 0x085F4178: pokenav_unk_4.s: DrawMatchCallLeftColumnWindows
 	.globl gPokenavUnk4Data_085F4178
 gPokenavUnk4Data_085F4178: @ 0x085F4178
 	@ analyzed canonical ROM range 0x085F4178-0x085F417F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0002, 0x0B05, 0x0202, 0x0010
-	@ pret/pokeemerald-jp direct xref for 0x085F4180: pokenav_unk_4.s: sub_081CB4E8
+	@ pret/pokeemerald-jp direct xref for 0x085F4180: pokenav_unk_4.s: DrawMatchCallLeftColumnWindows
 	.globl gPokenavUnk4Data_085F4180
 gPokenavUnk4Data_085F4180: @ 0x085F4180
 	@ analyzed canonical ROM range 0x085F4180-0x085F4187

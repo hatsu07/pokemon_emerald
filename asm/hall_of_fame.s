@@ -3606,8 +3606,8 @@ _081750A0:
 	.align 2, 0
 	thumb_func_end SpriteCB_GetOnScreenAndAnimate
 
-	thumb_func_start sub_081750A8
-sub_081750A8: @ 0x081750A8
+	thumb_func_start SpriteCB_HofConfetti
+SpriteCB_HofConfetti: @ 0x081750A8
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrh r1, [r5, #0x26]
@@ -3653,7 +3653,7 @@ _081750F6:
 	bx r0
 	.align 2, 0
 _081750FC: .4byte 0x082FA8CC
-	thumb_func_end sub_081750A8
+	thumb_func_end SpriteCB_HofConfetti
 
 	thumb_func_start sub_08175100
 sub_08175100: @ 0x08175100
@@ -3751,8 +3751,8 @@ _081751BC: .4byte 0x03005B60
 _081751C0: .4byte 0x02037282
 	thumb_func_end sub_08175184
 
-	thumb_func_start sub_081751C4
-sub_081751C4: @ 0x081751C4
+	thumb_func_start StopDomeConfetti
+StopDomeConfetti: @ 0x081751C4
 	push {r4, lr}
 	ldr r0, _081751F0
 	bl FindTaskIdByFunc
@@ -3774,7 +3774,7 @@ _081751D8:
 	.align 2, 0
 _081751F0: .4byte 0x08175269
 _081751F4: .4byte 0x000003E9
-	thumb_func_end sub_081751C4
+	thumb_func_end StopDomeConfetti
 
 	thumb_func_start sub_081751F8
 sub_081751F8: @ 0x081751F8
@@ -3981,7 +3981,7 @@ _08175398:
 	strh r0, [r6]
 	b _081753B4
 _081753A4:
-	bl sub_081751C4
+	bl StopDomeConfetti
 	ldr r0, _081753C0
 	strh r7, [r0]
 	ldr r1, _081753C4

@@ -35,8 +35,8 @@ _080FCD9A:
 	bx r1
 	thumb_func_end sub_080FCD64
 
-	thumb_func_start sub_080FCDA0
-sub_080FCDA0: @ 0x080FCDA0
+	thumb_func_start LinkContest_GetBlockReceived
+LinkContest_GetBlockReceived: @ 0x080FCDA0
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -59,10 +59,10 @@ _080FCDC4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080FCDA0
+	thumb_func_end LinkContest_GetBlockReceived
 
-	thumb_func_start sub_080FCDCC
-sub_080FCDCC: @ 0x080FCDCC
+	thumb_func_start LinkContest_GetBlockReceivedFromAllPlayers
+LinkContest_GetBlockReceivedFromAllPlayers: @ 0x080FCDCC
 	push {r4, lr}
 	bl GetBlockReceivedStatus
 	adds r4, r0, #0
@@ -80,7 +80,7 @@ _080FCDEA:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080FCDCC
+	thumb_func_end LinkContest_GetBlockReceivedFromAllPlayers
 
 	thumb_func_start sub_080FCDF0
 sub_080FCDF0: @ 0x080FCDF0
@@ -325,7 +325,7 @@ _080FCFB8: .4byte 0x0202257C
 _080FCFBC: .4byte 0x02039BC5
 _080FCFC0: .4byte 0x02039AA0
 _080FCFC4:
-	bl sub_080FCDCC
+	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080FD04C
@@ -440,7 +440,7 @@ _080FD084:
 _080FD0A8: .4byte 0x03005AE0
 _080FD0AC:
 	movs r0, #0
-	bl sub_080FCDA0
+	bl LinkContest_GetBlockReceived
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080FD0D4
@@ -528,7 +528,7 @@ _080FD158:
 	strh r0, [r4, #8]
 	b _080FD1DA
 _080FD160:
-	bl sub_080FCDCC
+	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080FD1DA
@@ -636,7 +636,7 @@ _080FD218:
 	.align 2, 0
 _080FD230: .4byte 0x02039BC5
 _080FD234:
-	bl sub_080FCDCC
+	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080FD244
@@ -706,7 +706,7 @@ _080FD284:
 _080FD2B4: .4byte 0x02039BD4
 _080FD2B8: .4byte 0x02039BC5
 _080FD2BC:
-	bl sub_080FCDCC
+	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080FD306
@@ -808,7 +808,7 @@ _080FD38C:
 	.align 2, 0
 _080FD394: .4byte 0x02039BA8
 _080FD398:
-	bl sub_080FCDCC
+	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080FD3A4
@@ -857,7 +857,7 @@ _080FD3E4:
 	.align 2, 0
 _080FD3F4: .4byte 0x02039BB0
 _080FD3F8:
-	bl sub_080FCDCC
+	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080FD4D6
@@ -884,7 +884,7 @@ _080FD420:
 	.align 2, 0
 _080FD430: .4byte 0x02039BB8
 _080FD434:
-	bl sub_080FCDCC
+	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080FD4D6
@@ -924,7 +924,7 @@ _080FD46A:
 _080FD484: .4byte 0x02039BC0
 _080FD488: .4byte 0x03005B60
 _080FD48C:
-	bl sub_080FCDCC
+	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080FD4D6
@@ -1015,7 +1015,7 @@ _080FD548:
 	.align 2, 0
 _080FD554: .4byte 0x02039BD4
 _080FD558:
-	bl sub_080FCDCC
+	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080FD564
@@ -1068,7 +1068,7 @@ _080FD5A8:
 	.align 2, 0
 _080FD5BC: .4byte 0x02039BD4
 _080FD5C0:
-	bl sub_080FCDCC
+	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080FD696
@@ -1098,7 +1098,7 @@ _080FD5EC:
 	.align 2, 0
 _080FD600: .4byte 0x02039BD4
 _080FD604:
-	bl sub_080FCDCC
+	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080FD696
@@ -1133,7 +1133,7 @@ _080FD62A:
 _080FD644: .4byte 0x02039BC6
 _080FD648: .4byte 0x03005B60
 _080FD64C:
-	bl sub_080FCDCC
+	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080FD696
@@ -1233,7 +1233,7 @@ _080FD70C:
 	strh r0, [r4, #8]
 	b _080FD782
 _080FD714:
-	bl sub_080FCDCC
+	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080FD782
@@ -1344,7 +1344,7 @@ _080FD7D4:
 	.align 2, 0
 _080FD7EC: .4byte 0x02039BA0
 _080FD7F0:
-	bl sub_080FCDCC
+	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080FD812
@@ -1415,7 +1415,7 @@ _080FD864:
 	.align 2, 0
 _080FD87C: .4byte 0x02039BC6
 _080FD880:
-	bl sub_080FCDCC
+	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080FD8A2

@@ -7262,8 +7262,8 @@ _080F03DE:
 	bx r1
 	thumb_func_end sub_080F0390
 
-	thumb_func_start sub_080F03E4
-sub_080F03E4: @ 0x080F03E4
+	thumb_func_start IsLeadMonNicknamedOrNotEnglish
+IsLeadMonNicknamedOrNotEnglish: @ 0x080F03E4
 	push {lr}
 	bl GetLeadMonIndex
 	lsls r0, r0, #0x18
@@ -7274,7 +7274,7 @@ sub_080F03E4: @ 0x080F03E4
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080F03E4
+	thumb_func_end IsLeadMonNicknamedOrNotEnglish
 
 	thumb_func_start DeleteTVShowInArrayByIdx
 DeleteTVShowInArrayByIdx: @ 0x080F03FC
@@ -8512,14 +8512,14 @@ _080F0D0C:
 	muls r0, r6, r0
 	adds r0, r7, r0
 	movs r1, #2
-	bl sub_080F1A40
+	bl TranslateShowNames
 	b _080F0D42
 _080F0D36:
 	adds r0, r4, #0
 	muls r0, r6, r0
 	adds r0, r7, r0
 	ldrh r1, [r1, #0x1a]
-	bl sub_080F1A40
+	bl TranslateShowNames
 _080F0D42:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -10191,8 +10191,8 @@ _080F1A38: .4byte 0x03005AEC
 _080F1A3C: .4byte 0x00002B51
 	thumb_func_end TVShowGetFlagCount
 
-	thumb_func_start sub_080F1A40
-sub_080F1A40: @ 0x080F1A40
+	thumb_func_start TranslateShowNames
+TranslateShowNames: @ 0x080F1A40
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -10511,10 +10511,10 @@ _080F1CD8:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080F1A40
+	thumb_func_end TranslateShowNames
 
-	thumb_func_start sub_080F1CE4
-sub_080F1CE4: @ 0x080F1CE4
+	thumb_func_start SanitizeTVShowLocationsForRuby
+SanitizeTVShowLocationsForRuby: @ 0x080F1CE4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -10550,7 +10550,7 @@ _080F1D18:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080F1CE4
+	thumb_func_end SanitizeTVShowLocationsForRuby
 
 	thumb_func_start DoTVShow
 DoTVShow: @ 0x080F1D28
@@ -17353,8 +17353,8 @@ _080F599C: .4byte 0x02021C40
 _080F59A0: .4byte 0x0856901C
 	thumb_func_end DoTVShowWhatsNo1InHoennToday
 
-	thumb_func_start sub_080F59A4
-sub_080F59A4: @ 0x080F59A4
+	thumb_func_start SecretBaseSecrets_GetNumActionsTaken
+SecretBaseSecrets_GetNumActionsTaken: @ 0x080F59A4
 	push {r4, lr}
 	movs r1, #0
 	movs r2, #0
@@ -17379,7 +17379,7 @@ _080F59BE:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080F59A4
+	thumb_func_end SecretBaseSecrets_GetNumActionsTaken
 
 	thumb_func_start SecretBaseSecrets_GetStateForFlagNumber
 SecretBaseSecrets_GetStateForFlagNumber: @ 0x080F59D0
@@ -17515,7 +17515,7 @@ _080F5B14:
 	adds r1, #0x13
 	bl StringCopy
 	adds r0, r5, #0
-	bl sub_080F59A4
+	bl SecretBaseSecrets_GetNumActionsTaken
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	cmp r6, #0
@@ -17548,7 +17548,7 @@ _080F5B68:
 	adds r1, #0x13
 	bl StringCopy
 	adds r0, r5, #0
-	bl sub_080F59A4
+	bl SecretBaseSecrets_GetNumActionsTaken
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	cmp r6, #1
@@ -17607,7 +17607,7 @@ _080F5BE0:
 	adds r1, #0x13
 	bl StringCopy
 	adds r0, r5, #0
-	bl sub_080F59A4
+	bl SecretBaseSecrets_GetNumActionsTaken
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	cmp r6, #2
@@ -18002,7 +18002,7 @@ _080F5F14:
 _080F5F1A:
 	ldr r0, _080F5F2C
 	ldrb r1, [r4, #0xa]
-	bl sub_0818E4C4
+	bl BufferContestName
 	ldrb r1, [r4, #0x16]
 	cmp r1, #1
 	bne _080F5F30

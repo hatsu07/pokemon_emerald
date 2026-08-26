@@ -1065,7 +1065,7 @@ Mailbox_DrawMailboxMenu: @ 0x0816B41C
 	lsrs r0, r0, #0x18
 	strh r0, [r1, #0x12]
 	adds r0, r4, #0
-	bl sub_081D14D8
+	bl MailboxMenu_AddScrollArrows
 	add sp, #0xc
 	pop {r4, r5}
 	pop {r0}

@@ -1244,8 +1244,8 @@ sub_08019E88: @ 0x08019E88
 	bx r0
 	thumb_func_end sub_08019E88
 
-	thumb_func_start sub_08019EAC
-sub_08019EAC: @ 0x08019EAC
+	thumb_func_start CB2_RunWirelessCommunicationScreen
+CB2_RunWirelessCommunicationScreen: @ 0x08019EAC
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -1259,7 +1259,7 @@ sub_08019EAC: @ 0x08019EAC
 _08019ECC:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08019EAC
+	thumb_func_end CB2_RunWirelessCommunicationScreen
 
 	thumb_func_start sub_08019ED0
 sub_08019ED0: @ 0x08019ED0
@@ -1272,8 +1272,8 @@ sub_08019ED0: @ 0x08019ED0
 	.align 2, 0
 	thumb_func_end sub_08019ED0
 
-	thumb_func_start sub_08019EE4
-sub_08019EE4: @ 0x08019EE4
+	thumb_func_start ShowWirelessCommunicationScreen
+ShowWirelessCommunicationScreen: @ 0x08019EE4
 	push {lr}
 	ldr r0, _08019EF0
 	bl SetMainCallback2
@@ -1281,10 +1281,10 @@ sub_08019EE4: @ 0x08019EE4
 	bx r0
 	.align 2, 0
 _08019EF0: .4byte 0x08019EF5
-	thumb_func_end sub_08019EE4
+	thumb_func_end ShowWirelessCommunicationScreen
 
-	thumb_func_start sub_08019EF4
-sub_08019EF4: @ 0x08019EF4
+	thumb_func_start CB2_InitWirelessCommunicationScreen
+CB2_InitWirelessCommunicationScreen: @ 0x08019EF4
 	push {r4, r5, lr}
 	sub sp, #0xc
 	movs r0, #0
@@ -1405,10 +1405,10 @@ _0801A02C: .4byte 0x08019ED1
 _0801A030: .4byte 0x0801A169
 _0801A034: .4byte 0x082C2C10
 _0801A038: .4byte 0x08019EAD
-	thumb_func_end sub_08019EF4
+	thumb_func_end CB2_InitWirelessCommunicationScreen
 
-	thumb_func_start sub_0801A03C
-sub_0801A03C: @ 0x0801A03C
+	thumb_func_start CB2_ExitWirelessCommunicationStatusScreen
+CB2_ExitWirelessCommunicationStatusScreen: @ 0x0801A03C
 	push {r4, lr}
 	bl FreeAllWindowBuffers
 	movs r4, #0
@@ -1431,10 +1431,10 @@ _0801A044:
 	.align 2, 0
 _0801A06C: .4byte 0x03000DAC
 _0801A070: .4byte 0x08085B35
-	thumb_func_end sub_0801A03C
+	thumb_func_end CB2_ExitWirelessCommunicationStatusScreen
 
-	thumb_func_start sub_0801A074
-sub_0801A074: @ 0x0801A074
+	thumb_func_start CyclePalette
+CyclePalette: @ 0x0801A074
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2]
@@ -1470,7 +1470,7 @@ _0801A09C:
 	bx r0
 	.align 2, 0
 _0801A0B4: .4byte 0x082C2C10
-	thumb_func_end sub_0801A074
+	thumb_func_end CyclePalette
 
 	thumb_func_start sub_0801A0B8
 sub_0801A0B8: @ 0x0801A0B8
@@ -1494,7 +1494,7 @@ sub_0801A0B8: @ 0x0801A0B8
 	movs r0, #0
 	movs r1, #1
 	movs r3, #2
-	bl sub_0801A384
+	bl WCSS_AddTextPrinterParameterized
 	movs r1, #0
 	adds r5, r4, #0
 _0801A0EE:
@@ -1514,7 +1514,7 @@ _0801A0EE:
 	str r0, [sp, #4]
 	movs r1, #1
 	movs r3, #0
-	bl sub_0801A384
+	bl WCSS_AddTextPrinterParameterized
 	adds r1, r4, #0
 	cmp r4, #2
 	ble _0801A0EE
@@ -1536,7 +1536,7 @@ _0801A0EE:
 	movs r0, #1
 	movs r1, #1
 	movs r3, #0
-	bl sub_0801A384
+	bl WCSS_AddTextPrinterParameterized
 	movs r0, #0
 	bl PutWindowTilemap
 	movs r0, #0
@@ -1688,7 +1688,7 @@ _0801A246:
 	movs r1, #1
 	adds r2, r7, #0
 	movs r3, #0
-	bl sub_0801A384
+	bl WCSS_AddTextPrinterParameterized
 	b _0801A2AA
 	.align 2, 0
 _0801A28C: .4byte 0x03000DAC
@@ -1702,7 +1702,7 @@ _0801A298:
 	movs r1, #1
 	adds r2, r7, #0
 	movs r3, #0
-	bl sub_0801A384
+	bl WCSS_AddTextPrinterParameterized
 _0801A2AA:
 	movs r2, #0xf0
 	lsls r2, r2, #0x15
@@ -1757,7 +1757,7 @@ _0801A304:
 	adds r0, r1, #0
 	adds r0, #0xe
 	adds r1, #0x10
-	bl sub_0801A074
+	bl CyclePalette
 	b _0801A36C
 	.align 2, 0
 _0801A31C: .4byte 0x03002360
@@ -1809,8 +1809,8 @@ _0801A37C: .4byte 0x02037C74
 _0801A380: .4byte 0x0801A03D
 	thumb_func_end sub_0801A168
 
-	thumb_func_start sub_0801A384
-sub_0801A384: @ 0x0801A384
+	thumb_func_start WCSS_AddTextPrinterParameterized
+WCSS_AddTextPrinterParameterized: @ 0x0801A384
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	mov ip, r2
@@ -1901,10 +1901,10 @@ _0801A40E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0801A384
+	thumb_func_end WCSS_AddTextPrinterParameterized
 
-	thumb_func_start sub_0801A434
-sub_0801A434: @ 0x0801A434
+	thumb_func_start CountPlayersInGroupAndGetActivity
+CountPlayersInGroupAndGetActivity: @ 0x0801A434
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1995,10 +1995,10 @@ _0801A4C2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801A434
+	thumb_func_end CountPlayersInGroupAndGetActivity
 
-	thumb_func_start sub_0801A4DC
-sub_0801A4DC: @ 0x0801A4DC
+	thumb_func_start HaveCountsChanged
+HaveCountsChanged: @ 0x0801A4DC
 	push {r4, lr}
 	movs r4, #0
 	adds r3, r1, #0
@@ -2022,7 +2022,7 @@ _0801A4FC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801A4DC
+	thumb_func_end HaveCountsChanged
 
 	thumb_func_start sub_0801A504
 sub_0801A504: @ 0x0801A504
@@ -2053,7 +2053,7 @@ _0801A532:
 	ldr r0, [r7]
 	adds r0, r0, r1
 	mov r1, sp
-	bl sub_0801A434
+	bl CountPlayersInGroupAndGetActivity
 	adds r1, r0, #0
 	ldr r0, [r5]
 	cmp r1, r0
@@ -2068,7 +2068,7 @@ _0801A54C:
 	ble _0801A532
 	mov r0, sp
 	mov r1, sb
-	bl sub_0801A4DC
+	bl HaveCountsChanged
 	cmp r0, #0
 	bne _0801A570
 	mov r3, r8
@@ -2180,8 +2180,8 @@ _0801A634: .4byte 0x0203886A
 _0801A638: .4byte 0x080365B5
 	thumb_func_end sub_0801A5A8
 
-	thumb_func_start sub_0801A63C
-sub_0801A63C: @ 0x0801A63C
+	thumb_func_start AddTextPrinterForUnionRoomBattle
+AddTextPrinterForUnionRoomBattle: @ 0x0801A63C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2237,7 +2237,7 @@ sub_0801A63C: @ 0x0801A63C
 	bx r0
 	.align 2, 0
 _0801A6AC: .4byte 0x082C32C0
-	thumb_func_end sub_0801A63C
+	thumb_func_end AddTextPrinterForUnionRoomBattle
 
 	thumb_func_start sub_0801A6B0
 sub_0801A6B0: @ 0x0801A6B0
@@ -2263,7 +2263,7 @@ _0801A6C8:
 	adds r1, r6, #0
 	movs r2, #1
 	movs r3, #1
-	bl sub_0801A63C
+	bl AddTextPrinterForUnionRoomBattle
 	movs r0, #0
 	bl PutWindowTilemap
 	movs r0, #0
@@ -2677,8 +2677,8 @@ sub_0801AAAC: @ 0x0801AAAC
 	ldr r2, _0801AADC
 	mov r0, sp
 	bl CpuSet
-	bl sub_0801AC50
-	bl sub_0811FE10
+	bl ClearSavedWonderNewsMetadata
+	bl InitQuestionnaireWords
 	add sp, #4
 	pop {r0}
 	bx r0

@@ -3,15 +3,15 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_080D4058
-sub_080D4058: @ 0x080D4058
+	thumb_func_start StartMenu_ShowMapNamePopup
+StartMenu_ShowMapNamePopup: @ 0x080D4058
 	push {lr}
 	bl HideStartMenu
 	bl ShowMapNamePopup
 	movs r0, #1
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080D4058
+	thumb_func_end StartMenu_ShowMapNamePopup
 
 	thumb_func_start ShowMapNamePopup
 ShowMapNamePopup: @ 0x080D4068

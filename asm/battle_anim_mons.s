@@ -6736,8 +6736,8 @@ _080A8748: .4byte 0x0000FFD8
 _080A874C: .4byte 0x080A8751
 	thumb_func_end sub_080A86F8
 
-	thumb_func_start sub_080A8750
-sub_080A8750: @ 0x080A8750
+	thumb_func_start AnimWeatherBallUp_Step
+AnimWeatherBallUp_Step: @ 0x080A8750
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -6783,7 +6783,7 @@ _080A87A4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080A8750
+	thumb_func_end AnimWeatherBallUp_Step
 
 	thumb_func_start AnimWeatherBallDown
 AnimWeatherBallDown: @ 0x080A87AC

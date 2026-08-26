@@ -188,8 +188,8 @@ _0801DD3C: .4byte 0x02022938
 _0801DD40: .4byte 0x0801F0C5
 	thumb_func_end c2_081284E0
 
-	thumb_func_start sub_0801DD44
-sub_0801DD44: @ 0x0801DD44
+	thumb_func_start VBlankCB_UnionRoomChatMain
+VBlankCB_UnionRoomChatMain: @ 0x0801DD44
 	push {lr}
 	bl TransferPlttBuffer
 	bl LoadOam
@@ -198,10 +198,10 @@ sub_0801DD44: @ 0x0801DD44
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0801DD44
+	thumb_func_end VBlankCB_UnionRoomChatMain
 
-	thumb_func_start sub_0801DD5C
-sub_0801DD5C: @ 0x0801DD5C
+	thumb_func_start CB2_UnionRoomChatMain
+CB2_UnionRoomChatMain: @ 0x0801DD5C
 	push {lr}
 	bl RunTasks
 	bl sub_0801F3C8
@@ -211,7 +211,7 @@ sub_0801DD5C: @ 0x0801DD5C
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0801DD5C
+	thumb_func_end CB2_UnionRoomChatMain
 
 	thumb_func_start sub_0801DD78
 sub_0801DD78: @ 0x0801DD78
@@ -651,7 +651,7 @@ _0801E0DA:
 	.align 2, 0
 _0801E0E4: .4byte 0x02022938
 _0801E0E8:
-	bl sub_0801FD30
+	bl ProcessMenuInput
 	lsls r0, r0, #0x18
 	asrs r1, r0, #0x18
 	cmp r1, #0
@@ -742,7 +742,7 @@ _0801E18E:
 	.align 2, 0
 _0801E198: .4byte 0x02022938
 _0801E19C:
-	bl sub_0801FD30
+	bl ProcessMenuInput
 	lsls r0, r0, #0x18
 	asrs r5, r0, #0x18
 	cmp r5, #0
@@ -1560,7 +1560,7 @@ _0801E820:
 	.align 2, 0
 _0801E834: .4byte 0x02022938
 _0801E838:
-	bl sub_0801FD30
+	bl ProcessMenuInput
 	lsls r0, r0, #0x18
 	asrs r1, r0, #0x18
 	cmp r1, #0
@@ -1627,7 +1627,7 @@ _0801E8AE:
 	.align 2, 0
 _0801E8B8: .4byte 0x02022938
 _0801E8BC:
-	bl sub_0801FD30
+	bl ProcessMenuInput
 	lsls r0, r0, #0x18
 	asrs r1, r0, #0x18
 	cmp r1, #0
@@ -3264,11 +3264,11 @@ _0801F48C: @ jump table
 	.4byte _0801F4CA @ case 5
 	.4byte _0801F4DC @ case 6
 _0801F4A8:
-	bl sub_0802019C
+	bl ResetGpuBgState
 	bl sub_08020254
 	b _0801F4F8
 _0801F4B2:
-	bl sub_080202A0
+	bl ClearBg0
 	b _0801F4F8
 _0801F4B8:
 	bl sub_080202D0
@@ -3277,12 +3277,12 @@ _0801F4BE:
 	bl sub_08020320
 	b _0801F4F8
 _0801F4C4:
-	bl sub_0802039C
+	bl LoadChatUnkPalette
 	b _0801F4F8
 _0801F4CA:
-	bl sub_080203C0
-	bl sub_080203EC
-	bl sub_0802045C
+	bl LoadChatMessagesWindow
+	bl DrawKeyboardWindow
+	bl LoadKeyboardSwapWindow
 	bl sub_08020404
 	b _0801F4F8
 _0801F4DC:
@@ -3354,7 +3354,7 @@ sub_0801F540: @ 0x0801F540
 	beq _0801F55E
 	b _0801F568
 _0801F550:
-	bl sub_0802012C
+	bl HideKeyboardSwapMenu
 	movs r0, #3
 	movs r1, #3
 	bl CopyWindowToVram
@@ -3376,8 +3376,8 @@ _0801F570:
 	.align 2, 0
 	thumb_func_end sub_0801F540
 
-	thumb_func_start sub_0801F578
-sub_0801F578: @ 0x0801F578
+	thumb_func_start Display_SwitchPages
+Display_SwitchPages: @ 0x0801F578
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -3430,7 +3430,7 @@ _0801F5DC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801F578
+	thumb_func_end Display_SwitchPages
 
 	thumb_func_start sub_0801F5E4
 sub_0801F5E4: @ 0x0801F5E4
@@ -3483,8 +3483,8 @@ _0801F636:
 	bx r1
 	thumb_func_end sub_0801F5F0
 
-	thumb_func_start sub_0801F63C
-sub_0801F63C: @ 0x0801F63C
+	thumb_func_start Display_DestroyYesNoDialog
+Display_DestroyYesNoDialog: @ 0x0801F63C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -3518,10 +3518,10 @@ _0801F67A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801F63C
+	thumb_func_end Display_DestroyYesNoDialog
 
-	thumb_func_start sub_0801F680
-sub_0801F680: @ 0x0801F680
+	thumb_func_start Display_UpdateMessageBuffer
+Display_UpdateMessageBuffer: @ 0x0801F680
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -3542,7 +3542,7 @@ _0801F692:
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
 	movs r2, #0
-	bl sub_0801FF14
+	bl FillTextEntryWindow
 	bl GetMessageEntryBuffer
 	adds r1, r0, #0
 	movs r0, #2
@@ -3574,7 +3574,7 @@ _0801F6E4:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801F680
+	thumb_func_end Display_UpdateMessageBuffer
 
 	thumb_func_start sub_0801F6EC
 sub_0801F6EC: @ 0x0801F6EC
@@ -3608,7 +3608,7 @@ _0801F70C:
 	lsrs r1, r1, #0x10
 	adds r0, r4, #0
 	movs r2, #0x66
-	bl sub_0801FF14
+	bl FillTextEntryWindow
 	movs r0, #5
 	str r0, [sp]
 	adds r0, r4, #0
@@ -3642,7 +3642,7 @@ _0801F76C:
 	cmp r0, #0
 	bne _0801F788
 	movs r0, #1
-	bl sub_080206C4
+	bl SetRegisteredTextPalette
 	b _0801F782
 _0801F77E:
 	movs r0, #0
@@ -3693,7 +3693,7 @@ _0801F7B4:
 	lsrs r1, r1, #0x10
 	adds r0, r4, #0
 	movs r2, #0
-	bl sub_0801FF14
+	bl FillTextEntryWindow
 	movs r0, #2
 	str r0, [sp]
 	adds r0, r4, #0
@@ -3725,7 +3725,7 @@ _0801F810:
 	cmp r0, #0
 	bne _0801F830
 	movs r0, #0
-	bl sub_080206C4
+	bl SetRegisteredTextPalette
 	bl sub_0801FEF0
 	b _0801F82A
 _0801F826:
@@ -3745,8 +3745,8 @@ _0801F832:
 	.align 2, 0
 	thumb_func_end sub_0801F794
 
-	thumb_func_start sub_0801F83C
-sub_0801F83C: @ 0x0801F83C
+	thumb_func_start Display_ReturnToKeyboard
+Display_ReturnToKeyboard: @ 0x0801F83C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -3778,7 +3778,7 @@ _0801F870:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801F83C
+	thumb_func_end Display_ReturnToKeyboard
 
 	thumb_func_start sub_0801F878
 sub_0801F878: @ 0x0801F878
@@ -3890,8 +3890,8 @@ _0801F94C:
 	.align 2, 0
 	thumb_func_end sub_0801F878
 
-	thumb_func_start sub_0801F954
-sub_0801F954: @ 0x0801F954
+	thumb_func_start Display_AnimateKeyboardCursor
+Display_AnimateKeyboardCursor: @ 0x0801F954
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -3916,7 +3916,7 @@ _0801F978:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801F954
+	thumb_func_end Display_AnimateKeyboardCursor
 
 	thumb_func_start sub_0801F980
 sub_0801F980: @ 0x0801F980
@@ -4419,8 +4419,8 @@ _0801FD26:
 _0801FD2C: .4byte 0x0202293C
 	thumb_func_end sub_0801FD0C
 
-	thumb_func_start sub_0801FD30
-sub_0801FD30: @ 0x0801FD30
+	thumb_func_start ProcessMenuInput
+ProcessMenuInput: @ 0x0801FD30
 	push {lr}
 	bl Menu_ProcessInput
 	lsls r0, r0, #0x18
@@ -4428,7 +4428,7 @@ sub_0801FD30: @ 0x0801FD30
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801FD30
+	thumb_func_end ProcessMenuInput
 
 	thumb_func_start sub_0801FD40
 sub_0801FD40: @ 0x0801FD40
@@ -4663,8 +4663,8 @@ _0801FF0A:
 _0801FF10: .4byte 0x0202293C
 	thumb_func_end sub_0801FEF0
 
-	thumb_func_start sub_0801FF14
-sub_0801FF14: @ 0x0801FF14
+	thumb_func_start FillTextEntryWindow
+FillTextEntryWindow: @ 0x0801FF14
 	push {lr}
 	sub sp, #8
 	adds r3, r0, #0
@@ -4686,7 +4686,7 @@ sub_0801FF14: @ 0x0801FF14
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0801FF14
+	thumb_func_end FillTextEntryWindow
 
 	thumb_func_start sub_0801FF40
 sub_0801FF40: @ 0x0801FF40
@@ -4943,8 +4943,8 @@ sub_080200D8: @ 0x080200D8
 _08020128: .4byte gUnionRoomChatData_082C5858
 	thumb_func_end sub_080200D8
 
-	thumb_func_start sub_0802012C
-sub_0802012C: @ 0x0802012C
+	thumb_func_start HideKeyboardSwapMenu
+HideKeyboardSwapMenu: @ 0x0802012C
 	push {lr}
 	movs r0, #3
 	movs r1, #0
@@ -4953,7 +4953,7 @@ sub_0802012C: @ 0x0802012C
 	bl ClearWindowTilemap
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0802012C
+	thumb_func_end HideKeyboardSwapMenu
 
 	thumb_func_start sub_08020140
 sub_08020140: @ 0x08020140
@@ -5003,8 +5003,8 @@ sub_08020140: @ 0x08020140
 	bx r0
 	thumb_func_end sub_08020140
 
-	thumb_func_start sub_0802019C
-sub_0802019C: @ 0x0802019C
+	thumb_func_start ResetGpuBgState
+ResetGpuBgState: @ 0x0802019C
 	push {lr}
 	movs r0, #0
 	movs r1, #0
@@ -5077,7 +5077,7 @@ sub_0802019C: @ 0x0802019C
 	bx r0
 	.align 2, 0
 _08020250: .4byte 0x000040F0
-	thumb_func_end sub_0802019C
+	thumb_func_end ResetGpuBgState
 
 	thumb_func_start sub_08020254
 sub_08020254: @ 0x08020254
@@ -5114,8 +5114,8 @@ _08020298: .4byte 0x00001128
 _0802029C: .4byte 0x00001928
 	thumb_func_end sub_08020254
 
-	thumb_func_start sub_080202A0
-sub_080202A0: @ 0x080202A0
+	thumb_func_start ClearBg0
+ClearBg0: @ 0x080202A0
 	push {lr}
 	sub sp, #8
 	movs r1, #0xc0
@@ -5137,7 +5137,7 @@ sub_080202A0: @ 0x080202A0
 	add sp, #8
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080202A0
+	thumb_func_end ClearBg0
 
 	thumb_func_start sub_080202D0
 sub_080202D0: @ 0x080202D0
@@ -5231,8 +5231,8 @@ _08020394: .4byte 0x00002148
 _08020398: .4byte gUnionRoomChat_Background_Tilemap
 	thumb_func_end sub_08020320
 
-	thumb_func_start sub_0802039C
-sub_0802039C: @ 0x0802039C
+	thumb_func_start LoadChatUnkPalette
+LoadChatUnkPalette: @ 0x0802039C
 	push {lr}
 	ldr r0, _080203B8
 	movs r1, #0x80
@@ -5248,10 +5248,10 @@ sub_0802039C: @ 0x0802039C
 	.align 2, 0
 _080203B8: .4byte 0x082C56B4
 _080203BC: .4byte 0x06004020
-	thumb_func_end sub_0802039C
+	thumb_func_end LoadChatUnkPalette
 
-	thumb_func_start sub_080203C0
-sub_080203C0: @ 0x080203C0
+	thumb_func_start LoadChatMessagesWindow
+LoadChatMessagesWindow: @ 0x080203C0
 	push {lr}
 	ldr r0, _080203E8
 	movs r1, #0xf0
@@ -5269,10 +5269,10 @@ sub_080203C0: @ 0x080203C0
 	bx r0
 	.align 2, 0
 _080203E8: .4byte gUnionRoomChatData_082C56D4
-	thumb_func_end sub_080203C0
+	thumb_func_end LoadChatMessagesWindow
 
-	thumb_func_start sub_080203EC
-sub_080203EC: @ 0x080203EC
+	thumb_func_start DrawKeyboardWindow
+DrawKeyboardWindow: @ 0x080203EC
 	push {lr}
 	movs r0, #2
 	bl PutWindowTilemap
@@ -5282,7 +5282,7 @@ sub_080203EC: @ 0x080203EC
 	bl CopyWindowToVram
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080203EC
+	thumb_func_end DrawKeyboardWindow
 
 	thumb_func_start sub_08020404
 sub_08020404: @ 0x08020404
@@ -5328,8 +5328,8 @@ _08020454: .4byte 0x0202293C
 _08020458: .4byte 0x00002128
 	thumb_func_end sub_08020404
 
-	thumb_func_start sub_0802045C
-sub_0802045C: @ 0x0802045C
+	thumb_func_start LoadKeyboardSwapWindow
+LoadKeyboardSwapWindow: @ 0x0802045C
 	push {lr}
 	movs r0, #3
 	movs r1, #0x11
@@ -5350,7 +5350,7 @@ sub_0802045C: @ 0x0802045C
 	bx r0
 	.align 2, 0
 _08020488: .4byte gStandardMenuPalette
-	thumb_func_end sub_0802045C
+	thumb_func_end LoadKeyboardSwapWindow
 
 	thumb_func_start sub_0802048C
 sub_0802048C: @ 0x0802048C
@@ -5641,8 +5641,8 @@ _080206AE:
 _080206C0: .4byte 0x02022940
 	thumb_func_end sub_08020658
 
-	thumb_func_start sub_080206C4
-sub_080206C4: @ 0x080206C4
+	thumb_func_start SetRegisteredTextPalette
+SetRegisteredTextPalette: @ 0x080206C4
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #2
@@ -5665,7 +5665,7 @@ sub_080206C4: @ 0x080206C4
 	.align 2, 0
 _080206F0: .4byte gUnionRoomChatData_082C588A
 _080206F4: .4byte 0x01010000
-	thumb_func_end sub_080206C4
+	thumb_func_end SetRegisteredTextPalette
 
 	thumb_func_start sub_080206F8
 sub_080206F8: @ 0x080206F8
@@ -5785,8 +5785,8 @@ _080207CC: .4byte 0x020205AC
 _080207D0: .4byte gUnionRoomChatData_082C5DEC
 	thumb_func_end sub_08020780
 
-	thumb_func_start sub_080207D4
-sub_080207D4: @ 0x080207D4
+	thumb_func_start SpriteCB_TextEntryCursor
+SpriteCB_TextEntryCursor: @ 0x080207D4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl GetTextEntryCursorPosition
@@ -5816,10 +5816,10 @@ _08020804:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080207D4
+	thumb_func_end SpriteCB_TextEntryCursor
 
-	thumb_func_start sub_0802080C
-sub_0802080C: @ 0x0802080C
+	thumb_func_start SpriteCB_TextEntryArrow
+SpriteCB_TextEntryArrow: @ 0x0802080C
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x2e]
@@ -5843,7 +5843,7 @@ _08020832:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0802080C
+	thumb_func_end SpriteCB_TextEntryArrow
 
 	thumb_func_start sub_08020838
 sub_08020838: @ 0x08020838

@@ -1015,7 +1015,7 @@ gPokedexData_0854410C: @ 0x0854410C
 	.2byte 0x0000, 0x0000, 0x0551, 0x0000, 0x0556, 0x0587, 0x055B, 0x058C
 	.2byte 0x0560, 0x0591, 0x0565, 0x0000, 0x056A, 0x0A96, 0x056F, 0x0000
 	.2byte 0x0577, 0x0000, 0x0374, 0x037C
-	@ pret/pokeemerald-jp direct xref for 0x08544134: pokedex.s: sub_080C1440, sub_080C1684
+	@ pret/pokeemerald-jp direct xref for 0x08544134: pokedex.s: DrawSearchMenuItemBgHighlight, sub_080C1684
 	.globl gPokedexData_08544134
 gPokedexData_08544134: @ 0x08544134
 	@ analyzed canonical ROM range 0x08544134-0x0854414B
@@ -1035,7 +1035,7 @@ gPokedexData_08544134: @ 0x08544134
 	@ ANALYSIS: POKEDEX_TILEMAP_PALETTE_REGION size=0x4 addr=0x08544148 parent=gPokedexData_08544134 x=12 y=0 width=5 padding=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x08544148 size=0x4
 	.byte 12, 0, 5, 0 @ x, y, width, padding
-	@ pret/pokeemerald-jp direct xref for 0x0854414C: pokedex.s: sub_080C1440, sub_080C16B8
+	@ pret/pokeemerald-jp direct xref for 0x0854414C: pokedex.s: DrawSearchMenuItemBgHighlight, sub_080C16B8
 	.globl gPokedexData_0854414C
 gPokedexData_0854414C: @ 0x0854414C
 	@ analyzed canonical ROM range 0x0854414C-0x0854419F

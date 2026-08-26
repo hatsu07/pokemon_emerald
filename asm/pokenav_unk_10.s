@@ -43,8 +43,8 @@ _081CFB4A:
 	bx r1
 	thumb_func_end sub_081CFB00
 
-	thumb_func_start sub_081CFB50
-sub_081CFB50: @ 0x081CFB50
+	thumb_func_start GetRibbonsSummaryMenuCallback
+GetRibbonsSummaryMenuCallback: @ 0x081CFB50
 	push {lr}
 	movs r0, #0xd
 	bl GetSubstructPtr
@@ -55,16 +55,16 @@ sub_081CFB50: @ 0x081CFB50
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CFB50
+	thumb_func_end GetRibbonsSummaryMenuCallback
 
-	thumb_func_start sub_081CFB68
-sub_081CFB68: @ 0x081CFB68
+	thumb_func_start FreeRibbonsSummaryScreen1
+FreeRibbonsSummaryScreen1: @ 0x081CFB68
 	push {lr}
 	movs r0, #0xd
 	bl FreePokenavSubstruct
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CFB68
+	thumb_func_end FreeRibbonsSummaryScreen1
 
 	thumb_func_start sub_081CFB74
 sub_081CFB74: @ 0x081CFB74
@@ -151,7 +151,7 @@ sub_081CFBF8: @ 0x081CFBF8
 	cmp r0, #0
 	beq _081CFC12
 	adds r0, r4, #0
-	bl sub_081CFC8C
+	bl TrySelectRibbonUp
 	cmp r0, #0
 	bne _081CFC54
 _081CFC12:
@@ -162,7 +162,7 @@ _081CFC12:
 	cmp r0, #0
 	beq _081CFC28
 	adds r0, r4, #0
-	bl sub_081CFCCC
+	bl TrySelectRibbonDown
 	cmp r0, #0
 	bne _081CFC54
 _081CFC28:
@@ -173,7 +173,7 @@ _081CFC28:
 	cmp r0, #0
 	beq _081CFC3E
 	adds r0, r4, #0
-	bl sub_081CFD14
+	bl TrySelectRibbonLeft
 	cmp r0, #0
 	bne _081CFC54
 _081CFC3E:
@@ -184,7 +184,7 @@ _081CFC3E:
 	cmp r0, #0
 	beq _081CFC5C
 	adds r0, r4, #0
-	bl sub_081CFD38
+	bl TrySelectRibbonRight
 	cmp r0, #0
 	beq _081CFC5C
 _081CFC54:
@@ -225,8 +225,8 @@ sub_081CFC84: @ 0x081CFC84
 _081CFC88: .4byte 0x000186AE
 	thumb_func_end sub_081CFC84
 
-	thumb_func_start sub_081CFC8C
-sub_081CFC8C: @ 0x081CFC8C
+	thumb_func_start TrySelectRibbonUp
+TrySelectRibbonUp: @ 0x081CFC8C
 	push {r4, lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0xc]
@@ -264,10 +264,10 @@ _081CFCC4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CFC8C
+	thumb_func_end TrySelectRibbonUp
 
-	thumb_func_start sub_081CFCCC
-sub_081CFCCC: @ 0x081CFCCC
+	thumb_func_start TrySelectRibbonDown
+TrySelectRibbonDown: @ 0x081CFCCC
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0xc]
@@ -310,10 +310,10 @@ _081CFD0E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CFCCC
+	thumb_func_end TrySelectRibbonDown
 
-	thumb_func_start sub_081CFD14
-sub_081CFD14: @ 0x081CFD14
+	thumb_func_start TrySelectRibbonLeft
+TrySelectRibbonLeft: @ 0x081CFD14
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrh r4, [r5, #0xc]
@@ -333,10 +333,10 @@ _081CFD32:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CFD14
+	thumb_func_end TrySelectRibbonLeft
 
-	thumb_func_start sub_081CFD38
-sub_081CFD38: @ 0x081CFD38
+	thumb_func_start TrySelectRibbonRight
+TrySelectRibbonRight: @ 0x081CFD38
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrh r4, [r5, #0xc]
@@ -370,10 +370,10 @@ _081CFD6E:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CFD38
+	thumb_func_end TrySelectRibbonRight
 
-	thumb_func_start sub_081CFD74
-sub_081CFD74: @ 0x081CFD74
+	thumb_func_start GetRibbonsSummaryCurrentIndex
+GetRibbonsSummaryCurrentIndex: @ 0x081CFD74
 	push {lr}
 	movs r0, #0xd
 	bl GetSubstructPtr
@@ -381,10 +381,10 @@ sub_081CFD74: @ 0x081CFD74
 	ldrh r0, [r0, #2]
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CFD74
+	thumb_func_end GetRibbonsSummaryCurrentIndex
 
-	thumb_func_start sub_081CFD84
-sub_081CFD84: @ 0x081CFD84
+	thumb_func_start GetRibbonsSummaryMonListCount
+GetRibbonsSummaryMonListCount: @ 0x081CFD84
 	push {lr}
 	movs r0, #0xd
 	bl GetSubstructPtr
@@ -392,7 +392,7 @@ sub_081CFD84: @ 0x081CFD84
 	ldrh r0, [r0]
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CFD84
+	thumb_func_end GetRibbonsSummaryMonListCount
 
 	thumb_func_start GetCurrMonInfo1
 GetCurrMonInfo1: @ 0x081CFD94
@@ -679,8 +679,8 @@ _081CFFB4:
 	bx r0
 	thumb_func_end sub_081CFEC4
 
-	thumb_func_start sub_081CFFC4
-sub_081CFFC4: @ 0x081CFFC4
+	thumb_func_start GetNormalRibbonIds
+GetNormalRibbonIds: @ 0x081CFFC4
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xd
@@ -692,10 +692,10 @@ sub_081CFFC4: @ 0x081CFFC4
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CFFC4
+	thumb_func_end GetNormalRibbonIds
 
-	thumb_func_start sub_081CFFDC
-sub_081CFFDC: @ 0x081CFFDC
+	thumb_func_start GetGiftRibbonIds
+GetGiftRibbonIds: @ 0x081CFFDC
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xd
@@ -707,10 +707,10 @@ sub_081CFFDC: @ 0x081CFFDC
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CFFDC
+	thumb_func_end GetGiftRibbonIds
 
-	thumb_func_start sub_081CFFF4
-sub_081CFFF4: @ 0x081CFFF4
+	thumb_func_start GetSelectedPosition
+GetSelectedPosition: @ 0x081CFFF4
 	push {lr}
 	movs r0, #0xd
 	bl GetSubstructPtr
@@ -718,10 +718,10 @@ sub_081CFFF4: @ 0x081CFFF4
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CFFF4
+	thumb_func_end GetSelectedPosition
 
-	thumb_func_start sub_081D0004
-sub_081D0004: @ 0x081D0004
+	thumb_func_start GetRibbonId
+GetRibbonId: @ 0x081D0004
 	push {lr}
 	movs r0, #0xd
 	bl GetSubstructPtr
@@ -741,10 +741,10 @@ _081D0020:
 	ldr r0, [r1]
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D0004
+	thumb_func_end GetRibbonId
 
-	thumb_func_start sub_081D0028
-sub_081D0028: @ 0x081D0028
+	thumb_func_start OpenRibbonsSummaryMenu
+OpenRibbonsSummaryMenu: @ 0x081D0028
 	push {r4, lr}
 	ldr r1, _081D004C
 	movs r0, #0xe
@@ -770,10 +770,10 @@ _081D005A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D0028
+	thumb_func_end OpenRibbonsSummaryMenu
 
-	thumb_func_start sub_081D0060
-sub_081D0060: @ 0x081D0060
+	thumb_func_start CreateRibbonsSummaryLoopedTask
+CreateRibbonsSummaryLoopedTask: @ 0x081D0060
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xe
@@ -794,7 +794,7 @@ sub_081D0060: @ 0x081D0060
 	.align 2, 0
 _081D0088: .4byte 0x085F721C
 _081D008C: .4byte 0x081D0109
-	thumb_func_end sub_081D0060
+	thumb_func_end CreateRibbonsSummaryLoopedTask
 
 	thumb_func_start sub_081D0090
 sub_081D0090: @ 0x081D0090
@@ -812,8 +812,8 @@ sub_081D00A0: @ 0x081D00A0
 	.align 2, 0
 	thumb_func_end sub_081D00A0
 
-	thumb_func_start sub_081D00A4
-sub_081D00A4: @ 0x081D00A4
+	thumb_func_start FreeRibbonsSummaryScreen2
+FreeRibbonsSummaryScreen2: @ 0x081D00A4
 	push {r4, lr}
 	movs r0, #0xe
 	bl GetSubstructPtr
@@ -827,7 +827,7 @@ sub_081D00A4: @ 0x081D00A4
 	ldrb r0, [r4, #0xe]
 	bl RemoveWindow
 	adds r0, r4, #0
-	bl sub_081D0894
+	bl DestroyRibbonsMonFrontPic
 	movs r0, #9
 	bl FreeSpriteTilesByTag
 	movs r0, #0xf
@@ -849,7 +849,7 @@ sub_081D00A4: @ 0x081D00A4
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081D00A4
+	thumb_func_end FreeRibbonsSummaryScreen2
 
 	thumb_func_start sub_081D0108
 sub_081D0108: @ 0x081D0108
@@ -976,7 +976,7 @@ _081D0224:
 	cmp r0, #0
 	bne _081D02F4
 	adds r0, r5, #0
-	bl sub_081D0510
+	bl AddRibbonCountWindow
 	movs r0, #0
 	b _081D02FA
 _081D0238:
@@ -985,7 +985,7 @@ _081D0238:
 	cmp r0, #0
 	bne _081D02F4
 	adds r0, r5, #0
-	bl sub_081D067C
+	bl AddRibbonSummaryMonNameWindow
 	movs r0, #0
 	b _081D02FA
 _081D024C:
@@ -1103,8 +1103,8 @@ _081D032E:
 	.align 2, 0
 	thumb_func_end sub_081D0304
 
-	thumb_func_start sub_081D0334
-sub_081D0334: @ 0x081D0334
+	thumb_func_start LoopedTask_SwitchRibbonsSummaryMon
+LoopedTask_SwitchRibbonsSummaryMon: @ 0x081D0334
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0xe
@@ -1181,10 +1181,10 @@ _081D03D6:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D0334
+	thumb_func_end LoopedTask_SwitchRibbonsSummaryMon
 
-	thumb_func_start sub_081D03DC
-sub_081D03DC: @ 0x081D03DC
+	thumb_func_start LoopedTask_ExpandSelectedRibbon
+LoopedTask_ExpandSelectedRibbon: @ 0x081D03DC
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xe
@@ -1205,7 +1205,7 @@ _081D03FC:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r5, #0
-	bl sub_081D0B64
+	bl UpdateAndZoomInSelectedRibbon
 	movs r0, #0
 	b _081D0436
 _081D040C:
@@ -1233,10 +1233,10 @@ _081D0436:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D03DC
+	thumb_func_end LoopedTask_ExpandSelectedRibbon
 
-	thumb_func_start sub_081D043C
-sub_081D043C: @ 0x081D043C
+	thumb_func_start LoopedTask_MoveRibbonsCursorExpanded
+LoopedTask_MoveRibbonsCursorExpanded: @ 0x081D043C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xe
@@ -1259,7 +1259,7 @@ _081D0460:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r5, #0
-	bl sub_081D0C1C
+	bl ZoomOutSelectedRibbon
 	movs r0, #0
 	b _081D04A8
 _081D0470:
@@ -1268,7 +1268,7 @@ _081D0470:
 	cmp r0, #0
 	bne _081D04A2
 	adds r0, r5, #0
-	bl sub_081D0B64
+	bl UpdateAndZoomInSelectedRibbon
 	movs r0, #0
 	b _081D04A8
 _081D0484:
@@ -1295,10 +1295,10 @@ _081D04A8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081D043C
+	thumb_func_end LoopedTask_MoveRibbonsCursorExpanded
 
-	thumb_func_start sub_081D04B0
-sub_081D04B0: @ 0x081D04B0
+	thumb_func_start LoopedTask_ShrinkExpandedRibbon
+LoopedTask_ShrinkExpandedRibbon: @ 0x081D04B0
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xe
@@ -1319,7 +1319,7 @@ _081D04D0:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r5, #0
-	bl sub_081D0C1C
+	bl ZoomOutSelectedRibbon
 	movs r0, #0
 	b _081D050A
 _081D04E0:
@@ -1347,10 +1347,10 @@ _081D050A:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D04B0
+	thumb_func_end LoopedTask_ShrinkExpandedRibbon
 
-	thumb_func_start sub_081D0510
-sub_081D0510: @ 0x081D0510
+	thumb_func_start AddRibbonCountWindow
+AddRibbonCountWindow: @ 0x081D0510
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081D0530
@@ -1366,7 +1366,7 @@ sub_081D0510: @ 0x081D0510
 	bx r0
 	.align 2, 0
 _081D0530: .4byte gPokenavUnk10Data_085F7234
-	thumb_func_end sub_081D0510
+	thumb_func_end AddRibbonCountWindow
 
 	thumb_func_start sub_081D0534
 sub_081D0534: @ 0x081D0534
@@ -1427,7 +1427,7 @@ sub_081D05AC: @ 0x081D05AC
 	push {r7}
 	sub sp, #0x10
 	adds r7, r0, #0
-	bl sub_081D0004
+	bl GetRibbonId
 	adds r5, r0, #0
 	ldr r1, _081D0608
 	add r0, sp, #0xc
@@ -1522,8 +1522,8 @@ _081D0674: .4byte 0x0000318F
 _081D0678: .4byte gPokenavUnk10Data_085F628C
 	thumb_func_end sub_081D05AC
 
-	thumb_func_start sub_081D067C
-sub_081D067C: @ 0x081D067C
+	thumb_func_start AddRibbonSummaryMonNameWindow
+AddRibbonSummaryMonNameWindow: @ 0x081D067C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081D069C
@@ -1539,7 +1539,7 @@ sub_081D067C: @ 0x081D067C
 	bx r0
 	.align 2, 0
 _081D069C: .4byte gPokenavUnk10Data_085F7240
-	thumb_func_end sub_081D067C
+	thumb_func_end AddRibbonSummaryMonNameWindow
 
 	thumb_func_start sub_081D06A0
 sub_081D06A0: @ 0x081D06A0
@@ -1684,7 +1684,7 @@ sub_081D07B8: @ 0x081D07B8
 	movs r0, #0xba
 	strb r0, [r6]
 	adds r5, r6, #1
-	bl sub_081CFD84
+	bl GetRibbonsSummaryMonListCount
 	adds r1, r0, #0
 	adds r0, r5, #0
 	movs r2, #1
@@ -1719,7 +1719,7 @@ sub_081D081C: @ 0x081D081C
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
-	bl sub_081CFD74
+	bl GetRibbonsSummaryCurrentIndex
 	adds r1, r0, #0
 	adds r1, #1
 	ldr r4, _081D0860
@@ -1773,14 +1773,14 @@ sub_081D0864: @ 0x081D0864
 	.align 2, 0
 	thumb_func_end sub_081D0864
 
-	thumb_func_start sub_081D0894
-sub_081D0894: @ 0x081D0894
+	thumb_func_start DestroyRibbonsMonFrontPic
+DestroyRibbonsMonFrontPic: @ 0x081D0894
 	push {lr}
 	ldrh r0, [r0, #0x10]
 	bl FreeAndDestroyMonPicSprite
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081D0894
+	thumb_func_end DestroyRibbonsMonFrontPic
 
 	thumb_func_start sub_081D08A0
 sub_081D08A0: @ 0x081D08A0
@@ -1837,7 +1837,7 @@ sub_081D08F4: @ 0x081D08F4
 	rsbs r2, r2, #0
 	movs r1, #0x28
 	movs r3, #6
-	bl sub_081D0974
+	bl StartMonSpriteSlide
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -1865,7 +1865,7 @@ sub_081D0918: @ 0x081D0918
 	adds r1, r5, #0
 	movs r2, #0x28
 	movs r3, #6
-	bl sub_081D0974
+	bl StartMonSpriteSlide
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -1894,8 +1894,8 @@ _081D096C: .4byte 0x020205AC
 _081D0970: .4byte 0x08007141
 	thumb_func_end sub_081D0950
 
-	thumb_func_start sub_081D0974
-sub_081D0974: @ 0x081D0974
+	thumb_func_start StartMonSpriteSlide
+StartMonSpriteSlide: @ 0x081D0974
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r2, #0
@@ -1917,10 +1917,10 @@ sub_081D0974: @ 0x081D0974
 	bx r0
 	.align 2, 0
 _081D099C: .4byte 0x081D09A1
-	thumb_func_end sub_081D0974
+	thumb_func_end StartMonSpriteSlide
 
-	thumb_func_start sub_081D09A0
-sub_081D09A0: @ 0x081D09A0
+	thumb_func_start SpriteCB_MonSpriteSlide
+SpriteCB_MonSpriteSlide: @ 0x081D09A0
 	push {lr}
 	adds r2, r0, #0
 	ldrh r1, [r2, #0x32]
@@ -1966,15 +1966,15 @@ _081D09EC:
 	bx r0
 	.align 2, 0
 _081D09F0: .4byte 0x08007141
-	thumb_func_end sub_081D09A0
+	thumb_func_end SpriteCB_MonSpriteSlide
 
 	thumb_func_start sub_081D09F4
 sub_081D09F4: @ 0x081D09F4
 	push {r4, r5, r6, lr}
-	bl sub_081D0A6C
+	bl ClearRibbonsSummaryBg
 	ldr r5, _081D0A64
 	adds r0, r5, #0
-	bl sub_081CFFC4
+	bl GetNormalRibbonIds
 	adds r6, r0, #0
 	ldr r2, _081D0A68
 	movs r1, #0
@@ -1986,7 +1986,7 @@ sub_081D09F4: @ 0x081D09F4
 _081D0A12:
 	ldr r0, [r4]
 	ldm r6!, {r1}
-	bl sub_081D0A8C
+	bl DrawRibbonSmall
 	ldr r1, [r4]
 	adds r1, #1
 	str r1, [r4]
@@ -1996,7 +1996,7 @@ _081D0A12:
 _081D0A26:
 	ldr r4, _081D0A64
 	adds r0, r4, #0
-	bl sub_081CFFDC
+	bl GetGiftRibbonIds
 	adds r6, r0, #0
 	ldr r2, _081D0A68
 	movs r1, #0
@@ -2009,7 +2009,7 @@ _081D0A3E:
 	ldr r0, [r4]
 	adds r0, #0x1b
 	ldm r6!, {r1}
-	bl sub_081D0A8C
+	bl DrawRibbonSmall
 	ldr r1, [r4]
 	adds r1, #1
 	str r1, [r4]
@@ -2028,8 +2028,8 @@ _081D0A64: .4byte 0x030012B4
 _081D0A68: .4byte 0x030012B8
 	thumb_func_end sub_081D09F4
 
-	thumb_func_start sub_081D0A6C
-sub_081D0A6C: @ 0x081D0A6C
+	thumb_func_start ClearRibbonsSummaryBg
+ClearRibbonsSummaryBg: @ 0x081D0A6C
 	push {lr}
 	sub sp, #8
 	movs r0, #0x20
@@ -2045,10 +2045,10 @@ sub_081D0A6C: @ 0x081D0A6C
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081D0A6C
+	thumb_func_end ClearRibbonsSummaryBg
 
-	thumb_func_start sub_081D0A8C
-sub_081D0A8C: @ 0x081D0A8C
+	thumb_func_start DrawRibbonSmall
+DrawRibbonSmall: @ 0x081D0A8C
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -2066,7 +2066,7 @@ sub_081D0A8C: @ 0x081D0A8C
 	adds r4, #4
 	add r0, sp, #8
 	adds r1, r6, #0
-	bl sub_081D0AD8
+	bl BufferSmallRibbonGfxData
 	lsls r5, r5, #0x18
 	lsrs r5, r5, #0x18
 	lsls r4, r4, #0x18
@@ -2083,10 +2083,10 @@ sub_081D0A8C: @ 0x081D0A8C
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081D0A8C
+	thumb_func_end DrawRibbonSmall
 
-	thumb_func_start sub_081D0AD8
-sub_081D0AD8: @ 0x081D0AD8
+	thumb_func_start BufferSmallRibbonGfxData
+BufferSmallRibbonGfxData: @ 0x081D0AD8
 	push {r4, r5, lr}
 	ldr r2, _081D0B14
 	lsls r1, r1, #2
@@ -2118,7 +2118,7 @@ sub_081D0AD8: @ 0x081D0AD8
 	bx r0
 	.align 2, 0
 _081D0B14: .4byte gPokenavUnk10Data_085F7258
-	thumb_func_end sub_081D0AD8
+	thumb_func_end BufferSmallRibbonGfxData
 
 	thumb_func_start sub_081D0B18
 sub_081D0B18: @ 0x081D0B18
@@ -2156,13 +2156,13 @@ _081D0B5C: .4byte gPokenavUnk10Data_085F7364
 _081D0B60: .4byte 0x020205AC
 	thumb_func_end sub_081D0B18
 
-	thumb_func_start sub_081D0B64
-sub_081D0B64: @ 0x081D0B64
+	thumb_func_start UpdateAndZoomInSelectedRibbon
+UpdateAndZoomInSelectedRibbon: @ 0x081D0B64
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
 	adds r6, r0, #0
-	bl sub_081CFFF4
+	bl GetSelectedPosition
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
@@ -2183,7 +2183,7 @@ sub_081D0B64: @ 0x081D0B64
 	strh r5, [r1, #0x20]
 	ldr r1, [r6, #0x14]
 	strh r0, [r1, #0x22]
-	bl sub_081D0004
+	bl GetRibbonId
 	adds r4, r0, #0
 	movs r0, #9
 	bl GetSpriteTileStartByTag
@@ -2240,10 +2240,10 @@ _081D0C0C: .4byte gPokenavUnk10Data_085F7258
 _081D0C10: .4byte 0x000003FF
 _081D0C14: .4byte 0xFFFFFC00
 _081D0C18: .4byte 0x081D0C55
-	thumb_func_end sub_081D0B64
+	thumb_func_end UpdateAndZoomInSelectedRibbon
 
-	thumb_func_start sub_081D0C1C
-sub_081D0C1C: @ 0x081D0C1C
+	thumb_func_start ZoomOutSelectedRibbon
+ZoomOutSelectedRibbon: @ 0x081D0C1C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x14]
@@ -2260,7 +2260,7 @@ sub_081D0C1C: @ 0x081D0C1C
 	bx r0
 	.align 2, 0
 _081D0C3C: .4byte 0x081D0C55
-	thumb_func_end sub_081D0C1C
+	thumb_func_end ZoomOutSelectedRibbon
 
 	thumb_func_start sub_081D0C40
 sub_081D0C40: @ 0x081D0C40
