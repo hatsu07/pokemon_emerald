@@ -1436,6 +1436,48 @@
       "width": 32,
       "height": 32,
       "semantic_role": "sprite_gfx"
+    },
+    "build/graphics/pokemon_storage/wallpapers/forest/tilemap_rom_exact.tilemap.lz": {
+      "key": "0854D098",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokemon_storage/wallpapers/forest/tilemap.u16",
+      "semantic_role": "wallpaper_tilemap"
+    },
+    "build/graphics/pokemon_storage/wallpapers/city/tilemap_rom_exact.tilemap.lz": {
+      "key": "0854D4D0",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokemon_storage/wallpapers/city/tilemap.u16",
+      "semantic_role": "wallpaper_tilemap"
+    },
+    "build/graphics/pokemon_storage/wallpapers/desert/tilemap_rom_exact.tilemap.lz": {
+      "key": "0854D9A0",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokemon_storage/wallpapers/desert/tilemap.u16",
+      "semantic_role": "wallpaper_tilemap"
+    },
+    "build/graphics/pokemon_storage/wallpapers/savanna/tilemap_rom_exact.tilemap.lz": {
+      "key": "0854DEF0",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokemon_storage/wallpapers/savanna/tilemap.u16",
+      "semantic_role": "wallpaper_tilemap"
+    },
+    "build/graphics/pokemon_storage/wallpapers/crag/tilemap_rom_exact.tilemap.lz": {
+      "key": "0854E430",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokemon_storage/wallpapers/crag/tilemap.u16",
+      "semantic_role": "wallpaper_tilemap"
+    },
+    "build/graphics/pokemon_storage/wallpapers/volcano/tilemap_rom_exact.tilemap.lz": {
+      "key": "0854EA50",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokemon_storage/wallpapers/volcano/tilemap.u16",
+      "semantic_role": "wallpaper_tilemap"
+    },
+    "build/graphics/pokemon_storage/wallpapers/snow/tilemap_rom_exact.tilemap.lz": {
+      "key": "0854F02C",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokemon_storage/wallpapers/snow/tilemap.u16",
+      "semantic_role": "wallpaper_tilemap"
     }
   }
 }

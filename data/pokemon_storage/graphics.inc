@@ -436,6 +436,7 @@ sWallpaperTiles_City: @ 0x0854D1B8
 sWallpaperTilemap_City: @ 0x0854D4D0
 	@ Editable 20x18 tilemap: graphics/pokemon_storage/wallpapers/city/tilemap.u16
 	.incbin "build/graphics/pokemon_storage/wallpapers/city/tilemap_rom_exact.tilemap.lz"
+	.byte 0 @ semantic-slot-padding
 	.if (. - sWallpaperTilemap_City) != 0xDC
 	.error "sWallpaperTilemap_City slot size mismatch"
 	.endif
@@ -482,6 +483,7 @@ sWallpaperTiles_Savanna: @ 0x0854DADC
 sWallpaperTilemap_Savanna: @ 0x0854DEF0
 	@ Editable 20x18 tilemap: graphics/pokemon_storage/wallpapers/savanna/tilemap.u16
 	.incbin "build/graphics/pokemon_storage/wallpapers/savanna/tilemap_rom_exact.tilemap.lz"
+	.byte 0 @ semantic-slot-padding
 	.if (. - sWallpaperTilemap_Savanna) != 0x104
 	.error "sWallpaperTilemap_Savanna slot size mismatch"
 	.endif
@@ -505,6 +507,7 @@ sWallpaperTiles_Crag: @ 0x0854E034
 sWallpaperTilemap_Crag: @ 0x0854E430
 	@ Editable 20x18 tilemap: graphics/pokemon_storage/wallpapers/crag/tilemap.u16
 	.incbin "build/graphics/pokemon_storage/wallpapers/crag/tilemap_rom_exact.tilemap.lz"
+	.byte 0 @ semantic-slot-padding
 	.if (. - sWallpaperTilemap_Crag) != 0xF0
 	.error "sWallpaperTilemap_Crag slot size mismatch"
 	.endif
@@ -551,6 +554,7 @@ sWallpaperTiles_Snow: @ 0x0854EBCC
 sWallpaperTilemap_Snow: @ 0x0854F02C
 	@ Editable 20x18 tilemap: graphics/pokemon_storage/wallpapers/snow/tilemap.u16
 	.incbin "build/graphics/pokemon_storage/wallpapers/snow/tilemap_rom_exact.tilemap.lz"
+	.byte 0, 0, 0 @ semantic-slot-padding
 	.if (. - sWallpaperTilemap_Snow) != 0x10C
 	.error "sWallpaperTilemap_Snow slot size mismatch"
 	.endif
