@@ -6,8 +6,11 @@
 が分かりにくい状態です。
 
 `tools/map_layout_editor.py` を使うと、マップ配置と primary / secondary の
-メタタイルプレビュー画像を並べた静的HTMLエディタを生成できます。
+メタタイルを並べた静的HTMLエディタを生成できます。
 全マップ分のHTMLは `map_layout_editor/` に登録してあります。
+Metatile画像は既存の単体 `metatiles_preview.png` ではなく、そのマップの
+primary / secondary をゲームと同じVRAM番号・BGパレット配置で合成した
+エディタ用PNGを `map_layout_editor/assets/metatiles/` に生成します。
 
 ```sh
 python3 tools/map_layout_editor.py list --filter Petalburg
@@ -31,6 +34,8 @@ Braveなど通常のブラウザでHTMLファイルを開いてください。
 - `Primary` / `Secondary` ボタンでタイルセットを切り替えます。
 - `表示` の `マップチップ` でマップチップ画像、`メタタイル値` で半透明の
   メタタイルID表示を切り替えます。
+- `ズーム` は左側のマップ表示倍率です。初期値の `1x` は実機と同じ
+  1メタタイル16px表示です。
 - `編集` が `メタタイル` のとき、左側の `Map` のセルをクリックすると、
   選択中のメタタイルに差し替わります。
 - `編集` が `進入` のとき、左側の `Map` のセルをクリックすると、選択中の
@@ -65,6 +70,6 @@ Braveなど通常のブラウザでHTMLファイルを開いてください。
 - エディタは意図的に静的HTMLで、追跡対象のソースファイルには直接書き込みません。
 - マップレイアウトデータはまだ `data/items/items_decoration_data.inc` にあり、
   将来的には `data/maps/` 配下へ移す余地があります。
-- タイルセット画像は `graphics/tilesets/*/tiles.png`、`palettes.png`、
-  プレビュー画像から参照できますが、一部のタイルセットディレクトリ名はまだ
-  アドレス由来です。
+- タイルセット画像は `graphics/tilesets/*/tiles.png`、`palettes.png` から
+  エディタ用Metatile画像を生成します。一部のタイルセットディレクトリ名は
+  まだアドレス由来です。

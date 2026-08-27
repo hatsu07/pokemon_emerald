@@ -85,49 +85,26 @@ button.active { border-color: var(--accent); color: var(--accent); font-weight: 
   font-weight: 700;
 }
 #map {
-  display: grid;
-  gap: 0;
+  display: block;
   overflow: auto;
   max-height: calc(100vh - 150px);
   padding: 0;
   background: transparent;
 }
-.cell, .chip {
+#mapCanvas {
+  display: block;
+  image-rendering: pixelated;
+  background: #efefef;
+  cursor: crosshair;
+}
+.chip {
   width: var(--size);
   height: var(--size);
   image-rendering: pixelated;
   background-repeat: no-repeat;
   background-color: #efefef;
 }
-.cell {
-  appearance: none;
-  -webkit-appearance: none;
-  border: 0;
-  border-radius: 0;
-  margin: 0;
-  padding: 0;
-  position: relative;
-  overflow: hidden;
-}
-.cell.changed { outline: 2px solid #c43b34; outline-offset: -2px; }
-.cell.tile-hidden {
-  background-image: none !important;
-}
-.metatile-overlay {
-  position: absolute;
-  inset: 0;
-  display: none;
-  place-items: center;
-  background: rgba(11, 110, 105, .62);
-  color: #fff;
-  font: 700 8px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, .55);
-  pointer-events: none;
-}
-.cell.show-metatile .metatile-overlay {
-  display: grid;
-}
-.cell:hover, .chip:hover, .chip.selected { outline: 2px solid var(--accent); outline-offset: -2px; }
+.chip:hover, .chip.selected { outline: 2px solid var(--accent); outline-offset: -2px; }
 #chips {
   display: grid;
   grid-template-columns: repeat(16, 32px);
@@ -184,6 +161,13 @@ textarea {
       <strong>表示</strong>
       <button id="toggleMapChips" class="active">マップチップ</button>
       <button id="toggleMetatileOverlay">メタタイル値</button>
+      <label class="field">ズーム
+        <select id="mapZoom">
+          <option value="16">1x</option>
+          <option value="24">1.5x</option>
+          <option value="32">2x</option>
+        </select>
+      </label>
     </div>
     <div class="toolbar">
       <strong>編集</strong>
@@ -198,7 +182,7 @@ textarea {
         </select>
       </label>
     </div>
-    <div id="map"></div>
+    <div id="map"><canvas id="mapCanvas"></canvas></div>
   </section>
   <section>
     <div class="toolbar">
@@ -239,7 +223,7 @@ textarea {
     <textarea id="attrAsm" spellcheck="false"></textarea>
   </section>
 </main>
-<script id="payload" type="application/json">{"layout": {"name": "BattleColosseum_2P", "width": 14, "height": 9, "source": "data/items/items_decoration_data.inc", "line": 28779, "primaryTileset": "gTileset_Building", "secondaryTileset": "gTileset_CableClub", "dataLabel": "gMapData_BattleColosseum_2P", "values": [1640, 1641, 1642, 1642, 1642, 1643, 1644, 1644, 1645, 1642, 1642, 1642, 1647, 1615, 1648, 1649, 1650, 1650, 1650, 1651, 1652, 1652, 1653, 1650, 1650, 1650, 1655, 1623, 1656, 1657, 1658, 1658, 1658, 1659, 1660, 1660, 1661, 1658, 1658, 1658, 1663, 1631, 1664, 12929, 12930, 12876, 12877, 12931, 12932, 12932, 12933, 12877, 12878, 12930, 12934, 1671, 1676, 12938, 12885, 12884, 12885, 12885, 12898, 12899, 12885, 12885, 12886, 12885, 12939, 1677, 1676, 12938, 12885, 12896, 12885, 12885, 12900, 12901, 12885, 12885, 12897, 12885, 12939, 1677, 1676, 12938, 12885, 12884, 12885, 12885, 12902, 12903, 12885, 12885, 12886, 12885, 12939, 1677, 1672, 12937, 12885, 12892, 12893, 12893, 12893, 12893, 12893, 12893, 12894, 12885, 12942, 1679, 1537, 1537, 1537, 1537, 1537, 1537, 12833, 12833, 1537, 1537, 1537, 1537, 1537, 1537]}, "sheets": [{"role": "primary", "label": "gTileset_Building", "directory": "016_building", "url": "../graphics/tilesets/016_building/metatiles_preview.png", "width": 256, "height": 16, "cols": 16, "rows": 1, "attributesLabel": "gMetatileAttributes_InsideBuilding", "attributes": [0, 0, 134, 134, 131, 131, 101, 101]}, {"role": "secondary", "label": "gTileset_CableClub", "directory": "025_08331fec", "url": "../graphics/tilesets/025_08331fec/metatiles_preview.png", "width": 256, "height": 256, "cols": 16, "rows": 16, "attributesLabel": "gMetatileAttributes_CableClub", "attributes": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 0, 0, 101, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 101, 101, 0, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 0, 4096, 4096, 0, 4096, 4096, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 0, 0, 0, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 0, 4096, 4096, 4096, 0, 4096, 4096, 4096, 0, 4096, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 0, 4096, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4224, 4096, 4096, 4224, 0, 0, 0, 4128, 4096, 4224, 4224, 4096, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 0, 4096, 4096, 4096, 4096, 4096, 4128, 4128, 0, 4128, 4096, 4096, 4128, 4096, 4128, 4128, 0, 4128, 4128, 4128, 4128, 4128, 4128, 4128, 32, 4128, 4128, 4128, 4128, 4128, 4128, 4128, 32]}], "behaviorFlags": [4, 0, 5, 5, 0, 1, 5, 4, 5, 4, 4, 5, 4, 4, 4, 4, 7, 7, 7, 6, 6, 7, 4, 4, 0, 6, 0, 4, 4, 0, 0, 0, 4, 4, 7, 4, 5, 5, 4, 4, 4, 4, 7, 4, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 6, 6, 6, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 4, 6, 0, 4, 4, 4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 4, 0, 0, 4, 4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}</script>
+<script id="payload" type="application/json">{"layout": {"name": "BattleColosseum_2P", "width": 14, "height": 9, "source": "data/items/items_decoration_data.inc", "line": 28779, "primaryTileset": "gTileset_Building", "secondaryTileset": "gTileset_CableClub", "dataLabel": "gMapData_BattleColosseum_2P", "values": [1640, 1641, 1642, 1642, 1642, 1643, 1644, 1644, 1645, 1642, 1642, 1642, 1647, 1615, 1648, 1649, 1650, 1650, 1650, 1651, 1652, 1652, 1653, 1650, 1650, 1650, 1655, 1623, 1656, 1657, 1658, 1658, 1658, 1659, 1660, 1660, 1661, 1658, 1658, 1658, 1663, 1631, 1664, 12929, 12930, 12876, 12877, 12931, 12932, 12932, 12933, 12877, 12878, 12930, 12934, 1671, 1676, 12938, 12885, 12884, 12885, 12885, 12898, 12899, 12885, 12885, 12886, 12885, 12939, 1677, 1676, 12938, 12885, 12896, 12885, 12885, 12900, 12901, 12885, 12885, 12897, 12885, 12939, 1677, 1676, 12938, 12885, 12884, 12885, 12885, 12902, 12903, 12885, 12885, 12886, 12885, 12939, 1677, 1672, 12937, 12885, 12892, 12893, 12893, 12893, 12893, 12893, 12893, 12894, 12885, 12942, 1679, 1537, 1537, 1537, 1537, 1537, 1537, 12833, 12833, 1537, 1537, 1537, 1537, 1537, 1537]}, "sheets": [{"role": "primary", "label": "gTileset_Building", "directory": "016_building", "url": "assets/metatiles/Building__CableClub__Building__primary.png", "width": 256, "height": 16, "cols": 16, "rows": 1, "attributesLabel": "gMetatileAttributes_InsideBuilding", "attributes": [0, 0, 134, 134, 131, 131, 101, 101]}, {"role": "secondary", "label": "gTileset_CableClub", "directory": "025_08331fec", "url": "assets/metatiles/Building__CableClub__CableClub__secondary.png", "width": 256, "height": 256, "cols": 16, "rows": 16, "attributesLabel": "gMetatileAttributes_CableClub", "attributes": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 0, 0, 101, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 101, 101, 0, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 0, 4096, 4096, 0, 4096, 4096, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 0, 0, 0, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 0, 4096, 4096, 4096, 0, 4096, 4096, 4096, 0, 4096, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 0, 4096, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4224, 4096, 4096, 4224, 0, 0, 0, 4128, 4096, 4224, 4224, 4096, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 0, 4096, 4096, 4096, 4096, 4096, 4128, 4128, 0, 4128, 4096, 4096, 4128, 4096, 4128, 4128, 0, 4128, 4128, 4128, 4128, 4128, 4128, 4128, 32, 4128, 4128, 4128, 4128, 4128, 4128, 4128, 32]}], "behaviorFlags": [4, 0, 5, 5, 0, 1, 5, 4, 5, 4, 4, 5, 4, 4, 4, 4, 7, 7, 7, 6, 6, 7, 4, 4, 0, 6, 0, 4, 4, 0, 0, 0, 4, 4, 7, 4, 5, 5, 4, 4, 4, 4, 7, 4, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 6, 6, 6, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 4, 6, 0, 4, 4, 4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 4, 0, 0, 4, 4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}</script>
 <script>
 const payload = JSON.parse(document.getElementById("payload").textContent);
 const layout = payload.layout;
@@ -275,6 +259,10 @@ const behaviorBadgesEl = document.getElementById("behaviorBadges");
 const collisionPaintEl = document.getElementById("collisionPaint");
 const toggleMapChipsEl = document.getElementById("toggleMapChips");
 const toggleMetatileOverlayEl = document.getElementById("toggleMetatileOverlay");
+const mapCanvasEl = document.getElementById("mapCanvas");
+const mapCtx = mapCanvasEl.getContext("2d");
+const mapZoomEl = document.getElementById("mapZoom");
+let mapDisplaySize = 16;
 
 document.getElementById("meta").textContent =
   `${layout.width} x ${layout.height} | ${layout.primaryTileset} + ${layout.secondaryTileset} | ${layout.source}:${layout.line}`;
@@ -359,47 +347,64 @@ function spriteStyle(id, displaySize) {
   ].join(";");
 }
 
+function loadSheetImages() {
+  return Promise.all(Object.values(sheets).map(sheet => new Promise(resolve => {
+    const image = new Image();
+    image.addEventListener("load", () => {
+      sheet.image = image;
+      resolve();
+    });
+    image.addEventListener("error", resolve);
+    image.src = sheet.url;
+  })));
+}
+
 function renderMap() {
-  mapEl.style.gridTemplateColumns = `repeat(${layout.width}, 24px)`;
-  mapEl.textContent = "";
+  mapCanvasEl.width = layout.width * mapDisplaySize;
+  mapCanvasEl.height = layout.height * mapDisplaySize;
+  mapCanvasEl.style.width = `${layout.width * mapDisplaySize}px`;
+  mapCanvasEl.style.height = `${layout.height * mapDisplaySize}px`;
+  mapCtx.imageSmoothingEnabled = false;
+  mapCtx.clearRect(0, 0, mapCanvasEl.width, mapCanvasEl.height);
+  if (!showMapChips) {
+    mapCtx.fillStyle = "#efefef";
+    mapCtx.fillRect(0, 0, mapCanvasEl.width, mapCanvasEl.height);
+  }
   values.forEach((value, index) => {
-    const behavior = behaviorForId(value);
-    const cellClasses = ["cell"];
-    if (value !== original[index]) {
-      cellClasses.push("changed");
-    }
-    if (collisionOfCell(value)) {
-      cellClasses.push("impassable");
-    }
-    if (isSurfableBehavior(behavior)) {
-      cellClasses.push("surfable");
-    }
-    if (!showMapChips) {
-      cellClasses.push("tile-hidden");
-    }
-    if (showMetatileOverlay) {
-      cellClasses.push("show-metatile");
-    }
-    const cell = document.createElement("button");
-    cell.className = cellClasses.join(" ");
-    cell.style.cssText = spriteStyle(value, 24);
+    const [sheet, localId] = chooseSheet(value);
+    const col = localId % sheet.cols;
+    const row = Math.floor(localId / sheet.cols);
     const x = index % layout.width;
     const y = Math.floor(index / layout.width);
-    cell.title = `(${x}, ${y}) raw=0x${hex(value)} metatile=0x${hex(value & metatileMask, 3)} collision=${collisionOfCell(value)} behavior=0x${hex(behavior, 2)}`;
-    const overlay = document.createElement("span");
-    overlay.className = "metatile-overlay";
-    overlay.textContent = hex(value & metatileMask, 3);
-    cell.appendChild(overlay);
-    cell.addEventListener("click", () => {
-      if (editMode === "collision") {
-        values[index] = (values[index] & ~mapCollisionMask) | ((collisionPaint & 3) << 10);
-      } else {
-        values[index] = (values[index] & ~metatileMask) | selectedId;
-      }
-      renderMap();
-      refreshExport();
-    });
-    mapEl.appendChild(cell);
+    const dx = x * mapDisplaySize;
+    const dy = y * mapDisplaySize;
+    if (showMapChips && sheet.image) {
+      mapCtx.drawImage(
+        sheet.image,
+        col * tileSize,
+        row * tileSize,
+        tileSize,
+        tileSize,
+        dx,
+        dy,
+        mapDisplaySize,
+        mapDisplaySize
+      );
+    }
+    if (showMetatileOverlay) {
+      mapCtx.fillStyle = "rgba(11, 110, 105, .62)";
+      mapCtx.fillRect(dx, dy, mapDisplaySize, mapDisplaySize);
+      mapCtx.fillStyle = "#fff";
+      mapCtx.font = "700 8px ui-monospace, SFMono-Regular, Consolas, monospace";
+      mapCtx.textAlign = "center";
+      mapCtx.textBaseline = "middle";
+      mapCtx.fillText(hex(value & metatileMask, 3), dx + mapDisplaySize / 2, dy + mapDisplaySize / 2);
+    }
+    if (value !== original[index]) {
+      mapCtx.strokeStyle = "#c43b34";
+      mapCtx.lineWidth = 2;
+      mapCtx.strokeRect(dx + 1, dy + 1, mapDisplaySize - 2, mapDisplaySize - 2);
+    }
   });
 }
 
@@ -528,6 +533,40 @@ document.querySelectorAll(".mode").forEach(button => {
   });
 });
 
+mapCanvasEl.addEventListener("click", event => {
+  const rect = mapCanvasEl.getBoundingClientRect();
+  const scaleX = mapCanvasEl.width / rect.width;
+  const scaleY = mapCanvasEl.height / rect.height;
+  const x = Math.floor(((event.clientX - rect.left) * scaleX) / mapDisplaySize);
+  const y = Math.floor(((event.clientY - rect.top) * scaleY) / mapDisplaySize);
+  if (x < 0 || x >= layout.width || y < 0 || y >= layout.height) {
+    return;
+  }
+  const index = y * layout.width + x;
+  if (editMode === "collision") {
+    values[index] = (values[index] & ~mapCollisionMask) | ((collisionPaint & 3) << 10);
+  } else {
+    values[index] = (values[index] & ~metatileMask) | selectedId;
+  }
+  renderMap();
+  refreshExport();
+});
+
+mapCanvasEl.addEventListener("mousemove", event => {
+  const rect = mapCanvasEl.getBoundingClientRect();
+  const scaleX = mapCanvasEl.width / rect.width;
+  const scaleY = mapCanvasEl.height / rect.height;
+  const x = Math.floor(((event.clientX - rect.left) * scaleX) / mapDisplaySize);
+  const y = Math.floor(((event.clientY - rect.top) * scaleY) / mapDisplaySize);
+  if (x < 0 || x >= layout.width || y < 0 || y >= layout.height) {
+    return;
+  }
+  const index = y * layout.width + x;
+  const value = values[index];
+  const behavior = behaviorForId(value);
+  mapCanvasEl.title = `(${x}, ${y}) raw=0x${hex(value)} metatile=0x${hex(value & metatileMask, 3)} collision=${collisionOfCell(value)} behavior=0x${hex(behavior, 2)}`;
+});
+
 document.getElementById("jump").addEventListener("change", event => {
   const raw = event.target.value.trim().replace(/^0x/i, "");
   const id = Number.parseInt(raw, 16);
@@ -554,6 +593,11 @@ toggleMapChipsEl.addEventListener("click", () => {
 toggleMetatileOverlayEl.addEventListener("click", () => {
   showMetatileOverlay = !showMetatileOverlay;
   toggleMetatileOverlayEl.classList.toggle("active", showMetatileOverlay);
+  renderMap();
+});
+
+mapZoomEl.addEventListener("change", () => {
+  mapDisplaySize = Number.parseInt(mapZoomEl.value, 10) || tileSize;
   renderMap();
 });
 
@@ -584,9 +628,9 @@ document.getElementById("export").addEventListener("click", refreshExport);
 
 updateSelected();
 syncAttrPanel();
-renderMap();
 renderChips();
 refreshExport();
+loadSheetImages().then(renderMap);
 </script>
 </body>
 </html>

@@ -9,6 +9,8 @@ import struct
 from html import escape
 from pathlib import Path
 
+from PIL import Image
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MAP_LAYOUT_SOURCE = ROOT / "data/items/items_decoration_data.inc"
@@ -27,11 +29,17 @@ BEHAVIOR_FLAG_VALUES = {
     "JP_METATILE_FLAG_SURFABLE": 2,
     "JP_METATILE_FLAG_UNUSED": 4,
 }
+PALETTE_CACHE: dict[Path, list[tuple[int, int, int]]] = {}
+TILE_IMAGE_CACHE: dict[Path, Image.Image] = {}
+RENDERED_SHEET_CACHE: dict[Path, tuple[Path, int, int]] = {}
 
 
 LABEL_RE = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*):")
 INCBIN_TILESET_RE = re.compile(
     r'\.incbin "build/graphics/tilesets/([^"]+)/(tiles[.]4bpp(?:[.]lz)?)"'
+)
+INCBIN_PALETTE_RE = re.compile(
+    r'\.incbin "build/graphics/tilesets/([^"]+)/(palettes[.]gbapal)"'
 )
 SEMANTIC_TILESET_RE = re.compile(r"^\s*semantic_tileset\s+(.+)$")
 MAP_LAYOUT_RE = re.compile(r"^gMapLayout_([A-Za-z0-9_]+):")
@@ -95,6 +103,159 @@ def png_dimensions(path: Path) -> tuple[int, int]:
     if header[:8] != b"\x89PNG\r\n\x1a\n" or header[12:16] != b"IHDR":
         raise ValueError(f"{path} is not a PNG")
     return struct.unpack(">II", header[16:24])
+
+
+def safe_asset_name(text: str) -> str:
+    return re.sub(r"[^A-Za-z0-9_.-]+", "_", text.removeprefix("gTileset_"))
+
+
+def read_palette(path: Path) -> list[tuple[int, int, int]]:
+    if path in PALETTE_CACHE:
+        return PALETTE_CACHE[path]
+
+    image = Image.open(path).convert("RGB")
+    colors: list[tuple[int, int, int]] = []
+    for y in range(image.height):
+        for x in range(image.width):
+            colors.append(image.getpixel((x, y)))
+    PALETTE_CACHE[path] = colors
+    return colors
+
+
+def read_tile_image(path: Path) -> Image.Image:
+    if path not in TILE_IMAGE_CACHE:
+        TILE_IMAGE_CACHE[path] = Image.open(path)
+    return TILE_IMAGE_CACHE[path]
+
+
+def apply_tileset_palette(
+    global_palette: list[tuple[int, int, int]],
+    tileset: dict | None,
+    dest_color: int,
+    size_bytes: int,
+) -> None:
+    if tileset is None:
+        return
+
+    source = read_palette(ROOT / "graphics/tilesets" / tileset["palettes_directory"] / "palettes.png")
+    color_count = size_bytes // 2
+    if tileset["is_secondary"]:
+        source_start = 0xC0 // 2
+        for i in range(color_count):
+            src = source_start + i
+            dst = dest_color + i
+            if src < len(source) and dst < len(global_palette):
+                global_palette[dst] = source[src]
+    else:
+        if dest_color < len(global_palette):
+            global_palette[dest_color] = (0, 0, 0)
+        for i in range(1, color_count):
+            dst = dest_color + i
+            if i < len(source) and dst < len(global_palette):
+                global_palette[dst] = source[i]
+
+
+def build_global_palette(
+    primary_tileset: dict | None,
+    secondary_tileset: dict | None,
+) -> list[tuple[int, int, int]]:
+    global_palette = [(0, 0, 0)] * 256
+    apply_tileset_palette(global_palette, primary_tileset, 0x00, 0xC0)
+    apply_tileset_palette(global_palette, secondary_tileset, 0x60, 0xE0)
+    return global_palette
+
+
+def crop_vram_tile(
+    tile_id: int,
+    primary_image: Image.Image | None,
+    secondary_image: Image.Image | None,
+) -> Image.Image:
+    if tile_id >= SECONDARY_BASE and secondary_image is not None:
+        image = secondary_image
+        local_id = tile_id - SECONDARY_BASE
+    else:
+        image = primary_image or secondary_image
+        local_id = tile_id
+
+    if image is None:
+        return Image.new("P", (8, 8), 0)
+
+    cols = image.width // 8
+    if cols == 0:
+        return Image.new("P", (8, 8), 0)
+
+    x = (local_id % cols) * 8
+    y = (local_id // cols) * 8
+    if x + 8 > image.width or y + 8 > image.height:
+        return Image.new("P", (8, 8), 0)
+    return image.crop((x, y, x + 8, y + 8))
+
+
+def render_metatile_sheet_asset(
+    label: str,
+    tileset: dict,
+    primary_label: str,
+    primary_tileset: dict | None,
+    secondary_label: str,
+    secondary_tileset: dict | None,
+    output_path: Path,
+    role: str,
+) -> tuple[Path, int, int]:
+    asset_dir = output_path.parent / "assets" / "metatiles"
+    asset_dir.mkdir(parents=True, exist_ok=True)
+    asset = asset_dir / (
+        f"{safe_asset_name(primary_label)}__{safe_asset_name(secondary_label)}__"
+        f"{safe_asset_name(label)}__{role}.png"
+    )
+    if asset in RENDERED_SHEET_CACHE:
+        return RENDERED_SHEET_CACHE[asset]
+
+    global_palette = build_global_palette(primary_tileset, secondary_tileset)
+    primary_image = None
+    secondary_image = None
+    if primary_tileset is not None:
+        primary_image = read_tile_image(
+            ROOT / "graphics/tilesets" / primary_tileset["directory"] / "tiles.png"
+        )
+    if secondary_tileset is not None:
+        secondary_image = read_tile_image(
+            ROOT / "graphics/tilesets" / secondary_tileset["directory"] / "tiles.png"
+        )
+
+    metatiles = tileset["metatiles"]
+    count = len(metatiles) // 8
+    cols = 16
+    rows = (count + cols - 1) // cols
+    sheet = Image.new("RGBA", (cols * TILE_SIZE, rows * TILE_SIZE), (0, 0, 0, 0))
+
+    for metatile_id in range(count):
+        cell = Image.new("RGBA", (TILE_SIZE, TILE_SIZE), (0, 0, 0, 0))
+        entries = metatiles[metatile_id * 8:metatile_id * 8 + 8]
+        for layer in range(2):
+            for pos, entry in enumerate(entries[layer * 4:layer * 4 + 4]):
+                tile_id = entry & 0x3FF
+                tile = crop_vram_tile(tile_id, primary_image, secondary_image)
+                if entry & 0x400:
+                    tile = tile.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+                if entry & 0x800:
+                    tile = tile.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+
+                palette_base = ((entry >> 12) & 0xF) * 16
+                rgba = Image.new("RGBA", (8, 8), (0, 0, 0, 0))
+                for y in range(8):
+                    for x in range(8):
+                        color_id = tile.getpixel((x, y)) & 0xF
+                        if layer == 1 and color_id == 0:
+                            continue
+                        color = global_palette[palette_base + color_id]
+                        rgba.putpixel((x, y), (*color, 255))
+                cell.alpha_composite(rgba, ((pos & 1) * 8, (pos >> 1) * 8))
+
+        sheet.alpha_composite(cell, ((metatile_id % cols) * TILE_SIZE, (metatile_id // cols) * TILE_SIZE))
+
+    sheet.save(asset)
+    RENDERED_SHEET_CACHE[asset] = (asset, sheet.width, sheet.height)
+    return RENDERED_SHEET_CACHE[asset]
 
 
 def collect_labeled_words(lines: list[str], prefix: str) -> dict[str, list[int]]:
@@ -164,12 +325,15 @@ def parse_map_layouts(path: Path = MAP_LAYOUT_SOURCE) -> dict[str, dict]:
 
 def parse_tilesets() -> dict[str, dict]:
     tiles_label_to_dir: dict[str, str] = {}
+    palettes_label_to_dir: dict[str, str] = {}
     tileset_to_info: dict[str, dict] = {}
     attrs: dict[str, list[int]] = {}
+    metatiles: dict[str, list[int]] = {}
 
     for path in ITEM_DATA_SOURCES:
         lines = path.read_text().splitlines()
         attrs.update(collect_labeled_words(lines, "gMetatileAttributes_"))
+        metatiles.update(collect_labeled_words(lines, "gMetatiles_"))
         current_label: str | None = None
         for line in lines:
             label = LABEL_RE.match(line)
@@ -182,38 +346,73 @@ def parse_tilesets() -> dict[str, dict]:
                 if incbin:
                     tiles_label_to_dir[current_label] = incbin.group(1)
 
+            if current_label and current_label.startswith("gTilesetPalettes_"):
+                incbin = INCBIN_PALETTE_RE.search(line)
+                if incbin:
+                    palettes_label_to_dir[current_label] = incbin.group(1)
+
             if current_label and current_label.startswith("gTileset_"):
                 tileset = SEMANTIC_TILESET_RE.match(line)
                 if tileset:
                     args = parse_args_list(tileset.group(1))
                     if len(args) >= 6:
                         tileset_to_info[current_label] = {
+                            "is_secondary": int(args[1], 0) != 0,
                             "tiles_label": args[2],
+                            "palettes_label": args[3],
+                            "metatiles_label": args[4],
                             "attributes_label": args[5],
                         }
 
     result: dict[str, dict] = {}
     for tileset, info in tileset_to_info.items():
         tiles_label = info["tiles_label"]
+        palettes_label = info["palettes_label"]
+        metatiles_label = info["metatiles_label"]
         attrs_label = info["attributes_label"]
+        metatiles_name = metatiles_label.removeprefix("gMetatiles_")
         attrs_name = attrs_label.removeprefix("gMetatileAttributes_")
-        if tiles_label in tiles_label_to_dir:
+        if (
+            tiles_label in tiles_label_to_dir
+            and palettes_label in palettes_label_to_dir
+            and metatiles_name in metatiles
+        ):
             result[tileset] = {
                 "directory": tiles_label_to_dir[tiles_label],
+                "palettes_directory": palettes_label_to_dir[palettes_label],
+                "is_secondary": info["is_secondary"],
+                "metatiles_label": metatiles_label,
+                "metatiles": metatiles[metatiles_name],
                 "attributes_label": attrs_label,
                 "attributes": attrs.get(attrs_name, []),
             }
     return result
 
 
-def sheet_info(label: str, tileset: dict, output_path: Path, role: str) -> dict:
-    directory = tileset["directory"]
-    path = ROOT / "graphics/tilesets" / directory / "metatiles_preview.png"
-    width, height = png_dimensions(path)
+def sheet_info(
+    label: str,
+    tileset: dict,
+    output_path: Path,
+    role: str,
+    primary_label: str,
+    primary_tileset: dict | None,
+    secondary_label: str,
+    secondary_tileset: dict | None,
+) -> dict:
+    path, width, height = render_metatile_sheet_asset(
+        label,
+        tileset,
+        primary_label,
+        primary_tileset,
+        secondary_label,
+        secondary_tileset,
+        output_path,
+        role,
+    )
     return {
         "role": role,
         "label": label,
-        "directory": directory,
+        "directory": tileset["directory"],
         "url": os.path.relpath(path, output_path.parent).replace(os.sep, "/"),
         "width": width,
         "height": height,
@@ -243,10 +442,34 @@ def render_html(layout: dict, tilesets: dict[str, dict], output_path: Path) -> s
     sheets = []
     primary = layout["primary_tileset"]
     secondary = layout["secondary_tileset"]
+    primary_tileset = tilesets.get(primary)
+    secondary_tileset = tilesets.get(secondary)
     if primary in tilesets:
-        sheets.append(sheet_info(primary, tilesets[primary], output_path, "primary"))
+        sheets.append(
+            sheet_info(
+                primary,
+                tilesets[primary],
+                output_path,
+                "primary",
+                primary,
+                primary_tileset,
+                secondary,
+                secondary_tileset,
+            )
+        )
     if secondary in tilesets:
-        sheets.append(sheet_info(secondary, tilesets[secondary], output_path, "secondary"))
+        sheets.append(
+            sheet_info(
+                secondary,
+                tilesets[secondary],
+                output_path,
+                "secondary",
+                primary,
+                primary_tileset,
+                secondary,
+                secondary_tileset,
+            )
+        )
     if not sheets:
         raise ValueError(f"No tileset preview images found for {layout['name']}")
 
@@ -355,49 +578,26 @@ button.active {{ border-color: var(--accent); color: var(--accent); font-weight:
   font-weight: 700;
 }}
 #map {{
-  display: grid;
-  gap: 0;
+  display: block;
   overflow: auto;
   max-height: calc(100vh - 150px);
   padding: 0;
   background: transparent;
 }}
-.cell, .chip {{
+#mapCanvas {{
+  display: block;
+  image-rendering: pixelated;
+  background: #efefef;
+  cursor: crosshair;
+}}
+.chip {{
   width: var(--size);
   height: var(--size);
   image-rendering: pixelated;
   background-repeat: no-repeat;
   background-color: #efefef;
 }}
-.cell {{
-  appearance: none;
-  -webkit-appearance: none;
-  border: 0;
-  border-radius: 0;
-  margin: 0;
-  padding: 0;
-  position: relative;
-  overflow: hidden;
-}}
-.cell.changed {{ outline: 2px solid #c43b34; outline-offset: -2px; }}
-.cell.tile-hidden {{
-  background-image: none !important;
-}}
-.metatile-overlay {{
-  position: absolute;
-  inset: 0;
-  display: none;
-  place-items: center;
-  background: rgba(11, 110, 105, .62);
-  color: #fff;
-  font: 700 8px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, .55);
-  pointer-events: none;
-}}
-.cell.show-metatile .metatile-overlay {{
-  display: grid;
-}}
-.cell:hover, .chip:hover, .chip.selected {{ outline: 2px solid var(--accent); outline-offset: -2px; }}
+.chip:hover, .chip.selected {{ outline: 2px solid var(--accent); outline-offset: -2px; }}
 #chips {{
   display: grid;
   grid-template-columns: repeat(16, 32px);
@@ -454,6 +654,13 @@ textarea {{
       <strong>表示</strong>
       <button id="toggleMapChips" class="active">マップチップ</button>
       <button id="toggleMetatileOverlay">メタタイル値</button>
+      <label class="field">ズーム
+        <select id="mapZoom">
+          <option value="16">1x</option>
+          <option value="24">1.5x</option>
+          <option value="32">2x</option>
+        </select>
+      </label>
     </div>
     <div class="toolbar">
       <strong>編集</strong>
@@ -468,7 +675,7 @@ textarea {{
         </select>
       </label>
     </div>
-    <div id="map"></div>
+    <div id="map"><canvas id="mapCanvas"></canvas></div>
   </section>
   <section>
     <div class="toolbar">
@@ -545,6 +752,10 @@ const behaviorBadgesEl = document.getElementById("behaviorBadges");
 const collisionPaintEl = document.getElementById("collisionPaint");
 const toggleMapChipsEl = document.getElementById("toggleMapChips");
 const toggleMetatileOverlayEl = document.getElementById("toggleMetatileOverlay");
+const mapCanvasEl = document.getElementById("mapCanvas");
+const mapCtx = mapCanvasEl.getContext("2d");
+const mapZoomEl = document.getElementById("mapZoom");
+let mapDisplaySize = 16;
 
 document.getElementById("meta").textContent =
   `${{layout.width}} x ${{layout.height}} | ${{layout.primaryTileset}} + ${{layout.secondaryTileset}} | ${{layout.source}}:${{layout.line}}`;
@@ -629,47 +840,64 @@ function spriteStyle(id, displaySize) {{
   ].join(";");
 }}
 
+function loadSheetImages() {{
+  return Promise.all(Object.values(sheets).map(sheet => new Promise(resolve => {{
+    const image = new Image();
+    image.addEventListener("load", () => {{
+      sheet.image = image;
+      resolve();
+    }});
+    image.addEventListener("error", resolve);
+    image.src = sheet.url;
+  }})));
+}}
+
 function renderMap() {{
-  mapEl.style.gridTemplateColumns = `repeat(${{layout.width}}, 24px)`;
-  mapEl.textContent = "";
+  mapCanvasEl.width = layout.width * mapDisplaySize;
+  mapCanvasEl.height = layout.height * mapDisplaySize;
+  mapCanvasEl.style.width = `${{layout.width * mapDisplaySize}}px`;
+  mapCanvasEl.style.height = `${{layout.height * mapDisplaySize}}px`;
+  mapCtx.imageSmoothingEnabled = false;
+  mapCtx.clearRect(0, 0, mapCanvasEl.width, mapCanvasEl.height);
+  if (!showMapChips) {{
+    mapCtx.fillStyle = "#efefef";
+    mapCtx.fillRect(0, 0, mapCanvasEl.width, mapCanvasEl.height);
+  }}
   values.forEach((value, index) => {{
-    const behavior = behaviorForId(value);
-    const cellClasses = ["cell"];
-    if (value !== original[index]) {{
-      cellClasses.push("changed");
-    }}
-    if (collisionOfCell(value)) {{
-      cellClasses.push("impassable");
-    }}
-    if (isSurfableBehavior(behavior)) {{
-      cellClasses.push("surfable");
-    }}
-    if (!showMapChips) {{
-      cellClasses.push("tile-hidden");
-    }}
-    if (showMetatileOverlay) {{
-      cellClasses.push("show-metatile");
-    }}
-    const cell = document.createElement("button");
-    cell.className = cellClasses.join(" ");
-    cell.style.cssText = spriteStyle(value, 24);
+    const [sheet, localId] = chooseSheet(value);
+    const col = localId % sheet.cols;
+    const row = Math.floor(localId / sheet.cols);
     const x = index % layout.width;
     const y = Math.floor(index / layout.width);
-    cell.title = `(${{x}}, ${{y}}) raw=0x${{hex(value)}} metatile=0x${{hex(value & metatileMask, 3)}} collision=${{collisionOfCell(value)}} behavior=0x${{hex(behavior, 2)}}`;
-    const overlay = document.createElement("span");
-    overlay.className = "metatile-overlay";
-    overlay.textContent = hex(value & metatileMask, 3);
-    cell.appendChild(overlay);
-    cell.addEventListener("click", () => {{
-      if (editMode === "collision") {{
-        values[index] = (values[index] & ~mapCollisionMask) | ((collisionPaint & 3) << 10);
-      }} else {{
-        values[index] = (values[index] & ~metatileMask) | selectedId;
-      }}
-      renderMap();
-      refreshExport();
-    }});
-    mapEl.appendChild(cell);
+    const dx = x * mapDisplaySize;
+    const dy = y * mapDisplaySize;
+    if (showMapChips && sheet.image) {{
+      mapCtx.drawImage(
+        sheet.image,
+        col * tileSize,
+        row * tileSize,
+        tileSize,
+        tileSize,
+        dx,
+        dy,
+        mapDisplaySize,
+        mapDisplaySize
+      );
+    }}
+    if (showMetatileOverlay) {{
+      mapCtx.fillStyle = "rgba(11, 110, 105, .62)";
+      mapCtx.fillRect(dx, dy, mapDisplaySize, mapDisplaySize);
+      mapCtx.fillStyle = "#fff";
+      mapCtx.font = "700 8px ui-monospace, SFMono-Regular, Consolas, monospace";
+      mapCtx.textAlign = "center";
+      mapCtx.textBaseline = "middle";
+      mapCtx.fillText(hex(value & metatileMask, 3), dx + mapDisplaySize / 2, dy + mapDisplaySize / 2);
+    }}
+    if (value !== original[index]) {{
+      mapCtx.strokeStyle = "#c43b34";
+      mapCtx.lineWidth = 2;
+      mapCtx.strokeRect(dx + 1, dy + 1, mapDisplaySize - 2, mapDisplaySize - 2);
+    }}
   }});
 }}
 
@@ -798,6 +1026,40 @@ document.querySelectorAll(".mode").forEach(button => {{
   }});
 }});
 
+mapCanvasEl.addEventListener("click", event => {{
+  const rect = mapCanvasEl.getBoundingClientRect();
+  const scaleX = mapCanvasEl.width / rect.width;
+  const scaleY = mapCanvasEl.height / rect.height;
+  const x = Math.floor(((event.clientX - rect.left) * scaleX) / mapDisplaySize);
+  const y = Math.floor(((event.clientY - rect.top) * scaleY) / mapDisplaySize);
+  if (x < 0 || x >= layout.width || y < 0 || y >= layout.height) {{
+    return;
+  }}
+  const index = y * layout.width + x;
+  if (editMode === "collision") {{
+    values[index] = (values[index] & ~mapCollisionMask) | ((collisionPaint & 3) << 10);
+  }} else {{
+    values[index] = (values[index] & ~metatileMask) | selectedId;
+  }}
+  renderMap();
+  refreshExport();
+}});
+
+mapCanvasEl.addEventListener("mousemove", event => {{
+  const rect = mapCanvasEl.getBoundingClientRect();
+  const scaleX = mapCanvasEl.width / rect.width;
+  const scaleY = mapCanvasEl.height / rect.height;
+  const x = Math.floor(((event.clientX - rect.left) * scaleX) / mapDisplaySize);
+  const y = Math.floor(((event.clientY - rect.top) * scaleY) / mapDisplaySize);
+  if (x < 0 || x >= layout.width || y < 0 || y >= layout.height) {{
+    return;
+  }}
+  const index = y * layout.width + x;
+  const value = values[index];
+  const behavior = behaviorForId(value);
+  mapCanvasEl.title = `(${{x}}, ${{y}}) raw=0x${{hex(value)}} metatile=0x${{hex(value & metatileMask, 3)}} collision=${{collisionOfCell(value)}} behavior=0x${{hex(behavior, 2)}}`;
+}});
+
 document.getElementById("jump").addEventListener("change", event => {{
   const raw = event.target.value.trim().replace(/^0x/i, "");
   const id = Number.parseInt(raw, 16);
@@ -824,6 +1086,11 @@ toggleMapChipsEl.addEventListener("click", () => {{
 toggleMetatileOverlayEl.addEventListener("click", () => {{
   showMetatileOverlay = !showMetatileOverlay;
   toggleMetatileOverlayEl.classList.toggle("active", showMetatileOverlay);
+  renderMap();
+}});
+
+mapZoomEl.addEventListener("change", () => {{
+  mapDisplaySize = Number.parseInt(mapZoomEl.value, 10) || tileSize;
   renderMap();
 }});
 
@@ -854,9 +1121,9 @@ document.getElementById("export").addEventListener("click", refreshExport);
 
 updateSelected();
 syncAttrPanel();
-renderMap();
 renderChips();
 refreshExport();
+loadSheetImages().then(renderMap);
 </script>
 </body>
 </html>
