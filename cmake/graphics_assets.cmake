@@ -45,7 +45,7 @@ list(APPEND GRAPHICS_RELATIVE_OUTPUTS
     "build/graphics/battle_anims/unused/water_gfx.4bpp"
     "build/graphics/battle_anims/unused/water.tilemap.inc")
 
-# BEGIN SEMANTIC204 EXACT LZ77 CONFIG
+# BEGIN SEMANTIC211 EXACT LZ77 CONFIG
 set(LZ77_SEMANTIC_EXACT_MANIFEST
     "${CMAKE_SOURCE_DIR}/assets/lz77_semantic_exact/png8_build6_manifest.json")
 set(LZ77_SEMANTIC_EXACT_OUTPUTS
@@ -253,6 +253,13 @@ set(LZ77_SEMANTIC_EXACT_OUTPUTS
     "build/graphics/pokenav/region_map/city_maps/verdanturf_0_rom_exact.tilemap.lz"
     "build/graphics/pokenav/region_map/city_maps/mossdeep_1_rom_exact.tilemap.lz"
     "build/graphics/pokenav/region_map/city_maps/mossdeep_0_rom_exact.tilemap.lz"
+    "build/graphics/pokemon_jump/vine1_rom_exact.4bpp.lz"
+    "build/graphics/pokemon_jump/vine2_rom_exact.4bpp.lz"
+    "build/graphics/pokemon_jump/vine3_rom_exact.4bpp.lz"
+    "build/graphics/pokemon_jump/vine4_rom_exact.4bpp.lz"
+    "build/graphics/pokemon_jump/star_rom_exact.4bpp.lz"
+    "build/graphics/link/321start_static_rom_exact.4bpp.lz"
+    "build/graphics/link/321start_rom_exact.4bpp.lz"
 )
 set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/berry_crush/crusher_base.png"
@@ -447,6 +454,13 @@ set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/verdanturf_0.tilemap.u16"
     "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/mossdeep_1.tilemap.u16"
     "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/mossdeep_0.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokemon_jump/vine1.png"
+    "${CMAKE_SOURCE_DIR}/graphics/pokemon_jump/vine2.png"
+    "${CMAKE_SOURCE_DIR}/graphics/pokemon_jump/vine3.png"
+    "${CMAKE_SOURCE_DIR}/graphics/pokemon_jump/vine4.png"
+    "${CMAKE_SOURCE_DIR}/graphics/pokemon_jump/star.png"
+    "${CMAKE_SOURCE_DIR}/graphics/link/321start_static.png"
+    "${CMAKE_SOURCE_DIR}/graphics/link/321start.png"
 )
 set(LZ77_SEMANTIC_BUILD_INPUTS
     "build/graphics/dodrio_berry_picking/bg.4bpp.lz"

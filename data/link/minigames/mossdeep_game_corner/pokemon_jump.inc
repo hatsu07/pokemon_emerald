@@ -111,24 +111,24 @@ gPokemonJumpData_082CEFA0: @ 0x082CEFA0
 	.byte 0xDF, 0x2B, 0xFF, 0x7F, 0xBD, 0x42, 0x9D, 0x43, 0x00, 0x00, 0xE6, 0x1D, 0x28, 0x1E, 0x8A, 0x1E
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.globl gLz77Asset_082CF008
-gLz77Asset_082CF008: @ 0x082CF008
-	.incbin "build/assets/lz77_raw/082CF008.bin.lz"
+	.globl sVine1_Gfx
+sVine1_Gfx: @ 0x082CF008
+	.incbin "build/graphics/pokemon_jump/vine1_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_082CF128
-gLz77Asset_082CF128: @ 0x082CF128
-	.incbin "build/assets/lz77_raw/082CF128.bin.lz"
+	.globl sVine2_Gfx
+sVine2_Gfx: @ 0x082CF128
+	.incbin "build/graphics/pokemon_jump/vine2_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_082CF2FC
-gLz77Asset_082CF2FC: @ 0x082CF2FC
-	.incbin "build/assets/lz77_raw/082CF2FC.bin.lz"
-	.globl gLz77Asset_082CF42C
-gLz77Asset_082CF42C: @ 0x082CF42C
-	.incbin "build/assets/lz77_raw/082CF42C.bin.lz"
+	.globl sVine3_Gfx
+sVine3_Gfx: @ 0x082CF2FC
+	.incbin "build/graphics/pokemon_jump/vine3_rom_exact.4bpp.lz"
+	.globl sVine4_Gfx
+sVine4_Gfx: @ 0x082CF42C
+	.incbin "build/graphics/pokemon_jump/vine4_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_082CF528
-gLz77Asset_082CF528: @ 0x082CF528
-	.incbin "build/assets/lz77_raw/082CF528.bin.lz"
+	.globl sStar_Gfx
+sStar_Gfx: @ 0x082CF528
+	.incbin "build/graphics/pokemon_jump/star_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x082CF694: pokemon_jump.s: LoadSpriteSheetsAndPalettes
 	.globl gPokemonJumpData_082CF694
@@ -136,27 +136,27 @@ gPokemonJumpData_082CF694: @ 0x082CF694
 	@ analyzed canonical ROM range 0x082CF694-0x082CF6BB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082CF694 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_082CF008
+	.4byte sVine1_Gfx
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082CF698 parent=gPokemonJumpData_082CF694 sheetSize=0x600 tag=0x5
 	@ ANALYSIS: SOURCE_RANGE addr=0x082CF698 size=0x4
 	.2byte 0x600, 0x5 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082CF69C size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_082CF128
+	.4byte sVine2_Gfx
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082CF6A0 parent=gPokemonJumpData_082CF694 sheetSize=0xC00 tag=0x6
 	@ ANALYSIS: SOURCE_RANGE addr=0x082CF6A0 size=0x4
 	.2byte 0xC00, 0x6 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082CF6A4 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_082CF2FC
+	.4byte sVine3_Gfx
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082CF6A8 parent=gPokemonJumpData_082CF694 sheetSize=0x600 tag=0x7
 	@ ANALYSIS: SOURCE_RANGE addr=0x082CF6A8 size=0x4
 	.2byte 0x600, 0x7 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082CF6AC size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_082CF42C
+	.4byte sVine4_Gfx
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082CF6B0 parent=gPokemonJumpData_082CF694 sheetSize=0x600 tag=0x8
 	@ ANALYSIS: SOURCE_RANGE addr=0x082CF6B0 size=0x4
 	.2byte 0x600, 0x8 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082CF6B4 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_082CF528
+	.4byte sStar_Gfx
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082CF6B8 parent=gPokemonJumpData_082CF694 sheetSize=0x200 tag=0xA
 	@ ANALYSIS: SOURCE_RANGE addr=0x082CF6B8 size=0x4
 	.2byte 0x200, 0xA @ size, tag
@@ -429,9 +429,9 @@ gPokemonJumpData_082D1B04: @ 0x082D1B04
 	.byte 0x0F, 0xCE, 0x5C, 0x08, 0x1D, 0xCE, 0x5C, 0x08, 0x27, 0xCE, 0x5C, 0x08, 0x53, 0x73, 0x1F, 0x7C
 	.byte 0x1F, 0x7C, 0x1F, 0x7C, 0x1F, 0x7C, 0x1F, 0x7C, 0x1F, 0x7C, 0x1F, 0x7C, 0x84, 0x10, 0xD0, 0x18
 	.byte 0x1C, 0x15, 0x13, 0x21, 0x7F, 0x25, 0xD5, 0x1D, 0xFF, 0x26, 0xFF, 0x7F
-	.globl gLz77Asset_082D1B30
-gLz77Asset_082D1B30: @ 0x082D1B30
-	.incbin "build/assets/lz77_raw/082D1B30.bin.lz"
+	.globl s321Start_Static_Gfx
+s321Start_Static_Gfx: @ 0x082D1B30
+	.incbin "build/graphics/link/321start_static_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x082D1F54: pokemon_jump.s: StaticCountdown_CreateSprites, Task_StaticCountdown_Free
 	.globl gPokemonJumpData_082D1F54
@@ -467,9 +467,9 @@ gPokemonJumpData_082D1FD4: @ 0x082D1FD4
 	.byte 0xA1, 0xE4, 0x02, 0x08, 0x2D, 0xE5, 0x02, 0x08, 0xB5, 0xE6, 0x02, 0x08, 0x15, 0xE7, 0x02, 0x08
 	.byte 0x53, 0x73, 0x1F, 0x7C, 0x1F, 0x7C, 0x1F, 0x7C, 0x1F, 0x7C, 0x1F, 0x7C, 0x1F, 0x7C, 0x1F, 0x7C
 	.byte 0x84, 0x10, 0xD0, 0x18, 0x1C, 0x15, 0x13, 0x21, 0x7F, 0x25, 0xD5, 0x1D, 0xFF, 0x26, 0xFF, 0x7F
-	.globl gLz77Asset_082D2004
-gLz77Asset_082D2004: @ 0x082D2004
-	.incbin "build/assets/lz77_raw/082D2004.bin.lz"
+	.globl s321Start_Gfx
+s321Start_Gfx: @ 0x082D2004
+	.incbin "build/graphics/link/321start_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x082D2458: pokemon_jump.s: Load321StartGfx
 	.globl gPokemonJumpData_082D2458

@@ -1340,6 +1340,62 @@
       "source_kind": "u16_le_text",
       "source": "graphics/pokenav/region_map/city_maps/mossdeep_0.tilemap.u16",
       "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokemon_jump/vine1_rom_exact.4bpp.lz": {
+      "key": "082CF008",
+      "source_kind": "png",
+      "source": "graphics/pokemon_jump/vine1.png",
+      "width": 32,
+      "height": 96,
+      "semantic_role": "sprite_gfx"
+    },
+    "build/graphics/pokemon_jump/vine2_rom_exact.4bpp.lz": {
+      "key": "082CF128",
+      "source_kind": "png",
+      "source": "graphics/pokemon_jump/vine2.png",
+      "width": 32,
+      "height": 192,
+      "semantic_role": "sprite_gfx"
+    },
+    "build/graphics/pokemon_jump/vine3_rom_exact.4bpp.lz": {
+      "key": "082CF2FC",
+      "source_kind": "png",
+      "source": "graphics/pokemon_jump/vine3.png",
+      "width": 32,
+      "height": 96,
+      "semantic_role": "sprite_gfx"
+    },
+    "build/graphics/pokemon_jump/vine4_rom_exact.4bpp.lz": {
+      "key": "082CF42C",
+      "source_kind": "png",
+      "source": "graphics/pokemon_jump/vine4.png",
+      "width": 32,
+      "height": 96,
+      "semantic_role": "sprite_gfx"
+    },
+    "build/graphics/pokemon_jump/star_rom_exact.4bpp.lz": {
+      "key": "082CF528",
+      "source_kind": "png",
+      "source": "graphics/pokemon_jump/star.png",
+      "width": 32,
+      "height": 32,
+      "semantic_role": "sprite_gfx"
+    },
+    "build/graphics/link/321start_static_rom_exact.4bpp.lz": {
+      "key": "082D1B30",
+      "source_kind": "png",
+      "source": "graphics/link/321start_static.png",
+      "width": 32,
+      "height": 192,
+      "semantic_role": "sprite_gfx"
+    },
+    "build/graphics/link/321start_rom_exact.4bpp.lz": {
+      "key": "082D2004",
+      "source_kind": "png",
+      "source": "graphics/link/321start.png",
+      "width": 64,
+      "height": 112,
+      "semantic_role": "sprite_gfx"
     }
   }
 }
