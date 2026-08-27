@@ -361,7 +361,7 @@ sFlyTargetIcons_Gfx:
 	.if (. - sFlyTargetIcons_Gfx) != 0xD4
 	.error "sFlyTargetIcons_Gfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x0857D72C: contest_painting_effects.s: sub_08124DF4
+	@ pret/pokeemerald-jp direct xref for 0x0857D72C: contest_painting_effects.s: CB_FadeOutFlyMap
 .macro map_heal_location map_group, map_num, heal_location
 	.byte \map_group, \map_num, \heal_location
 .endm

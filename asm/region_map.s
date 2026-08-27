@@ -3674,7 +3674,7 @@ _08124878:
 	movs r0, #2
 	bl ShowBg
 	ldr r0, _081248C0
-	bl sub_08124900
+	bl SetFlyMapCallback
 	ldr r0, _081248C4
 	bl SetMainCallback2
 _081248A8:
@@ -3691,8 +3691,8 @@ _081248B6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081248C0: .4byte 0x08124CFD
-_081248C4: .4byte 0x081248E1
+_081248C0: .4byte CB_FadeInFlyMap + 1
+_081248C4: .4byte CB2_FlyMap + 1
 _081248C8: .4byte 0x03002360
 	thumb_func_end MCB2_FlyMap
 
@@ -3707,28 +3707,28 @@ VBlankCB_FlyMap: @ 0x081248CC
 	.align 2, 0
 	thumb_func_end VBlankCB_FlyMap
 
-	thumb_func_start sub_081248E0
-sub_081248E0: @ 0x081248E0
+	thumb_func_start CB2_FlyMap
+CB2_FlyMap: @ 0x081248E0
 	push {lr}
 	ldr r0, _081248FC
 	ldr r0, [r0]
 	ldr r0, [r0]
 	bl _call_via_r0
 	bl AnimateSprites
-	thumb_func_end sub_081248E0
+	thumb_func_end CB2_FlyMap
 
-	thumb_func_start sub_081248F0
-sub_081248F0: @ 0x081248F0
+	thumb_func_start CB2_FlyMap_Return
+CB2_FlyMap_Return: @ 0x081248F0
 	bl BuildOamBuffer
 	bl do_scheduled_bg_tilemap_copies_to_vram
 	pop {r0}
 	bx r0
 	.align 2, 0
 _081248FC: .4byte 0x02039E14
-	thumb_func_end sub_081248F0
+	thumb_func_end CB2_FlyMap_Return
 
-	thumb_func_start sub_08124900
-sub_08124900: @ 0x08124900
+	thumb_func_start SetFlyMapCallback
+SetFlyMapCallback: @ 0x08124900
 	ldr r1, _0812490C
 	ldr r1, [r1]
 	str r0, [r1]
@@ -3737,7 +3737,7 @@ sub_08124900: @ 0x08124900
 	bx lr
 	.align 2, 0
 _0812490C: .4byte 0x02039E14
-	thumb_func_end sub_08124900
+	thumb_func_end SetFlyMapCallback
 
 	thumb_func_start DrawFlyDestTextWindow
 DrawFlyDestTextWindow: @ 0x08124910
@@ -4268,18 +4268,18 @@ _08124D2E:
 	cmp r0, #0
 	bne _08124D3E
 	ldr r0, _08124D48
-	bl sub_08124900
+	bl SetFlyMapCallback
 _08124D3E:
 	add sp, #4
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08124D48: .4byte 0x08124D4D
+_08124D48: .4byte CB_FlyMapInput + 1
 	thumb_func_end CB_FadeInFlyMap
 
-	thumb_func_start sub_08124D4C
-sub_08124D4C: @ 0x08124D4C
+	thumb_func_start CB_FlyMapInput
+CB_FlyMapInput: @ 0x08124D4C
 	push {r4, lr}
 	ldr r0, _08124D70
 	ldr r0, [r0]
@@ -4326,12 +4326,12 @@ _08124DA4:
 	movs r1, #1
 	strb r1, [r0]
 	ldr r0, _08124DC4
-	bl sub_08124900
+	bl SetFlyMapCallback
 	b _08124DE0
 	.align 2, 0
 _08124DBC: .4byte 0x02039E14
 _08124DC0: .4byte 0x00000A72
-_08124DC4: .4byte 0x08124DF5
+_08124DC4: .4byte CB_FadeOutFlyMap + 1
 _08124DC8:
 	movs r0, #5
 	bl m4aSongNumStart
@@ -4342,7 +4342,7 @@ _08124DC8:
 	movs r1, #0
 	strb r1, [r0]
 	ldr r0, _08124DF0
-	bl sub_08124900
+	bl SetFlyMapCallback
 _08124DE0:
 	pop {r4}
 	pop {r0}
@@ -4350,5 +4350,5 @@ _08124DE0:
 	.align 2, 0
 _08124DE8: .4byte 0x02039E14
 _08124DEC: .4byte 0x00000A72
-_08124DF0: .4byte 0x08124DF5
-	thumb_func_end sub_08124D4C
+_08124DF0: .4byte CB_FadeOutFlyMap + 1
+	thumb_func_end CB_FlyMapInput

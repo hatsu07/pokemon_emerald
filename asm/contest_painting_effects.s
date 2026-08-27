@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_08124DF4
-sub_08124DF4: @ 0x08124DF4
+	thumb_func_start CB_FadeOutFlyMap
+CB_FadeOutFlyMap: @ 0x08124DF4
 	push {r4, lr}
 	sub sp, #4
 	ldr r4, _08124E08
@@ -147,7 +147,7 @@ _08124F02:
 	.align 2, 0
 _08124F0C: .4byte 0x081B5549
 _08124F10: .4byte 0x02039E14
-	thumb_func_end sub_08124DF4
+	thumb_func_end CB_FadeOutFlyMap
 
 	thumb_func_start ApplyImageProcessingEffects
 ApplyImageProcessingEffects: @ 0x08124F14
@@ -3629,4 +3629,3 @@ sub_08126924: @ 0x08126924
 	pop {r1}
 	bx r1
 	thumb_func_end sub_08126924
-
