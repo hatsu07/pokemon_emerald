@@ -327,3 +327,7 @@ add_agbcc_module(MYSTERY_GIFT_CLIENT_MAINSEQ_1 mystery_gift_client_mainseq_1)
 add_agbcc_module(MYSTERY_GIFT_CLIENT_MAINSEQ_5 mystery_gift_client_mainseq_5)
 add_agbcc_module(MYSTERY_GIFT_CLIENT_MAINSEQ_6 mystery_gift_client_mainseq_6)
 # END MATCHING AGBCC MYSTERY GIFT CLIENT HYBRID BATCH386
+
+# BEGIN MATCHING AGBCC DIPLOMA HYBRID BATCH387
+add_agbcc_module(DIPLOMA_INIT_CLEAR_SAVE_DATA_SCREEN_WINDOWS diploma_init_clear_save_data_screen_windows)
+# END MATCHING AGBCC DIPLOMA HYBRID BATCH387

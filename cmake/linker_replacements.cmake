@@ -390,3 +390,15 @@ replace_linker_text_placement(
     "${MYSTERY_GIFT_CLIENT_NEW_PLACEMENT}"
     "Batch386 mystery gift client")
 # END MATCHING AGBCC MYSTERY GIFT CLIENT HYBRID BATCH386
+
+# BEGIN MATCHING AGBCC DIPLOMA HYBRID BATCH387
+string(CONCAT DIPLOMA_NEW_PLACEMENT
+    "${ASM_BUILD_DIR}/diploma_vblank.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/diploma_setup_clear_save_data_screen.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/diploma_fade_and_do_reset.o(.text);\n"
+    "        ${C_BUILD_DIR}/diploma_init_clear_save_data_screen_windows.o(.text);")
+replace_linker_text_placement(
+    diploma
+    "${DIPLOMA_NEW_PLACEMENT}"
+    "Batch387 diploma")
+# END MATCHING AGBCC DIPLOMA HYBRID BATCH387
