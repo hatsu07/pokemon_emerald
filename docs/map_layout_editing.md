@@ -1,32 +1,42 @@
-# Visual Map Layout Editing
+# マップレイアウトの画像確認編集
 
-Map layout metatile grids are currently recovered as `.2byte` data in
-`data/items/items_decoration_data.inc`.  The values are editable, but hard to
-work with directly because they are numeric metatile IDs.
+マップレイアウトのメタタイル配置は、現在
+`data/items/items_decoration_data.inc` の `.2byte` データとして復元されて
+います。数値を書き換えれば編集できますが、メタタイルIDだけでは実際の見た目
+が分かりにくい状態です。
 
-Use `tools/map_layout_editor.py` to generate a static HTML editor that renders a
-map layout beside its primary and secondary metatile preview sheets.
+`tools/map_layout_editor.py` を使うと、マップ配置と primary / secondary の
+メタタイルプレビュー画像を並べた静的HTMLエディタを生成できます。
 
 ```sh
 python3 tools/map_layout_editor.py list --filter Petalburg
 python3 tools/map_layout_editor.py html PetalburgCity --output build/map_layout_editor
 ```
 
-Open the generated file, for example:
+生成されたHTMLをブラウザで開きます。例:
 
 ```text
 build/map_layout_editor/PetalburgCity.html
 ```
 
-The editor lets you select a metatile from the preview sheet and apply it to map
-cells.  It preserves the non-metatile bits in each map cell value and refreshes
-an exported `.2byte` replacement body for the map's `gMapData_*` label.
+VS Code のHTMLプレビュー拡張では表示されない場合があります。その場合は
+Braveなど通常のブラウザでHTMLファイルを開いてください。
 
-Current limits:
+基本操作:
 
-- The editor is intentionally static and does not write tracked source files.
-- Map layout data still lives in `data/items/items_decoration_data.inc`; moving
-  it under `data/maps/` remains a layout cleanup task.
-- Tileset graphics are already sourced from `graphics/tilesets/*/tiles.png`,
-  `palettes.png`, and preview sheets, but several tileset directory names are
-  still address-derived.
+- 右側の `Metatiles` で置きたいメタタイルを選びます。
+- `Primary` / `Secondary` ボタンでタイルセットを切り替えます。
+- 左側の `Map` のセルをクリックすると、選択中のメタタイルに差し替わります。
+- `Export` 欄には、対象マップの `gMapData_*` ラベルへ貼り戻せる `.2byte`
+  置換本文が表示されます。
+- 各セル値のうち、メタタイル番号以外のbitは保持されます。
+- `Reset` はHTML上の編集状態だけを初期状態へ戻します。
+
+現在の制限:
+
+- エディタは意図的に静的HTMLで、追跡対象のソースファイルには直接書き込みません。
+- マップレイアウトデータはまだ `data/items/items_decoration_data.inc` にあり、
+  将来的には `data/maps/` 配下へ移す余地があります。
+- タイルセット画像は `graphics/tilesets/*/tiles.png`、`palettes.png`、
+  プレビュー画像から参照できますが、一部のタイルセットディレクトリ名はまだ
+  アドレス由来です。
