@@ -3,10 +3,10 @@
 	.4byte sub_081B96E4
 	.4byte SetVerdanturfTentTrainerGfx
 	.4byte BufferVerdanturfTentTrainerIntro
-	.4byte sub_081B975C
-	.4byte sub_081B97A0
-	.4byte sub_081B97C8
-	@ pret/pokeemerald-jp direct xref for 0x085E198C: battle_tent.s: sub_081B97A0
+	.4byte SaveVerdanturfTentChallenge
+	.4byte SetRandomVerdanturfTentPrize
+	.4byte GiveVerdanturfTentPrize
+	@ pret/pokeemerald-jp direct xref for 0x085E198C: battle_tent.s: SetRandomVerdanturfTentPrize
 	.globl gBattleTentData_085E198C
 gBattleTentData_085E198C: @ 0x085E198C
 	@ analyzed canonical ROM range 0x085E198C-0x085E198F
@@ -16,11 +16,11 @@ gBattleTentData_085E198C: @ 0x085E198C
 	.4byte InitFallarborTentChallenge
 	.4byte sub_081B9894
 	.4byte sub_081B98B0
-	.4byte sub_081B98CC
-	.4byte sub_081B9910
-	.4byte sub_081B9938
+	.4byte SaveFallarborTentChallenge
+	.4byte SetRandomFallarborTentPrize
+	.4byte GiveFallarborTentPrize
 	.4byte BufferFallarborTentTrainerName
-	@ pret/pokeemerald-jp direct xref for 0x085E19AC: battle_tent.s: sub_081B9910
+	@ pret/pokeemerald-jp direct xref for 0x085E19AC: battle_tent.s: SetRandomFallarborTentPrize
 	.globl gBattleTentData_085E19AC
 gBattleTentData_085E19AC: @ 0x085E19AC
 	@ analyzed canonical ROM range 0x085E19AC-0x085E19AF

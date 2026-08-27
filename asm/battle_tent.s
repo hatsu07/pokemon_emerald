@@ -145,8 +145,8 @@ _081B9754: .4byte 0x0000012B
 _081B9758: .4byte 0x0203B954
 	thumb_func_end BufferVerdanturfTentTrainerIntro
 
-	thumb_func_start sub_081B975C
-sub_081B975C: @ 0x081B975C
+	thumb_func_start SaveVerdanturfTentChallenge
+SaveVerdanturfTentChallenge: @ 0x081B975C
 	push {r4, lr}
 	ldr r4, _081B9790
 	ldr r0, [r4]
@@ -175,10 +175,10 @@ _081B9790: .4byte 0x03005AF0
 _081B9794: .4byte 0x02037282
 _081B9798: .4byte 0x00000CA8
 _081B979C: .4byte 0x00000CA9
-	thumb_func_end sub_081B975C
+	thumb_func_end SaveVerdanturfTentChallenge
 
-	thumb_func_start sub_081B97A0
-sub_081B97A0: @ 0x081B97A0
+	thumb_func_start SetRandomVerdanturfTentPrize
+SetRandomVerdanturfTentPrize: @ 0x081B97A0
 	push {r4, r5, lr}
 	ldr r0, _081B97BC
 	ldr r4, [r0]
@@ -195,10 +195,10 @@ sub_081B97A0: @ 0x081B97A0
 _081B97BC: .4byte 0x03005AF0
 _081B97C0: .4byte gBattleTentData_085E198C
 _081B97C4: .4byte 0x00000E6A
-	thumb_func_end sub_081B97A0
+	thumb_func_end SetRandomVerdanturfTentPrize
 
-	thumb_func_start sub_081B97C8
-sub_081B97C8: @ 0x081B97C8
+	thumb_func_start GiveVerdanturfTentPrize
+GiveVerdanturfTentPrize: @ 0x081B97C8
 	push {r4, r5, lr}
 	ldr r4, _081B9800
 	ldr r0, [r4]
@@ -240,7 +240,7 @@ _081B9816:
 	bx r0
 	.align 2, 0
 _081B981C: .4byte 0x02037290
-	thumb_func_end sub_081B97C8
+	thumb_func_end GiveVerdanturfTentPrize
 
 	thumb_func_start sub_081B9820
 sub_081B9820: @ 0x081B9820
@@ -335,8 +335,8 @@ _081B98C4: .4byte 0x02037284
 _081B98C8: .4byte 0x00000E6C
 	thumb_func_end sub_081B98B0
 
-	thumb_func_start sub_081B98CC
-sub_081B98CC: @ 0x081B98CC
+	thumb_func_start SaveFallarborTentChallenge
+SaveFallarborTentChallenge: @ 0x081B98CC
 	push {r4, lr}
 	ldr r4, _081B9900
 	ldr r0, [r4]
@@ -365,10 +365,10 @@ _081B9900: .4byte 0x03005AF0
 _081B9904: .4byte 0x02037282
 _081B9908: .4byte 0x00000CA8
 _081B990C: .4byte 0x00000CA9
-	thumb_func_end sub_081B98CC
+	thumb_func_end SaveFallarborTentChallenge
 
-	thumb_func_start sub_081B9910
-sub_081B9910: @ 0x081B9910
+	thumb_func_start SetRandomFallarborTentPrize
+SetRandomFallarborTentPrize: @ 0x081B9910
 	push {r4, r5, lr}
 	ldr r0, _081B992C
 	ldr r4, [r0]
@@ -385,10 +385,10 @@ sub_081B9910: @ 0x081B9910
 _081B992C: .4byte 0x03005AF0
 _081B9930: .4byte gBattleTentData_085E19AC
 _081B9934: .4byte 0x00000E6C
-	thumb_func_end sub_081B9910
+	thumb_func_end SetRandomFallarborTentPrize
 
-	thumb_func_start sub_081B9938
-sub_081B9938: @ 0x081B9938
+	thumb_func_start GiveFallarborTentPrize
+GiveFallarborTentPrize: @ 0x081B9938
 	push {r4, r5, lr}
 	ldr r4, _081B9970
 	ldr r0, [r4]
@@ -430,7 +430,7 @@ _081B9986:
 	bx r0
 	.align 2, 0
 _081B998C: .4byte 0x02037290
-	thumb_func_end sub_081B9938
+	thumb_func_end GiveFallarborTentPrize
 
 	thumb_func_start BufferFallarborTentTrainerName
 BufferFallarborTentTrainerName: @ 0x081B9990

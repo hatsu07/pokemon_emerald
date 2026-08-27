@@ -362,7 +362,7 @@ gDecorationData_085821D8: @ 0x085821D8
 	.2byte 0x7FFF, 0x0000
 	.4byte PutAwayDecoration
 	.4byte sub_08129B24
-	@ pret/pokeemerald-jp direct xref for 0x08582234: decoration.s: sub_0812A1FC
+	@ pret/pokeemerald-jp direct xref for 0x08582234: decoration.s: StopPuttingAwayDecorationsPrompt
 	.globl gDecorationData_08582234
 gDecorationData_08582234: @ 0x08582234
 	@ analyzed canonical ROM range 0x08582234-0x085822BB

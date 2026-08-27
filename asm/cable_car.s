@@ -1357,7 +1357,7 @@ _08150760:
 	movs r3, #1
 	bl FillBgTilemapBufferRect
 _08150792:
-	bl sub_08151194
+	bl AnimateGroundGoingDown
 	ldr r0, _081507B0
 	ldr r1, [r0]
 	ldrh r0, [r1, #6]
@@ -2577,8 +2577,8 @@ _08151188:
 _08151190: .4byte 0x0203A878
 	thumb_func_end AnimateGroundGoingUp
 
-	thumb_func_start sub_08151194
-sub_08151194: @ 0x08151194
+	thumb_func_start AnimateGroundGoingDown
+AnimateGroundGoingDown: @ 0x08151194
 	push {r4, r5, lr}
 	ldr r5, _081511EC
 	ldr r4, [r5]
@@ -2624,7 +2624,7 @@ _081511E4:
 	bx r0
 	.align 2, 0
 _081511EC: .4byte 0x0203A878
-	thumb_func_end sub_08151194
+	thumb_func_end AnimateGroundGoingDown
 
 	thumb_func_start DrawNextGroundSegmentGoingUp
 DrawNextGroundSegmentGoingUp: @ 0x081511F0

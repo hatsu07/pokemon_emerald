@@ -5239,14 +5239,14 @@ StartPokeJumpCountdown: @ 0x0802CD38
 	bx r0
 	thumb_func_end StartPokeJumpCountdown
 
-	thumb_func_start sub_0802CD5C
-sub_0802CD5C: @ 0x0802CD5C
+	thumb_func_start IsPokeJumpCountdownRunning
+IsPokeJumpCountdownRunning: @ 0x0802CD5C
 	push {lr}
 	bl IsMinigameCountdownRunning
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0802CD5C
+	thumb_func_end IsPokeJumpCountdownRunning
 
 	thumb_func_start StartPokeJumpGfx
 StartPokeJumpGfx: @ 0x0802CD68
@@ -6127,7 +6127,7 @@ _0802D438:
 	strh r0, [r1, #4]
 	b _0802D452
 _0802D446:
-	bl sub_0802CD5C
+	bl IsPokeJumpCountdownRunning
 	cmp r0, #0
 	bne _0802D452
 	ldr r0, [r5]

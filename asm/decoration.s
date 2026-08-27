@@ -7264,8 +7264,8 @@ _0812A1A4: .4byte 0x0203A790
 _0812A1A8: .4byte 0x0203A710
 	thumb_func_end AttemptMarkDecorUnderCursorForRemoval
 
-	thumb_func_start sub_0812A1AC
-sub_0812A1AC: @ 0x0812A1AC
+	thumb_func_start ReturnDecorationPrompt
+ReturnDecorationPrompt: @ 0x0812A1AC
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -7279,7 +7279,7 @@ sub_0812A1AC: @ 0x0812A1AC
 	bx r0
 	.align 2, 0
 _0812A1C8: .4byte 0x0858222C
-	thumb_func_end sub_0812A1AC
+	thumb_func_end ReturnDecorationPrompt
 
 	thumb_func_start PutAwayDecoration
 PutAwayDecoration: @ 0x0812A1CC
@@ -7307,8 +7307,8 @@ _0812A1F4: .4byte 0x03005B60
 _0812A1F8: .4byte 0x081298DD
 	thumb_func_end PutAwayDecoration
 
-	thumb_func_start sub_0812A1FC
-sub_0812A1FC: @ 0x0812A1FC
+	thumb_func_start StopPuttingAwayDecorationsPrompt
+StopPuttingAwayDecorationsPrompt: @ 0x0812A1FC
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -7322,7 +7322,7 @@ sub_0812A1FC: @ 0x0812A1FC
 	bx r0
 	.align 2, 0
 _0812A218: .4byte gDecorationData_08582234
-	thumb_func_end sub_0812A1FC
+	thumb_func_end StopPuttingAwayDecorationsPrompt
 
 	thumb_func_start StopPuttingAwayDecorations
 StopPuttingAwayDecorations: @ 0x0812A21C
