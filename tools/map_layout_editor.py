@@ -1,0 +1,569 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import struct
+from html import escape
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+MAP_LAYOUT_SOURCE = ROOT / "data/items/items_decoration_data.inc"
+ITEM_DATA_SOURCES = [
+    ROOT / "data/items/items_overworld_data.inc",
+    ROOT / "data/items/items_decoration_data.inc",
+]
+TILE_SIZE = 16
+METATILE_MASK = 0x3FF
+SECONDARY_BASE = 0x200
+
+
+LABEL_RE = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*):")
+INCBIN_TILESET_RE = re.compile(
+    r'\.incbin "build/graphics/tilesets/([^"]+)/(tiles[.]4bpp(?:[.]lz)?)"'
+)
+SEMANTIC_TILESET_RE = re.compile(r"^\s*semantic_tileset\s+(.+)$")
+MAP_LAYOUT_RE = re.compile(r"^gMapLayout_([A-Za-z0-9_]+):")
+
+
+def parse_args_list(text: str) -> list[str]:
+    return [part.strip() for part in text.split(",")]
+
+
+def parse_words(line: str) -> list[int]:
+    if ".2byte" not in line and ".4byte" not in line:
+        return []
+    before_comment = line.split("@", 1)[0]
+    return [int(token, 0) for token in re.findall(r"0x[0-9A-Fa-f]+|\b\d+\b", before_comment)]
+
+
+def parse_4byte_operands(line: str) -> list[str]:
+    if ".4byte" not in line:
+        return []
+    before_comment = line.split("@", 1)[0]
+    operands = before_comment.split(".4byte", 1)[1]
+    return [part.strip() for part in operands.split(",") if part.strip()]
+
+
+def png_dimensions(path: Path) -> tuple[int, int]:
+    with path.open("rb") as f:
+        header = f.read(24)
+    if header[:8] != b"\x89PNG\r\n\x1a\n" or header[12:16] != b"IHDR":
+        raise ValueError(f"{path} is not a PNG")
+    return struct.unpack(">II", header[16:24])
+
+
+def collect_labeled_words(lines: list[str], prefix: str) -> dict[str, list[int]]:
+    result: dict[str, list[int]] = {}
+    current_name: str | None = None
+    current_values: list[int] = []
+
+    for line in lines:
+        label = LABEL_RE.match(line)
+        if label:
+            if current_name is not None:
+                result[current_name] = current_values
+            current_name = None
+            current_values = []
+
+            if label.group(1).startswith(prefix):
+                current_name = label.group(1)[len(prefix):]
+            continue
+
+        if current_name is not None:
+            current_values.extend(parse_words(line))
+
+    if current_name is not None:
+        result[current_name] = current_values
+    return result
+
+
+def parse_map_layouts(path: Path = MAP_LAYOUT_SOURCE) -> dict[str, dict]:
+    lines = path.read_text().splitlines()
+    borders = collect_labeled_words(lines, "gMapBorder_")
+    map_data = collect_labeled_words(lines, "gMapData_")
+    layouts: dict[str, dict] = {}
+
+    for i, line in enumerate(lines):
+        label = MAP_LAYOUT_RE.match(line)
+        if not label:
+            continue
+        name = label.group(1)
+        words: list[str] = []
+        for body_line in lines[i + 1:i + 8]:
+            words.extend(parse_4byte_operands(body_line))
+        if len(words) < 6:
+            continue
+
+        width = int(words[0], 0)
+        height = int(words[1], 0)
+        border_label = words[2].removeprefix("gMapBorder_")
+        data_label = words[3].removeprefix("gMapData_")
+        layouts[name] = {
+            "name": name,
+            "width": width,
+            "height": height,
+            "border_name": border_label,
+            "data_name": data_label,
+            "primary_tileset": words[4],
+            "secondary_tileset": words[5],
+            "border": borders.get(border_label, []),
+            "data": map_data.get(data_label, []),
+            "source": str(path.relative_to(ROOT)),
+            "line": i + 1,
+        }
+
+    return layouts
+
+
+def parse_tileset_dirs() -> dict[str, str]:
+    tiles_label_to_dir: dict[str, str] = {}
+    tileset_to_tiles_label: dict[str, str] = {}
+
+    for path in ITEM_DATA_SOURCES:
+        lines = path.read_text().splitlines()
+        current_label: str | None = None
+        for line in lines:
+            label = LABEL_RE.match(line)
+            if label:
+                current_label = label.group(1)
+                continue
+
+            if current_label and current_label.startswith("gTilesetTiles_"):
+                incbin = INCBIN_TILESET_RE.search(line)
+                if incbin:
+                    tiles_label_to_dir[current_label] = incbin.group(1)
+
+            if current_label and current_label.startswith("gTileset_"):
+                tileset = SEMANTIC_TILESET_RE.match(line)
+                if tileset:
+                    args = parse_args_list(tileset.group(1))
+                    if len(args) >= 3:
+                        tileset_to_tiles_label[current_label] = args[2]
+
+    return {
+        tileset: tiles_label_to_dir[tiles_label]
+        for tileset, tiles_label in tileset_to_tiles_label.items()
+        if tiles_label in tiles_label_to_dir
+    }
+
+
+def sheet_info(label: str, directory: str, output_path: Path, role: str) -> dict:
+    path = ROOT / "graphics/tilesets" / directory / "metatiles_preview.png"
+    width, height = png_dimensions(path)
+    return {
+        "role": role,
+        "label": label,
+        "directory": directory,
+        "url": os.path.relpath(path, output_path.parent).replace(os.sep, "/"),
+        "width": width,
+        "height": height,
+        "cols": width // TILE_SIZE,
+        "rows": height // TILE_SIZE,
+    }
+
+
+def format_asm_words(values: list[int], per_line: int = 8) -> str:
+    rows = []
+    for i in range(0, len(values), per_line):
+        chunk = values[i:i + per_line]
+        rows.append("\t.2byte " + ", ".join(f"0x{value:04X}" for value in chunk))
+    return "\n".join(rows)
+
+
+def render_html(layout: dict, tileset_dirs: dict[str, str], output_path: Path) -> str:
+    data = layout["data"]
+    expected = layout["width"] * layout["height"]
+    if len(data) != expected:
+        raise ValueError(
+            f"{layout['name']} has {len(data)} metatiles, expected {expected}"
+        )
+
+    sheets = []
+    primary = layout["primary_tileset"]
+    secondary = layout["secondary_tileset"]
+    if primary in tileset_dirs:
+        sheets.append(sheet_info(primary, tileset_dirs[primary], output_path, "primary"))
+    if secondary in tileset_dirs:
+        sheets.append(sheet_info(secondary, tileset_dirs[secondary], output_path, "secondary"))
+    if not sheets:
+        raise ValueError(f"No tileset preview images found for {layout['name']}")
+
+    payload = {
+        "layout": {
+            "name": layout["name"],
+            "width": layout["width"],
+            "height": layout["height"],
+            "source": layout["source"],
+            "line": layout["line"],
+            "primaryTileset": primary,
+            "secondaryTileset": secondary,
+            "dataLabel": "gMapData_" + layout["data_name"],
+            "values": data,
+        },
+        "sheets": sheets,
+    }
+    payload_json = json.dumps(payload, ensure_ascii=False)
+    title = escape(layout["name"])
+
+    return f"""<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>{title} map layout editor</title>
+<style>
+:root {{
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --panel: #ffffff;
+  --ink: #22252a;
+  --muted: #656b73;
+  --line: #c9cdd3;
+  --accent: #0b6e69;
+}}
+* {{ box-sizing: border-box; }}
+body {{
+  margin: 0;
+  font: 14px/1.45 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}}
+header {{
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}}
+h1 {{ margin: 0; font-size: 18px; }}
+.meta {{ color: var(--muted); font-size: 12px; }}
+main {{
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr) minmax(360px, 520px);
+  gap: 12px;
+  padding: 12px;
+}}
+section {{
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}}
+.toolbar {{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}}
+button, input {{
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  padding: 5px 8px;
+}}
+button.active {{ border-color: var(--accent); color: var(--accent); font-weight: 700; }}
+#map {{
+  display: grid;
+  gap: 1px;
+  overflow: auto;
+  max-height: calc(100vh - 150px);
+  padding: 1px;
+  background: #a6abb2;
+}}
+.cell, .chip {{
+  width: var(--size);
+  height: var(--size);
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  background-color: #efefef;
+}}
+.cell {{
+  border: 0;
+  padding: 0;
+}}
+.cell.changed {{ outline: 2px solid #c43b34; outline-offset: -2px; }}
+.cell:hover, .chip:hover, .chip.selected {{ outline: 2px solid var(--accent); outline-offset: -2px; }}
+#chips {{
+  display: grid;
+  grid-template-columns: repeat(16, 32px);
+  gap: 2px;
+  overflow: auto;
+  max-height: 48vh;
+  padding: 2px;
+  background: #dde1e5;
+}}
+.chip {{
+  border: 0;
+  padding: 0;
+  position: relative;
+}}
+.chip::after {{
+  content: attr(data-id);
+  position: absolute;
+  left: 1px;
+  bottom: 0;
+  padding: 0 2px;
+  color: white;
+  background: rgba(0,0,0,.55);
+  font-size: 9px;
+}}
+textarea {{
+  width: 100%;
+  min-height: 170px;
+  resize: vertical;
+  font: 12px/1.35 ui-monospace, SFMono-Regular, Consolas, monospace;
+}}
+@media (max-width: 900px) {{
+  main {{ grid-template-columns: 1fr; }}
+}}
+</style>
+</head>
+<body>
+<header>
+  <h1>{title}</h1>
+  <div class="meta" id="meta"></div>
+</header>
+<main>
+  <section>
+    <div class="toolbar">
+      <strong>Map</strong>
+      <span id="selected"></span>
+      <button id="reset">Reset</button>
+    </div>
+    <div id="map"></div>
+  </section>
+  <section>
+    <div class="toolbar">
+      <strong>Metatiles</strong>
+      <button class="tab active" data-role="primary">Primary</button>
+      <button class="tab" data-role="secondary">Secondary</button>
+      <input id="jump" placeholder="id hex, e.g. 1D4">
+    </div>
+    <div id="chips"></div>
+    <div class="toolbar">
+      <strong>Export</strong>
+      <button id="export">Refresh</button>
+      <span id="changes"></span>
+    </div>
+    <textarea id="asm" spellcheck="false"></textarea>
+  </section>
+</main>
+<script id="payload" type="application/json">{payload_json}</script>
+<script>
+const payload = JSON.parse(document.getElementById("payload").textContent);
+const layout = payload.layout;
+const sheets = Object.fromEntries(payload.sheets.map(s => [s.role, s]));
+const tileSize = {TILE_SIZE};
+const metatileMask = {METATILE_MASK};
+const secondaryBase = {SECONDARY_BASE};
+const original = layout.values.slice();
+let values = layout.values.slice();
+let selectedId = 0;
+let activeRole = "primary";
+
+const mapEl = document.getElementById("map");
+const chipsEl = document.getElementById("chips");
+const asmEl = document.getElementById("asm");
+const selectedEl = document.getElementById("selected");
+const changesEl = document.getElementById("changes");
+
+document.getElementById("meta").textContent =
+  `${{layout.width}} x ${{layout.height}} | ${{layout.primaryTileset}} + ${{layout.secondaryTileset}} | ${{layout.source}}:${{layout.line}}`;
+
+function hex(value, digits=4) {{
+  return value.toString(16).toUpperCase().padStart(digits, "0");
+}}
+
+function chooseSheet(id) {{
+  const visualId = id & metatileMask;
+  if (visualId >= secondaryBase && sheets.secondary) {{
+    return [sheets.secondary, visualId - secondaryBase];
+  }}
+  return [sheets.primary || sheets.secondary, visualId];
+}}
+
+function spriteStyle(id, displaySize) {{
+  const [sheet, localId] = chooseSheet(id);
+  const col = localId % sheet.cols;
+  const row = Math.floor(localId / sheet.cols);
+  const scale = displaySize / tileSize;
+  return [
+    `background-image:url(${{sheet.url}})`,
+    `background-size:${{sheet.width * scale}}px ${{sheet.height * scale}}px`,
+    `background-position:${{-col * displaySize}}px ${{-row * displaySize}}px`,
+    `--size:${{displaySize}}px`
+  ].join(";");
+}}
+
+function renderMap() {{
+  mapEl.style.gridTemplateColumns = `repeat(${{layout.width}}, 24px)`;
+  mapEl.textContent = "";
+  values.forEach((value, index) => {{
+    const cell = document.createElement("button");
+    cell.className = "cell" + (value !== original[index] ? " changed" : "");
+    cell.style.cssText = spriteStyle(value, 24);
+    const x = index % layout.width;
+    const y = Math.floor(index / layout.width);
+    cell.title = `(${{x}}, ${{y}}) raw=0x${{hex(value)}} metatile=0x${{hex(value & metatileMask, 3)}}`;
+    cell.addEventListener("click", () => {{
+      values[index] = (values[index] & ~metatileMask) | selectedId;
+      renderMap();
+      refreshExport();
+    }});
+    mapEl.appendChild(cell);
+  }});
+}}
+
+function renderChips() {{
+  chipsEl.textContent = "";
+  const sheet = sheets[activeRole] || sheets.primary || sheets.secondary;
+  const base = activeRole === "secondary" ? secondaryBase : 0;
+  const count = sheet.cols * sheet.rows;
+  for (let localId = 0; localId < count; localId++) {{
+    const id = base + localId;
+    const chip = document.createElement("button");
+    chip.className = "chip" + (id === selectedId ? " selected" : "");
+    chip.dataset.id = hex(id, 3);
+    chip.style.cssText = spriteStyle(id, 32);
+    chip.title = `${{activeRole}} metatile 0x${{hex(id, 3)}}`;
+    chip.addEventListener("click", () => {{
+      selectedId = id;
+      updateSelected();
+      renderChips();
+    }});
+    chipsEl.appendChild(chip);
+  }}
+}}
+
+function formatAsm() {{
+  const lines = [];
+  for (let i = 0; i < values.length; i += 8) {{
+    const row = values.slice(i, i + 8).map(v => `0x${{hex(v)}}`).join(", ");
+    lines.push(`\\t.2byte ${{row}}`);
+  }}
+  return lines.join("\\n");
+}}
+
+function refreshExport() {{
+  const changed = values.reduce((n, v, i) => n + (v !== original[i] ? 1 : 0), 0);
+  changesEl.textContent = `${{changed}} changed`;
+  asmEl.value = `${{layout.dataLabel}} replacement body\\n` + formatAsm();
+}}
+
+function updateSelected() {{
+  selectedEl.textContent = `selected metatile 0x${{hex(selectedId, 3)}}`;
+}}
+
+document.querySelectorAll(".tab").forEach(button => {{
+  button.disabled = !sheets[button.dataset.role];
+  button.addEventListener("click", () => {{
+    activeRole = button.dataset.role;
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === button));
+    renderChips();
+  }});
+}});
+
+document.getElementById("jump").addEventListener("change", event => {{
+  const raw = event.target.value.trim().replace(/^0x/i, "");
+  const id = Number.parseInt(raw, 16);
+  if (Number.isFinite(id)) {{
+    selectedId = id & metatileMask;
+    activeRole = selectedId >= secondaryBase ? "secondary" : "primary";
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.role === activeRole));
+    updateSelected();
+    renderChips();
+  }}
+}});
+
+document.getElementById("reset").addEventListener("click", () => {{
+  values = original.slice();
+  renderMap();
+  refreshExport();
+}});
+document.getElementById("export").addEventListener("click", refreshExport);
+
+updateSelected();
+renderMap();
+renderChips();
+refreshExport();
+</script>
+</body>
+</html>
+"""
+
+
+def command_list(args: argparse.Namespace) -> int:
+    layouts = parse_map_layouts()
+    names = sorted(layouts)
+    if args.filter:
+        needle = args.filter.lower()
+        names = [name for name in names if needle in name.lower()]
+    if args.limit:
+        names = names[:args.limit]
+    for name in names:
+        layout = layouts[name]
+        print(
+            f"{name}\t{layout['width']}x{layout['height']}\t"
+            f"{layout['primary_tileset']} + {layout['secondary_tileset']}"
+        )
+    return 0
+
+
+def command_html(args: argparse.Namespace) -> int:
+    layouts = parse_map_layouts()
+    if args.map_name not in layouts:
+        matches = [name for name in layouts if args.map_name.lower() in name.lower()]
+        if len(matches) == 1:
+            args.map_name = matches[0]
+        else:
+            known = ", ".join(matches[:10] or sorted(layouts)[:10])
+            raise SystemExit(f"Map not found: {args.map_name}. Candidates: {known}")
+
+    output = Path(args.output)
+    if not output.is_absolute():
+        output = ROOT / output
+    if output.suffix.lower() != ".html":
+        output = output / f"{args.map_name}.html"
+    output.parent.mkdir(parents=True, exist_ok=True)
+
+    html = render_html(layouts[args.map_name], parse_tileset_dirs(), output)
+    output.write_text(html)
+    print(output.relative_to(ROOT))
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Generate a visual HTML editor for semantic map layout metatile grids."
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    list_parser = sub.add_parser("list", help="List recovered map layouts")
+    list_parser.add_argument("--filter", help="Only show map names containing this text")
+    list_parser.add_argument("--limit", type=int, help="Limit printed layouts")
+    list_parser.set_defaults(func=command_list)
+
+    html_parser = sub.add_parser("html", help="Generate a map layout HTML editor")
+    html_parser.add_argument("map_name", help="Map name, e.g. PetalburgCity")
+    html_parser.add_argument(
+        "-o",
+        "--output",
+        default="build/map_layout_editor",
+        help="Output HTML file or directory",
+    )
+    html_parser.set_defaults(func=command_html)
+
+    args = parser.parse_args()
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
