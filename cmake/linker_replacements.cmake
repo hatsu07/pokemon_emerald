@@ -346,3 +346,21 @@ replace_linker_text_placement(
     "${PALETTE_CONFETTI_NEW_PLACEMENT}"
     "Batch384 palette confetti")
 # END MATCHING AGBCC PALETTE CONFETTI HYBRID BATCH384
+
+# BEGIN MATCHING AGBCC MYSTERY GIFT LINK HYBRID BATCH385
+string(CONCAT MYSTERY_GIFT_LINK_NEW_PLACEMENT
+    "${ASM_BUILD_DIR}/mystery_gift_link_srv_recv.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_link_srv_send.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_link_srv_init.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_link_init_send.o(.text);\n"
+    "        ${C_BUILD_DIR}/mystery_gift_link_init_recv.o(.text);\n"
+    "        ${C_BUILD_DIR}/mystery_gift_link_recv_block.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_link_has_received.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_link_reset_recv.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_link_receive_func.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_link_send_func.o(.text);")
+replace_linker_text_placement(
+    mystery_gift_link
+    "${MYSTERY_GIFT_LINK_NEW_PLACEMENT}"
+    "Batch385 mystery gift link")
+# END MATCHING AGBCC MYSTERY GIFT LINK HYBRID BATCH385
