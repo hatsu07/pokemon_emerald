@@ -1,0 +1,297 @@
+# Matching agbcc setup and C module registration.
+# Included from the top-level CMakeLists.txt and intentionally uses its scope.
+
+# BEGIN MATCHING AGBCC ITEM QUANTITY BATCH285
+# Matching compiler binaries stay outside this repository. Pin the sibling
+# pret/agbcc checkout source revision and invoke a repository-owned driver.
+set(AGBCC_EXPECTED_COMMIT
+    "da598c1d918402c42c0c0d7128ba14567f3175e9")
+set(AGBCC_EXTERNAL_DIR
+    "${CMAKE_SOURCE_DIR}/../agbcc"
+    CACHE PATH
+    "Path to the pinned pret/agbcc checkout")
+
+find_program(GIT_EXECUTABLE git REQUIRED)
+find_program(PYTHON3_EXECUTABLE python3 REQUIRED)
+find_program(ARM_NONE_EABI_CPP arm-none-eabi-gcc REQUIRED)
+
+set(AGBCC_EXECUTABLE
+    "${AGBCC_EXTERNAL_DIR}/agbcc")
+if(NOT EXISTS "${AGBCC_EXECUTABLE}")
+    message(FATAL_ERROR
+        "matching agbcc missing: ${AGBCC_EXECUTABLE}")
+endif()
+
+execute_process(
+    COMMAND "${GIT_EXECUTABLE}" -C "${AGBCC_EXTERNAL_DIR}" rev-parse HEAD
+    RESULT_VARIABLE AGBCC_REV_RESULT
+    OUTPUT_VARIABLE AGBCC_ACTUAL_COMMIT
+    OUTPUT_STRIP_TRAILING_WHITESPACE)
+if(NOT AGBCC_REV_RESULT EQUAL 0)
+    message(FATAL_ERROR
+        "cannot read pret/agbcc revision from ${AGBCC_EXTERNAL_DIR}")
+endif()
+if(NOT AGBCC_ACTUAL_COMMIT STREQUAL AGBCC_EXPECTED_COMMIT)
+    message(FATAL_ERROR
+        "pret/agbcc revision mismatch: expected=${AGBCC_EXPECTED_COMMIT} actual=${AGBCC_ACTUAL_COMMIT}")
+endif()
+
+set(C_BUILD_DIR "${CMAKE_BINARY_DIR}/c")
+set(AGBCC_COMPILE_DRIVER
+    "${CMAKE_SOURCE_DIR}/tools/compile_agbcc.py")
+
+set_property(DIRECTORY APPEND PROPERTY ADDITIONAL_CLEAN_FILES
+    "${C_BUILD_DIR}")
+
+macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
+    cmake_parse_arguments(AGBCC_MODULE
+        "NO_APPEND"
+        ""
+        "SYMBOL_SIZES"
+        ${ARGN})
+
+    set(${VAR_PREFIX}_C_SOURCE "${CMAKE_SOURCE_DIR}/src/${MODULE_NAME}.c")
+    set(${VAR_PREFIX}_C_ASM "${C_BUILD_DIR}/${MODULE_NAME}.s")
+    set(${VAR_PREFIX}_C_OBJECT "${C_BUILD_DIR}/${MODULE_NAME}.o")
+
+    set(AGBCC_MODULE_SYMBOL_SIZE_ARGS)
+    foreach(AGBCC_MODULE_SYMBOL_SIZE IN LISTS AGBCC_MODULE_SYMBOL_SIZES)
+        list(APPEND AGBCC_MODULE_SYMBOL_SIZE_ARGS
+            --symbol-size "${AGBCC_MODULE_SYMBOL_SIZE}")
+    endforeach()
+
+    add_custom_command(
+        OUTPUT "${${VAR_PREFIX}_C_OBJECT}"
+        BYPRODUCTS "${${VAR_PREFIX}_C_ASM}"
+        COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+        COMMAND "${PYTHON3_EXECUTABLE}"
+            "${AGBCC_COMPILE_DRIVER}"
+            --cpp "${ARM_NONE_EABI_CPP}"
+            --agbcc "${AGBCC_EXECUTABLE}"
+            --as "${AS}"
+            --source "${${VAR_PREFIX}_C_SOURCE}"
+            --asm-output "${${VAR_PREFIX}_C_ASM}"
+            --object-output "${${VAR_PREFIX}_C_OBJECT}"
+            ${AGBCC_MODULE_SYMBOL_SIZE_ARGS}
+        DEPENDS
+            "${${VAR_PREFIX}_C_SOURCE}"
+            "${AGBCC_COMPILE_DRIVER}"
+            "${AGBCC_EXECUTABLE}"
+        WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+        VERBATIM)
+
+    if(NOT AGBCC_MODULE_NO_APPEND)
+        list(APPEND ALL_OBJECTS "${${VAR_PREFIX}_C_OBJECT}")
+    endif()
+
+    unset(AGBCC_MODULE_SYMBOL_SIZE_ARGS)
+endmacro()
+
+add_agbcc_module(ITEM_QUANTITY item_quantity NO_APPEND)
+
+set(LINK_ASM_OBJECTS ${ASM_OBJECTS})
+list(REMOVE_ITEM LINK_ASM_OBJECTS
+    "${ASM_BUILD_DIR}/item_suffix.o")
+list(FIND LINK_ASM_OBJECTS
+    "${ASM_BUILD_DIR}/item.o"
+    ITEM_PREFIX_OBJECT_INDEX)
+if(ITEM_PREFIX_OBJECT_INDEX EQUAL -1)
+    message(FATAL_ERROR "item.o anchor missing from ASM_OBJECTS")
+endif()
+math(EXPR ITEM_QUANTITY_INSERT_INDEX
+    "${ITEM_PREFIX_OBJECT_INDEX} + 1")
+list(INSERT LINK_ASM_OBJECTS
+    ${ITEM_QUANTITY_INSERT_INDEX}
+    "${ITEM_QUANTITY_C_OBJECT}"
+    "${ASM_BUILD_DIR}/item_suffix.o")
+
+set(ALL_OBJECTS ${LINK_ASM_OBJECTS} ${DATA_OBJECTS})
+# END MATCHING AGBCC ITEM QUANTITY BATCH285
+
+# BEGIN MATCHING AGBCC SCALAR MODULES
+add_agbcc_module(RANDOM random)
+add_agbcc_module(TRIG trig)
+add_agbcc_module(PLAY_TIME play_time)
+add_agbcc_module(HEAL_LOCATION heal_location
+    SYMBOL_SIZES
+        "GetHealLocationByMap=40"
+        "GetHealLocation=32")
+add_agbcc_module(BARD_MUSIC bard_music
+    SYMBOL_SIZES
+        "CalcWordPitch=20"
+        "GetWordPhonemes=84")
+add_agbcc_module(DYNAMIC_PLACEHOLDER dynamic_placeholder_text_util)
+add_agbcc_module(COINS coins)
+add_agbcc_module(TIME_EVENTS time_events
+    SYMBOL_SIZES
+        "IsMirageIslandPresent=76")
+add_agbcc_module(LANDMARK landmark)
+add_agbcc_module(CLEAR_SAVE_DATA_SCREEN clear_save_data_screen
+    SYMBOL_SIZES
+        "MainCB=16")
+add_agbcc_module(ITEM_ICON item_icon
+    SYMBOL_SIZES
+        "AllocItemIconTemporaryBuffers=64"
+        "CopyItemIconPicTo4x4Buffer=44"
+        "AddItemIconSprite=196"
+        "AddCustomItemIconSprite=200")
+add_agbcc_module(HOF_PC hof_pc)
+add_agbcc_module(CLOCK clock)
+add_agbcc_module(FLDEFF_TELEPORT fldeff_teleport)
+add_agbcc_module(GYM_LEADER_REMATCH gym_leader_rematch
+    SYMBOL_SIZES
+        "UpdateGymLeaderRematchFromArray=248"
+        "GetRematchIndex=52")
+add_agbcc_module(FLDEFF_SWEETSCENT fldeff_sweetscent)
+add_agbcc_module(OPTION_MENU option_menu
+    SYMBOL_SIZES
+        "MainCB2=24")
+add_agbcc_module(COORD_EVENT_WEATHER coord_event_weather)
+add_agbcc_module(MONEY money
+    SYMBOL_SIZES
+        "RemoveMoney=36"
+        "PrintMoneyAmountInMoneyBox=32"
+        "PrintMoneyAmount=60")
+add_agbcc_module(BERRY_POWDER berry_powder
+    SYMBOL_SIZES
+        "HasEnoughBerryPowder=44")
+add_agbcc_module(TASK task
+    SYMBOL_SIZES
+        "CreateTask=84"
+        "InsertTask=152"
+        "TaskDummy=4"
+        "FuncIsActiveTask=56"
+        "FindTaskIdByFunc=48")
+add_agbcc_module(DECORATION_INVENTORY decoration_inventory
+    SYMBOL_SIZES
+        "ClearDecorationInventories=28"
+        "GetFirstEmptyDecorSlot=72"
+        "CheckHasDecoration=76"
+        "DecorationCheckSpace=56")
+add_agbcc_module(MAIL_DATA mail_data
+    SYMBOL_SIZES
+        "GiveMailToMon=396"
+        "MailSpeciesToSpecies=36"
+        "GiveMailToMon2=112"
+        "TakeMailFromMon2=188")
+add_agbcc_module(ALLOC alloc
+    SYMBOL_SIZES
+        "PutFirstMemBlockHeader=20"
+        "AllocZeroedInternal=64")
+add_agbcc_module(FIELD_DOOR field_door
+    SYMBOL_SIZES
+        "AnimateDoorFrame=100"
+        "GetDoorGraphics=36"
+        "StartDoorAnimationTask=100"
+        "DrawClosedDoor=12"
+        "StartDoorCloseAnimation=64"
+        "cur_mapdata_get_door_x2_at=48"
+        "FieldAnimateDoorClose=56"
+        "FieldAnimateDoorOpen=56"
+        "GetDoorSoundEffect=52"
+        "ShouldUseMultiCorridorDoor=52")
+add_agbcc_module(EVENT_DATA event_data
+    SYMBOL_SIZES
+        "IsNationalPokedexEnabled=68"
+        "CanResetRTC=52")
+add_agbcc_module(UTIL util
+    SYMBOL_SIZES
+        "LoadWordFromTwoHalfwords=16"
+        "SetBgAffineStruct=44"
+        "DoBgAffineSet=76"
+        "CountTrailingZeroBits=40")
+add_agbcc_module(POKEMON_ICON pokemon_icon
+    SYMBOL_SIZES
+        "GetIconSpecies=64"
+        "GetIconSpeciesNoPersonality=88"
+        "FreeAndDestroyMonIconSprite=12"
+        "SpriteCB_MonIcon=12"
+        "UpdateMonIconFrame=216"
+        "SetPartyHPBarSprite=32")
+add_agbcc_module(ROAMER roamer
+    SYMBOL_SIZES
+        "IsRoamerAt=64"
+        "TryStartRoamerEncounter=60")
+add_agbcc_module(LOAD_SAVE load_save
+    SYMBOL_SIZES
+        "SaveSerializedGame=16"
+        "LoadSerializedGame=16")
+add_agbcc_module(ROTATING_GATE rotating_gate
+    SYMBOL_SIZES
+        "GetCurrentMapRotatingGatePuzzleType=48"
+        "RotatingGate_GetGateOrientation=28"
+        "RotatingGate_CreateGate=232"
+        "SpriteCallback_RotatingGate=128"
+        "RotatingGate_InitPuzzle=24"
+        "RotatingGate_InitPuzzleAndGraphics=32")
+add_agbcc_module(ITEM_MENU_ICONS item_menu_icons
+    SYMBOL_SIZES
+        "UpdateSwitchPocketRotatingBallCoords=36")
+add_agbcc_module(TEXT_WINDOW text_window
+    SYMBOL_SIZES
+        "LoadUserWindowBorderGfx_=24")
+# END MATCHING AGBCC SCALAR MODULES
+
+# BEGIN MATCHING AGBCC BULK BATCH358
+set(BULK358_MODULES
+    gpu_regs
+    berry_fix_program_gfx
+    reset_save_heap
+    post_battle_event_funcs)
+
+foreach(BULK358_MODULE IN LISTS BULK358_MODULES)
+    add_agbcc_module(BULK358_${BULK358_MODULE} ${BULK358_MODULE})
+endforeach()
+# END MATCHING AGBCC BULK BATCH358
+
+# BEGIN MATCHING AGBCC BULK BATCH360
+add_agbcc_module(FIELD_MESSAGE_BOX field_message_box
+    SYMBOL_SIZES
+        "ShowFieldAutoScrollMessage=40"
+        "ShowFieldMessageFromBuffer=36"
+        "IsFieldMessageBoxHidden=28")
+add_agbcc_module(FLDEFF_STRENGTH fldeff_strength)
+add_agbcc_module(SAFARI_ZONE safari_zone
+    SYMBOL_SIZES
+        "SafariZoneGetPokeblockInFront=48"
+        "SafariZoneGetActivePokeblock=48"
+        "GetInFrontFeederPokeblockAndSteps=64")
+# END MATCHING AGBCC BULK BATCH360
+
+# BEGIN MATCHING AGBCC SEMANTIC BATCH363V5
+add_agbcc_module(POKEDEX_AREA_REGION_MAP pokedex_area_region_map)
+add_agbcc_module(SAVE_LOCATION save_location
+    SYMBOL_SIZES
+        "TrySetMapSaveWarpStatus=20")
+add_agbcc_module(BIRCH_PC birch_pc)
+add_agbcc_module(POISON poison
+    SYMBOL_SIZES
+        "AnimSludgeProjectile_Step=28"
+        "AnimAcidPoisonBubble_Step=28"
+        "AnimBubbleEffectStep=68")
+# END MATCHING AGBCC SEMANTIC BATCH363V5
+
+# BEGIN MATCHING AGBCC SEMANTIC BATCH366
+add_agbcc_module(SMOKESCREEN smokescreen)
+add_agbcc_module(UNION_ROOM_PLAYER_AVATAR union_room_player_avatar
+    SYMBOL_SIZES
+        "IsPlayerStandingStill=32")
+add_agbcc_module(MEVENT_NEWS mevent_news
+    SYMBOL_SIZES
+        "WonderNews_SetReward=88"
+        "IncrementRewardCounter=52")
+# END MATCHING AGBCC SEMANTIC BATCH366
+
+# BEGIN MATCHING AGBCC SEMANTIC BATCH369
+add_agbcc_module(MATH_UTIL math_util
+    SYMBOL_SIZES
+        "MathUtil_Div16=36"
+        "MathUtil_Inv16Shift=32")
+# END MATCHING AGBCC SEMANTIC BATCH369
+
+# BEGIN MATCHING AGBCC SEMANTIC BATCH372
+add_agbcc_module(FLDEFF_ESCALATOR fldeff_escalator
+    SYMBOL_SIZES
+        "IsEscalatorMoving=52")
+add_agbcc_module(FLDEFF_SOFTBOILED fldeff_softboiled)
+# END MATCHING AGBCC SEMANTIC BATCH372
