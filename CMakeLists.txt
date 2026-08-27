@@ -9404,6 +9404,114 @@ string(REPLACE
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC SEMANTIC LINKER BATCH372
 
+# BEGIN MATCHING AGBCC BLIT HYBRID BATCH382
+set(BLIT_WRAPPER_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/blit_wrapper.c")
+set(BLIT_WRAPPER_C_ASM
+    "${C_BUILD_DIR}/blit_wrapper.s")
+set(BLIT_WRAPPER_C_OBJECT
+    "${C_BUILD_DIR}/blit_wrapper.o")
+
+set(BLIT_FILL4_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/blit_fill4.c")
+set(BLIT_FILL4_C_ASM
+    "${C_BUILD_DIR}/blit_fill4.s")
+set(BLIT_FILL4_C_OBJECT
+    "${C_BUILD_DIR}/blit_fill4.o")
+
+set(BLIT_FILL8_C_SOURCE
+    "${CMAKE_SOURCE_DIR}/src/blit_fill8.c")
+set(BLIT_FILL8_C_ASM
+    "${C_BUILD_DIR}/blit_fill8.s")
+set(BLIT_FILL8_C_OBJECT
+    "${C_BUILD_DIR}/blit_fill8.o")
+
+add_custom_command(
+    OUTPUT "${BLIT_WRAPPER_C_OBJECT}"
+    BYPRODUCTS "${BLIT_WRAPPER_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${BLIT_WRAPPER_C_SOURCE}"
+        --asm-output "${BLIT_WRAPPER_C_ASM}"
+        --object-output "${BLIT_WRAPPER_C_OBJECT}"
+    DEPENDS
+        "${BLIT_WRAPPER_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+add_custom_command(
+    OUTPUT "${BLIT_FILL4_C_OBJECT}"
+    BYPRODUCTS "${BLIT_FILL4_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${BLIT_FILL4_C_SOURCE}"
+        --asm-output "${BLIT_FILL4_C_ASM}"
+        --object-output "${BLIT_FILL4_C_OBJECT}"
+    DEPENDS
+        "${BLIT_FILL4_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+add_custom_command(
+    OUTPUT "${BLIT_FILL8_C_OBJECT}"
+    BYPRODUCTS "${BLIT_FILL8_C_ASM}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${C_BUILD_DIR}"
+    COMMAND "${PYTHON3_EXECUTABLE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        --cpp "${ARM_NONE_EABI_CPP}"
+        --agbcc "${AGBCC_EXECUTABLE}"
+        --as "${AS}"
+        --source "${BLIT_FILL8_C_SOURCE}"
+        --asm-output "${BLIT_FILL8_C_ASM}"
+        --object-output "${BLIT_FILL8_C_OBJECT}"
+    DEPENDS
+        "${BLIT_FILL8_C_SOURCE}"
+        "${AGBCC_COMPILE_DRIVER}"
+        "${AGBCC_EXECUTABLE}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
+
+list(APPEND ALL_OBJECTS
+    "${BLIT_WRAPPER_C_OBJECT}"
+    "${BLIT_FILL4_C_OBJECT}"
+    "${BLIT_FILL8_C_OBJECT}")
+
+set(BLIT_OLD_PLACEMENT
+    "${ASM_BUILD_DIR}/blit.o(.text);")
+string(CONCAT BLIT_NEW_PLACEMENT
+    "${C_BUILD_DIR}/blit_wrapper.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/blit_rect4.o(.text);\n"
+    "        ${C_BUILD_DIR}/blit_fill4.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/blit_rect4_to8.o(.text);\n"
+    "        ${C_BUILD_DIR}/blit_fill8.o(.text);")
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${BLIT_OLD_PLACEMENT}"
+    BLIT_OLD_PLACEMENT_POS)
+if(BLIT_OLD_PLACEMENT_POS EQUAL -1)
+    message(FATAL_ERROR
+        "Batch382 blit old placement missing: ${BLIT_OLD_PLACEMENT}")
+endif()
+string(REPLACE
+    "${BLIT_OLD_PLACEMENT}"
+    "${BLIT_NEW_PLACEMENT}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC BLIT HYBRID BATCH382
+
+
 
 
 
