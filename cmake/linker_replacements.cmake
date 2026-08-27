@@ -413,3 +413,14 @@ replace_linker_text_placement(
     "${MYSTERY_GIFT_SERVER_BATCH388_PLACEMENT}"
     "Batch388 mystery gift server common_mainseq_1")
 # END MATCHING AGBCC MYSTERY GIFT SERVER COMMON_MAINSEQ_1 BATCH388
+
+# BEGIN MATCHING AGBCC EREADER UPDATE_TIMER BATCH389
+string(CONCAT EREADER_SCREEN_BATCH389_PLACEMENT
+    "${ASM_BUILD_DIR}/ereader_screen_before_update_timer.o(.text);\n"
+    "        ${C_BUILD_DIR}/ereader_screen_update_timer.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/ereader_screen_after_update_timer.o(.text);")
+replace_linker_text_placement(
+    ereader_screen
+    "${EREADER_SCREEN_BATCH389_PLACEMENT}"
+    "Batch389 ereader UpdateTimer")
+# END MATCHING AGBCC EREADER UPDATE_TIMER BATCH389
