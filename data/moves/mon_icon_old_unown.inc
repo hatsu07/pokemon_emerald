@@ -135,9 +135,9 @@ gVsLettersGfx:
 	@ ANALYSIS: 13 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/battle_transitions/vs_rom_exact.4bpp.lz"
 	.byte 0x00
-	.globl gLz77Asset_08D77E0C
-gLz77Asset_08D77E0C: @ 0x08D77E0C
-	.incbin "build/assets/lz77_raw/08D77E0C.bin.lz"
+	.globl gBattleEnvironmentTiles_TallGrass
+gBattleEnvironmentTiles_TallGrass: @ 0x08D77E0C
+	.incbin "build/graphics/battle_environment/tall_grass/tiles_rom_exact.4bpp.lz"
 	.byte 0x00
 	.globl gLz77Asset_08D783BC
 gLz77Asset_08D783BC: @ 0x08D783BC
@@ -147,9 +147,9 @@ gLz77Asset_08D783BC: @ 0x08D783BC
 gLz77Asset_08D783F4: @ 0x08D783F4
 	.incbin "build/assets/lz77_raw/08D783F4.bin.lz"
 	.byte 0x00
-	.globl gLz77Asset_08D786A4
-gLz77Asset_08D786A4: @ 0x08D786A4
-	.incbin "build/assets/lz77_raw/08D786A4.bin.lz"
+	.globl gBattleEnvironmentTiles_LongGrass
+gBattleEnvironmentTiles_LongGrass: @ 0x08D786A4
+	.incbin "build/graphics/battle_environment/long_grass/tiles_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
 	.globl gLz77Asset_08D78D1C
 gLz77Asset_08D78D1C: @ 0x08D78D1C
@@ -159,9 +159,9 @@ gLz77Asset_08D78D1C: @ 0x08D78D1C
 gLz77Asset_08D78D5C: @ 0x08D78D5C
 	.incbin "build/assets/lz77_raw/08D78D5C.bin.lz"
 	.byte 0x00
-	.globl gLz77Asset_08D7900C
-gLz77Asset_08D7900C: @ 0x08D7900C
-	.incbin "build/assets/lz77_raw/08D7900C.bin.lz"
+	.globl gBattleEnvironmentTiles_Sand
+gBattleEnvironmentTiles_Sand: @ 0x08D7900C
+	.incbin "build/graphics/battle_environment/sand/tiles_rom_exact.4bpp.lz"
 	.byte 0x00
 	.globl gLz77Asset_08D79604
 gLz77Asset_08D79604: @ 0x08D79604
@@ -171,9 +171,9 @@ gLz77Asset_08D79604: @ 0x08D79604
 gLz77Asset_08D7964C: @ 0x08D7964C
 	.incbin "build/assets/lz77_raw/08D7964C.bin.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_08D798FC
-gLz77Asset_08D798FC: @ 0x08D798FC
-	.incbin "build/assets/lz77_raw/08D798FC.bin.lz"
+	.globl gBattleEnvironmentTiles_Underwater
+gBattleEnvironmentTiles_Underwater: @ 0x08D798FC
+	.incbin "build/graphics/battle_environment/underwater/tiles_rom_exact.4bpp.lz"
 	.byte 0x00
 	.globl gBattleEnvironmentPalette_Underwater
 gBattleEnvironmentPalette_Underwater: @ 0x08D79EB4

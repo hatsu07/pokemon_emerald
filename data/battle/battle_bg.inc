@@ -118,25 +118,25 @@ gBattleWindowTemplates: @ 0x082EB9F8
 	.globl sBattleEnvironmentTable
 sBattleEnvironmentTable:
 	@ BATTLE_ENVIRONMENT_GRASS
-	.4byte gLz77Asset_08D77E0C @ gBattleEnvironmentTiles_TallGrass
+	.4byte gBattleEnvironmentTiles_TallGrass
 	.4byte gLz77Asset_08D783F4 @ gBattleEnvironmentTilemap_TallGrass
-	.4byte gLz77Asset_08D7E324 @ gBattleEnvironmentAnimTiles_TallGrass
+	.4byte gBattleEnvironmentAnimTiles_TallGrass
 	.4byte gLz77Asset_08D7E8AC @ gBattleEnvironmentAnimTilemap_TallGrass
 	.4byte gLz77Asset_08D783BC @ gBattleEnvironmentPalette_TallGrass
 	@ BATTLE_ENVIRONMENT_LONG_GRASS
-	.4byte gLz77Asset_08D786A4 @ gBattleEnvironmentTiles_LongGrass
+	.4byte gBattleEnvironmentTiles_LongGrass
 	.4byte gLz77Asset_08D78D5C @ gBattleEnvironmentTilemap_LongGrass
-	.4byte gLz77Asset_08D7EA68 @ gBattleEnvironmentAnimTiles_LongGrass
+	.4byte gBattleEnvironmentAnimTiles_LongGrass
 	.4byte gLz77Asset_08D7F178 @ gBattleEnvironmentAnimTilemap_LongGrass
 	.4byte gLz77Asset_08D78D1C @ gBattleEnvironmentPalette_LongGrass
 	@ BATTLE_ENVIRONMENT_SAND
-	.4byte gLz77Asset_08D7900C @ gBattleEnvironmentTiles_Sand
+	.4byte gBattleEnvironmentTiles_Sand
 	.4byte gLz77Asset_08D7964C @ gBattleEnvironmentTilemap_Sand
-	.4byte gLz77Asset_08D7F3B0 @ gBattleEnvironmentAnimTiles_Sand
+	.4byte gBattleEnvironmentAnimTiles_Sand
 	.4byte gLz77Asset_08D7F8F4 @ gBattleEnvironmentAnimTilemap_Sand
 	.4byte gLz77Asset_08D79604 @ gBattleEnvironmentPalette_Sand
 	@ BATTLE_ENVIRONMENT_UNDERWATER
-	.4byte gLz77Asset_08D798FC @ gBattleEnvironmentTiles_Underwater
+	.4byte gBattleEnvironmentTiles_Underwater
 	.4byte gLz77Asset_08D79EFC @ gBattleEnvironmentTilemap_Underwater
 	.4byte gBattleEnvironmentAnimTiles_Underwater @ gBattleEnvironmentAnimTiles_Underwater
 	.4byte gBattleEnvironmentAnimTilemap_Underwater @ gBattleEnvironmentAnimTilemap_Underwater
@@ -144,19 +144,19 @@ sBattleEnvironmentTable:
 	@ BATTLE_ENVIRONMENT_WATER
 	.4byte gBattleEnvironmentTiles_Water @ gBattleEnvironmentTiles_Water
 	.4byte gBattleEnvironmentTilemap_Water @ gBattleEnvironmentTilemap_Water
-	.4byte gLz77Asset_08D800F8 @ gBattleEnvironmentAnimTiles_Water
+	.4byte gBattleEnvironmentAnimTiles_Water
 	.4byte gLz77Asset_08D80704 @ gBattleEnvironmentAnimTilemap_Water
 	.4byte gLz77Asset_08D7A780 @ gBattleEnvironmentPalette_Water
 	@ BATTLE_ENVIRONMENT_POND
-	.4byte gLz77Asset_08D7AA74 @ gBattleEnvironmentTiles_PondWater
+	.4byte gBattleEnvironmentTiles_PondWater
 	.4byte gLz77Asset_08D7B05C @ gBattleEnvironmentTilemap_PondWater
-	.4byte gLz77Asset_08D808A8 @ gBattleEnvironmentAnimTiles_PondWater
+	.4byte gBattleEnvironmentAnimTiles_PondWater
 	.4byte gLz77Asset_08D80DF4 @ gBattleEnvironmentAnimTilemap_PondWater
 	.4byte gLz77Asset_08D7B01C @ gBattleEnvironmentPalette_PondWater
 	@ BATTLE_ENVIRONMENT_MOUNTAIN
-	.4byte gLz77Asset_08D7B30C @ gBattleEnvironmentTiles_Rock
+	.4byte gBattleEnvironmentTiles_Rock
 	.4byte gLz77Asset_08D7B908 @ gBattleEnvironmentTilemap_Rock
-	.4byte gLz77Asset_08D80F40 @ gBattleEnvironmentAnimTiles_Rock
+	.4byte gBattleEnvironmentAnimTiles_Rock
 	.4byte gLz77Asset_08D81520 @ gBattleEnvironmentAnimTilemap_Rock
 	.4byte gLz77Asset_08D7B8CC @ gBattleEnvironmentPalette_Rock
 	@ BATTLE_ENVIRONMENT_CAVE

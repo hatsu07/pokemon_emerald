@@ -1637,6 +1637,102 @@
       "width": 32,
       "height": 16,
       "semantic_role": "gfx"
+    },
+    "build/graphics/battle_environment/tall_grass/tiles_rom_exact.4bpp.lz": {
+      "key": "08D77E0C",
+      "source_kind": "png",
+      "source": "graphics/battle_environment/tall_grass/tiles.png",
+      "width": 128,
+      "height": 128,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/battle_environment/long_grass/tiles_rom_exact.4bpp.lz": {
+      "key": "08D786A4",
+      "source_kind": "png",
+      "source": "graphics/battle_environment/long_grass/tiles.png",
+      "width": 128,
+      "height": 128,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/battle_environment/sand/tiles_rom_exact.4bpp.lz": {
+      "key": "08D7900C",
+      "source_kind": "png",
+      "source": "graphics/battle_environment/sand/tiles.png",
+      "width": 128,
+      "height": 128,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/battle_environment/underwater/tiles_rom_exact.4bpp.lz": {
+      "key": "08D798FC",
+      "source_kind": "png",
+      "source": "graphics/battle_environment/underwater/tiles.png",
+      "width": 128,
+      "height": 128,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/battle_environment/pond_water/tiles_rom_exact.4bpp.lz": {
+      "key": "08D7AA74",
+      "source_kind": "png",
+      "source": "graphics/battle_environment/pond_water/tiles.png",
+      "width": 128,
+      "height": 128,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/battle_environment/rock/tiles_rom_exact.4bpp.lz": {
+      "key": "08D7B30C",
+      "source_kind": "png",
+      "source": "graphics/battle_environment/rock/tiles.png",
+      "width": 128,
+      "height": 128,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/battle_environment/tall_grass/anim_tiles_rom_exact.4bpp.lz": {
+      "key": "08D7E324",
+      "source_kind": "png",
+      "source": "graphics/battle_environment/tall_grass/anim_tiles.png",
+      "width": 128,
+      "height": 128,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/battle_environment/long_grass/anim_tiles_rom_exact.4bpp.lz": {
+      "key": "08D7EA68",
+      "source_kind": "png",
+      "source": "graphics/battle_environment/long_grass/anim_tiles.png",
+      "width": 128,
+      "height": 128,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/battle_environment/sand/anim_tiles_rom_exact.4bpp.lz": {
+      "key": "08D7F3B0",
+      "source_kind": "png",
+      "source": "graphics/battle_environment/sand/anim_tiles.png",
+      "width": 128,
+      "height": 128,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/battle_environment/water/anim_tiles_rom_exact.4bpp.lz": {
+      "key": "08D800F8",
+      "source_kind": "png",
+      "source": "graphics/battle_environment/water/anim_tiles.png",
+      "width": 128,
+      "height": 128,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/battle_environment/pond_water/anim_tiles_rom_exact.4bpp.lz": {
+      "key": "08D808A8",
+      "source_kind": "png",
+      "source": "graphics/battle_environment/pond_water/anim_tiles.png",
+      "width": 128,
+      "height": 128,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/battle_environment/rock/anim_tiles_rom_exact.4bpp.lz": {
+      "key": "08D80F40",
+      "source_kind": "png",
+      "source": "graphics/battle_environment/rock/anim_tiles.png",
+      "width": 128,
+      "height": 128,
+      "semantic_role": "gfx"
     }
   }
 }

@@ -45,7 +45,7 @@ list(APPEND GRAPHICS_RELATIVE_OUTPUTS
     "build/graphics/battle_anims/unused/water_gfx.4bpp"
     "build/graphics/battle_anims/unused/water.tilemap.inc")
 
-# BEGIN SEMANTIC242 EXACT LZ77 CONFIG
+# BEGIN SEMANTIC254 EXACT LZ77 CONFIG
 set(LZ77_SEMANTIC_EXACT_MANIFEST
     "${CMAKE_SOURCE_DIR}/assets/lz77_semantic_exact/png8_build6_manifest.json")
 set(LZ77_SEMANTIC_EXACT_OUTPUTS
@@ -291,6 +291,18 @@ set(LZ77_SEMANTIC_EXACT_OUTPUTS
     "build/graphics/pokenav/nav_icon_rom_exact.4bpp.lz"
     "build/graphics/pokenav/ribbons/icons_big_rom_exact.4bpp.lz"
     "build/graphics/pokenav/blue_light_main_menu_rom_exact.4bpp.lz"
+    "build/graphics/battle_environment/tall_grass/tiles_rom_exact.4bpp.lz"
+    "build/graphics/battle_environment/long_grass/tiles_rom_exact.4bpp.lz"
+    "build/graphics/battle_environment/sand/tiles_rom_exact.4bpp.lz"
+    "build/graphics/battle_environment/underwater/tiles_rom_exact.4bpp.lz"
+    "build/graphics/battle_environment/pond_water/tiles_rom_exact.4bpp.lz"
+    "build/graphics/battle_environment/rock/tiles_rom_exact.4bpp.lz"
+    "build/graphics/battle_environment/tall_grass/anim_tiles_rom_exact.4bpp.lz"
+    "build/graphics/battle_environment/long_grass/anim_tiles_rom_exact.4bpp.lz"
+    "build/graphics/battle_environment/sand/anim_tiles_rom_exact.4bpp.lz"
+    "build/graphics/battle_environment/water/anim_tiles_rom_exact.4bpp.lz"
+    "build/graphics/battle_environment/pond_water/anim_tiles_rom_exact.4bpp.lz"
+    "build/graphics/battle_environment/rock/anim_tiles_rom_exact.4bpp.lz"
 )
 set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/berry_crush/crusher_base.png"
@@ -522,6 +534,18 @@ set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/party_menu/pokeball_small.png"
     "${CMAKE_SOURCE_DIR}/graphics/pokenav/nav_icon.png"
     "${CMAKE_SOURCE_DIR}/graphics/pokenav/ribbons/icons_big.png"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/tall_grass/tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/long_grass/tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/sand/tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/underwater/tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/pond_water/tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/rock/tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/tall_grass/anim_tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/long_grass/anim_tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/sand/anim_tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/water/anim_tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/pond_water/anim_tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/rock/anim_tiles.png"
 )
 set(LZ77_SEMANTIC_BUILD_INPUTS
     "build/graphics/dodrio_berry_picking/bg.4bpp.lz"

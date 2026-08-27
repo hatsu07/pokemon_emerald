@@ -1421,9 +1421,9 @@ gBattleEnvironmentTilemap_Water:
 	@ ANALYSIS: 7 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/battle_environment/water/map_rom_exact.tilemap.lz"
 	.byte 0x00
-	.globl gLz77Asset_08D7AA74
-gLz77Asset_08D7AA74: @ 0x08D7AA74
-	.incbin "build/assets/lz77_raw/08D7AA74.bin.lz"
+	.globl gBattleEnvironmentTiles_PondWater
+gBattleEnvironmentTiles_PondWater: @ 0x08D7AA74
+	.incbin "build/graphics/battle_environment/pond_water/tiles_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
 	.globl gLz77Asset_08D7B01C
 gLz77Asset_08D7B01C: @ 0x08D7B01C
@@ -1432,9 +1432,9 @@ gLz77Asset_08D7B01C: @ 0x08D7B01C
 gLz77Asset_08D7B05C: @ 0x08D7B05C
 	.incbin "build/assets/lz77_raw/08D7B05C.bin.lz"
 	.byte 0x00
-	.globl gLz77Asset_08D7B30C
-gLz77Asset_08D7B30C: @ 0x08D7B30C
-	.incbin "build/assets/lz77_raw/08D7B30C.bin.lz"
+	.globl gBattleEnvironmentTiles_Rock
+gBattleEnvironmentTiles_Rock: @ 0x08D7B30C
+	.incbin "build/graphics/battle_environment/rock/tiles_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
 	.globl gLz77Asset_08D7B8CC
 gLz77Asset_08D7B8CC: @ 0x08D7B8CC
@@ -1644,24 +1644,24 @@ gBattleEnvironmentPalette_Rayquaza: @ 0x08D7E2D8
 	@ ANALYSIS: 7 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/battle_environment/sky/palette_rom_exact.gbapal.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_08D7E324
-gLz77Asset_08D7E324: @ 0x08D7E324
-	.incbin "build/assets/lz77_raw/08D7E324.bin.lz"
+	.globl gBattleEnvironmentAnimTiles_TallGrass
+gBattleEnvironmentAnimTiles_TallGrass: @ 0x08D7E324
+	.incbin "build/graphics/battle_environment/tall_grass/anim_tiles_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
 	.globl gLz77Asset_08D7E8AC
 gLz77Asset_08D7E8AC: @ 0x08D7E8AC
 	.incbin "build/assets/lz77_raw/08D7E8AC.bin.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_08D7EA68
-gLz77Asset_08D7EA68: @ 0x08D7EA68
-	.incbin "build/assets/lz77_raw/08D7EA68.bin.lz"
+	.globl gBattleEnvironmentAnimTiles_LongGrass
+gBattleEnvironmentAnimTiles_LongGrass: @ 0x08D7EA68
+	.incbin "build/graphics/battle_environment/long_grass/anim_tiles_rom_exact.4bpp.lz"
 	.globl gLz77Asset_08D7F178
 gLz77Asset_08D7F178: @ 0x08D7F178
 	.incbin "build/assets/lz77_raw/08D7F178.bin.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_08D7F3B0
-gLz77Asset_08D7F3B0: @ 0x08D7F3B0
-	.incbin "build/assets/lz77_raw/08D7F3B0.bin.lz"
+	.globl gBattleEnvironmentAnimTiles_Sand
+gBattleEnvironmentAnimTiles_Sand: @ 0x08D7F3B0
+	.incbin "build/graphics/battle_environment/sand/anim_tiles_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
 	.globl gLz77Asset_08D7F8F4
 gLz77Asset_08D7F8F4: @ 0x08D7F8F4
@@ -1685,25 +1685,25 @@ gBattleEnvironmentAnimTilemap_Underwater:
 	@ ANALYSIS: 7 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/battle_environment/underwater/anim_map_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_08D800F8
-gLz77Asset_08D800F8: @ 0x08D800F8
-	.incbin "build/assets/lz77_raw/08D800F8.bin.lz"
+	.globl gBattleEnvironmentAnimTiles_Water
+gBattleEnvironmentAnimTiles_Water: @ 0x08D800F8
+	.incbin "build/graphics/battle_environment/water/anim_tiles_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
 	.globl gLz77Asset_08D80704
 gLz77Asset_08D80704: @ 0x08D80704
 	.incbin "build/assets/lz77_raw/08D80704.bin.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_08D808A8
-gLz77Asset_08D808A8: @ 0x08D808A8
-	.incbin "build/assets/lz77_raw/08D808A8.bin.lz"
+	.globl gBattleEnvironmentAnimTiles_PondWater
+gBattleEnvironmentAnimTiles_PondWater: @ 0x08D808A8
+	.incbin "build/graphics/battle_environment/pond_water/anim_tiles_rom_exact.4bpp.lz"
 	.byte 0x00
 	.globl gLz77Asset_08D80DF4
 gLz77Asset_08D80DF4: @ 0x08D80DF4
 	.incbin "build/assets/lz77_raw/08D80DF4.bin.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_08D80F40
-gLz77Asset_08D80F40: @ 0x08D80F40
-	.incbin "build/assets/lz77_raw/08D80F40.bin.lz"
+	.globl gBattleEnvironmentAnimTiles_Rock
+gBattleEnvironmentAnimTiles_Rock: @ 0x08D80F40
+	.incbin "build/graphics/battle_environment/rock/anim_tiles_rom_exact.4bpp.lz"
 	.byte 0x00
 	.globl gLz77Asset_08D81520
 gLz77Asset_08D81520: @ 0x08D81520
