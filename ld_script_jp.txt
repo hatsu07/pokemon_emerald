@@ -34,9 +34,9 @@ SECTIONS {
         asm/union_room_battle.o(.text);
         asm/mevent2.o(.text);
         asm/mystery_gift_card_news.o(.text);
-        asm/mevent_server.o(.text);
-        asm/mevent_client.o(.text);
-        asm/mevent_server_helpers.o(.text);
+        asm/mystery_gift_server.o(.text);
+        asm/mystery_gift_client.o(.text);
+        asm/mystery_gift_link.o(.text);
         asm/mevent_news.o(.text);
         asm/union_room_chat.o(.text);
         asm/berry_crush.o(.text);
