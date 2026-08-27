@@ -102,12 +102,26 @@ button.active { border-color: var(--accent); color: var(--accent); font-weight: 
 .cell {
   border: 0;
   padding: 0;
+  position: relative;
+  overflow: hidden;
 }
 .cell.changed { outline: 2px solid #c43b34; outline-offset: -2px; }
-.cell.impassable { box-shadow: inset 0 0 0 2px rgba(196, 59, 52, .72); }
-.cell.surfable { box-shadow: inset 0 0 0 2px rgba(35, 107, 192, .72); }
-.cell.impassable.surfable {
-  box-shadow: inset 0 0 0 2px rgba(196, 59, 52, .72), inset 0 0 0 4px rgba(35, 107, 192, .62);
+.cell.tile-hidden {
+  background-image: none !important;
+}
+.metatile-overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  background: rgba(11, 110, 105, .62);
+  color: #fff;
+  font: 700 8px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .55);
+  pointer-events: none;
+}
+.cell.show-metatile .metatile-overlay {
+  display: grid;
 }
 .cell:hover, .chip:hover, .chip.selected { outline: 2px solid var(--accent); outline-offset: -2px; }
 #chips {
@@ -161,6 +175,11 @@ textarea {
       <strong>Map</strong>
       <span id="selected"></span>
       <button id="reset">Reset</button>
+    </div>
+    <div class="toolbar">
+      <strong>表示</strong>
+      <button id="toggleMapChips" class="active">マップチップ</button>
+      <button id="toggleMetatileOverlay">メタタイル値</button>
     </div>
     <div class="toolbar">
       <strong>編集</strong>
@@ -234,6 +253,8 @@ let selectedId = 0;
 let activeRole = "primary";
 let editMode = "metatile";
 let collisionPaint = 0;
+let showMapChips = true;
+let showMetatileOverlay = false;
 
 const mapEl = document.getElementById("map");
 const chipsEl = document.getElementById("chips");
@@ -248,6 +269,8 @@ const behaviorIdEl = document.getElementById("behaviorId");
 const layerTypeEl = document.getElementById("layerType");
 const behaviorBadgesEl = document.getElementById("behaviorBadges");
 const collisionPaintEl = document.getElementById("collisionPaint");
+const toggleMapChipsEl = document.getElementById("toggleMapChips");
+const toggleMetatileOverlayEl = document.getElementById("toggleMetatileOverlay");
 
 document.getElementById("meta").textContent =
   `${layout.width} x ${layout.height} | ${layout.primaryTileset} + ${layout.secondaryTileset} | ${layout.source}:${layout.line}`;
@@ -347,12 +370,22 @@ function renderMap() {
     if (isSurfableBehavior(behavior)) {
       cellClasses.push("surfable");
     }
+    if (!showMapChips) {
+      cellClasses.push("tile-hidden");
+    }
+    if (showMetatileOverlay) {
+      cellClasses.push("show-metatile");
+    }
     const cell = document.createElement("button");
     cell.className = cellClasses.join(" ");
     cell.style.cssText = spriteStyle(value, 24);
     const x = index % layout.width;
     const y = Math.floor(index / layout.width);
     cell.title = `(${x}, ${y}) raw=0x${hex(value)} metatile=0x${hex(value & metatileMask, 3)} collision=${collisionOfCell(value)} behavior=0x${hex(behavior, 2)}`;
+    const overlay = document.createElement("span");
+    overlay.className = "metatile-overlay";
+    overlay.textContent = hex(value & metatileMask, 3);
+    cell.appendChild(overlay);
     cell.addEventListener("click", () => {
       if (editMode === "collision") {
         values[index] = (values[index] & ~mapCollisionMask) | ((collisionPaint & 3) << 10);
@@ -506,6 +539,18 @@ document.getElementById("jump").addEventListener("change", event => {
 
 collisionPaintEl.addEventListener("change", event => {
   collisionPaint = Number.parseInt(event.target.value, 10) & 3;
+});
+
+toggleMapChipsEl.addEventListener("click", () => {
+  showMapChips = !showMapChips;
+  toggleMapChipsEl.classList.toggle("active", showMapChips);
+  renderMap();
+});
+
+toggleMetatileOverlayEl.addEventListener("click", () => {
+  showMetatileOverlay = !showMetatileOverlay;
+  toggleMetatileOverlayEl.classList.toggle("active", showMetatileOverlay);
+  renderMap();
 });
 
 attrRawEl.addEventListener("change", () => {
