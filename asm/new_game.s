@@ -250,7 +250,7 @@ ResetMenuAndMonGlobals: @ 0x08083E04
 	bl ZeroPlayerPartyMons
 	bl ZeroEnemyPartyMons
 	bl ResetBagScrollPositions
-	bl sub_0813628C
+	bl ResetPokeblockScrollPositions
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -309,8 +309,8 @@ _08083E3A:
 	bl ResetGameStats
 	bl ClearAllContestWinnerPics
 	bl ClearPlayerLinkBattleRecords
-	bl sub_080FA2EC
-	bl sub_080FA344
+	bl InitSeedotSizeRecord
+	bl InitLotadSizeRecord
 	ldr r0, _08083F48
 	strb r5, [r0]
 	bl ZeroPlayerPartyMons
@@ -323,7 +323,7 @@ _08083E3A:
 	strh r5, [r0]
 	bl ClearBag
 	bl NewGameInitPCItems
-	bl sub_08136EF8
+	bl ClearPokeblocks
 	bl ClearDecorationInventories
 	bl InitEasyChatPhrases
 	bl SetMauvilleOldMan
@@ -339,7 +339,7 @@ _08083E3A:
 	bl ResetAllApprenticeData
 	bl ClearRankingHallRecords
 	bl InitMatchCallCounters
-	bl sub_0801AAAC
+	bl ClearMysteryGift
 	bl WipeTrainerNameRecords
 	bl ResetTrainerHillResults
 	bl ResetContestLinkResults
@@ -397,4 +397,3 @@ ResetMiniGamesResults: @ 0x08083F54
 _08083FA0: .4byte 0x03005AF0
 _08083FA4: .4byte 0x01000008
 	thumb_func_end ResetMiniGamesResults
-

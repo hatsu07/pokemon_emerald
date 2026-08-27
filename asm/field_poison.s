@@ -654,8 +654,8 @@ _080FA2E4: .4byte 0x02021C54
 _080FA2E8: .4byte 0x03005AF0
 	thumb_func_end sub_080FA280
 
-	thumb_func_start sub_080FA2EC
-sub_080FA2EC: @ 0x080FA2EC
+	thumb_func_start InitSeedotSizeRecord
+InitSeedotSizeRecord: @ 0x080FA2EC
 	push {lr}
 	ldr r0, _080FA2FC
 	movs r1, #0x80
@@ -665,7 +665,7 @@ sub_080FA2EC: @ 0x080FA2EC
 	bx r0
 	.align 2, 0
 _080FA2FC: .4byte 0x00004047
-	thumb_func_end sub_080FA2EC
+	thumb_func_end InitSeedotSizeRecord
 
 	thumb_func_start sub_080FA300
 sub_080FA300: @ 0x080FA300
@@ -703,8 +703,8 @@ _080FA33C: .4byte 0x00004047
 _080FA340: .4byte 0x02037290
 	thumb_func_end sub_080FA31C
 
-	thumb_func_start sub_080FA344
-sub_080FA344: @ 0x080FA344
+	thumb_func_start InitLotadSizeRecord
+InitLotadSizeRecord: @ 0x080FA344
 	push {lr}
 	ldr r0, _080FA354
 	movs r1, #0x80
@@ -714,7 +714,7 @@ sub_080FA344: @ 0x080FA344
 	bx r0
 	.align 2, 0
 _080FA354: .4byte 0x0000404F
-	thumb_func_end sub_080FA344
+	thumb_func_end InitLotadSizeRecord
 
 	thumb_func_start sub_080FA358
 sub_080FA358: @ 0x080FA358
@@ -827,4 +827,3 @@ _080FA430: .4byte 0x000031A8
 _080FA434: .4byte 0x02024190
 _080FA438: .4byte 0x0000089B
 	thumb_func_end sub_080FA3A0
-
