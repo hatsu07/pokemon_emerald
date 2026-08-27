@@ -824,7 +824,7 @@
 	.include "data/battle/pokenav_unk_4_data.inc"
 	.include "data/battle/easy_chat_group_events_data.inc"
 	.include "data/battle/pokenav_unk_10_data.inc"
-	.include "data/pokemon/modules/pokenav_unk_4/pokenav_unk_4_data.inc"
+	.include "data/pokemon/modules/pokenav_match_call_gfx/pokenav_unk_4_data.inc"
 	.include "data/text/modules/pokenav_ribbons_summary/rom_5_cb821_text.inc"
 	.include "data/text/modules/strings/rom_5_cb877_text.inc"
 	.include "data/text/modules/strings/rom_5_cb88_e_text.inc"

@@ -8,7 +8,7 @@ gText_Rom_5CB808: @ 0x085CB808
 	.if (. - gText_Rom_5CB808) < 0x4
 	.space 0x4 - (. - gText_Rom_5CB808)
 	.endif
-	@ asm/pokenav_unk_4.s:1653 PrintMatchCallSelectionOptions (+1 aliases)
+	@ asm/pokenav_match_call_gfx.s:1653 PrintMatchCallSelectionOptions (+1 aliases)
 	.globl gText_Rom_5CB80C
 gText_Rom_5CB80C: @ 0x085CB80C
 	.string "よびだし{EOS}"
@@ -19,7 +19,7 @@ gText_Rom_5CB80C: @ 0x085CB80C
 	.space 0x5 - (. - gText_Rom_5CB80C)
 	.endif
 
-	@ asm/pokenav_unk_4.s:1653 PrintMatchCallSelectionOptions (+1 aliases)
+	@ asm/pokenav_match_call_gfx.s:1653 PrintMatchCallSelectionOptions (+1 aliases)
 	.globl gText_Rom_5CB811
 gText_Rom_5CB811: @ 0x085CB811
 	.string "しょうさい{EOS}"
@@ -30,7 +30,7 @@ gText_Rom_5CB811: @ 0x085CB811
 	.space 0x6 - (. - gText_Rom_5CB811)
 	.endif
 
-	@ asm/pokenav_unk_4.s:1653 PrintMatchCallSelectionOptions (+6 aliases)
+	@ asm/pokenav_match_call_gfx.s:1653 PrintMatchCallSelectionOptions (+6 aliases)
 	.globl gText_Rom_5CB817
 gText_Rom_5CB817: @ 0x085CB817
 	.string "もどる{EOS}"
