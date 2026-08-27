@@ -1629,6 +1629,14 @@
       "width": 32,
       "height": 384,
       "semantic_role": "gfx"
+    },
+    "build/graphics/pokenav/blue_light_main_menu_rom_exact.4bpp.lz": {
+      "key": "085F01AC",
+      "source_kind": "png",
+      "source": "graphics/pokenav/blue_light.png",
+      "width": 32,
+      "height": 16,
+      "semantic_role": "gfx"
     }
   }
 }
