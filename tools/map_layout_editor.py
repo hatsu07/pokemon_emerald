@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MAP_LAYOUT_SOURCE = ROOT / "data/items/items_decoration_data.inc"
+BEHAVIOR_FLAGS_SOURCE = ROOT / "data/maps/maps_data.inc"
 ITEM_DATA_SOURCES = [
     ROOT / "data/items/items_overworld_data.inc",
     ROOT / "data/items/items_decoration_data.inc",
@@ -19,6 +20,12 @@ ITEM_DATA_SOURCES = [
 TILE_SIZE = 16
 METATILE_MASK = 0x3FF
 SECONDARY_BASE = 0x200
+MAP_COLLISION_MASK = 0x0C00
+BEHAVIOR_FLAG_VALUES = {
+    "JP_METATILE_FLAG_HAS_ENCOUNTERS": 1,
+    "JP_METATILE_FLAG_SURFABLE": 2,
+    "JP_METATILE_FLAG_UNUSED": 4,
+}
 
 
 LABEL_RE = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*):")
@@ -46,6 +53,39 @@ def parse_4byte_operands(line: str) -> list[str]:
     before_comment = line.split("@", 1)[0]
     operands = before_comment.split(".4byte", 1)[1]
     return [part.strip() for part in operands.split(",") if part.strip()]
+
+
+def parse_byte_expr(expr: str) -> int:
+    value = 0
+    for part in expr.split("|"):
+        token = part.strip()
+        if not token:
+            continue
+        if token in BEHAVIOR_FLAG_VALUES:
+            value |= BEHAVIOR_FLAG_VALUES[token]
+        else:
+            value |= int(token, 0)
+    return value
+
+
+def parse_behavior_flags(path: Path = BEHAVIOR_FLAGS_SOURCE) -> list[int]:
+    values: list[int] = []
+    in_table = False
+
+    for line in path.read_text().splitlines():
+        label = LABEL_RE.match(line)
+        if label:
+            if in_table:
+                break
+            in_table = label.group(1) == "gMetatileBehaviorAttributes"
+            continue
+        if not in_table or ".byte" not in line:
+            continue
+
+        before_comment = line.split("@", 1)[0]
+        operands = before_comment.split(".byte", 1)[1]
+        values.extend(parse_byte_expr(part) for part in operands.split(",") if part.strip())
+    return values
 
 
 def png_dimensions(path: Path) -> tuple[int, int]:
@@ -119,12 +159,14 @@ def parse_map_layouts(path: Path = MAP_LAYOUT_SOURCE) -> dict[str, dict]:
     return layouts
 
 
-def parse_tileset_dirs() -> dict[str, str]:
+def parse_tilesets() -> dict[str, dict]:
     tiles_label_to_dir: dict[str, str] = {}
-    tileset_to_tiles_label: dict[str, str] = {}
+    tileset_to_info: dict[str, dict] = {}
+    attrs: dict[str, list[int]] = {}
 
     for path in ITEM_DATA_SOURCES:
         lines = path.read_text().splitlines()
+        attrs.update(collect_labeled_words(lines, "gMetatileAttributes_"))
         current_label: str | None = None
         for line in lines:
             label = LABEL_RE.match(line)
@@ -141,17 +183,28 @@ def parse_tileset_dirs() -> dict[str, str]:
                 tileset = SEMANTIC_TILESET_RE.match(line)
                 if tileset:
                     args = parse_args_list(tileset.group(1))
-                    if len(args) >= 3:
-                        tileset_to_tiles_label[current_label] = args[2]
+                    if len(args) >= 6:
+                        tileset_to_info[current_label] = {
+                            "tiles_label": args[2],
+                            "attributes_label": args[5],
+                        }
 
-    return {
-        tileset: tiles_label_to_dir[tiles_label]
-        for tileset, tiles_label in tileset_to_tiles_label.items()
-        if tiles_label in tiles_label_to_dir
-    }
+    result: dict[str, dict] = {}
+    for tileset, info in tileset_to_info.items():
+        tiles_label = info["tiles_label"]
+        attrs_label = info["attributes_label"]
+        attrs_name = attrs_label.removeprefix("gMetatileAttributes_")
+        if tiles_label in tiles_label_to_dir:
+            result[tileset] = {
+                "directory": tiles_label_to_dir[tiles_label],
+                "attributes_label": attrs_label,
+                "attributes": attrs.get(attrs_name, []),
+            }
+    return result
 
 
-def sheet_info(label: str, directory: str, output_path: Path, role: str) -> dict:
+def sheet_info(label: str, tileset: dict, output_path: Path, role: str) -> dict:
+    directory = tileset["directory"]
     path = ROOT / "graphics/tilesets" / directory / "metatiles_preview.png"
     width, height = png_dimensions(path)
     return {
@@ -163,6 +216,8 @@ def sheet_info(label: str, directory: str, output_path: Path, role: str) -> dict
         "height": height,
         "cols": width // TILE_SIZE,
         "rows": height // TILE_SIZE,
+        "attributesLabel": tileset["attributes_label"],
+        "attributes": tileset["attributes"],
     }
 
 
@@ -174,7 +229,7 @@ def format_asm_words(values: list[int], per_line: int = 8) -> str:
     return "\n".join(rows)
 
 
-def render_html(layout: dict, tileset_dirs: dict[str, str], output_path: Path) -> str:
+def render_html(layout: dict, tilesets: dict[str, dict], output_path: Path) -> str:
     data = layout["data"]
     expected = layout["width"] * layout["height"]
     if len(data) != expected:
@@ -185,10 +240,10 @@ def render_html(layout: dict, tileset_dirs: dict[str, str], output_path: Path) -
     sheets = []
     primary = layout["primary_tileset"]
     secondary = layout["secondary_tileset"]
-    if primary in tileset_dirs:
-        sheets.append(sheet_info(primary, tileset_dirs[primary], output_path, "primary"))
-    if secondary in tileset_dirs:
-        sheets.append(sheet_info(secondary, tileset_dirs[secondary], output_path, "secondary"))
+    if primary in tilesets:
+        sheets.append(sheet_info(primary, tilesets[primary], output_path, "primary"))
+    if secondary in tilesets:
+        sheets.append(sheet_info(secondary, tilesets[secondary], output_path, "secondary"))
     if not sheets:
         raise ValueError(f"No tileset preview images found for {layout['name']}")
 
@@ -205,6 +260,7 @@ def render_html(layout: dict, tileset_dirs: dict[str, str], output_path: Path) -
             "values": data,
         },
         "sheets": sheets,
+        "behaviorFlags": parse_behavior_flags(),
     }
     payload_json = json.dumps(payload, ensure_ascii=False)
     title = escape(layout["name"])
@@ -261,7 +317,7 @@ section {{
   margin-bottom: 8px;
   flex-wrap: wrap;
 }}
-button, input {{
+button, input, select {{
   font: inherit;
   border: 1px solid var(--line);
   border-radius: 4px;
@@ -270,6 +326,31 @@ button, input {{
   padding: 5px 8px;
 }}
 button.active {{ border-color: var(--accent); color: var(--accent); font-weight: 700; }}
+.field {{
+  display: grid;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}}
+.field input, .field select {{
+  min-width: 90px;
+  color: var(--ink);
+}}
+.badge {{
+  display: inline-block;
+  margin-right: 4px;
+  margin-bottom: 4px;
+  padding: 2px 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}}
+.badge.on {{
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}}
 #map {{
   display: grid;
   gap: 1px;
@@ -290,6 +371,11 @@ button.active {{ border-color: var(--accent); color: var(--accent); font-weight:
   padding: 0;
 }}
 .cell.changed {{ outline: 2px solid #c43b34; outline-offset: -2px; }}
+.cell.impassable {{ box-shadow: inset 0 0 0 2px rgba(196, 59, 52, .72); }}
+.cell.surfable {{ box-shadow: inset 0 0 0 2px rgba(35, 107, 192, .72); }}
+.cell.impassable.surfable {{
+  box-shadow: inset 0 0 0 2px rgba(196, 59, 52, .72), inset 0 0 0 4px rgba(35, 107, 192, .62);
+}}
 .cell:hover, .chip:hover, .chip.selected {{ outline: 2px solid var(--accent); outline-offset: -2px; }}
 #chips {{
   display: grid;
@@ -304,6 +390,11 @@ button.active {{ border-color: var(--accent); color: var(--accent); font-weight:
   border: 0;
   padding: 0;
   position: relative;
+}}
+.chip.surfable {{ box-shadow: inset 0 0 0 3px rgba(35, 107, 192, .72); }}
+.chip.running {{ box-shadow: inset 0 0 0 3px rgba(196, 59, 52, .72); }}
+.chip.surfable.running {{
+  box-shadow: inset 0 0 0 3px rgba(35, 107, 192, .72), inset 0 0 0 5px rgba(196, 59, 52, .62);
 }}
 .chip::after {{
   content: attr(data-id);
@@ -338,6 +429,19 @@ textarea {{
       <span id="selected"></span>
       <button id="reset">Reset</button>
     </div>
+    <div class="toolbar">
+      <strong>編集</strong>
+      <button class="mode active" data-mode="metatile">メタタイル</button>
+      <button class="mode" data-mode="collision">進入</button>
+      <label class="field">進入値
+        <select id="collisionPaint">
+          <option value="0">0: 通行可</option>
+          <option value="1">1: 進入禁止</option>
+          <option value="2">2: 進入禁止</option>
+          <option value="3">3: 進入禁止</option>
+        </select>
+      </label>
+    </div>
     <div id="map"></div>
   </section>
   <section>
@@ -349,11 +453,34 @@ textarea {{
     </div>
     <div id="chips"></div>
     <div class="toolbar">
-      <strong>Export</strong>
+      <strong>属性</strong>
+      <span id="attrSelected"></span>
+    </div>
+    <div class="toolbar">
+      <label class="field">raw u16
+        <input id="attrRaw" value="0000">
+      </label>
+      <label class="field">behavior
+        <input id="behaviorId" value="00">
+      </label>
+      <label class="field">layer
+        <select id="layerType"></select>
+      </label>
+      <button id="applyAttr">Apply</button>
+      <button id="resetAttrs">Reset Attrs</button>
+    </div>
+    <div id="behaviorBadges"></div>
+    <div class="toolbar">
+      <strong>Map Export</strong>
       <button id="export">Refresh</button>
       <span id="changes"></span>
     </div>
-    <textarea id="asm" spellcheck="false"></textarea>
+    <textarea id="layoutAsm" spellcheck="false"></textarea>
+    <div class="toolbar">
+      <strong>Attribute Export</strong>
+      <span id="attrChanges"></span>
+    </div>
+    <textarea id="attrAsm" spellcheck="false"></textarea>
   </section>
 </main>
 <script id="payload" type="application/json">{payload_json}</script>
@@ -361,22 +488,43 @@ textarea {{
 const payload = JSON.parse(document.getElementById("payload").textContent);
 const layout = payload.layout;
 const sheets = Object.fromEntries(payload.sheets.map(s => [s.role, s]));
+const behaviorFlags = payload.behaviorFlags || [];
 const tileSize = {TILE_SIZE};
 const metatileMask = {METATILE_MASK};
 const secondaryBase = {SECONDARY_BASE};
+const mapCollisionMask = {MAP_COLLISION_MASK};
 const original = layout.values.slice();
+const originalAttrs = Object.fromEntries(payload.sheets.map(s => [s.role, s.attributes.slice()]));
 let values = layout.values.slice();
+let attrs = Object.fromEntries(payload.sheets.map(s => [s.role, s.attributes.slice()]));
 let selectedId = 0;
 let activeRole = "primary";
+let editMode = "metatile";
+let collisionPaint = 0;
 
 const mapEl = document.getElementById("map");
 const chipsEl = document.getElementById("chips");
-const asmEl = document.getElementById("asm");
+const layoutAsmEl = document.getElementById("layoutAsm");
+const attrAsmEl = document.getElementById("attrAsm");
 const selectedEl = document.getElementById("selected");
 const changesEl = document.getElementById("changes");
+const attrChangesEl = document.getElementById("attrChanges");
+const attrSelectedEl = document.getElementById("attrSelected");
+const attrRawEl = document.getElementById("attrRaw");
+const behaviorIdEl = document.getElementById("behaviorId");
+const layerTypeEl = document.getElementById("layerType");
+const behaviorBadgesEl = document.getElementById("behaviorBadges");
+const collisionPaintEl = document.getElementById("collisionPaint");
 
 document.getElementById("meta").textContent =
   `${{layout.width}} x ${{layout.height}} | ${{layout.primaryTileset}} + ${{layout.secondaryTileset}} | ${{layout.source}}:${{layout.line}}`;
+
+for (let i = 0; i < 16; i++) {{
+  const option = document.createElement("option");
+  option.value = String(i);
+  option.textContent = `${{i}}`;
+  layerTypeEl.appendChild(option);
+}}
 
 function hex(value, digits=4) {{
   return value.toString(16).toUpperCase().padStart(digits, "0");
@@ -388,6 +536,54 @@ function chooseSheet(id) {{
     return [sheets.secondary, visualId - secondaryBase];
   }}
   return [sheets.primary || sheets.secondary, visualId];
+}}
+
+function attrForId(id) {{
+  const [sheet, localId] = chooseSheet(id);
+  const valuesForSheet = attrs[sheet.role] || [];
+  return valuesForSheet[localId] ?? 0;
+}}
+
+function setAttrForId(id, attr) {{
+  const [sheet, localId] = chooseSheet(id);
+  if (!attrs[sheet.role]) {{
+    attrs[sheet.role] = [];
+  }}
+  attrs[sheet.role][localId] = attr & 0xFFFF;
+}}
+
+function behaviorForId(id) {{
+  return attrForId(id) & 0xFF;
+}}
+
+function flagsForBehavior(behavior) {{
+  return behaviorFlags[behavior] || 0;
+}}
+
+function isSurfableBehavior(behavior) {{
+  return (flagsForBehavior(behavior) & 2) !== 0;
+}}
+
+function hasEncounterBehavior(behavior) {{
+  return (flagsForBehavior(behavior) & 1) !== 0;
+}}
+
+function isRunningDisallowedBehavior(behavior) {{
+  return behavior === 0x03 || behavior === 0x0A || behavior === 0x28 ||
+    (behavior >= 0x74 && behavior <= 0x77);
+}}
+
+function collisionOfCell(value) {{
+  return (value & mapCollisionMask) >> 10;
+}}
+
+function parseHexInput(value, fallback) {{
+  const text = value.trim().replace(/^0x/i, "");
+  if (!text) {{
+    return fallback;
+  }}
+  const parsed = Number.parseInt(text, 16);
+  return Number.isFinite(parsed) ? parsed : fallback;
 }}
 
 function spriteStyle(id, displaySize) {{
@@ -407,14 +603,29 @@ function renderMap() {{
   mapEl.style.gridTemplateColumns = `repeat(${{layout.width}}, 24px)`;
   mapEl.textContent = "";
   values.forEach((value, index) => {{
+    const behavior = behaviorForId(value);
+    const cellClasses = ["cell"];
+    if (value !== original[index]) {{
+      cellClasses.push("changed");
+    }}
+    if (collisionOfCell(value)) {{
+      cellClasses.push("impassable");
+    }}
+    if (isSurfableBehavior(behavior)) {{
+      cellClasses.push("surfable");
+    }}
     const cell = document.createElement("button");
-    cell.className = "cell" + (value !== original[index] ? " changed" : "");
+    cell.className = cellClasses.join(" ");
     cell.style.cssText = spriteStyle(value, 24);
     const x = index % layout.width;
     const y = Math.floor(index / layout.width);
-    cell.title = `(${{x}}, ${{y}}) raw=0x${{hex(value)}} metatile=0x${{hex(value & metatileMask, 3)}}`;
+    cell.title = `(${{x}}, ${{y}}) raw=0x${{hex(value)}} metatile=0x${{hex(value & metatileMask, 3)}} collision=${{collisionOfCell(value)}} behavior=0x${{hex(behavior, 2)}}`;
     cell.addEventListener("click", () => {{
-      values[index] = (values[index] & ~metatileMask) | selectedId;
+      if (editMode === "collision") {{
+        values[index] = (values[index] & ~mapCollisionMask) | ((collisionPaint & 3) << 10);
+      }} else {{
+        values[index] = (values[index] & ~metatileMask) | selectedId;
+      }}
       renderMap();
       refreshExport();
     }});
@@ -429,24 +640,36 @@ function renderChips() {{
   const count = sheet.cols * sheet.rows;
   for (let localId = 0; localId < count; localId++) {{
     const id = base + localId;
+    const behavior = behaviorForId(id);
+    const chipClasses = ["chip"];
+    if (id === selectedId) {{
+      chipClasses.push("selected");
+    }}
+    if (isSurfableBehavior(behavior)) {{
+      chipClasses.push("surfable");
+    }}
+    if (isRunningDisallowedBehavior(behavior)) {{
+      chipClasses.push("running");
+    }}
     const chip = document.createElement("button");
-    chip.className = "chip" + (id === selectedId ? " selected" : "");
+    chip.className = chipClasses.join(" ");
     chip.dataset.id = hex(id, 3);
     chip.style.cssText = spriteStyle(id, 32);
-    chip.title = `${{activeRole}} metatile 0x${{hex(id, 3)}}`;
+    chip.title = `${{activeRole}} metatile 0x${{hex(id, 3)}} attr=0x${{hex(attrForId(id))}} behavior=0x${{hex(behavior, 2)}}`;
     chip.addEventListener("click", () => {{
       selectedId = id;
       updateSelected();
+      syncAttrPanel();
       renderChips();
     }});
     chipsEl.appendChild(chip);
   }}
 }}
 
-function formatAsm() {{
+function formatAsm(words) {{
   const lines = [];
-  for (let i = 0; i < values.length; i += 8) {{
-    const row = values.slice(i, i + 8).map(v => `0x${{hex(v)}}`).join(", ");
+  for (let i = 0; i < words.length; i += 8) {{
+    const row = words.slice(i, i + 8).map(v => `0x${{hex(v)}}`).join(", ");
     lines.push(`\\t.2byte ${{row}}`);
   }}
   return lines.join("\\n");
@@ -454,12 +677,69 @@ function formatAsm() {{
 
 function refreshExport() {{
   const changed = values.reduce((n, v, i) => n + (v !== original[i] ? 1 : 0), 0);
+  const attrChanged = payload.sheets.reduce((sum, sheet) => {{
+    const current = attrs[sheet.role] || [];
+    const base = originalAttrs[sheet.role] || [];
+    const max = Math.max(current.length, base.length);
+    for (let i = 0; i < max; i++) {{
+      if ((current[i] ?? 0) !== (base[i] ?? 0)) {{
+        sum++;
+      }}
+    }}
+    return sum;
+  }}, 0);
   changesEl.textContent = `${{changed}} changed`;
-  asmEl.value = `${{layout.dataLabel}} replacement body\\n` + formatAsm();
+  attrChangesEl.textContent = `${{attrChanged}} changed`;
+  layoutAsmEl.value = `${{layout.dataLabel}} replacement body\\n` + formatAsm(values);
+  attrAsmEl.value = payload.sheets.map(sheet =>
+    `${{sheet.attributesLabel}} replacement body\\n` + formatAsm(attrs[sheet.role] || [])
+  ).join("\\n\\n");
 }}
 
 function updateSelected() {{
-  selectedEl.textContent = `selected metatile 0x${{hex(selectedId, 3)}}`;
+  const behavior = behaviorForId(selectedId);
+  selectedEl.textContent = `selected 0x${{hex(selectedId, 3)}} attr=0x${{hex(attrForId(selectedId))}} behavior=0x${{hex(behavior, 2)}}`;
+}}
+
+function syncAttrPanel() {{
+  const attr = attrForId(selectedId);
+  const behavior = attr & 0xFF;
+  attrSelectedEl.textContent = `0x${{hex(selectedId, 3)}}`;
+  attrRawEl.value = hex(attr);
+  behaviorIdEl.value = hex(behavior, 2);
+  layerTypeEl.value = String((attr >> 12) & 0xF);
+  const badges = [
+    ["波乗り", isSurfableBehavior(behavior)],
+    ["野生遭遇", hasEncounterBehavior(behavior)],
+    ["走行禁止", isRunningDisallowedBehavior(behavior)],
+  ];
+  behaviorBadgesEl.textContent = "";
+  for (const [label, enabled] of badges) {{
+    const badge = document.createElement("span");
+    badge.className = "badge" + (enabled ? " on" : "");
+    badge.textContent = label;
+    behaviorBadgesEl.appendChild(badge);
+  }}
+}}
+
+function applyAttrFromPanel() {{
+  let attr = parseHexInput(attrRawEl.value, attrForId(selectedId)) & 0xFFFF;
+  const behavior = parseHexInput(behaviorIdEl.value, attr & 0xFF) & 0xFF;
+  const layer = Number.parseInt(layerTypeEl.value, 10) & 0xF;
+  attr = (attr & 0x0F00) | (layer << 12) | behavior;
+  setAttrForId(selectedId, attr);
+  updateSelected();
+  syncAttrPanel();
+  renderMap();
+  renderChips();
+  refreshExport();
+}}
+
+function syncRawFromParts() {{
+  let attr = parseHexInput(attrRawEl.value, attrForId(selectedId)) & 0xFFFF;
+  const behavior = parseHexInput(behaviorIdEl.value, attr & 0xFF) & 0xFF;
+  const layer = Number.parseInt(layerTypeEl.value, 10) & 0xF;
+  attrRawEl.value = hex((attr & 0x0F00) | (layer << 12) | behavior);
 }}
 
 document.querySelectorAll(".tab").forEach(button => {{
@@ -471,6 +751,13 @@ document.querySelectorAll(".tab").forEach(button => {{
   }});
 }});
 
+document.querySelectorAll(".mode").forEach(button => {{
+  button.addEventListener("click", () => {{
+    editMode = button.dataset.mode;
+    document.querySelectorAll(".mode").forEach(b => b.classList.toggle("active", b === button));
+  }});
+}});
+
 document.getElementById("jump").addEventListener("change", event => {{
   const raw = event.target.value.trim().replace(/^0x/i, "");
   const id = Number.parseInt(raw, 16);
@@ -479,8 +766,31 @@ document.getElementById("jump").addEventListener("change", event => {{
     activeRole = selectedId >= secondaryBase ? "secondary" : "primary";
     document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.role === activeRole));
     updateSelected();
+    syncAttrPanel();
     renderChips();
   }}
+}});
+
+collisionPaintEl.addEventListener("change", event => {{
+  collisionPaint = Number.parseInt(event.target.value, 10) & 3;
+}});
+
+attrRawEl.addEventListener("change", () => {{
+  const attr = parseHexInput(attrRawEl.value, attrForId(selectedId)) & 0xFFFF;
+  attrRawEl.value = hex(attr);
+  behaviorIdEl.value = hex(attr & 0xFF, 2);
+  layerTypeEl.value = String((attr >> 12) & 0xF);
+}});
+behaviorIdEl.addEventListener("change", syncRawFromParts);
+layerTypeEl.addEventListener("change", syncRawFromParts);
+document.getElementById("applyAttr").addEventListener("click", applyAttrFromPanel);
+document.getElementById("resetAttrs").addEventListener("click", () => {{
+  attrs = Object.fromEntries(payload.sheets.map(s => [s.role, s.attributes.slice()]));
+  updateSelected();
+  syncAttrPanel();
+  renderMap();
+  renderChips();
+  refreshExport();
 }});
 
 document.getElementById("reset").addEventListener("click", () => {{
@@ -491,6 +801,7 @@ document.getElementById("reset").addEventListener("click", () => {{
 document.getElementById("export").addEventListener("click", refreshExport);
 
 updateSelected();
+syncAttrPanel();
 renderMap();
 renderChips();
 refreshExport();
@@ -534,7 +845,7 @@ def command_html(args: argparse.Namespace) -> int:
         output = output / f"{args.map_name}.html"
     output.parent.mkdir(parents=True, exist_ok=True)
 
-    html = render_html(layouts[args.map_name], parse_tileset_dirs(), output)
+    html = render_html(layouts[args.map_name], parse_tilesets(), output)
     output.write_text(html)
     print(output.relative_to(ROOT))
     return 0
