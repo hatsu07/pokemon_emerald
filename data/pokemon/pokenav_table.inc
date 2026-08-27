@@ -310,21 +310,21 @@
 	.4byte gText_MatchCallChampion_Wallace_Pokemon
 	.4byte gText_MatchCallChampion_Wallace_Intro1
 	.4byte gText_MatchCallChampion_Wallace_Intro2
-	@ pret/pokeemerald-jp direct xref for 0x085F3E94: pokenav_unk_3.s: CB2_HandleMatchCallInput
+	@ pret/pokeemerald-jp direct xref for 0x085F3E94: pokenav_match_call_list.s: CB2_HandleMatchCallInput
 	.globl gPokenavUnk3Data_085F3E94
 gPokenavUnk3Data_085F3E94: @ 0x085F3E94
 	@ analyzed canonical ROM range 0x085F3E94-0x085F3E95
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x00, 0x02
-	@ pret/pokeemerald-jp direct xref for 0x085F3E96: pokenav_unk_3.s: CB2_HandleMatchCallInput
+	@ pret/pokeemerald-jp direct xref for 0x085F3E96: pokenav_match_call_list.s: CB2_HandleMatchCallInput
 	.globl gPokenavUnk3Data_085F3E96
 gPokenavUnk3Data_085F3E96: @ 0x085F3E96
 	@ analyzed canonical ROM range 0x085F3E96-0x085F3E98
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x00, 0x01, 0x02
-	@ pret/pokeemerald-jp direct xref for 0x085F3E99: pokenav_unk_3.s: GetMatchCallMessageText
+	@ pret/pokeemerald-jp direct xref for 0x085F3E99: pokenav_match_call_list.s: GetMatchCallMessageText
 	.globl gPokenavUnk3Data_085F3E99
 gPokenavUnk3Data_085F3E99: @ 0x085F3E99
 	@ analyzed canonical ROM range 0x085F3E99-0x085F3EAF

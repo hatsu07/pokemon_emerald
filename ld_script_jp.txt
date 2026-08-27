@@ -273,8 +273,8 @@ SECTIONS {
         asm/pokenav_main_menu.o(.text);
         asm/pokenav_match_call_ui.o(.text);
         asm/pokenav_menu_handler.o(.text);
-        asm/pokenav_unk_2.o(.text);
-        asm/pokenav_unk_3.o(.text);
+        asm/pokenav_menu_handler_gfx.o(.text);
+        asm/pokenav_match_call_list.o(.text);
         asm/pokenav_match_call_gfx.o(.text);
         asm/pokenav_ribbons_summary.o(.text);
         asm/pokenav_match_call_data.o(.text);
