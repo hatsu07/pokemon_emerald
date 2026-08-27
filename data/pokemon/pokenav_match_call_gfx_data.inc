@@ -77,85 +77,85 @@ sRegionMapCityZoomTiles_Gfx: @ 0x085F4248
 	@ ANALYSIS: 24 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/pokenav/region_map/zoom_tiles_rom_exact.4bpp.lz"
 	.byte 0x00
-	.globl gLz77Asset_085F443C
-gLz77Asset_085F443C: @ 0x085F443C
-	.incbin "build/assets/lz77_raw/085F443C.bin.lz"
+	.globl gPokenavCityMap_Lavaridge_0
+gPokenavCityMap_Lavaridge_0: @ 0x085F443C
+	.incbin "build/graphics/pokenav/region_map/city_maps/lavaridge_0_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_085F4480
-gLz77Asset_085F4480: @ 0x085F4480
-	.incbin "build/assets/lz77_raw/085F4480.bin.lz"
+	.globl gPokenavCityMap_Fallarbor_0
+gPokenavCityMap_Fallarbor_0: @ 0x085F4480
+	.incbin "build/graphics/pokenav/region_map/city_maps/fallarbor_0_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_085F44C8
-gLz77Asset_085F44C8: @ 0x085F44C8
-	.incbin "build/assets/lz77_raw/085F44C8.bin.lz"
+	.globl gPokenavCityMap_Fortree_0
+gPokenavCityMap_Fortree_0: @ 0x085F44C8
+	.incbin "build/graphics/pokenav/region_map/city_maps/fortree_0_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_085F4518
-gLz77Asset_085F4518: @ 0x085F4518
-	.incbin "build/assets/lz77_raw/085F4518.bin.lz"
-	.globl gLz77Asset_085F4578
-gLz77Asset_085F4578: @ 0x085F4578
-	.incbin "build/assets/lz77_raw/085F4578.bin.lz"
+	.globl gPokenavCityMap_Slateport_0
+gPokenavCityMap_Slateport_0: @ 0x085F4518
+	.incbin "build/graphics/pokenav/region_map/city_maps/slateport_0_rom_exact.tilemap.lz"
+	.globl gPokenavCityMap_Slateport_1
+gPokenavCityMap_Slateport_1: @ 0x085F4578
+	.incbin "build/graphics/pokenav/region_map/city_maps/slateport_1_rom_exact.tilemap.lz"
 	.byte 0x00
-	.globl gLz77Asset_085F45C4
-gLz77Asset_085F45C4: @ 0x085F45C4
-	.incbin "build/assets/lz77_raw/085F45C4.bin.lz"
+	.globl gPokenavCityMap_Rustboro_0
+gPokenavCityMap_Rustboro_0: @ 0x085F45C4
+	.incbin "build/graphics/pokenav/region_map/city_maps/rustboro_0_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_085F4618
-gLz77Asset_085F4618: @ 0x085F4618
-	.incbin "build/assets/lz77_raw/085F4618.bin.lz"
+	.globl gPokenavCityMap_Rustboro_1
+gPokenavCityMap_Rustboro_1: @ 0x085F4618
+	.incbin "build/graphics/pokenav/region_map/city_maps/rustboro_1_rom_exact.tilemap.lz"
 	.byte 0x00
-	.globl gLz77Asset_085F466C
-gLz77Asset_085F466C: @ 0x085F466C
-	.incbin "build/assets/lz77_raw/085F466C.bin.lz"
+	.globl gPokenavCityMap_Pacifidlog_0
+gPokenavCityMap_Pacifidlog_0: @ 0x085F466C
+	.incbin "build/graphics/pokenav/region_map/city_maps/pacifidlog_0_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_085F46AC
-gLz77Asset_085F46AC: @ 0x085F46AC
-	.incbin "build/assets/lz77_raw/085F46AC.bin.lz"
+	.globl gPokenavCityMap_Mauville_1
+gPokenavCityMap_Mauville_1: @ 0x085F46AC
+	.incbin "build/graphics/pokenav/region_map/city_maps/mauville_1_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_085F4704
-gLz77Asset_085F4704: @ 0x085F4704
-	.incbin "build/assets/lz77_raw/085F4704.bin.lz"
+	.globl gPokenavCityMap_Mauville_0
+gPokenavCityMap_Mauville_0: @ 0x085F4704
+	.incbin "build/graphics/pokenav/region_map/city_maps/mauville_0_rom_exact.tilemap.lz"
 	.byte 0x00
-	.globl gLz77Asset_085F4758
-gLz77Asset_085F4758: @ 0x085F4758
-	.incbin "build/assets/lz77_raw/085F4758.bin.lz"
-	.globl gLz77Asset_085F4788
-gLz77Asset_085F4788: @ 0x085F4788
-	.incbin "build/assets/lz77_raw/085F4788.bin.lz"
+	.globl gPokenavCityMap_Oldale_0
+gPokenavCityMap_Oldale_0: @ 0x085F4758
+	.incbin "build/graphics/pokenav/region_map/city_maps/oldale_0_rom_exact.tilemap.lz"
+	.globl gPokenavCityMap_Lilycove_1
+gPokenavCityMap_Lilycove_1: @ 0x085F4788
+	.incbin "build/graphics/pokenav/region_map/city_maps/lilycove_1_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_085F47D4
-gLz77Asset_085F47D4: @ 0x085F47D4
-	.incbin "build/assets/lz77_raw/085F47D4.bin.lz"
-	.globl gLz77Asset_085F482C
-gLz77Asset_085F482C: @ 0x085F482C
-	.incbin "build/assets/lz77_raw/085F482C.bin.lz"
+	.globl gPokenavCityMap_Lilycove_0
+gPokenavCityMap_Lilycove_0: @ 0x085F47D4
+	.incbin "build/graphics/pokenav/region_map/city_maps/lilycove_0_rom_exact.tilemap.lz"
+	.globl gPokenavCityMap_Littleroot_0
+gPokenavCityMap_Littleroot_0: @ 0x085F482C
+	.incbin "build/graphics/pokenav/region_map/city_maps/littleroot_0_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_085F485C
-gLz77Asset_085F485C: @ 0x085F485C
-	.incbin "build/assets/lz77_raw/085F485C.bin.lz"
+	.globl gPokenavCityMap_Dewford_0
+gPokenavCityMap_Dewford_0: @ 0x085F485C
+	.incbin "build/graphics/pokenav/region_map/city_maps/dewford_0_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_085F4894
-gLz77Asset_085F4894: @ 0x085F4894
-	.incbin "build/assets/lz77_raw/085F4894.bin.lz"
+	.globl gPokenavCityMap_Sootopolis_0
+gPokenavCityMap_Sootopolis_0: @ 0x085F4894
+	.incbin "build/graphics/pokenav/region_map/city_maps/sootopolis_0_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_085F48D4
-gLz77Asset_085F48D4: @ 0x085F48D4
-	.incbin "build/assets/lz77_raw/085F48D4.bin.lz"
+	.globl gPokenavCityMap_EverGrande_0
+gPokenavCityMap_EverGrande_0: @ 0x085F48D4
+	.incbin "build/graphics/pokenav/region_map/city_maps/ever_grande_0_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_085F491C
-gLz77Asset_085F491C: @ 0x085F491C
-	.incbin "build/assets/lz77_raw/085F491C.bin.lz"
+	.globl gPokenavCityMap_EverGrande_1
+gPokenavCityMap_EverGrande_1: @ 0x085F491C
+	.incbin "build/graphics/pokenav/region_map/city_maps/ever_grande_1_rom_exact.tilemap.lz"
 	.byte 0x00
-	.globl gLz77Asset_085F4960
-gLz77Asset_085F4960: @ 0x085F4960
-	.incbin "build/assets/lz77_raw/085F4960.bin.lz"
+	.globl gPokenavCityMap_Verdanturf_0
+gPokenavCityMap_Verdanturf_0: @ 0x085F4960
+	.incbin "build/graphics/pokenav/region_map/city_maps/verdanturf_0_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_085F4998
-gLz77Asset_085F4998: @ 0x085F4998
-	.incbin "build/assets/lz77_raw/085F4998.bin.lz"
-	.globl gLz77Asset_085F49E0
-gLz77Asset_085F49E0: @ 0x085F49E0
-	.incbin "build/assets/lz77_raw/085F49E0.bin.lz"
+	.globl gPokenavCityMap_Mossdeep_1
+gPokenavCityMap_Mossdeep_1: @ 0x085F4998
+	.incbin "build/graphics/pokenav/region_map/city_maps/mossdeep_1_rom_exact.tilemap.lz"
+	.globl gPokenavCityMap_Mossdeep_0
+gPokenavCityMap_Mossdeep_0: @ 0x085F49E0
+	.incbin "build/graphics/pokenav/region_map/city_maps/mossdeep_0_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00
 	.globl gPokenavCityMap_Petalburg_0
 gPokenavCityMap_Petalburg_0: @ 0x085F4A3C
@@ -208,37 +208,37 @@ gPokenavUnk4Data_085F4D3C: @ 0x085F4D3C
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D3C size=0x4
 	.byte 0x00, 0x00, 0x00, 0x00
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D40 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F482C
+	.4byte gPokenavCityMap_Littleroot_0
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D44 parent=gPokenavUnk4Data_085F4D3C offset=0x8 key0=1 key1=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D44 size=0x4
 	.2byte 1, 0 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D48 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F4758
+	.4byte gPokenavCityMap_Oldale_0
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D4C parent=gPokenavUnk4Data_085F4D3C offset=0x10 key0=2 key1=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D4C size=0x4
 	.2byte 2, 0 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D50 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F485C
+	.4byte gPokenavCityMap_Dewford_0
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D54 parent=gPokenavUnk4Data_085F4D3C offset=0x18 key0=3 key1=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D54 size=0x4
 	.2byte 3, 0 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D58 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F443C
+	.4byte gPokenavCityMap_Lavaridge_0
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D5C parent=gPokenavUnk4Data_085F4D3C offset=0x20 key0=4 key1=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D5C size=0x4
 	.2byte 4, 0 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D60 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F4480
+	.4byte gPokenavCityMap_Fallarbor_0
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D64 parent=gPokenavUnk4Data_085F4D3C offset=0x28 key0=5 key1=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D64 size=0x4
 	.2byte 5, 0 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D68 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F4960
+	.4byte gPokenavCityMap_Verdanturf_0
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D6C parent=gPokenavUnk4Data_085F4D3C offset=0x30 key0=6 key1=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D6C size=0x4
 	.2byte 6, 0 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D70 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F466C
+	.4byte gPokenavCityMap_Pacifidlog_0
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D74 parent=gPokenavUnk4Data_085F4D3C offset=0x38 key0=7 key1=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D74 size=0x4
 	.2byte 7, 0 @ lookup key0, lookup key1
@@ -248,72 +248,72 @@ gPokenavUnk4Data_085F4D3C: @ 0x085F4D3C
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D7C size=0x4
 	.2byte 8, 0 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D80 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F4518
+	.4byte gPokenavCityMap_Slateport_0
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D84 parent=gPokenavUnk4Data_085F4D3C offset=0x48 key0=8 key1=1
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D84 size=0x4
 	.2byte 8, 1 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D88 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F4578
+	.4byte gPokenavCityMap_Slateport_1
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D8C parent=gPokenavUnk4Data_085F4D3C offset=0x50 key0=9 key1=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D8C size=0x4
 	.2byte 9, 0 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D90 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F4704
+	.4byte gPokenavCityMap_Mauville_0
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D94 parent=gPokenavUnk4Data_085F4D3C offset=0x58 key0=9 key1=1
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D94 size=0x4
 	.2byte 9, 1 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D98 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F46AC
+	.4byte gPokenavCityMap_Mauville_1
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D9C parent=gPokenavUnk4Data_085F4D3C offset=0x60 key0=10 key1=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D9C size=0x4
 	.2byte 10, 0 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DA0 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F45C4
+	.4byte gPokenavCityMap_Rustboro_0
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4DA4 parent=gPokenavUnk4Data_085F4D3C offset=0x68 key0=10 key1=1
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4DA4 size=0x4
 	.2byte 10, 1 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DA8 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F4618
+	.4byte gPokenavCityMap_Rustboro_1
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4DAC parent=gPokenavUnk4Data_085F4D3C offset=0x70 key0=11 key1=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4DAC size=0x4
 	.2byte 11, 0 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DB0 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F44C8
+	.4byte gPokenavCityMap_Fortree_0
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4DB4 parent=gPokenavUnk4Data_085F4D3C offset=0x78 key0=12 key1=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4DB4 size=0x4
 	.2byte 12, 0 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DB8 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F47D4
+	.4byte gPokenavCityMap_Lilycove_0
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4DBC parent=gPokenavUnk4Data_085F4D3C offset=0x80 key0=12 key1=1
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4DBC size=0x4
 	.2byte 12, 1 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DC0 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F4788
+	.4byte gPokenavCityMap_Lilycove_1
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4DC4 parent=gPokenavUnk4Data_085F4D3C offset=0x88 key0=13 key1=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4DC4 size=0x4
 	.2byte 13, 0 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DC8 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F49E0
+	.4byte gPokenavCityMap_Mossdeep_0
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4DCC parent=gPokenavUnk4Data_085F4D3C offset=0x90 key0=13 key1=1
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4DCC size=0x4
 	.2byte 13, 1 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DD0 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F4998
+	.4byte gPokenavCityMap_Mossdeep_1
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4DD4 parent=gPokenavUnk4Data_085F4D3C offset=0x98 key0=14 key1=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4DD4 size=0x4
 	.2byte 14, 0 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DD8 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F4894
+	.4byte gPokenavCityMap_Sootopolis_0
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4DDC parent=gPokenavUnk4Data_085F4D3C offset=0xA0 key0=15 key1=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4DDC size=0x4
 	.2byte 15, 0 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DE0 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F48D4
+	.4byte gPokenavCityMap_EverGrande_0
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4DE4 parent=gPokenavUnk4Data_085F4D3C offset=0xA8 key0=15 key1=1
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4DE4 size=0x4
 	.2byte 15, 1 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DE8 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F491C
+	.4byte gPokenavCityMap_EverGrande_1
 	.globl gPokenavMapUiSpriteOam
 gPokenavMapUiSpriteOam: @ 0x085F4DEC
 	.2byte 0x4000, 0x4000, 0x0400, 0x0000 @ OamData

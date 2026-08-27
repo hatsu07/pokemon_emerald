@@ -1214,6 +1214,132 @@
       "width": 64,
       "height": 64,
       "semantic_role": "sprite_gfx"
+    },
+    "build/graphics/pokenav/region_map/city_maps/lavaridge_0_rom_exact.tilemap.lz": {
+      "key": "085F443C",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/lavaridge_0.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/fallarbor_0_rom_exact.tilemap.lz": {
+      "key": "085F4480",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/fallarbor_0.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/fortree_0_rom_exact.tilemap.lz": {
+      "key": "085F44C8",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/fortree_0.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/slateport_0_rom_exact.tilemap.lz": {
+      "key": "085F4518",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/slateport_0.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/slateport_1_rom_exact.tilemap.lz": {
+      "key": "085F4578",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/slateport_1.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/rustboro_0_rom_exact.tilemap.lz": {
+      "key": "085F45C4",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/rustboro_0.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/rustboro_1_rom_exact.tilemap.lz": {
+      "key": "085F4618",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/rustboro_1.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/pacifidlog_0_rom_exact.tilemap.lz": {
+      "key": "085F466C",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/pacifidlog_0.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/mauville_1_rom_exact.tilemap.lz": {
+      "key": "085F46AC",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/mauville_1.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/mauville_0_rom_exact.tilemap.lz": {
+      "key": "085F4704",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/mauville_0.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/oldale_0_rom_exact.tilemap.lz": {
+      "key": "085F4758",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/oldale_0.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/lilycove_1_rom_exact.tilemap.lz": {
+      "key": "085F4788",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/lilycove_1.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/lilycove_0_rom_exact.tilemap.lz": {
+      "key": "085F47D4",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/lilycove_0.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/littleroot_0_rom_exact.tilemap.lz": {
+      "key": "085F482C",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/littleroot_0.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/dewford_0_rom_exact.tilemap.lz": {
+      "key": "085F485C",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/dewford_0.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/sootopolis_0_rom_exact.tilemap.lz": {
+      "key": "085F4894",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/sootopolis_0.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/ever_grande_0_rom_exact.tilemap.lz": {
+      "key": "085F48D4",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/ever_grande_0.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/ever_grande_1_rom_exact.tilemap.lz": {
+      "key": "085F491C",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/ever_grande_1.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/verdanturf_0_rom_exact.tilemap.lz": {
+      "key": "085F4960",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/verdanturf_0.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/mossdeep_1_rom_exact.tilemap.lz": {
+      "key": "085F4998",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/mossdeep_1.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
+    },
+    "build/graphics/pokenav/region_map/city_maps/mossdeep_0_rom_exact.tilemap.lz": {
+      "key": "085F49E0",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/mossdeep_0.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
     }
   }
 }

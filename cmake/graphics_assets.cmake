@@ -45,7 +45,7 @@ list(APPEND GRAPHICS_RELATIVE_OUTPUTS
     "build/graphics/battle_anims/unused/water_gfx.4bpp"
     "build/graphics/battle_anims/unused/water.tilemap.inc")
 
-# BEGIN SEMANTIC183 EXACT LZ77 CONFIG
+# BEGIN SEMANTIC204 EXACT LZ77 CONFIG
 set(LZ77_SEMANTIC_EXACT_MANIFEST
     "${CMAKE_SOURCE_DIR}/assets/lz77_semantic_exact/png8_build6_manifest.json")
 set(LZ77_SEMANTIC_EXACT_OUTPUTS
@@ -232,6 +232,27 @@ set(LZ77_SEMANTIC_EXACT_OUTPUTS
     "build/graphics/intro/scene_static/sparkle_rom_exact.4bpp.lz"
     "build/graphics/pokenav/region_map/city_maps/petalburg_0_rom_exact.tilemap.lz"
     "build/graphics/pokenav/region_map/city_zoom_text_rom_exact.4bpp.lz"
+    "build/graphics/pokenav/region_map/city_maps/lavaridge_0_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/fallarbor_0_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/fortree_0_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/slateport_0_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/slateport_1_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/rustboro_0_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/rustboro_1_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/pacifidlog_0_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/mauville_1_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/mauville_0_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/oldale_0_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/lilycove_1_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/lilycove_0_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/littleroot_0_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/dewford_0_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/sootopolis_0_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/ever_grande_0_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/ever_grande_1_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/verdanturf_0_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/mossdeep_1_rom_exact.tilemap.lz"
+    "build/graphics/pokenav/region_map/city_maps/mossdeep_0_rom_exact.tilemap.lz"
 )
 set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/berry_crush/crusher_base.png"
@@ -405,6 +426,27 @@ set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/intro/scene_static/sparkle.png"
     "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/petalburg_0.tilemap.u16"
     "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_zoom_text.png"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/lavaridge_0.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/fallarbor_0.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/fortree_0.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/slateport_0.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/slateport_1.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/rustboro_0.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/rustboro_1.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/pacifidlog_0.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/mauville_1.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/mauville_0.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/oldale_0.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/lilycove_1.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/lilycove_0.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/littleroot_0.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/dewford_0.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/sootopolis_0.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/ever_grande_0.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/ever_grande_1.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/verdanturf_0.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/mossdeep_1.tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/region_map/city_maps/mossdeep_0.tilemap.u16"
 )
 set(LZ77_SEMANTIC_BUILD_INPUTS
     "build/graphics/dodrio_berry_picking/bg.4bpp.lz"
