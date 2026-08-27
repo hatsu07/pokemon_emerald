@@ -328,3 +328,21 @@ replace_linker_text_placement(
     "${MOSSDEEP_GYM_NEW_PLACEMENT}"
     "Batch383 mossdeep gym")
 # END MATCHING AGBCC MOSSDEEP GYM HYBRID BATCH383
+
+# BEGIN MATCHING AGBCC PALETTE CONFETTI HYBRID BATCH384
+string(CONCAT PALETTE_CONFETTI_NEW_PLACEMENT
+    "${ASM_BUILD_DIR}/palette_confetti_fill_tilemap_rect.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/palette_confetti_set_tilemap_rect.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/palette_confetti_init.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/palette_confetti_free.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/palette_confetti_update.o(.text);\n"
+    "        ${C_BUILD_DIR}/palette_confetti_set_anim.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/palette_confetti_set_callback.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/palette_confetti_set_data.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/palette_confetti_add_new.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/palette_confetti_sub_081525AC.o(.text);")
+replace_linker_text_placement(
+    palette_confetti_util
+    "${PALETTE_CONFETTI_NEW_PLACEMENT}"
+    "Batch384 palette confetti")
+# END MATCHING AGBCC PALETTE CONFETTI HYBRID BATCH384

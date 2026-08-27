@@ -307,3 +307,7 @@ add_agbcc_module(MOSSDEEP_GYM_INIT mossdeep_gym_init)
 add_agbcc_module(MOSSDEEP_GYM_FINISH mossdeep_gym_finish)
 add_agbcc_module(MOSSDEEP_GYM_ADD_EVENT_OBJECT mossdeep_gym_add_event_object)
 # END MATCHING AGBCC MOSSDEEP GYM HYBRID BATCH383
+
+# BEGIN MATCHING AGBCC PALETTE CONFETTI HYBRID BATCH384
+add_agbcc_module(PALETTE_CONFETTI_SET_ANIM palette_confetti_set_anim)
+# END MATCHING AGBCC PALETTE CONFETTI HYBRID BATCH384
