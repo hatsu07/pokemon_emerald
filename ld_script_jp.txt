@@ -29,10 +29,10 @@ SECTIONS {
         asm/link.o(.text);
         asm/link_rfu.o(.text);
         asm/union_room.o(.text);
-        asm/mystery_gift.o(.text);
+        asm/mystery_gift_menu.o(.text);
         asm/union_room_player_avatar.o(.text);
         asm/union_room_battle.o(.text);
-        asm/mevent2.o(.text);
+        asm/mystery_gift.o(.text);
         asm/mystery_gift_card_news.o(.text);
         asm/mystery_gift_server.o(.text);
         asm/mystery_gift_client.o(.text);
@@ -178,7 +178,7 @@ SECTIONS {
         asm/starter_choose.o(.text);
         asm/wallclock.o(.text);
         asm/fldeff_rocksmash.o(.text);
-        asm/pokeblock.spokeblock.o(.text);
+        asm/pokeblock.o(.text);
         asm/fldeff_flash.o(.text);
         asm/post_battle_event_funcs.o(.text);
         asm/time_events.o(.text);

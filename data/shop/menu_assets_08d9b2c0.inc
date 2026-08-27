@@ -21,4 +21,4 @@ gShopMenuMoney_Gfx: @ 0x08D9B428
 	.globl gLz77Asset_08D9B428
 gLz77Asset_08D9B428:
 	.incbin "build/assets/lz77_raw/08D9B428.bin.lz"
-	@ pret/pokeemerald-jp direct xref for 0x08D9B4B4: pokeblock.spokeblock.s: sub_08135C88
+	@ pret/pokeemerald-jp direct xref for 0x08D9B4B4: pokeblock.s: sub_08135C88

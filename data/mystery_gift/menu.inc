@@ -400,7 +400,7 @@ gText_CommunicationStandbyBButtonCancel: @ 0x082C2748
 	.endif
 	.space 0x1, 0x00 @ alignment
 
-	@ asm/mystery_gift.s:2007 task00_mystery_gift
+	@ asm/mystery_gift_menu.s:2007 task00_mystery_gift
 	.globl gText_Communicating
 gText_Communicating: @ 0x082C276C
 	.globl gText_Communicating
@@ -610,7 +610,7 @@ gText_MysteryGift_WhatToDoWithNews: @ 0x082C2981
 	.set gText_WhatToDoWithNews, gText_MysteryGift_WhatToDoWithNews + 0x3
 	.space 0x2, 0x00
 
-	@ asm/mystery_gift.s:2502 task00_mystery_gift
+	@ asm/mystery_gift_menu.s:2502 task00_mystery_gift
 	.globl gText_SendingWonderCard
 gText_SendingWonderCard: @ 0x082C2994
 	.globl gText_SendingWonderCard
@@ -623,7 +623,7 @@ gText_SendingWonderCard: @ 0x082C2994
 	.endif
 	.space 0x2, 0x00
 
-	@ asm/mystery_gift.s:2512 task00_mystery_gift
+	@ asm/mystery_gift_menu.s:2512 task00_mystery_gift
 	.globl gText_SendingWonderNews
 gText_SendingWonderNews: @ 0x082C29AC
 	.globl gText_SendingWonderNews

@@ -5,7 +5,7 @@ gMenuPokeblock_Gfx: @ 0x08D9B4B4
 	.if (. - gMenuPokeblock_Gfx) != 0x208
 	.error "gMenuPokeblock_Gfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x08D9B6BC: pokeblock.spokeblock.s: sub_08135C88
+	@ pret/pokeemerald-jp direct xref for 0x08D9B6BC: pokeblock.s: sub_08135C88
 .globl gMenuPokeblock_Pal
 gMenuPokeblock_Pal: @ 0x08D9B6BC
 	@ confirmed GBA LZ77 stream: compressed=0x6E, decompressed=0xC0
@@ -21,7 +21,7 @@ gLz77Asset_08D9B72C: @ 0x08D9B72C
 	.globl gLz77Asset_08D9B9EC
 gLz77Asset_08D9B9EC: @ 0x08D9B9EC
 	.incbin "build/assets/lz77_raw/08D9B9EC.bin.lz"
-	@ pret/pokeemerald-jp direct xref for 0x08D9BA14: pokeblock.spokeblock.s: sub_08135C88
+	@ pret/pokeemerald-jp direct xref for 0x08D9BA14: pokeblock.s: sub_08135C88
 	.globl gMenuPokeblock_Tilemap
 gMenuPokeblock_Tilemap: @ 0x08D9BA14
 	@ Semantic exact-LZ Pokeblock asset.
