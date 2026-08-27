@@ -7,16 +7,19 @@
 
 `tools/map_layout_editor.py` を使うと、マップ配置と primary / secondary の
 メタタイルプレビュー画像を並べた静的HTMLエディタを生成できます。
+全マップ分のHTMLは `map_layout_editor/` に登録してあります。
 
 ```sh
 python3 tools/map_layout_editor.py list --filter Petalburg
-python3 tools/map_layout_editor.py html PetalburgCity --output build/map_layout_editor
+python3 tools/map_layout_editor.py html PetalburgCity --output map_layout_editor
+python3 tools/map_layout_editor.py html-all --output map_layout_editor
 ```
 
 生成されたHTMLをブラウザで開きます。例:
 
 ```text
-build/map_layout_editor/PetalburgCity.html
+map_layout_editor/index.html
+map_layout_editor/PetalburgCity.html
 ```
 
 VS Code のHTMLプレビュー拡張では表示されない場合があります。その場合は

@@ -21,6 +21,7 @@ TILE_SIZE = 16
 METATILE_MASK = 0x3FF
 SECONDARY_BASE = 0x200
 MAP_COLLISION_MASK = 0x0C00
+DEFAULT_HTML_OUTPUT = "map_layout_editor"
 BEHAVIOR_FLAG_VALUES = {
     "JP_METATILE_FLAG_HAS_ENCOUNTERS": 1,
     "JP_METATILE_FLAG_SURFABLE": 2,
@@ -142,6 +143,8 @@ def parse_map_layouts(path: Path = MAP_LAYOUT_SOURCE) -> dict[str, dict]:
         height = int(words[1], 0)
         border_label = words[2].removeprefix("gMapBorder_")
         data_label = words[3].removeprefix("gMapData_")
+        data = map_data.get(data_label, [])
+        expected_cells = width * height
         layouts[name] = {
             "name": name,
             "width": width,
@@ -151,7 +154,7 @@ def parse_map_layouts(path: Path = MAP_LAYOUT_SOURCE) -> dict[str, dict]:
             "primary_tileset": words[4],
             "secondary_tileset": words[5],
             "border": borders.get(border_label, []),
-            "data": map_data.get(data_label, []),
+            "data": data[:expected_cells],
             "source": str(path.relative_to(ROOT)),
             "line": i + 1,
         }
@@ -828,6 +831,118 @@ def command_list(args: argparse.Namespace) -> int:
     return 0
 
 
+def resolve_output_path(output: str) -> Path:
+    path = Path(output)
+    if not path.is_absolute():
+        path = ROOT / path
+    return path
+
+
+def render_index(layouts: dict[str, dict]) -> str:
+    rows = []
+    for name in sorted(layouts):
+        layout = layouts[name]
+        escaped_name = escape(name)
+        rows.append(
+            "<tr "
+            f'data-name="{escaped_name.lower()}" '
+            f'data-tilesets="{escape((layout["primary_tileset"] + " " + layout["secondary_tileset"]).lower())}">'
+            f'<td><a href="{escaped_name}.html">{escaped_name}</a></td>'
+            f'<td>{layout["width"]}x{layout["height"]}</td>'
+            f'<td>{escape(layout["primary_tileset"])}</td>'
+            f'<td>{escape(layout["secondary_tileset"])}</td>'
+            f'<td>{escape(layout["source"])}:{layout["line"]}</td>'
+            "</tr>"
+        )
+
+    return f"""<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Map layout editor index</title>
+<style>
+* {{ box-sizing: border-box; }}
+body {{
+  margin: 0;
+  font: 14px/1.5 system-ui, sans-serif;
+  color: #22252a;
+  background: #f6f5f1;
+}}
+header {{
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 12px 16px;
+  border-bottom: 1px solid #c9cdd3;
+  background: #fff;
+}}
+h1 {{ margin: 0 0 6px; font-size: 20px; }}
+.meta {{ color: #656b73; }}
+input {{
+  width: min(520px, 100%);
+  margin-top: 10px;
+  padding: 7px 9px;
+  border: 1px solid #c9cdd3;
+  border-radius: 4px;
+  font: inherit;
+}}
+main {{ padding: 14px 16px; }}
+table {{
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #c9cdd3;
+}}
+th, td {{
+  padding: 7px 9px;
+  border-bottom: 1px solid #e1e4e8;
+  text-align: left;
+  white-space: nowrap;
+}}
+th {{ background: #eef0f2; }}
+a {{ color: #0b6e69; font-weight: 700; text-decoration: none; }}
+@media (max-width: 760px) {{
+  main {{ overflow-x: auto; }}
+}}
+</style>
+</head>
+<body>
+<header>
+  <h1>マップレイアウトHTML一覧</h1>
+  <div class="meta">{len(layouts)} maps / generated from recovered map layout data</div>
+  <input id="filter" type="search" placeholder="マップ名またはタイルセット名で絞り込み">
+</header>
+<main>
+<table>
+  <thead>
+    <tr>
+      <th>Map</th>
+      <th>Size</th>
+      <th>Primary</th>
+      <th>Secondary</th>
+      <th>Source</th>
+    </tr>
+  </thead>
+  <tbody>
+{chr(10).join(rows)}
+  </tbody>
+</table>
+</main>
+<script>
+const filter = document.getElementById("filter");
+const rows = Array.from(document.querySelectorAll("tbody tr"));
+filter.addEventListener("input", () => {{
+  const needle = filter.value.trim().toLowerCase();
+  for (const row of rows) {{
+    row.hidden = needle && !row.dataset.name.includes(needle) && !row.dataset.tilesets.includes(needle);
+  }}
+}});
+</script>
+</body>
+</html>
+"""
+
+
 def command_html(args: argparse.Namespace) -> int:
     layouts = parse_map_layouts()
     if args.map_name not in layouts:
@@ -838,16 +953,31 @@ def command_html(args: argparse.Namespace) -> int:
             known = ", ".join(matches[:10] or sorted(layouts)[:10])
             raise SystemExit(f"Map not found: {args.map_name}. Candidates: {known}")
 
-    output = Path(args.output)
-    if not output.is_absolute():
-        output = ROOT / output
+    output = resolve_output_path(args.output)
     if output.suffix.lower() != ".html":
         output = output / f"{args.map_name}.html"
     output.parent.mkdir(parents=True, exist_ok=True)
 
     html = render_html(layouts[args.map_name], parse_tilesets(), output)
-    output.write_text(html)
+    output.write_text(html, encoding="utf-8")
     print(output.relative_to(ROOT))
+    return 0
+
+
+def command_html_all(args: argparse.Namespace) -> int:
+    output = resolve_output_path(args.output)
+    output.mkdir(parents=True, exist_ok=True)
+
+    layouts = parse_map_layouts()
+    tilesets = parse_tilesets()
+    for name in sorted(layouts):
+        path = output / f"{name}.html"
+        path.write_text(render_html(layouts[name], tilesets, path), encoding="utf-8")
+
+    index = output / "index.html"
+    index.write_text(render_index(layouts), encoding="utf-8")
+    print(index.relative_to(ROOT))
+    print(f"{len(layouts)} map HTML files")
     return 0
 
 
@@ -867,10 +997,19 @@ def main() -> int:
     html_parser.add_argument(
         "-o",
         "--output",
-        default="build/map_layout_editor",
+        default=DEFAULT_HTML_OUTPUT,
         help="Output HTML file or directory",
     )
     html_parser.set_defaults(func=command_html)
+
+    html_all_parser = sub.add_parser("html-all", help="Generate HTML editors for all maps")
+    html_all_parser.add_argument(
+        "-o",
+        "--output",
+        default=DEFAULT_HTML_OUTPUT,
+        help="Output directory",
+    )
+    html_all_parser.set_defaults(func=command_html_all)
 
     args = parser.parse_args()
     return args.func(args)

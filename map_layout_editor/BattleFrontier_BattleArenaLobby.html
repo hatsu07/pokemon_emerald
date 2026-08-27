@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>BattleFrontier_BattleArenaLobby map layout editor</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --panel: #ffffff;
+  --ink: #22252a;
+  --muted: #656b73;
+  --line: #c9cdd3;
+  --accent: #0b6e69;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 14px/1.45 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+h1 { margin: 0; font-size: 18px; }
+.meta { color: var(--muted); font-size: 12px; }
+main {
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr) minmax(360px, 520px);
+  gap: 12px;
+  padding: 12px;
+}
+section {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+button, input, select {
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  padding: 5px 8px;
+}
+button.active { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.field {
+  display: grid;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.field input, .field select {
+  min-width: 90px;
+  color: var(--ink);
+}
+.badge {
+  display: inline-block;
+  margin-right: 4px;
+  margin-bottom: 4px;
+  padding: 2px 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.badge.on {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+#map {
+  display: grid;
+  gap: 1px;
+  overflow: auto;
+  max-height: calc(100vh - 150px);
+  padding: 1px;
+  background: #a6abb2;
+}
+.cell, .chip {
+  width: var(--size);
+  height: var(--size);
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  background-color: #efefef;
+}
+.cell {
+  border: 0;
+  padding: 0;
+}
+.cell.changed { outline: 2px solid #c43b34; outline-offset: -2px; }
+.cell.impassable { box-shadow: inset 0 0 0 2px rgba(196, 59, 52, .72); }
+.cell.surfable { box-shadow: inset 0 0 0 2px rgba(35, 107, 192, .72); }
+.cell.impassable.surfable {
+  box-shadow: inset 0 0 0 2px rgba(196, 59, 52, .72), inset 0 0 0 4px rgba(35, 107, 192, .62);
+}
+.cell:hover, .chip:hover, .chip.selected { outline: 2px solid var(--accent); outline-offset: -2px; }
+#chips {
+  display: grid;
+  grid-template-columns: repeat(16, 32px);
+  gap: 2px;
+  overflow: auto;
+  max-height: 48vh;
+  padding: 2px;
+  background: #dde1e5;
+}
+.chip {
+  border: 0;
+  padding: 0;
+  position: relative;
+}
+.chip.surfable { box-shadow: inset 0 0 0 3px rgba(35, 107, 192, .72); }
+.chip.running { box-shadow: inset 0 0 0 3px rgba(196, 59, 52, .72); }
+.chip.surfable.running {
+  box-shadow: inset 0 0 0 3px rgba(35, 107, 192, .72), inset 0 0 0 5px rgba(196, 59, 52, .62);
+}
+.chip::after {
+  content: attr(data-id);
+  position: absolute;
+  left: 1px;
+  bottom: 0;
+  padding: 0 2px;
+  color: white;
+  background: rgba(0,0,0,.55);
+  font-size: 9px;
+}
+textarea {
+  width: 100%;
+  min-height: 170px;
+  resize: vertical;
+  font: 12px/1.35 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>BattleFrontier_BattleArenaLobby</h1>
+  <div class="meta" id="meta"></div>
+</header>
+<main>
+  <section>
+    <div class="toolbar">
+      <strong>Map</strong>
+      <span id="selected"></span>
+      <button id="reset">Reset</button>
+    </div>
+    <div class="toolbar">
+      <strong>編集</strong>
+      <button class="mode active" data-mode="metatile">メタタイル</button>
+      <button class="mode" data-mode="collision">進入</button>
+      <label class="field">進入値
+        <select id="collisionPaint">
+          <option value="0">0: 通行可</option>
+          <option value="1">1: 進入禁止</option>
+          <option value="2">2: 進入禁止</option>
+          <option value="3">3: 進入禁止</option>
+        </select>
+      </label>
+    </div>
+    <div id="map"></div>
+  </section>
+  <section>
+    <div class="toolbar">
+      <strong>Metatiles</strong>
+      <button class="tab active" data-role="primary">Primary</button>
+      <button class="tab" data-role="secondary">Secondary</button>
+      <input id="jump" placeholder="id hex, e.g. 1D4">
+    </div>
+    <div id="chips"></div>
+    <div class="toolbar">
+      <strong>属性</strong>
+      <span id="attrSelected"></span>
+    </div>
+    <div class="toolbar">
+      <label class="field">raw u16
+        <input id="attrRaw" value="0000">
+      </label>
+      <label class="field">behavior
+        <input id="behaviorId" value="00">
+      </label>
+      <label class="field">layer
+        <select id="layerType"></select>
+      </label>
+      <button id="applyAttr">Apply</button>
+      <button id="resetAttrs">Reset Attrs</button>
+    </div>
+    <div id="behaviorBadges"></div>
+    <div class="toolbar">
+      <strong>Map Export</strong>
+      <button id="export">Refresh</button>
+      <span id="changes"></span>
+    </div>
+    <textarea id="layoutAsm" spellcheck="false"></textarea>
+    <div class="toolbar">
+      <strong>Attribute Export</strong>
+      <span id="attrChanges"></span>
+    </div>
+    <textarea id="attrAsm" spellcheck="false"></textarea>
+  </section>
+</main>
+<script id="payload" type="application/json">{"layout": {"name": "BattleFrontier_BattleArenaLobby", "width": 16, "height": 13, "source": "data/items/items_decoration_data.inc", "line": 40313, "primaryTileset": "gTileset_Building", "secondaryTileset": "gTileset_BattleArena", "dataLabel": "gMapData_BattleFrontier_BattleArenaLobby", "values": [13904, 13905, 13904, 13904, 13904, 13904, 13907, 13912, 13906, 13904, 13904, 13904, 13904, 13909, 13904, 13904, 13912, 13913, 13843, 13844, 13914, 13915, 13907, 13916, 13906, 13914, 13915, 13843, 13844, 13917, 13912, 13912, 13920, 13921, 13851, 13852, 13922, 13923, 13908, 13924, 13921, 13922, 13923, 13851, 13852, 13925, 13920, 13920, 17921, 17921, 17928, 17921, 17921, 17921, 17921, 674, 17921, 17921, 17921, 17928, 17921, 17921, 17921, 17921, 17921, 17921, 17921, 17921, 17921, 17921, 17921, 17921, 17921, 17921, 17921, 17921, 17921, 17921, 17921, 17921, 17951, 17951, 17951, 17951, 17955, 17921, 17921, 17921, 17921, 17921, 17956, 17951, 17951, 18048, 17951, 17951, 1681, 1682, 1683, 12830, 17957, 17921, 17921, 17921, 17921, 17921, 17958, 12829, 1673, 13316, 1669, 1671, 1689, 1690, 1691, 12811, 17941, 17951, 17951, 1567, 17951, 17951, 17942, 12811, 1703, 12944, 1697, 1677, 12810, 12811, 12811, 12802, 12829, 1553, 12804, 517, 12806, 12839, 12830, 12802, 12811, 12802, 12811, 1679, 12929, 12802, 12802, 12802, 12811, 1561, 12930, 12931, 12932, 12811, 12811, 12802, 12802, 12802, 12802, 1677, 1673, 12802, 12802, 12802, 12802, 12811, 12938, 12939, 12940, 12802, 12802, 12802, 12802, 12802, 12802, 1670, 1551, 12802, 12802, 12802, 12802, 12802, 12802, 12802, 12802, 12802, 12802, 12802, 12802, 12802, 12802, 1678, 12810, 12802, 12802, 12802, 12802, 12802, 12956, 12957, 12958, 12802, 12802, 12802, 12802, 12802, 12802, 1687]}, "sheets": [{"role": "primary", "label": "gTileset_Building", "directory": "016_building", "url": "../graphics/tilesets/016_building/metatiles_preview.png", "width": 256, "height": 16, "cols": 16, "rows": 1, "attributesLabel": "gMetatileAttributes_InsideBuilding", "attributes": [0, 0, 134, 134, 131, 131, 101, 101]}, {"role": "secondary", "label": "gTileset_BattleArena", "directory": "064_08361870", "url": "../graphics/tilesets/064_08361870/metatiles_preview.png", "width": 256, "height": 192, "cols": 16, "rows": 12, "attributesLabel": "gMetatileAttributes_BattleArena", "attributes": [0, 0, 0, 0, 4096, 4096, 4096, 0, 101, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 0, 4096, 105, 0, 0, 0, 0, 4096, 4096, 4096, 105, 0, 0, 0, 0, 0, 0, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 101, 101, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 101, 101, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 0, 131, 4096, 4096, 4096, 4096, 4096, 4096, 0, 4096, 4096, 4096, 4096, 4197, 4197, 4197, 0, 101, 4096, 4096, 4096, 4096, 4197, 4096, 4096, 101, 4096, 0, 0, 0, 0, 0, 4096, 101, 0, 0, 0, 0, 0, 0, 0, 101]}], "behaviorFlags": [4, 0, 5, 5, 0, 1, 5, 4, 5, 4, 4, 5, 4, 4, 4, 4, 7, 7, 7, 6, 6, 7, 4, 4, 0, 6, 0, 4, 4, 0, 0, 0, 4, 4, 7, 4, 5, 5, 4, 4, 4, 4, 7, 4, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 6, 6, 6, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 4, 6, 0, 4, 4, 4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 4, 0, 0, 4, 4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}</script>
+<script>
+const payload = JSON.parse(document.getElementById("payload").textContent);
+const layout = payload.layout;
+const sheets = Object.fromEntries(payload.sheets.map(s => [s.role, s]));
+const behaviorFlags = payload.behaviorFlags || [];
+const tileSize = 16;
+const metatileMask = 1023;
+const secondaryBase = 512;
+const mapCollisionMask = 3072;
+const original = layout.values.slice();
+const originalAttrs = Object.fromEntries(payload.sheets.map(s => [s.role, s.attributes.slice()]));
+let values = layout.values.slice();
+let attrs = Object.fromEntries(payload.sheets.map(s => [s.role, s.attributes.slice()]));
+let selectedId = 0;
+let activeRole = "primary";
+let editMode = "metatile";
+let collisionPaint = 0;
+
+const mapEl = document.getElementById("map");
+const chipsEl = document.getElementById("chips");
+const layoutAsmEl = document.getElementById("layoutAsm");
+const attrAsmEl = document.getElementById("attrAsm");
+const selectedEl = document.getElementById("selected");
+const changesEl = document.getElementById("changes");
+const attrChangesEl = document.getElementById("attrChanges");
+const attrSelectedEl = document.getElementById("attrSelected");
+const attrRawEl = document.getElementById("attrRaw");
+const behaviorIdEl = document.getElementById("behaviorId");
+const layerTypeEl = document.getElementById("layerType");
+const behaviorBadgesEl = document.getElementById("behaviorBadges");
+const collisionPaintEl = document.getElementById("collisionPaint");
+
+document.getElementById("meta").textContent =
+  `${layout.width} x ${layout.height} | ${layout.primaryTileset} + ${layout.secondaryTileset} | ${layout.source}:${layout.line}`;
+
+for (let i = 0; i < 16; i++) {
+  const option = document.createElement("option");
+  option.value = String(i);
+  option.textContent = `${i}`;
+  layerTypeEl.appendChild(option);
+}
+
+function hex(value, digits=4) {
+  return value.toString(16).toUpperCase().padStart(digits, "0");
+}
+
+function chooseSheet(id) {
+  const visualId = id & metatileMask;
+  if (visualId >= secondaryBase && sheets.secondary) {
+    return [sheets.secondary, visualId - secondaryBase];
+  }
+  return [sheets.primary || sheets.secondary, visualId];
+}
+
+function attrForId(id) {
+  const [sheet, localId] = chooseSheet(id);
+  const valuesForSheet = attrs[sheet.role] || [];
+  return valuesForSheet[localId] ?? 0;
+}
+
+function setAttrForId(id, attr) {
+  const [sheet, localId] = chooseSheet(id);
+  if (!attrs[sheet.role]) {
+    attrs[sheet.role] = [];
+  }
+  attrs[sheet.role][localId] = attr & 0xFFFF;
+}
+
+function behaviorForId(id) {
+  return attrForId(id) & 0xFF;
+}
+
+function flagsForBehavior(behavior) {
+  return behaviorFlags[behavior] || 0;
+}
+
+function isSurfableBehavior(behavior) {
+  return (flagsForBehavior(behavior) & 2) !== 0;
+}
+
+function hasEncounterBehavior(behavior) {
+  return (flagsForBehavior(behavior) & 1) !== 0;
+}
+
+function isRunningDisallowedBehavior(behavior) {
+  return behavior === 0x03 || behavior === 0x0A || behavior === 0x28 ||
+    (behavior >= 0x74 && behavior <= 0x77);
+}
+
+function collisionOfCell(value) {
+  return (value & mapCollisionMask) >> 10;
+}
+
+function parseHexInput(value, fallback) {
+  const text = value.trim().replace(/^0x/i, "");
+  if (!text) {
+    return fallback;
+  }
+  const parsed = Number.parseInt(text, 16);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+function spriteStyle(id, displaySize) {
+  const [sheet, localId] = chooseSheet(id);
+  const col = localId % sheet.cols;
+  const row = Math.floor(localId / sheet.cols);
+  const scale = displaySize / tileSize;
+  return [
+    `background-image:url(${sheet.url})`,
+    `background-size:${sheet.width * scale}px ${sheet.height * scale}px`,
+    `background-position:${-col * displaySize}px ${-row * displaySize}px`,
+    `--size:${displaySize}px`
+  ].join(";");
+}
+
+function renderMap() {
+  mapEl.style.gridTemplateColumns = `repeat(${layout.width}, 24px)`;
+  mapEl.textContent = "";
+  values.forEach((value, index) => {
+    const behavior = behaviorForId(value);
+    const cellClasses = ["cell"];
+    if (value !== original[index]) {
+      cellClasses.push("changed");
+    }
+    if (collisionOfCell(value)) {
+      cellClasses.push("impassable");
+    }
+    if (isSurfableBehavior(behavior)) {
+      cellClasses.push("surfable");
+    }
+    const cell = document.createElement("button");
+    cell.className = cellClasses.join(" ");
+    cell.style.cssText = spriteStyle(value, 24);
+    const x = index % layout.width;
+    const y = Math.floor(index / layout.width);
+    cell.title = `(${x}, ${y}) raw=0x${hex(value)} metatile=0x${hex(value & metatileMask, 3)} collision=${collisionOfCell(value)} behavior=0x${hex(behavior, 2)}`;
+    cell.addEventListener("click", () => {
+      if (editMode === "collision") {
+        values[index] = (values[index] & ~mapCollisionMask) | ((collisionPaint & 3) << 10);
+      } else {
+        values[index] = (values[index] & ~metatileMask) | selectedId;
+      }
+      renderMap();
+      refreshExport();
+    });
+    mapEl.appendChild(cell);
+  });
+}
+
+function renderChips() {
+  chipsEl.textContent = "";
+  const sheet = sheets[activeRole] || sheets.primary || sheets.secondary;
+  const base = activeRole === "secondary" ? secondaryBase : 0;
+  const count = sheet.cols * sheet.rows;
+  for (let localId = 0; localId < count; localId++) {
+    const id = base + localId;
+    const behavior = behaviorForId(id);
+    const chipClasses = ["chip"];
+    if (id === selectedId) {
+      chipClasses.push("selected");
+    }
+    if (isSurfableBehavior(behavior)) {
+      chipClasses.push("surfable");
+    }
+    if (isRunningDisallowedBehavior(behavior)) {
+      chipClasses.push("running");
+    }
+    const chip = document.createElement("button");
+    chip.className = chipClasses.join(" ");
+    chip.dataset.id = hex(id, 3);
+    chip.style.cssText = spriteStyle(id, 32);
+    chip.title = `${activeRole} metatile 0x${hex(id, 3)} attr=0x${hex(attrForId(id))} behavior=0x${hex(behavior, 2)}`;
+    chip.addEventListener("click", () => {
+      selectedId = id;
+      updateSelected();
+      syncAttrPanel();
+      renderChips();
+    });
+    chipsEl.appendChild(chip);
+  }
+}
+
+function formatAsm(words) {
+  const lines = [];
+  for (let i = 0; i < words.length; i += 8) {
+    const row = words.slice(i, i + 8).map(v => `0x${hex(v)}`).join(", ");
+    lines.push(`\t.2byte ${row}`);
+  }
+  return lines.join("\n");
+}
+
+function refreshExport() {
+  const changed = values.reduce((n, v, i) => n + (v !== original[i] ? 1 : 0), 0);
+  const attrChanged = payload.sheets.reduce((sum, sheet) => {
+    const current = attrs[sheet.role] || [];
+    const base = originalAttrs[sheet.role] || [];
+    const max = Math.max(current.length, base.length);
+    for (let i = 0; i < max; i++) {
+      if ((current[i] ?? 0) !== (base[i] ?? 0)) {
+        sum++;
+      }
+    }
+    return sum;
+  }, 0);
+  changesEl.textContent = `${changed} changed`;
+  attrChangesEl.textContent = `${attrChanged} changed`;
+  layoutAsmEl.value = `${layout.dataLabel} replacement body\n` + formatAsm(values);
+  attrAsmEl.value = payload.sheets.map(sheet =>
+    `${sheet.attributesLabel} replacement body\n` + formatAsm(attrs[sheet.role] || [])
+  ).join("\n\n");
+}
+
+function updateSelected() {
+  const behavior = behaviorForId(selectedId);
+  selectedEl.textContent = `selected 0x${hex(selectedId, 3)} attr=0x${hex(attrForId(selectedId))} behavior=0x${hex(behavior, 2)}`;
+}
+
+function syncAttrPanel() {
+  const attr = attrForId(selectedId);
+  const behavior = attr & 0xFF;
+  attrSelectedEl.textContent = `0x${hex(selectedId, 3)}`;
+  attrRawEl.value = hex(attr);
+  behaviorIdEl.value = hex(behavior, 2);
+  layerTypeEl.value = String((attr >> 12) & 0xF);
+  const badges = [
+    ["波乗り", isSurfableBehavior(behavior)],
+    ["野生遭遇", hasEncounterBehavior(behavior)],
+    ["走行禁止", isRunningDisallowedBehavior(behavior)],
+  ];
+  behaviorBadgesEl.textContent = "";
+  for (const [label, enabled] of badges) {
+    const badge = document.createElement("span");
+    badge.className = "badge" + (enabled ? " on" : "");
+    badge.textContent = label;
+    behaviorBadgesEl.appendChild(badge);
+  }
+}
+
+function applyAttrFromPanel() {
+  let attr = parseHexInput(attrRawEl.value, attrForId(selectedId)) & 0xFFFF;
+  const behavior = parseHexInput(behaviorIdEl.value, attr & 0xFF) & 0xFF;
+  const layer = Number.parseInt(layerTypeEl.value, 10) & 0xF;
+  attr = (attr & 0x0F00) | (layer << 12) | behavior;
+  setAttrForId(selectedId, attr);
+  updateSelected();
+  syncAttrPanel();
+  renderMap();
+  renderChips();
+  refreshExport();
+}
+
+function syncRawFromParts() {
+  let attr = parseHexInput(attrRawEl.value, attrForId(selectedId)) & 0xFFFF;
+  const behavior = parseHexInput(behaviorIdEl.value, attr & 0xFF) & 0xFF;
+  const layer = Number.parseInt(layerTypeEl.value, 10) & 0xF;
+  attrRawEl.value = hex((attr & 0x0F00) | (layer << 12) | behavior);
+}
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.disabled = !sheets[button.dataset.role];
+  button.addEventListener("click", () => {
+    activeRole = button.dataset.role;
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === button));
+    renderChips();
+  });
+});
+
+document.querySelectorAll(".mode").forEach(button => {
+  button.addEventListener("click", () => {
+    editMode = button.dataset.mode;
+    document.querySelectorAll(".mode").forEach(b => b.classList.toggle("active", b === button));
+  });
+});
+
+document.getElementById("jump").addEventListener("change", event => {
+  const raw = event.target.value.trim().replace(/^0x/i, "");
+  const id = Number.parseInt(raw, 16);
+  if (Number.isFinite(id)) {
+    selectedId = id & metatileMask;
+    activeRole = selectedId >= secondaryBase ? "secondary" : "primary";
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.role === activeRole));
+    updateSelected();
+    syncAttrPanel();
+    renderChips();
+  }
+});
+
+collisionPaintEl.addEventListener("change", event => {
+  collisionPaint = Number.parseInt(event.target.value, 10) & 3;
+});
+
+attrRawEl.addEventListener("change", () => {
+  const attr = parseHexInput(attrRawEl.value, attrForId(selectedId)) & 0xFFFF;
+  attrRawEl.value = hex(attr);
+  behaviorIdEl.value = hex(attr & 0xFF, 2);
+  layerTypeEl.value = String((attr >> 12) & 0xF);
+});
+behaviorIdEl.addEventListener("change", syncRawFromParts);
+layerTypeEl.addEventListener("change", syncRawFromParts);
+document.getElementById("applyAttr").addEventListener("click", applyAttrFromPanel);
+document.getElementById("resetAttrs").addEventListener("click", () => {
+  attrs = Object.fromEntries(payload.sheets.map(s => [s.role, s.attributes.slice()]));
+  updateSelected();
+  syncAttrPanel();
+  renderMap();
+  renderChips();
+  refreshExport();
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  values = original.slice();
+  renderMap();
+  refreshExport();
+});
+document.getElementById("export").addEventListener("click", refreshExport);
+
+updateSelected();
+syncAttrPanel();
+renderMap();
+renderChips();
+refreshExport();
+</script>
+</body>
+</html>
