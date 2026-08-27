@@ -18,8 +18,8 @@ _081D97F0: .4byte 0x081D9B79
 _081D97F4: .4byte 0x081D97F9
 	thumb_func_end sub_081D97DC
 
-	thumb_func_start sub_081D97F8
-sub_081D97F8: @ 0x081D97F8
+	thumb_func_start Task_LinkContest_StartCommunicateCategoryEm
+Task_LinkContest_StartCommunicateCategoryEm: @ 0x081D97F8
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -31,7 +31,7 @@ sub_081D97F8: @ 0x081D97F8
 	.align 2, 0
 _081D980C: .4byte 0x081D9C49
 _081D9810: .4byte 0x081D9815
-	thumb_func_end sub_081D97F8
+	thumb_func_end Task_LinkContest_StartCommunicateCategoryEm
 
 	thumb_func_start Task_LinkContest_SetUpContestEm
 Task_LinkContest_SetUpContestEm: @ 0x081D9814

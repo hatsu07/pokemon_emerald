@@ -308,7 +308,7 @@ _0801B84A:
 	movs r0, #0x7f
 	ands r0, r1
 	strb r0, [r2, #8]
-	bl sub_0801C04C
+	bl CreateCardSprites
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -449,7 +449,7 @@ _0801B95E:
 	.align 2, 0
 _0801B98C: .4byte 0x02022928
 _0801B990:
-	bl sub_0801C17C
+	bl DestroyCardSprites
 	bl FreeMonIconPalettes
 	b _0801B9D6
 _0801B99A:
@@ -1299,8 +1299,8 @@ _0801C044: .4byte 0x082C3344
 _0801C048: .4byte 0x082C333C
 	thumb_func_end sub_0801BCA4
 
-	thumb_func_start sub_0801C04C
-sub_0801C04C: @ 0x0801C04C
+	thumb_func_start CreateCardSprites
+CreateCardSprites: @ 0x0801C04C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1445,10 +1445,10 @@ _0801C16C: .4byte 0x020205AC
 _0801C170: .4byte 0x082C422C
 _0801C174: .4byte 0x082C4234
 _0801C178: .4byte 0x082C4274
-	thumb_func_end sub_0801C04C
+	thumb_func_end CreateCardSprites
 
-	thumb_func_start sub_0801C17C
-sub_0801C17C: @ 0x0801C17C
+	thumb_func_start DestroyCardSprites
+DestroyCardSprites: @ 0x0801C17C
 	push {r4, r5, r6, r7, lr}
 	movs r6, #0
 	ldr r4, _0801C21C
@@ -1531,7 +1531,7 @@ _0801C214:
 	.align 2, 0
 _0801C21C: .4byte 0x02022928
 _0801C220: .4byte 0x020205AC
-	thumb_func_end sub_0801C17C
+	thumb_func_end DestroyCardSprites
 
 	thumb_func_start InitWonderNewsResources
 InitWonderNewsResources: @ 0x0801C224

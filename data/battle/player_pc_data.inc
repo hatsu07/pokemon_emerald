@@ -65,7 +65,7 @@
 	.4byte WallyHandleCmd32
 	.4byte WallyHandleTwoReturnValues
 	.4byte sub_0816A548
-	.4byte sub_0816A554
+	.4byte WallyHandleClearUnkVar
 	.4byte WallyHandleOneReturnValue_Duplicate
 	.4byte WallyHandleCmd37
 	.4byte WallyHandleCmd38

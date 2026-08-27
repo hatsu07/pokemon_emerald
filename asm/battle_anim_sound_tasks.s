@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_08158A6C
-sub_08158A6C: @ 0x08158A6C
+	thumb_func_start SoundTask_FireBlast
+SoundTask_FireBlast: @ 0x08158A6C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -51,7 +51,7 @@ sub_08158A6C: @ 0x08158A6C
 _08158AC8: .4byte 0x03005B60
 _08158ACC: .4byte 0x020380BE
 _08158AD0: .4byte 0x08158AD5
-	thumb_func_end sub_08158A6C
+	thumb_func_end SoundTask_FireBlast
 
 	thumb_func_start sub_08158AD4
 sub_08158AD4: @ 0x08158AD4
@@ -111,8 +111,8 @@ _08158B3A:
 	bx r0
 	thumb_func_end sub_08158AD4
 
-	thumb_func_start sub_08158B40
-sub_08158B40: @ 0x08158B40
+	thumb_func_start SoundTask_FireBlast_Step2
+SoundTask_FireBlast_Step2: @ 0x08158B40
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -152,7 +152,7 @@ _08158B88:
 	bx r0
 	.align 2, 0
 _08158B90: .4byte 0x03005B60
-	thumb_func_end sub_08158B40
+	thumb_func_end SoundTask_FireBlast_Step2
 
 	thumb_func_start sub_08158B94
 sub_08158B94: @ 0x08158B94
@@ -243,8 +243,8 @@ _08158C3C: .4byte 0x03005B60
 _08158C40: .4byte 0x08158C45
 	thumb_func_end sub_08158C28
 
-	thumb_func_start sub_08158C44
-sub_08158C44: @ 0x08158C44
+	thumb_func_start SoundTask_LoopSEAdjustPanning_Step
+SoundTask_LoopSEAdjustPanning_Step: @ 0x08158C44
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -310,7 +310,7 @@ _08158CBE:
 	bx r0
 	.align 2, 0
 _08158CC4: .4byte 0x03005B60
-	thumb_func_end sub_08158C44
+	thumb_func_end SoundTask_LoopSEAdjustPanning_Step
 
 	thumb_func_start sub_08158CC8
 sub_08158CC8: @ 0x08158CC8
@@ -719,8 +719,8 @@ _08158FEC:
 	.align 2, 0
 	thumb_func_end sub_08158FB4
 
-	thumb_func_start sub_08158FF4
-sub_08158FF4: @ 0x08158FF4
+	thumb_func_start SoundTask_PlayCryWithEcho
+SoundTask_PlayCryWithEcho: @ 0x08158FF4
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -783,7 +783,7 @@ _08159072:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08158FF4
+	thumb_func_end SoundTask_PlayCryWithEcho
 
 	thumb_func_start sub_08159078
 sub_08159078: @ 0x08159078
@@ -892,8 +892,8 @@ _08159140:
 	.align 2, 0
 	thumb_func_end sub_08159078
 
-	thumb_func_start sub_0815914C
-sub_0815914C: @ 0x0815914C
+	thumb_func_start SoundTask_PlaySE1WithPanning
+SoundTask_PlaySE1WithPanning: @ 0x0815914C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -916,10 +916,10 @@ sub_0815914C: @ 0x0815914C
 	bx r0
 	.align 2, 0
 _0815917C: .4byte 0x020380BE
-	thumb_func_end sub_0815914C
+	thumb_func_end SoundTask_PlaySE1WithPanning
 
-	thumb_func_start sub_08159180
-sub_08159180: @ 0x08159180
+	thumb_func_start SoundTask_PlaySE2WithPanning
+SoundTask_PlaySE2WithPanning: @ 0x08159180
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -942,10 +942,10 @@ sub_08159180: @ 0x08159180
 	bx r0
 	.align 2, 0
 _081591B0: .4byte 0x020380BE
-	thumb_func_end sub_08159180
+	thumb_func_end SoundTask_PlaySE2WithPanning
 
-	thumb_func_start sub_081591B4
-sub_081591B4: @ 0x081591B4
+	thumb_func_start SoundTask_AdjustPanningVar
+SoundTask_AdjustPanningVar: @ 0x081591B4
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -1002,7 +1002,7 @@ sub_081591B4: @ 0x081591B4
 	mov r0, r8
 	bl _call_via_r2
 	pop {r3, r4}
-	thumb_func_end sub_081591B4
+	thumb_func_end SoundTask_AdjustPanningVar
 
 	thumb_func_start sub_0815922C
 sub_0815922C: @ 0x0815922C

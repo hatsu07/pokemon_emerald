@@ -4362,14 +4362,14 @@ sub_0816A548: @ 0x0816A548
 	.align 2, 0
 	thumb_func_end sub_0816A548
 
-	thumb_func_start sub_0816A554
-sub_0816A554: @ 0x0816A554
+	thumb_func_start WallyHandleClearUnkVar
+WallyHandleClearUnkVar: @ 0x0816A554
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0816A554
+	thumb_func_end WallyHandleClearUnkVar
 
 	thumb_func_start WallyHandleOneReturnValue_Duplicate
 WallyHandleOneReturnValue_Duplicate: @ 0x0816A560

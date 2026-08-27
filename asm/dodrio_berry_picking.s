@@ -575,7 +575,7 @@ DoGameIntro: @ 0x08024B84
 _08024B98: .4byte 0x0202294C
 _08024B9C:
 	movs r0, #1
-	bl sub_08028230
+	bl StartDodrioIntroAnim
 	movs r0, #1
 	bl SetGfxFuncById
 	ldr r1, [r4]
@@ -2885,7 +2885,7 @@ _08025D80:
 	movs r0, #0x16
 	bl PlaySE
 	movs r0, #1
-	bl sub_080281F8
+	bl StartDodrioMissedAnim
 	ldr r0, [r6]
 	adds r0, r0, r5
 _08025DB0:
@@ -3023,7 +3023,7 @@ _08025E94:
 	movs r0, #0x16
 	bl PlaySE
 	movs r0, #1
-	bl sub_080281F8
+	bl StartDodrioMissedAnim
 	ldr r0, [r6]
 	adds r0, r0, r5
 _08025EC4:
@@ -7781,8 +7781,8 @@ _080281F2:
 	.align 2, 0
 	thumb_func_end SpriteCB_Dodrio
 
-	thumb_func_start sub_080281F8
-sub_080281F8: @ 0x080281F8
+	thumb_func_start StartDodrioMissedAnim
+StartDodrioMissedAnim: @ 0x080281F8
 	push {lr}
 	bl GetMultiplayerId
 	ldr r1, _08028228
@@ -7808,10 +7808,10 @@ sub_080281F8: @ 0x080281F8
 	.align 2, 0
 _08028228: .4byte 0x02022950
 _0802822C: .4byte 0x020205AC
-	thumb_func_end sub_080281F8
+	thumb_func_end StartDodrioMissedAnim
 
-	thumb_func_start sub_08028230
-sub_08028230: @ 0x08028230
+	thumb_func_start StartDodrioIntroAnim
+StartDodrioIntroAnim: @ 0x08028230
 	push {lr}
 	bl GetMultiplayerId
 	ldr r1, _08028260
@@ -7837,7 +7837,7 @@ sub_08028230: @ 0x08028230
 	.align 2, 0
 _08028260: .4byte 0x02022950
 _08028264: .4byte 0x020205AC
-	thumb_func_end sub_08028230
+	thumb_func_end StartDodrioIntroAnim
 
 	thumb_func_start DoDodrioMissedAnim
 DoDodrioMissedAnim: @ 0x08028268

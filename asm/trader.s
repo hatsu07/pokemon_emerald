@@ -376,8 +376,8 @@ _08133CC8:
 _08133CD0: .4byte 0x02037290
 	thumb_func_end ScrSpecial_DoesPlayerHaveNoDecorations
 
-	thumb_func_start sub_08133CD4
-sub_08133CD4: @ 0x08133CD4
+	thumb_func_start IsDecorationCategoryFull
+IsDecorationCategoryFull: @ 0x08133CD4
 	push {r4, r5, r6, lr}
 	ldr r6, _08133D2C
 	movs r0, #0
@@ -427,7 +427,7 @@ _08133D30: .4byte 0x08580CD0
 _08133D34: .4byte 0x02037280
 _08133D38: .4byte 0x02037284
 _08133D3C: .4byte 0x02021C54
-	thumb_func_end sub_08133CD4
+	thumb_func_end IsDecorationCategoryFull
 
 	thumb_func_start CreateAvailableDecorationsMenu
 CreateAvailableDecorationsMenu: @ 0x08133D40

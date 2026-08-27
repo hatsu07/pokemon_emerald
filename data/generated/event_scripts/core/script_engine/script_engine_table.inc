@@ -381,7 +381,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x071, ScrSpecial_TraderMenuGetDecoration
 	script_special_handler 0x072, ScrSpecial_GetTraderTradedFlag
 	script_special_handler 0x073, ScrSpecial_DoesPlayerHaveNoDecorations
-	script_special_handler 0x074, sub_08133CD4
+	script_special_handler 0x074, IsDecorationCategoryFull
 	script_special_handler 0x075, CreateAvailableDecorationsMenu
 	script_special_handler 0x076, ScrSpecial_TraderDoDecorationTrade
 	script_special_handler 0x077, sub_080FA300
