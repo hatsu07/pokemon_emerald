@@ -1109,7 +1109,7 @@
 	.include "data/menus/modules/rayquaza_scene/rayquaza_scene_data_part2.inc"
 	.include "data/menus/modules/walda_phrase/walda_phrase_data.inc"
 	.include "data/menus/modules/gym_leader_rematch/gym_leader_rematch_data.inc"
-	.include "data/menus/modules/unk_transition/unk_transition_data.inc"
+	.include "data/menus/modules/battle_transition_frontier/unk_transition_data.inc"
 	.include "data/menus/modules/mystery_event_script/mystery_event_script_data.inc"
 	.include "data/menus/modules/mystery_event_script/mystery_event_script_text.inc"
 	.include "data/menus/modules/text/questionnaire/questionnaire_text.inc"
