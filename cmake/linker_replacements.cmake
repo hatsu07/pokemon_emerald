@@ -416,7 +416,9 @@ replace_linker_text_placement(
 
 # BEGIN MATCHING AGBCC EREADER UPDATE_TIMER BATCH389
 string(CONCAT EREADER_SCREEN_BATCH389_PLACEMENT
-    "${ASM_BUILD_DIR}/ereader_screen_before_update_timer.o(.text);\n"
+    "${ASM_BUILD_DIR}/ereader_screen_before_reset.o(.text);\n"
+    "        ${C_BUILD_DIR}/ereader_screen_reset.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/ereader_screen_after_reset_before_update_timer.o(.text);\n"
     "        ${C_BUILD_DIR}/ereader_screen_update_timer.o(.text);\n"
     "        ${ASM_BUILD_DIR}/ereader_screen_after_update_timer.o(.text);")
 replace_linker_text_placement(
