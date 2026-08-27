@@ -9,7 +9,7 @@ gBagScreen_GfxTileMap: @ 0x08D9AA84
 	.byte 0x00, 0x00, 0x00
 	.globl gLz77Asset_08D9ABE4
 gLz77Asset_08D9ABE4: @ 0x08D9ABE4
-	.incbin "build/assets/lz77_raw/08D9ABE4.bin.lz"
+	.incbin "build/graphics/bag/bag_pyramid_rom_exact.4bpp.lz"
 	.byte 0x00
 	@ semantic mapping proven by pret/pokeemerald-jp @ 6806c3e507da87a883b437f048969a45b38250c8
 	@ semantic name/source reference: pret/pokeemerald @ 9a83a2bbe8e097e62c00f1dbd56849766775d7b6

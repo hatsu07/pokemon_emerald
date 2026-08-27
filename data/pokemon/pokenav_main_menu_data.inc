@@ -26,7 +26,7 @@ gPokenavHeader_Tilemap: @ 0x085EFC2C
 	.byte 0x5E
 	.globl gLz77Asset_085EFDC8
 gLz77Asset_085EFDC8: @ 0x085EFDC8
-	.incbin "build/assets/lz77_raw/085EFDC8.bin.lz"
+	.incbin "build/graphics/pokenav/nav_icon_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00
 	.globl gLz77Asset_085F01AC
 gLz77Asset_085F01AC: @ 0x085F01AC

@@ -1541,6 +1541,94 @@
       "height": 80,
       "semantic_role": "bg_gfx",
       "raw_size": 2528
+    },
+    "build/graphics/union_room_chat/keyboard_cursor_rom_exact.4bpp.lz": {
+      "key": "082C58A8",
+      "source_kind": "png",
+      "source": "graphics/union_room_chat/keyboard_cursor.png",
+      "width": 64,
+      "height": 128,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/union_room_chat/text_entry_cursor_rom_exact.4bpp.lz": {
+      "key": "082C5B2C",
+      "source_kind": "png",
+      "source": "graphics/union_room_chat/text_entry_cursor.png",
+      "width": 8,
+      "height": 16,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/union_room_chat/text_entry_arrow_rom_exact.4bpp.lz": {
+      "key": "082C5B4C",
+      "source_kind": "png",
+      "source": "graphics/union_room_chat/text_entry_arrow.png",
+      "width": 8,
+      "height": 16,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/union_room_chat/r_button_rom_exact.4bpp.lz": {
+      "key": "082C5B78",
+      "source_kind": "png",
+      "source": "graphics/union_room_chat/r_button.png",
+      "width": 16,
+      "height": 16,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/bag/bag_male_rom_exact.4bpp.lz": {
+      "key": "08D99030",
+      "source_kind": "png",
+      "source": "graphics/bag/bag_male.png",
+      "width": 64,
+      "height": 384,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/bag/bag_female_rom_exact.4bpp.lz": {
+      "key": "08D99BAC",
+      "source_kind": "png",
+      "source": "graphics/bag/bag_female.png",
+      "width": 64,
+      "height": 384,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/bag/bag_pyramid_rom_exact.4bpp.lz": {
+      "key": "08D9ABE4",
+      "source_kind": "png",
+      "source": "graphics/bag/bag_pyramid.png",
+      "width": 64,
+      "height": 64,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/party_menu/pokeball_rom_exact.4bpp.lz": {
+      "key": "08D96C8C",
+      "source_kind": "png",
+      "source": "graphics/party_menu/pokeball.png",
+      "width": 32,
+      "height": 64,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/party_menu/pokeball_small_rom_exact.4bpp.lz": {
+      "key": "08D96E0C",
+      "source_kind": "png",
+      "source": "graphics/party_menu/pokeball_small.png",
+      "width": 16,
+      "height": 96,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/pokenav/nav_icon_rom_exact.4bpp.lz": {
+      "key": "085EFDC8",
+      "source_kind": "png",
+      "source": "graphics/pokenav/nav_icon.png",
+      "width": 32,
+      "height": 256,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/pokenav/ribbons/icons_big_rom_exact.4bpp.lz": {
+      "key": "085F68FC",
+      "source_kind": "png",
+      "source": "graphics/pokenav/ribbons/icons_big.png",
+      "width": 32,
+      "height": 384,
+      "semantic_role": "gfx"
     }
   }
 }

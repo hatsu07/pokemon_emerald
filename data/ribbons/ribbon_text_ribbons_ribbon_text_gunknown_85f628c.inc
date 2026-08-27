@@ -603,9 +603,9 @@ sRibbonIconsSmall_Gfx: @ 0x085F6734
 	@ ANALYSIS: 2 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/pokenav/ribbons/icons_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_085F68FC
-gLz77Asset_085F68FC: @ 0x085F68FC
-	.incbin "build/assets/lz77_raw/085F68FC.bin.lz"
+	.globl sRibbonIconsBig_Gfx
+sRibbonIconsBig_Gfx: @ 0x085F68FC
+	.incbin "build/graphics/pokenav/ribbons/icons_big_rom_exact.4bpp.lz"
 	.byte 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085F7214: pokenav_ribbons_summary.s: LoopedTask_OpenRibbonsSummaryMenu
 	.globl gPokenavUnk10Data_085F7214

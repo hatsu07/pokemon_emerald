@@ -273,21 +273,21 @@ gUnionRoomChatData_082C588A: @ 0x082C588A
 	@ ANALYSIS: 5 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.byte 0xDF, 0x18, 0xD3, 0x18, 0x86, 0x7D, 0x00, 0x30, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x9C, 0x7F, 0x5A, 0x7F, 0xB5, 0x56, 0xCE, 0x39, 0xFF, 0x7F, 0x08, 0x21
-	.globl gLz77Asset_082C58A8
-gLz77Asset_082C58A8: @ 0x082C58A8
-	.incbin "build/assets/lz77_raw/082C58A8.bin.lz"
+	.globl sKeyboardCursorTiles
+sKeyboardCursorTiles: @ 0x082C58A8
+	.incbin "build/graphics/union_room_chat/keyboard_cursor_rom_exact.4bpp.lz"
 	.byte 0x00
-	.globl gLz77Asset_082C5B2C
-gLz77Asset_082C5B2C: @ 0x082C5B2C
-	.incbin "build/assets/lz77_raw/082C5B2C.bin.lz"
+	.globl sTextEntryCursorTiles
+sTextEntryCursorTiles: @ 0x082C5B2C
+	.incbin "build/graphics/union_room_chat/text_entry_cursor_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_082C5B4C
-gLz77Asset_082C5B4C: @ 0x082C5B4C
-	.incbin "build/assets/lz77_raw/082C5B4C.bin.lz"
+	.globl sTextEntryArrowTiles
+sTextEntryArrowTiles: @ 0x082C5B4C
+	.incbin "build/graphics/union_room_chat/text_entry_arrow_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_082C5B78
-gLz77Asset_082C5B78: @ 0x082C5B78
-	.incbin "build/assets/lz77_raw/082C5B78.bin.lz"
+	.globl sRButtonGfxTiles
+sRButtonGfxTiles: @ 0x082C5B78
+	.incbin "build/graphics/union_room_chat/r_button_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
 	.globl gLz77Asset_082C5BCC
 gLz77Asset_082C5BCC: @ 0x082C5BCC
@@ -299,22 +299,22 @@ gUnionRoomChatData_082C5D4C: @ 0x082C5D4C
 	@ analyzed canonical ROM range 0x082C5D4C-0x082C5D73
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082C5D4C size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_082C58A8
+	.4byte sKeyboardCursorTiles
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082C5D50 parent=gUnionRoomChatData_082C5D4C entry=0 sheetSize=0x1000 tag=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x082C5D50 size=0x4
 	.2byte 0x1000, 0 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082C5D54 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_082C5B4C
+	.4byte sTextEntryArrowTiles
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082C5D58 parent=gUnionRoomChatData_082C5D4C entry=1 sheetSize=0x40 tag=1
 	@ ANALYSIS: SOURCE_RANGE addr=0x082C5D58 size=0x4
 	.2byte 0x40, 1 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082C5D5C size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_082C5B2C
+	.4byte sTextEntryCursorTiles
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082C5D60 parent=gUnionRoomChatData_082C5D4C entry=2 sheetSize=0x40 tag=2
 	@ ANALYSIS: SOURCE_RANGE addr=0x082C5D60 size=0x4
 	.2byte 0x40, 2 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082C5D64 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_082C5B78
+	.4byte sRButtonGfxTiles
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082C5D68 parent=gUnionRoomChatData_082C5D4C entry=3 sheetSize=0x80 tag=3
 	@ ANALYSIS: SOURCE_RANGE addr=0x082C5D68 size=0x4
 	.2byte 0x80, 3 @ size, tag

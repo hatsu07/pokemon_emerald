@@ -8,11 +8,11 @@ gPartyMenuBg_Tilemap: @ 0x08D96B54
 	.incbin "build/graphics/party_menu/bg_rom_exact.tilemap.lz"
 	.globl gLz77Asset_08D96C8C
 gLz77Asset_08D96C8C: @ 0x08D96C8C
-	.incbin "build/assets/lz77_raw/08D96C8C.bin.lz"
+	.incbin "build/graphics/party_menu/pokeball_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00
 	.globl gLz77Asset_08D96E0C
 gLz77Asset_08D96E0C: @ 0x08D96E0C
-	.incbin "build/assets/lz77_raw/08D96E0C.bin.lz"
+	.incbin "build/graphics/party_menu/pokeball_small_rom_exact.4bpp.lz"
 	.globl gLz77Asset_08D96F20
 gLz77Asset_08D96F20: @ 0x08D96F20
 	.incbin "build/assets/lz77_raw/08D96F20.bin.lz"

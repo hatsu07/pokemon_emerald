@@ -79,11 +79,11 @@ gSummaryPage_InfoEgg_Tilemap: @ 0x08D98E8C
 	.byte 0x00
 	.globl gLz77Asset_08D99030
 gLz77Asset_08D99030: @ 0x08D99030
-	.incbin "build/assets/lz77_raw/08D99030.bin.lz"
+	.incbin "build/graphics/bag/bag_male_rom_exact.4bpp.lz"
 	.byte 0x00
 	.globl gLz77Asset_08D99BAC
 gLz77Asset_08D99BAC: @ 0x08D99BAC
-	.incbin "build/assets/lz77_raw/08D99BAC.bin.lz"
+	.incbin "build/graphics/bag/bag_female_rom_exact.4bpp.lz"
 	.globl gLz77Asset_08D9A70C
 gLz77Asset_08D9A70C: @ 0x08D9A70C
 	.incbin "build/assets/lz77_raw/08D9A70C.bin.lz"
