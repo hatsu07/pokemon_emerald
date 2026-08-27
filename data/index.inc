@@ -971,7 +971,7 @@
 	.include "data/menus/item_icon_table_data.inc"
 		.include "data/menus/modules/party_menu/party_menu_data.inc"
 	.include "data/battle/modules/battle_tent/battle_tent_data.inc"
-	.include "data/menus/modules/unk_text_util_2/unk_text_util_2_data.inc"
+	.include "data/menus/modules/font6_text_util/unk_text_util_2_data.inc"
 	.include "data/berry_fix_program/graphics.inc"
 	.include "data/battle/modules/battle_controller_player_partner/battle_controller_player_partner_data_part2.inc"
 	.include "data/menus/modules/mirage_tower/mirage_tower_data.inc"

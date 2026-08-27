@@ -133,7 +133,7 @@ SECTIONS {
         asm/secret_base.o(.text);
         asm/tv.o(.text);
         asm/contest_util.o(.text);
-        asm/script_pokemon_util_80F87D8.o(.text);
+        asm/contest_script_pokemon_util.o(.text);
         asm/field_poison.o(.text);
         asm/fldeff_misc.o(.text);
         asm/field_special_scene.o(.text);
@@ -260,7 +260,7 @@ SECTIONS {
         asm/item_icon.o(.text);
         asm/party_menu.o(.text);
         asm/battle_tent.o(.text);
-        asm/unk_text_util_2.o(.text);
+        asm/font6_text_util.o(.text);
         asm/multiboot.o(.text);
         asm/berry_fix_program_gfx.o(.text);
         asm/battle_controller_player_partner.o(.text);
