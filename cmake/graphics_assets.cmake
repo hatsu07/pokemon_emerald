@@ -45,7 +45,7 @@ list(APPEND GRAPHICS_RELATIVE_OUTPUTS
     "build/graphics/battle_anims/unused/water_gfx.4bpp"
     "build/graphics/battle_anims/unused/water.tilemap.inc")
 
-# BEGIN SEMANTIC223 EXACT LZ77 CONFIG
+# BEGIN SEMANTIC230 EXACT LZ77 CONFIG
 set(LZ77_SEMANTIC_EXACT_MANIFEST
     "${CMAKE_SOURCE_DIR}/assets/lz77_semantic_exact/png8_build6_manifest.json")
 set(LZ77_SEMANTIC_EXACT_OUTPUTS
@@ -272,6 +272,13 @@ set(LZ77_SEMANTIC_EXACT_OUTPUTS
     "build/graphics/pokemon_storage/wallpapers/crag/tilemap_rom_exact.tilemap.lz"
     "build/graphics/pokemon_storage/wallpapers/volcano/tilemap_rom_exact.tilemap.lz"
     "build/graphics/pokemon_storage/wallpapers/snow/tilemap_rom_exact.tilemap.lz"
+    "build/graphics/pokemon_storage/wallpapers/forest/tiles_rom_exact.4bpp.lz"
+    "build/graphics/pokemon_storage/wallpapers/city/tiles_rom_exact.4bpp.lz"
+    "build/graphics/pokemon_storage/wallpapers/desert/tiles_rom_exact.4bpp.lz"
+    "build/graphics/pokemon_storage/wallpapers/savanna/tiles_rom_exact.4bpp.lz"
+    "build/graphics/pokemon_storage/wallpapers/crag/tiles_rom_exact.4bpp.lz"
+    "build/graphics/pokemon_storage/wallpapers/volcano/tiles_rom_exact.4bpp.lz"
+    "build/graphics/pokemon_storage/wallpapers/snow/tiles_rom_exact.4bpp.lz"
 )
 set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/berry_crush/crusher_base.png"
@@ -485,6 +492,13 @@ set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/pokemon_storage/wallpapers/crag/tilemap.u16"
     "${CMAKE_SOURCE_DIR}/graphics/pokemon_storage/wallpapers/volcano/tilemap.u16"
     "${CMAKE_SOURCE_DIR}/graphics/pokemon_storage/wallpapers/snow/tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/pokemon_storage/wallpapers/forest/tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/pokemon_storage/wallpapers/city/tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/pokemon_storage/wallpapers/desert/tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/pokemon_storage/wallpapers/savanna/tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/pokemon_storage/wallpapers/crag/tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/pokemon_storage/wallpapers/volcano/tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/pokemon_storage/wallpapers/snow/tiles.png"
 )
 set(LZ77_SEMANTIC_BUILD_INPUTS
     "build/graphics/dodrio_berry_picking/bg.4bpp.lz"

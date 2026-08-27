@@ -405,6 +405,7 @@ sWallpaperPalettes_Forest: @ 0x0854CBD4
 sWallpaperTiles_Forest: @ 0x0854CC14
 	@ Editable sequential tile grid: graphics/pokemon_storage/wallpapers/forest/tiles.png
 	.incbin "build/graphics/pokemon_storage/wallpapers/forest/tiles_rom_exact.4bpp.lz"
+	.byte 0 @ semantic-slot-padding
 	.if (. - sWallpaperTiles_Forest) != 0x484
 	.error "sWallpaperTiles_Forest slot size mismatch"
 	.endif
@@ -428,6 +429,7 @@ sWallpaperPalettes_City: @ 0x0854D178
 sWallpaperTiles_City: @ 0x0854D1B8
 	@ Editable sequential tile grid: graphics/pokemon_storage/wallpapers/city/tiles.png
 	.incbin "build/graphics/pokemon_storage/wallpapers/city/tiles_rom_exact.4bpp.lz"
+	.byte 0 @ semantic-slot-padding
 	.if (. - sWallpaperTiles_City) != 0x318
 	.error "sWallpaperTiles_City slot size mismatch"
 	.endif
@@ -452,6 +454,7 @@ sWallpaperPalettes_Desert: @ 0x0854D5AC
 sWallpaperTiles_Desert: @ 0x0854D5EC
 	@ Editable sequential tile grid: graphics/pokemon_storage/wallpapers/desert/tiles.png
 	.incbin "build/graphics/pokemon_storage/wallpapers/desert/tiles_rom_exact.4bpp.lz"
+	.byte 0 @ semantic-slot-padding
 	.if (. - sWallpaperTiles_Desert) != 0x3B4
 	.error "sWallpaperTiles_Desert slot size mismatch"
 	.endif
@@ -475,6 +478,7 @@ sWallpaperPalettes_Savanna: @ 0x0854DA9C
 sWallpaperTiles_Savanna: @ 0x0854DADC
 	@ Editable sequential tile grid: graphics/pokemon_storage/wallpapers/savanna/tiles.png
 	.incbin "build/graphics/pokemon_storage/wallpapers/savanna/tiles_rom_exact.4bpp.lz"
+	.byte 0, 0, 0 @ semantic-slot-padding
 	.if (. - sWallpaperTiles_Savanna) != 0x414
 	.error "sWallpaperTiles_Savanna slot size mismatch"
 	.endif
@@ -499,6 +503,7 @@ sWallpaperPalettes_Crag: @ 0x0854DFF4
 sWallpaperTiles_Crag: @ 0x0854E034
 	@ Editable sequential tile grid: graphics/pokemon_storage/wallpapers/crag/tiles.png
 	.incbin "build/graphics/pokemon_storage/wallpapers/crag/tiles_rom_exact.4bpp.lz"
+	.byte 0 @ semantic-slot-padding
 	.if (. - sWallpaperTiles_Crag) != 0x3FC
 	.error "sWallpaperTiles_Crag slot size mismatch"
 	.endif
@@ -523,6 +528,7 @@ sWallpaperPalettes_Volcano: @ 0x0854E520
 sWallpaperTiles_Volcano: @ 0x0854E560
 	@ Editable sequential tile grid: graphics/pokemon_storage/wallpapers/volcano/tiles.png
 	.incbin "build/graphics/pokemon_storage/wallpapers/volcano/tiles_rom_exact.4bpp.lz"
+	.byte 0, 0 @ semantic-slot-padding
 	.if (. - sWallpaperTiles_Volcano) != 0x4F0
 	.error "sWallpaperTiles_Volcano slot size mismatch"
 	.endif
@@ -546,6 +552,7 @@ sWallpaperPalettes_Snow: @ 0x0854EB8C
 sWallpaperTiles_Snow: @ 0x0854EBCC
 	@ Editable sequential tile grid: graphics/pokemon_storage/wallpapers/snow/tiles.png
 	.incbin "build/graphics/pokemon_storage/wallpapers/snow/tiles_rom_exact.4bpp.lz"
+	.byte 0, 0 @ semantic-slot-padding
 	.if (. - sWallpaperTiles_Snow) != 0x460
 	.error "sWallpaperTiles_Snow slot size mismatch"
 	.endif

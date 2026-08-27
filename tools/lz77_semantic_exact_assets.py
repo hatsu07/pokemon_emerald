@@ -122,6 +122,23 @@ def main():
     else:
         raise ValueError(f"{key}: unsupported source_kind {kind!r}")
 
+    # semantic raw_size trim: preserve visual PNG padding but trim it
+    # before ROM raw SHA validation and exact-LZ repack.
+    raw_size = e.get("raw_size")
+    if raw_size is not None:
+        raw_size = int(raw_size)
+        if raw_size < 0:
+            raise ValueError(f"{key}: invalid raw_size {raw_size}")
+        if len(raw) < raw_size:
+            raise ValueError(
+                f"{key}: source raw size {len(raw)} smaller than raw_size {raw_size}"
+            )
+        extra = raw[raw_size:]
+        if any(extra):
+            raise ValueError(
+                f"{key}: non-zero data exists after raw_size {raw_size}"
+            )
+        raw = raw[:raw_size]
     raw_sha = hashlib.sha256(raw).hexdigest()
     if raw_sha != orig["decompressed_sha256"]:
         raise ValueError(
