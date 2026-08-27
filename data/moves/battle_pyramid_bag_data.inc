@@ -6,9 +6,9 @@ gBattlePyramidBagInterface_Pal: @ 0x08D9B13C
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 3 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/battle_pyramid/bag_interface_palette_rom_exact.gbapal.lz"
-	.globl gLz77Asset_08D9B164
-gLz77Asset_08D9B164: @ 0x08D9B164
-	.incbin "build/assets/lz77_raw/08D9B164.bin.lz"
+	.globl gSwapLineGfx
+gSwapLineGfx: @ 0x08D9B164
+	.incbin "build/graphics/interface/swap_line_rom_exact.4bpp.lz"
 	.globl gLz77Asset_08D9B1A4
 gLz77Asset_08D9B1A4: @ 0x08D9B1A4
 	.incbin "build/assets/lz77_raw/08D9B1A4.bin.lz"

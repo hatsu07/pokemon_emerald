@@ -1733,6 +1733,22 @@
       "width": 128,
       "height": 128,
       "semantic_role": "gfx"
+    },
+    "build/graphics/interface/swap_line_rom_exact.4bpp.lz": {
+      "key": "08D9B164",
+      "source_kind": "png",
+      "source": "graphics/interface/swap_line.png",
+      "width": 16,
+      "height": 32,
+      "semantic_role": "gfx"
+    },
+    "build/graphics/pokeblock/device_rom_exact.4bpp.lz": {
+      "key": "08D9B72C",
+      "source_kind": "png",
+      "source": "graphics/pokeblock/device.png",
+      "width": 64,
+      "height": 64,
+      "semantic_role": "gfx"
     }
   }
 }

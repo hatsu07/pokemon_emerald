@@ -45,7 +45,7 @@ list(APPEND GRAPHICS_RELATIVE_OUTPUTS
     "build/graphics/battle_anims/unused/water_gfx.4bpp"
     "build/graphics/battle_anims/unused/water.tilemap.inc")
 
-# BEGIN SEMANTIC254 EXACT LZ77 CONFIG
+# BEGIN SEMANTIC256 EXACT LZ77 CONFIG
 set(LZ77_SEMANTIC_EXACT_MANIFEST
     "${CMAKE_SOURCE_DIR}/assets/lz77_semantic_exact/png8_build6_manifest.json")
 set(LZ77_SEMANTIC_EXACT_OUTPUTS
@@ -303,6 +303,8 @@ set(LZ77_SEMANTIC_EXACT_OUTPUTS
     "build/graphics/battle_environment/water/anim_tiles_rom_exact.4bpp.lz"
     "build/graphics/battle_environment/pond_water/anim_tiles_rom_exact.4bpp.lz"
     "build/graphics/battle_environment/rock/anim_tiles_rom_exact.4bpp.lz"
+    "build/graphics/interface/swap_line_rom_exact.4bpp.lz"
+    "build/graphics/pokeblock/device_rom_exact.4bpp.lz"
 )
 set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/berry_crush/crusher_base.png"
@@ -546,6 +548,8 @@ set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/battle_environment/water/anim_tiles.png"
     "${CMAKE_SOURCE_DIR}/graphics/battle_environment/pond_water/anim_tiles.png"
     "${CMAKE_SOURCE_DIR}/graphics/battle_environment/rock/anim_tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/interface/swap_line.png"
+    "${CMAKE_SOURCE_DIR}/graphics/pokeblock/device.png"
 )
 set(LZ77_SEMANTIC_BUILD_INPUTS
     "build/graphics/dodrio_berry_picking/bg.4bpp.lz"

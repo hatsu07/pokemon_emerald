@@ -14,9 +14,9 @@ gMenuPokeblock_Pal: @ 0x08D9B6BC
 	@ ANALYSIS: 3 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/pokeblock/menu_palette_rom_exact.gbapal.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_08D9B72C
-gLz77Asset_08D9B72C: @ 0x08D9B72C
-	.incbin "build/assets/lz77_raw/08D9B72C.bin.lz"
+	.globl gMenuPokeblockDevice_Gfx
+gMenuPokeblockDevice_Gfx: @ 0x08D9B72C
+	.incbin "build/graphics/pokeblock/device_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
 	.globl gLz77Asset_08D9B9EC
 gLz77Asset_08D9B9EC: @ 0x08D9B9EC
