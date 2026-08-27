@@ -223,7 +223,7 @@ _0817016C:
 	.align 2, 0
 _0817017C: .4byte 0x02037C74
 _08170180:
-	bl sub_081230B8
+	bl ProcessRegionMapInput
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #3
@@ -332,4 +332,3 @@ _08170254:
 	bx r0
 	.align 2, 0
 	thumb_func_end PrintRegionMapSecName
-

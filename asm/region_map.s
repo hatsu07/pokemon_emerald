@@ -481,24 +481,24 @@ _081230AC:
 _081230B4: .4byte 0x02039E10
 	thumb_func_end FreeRegionMapIconResources
 
-	thumb_func_start sub_081230B8
-sub_081230B8: @ 0x081230B8
+	thumb_func_start ProcessRegionMapInput
+ProcessRegionMapInput: @ 0x081230B8
 	push {lr}
 	ldr r0, _081230CC
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
 	bl _call_via_r0
-	thumb_func_end sub_081230B8
+	thumb_func_end ProcessRegionMapInput
 
-	thumb_func_start sub_081230C4
-sub_081230C4: @ 0x081230C4
+	thumb_func_start ProcessRegionMapInput_Return
+ProcessRegionMapInput_Return: @ 0x081230C4
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r1}
 	bx r1
 	.align 2, 0
 _081230CC: .4byte 0x02039E10
-	thumb_func_end sub_081230C4
+	thumb_func_end ProcessRegionMapInput_Return
 
 	thumb_func_start ProcessRegionMapInput_Full
 ProcessRegionMapInput_Full: @ 0x081230D0
@@ -4286,7 +4286,7 @@ sub_08124D4C: @ 0x08124D4C
 	ldrh r0, [r0, #4]
 	cmp r0, #0
 	bne _08124DE0
-	bl sub_081230B8
+	bl ProcessRegionMapInput
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #5
@@ -4352,4 +4352,3 @@ _08124DE8: .4byte 0x02039E14
 _08124DEC: .4byte 0x00000A72
 _08124DF0: .4byte 0x08124DF5
 	thumb_func_end sub_08124D4C
-

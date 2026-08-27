@@ -2463,7 +2463,7 @@ sub_081CBCA8: @ 0x081CBCA8
 sub_081CBCBC: @ 0x081CBCBC
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_081230B8
+	bl ProcessRegionMapInput
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #4
@@ -10541,4 +10541,3 @@ _081CFAEA:
 	.align 2, 0
 _081CFAFC: .4byte gPokenavUnk4Data_085F5E03
 	thumb_func_end sub_081CF9F8
-
