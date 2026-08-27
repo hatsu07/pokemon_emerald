@@ -364,3 +364,29 @@ replace_linker_text_placement(
     "${MYSTERY_GIFT_LINK_NEW_PLACEMENT}"
     "Batch385 mystery gift link")
 # END MATCHING AGBCC MYSTERY GIFT LINK HYBRID BATCH385
+
+# BEGIN MATCHING AGBCC MYSTERY GIFT CLIENT HYBRID BATCH386
+string(CONCAT MYSTERY_GIFT_CLIENT_NEW_PLACEMENT
+    "${ASM_BUILD_DIR}/mystery_gift_client_do_init.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_client_do_exec.o(.text);\n"
+    "        ${C_BUILD_DIR}/mystery_gift_client_inc_flag.o(.text);\n"
+    "        ${C_BUILD_DIR}/mystery_gift_client_get_buffer.o(.text);\n"
+    "        ${C_BUILD_DIR}/mystery_gift_client_set_param.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_client_init.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_client_free_resources.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_client_jmp_buffer.o(.text);\n"
+    "        ${C_BUILD_DIR}/mystery_gift_client_send_word.o(.text);\n"
+    "        ${C_BUILD_DIR}/mystery_gift_client_mainseq_0.o(.text);\n"
+    "        ${C_BUILD_DIR}/mystery_gift_client_mainseq_1.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_client_mainseq_2.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_client_mainseq_3.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_client_mainseq_4.o(.text);\n"
+    "        ${C_BUILD_DIR}/mystery_gift_client_mainseq_5.o(.text);\n"
+    "        ${C_BUILD_DIR}/mystery_gift_client_mainseq_6.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_client_mainseq_7.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_client_exec.o(.text);")
+replace_linker_text_placement(
+    mystery_gift_client
+    "${MYSTERY_GIFT_CLIENT_NEW_PLACEMENT}"
+    "Batch386 mystery gift client")
+# END MATCHING AGBCC MYSTERY GIFT CLIENT HYBRID BATCH386
