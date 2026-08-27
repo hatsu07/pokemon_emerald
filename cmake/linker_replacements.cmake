@@ -314,3 +314,17 @@ replace_linker_text_placement(
     "${BLIT_NEW_PLACEMENT}"
     "Batch382 blit")
 # END MATCHING AGBCC BLIT HYBRID BATCH382
+
+# BEGIN MATCHING AGBCC MOSSDEEP GYM HYBRID BATCH383
+string(CONCAT MOSSDEEP_GYM_NEW_PLACEMENT
+    "${C_BUILD_DIR}/mossdeep_gym_init.o(.text);\n"
+    "        ${C_BUILD_DIR}/mossdeep_gym_finish.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mossdeep_gym_move_events.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mossdeep_gym_turn_events.o(.text);\n"
+    "        ${C_BUILD_DIR}/mossdeep_gym_add_event_object.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mossdeep_gym_sub_081A8B14.o(.text);")
+replace_linker_text_placement(
+    mossdeep_gym
+    "${MOSSDEEP_GYM_NEW_PLACEMENT}"
+    "Batch383 mossdeep gym")
+# END MATCHING AGBCC MOSSDEEP GYM HYBRID BATCH383

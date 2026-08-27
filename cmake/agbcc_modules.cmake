@@ -301,3 +301,9 @@ add_agbcc_module(BLIT_WRAPPER blit_wrapper)
 add_agbcc_module(BLIT_FILL4 blit_fill4)
 add_agbcc_module(BLIT_FILL8 blit_fill8)
 # END MATCHING AGBCC BLIT HYBRID BATCH382
+
+# BEGIN MATCHING AGBCC MOSSDEEP GYM HYBRID BATCH383
+add_agbcc_module(MOSSDEEP_GYM_INIT mossdeep_gym_init)
+add_agbcc_module(MOSSDEEP_GYM_FINISH mossdeep_gym_finish)
+add_agbcc_module(MOSSDEEP_GYM_ADD_EVENT_OBJECT mossdeep_gym_add_event_object)
+# END MATCHING AGBCC MOSSDEEP GYM HYBRID BATCH383
