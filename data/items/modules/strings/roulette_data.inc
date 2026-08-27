@@ -270,30 +270,30 @@ gRouletteData_08595FFC: @ 0x08595FFC
 	.byte 0x7B, 0x73, 0x7B, 0x73, 0x7B, 0x73, 0x7B, 0x73, 0xA9, 0x4D, 0xE7, 0x20, 0xAD, 0x3D, 0xFF, 0x53
 	.byte 0x9F, 0x3F, 0x7B, 0x73, 0xFB, 0x7F, 0x9F, 0x3F, 0x7B, 0x73, 0x7F, 0x7F, 0x9F, 0x3F, 0x7B, 0x73
 	.byte 0x7B, 0x73, 0x7B, 0x73, 0x7B, 0x73, 0x7B, 0x73
-	.globl gLz77Asset_08596204
-gLz77Asset_08596204: @ 0x08596204
-	.incbin "build/assets/lz77_raw/08596204.bin.lz"
-	.globl gLz77Asset_0859634C
-gLz77Asset_0859634C: @ 0x0859634C
-	.incbin "build/assets/lz77_raw/0859634C.bin.lz"
+	.globl sBall_Gfx
+sBall_Gfx: @ 0x08596204
+	.incbin "build/graphics/roulette/ball_rom_exact.4bpp.lz"
+	.globl sBallCounter_Gfx
+sBallCounter_Gfx: @ 0x0859634C
+	.incbin "build/graphics/roulette/ball_counter_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00
 	.globl gLz77Asset_085963B0
 gLz77Asset_085963B0: @ 0x085963B0
 	.incbin "build/assets/lz77_raw/085963B0.bin.lz"
-	.globl gLz77Asset_085967A0
-gLz77Asset_085967A0: @ 0x085967A0
-	.incbin "build/assets/lz77_raw/085967A0.bin.lz"
+	.globl sGridIcons_Gfx
+sGridIcons_Gfx: @ 0x085967A0
+	.incbin "build/graphics/roulette/grid_icons_rom_exact.4bpp.lz"
 	.byte 0x00
 	.globl gLz77Asset_08596944
 gLz77Asset_08596944: @ 0x08596944
 	.incbin "build/assets/lz77_raw/08596944.bin.lz"
-	.globl gLz77Asset_08596E44
-gLz77Asset_08596E44: @ 0x08596E44
-	.incbin "build/assets/lz77_raw/08596E44.bin.lz"
+	.globl sShadow_Gfx
+sShadow_Gfx: @ 0x08596E44
+	.incbin "build/graphics/roulette/shadow_rom_exact.4bpp.lz"
 	.byte 0x00
-	.globl gLz77Asset_08596EDC
-gLz77Asset_08596EDC: @ 0x08596EDC
-	.incbin "build/assets/lz77_raw/08596EDC.bin.lz"
+	.globl sCursor_Gfx
+sCursor_Gfx: @ 0x08596EDC
+	.incbin "build/graphics/roulette/cursor_rom_exact.4bpp.lz"
 	@ pret/pokeemerald-jp direct xref for 0x08596F38: roulette.s: LoadOrFreeMiscSpritePalettesAndSheets
 	.globl gRouletteData_08596F38
 gRouletteData_08596F38: @ 0x08596F38
@@ -555,12 +555,12 @@ gRouletteData_08597304: @ 0x08597304
 	@ ANALYSIS: SOURCE_RANGE addr=0x08597318 size=0x4
 	.2byte 0x500, 0x9 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0859731C size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_0859634C
+	.4byte sBallCounter_Gfx
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08597320 parent=gRouletteData_08597304 sheetSize=0x140 tag=0xA
 	@ ANALYSIS: SOURCE_RANGE addr=0x08597320 size=0x4
 	.2byte 0x140, 0xA @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x08597324 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_08596EDC
+	.4byte sCursor_Gfx
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08597328 parent=gRouletteData_08597304 offset=0x24 sheetSize=0x200 tag=0xB
 	@ ANALYSIS: SOURCE_RANGE addr=0x08597328 size=0x4
 	.2byte 0x200, 0xB @ size, tag

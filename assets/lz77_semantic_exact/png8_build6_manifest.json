@@ -1396,6 +1396,46 @@
       "width": 64,
       "height": 112,
       "semantic_role": "sprite_gfx"
+    },
+    "build/graphics/roulette/ball_rom_exact.4bpp.lz": {
+      "key": "08596204",
+      "source_kind": "png",
+      "source": "graphics/roulette/ball.png",
+      "width": 16,
+      "height": 128,
+      "semantic_role": "sprite_gfx"
+    },
+    "build/graphics/roulette/ball_counter_rom_exact.4bpp.lz": {
+      "key": "0859634C",
+      "source_kind": "png",
+      "source": "graphics/roulette/ball_counter.png",
+      "width": 16,
+      "height": 40,
+      "semantic_role": "sprite_gfx"
+    },
+    "build/graphics/roulette/grid_icons_rom_exact.4bpp.lz": {
+      "key": "085967A0",
+      "source_kind": "png",
+      "source": "graphics/roulette/grid_icons.png",
+      "width": 16,
+      "height": 64,
+      "semantic_role": "sprite_gfx"
+    },
+    "build/graphics/roulette/shadow_rom_exact.4bpp.lz": {
+      "key": "08596E44",
+      "source_kind": "png",
+      "source": "graphics/roulette/shadow.png",
+      "width": 32,
+      "height": 24,
+      "semantic_role": "sprite_gfx"
+    },
+    "build/graphics/roulette/cursor_rom_exact.4bpp.lz": {
+      "key": "08596EDC",
+      "source_kind": "png",
+      "source": "graphics/roulette/cursor.png",
+      "width": 32,
+      "height": 32,
+      "semantic_role": "sprite_gfx"
     }
   }
 }

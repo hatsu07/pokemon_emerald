@@ -45,7 +45,7 @@ list(APPEND GRAPHICS_RELATIVE_OUTPUTS
     "build/graphics/battle_anims/unused/water_gfx.4bpp"
     "build/graphics/battle_anims/unused/water.tilemap.inc")
 
-# BEGIN SEMANTIC211 EXACT LZ77 CONFIG
+# BEGIN SEMANTIC216 EXACT LZ77 CONFIG
 set(LZ77_SEMANTIC_EXACT_MANIFEST
     "${CMAKE_SOURCE_DIR}/assets/lz77_semantic_exact/png8_build6_manifest.json")
 set(LZ77_SEMANTIC_EXACT_OUTPUTS
@@ -260,6 +260,11 @@ set(LZ77_SEMANTIC_EXACT_OUTPUTS
     "build/graphics/pokemon_jump/star_rom_exact.4bpp.lz"
     "build/graphics/link/321start_static_rom_exact.4bpp.lz"
     "build/graphics/link/321start_rom_exact.4bpp.lz"
+    "build/graphics/roulette/ball_rom_exact.4bpp.lz"
+    "build/graphics/roulette/ball_counter_rom_exact.4bpp.lz"
+    "build/graphics/roulette/grid_icons_rom_exact.4bpp.lz"
+    "build/graphics/roulette/shadow_rom_exact.4bpp.lz"
+    "build/graphics/roulette/cursor_rom_exact.4bpp.lz"
 )
 set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/berry_crush/crusher_base.png"
@@ -461,6 +466,11 @@ set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/pokemon_jump/star.png"
     "${CMAKE_SOURCE_DIR}/graphics/link/321start_static.png"
     "${CMAKE_SOURCE_DIR}/graphics/link/321start.png"
+    "${CMAKE_SOURCE_DIR}/graphics/roulette/ball.png"
+    "${CMAKE_SOURCE_DIR}/graphics/roulette/ball_counter.png"
+    "${CMAKE_SOURCE_DIR}/graphics/roulette/grid_icons.png"
+    "${CMAKE_SOURCE_DIR}/graphics/roulette/shadow.png"
+    "${CMAKE_SOURCE_DIR}/graphics/roulette/cursor.png"
 )
 set(LZ77_SEMANTIC_BUILD_INPUTS
     "build/graphics/dodrio_berry_picking/bg.4bpp.lz"
