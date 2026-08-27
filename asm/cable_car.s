@@ -1539,8 +1539,8 @@ _0815091C: .4byte 0x3E0F5C29
 _08150920: .4byte 0x3D89374C
 	thumb_func_end SpriteCB_CableCar
 
-	thumb_func_start sub_08150924
-sub_08150924: @ 0x08150924
+	thumb_func_start SpriteCB_Player
+SpriteCB_Player: @ 0x08150924
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, _08150990
@@ -1671,7 +1671,7 @@ _08150A3C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08150924
+	thumb_func_end SpriteCB_Player
 
 	thumb_func_start SpriteCB_HikerGoingUp
 SpriteCB_HikerGoingUp: @ 0x08150A44
