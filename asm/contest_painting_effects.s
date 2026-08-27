@@ -2672,7 +2672,7 @@ _08126240:
 	b _08126252
 _0812624A:
 	bl SetPresetPalette_BlackAndWhite
-	bl sub_081264E4
+	bl QuantizePalette_BlackAndWhite
 _08126252:
 	pop {r0}
 	bx r0
@@ -3008,8 +3008,8 @@ _081264DC: .4byte 0x03005EB0
 _081264E0: .4byte 0x03005EA8
 	thumb_func_end QuantizePalette_Standard
 
-	thumb_func_start sub_081264E4
-sub_081264E4: @ 0x081264E4
+	thumb_func_start QuantizePalette_BlackAndWhite
+QuantizePalette_BlackAndWhite: @ 0x081264E4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3101,7 +3101,7 @@ _08126588:
 	.align 2, 0
 _08126594: .4byte 0x03005EB0
 _08126598: .4byte 0x03005EA8
-	thumb_func_end sub_081264E4
+	thumb_func_end QuantizePalette_BlackAndWhite
 
 	thumb_func_start QuantizePalette_GrayscaleSmall
 QuantizePalette_GrayscaleSmall: @ 0x0812659C
@@ -3250,7 +3250,7 @@ _081266B8: .4byte 0x03005EC4
 _081266BC:
 	adds r0, r4, #0
 	str r2, [sp]
-	bl sub_08126924
+	bl QuantizePixel_Grayscale
 	ldrh r1, [r6]
 	adds r0, r0, r1
 	strh r0, [r4]
@@ -3605,8 +3605,8 @@ _0812691E:
 	.align 2, 0
 	thumb_func_end QuantizePixel_GrayscaleSmall
 
-	thumb_func_start sub_08126924
-sub_08126924: @ 0x08126924
+	thumb_func_start QuantizePixel_Grayscale
+QuantizePixel_Grayscale: @ 0x08126924
 	push {lr}
 	ldrh r1, [r0]
 	movs r3, #0x1f
@@ -3628,4 +3628,4 @@ sub_08126924: @ 0x08126924
 	lsrs r0, r0, #0x10
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08126924
+	thumb_func_end QuantizePixel_Grayscale
