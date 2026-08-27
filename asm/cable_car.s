@@ -2617,7 +2617,7 @@ _081511D8:
 	ldrb r0, [r0, #0x1d]
 	cmp r0, #0x10
 	bls _081511E4
-	bl sub_08151364
+	bl DrawNextGroundSegmentGoingDown
 _081511E4:
 	pop {r4, r5}
 	pop {r0}
@@ -2810,8 +2810,8 @@ _0815135C: .4byte 0x0203A87C
 _08151360: .4byte 0x0203A87D
 	thumb_func_end DrawNextGroundSegmentGoingUp
 
-	thumb_func_start sub_08151364
-sub_08151364: @ 0x08151364
+	thumb_func_start DrawNextGroundSegmentGoingDown
+DrawNextGroundSegmentGoingDown: @ 0x08151364
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2966,5 +2966,4 @@ _08151494: .4byte 0x0203A878
 _08151498: .4byte 0x0203A881
 _0815149C: .4byte 0x0203A87F
 _081514A0: .4byte 0x0203A880
-	thumb_func_end sub_08151364
-
+	thumb_func_end DrawNextGroundSegmentGoingDown

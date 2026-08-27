@@ -17,7 +17,7 @@ extern struct MathUtilWorkBytes * volatile sMathUtilWork;
 #define W(i) sMathUtilWork->bytes[(i)]
 void BufferNextGroundSegment(void);
 void DrawNextGroundSegmentGoingUp(void);
-void sub_08151364(void);
+void DrawNextGroundSegmentGoingDown(void);
 
 void MathUtil_SetupMode(u8 mode)
 {
@@ -38,7 +38,7 @@ void MathUtil_SetupMode(u8 mode)
         W(0x1A) = 0x14;
         W(0x18) = 4;
         BufferNextGroundSegment();
-        sub_08151364();
+        DrawNextGroundSegmentGoingDown();
         break;
     }
     W(0x1C) = 0;
