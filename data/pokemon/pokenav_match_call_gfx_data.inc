@@ -157,9 +157,9 @@ gLz77Asset_085F4998: @ 0x085F4998
 gLz77Asset_085F49E0: @ 0x085F49E0
 	.incbin "build/assets/lz77_raw/085F49E0.bin.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_085F4A3C
-gLz77Asset_085F4A3C: @ 0x085F4A3C
-	.incbin "build/assets/lz77_raw/085F4A3C.bin.lz"
+	.globl gPokenavCityMap_Petalburg_0
+gPokenavCityMap_Petalburg_0: @ 0x085F4A3C
+	.incbin "build/graphics/pokenav/region_map/city_maps/petalburg_0_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00
 	.globl gLz77Asset_085F4A98
 gLz77Asset_085F4A98: @ 0x085F4A98
@@ -240,7 +240,7 @@ gPokenavUnk4Data_085F4D3C: @ 0x085F4D3C
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D74 size=0x4
 	.2byte 7, 0 @ lookup key0, lookup key1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D78 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F4A3C
+	.4byte gPokenavCityMap_Petalburg_0
 	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D7C parent=gPokenavUnk4Data_085F4D3C offset=0x40 key0=8 key1=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D7C size=0x4
 	.2byte 8, 0 @ lookup key0, lookup key1

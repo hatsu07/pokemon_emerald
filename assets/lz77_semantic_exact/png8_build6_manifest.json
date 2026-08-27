@@ -1200,6 +1200,12 @@
       "width": 64,
       "height": 64,
       "semantic_role": "sprite_gfx"
+    },
+    "build/graphics/pokenav/region_map/city_maps/petalburg_0_rom_exact.tilemap.lz": {
+      "key": "085F4A3C",
+      "source_kind": "u16_le_text",
+      "source": "graphics/pokenav/region_map/city_maps/petalburg_0.tilemap.u16",
+      "semantic_role": "city_map_tilemap"
     }
   }
 }
