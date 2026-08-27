@@ -53,6 +53,7 @@ Braveなど通常のブラウザでHTMLファイルを開いてください。
 - `Attribute Export` 欄には、対象タイルセットの `gMetatileAttributes_*`
   ラベルへ貼り戻せる `.2byte` 置換本文が表示されます。
 - 青枠は波乗り可能な behavior、赤枠は走行禁止系の behavior の目印です。
+- 値の詳しい意味は `docs/metatile_values.md` を参照してください。
 
 現在の制限:
 
