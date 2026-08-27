@@ -515,6 +515,147 @@ list(SORT GRAPHICS_RELATIVE_OUTPUTS)
 
 set(GRAPHICS_OUTPUTS)
 
+macro(add_graphics_python_command TOOL_NAME)
+    cmake_parse_arguments(GRAPHICS_COMMAND
+        ""
+        ""
+        "ARGS;DEPENDS;BYPRODUCTS"
+        ${ARGN})
+
+    if(GRAPHICS_COMMAND_BYPRODUCTS)
+        add_custom_command(
+            OUTPUT "${OUTPUT_ABS}"
+            BYPRODUCTS ${GRAPHICS_COMMAND_BYPRODUCTS}
+            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
+            COMMAND "${Python3_EXECUTABLE}"
+                "${CMAKE_SOURCE_DIR}/tools/${TOOL_NAME}"
+                ${GRAPHICS_COMMAND_ARGS}
+            DEPENDS
+                ${GRAPHICS_COMMAND_DEPENDS}
+                "${CMAKE_SOURCE_DIR}/tools/${TOOL_NAME}"
+            VERBATIM)
+    else()
+        add_custom_command(
+            OUTPUT "${OUTPUT_ABS}"
+            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
+            COMMAND "${Python3_EXECUTABLE}"
+                "${CMAKE_SOURCE_DIR}/tools/${TOOL_NAME}"
+                ${GRAPHICS_COMMAND_ARGS}
+            DEPENDS
+                ${GRAPHICS_COMMAND_DEPENDS}
+                "${CMAKE_SOURCE_DIR}/tools/${TOOL_NAME}"
+            VERBATIM)
+    endif()
+endmacro()
+
+macro(add_png_to_4bpp_rule INPUT_PNG)
+    cmake_parse_arguments(PNG4BPP "NO_PAD" "" "" ${ARGN})
+    set(PNG4BPP_ARGS --gbagfx "${GBAGFX}")
+    if(PNG4BPP_NO_PAD)
+        list(APPEND PNG4BPP_ARGS --no-pad)
+    endif()
+
+    add_graphics_python_command(png_to_4bpp.py
+        ARGS
+            ${PNG4BPP_ARGS}
+            "${INPUT_PNG}"
+            "${OUTPUT_ABS}"
+        DEPENDS
+            "${INPUT_PNG}"
+            "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
+            "${GBAGFX}")
+endmacro()
+
+macro(add_png_to_4bpp_raw_rule INPUT_PNG)
+    cmake_parse_arguments(PNG4BPP_RAW "" "NUM_TILES" "" ${ARGN})
+    set(PNG4BPP_RAW_ARGS --gbagfx "${GBAGFX}")
+    if(DEFINED PNG4BPP_RAW_NUM_TILES)
+        list(APPEND PNG4BPP_RAW_ARGS --num-tiles "${PNG4BPP_RAW_NUM_TILES}")
+    endif()
+
+    add_graphics_python_command(png_to_4bpp_raw.py
+        ARGS
+            ${PNG4BPP_RAW_ARGS}
+            "${INPUT_PNG}"
+            "${OUTPUT_ABS}"
+        DEPENDS
+            "${INPUT_PNG}"
+            "${GBAGFX}")
+endmacro()
+
+macro(add_png_to_gba_indexed_rule INPUT_PNG FORMAT_NAME)
+    add_graphics_python_command(png_to_gba_indexed.py
+        ARGS
+            --format "${FORMAT_NAME}"
+            "${INPUT_PNG}"
+            "${OUTPUT_ABS}"
+        DEPENDS
+            "${INPUT_PNG}")
+endmacro()
+
+macro(add_png_to_palette_rule INPUT_PNG)
+    cmake_parse_arguments(PNG_PALETTE
+        "LZ;NO_GBA_GRAPHICS_DEP"
+        "COLORS"
+        ""
+        ${ARGN})
+
+    set(PNG_PALETTE_ARGS)
+    if(DEFINED PNG_PALETTE_COLORS)
+        list(APPEND PNG_PALETTE_ARGS --colors "${PNG_PALETTE_COLORS}")
+    endif()
+    list(APPEND PNG_PALETTE_ARGS "${INPUT_PNG}" "${OUTPUT_ABS}")
+    if(PNG_PALETTE_LZ)
+        list(APPEND PNG_PALETTE_ARGS --lz)
+    endif()
+
+    set(PNG_PALETTE_DEPENDS "${INPUT_PNG}")
+    if(NOT PNG_PALETTE_NO_GBA_GRAPHICS_DEP)
+        list(APPEND PNG_PALETTE_DEPENDS
+            "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py")
+    endif()
+
+    add_graphics_python_command(png_to_palette.py
+        ARGS ${PNG_PALETTE_ARGS}
+        DEPENDS ${PNG_PALETTE_DEPENDS})
+endmacro()
+
+macro(add_gbagfx_rule INPUT_ASSET)
+    add_custom_command(
+        OUTPUT "${OUTPUT_ABS}"
+        COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
+        COMMAND "${GBAGFX}" "${INPUT_ASSET}" "${OUTPUT_ABS}"
+        DEPENDS "${INPUT_ASSET}" "${GBAGFX}"
+        VERBATIM)
+endmacro()
+
+macro(add_lz77_exact_rule MODE_NAME MANIFEST_PATH STEM_NAME INPUT_ASSET)
+    add_graphics_python_command(lz77_exact.py
+        ARGS
+            "${MODE_NAME}"
+            --manifest "${MANIFEST_PATH}"
+            --stem "${STEM_NAME}"
+            "${INPUT_ASSET}"
+            "${OUTPUT_ABS}"
+        DEPENDS
+            "${INPUT_ASSET}"
+            "${MANIFEST_PATH}")
+endmacro()
+
+macro(add_keyed_exact_rule TOOL_NAME MODE_NAME MANIFEST_PATH KEY_NAME INPUT_ASSET)
+    add_graphics_python_command("${TOOL_NAME}"
+        ARGS
+            "${MODE_NAME}"
+            --manifest "${MANIFEST_PATH}"
+            --key "${KEY_NAME}"
+            "${INPUT_ASSET}"
+            "${OUTPUT_ABS}"
+        DEPENDS
+            "${INPUT_ASSET}"
+            "${MANIFEST_PATH}"
+            "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py")
+endmacro()
+
 # BEGIN REMAINING B16 EXACT OUTPUT LIST
 set(REMAINING_B16_EXACT_OUTPUTS
     "build/graphics/battle_anims/unused/spinning_ball_2_palette.gbapal.lz"
@@ -1640,46 +1781,22 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "build/graphics/roulette_jp_remaining/window.4bpp.lz")
         set(ROULETTE_JP_INPUT "${CMAKE_SOURCE_DIR}/graphics/roulette/window.png")
         set(ROULETTE_JP_PLAN "${CMAKE_SOURCE_DIR}/graphics/roulette/jp_remaining_exact_plans.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/roulette_jp_remaining_exact.py"
-                gfx --manifest "${ROULETTE_JP_PLAN}" --key "menu_gfx"
-                "${ROULETTE_JP_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS "${ROULETTE_JP_INPUT}" "${ROULETTE_JP_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/roulette_jp_remaining_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(roulette_jp_remaining_exact.py
+            gfx "${ROULETTE_JP_PLAN}" menu_gfx "${ROULETTE_JP_INPUT}")
 
     elseif("${RELATIVE_OUTPUT}" STREQUAL
             "build/graphics/roulette_jp_remaining/grid.bin.lz")
         set(ROULETTE_JP_INPUT "${CMAKE_SOURCE_DIR}/graphics/roulette/grid.tilemap.u16")
         set(ROULETTE_JP_PLAN "${CMAKE_SOURCE_DIR}/graphics/roulette/jp_remaining_exact_plans.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/roulette_jp_remaining_exact.py"
-                u16 --manifest "${ROULETTE_JP_PLAN}" --key "grid_tilemap"
-                "${ROULETTE_JP_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS "${ROULETTE_JP_INPUT}" "${ROULETTE_JP_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/roulette_jp_remaining_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(roulette_jp_remaining_exact.py
+            u16 "${ROULETTE_JP_PLAN}" grid_tilemap "${ROULETTE_JP_INPUT}")
 
     elseif("${RELATIVE_OUTPUT}" STREQUAL
             "build/graphics/roulette_jp_remaining/wheel.bin.lz")
         set(ROULETTE_JP_INPUT "${CMAKE_SOURCE_DIR}/graphics/roulette/wheel.tilemap.u16")
         set(ROULETTE_JP_PLAN "${CMAKE_SOURCE_DIR}/graphics/roulette/jp_remaining_exact_plans.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/roulette_jp_remaining_exact.py"
-                u16 --manifest "${ROULETTE_JP_PLAN}" --key "wheel_tilemap"
-                "${ROULETTE_JP_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS "${ROULETTE_JP_INPUT}" "${ROULETTE_JP_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/roulette_jp_remaining_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(roulette_jp_remaining_exact.py
+            u16 "${ROULETTE_JP_PLAN}" wheel_tilemap "${ROULETTE_JP_INPUT}")
     # END ROULETTE JP REMAINING EXACT PIPELINE
 
     # BEGIN TRADE WIRELESS EXACT PIPELINE
@@ -1687,31 +1804,17 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "build/graphics/trade_jp_wireless/crossing_highlight_wireless.bin.lz")
         set(TRADE_WIRELESS_INPUT "${CMAKE_SOURCE_DIR}/graphics/trade/crossing_highlight_wireless.tilemap.u16")
         set(TRADE_WIRELESS_PLAN "${CMAKE_SOURCE_DIR}/graphics/trade/jp_wireless_exact_plans.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/trade_wireless_exact.py"
-                u16 --manifest "${TRADE_WIRELESS_PLAN}" --key "wireless_closeup_map"
-                "${TRADE_WIRELESS_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS "${TRADE_WIRELESS_INPUT}" "${TRADE_WIRELESS_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/trade_wireless_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(trade_wireless_exact.py
+            u16 "${TRADE_WIRELESS_PLAN}" wireless_closeup_map
+            "${TRADE_WIRELESS_INPUT}")
 
     elseif("${RELATIVE_OUTPUT}" STREQUAL
             "build/graphics/trade_jp_wireless/wireless_signal.4bpp.lz")
         set(TRADE_WIRELESS_INPUT "${CMAKE_SOURCE_DIR}/graphics/trade/wireless_signal.png")
         set(TRADE_WIRELESS_PLAN "${CMAKE_SOURCE_DIR}/graphics/trade/jp_wireless_exact_plans.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/trade_wireless_exact.py"
-                gfx --manifest "${TRADE_WIRELESS_PLAN}" --key "wireless_signal_gfx"
-                "${TRADE_WIRELESS_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS "${TRADE_WIRELESS_INPUT}" "${TRADE_WIRELESS_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/trade_wireless_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(trade_wireless_exact.py
+            gfx "${TRADE_WIRELESS_PLAN}" wireless_signal_gfx
+            "${TRADE_WIRELESS_INPUT}")
     # END TRADE WIRELESS EXACT PIPELINE
 
     # BEGIN POKEBLOCK REMAINING EXACT PIPELINE
@@ -1719,46 +1822,25 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "build/graphics/pokeblock_jp_remaining/menu.4bpp.lz")
         set(POKEBLOCK_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/pokeblock/menu.png")
         set(POKEBLOCK_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/pokeblock/jp_remaining_exact_plans.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/pokeblock_remaining_exact.py"
-                gfx --manifest "${POKEBLOCK_REMAINING_PLAN}" --key "menu_gfx"
-                "${POKEBLOCK_REMAINING_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS "${POKEBLOCK_REMAINING_INPUT}" "${POKEBLOCK_REMAINING_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/pokeblock_remaining_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(pokeblock_remaining_exact.py
+            gfx "${POKEBLOCK_REMAINING_PLAN}" menu_gfx
+            "${POKEBLOCK_REMAINING_INPUT}")
 
     elseif("${RELATIVE_OUTPUT}" STREQUAL
             "build/graphics/pokeblock_jp_remaining/menu.bin.lz")
         set(POKEBLOCK_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/pokeblock/menu.tilemap.u16")
         set(POKEBLOCK_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/pokeblock/jp_remaining_exact_plans.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/pokeblock_remaining_exact.py"
-                u16 --manifest "${POKEBLOCK_REMAINING_PLAN}" --key "menu_tilemap"
-                "${POKEBLOCK_REMAINING_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS "${POKEBLOCK_REMAINING_INPUT}" "${POKEBLOCK_REMAINING_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/pokeblock_remaining_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(pokeblock_remaining_exact.py
+            u16 "${POKEBLOCK_REMAINING_PLAN}" menu_tilemap
+            "${POKEBLOCK_REMAINING_INPUT}")
 
     elseif("${RELATIVE_OUTPUT}" STREQUAL
             "build/graphics/pokeblock_jp_remaining/feeding_bg.bin.lz")
         set(POKEBLOCK_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/pokeblock/feeding_bg.tilemap.u16")
         set(POKEBLOCK_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/pokeblock/jp_remaining_exact_plans.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/pokeblock_remaining_exact.py"
-                u16 --manifest "${POKEBLOCK_REMAINING_PLAN}" --key "feeding_bg_tilemap"
-                "${POKEBLOCK_REMAINING_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS "${POKEBLOCK_REMAINING_INPUT}" "${POKEBLOCK_REMAINING_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/pokeblock_remaining_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(pokeblock_remaining_exact.py
+            u16 "${POKEBLOCK_REMAINING_PLAN}" feeding_bg_tilemap
+            "${POKEBLOCK_REMAINING_INPUT}")
     # END POKEBLOCK REMAINING EXACT PIPELINE
 
     # BEGIN SHOP MENU PALETTE EXACT PIPELINE
@@ -1789,134 +1871,57 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "build/graphics/final_remaining/birch_speech_shadow.4bpp.lz")
         set(FINAL_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/birch_speech/shadow.png")
         set(FINAL_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/final_remaining_exact_plans.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/final_remaining_graphics_exact.py"
-                gfx4 --manifest "${FINAL_REMAINING_PLAN}"
-                --key "birch_speech_shadow"
-                "${FINAL_REMAINING_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${FINAL_REMAINING_INPUT}"
-                "${FINAL_REMAINING_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/final_remaining_graphics_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(final_remaining_graphics_exact.py
+            gfx4 "${FINAL_REMAINING_PLAN}" birch_speech_shadow
+            "${FINAL_REMAINING_INPUT}")
 
     elseif("${RELATIVE_OUTPUT}" STREQUAL
             "build/graphics/final_remaining/pokedex_cry_meter.4bpp.lz")
         set(FINAL_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/pokedex/cry_meter.png")
         set(FINAL_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/final_remaining_exact_plans.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/final_remaining_graphics_exact.py"
-                gfx4 --manifest "${FINAL_REMAINING_PLAN}"
-                --key "cry_meter"
-                "${FINAL_REMAINING_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${FINAL_REMAINING_INPUT}"
-                "${FINAL_REMAINING_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/final_remaining_graphics_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(final_remaining_graphics_exact.py
+            gfx4 "${FINAL_REMAINING_PLAN}" cry_meter
+            "${FINAL_REMAINING_INPUT}")
 
     elseif("${RELATIVE_OUTPUT}" STREQUAL
             "build/graphics/final_remaining/cable_car_trees.bin.lz")
         set(FINAL_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/cable_car/trees.tilemap.u16")
         set(FINAL_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/final_remaining_exact_plans.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/final_remaining_graphics_exact.py"
-                u16 --manifest "${FINAL_REMAINING_PLAN}"
-                --key "cable_car_trees"
-                "${FINAL_REMAINING_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${FINAL_REMAINING_INPUT}"
-                "${FINAL_REMAINING_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/final_remaining_graphics_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(final_remaining_graphics_exact.py
+            u16 "${FINAL_REMAINING_PLAN}" cable_car_trees
+            "${FINAL_REMAINING_INPUT}")
 
     elseif("${RELATIVE_OUTPUT}" STREQUAL
             "build/graphics/final_remaining/hall_of_fame.4bpp.lz")
         set(FINAL_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/misc/japanese_hof.png")
         set(FINAL_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/final_remaining_exact_plans.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/final_remaining_graphics_exact.py"
-                gfx4 --manifest "${FINAL_REMAINING_PLAN}"
-                --key "hall_of_fame"
-                "${FINAL_REMAINING_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${FINAL_REMAINING_INPUT}"
-                "${FINAL_REMAINING_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/final_remaining_graphics_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(final_remaining_graphics_exact.py
+            gfx4 "${FINAL_REMAINING_PLAN}" hall_of_fame
+            "${FINAL_REMAINING_INPUT}")
 
     elseif("${RELATIVE_OUTPUT}" STREQUAL
             "build/graphics/final_remaining/credits_end.4bpp.lz")
         set(FINAL_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/credits/the_end_copyright.png")
         set(FINAL_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/final_remaining_exact_plans.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/final_remaining_graphics_exact.py"
-                gfx4 --manifest "${FINAL_REMAINING_PLAN}"
-                --key "credits_end"
-                "${FINAL_REMAINING_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${FINAL_REMAINING_INPUT}"
-                "${FINAL_REMAINING_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/final_remaining_graphics_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(final_remaining_graphics_exact.py
+            gfx4 "${FINAL_REMAINING_PLAN}" credits_end
+            "${FINAL_REMAINING_INPUT}")
 
     elseif("${RELATIVE_OUTPUT}" STREQUAL
             "build/graphics/final_remaining/pokenav_icon.4bpp.lz")
         set(FINAL_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/pokenav/match_call/nav_icon.png")
         set(FINAL_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/final_remaining_exact_plans.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/final_remaining_graphics_exact.py"
-                gfx4 --manifest "${FINAL_REMAINING_PLAN}"
-                --key "pokenav_icon"
-                "${FINAL_REMAINING_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${FINAL_REMAINING_INPUT}"
-                "${FINAL_REMAINING_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/final_remaining_graphics_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(final_remaining_graphics_exact.py
+            gfx4 "${FINAL_REMAINING_PLAN}" pokenav_icon
+            "${FINAL_REMAINING_INPUT}")
 
     elseif("${RELATIVE_OUTPUT}" STREQUAL
             "build/graphics/final_remaining/berry_blender_center.bin.lz")
         set(FINAL_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/berry_blender/center.png")
         set(FINAL_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/final_remaining_exact_plans.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/final_remaining_graphics_exact.py"
-                gfx8 --manifest "${FINAL_REMAINING_PLAN}"
-                --key "berry_blender_center"
-                "${FINAL_REMAINING_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${FINAL_REMAINING_INPUT}"
-                "${FINAL_REMAINING_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/final_remaining_graphics_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(final_remaining_graphics_exact.py
+            gfx8 "${FINAL_REMAINING_PLAN}" berry_blender_center
+            "${FINAL_REMAINING_INPUT}")
 
     # END FINAL REMAINING GRAPHICS EXACT PIPELINE
 
@@ -1983,21 +1988,9 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_1/${RAY_SCENE1_STEM}.png")
         set(RAY_SCENE1_PLAN
             "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_1/rayquaza_scene1_lz77_plan.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene1_exact_assets.py"
-                repack-gfx
-                --manifest "${RAY_SCENE1_PLAN}"
-                --key "${RAY_SCENE1_STEM}"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${RAY_SCENE1_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene1_exact_assets.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(rayquaza_scene1_exact_assets.py
+            repack-gfx "${RAY_SCENE1_PLAN}" "${RAY_SCENE1_STEM}"
+            "${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/rayquaza_scene/scene_1/(.+)[.]gbapal[.]lz$")
@@ -2006,21 +1999,9 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_1/${RAY_SCENE1_STEM}.png")
         set(RAY_SCENE1_PLAN
             "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_1/rayquaza_scene1_lz77_plan.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene1_exact_assets.py"
-                repack-pal
-                --manifest "${RAY_SCENE1_PLAN}"
-                --key "${RAY_SCENE1_STEM}_pal"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${RAY_SCENE1_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene1_exact_assets.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(rayquaza_scene1_exact_assets.py
+            repack-pal "${RAY_SCENE1_PLAN}" "${RAY_SCENE1_STEM}_pal"
+            "${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/rayquaza_scene/scene_1/(clouds[123])[.]bin[.]lz$")
@@ -2029,21 +2010,9 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_1/${RAY_SCENE1_STEM}.tilemap.inc")
         set(RAY_SCENE1_PLAN
             "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_1/rayquaza_scene1_lz77_plan.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene1_exact_assets.py"
-                repack-tilemap
-                --manifest "${RAY_SCENE1_PLAN}"
-                --key "${RAY_SCENE1_STEM}_tilemap"
-                "${INPUT_TILEMAP}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_TILEMAP}"
-                "${RAY_SCENE1_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene1_exact_assets.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(rayquaza_scene1_exact_assets.py
+            repack-tilemap "${RAY_SCENE1_PLAN}"
+            "${RAY_SCENE1_STEM}_tilemap" "${INPUT_TILEMAP}")
     # END RAYQUAZA SCENE 1 EXACT PIPELINE
 
     # BEGIN RAYQUAZA SCENE 2 EXACT PIPELINE
@@ -2052,64 +2021,36 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
         set(RAY_SCENE2_STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_2/${RAY_SCENE2_STEM}.png")
         set(RAY_SCENE2_PLAN "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_2/rayquaza_scene2_lz77_plan.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene2_exact_assets.py"
-                4bpp --manifest "${RAY_SCENE2_PLAN}" --key "${RAY_SCENE2_STEM}"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS "${INPUT_PNG}" "${RAY_SCENE2_PLAN}"
-                    "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene2_exact_assets.py"
-                    "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(rayquaza_scene2_exact_assets.py
+            4bpp "${RAY_SCENE2_PLAN}" "${RAY_SCENE2_STEM}"
+            "${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/rayquaza_scene/scene_2/(rayquaza)[.]8bpp[.]lz$")
         set(RAY_SCENE2_STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_2/${RAY_SCENE2_STEM}.png")
         set(RAY_SCENE2_PLAN "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_2/rayquaza_scene2_lz77_plan.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene2_exact_assets.py"
-                8bpp --manifest "${RAY_SCENE2_PLAN}" --key "${RAY_SCENE2_STEM}"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS "${INPUT_PNG}" "${RAY_SCENE2_PLAN}"
-                    "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene2_exact_assets.py"
-                    "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(rayquaza_scene2_exact_assets.py
+            8bpp "${RAY_SCENE2_PLAN}" "${RAY_SCENE2_STEM}"
+            "${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/rayquaza_scene/scene_2/(smoke|rayquaza)[.]gbapal[.]lz$")
         set(RAY_SCENE2_STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_2/${RAY_SCENE2_STEM}.png")
         set(RAY_SCENE2_PLAN "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_2/rayquaza_scene2_lz77_plan.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene2_exact_assets.py"
-                pal --manifest "${RAY_SCENE2_PLAN}" --key "${RAY_SCENE2_STEM}_pal"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS "${INPUT_PNG}" "${RAY_SCENE2_PLAN}"
-                    "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene2_exact_assets.py"
-                    "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(rayquaza_scene2_exact_assets.py
+            pal "${RAY_SCENE2_PLAN}" "${RAY_SCENE2_STEM}_pal"
+            "${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/rayquaza_scene/scene_2/(rayquaza|bg)[.]bin[.]lz$")
         set(RAY_SCENE2_STEM "${CMAKE_MATCH_1}")
         set(INPUT_TILEMAP "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_2/${RAY_SCENE2_STEM}.tilemap.inc")
         set(RAY_SCENE2_PLAN "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_2/rayquaza_scene2_lz77_plan.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene2_exact_assets.py"
-                tilemap --manifest "${RAY_SCENE2_PLAN}" --key "${RAY_SCENE2_STEM}_tilemap"
-                "${INPUT_TILEMAP}" "${OUTPUT_ABS}"
-            DEPENDS "${INPUT_TILEMAP}" "${RAY_SCENE2_PLAN}"
-                    "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene2_exact_assets.py"
-                    "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(rayquaza_scene2_exact_assets.py
+            tilemap "${RAY_SCENE2_PLAN}" "${RAY_SCENE2_STEM}_tilemap"
+            "${INPUT_TILEMAP}")
     # END RAYQUAZA SCENE 2 EXACT PIPELINE
 
     # BEGIN RAYQUAZA SCENE 3 EXACT PIPELINE
@@ -2120,21 +2061,9 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_3/${RAY_SCENE3_STEM}.png")
         set(RAY_SCENE3_PLAN
             "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_3/rayquaza_scene3_lz77_plan.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene3_exact_assets.py"
-                4bpp
-                --manifest "${RAY_SCENE3_PLAN}"
-                --key "${RAY_SCENE3_STEM}"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${RAY_SCENE3_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene3_exact_assets.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(rayquaza_scene3_exact_assets.py
+            4bpp "${RAY_SCENE3_PLAN}" "${RAY_SCENE3_STEM}"
+            "${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/rayquaza_scene/scene_3/bg[.]gbapal[.]lz$")
@@ -2143,21 +2072,8 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
         set(RAY_SCENE3_PLAN
             "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_3/rayquaza_scene3_lz77_plan.json")
         # Editable RGB palette PNG; pngpal restores exact BGR555 before exact LZ77 repack.
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene3_exact_assets.py"
-                pngpal
-                --manifest "${RAY_SCENE3_PLAN}"
-                --key "bg_pal"
-                "${INPUT_PAL}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PAL}"
-                "${RAY_SCENE3_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene3_exact_assets.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(rayquaza_scene3_exact_assets.py
+            pngpal "${RAY_SCENE3_PLAN}" bg_pal "${INPUT_PAL}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/rayquaza_scene/scene_3/(bg|light)[.]bin[.]lz$")
@@ -2166,21 +2082,9 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_3/${RAY_SCENE3_STEM}.tilemap.inc")
         set(RAY_SCENE3_PLAN
             "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_3/rayquaza_scene3_lz77_plan.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene3_exact_assets.py"
-                u16
-                --manifest "${RAY_SCENE3_PLAN}"
-                --key "${RAY_SCENE3_STEM}_tilemap"
-                "${INPUT_TILEMAP}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_TILEMAP}"
-                "${RAY_SCENE3_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene3_exact_assets.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(rayquaza_scene3_exact_assets.py
+            u16 "${RAY_SCENE3_PLAN}" "${RAY_SCENE3_STEM}_tilemap"
+            "${INPUT_TILEMAP}")
     # END RAYQUAZA SCENE 3 EXACT PIPELINE
 
     # BEGIN RAYQUAZA SCENE 4 EXACT PIPELINE
@@ -2191,21 +2095,9 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_4/${RAY_SCENE4_STEM}.png")
         set(RAY_SCENE4_PLAN
             "${CMAKE_SOURCE_DIR}/graphics/rayquaza_scene/scene_4/rayquaza_scene4_lz77_plan.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene4_exact_assets.py"
-                4bpp
-                --manifest "${RAY_SCENE4_PLAN}"
-                --key "${RAY_SCENE4_STEM}"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${RAY_SCENE4_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/rayquaza_scene4_exact_assets.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_keyed_exact_rule(rayquaza_scene4_exact_assets.py
+            4bpp "${RAY_SCENE4_PLAN}" "${RAY_SCENE4_STEM}"
+            "${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/rayquaza_scene/scene_4/bg[.]gbapal[.]lz$")
@@ -4470,20 +4362,9 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "${CMAKE_SOURCE_DIR}/graphics/battle_anims/backgrounds/sandstorm_brew.png")
         set(BATTLE_ANIM_SANDSTORM_PLAN
             "${CMAKE_SOURCE_DIR}/graphics/battle_anims/backgrounds/lz77_exact_plans.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-                repack-png
-                --manifest "${BATTLE_ANIM_SANDSTORM_PLAN}"
-                --stem "sandstorm_gfx"
-                "${BATTLE_ANIM_SANDSTORM_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${BATTLE_ANIM_SANDSTORM_INPUT}"
-                "${BATTLE_ANIM_SANDSTORM_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_lz77_exact_rule(
+            repack-png "${BATTLE_ANIM_SANDSTORM_PLAN}"
+            sandstorm_gfx "${BATTLE_ANIM_SANDSTORM_INPUT}")
 
     elseif("${RELATIVE_OUTPUT}" STREQUAL
             "build/graphics/battle_anims/backgrounds/sandstorm_brew.bin.lz")
@@ -4491,20 +4372,9 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "${CMAKE_SOURCE_DIR}/graphics/battle_anims/backgrounds/sandstorm_brew.tilemap.u16")
         set(BATTLE_ANIM_SANDSTORM_PLAN
             "${CMAKE_SOURCE_DIR}/graphics/battle_anims/backgrounds/lz77_exact_plans.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-                repack-u16
-                --manifest "${BATTLE_ANIM_SANDSTORM_PLAN}"
-                --stem "sandstorm_tilemap"
-                "${BATTLE_ANIM_SANDSTORM_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${BATTLE_ANIM_SANDSTORM_INPUT}"
-                "${BATTLE_ANIM_SANDSTORM_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_lz77_exact_rule(
+            repack-u16 "${BATTLE_ANIM_SANDSTORM_PLAN}"
+            sandstorm_tilemap "${BATTLE_ANIM_SANDSTORM_INPUT}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/battle_anims/backgrounds/(water)[.]4bpp[.]lz$")
@@ -4512,20 +4382,9 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "${CMAKE_SOURCE_DIR}/graphics/battle_anims/backgrounds/water.png")
         set(BATTLE_ANIM_BG_PLAN
             "${CMAKE_SOURCE_DIR}/graphics/battle_anims/backgrounds/lz77_exact_plans.json")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-                repack-png
-                --manifest "${BATTLE_ANIM_BG_PLAN}"
-                --stem "surf_gfx"
-                "${BATTLE_ANIM_BG_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${BATTLE_ANIM_BG_INPUT}"
-                "${BATTLE_ANIM_BG_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_lz77_exact_rule(
+            repack-png "${BATTLE_ANIM_BG_PLAN}"
+            surf_gfx "${BATTLE_ANIM_BG_INPUT}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/battle_anims/backgrounds/(water)[.]gbapal[.]lz$")
@@ -4567,20 +4426,9 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             set(BATTLE_ANIM_BG_KEY "water_player_tilemap")
         endif()
 
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-                repack-u16
-                --manifest "${BATTLE_ANIM_BG_PLAN}"
-                --stem "${BATTLE_ANIM_BG_KEY}"
-                "${BATTLE_ANIM_BG_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${BATTLE_ANIM_BG_INPUT}"
-                "${BATTLE_ANIM_BG_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_lz77_exact_rule(
+            repack-u16 "${BATTLE_ANIM_BG_PLAN}"
+            "${BATTLE_ANIM_BG_KEY}" "${BATTLE_ANIM_BG_INPUT}")
     # END BATTLE ANIM BACKGROUND EXACT ASSET PIPELINE
 
     # BEGIN DODRIO BERRY PICKING EXACT ASSET PIPELINE
@@ -4598,20 +4446,9 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             set(DODRIO_BERRY_KEY "${DODRIO_BERRY_ASSET}_gfx")
         endif()
 
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-                repack-png
-                --manifest "${DODRIO_BERRY_PLAN}"
-                --stem "${DODRIO_BERRY_KEY}"
-                "${DODRIO_BERRY_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${DODRIO_BERRY_INPUT}"
-                "${DODRIO_BERRY_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_lz77_exact_rule(
+            repack-png "${DODRIO_BERRY_PLAN}"
+            "${DODRIO_BERRY_KEY}" "${DODRIO_BERRY_INPUT}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/dodrio_berry_picking/(bg|tree_border_right|tree_border_left)[.]bin[.]lz$")
@@ -4622,20 +4459,9 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "${CMAKE_SOURCE_DIR}/graphics/dodrio_berry_picking/lz77_exact_plans.json")
         set(DODRIO_BERRY_KEY "${DODRIO_BERRY_TILEMAP}_tilemap")
 
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-                repack-u16
-                --manifest "${DODRIO_BERRY_PLAN}"
-                --stem "${DODRIO_BERRY_KEY}"
-                "${DODRIO_BERRY_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${DODRIO_BERRY_INPUT}"
-                "${DODRIO_BERRY_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        add_lz77_exact_rule(
+            repack-u16 "${DODRIO_BERRY_PLAN}"
+            "${DODRIO_BERRY_KEY}" "${DODRIO_BERRY_INPUT}")
     # END DODRIO BERRY PICKING EXACT ASSET PIPELINE
 
     # BEGIN POKEMON JUMP EXACT ASSET PIPELINE
@@ -5910,31 +5736,12 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
     elseif("${RELATIVE_OUTPUT}" STREQUAL
             "build/graphics/unused/cherry.4bpp")
         set(INPUT_PNG "${CMAKE_SOURCE_DIR}/graphics/unused/cherry.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_gba_indexed.py"
-                --format 4bpp-tiled
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_gba_indexed.py"
-            VERBATIM)
+        add_png_to_gba_indexed_rule("${INPUT_PNG}" 4bpp-tiled)
 
     elseif("${RELATIVE_OUTPUT}" STREQUAL
             "build/graphics/unused/cherry.gbapal")
         set(INPUT_PNG "${CMAKE_SOURCE_DIR}/graphics/unused/cherry_palette.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_palette.py"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_palette.py"
-            VERBATIM)
+        add_png_to_palette_rule("${INPUT_PNG}" NO_GBA_GRAPHICS_DEP)
     # END POKEMON 0789-0790 EDITABLE PIPELINE
 
     # END TRADE EDITABLE RAW ASSET PIPELINE
@@ -5943,43 +5750,20 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "^build/graphics/analyzed/(.+)\\.4bpp$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG "${CMAKE_SOURCE_DIR}/graphics/analyzed/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/png_to_gba_indexed.py"
-                --format 4bpp-tiled "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS "${INPUT_PNG}" "${CMAKE_SOURCE_DIR}/tools/png_to_gba_indexed.py"
-            VERBATIM)
+        add_png_to_gba_indexed_rule("${INPUT_PNG}" 4bpp-tiled)
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/analyzed/(.+)\\.4bpp\\.lz$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG "${CMAKE_SOURCE_DIR}/graphics/analyzed/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                --gbagfx "${GBAGFX}" --no-pad "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS "${INPUT_PNG}" "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                    "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py" "${GBAGFX}"
-            VERBATIM)
+        add_png_to_4bpp_rule("${INPUT_PNG}" NO_PAD)
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/pokemon/spinda/spots/(.+)\\.1bpp$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/pokemon/spinda/spots/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_gba_indexed.py"
-                --format spinda-1bpp
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_gba_indexed.py"
-            VERBATIM)
+        add_png_to_gba_indexed_rule("${INPUT_PNG}" spinda-1bpp)
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/(pokemon/egg/(hatch|shard)|interface/blank|battle_interface/unused_status_summary|trade/early_tiles)\\.4bpp$")
@@ -5988,121 +5772,49 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             STEM_PATH "${RELATIVE_OUTPUT}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/${STEM_PATH}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_gba_indexed.py"
-                --format 4bpp-tiled
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_gba_indexed.py"
-            VERBATIM)
+        add_png_to_gba_indexed_rule("${INPUT_PNG}" 4bpp-tiled)
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/fonts/(.+)\\.(hwjpnfont|latfont)$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/fonts/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${GBAGFX}" "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS "${INPUT_PNG}" "${GBAGFX}"
-            VERBATIM)
+        add_gbagfx_rule("${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/fonts/(.+)\\.4bpp$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/fonts/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp_raw.py"
-                --gbagfx "${GBAGFX}"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp_raw.py"
-                "${GBAGFX}"
-            VERBATIM)
+        add_png_to_4bpp_raw_rule("${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/link/(.+)\\.4bpp\\.lz$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/link/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                --gbagfx "${GBAGFX}"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-                "${GBAGFX}"
-            VERBATIM)
+        add_png_to_4bpp_rule("${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/evolution/(.+)\\.4bpp\\.lz$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/evolution/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                --gbagfx "${GBAGFX}"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-                "${GBAGFX}"
-            VERBATIM)
+        add_png_to_4bpp_rule("${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/evolution/(.+)\\.gbapal$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/evolution/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_palette.py"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_palette.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-            VERBATIM)
+        add_png_to_palette_rule("${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/intro_credits/(.+)\\.4bpp\\.lz$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/intro_credits/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                --gbagfx "${GBAGFX}"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-                "${GBAGFX}"
-            VERBATIM)
+        add_png_to_4bpp_rule("${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/intro_credits/(.+)\\.bin\\.lz$")
@@ -6130,35 +5842,14 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/intro_credits/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_palette.py"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_palette.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-            VERBATIM)
+        add_png_to_palette_rule("${INPUT_PNG}")
 
     # BEGIN CONTEST SLIDER HEART RAW 4BPP
     elseif("${RELATIVE_OUTPUT}" STREQUAL
             "build/graphics/contest/slider_heart.4bpp")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/contest/slider_heart.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp_raw.py"
-                --gbagfx "${GBAGFX}"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp_raw.py"
-                "${GBAGFX}"
-            VERBATIM)
+        add_png_to_4bpp_raw_rule("${INPUT_PNG}")
     # END CONTEST SLIDER HEART RAW 4BPP
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
@@ -6166,93 +5857,42 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/link/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp_raw.py"
-                --gbagfx "${GBAGFX}"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp_raw.py"
-                "${GBAGFX}"
-            VERBATIM)
+        add_png_to_4bpp_raw_rule("${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/link/(.+)\\.gbapal$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/link/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${GBAGFX}" "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS "${INPUT_PNG}" "${GBAGFX}"
-            VERBATIM)
+        add_gbagfx_rule("${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/link/(.+)\\.bin\\.lz$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_BIN
             "${CMAKE_SOURCE_DIR}/graphics/link/${STEM}.bin")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${GBAGFX}" "${INPUT_BIN}" "${OUTPUT_ABS}"
-            DEPENDS "${INPUT_BIN}" "${GBAGFX}"
-            VERBATIM)
+        add_gbagfx_rule("${INPUT_BIN}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/battle_interface/(.+)\\.4bpp\\.lz$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/battle_interface/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                --gbagfx "${GBAGFX}"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-                "${GBAGFX}"
-            VERBATIM)
+        add_png_to_4bpp_rule("${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/battle_interface/(.+)\\.gbapal$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/battle_interface/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${GBAGFX}"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${GBAGFX}"
-            VERBATIM)
+        add_gbagfx_rule("${INPUT_PNG}")
 
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/door_anims/(.+)\\.4bpp$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG "${CMAKE_SOURCE_DIR}/graphics/door_anims/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_gba_indexed.py"
-                --format 4bpp-tiled
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_gba_indexed.py"
-            VERBATIM)
+        add_png_to_gba_indexed_rule("${INPUT_PNG}" 4bpp-tiled)
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/picture_frame/(.+)\\.4bpp\\.rl$")
@@ -6324,17 +5964,7 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
         set(POKEMON_SEMANTIC_DIR "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/pokemon/${POKEMON_SEMANTIC_DIR}/footprint.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_gba_indexed.py"
-                --format spinda-1bpp
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_gba_indexed.py"
-            VERBATIM)
+        add_png_to_gba_indexed_rule("${INPUT_PNG}" spinda-1bpp)
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/pokemon/(.+)/still_front[.]4bpp[.]lz$")
@@ -6365,257 +5995,98 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/pokemon/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                --gbagfx "${GBAGFX}"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-                "${GBAGFX}"
-            VERBATIM)
+        add_png_to_4bpp_rule("${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/pokemon/(.+)\\.4bpp$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/pokemon/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp_raw.py"
-                --gbagfx "${GBAGFX}"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp_raw.py"
-                "${GBAGFX}"
-            VERBATIM)
+        add_png_to_4bpp_raw_rule("${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/pokemon/(.+)\\.gbapal\\.lz$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/pokemon/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_palette.py"
-                "${INPUT_PNG}" "${OUTPUT_ABS}" --lz
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_palette.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-            VERBATIM)
+        add_png_to_palette_rule("${INPUT_PNG}" LZ)
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/pokemon/(.+)\\.gbapal$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/pokemon/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_palette.py"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_palette.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-            VERBATIM)
+        add_png_to_palette_rule("${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/save_failed_screen/(.+)\\.4bpp\\.lz$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/save_failed_screen/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                --gbagfx "${GBAGFX}"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-                "${GBAGFX}"
-            VERBATIM)
+        add_png_to_4bpp_rule("${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/pokeblock_feed/(.+)\\.4bpp\\.lz$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/pokeblock_feed/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                --gbagfx "${GBAGFX}"
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-                "${GBAGFX}"
-            VERBATIM)
+        add_png_to_4bpp_rule("${INPUT_PNG}")
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/pokeblock_feed/(.+)\\.gbapal\\.lz$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/pokeblock_feed/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_palette.py"
-                "${INPUT_PNG}" "${OUTPUT_ABS}" --lz
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_palette.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-            VERBATIM)
+        add_png_to_palette_rule("${INPUT_PNG}" LZ)
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/battle_dome/(.+)\\.4bpp\\.lz$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/battle_dome/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                --gbagfx "${GBAGFX}"
-                --no-pad
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-                "${GBAGFX}"
-            VERBATIM)
+        add_png_to_4bpp_rule("${INPUT_PNG}" NO_PAD)
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/battle_dome/(.+)\\.gbapal\\.lz$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/battle_dome/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_palette.py"
-                "${INPUT_PNG}" "${OUTPUT_ABS}" --lz
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_palette.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-            VERBATIM)
+        add_png_to_palette_rule("${INPUT_PNG}" LZ)
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/unknown/(.+)\\.4bpp\\.lz$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/unknown/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                --gbagfx "${GBAGFX}"
-                --no-pad
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-                "${GBAGFX}"
-            VERBATIM)
+        add_png_to_4bpp_rule("${INPUT_PNG}" NO_PAD)
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/unknown/(.+)\\.gbapal\\.lz$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/unknown/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_palette.py"
-                "${INPUT_PNG}" "${OUTPUT_ABS}" --lz
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_palette.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-            VERBATIM)
+        add_png_to_palette_rule("${INPUT_PNG}" LZ)
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/balls/(.+)\\.4bpp\\.lz$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/balls/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                --gbagfx "${GBAGFX}"
-                --no-pad
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-                "${GBAGFX}"
-            VERBATIM)
+        add_png_to_4bpp_rule("${INPUT_PNG}" NO_PAD)
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/balls/(.+)\\.gbapal\\.lz$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/balls/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_palette.py"
-                "${INPUT_PNG}" "${OUTPUT_ABS}" --lz
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_palette.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-            VERBATIM)
+        add_png_to_palette_rule("${INPUT_PNG}" LZ)
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/fonts/(.+)\\.4bpp\\.lz$")
         set(STEM "${CMAKE_MATCH_1}")
         set(INPUT_PNG
             "${CMAKE_SOURCE_DIR}/graphics/fonts/${STEM}.png")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                --gbagfx "${GBAGFX}"
-                --no-pad
-                "${INPUT_PNG}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${INPUT_PNG}"
-                "${CMAKE_SOURCE_DIR}/tools/png_to_4bpp.py"
-                "${CMAKE_SOURCE_DIR}/tools/gba_graphics.py"
-                "${GBAGFX}"
-            VERBATIM)
+        add_png_to_4bpp_rule("${INPUT_PNG}" NO_PAD)
 
     else()
         message(FATAL_ERROR
@@ -6628,4 +6099,3 @@ endmacro()
 foreach(GRAPHICS_RELATIVE_OUTPUT IN LISTS GRAPHICS_RELATIVE_OUTPUTS)
     add_graphics_rule("${GRAPHICS_RELATIVE_OUTPUT}")
 endforeach()
-
