@@ -53,8 +53,8 @@ _08158ACC: .4byte 0x020380BE
 _08158AD0: .4byte 0x08158AD5
 	thumb_func_end SoundTask_FireBlast
 
-	thumb_func_start sub_08158AD4
-sub_08158AD4: @ 0x08158AD4
+	thumb_func_start SoundTask_FireBlast_Step1
+SoundTask_FireBlast_Step1: @ 0x08158AD4
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -109,7 +109,7 @@ _08158B3A:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08158AD4
+	thumb_func_end SoundTask_FireBlast_Step1
 
 	thumb_func_start SoundTask_FireBlast_Step2
 SoundTask_FireBlast_Step2: @ 0x08158B40
@@ -684,8 +684,8 @@ _08158FA6:
 	.align 2, 0
 	thumb_func_end sub_08158F30
 
-	thumb_func_start sub_08158FB4
-sub_08158FB4: @ 0x08158FB4
+	thumb_func_start SoundTask_WaitForCry
+SoundTask_WaitForCry: @ 0x08158FB4
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -717,7 +717,7 @@ _08158FEC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08158FB4
+	thumb_func_end SoundTask_WaitForCry
 
 	thumb_func_start SoundTask_PlayCryWithEcho
 SoundTask_PlayCryWithEcho: @ 0x08158FF4

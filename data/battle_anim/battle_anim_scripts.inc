@@ -4473,7 +4473,7 @@ Move_ROAR:
 	ba_clearmonbg ANIM_ATTACKER
 	ba_blendoff
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08158FB4, 5
+	ba_createvisualtask SoundTask_WaitForCry, 5
 	ba_waitforvisualfinish
 	ba_end
 BattleAnimScript_0827E457: @ 0x0827E457
@@ -4493,7 +4493,7 @@ Move_GROWL:
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 1, 1, 0, 9, 1
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 3, 1, 0, 9, 1
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08158FB4, 5
+	ba_createvisualtask SoundTask_WaitForCry, 5
 	ba_waitforvisualfinish
 	ba_end
 Move_SNORE:
@@ -7860,7 +7860,7 @@ BattleAnimScript_08283681: @ 0x08283681
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 1, 1, 0, 6, 1
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 3, 1, 0, 6, 1
 	ba_createvisualtask sub_08116AF4, 2, 1, 0, 6, 1
-	ba_createvisualtask sub_08158FB4, 5
+	ba_createvisualtask SoundTask_WaitForCry, 5
 	ba_return
 Move_SAND_TOMB:
 	ba_loadspritegfx 0x275A
