@@ -243,23 +243,23 @@ _08125018:
 	bl ApplyImageEffect_BlackOutline
 	ldr r0, _08125028
 	ldrb r0, [r0]
-	bl sub_0812538C
+	bl ApplyImageEffect_CoolColors
 	b _0812509C
 	.align 2, 0
 _08125028: .4byte 0x03005EB8
 _0812502C:
 	bl ApplyImageEffect_BlackOutline
-	bl sub_08125618
-	bl sub_08125430
+	bl ApplyImageEffect_Invert
+	bl ApplyImageEffect_BlackOrWhite
 _08125038:
-	bl sub_08125618
+	bl ApplyImageEffect_Invert
 	b _0812509C
 _0812503E:
 	bl ApplyImageEffect_BlackOutline
 	bl ApplyImageEffect_BlurRight
 	bl ApplyImageEffect_BlurRight
 	bl ApplyImageEffect_BlurDown
-	bl sub_08125430
+	bl ApplyImageEffect_BlackOrWhite
 	b _0812509C
 _08125054:
 	bl ApplyImageEffect_Shimmer
@@ -282,7 +282,7 @@ _08125078:
 	bl ApplyImageEffect_BlackOutline
 	bl ApplyImageEffect_BlurRight
 	bl ApplyImageEffect_BlurDown
-	bl sub_08125430
+	bl ApplyImageEffect_BlackOrWhite
 	bl ApplyImageEffect_Blur
 	bl ApplyImageEffect_Blur
 	movs r0, #2
@@ -684,8 +684,8 @@ _08125384: .4byte 0x03005EA0
 _08125388: .4byte 0x03005EA8
 	thumb_func_end ApplyImageEffect_Blur
 
-	thumb_func_start sub_0812538C
-sub_0812538C: @ 0x0812538C
+	thumb_func_start ApplyImageEffect_CoolColors
+ApplyImageEffect_CoolColors: @ 0x0812538C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -766,10 +766,10 @@ _08125420: .4byte 0x03005EB0
 _08125424: .4byte 0x03005EB4
 _08125428: .4byte 0x03005EBC
 _0812542C: .4byte 0x03005EA0
-	thumb_func_end sub_0812538C
+	thumb_func_end ApplyImageEffect_CoolColors
 
-	thumb_func_start sub_08125430
-sub_08125430: @ 0x08125430
+	thumb_func_start ApplyImageEffect_BlackOrWhite
+ApplyImageEffect_BlackOrWhite: @ 0x08125430
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -844,7 +844,7 @@ _081254B8: .4byte 0x03005EB0
 _081254BC: .4byte 0x03005EB4
 _081254C0: .4byte 0x03005EBC
 _081254C4: .4byte 0x03005EA0
-	thumb_func_end sub_08125430
+	thumb_func_end ApplyImageEffect_BlackOrWhite
 
 	thumb_func_start ApplyImageEffect_BlackOutline
 ApplyImageEffect_BlackOutline: @ 0x081254C8
@@ -1013,8 +1013,8 @@ _08125610: .4byte 0x03005EA0
 _08125614: .4byte 0x03005EB0
 	thumb_func_end ApplyImageEffect_BlackOutline
 
-	thumb_func_start sub_08125618
-sub_08125618: @ 0x08125618
+	thumb_func_start ApplyImageEffect_Invert
+ApplyImageEffect_Invert: @ 0x08125618
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1089,7 +1089,7 @@ _081256A0: .4byte 0x03005EB0
 _081256A4: .4byte 0x03005EB4
 _081256A8: .4byte 0x03005EBC
 _081256AC: .4byte 0x03005EA0
-	thumb_func_end sub_08125618
+	thumb_func_end ApplyImageEffect_Invert
 
 	thumb_func_start ApplyImageEffect_Shimmer
 ApplyImageEffect_Shimmer: @ 0x081256B0
