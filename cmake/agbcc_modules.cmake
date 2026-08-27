@@ -295,3 +295,9 @@ add_agbcc_module(FLDEFF_ESCALATOR fldeff_escalator
         "IsEscalatorMoving=52")
 add_agbcc_module(FLDEFF_SOFTBOILED fldeff_softboiled)
 # END MATCHING AGBCC SEMANTIC BATCH372
+
+# BEGIN MATCHING AGBCC BLIT HYBRID BATCH382
+add_agbcc_module(BLIT_WRAPPER blit_wrapper)
+add_agbcc_module(BLIT_FILL4 blit_fill4)
+add_agbcc_module(BLIT_FILL8 blit_fill8)
+# END MATCHING AGBCC BLIT HYBRID BATCH382

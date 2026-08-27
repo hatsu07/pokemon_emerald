@@ -1,0 +1,316 @@
+# Linker script replacements for exact matching C modules.
+# Included from the top-level CMakeLists.txt and intentionally uses its scope.
+
+macro(replace_linker_text_placement OLD_MODULE NEW_PLACEMENT CONTEXT)
+    set(LINKER_OLD_PLACEMENT "${ASM_BUILD_DIR}/${OLD_MODULE}.o(.text);")
+    string(FIND
+        "${LINKER_SCRIPT_CONTENT}"
+        "${LINKER_OLD_PLACEMENT}"
+        LINKER_OLD_PLACEMENT_POS)
+    if(LINKER_OLD_PLACEMENT_POS EQUAL -1)
+        message(FATAL_ERROR
+            "${CONTEXT} placement missing: ${LINKER_OLD_PLACEMENT}")
+    endif()
+    string(REPLACE
+        "${LINKER_OLD_PLACEMENT}"
+        "${NEW_PLACEMENT}"
+        LINKER_SCRIPT_CONTENT
+        "${LINKER_SCRIPT_CONTENT}")
+endmacro()
+
+macro(replace_linker_text_module OLD_MODULE NEW_MODULE CONTEXT)
+    replace_linker_text_placement(
+        "${OLD_MODULE}"
+        "${C_BUILD_DIR}/${NEW_MODULE}.o(.text);"
+        "${CONTEXT}")
+endmacro()
+
+macro(add_linker_absolute_bindings CONTEXT BINDINGS)
+    string(REPLACE "\r\n" "\n" LINKER_BINDINGS_NORMALIZED "${BINDINGS}")
+    string(REPLACE "\n" ";" LINKER_BINDING_LINES "${LINKER_BINDINGS_NORMALIZED}")
+    foreach(LINKER_BINDING_LINE IN LISTS LINKER_BINDING_LINES)
+        if(NOT LINKER_BINDING_LINE STREQUAL "")
+            string(FIND
+                "${LINKER_SCRIPT_CONTENT}"
+                "${LINKER_BINDING_LINE}"
+                LINKER_BINDING_POS)
+            if(NOT LINKER_BINDING_POS EQUAL -1)
+                message(FATAL_ERROR
+                    "${CONTEXT} binding already exists unexpectedly: ${LINKER_BINDING_LINE}")
+            endif()
+        endif()
+    endforeach()
+
+    string(FIND "${LINKER_SCRIPT_CONTENT}" "SECTIONS" LINKER_SECTIONS_POS)
+    if(LINKER_SECTIONS_POS EQUAL -1)
+        message(FATAL_ERROR
+            "SECTIONS marker missing before ${CONTEXT} binding insertion")
+    endif()
+
+    string(REPLACE
+        "SECTIONS"
+        "${BINDINGS}SECTIONS"
+        LINKER_SCRIPT_CONTENT
+        "${LINKER_SCRIPT_CONTENT}")
+endmacro()
+
+macro(add_linker_absolute_bindings_if_missing CONTEXT REQUIRED_BINDING BINDINGS)
+    string(FIND
+        "${LINKER_SCRIPT_CONTENT}"
+        "${REQUIRED_BINDING}"
+        LINKER_REQUIRED_BINDING_POS)
+    if(LINKER_REQUIRED_BINDING_POS EQUAL -1)
+        add_linker_absolute_bindings("${CONTEXT}" "${BINDINGS}")
+    endif()
+endmacro()
+
+# BEGIN MATCHING AGBCC ITEM QUANTITY LINKER LAYOUT BATCH285
+set(ITEM_QUANTITY_LD_PREFIX
+    "${ASM_BUILD_DIR}/item.o(.text);")
+set(ITEM_QUANTITY_LD_LAYOUT
+    "${ASM_BUILD_DIR}/item.o(.text);
+        ${ITEM_QUANTITY_C_OBJECT}(.text);
+        ${ASM_BUILD_DIR}/item_suffix.o(.text);")
+
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ITEM_QUANTITY_LD_PREFIX}"
+    ITEM_QUANTITY_LD_PREFIX_POS)
+if(ITEM_QUANTITY_LD_PREFIX_POS EQUAL -1)
+    message(FATAL_ERROR
+        "item.o(.text) anchor missing from generated linker script content")
+endif()
+
+string(REPLACE
+    "${ITEM_QUANTITY_LD_PREFIX}"
+    "${ITEM_QUANTITY_LD_LAYOUT}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC ITEM QUANTITY LINKER LAYOUT BATCH285
+
+set(MATCHING_C_LINKER_TEXT_REPLACEMENTS
+    random random
+    trig trig
+    play_time play_time
+    heal_location heal_location
+    bard_music bard_music
+    dynamic_placeholder_text_util dynamic_placeholder_text_util
+    coins coins
+    time_events time_events
+    landmark landmark
+    clear_save_data_screen clear_save_data_screen
+    item_icon item_icon
+    hof_pc hof_pc
+    clock clock
+    fldeff_teleport fldeff_teleport
+    gym_leader_rematch gym_leader_rematch
+    fldeff_sweetscent fldeff_sweetscent
+    option_menu option_menu
+    coord_event_weather coord_event_weather
+    money money
+    berry_powder berry_powder
+    task task
+    decoration_inventory decoration_inventory
+    mail_data mail_data
+    alloc alloc
+    field_door field_door
+    event_data event_data
+    util util
+    pokemon_icon pokemon_icon
+    roamer roamer
+    load_save load_save
+    rotating_gate rotating_gate
+    item_menu_icons item_menu_icons
+    text_window text_window
+    gpu_regs gpu_regs
+    berry_fix_program_gfx berry_fix_program_gfx
+    reset_save_heap reset_save_heap
+    post_battle_event_funcs post_battle_event_funcs
+    field_message_box field_message_box
+    fldeff_strength fldeff_strength
+    safari_zone safari_zone
+    unk_pokedex_area_screen_helper pokedex_area_region_map
+    save_location save_location
+    birch_pc birch_pc
+    poison poison
+    smokescreen smokescreen
+    union_room_player_avatar union_room_player_avatar
+    mevent_news mevent_news
+    math_util math_util
+    fldeff_escalator fldeff_escalator
+    fldeff_softboiled fldeff_softboiled)
+
+list(LENGTH MATCHING_C_LINKER_TEXT_REPLACEMENTS MATCHING_C_LINKER_TEXT_LEN)
+math(EXPR MATCHING_C_LINKER_TEXT_LAST "${MATCHING_C_LINKER_TEXT_LEN} - 1")
+foreach(MATCHING_C_LINKER_TEXT_INDEX RANGE 0 ${MATCHING_C_LINKER_TEXT_LAST} 2)
+    math(EXPR MATCHING_C_LINKER_TEXT_NEXT "${MATCHING_C_LINKER_TEXT_INDEX} + 1")
+    list(GET
+        MATCHING_C_LINKER_TEXT_REPLACEMENTS
+        ${MATCHING_C_LINKER_TEXT_INDEX}
+        OLD_MODULE)
+    list(GET
+        MATCHING_C_LINKER_TEXT_REPLACEMENTS
+        ${MATCHING_C_LINKER_TEXT_NEXT}
+        NEW_MODULE)
+    replace_linker_text_module(
+        "${OLD_MODULE}"
+        "${NEW_MODULE}"
+        "matching C ${OLD_MODULE}")
+endforeach()
+
+add_linker_absolute_bindings("task" [=[
+gTasks = 0x03005B60;
+]=])
+
+add_linker_absolute_bindings("decoration inventory" [=[
+gDecorationInventories = 0x0203B90C;
+;gSaveBlock1Ptr = 0x03005AEC;
+]=])
+
+add_linker_absolute_bindings("alloc" [=[
+sHeapStart = 0x03000004;
+;sHeapSize = 0x03000008;
+]=])
+
+add_linker_absolute_bindings("event data" [=[
+sSpecialFlags = 0x0203729C;
+]=])
+
+add_linker_absolute_bindings("util" [=[
+sInvisibleSpriteTemplate = 0x082FAD34;
+sSpriteDimensions = 0x082FAD4C;
+sCrc16Table = 0x082FAD64;
+gSprites = 0x020205AC;
+gPlttBufferUnfaded = 0x020373B4;
+gPlttBufferFaded = 0x020377B4;
+]=])
+
+add_linker_absolute_bindings("roamer" [=[
+gEnemyParty = 0x020243E8;
+sLocationHistory = 0x0203B94C;
+sRoamerLocation = 0x0203B952;
+]=])
+
+add_linker_absolute_bindings("load save" [=[
+gSaveblock1 = 0x020256A4;
+gPlayerPartyCount = 0x0202418D;
+gPlayerParty = 0x02024190;
+gObjectEvents = 0x02036FF0;
+gLoadedSaveData = 0x020318FC;
+gLastEncryptionKey = 0x02031E24;
+]=])
+
+add_linker_absolute_bindings("rotating gate" [=[
+sRotatingGate_GateSpriteIds = 0x02039D04;
+sRotatingGate_PuzzleConfig = 0x02039D10;
+sRotatingGate_PuzzleCount = 0x02039D14;
+gSpriteCoordOffsetX = 0x02021B38;
+gSpriteCoordOffsetY = 0x02021B3A;
+]=])
+
+add_linker_absolute_bindings("item menu icons" [=[
+gBagMenu = 0x0203CB20;
+gDecompressionBuffer = 0x0201C000;
+]=])
+
+add_linker_absolute_bindings("Bulk358" [=[
+sGpuRegBuffer = 0x03000818;
+sGpuRegWaitingList = 0x03000878;
+sGpuRegBufferLocked = 0x030008D8;
+sShouldSyncRegIE = 0x030008D9;
+sRegIE = 0x030008DA;
+gSaveFileStatus = 0x03005F50;
+gHasHallOfFameRecords = 0x0203B9B0;
+]=])
+
+add_linker_absolute_bindings("Batch360" [=[
+sFieldMessageBoxMode = 0x0203725C;
+gTextFlags = 0x030030B4;
+gStringVar4 = 0x02021C7C;
+gFieldCallback2 = 0x03005B10;
+gPostMenuFieldCallback = 0x0203CBB8;
+gFieldEffectArguments = 0x020388A8;
+gStringVar1 = 0x02021C40;
+EventScript_08256797 = 0x08256797;
+gNumSafariBalls = 0x02039D18;
+sSafariZoneStepCounter = 0x02039D1A;
+sSafariZoneCaughtMons = 0x02039D1C;
+sSafariZonePkblkUses = 0x02039D1D;
+sPokeblockFeeders = 0x02039D20;
+gBattleResults = 0x03005A70;
+gBattleOutcome = 0x02023FDE;
+gFieldCallback = 0x03005B0C;
+gStringVar2 = 0x02021C54;
+gPokeblockNames = 0x08592078;
+]=])
+
+add_linker_absolute_bindings("Batch363V5" [=[
+sPokedexAreaMapBgNum = 0x0203CBF4;
+sPokedexAreaMapPaletteBuffer = 0x02037494;
+sSaveLocationPokeCenterList = 0x085DFC74;
+sSaveLocationReloadLocList = 0x085DFCC2;
+sEmptyMapList = 0x085DFCC6;
+gBirchDexRatingText_LessThan10 = 0x08262E5F;
+gBirchDexRatingText_LessThan20 = 0x08262E81;
+gBirchDexRatingText_LessThan30 = 0x08262EA6;
+gBirchDexRatingText_LessThan40 = 0x08262ECF;
+gBirchDexRatingText_LessThan50 = 0x08262EF5;
+gBirchDexRatingText_LessThan60 = 0x08262F18;
+gBirchDexRatingText_LessThan70 = 0x08262F3F;
+gBirchDexRatingText_LessThan80 = 0x08262F61;
+gBirchDexRatingText_LessThan90 = 0x08262F8A;
+gBirchDexRatingText_LessThan100 = 0x08262FAD;
+gBirchDexRatingText_LessThan110 = 0x08262FE1;
+gBirchDexRatingText_LessThan120 = 0x0826300C;
+gBirchDexRatingText_LessThan130 = 0x08263032;
+gBirchDexRatingText_LessThan140 = 0x08263050;
+gBirchDexRatingText_LessThan150 = 0x08263072;
+gBirchDexRatingText_LessThan160 = 0x08263095;
+gBirchDexRatingText_LessThan170 = 0x082630C7;
+gBirchDexRatingText_LessThan180 = 0x082630F0;
+gBirchDexRatingText_LessThan190 = 0x0826310C;
+gBirchDexRatingText_LessThan200 = 0x0826312D;
+gBirchDexRatingText_DexCompleted = 0x0826314F;
+gBattleAnimArgs = 0x020380BE;
+gBattleAnimAttacker = 0x020380D6;
+gBattleAnimTarget = 0x020380D7;
+]=])
+
+add_linker_absolute_bindings("Batch366" [=[
+gPlayerAvatar = 0x02037230;
+sUnionRoomObjGfxIds = 0x082C2B7C;
+sUnionRoomPlayerCoords = 0x082C2B90;
+sUnionRoomGroupOffsets = 0x082C2BB0;
+gEventObjects = 0x02036FF0;
+sUnionRoomAssertFile = 0x082C2BDC;
+sUnionRoomAssertExpr = 0x082C2BF0;
+sUnionRoomLocalIds = 0x082C2BC4;
+sMEventNewsAssertFile = 0x082C5050;
+sMEventNewsAssertExpr = 0x082C5060;
+]=])
+
+add_linker_absolute_bindings_if_missing(
+    "Batch369"
+    "sMathUtilWork = 0x0203A878;"
+    [=[
+sMathUtilWork = 0x0203A878;
+]=])
+
+add_linker_absolute_bindings("Batch372" [=[
+sEscalatorAnim_TaskId = 0x02039C2C;
+gPartyMenu = 0x0203CB94;
+gText_PkmnHPRestoredByVar2 = 0x085C9E8F;
+]=])
+
+# BEGIN MATCHING AGBCC BLIT HYBRID BATCH382
+string(CONCAT BLIT_NEW_PLACEMENT
+    "${C_BUILD_DIR}/blit_wrapper.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/blit_rect4.o(.text);\n"
+    "        ${C_BUILD_DIR}/blit_fill4.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/blit_rect4_to8.o(.text);\n"
+    "        ${C_BUILD_DIR}/blit_fill8.o(.text);")
+replace_linker_text_placement(
+    blit
+    "${BLIT_NEW_PLACEMENT}"
+    "Batch382 blit")
+# END MATCHING AGBCC BLIT HYBRID BATCH382
