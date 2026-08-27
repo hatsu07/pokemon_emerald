@@ -161,9 +161,9 @@ gLz77Asset_085F49E0: @ 0x085F49E0
 gPokenavCityMap_Petalburg_0: @ 0x085F4A3C
 	.incbin "build/graphics/pokenav/region_map/city_maps/petalburg_0_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_085F4A98
-gLz77Asset_085F4A98: @ 0x085F4A98
-	.incbin "build/assets/lz77_raw/085F4A98.bin.lz"
+	.globl gRegionMapCityZoomText_Gfx
+gRegionMapCityZoomText_Gfx: @ 0x085F4A98
+	.incbin "build/graphics/pokenav/region_map/city_zoom_text_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085F4CFC: pokenav_match_call_gfx.s: sub_081CBE48
 	.globl gPokenavUnk4Data_085F4CFC
@@ -183,7 +183,10 @@ gPokenavUnk4Data_085F4D1C: @ 0x085F4D1C
 	@ analyzed canonical ROM range 0x085F4D1C-0x085F4D23
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
-	.byte 0x98, 0x4A, 0x5F, 0x08, 0x00, 0x08, 0x06, 0x00
+	@ CompressedSpriteSheet: city zoom text gfx, size 0x800, tag 6
+	.4byte gRegionMapCityZoomText_Gfx
+	.2byte 0x0800
+	.2byte 6
 	@ Resolved pointer table; original ROM range 0x5F4D24..0x5F4D33.
 	.4byte gPokenavUnk4Data_085F4228
 	.4byte TYPE_WATER
