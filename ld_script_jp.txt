@@ -33,7 +33,7 @@ SECTIONS {
         asm/union_room_player_avatar.o(.text);
         asm/union_room_battle.o(.text);
         asm/mevent2.o(.text);
-        asm/mevent_801BAAC.o(.text);
+        asm/mystery_gift_card_news.o(.text);
         asm/mevent_server.o(.text);
         asm/mevent_client.o(.text);
         asm/mevent_server_helpers.o(.text);
