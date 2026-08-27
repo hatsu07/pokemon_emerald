@@ -15,6 +15,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 MAP_LAYOUT_SOURCE = ROOT / "data/items/items_decoration_data.inc"
 BEHAVIOR_FLAGS_SOURCE = ROOT / "data/maps/maps_data.inc"
+METATILE_VALUES_DOC = ROOT / "docs/metatile_values.md"
 ITEM_DATA_SOURCES = [
     ROOT / "data/items/items_overworld_data.inc",
     ROOT / "data/items/items_decoration_data.inc",
@@ -95,6 +96,33 @@ def parse_behavior_flags(path: Path = BEHAVIOR_FLAGS_SOURCE) -> list[int]:
         operands = before_comment.split(".byte", 1)[1]
         values.extend(parse_byte_expr(part) for part in operands.split(",") if part.strip())
     return values
+
+
+def parse_behavior_names(path: Path = METATILE_VALUES_DOC) -> dict[int, list[str]]:
+    if not path.exists():
+        return {}
+
+    names: dict[int, list[str]] = {}
+    in_table = False
+    for line in path.read_text().splitlines():
+        if line.startswith("## behavior ID 全一覧"):
+            in_table = True
+            continue
+        if in_table and line.startswith("## "):
+            break
+        if not in_table or not line.startswith("| `0x"):
+            continue
+
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 5:
+            continue
+        match = re.match(r"`0x([0-9A-Fa-f]{2})`", cells[0])
+        if not match:
+            continue
+        behavior = int(match.group(1), 16)
+        if cells[4]:
+            names[behavior] = [part.strip() for part in cells[4].split(",") if part.strip()]
+    return names
 
 
 def png_dimensions(path: Path) -> tuple[int, int]:
@@ -487,6 +515,7 @@ def render_html(layout: dict, tilesets: dict[str, dict], output_path: Path) -> s
         },
         "sheets": sheets,
         "behaviorFlags": parse_behavior_flags(),
+        "behaviorNames": parse_behavior_names(),
     }
     payload_json = json.dumps(payload, ensure_ascii=False)
     title = escape(layout["name"])
@@ -576,6 +605,41 @@ button.active {{ border-color: var(--accent); color: var(--accent); font-weight:
   border-color: var(--accent);
   color: var(--accent);
   font-weight: 700;
+}}
+.hint {{
+  margin: 6px 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+}}
+.reference {{
+  margin: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+}}
+.reference summary {{
+  cursor: pointer;
+  font-weight: 700;
+}}
+.reference table {{
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 12px;
+}}
+.reference th,
+.reference td {{
+  border: 1px solid var(--line);
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+}}
+.reference th {{
+  background: #f0f2f2;
+}}
+.behavior-list {{
+  max-height: 180px;
+  overflow: auto;
 }}
 #map {{
   display: block;
@@ -703,6 +767,40 @@ textarea {{
       <button id="resetAttrs">Reset Attrs</button>
     </div>
     <div id="behaviorBadges"></div>
+    <div id="attrMeaning" class="hint"></div>
+    <details class="reference">
+      <summary>値の意味</summary>
+      <table>
+        <thead><tr><th>マップ配置値 bit</th><th>mask</th><th>意味</th></tr></thead>
+        <tbody>
+          <tr><td>0-9</td><td>0x03FF</td><td>メタタイルID。0x000-0x1FF はPrimary、0x200-0x3FF はSecondary。</td></tr>
+          <tr><td>10-11</td><td>0x0C00</td><td>進入値。0は通行可、1-3は進入禁止扱い。</td></tr>
+          <tr><td>12-15</td><td>0xF000</td><td>Z coord。0は通常、1-14は高さ比較、15は高さ不一致を無視。</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>属性値 bit</th><th>mask</th><th>意味</th></tr></thead>
+        <tbody>
+          <tr><td>0-7</td><td>0x00FF</td><td>behavior ID。波乗り、草むら、矢印床、ドアなどの判定に使う。</td></tr>
+          <tr><td>8-11</td><td>0x0F00</td><td>用途未確定の属性bit。編集時は保持する。</td></tr>
+          <tr><td>12-15</td><td>0xF000</td><td>layer type。重なり表示や高低差判定で参照される。</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>behavior flag</th><th>意味</th></tr></thead>
+        <tbody>
+          <tr><td>encounter</td><td>野生遭遇判定が真になる。</td></tr>
+          <tr><td>surfable</td><td>波乗り可能な水/水中として扱われる。</td></tr>
+          <tr><td>unused</td><td>現コードでは直接用途未確認。既存表では通常移動系タイルに多い。</td></tr>
+        </tbody>
+      </table>
+      <div class="behavior-list">
+        <table>
+          <thead><tr><th>ID</th><th>flags</th><th>既知の判定/意味</th></tr></thead>
+          <tbody id="behaviorRows"></tbody>
+        </table>
+      </div>
+    </details>
     <div class="toolbar">
       <strong>Map Export</strong>
       <button id="export">Refresh</button>
@@ -722,6 +820,7 @@ const payload = JSON.parse(document.getElementById("payload").textContent);
 const layout = payload.layout;
 const sheets = Object.fromEntries(payload.sheets.map(s => [s.role, s]));
 const behaviorFlags = payload.behaviorFlags || [];
+const behaviorNames = payload.behaviorNames || {{}};
 const tileSize = {TILE_SIZE};
 const metatileMask = {METATILE_MASK};
 const secondaryBase = {SECONDARY_BASE};
@@ -749,6 +848,8 @@ const attrRawEl = document.getElementById("attrRaw");
 const behaviorIdEl = document.getElementById("behaviorId");
 const layerTypeEl = document.getElementById("layerType");
 const behaviorBadgesEl = document.getElementById("behaviorBadges");
+const attrMeaningEl = document.getElementById("attrMeaning");
+const behaviorRowsEl = document.getElementById("behaviorRows");
 const collisionPaintEl = document.getElementById("collisionPaint");
 const toggleMapChipsEl = document.getElementById("toggleMapChips");
 const toggleMetatileOverlayEl = document.getElementById("toggleMetatileOverlay");
@@ -801,6 +902,32 @@ function flagsForBehavior(behavior) {{
   return behaviorFlags[behavior] || 0;
 }}
 
+function flagNamesForBehavior(behavior) {{
+  const flags = flagsForBehavior(behavior);
+  const names = [];
+  if (flags & 1) {{
+    names.push("encounter");
+  }}
+  if (flags & 2) {{
+    names.push("surfable");
+  }}
+  if (flags & 4) {{
+    names.push("unused");
+  }}
+  return names;
+}}
+
+function behaviorNameText(behavior) {{
+  const names = behaviorNames[String(behavior)] || [];
+  if (names.length) {{
+    return names.join(", ");
+  }}
+  if (behavior >= behaviorFlags.length) {{
+    return "gMetatileBehaviorAttributes範囲外";
+  }}
+  return "未特定";
+}}
+
 function isSurfableBehavior(behavior) {{
   return (flagsForBehavior(behavior) & 2) !== 0;
 }}
@@ -816,6 +943,19 @@ function isRunningDisallowedBehavior(behavior) {{
 
 function collisionOfCell(value) {{
   return (value & mapCollisionMask) >> 10;
+}}
+
+function zCoordOfCell(value) {{
+  return (value >> 12) & 0xF;
+}}
+
+function mapValueMeaning(value) {{
+  const metatile = value & metatileMask;
+  const collision = collisionOfCell(value);
+  const z = zCoordOfCell(value);
+  const source = metatile >= secondaryBase ? "Secondary" : "Primary";
+  const passability = collision === 0 ? "通行可" : "進入禁止";
+  return `metatile=0x${{hex(metatile, 3)}} (${{source}}), 進入=${{collision}}/${{passability}}, Z=${{z}}`;
 }}
 
 function parseHexInput(value, fallback) {{
@@ -972,10 +1112,12 @@ function updateSelected() {{
 function syncAttrPanel() {{
   const attr = attrForId(selectedId);
   const behavior = attr & 0xFF;
+  const unknownBits = (attr >> 8) & 0xF;
+  const layer = (attr >> 12) & 0xF;
   attrSelectedEl.textContent = `0x${{hex(selectedId, 3)}}`;
   attrRawEl.value = hex(attr);
   behaviorIdEl.value = hex(behavior, 2);
-  layerTypeEl.value = String((attr >> 12) & 0xF);
+  layerTypeEl.value = String(layer);
   const badges = [
     ["波乗り", isSurfableBehavior(behavior)],
     ["野生遭遇", hasEncounterBehavior(behavior)],
@@ -987,6 +1129,26 @@ function syncAttrPanel() {{
     badge.className = "badge" + (enabled ? " on" : "");
     badge.textContent = label;
     behaviorBadgesEl.appendChild(badge);
+  }}
+  const flags = flagNamesForBehavior(behavior);
+  attrMeaningEl.textContent =
+    `属性内訳: behavior=0x${{hex(behavior, 2)}} (${{behaviorNameText(behavior)}}), ` +
+    `flags=${{flags.length ? flags.join(", ") : "なし"}}, ` +
+    `保持bit=0x${{hex(unknownBits, 1)}}, layer=${{layer}}`;
+}}
+
+function renderBehaviorRows() {{
+  behaviorRowsEl.textContent = "";
+  for (let behavior = 0; behavior <= 0xFF; behavior++) {{
+    const row = document.createElement("tr");
+    const flagText = flagNamesForBehavior(behavior).join(", ") || "";
+    const nameText = behaviorNameText(behavior);
+    for (const text of [`0x${{hex(behavior, 2)}}`, flagText, nameText]) {{
+      const cell = document.createElement("td");
+      cell.textContent = text;
+      row.appendChild(cell);
+    }}
+    behaviorRowsEl.appendChild(row);
   }}
 }}
 
@@ -1057,7 +1219,9 @@ mapCanvasEl.addEventListener("mousemove", event => {{
   const index = y * layout.width + x;
   const value = values[index];
   const behavior = behaviorForId(value);
-  mapCanvasEl.title = `(${{x}}, ${{y}}) raw=0x${{hex(value)}} metatile=0x${{hex(value & metatileMask, 3)}} collision=${{collisionOfCell(value)}} behavior=0x${{hex(behavior, 2)}}`;
+  mapCanvasEl.title =
+    `(${{x}}, ${{y}}) raw=0x${{hex(value)}} ${{mapValueMeaning(value)}} ` +
+    `behavior=0x${{hex(behavior, 2)}} (${{behaviorNameText(behavior)}})`;
 }});
 
 document.getElementById("jump").addEventListener("change", event => {{
@@ -1121,6 +1285,7 @@ document.getElementById("export").addEventListener("click", refreshExport);
 
 updateSelected();
 syncAttrPanel();
+renderBehaviorRows();
 renderChips();
 refreshExport();
 loadSheetImages().then(renderMap);

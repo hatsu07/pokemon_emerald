@@ -84,6 +84,41 @@ button.active { border-color: var(--accent); color: var(--accent); font-weight: 
   color: var(--accent);
   font-weight: 700;
 }
+.hint {
+  margin: 6px 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.reference {
+  margin: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+}
+.reference summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.reference table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 12px;
+}
+.reference th,
+.reference td {
+  border: 1px solid var(--line);
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+.reference th {
+  background: #f0f2f2;
+}
+.behavior-list {
+  max-height: 180px;
+  overflow: auto;
+}
 #map {
   display: block;
   overflow: auto;
@@ -210,6 +245,40 @@ textarea {
       <button id="resetAttrs">Reset Attrs</button>
     </div>
     <div id="behaviorBadges"></div>
+    <div id="attrMeaning" class="hint"></div>
+    <details class="reference">
+      <summary>値の意味</summary>
+      <table>
+        <thead><tr><th>マップ配置値 bit</th><th>mask</th><th>意味</th></tr></thead>
+        <tbody>
+          <tr><td>0-9</td><td>0x03FF</td><td>メタタイルID。0x000-0x1FF はPrimary、0x200-0x3FF はSecondary。</td></tr>
+          <tr><td>10-11</td><td>0x0C00</td><td>進入値。0は通行可、1-3は進入禁止扱い。</td></tr>
+          <tr><td>12-15</td><td>0xF000</td><td>Z coord。0は通常、1-14は高さ比較、15は高さ不一致を無視。</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>属性値 bit</th><th>mask</th><th>意味</th></tr></thead>
+        <tbody>
+          <tr><td>0-7</td><td>0x00FF</td><td>behavior ID。波乗り、草むら、矢印床、ドアなどの判定に使う。</td></tr>
+          <tr><td>8-11</td><td>0x0F00</td><td>用途未確定の属性bit。編集時は保持する。</td></tr>
+          <tr><td>12-15</td><td>0xF000</td><td>layer type。重なり表示や高低差判定で参照される。</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>behavior flag</th><th>意味</th></tr></thead>
+        <tbody>
+          <tr><td>encounter</td><td>野生遭遇判定が真になる。</td></tr>
+          <tr><td>surfable</td><td>波乗り可能な水/水中として扱われる。</td></tr>
+          <tr><td>unused</td><td>現コードでは直接用途未確認。既存表では通常移動系タイルに多い。</td></tr>
+        </tbody>
+      </table>
+      <div class="behavior-list">
+        <table>
+          <thead><tr><th>ID</th><th>flags</th><th>既知の判定/意味</th></tr></thead>
+          <tbody id="behaviorRows"></tbody>
+        </table>
+      </div>
+    </details>
     <div class="toolbar">
       <strong>Map Export</strong>
       <button id="export">Refresh</button>
@@ -223,12 +292,13 @@ textarea {
     <textarea id="attrAsm" spellcheck="false"></textarea>
   </section>
 </main>
-<script id="payload" type="application/json">{"layout": {"name": "BattleFrontier_Lounge1", "width": 13, "height": 8, "source": "data/items/items_decoration_data.inc", "line": 43988, "primaryTileset": "gTileset_Building", "secondaryTileset": "gTileset_BattleFrontier", "dataLabel": "gMapData_BattleFrontier_Lounge1", "values": [1981, 1982, 1981, 1982, 1983, 1981, 1956, 1982, 1981, 1981, 1981, 1981, 1981, 1989, 1990, 1991, 1990, 1991, 1990, 1026, 1990, 1991, 1990, 1991, 1990, 1989, 13264, 1998, 1999, 1998, 1999, 1998, 13221, 1998, 1999, 1998, 1999, 1998, 13258, 13277, 13256, 13303, 13256, 13287, 13256, 13276, 13256, 13257, 13256, 13287, 13256, 13274, 13285, 13257, 13295, 13257, 13279, 13257, 2020, 13257, 13295, 13257, 13279, 13257, 13280, 13293, 13256, 13257, 13256, 13257, 13256, 13276, 13256, 13303, 13256, 13287, 13256, 13288, 13265, 13257, 13256, 13257, 13256, 13257, 2020, 13257, 13295, 13257, 13279, 13257, 13256, 1025, 13237, 13238, 13256, 13257, 13256, 13257, 13256, 13257, 13256, 13257, 13256, 1025]}, "sheets": [{"role": "primary", "label": "gTileset_Building", "directory": "016_building", "url": "assets/metatiles/Building__BattleFrontier__Building__primary.png", "width": 256, "height": 16, "cols": 16, "rows": 1, "attributesLabel": "gMetatileAttributes_InsideBuilding", "attributes": [0, 0, 134, 134, 131, 131, 101, 101]}, {"role": "secondary", "label": "gTileset_BattleFrontier", "directory": "059_0835c2e4", "url": "assets/metatiles/Building__BattleFrontier__BattleFrontier__secondary.png", "width": 256, "height": 512, "cols": 16, "rows": 32, "attributesLabel": "gMetatileAttributes_BattleFrontier", "attributes": [0, 0, 0, 0, 0, 0, 0, 0, 4096, 0, 0, 0, 0, 0, 105, 96, 4224, 0, 4224, 4224, 4224, 4096, 101, 101, 4096, 4224, 0, 0, 0, 0, 0, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 4096, 0, 0, 0, 0, 0, 0, 0, 4096, 0, 0, 0, 0, 0, 0, 0, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 101, 0, 0, 0, 0, 0, 96, 0, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 0, 0, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 0, 4096, 4096, 4096, 4096, 4096, 4096, 0, 4096, 4096, 4096, 0, 0, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 0, 0, 4224, 4224, 4224, 0, 0, 0, 0, 0, 4117, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 105, 105, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 0, 4096, 0, 0, 0, 0, 0, 4096, 0, 4096, 4096, 4096, 4096, 4096, 4096, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 0, 0, 0, 0, 0, 4096, 4096, 4096, 0, 0, 0, 0, 0, 4096, 4096, 4096, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 0, 0, 4096, 4096, 4096, 4096, 4096, 4096, 0, 4096, 4096, 0, 4096, 4096, 0, 0, 0, 4096, 4096, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 0, 0, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 4096, 4224, 4224, 4224, 4224, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4224, 4224, 4096, 4096, 4096, 0, 0, 0, 4224, 4224, 0, 0, 0, 0, 0, 0, 4224, 4224, 0, 4096, 0, 0, 0, 4096, 4096, 4096, 4096, 0, 101, 101, 101, 4096, 4096, 4096, 4096, 4096, 4096, 0, 0, 4096, 4096, 4096, 4096, 4096, 4096, 4224, 0, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4230, 4096, 4096, 4096, 4096, 4096, 0, 4096, 4096, 0, 0, 4096, 4096, 4096, 0, 4096, 4197, 4096, 4096, 4096, 4197, 4096, 0, 4096, 4197, 4197, 4096, 0, 0, 0, 0, 0, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 0, 0, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 4224, 4224, 4224, 4096, 4096, 4096, 4096, 4096, 4096, 0, 4096, 4096]}], "behaviorFlags": [4, 0, 5, 5, 0, 1, 5, 4, 5, 4, 4, 5, 4, 4, 4, 4, 7, 7, 7, 6, 6, 7, 4, 4, 0, 6, 0, 4, 4, 0, 0, 0, 4, 4, 7, 4, 5, 5, 4, 4, 4, 4, 7, 4, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 6, 6, 6, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 4, 6, 0, 4, 4, 4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 4, 0, 0, 4, 4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}</script>
+<script id="payload" type="application/json">{"layout": {"name": "BattleFrontier_Lounge1", "width": 13, "height": 8, "source": "data/items/items_decoration_data.inc", "line": 43988, "primaryTileset": "gTileset_Building", "secondaryTileset": "gTileset_BattleFrontier", "dataLabel": "gMapData_BattleFrontier_Lounge1", "values": [1981, 1982, 1981, 1982, 1983, 1981, 1956, 1982, 1981, 1981, 1981, 1981, 1981, 1989, 1990, 1991, 1990, 1991, 1990, 1026, 1990, 1991, 1990, 1991, 1990, 1989, 13264, 1998, 1999, 1998, 1999, 1998, 13221, 1998, 1999, 1998, 1999, 1998, 13258, 13277, 13256, 13303, 13256, 13287, 13256, 13276, 13256, 13257, 13256, 13287, 13256, 13274, 13285, 13257, 13295, 13257, 13279, 13257, 2020, 13257, 13295, 13257, 13279, 13257, 13280, 13293, 13256, 13257, 13256, 13257, 13256, 13276, 13256, 13303, 13256, 13287, 13256, 13288, 13265, 13257, 13256, 13257, 13256, 13257, 2020, 13257, 13295, 13257, 13279, 13257, 13256, 1025, 13237, 13238, 13256, 13257, 13256, 13257, 13256, 13257, 13256, 13257, 13256, 1025]}, "sheets": [{"role": "primary", "label": "gTileset_Building", "directory": "016_building", "url": "assets/metatiles/Building__BattleFrontier__Building__primary.png", "width": 256, "height": 16, "cols": 16, "rows": 1, "attributesLabel": "gMetatileAttributes_InsideBuilding", "attributes": [0, 0, 134, 134, 131, 131, 101, 101]}, {"role": "secondary", "label": "gTileset_BattleFrontier", "directory": "059_0835c2e4", "url": "assets/metatiles/Building__BattleFrontier__BattleFrontier__secondary.png", "width": 256, "height": 512, "cols": 16, "rows": 32, "attributesLabel": "gMetatileAttributes_BattleFrontier", "attributes": [0, 0, 0, 0, 0, 0, 0, 0, 4096, 0, 0, 0, 0, 0, 105, 96, 4224, 0, 4224, 4224, 4224, 4096, 101, 101, 4096, 4224, 0, 0, 0, 0, 0, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 4096, 0, 0, 0, 0, 0, 0, 0, 4096, 0, 0, 0, 0, 0, 0, 0, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 101, 0, 0, 0, 0, 0, 96, 0, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 0, 0, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 0, 4096, 4096, 4096, 4096, 4096, 4096, 0, 4096, 4096, 4096, 0, 0, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 0, 0, 4224, 4224, 4224, 0, 0, 0, 0, 0, 4117, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 105, 105, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 0, 4096, 0, 0, 0, 0, 0, 4096, 0, 4096, 4096, 4096, 4096, 4096, 4096, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 0, 0, 0, 0, 0, 4096, 4096, 4096, 0, 0, 0, 0, 0, 4096, 4096, 4096, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 0, 0, 4096, 4096, 4096, 4096, 4096, 4096, 0, 4096, 4096, 0, 4096, 4096, 0, 0, 0, 4096, 4096, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 0, 0, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 0, 4096, 4224, 4224, 4224, 4224, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096, 4224, 4224, 4096, 4096, 4096, 0, 0, 0, 4224, 4224, 0, 0, 0, 0, 0, 0, 4224, 4224, 0, 4096, 0, 0, 0, 4096, 4096, 4096, 4096, 0, 101, 101, 101, 4096, 4096, 4096, 4096, 4096, 4096, 0, 0, 4096, 4096, 4096, 4096, 4096, 4096, 4224, 0, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4230, 4096, 4096, 4096, 4096, 4096, 0, 4096, 4096, 0, 0, 4096, 4096, 4096, 0, 4096, 4197, 4096, 4096, 4096, 4197, 4096, 0, 4096, 4197, 4197, 4096, 0, 0, 0, 0, 0, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 4096, 4096, 0, 0, 0, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 0, 0, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 0, 0, 0, 4096, 4096, 4096, 4096, 4096, 4224, 4224, 4224, 4096, 4096, 4096, 4096, 4096, 4096, 0, 4096, 4096]}], "behaviorFlags": [4, 0, 5, 5, 0, 1, 5, 4, 5, 4, 4, 5, 4, 4, 4, 4, 7, 7, 7, 6, 6, 7, 4, 4, 0, 6, 0, 4, 4, 0, 0, 0, 4, 4, 7, 4, 5, 5, 4, 4, 4, 4, 7, 4, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 6, 6, 6, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 4, 6, 0, 4, 4, 4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 4, 0, 0, 4, 4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "behaviorNames": {"0": ["Normal"], "2": ["PokeGrass", "TallGrass", "CuttableGrass"], "3": ["PokeGrass", "LongGrass", "CuttableGrass", "RunningDisallowed"], "4": ["Unused04"], "5": ["Unused05"], "6": ["DeepSand", "SandOrDeepSand"], "7": ["ShortGrass"], "9": ["LongGrassSouthEdge", "CuttableGrass"], "10": ["RunningDisallowed"], "11": ["IndoorEncounter"], "12": ["Mountain"], "13": ["BattlePyramidWarp"], "14": ["MossdeepGymWarp"], "15": ["MtPyreHole"], "16": ["SurfableFishableWater", "Reflective", "HasRipples"], "17": ["DeepOrOceanWater", "SurfableFishableWater", "Diveable"], "18": ["DeepOrOceanWater", "SurfableFishableWater", "Diveable"], "19": ["Waterfall", "ForcedMovementTile"], "20": ["SurfableFishableWater", "Diveable", "Reflective", "HasRipples"], "21": ["DeepOrOceanWater", "SurfableFishableWater"], "22": ["Puddle", "Reflective", "HasRipples"], "23": ["ShallowFlowingWater"], "24": ["UnusedSootopolisWater"], "25": ["UnableToEmerge"], "26": ["UnusedSootopolisWater", "Reflective"], "27": ["ShallowFlowingWater", "NorthArrowWarp"], "28": ["ShallowFlowingWater", "SouthArrowWarp"], "32": ["Ice", "Ice_2", "Reflective", "ForcedMovementTile"], "33": ["SandOrDeepSand"], "34": ["Seaweed"], "36": ["AshGrass", "CuttableGrass"], "37": ["Footprints"], "38": ["ThinIce"], "39": ["CrackedIce"], "40": ["HotSprings", "RunningDisallowed"], "41": ["LavaridgeB1FWarp"], "42": ["Seaweed", "UnableToEmerge"], "43": ["Reflective"], "48": ["EastBlocked"], "49": ["WestBlocked"], "50": ["NorthBlocked"], "51": ["SouthBlocked"], "52": ["EastBlocked", "NorthBlocked"], "53": ["WestBlocked", "NorthBlocked"], "54": ["EastBlocked", "SouthBlocked"], "55": ["WestBlocked", "SouthBlocked"], "56": ["JumpEast"], "57": ["JumpWest"], "58": ["JumpNorth"], "59": ["JumpSouth"], "64": ["WalkEast", "ForcedMovementTile"], "65": ["WalkWest", "ForcedMovementTile"], "66": ["WalkNorth", "ForcedMovementTile"], "67": ["WalkSouth", "ForcedMovementTile"], "68": ["SlideEast", "ForcedMovementTile"], "69": ["SlideWest", "ForcedMovementTile"], "70": ["SlideNorth", "ForcedMovementTile"], "71": ["SlideSouth", "ForcedMovementTile"], "72": ["TrickHouseSlipperyFloor", "ForcedMovementTile"], "80": ["EastwardCurrent", "SurfableFishableWater", "ForcedMovementTile"], "81": ["WestwardCurrent", "SurfableFishableWater", "ForcedMovementTile"], "82": ["NorthwardCurrent", "SurfableFishableWater", "ForcedMovementTile"], "83": ["SouthwardCurrent", "SurfableFishableWater", "ForcedMovementTile"], "96": ["NonAnimDoor"], "97": ["Ladder"], "98": ["EastArrowWarp"], "99": ["WestArrowWarp"], "100": ["NorthArrowWarp"], "101": ["SouthArrowWarp"], "102": ["CrackedFloorHole"], "103": ["AquaHideoutWarp"], "104": ["Lavaridge1FWarp"], "105": ["WarpDoor", "Door"], "108": ["NonAnimDoor"], "109": ["SouthArrowWarp"], "110": ["NonAnimDoor", "DeepSouthWarp"], "112": ["WarpOrBridge", "Bridge", "BridgeType0"], "113": ["Bridge", "BridgeType1"], "114": ["Bridge", "BridgeType2"], "115": ["Bridge", "BridgeType3"], "116": ["PacifidlogVerticalLog1", "PacifidlogLog", "RunningDisallowed"], "117": ["PacifidlogVerticalLog2", "PacifidlogLog", "RunningDisallowed"], "118": ["PacifidlogHorizontalLog1", "PacifidlogLog", "RunningDisallowed"], "119": ["PacifidlogHorizontalLog2", "PacifidlogLog", "RunningDisallowed"], "120": ["FortreeBridge"], "122": ["BridgeType2"], "123": ["BridgeType2"], "124": ["Bridge", "BridgeType3"], "125": ["Bridge", "BridgeType3"], "126": ["Bridge"], "127": ["Bridge"], "128": ["Counter"], "131": ["PC"], "132": ["CableBoxResults1"], "133": ["RegionMap"], "134": ["PlayerFacingTVScreen"], "135": ["PokeblockFeeder"], "138": ["Roulette"], "139": ["ClosedSootopolisDoor"], "140": ["TrickHousePuzzleDoor"], "141": ["Door"], "142": ["RunningShoesManual"], "143": ["Questionnaire"], "144": ["SecretBaseCave"], "145": ["OpenSecretBaseDoor"], "146": ["SecretBaseCave"], "147": ["OpenSecretBaseDoor"], "148": ["SecretBaseCave"], "149": ["OpenSecretBaseDoor"], "150": ["SecretBaseTree", "Escalator"], "151": ["OpenSecretBaseDoor", "Escalator"], "152": ["SecretBaseShrub"], "153": ["OpenSecretBaseDoor"], "154": ["SecretBaseCave"], "155": ["OpenSecretBaseDoor"], "156": ["SecretBaseTree"], "157": ["OpenSecretBaseDoor"], "160": ["BerryTreeSoil"], "176": ["SecretBasePC"], "177": ["RecordMixingSecretBasePC"], "178": ["SecretBaseUnused_B2"], "179": ["BlockDecoration"], "181": ["HoldsSmallDecoration"], "183": ["SecretBaseNorthWall"], "184": ["SecretBaseBalloon"], "185": ["SecretBaseImpassable"], "186": ["SecretBaseGlitterMat"], "187": ["SecretBaseJumpMat", "ForcedMovementTile"], "188": ["SecretBaseSpinMat", "ForcedMovementTile"], "189": ["SecretBaseSoundMat"], "190": ["SecretBaseBreakableDoor", "EastBlocked", "WestBlocked"], "191": ["SecretBaseSandOrnament"], "192": ["NorthBlocked", "SouthBlocked"], "193": ["EastBlocked", "WestBlocked"], "194": ["SecretBaseHole"], "195": ["HoldsLargeDecoration"], "196": ["SecretBaseShieldOrToyTV"], "197": ["PlayerRoomPCOn"], "198": ["MB_C6"], "199": ["SecretBasePoster"], "208": ["MuddySlope", "ForcedMovementTile"], "209": ["BumpySlope"], "210": ["CrackedFloor", "ForcedMovementTile"], "211": ["IsolatedVerticalRail"], "212": ["IsolatedHorizontalRail"], "213": ["VerticalRail"], "214": ["HorizontalRail"], "224": ["PictureBookShelf"], "225": ["BookShelf"], "226": ["PokeCenterBookShelf"], "227": ["Vase"], "228": ["TrashCan"], "229": ["ShopShelf"], "230": ["Blueprint"], "231": ["CableBoxResults2"], "232": ["PlayerFacingWirelessBoxResults"], "233": ["TrainerHillTimer"], "234": ["UnknownClosedDoor"], "240": ["gMetatileBehaviorAttributes範囲外"], "241": ["gMetatileBehaviorAttributes範囲外"], "242": ["gMetatileBehaviorAttributes範囲外"], "243": ["gMetatileBehaviorAttributes範囲外"], "244": ["gMetatileBehaviorAttributes範囲外"], "245": ["gMetatileBehaviorAttributes範囲外"], "246": ["gMetatileBehaviorAttributes範囲外"], "247": ["gMetatileBehaviorAttributes範囲外"], "248": ["gMetatileBehaviorAttributes範囲外"], "249": ["gMetatileBehaviorAttributes範囲外"], "250": ["gMetatileBehaviorAttributes範囲外"], "251": ["gMetatileBehaviorAttributes範囲外"], "252": ["gMetatileBehaviorAttributes範囲外"], "253": ["gMetatileBehaviorAttributes範囲外"], "254": ["gMetatileBehaviorAttributes範囲外"], "255": ["InvalidMetatileIdFallback"]}}</script>
 <script>
 const payload = JSON.parse(document.getElementById("payload").textContent);
 const layout = payload.layout;
 const sheets = Object.fromEntries(payload.sheets.map(s => [s.role, s]));
 const behaviorFlags = payload.behaviorFlags || [];
+const behaviorNames = payload.behaviorNames || {};
 const tileSize = 16;
 const metatileMask = 1023;
 const secondaryBase = 512;
@@ -256,6 +326,8 @@ const attrRawEl = document.getElementById("attrRaw");
 const behaviorIdEl = document.getElementById("behaviorId");
 const layerTypeEl = document.getElementById("layerType");
 const behaviorBadgesEl = document.getElementById("behaviorBadges");
+const attrMeaningEl = document.getElementById("attrMeaning");
+const behaviorRowsEl = document.getElementById("behaviorRows");
 const collisionPaintEl = document.getElementById("collisionPaint");
 const toggleMapChipsEl = document.getElementById("toggleMapChips");
 const toggleMetatileOverlayEl = document.getElementById("toggleMetatileOverlay");
@@ -308,6 +380,32 @@ function flagsForBehavior(behavior) {
   return behaviorFlags[behavior] || 0;
 }
 
+function flagNamesForBehavior(behavior) {
+  const flags = flagsForBehavior(behavior);
+  const names = [];
+  if (flags & 1) {
+    names.push("encounter");
+  }
+  if (flags & 2) {
+    names.push("surfable");
+  }
+  if (flags & 4) {
+    names.push("unused");
+  }
+  return names;
+}
+
+function behaviorNameText(behavior) {
+  const names = behaviorNames[String(behavior)] || [];
+  if (names.length) {
+    return names.join(", ");
+  }
+  if (behavior >= behaviorFlags.length) {
+    return "gMetatileBehaviorAttributes範囲外";
+  }
+  return "未特定";
+}
+
 function isSurfableBehavior(behavior) {
   return (flagsForBehavior(behavior) & 2) !== 0;
 }
@@ -323,6 +421,19 @@ function isRunningDisallowedBehavior(behavior) {
 
 function collisionOfCell(value) {
   return (value & mapCollisionMask) >> 10;
+}
+
+function zCoordOfCell(value) {
+  return (value >> 12) & 0xF;
+}
+
+function mapValueMeaning(value) {
+  const metatile = value & metatileMask;
+  const collision = collisionOfCell(value);
+  const z = zCoordOfCell(value);
+  const source = metatile >= secondaryBase ? "Secondary" : "Primary";
+  const passability = collision === 0 ? "通行可" : "進入禁止";
+  return `metatile=0x${hex(metatile, 3)} (${source}), 進入=${collision}/${passability}, Z=${z}`;
 }
 
 function parseHexInput(value, fallback) {
@@ -479,10 +590,12 @@ function updateSelected() {
 function syncAttrPanel() {
   const attr = attrForId(selectedId);
   const behavior = attr & 0xFF;
+  const unknownBits = (attr >> 8) & 0xF;
+  const layer = (attr >> 12) & 0xF;
   attrSelectedEl.textContent = `0x${hex(selectedId, 3)}`;
   attrRawEl.value = hex(attr);
   behaviorIdEl.value = hex(behavior, 2);
-  layerTypeEl.value = String((attr >> 12) & 0xF);
+  layerTypeEl.value = String(layer);
   const badges = [
     ["波乗り", isSurfableBehavior(behavior)],
     ["野生遭遇", hasEncounterBehavior(behavior)],
@@ -494,6 +607,26 @@ function syncAttrPanel() {
     badge.className = "badge" + (enabled ? " on" : "");
     badge.textContent = label;
     behaviorBadgesEl.appendChild(badge);
+  }
+  const flags = flagNamesForBehavior(behavior);
+  attrMeaningEl.textContent =
+    `属性内訳: behavior=0x${hex(behavior, 2)} (${behaviorNameText(behavior)}), ` +
+    `flags=${flags.length ? flags.join(", ") : "なし"}, ` +
+    `保持bit=0x${hex(unknownBits, 1)}, layer=${layer}`;
+}
+
+function renderBehaviorRows() {
+  behaviorRowsEl.textContent = "";
+  for (let behavior = 0; behavior <= 0xFF; behavior++) {
+    const row = document.createElement("tr");
+    const flagText = flagNamesForBehavior(behavior).join(", ") || "";
+    const nameText = behaviorNameText(behavior);
+    for (const text of [`0x${hex(behavior, 2)}`, flagText, nameText]) {
+      const cell = document.createElement("td");
+      cell.textContent = text;
+      row.appendChild(cell);
+    }
+    behaviorRowsEl.appendChild(row);
   }
 }
 
@@ -564,7 +697,9 @@ mapCanvasEl.addEventListener("mousemove", event => {
   const index = y * layout.width + x;
   const value = values[index];
   const behavior = behaviorForId(value);
-  mapCanvasEl.title = `(${x}, ${y}) raw=0x${hex(value)} metatile=0x${hex(value & metatileMask, 3)} collision=${collisionOfCell(value)} behavior=0x${hex(behavior, 2)}`;
+  mapCanvasEl.title =
+    `(${x}, ${y}) raw=0x${hex(value)} ${mapValueMeaning(value)} ` +
+    `behavior=0x${hex(behavior, 2)} (${behaviorNameText(behavior)})`;
 });
 
 document.getElementById("jump").addEventListener("change", event => {
@@ -628,6 +763,7 @@ document.getElementById("export").addEventListener("click", refreshExport);
 
 updateSelected();
 syncAttrPanel();
+renderBehaviorRows();
 renderChips();
 refreshExport();
 loadSheetImages().then(renderMap);
