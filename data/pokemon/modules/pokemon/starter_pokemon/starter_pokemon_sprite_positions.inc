@@ -190,20 +190,19 @@ gBirchGrassTilemap: @ 0x0858FA1C
 	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/starter_choose/birch_grass_rom_exact.tilemap.lz"
 	.byte 0x00
-	.globl gBirchBackgroundTiles
+	.globl gBirchBagGrass_Gfx
 	@ confirmed GBA LZ77 stream: compressed=0xAA5, decompressed=0x2000
-gBirchBackgroundTiles: @ 0x0858FC14
+gBirchBagGrass_Gfx: @ 0x0858FC14
 	@ ANALYSIS: SEMANTIC_NUMERIC_GRAPHICS_ASSET
 	@ ANALYSIS: 3 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
-	.incbin "build/graphics/starter_choose/birch_background_tiles_rom_exact.4bpp.lz"
+	.incbin "build/graphics/starter_choose/tiles_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_085906BC
-gLz77Asset_085906BC: @ 0x085906BC
-	.incbin "build/assets/lz77_raw/085906BC.bin.lz"
+	.globl gPokeballSelection_Gfx
+gPokeballSelection_Gfx: @ 0x085906BC
+	.incbin "build/graphics/starter_choose/pokeball_selection_rom_exact.4bpp.lz"
 	.byte 0x00
-	.globl gLz77Asset_085909DC
-gLz77Asset_085909DC: @ 0x085909DC
-	.incbin "build/assets/lz77_raw/085909DC.bin.lz"
+sStarterCircle_Gfx: @ 0x085909DC
+	.incbin "build/graphics/starter_choose/starter_circle_rom_exact.4bpp.lz"
 	@ ANALYSIS: RAW_RANGE offset=0x590BDC, size=0x10
 	.byte 0x00, 0x03, 0x0F, 0x18, 0x04, 0x0E, 0x00, 0x02, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	@ ANALYSIS: RAW_RANGE offset=0x590BEC, size=0x8

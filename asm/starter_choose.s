@@ -299,7 +299,7 @@ _08134138: .4byte 0x040000D4
 _0813413C: .4byte 0x8100C000
 _08134140: .4byte 0x85000100
 _08134144: .4byte 0x81000200
-_08134148: .4byte gBirchBackgroundTiles
+_08134148: .4byte gBirchBagGrass_Gfx
 _0813414C: .4byte gBirchBagTilemap
 _08134150: .4byte 0x06003000
 _08134154: .4byte gBirchGrassTilemap

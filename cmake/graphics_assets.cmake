@@ -45,7 +45,7 @@ list(APPEND GRAPHICS_RELATIVE_OUTPUTS
     "build/graphics/battle_anims/unused/water_gfx.4bpp"
     "build/graphics/battle_anims/unused/water.tilemap.inc")
 
-# BEGIN SEMANTIC179 EXACT LZ77 CONFIG
+# BEGIN SEMANTIC181 EXACT LZ77 CONFIG
 set(LZ77_SEMANTIC_EXACT_MANIFEST
     "${CMAKE_SOURCE_DIR}/assets/lz77_semantic_exact/png8_build6_manifest.json")
 set(LZ77_SEMANTIC_EXACT_OUTPUTS
@@ -75,7 +75,9 @@ set(LZ77_SEMANTIC_EXACT_OUTPUTS
     "build/graphics/list_menu/scroll_indicator_arrow_rom_exact.4bpp.lz"
     "build/graphics/list_menu/red_outline_cursor_rom_exact.4bpp.lz"
     "build/graphics/list_menu/red_arrow_cursor_rom_exact.4bpp.lz"
-    "build/graphics/starter_choose/birch_background_tiles_rom_exact.4bpp.lz"
+    "build/graphics/starter_choose/tiles_rom_exact.4bpp.lz"
+    "build/graphics/starter_choose/pokeball_selection_rom_exact.4bpp.lz"
+    "build/graphics/starter_choose/starter_circle_rom_exact.4bpp.lz"
     "build/graphics/starter_choose/birch_bag_rom_exact.tilemap.lz"
     "build/graphics/starter_choose/birch_grass_rom_exact.tilemap.lz"
     "build/graphics/wallclock/start_rom_exact.tilemap.lz"
@@ -243,7 +245,9 @@ set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/list_menu/scroll_indicator_arrow.png"
     "${CMAKE_SOURCE_DIR}/graphics/list_menu/red_outline_cursor.png"
     "${CMAKE_SOURCE_DIR}/graphics/list_menu/red_arrow_cursor.png"
-    "${CMAKE_SOURCE_DIR}/graphics/starter_choose/birch_background_tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/starter_choose/tiles.png"
+    "${CMAKE_SOURCE_DIR}/graphics/starter_choose/pokeball_selection.png"
+    "${CMAKE_SOURCE_DIR}/graphics/starter_choose/starter_circle.png"
     "${CMAKE_SOURCE_DIR}/graphics/starter_choose/birch_bag.tilemap.u16"
     "${CMAKE_SOURCE_DIR}/graphics/starter_choose/birch_grass.tilemap.u16"
     "${CMAKE_SOURCE_DIR}/graphics/wallclock/start.tilemap.u16"

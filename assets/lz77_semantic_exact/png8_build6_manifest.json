@@ -751,14 +751,6 @@
       "source": "graphics/battle_interface/textbox_tilemap.u16",
       "semantic_role": "tilemap"
     },
-    "build/graphics/starter_choose/birch_background_tiles_rom_exact.4bpp.lz": {
-      "key": "0858FC14",
-      "source_kind": "png",
-      "source": "graphics/starter_choose/birch_background_tiles.png",
-      "width": 128,
-      "height": 128,
-      "semantic_role": "bg_gfx"
-    },
     "build/graphics/battle_anims/sprites/metal_sound_waves_rom_exact.4bpp.lz": {
       "key": "08D8DAC4",
       "source_kind": "png",
@@ -1184,6 +1176,30 @@
       "source_kind": "u16_le_text",
       "source": "graphics/battle_anims/sprites/white_shadow.gbapal.u16",
       "semantic_role": "palette"
+    },
+    "build/graphics/starter_choose/tiles_rom_exact.4bpp.lz": {
+      "key": "0858FC14",
+      "source_kind": "png",
+      "source": "graphics/starter_choose/tiles.png",
+      "width": 128,
+      "height": 128,
+      "semantic_role": "bg_gfx"
+    },
+    "build/graphics/starter_choose/pokeball_selection_rom_exact.4bpp.lz": {
+      "key": "085906BC",
+      "source_kind": "png",
+      "source": "graphics/starter_choose/pokeball_selection.png",
+      "width": 32,
+      "height": 128,
+      "semantic_role": "sprite_gfx"
+    },
+    "build/graphics/starter_choose/starter_circle_rom_exact.4bpp.lz": {
+      "key": "085909DC",
+      "source_kind": "png",
+      "source": "graphics/starter_choose/starter_circle.png",
+      "width": 64,
+      "height": 64,
+      "semantic_role": "sprite_gfx"
     }
   }
 }
