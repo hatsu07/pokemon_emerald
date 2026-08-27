@@ -356,11 +356,11 @@ button.active {{ border-color: var(--accent); color: var(--accent); font-weight:
 }}
 #map {{
   display: grid;
-  gap: 1px;
+  gap: 0;
   overflow: auto;
   max-height: calc(100vh - 150px);
-  padding: 1px;
-  background: #a6abb2;
+  padding: 0;
+  background: transparent;
 }}
 .cell, .chip {{
   width: var(--size);
@@ -370,7 +370,11 @@ button.active {{ border-color: var(--accent); color: var(--accent); font-weight:
   background-color: #efefef;
 }}
 .cell {{
+  appearance: none;
+  -webkit-appearance: none;
   border: 0;
+  border-radius: 0;
+  margin: 0;
   padding: 0;
   position: relative;
   overflow: hidden;
