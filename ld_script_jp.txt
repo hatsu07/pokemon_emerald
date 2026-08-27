@@ -47,7 +47,7 @@ SECTIONS {
         asm/main_menu.o(.text);
         asm/battle_controllers.o(.text);
         asm/decompress.o(.text);
-        asm/rom_8034C54.o(.text);
+        asm/digit_obj_util.o(.text);
         asm/battle_bg.o(.text);
         asm/battle_main.o(.text);
         asm/battle_util.o(.text);
@@ -132,14 +132,14 @@ SECTIONS {
         asm/record_mixing.o(.text);
         asm/secret_base.o(.text);
         asm/tv.o(.text);
-        asm/contest_link_80F57C4.o(.text);
+        asm/contest_util.o(.text);
         asm/script_pokemon_util_80F87D8.o(.text);
         asm/field_poison.o(.text);
         asm/fldeff_misc.o(.text);
         asm/field_special_scene.o(.text);
         asm/rotating_gate.o(.text);
         asm/safari_zone.o(.text);
-        asm/contest_link_80FC4F4.o(.text);
+        asm/contest_link.o(.text);
         asm/item_use.o(.text);
         asm/battle_anim_effects_1.o(.text);
         asm/battle_anim_effects_2.o(.text);
@@ -285,7 +285,7 @@ SECTIONS {
         asm/trainer_hill.o(.text);
         asm/rayquaza_scene.o(.text);
         asm/walda_phrase.o(.text);
-        asm/contest_link_81D9DE4.o(.text);
+        asm/contest_link_util.o(.text);
         asm/gym_leader_rematch.o(.text);
         asm/unk_transition.o(.text);
     } =0
