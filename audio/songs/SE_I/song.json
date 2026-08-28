@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "SE_I",
+  "mode": "exact",
+  "songNumber": 26,
+  "symbol": "SongHeader_SE_I",
+  "voiceGroup": "VoiceGroup_JP_08625214",
+  "source": {
+    "kind": "m4a-macro",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
+    "songTable": "data/menus/modules/m4a/m4a_data.inc",
+    "headerAddress": "0x08868938"
+  },
+  "songTable": {
+    "songNumber": 26,
+    "ms": 1,
+    "me": 1
+  },
+  "header": {
+    "trackCount": 1,
+    "blockCount": 0,
+    "priority": 4,
+    "reverb": 178,
+    "voiceGroup": "VoiceGroup_JP_08625214"
+  },
+  "preview": {
+    "file": "preview.mid",
+    "format": "standard-midi",
+    "ticksPerQuarter": 24,
+    "loopCount": 1,
+    "m4aTempo": 120,
+    "midiBpm": 240,
+    "authoritative": false,
+    "limitations": [
+      "preview.midは試聴用で、M4A固有の制御フローを完全には保持しない。",
+      "音量、パン、音色、ベンド、モジュレーションは近似である。",
+      "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。"
+    ]
+  },
+  "editable": {
+    "midi": "studio.mid",
+    "trackMap": "track_map.json",
+    "layout": "source-track-program",
+    "authoritative": false,
+    "instrumentTrackCount": 1,
+    "limitations": [
+      "studio.midはDAW編集用の表示で、M4A固有の制御フローやrunning statusの正はexact.linesに残る。",
+      "各MIDIトラックは1つの(source track, M4A program)に対応し、SF2 presetもトラックごとに一意である。",
+      "15トラックを超える曲ではMIDI channelを再利用するため、音源対応はtrack_map.jsonのsf2Presetを正とする。"
+    ],
+    "soundfont": {
+      "file": "SE_I.sf2",
+      "bank": 0,
+      "presetLayout": "midi-track",
+      "presetCount": 1,
+      "sourceProgramCount": 1,
+      "sampleCount": 1,
+      "sampleRate": 44100
+    }
+  },
+  "exact": {
+    "format": "m4a-macro-lines",
+    "generatedInclude": "build/audio/songs/SE_I.inc",
+    "authoritative": true,
+    "lines": [
+      "\t.globl SongTrack_SE_I_01",
+      "SongTrack_SE_I_01: @ 0x08868924",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_tempo 0x78",
+      "\tm4a_voice 0x7B",
+      "\tm4a_bendr 0x0C",
+      "\tm4a_vol 0x78",
+      "\tm4a_bend 0x40",
+      "\tm4a_note_key_vel 0xF7, 0x3C, 0x7F @ N72",
+      "\tm4a_wait 0x98 @ W24",
+      "\tm4a_wait 0x98 @ W24",
+      "\tm4a_wait 0x98 @ W24",
+      "\tm4a_wait 0x98 @ W24",
+      "\tm4a_fine",
+      "",
+      "\t.globl SongHeader_SE_I",
+      "SongHeader_SE_I: @ 0x08868938",
+      "\t@ M4A song header: song 26 (SE_I)",
+      "\tm4a_song_header 1, 0, 4, 0xB2, VoiceGroup_JP_08625214",
+      "\t.4byte SongTrack_SE_I_01"
+    ]
+  },
+  "tracks": [
+    {
+      "label": "SongTrack_SE_I_01",
+      "address": "0x08868924",
+      "sourceLines": [
+        2,
+        17
+      ],
+      "commandCount": 12,
+      "previewTicks": 96,
+      "previewNoteEvents": 1,
+      "previewIgnored": {}
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "SE_RG_DOOR",
+  "mode": "exact",
+  "songNumber": 248,
+  "symbol": "SongHeader_SE_RG_DOOR",
+  "voiceGroup": "VoiceGroup_JP_08627C74",
+  "source": {
+    "kind": "m4a-macro",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
+    "songTable": "data/menus/modules/m4a/m4a_data.inc",
+    "headerAddress": "0x0886F42C"
+  },
+  "songTable": {
+    "songNumber": 248,
+    "ms": 1,
+    "me": 1
+  },
+  "header": {
+    "trackCount": 2,
+    "blockCount": 0,
+    "priority": 5,
+    "reverb": 178,
+    "voiceGroup": "VoiceGroup_JP_08627C74"
+  },
+  "preview": {
+    "file": "preview.mid",
+    "format": "standard-midi",
+    "ticksPerQuarter": 24,
+    "loopCount": 1,
+    "m4aTempo": 55,
+    "midiBpm": 110,
+    "authoritative": false,
+    "limitations": [
+      "preview.midは試聴用で、M4A固有の制御フローを完全には保持しない。",
+      "音量、パン、音色、ベンド、モジュレーションは近似である。",
+      "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。"
+    ]
+  },
+  "editable": {
+    "midi": "studio.mid",
+    "trackMap": "track_map.json",
+    "layout": "source-track-program",
+    "authoritative": false,
+    "instrumentTrackCount": 2,
+    "limitations": [
+      "studio.midはDAW編集用の表示で、M4A固有の制御フローやrunning statusの正はexact.linesに残る。",
+      "各MIDIトラックは1つの(source track, M4A program)に対応し、SF2 presetもトラックごとに一意である。",
+      "15トラックを超える曲ではMIDI channelを再利用するため、音源対応はtrack_map.jsonのsf2Presetを正とする。"
+    ],
+    "soundfont": {
+      "file": "SE_RG_DOOR.sf2",
+      "bank": 0,
+      "presetLayout": "midi-track",
+      "presetCount": 2,
+      "sourceProgramCount": 2,
+      "sampleCount": 2,
+      "sampleRate": 44100
+    }
+  },
+  "exact": {
+    "format": "m4a-macro-lines",
+    "generatedInclude": "build/audio/songs/SE_RG_DOOR.inc",
+    "authoritative": true,
+    "lines": [
+      "\t.globl SongTrack_SE_RG_DOOR_01",
+      "SongTrack_SE_RG_DOOR_01: @ 0x0886F3E4",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_tempo 0x37",
+      "\tm4a_voice 0x7F",
+      "\tm4a_vol 0x64",
+      "\tm4a_note_key_vel 0xD2, 0x35, 0x64 @ N03",
+      "\tm4a_note_key_vel 0xD2, 0x3A, 0x7F @ N03",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_note_key_vel 0xD7, 0x42, 0x60 @ N08",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_vol 0x58",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_cmd_u8 0x36 @ VOL (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_cmd_u8 0x44 @ VOL (running status)",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_fine",
+      "",
+      "\t.globl SongTrack_SE_RG_DOOR_02",
+      "SongTrack_SE_RG_DOOR_02: @ 0x0886F3FF",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_voice 0x5C",
+      "\tm4a_bendr 0x0C",
+      "\tm4a_vol 0x2B",
+      "\tm4a_bend 0x40",
+      "\tm4a_wait 0x84 @ W04",
+      "\tm4a_running_cmd_u8 0x0E @ BEND (running status)",
+      "\tm4a_note_key_vel 0xD9, 0x5F, 0x34 @ N10",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_bend 0x13",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_running_cmd_u8 0x29 @ BEND (running status)",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_running_cmd_u8 0x3E @ BEND (running status)",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_running_cmd_u8 0x56 @ BEND (running status)",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_running_cmd_u8 0x5C @ BEND (running status)",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_running_cmd_u8 0x69 @ BEND (running status)",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_vol 0x1D",
+      "\tm4a_bend 0x75",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_running_cmd_u8 0x7C @ BEND (running status)",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_vol 0x12",
+      "\tm4a_bend 0x7F",
+      "\tm4a_wait 0x89 @ W09",
+      "\tm4a_fine",
+      "\tm4a_running_cmd_u8 0x00 @ BEND (running status)",
+      "\tm4a_running_cmd_u8 0x00 @ BEND (running status)",
+      "\tm4a_running_cmd_u8 0x00 @ BEND (running status)",
+      "",
+      "\t.globl SongHeader_SE_RG_DOOR",
+      "SongHeader_SE_RG_DOOR: @ 0x0886F42C",
+      "\t@ M4A song header: song 248 (SE_RG_DOOR)",
+      "\tm4a_song_header 2, 0, 5, 0xB2, VoiceGroup_JP_08627C74",
+      "\t.4byte SongTrack_SE_RG_DOOR_01",
+      "\t.4byte SongTrack_SE_RG_DOOR_02"
+    ]
+  },
+  "tracks": [
+    {
+      "label": "SongTrack_SE_RG_DOOR_01",
+      "address": "0x0886F3E4",
+      "sourceLines": [
+        2,
+        21
+      ],
+      "commandCount": 16,
+      "previewTicks": 24,
+      "previewNoteEvents": 3,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_SE_RG_DOOR_02",
+      "address": "0x0886F3FF",
+      "sourceLines": [
+        23,
+        59
+      ],
+      "commandCount": 33,
+      "previewTicks": 24,
+      "previewNoteEvents": 1,
+      "previewIgnored": {}
+    }
+  ]
+}

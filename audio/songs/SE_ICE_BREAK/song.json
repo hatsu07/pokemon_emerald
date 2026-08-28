@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "id": "SE_ICE_BREAK",
+  "mode": "exact",
+  "songNumber": 41,
+  "symbol": "SongHeader_SE_ICE_BREAK",
+  "voiceGroup": "VoiceGroup_JP_08625214",
+  "source": {
+    "kind": "m4a-macro",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
+    "songTable": "data/menus/modules/m4a/m4a_data.inc",
+    "headerAddress": "0x08868C34"
+  },
+  "songTable": {
+    "songNumber": 41,
+    "ms": 1,
+    "me": 1
+  },
+  "header": {
+    "trackCount": 2,
+    "blockCount": 0,
+    "priority": 4,
+    "reverb": 178,
+    "voiceGroup": "VoiceGroup_JP_08625214"
+  },
+  "preview": {
+    "file": "preview.mid",
+    "format": "standard-midi",
+    "ticksPerQuarter": 24,
+    "loopCount": 1,
+    "m4aTempo": 60,
+    "midiBpm": 120,
+    "authoritative": false,
+    "limitations": [
+      "preview.midは試聴用で、M4A固有の制御フローを完全には保持しない。",
+      "音量、パン、音色、ベンド、モジュレーションは近似である。",
+      "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。"
+    ]
+  },
+  "editable": {
+    "midi": "studio.mid",
+    "trackMap": "track_map.json",
+    "layout": "source-track-program",
+    "authoritative": false,
+    "instrumentTrackCount": 2,
+    "limitations": [
+      "studio.midはDAW編集用の表示で、M4A固有の制御フローやrunning statusの正はexact.linesに残る。",
+      "各MIDIトラックは1つの(source track, M4A program)に対応し、SF2 presetもトラックごとに一意である。",
+      "15トラックを超える曲ではMIDI channelを再利用するため、音源対応はtrack_map.jsonのsf2Presetを正とする。"
+    ],
+    "soundfont": {
+      "file": "SE_ICE_BREAK.sf2",
+      "bank": 0,
+      "presetLayout": "midi-track",
+      "presetCount": 2,
+      "sourceProgramCount": 2,
+      "sampleCount": 2,
+      "sampleRate": 44100
+    }
+  },
+  "exact": {
+    "format": "m4a-macro-lines",
+    "generatedInclude": "build/audio/songs/SE_ICE_BREAK.inc",
+    "authoritative": true,
+    "lines": [
+      "\t.globl SongTrack_SE_ICE_BREAK_01",
+      "SongTrack_SE_ICE_BREAK_01: @ 0x08868BF0",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_tempo 0x3C",
+      "\tm4a_voice 0x03",
+      "\tm4a_vol 0x64",
+      "\tm4a_bend 0x40",
+      "\tm4a_note_key_vel 0xD0, 0x43, 0x78 @ N01",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_running_note_key 0x48 @ N01 (running status)",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_bend 0x4C",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_running_cmd_u8 0x56 @ BEND (running status)",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_note_key_vel 0xD0, 0x54, 0x70 @ N01",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_bend 0x63",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_running_cmd_u8 0x6E @ BEND (running status)",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_running_cmd_u8 0x76 @ BEND (running status)",
+      "\tm4a_note_key_vel 0xD0, 0x48, 0x68 @ N01",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_bend 0x7F",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_note_key_vel 0xD0, 0x54, 0x60 @ N01",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_fine",
+      "",
+      "\t.globl SongTrack_SE_ICE_BREAK_02",
+      "SongTrack_SE_ICE_BREAK_02: @ 0x08868C1E",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_voice 0x04",
+      "\tm4a_vol 0x64",
+      "\tm4a_note_key_vel 0xD0, 0x44, 0x40 @ N01",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_note 0xD0 @ N01",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_running_note_key 0x4D @ N01 (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_note_key 0x44 @ N01 (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_note_key 0x4D @ N01 (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_fine",
+      "\tm4a_running_note_key_vel 0x00, 0x00 @ N01 (running status)",
+      "",
+      "\t.globl SongHeader_SE_ICE_BREAK",
+      "SongHeader_SE_ICE_BREAK: @ 0x08868C34",
+      "\t@ M4A song header: song 41 (SE_ICE_BREAK)",
+      "\tm4a_song_header 2, 0, 4, 0xB2, VoiceGroup_JP_08625214",
+      "\t.4byte SongTrack_SE_ICE_BREAK_01",
+      "\t.4byte SongTrack_SE_ICE_BREAK_02"
+    ]
+  },
+  "tracks": [
+    {
+      "label": "SongTrack_SE_ICE_BREAK_01",
+      "address": "0x08868BF0",
+      "sourceLines": [
+        2,
+        35
+      ],
+      "commandCount": 30,
+      "previewTicks": 15,
+      "previewNoteEvents": 5,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_SE_ICE_BREAK_02",
+      "address": "0x08868C1E",
+      "sourceLines": [
+        37,
+        56
+      ],
+      "commandCount": 16,
+      "previewTicks": 15,
+      "previewNoteEvents": 5,
+      "previewIgnored": {}
+    }
+  ]
+}

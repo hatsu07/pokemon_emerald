@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "SE_DOWNPOUR_STOP",
+  "mode": "exact",
+  "songNumber": 84,
+  "symbol": "SongHeader_SE_DOWNPOUR_STOP",
+  "voiceGroup": "VoiceGroup_JP_08625214",
+  "source": {
+    "kind": "m4a-macro",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
+    "songTable": "data/menus/modules/m4a/m4a_data.inc",
+    "headerAddress": "0x088696FC"
+  },
+  "songTable": {
+    "songNumber": 84,
+    "ms": 3,
+    "me": 3
+  },
+  "header": {
+    "trackCount": 1,
+    "blockCount": 0,
+    "priority": 2,
+    "reverb": 178,
+    "voiceGroup": "VoiceGroup_JP_08625214"
+  },
+  "preview": {
+    "file": "preview.mid",
+    "format": "standard-midi",
+    "ticksPerQuarter": 24,
+    "loopCount": 1,
+    "m4aTempo": 110,
+    "midiBpm": 220,
+    "authoritative": false,
+    "limitations": [
+      "preview.midは試聴用で、M4A固有の制御フローを完全には保持しない。",
+      "音量、パン、音色、ベンド、モジュレーションは近似である。",
+      "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。"
+    ]
+  },
+  "editable": {
+    "midi": "studio.mid",
+    "trackMap": "track_map.json",
+    "layout": "source-track-program",
+    "authoritative": false,
+    "instrumentTrackCount": 1,
+    "limitations": [
+      "studio.midはDAW編集用の表示で、M4A固有の制御フローやrunning statusの正はexact.linesに残る。",
+      "各MIDIトラックは1つの(source track, M4A program)に対応し、SF2 presetもトラックごとに一意である。",
+      "15トラックを超える曲ではMIDI channelを再利用するため、音源対応はtrack_map.jsonのsf2Presetを正とする。"
+    ],
+    "soundfont": {
+      "file": "SE_DOWNPOUR_STOP.sf2",
+      "bank": 0,
+      "presetLayout": "midi-track",
+      "presetCount": 1,
+      "sourceProgramCount": 1,
+      "sampleCount": 1,
+      "sampleRate": 44100
+    }
+  },
+  "exact": {
+    "format": "m4a-macro-lines",
+    "generatedInclude": "build/audio/songs/SE_DOWNPOUR_STOP.inc",
+    "authoritative": true,
+    "lines": [
+      "\t.globl SongTrack_SE_DOWNPOUR_STOP_01",
+      "SongTrack_SE_DOWNPOUR_STOP_01: @ 0x088696C8",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_tempo 0x6E",
+      "\tm4a_voice 0x24",
+      "\tm4a_bendr 0x0C",
+      "\tm4a_pan 0x40",
+      "\tm4a_vol 0x64",
+      "\tm4a_bend 0x40",
+      "\tm4a_note_key_vel 0xE7, 0x3C, 0x3C @ N24",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_vol 0x60",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_cmd_u8 0x5D @ VOL (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_cmd_u8 0x5A @ VOL (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_cmd_u8 0x55 @ VOL (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_cmd_u8 0x51 @ VOL (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_cmd_u8 0x49 @ VOL (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_cmd_u8 0x3E @ VOL (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_cmd_u8 0x37 @ VOL (running status)",
+      "\tm4a_note 0xE7 @ N24",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_vol 0x30",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_cmd_u8 0x2A @ VOL (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_cmd_u8 0x21 @ VOL (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_cmd_u8 0x19 @ VOL (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_cmd_u8 0x12 @ VOL (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_cmd_u8 0x0C @ VOL (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_cmd_u8 0x07 @ VOL (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_fine",
+      "",
+      "\t.globl SongHeader_SE_DOWNPOUR_STOP",
+      "SongHeader_SE_DOWNPOUR_STOP: @ 0x088696FC",
+      "\t@ M4A song header: song 84 (SE_DOWNPOUR_STOP)",
+      "\tm4a_song_header 1, 0, 2, 0xB2, VoiceGroup_JP_08625214",
+      "\t.4byte SongTrack_SE_DOWNPOUR_STOP_01"
+    ]
+  },
+  "tracks": [
+    {
+      "label": "SongTrack_SE_DOWNPOUR_STOP_01",
+      "address": "0x088696C8",
+      "sourceLines": [
+        2,
+        46
+      ],
+      "commandCount": 41,
+      "previewTicks": 48,
+      "previewNoteEvents": 2,
+      "previewIgnored": {}
+    }
+  ]
+}

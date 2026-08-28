@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "song": "SE_CARD",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 4,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P012",
+      "sourceTrack": 1,
+      "m4aProgram": 12,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 2,
+      "usedKeys": [
+        71
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_CARD.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 12
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T01_P011",
+      "sourceTrack": 1,
+      "m4aProgram": 11,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 1,
+      "usedKeys": [
+        72
+      ],
+      "firstTick": 15,
+      "soundfont": {
+        "file": "SE_CARD.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 11
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T02_P124",
+      "sourceTrack": 2,
+      "m4aProgram": 124,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 2,
+      "usedKeys": [
+        72
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_CARD.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 124
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T02_P121",
+      "sourceTrack": 2,
+      "m4aProgram": 121,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 3,
+      "usedKeys": [
+        80
+      ],
+      "firstTick": 2,
+      "soundfont": {
+        "file": "SE_CARD.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 121
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "SE_CARD.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 4,
+    "sourceProgramCount": 4,
+    "sampleCount": 2,
+    "sampleRate": 44100
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "id": "SE_BALL_OPEN",
+  "mode": "exact",
+  "songNumber": 15,
+  "symbol": "SongHeader_SE_BALL_OPEN",
+  "voiceGroup": "VoiceGroup_JP_08624C14",
+  "source": {
+    "kind": "m4a-macro",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
+    "songTable": "data/menus/modules/m4a/m4a_data.inc",
+    "headerAddress": "0x088686D0"
+  },
+  "songTable": {
+    "songNumber": 15,
+    "ms": 1,
+    "me": 1
+  },
+  "header": {
+    "trackCount": 3,
+    "blockCount": 0,
+    "priority": 5,
+    "reverb": 178,
+    "voiceGroup": "VoiceGroup_JP_08624C14"
+  },
+  "preview": {
+    "file": "preview.mid",
+    "format": "standard-midi",
+    "ticksPerQuarter": 24,
+    "loopCount": 1,
+    "m4aTempo": 45,
+    "midiBpm": 90,
+    "authoritative": false,
+    "limitations": [
+      "preview.midは試聴用で、M4A固有の制御フローを完全には保持しない。",
+      "音量、パン、音色、ベンド、モジュレーションは近似である。",
+      "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。"
+    ]
+  },
+  "editable": {
+    "midi": "studio.mid",
+    "trackMap": "track_map.json",
+    "layout": "source-track-program",
+    "authoritative": false,
+    "instrumentTrackCount": 3,
+    "limitations": [
+      "studio.midはDAW編集用の表示で、M4A固有の制御フローやrunning statusの正はexact.linesに残る。",
+      "各MIDIトラックは1つの(source track, M4A program)に対応し、SF2 presetもトラックごとに一意である。",
+      "15トラックを超える曲ではMIDI channelを再利用するため、音源対応はtrack_map.jsonのsf2Presetを正とする。"
+    ],
+    "soundfont": {
+      "file": "SE_BALL_OPEN.sf2",
+      "bank": 0,
+      "presetLayout": "midi-track",
+      "presetCount": 3,
+      "sourceProgramCount": 3,
+      "sampleCount": 3,
+      "sampleRate": 44100
+    }
+  },
+  "exact": {
+    "format": "m4a-macro-lines",
+    "generatedInclude": "build/audio/songs/SE_BALL_OPEN.inc",
+    "authoritative": true,
+    "lines": [
+      "\t.globl SongTrack_SE_BALL_OPEN_01",
+      "SongTrack_SE_BALL_OPEN_01: @ 0x0886868C",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_tempo 0x2D",
+      "\tm4a_voice 0x56",
+      "\tm4a_vol 0x64",
+      "\tm4a_bend 0x40",
+      "\tm4a_note_key_vel 0xD1, 0x2B, 0x64 @ N02",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_note_key 0xD4, 0x35 @ N05",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_note_key_vel 0xD5, 0x35, 0x34 @ N06",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_fine",
+      "",
+      "\t.globl SongTrack_SE_BALL_OPEN_02",
+      "SongTrack_SE_BALL_OPEN_02: @ 0x088686A4",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_voice 0x00",
+      "\tm4a_vol 0x64",
+      "\tm4a_bendr 0x0C",
+      "\tm4a_bend 0x40",
+      "\tm4a_note_key_vel 0xD2, 0x43, 0x34 @ N03",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_note_key_vel 0x30, 0x70 @ N03 (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_note_key_vel 0x24, 0x5C @ N03 (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_fine",
+      "",
+      "\t.globl SongTrack_SE_BALL_OPEN_03",
+      "SongTrack_SE_BALL_OPEN_03: @ 0x088686BB",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_voice 0x7C",
+      "\tm4a_vol 0x64",
+      "\tm4a_note_key_vel 0xD2, 0x43, 0x34 @ N03",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_note_key 0xD5, 0x50 @ N06",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_note_key_vel 0x50, 0x14 @ N06 (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_fine",
+      "\tm4a_running_note_key_vel 0x00, 0x00 @ N06 (running status)",
+      "",
+      "\t.globl SongHeader_SE_BALL_OPEN",
+      "SongHeader_SE_BALL_OPEN: @ 0x088686D0",
+      "\t@ M4A song header: song 15 (SE_BALL_OPEN)",
+      "\tm4a_song_header 3, 0, 5, 0xB2, VoiceGroup_JP_08624C14",
+      "\t.4byte SongTrack_SE_BALL_OPEN_01",
+      "\t.4byte SongTrack_SE_BALL_OPEN_02",
+      "\t.4byte SongTrack_SE_BALL_OPEN_03"
+    ]
+  },
+  "tracks": [
+    {
+      "label": "SongTrack_SE_BALL_OPEN_01",
+      "address": "0x0886868C",
+      "sourceLines": [
+        2,
+        19
+      ],
+      "commandCount": 14,
+      "previewTicks": 15,
+      "previewNoteEvents": 3,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_SE_BALL_OPEN_02",
+      "address": "0x088686A4",
+      "sourceLines": [
+        21,
+        38
+      ],
+      "commandCount": 14,
+      "previewTicks": 15,
+      "previewNoteEvents": 3,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_SE_BALL_OPEN_03",
+      "address": "0x088686BB",
+      "sourceLines": [
+        40,
+        56
+      ],
+      "commandCount": 13,
+      "previewTicks": 15,
+      "previewNoteEvents": 3,
+      "previewIgnored": {}
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "song": "SE_EGG_HATCH",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 4,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P021",
+      "sourceTrack": 1,
+      "m4aProgram": 21,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 2,
+      "usedKeys": [
+        84,
+        95
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_EGG_HATCH.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 21
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T01_P018",
+      "sourceTrack": 1,
+      "m4aProgram": 18,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 1,
+      "usedKeys": [
+        72
+      ],
+      "firstTick": 2,
+      "soundfont": {
+        "file": "SE_EGG_HATCH.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 18
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T01_P036",
+      "sourceTrack": 1,
+      "m4aProgram": 36,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 1,
+      "usedKeys": [
+        96
+      ],
+      "firstTick": 4,
+      "soundfont": {
+        "file": "SE_EGG_HATCH.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 36
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T02_P046",
+      "sourceTrack": 2,
+      "m4aProgram": 46,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 7,
+      "usedKeys": [
+        91,
+        96
+      ],
+      "firstTick": 7,
+      "soundfont": {
+        "file": "SE_EGG_HATCH.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 46
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "SE_EGG_HATCH.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 4,
+    "sourceProgramCount": 4,
+    "sampleCount": 4,
+    "sampleRate": 44100
+  }
+}

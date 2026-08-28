@@ -15,7 +15,7 @@ usage() {
     cat <<'EOF'
 usage: tools/export_m4a_songs.sh [--force] [--dry-run] [SONG_ID...]
 
-Export existing SongHeader_MUS_* songs to audio/songs/<SONG_ID>/.
+Export existing SongHeader_MUS_* or SongHeader_SE_* songs to audio/songs/<SONG_ID>/.
 Songs that fail are skipped and logged.
 
 Options:
@@ -79,7 +79,7 @@ from pathlib import Path
 
 table = Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()
 pattern = re.compile(
-    r"^\s*song\s+SongHeader_(MUS_[A-Za-z0-9_]+),"
+    r"^\s*song\s+SongHeader_((?:MUS|SE)_[A-Za-z0-9_]+),"
     r"\s*[0-9]+,\s*[0-9]+\s*@\s*song\s+([0-9]+)"
 )
 for line in table:
@@ -88,7 +88,7 @@ for line in table:
         continue
     song_id = match.group(1)
     song_number = int(match.group(2))
-    if song_number >= 350:
+    if song_number >= 350 or song_id.startswith("SE_"):
         print(f"{song_id}\t{song_number}")
 PY
 )

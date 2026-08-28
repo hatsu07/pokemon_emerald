@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "song": "SE_M_FIRE_PUNCH",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 3,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P006",
+      "sourceTrack": 1,
+      "m4aProgram": 6,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 3,
+      "usedKeys": [
+        57,
+        60,
+        64
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_M_FIRE_PUNCH.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 6
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T01_P029",
+      "sourceTrack": 1,
+      "m4aProgram": 29,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 1,
+      "usedKeys": [
+        57
+      ],
+      "firstTick": 21,
+      "soundfont": {
+        "file": "SE_M_FIRE_PUNCH.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 29
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T02_P005",
+      "sourceTrack": 2,
+      "m4aProgram": 5,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 3,
+      "usedKeys": [
+        56
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_M_FIRE_PUNCH.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 5
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "SE_M_FIRE_PUNCH.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 3,
+    "sourceProgramCount": 3,
+    "sampleCount": 3,
+    "sampleRate": 44100
+  }
+}

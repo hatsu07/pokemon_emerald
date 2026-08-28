@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "song": "SE_M_TEETER_DANCE",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 2,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P037",
+      "sourceTrack": 1,
+      "m4aProgram": 37,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 12,
+      "usedKeys": [
+        79,
+        93,
+        96
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_M_TEETER_DANCE.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 37
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P047",
+      "sourceTrack": 2,
+      "m4aProgram": 47,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 12,
+      "usedKeys": [
+        67,
+        81,
+        84
+      ],
+      "firstTick": 3,
+      "soundfont": {
+        "file": "SE_M_TEETER_DANCE.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 47
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "SE_M_TEETER_DANCE.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 2,
+    "sourceProgramCount": 2,
+    "sampleCount": 2,
+    "sampleRate": 44100
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "song": "SE_M_STAT_DECREASE",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 2,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P067",
+      "sourceTrack": 1,
+      "m4aProgram": 67,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 26,
+      "usedKeys": [
+        73,
+        75,
+        76,
+        77,
+        78,
+        81,
+        82,
+        83,
+        84,
+        85,
+        87,
+        88,
+        89,
+        90,
+        93,
+        94,
+        95,
+        96,
+        97
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_M_STAT_DECREASE.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 67
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P055",
+      "sourceTrack": 2,
+      "m4aProgram": 55,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 22,
+      "usedKeys": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_M_STAT_DECREASE.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 55
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "SE_M_STAT_DECREASE.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 2,
+    "sourceProgramCount": 2,
+    "sampleCount": 2,
+    "sampleRate": 44100
+  }
+}

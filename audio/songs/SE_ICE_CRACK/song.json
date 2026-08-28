@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "id": "SE_ICE_CRACK",
+  "mode": "exact",
+  "songNumber": 42,
+  "symbol": "SongHeader_SE_ICE_CRACK",
+  "voiceGroup": "VoiceGroup_JP_08624C14",
+  "source": {
+    "kind": "m4a-macro",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
+    "songTable": "data/menus/modules/m4a/m4a_data.inc",
+    "headerAddress": "0x08868C70"
+  },
+  "songTable": {
+    "songNumber": 42,
+    "ms": 1,
+    "me": 1
+  },
+  "header": {
+    "trackCount": 2,
+    "blockCount": 0,
+    "priority": 4,
+    "reverb": 178,
+    "voiceGroup": "VoiceGroup_JP_08624C14"
+  },
+  "preview": {
+    "file": "preview.mid",
+    "format": "standard-midi",
+    "ticksPerQuarter": 24,
+    "loopCount": 1,
+    "m4aTempo": 75,
+    "midiBpm": 150,
+    "authoritative": false,
+    "limitations": [
+      "preview.midは試聴用で、M4A固有の制御フローを完全には保持しない。",
+      "音量、パン、音色、ベンド、モジュレーションは近似である。",
+      "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。"
+    ]
+  },
+  "editable": {
+    "midi": "studio.mid",
+    "trackMap": "track_map.json",
+    "layout": "source-track-program",
+    "authoritative": false,
+    "instrumentTrackCount": 3,
+    "limitations": [
+      "studio.midはDAW編集用の表示で、M4A固有の制御フローやrunning statusの正はexact.linesに残る。",
+      "各MIDIトラックは1つの(source track, M4A program)に対応し、SF2 presetもトラックごとに一意である。",
+      "15トラックを超える曲ではMIDI channelを再利用するため、音源対応はtrack_map.jsonのsf2Presetを正とする。"
+    ],
+    "soundfont": {
+      "file": "SE_ICE_CRACK.sf2",
+      "bank": 0,
+      "presetLayout": "midi-track",
+      "presetCount": 3,
+      "sourceProgramCount": 3,
+      "sampleCount": 2,
+      "sampleRate": 44100
+    }
+  },
+  "exact": {
+    "format": "m4a-macro-lines",
+    "generatedInclude": "build/audio/songs/SE_ICE_CRACK.inc",
+    "authoritative": true,
+    "lines": [
+      "\t.globl SongTrack_SE_ICE_CRACK_01",
+      "SongTrack_SE_ICE_CRACK_01: @ 0x08868C44",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_tempo 0x4B",
+      "\tm4a_voice 0x09",
+      "\tm4a_vol 0x64",
+      "\tm4a_bend 0x40",
+      "\tm4a_note_key_vel 0xD0, 0x5B, 0x58 @ N01",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_note 0xD0 @ N01",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_running_note_key_vel 0x60, 0x48 @ N01 (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_note_key_vel 0x60, 0x38 @ N01 (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_fine",
+      "",
+      "\t.globl SongTrack_SE_ICE_CRACK_02",
+      "SongTrack_SE_ICE_CRACK_02: @ 0x08868C5B",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_voice 0x7A",
+      "\tm4a_vol 0x64",
+      "\tm4a_note_key_vel 0xD0, 0x37, 0x70 @ N01",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_voice 0x7B",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_note_key_vel 0xD0, 0x50, 0x60 @ N01",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_note_key_vel 0x50, 0x70 @ N01 (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_fine",
+      "",
+      "\t.globl SongHeader_SE_ICE_CRACK",
+      "SongHeader_SE_ICE_CRACK: @ 0x08868C70",
+      "\t@ M4A song header: song 42 (SE_ICE_CRACK)",
+      "\tm4a_song_header 2, 0, 4, 0xB2, VoiceGroup_JP_08624C14",
+      "\t.4byte SongTrack_SE_ICE_CRACK_01",
+      "\t.4byte SongTrack_SE_ICE_CRACK_02"
+    ]
+  },
+  "tracks": [
+    {
+      "label": "SongTrack_SE_ICE_CRACK_01",
+      "address": "0x08868C44",
+      "sourceLines": [
+        2,
+        19
+      ],
+      "commandCount": 14,
+      "previewTicks": 9,
+      "previewNoteEvents": 4,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_SE_ICE_CRACK_02",
+      "address": "0x08868C5B",
+      "sourceLines": [
+        21,
+        36
+      ],
+      "commandCount": 12,
+      "previewTicks": 9,
+      "previewNoteEvents": 3,
+      "previewIgnored": {}
+    }
+  ]
+}

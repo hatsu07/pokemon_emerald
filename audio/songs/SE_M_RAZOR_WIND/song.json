@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "SE_M_RAZOR_WIND",
+  "mode": "exact",
+  "songNumber": 136,
+  "symbol": "SongHeader_SE_M_RAZOR_WIND",
+  "voiceGroup": "VoiceGroup_JP_08625214",
+  "source": {
+    "kind": "m4a-macro",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
+    "songTable": "data/menus/modules/m4a/m4a_data.inc",
+    "headerAddress": "0x0886AC1C"
+  },
+  "songTable": {
+    "songNumber": 136,
+    "ms": 1,
+    "me": 1
+  },
+  "header": {
+    "trackCount": 2,
+    "blockCount": 0,
+    "priority": 4,
+    "reverb": 178,
+    "voiceGroup": "VoiceGroup_JP_08625214"
+  },
+  "preview": {
+    "file": "preview.mid",
+    "format": "standard-midi",
+    "ticksPerQuarter": 24,
+    "loopCount": 1,
+    "m4aTempo": 110,
+    "midiBpm": 220,
+    "authoritative": false,
+    "limitations": [
+      "preview.midは試聴用で、M4A固有の制御フローを完全には保持しない。",
+      "音量、パン、音色、ベンド、モジュレーションは近似である。",
+      "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。"
+    ]
+  },
+  "editable": {
+    "midi": "studio.mid",
+    "trackMap": "track_map.json",
+    "layout": "source-track-program",
+    "authoritative": false,
+    "instrumentTrackCount": 3,
+    "limitations": [
+      "studio.midはDAW編集用の表示で、M4A固有の制御フローやrunning statusの正はexact.linesに残る。",
+      "各MIDIトラックは1つの(source track, M4A program)に対応し、SF2 presetもトラックごとに一意である。",
+      "15トラックを超える曲ではMIDI channelを再利用するため、音源対応はtrack_map.jsonのsf2Presetを正とする。"
+    ],
+    "soundfont": {
+      "file": "SE_M_RAZOR_WIND.sf2",
+      "bank": 0,
+      "presetLayout": "midi-track",
+      "presetCount": 3,
+      "sourceProgramCount": 3,
+      "sampleCount": 3,
+      "sampleRate": 44100
+    }
+  },
+  "exact": {
+    "format": "m4a-macro-lines",
+    "generatedInclude": "build/audio/songs/SE_M_RAZOR_WIND.inc",
+    "authoritative": true,
+    "lines": [
+      "\t.globl SongTrack_SE_M_RAZOR_WIND_01",
+      "SongTrack_SE_M_RAZOR_WIND_01: @ 0x0886ABC8",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_tempo 0x6E",
+      "\tm4a_voice 0x12",
+      "\tm4a_bendr 0x0C",
+      "\tm4a_pan 0x40",
+      "\tm4a_vol 0x6E",
+      "\tm4a_pan 0x4E",
+      "\tm4a_bend 0x40",
+      "\tm4a_note_key_vel 0xD8, 0x54, 0x5C @ N09",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_pan 0x31",
+      "\tm4a_bend 0x20",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_pan 0x40",
+      "\tm4a_bend 0x5C",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_voice 0x02",
+      "\tm4a_bend 0x00",
+      "\tm4a_note_key_vel 0xE4, 0x3B, 0x6C @ N21",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_bend 0x09",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_pan 0x44",
+      "\tm4a_bend 0x13",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_pan 0x3B",
+      "\tm4a_bend 0x5E",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_pan 0x4F",
+      "\tm4a_bend 0x67",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_pan 0x31",
+      "\tm4a_bend 0x76",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_pan 0x40",
+      "\tm4a_bend 0x7F",
+      "\tm4a_wait 0x95 @ W21",
+      "\tm4a_fine",
+      "",
+      "\t.globl SongTrack_SE_M_RAZOR_WIND_02",
+      "SongTrack_SE_M_RAZOR_WIND_02: @ 0x0886AC0B",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_voice 0x05",
+      "\tm4a_pan 0x40",
+      "\tm4a_vol 0x6E",
+      "\tm4a_note_key_vel 0xD5, 0x41, 0x28 @ N06",
+      "\tm4a_wait 0x89 @ W09",
+      "\tm4a_note_key 0xE7, 0x43 @ N24",
+      "\tm4a_wait 0x8F @ W15",
+      "\tm4a_wait 0x98 @ W24",
+      "\tm4a_fine",
+      "",
+      "\t.globl SongHeader_SE_M_RAZOR_WIND",
+      "SongHeader_SE_M_RAZOR_WIND: @ 0x0886AC1C",
+      "\t@ M4A song header: song 136 (SE_M_RAZOR_WIND)",
+      "\tm4a_song_header 2, 0, 4, 0xB2, VoiceGroup_JP_08625214",
+      "\t.4byte SongTrack_SE_M_RAZOR_WIND_01",
+      "\t.4byte SongTrack_SE_M_RAZOR_WIND_02"
+    ]
+  },
+  "tracks": [
+    {
+      "label": "SongTrack_SE_M_RAZOR_WIND_01",
+      "address": "0x0886ABC8",
+      "sourceLines": [
+        2,
+        43
+      ],
+      "commandCount": 38,
+      "previewTicks": 48,
+      "previewNoteEvents": 2,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_SE_M_RAZOR_WIND_02",
+      "address": "0x0886AC0B",
+      "sourceLines": [
+        45,
+        58
+      ],
+      "commandCount": 10,
+      "previewTicks": 48,
+      "previewNoteEvents": 2,
+      "previewIgnored": {}
+    }
+  ]
+}

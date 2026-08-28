@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "SE_M_HORN_ATTACK",
+  "mode": "exact",
+  "songNumber": 166,
+  "symbol": "SongHeader_SE_M_HORN_ATTACK",
+  "voiceGroup": "VoiceGroup_JP_08625214",
+  "source": {
+    "kind": "m4a-macro",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
+    "songTable": "data/menus/modules/m4a/m4a_data.inc",
+    "headerAddress": "0x0886BAF8"
+  },
+  "songTable": {
+    "songNumber": 166,
+    "ms": 1,
+    "me": 1
+  },
+  "header": {
+    "trackCount": 1,
+    "blockCount": 0,
+    "priority": 4,
+    "reverb": 178,
+    "voiceGroup": "VoiceGroup_JP_08625214"
+  },
+  "preview": {
+    "file": "preview.mid",
+    "format": "standard-midi",
+    "ticksPerQuarter": 24,
+    "loopCount": 1,
+    "m4aTempo": 75,
+    "midiBpm": 150,
+    "authoritative": false,
+    "limitations": [
+      "preview.midは試聴用で、M4A固有の制御フローを完全には保持しない。",
+      "音量、パン、音色、ベンド、モジュレーションは近似である。",
+      "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。"
+    ]
+  },
+  "editable": {
+    "midi": "studio.mid",
+    "trackMap": "track_map.json",
+    "layout": "source-track-program",
+    "authoritative": false,
+    "instrumentTrackCount": 3,
+    "limitations": [
+      "studio.midはDAW編集用の表示で、M4A固有の制御フローやrunning statusの正はexact.linesに残る。",
+      "各MIDIトラックは1つの(source track, M4A program)に対応し、SF2 presetもトラックごとに一意である。",
+      "15トラックを超える曲ではMIDI channelを再利用するため、音源対応はtrack_map.jsonのsf2Presetを正とする。"
+    ],
+    "soundfont": {
+      "file": "SE_M_HORN_ATTACK.sf2",
+      "bank": 0,
+      "presetLayout": "midi-track",
+      "presetCount": 3,
+      "sourceProgramCount": 3,
+      "sampleCount": 3,
+      "sampleRate": 44100
+    }
+  },
+  "exact": {
+    "format": "m4a-macro-lines",
+    "generatedInclude": "build/audio/songs/SE_M_HORN_ATTACK.inc",
+    "authoritative": true,
+    "lines": [
+      "\t.globl SongTrack_SE_M_HORN_ATTACK_01",
+      "SongTrack_SE_M_HORN_ATTACK_01: @ 0x0886BAB8",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_tempo 0x4B",
+      "\tm4a_voice 0x15",
+      "\tm4a_bendr 0x0C",
+      "\tm4a_pan 0x40",
+      "\tm4a_vol 0x6E",
+      "\tm4a_bend 0x41",
+      "\tm4a_note_key_vel 0xD0, 0x5F, 0x7F @ N01",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_voice 0x12",
+      "\tm4a_note_key 0xD0, 0x48 @ N01",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_voice 0x24",
+      "\tm4a_note_key_vel 0xD5, 0x5B, 0x28 @ N06",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_vol 0x3A",
+      "\tm4a_pan 0x50",
+      "\tm4a_bend 0x45",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_vol 0x47",
+      "\tm4a_pan 0x32",
+      "\tm4a_bend 0x4D",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_vol 0x54",
+      "\tm4a_pan 0x50",
+      "\tm4a_bend 0x55",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_vol 0x61",
+      "\tm4a_pan 0x32",
+      "\tm4a_bend 0x61",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_vol 0x6E",
+      "\tm4a_wait 0x8E @ W14",
+      "\tm4a_fine",
+      "\tm4a_running_cmd_u8 0x00 @ VOL (running status)",
+      "\tm4a_running_cmd_u8 0x00 @ VOL (running status)",
+      "\tm4a_running_cmd_u8 0x00 @ VOL (running status)",
+      "",
+      "\t.globl SongHeader_SE_M_HORN_ATTACK",
+      "SongHeader_SE_M_HORN_ATTACK: @ 0x0886BAF8",
+      "\t@ M4A song header: song 166 (SE_M_HORN_ATTACK)",
+      "\tm4a_song_header 1, 0, 4, 0xB2, VoiceGroup_JP_08625214",
+      "\t.4byte SongTrack_SE_M_HORN_ATTACK_01"
+    ]
+  },
+  "tracks": [
+    {
+      "label": "SongTrack_SE_M_HORN_ATTACK_01",
+      "address": "0x0886BAB8",
+      "sourceLines": [
+        2,
+        42
+      ],
+      "commandCount": 37,
+      "previewTicks": 24,
+      "previewNoteEvents": 3,
+      "previewIgnored": {}
+    }
+  ]
+}

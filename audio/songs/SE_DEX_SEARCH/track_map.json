@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "song": "SE_DEX_SEARCH",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 2,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P004",
+      "sourceTrack": 1,
+      "m4aProgram": 4,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 39,
+      "usedKeys": [
+        63,
+        70,
+        75,
+        82,
+        87
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_DEX_SEARCH.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 4
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P014",
+      "sourceTrack": 2,
+      "m4aProgram": 14,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 39,
+      "usedKeys": [
+        63,
+        70,
+        75,
+        82,
+        87
+      ],
+      "firstTick": 1,
+      "soundfont": {
+        "file": "SE_DEX_SEARCH.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 14
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "SE_DEX_SEARCH.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 2,
+    "sourceProgramCount": 2,
+    "sampleCount": 2,
+    "sampleRate": 44100
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "song": "SE_RG_HELP_OPEN",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 1,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P024",
+      "sourceTrack": 1,
+      "m4aProgram": 24,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 14,
+      "usedKeys": [
+        74,
+        78,
+        81,
+        85,
+        86
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_RG_HELP_OPEN.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 24
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "SE_RG_HELP_OPEN.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 1,
+    "sourceProgramCount": 1,
+    "sampleCount": 1,
+    "sampleRate": 44100
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "song": "SE_M_NIGHTMARE",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 2,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P003",
+      "sourceTrack": 1,
+      "m4aProgram": 3,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 12,
+      "usedKeys": [
+        55,
+        57,
+        63,
+        65,
+        66,
+        68
+      ],
+      "firstTick": 6,
+      "soundfont": {
+        "file": "SE_M_NIGHTMARE.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 3
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P020",
+      "sourceTrack": 2,
+      "m4aProgram": 20,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 14,
+      "usedKeys": [
+        48
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_M_NIGHTMARE.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 20
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "SE_M_NIGHTMARE.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 2,
+    "sourceProgramCount": 2,
+    "sampleCount": 2,
+    "sampleRate": 44100
+  }
+}

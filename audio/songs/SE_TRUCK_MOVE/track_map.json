@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "song": "SE_TRUCK_MOVE",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 2,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P010",
+      "sourceTrack": 1,
+      "m4aProgram": 10,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 3,
+      "usedKeys": [
+        61
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_TRUCK_MOVE.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 10
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P011",
+      "sourceTrack": 2,
+      "m4aProgram": 11,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 46,
+      "usedKeys": [
+        49,
+        53,
+        55,
+        57,
+        59
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "SE_TRUCK_MOVE.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 11
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "SE_TRUCK_MOVE.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 2,
+    "sourceProgramCount": 2,
+    "sampleCount": 2,
+    "sampleRate": 44100
+  }
+}

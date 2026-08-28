@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "song": "SE_M_CONFUSE_RAY",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 1,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P052",
+      "sourceTrack": 1,
+      "m4aProgram": 52,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 6,
+      "usedKeys": [
+        58,
+        70
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_M_CONFUSE_RAY.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 52
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "SE_M_CONFUSE_RAY.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 1,
+    "sourceProgramCount": 1,
+    "sampleCount": 1,
+    "sampleRate": 44100
+  }
+}

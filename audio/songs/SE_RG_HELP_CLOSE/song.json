@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "SE_RG_HELP_CLOSE",
+  "mode": "exact",
+  "songNumber": 258,
+  "symbol": "SongHeader_SE_RG_HELP_CLOSE",
+  "voiceGroup": "VoiceGroup_JP_08627C74",
+  "source": {
+    "kind": "m4a-macro",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
+    "songTable": "data/menus/modules/m4a/m4a_data.inc",
+    "headerAddress": "0x0886F79C"
+  },
+  "songTable": {
+    "songNumber": 258,
+    "ms": 1,
+    "me": 1
+  },
+  "header": {
+    "trackCount": 1,
+    "blockCount": 0,
+    "priority": 5,
+    "reverb": 178,
+    "voiceGroup": "VoiceGroup_JP_08627C74"
+  },
+  "preview": {
+    "file": "preview.mid",
+    "format": "standard-midi",
+    "ticksPerQuarter": 24,
+    "loopCount": 1,
+    "m4aTempo": 210,
+    "midiBpm": 420,
+    "authoritative": false,
+    "limitations": [
+      "preview.midは試聴用で、M4A固有の制御フローを完全には保持しない。",
+      "音量、パン、音色、ベンド、モジュレーションは近似である。",
+      "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。"
+    ]
+  },
+  "editable": {
+    "midi": "studio.mid",
+    "trackMap": "track_map.json",
+    "layout": "source-track-program",
+    "authoritative": false,
+    "instrumentTrackCount": 1,
+    "limitations": [
+      "studio.midはDAW編集用の表示で、M4A固有の制御フローやrunning statusの正はexact.linesに残る。",
+      "各MIDIトラックは1つの(source track, M4A program)に対応し、SF2 presetもトラックごとに一意である。",
+      "15トラックを超える曲ではMIDI channelを再利用するため、音源対応はtrack_map.jsonのsf2Presetを正とする。"
+    ],
+    "soundfont": {
+      "file": "SE_RG_HELP_CLOSE.sf2",
+      "bank": 0,
+      "presetLayout": "midi-track",
+      "presetCount": 1,
+      "sourceProgramCount": 1,
+      "sampleCount": 1,
+      "sampleRate": 44100
+    }
+  },
+  "exact": {
+    "format": "m4a-macro-lines",
+    "generatedInclude": "build/audio/songs/SE_RG_HELP_CLOSE.inc",
+    "authoritative": true,
+    "lines": [
+      "\t.globl SongTrack_SE_RG_HELP_CLOSE_01",
+      "SongTrack_SE_RG_HELP_CLOSE_01: @ 0x0886F73C",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_tempo 0xD2",
+      "\tm4a_voice 0x18",
+      "\tm4a_lfos 0x2C",
+      "\tm4a_bendr 0x0C",
+      "\tm4a_vol 0x5F",
+      "\tm4a_pan 0x70",
+      "\tm4a_note_key_vel 0xD3, 0x56, 0x5C @ N04",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_pan 0x00",
+      "\tm4a_note_key_vel 0xD3, 0x56, 0x20 @ N04",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_pan 0x60",
+      "\tm4a_note_key_vel 0xD3, 0x51, 0x60 @ N04",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_pan 0x7F",
+      "\tm4a_note_key_vel 0xD3, 0x51, 0x20 @ N04",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_pan 0x60",
+      "\tm4a_note_key_vel 0xD3, 0x4E, 0x5C @ N04",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_pan 0x00",
+      "\tm4a_note_key_vel 0xD3, 0x4E, 0x20 @ N04",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_pan 0x50",
+      "\tm4a_note_key_vel 0xD3, 0x4C, 0x5C @ N04",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_pan 0x7F",
+      "\tm4a_note_key_vel 0xD3, 0x4C, 0x20 @ N04",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_pan 0x19",
+      "\tm4a_note_key_vel 0xD3, 0x4A, 0x60 @ N04",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_pan 0x7F",
+      "\tm4a_note_key_vel 0xD3, 0x4A, 0x20 @ N04",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_pan 0x00",
+      "\tm4a_note 0xD3 @ N04",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_pan 0x7F",
+      "\tm4a_note_key_vel 0xD3, 0x4A, 0x10 @ N04",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_pan 0x00",
+      "\tm4a_note_key_vel 0xD3, 0x4A, 0x0C @ N04",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_pan 0x7F",
+      "\tm4a_note_key_vel 0xD3, 0x4A, 0x04 @ N04",
+      "\tm4a_wait 0x92 @ W18",
+      "\tm4a_fine",
+      "\tm4a_running_note_key 0x00 @ N04 (running status)",
+      "",
+      "\t.globl SongHeader_SE_RG_HELP_CLOSE",
+      "SongHeader_SE_RG_HELP_CLOSE: @ 0x0886F79C",
+      "\t@ M4A song header: song 258 (SE_RG_HELP_CLOSE)",
+      "\tm4a_song_header 1, 0, 5, 0xB2, VoiceGroup_JP_08627C74",
+      "\t.4byte SongTrack_SE_RG_HELP_CLOSE_01"
+    ]
+  },
+  "tracks": [
+    {
+      "label": "SongTrack_SE_RG_HELP_CLOSE_01",
+      "address": "0x0886F73C",
+      "sourceLines": [
+        2,
+        55
+      ],
+      "commandCount": 50,
+      "previewTicks": 96,
+      "previewNoteEvents": 14,
+      "previewIgnored": {}
+    }
+  ]
+}

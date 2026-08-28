@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "id": "SE_M_TRI_ATTACK",
+  "mode": "exact",
+  "songNumber": 220,
+  "symbol": "SongHeader_SE_M_TRI_ATTACK",
+  "voiceGroup": "VoiceGroup_JP_08625214",
+  "source": {
+    "kind": "m4a-macro",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
+    "songTable": "data/menus/modules/m4a/m4a_data.inc",
+    "headerAddress": "0x0886DECC"
+  },
+  "songTable": {
+    "songNumber": 220,
+    "ms": 1,
+    "me": 1
+  },
+  "header": {
+    "trackCount": 2,
+    "blockCount": 0,
+    "priority": 4,
+    "reverb": 178,
+    "voiceGroup": "VoiceGroup_JP_08625214"
+  },
+  "preview": {
+    "file": "preview.mid",
+    "format": "standard-midi",
+    "ticksPerQuarter": 24,
+    "loopCount": 1,
+    "m4aTempo": 110,
+    "midiBpm": 220,
+    "authoritative": false,
+    "limitations": [
+      "preview.midは試聴用で、M4A固有の制御フローを完全には保持しない。",
+      "音量、パン、音色、ベンド、モジュレーションは近似である。",
+      "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。"
+    ]
+  },
+  "editable": {
+    "midi": "studio.mid",
+    "trackMap": "track_map.json",
+    "layout": "source-track-program",
+    "authoritative": false,
+    "instrumentTrackCount": 2,
+    "limitations": [
+      "studio.midはDAW編集用の表示で、M4A固有の制御フローやrunning statusの正はexact.linesに残る。",
+      "各MIDIトラックは1つの(source track, M4A program)に対応し、SF2 presetもトラックごとに一意である。",
+      "15トラックを超える曲ではMIDI channelを再利用するため、音源対応はtrack_map.jsonのsf2Presetを正とする。"
+    ],
+    "soundfont": {
+      "file": "SE_M_TRI_ATTACK.sf2",
+      "bank": 0,
+      "presetLayout": "midi-track",
+      "presetCount": 2,
+      "sourceProgramCount": 2,
+      "sampleCount": 2,
+      "sampleRate": 44100
+    }
+  },
+  "exact": {
+    "format": "m4a-macro-lines",
+    "generatedInclude": "build/audio/songs/SE_M_TRI_ATTACK.inc",
+    "authoritative": true,
+    "lines": [
+      "\t.globl SongTrack_SE_M_TRI_ATTACK_01",
+      "SongTrack_SE_M_TRI_ATTACK_01: @ 0x0886DE6C",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_tempo 0x6E",
+      "\tm4a_voice 0x3A",
+      "\tm4a_bendr 0x18",
+      "\tm4a_pan 0x40",
+      "\tm4a_vol 0x13",
+      "\tm4a_bend 0x20",
+      "\tm4a_note_key_vel 0xDF, 0x2B, 0x7F @ N16",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_vol 0x2B",
+      "\tm4a_bend 0x2C",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_vol 0x48",
+      "\tm4a_bend 0x38",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_vol 0x5C",
+      "\tm4a_bend 0x47",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_vol 0x6D",
+      "\tm4a_bend 0x53",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_running_cmd_u8 0x5C @ BEND (running status)",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_running_cmd_u8 0x68 @ BEND (running status)",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_running_cmd_u8 0x5C @ BEND (running status)",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_vol 0x66",
+      "\tm4a_bend 0x53",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_vol 0x58",
+      "\tm4a_bend 0x45",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_vol 0x45",
+      "\tm4a_bend 0x37",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_vol 0x25",
+      "\tm4a_bend 0x2C",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_vol 0x11",
+      "\tm4a_bend 0x1E",
+      "\tm4a_wait 0x8A @ W10",
+      "\tm4a_fine",
+      "",
+      "\t.globl SongTrack_SE_M_TRI_ATTACK_02",
+      "SongTrack_SE_M_TRI_ATTACK_02: @ 0x0886DEB2",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_voice 0x04",
+      "\tm4a_vol 0x6E",
+      "\tm4a_note_key_vel 0xD1, 0x44, 0x20 @ N02",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_running_note_key 0x43 @ N02 (running status)",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_running_note_key 0x41 @ N02 (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_note_key 0x40 @ N02 (running status)",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_running_note_key 0x3E @ N02 (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_note_key 0x3C @ N02 (running status)",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_running_note_key 0x38 @ N02 (running status)",
+      "\tm4a_wait 0x8A @ W10",
+      "\tm4a_fine",
+      "\tm4a_running_note_key_vel_gate 0x00, 0x00, 0x00 @ N02 (running status)",
+      "",
+      "\t.globl SongHeader_SE_M_TRI_ATTACK",
+      "SongHeader_SE_M_TRI_ATTACK: @ 0x0886DECC",
+      "\t@ M4A song header: song 220 (SE_M_TRI_ATTACK)",
+      "\tm4a_song_header 2, 0, 4, 0xB2, VoiceGroup_JP_08625214",
+      "\t.4byte SongTrack_SE_M_TRI_ATTACK_01",
+      "\t.4byte SongTrack_SE_M_TRI_ATTACK_02"
+    ]
+  },
+  "tracks": [
+    {
+      "label": "SongTrack_SE_M_TRI_ATTACK_01",
+      "address": "0x0886DE6C",
+      "sourceLines": [
+        2,
+        48
+      ],
+      "commandCount": 43,
+      "previewTicks": 24,
+      "previewNoteEvents": 1,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_SE_M_TRI_ATTACK_02",
+      "address": "0x0886DEB2",
+      "sourceLines": [
+        50,
+        72
+      ],
+      "commandCount": 19,
+      "previewTicks": 24,
+      "previewNoteEvents": 7,
+      "previewIgnored": {}
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "song": "SE_M_STRENGTH",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 2,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P026",
+      "sourceTrack": 1,
+      "m4aProgram": 26,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 6,
+      "usedKeys": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_M_STRENGTH.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 26
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P005",
+      "sourceTrack": 2,
+      "m4aProgram": 5,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 8,
+      "usedKeys": [
+        53,
+        55,
+        56,
+        60
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_M_STRENGTH.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 5
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "SE_M_STRENGTH.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 2,
+    "sourceProgramCount": 2,
+    "sampleCount": 2,
+    "sampleRate": 44100
+  }
+}

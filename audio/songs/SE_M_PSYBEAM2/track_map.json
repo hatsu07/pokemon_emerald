@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "song": "SE_M_PSYBEAM2",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 2,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P045",
+      "sourceTrack": 1,
+      "m4aProgram": 45,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 4,
+      "usedKeys": [
+        56,
+        58
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_M_PSYBEAM2.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 45
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T01_P037",
+      "sourceTrack": 1,
+      "m4aProgram": 37,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 4,
+      "usedKeys": [
+        68,
+        70
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "SE_M_PSYBEAM2.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 37
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "SE_M_PSYBEAM2.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 2,
+    "sourceProgramCount": 2,
+    "sampleCount": 2,
+    "sampleRate": 44100
+  }
+}

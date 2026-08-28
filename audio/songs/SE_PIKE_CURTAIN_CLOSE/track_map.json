@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "song": "SE_PIKE_CURTAIN_CLOSE",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 3,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P038",
+      "sourceTrack": 1,
+      "m4aProgram": 38,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 12,
+      "usedKeys": [
+        44,
+        48,
+        52,
+        56,
+        60,
+        63,
+        64,
+        76
+      ],
+      "firstTick": 19,
+      "soundfont": {
+        "file": "SE_PIKE_CURTAIN_CLOSE.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 38
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P100",
+      "sourceTrack": 2,
+      "m4aProgram": 100,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 5,
+      "usedKeys": [
+        72,
+        82,
+        92,
+        99,
+        103
+      ],
+      "firstTick": 38,
+      "soundfont": {
+        "file": "SE_PIKE_CURTAIN_CLOSE.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 100
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P125",
+      "sourceTrack": 3,
+      "m4aProgram": 125,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 2,
+      "usedKeys": [
+        84,
+        91
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_PIKE_CURTAIN_CLOSE.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 125
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "SE_PIKE_CURTAIN_CLOSE.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 3,
+    "sourceProgramCount": 3,
+    "sampleCount": 3,
+    "sampleRate": 44100
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "song": "SE_M_WING_ATTACK",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 3,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P002",
+      "sourceTrack": 1,
+      "m4aProgram": 2,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 2,
+      "usedKeys": [
+        45
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_M_WING_ATTACK.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 2
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P027",
+      "sourceTrack": 2,
+      "m4aProgram": 27,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 1,
+      "usedKeys": [
+        55
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_M_WING_ATTACK.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 27
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T02_P025",
+      "sourceTrack": 2,
+      "m4aProgram": 25,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 1,
+      "usedKeys": [
+        80
+      ],
+      "firstTick": 14,
+      "soundfont": {
+        "file": "SE_M_WING_ATTACK.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 25
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "SE_M_WING_ATTACK.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 3,
+    "sourceProgramCount": 3,
+    "sampleCount": 2,
+    "sampleRate": 44100
+  }
+}

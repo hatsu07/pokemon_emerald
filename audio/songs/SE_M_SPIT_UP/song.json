@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "SE_M_SPIT_UP",
+  "mode": "exact",
+  "songNumber": 232,
+  "symbol": "SongHeader_SE_M_SPIT_UP",
+  "voiceGroup": "VoiceGroup_JP_08625214",
+  "source": {
+    "kind": "m4a-macro",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
+    "songTable": "data/menus/modules/m4a/m4a_data.inc",
+    "headerAddress": "0x0886E610"
+  },
+  "songTable": {
+    "songNumber": 232,
+    "ms": 1,
+    "me": 1
+  },
+  "header": {
+    "trackCount": 2,
+    "blockCount": 0,
+    "priority": 4,
+    "reverb": 178,
+    "voiceGroup": "VoiceGroup_JP_08625214"
+  },
+  "preview": {
+    "file": "preview.mid",
+    "format": "standard-midi",
+    "ticksPerQuarter": 24,
+    "loopCount": 1,
+    "m4aTempo": 75,
+    "midiBpm": 150,
+    "authoritative": false,
+    "limitations": [
+      "preview.midは試聴用で、M4A固有の制御フローを完全には保持しない。",
+      "音量、パン、音色、ベンド、モジュレーションは近似である。",
+      "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。"
+    ]
+  },
+  "editable": {
+    "midi": "studio.mid",
+    "trackMap": "track_map.json",
+    "layout": "source-track-program",
+    "authoritative": false,
+    "instrumentTrackCount": 2,
+    "limitations": [
+      "studio.midはDAW編集用の表示で、M4A固有の制御フローやrunning statusの正はexact.linesに残る。",
+      "各MIDIトラックは1つの(source track, M4A program)に対応し、SF2 presetもトラックごとに一意である。",
+      "15トラックを超える曲ではMIDI channelを再利用するため、音源対応はtrack_map.jsonのsf2Presetを正とする。"
+    ],
+    "soundfont": {
+      "file": "SE_M_SPIT_UP.sf2",
+      "bank": 0,
+      "presetLayout": "midi-track",
+      "presetCount": 2,
+      "sourceProgramCount": 2,
+      "sampleCount": 2,
+      "sampleRate": 44100
+    }
+  },
+  "exact": {
+    "format": "m4a-macro-lines",
+    "generatedInclude": "build/audio/songs/SE_M_SPIT_UP.inc",
+    "authoritative": true,
+    "lines": [
+      "\t.globl SongTrack_SE_M_SPIT_UP_01",
+      "SongTrack_SE_M_SPIT_UP_01: @ 0x0886E5BC",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_tempo 0x4B",
+      "\tm4a_voice 0x41",
+      "\tm4a_bendr 0x0C",
+      "\tm4a_vol 0x6E",
+      "\tm4a_pan 0x40",
+      "\tm4a_bend 0x40",
+      "\tm4a_note_key_vel 0xD2, 0x43, 0x70 @ N03",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_pan 0x39",
+      "\tm4a_bend 0x2F",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_pan 0x48",
+      "\tm4a_bend 0x1C",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_pan 0x40",
+      "\tm4a_bend 0x40",
+      "\tm4a_note_key 0xD2, 0x4F @ N03",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_pan 0x39",
+      "\tm4a_bend 0x4F",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_pan 0x48",
+      "\tm4a_bend 0x5C",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_pan 0x40",
+      "\tm4a_bend 0x40",
+      "\tm4a_note_key_vel 0xD2, 0x4F, 0x40 @ N03",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_pan 0x39",
+      "\tm4a_bend 0x4F",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_pan 0x48",
+      "\tm4a_bend 0x5C",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_fine",
+      "",
+      "\t.globl SongTrack_SE_M_SPIT_UP_02",
+      "SongTrack_SE_M_SPIT_UP_02: @ 0x0886E5FD",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_voice 0x39",
+      "\tm4a_vol 0x6E",
+      "\tm4a_note_key_vel 0xD2, 0x40, 0x34 @ N03",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_note 0xD2 @ N03",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_running_note_key_vel 0x40, 0x20 @ N03 (running status)",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_fine",
+      "",
+      "\t.globl SongHeader_SE_M_SPIT_UP",
+      "SongHeader_SE_M_SPIT_UP: @ 0x0886E610",
+      "\t@ M4A song header: song 232 (SE_M_SPIT_UP)",
+      "\tm4a_song_header 2, 0, 4, 0xB2, VoiceGroup_JP_08625214",
+      "\t.4byte SongTrack_SE_M_SPIT_UP_01",
+      "\t.4byte SongTrack_SE_M_SPIT_UP_02"
+    ]
+  },
+  "tracks": [
+    {
+      "label": "SongTrack_SE_M_SPIT_UP_01",
+      "address": "0x0886E5BC",
+      "sourceLines": [
+        2,
+        42
+      ],
+      "commandCount": 37,
+      "previewTicks": 15,
+      "previewNoteEvents": 3,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_SE_M_SPIT_UP_02",
+      "address": "0x0886E5FD",
+      "sourceLines": [
+        44,
+        60
+      ],
+      "commandCount": 13,
+      "previewTicks": 15,
+      "previewNoteEvents": 3,
+      "previewIgnored": {}
+    }
+  ]
+}

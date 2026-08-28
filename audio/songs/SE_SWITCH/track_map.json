@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "song": "SE_SWITCH",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 2,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P122",
+      "sourceTrack": 1,
+      "m4aProgram": 122,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 1,
+      "usedKeys": [
+        63
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_SWITCH.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 122
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T01_P126",
+      "sourceTrack": 1,
+      "m4aProgram": 126,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 2,
+      "usedKeys": [
+        80
+      ],
+      "firstTick": 2,
+      "soundfont": {
+        "file": "SE_SWITCH.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 126
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "SE_SWITCH.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 2,
+    "sourceProgramCount": 2,
+    "sampleCount": 1,
+    "sampleRate": 44100
+  }
+}

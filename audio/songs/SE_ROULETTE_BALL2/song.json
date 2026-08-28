@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "SE_ROULETTE_BALL2",
+  "mode": "exact",
+  "songNumber": 93,
+  "symbol": "SongHeader_SE_ROULETTE_BALL2",
+  "voiceGroup": "VoiceGroup_JP_08625214",
+  "source": {
+    "kind": "m4a-macro",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
+    "songTable": "data/menus/modules/m4a/m4a_data.inc",
+    "headerAddress": "0x08869960"
+  },
+  "songTable": {
+    "songNumber": 93,
+    "ms": 2,
+    "me": 2
+  },
+  "header": {
+    "trackCount": 1,
+    "blockCount": 0,
+    "priority": 2,
+    "reverb": 178,
+    "voiceGroup": "VoiceGroup_JP_08625214"
+  },
+  "preview": {
+    "file": "preview.mid",
+    "format": "standard-midi",
+    "ticksPerQuarter": 24,
+    "loopCount": 1,
+    "m4aTempo": 75,
+    "midiBpm": 150,
+    "authoritative": false,
+    "limitations": [
+      "preview.midは試聴用で、M4A固有の制御フローを完全には保持しない。",
+      "音量、パン、音色、ベンド、モジュレーションは近似である。",
+      "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。"
+    ]
+  },
+  "editable": {
+    "midi": "studio.mid",
+    "trackMap": "track_map.json",
+    "layout": "source-track-program",
+    "authoritative": false,
+    "instrumentTrackCount": 1,
+    "limitations": [
+      "studio.midはDAW編集用の表示で、M4A固有の制御フローやrunning statusの正はexact.linesに残る。",
+      "各MIDIトラックは1つの(source track, M4A program)に対応し、SF2 presetもトラックごとに一意である。",
+      "15トラックを超える曲ではMIDI channelを再利用するため、音源対応はtrack_map.jsonのsf2Presetを正とする。"
+    ],
+    "soundfont": {
+      "file": "SE_ROULETTE_BALL2.sf2",
+      "bank": 0,
+      "presetLayout": "midi-track",
+      "presetCount": 1,
+      "sourceProgramCount": 1,
+      "sampleCount": 1,
+      "sampleRate": 44100
+    }
+  },
+  "exact": {
+    "format": "m4a-macro-lines",
+    "generatedInclude": "build/audio/songs/SE_ROULETTE_BALL2.inc",
+    "authoritative": true,
+    "lines": [
+      "\t.globl SongTrack_SE_ROULETTE_BALL2_01",
+      "SongTrack_SE_ROULETTE_BALL2_01: @ 0x08869918",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_tempo 0x4B",
+      "\tm4a_voice 0x3F",
+      "\tm4a_bendr 0x06",
+      "\tm4a_vol 0x6E",
+      "\tm4a_bend 0x40",
+      "\tm4a_note_key_vel 0xF7, 0x3E, 0x7F @ N72",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_vol 0x6B",
+      "\tm4a_bend 0x3D",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_vol 0x6A",
+      "\tm4a_bend 0x3B",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_vol 0x68",
+      "\tm4a_bend 0x39",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_vol 0x66",
+      "\tm4a_bend 0x36",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_vol 0x61",
+      "\tm4a_bend 0x34",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_vol 0x5A",
+      "\tm4a_bend 0x32",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_vol 0x49",
+      "\tm4a_bend 0x2D",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_vol 0x3A",
+      "\tm4a_bend 0x28",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_vol 0x28",
+      "\tm4a_bend 0x23",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_vol 0x19",
+      "\tm4a_bend 0x1D",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_vol 0x0C",
+      "\tm4a_bend 0x12",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_fine",
+      "",
+      "\t.globl SongHeader_SE_ROULETTE_BALL2",
+      "SongHeader_SE_ROULETTE_BALL2: @ 0x08869960",
+      "\t@ M4A song header: song 93 (SE_ROULETTE_BALL2)",
+      "\tm4a_song_header 1, 0, 2, 0xB2, VoiceGroup_JP_08625214",
+      "\t.4byte SongTrack_SE_ROULETTE_BALL2_01"
+    ]
+  },
+  "tracks": [
+    {
+      "label": "SongTrack_SE_ROULETTE_BALL2_01",
+      "address": "0x08869918",
+      "sourceLines": [
+        2,
+        47
+      ],
+      "commandCount": 42,
+      "previewTicks": 72,
+      "previewNoteEvents": 1,
+      "previewIgnored": {}
+    }
+  ]
+}

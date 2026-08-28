@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "song": "SE_M_EARTHQUAKE",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 3,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P026",
+      "sourceTrack": 1,
+      "m4aProgram": 26,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 56,
+      "usedKeys": [
+        47,
+        48,
+        49
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_M_EARTHQUAKE.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 26
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P005",
+      "sourceTrack": 2,
+      "m4aProgram": 5,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 4,
+      "usedKeys": [
+        53,
+        55,
+        56
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "SE_M_EARTHQUAKE.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 5
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T02_P027",
+      "sourceTrack": 2,
+      "m4aProgram": 27,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 32,
+      "usedKeys": [
+        47
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "SE_M_EARTHQUAKE.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 27
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "SE_M_EARTHQUAKE.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 3,
+    "sourceProgramCount": 3,
+    "sampleCount": 2,
+    "sampleRate": 44100
+  }
+}

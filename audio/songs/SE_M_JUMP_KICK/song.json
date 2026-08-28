@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "SE_M_JUMP_KICK",
+  "mode": "exact",
+  "songNumber": 143,
+  "symbol": "SongHeader_SE_M_JUMP_KICK",
+  "voiceGroup": "VoiceGroup_JP_08625214",
+  "source": {
+    "kind": "m4a-macro",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
+    "songTable": "data/menus/modules/m4a/m4a_data.inc",
+    "headerAddress": "0x0886AF34"
+  },
+  "songTable": {
+    "songNumber": 143,
+    "ms": 1,
+    "me": 1
+  },
+  "header": {
+    "trackCount": 1,
+    "blockCount": 0,
+    "priority": 4,
+    "reverb": 178,
+    "voiceGroup": "VoiceGroup_JP_08625214"
+  },
+  "preview": {
+    "file": "preview.mid",
+    "format": "standard-midi",
+    "ticksPerQuarter": 24,
+    "loopCount": 1,
+    "m4aTempo": 90,
+    "midiBpm": 180,
+    "authoritative": false,
+    "limitations": [
+      "preview.midは試聴用で、M4A固有の制御フローを完全には保持しない。",
+      "音量、パン、音色、ベンド、モジュレーションは近似である。",
+      "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。"
+    ]
+  },
+  "editable": {
+    "midi": "studio.mid",
+    "trackMap": "track_map.json",
+    "layout": "source-track-program",
+    "authoritative": false,
+    "instrumentTrackCount": 2,
+    "limitations": [
+      "studio.midはDAW編集用の表示で、M4A固有の制御フローやrunning statusの正はexact.linesに残る。",
+      "各MIDIトラックは1つの(source track, M4A program)に対応し、SF2 presetもトラックごとに一意である。",
+      "15トラックを超える曲ではMIDI channelを再利用するため、音源対応はtrack_map.jsonのsf2Presetを正とする。"
+    ],
+    "soundfont": {
+      "file": "SE_M_JUMP_KICK.sf2",
+      "bank": 0,
+      "presetLayout": "midi-track",
+      "presetCount": 2,
+      "sourceProgramCount": 2,
+      "sampleCount": 2,
+      "sampleRate": 44100
+    }
+  },
+  "exact": {
+    "format": "m4a-macro-lines",
+    "generatedInclude": "build/audio/songs/SE_M_JUMP_KICK.inc",
+    "authoritative": true,
+    "lines": [
+      "\t.globl SongTrack_SE_M_JUMP_KICK_01",
+      "SongTrack_SE_M_JUMP_KICK_01: @ 0x0886AEF4",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_tempo 0x5A",
+      "\tm4a_voice 0x16",
+      "\tm4a_bendr 0x0C",
+      "\tm4a_pan 0x40",
+      "\tm4a_vol 0x6E",
+      "\tm4a_bend 0x34",
+      "\tm4a_note_key_vel 0xE2, 0x43, 0x6C @ N19",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_bend 0x3B",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_vol 0x65",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_pan 0x37",
+      "\tm4a_bend 0x48",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_vol 0x54",
+      "\tm4a_bend 0x44",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_pan 0x40",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_vol 0x40",
+      "\tm4a_bend 0x33",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_pan 0x48",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_vol 0x2D",
+      "\tm4a_bend 0x21",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_vol 0x20",
+      "\tm4a_pan 0x40",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_voice 0x02",
+      "\tm4a_wait 0x81 @ W01",
+      "\tm4a_vol 0x0D",
+      "\tm4a_bend 0x0C",
+      "\tm4a_wait 0x88 @ W08",
+      "\tm4a_fine",
+      "",
+      "\t.globl SongHeader_SE_M_JUMP_KICK",
+      "SongHeader_SE_M_JUMP_KICK: @ 0x0886AF34",
+      "\t@ M4A song header: song 143 (SE_M_JUMP_KICK)",
+      "\tm4a_song_header 1, 0, 4, 0xB2, VoiceGroup_JP_08625214",
+      "\t.4byte SongTrack_SE_M_JUMP_KICK_01"
+    ]
+  },
+  "tracks": [
+    {
+      "label": "SongTrack_SE_M_JUMP_KICK_01",
+      "address": "0x0886AEF4",
+      "sourceLines": [
+        2,
+        43
+      ],
+      "commandCount": 38,
+      "previewTicks": 24,
+      "previewNoteEvents": 1,
+      "previewIgnored": {}
+    }
+  ]
+}

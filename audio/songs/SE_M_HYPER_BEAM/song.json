@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "SE_M_HYPER_BEAM",
+  "mode": "exact",
+  "songNumber": 215,
+  "symbol": "SongHeader_SE_M_HYPER_BEAM",
+  "voiceGroup": "VoiceGroup_JP_08625214",
+  "source": {
+    "kind": "m4a-macro",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
+    "songTable": "data/menus/modules/m4a/m4a_data.inc",
+    "headerAddress": "0x0886D990"
+  },
+  "songTable": {
+    "songNumber": 215,
+    "ms": 1,
+    "me": 1
+  },
+  "header": {
+    "trackCount": 2,
+    "blockCount": 0,
+    "priority": 4,
+    "reverb": 178,
+    "voiceGroup": "VoiceGroup_JP_08625214"
+  },
+  "preview": {
+    "file": "preview.mid",
+    "format": "standard-midi",
+    "ticksPerQuarter": 24,
+    "loopCount": 1,
+    "m4aTempo": 75,
+    "midiBpm": 150,
+    "authoritative": false,
+    "limitations": [
+      "preview.midは試聴用で、M4A固有の制御フローを完全には保持しない。",
+      "音量、パン、音色、ベンド、モジュレーションは近似である。",
+      "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。"
+    ]
+  },
+  "editable": {
+    "midi": "studio.mid",
+    "trackMap": "track_map.json",
+    "layout": "source-track-program",
+    "authoritative": false,
+    "instrumentTrackCount": 2,
+    "limitations": [
+      "studio.midはDAW編集用の表示で、M4A固有の制御フローやrunning statusの正はexact.linesに残る。",
+      "各MIDIトラックは1つの(source track, M4A program)に対応し、SF2 presetもトラックごとに一意である。",
+      "15トラックを超える曲ではMIDI channelを再利用するため、音源対応はtrack_map.jsonのsf2Presetを正とする。"
+    ],
+    "soundfont": {
+      "file": "SE_M_HYPER_BEAM.sf2",
+      "bank": 0,
+      "presetLayout": "midi-track",
+      "presetCount": 2,
+      "sourceProgramCount": 2,
+      "sampleCount": 2,
+      "sampleRate": 44100
+    }
+  },
+  "exact": {
+    "format": "m4a-macro-lines",
+    "generatedInclude": "build/audio/songs/SE_M_HYPER_BEAM.inc",
+    "authoritative": true,
+    "lines": [
+      "\t.globl SongTrack_SE_M_HYPER_BEAM_01",
+      "SongTrack_SE_M_HYPER_BEAM_01: @ 0x0886D944",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_tempo 0x4B",
+      "\tm4a_voice 0x12",
+      "\tm4a_vol 0x6E",
+      "\tm4a_bendr 0x0C",
+      "\tm4a_pan 0x40",
+      "\tm4a_bend 0x40",
+      "\tm4a_note_key_vel 0xD1, 0x40, 0x7F @ N02",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_note_key 0xD0, 0x46 @ N01",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_note_key 0xD1, 0x43 @ N02",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_note_key 0xD0, 0x49 @ N01",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_pan 0x47",
+      "\tm4a_note_key_vel 0xD1, 0x40, 0x48 @ N02",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_note_key 0xD0, 0x46 @ N01",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_pan 0x39",
+      "\tm4a_note_key_vel 0xD1, 0x43, 0x28 @ N02",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_note_key 0xD0, 0x49 @ N01",
+      "\tm4a_wait 0x83 @ W03",
+      "\tm4a_fine",
+      "",
+      "\t.globl SongTrack_SE_M_HYPER_BEAM_02",
+      "SongTrack_SE_M_HYPER_BEAM_02: @ 0x0886D972",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_voice 0x05",
+      "\tm4a_vol 0x6E",
+      "\tm4a_note_key_vel 0xD0, 0x3C, 0x28 @ N01",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_note 0xD0 @ N01",
+      "\tm4a_wait 0x84 @ W04",
+      "\tm4a_note 0xD0 @ N01",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_note 0xD0 @ N01",
+      "\tm4a_wait 0x84 @ W04",
+      "\tm4a_note_key_vel 0xD0, 0x3C, 0x14 @ N01",
+      "\tm4a_wait 0x82 @ W02",
+      "\tm4a_note 0xD0 @ N01",
+      "\tm4a_wait 0x84 @ W04",
+      "\tm4a_pend",
+      "\tm4a_patt 0x0886D982",
+      "\tm4a_fine",
+      "\tm4a_running_note_key 0x00 @ N01 (running status)",
+      "",
+      "\t.globl SongHeader_SE_M_HYPER_BEAM",
+      "SongHeader_SE_M_HYPER_BEAM: @ 0x0886D990",
+      "\t@ M4A song header: song 215 (SE_M_HYPER_BEAM)",
+      "\tm4a_song_header 2, 0, 4, 0xB2, VoiceGroup_JP_08625214",
+      "\t.4byte SongTrack_SE_M_HYPER_BEAM_01",
+      "\t.4byte SongTrack_SE_M_HYPER_BEAM_02"
+    ]
+  },
+  "tracks": [
+    {
+      "label": "SongTrack_SE_M_HYPER_BEAM_01",
+      "address": "0x0886D944",
+      "sourceLines": [
+        2,
+        31
+      ],
+      "commandCount": 26,
+      "previewTicks": 24,
+      "previewNoteEvents": 8,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_SE_M_HYPER_BEAM_02",
+      "address": "0x0886D972",
+      "sourceLines": [
+        33,
+        55
+      ],
+      "commandCount": 19,
+      "previewTicks": 24,
+      "previewNoteEvents": 8,
+      "previewIgnored": {}
+    }
+  ]
+}
