@@ -2314,7 +2314,7 @@ _0802B7F4:
 	bne _0802B844
 	ldr r0, [r4]
 	ldrh r0, [r0, #0x3e]
-	bl sub_0802D574
+	bl PrintPrizeFilledBagMessage
 	b _0802B856
 	.align 2, 0
 _0802B840: .4byte 0x020229B0
@@ -2327,7 +2327,7 @@ _0802B84C:
 	ldr r4, _0802B860
 	ldr r0, [r4]
 	ldrh r0, [r0, #0x3e]
-	bl sub_0802D5EC
+	bl PrintNoRoomForPrizeMessage
 _0802B856:
 	ldr r1, [r4]
 	movs r0, #4
@@ -6284,8 +6284,8 @@ _0802D56C: .4byte 0x085CCE36
 _0802D570: .4byte 0x0000016F
 	thumb_func_end PrintPrizeMessage
 
-	thumb_func_start sub_0802D574
-sub_0802D574: @ 0x0802D574
+	thumb_func_start PrintPrizeFilledBagMessage
+PrintPrizeFilledBagMessage: @ 0x0802D574
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x10
@@ -6337,10 +6337,10 @@ sub_0802D574: @ 0x0802D574
 	.align 2, 0
 _0802D5E4: .4byte 0x020229B4
 _0802D5E8: .4byte gPokemonJumpData_085CCE52
-	thumb_func_end sub_0802D574
+	thumb_func_end PrintPrizeFilledBagMessage
 
-	thumb_func_start sub_0802D5EC
-sub_0802D5EC: @ 0x0802D5EC
+	thumb_func_start PrintNoRoomForPrizeMessage
+PrintNoRoomForPrizeMessage: @ 0x0802D5EC
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x10
@@ -6392,7 +6392,7 @@ sub_0802D5EC: @ 0x0802D5EC
 	.align 2, 0
 _0802D65C: .4byte 0x020229B4
 _0802D660: .4byte gPokemonJumpData_085CCE65
-	thumb_func_end sub_0802D5EC
+	thumb_func_end PrintNoRoomForPrizeMessage
 
 	thumb_func_start DoPrizeMessageAndFanfare
 DoPrizeMessageAndFanfare: @ 0x0802D664
