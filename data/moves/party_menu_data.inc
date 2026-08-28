@@ -17,9 +17,9 @@ gLz77Asset_08D96E0C: @ 0x08D96E0C
 gPartyMenuPokeball_Pal: @ 0x08D96F20
 	.incbin "build/graphics/party_menu/pokeball_palette_rom_exact.gbapal.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_08D96F44
-gLz77Asset_08D96F44: @ 0x08D96F44
-	.incbin "build/assets/lz77_raw/08D96F44.bin.lz"
+	.globl gStatusGfx_Icons
+gStatusGfx_Icons: @ 0x08D96F44
+	.incbin "build/graphics/interface/status_icons_rom_exact.4bpp.lz"
 	.globl gStatusPal_Icons
 gStatusPal_Icons: @ 0x08D971A4
 	.incbin "build/graphics/interface/status_icons_palette_rom_exact.gbapal.lz"

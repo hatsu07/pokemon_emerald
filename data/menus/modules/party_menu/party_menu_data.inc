@@ -420,7 +420,7 @@ gPartyMenuData_085E18B0: @ 0x085E18B0
 	@ analyzed canonical ROM range 0x085E18B0-0x085E18B7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085E18B0 size=0x4 source=v53_repeated_layout_exact_elf_symbol
-	.4byte gLz77Asset_08D96F44
+	.4byte gStatusGfx_Icons
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085E18B4 parent=gPartyMenuData_085E18B0 sheetSize=0x400 tag=0x4B2
 	@ ANALYSIS: SOURCE_RANGE addr=0x085E18B4 size=0x4
 	.2byte 0x400, 0x4B2 @ size, tag

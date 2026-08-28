@@ -1903,6 +1903,22 @@
       "source_kind": "u16_le_text",
       "source": "graphics/summary_screen/move_select.palette.u16",
       "semantic_role": "palette"
+    },
+    "build/graphics/interface/status_icons_rom_exact.4bpp.lz": {
+      "key": "08D96F44",
+      "source_kind": "png",
+      "source": "graphics/interface/status_icons.png",
+      "width": 32,
+      "height": 64,
+      "semantic_role": "status_icon_gfx"
+    },
+    "build/graphics/summary_screen/move_select_rom_exact.4bpp.lz": {
+      "key": "08D97CBC",
+      "source_kind": "png",
+      "source": "graphics/summary_screen/move_select.png",
+      "width": 16,
+      "height": 128,
+      "semantic_role": "summary_move_select_gfx"
     }
   }
 }

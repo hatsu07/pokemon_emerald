@@ -7,9 +7,9 @@ gMoveTypes_Pal: @ 0x08D97C54
 	@ ANALYSIS: 3 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/summary_screen/move_types_palette_rom_exact.gbapal.lz"
 	.byte 0x00
-	.globl gLz77Asset_08D97CBC
-gLz77Asset_08D97CBC: @ 0x08D97CBC
-	.incbin "build/assets/lz77_raw/08D97CBC.bin.lz"
+	.globl gSummaryMoveSelect_Gfx
+gSummaryMoveSelect_Gfx: @ 0x08D97CBC
+	.incbin "build/graphics/summary_screen/move_select_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
 	.globl gSummaryMoveSelect_Pal
 gSummaryMoveSelect_Pal: @ 0x08D97DB8

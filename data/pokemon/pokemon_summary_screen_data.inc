@@ -36,7 +36,7 @@ gPokemonSummaryScreenData_085ED4C4: @ 0x085ED4C4
 	@ analyzed canonical ROM range 0x085ED4C4-0x085ED4CB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085ED4C4 size=0x4 source=v53_repeated_layout_exact_elf_symbol
-	.4byte gLz77Asset_08D97CBC
+	.4byte gSummaryMoveSelect_Gfx
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085ED4C8 parent=gPokemonSummaryScreenData_085ED4C4 sheetSize=0x400 tag=0x7530
 	@ ANALYSIS: SOURCE_RANGE addr=0x085ED4C8 size=0x4
 	.2byte 0x400, 0x7530 @ size, tag
@@ -70,7 +70,7 @@ gPokemonSummaryScreenData_085ED548: @ 0x085ED548
 	@ analyzed canonical ROM range 0x085ED548-0x085ED54F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085ED548 size=0x4 source=v53_repeated_layout_exact_elf_symbol
-	.4byte gLz77Asset_08D96F44
+	.4byte gStatusGfx_Icons
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085ED54C parent=gPokemonSummaryScreenData_085ED548 sheetSize=0x380 tag=0x7531
 	@ ANALYSIS: SOURCE_RANGE addr=0x085ED54C size=0x4
 	.2byte 0x380, 0x7531 @ size, tag
