@@ -518,3 +518,13 @@ replace_linker_text_placement(
     "${CONTEST_GET_STAR_TILE_OFFSET_NEW_PLACEMENT}"
     "Batch425 GetStarTileOffset")
 # END MATCHING AGBCC CONTEST GET_STAR_TILE_OFFSET BATCH425
+# BEGIN MATCHING AGBCC MYSTERY_GIFT_MENU GET_MYSTERY_GIFT_BASE_BLOCK BATCH426
+string(CONCAT MYSTERY_GIFT_MENU_GET_MYSTERY_GIFT_BASE_BLOCK_NEW_PLACEMENT
+    "${ASM_BUILD_DIR}/mystery_gift_menu_before_get_base_block.o(.text);\\n"
+    "        ${C_BUILD_DIR}/mystery_gift_menu_get_base_block.o(.text);\\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_menu_after_get_base_block.o(.text);")
+replace_linker_text_placement(
+    mystery_gift_menu
+    "${MYSTERY_GIFT_MENU_GET_MYSTERY_GIFT_BASE_BLOCK_NEW_PLACEMENT}"
+    "Batch426 GetMysteryGiftBaseBlock")
+# END MATCHING AGBCC MYSTERY_GIFT_MENU GET_MYSTERY_GIFT_BASE_BLOCK BATCH426
