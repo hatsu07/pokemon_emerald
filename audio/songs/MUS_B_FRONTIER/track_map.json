@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_B_FRONTIER",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 15,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P056",
+      "sourceTrack": 1,
+      "m4aProgram": 56,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 24,
+      "usedKeys": [
+        71,
+        76,
+        78,
+        83
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_B_FRONTIER.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P048",
+      "sourceTrack": 2,
+      "m4aProgram": 48,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 20,
+      "usedKeys": [
+        71,
+        76,
+        78,
+        81,
+        83,
+        88,
+        90
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_B_FRONTIER.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P087",
+      "sourceTrack": 3,
+      "m4aProgram": 87,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 229,
+      "usedKeys": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        59,
+        61
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_B_FRONTIER.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 87
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P056",
+      "sourceTrack": 4,
+      "m4aProgram": 56,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 86,
+      "usedKeys": [
+        64,
+        66,
+        71,
+        73,
+        75,
+        76,
+        77,
+        78
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_B_FRONTIER.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T04_P060",
+      "sourceTrack": 4,
+      "m4aProgram": 60,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 22,
+      "usedKeys": [
+        59,
+        61,
+        63,
+        64,
+        66
+      ],
+      "firstTick": 228,
+      "soundfont": {
+        "file": "MUS_B_FRONTIER.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 60
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T04_P046",
+      "sourceTrack": 4,
+      "m4aProgram": 46,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 142,
+      "usedKeys": [
+        59,
+        64,
+        66,
+        67,
+        68,
+        69,
+        71,
+        73,
+        76,
+        78,
+        79,
+        80,
+        81,
+        83,
+        85,
+        88,
+        90,
+        92
+      ],
+      "firstTick": 602,
+      "soundfont": {
+        "file": "MUS_B_FRONTIER.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 46
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T04_P014",
+      "sourceTrack": 4,
+      "m4aProgram": 14,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 14,
+      "usedKeys": [
+        77,
+        80,
+        83,
+        85,
+        87,
+        90
+      ],
+      "firstTick": 1500,
+      "soundfont": {
+        "file": "MUS_B_FRONTIER.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 14
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T05_P048",
+      "sourceTrack": 5,
+      "m4aProgram": 48,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 128,
+      "usedKeys": [
+        61,
+        63,
+        64,
+        66,
+        68,
+        69,
+        71,
+        73,
+        75,
+        76,
+        78,
+        80,
+        81,
+        83
+      ],
+      "firstTick": 636,
+      "soundfont": {
+        "file": "MUS_B_FRONTIER.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T06_P047",
+      "sourceTrack": 6,
+      "m4aProgram": 47,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 96,
+      "usedKeys": [
+        40,
+        42,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        51,
+        52,
+        54,
+        57,
+        58,
+        59,
+        61
+      ],
+      "firstTick": 204,
+      "soundfont": {
+        "file": "MUS_B_FRONTIER.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 47
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T06_P014",
+      "sourceTrack": 6,
+      "m4aProgram": 14,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 8,
+      "usedKeys": [
+        76,
+        80,
+        83,
+        88
+      ],
+      "firstTick": 1020,
+      "soundfont": {
+        "file": "MUS_B_FRONTIER.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 14
+      }
+    },
+    {
+      "midiTrackIndex": 11,
+      "name": "T07_P080",
+      "sourceTrack": 7,
+      "m4aProgram": 80,
+      "midiProgram": 10,
+      "bank": 0,
+      "sf2Preset": 10,
+      "preset": 10,
+      "midiChannel": 12,
+      "noteEvents": 205,
+      "usedKeys": [
+        51,
+        54,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        73,
+        74,
+        75,
+        76,
+        78
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_B_FRONTIER.sf2",
+        "bank": 0,
+        "preset": 10,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 12,
+      "name": "T08_P083",
+      "sourceTrack": 8,
+      "m4aProgram": 83,
+      "midiProgram": 11,
+      "bank": 0,
+      "sf2Preset": 11,
+      "preset": 11,
+      "midiChannel": 13,
+      "noteEvents": 24,
+      "usedKeys": [
+        71,
+        76,
+        78,
+        83
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_B_FRONTIER.sf2",
+        "bank": 0,
+        "preset": 11,
+        "m4aProgram": 83
+      }
+    },
+    {
+      "midiTrackIndex": 13,
+      "name": "T08_P092",
+      "sourceTrack": 8,
+      "m4aProgram": 92,
+      "midiProgram": 12,
+      "bank": 0,
+      "sf2Preset": 12,
+      "preset": 12,
+      "midiChannel": 14,
+      "noteEvents": 40,
+      "usedKeys": [
+        64,
+        66,
+        68,
+        69,
+        71,
+        73,
+        74
+      ],
+      "firstTick": 228,
+      "soundfont": {
+        "file": "MUS_B_FRONTIER.sf2",
+        "bank": 0,
+        "preset": 12,
+        "m4aProgram": 92
+      }
+    },
+    {
+      "midiTrackIndex": 14,
+      "name": "T08_P084",
+      "sourceTrack": 8,
+      "m4aProgram": 84,
+      "midiProgram": 13,
+      "bank": 0,
+      "sf2Preset": 13,
+      "preset": 13,
+      "midiChannel": 15,
+      "noteEvents": 94,
+      "usedKeys": [
+        71,
+        72,
+        73,
+        75,
+        76,
+        78,
+        80,
+        81,
+        83
+      ],
+      "firstTick": 1124,
+      "soundfont": {
+        "file": "MUS_B_FRONTIER.sf2",
+        "bank": 0,
+        "preset": 13,
+        "m4aProgram": 84
+      }
+    },
+    {
+      "midiTrackIndex": 15,
+      "name": "T09_P001",
+      "sourceTrack": 9,
+      "m4aProgram": 1,
+      "midiProgram": 14,
+      "bank": 0,
+      "sf2Preset": 14,
+      "preset": 14,
+      "midiChannel": 16,
+      "noteEvents": 708,
+      "usedKeys": [
+        40,
+        49,
+        54,
+        57
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_B_FRONTIER.sf2",
+        "bank": 0,
+        "preset": 14,
+        "m4aProgram": 1
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_B_FRONTIER.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 15,
+    "sourceProgramCount": 12,
+    "sampleCount": 17,
+    "sampleRate": 44100
+  }
+}

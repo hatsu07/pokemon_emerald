@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_GSC_PEWTER",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 4,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P001",
+      "sourceTrack": 1,
+      "m4aProgram": 1,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 315,
+      "usedKeys": [
+        55,
+        60,
+        62,
+        64,
+        65,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        76,
+        77,
+        79,
+        81,
+        87,
+        88
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_GSC_PEWTER.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P001",
+      "sourceTrack": 2,
+      "m4aProgram": 1,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 283,
+      "usedKeys": [
+        43,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        65
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_GSC_PEWTER.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P001",
+      "sourceTrack": 3,
+      "m4aProgram": 1,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 255,
+      "usedKeys": [
+        67,
+        69,
+        71,
+        72,
+        74,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        86
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_GSC_PEWTER.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P000",
+      "sourceTrack": 4,
+      "m4aProgram": 0,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 492,
+      "usedKeys": [
+        36,
+        40,
+        46,
+        54
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_GSC_PEWTER.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 0
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_GSC_PEWTER.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 4,
+    "sourceProgramCount": 2,
+    "sampleCount": 7,
+    "sampleRate": 44100
+  }
+}

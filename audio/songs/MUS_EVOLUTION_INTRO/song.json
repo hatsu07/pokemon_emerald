@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "id": "MUS_EVOLUTION_INTRO",
+  "mode": "exact",
+  "songNumber": 376,
+  "symbol": "SongHeader_MUS_EVOLUTION_INTRO",
+  "voiceGroup": "VoiceGroup_JP_08602EC4",
+  "source": {
+    "kind": "m4a-macro",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_876047_text.inc",
+    "songTable": "data/menus/modules/m4a/m4a_data.inc",
+    "headerAddress": "0x0887CEEC"
+  },
+  "songTable": {
+    "songNumber": 376,
+    "ms": 2,
+    "me": 2
+  },
+  "header": {
+    "trackCount": 4,
+    "blockCount": 0,
+    "priority": 0,
+    "reverb": 178,
+    "voiceGroup": "VoiceGroup_JP_08602EC4"
+  },
+  "preview": {
+    "file": "preview.mid",
+    "format": "standard-midi",
+    "ticksPerQuarter": 24,
+    "loopCount": 1,
+    "m4aTempo": 60,
+    "midiBpm": 120,
+    "authoritative": false,
+    "limitations": [
+      "preview.midは試聴用で、M4A固有の制御フローを完全には保持しない。",
+      "音量、パン、音色、ベンド、モジュレーションは近似である。",
+      "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。"
+    ]
+  },
+  "editable": {
+    "midi": "studio.mid",
+    "trackMap": "track_map.json",
+    "layout": "source-track-program",
+    "authoritative": false,
+    "instrumentTrackCount": 4,
+    "limitations": [
+      "studio.midはDAW編集用の表示で、M4A固有の制御フローやrunning statusの正はexact.linesに残る。",
+      "各MIDIトラックは1つの(source track, M4A program)に対応し、SF2 presetもトラックごとに一意である。",
+      "15トラックを超える曲ではMIDI channelを再利用するため、音源対応はtrack_map.jsonのsf2Presetを正とする。"
+    ],
+    "soundfont": {
+      "file": "MUS_EVOLUTION_INTRO.sf2",
+      "bank": 0,
+      "presetLayout": "midi-track",
+      "presetCount": 4,
+      "sourceProgramCount": 4,
+      "sampleCount": 3,
+      "sampleRate": 44100
+    }
+  },
+  "exact": {
+    "format": "m4a-macro-lines",
+    "generatedInclude": "build/audio/songs/MUS_EVOLUTION_INTRO.inc",
+    "authoritative": true,
+    "lines": [
+      "\t.globl SongTrack_MUS_EVOLUTION_INTRO_01",
+      "SongTrack_MUS_EVOLUTION_INTRO_01: @ 0x0887CE9C",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_tempo 0x3C",
+      "\tm4a_voice 0x2F",
+      "\tm4a_vol 0x50",
+      "\tm4a_pan 0x38",
+      "\tm4a_note_key_vel 0xE7, 0x32, 0x7F @ N24",
+      "\tm4a_wait 0xA0 @ W48",
+      "\tm4a_fine",
+      "\t.globl SongTrack_MUS_EVOLUTION_INTRO_02",
+      "SongTrack_MUS_EVOLUTION_INTRO_02: @ 0x0887CEAB",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_voice 0x50",
+      "\tm4a_vol 0x50",
+      "\tm4a_xcmd_u8 0x08, 0x08 @ XIECV",
+      "\tm4a_running_xcmd_u8 0x09, 0x08 @ XIECL (running status)",
+      "\tm4a_pan 0x40",
+      "\tm4a_note_key_vel 0xD5, 0x4F, 0x50 @ N06",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_running_note_key 0x4A @ N06 (running status)",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_running_note_key 0x4F @ N06 (running status)",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_running_note_key 0x4A @ N06 (running status)",
+      "\tm4a_wait 0x9A @ W30",
+      "\tm4a_fine",
+      "\t.globl SongTrack_MUS_EVOLUTION_INTRO_03",
+      "SongTrack_MUS_EVOLUTION_INTRO_03: @ 0x0887CEC3",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_voice 0x52",
+      "\tm4a_xcmd_u8 0x08, 0x08 @ XIECV",
+      "\tm4a_running_xcmd_u8 0x09, 0x08 @ XIECL (running status)",
+      "\tm4a_vol 0x50",
+      "\tm4a_bend 0x42",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_note_key_vel 0xD5, 0x4F, 0x20 @ N06",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_running_note_key 0x4A @ N06 (running status)",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_running_note_key 0x4F @ N06 (running status)",
+      "\tm4a_wait 0x86 @ W06",
+      "\tm4a_running_note_key 0x4A @ N06 (running status)",
+      "\tm4a_wait 0x98 @ W24",
+      "\tm4a_fine",
+      "\t.globl SongTrack_MUS_EVOLUTION_INTRO_04",
+      "SongTrack_MUS_EVOLUTION_INTRO_04: @ 0x0887CEDC",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_keysh 0x00",
+      "\tm4a_voice 0x00",
+      "\tm4a_vol 0x50",
+      "\tm4a_pan 0x57",
+      "\tm4a_note_key_vel 0xEF, 0x3B, 0x64 @ N48",
+      "\tm4a_wait 0xA0 @ W48",
+      "\tm4a_fine",
+      "\tm4a_running_note_key_vel_gate 0x00, 0x00, 0x00 @ N48 (running status)",
+      "\t.globl SongHeader_MUS_EVOLUTION_INTRO",
+      "SongHeader_MUS_EVOLUTION_INTRO: @ 0x0887CEEC",
+      "\t@ M4A song header: song 376 (MUS_EVOLUTION_INTRO)",
+      "\tm4a_song_header 4, 0, 0, 0xB2, VoiceGroup_JP_08602EC4",
+      "\t.4byte SongTrack_MUS_EVOLUTION_INTRO_01",
+      "\t.4byte SongTrack_MUS_EVOLUTION_INTRO_02",
+      "\t.4byte SongTrack_MUS_EVOLUTION_INTRO_03",
+      "\t.4byte SongTrack_MUS_EVOLUTION_INTRO_04",
+      ""
+    ]
+  },
+  "tracks": [
+    {
+      "label": "SongTrack_MUS_EVOLUTION_INTRO_01",
+      "address": "0x0887CE9C",
+      "sourceLines": [
+        2984,
+        2994
+      ],
+      "commandCount": 8,
+      "previewTicks": 48,
+      "previewNoteEvents": 1,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_MUS_EVOLUTION_INTRO_02",
+      "address": "0x0887CEAB",
+      "sourceLines": [
+        2996,
+        3013
+      ],
+      "commandCount": 15,
+      "previewTicks": 48,
+      "previewNoteEvents": 4,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_MUS_EVOLUTION_INTRO_03",
+      "address": "0x0887CEC3",
+      "sourceLines": [
+        3015,
+        3033
+      ],
+      "commandCount": 16,
+      "previewTicks": 48,
+      "previewNoteEvents": 4,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_MUS_EVOLUTION_INTRO_04",
+      "address": "0x0887CEDC",
+      "sourceLines": [
+        3035,
+        3045
+      ],
+      "commandCount": 8,
+      "previewTicks": 48,
+      "previewNoteEvents": 1,
+      "previewIgnored": {}
+    }
+  ]
+}

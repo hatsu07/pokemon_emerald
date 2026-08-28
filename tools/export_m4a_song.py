@@ -222,6 +222,26 @@ def find_label(lines: list[str], label: str) -> tuple[int, int]:
     raise ValueError(f"label not found: {label}")
 
 
+def top_level_label_block(lines: list[str], label: str) -> tuple[int, int]:
+    label_index, _address = find_label(lines, label)
+    start = label_index
+    while start > 0 and lines[start - 1].lstrip().startswith(".globl "):
+        start -= 1
+
+    end = len(lines)
+    for i in range(label_index + 1, len(lines)):
+        m = LABEL_RE.match(lines[i])
+        if m and (
+            m.group("label").startswith("SongTrack_")
+            or m.group("label").startswith("SongHeader_")
+        ):
+            end = i
+            while end > label_index + 1 and lines[end - 1].lstrip().startswith(".globl "):
+                end -= 1
+            break
+    return start, end
+
+
 def find_song_table_entry(
     lines: list[str], header_label: str, expected_song_number: int | None
 ) -> dict[str, int] | None:
@@ -259,31 +279,14 @@ def parse_header(lines: list[str], header_label: str) -> tuple[int, dict[str, in
     return address, header, tracks
 
 
-def song_source_lines(lines: list[str], first_track: str, next_song_prefix: str) -> list[str]:
-    start, _address = find_label(lines, first_track)
-    while start > 0 and lines[start - 1].lstrip().startswith(".globl "):
-        start -= 1
-
-    end = len(lines)
-    for i in range(start + 1, len(lines)):
-        if lines[i].lstrip().startswith(".globl ") and next_song_prefix in lines[i]:
-            end = i
-            break
-
-    return lines[start:end]
+def song_source_lines_by_labels(lines: list[str], labels: list[str]) -> list[str]:
+    spans = [top_level_label_block(lines, label) for label in labels]
+    return lines[min(start for start, _end in spans):max(end for _start, end in spans)]
 
 
 def parse_track(lines: list[str], label: str) -> TrackBlock:
     start, address = find_label(lines, label)
-    end = len(lines)
-    for i in range(start + 1, len(lines)):
-        m = LABEL_RE.match(lines[i])
-        if m and (
-            m.group("label").startswith("SongTrack_")
-            or m.group("label").startswith("SongHeader_")
-        ):
-            end = i
-            break
+    _block_start, end = top_level_label_block(lines, label)
 
     source_lines = [
         SourceLine(number=i + 1, text=lines[i])
@@ -900,13 +903,13 @@ def write_studio_midi(
     chunks = [chunk(b"MTrk", bytes(meta))]
     map_tracks = []
     channels = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15]
-    if len(all_lanes) > len(channels):
+    if len(all_lanes) > 128:
         raise ValueError(
-            f"studio export needs {len(all_lanes)} MIDI channels; "
-            f"only {len(channels)} melodic channels are supported"
+            f"studio export needs {len(all_lanes)} SF2 presets; "
+            "standard MIDI program changes can address only 128 presets"
         )
     for lane_index, lane in enumerate(all_lanes, 1):
-        channel = channels[lane_index - 1]
+        channel = channels[(lane_index - 1) % len(channels)]
         sf2_preset = lane_index - 1
         lane.sf2_preset = sf2_preset
         lane_events = list(lane.events)
@@ -1638,16 +1641,22 @@ def write_preview_midi(path: Path, song_id: str, tracks: list[TrackBlock], loop_
     return results
 
 
-def run(args: argparse.Namespace) -> int:
-    song_id = args.song_id
+def export_song(
+    song_id: str,
+    *,
+    song_number: int | None,
+    source_lines: list[str],
+    table_lines: list[str],
+    output_root: Path,
+    source_path: Path,
+    song_table_path: Path,
+    preview_loops: int,
+    audio_rom: Path,
+    direct_sound_manifest: Path,
+) -> dict:
     header_label = f"SongHeader_{song_id}"
-    source_path = ROOT / args.source
-    table_path = ROOT / args.song_table
-    output_dir = ROOT / args.output_root / song_id
+    output_dir = ROOT / output_root / song_id
     json_path = output_dir / "song.json"
-
-    source_lines = source_path.read_text(encoding="utf-8").splitlines()
-    table_lines = table_path.read_text(encoding="utf-8").splitlines()
 
     existing_song = None
     preserved_source = None
@@ -1655,7 +1664,9 @@ def run(args: argparse.Namespace) -> int:
 
     try:
         header_addr, header, track_labels = parse_header(source_lines, header_label)
-        exact_lines = song_source_lines(source_lines, track_labels[0], args.next_song_prefix)
+        exact_lines = song_source_lines_by_labels(
+            source_lines, [*track_labels, header_label]
+        )
     except ValueError:
         existing_song_paths = [json_path, ROOT / DEFAULT_OUTPUT_ROOT / song_id / "song.json"]
         for existing_song_path in dict.fromkeys(existing_song_paths):
@@ -1679,15 +1690,15 @@ def run(args: argparse.Namespace) -> int:
         }
 
     tracks = [parse_track(source_lines, label) for label in track_labels]
-    table_entry = find_song_table_entry(table_lines, header_label, args.song_number)
+    table_entry = find_song_table_entry(table_lines, header_label, song_number)
 
     output_dir.mkdir(parents=True, exist_ok=True)
     preview_path = output_dir / "preview.mid"
-    preview_results = write_preview_midi(preview_path, song_id, tracks, args.preview_loops)
+    preview_results = write_preview_midi(preview_path, song_id, tracks, preview_loops)
     studio_path = output_dir / "studio.mid"
     track_map_path = output_dir / "track_map.json"
     studio_lanes, studio_results = write_studio_midi(
-        studio_path, track_map_path, song_id, tracks, args.preview_loops
+        studio_path, track_map_path, song_id, tracks, preview_loops
     )
     preview_note_count = sum(r.note_events for r in preview_results)
     studio_note_count = sum(r.note_events for r in studio_results)
@@ -1702,13 +1713,13 @@ def run(args: argparse.Namespace) -> int:
         "schemaVersion": 1,
         "id": song_id,
         "mode": "exact",
-        "songNumber": table_entry["songNumber"] if table_entry else args.song_number,
+        "songNumber": table_entry["songNumber"] if table_entry else song_number,
         "symbol": header_label,
         "voiceGroup": header["voiceGroup"],
         "source": preserved_source or {
             "kind": "m4a-macro",
-            "file": str(args.source),
-            "songTable": str(args.song_table),
+            "file": str(source_path),
+            "songTable": str(song_table_path),
             "headerAddress": hex_addr(header_addr),
         },
         "songTable": table_entry,
@@ -1717,7 +1728,7 @@ def run(args: argparse.Namespace) -> int:
             "file": "preview.mid",
             "format": "standard-midi",
             "ticksPerQuarter": 24,
-            "loopCount": args.preview_loops,
+            "loopCount": preview_loops,
             "m4aTempo": m4a_tempo,
             "midiBpm": midi_bpm,
             "authoritative": False,
@@ -1736,6 +1747,7 @@ def run(args: argparse.Namespace) -> int:
             "limitations": [
                 "studio.midはDAW編集用の表示で、M4A固有の制御フローやrunning statusの正はexact.linesに残る。",
                 "各MIDIトラックは1つの(source track, M4A program)に対応し、SF2 presetもトラックごとに一意である。",
+                "15トラックを超える曲ではMIDI channelを再利用するため、音源対応はtrack_map.jsonのsf2Presetを正とする。",
             ],
         },
         "exact": {
@@ -1761,13 +1773,13 @@ def run(args: argparse.Namespace) -> int:
             "previewIgnored": preview.ignored,
         })
 
-    audio_rom = args.audio_rom if args.audio_rom.is_absolute() else ROOT / args.audio_rom
+    audio_rom = audio_rom if audio_rom.is_absolute() else ROOT / audio_rom
     if not audio_rom.is_file():
         raise FileNotFoundError(f"audio ROM not found: {audio_rom}")
     ds_manifest = (
-        args.direct_sound_manifest
-        if args.direct_sound_manifest.is_absolute()
-        else ROOT / args.direct_sound_manifest
+        direct_sound_manifest
+        if direct_sound_manifest.is_absolute()
+        else ROOT / direct_sound_manifest
     )
     if not ds_manifest.is_file():
         raise FileNotFoundError(f"DirectSound manifest not found: {ds_manifest}")
@@ -1783,19 +1795,51 @@ def run(args: argparse.Namespace) -> int:
         encoding="utf-8",
     )
 
-    print(f"song={song_id}")
-    print(f"tracks={len(tracks)}")
-    print(f"song_json={display_path(json_path)}")
-    print(f"preview_mid={display_path(preview_path)}")
-    print(f"studio_mid={display_path(studio_path)}")
-    print(f"track_map={display_path(track_map_path)}")
-    print(f"studio_tracks={len(studio_lanes)}")
-    if "soundfont" in manifest["editable"]:
-        print(f"soundfont={display_path(output_dir / manifest['editable']['soundfont']['file'])}")
-        print(f"soundfont_presets={manifest['editable']['soundfont']['presetCount']}")
-        print(f"soundfont_samples={manifest['editable']['soundfont']['sampleCount']}")
-    print(f"preview_bpm={midi_bpm}")
-    print(f"preview_notes={sum(r.note_events for r in preview_results)}")
+    return {
+        "song": song_id,
+        "tracks": len(tracks),
+        "studioTracks": len(studio_lanes),
+        "songJson": json_path,
+        "previewMid": preview_path,
+        "studioMid": studio_path,
+        "trackMap": track_map_path,
+        "soundfont": output_dir / manifest["editable"]["soundfont"]["file"],
+        "soundfontPresets": manifest["editable"]["soundfont"]["presetCount"],
+        "soundfontSamples": manifest["editable"]["soundfont"]["sampleCount"],
+        "previewBpm": midi_bpm,
+        "previewNotes": sum(r.note_events for r in preview_results),
+    }
+
+
+def run(args: argparse.Namespace) -> int:
+    source_path = ROOT / args.source
+    source_read_path = ROOT / args.source_read_path if args.source_read_path else source_path
+    table_path = ROOT / args.song_table
+    result = export_song(
+        args.song_id,
+        song_number=args.song_number,
+        source_lines=source_read_path.read_text(encoding="utf-8").splitlines(),
+        table_lines=table_path.read_text(encoding="utf-8").splitlines(),
+        output_root=args.output_root,
+        source_path=args.source,
+        song_table_path=args.song_table,
+        preview_loops=args.preview_loops,
+        audio_rom=args.audio_rom,
+        direct_sound_manifest=args.direct_sound_manifest,
+    )
+
+    print(f"song={result['song']}")
+    print(f"tracks={result['tracks']}")
+    print(f"song_json={display_path(result['songJson'])}")
+    print(f"preview_mid={display_path(result['previewMid'])}")
+    print(f"studio_mid={display_path(result['studioMid'])}")
+    print(f"track_map={display_path(result['trackMap'])}")
+    print(f"studio_tracks={result['studioTracks']}")
+    print(f"soundfont={display_path(result['soundfont'])}")
+    print(f"soundfont_presets={result['soundfontPresets']}")
+    print(f"soundfont_samples={result['soundfontSamples']}")
+    print(f"preview_bpm={result['previewBpm']}")
+    print(f"preview_notes={result['previewNotes']}")
     return 0
 
 
@@ -1806,6 +1850,7 @@ def main() -> int:
     parser.add_argument("song_id", help="Song id without SongHeader_ prefix, e.g. MUS_ROUTE101")
     parser.add_argument("--song-number", type=int, default=None)
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
+    parser.add_argument("--source-read-path", type=Path)
     parser.add_argument("--song-table", type=Path, default=DEFAULT_SONG_TABLE)
     parser.add_argument("--output-root", type=Path, default=DEFAULT_OUTPUT_ROOT)
     parser.add_argument(
@@ -1823,11 +1868,6 @@ def main() -> int:
         default=DEFAULT_DIRECT_SOUND_MANIFEST,
     )
     parser.add_argument("--preview-loops", type=int, default=1)
-    parser.add_argument(
-        "--next-song-prefix",
-        default="SongTrack_MUS_ROUTE110",
-        help="First following SongTrack prefix used to bound the exact source block.",
-    )
     return run(parser.parse_args())
 
 

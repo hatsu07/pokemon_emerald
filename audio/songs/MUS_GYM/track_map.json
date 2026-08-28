@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_GYM",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 14,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P056",
+      "sourceTrack": 1,
+      "m4aProgram": 56,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 76,
+      "usedKeys": [
+        71,
+        73,
+        74,
+        75,
+        76,
+        78,
+        80,
+        81,
+        85,
+        86
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_GYM.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T01_P060",
+      "sourceTrack": 1,
+      "m4aProgram": 60,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 36,
+      "usedKeys": [
+        56,
+        57,
+        59,
+        60,
+        61,
+        62,
+        64
+      ],
+      "firstTick": 960,
+      "soundfont": {
+        "file": "MUS_GYM.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 60
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T01_P048",
+      "sourceTrack": 1,
+      "m4aProgram": 48,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 40,
+      "usedKeys": [
+        80,
+        81,
+        83,
+        85,
+        86,
+        88,
+        90,
+        92
+      ],
+      "firstTick": 1344,
+      "soundfont": {
+        "file": "MUS_GYM.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T02_P087",
+      "sourceTrack": 2,
+      "m4aProgram": 87,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 240,
+      "usedKeys": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        42,
+        44,
+        45,
+        47,
+        49,
+        50,
+        51,
+        52
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_GYM.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 87
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T03_P085",
+      "sourceTrack": 3,
+      "m4aProgram": 85,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 72,
+      "usedKeys": [
+        52,
+        54,
+        56,
+        57,
+        59,
+        62,
+        64,
+        66,
+        68,
+        69,
+        71
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_GYM.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 85
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T03_P081",
+      "sourceTrack": 3,
+      "m4aProgram": 81,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 120,
+      "usedKeys": [
+        51,
+        52,
+        54,
+        56,
+        57,
+        59,
+        62,
+        64,
+        66,
+        71,
+        76,
+        78,
+        80,
+        83,
+        86,
+        88
+      ],
+      "firstTick": 144,
+      "soundfont": {
+        "file": "MUS_GYM.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T03_P088",
+      "sourceTrack": 3,
+      "m4aProgram": 88,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 54,
+      "usedKeys": [
+        62,
+        64,
+        66
+      ],
+      "firstTick": 156,
+      "soundfont": {
+        "file": "MUS_GYM.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 88
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T03_P089",
+      "sourceTrack": 3,
+      "m4aProgram": 89,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 12,
+      "usedKeys": [
+        64,
+        66
+      ],
+      "firstTick": 1260,
+      "soundfont": {
+        "file": "MUS_GYM.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 89
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T04_P084",
+      "sourceTrack": 4,
+      "m4aProgram": 84,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 72,
+      "usedKeys": [
+        57,
+        59,
+        62,
+        64,
+        67,
+        68,
+        69,
+        71,
+        73,
+        74,
+        75,
+        76
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_GYM.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 84
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T04_P080",
+      "sourceTrack": 4,
+      "m4aProgram": 80,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 140,
+      "usedKeys": [
+        56,
+        59,
+        62,
+        63,
+        64,
+        66,
+        68,
+        69,
+        71,
+        74,
+        76,
+        78,
+        80,
+        83,
+        86,
+        87,
+        88
+      ],
+      "firstTick": 144,
+      "soundfont": {
+        "file": "MUS_GYM.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 11,
+      "name": "T05_P056",
+      "sourceTrack": 5,
+      "m4aProgram": 56,
+      "midiProgram": 10,
+      "bank": 0,
+      "sf2Preset": 10,
+      "preset": 10,
+      "midiChannel": 12,
+      "noteEvents": 60,
+      "usedKeys": [
+        68,
+        69,
+        70,
+        71,
+        73,
+        74,
+        75,
+        76,
+        78,
+        81
+      ],
+      "firstTick": 522,
+      "soundfont": {
+        "file": "MUS_GYM.sf2",
+        "bank": 0,
+        "preset": 10,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 12,
+      "name": "T05_P048",
+      "sourceTrack": 5,
+      "m4aProgram": 48,
+      "midiProgram": 11,
+      "bank": 0,
+      "sf2Preset": 11,
+      "preset": 11,
+      "midiChannel": 13,
+      "noteEvents": 74,
+      "usedKeys": [
+        68,
+        69,
+        71,
+        74,
+        75,
+        76,
+        78,
+        80,
+        81,
+        83,
+        84,
+        86
+      ],
+      "firstTick": 960,
+      "soundfont": {
+        "file": "MUS_GYM.sf2",
+        "bank": 0,
+        "preset": 11,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 13,
+      "name": "T06_P047",
+      "sourceTrack": 6,
+      "m4aProgram": 47,
+      "midiProgram": 12,
+      "bank": 0,
+      "sf2Preset": 12,
+      "preset": 12,
+      "midiChannel": 14,
+      "noteEvents": 144,
+      "usedKeys": [
+        45,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_GYM.sf2",
+        "bank": 0,
+        "preset": 12,
+        "m4aProgram": 47
+      }
+    },
+    {
+      "midiTrackIndex": 14,
+      "name": "T07_P000",
+      "sourceTrack": 7,
+      "m4aProgram": 0,
+      "midiProgram": 13,
+      "bank": 0,
+      "sf2Preset": 13,
+      "preset": 13,
+      "midiChannel": 15,
+      "noteEvents": 464,
+      "usedKeys": [
+        40,
+        59
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_GYM.sf2",
+        "bank": 0,
+        "preset": 13,
+        "m4aProgram": 0
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_GYM.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 14,
+    "sourceProgramCount": 12,
+    "sampleCount": 12,
+    "sampleRate": 44100
+  }
+}

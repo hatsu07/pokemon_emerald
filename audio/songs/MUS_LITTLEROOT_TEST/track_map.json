@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_LITTLEROOT_TEST",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 12,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P048",
+      "sourceTrack": 1,
+      "m4aProgram": 48,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 82,
+      "usedKeys": [
+        60,
+        62,
+        64,
+        65,
+        67,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        76,
+        77,
+        79,
+        81
+      ],
+      "firstTick": 48,
+      "soundfont": {
+        "file": "MUS_LITTLEROOT_TEST.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P073",
+      "sourceTrack": 2,
+      "m4aProgram": 73,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 58,
+      "usedKeys": [
+        74,
+        76,
+        77,
+        79,
+        81,
+        82,
+        84,
+        85
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_LITTLEROOT_TEST.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 73
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T02_P048",
+      "sourceTrack": 2,
+      "m4aProgram": 48,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 154,
+      "usedKeys": [
+        72,
+        74,
+        76,
+        77,
+        79,
+        80,
+        81,
+        82,
+        84,
+        85,
+        86,
+        88,
+        89,
+        91,
+        93
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_LITTLEROOT_TEST.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T03_P035",
+      "sourceTrack": 3,
+      "m4aProgram": 35,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 326,
+      "usedKeys": [
+        34,
+        36,
+        38,
+        40,
+        41,
+        42,
+        43,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        53,
+        55,
+        60
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_LITTLEROOT_TEST.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 35
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T04_P045",
+      "sourceTrack": 4,
+      "m4aProgram": 45,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 4,
+      "usedKeys": [
+        70
+      ],
+      "firstTick": 24,
+      "soundfont": {
+        "file": "MUS_LITTLEROOT_TEST.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 45
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T04_P000",
+      "sourceTrack": 4,
+      "m4aProgram": 0,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 0,
+      "usedKeys": [],
+      "firstTick": null,
+      "soundfont": {
+        "file": "MUS_LITTLEROOT_TEST.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 0
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T05_P001",
+      "sourceTrack": 5,
+      "m4aProgram": 1,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 110,
+      "usedKeys": [
+        86,
+        88,
+        89,
+        91,
+        93,
+        94,
+        96,
+        97,
+        98,
+        100,
+        101,
+        103,
+        105
+      ],
+      "firstTick": 792,
+      "soundfont": {
+        "file": "MUS_LITTLEROOT_TEST.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T06_P045",
+      "sourceTrack": 6,
+      "m4aProgram": 45,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 16,
+      "usedKeys": [
+        60,
+        67,
+        76
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_LITTLEROOT_TEST.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 45
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T06_P048",
+      "sourceTrack": 6,
+      "m4aProgram": 48,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 0,
+      "usedKeys": [],
+      "firstTick": null,
+      "soundfont": {
+        "file": "MUS_LITTLEROOT_TEST.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T07_P004",
+      "sourceTrack": 7,
+      "m4aProgram": 4,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 512,
+      "usedKeys": [
+        53,
+        55,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        64,
+        65,
+        67,
+        69,
+        70,
+        72,
+        73,
+        74,
+        76,
+        77,
+        79
+      ],
+      "firstTick": 48,
+      "soundfont": {
+        "file": "MUS_LITTLEROOT_TEST.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 4
+      }
+    },
+    {
+      "midiTrackIndex": 11,
+      "name": "T08_P005",
+      "sourceTrack": 8,
+      "m4aProgram": 5,
+      "midiProgram": 10,
+      "bank": 0,
+      "sf2Preset": 10,
+      "preset": 10,
+      "midiChannel": 12,
+      "noteEvents": 152,
+      "usedKeys": [
+        53,
+        61,
+        62,
+        64,
+        65,
+        67,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        77
+      ],
+      "firstTick": 72,
+      "soundfont": {
+        "file": "MUS_LITTLEROOT_TEST.sf2",
+        "bank": 0,
+        "preset": 10,
+        "m4aProgram": 5
+      }
+    },
+    {
+      "midiTrackIndex": 12,
+      "name": "T09_P000",
+      "sourceTrack": 9,
+      "m4aProgram": 0,
+      "midiProgram": 11,
+      "bank": 0,
+      "sf2Preset": 11,
+      "preset": 11,
+      "midiChannel": 13,
+      "noteEvents": 256,
+      "usedKeys": [
+        54
+      ],
+      "firstTick": 48,
+      "soundfont": {
+        "file": "MUS_LITTLEROOT_TEST.sf2",
+        "bank": 0,
+        "preset": 11,
+        "m4aProgram": 0
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_LITTLEROOT_TEST.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 12,
+    "sourceProgramCount": 8,
+    "sampleCount": 10,
+    "sampleRate": 44100
+  }
+}

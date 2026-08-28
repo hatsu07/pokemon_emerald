@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_RG_CAUGHT_INTRO",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 8,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P060",
+      "sourceTrack": 1,
+      "m4aProgram": 60,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 22,
+      "usedKeys": [
+        64,
+        66,
+        68,
+        71,
+        73,
+        75,
+        76
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_RG_CAUGHT_INTRO.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 60
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P056",
+      "sourceTrack": 2,
+      "m4aProgram": 56,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 26,
+      "usedKeys": [
+        76,
+        80,
+        81,
+        83
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_RG_CAUGHT_INTRO.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P087",
+      "sourceTrack": 3,
+      "m4aProgram": 87,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 7,
+      "usedKeys": [
+        71,
+        73,
+        75,
+        78,
+        79,
+        80,
+        81
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_RG_CAUGHT_INTRO.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 87
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P080",
+      "sourceTrack": 4,
+      "m4aProgram": 80,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 11,
+      "usedKeys": [
+        39,
+        40,
+        42,
+        44,
+        45,
+        47,
+        52
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_RG_CAUGHT_INTRO.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T05_P081",
+      "sourceTrack": 5,
+      "m4aProgram": 81,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 26,
+      "usedKeys": [
+        68,
+        71,
+        76
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_RG_CAUGHT_INTRO.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T06_P002",
+      "sourceTrack": 6,
+      "m4aProgram": 2,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 25,
+      "usedKeys": [
+        64,
+        68,
+        69,
+        71
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_RG_CAUGHT_INTRO.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 2
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T07_P000",
+      "sourceTrack": 7,
+      "m4aProgram": 0,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 33,
+      "usedKeys": [
+        36,
+        38,
+        40,
+        41,
+        43,
+        45,
+        48,
+        49,
+        50,
+        57
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_RG_CAUGHT_INTRO.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 0
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T08_P001",
+      "sourceTrack": 8,
+      "m4aProgram": 1,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 2,
+      "usedKeys": [
+        83
+      ],
+      "firstTick": 84,
+      "soundfont": {
+        "file": "MUS_RG_CAUGHT_INTRO.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 1
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_RG_CAUGHT_INTRO.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 8,
+    "sourceProgramCount": 8,
+    "sampleCount": 14,
+    "sampleRate": 44100
+  }
+}

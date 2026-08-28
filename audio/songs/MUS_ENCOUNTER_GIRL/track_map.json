@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_ENCOUNTER_GIRL",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 12,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P013",
+      "sourceTrack": 1,
+      "m4aProgram": 13,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 228,
+      "usedKeys": [
+        75,
+        77,
+        78,
+        80,
+        82,
+        84,
+        85,
+        87,
+        89,
+        90
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_GIRL.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 13
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P038",
+      "sourceTrack": 2,
+      "m4aProgram": 38,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 94,
+      "usedKeys": [
+        32,
+        34,
+        36,
+        37,
+        39,
+        42,
+        44,
+        46,
+        49,
+        51
+      ],
+      "firstTick": 24,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_GIRL.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 38
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P001",
+      "sourceTrack": 3,
+      "m4aProgram": 1,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 97,
+      "usedKeys": [
+        44,
+        48,
+        49,
+        51,
+        53,
+        54,
+        56,
+        58,
+        61,
+        68,
+        70,
+        72,
+        73,
+        75,
+        77,
+        78,
+        80,
+        82,
+        84
+      ],
+      "firstTick": 24,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_GIRL.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P024",
+      "sourceTrack": 4,
+      "m4aProgram": 24,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 83,
+      "usedKeys": [
+        56,
+        58,
+        60,
+        61,
+        63,
+        65,
+        66,
+        68,
+        72,
+        73,
+        75,
+        77
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_GIRL.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 24
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T04_P026",
+      "sourceTrack": 4,
+      "m4aProgram": 26,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 24,
+      "usedKeys": [
+        60,
+        61,
+        63,
+        65,
+        66,
+        70,
+        72,
+        73
+      ],
+      "firstTick": 354,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_GIRL.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 26
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T05_P025",
+      "sourceTrack": 5,
+      "m4aProgram": 25,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 83,
+      "usedKeys": [
+        54,
+        56,
+        58,
+        60,
+        63,
+        65,
+        66,
+        68,
+        70,
+        73,
+        75
+      ],
+      "firstTick": 3,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_GIRL.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 25
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T05_P027",
+      "sourceTrack": 5,
+      "m4aProgram": 27,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 24,
+      "usedKeys": [
+        56,
+        58,
+        60,
+        61,
+        63,
+        66,
+        70
+      ],
+      "firstTick": 354,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_GIRL.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 27
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T06_P073",
+      "sourceTrack": 6,
+      "m4aProgram": 73,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 34,
+      "usedKeys": [
+        78,
+        80,
+        81,
+        82,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94
+      ],
+      "firstTick": 213,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_GIRL.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 73
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T06_P081",
+      "sourceTrack": 6,
+      "m4aProgram": 81,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 24,
+      "usedKeys": [
+        51,
+        53,
+        54,
+        56,
+        58
+      ],
+      "firstTick": 312,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_GIRL.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T07_P127",
+      "sourceTrack": 7,
+      "m4aProgram": 127,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 72,
+      "usedKeys": [
+        80
+      ],
+      "firstTick": 24,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_GIRL.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 127
+      }
+    },
+    {
+      "midiTrackIndex": 11,
+      "name": "T07_P126",
+      "sourceTrack": 7,
+      "m4aProgram": 126,
+      "midiProgram": 10,
+      "bank": 0,
+      "sf2Preset": 10,
+      "preset": 10,
+      "midiChannel": 12,
+      "noteEvents": 14,
+      "usedKeys": [
+        80
+      ],
+      "firstTick": 48,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_GIRL.sf2",
+        "bank": 0,
+        "preset": 10,
+        "m4aProgram": 126
+      }
+    },
+    {
+      "midiTrackIndex": 12,
+      "name": "T08_P000",
+      "sourceTrack": 8,
+      "m4aProgram": 0,
+      "midiProgram": 11,
+      "bank": 0,
+      "sf2Preset": 11,
+      "preset": 11,
+      "midiChannel": 13,
+      "noteEvents": 99,
+      "usedKeys": [
+        36,
+        40
+      ],
+      "firstTick": 90,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_GIRL.sf2",
+        "bank": 0,
+        "preset": 11,
+        "m4aProgram": 0
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_ENCOUNTER_GIRL.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 12,
+    "sourceProgramCount": 12,
+    "sampleCount": 11,
+    "sampleRate": 44100
+  }
+}

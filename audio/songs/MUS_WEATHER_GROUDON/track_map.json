@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_WEATHER_GROUDON",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 3,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P080",
+      "sourceTrack": 1,
+      "m4aProgram": 80,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 384,
+      "usedKeys": [
+        90,
+        92,
+        93,
+        95,
+        99,
+        101
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_WEATHER_GROUDON.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P081",
+      "sourceTrack": 2,
+      "m4aProgram": 81,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 382,
+      "usedKeys": [
+        90,
+        92,
+        93,
+        95,
+        99,
+        101
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_WEATHER_GROUDON.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P082",
+      "sourceTrack": 3,
+      "m4aProgram": 82,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 96,
+      "usedKeys": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_WEATHER_GROUDON.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 82
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_WEATHER_GROUDON.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 3,
+    "sourceProgramCount": 3,
+    "sampleCount": 2,
+    "sampleRate": 44100
+  }
+}

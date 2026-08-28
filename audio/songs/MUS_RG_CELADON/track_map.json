@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_RG_CELADON",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 10,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P048",
+      "sourceTrack": 1,
+      "m4aProgram": 48,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 176,
+      "usedKeys": [
+        57,
+        62,
+        64,
+        65,
+        66,
+        67,
+        69,
+        71,
+        72,
+        79
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_CELADON.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P048",
+      "sourceTrack": 2,
+      "m4aProgram": 48,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 53,
+      "usedKeys": [
+        71,
+        73,
+        74,
+        76,
+        78,
+        79,
+        81,
+        83,
+        84,
+        86
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_CELADON.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T02_P073",
+      "sourceTrack": 2,
+      "m4aProgram": 73,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 128,
+      "usedKeys": [
+        69,
+        71,
+        72,
+        74,
+        76,
+        78,
+        79,
+        81,
+        83,
+        84,
+        85,
+        86
+      ],
+      "firstTick": 96,
+      "soundfont": {
+        "file": "MUS_RG_CELADON.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 73
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T02_P060",
+      "sourceTrack": 2,
+      "m4aProgram": 60,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 42,
+      "usedKeys": [
+        67,
+        69,
+        71,
+        72,
+        74,
+        76,
+        78
+      ],
+      "firstTick": 864,
+      "soundfont": {
+        "file": "MUS_RG_CELADON.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 60
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T03_P080",
+      "sourceTrack": 3,
+      "m4aProgram": 80,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 320,
+      "usedKeys": [
+        44,
+        45,
+        48,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        57,
+        59,
+        60,
+        61,
+        62,
+        64,
+        66,
+        67
+      ],
+      "firstTick": 48,
+      "soundfont": {
+        "file": "MUS_RG_CELADON.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T04_P081",
+      "sourceTrack": 4,
+      "m4aProgram": 81,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 198,
+      "usedKeys": [
+        37,
+        38,
+        42,
+        43,
+        45,
+        47,
+        48,
+        49,
+        50,
+        52,
+        54,
+        55,
+        57,
+        59,
+        60
+      ],
+      "firstTick": 96,
+      "soundfont": {
+        "file": "MUS_RG_CELADON.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T05_P048",
+      "sourceTrack": 5,
+      "m4aProgram": 48,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 8,
+      "usedKeys": [
+        73,
+        74,
+        76,
+        78,
+        79
+      ],
+      "firstTick": 48,
+      "soundfont": {
+        "file": "MUS_RG_CELADON.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T05_P045",
+      "sourceTrack": 5,
+      "m4aProgram": 45,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 86,
+      "usedKeys": [
+        74,
+        76,
+        78,
+        79,
+        81,
+        83,
+        84,
+        85,
+        86
+      ],
+      "firstTick": 108,
+      "soundfont": {
+        "file": "MUS_RG_CELADON.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 45
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T06_P048",
+      "sourceTrack": 6,
+      "m4aProgram": 48,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 300,
+      "usedKeys": [
+        47,
+        48,
+        50,
+        52,
+        53,
+        54,
+        55,
+        57,
+        59,
+        60,
+        62,
+        64,
+        66,
+        69
+      ],
+      "firstTick": 864,
+      "soundfont": {
+        "file": "MUS_RG_CELADON.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T07_P000",
+      "sourceTrack": 7,
+      "m4aProgram": 0,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 437,
+      "usedKeys": [
+        54,
+        56,
+        62,
+        64,
+        83
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_CELADON.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 0
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_RG_CELADON.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 10,
+    "sourceProgramCount": 7,
+    "sampleCount": 13,
+    "sampleRate": 44100
+  }
+}

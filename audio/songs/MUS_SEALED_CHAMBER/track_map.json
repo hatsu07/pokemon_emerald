@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_SEALED_CHAMBER",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 13,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P046",
+      "sourceTrack": 1,
+      "m4aProgram": 46,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 4,
+      "usedKeys": [
+        57,
+        58
+      ],
+      "firstTick": 276,
+      "soundfont": {
+        "file": "MUS_SEALED_CHAMBER.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 46
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T01_P060",
+      "sourceTrack": 1,
+      "m4aProgram": 60,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 52,
+      "usedKeys": [
+        57,
+        58,
+        59,
+        61,
+        63,
+        64,
+        65,
+        66,
+        68,
+        69,
+        70,
+        71,
+        72
+      ],
+      "firstTick": 288,
+      "soundfont": {
+        "file": "MUS_SEALED_CHAMBER.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 60
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T01_P014",
+      "sourceTrack": 1,
+      "m4aProgram": 14,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 10,
+      "usedKeys": [
+        62,
+        66,
+        70
+      ],
+      "firstTick": 1152,
+      "soundfont": {
+        "file": "MUS_SEALED_CHAMBER.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 14
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T01_P073",
+      "sourceTrack": 1,
+      "m4aProgram": 73,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 72,
+      "usedKeys": [
+        68,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        77,
+        78,
+        80,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87
+      ],
+      "firstTick": 1368,
+      "soundfont": {
+        "file": "MUS_SEALED_CHAMBER.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 73
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T02_P046",
+      "sourceTrack": 2,
+      "m4aProgram": 46,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 160,
+      "usedKeys": [
+        59,
+        62,
+        65,
+        66,
+        68,
+        70,
+        71,
+        72,
+        74,
+        75,
+        77,
+        78,
+        80,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        89,
+        90,
+        92,
+        94,
+        95,
+        97
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_SEALED_CHAMBER.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 46
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T02_P047",
+      "sourceTrack": 2,
+      "m4aProgram": 47,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 40,
+      "usedKeys": [
+        36,
+        39,
+        42,
+        46,
+        47,
+        48,
+        54
+      ],
+      "firstTick": 852,
+      "soundfont": {
+        "file": "MUS_SEALED_CHAMBER.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 47
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T02_P073",
+      "sourceTrack": 2,
+      "m4aProgram": 73,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 94,
+      "usedKeys": [
+        72,
+        73,
+        77,
+        78,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        89,
+        90
+      ],
+      "firstTick": 1152,
+      "soundfont": {
+        "file": "MUS_SEALED_CHAMBER.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 73
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T03_P048",
+      "sourceTrack": 3,
+      "m4aProgram": 48,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 336,
+      "usedKeys": [
+        77,
+        78,
+        80,
+        82
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_SEALED_CHAMBER.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T04_P080",
+      "sourceTrack": 4,
+      "m4aProgram": 80,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 110,
+      "usedKeys": [
+        53,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        68
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_SEALED_CHAMBER.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T05_P081",
+      "sourceTrack": 5,
+      "m4aProgram": 81,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 102,
+      "usedKeys": [
+        60,
+        65,
+        66,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_SEALED_CHAMBER.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 11,
+      "name": "T06_P000",
+      "sourceTrack": 6,
+      "m4aProgram": 0,
+      "midiProgram": 10,
+      "bank": 0,
+      "sf2Preset": 10,
+      "preset": 10,
+      "midiChannel": 12,
+      "noteEvents": 2,
+      "usedKeys": [
+        57
+      ],
+      "firstTick": 1008,
+      "soundfont": {
+        "file": "MUS_SEALED_CHAMBER.sf2",
+        "bank": 0,
+        "preset": 10,
+        "m4aProgram": 0
+      }
+    },
+    {
+      "midiTrackIndex": 12,
+      "name": "T07_P087",
+      "sourceTrack": 7,
+      "m4aProgram": 87,
+      "midiProgram": 11,
+      "bank": 0,
+      "sf2Preset": 11,
+      "preset": 11,
+      "midiChannel": 13,
+      "noteEvents": 210,
+      "usedKeys": [
+        35,
+        36,
+        37,
+        38,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_SEALED_CHAMBER.sf2",
+        "bank": 0,
+        "preset": 11,
+        "m4aProgram": 87
+      }
+    },
+    {
+      "midiTrackIndex": 13,
+      "name": "T08_P024",
+      "sourceTrack": 8,
+      "m4aProgram": 24,
+      "midiProgram": 12,
+      "bank": 0,
+      "sf2Preset": 12,
+      "preset": 12,
+      "midiChannel": 14,
+      "noteEvents": 336,
+      "usedKeys": [
+        66,
+        67,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_SEALED_CHAMBER.sf2",
+        "bank": 0,
+        "preset": 12,
+        "m4aProgram": 24
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_SEALED_CHAMBER.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 13,
+    "sourceProgramCount": 11,
+    "sampleCount": 12,
+    "sampleRate": 44100
+  }
+}

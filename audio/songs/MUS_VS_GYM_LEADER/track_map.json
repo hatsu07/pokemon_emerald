@@ -1,0 +1,843 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_VS_GYM_LEADER",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 27,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P048",
+      "sourceTrack": 1,
+      "m4aProgram": 48,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 91,
+      "usedKeys": [
+        48,
+        53,
+        55,
+        56,
+        60,
+        62,
+        64,
+        65,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T01_P056",
+      "sourceTrack": 1,
+      "m4aProgram": 56,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 30,
+      "usedKeys": [
+        55,
+        58,
+        64,
+        65,
+        67,
+        68,
+        69,
+        70,
+        72,
+        74
+      ],
+      "firstTick": 192,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T01_P060",
+      "sourceTrack": 1,
+      "m4aProgram": 60,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 57,
+      "usedKeys": [
+        58,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        67,
+        68,
+        69,
+        70,
+        72,
+        73,
+        74,
+        76
+      ],
+      "firstTick": 576,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 60
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T01_P001",
+      "sourceTrack": 1,
+      "m4aProgram": 1,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 44,
+      "usedKeys": [
+        60,
+        62,
+        64,
+        65,
+        67,
+        69,
+        70,
+        72
+      ],
+      "firstTick": 2112,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T02_P001",
+      "sourceTrack": 2,
+      "m4aProgram": 1,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 38,
+      "usedKeys": [
+        58,
+        60,
+        62,
+        91,
+        92
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T02_P056",
+      "sourceTrack": 2,
+      "m4aProgram": 56,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 56,
+      "usedKeys": [
+        60,
+        61,
+        67,
+        68,
+        70,
+        72,
+        73,
+        74,
+        76,
+        77,
+        79,
+        81,
+        82
+      ],
+      "firstTick": 192,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T02_P045",
+      "sourceTrack": 2,
+      "m4aProgram": 45,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 12,
+      "usedKeys": [
+        72,
+        73,
+        79,
+        80,
+        84,
+        85,
+        87
+      ],
+      "firstTick": 576,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 45
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T02_P048",
+      "sourceTrack": 2,
+      "m4aProgram": 48,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 96,
+      "usedKeys": [
+        55,
+        58,
+        60,
+        61,
+        62,
+        64,
+        67,
+        70,
+        72,
+        74,
+        76,
+        77,
+        79,
+        81,
+        82,
+        84,
+        86,
+        88,
+        89,
+        91
+      ],
+      "firstTick": 960,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T02_P060",
+      "sourceTrack": 2,
+      "m4aProgram": 60,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 6,
+      "usedKeys": [
+        70,
+        72,
+        73,
+        75,
+        77
+      ],
+      "firstTick": 4320,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 60
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T03_P033",
+      "sourceTrack": 3,
+      "m4aProgram": 33,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 762,
+      "usedKeys": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        46,
+        48
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 33
+      }
+    },
+    {
+      "midiTrackIndex": 11,
+      "name": "T04_P080",
+      "sourceTrack": 4,
+      "m4aProgram": 80,
+      "midiProgram": 10,
+      "bank": 0,
+      "sf2Preset": 10,
+      "preset": 10,
+      "midiChannel": 12,
+      "noteEvents": 46,
+      "usedKeys": [
+        60,
+        64,
+        65,
+        67,
+        69,
+        70,
+        95,
+        96
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 10,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 12,
+      "name": "T04_P082",
+      "sourceTrack": 4,
+      "m4aProgram": 82,
+      "midiProgram": 11,
+      "bank": 0,
+      "sf2Preset": 11,
+      "preset": 11,
+      "midiChannel": 13,
+      "noteEvents": 8,
+      "usedKeys": [
+        48,
+        49,
+        55,
+        60,
+        61,
+        67,
+        72
+      ],
+      "firstTick": 192,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 11,
+        "m4aProgram": 82
+      }
+    },
+    {
+      "midiTrackIndex": 13,
+      "name": "T04_P083",
+      "sourceTrack": 4,
+      "m4aProgram": 83,
+      "midiProgram": 12,
+      "bank": 0,
+      "sf2Preset": 12,
+      "preset": 12,
+      "midiChannel": 14,
+      "noteEvents": 24,
+      "usedKeys": [
+        48,
+        49,
+        55,
+        60,
+        61,
+        67,
+        72
+      ],
+      "firstTick": 204,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 12,
+        "m4aProgram": 83
+      }
+    },
+    {
+      "midiTrackIndex": 14,
+      "name": "T04_P004",
+      "sourceTrack": 4,
+      "m4aProgram": 4,
+      "midiProgram": 13,
+      "bank": 0,
+      "sf2Preset": 13,
+      "preset": 13,
+      "midiChannel": 15,
+      "noteEvents": 12,
+      "usedKeys": [
+        67,
+        72,
+        76,
+        77,
+        79,
+        80
+      ],
+      "firstTick": 576,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 13,
+        "m4aProgram": 4
+      }
+    },
+    {
+      "midiTrackIndex": 15,
+      "name": "T04_P084",
+      "sourceTrack": 4,
+      "m4aProgram": 84,
+      "midiProgram": 14,
+      "bank": 0,
+      "sf2Preset": 14,
+      "preset": 14,
+      "midiChannel": 16,
+      "noteEvents": 95,
+      "usedKeys": [
+        46,
+        48,
+        49,
+        51,
+        53,
+        76,
+        77,
+        79,
+        82,
+        84,
+        86,
+        88,
+        89
+      ],
+      "firstTick": 960,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 14,
+        "m4aProgram": 84
+      }
+    },
+    {
+      "midiTrackIndex": 16,
+      "name": "T04_P006",
+      "sourceTrack": 4,
+      "m4aProgram": 6,
+      "midiProgram": 15,
+      "bank": 0,
+      "sf2Preset": 15,
+      "preset": 15,
+      "midiChannel": 1,
+      "noteEvents": 172,
+      "usedKeys": [
+        53,
+        55,
+        58,
+        60,
+        61,
+        62,
+        64,
+        65,
+        67,
+        68,
+        69,
+        72,
+        73,
+        79,
+        80
+      ],
+      "firstTick": 1692,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 15,
+        "m4aProgram": 6
+      }
+    },
+    {
+      "midiTrackIndex": 17,
+      "name": "T04_P086",
+      "sourceTrack": 4,
+      "m4aProgram": 86,
+      "midiProgram": 16,
+      "bank": 0,
+      "sf2Preset": 16,
+      "preset": 16,
+      "midiChannel": 2,
+      "noteEvents": 32,
+      "usedKeys": [
+        51,
+        53
+      ],
+      "firstTick": 4800,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 16,
+        "m4aProgram": 86
+      }
+    },
+    {
+      "midiTrackIndex": 18,
+      "name": "T04_P007",
+      "sourceTrack": 4,
+      "m4aProgram": 7,
+      "midiProgram": 17,
+      "bank": 0,
+      "sf2Preset": 17,
+      "preset": 17,
+      "midiChannel": 3,
+      "noteEvents": 32,
+      "usedKeys": [
+        60,
+        67,
+        72,
+        76
+      ],
+      "firstTick": 5376,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 17,
+        "m4aProgram": 7
+      }
+    },
+    {
+      "midiTrackIndex": 19,
+      "name": "T05_P082",
+      "sourceTrack": 5,
+      "m4aProgram": 82,
+      "midiProgram": 18,
+      "bank": 0,
+      "sf2Preset": 18,
+      "preset": 18,
+      "midiChannel": 4,
+      "noteEvents": 28,
+      "usedKeys": [
+        64,
+        65,
+        67,
+        70,
+        72,
+        77,
+        78,
+        79
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 18,
+        "m4aProgram": 82
+      }
+    },
+    {
+      "midiTrackIndex": 20,
+      "name": "T05_P080",
+      "sourceTrack": 5,
+      "m4aProgram": 80,
+      "midiProgram": 19,
+      "bank": 0,
+      "sf2Preset": 19,
+      "preset": 19,
+      "midiChannel": 5,
+      "noteEvents": 32,
+      "usedKeys": [
+        60,
+        61,
+        62,
+        63,
+        65,
+        67,
+        70,
+        72,
+        73,
+        79,
+        84
+      ],
+      "firstTick": 192,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 19,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 21,
+      "name": "T05_P005",
+      "sourceTrack": 5,
+      "m4aProgram": 5,
+      "midiProgram": 20,
+      "bank": 0,
+      "sf2Preset": 20,
+      "preset": 20,
+      "midiChannel": 6,
+      "noteEvents": 36,
+      "usedKeys": [
+        48,
+        49,
+        55,
+        63,
+        64,
+        65,
+        67,
+        68
+      ],
+      "firstTick": 576,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 20,
+        "m4aProgram": 5
+      }
+    },
+    {
+      "midiTrackIndex": 22,
+      "name": "T05_P083",
+      "sourceTrack": 5,
+      "m4aProgram": 83,
+      "midiProgram": 21,
+      "bank": 0,
+      "sf2Preset": 21,
+      "preset": 21,
+      "midiChannel": 7,
+      "noteEvents": 16,
+      "usedKeys": [
+        64
+      ],
+      "firstTick": 1296,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 21,
+        "m4aProgram": 83
+      }
+    },
+    {
+      "midiTrackIndex": 23,
+      "name": "T05_P004",
+      "sourceTrack": 5,
+      "m4aProgram": 4,
+      "midiProgram": 22,
+      "bank": 0,
+      "sf2Preset": 22,
+      "preset": 22,
+      "midiChannel": 8,
+      "noteEvents": 24,
+      "usedKeys": [
+        72
+      ],
+      "firstTick": 5376,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 22,
+        "m4aProgram": 4
+      }
+    },
+    {
+      "midiTrackIndex": 24,
+      "name": "T06_P090",
+      "sourceTrack": 6,
+      "m4aProgram": 90,
+      "midiProgram": 23,
+      "bank": 0,
+      "sf2Preset": 23,
+      "preset": 23,
+      "midiChannel": 9,
+      "noteEvents": 28,
+      "usedKeys": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "firstTick": 24,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 23,
+        "m4aProgram": 90
+      }
+    },
+    {
+      "midiTrackIndex": 25,
+      "name": "T06_P081",
+      "sourceTrack": 6,
+      "m4aProgram": 81,
+      "midiProgram": 24,
+      "bank": 0,
+      "sf2Preset": 24,
+      "preset": 24,
+      "midiChannel": 11,
+      "noteEvents": 76,
+      "usedKeys": [
+        34,
+        36,
+        37,
+        39,
+        48,
+        49,
+        51,
+        53,
+        55,
+        56,
+        58,
+        60,
+        61,
+        65,
+        72,
+        76,
+        77,
+        79,
+        81,
+        84,
+        86
+      ],
+      "firstTick": 576,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 24,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 26,
+      "name": "T07_P000",
+      "sourceTrack": 7,
+      "m4aProgram": 0,
+      "midiProgram": 25,
+      "bank": 0,
+      "sf2Preset": 25,
+      "preset": 25,
+      "midiChannel": 12,
+      "noteEvents": 195,
+      "usedKeys": [
+        38
+      ],
+      "firstTick": 180,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 25,
+        "m4aProgram": 0
+      }
+    },
+    {
+      "midiTrackIndex": 27,
+      "name": "T08_P047",
+      "sourceTrack": 8,
+      "m4aProgram": 47,
+      "midiProgram": 26,
+      "bank": 0,
+      "sf2Preset": 26,
+      "preset": 26,
+      "midiChannel": 13,
+      "noteEvents": 282,
+      "usedKeys": [
+        43,
+        48
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_VS_GYM_LEADER.sf2",
+        "bank": 0,
+        "preset": 26,
+        "m4aProgram": 47
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_VS_GYM_LEADER.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 27,
+    "sourceProgramCount": 19,
+    "sampleCount": 18,
+    "sampleRate": 44100
+  }
+}

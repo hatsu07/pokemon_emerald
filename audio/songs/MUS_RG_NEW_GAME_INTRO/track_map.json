@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_RG_NEW_GAME_INTRO",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 6,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P056",
+      "sourceTrack": 1,
+      "m4aProgram": 56,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 6,
+      "usedKeys": [
+        66,
+        67
+      ],
+      "firstTick": 192,
+      "soundfont": {
+        "file": "MUS_RG_NEW_GAME_INTRO.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P058",
+      "sourceTrack": 2,
+      "m4aProgram": 58,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 60,
+      "usedKeys": [
+        38,
+        42,
+        43
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_NEW_GAME_INTRO.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 58
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P048",
+      "sourceTrack": 3,
+      "m4aProgram": 48,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 6,
+      "usedKeys": [
+        58,
+        59
+      ],
+      "firstTick": 192,
+      "soundfont": {
+        "file": "MUS_RG_NEW_GAME_INTRO.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P047",
+      "sourceTrack": 4,
+      "m4aProgram": 47,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 6,
+      "usedKeys": [
+        55
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_NEW_GAME_INTRO.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 47
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T05_P081",
+      "sourceTrack": 5,
+      "m4aProgram": 81,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 60,
+      "usedKeys": [
+        38,
+        42,
+        43
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_NEW_GAME_INTRO.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T06_P000",
+      "sourceTrack": 6,
+      "m4aProgram": 0,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 170,
+      "usedKeys": [
+        40
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_NEW_GAME_INTRO.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 0
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_RG_NEW_GAME_INTRO.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 6,
+    "sourceProgramCount": 6,
+    "sampleCount": 7,
+    "sampleRate": 44100
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_RG_VICTORY_ROAD",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 12,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P087",
+      "sourceTrack": 1,
+      "m4aProgram": 87,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 156,
+      "usedKeys": [
+        40,
+        41,
+        45,
+        52,
+        53,
+        57,
+        58
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_VICTORY_ROAD.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 87
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T01_P092",
+      "sourceTrack": 1,
+      "m4aProgram": 92,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 18,
+      "usedKeys": [
+        52,
+        53,
+        57,
+        58,
+        60,
+        62,
+        64
+      ],
+      "firstTick": 1176,
+      "soundfont": {
+        "file": "MUS_RG_VICTORY_ROAD.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 92
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T02_P047",
+      "sourceTrack": 2,
+      "m4aProgram": 47,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 1,
+      "usedKeys": [
+        52
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_VICTORY_ROAD.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 47
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T02_P080",
+      "sourceTrack": 2,
+      "m4aProgram": 80,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 229,
+      "usedKeys": [
+        56,
+        57,
+        58,
+        64,
+        65
+      ],
+      "firstTick": 24,
+      "soundfont": {
+        "file": "MUS_RG_VICTORY_ROAD.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T03_P081",
+      "sourceTrack": 3,
+      "m4aProgram": 81,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 229,
+      "usedKeys": [
+        57,
+        58,
+        61,
+        64,
+        65,
+        67,
+        68,
+        69,
+        70
+      ],
+      "firstTick": 24,
+      "soundfont": {
+        "file": "MUS_RG_VICTORY_ROAD.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T04_P058",
+      "sourceTrack": 4,
+      "m4aProgram": 58,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 6,
+      "usedKeys": [
+        41,
+        45,
+        52
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_VICTORY_ROAD.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 58
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T05_P014",
+      "sourceTrack": 5,
+      "m4aProgram": 14,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 21,
+      "usedKeys": [
+        58,
+        64,
+        69,
+        72,
+        76,
+        79,
+        81,
+        82
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_VICTORY_ROAD.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 14
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T05_P060",
+      "sourceTrack": 5,
+      "m4aProgram": 60,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 22,
+      "usedKeys": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        79,
+        80
+      ],
+      "firstTick": 1164,
+      "soundfont": {
+        "file": "MUS_RG_VICTORY_ROAD.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 60
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T06_P047",
+      "sourceTrack": 6,
+      "m4aProgram": 47,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 213,
+      "usedKeys": [
+        40,
+        41,
+        45,
+        46,
+        52,
+        53,
+        57
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_VICTORY_ROAD.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 47
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T07_P048",
+      "sourceTrack": 7,
+      "m4aProgram": 48,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 217,
+      "usedKeys": [
+        58,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        69,
+        73,
+        76,
+        77
+      ],
+      "firstTick": 192,
+      "soundfont": {
+        "file": "MUS_RG_VICTORY_ROAD.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 11,
+      "name": "T07_P060",
+      "sourceTrack": 7,
+      "m4aProgram": 60,
+      "midiProgram": 10,
+      "bank": 0,
+      "sf2Preset": 10,
+      "preset": 10,
+      "midiChannel": 12,
+      "noteEvents": 12,
+      "usedKeys": [
+        69,
+        79,
+        80,
+        81,
+        82
+      ],
+      "firstTick": 1536,
+      "soundfont": {
+        "file": "MUS_RG_VICTORY_ROAD.sf2",
+        "bank": 0,
+        "preset": 10,
+        "m4aProgram": 60
+      }
+    },
+    {
+      "midiTrackIndex": 12,
+      "name": "T08_P000",
+      "sourceTrack": 8,
+      "m4aProgram": 0,
+      "midiProgram": 11,
+      "bank": 0,
+      "sf2Preset": 11,
+      "preset": 11,
+      "midiChannel": 13,
+      "noteEvents": 466,
+      "usedKeys": [
+        41,
+        42,
+        43,
+        45,
+        47,
+        49,
+        50,
+        52,
+        57,
+        59
+      ],
+      "firstTick": 24,
+      "soundfont": {
+        "file": "MUS_RG_VICTORY_ROAD.sf2",
+        "bank": 0,
+        "preset": 11,
+        "m4aProgram": 0
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_RG_VICTORY_ROAD.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 12,
+    "sourceProgramCount": 10,
+    "sampleCount": 14,
+    "sampleRate": 44100
+  }
+}

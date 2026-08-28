@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_RG_CINNABAR",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 12,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P048",
+      "sourceTrack": 1,
+      "m4aProgram": 48,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 153,
+      "usedKeys": [
+        54,
+        57,
+        59,
+        60,
+        62,
+        64,
+        66,
+        67,
+        69,
+        71,
+        72,
+        74,
+        76,
+        78
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_CINNABAR.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T01_P024",
+      "sourceTrack": 1,
+      "m4aProgram": 24,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 12,
+      "usedKeys": [
+        86,
+        88
+      ],
+      "firstTick": 792,
+      "soundfont": {
+        "file": "MUS_RG_CINNABAR.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 24
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T02_P017",
+      "sourceTrack": 2,
+      "m4aProgram": 17,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 117,
+      "usedKeys": [
+        74,
+        78,
+        79,
+        81,
+        83,
+        84,
+        86,
+        88,
+        90,
+        91,
+        93
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_CINNABAR.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 17
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T02_P048",
+      "sourceTrack": 2,
+      "m4aProgram": 48,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 32,
+      "usedKeys": [
+        67,
+        69,
+        71,
+        72,
+        74,
+        76,
+        78,
+        81
+      ],
+      "firstTick": 864,
+      "soundfont": {
+        "file": "MUS_RG_CINNABAR.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T02_P024",
+      "sourceTrack": 2,
+      "m4aProgram": 24,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 56,
+      "usedKeys": [
+        76,
+        78,
+        79,
+        80,
+        81,
+        83,
+        84,
+        86,
+        88,
+        90,
+        93
+      ],
+      "firstTick": 1236,
+      "soundfont": {
+        "file": "MUS_RG_CINNABAR.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 24
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T03_P024",
+      "sourceTrack": 3,
+      "m4aProgram": 24,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 367,
+      "usedKeys": [
+        50,
+        52,
+        59,
+        60,
+        62,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        74,
+        76,
+        78,
+        79,
+        81
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_CINNABAR.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 24
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T04_P081",
+      "sourceTrack": 4,
+      "m4aProgram": 81,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 212,
+      "usedKeys": [
+        38,
+        42,
+        43,
+        45,
+        47,
+        48,
+        50,
+        52,
+        54
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_CINNABAR.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T05_P092",
+      "sourceTrack": 5,
+      "m4aProgram": 92,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 205,
+      "usedKeys": [
+        74,
+        76,
+        78,
+        79,
+        80,
+        81,
+        83,
+        84,
+        86,
+        88,
+        90,
+        91,
+        93
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_CINNABAR.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 92
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T06_P080",
+      "sourceTrack": 6,
+      "m4aProgram": 80,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 351,
+      "usedKeys": [
+        50,
+        52,
+        54,
+        55,
+        57,
+        59,
+        60,
+        61,
+        62,
+        64,
+        66,
+        67,
+        69,
+        71,
+        72,
+        74
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_CINNABAR.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T07_P000",
+      "sourceTrack": 7,
+      "m4aProgram": 0,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 451,
+      "usedKeys": [
+        36,
+        37,
+        40,
+        41,
+        43,
+        45,
+        47,
+        48,
+        49,
+        50,
+        57,
+        81,
+        82
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_CINNABAR.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 0
+      }
+    },
+    {
+      "midiTrackIndex": 11,
+      "name": "T08_P127",
+      "sourceTrack": 8,
+      "m4aProgram": 127,
+      "midiProgram": 10,
+      "bank": 0,
+      "sf2Preset": 10,
+      "preset": 10,
+      "midiChannel": 12,
+      "noteEvents": 287,
+      "usedKeys": [
+        84
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_CINNABAR.sf2",
+        "bank": 0,
+        "preset": 10,
+        "m4aProgram": 127
+      }
+    },
+    {
+      "midiTrackIndex": 12,
+      "name": "T09_P126",
+      "sourceTrack": 9,
+      "m4aProgram": 126,
+      "midiProgram": 11,
+      "bank": 0,
+      "sf2Preset": 11,
+      "preset": 11,
+      "midiChannel": 13,
+      "noteEvents": 28,
+      "usedKeys": [
+        85,
+        91
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_RG_CINNABAR.sf2",
+        "bank": 0,
+        "preset": 11,
+        "m4aProgram": 126
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_RG_CINNABAR.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 12,
+    "sourceProgramCount": 9,
+    "sampleCount": 15,
+    "sampleRate": 44100
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_ENCOUNTER_MALE",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 11,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P017",
+      "sourceTrack": 1,
+      "m4aProgram": 17,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 136,
+      "usedKeys": [
+        70,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        84,
+        85,
+        86,
+        87,
+        89
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_MALE.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 17
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P036",
+      "sourceTrack": 2,
+      "m4aProgram": 36,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 153,
+      "usedKeys": [
+        34,
+        36,
+        39,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        48,
+        49,
+        51,
+        53,
+        54
+      ],
+      "firstTick": 48,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_MALE.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 36
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P056",
+      "sourceTrack": 3,
+      "m4aProgram": 56,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 52,
+      "usedKeys": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        65,
+        69,
+        75,
+        79
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_MALE.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P080",
+      "sourceTrack": 4,
+      "m4aProgram": 80,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 6,
+      "usedKeys": [
+        91,
+        94
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_MALE.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T04_P082",
+      "sourceTrack": 4,
+      "m4aProgram": 82,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 44,
+      "usedKeys": [
+        65,
+        72,
+        73,
+        74,
+        75,
+        77,
+        78,
+        79,
+        81,
+        82,
+        84
+      ],
+      "firstTick": 96,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_MALE.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 82
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T04_P007",
+      "sourceTrack": 4,
+      "m4aProgram": 7,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 74,
+      "usedKeys": [
+        57,
+        58,
+        60,
+        61,
+        62,
+        63,
+        65,
+        66,
+        70,
+        72,
+        73,
+        75,
+        77,
+        78,
+        82,
+        86
+      ],
+      "firstTick": 150,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_MALE.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 7
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T05_P056",
+      "sourceTrack": 5,
+      "m4aProgram": 56,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 6,
+      "usedKeys": [
+        72,
+        75
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_MALE.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T05_P002",
+      "sourceTrack": 5,
+      "m4aProgram": 2,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 80,
+      "usedKeys": [
+        53,
+        57,
+        60,
+        63,
+        66,
+        67,
+        70,
+        72,
+        73,
+        75
+      ],
+      "firstTick": 96,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_MALE.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 2
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T05_P008",
+      "sourceTrack": 5,
+      "m4aProgram": 8,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 98,
+      "usedKeys": [
+        53,
+        55,
+        57,
+        58,
+        61,
+        62,
+        63,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72,
+        73,
+        74,
+        77,
+        82
+      ],
+      "firstTick": 150,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_MALE.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 8
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T06_P081",
+      "sourceTrack": 6,
+      "m4aProgram": 81,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 130,
+      "usedKeys": [
+        70,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        84,
+        85,
+        86,
+        87,
+        89
+      ],
+      "firstTick": 72,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_MALE.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 11,
+      "name": "T07_P000",
+      "sourceTrack": 7,
+      "m4aProgram": 0,
+      "midiProgram": 10,
+      "bank": 0,
+      "sf2Preset": 10,
+      "preset": 10,
+      "midiChannel": 12,
+      "noteEvents": 201,
+      "usedKeys": [
+        36,
+        40,
+        42,
+        46,
+        57
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_MALE.sf2",
+        "bank": 0,
+        "preset": 10,
+        "m4aProgram": 0
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_ENCOUNTER_MALE.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 11,
+    "sourceProgramCount": 10,
+    "sampleCount": 13,
+    "sampleRate": 44100
+  }
+}

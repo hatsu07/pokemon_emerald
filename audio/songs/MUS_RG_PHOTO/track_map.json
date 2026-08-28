@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_RG_PHOTO",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 5,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P001",
+      "sourceTrack": 1,
+      "m4aProgram": 1,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 24,
+      "usedKeys": [
+        74,
+        75,
+        77,
+        79,
+        82,
+        86,
+        87,
+        89,
+        91,
+        94,
+        99
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_PHOTO.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P005",
+      "sourceTrack": 2,
+      "m4aProgram": 5,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 24,
+      "usedKeys": [
+        74,
+        75,
+        77,
+        79,
+        82,
+        86,
+        87,
+        89,
+        91,
+        94,
+        99
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_PHOTO.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 5
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P004",
+      "sourceTrack": 3,
+      "m4aProgram": 4,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 24,
+      "usedKeys": [
+        62,
+        63,
+        65,
+        67,
+        70,
+        74,
+        75,
+        77,
+        79,
+        82,
+        87
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_PHOTO.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 4
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P127",
+      "sourceTrack": 4,
+      "m4aProgram": 127,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 3,
+      "usedKeys": [
+        84,
+        92,
+        93
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_PHOTO.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 127
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T05_P126",
+      "sourceTrack": 5,
+      "m4aProgram": 126,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 3,
+      "usedKeys": [
+        61,
+        71,
+        76
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_PHOTO.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 126
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_RG_PHOTO.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 5,
+    "sourceProgramCount": 5,
+    "sampleCount": 5,
+    "sampleRate": 44100
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_B_DOME_LOBBY",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 3,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P000",
+      "sourceTrack": 1,
+      "m4aProgram": 0,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 262,
+      "usedKeys": [
+        36,
+        38,
+        39,
+        41,
+        43,
+        45,
+        47,
+        48,
+        49,
+        50,
+        55,
+        57
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_B_DOME_LOBBY.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 0
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P127",
+      "sourceTrack": 2,
+      "m4aProgram": 127,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 155,
+      "usedKeys": [
+        84
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_B_DOME_LOBBY.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 127
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P126",
+      "sourceTrack": 3,
+      "m4aProgram": 126,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 5,
+      "usedKeys": [
+        91
+      ],
+      "firstTick": 180,
+      "soundfont": {
+        "file": "MUS_B_DOME_LOBBY.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 126
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_B_DOME_LOBBY.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 3,
+    "sourceProgramCount": 3,
+    "sampleCount": 7,
+    "sampleRate": 44100
+  }
+}

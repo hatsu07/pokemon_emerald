@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_PETALBURG",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 14,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P056",
+      "sourceTrack": 1,
+      "m4aProgram": 56,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 97,
+      "usedKeys": [
+        75,
+        77,
+        79,
+        80,
+        82,
+        84,
+        85,
+        87
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_PETALBURG.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T01_P001",
+      "sourceTrack": 1,
+      "m4aProgram": 1,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 46,
+      "usedKeys": [
+        51,
+        53,
+        56,
+        57,
+        58,
+        63,
+        65,
+        67,
+        68,
+        69,
+        70,
+        72,
+        73,
+        75
+      ],
+      "firstTick": 864,
+      "soundfont": {
+        "file": "MUS_PETALBURG.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T01_P073",
+      "sourceTrack": 1,
+      "m4aProgram": 73,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 34,
+      "usedKeys": [
+        82,
+        84,
+        85,
+        87,
+        89,
+        90
+      ],
+      "firstTick": 1248,
+      "soundfont": {
+        "file": "MUS_PETALBURG.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 73
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T02_P035",
+      "sourceTrack": 2,
+      "m4aProgram": 35,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 171,
+      "usedKeys": [
+        34,
+        36,
+        37,
+        39,
+        41,
+        43,
+        44,
+        45,
+        46,
+        48,
+        49,
+        51,
+        53
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_PETALBURG.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 35
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T03_P001",
+      "sourceTrack": 3,
+      "m4aProgram": 1,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 143,
+      "usedKeys": [
+        48,
+        49,
+        51,
+        53,
+        55,
+        56,
+        57,
+        58,
+        60,
+        61,
+        63,
+        65,
+        67,
+        70,
+        72,
+        73,
+        75,
+        77,
+        78
+      ],
+      "firstTick": 48,
+      "soundfont": {
+        "file": "MUS_PETALBURG.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T04_P025",
+      "sourceTrack": 4,
+      "m4aProgram": 25,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 120,
+      "usedKeys": [
+        51,
+        53,
+        55,
+        56,
+        57,
+        58,
+        60,
+        61,
+        63,
+        65,
+        68,
+        70
+      ],
+      "firstTick": 48,
+      "soundfont": {
+        "file": "MUS_PETALBURG.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 25
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T04_P027",
+      "sourceTrack": 4,
+      "m4aProgram": 27,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 72,
+      "usedKeys": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        60,
+        61,
+        63,
+        65,
+        67
+      ],
+      "firstTick": 96,
+      "soundfont": {
+        "file": "MUS_PETALBURG.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 27
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T05_P024",
+      "sourceTrack": 5,
+      "m4aProgram": 24,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 184,
+      "usedKeys": [
+        56,
+        57,
+        58,
+        60,
+        61,
+        63,
+        65,
+        67,
+        68,
+        70,
+        72,
+        75
+      ],
+      "firstTick": 48,
+      "soundfont": {
+        "file": "MUS_PETALBURG.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 24
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T05_P026",
+      "sourceTrack": 5,
+      "m4aProgram": 26,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 90,
+      "usedKeys": [
+        56,
+        58,
+        60,
+        61,
+        63,
+        65,
+        67,
+        68,
+        70
+      ],
+      "firstTick": 96,
+      "soundfont": {
+        "file": "MUS_PETALBURG.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 26
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T06_P074",
+      "sourceTrack": 6,
+      "m4aProgram": 74,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 80,
+      "usedKeys": [
+        72,
+        75,
+        77,
+        79,
+        80,
+        81,
+        82,
+        84,
+        85,
+        86,
+        87
+      ],
+      "firstTick": 480,
+      "soundfont": {
+        "file": "MUS_PETALBURG.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 74
+      }
+    },
+    {
+      "midiTrackIndex": 11,
+      "name": "T06_P081",
+      "sourceTrack": 6,
+      "m4aProgram": 81,
+      "midiProgram": 10,
+      "bank": 0,
+      "sf2Preset": 10,
+      "preset": 10,
+      "midiChannel": 12,
+      "noteEvents": 6,
+      "usedKeys": [
+        51,
+        55,
+        56
+      ],
+      "firstTick": 1152,
+      "soundfont": {
+        "file": "MUS_PETALBURG.sf2",
+        "bank": 0,
+        "preset": 10,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 12,
+      "name": "T07_P127",
+      "sourceTrack": 7,
+      "m4aProgram": 127,
+      "midiProgram": 11,
+      "bank": 0,
+      "sf2Preset": 11,
+      "preset": 11,
+      "midiChannel": 13,
+      "noteEvents": 364,
+      "usedKeys": [
+        80
+      ],
+      "firstTick": 96,
+      "soundfont": {
+        "file": "MUS_PETALBURG.sf2",
+        "bank": 0,
+        "preset": 11,
+        "m4aProgram": 127
+      }
+    },
+    {
+      "midiTrackIndex": 13,
+      "name": "T07_P126",
+      "sourceTrack": 7,
+      "m4aProgram": 126,
+      "midiProgram": 12,
+      "bank": 0,
+      "sf2Preset": 12,
+      "preset": 12,
+      "midiChannel": 14,
+      "noteEvents": 4,
+      "usedKeys": [
+        79
+      ],
+      "firstTick": 768,
+      "soundfont": {
+        "file": "MUS_PETALBURG.sf2",
+        "bank": 0,
+        "preset": 12,
+        "m4aProgram": 126
+      }
+    },
+    {
+      "midiTrackIndex": 14,
+      "name": "T08_P000",
+      "sourceTrack": 8,
+      "m4aProgram": 0,
+      "midiProgram": 13,
+      "bank": 0,
+      "sf2Preset": 13,
+      "preset": 13,
+      "midiChannel": 15,
+      "noteEvents": 296,
+      "usedKeys": [
+        36,
+        38,
+        54,
+        62,
+        64
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_PETALBURG.sf2",
+        "bank": 0,
+        "preset": 13,
+        "m4aProgram": 0
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_PETALBURG.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 14,
+    "sourceProgramCount": 13,
+    "sampleCount": 15,
+    "sampleRate": 44100
+  }
+}

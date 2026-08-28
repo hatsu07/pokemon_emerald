@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_OBTAIN_BERRY",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 6,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P013",
+      "sourceTrack": 1,
+      "m4aProgram": 13,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 13,
+      "usedKeys": [
+        72,
+        77,
+        84,
+        86,
+        89
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_OBTAIN_BERRY.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 13
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P013",
+      "sourceTrack": 2,
+      "m4aProgram": 13,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 4,
+      "usedKeys": [
+        79,
+        81,
+        82
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_OBTAIN_BERRY.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 13
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P001",
+      "sourceTrack": 3,
+      "m4aProgram": 1,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 5,
+      "usedKeys": [
+        65,
+        67
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_OBTAIN_BERRY.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P001",
+      "sourceTrack": 4,
+      "m4aProgram": 1,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 5,
+      "usedKeys": [
+        57,
+        58
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_OBTAIN_BERRY.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T05_P100",
+      "sourceTrack": 5,
+      "m4aProgram": 100,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 4,
+      "usedKeys": [
+        69,
+        84
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_OBTAIN_BERRY.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 100
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T05_P101",
+      "sourceTrack": 5,
+      "m4aProgram": 101,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 5,
+      "usedKeys": [
+        67,
+        69,
+        70
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_OBTAIN_BERRY.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 101
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_OBTAIN_BERRY.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 6,
+    "sourceProgramCount": 4,
+    "sampleCount": 3,
+    "sampleRate": 44100
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_LEVEL_UP",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 5,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P046",
+      "sourceTrack": 1,
+      "m4aProgram": 46,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 4,
+      "usedKeys": [
+        71,
+        80
+      ],
+      "firstTick": 8,
+      "soundfont": {
+        "file": "MUS_LEVEL_UP.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 46
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P046",
+      "sourceTrack": 2,
+      "m4aProgram": 46,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 4,
+      "usedKeys": [
+        76,
+        83
+      ],
+      "firstTick": 8,
+      "soundfont": {
+        "file": "MUS_LEVEL_UP.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 46
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P046",
+      "sourceTrack": 3,
+      "m4aProgram": 46,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 4,
+      "usedKeys": [
+        68,
+        76
+      ],
+      "firstTick": 8,
+      "soundfont": {
+        "file": "MUS_LEVEL_UP.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 46
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P084",
+      "sourceTrack": 4,
+      "m4aProgram": 84,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 7,
+      "usedKeys": [
+        71,
+        80
+      ],
+      "firstTick": 8,
+      "soundfont": {
+        "file": "MUS_LEVEL_UP.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 84
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T05_P085",
+      "sourceTrack": 5,
+      "m4aProgram": 85,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 7,
+      "usedKeys": [
+        76,
+        83
+      ],
+      "firstTick": 8,
+      "soundfont": {
+        "file": "MUS_LEVEL_UP.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 85
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_LEVEL_UP.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 5,
+    "sourceProgramCount": 3,
+    "sampleCount": 2,
+    "sampleRate": 44100
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "MUS_RG_HEAL",
+  "mode": "exact",
+  "songNumber": 493,
+  "symbol": "SongHeader_MUS_RG_HEAL",
+  "voiceGroup": "VoiceGroup_JP_0862BA90",
+  "source": {
+    "kind": "m4a-macro",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_cf3_b0_text.inc",
+    "songTable": "data/menus/modules/m4a/m4a_data.inc",
+    "headerAddress": "0x088DA5E0"
+  },
+  "songTable": {
+    "songNumber": 493,
+    "ms": 0,
+    "me": 0
+  },
+  "header": {
+    "trackCount": 2,
+    "blockCount": 0,
+    "priority": 0,
+    "reverb": 178,
+    "voiceGroup": "VoiceGroup_JP_0862BA90"
+  },
+  "preview": {
+    "file": "preview.mid",
+    "format": "standard-midi",
+    "ticksPerQuarter": 24,
+    "loopCount": 1,
+    "m4aTempo": 73,
+    "midiBpm": 146,
+    "authoritative": false,
+    "limitations": [
+      "preview.midは試聴用で、M4A固有の制御フローを完全には保持しない。",
+      "音量、パン、音色、ベンド、モジュレーションは近似である。",
+      "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。"
+    ]
+  },
+  "editable": {
+    "midi": "studio.mid",
+    "trackMap": "track_map.json",
+    "layout": "source-track-program",
+    "authoritative": false,
+    "instrumentTrackCount": 2,
+    "limitations": [
+      "studio.midはDAW編集用の表示で、M4A固有の制御フローやrunning statusの正はexact.linesに残る。",
+      "各MIDIトラックは1つの(source track, M4A program)に対応し、SF2 presetもトラックごとに一意である。",
+      "15トラックを超える曲ではMIDI channelを再利用するため、音源対応はtrack_map.jsonのsf2Presetを正とする。"
+    ],
+    "soundfont": {
+      "file": "MUS_RG_HEAL.sf2",
+      "bank": 0,
+      "presetLayout": "midi-track",
+      "presetCount": 2,
+      "sourceProgramCount": 2,
+      "sampleCount": 2,
+      "sampleRate": 44100
+    }
+  },
+  "exact": {
+    "format": "m4a-macro-lines",
+    "generatedInclude": "build/audio/songs/MUS_RG_HEAL.inc",
+    "authoritative": true,
+    "lines": [
+      "\t.globl SongTrack_MUS_RG_HEAL_01",
+      "SongTrack_MUS_RG_HEAL_01: @ 0x088DA5B4",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_vol 0x5A",
+      "\tm4a_keysh 0x00",
+      "\tm4a_tempo 0x49",
+      "\tm4a_voice 0x02",
+      "\tm4a_note_key_vel 0xE7, 0x53, 0x40 @ N24",
+      "\tm4a_wait 0x98 @ W24",
+      "\tm4a_note 0xE7 @ N24",
+      "\tm4a_wait 0x98 @ W24",
+      "\tm4a_note 0xDB @ N12",
+      "\tm4a_wait 0x8C @ W12",
+      "\tm4a_running_note_key 0x50 @ N12 (running status)",
+      "\tm4a_wait 0x8C @ W12",
+      "\tm4a_note_key 0xEF, 0x58 @ N48",
+      "\tm4a_wait 0x98 @ W24",
+      "\tm4a_wait 0x98 @ W24",
+      "\tm4a_fine",
+      "\t.globl SongTrack_MUS_RG_HEAL_02",
+      "SongTrack_MUS_RG_HEAL_02: @ 0x088DA5CB",
+      "\t@ M4A track start proven by song header pointer",
+      "",
+      "\tm4a_vol 0x5A",
+      "\tm4a_keysh 0x00",
+      "\tm4a_voice 0x03",
+      "\tm4a_note_key_vel 0xDB, 0x34, 0x5C @ N12",
+      "\tm4a_wait 0x98 @ W24",
+      "\tm4a_note 0xDB @ N12",
+      "\tm4a_wait 0x98 @ W24",
+      "\tm4a_note 0xDB @ N12",
+      "\tm4a_wait 0x8C @ W12",
+      "\tm4a_running_note_key 0x38 @ N12 (running status)",
+      "\tm4a_wait 0x8C @ W12",
+      "\tm4a_note_key 0xEB, 0x34 @ N36",
+      "\tm4a_wait 0x98 @ W24",
+      "\tm4a_wait 0x98 @ W24",
+      "\tm4a_fine",
+      "\t.globl SongHeader_MUS_RG_HEAL",
+      "SongHeader_MUS_RG_HEAL: @ 0x088DA5E0",
+      "\t@ M4A song header: song 493 (MUS_RG_HEAL)",
+      "\tm4a_song_header 2, 0, 0, 0xB2, VoiceGroup_JP_0862BA90",
+      "\t.4byte SongTrack_MUS_RG_HEAL_01",
+      "\t.4byte SongTrack_MUS_RG_HEAL_02",
+      ""
+    ]
+  },
+  "tracks": [
+    {
+      "label": "SongTrack_MUS_RG_HEAL_01",
+      "address": "0x088DA5B4",
+      "sourceLines": [
+        3292,
+        3310
+      ],
+      "commandCount": 16,
+      "previewTicks": 120,
+      "previewNoteEvents": 5,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_MUS_RG_HEAL_02",
+      "address": "0x088DA5CB",
+      "sourceLines": [
+        3312,
+        3329
+      ],
+      "commandCount": 15,
+      "previewTicks": 120,
+      "previewNoteEvents": 5,
+      "previewIgnored": {}
+    }
+  ]
+}

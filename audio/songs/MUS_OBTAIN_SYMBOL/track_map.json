@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_OBTAIN_SYMBOL",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 9,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P048",
+      "sourceTrack": 1,
+      "m4aProgram": 48,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 22,
+      "usedKeys": [
+        72,
+        77,
+        79,
+        84,
+        88,
+        89
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_OBTAIN_SYMBOL.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P014",
+      "sourceTrack": 2,
+      "m4aProgram": 14,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 25,
+      "usedKeys": [
+        69,
+        72,
+        77,
+        79,
+        81,
+        82,
+        84,
+        88,
+        91
+      ],
+      "firstTick": 24,
+      "soundfont": {
+        "file": "MUS_OBTAIN_SYMBOL.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 14
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P087",
+      "sourceTrack": 3,
+      "m4aProgram": 87,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 12,
+      "usedKeys": [
+        41,
+        43,
+        45,
+        46,
+        48
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_OBTAIN_SYMBOL.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 87
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P024",
+      "sourceTrack": 4,
+      "m4aProgram": 24,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 22,
+      "usedKeys": [
+        65,
+        67,
+        72,
+        76,
+        77,
+        79,
+        84
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_OBTAIN_SYMBOL.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 24
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T05_P047",
+      "sourceTrack": 5,
+      "m4aProgram": 47,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 12,
+      "usedKeys": [
+        41,
+        45,
+        48,
+        53,
+        57
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_OBTAIN_SYMBOL.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 47
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T06_P083",
+      "sourceTrack": 6,
+      "m4aProgram": 83,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 15,
+      "usedKeys": [
+        57,
+        65,
+        67,
+        70
+      ],
+      "firstTick": 24,
+      "soundfont": {
+        "file": "MUS_OBTAIN_SYMBOL.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 83
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T07_P080",
+      "sourceTrack": 7,
+      "m4aProgram": 80,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 18,
+      "usedKeys": [
+        65,
+        72,
+        74,
+        77,
+        79
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_OBTAIN_SYMBOL.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T08_P001",
+      "sourceTrack": 8,
+      "m4aProgram": 1,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 4,
+      "usedKeys": [
+        49,
+        52,
+        55,
+        57
+      ],
+      "firstTick": 24,
+      "soundfont": {
+        "file": "MUS_OBTAIN_SYMBOL.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T09_P127",
+      "sourceTrack": 9,
+      "m4aProgram": 127,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 60,
+      "usedKeys": [
+        84,
+        91
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_OBTAIN_SYMBOL.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 127
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_OBTAIN_SYMBOL.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 9,
+    "sourceProgramCount": 9,
+    "sampleCount": 10,
+    "sampleRate": 44100
+  }
+}

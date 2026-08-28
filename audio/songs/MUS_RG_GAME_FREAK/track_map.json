@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_RG_GAME_FREAK",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 6,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P046",
+      "sourceTrack": 1,
+      "m4aProgram": 46,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 184,
+      "usedKeys": [
+        68,
+        69,
+        70,
+        72,
+        74,
+        75,
+        76,
+        77,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        86,
+        87,
+        88,
+        89,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        98,
+        99,
+        100
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_GAME_FREAK.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 46
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P046",
+      "sourceTrack": 2,
+      "m4aProgram": 46,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 94,
+      "usedKeys": [
+        60,
+        64,
+        67,
+        71,
+        72,
+        76,
+        77,
+        79,
+        81,
+        83,
+        84,
+        86,
+        88,
+        89,
+        93,
+        96
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_GAME_FREAK.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 46
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P080",
+      "sourceTrack": 3,
+      "m4aProgram": 80,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 1,
+      "usedKeys": [
+        0
+      ],
+      "firstTick": 330,
+      "soundfont": {
+        "file": "MUS_RG_GAME_FREAK.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P046",
+      "sourceTrack": 4,
+      "m4aProgram": 46,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 73,
+      "usedKeys": [
+        81,
+        84,
+        86,
+        88,
+        89,
+        93,
+        96,
+        98,
+        100
+      ],
+      "firstTick": 4,
+      "soundfont": {
+        "file": "MUS_RG_GAME_FREAK.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 46
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T04_P001",
+      "sourceTrack": 4,
+      "m4aProgram": 1,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 6,
+      "usedKeys": [
+        62,
+        64,
+        65,
+        67,
+        69,
+        72
+      ],
+      "firstTick": 150,
+      "soundfont": {
+        "file": "MUS_RG_GAME_FREAK.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T05_P001",
+      "sourceTrack": 5,
+      "m4aProgram": 1,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 6,
+      "usedKeys": [
+        38,
+        40,
+        41,
+        43,
+        45,
+        48
+      ],
+      "firstTick": 150,
+      "soundfont": {
+        "file": "MUS_RG_GAME_FREAK.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 1
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_RG_GAME_FREAK.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 6,
+    "sourceProgramCount": 3,
+    "sampleCount": 5,
+    "sampleRate": 44100
+  }
+}

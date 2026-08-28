@@ -258,24 +258,29 @@ endif()
 
 # BEGIN M4A SONG EXACT PIPELINE
 set(M4A_SONG_BUILD_DIR "${AUDIO_BUILD_DIR}/songs")
-set(M4A_ROUTE101_JSON
-    "${CMAKE_SOURCE_DIR}/audio/songs/MUS_ROUTE101/song.json")
-set(M4A_ROUTE101_INC
-    "${M4A_SONG_BUILD_DIR}/MUS_ROUTE101.inc")
-set(M4A_GENERATED_SONG_INCS "${M4A_ROUTE101_INC}")
+file(GLOB M4A_SONG_JSONS CONFIGURE_DEPENDS
+    "${CMAKE_SOURCE_DIR}/audio/songs/*/song.json")
+set(M4A_GENERATED_SONG_INCS)
 
-add_custom_command(
-    OUTPUT "${M4A_ROUTE101_INC}"
-    COMMAND "${CMAKE_COMMAND}" -E make_directory "${M4A_SONG_BUILD_DIR}"
-    COMMAND "${Python3_EXECUTABLE}"
-        "${CMAKE_SOURCE_DIR}/tools/build_m4a_song.py"
-        "${M4A_ROUTE101_JSON}"
-        --output "${M4A_ROUTE101_INC}"
-    DEPENDS
-        "${M4A_ROUTE101_JSON}"
-        "${CMAKE_SOURCE_DIR}/tools/build_m4a_song.py"
-    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
-    VERBATIM)
+foreach(M4A_SONG_JSON IN LISTS M4A_SONG_JSONS)
+    get_filename_component(M4A_SONG_DIR "${M4A_SONG_JSON}" DIRECTORY)
+    get_filename_component(M4A_SONG_ID "${M4A_SONG_DIR}" NAME)
+    set(M4A_SONG_INC "${M4A_SONG_BUILD_DIR}/${M4A_SONG_ID}.inc")
+    list(APPEND M4A_GENERATED_SONG_INCS "${M4A_SONG_INC}")
+
+    add_custom_command(
+        OUTPUT "${M4A_SONG_INC}"
+        COMMAND "${CMAKE_COMMAND}" -E make_directory "${M4A_SONG_BUILD_DIR}"
+        COMMAND "${Python3_EXECUTABLE}"
+            "${CMAKE_SOURCE_DIR}/tools/build_m4a_song.py"
+            "${M4A_SONG_JSON}"
+            --output "${M4A_SONG_INC}"
+        DEPENDS
+            "${M4A_SONG_JSON}"
+            "${CMAKE_SOURCE_DIR}/tools/build_m4a_song.py"
+        WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+        VERBATIM)
+endforeach()
 
 set_property(DIRECTORY APPEND PROPERTY ADDITIONAL_CLEAN_FILES
     "${M4A_SONG_BUILD_DIR}")

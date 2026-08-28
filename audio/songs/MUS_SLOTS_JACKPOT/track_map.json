@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_SLOTS_JACKPOT",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 8,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P048",
+      "sourceTrack": 1,
+      "m4aProgram": 48,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 3,
+      "usedKeys": [
+        67,
+        71,
+        74
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_SLOTS_JACKPOT.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T01_P056",
+      "sourceTrack": 1,
+      "m4aProgram": 56,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 12,
+      "usedKeys": [
+        67,
+        71,
+        74,
+        76,
+        79,
+        83,
+        84
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_SLOTS_JACKPOT.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T02_P048",
+      "sourceTrack": 2,
+      "m4aProgram": 48,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 17,
+      "usedKeys": [
+        69,
+        72,
+        74,
+        78,
+        79,
+        83,
+        84,
+        88,
+        91
+      ],
+      "firstTick": 16,
+      "soundfont": {
+        "file": "MUS_SLOTS_JACKPOT.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T03_P047",
+      "sourceTrack": 3,
+      "m4aProgram": 47,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 22,
+      "usedKeys": [
+        47,
+        48,
+        50,
+        55
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_SLOTS_JACKPOT.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 47
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T04_P082",
+      "sourceTrack": 4,
+      "m4aProgram": 82,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 9,
+      "usedKeys": [
+        62,
+        67,
+        71,
+        72,
+        74,
+        76
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_SLOTS_JACKPOT.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 82
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T05_P083",
+      "sourceTrack": 5,
+      "m4aProgram": 83,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 9,
+      "usedKeys": [
+        59,
+        62,
+        64,
+        67,
+        71,
+        72
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_SLOTS_JACKPOT.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 83
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T06_P088",
+      "sourceTrack": 6,
+      "m4aProgram": 88,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 12,
+      "usedKeys": [
+        38,
+        42,
+        43,
+        45,
+        47,
+        48
+      ],
+      "firstTick": 60,
+      "soundfont": {
+        "file": "MUS_SLOTS_JACKPOT.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 88
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T07_P000",
+      "sourceTrack": 7,
+      "m4aProgram": 0,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 34,
+      "usedKeys": [
+        40,
+        59
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_SLOTS_JACKPOT.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 0
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_SLOTS_JACKPOT.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 8,
+    "sourceProgramCount": 7,
+    "sampleCount": 10,
+    "sampleRate": 44100
+  }
+}

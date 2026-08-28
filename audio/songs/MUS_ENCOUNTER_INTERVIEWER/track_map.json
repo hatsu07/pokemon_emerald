@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_ENCOUNTER_INTERVIEWER",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 13,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P127",
+      "sourceTrack": 1,
+      "m4aProgram": 127,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 136,
+      "usedKeys": [
+        91
+      ],
+      "firstTick": 6,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_INTERVIEWER.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 127
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P056",
+      "sourceTrack": 2,
+      "m4aProgram": 56,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 13,
+      "usedKeys": [
+        71,
+        73,
+        75,
+        76,
+        78,
+        80,
+        81,
+        83
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_INTERVIEWER.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T02_P013",
+      "sourceTrack": 2,
+      "m4aProgram": 13,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 112,
+      "usedKeys": [
+        95
+      ],
+      "firstTick": 198,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_INTERVIEWER.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 13
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T03_P036",
+      "sourceTrack": 3,
+      "m4aProgram": 36,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 62,
+      "usedKeys": [
+        33,
+        34,
+        35,
+        47
+      ],
+      "firstTick": 198,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_INTERVIEWER.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 36
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T04_P056",
+      "sourceTrack": 4,
+      "m4aProgram": 56,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 13,
+      "usedKeys": [
+        64,
+        66,
+        68,
+        71,
+        72,
+        73,
+        74
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_INTERVIEWER.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T04_P013",
+      "sourceTrack": 4,
+      "m4aProgram": 13,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 112,
+      "usedKeys": [
+        88
+      ],
+      "firstTick": 198,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_INTERVIEWER.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 13
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T05_P126",
+      "sourceTrack": 5,
+      "m4aProgram": 126,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 12,
+      "usedKeys": [
+        88
+      ],
+      "firstTick": 282,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_INTERVIEWER.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 126
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T06_P080",
+      "sourceTrack": 6,
+      "m4aProgram": 80,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 34,
+      "usedKeys": [
+        83,
+        87,
+        88,
+        90,
+        91,
+        92,
+        93,
+        95,
+        97,
+        98,
+        100,
+        102
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_INTERVIEWER.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T06_P083",
+      "sourceTrack": 6,
+      "m4aProgram": 83,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 16,
+      "usedKeys": [
+        54,
+        59,
+        64,
+        65,
+        66
+      ],
+      "firstTick": 198,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_INTERVIEWER.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 83
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T07_P081",
+      "sourceTrack": 7,
+      "m4aProgram": 81,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 34,
+      "usedKeys": [
+        80,
+        83,
+        84,
+        85,
+        86,
+        88,
+        90,
+        91,
+        92,
+        93,
+        95,
+        97
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_INTERVIEWER.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 11,
+      "name": "T07_P084",
+      "sourceTrack": 7,
+      "m4aProgram": 84,
+      "midiProgram": 10,
+      "bank": 0,
+      "sf2Preset": 10,
+      "preset": 10,
+      "midiChannel": 12,
+      "noteEvents": 16,
+      "usedKeys": [
+        59,
+        63,
+        66,
+        69,
+        70,
+        71
+      ],
+      "firstTick": 198,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_INTERVIEWER.sf2",
+        "bank": 0,
+        "preset": 10,
+        "m4aProgram": 84
+      }
+    },
+    {
+      "midiTrackIndex": 12,
+      "name": "T08_P000",
+      "sourceTrack": 8,
+      "m4aProgram": 0,
+      "midiProgram": 11,
+      "bank": 0,
+      "sf2Preset": 11,
+      "preset": 11,
+      "midiChannel": 13,
+      "noteEvents": 27,
+      "usedKeys": [
+        36,
+        38,
+        57
+      ],
+      "firstTick": 6,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_INTERVIEWER.sf2",
+        "bank": 0,
+        "preset": 11,
+        "m4aProgram": 0
+      }
+    },
+    {
+      "midiTrackIndex": 13,
+      "name": "T09_P082",
+      "sourceTrack": 9,
+      "m4aProgram": 82,
+      "midiProgram": 12,
+      "bank": 0,
+      "sf2Preset": 12,
+      "preset": 12,
+      "midiChannel": 14,
+      "noteEvents": 80,
+      "usedKeys": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        52,
+        59
+      ],
+      "firstTick": 6,
+      "soundfont": {
+        "file": "MUS_ENCOUNTER_INTERVIEWER.sf2",
+        "bank": 0,
+        "preset": 12,
+        "m4aProgram": 82
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_ENCOUNTER_INTERVIEWER.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 13,
+    "sourceProgramCount": 11,
+    "sampleCount": 11,
+    "sampleRate": 44100
+  }
+}

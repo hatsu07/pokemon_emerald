@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_ABANDONED_SHIP",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 13,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P017",
+      "sourceTrack": 1,
+      "m4aProgram": 17,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 114,
+      "usedKeys": [
+        73,
+        75,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        87,
+        89,
+        90
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_ABANDONED_SHIP.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 17
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T01_P014",
+      "sourceTrack": 1,
+      "m4aProgram": 14,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 8,
+      "usedKeys": [
+        69,
+        70,
+        72,
+        73
+      ],
+      "firstTick": 336,
+      "soundfont": {
+        "file": "MUS_ABANDONED_SHIP.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 14
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T01_P001",
+      "sourceTrack": 1,
+      "m4aProgram": 1,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 60,
+      "usedKeys": [
+        66,
+        68,
+        69,
+        71,
+        72,
+        73,
+        77,
+        80,
+        84,
+        85
+      ],
+      "firstTick": 804,
+      "soundfont": {
+        "file": "MUS_ABANDONED_SHIP.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T02_P090",
+      "sourceTrack": 2,
+      "m4aProgram": 90,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 100,
+      "usedKeys": [
+        49,
+        51,
+        53,
+        54,
+        56,
+        58,
+        59,
+        60,
+        61,
+        62,
+        70,
+        72,
+        75,
+        77
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_ABANDONED_SHIP.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 90
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T03_P047",
+      "sourceTrack": 3,
+      "m4aProgram": 47,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 110,
+      "usedKeys": [
+        47,
+        48,
+        49,
+        50,
+        53,
+        54
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_ABANDONED_SHIP.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 47
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T04_P007",
+      "sourceTrack": 4,
+      "m4aProgram": 7,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 186,
+      "usedKeys": [
+        60,
+        61,
+        62,
+        65,
+        66,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        77,
+        78,
+        80,
+        85
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_ABANDONED_SHIP.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 7
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T04_P046",
+      "sourceTrack": 4,
+      "m4aProgram": 46,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 128,
+      "usedKeys": [
+        61,
+        63,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72,
+        73,
+        75,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        84,
+        85,
+        87,
+        89,
+        90,
+        91,
+        92,
+        93
+      ],
+      "firstTick": 804,
+      "soundfont": {
+        "file": "MUS_ABANDONED_SHIP.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 46
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T05_P008",
+      "sourceTrack": 5,
+      "m4aProgram": 8,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 184,
+      "usedKeys": [
+        56,
+        57,
+        58,
+        59,
+        61,
+        62,
+        65,
+        66,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        77,
+        78,
+        80,
+        83
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_ABANDONED_SHIP.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 8
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T06_P081",
+      "sourceTrack": 6,
+      "m4aProgram": 81,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 84,
+      "usedKeys": [
+        37,
+        39,
+        41,
+        42,
+        44,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_ABANDONED_SHIP.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T07_P000",
+      "sourceTrack": 7,
+      "m4aProgram": 0,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 2,
+      "usedKeys": [
+        57
+      ],
+      "firstTick": 768,
+      "soundfont": {
+        "file": "MUS_ABANDONED_SHIP.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 0
+      }
+    },
+    {
+      "midiTrackIndex": 11,
+      "name": "T07_P060",
+      "sourceTrack": 7,
+      "m4aProgram": 60,
+      "midiProgram": 10,
+      "bank": 0,
+      "sf2Preset": 10,
+      "preset": 10,
+      "midiChannel": 12,
+      "noteEvents": 50,
+      "usedKeys": [
+        54,
+        56,
+        58,
+        59,
+        61,
+        63,
+        65
+      ],
+      "firstTick": 948,
+      "soundfont": {
+        "file": "MUS_ABANDONED_SHIP.sf2",
+        "bank": 0,
+        "preset": 10,
+        "m4aProgram": 60
+      }
+    },
+    {
+      "midiTrackIndex": 12,
+      "name": "T07_P014",
+      "sourceTrack": 7,
+      "m4aProgram": 14,
+      "midiProgram": 11,
+      "bank": 0,
+      "sf2Preset": 11,
+      "preset": 11,
+      "midiChannel": 13,
+      "noteEvents": 4,
+      "usedKeys": [
+        74,
+        75
+      ],
+      "firstTick": 1272,
+      "soundfont": {
+        "file": "MUS_ABANDONED_SHIP.sf2",
+        "bank": 0,
+        "preset": 11,
+        "m4aProgram": 14
+      }
+    },
+    {
+      "midiTrackIndex": 13,
+      "name": "T08_P000",
+      "sourceTrack": 8,
+      "m4aProgram": 0,
+      "midiProgram": 12,
+      "bank": 0,
+      "sf2Preset": 12,
+      "preset": 12,
+      "midiChannel": 14,
+      "noteEvents": 253,
+      "usedKeys": [
+        40,
+        54,
+        57,
+        59,
+        62,
+        64
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_ABANDONED_SHIP.sf2",
+        "bank": 0,
+        "preset": 12,
+        "m4aProgram": 0
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_ABANDONED_SHIP.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 13,
+    "sourceProgramCount": 11,
+    "sampleCount": 15,
+    "sampleRate": 44100
+  }
+}

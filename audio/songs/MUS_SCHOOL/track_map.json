@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_SCHOOL",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 4,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P001",
+      "sourceTrack": 1,
+      "m4aProgram": 1,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 14,
+      "usedKeys": [
+        64,
+        67,
+        69
+      ],
+      "firstTick": 1524,
+      "soundfont": {
+        "file": "MUS_SCHOOL.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P001",
+      "sourceTrack": 2,
+      "m4aProgram": 1,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 298,
+      "usedKeys": [
+        64,
+        67,
+        71,
+        73,
+        74,
+        76,
+        78,
+        79,
+        80,
+        81,
+        83,
+        85,
+        86,
+        88
+      ],
+      "firstTick": 180,
+      "soundfont": {
+        "file": "MUS_SCHOOL.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P001",
+      "sourceTrack": 3,
+      "m4aProgram": 1,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 282,
+      "usedKeys": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        52,
+        54,
+        55,
+        56,
+        57,
+        59,
+        61,
+        64,
+        67,
+        69,
+        71
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_SCHOOL.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P001",
+      "sourceTrack": 4,
+      "m4aProgram": 1,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 144,
+      "usedKeys": [
+        66,
+        67,
+        69,
+        71,
+        73,
+        74
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_SCHOOL.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 1
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_SCHOOL.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 4,
+    "sourceProgramCount": 1,
+    "sampleCount": 3,
+    "sampleRate": 44100
+  }
+}

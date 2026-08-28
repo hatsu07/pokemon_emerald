@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_RG_VERMILLION",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 13,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P048",
+      "sourceTrack": 1,
+      "m4aProgram": 48,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 260,
+      "usedKeys": [
+        38,
+        62,
+        66,
+        67,
+        69,
+        70,
+        71,
+        73,
+        74,
+        76,
+        78,
+        79,
+        81
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_VERMILLION.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T01_P024",
+      "sourceTrack": 1,
+      "m4aProgram": 24,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 64,
+      "usedKeys": [
+        68,
+        69,
+        71,
+        72,
+        73,
+        76,
+        79,
+        80,
+        81
+      ],
+      "firstTick": 1536,
+      "soundfont": {
+        "file": "MUS_RG_VERMILLION.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 24
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T02_P073",
+      "sourceTrack": 2,
+      "m4aProgram": 73,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 40,
+      "usedKeys": [
+        69,
+        71,
+        73,
+        74,
+        76,
+        78,
+        79
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_VERMILLION.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 73
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T02_P004",
+      "sourceTrack": 2,
+      "m4aProgram": 4,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 28,
+      "usedKeys": [
+        86,
+        88,
+        90,
+        91
+      ],
+      "firstTick": 384,
+      "soundfont": {
+        "file": "MUS_RG_VERMILLION.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 4
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T02_P017",
+      "sourceTrack": 2,
+      "m4aProgram": 17,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 24,
+      "usedKeys": [
+        76,
+        78,
+        79,
+        81,
+        83,
+        85,
+        86,
+        88
+      ],
+      "firstTick": 768,
+      "soundfont": {
+        "file": "MUS_RG_VERMILLION.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 17
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T02_P024",
+      "sourceTrack": 2,
+      "m4aProgram": 24,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 52,
+      "usedKeys": [
+        69,
+        76,
+        78,
+        79,
+        81,
+        83,
+        85,
+        86,
+        88
+      ],
+      "firstTick": 1152,
+      "soundfont": {
+        "file": "MUS_RG_VERMILLION.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 24
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T03_P080",
+      "sourceTrack": 3,
+      "m4aProgram": 80,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 340,
+      "usedKeys": [
+        52,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        61,
+        62,
+        64,
+        66,
+        67,
+        69
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_VERMILLION.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T04_P081",
+      "sourceTrack": 4,
+      "m4aProgram": 81,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 314,
+      "usedKeys": [
+        37,
+        38,
+        39,
+        40,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        52,
+        55,
+        57
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_VERMILLION.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T05_P092",
+      "sourceTrack": 5,
+      "m4aProgram": 92,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 118,
+      "usedKeys": [
+        74,
+        76,
+        78,
+        79,
+        81,
+        83,
+        85,
+        86,
+        88
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_VERMILLION.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 92
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T06_P024",
+      "sourceTrack": 6,
+      "m4aProgram": 24,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 64,
+      "usedKeys": [
+        59,
+        61,
+        62,
+        63,
+        64,
+        67,
+        69,
+        76,
+        79
+      ],
+      "firstTick": 1536,
+      "soundfont": {
+        "file": "MUS_RG_VERMILLION.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 24
+      }
+    },
+    {
+      "midiTrackIndex": 11,
+      "name": "T07_P000",
+      "sourceTrack": 7,
+      "m4aProgram": 0,
+      "midiProgram": 10,
+      "bank": 0,
+      "sf2Preset": 10,
+      "preset": 10,
+      "midiChannel": 12,
+      "noteEvents": 516,
+      "usedKeys": [
+        35,
+        36,
+        38,
+        40,
+        41,
+        43,
+        45,
+        47,
+        48,
+        50,
+        55,
+        57,
+        59
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_VERMILLION.sf2",
+        "bank": 0,
+        "preset": 10,
+        "m4aProgram": 0
+      }
+    },
+    {
+      "midiTrackIndex": 12,
+      "name": "T08_P127",
+      "sourceTrack": 8,
+      "m4aProgram": 127,
+      "midiProgram": 11,
+      "bank": 0,
+      "sf2Preset": 11,
+      "preset": 11,
+      "midiChannel": 13,
+      "noteEvents": 208,
+      "usedKeys": [
+        84
+      ],
+      "firstTick": 768,
+      "soundfont": {
+        "file": "MUS_RG_VERMILLION.sf2",
+        "bank": 0,
+        "preset": 11,
+        "m4aProgram": 127
+      }
+    },
+    {
+      "midiTrackIndex": 13,
+      "name": "T09_P126",
+      "sourceTrack": 9,
+      "m4aProgram": 126,
+      "midiProgram": 12,
+      "bank": 0,
+      "sf2Preset": 12,
+      "preset": 12,
+      "midiChannel": 14,
+      "noteEvents": 20,
+      "usedKeys": [
+        91
+      ],
+      "firstTick": 780,
+      "soundfont": {
+        "file": "MUS_RG_VERMILLION.sf2",
+        "bank": 0,
+        "preset": 12,
+        "m4aProgram": 126
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_RG_VERMILLION.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 13,
+    "sourceProgramCount": 11,
+    "sampleCount": 18,
+    "sampleRate": 44100
+  }
+}

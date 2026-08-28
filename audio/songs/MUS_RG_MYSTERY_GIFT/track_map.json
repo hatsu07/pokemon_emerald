@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_RG_MYSTERY_GIFT",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 7,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P024",
+      "sourceTrack": 1,
+      "m4aProgram": 24,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 144,
+      "usedKeys": [
+        65,
+        67,
+        69,
+        71,
+        72,
+        74,
+        76,
+        77
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_MYSTERY_GIFT.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 24
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P024",
+      "sourceTrack": 2,
+      "m4aProgram": 24,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 82,
+      "usedKeys": [
+        64,
+        65,
+        67,
+        69,
+        71,
+        72
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_MYSTERY_GIFT.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 24
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P024",
+      "sourceTrack": 3,
+      "m4aProgram": 24,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 6,
+      "usedKeys": [
+        67,
+        69,
+        71
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_MYSTERY_GIFT.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 24
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P035",
+      "sourceTrack": 4,
+      "m4aProgram": 35,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 94,
+      "usedKeys": [
+        38,
+        43,
+        45,
+        47,
+        48,
+        50,
+        52,
+        53,
+        55,
+        57
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_MYSTERY_GIFT.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 35
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T05_P000",
+      "sourceTrack": 5,
+      "m4aProgram": 0,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 97,
+      "usedKeys": [
+        36,
+        40
+      ],
+      "firstTick": 72,
+      "soundfont": {
+        "file": "MUS_RG_MYSTERY_GIFT.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 0
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T06_P127",
+      "sourceTrack": 6,
+      "m4aProgram": 127,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 126,
+      "usedKeys": [
+        91
+      ],
+      "firstTick": 96,
+      "soundfont": {
+        "file": "MUS_RG_MYSTERY_GIFT.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 127
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T07_P126",
+      "sourceTrack": 7,
+      "m4aProgram": 126,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 20,
+      "usedKeys": [
+        98
+      ],
+      "firstTick": 104,
+      "soundfont": {
+        "file": "MUS_RG_MYSTERY_GIFT.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 126
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_RG_MYSTERY_GIFT.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 7,
+    "sourceProgramCount": 5,
+    "sampleCount": 5,
+    "sampleRate": 44100
+  }
+}

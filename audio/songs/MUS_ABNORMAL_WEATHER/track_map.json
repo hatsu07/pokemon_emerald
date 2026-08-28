@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_ABNORMAL_WEATHER",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 8,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P073",
+      "sourceTrack": 1,
+      "m4aProgram": 73,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 16,
+      "usedKeys": [
+        70,
+        71
+      ],
+      "firstTick": 24,
+      "soundfont": {
+        "file": "MUS_ABNORMAL_WEATHER.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 73
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P127",
+      "sourceTrack": 2,
+      "m4aProgram": 127,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 384,
+      "usedKeys": [
+        91
+      ],
+      "firstTick": 24,
+      "soundfont": {
+        "file": "MUS_ABNORMAL_WEATHER.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 127
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P080",
+      "sourceTrack": 3,
+      "m4aProgram": 80,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 353,
+      "usedKeys": [
+        38,
+        39,
+        40,
+        45,
+        51,
+        52
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_ABNORMAL_WEATHER.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P081",
+      "sourceTrack": 4,
+      "m4aProgram": 81,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 25,
+      "usedKeys": [
+        40,
+        47,
+        63
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_ABNORMAL_WEATHER.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T05_P000",
+      "sourceTrack": 5,
+      "m4aProgram": 0,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 184,
+      "usedKeys": [
+        36,
+        38
+      ],
+      "firstTick": 24,
+      "soundfont": {
+        "file": "MUS_ABNORMAL_WEATHER.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 0
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T06_P082",
+      "sourceTrack": 6,
+      "m4aProgram": 82,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 89,
+      "usedKeys": [
+        38,
+        39,
+        40,
+        45,
+        51,
+        52
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_ABNORMAL_WEATHER.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 82
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T06_P084",
+      "sourceTrack": 6,
+      "m4aProgram": 84,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 148,
+      "usedKeys": [
+        38,
+        39,
+        40,
+        51,
+        52,
+        74,
+        75,
+        78,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        90,
+        92
+      ],
+      "firstTick": 408,
+      "soundfont": {
+        "file": "MUS_ABNORMAL_WEATHER.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 84
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T06_P083",
+      "sourceTrack": 6,
+      "m4aProgram": 83,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 60,
+      "usedKeys": [
+        62,
+        63,
+        66,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        78,
+        80
+      ],
+      "firstTick": 1176,
+      "soundfont": {
+        "file": "MUS_ABNORMAL_WEATHER.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 83
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_ABNORMAL_WEATHER.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 8,
+    "sourceProgramCount": 8,
+    "sampleCount": 9,
+    "sampleRate": 44100
+  }
+}

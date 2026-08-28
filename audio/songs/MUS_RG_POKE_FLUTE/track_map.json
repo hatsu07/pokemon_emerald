@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_RG_POKE_FLUTE",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 2,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P073",
+      "sourceTrack": 1,
+      "m4aProgram": 73,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 12,
+      "usedKeys": [
+        76,
+        77,
+        79,
+        81,
+        84,
+        86
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_POKE_FLUTE.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 73
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P075",
+      "sourceTrack": 2,
+      "m4aProgram": 75,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 12,
+      "usedKeys": [
+        64,
+        65,
+        67,
+        69,
+        72,
+        74
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_POKE_FLUTE.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 75
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_RG_POKE_FLUTE.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 2,
+    "sourceProgramCount": 2,
+    "sampleCount": 2,
+    "sampleRate": 44100
+  }
+}

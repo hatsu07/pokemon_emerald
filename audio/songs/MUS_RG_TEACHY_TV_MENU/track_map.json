@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_RG_TEACHY_TV_MENU",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 4,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P001",
+      "sourceTrack": 1,
+      "m4aProgram": 1,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 32,
+      "usedKeys": [
+        43,
+        45,
+        47,
+        48,
+        67
+      ],
+      "firstTick": 24,
+      "soundfont": {
+        "file": "MUS_RG_TEACHY_TV_MENU.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P001",
+      "sourceTrack": 2,
+      "m4aProgram": 1,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 16,
+      "usedKeys": [
+        64
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_RG_TEACHY_TV_MENU.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P081",
+      "sourceTrack": 3,
+      "m4aProgram": 81,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 32,
+      "usedKeys": [
+        43,
+        45,
+        47,
+        48,
+        67
+      ],
+      "firstTick": 24,
+      "soundfont": {
+        "file": "MUS_RG_TEACHY_TV_MENU.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P127",
+      "sourceTrack": 4,
+      "m4aProgram": 127,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 5,
+      "usedKeys": [
+        72,
+        79,
+        84
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_TEACHY_TV_MENU.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 127
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_RG_TEACHY_TV_MENU.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 4,
+    "sourceProgramCount": 3,
+    "sampleCount": 4,
+    "sampleRate": 44100
+  }
+}

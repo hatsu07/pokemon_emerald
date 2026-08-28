@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_RAYQUAZA_APPEARS",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 7,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P019",
+      "sourceTrack": 1,
+      "m4aProgram": 19,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 3,
+      "usedKeys": [
+        60,
+        74
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RAYQUAZA_APPEARS.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 19
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P019",
+      "sourceTrack": 2,
+      "m4aProgram": 19,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 9,
+      "usedKeys": [
+        62
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RAYQUAZA_APPEARS.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 19
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P020",
+      "sourceTrack": 3,
+      "m4aProgram": 20,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 38,
+      "usedKeys": [
+        62,
+        64,
+        65,
+        67,
+        69,
+        70
+      ],
+      "firstTick": 384,
+      "soundfont": {
+        "file": "MUS_RAYQUAZA_APPEARS.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 20
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P019",
+      "sourceTrack": 4,
+      "m4aProgram": 19,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 12,
+      "usedKeys": [
+        50,
+        55,
+        57,
+        58
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RAYQUAZA_APPEARS.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 19
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T05_P080",
+      "sourceTrack": 5,
+      "m4aProgram": 80,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 62,
+      "usedKeys": [
+        38
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RAYQUAZA_APPEARS.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T06_P081",
+      "sourceTrack": 6,
+      "m4aProgram": 81,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 62,
+      "usedKeys": [
+        38
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RAYQUAZA_APPEARS.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T07_P082",
+      "sourceTrack": 7,
+      "m4aProgram": 82,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 39,
+      "usedKeys": [
+        62,
+        74,
+        76,
+        77,
+        79,
+        81,
+        82
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RAYQUAZA_APPEARS.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 82
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_RAYQUAZA_APPEARS.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 7,
+    "sourceProgramCount": 5,
+    "sampleCount": 4,
+    "sampleRate": 44100
+  }
+}

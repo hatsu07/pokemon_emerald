@@ -1,0 +1,670 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_VICTORY_LEAGUE",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 21,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P056",
+      "sourceTrack": 1,
+      "m4aProgram": 56,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 83,
+      "usedKeys": [
+        65,
+        69,
+        70,
+        72,
+        73,
+        74,
+        75,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        84,
+        86
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T01_P060",
+      "sourceTrack": 1,
+      "m4aProgram": 60,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 44,
+      "usedKeys": [
+        53,
+        55,
+        58,
+        60,
+        62,
+        63,
+        65,
+        66,
+        67
+      ],
+      "firstTick": 348,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 60
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T01_P048",
+      "sourceTrack": 1,
+      "m4aProgram": 48,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 50,
+      "usedKeys": [
+        60,
+        62,
+        63,
+        65,
+        66,
+        67,
+        69,
+        70,
+        72,
+        74,
+        75
+      ],
+      "firstTick": 1540,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T02_P056",
+      "sourceTrack": 2,
+      "m4aProgram": 56,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 73,
+      "usedKeys": [
+        60,
+        63,
+        65,
+        67,
+        68,
+        69,
+        70,
+        72,
+        73,
+        74,
+        75,
+        77,
+        79
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T02_P060",
+      "sourceTrack": 2,
+      "m4aProgram": 60,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 28,
+      "usedKeys": [
+        53,
+        54,
+        58,
+        60,
+        62,
+        63,
+        65,
+        66,
+        68,
+        70
+      ],
+      "firstTick": 348,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 60
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T02_P073",
+      "sourceTrack": 2,
+      "m4aProgram": 73,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 32,
+      "usedKeys": [
+        85,
+        86
+      ],
+      "firstTick": 516,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 73
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T02_P045",
+      "sourceTrack": 2,
+      "m4aProgram": 45,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 44,
+      "usedKeys": [
+        72,
+        77,
+        78,
+        79,
+        81,
+        82,
+        84,
+        86,
+        87
+      ],
+      "firstTick": 1204,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 45
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T03_P048",
+      "sourceTrack": 3,
+      "m4aProgram": 48,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 104,
+      "usedKeys": [
+        58,
+        60,
+        62,
+        63,
+        65,
+        66,
+        67,
+        69
+      ],
+      "firstTick": 420,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T03_P056",
+      "sourceTrack": 3,
+      "m4aProgram": 56,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 48,
+      "usedKeys": [
+        62,
+        63,
+        65,
+        66,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        77,
+        78
+      ],
+      "firstTick": 1284,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T03_P014",
+      "sourceTrack": 3,
+      "m4aProgram": 14,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 20,
+      "usedKeys": [
+        70,
+        74,
+        75,
+        77,
+        78,
+        79
+      ],
+      "firstTick": 1404,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 14
+      }
+    },
+    {
+      "midiTrackIndex": 11,
+      "name": "T04_P007",
+      "sourceTrack": 4,
+      "m4aProgram": 7,
+      "midiProgram": 10,
+      "bank": 0,
+      "sf2Preset": 10,
+      "preset": 10,
+      "midiChannel": 12,
+      "noteEvents": 146,
+      "usedKeys": [
+        51,
+        53,
+        54,
+        56,
+        58,
+        60,
+        61,
+        62,
+        63,
+        65,
+        66,
+        68,
+        69,
+        70,
+        72,
+        73,
+        74,
+        75,
+        77,
+        78,
+        80,
+        82,
+        86,
+        87,
+        89,
+        94,
+        98
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 10,
+        "m4aProgram": 7
+      }
+    },
+    {
+      "midiTrackIndex": 12,
+      "name": "T04_P083",
+      "sourceTrack": 4,
+      "m4aProgram": 83,
+      "midiProgram": 11,
+      "bank": 0,
+      "sf2Preset": 11,
+      "preset": 11,
+      "midiChannel": 13,
+      "noteEvents": 3,
+      "usedKeys": [
+        58
+      ],
+      "firstTick": 348,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 11,
+        "m4aProgram": 83
+      }
+    },
+    {
+      "midiTrackIndex": 13,
+      "name": "T04_P080",
+      "sourceTrack": 4,
+      "m4aProgram": 80,
+      "midiProgram": 12,
+      "bank": 0,
+      "sf2Preset": 12,
+      "preset": 12,
+      "midiChannel": 14,
+      "noteEvents": 117,
+      "usedKeys": [
+        53,
+        55,
+        57,
+        58,
+        60,
+        62,
+        63,
+        65
+      ],
+      "firstTick": 372,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 12,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 14,
+      "name": "T04_P012",
+      "sourceTrack": 4,
+      "m4aProgram": 12,
+      "midiProgram": 13,
+      "bank": 0,
+      "sf2Preset": 13,
+      "preset": 13,
+      "midiChannel": 15,
+      "noteEvents": 40,
+      "usedKeys": [
+        65,
+        67,
+        70,
+        72,
+        74,
+        75,
+        77,
+        78,
+        79
+      ],
+      "firstTick": 1156,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 13,
+        "m4aProgram": 12
+      }
+    },
+    {
+      "midiTrackIndex": 15,
+      "name": "T05_P008",
+      "sourceTrack": 5,
+      "m4aProgram": 8,
+      "midiProgram": 14,
+      "bank": 0,
+      "sf2Preset": 14,
+      "preset": 14,
+      "midiChannel": 16,
+      "noteEvents": 142,
+      "usedKeys": [
+        51,
+        53,
+        54,
+        56,
+        58,
+        60,
+        61,
+        62,
+        63,
+        65,
+        66,
+        68,
+        69,
+        70,
+        72,
+        73,
+        74,
+        75,
+        77,
+        78,
+        80,
+        82,
+        86,
+        87,
+        89,
+        94
+      ],
+      "firstTick": 44,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 14,
+        "m4aProgram": 8
+      }
+    },
+    {
+      "midiTrackIndex": 16,
+      "name": "T05_P084",
+      "sourceTrack": 5,
+      "m4aProgram": 84,
+      "midiProgram": 15,
+      "bank": 0,
+      "sf2Preset": 15,
+      "preset": 15,
+      "midiChannel": 1,
+      "noteEvents": 3,
+      "usedKeys": [
+        53
+      ],
+      "firstTick": 348,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 15,
+        "m4aProgram": 84
+      }
+    },
+    {
+      "midiTrackIndex": 17,
+      "name": "T05_P082",
+      "sourceTrack": 5,
+      "m4aProgram": 82,
+      "midiProgram": 16,
+      "bank": 0,
+      "sf2Preset": 16,
+      "preset": 16,
+      "midiChannel": 2,
+      "noteEvents": 117,
+      "usedKeys": [
+        50,
+        51,
+        53,
+        54,
+        55,
+        57,
+        58,
+        60
+      ],
+      "firstTick": 372,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 16,
+        "m4aProgram": 82
+      }
+    },
+    {
+      "midiTrackIndex": 18,
+      "name": "T05_P087",
+      "sourceTrack": 5,
+      "m4aProgram": 87,
+      "midiProgram": 17,
+      "bank": 0,
+      "sf2Preset": 17,
+      "preset": 17,
+      "midiChannel": 3,
+      "noteEvents": 44,
+      "usedKeys": [
+        57,
+        58,
+        60,
+        62,
+        63,
+        65,
+        66,
+        69,
+        70,
+        72,
+        74
+      ],
+      "firstTick": 1284,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 17,
+        "m4aProgram": 87
+      }
+    },
+    {
+      "midiTrackIndex": 19,
+      "name": "T06_P081",
+      "sourceTrack": 6,
+      "m4aProgram": 81,
+      "midiProgram": 18,
+      "bank": 0,
+      "sf2Preset": 18,
+      "preset": 18,
+      "midiChannel": 4,
+      "noteEvents": 223,
+      "usedKeys": [
+        36,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        48,
+        50,
+        53
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 18,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 20,
+      "name": "T07_P047",
+      "sourceTrack": 7,
+      "m4aProgram": 47,
+      "midiProgram": 19,
+      "bank": 0,
+      "sf2Preset": 19,
+      "preset": 19,
+      "midiChannel": 5,
+      "noteEvents": 105,
+      "usedKeys": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        48,
+        49
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 19,
+        "m4aProgram": 47
+      }
+    },
+    {
+      "midiTrackIndex": 21,
+      "name": "T08_P000",
+      "sourceTrack": 8,
+      "m4aProgram": 0,
+      "midiProgram": 20,
+      "bank": 0,
+      "sf2Preset": 20,
+      "preset": 20,
+      "midiChannel": 6,
+      "noteEvents": 227,
+      "usedKeys": [
+        40,
+        59
+      ],
+      "firstTick": 36,
+      "soundfont": {
+        "file": "MUS_VICTORY_LEAGUE.sf2",
+        "bank": 0,
+        "preset": 20,
+        "m4aProgram": 0
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_VICTORY_LEAGUE.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 21,
+    "sourceProgramCount": 17,
+    "sampleCount": 18,
+    "sampleRate": 44100
+  }
+}

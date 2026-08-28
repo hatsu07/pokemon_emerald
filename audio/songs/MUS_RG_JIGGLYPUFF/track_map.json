@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_RG_JIGGLYPUFF",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 4,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P021",
+      "sourceTrack": 1,
+      "m4aProgram": 21,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 10,
+      "usedKeys": [
+        88,
+        90,
+        92,
+        93,
+        95
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_JIGGLYPUFF.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 21
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P021",
+      "sourceTrack": 2,
+      "m4aProgram": 21,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 10,
+      "usedKeys": [
+        76,
+        78,
+        80,
+        81,
+        83
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_JIGGLYPUFF.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 21
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P080",
+      "sourceTrack": 3,
+      "m4aProgram": 80,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 10,
+      "usedKeys": [
+        76,
+        78,
+        80,
+        81,
+        83
+      ],
+      "firstTick": 6,
+      "soundfont": {
+        "file": "MUS_RG_JIGGLYPUFF.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P081",
+      "sourceTrack": 4,
+      "m4aProgram": 81,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 10,
+      "usedKeys": [
+        76,
+        78,
+        80,
+        81,
+        83
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_RG_JIGGLYPUFF.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 81
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_RG_JIGGLYPUFF.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 4,
+    "sourceProgramCount": 3,
+    "sampleCount": 2,
+    "sampleRate": 44100
+  }
+}

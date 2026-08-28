@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_RG_FOLLOW_ME",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 8,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P024",
+      "sourceTrack": 1,
+      "m4aProgram": 24,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 62,
+      "usedKeys": [
+        59,
+        62,
+        63,
+        64,
+        66,
+        68,
+        69,
+        71
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_FOLLOW_ME.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 24
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P002",
+      "sourceTrack": 2,
+      "m4aProgram": 2,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 108,
+      "usedKeys": [
+        88,
+        92,
+        93,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        102,
+        104,
+        105
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_FOLLOW_ME.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 2
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P001",
+      "sourceTrack": 3,
+      "m4aProgram": 1,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 69,
+      "usedKeys": [
+        64,
+        68,
+        69,
+        71,
+        80,
+        81,
+        83,
+        85,
+        86,
+        88,
+        90
+      ],
+      "firstTick": 96,
+      "soundfont": {
+        "file": "MUS_RG_FOLLOW_ME.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P081",
+      "sourceTrack": 4,
+      "m4aProgram": 81,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 79,
+      "usedKeys": [
+        40,
+        42,
+        43,
+        44,
+        45,
+        47,
+        49,
+        50,
+        52,
+        54,
+        56,
+        57,
+        59,
+        63,
+        64
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_FOLLOW_ME.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T05_P080",
+      "sourceTrack": 5,
+      "m4aProgram": 80,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 108,
+      "usedKeys": [
+        64,
+        68,
+        69,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        78,
+        80,
+        81
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_FOLLOW_ME.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T06_P092",
+      "sourceTrack": 6,
+      "m4aProgram": 92,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 69,
+      "usedKeys": [
+        64,
+        68,
+        69,
+        71,
+        80,
+        81,
+        83,
+        85,
+        86,
+        88,
+        90
+      ],
+      "firstTick": 96,
+      "soundfont": {
+        "file": "MUS_RG_FOLLOW_ME.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 92
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T07_P000",
+      "sourceTrack": 7,
+      "m4aProgram": 0,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 120,
+      "usedKeys": [
+        40
+      ],
+      "firstTick": 564,
+      "soundfont": {
+        "file": "MUS_RG_FOLLOW_ME.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 0
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T08_P127",
+      "sourceTrack": 8,
+      "m4aProgram": 127,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 120,
+      "usedKeys": [
+        84
+      ],
+      "firstTick": 564,
+      "soundfont": {
+        "file": "MUS_RG_FOLLOW_ME.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 127
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_RG_FOLLOW_ME.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 8,
+    "sourceProgramCount": 8,
+    "sampleCount": 9,
+    "sampleRate": 44100
+  }
+}

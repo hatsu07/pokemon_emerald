@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_REGISTER_MATCH_CALL",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 5,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P013",
+      "sourceTrack": 1,
+      "m4aProgram": 13,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 11,
+      "usedKeys": [
+        90,
+        91,
+        92,
+        93,
+        98,
+        100,
+        102
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_REGISTER_MATCH_CALL.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 13
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P082",
+      "sourceTrack": 2,
+      "m4aProgram": 82,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 10,
+      "usedKeys": [
+        50,
+        54,
+        57,
+        62,
+        64,
+        66,
+        69
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_REGISTER_MATCH_CALL.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 82
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P081",
+      "sourceTrack": 3,
+      "m4aProgram": 81,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 11,
+      "usedKeys": [
+        73,
+        74,
+        75,
+        78,
+        79,
+        81
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_REGISTER_MATCH_CALL.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P080",
+      "sourceTrack": 4,
+      "m4aProgram": 80,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 11,
+      "usedKeys": [
+        78,
+        79,
+        80,
+        81,
+        86,
+        88,
+        90
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_REGISTER_MATCH_CALL.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T05_P000",
+      "sourceTrack": 5,
+      "m4aProgram": 0,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 7,
+      "usedKeys": [
+        54,
+        56,
+        62,
+        64,
+        83
+      ],
+      "firstTick": 18,
+      "soundfont": {
+        "file": "MUS_REGISTER_MATCH_CALL.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 0
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_REGISTER_MATCH_CALL.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 5,
+    "sourceProgramCount": 5,
+    "sampleCount": 8,
+    "sampleRate": 44100
+  }
+}

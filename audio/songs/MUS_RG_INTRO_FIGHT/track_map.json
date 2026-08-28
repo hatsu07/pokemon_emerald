@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_RG_INTRO_FIGHT",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 19,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P087",
+      "sourceTrack": 1,
+      "m4aProgram": 87,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 46,
+      "usedKeys": [
+        44,
+        45,
+        46,
+        50,
+        51,
+        53,
+        55,
+        66,
+        74
+      ],
+      "firstTick": 48,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 87
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T01_P086",
+      "sourceTrack": 1,
+      "m4aProgram": 86,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 5,
+      "usedKeys": [
+        36,
+        37,
+        38,
+        44,
+        45
+      ],
+      "firstTick": 336,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 86
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T02_P080",
+      "sourceTrack": 2,
+      "m4aProgram": 80,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 44,
+      "usedKeys": [
+        49,
+        50,
+        52,
+        53,
+        57,
+        58,
+        61,
+        62,
+        63,
+        64,
+        65,
+        67,
+        69,
+        70,
+        72,
+        73,
+        74
+      ],
+      "firstTick": 48,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T02_P083",
+      "sourceTrack": 2,
+      "m4aProgram": 83,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 11,
+      "usedKeys": [
+        50,
+        62
+      ],
+      "firstTick": 60,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 83
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T02_P085",
+      "sourceTrack": 2,
+      "m4aProgram": 85,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 2,
+      "usedKeys": [
+        60,
+        62
+      ],
+      "firstTick": 384,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 85
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T02_P088",
+      "sourceTrack": 2,
+      "m4aProgram": 88,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 2,
+      "usedKeys": [
+        74,
+        86
+      ],
+      "firstTick": 720,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 88
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T03_P081",
+      "sourceTrack": 3,
+      "m4aProgram": 81,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 24,
+      "usedKeys": [
+        50,
+        62,
+        68,
+        69
+      ],
+      "firstTick": 48,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T03_P084",
+      "sourceTrack": 3,
+      "m4aProgram": 84,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 30,
+      "usedKeys": [
+        50,
+        52,
+        53,
+        54,
+        56,
+        57,
+        58,
+        62,
+        69,
+        70,
+        72,
+        76,
+        77,
+        78,
+        79
+      ],
+      "firstTick": 72,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 84
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T03_P082",
+      "sourceTrack": 3,
+      "m4aProgram": 82,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 2,
+      "usedKeys": [
+        62
+      ],
+      "firstTick": 384,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 82
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T03_P089",
+      "sourceTrack": 3,
+      "m4aProgram": 89,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 1,
+      "usedKeys": [
+        81
+      ],
+      "firstTick": 720,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 89
+      }
+    },
+    {
+      "midiTrackIndex": 11,
+      "name": "T04_P038",
+      "sourceTrack": 4,
+      "m4aProgram": 38,
+      "midiProgram": 10,
+      "bank": 0,
+      "sf2Preset": 10,
+      "preset": 10,
+      "midiChannel": 12,
+      "noteEvents": 53,
+      "usedKeys": [
+        48,
+        50,
+        52,
+        53,
+        56,
+        57,
+        58,
+        60,
+        61,
+        64,
+        65,
+        66
+      ],
+      "firstTick": 48,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 10,
+        "m4aProgram": 38
+      }
+    },
+    {
+      "midiTrackIndex": 12,
+      "name": "T05_P029",
+      "sourceTrack": 5,
+      "m4aProgram": 29,
+      "midiProgram": 11,
+      "bank": 0,
+      "sf2Preset": 11,
+      "preset": 11,
+      "midiChannel": 13,
+      "noteEvents": 29,
+      "usedKeys": [
+        62,
+        64,
+        65,
+        66,
+        69,
+        70,
+        73
+      ],
+      "firstTick": 48,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 11,
+        "m4aProgram": 29
+      }
+    },
+    {
+      "midiTrackIndex": 13,
+      "name": "T05_P030",
+      "sourceTrack": 5,
+      "m4aProgram": 30,
+      "midiProgram": 12,
+      "bank": 0,
+      "sf2Preset": 12,
+      "preset": 12,
+      "midiChannel": 14,
+      "noteEvents": 4,
+      "usedKeys": [
+        60,
+        62,
+        72,
+        74
+      ],
+      "firstTick": 336,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 12,
+        "m4aProgram": 30
+      }
+    },
+    {
+      "midiTrackIndex": 14,
+      "name": "T05_P062",
+      "sourceTrack": 5,
+      "m4aProgram": 62,
+      "midiProgram": 13,
+      "bank": 0,
+      "sf2Preset": 13,
+      "preset": 13,
+      "midiChannel": 15,
+      "noteEvents": 22,
+      "usedKeys": [
+        74,
+        81,
+        82,
+        84,
+        85,
+        86
+      ],
+      "firstTick": 528,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 13,
+        "m4aProgram": 62
+      }
+    },
+    {
+      "midiTrackIndex": 15,
+      "name": "T05_P001",
+      "sourceTrack": 5,
+      "m4aProgram": 1,
+      "midiProgram": 14,
+      "bank": 0,
+      "sf2Preset": 14,
+      "preset": 14,
+      "midiChannel": 16,
+      "noteEvents": 1,
+      "usedKeys": [
+        86
+      ],
+      "firstTick": 816,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 14,
+        "m4aProgram": 1
+      }
+    },
+    {
+      "midiTrackIndex": 16,
+      "name": "T06_P062",
+      "sourceTrack": 6,
+      "m4aProgram": 62,
+      "midiProgram": 15,
+      "bank": 0,
+      "sf2Preset": 15,
+      "preset": 15,
+      "midiChannel": 1,
+      "noteEvents": 36,
+      "usedKeys": [
+        48,
+        50,
+        58,
+        60,
+        62,
+        63,
+        64,
+        67,
+        69,
+        71,
+        72,
+        74,
+        75,
+        77,
+        79,
+        86
+      ],
+      "firstTick": 48,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 15,
+        "m4aProgram": 62
+      }
+    },
+    {
+      "midiTrackIndex": 17,
+      "name": "T07_P000",
+      "sourceTrack": 7,
+      "m4aProgram": 0,
+      "midiProgram": 16,
+      "bank": 0,
+      "sf2Preset": 16,
+      "preset": 16,
+      "midiChannel": 2,
+      "noteEvents": 133,
+      "usedKeys": [
+        36,
+        38,
+        40,
+        41,
+        42,
+        43,
+        45,
+        47,
+        48,
+        49,
+        50,
+        52,
+        55,
+        57,
+        59,
+        60
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 16,
+        "m4aProgram": 0
+      }
+    },
+    {
+      "midiTrackIndex": 18,
+      "name": "T08_P127",
+      "sourceTrack": 8,
+      "m4aProgram": 127,
+      "midiProgram": 17,
+      "bank": 0,
+      "sf2Preset": 17,
+      "preset": 17,
+      "midiChannel": 3,
+      "noteEvents": 90,
+      "usedKeys": [
+        79
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 17,
+        "m4aProgram": 127
+      }
+    },
+    {
+      "midiTrackIndex": 19,
+      "name": "T08_P125",
+      "sourceTrack": 8,
+      "m4aProgram": 125,
+      "midiProgram": 18,
+      "bank": 0,
+      "sf2Preset": 18,
+      "preset": 18,
+      "midiChannel": 4,
+      "noteEvents": 1,
+      "usedKeys": [
+        72
+      ],
+      "firstTick": 720,
+      "soundfont": {
+        "file": "MUS_RG_INTRO_FIGHT.sf2",
+        "bank": 0,
+        "preset": 18,
+        "m4aProgram": 125
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_RG_INTRO_FIGHT.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 19,
+    "sourceProgramCount": 18,
+    "sampleCount": 18,
+    "sampleRate": 44100
+  }
+}

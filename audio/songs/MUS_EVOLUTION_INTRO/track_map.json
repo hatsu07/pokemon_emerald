@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_EVOLUTION_INTRO",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 4,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P047",
+      "sourceTrack": 1,
+      "m4aProgram": 47,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 1,
+      "usedKeys": [
+        50
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_EVOLUTION_INTRO.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 47
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P080",
+      "sourceTrack": 2,
+      "m4aProgram": 80,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 4,
+      "usedKeys": [
+        74,
+        79
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_EVOLUTION_INTRO.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P082",
+      "sourceTrack": 3,
+      "m4aProgram": 82,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 4,
+      "usedKeys": [
+        74,
+        79
+      ],
+      "firstTick": 6,
+      "soundfont": {
+        "file": "MUS_EVOLUTION_INTRO.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 82
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P000",
+      "sourceTrack": 4,
+      "m4aProgram": 0,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 1,
+      "usedKeys": [
+        59
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_EVOLUTION_INTRO.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 0
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_EVOLUTION_INTRO.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 4,
+    "sourceProgramCount": 4,
+    "sampleCount": 3,
+    "sampleRate": 44100
+  }
+}

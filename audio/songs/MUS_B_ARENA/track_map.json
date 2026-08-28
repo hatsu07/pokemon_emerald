@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_B_ARENA",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 13,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P107",
+      "sourceTrack": 1,
+      "m4aProgram": 107,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 189,
+      "usedKeys": [
+        36,
+        38,
+        41,
+        42,
+        43,
+        45,
+        46,
+        48,
+        50,
+        53,
+        55,
+        57,
+        58,
+        60,
+        62,
+        65,
+        67,
+        69,
+        70
+      ],
+      "firstTick": 30,
+      "soundfont": {
+        "file": "MUS_B_ARENA.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 107
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P077",
+      "sourceTrack": 2,
+      "m4aProgram": 77,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 13,
+      "usedKeys": [
+        58,
+        60,
+        62,
+        65,
+        67,
+        70,
+        72,
+        74
+      ],
+      "firstTick": 6,
+      "soundfont": {
+        "file": "MUS_B_ARENA.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 77
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P092",
+      "sourceTrack": 3,
+      "m4aProgram": 92,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 165,
+      "usedKeys": [
+        38,
+        39,
+        41,
+        43,
+        46,
+        50,
+        51
+      ],
+      "firstTick": 1050,
+      "soundfont": {
+        "file": "MUS_B_ARENA.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 92
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P003",
+      "sourceTrack": 4,
+      "m4aProgram": 3,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 0,
+      "usedKeys": [],
+      "firstTick": null,
+      "soundfont": {
+        "file": "MUS_B_ARENA.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 3
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T04_P046",
+      "sourceTrack": 4,
+      "m4aProgram": 46,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 27,
+      "usedKeys": [
+        41,
+        43,
+        46,
+        48,
+        50,
+        53,
+        55,
+        58,
+        60,
+        62,
+        65,
+        67,
+        70,
+        72,
+        74
+      ],
+      "firstTick": 870,
+      "soundfont": {
+        "file": "MUS_B_ARENA.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 46
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T04_P107",
+      "sourceTrack": 4,
+      "m4aProgram": 107,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 0,
+      "usedKeys": [],
+      "firstTick": null,
+      "soundfont": {
+        "file": "MUS_B_ARENA.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 107
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T05_P077",
+      "sourceTrack": 5,
+      "m4aProgram": 77,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 13,
+      "usedKeys": [
+        58,
+        60,
+        62,
+        65,
+        67,
+        70,
+        72,
+        74
+      ],
+      "firstTick": 6,
+      "soundfont": {
+        "file": "MUS_B_ARENA.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 77
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T05_P003",
+      "sourceTrack": 5,
+      "m4aProgram": 3,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 3,
+      "usedKeys": [
+        50
+      ],
+      "firstTick": 966,
+      "soundfont": {
+        "file": "MUS_B_ARENA.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 3
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T06_P003",
+      "sourceTrack": 6,
+      "m4aProgram": 3,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 189,
+      "usedKeys": [
+        48,
+        50,
+        53,
+        54,
+        55,
+        57,
+        58,
+        60,
+        62,
+        65,
+        67,
+        69,
+        70,
+        72,
+        74,
+        77,
+        79,
+        81,
+        82
+      ],
+      "firstTick": 30,
+      "soundfont": {
+        "file": "MUS_B_ARENA.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 3
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T07_P080",
+      "sourceTrack": 7,
+      "m4aProgram": 80,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 106,
+      "usedKeys": [
+        72,
+        74,
+        77,
+        78,
+        79,
+        82,
+        84,
+        86
+      ],
+      "firstTick": 1038,
+      "soundfont": {
+        "file": "MUS_B_ARENA.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 11,
+      "name": "T08_P087",
+      "sourceTrack": 8,
+      "m4aProgram": 87,
+      "midiProgram": 10,
+      "bank": 0,
+      "sf2Preset": 10,
+      "preset": 10,
+      "midiChannel": 12,
+      "noteEvents": 106,
+      "usedKeys": [
+        72,
+        74,
+        77,
+        78,
+        79,
+        82,
+        84,
+        86
+      ],
+      "firstTick": 1038,
+      "soundfont": {
+        "file": "MUS_B_ARENA.sf2",
+        "bank": 0,
+        "preset": 10,
+        "m4aProgram": 87
+      }
+    },
+    {
+      "midiTrackIndex": 12,
+      "name": "T08_P081",
+      "sourceTrack": 8,
+      "m4aProgram": 81,
+      "midiProgram": 11,
+      "bank": 0,
+      "sf2Preset": 11,
+      "preset": 11,
+      "midiChannel": 13,
+      "noteEvents": 27,
+      "usedKeys": [
+        48,
+        50,
+        53,
+        55,
+        58,
+        60,
+        62,
+        65,
+        67,
+        70,
+        72,
+        74,
+        77,
+        79,
+        81,
+        82
+      ],
+      "firstTick": 870,
+      "soundfont": {
+        "file": "MUS_B_ARENA.sf2",
+        "bank": 0,
+        "preset": 11,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 13,
+      "name": "T09_P000",
+      "sourceTrack": 9,
+      "m4aProgram": 0,
+      "midiProgram": 12,
+      "bank": 0,
+      "sf2Preset": 12,
+      "preset": 12,
+      "midiChannel": 14,
+      "noteEvents": 214,
+      "usedKeys": [
+        36,
+        41,
+        50,
+        75,
+        76,
+        83,
+        87
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_B_ARENA.sf2",
+        "bank": 0,
+        "preset": 12,
+        "m4aProgram": 0
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_B_ARENA.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 13,
+    "sourceProgramCount": 9,
+    "sampleCount": 12,
+    "sampleRate": 44100
+  }
+}
