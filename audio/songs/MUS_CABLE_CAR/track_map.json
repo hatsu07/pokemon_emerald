@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_CABLE_CAR",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 9,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P056",
+      "sourceTrack": 1,
+      "m4aProgram": 56,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 51,
+      "usedKeys": [
+        69,
+        70,
+        72,
+        73,
+        74,
+        76,
+        78
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_CABLE_CAR.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P058",
+      "sourceTrack": 2,
+      "m4aProgram": 58,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 20,
+      "usedKeys": [
+        42,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        52,
+        54,
+        56
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_CABLE_CAR.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 58
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P060",
+      "sourceTrack": 3,
+      "m4aProgram": 60,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 41,
+      "usedKeys": [
+        54,
+        55,
+        57,
+        58,
+        59,
+        61,
+        64,
+        65,
+        66
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_CABLE_CAR.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 60
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T04_P127",
+      "sourceTrack": 4,
+      "m4aProgram": 127,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 46,
+      "usedKeys": [
+        76
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_CABLE_CAR.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 127
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T05_P060",
+      "sourceTrack": 5,
+      "m4aProgram": 60,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 34,
+      "usedKeys": [
+        62,
+        64,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_CABLE_CAR.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 60
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T06_P080",
+      "sourceTrack": 6,
+      "m4aProgram": 80,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 39,
+      "usedKeys": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        73
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_CABLE_CAR.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T07_P081",
+      "sourceTrack": 7,
+      "m4aProgram": 81,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 39,
+      "usedKeys": [
+        69,
+        70,
+        72,
+        73,
+        74,
+        76,
+        78
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_CABLE_CAR.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T08_P000",
+      "sourceTrack": 8,
+      "m4aProgram": 0,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 0,
+      "usedKeys": [],
+      "firstTick": null,
+      "soundfont": {
+        "file": "MUS_CABLE_CAR.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 0
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T09_P083",
+      "sourceTrack": 9,
+      "m4aProgram": 83,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 19,
+      "usedKeys": [
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        52,
+        54,
+        56
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_CABLE_CAR.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 83
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_CABLE_CAR.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 9,
+    "sourceProgramCount": 8,
+    "sampleCount": 8,
+    "sampleRate": 44100
+  }
+}
