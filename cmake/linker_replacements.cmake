@@ -418,7 +418,7 @@ replace_linker_text_placement(
 string(CONCAT EREADER_SCREEN_BATCH389_PLACEMENT
     "${ASM_BUILD_DIR}/ereader_screen_before_reset.o(.text);\n"
     "        ${C_BUILD_DIR}/ereader_screen_reset.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/ereader_screen_after_reset_before_open_ereader_link.o(.text);\n"
+    "        ${C_BUILD_DIR}/ereader_screen_transfer.o(.text);\n"
     "        ${C_BUILD_DIR}/ereader_screen_open_ereader_link.o(.text);\n"
     "        ${ASM_BUILD_DIR}/ereader_screen_after_open_ereader_link_before_update_timer.o(.text);\n"
     "        ${C_BUILD_DIR}/ereader_screen_update_timer.o(.text);\n"
