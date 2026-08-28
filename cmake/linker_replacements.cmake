@@ -442,7 +442,7 @@ replace_linker_text_placement(
 string(CONCAT EVENT_OBJECT_SINGLE_MOVEMENT_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/event_object_movement_before_set_single_movement.o(.text);\\n"
     "        ${C_BUILD_DIR}/event_object_set_single_movement.o(.text);\\n"
-    "        ${ASM_BUILD_DIR}/event_object_movement_after_set_single_movement.o(.text);")
+    "        ${ASM_BUILD_DIR}/event_object_movement_after_set_single_movement_before_init_movement_delay.o(.text);\n        ${C_BUILD_DIR}/event_object_init_movement_delay.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_init_movement_delay.o(.text);")
 replace_linker_text_placement(
     event_object_movement
     "${EVENT_OBJECT_SINGLE_MOVEMENT_NEW_PLACEMENT}"
