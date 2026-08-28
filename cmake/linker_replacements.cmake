@@ -498,3 +498,13 @@ replace_linker_text_placement(
     "${SCRIPT_SETUP_NATIVE_SCRIPT_NEW_PLACEMENT}"
     "Batch414 SetupNativeScript")
 # END MATCHING AGBCC SCRIPT SETUP_NATIVE_SCRIPT BATCH414
+# BEGIN MATCHING AGBCC BATTLE_GFX_SFX_UTIL SPRITE_SET_INVISIBLE BATCH416
+string(CONCAT BATTLE_GFX_SFX_UTIL_SPRITE_SET_INVISIBLE_NEW_PLACEMENT
+    "${ASM_BUILD_DIR}/battle_gfx_sfx_util_before_sprite_set_invisible.o(.text);\\n"
+    "        ${C_BUILD_DIR}/battle_gfx_sfx_util_sprite_set_invisible.o(.text);\\n"
+    "        ${ASM_BUILD_DIR}/battle_gfx_sfx_util_after_sprite_set_invisible.o(.text);")
+replace_linker_text_placement(
+    battle_gfx_sfx_util
+    "${BATTLE_GFX_SFX_UTIL_SPRITE_SET_INVISIBLE_NEW_PLACEMENT}"
+    "Batch416 SpriteCB_SetInvisible")
+# END MATCHING AGBCC BATTLE_GFX_SFX_UTIL SPRITE_SET_INVISIBLE BATCH416
