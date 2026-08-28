@@ -5,7 +5,7 @@ Supported formats:
   4bpp-tiled   : 8x8 GBA tiles, low nibble = left pixel
   spinda-1bpp  : 16x16 mask, one little-endian u16 per row, bit 0 = leftmost pixel
 
-Only indexed-color PNG (color type 3), 8-bit, non-interlaced images are accepted.
+Only indexed-color PNG (color type 3), 1/2/4/8-bit, non-interlaced images are accepted.
 PNG filters 0..4 are supported so the files can be re-saved by normal editors
 as long as palette indices remain meaningful.
 """
@@ -34,7 +34,7 @@ def read_indexed_png(path: Path):
     if not data.startswith(PNG_SIG):
         raise ValueError("PNG signature mismatch")
     pos = len(PNG_SIG)
-    width = height = None
+    width = height = bit_depth = None
     idat = bytearray()
     while pos < len(data):
         if pos + 12 > len(data):
@@ -45,34 +45,43 @@ def read_indexed_png(path: Path):
         pos += 12 + length
         if ctype == b"IHDR":
             width, height, bit_depth, color_type, comp, filt, interlace = struct.unpack(">IIBBBBB", cdata)
-            if bit_depth != 8 or color_type != 3 or comp != 0 or filt != 0 or interlace != 0:
+            if bit_depth not in (1, 2, 4, 8) or color_type != 3 or comp != 0 or filt != 0 or interlace != 0:
                 raise ValueError(
-                    "requires indexed PNG: bit_depth=8, color_type=3, non-interlaced"
+                    "requires indexed PNG: bit_depth=1/2/4/8, color_type=3, non-interlaced"
                 )
         elif ctype == b"IDAT":
             idat.extend(cdata)
         elif ctype == b"IEND":
             break
-    if width is None or height is None:
+    if width is None or height is None or bit_depth is None:
         raise ValueError("IHDR missing")
+
     raw = zlib.decompress(bytes(idat))
-    stride = width
+    stride = (width * bit_depth + 7) // 8
     expected = (stride + 1) * height
     if len(raw) != expected:
         raise ValueError(f"unexpected decoded PNG size: {len(raw)} != {expected}")
 
-    rows = []
+    packed_rows = []
     prev = bytearray(stride)
     p = 0
+
+    # For indexed PNGs, PNG's filtering byte distance is one byte for
+    # bit depths 1/2/4/8 because there is one sample per pixel.
+    bpp = 1
+
     for _ in range(height):
         f = raw[p]
-        src = bytearray(raw[p + 1:p + 1 + stride])
-        p += stride + 1
+        p += 1
+        src = raw[p:p + stride]
+        p += stride
         out = bytearray(stride)
+
         for x, val in enumerate(src):
-            left = out[x - 1] if x else 0
+            left = out[x - bpp] if x >= bpp else 0
             up = prev[x]
-            ul = prev[x - 1] if x else 0
+            ul = prev[x - bpp] if x >= bpp else 0
+
             if f == 0:
                 out[x] = val
             elif f == 1:
@@ -85,9 +94,27 @@ def read_indexed_png(path: Path):
                 out[x] = (val + paeth(left, up, ul)) & 0xFF
             else:
                 raise ValueError(f"unsupported PNG filter: {f}")
-        rows.append(bytes(out))
+
+        packed_rows.append(bytes(out))
         prev = out
-    return width, height, b"".join(rows)
+
+    if bit_depth == 8:
+        pixels = b"".join(row[:width] for row in packed_rows)
+    else:
+        mask = (1 << bit_depth) - 1
+        pixels = bytearray()
+
+        for row in packed_rows:
+            for x in range(width):
+                bit = x * bit_depth
+                byte = row[bit // 8]
+                shift = 8 - bit_depth - (bit % 8)
+                pixels.append((byte >> shift) & mask)
+
+        pixels = bytes(pixels)
+
+    return width, height, pixels
+
 
 def encode_4bpp_tiled(width: int, height: int, pixels: bytes) -> bytes:
     if width % 8 or height % 8:
