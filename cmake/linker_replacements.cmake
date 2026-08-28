@@ -422,7 +422,7 @@ string(CONCAT EREADER_SCREEN_BATCH389_PLACEMENT
     "        ${C_BUILD_DIR}/ereader_screen_open_ereader_link.o(.text);\n"
     "        ${C_BUILD_DIR}/ereader_screen_validate_ereader_connection.o(.text);\n        ${ASM_BUILD_DIR}/ereader_screen_before_try_receive_after_validate.o(.text);\n        ${C_BUILD_DIR}/ereader_screen_try_receive_card.o(.text);\n        ${C_BUILD_DIR}/ereader_screen_task_add.o(.text);\n        ${ASM_BUILD_DIR}/ereader_screen_after_task_add_before_update_timer.o(.text);\n"
     "        ${C_BUILD_DIR}/ereader_screen_update_timer.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/ereader_screen_after_update_timer.o(.text);")
+    "        ${C_BUILD_DIR}/ereader_screen_task_main.o(.text);")
 replace_linker_text_placement(
     ereader_screen
     "${EREADER_SCREEN_BATCH389_PLACEMENT}"
