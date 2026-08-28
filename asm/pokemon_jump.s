@@ -631,8 +631,8 @@ _0802AB90: .4byte 0x020229B0
 _0802AB94: .4byte 0x000082FC
 	thumb_func_end SetFunc_Leader
 
-	thumb_func_start sub_0802AB98
-sub_0802AB98: @ 0x0802AB98
+	thumb_func_start RecvPokemonJumpLinkData_Leader
+RecvPokemonJumpLinkData_Leader: @ 0x0802AB98
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -743,12 +743,12 @@ _0802AC64: .4byte 0x00008308
 _0802AC68: .4byte 0x000082F4
 _0802AC6C: .4byte 0x000082F6
 _0802AC70: .4byte 0x000082FC
-	thumb_func_end sub_0802AB98
+	thumb_func_end RecvPokemonJumpLinkData_Leader
 
 	thumb_func_start Task_PokemonJump_Leader
 Task_PokemonJump_Leader: @ 0x0802AC74
 	push {r4, r5, lr}
-	bl sub_0802AB98
+	bl RecvPokemonJumpLinkData_Leader
 	bl TryUpdateScore
 	ldr r0, _0802ACF0
 	ldr r1, [r0]
@@ -800,7 +800,7 @@ _0802ACA6:
 	str r5, [r1]
 _0802ACE2:
 	bl UpdateGame
-	bl sub_0802ACFC
+	bl SendLinkData_Leader
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -810,8 +810,8 @@ _0802ACF4: .4byte 0x082CEE80
 _0802ACF8: .4byte 0x000082FC
 	thumb_func_end Task_PokemonJump_Leader
 
-	thumb_func_start sub_0802ACFC
-sub_0802ACFC: @ 0x0802ACFC
+	thumb_func_start SendLinkData_Leader
+SendLinkData_Leader: @ 0x0802ACFC
 	push {r4, lr}
 	ldr r4, _0802AD2C
 	ldr r1, [r4]
@@ -840,7 +840,7 @@ _0802AD24:
 _0802AD2C: .4byte 0x020229B0
 _0802AD30: .4byte 0x000082E4
 _0802AD34: .4byte 0x00001111
-	thumb_func_end sub_0802ACFC
+	thumb_func_end SendLinkData_Leader
 
 	thumb_func_start SetFunc_Member
 SetFunc_Member: @ 0x0802AD38
@@ -1052,7 +1052,7 @@ Task_PokemonJump_Member: @ 0x0802AE88
 	bl SetLinkTimeInterval
 _0802AED4:
 	bl UpdateGame
-	bl sub_0802AEF0
+	bl SendPokemonJumpLinkData_Member
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -1062,8 +1062,8 @@ _0802AEE8: .4byte 0x082CEEA4
 _0802AEEC: .4byte 0x000082FC
 	thumb_func_end Task_PokemonJump_Member
 
-	thumb_func_start sub_0802AEF0
-sub_0802AEF0: @ 0x0802AEF0
+	thumb_func_start SendPokemonJumpLinkData_Member
+SendPokemonJumpLinkData_Member: @ 0x0802AEF0
 	push {r4, lr}
 	ldr r4, _0802AF30
 	ldr r2, [r4]
@@ -1101,7 +1101,7 @@ _0802AF2A:
 _0802AF30: .4byte 0x020229B0
 _0802AF34: .4byte 0x000082E4
 _0802AF38: .4byte 0x00001111
-	thumb_func_end sub_0802AEF0
+	thumb_func_end SendPokemonJumpLinkData_Member
 
 	thumb_func_start GameIntro_Leader
 GameIntro_Leader: @ 0x0802AF3C
@@ -5542,8 +5542,8 @@ _0802CFCE:
 	.align 2, 0
 	thumb_func_end LoadPokeJumpGfx
 
-	thumb_func_start sub_0802CFD8
-sub_0802CFD8: @ 0x0802CFD8
+	thumb_func_start PrintPlayerNamesNoHighlight
+PrintPlayerNamesNoHighlight: @ 0x0802CFD8
 	push {r4, lr}
 	ldr r4, _0802CFF0
 	ldr r0, [r4]
@@ -5598,10 +5598,10 @@ _0802D03E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0802CFD8
+	thumb_func_end PrintPlayerNamesNoHighlight
 
-	thumb_func_start sub_0802D044
-sub_0802D044: @ 0x0802D044
+	thumb_func_start PrintPlayerNamesWithHighlight
+PrintPlayerNamesWithHighlight: @ 0x0802D044
 	push {r4, lr}
 	ldr r4, _0802D05C
 	ldr r0, [r4]
@@ -5656,7 +5656,7 @@ _0802D0AA:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0802D044
+	thumb_func_end PrintPlayerNamesWithHighlight
 
 	thumb_func_start ErasePlayerNames
 ErasePlayerNames: @ 0x0802D0B0

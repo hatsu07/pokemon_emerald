@@ -344,9 +344,9 @@ gPokemonJumpData_082D1A00: @ 0x082D1A00
 	.space 0x4, 0
 	.4byte LoadPokeJumpGfx
 	.4byte TYPE_FIGHT
-	.4byte sub_0802CFD8
+	.4byte PrintPlayerNamesNoHighlight
 	.4byte TYPE_FLYING
-	.4byte sub_0802D044
+	.4byte PrintPlayerNamesWithHighlight
 	.4byte TYPE_POISON
 	.4byte ErasePlayerNames
 	.4byte GROWTH_FAST
