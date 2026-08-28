@@ -2637,38 +2637,6 @@
       "source_line": 345,
       "tail": ""
     },
-    "sOptionsCursor_Gfx": {
-      "backrefs": [
-        [
-          14,
-          2
-        ],
-        [
-          5,
-          4
-        ],
-        [
-          5,
-          4
-        ],
-        [
-          4,
-          32
-        ],
-        [
-          12,
-          48
-        ]
-      ],
-      "compressed_size": 44,
-      "decompressed_size": 64,
-      "flags": "0x20 0x10 0x00 0x38",
-      "label": "sAnalyzedGfx_085F4100",
-      "rom_address": "0x085F4100",
-      "source": "data/pokemon/7753_pokemon_table.inc",
-      "source_line": 398,
-      "tail": "00 00"
-    },
     "gPokenavCondition_Gfx": {
       "backrefs": [
         [
@@ -7308,6 +7276,38 @@
       "source": "data/ribbons/7918_ribbon_text_ribbons_ribbon_text_gunknown_85f628c.inc",
       "source_line": 153,
       "tail": "00"
+    },
+    "sMatchCallPokeball_Gfx": {
+      "backrefs": [
+        [
+          14,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          4,
+          32
+        ],
+        [
+          12,
+          48
+        ]
+      ],
+      "compressed_size": 44,
+      "decompressed_size": 64,
+      "flags": "0x20 0x10 0x00 0x38",
+      "label": "sAnalyzedGfx_085F4100",
+      "rom_address": "0x085F4100",
+      "source": "data/pokemon/7753_pokemon_table.inc",
+      "source_line": 398,
+      "tail": "00 00"
     }
   }
 }

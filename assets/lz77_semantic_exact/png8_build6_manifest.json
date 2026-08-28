@@ -1749,6 +1749,14 @@
       "width": 64,
       "height": 64,
       "semantic_role": "gfx"
+    },
+    "build/graphics/pokenav/match_call/options_cursor_rom_exact.4bpp.lz": {
+      "key": "085F4058",
+      "source_kind": "png",
+      "source": "graphics/pokenav/match_call/options_cursor.png",
+      "width": 8,
+      "height": 16,
+      "semantic_role": "sprite_gfx"
     }
   }
 }

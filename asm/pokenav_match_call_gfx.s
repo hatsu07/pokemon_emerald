@@ -239,7 +239,7 @@ _081CABC8:
 	movs r0, #0
 	b _081CACAA
 	.align 2, 0
-_081CAC00: .4byte sOptionsCursor_Gfx
+_081CAC00: .4byte sMatchCallPokeball_Gfx
 _081CAC04: .4byte gPokenavUnk4Data_085F40A0
 _081CAC08: .4byte gPokenavUnk4Data_085F40C0
 _081CAC0C:

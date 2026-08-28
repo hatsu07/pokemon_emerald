@@ -45,7 +45,7 @@ list(APPEND GRAPHICS_RELATIVE_OUTPUTS
     "build/graphics/battle_anims/unused/water_gfx.4bpp"
     "build/graphics/battle_anims/unused/water.tilemap.inc")
 
-# BEGIN SEMANTIC256 EXACT LZ77 CONFIG
+# BEGIN SEMANTIC257 EXACT LZ77 CONFIG
 set(LZ77_SEMANTIC_EXACT_MANIFEST
     "${CMAKE_SOURCE_DIR}/assets/lz77_semantic_exact/png8_build6_manifest.json")
 set(LZ77_SEMANTIC_EXACT_OUTPUTS
@@ -305,6 +305,7 @@ set(LZ77_SEMANTIC_EXACT_OUTPUTS
     "build/graphics/battle_environment/rock/anim_tiles_rom_exact.4bpp.lz"
     "build/graphics/interface/swap_line_rom_exact.4bpp.lz"
     "build/graphics/pokeblock/device_rom_exact.4bpp.lz"
+    "build/graphics/pokenav/match_call/options_cursor_rom_exact.4bpp.lz"
 )
 set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/berry_crush/crusher_base.png"
@@ -550,6 +551,7 @@ set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/battle_environment/rock/anim_tiles.png"
     "${CMAKE_SOURCE_DIR}/graphics/interface/swap_line.png"
     "${CMAKE_SOURCE_DIR}/graphics/pokeblock/device.png"
+    "${CMAKE_SOURCE_DIR}/graphics/pokenav/match_call/options_cursor.png"
 )
 set(LZ77_SEMANTIC_BUILD_INPUTS
     "build/graphics/dodrio_berry_picking/bg.4bpp.lz"
@@ -2999,12 +3001,12 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "sMatchCallUI_Gfx"
             "${CMAKE_SOURCE_DIR}/graphics/pokenav/match_call/ui.png")
 
-    elseif("${RELATIVE_OUTPUT}" STREQUAL "build/graphics/pokenav/match_call/options_cursor.4bpp.lz")
+    elseif("${RELATIVE_OUTPUT}" STREQUAL "build/graphics/pokenav/match_call/pokeball.4bpp.lz")
         add_keyed_exact_rule(pokedex_pokenav_exact_assets.py
             "4bpp"
             "${CMAKE_SOURCE_DIR}/graphics/pokenav/lz77_exact_plans.json"
-            "sOptionsCursor_Gfx"
-            "${CMAKE_SOURCE_DIR}/graphics/pokenav/match_call/options_cursor.png")
+            "sMatchCallPokeball_Gfx"
+            "${CMAKE_SOURCE_DIR}/graphics/pokenav/match_call/pokeball.png")
 
     elseif("${RELATIVE_OUTPUT}" STREQUAL "build/graphics/pokenav/condition/graph.4bpp.lz")
         add_keyed_exact_rule(pokedex_pokenav_exact_assets.py

@@ -358,9 +358,10 @@ sMatchCallUI_Tilemap: @ 0x085F3F74
 	.byte 0x00, 0x00, 0x00, 0x12, 0x53, 0x06, 0x25, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00
-	.globl gLz77Asset_085F4058
-gLz77Asset_085F4058: @ 0x085F4058
-	.incbin "build/assets/lz77_raw/085F4058.bin.lz"
+	@ semantic exact asset for 0x085F4058: Match Call options cursor graphics
+	.globl sOptionsCursor_Gfx
+sOptionsCursor_Gfx: @ 0x085F4058
+	.incbin "build/graphics/pokenav/match_call/options_cursor_rom_exact.4bpp.lz"
 	@ pret/pokeemerald-jp direct xref for 0x085F4080: pokenav_match_call_gfx.s: LoopedTask_OpenMatchCall
 	.globl gPokenavUnk4Data_085F4080
 gPokenavUnk4Data_085F4080: @ 0x085F4080
@@ -387,12 +388,12 @@ gPokenavUnk4Data_085F40C0: @ 0x085F40C0
 	.2byte 0x2A16, 0x3637, 0x6318, 0x7FFF, 0x0000, 0x0000, 0x0000, 0x093F
 	.2byte 0x0300, 0x3F1E, 0x7FFF, 0x3DCD, 0x0000, 0x21B7, 0x2506, 0x4F7F
 	.2byte 0x2A16, 0x3637, 0x6318, 0x6318, 0x0000, 0x0000, 0x0000, 0x21B7
-	@ semantic exact asset for 0x085F4100: sOptionsCursor_Gfx
-	.globl sOptionsCursor_Gfx
-sOptionsCursor_Gfx:
-	.incbin "build/graphics/pokenav/match_call/options_cursor.4bpp.lz"
-	.if (. - sOptionsCursor_Gfx) != 0x2C
-	.error "sOptionsCursor_Gfx compressed size mismatch"
+	@ semantic exact asset for 0x085F4100: Match Call pokeball graphics
+	.globl sMatchCallPokeball_Gfx
+sMatchCallPokeball_Gfx:
+	.incbin "build/graphics/pokenav/match_call/pokeball.4bpp.lz"
+	.if (. - sMatchCallPokeball_Gfx) != 0x2C
+	.error "sMatchCallPokeball_Gfx compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085F412C: pokenav_match_call_gfx.s: LoopedTask_OpenMatchCall
 	.globl gPokenavUnk4Data_085F412C
