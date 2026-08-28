@@ -482,7 +482,7 @@ replace_linker_text_placement(
 string(CONCAT RECORD_MIXING_STORE_PTR_IN_TASK_DATA_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/record_mixing_before_store_ptr_in_task_data.o(.text);\\n"
     "        ${C_BUILD_DIR}/record_mixing_store_ptr_in_task_data.o(.text);\\n"
-    "        ${ASM_BUILD_DIR}/record_mixing_after_store_ptr_in_task_data.o(.text);")
+    "        ${ASM_BUILD_DIR}/record_mixing_after_store_ptr_in_task_data_before_get_daycare_mail_item_id.o(.text);\n        ${C_BUILD_DIR}/record_mixing_get_daycare_mail_item_id.o(.text);\n        ${ASM_BUILD_DIR}/record_mixing_after_get_daycare_mail_item_id.o(.text);")
 replace_linker_text_placement(
     record_mixing
     "${RECORD_MIXING_STORE_PTR_IN_TASK_DATA_NEW_PLACEMENT}"
