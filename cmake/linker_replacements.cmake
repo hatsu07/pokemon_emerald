@@ -438,3 +438,13 @@ replace_linker_text_placement(
     "${BATTLE_ANIM_MONS_STORE_SPRITE_CALLBACK_NEW_PLACEMENT}"
     "Batch402 StoreSpriteCallbackInData6")
 # END MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
+# BEGIN MATCHING AGBCC EVENT_OBJECT SINGLE_MOVEMENT BATCH405
+string(CONCAT EVENT_OBJECT_SINGLE_MOVEMENT_NEW_PLACEMENT
+    "${ASM_BUILD_DIR}/event_object_movement_before_set_single_movement.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_set_single_movement.o(.text);\\n"
+    "        ${ASM_BUILD_DIR}/event_object_movement_after_set_single_movement.o(.text);")
+replace_linker_text_placement(
+    event_object_movement
+    "${EVENT_OBJECT_SINGLE_MOVEMENT_NEW_PLACEMENT}"
+    "Batch405 EventObjectSetSingleMovement")
+# END MATCHING AGBCC EVENT_OBJECT SINGLE_MOVEMENT BATCH405
