@@ -145,7 +145,7 @@ _08020A28:
 	mov r1, r8
 	strb r1, [r0, #9]
 	ldr r0, [r6]
-	bl sub_08020CE0
+	bl SetNamesAndTextSpeed
 	ldr r1, [r6]
 	movs r2, #1
 	movs r0, #1
@@ -487,7 +487,7 @@ MainTask: @ 0x08020CBC
 	bl _call_via_r2
 _08020CD0:
 	ldr r0, [r4]
-	bl sub_0802117C
+	bl UpdateBerryCrushGame
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -495,8 +495,8 @@ _08020CD0:
 _08020CDC: .4byte 0x02022944
 	thumb_func_end MainTask
 
-	thumb_func_start sub_08020CE0
-sub_08020CE0: @ 0x08020CE0
+	thumb_func_start SetNamesAndTextSpeed
+SetNamesAndTextSpeed: @ 0x08020CE0
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r5, #0
@@ -577,7 +577,7 @@ _08020D6E:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08020CE0
+	thumb_func_end SetNamesAndTextSpeed
 
 	thumb_func_start ShowGameDisplay
 ShowGameDisplay: @ 0x08020D74
@@ -1020,8 +1020,8 @@ _08021172:
 	.align 2, 0
 	thumb_func_end HideGameDisplay
 
-	thumb_func_start sub_0802117C
-sub_0802117C: @ 0x0802117C
+	thumb_func_start UpdateBerryCrushGame
+UpdateBerryCrushGame: @ 0x0802117C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080211B0
@@ -1049,7 +1049,7 @@ _080211A8:
 	bx r1
 	.align 2, 0
 _080211B0: .4byte 0x02021B3A
-	thumb_func_end sub_0802117C
+	thumb_func_end UpdateBerryCrushGame
 
 	thumb_func_start ResetCrusherPos
 ResetCrusherPos: @ 0x080211B4
