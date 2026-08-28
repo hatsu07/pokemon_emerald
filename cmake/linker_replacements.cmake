@@ -468,3 +468,13 @@ replace_linker_text_placement(
     "${FIELD_EFFECT_HELPERS_GET_SURF_BLOB_BOB_STATE_NEW_PLACEMENT}"
     "Batch409 GetSurfBlob_BobState")
 # END MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409
+# BEGIN MATCHING AGBCC FIELD_WEATHER LOAD_DROUGHT_WEATHER_PALETTE BATCH411
+string(CONCAT FIELD_WEATHER_LOAD_DROUGHT_WEATHER_PALETTE_NEW_PLACEMENT
+    "${ASM_BUILD_DIR}/field_weather_before_load_drought_palette.o(.text);\\n"
+    "        ${C_BUILD_DIR}/field_weather_load_drought_palette.o(.text);\\n"
+    "        ${ASM_BUILD_DIR}/field_weather_after_load_drought_palette.o(.text);")
+replace_linker_text_placement(
+    field_weather
+    "${FIELD_WEATHER_LOAD_DROUGHT_WEATHER_PALETTE_NEW_PLACEMENT}"
+    "Batch411 LoadDroughtWeatherPalette")
+# END MATCHING AGBCC FIELD_WEATHER LOAD_DROUGHT_WEATHER_PALETTE BATCH411
