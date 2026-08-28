@@ -2,57 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-
-	thumb_func_start ValidateEReaderConnection
-ValidateEReaderConnection: @ 0x081D44E0
-	push {lr}
-	sub sp, #0xc
-	mov r1, sp
-	ldr r2, _081D4524
-	ldrh r0, [r2]
-	strh r0, [r1]
-	movs r0, #0
-	strh r0, [r2]
-	ldr r0, _081D4528
-	ldr r1, [r0, #4]
-	ldr r0, [r0]
-	str r0, [sp, #4]
-	str r1, [sp, #8]
-	mov r0, sp
-	ldrh r0, [r0]
-	strh r0, [r2]
-	add r2, sp, #4
-	ldrh r1, [r2]
-	ldr r0, _081D452C
-	cmp r1, r0
-	bne _081D4538
-	ldrh r1, [r2, #2]
-	ldr r0, _081D4530
-	cmp r1, r0
-	bne _081D4538
-	ldrh r1, [r2, #4]
-	ldr r0, _081D4534
-	cmp r1, r0
-	bne _081D4538
-	ldrh r0, [r2, #6]
-	cmp r0, r1
-	bne _081D4538
-	movs r0, #1
-	b _081D453A
-	.align 2, 0
-_081D4524: .4byte 0x04000208
-_081D4528: .4byte 0x03003214
-_081D452C: .4byte 0x0000B9A0
-_081D4530: .4byte 0x0000CCD0
-_081D4534: .4byte 0x0000FFFF
-_081D4538:
-	movs r0, #0
-_081D453A:
-	add sp, #0xc
-	pop {r1}
-	bx r1
-	thumb_func_end ValidateEReaderConnection
-
 	thumb_func_start IsChildConnected
 IsChildConnected: @ 0x081D4540
 	push {lr}
