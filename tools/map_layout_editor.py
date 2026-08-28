@@ -24,6 +24,7 @@ TILE_SIZE = 16
 METATILE_MASK = 0x3FF
 SECONDARY_BASE = 0x200
 MAP_COLLISION_MASK = 0x0C00
+MAP_Z_MASK = 0xF000
 DEFAULT_HTML_OUTPUT = "map_layout_editor"
 BEHAVIOR_FLAG_VALUES = {
     "JP_METATILE_FLAG_HAS_ENCOUNTERS": 1,
@@ -715,10 +716,10 @@ textarea {{
       <button id="reset">Reset</button>
     </div>
     <div class="toolbar">
-      <strong>表示</strong>
-      <button id="toggleMapChips" class="active">マップチップ</button>
-      <button id="toggleCollisionOverlay">進入値</button>
-      <button id="toggleZOverlay">Z coord/高さ</button>
+      <strong>編集</strong>
+      <button class="mode active" data-mode="metatile">マップチップ</button>
+      <button class="mode" data-mode="collision">進入値</button>
+      <button class="mode" data-mode="z">Z coord/高さ</button>
       <label class="field">ズーム
         <select id="mapZoom">
           <option value="16">1x</option>
@@ -726,17 +727,32 @@ textarea {{
           <option value="32">2x</option>
         </select>
       </label>
-    </div>
-    <div class="toolbar">
-      <strong>編集</strong>
-      <button class="mode active" data-mode="metatile">メタタイル</button>
-      <button class="mode" data-mode="collision">進入</button>
       <label class="field">進入値
         <select id="collisionPaint">
           <option value="0">0: 通行可</option>
           <option value="1">1: 進入禁止</option>
           <option value="2">2: 進入禁止</option>
           <option value="3">3: 進入禁止</option>
+        </select>
+      </label>
+      <label class="field">Z coord
+        <select id="zPaint">
+          <option value="0">0: 通常</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+          <option value="11">11</option>
+          <option value="12">12</option>
+          <option value="13">13</option>
+          <option value="14">14</option>
+          <option value="15">15: 高さ無視</option>
         </select>
       </label>
     </div>
@@ -826,6 +842,7 @@ const tileSize = {TILE_SIZE};
 const metatileMask = {METATILE_MASK};
 const secondaryBase = {SECONDARY_BASE};
 const mapCollisionMask = {MAP_COLLISION_MASK};
+const mapZMask = {MAP_Z_MASK};
 const original = layout.values.slice();
 const originalAttrs = Object.fromEntries(payload.sheets.map(s => [s.role, s.attributes.slice()]));
 let values = layout.values.slice();
@@ -834,9 +851,7 @@ let selectedId = 0;
 let activeRole = "primary";
 let editMode = "metatile";
 let collisionPaint = 0;
-let showMapChips = true;
-let showCollisionOverlay = false;
-let showZOverlay = false;
+let zPaint = 0;
 
 const mapEl = document.getElementById("map");
 const chipsEl = document.getElementById("chips");
@@ -853,9 +868,7 @@ const behaviorBadgesEl = document.getElementById("behaviorBadges");
 const attrMeaningEl = document.getElementById("attrMeaning");
 const behaviorRowsEl = document.getElementById("behaviorRows");
 const collisionPaintEl = document.getElementById("collisionPaint");
-const toggleMapChipsEl = document.getElementById("toggleMapChips");
-const toggleCollisionOverlayEl = document.getElementById("toggleCollisionOverlay");
-const toggleZOverlayEl = document.getElementById("toggleZOverlay");
+const zPaintEl = document.getElementById("zPaint");
 const mapCanvasEl = document.getElementById("mapCanvas");
 const mapCtx = mapCanvasEl.getContext("2d");
 const mapZoomEl = document.getElementById("mapZoom");
@@ -1020,10 +1033,6 @@ function renderMap() {{
   mapCanvasEl.style.height = `${{layout.height * mapDisplaySize}}px`;
   mapCtx.imageSmoothingEnabled = false;
   mapCtx.clearRect(0, 0, mapCanvasEl.width, mapCanvasEl.height);
-  if (!showMapChips) {{
-    mapCtx.fillStyle = "#efefef";
-    mapCtx.fillRect(0, 0, mapCanvasEl.width, mapCanvasEl.height);
-  }}
   values.forEach((value, index) => {{
     const [sheet, localId] = chooseSheet(value);
     const col = localId % sheet.cols;
@@ -1032,7 +1041,7 @@ function renderMap() {{
     const y = Math.floor(index / layout.width);
     const dx = x * mapDisplaySize;
     const dy = y * mapDisplaySize;
-    if (showMapChips && sheet.image) {{
+    if (sheet.image) {{
       mapCtx.drawImage(
         sheet.image,
         col * tileSize,
@@ -1045,17 +1054,10 @@ function renderMap() {{
         mapDisplaySize
       );
     }}
-    if (showCollisionOverlay || showZOverlay) {{
+    if (editMode === "collision" || editMode === "z") {{
       const collision = collisionOfCell(value);
       const z = zCoordOfCell(value);
-      if (showCollisionOverlay && showZOverlay) {{
-        mapCtx.fillStyle = collision === 0 ? "rgba(21, 128, 61, .46)" : "rgba(185, 28, 28, .60)";
-        mapCtx.fillRect(dx, dy, mapDisplaySize, mapDisplaySize / 2);
-        mapCtx.fillStyle = "rgba(30, 64, 175, .56)";
-        mapCtx.fillRect(dx, dy + mapDisplaySize / 2, mapDisplaySize, mapDisplaySize / 2);
-        drawCellOverlayText(`進${{collision}}`, dx, dy, mapDisplaySize * .25);
-        drawCellOverlayText(`Z${{z}}`, dx, dy, mapDisplaySize * .75);
-      }} else if (showCollisionOverlay) {{
+      if (editMode === "collision") {{
         mapCtx.fillStyle = collision === 0 ? "rgba(21, 128, 61, .42)" : "rgba(185, 28, 28, .62)";
         mapCtx.fillRect(dx, dy, mapDisplaySize, mapDisplaySize);
         drawCellOverlayText(`進${{collision}}`, dx, dy, mapDisplaySize / 2);
@@ -1220,6 +1222,7 @@ document.querySelectorAll(".mode").forEach(button => {{
   button.addEventListener("click", () => {{
     editMode = button.dataset.mode;
     document.querySelectorAll(".mode").forEach(b => b.classList.toggle("active", b === button));
+    renderMap();
   }});
 }});
 
@@ -1235,6 +1238,8 @@ mapCanvasEl.addEventListener("click", event => {{
   const index = y * layout.width + x;
   if (editMode === "collision") {{
     values[index] = (values[index] & ~mapCollisionMask) | ((collisionPaint & 3) << 10);
+  }} else if (editMode === "z") {{
+    values[index] = (values[index] & ~mapZMask) | ((zPaint & 0xF) << 12);
   }} else {{
     values[index] = (values[index] & ~metatileMask) | selectedId;
   }}
@@ -1275,22 +1280,8 @@ collisionPaintEl.addEventListener("change", event => {{
   collisionPaint = Number.parseInt(event.target.value, 10) & 3;
 }});
 
-toggleMapChipsEl.addEventListener("click", () => {{
-  showMapChips = !showMapChips;
-  toggleMapChipsEl.classList.toggle("active", showMapChips);
-  renderMap();
-}});
-
-toggleCollisionOverlayEl.addEventListener("click", () => {{
-  showCollisionOverlay = !showCollisionOverlay;
-  toggleCollisionOverlayEl.classList.toggle("active", showCollisionOverlay);
-  renderMap();
-}});
-
-toggleZOverlayEl.addEventListener("click", () => {{
-  showZOverlay = !showZOverlay;
-  toggleZOverlayEl.classList.toggle("active", showZOverlay);
-  renderMap();
+zPaintEl.addEventListener("change", event => {{
+  zPaint = Number.parseInt(event.target.value, 10) & 0xF;
 }});
 
 mapZoomEl.addEventListener("change", () => {{
