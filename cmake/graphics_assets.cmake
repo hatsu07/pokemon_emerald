@@ -45,7 +45,7 @@ list(APPEND GRAPHICS_RELATIVE_OUTPUTS
     "build/graphics/battle_anims/unused/water_gfx.4bpp"
     "build/graphics/battle_anims/unused/water.tilemap.inc")
 
-# BEGIN SEMANTIC283 EXACT LZ77 CONFIG
+# BEGIN SEMANTIC284 EXACT LZ77 CONFIG
 set(LZ77_SEMANTIC_EXACT_MANIFEST
     "${CMAKE_SOURCE_DIR}/assets/lz77_semantic_exact/png8_build6_manifest.json")
 set(LZ77_SEMANTIC_EXACT_OUTPUTS
@@ -332,6 +332,7 @@ set(LZ77_SEMANTIC_EXACT_OUTPUTS
     "build/graphics/summary_screen/move_select_palette_rom_exact.gbapal.lz"
     "build/graphics/interface/status_icons_rom_exact.4bpp.lz"
     "build/graphics/summary_screen/move_select_rom_exact.4bpp.lz"
+    "build/graphics/types/move_types_rom_exact.4bpp.lz"
 )
 set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/berry_crush/crusher_base.png"
@@ -603,6 +604,7 @@ set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/summary_screen/move_select.palette.u16"
     "${CMAKE_SOURCE_DIR}/graphics/interface/status_icons.png"
     "${CMAKE_SOURCE_DIR}/graphics/summary_screen/move_select.png"
+    "${CMAKE_SOURCE_DIR}/graphics/types/move_types.png"
 )
 set(LZ77_SEMANTIC_BUILD_INPUTS
     "build/graphics/dodrio_berry_picking/bg.4bpp.lz"

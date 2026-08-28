@@ -23,7 +23,7 @@ gStatusGfx_Icons: @ 0x08D96F44
 	.globl gStatusPal_Icons
 gStatusPal_Icons: @ 0x08D971A4
 	.incbin "build/graphics/interface/status_icons_palette_rom_exact.gbapal.lz"
-	.globl gLz77Asset_08D971CC
-gLz77Asset_08D971CC: @ 0x08D971CC
-	.incbin "build/assets/lz77_raw/08D971CC.bin.lz"
+	.globl gMoveTypes_Gfx
+gMoveTypes_Gfx: @ 0x08D971CC
+	.incbin "build/graphics/types/move_types_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00

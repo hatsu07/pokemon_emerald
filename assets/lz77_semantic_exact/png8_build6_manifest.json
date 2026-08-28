@@ -1919,6 +1919,14 @@
       "width": 16,
       "height": 128,
       "semantic_role": "summary_move_select_gfx"
+    },
+    "build/graphics/types/move_types_rom_exact.4bpp.lz": {
+      "key": "08D971CC",
+      "source_kind": "png",
+      "source": "graphics/types/move_types.png",
+      "width": 32,
+      "height": 368,
+      "semantic_role": "move_type_icons_gfx"
     }
   }
 }
