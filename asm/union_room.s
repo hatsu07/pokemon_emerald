@@ -5895,7 +5895,7 @@ _08015304:
 	adds r0, r6, #0
 	adds r0, #0x88
 	bl sub_080195B4
-	bl sub_080199C8
+	bl SetTilesAroundUnionRoomPlayersPassable
 	movs r0, #1
 	bl _0801638A
 	.align 2, 0
@@ -5905,7 +5905,7 @@ _0801535C:
 	adds r0, #0x21
 	movs r2, #0
 	ldrsh r1, [r7, r2]
-	bl sub_0801990C
+	bl CreateUnionRoomPlayerSprites
 	ldrh r0, [r7]
 	adds r0, #1
 	strh r0, [r7]
@@ -7185,7 +7185,7 @@ _08015EAE:
 	beq _08015EBA
 	b _0801638C
 _08015EBA:
-	bl sub_080198D8
+	bl DestroyUnionRoomPlayerObjects
 	adds r0, r4, #0
 	bl DestroyTask
 	ldr r0, _08015ED4

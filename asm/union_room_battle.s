@@ -87,7 +87,7 @@ _080195D8:
 	subs r2, #1
 	cmp r2, #0
 	bge _080195D8
-	bl sub_08019878
+	bl CreateTask_AnimateUnionRoomPlayers
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r4}
@@ -101,8 +101,8 @@ _08019604: .4byte 0x000001B9
 _08019608: .4byte 0x082C2BF4
 	thumb_func_end sub_080195B4
 
-	thumb_func_start sub_0801960C
-sub_0801960C: @ 0x0801960C
+	thumb_func_start AnimateUnionRoomPlayerDespawn
+AnimateUnionRoomPlayerDespawn: @ 0x0801960C
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -147,7 +147,7 @@ _08019660:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801960C
+	thumb_func_end AnimateUnionRoomPlayerDespawn
 
 	thumb_func_start AnimateUnionRoomPlayerSpawn
 AnimateUnionRoomPlayerSpawn: @ 0x08019668
@@ -241,8 +241,8 @@ _08019718:
 	bx r1
 	thumb_func_end AnimateUnionRoomPlayerSpawn
 
-	thumb_func_start sub_08019720
-sub_08019720: @ 0x08019720
+	thumb_func_start SpawnGroupLeader
+SpawnGroupLeader: @ 0x08019720
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	adds r6, r2, #0
@@ -280,7 +280,7 @@ _08019766:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08019720
+	thumb_func_end SpawnGroupLeader
 
 	thumb_func_start sub_0801976C
 sub_0801976C: @ 0x0801976C
@@ -317,8 +317,8 @@ _080197A6:
 	bx r1
 	thumb_func_end sub_0801976C
 
-	thumb_func_start sub_080197AC
-sub_080197AC: @ 0x080197AC
+	thumb_func_start AnimateUnionRoomPlayer
+AnimateUnionRoomPlayer: @ 0x080197AC
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -380,7 +380,7 @@ _0801981C:
 	adds r0, r4, #2
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_0801960C
+	bl AnimateUnionRoomPlayerDespawn
 	cmp r0, #1
 	bne _0801982E
 	movs r0, #0
@@ -392,7 +392,7 @@ _0801982E:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080197AC
+	thumb_func_end AnimateUnionRoomPlayer
 
 	thumb_func_start sub_08019838
 sub_08019838: @ 0x08019838
@@ -413,7 +413,7 @@ _08019850:
 	ldr r1, [r5]
 	adds r1, r1, r0
 	adds r0, r4, #0
-	bl sub_080197AC
+	bl AnimateUnionRoomPlayer
 	adds r4, #1
 	cmp r4, #7
 	ble _08019850
@@ -427,8 +427,8 @@ _08019870: .4byte 0x00000282
 _08019874: .4byte 0x082C2BF4
 	thumb_func_end sub_08019838
 
-	thumb_func_start sub_08019878
-sub_08019878: @ 0x08019878
+	thumb_func_start CreateTask_AnimateUnionRoomPlayers
+CreateTask_AnimateUnionRoomPlayers: @ 0x08019878
 	push {r4, lr}
 	ldr r4, _08019898
 	adds r0, r4, #0
@@ -460,10 +460,10 @@ _080198AA:
 _080198B0: .4byte 0x082C2BDC
 _080198B4: .4byte 0x0000028E
 _080198B8: .4byte 0x082C2BF0
-	thumb_func_end sub_08019878
+	thumb_func_end CreateTask_AnimateUnionRoomPlayers
 
-	thumb_func_start sub_080198BC
-sub_080198BC: @ 0x080198BC
+	thumb_func_start DestroyTask_AnimateUnionRoomPlayers
+DestroyTask_AnimateUnionRoomPlayers: @ 0x080198BC
 	push {lr}
 	ldr r0, _080198D4
 	bl FindTaskIdByFunc
@@ -477,10 +477,10 @@ _080198D0:
 	bx r0
 	.align 2, 0
 _080198D4: .4byte 0x08019839
-	thumb_func_end sub_080198BC
+	thumb_func_end DestroyTask_AnimateUnionRoomPlayers
 
-	thumb_func_start sub_080198D8
-sub_080198D8: @ 0x080198D8
+	thumb_func_start DestroyUnionRoomPlayerObjects
+DestroyUnionRoomPlayerObjects: @ 0x080198D8
 	push {r4, lr}
 	movs r4, #0
 _080198DC:
@@ -499,16 +499,16 @@ _080198F2:
 	ldr r1, _08019908
 	movs r0, #0
 	str r0, [r1]
-	bl sub_080198BC
+	bl DestroyTask_AnimateUnionRoomPlayers
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _08019908: .4byte 0x02022918
-	thumb_func_end sub_080198D8
+	thumb_func_end DestroyUnionRoomPlayerObjects
 
-	thumb_func_start sub_0801990C
-sub_0801990C: @ 0x0801990C
+	thumb_func_start CreateUnionRoomPlayerSprites
+CreateUnionRoomPlayerSprites: @ 0x0801990C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -580,7 +580,7 @@ _0801993A:
 	.align 2, 0
 _08019998: .4byte 0x082C2B90
 _0801999C: .4byte 0x082C2BB0
-	thumb_func_end sub_0801990C
+	thumb_func_end CreateUnionRoomPlayerSprites
 
 	thumb_func_start sub_080199A0
 sub_080199A0: @ 0x080199A0
@@ -606,8 +606,8 @@ _080199A8:
 _080199C4: .4byte 0x020205AC
 	thumb_func_end sub_080199A0
 
-	thumb_func_start sub_080199C8
-sub_080199C8: @ 0x080199C8
+	thumb_func_start SetTilesAroundUnionRoomPlayersPassable
+SetTilesAroundUnionRoomPlayersPassable: @ 0x080199C8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	movs r5, #0
@@ -636,7 +636,7 @@ _080199D4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080199C8
+	thumb_func_end SetTilesAroundUnionRoomPlayersPassable
 
 	thumb_func_start sub_08019A00
 sub_08019A00: @ 0x08019A00
@@ -745,8 +745,8 @@ _08019A7E:
 	bx r0
 	thumb_func_end SpawnGroupMember
 
-	thumb_func_start sub_08019AC8
-sub_08019AC8: @ 0x08019AC8
+	thumb_func_start DespawnGroupMember
+DespawnGroupMember: @ 0x08019AC8
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -772,7 +772,7 @@ sub_08019AC8: @ 0x08019AC8
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08019AC8
+	thumb_func_end DespawnGroupMember
 
 	thumb_func_start AssembleGroup
 AssembleGroup: @ 0x08019B00
@@ -849,7 +849,7 @@ _08019B92:
 	bne _08019BA2
 	adds r0, r7, #0
 	adds r1, r5, #0
-	bl sub_08019AC8
+	bl DespawnGroupMember
 	b _08019BF0
 _08019BA2:
 	mov r0, sp
@@ -949,12 +949,12 @@ _08019C7C:
 	lsrs r1, r1, #0x1f
 	ldrb r2, [r4, #2]
 	adds r0, r5, #0
-	bl sub_08019720
+	bl SpawnGroupLeader
 	movs r4, #0
 _08019C8C:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08019AC8
+	bl DespawnGroupMember
 	adds r4, #1
 	cmp r4, #4
 	bls _08019C8C
@@ -991,7 +991,7 @@ sub_08019CCC: @ 0x08019CCC
 _08019CD6:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08019AC8
+	bl DespawnGroupMember
 	adds r4, #1
 	cmp r4, #4
 	ble _08019CD6

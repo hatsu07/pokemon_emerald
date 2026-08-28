@@ -857,7 +857,7 @@ union_room_battle.s
 08019a00 union_room_battle.s sub_08019A00_jp
 08019a28 union_room_battle.s sub_08019A28_jp
 08019a40 union_room_battle.s sub_08019A40_jp
-08019ac8 union_room_battle.s sub_08019AC8
+08019ac8 union_room_battle.s DespawnGroupMember
 08019b00 union_room_battle.s AssembleGroup
 08019c08 union_room_battle.s sub_08019C08
 08019ccc union_room_battle.s sub_08019CCC
