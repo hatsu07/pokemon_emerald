@@ -25,9 +25,3 @@ _08098766:
 	bx r1
 	.align 2, 0
 	thumb_func_end ScriptPop
-
-	thumb_func_start ScriptJump
-ScriptJump: @ 0x0809876C
-	str r1, [r0, #8]
-	bx lr
-	thumb_func_end ScriptJump
