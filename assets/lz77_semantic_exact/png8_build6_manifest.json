@@ -1757,6 +1757,14 @@
       "width": 8,
       "height": 16,
       "semantic_role": "sprite_gfx"
+    },
+    "build/graphics/dodrio_berry_picking/berries_unused_copy_rom_exact.4bpp.lz": {
+      "key": "082C7FE4",
+      "source_kind": "png",
+      "source": "graphics/dodrio_berry_picking/berries.png",
+      "width": 16,
+      "height": 144,
+      "semantic_role": "sprite_gfx_unused_copy"
     }
   }
 }
