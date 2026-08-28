@@ -28,12 +28,34 @@
     "format": "standard-midi",
     "ticksPerQuarter": 24,
     "loopCount": 1,
+    "m4aTempo": 57,
+    "midiBpm": 114,
     "authoritative": false,
     "limitations": [
       "preview.midは試聴用で、M4A固有の制御フローを完全には保持しない。",
       "音量、パン、音色、ベンド、モジュレーションは近似である。",
       "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。"
     ]
+  },
+  "editable": {
+    "midi": "studio.mid",
+    "trackMap": "track_map.json",
+    "layout": "source-track-program",
+    "authoritative": false,
+    "instrumentTrackCount": 15,
+    "limitations": [
+      "studio.midはDAW編集用の表示で、M4A固有の制御フローやrunning statusの正はexact.linesに残る。",
+      "各MIDIトラックは1つの(source track, M4A program)に対応し、SF2 presetもトラックごとに一意である。"
+    ],
+    "soundfont": {
+      "file": "MUS_ROUTE101.sf2",
+      "bank": 0,
+      "presetLayout": "midi-track",
+      "presetCount": 15,
+      "sourceProgramCount": 14,
+      "sampleCount": 13,
+      "sampleRate": 44100
+    }
   },
   "exact": {
     "format": "m4a-macro-lines",

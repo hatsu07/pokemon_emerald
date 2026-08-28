@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_ROUTE101",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 15,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P073",
+      "sourceTrack": 1,
+      "m4aProgram": 73,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 192,
+      "usedKeys": [
+        71,
+        73,
+        74,
+        76,
+        77,
+        78,
+        79,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        88,
+        90,
+        91
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_ROUTE101.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 73
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T02_P035",
+      "sourceTrack": 2,
+      "m4aProgram": 35,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 200,
+      "usedKeys": [
+        38,
+        40,
+        41,
+        42,
+        43,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_ROUTE101.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 35
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T03_P004",
+      "sourceTrack": 3,
+      "m4aProgram": 4,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 80,
+      "usedKeys": [
+        62,
+        64,
+        66,
+        67,
+        69,
+        74,
+        78,
+        79,
+        83
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_ROUTE101.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 4
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T03_P005",
+      "sourceTrack": 3,
+      "m4aProgram": 5,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 16,
+      "usedKeys": [
+        69,
+        71
+      ],
+      "firstTick": 780,
+      "soundfont": {
+        "file": "MUS_ROUTE101.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 5
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T03_P081",
+      "sourceTrack": 3,
+      "m4aProgram": 81,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 24,
+      "usedKeys": [
+        70,
+        74,
+        76,
+        77,
+        85,
+        86,
+        88
+      ],
+      "firstTick": 1068,
+      "soundfont": {
+        "file": "MUS_ROUTE101.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T03_P082",
+      "sourceTrack": 3,
+      "m4aProgram": 82,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 18,
+      "usedKeys": [
+        76,
+        77,
+        85
+      ],
+      "firstTick": 1128,
+      "soundfont": {
+        "file": "MUS_ROUTE101.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 82
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T04_P005",
+      "sourceTrack": 4,
+      "m4aProgram": 5,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 120,
+      "usedKeys": [
+        57,
+        59,
+        61,
+        62,
+        64,
+        65,
+        66,
+        67,
+        69,
+        70,
+        71,
+        73,
+        74
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_ROUTE101.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 5
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T04_P008",
+      "sourceTrack": 4,
+      "m4aProgram": 8,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 32,
+      "usedKeys": [
+        54,
+        55,
+        66,
+        67
+      ],
+      "firstTick": 780,
+      "soundfont": {
+        "file": "MUS_ROUTE101.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 8
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T04_P006",
+      "sourceTrack": 4,
+      "m4aProgram": 6,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 154,
+      "usedKeys": [
+        52,
+        54,
+        55,
+        57,
+        59,
+        62,
+        64,
+        66,
+        67,
+        69,
+        71,
+        73,
+        74,
+        75,
+        76,
+        78,
+        79,
+        81
+      ],
+      "firstTick": 792,
+      "soundfont": {
+        "file": "MUS_ROUTE101.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 6
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T04_P007",
+      "sourceTrack": 4,
+      "m4aProgram": 7,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 16,
+      "usedKeys": [
+        88,
+        89,
+        93,
+        94
+      ],
+      "firstTick": 1404,
+      "soundfont": {
+        "file": "MUS_ROUTE101.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 7
+      }
+    },
+    {
+      "midiTrackIndex": 11,
+      "name": "T05_P024",
+      "sourceTrack": 5,
+      "m4aProgram": 24,
+      "midiProgram": 10,
+      "bank": 0,
+      "sf2Preset": 10,
+      "preset": 10,
+      "midiChannel": 12,
+      "noteEvents": 124,
+      "usedKeys": [
+        50,
+        52,
+        54,
+        55,
+        57,
+        59,
+        61,
+        62,
+        64,
+        66,
+        69,
+        71,
+        73,
+        74,
+        76,
+        78,
+        79,
+        81,
+        83,
+        86
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_ROUTE101.sf2",
+        "bank": 0,
+        "preset": 10,
+        "m4aProgram": 24
+      }
+    },
+    {
+      "midiTrackIndex": 12,
+      "name": "T05_P048",
+      "sourceTrack": 5,
+      "m4aProgram": 48,
+      "midiProgram": 11,
+      "bank": 0,
+      "sf2Preset": 11,
+      "preset": 11,
+      "midiChannel": 13,
+      "noteEvents": 16,
+      "usedKeys": [
+        57,
+        58,
+        59,
+        61,
+        62
+      ],
+      "firstTick": 972,
+      "soundfont": {
+        "file": "MUS_ROUTE101.sf2",
+        "bank": 0,
+        "preset": 11,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 13,
+      "name": "T06_P074",
+      "sourceTrack": 6,
+      "m4aProgram": 74,
+      "midiProgram": 12,
+      "bank": 0,
+      "sf2Preset": 12,
+      "preset": 12,
+      "midiChannel": 14,
+      "noteEvents": 72,
+      "usedKeys": [
+        81,
+        83,
+        85,
+        86,
+        88,
+        89,
+        90,
+        91,
+        93,
+        94
+      ],
+      "firstTick": 204,
+      "soundfont": {
+        "file": "MUS_ROUTE101.sf2",
+        "bank": 0,
+        "preset": 12,
+        "m4aProgram": 74
+      }
+    },
+    {
+      "midiTrackIndex": 14,
+      "name": "T07_P127",
+      "sourceTrack": 7,
+      "m4aProgram": 127,
+      "midiProgram": 13,
+      "bank": 0,
+      "sf2Preset": 13,
+      "preset": 13,
+      "midiChannel": 15,
+      "noteEvents": 216,
+      "usedKeys": [
+        80
+      ],
+      "firstTick": 780,
+      "soundfont": {
+        "file": "MUS_ROUTE101.sf2",
+        "bank": 0,
+        "preset": 13,
+        "m4aProgram": 127
+      }
+    },
+    {
+      "midiTrackIndex": 15,
+      "name": "T08_P000",
+      "sourceTrack": 8,
+      "m4aProgram": 0,
+      "midiProgram": 14,
+      "bank": 0,
+      "sf2Preset": 14,
+      "preset": 14,
+      "midiChannel": 16,
+      "noteEvents": 242,
+      "usedKeys": [
+        36,
+        38,
+        54,
+        62,
+        64
+      ],
+      "firstTick": 12,
+      "soundfont": {
+        "file": "MUS_ROUTE101.sf2",
+        "bank": 0,
+        "preset": 14,
+        "m4aProgram": 0
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_ROUTE101.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 15,
+    "sourceProgramCount": 14,
+    "sampleCount": 13,
+    "sampleRate": 44100
+  }
+}
