@@ -1885,6 +1885,24 @@
       "source_kind": "u16_le_text",
       "source": "graphics/battle_environment/plain/palette.u16",
       "semantic_role": "palette"
+    },
+    "build/graphics/party_menu/pokeball_palette_rom_exact.gbapal.lz": {
+      "key": "08D96F20",
+      "source_kind": "u16_le_text",
+      "source": "graphics/party_menu/pokeball.palette.u16",
+      "semantic_role": "palette"
+    },
+    "build/graphics/interface/status_icons_palette_rom_exact.gbapal.lz": {
+      "key": "08D971A4",
+      "source_kind": "u16_le_text",
+      "source": "graphics/interface/status_icons.palette.u16",
+      "semantic_role": "palette"
+    },
+    "build/graphics/summary_screen/move_select_palette_rom_exact.gbapal.lz": {
+      "key": "08D97DB8",
+      "source_kind": "u16_le_text",
+      "source": "graphics/summary_screen/move_select.palette.u16",
+      "semantic_role": "palette"
     }
   }
 }

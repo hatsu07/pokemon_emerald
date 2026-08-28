@@ -373,7 +373,7 @@ gPartyMenuData_085E17B8: @ 0x085E17B8
 	@ analyzed canonical ROM range 0x085E17B8-0x085E17BF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085E17B8 size=0x4 source=v53_repeated_layout_exact_elf_symbol
-	.4byte gLz77Asset_08D96F20
+	.4byte gPartyMenuPokeball_Pal
 	@ ANALYSIS: COMPRESSED_SPRITE_PALETTE_META size=0x4 addr=0x085E17BC parent=gPartyMenuData_085E17B8 tag=0x4B0 padding=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085E17BC size=0x4
 	.2byte 0x4B0, 0 @ tag, padding
@@ -430,7 +430,7 @@ gPartyMenuData_085E18B8: @ 0x085E18B8
 	@ analyzed canonical ROM range 0x085E18B8-0x085E18BF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085E18B8 size=0x4 source=v53_repeated_layout_exact_elf_symbol
-	.4byte gLz77Asset_08D971A4
+	.4byte gStatusPal_Icons
 	@ ANALYSIS: COMPRESSED_SPRITE_PALETTE_META size=0x4 addr=0x085E18BC parent=gPartyMenuData_085E18B8 tag=0x4B2 padding=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085E18BC size=0x4
 	.2byte 0x4B2, 0 @ tag, padding

@@ -11,9 +11,9 @@ gMoveTypes_Pal: @ 0x08D97C54
 gLz77Asset_08D97CBC: @ 0x08D97CBC
 	.incbin "build/assets/lz77_raw/08D97CBC.bin.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_08D97DB8
-gLz77Asset_08D97DB8: @ 0x08D97DB8
-	.incbin "build/assets/lz77_raw/08D97DB8.bin.lz"
+	.globl gSummaryMoveSelect_Pal
+gSummaryMoveSelect_Pal: @ 0x08D97DB8
+	.incbin "build/graphics/summary_screen/move_select_palette_rom_exact.gbapal.lz"
 	@ semantic mapping proven by pret/pokeemerald-jp @ 6806c3e507da87a883b437f048969a45b38250c8
 	@ semantic name/source reference: pret/pokeemerald @ 9a83a2bbe8e097e62c00f1dbd56849766775d7b6
 	.globl gSummaryScreen_Gfx

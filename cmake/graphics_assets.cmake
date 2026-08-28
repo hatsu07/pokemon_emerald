@@ -45,7 +45,7 @@ list(APPEND GRAPHICS_RELATIVE_OUTPUTS
     "build/graphics/battle_anims/unused/water_gfx.4bpp"
     "build/graphics/battle_anims/unused/water.tilemap.inc")
 
-# BEGIN SEMANTIC278 EXACT LZ77 CONFIG
+# BEGIN SEMANTIC281 EXACT LZ77 CONFIG
 set(LZ77_SEMANTIC_EXACT_MANIFEST
     "${CMAKE_SOURCE_DIR}/assets/lz77_semantic_exact/png8_build6_manifest.json")
 set(LZ77_SEMANTIC_EXACT_OUTPUTS
@@ -327,6 +327,9 @@ set(LZ77_SEMANTIC_EXACT_OUTPUTS
     "build/graphics/battle_environment/rock/palette_rom_exact.gbapal.lz"
     "build/graphics/battle_environment/building/palette_rom_exact.gbapal.lz"
     "build/graphics/battle_environment/plain/palette_rom_exact.gbapal.lz"
+    "build/graphics/party_menu/pokeball_palette_rom_exact.gbapal.lz"
+    "build/graphics/interface/status_icons_palette_rom_exact.gbapal.lz"
+    "build/graphics/summary_screen/move_select_palette_rom_exact.gbapal.lz"
 )
 set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/berry_crush/crusher_base.png"
@@ -593,6 +596,9 @@ set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/battle_environment/rock/palette.u16"
     "${CMAKE_SOURCE_DIR}/graphics/battle_environment/building/palette.u16"
     "${CMAKE_SOURCE_DIR}/graphics/battle_environment/plain/palette.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/party_menu/pokeball.palette.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/interface/status_icons.palette.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/summary_screen/move_select.palette.u16"
 )
 set(LZ77_SEMANTIC_BUILD_INPUTS
     "build/graphics/dodrio_berry_picking/bg.4bpp.lz"
