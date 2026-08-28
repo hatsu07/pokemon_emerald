@@ -1,0 +1,630 @@
+{
+  "schemaVersion": 1,
+  "song": "MUS_VS_AQUA_MAGMA_LEADER",
+  "layout": "source-track-program",
+  "midi": "studio.mid",
+  "metaTrackIndex": 0,
+  "instrumentTrackCount": 21,
+  "tracks": [
+    {
+      "midiTrackIndex": 1,
+      "name": "T01_P000",
+      "sourceTrack": 1,
+      "m4aProgram": 0,
+      "midiProgram": 0,
+      "bank": 0,
+      "sf2Preset": 0,
+      "preset": 0,
+      "midiChannel": 1,
+      "noteEvents": 1,
+      "usedKeys": [
+        52
+      ],
+      "firstTick": 1056,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 0,
+        "m4aProgram": 0
+      }
+    },
+    {
+      "midiTrackIndex": 2,
+      "name": "T01_P048",
+      "sourceTrack": 1,
+      "m4aProgram": 48,
+      "midiProgram": 1,
+      "bank": 0,
+      "sf2Preset": 1,
+      "preset": 1,
+      "midiChannel": 2,
+      "noteEvents": 168,
+      "usedKeys": [
+        44,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64
+      ],
+      "firstTick": 1104,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 1,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 3,
+      "name": "T01_P056",
+      "sourceTrack": 1,
+      "m4aProgram": 56,
+      "midiProgram": 2,
+      "bank": 0,
+      "sf2Preset": 2,
+      "preset": 2,
+      "midiChannel": 3,
+      "noteEvents": 38,
+      "usedKeys": [
+        55,
+        56,
+        57,
+        58,
+        60,
+        61
+      ],
+      "firstTick": 4152,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 2,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 4,
+      "name": "T01_P060",
+      "sourceTrack": 1,
+      "m4aProgram": 60,
+      "midiProgram": 3,
+      "bank": 0,
+      "sf2Preset": 3,
+      "preset": 3,
+      "midiChannel": 4,
+      "noteEvents": 49,
+      "usedKeys": [
+        53,
+        54,
+        60,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72,
+        73
+      ],
+      "firstTick": 4464,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 3,
+        "m4aProgram": 60
+      }
+    },
+    {
+      "midiTrackIndex": 5,
+      "name": "T02_P056",
+      "sourceTrack": 2,
+      "m4aProgram": 56,
+      "midiProgram": 4,
+      "bank": 0,
+      "sf2Preset": 4,
+      "preset": 4,
+      "midiChannel": 5,
+      "noteEvents": 187,
+      "usedKeys": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        70,
+        72,
+        74
+      ],
+      "firstTick": 330,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 4,
+        "m4aProgram": 56
+      }
+    },
+    {
+      "midiTrackIndex": 6,
+      "name": "T02_P048",
+      "sourceTrack": 2,
+      "m4aProgram": 48,
+      "midiProgram": 5,
+      "bank": 0,
+      "sf2Preset": 5,
+      "preset": 5,
+      "midiChannel": 6,
+      "noteEvents": 65,
+      "usedKeys": [
+        51,
+        63,
+        64,
+        66,
+        67,
+        69,
+        70,
+        71,
+        72,
+        73,
+        75,
+        76,
+        77,
+        89
+      ],
+      "firstTick": 2640,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 5,
+        "m4aProgram": 48
+      }
+    },
+    {
+      "midiTrackIndex": 7,
+      "name": "T02_P060",
+      "sourceTrack": 2,
+      "m4aProgram": 60,
+      "midiProgram": 6,
+      "bank": 0,
+      "sf2Preset": 6,
+      "preset": 6,
+      "midiChannel": 7,
+      "noteEvents": 48,
+      "usedKeys": [
+        47,
+        48,
+        49,
+        51,
+        52,
+        53,
+        54,
+        58,
+        59,
+        61
+      ],
+      "firstTick": 3312,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 6,
+        "m4aProgram": 60
+      }
+    },
+    {
+      "midiTrackIndex": 8,
+      "name": "T03_P033",
+      "sourceTrack": 3,
+      "m4aProgram": 33,
+      "midiProgram": 7,
+      "bank": 0,
+      "sf2Preset": 7,
+      "preset": 7,
+      "midiChannel": 8,
+      "noteEvents": 755,
+      "usedKeys": [
+        23,
+        25,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 7,
+        "m4aProgram": 33
+      }
+    },
+    {
+      "midiTrackIndex": 9,
+      "name": "T04_P080",
+      "sourceTrack": 4,
+      "m4aProgram": 80,
+      "midiProgram": 8,
+      "bank": 0,
+      "sf2Preset": 8,
+      "preset": 8,
+      "midiChannel": 9,
+      "noteEvents": 48,
+      "usedKeys": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "firstTick": 336,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 8,
+        "m4aProgram": 80
+      }
+    },
+    {
+      "midiTrackIndex": 10,
+      "name": "T04_P004",
+      "sourceTrack": 4,
+      "m4aProgram": 4,
+      "midiProgram": 9,
+      "bank": 0,
+      "sf2Preset": 9,
+      "preset": 9,
+      "midiChannel": 11,
+      "noteEvents": 107,
+      "usedKeys": [
+        48,
+        49,
+        51,
+        52,
+        53,
+        58,
+        60,
+        61,
+        63,
+        64,
+        65
+      ],
+      "firstTick": 3516,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 9,
+        "m4aProgram": 4
+      }
+    },
+    {
+      "midiTrackIndex": 11,
+      "name": "T04_P005",
+      "sourceTrack": 4,
+      "m4aProgram": 5,
+      "midiProgram": 10,
+      "bank": 0,
+      "sf2Preset": 10,
+      "preset": 10,
+      "midiChannel": 12,
+      "noteEvents": 8,
+      "usedKeys": [
+        46,
+        47,
+        48,
+        53,
+        54,
+        58,
+        59,
+        65
+      ],
+      "firstTick": 4848,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 10,
+        "m4aProgram": 5
+      }
+    },
+    {
+      "midiTrackIndex": 12,
+      "name": "T04_P006",
+      "sourceTrack": 4,
+      "m4aProgram": 6,
+      "midiProgram": 11,
+      "bank": 0,
+      "sf2Preset": 11,
+      "preset": 11,
+      "midiChannel": 13,
+      "noteEvents": 56,
+      "usedKeys": [
+        46,
+        47,
+        48,
+        53,
+        54,
+        58,
+        59,
+        65
+      ],
+      "firstTick": 4860,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 11,
+        "m4aProgram": 6
+      }
+    },
+    {
+      "midiTrackIndex": 13,
+      "name": "T05_P082",
+      "sourceTrack": 5,
+      "m4aProgram": 82,
+      "midiProgram": 12,
+      "bank": 0,
+      "sf2Preset": 12,
+      "preset": 12,
+      "midiChannel": 14,
+      "noteEvents": 48,
+      "usedKeys": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "firstTick": 336,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 12,
+        "m4aProgram": 82
+      }
+    },
+    {
+      "midiTrackIndex": 14,
+      "name": "T05_P005",
+      "sourceTrack": 5,
+      "m4aProgram": 5,
+      "midiProgram": 13,
+      "bank": 0,
+      "sf2Preset": 13,
+      "preset": 13,
+      "midiChannel": 15,
+      "noteEvents": 16,
+      "usedKeys": [
+        58,
+        60,
+        61,
+        63
+      ],
+      "firstTick": 3522,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 13,
+        "m4aProgram": 5
+      }
+    },
+    {
+      "midiTrackIndex": 15,
+      "name": "T05_P006",
+      "sourceTrack": 5,
+      "m4aProgram": 6,
+      "midiProgram": 14,
+      "bank": 0,
+      "sf2Preset": 14,
+      "preset": 14,
+      "midiChannel": 16,
+      "noteEvents": 14,
+      "usedKeys": [
+        60
+      ],
+      "firstTick": 3618,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 14,
+        "m4aProgram": 6
+      }
+    },
+    {
+      "midiTrackIndex": 16,
+      "name": "T05_P004",
+      "sourceTrack": 5,
+      "m4aProgram": 4,
+      "midiProgram": 15,
+      "bank": 0,
+      "sf2Preset": 15,
+      "preset": 15,
+      "midiChannel": 1,
+      "noteEvents": 64,
+      "usedKeys": [
+        47,
+        49,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "firstTick": 4848,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 15,
+        "m4aProgram": 4
+      }
+    },
+    {
+      "midiTrackIndex": 17,
+      "name": "T06_P081",
+      "sourceTrack": 6,
+      "m4aProgram": 81,
+      "midiProgram": 16,
+      "bank": 0,
+      "sf2Preset": 16,
+      "preset": 16,
+      "midiChannel": 2,
+      "noteEvents": 162,
+      "usedKeys": [
+        53,
+        55,
+        58,
+        60,
+        61,
+        62,
+        63,
+        66,
+        67
+      ],
+      "firstTick": 1056,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 16,
+        "m4aProgram": 81
+      }
+    },
+    {
+      "midiTrackIndex": 18,
+      "name": "T07_P127",
+      "sourceTrack": 7,
+      "m4aProgram": 127,
+      "midiProgram": 17,
+      "bank": 0,
+      "sf2Preset": 17,
+      "preset": 17,
+      "midiChannel": 3,
+      "noteEvents": 2,
+      "usedKeys": [
+        55
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 17,
+        "m4aProgram": 127
+      }
+    },
+    {
+      "midiTrackIndex": 19,
+      "name": "T07_P126",
+      "sourceTrack": 7,
+      "m4aProgram": 126,
+      "midiProgram": 18,
+      "bank": 0,
+      "sf2Preset": 18,
+      "preset": 18,
+      "midiChannel": 4,
+      "noteEvents": 1,
+      "usedKeys": [
+        59
+      ],
+      "firstTick": 144,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 18,
+        "m4aProgram": 126
+      }
+    },
+    {
+      "midiTrackIndex": 20,
+      "name": "T07_P000",
+      "sourceTrack": 7,
+      "m4aProgram": 0,
+      "midiProgram": 19,
+      "bank": 0,
+      "sf2Preset": 19,
+      "preset": 19,
+      "midiChannel": 5,
+      "noteEvents": 180,
+      "usedKeys": [
+        38,
+        39
+      ],
+      "firstTick": 1080,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 19,
+        "m4aProgram": 0
+      }
+    },
+    {
+      "midiTrackIndex": 21,
+      "name": "T08_P047",
+      "sourceTrack": 8,
+      "m4aProgram": 47,
+      "midiProgram": 20,
+      "bank": 0,
+      "sf2Preset": 20,
+      "preset": 20,
+      "midiChannel": 6,
+      "noteEvents": 260,
+      "usedKeys": [
+        48,
+        50,
+        51,
+        53,
+        55
+      ],
+      "firstTick": 0,
+      "soundfont": {
+        "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+        "bank": 0,
+        "preset": 20,
+        "m4aProgram": 47
+      }
+    }
+  ],
+  "soundfont": {
+    "file": "MUS_VS_AQUA_MAGMA_LEADER.sf2",
+    "bank": 0,
+    "presetLayout": "midi-track",
+    "presetCount": 21,
+    "sourceProgramCount": 14,
+    "sampleCount": 16,
+    "sampleRate": 44100
+  }
+}

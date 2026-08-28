@@ -213,106 +213,32 @@ for row in "${SONG_ROWS[@]}"; do
         existing_invalid=1
     fi
 
-    mapfile -t source_matches < <(
-        python3 - "$song_id" "${SEARCH_PATHS[@]}" <<'PY'
-import subprocess
-import sys
-from pathlib import Path
-
-song_id = sys.argv[1]
-roots = [Path(arg) for arg in sys.argv[2:]]
-needle = f"SongHeader_{song_id}: @"
-matches = []
-
-def complete_song_source(text):
-    lines = text.splitlines()
-    header_index = next(
-        (i for i, line in enumerate(lines) if line.startswith(needle)),
-        None,
-    )
-    if header_index is None:
-        return False
-    track_labels = []
-    for line in lines[header_index + 1:]:
-        if line.startswith("SongHeader_"):
-            break
-        stripped = line.strip()
-        if stripped.startswith(".4byte SongTrack_"):
-            track_labels.append(stripped.removeprefix(".4byte "))
-    if not track_labels:
-        return False
-    return all(
-        any(line.startswith(f"{label}: @") for line in lines)
-        for label in track_labels
-    )
-
-for root in roots:
-    paths = sorted(root.rglob("*.inc")) if root.is_dir() else [root]
-    for path in paths:
-        try:
-            text = path.read_text(encoding="utf-8")
-        except OSError:
-            continue
-        if complete_song_source(text):
-            matches.append(("worktree", path))
-
-try:
-    tracked = subprocess.check_output(
-        ["git", "ls-files", "--", *map(str, roots)], text=True
-    ).splitlines()
-except (OSError, subprocess.CalledProcessError):
-    tracked = []
-
-for name in sorted(path for path in tracked if path.endswith(".inc")):
-    if any(origin == "worktree" and str(path) == name for origin, path in matches):
-        continue
-    try:
-        text = subprocess.check_output(["git", "show", f"HEAD:{name}"], text=True)
-    except (OSError, subprocess.CalledProcessError):
-        continue
-    if complete_song_source(text):
-        matches.append(("head", Path(name)))
-
-for origin, path in matches:
-    print(f"{origin}\t{path}")
-PY
-    )
-    if ((${#source_matches[@]} != 1)); then
-        printf '%s\t%s\tsource header matches: %s\n' \
-            "$song_id" "$song_number" "${#source_matches[@]}" >> "$FAILED_LOG"
+    log_file="$LOG_DIR/${song_id}.log"
+    work_dir="$(mktemp -d "$ROOT/$WORK_ROOT/${song_id}.XXXXXX")"
+    work_output_root="$work_dir/audio/songs"
+    work_song_json="$work_output_root/$song_id/song.json"
+    source_read_path="$work_dir/source_fragments.inc"
+    fragments_json="$work_dir/source_fragments.json"
+    if ! source_file="$(python3 tools/export_m4a_song_fragments.py \
+        "$song_id" \
+        "${SEARCH_PATHS[@]}" \
+        --source-read-path "$source_read_path" \
+        --fragments "$fragments_json" \
+        2>"$log_file")"; then
+        reason="$(tail -n 1 "$log_file" 2>/dev/null || true)"
+        printf '%s\t%s\tsource fragments failed: %s\n' \
+            "$song_id" "$song_number" "$reason" >> "$FAILED_LOG"
+        "$CMAKE_COMMAND" -E remove_directory "$work_dir" >/dev/null 2>&1 || true
         if ((existing_invalid)); then
             discard_invalid_existing_export "$song_id"
         fi
         ((failed++))
         continue
     fi
-
-    IFS=$'\t' read -r source_origin source_file <<< "${source_matches[0]}"
-    log_file="$LOG_DIR/${song_id}.log"
-    work_dir="$(mktemp -d "$ROOT/$WORK_ROOT/${song_id}.XXXXXX")"
-    work_output_root="$work_dir/audio/songs"
-    work_song_json="$work_output_root/$song_id/song.json"
-    work_source_file="$work_dir/$(basename "$source_file")"
-    source_read_path="$source_file"
-    replace_base_path="$source_file"
-    if [[ "$source_origin" == "head" ]]; then
-        source_read_path="$work_dir/source_from_head.inc"
-        if ! git show "HEAD:$source_file" >"$source_read_path" 2>"$log_file"; then
-            reason="$(tail -n 1 "$log_file" 2>/dev/null || true)"
-            printf '%s\t%s\tsource restore failed: %s\n' "$song_id" "$song_number" "$reason" >> "$FAILED_LOG"
-            "$CMAKE_COMMAND" -E remove_directory "$work_dir" >/dev/null 2>&1 || true
-            if ((existing_invalid)); then
-                discard_invalid_existing_export "$song_id" "$source_file"
-            fi
-            ((failed++))
-            continue
-        fi
-        replace_base_path="$source_read_path"
-    fi
     if ((DRY_RUN)); then
-        printf '[dry-run] %s song=%s source=%s origin=%s\n' \
-            "$song_id" "$song_number" "$source_file" "$source_origin"
-        printf '%s\t%s\t%s\t%s\n' "$song_id" "$song_number" "$source_file" "$source_origin" >> "$SKIPPED_LOG"
+        printf '[dry-run] %s song=%s source=%s\n' \
+            "$song_id" "$song_number" "$source_file"
+        printf '%s\t%s\t%s\n' "$song_id" "$song_number" "$source_file" >> "$SKIPPED_LOG"
         "$CMAKE_COMMAND" -E remove_directory "$work_dir" >/dev/null 2>&1 || true
         ((skipped++))
         continue
@@ -335,54 +261,6 @@ PY
         continue
     fi
 
-    if ! python3 - "$song_id" "$source_file" "$replace_base_path" "$work_song_json" "$work_source_file" <<'PY' >>"$log_file" 2>&1
-import json
-import sys
-from pathlib import Path
-
-song_id, source_file, replace_base_path, song_json, work_source_file = sys.argv[1:]
-base_source_path = Path(replace_base_path)
-work_source_path = Path(work_source_file)
-song = json.loads(Path(song_json).read_text(encoding="utf-8"))
-exact_lines = song["exact"]["lines"]
-source_lines = base_source_path.read_text(encoding="utf-8").splitlines()
-include_line = f'\t.include "build/audio/songs/{song_id}.inc"'
-
-if include_line in source_lines:
-    print(f"{source_file}: already includes {song_id}")
-    work_source_path.write_text("\n".join(source_lines) + "\n", encoding="utf-8")
-    raise SystemExit(0)
-
-count = len(exact_lines)
-start = None
-for i in range(0, len(source_lines) - count + 1):
-    if source_lines[i:i + count] == exact_lines:
-        start = i
-        break
-
-if start is None:
-    raise SystemExit(f"{source_file}: exact source block for {song_id} was not found")
-
-replacement = [
-    f"\t@ Generated from audio/songs/{song_id}/song.json by tools/export_m4a_songs.sh.",
-    include_line,
-    "",
-]
-source_lines[start:start + count] = replacement
-work_source_path.write_text("\n".join(source_lines) + "\n", encoding="utf-8")
-print(f"{source_file}: replaced {count} lines with {include_line}")
-PY
-    then
-        reason="$(tail -n 1 "$log_file" 2>/dev/null || true)"
-        printf '%s\t%s\treplace failed: %s\n' "$song_id" "$song_number" "$reason" >> "$FAILED_LOG"
-        "$CMAKE_COMMAND" -E remove_directory "$work_dir" >/dev/null 2>&1 || true
-        if ((existing_invalid)); then
-            discard_invalid_existing_export "$song_id" "$source_file"
-        fi
-        ((failed++))
-        continue
-    fi
-
     if ! "$CMAKE_COMMAND" -E copy_directory "$work_output_root/$song_id" "$OUTPUT_ROOT/$song_id" \
         >>"$log_file" 2>&1; then
         reason="$(tail -n 1 "$log_file" 2>/dev/null || true)"
@@ -395,10 +273,48 @@ PY
         continue
     fi
 
-    if ! "$CMAKE_COMMAND" -E copy_if_different "$work_source_file" "$source_file" \
-        >>"$log_file" 2>&1; then
+    if ! python3 - "$song_id" "$source_file" "$fragments_json" "$work_song_json" <<'PY' >>"$log_file" 2>&1
+import json
+import sys
+from pathlib import Path
+
+song_id, source_file, fragments_json, song_json = sys.argv[1:]
+source_file = str(source_file)
+song = json.loads(Path(song_json).read_text(encoding="utf-8"))
+fragments = json.loads(Path(fragments_json).read_text(encoding="utf-8"))
+include_line = f'\t.include "build/audio/songs/{song_id}.inc"'
+
+if not any(f"{song['symbol']}:" in line for line in song["exact"]["lines"]):
+    raise SystemExit(f"{song_json}: exact source block does not define {song['symbol']}")
+
+stub = [
+    f"\t@ Generated from audio/songs/{song_id}/song.json by tools/export_m4a_songs.sh.",
+    include_line,
+    "",
+]
+blocks_by_file = {}
+for block in fragments["blocks"]:
+    blocks_by_file.setdefault(block["file"], []).append(block)
+
+primary_address = min(block["address"] for block in fragments["blocks"])
+
+for file_name, blocks in blocks_by_file.items():
+    path = Path(file_name)
+    source_lines = path.read_text(encoding="utf-8").splitlines()
+    for block in sorted(blocks, key=lambda item: item["start"], reverse=True):
+        start = block["start"]
+        end = block["end"]
+        if file_name == source_file and block["address"] == primary_address:
+            source_lines[start:end] = stub
+            print(f"{file_name}: replaced lines {start + 1}-{end} with {include_line}")
+        else:
+            source_lines[start:end] = []
+            print(f"{file_name}: removed split fragment lines {start + 1}-{end}")
+    path.write_text("\n".join(source_lines) + "\n", encoding="utf-8")
+PY
+    then
         reason="$(tail -n 1 "$log_file" 2>/dev/null || true)"
-        printf '%s\t%s\tsource update failed: %s\n' "$song_id" "$song_number" "$reason" >> "$FAILED_LOG"
+        printf '%s\t%s\treplace failed: %s\n' "$song_id" "$song_number" "$reason" >> "$FAILED_LOG"
         "$CMAKE_COMMAND" -E remove_directory "$work_dir" >/dev/null 2>&1 || true
         if ((existing_invalid)); then
             discard_invalid_existing_export "$song_id" "$source_file"

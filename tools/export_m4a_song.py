@@ -228,13 +228,33 @@ def top_level_label_block(lines: list[str], label: str) -> tuple[int, int]:
     while start > 0 and lines[start - 1].lstrip().startswith(".globl "):
         start -= 1
 
+    if label.startswith("SongHeader_"):
+        track_count: int | None = None
+        track_ptr_count = 0
+        end = label_index + 1
+        for i in range(label_index + 1, len(lines)):
+            if LABEL_RE.match(lines[i]):
+                break
+            end = i + 1
+            header_match = HEADER_RE.match(lines[i])
+            if header_match:
+                header = split_song_header_args(parse_args(header_match.group("args")))
+                if not isinstance(header["trackCount"], int):
+                    break
+                track_count = header["trackCount"]
+                continue
+            if track_count is not None and TRACK_PTR_RE.match(lines[i]):
+                track_ptr_count += 1
+                if track_ptr_count >= track_count:
+                    if i + 1 < len(lines) and lines[i + 1] == "":
+                        end = i + 2
+                    break
+        return start, end
+
     end = len(lines)
     for i in range(label_index + 1, len(lines)):
         m = LABEL_RE.match(lines[i])
-        if m and (
-            m.group("label").startswith("SongTrack_")
-            or m.group("label").startswith("SongHeader_")
-        ):
+        if m:
             end = i
             while end > label_index + 1 and lines[end - 1].lstrip().startswith(".globl "):
                 end -= 1
@@ -1040,6 +1060,36 @@ def _build_studio_audio_model(
             "authoritativePayload": True,
         }
 
+    def tone_source(tone: dict[str, int]) -> dict:
+        base = tone["type"] & 0x07
+        if base == 0:
+            return directsound_source(tone["wav"])
+        if base in (1, 2):
+            return {
+                "kind": "GBPulse1" if base == 1 else "GBPulse2",
+                "dutyIndex": tone["wav"] & 3,
+                "authoritativePayload": False,
+                "note": "SF2 waveform is synthesized in memory; hardware envelope/frequency behavior remains approximate.",
+            }
+        if base == 3:
+            raw = _rom_read(rom, tone["wav"], 16)
+            return {
+                "kind": "GBWave",
+                "waveRam": raw.hex(),
+                "sampleRate": round(261.6255653005986 * 32),
+                "authoritativePayload": True,
+                "note": "SF2 PCM is generated directly from the exact 32 4-bit Wave RAM samples.",
+            }
+        if base == 4:
+            return {
+                "kind": "GBNoise",
+                "noiseWidth": 15,
+                "sampleRate": 32768,
+                "authoritativePayload": False,
+                "note": "SF2 contains an in-memory 15-bit LFSR preview; hardware noise frequency/envelope behavior remains approximate.",
+            }
+        return {"kind": f"Unsupported{base}"}
+
     programs: dict[str, dict] = {}
     for program in used_programs:
         root = _tone(rom, vg + program * 12)
@@ -1052,21 +1102,25 @@ def _build_studio_audio_model(
             "adsr": [root["attack"], root["decay"], root["sustain"], root["release"]],
             "usedKeys": sorted(used_keys[program]),
         }
+        if not used_keys[program]:
+            entry.update({
+                "kind": "Silence",
+                "authoritativePayload": False,
+                "note": "Program was selected by a studio MIDI lane but no note keys used it.",
+            })
+            programs[str(program)] = entry
+            continue
 
         if typ & 0x80:
             entry["kind"] = "Rhythm"
             children = []
             for key in sorted(used_keys[program]):
                 child = _tone(rom, root["wav"] + key * 12)
-                if child["type"] & 0x07:
-                    raise ValueError(
-                        f"rhythm program {program} key {key}: unsupported child type 0x{child['type']:02X}"
-                    )
                 children.append({
                     "key": key,
                     "fixedKey": child["key"],
                     "panSweep": child["pan_sweep"],
-                    **directsound_source(child["wav"]),
+                    **tone_source(child),
                 })
             entry["zones"] = children
 
@@ -1077,50 +1131,18 @@ def _build_studio_audio_model(
             for key in sorted(used_keys[program]):
                 child_index = _rom_read(rom, split_map + key, 1)[0]
                 child = _tone(rom, root["wav"] + child_index * 12)
-                if child["type"] & 0x07:
-                    raise ValueError(
-                        f"key split program {program} key {key}: unsupported child type 0x{child['type']:02X}"
-                    )
                 zones.append({
                     "key": key,
                     "childIndex": child_index,
                     "rootKey": child["key"],
-                    **directsound_source(child["wav"]),
+                    **tone_source(child),
                 })
             entry["splitMap"] = hex_addr(split_map)
             entry["zones"] = zones
 
         else:
             base = typ & 0x07
-            if base == 0:
-                entry.update(directsound_source(root["wav"]))
-            elif base in (1, 2):
-                duty = root["wav"] & 3
-                entry.update({
-                    "kind": "GBPulse1" if base == 1 else "GBPulse2",
-                    "dutyIndex": duty,
-                    "authoritativePayload": False,
-                    "note": "SF2 waveform is synthesized in memory; hardware envelope/frequency behavior remains approximate.",
-                })
-            elif base == 3:
-                raw = _rom_read(rom, root["wav"], 16)
-                entry.update({
-                    "kind": "GBWave",
-                    "waveRam": raw.hex(),
-                    "sampleRate": round(261.6255653005986 * 32),
-                    "authoritativePayload": True,
-                    "note": "SF2 PCM is generated directly from the exact 32 4-bit Wave RAM samples.",
-                })
-            elif base == 4:
-                entry.update({
-                    "kind": "GBNoise",
-                    "noiseWidth": 15,
-                    "sampleRate": 32768,
-                    "authoritativePayload": False,
-                    "note": "SF2 contains an in-memory 15-bit LFSR preview; hardware noise frequency/envelope behavior remains approximate.",
-                })
-            else:
-                entry["kind"] = f"Unsupported{base}"
+            entry.update(tone_source(root))
         programs[str(program)] = entry
 
     return {
@@ -1240,7 +1262,7 @@ def _sf2_zone_specs(audio_model: dict) -> tuple[list[int], dict[int, list[dict]]
                     "sample_count": child.get("sampleCount"),
                     "periodic": False,
                 })
-        elif kind in {"DirectSound", "GBPulse1", "GBPulse2", "GBWave", "GBNoise"}:
+        elif kind in {"DirectSound", "GBPulse1", "GBPulse2", "GBWave", "GBNoise", "Silence"}:
             zones.append({
                 "source": entry,
                 "sample_name": f"p{program:03d}_{kind.lower()}",
@@ -1311,6 +1333,8 @@ def _write_studio_sf2(
                 feedback = (lfsr & 1) ^ ((lfsr >> 1) & 1)
                 lfsr = (lfsr >> 1) | (feedback << 14)
             return pcm, int(source.get("sampleRate") or 32768), "gbnoise"
+        if kind == "Silence":
+            return [0] * 64, target_rate, "silence"
         raise ValueError(f"unsupported SF2 sample source kind: {kind!r}")
 
     def register_sample(zone: dict) -> int:
@@ -1325,6 +1349,8 @@ def _write_studio_sf2(
             identity = (kind, source_meta.get("waveRam"))
         elif kind == "GBNoise":
             identity = (kind, int(source_meta.get("noiseWidth", 15)))
+        elif kind == "Silence":
+            identity = (kind,)
         else:
             raise ValueError(f"unsupported SF2 sample source kind: {kind!r}")
 
