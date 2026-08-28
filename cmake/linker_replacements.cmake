@@ -448,3 +448,13 @@ replace_linker_text_placement(
     "${EVENT_OBJECT_SINGLE_MOVEMENT_NEW_PLACEMENT}"
     "Batch405 EventObjectSetSingleMovement")
 # END MATCHING AGBCC EVENT_OBJECT SINGLE_MOVEMENT BATCH405
+# BEGIN MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
+string(CONCAT FIELD_EFFECT_POKEBALL_GLOW_EFFECT5_NEW_PLACEMENT
+    "${ASM_BUILD_DIR}/field_effect_before_pokeball_glow_effect5.o(.text);\\n"
+    "        ${C_BUILD_DIR}/field_effect_pokeball_glow_effect5.o(.text);\\n"
+    "        ${ASM_BUILD_DIR}/field_effect_after_pokeball_glow_effect5.o(.text);")
+replace_linker_text_placement(
+    field_effect
+    "${FIELD_EFFECT_POKEBALL_GLOW_EFFECT5_NEW_PLACEMENT}"
+    "Batch408 PokeballGlowEffect_5")
+# END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
