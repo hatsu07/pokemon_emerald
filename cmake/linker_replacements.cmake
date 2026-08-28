@@ -528,3 +528,12 @@ replace_linker_text_placement(
     "${MYSTERY_GIFT_MENU_GET_MYSTERY_GIFT_BASE_BLOCK_NEW_PLACEMENT}"
     "Batch426 GetMysteryGiftBaseBlock")
 # END MATCHING AGBCC MYSTERY_GIFT_MENU GET_MYSTERY_GIFT_BASE_BLOCK BATCH426
+# BEGIN MATCHING AGBCC FIELD_CAMERA RESET_CAMERA_OFFSET BATCH431
+string(CONCAT FIELD_CAMERA_RESET_CAMERA_OFFSET_NEW_PLACEMENT
+    "${C_BUILD_DIR}/field_camera_reset_offset.o(.text);\\n"
+    "        ${ASM_BUILD_DIR}/field_camera_after_reset_offset.o(.text);")
+replace_linker_text_placement(
+    field_camera
+    "${FIELD_CAMERA_RESET_CAMERA_OFFSET_NEW_PLACEMENT}"
+    "Batch431 ResetCameraOffset")
+# END MATCHING AGBCC FIELD_CAMERA RESET_CAMERA_OFFSET BATCH431

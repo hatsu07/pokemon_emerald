@@ -2,19 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-
-	thumb_func_start move_tilemap_camera_to_upper_left_corner_
-move_tilemap_camera_to_upper_left_corner_: @ 0x080894BC
-	movs r1, #0
-	strb r1, [r0, #2]
-	strb r1, [r0, #3]
-	strb r1, [r0]
-	strb r1, [r0, #1]
-	movs r1, #1
-	strb r1, [r0, #4]
-	bx lr
-	thumb_func_end move_tilemap_camera_to_upper_left_corner_
-
 	thumb_func_start tilemap_move_something
 tilemap_move_something: @ 0x080894CC
 	ldrb r3, [r0, #2]
