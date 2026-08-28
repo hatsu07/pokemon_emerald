@@ -458,3 +458,13 @@ replace_linker_text_placement(
     "${FIELD_EFFECT_POKEBALL_GLOW_EFFECT5_NEW_PLACEMENT}"
     "Batch408 PokeballGlowEffect_5")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
+# BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409
+string(CONCAT FIELD_EFFECT_HELPERS_GET_SURF_BLOB_BOB_STATE_NEW_PLACEMENT
+    "${ASM_BUILD_DIR}/field_effect_helpers_before_get_surf_blob_bob_state.o(.text);\\n"
+    "        ${C_BUILD_DIR}/field_effect_helpers_get_surf_blob_bob_state.o(.text);\\n"
+    "        ${ASM_BUILD_DIR}/field_effect_helpers_after_get_surf_blob_bob_state.o(.text);")
+replace_linker_text_placement(
+    field_effect_helpers
+    "${FIELD_EFFECT_HELPERS_GET_SURF_BLOB_BOB_STATE_NEW_PLACEMENT}"
+    "Batch409 GetSurfBlob_BobState")
+# END MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409
