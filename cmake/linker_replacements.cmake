@@ -428,3 +428,13 @@ replace_linker_text_placement(
     "${EREADER_SCREEN_BATCH389_PLACEMENT}"
     "Batch389 ereader UpdateTimer")
 # END MATCHING AGBCC EREADER UPDATE_TIMER BATCH389
+# BEGIN MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
+string(CONCAT BATTLE_ANIM_MONS_STORE_SPRITE_CALLBACK_NEW_PLACEMENT
+    "${ASM_BUILD_DIR}/battle_anim_mons_before_store_sprite_callback.o(.text);\\n"
+    "        ${C_BUILD_DIR}/battle_anim_mons_store_sprite_callback.o(.text);\\n"
+    "        ${ASM_BUILD_DIR}/battle_anim_mons_after_store_sprite_callback.o(.text);")
+replace_linker_text_placement(
+    battle_anim_mons
+    "${BATTLE_ANIM_MONS_STORE_SPRITE_CALLBACK_NEW_PLACEMENT}"
+    "Batch402 StoreSpriteCallbackInData6")
+# END MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
