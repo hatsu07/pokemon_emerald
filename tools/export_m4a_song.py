@@ -235,6 +235,20 @@ def parse_header(lines: list[str], header_label: str) -> tuple[int, dict[str, in
     return address, header, tracks
 
 
+def song_source_lines(lines: list[str], first_track: str, next_song_prefix: str) -> list[str]:
+    start, _address = find_label(lines, first_track)
+    while start > 0 and lines[start - 1].lstrip().startswith(".globl "):
+        start -= 1
+
+    end = len(lines)
+    for i in range(start + 1, len(lines)):
+        if lines[i].lstrip().startswith(".globl ") and next_song_prefix in lines[i]:
+            end = i
+            break
+
+    return lines[start:end]
+
+
 def parse_track(lines: list[str], label: str) -> TrackBlock:
     start, address = find_label(lines, label)
     end = len(lines)
@@ -538,6 +552,7 @@ def run(args: argparse.Namespace) -> int:
     header_addr, header, track_labels = parse_header(source_lines, header_label)
     tracks = [parse_track(source_lines, label) for label in track_labels]
     table_entry = find_song_table_entry(table_lines, header_label, args.song_number)
+    exact_lines = song_source_lines(source_lines, track_labels[0], args.next_song_prefix)
 
     output_dir.mkdir(parents=True, exist_ok=True)
     preview_path = output_dir / "preview.mid"
@@ -569,6 +584,12 @@ def run(args: argparse.Namespace) -> int:
                 "音量、パン、音色、ベンド、モジュレーションは近似である。",
                 "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。",
             ],
+        },
+        "exact": {
+            "format": "m4a-macro-lines",
+            "generatedInclude": f"build/audio/songs/{song_id}.inc",
+            "authoritative": True,
+            "lines": exact_lines,
         },
         "tracks": [],
     }
@@ -608,6 +629,11 @@ def main() -> int:
     parser.add_argument("--song-table", type=Path, default=DEFAULT_SONG_TABLE)
     parser.add_argument("--output-root", type=Path, default=Path("audio/songs"))
     parser.add_argument("--preview-loops", type=int, default=1)
+    parser.add_argument(
+        "--next-song-prefix",
+        default="SongTrack_MUS_ROUTE110",
+        help="First following SongTrack prefix used to bound the exact source block.",
+    )
     return run(parser.parse_args())
 
 
