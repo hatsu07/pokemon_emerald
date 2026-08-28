@@ -195,7 +195,8 @@ textarea {
     <div class="toolbar">
       <strong>表示</strong>
       <button id="toggleMapChips" class="active">マップチップ</button>
-      <button id="toggleMetatileOverlay">メタタイル値</button>
+      <button id="toggleCollisionOverlay">進入値</button>
+      <button id="toggleZOverlay">Z coord/高さ</button>
       <label class="field">ズーム
         <select id="mapZoom">
           <option value="16">1x</option>
@@ -312,7 +313,8 @@ let activeRole = "primary";
 let editMode = "metatile";
 let collisionPaint = 0;
 let showMapChips = true;
-let showMetatileOverlay = false;
+let showCollisionOverlay = false;
+let showZOverlay = false;
 
 const mapEl = document.getElementById("map");
 const chipsEl = document.getElementById("chips");
@@ -330,7 +332,8 @@ const attrMeaningEl = document.getElementById("attrMeaning");
 const behaviorRowsEl = document.getElementById("behaviorRows");
 const collisionPaintEl = document.getElementById("collisionPaint");
 const toggleMapChipsEl = document.getElementById("toggleMapChips");
-const toggleMetatileOverlayEl = document.getElementById("toggleMetatileOverlay");
+const toggleCollisionOverlayEl = document.getElementById("toggleCollisionOverlay");
+const toggleZOverlayEl = document.getElementById("toggleZOverlay");
 const mapCanvasEl = document.getElementById("mapCanvas");
 const mapCtx = mapCanvasEl.getContext("2d");
 const mapZoomEl = document.getElementById("mapZoom");
@@ -480,6 +483,14 @@ function loadSheetImages() {
   })));
 }
 
+function drawCellOverlayText(text, dx, dy, yOffset) {
+  mapCtx.fillStyle = "#fff";
+  mapCtx.font = "700 8px ui-monospace, SFMono-Regular, Consolas, monospace";
+  mapCtx.textAlign = "center";
+  mapCtx.textBaseline = "middle";
+  mapCtx.fillText(text, dx + mapDisplaySize / 2, dy + yOffset);
+}
+
 function renderMap() {
   mapCanvasEl.width = layout.width * mapDisplaySize;
   mapCanvasEl.height = layout.height * mapDisplaySize;
@@ -512,14 +523,25 @@ function renderMap() {
         mapDisplaySize
       );
     }
-    if (showMetatileOverlay) {
-      mapCtx.fillStyle = "rgba(11, 110, 105, .62)";
-      mapCtx.fillRect(dx, dy, mapDisplaySize, mapDisplaySize);
-      mapCtx.fillStyle = "#fff";
-      mapCtx.font = "700 8px ui-monospace, SFMono-Regular, Consolas, monospace";
-      mapCtx.textAlign = "center";
-      mapCtx.textBaseline = "middle";
-      mapCtx.fillText(hex(value & metatileMask, 3), dx + mapDisplaySize / 2, dy + mapDisplaySize / 2);
+    if (showCollisionOverlay || showZOverlay) {
+      const collision = collisionOfCell(value);
+      const z = zCoordOfCell(value);
+      if (showCollisionOverlay && showZOverlay) {
+        mapCtx.fillStyle = collision === 0 ? "rgba(21, 128, 61, .46)" : "rgba(185, 28, 28, .60)";
+        mapCtx.fillRect(dx, dy, mapDisplaySize, mapDisplaySize / 2);
+        mapCtx.fillStyle = "rgba(30, 64, 175, .56)";
+        mapCtx.fillRect(dx, dy + mapDisplaySize / 2, mapDisplaySize, mapDisplaySize / 2);
+        drawCellOverlayText(`進${collision}`, dx, dy, mapDisplaySize * .25);
+        drawCellOverlayText(`Z${z}`, dx, dy, mapDisplaySize * .75);
+      } else if (showCollisionOverlay) {
+        mapCtx.fillStyle = collision === 0 ? "rgba(21, 128, 61, .42)" : "rgba(185, 28, 28, .62)";
+        mapCtx.fillRect(dx, dy, mapDisplaySize, mapDisplaySize);
+        drawCellOverlayText(`進${collision}`, dx, dy, mapDisplaySize / 2);
+      } else {
+        mapCtx.fillStyle = "rgba(30, 64, 175, .56)";
+        mapCtx.fillRect(dx, dy, mapDisplaySize, mapDisplaySize);
+        drawCellOverlayText(`Z${z}`, dx, dy, mapDisplaySize / 2);
+      }
     }
     if (value !== original[index]) {
       mapCtx.strokeStyle = "#c43b34";
@@ -737,9 +759,15 @@ toggleMapChipsEl.addEventListener("click", () => {
   renderMap();
 });
 
-toggleMetatileOverlayEl.addEventListener("click", () => {
-  showMetatileOverlay = !showMetatileOverlay;
-  toggleMetatileOverlayEl.classList.toggle("active", showMetatileOverlay);
+toggleCollisionOverlayEl.addEventListener("click", () => {
+  showCollisionOverlay = !showCollisionOverlay;
+  toggleCollisionOverlayEl.classList.toggle("active", showCollisionOverlay);
+  renderMap();
+});
+
+toggleZOverlayEl.addEventListener("click", () => {
+  showZOverlay = !showZOverlay;
+  toggleZOverlayEl.classList.toggle("active", showZOverlay);
   renderMap();
 });
 
