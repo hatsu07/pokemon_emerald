@@ -27,6 +27,7 @@ DEFAULT_OUTPUT_ROOT = Path("audio/songs")
 LABEL_RE = re.compile(
     r"^(?P<label>[A-Za-z_.$][A-Za-z0-9_.$]*):\s*@\s*0x(?P<addr>[0-9A-Fa-f]{8})"
 )
+TOP_LEVEL_CONDITIONAL_RE = re.compile(r"^\.(?:if|elseif|else|endif)\b")
 MACRO_RE = re.compile(
     r"^\s*(?P<name>m4a_[A-Za-z0-9_]+)\b(?:\s+(?P<args>.*?))?\s*(?:@.*)?$"
 )
@@ -272,7 +273,7 @@ def top_level_label_block(lines: list[str], label: str) -> tuple[int, int]:
     end = len(lines)
     for i in range(label_index + 1, len(lines)):
         m = LABEL_RE.match(lines[i])
-        if m:
+        if m or TOP_LEVEL_CONDITIONAL_RE.match(lines[i]):
             end = i
             while end > label_index + 1 and lines[end - 1].lstrip().startswith(".globl "):
                 end -= 1
