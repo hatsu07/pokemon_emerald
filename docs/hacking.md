@@ -115,6 +115,7 @@ build/pokeemerald_jp.gba
 | `data/text/generated/manifest.json` | 抽出テキストのマニフェスト | ラベル・ROMアドレス・元バイト長・検証根拠を格納 |
 | `data/text/rom_text_layout.json` | ROMテキストレイアウト定義 | 再生成に必要なラベル・範囲情報 |
 | `data/charmap/charmap.txt` | 日本語文字コード表 | `.string` 編集の前提 |
+| `docs/bgm_assets.md` | BGM資産化方針 | 既存BGMのexact復元と新規BGM追加を同じ形で管理する方針 |
 | `constants/` | 定数定義 | 今後のシンボル化で参照される |
 | `ld_script_jp.txt` | リンカスクリプト（配置） | セクション順・アドレス配置 |
 | `funcmap_jp.txt` | 関数名↔アドレス対応 | 解析・改変箇所の特定に使う |
