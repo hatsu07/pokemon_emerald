@@ -3833,8 +3833,8 @@ _080227BE:
 _080227F4: .4byte 0x08007141
 	thumb_func_end SpriteCB_Sparkle_End
 
-	thumb_func_start sub_080227F8
-sub_080227F8: @ 0x080227F8
+	thumb_func_start BerryCrushSpriteCB_Sparkle
+BerryCrushSpriteCB_Sparkle: @ 0x080227F8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -3909,7 +3909,7 @@ _0802287E:
 	.align 2, 0
 _08022884: .4byte 0x00007FFF
 _08022888: .4byte 0x080227B1
-	thumb_func_end sub_080227F8
+	thumb_func_end BerryCrushSpriteCB_Sparkle
 
 	thumb_func_start SpriteCB_Sparkle_Init
 SpriteCB_Sparkle_Init: @ 0x0802288C
@@ -4409,7 +4409,7 @@ Cmd_AskPickBerry: @ 0x08022C10
 	b _08022C5C
 _08022C26:
 	adds r0, r4, #0
-	bl sub_08024340
+	bl ResetBerryCrushGame
 	movs r0, #1
 	str r0, [sp]
 	adds r0, r5, #0
@@ -7421,8 +7421,8 @@ Cmd_Quit: @ 0x08024330
 	.align 2, 0
 	thumb_func_end Cmd_Quit
 
-	thumb_func_start sub_08024340
-sub_08024340: @ 0x08024340
+	thumb_func_start ResetBerryCrushGame
+ResetBerryCrushGame: @ 0x08024340
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -7494,7 +7494,7 @@ _08024380:
 	bx r0
 	.align 2, 0
 _080243CC: .4byte 0x0000FFFF
-	thumb_func_end sub_08024340
+	thumb_func_end ResetBerryCrushGame
 
 	thumb_func_start SetPaletteFadeArgs
 SetPaletteFadeArgs: @ 0x080243D0
