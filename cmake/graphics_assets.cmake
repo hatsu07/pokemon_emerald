@@ -45,7 +45,7 @@ list(APPEND GRAPHICS_RELATIVE_OUTPUTS
     "build/graphics/battle_anims/unused/water_gfx.4bpp"
     "build/graphics/battle_anims/unused/water.tilemap.inc")
 
-# BEGIN SEMANTIC258 EXACT LZ77 CONFIG
+# BEGIN SEMANTIC278 EXACT LZ77 CONFIG
 set(LZ77_SEMANTIC_EXACT_MANIFEST
     "${CMAKE_SOURCE_DIR}/assets/lz77_semantic_exact/png8_build6_manifest.json")
 set(LZ77_SEMANTIC_EXACT_OUTPUTS
@@ -307,6 +307,26 @@ set(LZ77_SEMANTIC_EXACT_OUTPUTS
     "build/graphics/pokeblock/device_rom_exact.4bpp.lz"
     "build/graphics/pokenav/match_call/options_cursor_rom_exact.4bpp.lz"
     "build/graphics/dodrio_berry_picking/berries_unused_copy_rom_exact.4bpp.lz"
+    "build/graphics/battle_environment/tall_grass/tilemap_rom_exact.tilemap.lz"
+    "build/graphics/battle_environment/tall_grass/anim_tilemap_rom_exact.tilemap.lz"
+    "build/graphics/battle_environment/tall_grass/palette_rom_exact.gbapal.lz"
+    "build/graphics/battle_environment/long_grass/tilemap_rom_exact.tilemap.lz"
+    "build/graphics/battle_environment/long_grass/anim_tilemap_rom_exact.tilemap.lz"
+    "build/graphics/battle_environment/long_grass/palette_rom_exact.gbapal.lz"
+    "build/graphics/battle_environment/sand/tilemap_rom_exact.tilemap.lz"
+    "build/graphics/battle_environment/sand/anim_tilemap_rom_exact.tilemap.lz"
+    "build/graphics/battle_environment/sand/palette_rom_exact.gbapal.lz"
+    "build/graphics/battle_environment/underwater/tilemap_rom_exact.tilemap.lz"
+    "build/graphics/battle_environment/water/anim_tilemap_rom_exact.tilemap.lz"
+    "build/graphics/battle_environment/water/palette_rom_exact.gbapal.lz"
+    "build/graphics/battle_environment/pond_water/tilemap_rom_exact.tilemap.lz"
+    "build/graphics/battle_environment/pond_water/anim_tilemap_rom_exact.tilemap.lz"
+    "build/graphics/battle_environment/pond_water/palette_rom_exact.gbapal.lz"
+    "build/graphics/battle_environment/rock/tilemap_rom_exact.tilemap.lz"
+    "build/graphics/battle_environment/rock/anim_tilemap_rom_exact.tilemap.lz"
+    "build/graphics/battle_environment/rock/palette_rom_exact.gbapal.lz"
+    "build/graphics/battle_environment/building/palette_rom_exact.gbapal.lz"
+    "build/graphics/battle_environment/plain/palette_rom_exact.gbapal.lz"
 )
 set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/berry_crush/crusher_base.png"
@@ -553,6 +573,26 @@ set(LZ77_SEMANTIC_PNG_SOURCES
     "${CMAKE_SOURCE_DIR}/graphics/interface/swap_line.png"
     "${CMAKE_SOURCE_DIR}/graphics/pokeblock/device.png"
     "${CMAKE_SOURCE_DIR}/graphics/pokenav/match_call/options_cursor.png"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/tall_grass/tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/tall_grass/anim_tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/tall_grass/palette.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/long_grass/tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/long_grass/anim_tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/long_grass/palette.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/sand/tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/sand/anim_tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/sand/palette.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/underwater/tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/water/anim_tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/water/palette.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/pond_water/tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/pond_water/anim_tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/pond_water/palette.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/rock/tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/rock/anim_tilemap.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/rock/palette.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/building/palette.u16"
+    "${CMAKE_SOURCE_DIR}/graphics/battle_environment/plain/palette.u16"
 )
 set(LZ77_SEMANTIC_BUILD_INPUTS
     "build/graphics/dodrio_berry_picking/bg.4bpp.lz"

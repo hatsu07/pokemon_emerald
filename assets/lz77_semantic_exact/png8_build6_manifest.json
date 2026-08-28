@@ -1765,6 +1765,126 @@
       "width": 16,
       "height": 144,
       "semantic_role": "sprite_gfx_unused_copy"
+    },
+    "build/graphics/battle_environment/tall_grass/tilemap_rom_exact.tilemap.lz": {
+      "key": "08D783F4",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/tall_grass/tilemap.u16",
+      "semantic_role": "tilemap"
+    },
+    "build/graphics/battle_environment/tall_grass/anim_tilemap_rom_exact.tilemap.lz": {
+      "key": "08D7E8AC",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/tall_grass/anim_tilemap.u16",
+      "semantic_role": "tilemap"
+    },
+    "build/graphics/battle_environment/tall_grass/palette_rom_exact.gbapal.lz": {
+      "key": "08D783BC",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/tall_grass/palette.u16",
+      "semantic_role": "palette"
+    },
+    "build/graphics/battle_environment/long_grass/tilemap_rom_exact.tilemap.lz": {
+      "key": "08D78D5C",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/long_grass/tilemap.u16",
+      "semantic_role": "tilemap"
+    },
+    "build/graphics/battle_environment/long_grass/anim_tilemap_rom_exact.tilemap.lz": {
+      "key": "08D7F178",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/long_grass/anim_tilemap.u16",
+      "semantic_role": "tilemap"
+    },
+    "build/graphics/battle_environment/long_grass/palette_rom_exact.gbapal.lz": {
+      "key": "08D78D1C",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/long_grass/palette.u16",
+      "semantic_role": "palette"
+    },
+    "build/graphics/battle_environment/sand/tilemap_rom_exact.tilemap.lz": {
+      "key": "08D7964C",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/sand/tilemap.u16",
+      "semantic_role": "tilemap"
+    },
+    "build/graphics/battle_environment/sand/anim_tilemap_rom_exact.tilemap.lz": {
+      "key": "08D7F8F4",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/sand/anim_tilemap.u16",
+      "semantic_role": "tilemap"
+    },
+    "build/graphics/battle_environment/sand/palette_rom_exact.gbapal.lz": {
+      "key": "08D79604",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/sand/palette.u16",
+      "semantic_role": "palette"
+    },
+    "build/graphics/battle_environment/underwater/tilemap_rom_exact.tilemap.lz": {
+      "key": "08D79EFC",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/underwater/tilemap.u16",
+      "semantic_role": "tilemap"
+    },
+    "build/graphics/battle_environment/water/anim_tilemap_rom_exact.tilemap.lz": {
+      "key": "08D80704",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/water/anim_tilemap.u16",
+      "semantic_role": "tilemap"
+    },
+    "build/graphics/battle_environment/water/palette_rom_exact.gbapal.lz": {
+      "key": "08D7A780",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/water/palette.u16",
+      "semantic_role": "palette"
+    },
+    "build/graphics/battle_environment/pond_water/tilemap_rom_exact.tilemap.lz": {
+      "key": "08D7B05C",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/pond_water/tilemap.u16",
+      "semantic_role": "tilemap"
+    },
+    "build/graphics/battle_environment/pond_water/anim_tilemap_rom_exact.tilemap.lz": {
+      "key": "08D80DF4",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/pond_water/anim_tilemap.u16",
+      "semantic_role": "tilemap"
+    },
+    "build/graphics/battle_environment/pond_water/palette_rom_exact.gbapal.lz": {
+      "key": "08D7B01C",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/pond_water/palette.u16",
+      "semantic_role": "palette"
+    },
+    "build/graphics/battle_environment/rock/tilemap_rom_exact.tilemap.lz": {
+      "key": "08D7B908",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/rock/tilemap.u16",
+      "semantic_role": "tilemap"
+    },
+    "build/graphics/battle_environment/rock/anim_tilemap_rom_exact.tilemap.lz": {
+      "key": "08D81520",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/rock/anim_tilemap.u16",
+      "semantic_role": "tilemap"
+    },
+    "build/graphics/battle_environment/rock/palette_rom_exact.gbapal.lz": {
+      "key": "08D7B8CC",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/rock/palette.u16",
+      "semantic_role": "palette"
+    },
+    "build/graphics/battle_environment/building/palette_rom_exact.gbapal.lz": {
+      "key": "08D7DF58",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/building/palette.u16",
+      "semantic_role": "palette"
+    },
+    "build/graphics/battle_environment/plain/palette_rom_exact.gbapal.lz": {
+      "key": "08D7C4A8",
+      "source_kind": "u16_le_text",
+      "source": "graphics/battle_environment/plain/palette.u16",
+      "semantic_role": "palette"
     }
   }
 }

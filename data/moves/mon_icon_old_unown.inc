@@ -139,37 +139,37 @@ gVsLettersGfx:
 gBattleEnvironmentTiles_TallGrass: @ 0x08D77E0C
 	.incbin "build/graphics/battle_environment/tall_grass/tiles_rom_exact.4bpp.lz"
 	.byte 0x00
-	.globl gLz77Asset_08D783BC
-gLz77Asset_08D783BC: @ 0x08D783BC
-	.incbin "build/assets/lz77_raw/08D783BC.bin.lz"
+	.globl gBattleEnvironmentPalette_TallGrass
+gBattleEnvironmentPalette_TallGrass: @ 0x08D783BC
+	.incbin "build/graphics/battle_environment/tall_grass/palette_rom_exact.gbapal.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_08D783F4
-gLz77Asset_08D783F4: @ 0x08D783F4
-	.incbin "build/assets/lz77_raw/08D783F4.bin.lz"
+	.globl gBattleEnvironmentTilemap_TallGrass
+gBattleEnvironmentTilemap_TallGrass: @ 0x08D783F4
+	.incbin "build/graphics/battle_environment/tall_grass/tilemap_rom_exact.tilemap.lz"
 	.byte 0x00
 	.globl gBattleEnvironmentTiles_LongGrass
 gBattleEnvironmentTiles_LongGrass: @ 0x08D786A4
 	.incbin "build/graphics/battle_environment/long_grass/tiles_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_08D78D1C
-gLz77Asset_08D78D1C: @ 0x08D78D1C
-	.incbin "build/assets/lz77_raw/08D78D1C.bin.lz"
+	.globl gBattleEnvironmentPalette_LongGrass
+gBattleEnvironmentPalette_LongGrass: @ 0x08D78D1C
+	.incbin "build/graphics/battle_environment/long_grass/palette_rom_exact.gbapal.lz"
 	.byte 0x00
-	.globl gLz77Asset_08D78D5C
-gLz77Asset_08D78D5C: @ 0x08D78D5C
-	.incbin "build/assets/lz77_raw/08D78D5C.bin.lz"
+	.globl gBattleEnvironmentTilemap_LongGrass
+gBattleEnvironmentTilemap_LongGrass: @ 0x08D78D5C
+	.incbin "build/graphics/battle_environment/long_grass/tilemap_rom_exact.tilemap.lz"
 	.byte 0x00
 	.globl gBattleEnvironmentTiles_Sand
 gBattleEnvironmentTiles_Sand: @ 0x08D7900C
 	.incbin "build/graphics/battle_environment/sand/tiles_rom_exact.4bpp.lz"
 	.byte 0x00
-	.globl gLz77Asset_08D79604
-gLz77Asset_08D79604: @ 0x08D79604
-	.incbin "build/assets/lz77_raw/08D79604.bin.lz"
+	.globl gBattleEnvironmentPalette_Sand
+gBattleEnvironmentPalette_Sand: @ 0x08D79604
+	.incbin "build/graphics/battle_environment/sand/palette_rom_exact.gbapal.lz"
 	.byte 0x00
-	.globl gLz77Asset_08D7964C
-gLz77Asset_08D7964C: @ 0x08D7964C
-	.incbin "build/assets/lz77_raw/08D7964C.bin.lz"
+	.globl gBattleEnvironmentTilemap_Sand
+gBattleEnvironmentTilemap_Sand: @ 0x08D7964C
+	.incbin "build/graphics/battle_environment/sand/tilemap_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00
 	.globl gBattleEnvironmentTiles_Underwater
 gBattleEnvironmentTiles_Underwater: @ 0x08D798FC
@@ -179,9 +179,9 @@ gBattleEnvironmentTiles_Underwater: @ 0x08D798FC
 gBattleEnvironmentPalette_Underwater: @ 0x08D79EB4
 	.incbin "build/graphics/battle_environment/underwater/palette_rom_exact.gbapal.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_08D79EFC
-gLz77Asset_08D79EFC: @ 0x08D79EFC
-	.incbin "build/assets/lz77_raw/08D79EFC.bin.lz"
+	.globl gBattleEnvironmentTilemap_Underwater
+gBattleEnvironmentTilemap_Underwater: @ 0x08D79EFC
+	.incbin "build/graphics/battle_environment/underwater/tilemap_rom_exact.tilemap.lz"
 	.byte 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08D7A1AC: battle_bg.s: DrawMainBattleBackground
 .globl gBattleEnvironmentTiles_Water
@@ -192,7 +192,7 @@ gBattleEnvironmentTiles_Water:
 	@ ANALYSIS: 2 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/battle_environment/water/tiles_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_08D7A780
-gLz77Asset_08D7A780: @ 0x08D7A780
-	.incbin "build/assets/lz77_raw/08D7A780.bin.lz"
+	.globl gBattleEnvironmentPalette_Water
+gBattleEnvironmentPalette_Water: @ 0x08D7A780
+	.incbin "build/graphics/battle_environment/water/palette_rom_exact.gbapal.lz"
 	.byte 0x00, 0x00

@@ -1425,23 +1425,23 @@ gBattleEnvironmentTilemap_Water:
 gBattleEnvironmentTiles_PondWater: @ 0x08D7AA74
 	.incbin "build/graphics/battle_environment/pond_water/tiles_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_08D7B01C
-gLz77Asset_08D7B01C: @ 0x08D7B01C
-	.incbin "build/assets/lz77_raw/08D7B01C.bin.lz"
-	.globl gLz77Asset_08D7B05C
-gLz77Asset_08D7B05C: @ 0x08D7B05C
-	.incbin "build/assets/lz77_raw/08D7B05C.bin.lz"
+	.globl gBattleEnvironmentPalette_PondWater
+gBattleEnvironmentPalette_PondWater: @ 0x08D7B01C
+	.incbin "build/graphics/battle_environment/pond_water/palette_rom_exact.gbapal.lz"
+	.globl gBattleEnvironmentTilemap_PondWater
+gBattleEnvironmentTilemap_PondWater: @ 0x08D7B05C
+	.incbin "build/graphics/battle_environment/pond_water/tilemap_rom_exact.tilemap.lz"
 	.byte 0x00
 	.globl gBattleEnvironmentTiles_Rock
 gBattleEnvironmentTiles_Rock: @ 0x08D7B30C
 	.incbin "build/graphics/battle_environment/rock/tiles_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_08D7B8CC
-gLz77Asset_08D7B8CC: @ 0x08D7B8CC
-	.incbin "build/assets/lz77_raw/08D7B8CC.bin.lz"
-	.globl gLz77Asset_08D7B908
-gLz77Asset_08D7B908: @ 0x08D7B908
-	.incbin "build/assets/lz77_raw/08D7B908.bin.lz"
+	.globl gBattleEnvironmentPalette_Rock
+gBattleEnvironmentPalette_Rock: @ 0x08D7B8CC
+	.incbin "build/graphics/battle_environment/rock/palette_rom_exact.gbapal.lz"
+	.globl gBattleEnvironmentTilemap_Rock
+gBattleEnvironmentTilemap_Rock: @ 0x08D7B908
+	.incbin "build/graphics/battle_environment/rock/tilemap_rom_exact.tilemap.lz"
 	.byte 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08D7BBB8: battle_bg.s: DrawMainBattleBackground, LoadChosenBattleElement
 .globl gBattleEnvironmentTiles_Cave
@@ -1465,9 +1465,9 @@ gBattleEnvironmentTilemap_Cave:
 	@ ANALYSIS: 2 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/battle_environment/cave/map_rom_exact.tilemap.lz"
 	.byte 0x00
-	.globl gLz77Asset_08D7C4A8
-gLz77Asset_08D7C4A8: @ 0x08D7C4A8
-	.incbin "build/assets/lz77_raw/08D7C4A8.bin.lz"
+	.globl gBattleEnvironmentPalette_Plain
+gBattleEnvironmentPalette_Plain: @ 0x08D7C4A8
+	.incbin "build/graphics/battle_environment/plain/palette_rom_exact.gbapal.lz"
 	@ semantic mapping proven by pret/pokeemerald-jp @ 6806c3e507da87a883b437f048969a45b38250c8
 	@ semantic name/source reference: pret/pokeemerald @ 9a83a2bbe8e097e62c00f1dbd56849766775d7b6
 	.globl gBattleEnvironmentTiles_Building
@@ -1532,9 +1532,9 @@ sLz77Block_08D7DCA8:
 	@ ANALYSIS: 2 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/assets/lz77_raw/08D7DCA8.bin.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_08D7DF58
-gLz77Asset_08D7DF58: @ 0x08D7DF58
-	.incbin "build/assets/lz77_raw/08D7DF58.bin.lz"
+	.globl gBattleEnvironmentPalette_Building
+gBattleEnvironmentPalette_Building: @ 0x08D7DF58
+	.incbin "build/graphics/battle_environment/building/palette_rom_exact.gbapal.lz"
 	.byte 0x00, 0x00
 	@ semantic mapping proven by pret/pokeemerald-jp @ 6806c3e507da87a883b437f048969a45b38250c8
 	@ semantic name/source reference: pret/pokeemerald @ 9a83a2bbe8e097e62c00f1dbd56849766775d7b6
@@ -1648,24 +1648,24 @@ gBattleEnvironmentPalette_Rayquaza: @ 0x08D7E2D8
 gBattleEnvironmentAnimTiles_TallGrass: @ 0x08D7E324
 	.incbin "build/graphics/battle_environment/tall_grass/anim_tiles_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_08D7E8AC
-gLz77Asset_08D7E8AC: @ 0x08D7E8AC
-	.incbin "build/assets/lz77_raw/08D7E8AC.bin.lz"
+	.globl gBattleEnvironmentAnimTilemap_TallGrass
+gBattleEnvironmentAnimTilemap_TallGrass: @ 0x08D7E8AC
+	.incbin "build/graphics/battle_environment/tall_grass/anim_tilemap_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00, 0x00
 	.globl gBattleEnvironmentAnimTiles_LongGrass
 gBattleEnvironmentAnimTiles_LongGrass: @ 0x08D7EA68
 	.incbin "build/graphics/battle_environment/long_grass/anim_tiles_rom_exact.4bpp.lz"
-	.globl gLz77Asset_08D7F178
-gLz77Asset_08D7F178: @ 0x08D7F178
-	.incbin "build/assets/lz77_raw/08D7F178.bin.lz"
+	.globl gBattleEnvironmentAnimTilemap_LongGrass
+gBattleEnvironmentAnimTilemap_LongGrass: @ 0x08D7F178
+	.incbin "build/graphics/battle_environment/long_grass/anim_tilemap_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00
 	.globl gBattleEnvironmentAnimTiles_Sand
 gBattleEnvironmentAnimTiles_Sand: @ 0x08D7F3B0
 	.incbin "build/graphics/battle_environment/sand/anim_tiles_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_08D7F8F4
-gLz77Asset_08D7F8F4: @ 0x08D7F8F4
-	.incbin "build/assets/lz77_raw/08D7F8F4.bin.lz"
+	.globl gBattleEnvironmentAnimTilemap_Sand
+gBattleEnvironmentAnimTilemap_Sand: @ 0x08D7F8F4
+	.incbin "build/graphics/battle_environment/sand/anim_tilemap_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00
 	@ semantic mapping proven by pret/pokeemerald-jp @ 6806c3e507da87a883b437f048969a45b38250c8
 	@ semantic name/source reference: pret/pokeemerald @ 9a83a2bbe8e097e62c00f1dbd56849766775d7b6
@@ -1689,25 +1689,25 @@ gBattleEnvironmentAnimTilemap_Underwater:
 gBattleEnvironmentAnimTiles_Water: @ 0x08D800F8
 	.incbin "build/graphics/battle_environment/water/anim_tiles_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_08D80704
-gLz77Asset_08D80704: @ 0x08D80704
-	.incbin "build/assets/lz77_raw/08D80704.bin.lz"
+	.globl gBattleEnvironmentAnimTilemap_Water
+gBattleEnvironmentAnimTilemap_Water: @ 0x08D80704
+	.incbin "build/graphics/battle_environment/water/anim_tilemap_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00
 	.globl gBattleEnvironmentAnimTiles_PondWater
 gBattleEnvironmentAnimTiles_PondWater: @ 0x08D808A8
 	.incbin "build/graphics/battle_environment/pond_water/anim_tiles_rom_exact.4bpp.lz"
 	.byte 0x00
-	.globl gLz77Asset_08D80DF4
-gLz77Asset_08D80DF4: @ 0x08D80DF4
-	.incbin "build/assets/lz77_raw/08D80DF4.bin.lz"
+	.globl gBattleEnvironmentAnimTilemap_PondWater
+gBattleEnvironmentAnimTilemap_PondWater: @ 0x08D80DF4
+	.incbin "build/graphics/battle_environment/pond_water/anim_tilemap_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00
 	.globl gBattleEnvironmentAnimTiles_Rock
 gBattleEnvironmentAnimTiles_Rock: @ 0x08D80F40
 	.incbin "build/graphics/battle_environment/rock/anim_tiles_rom_exact.4bpp.lz"
 	.byte 0x00
-	.globl gLz77Asset_08D81520
-gLz77Asset_08D81520: @ 0x08D81520
-	.incbin "build/assets/lz77_raw/08D81520.bin.lz"
+	.globl gBattleEnvironmentAnimTilemap_Rock
+gBattleEnvironmentAnimTilemap_Rock: @ 0x08D81520
+	.incbin "build/graphics/battle_environment/rock/anim_tilemap_rom_exact.tilemap.lz"
 	.byte 0x00
 	@ semantic mapping proven by pret/pokeemerald-jp @ 6806c3e507da87a883b437f048969a45b38250c8
 	@ semantic name/source reference: pret/pokeemerald @ 9a83a2bbe8e097e62c00f1dbd56849766775d7b6
