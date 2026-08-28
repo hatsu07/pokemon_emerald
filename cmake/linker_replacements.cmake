@@ -508,3 +508,13 @@ replace_linker_text_placement(
     "${BATTLE_GFX_SFX_UTIL_SPRITE_SET_INVISIBLE_NEW_PLACEMENT}"
     "Batch416 SpriteCB_SetInvisible")
 # END MATCHING AGBCC BATTLE_GFX_SFX_UTIL SPRITE_SET_INVISIBLE BATCH416
+# BEGIN MATCHING AGBCC CONTEST GET_STAR_TILE_OFFSET BATCH425
+string(CONCAT CONTEST_GET_STAR_TILE_OFFSET_NEW_PLACEMENT
+    "${ASM_BUILD_DIR}/contest_before_get_star_tile_offset.o(.text);\\n"
+    "        ${C_BUILD_DIR}/contest_get_star_tile_offset.o(.text);\\n"
+    "        ${ASM_BUILD_DIR}/contest_after_get_star_tile_offset.o(.text);")
+replace_linker_text_placement(
+    contest
+    "${CONTEST_GET_STAR_TILE_OFFSET_NEW_PLACEMENT}"
+    "Batch425 GetStarTileOffset")
+# END MATCHING AGBCC CONTEST GET_STAR_TILE_OFFSET BATCH425
