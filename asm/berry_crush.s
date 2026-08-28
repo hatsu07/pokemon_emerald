@@ -3,14 +3,14 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_08020918
-sub_08020918: @ 0x08020918
+	thumb_func_start GetBerryCrushGame
+GetBerryCrushGame: @ 0x08020918
 	ldr r0, _08020920
 	ldr r0, [r0]
 	bx lr
 	.align 2, 0
 _08020920: .4byte 0x02022944
-	thumb_func_end sub_08020918
+	thumb_func_end GetBerryCrushGame
 
 	thumb_func_start QuitBerryCrush
 QuitBerryCrush: @ 0x08020924
@@ -583,7 +583,7 @@ _08020D6E:
 ShowGameDisplay: @ 0x08020D74
 	push {r4, r5, lr}
 	sub sp, #0xc
-	bl sub_08020918
+	bl GetBerryCrushGame
 	adds r5, r0, #0
 	cmp r5, #0
 	bne _08020D88
@@ -880,7 +880,7 @@ _08021030:
 HideGameDisplay: @ 0x08021038
 	push {r4, r5, lr}
 	sub sp, #8
-	bl sub_08020918
+	bl GetBerryCrushGame
 	adds r5, r0, #0
 	cmp r5, #0
 	bne _0802104C
@@ -4019,7 +4019,7 @@ RunOrScheduleCommand: @ 0x08022950
 	lsls r1, r1, #0x18
 	lsrs r4, r1, #0x18
 	mov r8, r4
-	bl sub_08020918
+	bl GetBerryCrushGame
 	adds r6, r0, #0
 	cmp r5, #0x19
 	bls _0802296E
@@ -4416,7 +4416,7 @@ _08022C26:
 	movs r1, #0
 	movs r2, #1
 	movs r3, #0
-	bl sub_08024410
+	bl SetPrintMessageArgs
 	movs r0, #7
 	strb r0, [r4, #0xe]
 	movs r0, #3
@@ -4488,7 +4488,7 @@ _08022CB8:
 	movs r1, #1
 	movs r2, #0
 	movs r3, #0
-	bl sub_08024410
+	bl SetPrintMessageArgs
 	movs r0, #9
 	strb r0, [r5, #0xe]
 	movs r0, #3
@@ -6218,7 +6218,7 @@ _080239F0:
 	movs r1, #7
 	movs r2, #1
 	movs r3, #0
-	bl sub_08024410
+	bl SetPrintMessageArgs
 	movs r0, #0x13
 	strb r0, [r5, #0xe]
 	movs r0, #3
@@ -6827,7 +6827,7 @@ _08023EA4:
 	movs r1, #2
 	movs r2, #3
 	movs r3, #0
-	bl sub_08024410
+	bl SetPrintMessageArgs
 	movs r0, #0x13
 	strb r0, [r5, #0xe]
 	movs r0, #3
@@ -6889,7 +6889,7 @@ _08023F3E:
 	movs r1, #8
 	movs r2, #0
 	movs r3, #0
-	bl sub_08024410
+	bl SetPrintMessageArgs
 	movs r4, #0
 	movs r0, #0x13
 	strb r0, [r5, #0xe]
@@ -6991,7 +6991,7 @@ _0802400E:
 	movs r1, #4
 	movs r2, #0
 	movs r3, #0
-	bl sub_08024410
+	bl SetPrintMessageArgs
 	movs r0, #0x14
 	strb r0, [r5, #0xe]
 	movs r0, #3
@@ -7042,7 +7042,7 @@ _0802406E:
 	movs r1, #8
 	movs r2, #0
 	movs r3, #0
-	bl sub_08024410
+	bl SetPrintMessageArgs
 	movs r0, #0x15
 	strb r0, [r5, #0xe]
 	movs r0, #3
@@ -7532,8 +7532,8 @@ SetPaletteFadeArgs: @ 0x080243D0
 	.align 2, 0
 	thumb_func_end SetPaletteFadeArgs
 
-	thumb_func_start sub_08024410
-sub_08024410: @ 0x08024410
+	thumb_func_start SetPrintMessageArgs
+SetPrintMessageArgs: @ 0x08024410
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r5, [sp, #0x10]
@@ -7552,5 +7552,5 @@ sub_08024410: @ 0x08024410
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08024410
+	thumb_func_end SetPrintMessageArgs
 
