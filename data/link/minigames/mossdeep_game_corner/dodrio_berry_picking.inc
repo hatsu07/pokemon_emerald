@@ -156,7 +156,7 @@ sDodrioBerryPickingLeaderFuncs: @ 0x082CB350
 	.4byte AskPlayAgain
 	.4byte EndLink
 	.4byte ExitGame
-	.4byte sub_08025520
+	.4byte ResetGame
 	.4byte WaitEndGame_Leader
 	.globl sDodrioBerryPickingMemberFuncs
 sDodrioBerryPickingMemberFuncs: @ 0x082CB380
@@ -171,14 +171,14 @@ sDodrioBerryPickingMemberFuncs: @ 0x082CB380
 	.4byte AskPlayAgain
 	.4byte EndLink
 	.4byte ExitGame
-	.4byte sub_08025520
+	.4byte ResetGame
 	.4byte WaitEndGame_Member
 	@ pret/pokeemerald-jp direct xref for 0x082CB3B0: dodrio_berry_picking.s: GetScore
 	.globl sDodrioBerryPickingBerryScoreMultipliers
 sDodrioBerryPickingBerryScoreMultipliers: @ 0x082CB3B0
 	@ canonical pret/pokeemerald: sBerryScoreMultipliers
 	.2byte 10, 30, 50, 50
-	@ pret/pokeemerald-jp direct xref for 0x082CB3B8: dodrio_berry_picking.s: sub_0802788C
+	@ pret/pokeemerald-jp direct xref for 0x082CB3B8: dodrio_berry_picking.s: Task_ShowDodrioBerryPickingRecords
 	.globl sDodrioBerryPickingRecordsWindowTemplate
 sDodrioBerryPickingRecordsWindowTemplate: @ 0x082CB3B8
 	@ canonical pret/pokeemerald: sWindowTemplates_Records
@@ -190,18 +190,18 @@ sDodrioBerryPickingRecordsTexts: @ 0x082CB3C0
 	.4byte gText_BerriesPicked
 	.4byte gText_BestScore
 	.4byte gText_BerriesInRowFivePlayers
-	@ pret/pokeemerald-jp direct xref for 0x082CB3CC: dodrio_berry_picking.s: sub_0802792C
+	@ pret/pokeemerald-jp direct xref for 0x082CB3CC: dodrio_berry_picking.s: PrintRecordsText
 	.globl sDodrioBerryPickingRecordNumMaxDigits
 sDodrioBerryPickingRecordNumMaxDigits: @ 0x082CB3CC
 	@ canonical pret/pokeemerald: sRecordNumMaxDigits
 	.byte 4, 7, 4
 	.balign 4, 0
-	@ pret/pokeemerald-jp direct xref for 0x082CB3D0: dodrio_berry_picking.s: sub_0802792C
+	@ pret/pokeemerald-jp direct xref for 0x082CB3D0: dodrio_berry_picking.s: PrintRecordsText
 	.globl sDodrioBerryPickingRecordTextYCoords
 sDodrioBerryPickingRecordTextYCoords: @ 0x082CB3D0
 	@ canonical pret/pokeemerald: sRecordTextYCoords
 	.byte 26, 0, 42, 0, 58, 0
-	@ pret/pokeemerald-jp direct xref for 0x082CB3D6: dodrio_berry_picking.s: sub_0802792C
+	@ pret/pokeemerald-jp direct xref for 0x082CB3D6: dodrio_berry_picking.s: PrintRecordsText
 	.globl sDodrioBerryPickingRecordNumYCoords
 sDodrioBerryPickingRecordNumYCoords: @ 0x082CB3D6
 	@ canonical pret/pokeemerald: sRecordNumYCoords

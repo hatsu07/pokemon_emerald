@@ -764,7 +764,7 @@ _08020F24:
 	adds r0, r5, #0
 	bl CreatePlayerNameWindows
 	adds r0, r5, #0
-	bl sub_08022360
+	bl DrawPlayerNameWindows
 	ldr r0, _08020F44
 	ldrb r1, [r0, #8]
 	movs r2, #0x80
@@ -1068,8 +1068,8 @@ _080211CC: .4byte 0x02021B38
 _080211D0: .4byte 0x02021B3A
 	thumb_func_end ResetCrusherPos
 
-	thumb_func_start sub_080211D4
-sub_080211D4: @ 0x080211D4
+	thumb_func_start CreateBerrySprites
+CreateBerrySprites: @ 0x080211D4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1242,7 +1242,7 @@ _08021328: .4byte gBerryCrushData_082C7BF8
 _0802132C: .4byte 0x020205AC
 _08021330: .4byte 0x0000FFF0
 _08021334: .4byte 0xFFFF8000
-	thumb_func_end sub_080211D4
+	thumb_func_end CreateBerrySprites
 
 	thumb_func_start SpriteCB_DropBerryIntoCrusher
 SpriteCB_DropBerryIntoCrusher: @ 0x08021338
@@ -1799,8 +1799,8 @@ PrintTextCentered: @ 0x080216F8
 _08021754: .4byte gBerryCrushData_082C5EF0
 	thumb_func_end PrintTextCentered
 
-	thumb_func_start sub_08021758
-sub_08021758: @ 0x08021758
+	thumb_func_start PrintResultsText
+PrintResultsText: @ 0x08021758
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2211,7 +2211,7 @@ _08021AAC: .4byte 0x02021C68
 _08021AB0: .4byte 0x085CC9D4
 _08021AB4: .4byte 0x02021C7C
 _08021AB8: .4byte gBerryCrushData_082C5EF0
-	thumb_func_end sub_08021758
+	thumb_func_end PrintResultsText
 
 	thumb_func_start PrintCrushingResults
 PrintCrushingResults: @ 0x08021ABC
@@ -2702,7 +2702,7 @@ _08021EBA:
 	adds r0, r4, #0
 	movs r1, #0
 	movs r2, #0xa0
-	bl sub_08021758
+	bl PrintResultsText
 	adds r1, r6, #0
 	adds r1, #0x80
 	movs r0, #5
@@ -2738,7 +2738,7 @@ _08021EF8:
 	adds r0, r4, #0
 	movs r1, #1
 	movs r2, #0xa0
-	bl sub_08021758
+	bl PrintResultsText
 	adds r1, r6, #0
 	adds r1, #0x80
 	movs r0, #5
@@ -2758,7 +2758,7 @@ _08021F44:
 	movs r1, #2
 	movs r2, #0xb0
 	movs r3, #0x12
-	bl sub_08021758
+	bl PrintResultsText
 	b _08021F88
 	.align 2, 0
 _08021F64: .4byte 0x085CCA40
@@ -2806,7 +2806,7 @@ CloseResultsWindow: @ 0x08021F9C
 	ldrb r0, [r5]
 	bl RemoveWindow
 	adds r0, r4, #0
-	bl sub_08022360
+	bl DrawPlayerNameWindows
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -3252,8 +3252,8 @@ _08022358: .4byte gBerryCrushData_082C5F0C
 _0802235C: .4byte 0x000001A7
 	thumb_func_end CreatePlayerNameWindows
 
-	thumb_func_start sub_08022360
-sub_08022360: @ 0x08022360
+	thumb_func_start DrawPlayerNameWindows
+DrawPlayerNameWindows: @ 0x08022360
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3355,7 +3355,7 @@ _0802241A:
 	.align 2, 0
 _0802242C: .4byte gBerryCrushData_082C5EF6
 _08022430: .4byte 0x000001A7
-	thumb_func_end sub_08022360
+	thumb_func_end DrawPlayerNameWindows
 
 	thumb_func_start CopyPlayerNameWindowGfxToBg
 CopyPlayerNameWindowGfxToBg: @ 0x08022434
@@ -4655,7 +4655,7 @@ _08022E14:
 	lsls r0, r0, #1
 	adds r1, r4, r0
 	adds r0, r4, #0
-	bl sub_080211D4
+	bl CreateBerrySprites
 	bl Rfu_SetLinkStandbyCallback
 	b _08022F14
 _08022E26:

@@ -799,7 +799,7 @@ _0802ACA6:
 	adds r1, r1, r0
 	str r5, [r1]
 _0802ACE2:
-	bl sub_0802BED0
+	bl UpdateGame
 	bl sub_0802ACFC
 	pop {r4, r5}
 	pop {r0}
@@ -870,8 +870,8 @@ _0802AD64: .4byte 0x020229B0
 _0802AD68: .4byte 0x000082FC
 	thumb_func_end SetFunc_Member
 
-	thumb_func_start sub_0802AD6C
-sub_0802AD6C: @ 0x0802AD6C
+	thumb_func_start RecvLinkData_Member
+RecvLinkData_Member: @ 0x0802AD6C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1011,12 +1011,12 @@ _0802AE78: .4byte 0x020229B0
 _0802AE7C: .4byte 0x000082F6
 _0802AE80: .4byte 0x00008308
 _0802AE84: .4byte 0x000082F4
-	thumb_func_end sub_0802AD6C
+	thumb_func_end RecvLinkData_Member
 
 	thumb_func_start Task_PokemonJump_Member
 Task_PokemonJump_Member: @ 0x0802AE88
 	push {r4, lr}
-	bl sub_0802AD6C
+	bl RecvLinkData_Member
 	ldr r4, _0802AEE4
 	ldr r2, [r4]
 	adds r0, r2, #0
@@ -1051,7 +1051,7 @@ Task_PokemonJump_Member: @ 0x0802AE88
 	movs r0, #3
 	bl SetLinkTimeInterval
 _0802AED4:
-	bl sub_0802BED0
+	bl UpdateGame
 	bl sub_0802AEF0
 	pop {r4}
 	pop {r0}
@@ -3219,8 +3219,8 @@ _0802BEC8: .4byte 0x020229B0
 _0802BECC: .4byte 0x00008398
 	thumb_func_end SetMonStateNormal
 
-	thumb_func_start sub_0802BED0
-sub_0802BED0: @ 0x0802BED0
+	thumb_func_start UpdateGame
+UpdateGame: @ 0x0802BED0
 	push {r4, r5, lr}
 	ldr r4, _0802BF2C
 	ldr r1, [r4]
@@ -3264,7 +3264,7 @@ _0802BF10:
 	.align 2, 0
 _0802BF2C: .4byte 0x020229B0
 _0802BF30: .4byte gPokemonJumpData_082CEEE0
-	thumb_func_end sub_0802BED0
+	thumb_func_end UpdateGame
 
 	thumb_func_start TryUpdateVineSwing
 TryUpdateVineSwing: @ 0x0802BF34
@@ -5732,8 +5732,8 @@ _0802D132:
 _0802D138: .4byte 0x020229B4
 	thumb_func_end ErasePlayerNames
 
-	thumb_func_start sub_0802D13C
-sub_0802D13C: @ 0x0802D13C
+	thumb_func_start Msg_WantToPlayAgain
+Msg_WantToPlayAgain: @ 0x0802D13C
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r5, _0802D154
@@ -5816,7 +5816,7 @@ _0802D1E0:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0802D13C
+	thumb_func_end Msg_WantToPlayAgain
 
 	thumb_func_start sub_0802D1E8
 sub_0802D1E8: @ 0x0802D1E8
@@ -5901,8 +5901,8 @@ _0802D282:
 	.align 2, 0
 	thumb_func_end sub_0802D1E8
 
-	thumb_func_start sub_0802D28C
-sub_0802D28C: @ 0x0802D28C
+	thumb_func_start EraseMessage
+EraseMessage: @ 0x0802D28C
 	push {r4, r5, lr}
 	ldr r5, _0802D2A0
 	ldr r0, [r5]
@@ -5938,7 +5938,7 @@ _0802D2D2:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0802D28C
+	thumb_func_end EraseMessage
 
 	thumb_func_start sub_0802D2D8
 sub_0802D2D8: @ 0x0802D2D8
@@ -7824,8 +7824,8 @@ ShowPokemonJumpRecords: @ 0x0802E0BC
 _0802E0D8: .4byte 0x0802E0DD
 	thumb_func_end ShowPokemonJumpRecords
 
-	thumb_func_start sub_0802E0DC
-sub_0802E0DC: @ 0x0802E0DC
+	thumb_func_start Task_ShowPokemonJumpRecords
+Task_ShowPokemonJumpRecords: @ 0x0802E0DC
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -7902,7 +7902,7 @@ _0802E176:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0802E0DC
+	thumb_func_end Task_ShowPokemonJumpRecords
 
 	thumb_func_start sub_0802E17C
 sub_0802E17C: @ 0x0802E17C

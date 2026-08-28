@@ -51,21 +51,21 @@ gBerryCrushData_082C5EE4: @ 0x082C5EE4
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x14D1, 0x0000, 0x20C2, 0x0000, 0x30B3, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x082C5EF0: berry_crush.s: PrintTextCentered, sub_08021758, PrintCrushingResults, Task_ShowRankings
+	@ pret/pokeemerald-jp direct xref for 0x082C5EF0: berry_crush.s: PrintTextCentered, PrintResultsText, PrintCrushingResults, Task_ShowRankings
 	.globl gBerryCrushData_082C5EF0
 gBerryCrushData_082C5EF0: @ 0x082C5EF0
 	@ analyzed canonical ROM range 0x082C5EF0-0x082C5EF2
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x01, 0x02, 0x03
-	@ pret/pokeemerald-jp direct xref for 0x082C5EF3: berry_crush.s: sub_08022360
+	@ pret/pokeemerald-jp direct xref for 0x082C5EF3: berry_crush.s: DrawPlayerNameWindows
 	.globl gBerryCrushData_082C5EF3
 gBerryCrushData_082C5EF3: @ 0x082C5EF3
 	@ analyzed canonical ROM range 0x082C5EF3-0x082C5EF5
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x00, 0x01, 0x02
-	@ pret/pokeemerald-jp direct xref for 0x082C5EF6: berry_crush.s: sub_08022360
+	@ pret/pokeemerald-jp direct xref for 0x082C5EF6: berry_crush.s: DrawPlayerNameWindows
 	.globl gBerryCrushData_082C5EF6
 gBerryCrushData_082C5EF6: @ 0x082C5EF6
 	@ analyzed canonical ROM range 0x082C5EF6-0x082C5EF8
@@ -111,7 +111,7 @@ gBerryCrushData_082C5F5C: @ 0x082C5F5C
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0806, 0x0B09, 0x0E0C, 0x100F
-	@ pret/pokeemerald-jp direct xref for 0x082C5F64: berry_crush.s: FramesToMinSec, sub_08021758, PrintCrushingResults, Task_ShowRankings
+	@ pret/pokeemerald-jp direct xref for 0x082C5F64: berry_crush.s: FramesToMinSec, PrintResultsText, PrintCrushingResults, Task_ShowRankings
 	.globl sBerryCrushPressingSpeedConversionTable
 sBerryCrushPressingSpeedConversionTable: @ 0x082C5F64
 	@ canonical pret/pokeemerald sPressingSpeedConversionTable[8]
@@ -236,7 +236,7 @@ sBerryCrushSparkleCoordsYField: @ 0x082C7A5F
 	@ interior field base: canonical sSparkleCoords[0][1], then interleaved x/y pairs
 	.byte 0x00, 0xF0, 0xFC, 0x10, 0xFC, 0xF8, 0xFE, 0x08, 0xFE, 0xE8, 0xF8, 0x18, 0xF8, 0xE0, 0xF4, 0x20
 	.byte 0xF4, 0xD8, 0xF0, 0x28, 0xF0
-	@ pret/pokeemerald-jp direct xref for 0x082C7A74: berry_crush.s: sub_080211D4, BerryCrushFreeBerrySpriteGfx
+	@ pret/pokeemerald-jp direct xref for 0x082C7A74: berry_crush.s: CreateBerrySprites, BerryCrushFreeBerrySpriteGfx
 	.globl sBerryCrushPlayerBerrySpriteTags
 sBerryCrushPlayerBerrySpriteTags: @ 0x082C7A74
 	@ canonical pret/pokeemerald sPlayerBerrySpriteTags[5] plus alignment
@@ -297,7 +297,7 @@ gBerryCrushData_082C7BE0: @ 0x082C7BE0
 	@ analyzed canonical ROM range 0x082C7BE0-0x082C7BF7
 sSpriteTemplate_082C7BE0: @ 0x082C7BE0
 	rodata_sprite_template 0x0004, 0x0004, gOamData_AffineOff_ObjNormal_8x16, 0x082C7B88, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x082C7BF8: berry_crush.s: sub_080211D4
+	@ pret/pokeemerald-jp direct xref for 0x082C7BF8: berry_crush.s: CreateBerrySprites
 	.globl gBerryCrushData_082C7BF8
 gBerryCrushData_082C7BF8: @ 0x082C7BF8
 	@ analyzed canonical ROM range 0x082C7BF8-0x082C7C0F
@@ -310,7 +310,7 @@ sBerryCrushDigitObjTemplates: @ 0x082C7C10
 	.byte 0x09, 0x02, 0x08, 0x00, 0x9C, 0x00, 0x00, 0x00, 0x98, 0x7A, 0x2C, 0x08, 0xB8, 0x7A, 0x2C, 0x08
 	.byte 0x08, 0x02, 0x08, 0x00, 0xB4, 0x00, 0x00, 0x00, 0x98, 0x7A, 0x2C, 0x08, 0xB8, 0x7A, 0x2C, 0x08
 	.byte 0x08, 0x02, 0x08, 0x00, 0xCC, 0x00, 0x00, 0x00, 0x98, 0x7A, 0x2C, 0x08, 0xB8, 0x7A, 0x2C, 0x08
-	@ pret/pokeemerald-jp direct xref for 0x082C7C40: berry_crush.s: sub_08021758, OpenResultsWindow
+	@ pret/pokeemerald-jp direct xref for 0x082C7C40: berry_crush.s: PrintResultsText, OpenResultsWindow
 	.globl sBerryCrushResultsTexts
 sBerryCrushResultsTexts: @ 0x082C7C40
 	@ canonical pret/pokeemerald sResultsTexts[6]

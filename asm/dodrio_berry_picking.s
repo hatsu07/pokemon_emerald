@@ -501,7 +501,7 @@ _08024B10: .4byte 0x08025665
 	thumb_func_start sub_08024B14
 sub_08024B14: @ 0x08024B14
 	push {lr}
-	bl sub_08025ACC
+	bl RecvLinkData_Leader
 	ldr r1, _08024B40
 	ldr r0, _08024B44
 	ldr r0, [r0]
@@ -551,7 +551,7 @@ sub_08024B64: @ 0x08024B64
 	bne _08024B70
 	bl sub_080268E8
 _08024B70:
-	bl sub_08025CA0
+	bl SendLinkData_Member
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -1798,8 +1798,8 @@ _08025514:
 _0802551C: .4byte 0x0202294C
 	thumb_func_end ExitGame
 
-	thumb_func_start sub_08025520
-sub_08025520: @ 0x08025520
+	thumb_func_start ResetGame
+ResetGame: @ 0x08025520
 	push {r4, lr}
 	sub sp, #4
 	ldr r4, _0802553C
@@ -1941,7 +1941,7 @@ _08025654:
 	.align 2, 0
 _0802565C: .4byte 0x08025665
 _08025660: .4byte 0x030031C4
-	thumb_func_end sub_08025520
+	thumb_func_end ResetGame
 
 	thumb_func_start Task_NewGameIntro
 Task_NewGameIntro: @ 0x08025664
@@ -2007,8 +2007,8 @@ _080256CC:
 _080256D4: .4byte 0x08024B4D
 	thumb_func_end Task_NewGameIntro
 
-	thumb_func_start sub_080256D8
-sub_080256D8: @ 0x080256D8
+	thumb_func_start Task_CommunicateMonInfo
+Task_CommunicateMonInfo: @ 0x080256D8
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -2125,7 +2125,7 @@ _080257B0:
 _080257B8: .4byte 0x0202294C
 _080257BC: .4byte 0x0202207C
 _080257C0: .4byte 0x0000318C
-	thumb_func_end sub_080256D8
+	thumb_func_end Task_CommunicateMonInfo
 
 	thumb_func_start RecvLinkData_Gameplay
 RecvLinkData_Gameplay: @ 0x080257C4
@@ -2518,8 +2518,8 @@ _08025AC2:
 	.align 2, 0
 	thumb_func_end RecvLinkData_ReadyToEnd
 
-	thumb_func_start sub_08025ACC
-sub_08025ACC: @ 0x08025ACC
+	thumb_func_start RecvLinkData_Leader
+RecvLinkData_Leader: @ 0x08025ACC
 	push {r4, r5, lr}
 	ldr r5, _08025AE4
 	ldr r0, [r5]
@@ -2558,7 +2558,7 @@ _08025B12:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08025ACC
+	thumb_func_end RecvLinkData_Leader
 
 	thumb_func_start sub_08025B18
 sub_08025B18: @ 0x08025B18
@@ -2752,8 +2752,8 @@ _08025C98: .4byte 0x00003208
 _08025C9C: .4byte 0x00003244
 	thumb_func_end sub_08025BD4
 
-	thumb_func_start sub_08025CA0
-sub_08025CA0: @ 0x08025CA0
+	thumb_func_start SendLinkData_Member
+SendLinkData_Member: @ 0x08025CA0
 	push {r4, lr}
 	ldr r4, _08025CB8
 	ldr r1, [r4]
@@ -2810,7 +2810,7 @@ _08025D08:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08025CA0
+	thumb_func_end SendLinkData_Member
 
 	thumb_func_start HandleSound_Leader
 HandleSound_Leader: @ 0x08025D10
@@ -6547,8 +6547,8 @@ ShowDodrioBerryPickingRecords: @ 0x0802786C
 _08027888: .4byte 0x0802788D
 	thumb_func_end ShowDodrioBerryPickingRecords
 
-	thumb_func_start sub_0802788C
-sub_0802788C: @ 0x0802788C
+	thumb_func_start Task_ShowDodrioBerryPickingRecords
+Task_ShowDodrioBerryPickingRecords: @ 0x0802788C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -6580,7 +6580,7 @@ _080278BE:
 	strh r0, [r4, #2]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_0802792C
+	bl PrintRecordsText
 	ldrb r0, [r4, #2]
 	movs r1, #3
 	b _080278FA
@@ -6626,10 +6626,10 @@ _08027926:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0802788C
+	thumb_func_end Task_ShowDodrioBerryPickingRecords
 
-	thumb_func_start sub_0802792C
-sub_0802792C: @ 0x0802792C
+	thumb_func_start PrintRecordsText
+PrintRecordsText: @ 0x0802792C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6757,7 +6757,7 @@ _08027A3C: .4byte sDodrioBerryPickingRecordNumMaxDigits
 _08027A40: .4byte 0x082CB3C0
 _08027A44: .4byte sDodrioBerryPickingRecordTextYCoords
 _08027A48: .4byte sDodrioBerryPickingRecordNumYCoords
-	thumb_func_end sub_0802792C
+	thumb_func_end PrintRecordsText
 
 	thumb_func_start Debug_UpdateNumPlayers
 Debug_UpdateNumPlayers: @ 0x08027A4C

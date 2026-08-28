@@ -61,7 +61,7 @@ gPokemonJumpData_082CEED8: @ 0x082CEED8
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0000, 0x0001, 0x0001, 0x0002
-	@ pret/pokeemerald-jp direct xref for 0x082CEEE0: pokemon_jump.s: sub_0802BED0
+	@ pret/pokeemerald-jp direct xref for 0x082CEEE0: pokemon_jump.s: UpdateGame
 	.globl gPokemonJumpData_082CEEE0
 gPokemonJumpData_082CEEE0: @ 0x082CEEE0
 	@ analyzed canonical ROM range 0x082CEEE0-0x082CEEE7
@@ -350,11 +350,11 @@ gPokemonJumpData_082D1A00: @ 0x082D1A00
 	.4byte TYPE_POISON
 	.4byte ErasePlayerNames
 	.4byte GROWTH_FAST
-	.4byte sub_0802D13C
+	.4byte Msg_WantToPlayAgain
 	.4byte TYPE_ROCK
 	.4byte sub_0802D1E8
 	.4byte TYPE_BUG
-	.4byte sub_0802D28C
+	.4byte EraseMessage
 	.4byte TYPE_GHOST
 	.4byte sub_0802D2D8
 	.4byte ABILITY_STATIC
@@ -413,7 +413,7 @@ sPointerTable_082D1AEC:
 	.4byte gPokemonJumpData_082D1AC0 + 0x14 @ +0x4
 	.4byte gPokemonJumpData_082D1AC0 + 0x1A @ +0x8
 	.4byte gPokemonJumpData_082D1AC0 + 0x22 @ +0xC
-	@ pret/pokeemerald-jp direct xref for 0x082D1AFC: pokemon_jump.s: sub_0802E0DC
+	@ pret/pokeemerald-jp direct xref for 0x082D1AFC: pokemon_jump.s: Task_ShowPokemonJumpRecords
 	.globl gPokemonJumpData_082D1AFC
 gPokemonJumpData_082D1AFC: @ 0x082D1AFC
 	@ analyzed canonical ROM range 0x082D1AFC-0x082D1B03

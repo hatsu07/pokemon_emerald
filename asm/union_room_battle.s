@@ -149,8 +149,8 @@ _08019660:
 	.align 2, 0
 	thumb_func_end sub_0801960C
 
-	thumb_func_start sub_08019668
-sub_08019668: @ 0x08019668
+	thumb_func_start AnimateUnionRoomPlayerSpawn
+AnimateUnionRoomPlayerSpawn: @ 0x08019668
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -239,7 +239,7 @@ _08019718:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08019668
+	thumb_func_end AnimateUnionRoomPlayerSpawn
 
 	thumb_func_start sub_08019720
 sub_08019720: @ 0x08019720
@@ -364,7 +364,7 @@ _080197FE:
 	adds r0, r4, #2
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_08019668
+	bl AnimateUnionRoomPlayerSpawn
 	cmp r0, #1
 	bne _0801982E
 	b _0801982C
@@ -680,8 +680,8 @@ sub_08019A28: @ 0x08019A28
 	bx r1
 	thumb_func_end sub_08019A28
 
-	thumb_func_start sub_08019A40
-sub_08019A40: @ 0x08019A40
+	thumb_func_start SpawnGroupMember
+SpawnGroupMember: @ 0x08019A40
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -743,7 +743,7 @@ _08019A7E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08019A40
+	thumb_func_end SpawnGroupMember
 
 	thumb_func_start sub_08019AC8
 sub_08019AC8: @ 0x08019AC8
@@ -774,8 +774,8 @@ sub_08019AC8: @ 0x08019AC8
 	bx r0
 	thumb_func_end sub_08019AC8
 
-	thumb_func_start sub_08019B00
-sub_08019B00: @ 0x08019B00
+	thumb_func_start AssembleGroup
+AssembleGroup: @ 0x08019B00
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -838,7 +838,7 @@ sub_08019B00: @ 0x08019B00
 	adds r0, r7, #0
 	movs r1, #0
 	mov r3, r8
-	bl sub_08019A40
+	bl SpawnGroupMember
 _08019B8C:
 	movs r5, #1
 	mov r4, r8
@@ -886,7 +886,7 @@ _08019BA2:
 	adds r0, r7, #0
 	adds r1, r5, #0
 	mov r3, r8
-	bl sub_08019A40
+	bl SpawnGroupMember
 _08019BF0:
 	adds r4, #1
 	adds r5, #1
@@ -901,7 +901,7 @@ _08019BF8:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08019B00
+	thumb_func_end AssembleGroup
 
 	thumb_func_start sub_08019C08
 sub_08019C08: @ 0x08019C08
@@ -964,7 +964,7 @@ _08019C9C:
 	bl sub_0801976C
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08019B00
+	bl AssembleGroup
 	b _08019CB8
 _08019CAC:
 	ldr r0, _08019CC0
@@ -1070,8 +1070,8 @@ _08019D56:
 _08019D5C: .4byte 0x0202291C
 	thumb_func_end sub_08019D3C
 
-	thumb_func_start sub_08019D60
-sub_08019D60: @ 0x08019D60
+	thumb_func_start TryInteractWithUnionRoomMember
+TryInteractWithUnionRoomMember: @ 0x08019D60
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1203,7 +1203,7 @@ _08019E50:
 	.align 2, 0
 _08019E60: .4byte 0x082C2B90
 _08019E64: .4byte 0x082C2BB0
-	thumb_func_end sub_08019D60
+	thumb_func_end TryInteractWithUnionRoomMember
 
 	thumb_func_start sub_08019E68
 sub_08019E68: @ 0x08019E68
@@ -2303,8 +2303,8 @@ VBlankCB_UnionRoomBattle: @ 0x0801A714
 	.align 2, 0
 	thumb_func_end VBlankCB_UnionRoomBattle
 
-	thumb_func_start sub_0801A728
-sub_0801A728: @ 0x0801A728
+	thumb_func_start CB2_UnionRoomBattle
+CB2_UnionRoomBattle: @ 0x0801A728
 	push {r4, lr}
 	sub sp, #0xc
 	ldr r1, _0801A748
@@ -2662,7 +2662,7 @@ _0801AA96:
 _0801AAA0: .4byte 0x02022920
 _0801AAA4: .4byte 0x082C32E1
 _0801AAA8: .4byte 0x08085A31
-	thumb_func_end sub_0801A728
+	thumb_func_end CB2_UnionRoomBattle
 
 	thumb_func_start ClearMysteryGift
 ClearMysteryGift: @ 0x0801AAAC

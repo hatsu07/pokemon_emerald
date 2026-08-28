@@ -6113,7 +6113,7 @@ _08015522:
 	adds r3, r6, #0
 	adds r3, #0x21
 	adds r1, r7, #0
-	bl sub_08019D60
+	bl TryInteractWithUnionRoomMember
 	cmp r0, #0
 	beq _08015554
 	movs r0, #5

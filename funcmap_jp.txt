@@ -858,13 +858,13 @@ union_room_battle.s
 08019a28 union_room_battle.s sub_08019A28_jp
 08019a40 union_room_battle.s sub_08019A40_jp
 08019ac8 union_room_battle.s sub_08019AC8
-08019b00 union_room_battle.s sub_08019B00
+08019b00 union_room_battle.s AssembleGroup
 08019c08 union_room_battle.s sub_08019C08
 08019ccc union_room_battle.s sub_08019CCC
 08019cec union_room_battle.s sub_08019CEC
 08019d2c union_room_battle.s sub_08019D2C
 08019d3c union_room_battle.s sub_08019D3C
-08019d60 union_room_battle.s sub_08019D60
+08019d60 union_room_battle.s TryInteractWithUnionRoomMember
 08019e68 union_room_battle.s sub_08019E68
 08019e88 union_room_battle.s sub_08019E88
 08019eac union_room_battle.s sub_08019EAC
@@ -883,7 +883,7 @@ union_room_battle.s
 0801a63c union_room_battle.s sub_0801A63C
 0801a6b0 union_room_battle.s sub_0801A6B0
 0801a714 union_room_battle.s sub_0801A714
-0801a728 union_room_battle.s sub_0801A728
+0801a728 union_room_battle.s CB2_UnionRoomBattle
 0801aaac union_room_battle.s sub_0801AAAC
 mevent2.s
 0801aae0 mevent2.s GetSavedWonderNews

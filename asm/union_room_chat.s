@@ -3398,7 +3398,7 @@ _0801F592:
 	bl SlideKeyboardPageOut
 	cmp r0, #0
 	bne _0801F5DA
-	bl sub_0801FF88
+	bl PrintCurrentKeyboardPage
 	movs r0, #2
 	movs r1, #2
 	bl CopyWindowToVram
@@ -3416,7 +3416,7 @@ _0801F5BA:
 	bl sub_08020658
 	movs r0, #0
 	bl SetKeyboardCursorInvisibility
-	bl sub_08020898
+	bl UpdateRButtonLabel
 	movs r0, #0
 	b _0801F5DC
 _0801F5D4:
@@ -3560,7 +3560,7 @@ _0801F6CA:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801F6E2
-	bl sub_08020898
+	bl UpdateRButtonLabel
 	movs r0, #0
 	b _0801F6E4
 _0801F6DC:
@@ -3756,7 +3756,7 @@ Display_ReturnToKeyboard: @ 0x0801F83C
 	beq _0801F860
 	b _0801F86E
 _0801F84C:
-	bl sub_0801FF88
+	bl PrintCurrentKeyboardPage
 	movs r0, #2
 	movs r1, #2
 	bl CopyWindowToVram
@@ -4726,8 +4726,8 @@ sub_0801FF40: @ 0x0801FF40
 	bx r0
 	thumb_func_end sub_0801FF40
 
-	thumb_func_start sub_0801FF88
-sub_0801FF88: @ 0x0801FF88
+	thumb_func_start PrintCurrentKeyboardPage
+PrintCurrentKeyboardPage: @ 0x0801FF88
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	movs r0, #2
@@ -4820,7 +4820,7 @@ _0802003A:
 	bx r0
 	.align 2, 0
 _08020044: .4byte 0x0202293C
-	thumb_func_end sub_0801FF88
+	thumb_func_end PrintCurrentKeyboardPage
 
 	thumb_func_start SlideKeyboardPageOut
 SlideKeyboardPageOut: @ 0x08020048
@@ -5276,7 +5276,7 @@ DrawKeyboardWindow: @ 0x080203EC
 	push {lr}
 	movs r0, #2
 	bl PutWindowTilemap
-	bl sub_0801FF88
+	bl PrintCurrentKeyboardPage
 	movs r0, #2
 	movs r1, #3
 	bl CopyWindowToVram
@@ -5891,8 +5891,8 @@ _08020890: .4byte 0x020205AC
 _08020894: .4byte gUnionRoomChatData_082C5E5C
 	thumb_func_end CreateRButtonSprites
 
-	thumb_func_start sub_08020898
-sub_08020898: @ 0x08020898
+	thumb_func_start UpdateRButtonLabel
+UpdateRButtonLabel: @ 0x08020898
 	push {r4, lr}
 	bl GetCurrentKeyboardPage
 	lsls r0, r0, #0x18
@@ -5956,5 +5956,5 @@ _0802090E:
 	bx r0
 	.align 2, 0
 _08020914: .4byte 0x02022940
-	thumb_func_end sub_08020898
+	thumb_func_end UpdateRButtonLabel
 

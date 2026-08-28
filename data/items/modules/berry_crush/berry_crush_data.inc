@@ -1,6 +1,6 @@
 	.space 0x1, 0x00
 
-	@ asm/berry_crush.s:2144 sub_08021758
+	@ asm/berry_crush.s:2144 PrintResultsText
 	.globl gText_Rom_5CC9C8
 gText_Rom_5CC9C8: @ 0x085CC9C8
 	.string "1,{COLOR}{0x08}{SHADOW}{0x09}{0xF7}{0x00}{EOS}"
@@ -12,7 +12,7 @@ gText_Rom_5CC9C8: @ 0x085CC9C8
 	.endif
 	.space 0x1, 0x00
 
-	@ asm/berry_crush.s:2157 sub_08021758
+	@ asm/berry_crush.s:2157 PrintResultsText
 	.globl gText_Rom_5CC9D4
 gText_Rom_5CC9D4: @ 0x085CC9D4
 	.string "1,{0xF7}{0x00}{EOS}"
