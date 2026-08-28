@@ -38,6 +38,7 @@ SONG_TABLE_RE = re.compile(
     r"^\s*song\s+(?P<header>SongHeader_[A-Za-z0-9_.$]+),"
     r"\s*(?P<ms>[0-9]+),\s*(?P<me>[0-9]+)\s*@\s*song\s+(?P<num>[0-9]+)"
 )
+ADDRESSLESS_LABEL_RE = re.compile(r"^[A-Za-z_.$][A-Za-z0-9_.$]*:\s*$")
 
 WAIT_LENGTHS = (
     list(range(0, 25))
@@ -229,6 +230,23 @@ def top_level_label_block(lines: list[str], label: str) -> tuple[int, int]:
         start -= 1
 
     if label.startswith("SongHeader_"):
+        alias_start = start
+        found_addressless_alias = False
+        for i in range(start - 1, -1, -1):
+            stripped = lines[i].strip()
+            if (
+                stripped == ""
+                or stripped.startswith("@")
+                or stripped.startswith(".globl ")
+                or ADDRESSLESS_LABEL_RE.match(lines[i])
+            ):
+                alias_start = i
+                found_addressless_alias |= ADDRESSLESS_LABEL_RE.match(lines[i]) is not None
+                continue
+            break
+        if found_addressless_alias:
+            start = alias_start
+
         track_count: int | None = None
         track_ptr_count = 0
         end = label_index + 1

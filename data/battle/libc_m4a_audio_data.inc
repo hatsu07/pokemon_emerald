@@ -1,16 +1,3 @@
-	@ pret/pokeemerald-jp direct xref for 0x088BA568: libc.s: _sbrk
-	.globl gLibcData_088BA568
-gLibcData_088BA568:
-	@ analyzed canonical ROM range 0x088BA568-0x088CF3AF
-	@ pass3: M4A audio region; proven headers/tracks are labeled below
-
-	.globl SongHeader_MUS_END
-SongHeader_MUS_END: @ 0x088BA568
-	@ M4A song header: song 456 (MUS_END)
-	m4a_song_header 2, 0, 0, 0xB2, VoiceGroup_JP_0861CCC4
-	.4byte SongTrack_MUS_END_01
-	.4byte SongTrack_MUS_END_02
-
 	@ Generated from audio/songs/MUS_B_FRONTIER/song.json by tools/export_m4a_songs.sh.
 	.include "build/audio/songs/MUS_B_FRONTIER.inc"
 
