@@ -2,24 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start tilemap_move_something
-tilemap_move_something: @ 0x080894CC
-	ldrb r3, [r0, #2]
-	adds r3, r3, r1
-	strb r3, [r0, #2]
-	ldrb r1, [r0, #2]
-	movs r3, #0x1f
-	ands r1, r3
-	strb r1, [r0, #2]
-	ldrb r1, [r0, #3]
-	adds r1, r1, r2
-	strb r1, [r0, #3]
-	ldrb r1, [r0, #3]
-	ands r1, r3
-	strb r1, [r0, #3]
-	bx lr
-	thumb_func_end tilemap_move_something
-
 	thumb_func_start coords8_add
 coords8_add: @ 0x080894E8
 	ldrb r3, [r0]

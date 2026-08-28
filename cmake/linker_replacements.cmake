@@ -531,9 +531,13 @@ replace_linker_text_placement(
 # BEGIN MATCHING AGBCC FIELD_CAMERA RESET_CAMERA_OFFSET BATCH431
 string(CONCAT FIELD_CAMERA_RESET_CAMERA_OFFSET_NEW_PLACEMENT
     "${C_BUILD_DIR}/field_camera_reset_offset.o(.text);\\n"
-    "        ${ASM_BUILD_DIR}/field_camera_after_reset_offset.o(.text);")
+    "        ${C_BUILD_DIR}/field_camera_add_tile_offset.o(.text);\n        ${ASM_BUILD_DIR}/field_camera_after_add_tile_offset.o(.text);")
 replace_linker_text_placement(
     field_camera
     "${FIELD_CAMERA_RESET_CAMERA_OFFSET_NEW_PLACEMENT}"
     "Batch431 ResetCameraOffset")
 # END MATCHING AGBCC FIELD_CAMERA RESET_CAMERA_OFFSET BATCH431
+
+# BEGIN MATCHING AGBCC FIELD_CAMERA ADD_CAMERA_TILE_OFFSET BATCH432
+# Batch431 trailing ASM is refined into AddCameraTileOffset C + trailing ASM.
+# END MATCHING AGBCC FIELD_CAMERA ADD_CAMERA_TILE_OFFSET BATCH432
