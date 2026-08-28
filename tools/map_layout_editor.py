@@ -746,9 +746,8 @@ textarea {{
       <strong>Metatiles</strong>
       <button class="tab active" data-role="primary">Primary</button>
       <button class="tab" data-role="secondary">Secondary</button>
-      <input id="jump" placeholder="id hex, e.g. 1D4">
+      <input id="jump" placeholder="id, e.g. 228 or 0x0E4">
     </div>
-    <div id="chips"></div>
     <div class="toolbar">
       <strong>属性</strong>
       <span id="attrSelected"></span>
@@ -801,6 +800,7 @@ textarea {{
         </table>
       </div>
     </details>
+    <div id="chips"></div>
     <div class="toolbar">
       <strong>Map Export</strong>
       <button id="export">Refresh</button>
@@ -967,6 +967,16 @@ function parseHexInput(value, fallback) {{
   return Number.isFinite(parsed) ? parsed : fallback;
 }}
 
+function parseMetatileIdInput(value, fallback) {{
+  const text = value.trim();
+  if (!text) {{
+    return fallback;
+  }}
+  const radix = /^0x/i.test(text) || /[A-Fa-f]/.test(text) ? 16 : 10;
+  const parsed = Number.parseInt(text.replace(/^0x/i, ""), radix);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}}
+
 function spriteStyle(id, displaySize) {{
   const [sheet, localId] = chooseSheet(id);
   const col = localId % sheet.cols;
@@ -1106,10 +1116,11 @@ function refreshExport() {{
 
 function updateSelected() {{
   const behavior = behaviorForId(selectedId);
-  selectedEl.textContent = `selected 0x${{hex(selectedId, 3)}} attr=0x${{hex(attrForId(selectedId))}} behavior=0x${{hex(behavior, 2)}}`;
+  selectedEl.textContent = `selected ${{selectedId}} / 0x${{hex(selectedId, 3)}} attr=0x${{hex(attrForId(selectedId))}} behavior=0x${{hex(behavior, 2)}}`;
 }}
 
 function syncAttrPanel() {{
+  const [sheet, localId] = chooseSheet(selectedId);
   const attr = attrForId(selectedId);
   const behavior = attr & 0xFF;
   const unknownBits = (attr >> 8) & 0xF;
@@ -1132,7 +1143,9 @@ function syncAttrPanel() {{
   }}
   const flags = flagNamesForBehavior(behavior);
   attrMeaningEl.textContent =
-    `属性内訳: behavior=0x${{hex(behavior, 2)}} (${{behaviorNameText(behavior)}}), ` +
+    `選択中: metatile ID ${{selectedId}} (0x${{hex(selectedId, 3)}}, ${{sheet.role}}, local ${{localId}})。` +
+    `Metatile IDは絵と属性の番号で、意味はtileset依存。` +
+    `属性 raw=0x${{hex(attr)}}: behavior=0x${{hex(behavior, 2)}} (${{behaviorNameText(behavior)}}), ` +
     `flags=${{flags.length ? flags.join(", ") : "なし"}}, ` +
     `保持bit=0x${{hex(unknownBits, 1)}}, layer=${{layer}}`;
 }}
@@ -1225,8 +1238,7 @@ mapCanvasEl.addEventListener("mousemove", event => {{
 }});
 
 document.getElementById("jump").addEventListener("change", event => {{
-  const raw = event.target.value.trim().replace(/^0x/i, "");
-  const id = Number.parseInt(raw, 16);
+  const id = parseMetatileIdInput(event.target.value, selectedId);
   if (Number.isFinite(id)) {{
     selectedId = id & metatileMask;
     activeRole = selectedId >= secondaryBase ? "secondary" : "primary";
