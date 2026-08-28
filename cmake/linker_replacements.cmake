@@ -478,3 +478,13 @@ replace_linker_text_placement(
     "${FIELD_WEATHER_LOAD_DROUGHT_WEATHER_PALETTE_NEW_PLACEMENT}"
     "Batch411 LoadDroughtWeatherPalette")
 # END MATCHING AGBCC FIELD_WEATHER LOAD_DROUGHT_WEATHER_PALETTE BATCH411
+# BEGIN MATCHING AGBCC RECORD_MIXING STORE_PTR_IN_TASK_DATA BATCH413
+string(CONCAT RECORD_MIXING_STORE_PTR_IN_TASK_DATA_NEW_PLACEMENT
+    "${ASM_BUILD_DIR}/record_mixing_before_store_ptr_in_task_data.o(.text);\\n"
+    "        ${C_BUILD_DIR}/record_mixing_store_ptr_in_task_data.o(.text);\\n"
+    "        ${ASM_BUILD_DIR}/record_mixing_after_store_ptr_in_task_data.o(.text);")
+replace_linker_text_placement(
+    record_mixing
+    "${RECORD_MIXING_STORE_PTR_IN_TASK_DATA_NEW_PLACEMENT}"
+    "Batch413 StorePtrInTaskData")
+# END MATCHING AGBCC RECORD_MIXING STORE_PTR_IN_TASK_DATA BATCH413
