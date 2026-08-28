@@ -2,14 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start StopScript
-StopScript: @ 0x08098690
-	movs r1, #0
-	strb r1, [r0, #1]
-	str r1, [r0, #8]
-	bx lr
-	thumb_func_end StopScript
-
 	thumb_func_start RunScriptCommand
 RunScriptCommand: @ 0x08098698
 	push {r4, lr}

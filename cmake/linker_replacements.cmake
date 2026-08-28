@@ -492,7 +492,7 @@ replace_linker_text_placement(
 string(CONCAT SCRIPT_SETUP_NATIVE_SCRIPT_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/script_before_setup_native_script.o(.text);\\n"
     "        ${C_BUILD_DIR}/script_setup_native_script.o(.text);\\n"
-    "        ${ASM_BUILD_DIR}/script_after_setup_native_script.o(.text);")
+    "        ${C_BUILD_DIR}/script_stop_script.o(.text);\n        ${ASM_BUILD_DIR}/script_after_stop_script.o(.text);")
 replace_linker_text_placement(
     script
     "${SCRIPT_SETUP_NATIVE_SCRIPT_NEW_PLACEMENT}"
