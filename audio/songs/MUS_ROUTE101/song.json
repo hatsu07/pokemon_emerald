@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "id": "MUS_ROUTE101",
+  "mode": "exact",
+  "songNumber": 359,
+  "symbol": "SongHeader_MUS_ROUTE101",
+  "voiceGroup": "VoiceGroup_JP_085FF048",
+  "source": {
+    "kind": "m4a-macro",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
+    "songTable": "data/menus/modules/m4a/m4a_data.inc",
+    "headerAddress": "0x08874A20"
+  },
+  "songTable": {
+    "songNumber": 359,
+    "ms": 0,
+    "me": 0
+  },
+  "header": {
+    "trackCount": 8,
+    "blockCount": 0,
+    "priority": 0,
+    "reverb": 178,
+    "voiceGroup": "VoiceGroup_JP_085FF048"
+  },
+  "preview": {
+    "file": "preview.mid",
+    "format": "standard-midi",
+    "ticksPerQuarter": 24,
+    "loopCount": 1,
+    "authoritative": false,
+    "limitations": [
+      "preview.midは試聴用で、M4A固有の制御フローを完全には保持しない。",
+      "音量、パン、音色、ベンド、モジュレーションは近似である。",
+      "mode=exactでは、ROM一致用の正はM4Aマクロ側にある。"
+    ]
+  },
+  "tracks": [
+    {
+      "label": "SongTrack_MUS_ROUTE101_01",
+      "address": "0x08874168",
+      "sourceLines": [
+        33900,
+        34145
+      ],
+      "commandCount": 242,
+      "previewTicks": 3084,
+      "previewNoteEvents": 192,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_MUS_ROUTE101_02",
+      "address": "0x088742A1",
+      "sourceLines": [
+        34146,
+        34348
+      ],
+      "commandCount": 199,
+      "previewTicks": 3084,
+      "previewNoteEvents": 200,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_MUS_ROUTE101_03",
+      "address": "0x088743C6",
+      "sourceLines": [
+        34349,
+        34547
+      ],
+      "commandCount": 195,
+      "previewTicks": 3084,
+      "previewNoteEvents": 138,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_MUS_ROUTE101_04",
+      "address": "0x088744D7",
+      "sourceLines": [
+        34548,
+        34876
+      ],
+      "commandCount": 325,
+      "previewTicks": 3084,
+      "previewNoteEvents": 322,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_MUS_ROUTE101_05",
+      "address": "0x08874681",
+      "sourceLines": [
+        34877,
+        35116
+      ],
+      "commandCount": 236,
+      "previewTicks": 3084,
+      "previewNoteEvents": 140,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_MUS_ROUTE101_06",
+      "address": "0x088747D0",
+      "sourceLines": [
+        35117,
+        35226
+      ],
+      "commandCount": 106,
+      "previewTicks": 3084,
+      "previewNoteEvents": 72,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_MUS_ROUTE101_07",
+      "address": "0x08874869",
+      "sourceLines": [
+        35227,
+        35338
+      ],
+      "commandCount": 108,
+      "previewTicks": 3084,
+      "previewNoteEvents": 216,
+      "previewIgnored": {}
+    },
+    {
+      "label": "SongTrack_MUS_ROUTE101_08",
+      "address": "0x0887490E",
+      "sourceLines": [
+        35339,
+        35509
+      ],
+      "commandCount": 167,
+      "previewTicks": 3084,
+      "previewNoteEvents": 242,
+      "previewIgnored": {}
+    }
+  ]
+}
