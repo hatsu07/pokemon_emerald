@@ -89,36 +89,6 @@ button.active { border-color: var(--accent); color: var(--accent); font-weight: 
   color: var(--muted);
   font-size: 12px;
 }
-.reference {
-  margin: 10px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 8px 0;
-}
-.reference summary {
-  cursor: pointer;
-  font-weight: 700;
-}
-.reference table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 8px;
-  font-size: 12px;
-}
-.reference th,
-.reference td {
-  border: 1px solid var(--line);
-  padding: 4px 6px;
-  text-align: left;
-  vertical-align: top;
-}
-.reference th {
-  background: #f0f2f2;
-}
-.behavior-list {
-  max-height: 180px;
-  overflow: auto;
-}
 #map {
   display: block;
   overflow: auto;
@@ -261,39 +231,6 @@ textarea {
     </div>
     <div id="behaviorBadges"></div>
     <div id="attrMeaning" class="hint"></div>
-    <details class="reference">
-      <summary>値の意味</summary>
-      <table>
-        <thead><tr><th>マップ配置値 bit</th><th>mask</th><th>意味</th></tr></thead>
-        <tbody>
-          <tr><td>0-9</td><td>0x03FF</td><td>メタタイルID。0x000-0x1FF はPrimary、0x200-0x3FF はSecondary。</td></tr>
-          <tr><td>10-11</td><td>0x0C00</td><td>進入値。0は通行可、1-3は進入禁止扱い。</td></tr>
-          <tr><td>12-15</td><td>0xF000</td><td>Z coord。0は通常、1-14は高さ比較、15は高さ不一致を無視。</td></tr>
-        </tbody>
-      </table>
-      <table>
-        <thead><tr><th>属性値 bit</th><th>mask</th><th>意味</th></tr></thead>
-        <tbody>
-          <tr><td>0-7</td><td>0x00FF</td><td>behavior ID。波乗り、草むら、矢印床、ドアなどの判定に使う。</td></tr>
-          <tr><td>8-11</td><td>0x0F00</td><td>用途未確定の属性bit。編集時は保持する。</td></tr>
-          <tr><td>12-15</td><td>0xF000</td><td>layer type。重なり表示や高低差判定で参照される。</td></tr>
-        </tbody>
-      </table>
-      <table>
-        <thead><tr><th>behavior flag</th><th>意味</th></tr></thead>
-        <tbody>
-          <tr><td>encounter</td><td>野生遭遇判定が真になる。</td></tr>
-          <tr><td>surfable</td><td>波乗り可能な水/水中として扱われる。</td></tr>
-          <tr><td>unused</td><td>現コードでは直接用途未確認。既存表では通常移動系タイルに多い。</td></tr>
-        </tbody>
-      </table>
-      <div class="behavior-list">
-        <table>
-          <thead><tr><th>ID</th><th>flags</th><th>既知の判定/意味</th></tr></thead>
-          <tbody id="behaviorRows"></tbody>
-        </table>
-      </div>
-    </details>
     <div id="chips"></div>
     <div class="toolbar">
       <strong>Map Export</strong>
@@ -343,7 +280,6 @@ const behaviorIdEl = document.getElementById("behaviorId");
 const layerTypeEl = document.getElementById("layerType");
 const behaviorBadgesEl = document.getElementById("behaviorBadges");
 const attrMeaningEl = document.getElementById("attrMeaning");
-const behaviorRowsEl = document.getElementById("behaviorRows");
 const collisionPaintEl = document.getElementById("collisionPaint");
 const zPaintEl = document.getElementById("zPaint");
 const mapCanvasEl = document.getElementById("mapCanvas");
@@ -500,7 +436,40 @@ function drawCellOverlayText(text, dx, dy, yOffset) {
   mapCtx.font = "700 8px ui-monospace, SFMono-Regular, Consolas, monospace";
   mapCtx.textAlign = "center";
   mapCtx.textBaseline = "middle";
+  mapCtx.lineWidth = 2;
+  mapCtx.strokeStyle = "rgba(0, 0, 0, .55)";
+  mapCtx.strokeText(text, dx + mapDisplaySize / 2, dy + yOffset);
   mapCtx.fillText(text, dx + mapDisplaySize / 2, dy + yOffset);
+}
+
+function collisionOverlayColor(collision) {
+  return [
+    "rgba(21, 128, 61, .30)",
+    "rgba(185, 28, 28, .42)",
+    "rgba(217, 119, 6, .40)",
+    "rgba(126, 34, 206, .40)",
+  ][collision & 3];
+}
+
+function zOverlayColor(z) {
+  return [
+    "rgba(71, 85, 105, .24)",
+    "rgba(37, 99, 235, .32)",
+    "rgba(8, 145, 178, .32)",
+    "rgba(13, 148, 136, .32)",
+    "rgba(22, 163, 74, .32)",
+    "rgba(101, 163, 13, .34)",
+    "rgba(202, 138, 4, .34)",
+    "rgba(217, 119, 6, .34)",
+    "rgba(234, 88, 12, .34)",
+    "rgba(220, 38, 38, .34)",
+    "rgba(225, 29, 72, .34)",
+    "rgba(192, 38, 211, .34)",
+    "rgba(147, 51, 234, .34)",
+    "rgba(79, 70, 229, .34)",
+    "rgba(2, 132, 199, .34)",
+    "rgba(15, 23, 42, .42)",
+  ][z & 0xF];
 }
 
 function renderMap() {
@@ -535,13 +504,13 @@ function renderMap() {
       const collision = collisionOfCell(value);
       const z = zCoordOfCell(value);
       if (editMode === "collision") {
-        mapCtx.fillStyle = collision === 0 ? "rgba(21, 128, 61, .42)" : "rgba(185, 28, 28, .62)";
+        mapCtx.fillStyle = collisionOverlayColor(collision);
         mapCtx.fillRect(dx, dy, mapDisplaySize, mapDisplaySize);
-        drawCellOverlayText(`進${collision}`, dx, dy, mapDisplaySize / 2);
+        drawCellOverlayText(String(collision), dx, dy, mapDisplaySize / 2);
       } else {
-        mapCtx.fillStyle = "rgba(30, 64, 175, .56)";
+        mapCtx.fillStyle = zOverlayColor(z);
         mapCtx.fillRect(dx, dy, mapDisplaySize, mapDisplaySize);
-        drawCellOverlayText(`Z${z}`, dx, dy, mapDisplaySize / 2);
+        drawCellOverlayText(String(z), dx, dy, mapDisplaySize / 2);
       }
     }
     if (value !== original[index]) {
@@ -649,21 +618,6 @@ function syncAttrPanel() {
     `属性 raw=0x${hex(attr)}: behavior=0x${hex(behavior, 2)} (${behaviorNameText(behavior)}), ` +
     `flags=${flags.length ? flags.join(", ") : "なし"}, ` +
     `保持bit=0x${hex(unknownBits, 1)}, layer=${layer}`;
-}
-
-function renderBehaviorRows() {
-  behaviorRowsEl.textContent = "";
-  for (let behavior = 0; behavior <= 0xFF; behavior++) {
-    const row = document.createElement("tr");
-    const flagText = flagNamesForBehavior(behavior).join(", ") || "";
-    const nameText = behaviorNameText(behavior);
-    for (const text of [`0x${hex(behavior, 2)}`, flagText, nameText]) {
-      const cell = document.createElement("td");
-      cell.textContent = text;
-      row.appendChild(cell);
-    }
-    behaviorRowsEl.appendChild(row);
-  }
 }
 
 function applyAttrFromPanel() {
@@ -793,7 +747,6 @@ document.getElementById("export").addEventListener("click", refreshExport);
 
 updateSelected();
 syncAttrPanel();
-renderBehaviorRows();
 renderChips();
 refreshExport();
 loadSheetImages().then(renderMap);
