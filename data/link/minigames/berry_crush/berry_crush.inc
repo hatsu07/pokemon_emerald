@@ -349,7 +349,7 @@ sBerryCrushCommands: @ 0x082C7C58
 	.4byte Cmd_StopGame
 	.4byte Cmd_CloseLink
 	.4byte Cmd_Quit
-	@ pret/pokeemerald-jp direct xref for 0x082C7CC0: berry_crush.s: sub_08023444
+	@ pret/pokeemerald-jp direct xref for 0x082C7CC0: berry_crush.s: HandleBerryCrushPlayerInput
 	.globl sBerryCrushSparkleThresholds
 sBerryCrushSparkleThresholds: @ 0x082C7CC0
 	@ canonical pret/pokeemerald sSparkleThresholds[4][4]
@@ -357,7 +357,7 @@ sBerryCrushSparkleThresholds: @ 0x082C7CC0
 	.byte 3, 5, 8, 11
 	.byte 3, 7, 11, 15
 	.byte 4, 8, 12, 17
-	@ pret/pokeemerald-jp direct xref for 0x082C7CD0: berry_crush.s: sub_08023444
+	@ pret/pokeemerald-jp direct xref for 0x082C7CD0: berry_crush.s: HandleBerryCrushPlayerInput
 	.globl sBerryCrushBigSparkleThresholds
 sBerryCrushBigSparkleThresholds: @ 0x082C7CD0
 	@ canonical pret/pokeemerald sBigSparkleThresholds[4]

@@ -451,8 +451,8 @@ _08020C88: .4byte 0x03005AF0
 _08020C8C: .4byte 0x02022944
 	thumb_func_end SaveResults
 
-	thumb_func_start sub_08020C90
-sub_08020C90: @ 0x08020C90
+	thumb_func_start BerryCrushVBlankCB
+BerryCrushVBlankCB: @ 0x08020C90
 	push {lr}
 	bl TransferPlttBuffer
 	bl LoadOam
@@ -460,10 +460,10 @@ sub_08020C90: @ 0x08020C90
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08020C90
+	thumb_func_end BerryCrushVBlankCB
 
-	thumb_func_start sub_08020CA4
-sub_08020CA4: @ 0x08020CA4
+	thumb_func_start BerryCrushMainCB
+BerryCrushMainCB: @ 0x08020CA4
 	push {lr}
 	bl RunTasks
 	bl RunTextPrinters
@@ -472,7 +472,7 @@ sub_08020CA4: @ 0x08020CA4
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08020CA4
+	thumb_func_end BerryCrushMainCB
 
 	thumb_func_start MainTask
 MainTask: @ 0x08020CBC
@@ -5470,8 +5470,8 @@ _08023434:
 	.align 2, 0
 	thumb_func_end UpdateLeaderGameState
 
-	thumb_func_start sub_08023444
-sub_08023444: @ 0x08023444
+	thumb_func_start HandleBerryCrushPlayerInput
+HandleBerryCrushPlayerInput: @ 0x08023444
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5693,7 +5693,7 @@ _080235DC:
 	bx r0
 	.align 2, 0
 _080235E8: .4byte 0x00008C9F
-	thumb_func_end sub_08023444
+	thumb_func_end HandleBerryCrushPlayerInput
 
 	thumb_func_start RecvLinkData
 RecvLinkData: @ 0x080235EC
@@ -5851,7 +5851,7 @@ _0802370C:
 	adds r0, r4, #0
 	bl UpdateLeaderGameState
 	adds r0, r4, #0
-	bl sub_08023444
+	bl HandleBerryCrushPlayerInput
 	movs r0, #0
 _08023726:
 	pop {r4}
@@ -5925,7 +5925,7 @@ _080237AA:
 	b _080237BC
 _080237B4:
 	adds r0, r4, #0
-	bl sub_08023444
+	bl HandleBerryCrushPlayerInput
 	movs r0, #0
 _080237BC:
 	pop {r4}

@@ -1,5 +1,5 @@
 
-	@ asm/pokemon_jump.s:7967 sub_0802E17C (+1 aliases)
+	@ asm/pokemon_jump.s:7967 PrintPokemonJumpRecordsText (+1 aliases)
 	.globl gText_Rom_5CCE0F
 gText_Rom_5CCE0F: @ 0x085CCE0F
 	.string "さいこう　ジャンプかいすう{EOS}"
@@ -10,7 +10,7 @@ gText_Rom_5CCE0F: @ 0x085CCE0F
 	.space 0xe - (. - gText_Rom_5CCE0F)
 	.endif
 
-	@ asm/pokemon_jump.s:7967 sub_0802E17C (+2 aliases)
+	@ asm/pokemon_jump.s:7967 PrintPokemonJumpRecordsText (+2 aliases)
 	.globl gText_Rom_5CCE1D
 gText_Rom_5CCE1D: @ 0x085CCE1D
 	.string "さいこう　とくてん{EOS}"
@@ -21,7 +21,7 @@ gText_Rom_5CCE1D: @ 0x085CCE1D
 	.space 0xa - (. - gText_Rom_5CCE1D)
 	.endif
 
-	@ asm/pokemon_jump.s:7967 sub_0802E17C (+1 aliases)
+	@ asm/pokemon_jump.s:7967 PrintPokemonJumpRecordsText (+1 aliases)
 	.globl gText_Rom_5CCE27
 gText_Rom_5CCE27: @ 0x085CCE27
 	.string "れんぞく　EXCELLENT{EOS}"

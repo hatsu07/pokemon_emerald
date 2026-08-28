@@ -1124,7 +1124,7 @@ _0802AF54:
 	adds r0, #1
 	strh r0, [r1, #8]
 _0802AF62:
-	bl sub_0802B4D4
+	bl DoPokemonJumpIntro
 	cmp r0, #0
 	bne _0802AF88
 	ldr r0, _0802AF84
@@ -1176,7 +1176,7 @@ _0802AFA8:
 	adds r0, #1
 	strh r0, [r1, #8]
 _0802AFBE:
-	bl sub_0802B4D4
+	bl DoPokemonJumpIntro
 _0802AFC2:
 	pop {r4}
 	pop {r1}
@@ -1687,8 +1687,8 @@ _0802B350:
 	.align 2, 0
 	thumb_func_end ResetGame_Member
 
-	thumb_func_start sub_0802B358
-sub_0802B358: @ 0x0802B358
+	thumb_func_start ExitPokemonJump
+ExitPokemonJump: @ 0x0802B358
 	push {r4, lr}
 	ldr r4, _0802B370
 	ldr r1, [r4]
@@ -1731,7 +1731,7 @@ _0802B3A4:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0802B358
+	thumb_func_end ExitPokemonJump
 
 	thumb_func_start GivePrize_Leader
 GivePrize_Leader: @ 0x0802B3AC
@@ -1755,7 +1755,7 @@ _0802B3C4:
 	strh r0, [r1, #8]
 	b _0802B3F0
 _0802B3D4:
-	bl sub_0802B74C
+	bl TryGivePokemonJumpPrize
 	cmp r0, #0
 	bne _0802B3F0
 	ldr r0, [r4]
@@ -1781,7 +1781,7 @@ GivePrize_Member: @ 0x0802B3F8
 	push {lr}
 	movs r0, #0
 	bl SetLinkTimeInterval
-	bl sub_0802B74C
+	bl TryGivePokemonJumpPrize
 	cmp r0, #0
 	beq _0802B40C
 	movs r0, #1
@@ -1886,8 +1886,8 @@ _0802B4CE:
 	bx r1
 	thumb_func_end SavePokeJump
 
-	thumb_func_start sub_0802B4D4
-sub_0802B4D4: @ 0x0802B4D4
+	thumb_func_start DoPokemonJumpIntro
+DoPokemonJumpIntro: @ 0x0802B4D4
 	push {r4, r5, lr}
 	ldr r1, _0802B4EC
 	ldr r0, [r1]
@@ -1994,7 +1994,7 @@ _0802B5BA:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0802B4D4
+	thumb_func_end DoPokemonJumpIntro
 
 	thumb_func_start HandleSwingRound
 HandleSwingRound: @ 0x0802B5C0
@@ -2203,8 +2203,8 @@ _0802B746:
 	bx r1
 	thumb_func_end DoVineHitEffect
 
-	thumb_func_start sub_0802B74C
-sub_0802B74C: @ 0x0802B74C
+	thumb_func_start TryGivePokemonJumpPrize
+TryGivePokemonJumpPrize: @ 0x0802B74C
 	push {r4, lr}
 	ldr r1, _0802B768
 	ldr r0, [r1]
@@ -2347,7 +2347,7 @@ _0802B872:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0802B74C
+	thumb_func_end TryGivePokemonJumpPrize
 
 	thumb_func_start DoPlayAgainPrompt
 DoPlayAgainPrompt: @ 0x0802B878
@@ -2613,8 +2613,8 @@ _0802BA70:
 	.align 2, 0
 	thumb_func_end CloseMessageAndResetScore
 
-	thumb_func_start sub_0802BA78
-sub_0802BA78: @ 0x0802BA78
+	thumb_func_start Task_CommunicatePokemonJumpMonInfo
+Task_CommunicatePokemonJumpMonInfo: @ 0x0802BA78
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2725,7 +2725,7 @@ _0802BB3C:
 	.align 2, 0
 _0802BB4C: .4byte 0x000082A8
 _0802BB50: .4byte 0x020226A8
-	thumb_func_end sub_0802BA78
+	thumb_func_end Task_CommunicatePokemonJumpMonInfo
 
 	thumb_func_start SetTaskWithPokeJumpStruct
 SetTaskWithPokeJumpStruct: @ 0x0802BB54
@@ -5579,7 +5579,7 @@ _0802D016:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0802D03E
-	bl sub_0802DCCC
+	bl DrawPokemonJumpPlayerNameWindows
 _0802D024:
 	ldr r1, [r4]
 	ldrh r0, [r1, #4]
@@ -5637,7 +5637,7 @@ _0802D082:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0802D0AA
-	bl sub_0802DCCC
+	bl DrawPokemonJumpPlayerNameWindows
 _0802D090:
 	ldr r1, [r4]
 	ldrh r0, [r1, #4]
@@ -7247,8 +7247,8 @@ _0802DCC4:
 	.align 2, 0
 	thumb_func_end PrintPokeJumpPlayerNames
 
-	thumb_func_start sub_0802DCCC
-sub_0802DCCC: @ 0x0802DCCC
+	thumb_func_start DrawPokemonJumpPlayerNameWindows
+DrawPokemonJumpPlayerNameWindows: @ 0x0802DCCC
 	push {r4, r5, lr}
 	bl GetNumPokeJumpPlayers
 	lsls r0, r0, #0x10
@@ -7275,7 +7275,7 @@ _0802DCF2:
 	bx r0
 	.align 2, 0
 _0802DD00: .4byte 0x020229B4
-	thumb_func_end sub_0802DCCC
+	thumb_func_end DrawPokemonJumpPlayerNameWindows
 
 	thumb_func_start ShowBonus
 ShowBonus: @ 0x0802DD04
@@ -7856,7 +7856,7 @@ _0802E10E:
 	bl AddWindow
 	strh r0, [r4, #2]
 	ldrh r0, [r4, #2]
-	bl sub_0802E17C
+	bl PrintPokemonJumpRecordsText
 	ldrb r0, [r4, #2]
 	movs r1, #3
 	b _0802E14A
@@ -7904,8 +7904,8 @@ _0802E176:
 	bx r0
 	thumb_func_end Task_ShowPokemonJumpRecords
 
-	thumb_func_start sub_0802E17C
-sub_0802E17C: @ 0x0802E17C
+	thumb_func_start PrintPokemonJumpRecordsText
+PrintPokemonJumpRecordsText: @ 0x0802E17C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8025,7 +8025,7 @@ _0802E274: .4byte 0x0000021D
 _0802E278: .4byte 0x085CCDFE
 _0802E27C: .4byte 0x02021C40
 _0802E280: .4byte gPokemonJumpData_082D1B04
-	thumb_func_end sub_0802E17C
+	thumb_func_end PrintPokemonJumpRecordsText
 
 	thumb_func_start TruncateToFirstWordOnly
 TruncateToFirstWordOnly: @ 0x0802E284

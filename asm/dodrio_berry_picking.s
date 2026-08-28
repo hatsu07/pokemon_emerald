@@ -442,7 +442,7 @@ _08024A94: .4byte 0x0202294C
 _08024A98: .4byte 0x0000318C
 _08024A9C:
 	bl sub_08028760
-	bl sub_080287B4
+	bl CreateDodrioBerryPickingBerrySprites
 	bl sub_08028A70
 	bl CreateStatusBarSprites
 	b _08024AE8
@@ -1301,7 +1301,7 @@ _08025114: @ jump table
 	.4byte _08025184 @ case 3
 	.4byte _080251A4 @ case 4
 _08025128:
-	bl sub_0802725C
+	bl TryUpdateDodrioBerryPickingRecords
 	movs r0, #1
 	bl SetStatusBarInvisibility
 	bl ResetCloudPos
@@ -5674,8 +5674,8 @@ _08027254: .4byte 0x0202294C
 _08027258: .4byte 0x0000270F
 	thumb_func_end GetBerriesPicked
 
-	thumb_func_start sub_0802725C
-sub_0802725C: @ 0x0802725C
+	thumb_func_start TryUpdateDodrioBerryPickingRecords
+TryUpdateDodrioBerryPickingRecords: @ 0x0802725C
 	push {r4, r5, r6, lr}
 	ldr r5, _080272C4
 	ldr r0, [r5]
@@ -5733,7 +5733,7 @@ _080272C8: .4byte 0x0000270F
 _080272CC: .4byte 0x000F4236
 _080272D0: .4byte 0x03005AF0
 _080272D4: .4byte 0x00000212
-	thumb_func_end sub_0802725C
+	thumb_func_end TryUpdateDodrioBerryPickingRecords
 
 	thumb_func_start UpdatePickStateQueue
 UpdatePickStateQueue: @ 0x080272D8
@@ -8559,8 +8559,8 @@ _080287AC: .4byte sDodrioBerryPickingBerriesSpritePalette
 _080287B0: .4byte sBerries_Gfx
 	thumb_func_end sub_08028760
 
-	thumb_func_start sub_080287B4
-sub_080287B4: @ 0x080287B4
+	thumb_func_start CreateDodrioBerryPickingBerrySprites
+CreateDodrioBerryPickingBerrySprites: @ 0x080287B4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -8675,7 +8675,7 @@ _0802886C:
 	bx r0
 	.align 2, 0
 _080288A8: .4byte 0x020205AC
-	thumb_func_end sub_080287B4
+	thumb_func_end CreateDodrioBerryPickingBerrySprites
 
 	thumb_func_start FreeBerrySprites
 FreeBerrySprites: @ 0x080288AC

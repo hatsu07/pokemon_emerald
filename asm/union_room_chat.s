@@ -3413,7 +3413,7 @@ _0801F5BA:
 	bl SlideKeyboardPageIn
 	cmp r0, #0
 	bne _0801F5DA
-	bl sub_08020658
+	bl MoveUnionRoomChatKeyboardCursor
 	movs r0, #0
 	bl SetKeyboardCursorInvisibility
 	bl UpdateRButtonLabel
@@ -3435,7 +3435,7 @@ _0801F5DC:
 	thumb_func_start sub_0801F5E4
 sub_0801F5E4: @ 0x0801F5E4
 	push {lr}
-	bl sub_08020658
+	bl MoveUnionRoomChatKeyboardCursor
 	movs r0, #0
 	pop {r1}
 	bx r1
@@ -5585,8 +5585,8 @@ SetKeyboardCursorInvisibility: @ 0x08020638
 _08020654: .4byte 0x02022940
 	thumb_func_end SetKeyboardCursorInvisibility
 
-	thumb_func_start sub_08020658
-sub_08020658: @ 0x08020658
+	thumb_func_start MoveUnionRoomChatKeyboardCursor
+MoveUnionRoomChatKeyboardCursor: @ 0x08020658
 	push {r4, r5, lr}
 	sub sp, #4
 	bl GetCurrentKeyboardPage
@@ -5639,7 +5639,7 @@ _080206AE:
 	bx r0
 	.align 2, 0
 _080206C0: .4byte 0x02022940
-	thumb_func_end sub_08020658
+	thumb_func_end MoveUnionRoomChatKeyboardCursor
 
 	thumb_func_start SetRegisteredTextPalette
 SetRegisteredTextPalette: @ 0x080206C4

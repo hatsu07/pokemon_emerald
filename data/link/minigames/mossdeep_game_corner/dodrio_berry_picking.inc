@@ -507,17 +507,17 @@ sDodrioBerryPickingBerriesSpritePalette: @ 0x082CEBA0
 	.4byte sDodrioBerryPickingBgPalette + 0xA0
 	.2byte 3
 	.2byte 0
-	@ pret/pokeemerald-jp direct xref for 0x082CEBA8: dodrio_berry_picking.s: sub_080287B4
+	@ pret/pokeemerald-jp direct xref for 0x082CEBA8: dodrio_berry_picking.s: CreateDodrioBerryPickingBerrySprites
 	.globl sDodrioBerryPickingBerryIconXCoords
 sDodrioBerryPickingBerryIconXCoords: @ 0x082CEBA8
 	@ canonical role: canonical sBerryIconXCoords
 	.2byte 88, 128, 168, 208
-	@ pret/pokeemerald-jp direct xref for 0x082CEBB0: dodrio_berry_picking.s: sub_080287B4
+	@ pret/pokeemerald-jp direct xref for 0x082CEBB0: dodrio_berry_picking.s: CreateDodrioBerryPickingBerrySprites
 	.globl sDodrioBerryPickingBerrySpriteTemplate
 sDodrioBerryPickingBerrySpriteTemplate: @ 0x082CEBB0
 	@ canonical role: falling berry SpriteTemplate
 	rodata_sprite_template 0x0002, 0x0003, 0x082CEA7C, 0x082CEB34, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x082CEBC8: dodrio_berry_picking.s: sub_080287B4
+	@ pret/pokeemerald-jp direct xref for 0x082CEBC8: dodrio_berry_picking.s: CreateDodrioBerryPickingBerrySprites
 	.globl sDodrioBerryPickingBerryIconSpriteTemplate
 sDodrioBerryPickingBerryIconSpriteTemplate: @ 0x082CEBC8
 	@ canonical role: results-screen berry icon SpriteTemplate

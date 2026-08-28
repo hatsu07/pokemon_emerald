@@ -35,7 +35,7 @@ gPokemonJumpData_082CECF0: @ 0x082CECF0
 	.4byte GameOver_Leader
 	.4byte AskPlayAgain_Leader
 	.4byte ResetGame_Leader
-	.4byte sub_0802B358
+	.4byte ExitPokemonJump
 	.4byte GivePrize_Leader
 	.4byte SavePokeJump
 	.4byte GameIntro_Member
@@ -44,7 +44,7 @@ gPokemonJumpData_082CECF0: @ 0x082CECF0
 	.4byte GameOver_Member
 	.4byte AskPlayAgain_Member
 	.4byte ResetGame_Member
-	.4byte sub_0802B358
+	.4byte ExitPokemonJump
 	.4byte GivePrize_Member
 	.4byte SavePokeJump
 	@ pret/pokeemerald-jp direct xref for 0x082CEEC8: pokemon_jump.s: UpdateVineSpeed
@@ -420,7 +420,7 @@ gPokemonJumpData_082D1AFC: @ 0x082D1AFC
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0500, 0x1401, 0x0F09, 0x0001
-	@ pret/pokeemerald-jp direct xref for 0x082D1B04: pokemon_jump.s: sub_0802E17C
+	@ pret/pokeemerald-jp direct xref for 0x082D1B04: pokemon_jump.s: PrintPokemonJumpRecordsText
 	.globl gPokemonJumpData_082D1B04
 gPokemonJumpData_082D1B04: @ 0x082D1B04
 	@ analyzed canonical ROM range 0x082D1B04-0x082D1F53
