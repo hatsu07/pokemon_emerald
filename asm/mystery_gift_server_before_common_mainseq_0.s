@@ -195,11 +195,3 @@ _0801CC80:
 	pop {r1}
 	bx r1
 	thumb_func_end mevent_compare_pointers
-
-	thumb_func_start common_mainseq_0
-common_mainseq_0: @ 0x0801CC84
-	movs r1, #4
-	str r1, [r0, #8]
-	movs r0, #0
-	bx lr
-	thumb_func_end common_mainseq_0
