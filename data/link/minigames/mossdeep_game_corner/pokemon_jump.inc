@@ -352,15 +352,15 @@ gPokemonJumpData_082D1A00: @ 0x082D1A00
 	.4byte GROWTH_FAST
 	.4byte Msg_WantToPlayAgain
 	.4byte TYPE_ROCK
-	.4byte sub_0802D1E8
+	.4byte Msg_PokemonJumpSavingDontTurnOff
 	.4byte TYPE_BUG
 	.4byte EraseMessage
 	.4byte TYPE_GHOST
-	.4byte sub_0802D2D8
+	.4byte Msg_PokemonJumpSomeoneDroppedOut
 	.4byte ABILITY_STATIC
 	.4byte DoPokeJumpCountdown
 	.4byte TYPE_STEEL
-	.4byte sub_0802D37C
+	.4byte Msg_PokemonJumpCommunicationStandby
 	@ pret/pokeemerald-jp direct xref for 0x082D1A68: pokemon_jump.s: PrintScoreSuffixes
 	.globl gPokemonJumpData_082D1A68
 gPokemonJumpData_082D1A68: @ 0x082D1A68

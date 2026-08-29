@@ -5818,8 +5818,8 @@ _0802D1E0:
 	bx r0
 	thumb_func_end Msg_WantToPlayAgain
 
-	thumb_func_start sub_0802D1E8
-sub_0802D1E8: @ 0x0802D1E8
+	thumb_func_start Msg_PokemonJumpSavingDontTurnOff
+Msg_PokemonJumpSavingDontTurnOff: @ 0x0802D1E8
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r5, _0802D200
@@ -5899,7 +5899,7 @@ _0802D282:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0802D1E8
+	thumb_func_end Msg_PokemonJumpSavingDontTurnOff
 
 	thumb_func_start EraseMessage
 EraseMessage: @ 0x0802D28C
@@ -5940,8 +5940,8 @@ _0802D2D2:
 	bx r0
 	thumb_func_end EraseMessage
 
-	thumb_func_start sub_0802D2D8
-sub_0802D2D8: @ 0x0802D2D8
+	thumb_func_start Msg_PokemonJumpSomeoneDroppedOut
+Msg_PokemonJumpSomeoneDroppedOut: @ 0x0802D2D8
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r5, _0802D2F0
@@ -6021,10 +6021,10 @@ _0802D372:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0802D2D8
+	thumb_func_end Msg_PokemonJumpSomeoneDroppedOut
 
-	thumb_func_start sub_0802D37C
-sub_0802D37C: @ 0x0802D37C
+	thumb_func_start Msg_PokemonJumpCommunicationStandby
+Msg_PokemonJumpCommunicationStandby: @ 0x0802D37C
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r5, _0802D394
@@ -6104,7 +6104,7 @@ _0802D416:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0802D37C
+	thumb_func_end Msg_PokemonJumpCommunicationStandby
 
 	thumb_func_start DoPokeJumpCountdown
 DoPokeJumpCountdown: @ 0x0802D420
