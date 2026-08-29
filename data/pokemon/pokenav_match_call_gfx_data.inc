@@ -434,7 +434,7 @@ gPokenavUnk4Data_085F5988: @ 0x085F5988
 	.4byte NULL
 	.4byte LoopedTask_TransitionMons
 	.4byte sub_081CDA30
-	.4byte sub_081CDC38
+	.4byte LoopedTask_MoveCursorNoTransition
 	.4byte sub_081CDD44
 	.4byte sub_081CDE1C
 	.4byte sub_081CDE60

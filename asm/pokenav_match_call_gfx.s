@@ -2784,7 +2784,7 @@ _081CBF0E:
 	cmp r0, #0
 	bne _081CBF8E
 	adds r0, r5, #0
-	bl sub_081CC260
+	bl UpdateMapSecInfoWindow
 	bl FadeToBlackExceptPrimary
 	b _081CBED0
 .LLoopedTask_OpenRegionMap_Case5:
@@ -2849,7 +2849,7 @@ sub_081CBF9C: @ 0x081CBF9C
 	beq _081CBFB8
 	b _081CBFC4
 _081CBFB0:
-	bl sub_081CC260
+	bl UpdateMapSecInfoWindow
 	movs r0, #0
 	b _081CBFC6
 _081CBFB8:
@@ -2942,7 +2942,7 @@ _081CC050:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r5, #0
-	bl sub_081CC260
+	bl UpdateMapSecInfoWindow
 	movs r0, #0
 	b _081CC0A8
 _081CC060:
@@ -3194,8 +3194,8 @@ sub_081CC250: @ 0x081CC250
 	.align 2, 0
 	thumb_func_end sub_081CC250
 
-	thumb_func_start sub_081CC260
-sub_081CC260: @ 0x081CC260
+	thumb_func_start UpdateMapSecInfoWindow
+UpdateMapSecInfoWindow: @ 0x081CC260
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -3215,12 +3215,12 @@ _081CC276:
 	.align 2, 0
 _081CC280: .4byte 0x081CC284
 _081CC284: @ jump table
-	.4byte _081CC35C @ case 0
-	.4byte _081CC31C @ case 1
-	.4byte _081CC298 @ case 2
-	.4byte _081CC2D8 @ case 3
-	.4byte _081CC31C @ case 4
-_081CC298:
+	.4byte .LUpdateMapSecInfoWindow_Case0 @ case 0
+	.4byte .LUpdateMapSecInfoWindow_Case1_4 @ case 1
+	.4byte .LUpdateMapSecInfoWindow_Case2 @ case 2
+	.4byte .LUpdateMapSecInfoWindow_Case3 @ case 3
+	.4byte .LUpdateMapSecInfoWindow_Case1_4 @ case 4
+.LUpdateMapSecInfoWindow_Case2:
 	ldrb r0, [r5, #8]
 	movs r4, #2
 	str r4, [sp]
@@ -3248,7 +3248,7 @@ _081CC298:
 	movs r0, #0
 	bl sub_081CC6E4
 	b _081CC380
-_081CC2D8:
+.LUpdateMapSecInfoWindow_Case3:
 	ldrb r0, [r5, #8]
 	movs r4, #2
 	str r4, [sp]
@@ -3280,7 +3280,7 @@ _081CC2D8:
 	b _081CC34C
 	.align 2, 0
 _081CC318: .4byte 0x00001041
-_081CC31C:
+.LUpdateMapSecInfoWindow_Case1_4:
 	ldrb r0, [r5, #8]
 	movs r1, #0x11
 	bl FillWindowPixelBuffer
@@ -3308,7 +3308,7 @@ _081CC34C:
 	movs r0, #1
 	bl sub_081CC6E4
 	b _081CC380
-_081CC35C:
+.LUpdateMapSecInfoWindow_Case0:
 	ldr r1, _081CC388
 	movs r0, #0xc
 	str r0, [sp]
@@ -3331,7 +3331,7 @@ _081CC380:
 	bx r0
 	.align 2, 0
 _081CC388: .4byte 0x00001041
-	thumb_func_end sub_081CC260
+	thumb_func_end UpdateMapSecInfoWindow
 
 	thumb_func_start sub_081CC38C
 sub_081CC38C: @ 0x081CC38C
@@ -6483,8 +6483,8 @@ _081CDC32:
 	bx r1
 	thumb_func_end LoopedTask_TransitionMons
 
-	thumb_func_start sub_081CDC38
-sub_081CDC38: @ 0x081CDC38
+	thumb_func_start LoopedTask_MoveCursorNoTransition
+LoopedTask_MoveCursorNoTransition: @ 0x081CDC38
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xc
@@ -6500,35 +6500,35 @@ sub_081CDC38: @ 0x081CDC38
 	.align 2, 0
 _081CDC54: .4byte 0x081CDC58
 _081CDC58: @ jump table
-	.4byte _081CDC7C @ case 0
-	.4byte _081CDC80 @ case 1
-	.4byte _081CDC84 @ case 2
-	.4byte _081CDC8E @ case 3
-	.4byte _081CDC9E @ case 4
-	.4byte _081CDCAE @ case 5
-	.4byte _081CDCBE @ case 6
-	.4byte _081CDCD6 @ case 7
-	.4byte _081CDCF2 @ case 8
-_081CDC7C:
+	.4byte .LLoopedTask_MoveCursorNoTransition_Case0 @ case 0
+	.4byte .LLoopedTask_MoveCursorNoTransition_Case1 @ case 1
+	.4byte .LLoopedTask_MoveCursorNoTransition_Case2 @ case 2
+	.4byte .LLoopedTask_MoveCursorNoTransition_Case3 @ case 3
+	.4byte .LLoopedTask_MoveCursorNoTransition_Case4 @ case 4
+	.4byte .LLoopedTask_MoveCursorNoTransition_Case5 @ case 5
+	.4byte .LLoopedTask_MoveCursorNoTransition_Case6 @ case 6
+	.4byte .LLoopedTask_MoveCursorNoTransition_Case7 @ case 7
+	.4byte .LLoopedTask_MoveCursorNoTransition_Case8 @ case 8
+.LLoopedTask_MoveCursorNoTransition_Case0:
 	movs r0, #0
 	b _081CDC86
-_081CDC80:
+.LLoopedTask_MoveCursorNoTransition_Case1:
 	movs r0, #1
 	b _081CDC86
-_081CDC84:
+.LLoopedTask_MoveCursorNoTransition_Case2:
 	movs r0, #2
 _081CDC86:
 	bl sub_081CCC88
 	movs r0, #1
 	b _081CDD3E
-_081CDC8E:
+.LLoopedTask_MoveCursorNoTransition_Case3:
 	bl sub_081CD3E4
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	bl sub_081CE464
 	movs r0, #1
 	b _081CDD3E
-_081CDC9E:
+.LLoopedTask_MoveCursorNoTransition_Case4:
 	bl sub_081CD3E4
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -6536,7 +6536,7 @@ _081CDC9E:
 	lsrs r1, r1, #0x10
 	movs r0, #0
 	b _081CDCCC
-_081CDCAE:
+.LLoopedTask_MoveCursorNoTransition_Case5:
 	bl sub_081CD3E4
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -6544,7 +6544,7 @@ _081CDCAE:
 	lsrs r1, r1, #0x10
 	movs r0, #1
 	b _081CDCCC
-_081CDCBE:
+.LLoopedTask_MoveCursorNoTransition_Case6:
 	bl sub_081CD3E4
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -6556,7 +6556,7 @@ _081CDCCC:
 	bl sub_081CDEB4
 	movs r0, #1
 	b _081CDD3E
-_081CDCD6:
+.LLoopedTask_MoveCursorNoTransition_Case7:
 	bl sub_081CD3E4
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -6569,7 +6569,7 @@ _081CDCD6:
 	bne _081CDD38
 	movs r0, #1
 	b _081CDD3E
-_081CDCF2:
+.LLoopedTask_MoveCursorNoTransition_Case8:
 	bl sub_081CD3D0
 	ldr r2, _081CDD2C
 	adds r1, r5, r2
@@ -6606,7 +6606,7 @@ _081CDD3E:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CDC38
+	thumb_func_end LoopedTask_MoveCursorNoTransition
 
 	thumb_func_start sub_081CDD44
 sub_081CDD44: @ 0x081CDD44

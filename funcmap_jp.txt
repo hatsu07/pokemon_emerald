@@ -15239,7 +15239,7 @@ pokenav_unk_4.s
 081cc140 pokenav_unk_4.s sub_081CC140
 081cc170 pokenav_unk_4.s sub_081CC170
 081cc250 pokenav_unk_4.s sub_081CC250
-081cc260 pokenav_unk_4.s sub_081CC260
+081cc260 pokenav_unk_4.s UpdateMapSecInfoWindow
 081cc38c pokenav_unk_4.s sub_081CC38C
 081cc39c pokenav_unk_4.s sub_081CC39C
 081cc3c8 pokenav_unk_4.s sub_081CC3C8
@@ -15293,7 +15293,7 @@ pokenav_unk_4.s
 081cd5f4 pokenav_unk_4.s LoopedTask_OpenConditionGraphMenu
 081cda30 pokenav_unk_4.s sub_081CDA30
 081cdadc pokenav_unk_4.s LoopedTask_TransitionMons
-081cdc38 pokenav_unk_4.s sub_081CDC38
+081cdc38 pokenav_unk_4.s LoopedTask_MoveCursorNoTransition
 081cdd44 pokenav_unk_4.s sub_081CDD44
 081cde1c pokenav_unk_4.s sub_081CDE1C
 081cde60 pokenav_unk_4.s sub_081CDE60
