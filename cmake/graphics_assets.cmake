@@ -15,6 +15,9 @@ file(GLOB_RECURSE GRAPHICS_SCAN_FILES CONFIGURE_DEPENDS
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
     ${GRAPHICS_SCAN_FILES})
 
+file(GLOB LZ77_RAW_PNG_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_SOURCE_DIR}/graphics/lz77_raw/*.png")
+
 set(GRAPHICS_RELATIVE_OUTPUTS)
 
 foreach(SCAN_FILE IN LISTS GRAPHICS_SCAN_FILES)
@@ -2662,22 +2665,48 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
         set(LZ77_RAW_KEY "${CMAKE_MATCH_1}")
         set(LZ77_RAW_MANIFEST
             "${CMAKE_SOURCE_DIR}/assets/lz77_raw/lz77_exact_plan.json")
-        set(LZ77_RAW_INPUT
-            "${CMAKE_SOURCE_DIR}/assets/lz77_raw/u8/${LZ77_RAW_KEY}.u8")
-        add_custom_command(
-            OUTPUT "${OUTPUT_ABS}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_raw_exact_assets.py"
-                --manifest "${LZ77_RAW_MANIFEST}"
-                --key "${LZ77_RAW_KEY}"
-                "${LZ77_RAW_INPUT}" "${OUTPUT_ABS}"
-            DEPENDS
-                "${LZ77_RAW_INPUT}"
-                "${LZ77_RAW_MANIFEST}"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_raw_exact_assets.py"
-                "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
-            VERBATIM)
+        set(LZ77_RAW_PNG
+            "${CMAKE_SOURCE_DIR}/graphics/lz77_raw/${LZ77_RAW_KEY}.png")
+        if(EXISTS "${LZ77_RAW_PNG}")
+            set(LZ77_RAW_TEMP "${OUTPUT_ABS}.raw")
+            add_custom_command(
+                OUTPUT "${OUTPUT_ABS}"
+                COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
+                COMMAND "${Python3_EXECUTABLE}"
+                    "${CMAKE_SOURCE_DIR}/tools/png_to_gba_indexed.py"
+                    --format 4bpp-tiled
+                    "${LZ77_RAW_PNG}" "${LZ77_RAW_TEMP}"
+                COMMAND "${Python3_EXECUTABLE}"
+                    "${CMAKE_SOURCE_DIR}/tools/lz77_raw_exact_assets.py"
+                    --manifest "${LZ77_RAW_MANIFEST}"
+                    --key "${LZ77_RAW_KEY}"
+                    "${LZ77_RAW_TEMP}" "${OUTPUT_ABS}"
+                COMMAND "${CMAKE_COMMAND}" -E rm -f "${LZ77_RAW_TEMP}"
+                DEPENDS
+                    "${LZ77_RAW_PNG}"
+                    "${LZ77_RAW_MANIFEST}"
+                    "${CMAKE_SOURCE_DIR}/tools/png_to_gba_indexed.py"
+                    "${CMAKE_SOURCE_DIR}/tools/lz77_raw_exact_assets.py"
+                    "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
+                VERBATIM)
+        else()
+            set(LZ77_RAW_INPUT
+                "${CMAKE_SOURCE_DIR}/assets/lz77_raw/u8/${LZ77_RAW_KEY}.u8")
+            add_custom_command(
+                OUTPUT "${OUTPUT_ABS}"
+                COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
+                COMMAND "${Python3_EXECUTABLE}"
+                    "${CMAKE_SOURCE_DIR}/tools/lz77_raw_exact_assets.py"
+                    --manifest "${LZ77_RAW_MANIFEST}"
+                    --key "${LZ77_RAW_KEY}"
+                    "${LZ77_RAW_INPUT}" "${OUTPUT_ABS}"
+                DEPENDS
+                    "${LZ77_RAW_INPUT}"
+                    "${LZ77_RAW_MANIFEST}"
+                    "${CMAKE_SOURCE_DIR}/tools/lz77_raw_exact_assets.py"
+                    "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
+                VERBATIM)
+        endif()
     # END GENERIC RAW LZ77 EXACT PIPELINE
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
