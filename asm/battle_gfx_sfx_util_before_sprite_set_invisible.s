@@ -491,15 +491,15 @@ _0805D0DE:
 _0805D0E8: .4byte 0x082ED220
 _0805D0EC: .4byte 0x0805D0F0
 _0805D0F0: @ jump table
-	.4byte _0805D1F4 @ case 0
-	.4byte _0805D202 @ case 1
-	.4byte _0805D1F4 @ case 2
+	.4byte .LGetBattlePalaceMoveGroup_Case0_2_4_8_32 @ case 0
+	.4byte .LGetBattlePalaceMoveGroup_Case1_64 @ case 1
+	.4byte .LGetBattlePalaceMoveGroup_Case0_2_4_8_32 @ case 2
 	.4byte _0805D20A @ case 3
-	.4byte _0805D1F4 @ case 4
+	.4byte .LGetBattlePalaceMoveGroup_Case0_2_4_8_32 @ case 4
 	.4byte _0805D20A @ case 5
 	.4byte _0805D20A @ case 6
 	.4byte _0805D20A @ case 7
-	.4byte _0805D1F4 @ case 8
+	.4byte .LGetBattlePalaceMoveGroup_Case0_2_4_8_32 @ case 8
 	.4byte _0805D20A @ case 9
 	.4byte _0805D20A @ case 10
 	.4byte _0805D20A @ case 11
@@ -507,7 +507,7 @@ _0805D0F0: @ jump table
 	.4byte _0805D20A @ case 13
 	.4byte _0805D20A @ case 14
 	.4byte _0805D20A @ case 15
-	.4byte _0805D206 @ case 16
+	.4byte .LGetBattlePalaceMoveGroup_Case16 @ case 16
 	.4byte _0805D20A @ case 17
 	.4byte _0805D20A @ case 18
 	.4byte _0805D20A @ case 19
@@ -523,7 +523,7 @@ _0805D0F0: @ jump table
 	.4byte _0805D20A @ case 29
 	.4byte _0805D20A @ case 30
 	.4byte _0805D20A @ case 31
-	.4byte _0805D1F4 @ case 32
+	.4byte .LGetBattlePalaceMoveGroup_Case0_2_4_8_32 @ case 32
 	.4byte _0805D20A @ case 33
 	.4byte _0805D20A @ case 34
 	.4byte _0805D20A @ case 35
@@ -555,8 +555,8 @@ _0805D0F0: @ jump table
 	.4byte _0805D20A @ case 61
 	.4byte _0805D20A @ case 62
 	.4byte _0805D20A @ case 63
-	.4byte _0805D202 @ case 64
-_0805D1F4:
+	.4byte .LGetBattlePalaceMoveGroup_Case1_64 @ case 64
+.LGetBattlePalaceMoveGroup_Case0_2_4_8_32:
 	lsls r0, r2, #1
 	adds r0, r0, r2
 	lsls r0, r0, #2
@@ -564,10 +564,10 @@ _0805D1F4:
 	ldrb r0, [r0, #1]
 	cmp r0, #0
 	bne _0805D20A
-_0805D202:
+.LGetBattlePalaceMoveGroup_Case1_64:
 	movs r0, #2
 	b _0805D20C
-_0805D206:
+.LGetBattlePalaceMoveGroup_Case16:
 	movs r0, #1
 	b _0805D20C
 _0805D20A:
@@ -2128,17 +2128,17 @@ _0805DE04:
 	.align 2, 0
 _0805DE10: .4byte 0x0805DE14
 _0805DE14: @ jump table
-	.4byte _0805DE30 @ case 0
-	.4byte _0805DE36 @ case 1
+	.4byte .LBattleInitAllSprites_Case0 @ case 0
+	.4byte .LBattleInitAllSprites_Case1 @ case 1
 	.4byte _0805DF40 @ case 2
-	.4byte _0805DE4C @ case 3
-	.4byte _0805DE7C @ case 4
-	.4byte _0805DEB8 @ case 5
-	.4byte _0805DF58 @ case 6
-_0805DE30:
+	.4byte .LBattleInitAllSprites_Case3 @ case 3
+	.4byte .LBattleInitAllSprites_Case4 @ case 4
+	.4byte .LBattleInitAllSprites_Case5 @ case 5
+	.4byte .LBattleInitAllSprites_Case6 @ case 6
+.LBattleInitAllSprites_Case0:
 	bl ClearSpritesBattlerHealthboxAnimData
 	b _0805DF40
-_0805DE36:
+.LBattleInitAllSprites_Case1:
 	ldrb r0, [r4]
 	bl BattleLoadAllHealthBoxesGfx
 	lsls r0, r0, #0x18
@@ -2150,7 +2150,7 @@ _0805DE44:
 	adds r0, #1
 	strb r0, [r4]
 	b _0805DF62
-_0805DE4C:
+.LBattleInitAllSprites_Case3:
 	ldr r0, _0805DE64
 	ldr r0, [r0]
 	movs r1, #0x80
@@ -2175,7 +2175,7 @@ _0805DE6E:
 	b _0805DF2A
 	.align 2, 0
 _0805DE78: .4byte 0x03005AD0
-_0805DE7C:
+.LBattleInitAllSprites_Case4:
 	ldrb r0, [r4]
 	bl InitBattlerHealthboxCoords
 	ldr r0, _0805DE9C
@@ -2202,7 +2202,7 @@ _0805DEA4:
 	b _0805DF2A
 	.align 2, 0
 _0805DEB4: .4byte 0x03005AD0
-_0805DEB8:
+.LBattleInitAllSprites_Case5:
 	ldrb r0, [r4]
 	bl GetBattlerSide
 	lsls r0, r0, #0x18
@@ -2278,7 +2278,7 @@ _0805DF48: .4byte 0x03005AD0
 _0805DF4C: .4byte 0x02023D12
 _0805DF50: .4byte 0x020243E8
 _0805DF54: .4byte 0x02023D10
-_0805DF58:
+.LBattleInitAllSprites_Case6:
 	bl LoadAndCreateEnemyShadowSprites
 	bl BufferBattlePartyCurrentOrder
 	movs r6, #1

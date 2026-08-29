@@ -271,37 +271,37 @@ _081BF484:
 _081BF490: .4byte 0x03002360
 _081BF494: .4byte 0x081BF498
 _081BF498: @ jump table
-	.4byte _081BF4FC @ case 0
-	.4byte _081BF50A @ case 1
-	.4byte _081BF51C @ case 2
-	.4byte _081BF530 @ case 3
-	.4byte _081BF544 @ case 4
-	.4byte _081BF54A @ case 5
-	.4byte _081BF564 @ case 6
-	.4byte _081BF580 @ case 7
-	.4byte _081BF586 @ case 8
-	.4byte _081BF598 @ case 9
-	.4byte _081BF5B8 @ case 10
-	.4byte _081BF5DC @ case 11
-	.4byte _081BF5E2 @ case 12
-	.4byte _081BF5F4 @ case 13
-	.4byte _081BF60C @ case 14
-	.4byte _081BF620 @ case 15
-	.4byte _081BF638 @ case 16
-	.4byte _081BF658 @ case 17
-	.4byte _081BF694 @ case 18
-	.4byte _081BF6B0 @ case 19
-	.4byte _081BF6C0 @ case 20
-	.4byte _081BF6D4 @ case 21
-	.4byte _081BF6DA @ case 22
-	.4byte _081BF710 @ case 23
-	.4byte _081BF72C @ case 24
-_081BF4FC:
+	.4byte .LSummaryScreen_LoadGraphics_Case0 @ case 0
+	.4byte .LSummaryScreen_LoadGraphics_Case1 @ case 1
+	.4byte .LSummaryScreen_LoadGraphics_Case2 @ case 2
+	.4byte .LSummaryScreen_LoadGraphics_Case3 @ case 3
+	.4byte .LSummaryScreen_LoadGraphics_Case4 @ case 4
+	.4byte .LSummaryScreen_LoadGraphics_Case5 @ case 5
+	.4byte .LSummaryScreen_LoadGraphics_Case6 @ case 6
+	.4byte .LSummaryScreen_LoadGraphics_Case7 @ case 7
+	.4byte .LSummaryScreen_LoadGraphics_Case8 @ case 8
+	.4byte .LSummaryScreen_LoadGraphics_Case9 @ case 9
+	.4byte .LSummaryScreen_LoadGraphics_Case10 @ case 10
+	.4byte .LSummaryScreen_LoadGraphics_Case11 @ case 11
+	.4byte .LSummaryScreen_LoadGraphics_Case12 @ case 12
+	.4byte .LSummaryScreen_LoadGraphics_Case13 @ case 13
+	.4byte .LSummaryScreen_LoadGraphics_Case14 @ case 14
+	.4byte .LSummaryScreen_LoadGraphics_Case15 @ case 15
+	.4byte .LSummaryScreen_LoadGraphics_Case16 @ case 16
+	.4byte .LSummaryScreen_LoadGraphics_Case17 @ case 17
+	.4byte .LSummaryScreen_LoadGraphics_Case18 @ case 18
+	.4byte .LSummaryScreen_LoadGraphics_Case19 @ case 19
+	.4byte .LSummaryScreen_LoadGraphics_Case20 @ case 20
+	.4byte .LSummaryScreen_LoadGraphics_Case21 @ case 21
+	.4byte .LSummaryScreen_LoadGraphics_Case22 @ case 22
+	.4byte .LSummaryScreen_LoadGraphics_Case23 @ case 23
+	.4byte .LSummaryScreen_LoadGraphics_Case24 @ case 24
+.LSummaryScreen_LoadGraphics_Case0:
 	bl SetVBlankHBlankCallbacksToNull
 	bl ResetVramOamAndBgCntRegs
 	bl clear_scheduled_bg_copies_to_vram
 	b _081BF746
-_081BF50A:
+.LSummaryScreen_LoadGraphics_Case1:
 	bl ScanlineEffect_Stop
 	ldr r1, _081BF518
 	movs r0, #0x87
@@ -310,7 +310,7 @@ _081BF50A:
 	b _081BF74E
 	.align 2, 0
 _081BF518: .4byte 0x03002360
-_081BF51C:
+.LSummaryScreen_LoadGraphics_Case2:
 	bl ResetPaletteFade
 	ldr r2, _081BF52C
 	ldrb r0, [r2, #8]
@@ -319,7 +319,7 @@ _081BF51C:
 	b _081BF744
 	.align 2, 0
 _081BF52C: .4byte 0x02037C74
-_081BF530:
+.LSummaryScreen_LoadGraphics_Case3:
 	bl ResetSpriteData
 	ldr r1, _081BF540
 	movs r0, #0x87
@@ -328,10 +328,10 @@ _081BF530:
 	b _081BF74E
 	.align 2, 0
 _081BF540: .4byte 0x03002360
-_081BF544:
+.LSummaryScreen_LoadGraphics_Case4:
 	bl FreeAllSpritePalettes
 	b _081BF746
-_081BF54A:
+.LSummaryScreen_LoadGraphics_Case5:
 	bl InitBGs
 	ldr r0, _081BF55C
 	ldr r0, [r0]
@@ -343,7 +343,7 @@ _081BF54A:
 	.align 2, 0
 _081BF55C: .4byte 0x0203CBE8
 _081BF560: .4byte 0x000040F0
-_081BF564:
+.LSummaryScreen_LoadGraphics_Case6:
 	bl SummaryScreen_DecompressGraphics
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -357,10 +357,10 @@ _081BF570:
 	b _081BF74E
 	.align 2, 0
 _081BF57C: .4byte 0x03002360
-_081BF580:
+.LSummaryScreen_LoadGraphics_Case7:
 	bl ResetWindows
 	b _081BF746
-_081BF586:
+.LSummaryScreen_LoadGraphics_Case8:
 	bl DrawPagination
 	ldr r1, _081BF594
 	movs r0, #0x87
@@ -369,7 +369,7 @@ _081BF586:
 	b _081BF74E
 	.align 2, 0
 _081BF594: .4byte 0x03002360
-_081BF598:
+.LSummaryScreen_LoadGraphics_Case9:
 	ldr r4, _081BF5B0
 	ldr r0, [r4]
 	adds r0, #0xc
@@ -383,7 +383,7 @@ _081BF598:
 	.align 2, 0
 _081BF5B0: .4byte 0x0203CBE8
 _081BF5B4: .4byte 0x000040F0
-_081BF5B8:
+.LSummaryScreen_LoadGraphics_Case10:
 	ldr r0, _081BF5D4
 	ldr r0, [r0]
 	adds r0, #0xc
@@ -401,10 +401,10 @@ _081BF5CA:
 	.align 2, 0
 _081BF5D4: .4byte 0x0203CBE8
 _081BF5D8: .4byte 0x03002360
-_081BF5DC:
+.LSummaryScreen_LoadGraphics_Case11:
 	bl Summary_PrintMonInfo
 	b _081BF746
-_081BF5E2:
+.LSummaryScreen_LoadGraphics_Case12:
 	bl sub_081C21CC
 	ldr r1, _081BF5F0
 	movs r0, #0x87
@@ -413,7 +413,7 @@ _081BF5E2:
 	b _081BF74E
 	.align 2, 0
 _081BF5F0: .4byte 0x03002360
-_081BF5F4:
+.LSummaryScreen_LoadGraphics_Case13:
 	ldr r0, _081BF604
 	ldr r0, [r0]
 	ldr r1, _081BF608
@@ -424,7 +424,7 @@ _081BF5F4:
 	.align 2, 0
 _081BF604: .4byte 0x0203CBE8
 _081BF608: .4byte 0x000040C0
-_081BF60C:
+.LSummaryScreen_LoadGraphics_Case14:
 	bl SetDefaultTilemaps
 	ldr r1, _081BF61C
 	movs r0, #0x87
@@ -433,7 +433,7 @@ _081BF60C:
 	b _081BF74E
 	.align 2, 0
 _081BF61C: .4byte 0x03002360
-_081BF620:
+.LSummaryScreen_LoadGraphics_Case15:
 	ldr r0, _081BF630
 	ldr r0, [r0]
 	ldr r1, _081BF634
@@ -444,7 +444,7 @@ _081BF620:
 	.align 2, 0
 _081BF630: .4byte 0x0203CBE8
 _081BF634: .4byte 0x000040C0
-_081BF638:
+.LSummaryScreen_LoadGraphics_Case16:
 	bl ResetSpriteIds
 	bl CreateMoveTypeIcons
 	ldr r0, _081BF650
@@ -457,7 +457,7 @@ _081BF638:
 	.align 2, 0
 _081BF650: .4byte 0x0203CBE8
 _081BF654: .4byte 0x000040F0
-_081BF658:
+.LSummaryScreen_LoadGraphics_Case17:
 	ldr r4, _081BF688
 	ldr r1, [r4]
 	adds r0, r1, #0
@@ -485,7 +485,7 @@ _081BF67C:
 _081BF688: .4byte 0x0203CBE8
 _081BF68C: .4byte 0x000040F0
 _081BF690: .4byte 0x000040D3
-_081BF694:
+.LSummaryScreen_LoadGraphics_Case18:
 	ldr r0, _081BF6A8
 	ldr r0, [r0]
 	adds r0, #0xc
@@ -498,7 +498,7 @@ _081BF694:
 	.align 2, 0
 _081BF6A8: .4byte 0x0203CBE8
 _081BF6AC: .4byte 0x03002360
-_081BF6B0:
+.LSummaryScreen_LoadGraphics_Case19:
 	ldr r0, _081BF6BC
 	ldr r0, [r0]
 	adds r0, #0xc
@@ -506,7 +506,7 @@ _081BF6B0:
 	b _081BF746
 	.align 2, 0
 _081BF6BC: .4byte 0x0203CBE8
-_081BF6C0:
+.LSummaryScreen_LoadGraphics_Case20:
 	bl CreateSetStatusSprite
 	ldr r1, _081BF6D0
 	movs r0, #0x87
@@ -515,10 +515,10 @@ _081BF6C0:
 	b _081BF74E
 	.align 2, 0
 _081BF6D0: .4byte 0x03002360
-_081BF6D4:
+.LSummaryScreen_LoadGraphics_Case21:
 	bl SetTypeIcons
 	b _081BF746
-_081BF6DA:
+.LSummaryScreen_LoadGraphics_Case22:
 	ldr r0, _081BF6F4
 	ldr r0, [r0]
 	ldr r1, _081BF6F8
@@ -541,7 +541,7 @@ _081BF700:
 	b _081BF746
 	.align 2, 0
 _081BF70C: .4byte 0x081C1051
-_081BF710:
+.LSummaryScreen_LoadGraphics_Case23:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0x10
@@ -554,7 +554,7 @@ _081BF710:
 	b _081BF74E
 	.align 2, 0
 _081BF728: .4byte 0x03002360
-_081BF72C:
+.LSummaryScreen_LoadGraphics_Case24:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -682,20 +682,20 @@ _081BF834: .4byte 0x0203CBE8
 _081BF838: .4byte 0x000040F0
 _081BF83C: .4byte 0x081BF840
 _081BF840: @ jump table
-	.4byte _081BF874 @ case 0
-	.4byte _081BF890 @ case 1
-	.4byte _081BF8C0 @ case 2
-	.4byte _081BF8D8 @ case 3
-	.4byte _081BF8F0 @ case 4
-	.4byte _081BF908 @ case 5
-	.4byte _081BF920 @ case 6
-	.4byte _081BF950 @ case 7
-	.4byte _081BF95C @ case 8
-	.4byte _081BF978 @ case 9
-	.4byte _081BF984 @ case 10
-	.4byte _081BF9A0 @ case 11
-	.4byte _081BF9C4 @ case 12
-_081BF874:
+	.4byte .LSummaryScreen_DecompressGraphics_Case0 @ case 0
+	.4byte .LSummaryScreen_DecompressGraphics_Case1 @ case 1
+	.4byte .LSummaryScreen_DecompressGraphics_Case2 @ case 2
+	.4byte .LSummaryScreen_DecompressGraphics_Case3 @ case 3
+	.4byte .LSummaryScreen_DecompressGraphics_Case4 @ case 4
+	.4byte .LSummaryScreen_DecompressGraphics_Case5 @ case 5
+	.4byte .LSummaryScreen_DecompressGraphics_Case6 @ case 6
+	.4byte .LSummaryScreen_DecompressGraphics_Case7 @ case 7
+	.4byte .LSummaryScreen_DecompressGraphics_Case8 @ case 8
+	.4byte .LSummaryScreen_DecompressGraphics_Case9 @ case 9
+	.4byte .LSummaryScreen_DecompressGraphics_Case10 @ case 10
+	.4byte .LSummaryScreen_DecompressGraphics_Case11 @ case 11
+	.4byte .LSummaryScreen_DecompressGraphics_Case12 @ case 12
+.LSummaryScreen_DecompressGraphics_Case0:
 	bl reset_temp_tile_data_buffers
 	ldr r1, _081BF88C
 	movs r0, #0
@@ -707,7 +707,7 @@ _081BF874:
 	b _081BF9A6
 	.align 2, 0
 _081BF88C: .4byte gSummaryScreen_Gfx
-_081BF890:
+.LSummaryScreen_DecompressGraphics_Case1:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -728,7 +728,7 @@ _081BF89E:
 _081BF8B4: .4byte gSummaryPage_Info_Tilemap
 _081BF8B8: .4byte 0x0203CBE8
 _081BF8BC: .4byte 0x000040F0
-_081BF8C0:
+.LSummaryScreen_DecompressGraphics_Case2:
 	ldr r0, _081BF8D0
 	ldr r1, [r4]
 	ldr r2, _081BF8D4
@@ -739,7 +739,7 @@ _081BF8C0:
 	.align 2, 0
 _081BF8D0: .4byte gSummaryPage_InfoEgg_Tilemap
 _081BF8D4: .4byte 0x000008BC
-_081BF8D8:
+.LSummaryScreen_DecompressGraphics_Case3:
 	ldr r0, _081BF8E8
 	ldr r1, [r4]
 	ldr r2, _081BF8EC
@@ -750,7 +750,7 @@ _081BF8D8:
 	.align 2, 0
 _081BF8E8: .4byte gSummaryPage_Skills_Tilemap
 _081BF8EC: .4byte 0x000018BC
-_081BF8F0:
+.LSummaryScreen_DecompressGraphics_Case4:
 	ldr r0, _081BF900
 	ldr r1, [r4]
 	ldr r2, _081BF904
@@ -761,7 +761,7 @@ _081BF8F0:
 	.align 2, 0
 _081BF900: .4byte gSummaryPage_BattleMoves_Tilemap
 _081BF904: .4byte 0x000028BC
-_081BF908:
+.LSummaryScreen_DecompressGraphics_Case5:
 	ldr r0, _081BF918
 	ldr r1, [r4]
 	ldr r2, _081BF91C
@@ -772,7 +772,7 @@ _081BF908:
 	.align 2, 0
 _081BF918: .4byte gSummaryPage_ContestMoves_Tilemap
 _081BF91C: .4byte 0x000038BC
-_081BF920:
+.LSummaryScreen_DecompressGraphics_Case6:
 	ldr r0, _081BF940
 	movs r2, #0x80
 	lsls r2, r2, #1
@@ -792,13 +792,13 @@ _081BF940: .4byte gSummaryScreen_Pal
 _081BF944: .4byte gMoveSelectionPpPalette
 _081BF948: .4byte 0x0203CBE8
 _081BF94C: .4byte 0x000040F0
-_081BF950:
+.LSummaryScreen_DecompressGraphics_Case7:
 	ldr r0, _081BF958
 	bl LoadCompressedSpriteSheet
 	b _081BF9A6
 	.align 2, 0
 _081BF958: .4byte gPokemonSummaryScreenData_085ED40C
-_081BF95C:
+.LSummaryScreen_DecompressGraphics_Case8:
 	ldr r0, _081BF96C
 	bl LoadCompressedSpriteSheet
 	ldr r0, _081BF970
@@ -810,13 +810,13 @@ _081BF95C:
 _081BF96C: .4byte gPokemonSummaryScreenData_085ED4C4
 _081BF970: .4byte 0x0203CBE8
 _081BF974: .4byte 0x000040F0
-_081BF978:
+.LSummaryScreen_DecompressGraphics_Case9:
 	ldr r0, _081BF980
 	bl LoadCompressedSpriteSheet
 	b _081BF9A6
 	.align 2, 0
 _081BF980: .4byte gPokemonSummaryScreenData_085ED548
-_081BF984:
+.LSummaryScreen_DecompressGraphics_Case10:
 	ldr r0, _081BF994
 	bl LoadCompressedSpritePalette
 	ldr r0, _081BF998
@@ -828,7 +828,7 @@ _081BF984:
 _081BF994: .4byte gPokemonSummaryScreenData_085ED550
 _081BF998: .4byte 0x0203CBE8
 _081BF99C: .4byte 0x000040F0
-_081BF9A0:
+.LSummaryScreen_DecompressGraphics_Case11:
 	ldr r0, _081BF9B8
 	bl LoadCompressedSpritePalette
 _081BF9A6:
@@ -846,7 +846,7 @@ _081BF9AE:
 _081BF9B8: .4byte gPokemonSummaryScreenData_085ED4CC
 _081BF9BC: .4byte 0x0203CBE8
 _081BF9C0: .4byte 0x000040F0
-_081BF9C4:
+.LSummaryScreen_DecompressGraphics_Case12:
 	ldr r0, _081BF9E0
 	movs r1, #0xe8
 	lsls r1, r1, #1
@@ -1647,23 +1647,23 @@ _081C0052:
 _081C005C: .4byte 0x03005B68
 _081C0060: .4byte 0x081C0064
 _081C0064: @ jump table
-	.4byte _081C0098 @ case 0
-	.4byte _081C009E @ case 1
-	.4byte _081C00B4 @ case 2
-	.4byte _081C00DC @ case 3
-	.4byte _081C00FC @ case 4
-	.4byte _081C0114 @ case 5
-	.4byte _081C0124 @ case 6
-	.4byte _081C0134 @ case 7
-	.4byte _081C015C @ case 8
-	.4byte _081C01A0 @ case 9
-	.4byte _081C01A6 @ case 10
-	.4byte _081C01AC @ case 11
-	.4byte _081C01C8 @ case 12
-_081C0098:
+	.4byte .LTask_ChangeSummaryMon_Case0 @ case 0
+	.4byte .LTask_ChangeSummaryMon_Case1 @ case 1
+	.4byte .LTask_ChangeSummaryMon_Case2 @ case 2
+	.4byte .LTask_ChangeSummaryMon_Case3 @ case 3
+	.4byte .LTask_ChangeSummaryMon_Case4 @ case 4
+	.4byte .LTask_ChangeSummaryMon_Case5 @ case 5
+	.4byte .LTask_ChangeSummaryMon_Case6 @ case 6
+	.4byte .LTask_ChangeSummaryMon_Case7 @ case 7
+	.4byte .LTask_ChangeSummaryMon_Case8 @ case 8
+	.4byte .LTask_ChangeSummaryMon_Case9 @ case 9
+	.4byte .LTask_ChangeSummaryMon_Case10 @ case 10
+	.4byte .LTask_ChangeSummaryMon_Case11 @ case 11
+	.4byte .LTask_ChangeSummaryMon_Case12 @ case 12
+.LTask_ChangeSummaryMon_Case0:
 	bl StopCryAndClearCrySongs
 	b _081C0220
-_081C009E:
+.LTask_ChangeSummaryMon_Case1:
 	bl SummaryScreen_DestroyUnknownTask
 	ldr r0, _081C00AC
 	ldr r0, [r0]
@@ -1672,7 +1672,7 @@ _081C009E:
 	.align 2, 0
 _081C00AC: .4byte 0x0203CBE8
 _081C00B0: .4byte 0x000040D3
-_081C00B4:
+.LTask_ChangeSummaryMon_Case2:
 	ldr r0, _081C00D0
 	ldr r0, [r0]
 	ldr r1, _081C00D4
@@ -1690,7 +1690,7 @@ _081C00BA:
 _081C00D0: .4byte 0x0203CBE8
 _081C00D4: .4byte 0x000040D4
 _081C00D8: .4byte 0x020205AC
-_081C00DC:
+.LTask_ChangeSummaryMon_Case3:
 	ldr r4, _081C00F4
 	ldr r0, [r4]
 	adds r0, #0xc
@@ -1704,7 +1704,7 @@ _081C00DC:
 	.align 2, 0
 _081C00F4: .4byte 0x0203CBE8
 _081C00F8: .4byte 0x000040F0
-_081C00FC:
+.LTask_ChangeSummaryMon_Case4:
 	ldr r0, _081C0110
 	ldr r0, [r0]
 	adds r0, #0xc
@@ -1717,7 +1717,7 @@ _081C010E:
 	b _081C0220
 	.align 2, 0
 _081C0110: .4byte 0x0203CBE8
-_081C0114:
+.LTask_ChangeSummaryMon_Case5:
 	ldr r0, _081C0120
 	ldr r0, [r0]
 	adds r0, #0xc
@@ -1725,7 +1725,7 @@ _081C0114:
 	b _081C0220
 	.align 2, 0
 _081C0120: .4byte 0x0203CBE8
-_081C0124:
+.LTask_ChangeSummaryMon_Case6:
 	ldr r0, _081C0130
 	ldr r0, [r0]
 	adds r0, #0xc
@@ -1733,7 +1733,7 @@ _081C0124:
 	b _081C0220
 	.align 2, 0
 _081C0130: .4byte 0x0203CBE8
-_081C0134:
+.LTask_ChangeSummaryMon_Case7:
 	ldr r4, _081C0158
 	ldr r0, [r4]
 	adds r0, #0x77
@@ -1753,7 +1753,7 @@ _081C014A:
 	b _081C0220
 	.align 2, 0
 _081C0158: .4byte 0x0203CBE8
-_081C015C:
+.LTask_ChangeSummaryMon_Case8:
 	ldr r4, _081C0194
 	ldr r0, [r4]
 	adds r0, #0xc
@@ -1784,13 +1784,13 @@ _081C015C:
 _081C0194: .4byte 0x0203CBE8
 _081C0198: .4byte 0x000040D3
 _081C019C: .4byte 0x020205AC
-_081C01A0:
+.LTask_ChangeSummaryMon_Case9:
 	bl SetTypeIcons
 	b _081C0220
-_081C01A6:
+.LTask_ChangeSummaryMon_Case10:
 	bl Summary_PrintMonInfo
 	b _081C0220
-_081C01AC:
+.LTask_ChangeSummaryMon_Case11:
 	ldr r0, _081C01C0
 	ldr r0, [r0]
 	ldr r1, _081C01C4
@@ -1802,7 +1802,7 @@ _081C01AC:
 	.align 2, 0
 _081C01C0: .4byte 0x0203CBE8
 _081C01C4: .4byte 0x000040C0
-_081C01C8:
+.LTask_ChangeSummaryMon_Case12:
 	ldr r2, _081C01E4
 	ldr r0, _081C01E8
 	ldr r0, [r0]
@@ -6446,32 +6446,32 @@ Task_PrintInfoPage: @ 0x081C2734
 _081C275C: .4byte 0x03005B68
 _081C2760: .4byte 0x081C2764
 _081C2764: @ jump table
-	.4byte _081C2780 @ case 0
-	.4byte _081C2786 @ case 1
-	.4byte _081C278C @ case 2
-	.4byte _081C2792 @ case 3
-	.4byte _081C2798 @ case 4
-	.4byte _081C279E @ case 5
-	.4byte _081C27A4 @ case 6
-_081C2780:
+	.4byte .LTask_PrintInfoPage_Case0 @ case 0
+	.4byte .LTask_PrintInfoPage_Case1 @ case 1
+	.4byte .LTask_PrintInfoPage_Case2 @ case 2
+	.4byte .LTask_PrintInfoPage_Case3 @ case 3
+	.4byte .LTask_PrintInfoPage_Case4 @ case 4
+	.4byte .LTask_PrintInfoPage_Case5 @ case 5
+	.4byte .LTask_PrintInfoPage_Case6 @ case 6
+.LTask_PrintInfoPage_Case0:
 	bl PrintMonOTID
 	b _081C27AC
-_081C2786:
+.LTask_PrintInfoPage_Case1:
 	bl PrintEggOTID
 	b _081C27AC
-_081C278C:
+.LTask_PrintInfoPage_Case2:
 	bl PrintMonAbilityDescription
 	b _081C27AC
-_081C2792:
+.LTask_PrintInfoPage_Case3:
 	bl PrintMonAbilityName
 	b _081C27AC
-_081C2798:
+.LTask_PrintInfoPage_Case4:
 	bl BufferMonTrainerMemo
 	b _081C27AC
-_081C279E:
+.LTask_PrintInfoPage_Case5:
 	bl PrintMonTrainerMemo
 	b _081C27AC
-_081C27A4:
+.LTask_PrintInfoPage_Case6:
 	adds r0, r2, #0
 	bl DestroyTask
 	b _081C27B2
@@ -7298,36 +7298,36 @@ Task_PrintSkillsPage: @ 0x081C2DE0
 _081C2E08: .4byte 0x03005B68
 _081C2E0C: .4byte 0x081C2E10
 _081C2E10: @ jump table
-	.4byte _081C2E30 @ case 0
-	.4byte _081C2E36 @ case 1
-	.4byte _081C2E3C @ case 2
-	.4byte _081C2E42 @ case 3
-	.4byte _081C2E48 @ case 4
-	.4byte _081C2E4E @ case 5
-	.4byte _081C2E54 @ case 6
-	.4byte _081C2E5A @ case 7
-_081C2E30:
+	.4byte .LTask_PrintSkillsPage_Case0 @ case 0
+	.4byte .LTask_PrintSkillsPage_Case1 @ case 1
+	.4byte .LTask_PrintSkillsPage_Case2 @ case 2
+	.4byte .LTask_PrintSkillsPage_Case3 @ case 3
+	.4byte .LTask_PrintSkillsPage_Case4 @ case 4
+	.4byte .LTask_PrintSkillsPage_Case5 @ case 5
+	.4byte .LTask_PrintSkillsPage_Case6 @ case 6
+	.4byte .LTask_PrintSkillsPage_Case7 @ case 7
+.LTask_PrintSkillsPage_Case0:
 	bl PrintHeldItemName
 	b _081C2E62
-_081C2E36:
+.LTask_PrintSkillsPage_Case1:
 	bl PrintRibbonCount
 	b _081C2E62
-_081C2E3C:
+.LTask_PrintSkillsPage_Case2:
 	bl BufferLeftColumnStats
 	b _081C2E62
-_081C2E42:
+.LTask_PrintSkillsPage_Case3:
 	bl sub_081C303C
 	b _081C2E62
-_081C2E48:
+.LTask_PrintSkillsPage_Case4:
 	bl BufferRightColumnStats
 	b _081C2E62
-_081C2E4E:
+.LTask_PrintSkillsPage_Case5:
 	bl ShowPokemonSummaryScreenSet40EF
 	b _081C2E62
-_081C2E54:
+.LTask_PrintSkillsPage_Case6:
 	bl PrintExpPointsNextLevel
 	b _081C2E62
-_081C2E5A:
+.LTask_PrintSkillsPage_Case7:
 	adds r0, r2, #0
 	bl DestroyTask
 	b _081C2E68
@@ -7815,31 +7815,31 @@ Task_PrintBattleMoves: @ 0x081C3244
 _081C326C: .4byte 0x03005B68
 _081C3270: .4byte 0x081C3274
 _081C3274: @ jump table
-	.4byte _081C3294 @ case 0
-	.4byte _081C329C @ case 1
-	.4byte _081C32A4 @ case 2
-	.4byte _081C32AC @ case 3
-	.4byte _081C32B4 @ case 4
-	.4byte _081C32D0 @ case 5
-	.4byte _081C3312 @ case 6
-	.4byte _081C3348 @ case 7
-_081C3294:
+	.4byte .LTask_PrintBattleMoves_Case0 @ case 0
+	.4byte .LTask_PrintBattleMoves_Case1 @ case 1
+	.4byte .LTask_PrintBattleMoves_Case2 @ case 2
+	.4byte .LTask_PrintBattleMoves_Case3 @ case 3
+	.4byte .LTask_PrintBattleMoves_Case4 @ case 4
+	.4byte .LTask_PrintBattleMoves_Case5 @ case 5
+	.4byte .LTask_PrintBattleMoves_Case6 @ case 6
+	.4byte .LTask_PrintBattleMoves_Case7 @ case 7
+.LTask_PrintBattleMoves_Case0:
 	movs r0, #0
 	bl PrintMoveNameAndPP
 	b _081C3350
-_081C329C:
+.LTask_PrintBattleMoves_Case1:
 	movs r0, #1
 	bl PrintMoveNameAndPP
 	b _081C3350
-_081C32A4:
+.LTask_PrintBattleMoves_Case2:
 	movs r0, #2
 	bl PrintMoveNameAndPP
 	b _081C3350
-_081C32AC:
+.LTask_PrintBattleMoves_Case3:
 	movs r0, #3
 	bl PrintMoveNameAndPP
 	b _081C3350
-_081C32B4:
+.LTask_PrintBattleMoves_Case4:
 	ldr r0, _081C32C8
 	ldr r0, [r0]
 	ldr r1, _081C32CC
@@ -7852,7 +7852,7 @@ _081C32B4:
 	.align 2, 0
 _081C32C8: .4byte 0x0203CBE8
 _081C32CC: .4byte 0x000040BC
-_081C32D0:
+.LTask_PrintBattleMoves_Case5:
 	ldr r0, _081C32F4
 	ldr r1, [r0]
 	ldr r2, _081C32F8
@@ -7883,7 +7883,7 @@ _081C3304:
 	ldrh r0, [r1]
 	strh r0, [r4, #2]
 	b _081C3350
-_081C3312:
+.LTask_PrintBattleMoves_Case6:
 	ldr r0, _081C333C
 	ldr r1, [r0]
 	ldr r2, _081C3340
@@ -7907,7 +7907,7 @@ _081C3312:
 _081C333C: .4byte 0x0203CBE8
 _081C3340: .4byte 0x000040BC
 _081C3344: .4byte 0x00FFFFFF
-_081C3348:
+.LTask_PrintBattleMoves_Case7:
 	adds r0, r2, #0
 	bl DestroyTask
 	b _081C3356
@@ -8208,30 +8208,30 @@ Task_PrintContestMoves: @ 0x081C3590
 _081C35B8: .4byte 0x03005B68
 _081C35BC: .4byte 0x081C35C0
 _081C35C0: @ jump table
-	.4byte _081C35DC @ case 0
-	.4byte _081C35E4 @ case 1
-	.4byte _081C35EC @ case 2
-	.4byte _081C35F4 @ case 3
-	.4byte _081C35FC @ case 4
-	.4byte _081C3618 @ case 5
-	.4byte _081C3654 @ case 6
-_081C35DC:
+	.4byte .LTask_PrintContestMoves_Case0 @ case 0
+	.4byte .LTask_PrintContestMoves_Case1 @ case 1
+	.4byte .LTask_PrintContestMoves_Case2 @ case 2
+	.4byte .LTask_PrintContestMoves_Case3 @ case 3
+	.4byte .LTask_PrintContestMoves_Case4 @ case 4
+	.4byte .LTask_PrintContestMoves_Case5 @ case 5
+	.4byte .LTask_PrintContestMoves_Case6 @ case 6
+.LTask_PrintContestMoves_Case0:
 	movs r0, #0
 	bl PrintMoveNameAndPP
 	b _081C365C
-_081C35E4:
+.LTask_PrintContestMoves_Case1:
 	movs r0, #1
 	bl PrintMoveNameAndPP
 	b _081C365C
-_081C35EC:
+.LTask_PrintContestMoves_Case2:
 	movs r0, #2
 	bl PrintMoveNameAndPP
 	b _081C365C
-_081C35F4:
+.LTask_PrintContestMoves_Case3:
 	movs r0, #3
 	bl PrintMoveNameAndPP
 	b _081C365C
-_081C35FC:
+.LTask_PrintContestMoves_Case4:
 	ldr r0, _081C3610
 	ldr r0, [r0]
 	ldr r1, _081C3614
@@ -8244,7 +8244,7 @@ _081C35FC:
 	.align 2, 0
 _081C3610: .4byte 0x0203CBE8
 _081C3614: .4byte 0x000040BC
-_081C3618:
+.LTask_PrintContestMoves_Case5:
 	ldr r0, _081C3644
 	ldr r2, [r0]
 	ldr r1, _081C3648
@@ -8271,7 +8271,7 @@ _081C3644: .4byte 0x0203CBE8
 _081C3648: .4byte 0x000040BC
 _081C364C: .4byte 0x00FFFFFF
 _081C3650: .4byte 0x000040C6
-_081C3654:
+.LTask_PrintContestMoves_Case6:
 	adds r0, r2, #0
 	bl DestroyTask
 	b _081C3662

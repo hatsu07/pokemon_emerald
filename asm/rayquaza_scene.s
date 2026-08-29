@@ -3774,12 +3774,12 @@ Task_HandleRayDescends: @ 0x081D7EB8
 _081D7EDC: .4byte 0x03005B68
 _081D7EE0: .4byte 0x081D7EE4
 _081D7EE4: @ jump table
-	.4byte _081D7EF8 @ case 0
-	.4byte _081D7F18 @ case 1
-	.4byte _081D7F56 @ case 2
-	.4byte _081D7F76 @ case 3
-	.4byte _081D7F92 @ case 4
-_081D7EF8:
+	.4byte .LTask_HandleRayDescends_Case0 @ case 0
+	.4byte .LTask_HandleRayDescends_Case1 @ case 1
+	.4byte .LTask_HandleRayDescends_Case2 @ case 2
+	.4byte .LTask_HandleRayDescends_Case3 @ case 3
+	.4byte .LTask_HandleRayDescends_Case4 @ case 4
+.LTask_HandleRayDescends_Case0:
 	ldrh r1, [r5, #2]
 	movs r2, #2
 	ldrsh r0, [r5, r2]
@@ -3795,7 +3795,7 @@ _081D7EF8:
 	bl BeginNormalPaletteFade
 	strh r4, [r5, #2]
 	b _081D7F8A
-_081D7F18:
+.LTask_HandleRayDescends_Case1:
 	ldr r0, _081D7F48
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -3825,7 +3825,7 @@ _081D7F50:
 	adds r0, r2, #1
 	strh r0, [r5, #2]
 	b _081D7FB0
-_081D7F56:
+.LTask_HandleRayDescends_Case2:
 	ldrh r1, [r5, #2]
 	movs r2, #2
 	ldrsh r0, [r5, r2]
@@ -3842,7 +3842,7 @@ _081D7F70:
 	adds r0, r1, #1
 	strh r0, [r5, #2]
 	b _081D7FB0
-_081D7F76:
+.LTask_HandleRayDescends_Case3:
 	ldrh r0, [r5, #2]
 	adds r0, #1
 	strh r0, [r5, #2]
@@ -3858,7 +3858,7 @@ _081D7F8A:
 	adds r0, #1
 	strh r0, [r5]
 	b _081D7FB0
-_081D7F92:
+.LTask_HandleRayDescends_Case4:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0

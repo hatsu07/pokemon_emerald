@@ -128,18 +128,18 @@ _0819A1C8:
 _0819A1D4: .4byte 0x03002360
 _0819A1D8: .4byte 0x0819A1DC
 _0819A1DC: @ jump table
-	.4byte _0819A208 @ case 0
-	.4byte _0819A260 @ case 1
-	.4byte _0819A33C @ case 2
-	.4byte _0819A41C @ case 3
-	.4byte _0819A46C @ case 4
-	.4byte _0819A508 @ case 5
-	.4byte _0819A544 @ case 6
-	.4byte _0819A54C @ case 7
-	.4byte _0819A564 @ case 8
-	.4byte _0819A57C @ case 9
-	.4byte _0819A59C @ case 10
-_0819A208:
+	.4byte .LCB2_InitSelectScreen_Case0 @ case 0
+	.4byte .LCB2_InitSelectScreen_Case1 @ case 1
+	.4byte .LCB2_InitSelectScreen_Case2 @ case 2
+	.4byte .LCB2_InitSelectScreen_Case3 @ case 3
+	.4byte .LCB2_InitSelectScreen_Case4 @ case 4
+	.4byte .LCB2_InitSelectScreen_Case5 @ case 5
+	.4byte .LCB2_InitSelectScreen_Case6 @ case 6
+	.4byte .LCB2_InitSelectScreen_Case7 @ case 7
+	.4byte .LCB2_InitSelectScreen_Case8 @ case 8
+	.4byte .LCB2_InitSelectScreen_Case9 @ case 9
+	.4byte .LCB2_InitSelectScreen_Case10 @ case 10
+.LCB2_InitSelectScreen_Case0:
 	ldr r4, _0819A250
 	ldr r0, [r4]
 	cmp r0, #0
@@ -174,7 +174,7 @@ _0819A250: .4byte 0x0203CB08
 _0819A254: .4byte 0x05006000
 _0819A258: .4byte gBattleFactoryScreenData_085DBC30
 _0819A25C: .4byte gBattleFactoryScreenData_085DBC3C
-_0819A260:
+.LCB2_InitSelectScreen_Case1:
 	ldr r5, _0819A328
 	movs r4, #0x88
 	lsls r4, r4, #3
@@ -260,7 +260,7 @@ _0819A32C: .4byte 0x0203CAFC
 _0819A330: .4byte 0x0203CB00
 _0819A334: .4byte 0x0203CB04
 _0819A338: .4byte 0x03002360
-_0819A33C:
+.LCB2_InitSelectScreen_Case2:
 	bl ResetPaletteFade
 	bl ResetSpriteData
 	bl ResetTasks
@@ -349,7 +349,7 @@ _0819A40C: .4byte 0x03001278
 _0819A410: .4byte 0x020373B4
 _0819A414: .4byte gBattleFactoryScreenData_085DBB18
 _0819A418: .4byte 0x03002360
-_0819A41C:
+.LCB2_InitSelectScreen_Case3:
 	ldr r0, _0819A464
 	ldr r1, [r0]
 	movs r0, #3
@@ -383,7 +383,7 @@ _0819A41C:
 	.align 2, 0
 _0819A464: .4byte 0x0203CB04
 _0819A468: .4byte gBattleFactoryScreenData_085DB978
-_0819A46C:
+.LCB2_InitSelectScreen_Case4:
 	ldr r0, _0819A4D8
 	bl LoadSpritePalettes
 	ldr r0, _0819A4DC
@@ -445,7 +445,7 @@ _0819A4FA:
 	b _0819A58E
 	.align 2, 0
 _0819A504: .4byte 0x03002360
-_0819A508:
+.LCB2_InitSelectScreen_Case5:
 	ldr r4, _0819A538
 	ldr r1, [r4]
 	ldrb r0, [r1, #6]
@@ -472,11 +472,11 @@ _0819A52C:
 _0819A538: .4byte 0x03001278
 _0819A53C: .4byte 0x0203CBEC
 _0819A540: .4byte 0x03002360
-_0819A544:
+.LCB2_InitSelectScreen_Case6:
 	bl Select_PrintSelectMonString
 	movs r0, #2
 	b _0819A582
-_0819A54C:
+.LCB2_InitSelectScreen_Case7:
 	bl Select_PrintMonCategory
 	movs r0, #5
 	bl PutWindowTilemap
@@ -487,7 +487,7 @@ _0819A54C:
 	b _0819A58E
 	.align 2, 0
 _0819A560: .4byte 0x03002360
-_0819A564:
+.LCB2_InitSelectScreen_Case8:
 	bl Select_PrintMonSpecies
 	movs r0, #1
 	bl PutWindowTilemap
@@ -498,7 +498,7 @@ _0819A564:
 	b _0819A58E
 	.align 2, 0
 _0819A578: .4byte 0x03002360
-_0819A57C:
+.LCB2_InitSelectScreen_Case9:
 	bl Select_PrintRentalPkmnString
 	movs r0, #0
 _0819A582:
@@ -515,7 +515,7 @@ _0819A58E:
 	b _0819A62E
 	.align 2, 0
 _0819A598: .4byte 0x03002360
-_0819A59C:
+.LCB2_InitSelectScreen_Case10:
 	ldr r0, _0819A5E0
 	movs r1, #0
 	bl CreateTask
@@ -1578,19 +1578,19 @@ _0819ADE4:
 _0819ADF0: .4byte 0x03005B60
 _0819ADF4: .4byte 0x0819ADF8
 _0819ADF8: @ jump table
-	.4byte _0819AE28 @ case 0
-	.4byte _0819AE8C @ case 1
+	.4byte .LTask_HandleSelectionScreenMenu_Case0 @ case 0
+	.4byte .LTask_HandleSelectionScreenMenu_Case1 @ case 1
 	.4byte _0819B00E @ case 2
 	.4byte _0819B00E @ case 3
 	.4byte _0819B00E @ case 4
 	.4byte _0819B00E @ case 5
 	.4byte _0819B00E @ case 6
-	.4byte _0819AE5C @ case 7
+	.4byte .LTask_HandleSelectionScreenMenu_Case7 @ case 7
 	.4byte _0819B00E @ case 8
 	.4byte _0819B00E @ case 9
-	.4byte _0819AFA0 @ case 10
-	.4byte _0819AFFC @ case 11
-_0819AE28:
+	.4byte .LTask_HandleSelectionScreenMenu_Case10 @ case 10
+	.4byte .LTask_HandleSelectionScreenMenu_Case11 @ case 11
+.LTask_HandleSelectionScreenMenu_Case0:
 	ldr r0, _0819AE50
 	ldr r1, [r0]
 	ldrb r0, [r1, #6]
@@ -1615,7 +1615,7 @@ _0819AE42:
 _0819AE50: .4byte 0x03001278
 _0819AE54: .4byte 0x00000299
 _0819AE58: .4byte 0x03005B60
-_0819AE5C:
+.LTask_HandleSelectionScreenMenu_Case7:
 	ldr r4, _0819AE84
 	ldr r0, [r4]
 	movs r1, #0xa8
@@ -1639,7 +1639,7 @@ _0819AE6E:
 	.align 2, 0
 _0819AE84: .4byte 0x03001278
 _0819AE88: .4byte 0x03005B60
-_0819AE8C:
+.LTask_HandleSelectionScreenMenu_Case1:
 	ldr r2, _0819AEBC
 	ldrh r1, [r2, #0x2e]
 	movs r7, #1
@@ -1769,7 +1769,7 @@ _0819AF8A:
 	movs r0, #1
 	bl Select_UpdateMenuCursorPosition
 	b _0819B00E
-_0819AFA0:
+.LTask_HandleSelectionScreenMenu_Case10:
 	ldr r0, _0819AFEC
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -1814,7 +1814,7 @@ _0819AFEC: .4byte 0x02037C74
 _0819AFF0: .4byte 0x03001278
 _0819AFF4: .4byte 0x020377B4
 _0819AFF8: .4byte 0x020373B4
-_0819AFFC:
+.LTask_HandleSelectionScreenMenu_Case11:
 	bl Select_ShowMenuOptions
 	ldr r0, _0819B014
 	lsls r1, r5, #2
@@ -6228,13 +6228,13 @@ _0819D292:
 _0819D29C: .4byte 0x03005B60
 _0819D2A0: .4byte 0x0819D2A4
 _0819D2A4: @ jump table
-	.4byte _0819D2BC @ case 0
-	.4byte _0819D2D8 @ case 1
-	.4byte _0819D2F4 @ case 2
-	.4byte _0819D324 @ case 3
-	.4byte _0819D3D8 @ case 4
-	.4byte _0819D422 @ case 5
-_0819D2BC:
+	.4byte .LSwap_Task_ScreenInfoTransitionOut_Case0 @ case 0
+	.4byte .LSwap_Task_ScreenInfoTransitionOut_Case1 @ case 1
+	.4byte .LSwap_Task_ScreenInfoTransitionOut_Case2 @ case 2
+	.4byte .LSwap_Task_ScreenInfoTransitionOut_Case3 @ case 3
+	.4byte .LSwap_Task_ScreenInfoTransitionOut_Case4 @ case 4
+	.4byte .LSwap_Task_ScreenInfoTransitionOut_Case5 @ case 5
+.LSwap_Task_ScreenInfoTransitionOut_Case0:
 	ldr r0, _0819D2D4
 	movs r1, #0xe0
 	movs r2, #0xa
@@ -6245,7 +6245,7 @@ _0819D2BC:
 	b _0819D30A
 	.align 2, 0
 _0819D2D4: .4byte gBattleFactoryScreenData_085DC1C4
-_0819D2D8:
+.LSwap_Task_ScreenInfoTransitionOut_Case1:
 	movs r0, #3
 	bl Swap_ErasePopupMenu
 	ldr r0, _0819D2F0
@@ -6259,7 +6259,7 @@ _0819D2D8:
 	b _0819D44A
 	.align 2, 0
 _0819D2F0: .4byte 0x03005B60
-_0819D2F4:
+.LSwap_Task_ScreenInfoTransitionOut_Case2:
 	movs r0, #0x80
 	lsls r0, r0, #7
 	ldr r1, _0819D31C
@@ -6283,7 +6283,7 @@ _0819D30A:
 	.align 2, 0
 _0819D31C: .4byte gBattleFactoryScreenData_085D9C38
 _0819D320: .4byte 0x03005B60
-_0819D324:
+.LSwap_Task_ScreenInfoTransitionOut_Case3:
 	ldr r0, _0819D388
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -6366,7 +6366,7 @@ _0819D398:
 	.align 2, 0
 _0819D3D0: .4byte 0x0819D00D
 _0819D3D4: .4byte 0x03005B60
-_0819D3D8:
+.LSwap_Task_ScreenInfoTransitionOut_Case4:
 	lsls r0, r5, #2
 	adds r0, r0, r5
 	lsls r0, r0, #3
@@ -6403,7 +6403,7 @@ _0819D41C:
 	subs r0, #1
 	strh r0, [r6, #0xc]
 	b _0819D44A
-_0819D422:
+.LSwap_Task_ScreenInfoTransitionOut_Case5:
 	lsls r0, r5, #2
 	adds r0, r0, r5
 	lsls r0, r0, #3
@@ -6474,16 +6474,16 @@ _0819D498: .4byte 0x03001280
 _0819D49C: .4byte 0x03005B60
 _0819D4A0: .4byte 0x0819D4A4
 _0819D4A4: @ jump table
-	.4byte _0819D4C8 @ case 0
-	.4byte _0819D550 @ case 1
-	.4byte _0819D596 @ case 2
-	.4byte _0819D5DC @ case 3
-	.4byte _0819D5F8 @ case 4
-	.4byte _0819D610 @ case 5
-	.4byte _0819D61E @ case 6
-	.4byte _0819D630 @ case 7
-	.4byte _0819D698 @ case 8
-_0819D4C8:
+	.4byte .LSwap_Task_ScreenInfoTransitionIn_Case0 @ case 0
+	.4byte .LSwap_Task_ScreenInfoTransitionIn_Case1 @ case 1
+	.4byte .LSwap_Task_ScreenInfoTransitionIn_Case2 @ case 2
+	.4byte .LSwap_Task_ScreenInfoTransitionIn_Case3 @ case 3
+	.4byte .LSwap_Task_ScreenInfoTransitionIn_Case4 @ case 4
+	.4byte .LSwap_Task_ScreenInfoTransitionIn_Case5 @ case 5
+	.4byte .LSwap_Task_ScreenInfoTransitionIn_Case6 @ case 6
+	.4byte .LSwap_Task_ScreenInfoTransitionIn_Case7 @ case 7
+	.4byte .LSwap_Task_ScreenInfoTransitionIn_Case8 @ case 8
+.LSwap_Task_ScreenInfoTransitionIn_Case0:
 	ldr r0, [r3]
 	ldrb r7, [r0, #0x14]
 	cmp r7, #1
@@ -6547,7 +6547,7 @@ _0819D510:
 	.align 2, 0
 _0819D548: .4byte 0x0819D00D
 _0819D54C: .4byte 0x03005B60
-_0819D550:
+.LSwap_Task_ScreenInfoTransitionIn_Case1:
 	adds r0, r5, r6
 	lsls r0, r0, #3
 	mov r1, r8
@@ -6583,7 +6583,7 @@ _0819D590:
 	subs r0, #1
 	strh r0, [r5, #0xc]
 	b _0819D6C0
-_0819D596:
+.LSwap_Task_ScreenInfoTransitionIn_Case2:
 	adds r0, r5, r6
 	lsls r0, r0, #3
 	mov r1, r8
@@ -6618,7 +6618,7 @@ _0819D5B2:
 	.align 2, 0
 _0819D5D4: .4byte 0x020377B4
 _0819D5D8: .4byte gBattleFactoryScreenData_085D9C38
-_0819D5DC:
+.LSwap_Task_ScreenInfoTransitionIn_Case3:
 	movs r0, #0x80
 	lsls r0, r0, #7
 	ldr r1, _0819D5F4
@@ -6632,7 +6632,7 @@ _0819D5DC:
 	b _0819D678
 	.align 2, 0
 _0819D5F4: .4byte gBattleFactoryScreenData_085D9C38
-_0819D5F8:
+.LSwap_Task_ScreenInfoTransitionIn_Case4:
 	ldr r0, _0819D60C
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -6644,13 +6644,13 @@ _0819D5F8:
 	b _0819D678
 	.align 2, 0
 _0819D60C: .4byte 0x02037C74
-_0819D610:
+.LSwap_Task_ScreenInfoTransitionIn_Case5:
 	movs r0, #1
 	bl Swap_PrintOneActionString
 	movs r0, #3
 	bl PutWindowTilemap
 	b _0819D678
-_0819D61E:
+.LSwap_Task_ScreenInfoTransitionIn_Case6:
 	movs r0, #5
 	movs r1, #0
 	bl FillWindowPixelBuffer
@@ -6658,7 +6658,7 @@ _0819D61E:
 	movs r1, #2
 	bl CopyWindowToVram
 	b _0819D678
-_0819D630:
+.LSwap_Task_ScreenInfoTransitionIn_Case7:
 	ldr r0, _0819D644
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x14]
@@ -6707,7 +6707,7 @@ _0819D688: .4byte 0x085DC0D5
 _0819D68C: .4byte 0x03001280
 _0819D690: .4byte 0x020205AC
 _0819D694: .4byte 0x03005B60
-_0819D698:
+.LSwap_Task_ScreenInfoTransitionIn_Case8:
 	bl Swap_PrintMonSpecies3
 	bl sub_0819E7FC
 	ldr r0, _0819D6CC
@@ -6774,12 +6774,12 @@ _0819D70C: .4byte 0x03001280
 _0819D710: .4byte 0x03005B60
 _0819D714: .4byte 0x0819D718
 _0819D718: @ jump table
-	.4byte _0819D72C @ case 0
-	.4byte _0819D740 @ case 1
-	.4byte _0819D774 @ case 2
-	.4byte _0819D7A4 @ case 3
-	.4byte _0819D898 @ case 4
-_0819D72C:
+	.4byte .LSwap_Task_SwitchPartyScreen_Case0 @ case 0
+	.4byte .LSwap_Task_SwitchPartyScreen_Case1 @ case 1
+	.4byte .LSwap_Task_SwitchPartyScreen_Case2 @ case 2
+	.4byte .LSwap_Task_SwitchPartyScreen_Case3 @ case 3
+	.4byte .LSwap_Task_SwitchPartyScreen_Case4 @ case 4
+.LSwap_Task_SwitchPartyScreen_Case0:
 	bl Swap_PrintMonSpecies3
 	ldr r0, _0819D73C
 	adds r1, r7, r6
@@ -6788,7 +6788,7 @@ _0819D72C:
 	b _0819D87E
 	.align 2, 0
 _0819D73C: .4byte 0x03005B60
-_0819D740:
+.LSwap_Task_SwitchPartyScreen_Case1:
 	bl sub_0819E7FC
 	ldr r2, _0819D768
 	ldr r0, _0819D76C
@@ -6812,7 +6812,7 @@ _0819D740:
 _0819D768: .4byte 0x020205AC
 _0819D76C: .4byte 0x03001280
 _0819D770: .4byte 0x03005B60
-_0819D774:
+.LSwap_Task_SwitchPartyScreen_Case2:
 	ldr r0, _0819D794
 	movs r1, #0
 	bl CreateTask
@@ -6833,7 +6833,7 @@ _0819D794: .4byte 0x0819CE15
 _0819D798: .4byte 0x03005B60
 _0819D79C: .4byte 0x03001280
 _0819D7A0: .4byte 0x0819CD4D
-_0819D7A4:
+.LSwap_Task_SwitchPartyScreen_Case3:
 	ldr r0, _0819D7E0
 	bl FuncIsActiveTask
 	lsls r0, r0, #0x18
@@ -6952,7 +6952,7 @@ _0819D888: .4byte 0x020205AC
 _0819D88C: .4byte 0x03001280
 _0819D890: .4byte 0x03005B60
 _0819D894: .4byte 0x0819CC3D
-_0819D898:
+.LSwap_Task_SwitchPartyScreen_Case4:
 	adds r0, r7, r6
 	lsls r0, r0, #3
 	adds r0, r0, r3
@@ -7037,23 +7037,23 @@ _0819D91A:
 _0819D924: .4byte 0x03002360
 _0819D928: .4byte 0x0819D92C
 _0819D92C: @ jump table
-	.4byte _0819D96C @ case 0
-	.4byte _0819D9BC @ case 1
-	.4byte _0819DA90 @ case 2
-	.4byte _0819DB50 @ case 3
-	.4byte _0819DB7C @ case 4
-	.4byte _0819DBB4 @ case 5
-	.4byte _0819DBD4 @ case 6
-	.4byte _0819DBF8 @ case 7
-	.4byte _0819DC18 @ case 8
-	.4byte _0819DC24 @ case 9
-	.4byte _0819DC4C @ case 10
-	.4byte _0819DC58 @ case 11
-	.4byte _0819DC80 @ case 12
-	.4byte _0819DC94 @ case 13
-	.4byte _0819DCAC @ case 14
-	.4byte _0819DD24 @ case 15
-_0819D96C:
+	.4byte .LCB2_InitSwapScreen_Case0 @ case 0
+	.4byte .LCB2_InitSwapScreen_Case1 @ case 1
+	.4byte .LCB2_InitSwapScreen_Case2 @ case 2
+	.4byte .LCB2_InitSwapScreen_Case3 @ case 3
+	.4byte .LCB2_InitSwapScreen_Case4 @ case 4
+	.4byte .LCB2_InitSwapScreen_Case5 @ case 5
+	.4byte .LCB2_InitSwapScreen_Case6 @ case 6
+	.4byte .LCB2_InitSwapScreen_Case7 @ case 7
+	.4byte .LCB2_InitSwapScreen_Case8 @ case 8
+	.4byte .LCB2_InitSwapScreen_Case9 @ case 9
+	.4byte .LCB2_InitSwapScreen_Case10 @ case 10
+	.4byte .LCB2_InitSwapScreen_Case11 @ case 11
+	.4byte .LCB2_InitSwapScreen_Case12 @ case 12
+	.4byte .LCB2_InitSwapScreen_Case13 @ case 13
+	.4byte .LCB2_InitSwapScreen_Case14 @ case 14
+	.4byte .LCB2_InitSwapScreen_Case15 @ case 15
+.LCB2_InitSwapScreen_Case0:
 	movs r0, #0
 	bl SetHBlankCallback
 	movs r0, #0
@@ -7084,7 +7084,7 @@ _0819D9AC: .4byte 0x05006000
 _0819D9B0: .4byte gBattleFactoryScreenData_085DC164
 _0819D9B4: .4byte gBattleFactoryScreenData_085DC174
 _0819D9B8: .4byte 0x03002360
-_0819D9BC:
+.LCB2_InitSwapScreen_Case1:
 	ldr r5, _0819DA80
 	movs r4, #0x88
 	lsls r4, r4, #3
@@ -7167,7 +7167,7 @@ _0819DA80: .4byte 0x0203CB0C
 _0819DA84: .4byte 0x0203CB10
 _0819DA88: .4byte 0x0203CB14
 _0819DA8C: .4byte 0x0203CB18
-_0819DA90:
+.LCB2_InitSwapScreen_Case2:
 	bl ResetPaletteFade
 	bl ResetSpriteData
 	bl ResetTasks
@@ -7240,7 +7240,7 @@ _0819DB40: .4byte gBattleFactoryScreenData_085DBAD8
 _0819DB44: .4byte gBattleFactoryScreenData_085DC1C4
 _0819DB48: .4byte gBattleFactoryScreenData_085DBB18
 _0819DB4C: .4byte 0x03002360
-_0819DB50:
+.LCB2_InitSwapScreen_Case3:
 	ldr r0, _0819DB74
 	ldr r1, [r0]
 	movs r0, #3
@@ -7259,7 +7259,7 @@ _0819DB50:
 	.align 2, 0
 _0819DB74: .4byte 0x0203CB18
 _0819DB78: .4byte gBattleFactoryScreenData_085DB978
-_0819DB7C:
+.LCB2_InitSwapScreen_Case4:
 	ldr r0, _0819DBA0
 	bl LoadSpritePalettes
 	ldr r0, _0819DBA4
@@ -7279,7 +7279,7 @@ _0819DBA4: .4byte gBattleFactoryScreenData_085DBE58
 _0819DBA8: .4byte gBattleFactoryScreenData_085DBEA8
 _0819DBAC: .4byte 0x0819C4E5
 _0819DBB0: .4byte 0x03002360
-_0819DBB4:
+.LCB2_InitSwapScreen_Case5:
 	ldr r0, _0819DBCC
 	ldr r1, [r0]
 	ldrb r0, [r1, #0x15]
@@ -7296,7 +7296,7 @@ _0819DBC4:
 	.align 2, 0
 _0819DBCC: .4byte 0x03001280
 _0819DBD0: .4byte 0x0203CBEC
-_0819DBD4:
+.LCB2_InitSwapScreen_Case6:
 	bl Swap_InitStruct
 	bl Swap_InitAllSprites
 	ldr r0, _0819DBF4
@@ -7311,7 +7311,7 @@ _0819DBEA:
 	b _0819DD0E
 	.align 2, 0
 _0819DBF4: .4byte 0x03001280
-_0819DBF8:
+.LCB2_InitSwapScreen_Case7:
 	ldr r0, _0819DC10
 	bl Swap_PrintOnInfoWindow
 	movs r0, #2
@@ -7324,12 +7324,12 @@ _0819DBF8:
 	.align 2, 0
 _0819DC10: .4byte 0x085DC0C2
 _0819DC14: .4byte 0x03002360
-_0819DC18:
+.LCB2_InitSwapScreen_Case8:
 	bl Swap_PrintMonCategory
 	movs r0, #8
 	bl PutWindowTilemap
 	b _0819DD0E
-_0819DC24:
+.LCB2_InitSwapScreen_Case9:
 	ldr r0, _0819DC44
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x15]
@@ -7347,12 +7347,12 @@ _0819DC32:
 	.align 2, 0
 _0819DC44: .4byte 0x03001280
 _0819DC48: .4byte 0x03002360
-_0819DC4C:
+.LCB2_InitSwapScreen_Case10:
 	bl Swap_PrintPkmnSwap
 	movs r0, #0
 	bl PutWindowTilemap
 	b _0819DD0E
-_0819DC58:
+.LCB2_InitSwapScreen_Case11:
 	ldr r0, _0819DC78
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x15]
@@ -7370,7 +7370,7 @@ _0819DC66:
 	.align 2, 0
 _0819DC78: .4byte 0x03001280
 _0819DC7C: .4byte 0x03002360
-_0819DC80:
+.LCB2_InitSwapScreen_Case12:
 	ldr r0, _0819DC90
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x15]
@@ -7380,7 +7380,7 @@ _0819DC80:
 	b _0819DD0E
 	.align 2, 0
 _0819DC90: .4byte 0x03001280
-_0819DC94:
+.LCB2_InitSwapScreen_Case13:
 	bl Swap_PrintActionStrings2
 	movs r0, #3
 	bl PutWindowTilemap
@@ -7391,7 +7391,7 @@ _0819DC94:
 	b _0819DD16
 	.align 2, 0
 _0819DCA8: .4byte 0x03002360
-_0819DCAC:
+.LCB2_InitSwapScreen_Case14:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -7442,7 +7442,7 @@ _0819DD16:
 	b _0819DDB2
 	.align 2, 0
 _0819DD20: .4byte 0x03002360
-_0819DD24:
+.LCB2_InitSwapScreen_Case15:
 	ldr r0, _0819DD64
 	movs r1, #0
 	bl CreateTask
@@ -10312,12 +10312,12 @@ _0819F3A8: .4byte 0x03001280
 _0819F3AC: .4byte 0x03005B60
 _0819F3B0: .4byte 0x0819F3B4
 _0819F3B4: @ jump table
-	.4byte _0819F3C8 @ case 0
-	.4byte _0819F3E4 @ case 1
-	.4byte _0819F418 @ case 2
-	.4byte _0819F434 @ case 3
-	.4byte _0819F454 @ case 4
-_0819F3C8:
+	.4byte .LTask_SwapCantHaveSameMons_Case0 @ case 0
+	.4byte .LTask_SwapCantHaveSameMons_Case1 @ case 1
+	.4byte .LTask_SwapCantHaveSameMons_Case2 @ case 2
+	.4byte .LTask_SwapCantHaveSameMons_Case3 @ case 3
+	.4byte .LTask_SwapCantHaveSameMons_Case4 @ case 4
+.LTask_SwapCantHaveSameMons_Case0:
 	ldr r0, _0819F3DC
 	bl Swap_PrintOnInfoWindow
 	ldr r0, _0819F3E0
@@ -10329,7 +10329,7 @@ _0819F3C8:
 	.align 2, 0
 _0819F3DC: .4byte 0x085DC141
 _0819F3E0: .4byte 0x03001280
-_0819F3E4:
+.LTask_SwapCantHaveSameMons_Case1:
 	ldr r0, _0819F410
 	ldrh r1, [r0, #0x2e]
 	movs r0, #1
@@ -10353,7 +10353,7 @@ _0819F3F8:
 	.align 2, 0
 _0819F410: .4byte 0x03002360
 _0819F414: .4byte 0x03001280
-_0819F418:
+.LTask_SwapCantHaveSameMons_Case2:
 	ldr r0, [r3]
 	adds r0, #0x30
 	ldrb r0, [r0]
@@ -10366,7 +10366,7 @@ _0819F418:
 	movs r1, #2
 	bl CopyWindowToVram
 	b _0819F43A
-_0819F434:
+.LTask_SwapCantHaveSameMons_Case3:
 	ldr r0, _0819F44C
 	bl Swap_PrintOnInfoWindow
 _0819F43A:
@@ -10381,7 +10381,7 @@ _0819F43A:
 	.align 2, 0
 _0819F44C: .4byte 0x085DC0D5
 _0819F450: .4byte 0x03005B60
-_0819F454:
+.LTask_SwapCantHaveSameMons_Case4:
 	bl Swap_PrintMonSpecies3
 	bl sub_0819E7FC
 	ldr r0, _0819F47C

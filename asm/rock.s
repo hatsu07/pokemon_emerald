@@ -395,12 +395,12 @@ _0811156C: .4byte 0x02022ACE
 _08111570: .4byte 0x0000FFFF
 _08111574: .4byte 0x08111578
 _08111578: @ jump table
-	.4byte _0811158C @ case 0
-	.4byte _081115CE @ case 1
-	.4byte _081115E8 @ case 2
-	.4byte _0811162A @ case 3
-	.4byte _0811164C @ case 4
-_0811158C:
+	.4byte .LAnimTask_LoadSandstormBackground_Step_Case0 @ case 0
+	.4byte .LAnimTask_LoadSandstormBackground_Step_Case1 @ case 1
+	.4byte .LAnimTask_LoadSandstormBackground_Step_Case2 @ case 2
+	.4byte .LAnimTask_LoadSandstormBackground_Step_Case3 @ case 3
+	.4byte .LAnimTask_LoadSandstormBackground_Step_Case4 @ case 4
+.LAnimTask_LoadSandstormBackground_Step_Case0:
 	adds r0, r4, r5
 	lsls r0, r0, #3
 	adds r4, r0, r2
@@ -433,7 +433,7 @@ _0811158C:
 	strh r0, [r4, #0x20]
 	strh r5, [r4, #0x1e]
 	b _0811168A
-_081115CE:
+.LAnimTask_LoadSandstormBackground_Step_Case1:
 	adds r0, r4, r5
 	lsls r0, r0, #3
 	adds r1, r0, r2
@@ -447,7 +447,7 @@ _081115CE:
 	movs r0, #7
 	strh r0, [r1, #0x1e]
 	b _08111640
-_081115E8:
+.LAnimTask_LoadSandstormBackground_Step_Case2:
 	adds r0, r4, r5
 	lsls r0, r0, #3
 	adds r4, r0, r2
@@ -480,7 +480,7 @@ _081115E8:
 	strh r0, [r4, #0x20]
 	strh r1, [r4, #0x1e]
 	b _0811168A
-_0811162A:
+.LAnimTask_LoadSandstormBackground_Step_Case3:
 	mov r0, sp
 	bl GetBattleAnimBg1Data
 	mov r0, sp
@@ -497,7 +497,7 @@ _08111640:
 	b _0811168A
 	.align 2, 0
 _08111648: .4byte 0x03005B60
-_0811164C:
+.LAnimTask_LoadSandstormBackground_Step_Case4:
 	bl IsContest
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -853,12 +853,12 @@ _0811190E:
 _08111918: .4byte 0x03005B60
 _0811191C: .4byte 0x08111920
 _08111920: @ jump table
-	.4byte _08111934 @ case 0
-	.4byte _08111998 @ case 1
-	.4byte _081119A0 @ case 2
-	.4byte _081119FC @ case 3
-	.4byte _08111A4E @ case 4
-_08111934:
+	.4byte .LAnimTask_Rollout_Step_Case0 @ case 0
+	.4byte .LAnimTask_Rollout_Step_Case1 @ case 1
+	.4byte .LAnimTask_Rollout_Step_Case2 @ case 2
+	.4byte .LAnimTask_Rollout_Step_Case3 @ case 3
+	.4byte .LAnimTask_Rollout_Step_Case4 @ case 4
+.LAnimTask_Rollout_Step_Case0:
 	ldrh r2, [r4, #0x14]
 	ldrh r0, [r4, #0x10]
 	subs r2, r2, r0
@@ -908,12 +908,12 @@ _08111984:
 	b _08111A5C
 	.align 2, 0
 _08111994: .4byte 0x020205AC
-_08111998:
+.LAnimTask_Rollout_Step_Case1:
 	ldrh r0, [r4, #0x1e]
 	subs r0, #1
 	strh r0, [r4, #0x1e]
 	b _08111A40
-_081119A0:
+.LAnimTask_Rollout_Step_Case2:
 	ldrh r0, [r4, #0x1a]
 	subs r0, #1
 	strh r0, [r4, #0x1a]
@@ -961,7 +961,7 @@ _081119CA:
 	b _08111A5C
 	.align 2, 0
 _081119F8: .4byte 0x020205AC
-_081119FC:
+.LAnimTask_Rollout_Step_Case3:
 	ldrh r0, [r4, #0x10]
 	ldrh r2, [r4, #0xc]
 	adds r0, r0, r2
@@ -1003,7 +1003,7 @@ _08111A40:
 	adds r0, #1
 	strh r0, [r4, #8]
 	b _08111A5C
-_08111A4E:
+.LAnimTask_Rollout_Step_Case4:
 	movs r1, #0x1e
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
@@ -1035,30 +1035,30 @@ CreateRolloutDirtSprite: @ 0x08111A64
 	.align 2, 0
 _08111A80: .4byte 0x08111A84
 _08111A84: @ jump table
-	.4byte _08111A98 @ case 0
-	.4byte _08111AA4 @ case 1
-	.4byte _08111AA4 @ case 2
-	.4byte _08111AB0 @ case 3
-	.4byte _08111ABC @ case 4
-_08111A98:
+	.4byte .LCreateRolloutDirtSprite_Case0 @ case 0
+	.4byte .LCreateRolloutDirtSprite_Case1_2 @ case 1
+	.4byte .LCreateRolloutDirtSprite_Case1_2 @ case 2
+	.4byte .LCreateRolloutDirtSprite_Case3 @ case 3
+	.4byte .LCreateRolloutDirtSprite_Case4 @ case 4
+.LCreateRolloutDirtSprite_Case0:
 	ldr r3, _08111AA0
 	movs r5, #0
 	b _08111AC0
 	.align 2, 0
 _08111AA0: .4byte gMoveTwisterParticleData
-_08111AA4:
+.LCreateRolloutDirtSprite_Case1_2:
 	ldr r3, _08111AAC
 	movs r5, #0x50
 	b _08111AC0
 	.align 2, 0
 _08111AAC: .4byte gRolloutRockSpriteTemplate
-_08111AB0:
+.LCreateRolloutDirtSprite_Case3:
 	ldr r3, _08111AB8
 	movs r5, #0x40
 	b _08111AC0
 	.align 2, 0
 _08111AB8: .4byte gRolloutRockSpriteTemplate
-_08111ABC:
+.LCreateRolloutDirtSprite_Case4:
 	ldr r3, _08111B5C
 	movs r5, #0x30
 _08111AC0:

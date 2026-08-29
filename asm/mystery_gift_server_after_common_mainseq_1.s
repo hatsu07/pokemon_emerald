@@ -64,38 +64,38 @@ _0801CCE4:
 	.align 2, 0
 _0801CCF0: .4byte 0x0801CCF4
 _0801CCF4: @ jump table
-	.4byte _0801CD70 @ case 0
-	.4byte _0801CD98 @ case 1
-	.4byte _0801CD9E @ case 2
-	.4byte _0801CDCC @ case 3
-	.4byte _0801CEB0 @ case 4
-	.4byte _0801CDEC @ case 5
-	.4byte _0801CE30 @ case 6
-	.4byte _0801CEC4 @ case 7
-	.4byte _0801CEF4 @ case 8
-	.4byte _0801CF34 @ case 9
-	.4byte _0801CF68 @ case 10
-	.4byte _0801CF98 @ case 11
-	.4byte _0801CFC0 @ case 12
-	.4byte _0801D020 @ case 13
-	.4byte _0801CFEC @ case 14
-	.4byte _0801D088 @ case 15
-	.4byte _0801D054 @ case 16
-	.4byte _0801D0F2 @ case 17
-	.4byte _0801D0A0 @ case 18
-	.4byte _0801D0B8 @ case 19
-	.4byte _0801D0E4 @ case 20
-	.4byte _0801D150 @ case 21
-	.4byte _0801D100 @ case 22
-	.4byte _0801D12C @ case 23
-	.4byte _0801D178 @ case 24
-	.4byte _0801D182 @ case 25
-	.4byte _0801D18C @ case 26
-	.4byte _0801D1C8 @ case 27
-	.4byte _0801D200 @ case 28
-	.4byte _0801D22C @ case 29
-	.4byte _0801CE6C @ case 30
-_0801CD70:
+	.4byte .Lcommon_mainseq_4_Case0 @ case 0
+	.4byte .Lcommon_mainseq_4_Case1 @ case 1
+	.4byte .Lcommon_mainseq_4_Case2 @ case 2
+	.4byte .Lcommon_mainseq_4_Case3 @ case 3
+	.4byte .Lcommon_mainseq_4_Case4 @ case 4
+	.4byte .Lcommon_mainseq_4_Case5 @ case 5
+	.4byte .Lcommon_mainseq_4_Case6 @ case 6
+	.4byte .Lcommon_mainseq_4_Case7 @ case 7
+	.4byte .Lcommon_mainseq_4_Case8 @ case 8
+	.4byte .Lcommon_mainseq_4_Case9 @ case 9
+	.4byte .Lcommon_mainseq_4_Case10 @ case 10
+	.4byte .Lcommon_mainseq_4_Case11 @ case 11
+	.4byte .Lcommon_mainseq_4_Case12 @ case 12
+	.4byte .Lcommon_mainseq_4_Case13 @ case 13
+	.4byte .Lcommon_mainseq_4_Case14 @ case 14
+	.4byte .Lcommon_mainseq_4_Case15 @ case 15
+	.4byte .Lcommon_mainseq_4_Case16 @ case 16
+	.4byte .Lcommon_mainseq_4_Case17 @ case 17
+	.4byte .Lcommon_mainseq_4_Case18 @ case 18
+	.4byte .Lcommon_mainseq_4_Case19 @ case 19
+	.4byte .Lcommon_mainseq_4_Case20 @ case 20
+	.4byte .Lcommon_mainseq_4_Case21 @ case 21
+	.4byte .Lcommon_mainseq_4_Case22 @ case 22
+	.4byte .Lcommon_mainseq_4_Case23 @ case 23
+	.4byte .Lcommon_mainseq_4_Case24 @ case 24
+	.4byte .Lcommon_mainseq_4_Case25 @ case 25
+	.4byte .Lcommon_mainseq_4_Case26 @ case 26
+	.4byte .Lcommon_mainseq_4_Case27 @ case 27
+	.4byte .Lcommon_mainseq_4_Case28 @ case 28
+	.4byte .Lcommon_mainseq_4_Case29 @ case 29
+	.4byte .Lcommon_mainseq_4_Case30 @ case 30
+.Lcommon_mainseq_4_Case0:
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	beq _0801CD84
@@ -114,11 +114,11 @@ _0801CD84:
 	.align 2, 0
 _0801CD90: .4byte 0x082C4A74
 _0801CD94: .4byte 0x082C4AA0
-_0801CD98:
+.Lcommon_mainseq_4_Case1:
 	movs r0, #3
 	str r0, [r5, #8]
 	b _0801D238
-_0801CD9E:
+.Lcommon_mainseq_4_Case2:
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	beq _0801CDB2
@@ -140,7 +140,7 @@ _0801CDB2:
 	.align 2, 0
 _0801CDC4: .4byte 0x082C4A74
 _0801CDC8: .4byte 0x082C4AA0
-_0801CDCC:
+.Lcommon_mainseq_4_Case3:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _0801CEBA
@@ -154,7 +154,7 @@ _0801CDCC:
 	.align 2, 0
 _0801CDE4: .4byte 0x082C4A74
 _0801CDE8: .4byte 0x082C4AB8
-_0801CDEC:
+.Lcommon_mainseq_4_Case5:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _0801CE00
@@ -184,7 +184,7 @@ _0801CE20: .4byte 0x082C4A74
 _0801CE24: .4byte 0x082C4AB8
 _0801CE28: .4byte 0x00000179
 _0801CE2C: .4byte 0x082C4AA0
-_0801CE30:
+.Lcommon_mainseq_4_Case6:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _0801CE44
@@ -212,7 +212,7 @@ _0801CE5C: .4byte 0x082C4A74
 _0801CE60: .4byte 0x082C4AB8
 _0801CE64: .4byte 0x0000017F
 _0801CE68: .4byte 0x082C4AA0
-_0801CE6C:
+.Lcommon_mainseq_4_Case30:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _0801CE80
@@ -243,7 +243,7 @@ _0801CEA0: .4byte 0x082C4A74
 _0801CEA4: .4byte 0x082C4AB8
 _0801CEA8: .4byte 0x00000185
 _0801CEAC: .4byte 0x082C4AA0
-_0801CEB0:
+.Lcommon_mainseq_4_Case4:
 	ldr r1, [r5, #4]
 	ldr r0, [r4, #4]
 	cmp r1, r0
@@ -255,7 +255,7 @@ _0801CEBA:
 	ldr r0, [r4, #8]
 	str r0, [r5, #0x10]
 	b _0801D238
-_0801CEC4:
+.Lcommon_mainseq_4_Case7:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _0801CED8
@@ -277,7 +277,7 @@ _0801CED8:
 	.align 2, 0
 _0801CEEC: .4byte 0x082C4A74
 _0801CEF0: .4byte 0x082C4AB8
-_0801CEF4:
+.Lcommon_mainseq_4_Case8:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _0801CF08
@@ -306,7 +306,7 @@ _0801CF24: .4byte 0x082C4A74
 _0801CF28: .4byte 0x082C4AB8
 _0801CF2C: .4byte 0x00000199
 _0801CF30: .4byte 0x082C4AA0
-_0801CF34:
+.Lcommon_mainseq_4_Case9:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _0801CF48
@@ -329,7 +329,7 @@ _0801CF48:
 	.align 2, 0
 _0801CF60: .4byte 0x082C4A74
 _0801CF64: .4byte 0x082C4AB8
-_0801CF68:
+.Lcommon_mainseq_4_Case10:
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	beq _0801CF7A
@@ -350,7 +350,7 @@ _0801CF7A:
 _0801CF8C: .4byte 0x082C4A74
 _0801CF90: .4byte 0x000001A5
 _0801CF94: .4byte 0x082C4AA0
-_0801CF98:
+.Lcommon_mainseq_4_Case11:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _0801CFAC
@@ -369,7 +369,7 @@ _0801CFAC:
 	.align 2, 0
 _0801CFB8: .4byte 0x082C4A74
 _0801CFBC: .4byte 0x082C4AB8
-_0801CFC0:
+.Lcommon_mainseq_4_Case12:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _0801CFD4
@@ -389,7 +389,7 @@ _0801CFD4:
 	.align 2, 0
 _0801CFE4: .4byte 0x082C4A74
 _0801CFE8: .4byte 0x082C4AB8
-_0801CFEC:
+.Lcommon_mainseq_4_Case14:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _0801D000
@@ -412,7 +412,7 @@ _0801D000:
 	.align 2, 0
 _0801D018: .4byte 0x082C4A74
 _0801D01C: .4byte 0x082C4AB8
-_0801D020:
+.Lcommon_mainseq_4_Case13:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _0801D034
@@ -435,7 +435,7 @@ _0801D034:
 	.align 2, 0
 _0801D04C: .4byte 0x082C4A74
 _0801D050: .4byte 0x082C4AB8
-_0801D054:
+.Lcommon_mainseq_4_Case16:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _0801D068
@@ -459,7 +459,7 @@ _0801D068:
 	.align 2, 0
 _0801D080: .4byte 0x082C4A74
 _0801D084: .4byte 0x082C4AB8
-_0801D088:
+.Lcommon_mainseq_4_Case15:
 	ldr r2, [r4, #8]
 	cmp r2, #0
 	bne _0801D094
@@ -473,7 +473,7 @@ _0801D096:
 	movs r1, #0x19
 	bl mevent_srv_common_init_send
 	b _0801D238
-_0801D0A0:
+.Lcommon_mainseq_4_Case18:
 	ldr r2, [r4, #8]
 	cmp r2, #0
 	bne _0801D0AC
@@ -487,7 +487,7 @@ _0801D0AE:
 	movs r1, #0x10
 	bl mevent_srv_common_init_send
 	b _0801D238
-_0801D0B8:
+.Lcommon_mainseq_4_Case19:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _0801D0CC
@@ -507,21 +507,21 @@ _0801D0CC:
 	.align 2, 0
 _0801D0DC: .4byte 0x082C4A74
 _0801D0E0: .4byte 0x082C4AB8
-_0801D0E4:
+.Lcommon_mainseq_4_Case20:
 	ldr r2, [r4, #8]
 	ldr r3, [r4, #4]
 	adds r0, r5, #0
 	movs r1, #0x15
 	bl mevent_srv_common_init_send
 	b _0801D238
-_0801D0F2:
+.Lcommon_mainseq_4_Case17:
 	ldr r2, [r4, #8]
 	ldr r3, [r4, #4]
 	adds r0, r5, #0
 	movs r1, #0x1c
 	bl mevent_srv_common_init_send
 	b _0801D238
-_0801D100:
+.Lcommon_mainseq_4_Case22:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _0801D112
@@ -540,7 +540,7 @@ _0801D112:
 _0801D120: .4byte 0x082C4A74
 _0801D124: .4byte 0x000001E7
 _0801D128: .4byte 0x082C4AB8
-_0801D12C:
+.Lcommon_mainseq_4_Case23:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _0801D140
@@ -557,7 +557,7 @@ _0801D140:
 	.align 2, 0
 _0801D148: .4byte 0x082C4A74
 _0801D14C: .4byte 0x082C4AB8
-_0801D150:
+.Lcommon_mainseq_4_Case21:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _0801D162
@@ -575,19 +575,19 @@ _0801D162:
 _0801D16C: .4byte 0x082C4A74
 _0801D170: .4byte 0x000001F1
 _0801D174: .4byte 0x082C4AB8
-_0801D178:
+.Lcommon_mainseq_4_Case24:
 	ldr r0, [r4, #8]
 	str r0, [r5, #0x24]
 	ldr r0, [r4, #4]
 	str r0, [r5, #0x28]
 	b _0801D238
-_0801D182:
+.Lcommon_mainseq_4_Case25:
 	ldr r0, [r4, #8]
 	str r0, [r5, #0x2c]
 	ldr r0, [r4, #4]
 	str r0, [r5, #0x30]
 	b _0801D238
-_0801D18C:
+.Lcommon_mainseq_4_Case26:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	bne _0801D198
@@ -614,7 +614,7 @@ _0801D1A6:
 	.align 2, 0
 _0801D1C0: .4byte 0x082C4A74
 _0801D1C4: .4byte 0x082C4ACC
-_0801D1C8:
+.Lcommon_mainseq_4_Case27:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	bne _0801D1D4
@@ -640,7 +640,7 @@ _0801D1EA:
 _0801D1F4: .4byte 0x082C4A74
 _0801D1F8: .4byte 0x00000206
 _0801D1FC: .4byte 0x082C4ACC
-_0801D200:
+.Lcommon_mainseq_4_Case28:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	bne _0801D20C
@@ -661,7 +661,7 @@ _0801D218:
 _0801D220: .4byte 0x082C4A74
 _0801D224: .4byte 0x0000020B
 _0801D228: .4byte 0x082C4ACC
-_0801D22C:
+.Lcommon_mainseq_4_Case29:
 	ldr r2, [r4, #8]
 	ldr r3, [r4, #4]
 	adds r0, r5, #0

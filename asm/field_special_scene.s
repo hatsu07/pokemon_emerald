@@ -377,13 +377,13 @@ _080FBBF6:
 _080FBC00: .4byte 0x03005B68
 _080FBC04: .4byte 0x080FBC08
 _080FBC08: @ jump table
-	.4byte _080FBC20 @ case 0
-	.4byte _080FBC58 @ case 1
-	.4byte _080FBC74 @ case 2
-	.4byte _080FBCC0 @ case 3
-	.4byte _080FBCE4 @ case 4
-	.4byte _080FBD02 @ case 5
-_080FBC20:
+	.4byte .LTask_HandleTruckSequence_Case0 @ case 0
+	.4byte .LTask_HandleTruckSequence_Case1 @ case 1
+	.4byte .LTask_HandleTruckSequence_Case2 @ case 2
+	.4byte .LTask_HandleTruckSequence_Case3 @ case 3
+	.4byte .LTask_HandleTruckSequence_Case4 @ case 4
+	.4byte .LTask_HandleTruckSequence_Case5 @ case 5
+.LTask_HandleTruckSequence_Case0:
 	ldrh r0, [r4, #2]
 	adds r0, #1
 	strh r0, [r4, #2]
@@ -410,7 +410,7 @@ _080FBC30:
 	b _080FBD48
 	.align 2, 0
 _080FBC54: .4byte 0x080FB969
-_080FBC58:
+.LTask_HandleTruckSequence_Case1:
 	ldrh r0, [r4, #2]
 	adds r0, #1
 	strh r0, [r4, #2]
@@ -424,7 +424,7 @@ _080FBC58:
 	movs r0, #2
 	strh r0, [r4]
 	b _080FBD48
-_080FBC74:
+.LTask_HandleTruckSequence_Case2:
 	ldrh r0, [r4, #2]
 	adds r3, r0, #1
 	strh r3, [r4, #2]
@@ -458,7 +458,7 @@ _080FBC74:
 	.align 2, 0
 _080FBCB8: .4byte 0x02037C74
 _080FBCBC: .4byte 0x080FBA1D
-_080FBCC0:
+.LTask_HandleTruckSequence_Case3:
 	ldr r2, _080FBCE0
 	movs r0, #6
 	ldrsh r1, [r4, r0]
@@ -476,7 +476,7 @@ _080FBCC0:
 	b _080FBD48
 	.align 2, 0
 _080FBCE0: .4byte 0x03005B60
-_080FBCE4:
+.LTask_HandleTruckSequence_Case4:
 	ldrh r0, [r4, #2]
 	adds r0, #1
 	strh r0, [r4, #2]
@@ -491,7 +491,7 @@ _080FBCE4:
 	movs r0, #5
 	strh r0, [r4]
 	b _080FBD48
-_080FBD02:
+.LTask_HandleTruckSequence_Case5:
 	ldrh r0, [r4, #2]
 	adds r0, #1
 	strh r0, [r4, #2]

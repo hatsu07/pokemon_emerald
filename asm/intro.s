@@ -1434,16 +1434,16 @@ _0816D614:
 	.align 2, 0
 _0816D620: .4byte 0x0816D624
 _0816D624: @ jump table
-	.4byte _0816D648 @ case 0
-	.4byte _0816D65E @ case 1
-	.4byte _0816D67C @ case 2
-	.4byte _0816D6A0 @ case 3
-	.4byte _0816D6BC @ case 4
-	.4byte _0816D6DE @ case 5
-	.4byte _0816D6F6 @ case 6
-	.4byte _0816D752 @ case 7
-	.4byte _0816D780 @ case 8
-_0816D648:
+	.4byte .LSpriteCB_Volbeat_Case0 @ case 0
+	.4byte .LSpriteCB_Volbeat_Case1 @ case 1
+	.4byte .LSpriteCB_Volbeat_Case2 @ case 2
+	.4byte .LSpriteCB_Volbeat_Case3 @ case 3
+	.4byte .LSpriteCB_Volbeat_Case4 @ case 4
+	.4byte .LSpriteCB_Volbeat_Case5 @ case 5
+	.4byte .LSpriteCB_Volbeat_Case6 @ case 6
+	.4byte .LSpriteCB_Volbeat_Case7 @ case 7
+	.4byte .LSpriteCB_Volbeat_Case8 @ case 8
+.LSpriteCB_Volbeat_Case0:
 	ldrh r0, [r4, #0x30]
 	adds r0, #1
 	strh r0, [r4, #0x30]
@@ -1456,7 +1456,7 @@ _0816D658:
 	ldrh r0, [r4, #0x2e]
 	adds r0, #1
 	strh r0, [r4, #0x2e]
-_0816D65E:
+.LSpriteCB_Volbeat_Case1:
 	ldrh r0, [r4, #0x20]
 	subs r0, #4
 	strh r0, [r4, #0x20]
@@ -1473,7 +1473,7 @@ _0816D66E:
 	movs r0, #2
 	strh r0, [r4, #0x32]
 	b _0816D79E
-_0816D67C:
+.LSpriteCB_Volbeat_Case2:
 	ldrh r1, [r4, #0x20]
 	adds r1, #8
 	strh r1, [r4, #0x20]
@@ -1493,7 +1493,7 @@ _0816D692:
 	movs r0, #3
 	strh r0, [r4, #0x32]
 	b _0816D79E
-_0816D6A0:
+.LSpriteCB_Volbeat_Case3:
 	ldrh r0, [r4, #0x22]
 	adds r0, #4
 	strh r0, [r4, #0x22]
@@ -1508,7 +1508,7 @@ _0816D6A0:
 	movs r0, #4
 	strh r0, [r4, #0x32]
 	b _0816D79E
-_0816D6BC:
+.LSpriteCB_Volbeat_Case4:
 	ldrh r1, [r4, #0x20]
 	subs r1, #8
 	strh r1, [r4, #0x20]
@@ -1526,7 +1526,7 @@ _0816D6BC:
 	movs r0, #5
 	strh r0, [r4, #0x32]
 	b _0816D79E
-_0816D6DE:
+.LSpriteCB_Volbeat_Case5:
 	ldrh r0, [r4, #0x20]
 	adds r0, #0x3c
 	strh r0, [r4, #0x20]
@@ -1539,7 +1539,7 @@ _0816D6DE:
 	ldrh r0, [r4, #0x2e]
 	adds r0, #1
 	strh r0, [r4, #0x2e]
-_0816D6F6:
+.LSpriteCB_Volbeat_Case6:
 	ldrh r0, [r4, #0x36]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1584,7 +1584,7 @@ _0816D6F6:
 	ldrh r0, [r4, #0x2e]
 	adds r0, #1
 	b _0816D79C
-_0816D752:
+.LSpriteCB_Volbeat_Case7:
 	ldrh r0, [r4, #0x20]
 	subs r0, #2
 	strh r0, [r4, #0x20]
@@ -1606,7 +1606,7 @@ _0816D752:
 	adds r0, r4, #0
 	bl DestroySprite
 	b _0816D79E
-_0816D780:
+.LSpriteCB_Volbeat_Case8:
 	ldrh r0, [r4, #0x34]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1646,13 +1646,13 @@ _0816D7B2:
 	.align 2, 0
 _0816D7BC: .4byte 0x0816D7C0
 _0816D7C0: @ jump table
-	.4byte _0816D7D8 @ case 0
-	.4byte _0816D7EC @ case 1
-	.4byte _0816D804 @ case 2
-	.4byte _0816D848 @ case 3
-	.4byte _0816D87E @ case 4
-	.4byte _0816D8AE @ case 5
-_0816D7D8:
+	.4byte .LSpriteCB_Torchic_Case0 @ case 0
+	.4byte .LSpriteCB_Torchic_Case1 @ case 1
+	.4byte .LSpriteCB_Torchic_Case2 @ case 2
+	.4byte .LSpriteCB_Torchic_Case3 @ case 3
+	.4byte .LSpriteCB_Torchic_Case4 @ case 4
+	.4byte .LSpriteCB_Torchic_Case5 @ case 5
+.LSpriteCB_Torchic_Case0:
 	ldr r0, _0816D7E8
 	ldr r1, [r0]
 	movs r0, #0x99
@@ -1662,7 +1662,7 @@ _0816D7D8:
 	b _0816D89E
 	.align 2, 0
 _0816D7E8: .4byte 0x03005FE0
-_0816D7EC:
+.LSpriteCB_Torchic_Case1:
 	ldr r0, _0816D800
 	ldr r1, [r0]
 	movs r0, #0xc5
@@ -1674,7 +1674,7 @@ _0816D7EC:
 	b _0816D8A2
 	.align 2, 0
 _0816D800: .4byte 0x03005FE0
-_0816D804:
+.LSpriteCB_Torchic_Case2:
 	ldr r0, _0816D82C
 	ldr r1, [r0]
 	ldr r0, _0816D830
@@ -1707,7 +1707,7 @@ _0816D834:
 	movs r0, #0x50
 	strh r0, [r4, #0x32]
 	b _0816D8BE
-_0816D848:
+.LSpriteCB_Torchic_Case3:
 	ldrh r0, [r4, #0x32]
 	subs r0, #1
 	strh r0, [r4, #0x32]
@@ -1738,7 +1738,7 @@ _0816D878:
 	adds r0, r4, #0
 	movs r1, #2
 	b _0816D8A2
-_0816D87E:
+.LSpriteCB_Torchic_Case4:
 	adds r0, r4, #0
 	adds r0, #0x3f
 	ldrb r1, [r0]
@@ -1765,7 +1765,7 @@ _0816D8A2:
 	adds r0, #1
 	strh r0, [r4, #0x2e]
 	b _0816D8BE
-_0816D8AE:
+.LSpriteCB_Torchic_Case5:
 	ldr r0, _0816D8C4
 	ldr r1, [r0]
 	ldr r0, _0816D8C8
@@ -2352,17 +2352,17 @@ _0816DD64:
 _0816DD70: .4byte 0x03005B68
 _0816DD74: .4byte 0x0816DD78
 _0816DD78: @ jump table
-	.4byte _0816DDA0 @ case 0
-	.4byte _0816DDCA @ case 1
-	.4byte _0816DE08 @ case 2
-	.4byte _0816DE1C @ case 3
-	.4byte _0816DE60 @ case 4
-	.4byte _0816DE7E @ case 5
-	.4byte _0816DEAC @ case 6
-	.4byte _0816DEC2 @ case 7
-	.4byte _0816DF20 @ case 8
-	.4byte _0816DF3A @ case 9
-_0816DDA0:
+	.4byte .LTask_IntroGroudonScene_Case0 @ case 0
+	.4byte .LTask_IntroGroudonScene_Case1 @ case 1
+	.4byte .LTask_IntroGroudonScene_Case2 @ case 2
+	.4byte .LTask_IntroGroudonScene_Case3 @ case 3
+	.4byte .LTask_IntroGroudonScene_Case4 @ case 4
+	.4byte .LTask_IntroGroudonScene_Case5 @ case 5
+	.4byte .LTask_IntroGroudonScene_Case6 @ case 6
+	.4byte .LTask_IntroGroudonScene_Case7 @ case 7
+	.4byte .LTask_IntroGroudonScene_Case8 @ case 8
+	.4byte .LTask_IntroGroudonScene_Case9 @ case 9
+.LTask_IntroGroudonScene_Case0:
 	ldrh r0, [r4, #2]
 	adds r0, #0x10
 	strh r0, [r4, #2]
@@ -2384,7 +2384,7 @@ _0816DDB0:
 	adds r0, r5, #0
 	bl CreateGroudonRockSprites
 	b _0816DF5A
-_0816DDCA:
+.LTask_IntroGroudonScene_Case1:
 	ldrh r0, [r4, #0xc]
 	subs r0, #1
 	strh r0, [r4, #0xc]
@@ -2416,7 +2416,7 @@ _0816DDFE:
 	.align 2, 0
 _0816DE00: .4byte gIntroData_08D85CB4
 _0816DE04: .4byte 0x020377F2
-_0816DE08:
+.LTask_IntroGroudonScene_Case2:
 	ldrh r0, [r4, #0xc]
 	subs r0, #1
 	strh r0, [r4, #0xc]
@@ -2428,7 +2428,7 @@ _0816DE16:
 	movs r0, #2
 	strh r0, [r4, #0xc]
 	b _0816DF32
-_0816DE1C:
+.LTask_IntroGroudonScene_Case3:
 	ldrh r0, [r4, #0xc]
 	subs r0, #1
 	strh r0, [r4, #0xc]
@@ -2462,7 +2462,7 @@ _0816DE50:
 	.align 2, 0
 _0816DE58: .4byte gIntroData_08D85CB4
 _0816DE5C: .4byte 0x020377F2
-_0816DE60:
+.LTask_IntroGroudonScene_Case4:
 	ldrh r0, [r4, #0xc]
 	subs r0, #1
 	strh r0, [r4, #0xc]
@@ -2478,7 +2478,7 @@ _0816DE60:
 	movs r0, #3
 	strh r0, [r4, #0xc]
 	b _0816DF32
-_0816DE7E:
+.LTask_IntroGroudonScene_Case5:
 	ldrh r0, [r4, #0xc]
 	subs r0, #1
 	strh r0, [r4, #0xc]
@@ -2501,7 +2501,7 @@ _0816DE7E:
 	b _0816DF32
 	.align 2, 0
 _0816DEA8: .4byte 0x00000195
-_0816DEAC:
+.LTask_IntroGroudonScene_Case6:
 	ldrh r0, [r4, #0xc]
 	subs r0, #1
 	strh r0, [r4, #0xc]
@@ -2513,7 +2513,7 @@ _0816DEAC:
 	movs r0, #0x28
 	strh r0, [r4, #4]
 	b _0816DF32
-_0816DEC2:
+.LTask_IntroGroudonScene_Case7:
 	ldrh r0, [r4, #2]
 	adds r0, #4
 	strh r0, [r4, #2]
@@ -2557,7 +2557,7 @@ _0816DEC2:
 	.align 2, 0
 _0816DF18: .4byte 0x00000666
 _0816DF1C: .4byte 0x00007FFF
-_0816DF20:
+.LTask_IntroGroudonScene_Case8:
 	ldrh r1, [r4, #6]
 	movs r2, #6
 	ldrsh r0, [r4, r2]
@@ -2572,7 +2572,7 @@ _0816DF32:
 	adds r0, #1
 	strh r0, [r4]
 	b _0816DF5A
-_0816DF3A:
+.LTask_IntroGroudonScene_Case9:
 	ldr r0, _0816DF64
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -2857,21 +2857,21 @@ _0816E164:
 _0816E170: .4byte 0x03005B68
 _0816E174: .4byte 0x0816E178
 _0816E178: @ jump table
-	.4byte _0816E1B0 @ case 0
-	.4byte _0816E1C4 @ case 1
-	.4byte _0816E220 @ case 2
-	.4byte _0816E26C @ case 3
-	.4byte _0816E2A8 @ case 4
-	.4byte _0816E2D0 @ case 5
-	.4byte _0816E328 @ case 6
-	.4byte _0816E344 @ case 7
-	.4byte _0816E384 @ case 8
-	.4byte _0816E3A0 @ case 9
-	.4byte _0816E3E0 @ case 10
-	.4byte _0816E3FE @ case 11
-	.4byte _0816E448 @ case 12
-	.4byte _0816E480 @ case 13
-_0816E1B0:
+	.4byte .LTask_IntroKyogreScene_Case0 @ case 0
+	.4byte .LTask_IntroKyogreScene_Case1 @ case 1
+	.4byte .LTask_IntroKyogreScene_Case2 @ case 2
+	.4byte .LTask_IntroKyogreScene_Case3 @ case 3
+	.4byte .LTask_IntroKyogreScene_Case4 @ case 4
+	.4byte .LTask_IntroKyogreScene_Case5 @ case 5
+	.4byte .LTask_IntroKyogreScene_Case6 @ case 6
+	.4byte .LTask_IntroKyogreScene_Case7 @ case 7
+	.4byte .LTask_IntroKyogreScene_Case8 @ case 8
+	.4byte .LTask_IntroKyogreScene_Case9 @ case 9
+	.4byte .LTask_IntroKyogreScene_Case10 @ case 10
+	.4byte .LTask_IntroKyogreScene_Case11 @ case 11
+	.4byte .LTask_IntroKyogreScene_Case12 @ case 12
+	.4byte .LTask_IntroKyogreScene_Case13 @ case 13
+.LTask_IntroKyogreScene_Case0:
 	ldrh r0, [r5, #0xc]
 	subs r0, #1
 	strh r0, [r5, #0xc]
@@ -2883,7 +2883,7 @@ _0816E1BE:
 	ldrh r0, [r5]
 	adds r0, #1
 	strh r0, [r5]
-_0816E1C4:
+.LTask_IntroKyogreScene_Case1:
 	ldrh r0, [r5, #0xc]
 	adds r0, #4
 	strh r0, [r5, #0xc]
@@ -2927,7 +2927,7 @@ _0816E204:
 	b _0816E4A0
 	.align 2, 0
 _0816E21C: .4byte 0x03005B60
-_0816E220:
+.LTask_IntroKyogreScene_Case2:
 	ldrh r0, [r5, #0xc]
 	subs r0, #1
 	strh r0, [r5, #0xc]
@@ -2964,7 +2964,7 @@ _0816E22E:
 	.align 2, 0
 _0816E264: .4byte 0x03005B60
 _0816E268: .4byte 0xFFFFFEFE
-_0816E26C:
+.LTask_IntroKyogreScene_Case3:
 	ldrh r0, [r5, #0xc]
 	subs r0, #1
 	strh r0, [r5, #0xc]
@@ -2995,7 +2995,7 @@ _0816E27A:
 	.align 2, 0
 _0816E2A0: .4byte 0x03005B60
 _0816E2A4: .4byte 0xFFFFFF00
-_0816E2A8:
+.LTask_IntroKyogreScene_Case4:
 	ldrh r0, [r5, #0xc]
 	subs r0, #1
 	strh r0, [r5, #0xc]
@@ -3017,7 +3017,7 @@ _0816E2B6:
 	b _0816E474
 	.align 2, 0
 _0816E2CC: .4byte 0x03005B60
-_0816E2D0:
+.LTask_IntroKyogreScene_Case5:
 	ldrh r0, [r5, #0xc]
 	subs r0, #1
 	strh r0, [r5, #0xc]
@@ -3062,7 +3062,7 @@ _0816E30C:
 	movs r3, #0xa
 	bl PlayCryInternal
 	b _0816E4A0
-_0816E328:
+.LTask_IntroKyogreScene_Case6:
 	ldrh r0, [r5, #0xc]
 	subs r0, #1
 	strh r0, [r5, #0xc]
@@ -3078,7 +3078,7 @@ _0816E336:
 	adds r0, r1, #0
 	strh r0, [r5, #0xe]
 	b _0816E474
-_0816E344:
+.LTask_IntroKyogreScene_Case7:
 	ldrh r0, [r5, #0xc]
 	subs r0, #1
 	strh r0, [r5, #0xc]
@@ -3110,7 +3110,7 @@ _0816E378:
 	.align 2, 0
 _0816E37C: .4byte gIntroData_08D85CB4
 _0816E380: .4byte 0x02037812
-_0816E384:
+.LTask_IntroKyogreScene_Case8:
 	ldrh r0, [r5, #0xc]
 	subs r0, #1
 	strh r0, [r5, #0xc]
@@ -3126,7 +3126,7 @@ _0816E392:
 	adds r0, r2, #0
 	strh r0, [r5, #0xe]
 	b _0816E474
-_0816E3A0:
+.LTask_IntroKyogreScene_Case9:
 	ldrh r0, [r5, #0xc]
 	subs r0, #1
 	strh r0, [r5, #0xc]
@@ -3156,7 +3156,7 @@ _0816E3A0:
 	.align 2, 0
 _0816E3D8: .4byte gIntroData_08D85CB4
 _0816E3DC: .4byte 0x02037812
-_0816E3E0:
+.LTask_IntroKyogreScene_Case10:
 	ldrh r0, [r5, #0xc]
 	subs r0, #1
 	strh r0, [r5, #0xc]
@@ -3171,7 +3171,7 @@ _0816E3E0:
 	adds r0, r6, #0
 	bl CreateKyogreBubbleSprites_0
 	b _0816E4A0
-_0816E3FE:
+.LTask_IntroKyogreScene_Case11:
 	ldrh r0, [r5, #0xc]
 	adds r0, #4
 	strh r0, [r5, #0xc]
@@ -3205,7 +3205,7 @@ _0816E3FE:
 	.align 2, 0
 _0816E440: .4byte 0x03005B60
 _0816E444: .4byte 0x00007FFF
-_0816E448:
+.LTask_IntroKyogreScene_Case12:
 	ldrh r0, [r5, #0xc]
 	adds r0, #4
 	strh r0, [r5, #0xc]
@@ -3234,7 +3234,7 @@ _0816E474:
 	b _0816E4A0
 	.align 2, 0
 _0816E47C: .4byte 0x03005B60
-_0816E480:
+.LTask_IntroKyogreScene_Case13:
 	ldr r0, _0816E4A8
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -4270,13 +4270,13 @@ _0816ECAE:
 _0816ECB8: .4byte 0x03005B68
 _0816ECBC: .4byte 0x0816ECC0
 _0816ECC0: @ jump table
-	.4byte _0816ECD8 @ case 0
-	.4byte _0816ED18 @ case 1
-	.4byte _0816ED64 @ case 2
-	.4byte _0816EDEE @ case 3
-	.4byte _0816EE58 @ case 4
-	.4byte _0816EE84 @ case 5
-_0816ECD8:
+	.4byte .LTask_IntroRayquazaGlowScene_1_Case0 @ case 0
+	.4byte .LTask_IntroRayquazaGlowScene_1_Case1 @ case 1
+	.4byte .LTask_IntroRayquazaGlowScene_1_Case2 @ case 2
+	.4byte .LTask_IntroRayquazaGlowScene_1_Case3 @ case 3
+	.4byte .LTask_IntroRayquazaGlowScene_1_Case4 @ case 4
+	.4byte .LTask_IntroRayquazaGlowScene_1_Case5 @ case 5
+.LTask_IntroRayquazaGlowScene_1_Case0:
 	ldrh r1, [r5, #4]
 	movs r0, #1
 	ands r0, r1
@@ -4309,7 +4309,7 @@ _0816ED04:
 	.align 2, 0
 _0816ED10: .4byte gIntroData_08D85E56
 _0816ED14: .4byte 0x02037870
-_0816ED18:
+.LTask_IntroRayquazaGlowScene_1_Case1:
 	ldrh r1, [r5, #6]
 	movs r2, #6
 	ldrsh r0, [r5, r2]
@@ -4348,7 +4348,7 @@ _0816ED54:
 	.align 2, 0
 _0816ED5C: .4byte gIntroData_08D85E56
 _0816ED60: .4byte 0x02037864
-_0816ED64:
+.LTask_IntroRayquazaGlowScene_1_Case2:
 	ldrh r1, [r5, #6]
 	movs r2, #6
 	ldrsh r0, [r5, r2]
@@ -4415,7 +4415,7 @@ _0816EDE8:
 	subs r0, r1, #1
 	strh r0, [r5, #6]
 	b _0816EE96
-_0816EDEE:
+.LTask_IntroRayquazaGlowScene_1_Case3:
 	ldrh r1, [r5, #4]
 	movs r0, #1
 	ands r0, r1
@@ -4463,7 +4463,7 @@ _0816EE4C:
 	movs r0, #0x35
 	strh r0, [r5, #6]
 	b _0816EE96
-_0816EE58:
+.LTask_IntroRayquazaGlowScene_1_Case4:
 	ldrh r0, [r5, #6]
 	subs r0, #1
 	strh r0, [r5, #6]
@@ -4484,7 +4484,7 @@ _0816EE58:
 	b _0816EE96
 	.align 2, 0
 _0816EE80: .4byte 0x00007FFF
-_0816EE84:
+.LTask_IntroRayquazaGlowScene_1_Case5:
 	ldr r0, _0816EEA0
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -5691,19 +5691,19 @@ SpriteCB_IntroGraphicsBicycle: @ 0x0816F7B8
 	.align 2, 0
 _0816F7D0: .4byte 0x0816F7D4
 _0816F7D4: @ jump table
-	.4byte _0816F7E8 @ case 0
-	.4byte _0816F7F6 @ case 1
-	.4byte _0816F814 @ case 2
+	.4byte .LSpriteCB_IntroGraphicsBicycle_Case0 @ case 0
+	.4byte .LSpriteCB_IntroGraphicsBicycle_Case1 @ case 1
+	.4byte .LSpriteCB_IntroGraphicsBicycle_Case2 @ case 2
 	.4byte _0816F846 @ case 3
-	.4byte _0816F834 @ case 4
-_0816F7E8:
+	.4byte .LSpriteCB_IntroGraphicsBicycle_Case4 @ case 4
+.LSpriteCB_IntroGraphicsBicycle_Case0:
 	adds r0, r4, #0
 	movs r1, #0
 	bl StartSpriteAnimIfDifferent
 	ldrh r0, [r4, #0x20]
 	subs r0, #1
 	b _0816F844
-_0816F7F6:
+.LSpriteCB_IntroGraphicsBicycle_Case1:
 	adds r0, r4, #0
 	movs r1, #0
 	bl StartSpriteAnimIfDifferent
@@ -5718,7 +5718,7 @@ _0816F7F6:
 	b _0816F844
 	.align 2, 0
 _0816F810: .4byte 0x03005FE0
-_0816F814:
+.LSpriteCB_IntroGraphicsBicycle_Case2:
 	ldrh r2, [r4, #0x20]
 	movs r1, #0x20
 	ldrsh r0, [r4, r1]
@@ -5735,7 +5735,7 @@ _0816F82A:
 	b _0816F844
 	.align 2, 0
 _0816F830: .4byte 0x03005FE0
-_0816F834:
+.LSpriteCB_IntroGraphicsBicycle_Case4:
 	ldrh r2, [r4, #0x20]
 	movs r0, #0x20
 	ldrsh r1, [r4, r0]
@@ -5888,13 +5888,13 @@ _0816F92A:
 	.align 2, 0
 _0816F934: .4byte 0x0816F938
 _0816F938: @ jump table
-	.4byte _0816F950 @ case 0
-	.4byte _0816F978 @ case 1
-	.4byte _0816F998 @ case 2
-	.4byte _0816FA50 @ case 3
-	.4byte _0816FABC @ case 4
-	.4byte _0816FAEC @ case 5
-_0816F950:
+	.4byte .LSpriteCB_LogoLetter_Case0 @ case 0
+	.4byte .LSpriteCB_LogoLetter_Case1 @ case 1
+	.4byte .LSpriteCB_LogoLetter_Case2 @ case 2
+	.4byte .LSpriteCB_LogoLetter_Case3 @ case 3
+	.4byte .LSpriteCB_LogoLetter_Case4 @ case 4
+	.4byte .LSpriteCB_LogoLetter_Case5 @ case 5
+.LSpriteCB_LogoLetter_Case0:
 	ldrh r1, [r5, #0x30]
 	movs r2, #0x30
 	ldrsh r0, [r5, r2]
@@ -5915,7 +5915,7 @@ _0816F960:
 	movs r1, #1
 	bl StartSpriteAffineAnim
 	b _0816FADE
-_0816F978:
+.LSpriteCB_LogoLetter_Case1:
 	ldr r0, _0816F994
 	ldr r0, [r0]
 	cmp r0, #0x90
@@ -5932,7 +5932,7 @@ _0816F982:
 	b _0816FB30
 	.align 2, 0
 _0816F994: .4byte 0x03005FE0
-_0816F998:
+.LSpriteCB_LogoLetter_Case2:
 	ldrh r1, [r5, #0x34]
 	movs r2, #0x34
 	ldrsh r0, [r5, r2]
@@ -6012,7 +6012,7 @@ _0816FA40: .4byte gIntroData_08D85C34
 _0816FA44: .4byte 0x020379F2
 _0816FA48: .4byte gIntroData_08D85C54
 _0816FA4C: .4byte gIntroData_08D85C74
-_0816FA50:
+.LSpriteCB_LogoLetter_Case3:
 	ldrh r1, [r5, #0x34]
 	movs r2, #0x34
 	ldrsh r0, [r5, r2]
@@ -6063,7 +6063,7 @@ _0816FAAC: .4byte gIntroData_08D85C34
 _0816FAB0: .4byte 0x020379F2
 _0816FAB4: .4byte gIntroData_08D85C54
 _0816FAB8: .4byte gIntroData_08D85C74
-_0816FABC:
+.LSpriteCB_LogoLetter_Case4:
 	ldr r0, _0816FAE8
 	ldr r1, [r0]
 	movs r0, #0x88
@@ -6087,7 +6087,7 @@ _0816FADE:
 	b _0816FB30
 	.align 2, 0
 _0816FAE8: .4byte 0x03005FE0
-_0816FAEC:
+.LSpriteCB_LogoLetter_Case5:
 	ldr r1, _0816FB38
 	movs r2, #0x32
 	ldrsh r0, [r5, r2]

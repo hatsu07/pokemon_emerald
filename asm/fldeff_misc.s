@@ -1210,24 +1210,24 @@ Task_SecretBasePCTurnOn: @ 0x080FAD10
 _080FAD38: .4byte 0x03005B68
 _080FAD3C: .4byte 0x080FAD40
 _080FAD40: @ jump table
-	.4byte _080FAD84 @ case 0
+	.4byte .LTask_SecretBasePCTurnOn_Case0_8 @ case 0
 	.4byte _080FADDE @ case 1
 	.4byte _080FADDE @ case 2
 	.4byte _080FADDE @ case 3
-	.4byte _080FAD92 @ case 4
+	.4byte .LTask_SecretBasePCTurnOn_Case4_12 @ case 4
 	.4byte _080FADDE @ case 5
 	.4byte _080FADDE @ case 6
 	.4byte _080FADDE @ case 7
-	.4byte _080FAD84 @ case 8
+	.4byte .LTask_SecretBasePCTurnOn_Case0_8 @ case 8
 	.4byte _080FADDE @ case 9
 	.4byte _080FADDE @ case 10
 	.4byte _080FADDE @ case 11
-	.4byte _080FAD92 @ case 12
+	.4byte .LTask_SecretBasePCTurnOn_Case4_12 @ case 12
 	.4byte _080FADDE @ case 13
 	.4byte _080FADDE @ case 14
 	.4byte _080FADDE @ case 15
-	.4byte _080FADB0 @ case 16
-_080FAD84:
+	.4byte .LTask_SecretBasePCTurnOn_Case16 @ case 16
+.LTask_SecretBasePCTurnOn_Case0_8:
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	movs r2, #2
@@ -1235,7 +1235,7 @@ _080FAD84:
 	movs r2, #0x89
 	lsls r2, r2, #2
 	b _080FAD9E
-_080FAD92:
+.LTask_SecretBasePCTurnOn_Case4_12:
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	movs r2, #2
@@ -1250,7 +1250,7 @@ _080FAD9E:
 	ldrsh r1, [r4, r2]
 	bl CurrentMapDrawMetatileAt
 	b _080FADDE
-_080FADB0:
+.LTask_SecretBasePCTurnOn_Case16:
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	movs r2, #2
@@ -1649,13 +1649,13 @@ _080FB094: .4byte 0x03005B60
 _080FB098: .4byte 0xFFFFFD88
 _080FB09C: .4byte 0x080FB0A0
 _080FB0A0: @ jump table
-	.4byte _080FB190 @ case 0
-	.4byte _080FB198 @ case 1
-	.4byte _080FB1A0 @ case 2
-	.4byte _080FB1A8 @ case 3
-	.4byte _080FB1B0 @ case 4
-	.4byte _080FB1B8 @ case 5
-	.4byte _080FB1C0 @ case 6
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case0 @ case 0
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case1 @ case 1
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case2 @ case 2
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case3 @ case 3
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case4 @ case 4
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case5 @ case 5
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case6 @ case 6
 	.4byte _080FB1CE @ case 7
 	.4byte _080FB1CE @ case 8
 	.4byte _080FB1CE @ case 9
@@ -1708,36 +1708,36 @@ _080FB0A0: @ jump table
 	.4byte _080FB1CE @ case 56
 	.4byte _080FB1CE @ case 57
 	.4byte _080FB1CE @ case 58
-	.4byte _080FB1C8 @ case 59
-_080FB190:
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case59 @ case 59
+.LTask_SecretBaseMusicNoteMatSound_Case0:
 	movs r0, #0x3e
 	bl PlaySE
 	b _080FB1CE
-_080FB198:
+.LTask_SecretBaseMusicNoteMatSound_Case1:
 	movs r0, #0x3f
 	bl PlaySE
 	b _080FB1CE
-_080FB1A0:
+.LTask_SecretBaseMusicNoteMatSound_Case2:
 	movs r0, #0x40
 	bl PlaySE
 	b _080FB1CE
-_080FB1A8:
+.LTask_SecretBaseMusicNoteMatSound_Case3:
 	movs r0, #0x41
 	bl PlaySE
 	b _080FB1CE
-_080FB1B0:
+.LTask_SecretBaseMusicNoteMatSound_Case4:
 	movs r0, #0x42
 	bl PlaySE
 	b _080FB1CE
-_080FB1B8:
+.LTask_SecretBaseMusicNoteMatSound_Case5:
 	movs r0, #0x43
 	bl PlaySE
 	b _080FB1CE
-_080FB1C0:
+.LTask_SecretBaseMusicNoteMatSound_Case6:
 	movs r0, #0x44
 	bl PlaySE
 	b _080FB1CE
-_080FB1C8:
+.LTask_SecretBaseMusicNoteMatSound_Case59:
 	movs r0, #0x45
 	bl PlaySE
 _080FB1CE:

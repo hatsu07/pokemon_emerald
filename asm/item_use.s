@@ -2883,28 +2883,28 @@ _080FEEBA:
 _080FEEC4: .4byte 0x0203CB48
 _080FEEC8: .4byte 0x080FEECC
 _080FEECC: @ jump table
-	.4byte _080FEF58 @ case 0
-	.4byte _080FEF20 @ case 1
-	.4byte _080FEF20 @ case 2
-	.4byte _080FEF20 @ case 3
-	.4byte _080FEF20 @ case 4
-	.4byte _080FEF20 @ case 5
-	.4byte _080FEF20 @ case 6
+	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case0 @ case 0
+	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case1_2_3_4_5_6_10_11_12_13_14_15_16 @ case 1
+	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case1_2_3_4_5_6_10_11_12_13_14_15_16 @ case 2
+	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case1_2_3_4_5_6_10_11_12_13_14_15_16 @ case 3
+	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case1_2_3_4_5_6_10_11_12_13_14_15_16 @ case 4
+	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case1_2_3_4_5_6_10_11_12_13_14_15_16 @ case 5
+	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case1_2_3_4_5_6_10_11_12_13_14_15_16 @ case 6
 	.4byte _080FEFAC @ case 7
 	.4byte _080FEFAC @ case 8
-	.4byte _080FEF3C @ case 9
-	.4byte _080FEF20 @ case 10
-	.4byte _080FEF20 @ case 11
-	.4byte _080FEF20 @ case 12
-	.4byte _080FEF20 @ case 13
-	.4byte _080FEF20 @ case 14
-	.4byte _080FEF20 @ case 15
-	.4byte _080FEF20 @ case 16
+	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case9 @ case 9
+	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case1_2_3_4_5_6_10_11_12_13_14_15_16 @ case 10
+	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case1_2_3_4_5_6_10_11_12_13_14_15_16 @ case 11
+	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case1_2_3_4_5_6_10_11_12_13_14_15_16 @ case 12
+	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case1_2_3_4_5_6_10_11_12_13_14_15_16 @ case 13
+	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case1_2_3_4_5_6_10_11_12_13_14_15_16 @ case 14
+	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case1_2_3_4_5_6_10_11_12_13_14_15_16 @ case 15
+	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case1_2_3_4_5_6_10_11_12_13_14_15_16 @ case 16
 	.4byte _080FEFAC @ case 17
-	.4byte _080FEF74 @ case 18
-	.4byte _080FEF74 @ case 19
-	.4byte _080FEF90 @ case 20
-_080FEF20:
+	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case18_19 @ case 18
+	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case18_19 @ case 19
+	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case20 @ case 20
+.LItemUseOutOfBattle_EnigmaBerry_Case1_2_3_4_5_6_10_11_12_13_14_15_16:
 	ldr r0, _080FEF38
 	lsls r1, r4, #2
 	adds r1, r1, r4
@@ -2917,7 +2917,7 @@ _080FEF20:
 	b _080FEFC0
 	.align 2, 0
 _080FEF38: .4byte 0x03005B60
-_080FEF3C:
+.LItemUseOutOfBattle_EnigmaBerry_Case9:
 	ldr r0, _080FEF54
 	lsls r1, r4, #2
 	adds r1, r1, r4
@@ -2930,7 +2930,7 @@ _080FEF3C:
 	b _080FEFC0
 	.align 2, 0
 _080FEF54: .4byte 0x03005B60
-_080FEF58:
+.LItemUseOutOfBattle_EnigmaBerry_Case0:
 	ldr r0, _080FEF70
 	lsls r1, r4, #2
 	adds r1, r1, r4
@@ -2943,7 +2943,7 @@ _080FEF58:
 	b _080FEFC0
 	.align 2, 0
 _080FEF70: .4byte 0x03005B60
-_080FEF74:
+.LItemUseOutOfBattle_EnigmaBerry_Case18_19:
 	ldr r0, _080FEF8C
 	lsls r1, r4, #2
 	adds r1, r1, r4
@@ -2956,7 +2956,7 @@ _080FEF74:
 	b _080FEFC0
 	.align 2, 0
 _080FEF8C: .4byte 0x03005B60
-_080FEF90:
+.LItemUseOutOfBattle_EnigmaBerry_Case20:
 	ldr r0, _080FEFA8
 	lsls r1, r4, #2
 	adds r1, r1, r4
@@ -3008,18 +3008,18 @@ ItemUseInBattle_EnigmaBerry: @ 0x080FEFCC
 _080FEFEC: .4byte 0x0203CB48
 _080FEFF0: .4byte 0x080FEFF4
 _080FEFF4: @ jump table
-	.4byte _080FF04C @ case 0
+	.4byte .LItemUseInBattle_EnigmaBerry_Case0 @ case 0
 	.4byte _080FF064 @ case 1
-	.4byte _080FF054 @ case 2
-	.4byte _080FF054 @ case 3
-	.4byte _080FF054 @ case 4
-	.4byte _080FF054 @ case 5
-	.4byte _080FF054 @ case 6
-	.4byte _080FF054 @ case 7
-	.4byte _080FF054 @ case 8
-	.4byte _080FF054 @ case 9
+	.4byte .LItemUseInBattle_EnigmaBerry_Case2_3_4_5_6_7_8_9_11 @ case 2
+	.4byte .LItemUseInBattle_EnigmaBerry_Case2_3_4_5_6_7_8_9_11 @ case 3
+	.4byte .LItemUseInBattle_EnigmaBerry_Case2_3_4_5_6_7_8_9_11 @ case 4
+	.4byte .LItemUseInBattle_EnigmaBerry_Case2_3_4_5_6_7_8_9_11 @ case 5
+	.4byte .LItemUseInBattle_EnigmaBerry_Case2_3_4_5_6_7_8_9_11 @ case 6
+	.4byte .LItemUseInBattle_EnigmaBerry_Case2_3_4_5_6_7_8_9_11 @ case 7
+	.4byte .LItemUseInBattle_EnigmaBerry_Case2_3_4_5_6_7_8_9_11 @ case 8
+	.4byte .LItemUseInBattle_EnigmaBerry_Case2_3_4_5_6_7_8_9_11 @ case 9
 	.4byte _080FF064 @ case 10
-	.4byte _080FF054 @ case 11
+	.4byte .LItemUseInBattle_EnigmaBerry_Case2_3_4_5_6_7_8_9_11 @ case 11
 	.4byte _080FF064 @ case 12
 	.4byte _080FF064 @ case 13
 	.4byte _080FF064 @ case 14
@@ -3029,16 +3029,16 @@ _080FEFF4: @ jump table
 	.4byte _080FF064 @ case 18
 	.4byte _080FF064 @ case 19
 	.4byte _080FF064 @ case 20
-	.4byte _080FF05C @ case 21
-_080FF04C:
+	.4byte .LItemUseInBattle_EnigmaBerry_Case21 @ case 21
+.LItemUseInBattle_EnigmaBerry_Case0:
 	adds r0, r4, #0
 	bl ItemUseInBattle_StatIncrease
 	b _080FF06A
-_080FF054:
+.LItemUseInBattle_EnigmaBerry_Case2_3_4_5_6_7_8_9_11:
 	adds r0, r4, #0
 	bl ItemUseInBattle_Medicine
 	b _080FF06A
-_080FF05C:
+.LItemUseInBattle_EnigmaBerry_Case21:
 	adds r0, r4, #0
 	bl ItemUseInBattle_PPRecovery
 	b _080FF06A

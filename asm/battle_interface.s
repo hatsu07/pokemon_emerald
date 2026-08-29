@@ -4581,20 +4581,20 @@ GetStatusIconForBattlerId: @ 0x08074118
 	.align 2, 0
 _08074134: .4byte 0x08074138
 _08074138: @ jump table
-	.4byte _0807416C @ case 0
+	.4byte .LGetStatusIconForBattlerId_Case0 @ case 0
 	.4byte _080741D8 @ case 1
 	.4byte _080741D8 @ case 2
-	.4byte _08074182 @ case 3
+	.4byte .LGetStatusIconForBattlerId_Case3 @ case 3
 	.4byte _080741D8 @ case 4
 	.4byte _080741D8 @ case 5
-	.4byte _08074198 @ case 6
+	.4byte .LGetStatusIconForBattlerId_Case6 @ case 6
 	.4byte _080741D8 @ case 7
 	.4byte _080741D8 @ case 8
-	.4byte _080741AE @ case 9
+	.4byte .LGetStatusIconForBattlerId_Case9 @ case 9
 	.4byte _080741D8 @ case 10
 	.4byte _080741D8 @ case 11
-	.4byte _080741C4 @ case 12
-_0807416C:
+	.4byte .LGetStatusIconForBattlerId_Case12 @ case 12
+.LGetStatusIconForBattlerId_Case0:
 	movs r2, #0x15
 	cmp r3, #0
 	beq _080741D8
@@ -4606,7 +4606,7 @@ _0807416C:
 	bne _080741D8
 	movs r2, #0x56
 	b _080741D8
-_08074182:
+.LGetStatusIconForBattlerId_Case3:
 	movs r2, #0x18
 	cmp r3, #0
 	beq _080741D8
@@ -4618,7 +4618,7 @@ _08074182:
 	bne _080741D8
 	movs r2, #0x59
 	b _080741D8
-_08074198:
+.LGetStatusIconForBattlerId_Case6:
 	movs r2, #0x1b
 	cmp r3, #0
 	beq _080741D8
@@ -4630,7 +4630,7 @@ _08074198:
 	bne _080741D8
 	movs r2, #0x5c
 	b _080741D8
-_080741AE:
+.LGetStatusIconForBattlerId_Case9:
 	movs r2, #0x1e
 	cmp r3, #0
 	beq _080741D8
@@ -4642,7 +4642,7 @@ _080741AE:
 	bne _080741D8
 	movs r2, #0x5f
 	b _080741D8
-_080741C4:
+.LGetStatusIconForBattlerId_Case12:
 	movs r2, #0x21
 	cmp r3, #0
 	beq _080741D8

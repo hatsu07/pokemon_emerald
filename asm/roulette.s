@@ -448,16 +448,16 @@ _081406A8:
 _081406B4: .4byte 0x03002360
 _081406B8: .4byte 0x081406BC
 _081406BC: @ jump table
-	.4byte _081406E0 @ case 0
-	.4byte _081406F8 @ case 1
-	.4byte _08140718 @ case 2
-	.4byte _0814072A @ case 3
-	.4byte _08140764 @ case 4
-	.4byte _08140788 @ case 5
-	.4byte _081407A8 @ case 6
-	.4byte _08140818 @ case 7
-	.4byte _08140842 @ case 8
-_081406E0:
+	.4byte .LCB2_LoadRoulette_Case0 @ case 0
+	.4byte .LCB2_LoadRoulette_Case1 @ case 1
+	.4byte .LCB2_LoadRoulette_Case2 @ case 2
+	.4byte .LCB2_LoadRoulette_Case3 @ case 3
+	.4byte .LCB2_LoadRoulette_Case4 @ case 4
+	.4byte .LCB2_LoadRoulette_Case5 @ case 5
+	.4byte .LCB2_LoadRoulette_Case6 @ case 6
+	.4byte .LCB2_LoadRoulette_Case7 @ case 7
+	.4byte .LCB2_LoadRoulette_Case8 @ case 8
+.LCB2_LoadRoulette_Case0:
 	movs r0, #0
 	bl SetVBlankCallback
 	bl ScanlineEffect_Stop
@@ -465,7 +465,7 @@ _081406E0:
 	bl ResetVramOamAndBgCntRegs
 	bl ResetAllBgsCoordinates
 	b _081408C0
-_081406F8:
+.LCB2_LoadRoulette_Case1:
 	bl InitRouletteBgAndWindows
 	bl DeactivateAllTextPrinters
 	movs r1, #0x90
@@ -478,13 +478,13 @@ _081406F8:
 	b _081408C0
 	.align 2, 0
 _08140714: .4byte 0x0000060A
-_08140718:
+.LCB2_LoadRoulette_Case2:
 	bl ResetPaletteFade
 	bl ResetSpriteData
 	bl ResetTasks
 	bl reset_temp_tile_data_buffers
 	b _081408C0
-_0814072A:
+.LCB2_LoadRoulette_Case3:
 	ldr r0, _08140758
 	movs r2, #0xe0
 	lsls r2, r2, #1
@@ -508,7 +508,7 @@ _0814072A:
 _08140758: .4byte gRouletteData_085957A8
 _0814075C: .4byte gRouletteMenu_Gfx
 _08140760: .4byte gRouletteWheel_Gfx
-_08140764:
+.LCB2_LoadRoulette_Case4:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -524,7 +524,7 @@ _08140770:
 	b _081408C0
 	.align 2, 0
 _08140784: .4byte sWheel_Tilemap
-_08140788:
+.LCB2_LoadRoulette_Case5:
 	movs r0, #0
 	bl LoadOrFreeMiscSpritePalettesAndSheets
 	bl CreateWheelBallSprites
@@ -534,7 +534,7 @@ _08140788:
 	bl CreateGridBallSprites
 	bl CreateWheelIconSprites
 	b _081408C0
-_081407A8:
+.LCB2_LoadRoulette_Case6:
 	bl AnimateSprites
 	bl BuildOamBuffer
 	bl GetCoins
@@ -578,7 +578,7 @@ _08140808: .4byte 0x0203A858
 _0814080C: .4byte 0x08262D3F
 _08140810: .4byte 0x02021B38
 _08140814: .4byte 0x02021B3A
-_08140818:
+.LCB2_LoadRoulette_Case7:
 	movs r1, #0x82
 	lsls r1, r1, #5
 	movs r0, #0
@@ -594,7 +594,7 @@ _08140818:
 	movs r0, #2
 	bl ShowBg
 	b _081408C0
-_08140842:
+.LCB2_LoadRoulette_Case8:
 	movs r0, #1
 	bl EnableInterrupts
 	ldr r0, _081408A8
@@ -890,23 +890,23 @@ _08140A92:
 	.align 2, 0
 _08140A9C: .4byte 0x08140AA0
 _08140AA0: @ jump table
-	.4byte _08140AE0 @ case 0
-	.4byte _08140B04 @ case 1
-	.4byte _08140B04 @ case 2
-	.4byte _08140B04 @ case 3
-	.4byte _08140B04 @ case 4
-	.4byte _08140B58 @ case 5
+	.4byte .LUpdateGridSelectionRect_Case0 @ case 0
+	.4byte .LUpdateGridSelectionRect_Case1_2_3_4 @ case 1
+	.4byte .LUpdateGridSelectionRect_Case1_2_3_4 @ case 2
+	.4byte .LUpdateGridSelectionRect_Case1_2_3_4 @ case 3
+	.4byte .LUpdateGridSelectionRect_Case1_2_3_4 @ case 4
+	.4byte .LUpdateGridSelectionRect_Case5_10_15 @ case 5
 	.4byte _08140BB0 @ case 6
 	.4byte _08140BB0 @ case 7
 	.4byte _08140BB0 @ case 8
 	.4byte _08140BB0 @ case 9
-	.4byte _08140B58 @ case 10
+	.4byte .LUpdateGridSelectionRect_Case5_10_15 @ case 10
 	.4byte _08140BB0 @ case 11
 	.4byte _08140BB0 @ case 12
 	.4byte _08140BB0 @ case 13
 	.4byte _08140BB0 @ case 14
-	.4byte _08140B58 @ case 15
-_08140AE0:
+	.4byte .LUpdateGridSelectionRect_Case5_10_15 @ case 15
+.LUpdateGridSelectionRect_Case0:
 	ldr r0, _08140B00
 	ldr r0, [r0]
 	movs r1, #0xbe
@@ -923,7 +923,7 @@ _08140AE0:
 	b _08140C16
 	.align 2, 0
 _08140B00: .4byte 0x0203A854
-_08140B04:
+.LUpdateGridSelectionRect_Case1_2_3_4:
 	lsls r0, r4, #1
 	adds r0, r0, r4
 	adds r0, #0xe
@@ -962,7 +962,7 @@ _08140B04:
 _08140B4C: .4byte 0x0203A854
 _08140B50: .4byte 0x0000397C
 _08140B54: .4byte 0x00000232
-_08140B58:
+.LUpdateGridSelectionRect_Case5_10_15:
 	subs r0, r4, #1
 	movs r1, #5
 	bl __divsi3
@@ -3921,26 +3921,26 @@ IsHitInBetSelection: @ 0x081422B0
 	.align 2, 0
 _081422D4: .4byte 0x081422D8
 _081422D8: @ jump table
-	.4byte _08142318 @ case 0
-	.4byte _0814231C @ case 1
-	.4byte _0814231C @ case 2
-	.4byte _0814231C @ case 3
-	.4byte _0814231C @ case 4
-	.4byte _08142330 @ case 5
+	.4byte .LIsHitInBetSelection_Case0 @ case 0
+	.4byte .LIsHitInBetSelection_Case1_2_3_4 @ case 1
+	.4byte .LIsHitInBetSelection_Case1_2_3_4 @ case 2
+	.4byte .LIsHitInBetSelection_Case1_2_3_4 @ case 3
+	.4byte .LIsHitInBetSelection_Case1_2_3_4 @ case 4
+	.4byte .LIsHitInBetSelection_Case5_10_15 @ case 5
 	.4byte _08142340 @ case 6
 	.4byte _08142340 @ case 7
 	.4byte _08142340 @ case 8
 	.4byte _08142340 @ case 9
-	.4byte _08142330 @ case 10
+	.4byte .LIsHitInBetSelection_Case5_10_15 @ case 10
 	.4byte _08142340 @ case 11
 	.4byte _08142340 @ case 12
 	.4byte _08142340 @ case 13
 	.4byte _08142340 @ case 14
-	.4byte _08142330 @ case 15
-_08142318:
+	.4byte .LIsHitInBetSelection_Case5_10_15 @ case 15
+.LIsHitInBetSelection_Case0:
 	movs r0, #3
 	b _08142346
-_0814231C:
+.LIsHitInBetSelection_Case1_2_3_4:
 	adds r0, r2, #5
 	cmp r3, r0
 	beq _0814233C
@@ -3951,7 +3951,7 @@ _0814231C:
 	cmp r3, r0
 	bne _08142344
 	b _0814233C
-_08142330:
+.LIsHitInBetSelection_Case5_10_15:
 	adds r0, r2, #1
 	cmp r3, r0
 	blt _08142344
@@ -4332,22 +4332,22 @@ _08142618: .4byte 0x0000397C
 _0814261C: .4byte 0x08142620
 _08142620: @ jump table
 	.4byte _08142800 @ case 0
-	.4byte _08142660 @ case 1
-	.4byte _08142660 @ case 2
-	.4byte _08142660 @ case 3
-	.4byte _08142660 @ case 4
-	.4byte _08142694 @ case 5
+	.4byte .LDrawGridBackground_Case1_2_3_4 @ case 1
+	.4byte .LDrawGridBackground_Case1_2_3_4 @ case 2
+	.4byte .LDrawGridBackground_Case1_2_3_4 @ case 3
+	.4byte .LDrawGridBackground_Case1_2_3_4 @ case 4
+	.4byte .LDrawGridBackground_Case5_10_15 @ case 5
 	.4byte _081426C4 @ case 6
 	.4byte _081426C4 @ case 7
 	.4byte _081426C4 @ case 8
 	.4byte _081426C4 @ case 9
-	.4byte _08142694 @ case 10
+	.4byte .LDrawGridBackground_Case5_10_15 @ case 10
 	.4byte _081426C4 @ case 11
 	.4byte _081426C4 @ case 12
 	.4byte _081426C4 @ case 13
 	.4byte _081426C4 @ case 14
-	.4byte _08142694 @ case 15
-_08142660:
+	.4byte .LDrawGridBackground_Case5_10_15 @ case 15
+.LDrawGridBackground_Case1_2_3_4:
 	movs r0, #4
 	str r0, [sp, #0x18]
 	add r1, sp, #8
@@ -4375,7 +4375,7 @@ _08142676:
 	cmp r0, r1
 	blo _08142676
 	b _081426CC
-_08142694:
+.LDrawGridBackground_Case5_10_15:
 	movs r2, #5
 	str r2, [sp, #0x18]
 	add r1, sp, #8
@@ -6607,13 +6607,13 @@ _08143824: .4byte 0x0203A854
 _08143828: .4byte 0x0814382C
 _0814382C: @ jump table
 	.4byte _08143974 @ case 0
-	.4byte _08143930 @ case 1
-	.4byte _08143908 @ case 2
-	.4byte _081438FC @ case 3
-	.4byte _081438D4 @ case 4
-	.4byte _081438C8 @ case 5
-	.4byte _08143848 @ case 6
-_08143848:
+	.4byte .LSetBallCounterNumLeft_Case1 @ case 1
+	.4byte .LSetBallCounterNumLeft_Case2 @ case 2
+	.4byte .LSetBallCounterNumLeft_Case3 @ case 3
+	.4byte .LSetBallCounterNumLeft_Case4 @ case 4
+	.4byte .LSetBallCounterNumLeft_Case5 @ case 5
+	.4byte .LSetBallCounterNumLeft_Case6 @ case 6
+.LSetBallCounterNumLeft_Case6:
 	movs r4, #0
 	ldr r5, _081438B8
 	ldr r6, _081438BC
@@ -6675,14 +6675,14 @@ _081438B8: .4byte 0x020205AC
 _081438BC: .4byte 0x0203A854
 _081438C0: .4byte 0xFFFFFC00
 _081438C4: .4byte 0x000003FF
-_081438C8:
+.LSetBallCounterNumLeft_Case5:
 	ldr r2, _081438D0
 	ldr r0, [r5]
 	adds r0, #0x58
 	b _08143936
 	.align 2, 0
 _081438D0: .4byte 0x020205AC
-_081438D4:
+.LSetBallCounterNumLeft_Case4:
 	ldr r2, _081438F8
 	ldr r0, [r5]
 	adds r0, #0x58
@@ -6703,14 +6703,14 @@ _081438D4:
 	b _08143952
 	.align 2, 0
 _081438F8: .4byte 0x020205AC
-_081438FC:
+.LSetBallCounterNumLeft_Case3:
 	ldr r2, _08143904
 	ldr r0, [r5]
 	adds r0, #0x57
 	b _08143936
 	.align 2, 0
 _08143904: .4byte 0x020205AC
-_08143908:
+.LSetBallCounterNumLeft_Case2:
 	ldr r2, _0814392C
 	ldr r0, [r5]
 	adds r0, #0x57
@@ -6731,7 +6731,7 @@ _08143908:
 	b _08143952
 	.align 2, 0
 _0814392C: .4byte 0x020205AC
-_08143930:
+.LSetBallCounterNumLeft_Case1:
 	ldr r2, _08143968
 	ldr r0, [r5]
 	adds r0, #0x56

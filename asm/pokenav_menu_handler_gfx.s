@@ -200,17 +200,17 @@ _081C91D0:
 	.align 2, 0
 _081C91DC: .4byte 0x081C91E0
 _081C91E0: @ jump table
-	.4byte _081C9208 @ case 0
-	.4byte _081C9298 @ case 1
-	.4byte _081C92DC @ case 2
-	.4byte _081C9334 @ case 3
-	.4byte _081C934A @ case 4
-	.4byte _081C9350 @ case 5
-	.4byte _081C9362 @ case 6
-	.4byte _081C936C @ case 7
-	.4byte _081C93BA @ case 8
-	.4byte _081C93F8 @ case 9
-_081C9208:
+	.4byte .LLoopedTask_OpenMenu_Case0 @ case 0
+	.4byte .LLoopedTask_OpenMenu_Case1 @ case 1
+	.4byte .LLoopedTask_OpenMenu_Case2 @ case 2
+	.4byte .LLoopedTask_OpenMenu_Case3 @ case 3
+	.4byte .LLoopedTask_OpenMenu_Case4 @ case 4
+	.4byte .LLoopedTask_OpenMenu_Case5 @ case 5
+	.4byte .LLoopedTask_OpenMenu_Case6 @ case 6
+	.4byte .LLoopedTask_OpenMenu_Case7 @ case 7
+	.4byte .LLoopedTask_OpenMenu_Case8 @ case 8
+	.4byte .LLoopedTask_OpenMenu_Case9 @ case 9
+.LLoopedTask_OpenMenu_Case0:
 	ldr r0, _081C9288
 	movs r1, #3
 	bl InitBgTemplates
@@ -268,7 +268,7 @@ _081C9288: .4byte gPokenavUnk2Data_085F26FC
 _081C928C: .4byte gPokenavMessageBox_Gfx
 _081C9290: .4byte gPokenavMessageBox_Tilemap
 _081C9294: .4byte gPokenavUnk2Data_085F1710
-_081C9298:
+.LLoopedTask_OpenMenu_Case1:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -298,7 +298,7 @@ _081C92A6:
 _081C92D0: .4byte sPokenavDeviceBgTiles
 _081C92D4: .4byte sPokenavDeviceBgTilemap
 _081C92D8: .4byte gPokenavUnk2Data_085F1838
-_081C92DC:
+.LLoopedTask_OpenMenu_Case2:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -336,7 +336,7 @@ _081C9322:
 _081C9328: .4byte sPokenavBgDotsTiles
 _081C932C: .4byte sPokenavBgDotsTilemap
 _081C9330: .4byte 0x085F163C
-_081C9334:
+.LLoopedTask_OpenMenu_Case3:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -346,21 +346,21 @@ _081C9334:
 _081C9346:
 	movs r0, #1
 	b _081C940E
-_081C934A:
+.LLoopedTask_OpenMenu_Case4:
 	bl LoadPokenavOptionPalettes
 	b _081C9346
-_081C9350:
+.LLoopedTask_OpenMenu_Case5:
 	bl PrintCurrentOptionDescription
 	bl CreateMenuOptionSprites
 	bl CreateMatchCallBlueLightSprite
 	bl DrawCurrentMenuOptionLabels
 	b _081C9282
-_081C9362:
+.LLoopedTask_OpenMenu_Case6:
 	bl sub_081C9F70
 	cmp r0, #0
 	bne _081C9408
 	b _081C9346
-_081C936C:
+.LLoopedTask_OpenMenu_Case7:
 	movs r0, #1
 	bl ShowBg
 	movs r0, #2
@@ -394,7 +394,7 @@ _081C93B2:
 	movs r0, #0
 	bl LoadLeftHeaderGfxForIndex
 	b _081C9282
-_081C93BA:
+.LLoopedTask_OpenMenu_Case8:
 	bl IsDma3ManagerBusyWithBgCopy_
 	cmp r0, #0
 	bne _081C9408
@@ -422,7 +422,7 @@ _081C93EE:
 	bl StartOptionAnimations_Enter
 	bl SetupPokenavMenuScanlineEffects
 	b _081C9346
-_081C93F8:
+.LLoopedTask_OpenMenu_Case9:
 	bl AreMenuOptionSpritesMoving
 	cmp r0, #0
 	bne _081C9408

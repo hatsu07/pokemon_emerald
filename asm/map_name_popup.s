@@ -112,14 +112,14 @@ Task_MapNamePopUpWindow: @ 0x080D4100
 _080D4124: .4byte 0x03005B60
 _080D4128: .4byte 0x080D412C
 _080D412C: @ jump table
-	.4byte _080D4162 @ case 0
-	.4byte _080D418C @ case 1
-	.4byte _080D41A4 @ case 2
+	.4byte .LTask_MapNamePopUpWindow_Case0 @ case 0
+	.4byte .LTask_MapNamePopUpWindow_Case1 @ case 1
+	.4byte .LTask_MapNamePopUpWindow_Case2 @ case 2
 	.4byte _080D41EA @ case 3
-	.4byte _080D41D0 @ case 4
-	.4byte _080D41E4 @ case 5
-	.4byte _080D4148 @ case 6
-_080D4148:
+	.4byte .LTask_MapNamePopUpWindow_Case4 @ case 4
+	.4byte .LTask_MapNamePopUpWindow_Case5 @ case 5
+	.4byte .LTask_MapNamePopUpWindow_Case6 @ case 6
+.LTask_MapNamePopUpWindow_Case6:
 	ldrh r0, [r4, #0x10]
 	adds r0, #1
 	movs r1, #0
@@ -132,7 +132,7 @@ _080D4148:
 	strh r1, [r4, #0x10]
 	bl ShowMapNamePopUpWindow
 	b _080D41EA
-_080D4162:
+.LTask_MapNamePopUpWindow_Case0:
 	ldrh r0, [r4, #0xc]
 	subs r0, #2
 	movs r2, #0
@@ -153,7 +153,7 @@ _080D4162:
 	b _080D41EA
 	.align 2, 0
 _080D4188: .4byte 0x02039A74
-_080D418C:
+.LTask_MapNamePopUpWindow_Case1:
 	ldrh r0, [r4, #0xa]
 	adds r0, #1
 	strh r0, [r4, #0xa]
@@ -166,7 +166,7 @@ _080D418C:
 	movs r0, #2
 	strh r0, [r4, #8]
 	b _080D41EA
-_080D41A4:
+.LTask_MapNamePopUpWindow_Case2:
 	ldrh r0, [r4, #0xc]
 	adds r0, #2
 	movs r1, #0
@@ -190,7 +190,7 @@ _080D41CA:
 	movs r0, #4
 	strh r0, [r4, #8]
 	b _080D41F2
-_080D41D0:
+.LTask_MapNamePopUpWindow_Case4:
 	bl GetMapNamePopUpWindowId
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -199,7 +199,7 @@ _080D41D0:
 	movs r0, #5
 	strh r0, [r4, #8]
 	b _080D41EA
-_080D41E4:
+.LTask_MapNamePopUpWindow_Case5:
 	bl HideMapNamePopUpWindow
 	b _080D41F2
 _080D41EA:

@@ -525,32 +525,32 @@ _082980B0: .4byte 0x0203CF20
 _082980B4: .4byte 0x000001C9
 _082980B8: .4byte 0x082980BC
 _082980BC: @ jump table
-	.4byte _08298220 @ case 0
+	.4byte .L_vfprintf_r_Case0 @ case 0
 	.4byte _08298752 @ case 1
 	.4byte _08298752 @ case 2
-	.4byte _08298238 @ case 3
+	.4byte .L_vfprintf_r_Case3 @ case 3
 	.4byte _08298752 @ case 4
 	.4byte _08298752 @ case 5
 	.4byte _08298752 @ case 6
 	.4byte _08298752 @ case 7
 	.4byte _08298752 @ case 8
 	.4byte _08298752 @ case 9
-	.4byte _0829823C @ case 10
-	.4byte _08298256 @ case 11
+	.4byte .L_vfprintf_r_Case10 @ case 10
+	.4byte .L_vfprintf_r_Case11 @ case 11
 	.4byte _08298752 @ case 12
-	.4byte _08298252 @ case 13
-	.4byte _08298264 @ case 14
+	.4byte .L_vfprintf_r_Case13 @ case 13
+	.4byte .L_vfprintf_r_Case14 @ case 14
 	.4byte _08298752 @ case 15
-	.4byte _082982C4 @ case 16
-	.4byte _082982C8 @ case 17
-	.4byte _082982C8 @ case 18
-	.4byte _082982C8 @ case 19
-	.4byte _082982C8 @ case 20
-	.4byte _082982C8 @ case 21
-	.4byte _082982C8 @ case 22
-	.4byte _082982C8 @ case 23
-	.4byte _082982C8 @ case 24
-	.4byte _082982C8 @ case 25
+	.4byte .L_vfprintf_r_Case16 @ case 16
+	.4byte .L_vfprintf_r_Case17_18_19_20_21_22_23_24_25 @ case 17
+	.4byte .L_vfprintf_r_Case17_18_19_20_21_22_23_24_25 @ case 18
+	.4byte .L_vfprintf_r_Case17_18_19_20_21_22_23_24_25 @ case 19
+	.4byte .L_vfprintf_r_Case17_18_19_20_21_22_23_24_25 @ case 20
+	.4byte .L_vfprintf_r_Case17_18_19_20_21_22_23_24_25 @ case 21
+	.4byte .L_vfprintf_r_Case17_18_19_20_21_22_23_24_25 @ case 22
+	.4byte .L_vfprintf_r_Case17_18_19_20_21_22_23_24_25 @ case 23
+	.4byte .L_vfprintf_r_Case17_18_19_20_21_22_23_24_25 @ case 24
+	.4byte .L_vfprintf_r_Case17_18_19_20_21_22_23_24_25 @ case 25
 	.4byte _08298752 @ case 26
 	.4byte _08298752 @ case 27
 	.4byte _08298752 @ case 28
@@ -561,27 +561,27 @@ _082980BC: @ jump table
 	.4byte _08298752 @ case 33
 	.4byte _08298752 @ case 34
 	.4byte _08298752 @ case 35
-	.4byte _08298332 @ case 36
-	.4byte _08298384 @ case 37
+	.4byte .L_vfprintf_r_Case36 @ case 36
+	.4byte .L_vfprintf_r_Case37_39_69_70_71 @ case 37
 	.4byte _08298752 @ case 38
-	.4byte _08298384 @ case 39
+	.4byte .L_vfprintf_r_Case37_39_69_70_71 @ case 39
 	.4byte _08298752 @ case 40
 	.4byte _08298752 @ case 41
 	.4byte _08298752 @ case 42
 	.4byte _08298752 @ case 43
-	.4byte _082982EC @ case 44
+	.4byte .L_vfprintf_r_Case44 @ case 44
 	.4byte _08298752 @ case 45
 	.4byte _08298752 @ case 46
-	.4byte _0829853A @ case 47
+	.4byte .L_vfprintf_r_Case47 @ case 47
 	.4byte _08298752 @ case 48
 	.4byte _08298752 @ case 49
 	.4byte _08298752 @ case 50
 	.4byte _08298752 @ case 51
 	.4byte _08298752 @ case 52
-	.4byte _082985D2 @ case 53
+	.4byte .L_vfprintf_r_Case53 @ case 53
 	.4byte _08298752 @ case 54
 	.4byte _08298752 @ case 55
-	.4byte _0829860E @ case 56
+	.4byte .L_vfprintf_r_Case56 @ case 56
 	.4byte _08298752 @ case 57
 	.4byte _08298752 @ case 58
 	.4byte _08298752 @ case 59
@@ -592,29 +592,29 @@ _082980BC: @ jump table
 	.4byte _08298752 @ case 64
 	.4byte _08298752 @ case 65
 	.4byte _08298752 @ case 66
-	.4byte _08298320 @ case 67
-	.4byte _0829833A @ case 68
-	.4byte _08298384 @ case 69
-	.4byte _08298384 @ case 70
-	.4byte _08298384 @ case 71
-	.4byte _082982F0 @ case 72
-	.4byte _0829833A @ case 73
+	.4byte .L_vfprintf_r_Case67 @ case 67
+	.4byte .L_vfprintf_r_Case68_73 @ case 68
+	.4byte .L_vfprintf_r_Case37_39_69_70_71 @ case 69
+	.4byte .L_vfprintf_r_Case37_39_69_70_71 @ case 70
+	.4byte .L_vfprintf_r_Case37_39_69_70_71 @ case 71
+	.4byte .L_vfprintf_r_Case72 @ case 72
+	.4byte .L_vfprintf_r_Case68_73 @ case 73
 	.4byte _08298752 @ case 74
 	.4byte _08298752 @ case 75
-	.4byte _082982F4 @ case 76
+	.4byte .L_vfprintf_r_Case76 @ case 76
 	.4byte _08298752 @ case 77
-	.4byte _082984F4 @ case 78
-	.4byte _08298542 @ case 79
-	.4byte _08298570 @ case 80
-	.4byte _08298316 @ case 81
+	.4byte .L_vfprintf_r_Case78 @ case 78
+	.4byte .L_vfprintf_r_Case79 @ case 79
+	.4byte .L_vfprintf_r_Case80 @ case 80
+	.4byte .L_vfprintf_r_Case81 @ case 81
 	.4byte _08298752 @ case 82
-	.4byte _08298590 @ case 83
+	.4byte .L_vfprintf_r_Case83 @ case 83
 	.4byte _08298752 @ case 84
-	.4byte _082985DA @ case 85
+	.4byte .L_vfprintf_r_Case85 @ case 85
 	.4byte _08298752 @ case 86
 	.4byte _08298752 @ case 87
-	.4byte _08298618 @ case 88
-_08298220:
+	.4byte .L_vfprintf_r_Case88 @ case 88
+.L_vfprintf_r_Case0:
 	ldr r1, _08298234
 	add r1, sp
 	ldrb r0, [r1]
@@ -627,10 +627,10 @@ _0829822C:
 	b _0829808A
 	.align 2, 0
 _08298234: .4byte 0x000001C9
-_08298238:
+.L_vfprintf_r_Case3:
 	movs r0, #1
 	b _08298304
-_0829823C:
+.L_vfprintf_r_Case10:
 	movs r4, #4
 	add sl, r4
 	mov r0, sl
@@ -643,10 +643,10 @@ _0829823C:
 _0829824E:
 	rsbs r0, r0, #0
 	str r0, [sp, #0x1f4]
-_08298252:
+.L_vfprintf_r_Case13:
 	movs r0, #4
 	b _08298318
-_08298256:
+.L_vfprintf_r_Case11:
 	ldr r1, _08298260
 	add r1, sp
 	movs r0, #0x2b
@@ -654,7 +654,7 @@ _08298256:
 	b _0829808A
 	.align 2, 0
 _08298260: .4byte 0x000001C9
-_08298264:
+.L_vfprintf_r_Case14:
 	ldr r2, [sp, #0x1e4]
 	ldrb r2, [r2]
 	str r2, [sp, #0x1e8]
@@ -708,10 +708,10 @@ _082982AE:
 _082982C0:
 	adds r6, r0, #0
 	b _08298096
-_082982C4:
+.L_vfprintf_r_Case16:
 	movs r0, #0x80
 	b _08298318
-_082982C8:
+.L_vfprintf_r_Case17_18_19_20_21_22_23_24_25:
 	movs r4, #0
 _082982CA:
 	lsls r0, r4, #2
@@ -731,13 +731,13 @@ _082982CA:
 	bls _082982CA
 	str r4, [sp, #0x1f4]
 	b _08298096
-_082982EC:
+.L_vfprintf_r_Case44:
 	movs r0, #8
 	b _08298304
-_082982F0:
+.L_vfprintf_r_Case72:
 	movs r0, #0x40
 	b _0829830E
-_082982F4:
+.L_vfprintf_r_Case76:
 	ldr r0, [sp, #0x1e4]
 	ldrb r0, [r0]
 	cmp r0, #0x6c
@@ -758,14 +758,14 @@ _0829830E:
 	orrs r4, r0
 	str r4, [sp, #0x1ec]
 	b _0829808A
-_08298316:
+.L_vfprintf_r_Case81:
 	movs r0, #0x20
 _08298318:
 	ldr r1, [sp, #0x1ec]
 	orrs r1, r0
 	str r1, [sp, #0x1ec]
 	b _0829808A
-_08298320:
+.L_vfprintf_r_Case67:
 	add r2, sp, #0x68
 	mov r8, r2
 	movs r4, #4
@@ -775,12 +775,12 @@ _08298320:
 	ldr r0, [r0]
 	strb r0, [r2]
 	b _08298760
-_08298332:
+.L_vfprintf_r_Case36:
 	movs r0, #0x10
 	ldr r1, [sp, #0x1ec]
 	orrs r1, r0
 	str r1, [sp, #0x1ec]
-_0829833A:
+.L_vfprintf_r_Case68_73:
 	movs r0, #0x10
 	ldr r2, [sp, #0x1ec]
 	ands r0, r2
@@ -822,7 +822,7 @@ _0829837A:
 	b _08298666
 	.align 2, 0
 _08298380: .4byte 0x000001C9
-_08298384:
+.L_vfprintf_r_Case37_39_69_70_71:
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r6, r0
@@ -1019,7 +1019,7 @@ _082984E6:
 	b _0829876E
 	.align 2, 0
 _082984F0: .4byte 0x000001C9
-_082984F4:
+.L_vfprintf_r_Case78:
 	movs r0, #0x10
 	ldr r4, [sp, #0x1ec]
 	ands r0, r4
@@ -1057,12 +1057,12 @@ _0829852A:
 	ldr r4, [sp, #0x1f0]
 	str r4, [r0]
 	b _08297FFC
-_0829853A:
+.L_vfprintf_r_Case47:
 	movs r0, #0x10
 	ldr r1, [sp, #0x1ec]
 	orrs r1, r0
 	str r1, [sp, #0x1ec]
-_08298542:
+.L_vfprintf_r_Case79:
 	movs r0, #0x10
 	ldr r2, [sp, #0x1ec]
 	ands r0, r2
@@ -1088,7 +1088,7 @@ _08298562:
 _0829856C:
 	movs r2, #0
 	b _0829865E
-_08298570:
+.L_vfprintf_r_Case80:
 	movs r0, #4
 	add sl, r0
 	mov r0, sl
@@ -1105,7 +1105,7 @@ _08298570:
 	b _0829865E
 	.align 2, 0
 _0829858C: .4byte gLibcData_0890F184
-_08298590:
+.L_vfprintf_r_Case83:
 	movs r2, #4
 	add sl, r2
 	mov r0, sl
@@ -1140,12 +1140,12 @@ _082985C8:
 	bl strlen
 	adds r3, r0, #0
 	b _08298762
-_082985D2:
+.L_vfprintf_r_Case53:
 	movs r0, #0x10
 	ldr r2, [sp, #0x1ec]
 	orrs r2, r0
 	str r2, [sp, #0x1ec]
-_082985DA:
+.L_vfprintf_r_Case85:
 	movs r0, #0x10
 	ldr r4, [sp, #0x1ec]
 	ands r0, r4
@@ -1176,13 +1176,13 @@ _08298604:
 _0829860A:
 	movs r2, #1
 	b _0829865E
-_0829860E:
+.L_vfprintf_r_Case56:
 	ldr r0, _08298614
 	str r0, [sp, #0x210]
 	b _0829861C
 	.align 2, 0
 _08298614: .4byte gLibcData_0890F1A0
-_08298618:
+.L_vfprintf_r_Case88:
 	ldr r1, _0829863C
 	str r1, [sp, #0x210]
 _0829861C:
@@ -3171,13 +3171,13 @@ _082994D0:
 	.align 2, 0
 _082994E4: .4byte 0x082994E8
 _082994E8: @ jump table
-	.4byte _08299500 @ case 0
-	.4byte _08299500 @ case 1
-	.4byte _08299512 @ case 2
-	.4byte _0829952E @ case 3
-	.4byte _08299516 @ case 4
-	.4byte _08299532 @ case 5
-_08299500:
+	.4byte .L_dtoa_r_Case0_1 @ case 0
+	.4byte .L_dtoa_r_Case0_1 @ case 1
+	.4byte .L_dtoa_r_Case2 @ case 2
+	.4byte .L_dtoa_r_Case3 @ case 3
+	.4byte .L_dtoa_r_Case4 @ case 4
+	.4byte .L_dtoa_r_Case5 @ case 5
+.L_dtoa_r_Case0_1:
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r0, [sp, #0x18]
@@ -3187,10 +3187,10 @@ _08299500:
 	movs r2, #0
 	str r2, [sp, #0xa4]
 	b _0829954A
-_08299512:
+.L_dtoa_r_Case2:
 	movs r3, #0
 	str r3, [sp, #0x30]
-_08299516:
+.L_dtoa_r_Case4:
 	ldr r0, [sp, #0xa4]
 	cmp r0, #0
 	bgt _08299520
@@ -3204,10 +3204,10 @@ _08299520:
 	mov r0, r8
 	str r0, [sp, #0x18]
 	b _0829954A
-_0829952E:
+.L_dtoa_r_Case3:
 	movs r1, #0
 	str r1, [sp, #0x30]
-_08299532:
+.L_dtoa_r_Case5:
 	ldr r2, [sp, #0xa4]
 	ldr r3, [sp, #0x24]
 	adds r0, r2, r3

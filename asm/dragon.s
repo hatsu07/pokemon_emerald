@@ -655,12 +655,12 @@ AnimTask_DragonDanceWaver_Step: @ 0x08113D08
 _08113D2C: .4byte 0x03005B60
 _08113D30: .4byte 0x08113D34
 _08113D34: @ jump table
-	.4byte _08113D48 @ case 0
-	.4byte _08113D6A @ case 1
-	.4byte _08113D7A @ case 2
-	.4byte _08113DA6 @ case 3
-	.4byte _08113DB8 @ case 4
-_08113D48:
+	.4byte .LAnimTask_DragonDanceWaver_Step_Case0 @ case 0
+	.4byte .LAnimTask_DragonDanceWaver_Step_Case1 @ case 1
+	.4byte .LAnimTask_DragonDanceWaver_Step_Case2 @ case 2
+	.4byte .LAnimTask_DragonDanceWaver_Step_Case3 @ case 3
+	.4byte .LAnimTask_DragonDanceWaver_Step_Case4 @ case 4
+.LAnimTask_DragonDanceWaver_Step_Case0:
 	ldrh r0, [r2, #0x16]
 	adds r0, #1
 	strh r0, [r2, #0x16]
@@ -678,7 +678,7 @@ _08113D48:
 	cmp r0, #3
 	bne _08113D9E
 	b _08113D98
-_08113D6A:
+.LAnimTask_DragonDanceWaver_Step_Case1:
 	ldrh r0, [r2, #0xa]
 	adds r0, #1
 	strh r0, [r2, #0xa]
@@ -687,7 +687,7 @@ _08113D6A:
 	cmp r0, #0x3c
 	ble _08113D9E
 	b _08113D98
-_08113D7A:
+.LAnimTask_DragonDanceWaver_Step_Case2:
 	ldrh r0, [r2, #0x16]
 	adds r0, #1
 	strh r0, [r2, #0x16]
@@ -711,7 +711,7 @@ _08113D9E:
 	adds r0, r2, #0
 	bl UpdateDragonDanceScanlineEffect
 	b _08113DBE
-_08113DA6:
+.LAnimTask_DragonDanceWaver_Step_Case3:
 	ldr r1, _08113DB4
 	movs r0, #3
 	strb r0, [r1, #0x15]
@@ -721,7 +721,7 @@ _08113DA6:
 	b _08113DBE
 	.align 2, 0
 _08113DB4: .4byte 0x020397C8
-_08113DB8:
+.LAnimTask_DragonDanceWaver_Step_Case4:
 	adds r0, r3, #0
 	bl DestroyAnimVisualTask
 _08113DBE:

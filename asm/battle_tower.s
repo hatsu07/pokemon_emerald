@@ -3391,18 +3391,18 @@ HandleSpecialTrainerBattleEnd: @ 0x081638D4
 _081638F0: .4byte 0x02024118
 _081638F4: .4byte 0x081638F8
 _081638F8: @ jump table
-	.4byte _08163924 @ case 0
-	.4byte _08163960 @ case 1
-	.4byte _0816399C @ case 2
-	.4byte _08163924 @ case 3
-	.4byte _08163924 @ case 4
-	.4byte _08163924 @ case 5
-	.4byte _08163924 @ case 6
-	.4byte _08163924 @ case 7
+	.4byte .LHandleSpecialTrainerBattleEnd_Case0_3_4_5_6_7_9_10 @ case 0
+	.4byte .LHandleSpecialTrainerBattleEnd_Case1 @ case 1
+	.4byte .LHandleSpecialTrainerBattleEnd_Case2 @ case 2
+	.4byte .LHandleSpecialTrainerBattleEnd_Case0_3_4_5_6_7_9_10 @ case 3
+	.4byte .LHandleSpecialTrainerBattleEnd_Case0_3_4_5_6_7_9_10 @ case 4
+	.4byte .LHandleSpecialTrainerBattleEnd_Case0_3_4_5_6_7_9_10 @ case 5
+	.4byte .LHandleSpecialTrainerBattleEnd_Case0_3_4_5_6_7_9_10 @ case 6
+	.4byte .LHandleSpecialTrainerBattleEnd_Case0_3_4_5_6_7_9_10 @ case 7
 	.4byte _081639A0 @ case 8
-	.4byte _08163924 @ case 9
-	.4byte _08163924 @ case 10
-_08163924:
+	.4byte .LHandleSpecialTrainerBattleEnd_Case0_3_4_5_6_7_9_10 @ case 9
+	.4byte .LHandleSpecialTrainerBattleEnd_Case0_3_4_5_6_7_9_10 @ case 10
+.LHandleSpecialTrainerBattleEnd_Case0_3_4_5_6_7_9_10:
 	ldr r0, _08163948
 	ldr r0, [r0]
 	ldr r2, _0816394C
@@ -3429,7 +3429,7 @@ _08163954:
 	b _081639A0
 	.align 2, 0
 _0816395C: .4byte 0x00FFFFFF
-_08163960:
+.LHandleSpecialTrainerBattleEnd_Case1:
 	movs r5, #0
 	ldr r6, _08163994
 _08163964:
@@ -3458,7 +3458,7 @@ _08163964:
 	.align 2, 0
 _08163994: .4byte 0x03005AEC
 _08163998: .4byte 0x02024190
-_0816399C:
+.LHandleSpecialTrainerBattleEnd_Case2:
 	bl CopyEReaderTrainerFarewellMessage
 _081639A0:
 	ldr r0, _081639B0
@@ -3522,18 +3522,18 @@ _08163A0C: .4byte 0x02024118
 _08163A10: .4byte 0x02037280
 _08163A14: .4byte 0x08163A18
 _08163A18: @ jump table
-	.4byte _08163A44 @ case 0
-	.4byte _08163AE8 @ case 1
-	.4byte _08163B38 @ case 2
-	.4byte _08163B98 @ case 3
-	.4byte _08163BEC @ case 4
-	.4byte _08163C50 @ case 5
-	.4byte _08163C9C @ case 6
-	.4byte _08163CDC @ case 7
-	.4byte _08163D54 @ case 8
-	.4byte _08163D1C @ case 9
-	.4byte _08163CF0 @ case 10
-_08163A44:
+	.4byte .LDoSpecialTrainerBattle_Case0 @ case 0
+	.4byte .LDoSpecialTrainerBattle_Case1 @ case 1
+	.4byte .LDoSpecialTrainerBattle_Case2 @ case 2
+	.4byte .LDoSpecialTrainerBattle_Case3 @ case 3
+	.4byte .LDoSpecialTrainerBattle_Case4 @ case 4
+	.4byte .LDoSpecialTrainerBattle_Case5 @ case 5
+	.4byte .LDoSpecialTrainerBattle_Case6 @ case 6
+	.4byte .LDoSpecialTrainerBattle_Case7 @ case 7
+	.4byte .LDoSpecialTrainerBattle_Case8 @ case 8
+	.4byte .LDoSpecialTrainerBattle_Case9 @ case 9
+	.4byte .LDoSpecialTrainerBattle_Case10 @ case 10
+.LDoSpecialTrainerBattle_Case0:
 	ldr r5, _08163A64
 	movs r0, #0x84
 	lsls r0, r0, #1
@@ -3609,7 +3609,7 @@ _08163ACE:
 	.align 2, 0
 _08163AE0: .4byte 0x00800043
 _08163AE4: .4byte 0x081639B5
-_08163AE8:
+.LDoSpecialTrainerBattle_Case1:
 	movs r5, #0
 	ldr r6, _08163B2C
 _08163AEC:
@@ -3644,7 +3644,7 @@ _08163AEC:
 _08163B2C: .4byte 0x03005AEC
 _08163B30: .4byte 0x02024190
 _08163B34: .4byte 0x081639B5
-_08163B38:
+.LDoSpecialTrainerBattle_Case2:
 	bl ZeroEnemyPartyMons
 	movs r5, #0
 	ldr r4, _08163B80
@@ -3685,7 +3685,7 @@ _08163B88: .4byte 0x02022C90
 _08163B8C: .4byte 0x00000808
 _08163B90: .4byte 0x0203886A
 _08163B94: .4byte 0x081639B5
-_08163B98:
+.LDoSpecialTrainerBattle_Case3:
 	ldr r4, _08163BD4
 	ldr r0, _08163BD8
 	str r0, [r4]
@@ -3721,7 +3721,7 @@ _08163BDC: .4byte 0x000040CE
 _08163BE0: .4byte 0x0203886A
 _08163BE4: .4byte 0x000003FE
 _08163BE8: .4byte 0x081639B5
-_08163BEC:
+.LDoSpecialTrainerBattle_Case4:
 	ldr r4, _08163C20
 	ldr r0, _08163C24
 	str r0, [r4]
@@ -3766,7 +3766,7 @@ _08163C3A:
 	b _08163D38
 	.align 2, 0
 _08163C4C: .4byte 0x081639B5
-_08163C50:
+.LDoSpecialTrainerBattle_Case5:
 	ldr r1, _08163C70
 	ldr r0, _08163C74
 	str r0, [r1]
@@ -3800,7 +3800,7 @@ _08163C86:
 	b _08163D38
 	.align 2, 0
 _08163C98: .4byte 0x081639B5
-_08163C9C:
+.LDoSpecialTrainerBattle_Case6:
 	ldr r4, _08163CCC
 	ldr r0, _08163CD0
 	str r0, [r4]
@@ -3827,7 +3827,7 @@ _08163CCC: .4byte 0x02022C90
 _08163CD0: .4byte 0x00080008
 _08163CD4: .4byte 0x000040CE
 _08163CD8: .4byte 0x081639B5
-_08163CDC:
+.LDoSpecialTrainerBattle_Case7:
 	ldr r1, _08163CEC
 	movs r0, #0x84
 	lsls r0, r0, #1
@@ -3837,7 +3837,7 @@ _08163CDC:
 	b _08163D28
 	.align 2, 0
 _08163CEC: .4byte 0x02022C90
-_08163CF0:
+.LDoSpecialTrainerBattle_Case10:
 	ldr r1, _08163D10
 	ldr r0, _08163D14
 	str r0, [r1]
@@ -3854,7 +3854,7 @@ _08163CF0:
 _08163D10: .4byte 0x02022C90
 _08163D14: .4byte 0x00200008
 _08163D18: .4byte 0x081639B5
-_08163D1C:
+.LDoSpecialTrainerBattle_Case9:
 	ldr r1, _08163D48
 	ldr r0, _08163D4C
 	str r0, [r1]
@@ -3877,7 +3877,7 @@ _08163D38:
 _08163D48: .4byte 0x02022C90
 _08163D4C: .4byte 0x00008109
 _08163D50: .4byte 0x081639B5
-_08163D54:
+.LDoSpecialTrainerBattle_Case8:
 	ldr r1, _08163D98
 	ldr r0, _08163D9C
 	str r0, [r1]
@@ -5155,12 +5155,12 @@ _08164794:
 _081647A0: .4byte 0x02037282
 _081647A4: .4byte 0x081647A8
 _081647A8: @ jump table
-	.4byte _081647BC @ case 0
-	.4byte _08164864 @ case 1
-	.4byte _0816487C @ case 2
-	.4byte _0816489C @ case 3
+	.4byte .LShowPartnerCandidateMessage_Case0 @ case 0
+	.4byte .LShowPartnerCandidateMessage_Case1 @ case 1
+	.4byte .LShowPartnerCandidateMessage_Case2 @ case 2
+	.4byte .LShowPartnerCandidateMessage_Case3 @ case 3
 	.4byte _081649A2 @ case 4
-_081647BC:
+.LShowPartnerCandidateMessage_Case0:
 	movs r0, #0xfa
 	lsls r0, r0, #1
 	cmp r7, r0
@@ -5240,7 +5240,7 @@ _08164854: .4byte 0x02021C40
 _08164858: .4byte 0x02021C54
 _0816485C: .4byte 0xFFFFFE70
 _08164860: .4byte 0x02021C68
-_08164864:
+.LShowPartnerCandidateMessage_Case1:
 	ldr r0, _08164874
 	ldr r1, [r0]
 	lsls r0, r5, #2
@@ -5251,7 +5251,7 @@ _08164864:
 	.align 2, 0
 _08164874: .4byte 0x03005AF0
 _08164878: .4byte 0x00000CC4
-_0816487C:
+.LShowPartnerCandidateMessage_Case2:
 	ldr r0, _08164894
 	ldr r1, [r0]
 	lsls r0, r5, #2
@@ -5266,7 +5266,7 @@ _08164888:
 	.align 2, 0
 _08164894: .4byte 0x03005AF0
 _08164898: .4byte 0x00000CC6
-_0816489C:
+.LShowPartnerCandidateMessage_Case3:
 	ldr r0, _081648D0
 	strh r7, [r0]
 	ldr r0, _081648D4
@@ -5520,14 +5520,14 @@ _08164AA4: .4byte 0x00000CB2
 _08164AA8: .4byte 0x02037290
 _08164AAC: .4byte 0x08164AB0
 _08164AB0: @ jump table
-	.4byte _08164ACC @ case 0
-	.4byte _08164B1C @ case 1
-	.4byte _08164BC0 @ case 2
-	.4byte _08164BF4 @ case 3
-	.4byte _08164C78 @ case 4
-	.4byte _08164C88 @ case 5
+	.4byte .LLoadLinkMultiOpponentsData_Case0 @ case 0
+	.4byte .LLoadLinkMultiOpponentsData_Case1 @ case 1
+	.4byte .LLoadLinkMultiOpponentsData_Case2 @ case 2
+	.4byte .LLoadLinkMultiOpponentsData_Case3 @ case 3
+	.4byte .LLoadLinkMultiOpponentsData_Case4 @ case 4
+	.4byte .LLoadLinkMultiOpponentsData_Case5 @ case 5
 	.4byte _08164C96 @ case 6
-_08164ACC:
+.LLoadLinkMultiOpponentsData_Case0:
 	cmp r5, #3
 	beq _08164AD2
 	b _08164C90
@@ -5563,7 +5563,7 @@ _08164AF8:
 _08164B10: .4byte 0x03005AF0
 _08164B14: .4byte 0x00000CEC
 _08164B18: .4byte 0x02037290
-_08164B1C:
+.LLoadLinkMultiOpponentsData_Case1:
 	bl GetBlockReceivedStatus
 	movs r1, #3
 	ands r1, r0
@@ -5645,7 +5645,7 @@ _08164BB0: .4byte 0x0202207C
 _08164BB4: .4byte 0x03005AF0
 _08164BB8: .4byte 0x00000CB4
 _08164BBC: .4byte 0x02037290
-_08164BC0:
+.LLoadLinkMultiOpponentsData_Case2:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5666,7 +5666,7 @@ _08164BC0:
 _08164BE8: .4byte 0x03005AF0
 _08164BEC: .4byte 0x00000CB4
 _08164BF0: .4byte 0x02037290
-_08164BF4:
+.LLoadLinkMultiOpponentsData_Case3:
 	bl GetBlockReceivedStatus
 	movs r1, #3
 	ands r1, r0
@@ -5720,14 +5720,14 @@ _08164C68: .4byte 0x0203886C
 _08164C6C: .4byte 0x030031C4
 _08164C70: .4byte 0x0300319C
 _08164C74: .4byte 0x02037290
-_08164C78:
+.LLoadLinkMultiOpponentsData_Case4:
 	bl SetCloseLinkCallback
 	ldr r1, _08164C84
 	movs r0, #5
 	b _08164C94
 	.align 2, 0
 _08164C84: .4byte 0x02037290
-_08164C88:
+.LLoadLinkMultiOpponentsData_Case5:
 	ldr r0, _08164CA4
 	ldrb r0, [r0]
 	cmp r0, #0

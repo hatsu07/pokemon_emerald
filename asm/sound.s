@@ -34,14 +34,14 @@ _080A26C8: .4byte 0x03000F4C
 _080A26CC: .4byte 0x080A26D0
 _080A26D0: @ jump table
 	.4byte _080A2792 @ case 0
-	.4byte _080A26F0 @ case 1
+	.4byte .LMapMusicMain_Case1 @ case 1
 	.4byte _080A2792 @ case 2
 	.4byte _080A2792 @ case 3
 	.4byte _080A2792 @ case 4
-	.4byte _080A2704 @ case 5
-	.4byte _080A2724 @ case 6
-	.4byte _080A2760 @ case 7
-_080A26F0:
+	.4byte .LMapMusicMain_Case5 @ case 5
+	.4byte .LMapMusicMain_Case6 @ case 6
+	.4byte .LMapMusicMain_Case7 @ case 7
+.LMapMusicMain_Case1:
 	movs r0, #2
 	strb r0, [r2]
 	ldr r0, _080A2700
@@ -50,7 +50,7 @@ _080A26F0:
 	b _080A2792
 	.align 2, 0
 _080A2700: .4byte 0x03000F48
-_080A2704:
+.LMapMusicMain_Case5:
 	bl IsBGMStopped
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -64,7 +64,7 @@ _080A2704:
 	.align 2, 0
 _080A271C: .4byte 0x03000F4A
 _080A2720: .4byte 0x03000F4C
-_080A2724:
+.LMapMusicMain_Case6:
 	bl IsBGMStopped
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -89,7 +89,7 @@ _080A2724:
 _080A2754: .4byte 0x03000F48
 _080A2758: .4byte 0x03000F4A
 _080A275C: .4byte 0x03000F4C
-_080A2760:
+.LMapMusicMain_Case7:
 	bl IsBGMStopped
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -906,30 +906,30 @@ _080A2D5C: .4byte 0xFFFF0000
 _080A2D60: .4byte 0x080A2D64
 _080A2D64: @ jump table
 	.4byte _080A2E2A @ case 0
-	.4byte _080A2D98 @ case 1
-	.4byte _080A2D9E @ case 2
-	.4byte _080A2DAC @ case 3
-	.4byte _080A2DC0 @ case 4
-	.4byte _080A2DD8 @ case 5
-	.4byte _080A2DE4 @ case 6
-	.4byte _080A2DF4 @ case 7
-	.4byte _080A2DFE @ case 8
-	.4byte _080A2E08 @ case 9
-	.4byte _080A2E18 @ case 10
-	.4byte _080A2E28 @ case 11
-	.4byte _080A2E24 @ case 12
-_080A2D98:
+	.4byte .LPlayCryInternal_Case1 @ case 1
+	.4byte .LPlayCryInternal_Case2 @ case 2
+	.4byte .LPlayCryInternal_Case3 @ case 3
+	.4byte .LPlayCryInternal_Case4 @ case 4
+	.4byte .LPlayCryInternal_Case5 @ case 5
+	.4byte .LPlayCryInternal_Case6 @ case 6
+	.4byte .LPlayCryInternal_Case7 @ case 7
+	.4byte .LPlayCryInternal_Case8 @ case 8
+	.4byte .LPlayCryInternal_Case9 @ case 9
+	.4byte .LPlayCryInternal_Case10 @ case 10
+	.4byte .LPlayCryInternal_Case11 @ case 11
+	.4byte .LPlayCryInternal_Case12 @ case 12
+.LPlayCryInternal_Case1:
 	movs r6, #0x14
 	movs r5, #0xe1
 	b _080A2E2A
-_080A2D9E:
+.LPlayCryInternal_Case2:
 	movs r5, #0xe1
 	ldr r4, _080A2DA8
 	movs r1, #0x14
 	b _080A2DCC
 	.align 2, 0
 _080A2DA8: .4byte 0x00003CF0
-_080A2DAC:
+.LPlayCryInternal_Case3:
 	movs r6, #0x32
 	movs r5, #0xc8
 	ldr r4, _080A2DBC
@@ -939,7 +939,7 @@ _080A2DAC:
 	b _080A2E2A
 	.align 2, 0
 _080A2DBC: .4byte 0x00003DB8
-_080A2DC0:
+.LPlayCryInternal_Case4:
 	movs r6, #0x19
 	movs r0, #1
 	mov sb, r0
@@ -952,13 +952,13 @@ _080A2DCC:
 	b _080A2E2A
 	.align 2, 0
 _080A2DD4: .4byte 0x00003CF0
-_080A2DD8:
+.LPlayCryInternal_Case5:
 	movs r5, #0xc8
 	ldr r4, _080A2DE0
 	b _080A2E2A
 	.align 2, 0
 _080A2DE0: .4byte 0x00003868
-_080A2DE4:
+.LPlayCryInternal_Case6:
 	movs r5, #0xdc
 	ldr r4, _080A2DF0
 	movs r3, #0xc0
@@ -967,19 +967,19 @@ _080A2DE4:
 	b _080A2E2A
 	.align 2, 0
 _080A2DF0: .4byte 0x00003CC3
-_080A2DF4:
+.LPlayCryInternal_Case7:
 	movs r6, #0xa
 	movs r5, #0x64
 	movs r4, #0xe8
 	lsls r4, r4, #6
 	b _080A2E2A
-_080A2DFE:
+.LPlayCryInternal_Case8:
 	movs r6, #0x3c
 	movs r5, #0xe1
 	movs r4, #0xf4
 	lsls r4, r4, #6
 	b _080A2E2A
-_080A2E08:
+.LPlayCryInternal_Case9:
 	movs r6, #0xf
 	movs r0, #1
 	mov sb, r0
@@ -988,17 +988,17 @@ _080A2E08:
 	b _080A2E2A
 	.align 2, 0
 _080A2E14: .4byte 0x00003B60
-_080A2E18:
+.LPlayCryInternal_Case10:
 	movs r6, #0x64
 	movs r5, #0xe1
 	ldr r4, _080A2E20
 	b _080A2E2A
 	.align 2, 0
 _080A2E20: .4byte 0x00003B60
-_080A2E24:
+.LPlayCryInternal_Case12:
 	movs r6, #0x14
 	movs r5, #0xe1
-_080A2E28:
+.LPlayCryInternal_Case11:
 	ldr r4, _080A2E84
 _080A2E2A:
 	adds r0, r2, #0

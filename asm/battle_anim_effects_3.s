@@ -434,27 +434,27 @@ AnimMeanLookEye_Step3: @ 0x0815A32C
 	.align 2, 0
 _0815A344: .4byte 0x0815A348
 _0815A348: @ jump table
-	.4byte _0815A364 @ case 0
-	.4byte _0815A364 @ case 1
-	.4byte _0815A36E @ case 2
-	.4byte _0815A36E @ case 3
-	.4byte _0815A37C @ case 4
-	.4byte _0815A37C @ case 5
+	.4byte .LAnimMeanLookEye_Step3_Case0_1 @ case 0
+	.4byte .LAnimMeanLookEye_Step3_Case0_1 @ case 1
+	.4byte .LAnimMeanLookEye_Step3_Case2_3 @ case 2
+	.4byte .LAnimMeanLookEye_Step3_Case2_3 @ case 3
+	.4byte .LAnimMeanLookEye_Step3_Case4_5 @ case 4
+	.4byte .LAnimMeanLookEye_Step3_Case4_5 @ case 5
 	.4byte _0815A384 @ case 6
-_0815A364:
+.LAnimMeanLookEye_Step3_Case0_1:
 	movs r1, #0
 	movs r0, #1
 	strh r0, [r4, #0x24]
 	strh r1, [r4, #0x26]
 	b _0815A38C
-_0815A36E:
+.LAnimMeanLookEye_Step3_Case2_3:
 	ldr r0, _0815A378
 	strh r0, [r4, #0x24]
 	movs r0, #0
 	b _0815A38A
 	.align 2, 0
 _0815A378: .4byte 0x0000FFFF
-_0815A37C:
+.LAnimMeanLookEye_Step3_Case4_5:
 	movs r0, #0
 	strh r0, [r4, #0x24]
 	movs r0, #1
@@ -1182,13 +1182,13 @@ AnimSpotlight_Step1: @ 0x0815A8DC
 	.align 2, 0
 _0815A8F4: .4byte 0x0815A8F8
 _0815A8F8: @ jump table
-	.4byte _0815A910 @ case 0
-	.4byte _0815A92E @ case 1
-	.4byte _0815A94E @ case 2
-	.4byte _0815A92E @ case 3
-	.4byte _0815A96E @ case 4
-	.4byte _0815A97E @ case 5
-_0815A910:
+	.4byte .LAnimSpotlight_Step1_Case0 @ case 0
+	.4byte .LAnimSpotlight_Step1_Case1_3 @ case 1
+	.4byte .LAnimSpotlight_Step1_Case2 @ case 2
+	.4byte .LAnimSpotlight_Step1_Case1_3 @ case 3
+	.4byte .LAnimSpotlight_Step1_Case4 @ case 4
+	.4byte .LAnimSpotlight_Step1_Case5 @ case 5
+.LAnimSpotlight_Step1_Case0:
 	adds r2, r4, #0
 	adds r2, #0x3e
 	ldrb r1, [r2]
@@ -1204,7 +1204,7 @@ _0815A910:
 	cmp r0, #0
 	beq _0815A99C
 	b _0815A976
-_0815A92E:
+.LAnimSpotlight_Step1_Case1_3:
 	ldrh r0, [r4, #0x30]
 	adds r0, #0x75
 	strh r0, [r4, #0x30]
@@ -1221,7 +1221,7 @@ _0815A92E:
 	movs r0, #0
 	strh r0, [r4, #0x32]
 	b _0815A976
-_0815A94E:
+.LAnimSpotlight_Step1_Case2:
 	ldrh r0, [r4, #0x30]
 	subs r0, #0x75
 	strh r0, [r4, #0x30]
@@ -1238,7 +1238,7 @@ _0815A94E:
 	movs r0, #0
 	strh r0, [r4, #0x32]
 	b _0815A976
-_0815A96E:
+.LAnimSpotlight_Step1_Case4:
 	adds r0, r4, #0
 	movs r1, #1
 	bl ChangeSpriteAffineAnim
@@ -1247,7 +1247,7 @@ _0815A976:
 	adds r0, #1
 	strh r0, [r4, #0x2e]
 	b _0815A99C
-_0815A97E:
+.LAnimSpotlight_Step1_Case5:
 	adds r0, r4, #0
 	adds r0, #0x3f
 	ldrb r1, [r0]
@@ -2066,13 +2066,13 @@ _0815AFB0:
 _0815AFBC: .4byte 0x03005B60
 _0815AFC0: .4byte 0x0815AFC4
 _0815AFC4: @ jump table
-	.4byte _0815AFDC @ case 0
-	.4byte _0815B09C @ case 1
-	.4byte _0815B0CA @ case 2
-	.4byte _0815B0DE @ case 3
-	.4byte _0815B0F4 @ case 4
-	.4byte _0815B15C @ case 5
-_0815AFDC:
+	.4byte .LTormentAttacker_Step_Case0 @ case 0
+	.4byte .LTormentAttacker_Step_Case1 @ case 1
+	.4byte .LTormentAttacker_Step_Case2 @ case 2
+	.4byte .LTormentAttacker_Step_Case3 @ case 3
+	.4byte .LTormentAttacker_Step_Case4 @ case 4
+	.4byte .LTormentAttacker_Step_Case5 @ case 5
+.LTormentAttacker_Step_Case0:
 	movs r0, #0xc
 	ldrsh r2, [r6, r0]
 	ldrh r1, [r6, #0xa]
@@ -2166,7 +2166,7 @@ _0815B08C: .4byte gBattleAnimSpriteTemplate_FingerWag
 _0815B090: .4byte 0x020205AC
 _0815B094: .4byte 0x08007141
 _0815B098: .4byte gTormentAttackerAffineAnimCmds
-_0815B09C:
+.LTormentAttacker_Step_Case1:
 	adds r0, r6, #0
 	bl RunAffineAnimFromTaskData
 	lsls r0, r0, #0x18
@@ -2191,7 +2191,7 @@ _0815B0C2:
 	movs r0, #2
 	strh r0, [r6, #8]
 	b _0815B16A
-_0815B0CA:
+.LTormentAttacker_Step_Case2:
 	ldrh r0, [r6, #0x14]
 	movs r2, #0x14
 	ldrsh r1, [r6, r2]
@@ -2203,7 +2203,7 @@ _0815B0CA:
 _0815B0DA:
 	strh r1, [r6, #8]
 	b _0815B16A
-_0815B0DE:
+.LTormentAttacker_Step_Case3:
 	ldrh r1, [r6, #0x14]
 	movs r2, #0x14
 	ldrsh r0, [r6, r2]
@@ -2216,7 +2216,7 @@ _0815B0EE:
 	movs r0, #4
 	strh r0, [r6, #8]
 	b _0815B16A
-_0815B0F4:
+.LTormentAttacker_Step_Case4:
 	movs r5, #0
 	movs r7, #0
 	ldr r3, _0815B150
@@ -2268,7 +2268,7 @@ _0815B146:
 _0815B150: .4byte 0x020205AC
 _0815B154: .4byte gBattleAnimSpriteTemplate_FingerWag
 _0815B158: .4byte 0x0815B179
-_0815B15C:
+.LTormentAttacker_Step_Case5:
 	movs r1, #0x14
 	ldrsh r0, [r6, r1]
 	cmp r0, #0
@@ -3063,12 +3063,12 @@ _0815B732:
 _0815B73C: .4byte 0x03005B60
 _0815B740: .4byte 0x0815B744
 _0815B744: @ jump table
-	.4byte _0815B758 @ case 0
-	.4byte _0815B7A8 @ case 1
-	.4byte _0815B7E4 @ case 2
-	.4byte _0815B980 @ case 3
-	.4byte _0815B9BE @ case 4
-_0815B758:
+	.4byte .LAnimTask_TransformMon_Case0 @ case 0
+	.4byte .LAnimTask_TransformMon_Case1 @ case 1
+	.4byte .LAnimTask_TransformMon_Case2 @ case 2
+	.4byte .LAnimTask_TransformMon_Case3 @ case 3
+	.4byte .LAnimTask_TransformMon_Case4 @ case 4
+.LAnimTask_TransformMon_Case0:
 	movs r0, #0x4c
 	movs r1, #0
 	bl SetGpuReg
@@ -3105,7 +3105,7 @@ _0815B78A:
 	.align 2, 0
 _0815B7A0: .4byte 0x03005B60
 _0815B7A4: .4byte 0x020380BE
-_0815B7A8:
+.LAnimTask_TransformMon_Case1:
 	mov r1, r8
 	lsls r0, r1, #2
 	add r0, r8
@@ -3137,7 +3137,7 @@ _0815B7C2:
 	b _0815BA38
 _0815B7E2:
 	b _0815B9B6
-_0815B7E4:
+.LAnimTask_TransformMon_Case2:
 	ldr r5, _0815B814
 	ldrb r0, [r5]
 	ldr r1, _0815B818
@@ -3330,7 +3330,7 @@ _0815B970: .4byte 0x02023E88
 _0815B974: .4byte 0x020380D6
 _0815B978: .4byte 0x082D2F24
 _0815B97C: .4byte 0x03005B60
-_0815B980:
+.LAnimTask_TransformMon_Case3:
 	mov r1, r8
 	lsls r0, r1, #2
 	add r0, r8
@@ -3362,7 +3362,7 @@ _0815B9B6:
 	adds r0, #1
 	strh r0, [r4, #8]
 	b _0815BA38
-_0815B9BE:
+.LAnimTask_TransformMon_Case4:
 	movs r0, #0x4c
 	movs r1, #0
 	bl SetGpuReg
@@ -3513,12 +3513,12 @@ _0815BADE:
 _0815BAE8: .4byte 0x03005B60
 _0815BAEC: .4byte 0x0815BAF0
 _0815BAF0: @ jump table
-	.4byte _0815BB04 @ case 0
-	.4byte _0815BBF4 @ case 1
-	.4byte _0815BC44 @ case 2
-	.4byte _0815BCAE @ case 3
-	.4byte _0815BCE2 @ case 4
-_0815BB04:
+	.4byte .LAnimTask_MorningSunLightBeam_Case0 @ case 0
+	.4byte .LAnimTask_MorningSunLightBeam_Case1 @ case 1
+	.4byte .LAnimTask_MorningSunLightBeam_Case2 @ case 2
+	.4byte .LAnimTask_MorningSunLightBeam_Case3 @ case 3
+	.4byte .LAnimTask_MorningSunLightBeam_Case4 @ case 4
+.LAnimTask_MorningSunLightBeam_Case0:
 	ldr r1, _0815BB60
 	movs r0, #0x50
 	bl SetGpuReg
@@ -3619,7 +3619,7 @@ _0815BBE4: .4byte 0x02022ACE
 _0815BBE8: .4byte gBattleAnimMaskImage_LightBeam
 _0815BBEC: .4byte gBattleAnimMaskPalette_LightBeam
 _0815BBF0: .4byte 0x03005B60
-_0815BBF4:
+.LAnimTask_MorningSunLightBeam_Case1:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -3661,7 +3661,7 @@ _0815BC20:
 	adds r0, #1
 	strh r0, [r4, #8]
 	b _0815BD2E
-_0815BC44:
+.LAnimTask_MorningSunLightBeam_Case2:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -3715,7 +3715,7 @@ _0815BCA8:
 	movs r0, #3
 	strh r0, [r4, #8]
 	b _0815BD2E
-_0815BCAE:
+.LAnimTask_MorningSunLightBeam_Case3:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -3741,7 +3741,7 @@ _0815BCCA:
 	movs r0, #0xe4
 	bl PlaySE12WithPanning
 	b _0815BD2E
-_0815BCE2:
+.LAnimTask_MorningSunLightBeam_Case4:
 	mov r0, sp
 	bl GetBattleAnimBg1Data
 	mov r0, sp
@@ -4148,13 +4148,13 @@ _0815BFFE:
 _0815C008: .4byte 0x03005B60
 _0815C00C: .4byte 0x0815C010
 _0815C010: @ jump table
-	.4byte _0815C028 @ case 0
-	.4byte _0815C160 @ case 1
-	.4byte _0815C1E8 @ case 2
-	.4byte _0815C21E @ case 3
-	.4byte _0815C24C @ case 4
-	.4byte _0815C286 @ case 5
-_0815C028:
+	.4byte .LAnimTask_DoomDesireLightBeam_Case0 @ case 0
+	.4byte .LAnimTask_DoomDesireLightBeam_Case1 @ case 1
+	.4byte .LAnimTask_DoomDesireLightBeam_Case2 @ case 2
+	.4byte .LAnimTask_DoomDesireLightBeam_Case3 @ case 3
+	.4byte .LAnimTask_DoomDesireLightBeam_Case4 @ case 4
+	.4byte .LAnimTask_DoomDesireLightBeam_Case5 @ case 5
+.LAnimTask_DoomDesireLightBeam_Case0:
 	ldr r1, _0815C084
 	movs r0, #0x50
 	bl SetGpuReg
@@ -4292,7 +4292,7 @@ _0815C150: .4byte 0x02022ACE
 _0815C154: .4byte gBattleAnimMaskImage_LightBeam
 _0815C158: .4byte gBattleAnimMaskPalette_LightBeam
 _0815C15C: .4byte 0x03005B60
-_0815C160:
+.LAnimTask_DoomDesireLightBeam_Case1:
 	ldr r1, _0815C194
 	lsls r4, r6, #2
 	adds r0, r4, r6
@@ -4357,7 +4357,7 @@ _0815C1E0:
 	adds r0, #1
 	strh r0, [r1, #8]
 	b _0815C2D2
-_0815C1E8:
+.LAnimTask_DoomDesireLightBeam_Case2:
 	lsls r0, r6, #2
 	adds r0, r0, r6
 	lsls r0, r0, #3
@@ -4385,7 +4385,7 @@ _0815C202:
 	cmp r0, #5
 	bne _0815C2D2
 	b _0815C23E
-_0815C21E:
+.LAnimTask_DoomDesireLightBeam_Case3:
 	lsls r0, r6, #2
 	adds r0, r0, r6
 	lsls r0, r0, #3
@@ -4409,7 +4409,7 @@ _0815C23E:
 	b _0815C2D2
 	.align 2, 0
 _0815C248: .4byte 0x085AD2B0
-_0815C24C:
+.LAnimTask_DoomDesireLightBeam_Case4:
 	lsls r0, r6, #2
 	adds r0, r0, r6
 	lsls r0, r0, #3
@@ -4439,7 +4439,7 @@ _0815C266:
 	movs r0, #1
 	strh r0, [r4, #8]
 	b _0815C2D2
-_0815C286:
+.LAnimTask_DoomDesireLightBeam_Case5:
 	mov r0, sp
 	bl GetBattleAnimBg1Data
 	mov r0, sp
@@ -9530,16 +9530,16 @@ _0815E9A6:
 	.align 2, 0
 _0815E9B0: .4byte 0x0815E9B4
 _0815E9B4: @ jump table
-	.4byte _0815E9D8 @ case 0
-	.4byte _0815EA0A @ case 1
-	.4byte _0815EA1C @ case 2
-	.4byte _0815EA5C @ case 3
-	.4byte _0815EA6E @ case 4
-	.4byte _0815EAAC @ case 5
-	.4byte _0815EB10 @ case 6
-	.4byte _0815EB30 @ case 7
-	.4byte _0815EB56 @ case 8
-_0815E9D8:
+	.4byte .LAnimHelpingHandClapStep_Case0 @ case 0
+	.4byte .LAnimHelpingHandClapStep_Case1 @ case 1
+	.4byte .LAnimHelpingHandClapStep_Case2 @ case 2
+	.4byte .LAnimHelpingHandClapStep_Case3 @ case 3
+	.4byte .LAnimHelpingHandClapStep_Case4 @ case 4
+	.4byte .LAnimHelpingHandClapStep_Case5 @ case 5
+	.4byte .LAnimHelpingHandClapStep_Case6 @ case 6
+	.4byte .LAnimHelpingHandClapStep_Case7 @ case 7
+	.4byte .LAnimHelpingHandClapStep_Case8 @ case 8
+.LAnimHelpingHandClapStep_Case0:
 	movs r3, #0x3c
 	ldrsh r0, [r4, r3]
 	lsls r0, r0, #1
@@ -9567,7 +9567,7 @@ _0815E9FA:
 	b _0815EB78
 _0815EA08:
 	b _0815EB4A
-_0815EA0A:
+.LAnimHelpingHandClapStep_Case1:
 	ldrh r0, [r4, #0x30]
 	adds r0, #1
 	strh r0, [r4, #0x30]
@@ -9578,7 +9578,7 @@ _0815EA0A:
 	b _0815EB78
 _0815EA1A:
 	b _0815EB4A
-_0815EA1C:
+.LAnimHelpingHandClapStep_Case2:
 	ldrh r2, [r4, #0x30]
 	adds r2, #1
 	strh r2, [r4, #0x30]
@@ -9611,7 +9611,7 @@ _0815EA54:
 	b _0815EB4A
 	.align 2, 0
 _0815EA58: .4byte 0x082FA8CC
-_0815EA5C:
+.LAnimHelpingHandClapStep_Case3:
 	ldrh r0, [r4, #0x30]
 	adds r0, #1
 	strh r0, [r4, #0x30]
@@ -9622,7 +9622,7 @@ _0815EA5C:
 	b _0815EB78
 _0815EA6C:
 	b _0815EB4A
-_0815EA6E:
+.LAnimHelpingHandClapStep_Case4:
 	ldrh r2, [r4, #0x30]
 	adds r2, #1
 	strh r2, [r4, #0x30]
@@ -9653,7 +9653,7 @@ _0815EA6E:
 	b _0815EB4E
 	.align 2, 0
 _0815EAA8: .4byte 0x082FA8CC
-_0815EAAC:
+.LAnimHelpingHandClapStep_Case5:
 	ldrh r2, [r4, #0x30]
 	adds r2, #1
 	strh r2, [r4, #0x30]
@@ -9702,7 +9702,7 @@ _0815EAF8:
 _0815EB04: .4byte 0x082FA8CC
 _0815EB08: .4byte 0x000003FF
 _0815EB0C: .4byte 0xFFFFFC00
-_0815EB10:
+.LAnimHelpingHandClapStep_Case6:
 	movs r3, #0x3c
 	ldrsh r0, [r4, r3]
 	lsls r1, r0, #1
@@ -9719,7 +9719,7 @@ _0815EB10:
 	cmp r0, #9
 	bne _0815EB78
 	b _0815EB4A
-_0815EB30:
+.LAnimHelpingHandClapStep_Case7:
 	movs r1, #0x3c
 	ldrsh r0, [r4, r1]
 	lsls r0, r0, #1
@@ -9741,7 +9741,7 @@ _0815EB4E:
 	adds r0, #1
 	strh r0, [r4, #0x2e]
 	b _0815EB78
-_0815EB56:
+.LAnimHelpingHandClapStep_Case8:
 	movs r1, #0x3c
 	ldrsh r0, [r4, r1]
 	lsls r1, r0, #1
@@ -9866,16 +9866,16 @@ _0815EC36:
 _0815EC40: .4byte 0x03005B60
 _0815EC44: .4byte 0x0815EC48
 _0815EC48: @ jump table
-	.4byte _0815EC6C @ case 0
-	.4byte _0815EC7E @ case 1
-	.4byte _0815ECB0 @ case 2
-	.4byte _0815ECE0 @ case 3
-	.4byte _0815ED06 @ case 4
-	.4byte _0815ED30 @ case 5
-	.4byte _0815ED40 @ case 6
-	.4byte _0815ED60 @ case 7
-	.4byte _0815ED98 @ case 8
-_0815EC6C:
+	.4byte .LAnimTask_HelpingHandAttackerMovementStep_Case0 @ case 0
+	.4byte .LAnimTask_HelpingHandAttackerMovementStep_Case1 @ case 1
+	.4byte .LAnimTask_HelpingHandAttackerMovementStep_Case2 @ case 2
+	.4byte .LAnimTask_HelpingHandAttackerMovementStep_Case3 @ case 3
+	.4byte .LAnimTask_HelpingHandAttackerMovementStep_Case4 @ case 4
+	.4byte .LAnimTask_HelpingHandAttackerMovementStep_Case5 @ case 5
+	.4byte .LAnimTask_HelpingHandAttackerMovementStep_Case6 @ case 6
+	.4byte .LAnimTask_HelpingHandAttackerMovementStep_Case7 @ case 7
+	.4byte .LAnimTask_HelpingHandAttackerMovementStep_Case8 @ case 8
+.LAnimTask_HelpingHandAttackerMovementStep_Case0:
 	ldrh r0, [r3, #0xa]
 	adds r0, #1
 	strh r0, [r3, #0xa]
@@ -9886,7 +9886,7 @@ _0815EC6C:
 	b _0815EDB0
 _0815EC7C:
 	b _0815ED88
-_0815EC7E:
+.LAnimTask_HelpingHandAttackerMovementStep_Case1:
 	ldr r2, _0815ECAC
 	movs r1, #0x26
 	ldrsh r0, [r3, r1]
@@ -9913,7 +9913,7 @@ _0815ECAA:
 	b _0815ED88
 	.align 2, 0
 _0815ECAC: .4byte 0x020205AC
-_0815ECB0:
+.LAnimTask_HelpingHandAttackerMovementStep_Case2:
 	ldr r2, _0815ECDC
 	movs r1, #0x26
 	ldrsh r0, [r3, r1]
@@ -9938,7 +9938,7 @@ _0815ECB0:
 	b _0815ED88
 	.align 2, 0
 _0815ECDC: .4byte 0x020205AC
-_0815ECE0:
+.LAnimTask_HelpingHandAttackerMovementStep_Case3:
 	ldrh r0, [r3, #0xa]
 	adds r0, #1
 	strh r0, [r3, #0xa]
@@ -9958,7 +9958,7 @@ _0815ECE0:
 	movs r0, #1
 	strh r0, [r3, #8]
 	b _0815EDB0
-_0815ED06:
+.LAnimTask_HelpingHandAttackerMovementStep_Case4:
 	ldr r2, _0815ED2C
 	movs r0, #0x26
 	ldrsh r1, [r3, r0]
@@ -9980,7 +9980,7 @@ _0815ED06:
 	b _0815ED88
 	.align 2, 0
 _0815ED2C: .4byte 0x020205AC
-_0815ED30:
+.LAnimTask_HelpingHandAttackerMovementStep_Case5:
 	ldrh r0, [r3, #0xa]
 	adds r0, #1
 	strh r0, [r3, #0xa]
@@ -9989,7 +9989,7 @@ _0815ED30:
 	cmp r0, #6
 	bne _0815EDB0
 	b _0815ED88
-_0815ED40:
+.LAnimTask_HelpingHandAttackerMovementStep_Case6:
 	ldr r2, _0815ED5C
 	movs r1, #0x26
 	ldrsh r0, [r3, r1]
@@ -10005,7 +10005,7 @@ _0815ED40:
 	b _0815ED78
 	.align 2, 0
 _0815ED5C: .4byte 0x020205AC
-_0815ED60:
+.LAnimTask_HelpingHandAttackerMovementStep_Case7:
 	ldr r2, _0815ED94
 	movs r1, #0x26
 	ldrsh r0, [r3, r1]
@@ -10037,7 +10037,7 @@ _0815ED8C:
 	b _0815EDB0
 	.align 2, 0
 _0815ED94: .4byte 0x020205AC
-_0815ED98:
+.LAnimTask_HelpingHandAttackerMovementStep_Case8:
 	ldr r2, _0815EDB8
 	movs r0, #0x26
 	ldrsh r1, [r3, r0]
@@ -10142,12 +10142,12 @@ _0815EE4E:
 	.align 2, 0
 _0815EE58: .4byte 0x0815EE5C
 _0815EE5C: @ jump table
-	.4byte _0815EE70 @ case 0
+	.4byte .LAnimForesightMagnifyingGlassStep_Case0 @ case 0
 	.4byte _0815EF70 @ case 1
 	.4byte _0815EFD8 @ case 2
 	.4byte _0815EFEC @ case 3
-	.4byte _0815F038 @ case 4
-_0815EE70:
+	.4byte .LAnimForesightMagnifyingGlassStep_Case4 @ case 4
+.LAnimForesightMagnifyingGlassStep_Case0:
 	movs r2, #0x3a
 	ldrsh r0, [r4, r2]
 	cmp r0, #5
@@ -10160,16 +10160,16 @@ _0815EE70:
 	.align 2, 0
 _0815EE84: .4byte 0x0815EE88
 _0815EE88: @ jump table
-	.4byte _0815EEA4 @ case 0
+	.4byte .LAnimForesightMagnifyingGlassStep_Case0_4 @ case 0
 	.4byte _0815EEC0 @ case 1
 	.4byte _0815EEE2 @ case 2
 	.4byte _0815EEFE @ case 3
-	.4byte _0815EEA4 @ case 4
-	.4byte _0815EF24 @ case 5
+	.4byte .LAnimForesightMagnifyingGlassStep_Case0_4 @ case 4
+	.4byte .LAnimForesightMagnifyingGlassStep_Case5 @ case 5
 _0815EEA0:
 	movs r0, #0
 	strh r0, [r4, #0x3a]
-_0815EEA4:
+.LAnimForesightMagnifyingGlassStep_Case0_4:
 	ldrh r0, [r4, #0x3c]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -10233,7 +10233,7 @@ _0815EF1E:
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
 	b _0815EF44
-_0815EF24:
+.LAnimForesightMagnifyingGlassStep_Case5:
 	ldrh r0, [r4, #0x3c]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -10380,7 +10380,7 @@ _0815F030:
 	adds r0, #1
 	strh r0, [r4, #0x38]
 	b _0815F03E
-_0815F038:
+.LAnimForesightMagnifyingGlassStep_Case4:
 	adds r0, r4, #0
 	bl DestroyAnimSprite
 _0815F03E:
@@ -10909,12 +10909,12 @@ _0815F436:
 	.align 2, 0
 _0815F440: .4byte 0x0815F444
 _0815F444: @ jump table
-	.4byte _0815F458 @ case 0
-	.4byte _0815F47C @ case 1
-	.4byte _0815F4BC @ case 2
-	.4byte _0815F4EC @ case 3
-	.4byte _0815F518 @ case 4
-_0815F458:
+	.4byte .LAnimBlockXStep_Case0 @ case 0
+	.4byte .LAnimBlockXStep_Case1 @ case 1
+	.4byte .LAnimBlockXStep_Case2 @ case 2
+	.4byte .LAnimBlockXStep_Case3 @ case 3
+	.4byte .LAnimBlockXStep_Case4 @ case 4
+.LAnimBlockXStep_Case0:
 	ldrh r0, [r4, #0x26]
 	adds r0, #0xa
 	strh r0, [r4, #0x26]
@@ -10931,7 +10931,7 @@ _0815F458:
 	movs r0, #0
 	strh r0, [r4, #0x26]
 	b _0815F510
-_0815F47C:
+.LAnimBlockXStep_Case1:
 	ldrh r1, [r4, #0x30]
 	adds r1, #4
 	movs r5, #0
@@ -10962,7 +10962,7 @@ _0815F47C:
 	b _0815F510
 	.align 2, 0
 _0815F4B8: .4byte 0x082FA8CC
-_0815F4BC:
+.LAnimBlockXStep_Case2:
 	ldrh r1, [r4, #0x30]
 	adds r1, #6
 	movs r3, #0
@@ -10986,7 +10986,7 @@ _0815F4BC:
 	b _0815F510
 	.align 2, 0
 _0815F4E8: .4byte 0x082FA8CC
-_0815F4EC:
+.LAnimBlockXStep_Case3:
 	ldrh r0, [r4, #0x30]
 	adds r0, #1
 	strh r0, [r4, #0x30]
@@ -11008,7 +11008,7 @@ _0815F510:
 	adds r0, #1
 	strh r0, [r4, #0x2e]
 	b _0815F552
-_0815F518:
+.LAnimBlockXStep_Case4:
 	ldrh r0, [r4, #0x30]
 	adds r0, #1
 	strh r0, [r4, #0x30]
@@ -11445,12 +11445,12 @@ _0815F852:
 _0815F85C: .4byte 0x03005B60
 _0815F860: .4byte 0x0815F864
 _0815F864: @ jump table
-	.4byte _0815F878 @ case 0
-	.4byte _0815F92C @ case 1
-	.4byte _0815FB20 @ case 2
-	.4byte _0815FC40 @ case 3
-	.4byte _0815FCC4 @ case 4
-_0815F878:
+	.4byte .LAnimTask_SnatchOpposingMonMove_Case0 @ case 0
+	.4byte .LAnimTask_SnatchOpposingMonMove_Case1 @ case 1
+	.4byte .LAnimTask_SnatchOpposingMonMove_Case2 @ case 2
+	.4byte .LAnimTask_SnatchOpposingMonMove_Case3 @ case 3
+	.4byte .LAnimTask_SnatchOpposingMonMove_Case4 @ case 4
+.LAnimTask_SnatchOpposingMonMove_Case0:
 	movs r0, #0
 	bl GetAnimBattlerSpriteId
 	lsls r0, r0, #0x18
@@ -11537,7 +11537,7 @@ _0815F916:
 	.align 2, 0
 _0815F924: .4byte 0x020205AC
 _0815F928: .4byte 0x03005B60
-_0815F92C:
+.LAnimTask_SnatchOpposingMonMove_Case1:
 	bl IsContest
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -11768,7 +11768,7 @@ _0815FB10: .4byte 0x020380D6
 _0815FB14: .4byte 0x02024174
 _0815FB18: .4byte 0x00007FFF
 _0815FB1C: .4byte 0x03005B60
-_0815FB20:
+.LAnimTask_SnatchOpposingMonMove_Case2:
 	ldr r1, _0815FB6C
 	mov r0, r8
 	lsls r4, r0, #2
@@ -11905,7 +11905,7 @@ _0815FC30: .4byte 0x020380D7
 _0815FC34: .4byte 0x020380BE
 _0815FC38: .4byte 0x0000FFFF
 _0815FC3C: .4byte 0x03005B60
-_0815FC40:
+.LAnimTask_SnatchOpposingMonMove_Case3:
 	movs r0, #0
 	bl GetAnimBattlerSpriteId
 	lsls r0, r0, #0x18
@@ -11969,7 +11969,7 @@ _0815FCB6:
 	b _0815FDA0
 	.align 2, 0
 _0815FCC0: .4byte 0x03005B60
-_0815FCC4:
+.LAnimTask_SnatchOpposingMonMove_Case4:
 	movs r0, #0
 	bl GetAnimBattlerSpriteId
 	lsls r0, r0, #0x18
@@ -12274,12 +12274,12 @@ _0815FF18:
 _0815FF24: .4byte 0x03005B60
 _0815FF28: .4byte 0x0815FF2C
 _0815FF2C: @ jump table
-	.4byte _0815FF40 @ case 0
-	.4byte _0815FF90 @ case 1
-	.4byte _0815FFEC @ case 2
-	.4byte _08160004 @ case 3
+	.4byte .LAnimTask_SnatchPartnerMove_Case0 @ case 0
+	.4byte .LAnimTask_SnatchPartnerMove_Case1 @ case 1
+	.4byte .LAnimTask_SnatchPartnerMove_Case2 @ case 2
+	.4byte .LAnimTask_SnatchPartnerMove_Case3 @ case 3
 	.4byte _0816006A @ case 4
-_0815FF40:
+.LAnimTask_SnatchPartnerMove_Case0:
 	ldr r0, _0815FF84
 	ldrb r0, [r0]
 	movs r1, #0
@@ -12316,7 +12316,7 @@ _0815FF76:
 _0815FF84: .4byte 0x020380D6
 _0815FF88: .4byte 0x020380D7
 _0815FF8C: .4byte 0x03005B60
-_0815FF90:
+.LAnimTask_SnatchPartnerMove_Case1:
 	ldr r1, _0815FFCC
 	ldr r0, _0815FFD0
 	ldrb r0, [r0]
@@ -12362,7 +12362,7 @@ _0815FFD8:
 	cmp r0, r1
 	bgt _08160088
 	b _08160062
-_0815FFEC:
+.LAnimTask_SnatchPartnerMove_Case2:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -12375,7 +12375,7 @@ _0815FFEC:
 	adds r1, #1
 	strh r1, [r0, #0x26]
 	b _08160088
-_08160004:
+.LAnimTask_SnatchPartnerMove_Case3:
 	ldr r1, _08160044
 	ldr r0, _08160048
 	ldrb r0, [r0]

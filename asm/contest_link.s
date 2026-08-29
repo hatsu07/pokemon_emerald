@@ -783,19 +783,19 @@ _080FD33C:
 _080FD348: .4byte 0x03005B60
 _080FD34C: .4byte 0x080FD350
 _080FD350: @ jump table
-	.4byte _080FD380 @ case 0
-	.4byte _080FD398 @ case 1
-	.4byte _080FD3C0 @ case 2
-	.4byte _080FD3E4 @ case 3
-	.4byte _080FD3F8 @ case 4
-	.4byte _080FD3C0 @ case 5
-	.4byte _080FD420 @ case 6
-	.4byte _080FD434 @ case 7
-	.4byte _080FD3C0 @ case 8
-	.4byte _080FD45C @ case 9
-	.4byte _080FD48C @ case 10
-	.4byte _080FD3C0 @ case 11
-_080FD380:
+	.4byte .LTask_LinkContest_CommunicateFinalStandings_Case0 @ case 0
+	.4byte .LTask_LinkContest_CommunicateFinalStandings_Case1 @ case 1
+	.4byte .LTask_LinkContest_CommunicateFinalStandings_Case2_5_8_11 @ case 2
+	.4byte .LTask_LinkContest_CommunicateFinalStandings_Case3 @ case 3
+	.4byte .LTask_LinkContest_CommunicateFinalStandings_Case4 @ case 4
+	.4byte .LTask_LinkContest_CommunicateFinalStandings_Case2_5_8_11 @ case 5
+	.4byte .LTask_LinkContest_CommunicateFinalStandings_Case6 @ case 6
+	.4byte .LTask_LinkContest_CommunicateFinalStandings_Case7 @ case 7
+	.4byte .LTask_LinkContest_CommunicateFinalStandings_Case2_5_8_11 @ case 8
+	.4byte .LTask_LinkContest_CommunicateFinalStandings_Case9 @ case 9
+	.4byte .LTask_LinkContest_CommunicateFinalStandings_Case10 @ case 10
+	.4byte .LTask_LinkContest_CommunicateFinalStandings_Case2_5_8_11 @ case 11
+.LTask_LinkContest_CommunicateFinalStandings_Case0:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -807,7 +807,7 @@ _080FD38C:
 	b _080FD46A
 	.align 2, 0
 _080FD394: .4byte 0x02039BA8
-_080FD398:
+.LTask_LinkContest_CommunicateFinalStandings_Case1:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -826,7 +826,7 @@ _080FD3A4:
 _080FD3B4: .4byte 0x02039BA8
 _080FD3B8: .4byte 0x02039BCB
 _080FD3BC: .4byte 0x0202207C
-_080FD3C0:
+.LTask_LinkContest_CommunicateFinalStandings_Case2_5_8_11:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -846,7 +846,7 @@ _080FD3D8:
 	adds r0, #1
 	strh r0, [r2, #8]
 	b _080FD4D6
-_080FD3E4:
+.LTask_LinkContest_CommunicateFinalStandings_Case3:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -856,7 +856,7 @@ _080FD3E4:
 	b _080FD46A
 	.align 2, 0
 _080FD3F4: .4byte 0x02039BB0
-_080FD3F8:
+.LTask_LinkContest_CommunicateFinalStandings_Case4:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -873,7 +873,7 @@ _080FD3F8:
 _080FD414: .4byte 0x02039BB0
 _080FD418: .4byte 0x02039BCB
 _080FD41C: .4byte 0x0202207C
-_080FD420:
+.LTask_LinkContest_CommunicateFinalStandings_Case6:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -883,7 +883,7 @@ _080FD420:
 	b _080FD46A
 	.align 2, 0
 _080FD430: .4byte 0x02039BB8
-_080FD434:
+.LTask_LinkContest_CommunicateFinalStandings_Case7:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -900,7 +900,7 @@ _080FD434:
 _080FD450: .4byte 0x02039BB8
 _080FD454: .4byte 0x02039BCB
 _080FD458: .4byte 0x0202207C
-_080FD45C:
+.LTask_LinkContest_CommunicateFinalStandings_Case9:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -923,7 +923,7 @@ _080FD46A:
 	.align 2, 0
 _080FD484: .4byte 0x02039BC0
 _080FD488: .4byte 0x03005B60
-_080FD48C:
+.LTask_LinkContest_CommunicateFinalStandings_Case10:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -988,19 +988,19 @@ _080FD4F8:
 _080FD504: .4byte 0x03005B60
 _080FD508: .4byte 0x080FD50C
 _080FD50C: @ jump table
-	.4byte _080FD53C @ case 0
-	.4byte _080FD558 @ case 1
-	.4byte _080FD584 @ case 2
-	.4byte _080FD5A8 @ case 3
-	.4byte _080FD5C0 @ case 4
-	.4byte _080FD584 @ case 5
-	.4byte _080FD5EC @ case 6
-	.4byte _080FD604 @ case 7
-	.4byte _080FD584 @ case 8
-	.4byte _080FD61C @ case 9
-	.4byte _080FD64C @ case 10
-	.4byte _080FD584 @ case 11
-_080FD53C:
+	.4byte .LTask_LinkContest_CommunicateAppealsState_Case0 @ case 0
+	.4byte .LTask_LinkContest_CommunicateAppealsState_Case1 @ case 1
+	.4byte .LTask_LinkContest_CommunicateAppealsState_Case2_5_8_11 @ case 2
+	.4byte .LTask_LinkContest_CommunicateAppealsState_Case3 @ case 3
+	.4byte .LTask_LinkContest_CommunicateAppealsState_Case4 @ case 4
+	.4byte .LTask_LinkContest_CommunicateAppealsState_Case2_5_8_11 @ case 5
+	.4byte .LTask_LinkContest_CommunicateAppealsState_Case6 @ case 6
+	.4byte .LTask_LinkContest_CommunicateAppealsState_Case7 @ case 7
+	.4byte .LTask_LinkContest_CommunicateAppealsState_Case2_5_8_11 @ case 8
+	.4byte .LTask_LinkContest_CommunicateAppealsState_Case9 @ case 9
+	.4byte .LTask_LinkContest_CommunicateAppealsState_Case10 @ case 10
+	.4byte .LTask_LinkContest_CommunicateAppealsState_Case2_5_8_11 @ case 11
+.LTask_LinkContest_CommunicateAppealsState_Case0:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1014,7 +1014,7 @@ _080FD548:
 	b _080FD62A
 	.align 2, 0
 _080FD554: .4byte 0x02039BD4
-_080FD558:
+.LTask_LinkContest_CommunicateAppealsState_Case1:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1035,7 +1035,7 @@ _080FD564:
 _080FD578: .4byte 0x02039BD4
 _080FD57C: .4byte 0x02039BCB
 _080FD580: .4byte 0x0202207C
-_080FD584:
+.LTask_LinkContest_CommunicateAppealsState_Case2_5_8_11:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -1055,7 +1055,7 @@ _080FD59C:
 	adds r0, #1
 	strh r0, [r2, #8]
 	b _080FD696
-_080FD5A8:
+.LTask_LinkContest_CommunicateAppealsState_Case3:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1067,7 +1067,7 @@ _080FD5A8:
 	b _080FD62A
 	.align 2, 0
 _080FD5BC: .4byte 0x02039BD4
-_080FD5C0:
+.LTask_LinkContest_CommunicateAppealsState_Case4:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1086,7 +1086,7 @@ _080FD5C0:
 _080FD5E0: .4byte 0x02039BD4
 _080FD5E4: .4byte 0x02039BCB
 _080FD5E8: .4byte 0x0202207C
-_080FD5EC:
+.LTask_LinkContest_CommunicateAppealsState_Case6:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1097,7 +1097,7 @@ _080FD5EC:
 	b _080FD628
 	.align 2, 0
 _080FD600: .4byte 0x02039BD4
-_080FD604:
+.LTask_LinkContest_CommunicateAppealsState_Case7:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1108,7 +1108,7 @@ _080FD604:
 	b _080FD658
 	.align 2, 0
 _080FD618: .4byte 0x02039BD4
-_080FD61C:
+.LTask_LinkContest_CommunicateAppealsState_Case9:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1132,7 +1132,7 @@ _080FD62A:
 	.align 2, 0
 _080FD644: .4byte 0x02039BC6
 _080FD648: .4byte 0x03005B60
-_080FD64C:
+.LTask_LinkContest_CommunicateAppealsState_Case10:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
 	cmp r0, #0

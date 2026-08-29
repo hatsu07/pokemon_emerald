@@ -132,24 +132,24 @@ SetMauvilleOldMan: @ 0x08120680
 _081206A8: .4byte 0x03005AF0
 _081206AC: .4byte 0x081206B0
 _081206B0: @ jump table
-	.4byte _081206C4 @ case 0
-	.4byte _081206CA @ case 1
-	.4byte _081206D0 @ case 2
-	.4byte _081206D6 @ case 3
-	.4byte _081206DC @ case 4
-_081206C4:
+	.4byte .LSetMauvilleOldMan_Case0 @ case 0
+	.4byte .LSetMauvilleOldMan_Case1 @ case 1
+	.4byte .LSetMauvilleOldMan_Case2 @ case 2
+	.4byte .LSetMauvilleOldMan_Case3 @ case 3
+	.4byte .LSetMauvilleOldMan_Case4 @ case 4
+.LSetMauvilleOldMan_Case0:
 	bl SetupBard
 	b _081206E0
-_081206CA:
+.LSetMauvilleOldMan_Case1:
 	bl SetupHipster
 	b _081206E0
-_081206D0:
+.LSetMauvilleOldMan_Case2:
 	bl ResetTraderFlag
 	b _081206E0
-_081206D6:
+.LSetMauvilleOldMan_Case3:
 	bl ResetStorytellerFlag
 	b _081206E0
-_081206DC:
+.LSetMauvilleOldMan_Case4:
 	bl SetupGiddy
 _081206E0:
 	bl ScrSpecial_SetMauvilleOldManEventObjGfx
@@ -754,21 +754,21 @@ ResetMauvilleOldManFlag: @ 0x08120B50
 	.align 2, 0
 _08120B68: .4byte 0x08120B6C
 _08120B6C: @ jump table
-	.4byte _08120B80 @ case 0
-	.4byte _08120B86 @ case 1
-	.4byte _08120B92 @ case 2
-	.4byte _08120B8C @ case 3
+	.4byte .LResetMauvilleOldManFlag_Case0 @ case 0
+	.4byte .LResetMauvilleOldManFlag_Case1 @ case 1
+	.4byte .LResetMauvilleOldManFlag_Case2 @ case 2
+	.4byte .LResetMauvilleOldManFlag_Case3 @ case 3
 	.4byte _08120B96 @ case 4
-_08120B80:
+.LResetMauvilleOldManFlag_Case0:
 	bl ResetBardFlag
 	b _08120B96
-_08120B86:
+.LResetMauvilleOldManFlag_Case1:
 	bl ResetHipsterFlag
 	b _08120B96
-_08120B8C:
+.LResetMauvilleOldManFlag_Case3:
 	bl SetupTrader
 	b _08120B96
-_08120B92:
+.LResetMauvilleOldManFlag_Case2:
 	bl SetupStoryteller
 _08120B96:
 	bl ScrSpecial_SetMauvilleOldManEventObjGfx
@@ -880,13 +880,13 @@ _08120C46:
 _08120C50: .4byte 0x03005B60
 _08120C54: .4byte 0x08120C58
 _08120C58: @ jump table
-	.4byte _08120C70 @ case 0
-	.4byte _08120C94 @ case 1
-	.4byte _08120CA4 @ case 2
-	.4byte _08120D4E @ case 3
-	.4byte _08120DFC @ case 4
-	.4byte _08120D3E @ case 5
-_08120C70:
+	.4byte .LTask_BardSong_Case0 @ case 0
+	.4byte .LTask_BardSong_Case1 @ case 1
+	.4byte .LTask_BardSong_Case2 @ case 2
+	.4byte .LTask_BardSong_Case3 @ case 3
+	.4byte .LTask_BardSong_Case4 @ case 4
+	.4byte .LTask_BardSong_Case5 @ case 5
+.LTask_BardSong_Case0:
 	bl PrepareSongText
 	ldr r0, _08120C90
 	bl ScrSpecial_StorytellerDisplayStory
@@ -901,7 +901,7 @@ _08120C70:
 	b _08120E0A
 	.align 2, 0
 _08120C90: .4byte 0x02021C7C
-_08120C94:
+.LTask_BardSong_Case1:
 	bl IsBGMPausedOrStopped
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -910,7 +910,7 @@ _08120C94:
 _08120CA0:
 	movs r0, #2
 	b _08120E0A
-_08120CA4:
+.LTask_BardSong_Case2:
 	ldr r0, _08120CC4
 	ldr r0, [r0]
 	ldr r2, _08120CC8
@@ -990,7 +990,7 @@ _08120D38:
 	strh r0, [r4, #8]
 	strh r1, [r4, #0xa]
 	b _08120E0C
-_08120D3E:
+.LTask_BardSong_Case5:
 	ldrh r1, [r4, #0xc]
 	movs r2, #0xc
 	ldrsh r0, [r4, r2]
@@ -999,7 +999,7 @@ _08120D3E:
 	subs r0, r1, #1
 	strh r0, [r4, #0xc]
 	b _08120E0C
-_08120D4E:
+.LTask_BardSong_Case3:
 	ldr r1, _08120D70
 	movs r2, #0xe
 	ldrsh r0, [r4, r2]
@@ -1088,7 +1088,7 @@ _08120DE2:
 	strh r0, [r4, #0xc]
 	movs r0, #4
 	b _08120E0A
-_08120DFC:
+.LTask_BardSong_Case4:
 	ldrh r0, [r4, #0xc]
 	subs r0, #1
 	strh r0, [r4, #0xc]
@@ -1195,12 +1195,12 @@ SetMauvilleOldManLanguage: @ 0x08120E90
 	.align 2, 0
 _08120EAC: .4byte 0x08120EB0
 _08120EB0: @ jump table
-	.4byte _08120F16 @ case 0
-	.4byte _08120F26 @ case 1
-	.4byte _08120EC4 @ case 2
-	.4byte _08120EEE @ case 3
-	.4byte _08120F34 @ case 4
-_08120EC4:
+	.4byte .LSetMauvilleOldManLanguage_Case0 @ case 0
+	.4byte .LSetMauvilleOldManLanguage_Case1 @ case 1
+	.4byte .LSetMauvilleOldManLanguage_Case2 @ case 2
+	.4byte .LSetMauvilleOldManLanguage_Case3 @ case 3
+	.4byte .LSetMauvilleOldManLanguage_Case4 @ case 4
+.LSetMauvilleOldManLanguage_Case2:
 	adds r6, r5, #0
 	movs r5, #0
 	adds r4, r6, #0
@@ -1224,7 +1224,7 @@ _08120EE4:
 	cmp r5, #3
 	ble _08120ECC
 	b _08120F48
-_08120EEE:
+.LSetMauvilleOldManLanguage_Case3:
 	adds r4, r5, #0
 	adds r4, #0x34
 	adds r6, r5, #0
@@ -1247,7 +1247,7 @@ _08120F0A:
 	cmp r5, #0
 	bge _08120EF8
 	b _08120F48
-_08120F16:
+.LSetMauvilleOldManLanguage_Case0:
 	cmp r3, #1
 	bne _08120F20
 	adds r0, r5, #0
@@ -1257,7 +1257,7 @@ _08120F20:
 	adds r0, r5, #0
 	adds r0, #0x2a
 	b _08120F46
-_08120F26:
+.LSetMauvilleOldManLanguage_Case1:
 	cmp r3, #1
 	bne _08120F30
 	mov r0, r8
@@ -1266,7 +1266,7 @@ _08120F26:
 _08120F30:
 	strb r7, [r5, #2]
 	b _08120F48
-_08120F34:
+.LSetMauvilleOldManLanguage_Case4:
 	cmp r3, #1
 	bne _08120F42
 	adds r0, r5, #0

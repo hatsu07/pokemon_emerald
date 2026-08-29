@@ -103,31 +103,31 @@ _08177BAC:
 _08177BB8: .4byte 0x03002360
 _08177BBC: .4byte 0x08177BC0
 _08177BC0: @ jump table
-	.4byte _08177C00 @ case 0
-	.4byte _08177C0E @ case 1
-	.4byte _08177C14 @ case 2
-	.4byte _08177C28 @ case 3
-	.4byte _08177C2E @ case 4
-	.4byte _08177C34 @ case 5
-	.4byte _08177C44 @ case 6
-	.4byte _08177C60 @ case 7
-	.4byte _08177C6C @ case 8
-	.4byte _08177C72 @ case 9
-	.4byte _08177C78 @ case 10
-	.4byte _08177C7E @ case 11
-	.4byte _08177C84 @ case 12
-	.4byte _08177C8E @ case 13
-	.4byte _08177C9C @ case 14
-	.4byte _08177CAA @ case 15
-_08177C00:
+	.4byte .LInitBerryTagScreen_Case0 @ case 0
+	.4byte .LInitBerryTagScreen_Case1 @ case 1
+	.4byte .LInitBerryTagScreen_Case2 @ case 2
+	.4byte .LInitBerryTagScreen_Case3 @ case 3
+	.4byte .LInitBerryTagScreen_Case4 @ case 4
+	.4byte .LInitBerryTagScreen_Case5 @ case 5
+	.4byte .LInitBerryTagScreen_Case6 @ case 6
+	.4byte .LInitBerryTagScreen_Case7 @ case 7
+	.4byte .LInitBerryTagScreen_Case8 @ case 8
+	.4byte .LInitBerryTagScreen_Case9 @ case 9
+	.4byte .LInitBerryTagScreen_Case10 @ case 10
+	.4byte .LInitBerryTagScreen_Case11 @ case 11
+	.4byte .LInitBerryTagScreen_Case12 @ case 12
+	.4byte .LInitBerryTagScreen_Case13 @ case 13
+	.4byte .LInitBerryTagScreen_Case14 @ case 14
+	.4byte .LInitBerryTagScreen_Case15 @ case 15
+.LInitBerryTagScreen_Case0:
 	bl SetVBlankHBlankCallbacksToNull
 	bl ResetVramOamAndBgCntRegs
 	bl clear_scheduled_bg_copies_to_vram
 	b _08177CC4
-_08177C0E:
+.LInitBerryTagScreen_Case1:
 	bl ScanlineEffect_Stop
 	b _08177CC4
-_08177C14:
+.LInitBerryTagScreen_Case2:
 	bl ResetPaletteFade
 	ldr r2, _08177C24
 	ldrb r0, [r2, #8]
@@ -136,20 +136,20 @@ _08177C14:
 	b _08177CC2
 	.align 2, 0
 _08177C24: .4byte 0x02037C74
-_08177C28:
+.LInitBerryTagScreen_Case3:
 	bl ResetSpriteData
 	b _08177CC4
-_08177C2E:
+.LInitBerryTagScreen_Case4:
 	bl FreeAllSpritePalettes
 	b _08177CC4
-_08177C34:
+.LInitBerryTagScreen_Case5:
 	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08177CC4
 	bl ResetTasks
 	b _08177CC4
-_08177C44:
+.LInitBerryTagScreen_Case6:
 	bl AddBerryTagTextToBg0
 	ldr r0, _08177C58
 	ldr r0, [r0]
@@ -161,43 +161,43 @@ _08177C44:
 	.align 2, 0
 _08177C58: .4byte 0x0203B9C0
 _08177C5C: .4byte 0x00001808
-_08177C60:
+.LInitBerryTagScreen_Case7:
 	bl LoadBerryTagGfx
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08177CF4
 	b _08177CC4
-_08177C6C:
+.LInitBerryTagScreen_Case8:
 	bl PrintMysteryMenuText
 	b _08177CC4
-_08177C72:
+.LInitBerryTagScreen_Case9:
 	bl PrintBerrySize
 	b _08177CC4
-_08177C78:
+.LInitBerryTagScreen_Case10:
 	bl PrintAllBerryData
 	b _08177CC4
-_08177C7E:
+.LInitBerryTagScreen_Case11:
 	bl CreateBerrySprite
 	b _08177CC4
-_08177C84:
+.LInitBerryTagScreen_Case12:
 	bl CreateFlavorCircleSprites
 	bl SetFlavorCirclesVisiblity
 	b _08177CC4
-_08177C8E:
+.LInitBerryTagScreen_Case13:
 	ldr r0, _08177C98
 	movs r1, #0
 	bl CreateTask
 	b _08177CC4
 	.align 2, 0
 _08177C98: .4byte 0x0817850D
-_08177C9C:
+.LInitBerryTagScreen_Case14:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0x10
 	movs r2, #0
 	bl BlendPalettes
 	b _08177CC4
-_08177CAA:
+.LInitBerryTagScreen_Case15:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -312,13 +312,13 @@ _08177D90: .4byte 0x0203B9C0
 _08177D94: .4byte 0x00001808
 _08177D98: .4byte 0x08177D9C
 _08177D9C: @ jump table
-	.4byte _08177DB4 @ case 0
-	.4byte _08177DE0 @ case 1
-	.4byte _08177E04 @ case 2
-	.4byte _08177E24 @ case 3
-	.4byte _08177E90 @ case 4
-	.4byte _08177EB0 @ case 5
-_08177DB4:
+	.4byte .LLoadBerryTagGfx_Case0 @ case 0
+	.4byte .LLoadBerryTagGfx_Case1 @ case 1
+	.4byte .LLoadBerryTagGfx_Case2 @ case 2
+	.4byte .LLoadBerryTagGfx_Case3 @ case 3
+	.4byte .LLoadBerryTagGfx_Case4 @ case 4
+	.4byte .LLoadBerryTagGfx_Case5 @ case 5
+.LLoadBerryTagGfx_Case0:
 	bl reset_temp_tile_data_buffers
 	ldr r1, _08177DD4
 	movs r0, #0
@@ -336,7 +336,7 @@ _08177DB4:
 _08177DD4: .4byte gBerryCheck_Gfx
 _08177DD8: .4byte 0x0203B9C0
 _08177DDC: .4byte 0x00001808
-_08177DE0:
+.LLoadBerryTagGfx_Case1:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -353,7 +353,7 @@ _08177DEE:
 	.align 2, 0
 _08177DFC: .4byte gBerryTag_Gfx
 _08177E00: .4byte 0x0203B9C0
-_08177E04:
+.LLoadBerryTagGfx_Case2:
 	ldr r0, _08177E1C
 	ldr r1, [r7]
 	movs r2, #0x80
@@ -367,7 +367,7 @@ _08177E04:
 	.align 2, 0
 _08177E1C: .4byte gBerryTag_Tilemap
 _08177E20: .4byte 0x00001808
-_08177E24:
+.LLoadBerryTagGfx_Case3:
 	ldr r0, _08177E50
 	ldr r0, [r0]
 	ldrb r0, [r0, #8]
@@ -421,7 +421,7 @@ _08177E80:
 _08177E84: .4byte 0x0203B9C0
 _08177E88: .4byte 0x00005042
 _08177E8C: .4byte 0x000003FF
-_08177E90:
+.LLoadBerryTagGfx_Case4:
 	ldr r0, _08177EA4
 	movs r1, #0
 	movs r2, #0xc0
@@ -435,7 +435,7 @@ _08177E90:
 _08177EA4: .4byte gBerryCheck_Pal
 _08177EA8: .4byte 0x0203B9C0
 _08177EAC: .4byte 0x00001808
-_08177EB0:
+.LLoadBerryTagGfx_Case5:
 	ldr r0, _08177EC8
 	bl LoadCompressedSpriteSheet
 	ldr r0, _08177ECC
@@ -1789,24 +1789,24 @@ _08178946:
 _08178950: .4byte 0x03002360
 _08178954: .4byte 0x08178958
 _08178958: @ jump table
-	.4byte _0817899C @ case 0
-	.4byte _081789CA @ case 1
-	.4byte _08178A00 @ case 2
-	.4byte _08178A38 @ case 3
-	.4byte _08178A84 @ case 4
-	.4byte _08178A94 @ case 5
-	.4byte _08178B0C @ case 6
-	.4byte _08178BE0 @ case 7
-	.4byte _08178BF0 @ case 8
-	.4byte _08178C10 @ case 9
-	.4byte _08178C18 @ case 10
-	.4byte _08178C2C @ case 11
-	.4byte _08178C74 @ case 12
-	.4byte _08178C98 @ case 13
-	.4byte _08178CC4 @ case 14
-	.4byte _08178CDC @ case 15
-	.4byte _08178D00 @ case 16
-_0817899C:
+	.4byte .LCB2_MysteryEventMenu_Case0 @ case 0
+	.4byte .LCB2_MysteryEventMenu_Case1 @ case 1
+	.4byte .LCB2_MysteryEventMenu_Case2 @ case 2
+	.4byte .LCB2_MysteryEventMenu_Case3 @ case 3
+	.4byte .LCB2_MysteryEventMenu_Case4 @ case 4
+	.4byte .LCB2_MysteryEventMenu_Case5 @ case 5
+	.4byte .LCB2_MysteryEventMenu_Case6 @ case 6
+	.4byte .LCB2_MysteryEventMenu_Case7 @ case 7
+	.4byte .LCB2_MysteryEventMenu_Case8 @ case 8
+	.4byte .LCB2_MysteryEventMenu_Case9 @ case 9
+	.4byte .LCB2_MysteryEventMenu_Case10 @ case 10
+	.4byte .LCB2_MysteryEventMenu_Case11 @ case 11
+	.4byte .LCB2_MysteryEventMenu_Case12 @ case 12
+	.4byte .LCB2_MysteryEventMenu_Case13 @ case 13
+	.4byte .LCB2_MysteryEventMenu_Case14 @ case 14
+	.4byte .LCB2_MysteryEventMenu_Case15 @ case 15
+	.4byte .LCB2_MysteryEventMenu_Case16 @ case 16
+.LCB2_MysteryEventMenu_Case0:
 	movs r0, #0
 	movs r1, #1
 	movs r2, #1
@@ -1826,7 +1826,7 @@ _0817899C:
 	movs r2, #0x10
 	movs r3, #0
 	b _08178CE8
-_081789CA:
+.LCB2_MysteryEventMenu_Case1:
 	ldr r0, _081789F4
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -1851,7 +1851,7 @@ _081789D8:
 _081789F4: .4byte 0x02037C74
 _081789F8: .4byte gBerryTagScreenData_085CD0DC
 _081789FC: .4byte 0x03002360
-_08178A00:
+.LCB2_MysteryEventMenu_Case2:
 	movs r0, #0
 	bl IsTextPrinterActive
 	lsls r0, r0, #0x10
@@ -1876,7 +1876,7 @@ _08178A0E:
 _08178A2C: .4byte 0x03002360
 _08178A30: .4byte 0x0202267E
 _08178A34: .4byte 0x00005501
-_08178A38:
+.LCB2_MysteryEventMenu_Case3:
 	ldr r0, _08178A78
 	ldr r1, [r0]
 	movs r0, #0x20
@@ -1912,7 +1912,7 @@ _08178A50:
 _08178A78: .4byte 0x03003180
 _08178A7C: .4byte gBerryTagScreenData_085CD0FE
 _08178A80: .4byte 0x03002360
-_08178A84:
+.LCB2_MysteryEventMenu_Case4:
 	movs r0, #0
 	bl IsTextPrinterActive
 	lsls r0, r0, #0x10
@@ -1921,7 +1921,7 @@ _08178A84:
 	b _08178D10
 _08178A92:
 	b _08178CEC
-_08178A94:
+.LCB2_MysteryEventMenu_Case5:
 	bl GetLinkPlayerCount_2
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1974,7 +1974,7 @@ _08178AFA:
 	lsls r0, r0, #3
 	adds r1, r4, r0
 	b _08178BD6
-_08178B0C:
+.LCB2_MysteryEventMenu_Case6:
 	bl IsLinkConnectionEstablished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2074,7 +2074,7 @@ _08178BD6:
 	b _08178D10
 	.align 2, 0
 _08178BDC: .4byte 0x03002360
-_08178BE0:
+.LCB2_MysteryEventMenu_Case7:
 	movs r0, #0
 	bl IsTextPrinterActive
 	lsls r0, r0, #0x10
@@ -2083,7 +2083,7 @@ _08178BE0:
 	b _08178D10
 _08178BEE:
 	b _08178CEC
-_08178BF0:
+.LCB2_MysteryEventMenu_Case8:
 	bl GetBlockReceivedStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2098,12 +2098,12 @@ _08178BFC:
 	b _08178CF4
 	.align 2, 0
 _08178C0C: .4byte 0x03002360
-_08178C10:
+.LCB2_MysteryEventMenu_Case9:
 	movs r0, #0x87
 	lsls r0, r0, #3
 	adds r1, r4, r0
 	b _08178CF4
-_08178C18:
+.LCB2_MysteryEventMenu_Case10:
 	bl SetCloseLinkCallback
 	ldr r1, _08178C28
 	movs r2, #0x87
@@ -2112,7 +2112,7 @@ _08178C18:
 	b _08178CF4
 	.align 2, 0
 _08178C28: .4byte 0x03002360
-_08178C2C:
+.LCB2_MysteryEventMenu_Case11:
 	ldr r0, _08178C64
 	ldrb r6, [r0]
 	cmp r6, #0
@@ -2142,7 +2142,7 @@ _08178C64: .4byte 0x030031C4
 _08178C68: .4byte 0x0201C000
 _08178C6C: .4byte 0x050001F5
 _08178C70: .4byte 0x02021C7C
-_08178C74:
+.LCB2_MysteryEventMenu_Case12:
 	ldr r1, _08178C90
 	movs r0, #1
 	str r0, [sp]
@@ -2158,7 +2158,7 @@ _08178C74:
 	.align 2, 0
 _08178C90: .4byte 0x02021C7C
 _08178C94: .4byte 0x03002360
-_08178C98:
+.LCB2_MysteryEventMenu_Case13:
 	movs r0, #0
 	bl IsTextPrinterActive
 	lsls r0, r0, #0x10
@@ -2178,7 +2178,7 @@ _08178C98:
 	.align 2, 0
 _08178CBC: .4byte 0x03002360
 _08178CC0: .4byte 0x0203B9C4
-_08178CC4:
+.LCB2_MysteryEventMenu_Case14:
 	ldrh r1, [r4, #0x2e]
 	movs r0, #1
 	ands r0, r1
@@ -2190,7 +2190,7 @@ _08178CC4:
 	lsls r2, r2, #3
 	adds r1, r4, r2
 	b _08178CF4
-_08178CDC:
+.LCB2_MysteryEventMenu_Case15:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -2211,7 +2211,7 @@ _08178CF4:
 	b _08178D10
 	.align 2, 0
 _08178CFC: .4byte 0x03002360
-_08178D00:
+.LCB2_MysteryEventMenu_Case16:
 	ldr r0, _08178D6C
 	ldrb r1, [r0, #7]
 	movs r0, #0x80

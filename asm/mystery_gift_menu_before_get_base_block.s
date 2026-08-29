@@ -1318,28 +1318,28 @@ mevent_save_game: @ 0x080188FC
 	.align 2, 0
 _08018910: .4byte 0x08018914
 _08018914: @ jump table
-	.4byte _08018928 @ case 0
-	.4byte _08018934 @ case 1
-	.4byte _0801893C @ case 2
-	.4byte _08018948 @ case 3
-	.4byte _08018960 @ case 4
-_08018928:
+	.4byte .Lmevent_save_game_Case0 @ case 0
+	.4byte .Lmevent_save_game_Case1 @ case 1
+	.4byte .Lmevent_save_game_Case2 @ case 2
+	.4byte .Lmevent_save_game_Case3 @ case 3
+	.4byte .Lmevent_save_game_Case4 @ case 4
+.Lmevent_save_game_Case0:
 	ldr r0, _08018930
 	bl AddTextPrinterToWindow1
 	b _08018954
 	.align 2, 0
 _08018930: .4byte 0x082C2AEC
-_08018934:
+.Lmevent_save_game_Case1:
 	movs r0, #0
 	bl TrySavingData
 	b _08018954
-_0801893C:
+.Lmevent_save_game_Case2:
 	ldr r0, _08018944
 	bl AddTextPrinterToWindow1
 	b _08018954
 	.align 2, 0
 _08018944: .4byte 0x082C2B08
-_08018948:
+.Lmevent_save_game_Case3:
 	ldr r0, _0801895C
 	ldrh r1, [r0, #0x2e]
 	movs r0, #3
@@ -1353,7 +1353,7 @@ _08018954:
 	b _0801896C
 	.align 2, 0
 _0801895C: .4byte 0x03002360
-_08018960:
+.Lmevent_save_game_Case4:
 	movs r0, #0
 	strb r0, [r4]
 	bl ClearTextWindow
@@ -1389,36 +1389,36 @@ _0801898A:
 	.align 2, 0
 _08018994: .4byte 0x08018998
 _08018998: @ jump table
-	.4byte _080189D4 @ case 0
-	.4byte _080189E0 @ case 1
-	.4byte _080189EC @ case 2
-	.4byte _08018A04 @ case 3
-	.4byte _08018A1C @ case 4
-	.4byte _08018A28 @ case 5
-	.4byte _08018A34 @ case 6
-	.4byte _08018A40 @ case 7
-	.4byte _08018A4C @ case 8
-	.4byte _08018A58 @ case 9
-	.4byte _08018A64 @ case 10
-	.4byte _08018A7C @ case 11
-	.4byte _08018A88 @ case 12
-	.4byte _08018A94 @ case 13
-	.4byte _08018A98 @ case 14
-_080189D4:
+	.4byte .Lmevent_message_Case0 @ case 0
+	.4byte .Lmevent_message_Case1 @ case 1
+	.4byte .Lmevent_message_Case2 @ case 2
+	.4byte .Lmevent_message_Case3 @ case 3
+	.4byte .Lmevent_message_Case4 @ case 4
+	.4byte .Lmevent_message_Case5 @ case 5
+	.4byte .Lmevent_message_Case6 @ case 6
+	.4byte .Lmevent_message_Case7 @ case 7
+	.4byte .Lmevent_message_Case8 @ case 8
+	.4byte .Lmevent_message_Case9 @ case 9
+	.4byte .Lmevent_message_Case10 @ case 10
+	.4byte .Lmevent_message_Case11 @ case 11
+	.4byte .Lmevent_message_Case12 @ case 12
+	.4byte .Lmevent_message_Case13 @ case 13
+	.4byte .Lmevent_message_Case14 @ case 14
+.Lmevent_message_Case0:
 	movs r0, #0
 	str r0, [r4]
 	ldr r2, _080189DC
 	b _08018A9C
 	.align 2, 0
 _080189DC: .4byte 0x082C2960
-_080189E0:
+.Lmevent_message_Case1:
 	movs r0, #0
 	str r0, [r4]
 	ldr r2, _080189E8
 	b _08018A9C
 	.align 2, 0
 _080189E8: .4byte 0x082C2904
-_080189EC:
+.Lmevent_message_Case2:
 	movs r0, #1
 	str r0, [r4]
 	ldr r2, _080189FC
@@ -1429,7 +1429,7 @@ _080189EC:
 	.align 2, 0
 _080189FC: .4byte 0x082C2804
 _08018A00: .4byte 0x082C2838
-_08018A04:
+.Lmevent_message_Case3:
 	movs r0, #1
 	str r0, [r4]
 	ldr r2, _08018A14
@@ -1440,49 +1440,49 @@ _08018A04:
 	.align 2, 0
 _08018A14: .4byte 0x082C2820
 _08018A18: .4byte 0x082C2854
-_08018A1C:
+.Lmevent_message_Case4:
 	movs r0, #1
 	str r0, [r4]
 	ldr r2, _08018A24
 	b _08018A9C
 	.align 2, 0
 _08018A24: .4byte 0x082C286C
-_08018A28:
+.Lmevent_message_Case5:
 	movs r0, #0
 	str r0, [r4]
 	ldr r2, _08018A30
 	b _08018A9C
 	.align 2, 0
 _08018A30: .4byte 0x082C28A0
-_08018A34:
+.Lmevent_message_Case6:
 	movs r0, #0
 	str r0, [r4]
 	ldr r2, _08018A3C
 	b _08018A9C
 	.align 2, 0
 _08018A3C: .4byte 0x082C28D0
-_08018A40:
+.Lmevent_message_Case7:
 	movs r0, #0
 	str r0, [r4]
 	ldr r2, _08018A48
 	b _08018A9C
 	.align 2, 0
 _08018A48: .4byte 0x082C28B8
-_08018A4C:
+.Lmevent_message_Case8:
 	movs r0, #0
 	str r0, [r4]
 	ldr r2, _08018A54
 	b _08018A9C
 	.align 2, 0
 _08018A54: .4byte 0x082C28E8
-_08018A58:
+.Lmevent_message_Case9:
 	movs r0, #0
 	str r0, [r4]
 	ldr r2, _08018A60
 	b _08018A9C
 	.align 2, 0
 _08018A60: .4byte 0x082C27A0
-_08018A64:
+.Lmevent_message_Case10:
 	movs r0, #0
 	str r0, [r4]
 	ldr r2, _08018A74
@@ -1493,24 +1493,24 @@ _08018A64:
 	.align 2, 0
 _08018A74: .4byte 0x082C2944
 _08018A78: .4byte 0x082C2924
-_08018A7C:
+.Lmevent_message_Case11:
 	movs r0, #0
 	str r0, [r4]
 	ldr r2, _08018A84
 	b _08018A9C
 	.align 2, 0
 _08018A84: .4byte 0x082C2790
-_08018A88:
+.Lmevent_message_Case12:
 	movs r0, #1
 	str r0, [r4]
 	ldr r2, _08018A90
 	b _08018A9C
 	.align 2, 0
 _08018A90: .4byte 0x082C2884
-_08018A94:
+.Lmevent_message_Case13:
 	movs r0, #1
 	b _08018A9A
-_08018A98:
+.Lmevent_message_Case14:
 	movs r0, #0
 _08018A9A:
 	str r0, [r4]
@@ -1600,37 +1600,37 @@ mevent_message_stamp_card_etc_send_status: @ 0x08018B0C
 _08018B28: .4byte 0x082C2790
 _08018B2C: .4byte 0x08018B30
 _08018B30: @ jump table
-	.4byte _08018B6C @ case 0
-	.4byte _08018B74 @ case 1
-	.4byte _08018B7C @ case 2
-	.4byte _08018B84 @ case 3
-	.4byte _08018B90 @ case 4
-	.4byte _08018B98 @ case 5
-	.4byte _08018BA0 @ case 6
-	.4byte _08018BA8 @ case 7
-	.4byte _08018BB0 @ case 8
-	.4byte _08018BB8 @ case 9
-	.4byte _08018BCC @ case 10
-	.4byte _08018BC0 @ case 11
-	.4byte _08018BC4 @ case 12
-	.4byte _08018BC4 @ case 13
-	.4byte _08018BCC @ case 14
-_08018B6C:
+	.4byte .Lmevent_message_stamp_card_etc_send_status_Case0 @ case 0
+	.4byte .Lmevent_message_stamp_card_etc_send_status_Case1 @ case 1
+	.4byte .Lmevent_message_stamp_card_etc_send_status_Case2 @ case 2
+	.4byte .Lmevent_message_stamp_card_etc_send_status_Case3 @ case 3
+	.4byte .Lmevent_message_stamp_card_etc_send_status_Case4 @ case 4
+	.4byte .Lmevent_message_stamp_card_etc_send_status_Case5 @ case 5
+	.4byte .Lmevent_message_stamp_card_etc_send_status_Case6 @ case 6
+	.4byte .Lmevent_message_stamp_card_etc_send_status_Case7 @ case 7
+	.4byte .Lmevent_message_stamp_card_etc_send_status_Case8 @ case 8
+	.4byte .Lmevent_message_stamp_card_etc_send_status_Case9 @ case 9
+	.4byte .Lmevent_message_stamp_card_etc_send_status_Case10_14 @ case 10
+	.4byte .Lmevent_message_stamp_card_etc_send_status_Case11 @ case 11
+	.4byte .Lmevent_message_stamp_card_etc_send_status_Case12_13 @ case 12
+	.4byte .Lmevent_message_stamp_card_etc_send_status_Case12_13 @ case 13
+	.4byte .Lmevent_message_stamp_card_etc_send_status_Case10_14 @ case 14
+.Lmevent_message_stamp_card_etc_send_status_Case0:
 	ldr r1, _08018B70
 	b _08018BCE
 	.align 2, 0
 _08018B70: .4byte 0x082C2960
-_08018B74:
+.Lmevent_message_stamp_card_etc_send_status_Case1:
 	ldr r1, _08018B78
 	b _08018BCE
 	.align 2, 0
 _08018B78: .4byte 0x082C2904
-_08018B7C:
+.Lmevent_message_stamp_card_etc_send_status_Case2:
 	ldr r1, _08018B80
 	b _08018B86
 	.align 2, 0
 _08018B80: .4byte 0x082C29C0
-_08018B84:
+.Lmevent_message_stamp_card_etc_send_status_Case3:
 	ldr r1, _08018B8C
 _08018B86:
 	movs r0, #1
@@ -1638,45 +1638,45 @@ _08018B86:
 	b _08018BCE
 	.align 2, 0
 _08018B8C: .4byte 0x082C29D8
-_08018B90:
+.Lmevent_message_stamp_card_etc_send_status_Case4:
 	ldr r1, _08018B94
 	b _08018BCE
 	.align 2, 0
 _08018B94: .4byte 0x082C29EC
-_08018B98:
+.Lmevent_message_stamp_card_etc_send_status_Case5:
 	ldr r1, _08018B9C
 	b _08018BCE
 	.align 2, 0
 _08018B9C: .4byte 0x082C2A14
-_08018BA0:
+.Lmevent_message_stamp_card_etc_send_status_Case6:
 	ldr r1, _08018BA4
 	b _08018BCE
 	.align 2, 0
 _08018BA4: .4byte 0x082C2A48
-_08018BA8:
+.Lmevent_message_stamp_card_etc_send_status_Case7:
 	ldr r1, _08018BAC
 	b _08018BCE
 	.align 2, 0
 _08018BAC: .4byte 0x082C2A30
-_08018BB0:
+.Lmevent_message_stamp_card_etc_send_status_Case8:
 	ldr r1, _08018BB4
 	b _08018BCE
 	.align 2, 0
 _08018BB4: .4byte 0x082C28E8
-_08018BB8:
+.Lmevent_message_stamp_card_etc_send_status_Case9:
 	ldr r1, _08018BBC
 	b _08018BCE
 	.align 2, 0
 _08018BBC: .4byte 0x082C2A60
-_08018BC0:
+.Lmevent_message_stamp_card_etc_send_status_Case11:
 	adds r1, r4, #0
 	b _08018BCE
-_08018BC4:
+.Lmevent_message_stamp_card_etc_send_status_Case12_13:
 	ldr r1, _08018BC8
 	b _08018BCE
 	.align 2, 0
 _08018BC8: .4byte 0x082C2A00
-_08018BCC:
+.Lmevent_message_stamp_card_etc_send_status_Case10_14:
 	ldr r1, _08018BD8
 _08018BCE:
 	adds r0, r1, #0
@@ -1785,39 +1785,39 @@ _08018C88: @ jump table
 	.4byte _08018D64 @ case 2
 	.4byte _08018D8C @ case 3
 	.4byte _08018DB0 @ case 4
-	.4byte _08018DFC @ case 5
-	.4byte _08018E5A @ case 6
-	.4byte _08018E90 @ case 7
-	.4byte _08018EA0 @ case 8
-	.4byte _08018F10 @ case 9
-	.4byte _08018F34 @ case 10
-	.4byte _08018F4C @ case 11
-	.4byte _08018F7C @ case 12
-	.4byte _08018FB6 @ case 13
-	.4byte _08018FCC @ case 14
-	.4byte _08018FFC @ case 15
-	.4byte _080192EC @ case 16
-	.4byte _08019056 @ case 17
-	.4byte _08019066 @ case 18
+	.4byte .Ltask00_mystery_gift_Case5 @ case 5
+	.4byte .Ltask00_mystery_gift_Case6 @ case 6
+	.4byte .Ltask00_mystery_gift_Case7 @ case 7
+	.4byte .Ltask00_mystery_gift_Case8 @ case 8
+	.4byte .Ltask00_mystery_gift_Case9 @ case 9
+	.4byte .Ltask00_mystery_gift_Case10 @ case 10
+	.4byte .Ltask00_mystery_gift_Case11 @ case 11
+	.4byte .Ltask00_mystery_gift_Case12 @ case 12
+	.4byte .Ltask00_mystery_gift_Case13 @ case 13
+	.4byte .Ltask00_mystery_gift_Case14 @ case 14
+	.4byte .Ltask00_mystery_gift_Case15 @ case 15
+	.4byte .Ltask00_mystery_gift_Case16_36 @ case 16
+	.4byte .Ltask00_mystery_gift_Case17 @ case 17
+	.4byte .Ltask00_mystery_gift_Case18 @ case 18
 	.4byte _0801931A @ case 19
-	.4byte _08019078 @ case 20
-	.4byte _080190C2 @ case 21
-	.4byte _08019130 @ case 22
-	.4byte _0801915E @ case 23
-	.4byte _08019190 @ case 24
-	.4byte _080191A6 @ case 25
-	.4byte _080191B8 @ case 26
-	.4byte _080191C4 @ case 27
-	.4byte _080191CC @ case 28
-	.4byte _080191DC @ case 29
-	.4byte _0801920A @ case 30
-	.4byte _08019238 @ case 31
-	.4byte _0801927C @ case 32
-	.4byte _0801928E @ case 33
-	.4byte _080192A8 @ case 34
-	.4byte _080192BC @ case 35
-	.4byte _080192EC @ case 36
-	.4byte _08019304 @ case 37
+	.4byte .Ltask00_mystery_gift_Case20 @ case 20
+	.4byte .Ltask00_mystery_gift_Case21 @ case 21
+	.4byte .Ltask00_mystery_gift_Case22 @ case 22
+	.4byte .Ltask00_mystery_gift_Case23 @ case 23
+	.4byte .Ltask00_mystery_gift_Case24 @ case 24
+	.4byte .Ltask00_mystery_gift_Case25 @ case 25
+	.4byte .Ltask00_mystery_gift_Case26 @ case 26
+	.4byte .Ltask00_mystery_gift_Case27 @ case 27
+	.4byte .Ltask00_mystery_gift_Case28 @ case 28
+	.4byte .Ltask00_mystery_gift_Case29 @ case 29
+	.4byte .Ltask00_mystery_gift_Case30 @ case 30
+	.4byte .Ltask00_mystery_gift_Case31 @ case 31
+	.4byte .Ltask00_mystery_gift_Case32 @ case 32
+	.4byte .Ltask00_mystery_gift_Case33 @ case 33
+	.4byte .Ltask00_mystery_gift_Case34 @ case 34
+	.4byte .Ltask00_mystery_gift_Case35 @ case 35
+	.4byte .Ltask00_mystery_gift_Case16_36 @ case 36
+	.4byte .Ltask00_mystery_gift_Case37 @ case 37
 _08018D20:
 	movs r0, #1
 _08018D22:
@@ -1931,7 +1931,7 @@ _08018DEA:
 	b _08019230
 _08018DFA:
 	b _08018D22
-_08018DFC:
+.Ltask00_mystery_gift_Case5:
 	ldr r0, _08018E18
 	movs r1, #0xff
 	strb r1, [r0]
@@ -1977,7 +1977,7 @@ _08018E4C:
 _08018E56:
 	movs r0, #6
 	b _08018D22
-_08018E5A:
+.Ltask00_mystery_gift_Case6:
 	ldr r0, _08018E74
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -2003,14 +2003,14 @@ _08018E82:
 	b _080191D8
 	.align 2, 0
 _08018E8C: .4byte 0x02037290
-_08018E90:
+.Ltask00_mystery_gift_Case7:
 	ldr r0, _08018E9C
 	bl AddTextPrinterToWindow1
 	movs r0, #8
 	b _08018D22
 	.align 2, 0
 _08018E9C: .4byte 0x082C276C
-_08018EA0:
+.Ltask00_mystery_gift_Case8:
 	adds r0, r5, #0
 	bl mevent_client_do_exec
 	subs r0, #2
@@ -2062,7 +2062,7 @@ _08018EFA:
 	.align 2, 0
 _08018F08: .4byte 0x02021C40
 _08018F0C: .4byte 0x020226A8
-_08018F10:
+.Ltask00_mystery_gift_Case9:
 	adds r4, r5, #0
 	adds r4, #9
 	bl mevent_client_get_buffer
@@ -2079,7 +2079,7 @@ _08018F10:
 	bhs _08018F96
 	movs r0, #0
 	b _08018FAA
-_08018F34:
+.Ltask00_mystery_gift_Case10:
 	adds r4, r5, #0
 	adds r4, #9
 	bl mevent_client_get_buffer
@@ -2091,7 +2091,7 @@ _08018F34:
 	b _0801931A
 _08018F4A:
 	b _08018FAE
-_08018F4C:
+.Ltask00_mystery_gift_Case11:
 	adds r0, r5, #0
 	adds r0, #9
 	ldr r3, _08018F74
@@ -2114,7 +2114,7 @@ _08018F74: .4byte 0x082C27B4
 _08018F78:
 	movs r0, #0
 	b _08018FAA
-_08018F7C:
+.Ltask00_mystery_gift_Case12:
 	adds r0, r5, #0
 	adds r0, #9
 	ldr r3, _08018FA0
@@ -2146,7 +2146,7 @@ _08018FAE:
 	bl mevent_client_inc_flag
 	movs r0, #7
 	b _08018D22
-_08018FB6:
+.Ltask00_mystery_gift_Case13:
 	ldr r0, _08018FC8
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -2158,7 +2158,7 @@ _08018FC0:
 	b _08018D22
 	.align 2, 0
 _08018FC8: .4byte 0x030031C4
-_08018FCC:
+.Ltask00_mystery_gift_Case14:
 	adds r0, r5, #0
 	adds r0, #9
 	ldr r1, _08018FF0
@@ -2180,7 +2180,7 @@ _08018FEA:
 _08018FF0: .4byte 0x082C277C
 _08018FF4: .4byte 0x02021C40
 _08018FF8: .4byte 0x020226A8
-_08018FFC:
+.Ltask00_mystery_gift_Case15:
 	ldrb r1, [r5, #0xc]
 	ldrb r2, [r5, #0xd]
 	ldrb r3, [r5, #0xe]
@@ -2228,7 +2228,7 @@ _0801904C:
 	b _080192E0
 _08019054:
 	b _08018D22
-_08019056:
+.Ltask00_mystery_gift_Case17:
 	adds r0, r5, #0
 	adds r0, #9
 	bl mevent_save_game
@@ -2237,7 +2237,7 @@ _08019056:
 	b _0801931A
 _08019064:
 	b _08019230
-_08019066:
+.Ltask00_mystery_gift_Case18:
 	adds r0, r5, #0
 	adds r0, #9
 	ldrb r1, [r5, #0xc]
@@ -2247,7 +2247,7 @@ _08019066:
 	b _0801931A
 _08019076:
 	b _0801912C
-_08019078:
+.Ltask00_mystery_gift_Case20:
 	ldrb r0, [r5, #0xc]
 	cmp r0, #0
 	bne _080190A0
@@ -2287,7 +2287,7 @@ _080190B8:
 _080190BE:
 	movs r0, #0x1b
 	b _08018D22
-_080190C2:
+.Ltask00_mystery_gift_Case21:
 	ldrb r0, [r5, #0xc]
 	cmp r0, #0
 	bne _080190DC
@@ -2347,7 +2347,7 @@ _08019122:
 _0801912C:
 	movs r0, #0x14
 	b _08018D22
-_08019130:
+.Ltask00_mystery_gift_Case22:
 	adds r0, r5, #0
 	adds r0, #9
 	ldrb r2, [r5, #0xc]
@@ -2370,7 +2370,7 @@ _0801914C:
 	bne _08019188
 	movs r0, #0x17
 	b _08018D22
-_0801915E:
+.Ltask00_mystery_gift_Case23:
 	adds r0, r5, #0
 	adds r0, #9
 	ldr r3, _08019184
@@ -2397,7 +2397,7 @@ _08019188:
 _0801918C:
 	movs r0, #0x15
 	b _08018D22
-_08019190:
+.Ltask00_mystery_gift_Case24:
 	ldrb r0, [r5, #0xc]
 	bl TearDownCardOrNews_ReturnToTopMenu
 	cmp r0, #0
@@ -2408,7 +2408,7 @@ _0801919C:
 	bl DestroyNewsOrCard
 	movs r0, #0x19
 	b _08018D22
-_080191A6:
+.Ltask00_mystery_gift_Case25:
 	adds r0, r5, #0
 	adds r0, #9
 	bl mevent_save_game
@@ -2418,17 +2418,17 @@ _080191A6:
 _080191B4:
 	movs r0, #0x1a
 	b _08018D22
-_080191B8:
+.Ltask00_mystery_gift_Case26:
 	adds r0, r5, #0
 	adds r0, #9
 	ldrb r1, [r5, #0xc]
 	bl mevent_message_was_thrown_away
 	b _080192F6
-_080191C4:
+.Ltask00_mystery_gift_Case27:
 	ldrb r0, [r5, #0xc]
 	bl TearDownCardOrNews_ReturnToTopMenu
 	b _080192F6
-_080191CC:
+.Ltask00_mystery_gift_Case28:
 	ldrb r0, [r5, #0xc]
 	bl TearDownCardOrNews_ReturnToTopMenu
 _080191D2:
@@ -2438,7 +2438,7 @@ _080191D2:
 _080191D8:
 	movs r0, #3
 	b _08018D22
-_080191DC:
+.Ltask00_mystery_gift_Case29:
 	ldrb r0, [r5, #0xc]
 	bl TearDownCardOrNews_ReturnToTopMenu
 	cmp r0, #0
@@ -2463,7 +2463,7 @@ _08019202:
 	strb r0, [r5, #0xd]
 	movs r0, #0x1e
 	b _08018D22
-_0801920A:
+.Ltask00_mystery_gift_Case30:
 	ldr r0, _0801921C
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -2488,7 +2488,7 @@ _08019230:
 	b _08018D22
 	.align 2, 0
 _08019234: .4byte 0x02037290
-_08019238:
+.Ltask00_mystery_gift_Case31:
 	ldr r0, _08019258
 	movs r1, #0xff
 	strb r1, [r0]
@@ -2517,7 +2517,7 @@ _08019272:
 	b _08018D22
 	.align 2, 0
 _08019278: .4byte 0x082C29AC
-_0801927C:
+.Ltask00_mystery_gift_Case32:
 	adds r0, r5, #0
 	bl mevent_srv_common_do_exec
 	cmp r0, #3
@@ -2526,7 +2526,7 @@ _0801927C:
 	strb r0, [r5, #0xe]
 	movs r0, #0x21
 	b _08018D22
-_0801928E:
+.Ltask00_mystery_gift_Case33:
 	bl task_add_05_task_del_08FA224_when_no_RfuFunc
 	ldr r0, _080192A0
 	ldr r1, _080192A4
@@ -2536,7 +2536,7 @@ _0801928E:
 	.align 2, 0
 _080192A0: .4byte 0x02021C40
 _080192A4: .4byte 0x020226C4
-_080192A8:
+.Ltask00_mystery_gift_Case34:
 	ldr r0, _080192B8
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -2546,7 +2546,7 @@ _080192A8:
 	b _08018D22
 	.align 2, 0
 _080192B8: .4byte 0x030031C4
-_080192BC:
+.Ltask00_mystery_gift_Case35:
 	adds r0, r5, #0
 	adds r0, #9
 	ldrb r2, [r5, #0xd]
@@ -2569,7 +2569,7 @@ _080192E0:
 	.align 2, 0
 _080192E4: .4byte 0x00FFFF00
 _080192E8: .4byte 0x00030100
-_080192EC:
+.Ltask00_mystery_gift_Case16_36:
 	adds r0, r5, #0
 	adds r0, #9
 	ldr r1, _08019300
@@ -2582,7 +2582,7 @@ _080192FA:
 	b _08018D22
 	.align 2, 0
 _08019300: .4byte 0x082C2790
-_08019304:
+.Ltask00_mystery_gift_Case37:
 	bl CloseLink
 	ldr r0, [r5, #0x10]
 	bl Free

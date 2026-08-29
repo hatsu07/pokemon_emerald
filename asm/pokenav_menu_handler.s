@@ -190,23 +190,23 @@ SetMenuInputHandler: @ 0x081C8B48
 	.align 2, 0
 _081C8B5C: .4byte 0x081C8B60
 _081C8B60: @ jump table
-	.4byte _081C8B74 @ case 0
-	.4byte _081C8B7A @ case 1
-	.4byte _081C8B7A @ case 2
-	.4byte _081C8B80 @ case 3
-	.4byte _081C8B88 @ case 4
-_081C8B74:
+	.4byte .LSetMenuInputHandler_Case0 @ case 0
+	.4byte .LSetMenuInputHandler_Case1_2 @ case 1
+	.4byte .LSetMenuInputHandler_Case1_2 @ case 2
+	.4byte .LSetMenuInputHandler_Case3 @ case 3
+	.4byte .LSetMenuInputHandler_Case4 @ case 4
+.LSetMenuInputHandler_Case0:
 	movs r0, #0
 	bl SetPokenavMode
-_081C8B7A:
+.LSetMenuInputHandler_Case1_2:
 	bl GetMainMenuInputHandler
 	b _081C8B8A
-_081C8B80:
+.LSetMenuInputHandler_Case3:
 	ldr r0, _081C8B84
 	b _081C8B8A
 	.align 2, 0
 _081C8B84: .4byte 0x081C8DE9
-_081C8B88:
+.LSetMenuInputHandler_Case4:
 	ldr r0, _081C8B94
 _081C8B8A:
 	str r0, [r4, #0xc]

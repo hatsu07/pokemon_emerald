@@ -100,21 +100,21 @@ DoesContestCategoryHaveMuseumPainting: @ 0x080F90F4
 _080F9108: .4byte 0x02039BCC
 _080F910C: .4byte 0x080F9110
 _080F9110: @ jump table
-	.4byte _080F9124 @ case 0
-	.4byte _080F9128 @ case 1
-	.4byte _080F912C @ case 2
-	.4byte _080F9130 @ case 3
+	.4byte .LDoesContestCategoryHaveMuseumPainting_Case0 @ case 0
+	.4byte .LDoesContestCategoryHaveMuseumPainting_Case1 @ case 1
+	.4byte .LDoesContestCategoryHaveMuseumPainting_Case2 @ case 2
+	.4byte .LDoesContestCategoryHaveMuseumPainting_Case3 @ case 3
 	.4byte _080F9134 @ case 4
-_080F9124:
+.LDoesContestCategoryHaveMuseumPainting_Case0:
 	movs r1, #8
 	b _080F9136
-_080F9128:
+.LDoesContestCategoryHaveMuseumPainting_Case1:
 	movs r1, #9
 	b _080F9136
-_080F912C:
+.LDoesContestCategoryHaveMuseumPainting_Case2:
 	movs r1, #0xa
 	b _080F9136
-_080F9130:
+.LDoesContestCategoryHaveMuseumPainting_Case3:
 	movs r1, #0xb
 	b _080F9136
 _080F9134:
@@ -950,11 +950,11 @@ _080F979C: .4byte 0x03005B60
 _080F97A0: .4byte 0x080F97A4
 _080F97A4: @ jump table
 	.4byte _080F9808 @ case 0
-	.4byte _080F97B8 @ case 1
+	.4byte .LTask_ShowContestEntryMonPic_Case1 @ case 1
 	.4byte _080F9828 @ case 2
-	.4byte _080F97D2 @ case 3
-	.4byte _080F9814 @ case 4
-_080F97B8:
+	.4byte .LTask_ShowContestEntryMonPic_Case3 @ case 3
+	.4byte .LTask_ShowContestEntryMonPic_Case4 @ case 4
+.LTask_ShowContestEntryMonPic_Case1:
 	movs r0, #0xa
 	movs r1, #3
 	movs r2, #8
@@ -966,7 +966,7 @@ _080F97B8:
 	movs r1, #1
 	bl SetStandardWindowBorderStyle
 	b _080F9808
-_080F97D2:
+.LTask_ShowContestEntryMonPic_Case3:
 	movs r0, #0xc
 	ldrsh r1, [r5, r0]
 	lsls r0, r1, #4
@@ -998,7 +998,7 @@ _080F9808:
 	b _080F9828
 	.align 2, 0
 _080F9810: .4byte 0x020205AC
-_080F9814:
+.LTask_ShowContestEntryMonPic_Case4:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3

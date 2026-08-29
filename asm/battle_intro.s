@@ -34,14 +34,14 @@ _081188AC: .4byte gBattleAnimBgCntSet
 _081188B0: .4byte 0x02039DE0
 _081188B4: .4byte 0x081188B8
 _081188B8: @ jump table
-	.4byte _081188D4 @ case 0
-	.4byte _081188E8 @ case 1
-	.4byte _08118900 @ case 2
-	.4byte _08118918 @ case 3
-	.4byte _08118930 @ case 4
-	.4byte _0811894C @ case 5
-	.4byte _08118960 @ case 6
-_081188D4:
+	.4byte .LSetAnimBgAttribute_Case0 @ case 0
+	.4byte .LSetAnimBgAttribute_Case1 @ case 1
+	.4byte .LSetAnimBgAttribute_Case2 @ case 2
+	.4byte .LSetAnimBgAttribute_Case3 @ case 3
+	.4byte .LSetAnimBgAttribute_Case4 @ case 4
+	.4byte .LSetAnimBgAttribute_Case5 @ case 5
+	.4byte .LSetAnimBgAttribute_Case6 @ case 6
+.LSetAnimBgAttribute_Case0:
 	ldr r2, _081188E4
 	lsls r3, r4, #6
 	ldrb r1, [r2, #1]
@@ -52,7 +52,7 @@ _081188D4:
 	b _08118974
 	.align 2, 0
 _081188E4: .4byte 0x02039DE0
-_081188E8:
+.LSetAnimBgAttribute_Case1:
 	ldr r3, _081188FC
 	movs r0, #1
 	adds r1, r4, #0
@@ -64,7 +64,7 @@ _081188E8:
 	b _0811896E
 	.align 2, 0
 _081188FC: .4byte 0x02039DE0
-_08118900:
+.LSetAnimBgAttribute_Case2:
 	ldr r3, _08118914
 	movs r0, #1
 	adds r1, r4, #0
@@ -76,7 +76,7 @@ _08118900:
 	b _0811893E
 	.align 2, 0
 _08118914: .4byte 0x02039DE0
-_08118918:
+.LSetAnimBgAttribute_Case3:
 	ldr r3, _0811892C
 	movs r0, #3
 	adds r1, r4, #0
@@ -88,7 +88,7 @@ _08118918:
 	b _0811893E
 	.align 2, 0
 _0811892C: .4byte 0x02039DE0
-_08118930:
+.LSetAnimBgAttribute_Case4:
 	ldr r3, _08118948
 	movs r0, #3
 	adds r1, r4, #0
@@ -103,7 +103,7 @@ _0811893E:
 	b _08118974
 	.align 2, 0
 _08118948: .4byte 0x02039DE0
-_0811894C:
+.LSetAnimBgAttribute_Case5:
 	ldr r2, _0811895C
 	lsls r3, r4, #7
 	ldrb r1, [r2]
@@ -114,7 +114,7 @@ _0811894C:
 	b _08118974
 	.align 2, 0
 _0811895C: .4byte 0x02039DE0
-_08118960:
+.LSetAnimBgAttribute_Case6:
 	ldr r3, _08118988
 	movs r0, #0x1f
 	adds r1, r4, #0
@@ -169,44 +169,44 @@ GetAnimBgAttribute: @ 0x08118990
 _081189BC: .4byte gBattleAnimBgCntGet
 _081189C0: .4byte 0x081189C4
 _081189C4: @ jump table
-	.4byte _081189E0 @ case 0
-	.4byte _081189E8 @ case 1
-	.4byte _081189F0 @ case 2
-	.4byte _081189F8 @ case 3
-	.4byte _08118A00 @ case 4
-	.4byte _08118A08 @ case 5
-	.4byte _08118A10 @ case 6
-_081189E0:
+	.4byte .LGetAnimBgAttribute_Case0 @ case 0
+	.4byte .LGetAnimBgAttribute_Case1 @ case 1
+	.4byte .LGetAnimBgAttribute_Case2 @ case 2
+	.4byte .LGetAnimBgAttribute_Case3 @ case 3
+	.4byte .LGetAnimBgAttribute_Case4 @ case 4
+	.4byte .LGetAnimBgAttribute_Case5 @ case 5
+	.4byte .LGetAnimBgAttribute_Case6 @ case 6
+.LGetAnimBgAttribute_Case0:
 	ldr r0, [sp]
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x1e
 	b _08118A1A
-_081189E8:
+.LGetAnimBgAttribute_Case1:
 	ldr r0, [sp]
 	lsls r0, r0, #0x12
 	lsrs r0, r0, #0x1f
 	b _08118A1A
-_081189F0:
+.LGetAnimBgAttribute_Case2:
 	ldr r0, [sp]
 	lsls r0, r0, #0x19
 	lsrs r0, r0, #0x1f
 	b _08118A1A
-_081189F8:
+.LGetAnimBgAttribute_Case3:
 	ldr r0, [sp]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1e
 	b _08118A1A
-_08118A00:
+.LGetAnimBgAttribute_Case4:
 	ldr r0, [sp]
 	lsls r0, r0, #0x1e
 	lsrs r0, r0, #0x1e
 	b _08118A1A
-_08118A08:
+.LGetAnimBgAttribute_Case5:
 	ldr r0, [sp]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x1f
 	b _08118A1A
-_08118A10:
+.LGetAnimBgAttribute_Case6:
 	ldr r0, [sp]
 	lsls r0, r0, #0x13
 	lsrs r0, r0, #0x1b
@@ -389,12 +389,12 @@ _08118B74: .4byte 0x02022ACC
 _08118B78: .4byte 0x03005B60
 _08118B7C: .4byte 0x08118B80
 _08118B80: @ jump table
-	.4byte _08118B94 @ case 0
-	.4byte _08118BC4 @ case 1
-	.4byte _08118BEC @ case 2
-	.4byte _08118C34 @ case 3
-	.4byte _08118D74 @ case 4
-_08118B94:
+	.4byte .LBattleIntroSlide1_Case0 @ case 0
+	.4byte .LBattleIntroSlide1_Case1 @ case 1
+	.4byte .LBattleIntroSlide1_Case2 @ case 2
+	.4byte .LBattleIntroSlide1_Case3 @ case 3
+	.4byte .LBattleIntroSlide1_Case4 @ case 4
+.LBattleIntroSlide1_Case0:
 	ldr r0, _08118BAC
 	ldr r0, [r0]
 	movs r1, #2
@@ -421,7 +421,7 @@ _08118BBA:
 	adds r1, #1
 	strh r1, [r0, #8]
 	b _08118D7A
-_08118BC4:
+.LBattleIntroSlide1_Case1:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -442,7 +442,7 @@ _08118BDC:
 	movs r1, #0x3f
 	bl SetGpuReg
 	b _08118D7A
-_08118BEC:
+.LBattleIntroSlide1_Case2:
 	ldr r1, _08118C28
 	ldrh r0, [r1]
 	subs r0, #0xff
@@ -477,7 +477,7 @@ _08118C04:
 _08118C28: .4byte 0x02022ADA
 _08118C2C: .4byte 0x020240A0
 _08118C30: .4byte 0x0000FFFE
-_08118C34:
+.LBattleIntroSlide1_Case3:
 	lsls r0, r4, #2
 	adds r1, r0, r4
 	lsls r1, r1, #3
@@ -631,7 +631,7 @@ _08118D64: .4byte 0x020388C8
 _08118D68: .4byte 0x03005B60
 _08118D6C: .4byte 0x0600E000
 _08118D70: .4byte 0x05000200
-_08118D74:
+.LBattleIntroSlide1_Case4:
 	adds r0, r4, #0
 	bl BattleIntroSlideEnd
 _08118D7A:
@@ -754,12 +754,12 @@ _08118E44:
 _08118E50: .4byte 0x03005B60
 _08118E54: .4byte 0x08118E58
 _08118E58: @ jump table
-	.4byte _08118E6C @ case 0
-	.4byte _08118E9C @ case 1
-	.4byte _08118EC8 @ case 2
-	.4byte _08118F18 @ case 3
-	.4byte _08119064 @ case 4
-_08118E6C:
+	.4byte .LBattleIntroSlide2_Case0 @ case 0
+	.4byte .LBattleIntroSlide2_Case1 @ case 1
+	.4byte .LBattleIntroSlide2_Case2 @ case 2
+	.4byte .LBattleIntroSlide2_Case3 @ case 3
+	.4byte .LBattleIntroSlide2_Case4 @ case 4
+.LBattleIntroSlide2_Case0:
 	ldr r1, _08118E88
 	adds r0, r6, r5
 	lsls r0, r0, #3
@@ -785,7 +785,7 @@ _08118E94:
 	adds r0, #1
 	strh r0, [r2, #8]
 	b _0811906A
-_08118E9C:
+.LBattleIntroSlide2_Case1:
 	ldr r0, _08118EC4
 	adds r1, r6, r5
 	lsls r1, r1, #3
@@ -807,7 +807,7 @@ _08118EB2:
 	b _0811906A
 	.align 2, 0
 _08118EC4: .4byte 0x03005B60
-_08118EC8:
+.LBattleIntroSlide2_Case2:
 	ldr r1, _08118F08
 	ldrh r0, [r1]
 	subs r0, #0xff
@@ -845,7 +845,7 @@ _08118F08: .4byte 0x02022ADA
 _08118F0C: .4byte 0x03005B60
 _08118F10: .4byte 0x020240A0
 _08118F14: .4byte 0x0000FFFE
-_08118F18:
+.LBattleIntroSlide2_Case3:
 	ldr r0, _08118F50
 	adds r1, r6, r5
 	lsls r1, r1, #3
@@ -1002,7 +1002,7 @@ _08119054: .4byte 0x020397C8
 _08119058: .4byte 0x020388C8
 _0811905C: .4byte 0x0600E000
 _08119060: .4byte 0x05000200
-_08119064:
+.LBattleIntroSlide2_Case4:
 	adds r0, r5, #0
 	bl BattleIntroSlideEnd
 _0811906A:
@@ -1062,12 +1062,12 @@ _081190C8: .4byte 0x02022ACC
 _081190CC: .4byte 0x03005B60
 _081190D0: .4byte 0x081190D4
 _081190D4: @ jump table
-	.4byte _081190E8 @ case 0
-	.4byte _08119140 @ case 1
-	.4byte _0811916C @ case 2
-	.4byte _081191BC @ case 3
-	.4byte _081192E0 @ case 4
-_081190E8:
+	.4byte .LBattleIntroSlide3_Case0 @ case 0
+	.4byte .LBattleIntroSlide3_Case1 @ case 1
+	.4byte .LBattleIntroSlide3_Case2 @ case 2
+	.4byte .LBattleIntroSlide3_Case3 @ case 3
+	.4byte .LBattleIntroSlide3_Case4 @ case 4
+.LBattleIntroSlide3_Case0:
 	ldr r1, _08119120
 	movs r0, #0x50
 	bl SetGpuReg
@@ -1106,7 +1106,7 @@ _08119136:
 	adds r0, #1
 	strh r0, [r2, #8]
 	b _081192E6
-_08119140:
+.LBattleIntroSlide3_Case1:
 	ldr r0, _08119168
 	lsls r1, r5, #2
 	adds r1, r1, r5
@@ -1129,7 +1129,7 @@ _08119158:
 	b _081192E6
 	.align 2, 0
 _08119168: .4byte 0x03005B60
-_0811916C:
+.LBattleIntroSlide3_Case2:
 	ldr r1, _081191AC
 	ldrh r0, [r1]
 	subs r0, #0xff
@@ -1168,7 +1168,7 @@ _081191AC: .4byte 0x02022ADA
 _081191B0: .4byte 0x03005B60
 _081191B4: .4byte 0x020240A0
 _081191B8: .4byte 0x0000FFFE
-_081191BC:
+.LBattleIntroSlide3_Case3:
 	lsls r0, r5, #2
 	adds r1, r0, r5
 	lsls r1, r1, #3
@@ -1310,7 +1310,7 @@ _081192D0: .4byte 0x020388C8
 _081192D4: .4byte 0x03005B60
 _081192D8: .4byte 0x0600E000
 _081192DC: .4byte 0x05000200
-_081192E0:
+.LBattleIntroSlide3_Case4:
 	adds r0, r5, #0
 	bl BattleIntroSlideEnd
 _081192E6:
@@ -1422,12 +1422,12 @@ _081193B0: .4byte 0x0600F000
 _081193B4: .4byte 0x03005B60
 _081193B8: .4byte 0x081193BC
 _081193BC: @ jump table
-	.4byte _081193D0 @ case 0
-	.4byte _081193E2 @ case 1
-	.4byte _08119488 @ case 2
-	.4byte _081194CC @ case 3
-	.4byte _081195A4 @ case 4
-_081193D0:
+	.4byte .LBattleIntroSlideLink_Case0 @ case 0
+	.4byte .LBattleIntroSlideLink_Case1 @ case 1
+	.4byte .LBattleIntroSlideLink_Case2 @ case 2
+	.4byte .LBattleIntroSlideLink_Case3 @ case 3
+	.4byte .LBattleIntroSlideLink_Case4 @ case 4
+.LBattleIntroSlideLink_Case0:
 	adds r0, r5, r6
 	lsls r0, r0, #3
 	add r0, sb
@@ -1437,7 +1437,7 @@ _081193D0:
 	adds r1, #1
 	strh r1, [r0, #8]
 	b _081195AA
-_081193E2:
+.LBattleIntroSlideLink_Case1:
 	adds r0, r5, r6
 	lsls r0, r0, #3
 	mov r2, sb
@@ -1516,7 +1516,7 @@ _08119478: .4byte 0x020205AC
 _0811947C: .4byte 0x02024140
 _08119480: .4byte 0x08038829
 _08119484: .4byte 0x00003F06
-_08119488:
+.LBattleIntroSlideLink_Case2:
 	ldr r1, _081194C0
 	ldrh r0, [r1]
 	subs r0, #0xff
@@ -1550,7 +1550,7 @@ _081194A0:
 _081194C0: .4byte 0x02022ADA
 _081194C4: .4byte 0x020240A0
 _081194C8: .4byte 0x0000FFFE
-_081194CC:
+.LBattleIntroSlideLink_Case3:
 	ldr r2, _08119590
 	ldrh r1, [r2]
 	movs r0, #0xff
@@ -1655,7 +1655,7 @@ _08119594: .4byte 0xFFFFFC04
 _08119598: .4byte 0x020397C8
 _0811959C: .4byte 0x020388C8
 _081195A0: .4byte 0x03005B60
-_081195A4:
+.LBattleIntroSlideLink_Case4:
 	adds r0, r6, #0
 	bl BattleIntroSlideEnd
 _081195AA:
@@ -1695,13 +1695,13 @@ _081195D6:
 _081195E0: .4byte 0x03005B60
 _081195E4: .4byte 0x081195E8
 _081195E8: @ jump table
-	.4byte _08119600 @ case 0
-	.4byte _0811960E @ case 1
-	.4byte _0811969C @ case 2
-	.4byte _081196F8 @ case 3
-	.4byte _08119750 @ case 4
-	.4byte _081197FC @ case 5
-_08119600:
+	.4byte .LBattleIntroSlidePartner_Case0 @ case 0
+	.4byte .LBattleIntroSlidePartner_Case1 @ case 1
+	.4byte .LBattleIntroSlidePartner_Case2 @ case 2
+	.4byte .LBattleIntroSlidePartner_Case3 @ case 3
+	.4byte .LBattleIntroSlidePartner_Case4 @ case 4
+	.4byte .LBattleIntroSlidePartner_Case5 @ case 5
+.LBattleIntroSlidePartner_Case0:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -1709,7 +1709,7 @@ _08119600:
 	movs r1, #1
 	strh r1, [r0, #0xc]
 	b _081197D4
-_0811960E:
+.LBattleIntroSlidePartner_Case1:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -1769,7 +1769,7 @@ _0811968C: .4byte 0x02022ACA
 _08119690: .4byte 0x0000FFD0
 _08119694: .4byte 0x02022ACC
 _08119698: .4byte 0x02022AD0
-_0811969C:
+.LBattleIntroSlidePartner_Case2:
 	ldr r2, _081196EC
 	ldrh r3, [r2]
 	movs r1, #0x80
@@ -1816,7 +1816,7 @@ _081196CE:
 _081196EC: .4byte 0x02022ADA
 _081196F0: .4byte 0x020240A0
 _081196F4: .4byte 0x0000FFFE
-_081196F8:
+.LBattleIntroSlidePartner_Case3:
 	ldr r3, _08119744
 	ldrh r2, [r3]
 	movs r0, #0xff
@@ -1860,7 +1860,7 @@ _08119728:
 _08119744: .4byte 0x02022ADA
 _08119748: .4byte 0x02022ACC
 _0811974C: .4byte 0x02022AD0
-_08119750:
+.LBattleIntroSlidePartner_Case4:
 	ldr r1, _081197DC
 	ldrh r0, [r1]
 	adds r3, r0, #2
@@ -1935,7 +1935,7 @@ _081197EC: .4byte 0x05000800
 _081197F0: .4byte 0x0000BFFF
 _081197F4: .4byte 0x020397C8
 _081197F8: .4byte 0x03005B60
-_081197FC:
+.LBattleIntroSlidePartner_Case5:
 	adds r0, r4, #0
 	bl BattleIntroSlideEnd
 _08119802:

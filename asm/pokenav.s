@@ -163,21 +163,21 @@ _081C694C:
 _081C6964: .4byte 0x03005B68
 _081C6968: .4byte 0x081C696C
 _081C696C: @ jump table
-	.4byte _081C6986 @ case 0
-	.4byte _081C6980 @ case 1
+	.4byte .LTask_RunLoopedTask_Case0 @ case 0
+	.4byte .LTask_RunLoopedTask_Case1 @ case 1
 	.4byte _081C699E @ case 2
-	.4byte _081C699A @ case 3
-	.4byte _081C698E @ case 4
-_081C6980:
+	.4byte .LTask_RunLoopedTask_Case3 @ case 3
+	.4byte .LTask_RunLoopedTask_Case4 @ case 4
+.LTask_RunLoopedTask_Case1:
 	ldrh r0, [r4]
 	adds r0, #1
 	b _081C6998
-_081C6986:
+.LTask_RunLoopedTask_Case0:
 	ldrh r0, [r4]
 	adds r0, #1
 	strh r0, [r4]
 	b _081C699E
-_081C698E:
+.LTask_RunLoopedTask_Case4:
 	adds r0, r5, #0
 	bl DestroyTask
 	b _081C699E
@@ -185,7 +185,7 @@ _081C6996:
 	subs r0, #5
 _081C6998:
 	strh r0, [r4]
-_081C699A:
+.LTask_RunLoopedTask_Case3:
 	cmp r7, #0
 	beq _081C694C
 _081C699E:
@@ -225,16 +225,16 @@ Task_RunLoopedTask_LinkMode: @ 0x081C69A4
 _081C69DC: .4byte 0x03005B68
 _081C69E0: .4byte 0x081C69E4
 _081C69E4: @ jump table
-	.4byte _081C69F8 @ case 0
-	.4byte _081C69F8 @ case 1
+	.4byte .LTask_RunLoopedTask_LinkMode_Case0_1 @ case 0
+	.4byte .LTask_RunLoopedTask_LinkMode_Case0_1 @ case 1
 	.4byte _081C6A0A @ case 2
 	.4byte _081C6A0A @ case 3
-	.4byte _081C69FE @ case 4
-_081C69F8:
+	.4byte .LTask_RunLoopedTask_LinkMode_Case4 @ case 4
+.LTask_RunLoopedTask_LinkMode_Case0_1:
 	ldrh r0, [r4]
 	adds r0, #1
 	b _081C6A08
-_081C69FE:
+.LTask_RunLoopedTask_LinkMode_Case4:
 	adds r0, r5, #0
 	bl DestroyTask
 	b _081C6A0A
@@ -509,18 +509,18 @@ _081C6C06:
 _081C6C10: .4byte 0x03005B68
 _081C6C14: .4byte 0x081C6C18
 _081C6C18: @ jump table
-	.4byte _081C6C30 @ case 0
-	.4byte _081C6C3A @ case 1
-	.4byte _081C6C50 @ case 2
-	.4byte _081C6C5C @ case 3
-	.4byte _081C6CDE @ case 4
-	.4byte _081C6CEC @ case 5
-_081C6C30:
+	.4byte .LTask_Pokenav_Case0 @ case 0
+	.4byte .LTask_Pokenav_Case1 @ case 1
+	.4byte .LTask_Pokenav_Case2 @ case 2
+	.4byte .LTask_Pokenav_Case3 @ case 3
+	.4byte .LTask_Pokenav_Case4 @ case 4
+	.4byte .LTask_Pokenav_Case5 @ case 5
+.LTask_Pokenav_Case0:
 	bl InitPokenavMainMenu
 	movs r0, #1
 	strh r0, [r7]
 	b _081C6D22
-_081C6C3A:
+.LTask_Pokenav_Case1:
 	bl PokenavMainMenuLoopedTaskIsActive
 	cmp r0, #0
 	bne _081C6D22
@@ -529,13 +529,13 @@ _081C6C3A:
 	b _081C6CA8
 	.align 2, 0
 _081C6C4C: .4byte 0x000186A0
-_081C6C50:
+.LTask_Pokenav_Case2:
 	bl IsActiveMenuLoopTaskActive
 	cmp r0, #0
 	bne _081C6D22
 	movs r0, #3
 	strh r0, [r7]
-_081C6C5C:
+.LTask_Pokenav_Case3:
 	bl sub_081C6DA0
 	adds r6, r0, #0
 	movs r0, #1
@@ -594,14 +594,14 @@ _081C6CC6:
 	movs r0, #2
 	strh r0, [r7]
 	b _081C6D22
-_081C6CDE:
+.LTask_Pokenav_Case4:
 	bl IsActiveMenuLoopTaskActive_
 	cmp r0, #0
 	bne _081C6D22
 	movs r0, #3
 	strh r0, [r7]
 	b _081C6D22
-_081C6CEC:
+.LTask_Pokenav_Case5:
 	bl WaitForPokenavShutdownFade
 	cmp r0, #0
 	bne _081C6D22

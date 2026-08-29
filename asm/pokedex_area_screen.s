@@ -38,12 +38,12 @@ DrawAreaGlow: @ 0x0813CA44
 _0813CA64: .4byte 0x0203A848
 _0813CA68: .4byte 0x0813CA6C
 _0813CA6C: @ jump table
-	.4byte _0813CA80 @ case 0
-	.4byte _0813CA90 @ case 1
-	.4byte _0813CA96 @ case 2
-	.4byte _0813CAC8 @ case 3
-	.4byte _0813CAEC @ case 4
-_0813CA80:
+	.4byte .LDrawAreaGlow_Case0 @ case 0
+	.4byte .LDrawAreaGlow_Case1 @ case 1
+	.4byte .LDrawAreaGlow_Case2 @ case 2
+	.4byte .LDrawAreaGlow_Case3 @ case 3
+	.4byte .LDrawAreaGlow_Case4 @ case 4
+.LDrawAreaGlow_Case0:
 	ldr r0, _0813CA8C
 	ldr r0, [r0]
 	ldrh r0, [r0, #0xe]
@@ -51,10 +51,10 @@ _0813CA80:
 	b _0813CB00
 	.align 2, 0
 _0813CA8C: .4byte 0x0203A848
-_0813CA90:
+.LDrawAreaGlow_Case1:
 	bl BuildAreaGlowTilemap
 	b _0813CB00
-_0813CA96:
+.LDrawAreaGlow_Case2:
 	ldr r1, _0813CAC0
 	movs r0, #0
 	str r0, [sp]
@@ -76,7 +76,7 @@ _0813CA96:
 	.align 2, 0
 _0813CAC0: .4byte sAreaGlow_Gfx
 _0813CAC4: .4byte 0x0203A848
-_0813CAC8:
+.LDrawAreaGlow_Case3:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -90,7 +90,7 @@ _0813CAC8:
 _0813CAE0: .4byte sAreaGlow_Pal
 _0813CAE4: .4byte 0x020374F4
 _0813CAE8: .4byte 0x04000008
-_0813CAEC:
+.LDrawAreaGlow_Case4:
 	ldr r1, _0813CAF8
 	movs r0, #2
 	movs r2, #0
@@ -1007,18 +1007,18 @@ _0813D1A0: .4byte 0x0000FFAF
 _0813D1A4: .4byte 0x0000FF5F
 _0813D1A8: .4byte 0x0813D1AC
 _0813D1AC: @ jump table
-	.4byte _0813D1D8 @ case 0
-	.4byte _0813D208 @ case 1
-	.4byte _0813D1F0 @ case 2
+	.4byte .LBuildAreaGlowTilemap_Case0 @ case 0
+	.4byte .LBuildAreaGlowTilemap_Case1 @ case 1
+	.4byte .LBuildAreaGlowTilemap_Case2 @ case 2
 	.4byte _0813D2A8 @ case 3
-	.4byte _0813D254 @ case 4
-	.4byte _0813D284 @ case 5
-	.4byte _0813D284 @ case 6
+	.4byte .LBuildAreaGlowTilemap_Case4 @ case 4
+	.4byte .LBuildAreaGlowTilemap_Case5_6 @ case 5
+	.4byte .LBuildAreaGlowTilemap_Case5_6 @ case 6
 	.4byte _0813D2A8 @ case 7
-	.4byte _0813D224 @ case 8
-	.4byte _0813D296 @ case 9
-	.4byte _0813D296 @ case 10
-_0813D1D8:
+	.4byte .LBuildAreaGlowTilemap_Case8 @ case 8
+	.4byte .LBuildAreaGlowTilemap_Case9_10 @ case 9
+	.4byte .LBuildAreaGlowTilemap_Case9_10 @ case 10
+.LBuildAreaGlowTilemap_Case0:
 	cmp r2, #0
 	beq _0813D2A8
 	mov r1, sb
@@ -1031,7 +1031,7 @@ _0813D1D8:
 	adds r1, #0x10
 	lsrs r2, r2, #4
 	b _0813D21E
-_0813D1F0:
+.LBuildAreaGlowTilemap_Case2:
 	cmp r2, #0
 	beq _0813D2A8
 	mov r1, sb
@@ -1044,7 +1044,7 @@ _0813D1F0:
 	adds r1, #0x1e
 	lsrs r2, r2, #4
 	b _0813D21E
-_0813D208:
+.LBuildAreaGlowTilemap_Case1:
 	cmp r2, #0
 	beq _0813D2A8
 	mov r1, sb
@@ -1060,7 +1060,7 @@ _0813D21E:
 	adds r1, r1, r2
 	strh r1, [r0]
 	b _0813D2A8
-_0813D224:
+.LBuildAreaGlowTilemap_Case8:
 	cmp r2, #0
 	beq _0813D2A8
 	movs r0, #0x80
@@ -1086,7 +1086,7 @@ _0813D240:
 	adds r0, #0x20
 	adds r0, r0, r3
 	b _0813D2A6
-_0813D254:
+.LBuildAreaGlowTilemap_Case4:
 	cmp r2, #0
 	beq _0813D2A8
 	movs r0, #0x40
@@ -1112,7 +1112,7 @@ _0813D270:
 	adds r0, #0x21
 	adds r0, r0, r3
 	b _0813D2A6
-_0813D284:
+.LBuildAreaGlowTilemap_Case5_6:
 	mov r2, sb
 	ldr r1, [r2]
 	movs r0, #0x8b
@@ -1122,7 +1122,7 @@ _0813D284:
 	ldrh r0, [r1]
 	adds r0, #0x27
 	b _0813D2A6
-_0813D296:
+.LBuildAreaGlowTilemap_Case9_10:
 	mov r2, sb
 	ldr r1, [r2]
 	movs r0, #0x8b
@@ -1485,19 +1485,19 @@ _0813D54E:
 _0813D558: .4byte 0x03005B60
 _0813D55C: .4byte 0x0813D560
 _0813D560: @ jump table
-	.4byte _0813D590 @ case 0
-	.4byte _0813D5AC @ case 1
-	.4byte _0813D5D8 @ case 2
-	.4byte _0813D5EA @ case 3
-	.4byte _0813D5F0 @ case 4
-	.4byte _0813D5FC @ case 5
-	.4byte _0813D624 @ case 6
-	.4byte _0813D62A @ case 7
-	.4byte _0813D630 @ case 8
-	.4byte _0813D636 @ case 9
-	.4byte _0813D648 @ case 10
-	.4byte _0813D670 @ case 11
-_0813D590:
+	.4byte .LTask_PokedexAreaScreen_0_Case0 @ case 0
+	.4byte .LTask_PokedexAreaScreen_0_Case1 @ case 1
+	.4byte .LTask_PokedexAreaScreen_0_Case2 @ case 2
+	.4byte .LTask_PokedexAreaScreen_0_Case3 @ case 3
+	.4byte .LTask_PokedexAreaScreen_0_Case4 @ case 4
+	.4byte .LTask_PokedexAreaScreen_0_Case5 @ case 5
+	.4byte .LTask_PokedexAreaScreen_0_Case6 @ case 6
+	.4byte .LTask_PokedexAreaScreen_0_Case7 @ case 7
+	.4byte .LTask_PokedexAreaScreen_0_Case8 @ case 8
+	.4byte .LTask_PokedexAreaScreen_0_Case9 @ case 9
+	.4byte .LTask_PokedexAreaScreen_0_Case10 @ case 10
+	.4byte .LTask_PokedexAreaScreen_0_Case11 @ case 11
+.LTask_PokedexAreaScreen_0_Case0:
 	bl ResetSpriteData
 	bl FreeAllSpritePalettes
 	movs r0, #3
@@ -1507,7 +1507,7 @@ _0813D590:
 	movs r0, #0
 	bl HideBg
 	b _0813D688
-_0813D5AC:
+.LTask_PokedexAreaScreen_0_Case1:
 	movs r0, #3
 	movs r1, #1
 	movs r2, #3
@@ -1526,7 +1526,7 @@ _0813D5AC:
 	.align 2, 0
 _0813D5D0: .4byte sPokedexAreaMapTemplate
 _0813D5D4: .4byte 0x0203A848
-_0813D5D8:
+.LTask_PokedexAreaScreen_0_Case2:
 	bl TryShowPokedexAreaMap
 	cmp r0, #1
 	beq _0813D698
@@ -1534,16 +1534,16 @@ _0813D5D8:
 	rsbs r0, r0, #0
 	bl PokedexAreaMapChangeBgY
 	b _0813D688
-_0813D5EA:
+.LTask_PokedexAreaScreen_0_Case3:
 	bl ResetDrawAreaGlowState
 	b _0813D688
-_0813D5F0:
+.LTask_PokedexAreaScreen_0_Case4:
 	bl DrawAreaGlow
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0813D698
 	b _0813D688
-_0813D5FC:
+.LTask_PokedexAreaScreen_0_Case5:
 	ldr r0, _0813D61C
 	ldr r0, [r0]
 	ldr r2, _0813D620
@@ -1560,16 +1560,16 @@ _0813D5FC:
 	.align 2, 0
 _0813D61C: .4byte 0x0203A848
 _0813D620: .4byte 0x000006EC
-_0813D624:
+.LTask_PokedexAreaScreen_0_Case6:
 	bl CreateAreaMarkerSprites
 	b _0813D688
-_0813D62A:
+.LTask_PokedexAreaScreen_0_Case7:
 	bl LoadAreaUnknownGraphics
 	b _0813D688
-_0813D630:
+.LTask_PokedexAreaScreen_0_Case8:
 	bl CreateAreaUnknownSprites
 	b _0813D688
-_0813D636:
+.LTask_PokedexAreaScreen_0_Case9:
 	movs r0, #0x15
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -1578,7 +1578,7 @@ _0813D636:
 	movs r3, #0
 	bl BeginNormalPaletteFade
 	b _0813D688
-_0813D648:
+.LTask_PokedexAreaScreen_0_Case10:
 	ldr r1, _0813D66C
 	movs r0, #0x50
 	bl SetGpuReg
@@ -1594,7 +1594,7 @@ _0813D648:
 	b _0813D688
 	.align 2, 0
 _0813D66C: .4byte 0x00003F41
-_0813D670:
+.LTask_PokedexAreaScreen_0_Case11:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3

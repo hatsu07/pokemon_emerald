@@ -1454,12 +1454,12 @@ _08153174: .4byte 0x0203CC28
 _08153178: .4byte 0x0815317C
 _0815317C: @ jump table
 	.4byte _081531FC @ case 0
-	.4byte _08153214 @ case 1
-	.4byte _08153214 @ case 2
-	.4byte _081531AA @ case 3
-	.4byte _08153234 @ case 4
-	.4byte _08153194 @ case 5
-_08153194:
+	.4byte .LHandleSavingData_Case1_2 @ case 1
+	.4byte .LHandleSavingData_Case1_2 @ case 2
+	.4byte .LHandleSavingData_Case3 @ case 3
+	.4byte .LHandleSavingData_Case4 @ case 4
+	.4byte .LHandleSavingData_Case5 @ case 5
+.LHandleSavingData_Case5:
 	movs r4, #0x1c
 	ldr r5, _081531E8
 _08153198:
@@ -1471,7 +1471,7 @@ _08153198:
 	lsrs r4, r0, #0x18
 	cmp r4, #0x1f
 	bls _08153198
-_081531AA:
+.LHandleSavingData_Case3:
 	movs r0, #0xa
 	bl GetGameStat
 	ldr r1, _081531EC
@@ -1512,7 +1512,7 @@ _081531FC:
 	.align 2, 0
 _0815320C: .4byte 0x0000FFFF
 _08153210: .4byte 0x03005F60
-_08153214:
+.LHandleSavingData_Case1_2:
 	bl SaveSerializedGame
 	movs r4, #0
 _0815321A:
@@ -1527,7 +1527,7 @@ _0815321A:
 	b _08153256
 	.align 2, 0
 _08153230: .4byte 0x03005F60
-_08153234:
+.LHandleSavingData_Case4:
 	movs r4, #0x1c
 	ldr r5, _08153264
 _08153238:

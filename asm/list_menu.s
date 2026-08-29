@@ -1678,81 +1678,81 @@ ListMenuGetUnkIndicatorsStructFields: @ 0x081AED64
 _081AED88: .4byte 0x03005B68
 _081AED8C: .4byte 0x081AED90
 _081AED90: @ jump table
-	.4byte _081AEDD4 @ case 0
-	.4byte _081AEDD4 @ case 1
-	.4byte _081AEDD8 @ case 2
-	.4byte _081AEDDC @ case 3
-	.4byte _081AEDE0 @ case 4
-	.4byte _081AEDE4 @ case 5
-	.4byte _081AEDE8 @ case 6
-	.4byte _081AEDEC @ case 7
-	.4byte _081AEDF0 @ case 8
-	.4byte _081AEDF4 @ case 9
-	.4byte _081AEDFA @ case 10
-	.4byte _081AEE02 @ case 11
-	.4byte _081AEE08 @ case 12
-	.4byte _081AEE10 @ case 13
-	.4byte _081AEE18 @ case 14
-	.4byte _081AEE1E @ case 15
-	.4byte _081AEE26 @ case 16
-_081AEDD4:
+	.4byte .LListMenuGetUnkIndicatorsStructFields_Case0_1 @ case 0
+	.4byte .LListMenuGetUnkIndicatorsStructFields_Case0_1 @ case 1
+	.4byte .LListMenuGetUnkIndicatorsStructFields_Case2 @ case 2
+	.4byte .LListMenuGetUnkIndicatorsStructFields_Case3 @ case 3
+	.4byte .LListMenuGetUnkIndicatorsStructFields_Case4 @ case 4
+	.4byte .LListMenuGetUnkIndicatorsStructFields_Case5 @ case 5
+	.4byte .LListMenuGetUnkIndicatorsStructFields_Case6 @ case 6
+	.4byte .LListMenuGetUnkIndicatorsStructFields_Case7 @ case 7
+	.4byte .LListMenuGetUnkIndicatorsStructFields_Case8 @ case 8
+	.4byte .LListMenuGetUnkIndicatorsStructFields_Case9 @ case 9
+	.4byte .LListMenuGetUnkIndicatorsStructFields_Case10 @ case 10
+	.4byte .LListMenuGetUnkIndicatorsStructFields_Case11 @ case 11
+	.4byte .LListMenuGetUnkIndicatorsStructFields_Case12 @ case 12
+	.4byte .LListMenuGetUnkIndicatorsStructFields_Case13 @ case 13
+	.4byte .LListMenuGetUnkIndicatorsStructFields_Case14 @ case 14
+	.4byte .LListMenuGetUnkIndicatorsStructFields_Case15 @ case 15
+	.4byte .LListMenuGetUnkIndicatorsStructFields_Case16 @ case 16
+.LListMenuGetUnkIndicatorsStructFields_Case0_1:
 	ldr r0, [r2, #4]
 	b _081AEE30
-_081AEDD8:
+.LListMenuGetUnkIndicatorsStructFields_Case2:
 	ldrh r0, [r2, #0xc]
 	b _081AEE30
-_081AEDDC:
+.LListMenuGetUnkIndicatorsStructFields_Case3:
 	ldrh r0, [r2, #0xe]
 	b _081AEE30
-_081AEDE0:
+.LListMenuGetUnkIndicatorsStructFields_Case4:
 	ldrb r0, [r2, #0x10]
 	b _081AEE30
-_081AEDE4:
+.LListMenuGetUnkIndicatorsStructFields_Case5:
 	ldrb r0, [r2, #0x11]
 	b _081AEE30
-_081AEDE8:
+.LListMenuGetUnkIndicatorsStructFields_Case6:
 	ldrb r0, [r2, #0x12]
 	b _081AEE30
-_081AEDEC:
+.LListMenuGetUnkIndicatorsStructFields_Case7:
 	ldrb r0, [r2, #0x13]
 	b _081AEE30
-_081AEDF0:
+.LListMenuGetUnkIndicatorsStructFields_Case8:
 	ldrb r0, [r2, #0x14]
 	b _081AEDFC
-_081AEDF4:
+.LListMenuGetUnkIndicatorsStructFields_Case9:
 	ldrb r0, [r2, #0x14]
 	lsrs r0, r0, #4
 	b _081AEE30
-_081AEDFA:
+.LListMenuGetUnkIndicatorsStructFields_Case10:
 	ldrb r0, [r2, #0x15]
 _081AEDFC:
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
 	b _081AEE30
-_081AEE02:
+.LListMenuGetUnkIndicatorsStructFields_Case11:
 	ldrb r0, [r2, #0x15]
 	lsrs r0, r0, #4
 	b _081AEE30
-_081AEE08:
+.LListMenuGetUnkIndicatorsStructFields_Case12:
 	ldrb r0, [r2, #0x16]
 	lsls r0, r0, #0x1d
 	lsrs r0, r0, #0x1d
 	b _081AEE30
-_081AEE10:
+.LListMenuGetUnkIndicatorsStructFields_Case13:
 	ldrb r0, [r2, #0x16]
 	lsls r0, r0, #0x1a
 	lsrs r0, r0, #0x1d
 	b _081AEE30
-_081AEE18:
+.LListMenuGetUnkIndicatorsStructFields_Case14:
 	ldrb r0, [r2, #0x16]
 	lsrs r0, r0, #6
 	b _081AEE30
-_081AEE1E:
+.LListMenuGetUnkIndicatorsStructFields_Case15:
 	ldrb r0, [r2, #0x17]
 	lsls r0, r0, #0x1a
 	lsrs r0, r0, #0x1a
 	b _081AEE30
-_081AEE26:
+.LListMenuGetUnkIndicatorsStructFields_Case16:
 	ldrb r0, [r2, #0x17]
 	lsrs r0, r0, #6
 	b _081AEE30
@@ -1787,52 +1787,52 @@ ListMenuSetUnkIndicatorsStructField: @ 0x081AEE34
 _081AEE58: .4byte 0x03005B68
 _081AEE5C: .4byte 0x081AEE60
 _081AEE60: @ jump table
-	.4byte _081AEEA4 @ case 0
-	.4byte _081AEEA4 @ case 1
-	.4byte _081AEEA8 @ case 2
-	.4byte _081AEEAC @ case 3
-	.4byte _081AEEB0 @ case 4
-	.4byte _081AEEB4 @ case 5
-	.4byte _081AEEB8 @ case 6
-	.4byte _081AEEBC @ case 7
-	.4byte _081AEEC0 @ case 8
-	.4byte _081AEECC @ case 9
-	.4byte _081AEEDA @ case 10
-	.4byte _081AEEE6 @ case 11
-	.4byte _081AEEF4 @ case 12
-	.4byte _081AEF00 @ case 13
-	.4byte _081AEF0E @ case 14
-	.4byte _081AEF1C @ case 15
-	.4byte _081AEF28 @ case 16
-_081AEEA4:
+	.4byte .LListMenuSetUnkIndicatorsStructField_Case0_1 @ case 0
+	.4byte .LListMenuSetUnkIndicatorsStructField_Case0_1 @ case 1
+	.4byte .LListMenuSetUnkIndicatorsStructField_Case2 @ case 2
+	.4byte .LListMenuSetUnkIndicatorsStructField_Case3 @ case 3
+	.4byte .LListMenuSetUnkIndicatorsStructField_Case4 @ case 4
+	.4byte .LListMenuSetUnkIndicatorsStructField_Case5 @ case 5
+	.4byte .LListMenuSetUnkIndicatorsStructField_Case6 @ case 6
+	.4byte .LListMenuSetUnkIndicatorsStructField_Case7 @ case 7
+	.4byte .LListMenuSetUnkIndicatorsStructField_Case8 @ case 8
+	.4byte .LListMenuSetUnkIndicatorsStructField_Case9 @ case 9
+	.4byte .LListMenuSetUnkIndicatorsStructField_Case10 @ case 10
+	.4byte .LListMenuSetUnkIndicatorsStructField_Case11 @ case 11
+	.4byte .LListMenuSetUnkIndicatorsStructField_Case12 @ case 12
+	.4byte .LListMenuSetUnkIndicatorsStructField_Case13 @ case 13
+	.4byte .LListMenuSetUnkIndicatorsStructField_Case14 @ case 14
+	.4byte .LListMenuSetUnkIndicatorsStructField_Case15 @ case 15
+	.4byte .LListMenuSetUnkIndicatorsStructField_Case16 @ case 16
+.LListMenuSetUnkIndicatorsStructField_Case0_1:
 	str r2, [r3, #4]
 	b _081AEF34
-_081AEEA8:
+.LListMenuSetUnkIndicatorsStructField_Case2:
 	strh r2, [r3, #0xc]
 	b _081AEF34
-_081AEEAC:
+.LListMenuSetUnkIndicatorsStructField_Case3:
 	strh r2, [r3, #0xe]
 	b _081AEF34
-_081AEEB0:
+.LListMenuSetUnkIndicatorsStructField_Case4:
 	strb r2, [r3, #0x10]
 	b _081AEF34
-_081AEEB4:
+.LListMenuSetUnkIndicatorsStructField_Case5:
 	strb r2, [r3, #0x11]
 	b _081AEF34
-_081AEEB8:
+.LListMenuSetUnkIndicatorsStructField_Case6:
 	strb r2, [r3, #0x12]
 	b _081AEF34
-_081AEEBC:
+.LListMenuSetUnkIndicatorsStructField_Case7:
 	strb r2, [r3, #0x13]
 	b _081AEF34
-_081AEEC0:
+.LListMenuSetUnkIndicatorsStructField_Case8:
 	movs r0, #0xf
 	ands r2, r0
 	ldrb r1, [r3, #0x14]
 	movs r0, #0x10
 	rsbs r0, r0, #0
 	b _081AEED2
-_081AEECC:
+.LListMenuSetUnkIndicatorsStructField_Case9:
 	lsls r2, r2, #4
 	ldrb r1, [r3, #0x14]
 	movs r0, #0xf
@@ -1841,14 +1841,14 @@ _081AEED2:
 	orrs r0, r2
 	strb r0, [r3, #0x14]
 	b _081AEF34
-_081AEEDA:
+.LListMenuSetUnkIndicatorsStructField_Case10:
 	movs r0, #0xf
 	ands r2, r0
 	ldrb r1, [r3, #0x15]
 	movs r0, #0x10
 	rsbs r0, r0, #0
 	b _081AEEEC
-_081AEEE6:
+.LListMenuSetUnkIndicatorsStructField_Case11:
 	lsls r2, r2, #4
 	ldrb r1, [r3, #0x15]
 	movs r0, #0xf
@@ -1857,14 +1857,14 @@ _081AEEEC:
 	orrs r0, r2
 	strb r0, [r3, #0x15]
 	b _081AEF34
-_081AEEF4:
+.LListMenuSetUnkIndicatorsStructField_Case12:
 	movs r0, #7
 	ands r2, r0
 	ldrb r1, [r3, #0x16]
 	movs r0, #8
 	rsbs r0, r0, #0
 	b _081AEF14
-_081AEF00:
+.LListMenuSetUnkIndicatorsStructField_Case13:
 	movs r0, #7
 	ands r2, r0
 	lsls r2, r2, #3
@@ -1872,7 +1872,7 @@ _081AEF00:
 	movs r0, #0x39
 	rsbs r0, r0, #0
 	b _081AEF14
-_081AEF0E:
+.LListMenuSetUnkIndicatorsStructField_Case14:
 	lsls r2, r2, #6
 	ldrb r1, [r3, #0x16]
 	movs r0, #0x3f
@@ -1881,14 +1881,14 @@ _081AEF14:
 	orrs r0, r2
 	strb r0, [r3, #0x16]
 	b _081AEF34
-_081AEF1C:
+.LListMenuSetUnkIndicatorsStructField_Case15:
 	movs r0, #0x3f
 	ands r2, r0
 	ldrb r1, [r3, #0x17]
 	movs r0, #0x40
 	rsbs r0, r0, #0
 	b _081AEF2E
-_081AEF28:
+.LListMenuSetUnkIndicatorsStructField_Case16:
 	lsls r2, r2, #6
 	ldrb r1, [r3, #0x17]
 	movs r0, #0x3f

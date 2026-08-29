@@ -18,24 +18,24 @@ MatchCallGetFunctionIndex: @ 0x081D0C90
 _081D0CA4: .4byte 0x081D0CA8
 _081D0CA8: @ jump table
 	.4byte _081D0CC0 @ case 0
-	.4byte _081D0CC4 @ case 1
-	.4byte _081D0CC8 @ case 2
-	.4byte _081D0CD0 @ case 3
-	.4byte _081D0CCC @ case 4
-	.4byte _081D0CC4 @ case 5
+	.4byte .LMatchCallGetFunctionIndex_Case1_5 @ case 1
+	.4byte .LMatchCallGetFunctionIndex_Case2 @ case 2
+	.4byte .LMatchCallGetFunctionIndex_Case3 @ case 3
+	.4byte .LMatchCallGetFunctionIndex_Case4 @ case 4
+	.4byte .LMatchCallGetFunctionIndex_Case1_5 @ case 5
 _081D0CC0:
 	movs r0, #0
 	b _081D0CD2
-_081D0CC4:
+.LMatchCallGetFunctionIndex_Case1_5:
 	movs r0, #1
 	b _081D0CD2
-_081D0CC8:
+.LMatchCallGetFunctionIndex_Case2:
 	movs r0, #2
 	b _081D0CD2
-_081D0CCC:
+.LMatchCallGetFunctionIndex_Case4:
 	movs r0, #3
 	b _081D0CD2
-_081D0CD0:
+.LMatchCallGetFunctionIndex_Case3:
 	movs r0, #4
 _081D0CD2:
 	pop {r1}

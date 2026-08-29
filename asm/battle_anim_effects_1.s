@@ -5354,12 +5354,12 @@ _08101996:
 	.align 2, 0
 _081019A0: .4byte 0x081019A4
 _081019A4: @ jump table
-	.4byte _081019B8 @ case 0
-	.4byte _08101A1C @ case 1
-	.4byte _08101A38 @ case 2
-	.4byte _08101AB6 @ case 3
-	.4byte _08101ACA @ case 4
-_081019B8:
+	.4byte .LAnimMilkBottle_Step1_Case0 @ case 0
+	.4byte .LAnimMilkBottle_Step1_Case1 @ case 1
+	.4byte .LAnimMilkBottle_Step1_Case2 @ case 2
+	.4byte .LAnimMilkBottle_Step1_Case3 @ case 3
+	.4byte .LAnimMilkBottle_Step1_Case4 @ case 4
+.LAnimMilkBottle_Step1_Case0:
 	ldrh r0, [r4, #0x32]
 	adds r0, #1
 	strh r0, [r4, #0x32]
@@ -5412,7 +5412,7 @@ _081019F6:
 	bne _08101AE0
 	strh r0, [r4, #0x30]
 	b _08101AC2
-_08101A1C:
+.LAnimMilkBottle_Step1_Case1:
 	ldrh r0, [r4, #0x30]
 	adds r0, #1
 	strh r0, [r4, #0x30]
@@ -5426,7 +5426,7 @@ _08101A1C:
 	movs r1, #1
 	bl StartSpriteAffineAnim
 	b _08101AC2
-_08101A38:
+.LAnimMilkBottle_Step1_Case2:
 	adds r0, r4, #0
 	movs r1, #0x10
 	movs r2, #4
@@ -5491,7 +5491,7 @@ _08101A8E:
 	strh r1, [r4, #0x30]
 	strh r1, [r4, #0x32]
 	b _08101AC2
-_08101AB6:
+.LAnimMilkBottle_Step1_Case3:
 	adds r2, r4, #0
 	adds r2, #0x3e
 	ldrb r0, [r2]
@@ -5503,7 +5503,7 @@ _08101AC2:
 	adds r0, #1
 	strh r0, [r4, #0x2e]
 	b _08101AE0
-_08101ACA:
+.LAnimMilkBottle_Step1_Case4:
 	movs r0, #0x50
 	movs r1, #0
 	bl SetGpuReg
@@ -6952,12 +6952,12 @@ _08102596:
 _081025A0: .4byte 0x03005B60
 _081025A4: .4byte 0x081025A8
 _081025A8: @ jump table
-	.4byte _081025BC @ case 0
-	.4byte _081025EE @ case 1
-	.4byte _08102648 @ case 2
-	.4byte _081026C0 @ case 3
-	.4byte _08102704 @ case 4
-_081025BC:
+	.4byte .LAnimTask_SkullBashPositionSet_Case0 @ case 0
+	.4byte .LAnimTask_SkullBashPositionSet_Case1 @ case 1
+	.4byte .LAnimTask_SkullBashPositionSet_Case2 @ case 2
+	.4byte .LAnimTask_SkullBashPositionSet_Case3 @ case 3
+	.4byte .LAnimTask_SkullBashPositionSet_Case4 @ case 4
+.LAnimTask_SkullBashPositionSet_Case0:
 	movs r2, #0xe
 	ldrsh r1, [r4, r2]
 	cmp r1, #0
@@ -6984,7 +6984,7 @@ _081025E2:
 	movs r1, #0
 	bl PrepareBattlerSpriteForRotScale
 	b _081026F8
-_081025EE:
+.LAnimTask_SkullBashPositionSet_Case1:
 	movs r3, #0xe
 	ldrsh r0, [r4, r3]
 	cmp r0, #0
@@ -7029,7 +7029,7 @@ _0810263A:
 	b _081026F8
 	.align 2, 0
 _08102644: .4byte 0x020205AC
-_08102648:
+.LAnimTask_SkullBashPositionSet_Case2:
 	ldrh r2, [r4, #0xe]
 	movs r3, #0xe
 	ldrsh r0, [r4, r3]
@@ -7094,7 +7094,7 @@ _081026A4:
 	b _081026F8
 	.align 2, 0
 _081026BC: .4byte 0x020205AC
-_081026C0:
+.LAnimTask_SkullBashPositionSet_Case3:
 	ldrh r1, [r4, #0xe]
 	movs r2, #0xe
 	ldrsh r0, [r4, r2]
@@ -7132,7 +7132,7 @@ _081026F8:
 	b _08102736
 	.align 2, 0
 _08102700: .4byte 0x020205AC
-_08102704:
+.LAnimTask_SkullBashPositionSet_Case4:
 	movs r3, #0xe
 	ldrsh r0, [r4, r3]
 	cmp r0, #0

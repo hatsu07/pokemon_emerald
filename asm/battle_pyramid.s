@@ -127,14 +127,14 @@ _081A8CE4: .4byte 0x00000CA9
 _081A8CE8: .4byte 0x02037282
 _081A8CEC: .4byte 0x081A8CF0
 _081A8CF0: @ jump table
-	.4byte _081A8D0C @ case 0
-	.4byte _081A8D1C @ case 1
-	.4byte _081A8D34 @ case 2
-	.4byte _081A8D64 @ case 3
-	.4byte _081A8D78 @ case 4
-	.4byte _081A8D90 @ case 5
-	.4byte _081A8DA8 @ case 6
-_081A8D0C:
+	.4byte .LGetBattlePyramidData_Case0 @ case 0
+	.4byte .LGetBattlePyramidData_Case1 @ case 1
+	.4byte .LGetBattlePyramidData_Case2 @ case 2
+	.4byte .LGetBattlePyramidData_Case3 @ case 3
+	.4byte .LGetBattlePyramidData_Case4 @ case 4
+	.4byte .LGetBattlePyramidData_Case5 @ case 5
+	.4byte .LGetBattlePyramidData_Case6 @ case 6
+.LGetBattlePyramidData_Case0:
 	ldr r0, _081A8D14
 	ldr r1, [r3]
 	ldr r3, _081A8D18
@@ -142,7 +142,7 @@ _081A8D0C:
 	.align 2, 0
 _081A8D14: .4byte 0x02037290
 _081A8D18: .4byte 0x00000E18
-_081A8D1C:
+.LGetBattlePyramidData_Case1:
 	ldr r2, _081A8D2C
 	ldr r0, [r3]
 	lsls r1, r4, #1
@@ -154,7 +154,7 @@ _081A8D1C:
 	.align 2, 0
 _081A8D2C: .4byte 0x02037290
 _081A8D30: .4byte 0x00000E1A
-_081A8D34:
+.LGetBattlePyramidData_Case2:
 	cmp r4, #0
 	beq _081A8D4C
 	ldr r2, _081A8D44
@@ -177,7 +177,7 @@ _081A8D4C:
 	.align 2, 0
 _081A8D5C: .4byte 0x02037290
 _081A8D60: .4byte 0x00000CDC
-_081A8D64:
+.LGetBattlePyramidData_Case3:
 	ldr r0, _081A8D70
 	ldr r1, [r3]
 	ldr r2, _081A8D74
@@ -186,7 +186,7 @@ _081A8D64:
 	.align 2, 0
 _081A8D70: .4byte 0x02037290
 _081A8D74: .4byte 0x00000E1A
-_081A8D78:
+.LGetBattlePyramidData_Case4:
 	ldr r0, _081A8D88
 	ldr r1, [r3]
 	ldr r3, _081A8D8C
@@ -199,7 +199,7 @@ _081A8D80:
 	.align 2, 0
 _081A8D88: .4byte 0x02037290
 _081A8D8C: .4byte 0x00000E1C
-_081A8D90:
+.LGetBattlePyramidData_Case5:
 	ldr r2, _081A8DA0
 	ldr r0, [r3]
 	ldr r1, _081A8DA4
@@ -211,7 +211,7 @@ _081A8D90:
 	.align 2, 0
 _081A8DA0: .4byte 0x02037290
 _081A8DA4: .4byte 0x00000CDC
-_081A8DA8:
+.LGetBattlePyramidData_Case6:
 	ldr r2, _081A8DC0
 	ldr r0, [r3]
 	ldr r3, _081A8DC4
@@ -826,16 +826,16 @@ _081A9268: .4byte 0x02036FF0
 _081A926C: .4byte 0x03005B50
 _081A9270: .4byte 0x081A9274
 _081A9274: @ jump table
-	.4byte _081A9298 @ case 0
-	.4byte _081A92A8 @ case 1
-	.4byte _081A92EA @ case 2
-	.4byte _081A932C @ case 3
-	.4byte _081A9332 @ case 4
-	.4byte _081A9338 @ case 5
-	.4byte _081A933E @ case 6
-	.4byte _081A934A @ case 7
-	.4byte _081A9356 @ case 8
-_081A9298:
+	.4byte .LShowPostBattleHintText_Case0 @ case 0
+	.4byte .LShowPostBattleHintText_Case1 @ case 1
+	.4byte .LShowPostBattleHintText_Case2 @ case 2
+	.4byte .LShowPostBattleHintText_Case3 @ case 3
+	.4byte .LShowPostBattleHintText_Case4 @ case 4
+	.4byte .LShowPostBattleHintText_Case5 @ case 5
+	.4byte .LShowPostBattleHintText_Case6 @ case 6
+	.4byte .LShowPostBattleHintText_Case7 @ case 7
+	.4byte .LShowPostBattleHintText_Case8 @ case 8
+.LShowPostBattleHintText_Case0:
 	mov r0, sp
 	movs r1, #8
 	movs r2, #0
@@ -843,7 +843,7 @@ _081A9298:
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
 	b _081A9366
-_081A92A8:
+.LShowPostBattleHintText_Case1:
 	movs r6, #0
 	ldr r2, _081A92B4
 	mov r4, r8
@@ -879,7 +879,7 @@ _081A92D8:
 	cmp r6, r0
 	blt _081A92B8
 	b _081A9366
-_081A92EA:
+.LShowPostBattleHintText_Case2:
 	bl GetPyramidFloorTemplateId
 	lsls r0, r0, #0x18
 	ldr r1, _081A931C
@@ -910,33 +910,33 @@ _081A931C: .4byte 0x085DEE88
 _081A9320: .4byte 0x03005AF0
 _081A9324: .4byte 0x00000E2A
 _081A9328: .4byte 0x082FACB4
-_081A932C:
+.LShowPostBattleHintText_Case3:
 	mov r0, sp
 	movs r1, #8
 	b _081A934E
-_081A9332:
+.LShowPostBattleHintText_Case4:
 	mov r0, sp
 	movs r1, #8
 	b _081A9342
-_081A9338:
+.LShowPostBattleHintText_Case5:
 	mov r0, sp
 	movs r1, #0x10
 	b _081A934E
-_081A933E:
+.LShowPostBattleHintText_Case6:
 	mov r0, sp
 	movs r1, #0x10
 _081A9342:
 	movs r2, #1
 	bl GetPostBattleDirectionHintTextIndex
 	b _081A9360
-_081A934A:
+.LShowPostBattleHintText_Case7:
 	mov r0, sp
 	movs r1, #0x18
 _081A934E:
 	movs r2, #2
 	bl GetPostBattleDirectionHintTextIndex
 	b _081A9360
-_081A9356:
+.LShowPostBattleHintText_Case8:
 	mov r0, sp
 	movs r1, #0x18
 	movs r2, #1
@@ -2586,17 +2586,17 @@ _081A9FD4:
 _081A9FE4: .4byte 0x085DEE88
 _081A9FE8: .4byte 0x081A9FEC
 _081A9FEC: @ jump table
-	.4byte _081AA000 @ case 0
-	.4byte _081AA00A @ case 1
-	.4byte _081AA01A @ case 2
-	.4byte _081AA028 @ case 3
-	.4byte _081AA044 @ case 4
-_081AA000:
+	.4byte .LLoadBattlePyramidEventObjectTemplates_Case0 @ case 0
+	.4byte .LLoadBattlePyramidEventObjectTemplates_Case1 @ case 1
+	.4byte .LLoadBattlePyramidEventObjectTemplates_Case2 @ case 2
+	.4byte .LLoadBattlePyramidEventObjectTemplates_Case3 @ case 3
+	.4byte .LLoadBattlePyramidEventObjectTemplates_Case4 @ case 4
+.LLoadBattlePyramidEventObjectTemplates_Case0:
 	lsls r0, r5, #0x18
 	lsrs r0, r0, #0x18
 	bl SetPyramidObjectPositionsUniformly
 	b _081AA05C
-_081AA00A:
+.LLoadBattlePyramidEventObjectTemplates_Case1:
 	lsls r0, r5, #0x18
 	lsrs r4, r0, #0x18
 	mov r0, sp
@@ -2604,14 +2604,14 @@ _081AA00A:
 	adds r0, r4, #0
 	bl SetPyramidObjectPositionsInAndNearSquare
 	b _081AA036
-_081AA01A:
+.LLoadBattlePyramidEventObjectTemplates_Case2:
 	lsls r0, r5, #0x18
 	lsrs r4, r0, #0x18
 	ldrb r1, [r6]
 	adds r0, r4, #0
 	bl SetPyramidObjectPositionsInAndNearSquare
 	b _081AA036
-_081AA028:
+.LLoadBattlePyramidEventObjectTemplates_Case3:
 	lsls r0, r5, #0x18
 	lsrs r4, r0, #0x18
 	mov r0, sp
@@ -2625,7 +2625,7 @@ _081AA036:
 	adds r0, r4, #0
 	bl SetPyramidObjectPositionsUniformly
 	b _081AA05C
-_081AA044:
+.LLoadBattlePyramidEventObjectTemplates_Case4:
 	lsls r0, r5, #0x18
 	lsrs r4, r0, #0x18
 	ldrb r1, [r6]

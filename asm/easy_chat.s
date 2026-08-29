@@ -153,13 +153,13 @@ _0811AB68:
 _0811AB74: .4byte 0x03005B68
 _0811AB78: .4byte 0x0811AB7C
 _0811AB7C: @ jump table
-	.4byte _0811AB94 @ case 0
-	.4byte _0811ABC0 @ case 1
-	.4byte _0811AC1C @ case 2
-	.4byte _0811AC24 @ case 3
-	.4byte _0811AC3C @ case 4
-	.4byte _0811AC5C @ case 5
-_0811AB94:
+	.4byte .LTask_EasyChatScreen_Case0 @ case 0
+	.4byte .LTask_EasyChatScreen_Case1 @ case 1
+	.4byte .LTask_EasyChatScreen_Case2 @ case 2
+	.4byte .LTask_EasyChatScreen_Case3 @ case 3
+	.4byte .LTask_EasyChatScreen_Case4 @ case 4
+	.4byte .LTask_EasyChatScreen_Case5 @ case 5
+.LTask_EasyChatScreen_Case0:
 	ldr r0, _0811ABBC
 	bl SetVBlankCallback
 	movs r4, #1
@@ -179,7 +179,7 @@ _0811AB94:
 	b _0811AC6A
 	.align 2, 0
 _0811ABBC: .4byte 0x0811AAE1
-_0811ABC0:
+.LTask_EasyChatScreen_Case1:
 	bl HandleEasyChatInput
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -222,11 +222,11 @@ _0811AC06:
 	ldrh r0, [r5]
 	adds r0, #1
 	b _0811AC6A
-_0811AC1C:
+.LTask_EasyChatScreen_Case2:
 	bl RunEasyChatFunction
 	lsls r0, r0, #0x18
 	b _0811AC64
-_0811AC24:
+.LTask_EasyChatScreen_Case3:
 	ldr r0, _0811AC38
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -238,7 +238,7 @@ _0811AC24:
 	b _0811AC6C
 	.align 2, 0
 _0811AC38: .4byte 0x02037C74
-_0811AC3C:
+.LTask_EasyChatScreen_Case4:
 	ldr r0, _0811AC58
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -252,7 +252,7 @@ _0811AC3C:
 	b _0811AC6C
 	.align 2, 0
 _0811AC58: .4byte 0x02037C74
-_0811AC5C:
+.LTask_EasyChatScreen_Case5:
 	ldr r0, _0811AC74
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -295,22 +295,22 @@ InitEasyChatScreen: @ 0x0811AC78
 _0811AC9C: .4byte 0x03005B68
 _0811ACA0: .4byte 0x0811ACA4
 _0811ACA4: @ jump table
-	.4byte _0811ACB8 @ case 0
-	.4byte _0811ACCC @ case 1
-	.4byte _0811ACD2 @ case 2
-	.4byte _0811ACE8 @ case 3
-	.4byte _0811AD00 @ case 4
-_0811ACB8:
+	.4byte .LInitEasyChatScreen_Case0 @ case 0
+	.4byte .LInitEasyChatScreen_Case1 @ case 1
+	.4byte .LInitEasyChatScreen_Case2 @ case 2
+	.4byte .LInitEasyChatScreen_Case3 @ case 3
+	.4byte .LInitEasyChatScreen_Case4 @ case 4
+.LInitEasyChatScreen_Case0:
 	movs r0, #0
 	bl SetVBlankCallback
 	bl ResetSpriteData
 	bl FreeAllSpritePalettes
 	bl ResetPaletteFade
 	b _0811AD10
-_0811ACCC:
+.LInitEasyChatScreen_Case1:
 	bl InitEasyChatScreenWordData
 	b _0811ACEC
-_0811ACD2:
+.LInitEasyChatScreen_Case2:
 	ldrb r4, [r6, #2]
 	adds r0, r5, #0
 	movs r1, #2
@@ -320,7 +320,7 @@ _0811ACD2:
 	adds r0, r4, #0
 	bl EasyChat_AllocateResources
 	b _0811ACEC
-_0811ACE8:
+.LInitEasyChatScreen_Case3:
 	bl InitEasyChatScreenControl
 _0811ACEC:
 	lsls r0, r0, #0x18
@@ -331,7 +331,7 @@ _0811ACEC:
 	bl GetWordTaskArg
 	bl ExitEasyChatScreen
 	b _0811AD10
-_0811AD00:
+.LInitEasyChatScreen_Case4:
 	bl LoadEasyChatScreen
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -387,28 +387,28 @@ _0811AD4E:
 _0811AD58: .4byte 0x02037280
 _0811AD5C: .4byte 0x0811AD60
 _0811AD60: @ jump table
-	.4byte _0811ADB4 @ case 0
-	.4byte _0811ADC8 @ case 1
-	.4byte _0811ADDC @ case 2
-	.4byte _0811ADF0 @ case 3
-	.4byte _0811AE04 @ case 4
-	.4byte _0811AE54 @ case 5
-	.4byte _0811AE28 @ case 6
-	.4byte _0811AE80 @ case 7
-	.4byte _0811AEB4 @ case 8
-	.4byte _0811AED8 @ case 9
-	.4byte _0811AF04 @ case 10
-	.4byte _0811AF24 @ case 11
-	.4byte _0811AF58 @ case 12
-	.4byte _0811AF7C @ case 13
-	.4byte _0811AF8C @ case 14
-	.4byte _0811AFC0 @ case 15
+	.4byte .LShowEasyChatScreen_Case0 @ case 0
+	.4byte .LShowEasyChatScreen_Case1 @ case 1
+	.4byte .LShowEasyChatScreen_Case2 @ case 2
+	.4byte .LShowEasyChatScreen_Case3 @ case 3
+	.4byte .LShowEasyChatScreen_Case4 @ case 4
+	.4byte .LShowEasyChatScreen_Case5 @ case 5
+	.4byte .LShowEasyChatScreen_Case6 @ case 6
+	.4byte .LShowEasyChatScreen_Case7 @ case 7
+	.4byte .LShowEasyChatScreen_Case8 @ case 8
+	.4byte .LShowEasyChatScreen_Case9 @ case 9
+	.4byte .LShowEasyChatScreen_Case10 @ case 10
+	.4byte .LShowEasyChatScreen_Case11 @ case 11
+	.4byte .LShowEasyChatScreen_Case12 @ case 12
+	.4byte .LShowEasyChatScreen_Case13 @ case 13
+	.4byte .LShowEasyChatScreen_Case14 @ case 14
+	.4byte .LShowEasyChatScreen_Case15 @ case 15
 	.4byte _0811B024 @ case 16
-	.4byte _0811AFD4 @ case 17
-	.4byte _0811AFE8 @ case 18
-	.4byte _0811AFFC @ case 19
-	.4byte _0811B00C @ case 20
-_0811ADB4:
+	.4byte .LShowEasyChatScreen_Case17 @ case 17
+	.4byte .LShowEasyChatScreen_Case18 @ case 18
+	.4byte .LShowEasyChatScreen_Case19 @ case 19
+	.4byte .LShowEasyChatScreen_Case20 @ case 20
+.LShowEasyChatScreen_Case0:
 	ldr r0, _0811ADC0
 	ldr r0, [r0]
 	ldr r1, _0811ADC4
@@ -417,7 +417,7 @@ _0811ADB4:
 	.align 2, 0
 _0811ADC0: .4byte 0x03005AEC
 _0811ADC4: .4byte 0x00002BB0
-_0811ADC8:
+.LShowEasyChatScreen_Case1:
 	ldr r0, _0811ADD4
 	ldr r0, [r0]
 	ldr r2, _0811ADD8
@@ -426,7 +426,7 @@ _0811ADC8:
 	.align 2, 0
 _0811ADD4: .4byte 0x03005AEC
 _0811ADD8: .4byte 0x00002BBC
-_0811ADDC:
+.LShowEasyChatScreen_Case2:
 	ldr r0, _0811ADE8
 	ldr r0, [r0]
 	ldr r3, _0811ADEC
@@ -435,7 +435,7 @@ _0811ADDC:
 	.align 2, 0
 _0811ADE8: .4byte 0x03005AEC
 _0811ADEC: .4byte 0x00002BC8
-_0811ADF0:
+.LShowEasyChatScreen_Case3:
 	ldr r0, _0811ADFC
 	ldr r0, [r0]
 	ldr r1, _0811AE00
@@ -444,7 +444,7 @@ _0811ADF0:
 	.align 2, 0
 _0811ADFC: .4byte 0x03005AEC
 _0811AE00: .4byte 0x00002BD4
-_0811AE04:
+.LShowEasyChatScreen_Case4:
 	ldr r2, _0811AE1C
 	ldr r0, _0811AE20
 	ldrh r1, [r0]
@@ -460,7 +460,7 @@ _0811AE04:
 _0811AE1C: .4byte 0x03005AEC
 _0811AE20: .4byte 0x02037282
 _0811AE24: .4byte 0x00002BE0
-_0811AE28:
+.LShowEasyChatScreen_Case6:
 	ldr r0, _0811AE48
 	ldr r0, [r0]
 	ldr r2, _0811AE4C
@@ -481,7 +481,7 @@ _0811AE36:
 _0811AE48: .4byte 0x03005AEC
 _0811AE4C: .4byte 0x00002E36
 _0811AE50: .4byte 0x00002E2A
-_0811AE54:
+.LShowEasyChatScreen_Case5:
 	ldr r2, _0811AE70
 	ldr r0, _0811AE74
 	ldrh r1, [r0]
@@ -500,7 +500,7 @@ _0811AE70: .4byte 0x03005AEC
 _0811AE74: .4byte 0x02037282
 _0811AE78: .4byte 0x000027D0
 _0811AE7C: .4byte 0x02037284
-_0811AE80:
+.LShowEasyChatScreen_Case7:
 	ldr r2, _0811AEA4
 	ldr r0, _0811AEA8
 	ldrh r1, [r0]
@@ -523,7 +523,7 @@ _0811AEA4: .4byte 0x03005AEC
 _0811AEA8: .4byte 0x02037282
 _0811AEAC: .4byte 0x000027CC
 _0811AEB0: .4byte 0x02037284
-_0811AEB4:
+.LShowEasyChatScreen_Case8:
 	ldr r2, _0811AECC
 	ldr r0, _0811AED0
 	ldrh r1, [r0]
@@ -540,7 +540,7 @@ _0811AEB4:
 _0811AECC: .4byte 0x03005AEC
 _0811AED0: .4byte 0x02037282
 _0811AED4: .4byte 0x000027CE
-_0811AED8:
+.LShowEasyChatScreen_Case9:
 	ldr r4, _0811AEF4
 	ldr r1, _0811AEF8
 	ldr r0, [r1]
@@ -559,7 +559,7 @@ _0811AEF4: .4byte 0x02021C68
 _0811AEF8: .4byte 0x03005AEC
 _0811AEFC: .4byte 0x00002E6C
 _0811AF00: .4byte 0x00002E6E
-_0811AF04:
+.LShowEasyChatScreen_Case10:
 	ldr r0, _0811AF18
 	ldr r0, [r0]
 	ldr r1, _0811AF1C
@@ -573,7 +573,7 @@ _0811AF04:
 _0811AF18: .4byte 0x03005AEC
 _0811AF1C: .4byte 0x00002BAA
 _0811AF20: .4byte 0x0000FFFF
-_0811AF24:
+.LShowEasyChatScreen_Case11:
 	ldr r2, _0811AF48
 	ldr r0, _0811AF4C
 	ldrh r1, [r0]
@@ -596,7 +596,7 @@ _0811AF48: .4byte 0x03005AEC
 _0811AF4C: .4byte 0x02037282
 _0811AF50: .4byte 0x000027CC
 _0811AF54: .4byte 0x02037284
-_0811AF58:
+.LShowEasyChatScreen_Case12:
 	ldr r2, _0811AF70
 	ldr r0, _0811AF74
 	ldrh r1, [r0]
@@ -613,7 +613,7 @@ _0811AF58:
 _0811AF70: .4byte 0x03005AEC
 _0811AF74: .4byte 0x02037282
 _0811AF78: .4byte 0x000027E4
-_0811AF7C:
+.LShowEasyChatScreen_Case13:
 	ldr r4, _0811AF88
 	adds r0, r4, #0
 	movs r1, #2
@@ -621,7 +621,7 @@ _0811AF7C:
 	b _0811B012
 	.align 2, 0
 _0811AF88: .4byte 0x02021C68
-_0811AF8C:
+.LShowEasyChatScreen_Case14:
 	ldr r2, _0811AFB0
 	ldr r0, _0811AFB4
 	ldrh r1, [r0]
@@ -644,7 +644,7 @@ _0811AFB0: .4byte 0x03005AEC
 _0811AFB4: .4byte 0x02037282
 _0811AFB8: .4byte 0x000027CC
 _0811AFBC: .4byte 0x0000FFFF
-_0811AFC0:
+.LShowEasyChatScreen_Case15:
 	ldr r0, _0811AFCC
 	ldr r0, [r0]
 	ldr r3, _0811AFD0
@@ -653,7 +653,7 @@ _0811AFC0:
 	.align 2, 0
 _0811AFCC: .4byte 0x03005AEC
 _0811AFD0: .4byte 0x00003B6E
-_0811AFD4:
+.LShowEasyChatScreen_Case17:
 	ldr r0, _0811AFE0
 	ldr r0, [r0]
 	ldr r1, _0811AFE4
@@ -662,7 +662,7 @@ _0811AFD4:
 	.align 2, 0
 _0811AFE0: .4byte 0x03005AEC
 _0811AFE4: .4byte 0x00003B5A
-_0811AFE8:
+.LShowEasyChatScreen_Case18:
 	ldr r0, _0811AFF4
 	ldr r0, [r0]
 	ldr r2, _0811AFF8
@@ -671,7 +671,7 @@ _0811AFE8:
 	.align 2, 0
 _0811AFF4: .4byte 0x03005AEC
 _0811AFF8: .4byte 0x00003B6C
-_0811AFFC:
+.LShowEasyChatScreen_Case19:
 	ldr r0, _0811B008
 	ldr r0, [r0]
 	movs r3, #0x82
@@ -680,7 +680,7 @@ _0811AFFC:
 	b _0811B012
 	.align 2, 0
 _0811B008: .4byte 0x03005AF0
-_0811B00C:
+.LShowEasyChatScreen_Case20:
 	bl sub_0801AB30
 	adds r4, r0, #0
 _0811B012:
@@ -1088,48 +1088,48 @@ HandleEasyChatInput: @ 0x0811B2EC
 _0811B304: .4byte 0x02039DE4
 _0811B308: .4byte 0x0811B30C
 _0811B30C: @ jump table
-	.4byte _0811B338 @ case 0
-	.4byte _0811B33E @ case 1
-	.4byte _0811B344 @ case 2
-	.4byte _0811B34A @ case 3
-	.4byte _0811B350 @ case 4
-	.4byte _0811B356 @ case 5
-	.4byte _0811B35C @ case 6
-	.4byte _0811B362 @ case 7
-	.4byte _0811B368 @ case 8
-	.4byte _0811B36E @ case 9
-	.4byte _0811B374 @ case 10
-_0811B338:
+	.4byte .LHandleEasyChatInput_Case0 @ case 0
+	.4byte .LHandleEasyChatInput_Case1 @ case 1
+	.4byte .LHandleEasyChatInput_Case2 @ case 2
+	.4byte .LHandleEasyChatInput_Case3 @ case 3
+	.4byte .LHandleEasyChatInput_Case4 @ case 4
+	.4byte .LHandleEasyChatInput_Case5 @ case 5
+	.4byte .LHandleEasyChatInput_Case6 @ case 6
+	.4byte .LHandleEasyChatInput_Case7 @ case 7
+	.4byte .LHandleEasyChatInput_Case8 @ case 8
+	.4byte .LHandleEasyChatInput_Case9 @ case 9
+	.4byte .LHandleEasyChatInput_Case10 @ case 10
+.LHandleEasyChatInput_Case0:
 	bl sub_0811B384
 	b _0811B378
-_0811B33E:
+.LHandleEasyChatInput_Case1:
 	bl HandleEasyChatInput_MainScreenButtons
 	b _0811B378
-_0811B344:
+.LHandleEasyChatInput_Case2:
 	bl HandleEasyChatInput_Keyboard
 	b _0811B378
-_0811B34A:
+.LHandleEasyChatInput_Case3:
 	bl HandleEasyChatInput_WordSelect
 	b _0811B378
-_0811B350:
+.LHandleEasyChatInput_Case4:
 	bl HandleEasyChatInput_ExitPrompt
 	b _0811B378
-_0811B356:
+.LHandleEasyChatInput_Case5:
 	bl HandleEasyChatInput_DeleteAllYesNo
 	b _0811B378
-_0811B35C:
+.LHandleEasyChatInput_Case6:
 	bl HandleEasyChatInput_ConfirmWordsYesNo
 	b _0811B378
-_0811B362:
+.LHandleEasyChatInput_Case7:
 	bl HandleEasyChatInput_QuizQuestion
 	b _0811B378
-_0811B368:
+.LHandleEasyChatInput_Case8:
 	bl HandleEasyChatInput_WaitForMsg
 	b _0811B378
-_0811B36E:
+.LHandleEasyChatInput_Case9:
 	bl HandleEasyChatInput_StartConfirmLyrics
 	b _0811B378
-_0811B374:
+.LHandleEasyChatInput_Case10:
 	bl HandleEasyChatInput_ConfirmLyricsYesNo
 _0811B378:
 	lsls r0, r0, #0x10
@@ -2874,13 +2874,13 @@ _0811BF6C:
 	.align 2, 0
 _0811BF78: .4byte 0x0811BF7C
 _0811BF7C: @ jump table
-	.4byte _0811C018 @ case 0
-	.4byte _0811BFF6 @ case 1
-	.4byte _0811BF94 @ case 2
-	.4byte _0811BFC0 @ case 3
-	.4byte _0811C040 @ case 4
-	.4byte _0811C060 @ case 5
-_0811BF94:
+	.4byte .LMoveWordSelectCursor_Case0 @ case 0
+	.4byte .LMoveWordSelectCursor_Case1 @ case 1
+	.4byte .LMoveWordSelectCursor_Case2 @ case 2
+	.4byte .LMoveWordSelectCursor_Case3 @ case 3
+	.4byte .LMoveWordSelectCursor_Case4 @ case 4
+	.4byte .LMoveWordSelectCursor_Case5 @ case 5
+.LMoveWordSelectCursor_Case2:
 	ldr r0, _0811BFB4
 	ldr r1, [r0]
 	movs r0, #0x11
@@ -2905,7 +2905,7 @@ _0811BFB8:
 	strb r0, [r1, #0xe]
 	movs r4, #0x13
 	b _0811BFEE
-_0811BFC0:
+.LMoveWordSelectCursor_Case3:
 	ldr r0, _0811BFE4
 	ldr r1, [r0]
 	movs r0, #0x11
@@ -2935,7 +2935,7 @@ _0811BFEE:
 	bl ReduceToValidWordSelectColumn
 	adds r0, r4, #0
 	b _0811C092
-_0811BFF6:
+.LMoveWordSelectCursor_Case1:
 	ldr r0, _0811C008
 	ldr r1, [r0]
 	ldrb r2, [r1, #0x10]
@@ -2955,7 +2955,7 @@ _0811C00E:
 _0811C014:
 	movs r0, #0x12
 	b _0811C092
-_0811C018:
+.LMoveWordSelectCursor_Case0:
 	ldr r4, _0811C03C
 	ldr r1, [r4]
 	ldrb r2, [r1, #0x10]
@@ -2976,7 +2976,7 @@ _0811C036:
 	b _0811C014
 	.align 2, 0
 _0811C03C: .4byte 0x02039DE4
-_0811C040:
+.LMoveWordSelectCursor_Case4:
 	ldr r0, _0811C054
 	ldr r2, [r0]
 	ldrb r0, [r2, #0xe]
@@ -2995,7 +2995,7 @@ _0811C05A:
 	strb r0, [r2, #0xe]
 	movs r0, #0x15
 	b _0811C092
-_0811C060:
+.LMoveWordSelectCursor_Case5:
 	ldr r3, _0811C08C
 	ldr r1, [r3]
 	ldrb r2, [r1, #0xe]
@@ -4249,13 +4249,13 @@ _0811C878:
 _0811C884: .4byte 0x02039DE8
 _0811C888: .4byte 0x0811C88C
 _0811C88C: @ jump table
-	.4byte _0811C8A4 @ case 0
-	.4byte _0811C908 @ case 1
-	.4byte _0811C950 @ case 2
-	.4byte _0811C96C @ case 3
-	.4byte _0811C97E @ case 4
-	.4byte _0811C994 @ case 5
-_0811C8A4:
+	.4byte .LLoadEasyChatScreen_Case0 @ case 0
+	.4byte .LLoadEasyChatScreen_Case1 @ case 1
+	.4byte .LLoadEasyChatScreen_Case2 @ case 2
+	.4byte .LLoadEasyChatScreen_Case3 @ case 3
+	.4byte .LLoadEasyChatScreen_Case4 @ case 4
+	.4byte .LLoadEasyChatScreen_Case5 @ case 5
+.LLoadEasyChatScreen_Case0:
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
 	ldr r1, _0811C8F4
@@ -4293,7 +4293,7 @@ _0811C8F8: .4byte 0x02039DE8
 _0811C8FC: .4byte 0x00000AFC
 _0811C900: .4byte sEasyChatWindowTemplates
 _0811C904: .4byte 0x01000100
-_0811C908:
+.LLoadEasyChatScreen_Case1:
 	ldr r1, _0811C944
 	movs r0, #0
 	str r0, [sp]
@@ -4321,7 +4321,7 @@ _0811C908:
 _0811C944: .4byte gEasyChatWindow_Gfx
 _0811C948: .4byte gEasyChatWindow_Tilemap
 _0811C94C: .4byte 0x02039DE8
-_0811C950:
+.LLoadEasyChatScreen_Case2:
 	ldr r1, _0811C968
 	movs r0, #0
 	str r0, [sp]
@@ -4334,13 +4334,13 @@ _0811C950:
 	b _0811C9E4
 	.align 2, 0
 _0811C968: .4byte sTextInputFrame_Gfx
-_0811C96C:
+.LLoadEasyChatScreen_Case3:
 	bl PrintTitle
 	bl PrintInitialInstructions
 	bl sub_0811DBA8
 	bl DrawLowerWindow
 	b _0811C9E4
-_0811C97E:
+.LLoadEasyChatScreen_Case4:
 	bl LoadEasyChatGfx
 	bl GetEasyChatScreenType
 	lsls r0, r0, #0x18
@@ -4349,7 +4349,7 @@ _0811C97E:
 	beq _0811C9E4
 	bl CreateMainCursorSprite
 	b _0811C9E4
-_0811C994:
+.LLoadEasyChatScreen_Case5:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -4450,125 +4450,125 @@ _0811CA48: .4byte 0x02039DE8
 _0811CA4C: .4byte 0x0811CA50
 _0811CA50: @ jump table
 	.4byte _0811CB8E @ case 0
-	.4byte _0811CADC @ case 1
-	.4byte _0811CAE2 @ case 2
-	.4byte _0811CAE8 @ case 3
-	.4byte _0811CAEE @ case 4
-	.4byte _0811CAF4 @ case 5
-	.4byte _0811CAFA @ case 6
-	.4byte _0811CB00 @ case 7
-	.4byte _0811CB06 @ case 8
-	.4byte _0811CB0C @ case 9
-	.4byte _0811CB12 @ case 10
-	.4byte _0811CB18 @ case 11
-	.4byte _0811CB1E @ case 12
-	.4byte _0811CB24 @ case 13
-	.4byte _0811CB2A @ case 14
-	.4byte _0811CB30 @ case 15
-	.4byte _0811CB36 @ case 16
-	.4byte _0811CB3C @ case 17
-	.4byte _0811CB42 @ case 18
-	.4byte _0811CB48 @ case 19
-	.4byte _0811CB4E @ case 20
-	.4byte _0811CB54 @ case 21
-	.4byte _0811CB5A @ case 22
-	.4byte _0811CB60 @ case 23
+	.4byte .LRunEasyChatFunction_Case1 @ case 1
+	.4byte .LRunEasyChatFunction_Case2 @ case 2
+	.4byte .LRunEasyChatFunction_Case3 @ case 3
+	.4byte .LRunEasyChatFunction_Case4 @ case 4
+	.4byte .LRunEasyChatFunction_Case5 @ case 5
+	.4byte .LRunEasyChatFunction_Case6 @ case 6
+	.4byte .LRunEasyChatFunction_Case7 @ case 7
+	.4byte .LRunEasyChatFunction_Case8 @ case 8
+	.4byte .LRunEasyChatFunction_Case9 @ case 9
+	.4byte .LRunEasyChatFunction_Case10 @ case 10
+	.4byte .LRunEasyChatFunction_Case11 @ case 11
+	.4byte .LRunEasyChatFunction_Case12 @ case 12
+	.4byte .LRunEasyChatFunction_Case13 @ case 13
+	.4byte .LRunEasyChatFunction_Case14 @ case 14
+	.4byte .LRunEasyChatFunction_Case15 @ case 15
+	.4byte .LRunEasyChatFunction_Case16 @ case 16
+	.4byte .LRunEasyChatFunction_Case17 @ case 17
+	.4byte .LRunEasyChatFunction_Case18 @ case 18
+	.4byte .LRunEasyChatFunction_Case19 @ case 19
+	.4byte .LRunEasyChatFunction_Case20 @ case 20
+	.4byte .LRunEasyChatFunction_Case21 @ case 21
+	.4byte .LRunEasyChatFunction_Case22 @ case 22
+	.4byte .LRunEasyChatFunction_Case23 @ case 23
 	.4byte _0811CB8E @ case 24
 	.4byte _0811CB8E @ case 25
 	.4byte _0811CB8E @ case 26
 	.4byte _0811CB8E @ case 27
 	.4byte _0811CB8E @ case 28
-	.4byte _0811CB66 @ case 29
-	.4byte _0811CB6C @ case 30
-	.4byte _0811CB72 @ case 31
-	.4byte _0811CB78 @ case 32
-	.4byte _0811CB7E @ case 33
-	.4byte _0811CB84 @ case 34
-_0811CADC:
+	.4byte .LRunEasyChatFunction_Case29 @ case 29
+	.4byte .LRunEasyChatFunction_Case30 @ case 30
+	.4byte .LRunEasyChatFunction_Case31 @ case 31
+	.4byte .LRunEasyChatFunction_Case32 @ case 32
+	.4byte .LRunEasyChatFunction_Case33 @ case 33
+	.4byte .LRunEasyChatFunction_Case34 @ case 34
+.LRunEasyChatFunction_Case1:
 	bl ReprintPhrase
 	b _0811CB88
-_0811CAE2:
+.LRunEasyChatFunction_Case2:
 	bl UpdateMainCursor
 	b _0811CB88
-_0811CAE8:
+.LRunEasyChatFunction_Case3:
 	bl UpdateMainCursorOnButtons
 	b _0811CB88
-_0811CAEE:
+.LRunEasyChatFunction_Case4:
 	bl ShowConfirmDeleteAllPrompt
 	b _0811CB88
-_0811CAF4:
+.LRunEasyChatFunction_Case5:
 	bl ShowConfirmExitPrompt
 	b _0811CB88
-_0811CAFA:
+.LRunEasyChatFunction_Case6:
 	bl ShowConfirmPrompt
 	b _0811CB88
-_0811CB00:
+.LRunEasyChatFunction_Case7:
 	bl ClosePrompt
 	b _0811CB88
-_0811CB06:
+.LRunEasyChatFunction_Case8:
 	bl ClosePromptAfterDeleteAll
 	b _0811CB88
-_0811CB0C:
+.LRunEasyChatFunction_Case9:
 	bl OpenKeyboard
 	b _0811CB88
-_0811CB12:
+.LRunEasyChatFunction_Case10:
 	bl CloseKeyboard
 	b _0811CB88
-_0811CB18:
+.LRunEasyChatFunction_Case11:
 	bl OpenWordSelect
 	b _0811CB88
-_0811CB1E:
+.LRunEasyChatFunction_Case12:
 	bl CloseWordSelect
 	b _0811CB88
-_0811CB24:
+.LRunEasyChatFunction_Case13:
 	bl ShowConfirmLyricsPrompt
 	b _0811CB88
-_0811CB2A:
+.LRunEasyChatFunction_Case14:
 	bl ReturnToKeyboard
 	b _0811CB88
-_0811CB30:
+.LRunEasyChatFunction_Case15:
 	bl UpdateKeyboardCursor
 	b _0811CB88
-_0811CB36:
+.LRunEasyChatFunction_Case16:
 	bl GroupNamesScrollDown
 	b _0811CB88
-_0811CB3C:
+.LRunEasyChatFunction_Case17:
 	bl GroupNamesScrollUp
 	b _0811CB88
-_0811CB42:
+.LRunEasyChatFunction_Case18:
 	bl UpdateWordSelectCursor
 	b _0811CB88
-_0811CB48:
+.LRunEasyChatFunction_Case19:
 	bl WordSelectScrollUp
 	b _0811CB88
-_0811CB4E:
+.LRunEasyChatFunction_Case20:
 	bl WordSelectScrollDown
 	b _0811CB88
-_0811CB54:
+.LRunEasyChatFunction_Case21:
 	bl WordSelectPageScrollUp
 	b _0811CB88
-_0811CB5A:
+.LRunEasyChatFunction_Case22:
 	bl WordSelectPageScrollDown
 	b _0811CB88
-_0811CB60:
+.LRunEasyChatFunction_Case23:
 	bl SwitchKeyboardMode
 	b _0811CB88
-_0811CB66:
+.LRunEasyChatFunction_Case29:
 	bl ShowCreateQuizMsg
 	b _0811CB88
-_0811CB6C:
+.LRunEasyChatFunction_Case30:
 	bl ShowSelectAnswerMsg
 	b _0811CB88
-_0811CB72:
+.LRunEasyChatFunction_Case31:
 	bl ShowSongTooShortMsg
 	b _0811CB88
-_0811CB78:
+.LRunEasyChatFunction_Case32:
 	bl ShowCantDeleteLyricsMsg
 	b _0811CB88
-_0811CB7E:
+.LRunEasyChatFunction_Case33:
 	bl ShowCombineTwoWordsMsg
 	b _0811CB88
-_0811CB84:
+.LRunEasyChatFunction_Case34:
 	bl ShowCantExitMsg
 _0811CB88:
 	lsls r0, r0, #0x18
@@ -4931,12 +4931,12 @@ OpenKeyboard: @ 0x0811CE08
 _0811CE20: .4byte 0x02039DE8
 _0811CE24: .4byte 0x0811CE28
 _0811CE28: @ jump table
-	.4byte _0811CE3C @ case 0
-	.4byte _0811CE58 @ case 1
-	.4byte _0811CE6A @ case 2
-	.4byte _0811CE80 @ case 3
-	.4byte _0811CEA0 @ case 4
-_0811CE3C:
+	.4byte .LOpenKeyboard_Case0 @ case 0
+	.4byte .LOpenKeyboard_Case1 @ case 1
+	.4byte .LOpenKeyboard_Case2 @ case 2
+	.4byte .LOpenKeyboard_Case3 @ case 3
+	.4byte .LOpenKeyboard_Case4 @ case 4
+.LOpenKeyboard_Case0:
 	bl StopMainCursorAnim
 	movs r0, #0
 	bl HideBg
@@ -4947,7 +4947,7 @@ _0811CE3C:
 	bl SetWindowDimensions
 	bl PrintKeyboardText
 	b _0811CE8E
-_0811CE58:
+.LOpenKeyboard_Case1:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -4955,7 +4955,7 @@ _0811CE58:
 	movs r0, #0
 	bl InitLowerWindowAnim
 	b _0811CE8E
-_0811CE6A:
+.LOpenKeyboard_Case2:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -4965,7 +4965,7 @@ _0811CE6A:
 	cmp r0, #0
 	bne _0811CECC
 	b _0811CE8E
-_0811CE80:
+.LOpenKeyboard_Case3:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -4980,7 +4980,7 @@ _0811CE8E:
 	b _0811CECC
 	.align 2, 0
 _0811CE9C: .4byte 0x02039DE8
-_0811CEA0:
+.LOpenKeyboard_Case4:
 	bl ShowSideWindow
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5024,17 +5024,17 @@ CloseKeyboard: @ 0x0811CED4
 _0811CEEC: .4byte 0x02039DE8
 _0811CEF0: .4byte 0x0811CEF4
 _0811CEF4: @ jump table
-	.4byte _0811CF08 @ case 0
-	.4byte _0811CF16 @ case 1
-	.4byte _0811CF32 @ case 2
-	.4byte _0811CF44 @ case 3
-	.4byte _0811CF68 @ case 4
-_0811CF08:
+	.4byte .LCloseKeyboard_Case0 @ case 0
+	.4byte .LCloseKeyboard_Case1 @ case 1
+	.4byte .LCloseKeyboard_Case2 @ case 2
+	.4byte .LCloseKeyboard_Case3 @ case 3
+	.4byte .LCloseKeyboard_Case4 @ case 4
+.LCloseKeyboard_Case0:
 	bl sub_0811E814
 	bl HideModeWindow
 	bl HideScrollIndicators
 	b _0811CF58
-_0811CF16:
+.LCloseKeyboard_Case1:
 	bl DestroySideWindowSprites
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5047,7 +5047,7 @@ _0811CF16:
 	ldrh r0, [r1]
 	adds r0, #1
 	strh r0, [r1]
-_0811CF32:
+.LCloseKeyboard_Case2:
 	bl UpdateLowerWindowAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5055,7 +5055,7 @@ _0811CF32:
 	b _0811CF58
 	.align 2, 0
 _0811CF40: .4byte 0x02039DE8
-_0811CF44:
+.LCloseKeyboard_Case3:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5072,7 +5072,7 @@ _0811CF58:
 	b _0811CF6C
 	.align 2, 0
 _0811CF64: .4byte 0x02039DE8
-_0811CF68:
+.LCloseKeyboard_Case4:
 	movs r0, #0
 	b _0811CF6E
 _0811CF6C:
@@ -5100,19 +5100,19 @@ SwitchKeyboardMode: @ 0x0811CF74
 _0811CF8C: .4byte 0x02039DE8
 _0811CF90: .4byte 0x0811CF94
 _0811CF94: @ jump table
-	.4byte _0811CFA8 @ case 0
-	.4byte _0811CFBC @ case 1
-	.4byte _0811CFD6 @ case 2
-	.4byte _0811CFFC @ case 3
-	.4byte _0811D022 @ case 4
-_0811CFA8:
+	.4byte .LSwitchKeyboardMode_Case0 @ case 0
+	.4byte .LSwitchKeyboardMode_Case1 @ case 1
+	.4byte .LSwitchKeyboardMode_Case2 @ case 2
+	.4byte .LSwitchKeyboardMode_Case3 @ case 3
+	.4byte .LSwitchKeyboardMode_Case4 @ case 4
+.LSwitchKeyboardMode_Case0:
 	bl sub_0811E814
 	bl HideScrollIndicators
 	bl SetModeWindowToTransition
 	movs r0, #5
 	bl InitLowerWindowAnim
 	b _0811CFEA
-_0811CFBC:
+.LSwitchKeyboardMode_Case1:
 	bl UpdateLowerWindowAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5123,7 +5123,7 @@ _0811CFBC:
 	bne _0811D02C
 	bl PrintKeyboardText
 	b _0811CFEA
-_0811CFD6:
+.LSwitchKeyboardMode_Case2:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5140,7 +5140,7 @@ _0811CFEA:
 	b _0811D02C
 	.align 2, 0
 _0811CFF8: .4byte 0x02039DE8
-_0811CFFC:
+.LSwitchKeyboardMode_Case3:
 	bl UpdateLowerWindowAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5156,7 +5156,7 @@ _0811CFFC:
 	ldrh r0, [r1]
 	adds r0, #1
 	strh r0, [r1]
-_0811D022:
+.LSwitchKeyboardMode_Case4:
 	movs r0, #0
 	b _0811D02E
 	.align 2, 0
@@ -5286,25 +5286,25 @@ OpenWordSelect: @ 0x0811D0E4
 _0811D0FC: .4byte 0x02039DE8
 _0811D100: .4byte 0x0811D104
 _0811D104: @ jump table
-	.4byte _0811D11C @ case 0
-	.4byte _0811D12A @ case 1
-	.4byte _0811D13A @ case 2
-	.4byte _0811D14C @ case 3
-	.4byte _0811D16C @ case 4
-	.4byte _0811D192 @ case 5
-_0811D11C:
+	.4byte .LOpenWordSelect_Case0 @ case 0
+	.4byte .LOpenWordSelect_Case1 @ case 1
+	.4byte .LOpenWordSelect_Case2 @ case 2
+	.4byte .LOpenWordSelect_Case3 @ case 3
+	.4byte .LOpenWordSelect_Case4 @ case 4
+	.4byte .LOpenWordSelect_Case5 @ case 5
+.LOpenWordSelect_Case0:
 	bl sub_0811E814
 	bl HideModeWindow
 	bl HideScrollIndicators
 	b _0811D15C
-_0811D12A:
+.LOpenWordSelect_Case1:
 	bl DestroySideWindowSprites
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D19C
 	bl ClearWordSelectWindow
 	b _0811D15C
-_0811D13A:
+.LOpenWordSelect_Case2:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5312,7 +5312,7 @@ _0811D13A:
 	movs r0, #2
 	bl InitLowerWindowAnim
 	b _0811D15C
-_0811D14C:
+.LOpenWordSelect_Case3:
 	bl UpdateLowerWindowAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5328,7 +5328,7 @@ _0811D15C:
 	b _0811D19C
 	.align 2, 0
 _0811D168: .4byte 0x02039DE8
-_0811D16C:
+.LOpenWordSelect_Case4:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5343,7 +5343,7 @@ _0811D16C:
 	ldrh r0, [r1]
 	adds r0, #1
 	strh r0, [r1]
-_0811D192:
+.LOpenWordSelect_Case5:
 	movs r0, #0
 	b _0811D19E
 	.align 2, 0
@@ -5373,22 +5373,22 @@ CloseWordSelect: @ 0x0811D1A4
 _0811D1BC: .4byte 0x02039DE8
 _0811D1C0: .4byte 0x0811D1C4
 _0811D1C4: @ jump table
-	.4byte _0811D1DC @ case 0
-	.4byte _0811D1E2 @ case 1
-	.4byte _0811D1F4 @ case 2
-	.4byte _0811D206 @ case 3
-	.4byte _0811D228 @ case 4
-	.4byte _0811D240 @ case 5
-_0811D1DC:
+	.4byte .LCloseWordSelect_Case0 @ case 0
+	.4byte .LCloseWordSelect_Case1 @ case 1
+	.4byte .LCloseWordSelect_Case2 @ case 2
+	.4byte .LCloseWordSelect_Case3 @ case 3
+	.4byte .LCloseWordSelect_Case4 @ case 4
+	.4byte .LCloseWordSelect_Case5 @ case 5
+.LCloseWordSelect_Case0:
 	bl sub_0811DBA8
 	b _0811D216
-_0811D1E2:
+.LCloseWordSelect_Case1:
 	bl DestroyWordSelectCursorSprite
 	bl HideScrollIndicators
 	bl HideStartSelectButtons
 	bl ClearWordSelectWindow
 	b _0811D216
-_0811D1F4:
+.LCloseWordSelect_Case2:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5396,7 +5396,7 @@ _0811D1F4:
 	movs r0, #3
 	bl InitLowerWindowAnim
 	b _0811D216
-_0811D206:
+.LCloseWordSelect_Case3:
 	bl UpdateLowerWindowAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5412,7 +5412,7 @@ _0811D216:
 	b _0811D248
 	.align 2, 0
 _0811D224: .4byte 0x02039DE8
-_0811D228:
+.LCloseWordSelect_Case4:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5423,7 +5423,7 @@ _0811D228:
 	ldrh r0, [r1]
 	adds r0, #1
 	strh r0, [r1]
-_0811D240:
+.LCloseWordSelect_Case5:
 	movs r0, #0
 	b _0811D24A
 	.align 2, 0
@@ -5453,23 +5453,23 @@ ShowConfirmLyricsPrompt: @ 0x0811D250
 _0811D268: .4byte 0x02039DE8
 _0811D26C: .4byte 0x0811D270
 _0811D270: @ jump table
-	.4byte _0811D28C @ case 0
-	.4byte _0811D292 @ case 1
-	.4byte _0811D2A4 @ case 2
-	.4byte _0811D2B6 @ case 3
-	.4byte _0811D2C8 @ case 4
-	.4byte _0811D2E8 @ case 5
-	.4byte _0811D300 @ case 6
-_0811D28C:
+	.4byte .LShowConfirmLyricsPrompt_Case0 @ case 0
+	.4byte .LShowConfirmLyricsPrompt_Case1 @ case 1
+	.4byte .LShowConfirmLyricsPrompt_Case2 @ case 2
+	.4byte .LShowConfirmLyricsPrompt_Case3 @ case 3
+	.4byte .LShowConfirmLyricsPrompt_Case4 @ case 4
+	.4byte .LShowConfirmLyricsPrompt_Case5 @ case 5
+	.4byte .LShowConfirmLyricsPrompt_Case6 @ case 6
+.LShowConfirmLyricsPrompt_Case0:
 	bl sub_0811DBA8
 	b _0811D2D8
-_0811D292:
+.LShowConfirmLyricsPrompt_Case1:
 	bl DestroyWordSelectCursorSprite
 	bl HideScrollIndicators
 	bl HideStartSelectButtons
 	bl ClearWordSelectWindow
 	b _0811D2D8
-_0811D2A4:
+.LShowConfirmLyricsPrompt_Case2:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5477,7 +5477,7 @@ _0811D2A4:
 	movs r0, #3
 	bl InitLowerWindowAnim
 	b _0811D2D8
-_0811D2B6:
+.LShowConfirmLyricsPrompt_Case3:
 	bl UpdateLowerWindowAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5485,7 +5485,7 @@ _0811D2B6:
 	movs r0, #3
 	bl PrintEasyChatStdMessage
 	b _0811D2D8
-_0811D2C8:
+.LShowConfirmLyricsPrompt_Case4:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5501,7 +5501,7 @@ _0811D2D8:
 	b _0811D308
 	.align 2, 0
 _0811D2E4: .4byte 0x02039DE8
-_0811D2E8:
+.LShowConfirmLyricsPrompt_Case5:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5512,7 +5512,7 @@ _0811D2E8:
 	ldrh r0, [r1]
 	adds r0, #1
 	strh r0, [r1]
-_0811D300:
+.LShowConfirmLyricsPrompt_Case6:
 	movs r0, #0
 	b _0811D30A
 	.align 2, 0
@@ -5542,18 +5542,18 @@ ReturnToKeyboard: @ 0x0811D310
 _0811D328: .4byte 0x02039DE8
 _0811D32C: .4byte 0x0811D330
 _0811D330: @ jump table
-	.4byte _0811D344 @ case 0
-	.4byte _0811D356 @ case 1
-	.4byte _0811D368 @ case 2
-	.4byte _0811D378 @ case 3
-	.4byte _0811D398 @ case 4
-_0811D344:
+	.4byte .LReturnToKeyboard_Case0 @ case 0
+	.4byte .LReturnToKeyboard_Case1 @ case 1
+	.4byte .LReturnToKeyboard_Case2 @ case 2
+	.4byte .LReturnToKeyboard_Case3 @ case 3
+	.4byte .LReturnToKeyboard_Case4 @ case 4
+.LReturnToKeyboard_Case0:
 	bl DestroyWordSelectCursorSprite
 	bl HideScrollIndicators
 	bl HideStartSelectButtons
 	bl ClearWordSelectWindow
 	b _0811D386
-_0811D356:
+.LReturnToKeyboard_Case1:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5561,14 +5561,14 @@ _0811D356:
 	movs r0, #4
 	bl InitLowerWindowAnim
 	b _0811D386
-_0811D368:
+.LReturnToKeyboard_Case2:
 	bl UpdateLowerWindowAnim
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0811D3C4
 	bl PrintKeyboardText
 	b _0811D386
-_0811D378:
+.LReturnToKeyboard_Case3:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5583,7 +5583,7 @@ _0811D386:
 	b _0811D3C4
 	.align 2, 0
 _0811D394: .4byte 0x02039DE8
-_0811D398:
+.LReturnToKeyboard_Case4:
 	bl ShowSideWindow
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -6437,49 +6437,49 @@ PrintEasyChatStdMessage: @ 0x0811D9D8
 	.align 2, 0
 _0811D9F4: .4byte 0x0811D9F8
 _0811D9F8: @ jump table
-	.4byte _0811DA20 @ case 0
-	.4byte _0811DA3E @ case 1
-	.4byte _0811DA2A @ case 2
-	.4byte _0811DA34 @ case 3
-	.4byte _0811DA48 @ case 4
-	.4byte _0811DA54 @ case 5
-	.4byte _0811DA60 @ case 6
-	.4byte _0811DA70 @ case 7
-	.4byte _0811DA7C @ case 8
-	.4byte _0811DA88 @ case 9
-_0811DA20:
+	.4byte .LPrintEasyChatStdMessage_Case0 @ case 0
+	.4byte .LPrintEasyChatStdMessage_Case1 @ case 1
+	.4byte .LPrintEasyChatStdMessage_Case2 @ case 2
+	.4byte .LPrintEasyChatStdMessage_Case3 @ case 3
+	.4byte .LPrintEasyChatStdMessage_Case4 @ case 4
+	.4byte .LPrintEasyChatStdMessage_Case5 @ case 5
+	.4byte .LPrintEasyChatStdMessage_Case6 @ case 6
+	.4byte .LPrintEasyChatStdMessage_Case7 @ case 7
+	.4byte .LPrintEasyChatStdMessage_Case8 @ case 8
+	.4byte .LPrintEasyChatStdMessage_Case9 @ case 9
+.LPrintEasyChatStdMessage_Case0:
 	add r1, sp, #0x10
 	add r0, sp, #0xc
 	bl GetEasyChatInstructionsText
 	b _0811DA90
-_0811DA2A:
+.LPrintEasyChatStdMessage_Case2:
 	add r1, sp, #0x10
 	add r0, sp, #0xc
 	bl GetEasyChatConfirmExitText
 	b _0811DA90
-_0811DA34:
+.LPrintEasyChatStdMessage_Case3:
 	add r1, sp, #0x10
 	add r0, sp, #0xc
 	bl GetEasyChatConfirmText
 	b _0811DA90
-_0811DA3E:
+.LPrintEasyChatStdMessage_Case1:
 	add r1, sp, #0x10
 	add r0, sp, #0xc
 	bl GetEasyChatConfirmDeletionText
 	b _0811DA90
-_0811DA48:
+.LPrintEasyChatStdMessage_Case4:
 	ldr r0, _0811DA50
 	str r0, [sp, #0xc]
 	b _0811DA90
 	.align 2, 0
 _0811DA50: .4byte 0x085CBCD0
-_0811DA54:
+.LPrintEasyChatStdMessage_Case5:
 	ldr r0, _0811DA5C
 	str r0, [sp, #0xc]
 	b _0811DA90
 	.align 2, 0
 _0811DA5C: .4byte 0x085CBCE0
-_0811DA60:
+.LPrintEasyChatStdMessage_Case6:
 	ldr r0, _0811DA68
 	str r0, [sp, #0xc]
 	ldr r0, _0811DA6C
@@ -6487,19 +6487,19 @@ _0811DA60:
 	.align 2, 0
 _0811DA68: .4byte 0x085CBB1B
 _0811DA6C: .4byte 0x085CBB2F
-_0811DA70:
+.LPrintEasyChatStdMessage_Case7:
 	ldr r0, _0811DA78
 	str r0, [sp, #0xc]
 	b _0811DA90
 	.align 2, 0
 _0811DA78: .4byte 0x085CBCEF
-_0811DA7C:
+.LPrintEasyChatStdMessage_Case8:
 	ldr r0, _0811DA84
 	str r0, [sp, #0xc]
 	b _0811DA90
 	.align 2, 0
 _0811DA84: .4byte 0x085CBB4E
-_0811DA88:
+.LPrintEasyChatStdMessage_Case9:
 	ldr r0, _0811DADC
 	str r0, [sp, #0xc]
 	ldr r0, _0811DAE0
@@ -7486,14 +7486,14 @@ InitLowerWindowAnim: @ 0x0811E1E0
 _0811E1F4: .4byte 0x02039DE8
 _0811E1F8: .4byte 0x0811E1FC
 _0811E1FC: @ jump table
-	.4byte _0811E218 @ case 0
-	.4byte _0811E22C @ case 1
-	.4byte _0811E23C @ case 2
-	.4byte _0811E250 @ case 3
-	.4byte _0811E264 @ case 4
-	.4byte _0811E278 @ case 5
-	.4byte _0811E28C @ case 6
-_0811E218:
+	.4byte .LInitLowerWindowAnim_Case0 @ case 0
+	.4byte .LInitLowerWindowAnim_Case1 @ case 1
+	.4byte .LInitLowerWindowAnim_Case2 @ case 2
+	.4byte .LInitLowerWindowAnim_Case3 @ case 3
+	.4byte .LInitLowerWindowAnim_Case4 @ case 4
+	.4byte .LInitLowerWindowAnim_Case5 @ case 5
+	.4byte .LInitLowerWindowAnim_Case6 @ case 6
+.LInitLowerWindowAnim_Case0:
 	ldr r1, _0811E228
 	ldr r2, [r1]
 	movs r0, #0
@@ -7503,7 +7503,7 @@ _0811E218:
 	b _0811E298
 	.align 2, 0
 _0811E228: .4byte 0x02039DE8
-_0811E22C:
+.LInitLowerWindowAnim_Case1:
 	ldr r1, _0811E238
 	ldr r2, [r1]
 	movs r3, #0
@@ -7511,7 +7511,7 @@ _0811E22C:
 	b _0811E258
 	.align 2, 0
 _0811E238: .4byte 0x02039DE8
-_0811E23C:
+.LInitLowerWindowAnim_Case2:
 	ldr r1, _0811E24C
 	ldr r2, [r1]
 	movs r0, #0xb
@@ -7521,7 +7521,7 @@ _0811E23C:
 	b _0811E298
 	.align 2, 0
 _0811E24C: .4byte 0x02039DE8
-_0811E250:
+.LInitLowerWindowAnim_Case3:
 	ldr r1, _0811E260
 	ldr r2, [r1]
 	movs r3, #0
@@ -7533,7 +7533,7 @@ _0811E258:
 	b _0811E29A
 	.align 2, 0
 _0811E260: .4byte 0x02039DE8
-_0811E264:
+.LInitLowerWindowAnim_Case4:
 	ldr r1, _0811E274
 	ldr r2, [r1]
 	movs r0, #0x11
@@ -7543,7 +7543,7 @@ _0811E264:
 	b _0811E298
 	.align 2, 0
 _0811E274: .4byte 0x02039DE8
-_0811E278:
+.LInitLowerWindowAnim_Case5:
 	ldr r1, _0811E288
 	ldr r2, [r1]
 	movs r0, #0x12
@@ -7553,7 +7553,7 @@ _0811E278:
 	b _0811E298
 	.align 2, 0
 _0811E288: .4byte 0x02039DE8
-_0811E28C:
+.LInitLowerWindowAnim_Case6:
 	ldr r1, _0811E2B4
 	ldr r2, [r1]
 	movs r0, #0x16
@@ -7641,54 +7641,54 @@ _0811E312:
 _0811E31C: .4byte 0x0811E320
 _0811E320: @ jump table
 	.4byte _0811E42E @ case 0
-	.4byte _0811E37C @ case 1
-	.4byte _0811E384 @ case 2
-	.4byte _0811E38C @ case 3
-	.4byte _0811E394 @ case 4
-	.4byte _0811E39C @ case 5
-	.4byte _0811E3A4 @ case 6
-	.4byte _0811E414 @ case 7
-	.4byte _0811E406 @ case 8
-	.4byte _0811E3F8 @ case 9
-	.4byte _0811E3EA @ case 10
-	.4byte _0811E3B2 @ case 11
-	.4byte _0811E3BA @ case 12
-	.4byte _0811E3C2 @ case 13
-	.4byte _0811E3CA @ case 14
-	.4byte _0811E3D2 @ case 15
-	.4byte _0811E3DA @ case 16
-	.4byte _0811E3E2 @ case 17
-	.4byte _0811E3EA @ case 18
-	.4byte _0811E3F8 @ case 19
-	.4byte _0811E406 @ case 20
-	.4byte _0811E414 @ case 21
-	.4byte _0811E422 @ case 22
-_0811E37C:
+	.4byte .LDrawLowerWindowFrame_Case1 @ case 1
+	.4byte .LDrawLowerWindowFrame_Case2 @ case 2
+	.4byte .LDrawLowerWindowFrame_Case3 @ case 3
+	.4byte .LDrawLowerWindowFrame_Case4 @ case 4
+	.4byte .LDrawLowerWindowFrame_Case5 @ case 5
+	.4byte .LDrawLowerWindowFrame_Case6 @ case 6
+	.4byte .LDrawLowerWindowFrame_Case7_21 @ case 7
+	.4byte .LDrawLowerWindowFrame_Case8_20 @ case 8
+	.4byte .LDrawLowerWindowFrame_Case9_19 @ case 9
+	.4byte .LDrawLowerWindowFrame_Case10_18 @ case 10
+	.4byte .LDrawLowerWindowFrame_Case11 @ case 11
+	.4byte .LDrawLowerWindowFrame_Case12 @ case 12
+	.4byte .LDrawLowerWindowFrame_Case13 @ case 13
+	.4byte .LDrawLowerWindowFrame_Case14 @ case 14
+	.4byte .LDrawLowerWindowFrame_Case15 @ case 15
+	.4byte .LDrawLowerWindowFrame_Case16 @ case 16
+	.4byte .LDrawLowerWindowFrame_Case17 @ case 17
+	.4byte .LDrawLowerWindowFrame_Case10_18 @ case 18
+	.4byte .LDrawLowerWindowFrame_Case9_19 @ case 19
+	.4byte .LDrawLowerWindowFrame_Case8_20 @ case 20
+	.4byte .LDrawLowerWindowFrame_Case7_21 @ case 21
+	.4byte .LDrawLowerWindowFrame_Case22 @ case 22
+.LDrawLowerWindowFrame_Case1:
 	movs r0, #0xb
 	movs r1, #0xe
 	movs r2, #3
 	b _0811E3AA
-_0811E384:
+.LDrawLowerWindowFrame_Case2:
 	movs r0, #9
 	movs r1, #0xe
 	movs r2, #7
 	b _0811E3AA
-_0811E38C:
+.LDrawLowerWindowFrame_Case3:
 	movs r0, #7
 	movs r1, #0xe
 	movs r2, #0xb
 	b _0811E3AA
-_0811E394:
+.LDrawLowerWindowFrame_Case4:
 	movs r0, #5
 	movs r1, #0xe
 	movs r2, #0xf
 	b _0811E3AA
-_0811E39C:
+.LDrawLowerWindowFrame_Case5:
 	movs r0, #3
 	movs r1, #0xe
 	movs r2, #0x13
 	b _0811E3AA
-_0811E3A4:
+.LDrawLowerWindowFrame_Case6:
 	movs r0, #1
 	movs r1, #0xe
 	movs r2, #0x17
@@ -7696,42 +7696,42 @@ _0811E3AA:
 	movs r3, #2
 	bl BufferLowerWindowFrame
 	b _0811E42E
-_0811E3B2:
+.LDrawLowerWindowFrame_Case11:
 	movs r0, #1
 	movs r1, #0xa
 	movs r2, #0x18
 	b _0811E3F0
-_0811E3BA:
+.LDrawLowerWindowFrame_Case12:
 	movs r0, #1
 	movs r1, #0xa
 	movs r2, #0x19
 	b _0811E3F0
-_0811E3C2:
+.LDrawLowerWindowFrame_Case13:
 	movs r0, #1
 	movs r1, #0xa
 	movs r2, #0x1a
 	b _0811E3F0
-_0811E3CA:
+.LDrawLowerWindowFrame_Case14:
 	movs r0, #1
 	movs r1, #0xa
 	movs r2, #0x1b
 	b _0811E3F0
-_0811E3D2:
+.LDrawLowerWindowFrame_Case15:
 	movs r0, #1
 	movs r1, #0xa
 	movs r2, #0x1c
 	b _0811E3F0
-_0811E3DA:
+.LDrawLowerWindowFrame_Case16:
 	movs r0, #1
 	movs r1, #0xa
 	movs r2, #0x1d
 	b _0811E3F0
-_0811E3E2:
+.LDrawLowerWindowFrame_Case17:
 	movs r0, #0
 	movs r1, #0xa
 	movs r2, #0x1e
 	b _0811E3F0
-_0811E3EA:
+.LDrawLowerWindowFrame_Case10_18:
 	movs r0, #1
 	movs r1, #0xa
 	movs r2, #0x17
@@ -7739,28 +7739,28 @@ _0811E3F0:
 	movs r3, #0xa
 	bl BufferLowerWindowFrame
 	b _0811E42E
-_0811E3F8:
+.LDrawLowerWindowFrame_Case9_19:
 	movs r0, #1
 	movs r1, #0xb
 	movs r2, #0x17
 	movs r3, #8
 	bl BufferLowerWindowFrame
 	b _0811E42E
-_0811E406:
+.LDrawLowerWindowFrame_Case8_20:
 	movs r0, #1
 	movs r1, #0xc
 	movs r2, #0x17
 	movs r3, #6
 	bl BufferLowerWindowFrame
 	b _0811E42E
-_0811E414:
+.LDrawLowerWindowFrame_Case7_21:
 	movs r0, #1
 	movs r1, #0xd
 	movs r2, #0x17
 	movs r3, #4
 	bl BufferLowerWindowFrame
 	b _0811E42E
-_0811E422:
+.LDrawLowerWindowFrame_Case22:
 	movs r0, #1
 	movs r1, #0xe
 	movs r2, #0x17
@@ -11148,7 +11148,7 @@ IsEasyChatIndexAndGroupUnlocked: @ 0x0811FCB8
 	.align 2, 0
 _0811FCD0: .4byte 0x0811FCD4
 _0811FCD4: @ jump table
-	.4byte _0811FD2C @ case 0
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case0 @ case 0
 	.4byte _0811FD6E @ case 1
 	.4byte _0811FD6E @ case 2
 	.4byte _0811FD6E @ case 3
@@ -11168,9 +11168,9 @@ _0811FCD4: @ jump table
 	.4byte _0811FD6E @ case 17
 	.4byte _0811FD5C @ case 18
 	.4byte _0811FD5C @ case 19
-	.4byte _0811FD60 @ case 20
-	.4byte _0811FD42 @ case 21
-_0811FD2C:
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case20 @ case 20
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case21 @ case 21
+.LIsEasyChatIndexAndGroupUnlocked_Case0:
 	adds r0, r4, #0
 	bl HoennToNationalOrder
 	lsls r0, r0, #0x10
@@ -11180,7 +11180,7 @@ _0811FD2C:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	b _0811FD80
-_0811FD42:
+.LIsEasyChatIndexAndGroupUnlocked_Case21:
 	adds r0, r4, #0
 	bl GetFooterOptionXOffset
 	cmp r0, #0
@@ -11194,7 +11194,7 @@ _0811FD42:
 _0811FD5C:
 	movs r0, #1
 	b _0811FD80
-_0811FD60:
+.LIsEasyChatIndexAndGroupUnlocked_Case20:
 	lsls r0, r4, #0x18
 	lsrs r0, r0, #0x18
 	bl IsTrendySayingUnlocked

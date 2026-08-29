@@ -1637,12 +1637,12 @@ _0803010E:
 _08030130: .4byte 0x08030134
 _08030134: @ jump table
 	.4byte _08030150 @ case 0
-	.4byte _0803017C @ case 1
+	.4byte .LTask_HandleMainMenuAPressed_Case1 @ case 1
 	.4byte _08030198 @ case 2
 	.4byte _080301B0 @ case 3
-	.4byte _080301B8 @ case 4
-	.4byte _080301C0 @ case 5
-	.4byte _080301D4 @ case 6
+	.4byte .LTask_HandleMainMenuAPressed_Case4 @ case 4
+	.4byte .LTask_HandleMainMenuAPressed_Case5 @ case 5
+	.4byte .LTask_HandleMainMenuAPressed_Case6 @ case 6
 _08030150:
 	ldr r0, _0803016C
 	movs r1, #0
@@ -1662,7 +1662,7 @@ _0803016C: .4byte 0x020373B4
 _08030170: .4byte 0x020377B4
 _08030174: .4byte 0x03005B60
 _08030178: .4byte 0x080304F1
-_0803017C:
+.LTask_HandleMainMenuAPressed_Case1:
 	ldr r0, _0803018C
 	movs r1, #0
 	strh r1, [r0]
@@ -1689,12 +1689,12 @@ _080301B0:
 	b _080301C2
 	.align 2, 0
 _080301B4: .4byte 0x080180E5
-_080301B8:
+.LTask_HandleMainMenuAPressed_Case4:
 	ldr r0, _080301BC
 	b _080301C2
 	.align 2, 0
 _080301BC: .4byte 0x0817882D
-_080301C0:
+.LTask_HandleMainMenuAPressed_Case5:
 	ldr r0, _080301D0
 _080301C2:
 	bl SetMainCallback2
@@ -1703,7 +1703,7 @@ _080301C2:
 	b _08030250
 	.align 2, 0
 _080301D0: .4byte 0x08018111
-_080301D4:
+.LTask_HandleMainMenuAPressed_Case6:
 	ldr r1, _0803023C
 	mov r0, sb
 	add r0, r8
@@ -2050,16 +2050,16 @@ _08030468:
 _08030478: .4byte 0x0803047C
 _0803047C: @ jump table
 	.4byte _08030490 @ case 0
-	.4byte _08030498 @ case 1
-	.4byte _080304AC @ case 2
-	.4byte _080304C0 @ case 3
-	.4byte _080304DC @ case 4
+	.4byte .LHighlightSelectedMainMenuItem_Case1 @ case 1
+	.4byte .LHighlightSelectedMainMenuItem_Case2 @ case 2
+	.4byte .LHighlightSelectedMainMenuItem_Case3 @ case 3
+	.4byte .LHighlightSelectedMainMenuItem_Case4 @ case 4
 _08030490:
 	ldr r1, _08030494
 	b _080304CE
 	.align 2, 0
 _08030494: .4byte 0x0000013F
-_08030498:
+.LHighlightSelectedMainMenuItem_Case1:
 	cmp r6, #0
 	beq _080304A4
 	ldr r1, _080304A0
@@ -2071,7 +2071,7 @@ _080304A4:
 	b _080304CE
 	.align 2, 0
 _080304A8: .4byte 0x0000415F
-_080304AC:
+.LHighlightSelectedMainMenuItem_Case2:
 	cmp r6, #0
 	beq _080304B8
 	ldr r1, _080304B4
@@ -2083,7 +2083,7 @@ _080304B8:
 	b _080304CE
 	.align 2, 0
 _080304BC: .4byte 0x0000617F
-_080304C0:
+.LHighlightSelectedMainMenuItem_Case3:
 	cmp r6, #0
 	beq _080304CC
 	ldr r1, _080304C8
@@ -2098,7 +2098,7 @@ _080304CE:
 	b _080304E4
 	.align 2, 0
 _080304D8: .4byte 0x0000819F
-_080304DC:
+.LHighlightSelectedMainMenuItem_Case4:
 	ldr r1, _080304EC
 	movs r0, #0x44
 	bl SetGpuReg

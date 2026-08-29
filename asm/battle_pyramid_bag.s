@@ -230,34 +230,34 @@ _081C4894:
 _081C48A0: .4byte 0x03002360
 _081C48A4: .4byte 0x081C48A8
 _081C48A8: @ jump table
-	.4byte _081C48EC @ case 0
-	.4byte _081C48F6 @ case 1
-	.4byte _081C48FC @ case 2
-	.4byte _081C4902 @ case 3
-	.4byte _081C4914 @ case 4
-	.4byte _081C491A @ case 5
-	.4byte _081C492A @ case 6
-	.4byte _081C4944 @ case 7
-	.4byte _081C4950 @ case 8
-	.4byte _081C4956 @ case 9
-	.4byte _081C4964 @ case 10
-	.4byte _081C496A @ case 11
-	.4byte _081C4970 @ case 12
-	.4byte _081C4976 @ case 13
-	.4byte _081C497C @ case 14
-	.4byte _081C4982 @ case 15
-	.4byte _081C4990 @ case 16
-_081C48EC:
+	.4byte .LLoadPyramidBagMenu_Case0 @ case 0
+	.4byte .LLoadPyramidBagMenu_Case1 @ case 1
+	.4byte .LLoadPyramidBagMenu_Case2 @ case 2
+	.4byte .LLoadPyramidBagMenu_Case3 @ case 3
+	.4byte .LLoadPyramidBagMenu_Case4 @ case 4
+	.4byte .LLoadPyramidBagMenu_Case5 @ case 5
+	.4byte .LLoadPyramidBagMenu_Case6 @ case 6
+	.4byte .LLoadPyramidBagMenu_Case7 @ case 7
+	.4byte .LLoadPyramidBagMenu_Case8 @ case 8
+	.4byte .LLoadPyramidBagMenu_Case9 @ case 9
+	.4byte .LLoadPyramidBagMenu_Case10 @ case 10
+	.4byte .LLoadPyramidBagMenu_Case11 @ case 11
+	.4byte .LLoadPyramidBagMenu_Case12 @ case 12
+	.4byte .LLoadPyramidBagMenu_Case13 @ case 13
+	.4byte .LLoadPyramidBagMenu_Case14 @ case 14
+	.4byte .LLoadPyramidBagMenu_Case15 @ case 15
+	.4byte .LLoadPyramidBagMenu_Case16 @ case 16
+.LLoadPyramidBagMenu_Case0:
 	bl SetVBlankHBlankCallbacksToNull
 	bl clear_scheduled_bg_copies_to_vram
 	b _081C49AA
-_081C48F6:
+.LLoadPyramidBagMenu_Case1:
 	bl ScanlineEffect_Stop
 	b _081C49AA
-_081C48FC:
+.LLoadPyramidBagMenu_Case2:
 	bl FreeAllSpritePalettes
 	b _081C49AA
-_081C4902:
+.LLoadPyramidBagMenu_Case3:
 	bl ResetPaletteFade
 	ldr r2, _081C4910
 	ldrb r0, [r2, #8]
@@ -266,17 +266,17 @@ _081C4902:
 	b _081C49A8
 	.align 2, 0
 _081C4910: .4byte 0x02037C74
-_081C4914:
+.LLoadPyramidBagMenu_Case4:
 	bl ResetSpriteData
 	b _081C49AA
-_081C491A:
+.LLoadPyramidBagMenu_Case5:
 	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081C49AA
 	bl ResetTasks
 	b _081C49AA
-_081C492A:
+.LLoadPyramidBagMenu_Case6:
 	bl InitPyramidBagBgs
 	ldr r0, _081C493C
 	ldr r0, [r0]
@@ -288,43 +288,43 @@ _081C492A:
 	.align 2, 0
 _081C493C: .4byte 0x0203CBF8
 _081C4940: .4byte 0x00000984
-_081C4944:
+.LLoadPyramidBagMenu_Case7:
 	bl LoadPyramidBagGfx
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081C49DC
 	b _081C49AA
-_081C4950:
+.LLoadPyramidBagMenu_Case8:
 	bl InitPyramidBagWindows
 	b _081C49AA
-_081C4956:
+.LLoadPyramidBagMenu_Case9:
 	bl UpdatePyramidBagList
 	bl UpdatePyramidBagCursorPos
 	bl InitPyramidBagScroll
 	b _081C49AA
-_081C4964:
+.LLoadPyramidBagMenu_Case10:
 	bl SetBagItemsListTemplate
 	b _081C49AA
-_081C496A:
+.LLoadPyramidBagMenu_Case11:
 	bl CreatePyramidBagInputTask
 	b _081C49AA
-_081C4970:
+.LLoadPyramidBagMenu_Case12:
 	bl CreatePyramidBagSprite
 	b _081C49AA
-_081C4976:
+.LLoadPyramidBagMenu_Case13:
 	bl AddScrollArrow
 	b _081C49AA
-_081C497C:
+.LLoadPyramidBagMenu_Case14:
 	bl CreateSwapLine
 	b _081C49AA
-_081C4982:
+.LLoadPyramidBagMenu_Case15:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0x10
 	movs r2, #0
 	bl BlendPalettes
 	b _081C49AA
-_081C4990:
+.LLoadPyramidBagMenu_Case16:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -428,12 +428,12 @@ _081C4A60: .4byte 0x0203CBF8
 _081C4A64: .4byte 0x00000984
 _081C4A68: .4byte 0x081C4A6C
 _081C4A6C: @ jump table
-	.4byte _081C4A80 @ case 0
-	.4byte _081C4A9C @ case 1
-	.4byte _081C4AC0 @ case 2
-	.4byte _081C4AD0 @ case 3
-	.4byte _081C4ADC @ case 4
-_081C4A80:
+	.4byte .LLoadPyramidBagGfx_Case0 @ case 0
+	.4byte .LLoadPyramidBagGfx_Case1 @ case 1
+	.4byte .LLoadPyramidBagGfx_Case2 @ case 2
+	.4byte .LLoadPyramidBagGfx_Case3 @ case 3
+	.4byte .LLoadPyramidBagGfx_Case4 @ case 4
+.LLoadPyramidBagGfx_Case0:
 	bl reset_temp_tile_data_buffers
 	ldr r1, _081C4A98
 	movs r0, #0
@@ -445,7 +445,7 @@ _081C4A80:
 	b _081C4AE0
 	.align 2, 0
 _081C4A98: .4byte gBagScreen_Gfx
-_081C4A9C:
+.LLoadPyramidBagGfx_Case1:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -461,7 +461,7 @@ _081C4A9C:
 	.align 2, 0
 _081C4AB8: .4byte gBattlePyramidBagTilemap
 _081C4ABC: .4byte 0x0203CBF8
-_081C4AC0:
+.LLoadPyramidBagGfx_Case2:
 	ldr r0, _081C4ACC
 	movs r1, #0
 	movs r2, #0x20
@@ -469,13 +469,13 @@ _081C4AC0:
 	b _081C4AE0
 	.align 2, 0
 _081C4ACC: .4byte gBattlePyramidBagInterface_Pal
-_081C4AD0:
+.LLoadPyramidBagGfx_Case3:
 	ldr r0, _081C4AD8
 	bl LoadCompressedSpriteSheet
 	b _081C4AE0
 	.align 2, 0
 _081C4AD8: .4byte gBattlePyramidBagData_085EF81C
-_081C4ADC:
+.LLoadPyramidBagGfx_Case4:
 	bl LoadPyramidBagPalette
 _081C4AE0:
 	ldr r0, _081C4AF0

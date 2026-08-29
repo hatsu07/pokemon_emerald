@@ -5992,60 +5992,60 @@ _08048BBC: .4byte gBattleScriptCommandsData_082ECAB8
 _08048BC0: .4byte 0x02023FD6
 _08048BC4: .4byte 0x08048BC8
 _08048BC8: @ jump table
-	.4byte _08048C9C @ case 0
-	.4byte _08048D10 @ case 1
-	.4byte _08048E84 @ case 2
-	.4byte _08048D9C @ case 3
-	.4byte _08048E18 @ case 4
-	.4byte _08048EBC @ case 5
-	.4byte _08048F04 @ case 6
-	.4byte _08048FD0 @ case 7
-	.4byte _08049014 @ case 8
-	.4byte _08049014 @ case 9
-	.4byte _08049014 @ case 10
-	.4byte _08049014 @ case 11
-	.4byte _08049014 @ case 12
-	.4byte _08049014 @ case 13
-	.4byte _08049014 @ case 14
-	.4byte _0804905C @ case 15
-	.4byte _0804905C @ case 16
-	.4byte _0804905C @ case 17
-	.4byte _0804905C @ case 18
-	.4byte _0804905C @ case 19
-	.4byte _0804905C @ case 20
-	.4byte _0804905C @ case 21
-	.4byte _0804913C @ case 22
-	.4byte _08049184 @ case 23
-	.4byte _080491A4 @ case 24
-	.4byte _08049360 @ case 25
-	.4byte _0804939C @ case 26
-	.4byte _080493B8 @ case 27
-	.4byte _080493D0 @ case 28
-	.4byte _080493E8 @ case 29
-	.4byte _08049448 @ case 30
-	.4byte _08049460 @ case 31
-	.4byte _080490A8 @ case 32
-	.4byte _080490A8 @ case 33
-	.4byte _080490A8 @ case 34
-	.4byte _080490A8 @ case 35
-	.4byte _080490A8 @ case 36
-	.4byte _080490A8 @ case 37
-	.4byte _080490A8 @ case 38
-	.4byte _080490F0 @ case 39
-	.4byte _080490F0 @ case 40
-	.4byte _080490F0 @ case 41
-	.4byte _080490F0 @ case 42
-	.4byte _080490F0 @ case 43
-	.4byte _080490F0 @ case 44
-	.4byte _080490F0 @ case 45
-	.4byte _080494A4 @ case 46
-	.4byte _08049500 @ case 47
+	.4byte .LSetMoveEffect_Case0 @ case 0
+	.4byte .LSetMoveEffect_Case1 @ case 1
+	.4byte .LSetMoveEffect_Case2 @ case 2
+	.4byte .LSetMoveEffect_Case3 @ case 3
+	.4byte .LSetMoveEffect_Case4 @ case 4
+	.4byte .LSetMoveEffect_Case5 @ case 5
+	.4byte .LSetMoveEffect_Case6 @ case 6
+	.4byte .LSetMoveEffect_Case7 @ case 7
+	.4byte .LSetMoveEffect_Case8_9_10_11_12_13_14 @ case 8
+	.4byte .LSetMoveEffect_Case8_9_10_11_12_13_14 @ case 9
+	.4byte .LSetMoveEffect_Case8_9_10_11_12_13_14 @ case 10
+	.4byte .LSetMoveEffect_Case8_9_10_11_12_13_14 @ case 11
+	.4byte .LSetMoveEffect_Case8_9_10_11_12_13_14 @ case 12
+	.4byte .LSetMoveEffect_Case8_9_10_11_12_13_14 @ case 13
+	.4byte .LSetMoveEffect_Case8_9_10_11_12_13_14 @ case 14
+	.4byte .LSetMoveEffect_Case15_16_17_18_19_20_21 @ case 15
+	.4byte .LSetMoveEffect_Case15_16_17_18_19_20_21 @ case 16
+	.4byte .LSetMoveEffect_Case15_16_17_18_19_20_21 @ case 17
+	.4byte .LSetMoveEffect_Case15_16_17_18_19_20_21 @ case 18
+	.4byte .LSetMoveEffect_Case15_16_17_18_19_20_21 @ case 19
+	.4byte .LSetMoveEffect_Case15_16_17_18_19_20_21 @ case 20
+	.4byte .LSetMoveEffect_Case15_16_17_18_19_20_21 @ case 21
+	.4byte .LSetMoveEffect_Case22 @ case 22
+	.4byte .LSetMoveEffect_Case23 @ case 23
+	.4byte .LSetMoveEffect_Case24 @ case 24
+	.4byte .LSetMoveEffect_Case25 @ case 25
+	.4byte .LSetMoveEffect_Case26 @ case 26
+	.4byte .LSetMoveEffect_Case27 @ case 27
+	.4byte .LSetMoveEffect_Case28 @ case 28
+	.4byte .LSetMoveEffect_Case29 @ case 29
+	.4byte .LSetMoveEffect_Case30 @ case 30
+	.4byte .LSetMoveEffect_Case31 @ case 31
+	.4byte .LSetMoveEffect_Case32_33_34_35_36_37_38 @ case 32
+	.4byte .LSetMoveEffect_Case32_33_34_35_36_37_38 @ case 33
+	.4byte .LSetMoveEffect_Case32_33_34_35_36_37_38 @ case 34
+	.4byte .LSetMoveEffect_Case32_33_34_35_36_37_38 @ case 35
+	.4byte .LSetMoveEffect_Case32_33_34_35_36_37_38 @ case 36
+	.4byte .LSetMoveEffect_Case32_33_34_35_36_37_38 @ case 37
+	.4byte .LSetMoveEffect_Case32_33_34_35_36_37_38 @ case 38
+	.4byte .LSetMoveEffect_Case39_40_41_42_43_44_45 @ case 39
+	.4byte .LSetMoveEffect_Case39_40_41_42_43_44_45 @ case 40
+	.4byte .LSetMoveEffect_Case39_40_41_42_43_44_45 @ case 41
+	.4byte .LSetMoveEffect_Case39_40_41_42_43_44_45 @ case 42
+	.4byte .LSetMoveEffect_Case39_40_41_42_43_44_45 @ case 43
+	.4byte .LSetMoveEffect_Case39_40_41_42_43_44_45 @ case 44
+	.4byte .LSetMoveEffect_Case39_40_41_42_43_44_45 @ case 45
+	.4byte .LSetMoveEffect_Case46 @ case 46
+	.4byte .LSetMoveEffect_Case47 @ case 47
 	.4byte _080495F2 @ case 48
 	.4byte _080495F2 @ case 49
 	.4byte _080495F2 @ case 50
 	.4byte _080495F2 @ case 51
-	.4byte _080495E4 @ case 52
-_08048C9C:
+	.4byte .LSetMoveEffect_Case52 @ case 52
+.LSetMoveEffect_Case0:
 	mov r1, sb
 	ldrb r0, [r1]
 	movs r5, #0x58
@@ -6099,7 +6099,7 @@ _08048CCA:
 _08048D04: .4byte 0x02023EB8
 _08048D08: .4byte gBattleScriptCommandsData_082ECBA8
 _08048D0C: .4byte 0x02023FD6
-_08048D10:
+.LSetMoveEffect_Case1:
 	mov r4, sb
 	ldrb r2, [r4]
 	movs r4, #0x58
@@ -6162,7 +6162,7 @@ _08048D6A:
 _08048D90: .4byte 0x02023D26
 _08048D94: .4byte gBattleScriptCommandsData_082ECAB8
 _08048D98: .4byte 0x02023FD6
-_08048D9C:
+.LSetMoveEffect_Case3:
 	mov r3, sb
 	ldrb r0, [r3]
 	movs r5, #0x58
@@ -6218,7 +6218,7 @@ _08048E08: .4byte 0x02023E8E
 _08048E0C: .4byte 0x02023EB8
 _08048E10: .4byte gBattleScriptCommandsData_082ECBA8
 _08048E14: .4byte 0x02023FD6
-_08048E18:
+.LSetMoveEffect_Case4:
 	ldr r5, _08048E68
 	ldrb r0, [r5]
 	bl GetBattlerPosition
@@ -6266,7 +6266,7 @@ _08048E74: .4byte 0x0000FFFF
 _08048E78: .4byte 0x02023EB8
 _08048E7C: .4byte gBattleScriptCommandsData_082ECBA8
 _08048E80: .4byte 0x02023FD6
-_08048E84:
+.LSetMoveEffect_Case2:
 	mov r4, sb
 	ldrb r1, [r4]
 	movs r0, #0x58
@@ -6293,7 +6293,7 @@ _08048E9A:
 	b _080495F2
 	.align 2, 0
 _08048EB8: .4byte 0x02023FD6
-_08048EBC:
+.LSetMoveEffect_Case5:
 	mov r0, sb
 	ldrb r1, [r0]
 	movs r0, #0x58
@@ -6328,7 +6328,7 @@ _08048EBC:
 _08048EF8: .4byte 0x02023F0C
 _08048EFC: .4byte 0x02023E8E
 _08048F00: .4byte 0x02023FE0
-_08048F04:
+.LSetMoveEffect_Case6:
 	mov r3, sb
 	ldrb r0, [r3]
 	movs r6, #0x58
@@ -6426,7 +6426,7 @@ _08048FC0: .4byte 0x02023EB8
 _08048FC4: .4byte gBattleScriptCommandsData_082ECBA8
 _08048FC8: .4byte 0x02023FD6
 _08048FCC: .4byte gBattleScriptCommandsData_085ABAEE
-_08048FD0:
+.LSetMoveEffect_Case7:
 	ldr r1, _08049000
 	ldr r0, _08049004
 	ldr r0, [r0]
@@ -6458,7 +6458,7 @@ _08049004: .4byte 0x02023E98
 _08049008: .4byte 0x02023EB8
 _0804900C: .4byte gBattleScriptCommandsData_082ECBA8
 _08049010: .4byte 0x02023FD6
-_08049014:
+.LSetMoveEffect_Case8_9_10_11_12_13_14:
 	ldr r4, _0804904C
 	ldrb r1, [r4, #3]
 	adds r1, #0xf2
@@ -6491,7 +6491,7 @@ _0804904C: .4byte 0x02023FD6
 _08049050: .4byte 0x02024118
 _08049054: .4byte 0x02023EB8
 _08049058: .4byte 0x0828725C
-_0804905C:
+.LSetMoveEffect_Case15_16_17_18_19_20_21:
 	movs r0, #0x70
 	rsbs r0, r0, #0
 	ldr r4, _08049098
@@ -6525,7 +6525,7 @@ _08049098: .4byte 0x02023FD6
 _0804909C: .4byte 0x02024118
 _080490A0: .4byte 0x02023EB8
 _080490A4: .4byte 0x082872ED
-_080490A8:
+.LSetMoveEffect_Case32_33_34_35_36_37_38:
 	ldr r4, _080490E0
 	ldrb r1, [r4, #3]
 	adds r1, #0xda
@@ -6558,7 +6558,7 @@ _080490E0: .4byte 0x02023FD6
 _080490E4: .4byte 0x02024118
 _080490E8: .4byte 0x02023EB8
 _080490EC: .4byte 0x0828725C
-_080490F0:
+.LSetMoveEffect_Case39_40_41_42_43_44_45:
 	movs r0, #0x60
 	rsbs r0, r0, #0
 	ldr r4, _0804912C
@@ -6592,7 +6592,7 @@ _0804912C: .4byte 0x02023FD6
 _08049130: .4byte 0x02024118
 _08049134: .4byte 0x02023EB8
 _08049138: .4byte 0x082872ED
-_0804913C:
+.LSetMoveEffect_Case22:
 	mov r0, sb
 	ldrb r1, [r0]
 	movs r0, #0x58
@@ -6627,7 +6627,7 @@ _0804913C:
 _08049178: .4byte 0x02023F60
 _0804917C: .4byte 0x02023F0C
 _08049180: .4byte 0x02023E8E
-_08049184:
+.LSetMoveEffect_Case23:
 	ldr r0, _080491A0
 	ldrb r1, [r0]
 	movs r0, #0x58
@@ -6645,7 +6645,7 @@ _0804919A:
 	b _080495D4
 	.align 2, 0
 _080491A0: .4byte 0x02023EAF
-_080491A4:
+.LSetMoveEffect_Case24:
 	ldr r5, _080491DC
 	ldr r0, [r5]
 	movs r1, #0x80
@@ -6849,7 +6849,7 @@ _08049350: .4byte 0x02023EAC
 _08049354: .4byte 0x02023D08
 _08049358: .4byte 0x02023EB8
 _0804935C: .4byte 0x082899AA
-_08049360:
+.LSetMoveEffect_Case25:
 	ldr r3, _08049390
 	ldrb r1, [r3]
 	movs r0, #0x58
@@ -6877,7 +6877,7 @@ _08049360:
 _08049390: .4byte 0x02023EB0
 _08049394: .4byte 0x02023F60
 _08049398: .4byte 0x02023EAF
-_0804939C:
+.LSetMoveEffect_Case26:
 	ldr r0, _080493B4
 	ldrb r1, [r0]
 	movs r0, #0x58
@@ -6892,7 +6892,7 @@ _0804939C:
 	b _0804919A
 	.align 2, 0
 _080493B4: .4byte 0x02023EB0
-_080493B8:
+.LSetMoveEffect_Case27:
 	ldr r4, _080493C8
 	ldr r0, [r4]
 	adds r0, #1
@@ -6902,7 +6902,7 @@ _080493B8:
 	.align 2, 0
 _080493C8: .4byte 0x02023EB8
 _080493CC: .4byte 0x082894AF
-_080493D0:
+.LSetMoveEffect_Case28:
 	ldr r4, _080493E0
 	ldr r0, [r4]
 	adds r0, #1
@@ -6912,7 +6912,7 @@ _080493D0:
 	.align 2, 0
 _080493E0: .4byte 0x02023EB8
 _080493E4: .4byte 0x0828954B
-_080493E8:
+.LSetMoveEffect_Case29:
 	ldr r6, _08049438
 	ldrb r0, [r6]
 	movs r2, #0x58
@@ -6956,7 +6956,7 @@ _08049438: .4byte 0x02023EB0
 _0804943C: .4byte 0x02023D08
 _08049440: .4byte 0x02023EB8
 _08049444: .4byte 0x082898E9
-_08049448:
+.LSetMoveEffect_Case30:
 	ldr r4, _08049458
 	ldr r0, [r4]
 	adds r0, #1
@@ -6966,7 +6966,7 @@ _08049448:
 	.align 2, 0
 _08049458: .4byte 0x02023EB8
 _0804945C: .4byte 0x0828969F
-_08049460:
+.LSetMoveEffect_Case31:
 	ldr r4, _08049490
 	ldr r0, _08049494
 	ldr r0, [r0]
@@ -6995,7 +6995,7 @@ _08049494: .4byte 0x02023E98
 _08049498: .4byte 0x02023EB8
 _0804949C: .4byte gBattleScriptCommandsData_082ECBA8
 _080494A0: .4byte 0x02023FD6
-_080494A4:
+.LSetMoveEffect_Case46:
 	mov r4, sb
 	ldrb r0, [r4]
 	movs r5, #0x58
@@ -7040,7 +7040,7 @@ _080494C0:
 	.align 2, 0
 _080494F8: .4byte 0x02023F0C
 _080494FC: .4byte 0x02023E8E
-_08049500:
+.LSetMoveEffect_Case47:
 	mov r4, sb
 	ldrb r3, [r4]
 	movs r5, #0x58
@@ -7144,7 +7144,7 @@ _080495D4:
 	b _080495F2
 	.align 2, 0
 _080495E0: .4byte 0x02023EB8
-_080495E4:
+.LSetMoveEffect_Case52:
 	ldr r4, _08049608
 	ldr r0, [r4]
 	adds r0, #1
@@ -8138,13 +8138,13 @@ _08049DC8: .4byte 0x02023EB8
 _08049DCC: .4byte 0x02023D28
 _08049DD0: .4byte 0x08049DD4
 _08049DD4: @ jump table
-	.4byte _08049DEC @ case 0
-	.4byte _08049DFC @ case 1
-	.4byte _08049E0C @ case 2
-	.4byte _08049E1C @ case 3
-	.4byte _08049E2C @ case 4
-	.4byte _08049E40 @ case 5
-_08049DEC:
+	.4byte .Latk20_jumpifstat_Case0 @ case 0
+	.4byte .Latk20_jumpifstat_Case1 @ case 1
+	.4byte .Latk20_jumpifstat_Case2 @ case 2
+	.4byte .Latk20_jumpifstat_Case3 @ case 3
+	.4byte .Latk20_jumpifstat_Case4 @ case 4
+	.4byte .Latk20_jumpifstat_Case5 @ case 5
+.Latk20_jumpifstat_Case0:
 	ldr r0, _08049DF8
 	ldr r0, [r0]
 	ldrb r0, [r0, #4]
@@ -8153,7 +8153,7 @@ _08049DEC:
 	b _08049E4C
 	.align 2, 0
 _08049DF8: .4byte 0x02023EB8
-_08049DFC:
+.Latk20_jumpifstat_Case1:
 	ldr r0, _08049E08
 	ldr r0, [r0]
 	ldrb r0, [r0, #4]
@@ -8162,7 +8162,7 @@ _08049DFC:
 	b _08049E4C
 	.align 2, 0
 _08049E08: .4byte 0x02023EB8
-_08049E0C:
+.Latk20_jumpifstat_Case2:
 	ldr r0, _08049E18
 	ldr r0, [r0]
 	ldrb r0, [r0, #4]
@@ -8171,7 +8171,7 @@ _08049E0C:
 	b _08049E4C
 	.align 2, 0
 _08049E18: .4byte 0x02023EB8
-_08049E1C:
+.Latk20_jumpifstat_Case3:
 	ldr r0, _08049E28
 	ldr r0, [r0]
 	ldrb r0, [r0, #4]
@@ -8180,7 +8180,7 @@ _08049E1C:
 	b _08049E4C
 	.align 2, 0
 _08049E28: .4byte 0x02023EB8
-_08049E2C:
+.Latk20_jumpifstat_Case4:
 	ldr r0, _08049E3C
 	ldr r0, [r0]
 	ldrb r0, [r0, #4]
@@ -8190,7 +8190,7 @@ _08049E2C:
 	b _08049E4C
 	.align 2, 0
 _08049E3C: .4byte 0x02023EB8
-_08049E40:
+.Latk20_jumpifstat_Case5:
 	ldr r0, _08049E74
 	ldr r0, [r0]
 	ldrb r0, [r0, #4]
@@ -8398,14 +8398,14 @@ _08049FC0: .4byte 0x020240A2
 _08049FC4: .4byte 0x02024118
 _08049FC8: .4byte 0x08049FCC
 _08049FCC: @ jump table
-	.4byte _08049FE8 @ case 0
-	.4byte _0804A054 @ case 1
-	.4byte _0804A16E @ case 2
-	.4byte _0804A480 @ case 3
-	.4byte _0804A584 @ case 4
-	.4byte _0804A870 @ case 5
-	.4byte _0804A8B8 @ case 6
-_08049FE8:
+	.4byte .Latk23_getexp_Case0 @ case 0
+	.4byte .Latk23_getexp_Case1 @ case 1
+	.4byte .Latk23_getexp_Case2 @ case 2
+	.4byte .Latk23_getexp_Case3 @ case 3
+	.4byte .Latk23_getexp_Case4 @ case 4
+	.4byte .Latk23_getexp_Case5 @ case 5
+	.4byte .Latk23_getexp_Case6 @ case 6
+.Latk23_getexp_Case0:
 	ldr r4, _0804A038
 	ldrb r0, [r4]
 	bl GetBattlerSide
@@ -8451,7 +8451,7 @@ _0804A044: .4byte 0x02024118
 _0804A048: .4byte 0x02024140
 _0804A04C: .4byte 0x082FACB4
 _0804A050: .4byte 0x02023D12
-_0804A054:
+.Latk23_getexp_Case1:
 	movs r5, #0
 	movs r7, #0
 _0804A058:
@@ -8587,7 +8587,7 @@ _0804A156:
 	adds r0, #0x53
 	mov r2, r8
 	strb r2, [r0]
-_0804A16E:
+.Latk23_getexp_Case2:
 	ldr r0, _0804A1AC
 	ldr r0, [r0]
 	cmp r0, #0
@@ -8957,7 +8957,7 @@ _0804A470: .4byte 0x02022C1C
 _0804A474: .4byte 0x02024190
 _0804A478: .4byte 0x02023D28
 _0804A47C: .4byte 0x02023EB1
-_0804A480:
+.Latk23_getexp_Case3:
 	ldr r0, _0804A564
 	ldr r2, [r0]
 	cmp r2, #0
@@ -9073,7 +9073,7 @@ _0804A574: .4byte 0x0202414C
 _0804A578: .4byte 0x02023D08
 _0804A57C: .4byte 0x02023E94
 _0804A580: .4byte 0x02024118
-_0804A584:
+.Latk23_getexp_Case4:
 	ldr r0, _0804A81C
 	ldr r0, [r0]
 	cmp r0, #0
@@ -9418,7 +9418,7 @@ _0804A85E:
 	.align 2, 0
 _0804A868: .4byte 0x02023E94
 _0804A86C: .4byte 0x02024118
-_0804A870:
+.Latk23_getexp_Case5:
 	ldr r0, _0804A880
 	ldr r0, [r0]
 	cmp r0, #0
@@ -9454,7 +9454,7 @@ _0804A8AC:
 	b _0804A8E2
 	.align 2, 0
 _0804A8B4: .4byte 0x02024118
-_0804A8B8:
+.Latk23_getexp_Case6:
 	ldr r0, _0804A8F0
 	ldr r5, [r0]
 	cmp r5, #0
@@ -9956,39 +9956,39 @@ atk29_jumpifbyte: @ 0x0804AC38
 _0804AC7C: .4byte 0x02023EB8
 _0804AC80: .4byte 0x0804AC84
 _0804AC84: @ jump table
-	.4byte _0804AC9C @ case 0
-	.4byte _0804ACA4 @ case 1
-	.4byte _0804ACAC @ case 2
-	.4byte _0804ACB4 @ case 3
-	.4byte _0804ACBC @ case 4
-	.4byte _0804ACC6 @ case 5
-_0804AC9C:
+	.4byte .Latk29_jumpifbyte_Case0 @ case 0
+	.4byte .Latk29_jumpifbyte_Case1 @ case 1
+	.4byte .Latk29_jumpifbyte_Case2 @ case 2
+	.4byte .Latk29_jumpifbyte_Case3 @ case 3
+	.4byte .Latk29_jumpifbyte_Case4 @ case 4
+	.4byte .Latk29_jumpifbyte_Case5 @ case 5
+.Latk29_jumpifbyte_Case0:
 	ldrb r0, [r5]
 	cmp r0, r4
 	bne _0804ACD0
 	b _0804ACCE
-_0804ACA4:
+.Latk29_jumpifbyte_Case1:
 	ldrb r0, [r5]
 	cmp r0, r4
 	beq _0804ACD0
 	b _0804ACCE
-_0804ACAC:
+.Latk29_jumpifbyte_Case2:
 	ldrb r0, [r5]
 	cmp r0, r4
 	bls _0804ACD0
 	b _0804ACCE
-_0804ACB4:
+.Latk29_jumpifbyte_Case3:
 	ldrb r0, [r5]
 	cmp r0, r4
 	bhs _0804ACD0
 	b _0804ACCE
-_0804ACBC:
+.Latk29_jumpifbyte_Case4:
 	ldrb r0, [r5]
 	ands r4, r0
 	cmp r4, #0
 	beq _0804ACD0
 	b _0804ACCE
-_0804ACC6:
+.Latk29_jumpifbyte_Case5:
 	ldrb r0, [r5]
 	ands r4, r0
 	cmp r4, #0
@@ -10045,39 +10045,39 @@ atk2A_jumpifhalfword: @ 0x0804ACD8
 _0804AD24: .4byte 0x02023EB8
 _0804AD28: .4byte 0x0804AD2C
 _0804AD2C: @ jump table
-	.4byte _0804AD44 @ case 0
-	.4byte _0804AD4C @ case 1
-	.4byte _0804AD54 @ case 2
-	.4byte _0804AD5C @ case 3
-	.4byte _0804AD64 @ case 4
-	.4byte _0804AD6E @ case 5
-_0804AD44:
+	.4byte .Latk2A_jumpifhalfword_Case0 @ case 0
+	.4byte .Latk2A_jumpifhalfword_Case1 @ case 1
+	.4byte .Latk2A_jumpifhalfword_Case2 @ case 2
+	.4byte .Latk2A_jumpifhalfword_Case3 @ case 3
+	.4byte .Latk2A_jumpifhalfword_Case4 @ case 4
+	.4byte .Latk2A_jumpifhalfword_Case5 @ case 5
+.Latk2A_jumpifhalfword_Case0:
 	ldrh r0, [r5]
 	cmp r0, r4
 	bne _0804AD78
 	b _0804AD76
-_0804AD4C:
+.Latk2A_jumpifhalfword_Case1:
 	ldrh r0, [r5]
 	cmp r0, r4
 	beq _0804AD78
 	b _0804AD76
-_0804AD54:
+.Latk2A_jumpifhalfword_Case2:
 	ldrh r0, [r5]
 	cmp r0, r4
 	bls _0804AD78
 	b _0804AD76
-_0804AD5C:
+.Latk2A_jumpifhalfword_Case3:
 	ldrh r0, [r5]
 	cmp r0, r4
 	bhs _0804AD78
 	b _0804AD76
-_0804AD64:
+.Latk2A_jumpifhalfword_Case4:
 	ldrh r0, [r5]
 	ands r4, r0
 	cmp r4, #0
 	beq _0804AD78
 	b _0804AD76
-_0804AD6E:
+.Latk2A_jumpifhalfword_Case5:
 	ldrh r0, [r5]
 	ands r4, r0
 	cmp r4, #0
@@ -10140,39 +10140,39 @@ atk2B_jumpifword: @ 0x0804AD80
 _0804ADD8: .4byte 0x02023EB8
 _0804ADDC: .4byte 0x0804ADE0
 _0804ADE0: @ jump table
-	.4byte _0804ADF8 @ case 0
-	.4byte _0804AE00 @ case 1
-	.4byte _0804AE08 @ case 2
-	.4byte _0804AE10 @ case 3
-	.4byte _0804AE18 @ case 4
-	.4byte _0804AE22 @ case 5
-_0804ADF8:
+	.4byte .Latk2B_jumpifword_Case0 @ case 0
+	.4byte .Latk2B_jumpifword_Case1 @ case 1
+	.4byte .Latk2B_jumpifword_Case2 @ case 2
+	.4byte .Latk2B_jumpifword_Case3 @ case 3
+	.4byte .Latk2B_jumpifword_Case4 @ case 4
+	.4byte .Latk2B_jumpifword_Case5 @ case 5
+.Latk2B_jumpifword_Case0:
 	ldr r0, [r5]
 	cmp r0, r4
 	bne _0804AE2C
 	b _0804AE2A
-_0804AE00:
+.Latk2B_jumpifword_Case1:
 	ldr r0, [r5]
 	cmp r0, r4
 	beq _0804AE2C
 	b _0804AE2A
-_0804AE08:
+.Latk2B_jumpifword_Case2:
 	ldr r0, [r5]
 	cmp r0, r4
 	bls _0804AE2C
 	b _0804AE2A
-_0804AE10:
+.Latk2B_jumpifword_Case3:
 	ldr r0, [r5]
 	cmp r0, r4
 	bhs _0804AE2C
 	b _0804AE2A
-_0804AE18:
+.Latk2B_jumpifword_Case4:
 	ldr r0, [r5]
 	ands r0, r4
 	cmp r0, #0
 	beq _0804AE2C
 	b _0804AE2A
-_0804AE22:
+.Latk2B_jumpifword_Case5:
 	ldr r0, [r5]
 	ands r0, r4
 	cmp r0, #0
@@ -11720,25 +11720,25 @@ _0804B95A:
 	.align 2, 0
 _0804B964: .4byte 0x0804B968
 _0804B968: @ jump table
-	.4byte _0804B9B0 @ case 0
-	.4byte _0804BA8C @ case 1
-	.4byte _0804BB48 @ case 2
-	.4byte _0804BB6C @ case 3
-	.4byte _0804BB84 @ case 4
-	.4byte _0804BBAC @ case 5
-	.4byte _0804BBD0 @ case 6
-	.4byte _0804BC78 @ case 7
-	.4byte _0804BCEE @ case 8
-	.4byte _0804BD24 @ case 9
-	.4byte _0804BDC4 @ case 10
-	.4byte _0804BCB8 @ case 11
-	.4byte _0804BCD8 @ case 12
-	.4byte _0804BE08 @ case 13
-	.4byte _0804BE4C @ case 14
-	.4byte _0804C02C @ case 15
-	.4byte _0804C114 @ case 16
+	.4byte .Latk49_moveend_Case0 @ case 0
+	.4byte .Latk49_moveend_Case1 @ case 1
+	.4byte .Latk49_moveend_Case2 @ case 2
+	.4byte .Latk49_moveend_Case3 @ case 3
+	.4byte .Latk49_moveend_Case4 @ case 4
+	.4byte .Latk49_moveend_Case5 @ case 5
+	.4byte .Latk49_moveend_Case6 @ case 6
+	.4byte .Latk49_moveend_Case7 @ case 7
+	.4byte .Latk49_moveend_Case8 @ case 8
+	.4byte .Latk49_moveend_Case9 @ case 9
+	.4byte .Latk49_moveend_Case10 @ case 10
+	.4byte .Latk49_moveend_Case11 @ case 11
+	.4byte .Latk49_moveend_Case12 @ case 12
+	.4byte .Latk49_moveend_Case13 @ case 13
+	.4byte .Latk49_moveend_Case14 @ case 14
+	.4byte .Latk49_moveend_Case15 @ case 15
+	.4byte .Latk49_moveend_Case16 @ case 16
 	.4byte _0804C1A0 @ case 17
-_0804B9B0:
+.Latk49_moveend_Case0:
 	ldr r6, _0804BA68
 	ldr r5, _0804BA6C
 	ldrb r3, [r5]
@@ -11845,7 +11845,7 @@ _0804BA7C: .4byte 0x082ED220
 _0804BA80: .4byte 0x02023E8E
 _0804BA84: .4byte 0x02023EB8
 _0804BA88: .4byte 0x08289395
-_0804BA8C:
+.Latk49_moveend_Case1:
 	ldr r4, _0804BB28
 	ldr r6, _0804BB2C
 	ldrb r2, [r6]
@@ -11935,7 +11935,7 @@ _0804BB38: .4byte 0x02023F20
 _0804BB3C: .4byte 0x02023D08
 _0804BB40: .4byte 0x02023EB8
 _0804BB44: .4byte 0x0828980A
-_0804BB48:
+.Latk49_moveend_Case2:
 	ldr r0, _0804BB68
 	ldrb r1, [r0]
 	movs r0, #0
@@ -11954,7 +11954,7 @@ _0804BB62:
 	b _0804BDB4
 	.align 2, 0
 _0804BB68: .4byte 0x02023EB0
-_0804BB6C:
+.Latk49_moveend_Case3:
 	ldr r0, _0804BB80
 	ldrb r1, [r0]
 	movs r0, #0
@@ -11966,7 +11966,7 @@ _0804BB6C:
 	b _0804BCE2
 	.align 2, 0
 _0804BB80: .4byte 0x02023EB0
-_0804BB84:
+.Latk49_moveend_Case4:
 	movs r0, #0
 	str r0, [sp]
 	movs r0, #5
@@ -11986,7 +11986,7 @@ _0804BB9C:
 	b _0804C1A0
 	.align 2, 0
 _0804BBA8: .4byte 0x02024118
-_0804BBAC:
+.Latk49_moveend_Case5:
 	ldr r0, _0804BBCC
 	ldrb r1, [r0]
 	movs r0, #0
@@ -12005,7 +12005,7 @@ _0804BBC6:
 	b _0804BDB4
 	.align 2, 0
 _0804BBCC: .4byte 0x02023EAF
-_0804BBD0:
+.Latk49_moveend_Case6:
 	ldr r0, _0804BC60
 	ldr r0, [r0]
 	movs r1, #0x80
@@ -12091,7 +12091,7 @@ _0804BC68: .4byte 0x0000FFFF
 _0804BC6C: .4byte 0x02023F20
 _0804BC70: .4byte 0x02023D28
 _0804BC74: .4byte 0x02023EAF
-_0804BC78:
+.Latk49_moveend_Case7:
 	movs r4, #0
 	ldr r0, _0804BCAC
 	ldrb r3, [r0]
@@ -12124,7 +12124,7 @@ _0804BC9C:
 _0804BCAC: .4byte 0x02023D10
 _0804BCB0: .4byte 0x02024140
 _0804BCB4: .4byte 0x02023D28
-_0804BCB8:
+.Latk49_moveend_Case11:
 	movs r0, #3
 	movs r1, #0
 	movs r2, #0
@@ -12139,7 +12139,7 @@ _0804BCB8:
 	b _0804C1A0
 	.align 2, 0
 _0804BCD4: .4byte 0x02024118
-_0804BCD8:
+.Latk49_moveend_Case12:
 	movs r0, #4
 	movs r1, #0
 	movs r2, #0
@@ -12152,7 +12152,7 @@ _0804BCE8:
 	movs r4, #1
 	mov sl, r4
 	b _0804BDB4
-_0804BCEE:
+.Latk49_moveend_Case8:
 	ldr r1, _0804BD14
 	ldr r0, _0804BD18
 	ldrb r2, [r0]
@@ -12179,7 +12179,7 @@ _0804BD14: .4byte 0x02023F50
 _0804BD18: .4byte 0x02023EAF
 _0804BD1C: .4byte 0x000400C0
 _0804BD20: .4byte 0x02023F24
-_0804BD24:
+.Latk49_moveend_Case9:
 	ldr r0, _0804BD94
 	ldrb r1, [r0]
 	movs r0, #0x29
@@ -12253,7 +12253,7 @@ _0804BDB4:
 	b _0804C1A0
 	.align 2, 0
 _0804BDC0: .4byte 0x02024118
-_0804BDC4:
+.Latk49_moveend_Case10:
 	ldr r0, _0804BDF4
 	ldr r6, _0804BDF8
 	ldrb r2, [r6]
@@ -12285,7 +12285,7 @@ _0804BDF8: .4byte 0x02023EB0
 _0804BDFC: .4byte 0x02023D10
 _0804BE00: .4byte 0x02023F50
 _0804BE04: .4byte 0x000400C0
-_0804BE08:
+.Latk49_moveend_Case13:
 	movs r4, #0
 	ldr r0, _0804BE3C
 	ldrb r2, [r0]
@@ -12320,7 +12320,7 @@ _0804BE3C: .4byte 0x02023D10
 _0804BE40: .4byte 0x02023F60
 _0804BE44: .4byte 0xFEFFFFFF
 _0804BE48: .4byte 0x02023D78
-_0804BE4C:
+.Latk49_moveend_Case14:
 	ldr r1, _0804BF00
 	ldr r3, [r1]
 	movs r0, #0x80
@@ -12548,7 +12548,7 @@ _0804C018:
 	.align 2, 0
 _0804C024: .4byte 0x02023EF4
 _0804C028: .4byte 0x0000FFFF
-_0804C02C:
+.Latk49_moveend_Case15:
 	ldr r0, _0804C0F0
 	ldrb r1, [r0]
 	ldr r7, _0804C0F4
@@ -12658,7 +12658,7 @@ _0804C104: .4byte 0x02023F24
 _0804C108: .4byte 0x02023EB0
 _0804C10C: .4byte 0x02023F20
 _0804C110: .4byte 0x02023E90
-_0804C114:
+.Latk49_moveend_Case16:
 	ldr r5, _0804C1FC
 	ldr r2, [r5]
 	movs r0, #0x80
@@ -16042,14 +16042,14 @@ _0804DC8C: .4byte 0x02023D08
 _0804DC90: .4byte 0x02024118
 _0804DC94: .4byte 0x0804DC98
 _0804DC98: @ jump table
-	.4byte _0804DCB4 @ case 0
-	.4byte _0804DCEC @ case 1
-	.4byte _0804DD92 @ case 2
-	.4byte _0804DDE8 @ case 3
-	.4byte _0804DE14 @ case 4
-	.4byte _0804DFBC @ case 5
-	.4byte _0804DFDC @ case 6
-_0804DCB4:
+	.4byte .Latk5A_yesnoboxlearnmove_Case0 @ case 0
+	.4byte .Latk5A_yesnoboxlearnmove_Case1 @ case 1
+	.4byte .Latk5A_yesnoboxlearnmove_Case2 @ case 2
+	.4byte .Latk5A_yesnoboxlearnmove_Case3 @ case 3
+	.4byte .Latk5A_yesnoboxlearnmove_Case4 @ case 4
+	.4byte .Latk5A_yesnoboxlearnmove_Case5 @ case 5
+	.4byte .Latk5A_yesnoboxlearnmove_Case6 @ case 6
+.Latk5A_yesnoboxlearnmove_Case0:
 	movs r4, #0
 	str r4, [sp]
 	movs r0, #0x18
@@ -16073,7 +16073,7 @@ _0804DCB4:
 _0804DCE0: .4byte gText_BattleYesNoChoice
 _0804DCE4: .4byte 0x02024118
 _0804DCE8: .4byte 0x02023FD6
-_0804DCEC:
+.Latk5A_yesnoboxlearnmove_Case1:
 	ldr r0, _0804DD78
 	ldrh r1, [r0, #0x2e]
 	movs r0, #0x40
@@ -16150,7 +16150,7 @@ _0804DD8A:
 	movs r0, #5
 	bl PlaySE
 	b _0804DE3A
-_0804DD92:
+.Latk5A_yesnoboxlearnmove_Case2:
 	ldr r0, _0804DDCC
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -16188,7 +16188,7 @@ _0804DDD8: .4byte 0x0202418D
 _0804DDDC: .4byte 0x080A8BC1
 _0804DDE0: .4byte 0x02024186
 _0804DDE4: .4byte 0x02024118
-_0804DDE8:
+.Latk5A_yesnoboxlearnmove_Case3:
 	ldr r0, _0804DE08
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -16211,7 +16211,7 @@ _0804DE02:
 _0804DE08: .4byte 0x02037C74
 _0804DE0C: .4byte 0x03002360
 _0804DE10: .4byte 0x080380FD
-_0804DE14:
+.Latk5A_yesnoboxlearnmove_Case4:
 	ldr r0, _0804DE44
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -16403,7 +16403,7 @@ _0804DFAC: .4byte 0x02023F60
 _0804DFB0: .4byte 0x082FACB4
 _0804DFB4: .4byte 0x02022C90
 _0804DFB8: .4byte 0x02024140
-_0804DFBC:
+.Latk5A_yesnoboxlearnmove_Case5:
 	movs r0, #1
 	str r0, [sp]
 	movs r0, #0x18
@@ -16418,7 +16418,7 @@ _0804DFBC:
 	b _0804DFE8
 	.align 2, 0
 _0804DFD8: .4byte 0x02023EB8
-_0804DFDC:
+.Latk5A_yesnoboxlearnmove_Case6:
 	ldr r0, _0804DFF4
 	ldr r0, [r0]
 	cmp r0, #0
@@ -17868,17 +17868,17 @@ _0804EB4A:
 	.align 2, 0
 _0804EB54: .4byte 0x0804EB58
 _0804EB58: @ jump table
-	.4byte _0804EB80 @ case 0
-	.4byte _0804EBAC @ case 1
-	.4byte _0804EBC4 @ case 2
-	.4byte _0804EC18 @ case 3
-	.4byte _0804EC2C @ case 4
-	.4byte _0804EC44 @ case 5
-	.4byte _0804EC2C @ case 6
-	.4byte _0804EC64 @ case 7
-	.4byte _0804EC94 @ case 8
-	.4byte _0804ECD8 @ case 9
-_0804EB80:
+	.4byte .Latk6C_drawlvlupbox_Case0 @ case 0
+	.4byte .Latk6C_drawlvlupbox_Case1 @ case 1
+	.4byte .Latk6C_drawlvlupbox_Case2 @ case 2
+	.4byte .Latk6C_drawlvlupbox_Case3 @ case 3
+	.4byte .Latk6C_drawlvlupbox_Case4_6 @ case 4
+	.4byte .Latk6C_drawlvlupbox_Case5 @ case 5
+	.4byte .Latk6C_drawlvlupbox_Case4_6 @ case 6
+	.4byte .Latk6C_drawlvlupbox_Case7 @ case 7
+	.4byte .Latk6C_drawlvlupbox_Case8 @ case 8
+	.4byte .Latk6C_drawlvlupbox_Case9 @ case 9
+.Latk6C_drawlvlupbox_Case0:
 	ldr r1, _0804EBA4
 	movs r0, #0x60
 	strh r0, [r1]
@@ -17896,7 +17896,7 @@ _0804EB80:
 	.align 2, 0
 _0804EBA4: .4byte 0x02022AD2
 _0804EBA8: .4byte 0x02024118
-_0804EBAC:
+.Latk6C_drawlvlupbox_Case1:
 	bl SlideInLevelUpBanner
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -17909,7 +17909,7 @@ _0804EBB8:
 	b _0804ED0A
 	.align 2, 0
 _0804EBC0: .4byte 0x02024118
-_0804EBC4:
+.Latk6C_drawlvlupbox_Case2:
 	ldr r1, _0804EC0C
 	movs r0, #0
 	strh r0, [r1]
@@ -17945,7 +17945,7 @@ _0804EBC4:
 _0804EC0C: .4byte 0x02022ACC
 _0804EC10: .4byte 0x02022ACE
 _0804EC14: .4byte 0x02024118
-_0804EC18:
+.Latk6C_drawlvlupbox_Case3:
 	bl DrawLevelUpWindow1
 	movs r0, #0xd
 	bl PutWindowTilemap
@@ -17953,7 +17953,7 @@ _0804EC18:
 	movs r1, #3
 	bl CopyWindowToVram
 	b _0804EC82
-_0804EC2C:
+.Latk6C_drawlvlupbox_Case4_6:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -17964,7 +17964,7 @@ _0804EC2C:
 	b _0804EC82
 	.align 2, 0
 _0804EC40: .4byte 0x02022ACE
-_0804EC44:
+.Latk6C_drawlvlupbox_Case5:
 	ldr r0, _0804EC60
 	ldrh r0, [r0, #0x2e]
 	cmp r0, #0
@@ -17978,7 +17978,7 @@ _0804EC44:
 	b _0804EC82
 	.align 2, 0
 _0804EC60: .4byte 0x03002360
-_0804EC64:
+.Latk6C_drawlvlupbox_Case7:
 	ldr r0, _0804EC8C
 	ldrh r0, [r0, #0x2e]
 	cmp r0, #0
@@ -18001,7 +18001,7 @@ _0804EC82:
 	.align 2, 0
 _0804EC8C: .4byte 0x03002360
 _0804EC90: .4byte 0x02024118
-_0804EC94:
+.Latk6C_drawlvlupbox_Case8:
 	bl SlideOutLevelUpBanner
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -18028,7 +18028,7 @@ _0804EC94:
 	b _0804ED0A
 	.align 2, 0
 _0804ECD4: .4byte 0x02024118
-_0804ECD8:
+.Latk6C_drawlvlupbox_Case9:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -18941,41 +18941,41 @@ _0804F3E0: .4byte 0x02023EB8
 _0804F3E4: .4byte 0x02023D08
 _0804F3E8: .4byte 0x0804F3EC
 _0804F3EC: @ jump table
-	.4byte _0804F458 @ case 0
-	.4byte _0804F468 @ case 1
-	.4byte _0804F4C8 @ case 2
-	.4byte _0804F4D8 @ case 3
-	.4byte _0804F4F0 @ case 4
-	.4byte _0804F52C @ case 5
-	.4byte _0804F564 @ case 6
-	.4byte _0804F5EC @ case 7
-	.4byte _0804F62C @ case 8
-	.4byte _0804F6D8 @ case 9
-	.4byte _0804F6F4 @ case 10
-	.4byte _0804F748 @ case 11
-	.4byte _0804F7A0 @ case 12
-	.4byte _0804F824 @ case 13
-	.4byte _0804F838 @ case 14
-	.4byte _0804F83E @ case 15
-	.4byte _0804F844 @ case 16
-	.4byte _0804F86C @ case 17
-	.4byte _0804F876 @ case 18
-	.4byte _0804F884 @ case 19
-	.4byte _0804F898 @ case 20
-	.4byte _0804F8D0 @ case 21
-	.4byte _0804F8E4 @ case 22
-	.4byte _0804F8FC @ case 23
-	.4byte _0804F928 @ case 24
-	.4byte _0804F93C @ case 25
-	.4byte _0804F968 @ case 26
-_0804F458:
+	.4byte .Latk76_various_Case0 @ case 0
+	.4byte .Latk76_various_Case1 @ case 1
+	.4byte .Latk76_various_Case2 @ case 2
+	.4byte .Latk76_various_Case3 @ case 3
+	.4byte .Latk76_various_Case4 @ case 4
+	.4byte .Latk76_various_Case5 @ case 5
+	.4byte .Latk76_various_Case6 @ case 6
+	.4byte .Latk76_various_Case7 @ case 7
+	.4byte .Latk76_various_Case8 @ case 8
+	.4byte .Latk76_various_Case9 @ case 9
+	.4byte .Latk76_various_Case10 @ case 10
+	.4byte .Latk76_various_Case11 @ case 11
+	.4byte .Latk76_various_Case12 @ case 12
+	.4byte .Latk76_various_Case13 @ case 13
+	.4byte .Latk76_various_Case14 @ case 14
+	.4byte .Latk76_various_Case15 @ case 15
+	.4byte .Latk76_various_Case16 @ case 16
+	.4byte .Latk76_various_Case17 @ case 17
+	.4byte .Latk76_various_Case18 @ case 18
+	.4byte .Latk76_various_Case19 @ case 19
+	.4byte .Latk76_various_Case20 @ case 20
+	.4byte .Latk76_various_Case21 @ case 21
+	.4byte .Latk76_various_Case22 @ case 22
+	.4byte .Latk76_various_Case23 @ case 23
+	.4byte .Latk76_various_Case24 @ case 24
+	.4byte .Latk76_various_Case25 @ case 25
+	.4byte .Latk76_various_Case26 @ case 26
+.Latk76_various_Case0:
 	ldr r0, _0804F464
 	ldrb r0, [r0]
 	bl CancelMultiTurnMoves
 	b _0804F97C
 	.align 2, 0
 _0804F464: .4byte 0x02023D08
-_0804F468:
+.Latk76_various_Case1:
 	ldr r1, _0804F4A4
 	ldr r4, _0804F4A8
 	ldrb r0, [r4]
@@ -19018,14 +19018,14 @@ _0804F4B4:
 	.align 2, 0
 _0804F4C0: .4byte 0x02023EB0
 _0804F4C4: .4byte 0x02023D08
-_0804F4C8:
+.Latk76_various_Case2:
 	bl IsRunningFromBattleImpossible
 	ldr r1, _0804F4D4
 	strb r0, [r1]
 	b _0804F97C
 	.align 2, 0
 _0804F4D4: .4byte 0x02023FD6
-_0804F4D8:
+.Latk76_various_Case3:
 	ldr r0, _0804F4E8
 	ldrh r0, [r0]
 	movs r1, #0
@@ -19036,7 +19036,7 @@ _0804F4D8:
 	.align 2, 0
 _0804F4E8: .4byte 0x02023E8E
 _0804F4EC: .4byte 0x02023EB0
-_0804F4F0:
+.Latk76_various_Case4:
 	ldr r2, _0804F510
 	ldr r1, _0804F514
 	ldr r0, _0804F518
@@ -19064,7 +19064,7 @@ _0804F520:
 	b _0804F97C
 	.align 2, 0
 _0804F528: .4byte 0x02023FD6
-_0804F52C:
+.Latk76_various_Case5:
 	ldr r4, _0804F55C
 	ldr r3, _0804F560
 	ldrb r0, [r3]
@@ -19091,7 +19091,7 @@ _0804F52C:
 	.align 2, 0
 _0804F55C: .4byte 0x02024020
 _0804F560: .4byte 0x02023D08
-_0804F564:
+.Latk76_various_Case6:
 	ldr r4, _0804F588
 	ldr r1, _0804F58C
 	ldr r0, [r1]
@@ -19163,7 +19163,7 @@ _0804F5DE:
 	.align 2, 0
 _0804F5E4: .4byte 0x02023D08
 _0804F5E8: .4byte 0x02023D28
-_0804F5EC:
+.Latk76_various_Case7:
 	ldr r0, _0804F61C
 	ldr r0, [r0]
 	movs r1, #0xb
@@ -19196,7 +19196,7 @@ _0804F61C: .4byte 0x02022C90
 _0804F620: .4byte 0x02023D28
 _0804F624: .4byte 0x02023F24
 _0804F628: .4byte 0xFFBFFFFF
-_0804F62C:
+.Latk76_various_Case8:
 	ldr r2, _0804F6BC
 	mov r8, r2
 	movs r0, #0
@@ -19280,7 +19280,7 @@ _0804F6C8: .4byte 0x02024140
 _0804F6CC: .4byte 0x082FACB4
 _0804F6D0: .4byte 0x02023D28
 _0804F6D4: .4byte gBattleScriptCommandsData_082ECE7C
-_0804F6D8:
+.Latk76_various_Case9:
 	ldr r4, _0804F6F0
 	adds r0, r4, #0
 	bl BattleArena_ShowJudgmentWindow
@@ -19294,7 +19294,7 @@ _0804F6EA:
 	b _0804F97C
 	.align 2, 0
 _0804F6F0: .4byte 0x02023FD6
-_0804F6F4:
+.Latk76_various_Case10:
 	ldr r0, _0804F72C
 	adds r0, #0x80
 	movs r1, #0
@@ -19331,7 +19331,7 @@ _0804F738: .4byte 0x02024140
 _0804F73C: .4byte 0x000002A1
 _0804F740: .4byte 0x02023D12
 _0804F744: .4byte 0x02023F60
-_0804F748:
+.Latk76_various_Case11:
 	ldr r1, _0804F788
 	movs r0, #0
 	strh r0, [r1, #0x28]
@@ -19371,7 +19371,7 @@ _0804F790: .4byte 0x082FACB4
 _0804F794: .4byte 0x02024140
 _0804F798: .4byte 0x02023D12
 _0804F79C: .4byte 0x02023F60
-_0804F7A0:
+.Latk76_various_Case12:
 	ldr r0, _0804F808
 	movs r1, #0
 	strh r1, [r0, #0x28]
@@ -19432,7 +19432,7 @@ _0804F814: .4byte 0x02024140
 _0804F818: .4byte 0x02023D12
 _0804F81C: .4byte 0x000002A1
 _0804F820: .4byte 0x02023F60
-_0804F824:
+.Latk76_various_Case13:
 	movs r0, #0
 	bl BtlController_EmitUnknownYesNoBox
 	ldr r0, _0804F834
@@ -19441,13 +19441,13 @@ _0804F824:
 	b _0804F97C
 	.align 2, 0
 _0804F834: .4byte 0x02023D08
-_0804F838:
+.Latk76_various_Case14:
 	bl DrawArenaRefereeTextBox
 	b _0804F97C
-_0804F83E:
+.Latk76_various_Case15:
 	bl RemoveArenaRefereeTextBox
 	b _0804F97C
-_0804F844:
+.Latk76_various_Case16:
 	ldr r1, _0804F860
 	ldr r0, _0804F864
 	ldr r0, [r0]
@@ -19464,12 +19464,12 @@ _0804F844:
 _0804F860: .4byte gStatusConditionStringsTable
 _0804F864: .4byte 0x02023EB8
 _0804F868: .4byte 0x02022AE0
-_0804F86C:
+.Latk76_various_Case17:
 	movs r0, #0x16
 	bl IsTextPrinterActive
 	lsls r0, r0, #0x10
 	b _0804F930
-_0804F876:
+.Latk76_various_Case18:
 	bl IsCryFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -19477,7 +19477,7 @@ _0804F876:
 	b _0804F984
 _0804F882:
 	b _0804F97C
-_0804F884:
+.Latk76_various_Case19:
 	ldr r4, _0804F890
 	movs r0, #1
 	strb r0, [r4]
@@ -19487,7 +19487,7 @@ _0804F884:
 	.align 2, 0
 _0804F890: .4byte 0x02023D08
 _0804F894: .4byte 0x02023D28
-_0804F898:
+.Latk76_various_Case20:
 	ldr r0, _0804F8C4
 	ldrb r0, [r0]
 	cmp r0, #3
@@ -19513,7 +19513,7 @@ _0804F8AE:
 _0804F8C4: .4byte 0x02023D10
 _0804F8C8: .4byte 0x02023D08
 _0804F8CC: .4byte 0x02023D28
-_0804F8D0:
+.Latk76_various_Case21:
 	ldr r0, _0804F8DC
 	ldr r1, _0804F8E0
 	movs r2, #0x55
@@ -19522,7 +19522,7 @@ _0804F8D0:
 	.align 2, 0
 _0804F8DC: .4byte 0x030074D0
 _0804F8E0: .4byte 0x0000FFFF
-_0804F8E4:
+.Latk76_various_Case22:
 	ldr r0, _0804F8F4
 	ldr r1, _0804F8F8
 	movs r2, #0x80
@@ -19532,7 +19532,7 @@ _0804F8E4:
 	.align 2, 0
 _0804F8F4: .4byte 0x030074D0
 _0804F8F8: .4byte 0x0000FFFF
-_0804F8FC:
+.Latk76_various_Case23:
 	ldr r0, _0804F918
 	ldr r2, [r0]
 	ldr r0, _0804F91C
@@ -19552,7 +19552,7 @@ _0804F918: .4byte 0x02024140
 _0804F91C: .4byte 0x000002A2
 _0804F920: .4byte 0x082FACB4
 _0804F924: .4byte 0x02023D08
-_0804F928:
+.Latk76_various_Case24:
 	ldr r0, _0804F938
 	ldrb r0, [r0]
 	bl sub_08056E6C
@@ -19562,7 +19562,7 @@ _0804F930:
 	b _0804F97C
 	.align 2, 0
 _0804F938: .4byte 0x02023D08
-_0804F93C:
+.Latk76_various_Case25:
 	ldr r0, _0804F954
 	ldrb r0, [r0]
 	bl GetBattlerSide
@@ -19583,7 +19583,7 @@ _0804F95C:
 	b _0804F97C
 	.align 2, 0
 _0804F964: .4byte 0x02023FDE
-_0804F968:
+.Latk76_various_Case26:
 	movs r1, #0xce
 	lsls r1, r1, #1
 	movs r0, #0
@@ -31518,57 +31518,57 @@ atkE4_getsecretpowereffect: @ 0x08055758
 _0805576C: .4byte 0x02022C94
 _08055770: .4byte 0x08055774
 _08055774: @ jump table
-	.4byte _08055794 @ case 0
-	.4byte _080557A0 @ case 1
-	.4byte _080557AC @ case 2
-	.4byte _080557B8 @ case 3
-	.4byte _080557C4 @ case 4
-	.4byte _080557D0 @ case 5
-	.4byte _080557DC @ case 6
-	.4byte _080557E8 @ case 7
-_08055794:
+	.4byte .LatkE4_getsecretpowereffect_Case0 @ case 0
+	.4byte .LatkE4_getsecretpowereffect_Case1 @ case 1
+	.4byte .LatkE4_getsecretpowereffect_Case2 @ case 2
+	.4byte .LatkE4_getsecretpowereffect_Case3 @ case 3
+	.4byte .LatkE4_getsecretpowereffect_Case4 @ case 4
+	.4byte .LatkE4_getsecretpowereffect_Case5 @ case 5
+	.4byte .LatkE4_getsecretpowereffect_Case6 @ case 6
+	.4byte .LatkE4_getsecretpowereffect_Case7 @ case 7
+.LatkE4_getsecretpowereffect_Case0:
 	ldr r1, _0805579C
 	movs r0, #2
 	b _080557F8
 	.align 2, 0
 _0805579C: .4byte 0x02023FD6
-_080557A0:
+.LatkE4_getsecretpowereffect_Case1:
 	ldr r1, _080557A8
 	movs r0, #1
 	b _080557F8
 	.align 2, 0
 _080557A8: .4byte 0x02023FD6
-_080557AC:
+.LatkE4_getsecretpowereffect_Case2:
 	ldr r1, _080557B4
 	movs r0, #0x1b
 	b _080557F8
 	.align 2, 0
 _080557B4: .4byte 0x02023FD6
-_080557B8:
+.LatkE4_getsecretpowereffect_Case3:
 	ldr r1, _080557C0
 	movs r0, #0x17
 	b _080557F8
 	.align 2, 0
 _080557C0: .4byte 0x02023FD6
-_080557C4:
+.LatkE4_getsecretpowereffect_Case4:
 	ldr r1, _080557CC
 	movs r0, #0x16
 	b _080557F8
 	.align 2, 0
 _080557CC: .4byte 0x02023FD6
-_080557D0:
+.LatkE4_getsecretpowereffect_Case5:
 	ldr r1, _080557D8
 	movs r0, #0x18
 	b _080557F8
 	.align 2, 0
 _080557D8: .4byte 0x02023FD6
-_080557DC:
+.LatkE4_getsecretpowereffect_Case6:
 	ldr r1, _080557E4
 	movs r0, #7
 	b _080557F8
 	.align 2, 0
 _080557E4: .4byte 0x02023FD6
-_080557E8:
+.LatkE4_getsecretpowereffect_Case7:
 	ldr r1, _080557F0
 	movs r0, #8
 	b _080557F8
@@ -32587,14 +32587,14 @@ _08055FF8: .4byte 0x02023D28
 _08055FFC: .4byte 0x02023EAC
 _08056000: .4byte 0x08056004
 _08056004: @ jump table
-	.4byte _08056020 @ case 0
-	.4byte _08056050 @ case 1
-	.4byte _08056062 @ case 2
-	.4byte _08056090 @ case 3
-	.4byte _080560C0 @ case 4
+	.4byte .LatkEF_handleballthrow_Case0 @ case 0
+	.4byte .LatkEF_handleballthrow_Case1 @ case 1
+	.4byte .LatkEF_handleballthrow_Case2 @ case 2
+	.4byte .LatkEF_handleballthrow_Case3 @ case 3
+	.4byte .LatkEF_handleballthrow_Case4 @ case 4
 	.4byte _08056082 @ case 5
 	.4byte _08056082 @ case 6
-_08056020:
+.LatkEF_handleballthrow_Case0:
 	ldr r2, _08056048
 	ldr r0, _0805604C
 	ldrb r1, [r0]
@@ -32618,7 +32618,7 @@ _08056020:
 	.align 2, 0
 _08056048: .4byte 0x02023D28
 _0805604C: .4byte 0x02023EB0
-_08056050:
+.LatkEF_handleballthrow_Case1:
 	bl GetCurrentMapType
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -32627,7 +32627,7 @@ _08056050:
 	bne _080560E2
 	movs r4, #0x23
 	b _080560E2
-_08056062:
+.LatkEF_handleballthrow_Case2:
 	ldr r2, _08056088
 	ldr r0, _0805608C
 	ldrb r1, [r0]
@@ -32650,7 +32650,7 @@ _08056082:
 	.align 2, 0
 _08056088: .4byte 0x02023D28
 _0805608C: .4byte 0x02023EB0
-_08056090:
+.LatkEF_handleballthrow_Case3:
 	ldr r2, _080560B8
 	ldr r0, _080560BC
 	ldrb r1, [r0]
@@ -32673,7 +32673,7 @@ _080560B4:
 	.align 2, 0
 _080560B8: .4byte 0x02023D28
 _080560BC: .4byte 0x02023EB0
-_080560C0:
+.LatkEF_handleballthrow_Case4:
 	ldr r0, _080560D4
 	ldrb r0, [r0, #0x13]
 	adds r0, #0xa
@@ -33177,13 +33177,13 @@ _08056504: .4byte 0x020243E8
 _08056508: .4byte 0x02023FD6
 _0805650C: .4byte 0x08056510
 _08056510: @ jump table
-	.4byte _08056528 @ case 0
-	.4byte _0805653A @ case 1
-	.4byte _08056588 @ case 2
-	.4byte _080565D8 @ case 3
-	.4byte _080565F0 @ case 4
-	.4byte _08056628 @ case 5
-_08056528:
+	.4byte .LatkF2_displaydexinfo_Case0 @ case 0
+	.4byte .LatkF2_displaydexinfo_Case1 @ case 1
+	.4byte .LatkF2_displaydexinfo_Case2 @ case 2
+	.4byte .LatkF2_displaydexinfo_Case3 @ case 3
+	.4byte .LatkF2_displaydexinfo_Case4 @ case 4
+	.4byte .LatkF2_displaydexinfo_Case5 @ case 5
+.LatkF2_displaydexinfo_Case0:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -33192,7 +33192,7 @@ _08056528:
 	movs r3, #0x10
 	bl BeginNormalPaletteFade
 	b _08056616
-_0805653A:
+.LatkF2_displaydexinfo_Case1:
 	ldr r0, _08056578
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -33227,7 +33227,7 @@ _08056578: .4byte 0x02037C74
 _0805657C: .4byte 0x02023D28
 _08056580: .4byte 0x02023EB0
 _08056584: .4byte 0x02023FD6
-_08056588:
+.LatkF2_displaydexinfo_Case2:
 	ldr r0, _080565C0
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -33262,7 +33262,7 @@ _080565C8: .4byte 0x080380FD
 _080565CC: .4byte 0x03005B60
 _080565D0: .4byte 0x02023FD6
 _080565D4: .4byte 0x080386DD
-_080565D8:
+.LatkF2_displaydexinfo_Case3:
 	bl InitBattleBgsVideo
 	bl LoadBattleTextboxAndBackground
 	ldr r1, _080565EC
@@ -33273,7 +33273,7 @@ _080565D8:
 	b _08056616
 	.align 2, 0
 _080565EC: .4byte 0x02022AD4
-_080565F0:
+.LatkF2_displaydexinfo_Case4:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -33299,7 +33299,7 @@ _08056618:
 	.align 2, 0
 _08056620: .4byte 0x0000FFFF
 _08056624: .4byte 0x02023FD6
-_08056628:
+.LatkF2_displaydexinfo_Case5:
 	ldr r0, _08056644
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -33575,12 +33575,12 @@ _08056814:
 _08056820: .4byte 0x02023FD6
 _08056824: .4byte 0x08056828
 _08056828: @ jump table
-	.4byte _0805683C @ case 0
-	.4byte _08056870 @ case 1
-	.4byte _0805690C @ case 2
-	.4byte _080569E4 @ case 3
-	.4byte _08056A3C @ case 4
-_0805683C:
+	.4byte .LatkF3_trygivecaughtmonnick_Case0 @ case 0
+	.4byte .LatkF3_trygivecaughtmonnick_Case1 @ case 1
+	.4byte .LatkF3_trygivecaughtmonnick_Case2 @ case 2
+	.4byte .LatkF3_trygivecaughtmonnick_Case3 @ case 3
+	.4byte .LatkF3_trygivecaughtmonnick_Case4 @ case 4
+.LatkF3_trygivecaughtmonnick_Case0:
 	movs r4, #0
 	str r4, [sp]
 	movs r0, #0x18
@@ -33602,7 +33602,7 @@ _0805683C:
 	.align 2, 0
 _08056868: .4byte gText_BattleYesNoChoice
 _0805686C: .4byte 0x02023FD6
-_08056870:
+.LatkF3_trygivecaughtmonnick_Case1:
 	ldr r0, _080568E8
 	ldrh r1, [r0, #0x2e]
 	movs r0, #0x40
@@ -33675,7 +33675,7 @@ _08056902:
 	b _08056A72
 	.align 2, 0
 _08056908: .4byte 0x02023FD6
-_0805690C:
+.LatkF3_trygivecaughtmonnick_Case2:
 	ldr r0, _080569C8
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -33772,7 +33772,7 @@ _080569D4: .4byte 0x020243E8
 _080569D8: .4byte 0x02024140
 _080569DC: .4byte 0x080380FD
 _080569E0: .4byte 0x02023FD6
-_080569E4:
+.LatkF3_trygivecaughtmonnick_Case3:
 	ldr r0, _08056A20
 	ldr r1, [r0, #4]
 	ldr r0, _08056A24
@@ -33810,7 +33810,7 @@ _08056A2C: .4byte 0x02023D12
 _08056A30: .4byte 0x02023EAF
 _08056A34: .4byte 0x020243E8
 _08056A38: .4byte 0x02024140
-_08056A3C:
+.LatkF3_trygivecaughtmonnick_Case4:
 	bl CalculatePlayerPartyCount
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18

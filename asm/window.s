@@ -2014,14 +2014,14 @@ SetWindowAttribute: @ 0x08003F78
 _08003F90: .4byte 0x08003F94
 _08003F94: @ jump table
 	.4byte _08004012 @ case 0
-	.4byte _08003FB4 @ case 1
-	.4byte _08003FC8 @ case 2
+	.4byte .LSetWindowAttribute_Case1 @ case 1
+	.4byte .LSetWindowAttribute_Case2 @ case 2
 	.4byte _08004012 @ case 3
 	.4byte _08004012 @ case 4
-	.4byte _08003FDC @ case 5
-	.4byte _08003FF0 @ case 6
-	.4byte _08004004 @ case 7
-_08003FB4:
+	.4byte .LSetWindowAttribute_Case5 @ case 5
+	.4byte .LSetWindowAttribute_Case6 @ case 6
+	.4byte .LSetWindowAttribute_Case7 @ case 7
+.LSetWindowAttribute_Case1:
 	ldr r1, _08003FC4
 	lsls r0, r3, #1
 	adds r0, r0, r3
@@ -2032,7 +2032,7 @@ _08003FB4:
 	b _08004014
 	.align 2, 0
 _08003FC4: .4byte 0x02020004
-_08003FC8:
+.LSetWindowAttribute_Case2:
 	ldr r1, _08003FD8
 	lsls r0, r3, #1
 	adds r0, r0, r3
@@ -2043,7 +2043,7 @@ _08003FC8:
 	b _08004014
 	.align 2, 0
 _08003FD8: .4byte 0x02020004
-_08003FDC:
+.LSetWindowAttribute_Case5:
 	ldr r1, _08003FEC
 	lsls r0, r3, #1
 	adds r0, r0, r3
@@ -2054,7 +2054,7 @@ _08003FDC:
 	b _08004014
 	.align 2, 0
 _08003FEC: .4byte 0x02020004
-_08003FF0:
+.LSetWindowAttribute_Case6:
 	ldr r1, _08004000
 	lsls r0, r3, #1
 	adds r0, r0, r3
@@ -2065,7 +2065,7 @@ _08003FF0:
 	b _08004014
 	.align 2, 0
 _08004000: .4byte 0x02020004
-_08004004:
+.LSetWindowAttribute_Case7:
 	ldr r1, _08004018
 	lsls r0, r3, #1
 	adds r0, r0, r3
@@ -2099,15 +2099,15 @@ GetWindowAttribute: @ 0x0800401C
 	.align 2, 0
 _08004034: .4byte 0x08004038
 _08004038: @ jump table
-	.4byte _08004058 @ case 0
-	.4byte _0800406C @ case 1
-	.4byte _08004080 @ case 2
-	.4byte _08004094 @ case 3
-	.4byte _080040A8 @ case 4
-	.4byte _080040BC @ case 5
-	.4byte _080040D0 @ case 6
-	.4byte _080040E4 @ case 7
-_08004058:
+	.4byte .LGetWindowAttribute_Case0 @ case 0
+	.4byte .LGetWindowAttribute_Case1 @ case 1
+	.4byte .LGetWindowAttribute_Case2 @ case 2
+	.4byte .LGetWindowAttribute_Case3 @ case 3
+	.4byte .LGetWindowAttribute_Case4 @ case 4
+	.4byte .LGetWindowAttribute_Case5 @ case 5
+	.4byte .LGetWindowAttribute_Case6 @ case 6
+	.4byte .LGetWindowAttribute_Case7 @ case 7
+.LGetWindowAttribute_Case0:
 	ldr r0, _08004068
 	lsls r1, r2, #1
 	adds r1, r1, r2
@@ -2117,7 +2117,7 @@ _08004058:
 	b _080040FA
 	.align 2, 0
 _08004068: .4byte 0x02020004
-_0800406C:
+.LGetWindowAttribute_Case1:
 	ldr r0, _0800407C
 	lsls r1, r2, #1
 	adds r1, r1, r2
@@ -2127,7 +2127,7 @@ _0800406C:
 	b _080040FA
 	.align 2, 0
 _0800407C: .4byte 0x02020004
-_08004080:
+.LGetWindowAttribute_Case2:
 	ldr r0, _08004090
 	lsls r1, r2, #1
 	adds r1, r1, r2
@@ -2137,7 +2137,7 @@ _08004080:
 	b _080040FA
 	.align 2, 0
 _08004090: .4byte 0x02020004
-_08004094:
+.LGetWindowAttribute_Case3:
 	ldr r0, _080040A4
 	lsls r1, r2, #1
 	adds r1, r1, r2
@@ -2147,7 +2147,7 @@ _08004094:
 	b _080040FA
 	.align 2, 0
 _080040A4: .4byte 0x02020004
-_080040A8:
+.LGetWindowAttribute_Case4:
 	ldr r0, _080040B8
 	lsls r1, r2, #1
 	adds r1, r1, r2
@@ -2157,7 +2157,7 @@ _080040A8:
 	b _080040FA
 	.align 2, 0
 _080040B8: .4byte 0x02020004
-_080040BC:
+.LGetWindowAttribute_Case5:
 	ldr r0, _080040CC
 	lsls r1, r2, #1
 	adds r1, r1, r2
@@ -2167,7 +2167,7 @@ _080040BC:
 	b _080040FA
 	.align 2, 0
 _080040CC: .4byte 0x02020004
-_080040D0:
+.LGetWindowAttribute_Case6:
 	ldr r0, _080040E0
 	lsls r1, r2, #1
 	adds r1, r1, r2
@@ -2177,7 +2177,7 @@ _080040D0:
 	b _080040FA
 	.align 2, 0
 _080040E0: .4byte 0x02020004
-_080040E4:
+.LGetWindowAttribute_Case7:
 	ldr r0, _080040F4
 	lsls r1, r2, #1
 	adds r1, r1, r2

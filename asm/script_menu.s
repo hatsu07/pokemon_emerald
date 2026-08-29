@@ -1654,13 +1654,13 @@ DrawLinkServicesMultichoiceMenu: @ 0x080E1F88
 	.align 2, 0
 _080E1FA0: .4byte 0x080E1FA4
 _080E1FA4: @ jump table
-	.4byte _080E2034 @ case 0
-	.4byte _080E1FFC @ case 1
-	.4byte _080E1FCC @ case 2
-	.4byte _080E1FBC @ case 3
-	.4byte _080E1FDC @ case 4
-	.4byte _080E1FEC @ case 5
-_080E1FBC:
+	.4byte .LDrawLinkServicesMultichoiceMenu_Case0 @ case 0
+	.4byte .LDrawLinkServicesMultichoiceMenu_Case1 @ case 1
+	.4byte .LDrawLinkServicesMultichoiceMenu_Case2 @ case 2
+	.4byte .LDrawLinkServicesMultichoiceMenu_Case3 @ case 3
+	.4byte .LDrawLinkServicesMultichoiceMenu_Case4 @ case 4
+	.4byte .LDrawLinkServicesMultichoiceMenu_Case5 @ case 5
+.LDrawLinkServicesMultichoiceMenu_Case3:
 	movs r0, #0
 	movs r1, #0x11
 	bl FillWindowPixelBuffer
@@ -1668,7 +1668,7 @@ _080E1FBC:
 	b _080E2006
 	.align 2, 0
 _080E1FC8: .4byte 0x0856464C
-_080E1FCC:
+.LDrawLinkServicesMultichoiceMenu_Case2:
 	movs r0, #0
 	movs r1, #0x11
 	bl FillWindowPixelBuffer
@@ -1676,7 +1676,7 @@ _080E1FCC:
 	b _080E2006
 	.align 2, 0
 _080E1FD8: .4byte 0x0856463C
-_080E1FDC:
+.LDrawLinkServicesMultichoiceMenu_Case4:
 	movs r0, #0
 	movs r1, #0x11
 	bl FillWindowPixelBuffer
@@ -1684,7 +1684,7 @@ _080E1FDC:
 	b _080E2006
 	.align 2, 0
 _080E1FE8: .4byte 0x0856465C
-_080E1FEC:
+.LDrawLinkServicesMultichoiceMenu_Case5:
 	movs r0, #0
 	movs r1, #0x11
 	bl FillWindowPixelBuffer
@@ -1692,7 +1692,7 @@ _080E1FEC:
 	b _080E2006
 	.align 2, 0
 _080E1FF8: .4byte 0x0856466C
-_080E1FFC:
+.LDrawLinkServicesMultichoiceMenu_Case1:
 	movs r0, #0
 	movs r1, #0x11
 	bl FillWindowPixelBuffer
@@ -1718,7 +1718,7 @@ _080E2006:
 	b _080E2064
 	.align 2, 0
 _080E2030: .4byte sWirelessOptions_NoRecordMixBerryCrush
-_080E2034:
+.LDrawLinkServicesMultichoiceMenu_Case0:
 	movs r0, #0
 	movs r1, #0x11
 	bl FillWindowPixelBuffer

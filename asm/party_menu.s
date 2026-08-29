@@ -267,30 +267,30 @@ _081AFEFA:
 _081AFF04: .4byte 0x03002360
 _081AFF08: .4byte 0x081AFF0C
 _081AFF0C: @ jump table
-	.4byte _081AFF68 @ case 0
-	.4byte _081AFF84 @ case 1
-	.4byte _081AFF8A @ case 2
-	.4byte _081AFFAC @ case 3
-	.4byte _081AFFB2 @ case 4
-	.4byte _081AFFC4 @ case 5
-	.4byte _081AFFD6 @ case 6
-	.4byte _081AFFE8 @ case 7
-	.4byte _081B0010 @ case 8
-	.4byte _081B002C @ case 9
-	.4byte _081B0040 @ case 10
-	.4byte _081B0064 @ case 11
-	.4byte _081B0078 @ case 12
-	.4byte _081B007E @ case 13
-	.4byte _081B0090 @ case 14
-	.4byte _081B0096 @ case 15
-	.4byte _081B00B8 @ case 16
-	.4byte _081B00D8 @ case 17
-	.4byte _081B00EC @ case 18
-	.4byte _081B0100 @ case 19
-	.4byte _081B0108 @ case 20
-	.4byte _081B0124 @ case 21
-	.4byte _081B014C @ case 22
-_081AFF68:
+	.4byte .LPartyMenuSetup_Case0 @ case 0
+	.4byte .LPartyMenuSetup_Case1 @ case 1
+	.4byte .LPartyMenuSetup_Case2 @ case 2
+	.4byte .LPartyMenuSetup_Case3 @ case 3
+	.4byte .LPartyMenuSetup_Case4 @ case 4
+	.4byte .LPartyMenuSetup_Case5 @ case 5
+	.4byte .LPartyMenuSetup_Case6 @ case 6
+	.4byte .LPartyMenuSetup_Case7 @ case 7
+	.4byte .LPartyMenuSetup_Case8 @ case 8
+	.4byte .LPartyMenuSetup_Case9 @ case 9
+	.4byte .LPartyMenuSetup_Case10 @ case 10
+	.4byte .LPartyMenuSetup_Case11 @ case 11
+	.4byte .LPartyMenuSetup_Case12 @ case 12
+	.4byte .LPartyMenuSetup_Case13 @ case 13
+	.4byte .LPartyMenuSetup_Case14 @ case 14
+	.4byte .LPartyMenuSetup_Case15 @ case 15
+	.4byte .LPartyMenuSetup_Case16 @ case 16
+	.4byte .LPartyMenuSetup_Case17 @ case 17
+	.4byte .LPartyMenuSetup_Case18 @ case 18
+	.4byte .LPartyMenuSetup_Case19 @ case 19
+	.4byte .LPartyMenuSetup_Case20 @ case 20
+	.4byte .LPartyMenuSetup_Case21 @ case 21
+	.4byte .LPartyMenuSetup_Case22 @ case 22
+.LPartyMenuSetup_Case0:
 	bl SetVBlankHBlankCallbacksToNull
 	bl ResetVramOamAndBgCntRegs
 	bl clear_scheduled_bg_copies_to_vram
@@ -301,10 +301,10 @@ _081AFF68:
 	b _081B0164
 	.align 2, 0
 _081AFF80: .4byte 0x03002360
-_081AFF84:
+.LPartyMenuSetup_Case1:
 	bl ScanlineEffect_Stop
 	b _081B015C
-_081AFF8A:
+.LPartyMenuSetup_Case2:
 	bl ResetPaletteFade
 	ldr r2, _081AFFA4
 	ldrb r0, [r2, #8]
@@ -319,10 +319,10 @@ _081AFF8A:
 	.align 2, 0
 _081AFFA4: .4byte 0x02037C74
 _081AFFA8: .4byte 0x03002360
-_081AFFAC:
+.LPartyMenuSetup_Case3:
 	bl ResetSpriteData
 	b _081B015C
-_081AFFB2:
+.LPartyMenuSetup_Case4:
 	bl FreeAllSpritePalettes
 	ldr r1, _081AFFC0
 	movs r0, #0x87
@@ -331,7 +331,7 @@ _081AFFB2:
 	b _081B0164
 	.align 2, 0
 _081AFFC0: .4byte 0x03002360
-_081AFFC4:
+.LPartyMenuSetup_Case5:
 	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -340,7 +340,7 @@ _081AFFC4:
 _081AFFD0:
 	bl ResetTasks
 	b _081B015C
-_081AFFD6:
+.LPartyMenuSetup_Case6:
 	bl SetPartyMonsAllowedInMinigame
 	ldr r1, _081AFFE4
 	movs r0, #0x87
@@ -349,7 +349,7 @@ _081AFFD6:
 	b _081B0164
 	.align 2, 0
 _081AFFE4: .4byte 0x03002360
-_081AFFE8:
+.LPartyMenuSetup_Case7:
 	bl AllocPartyMenuBg
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -368,7 +368,7 @@ _081AFFFA:
 	b _081B015C
 	.align 2, 0
 _081B000C: .4byte 0x0203CB90
-_081B0010:
+.LPartyMenuSetup_Case8:
 	bl AllocPartyMiscGfx
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -382,7 +382,7 @@ _081B001C:
 	b _081B0164
 	.align 2, 0
 _081B0028: .4byte 0x03002360
-_081B002C:
+.LPartyMenuSetup_Case9:
 	ldr r0, _081B003C
 	ldrb r0, [r0, #8]
 	lsls r0, r0, #0x1a
@@ -391,7 +391,7 @@ _081B002C:
 	b _081B015C
 	.align 2, 0
 _081B003C: .4byte 0x0203CB94
-_081B0040:
+.LPartyMenuSetup_Case10:
 	ldr r0, _081B005C
 	ldrb r0, [r0, #8]
 	lsls r0, r0, #0x1a
@@ -408,7 +408,7 @@ _081B0040:
 	.align 2, 0
 _081B005C: .4byte 0x0203CB94
 _081B0060: .4byte 0x0203CB90
-_081B0064:
+.LPartyMenuSetup_Case11:
 	bl LoadHeldItemIcons
 	ldr r1, _081B0074
 	movs r0, #0x87
@@ -417,10 +417,10 @@ _081B0064:
 	b _081B0164
 	.align 2, 0
 _081B0074: .4byte 0x03002360
-_081B0078:
+.LPartyMenuSetup_Case12:
 	bl LoadPartyMenuPokeballGfx
 	b _081B015C
-_081B007E:
+.LPartyMenuSetup_Case13:
 	bl LoadPartyMenuAilmentGfx
 	ldr r1, _081B008C
 	movs r0, #0x87
@@ -429,10 +429,10 @@ _081B007E:
 	b _081B0164
 	.align 2, 0
 _081B008C: .4byte 0x03002360
-_081B0090:
+.LPartyMenuSetup_Case14:
 	bl LoadMonIconPalettes
 	b _081B015C
-_081B0096:
+.LPartyMenuSetup_Case15:
 	bl party_menu_add_per_mon_objects
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -449,7 +449,7 @@ _081B00A2:
 	b _081B015C
 	.align 2, 0
 _081B00B4: .4byte 0x0203CB90
-_081B00B8:
+.LPartyMenuSetup_Case16:
 	bl RenderPartyMenuBoxes
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -464,7 +464,7 @@ _081B00B8:
 	b _081B015C
 	.align 2, 0
 _081B00D4: .4byte 0x0203CB90
-_081B00D8:
+.LPartyMenuSetup_Case17:
 	bl CreateCancelConfirmPokeballSprites
 	ldr r1, _081B00E8
 	movs r0, #0x87
@@ -473,7 +473,7 @@ _081B00D8:
 	b _081B0164
 	.align 2, 0
 _081B00E8: .4byte 0x03002360
-_081B00EC:
+.LPartyMenuSetup_Case18:
 	ldr r0, _081B00FC
 	ldr r0, [r0]
 	ldrb r0, [r0, #8]
@@ -483,12 +483,12 @@ _081B00EC:
 	b _081B015C
 	.align 2, 0
 _081B00FC: .4byte 0x0203CB90
-_081B0100:
+.LPartyMenuSetup_Case19:
 	movs r0, #0x87
 	lsls r0, r0, #3
 	adds r1, r2, r0
 	b _081B0164
-_081B0108:
+.LPartyMenuSetup_Case20:
 	ldr r4, _081B0120
 	ldr r0, [r4]
 	ldr r0, [r0]
@@ -501,7 +501,7 @@ _081B0108:
 	b _081B015C
 	.align 2, 0
 _081B0120: .4byte 0x0203CB90
-_081B0124:
+.LPartyMenuSetup_Case21:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0x10
@@ -520,7 +520,7 @@ _081B0124:
 	.align 2, 0
 _081B0144: .4byte 0x02037C74
 _081B0148: .4byte 0x03002360
-_081B014C:
+.LPartyMenuSetup_Case22:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -706,15 +706,15 @@ AllocPartyMiscGfx: @ 0x081B02A0
 _081B02C0: .4byte 0x0203CB90
 _081B02C4: .4byte 0x081B02C8
 _081B02C8: @ jump table
-	.4byte _081B02E8 @ case 0
-	.4byte _081B0310 @ case 1
-	.4byte _081B0330 @ case 2
-	.4byte _081B035C @ case 3
-	.4byte _081B0360 @ case 4
-	.4byte _081B0364 @ case 5
-	.4byte _081B0368 @ case 6
-	.4byte _081B036C @ case 7
-_081B02E8:
+	.4byte .LAllocPartyMiscGfx_Case0 @ case 0
+	.4byte .LAllocPartyMiscGfx_Case1 @ case 1
+	.4byte .LAllocPartyMiscGfx_Case2 @ case 2
+	.4byte .LAllocPartyMiscGfx_Case3 @ case 3
+	.4byte .LAllocPartyMiscGfx_Case4 @ case 4
+	.4byte .LAllocPartyMiscGfx_Case5 @ case 5
+	.4byte .LAllocPartyMiscGfx_Case6 @ case 6
+	.4byte .LAllocPartyMiscGfx_Case7 @ case 7
+.LAllocPartyMiscGfx_Case0:
 	ldr r4, _081B0308
 	ldr r0, _081B030C
 	mov r1, sp
@@ -731,7 +731,7 @@ _081B02E8:
 	.align 2, 0
 _081B0308: .4byte 0x0203CBAC
 _081B030C: .4byte gPartyMenuBg_Gfx
-_081B0310:
+.LAllocPartyMiscGfx_Case1:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -744,7 +744,7 @@ _081B0310:
 	.align 2, 0
 _081B0328: .4byte gPartyMenuBg_Tilemap
 _081B032C: .4byte 0x0203CBB0
-_081B0330:
+.LAllocPartyMiscGfx_Case2:
 	ldr r0, _081B0350
 	movs r2, #0xb0
 	lsls r2, r2, #1
@@ -762,19 +762,19 @@ _081B0330:
 _081B0350: .4byte gPartyMenuBg_Pal
 _081B0354: .4byte 0x020373B4
 _081B0358: .4byte 0x0203CB90
-_081B035C:
+.LAllocPartyMiscGfx_Case3:
 	movs r0, #4
 	b _081B036E
-_081B0360:
+.LAllocPartyMiscGfx_Case4:
 	movs r0, #5
 	b _081B036E
-_081B0364:
+.LAllocPartyMiscGfx_Case5:
 	movs r0, #6
 	b _081B036E
-_081B0368:
+.LAllocPartyMiscGfx_Case6:
 	movs r0, #7
 	b _081B036E
-_081B036C:
+.LAllocPartyMiscGfx_Case7:
 	movs r0, #8
 _081B036E:
 	bl PartyPaletteBufferCopy
@@ -1367,17 +1367,17 @@ DisplayPartyPokemonSelectForContest: @ 0x081B07E0
 _081B0804: .4byte 0x02024190
 _081B0808: .4byte 0x081B080C
 _081B080C: @ jump table
-	.4byte _081B0820 @ case 0
-	.4byte _081B082A @ case 1
-	.4byte _081B082A @ case 2
-	.4byte _081B0820 @ case 3
-	.4byte _081B0820 @ case 4
-_081B0820:
+	.4byte .LDisplayPartyPokemonSelectForContest_Case0_3_4 @ case 0
+	.4byte .LDisplayPartyPokemonSelectForContest_Case1_2 @ case 1
+	.4byte .LDisplayPartyPokemonSelectForContest_Case1_2 @ case 2
+	.4byte .LDisplayPartyPokemonSelectForContest_Case0_3_4 @ case 3
+	.4byte .LDisplayPartyPokemonSelectForContest_Case0_3_4 @ case 4
+.LDisplayPartyPokemonSelectForContest_Case0_3_4:
 	adds r0, r4, #0
 	movs r1, #7
 	bl DisplayPartyPokemonSelectData
 	b _081B0832
-_081B082A:
+.LDisplayPartyPokemonSelectForContest_Case1_2:
 	adds r0, r4, #0
 	movs r1, #6
 	bl DisplayPartyPokemonSelectData
@@ -2568,18 +2568,18 @@ _081B1108:
 _081B1114: .4byte 0x0203CB94
 _081B1118: .4byte 0x081B111C
 _081B111C: @ jump table
-	.4byte _081B116C @ case 0
+	.4byte .LHandleChooseMonSelection_Case0 @ case 0
 	.4byte _081B1262 @ case 1
-	.4byte _081B1208 @ case 2
-	.4byte _081B1208 @ case 3
-	.4byte _081B11E0 @ case 4
-	.4byte _081B1230 @ case 5
+	.4byte .LHandleChooseMonSelection_Case2_3 @ case 2
+	.4byte .LHandleChooseMonSelection_Case2_3 @ case 3
+	.4byte .LHandleChooseMonSelection_Case4 @ case 4
+	.4byte .LHandleChooseMonSelection_Case5 @ case 5
 	.4byte _081B1262 @ case 6
-	.4byte _081B1148 @ case 7
-	.4byte _081B123E @ case 8
-	.4byte _081B11B8 @ case 9
-	.4byte _081B124C @ case 10
-_081B1148:
+	.4byte .LHandleChooseMonSelection_Case7 @ case 7
+	.4byte .LHandleChooseMonSelection_Case8 @ case 8
+	.4byte .LHandleChooseMonSelection_Case9 @ case 9
+	.4byte .LHandleChooseMonSelection_Case10 @ case 10
+.LHandleChooseMonSelection_Case7:
 	adds r0, r4, #0
 	bl IsSelectedMonNotEgg
 	lsls r0, r0, #0x18
@@ -2596,7 +2596,7 @@ _081B1156:
 	b _081B126E
 	.align 2, 0
 _081B1168: .4byte 0x0203CB90
-_081B116C:
+.LHandleChooseMonSelection_Case0:
 	adds r0, r4, #0
 	bl IsSelectedMonNotEgg
 	lsls r0, r0, #0x18
@@ -2630,7 +2630,7 @@ _081B11A8: .4byte 0x0203CB90
 _081B11AC: .4byte 0x081B8DE1
 _081B11B0: .4byte 0x03006068
 _081B11B4: .4byte 0x081B6435
-_081B11B8:
+.LHandleChooseMonSelection_Case9:
 	adds r0, r4, #0
 	bl IsSelectedMonNotEgg
 	lsls r0, r0, #0x18
@@ -2647,7 +2647,7 @@ _081B11B8:
 	b _081B126E
 	.align 2, 0
 _081B11DC: .4byte 0x0203CB90
-_081B11E0:
+.LHandleChooseMonSelection_Case4:
 	adds r0, r4, #0
 	bl IsSelectedMonNotEgg
 	lsls r0, r0, #0x18
@@ -2664,7 +2664,7 @@ _081B11E0:
 	b _081B126E
 	.align 2, 0
 _081B1204: .4byte 0x0203CB90
-_081B1208:
+.LHandleChooseMonSelection_Case2_3:
 	adds r0, r4, #0
 	bl IsSelectedMonNotEgg
 	lsls r0, r0, #0x18
@@ -2681,19 +2681,19 @@ _081B1208:
 	b _081B126E
 	.align 2, 0
 _081B122C: .4byte 0x0203CB90
-_081B1230:
+.LHandleChooseMonSelection_Case5:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r5, #0
 	bl SwitchSelectedMons
 	b _081B126E
-_081B123E:
+.LHandleChooseMonSelection_Case8:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r5, #0
 	bl Task_ClosePartyMenu
 	b _081B126E
-_081B124C:
+.LHandleChooseMonSelection_Case10:
 	adds r0, r4, #0
 	bl IsSelectedMonNotEgg
 	lsls r0, r0, #0x18
@@ -4070,29 +4070,29 @@ ResetHPTaskData: @ 0x081B1C78
 _081B1C9C: .4byte 0x03005B68
 _081B1CA0: .4byte 0x081B1CA4
 _081B1CA4: @ jump table
-	.4byte _081B1CBC @ case 0
-	.4byte _081B1CC2 @ case 1
-	.4byte _081B1CC6 @ case 2
-	.4byte _081B1CCA @ case 3
-	.4byte _081B1CCE @ case 4
-	.4byte _081B1CD2 @ case 5
-_081B1CBC:
+	.4byte .LResetHPTaskData_Case0 @ case 0
+	.4byte .LResetHPTaskData_Case1 @ case 1
+	.4byte .LResetHPTaskData_Case2 @ case 2
+	.4byte .LResetHPTaskData_Case3 @ case 3
+	.4byte .LResetHPTaskData_Case4 @ case 4
+	.4byte .LResetHPTaskData_Case5 @ case 5
+.LResetHPTaskData_Case0:
 	strh r2, [r3]
 	strh r2, [r3, #0xa]
 	b _081B1CDA
-_081B1CC2:
+.LResetHPTaskData_Case1:
 	strh r2, [r3, #2]
 	b _081B1CDA
-_081B1CC6:
+.LResetHPTaskData_Case2:
 	strh r2, [r3, #4]
 	b _081B1CDA
-_081B1CCA:
+.LResetHPTaskData_Case3:
 	strh r2, [r3, #6]
 	b _081B1CDA
-_081B1CCE:
+.LResetHPTaskData_Case4:
 	strh r2, [r3, #8]
 	b _081B1CDA
-_081B1CD2:
+.LResetHPTaskData_Case5:
 	ldr r1, _081B1CE0
 	adds r0, r4, #0
 	bl SetTaskFuncWithFollowupFunc
@@ -6161,33 +6161,33 @@ _081B2CF2:
 _081B2D08: .4byte 0x0203CB90
 _081B2D0C: .4byte 0x081B2D10
 _081B2D10: @ jump table
-	.4byte _081B2D28 @ case 0
-	.4byte _081B2D40 @ case 1
-	.4byte _081B2D40 @ case 2
-	.4byte _081B2D30 @ case 3
-	.4byte _081B2D38 @ case 4
-	.4byte _081B2D48 @ case 5
-_081B2D28:
+	.4byte .LDisplayPartyMenuStdMessage_Case0 @ case 0
+	.4byte .LDisplayPartyMenuStdMessage_Case1_2 @ case 1
+	.4byte .LDisplayPartyMenuStdMessage_Case1_2 @ case 2
+	.4byte .LDisplayPartyMenuStdMessage_Case3 @ case 3
+	.4byte .LDisplayPartyMenuStdMessage_Case4 @ case 4
+	.4byte .LDisplayPartyMenuStdMessage_Case5 @ case 5
+.LDisplayPartyMenuStdMessage_Case0:
 	ldr r0, _081B2D2C
 	b _081B2D4A
 	.align 2, 0
 _081B2D2C: .4byte 0x085E11E0
-_081B2D30:
+.LDisplayPartyMenuStdMessage_Case3:
 	ldr r0, _081B2D34
 	b _081B2D4A
 	.align 2, 0
 _081B2D34: .4byte 0x085E11E8
-_081B2D38:
+.LDisplayPartyMenuStdMessage_Case4:
 	ldr r0, _081B2D3C
 	b _081B2D4A
 	.align 2, 0
 _081B2D3C: .4byte 0x085E11F0
-_081B2D40:
+.LDisplayPartyMenuStdMessage_Case1_2:
 	ldr r0, _081B2D44
 	b _081B2D4A
 	.align 2, 0
 _081B2D44: .4byte 0x085E11F8
-_081B2D48:
+.LDisplayPartyMenuStdMessage_Case5:
 	ldr r0, _081B2D54
 _081B2D4A:
 	bl AddWindow
@@ -6805,20 +6805,20 @@ GetPartyMenuActionsType: @ 0x081B31DC
 _081B31F8: .4byte 0x0203CB94
 _081B31FC: .4byte 0x081B3200
 _081B3200: @ jump table
-	.4byte _081B3234 @ case 0
-	.4byte _081B3250 @ case 1
+	.4byte .LGetPartyMenuActionsType_Case0 @ case 0
+	.4byte .LGetPartyMenuActionsType_Case1 @ case 1
 	.4byte _081B329E @ case 2
 	.4byte _081B329E @ case 3
-	.4byte _081B325C @ case 4
+	.4byte .LGetPartyMenuActionsType_Case4 @ case 4
 	.4byte _081B329E @ case 5
-	.4byte _081B327C @ case 6
+	.4byte .LGetPartyMenuActionsType_Case6 @ case 6
 	.4byte _081B329E @ case 7
-	.4byte _081B328E @ case 8
-	.4byte _081B3292 @ case 9
-	.4byte _081B3296 @ case 10
+	.4byte .LGetPartyMenuActionsType_Case8 @ case 8
+	.4byte .LGetPartyMenuActionsType_Case9 @ case 9
+	.4byte .LGetPartyMenuActionsType_Case10 @ case 10
 	.4byte _081B329E @ case 11
-	.4byte _081B329A @ case 12
-_081B3234:
+	.4byte .LGetPartyMenuActionsType_Case12 @ case 12
+.LGetPartyMenuActionsType_Case0:
 	bl InMultiBattleRoom
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -6832,13 +6832,13 @@ _081B3234:
 _081B324C:
 	movs r1, #1
 	b _081B32A0
-_081B3250:
+.LGetPartyMenuActionsType_Case1:
 	adds r0, r4, #0
 	bl GetPartyMenuActionsTypeInBattle
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	b _081B32A0
-_081B325C:
+.LGetPartyMenuActionsType_Case4:
 	movs r0, #9
 	ldrsb r0, [r2, r0]
 	bl GetPartySlotEntryStatus
@@ -6856,7 +6856,7 @@ _081B3274:
 _081B3278:
 	movs r1, #5
 	b _081B32A0
-_081B327C:
+.LGetPartyMenuActionsType_Case6:
 	adds r0, r4, #0
 	movs r1, #0x2d
 	bl GetMonData
@@ -6865,16 +6865,16 @@ _081B327C:
 	beq _081B32A0
 	movs r1, #7
 	b _081B32A0
-_081B328E:
+.LGetPartyMenuActionsType_Case8:
 	movs r1, #0xa
 	b _081B32A0
-_081B3292:
+.LGetPartyMenuActionsType_Case9:
 	movs r1, #0xb
 	b _081B32A0
-_081B3296:
+.LGetPartyMenuActionsType_Case10:
 	movs r1, #0xc
 	b _081B32A0
-_081B329A:
+.LGetPartyMenuActionsType_Case12:
 	movs r1, #0xd
 	b _081B32A0
 _081B329E:
@@ -10665,19 +10665,19 @@ _081B51DA:
 _081B51EC: .4byte 0x085E1654
 _081B51F0: .4byte 0x081B51F4
 _081B51F4: @ jump table
-	.4byte _081B52B4 @ case 0
+	.4byte .LCursorCb_FieldMove_Case0 @ case 0
 	.4byte _081B52C4 @ case 1
 	.4byte _081B52C4 @ case 2
-	.4byte _081B521C @ case 3
-	.4byte _081B5258 @ case 4
+	.4byte .LCursorCb_FieldMove_Case3 @ case 3
+	.4byte .LCursorCb_FieldMove_Case4 @ case 4
 	.4byte _081B52C4 @ case 5
-	.4byte _081B5214 @ case 6
-	.4byte _081B5214 @ case 7
-_081B5214:
+	.4byte .LCursorCb_FieldMove_Case6_7 @ case 6
+	.4byte .LCursorCb_FieldMove_Case6_7 @ case 7
+.LCursorCb_FieldMove_Case6_7:
 	adds r0, r6, #0
 	bl ChooseMonForSoftboiled
 	b _081B5304
-_081B521C:
+.LCursorCb_FieldMove_Case3:
 	ldr r0, _081B5248
 	ldr r1, [r0]
 	movs r0, #0x1c
@@ -10702,7 +10702,7 @@ _081B5248: .4byte 0x03005AEC
 _081B524C: .4byte 0x02021C40
 _081B5250: .4byte 0x02021C7C
 _081B5254: .4byte 0x085CA25C
-_081B5258:
+.LCursorCb_FieldMove_Case4:
 	ldr r0, _081B52A0
 	ldr r1, [r0]
 	adds r0, r1, #0
@@ -10742,7 +10742,7 @@ _081B52A4: .4byte 0x02021C40
 _081B52A8: .4byte 0x02021C7C
 _081B52AC: .4byte 0x085CA246
 _081B52B0: .4byte 0x0203CB90
-_081B52B4:
+.LCursorCb_FieldMove_Case0:
 	ldr r1, _081B52BC
 	ldr r0, _081B52C0
 	b _081B52C8
@@ -12504,26 +12504,26 @@ _081B5FC6:
 	.align 2, 0
 _081B5FD0: .4byte 0x081B5FD4
 _081B5FD4: @ jump table
-	.4byte _081B6020 @ case 0
-	.4byte _081B6034 @ case 1
-	.4byte _081B6048 @ case 2
-	.4byte _081B605C @ case 3
-	.4byte _081B6070 @ case 4
-	.4byte _081B6084 @ case 5
-	.4byte _081B6098 @ case 6
+	.4byte .LGetMedicineItemEffectMessage_Case0 @ case 0
+	.4byte .LGetMedicineItemEffectMessage_Case1 @ case 1
+	.4byte .LGetMedicineItemEffectMessage_Case2 @ case 2
+	.4byte .LGetMedicineItemEffectMessage_Case3 @ case 3
+	.4byte .LGetMedicineItemEffectMessage_Case4 @ case 4
+	.4byte .LGetMedicineItemEffectMessage_Case5 @ case 5
+	.4byte .LGetMedicineItemEffectMessage_Case6 @ case 6
 	.4byte _081B615C @ case 7
-	.4byte _081B60AC @ case 8
-	.4byte _081B60D0 @ case 9
-	.4byte _081B60C0 @ case 10
-	.4byte _081B6100 @ case 11
-	.4byte _081B6110 @ case 12
-	.4byte _081B60F0 @ case 13
-	.4byte _081B60E0 @ case 14
+	.4byte .LGetMedicineItemEffectMessage_Case8 @ case 8
+	.4byte .LGetMedicineItemEffectMessage_Case9 @ case 9
+	.4byte .LGetMedicineItemEffectMessage_Case10 @ case 10
+	.4byte .LGetMedicineItemEffectMessage_Case11 @ case 11
+	.4byte .LGetMedicineItemEffectMessage_Case12 @ case 12
+	.4byte .LGetMedicineItemEffectMessage_Case13 @ case 13
+	.4byte .LGetMedicineItemEffectMessage_Case14 @ case 14
 	.4byte _081B615C @ case 15
-	.4byte _081B6134 @ case 16
-	.4byte _081B6134 @ case 17
-	.4byte _081B6148 @ case 18
-_081B6020:
+	.4byte .LGetMedicineItemEffectMessage_Case16_17 @ case 16
+	.4byte .LGetMedicineItemEffectMessage_Case16_17 @ case 17
+	.4byte .LGetMedicineItemEffectMessage_Case18 @ case 18
+.LGetMedicineItemEffectMessage_Case0:
 	ldr r0, _081B602C
 	ldr r1, _081B6030
 	bl StringExpandPlaceholders
@@ -12531,7 +12531,7 @@ _081B6020:
 	.align 2, 0
 _081B602C: .4byte 0x02021C7C
 _081B6030: .4byte 0x085C9EA6
-_081B6034:
+.LGetMedicineItemEffectMessage_Case1:
 	ldr r0, _081B6040
 	ldr r1, _081B6044
 	bl StringExpandPlaceholders
@@ -12539,7 +12539,7 @@ _081B6034:
 	.align 2, 0
 _081B6040: .4byte 0x02021C7C
 _081B6044: .4byte 0x085C9ED4
-_081B6048:
+.LGetMedicineItemEffectMessage_Case2:
 	ldr r0, _081B6054
 	ldr r1, _081B6058
 	bl StringExpandPlaceholders
@@ -12547,7 +12547,7 @@ _081B6048:
 	.align 2, 0
 _081B6054: .4byte 0x02021C7C
 _081B6058: .4byte 0x085C9EE2
-_081B605C:
+.LGetMedicineItemEffectMessage_Case3:
 	ldr r0, _081B6068
 	ldr r1, _081B606C
 	bl StringExpandPlaceholders
@@ -12555,7 +12555,7 @@ _081B605C:
 	.align 2, 0
 _081B6068: .4byte 0x02021C7C
 _081B606C: .4byte 0x085C9EF2
-_081B6070:
+.LGetMedicineItemEffectMessage_Case4:
 	ldr r0, _081B607C
 	ldr r1, _081B6080
 	bl StringExpandPlaceholders
@@ -12563,7 +12563,7 @@ _081B6070:
 	.align 2, 0
 _081B607C: .4byte 0x02021C7C
 _081B6080: .4byte 0x085C9EC0
-_081B6084:
+.LGetMedicineItemEffectMessage_Case5:
 	ldr r0, _081B6090
 	ldr r1, _081B6094
 	bl StringExpandPlaceholders
@@ -12571,7 +12571,7 @@ _081B6084:
 	.align 2, 0
 _081B6090: .4byte 0x02021C7C
 _081B6094: .4byte 0x085C9FE7
-_081B6098:
+.LGetMedicineItemEffectMessage_Case6:
 	ldr r0, _081B60A4
 	ldr r1, _081B60A8
 	bl StringExpandPlaceholders
@@ -12579,7 +12579,7 @@ _081B6098:
 	.align 2, 0
 _081B60A4: .4byte 0x02021C7C
 _081B60A8: .4byte 0x085C9FF7
-_081B60AC:
+.LGetMedicineItemEffectMessage_Case8:
 	ldr r0, _081B60B8
 	ldr r1, _081B60BC
 	bl StringExpandPlaceholders
@@ -12587,42 +12587,42 @@ _081B60AC:
 	.align 2, 0
 _081B60B8: .4byte 0x02021C7C
 _081B60BC: .4byte 0x085C9F2B
-_081B60C0:
+.LGetMedicineItemEffectMessage_Case10:
 	ldr r0, _081B60C8
 	ldr r1, _081B60CC
 	b _081B6114
 	.align 2, 0
 _081B60C8: .4byte 0x02021C54
 _081B60CC: .4byte 0x085C9AE7
-_081B60D0:
+.LGetMedicineItemEffectMessage_Case9:
 	ldr r0, _081B60D8
 	ldr r1, _081B60DC
 	b _081B6114
 	.align 2, 0
 _081B60D8: .4byte 0x02021C54
 _081B60DC: .4byte 0x085CA36F
-_081B60E0:
+.LGetMedicineItemEffectMessage_Case14:
 	ldr r0, _081B60E8
 	ldr r1, _081B60EC
 	b _081B6114
 	.align 2, 0
 _081B60E8: .4byte 0x02021C54
 _081B60EC: .4byte 0x085CA374
-_081B60F0:
+.LGetMedicineItemEffectMessage_Case13:
 	ldr r0, _081B60F8
 	ldr r1, _081B60FC
 	b _081B6114
 	.align 2, 0
 _081B60F8: .4byte 0x02021C54
 _081B60FC: .4byte 0x085CA383
-_081B6100:
+.LGetMedicineItemEffectMessage_Case11:
 	ldr r0, _081B6108
 	ldr r1, _081B610C
 	b _081B6114
 	.align 2, 0
 _081B6108: .4byte 0x02021C54
 _081B610C: .4byte 0x085C9AED
-_081B6110:
+.LGetMedicineItemEffectMessage_Case12:
 	ldr r0, _081B6124
 	ldr r1, _081B6128
 _081B6114:
@@ -12636,7 +12636,7 @@ _081B6124: .4byte 0x02021C54
 _081B6128: .4byte 0x085C9AF2
 _081B612C: .4byte 0x02021C7C
 _081B6130: .4byte 0x085C9F5F
-_081B6134:
+.LGetMedicineItemEffectMessage_Case16_17:
 	ldr r0, _081B6140
 	ldr r1, _081B6144
 	bl StringExpandPlaceholders
@@ -12644,7 +12644,7 @@ _081B6134:
 	.align 2, 0
 _081B6140: .4byte 0x02021C7C
 _081B6144: .4byte 0x085C9F3B
-_081B6148:
+.LGetMedicineItemEffectMessage_Case18:
 	ldr r0, _081B6154
 	ldr r1, _081B6158
 	bl StringExpandPlaceholders
@@ -13204,13 +13204,13 @@ ItemEffectToMonEv: @ 0x081B65BC
 	.align 2, 0
 _081B65D8: .4byte 0x081B65DC
 _081B65DC: @ jump table
-	.4byte _081B660C @ case 0
-	.4byte _081B65F4 @ case 1
-	.4byte _081B661E @ case 2
-	.4byte _081B6624 @ case 3
-	.4byte _081B6618 @ case 4
-	.4byte _081B6612 @ case 5
-_081B65F4:
+	.4byte .LItemEffectToMonEv_Case0 @ case 0
+	.4byte .LItemEffectToMonEv_Case1 @ case 1
+	.4byte .LItemEffectToMonEv_Case2 @ case 2
+	.4byte .LItemEffectToMonEv_Case3 @ case 3
+	.4byte .LItemEffectToMonEv_Case4 @ case 4
+	.4byte .LItemEffectToMonEv_Case5 @ case 5
+.LItemEffectToMonEv_Case1:
 	adds r0, r4, #0
 	movs r1, #0xb
 	bl GetMonData
@@ -13222,23 +13222,23 @@ _081B65F4:
 	b _081B6628
 	.align 2, 0
 _081B6608: .4byte 0x0000012F
-_081B660C:
+.LItemEffectToMonEv_Case0:
 	adds r0, r4, #0
 	movs r1, #0x1b
 	b _081B6628
-_081B6612:
+.LItemEffectToMonEv_Case5:
 	adds r0, r4, #0
 	movs r1, #0x1c
 	b _081B6628
-_081B6618:
+.LItemEffectToMonEv_Case4:
 	adds r0, r4, #0
 	movs r1, #0x1d
 	b _081B6628
-_081B661E:
+.LItemEffectToMonEv_Case2:
 	adds r0, r4, #0
 	movs r1, #0x1e
 	b _081B6628
-_081B6624:
+.LItemEffectToMonEv_Case3:
 	adds r0, r4, #0
 	movs r1, #0x1f
 _081B6628:
@@ -13272,33 +13272,33 @@ ItemEffectToStatString: @ 0x081B663C
 	.align 2, 0
 _081B6654: .4byte 0x081B6658
 _081B6658: @ jump table
-	.4byte _081B6678 @ case 0
-	.4byte _081B6670 @ case 1
-	.4byte _081B6690 @ case 2
-	.4byte _081B66A0 @ case 3
-	.4byte _081B6688 @ case 4
-	.4byte _081B6680 @ case 5
-_081B6670:
+	.4byte .LItemEffectToStatString_Case0 @ case 0
+	.4byte .LItemEffectToStatString_Case1 @ case 1
+	.4byte .LItemEffectToStatString_Case2 @ case 2
+	.4byte .LItemEffectToStatString_Case3 @ case 3
+	.4byte .LItemEffectToStatString_Case4 @ case 4
+	.4byte .LItemEffectToStatString_Case5 @ case 5
+.LItemEffectToStatString_Case1:
 	ldr r1, _081B6674
 	b _081B6692
 	.align 2, 0
 _081B6674: .4byte 0x085C9AE7
-_081B6678:
+.LItemEffectToStatString_Case0:
 	ldr r1, _081B667C
 	b _081B6692
 	.align 2, 0
 _081B667C: .4byte 0x085CA36F
-_081B6680:
+.LItemEffectToStatString_Case5:
 	ldr r1, _081B6684
 	b _081B6692
 	.align 2, 0
 _081B6684: .4byte 0x085CA374
-_081B6688:
+.LItemEffectToStatString_Case4:
 	ldr r1, _081B668C
 	b _081B6692
 	.align 2, 0
 _081B668C: .4byte 0x085CA383
-_081B6690:
+.LItemEffectToStatString_Case2:
 	ldr r1, _081B669C
 _081B6692:
 	adds r0, r2, #0
@@ -13306,7 +13306,7 @@ _081B6692:
 	b _081B66A8
 	.align 2, 0
 _081B669C: .4byte 0x085C9AED
-_081B66A0:
+.LItemEffectToStatString_Case3:
 	ldr r1, _081B66AC
 	adds r0, r2, #0
 	bl StringCopy

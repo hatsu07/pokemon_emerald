@@ -198,18 +198,18 @@ _08124F74: .4byte 0x03005EBC
 _08124F78: .4byte 0x03005EAC
 _08124F7C: .4byte 0x08124F80
 _08124F80: @ jump table
-	.4byte _0812500C @ case 0
+	.4byte .LApplyImageProcessingEffects_Case0 @ case 0
 	.4byte _0812509C @ case 1
 	.4byte _0812509C @ case 2
 	.4byte _0812509C @ case 3
-	.4byte _0812506C @ case 4
+	.4byte .LApplyImageProcessingEffects_Case4 @ case 4
 	.4byte _0812509C @ case 5
-	.4byte _08125012 @ case 6
-	.4byte _08125018 @ case 7
-	.4byte _0812502C @ case 8
-	.4byte _0812503E @ case 9
+	.4byte .LApplyImageProcessingEffects_Case6 @ case 6
+	.4byte .LApplyImageProcessingEffects_Case7 @ case 7
+	.4byte .LApplyImageProcessingEffects_Case8 @ case 8
+	.4byte .LApplyImageProcessingEffects_Case9 @ case 9
 	.4byte _0812509C @ case 10
-	.4byte _08125054 @ case 11
+	.4byte .LApplyImageProcessingEffects_Case11 @ case 11
 	.4byte _0812509C @ case 12
 	.4byte _0812509C @ case 13
 	.4byte _0812509C @ case 14
@@ -226,20 +226,20 @@ _08124F80: @ jump table
 	.4byte _0812509C @ case 25
 	.4byte _0812509C @ case 26
 	.4byte _0812509C @ case 27
-	.4byte _0812505A @ case 28
-	.4byte _08125038 @ case 29
-	.4byte _08125060 @ case 30
-	.4byte _08125066 @ case 31
+	.4byte .LApplyImageProcessingEffects_Case28 @ case 28
+	.4byte .LApplyImageProcessingEffects_Case29 @ case 29
+	.4byte .LApplyImageProcessingEffects_Case30 @ case 30
+	.4byte .LApplyImageProcessingEffects_Case31 @ case 31
 	.4byte _0812509C @ case 32
 	.4byte _0812509C @ case 33
-	.4byte _08125078 @ case 34
-_0812500C:
+	.4byte .LApplyImageProcessingEffects_Case34 @ case 34
+.LApplyImageProcessingEffects_Case0:
 	bl ApplyImageEffect_Pointillism
 	b _0812509C
-_08125012:
+.LApplyImageProcessingEffects_Case6:
 	bl ApplyImageEffect_Blur
 	b _0812509C
-_08125018:
+.LApplyImageProcessingEffects_Case7:
 	bl ApplyImageEffect_BlackOutline
 	ldr r0, _08125028
 	ldrb r0, [r0]
@@ -247,38 +247,38 @@ _08125018:
 	b _0812509C
 	.align 2, 0
 _08125028: .4byte 0x03005EB8
-_0812502C:
+.LApplyImageProcessingEffects_Case8:
 	bl ApplyImageEffect_BlackOutline
 	bl ApplyImageEffect_Invert
 	bl ApplyImageEffect_BlackOrWhite
-_08125038:
+.LApplyImageProcessingEffects_Case29:
 	bl ApplyImageEffect_Invert
 	b _0812509C
-_0812503E:
+.LApplyImageProcessingEffects_Case9:
 	bl ApplyImageEffect_BlackOutline
 	bl ApplyImageEffect_BlurRight
 	bl ApplyImageEffect_BlurRight
 	bl ApplyImageEffect_BlurDown
 	bl ApplyImageEffect_BlackOrWhite
 	b _0812509C
-_08125054:
+.LApplyImageProcessingEffects_Case11:
 	bl ApplyImageEffect_Shimmer
 	b _0812509C
-_0812505A:
+.LApplyImageProcessingEffects_Case28:
 	bl ApplyImageEffect_BlackOutline
 	b _0812509C
-_08125060:
+.LApplyImageProcessingEffects_Case30:
 	bl ApplyImageEffect_BlurRight
 	b _0812509C
-_08125066:
+.LApplyImageProcessingEffects_Case31:
 	bl ApplyImageEffect_BlurDown
 	b _0812509C
-_0812506C:
+.LApplyImageProcessingEffects_Case4:
 	bl ApplyImageEffect_Grayscale
 	movs r0, #3
 	bl ApplyImageEffect_RedChannelGrayscale
 	b _0812509C
-_08125078:
+.LApplyImageProcessingEffects_Case34:
 	bl ApplyImageEffect_BlackOutline
 	bl ApplyImageEffect_BlurRight
 	bl ApplyImageEffect_BlurDown
@@ -1791,13 +1791,13 @@ GetCoolColorFromPersonality: @ 0x08125B80
 	.align 2, 0
 _08125BC4: .4byte 0x08125BC8
 _08125BC8: @ jump table
-	.4byte _08125BE0 @ case 0
-	.4byte _08125BF0 @ case 1
-	.4byte _08125C00 @ case 2
-	.4byte _08125C0E @ case 3
-	.4byte _08125C1C @ case 4
-	.4byte _08125C2A @ case 5
-_08125BE0:
+	.4byte .LGetCoolColorFromPersonality_Case0 @ case 0
+	.4byte .LGetCoolColorFromPersonality_Case1 @ case 1
+	.4byte .LGetCoolColorFromPersonality_Case2 @ case 2
+	.4byte .LGetCoolColorFromPersonality_Case3 @ case 3
+	.4byte .LGetCoolColorFromPersonality_Case4 @ case 4
+	.4byte .LGetCoolColorFromPersonality_Case5 @ case 5
+.LGetCoolColorFromPersonality_Case0:
 	movs r0, #0x15
 	subs r0, r0, r5
 	lsls r0, r0, #0x10
@@ -1806,7 +1806,7 @@ _08125BE0:
 	movs r1, #0
 	mov r8, r1
 	b _08125C38
-_08125BF0:
+.LGetCoolColorFromPersonality_Case1:
 	movs r7, #0
 	movs r0, #0x15
 	subs r0, r0, r5
@@ -1815,7 +1815,7 @@ _08125BF0:
 	mov r8, r0
 	mov r6, r8
 	b _08125C38
-_08125C00:
+.LGetCoolColorFromPersonality_Case2:
 	movs r0, #0x15
 	subs r0, r0, r5
 	lsls r0, r0, #0x10
@@ -1823,7 +1823,7 @@ _08125C00:
 	movs r6, #0
 	mov r8, r7
 	b _08125C38
-_08125C0E:
+.LGetCoolColorFromPersonality_Case3:
 	movs r7, #0
 	movs r6, #0
 	movs r0, #0x17
@@ -1831,7 +1831,7 @@ _08125C0E:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	b _08125C36
-_08125C1C:
+.LGetCoolColorFromPersonality_Case4:
 	movs r0, #0x17
 	subs r0, r0, r5
 	lsls r0, r0, #0x10
@@ -1839,7 +1839,7 @@ _08125C1C:
 	movs r6, #0
 	mov r8, r6
 	b _08125C38
-_08125C2A:
+.LGetCoolColorFromPersonality_Case5:
 	movs r7, #0
 	movs r0, #0x17
 	subs r0, r0, r5
@@ -2644,33 +2644,33 @@ _081261F8: .4byte 0x03005EBC
 _081261FC: .4byte 0x03005EAC
 _08126200: .4byte 0x08126204
 _08126204: @ jump table
-	.4byte _0812621C @ case 0
-	.4byte _08126224 @ case 1
-	.4byte _0812622C @ case 2
-	.4byte _08126236 @ case 3
-	.4byte _08126240 @ case 4
-	.4byte _0812624A @ case 5
-_0812621C:
+	.4byte .LApplyImageProcessingQuantization_Case0 @ case 0
+	.4byte .LApplyImageProcessingQuantization_Case1 @ case 1
+	.4byte .LApplyImageProcessingQuantization_Case2 @ case 2
+	.4byte .LApplyImageProcessingQuantization_Case3 @ case 3
+	.4byte .LApplyImageProcessingQuantization_Case4 @ case 4
+	.4byte .LApplyImageProcessingQuantization_Case5 @ case 5
+.LApplyImageProcessingQuantization_Case0:
 	movs r0, #0
 	bl QuantizePalette_Standard
 	b _08126252
-_08126224:
+.LApplyImageProcessingQuantization_Case1:
 	movs r0, #1
 	bl QuantizePalette_Standard
 	b _08126252
-_0812622C:
+.LApplyImageProcessingQuantization_Case2:
 	bl SetPresetPalette_PrimaryColors
 	bl QuantizePalette_PrimaryColors
 	b _08126252
-_08126236:
+.LApplyImageProcessingQuantization_Case3:
 	bl SetPresetPalette_Grayscale
 	bl QuantizePalette_Grayscale
 	b _08126252
-_08126240:
+.LApplyImageProcessingQuantization_Case4:
 	bl SetPresetPalette_GrayscaleSmall
 	bl QuantizePalette_GrayscaleSmall
 	b _08126252
-_0812624A:
+.LApplyImageProcessingQuantization_Case5:
 	bl SetPresetPalette_BlackAndWhite
 	bl QuantizePalette_BlackAndWhite
 _08126252:

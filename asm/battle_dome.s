@@ -121,17 +121,17 @@ _0818E718: .4byte 0x000040CE
 _0818E71C: .4byte 0x02037282
 _0818E720: .4byte 0x0818E724
 _0818E724: @ jump table
-	.4byte _0818E74C @ case 0
-	.4byte _0818E770 @ case 1
-	.4byte _0818E7A4 @ case 2
-	.4byte _0818E7C0 @ case 3
-	.4byte _0818E7DC @ case 4
-	.4byte _0818E7F4 @ case 5
-	.4byte _0818E810 @ case 6
-	.4byte _0818E89C @ case 7
-	.4byte _0818E92C @ case 8
-	.4byte _0818E950 @ case 9
-_0818E74C:
+	.4byte .LGetDomeData_Case0 @ case 0
+	.4byte .LGetDomeData_Case1 @ case 1
+	.4byte .LGetDomeData_Case2 @ case 2
+	.4byte .LGetDomeData_Case3 @ case 3
+	.4byte .LGetDomeData_Case4 @ case 4
+	.4byte .LGetDomeData_Case5 @ case 5
+	.4byte .LGetDomeData_Case6 @ case 6
+	.4byte .LGetDomeData_Case7 @ case 7
+	.4byte .LGetDomeData_Case8 @ case 8
+	.4byte .LGetDomeData_Case9 @ case 9
+.LGetDomeData_Case0:
 	ldr r3, _0818E764
 	ldr r0, _0818E768
 	ldr r0, [r0]
@@ -148,7 +148,7 @@ _0818E74C:
 _0818E764: .4byte 0x02037290
 _0818E768: .4byte 0x03005AF0
 _0818E76C: .4byte 0x00000D0C
-_0818E770:
+.LGetDomeData_Case1:
 	ldr r4, _0818E794
 	ldr r0, _0818E798
 	ldr r2, [r0]
@@ -172,7 +172,7 @@ _0818E794: .4byte 0x02037290
 _0818E798: .4byte 0x03005AF0
 _0818E79C: .4byte 0x00000CDC
 _0818E7A0: .4byte gBattleDomeWinStreakFlags
-_0818E7A4:
+.LGetDomeData_Case2:
 	ldr r1, _0818E7B4
 	ldr r0, _0818E7B8
 	ldr r0, [r0]
@@ -185,7 +185,7 @@ _0818E7A4:
 _0818E7B4: .4byte 0x02037290
 _0818E7B8: .4byte 0x03005AF0
 _0818E7BC: .4byte 0x00000D08
-_0818E7C0:
+.LGetDomeData_Case3:
 	ldr r1, _0818E7D0
 	ldr r0, _0818E7D4
 	ldr r0, [r0]
@@ -198,7 +198,7 @@ _0818E7C0:
 _0818E7D0: .4byte 0x02037290
 _0818E7D4: .4byte 0x03005AF0
 _0818E7D8: .4byte 0x00000D08
-_0818E7DC:
+.LGetDomeData_Case4:
 	ldr r1, _0818E7E8
 	ldr r0, _0818E7EC
 	ldr r0, [r0]
@@ -209,7 +209,7 @@ _0818E7DC:
 _0818E7E8: .4byte 0x02037290
 _0818E7EC: .4byte 0x03005AF0
 _0818E7F0: .4byte 0x00000D08
-_0818E7F4:
+.LGetDomeData_Case5:
 	ldr r1, _0818E804
 	ldr r0, _0818E808
 	ldr r0, [r0]
@@ -222,7 +222,7 @@ _0818E7F4:
 _0818E804: .4byte 0x02037290
 _0818E808: .4byte 0x03005AF0
 _0818E80C: .4byte 0x00000D08
-_0818E810:
+.LGetDomeData_Case6:
 	ldr r0, _0818E834
 	bl VarGet
 	lsls r0, r0, #0x10
@@ -285,7 +285,7 @@ _0818E880:
 _0818E890: .4byte 0x02037290
 _0818E894: .4byte 0x03005AF0
 _0818E898: .4byte 0x00000D08
-_0818E89C:
+.LGetDomeData_Case7:
 	ldr r0, _0818E8C0
 	bl VarGet
 	lsls r0, r0, #0x10
@@ -353,7 +353,7 @@ _0818E91A:
 _0818E920: .4byte 0x02037290
 _0818E924: .4byte 0x03005AF0
 _0818E928: .4byte 0x00000D08
-_0818E92C:
+.LGetDomeData_Case8:
 	bl ClearSelectedPartyOrder
 	ldr r2, _0818E948
 	ldr r0, _0818E94C
@@ -370,7 +370,7 @@ _0818E92C:
 	.align 2, 0
 _0818E948: .4byte 0x0203CBC4
 _0818E94C: .4byte 0x03005AF0
-_0818E950:
+.LGetDomeData_Case9:
 	ldr r2, _0818E974
 	ldr r0, _0818E978
 	ldr r1, [r0]
@@ -428,16 +428,16 @@ _0818E9BC: .4byte 0x000040CE
 _0818E9C0: .4byte 0x02037282
 _0818E9C4: .4byte 0x0818E9C8
 _0818E9C8: @ jump table
-	.4byte _0818E9EC @ case 0
-	.4byte _0818EA10 @ case 1
-	.4byte _0818EA6C @ case 2
-	.4byte _0818EA90 @ case 3
-	.4byte _0818EAB8 @ case 4
-	.4byte _0818EAD4 @ case 5
-	.4byte _0818EAFC @ case 6
-	.4byte _0818EBAC @ case 7
-	.4byte _0818EC64 @ case 8
-_0818E9EC:
+	.4byte .LSetDomeData_Case0 @ case 0
+	.4byte .LSetDomeData_Case1 @ case 1
+	.4byte .LSetDomeData_Case2 @ case 2
+	.4byte .LSetDomeData_Case3 @ case 3
+	.4byte .LSetDomeData_Case4 @ case 4
+	.4byte .LSetDomeData_Case5 @ case 5
+	.4byte .LSetDomeData_Case6 @ case 6
+	.4byte .LSetDomeData_Case7 @ case 7
+	.4byte .LSetDomeData_Case8 @ case 8
+.LSetDomeData_Case0:
 	ldr r0, _0818EA04
 	ldr r2, [r0]
 	lsls r0, r4, #1
@@ -454,7 +454,7 @@ _0818E9EC:
 _0818EA04: .4byte 0x03005AF0
 _0818EA08: .4byte 0x00000D0C
 _0818EA0C: .4byte 0x02037284
-_0818EA10:
+.LSetDomeData_Case1:
 	ldr r0, _0818EA34
 	ldrh r0, [r0]
 	cmp r0, #0
@@ -497,7 +497,7 @@ _0818EA44:
 _0818EA60: .4byte 0x03005AF0
 _0818EA64: .4byte 0x00000CDC
 _0818EA68: .4byte gBattleDomeWinStreakMasks
-_0818EA6C:
+.LSetDomeData_Case2:
 	ldr r0, _0818EA84
 	ldr r2, [r0]
 	ldr r0, _0818EA88
@@ -514,7 +514,7 @@ _0818EA6C:
 _0818EA84: .4byte 0x03005AF0
 _0818EA88: .4byte 0x02037284
 _0818EA8C: .4byte 0x00000D08
-_0818EA90:
+.LSetDomeData_Case3:
 	ldr r0, _0818EAAC
 	ldr r3, [r0]
 	ldr r0, _0818EAB0
@@ -532,7 +532,7 @@ _0818EA90:
 _0818EAAC: .4byte 0x03005AF0
 _0818EAB0: .4byte 0x02037284
 _0818EAB4: .4byte 0x00000D08
-_0818EAB8:
+.LSetDomeData_Case4:
 	ldr r0, _0818EAC8
 	ldr r3, [r0]
 	ldr r0, _0818EACC
@@ -544,7 +544,7 @@ _0818EAB8:
 _0818EAC8: .4byte 0x03005AF0
 _0818EACC: .4byte 0x02037284
 _0818EAD0: .4byte 0x00000D08
-_0818EAD4:
+.LSetDomeData_Case5:
 	ldr r0, _0818EAF0
 	ldr r3, [r0]
 	ldr r0, _0818EAF4
@@ -562,7 +562,7 @@ _0818EAD4:
 _0818EAF0: .4byte 0x03005AF0
 _0818EAF4: .4byte 0x02037284
 _0818EAF8: .4byte 0x00000D08
-_0818EAFC:
+.LSetDomeData_Case6:
 	ldr r0, _0818EB28
 	bl VarGet
 	lsls r0, r0, #0x10
@@ -642,7 +642,7 @@ _0818EB88:
 _0818EBA0: .4byte 0x03005AF0
 _0818EBA4: .4byte 0x02037284
 _0818EBA8: .4byte 0x00000D08
-_0818EBAC:
+.LSetDomeData_Case7:
 	ldr r0, _0818EBD8
 	bl VarGet
 	lsls r0, r0, #0x10
@@ -730,7 +730,7 @@ _0818EC50:
 _0818EC58: .4byte 0x03005AF0
 _0818EC5C: .4byte 0x02037284
 _0818EC60: .4byte 0x00000D08
-_0818EC64:
+.LSetDomeData_Case8:
 	ldr r0, _0818EC80
 	ldr r2, [r0]
 	ldr r0, _0818EC84
@@ -4472,16 +4472,16 @@ _08190962:
 _0819096C: .4byte 0x03005B60
 _08190970: .4byte 0x08190974
 _08190974: @ jump table
-	.4byte _08190998 @ case 0
-	.4byte _081909D8 @ case 1
+	.4byte .LTask_HandleInfoCardInput_Case0 @ case 0
+	.4byte .LTask_HandleInfoCardInput_Case1 @ case 1
 	.4byte _08190A04 @ case 2
 	.4byte _08190AA4 @ case 3
-	.4byte _08191C54 @ case 4
-	.4byte _08191C94 @ case 5
+	.4byte .LTask_HandleInfoCardInput_Case4 @ case 4
+	.4byte .LTask_HandleInfoCardInput_Case5 @ case 5
 	.4byte _08191CD4 @ case 6
 	.4byte _08191D18 @ case 7
-	.4byte _08191D62 @ case 8
-_08190998:
+	.4byte .LTask_HandleInfoCardInput_Case8 @ case 8
+.LTask_HandleInfoCardInput_Case0:
 	ldr r0, _081909D0
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -4511,7 +4511,7 @@ _081909AC:
 	.align 2, 0
 _081909D0: .4byte 0x02037C74
 _081909D4: .4byte 0x03005B60
-_081909D8:
+.LTask_HandleInfoCardInput_Case1:
 	ldr r0, _081909FC
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -4634,15 +4634,15 @@ _08190AC0:
 _08190ACC: .4byte 0x03005B60
 _08190AD0: .4byte 0x08190AD4
 _08190AD4: @ jump table
-	.4byte _08190AF4 @ case 0
-	.4byte _08190E90 @ case 1
+	.4byte .LTask_HandleInfoCardInput_Case0_4 @ case 0
+	.4byte .LTask_HandleInfoCardInput_Case1_5 @ case 1
 	.4byte _08191228 @ case 2
 	.4byte _08191764 @ case 3
-	.4byte _08190AF4 @ case 4
-	.4byte _08190E90 @ case 5
+	.4byte .LTask_HandleInfoCardInput_Case0_4 @ case 4
+	.4byte .LTask_HandleInfoCardInput_Case1_5 @ case 5
 	.4byte _081914D8 @ case 6
 	.4byte _081919C4 @ case 7
-_08190AF4:
+.LTask_HandleInfoCardInput_Case0_4:
 	mov r0, sb
 	add r0, r8
 	lsls r0, r0, #3
@@ -5079,7 +5079,7 @@ _08190E70:
 	.align 2, 0
 _08190E88: .4byte 0x081905AD
 _08190E8C: .4byte 0x03005B60
-_08190E90:
+.LTask_HandleInfoCardInput_Case1_5:
 	mov r0, sb
 	add r0, r8
 	lsls r0, r0, #3
@@ -6761,7 +6761,7 @@ _08191C44:
 	.align 2, 0
 _08191C4C: .4byte 0x08190721
 _08191C50: .4byte 0x03005B60
-_08191C54:
+.LTask_HandleInfoCardInput_Case4:
 	mov r4, r8
 	lsls r0, r4, #2
 	add r0, r8
@@ -6790,7 +6790,7 @@ _08191C84: .4byte 0x03005B60
 _08191C88: .4byte 0x02022ACA
 _08191C8C: .4byte 0x02022ACE
 _08191C90: .4byte 0x02022AD2
-_08191C94:
+.LTask_HandleInfoCardInput_Case5:
 	mov r6, r8
 	lsls r0, r6, #2
 	add r0, r8
@@ -6889,7 +6889,7 @@ _08191D5C:
 	movs r0, #2
 	strh r0, [r1, #8]
 	b _08191E5E
-_08191D62:
+.LTask_HandleInfoCardInput_Case8:
 	ldr r0, _08191D88
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -9930,15 +9930,15 @@ _0819355E:
 _08193568: .4byte 0x03005B60
 _0819356C: .4byte 0x08193570
 _08193570: @ jump table
-	.4byte _08193590 @ case 0
-	.4byte _081935E0 @ case 1
-	.4byte _08193600 @ case 2
-	.4byte _08193688 @ case 3
+	.4byte .LTask_HandleTourneyTreeInput_Case0 @ case 0
+	.4byte .LTask_HandleTourneyTreeInput_Case1 @ case 1
+	.4byte .LTask_HandleTourneyTreeInput_Case2 @ case 2
+	.4byte .LTask_HandleTourneyTreeInput_Case3 @ case 3
 	.4byte _081937A2 @ case 4
-	.4byte _08193700 @ case 5
+	.4byte .LTask_HandleTourneyTreeInput_Case5 @ case 5
 	.4byte _081937A2 @ case 6
-	.4byte _08193764 @ case 7
-_08193590:
+	.4byte .LTask_HandleTourneyTreeInput_Case7 @ case 7
+.LTask_HandleTourneyTreeInput_Case0:
 	ldr r0, _081935D4
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -9975,7 +9975,7 @@ _081935A2:
 _081935D4: .4byte 0x02037C74
 _081935D8: .4byte 0x03005B60
 _081935DC: .4byte 0x020205AC
-_081935E0:
+.LTask_HandleTourneyTreeInput_Case1:
 	ldr r0, _081935FC
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -9993,7 +9993,7 @@ _081935EE:
 	b _081937A2
 	.align 2, 0
 _081935FC: .4byte 0x02037C74
-_08193600:
+.LTask_HandleTourneyTreeInput_Case2:
 	adds r0, r5, #0
 	bl UpdateTourneyTreeCursor
 	lsls r0, r0, #0x18
@@ -10062,7 +10062,7 @@ _08193664:
 	b _081937A2
 	.align 2, 0
 _08193684: .4byte 0x03005B60
-_08193688:
+.LTask_HandleTourneyTreeInput_Case3:
 	ldr r0, _081936E8
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -10115,7 +10115,7 @@ _081936F0: .4byte 0x0819005D
 _081936F4: .4byte 0x03005B60
 _081936F8: .4byte gBattleDomeTourneyTreeTrainerIds
 _081936FC: .4byte 0x0203CA44
-_08193700:
+.LTask_HandleTourneyTreeInput_Case5:
 	ldr r0, _08193754
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -10159,7 +10159,7 @@ _08193754: .4byte 0x02037C74
 _08193758: .4byte 0x0203CA48
 _0819375C: .4byte 0x0819005D
 _08193760: .4byte 0x03005B60
-_08193764:
+.LTask_HandleTourneyTreeInput_Case7:
 	ldr r0, _081937AC
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -11048,13 +11048,13 @@ _08193E30:
 _08193E3C: .4byte 0x03005B60
 _08193E40: .4byte 0x08193E44
 _08193E44: @ jump table
-	.4byte _08193E5C @ case 0
-	.4byte _08193EFC @ case 1
-	.4byte _08193F6C @ case 2
-	.4byte _0819405C @ case 3
-	.4byte _081940B0 @ case 4
-	.4byte _0819436C @ case 5
-_08193E5C:
+	.4byte .LTask_ShowTourneyTree_Case0 @ case 0
+	.4byte .LTask_ShowTourneyTree_Case1 @ case 1
+	.4byte .LTask_ShowTourneyTree_Case2 @ case 2
+	.4byte .LTask_ShowTourneyTree_Case3 @ case 3
+	.4byte .LTask_ShowTourneyTree_Case4 @ case 4
+	.4byte .LTask_ShowTourneyTree_Case5 @ case 5
+.LTask_ShowTourneyTree_Case0:
 	movs r0, #0
 	bl SetHBlankCallback
 	movs r0, #0
@@ -11115,7 +11115,7 @@ _08193EEC: .4byte 0x02022ACA
 _08193EF0: .4byte 0x02022ACC
 _08193EF4: .4byte 0x02022ACE
 _08193EF8: .4byte 0x03005B60
-_08193EFC:
+.LTask_ShowTourneyTree_Case1:
 	movs r0, #0x50
 	movs r1, #0
 	bl SetGpuReg
@@ -11157,7 +11157,7 @@ _08193EFC:
 _08193F60: .4byte 0x00005860
 _08193F64: .4byte 0x00009098
 _08193F68: .4byte 0x03005B60
-_08193F6C:
+.LTask_ShowTourneyTree_Case2:
 	ldr r4, _0819402C
 	movs r0, #0x80
 	lsls r0, r0, #4
@@ -11251,7 +11251,7 @@ _0819404C: .4byte gBattleWindowTextPalette
 _08194050: .4byte 0x020377B4
 _08194054: .4byte 0x05000100
 _08194058: .4byte 0x03005B60
-_0819405C:
+.LTask_ShowTourneyTree_Case3:
 	ldr r0, _0819409C
 	bl LoadCompressedSpriteSheet
 	mov r0, r8
@@ -11288,7 +11288,7 @@ _081940A0: .4byte gBattleDomeTourneyTreePokeballCoords
 _081940A4: .4byte gBattleDomeTourneyTreePokeballSpriteTemplate
 _081940A8: .4byte gBattleDomeTourneyTreeCloseButtonSpriteTemplate
 _081940AC: .4byte 0x00007F40
-_081940B0:
+.LTask_ShowTourneyTree_Case4:
 	add r0, sp, #4
 	movs r2, #0
 	movs r1, #2
@@ -11635,7 +11635,7 @@ _0819435C: .4byte 0x02022AE0
 _08194360: .4byte gBattleDomeTrainerNamePositions
 _08194364: .4byte gBattleDomeTrainerNameYCoords
 _08194368: .4byte 0x03005B60
-_0819436C:
+.LTask_ShowTourneyTree_Case5:
 	movs r0, #0
 	bl PutWindowTilemap
 	movs r0, #1

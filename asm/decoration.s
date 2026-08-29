@@ -2553,29 +2553,29 @@ ShowDecorationOnMap: @ 0x08127D08
 _08127D34: .4byte 0x08580CD0
 _08127D38: .4byte 0x08127D3C
 _08127D3C: @ jump table
-	.4byte _08127D64 @ case 0
-	.4byte _08127D6E @ case 1
-	.4byte _08127D78 @ case 2
-	.4byte _08127D88 @ case 3
-	.4byte _08127D92 @ case 4
-	.4byte _08127D9C @ case 5
-	.4byte _08127DAC @ case 6
-	.4byte _08127DB6 @ case 7
-	.4byte _08127DC6 @ case 8
-	.4byte _08127DD6 @ case 9
-_08127D64:
+	.4byte .LShowDecorationOnMap_Case0 @ case 0
+	.4byte .LShowDecorationOnMap_Case1 @ case 1
+	.4byte .LShowDecorationOnMap_Case2 @ case 2
+	.4byte .LShowDecorationOnMap_Case3 @ case 3
+	.4byte .LShowDecorationOnMap_Case4 @ case 4
+	.4byte .LShowDecorationOnMap_Case5 @ case 5
+	.4byte .LShowDecorationOnMap_Case6 @ case 6
+	.4byte .LShowDecorationOnMap_Case7 @ case 7
+	.4byte .LShowDecorationOnMap_Case8 @ case 8
+	.4byte .LShowDecorationOnMap_Case9 @ case 9
+.LShowDecorationOnMap_Case0:
 	str r2, [sp]
 	adds r0, r3, #0
 	adds r1, r4, #0
 	movs r2, #1
 	b _08127D80
-_08127D6E:
+.LShowDecorationOnMap_Case1:
 	str r2, [sp]
 	adds r0, r3, #0
 	adds r1, r4, #0
 	movs r2, #2
 	b _08127D80
-_08127D78:
+.LShowDecorationOnMap_Case2:
 	str r2, [sp]
 	adds r0, r3, #0
 	adds r1, r4, #0
@@ -2584,19 +2584,19 @@ _08127D80:
 	movs r3, #1
 	bl ShowDecorationOnMap_
 	b _08127DE4
-_08127D88:
+.LShowDecorationOnMap_Case3:
 	str r2, [sp]
 	adds r0, r3, #0
 	adds r1, r4, #0
 	movs r2, #4
 	b _08127DA4
-_08127D92:
+.LShowDecorationOnMap_Case4:
 	str r2, [sp]
 	adds r0, r3, #0
 	adds r1, r4, #0
 	movs r2, #2
 	b _08127DA4
-_08127D9C:
+.LShowDecorationOnMap_Case5:
 	str r2, [sp]
 	adds r0, r3, #0
 	adds r1, r4, #0
@@ -2605,13 +2605,13 @@ _08127DA4:
 	movs r3, #2
 	bl ShowDecorationOnMap_
 	b _08127DE4
-_08127DAC:
+.LShowDecorationOnMap_Case6:
 	str r2, [sp]
 	adds r0, r3, #0
 	adds r1, r4, #0
 	movs r2, #1
 	b _08127DCE
-_08127DB6:
+.LShowDecorationOnMap_Case7:
 	str r2, [sp]
 	adds r0, r3, #0
 	adds r1, r4, #0
@@ -2619,7 +2619,7 @@ _08127DB6:
 	movs r3, #4
 	bl ShowDecorationOnMap_
 	b _08127DE4
-_08127DC6:
+.LShowDecorationOnMap_Case8:
 	str r2, [sp]
 	adds r0, r3, #0
 	adds r1, r4, #0
@@ -2628,7 +2628,7 @@ _08127DCE:
 	movs r3, #3
 	bl ShowDecorationOnMap_
 	b _08127DE4
-_08127DD6:
+.LShowDecorationOnMap_Case9:
 	str r2, [sp]
 	adds r0, r3, #0
 	adds r1, r4, #0
@@ -3208,17 +3208,17 @@ _08128274: .4byte 0x02039E3E
 _08128278: .4byte 0x02039E18
 _0812827C: .4byte 0x08128280
 _08128280: @ jump table
-	.4byte _081282A8 @ case 0
-	.4byte _081282BC @ case 1
-	.4byte _081282D4 @ case 2
-	.4byte _081282EC @ case 3
-	.4byte _08128300 @ case 4
-	.4byte _08128314 @ case 5
-	.4byte _08128328 @ case 6
-	.4byte _08128348 @ case 7
-	.4byte _08128360 @ case 8
-	.4byte _08128378 @ case 9
-_081282A8:
+	.4byte .LSetUpDecorationShape_Case0 @ case 0
+	.4byte .LSetUpDecorationShape_Case1 @ case 1
+	.4byte .LSetUpDecorationShape_Case2 @ case 2
+	.4byte .LSetUpDecorationShape_Case3 @ case 3
+	.4byte .LSetUpDecorationShape_Case4 @ case 4
+	.4byte .LSetUpDecorationShape_Case5 @ case 5
+	.4byte .LSetUpDecorationShape_Case6 @ case 6
+	.4byte .LSetUpDecorationShape_Case7 @ case 7
+	.4byte .LSetUpDecorationShape_Case8 @ case 8
+	.4byte .LSetUpDecorationShape_Case9 @ case 9
+.LSetUpDecorationShape_Case0:
 	ldr r0, _081282B8
 	lsls r1, r3, #2
 	adds r1, r1, r3
@@ -3228,7 +3228,7 @@ _081282A8:
 	b _0812836C
 	.align 2, 0
 _081282B8: .4byte 0x03005B60
-_081282BC:
+.LSetUpDecorationShape_Case1:
 	ldr r1, _081282D0
 	lsls r0, r3, #2
 	adds r0, r0, r3
@@ -3240,7 +3240,7 @@ _081282BC:
 	b _08128388
 	.align 2, 0
 _081282D0: .4byte 0x03005B60
-_081282D4:
+.LSetUpDecorationShape_Case2:
 	ldr r1, _081282E8
 	lsls r0, r3, #2
 	adds r0, r0, r3
@@ -3252,7 +3252,7 @@ _081282D4:
 	b _08128388
 	.align 2, 0
 _081282E8: .4byte 0x03005B60
-_081282EC:
+.LSetUpDecorationShape_Case3:
 	ldr r1, _081282FC
 	lsls r0, r3, #2
 	adds r0, r0, r3
@@ -3262,7 +3262,7 @@ _081282EC:
 	b _08128384
 	.align 2, 0
 _081282FC: .4byte 0x03005B60
-_08128300:
+.LSetUpDecorationShape_Case4:
 	ldr r0, _08128310
 	lsls r1, r3, #2
 	adds r1, r1, r3
@@ -3272,7 +3272,7 @@ _08128300:
 	b _0812836C
 	.align 2, 0
 _08128310: .4byte 0x03005B60
-_08128314:
+.LSetUpDecorationShape_Case5:
 	ldr r1, _08128324
 	lsls r0, r3, #2
 	adds r0, r0, r3
@@ -3282,7 +3282,7 @@ _08128314:
 	b _08128384
 	.align 2, 0
 _08128324: .4byte 0x03005B60
-_08128328:
+.LSetUpDecorationShape_Case6:
 	ldr r0, _08128344
 	lsls r1, r3, #2
 	adds r1, r1, r3
@@ -3298,7 +3298,7 @@ _08128328:
 	b _0812838A
 	.align 2, 0
 _08128344: .4byte 0x03005B60
-_08128348:
+.LSetUpDecorationShape_Case7:
 	ldr r1, _0812835C
 	lsls r0, r3, #2
 	adds r0, r0, r3
@@ -3310,7 +3310,7 @@ _08128348:
 	b _08128388
 	.align 2, 0
 _0812835C: .4byte 0x03005B60
-_08128360:
+.LSetUpDecorationShape_Case8:
 	ldr r0, _08128374
 	lsls r1, r3, #2
 	adds r1, r1, r3
@@ -3323,7 +3323,7 @@ _0812836C:
 	b _0812838A
 	.align 2, 0
 _08128374: .4byte 0x03005B60
-_08128378:
+.LSetUpDecorationShape_Case9:
 	ldr r1, _08128390
 	lsls r0, r3, #2
 	adds r0, r0, r3
@@ -3581,12 +3581,12 @@ _08128546:
 _08128550: .4byte 0x03005B60
 _08128554: .4byte 0x08128558
 _08128558: @ jump table
-	.4byte _0812856C @ case 0
-	.4byte _0812856C @ case 1
-	.4byte _08128658 @ case 2
-	.4byte _0812880C @ case 3
-	.4byte _08128890 @ case 4
-_0812856C:
+	.4byte .LCanPlaceDecoration_Case0_1 @ case 0
+	.4byte .LCanPlaceDecoration_Case0_1 @ case 1
+	.4byte .LCanPlaceDecoration_Case2 @ case 2
+	.4byte .LCanPlaceDecoration_Case3 @ case 3
+	.4byte .LCanPlaceDecoration_Case4 @ case 4
+.LCanPlaceDecoration_Case0_1:
 	movs r6, #0
 	ldr r0, [sp, #4]
 	cmp r6, r0
@@ -3707,7 +3707,7 @@ _08128646:
 	b _08128914
 	.align 2, 0
 _08128654: .4byte 0x03005B60
-_08128658:
+.LCanPlaceDecoration_Case2:
 	movs r6, #0
 	mov r3, sl
 	lsls r3, r3, #2
@@ -3926,7 +3926,7 @@ _081287FA:
 	b _08128914
 	.align 2, 0
 _08128808: .4byte 0x03005B60
-_0812880C:
+.LCanPlaceDecoration_Case3:
 	movs r6, #0
 	ldr r0, [sp, #4]
 	cmp r6, r0
@@ -3992,7 +3992,7 @@ _0812887C:
 	b _08128914
 	.align 2, 0
 _0812888C: .4byte 0x03005B60
-_08128890:
+.LCanPlaceDecoration_Case4:
 	mov r3, sl
 	lsls r1, r3, #2
 	adds r0, r1, r3

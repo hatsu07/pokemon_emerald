@@ -127,15 +127,15 @@ _081CAADC:
 	.align 2, 0
 _081CAAE8: .4byte 0x081CAAEC
 _081CAAEC: @ jump table
-	.4byte _081CAB0C @ case 0
-	.4byte _081CAB78 @ case 1
-	.4byte _081CABC8 @ case 2
-	.4byte _081CAC0C @ case 3
-	.4byte _081CAC26 @ case 4
-	.4byte _081CAC38 @ case 5
-	.4byte _081CAC4A @ case 6
-	.4byte _081CAC8E @ case 7
-_081CAB0C:
+	.4byte .LLoopedTask_OpenMatchCall_Case0 @ case 0
+	.4byte .LLoopedTask_OpenMatchCall_Case1 @ case 1
+	.4byte .LLoopedTask_OpenMatchCall_Case2 @ case 2
+	.4byte .LLoopedTask_OpenMatchCall_Case3 @ case 3
+	.4byte .LLoopedTask_OpenMatchCall_Case4 @ case 4
+	.4byte .LLoopedTask_OpenMatchCall_Case5 @ case 5
+	.4byte .LLoopedTask_OpenMatchCall_Case6 @ case 6
+	.4byte .LLoopedTask_OpenMatchCall_Case7 @ case 7
+.LLoopedTask_OpenMatchCall_Case0:
 	ldr r0, _081CAB64
 	movs r1, #3
 	bl InitBgTemplates
@@ -177,7 +177,7 @@ _081CAB68: .4byte sMatchCallUI_Gfx
 _081CAB6C: .4byte 0x00001024
 _081CAB70: .4byte sMatchCallUI_Tilemap
 _081CAB74: .4byte gPokenavUnk4Data_085F3EB0
-_081CAB78:
+.LLoopedTask_OpenMatchCall_Case1:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -214,7 +214,7 @@ _081CABBC:
 	b _081CACAA
 	.align 2, 0
 _081CABC4: .4byte gPokenavUnk4Data_085F4080
-_081CABC8:
+.LLoopedTask_OpenMatchCall_Case2:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -242,7 +242,7 @@ _081CABC8:
 _081CAC00: .4byte sMatchCallPokeball_Gfx
 _081CAC04: .4byte gPokenavUnk4Data_085F40A0
 _081CAC08: .4byte gPokenavUnk4Data_085F40C0
-_081CAC0C:
+.LLoopedTask_OpenMatchCall_Case3:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -253,7 +253,7 @@ _081CAC0C:
 	bl CreateMatchCallList
 	movs r0, #0
 	b _081CACAA
-_081CAC26:
+.LLoopedTask_OpenMatchCall_Case4:
 	bl IsCreatePokenavListTaskActive
 	cmp r0, #0
 	bne _081CAC9E
@@ -261,7 +261,7 @@ _081CAC26:
 	bl DrawMatchCallLeftColumnWindows
 	movs r0, #0
 	b _081CACAA
-_081CAC38:
+.LLoopedTask_OpenMatchCall_Case5:
 	adds r0, r5, #0
 	bl UpdateMatchCallInfoBox
 	adds r0, r5, #0
@@ -269,7 +269,7 @@ _081CAC38:
 	bl PrintMatchCallLocation
 	movs r0, #0
 	b _081CACAA
-_081CAC4A:
+.LLoopedTask_OpenMatchCall_Case6:
 	movs r0, #1
 	movs r1, #0
 	movs r2, #0
@@ -295,7 +295,7 @@ _081CAC4A:
 	bl PokenavFadeScreen
 	movs r0, #0
 	b _081CACAA
-_081CAC8E:
+.LLoopedTask_OpenMatchCall_Case7:
 	bl IsDma3ManagerBusyWithBgCopy_
 	cmp r0, #0
 	bne _081CAC9E
@@ -800,14 +800,14 @@ CloseMatchCallMessage: @ 0x081CAFFC
 	.align 2, 0
 _081CB018: .4byte 0x081CB01C
 _081CB01C: @ jump table
-	.4byte _081CB038 @ case 0
-	.4byte _081CB04E @ case 1
-	.4byte _081CB056 @ case 2
-	.4byte _081CB064 @ case 3
-	.4byte _081CB06C @ case 4
-	.4byte _081CB080 @ case 5
-	.4byte _081CB096 @ case 6
-_081CB038:
+	.4byte .LCloseMatchCallMessage_Case0 @ case 0
+	.4byte .LCloseMatchCallMessage_Case1 @ case 1
+	.4byte .LCloseMatchCallMessage_Case2 @ case 2
+	.4byte .LCloseMatchCallMessage_Case3 @ case 3
+	.4byte .LCloseMatchCallMessage_Case4 @ case 4
+	.4byte .LCloseMatchCallMessage_Case5 @ case 5
+	.4byte .LCloseMatchCallMessage_Case6 @ case 6
+.LCloseMatchCallMessage_Case0:
 	ldrb r0, [r4, #0xe]
 	cmp r0, #0
 	bne _081CB046
@@ -818,11 +818,11 @@ _081CB046:
 	movs r0, #5
 	bl PlaySE
 	b _081CB0A8
-_081CB04E:
+.LCloseMatchCallMessage_Case1:
 	adds r0, r4, #0
 	bl EraseCallMessageBox
 	b _081CB0A8
-_081CB056:
+.LCloseMatchCallMessage_Case2:
 	adds r0, r4, #0
 	bl WaitForCallMessageBoxErase
 	cmp r0, #0
@@ -830,11 +830,11 @@ _081CB056:
 _081CB060:
 	movs r6, #2
 	b _081CB0A8
-_081CB064:
+.LCloseMatchCallMessage_Case3:
 	adds r0, r4, #0
 	bl UpdateWindowsReturnToTrainerList
 	b _081CB0A8
-_081CB06C:
+.LCloseMatchCallMessage_Case4:
 	adds r0, r4, #0
 	bl IsDma3ManagerBusyWithBgCopy1
 	cmp r0, #0
@@ -844,7 +844,7 @@ _081CB078:
 	movs r0, #6
 	bl PrintHelpBarText
 	b _081CB0A8
-_081CB080:
+.LCloseMatchCallMessage_Case5:
 	bl WaitForHelpBar
 	cmp r0, #0
 	bne _081CB060
@@ -854,7 +854,7 @@ _081CB080:
 	bl PokenavList_DrawCurrentItemIcon
 	movs r6, #1
 	b _081CB0A8
-_081CB096:
+.LCloseMatchCallMessage_Case6:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -957,12 +957,12 @@ ShowCheckPageDown: @ 0x081CB13C
 	.align 2, 0
 _081CB158: .4byte 0x081CB15C
 _081CB15C: @ jump table
-	.4byte _081CB170 @ case 0
-	.4byte _081CB190 @ case 1
-	.4byte _081CB1A8 @ case 2
-	.4byte _081CB1B4 @ case 3
-	.4byte _081CB1BE @ case 4
-_081CB170:
+	.4byte .LShowCheckPageDown_Case0 @ case 0
+	.4byte .LShowCheckPageDown_Case1 @ case 1
+	.4byte .LShowCheckPageDown_Case2 @ case 2
+	.4byte .LShowCheckPageDown_Case3 @ case 3
+	.4byte .LShowCheckPageDown_Case4 @ case 4
+.LShowCheckPageDown_Case0:
 	bl GetMatchCallListTopIndex
 	bl GetIndexDeltaOfNextCheckPageDown
 	adds r5, r0, #0
@@ -975,7 +975,7 @@ _081CB170:
 	bl sub_081CBB74
 	movs r0, #0
 	b _081CB1D6
-_081CB190:
+.LShowCheckPageDown_Case1:
 	adds r0, r4, #0
 	bl WaitForTrainerPic
 	cmp r0, #0
@@ -986,18 +986,18 @@ _081CB190:
 	bl PrintMatchCallLocation
 	movs r0, #0
 	b _081CB1D6
-_081CB1A8:
+.LShowCheckPageDown_Case2:
 	movs r1, #0x16
 	ldrsh r0, [r4, r1]
 	bl PrintCheckPageInfo
 	movs r0, #0
 	b _081CB1D6
-_081CB1B4:
+.LShowCheckPageDown_Case3:
 	adds r0, r4, #0
 	bl LoadCheckPageTrainerPic
 	movs r0, #0
 	b _081CB1D6
-_081CB1BE:
+.LShowCheckPageDown_Case4:
 	bl PokenavList_IsTaskActive
 	cmp r0, #0
 	bne _081CB1D0
@@ -1089,12 +1089,12 @@ ShowCheckPageUp: @ 0x081CB248
 	.align 2, 0
 _081CB264: .4byte 0x081CB268
 _081CB268: @ jump table
-	.4byte _081CB27C @ case 0
-	.4byte _081CB29C @ case 1
-	.4byte _081CB2B4 @ case 2
-	.4byte _081CB2C0 @ case 3
-	.4byte _081CB2CA @ case 4
-_081CB27C:
+	.4byte .LShowCheckPageUp_Case0 @ case 0
+	.4byte .LShowCheckPageUp_Case1 @ case 1
+	.4byte .LShowCheckPageUp_Case2 @ case 2
+	.4byte .LShowCheckPageUp_Case3 @ case 3
+	.4byte .LShowCheckPageUp_Case4 @ case 4
+.LShowCheckPageUp_Case0:
 	bl GetMatchCallListTopIndex
 	bl GetIndexDeltaOfNextCheckPageUp
 	adds r5, r0, #0
@@ -1107,7 +1107,7 @@ _081CB27C:
 	bl sub_081CBB74
 	movs r0, #0
 	b _081CB2E2
-_081CB29C:
+.LShowCheckPageUp_Case1:
 	adds r0, r4, #0
 	bl WaitForTrainerPic
 	cmp r0, #0
@@ -1118,18 +1118,18 @@ _081CB29C:
 	bl PrintMatchCallLocation
 	movs r0, #0
 	b _081CB2E2
-_081CB2B4:
+.LShowCheckPageUp_Case2:
 	movs r1, #0x16
 	ldrsh r0, [r4, r1]
 	bl PrintCheckPageInfo
 	movs r0, #0
 	b _081CB2E2
-_081CB2C0:
+.LShowCheckPageUp_Case3:
 	adds r0, r4, #0
 	bl LoadCheckPageTrainerPic
 	movs r0, #0
 	b _081CB2E2
-_081CB2CA:
+.LShowCheckPageUp_Case4:
 	bl PokenavList_IsTaskActive
 	cmp r0, #0
 	bne _081CB2DC

@@ -435,12 +435,12 @@ _080AC04C: .4byte gWeatherPtr
 _080AC050: .4byte 0x000006CC
 _080AC054: .4byte 0x080AC058
 _080AC058: @ jump table
-	.4byte _080AC06C @ case 0
-	.4byte _080AC088 @ case 1
-	.4byte _080AC0A0 @ case 2
-	.4byte _080AC0BC @ case 3
-	.4byte _080AC0D4 @ case 4
-_080AC06C:
+	.4byte .LDrought_Main_Case0 @ case 0
+	.4byte .LDrought_Main_Case1 @ case 1
+	.4byte .LDrought_Main_Case2 @ case 2
+	.4byte .LDrought_Main_Case3 @ case 3
+	.4byte .LDrought_Main_Case4 @ case 4
+.LDrought_Main_Case0:
 	ldr r1, [r2]
 	ldr r2, _080AC080
 	adds r0, r1, r2
@@ -453,7 +453,7 @@ _080AC06C:
 	.align 2, 0
 _080AC080: .4byte 0x000006C6
 _080AC084: .4byte 0x000006CC
-_080AC088:
+.LDrought_Main_Case1:
 	bl ResetDroughtWeatherPaletteLoading
 	ldr r0, _080AC098
 	ldr r1, [r0]
@@ -463,7 +463,7 @@ _080AC088:
 	.align 2, 0
 _080AC098: .4byte gWeatherPtr
 _080AC09C: .4byte 0x000006CC
-_080AC0A0:
+.LDrought_Main_Case2:
 	bl LoadDroughtWeatherPalettes
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -476,7 +476,7 @@ _080AC0A0:
 	.align 2, 0
 _080AC0B4: .4byte gWeatherPtr
 _080AC0B8: .4byte 0x000006CC
-_080AC0BC:
+.LDrought_Main_Case3:
 	bl DroughtStateInit
 	ldr r0, _080AC0CC
 	ldr r1, [r0]
@@ -486,7 +486,7 @@ _080AC0BC:
 	.align 2, 0
 _080AC0CC: .4byte gWeatherPtr
 _080AC0D0: .4byte 0x000006CC
-_080AC0D4:
+.LDrought_Main_Case4:
 	bl DroughtStateRun
 	ldr r0, _080AC0FC
 	ldr r2, [r0]
@@ -560,12 +560,12 @@ UpdateDroughtBlend: @ 0x080AC12C
 _080AC150: .4byte 0x03005B60
 _080AC154: .4byte 0x080AC158
 _080AC158: @ jump table
-	.4byte _080AC16C @ case 0
-	.4byte _080AC196 @ case 1
-	.4byte _080AC1C4 @ case 2
-	.4byte _080AC1F4 @ case 3
-	.4byte _080AC214 @ case 4
-_080AC16C:
+	.4byte .LUpdateDroughtBlend_Case0 @ case 0
+	.4byte .LUpdateDroughtBlend_Case1 @ case 1
+	.4byte .LUpdateDroughtBlend_Case2 @ case 2
+	.4byte .LUpdateDroughtBlend_Case3 @ case 3
+	.4byte .LUpdateDroughtBlend_Case4 @ case 4
+.LUpdateDroughtBlend_Case0:
 	movs r0, #0
 	strh r0, [r4, #0xa]
 	strh r0, [r4, #0xc]
@@ -584,7 +584,7 @@ _080AC16C:
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
-_080AC196:
+.LUpdateDroughtBlend_Case1:
 	ldrh r0, [r4, #0xa]
 	adds r0, #3
 	strh r0, [r4, #0xa]
@@ -606,7 +606,7 @@ _080AC1A8:
 	.align 2, 0
 _080AC1BC: .4byte 0x04000048
 _080AC1C0: .4byte 0x00003F3F
-_080AC1C4:
+.LUpdateDroughtBlend_Case2:
 	ldrh r0, [r4, #0xc]
 	adds r0, #1
 	movs r1, #0
@@ -631,7 +631,7 @@ _080AC1EA:
 	movs r0, #0x54
 	bl SetGpuReg
 	b _080AC21E
-_080AC1F4:
+.LUpdateDroughtBlend_Case3:
 	movs r0, #0x50
 	movs r1, #0
 	bl SetGpuReg
@@ -646,7 +646,7 @@ _080AC20C:
 	adds r0, #1
 	strh r0, [r4, #8]
 	b _080AC21E
-_080AC214:
+.LUpdateDroughtBlend_Case4:
 	bl EnableBothScriptContexts
 	adds r0, r5, #0
 	bl DestroyTask
@@ -2298,22 +2298,22 @@ _080ACEA0: .4byte gWeatherPtr
 _080ACEA4: .4byte 0x000006CC
 _080ACEA8: .4byte 0x080ACEAC
 _080ACEAC: @ jump table
-	.4byte _080ACEE8 @ case 0
-	.4byte _080ACF04 @ case 1
-	.4byte _080ACF28 @ case 2
-	.4byte _080ACF58 @ case 3
-	.4byte _080ACF7C @ case 4
-	.4byte _080ACFAC @ case 5
-	.4byte _080ACFDC @ case 6
-	.4byte _080AD008 @ case 7
-	.4byte _080AD026 @ case 8
-	.4byte _080AD084 @ case 9
-	.4byte _080AD108 @ case 10
-	.4byte _080AD130 @ case 11
-	.4byte _080AD160 @ case 12
-	.4byte _080AD1A4 @ case 13
-	.4byte _080AD1D8 @ case 14
-_080ACEE8:
+	.4byte .LRain_Main_Case0 @ case 0
+	.4byte .LRain_Main_Case1 @ case 1
+	.4byte .LRain_Main_Case2 @ case 2
+	.4byte .LRain_Main_Case3 @ case 3
+	.4byte .LRain_Main_Case4 @ case 4
+	.4byte .LRain_Main_Case5 @ case 5
+	.4byte .LRain_Main_Case6 @ case 6
+	.4byte .LRain_Main_Case7 @ case 7
+	.4byte .LRain_Main_Case8 @ case 8
+	.4byte .LRain_Main_Case9 @ case 9
+	.4byte .LRain_Main_Case10 @ case 10
+	.4byte .LRain_Main_Case11 @ case 11
+	.4byte .LRain_Main_Case12 @ case 12
+	.4byte .LRain_Main_Case13 @ case 13
+	.4byte .LRain_Main_Case14 @ case 14
+.LRain_Main_Case0:
 	bl LoadRainSpriteSheet
 	ldr r0, _080ACEFC
 	ldr r1, [r0]
@@ -2325,7 +2325,7 @@ _080ACEE8:
 	.align 2, 0
 _080ACEFC: .4byte gWeatherPtr
 _080ACF00: .4byte 0x000006CC
-_080ACF04:
+.LRain_Main_Case1:
 	bl CreateRainSprite
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2342,7 +2342,7 @@ _080ACF10:
 	.align 2, 0
 _080ACF20: .4byte gWeatherPtr
 _080ACF24: .4byte 0x000006CC
-_080ACF28:
+.LRain_Main_Case2:
 	bl UpdateVisibleRainSprites
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2364,7 +2364,7 @@ _080ACF34:
 _080ACF4C: .4byte gWeatherPtr
 _080ACF50: .4byte 0x000006D2
 _080ACF54: .4byte 0x000006CC
-_080ACF58:
+.LRain_Main_Case3:
 	ldr r0, _080ACF70
 	ldr r1, [r0]
 	ldr r3, _080ACF74
@@ -2382,7 +2382,7 @@ _080ACF68:
 _080ACF70: .4byte gWeatherPtr
 _080ACF74: .4byte 0x000006C6
 _080ACF78: .4byte 0x000006CC
-_080ACF7C:
+.LRain_Main_Case4:
 	ldr r0, _080ACFCC
 	ldr r4, [r0]
 	ldr r2, _080ACFD0
@@ -2405,7 +2405,7 @@ _080ACF7C:
 	ldrh r0, [r4]
 	adds r0, #1
 	strh r0, [r4]
-_080ACFAC:
+.LRain_Main_Case5:
 	ldr r0, _080ACFCC
 	ldr r2, [r0]
 	ldr r3, _080ACFD4
@@ -2428,7 +2428,7 @@ _080ACFCC: .4byte gWeatherPtr
 _080ACFD0: .4byte 0x000006EA
 _080ACFD4: .4byte 0x000006E6
 _080ACFD8: .4byte 0x000006CC
-_080ACFDC:
+.LRain_Main_Case6:
 	ldr r0, _080ACFFC
 	ldr r4, [r0]
 	ldr r1, _080AD000
@@ -2447,7 +2447,7 @@ _080ACFDC:
 _080ACFFC: .4byte gWeatherPtr
 _080AD000: .4byte 0x000006EA
 _080AD004: .4byte 0x000006EB
-_080AD008:
+.LRain_Main_Case7:
 	bl Random
 	ldr r1, _080AD070
 	ldr r2, [r1]
@@ -2462,7 +2462,7 @@ _080AD008:
 	ldrh r0, [r2]
 	adds r0, #1
 	strh r0, [r2]
-_080AD026:
+.LRain_Main_Case8:
 	movs r0, #0x13
 	bl ApplyWeatherColorMapIfIdle
 	ldr r0, _080AD070
@@ -2504,7 +2504,7 @@ _080AD074: .4byte 0x000006EC
 _080AD078: .4byte 0x000006CC
 _080AD07C: .4byte 0x000006EB
 _080AD080: .4byte 0x000006E6
-_080AD084:
+.LRain_Main_Case9:
 	ldr r0, _080AD0D0
 	ldr r4, [r0]
 	ldr r0, _080AD0D4
@@ -2567,7 +2567,7 @@ _080AD0FC:
 	b _080AD1F4
 	.align 2, 0
 _080AD104: .4byte 0x000006CC
-_080AD108:
+.LRain_Main_Case10:
 	ldr r0, _080AD124
 	ldr r2, [r0]
 	ldr r0, _080AD128
@@ -2586,7 +2586,7 @@ _080AD108:
 _080AD124: .4byte gWeatherPtr
 _080AD128: .4byte 0x000006E6
 _080AD12C: .4byte 0x000006CC
-_080AD130:
+.LRain_Main_Case11:
 	bl Random
 	ldr r1, _080AD154
 	ldr r2, [r1]
@@ -2608,7 +2608,7 @@ _080AD130:
 _080AD154: .4byte gWeatherPtr
 _080AD158: .4byte 0x000006E6
 _080AD15C: .4byte 0x000006CC
-_080AD160:
+.LRain_Main_Case12:
 	ldr r0, _080AD198
 	ldr r5, [r0]
 	ldr r1, _080AD19C
@@ -2637,7 +2637,7 @@ _080AD160:
 _080AD198: .4byte gWeatherPtr
 _080AD19C: .4byte 0x000006E6
 _080AD1A0: .4byte 0x000006CC
-_080AD1A4:
+.LRain_Main_Case13:
 	ldr r0, _080AD1CC
 	ldr r4, [r0]
 	ldr r3, _080AD1D0
@@ -2661,7 +2661,7 @@ _080AD1A4:
 _080AD1CC: .4byte gWeatherPtr
 _080AD1D0: .4byte 0x000006E6
 _080AD1D4: .4byte 0x000006CC
-_080AD1D8:
+.LRain_Main_Case14:
 	ldr r0, _080AD1FC
 	ldr r2, [r0]
 	ldr r1, _080AD200
@@ -5589,78 +5589,78 @@ TranslateWeatherNum: @ 0x080AE7E4
 _080AE7F8: .4byte 0x080AE7FC
 _080AE7FC: @ jump table
 	.4byte _080AE8B0 @ case 0
-	.4byte _080AE854 @ case 1
-	.4byte _080AE858 @ case 2
-	.4byte _080AE85C @ case 3
-	.4byte _080AE860 @ case 4
-	.4byte _080AE864 @ case 5
-	.4byte _080AE868 @ case 6
-	.4byte _080AE86C @ case 7
-	.4byte _080AE870 @ case 8
-	.4byte _080AE874 @ case 9
-	.4byte _080AE878 @ case 10
-	.4byte _080AE87C @ case 11
-	.4byte _080AE880 @ case 12
-	.4byte _080AE884 @ case 13
-	.4byte _080AE888 @ case 14
-	.4byte _080AE88C @ case 15
+	.4byte .LTranslateWeatherNum_Case1 @ case 1
+	.4byte .LTranslateWeatherNum_Case2 @ case 2
+	.4byte .LTranslateWeatherNum_Case3 @ case 3
+	.4byte .LTranslateWeatherNum_Case4 @ case 4
+	.4byte .LTranslateWeatherNum_Case5 @ case 5
+	.4byte .LTranslateWeatherNum_Case6 @ case 6
+	.4byte .LTranslateWeatherNum_Case7 @ case 7
+	.4byte .LTranslateWeatherNum_Case8 @ case 8
+	.4byte .LTranslateWeatherNum_Case9 @ case 9
+	.4byte .LTranslateWeatherNum_Case10 @ case 10
+	.4byte .LTranslateWeatherNum_Case11 @ case 11
+	.4byte .LTranslateWeatherNum_Case12 @ case 12
+	.4byte .LTranslateWeatherNum_Case13 @ case 13
+	.4byte .LTranslateWeatherNum_Case14 @ case 14
+	.4byte .LTranslateWeatherNum_Case15 @ case 15
 	.4byte _080AE8B0 @ case 16
 	.4byte _080AE8B0 @ case 17
 	.4byte _080AE8B0 @ case 18
 	.4byte _080AE8B0 @ case 19
-	.4byte _080AE890 @ case 20
-	.4byte _080AE898 @ case 21
-_080AE854:
+	.4byte .LTranslateWeatherNum_Case20 @ case 20
+	.4byte .LTranslateWeatherNum_Case21 @ case 21
+.LTranslateWeatherNum_Case1:
 	movs r0, #1
 	b _080AE8B2
-_080AE858:
+.LTranslateWeatherNum_Case2:
 	movs r0, #2
 	b _080AE8B2
-_080AE85C:
+.LTranslateWeatherNum_Case3:
 	movs r0, #3
 	b _080AE8B2
-_080AE860:
+.LTranslateWeatherNum_Case4:
 	movs r0, #4
 	b _080AE8B2
-_080AE864:
+.LTranslateWeatherNum_Case5:
 	movs r0, #5
 	b _080AE8B2
-_080AE868:
+.LTranslateWeatherNum_Case6:
 	movs r0, #6
 	b _080AE8B2
-_080AE86C:
+.LTranslateWeatherNum_Case7:
 	movs r0, #7
 	b _080AE8B2
-_080AE870:
+.LTranslateWeatherNum_Case8:
 	movs r0, #8
 	b _080AE8B2
-_080AE874:
+.LTranslateWeatherNum_Case9:
 	movs r0, #9
 	b _080AE8B2
-_080AE878:
+.LTranslateWeatherNum_Case10:
 	movs r0, #0xa
 	b _080AE8B2
-_080AE87C:
+.LTranslateWeatherNum_Case11:
 	movs r0, #0xb
 	b _080AE8B2
-_080AE880:
+.LTranslateWeatherNum_Case12:
 	movs r0, #0xc
 	b _080AE8B2
-_080AE884:
+.LTranslateWeatherNum_Case13:
 	movs r0, #0xd
 	b _080AE8B2
-_080AE888:
+.LTranslateWeatherNum_Case14:
 	movs r0, #0xe
 	b _080AE8B2
-_080AE88C:
+.LTranslateWeatherNum_Case15:
 	movs r0, #0xf
 	b _080AE8B2
-_080AE890:
+.LTranslateWeatherNum_Case20:
 	ldr r1, _080AE894
 	b _080AE89A
 	.align 2, 0
 _080AE894: .4byte gFieldWeatherEffectData_0852AAF8
-_080AE898:
+.LTranslateWeatherNum_Case21:
 	ldr r1, _080AE8A8
 _080AE89A:
 	ldr r0, _080AE8AC

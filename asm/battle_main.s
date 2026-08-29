@@ -1070,26 +1070,26 @@ _08036E38: .4byte 0x02024118
 _08036E3C: .4byte 0x02023FD6
 _08036E40: .4byte 0x08036E44
 _08036E44: @ jump table
-	.4byte _08036E90 @ case 0
-	.4byte _08036ED4 @ case 1
-	.4byte _08036F98 @ case 2
-	.4byte _0803702C @ case 3
-	.4byte _08037054 @ case 4
-	.4byte _08037248 @ case 5
-	.4byte _08037254 @ case 6
-	.4byte _08037084 @ case 7
-	.4byte _080370AC @ case 8
-	.4byte _08037248 @ case 9
-	.4byte _08037254 @ case 10
-	.4byte _080370DC @ case 11
-	.4byte _08037104 @ case 12
-	.4byte _08037248 @ case 13
-	.4byte _08037254 @ case 14
-	.4byte _08037134 @ case 15
-	.4byte _08037194 @ case 16
-	.4byte _080371BC @ case 17
-	.4byte _080371FC @ case 18
-_08036E90:
+	.4byte .LCB2_HandleStartBattle_Case0 @ case 0
+	.4byte .LCB2_HandleStartBattle_Case1 @ case 1
+	.4byte .LCB2_HandleStartBattle_Case2 @ case 2
+	.4byte .LCB2_HandleStartBattle_Case3 @ case 3
+	.4byte .LCB2_HandleStartBattle_Case4 @ case 4
+	.4byte .LCB2_HandleStartBattle_Case5_9_13 @ case 5
+	.4byte .LCB2_HandleStartBattle_Case6_10_14 @ case 6
+	.4byte .LCB2_HandleStartBattle_Case7 @ case 7
+	.4byte .LCB2_HandleStartBattle_Case8 @ case 8
+	.4byte .LCB2_HandleStartBattle_Case5_9_13 @ case 9
+	.4byte .LCB2_HandleStartBattle_Case6_10_14 @ case 10
+	.4byte .LCB2_HandleStartBattle_Case11 @ case 11
+	.4byte .LCB2_HandleStartBattle_Case12 @ case 12
+	.4byte .LCB2_HandleStartBattle_Case5_9_13 @ case 13
+	.4byte .LCB2_HandleStartBattle_Case6_10_14 @ case 14
+	.4byte .LCB2_HandleStartBattle_Case15 @ case 15
+	.4byte .LCB2_HandleStartBattle_Case16 @ case 16
+	.4byte .LCB2_HandleStartBattle_Case17 @ case 17
+	.4byte .LCB2_HandleStartBattle_Case18 @ case 18
+.LCB2_HandleStartBattle_Case0:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1118,7 +1118,7 @@ _08036EC6:
 	.align 2, 0
 _08036ECC: .4byte 0x02023FD6
 _08036ED0: .4byte 0x0300319C
-_08036ED4:
+.LCB2_HandleStartBattle_Case1:
 	ldr r2, _08036F58
 	ldr r1, [r2]
 	movs r6, #2
@@ -1208,7 +1208,7 @@ _08036F88:
 	b _08037268
 	.align 2, 0
 _08036F94: .4byte 0x02023FD6
-_08036F98:
+.LCB2_HandleStartBattle_Case2:
 	bl GetBlockReceivedStatus
 	movs r1, #3
 	ands r1, r0
@@ -1271,7 +1271,7 @@ _0803701C: .4byte 0x03005B60
 _08037020: .4byte 0x02024140
 _08037024: .4byte 0x0202207C
 _08037028: .4byte 0x02023FD6
-_0803702C:
+.LCB2_HandleStartBattle_Case3:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1289,7 +1289,7 @@ _08037038:
 	.align 2, 0
 _0803704C: .4byte 0x02024190
 _08037050: .4byte 0x02023FD6
-_08037054:
+.LCB2_HandleStartBattle_Case4:
 	bl GetBlockReceivedStatus
 	movs r1, #3
 	ands r1, r0
@@ -1310,7 +1310,7 @@ _08037062:
 _08037078: .4byte 0x020243E8
 _0803707C: .4byte 0x0202207C
 _08037080: .4byte 0x02023FD6
-_08037084:
+.LCB2_HandleStartBattle_Case7:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1328,7 +1328,7 @@ _08037090:
 	.align 2, 0
 _080370A4: .4byte 0x02024258
 _080370A8: .4byte 0x02023FD6
-_080370AC:
+.LCB2_HandleStartBattle_Case8:
 	bl GetBlockReceivedStatus
 	movs r1, #3
 	ands r1, r0
@@ -1349,7 +1349,7 @@ _080370BA:
 _080370D0: .4byte 0x020244B0
 _080370D4: .4byte 0x0202207C
 _080370D8: .4byte 0x02023FD6
-_080370DC:
+.LCB2_HandleStartBattle_Case11:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1367,7 +1367,7 @@ _080370E8:
 	.align 2, 0
 _080370FC: .4byte 0x02024320
 _08037100: .4byte 0x02023FD6
-_08037104:
+.LCB2_HandleStartBattle_Case12:
 	bl GetBlockReceivedStatus
 	movs r1, #3
 	ands r1, r0
@@ -1388,7 +1388,7 @@ _08037112:
 _08037128: .4byte 0x02024578
 _0803712C: .4byte 0x0202207C
 _08037130: .4byte 0x02023FD6
-_08037134:
+.LCB2_HandleStartBattle_Case15:
 	bl InitBattleControllers
 	bl sub_08184D04
 	ldr r2, _0803717C
@@ -1437,7 +1437,7 @@ _0803718E:
 	movs r0, #0x12
 	strb r0, [r2]
 	b _08037268
-_08037194:
+.LCB2_HandleStartBattle_Case16:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1453,7 +1453,7 @@ _08037194:
 	.align 2, 0
 _080371B4: .4byte 0x0203B9F8
 _080371B8: .4byte 0x02023FD6
-_080371BC:
+.LCB2_HandleStartBattle_Case17:
 	bl GetBlockReceivedStatus
 	movs r1, #3
 	ands r1, r0
@@ -1480,7 +1480,7 @@ _080371EC: .4byte 0x02022C90
 _080371F0: .4byte 0x0203B9F8
 _080371F4: .4byte 0x0202207C
 _080371F8: .4byte 0x02023FD6
-_080371FC:
+.LCB2_HandleStartBattle_Case18:
 	ldr r0, _08037230
 	adds r1, r0, #1
 	bl BattleInitAllSprites
@@ -1512,14 +1512,14 @@ _08037238: .4byte 0x03002360
 _0803723C: .4byte 0x08039B35
 _08037240: .4byte 0x080380FD
 _08037244: .4byte 0x02022C90
-_08037248:
+.LCB2_HandleStartBattle_Case5_9_13:
 	ldr r0, _08037270
 	ldrb r1, [r0]
 	adds r1, #1
 	strb r1, [r0]
 	movs r1, #1
 	strb r1, [r0, #1]
-_08037254:
+.LCB2_HandleStartBattle_Case6_10_14:
 	ldr r1, _08037270
 	ldrb r0, [r1, #1]
 	subs r0, #1
@@ -1570,24 +1570,24 @@ _080372AC: .4byte 0x02024118
 _080372B0: .4byte 0x02023FD6
 _080372B4: .4byte 0x080372B8
 _080372B8: @ jump table
-	.4byte _080372FC @ case 0
+	.4byte .LCB2_HandleStartMultiPartnerBattle_Case0 @ case 0
 	.4byte _08037334 @ case 1
-	.4byte _08037414 @ case 2
-	.4byte _08037468 @ case 3
-	.4byte _0803748C @ case 4
-	.4byte _08037508 @ case 5
-	.4byte _0803752C @ case 6
-	.4byte _080375A8 @ case 7
-	.4byte _080375C4 @ case 8
-	.4byte _080375F4 @ case 9
-	.4byte _08037610 @ case 10
-	.4byte _0803763C @ case 11
-	.4byte _08037658 @ case 12
-	.4byte _08037684 @ case 13
-	.4byte _080376B6 @ case 14
-	.4byte _080376D8 @ case 15
-	.4byte _0803771C @ case 16
-_080372FC:
+	.4byte .LCB2_HandleStartMultiPartnerBattle_Case2 @ case 2
+	.4byte .LCB2_HandleStartMultiPartnerBattle_Case3 @ case 3
+	.4byte .LCB2_HandleStartMultiPartnerBattle_Case4 @ case 4
+	.4byte .LCB2_HandleStartMultiPartnerBattle_Case5 @ case 5
+	.4byte .LCB2_HandleStartMultiPartnerBattle_Case6 @ case 6
+	.4byte .LCB2_HandleStartMultiPartnerBattle_Case7 @ case 7
+	.4byte .LCB2_HandleStartMultiPartnerBattle_Case8 @ case 8
+	.4byte .LCB2_HandleStartMultiPartnerBattle_Case9 @ case 9
+	.4byte .LCB2_HandleStartMultiPartnerBattle_Case10 @ case 10
+	.4byte .LCB2_HandleStartMultiPartnerBattle_Case11 @ case 11
+	.4byte .LCB2_HandleStartMultiPartnerBattle_Case12 @ case 12
+	.4byte .LCB2_HandleStartMultiPartnerBattle_Case13 @ case 13
+	.4byte .LCB2_HandleStartMultiPartnerBattle_Case14 @ case 14
+	.4byte .LCB2_HandleStartMultiPartnerBattle_Case15 @ case 15
+	.4byte .LCB2_HandleStartMultiPartnerBattle_Case16 @ case 16
+.LCB2_HandleStartMultiPartnerBattle_Case0:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1711,7 +1711,7 @@ _08037404:
 	b _08037752
 	.align 2, 0
 _08037410: .4byte 0x02023FD6
-_08037414:
+.LCB2_HandleStartMultiPartnerBattle_Case2:
 	bl GetBlockReceivedStatus
 	movs r1, #3
 	ands r1, r0
@@ -1748,7 +1748,7 @@ _08037422:
 	.align 2, 0
 _08037460: .4byte 0x08035BC9
 _08037464: .4byte 0x03005B60
-_08037468:
+.LCB2_HandleStartMultiPartnerBattle_Case3:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1765,7 +1765,7 @@ _0803747E:
 	b _08037702
 	.align 2, 0
 _08037488: .4byte 0x02024190
-_0803748C:
+.LCB2_HandleStartMultiPartnerBattle_Case4:
 	bl GetBlockReceivedStatus
 	movs r1, #3
 	ands r1, r0
@@ -1821,7 +1821,7 @@ _080374E0:
 	.align 2, 0
 _08037500: .4byte 0x02024190
 _08037504: .4byte 0x0202207C
-_08037508:
+.LCB2_HandleStartMultiPartnerBattle_Case5:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1837,7 +1837,7 @@ _08037514:
 	b _08037702
 	.align 2, 0
 _08037528: .4byte 0x02024258
-_0803752C:
+.LCB2_HandleStartMultiPartnerBattle_Case6:
 	bl GetBlockReceivedStatus
 	movs r1, #3
 	ands r1, r0
@@ -1893,7 +1893,7 @@ _08037580:
 	.align 2, 0
 _080375A0: .4byte 0x02024258
 _080375A4: .4byte 0x0202207C
-_080375A8:
+.LCB2_HandleStartMultiPartnerBattle_Case7:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1907,7 +1907,7 @@ _080375B4:
 	b _0803747E
 	.align 2, 0
 _080375C0: .4byte 0x020243E8
-_080375C4:
+.LCB2_HandleStartMultiPartnerBattle_Case8:
 	bl GetBlockReceivedStatus
 	movs r1, #3
 	ands r1, r0
@@ -1929,7 +1929,7 @@ _080375E2:
 	.align 2, 0
 _080375EC: .4byte 0x020243E8
 _080375F0: .4byte 0x0202207C
-_080375F4:
+.LCB2_HandleStartMultiPartnerBattle_Case9:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1943,7 +1943,7 @@ _08037600:
 	b _0803747E
 	.align 2, 0
 _0803760C: .4byte 0x020244B0
-_08037610:
+.LCB2_HandleStartMultiPartnerBattle_Case10:
 	bl GetBlockReceivedStatus
 	movs r1, #3
 	ands r1, r0
@@ -1963,7 +1963,7 @@ _0803761E:
 	.align 2, 0
 _08037634: .4byte 0x020244B0
 _08037638: .4byte 0x0202207C
-_0803763C:
+.LCB2_HandleStartMultiPartnerBattle_Case11:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1977,7 +1977,7 @@ _08037648:
 	b _0803747E
 	.align 2, 0
 _08037654: .4byte 0x02024578
-_08037658:
+.LCB2_HandleStartMultiPartnerBattle_Case12:
 	bl GetBlockReceivedStatus
 	movs r1, #3
 	ands r1, r0
@@ -1995,7 +1995,7 @@ _08037658:
 	.align 2, 0
 _0803767C: .4byte 0x02024578
 _08037680: .4byte 0x0202207C
-_08037684:
+.LCB2_HandleStartMultiPartnerBattle_Case13:
 	bl InitBattleControllers
 	bl sub_08184D04
 	ldr r2, _080376A8
@@ -2018,7 +2018,7 @@ _080376B0:
 	movs r0, #0x10
 	strb r0, [r2]
 	b _08037752
-_080376B6:
+.LCB2_HandleStartMultiPartnerBattle_Case14:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2032,7 +2032,7 @@ _080376B6:
 	b _08037702
 	.align 2, 0
 _080376D4: .4byte 0x0203B9F8
-_080376D8:
+.LCB2_HandleStartMultiPartnerBattle_Case15:
 	bl GetBlockReceivedStatus
 	movs r1, #3
 	ands r1, r0
@@ -2063,7 +2063,7 @@ _0803770C: .4byte 0x02022C90
 _08037710: .4byte 0x0203B9F8
 _08037714: .4byte 0x0202207C
 _08037718: .4byte 0x02023FD6
-_0803771C:
+.LCB2_HandleStartMultiPartnerBattle_Case16:
 	ldr r0, _08037758
 	adds r1, r0, #1
 	bl BattleInitAllSprites
@@ -2586,18 +2586,18 @@ _08037B7C: .4byte 0x02024118
 _08037B80: .4byte 0x02023FD6
 _08037B84: .4byte 0x08037B88
 _08037B88: @ jump table
-	.4byte _08037BB4 @ case 0
-	.4byte _08037BF8 @ case 1
-	.4byte _08037CA0 @ case 2
-	.4byte _08037D76 @ case 3
-	.4byte _08037D9C @ case 4
-	.4byte _08037E90 @ case 5
-	.4byte _08037EB4 @ case 6
-	.4byte _08037FA8 @ case 7
-	.4byte _08038008 @ case 8
-	.4byte _08038048 @ case 9
-	.4byte _08038098 @ case 10
-_08037BB4:
+	.4byte .LCB2_HandleStartMultiBattle_Case0 @ case 0
+	.4byte .LCB2_HandleStartMultiBattle_Case1 @ case 1
+	.4byte .LCB2_HandleStartMultiBattle_Case2 @ case 2
+	.4byte .LCB2_HandleStartMultiBattle_Case3 @ case 3
+	.4byte .LCB2_HandleStartMultiBattle_Case4 @ case 4
+	.4byte .LCB2_HandleStartMultiBattle_Case5 @ case 5
+	.4byte .LCB2_HandleStartMultiBattle_Case6 @ case 6
+	.4byte .LCB2_HandleStartMultiBattle_Case7 @ case 7
+	.4byte .LCB2_HandleStartMultiBattle_Case8 @ case 8
+	.4byte .LCB2_HandleStartMultiBattle_Case9 @ case 9
+	.4byte .LCB2_HandleStartMultiBattle_Case10 @ case 10
+.LCB2_HandleStartMultiBattle_Case0:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2626,7 +2626,7 @@ _08037BEA:
 	.align 2, 0
 _08037BF0: .4byte 0x02023FD6
 _08037BF4: .4byte 0x0300319C
-_08037BF8:
+.LCB2_HandleStartMultiBattle_Case1:
 	ldr r2, _08037C68
 	ldr r1, [r2]
 	movs r0, #2
@@ -2703,7 +2703,7 @@ _08037C90:
 	b _080380D4
 	.align 2, 0
 _08037C9C: .4byte 0x02023FD6
-_08037CA0:
+.LCB2_HandleStartMultiBattle_Case2:
 	bl GetBlockReceivedStatus
 	movs r1, #0xf
 	ands r1, r0
@@ -2809,7 +2809,7 @@ _08037D5C:
 	ldrb r0, [r1]
 	adds r0, #1
 	strb r0, [r1]
-_08037D76:
+.LCB2_HandleStartMultiBattle_Case3:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2826,7 +2826,7 @@ _08037D82:
 	.align 2, 0
 _08037D94: .4byte 0x02023FD6
 _08037D98: .4byte 0x02024190
-_08037D9C:
+.LCB2_HandleStartMultiBattle_Case4:
 	bl GetBlockReceivedStatus
 	movs r1, #0xf
 	ands r1, r0
@@ -2959,7 +2959,7 @@ _08037E7A:
 	b _08038082
 	.align 2, 0
 _08037E8C: .4byte 0x02024514
-_08037E90:
+.LCB2_HandleStartMultiBattle_Case5:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2975,7 +2975,7 @@ _08037E9C:
 	b _08038082
 	.align 2, 0
 _08037EB0: .4byte 0x02024258
-_08037EB4:
+.LCB2_HandleStartMultiBattle_Case6:
 	bl GetBlockReceivedStatus
 	movs r1, #0xf
 	ands r1, r0
@@ -3108,7 +3108,7 @@ _08037F92:
 	b _08038082
 	.align 2, 0
 _08037FA4: .4byte 0x020245DC
-_08037FA8:
+.LCB2_HandleStartMultiBattle_Case7:
 	bl InitBattleControllers
 	bl sub_08184D04
 	ldr r3, _08037FF0
@@ -3157,7 +3157,7 @@ _08038002:
 	movs r0, #0xa
 	strb r0, [r3]
 	b _080380D4
-_08038008:
+.LCB2_HandleStartMultiBattle_Case8:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -3184,7 +3184,7 @@ _08038008:
 _0803803C: .4byte 0x02024140
 _08038040: .4byte 0x02022C90
 _08038044: .4byte 0x0203B9F8
-_08038048:
+.LCB2_HandleStartMultiBattle_Case9:
 	bl GetBlockReceivedStatus
 	movs r1, #0xf
 	ands r1, r0
@@ -3223,7 +3223,7 @@ _08038082:
 _0803808C: .4byte 0x0202207C
 _08038090: .4byte 0x0203B9F8
 _08038094: .4byte 0x02023FD6
-_08038098:
+.LCB2_HandleStartMultiBattle_Case10:
 	ldr r0, _080380E0
 	adds r1, r0, #1
 	bl BattleInitAllSprites
@@ -4637,17 +4637,17 @@ _08038BF8:
 _08038C04: .4byte 0x02023FD6
 _08038C08: .4byte 0x08038C0C
 _08038C0C: @ jump table
-	.4byte _08038C34 @ case 0
-	.4byte _08038C54 @ case 1
-	.4byte _08038C76 @ case 2
-	.4byte _08038D7C @ case 3
-	.4byte _08038DB4 @ case 4
-	.4byte _08038DCC @ case 5
-	.4byte _08038DE0 @ case 6
-	.4byte _08038E00 @ case 7
-	.4byte _08038E1A @ case 8
-	.4byte _08038E38 @ case 9
-_08038C34:
+	.4byte .LEndLinkBattleInSteps_Case0 @ case 0
+	.4byte .LEndLinkBattleInSteps_Case1 @ case 1
+	.4byte .LEndLinkBattleInSteps_Case2 @ case 2
+	.4byte .LEndLinkBattleInSteps_Case3 @ case 3
+	.4byte .LEndLinkBattleInSteps_Case4 @ case 4
+	.4byte .LEndLinkBattleInSteps_Case5 @ case 5
+	.4byte .LEndLinkBattleInSteps_Case6 @ case 6
+	.4byte .LEndLinkBattleInSteps_Case7 @ case 7
+	.4byte .LEndLinkBattleInSteps_Case8 @ case 8
+	.4byte .LEndLinkBattleInSteps_Case9 @ case 9
+.LEndLinkBattleInSteps_Case0:
 	movs r0, #0
 	bl ShowBg
 	movs r0, #1
@@ -4660,7 +4660,7 @@ _08038C34:
 	b _08038E28
 	.align 2, 0
 _08038C50: .4byte 0x02023FD6
-_08038C54:
+.LEndLinkBattleInSteps_Case1:
 	ldrb r0, [r4, #1]
 	subs r0, #1
 	strb r0, [r4, #1]
@@ -4678,7 +4678,7 @@ _08038C64:
 	movs r3, #0x10
 	bl BeginNormalPaletteFade
 	b _08038DC0
-_08038C76:
+.LEndLinkBattleInSteps_Case2:
 	ldr r0, _08038D04
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -4796,7 +4796,7 @@ _08038D64:
 	b _08038E7A
 	.align 2, 0
 _08038D78: .4byte 0x03002360
-_08038D7C:
+.LEndLinkBattleInSteps_Case3:
 	movs r0, #0
 	str r0, [sp, #4]
 	movs r1, #0xc0
@@ -4822,7 +4822,7 @@ _08038D8E:
 	b _08038E26
 	.align 2, 0
 _08038DB0: .4byte 0x05006000
-_08038DB4:
+.LEndLinkBattleInSteps_Case4:
 	ldr r0, _08038DC8
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -4836,7 +4836,7 @@ _08038DC0:
 	b _08038E7A
 	.align 2, 0
 _08038DC8: .4byte 0x02037C74
-_08038DCC:
+.LEndLinkBattleInSteps_Case5:
 	ldr r0, _08038DDC
 	bl FuncIsActiveTask
 	lsls r0, r0, #0x18
@@ -4845,7 +4845,7 @@ _08038DCC:
 	b _08038E26
 	.align 2, 0
 _08038DDC: .4byte 0x080B3251
-_08038DE0:
+.LEndLinkBattleInSteps_Case6:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4858,7 +4858,7 @@ _08038DE0:
 	b _08038E26
 	.align 2, 0
 _08038DFC: .4byte 0x08226D53
-_08038E00:
+.LEndLinkBattleInSteps_Case7:
 	movs r0, #0
 	bl IsTextPrinterActive
 	lsls r0, r0, #0x10
@@ -4870,7 +4870,7 @@ _08038E00:
 	cmp r0, #1
 	bne _08038E7A
 	b _08038E26
-_08038E1A:
+.LEndLinkBattleInSteps_Case8:
 	ldr r0, _08038E30
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -4886,7 +4886,7 @@ _08038E28:
 	.align 2, 0
 _08038E30: .4byte 0x0300319C
 _08038E34: .4byte 0x02023FD6
-_08038E38:
+.LEndLinkBattleInSteps_Case9:
 	ldr r2, _08038E84
 	ldr r1, _08038E88
 	adds r0, r2, r1
@@ -4947,14 +4947,14 @@ GetBattleBgTemplateData: @ 0x08038E94
 	.align 2, 0
 _08038EB0: .4byte 0x08038EB4
 _08038EB4: @ jump table
-	.4byte _08038ED0 @ case 0
-	.4byte _08038EE4 @ case 1
-	.4byte _08038EF8 @ case 2
-	.4byte _08038F0C @ case 3
-	.4byte _08038F20 @ case 4
-	.4byte _08038F34 @ case 5
-	.4byte _08038F48 @ case 6
-_08038ED0:
+	.4byte .LGetBattleBgTemplateData_Case0 @ case 0
+	.4byte .LGetBattleBgTemplateData_Case1 @ case 1
+	.4byte .LGetBattleBgTemplateData_Case2 @ case 2
+	.4byte .LGetBattleBgTemplateData_Case3 @ case 3
+	.4byte .LGetBattleBgTemplateData_Case4 @ case 4
+	.4byte .LGetBattleBgTemplateData_Case5 @ case 5
+	.4byte .LGetBattleBgTemplateData_Case6 @ case 6
+.LGetBattleBgTemplateData_Case0:
 	ldr r0, _08038EE0
 	lsls r1, r2, #2
 	adds r1, r1, r0
@@ -4964,7 +4964,7 @@ _08038ED0:
 	b _08038F54
 	.align 2, 0
 _08038EE0: .4byte 0x082EB860
-_08038EE4:
+.LGetBattleBgTemplateData_Case1:
 	ldr r0, _08038EF4
 	lsls r1, r2, #2
 	adds r1, r1, r0
@@ -4974,7 +4974,7 @@ _08038EE4:
 	b _08038F54
 	.align 2, 0
 _08038EF4: .4byte 0x082EB860
-_08038EF8:
+.LGetBattleBgTemplateData_Case2:
 	ldr r0, _08038F08
 	lsls r1, r2, #2
 	adds r1, r1, r0
@@ -4984,7 +4984,7 @@ _08038EF8:
 	b _08038F54
 	.align 2, 0
 _08038F08: .4byte 0x082EB860
-_08038F0C:
+.LGetBattleBgTemplateData_Case3:
 	ldr r0, _08038F1C
 	lsls r1, r2, #2
 	adds r1, r1, r0
@@ -4994,7 +4994,7 @@ _08038F0C:
 	b _08038F54
 	.align 2, 0
 _08038F1C: .4byte 0x082EB860
-_08038F20:
+.LGetBattleBgTemplateData_Case4:
 	ldr r0, _08038F30
 	lsls r1, r2, #2
 	adds r1, r1, r0
@@ -5004,7 +5004,7 @@ _08038F20:
 	b _08038F54
 	.align 2, 0
 _08038F30: .4byte 0x082EB860
-_08038F34:
+.LGetBattleBgTemplateData_Case5:
 	ldr r0, _08038F44
 	lsls r1, r2, #2
 	adds r1, r1, r0
@@ -5014,7 +5014,7 @@ _08038F34:
 	b _08038F54
 	.align 2, 0
 _08038F44: .4byte 0x082EB860
-_08038F48:
+.LGetBattleBgTemplateData_Case6:
 	ldr r0, _08038F58
 	lsls r1, r2, #2
 	adds r1, r1, r0
@@ -5147,20 +5147,20 @@ _08039060:
 _0803906C: .4byte 0x02023FD6
 _08039070: .4byte 0x08039074
 _08039074: @ jump table
-	.4byte _080390A8 @ case 0
-	.4byte _080390C8 @ case 1
-	.4byte _08039104 @ case 2
-	.4byte _08039124 @ case 3
-	.4byte _08039150 @ case 4
-	.4byte _0803918C @ case 5
-	.4byte _08039230 @ case 6
-	.4byte _080393B8 @ case 7
-	.4byte _08039280 @ case 8
-	.4byte _080392C4 @ case 9
-	.4byte _0803932C @ case 10
-	.4byte _0803935C @ case 11
-	.4byte _080393B8 @ case 12
-_080390A8:
+	.4byte .LAskRecordBattle_Case0 @ case 0
+	.4byte .LAskRecordBattle_Case1 @ case 1
+	.4byte .LAskRecordBattle_Case2 @ case 2
+	.4byte .LAskRecordBattle_Case3 @ case 3
+	.4byte .LAskRecordBattle_Case4 @ case 4
+	.4byte .LAskRecordBattle_Case5 @ case 5
+	.4byte .LAskRecordBattle_Case6 @ case 6
+	.4byte .LAskRecordBattle_Case7_12 @ case 7
+	.4byte .LAskRecordBattle_Case8 @ case 8
+	.4byte .LAskRecordBattle_Case9 @ case 9
+	.4byte .LAskRecordBattle_Case10 @ case 10
+	.4byte .LAskRecordBattle_Case11 @ case 11
+	.4byte .LAskRecordBattle_Case7_12 @ case 12
+.LAskRecordBattle_Case0:
 	movs r0, #0
 	bl ShowBg
 	movs r0, #1
@@ -5173,7 +5173,7 @@ _080390A8:
 	b _08039410
 	.align 2, 0
 _080390C4: .4byte 0x02023FD6
-_080390C8:
+.LAskRecordBattle_Case1:
 	ldr r0, _080390F0
 	ldr r1, _080390F4
 	adds r0, r0, r1
@@ -5200,7 +5200,7 @@ _080390F4: .4byte 0x00000439
 _080390F8: .4byte 0x030031C4
 _080390FC: .4byte 0x080B3251
 _08039100: .4byte 0x02023FD6
-_08039104:
+.LAskRecordBattle_Case2:
 	ldr r0, _0803911C
 	bl FuncIsActiveTask
 	lsls r0, r0, #0x18
@@ -5215,7 +5215,7 @@ _08039112:
 	.align 2, 0
 _0803911C: .4byte 0x080B3251
 _08039120: .4byte 0x02023FD6
-_08039124:
+.LAskRecordBattle_Case3:
 	ldr r0, _08039144
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -5235,7 +5235,7 @@ _08039132:
 _08039144: .4byte 0x02037C74
 _08039148: .4byte 0x085AC0DD
 _0803914C: .4byte 0x02023FD6
-_08039150:
+.LAskRecordBattle_Case4:
 	movs r0, #0
 	bl IsTextPrinterActive
 	lsls r0, r0, #0x10
@@ -5261,7 +5261,7 @@ _08039160:
 	.align 2, 0
 _08039184: .4byte gText_BattleYesNoChoice
 _08039188: .4byte 0x02023FD6
-_0803918C:
+.LAskRecordBattle_Case5:
 	ldr r0, _080391B0
 	ldrh r1, [r0, #0x2e]
 	movs r0, #0x40
@@ -5342,7 +5342,7 @@ _0803921E:
 	b _08039410
 	.align 2, 0
 _0803922C: .4byte 0x02023FD6
-_08039230:
+.LAskRecordBattle_Case6:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5378,7 +5378,7 @@ _08039270: .4byte 0x03002360
 _08039274: .4byte 0x00000439
 _08039278: .4byte 0x08226D53
 _0803927C: .4byte 0x02023FD6
-_08039280:
+.LAskRecordBattle_Case8:
 	ldrb r0, [r4, #1]
 	subs r0, #1
 	strb r0, [r4, #1]
@@ -5410,7 +5410,7 @@ _080392B4: .4byte 0x03002360
 _080392B8: .4byte 0x00000439
 _080392BC: .4byte 0x0300319C
 _080392C0: .4byte 0x02023FD6
-_080392C4:
+.LAskRecordBattle_Case9:
 	ldr r2, _08039318
 	ldr r1, _0803931C
 	adds r0, r2, r1
@@ -5457,7 +5457,7 @@ _0803931C: .4byte 0x00000439
 _08039320: .4byte 0x0300319C
 _08039324: .4byte 0x030031C4
 _08039328: .4byte 0x02037C74
-_0803932C:
+.LAskRecordBattle_Case10:
 	ldrb r0, [r4, #1]
 	cmp r0, #1
 	bne _08039354
@@ -5480,7 +5480,7 @@ _08039354:
 	b _0803933A
 	.align 2, 0
 _08039358: .4byte 0x0822247E
-_0803935C:
+.LAskRecordBattle_Case11:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5520,7 +5520,7 @@ _080393A8: .4byte 0x02023FD6
 _080393AC: .4byte 0x03002360
 _080393B0: .4byte 0x00000439
 _080393B4: .4byte 0x08226D53
-_080393B8:
+.LAskRecordBattle_Case7_12:
 	movs r0, #0
 	bl IsTextPrinterActive
 	lsls r0, r0, #0x10
@@ -10764,7 +10764,7 @@ _0803BCEC: @ jump table
 	.4byte _0803C308 @ case 9
 	.4byte _0803C308 @ case 10
 	.4byte _0803C308 @ case 11
-	.4byte _0803C0F8 @ case 12
+	.4byte .LHandleTurnActionSelectionState_Case12 @ case 12
 _0803BD20:
 	bl AreAllMovesUnusable
 	lsls r0, r0, #0x18
@@ -11228,7 +11228,7 @@ _0803C0D0:
 	.align 2, 0
 _0803C0F0: .4byte 0x02024140
 _0803C0F4: .4byte 0x02023D08
-_0803C0F8:
+.LHandleTurnActionSelectionState_Case12:
 	ldr r4, _0803C188
 	ldr r5, _0803C18C
 	ldrb r0, [r5]
@@ -11635,7 +11635,7 @@ _0803C474: @ jump table
 	.4byte _0803C698 @ case 6
 	.4byte _0803C6C8 @ case 7
 	.4byte _0803C6DC @ case 8
-	.4byte _0803C700 @ case 9
+	.4byte .LHandleTurnActionSelectionState_Case9 @ case 9
 _0803C49C:
 	ldr r1, _0803C4B8
 	ldrb r3, [r4]
@@ -11921,7 +11921,7 @@ _0803C6DC:
 _0803C6F4: .4byte 0x02023F24
 _0803C6F8: .4byte 0x02023FD6
 _0803C6FC: .4byte 0x02023D08
-_0803C700:
+.LHandleTurnActionSelectionState_Case9:
 	ldr r2, _0803C70C
 	ldr r0, _0803C710
 	ldrb r1, [r0]
@@ -13804,17 +13804,17 @@ _0803D5DC: .4byte 0x082E383C
 _0803D5E0: .4byte 0x0203886A
 _0803D5E4: .4byte 0x0803D5E8
 _0803D5E8: @ jump table
-	.4byte _0803D6C0 @ case 0
+	.4byte .LHandleEndTurn_BattleWon_Case0_6_8_10_46_50 @ case 0
 	.4byte _0803D6D4 @ case 1
 	.4byte _0803D6D4 @ case 2
 	.4byte _0803D6D4 @ case 3
 	.4byte _0803D6D4 @ case 4
 	.4byte _0803D6D4 @ case 5
-	.4byte _0803D6C0 @ case 6
+	.4byte .LHandleEndTurn_BattleWon_Case0_6_8_10_46_50 @ case 6
 	.4byte _0803D6D4 @ case 7
-	.4byte _0803D6C0 @ case 8
+	.4byte .LHandleEndTurn_BattleWon_Case0_6_8_10_46_50 @ case 8
 	.4byte _0803D6D4 @ case 9
-	.4byte _0803D6C0 @ case 10
+	.4byte .LHandleEndTurn_BattleWon_Case0_6_8_10_46_50 @ case 10
 	.4byte _0803D6D4 @ case 11
 	.4byte _0803D6D4 @ case 12
 	.4byte _0803D6D4 @ case 13
@@ -13832,14 +13832,14 @@ _0803D5E8: @ jump table
 	.4byte _0803D6D4 @ case 25
 	.4byte _0803D6D4 @ case 26
 	.4byte _0803D6D4 @ case 27
-	.4byte _0803D6B4 @ case 28
+	.4byte .LHandleEndTurn_BattleWon_Case28_35 @ case 28
 	.4byte _0803D6CA @ case 29
 	.4byte _0803D6D4 @ case 30
 	.4byte _0803D6D4 @ case 31
 	.4byte _0803D6D4 @ case 32
 	.4byte _0803D6D4 @ case 33
 	.4byte _0803D6D4 @ case 34
-	.4byte _0803D6B4 @ case 35
+	.4byte .LHandleEndTurn_BattleWon_Case28_35 @ case 35
 	.4byte _0803D6D4 @ case 36
 	.4byte _0803D6D4 @ case 37
 	.4byte _0803D6D4 @ case 38
@@ -13850,18 +13850,18 @@ _0803D5E8: @ jump table
 	.4byte _0803D6D4 @ case 43
 	.4byte _0803D6D4 @ case 44
 	.4byte _0803D6D4 @ case 45
-	.4byte _0803D6C0 @ case 46
+	.4byte .LHandleEndTurn_BattleWon_Case0_6_8_10_46_50 @ case 46
 	.4byte _0803D6D4 @ case 47
 	.4byte _0803D6D4 @ case 48
 	.4byte _0803D6D4 @ case 49
-	.4byte _0803D6C0 @ case 50
-_0803D6B4:
+	.4byte .LHandleEndTurn_BattleWon_Case0_6_8_10_46_50 @ case 50
+.LHandleEndTurn_BattleWon_Case28_35:
 	ldr r0, _0803D6BC
 	bl PlayBGM
 	b _0803D6E4
 	.align 2, 0
 _0803D6BC: .4byte 0x00000163
-_0803D6C0:
+.LHandleEndTurn_BattleWon_Case0_6_8_10_46_50:
 	movs r0, #0xd4
 	lsls r0, r0, #1
 	bl PlayBGM
@@ -15727,10 +15727,10 @@ _0803E674: .4byte 0x0803E678
 _0803E678: @ jump table
 	.4byte _0803E81E @ case 0
 	.4byte _0803E81E @ case 1
-	.4byte _0803E68C @ case 2
-	.4byte _0803E720 @ case 3
-	.4byte _0803E7F0 @ case 4
-_0803E68C:
+	.4byte .LHandleAction_UseItem_Case2 @ case 2
+	.4byte .LHandleAction_UseItem_Case3 @ case 3
+	.4byte .LHandleAction_UseItem_Case4 @ case 4
+.LHandleAction_UseItem_Case2:
 	ldr r5, _0803E6C4
 	movs r0, #0
 	strb r0, [r5, #5]
@@ -15802,7 +15802,7 @@ _0803E6E8:
 _0803E714: .4byte 0x02023EB8
 _0803E718: .4byte 0x0828A2C4
 _0803E71C: .4byte 0x02023D27
-_0803E720:
+.LHandleAction_UseItem_Case3:
 	ldr r3, _0803E754
 	movs r0, #4
 	strb r0, [r3, #5]
@@ -15901,7 +15901,7 @@ _0803E7E0: .4byte 0x02022C1C
 _0803E7E4: .4byte 0x02023EB8
 _0803E7E8: .4byte 0x0828A2C4
 _0803E7EC: .4byte 0x02023D27
-_0803E7F0:
+.LHandleAction_UseItem_Case4:
 	ldr r0, _0803E804
 	ldr r1, [r0]
 	movs r0, #1

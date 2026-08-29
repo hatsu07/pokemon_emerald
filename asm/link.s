@@ -4418,12 +4418,12 @@ LinkMain1: @ 0x0800B0F4
 _0800B110: .4byte 0x03003210
 _0800B114: .4byte 0x0800B118
 _0800B118: @ jump table
-	.4byte _0800B12C @ case 0
-	.4byte _0800B13C @ case 1
-	.4byte _0800B154 @ case 2
-	.4byte _0800B190 @ case 3
-	.4byte _0800B19A @ case 4
-_0800B12C:
+	.4byte .LLinkMain1_Case0 @ case 0
+	.4byte .LLinkMain1_Case1 @ case 1
+	.4byte .LLinkMain1_Case2 @ case 2
+	.4byte .LLinkMain1_Case3 @ case 3
+	.4byte .LLinkMain1_Case4 @ case 4
+.LLinkMain1_Case0:
 	bl DisableSerial
 	ldr r1, _0800B138
 	movs r0, #1
@@ -4431,7 +4431,7 @@ _0800B12C:
 	b _0800B1A6
 	.align 2, 0
 _0800B138: .4byte 0x03003210
-_0800B13C:
+.LLinkMain1_Case1:
 	ldrb r0, [r4]
 	cmp r0, #1
 	bne _0800B1A6
@@ -4442,7 +4442,7 @@ _0800B13C:
 	b _0800B1A6
 	.align 2, 0
 _0800B150: .4byte 0x03003210
-_0800B154:
+.LLinkMain1_Case2:
 	ldrb r1, [r4]
 	cmp r1, #1
 	beq _0800B164
@@ -4472,12 +4472,12 @@ _0800B17C:
 	.align 2, 0
 _0800B188: .4byte 0x03003210
 _0800B18C: .4byte 0x0400012A
-_0800B190:
+.LLinkMain1_Case3:
 	bl InitTimer
 	ldr r1, _0800B1E0
 	movs r0, #4
 	strb r0, [r1, #1]
-_0800B19A:
+.LLinkMain1_Case4:
 	adds r0, r5, #0
 	bl EnqueueSendCmd
 	adds r0, r6, #0

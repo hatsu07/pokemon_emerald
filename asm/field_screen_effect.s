@@ -591,12 +591,12 @@ Task_ExitDoor: @ 0x080AED34
 _080AED60: .4byte 0x03005B60
 _080AED64: .4byte 0x080AED68
 _080AED68: @ jump table
-	.4byte _080AED7C @ case 0
-	.4byte _080AEDA0 @ case 1
-	.4byte _080AEDD8 @ case 2
-	.4byte _080AEE1C @ case 3
-	.4byte _080AEE3C @ case 4
-_080AED7C:
+	.4byte .LTask_ExitDoor_Case0 @ case 0
+	.4byte .LTask_ExitDoor_Case1 @ case 1
+	.4byte .LTask_ExitDoor_Case2 @ case 2
+	.4byte .LTask_ExitDoor_Case3 @ case 3
+	.4byte .LTask_ExitDoor_Case4 @ case 4
+.LTask_ExitDoor_Case0:
 	movs r0, #0
 	bl SetPlayerVisibility
 	bl FreezeEventObjects
@@ -611,7 +611,7 @@ _080AED7C:
 	movs r0, #1
 	strh r0, [r5, #8]
 	b _080AEE46
-_080AEDA0:
+.LTask_ExitDoor_Case1:
 	bl WaitForWeatherFadeIn
 	cmp r0, #0
 	beq _080AEE46
@@ -636,7 +636,7 @@ _080AEDA0:
 	b _080AEE46
 	.align 2, 0
 _080AEDD4: .4byte 0x02036FF0
-_080AEDD8:
+.LTask_ExitDoor_Case2:
 	bl walkrun_is_standing_still
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -667,7 +667,7 @@ _080AEDD8:
 	b _080AEE46
 	.align 2, 0
 _080AEE18: .4byte 0x02036FF0
-_080AEE1C:
+.LTask_ExitDoor_Case3:
 	movs r1, #0xa
 	ldrsh r0, [r5, r1]
 	cmp r0, #0
@@ -684,7 +684,7 @@ _080AEE32:
 	movs r0, #4
 	strh r0, [r5, #8]
 	b _080AEE46
-_080AEE3C:
+.LTask_ExitDoor_Case4:
 	bl ScriptContext2_Disable
 	adds r0, r4, #0
 	bl DestroyTask
@@ -1389,12 +1389,12 @@ _080AF3A8:
 _080AF3B4: .4byte 0x03005B60
 _080AF3B8: .4byte 0x080AF3BC
 _080AF3BC: @ jump table
-	.4byte _080AF3D0 @ case 0
-	.4byte _080AF40C @ case 1
-	.4byte _080AF468 @ case 2
-	.4byte _080AF4B4 @ case 3
-	.4byte _080AF4D0 @ case 4
-_080AF3D0:
+	.4byte .LTask_DoDoorWarp_Case0 @ case 0
+	.4byte .LTask_DoDoorWarp_Case1 @ case 1
+	.4byte .LTask_DoDoorWarp_Case2 @ case 2
+	.4byte .LTask_DoDoorWarp_Case3 @ case 3
+	.4byte .LTask_DoDoorWarp_Case4 @ case 4
+.LTask_DoDoorWarp_Case0:
 	bl FreezeEventObjects
 	adds r0, r4, #0
 	adds r1, r6, #0
@@ -1420,7 +1420,7 @@ _080AF3D0:
 	movs r0, #1
 	strh r0, [r5, #8]
 	b _080AF4E4
-_080AF40C:
+.LTask_DoDoorWarp_Case1:
 	movs r1, #0xa
 	ldrsh r0, [r5, r1]
 	cmp r0, #0
@@ -1464,7 +1464,7 @@ _080AF422:
 	b _080AF4E4
 	.align 2, 0
 _080AF464: .4byte 0x02036FF0
-_080AF468:
+.LTask_DoDoorWarp_Case2:
 	bl walkrun_is_standing_still
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1498,7 +1498,7 @@ _080AF468:
 	b _080AF4E4
 	.align 2, 0
 _080AF4B0: .4byte 0x02036FF0
-_080AF4B4:
+.LTask_DoDoorWarp_Case3:
 	movs r1, #0xa
 	ldrsh r0, [r5, r1]
 	cmp r0, #0
@@ -1514,7 +1514,7 @@ _080AF4CA:
 	movs r0, #4
 	strh r0, [r5, #8]
 	b _080AF4E4
-_080AF4D0:
+.LTask_DoDoorWarp_Case4:
 	bl TryFadeOutOldMapMusic
 	bl WarpFadeScreen
 	bl PlayRainStoppingSoundEffect
@@ -2513,15 +2513,15 @@ _080AFC30:
 _080AFC3C: .4byte 0x03005B68
 _080AFC40: .4byte 0x080AFC44
 _080AFC44: @ jump table
-	.4byte _080AFC64 @ case 0
-	.4byte _080AFD20 @ case 1
-	.4byte _080AFD4C @ case 2
-	.4byte _080AFD68 @ case 3
-	.4byte _080AFD7E @ case 4
-	.4byte _080AFDEE @ case 5
-	.4byte _080AFDA8 @ case 6
-	.4byte _080AFDB6 @ case 7
-_080AFC64:
+	.4byte .LTask_OrbEffect_Case0 @ case 0
+	.4byte .LTask_OrbEffect_Case1 @ case 1
+	.4byte .LTask_OrbEffect_Case2 @ case 2
+	.4byte .LTask_OrbEffect_Case3 @ case 3
+	.4byte .LTask_OrbEffect_Case4 @ case 4
+	.4byte .LTask_OrbEffect_Case5 @ case 5
+	.4byte .LTask_OrbEffect_Case6 @ case 6
+	.4byte .LTask_OrbEffect_Case7 @ case 7
+.LTask_OrbEffect_Case0:
 	movs r0, #0x80
 	lsls r0, r0, #0x13
 	ldrh r0, [r0]
@@ -2598,7 +2598,7 @@ _080AFD10: .4byte sBlendTarget2ObjBackdropMasks
 _080AFD14: .4byte 0x0000070C
 _080AFD18: .4byte 0x020388C8
 _080AFD1C: .4byte gFieldScreenEffectData_0852AB18
-_080AFD20:
+.LTask_OrbEffect_Case1:
 	movs r0, #0
 	movs r1, #0x11
 	movs r2, #0
@@ -2618,7 +2618,7 @@ _080AFD20:
 	bl StartUpdateOrbFlashEffect
 	strh r4, [r5]
 	b _080AFE28
-_080AFD4C:
+.LTask_OrbEffect_Case2:
 	ldr r0, _080AFD64
 	bl FuncIsActiveTask
 	lsls r0, r0, #0x18
@@ -2630,7 +2630,7 @@ _080AFD4C:
 	b _080AFE28
 	.align 2, 0
 _080AFD64: .4byte 0x080AF7C9
-_080AFD68:
+.LTask_OrbEffect_Case3:
 	bl InstallCameraPanAheadCallback
 	movs r0, #0
 	bl SetCameraPanningCallback
@@ -2640,7 +2640,7 @@ _080AFD68:
 	strh r0, [r5, #8]
 	strh r0, [r5]
 	b _080AFE28
-_080AFD7E:
+.LTask_OrbEffect_Case4:
 	ldrh r0, [r5, #8]
 	subs r0, #1
 	strh r0, [r5, #8]
@@ -2662,14 +2662,14 @@ _080AFDA0:
 	movs r0, #0
 	bl SetCameraPanning
 	b _080AFE28
-_080AFDA8:
+.LTask_OrbEffect_Case6:
 	bl InstallCameraPanAheadCallback
 	movs r0, #8
 	strh r0, [r5, #8]
 	movs r0, #7
 	strh r0, [r5]
 	b _080AFE28
-_080AFDB6:
+.LTask_OrbEffect_Case7:
 	ldrh r0, [r5, #8]
 	subs r0, #1
 	strh r0, [r5, #8]
@@ -2696,7 +2696,7 @@ _080AFDB6:
 	movs r3, #1
 	bl BgDmaFill
 	b _080AFE28
-_080AFDEE:
+.LTask_OrbEffect_Case5:
 	movs r0, #0x40
 	movs r1, #0xff
 	bl SetGpuReg

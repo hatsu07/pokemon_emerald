@@ -61,27 +61,27 @@ _080A8C14:
 _080A8C20: .4byte 0x02024118
 _080A8C24: .4byte 0x080A8C28
 _080A8C28: @ jump table
-	.4byte _080A8C78 @ case 0
-	.4byte _080A8CF4 @ case 1
-	.4byte _080A8D0C @ case 2
-	.4byte _080A8D12 @ case 3
-	.4byte _080A8D18 @ case 4
-	.4byte _080A8D28 @ case 5
-	.4byte _080A8D2E @ case 6
-	.4byte _080A8D56 @ case 7
-	.4byte _080A8D5A @ case 8
-	.4byte _080A8D5E @ case 9
-	.4byte _080A8D62 @ case 10
-	.4byte _080A8D80 @ case 11
-	.4byte _080A8D88 @ case 12
-	.4byte _080A8D90 @ case 13
-	.4byte _080A8D98 @ case 14
-	.4byte _080A8DA0 @ case 15
-	.4byte _080A8DA8 @ case 16
-	.4byte _080A8DB0 @ case 17
-	.4byte _080A8DB8 @ case 18
-	.4byte _080A8DC0 @ case 19
-_080A8C78:
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case0 @ case 0
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case1 @ case 1
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case2 @ case 2
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case3 @ case 3
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case4 @ case 4
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case5 @ case 5
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case6 @ case 6
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case7 @ case 7
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case8 @ case 8
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case9 @ case 9
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case10 @ case 10
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case11 @ case 11
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case12 @ case 12
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case13 @ case 13
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case14 @ case 14
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case15 @ case 15
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case16 @ case 16
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case17 @ case 17
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case18 @ case 18
+	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case19 @ case 19
+.LCB2_ReshowBattleScreenAfterMenu_Case0:
 	bl ScanlineEffect_Clear
 	bl BattleInitBgsAndWindows
 	movs r0, #1
@@ -128,7 +128,7 @@ _080A8CE4: .4byte 0x02022AD0
 _080A8CE8: .4byte 0x02022AD2
 _080A8CEC: .4byte 0x02022AD4
 _080A8CF0: .4byte 0x02022AD6
-_080A8CF4:
+.LCB2_ReshowBattleScreenAfterMenu_Case1:
 	movs r0, #0
 	str r0, [sp, #4]
 	movs r1, #0xc0
@@ -139,13 +139,13 @@ _080A8CF4:
 	b _080A8E9A
 	.align 2, 0
 _080A8D08: .4byte 0x01006000
-_080A8D0C:
+.LCB2_ReshowBattleScreenAfterMenu_Case2:
 	bl LoadBattleTextboxAndBackground
 	b _080A8E9A
-_080A8D12:
+.LCB2_ReshowBattleScreenAfterMenu_Case3:
 	bl ResetSpriteData
 	b _080A8E9A
-_080A8D18:
+.LCB2_ReshowBattleScreenAfterMenu_Case4:
 	bl FreeAllSpritePalettes
 	ldr r1, _080A8D24
 	movs r0, #4
@@ -153,10 +153,10 @@ _080A8D18:
 	b _080A8E9A
 	.align 2, 0
 _080A8D24: .4byte 0x030030BC
-_080A8D28:
+.LCB2_ReshowBattleScreenAfterMenu_Case5:
 	bl ClearSpritesHealthboxAnimData
 	b _080A8E9A
-_080A8D2E:
+.LCB2_ReshowBattleScreenAfterMenu_Case6:
 	ldr r5, _080A8D48
 	adds r4, r5, #0
 	adds r4, #0x22
@@ -176,16 +176,16 @@ _080A8D4C:
 	strb r0, [r4]
 	adds r1, r5, #0
 	b _080A8D72
-_080A8D56:
+.LCB2_ReshowBattleScreenAfterMenu_Case7:
 	movs r0, #0
 	b _080A8D64
-_080A8D5A:
+.LCB2_ReshowBattleScreenAfterMenu_Case8:
 	movs r0, #1
 	b _080A8D64
-_080A8D5E:
+.LCB2_ReshowBattleScreenAfterMenu_Case9:
 	movs r0, #2
 	b _080A8D64
-_080A8D62:
+.LCB2_ReshowBattleScreenAfterMenu_Case10:
 	movs r0, #3
 _080A8D64:
 	bl LoadBattlerSpriteGfx
@@ -203,39 +203,39 @@ _080A8D72:
 	b _080A8E9A
 	.align 2, 0
 _080A8D7C: .4byte 0x02024118
-_080A8D80:
+.LCB2_ReshowBattleScreenAfterMenu_Case11:
 	movs r0, #0
 	bl CreateBattlerSprite
 	b _080A8E9A
-_080A8D88:
+.LCB2_ReshowBattleScreenAfterMenu_Case12:
 	movs r0, #1
 	bl CreateBattlerSprite
 	b _080A8E9A
-_080A8D90:
+.LCB2_ReshowBattleScreenAfterMenu_Case13:
 	movs r0, #2
 	bl CreateBattlerSprite
 	b _080A8E9A
-_080A8D98:
+.LCB2_ReshowBattleScreenAfterMenu_Case14:
 	movs r0, #3
 	bl CreateBattlerSprite
 	b _080A8E9A
-_080A8DA0:
+.LCB2_ReshowBattleScreenAfterMenu_Case15:
 	movs r0, #0
 	bl CreateHealthboxSprite
 	b _080A8E9A
-_080A8DA8:
+.LCB2_ReshowBattleScreenAfterMenu_Case16:
 	movs r0, #1
 	bl CreateHealthboxSprite
 	b _080A8E9A
-_080A8DB0:
+.LCB2_ReshowBattleScreenAfterMenu_Case17:
 	movs r0, #2
 	bl CreateHealthboxSprite
 	b _080A8E9A
-_080A8DB8:
+.LCB2_ReshowBattleScreenAfterMenu_Case18:
 	movs r0, #3
 	bl CreateHealthboxSprite
 	b _080A8E9A
-_080A8DC0:
+.LCB2_ReshowBattleScreenAfterMenu_Case19:
 	bl LoadAndCreateEnemyShadowSprites
 	movs r0, #1
 	bl GetBattlerAtPosition

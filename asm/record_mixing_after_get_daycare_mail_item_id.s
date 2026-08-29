@@ -740,27 +740,27 @@ _080E7804: .4byte 0x03005B60
 _080E7808: .4byte 0x080E780C
 _080E780C: @ jump table
 	.4byte _080E78DA @ case 0
-	.4byte _080E7834 @ case 1
-	.4byte _080E7842 @ case 2
-	.4byte _080E784C @ case 3
-	.4byte _080E7864 @ case 4
-	.4byte _080E7878 @ case 5
-	.4byte _080E788C @ case 6
-	.4byte _080E78A8 @ case 7
-	.4byte _080E78D6 @ case 8
-	.4byte _080E78E2 @ case 9
-_080E7834:
+	.4byte .LTask_DoRecordMixing_Case1 @ case 1
+	.4byte .LTask_DoRecordMixing_Case2 @ case 2
+	.4byte .LTask_DoRecordMixing_Case3 @ case 3
+	.4byte .LTask_DoRecordMixing_Case4 @ case 4
+	.4byte .LTask_DoRecordMixing_Case5 @ case 5
+	.4byte .LTask_DoRecordMixing_Case6 @ case 6
+	.4byte .LTask_DoRecordMixing_Case7 @ case 7
+	.4byte .LTask_DoRecordMixing_Case8 @ case 8
+	.4byte .LTask_DoRecordMixing_Case9 @ case 9
+.LTask_DoRecordMixing_Case1:
 	bl Link_AnyPartnersPlayingRubyOrSapphire
 	cmp r0, #0
 	bne _080E78DA
 	movs r0, #6
 	strh r0, [r4, #8]
 	b _080E78F2
-_080E7842:
+.LTask_DoRecordMixing_Case2:
 	bl SetContinueGameWarpStatusToDynamicWarp
 	bl FullSaveGame
 	b _080E78DA
-_080E784C:
+.LTask_DoRecordMixing_Case3:
 	bl CheckSaveFile
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -771,7 +771,7 @@ _080E784C:
 	strh r0, [r4, #8]
 	strh r1, [r4, #0xa]
 	b _080E78F2
-_080E7864:
+.LTask_DoRecordMixing_Case4:
 	ldrh r0, [r4, #0xa]
 	adds r0, #1
 	strh r0, [r4, #0xa]
@@ -781,7 +781,7 @@ _080E7864:
 	ble _080E78F2
 	bl SetCloseLinkCallback
 	b _080E78DA
-_080E7878:
+.LTask_DoRecordMixing_Case5:
 	ldr r0, _080E7888
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -791,7 +791,7 @@ _080E7878:
 	b _080E78F2
 	.align 2, 0
 _080E7888: .4byte 0x030031C4
-_080E788C:
+.LTask_DoRecordMixing_Case6:
 	movs r0, #0
 	bl Rfu_SetLinkRecovery
 	lsls r0, r0, #0x18
@@ -803,7 +803,7 @@ _080E788C:
 	b _080E78DA
 	.align 2, 0
 _080E78A4: .4byte 0x081535C5
-_080E78A8:
+.LTask_DoRecordMixing_Case7:
 	ldr r0, _080E78C8
 	bl FuncIsActiveTask
 	lsls r0, r0, #0x18
@@ -825,14 +825,14 @@ _080E78D0:
 	movs r0, #4
 	strh r0, [r4, #8]
 	b _080E78F2
-_080E78D6:
+.LTask_DoRecordMixing_Case8:
 	bl SetLinkStandbyCallback
 _080E78DA:
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
 	b _080E78F2
-_080E78E2:
+.LTask_DoRecordMixing_Case9:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0

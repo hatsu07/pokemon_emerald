@@ -19,64 +19,64 @@ GetBattlerForBattleScript: @ 0x0803F00C
 	.align 2, 0
 _0803F024: .4byte 0x0803F028
 _0803F028: @ jump table
-	.4byte _0803F064 @ case 0
-	.4byte _0803F070 @ case 1
-	.4byte _0803F07C @ case 2
-	.4byte _0803F098 @ case 3
-	.4byte _0803F0A4 @ case 4
-	.4byte _0803F098 @ case 5
-	.4byte _0803F0A4 @ case 6
-	.4byte _0803F088 @ case 7
-	.4byte _0803F0A4 @ case 8
-	.4byte _0803F0A4 @ case 9
-	.4byte _0803F08C @ case 10
-	.4byte _0803F0A4 @ case 11
-	.4byte _0803F0A8 @ case 12
-	.4byte _0803F0AC @ case 13
-	.4byte _0803F0B0 @ case 14
-_0803F064:
+	.4byte .LGetBattlerForBattleScript_Case0 @ case 0
+	.4byte .LGetBattlerForBattleScript_Case1 @ case 1
+	.4byte .LGetBattlerForBattleScript_Case2 @ case 2
+	.4byte .LGetBattlerForBattleScript_Case3_5 @ case 3
+	.4byte .LGetBattlerForBattleScript_Case4_6_8_9_11 @ case 4
+	.4byte .LGetBattlerForBattleScript_Case3_5 @ case 5
+	.4byte .LGetBattlerForBattleScript_Case4_6_8_9_11 @ case 6
+	.4byte .LGetBattlerForBattleScript_Case7 @ case 7
+	.4byte .LGetBattlerForBattleScript_Case4_6_8_9_11 @ case 8
+	.4byte .LGetBattlerForBattleScript_Case4_6_8_9_11 @ case 9
+	.4byte .LGetBattlerForBattleScript_Case10 @ case 10
+	.4byte .LGetBattlerForBattleScript_Case4_6_8_9_11 @ case 11
+	.4byte .LGetBattlerForBattleScript_Case12 @ case 12
+	.4byte .LGetBattlerForBattleScript_Case13 @ case 13
+	.4byte .LGetBattlerForBattleScript_Case14 @ case 14
+.LGetBattlerForBattleScript_Case0:
 	ldr r0, _0803F06C
 	ldrb r0, [r0]
 	b _0803F0BA
 	.align 2, 0
 _0803F06C: .4byte 0x02023EB0
-_0803F070:
+.LGetBattlerForBattleScript_Case1:
 	ldr r0, _0803F078
 	ldrb r0, [r0]
 	b _0803F0BA
 	.align 2, 0
 _0803F078: .4byte 0x02023EAF
-_0803F07C:
+.LGetBattlerForBattleScript_Case2:
 	ldr r0, _0803F084
 	ldrb r0, [r0]
 	b _0803F0BA
 	.align 2, 0
 _0803F084: .4byte 0x02023EB2
-_0803F088:
+.LGetBattlerForBattleScript_Case7:
 	movs r0, #0
 	b _0803F0BA
-_0803F08C:
+.LGetBattlerForBattleScript_Case10:
 	ldr r0, _0803F094
 	ldrb r0, [r0, #0x17]
 	b _0803F0BA
 	.align 2, 0
 _0803F094: .4byte 0x02024118
-_0803F098:
+.LGetBattlerForBattleScript_Case3_5:
 	ldr r0, _0803F0A0
 	ldrb r0, [r0]
 	b _0803F0BA
 	.align 2, 0
 _0803F0A0: .4byte 0x02023EB1
-_0803F0A4:
+.LGetBattlerForBattleScript_Case4_6_8_9_11:
 	movs r0, #0
 	b _0803F0B2
-_0803F0A8:
+.LGetBattlerForBattleScript_Case12:
 	movs r0, #1
 	b _0803F0B2
-_0803F0AC:
+.LGetBattlerForBattleScript_Case13:
 	movs r0, #2
 	b _0803F0B2
-_0803F0B0:
+.LGetBattlerForBattleScript_Case14:
 	movs r0, #3
 _0803F0B2:
 	bl GetBattlerAtPosition
@@ -1898,18 +1898,18 @@ _0803FEC4: .4byte 0x02023EB4
 _0803FEC8: .4byte 0x082FACB4
 _0803FECC: .4byte 0x0803FED0
 _0803FED0: @ jump table
-	.4byte _0803FEFC @ case 0
-	.4byte _0803FF82 @ case 1
-	.4byte _08040048 @ case 2
-	.4byte _08040114 @ case 3
-	.4byte _080401F0 @ case 4
-	.4byte _080402A8 @ case 5
-	.4byte _0804035C @ case 6
-	.4byte _080403E0 @ case 7
-	.4byte _08040450 @ case 8
-	.4byte _080404A8 @ case 9
-	.4byte _0804052C @ case 10
-_0803FEFC:
+	.4byte .LDoFieldEndTurnEffects_Case0 @ case 0
+	.4byte .LDoFieldEndTurnEffects_Case1 @ case 1
+	.4byte .LDoFieldEndTurnEffects_Case2 @ case 2
+	.4byte .LDoFieldEndTurnEffects_Case3 @ case 3
+	.4byte .LDoFieldEndTurnEffects_Case4 @ case 4
+	.4byte .LDoFieldEndTurnEffects_Case5 @ case 5
+	.4byte .LDoFieldEndTurnEffects_Case6 @ case 6
+	.4byte .LDoFieldEndTurnEffects_Case7 @ case 7
+	.4byte .LDoFieldEndTurnEffects_Case8 @ case 8
+	.4byte .LDoFieldEndTurnEffects_Case9 @ case 9
+	.4byte .LDoFieldEndTurnEffects_Case10 @ case 10
+.LDoFieldEndTurnEffects_Case0:
 	movs r5, #0
 	ldr r1, _0803FF1C
 	mov sl, r1
@@ -1980,7 +1980,7 @@ _0803FF64:
 	movs r1, #0
 	strb r1, [r0]
 	mov ip, r2
-_0803FF82:
+.LDoFieldEndTurnEffects_Case1:
 	mov r1, ip
 	ldr r0, [r1]
 	adds r0, #0xdb
@@ -2074,7 +2074,7 @@ _08040038: .4byte 0x02023F38
 _0804003C: .4byte 0x02023F32
 _08040040: .4byte 0x0000FFFE
 _08040044: .4byte 0x08289282
-_08040048:
+.LDoFieldEndTurnEffects_Case2:
 	mov r1, ip
 	ldr r0, [r1]
 	adds r0, #0xdb
@@ -2171,7 +2171,7 @@ _08040104: .4byte 0x0000FFFD
 _08040108: .4byte 0x08289282
 _0804010C: .4byte 0x02023FD6
 _08040110: .4byte 0x02024140
-_08040114:
+.LDoFieldEndTurnEffects_Case3:
 	mov r1, ip
 	ldr r0, [r1]
 	adds r0, #0xdb
@@ -2277,7 +2277,7 @@ _080401E0: .4byte 0x0000FEFF
 _080401E4: .4byte 0x08289282
 _080401E8: .4byte 0x02023FD6
 _080401EC: .4byte 0x02024140
-_080401F0:
+.LDoFieldEndTurnEffects_Case4:
 	mov r1, ip
 	ldr r0, [r1]
 	adds r0, #0xdb
@@ -2367,7 +2367,7 @@ _08040298: .4byte 0x02023F32
 _0804029C: .4byte 0x0000FFDF
 _080402A0: .4byte 0x08289293
 _080402A4: .4byte 0x02024140
-_080402A8:
+.LDoFieldEndTurnEffects_Case5:
 	mov r2, ip
 	ldr r0, [r2]
 	adds r0, #0xdb
@@ -2455,7 +2455,7 @@ _0804034C: .4byte 0x02023D28
 _08040350: .4byte 0x02023EB0
 _08040354: .4byte 0x0828963F
 _08040358: .4byte 0x02024140
-_0804035C:
+.LDoFieldEndTurnEffects_Case6:
 	ldr r3, _08040394
 	ldrh r2, [r3]
 	movs r0, #7
@@ -2522,7 +2522,7 @@ _080403D4:
 	.align 2, 0
 _080403D8: .4byte 0x02023FD6
 _080403DC: .4byte 0x082891B4
-_080403E0:
+.LDoFieldEndTurnEffects_Case7:
 	ldr r3, _08040414
 	ldrh r2, [r3]
 	movs r0, #0x18
@@ -2573,7 +2573,7 @@ _08040440: .4byte 0x02023EB8
 _08040444: .4byte 0x082891CF
 _08040448: .4byte 0x02024118
 _0804044C: .4byte 0x02023FD6
-_08040450:
+.LDoFieldEndTurnEffects_Case8:
 	ldr r3, _08040480
 	ldrh r2, [r3]
 	movs r0, #0x60
@@ -2614,7 +2614,7 @@ _08040498:
 	.align 2, 0
 _080404A0: .4byte 0x02023EB8
 _080404A4: .4byte 0x0828925A
-_080404A8:
+.LDoFieldEndTurnEffects_Case9:
 	ldr r3, _080404D0
 	ldrh r2, [r3]
 	movs r0, #0x80
@@ -2676,7 +2676,7 @@ _0804051C: .4byte 0x082891CF
 _08040520: .4byte 0x02024118
 _08040524: .4byte 0x02023FD6
 _08040528: .4byte 0x02024140
-_0804052C:
+.LDoFieldEndTurnEffects_Case10:
 	mov r0, sb
 	adds r0, #1
 	lsls r0, r0, #0x18
@@ -2787,27 +2787,27 @@ _080405FA:
 	.align 2, 0
 _08040604: .4byte 0x08040608
 _08040608: @ jump table
-	.4byte _08040658 @ case 0
-	.4byte _080406B8 @ case 1
-	.4byte _080406D6 @ case 2
-	.4byte _08040706 @ case 3
-	.4byte _08040784 @ case 4
-	.4byte _080407CC @ case 5
-	.4byte _0804084C @ case 6
-	.4byte _08040894 @ case 7
-	.4byte _080408F8 @ case 8
-	.4byte _08040940 @ case 9
-	.4byte _08040AA0 @ case 10
-	.4byte _08040BBC @ case 11
-	.4byte _08040C64 @ case 12
-	.4byte _08040D28 @ case 13
-	.4byte _08040DDC @ case 14
-	.4byte _08040DFC @ case 15
-	.4byte _08040E48 @ case 16
-	.4byte _08040E78 @ case 17
-	.4byte _080406EE @ case 18
-	.4byte _08040F44 @ case 19
-_08040658:
+	.4byte .LDoBattlerEndTurnEffects_Case0 @ case 0
+	.4byte .LDoBattlerEndTurnEffects_Case1 @ case 1
+	.4byte .LDoBattlerEndTurnEffects_Case2 @ case 2
+	.4byte .LDoBattlerEndTurnEffects_Case3 @ case 3
+	.4byte .LDoBattlerEndTurnEffects_Case4 @ case 4
+	.4byte .LDoBattlerEndTurnEffects_Case5 @ case 5
+	.4byte .LDoBattlerEndTurnEffects_Case6 @ case 6
+	.4byte .LDoBattlerEndTurnEffects_Case7 @ case 7
+	.4byte .LDoBattlerEndTurnEffects_Case8 @ case 8
+	.4byte .LDoBattlerEndTurnEffects_Case9 @ case 9
+	.4byte .LDoBattlerEndTurnEffects_Case10 @ case 10
+	.4byte .LDoBattlerEndTurnEffects_Case11 @ case 11
+	.4byte .LDoBattlerEndTurnEffects_Case12 @ case 12
+	.4byte .LDoBattlerEndTurnEffects_Case13 @ case 13
+	.4byte .LDoBattlerEndTurnEffects_Case14 @ case 14
+	.4byte .LDoBattlerEndTurnEffects_Case15 @ case 15
+	.4byte .LDoBattlerEndTurnEffects_Case16 @ case 16
+	.4byte .LDoBattlerEndTurnEffects_Case17 @ case 17
+	.4byte .LDoBattlerEndTurnEffects_Case18 @ case 18
+	.4byte .LDoBattlerEndTurnEffects_Case19 @ case 19
+.LDoBattlerEndTurnEffects_Case0:
 	ldr r1, _080406A8
 	ldrb r3, [r6]
 	lsls r0, r3, #2
@@ -2853,7 +2853,7 @@ _080406A8: .4byte 0x02023F50
 _080406AC: .4byte 0x02023D28
 _080406B0: .4byte 0x02023E94
 _080406B4: .4byte 0x08289676
-_080406B8:
+.LDoBattlerEndTurnEffects_Case1:
 	ldrb r1, [r6]
 	movs r0, #0
 	str r0, [sp]
@@ -2867,7 +2867,7 @@ _080406B8:
 	bl _08040F1E
 _080406D2:
 	bl _08040F14
-_080406D6:
+.LDoBattlerEndTurnEffects_Case2:
 	ldrb r1, [r6]
 	movs r0, #1
 	movs r2, #0
@@ -2878,7 +2878,7 @@ _080406D6:
 	bl _08040F1E
 _080406EA:
 	bl _08040F14
-_080406EE:
+.LDoBattlerEndTurnEffects_Case18:
 	ldrb r1, [r6]
 	movs r0, #1
 	movs r2, #1
@@ -2889,7 +2889,7 @@ _080406EE:
 	bl _08040F1E
 _08040702:
 	bl _08040F14
-_08040706:
+.LDoBattlerEndTurnEffects_Case3:
 	ldr r0, _0804076C
 	ldrb r2, [r6]
 	lsls r1, r2, #2
@@ -2948,7 +2948,7 @@ _08040774: .4byte 0x02023EB0
 _08040778: .4byte 0x02023E94
 _0804077C: .4byte 0x02024118
 _08040780: .4byte 0x0828929D
-_08040784:
+.LDoBattlerEndTurnEffects_Case4:
 	ldr r2, _080407C0
 	ldrb r1, [r6]
 	movs r0, #0x58
@@ -2985,7 +2985,7 @@ _080407BA:
 _080407C0: .4byte 0x02023D28
 _080407C4: .4byte 0x02023E94
 _080407C8: .4byte 0x082897C5
-_080407CC:
+.LDoBattlerEndTurnEffects_Case5:
 	ldr r4, _08040840
 	ldrb r0, [r6]
 	movs r7, #0x58
@@ -3051,7 +3051,7 @@ _08040824:
 _08040840: .4byte 0x02023D28
 _08040844: .4byte 0x02023E94
 _08040848: .4byte 0x082897C5
-_0804084C:
+.LDoBattlerEndTurnEffects_Case6:
 	ldr r2, _08040888
 	ldrb r1, [r6]
 	movs r0, #0x58
@@ -3088,7 +3088,7 @@ _08040882:
 _08040888: .4byte 0x02023D28
 _0804088C: .4byte 0x02023E94
 _08040890: .4byte 0x082897E7
-_08040894:
+.LDoBattlerEndTurnEffects_Case7:
 	ldr r4, _080408E0
 	ldrb r1, [r6]
 	movs r0, #0x58
@@ -3140,7 +3140,7 @@ _080408EC:
 	b _08040F1E
 	.align 2, 0
 _080408F4: .4byte 0xF7FFFFFF
-_080408F8:
+.LDoBattlerEndTurnEffects_Case8:
 	ldr r2, _08040934
 	ldrb r1, [r6]
 	movs r0, #0x58
@@ -3178,7 +3178,7 @@ _08040930:
 _08040934: .4byte 0x02023D28
 _08040938: .4byte 0x02023E94
 _0804093C: .4byte 0x082898D8
-_08040940:
+.LDoBattlerEndTurnEffects_Case9:
 	ldr r3, _080409E0
 	mov r8, r3
 	ldrb r0, [r6]
@@ -3342,7 +3342,7 @@ _08040A90: .4byte 0xF7FFFFFF
 _08040A94: .4byte 0x02023FD6
 _08040A98: .4byte 0x082897BC
 _08040A9C: .4byte 0x02023D08
-_08040AA0:
+.LDoBattlerEndTurnEffects_Case10:
 	ldr r2, _08040B1C
 	ldrb r1, [r6]
 	movs r0, #0x58
@@ -3483,7 +3483,7 @@ _08040BB2:
 	.align 2, 0
 _08040BB4: .4byte 0x02023FD6
 _08040BB8: .4byte 0x0828982E
-_08040BBC:
+.LDoBattlerEndTurnEffects_Case11:
 	ldr r1, _08040BF4
 	ldrb r0, [r6]
 	movs r7, #0x58
@@ -3567,7 +3567,7 @@ _08040C50:
 _08040C58: .4byte 0xFFFFEFFF
 _08040C5C: .4byte 0x02023FD6
 _08040C60: .4byte 0x08289837
-_08040C64:
+.LDoBattlerEndTurnEffects_Case12:
 	ldr r0, _08040CE4
 	ldrb r3, [r6]
 	lsls r1, r3, #3
@@ -3669,7 +3669,7 @@ _08040D14:
 	b _08040F10
 	.align 2, 0
 _08040D24: .4byte 0x082893AB
-_08040D28:
+.LDoBattlerEndTurnEffects_Case13:
 	ldr r3, _08040D74
 	ldrb r1, [r6]
 	lsls r0, r1, #3
@@ -3761,7 +3761,7 @@ _08040DB2:
 	b _08040F10
 	.align 2, 0
 _08040DD8: .4byte 0x082893BF
-_08040DDC:
+.LDoBattlerEndTurnEffects_Case14:
 	ldr r0, _08040DF8
 	ldrb r1, [r6]
 	lsls r1, r1, #2
@@ -3779,7 +3779,7 @@ _08040DF4:
 	b _08040F22
 	.align 2, 0
 _08040DF8: .4byte 0x02023F50
-_08040DFC:
+.LDoBattlerEndTurnEffects_Case15:
 	ldr r2, _08040E3C
 	ldrb r1, [r6]
 	lsls r0, r1, #3
@@ -3816,7 +3816,7 @@ _08040E36:
 _08040E3C: .4byte 0x02023F60
 _08040E40: .4byte 0x02023F50
 _08040E44: .4byte 0xFFFFFDFF
-_08040E48:
+.LDoBattlerEndTurnEffects_Case16:
 	ldr r2, _08040E74
 	ldrb r1, [r6]
 	lsls r0, r1, #3
@@ -3841,7 +3841,7 @@ _08040E6E:
 	b _08040F22
 	.align 2, 0
 _08040E74: .4byte 0x02023F60
-_08040E78:
+.LDoBattlerEndTurnEffects_Case17:
 	ldr r4, _08040F2C
 	ldrb r0, [r6]
 	lsls r0, r0, #2
@@ -3936,7 +3936,7 @@ _08040F34: .4byte 0x02023D28
 _08040F38: .4byte 0x02023EB2
 _08040F3C: .4byte 0x08289900
 _08040F40: .4byte 0x02024140
-_08040F44:
+.LDoBattlerEndTurnEffects_Case19:
 	ldr r1, [r7]
 	movs r0, #0
 	strb r0, [r1]
@@ -4514,15 +4514,15 @@ _080413C2:
 _080413CC: .4byte 0x02024140
 _080413D0: .4byte 0x080413D4
 _080413D4: @ jump table
-	.4byte _080413F4 @ case 0
+	.4byte .LHandleFaintedMonActions_Case0 @ case 0
 	.4byte _08041446 @ case 1
-	.4byte _080414E0 @ case 2
-	.4byte _08041522 @ case 3
-	.4byte _08041536 @ case 4
-	.4byte _080415A0 @ case 5
-	.4byte _080415D4 @ case 6
+	.4byte .LHandleFaintedMonActions_Case2 @ case 2
+	.4byte .LHandleFaintedMonActions_Case3 @ case 3
+	.4byte .LHandleFaintedMonActions_Case4 @ case 4
+	.4byte .LHandleFaintedMonActions_Case5 @ case 5
+	.4byte .LHandleFaintedMonActions_Case6 @ case 6
 	.4byte _0804163C @ case 7
-_080413F4:
+.LHandleFaintedMonActions_Case0:
 	mov r4, r8
 	ldr r0, [r4]
 	adds r0, #0x4e
@@ -4638,7 +4638,7 @@ _080414D0: .4byte 0x02023EB1
 _080414D4: .4byte 0x02023EB0
 _080414D8: .4byte 0x02023D28
 _080414DC: .4byte 0x02023D12
-_080414E0:
+.LHandleFaintedMonActions_Case2:
 	ldr r0, _0804150C
 	ldrb r0, [r0]
 	bl OpponentSwitchInResetSentPokesToOpponentValue
@@ -4669,7 +4669,7 @@ _08041518:
 	movs r1, #1
 	strb r1, [r0]
 	b _0804163A
-_08041522:
+.LHandleFaintedMonActions_Case3:
 	mov r4, r8
 	ldr r0, [r4]
 	adds r0, #0x4e
@@ -4680,7 +4680,7 @@ _08041522:
 	ldrb r0, [r1]
 	adds r0, #1
 	strb r0, [r1]
-_08041536:
+.LHandleFaintedMonActions_Case4:
 	ldr r0, _08041584
 	mov ip, r0
 	ldr r7, _08041588
@@ -4729,7 +4729,7 @@ _08041590: .4byte 0x02023D28
 _08041594: .4byte 0x082FACB4
 _08041598: .4byte 0x02023EB4
 _0804159C: .4byte 0x02023D10
-_080415A0:
+.LHandleFaintedMonActions_Case5:
 	mov r1, r8
 	ldr r0, [r1]
 	adds r0, #0x4e
@@ -4758,7 +4758,7 @@ _080415C8:
 	movs r1, #4
 	strb r1, [r0]
 	b _0804163C
-_080415D4:
+.LHandleFaintedMonActions_Case6:
 	movs r0, #0
 	str r0, [sp]
 	movs r0, #9
@@ -4921,22 +4921,22 @@ _080416EC:
 _080416F8: .4byte 0x000001A3
 _080416FC: .4byte 0x08041700
 _08041700: @ jump table
-	.4byte _0804173C @ case 0
-	.4byte _08041788 @ case 1
-	.4byte _080418D0 @ case 2
-	.4byte _08041990 @ case 3
-	.4byte _08041A04 @ case 4
-	.4byte _08041A80 @ case 5
-	.4byte _08041AF8 @ case 6
-	.4byte _08041B78 @ case 7
-	.4byte _08041C00 @ case 8
-	.4byte _08041C68 @ case 9
-	.4byte _08041D54 @ case 10
-	.4byte _08041DD4 @ case 11
-	.4byte _08041E74 @ case 12
-	.4byte _08041F5C @ case 13
+	.4byte .LAtkCanceller_UnableToUseMove_Case0 @ case 0
+	.4byte .LAtkCanceller_UnableToUseMove_Case1 @ case 1
+	.4byte .LAtkCanceller_UnableToUseMove_Case2 @ case 2
+	.4byte .LAtkCanceller_UnableToUseMove_Case3 @ case 3
+	.4byte .LAtkCanceller_UnableToUseMove_Case4 @ case 4
+	.4byte .LAtkCanceller_UnableToUseMove_Case5 @ case 5
+	.4byte .LAtkCanceller_UnableToUseMove_Case6 @ case 6
+	.4byte .LAtkCanceller_UnableToUseMove_Case7 @ case 7
+	.4byte .LAtkCanceller_UnableToUseMove_Case8 @ case 8
+	.4byte .LAtkCanceller_UnableToUseMove_Case9 @ case 9
+	.4byte .LAtkCanceller_UnableToUseMove_Case10 @ case 10
+	.4byte .LAtkCanceller_UnableToUseMove_Case11 @ case 11
+	.4byte .LAtkCanceller_UnableToUseMove_Case12 @ case 12
+	.4byte .LAtkCanceller_UnableToUseMove_Case13 @ case 13
 	.4byte _08041FB6 @ case 14
-_0804173C:
+.LAtkCanceller_UnableToUseMove_Case0:
 	ldr r1, _08041770
 	ldr r3, _08041774
 	ldrb r2, [r3]
@@ -4968,7 +4968,7 @@ _08041778: .4byte 0xFDFFFFFF
 _0804177C: .4byte 0x02023F50
 _08041780: .4byte 0xFFFFBFFF
 _08041784: .4byte 0x000001A3
-_08041788:
+.LAtkCanceller_UnableToUseMove_Case1:
 	ldr r7, _080417F0
 	ldr r4, _080417F4
 	ldrb r1, [r4]
@@ -5121,7 +5121,7 @@ _080418C0: .4byte 0x02023EB8
 _080418C4: .4byte 0x082897A8
 _080418C8: .4byte 0x02024140
 _080418CC: .4byte 0x000001A3
-_080418D0:
+.LAtkCanceller_UnableToUseMove_Case2:
 	ldr r1, _0804192C
 	ldr r7, _08041930
 	ldrb r0, [r7]
@@ -5207,7 +5207,7 @@ _08041980: .4byte 0x082897FF
 _08041984: .4byte 0x02023FD6
 _08041988: .4byte 0x02024140
 _0804198C: .4byte 0x000001A3
-_08041990:
+.LAtkCanceller_UnableToUseMove_Case3:
 	ldr r1, _080419E4
 	ldr r0, _080419E8
 	ldrb r2, [r0]
@@ -5260,7 +5260,7 @@ _080419F4: .4byte 0x02023FD6
 _080419F8: .4byte 0x02023EB8
 _080419FC: .4byte 0x08289C35
 _08041A00: .4byte 0x02023F20
-_08041A04:
+.LAtkCanceller_UnableToUseMove_Case4:
 	ldr r1, _08041A5C
 	ldr r3, _08041A60
 	ldrb r2, [r3]
@@ -5314,7 +5314,7 @@ _08041A70: .4byte 0x082879EA
 _08041A74: .4byte 0x02023F24
 _08041A78: .4byte 0x02024140
 _08041A7C: .4byte 0x000001A3
-_08041A80:
+.LAtkCanceller_UnableToUseMove_Case5:
 	ldr r1, _08041AD8
 	ldr r3, _08041ADC
 	ldrb r2, [r3]
@@ -5367,7 +5367,7 @@ _08041AE8: .4byte 0x08289823
 _08041AEC: .4byte 0x02023F24
 _08041AF0: .4byte 0x02024140
 _08041AF4: .4byte 0x000001A3
-_08041AF8:
+.LAtkCanceller_UnableToUseMove_Case6:
 	ldr r0, _08041B50
 	ldr r3, _08041B54
 	ldrb r2, [r3]
@@ -5422,7 +5422,7 @@ _08041B68: .4byte 0x0828939C
 _08041B6C: .4byte 0x02023F24
 _08041B70: .4byte 0x02024140
 _08041B74: .4byte 0x000001A3
-_08041B78:
+.LAtkCanceller_UnableToUseMove_Case7:
 	ldr r0, _08041BD8
 	ldr r4, _08041BDC
 	ldrb r3, [r4]
@@ -5481,7 +5481,7 @@ _08041BF0: .4byte 0x0828962C
 _08041BF4: .4byte 0x02023F24
 _08041BF8: .4byte 0x02024140
 _08041BFC: .4byte 0x000001A3
-_08041C00:
+.LAtkCanceller_UnableToUseMove_Case8:
 	ldr r4, _08041C48
 	ldrb r0, [r4]
 	ldr r1, _08041C4C
@@ -5526,7 +5526,7 @@ _08041C58: .4byte 0x082896FE
 _08041C5C: .4byte 0x02023F24
 _08041C60: .4byte 0x02024140
 _08041C64: .4byte 0x000001A3
-_08041C68:
+.LAtkCanceller_UnableToUseMove_Case9:
 	ldr r7, _08041CB0
 	ldr r5, _08041CB4
 	ldrb r0, [r5]
@@ -5635,7 +5635,7 @@ _08041D44: .4byte 0x02023EB8
 _08041D48: .4byte 0x08289888
 _08041D4C: .4byte 0x02024140
 _08041D50: .4byte 0x000001A3
-_08041D54:
+.LAtkCanceller_UnableToUseMove_Case10:
 	ldr r1, _08041DB4
 	ldr r4, _08041DB8
 	ldrb r2, [r4]
@@ -5695,7 +5695,7 @@ _08041DC4: .4byte 0x08289813
 _08041DC8: .4byte 0x02023F24
 _08041DCC: .4byte 0x02024140
 _08041DD0: .4byte 0x000001A3
-_08041DD4:
+.LAtkCanceller_UnableToUseMove_Case11:
 	ldr r1, _08041E0C
 	ldr r4, _08041E10
 	ldrb r2, [r4]
@@ -5765,7 +5765,7 @@ _08041E64: .4byte 0x02023EB8
 _08041E68: .4byte 0x082898AF
 _08041E6C: .4byte 0x02024140
 _08041E70: .4byte 0x000001A3
-_08041E74:
+.LAtkCanceller_UnableToUseMove_Case12:
 	ldr r1, _08041EAC
 	ldr r6, _08041EB0
 	ldrb r0, [r6]
@@ -5872,7 +5872,7 @@ _08041F46:
 _08041F50: .4byte 0x02023EB8
 _08041F54: .4byte 0x0828934C
 _08041F58: .4byte 0x000001A3
-_08041F5C:
+.LAtkCanceller_UnableToUseMove_Case13:
 	ldr r1, _08042008
 	ldr r0, _0804200C
 	ldrb r2, [r0]
@@ -6720,25 +6720,25 @@ _08042600: .4byte 0x082ED220
 _08042604: .4byte 0x08042608
 _08042608: @ jump table
 	.4byte _08042658 @ case 0
-	.4byte _0804291C @ case 1
-	.4byte _08042B38 @ case 2
-	.4byte _08042BCC @ case 3
-	.4byte _08042DEC @ case 4
+	.4byte .LAbilityBattleEffects_Case1 @ case 1
+	.4byte .LAbilityBattleEffects_Case2 @ case 2
+	.4byte .LAbilityBattleEffects_Case3 @ case 3
+	.4byte .LAbilityBattleEffects_Case4 @ case 4
 	.4byte _08043548 @ case 5
-	.4byte _080438AC @ case 6
+	.4byte .LAbilityBattleEffects_Case6 @ case 6
 	.4byte _080438FC @ case 7
-	.4byte _08043980 @ case 8
+	.4byte .LAbilityBattleEffects_Case8 @ case 8
 	.4byte _08043A04 @ case 9
 	.4byte _08043C24 @ case 10
-	.4byte _08043A48 @ case 11
-	.4byte _08043C68 @ case 12
+	.4byte .LAbilityBattleEffects_Case11 @ case 11
+	.4byte .LAbilityBattleEffects_Case12 @ case 12
 	.4byte _08043CC4 @ case 13
-	.4byte _08043D20 @ case 14
+	.4byte .LAbilityBattleEffects_Case14 @ case 14
 	.4byte _08043E1C @ case 15
-	.4byte _08043E60 @ case 16
-	.4byte _08043EBC @ case 17
+	.4byte .LAbilityBattleEffects_Case16 @ case 16
+	.4byte .LAbilityBattleEffects_Case17 @ case 17
 	.4byte _0804402C @ case 18
-	.4byte _08043DD6 @ case 19
+	.4byte .LAbilityBattleEffects_Case19 @ case 19
 _08042658:
 	ldr r2, _0804268C
 	ldr r0, _08042690
@@ -6824,9 +6824,9 @@ _080426C6:
 _080426EC: .4byte 0x02022C90
 _080426F0: .4byte 0x080426F4
 _080426F4: @ jump table
-	.4byte _08042720 @ case 0
+	.4byte .LAbilityBattleEffects_Case0_2_10 @ case 0
 	.4byte _0804278C @ case 1
-	.4byte _08042720 @ case 2
+	.4byte .LAbilityBattleEffects_Case0_2_10 @ case 2
 	.4byte _0804278C @ case 3
 	.4byte _0804278C @ case 4
 	.4byte _08042744 @ case 5
@@ -6834,8 +6834,8 @@ _080426F4: @ jump table
 	.4byte _0804278C @ case 7
 	.4byte _0804278C @ case 8
 	.4byte _08042768 @ case 9
-	.4byte _08042720 @ case 10
-_08042720:
+	.4byte .LAbilityBattleEffects_Case0_2_10 @ case 10
+.LAbilityBattleEffects_Case0_2_10:
 	ldr r2, _0804273C
 	ldrh r1, [r2]
 	movs r0, #7
@@ -7071,7 +7071,7 @@ _08042904:
 	bl _0804405E
 	.align 2, 0
 _08042918: .4byte 0x02023D10
-_0804291C:
+.LAbilityBattleEffects_Case1:
 	ldr r5, _0804294C
 	mov r8, r5
 	movs r0, #0x58
@@ -7320,7 +7320,7 @@ _08042B10:
 	bl _0804405E
 	.align 2, 0
 _08042B34: .4byte 0x02023F60
-_08042B38:
+.LAbilityBattleEffects_Case2:
 	ldrb r0, [r7]
 	cmp r0, #0x2b
 	beq _08042B42
@@ -7391,7 +7391,7 @@ _08042BBC: .4byte 0x02023EAF
 _08042BC0: .4byte 0x02023F24
 _08042BC4: .4byte 0x02023EB8
 _08042BC8: .4byte 0x08289BA7
-_08042BCC:
+.LAbilityBattleEffects_Case3:
 	cmp r5, #0
 	bne _08042BD4
 	bl _0804405E
@@ -7651,7 +7651,7 @@ _08042DDC:
 	bl _0804405E
 	.align 2, 0
 _08042DE8: .4byte 0x02023E94
-_08042DEC:
+.LAbilityBattleEffects_Case4:
 	ldrb r0, [r7]
 	subs r0, #9
 	cmp r0, #0x2f
@@ -7684,7 +7684,7 @@ _08042E08: @ jump table
 	.4byte _08042F90 @ case 15
 	.4byte _0804405E @ case 16
 	.4byte _0804405E @ case 17
-	.4byte _08043050 @ case 18
+	.4byte .LAbilityBattleEffects_Case18 @ case 18
 	.4byte _0804405E @ case 19
 	.4byte _0804405E @ case 20
 	.4byte _0804405E @ case 21
@@ -7695,7 +7695,7 @@ _08042E08: @ jump table
 	.4byte _0804405E @ case 26
 	.4byte _0804405E @ case 27
 	.4byte _0804405E @ case 28
-	.4byte _08043148 @ case 29
+	.4byte .LAbilityBattleEffects_Case29 @ case 29
 	.4byte _0804405E @ case 30
 	.4byte _0804405E @ case 31
 	.4byte _0804405E @ case 32
@@ -7706,14 +7706,14 @@ _08042E08: @ jump table
 	.4byte _0804405E @ case 37
 	.4byte _0804405E @ case 38
 	.4byte _0804405E @ case 39
-	.4byte _08043300 @ case 40
+	.4byte .LAbilityBattleEffects_Case40 @ case 40
 	.4byte _0804405E @ case 41
 	.4byte _0804405E @ case 42
 	.4byte _0804405E @ case 43
 	.4byte _0804405E @ case 44
 	.4byte _0804405E @ case 45
 	.4byte _0804405E @ case 46
-	.4byte _080433DC @ case 47
+	.4byte .LAbilityBattleEffects_Case47 @ case 47
 _08042EC8:
 	ldr r0, _08042F70
 	ldrb r1, [r0]
@@ -7892,7 +7892,7 @@ _08043040: .4byte 0x082ED220
 _08043044: .4byte 0x02023E94
 _08043048: .4byte 0x02023EB8
 _0804304C: .4byte 0x08289BDC
-_08043050:
+.LAbilityBattleEffects_Case18:
 	ldr r0, _0804311C
 	ldrb r1, [r0]
 	movs r0, #0x29
@@ -8004,7 +8004,7 @@ _08043138: .4byte 0x02023FD6
 _0804313C: .4byte 0x02023EB8
 _08043140: .4byte 0x08289C04
 _08043144: .4byte 0x02023F24
-_08043148:
+.LAbilityBattleEffects_Case29:
 	ldr r0, _080431F8
 	ldrb r1, [r0]
 	movs r0, #0x29
@@ -8198,7 +8198,7 @@ _080432F0: .4byte 0x02023FD6
 _080432F4: .4byte 0x02023EB8
 _080432F8: .4byte 0x08289C04
 _080432FC: .4byte 0x02023F24
-_08043300:
+.LAbilityBattleEffects_Case40:
 	ldr r0, _080433B0
 	ldrb r1, [r0]
 	movs r0, #0x29
@@ -8295,7 +8295,7 @@ _080433CC: .4byte 0x02023FD6
 _080433D0: .4byte 0x02023EB8
 _080433D4: .4byte 0x08289C04
 _080433D8: .4byte 0x02023F24
-_080433DC:
+.LAbilityBattleEffects_Case47:
 	ldr r0, _08043520
 	ldrb r1, [r0]
 	movs r0, #0x29
@@ -8502,7 +8502,7 @@ _08043588: @ jump table
 	.4byte _080437B0 @ case 5
 	.4byte _080437D6 @ case 6
 	.4byte _080437D6 @ case 7
-	.4byte _08043714 @ case 8
+	.4byte .LAbilityBattleEffects_Case8_65 @ case 8
 	.4byte _080437D6 @ case 9
 	.4byte _08043690 @ case 10
 	.4byte _080437D6 @ case 11
@@ -8527,8 +8527,8 @@ _08043588: @ jump table
 	.4byte _080437D6 @ case 30
 	.4byte _080437D6 @ case 31
 	.4byte _080437D6 @ case 32
-	.4byte _08043780 @ case 33
-	.4byte _08043750 @ case 34
+	.4byte .LAbilityBattleEffects_Case33 @ case 33
+	.4byte .LAbilityBattleEffects_Case34 @ case 34
 	.4byte _080437D6 @ case 35
 	.4byte _080437D6 @ case 36
 	.4byte _080437D6 @ case 37
@@ -8559,7 +8559,7 @@ _08043588: @ jump table
 	.4byte _080437D6 @ case 62
 	.4byte _080437D6 @ case 63
 	.4byte _080437D6 @ case 64
-	.4byte _08043714 @ case 65
+	.4byte .LAbilityBattleEffects_Case8_65 @ case 65
 _08043690:
 	movs r0, #0x58
 	mov r3, sl
@@ -8625,7 +8625,7 @@ _080436EC:
 	.align 2, 0
 _0804370C: .4byte 0x02022C0C
 _08043710: .4byte 0x085ABC5B
-_08043714:
+.LAbilityBattleEffects_Case8_65:
 	movs r0, #0x58
 	mov r3, sl
 	muls r3, r0, r3
@@ -8653,7 +8653,7 @@ _08043714:
 _08043744: .4byte 0xF7FFFFFF
 _08043748: .4byte 0x02022C0C
 _0804374C: .4byte 0x085ABC50
-_08043750:
+.LAbilityBattleEffects_Case34:
 	movs r0, #0x58
 	mov r1, sl
 	muls r1, r0, r1
@@ -8675,7 +8675,7 @@ _08043750:
 	.align 2, 0
 _08043778: .4byte 0x02022C0C
 _0804377C: .4byte 0x085ABC57
-_08043780:
+.LAbilityBattleEffects_Case33:
 	movs r0, #0x58
 	mov r3, sl
 	muls r3, r0, r3
@@ -8822,7 +8822,7 @@ _080438A4:
 	bl _0804405E
 	.align 2, 0
 _080438A8: .4byte 0x02023D10
-_080438AC:
+.LAbilityBattleEffects_Case6:
 	movs r2, #0
 	mov sl, r2
 	ldr r0, _080438F4
@@ -8927,7 +8927,7 @@ _08043970: .4byte 0x02024118
 _08043974: .4byte 0x02023EB0
 _08043978: .4byte 0x02023EB8
 _0804397C: .4byte 0x08289C07
-_08043980:
+.LAbilityBattleEffects_Case8:
 	ldrb r0, [r7]
 	cmp r0, #0x1c
 	beq _08043988
@@ -9024,7 +9024,7 @@ _08043A2E:
 _08043A3C: .4byte 0x02023D10
 _08043A40: .4byte 0x02023D28
 _08043A44: .4byte 0x02023F50
-_08043A48:
+.LAbilityBattleEffects_Case11:
 	movs r4, #0
 	ldr r0, _08043B24
 	ldrb r0, [r0]
@@ -9296,7 +9296,7 @@ _08043C4E:
 _08043C5C: .4byte 0x02023D10
 _08043C60: .4byte 0x02023D28
 _08043C64: .4byte 0x02023F50
-_08043C68:
+.LAbilityBattleEffects_Case12:
 	mov r0, sl
 	bl GetBattlerSide
 	lsls r0, r0, #0x18
@@ -9386,7 +9386,7 @@ _08043D06:
 _08043D14: .4byte 0x02023D10
 _08043D18: .4byte 0x02023D28
 _08043D1C: .4byte 0x02023EAE
-_08043D20:
+.LAbilityBattleEffects_Case14:
 	ldrb r0, [r7]
 	cmp r0, #0xfd
 	beq _08043D44
@@ -9486,7 +9486,7 @@ _08043DCC:
 	cmp r4, r1
 	blt _08043DB4
 	b _0804405E
-_08043DD6:
+.LAbilityBattleEffects_Case19:
 	movs r4, #0
 	ldr r0, _08043E14
 	ldrb r0, [r0]
@@ -9560,7 +9560,7 @@ _08043E4C:
 _08043E54: .4byte 0x02023D10
 _08043E58: .4byte 0x02023D28
 _08043E5C: .4byte 0x02023EAE
-_08043E60:
+.LAbilityBattleEffects_Case16:
 	mov r0, sl
 	bl GetBattlerSide
 	lsls r0, r0, #0x18
@@ -9606,7 +9606,7 @@ _08043EA4:
 _08043EB0: .4byte 0x02023D10
 _08043EB4: .4byte 0x02023D28
 _08043EB8: .4byte 0x02023EAE
-_08043EBC:
+.LAbilityBattleEffects_Case17:
 	mov r0, sl
 	bl GetBattlerSide
 	lsls r0, r0, #0x18
@@ -10128,29 +10128,29 @@ _080442F8: @ jump table
 	.4byte _08044C48 @ case 2
 	.4byte _08044BB4 @ case 3
 	.4byte _08044BE8 @ case 4
-	.4byte _08044C18 @ case 5
+	.4byte .LItemBattleEffects_Case5 @ case 5
 	.4byte _080443F0 @ case 6
 	.4byte _08044C84 @ case 7
-	.4byte _08044CB4 @ case 8
-	.4byte _080445BC @ case 9
-	.4byte _0804463C @ case 10
-	.4byte _080446B8 @ case 11
-	.4byte _0804474C @ case 12
-	.4byte _080447E0 @ case 13
-	.4byte _08044874 @ case 14
-	.4byte _080448DC @ case 15
-	.4byte _08044930 @ case 16
-	.4byte _08044984 @ case 17
-	.4byte _080449EC @ case 18
-	.4byte _08044A50 @ case 19
-	.4byte _08044A9C @ case 20
+	.4byte .LItemBattleEffects_Case8 @ case 8
+	.4byte .LItemBattleEffects_Case9 @ case 9
+	.4byte .LItemBattleEffects_Case10 @ case 10
+	.4byte .LItemBattleEffects_Case11 @ case 11
+	.4byte .LItemBattleEffects_Case12 @ case 12
+	.4byte .LItemBattleEffects_Case13 @ case 13
+	.4byte .LItemBattleEffects_Case14 @ case 14
+	.4byte .LItemBattleEffects_Case15 @ case 15
+	.4byte .LItemBattleEffects_Case16 @ case 16
+	.4byte .LItemBattleEffects_Case17 @ case 17
+	.4byte .LItemBattleEffects_Case18 @ case 18
+	.4byte .LItemBattleEffects_Case19 @ case 19
+	.4byte .LItemBattleEffects_Case20 @ case 20
 	.4byte _08044E16 @ case 21
-	.4byte _080444F0 @ case 22
+	.4byte .LItemBattleEffects_Case22 @ case 22
 	.4byte _08044E16 @ case 23
 	.4byte _08044E16 @ case 24
 	.4byte _08044E16 @ case 25
 	.4byte _08044E16 @ case 26
-	.4byte _08044DE0 @ case 27
+	.4byte .LItemBattleEffects_Case27 @ case 27
 	.4byte _08044E16 @ case 28
 	.4byte _08044E16 @ case 29
 	.4byte _08044E16 @ case 30
@@ -10165,7 +10165,7 @@ _080442F8: @ jump table
 	.4byte _08044E16 @ case 39
 	.4byte _08044E16 @ case 40
 	.4byte _08044E16 @ case 41
-	.4byte _0804455C @ case 42
+	.4byte .LItemBattleEffects_Case42 @ case 42
 _080443A4:
 	movs r0, #0x58
 	muls r0, r7, r0
@@ -10325,7 +10325,7 @@ _080444A4:
 _080444E4: .4byte 0x02022C0C
 _080444E8: .4byte 0x08289D69
 _080444EC: .4byte 0x02023D08
-_080444F0:
+.LItemBattleEffects_Case22:
 	ldr r0, _08044544
 	movs r1, #0x58
 	muls r1, r7, r1
@@ -10375,7 +10375,7 @@ _0804454C: .4byte 0x02023EB3
 _08044550: .4byte 0x02023D08
 _08044554: .4byte 0x02023EAF
 _08044558: .4byte 0x08289D36
-_0804455C:
+.LItemBattleEffects_Case42:
 	movs r0, #0x58
 	muls r0, r7, r0
 	mov r2, r8
@@ -10422,7 +10422,7 @@ _08044598:
 	.align 2, 0
 _080445B4: .4byte 0x02023E94
 _080445B8: .4byte 0x08289D79
-_080445BC:
+.LItemBattleEffects_Case9:
 	movs r0, #0x58
 	adds r1, r7, #0
 	muls r1, r0, r1
@@ -10486,7 +10486,7 @@ _08044630:
 	.align 2, 0
 _08044634: .4byte 0x02022C0C
 _08044638: .4byte 0x02023E94
-_0804463C:
+.LItemBattleEffects_Case10:
 	movs r0, #0x58
 	adds r5, r7, #0
 	muls r5, r0, r5
@@ -10549,7 +10549,7 @@ _080446AE:
 	.align 2, 0
 _080446B0: .4byte 0x02022C0C
 _080446B4: .4byte 0x02023E94
-_080446B8:
+.LItemBattleEffects_Case11:
 	movs r0, #0x58
 	adds r3, r7, #0
 	muls r3, r0, r3
@@ -10624,7 +10624,7 @@ _08044742:
 	b _08044E1E
 	.align 2, 0
 _08044748: .4byte 0x08289D4C
-_0804474C:
+.LItemBattleEffects_Case12:
 	movs r0, #0x58
 	adds r1, r7, #0
 	muls r1, r0, r1
@@ -10700,7 +10700,7 @@ _080447D6:
 	b _08044E1E
 	.align 2, 0
 _080447DC: .4byte 0x08289D4C
-_080447E0:
+.LItemBattleEffects_Case13:
 	movs r0, #0x58
 	adds r5, r7, #0
 	muls r5, r0, r5
@@ -10775,7 +10775,7 @@ _0804486A:
 	b _08044E1E
 	.align 2, 0
 _08044870: .4byte 0x08289D4C
-_08044874:
+.LItemBattleEffects_Case14:
 	movs r0, #0x58
 	muls r0, r7, r0
 	mov r3, r8
@@ -10827,7 +10827,7 @@ _080448CC: .4byte 0x02022C0C
 _080448D0: .4byte 0x02022C1C
 _080448D4: .4byte 0x02023EB2
 _080448D8: .4byte 0x02024118
-_080448DC:
+.LItemBattleEffects_Case15:
 	movs r0, #0x58
 	muls r0, r7, r0
 	mov r1, r8
@@ -10870,7 +10870,7 @@ _08044904:
 _08044924: .4byte 0x02022C0C
 _08044928: .4byte 0x02023EB2
 _0804492C: .4byte 0x02024118
-_08044930:
+.LItemBattleEffects_Case16:
 	movs r0, #0x58
 	muls r0, r7, r0
 	mov r3, r8
@@ -10913,7 +10913,7 @@ _08044958:
 _08044978: .4byte 0x02022C0C
 _0804497C: .4byte 0x02023EB2
 _08044980: .4byte 0x02024118
-_08044984:
+.LItemBattleEffects_Case17:
 	movs r0, #0x58
 	muls r0, r7, r0
 	mov r1, r8
@@ -10964,7 +10964,7 @@ _080449DC: .4byte 0x02022C0C
 _080449E0: .4byte 0x02023EB2
 _080449E4: .4byte 0x02024118
 _080449E8: .4byte 0x08289DD6
-_080449EC:
+.LItemBattleEffects_Case18:
 	movs r0, #0x58
 	muls r0, r7, r0
 	mov r3, r8
@@ -11014,7 +11014,7 @@ _08044A40: .4byte 0x02022C0C
 _08044A44: .4byte 0x02023EB2
 _08044A48: .4byte 0x02024118
 _08044A4C: .4byte 0x08289DD6
-_08044A50:
+.LItemBattleEffects_Case19:
 	movs r0, #0x58
 	adds r5, r7, #0
 	muls r5, r0, r5
@@ -11053,7 +11053,7 @@ _08044A86:
 	b _08044E1E
 	.align 2, 0
 _08044A98: .4byte 0x08289DF1
-_08044A9C:
+.LItemBattleEffects_Case20:
 	cmp r6, #0
 	beq _08044AA2
 	b _08044E16
@@ -11241,7 +11241,7 @@ _08044C00:
 	b _08044E1E
 	.align 2, 0
 _08044C14: .4byte 0x08289CBE
-_08044C18:
+.LItemBattleEffects_Case5:
 	movs r0, #0x58
 	adds r1, r7, #0
 	muls r1, r0, r1
@@ -11321,7 +11321,7 @@ _08044C9C:
 	b _08044E1E
 	.align 2, 0
 _08044CB0: .4byte 0x08289D06
-_08044CB4:
+.LItemBattleEffects_Case8:
 	movs r0, #0x58
 	adds r5, r7, #0
 	muls r5, r0, r5
@@ -11464,7 +11464,7 @@ _08044DCA:
 _08044DD4: .4byte 0x02023FD6
 _08044DD8: .4byte 0x02023D28
 _08044DDC: .4byte 0x08289D1C
-_08044DE0:
+.LItemBattleEffects_Case27:
 	movs r0, #0x58
 	adds r1, r7, #0
 	muls r1, r0, r1
@@ -11642,12 +11642,12 @@ _08044F28: @ jump table
 	.4byte _080452B4 @ case 18
 	.4byte _080452B4 @ case 19
 	.4byte _080452B4 @ case 20
-	.4byte _08045254 @ case 21
+	.4byte .LItemBattleEffects_Case21 @ case 21
 	.4byte _080452B4 @ case 22
 	.4byte _080452B4 @ case 23
 	.4byte _080452B4 @ case 24
 	.4byte _080452B4 @ case 25
-	.4byte _08045108 @ case 26
+	.4byte .LItemBattleEffects_Case26 @ case 26
 _08044F94:
 	ldr r1, _08044FC4
 	movs r0, #0x58
@@ -11822,7 +11822,7 @@ _080450E2:
 _080450FC: .4byte 0x02023D28
 _08045100: .4byte 0x02023EB8
 _08045104: .4byte 0x08289D0C
-_08045108:
+.LItemBattleEffects_Case26:
 	ldr r1, _08045144
 	movs r0, #0x58
 	muls r0, r7, r0
@@ -11973,7 +11973,7 @@ _08045244: .4byte 0x085ABC62
 _08045248: .4byte 0x02023FD6
 _0804524C: .4byte 0x02023EB8
 _08045250: .4byte 0x08289D22
-_08045254:
+.LItemBattleEffects_Case21:
 	ldr r0, _080452A0
 	mov r8, r0
 	movs r0, #0x58
@@ -12352,15 +12352,15 @@ _08045550:
 _0804555C: .4byte 0x082ED220
 _08045560: .4byte 0x08045564
 _08045564: @ jump table
-	.4byte _08045668 @ case 0
-	.4byte _08045768 @ case 1
-	.4byte _0804585C @ case 2
+	.4byte .LGetMoveTarget_Case0 @ case 0
+	.4byte .LGetMoveTarget_Case1_8_32_64 @ case 1
+	.4byte .LGetMoveTarget_Case2_16 @ case 2
 	.4byte _08045860 @ case 3
-	.4byte _08045780 @ case 4
+	.4byte .LGetMoveTarget_Case4 @ case 4
 	.4byte _08045860 @ case 5
 	.4byte _08045860 @ case 6
 	.4byte _08045860 @ case 7
-	.4byte _08045768 @ case 8
+	.4byte .LGetMoveTarget_Case1_8_32_64 @ case 8
 	.4byte _08045860 @ case 9
 	.4byte _08045860 @ case 10
 	.4byte _08045860 @ case 11
@@ -12368,7 +12368,7 @@ _08045564: @ jump table
 	.4byte _08045860 @ case 13
 	.4byte _08045860 @ case 14
 	.4byte _08045860 @ case 15
-	.4byte _0804585C @ case 16
+	.4byte .LGetMoveTarget_Case2_16 @ case 16
 	.4byte _08045860 @ case 17
 	.4byte _08045860 @ case 18
 	.4byte _08045860 @ case 19
@@ -12384,7 +12384,7 @@ _08045564: @ jump table
 	.4byte _08045860 @ case 29
 	.4byte _08045860 @ case 30
 	.4byte _08045860 @ case 31
-	.4byte _08045768 @ case 32
+	.4byte .LGetMoveTarget_Case1_8_32_64 @ case 32
 	.4byte _08045860 @ case 33
 	.4byte _08045860 @ case 34
 	.4byte _08045860 @ case 35
@@ -12416,8 +12416,8 @@ _08045564: @ jump table
 	.4byte _08045860 @ case 61
 	.4byte _08045860 @ case 62
 	.4byte _08045860 @ case 63
-	.4byte _08045768 @ case 64
-_08045668:
+	.4byte .LGetMoveTarget_Case1_8_32_64 @ case 64
+.LGetMoveTarget_Case0:
 	ldr r0, _08045748
 	ldrb r0, [r0]
 	bl GetBattlerSide
@@ -12537,7 +12537,7 @@ _08045758: .4byte 0x02023EB4
 _0804575C: .4byte 0x082FACB4
 _08045760: .4byte 0x082ED220
 _08045764: .4byte 0x02024020
-_08045768:
+.LGetMoveTarget_Case1_8_32_64:
 	ldr r0, _0804577C
 	ldrb r0, [r0]
 	bl GetBattlerPosition
@@ -12549,7 +12549,7 @@ _08045768:
 	b _08045812
 	.align 2, 0
 _0804577C: .4byte 0x02023EAF
-_08045780:
+.LGetMoveTarget_Case4:
 	ldr r0, _080457B4
 	ldrb r0, [r0]
 	bl GetBattlerSide
@@ -12654,7 +12654,7 @@ _0804583C:
 	b _08045860
 	.align 2, 0
 _08045858: .4byte 0x02023EAF
-_0804585C:
+.LGetMoveTarget_Case2_16:
 	ldr r0, _0804587C
 	ldrb r5, [r0]
 _08045860:

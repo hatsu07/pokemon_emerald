@@ -953,19 +953,19 @@ _0817F95C:
 	.align 2, 0
 _0817F970: .4byte 0x0817F974
 _0817F974: @ jump table
-	.4byte _0817F98C @ case 0
-	.4byte _0817F98C @ case 1
-	.4byte _0817F990 @ case 2
-	.4byte _0817F994 @ case 3
-	.4byte _0817F9B0 @ case 4
-	.4byte _0817F9CA @ case 5
-_0817F98C:
+	.4byte .Lpokemonanimfunc_06_Case0_1 @ case 0
+	.4byte .Lpokemonanimfunc_06_Case0_1 @ case 1
+	.4byte .Lpokemonanimfunc_06_Case2 @ case 2
+	.4byte .Lpokemonanimfunc_06_Case3 @ case 3
+	.4byte .Lpokemonanimfunc_06_Case4 @ case 4
+	.4byte .Lpokemonanimfunc_06_Case5 @ case 5
+.Lpokemonanimfunc_06_Case0_1:
 	movs r0, #0
 	b _0817F9E6
-_0817F990:
+.Lpokemonanimfunc_06_Case2:
 	movs r2, #0
 	b _0817F9E8
-_0817F994:
+.Lpokemonanimfunc_06_Case3:
 	adds r0, r2, #0
 	cmp r2, #0
 	bge _0817F99C
@@ -982,7 +982,7 @@ _0817F99C:
 _0817F9AC:
 	asrs r0, r0, #7
 	b _0817F9E6
-_0817F9B0:
+.Lpokemonanimfunc_06_Case4:
 	adds r0, r2, #0
 	cmp r2, #0
 	bge _0817F9B8
@@ -998,7 +998,7 @@ _0817F9C4:
 	asrs r0, r0, #3
 	subs r0, #8
 	b _0817F9E6
-_0817F9CA:
+.Lpokemonanimfunc_06_Case5:
 	adds r0, r2, #0
 	cmp r2, #0
 	bge _0817F9D2
@@ -7541,12 +7541,12 @@ _08182B0C:
 	.align 2, 0
 _08182B20: .4byte 0x08182B24
 _08182B24: @ jump table
-	.4byte _08182B98 @ case 0
-	.4byte _08182B38 @ case 1
-	.4byte _08182B56 @ case 2
-	.4byte _08182B78 @ case 3
-	.4byte _08182B98 @ case 4
-_08182B38:
+	.4byte .Lpokemonanimfunc_44_Case0_4 @ case 0
+	.4byte .Lpokemonanimfunc_44_Case1 @ case 1
+	.4byte .Lpokemonanimfunc_44_Case2 @ case 2
+	.4byte .Lpokemonanimfunc_44_Case3 @ case 3
+	.4byte .Lpokemonanimfunc_44_Case0_4 @ case 4
+.Lpokemonanimfunc_44_Case1:
 	movs r2, #0x3c
 	ldrsh r0, [r4, r2]
 	movs r1, #8
@@ -7560,7 +7560,7 @@ _08182B38:
 	subs r0, #8
 	strh r0, [r4, #0x26]
 	b _08182BBE
-_08182B56:
+.Lpokemonanimfunc_44_Case2:
 	ldrh r0, [r4, #0x3c]
 	adds r0, #0x80
 	lsls r0, r0, #0x10
@@ -7576,7 +7576,7 @@ _08182B56:
 	rsbs r0, r0, #0
 	strh r0, [r4, #0x26]
 	b _08182BBE
-_08182B78:
+.Lpokemonanimfunc_44_Case3:
 	movs r2, #0x3c
 	ldrsh r0, [r4, r2]
 	movs r1, #8
@@ -7591,7 +7591,7 @@ _08182B78:
 	adds r0, #8
 	strh r0, [r4, #0x26]
 	b _08182BBE
-_08182B98:
+.Lpokemonanimfunc_44_Case0_4:
 	movs r5, #0x3c
 	ldrsh r0, [r4, r5]
 	movs r1, #8

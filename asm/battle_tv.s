@@ -208,7 +208,7 @@ _0817C998: @ jump table
 	.4byte _0817DF52 @ case 22
 	.4byte _0817DF52 @ case 23
 	.4byte _0817DF52 @ case 24
-	.4byte _0817CF1C @ case 25
+	.4byte .LBattleTv_SetDataBasedOnString_Case25 @ case 25
 	.4byte _0817DC20 @ case 26
 	.4byte _0817DC2C @ case 27
 	.4byte _0817DF52 @ case 28
@@ -216,29 +216,29 @@ _0817C998: @ jump table
 	.4byte _0817DF52 @ case 30
 	.4byte _0817DF52 @ case 31
 	.4byte _0817DF52 @ case 32
-	.4byte _0817D914 @ case 33
+	.4byte .LBattleTv_SetDataBasedOnString_Case33 @ case 33
 	.4byte _0817DF52 @ case 34
 	.4byte _0817DF52 @ case 35
 	.4byte _0817DF52 @ case 36
 	.4byte _0817DF52 @ case 37
-	.4byte _0817D684 @ case 38
+	.4byte .LBattleTv_SetDataBasedOnString_Case38 @ case 38
 	.4byte _0817DF52 @ case 39
-	.4byte _0817D750 @ case 40
+	.4byte .LBattleTv_SetDataBasedOnString_Case40 @ case 40
 	.4byte _0817DF52 @ case 41
-	.4byte _0817D6E4 @ case 42
+	.4byte .LBattleTv_SetDataBasedOnString_Case42 @ case 42
 	.4byte _0817DF52 @ case 43
-	.4byte _0817D5B0 @ case 44
+	.4byte .LBattleTv_SetDataBasedOnString_Case44 @ case 44
 	.4byte _0817DF52 @ case 45
-	.4byte _0817D618 @ case 46
+	.4byte .LBattleTv_SetDataBasedOnString_Case46 @ case 46
 	.4byte _0817D9D0 @ case 47
 	.4byte _0817DF52 @ case 48
 	.4byte _0817DA3C @ case 49
 	.4byte _0817DF52 @ case 50
 	.4byte _0817DF52 @ case 51
 	.4byte _0817DF52 @ case 52
-	.4byte _0817D86E @ case 53
+	.4byte .LBattleTv_SetDataBasedOnString_Case53 @ case 53
 	.4byte _0817DF52 @ case 54
-	.4byte _0817D8D0 @ case 55
+	.4byte .LBattleTv_SetDataBasedOnString_Case55 @ case 55
 	.4byte _0817DF52 @ case 56
 	.4byte _0817DF52 @ case 57
 	.4byte _0817DF52 @ case 58
@@ -250,9 +250,9 @@ _0817C998: @ jump table
 	.4byte _0817DF52 @ case 64
 	.4byte _0817DA80 @ case 65
 	.4byte _0817DF52 @ case 66
-	.4byte _0817D7F8 @ case 67
+	.4byte .LBattleTv_SetDataBasedOnString_Case67 @ case 67
 	.4byte _0817DF52 @ case 68
-	.4byte _0817D840 @ case 69
+	.4byte .LBattleTv_SetDataBasedOnString_Case69 @ case 69
 	.4byte _0817DF52 @ case 70
 	.4byte _0817DF52 @ case 71
 	.4byte _0817DEEC @ case 72
@@ -271,11 +271,11 @@ _0817C998: @ jump table
 	.4byte _0817DF52 @ case 85
 	.4byte _0817DF52 @ case 86
 	.4byte _0817DF52 @ case 87
-	.4byte _0817D50A @ case 88
-	.4byte _0817D50A @ case 89
-	.4byte _0817D50A @ case 90
-	.4byte _0817D50A @ case 91
-	.4byte _0817D544 @ case 92
+	.4byte .LBattleTv_SetDataBasedOnString_Case88_89_90_91_326 @ case 88
+	.4byte .LBattleTv_SetDataBasedOnString_Case88_89_90_91_326 @ case 89
+	.4byte .LBattleTv_SetDataBasedOnString_Case88_89_90_91_326 @ case 90
+	.4byte .LBattleTv_SetDataBasedOnString_Case88_89_90_91_326 @ case 91
+	.4byte .LBattleTv_SetDataBasedOnString_Case92 @ case 92
 	.4byte _0817DF52 @ case 93
 	.4byte _0817DF3A @ case 94
 	.4byte _0817DE1C @ case 95
@@ -285,10 +285,10 @@ _0817C998: @ jump table
 	.4byte _0817DF52 @ case 99
 	.4byte _0817DF52 @ case 100
 	.4byte _0817DF52 @ case 101
-	.4byte _0817D3E8 @ case 102
+	.4byte .LBattleTv_SetDataBasedOnString_Case102 @ case 102
 	.4byte _0817DF52 @ case 103
-	.4byte _0817D430 @ case 104
-	.4byte _0817D978 @ case 105
+	.4byte .LBattleTv_SetDataBasedOnString_Case104 @ case 104
+	.4byte .LBattleTv_SetDataBasedOnString_Case105 @ case 105
 	.4byte _0817DF52 @ case 106
 	.4byte _0817DF52 @ case 107
 	.4byte _0817DF52 @ case 108
@@ -306,7 +306,7 @@ _0817C998: @ jump table
 	.4byte _0817DF52 @ case 120
 	.4byte _0817DF52 @ case 121
 	.4byte _0817DF52 @ case 122
-	.4byte _0817D252 @ case 123
+	.4byte .LBattleTv_SetDataBasedOnString_Case123 @ case 123
 	.4byte _0817DF52 @ case 124
 	.4byte _0817DF52 @ case 125
 	.4byte _0817DF52 @ case 126
@@ -320,19 +320,19 @@ _0817C998: @ jump table
 	.4byte _0817DF52 @ case 134
 	.4byte _0817DF52 @ case 135
 	.4byte _0817DF52 @ case 136
-	.4byte _0817D142 @ case 137
-	.4byte _0817D190 @ case 138
+	.4byte .LBattleTv_SetDataBasedOnString_Case137 @ case 137
+	.4byte .LBattleTv_SetDataBasedOnString_Case138 @ case 138
 	.4byte _0817DF52 @ case 139
 	.4byte _0817DF52 @ case 140
 	.4byte _0817DF52 @ case 141
-	.4byte _0817D47A @ case 142
-	.4byte _0817D4B4 @ case 143
-	.4byte _0817D344 @ case 144
-	.4byte _0817D38C @ case 145
+	.4byte .LBattleTv_SetDataBasedOnString_Case142 @ case 142
+	.4byte .LBattleTv_SetDataBasedOnString_Case143 @ case 143
+	.4byte .LBattleTv_SetDataBasedOnString_Case144 @ case 144
+	.4byte .LBattleTv_SetDataBasedOnString_Case145 @ case 145
 	.4byte _0817DB0E @ case 146
 	.4byte _0817DB44 @ case 147
 	.4byte _0817DF52 @ case 148
-	.4byte _0817D064 @ case 149
+	.4byte .LBattleTv_SetDataBasedOnString_Case149 @ case 149
 	.4byte _0817DF52 @ case 150
 	.4byte _0817DF52 @ case 151
 	.4byte _0817DF52 @ case 152
@@ -342,7 +342,7 @@ _0817C998: @ jump table
 	.4byte _0817DF52 @ case 156
 	.4byte _0817DB88 @ case 157
 	.4byte _0817DF52 @ case 158
-	.4byte _0817CF88 @ case 159
+	.4byte .LBattleTv_SetDataBasedOnString_Case159 @ case 159
 	.4byte _0817DF52 @ case 160
 	.4byte _0817DF52 @ case 161
 	.4byte _0817DF52 @ case 162
@@ -359,17 +359,17 @@ _0817C998: @ jump table
 	.4byte _0817DF52 @ case 173
 	.4byte _0817DF52 @ case 174
 	.4byte _0817DF52 @ case 175
-	.4byte _0817D08C @ case 176
-	.4byte _0817D1C0 @ case 177
-	.4byte _0817D200 @ case 178
-	.4byte _0817D21E @ case 179
+	.4byte .LBattleTv_SetDataBasedOnString_Case176 @ case 176
+	.4byte .LBattleTv_SetDataBasedOnString_Case177 @ case 177
+	.4byte .LBattleTv_SetDataBasedOnString_Case178 @ case 178
+	.4byte .LBattleTv_SetDataBasedOnString_Case179 @ case 179
 	.4byte _0817DF52 @ case 180
 	.4byte _0817DF52 @ case 181
 	.4byte _0817DF52 @ case 182
 	.4byte _0817DF52 @ case 183
 	.4byte _0817DF52 @ case 184
-	.4byte _0817D0C2 @ case 185
-	.4byte _0817D10C @ case 186
+	.4byte .LBattleTv_SetDataBasedOnString_Case185 @ case 185
+	.4byte .LBattleTv_SetDataBasedOnString_Case186 @ case 186
 	.4byte _0817DF52 @ case 187
 	.4byte _0817DF52 @ case 188
 	.4byte _0817DF52 @ case 189
@@ -394,16 +394,16 @@ _0817C998: @ jump table
 	.4byte _0817DF52 @ case 208
 	.4byte _0817DF52 @ case 209
 	.4byte _0817DF52 @ case 210
-	.4byte _0817D26C @ case 211
-	.4byte _0817D29E @ case 212
-	.4byte _0817D2EC @ case 213
-	.4byte _0817D308 @ case 214
-	.4byte _0817D264 @ case 215
+	.4byte .LBattleTv_SetDataBasedOnString_Case211 @ case 211
+	.4byte .LBattleTv_SetDataBasedOnString_Case212 @ case 212
+	.4byte .LBattleTv_SetDataBasedOnString_Case213 @ case 213
+	.4byte .LBattleTv_SetDataBasedOnString_Case214 @ case 214
+	.4byte .LBattleTv_SetDataBasedOnString_Case215 @ case 215
 	.4byte _0817DF52 @ case 216
 	.4byte _0817DF52 @ case 217
 	.4byte _0817DF52 @ case 218
-	.4byte _0817CF44 @ case 219
-	.4byte _0817CF80 @ case 220
+	.4byte .LBattleTv_SetDataBasedOnString_Case219 @ case 219
+	.4byte .LBattleTv_SetDataBasedOnString_Case220 @ case 220
 	.4byte _0817DF52 @ case 221
 	.4byte _0817DF52 @ case 222
 	.4byte _0817DF52 @ case 223
@@ -435,7 +435,7 @@ _0817C998: @ jump table
 	.4byte _0817DF52 @ case 249
 	.4byte _0817DF52 @ case 250
 	.4byte _0817DF52 @ case 251
-	.4byte _0817D018 @ case 252
+	.4byte .LBattleTv_SetDataBasedOnString_Case252 @ case 252
 	.4byte _0817DF52 @ case 253
 	.4byte _0817DF52 @ case 254
 	.4byte _0817DF52 @ case 255
@@ -509,14 +509,14 @@ _0817C998: @ jump table
 	.4byte _0817DF52 @ case 323
 	.4byte _0817DF52 @ case 324
 	.4byte _0817DF52 @ case 325
-	.4byte _0817D50A @ case 326
+	.4byte .LBattleTv_SetDataBasedOnString_Case88_89_90_91_326 @ case 326
 	.4byte _0817DF52 @ case 327
 	.4byte _0817DF52 @ case 328
 	.4byte _0817DF52 @ case 329
 	.4byte _0817DF52 @ case 330
 	.4byte _0817DF52 @ case 331
 	.4byte _0817DF52 @ case 332
-	.4byte _0817CFD0 @ case 333
+	.4byte .LBattleTv_SetDataBasedOnString_Case333 @ case 333
 	.4byte _0817DF52 @ case 334
 	.4byte _0817DF52 @ case 335
 	.4byte _0817DF52 @ case 336
@@ -536,7 +536,7 @@ _0817C998: @ jump table
 	.4byte _0817DC74 @ case 350
 	.4byte _0817DCBC @ case 351
 	.4byte _0817DE92 @ case 352
-_0817CF1C:
+.LBattleTv_SetDataBasedOnString_Case25:
 	movs r0, #1
 	mov r1, sl
 	movs r2, #2
@@ -554,7 +554,7 @@ _0817CF38:
 	bl _0817DF52
 	.align 2, 0
 _0817CF40: .4byte 0x02022C90
-_0817CF44:
+.LBattleTv_SetDataBasedOnString_Case219:
 	movs r0, #1
 	mov r1, sl
 	movs r2, #1
@@ -580,12 +580,12 @@ _0817CF72:
 	bl _0817DF52
 	.align 2, 0
 _0817CF7C: .4byte 0x02022C90
-_0817CF80:
+.LBattleTv_SetDataBasedOnString_Case220:
 	movs r0, #1
 	mov r1, sl
 	movs r2, #0
 	b _0817D33A
-_0817CF88:
+.LBattleTv_SetDataBasedOnString_Case159:
 	lsls r3, r4, #1
 	adds r3, r3, r4
 	lsls r3, r3, #2
@@ -618,7 +618,7 @@ _0817CF88:
 _0817CFC4: .4byte 0x02023D12
 _0817CFC8: .4byte 0x02023EAF
 _0817CFCC: .4byte 0xFFFC7FFF
-_0817CFD0:
+.LBattleTv_SetDataBasedOnString_Case333:
 	lsls r2, r4, #1
 	adds r2, r2, r4
 	lsls r2, r2, #2
@@ -653,7 +653,7 @@ _0817CFD0:
 	.align 2, 0
 _0817D010: .4byte 0x02023D12
 _0817D014: .4byte 0x02023EAF
-_0817D018:
+.LBattleTv_SetDataBasedOnString_Case252:
 	lsls r0, r4, #1
 	adds r0, r0, r4
 	lsls r0, r0, #2
@@ -690,7 +690,7 @@ _0817D018:
 	.align 2, 0
 _0817D05C: .4byte 0x02023D12
 _0817D060: .4byte 0x02023EAF
-_0817D064:
+.LBattleTv_SetDataBasedOnString_Case149:
 	ldr r1, _0817D088
 	ldrb r0, [r1]
 	cmp r0, #0
@@ -710,7 +710,7 @@ _0817D070:
 	bl _0817DF4E
 	.align 2, 0
 _0817D088: .4byte 0x02022C10
-_0817D08C:
+.LBattleTv_SetDataBasedOnString_Case176:
 	lsls r0, r6, #1
 	adds r0, r0, r6
 	lsls r0, r0, #2
@@ -737,7 +737,7 @@ _0817D0A6:
 	lsrs r3, r3, #0x18
 	movs r0, #2
 	bl sub_0817D9BC
-_0817D0C2:
+.LBattleTv_SetDataBasedOnString_Case185:
 	lsls r2, r4, #1
 	adds r2, r2, r4
 	lsls r2, r2, #2
@@ -772,7 +772,7 @@ _0817D0C2:
 	.align 2, 0
 _0817D104: .4byte 0x02023D12
 _0817D108: .4byte 0x02023EAF
-_0817D10C:
+.LBattleTv_SetDataBasedOnString_Case186:
 	lsls r0, r6, #1
 	adds r0, r0, r6
 	lsls r0, r0, #2
@@ -799,7 +799,7 @@ _0817D126:
 	lsrs r3, r3, #0x18
 	movs r0, #2
 	bl sub_0817DA6E
-_0817D142:
+.LBattleTv_SetDataBasedOnString_Case137:
 	lsls r2, r4, #1
 	adds r2, r2, r4
 	lsls r2, r2, #2
@@ -835,7 +835,7 @@ _0817D142:
 _0817D184: .4byte 0x02023D12
 _0817D188: .4byte 0x02023EAF
 _0817D18C: .4byte 0xFFFFFE7F
-_0817D190:
+.LBattleTv_SetDataBasedOnString_Case138:
 	lsls r0, r6, #1
 	adds r0, r0, r6
 	lsls r0, r0, #2
@@ -859,7 +859,7 @@ _0817D1A8:
 	ands r1, r2
 	movs r2, #0x16
 	bl _0817DF4E
-_0817D1C0:
+.LBattleTv_SetDataBasedOnString_Case177:
 	mov r2, r8
 	lsls r3, r2, #3
 	lsls r0, r4, #4
@@ -890,7 +890,7 @@ _0817D1C0:
 	.align 2, 0
 _0817D1F8: .4byte 0x02023D12
 _0817D1FC: .4byte 0x02023EAF
-_0817D200:
+.LBattleTv_SetDataBasedOnString_Case178:
 	mov r1, r8
 	lsls r0, r1, #3
 	lsls r1, r4, #4
@@ -906,7 +906,7 @@ _0817D200:
 _0817D21A:
 	adds r2, r4, #0
 	b _0817D238
-_0817D21E:
+.LBattleTv_SetDataBasedOnString_Case179:
 	lsls r0, r5, #3
 	lsls r1, r6, #4
 	adds r0, r0, r1
@@ -932,7 +932,7 @@ _0817D238:
 	movs r1, #6
 	bl AddMovePoints
 	bl _0817DF52
-_0817D252:
+.LBattleTv_SetDataBasedOnString_Case123:
 	ldr r0, _0817D260
 	ldr r0, [r0]
 	adds r0, #0xb3
@@ -940,12 +940,12 @@ _0817D252:
 	bl _0817DF50
 	.align 2, 0
 _0817D260: .4byte 0x02024140
-_0817D264:
+.LBattleTv_SetDataBasedOnString_Case215:
 	movs r0, #0x12
 	mov r1, sl
 	movs r2, #0
 	b _0817D33A
-_0817D26C:
+.LBattleTv_SetDataBasedOnString_Case211:
 	ldr r0, _0817D28C
 	ldrb r2, [r0, #2]
 	cmp r2, #0
@@ -970,7 +970,7 @@ _0817D294:
 	lsrs r2, r2, #0x18
 	movs r0, #0x16
 	b _0817D338
-_0817D29E:
+.LBattleTv_SetDataBasedOnString_Case212:
 	ldr r0, _0817D2C8
 	ldrb r2, [r0, #2]
 	cmp r2, #0
@@ -1009,7 +1009,7 @@ _0817D2E2:
 	lsrs r2, r2, #0x18
 	movs r0, #0x1b
 	b _0817D338
-_0817D2EC:
+.LBattleTv_SetDataBasedOnString_Case213:
 	ldr r0, _0817D304
 	ldrb r2, [r0, #2]
 	cmp r2, #0
@@ -1023,7 +1023,7 @@ _0817D2F8:
 	b _0817D338
 	.align 2, 0
 _0817D304: .4byte 0x02022C0C
-_0817D308:
+.LBattleTv_SetDataBasedOnString_Case214:
 	ldr r0, _0817D328
 	ldrb r2, [r0, #2]
 	cmp r2, #0
@@ -1053,7 +1053,7 @@ _0817D33A:
 	movs r3, #0
 	bl AddMovePoints
 	bl _0817DF52
-_0817D344:
+.LBattleTv_SetDataBasedOnString_Case144:
 	lsls r2, r5, #3
 	lsls r0, r6, #4
 	adds r2, r2, r0
@@ -1087,7 +1087,7 @@ _0817D344:
 	.align 2, 0
 _0817D384: .4byte 0x02023D12
 _0817D388: .4byte 0x02023EAF
-_0817D38C:
+.LBattleTv_SetDataBasedOnString_Case145:
 	ldr r0, [sp, #8]
 	movs r1, #0x39
 	movs r2, #0
@@ -1132,7 +1132,7 @@ _0817D3BA:
 	ands r0, r2
 	movs r2, #2
 	b _0817D59E
-_0817D3E8:
+.LBattleTv_SetDataBasedOnString_Case102:
 	lsls r2, r5, #3
 	lsls r0, r6, #4
 	adds r2, r2, r0
@@ -1167,7 +1167,7 @@ _0817D3E8:
 	.align 2, 0
 _0817D428: .4byte 0x02023D12
 _0817D42C: .4byte 0x02023EAF
-_0817D430:
+.LBattleTv_SetDataBasedOnString_Case104:
 	mov r1, r8
 	lsls r0, r1, #3
 	lsls r1, r4, #4
@@ -1204,7 +1204,7 @@ _0817D44C:
 	ands r0, r2
 	movs r2, #4
 	b _0817D59E
-_0817D47A:
+.LBattleTv_SetDataBasedOnString_Case142:
 	lsls r2, r5, #3
 	lsls r0, r6, #4
 	adds r2, r2, r0
@@ -1230,7 +1230,7 @@ _0817D47A:
 _0817D4A8: .4byte 0x02023D12
 _0817D4AC: .4byte 0x02023EAF
 _0817D4B0: .4byte 0xFFFFFE3F
-_0817D4B4:
+.LBattleTv_SetDataBasedOnString_Case143:
 	ldr r0, [sp, #8]
 	movs r1, #0x39
 	movs r2, #0
@@ -1272,7 +1272,7 @@ _0817D4DE:
 	ands r0, r2
 	movs r2, #0xa
 	b _0817D59E
-_0817D50A:
+.LBattleTv_SetDataBasedOnString_Case88_89_90_91_326:
 	lsls r2, r5, #3
 	lsls r0, r6, #4
 	adds r2, r2, r0
@@ -1300,7 +1300,7 @@ _0817D50A:
 	.align 2, 0
 _0817D53C: .4byte 0x02023D12
 _0817D540: .4byte 0x02023EAF
-_0817D544:
+.LBattleTv_SetDataBasedOnString_Case92:
 	ldr r0, [sp, #8]
 	movs r1, #0x39
 	movs r2, #0
@@ -1353,7 +1353,7 @@ _0817D59E:
 	orrs r0, r3
 	strb r0, [r1]
 	bl _0817DF52
-_0817D5B0:
+.LBattleTv_SetDataBasedOnString_Case44:
 	ldr r5, _0817D608
 	ldr r6, _0817D60C
 	ldrb r0, [r6]
@@ -1401,7 +1401,7 @@ _0817D608: .4byte 0x02023D12
 _0817D60C: .4byte 0x02023EB2
 _0817D610: .4byte 0x02023EAF
 _0817D614: .4byte 0xFFFFFE3F
-_0817D618:
+.LBattleTv_SetDataBasedOnString_Case46:
 	ldr r0, [sp, #8]
 	movs r1, #0x39
 	movs r2, #0
@@ -1453,7 +1453,7 @@ _0817D65E:
 	.align 2, 0
 _0817D67C: .4byte 0x02023D12
 _0817D680: .4byte 0x02023EAF
-_0817D684:
+.LBattleTv_SetDataBasedOnString_Case38:
 	ldr r5, _0817D6D8
 	ldr r6, _0817D6DC
 	ldrb r0, [r6]
@@ -1500,7 +1500,7 @@ _0817D684:
 _0817D6D8: .4byte 0x02023D12
 _0817D6DC: .4byte 0x02023EB2
 _0817D6E0: .4byte 0x02023EAF
-_0817D6E4:
+.LBattleTv_SetDataBasedOnString_Case42:
 	ldr r5, _0817D744
 	ldr r6, _0817D748
 	ldrb r0, [r6]
@@ -1552,7 +1552,7 @@ _0817D738:
 _0817D744: .4byte 0x02023D12
 _0817D748: .4byte 0x02023EB2
 _0817D74C: .4byte 0x02023EAF
-_0817D750:
+.LBattleTv_SetDataBasedOnString_Case40:
 	ldr r0, [sp, #8]
 	movs r1, #0x39
 	movs r2, #0
@@ -1635,7 +1635,7 @@ _0817D7E0:
 	.align 2, 0
 _0817D7F0: .4byte 0x02023D12
 _0817D7F4: .4byte 0x02023EAF
-_0817D7F8:
+.LBattleTv_SetDataBasedOnString_Case67:
 	lsls r2, r5, #3
 	lsls r0, r6, #4
 	adds r2, r2, r0
@@ -1670,7 +1670,7 @@ _0817D7F8:
 	.align 2, 0
 _0817D838: .4byte 0x02023D12
 _0817D83C: .4byte 0x02023EAF
-_0817D840:
+.LBattleTv_SetDataBasedOnString_Case69:
 	mov r1, r8
 	lsls r0, r1, #3
 	lsls r1, r4, #4
@@ -1695,7 +1695,7 @@ _0817D85A:
 	lsrs r3, r3, #0x1e
 	movs r0, #9
 	b _0817DF32
-_0817D86E:
+.LBattleTv_SetDataBasedOnString_Case53:
 	ldr r5, _0817D8C4
 	ldr r6, _0817D8C8
 	ldrb r0, [r6]
@@ -1742,7 +1742,7 @@ _0817D86E:
 _0817D8C4: .4byte 0x02023D12
 _0817D8C8: .4byte 0x02023EB2
 _0817D8CC: .4byte 0x02023EAF
-_0817D8D0:
+.LBattleTv_SetDataBasedOnString_Case55:
 	ldr r1, _0817D90C
 	ldr r0, _0817D910
 	ldrb r0, [r0]
@@ -1775,7 +1775,7 @@ _0817D8F4:
 	.align 2, 0
 _0817D90C: .4byte 0x02023D12
 _0817D910: .4byte 0x02023EAF
-_0817D914:
+.LBattleTv_SetDataBasedOnString_Case33:
 	ldr r5, _0817D96C
 	ldr r6, _0817D970
 	ldrb r0, [r6]
@@ -1823,7 +1823,7 @@ _0817D914:
 _0817D96C: .4byte 0x02023D12
 _0817D970: .4byte 0x02023EB2
 _0817D974: .4byte 0x02023EAF
-_0817D978:
+.LBattleTv_SetDataBasedOnString_Case105:
 	ldr r1, _0817D9C4
 	ldr r0, _0817D9C8
 	ldrb r0, [r0]
@@ -3406,35 +3406,35 @@ _0817E590: .4byte 0x02023EAF
 _0817E594: .4byte 0x02023EB0
 _0817E598: .4byte 0x0817E59C
 _0817E59C: @ jump table
-	.4byte _0817E60C @ case 0
-	.4byte _0817E60C @ case 1
-	.4byte _0817E708 @ case 2
-	.4byte _0817E648 @ case 3
-	.4byte _0817E648 @ case 4
-	.4byte _0817E648 @ case 5
-	.4byte _0817E648 @ case 6
-	.4byte _0817E648 @ case 7
-	.4byte _0817E74C @ case 8
-	.4byte _0817E74C @ case 9
-	.4byte _0817E778 @ case 10
-	.4byte _0817E79C @ case 11
-	.4byte _0817E824 @ case 12
-	.4byte _0817E88C @ case 13
-	.4byte _0817E8D4 @ case 14
-	.4byte _0817E74C @ case 15
-	.4byte _0817E74C @ case 16
-	.4byte _0817E72C @ case 17
-	.4byte _0817E60C @ case 18
-	.4byte _0817E6B6 @ case 19
-	.4byte _0817E6F4 @ case 20
-	.4byte _0817E74C @ case 21
-	.4byte _0817E60C @ case 22
-	.4byte _0817E60C @ case 23
-	.4byte _0817E60C @ case 24
-	.4byte _0817E60C @ case 25
-	.4byte _0817E60C @ case 26
-	.4byte _0817E60C @ case 27
-_0817E60C:
+	.4byte .LAddMovePoints_Case0_1_18_22_23_24_25_26_27 @ case 0
+	.4byte .LAddMovePoints_Case0_1_18_22_23_24_25_26_27 @ case 1
+	.4byte .LAddMovePoints_Case2 @ case 2
+	.4byte .LAddMovePoints_Case3_4_5_6_7 @ case 3
+	.4byte .LAddMovePoints_Case3_4_5_6_7 @ case 4
+	.4byte .LAddMovePoints_Case3_4_5_6_7 @ case 5
+	.4byte .LAddMovePoints_Case3_4_5_6_7 @ case 6
+	.4byte .LAddMovePoints_Case3_4_5_6_7 @ case 7
+	.4byte .LAddMovePoints_Case8_9_15_16_21 @ case 8
+	.4byte .LAddMovePoints_Case8_9_15_16_21 @ case 9
+	.4byte .LAddMovePoints_Case10 @ case 10
+	.4byte .LAddMovePoints_Case11 @ case 11
+	.4byte .LAddMovePoints_Case12 @ case 12
+	.4byte .LAddMovePoints_Case13 @ case 13
+	.4byte .LAddMovePoints_Case14 @ case 14
+	.4byte .LAddMovePoints_Case8_9_15_16_21 @ case 15
+	.4byte .LAddMovePoints_Case8_9_15_16_21 @ case 16
+	.4byte .LAddMovePoints_Case17 @ case 17
+	.4byte .LAddMovePoints_Case0_1_18_22_23_24_25_26_27 @ case 18
+	.4byte .LAddMovePoints_Case19 @ case 19
+	.4byte .LAddMovePoints_Case20 @ case 20
+	.4byte .LAddMovePoints_Case8_9_15_16_21 @ case 21
+	.4byte .LAddMovePoints_Case0_1_18_22_23_24_25_26_27 @ case 22
+	.4byte .LAddMovePoints_Case0_1_18_22_23_24_25_26_27 @ case 23
+	.4byte .LAddMovePoints_Case0_1_18_22_23_24_25_26_27 @ case 24
+	.4byte .LAddMovePoints_Case0_1_18_22_23_24_25_26_27 @ case 25
+	.4byte .LAddMovePoints_Case0_1_18_22_23_24_25_26_27 @ case 26
+	.4byte .LAddMovePoints_Case0_1_18_22_23_24_25_26_27 @ case 27
+.LAddMovePoints_Case0_1_18_22_23_24_25_26_27:
 	ldr r1, _0817E63C
 	ldr r0, _0817E640
 	ldrb r0, [r0]
@@ -3462,7 +3462,7 @@ _0817E60C:
 _0817E63C: .4byte 0x02023D12
 _0817E640: .4byte 0x02023EAF
 _0817E644: .4byte gBattleTvMovePoints
-_0817E648:
+.LAddMovePoints_Case3_4_5_6_7:
 	ldr r1, _0817E67C
 	add r1, ip
 	ldr r7, _0817E680
@@ -3517,7 +3517,7 @@ _0817E696:
 	adds r1, r1, r5
 	strh r1, [r0]
 	b _0817E918
-_0817E6B6:
+.LAddMovePoints_Case19:
 	movs r0, #1
 	adds r1, r5, #0
 	eors r1, r0
@@ -3549,7 +3549,7 @@ _0817E6B6:
 	b _0817E916
 	.align 2, 0
 _0817E6F0: .4byte gBattleTvMovePoints
-_0817E6F4:
+.LAddMovePoints_Case20:
 	lsls r0, r5, #1
 	adds r0, r0, r5
 	lsls r0, r0, #2
@@ -3560,7 +3560,7 @@ _0817E6F4:
 	rsbs r1, r1, #0
 	ands r1, r2
 	strb r1, [r0]
-_0817E708:
+.LAddMovePoints_Case2:
 	mov r0, sb
 	lsls r1, r0, #1
 	lsls r0, r5, #1
@@ -3579,7 +3579,7 @@ _0817E708:
 	b _0817E916
 	.align 2, 0
 _0817E728: .4byte gBattleTvMovePoints
-_0817E72C:
+.LAddMovePoints_Case17:
 	lsls r1, r5, #2
 	add r1, sb
 	lsls r1, r1, #1
@@ -3596,7 +3596,7 @@ _0817E72C:
 	b _0817E910
 	.align 2, 0
 _0817E748: .4byte gBattleTvMovePoints
-_0817E74C:
+.LAddMovePoints_Case8_9_15_16_21:
 	lsls r2, r5, #2
 	add r2, sb
 	lsls r2, r2, #1
@@ -3619,7 +3619,7 @@ _0817E74C:
 	b _0817E918
 	.align 2, 0
 _0817E774: .4byte gBattleTvMovePoints
-_0817E778:
+.LAddMovePoints_Case10:
 	lsls r1, r5, #2
 	add r1, sb
 	lsls r1, r1, #1
@@ -3637,7 +3637,7 @@ _0817E778:
 	b _0817E916
 	.align 2, 0
 _0817E798: .4byte gBattleTvMovePoints
-_0817E79C:
+.LAddMovePoints_Case11:
 	lsls r0, r3, #4
 	adds r2, r7, r0
 	adds r0, r2, #0
@@ -3710,7 +3710,7 @@ _0817E7F8:
 	b _0817E916
 	.align 2, 0
 _0817E820: .4byte gBattleTvMovePoints
-_0817E824:
+.LAddMovePoints_Case12:
 	lsls r1, r3, #4
 	adds r1, r7, r1
 	adds r0, r1, #0
@@ -3763,7 +3763,7 @@ _0817E86A:
 	b _0817E906
 	.align 2, 0
 _0817E888: .4byte gBattleTvMovePoints
-_0817E88C:
+.LAddMovePoints_Case13:
 	cmp r6, #8
 	bhi _0817E918
 	cmp r5, #0
@@ -3800,7 +3800,7 @@ _0817E88C:
 	b _0817E916
 	.align 2, 0
 _0817E8D0: .4byte gBattleTvMovePoints
-_0817E8D4:
+.LAddMovePoints_Case14:
 	cmp r6, #8
 	bls _0817E918
 	cmp r5, #0
@@ -3903,22 +3903,22 @@ _0817E98C: .4byte 0x02023EAF
 _0817E990: .4byte 0x02023EB0
 _0817E994: .4byte 0x0817E998
 _0817E998: @ jump table
-	.4byte _0817E9D4 @ case 0
-	.4byte _0817EA00 @ case 1
-	.4byte _0817EA2C @ case 2
-	.4byte _0817EA80 @ case 3
-	.4byte _0817EAAA @ case 4
-	.4byte _0817EAD2 @ case 5
-	.4byte _0817EAFA @ case 6
-	.4byte _0817EB18 @ case 7
-	.4byte _0817EB46 @ case 8
-	.4byte _0817EB78 @ case 9
-	.4byte _0817EC00 @ case 10
-	.4byte _0817EC2E @ case 11
-	.4byte _0817EC6E @ case 12
-	.4byte _0817ECC8 @ case 13
+	.4byte .LAddPointsOnFainting_Case0 @ case 0
+	.4byte .LAddPointsOnFainting_Case1 @ case 1
+	.4byte .LAddPointsOnFainting_Case2 @ case 2
+	.4byte .LAddPointsOnFainting_Case3 @ case 3
+	.4byte .LAddPointsOnFainting_Case4 @ case 4
+	.4byte .LAddPointsOnFainting_Case5 @ case 5
+	.4byte .LAddPointsOnFainting_Case6 @ case 6
+	.4byte .LAddPointsOnFainting_Case7 @ case 7
+	.4byte .LAddPointsOnFainting_Case8 @ case 8
+	.4byte .LAddPointsOnFainting_Case9 @ case 9
+	.4byte .LAddPointsOnFainting_Case10 @ case 10
+	.4byte .LAddPointsOnFainting_Case11 @ case 11
+	.4byte .LAddPointsOnFainting_Case12 @ case 12
+	.4byte .LAddPointsOnFainting_Case13 @ case 13
 	.4byte _0817ED68 @ case 14
-_0817E9D4:
+.LAddPointsOnFainting_Case0:
 	lsls r0, r3, #3
 	lsls r1, r4, #4
 	adds r0, r0, r1
@@ -3942,7 +3942,7 @@ _0817E9EC:
 	ldrb r3, [r0]
 	lsls r3, r3, #0x1c
 	b _0817ED30
-_0817EA00:
+.LAddPointsOnFainting_Case1:
 	lsls r0, r3, #3
 	lsls r1, r4, #4
 	adds r0, r0, r1
@@ -3966,7 +3966,7 @@ _0817EA18:
 	ldrb r3, [r0]
 	lsls r3, r3, #0x1a
 	b _0817ED30
-_0817EA2C:
+.LAddPointsOnFainting_Case2:
 	lsls r0, r3, #2
 	lsls r1, r4, #1
 	adds r1, r1, r4
@@ -4010,7 +4010,7 @@ _0817EA6C:
 	lsrs r3, r3, #0x1e
 	adds r3, r3, r0
 	b _0817ED34
-_0817EA80:
+.LAddPointsOnFainting_Case3:
 	lsls r0, r3, #2
 	lsls r1, r4, #1
 	adds r1, r1, r4
@@ -4033,7 +4033,7 @@ _0817EA98:
 	lsrs r3, r3, #6
 	adds r3, r3, r0
 	b _0817ED34
-_0817EAAA:
+.LAddPointsOnFainting_Case4:
 	lsls r0, r3, #3
 	lsls r1, r4, #4
 	adds r0, r0, r1
@@ -4055,7 +4055,7 @@ _0817EABE:
 	ldrb r3, [r0]
 	lsrs r3, r3, #6
 	b _0817ED32
-_0817EAD2:
+.LAddPointsOnFainting_Case5:
 	lsls r0, r3, #3
 	lsls r1, r4, #4
 	adds r0, r0, r1
@@ -4077,7 +4077,7 @@ _0817EAEA:
 	adds r0, r3, #0
 	adds r0, #0x33
 	b _0817ED2C
-_0817EAFA:
+.LAddPointsOnFainting_Case6:
 	lsls r0, r4, #1
 	adds r0, r0, r4
 	lsls r0, r0, #2
@@ -4094,7 +4094,7 @@ _0817EB12:
 	movs r0, #1
 	adds r2, r4, #0
 	b _0817ED22
-_0817EB18:
+.LAddPointsOnFainting_Case7:
 	lsls r0, r4, #1
 	adds r0, r0, r4
 	lsls r0, r0, #2
@@ -4119,7 +4119,7 @@ _0817EB2C:
 	lsrs r3, r3, #0x18
 	movs r0, #0x14
 	b _0817ED3A
-_0817EB46:
+.LAddPointsOnFainting_Case8:
 	lsls r0, r4, #1
 	adds r0, r0, r4
 	lsls r0, r0, #2
@@ -4146,7 +4146,7 @@ _0817EB5E:
 	lsrs r3, r3, #0x18
 	movs r0, #0x14
 	b _0817ED3A
-_0817EB78:
+.LAddPointsOnFainting_Case9:
 	lsls r0, r4, #1
 	adds r0, r0, r4
 	lsls r0, r0, #2
@@ -4214,7 +4214,7 @@ _0817EBDA:
 	.align 2, 0
 _0817EBF8: .4byte 0x02023D12
 _0817EBFC: .4byte 0x02023EAF
-_0817EC00:
+.LAddPointsOnFainting_Case10:
 	movs r0, #1
 	eors r0, r4
 	lsls r1, r0, #1
@@ -4239,7 +4239,7 @@ _0817EC1A:
 	lsrs r3, r3, #0x1e
 	adds r3, r3, r0
 	b _0817ED34
-_0817EC2E:
+.LAddPointsOnFainting_Case11:
 	lsls r2, r4, #4
 	movs r1, #1
 	adds r0, r4, #0
@@ -4273,7 +4273,7 @@ _0817EC64:
 	cmp r5, #0
 	bge _0817EC40
 	b _0817ED68
-_0817EC6E:
+.LAddPointsOnFainting_Case12:
 	lsls r0, r4, #1
 	adds r0, r0, r4
 	lsls r0, r0, #2
@@ -4319,7 +4319,7 @@ _0817EC9C:
 	lsrs r3, r3, #0x1e
 	adds r3, r3, r0
 	b _0817ED34
-_0817ECC8:
+.LAddPointsOnFainting_Case13:
 	cmp r7, #1
 	bne _0817ED68
 	adds r2, r4, #0

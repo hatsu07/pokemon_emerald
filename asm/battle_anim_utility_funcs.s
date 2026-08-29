@@ -63,25 +63,25 @@ AnimTask_BlendBattleAnimPalExclude: @ 0x08116EB4
 _08116EE0: .4byte 0x020380BE
 _08116EE4: .4byte 0x08116EE8
 _08116EE8: @ jump table
-	.4byte _08116F0A @ case 0
-	.4byte _08116F16 @ case 1
-	.4byte _08116F08 @ case 2
-	.4byte _08116F14 @ case 3
-	.4byte _08116F24 @ case 4
-	.4byte _08116F3C @ case 5
-	.4byte _08116F44 @ case 6
-	.4byte _08116F50 @ case 7
-_08116F08:
+	.4byte .LAnimTask_BlendBattleAnimPalExclude_Case0 @ case 0
+	.4byte .LAnimTask_BlendBattleAnimPalExclude_Case1 @ case 1
+	.4byte .LAnimTask_BlendBattleAnimPalExclude_Case2 @ case 2
+	.4byte .LAnimTask_BlendBattleAnimPalExclude_Case3 @ case 3
+	.4byte .LAnimTask_BlendBattleAnimPalExclude_Case4 @ case 4
+	.4byte .LAnimTask_BlendBattleAnimPalExclude_Case5 @ case 5
+	.4byte .LAnimTask_BlendBattleAnimPalExclude_Case6 @ case 6
+	.4byte .LAnimTask_BlendBattleAnimPalExclude_Case7 @ case 7
+.LAnimTask_BlendBattleAnimPalExclude_Case2:
 	movs r5, #0
-_08116F0A:
+.LAnimTask_BlendBattleAnimPalExclude_Case0:
 	mov r0, sp
 	ldr r1, _08116F10
 	b _08116F1A
 	.align 2, 0
 _08116F10: .4byte 0x020380D6
-_08116F14:
+.LAnimTask_BlendBattleAnimPalExclude_Case3:
 	movs r5, #0
-_08116F16:
+.LAnimTask_BlendBattleAnimPalExclude_Case1:
 	mov r0, sp
 	ldr r1, _08116F20
 _08116F1A:
@@ -90,7 +90,7 @@ _08116F1A:
 	b _08116F5E
 	.align 2, 0
 _08116F20: .4byte 0x020380D7
-_08116F24:
+.LAnimTask_BlendBattleAnimPalExclude_Case4:
 	mov r1, sp
 	ldr r0, _08116F34
 	ldrb r0, [r0]
@@ -102,19 +102,19 @@ _08116F24:
 	.align 2, 0
 _08116F34: .4byte 0x020380D6
 _08116F38: .4byte 0x020380D7
-_08116F3C:
+.LAnimTask_BlendBattleAnimPalExclude_Case5:
 	mov r1, sp
 	movs r0, #0xff
 	strb r0, [r1]
 	b _08116F5E
-_08116F44:
+.LAnimTask_BlendBattleAnimPalExclude_Case6:
 	movs r5, #0
 	mov r2, sp
 	ldr r0, _08116F4C
 	b _08116F56
 	.align 2, 0
 _08116F4C: .4byte 0x020380D6
-_08116F50:
+.LAnimTask_BlendBattleAnimPalExclude_Case7:
 	movs r5, #0
 	mov r2, sp
 	ldr r0, _08116FA8
@@ -187,73 +187,73 @@ _08116FD0: .4byte 0x020380BE
 _08116FD4: .4byte 0x02022C94
 _08116FD8: .4byte 0x08116FDC
 _08116FDC: @ jump table
-	.4byte _08117004 @ case 0
-	.4byte _08117014 @ case 1
-	.4byte _08117020 @ case 2
-	.4byte _08117030 @ case 3
-	.4byte _0811703C @ case 4
-	.4byte _0811704C @ case 5
-	.4byte _0811705C @ case 6
-	.4byte _0811706C @ case 7
-	.4byte _0811707C @ case 8
-	.4byte _0811707C @ case 9
-_08117004:
+	.4byte .LAnimTask_SetCamouflageBlend_Case0 @ case 0
+	.4byte .LAnimTask_SetCamouflageBlend_Case1 @ case 1
+	.4byte .LAnimTask_SetCamouflageBlend_Case2 @ case 2
+	.4byte .LAnimTask_SetCamouflageBlend_Case3 @ case 3
+	.4byte .LAnimTask_SetCamouflageBlend_Case4 @ case 4
+	.4byte .LAnimTask_SetCamouflageBlend_Case5 @ case 5
+	.4byte .LAnimTask_SetCamouflageBlend_Case6 @ case 6
+	.4byte .LAnimTask_SetCamouflageBlend_Case7 @ case 7
+	.4byte .LAnimTask_SetCamouflageBlend_Case8_9 @ case 8
+	.4byte .LAnimTask_SetCamouflageBlend_Case8_9 @ case 9
+.LAnimTask_SetCamouflageBlend_Case0:
 	ldr r1, _0811700C
 	ldr r0, _08117010
 	b _08117080
 	.align 2, 0
 _0811700C: .4byte 0x020380BE
 _08117010: .4byte 0x00000B0C
-_08117014:
+.LAnimTask_SetCamouflageBlend_Case1:
 	ldr r1, _0811701C
 	movs r0, #0x9e
 	lsls r0, r0, #4
 	b _08117080
 	.align 2, 0
 _0811701C: .4byte 0x020380BE
-_08117020:
+.LAnimTask_SetCamouflageBlend_Case2:
 	ldr r1, _08117028
 	ldr r0, _0811702C
 	b _08117080
 	.align 2, 0
 _08117028: .4byte 0x020380BE
 _0811702C: .4byte 0x00002F1E
-_08117030:
+.LAnimTask_SetCamouflageBlend_Case3:
 	ldr r1, _08117038
 	movs r0, #0x90
 	lsls r0, r0, #7
 	b _08117080
 	.align 2, 0
 _08117038: .4byte 0x020380BE
-_0811703C:
+.LAnimTask_SetCamouflageBlend_Case4:
 	ldr r1, _08117044
 	ldr r0, _08117048
 	b _08117080
 	.align 2, 0
 _08117044: .4byte 0x020380BE
 _08117048: .4byte 0x00007ECB
-_0811704C:
+.LAnimTask_SetCamouflageBlend_Case5:
 	ldr r1, _08117054
 	ldr r0, _08117058
 	b _08117080
 	.align 2, 0
 _08117054: .4byte 0x020380BE
 _08117058: .4byte 0x00007ECB
-_0811705C:
+.LAnimTask_SetCamouflageBlend_Case6:
 	ldr r1, _08117064
 	ldr r0, _08117068
 	b _08117080
 	.align 2, 0
 _08117064: .4byte 0x020380BE
 _08117068: .4byte 0x00002A16
-_0811706C:
+.LAnimTask_SetCamouflageBlend_Case7:
 	ldr r1, _08117074
 	ldr r0, _08117078
 	b _08117080
 	.align 2, 0
 _08117074: .4byte 0x020380BE
 _08117078: .4byte 0x00000D2E
-_0811707C:
+.LAnimTask_SetCamouflageBlend_Case8_9:
 	ldr r1, _08117090
 	ldr r0, _08117094
 _08117080:
@@ -1408,44 +1408,44 @@ _081179DC: .4byte gStatAnim_Gfx
 _081179E0: .4byte 0x02039DDC
 _081179E4: .4byte 0x081179E8
 _081179E8: @ jump table
-	.4byte _08117A04 @ case 0
-	.4byte _08117A0C @ case 1
-	.4byte _08117A14 @ case 2
-	.4byte _08117A1C @ case 3
-	.4byte _08117A24 @ case 4
-	.4byte _08117A2C @ case 5
-	.4byte _08117A34 @ case 6
-_08117A04:
+	.4byte .LStatsChangeAnimation_Step2_Case0 @ case 0
+	.4byte .LStatsChangeAnimation_Step2_Case1 @ case 1
+	.4byte .LStatsChangeAnimation_Step2_Case2 @ case 2
+	.4byte .LStatsChangeAnimation_Step2_Case3 @ case 3
+	.4byte .LStatsChangeAnimation_Step2_Case4 @ case 4
+	.4byte .LStatsChangeAnimation_Step2_Case5 @ case 5
+	.4byte .LStatsChangeAnimation_Step2_Case6 @ case 6
+.LStatsChangeAnimation_Step2_Case0:
 	ldr r0, _08117A08
 	b _08117A36
 	.align 2, 0
 _08117A08: .4byte gStatAnim_Attack_Pal
-_08117A0C:
+.LStatsChangeAnimation_Step2_Case1:
 	ldr r0, _08117A10
 	b _08117A36
 	.align 2, 0
 _08117A10: .4byte gStatAnim_Defense_Pal
-_08117A14:
+.LStatsChangeAnimation_Step2_Case2:
 	ldr r0, _08117A18
 	b _08117A36
 	.align 2, 0
 _08117A18: .4byte gStatAnim_Accuracy_Pal
-_08117A1C:
+.LStatsChangeAnimation_Step2_Case3:
 	ldr r0, _08117A20
 	b _08117A36
 	.align 2, 0
 _08117A20: .4byte gStatAnim_Speed_Pal
-_08117A24:
+.LStatsChangeAnimation_Step2_Case4:
 	ldr r0, _08117A28
 	b _08117A36
 	.align 2, 0
 _08117A28: .4byte gStatAnim_Evasion_Pal
-_08117A2C:
+.LStatsChangeAnimation_Step2_Case5:
 	ldr r0, _08117A30
 	b _08117A36
 	.align 2, 0
 _08117A30: .4byte gStatAnim_SpAttack_Pal
-_08117A34:
+.LStatsChangeAnimation_Step2_Case6:
 	ldr r0, _08117A44
 _08117A36:
 	mov r1, sp

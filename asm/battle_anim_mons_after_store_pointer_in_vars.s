@@ -1078,25 +1078,25 @@ _080A812E:
 _080A8140: .4byte 0x082D45C8
 _080A8144: .4byte 0x080A8148
 _080A8148: @ jump table
-	.4byte _080A8164 @ case 0
-	.4byte _080A816E @ case 1
-	.4byte _080A819A @ case 2
-	.4byte _080A81B2 @ case 3
-	.4byte _080A8176 @ case 4
-	.4byte _080A8188 @ case 5
-	.4byte _080A81CA @ case 6
-_080A8164:
+	.4byte .LGetBattlerSpriteCoordAttr_Case0 @ case 0
+	.4byte .LGetBattlerSpriteCoordAttr_Case1 @ case 1
+	.4byte .LGetBattlerSpriteCoordAttr_Case2 @ case 2
+	.4byte .LGetBattlerSpriteCoordAttr_Case3 @ case 3
+	.4byte .LGetBattlerSpriteCoordAttr_Case4 @ case 4
+	.4byte .LGetBattlerSpriteCoordAttr_Case5 @ case 5
+	.4byte .LGetBattlerSpriteCoordAttr_Case6 @ case 6
+.LGetBattlerSpriteCoordAttr_Case0:
 	ldrb r1, [r4]
 	movs r0, #0xf
 	ands r0, r1
 	lsls r0, r0, #3
 	b _080A81E0
-_080A816E:
+.LGetBattlerSpriteCoordAttr_Case1:
 	ldrb r0, [r4]
 	lsrs r0, r0, #4
 	lsls r0, r0, #3
 	b _080A81E0
-_080A8176:
+.LGetBattlerSpriteCoordAttr_Case4:
 	mov r0, r8
 	movs r1, #2
 	bl GetBattlerSpriteCoord
@@ -1105,7 +1105,7 @@ _080A8176:
 	ldrb r1, [r4]
 	lsrs r1, r1, #4
 	b _080A81AC
-_080A8188:
+.LGetBattlerSpriteCoordAttr_Case5:
 	mov r0, r8
 	movs r1, #2
 	bl GetBattlerSpriteCoord
@@ -1114,7 +1114,7 @@ _080A8188:
 	ldrb r1, [r4]
 	lsrs r1, r1, #4
 	b _080A81C4
-_080A819A:
+.LGetBattlerSpriteCoordAttr_Case2:
 	mov r0, r8
 	movs r1, #3
 	bl GetBattlerSpriteCoord
@@ -1127,7 +1127,7 @@ _080A81AC:
 	lsls r1, r1, #2
 	subs r0, r0, r1
 	b _080A81E0
-_080A81B2:
+.LGetBattlerSpriteCoordAttr_Case3:
 	mov r0, r8
 	movs r1, #3
 	bl GetBattlerSpriteCoord
@@ -1140,7 +1140,7 @@ _080A81C4:
 	lsls r1, r1, #2
 	adds r0, r0, r1
 	b _080A81E0
-_080A81CA:
+.LGetBattlerSpriteCoordAttr_Case6:
 	mov r0, r8
 	movs r1, #1
 	bl GetBattlerSpriteCoord

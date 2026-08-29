@@ -141,15 +141,15 @@ _08122DCE:
 _08122DD8: .4byte 0x02039E10
 _08122DDC: .4byte 0x08122DE0
 _08122DE0: @ jump table
-	.4byte _08122E00 @ case 0
-	.4byte _08122E38 @ case 1
-	.4byte _08122E84 @ case 2
-	.4byte _08122EA0 @ case 3
-	.4byte _08122EBC @ case 4
-	.4byte _08122ED8 @ case 5
-	.4byte _08122F1C @ case 6
-	.4byte _08122F98 @ case 7
-_08122E00:
+	.4byte .LLoadRegionMapGfx_Case0 @ case 0
+	.4byte .LLoadRegionMapGfx_Case1 @ case 1
+	.4byte .LLoadRegionMapGfx_Case2 @ case 2
+	.4byte .LLoadRegionMapGfx_Case3 @ case 3
+	.4byte .LLoadRegionMapGfx_Case4 @ case 4
+	.4byte .LLoadRegionMapGfx_Case5 @ case 5
+	.4byte .LLoadRegionMapGfx_Case6 @ case 6
+	.4byte .LLoadRegionMapGfx_Case7 @ case 7
+.LLoadRegionMapGfx_Case0:
 	ldr r0, _08122E1C
 	ldr r1, [r0]
 	adds r0, r1, #0
@@ -175,7 +175,7 @@ _08122E24:
 	.align 2, 0
 _08122E30: .4byte sRegionMapBg_GfxLZ
 _08122E34: .4byte 0x06008000
-_08122E38:
+.LLoadRegionMapGfx_Case1:
 	ldr r4, _08122E68
 	ldr r0, [r4]
 	adds r0, #0x83
@@ -210,7 +210,7 @@ _08122E70:
 	.align 2, 0
 _08122E7C: .4byte sRegionMapBg_TilemapLZ
 _08122E80: .4byte 0x0600E000
-_08122E84:
+.LLoadRegionMapGfx_Case2:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -224,7 +224,7 @@ _08122E90:
 	b _08123020
 	.align 2, 0
 _08122E9C: .4byte gRegionMapData_0857B30C
-_08122EA0:
+.LLoadRegionMapGfx_Case3:
 	ldr r0, _08122EB4
 	ldr r1, _08122EB8
 	ldr r1, [r1]
@@ -236,7 +236,7 @@ _08122EA0:
 	.align 2, 0
 _08122EB4: .4byte sRegionMapCursorSmallGfxLZ
 _08122EB8: .4byte 0x02039E10
-_08122EBC:
+.LLoadRegionMapGfx_Case4:
 	ldr r0, _08122ED0
 	ldr r1, _08122ED4
 	ldr r1, [r1]
@@ -248,7 +248,7 @@ _08122EBC:
 	.align 2, 0
 _08122ED0: .4byte sRegionMapCursorLargeGfxLZ
 _08122ED4: .4byte 0x02039E10
-_08122ED8:
+.LLoadRegionMapGfx_Case5:
 	bl RegionMap_InitializeStateBasedOnPlayerLocation
 	ldr r4, _08122F18
 	ldr r2, [r4]
@@ -278,7 +278,7 @@ _08122ED8:
 	b _08123020
 	.align 2, 0
 _08122F18: .4byte 0x02039E10
-_08122F1C:
+.LLoadRegionMapGfx_Case6:
 	ldr r0, _08122F44
 	ldr r4, [r0]
 	adds r0, r4, #0
@@ -339,7 +339,7 @@ _08122F48:
 	movs r3, #0x48
 	bl CalcZoomScrollParams
 	b _08123020
-_08122F98:
+.LLoadRegionMapGfx_Case7:
 	bl RegionMap_GetPositionOfCursorWithinMapSection
 	bl UpdateRegionMapVideoRegs
 	ldr r4, _0812301C
@@ -1620,12 +1620,12 @@ _08123910: @ jump table
 	.4byte _08123934 @ case 0
 	.4byte _08123934 @ case 1
 	.4byte _08123934 @ case 2
-	.4byte _08123978 @ case 3
+	.4byte .LRegionMap_InitializeStateBasedOnPlayerLocation_Case3_6 @ case 3
 	.4byte _08123934 @ case 4
 	.4byte _08123934 @ case 5
-	.4byte _08123978 @ case 6
-	.4byte _08123A34 @ case 7
-	.4byte _081239F0 @ case 8
+	.4byte .LRegionMap_InitializeStateBasedOnPlayerLocation_Case3_6 @ case 6
+	.4byte .LRegionMap_InitializeStateBasedOnPlayerLocation_Case7 @ case 7
+	.4byte .LRegionMap_InitializeStateBasedOnPlayerLocation_Case8 @ case 8
 _08123934:
 	ldr r4, _0812396C
 	ldr r0, [r4]
@@ -1659,7 +1659,7 @@ _08123962:
 _0812396C: .4byte 0x02039E10
 _08123970: .4byte 0x02036FB8
 _08123974: .4byte 0x03005AEC
-_08123978:
+.LRegionMap_InitializeStateBasedOnPlayerLocation_Case3_6:
 	ldr r2, _081239C8
 	ldrb r1, [r2, #0x1a]
 	movs r0, #2
@@ -1717,7 +1717,7 @@ _081239D4:
 	b _08123ACA
 	.align 2, 0
 _081239EC: .4byte 0x02039E10
-_081239F0:
+.LRegionMap_InitializeStateBasedOnPlayerLocation_Case8:
 	ldr r4, _08123A2C
 	ldr r1, [r4]
 	movs r0, #0x14
@@ -1749,7 +1749,7 @@ _081239F0:
 	.align 2, 0
 _08123A2C: .4byte 0x03005AEC
 _08123A30: .4byte 0x02039E10
-_08123A34:
+.LRegionMap_InitializeStateBasedOnPlayerLocation_Case7:
 	ldr r4, _08123A64
 	ldr r0, [r4]
 	ldr r1, _08123A68
@@ -2030,11 +2030,11 @@ RegionMap_InitializeStateBasedOnSSTidalLocation: @ 0x08123C0C
 _08123C48: .4byte 0x08123C4C
 _08123C4C: @ jump table
 	.4byte _08123CA0 @ case 0
-	.4byte _08123C60 @ case 1
-	.4byte _08123C70 @ case 2
-	.4byte _08123C80 @ case 3
-	.4byte _08123C90 @ case 4
-_08123C60:
+	.4byte .LRegionMap_InitializeStateBasedOnSSTidalLocation_Case1 @ case 1
+	.4byte .LRegionMap_InitializeStateBasedOnSSTidalLocation_Case2 @ case 2
+	.4byte .LRegionMap_InitializeStateBasedOnSSTidalLocation_Case3 @ case 3
+	.4byte .LRegionMap_InitializeStateBasedOnSSTidalLocation_Case4 @ case 4
+.LRegionMap_InitializeStateBasedOnSSTidalLocation_Case1:
 	ldr r2, _08123C6C
 	ldr r1, [r2]
 	movs r0, #8
@@ -2042,7 +2042,7 @@ _08123C60:
 	b _08123D1C
 	.align 2, 0
 _08123C6C: .4byte 0x02039E10
-_08123C70:
+.LRegionMap_InitializeStateBasedOnSSTidalLocation_Case2:
 	ldr r2, _08123C7C
 	ldr r1, [r2]
 	movs r0, #0xc
@@ -2050,7 +2050,7 @@ _08123C70:
 	b _08123D1C
 	.align 2, 0
 _08123C7C: .4byte 0x02039E10
-_08123C80:
+.LRegionMap_InitializeStateBasedOnSSTidalLocation_Case3:
 	ldr r2, _08123C8C
 	ldr r1, [r2]
 	movs r0, #0x27
@@ -2058,7 +2058,7 @@ _08123C80:
 	b _08123D1C
 	.align 2, 0
 _08123C8C: .4byte 0x02039E10
-_08123C90:
+.LRegionMap_InitializeStateBasedOnSSTidalLocation_Case4:
 	ldr r2, _08123C9C
 	ldr r1, [r2]
 	movs r0, #0x2e
@@ -3490,18 +3490,18 @@ _081246B0:
 _081246BC: .4byte 0x03002360
 _081246C0: .4byte 0x081246C4
 _081246C4: @ jump table
-	.4byte _081246F0 @ case 0
-	.4byte _08124772 @ case 1
-	.4byte _08124788 @ case 2
-	.4byte _08124798 @ case 3
-	.4byte _081247A8 @ case 4
-	.4byte _081247F0 @ case 5
-	.4byte _08124804 @ case 6
-	.4byte _08124818 @ case 7
-	.4byte _08124858 @ case 8
-	.4byte _0812485E @ case 9
-	.4byte _08124878 @ case 10
-_081246F0:
+	.4byte .LMCB2_FlyMap_Case0 @ case 0
+	.4byte .LMCB2_FlyMap_Case1 @ case 1
+	.4byte .LMCB2_FlyMap_Case2 @ case 2
+	.4byte .LMCB2_FlyMap_Case3 @ case 3
+	.4byte .LMCB2_FlyMap_Case4 @ case 4
+	.4byte .LMCB2_FlyMap_Case5 @ case 5
+	.4byte .LMCB2_FlyMap_Case6 @ case 6
+	.4byte .LMCB2_FlyMap_Case7 @ case 7
+	.4byte .LMCB2_FlyMap_Case8 @ case 8
+	.4byte .LMCB2_FlyMap_Case9 @ case 9
+	.4byte .LMCB2_FlyMap_Case10 @ case 10
+.LMCB2_FlyMap_Case0:
 	movs r0, #0
 	bl SetVBlankCallback
 	movs r0, #0
@@ -3550,7 +3550,7 @@ _08124760:
 	bl FreeSpriteTileRanges
 	bl FreeAllSpritePalettes
 	b _081248A8
-_08124772:
+.LMCB2_FlyMap_Case1:
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
 	ldr r1, _08124784
@@ -3560,21 +3560,21 @@ _08124772:
 	b _081248A8
 	.align 2, 0
 _08124784: .4byte sFlyMapBgTemplates
-_08124788:
+.LMCB2_FlyMap_Case2:
 	ldr r0, _08124794
 	bl InitWindows
 	bl DeactivateAllTextPrinters
 	b _081248A8
 	.align 2, 0
 _08124794: .4byte sFlyMapWindowTemplates
-_08124798:
+.LMCB2_FlyMap_Case3:
 	movs r0, #0
 	movs r1, #0x51
 	movs r2, #0xd0
 	bl LoadUserWindowBorderGfx
 	bl clear_scheduled_bg_copies_to_vram
 	b _081248A8
-_081247A8:
+.LMCB2_FlyMap_Case4:
 	ldr r4, _081247E4
 	ldr r0, [r4]
 	adds r0, #8
@@ -3603,7 +3603,7 @@ _081247A8:
 _081247E4: .4byte 0x02039E14
 _081247E8: .4byte 0x00000A4C
 _081247EC: .4byte 0x03001180
-_081247F0:
+.LMCB2_FlyMap_Case5:
 	ldr r0, _081247FC
 	ldr r1, _08124800
 	bl LZ77UnCompVram
@@ -3611,7 +3611,7 @@ _081247F0:
 	.align 2, 0
 _081247FC: .4byte sRegionMapFrameGfxLZ
 _08124800: .4byte 0x0600C000
-_08124804:
+.LMCB2_FlyMap_Case6:
 	ldr r0, _08124810
 	ldr r1, _08124814
 	bl LZ77UnCompVram
@@ -3619,7 +3619,7 @@ _08124804:
 	.align 2, 0
 _08124810: .4byte sRegionMapFrameTilemapLZ
 _08124814: .4byte 0x0600F000
-_08124818:
+.LMCB2_FlyMap_Case7:
 	ldr r0, _08124850
 	movs r1, #0x10
 	movs r2, #0x20
@@ -3645,10 +3645,10 @@ _08124818:
 	.align 2, 0
 _08124850: .4byte sRegionMapFramePal
 _08124854: .4byte 0x085C9398
-_08124858:
+.LMCB2_FlyMap_Case8:
 	bl LoadFlyDestIcons
 	b _081248A8
-_0812485E:
+.LMCB2_FlyMap_Case9:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0x10
@@ -3659,7 +3659,7 @@ _0812485E:
 	b _081248A8
 	.align 2, 0
 _08124874: .4byte 0x081248CD
-_08124878:
+.LMCB2_FlyMap_Case10:
 	movs r0, #0x50
 	movs r1, #0
 	bl SetGpuReg
@@ -4303,13 +4303,13 @@ _08124D78: @ jump table
 	.4byte _08124DE0 @ case 0
 	.4byte _08124DE0 @ case 1
 	.4byte _08124DE0 @ case 2
-	.4byte _08124D90 @ case 3
-	.4byte _08124D96 @ case 4
-	.4byte _08124DC8 @ case 5
-_08124D90:
+	.4byte .LCB_FlyMapInput_Case3 @ case 3
+	.4byte .LCB_FlyMapInput_Case4 @ case 4
+	.4byte .LCB_FlyMapInput_Case5 @ case 5
+.LCB_FlyMapInput_Case3:
 	bl DrawFlyDestTextWindow
 	b _08124DE0
-_08124D96:
+.LCB_FlyMapInput_Case4:
 	ldr r4, _08124DBC
 	ldr r0, [r4]
 	ldrb r0, [r0, #0xa]
@@ -4332,7 +4332,7 @@ _08124DA4:
 _08124DBC: .4byte 0x02039E14
 _08124DC0: .4byte 0x00000A72
 _08124DC4: .4byte CB_FadeOutFlyMap + 1
-_08124DC8:
+.LCB_FlyMapInput_Case5:
 	movs r0, #5
 	bl m4aSongNumStart
 	ldr r0, _08124DE8

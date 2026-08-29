@@ -254,26 +254,26 @@ IsActivityWithVariableGroupSize: @ 0x080121D4
 	.align 2, 0
 _080121E8: .4byte 0x080121EC
 _080121EC: @ jump table
-	.4byte _08012238 @ case 0
-	.4byte _08012238 @ case 1
-	.4byte _08012238 @ case 2
+	.4byte .LIsActivityWithVariableGroupSize_Case0_1_2_6_7_14_15_16_17_18 @ case 0
+	.4byte .LIsActivityWithVariableGroupSize_Case0_1_2_6_7_14_15_16_17_18 @ case 1
+	.4byte .LIsActivityWithVariableGroupSize_Case0_1_2_6_7_14_15_16_17_18 @ case 2
 	.4byte _0801223C @ case 3
 	.4byte _0801223C @ case 4
 	.4byte _0801223C @ case 5
-	.4byte _08012238 @ case 6
-	.4byte _08012238 @ case 7
+	.4byte .LIsActivityWithVariableGroupSize_Case0_1_2_6_7_14_15_16_17_18 @ case 6
+	.4byte .LIsActivityWithVariableGroupSize_Case0_1_2_6_7_14_15_16_17_18 @ case 7
 	.4byte _0801223C @ case 8
 	.4byte _0801223C @ case 9
 	.4byte _0801223C @ case 10
 	.4byte _0801223C @ case 11
 	.4byte _0801223C @ case 12
 	.4byte _0801223C @ case 13
-	.4byte _08012238 @ case 14
-	.4byte _08012238 @ case 15
-	.4byte _08012238 @ case 16
-	.4byte _08012238 @ case 17
-	.4byte _08012238 @ case 18
-_08012238:
+	.4byte .LIsActivityWithVariableGroupSize_Case0_1_2_6_7_14_15_16_17_18 @ case 14
+	.4byte .LIsActivityWithVariableGroupSize_Case0_1_2_6_7_14_15_16_17_18 @ case 15
+	.4byte .LIsActivityWithVariableGroupSize_Case0_1_2_6_7_14_15_16_17_18 @ case 16
+	.4byte .LIsActivityWithVariableGroupSize_Case0_1_2_6_7_14_15_16_17_18 @ case 17
+	.4byte .LIsActivityWithVariableGroupSize_Case0_1_2_6_7_14_15_16_17_18 @ case 18
+.LIsActivityWithVariableGroupSize_Case0_1_2_6_7_14_15_16_17_18:
 	movs r0, #1
 	b _0801223E
 _0801223C:
@@ -338,38 +338,38 @@ _0801229E:
 _080122A8: .4byte 0x020228E4
 _080122AC: .4byte 0x080122B0
 _080122B0: @ jump table
-	.4byte _0801232C @ case 0
+	.4byte .LTask_TryBecomeLinkLeader_Case0 @ case 0
 	.4byte _08012A54 @ case 1
 	.4byte _08012A54 @ case 2
-	.4byte _080123A4 @ case 3
-	.4byte _080124CC @ case 4
-	.4byte _08012554 @ case 5
-	.4byte _08012570 @ case 6
-	.4byte _08012690 @ case 7
+	.4byte .LTask_TryBecomeLinkLeader_Case3 @ case 3
+	.4byte .LTask_TryBecomeLinkLeader_Case4 @ case 4
+	.4byte .LTask_TryBecomeLinkLeader_Case5 @ case 5
+	.4byte .LTask_TryBecomeLinkLeader_Case6 @ case 6
+	.4byte .LTask_TryBecomeLinkLeader_Case7 @ case 7
 	.4byte _08012A54 @ case 8
-	.4byte _08012600 @ case 9
-	.4byte _08012618 @ case 10
-	.4byte _080126AC @ case 11
-	.4byte _08012760 @ case 12
-	.4byte _0801285E @ case 13
-	.4byte _0801287C @ case 14
-	.4byte _0801288E @ case 15
-	.4byte _080128AC @ case 16
-	.4byte _08012966 @ case 17
-	.4byte _0801297C @ case 18
-	.4byte _080128F6 @ case 19
-	.4byte _08012914 @ case 20
-	.4byte _080129D4 @ case 21
-	.4byte _08012A00 @ case 22
-	.4byte _080129D4 @ case 23
-	.4byte _080129EA @ case 24
+	.4byte .LTask_TryBecomeLinkLeader_Case9 @ case 9
+	.4byte .LTask_TryBecomeLinkLeader_Case10 @ case 10
+	.4byte .LTask_TryBecomeLinkLeader_Case11 @ case 11
+	.4byte .LTask_TryBecomeLinkLeader_Case12 @ case 12
+	.4byte .LTask_TryBecomeLinkLeader_Case13 @ case 13
+	.4byte .LTask_TryBecomeLinkLeader_Case14 @ case 14
+	.4byte .LTask_TryBecomeLinkLeader_Case15 @ case 15
+	.4byte .LTask_TryBecomeLinkLeader_Case16 @ case 16
+	.4byte .LTask_TryBecomeLinkLeader_Case17 @ case 17
+	.4byte .LTask_TryBecomeLinkLeader_Case18 @ case 18
+	.4byte .LTask_TryBecomeLinkLeader_Case19 @ case 19
+	.4byte .LTask_TryBecomeLinkLeader_Case20 @ case 20
+	.4byte .LTask_TryBecomeLinkLeader_Case21_23 @ case 21
+	.4byte .LTask_TryBecomeLinkLeader_Case22 @ case 22
+	.4byte .LTask_TryBecomeLinkLeader_Case21_23 @ case 23
+	.4byte .LTask_TryBecomeLinkLeader_Case24 @ case 24
 	.4byte _08012A54 @ case 25
-	.4byte _08012A18 @ case 26
+	.4byte .LTask_TryBecomeLinkLeader_Case26 @ case 26
 	.4byte _08012A54 @ case 27
 	.4byte _08012A54 @ case 28
-	.4byte _08012658 @ case 29
-	.4byte _080129BA @ case 30
-_0801232C:
+	.4byte .LTask_TryBecomeLinkLeader_Case29 @ case 29
+	.4byte .LTask_TryBecomeLinkLeader_Case30 @ case 30
+.LTask_TryBecomeLinkLeader_Case0:
 	ldr r0, _0801238C
 	ldrh r2, [r0]
 	adds r3, r0, #0
@@ -421,7 +421,7 @@ _08012394: .4byte 0x00000CA9
 _08012398: .4byte 0x020228E0
 _0801239C: .4byte 0x082C1FCC
 _080123A0: .4byte 0x020228E1
-_080123A4:
+.LTask_TryBecomeLinkLeader_Case3:
 	movs r0, #0x70
 	bl AllocZeroed
 	str r0, [r5, #4]
@@ -548,7 +548,7 @@ _080124BC: .4byte 0x082C2034
 _080124C0: .4byte 0x082C08A4
 _080124C4: .4byte 0x03006050
 _080124C8: .4byte 0x082C2064
-_080124CC:
+.LTask_TryBecomeLinkLeader_Case4:
 	ldr r0, _08012504
 	ldr r2, _08012508
 	ldr r4, _0801250C
@@ -605,7 +605,7 @@ _08012538:
 	.align 2, 0
 _0801254C: .4byte 0x02021C7C
 _08012550: .4byte 0x020228E1
-_08012554:
+.LTask_TryBecomeLinkLeader_Case5:
 	adds r0, r5, #0
 	adds r0, #0xd
 	ldr r1, _0801256C
@@ -620,7 +620,7 @@ _08012566:
 	b _08012A54
 	.align 2, 0
 _0801256C: .4byte 0x02021C7C
-_08012570:
+.LTask_TryBecomeLinkLeader_Case6:
 	adds r0, r5, #0
 	movs r1, #7
 	movs r2, #0xa
@@ -694,7 +694,7 @@ _080125F4:
 	.align 2, 0
 _080125F8: .4byte 0x020228E1
 _080125FC: .4byte 0x03002360
-_08012600:
+.LTask_TryBecomeLinkLeader_Case9:
 	bl RfuTryDisconnectLeavingChildren
 	cmp r0, #0
 	beq _0801260A
@@ -706,7 +706,7 @@ _0801260A:
 	bl LeaderPrunePlayerList
 	strb r0, [r5, #0x13]
 	b _08012A54
-_08012618:
+.LTask_TryBecomeLinkLeader_Case10:
 	movs r3, #0
 	ldr r0, _08012650
 	ldrb r1, [r0]
@@ -737,7 +737,7 @@ _08012640:
 	.align 2, 0
 _08012650: .4byte 0x020228E0
 _08012654: .4byte 0x082C09E0
-_08012658:
+.LTask_TryBecomeLinkLeader_Case29:
 	ldr r0, _08012688
 	ldrb r0, [r0]
 	movs r1, #0xf
@@ -765,7 +765,7 @@ _08012682:
 	.align 2, 0
 _08012688: .4byte 0x020228E1
 _0801268C: .4byte 0x082C09E0
-_08012690:
+.LTask_TryBecomeLinkLeader_Case7:
 	adds r0, r5, #0
 	adds r0, #0xd
 	ldr r1, _080126A8
@@ -780,7 +780,7 @@ _080126A2:
 	b _08012A54
 	.align 2, 0
 _080126A8: .4byte 0x02021C7C
-_080126AC:
+.LTask_TryBecomeLinkLeader_Case11:
 	adds r4, r5, #0
 	adds r4, #0xd
 	ldrb r1, [r5, #0x13]
@@ -868,7 +868,7 @@ _0801275A:
 	movs r0, #9
 	strb r0, [r5, #0xc]
 	b _08012A54
-_08012760:
+.LTask_TryBecomeLinkLeader_Case12:
 	ldrb r1, [r5, #0x13]
 	lsls r1, r1, #5
 	ldr r0, [r5]
@@ -988,7 +988,7 @@ _08012854:
 	movs r1, #0
 	bl RfuSetStatus
 	b _08012960
-_0801285E:
+.LTask_TryBecomeLinkLeader_Case13:
 	adds r0, r5, #0
 	adds r0, #0xd
 	ldr r1, _08012878
@@ -1003,7 +1003,7 @@ _08012870:
 	b _08012A54
 	.align 2, 0
 _08012878: .4byte 0x02021C7C
-_0801287C:
+.LTask_TryBecomeLinkLeader_Case14:
 	ldrb r0, [r5, #0xe]
 	adds r0, #1
 	strb r0, [r5, #0xe]
@@ -1014,7 +1014,7 @@ _0801287C:
 	b _08012A54
 _0801288C:
 	b _080128D2
-_0801288E:
+.LTask_TryBecomeLinkLeader_Case15:
 	adds r0, r5, #0
 	adds r0, #0xd
 	ldr r1, _080128A8
@@ -1029,7 +1029,7 @@ _080128A0:
 	b _08012A54
 	.align 2, 0
 _080128A8: .4byte 0x082C0914
-_080128AC:
+.LTask_TryBecomeLinkLeader_Case16:
 	adds r0, r5, #0
 	adds r0, #0xd
 	movs r1, #0
@@ -1069,7 +1069,7 @@ _080128F0:
 	movs r0, #0x13
 	strb r0, [r5, #0xc]
 	b _08012A54
-_080128F6:
+.LTask_TryBecomeLinkLeader_Case19:
 	adds r0, r5, #0
 	adds r0, #0xd
 	ldr r1, _08012910
@@ -1084,7 +1084,7 @@ _08012908:
 	b _08012A54
 	.align 2, 0
 _08012910: .4byte 0x082C092C
-_08012914:
+.LTask_TryBecomeLinkLeader_Case20:
 	adds r0, r5, #0
 	adds r0, #0xd
 	movs r1, #0
@@ -1129,7 +1129,7 @@ _08012960:
 	movs r0, #4
 	strb r0, [r5, #0xc]
 	b _08012A54
-_08012966:
+.LTask_TryBecomeLinkLeader_Case17:
 	adds r0, r5, #0
 	movs r1, #7
 	movs r2, #0x1d
@@ -1140,7 +1140,7 @@ _08012966:
 	movs r0, #0x12
 	strb r0, [r5, #0xc]
 	b _08012A54
-_0801297C:
+.LTask_TryBecomeLinkLeader_Case18:
 	bl LmanAcceptSlotFlagIsNotZero
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -1172,7 +1172,7 @@ _080129B2:
 	strb r0, [r5, #0xc]
 	strb r1, [r5, #0xd]
 	b _08012A54
-_080129BA:
+.LTask_TryBecomeLinkLeader_Case30:
 	adds r0, r5, #0
 	adds r0, #0xd
 	ldr r1, _080129D0
@@ -1186,7 +1186,7 @@ _080129CA:
 	b _08012A54
 	.align 2, 0
 _080129D0: .4byte 0x082C09A8
-_080129D4:
+.LTask_TryBecomeLinkLeader_Case21_23:
 	bl DestroyWirelessStatusIndicatorSprite
 	bl LinkRfu_Shutdown
 	adds r0, r5, #0
@@ -1195,7 +1195,7 @@ _080129D4:
 	adds r0, #1
 	strb r0, [r5, #0xc]
 	b _08012A54
-_080129EA:
+.LTask_TryBecomeLinkLeader_Case24:
 	bl EnableBothScriptContexts
 	adds r0, r4, #0
 	bl DestroyTask
@@ -1205,7 +1205,7 @@ _080129EA:
 	b _08012A54
 	.align 2, 0
 _080129FC: .4byte 0x02037290
-_08012A00:
+.LTask_TryBecomeLinkLeader_Case22:
 	bl EnableBothScriptContexts
 	adds r0, r4, #0
 	bl DestroyTask
@@ -1215,7 +1215,7 @@ _08012A00:
 	b _08012A54
 	.align 2, 0
 _08012A14: .4byte 0x02037290
-_08012A18:
+.LTask_TryBecomeLinkLeader_Case26:
 	bl RfuHasErrored
 	cmp r0, #0
 	beq _08012A26
@@ -1307,40 +1307,40 @@ Leader_GetAcceptNewMemberPrompt: @ 0x08012AC4
 	.align 2, 0
 _08012ADC: .4byte 0x08012AE0
 _08012AE0: @ jump table
-	.4byte _08012B50 @ case 0
-	.4byte _08012B50 @ case 1
-	.4byte _08012B68 @ case 2
-	.4byte _08012B50 @ case 3
+	.4byte .LLeader_GetAcceptNewMemberPrompt_Case0_1_3_13_27 @ case 0
+	.4byte .LLeader_GetAcceptNewMemberPrompt_Case0_1_3_13_27 @ case 1
+	.4byte .LLeader_GetAcceptNewMemberPrompt_Case2_8_9_10_14_15_22_23_24_25_26 @ case 2
+	.4byte .LLeader_GetAcceptNewMemberPrompt_Case0_1_3_13_27 @ case 3
 	.4byte _08012B70 @ case 4
-	.4byte _08012B58 @ case 5
-	.4byte _08012B58 @ case 6
+	.4byte .LLeader_GetAcceptNewMemberPrompt_Case5_6 @ case 5
+	.4byte .LLeader_GetAcceptNewMemberPrompt_Case5_6 @ case 6
 	.4byte _08012B70 @ case 7
-	.4byte _08012B68 @ case 8
-	.4byte _08012B68 @ case 9
-	.4byte _08012B68 @ case 10
+	.4byte .LLeader_GetAcceptNewMemberPrompt_Case2_8_9_10_14_15_22_23_24_25_26 @ case 8
+	.4byte .LLeader_GetAcceptNewMemberPrompt_Case2_8_9_10_14_15_22_23_24_25_26 @ case 9
+	.4byte .LLeader_GetAcceptNewMemberPrompt_Case2_8_9_10_14_15_22_23_24_25_26 @ case 10
 	.4byte _08012B70 @ case 11
 	.4byte _08012B70 @ case 12
-	.4byte _08012B50 @ case 13
-	.4byte _08012B68 @ case 14
-	.4byte _08012B68 @ case 15
+	.4byte .LLeader_GetAcceptNewMemberPrompt_Case0_1_3_13_27 @ case 13
+	.4byte .LLeader_GetAcceptNewMemberPrompt_Case2_8_9_10_14_15_22_23_24_25_26 @ case 14
+	.4byte .LLeader_GetAcceptNewMemberPrompt_Case2_8_9_10_14_15_22_23_24_25_26 @ case 15
 	.4byte _08012B70 @ case 16
 	.4byte _08012B70 @ case 17
 	.4byte _08012B70 @ case 18
 	.4byte _08012B70 @ case 19
 	.4byte _08012B70 @ case 20
 	.4byte _08012B70 @ case 21
-	.4byte _08012B68 @ case 22
-	.4byte _08012B68 @ case 23
-	.4byte _08012B68 @ case 24
-	.4byte _08012B68 @ case 25
-	.4byte _08012B68 @ case 26
-	.4byte _08012B50 @ case 27
-_08012B50:
+	.4byte .LLeader_GetAcceptNewMemberPrompt_Case2_8_9_10_14_15_22_23_24_25_26 @ case 22
+	.4byte .LLeader_GetAcceptNewMemberPrompt_Case2_8_9_10_14_15_22_23_24_25_26 @ case 23
+	.4byte .LLeader_GetAcceptNewMemberPrompt_Case2_8_9_10_14_15_22_23_24_25_26 @ case 24
+	.4byte .LLeader_GetAcceptNewMemberPrompt_Case2_8_9_10_14_15_22_23_24_25_26 @ case 25
+	.4byte .LLeader_GetAcceptNewMemberPrompt_Case2_8_9_10_14_15_22_23_24_25_26 @ case 26
+	.4byte .LLeader_GetAcceptNewMemberPrompt_Case0_1_3_13_27 @ case 27
+.LLeader_GetAcceptNewMemberPrompt_Case0_1_3_13_27:
 	ldr r1, _08012B54
 	b _08012B5A
 	.align 2, 0
 _08012B54: .4byte 0x082C08C4
-_08012B58:
+.LLeader_GetAcceptNewMemberPrompt_Case5_6:
 	ldr r1, _08012B64
 _08012B5A:
 	adds r0, r2, #0
@@ -1348,7 +1348,7 @@ _08012B5A:
 	b _08012B70
 	.align 2, 0
 _08012B64: .4byte 0x082C08DC
-_08012B68:
+.LLeader_GetAcceptNewMemberPrompt_Case2_8_9_10_14_15_22_23_24_25_26:
 	ldr r1, _08012B74
 	adds r0, r2, #0
 	bl StringExpandPlaceholders
@@ -1411,42 +1411,42 @@ GetYouAskedToJoinGroupPleaseWaitMessage: @ 0x08012BB4
 	.align 2, 0
 _08012BCC: .4byte 0x08012BD0
 _08012BD0: @ jump table
-	.4byte _08012C40 @ case 0
-	.4byte _08012C40 @ case 1
-	.4byte _08012C50 @ case 2
-	.4byte _08012C40 @ case 3
+	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case0_1_3_5_6_13_27 @ case 0
+	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case0_1_3_5_6_13_27 @ case 1
+	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 2
+	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case0_1_3_5_6_13_27 @ case 3
 	.4byte _08012C58 @ case 4
-	.4byte _08012C40 @ case 5
-	.4byte _08012C40 @ case 6
+	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case0_1_3_5_6_13_27 @ case 5
+	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case0_1_3_5_6_13_27 @ case 6
 	.4byte _08012C58 @ case 7
-	.4byte _08012C50 @ case 8
-	.4byte _08012C50 @ case 9
-	.4byte _08012C50 @ case 10
+	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 8
+	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 9
+	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 10
 	.4byte _08012C58 @ case 11
 	.4byte _08012C58 @ case 12
-	.4byte _08012C40 @ case 13
-	.4byte _08012C50 @ case 14
-	.4byte _08012C50 @ case 15
+	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case0_1_3_5_6_13_27 @ case 13
+	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 14
+	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 15
 	.4byte _08012C58 @ case 16
 	.4byte _08012C58 @ case 17
 	.4byte _08012C58 @ case 18
 	.4byte _08012C58 @ case 19
 	.4byte _08012C58 @ case 20
 	.4byte _08012C58 @ case 21
-	.4byte _08012C50 @ case 22
-	.4byte _08012C50 @ case 23
-	.4byte _08012C50 @ case 24
-	.4byte _08012C50 @ case 25
-	.4byte _08012C50 @ case 26
-	.4byte _08012C40 @ case 27
-_08012C40:
+	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 22
+	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 23
+	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 24
+	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 25
+	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 26
+	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case0_1_3_5_6_13_27 @ case 27
+.LGetYouAskedToJoinGroupPleaseWaitMessage_Case0_1_3_5_6_13_27:
 	ldr r1, _08012C4C
 	adds r0, r2, #0
 	bl StringExpandPlaceholders
 	b _08012C58
 	.align 2, 0
 _08012C4C: .4byte 0x082C1C80
-_08012C50:
+.LGetYouAskedToJoinGroupPleaseWaitMessage_Case2_8_9_10_14_15_22_23_24_25_26:
 	ldr r1, _08012C5C
 	adds r0, r2, #0
 	bl StringExpandPlaceholders
@@ -1474,42 +1474,42 @@ GetGroupLeaderSentAnOKMessage: @ 0x08012C60
 	.align 2, 0
 _08012C78: .4byte 0x08012C7C
 _08012C7C: @ jump table
-	.4byte _08012CEC @ case 0
-	.4byte _08012CEC @ case 1
-	.4byte _08012CFC @ case 2
-	.4byte _08012CEC @ case 3
+	.4byte .LGetGroupLeaderSentAnOKMessage_Case0_1_3_5_6_13_27 @ case 0
+	.4byte .LGetGroupLeaderSentAnOKMessage_Case0_1_3_5_6_13_27 @ case 1
+	.4byte .LGetGroupLeaderSentAnOKMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 2
+	.4byte .LGetGroupLeaderSentAnOKMessage_Case0_1_3_5_6_13_27 @ case 3
 	.4byte _08012D04 @ case 4
-	.4byte _08012CEC @ case 5
-	.4byte _08012CEC @ case 6
+	.4byte .LGetGroupLeaderSentAnOKMessage_Case0_1_3_5_6_13_27 @ case 5
+	.4byte .LGetGroupLeaderSentAnOKMessage_Case0_1_3_5_6_13_27 @ case 6
 	.4byte _08012D04 @ case 7
-	.4byte _08012CFC @ case 8
-	.4byte _08012CFC @ case 9
-	.4byte _08012CFC @ case 10
+	.4byte .LGetGroupLeaderSentAnOKMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 8
+	.4byte .LGetGroupLeaderSentAnOKMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 9
+	.4byte .LGetGroupLeaderSentAnOKMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 10
 	.4byte _08012D04 @ case 11
 	.4byte _08012D04 @ case 12
-	.4byte _08012CEC @ case 13
-	.4byte _08012CFC @ case 14
-	.4byte _08012CFC @ case 15
+	.4byte .LGetGroupLeaderSentAnOKMessage_Case0_1_3_5_6_13_27 @ case 13
+	.4byte .LGetGroupLeaderSentAnOKMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 14
+	.4byte .LGetGroupLeaderSentAnOKMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 15
 	.4byte _08012D04 @ case 16
 	.4byte _08012D04 @ case 17
 	.4byte _08012D04 @ case 18
 	.4byte _08012D04 @ case 19
 	.4byte _08012D04 @ case 20
 	.4byte _08012D04 @ case 21
-	.4byte _08012CFC @ case 22
-	.4byte _08012CFC @ case 23
-	.4byte _08012CFC @ case 24
-	.4byte _08012CFC @ case 25
-	.4byte _08012CFC @ case 26
-	.4byte _08012CEC @ case 27
-_08012CEC:
+	.4byte .LGetGroupLeaderSentAnOKMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 22
+	.4byte .LGetGroupLeaderSentAnOKMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 23
+	.4byte .LGetGroupLeaderSentAnOKMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 24
+	.4byte .LGetGroupLeaderSentAnOKMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 25
+	.4byte .LGetGroupLeaderSentAnOKMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 26
+	.4byte .LGetGroupLeaderSentAnOKMessage_Case0_1_3_5_6_13_27 @ case 27
+.LGetGroupLeaderSentAnOKMessage_Case0_1_3_5_6_13_27:
 	ldr r1, _08012CF8
 	adds r0, r2, #0
 	bl StringExpandPlaceholders
 	b _08012D04
 	.align 2, 0
 _08012CF8: .4byte 0x082C09F8
-_08012CFC:
+.LGetGroupLeaderSentAnOKMessage_Case2_8_9_10_14_15_22_23_24_25_26:
 	ldr r1, _08012D08
 	adds r0, r2, #0
 	bl StringExpandPlaceholders
@@ -1931,29 +1931,29 @@ _0801300C: .4byte 0x020228E4
 _08013010: .4byte 0x08013014
 _08013014: @ jump table
 	.4byte _08013074 @ case 0
-	.4byte _080130E4 @ case 1
-	.4byte _08013110 @ case 2
-	.4byte _080131DC @ case 3
+	.4byte .LTask_TryJoinLinkGroup_Case1 @ case 1
+	.4byte .LTask_TryJoinLinkGroup_Case2 @ case 2
+	.4byte .LTask_TryJoinLinkGroup_Case3 @ case 3
 	.4byte _08013686 @ case 4
-	.4byte _0801328C @ case 5
+	.4byte .LTask_TryJoinLinkGroup_Case5 @ case 5
 	.4byte _080132C8 @ case 6
-	.4byte _08013514 @ case 7
-	.4byte _08013530 @ case 8
-	.4byte _0801357E @ case 9
-	.4byte _08013590 @ case 10
-	.4byte _08013618 @ case 11
-	.4byte _08013590 @ case 12
-	.4byte _080135E8 @ case 13
-	.4byte _08013590 @ case 14
-	.4byte _08013628 @ case 15
+	.4byte .LTask_TryJoinLinkGroup_Case7 @ case 7
+	.4byte .LTask_TryJoinLinkGroup_Case8 @ case 8
+	.4byte .LTask_TryJoinLinkGroup_Case9 @ case 9
+	.4byte .LTask_TryJoinLinkGroup_Case10_12_14_18_20 @ case 10
+	.4byte .LTask_TryJoinLinkGroup_Case11 @ case 11
+	.4byte .LTask_TryJoinLinkGroup_Case10_12_14_18_20 @ case 12
+	.4byte .LTask_TryJoinLinkGroup_Case13 @ case 13
+	.4byte .LTask_TryJoinLinkGroup_Case10_12_14_18_20 @ case 14
+	.4byte .LTask_TryJoinLinkGroup_Case15 @ case 15
 	.4byte _08013686 @ case 16
 	.4byte _08013686 @ case 17
-	.4byte _08013590 @ case 18
-	.4byte _08013648 @ case 19
-	.4byte _08013590 @ case 20
-	.4byte _0801367C @ case 21
+	.4byte .LTask_TryJoinLinkGroup_Case10_12_14_18_20 @ case 18
+	.4byte .LTask_TryJoinLinkGroup_Case19 @ case 19
+	.4byte .LTask_TryJoinLinkGroup_Case10_12_14_18_20 @ case 20
+	.4byte .LTask_TryJoinLinkGroup_Case21 @ case 21
 	.4byte _08013686 @ case 22
-	.4byte _0801366C @ case 23
+	.4byte .LTask_TryJoinLinkGroup_Case23 @ case 23
 _08013074:
 	ldr r0, _080130D0
 	ldrh r2, [r0]
@@ -2001,7 +2001,7 @@ _080130D4: .4byte 0x03005AF0
 _080130D8: .4byte 0x00000CA9
 _080130DC: .4byte 0x020228E0
 _080130E0: .4byte 0x082C2438
-_080130E4:
+.LTask_TryJoinLinkGroup_Case1:
 	adds r0, r6, #0
 	adds r0, #9
 	ldr r2, _08013108
@@ -2022,7 +2022,7 @@ _08013100:
 	.align 2, 0
 _08013108: .4byte 0x082C1BE4
 _0801310C: .4byte 0x02037280
-_08013110:
+.LTask_TryJoinLinkGroup_Case2:
 	ldr r0, [r6, #4]
 	movs r1, #4
 	bl ClearIncomingPlayerList
@@ -2101,7 +2101,7 @@ _080131CC: .4byte 0x082C2084
 _080131D0: .4byte 0x082C19B8
 _080131D4: .4byte 0x03006050
 _080131D8: .4byte 0x082C210C
-_080131DC:
+.LTask_TryJoinLinkGroup_Case3:
 	bl GetNewLeaderCandidate
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2188,7 +2188,7 @@ _08013282:
 	b _08013686
 	.align 2, 0
 _08013288: .4byte 0x03002360
-_0801328C:
+.LTask_TryJoinLinkGroup_Case5:
 	ldr r4, _080132BC
 	ldr r0, _080132C0
 	ldrb r1, [r0]
@@ -2246,35 +2246,35 @@ _080132FC: .4byte 0x030031C4
 _08013300: .4byte 0x020228E0
 _08013304: .4byte 0x08013308
 _08013308: @ jump table
-	.4byte _08013378 @ case 0
-	.4byte _08013378 @ case 1
-	.4byte _08013378 @ case 2
-	.4byte _08013378 @ case 3
-	.4byte _08013378 @ case 4
-	.4byte _08013378 @ case 5
-	.4byte _08013378 @ case 6
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 0
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 1
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 2
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 3
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 4
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 5
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 6
 	.4byte _0801337E @ case 7
-	.4byte _08013378 @ case 8
-	.4byte _08013378 @ case 9
-	.4byte _08013378 @ case 10
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 8
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 9
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 10
 	.4byte _0801337E @ case 11
-	.4byte _08013378 @ case 12
-	.4byte _08013378 @ case 13
-	.4byte _08013378 @ case 14
-	.4byte _08013378 @ case 15
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 12
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 13
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 14
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 15
 	.4byte _0801337E @ case 16
 	.4byte _0801337E @ case 17
 	.4byte _0801337E @ case 18
 	.4byte _0801337E @ case 19
 	.4byte _0801337E @ case 20
 	.4byte _0801337E @ case 21
-	.4byte _08013378 @ case 22
-	.4byte _08013378 @ case 23
-	.4byte _08013378 @ case 24
-	.4byte _08013378 @ case 25
-	.4byte _08013378 @ case 26
-	.4byte _08013378 @ case 27
-_08013378:
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 22
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 23
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 24
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 25
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 26
+	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 27
+.LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27:
 	movs r0, #0x14
 	strb r0, [r6, #8]
 	b _08013686
@@ -2296,23 +2296,23 @@ _0801338E:
 _08013398: .4byte 0x0801339C
 _0801339C: @ jump table
 	.4byte _080133C0 @ case 0
-	.4byte _080133C6 @ case 1
+	.4byte .LTask_TryJoinLinkGroup_Case1_5_8 @ case 1
 	.4byte _080134F0 @ case 2
 	.4byte _080134F0 @ case 3
-	.4byte _080133CC @ case 4
-	.4byte _080133C6 @ case 5
+	.4byte .LTask_TryJoinLinkGroup_Case4 @ case 4
+	.4byte .LTask_TryJoinLinkGroup_Case1_5_8 @ case 5
 	.4byte _08013438 @ case 6
 	.4byte _080134F0 @ case 7
-	.4byte _080133C6 @ case 8
+	.4byte .LTask_TryJoinLinkGroup_Case1_5_8 @ case 8
 _080133C0:
 	movs r0, #0xc
 	strb r0, [r6, #8]
 	b _080134F0
-_080133C6:
+.LTask_TryJoinLinkGroup_Case1_5_8:
 	movs r0, #0xe
 	strb r0, [r6, #8]
 	b _080134F0
-_080133CC:
+.LTask_TryJoinLinkGroup_Case4:
 	ldr r5, _08013400
 	ldr r4, _08013404
 	ldrb r1, [r4]
@@ -2445,7 +2445,7 @@ _0801350A:
 	b _08013686
 	.align 2, 0
 _08013510: .4byte 0x03002360
-_08013514:
+.LTask_TryJoinLinkGroup_Case7:
 	adds r0, r6, #0
 	adds r0, #9
 	ldr r1, _0801352C
@@ -2460,7 +2460,7 @@ _08013526:
 	b _08013686
 	.align 2, 0
 _0801352C: .4byte 0x082C0A64
-_08013530:
+.LTask_TryJoinLinkGroup_Case8:
 	adds r4, r6, #0
 	adds r4, #9
 	bl RfuGetStatus
@@ -2502,7 +2502,7 @@ _08013576:
 	ldrb r0, [r6, #0xe]
 	bl RedrawListMenu
 	b _08013686
-_0801357E:
+.LTask_TryJoinLinkGroup_Case9:
 	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2512,7 +2512,7 @@ _0801358A:
 	movs r0, #6
 	strb r0, [r6, #8]
 	b _08013686
-_08013590:
+.LTask_TryJoinLinkGroup_Case10_12_14_18_20:
 	ldrb r0, [r6, #0xd]
 	bl ClearWindowTilemap
 	ldrb r0, [r6, #0xd]
@@ -2545,7 +2545,7 @@ _08013590:
 	adds r0, #1
 	strb r0, [r6, #8]
 	b _08013686
-_080135E8:
+.LTask_TryJoinLinkGroup_Case13:
 	bl DestroyWirelessStatusIndicatorSprite
 	adds r5, r6, #0
 	adds r5, #9
@@ -2566,14 +2566,14 @@ _080135E8:
 	.align 2, 0
 _08013610: .4byte 0x082C0A84
 _08013614: .4byte 0x02037290
-_08013618:
+.LTask_TryJoinLinkGroup_Case11:
 	bl DestroyWirelessStatusIndicatorSprite
 	ldr r0, _08013624
 	movs r1, #5
 	b _0801365C
 	.align 2, 0
 _08013624: .4byte 0x02037290
-_08013628:
+.LTask_TryJoinLinkGroup_Case15:
 	bl DestroyWirelessStatusIndicatorSprite
 	adds r5, r6, #0
 	adds r5, #9
@@ -2587,7 +2587,7 @@ _08013628:
 	b _0801364E
 	.align 2, 0
 _08013644: .4byte 0x082C0A84
-_08013648:
+.LTask_TryJoinLinkGroup_Case19:
 	adds r0, r6, #0
 	adds r0, #9
 	ldr r1, _08013664
@@ -2606,13 +2606,13 @@ _0801365C:
 	.align 2, 0
 _08013664: .4byte 0x02021C7C
 _08013668: .4byte 0x02037290
-_0801366C:
+.LTask_TryJoinLinkGroup_Case23:
 	adds r0, r4, #0
 	bl DestroyTask
 	bl JoinGroup_EnableScriptContexts
 	bl LinkRfu_Shutdown
 	b _08013686
-_0801367C:
+.LTask_TryJoinLinkGroup_Case21:
 	bl CreateTask_RunScriptAndFadeToActivity
 	adds r0, r4, #0
 	bl DestroyTask
@@ -2764,19 +2764,19 @@ Task_ListenToWireless: @ 0x08013784
 _080137A0: .4byte 0x020228E4
 _080137A4: .4byte 0x080137A8
 _080137A8: @ jump table
-	.4byte _080137D8 @ case 0
+	.4byte .LTask_ListenToWireless_Case0 @ case 0
 	.4byte _08013888 @ case 1
-	.4byte _0801380C @ case 2
-	.4byte _08013830 @ case 3
+	.4byte .LTask_ListenToWireless_Case2 @ case 2
+	.4byte .LTask_ListenToWireless_Case3 @ case 3
 	.4byte _08013888 @ case 4
 	.4byte _08013888 @ case 5
 	.4byte _08013888 @ case 6
 	.4byte _08013888 @ case 7
 	.4byte _08013888 @ case 8
 	.4byte _08013888 @ case 9
-	.4byte _08013860 @ case 10
-	.4byte _0801387E @ case 11
-_080137D8:
+	.4byte .LTask_ListenToWireless_Case10 @ case 10
+	.4byte .LTask_ListenToWireless_Case11 @ case 11
+.LTask_ListenToWireless_Case0:
 	movs r0, #0
 	movs r1, #0
 	movs r2, #0
@@ -2796,7 +2796,7 @@ _080137D8:
 	movs r0, #2
 	strb r0, [r4, #8]
 	b _08013888
-_0801380C:
+.LTask_ListenToWireless_Case2:
 	ldr r0, [r4, #4]
 	movs r1, #4
 	bl ClearIncomingPlayerList
@@ -2812,7 +2812,7 @@ _0801380C:
 	movs r0, #3
 	strb r0, [r4, #8]
 	b _08013888
-_08013830:
+.LTask_ListenToWireless_Case3:
 	bl GetNewLeaderCandidate
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2835,7 +2835,7 @@ _08013842:
 	b _08013888
 	.align 2, 0
 _0801385C: .4byte 0x03005B60
-_08013860:
+.LTask_ListenToWireless_Case10:
 	ldrb r0, [r4, #0x11]
 	bl DestroyTask
 	ldr r0, [r4]
@@ -2847,7 +2847,7 @@ _08013860:
 	adds r0, #1
 	strb r0, [r4, #8]
 	b _08013888
-_0801387E:
+.LTask_ListenToWireless_Case11:
 	bl LinkRfu_Shutdown
 	adds r0, r5, #0
 	bl DestroyTask
@@ -3708,22 +3708,22 @@ Task_StartActivity: @ 0x08013F14
 _08013F34: .4byte 0x020228E0
 _08013F38: .4byte 0x08013F3C
 _08013F3C: @ jump table
-	.4byte _08013F78 @ case 0
-	.4byte _08013F78 @ case 1
-	.4byte _08013F78 @ case 2
-	.4byte _08013F78 @ case 3
+	.4byte .LTask_StartActivity_Case0_1_2_3_8_9_10_12_14 @ case 0
+	.4byte .LTask_StartActivity_Case0_1_2_3_8_9_10_12_14 @ case 1
+	.4byte .LTask_StartActivity_Case0_1_2_3_8_9_10_12_14 @ case 2
+	.4byte .LTask_StartActivity_Case0_1_2_3_8_9_10_12_14 @ case 3
 	.4byte _08013F7C @ case 4
 	.4byte _08013F7C @ case 5
 	.4byte _08013F7C @ case 6
 	.4byte _08013F7C @ case 7
-	.4byte _08013F78 @ case 8
-	.4byte _08013F78 @ case 9
-	.4byte _08013F78 @ case 10
+	.4byte .LTask_StartActivity_Case0_1_2_3_8_9_10_12_14 @ case 8
+	.4byte .LTask_StartActivity_Case0_1_2_3_8_9_10_12_14 @ case 9
+	.4byte .LTask_StartActivity_Case0_1_2_3_8_9_10_12_14 @ case 10
 	.4byte _08013F7C @ case 11
-	.4byte _08013F78 @ case 12
+	.4byte .LTask_StartActivity_Case0_1_2_3_8_9_10_12_14 @ case 12
 	.4byte _08013F7C @ case 13
-	.4byte _08013F78 @ case 14
-_08013F78:
+	.4byte .LTask_StartActivity_Case0_1_2_3_8_9_10_12_14 @ case 14
+.LTask_StartActivity_Case0_1_2_3_8_9_10_12_14:
 	bl RecordMixTrainerNames
 _08013F7C:
 	ldr r0, _08013F94
@@ -3742,21 +3742,21 @@ _08013F88:
 _08013F94: .4byte 0x020228E0
 _08013F98: .4byte 0x08013F9C
 _08013F9C: @ jump table
-	.4byte _080140FC @ case 0
-	.4byte _08014128 @ case 1
-	.4byte _08014154 @ case 2
-	.4byte _08014180 @ case 3
-	.4byte _080141E0 @ case 4
+	.4byte .LTask_StartActivity_Case0 @ case 0
+	.4byte .LTask_StartActivity_Case1 @ case 1
+	.4byte .LTask_StartActivity_Case2 @ case 2
+	.4byte .LTask_StartActivity_Case3 @ case 3
+	.4byte .LTask_StartActivity_Case4_68 @ case 4
 	.4byte _0801426C @ case 5
 	.4byte _0801426C @ case 6
-	.4byte _08014204 @ case 7
-	.4byte _0801421C @ case 8
-	.4byte _0801423C @ case 9
-	.4byte _08014254 @ case 10
+	.4byte .LTask_StartActivity_Case7_71 @ case 7
+	.4byte .LTask_StartActivity_Case8 @ case 8
+	.4byte .LTask_StartActivity_Case9 @ case 9
+	.4byte .LTask_StartActivity_Case10 @ case 10
 	.4byte _0801426C @ case 11
 	.4byte _0801426C @ case 12
 	.4byte _0801426C @ case 13
-	.4byte _080141A0 @ case 14
+	.4byte .LTask_StartActivity_Case14 @ case 14
 	.4byte _0801426C @ case 15
 	.4byte _0801426C @ case 16
 	.4byte _0801426C @ case 17
@@ -3806,14 +3806,14 @@ _08013F9C: @ jump table
 	.4byte _0801426C @ case 61
 	.4byte _0801426C @ case 62
 	.4byte _0801426C @ case 63
-	.4byte _080140E0 @ case 64
+	.4byte .LTask_StartActivity_Case64_80 @ case 64
 	.4byte _0801426C @ case 65
 	.4byte _0801426C @ case 66
-	.4byte _080141CC @ case 67
-	.4byte _080141E0 @ case 68
+	.4byte .LTask_StartActivity_Case67 @ case 67
+	.4byte .LTask_StartActivity_Case4_68 @ case 68
 	.4byte _0801426C @ case 69
 	.4byte _0801426C @ case 70
-	.4byte _08014204 @ case 71
+	.4byte .LTask_StartActivity_Case7_71 @ case 71
 	.4byte _0801426C @ case 72
 	.4byte _0801426C @ case 73
 	.4byte _0801426C @ case 74
@@ -3822,8 +3822,8 @@ _08013F9C: @ jump table
 	.4byte _0801426C @ case 77
 	.4byte _0801426C @ case 78
 	.4byte _0801426C @ case 79
-	.4byte _080140E0 @ case 80
-_080140E0:
+	.4byte .LTask_StartActivity_Case64_80 @ case 80
+.LTask_StartActivity_Case64_80:
 	bl CleanupOverworldWindowsAndTilemaps
 	ldr r1, _080140F4
 	ldr r0, _080140F8
@@ -3834,7 +3834,7 @@ _080140E0:
 	.align 2, 0
 _080140F4: .4byte 0x03002360
 _080140F8: .4byte 0x0801A729
-_080140FC:
+.LTask_StartActivity_Case0:
 	bl CleanupOverworldWindowsAndTilemaps
 	ldr r0, _08014124
 	movs r1, #1
@@ -3851,7 +3851,7 @@ _080140FC:
 	b _080141B8
 	.align 2, 0
 _08014124: .4byte 0x0202257C
-_08014128:
+.LTask_StartActivity_Case1:
 	bl CleanupOverworldWindowsAndTilemaps
 	bl HealPlayerParty
 	bl SavePlayerParty
@@ -3868,7 +3868,7 @@ _08014128:
 	b _080141B8
 	.align 2, 0
 _08014150: .4byte 0x0202257C
-_08014154:
+.LTask_StartActivity_Case2:
 	bl CleanupOverworldWindowsAndTilemaps
 	bl HealPlayerParty
 	bl SavePlayerParty
@@ -3885,7 +3885,7 @@ _08014154:
 	b _080141B8
 	.align 2, 0
 _0801417C: .4byte 0x0202257C
-_08014180:
+.LTask_StartActivity_Case3:
 	ldr r0, _0801419C
 	movs r1, #1
 	bl CreateTrainerCardInBuffer
@@ -3899,7 +3899,7 @@ _08014180:
 	b _080141B8
 	.align 2, 0
 _0801419C: .4byte 0x0202257C
-_080141A0:
+.LTask_StartActivity_Case14:
 	ldr r0, _080141C4
 	movs r1, #1
 	bl CreateTrainerCardInBuffer
@@ -3918,7 +3918,7 @@ _080141B8:
 	.align 2, 0
 _080141C4: .4byte 0x0202257C
 _080141C8: .4byte 0x08013E8D
-_080141CC:
+.LTask_StartActivity_Case67:
 	bl CleanupOverworldWindowsAndTilemaps
 	ldr r0, _080141DC
 	movs r1, #0
@@ -3926,7 +3926,7 @@ _080141CC:
 	b _0801426C
 	.align 2, 0
 _080141DC: .4byte 0x08013A99
-_080141E0:
+.LTask_StartActivity_Case4_68:
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -3942,7 +3942,7 @@ _080141F0:
 _080141FE:
 	bl EnterUnionRoomChat
 	b _0801426C
-_08014204:
+.LTask_StartActivity_Case7_71:
 	ldr r0, _08014214
 	movs r1, #0
 	bl CreateTrainerCardInBuffer
@@ -3952,7 +3952,7 @@ _08014204:
 	.align 2, 0
 _08014214: .4byte 0x0202257C
 _08014218: .4byte 0x08013CAD
-_0801421C:
+.LTask_StartActivity_Case8:
 	movs r0, #8
 	movs r1, #5
 	movs r2, #1
@@ -3965,7 +3965,7 @@ _0801421C:
 	b _0801426C
 	.align 2, 0
 _08014238: .4byte 0x08085935
-_0801423C:
+.LTask_StartActivity_Case9:
 	movs r0, #7
 	movs r1, #9
 	movs r2, #1
@@ -3975,7 +3975,7 @@ _0801423C:
 	b _0801426C
 	.align 2, 0
 _08014250: .4byte 0x08085935
-_08014254:
+.LTask_StartActivity_Case10:
 	movs r0, #8
 	movs r1, #5
 	movs r2, #1
@@ -4039,16 +4039,16 @@ _080142C8: .4byte 0x03005B68
 _080142CC: .4byte 0x0202257C
 _080142D0: .4byte 0x080142D4
 _080142D4: @ jump table
-	.4byte _080142F8 @ case 0
-	.4byte _080143D4 @ case 1
-	.4byte _080143EC @ case 2
-	.4byte _08014426 @ case 3
-	.4byte _0801443C @ case 4
-	.4byte _08014452 @ case 5
-	.4byte _0801448E @ case 6
-	.4byte _0801449A @ case 7
-	.4byte _080144A4 @ case 8
-_080142F8:
+	.4byte .LTask_RunScriptAndFadeToActivity_Case0 @ case 0
+	.4byte .LTask_RunScriptAndFadeToActivity_Case1 @ case 1
+	.4byte .LTask_RunScriptAndFadeToActivity_Case2 @ case 2
+	.4byte .LTask_RunScriptAndFadeToActivity_Case3 @ case 3
+	.4byte .LTask_RunScriptAndFadeToActivity_Case4 @ case 4
+	.4byte .LTask_RunScriptAndFadeToActivity_Case5 @ case 5
+	.4byte .LTask_RunScriptAndFadeToActivity_Case6 @ case 6
+	.4byte .LTask_RunScriptAndFadeToActivity_Case7 @ case 7
+	.4byte .LTask_RunScriptAndFadeToActivity_Case8 @ case 8
+.LTask_RunScriptAndFadeToActivity_Case0:
 	ldr r1, _08014314
 	movs r0, #1
 	strh r0, [r1]
@@ -4067,22 +4067,22 @@ _08014314: .4byte 0x02037290
 _08014318: .4byte 0x020228E0
 _0801431C: .4byte 0x08014320
 _08014320: @ jump table
-	.4byte _0801435C @ case 0
+	.4byte .LTask_RunScriptAndFadeToActivity_Case0_14 @ case 0
 	.4byte _080143CA @ case 1
-	.4byte _080143C0 @ case 2
+	.4byte .LTask_RunScriptAndFadeToActivity_Case2_9_10_11_12_13 @ case 2
 	.4byte _080143CA @ case 3
 	.4byte _080143CA @ case 4
 	.4byte _080143CA @ case 5
 	.4byte _080143CA @ case 6
 	.4byte _080143CA @ case 7
 	.4byte _080143CA @ case 8
-	.4byte _080143C0 @ case 9
-	.4byte _080143C0 @ case 10
-	.4byte _080143C0 @ case 11
-	.4byte _080143C0 @ case 12
-	.4byte _080143C0 @ case 13
-	.4byte _0801435C @ case 14
-_0801435C:
+	.4byte .LTask_RunScriptAndFadeToActivity_Case2_9_10_11_12_13 @ case 9
+	.4byte .LTask_RunScriptAndFadeToActivity_Case2_9_10_11_12_13 @ case 10
+	.4byte .LTask_RunScriptAndFadeToActivity_Case2_9_10_11_12_13 @ case 11
+	.4byte .LTask_RunScriptAndFadeToActivity_Case2_9_10_11_12_13 @ case 12
+	.4byte .LTask_RunScriptAndFadeToActivity_Case2_9_10_11_12_13 @ case 13
+	.4byte .LTask_RunScriptAndFadeToActivity_Case0_14 @ case 14
+.LTask_RunScriptAndFadeToActivity_Case0_14:
 	ldr r1, _080143AC
 	ldr r0, _080143B0
 	str r0, [r1, #0x14]
@@ -4124,7 +4124,7 @@ _080143B0: .4byte 0x00002211
 _080143B4: .4byte 0x0203CBC4
 _080143B8: .4byte 0x0202412C
 _080143BC: .4byte 0x03002360
-_080143C0:
+.LTask_RunScriptAndFadeToActivity_Case2_9_10_11_12_13:
 	bl RecordMixTrainerNames
 	adds r0, r4, #0
 	bl DestroyTask
@@ -4133,7 +4133,7 @@ _080143CA:
 	movs r0, #1
 	strh r0, [r7]
 	b _080144BA
-_080143D4:
+.LTask_RunScriptAndFadeToActivity_Case1:
 	bl ScriptContext1_IsScriptSetUp
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -4144,7 +4144,7 @@ _080143D4:
 	movs r0, #2
 	strh r0, [r7]
 	b _080144BA
-_080143EC:
+.LTask_RunScriptAndFadeToActivity_Case2:
 	ldr r0, _08014410
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -4169,7 +4169,7 @@ _0801441C:
 	movs r0, #3
 	strh r0, [r7]
 	b _080144BA
-_08014426:
+.LTask_RunScriptAndFadeToActivity_Case3:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -4178,7 +4178,7 @@ _08014426:
 	bl DestroyTask
 	bl CreateTask_StartActivity
 	b _080144BA
-_0801443C:
+.LTask_RunScriptAndFadeToActivity_Case4:
 	movs r0, #0
 	adds r1, r2, #0
 	movs r2, #0xe
@@ -4189,7 +4189,7 @@ _0801443C:
 	movs r0, #5
 	strh r0, [r7]
 	b _080144BA
-_08014452:
+.LTask_RunScriptAndFadeToActivity_Case5:
 	bl GetBlockReceivedStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4216,17 +4216,17 @@ _08014488:
 	movs r0, #6
 	strh r0, [r7]
 	b _080144BA
-_0801448E:
+.LTask_RunScriptAndFadeToActivity_Case6:
 	bl EnableBothScriptContexts
 	adds r0, r4, #0
 	bl DestroyTask
 	b _080144BA
-_0801449A:
+.LTask_RunScriptAndFadeToActivity_Case7:
 	bl SetCloseLinkCallback
 	movs r0, #8
 	strh r0, [r7]
 	b _080144BA
-_080144A4:
+.LTask_RunScriptAndFadeToActivity_Case8:
 	ldr r0, _080144C8
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -4334,25 +4334,25 @@ _0801455C:
 _08014568: .4byte 0x020228E4
 _0801456C: .4byte 0x08014570
 _08014570: @ jump table
-	.4byte _080145B8 @ case 0
-	.4byte _080145F4 @ case 1
-	.4byte _080146C4 @ case 2
-	.4byte _080146F4 @ case 3
-	.4byte _08014704 @ case 4
-	.4byte _08014754 @ case 5
-	.4byte _0801472C @ case 6
-	.4byte _0801475A @ case 7
-	.4byte _080147FA @ case 8
-	.4byte _080148C4 @ case 9
-	.4byte _080148D4 @ case 10
-	.4byte _080148EA @ case 11
-	.4byte _08014902 @ case 12
-	.4byte _0801491E @ case 13
-	.4byte _08014956 @ case 14
-	.4byte _0801497C @ case 15
-	.4byte _080149B0 @ case 16
-	.4byte _080149EA @ case 17
-_080145B8:
+	.4byte .LTask_SendMysteryGift_Case0 @ case 0
+	.4byte .LTask_SendMysteryGift_Case1 @ case 1
+	.4byte .LTask_SendMysteryGift_Case2 @ case 2
+	.4byte .LTask_SendMysteryGift_Case3 @ case 3
+	.4byte .LTask_SendMysteryGift_Case4 @ case 4
+	.4byte .LTask_SendMysteryGift_Case5 @ case 5
+	.4byte .LTask_SendMysteryGift_Case6 @ case 6
+	.4byte .LTask_SendMysteryGift_Case7 @ case 7
+	.4byte .LTask_SendMysteryGift_Case8 @ case 8
+	.4byte .LTask_SendMysteryGift_Case9 @ case 9
+	.4byte .LTask_SendMysteryGift_Case10 @ case 10
+	.4byte .LTask_SendMysteryGift_Case11 @ case 11
+	.4byte .LTask_SendMysteryGift_Case12 @ case 12
+	.4byte .LTask_SendMysteryGift_Case13 @ case 13
+	.4byte .LTask_SendMysteryGift_Case14 @ case 14
+	.4byte .LTask_SendMysteryGift_Case15 @ case 15
+	.4byte .LTask_SendMysteryGift_Case16 @ case 16
+	.4byte .LTask_SendMysteryGift_Case17 @ case 17
+.LTask_SendMysteryGift_Case0:
 	ldr r1, _080145EC
 	ldrb r0, [r5, #0x18]
 	strb r0, [r1]
@@ -4376,7 +4376,7 @@ _080145B8:
 	.align 2, 0
 _080145EC: .4byte 0x020228E0
 _080145F0: .4byte 0x020228E1
-_080145F4:
+.LTask_SendMysteryGift_Case1:
 	movs r0, #0x70
 	bl AllocZeroed
 	str r0, [r5, #4]
@@ -4465,7 +4465,7 @@ _080146B4: .4byte 0x0000FFFF
 _080146B8: .4byte 0xFFFF00FF
 _080146BC: .4byte 0x03006050
 _080146C0: .4byte 0x082C2064
-_080146C4:
+.LTask_SendMysteryGift_Case2:
 	ldr r0, _080146E4
 	ldr r2, _080146E8
 	ldr r4, _080146EC
@@ -4485,7 +4485,7 @@ _080146E4: .4byte 0x02021C40
 _080146E8: .4byte 0x082C1E58
 _080146EC: .4byte 0x020228E0
 _080146F0: .4byte 0x02021C7C
-_080146F4:
+.LTask_SendMysteryGift_Case3:
 	ldr r0, _08014700
 	bl AddTextPrinterToWindow1
 	movs r0, #4
@@ -4493,7 +4493,7 @@ _080146F4:
 	b _080149FA
 	.align 2, 0
 _08014700: .4byte 0x02021C7C
-_08014704:
+.LTask_SendMysteryGift_Case4:
 	adds r0, r5, #0
 	movs r1, #5
 	movs r2, #6
@@ -4512,7 +4512,7 @@ _0801471C:
 	b _080149FA
 	.align 2, 0
 _08014728: .4byte 0x03002360
-_0801472C:
+.LTask_SendMysteryGift_Case6:
 	adds r0, r5, #0
 	adds r0, #0xd
 	ldr r1, _08014750
@@ -4532,11 +4532,11 @@ _0801474A:
 	b _080149FA
 	.align 2, 0
 _08014750: .4byte 0x082C0AE4
-_08014754:
+.LTask_SendMysteryGift_Case5:
 	movs r0, #7
 	strb r0, [r5, #0xc]
 	b _080149FA
-_0801475A:
+.LTask_SendMysteryGift_Case7:
 	adds r0, r5, #0
 	adds r0, #0xd
 	adds r1, r5, #0
@@ -4614,7 +4614,7 @@ _080147F0:
 	movs r0, #8
 	strb r0, [r5, #0xc]
 	b _080149FA
-_080147FA:
+.LTask_SendMysteryGift_Case8:
 	ldrb r1, [r5, #0x13]
 	lsls r1, r1, #5
 	ldr r0, [r5]
@@ -4707,7 +4707,7 @@ _080148B8:
 	bl RfuSetStatus
 	strb r4, [r5, #0xc]
 	b _080149FA
-_080148C4:
+.LTask_SendMysteryGift_Case9:
 	ldr r0, _080148D0
 	bl AddTextPrinterToWindow1
 	movs r0, #0xa
@@ -4715,7 +4715,7 @@ _080148C4:
 	b _080149FA
 	.align 2, 0
 _080148D0: .4byte 0x02021C7C
-_080148D4:
+.LTask_SendMysteryGift_Case10:
 	ldrb r0, [r5, #0xe]
 	adds r0, #1
 	strb r0, [r5, #0xe]
@@ -4728,7 +4728,7 @@ _080148E4:
 	movs r0, #0xb
 	strb r0, [r5, #0xc]
 	b _080149FA
-_080148EA:
+.LTask_SendMysteryGift_Case11:
 	adds r0, r5, #0
 	movs r1, #5
 	movs r2, #6
@@ -4741,7 +4741,7 @@ _080148FC:
 	movs r0, #0xc
 	strb r0, [r5, #0xc]
 	b _080149FA
-_08014902:
+.LTask_SendMysteryGift_Case12:
 	bl LmanAcceptSlotFlagIsNotZero
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -4755,7 +4755,7 @@ _08014918:
 	movs r0, #6
 	strb r0, [r5, #0xc]
 	b _080149FA
-_0801491E:
+.LTask_SendMysteryGift_Case13:
 	bl DestroyWirelessStatusIndicatorSprite
 	bl LinkRfu_Shutdown
 	ldrb r0, [r5, #0x12]
@@ -4775,7 +4775,7 @@ _0801491E:
 	ldr r0, [r5, #4]
 	bl Free
 	b _080149E2
-_08014956:
+.LTask_SendMysteryGift_Case14:
 	adds r0, r5, #0
 	adds r0, #0xd
 	ldr r1, _08014974
@@ -4791,7 +4791,7 @@ _08014956:
 	.align 2, 0
 _08014974: .4byte 0x082C064C
 _08014978: .4byte 0x02037290
-_0801497C:
+.LTask_SendMysteryGift_Case15:
 	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4816,7 +4816,7 @@ _0801499A:
 	b _080149E2
 	.align 2, 0
 _080149AC: .4byte 0x030031C4
-_080149B0:
+.LTask_SendMysteryGift_Case16:
 	ldrb r0, [r5, #0x12]
 	movs r1, #0
 	movs r2, #0
@@ -4839,7 +4839,7 @@ _080149E2:
 	adds r0, #1
 	strb r0, [r5, #0xc]
 	b _080149FA
-_080149EA:
+.LTask_SendMysteryGift_Case17:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -4912,20 +4912,20 @@ _08014A64:
 _08014A70: .4byte 0x020228E4
 _08014A74: .4byte 0x08014A78
 _08014A78: @ jump table
-	.4byte _08014AAC @ case 0
-	.4byte _08014AE0 @ case 1
-	.4byte _08014AF0 @ case 2
-	.4byte _08014BC0 @ case 3
-	.4byte _08014C88 @ case 4
-	.4byte _08014CAC @ case 5
-	.4byte _08014D0C @ case 6
-	.4byte _08014D68 @ case 7
-	.4byte _08014D0C @ case 8
-	.4byte _08014D42 @ case 9
-	.4byte _08014D0C @ case 10
-	.4byte _08014D8C @ case 11
-	.4byte _08014D98 @ case 12
-_08014AAC:
+	.4byte .LTask_CardOrNewsWithFriend_Case0 @ case 0
+	.4byte .LTask_CardOrNewsWithFriend_Case1 @ case 1
+	.4byte .LTask_CardOrNewsWithFriend_Case2 @ case 2
+	.4byte .LTask_CardOrNewsWithFriend_Case3 @ case 3
+	.4byte .LTask_CardOrNewsWithFriend_Case4 @ case 4
+	.4byte .LTask_CardOrNewsWithFriend_Case5 @ case 5
+	.4byte .LTask_CardOrNewsWithFriend_Case6_8_10 @ case 6
+	.4byte .LTask_CardOrNewsWithFriend_Case7 @ case 7
+	.4byte .LTask_CardOrNewsWithFriend_Case6_8_10 @ case 8
+	.4byte .LTask_CardOrNewsWithFriend_Case9 @ case 9
+	.4byte .LTask_CardOrNewsWithFriend_Case6_8_10 @ case 10
+	.4byte .LTask_CardOrNewsWithFriend_Case11 @ case 11
+	.4byte .LTask_CardOrNewsWithFriend_Case12 @ case 12
+.LTask_CardOrNewsWithFriend_Case0:
 	ldrb r0, [r7, #0x12]
 	adds r0, #6
 	lsls r0, r0, #0x18
@@ -4946,7 +4946,7 @@ _08014AAC:
 	movs r0, #1
 	strb r0, [r7, #8]
 	b _08014DA8
-_08014AE0:
+.LTask_CardOrNewsWithFriend_Case1:
 	ldr r0, _08014AEC
 	bl AddTextPrinterToWindow1
 	movs r0, #2
@@ -4954,7 +4954,7 @@ _08014AE0:
 	b _08014DA8
 	.align 2, 0
 _08014AEC: .4byte 0x082C19CC
-_08014AF0:
+.LTask_CardOrNewsWithFriend_Case2:
 	ldr r0, [r7, #4]
 	movs r1, #4
 	bl ClearIncomingPlayerList
@@ -5039,7 +5039,7 @@ _08014BB0: .4byte 0xFFFF00FF
 _08014BB4: .4byte 0x082C2084
 _08014BB8: .4byte 0x03006050
 _08014BBC: .4byte 0x082C210C
-_08014BC0:
+.LTask_CardOrNewsWithFriend_Case3:
 	bl GetNewLeaderCandidate
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -5132,7 +5132,7 @@ _08014C7E:
 	b _08014DA8
 	.align 2, 0
 _08014C84: .4byte 0x03002360
-_08014C88:
+.LTask_CardOrNewsWithFriend_Case4:
 	ldr r0, _08014CA4
 	bl AddTextPrinterToWindow1
 	ldr r0, _08014CA8
@@ -5148,7 +5148,7 @@ _08014C88:
 	.align 2, 0
 _08014CA4: .4byte 0x082C1C80
 _08014CA8: .4byte 0x02021C40
-_08014CAC:
+.LTask_CardOrNewsWithFriend_Case5:
 	ldr r0, _08014CE4
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -5196,7 +5196,7 @@ _08014CF6:
 	b _08014DA8
 	.align 2, 0
 _08014D08: .4byte 0x082C09F8
-_08014D0C:
+.LTask_CardOrNewsWithFriend_Case6_8_10:
 	ldrb r0, [r7, #0xe]
 	movs r1, #0
 	movs r2, #0
@@ -5217,7 +5217,7 @@ _08014D0C:
 	adds r0, #1
 	strb r0, [r7, #8]
 	b _08014DA8
-_08014D42:
+.LTask_CardOrNewsWithFriend_Case9:
 	adds r5, r7, #0
 	adds r5, #9
 	ldr r4, _08014D64
@@ -5234,7 +5234,7 @@ _08014D42:
 	b _08014D72
 	.align 2, 0
 _08014D64: .4byte 0x082C0B1C
-_08014D68:
+.LTask_CardOrNewsWithFriend_Case7:
 	bl DestroyWirelessStatusIndicatorSprite
 	ldr r0, _08014D84
 	bl AddTextPrinterToWindow1
@@ -5249,13 +5249,13 @@ _08014D72:
 	.align 2, 0
 _08014D84: .4byte 0x082C064C
 _08014D88: .4byte 0x02037290
-_08014D8C:
+.LTask_CardOrNewsWithFriend_Case11:
 	ldrb r0, [r7, #8]
 	adds r0, #1
 	strb r0, [r7, #8]
 	bl SetLinkStandbyCallback
 	b _08014DA8
-_08014D98:
+.LTask_CardOrNewsWithFriend_Case12:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5327,22 +5327,22 @@ _08014E10:
 _08014E1C: .4byte 0x020228E4
 _08014E20: .4byte 0x08014E24
 _08014E24: @ jump table
-	.4byte _08014E60 @ case 0
-	.4byte _08014E8E @ case 1
-	.4byte _08014EA0 @ case 2
-	.4byte _08014F28 @ case 3
-	.4byte _08014FE8 @ case 4
-	.4byte _0801500C @ case 5
-	.4byte _0801506C @ case 6
-	.4byte _080150B0 @ case 7
-	.4byte _0801506C @ case 8
-	.4byte _080150A2 @ case 9
-	.4byte _0801506C @ case 10
-	.4byte _080150BC @ case 11
-	.4byte _0801506C @ case 12
-	.4byte _080150F0 @ case 13
-	.4byte _080150FC @ case 14
-_08014E60:
+	.4byte .LTask_CardOrNewsOverWireless_Case0 @ case 0
+	.4byte .LTask_CardOrNewsOverWireless_Case1 @ case 1
+	.4byte .LTask_CardOrNewsOverWireless_Case2 @ case 2
+	.4byte .LTask_CardOrNewsOverWireless_Case3 @ case 3
+	.4byte .LTask_CardOrNewsOverWireless_Case4 @ case 4
+	.4byte .LTask_CardOrNewsOverWireless_Case5 @ case 5
+	.4byte .LTask_CardOrNewsOverWireless_Case6_8_10_12 @ case 6
+	.4byte .LTask_CardOrNewsOverWireless_Case7 @ case 7
+	.4byte .LTask_CardOrNewsOverWireless_Case6_8_10_12 @ case 8
+	.4byte .LTask_CardOrNewsOverWireless_Case9 @ case 9
+	.4byte .LTask_CardOrNewsOverWireless_Case6_8_10_12 @ case 10
+	.4byte .LTask_CardOrNewsOverWireless_Case11 @ case 11
+	.4byte .LTask_CardOrNewsOverWireless_Case6_8_10_12 @ case 12
+	.4byte .LTask_CardOrNewsOverWireless_Case13 @ case 13
+	.4byte .LTask_CardOrNewsOverWireless_Case14 @ case 14
+.LTask_CardOrNewsOverWireless_Case0:
 	movs r0, #0
 	movs r1, #0
 	movs r2, #0
@@ -5360,7 +5360,7 @@ _08014E60:
 	movs r0, #1
 	strb r0, [r5, #8]
 	b _0801510C
-_08014E8E:
+.LTask_CardOrNewsOverWireless_Case1:
 	ldr r0, _08014E9C
 	bl AddTextPrinterToWindow1
 	movs r0, #2
@@ -5368,7 +5368,7 @@ _08014E8E:
 	b _0801510C
 	.align 2, 0
 _08014E9C: .4byte 0x082C1C3C
-_08014EA0:
+.LTask_CardOrNewsOverWireless_Case2:
 	ldr r0, [r5, #4]
 	movs r1, #4
 	bl ClearIncomingPlayerList
@@ -5426,7 +5426,7 @@ _08014F18: .4byte 0x082C207C
 _08014F1C: .4byte 0x0000FFFF
 _08014F20: .4byte 0x03006050
 _08014F24: .4byte 0x082C210C
-_08014F28:
+.LTask_CardOrNewsOverWireless_Case3:
 	bl GetNewLeaderCandidate
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5519,7 +5519,7 @@ _08014FDC:
 	b _0801510C
 	.align 2, 0
 _08014FE4: .4byte 0x03002360
-_08014FE8:
+.LTask_CardOrNewsOverWireless_Case4:
 	ldr r0, _08015004
 	bl AddTextPrinterToWindow1
 	ldr r0, _08015008
@@ -5535,7 +5535,7 @@ _08014FE8:
 	.align 2, 0
 _08015004: .4byte 0x082C1CB8
 _08015008: .4byte 0x02021C40
-_0801500C:
+.LTask_CardOrNewsOverWireless_Case5:
 	ldr r0, _08015044
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -5583,7 +5583,7 @@ _08015056:
 	b _0801510C
 	.align 2, 0
 _08015068: .4byte 0x082C0AAC
-_0801506C:
+.LTask_CardOrNewsOverWireless_Case6_8_10_12:
 	ldrb r0, [r5, #0x13]
 	cmp r0, #0
 	beq _08015088
@@ -5606,21 +5606,21 @@ _08015088:
 	adds r0, #1
 	strb r0, [r5, #8]
 	b _0801510C
-_080150A2:
+.LTask_CardOrNewsOverWireless_Case9:
 	adds r0, r5, #0
 	adds r0, #9
 	ldr r1, _080150AC
 	b _080150CA
 	.align 2, 0
 _080150AC: .4byte 0x082C0AC8
-_080150B0:
+.LTask_CardOrNewsOverWireless_Case7:
 	adds r0, r5, #0
 	adds r0, #9
 	ldr r1, _080150B8
 	b _080150CA
 	.align 2, 0
 _080150B8: .4byte 0x082C066C
-_080150BC:
+.LTask_CardOrNewsOverWireless_Case11:
 	adds r0, r5, #0
 	adds r0, #9
 	ldr r2, _080150E8
@@ -5643,13 +5643,13 @@ _080150CA:
 	.align 2, 0
 _080150E8: .4byte 0x082C1D30
 _080150EC: .4byte 0x02037290
-_080150F0:
+.LTask_CardOrNewsOverWireless_Case13:
 	ldrb r0, [r5, #8]
 	adds r0, #1
 	strb r0, [r5, #8]
 	bl SetLinkStandbyCallback
 	b _0801510C
-_080150FC:
+.LTask_CardOrNewsOverWireless_Case14:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5808,64 +5808,64 @@ _08015214: .4byte 0x020228E4
 _08015218: .4byte 0x03005B68
 _0801521C: .4byte 0x08015220
 _08015220: @ jump table
-	.4byte _08015304 @ case 0
-	.4byte _0801535C @ case 1
-	.4byte _08015380 @ case 2
-	.4byte _080153D0 @ case 3
-	.4byte _080154AE @ case 4
-	.4byte _08015964 @ case 5
-	.4byte _0801575C @ case 6
-	.4byte _08015964 @ case 7
-	.4byte _08016378 @ case 8
-	.4byte _08015CD4 @ case 9
-	.4byte _08015DE0 @ case 10
-	.4byte _08015BB4 @ case 11
-	.4byte _08015BCE @ case 12
-	.4byte _08015E30 @ case 13
-	.4byte _08015E54 @ case 14
-	.4byte _08015E5C @ case 15
-	.4byte _08015E6C @ case 16
-	.4byte _08015E9A @ case 17
-	.4byte _08015EAE @ case 18
-	.4byte _08015A3A @ case 19
-	.4byte _08015AC0 @ case 20
-	.4byte _08015ADE @ case 21
-	.4byte _08015B52 @ case 22
-	.4byte _080155E2 @ case 23
-	.4byte _08015608 @ case 24
-	.4byte _08015680 @ case 25
-	.4byte _0801634C @ case 26
-	.4byte _08015854 @ case 27
-	.4byte _0801583C @ case 28
-	.4byte _080158D8 @ case 29
-	.4byte _08015732 @ case 30
-	.4byte _080158AE @ case 31
-	.4byte _080158A4 @ case 32
-	.4byte _08015C64 @ case 33
-	.4byte _08015C84 @ case 34
-	.4byte _08015CC4 @ case 35
-	.4byte _08015DE8 @ case 36
-	.4byte _08015E24 @ case 37
-	.4byte _080156FC @ case 38
-	.4byte _08015C10 @ case 39
-	.4byte _0801599C @ case 40
-	.4byte _080159CC @ case 41
-	.4byte _08015ED8 @ case 42
-	.4byte _08015F6C @ case 43
-	.4byte _080160B8 @ case 44
-	.4byte _08016120 @ case 45
-	.4byte _0801613C @ case 46
-	.4byte _08015F88 @ case 47
-	.4byte _08016144 @ case 48
-	.4byte _0801624C @ case 49
-	.4byte _08016280 @ case 50
-	.4byte _08016308 @ case 51
-	.4byte _0801603C @ case 52
-	.4byte _08015FF0 @ case 53
-	.4byte _08016004 @ case 54
-	.4byte _0801609C @ case 55
-	.4byte _080160EC @ case 56
-_08015304:
+	.4byte .LTask_RunUnionRoom_Case0 @ case 0
+	.4byte .LTask_RunUnionRoom_Case1 @ case 1
+	.4byte .LTask_RunUnionRoom_Case2 @ case 2
+	.4byte .LTask_RunUnionRoom_Case3 @ case 3
+	.4byte .LTask_RunUnionRoom_Case4 @ case 4
+	.4byte .LTask_RunUnionRoom_Case5_7 @ case 5
+	.4byte .LTask_RunUnionRoom_Case6 @ case 6
+	.4byte .LTask_RunUnionRoom_Case5_7 @ case 7
+	.4byte .LTask_RunUnionRoom_Case8 @ case 8
+	.4byte .LTask_RunUnionRoom_Case9 @ case 9
+	.4byte .LTask_RunUnionRoom_Case10 @ case 10
+	.4byte .LTask_RunUnionRoom_Case11 @ case 11
+	.4byte .LTask_RunUnionRoom_Case12 @ case 12
+	.4byte .LTask_RunUnionRoom_Case13 @ case 13
+	.4byte .LTask_RunUnionRoom_Case14 @ case 14
+	.4byte .LTask_RunUnionRoom_Case15 @ case 15
+	.4byte .LTask_RunUnionRoom_Case16 @ case 16
+	.4byte .LTask_RunUnionRoom_Case17 @ case 17
+	.4byte .LTask_RunUnionRoom_Case18 @ case 18
+	.4byte .LTask_RunUnionRoom_Case19 @ case 19
+	.4byte .LTask_RunUnionRoom_Case20 @ case 20
+	.4byte .LTask_RunUnionRoom_Case21 @ case 21
+	.4byte .LTask_RunUnionRoom_Case22 @ case 22
+	.4byte .LTask_RunUnionRoom_Case23 @ case 23
+	.4byte .LTask_RunUnionRoom_Case24 @ case 24
+	.4byte .LTask_RunUnionRoom_Case25 @ case 25
+	.4byte .LTask_RunUnionRoom_Case26 @ case 26
+	.4byte .LTask_RunUnionRoom_Case27 @ case 27
+	.4byte .LTask_RunUnionRoom_Case28 @ case 28
+	.4byte .LTask_RunUnionRoom_Case29 @ case 29
+	.4byte .LTask_RunUnionRoom_Case30 @ case 30
+	.4byte .LTask_RunUnionRoom_Case31 @ case 31
+	.4byte .LTask_RunUnionRoom_Case32 @ case 32
+	.4byte .LTask_RunUnionRoom_Case33 @ case 33
+	.4byte .LTask_RunUnionRoom_Case34 @ case 34
+	.4byte .LTask_RunUnionRoom_Case35 @ case 35
+	.4byte .LTask_RunUnionRoom_Case36 @ case 36
+	.4byte .LTask_RunUnionRoom_Case37 @ case 37
+	.4byte .LTask_RunUnionRoom_Case38 @ case 38
+	.4byte .LTask_RunUnionRoom_Case39 @ case 39
+	.4byte .LTask_RunUnionRoom_Case40 @ case 40
+	.4byte .LTask_RunUnionRoom_Case41 @ case 41
+	.4byte .LTask_RunUnionRoom_Case42 @ case 42
+	.4byte .LTask_RunUnionRoom_Case43 @ case 43
+	.4byte .LTask_RunUnionRoom_Case44 @ case 44
+	.4byte .LTask_RunUnionRoom_Case45 @ case 45
+	.4byte .LTask_RunUnionRoom_Case46 @ case 46
+	.4byte .LTask_RunUnionRoom_Case47 @ case 47
+	.4byte .LTask_RunUnionRoom_Case48 @ case 48
+	.4byte .LTask_RunUnionRoom_Case49 @ case 49
+	.4byte .LTask_RunUnionRoom_Case50 @ case 50
+	.4byte .LTask_RunUnionRoom_Case51 @ case 51
+	.4byte .LTask_RunUnionRoom_Case52 @ case 52
+	.4byte .LTask_RunUnionRoom_Case53 @ case 53
+	.4byte .LTask_RunUnionRoom_Case54 @ case 54
+	.4byte .LTask_RunUnionRoom_Case55 @ case 55
+	.4byte .LTask_RunUnionRoom_Case56 @ case 56
+.LTask_RunUnionRoom_Case0:
 	movs r0, #0x70
 	bl AllocZeroed
 	str r0, [r6, #4]
@@ -5900,7 +5900,7 @@ _08015304:
 	bl _0801638A
 	.align 2, 0
 _08015358: .4byte 0x020228E0
-_0801535C:
+.LTask_RunUnionRoom_Case1:
 	adds r0, r6, #0
 	adds r0, #0x21
 	movs r2, #0
@@ -5917,7 +5917,7 @@ _0801535C:
 _0801537A:
 	movs r0, #2
 	bl _0801638A
-_08015380:
+.LTask_RunUnionRoom_Case2:
 	movs r0, #0x40
 	movs r1, #0
 	movs r2, #0
@@ -5947,7 +5947,7 @@ _08015380:
 	.align 2, 0
 _080153C8: .4byte 0x020228F4
 _080153CC: .4byte 0x02037290
-_080153D0:
+.LTask_RunUnionRoom_Case3:
 	bl GetPartyMenuType
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -6048,7 +6048,7 @@ _080154A4: .4byte 0x020228F4
 _080154A8:
 	movs r0, #4
 	bl _0801638A
-_080154AE:
+.LTask_RunUnionRoom_Case4:
 	ldr r4, _080154DC
 	ldrh r0, [r4]
 	cmp r0, #0
@@ -6185,7 +6185,7 @@ _080155D8:
 	adds r0, r6, #0
 	bl sub_08019D3C
 	bl _0801638C
-_080155E2:
+.LTask_RunUnionRoom_Case23:
 	ldr r0, _08015604
 	bl FuncIsActiveTask
 	lsls r0, r0, #0x18
@@ -6201,7 +6201,7 @@ _080155F2:
 	bl _0801638A
 	.align 2, 0
 _08015604: .4byte 0x0809F30D
-_08015608:
+.LTask_RunUnionRoom_Case24:
 	bl UR_RunTextPrinters
 	movs r3, #2
 	ldrsh r0, [r7, r3]
@@ -6254,7 +6254,7 @@ _08015670:
 	bl _0801638C
 	.align 2, 0
 _0801567C: .4byte 0x02021C7C
-_08015680:
+.LTask_RunUnionRoom_Case25:
 	bl UR_RunTextPrinters
 	bl RfuGetStatus
 	lsls r0, r0, #0x18
@@ -6307,7 +6307,7 @@ _080156EC: .4byte 0x020228E0
 _080156F0: .4byte 0x030031C4
 _080156F4: .4byte 0x0202257C
 _080156F8: .4byte 0x08013BE9
-_080156FC:
+.LTask_RunUnionRoom_Case38:
 	ldr r0, _08015720
 	bl FuncIsActiveTask
 	lsls r0, r0, #0x18
@@ -6330,7 +6330,7 @@ _08015728: .4byte 0x082C0B80
 _0801572C:
 	movs r0, #5
 	bl _0801638A
-_08015732:
+.LTask_RunUnionRoom_Case30:
 	ldr r0, _08015758
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -6349,7 +6349,7 @@ _0801573E:
 	bl _0801638A
 	.align 2, 0
 _08015758: .4byte 0x030031C4
-_0801575C:
+.LTask_RunUnionRoom_Case6:
 	adds r0, r6, #0
 	adds r0, #0x16
 	adds r1, r6, #0
@@ -6446,7 +6446,7 @@ _08015820:
 	bl _0801638A
 	.align 2, 0
 _08015838: .4byte 0x020228E0
-_0801583C:
+.LTask_RunUnionRoom_Case28:
 	ldr r0, _0801584C
 	ldr r1, _08015850
 	bl StringCopy
@@ -6455,7 +6455,7 @@ _0801583C:
 	.align 2, 0
 _0801584C: .4byte 0x02021C7C
 _08015850: .4byte 0x082C12C4
-_08015854:
+.LTask_RunUnionRoom_Case27:
 	adds r0, r6, #0
 	bl PollPartnerYesNoResponse
 	movs r3, #2
@@ -6490,11 +6490,11 @@ _08015894:
 	bl _0801638A
 	.align 2, 0
 _080158A0: .4byte 0x082C10A4
-_080158A4:
+.LTask_RunUnionRoom_Case32:
 	bl SetCloseLinkCallback
 	movs r0, #0x24
 	bl _0801638A
-_080158AE:
+.LTask_RunUnionRoom_Case31:
 	adds r0, r6, #0
 	adds r0, #0x4c
 	movs r1, #0x44
@@ -6513,7 +6513,7 @@ _080158AE:
 	bl _0801638A
 	.align 2, 0
 _080158D4: .4byte 0x020228F4
-_080158D8:
+.LTask_RunUnionRoom_Case29:
 	ldr r0, _080158F0
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -6573,7 +6573,7 @@ _0801593A:
 _08015958: .4byte 0x02021C7C
 _0801595C: .4byte 0x020228E0
 _08015960: .4byte 0x020226A0
-_08015964:
+.LTask_RunUnionRoom_Case5_7:
 	movs r0, #2
 	ldrsh r1, [r7, r0]
 	lsls r1, r1, #5
@@ -6597,7 +6597,7 @@ _08015964:
 	bl _0801638C
 	.align 2, 0
 _08015998: .4byte 0x082C0D3C
-_0801599C:
+.LTask_RunUnionRoom_Case40:
 	adds r0, r6, #0
 	adds r0, #0x16
 	ldr r1, _080159C8
@@ -6619,7 +6619,7 @@ _080159B0:
 	bl _0801638C
 	.align 2, 0
 _080159C8: .4byte 0x02021C7C
-_080159CC:
+.LTask_RunUnionRoom_Case41:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -6664,7 +6664,7 @@ _08015A30: .4byte 0x082C0DE4
 _08015A34:
 	movs r0, #7
 	bl _0801638A
-_08015A3A:
+.LTask_RunUnionRoom_Case19:
 	adds r0, r6, #0
 	adds r0, #0x16
 	movs r1, #0
@@ -6725,7 +6725,7 @@ _08015AA0:
 	bl _0801638C
 	.align 2, 0
 _08015ABC: .4byte 0x082C1364
-_08015AC0:
+.LTask_RunUnionRoom_Case20:
 	ldrh r0, [r7, #4]
 	adds r0, #1
 	strh r0, [r7, #4]
@@ -6740,7 +6740,7 @@ _08015AD2:
 	strb r0, [r6, #0x14]
 	strh r1, [r7, #4]
 	bl _0801638C
-_08015ADE:
+.LTask_RunUnionRoom_Case21:
 	bl RfuGetStatus
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -6795,7 +6795,7 @@ _08015B48:
 	adds r0, #1
 	strh r0, [r7, #6]
 	bl _0801638C
-_08015B52:
+.LTask_RunUnionRoom_Case22:
 	bl RfuHasErrored
 	cmp r0, #0
 	beq _08015B9A
@@ -6838,7 +6838,7 @@ _08015BA6:
 	.align 2, 0
 _08015BAC: .4byte 0x082C13C4
 _08015BB0: .4byte 0x030031C4
-_08015BB4:
+.LTask_RunUnionRoom_Case11:
 	movs r0, #0x49
 	bl PlaySE
 	bl StopUnionRoomLinkManager
@@ -6849,7 +6849,7 @@ _08015BB4:
 	adds r1, #0x82
 	strh r0, [r1]
 	bl _0801638C
-_08015BCE:
+.LTask_RunUnionRoom_Case12:
 	bl RfuHasErrored
 	cmp r0, #0
 	beq _08015BE2
@@ -6876,7 +6876,7 @@ _08015BEE:
 _08015C04: .4byte 0x030031C4
 _08015C08: .4byte 0x0202257C
 _08015C0C: .4byte 0x08013BE9
-_08015C10:
+.LTask_RunUnionRoom_Case39:
 	adds r0, r6, #0
 	bl ReceiveUnionRoomActivityPacket
 	ldr r0, _08015C50
@@ -6911,7 +6911,7 @@ _08015C54: .4byte 0x02021C40
 _08015C58: .4byte 0x020226C4
 _08015C5C: .4byte 0x02021C7C
 _08015C60: .4byte 0x082C0DB8
-_08015C64:
+.LTask_RunUnionRoom_Case33:
 	adds r0, r6, #0
 	bl ReceiveUnionRoomActivityPacket
 	adds r0, r6, #0
@@ -6927,7 +6927,7 @@ _08015C7C:
 	b _0801638A
 	.align 2, 0
 _08015C80: .4byte 0x02021C7C
-_08015C84:
+.LTask_RunUnionRoom_Case34:
 	adds r0, r6, #0
 	bl ReceiveUnionRoomActivityPacket
 	adds r0, r6, #0
@@ -6955,14 +6955,14 @@ _08015CA4:
 _08015CB8: .4byte 0x03002360
 _08015CBC: .4byte 0x02021C7C
 _08015CC0: .4byte 0x082C0F04
-_08015CC4:
+.LTask_RunUnionRoom_Case35:
 	ldr r1, _08015CD0
 	movs r0, #9
 	bl ScheduleFieldMessageWithFollowupState
 	b _0801638C
 	.align 2, 0
 _08015CD0: .4byte 0x02021C7C
-_08015CD4:
+.LTask_RunUnionRoom_Case9:
 	adds r0, r6, #0
 	adds r0, #0x16
 	movs r1, #0
@@ -7084,11 +7084,11 @@ _08015DBA:
 	.align 2, 0
 _08015DD8: .4byte 0x02021C7C
 _08015DDC: .4byte 0x020228E0
-_08015DE0:
+.LTask_RunUnionRoom_Case10:
 	bl SetCloseLinkCallback
 	movs r0, #0x24
 	b _0801638A
-_08015DE8:
+.LTask_RunUnionRoom_Case36:
 	ldr r0, _08015E18
 	ldrb r4, [r0]
 	cmp r4, #0
@@ -7116,13 +7116,13 @@ _08015DF2:
 _08015E18: .4byte 0x030031C4
 _08015E1C: .4byte 0x020228E0
 _08015E20: .4byte 0x02021C7C
-_08015E24:
+.LTask_RunUnionRoom_Case37:
 	movs r0, #2
 	strb r0, [r6, #0x14]
 	movs r0, #0
 	bl HandleCancelActivity
 	b _0801638C
-_08015E30:
+.LTask_RunUnionRoom_Case13:
 	ldr r4, _08015E4C
 	ldr r0, _08015E50
 	ldrb r0, [r0]
@@ -7137,11 +7137,11 @@ _08015E30:
 	.align 2, 0
 _08015E4C: .4byte 0x02021C7C
 _08015E50: .4byte 0x020228E0
-_08015E54:
+.LTask_RunUnionRoom_Case14:
 	bl SetLinkStandbyCallback
 	movs r0, #0xf
 	b _0801638A
-_08015E5C:
+.LTask_RunUnionRoom_Case15:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -7150,7 +7150,7 @@ _08015E5C:
 _08015E68:
 	movs r0, #0x10
 	b _0801638A
-_08015E6C:
+.LTask_RunUnionRoom_Case16:
 	ldr r0, [r6, #8]
 	bl Free
 	ldr r0, [r6]
@@ -7168,7 +7168,7 @@ _08015E6C:
 	bl sub_080199A0
 	movs r0, #0x11
 	b _0801638A
-_08015E9A:
+.LTask_RunUnionRoom_Case17:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -7178,7 +7178,7 @@ _08015E9A:
 	bl BeginNormalPaletteFade
 	movs r0, #0x12
 	b _0801638A
-_08015EAE:
+.LTask_RunUnionRoom_Case18:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -7195,7 +7195,7 @@ _08015EBA:
 	b _0801638C
 	.align 2, 0
 _08015ED4: .4byte 0x020228E4
-_08015ED8:
+.LTask_RunUnionRoom_Case42:
 	bl GetHostRfuGameData
 	ldrh r1, [r0, #8]
 	ldr r4, _08015EEC
@@ -7258,7 +7258,7 @@ _08015F5C: .4byte 0x082EA31C
 _08015F60: .4byte 0x02021C54
 _08015F64: .4byte 0x02021C7C
 _08015F68: .4byte 0x082C1844
-_08015F6C:
+.LTask_RunUnionRoom_Case43:
 	adds r0, r6, #0
 	adds r0, #0x16
 	ldr r1, _08015F84
@@ -7272,7 +7272,7 @@ _08015F7E:
 	b _0801638A
 	.align 2, 0
 _08015F84: .4byte 0x082C169C
-_08015F88:
+.LTask_RunUnionRoom_Case47:
 	adds r0, r6, #0
 	adds r0, #0x16
 	adds r1, r6, #0
@@ -7324,7 +7324,7 @@ _08015FE0:
 	b _0801638C
 	.align 2, 0
 _08015FEC: .4byte 0x082C16E0
-_08015FF0:
+.LTask_RunUnionRoom_Case53:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -7334,7 +7334,7 @@ _08015FF0:
 	bl BeginNormalPaletteFade
 	movs r0, #0x36
 	b _0801638A
-_08016004:
+.LTask_RunUnionRoom_Case54:
 	ldr r0, _08016028
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -7359,7 +7359,7 @@ _0801602C: .4byte 0x020228F4
 _08016030: .4byte 0x03005B0C
 _08016034: .4byte 0x080AEA25
 _08016038: .4byte 0x08085A31
-_0801603C:
+.LTask_RunUnionRoom_Case52:
 	adds r0, r6, #0
 	adds r0, #0x16
 	adds r1, r6, #0
@@ -7404,7 +7404,7 @@ _08016090:
 	b _0801638A
 	.align 2, 0
 _08016098: .4byte 0x020228F4
-_0801609C:
+.LTask_RunUnionRoom_Case55:
 	ldr r2, _080160B0
 	ldrh r0, [r2, #2]
 	ldrh r1, [r2, #0xa]
@@ -7416,7 +7416,7 @@ _0801609C:
 	.align 2, 0
 _080160B0: .4byte 0x020228F4
 _080160B4: .4byte 0x082C181C
-_080160B8:
+.LTask_RunUnionRoom_Case44:
 	adds r0, r6, #0
 	adds r0, #0x16
 	movs r1, #0
@@ -7444,7 +7444,7 @@ _080160E2:
 	bl HandleCancelActivity
 	movs r0, #4
 	b _0801638A
-_080160EC:
+.LTask_RunUnionRoom_Case56:
 	adds r0, r6, #0
 	adds r0, #0x16
 	ldr r1, _08016118
@@ -7467,7 +7467,7 @@ _080160FE:
 	.align 2, 0
 _08016118: .4byte 0x082C1880
 _0801611C: .4byte 0x020228F4
-_08016120:
+.LTask_RunUnionRoom_Case45:
 	adds r0, r6, #0
 	adds r0, #0x16
 	ldr r1, _08016138
@@ -7481,11 +7481,11 @@ _08016132:
 	b _0801638A
 	.align 2, 0
 _08016138: .4byte 0x082C1688
-_0801613C:
+.LTask_RunUnionRoom_Case46:
 	bl UR_ClearBg0
 	movs r0, #0x30
 	b _0801638A
-_08016144:
+.LTask_RunUnionRoom_Case48:
 	adds r0, r6, #0
 	adds r0, #0x16
 	adds r1, r6, #0
@@ -7606,7 +7606,7 @@ _0801623C: .4byte 0x02021C40
 _08016240: .4byte 0x02021C54
 _08016244: .4byte 0x082EBC88
 _08016248: .4byte 0x082C1938
-_0801624C:
+.LTask_RunUnionRoom_Case49:
 	adds r0, r6, #0
 	adds r0, #0x16
 	movs r1, #0
@@ -7634,7 +7634,7 @@ _08016276:
 	bl HandleCancelActivity
 	movs r0, #4
 	b _0801638A
-_08016280:
+.LTask_RunUnionRoom_Case50:
 	adds r0, r6, #0
 	adds r0, #0x16
 	ldr r1, _080162E8
@@ -7694,7 +7694,7 @@ _080162F8: .4byte 0x020228F0
 _080162FC: .4byte 0x03005B0C
 _08016300: .4byte 0x080AEA25
 _08016304: .4byte 0x08085A31
-_08016308:
+.LTask_RunUnionRoom_Case51:
 	ldr r1, _08016340
 	movs r0, #0x44
 	strb r0, [r1]
@@ -7724,7 +7724,7 @@ _08016308:
 _08016340: .4byte 0x020228E0
 _08016344: .4byte 0x02021C40
 _08016348: .4byte 0x082C0CD8
-_0801634C:
+.LTask_RunUnionRoom_Case26:
 	adds r0, r6, #0
 	adds r0, #0x16
 	ldr r1, _08016374
@@ -7744,7 +7744,7 @@ _0801634C:
 	b _0801638A
 	.align 2, 0
 _08016374: .4byte 0x02021C7C
-_08016378:
+.LTask_RunUnionRoom_Case8:
 	adds r0, r6, #0
 	adds r0, #0x16
 	ldr r1, _08016394
@@ -7918,16 +7918,16 @@ _080164A2:
 _080164AC: .4byte 0x020228E4
 _080164B0: .4byte 0x080164B4
 _080164B4: @ jump table
-	.4byte _080164C8 @ case 0
-	.4byte _080164CE @ case 1
-	.4byte _080164F0 @ case 2
-	.4byte _08016540 @ case 3
-	.4byte _080165A4 @ case 4
-_080164C8:
+	.4byte .LTask_InitUnionRoom_Case0 @ case 0
+	.4byte .LTask_InitUnionRoom_Case1 @ case 1
+	.4byte .LTask_InitUnionRoom_Case2 @ case 2
+	.4byte .LTask_InitUnionRoom_Case3 @ case 3
+	.4byte .LTask_InitUnionRoom_Case4 @ case 4
+.LTask_InitUnionRoom_Case0:
 	movs r0, #1
 	strb r0, [r4, #0x14]
 	b _080165D8
-_080164CE:
+.LTask_InitUnionRoom_Case1:
 	movs r0, #0xc
 	movs r1, #0
 	movs r2, #0
@@ -7940,7 +7940,7 @@ _080164CE:
 	movs r0, #2
 	strb r0, [r4, #0x14]
 	b _080165D8
-_080164F0:
+.LTask_InitUnionRoom_Case2:
 	movs r0, #0x70
 	bl AllocZeroed
 	str r0, [r4, #4]
@@ -7972,7 +7972,7 @@ _080164F0:
 	movs r0, #3
 	strb r0, [r4, #0x14]
 	b _080165D8
-_08016540:
+.LTask_InitUnionRoom_Case3:
 	bl HandlePlayerListUpdate
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -8020,7 +8020,7 @@ _08016590:
 	b _080165D8
 	.align 2, 0
 _080165A0: .4byte 0x020228D8
-_080165A4:
+.LTask_InitUnionRoom_Case4:
 	ldr r0, [r4, #8]
 	bl Free
 	ldr r0, [r4]
@@ -9262,14 +9262,14 @@ _08016EE6:
 _08016EF0: .4byte 0x030030B4
 _08016EF4: .4byte 0x08016EF8
 _08016EF8: @ jump table
-	.4byte _08016F14 @ case 0
-	.4byte _08016F40 @ case 1
-	.4byte _08016F6C @ case 2
-	.4byte _08016F98 @ case 3
-	.4byte _08016FC4 @ case 4
-	.4byte _08016FF0 @ case 5
-	.4byte _08017008 @ case 6
-_08016F14:
+	.4byte .LPrintUnionRoomText_Case0 @ case 0
+	.4byte .LPrintUnionRoomText_Case1 @ case 1
+	.4byte .LPrintUnionRoomText_Case2 @ case 2
+	.4byte .LPrintUnionRoomText_Case3 @ case 3
+	.4byte .LPrintUnionRoomText_Case4 @ case 4
+	.4byte .LPrintUnionRoomText_Case5 @ case 5
+	.4byte .LPrintUnionRoomText_Case6 @ case 6
+.LPrintUnionRoomText_Case0:
 	mov r0, sp
 	movs r1, #0
 	strb r1, [r0, #0xa]
@@ -9292,7 +9292,7 @@ _08016F14:
 	ands r0, r3
 	movs r1, #0x30
 	b _0801702E
-_08016F40:
+.LPrintUnionRoomText_Case1:
 	mov r0, sp
 	movs r1, #0
 	strb r1, [r0, #0xa]
@@ -9315,7 +9315,7 @@ _08016F40:
 	ands r0, r3
 	movs r1, #0x50
 	b _0801702E
-_08016F6C:
+.LPrintUnionRoomText_Case2:
 	mov r0, sp
 	movs r1, #0
 	strb r1, [r0, #0xa]
@@ -9338,7 +9338,7 @@ _08016F6C:
 	ands r0, r3
 	movs r1, #0x70
 	b _0801702E
-_08016F98:
+.LPrintUnionRoomText_Case3:
 	mov r0, sp
 	movs r1, #0
 	strb r1, [r0, #0xa]
@@ -9361,7 +9361,7 @@ _08016F98:
 	ands r0, r3
 	movs r1, #0x30
 	b _0801702E
-_08016FC4:
+.LPrintUnionRoomText_Case4:
 	mov r0, sp
 	movs r1, #0
 	strb r1, [r0, #0xa]
@@ -9384,7 +9384,7 @@ _08016FC4:
 	ands r0, r3
 	movs r1, #0x30
 	b _0801702E
-_08016FF0:
+.LPrintUnionRoomText_Case5:
 	mov r0, sp
 	movs r1, #0
 	strb r1, [r0, #0xa]
@@ -9397,7 +9397,7 @@ _08016FF0:
 	ands r0, r1
 	movs r1, #0x70
 	b _0801701E
-_08017008:
+.LPrintUnionRoomText_Case6:
 	mov r0, sp
 	movs r1, #0
 	strb r1, [r0, #0xa]
@@ -10691,21 +10691,21 @@ _0801797A:
 	.align 2, 0
 _08017984: .4byte 0x08017988
 _08017988: @ jump table
-	.4byte _08017A78 @ case 0
-	.4byte _080179AC @ case 1
+	.4byte .LGetChatLeaderActionRequestMessage_Case0 @ case 0
+	.4byte .LGetChatLeaderActionRequestMessage_Case1 @ case 1
 	.4byte _08017A82 @ case 2
 	.4byte _08017A82 @ case 3
-	.4byte _080179E8 @ case 4
-	.4byte _080179B4 @ case 5
+	.4byte .LGetChatLeaderActionRequestMessage_Case4 @ case 4
+	.4byte .LGetChatLeaderActionRequestMessage_Case5 @ case 5
 	.4byte _08017A82 @ case 6
 	.4byte _08017A82 @ case 7
-	.4byte _08017A68 @ case 8
-_080179AC:
+	.4byte .LGetChatLeaderActionRequestMessage_Case8 @ case 8
+.LGetChatLeaderActionRequestMessage_Case1:
 	ldr r1, _080179B0
 	b _08017A6A
 	.align 2, 0
 _080179B0: .4byte 0x082C0E1C
-_080179B4:
+.LGetChatLeaderActionRequestMessage_Case5:
 	ldr r1, _080179B8
 	b _08017A6A
 	.align 2, 0
@@ -10731,7 +10731,7 @@ _080179BC:
 	b _08017A20
 	.align 2, 0
 _080179E4: .4byte 0x082EA31C
-_080179E8:
+.LGetChatLeaderActionRequestMessage_Case4:
 	adds r0, r5, #0
 	adds r0, #0x58
 	ldr r4, _08017A34
@@ -10791,7 +10791,7 @@ _08017A48:
 	b _08017A70
 	.align 2, 0
 _08017A64: .4byte 0x082C0E68
-_08017A68:
+.LGetChatLeaderActionRequestMessage_Case8:
 	ldr r1, _08017A74
 _08017A6A:
 	adds r0, r7, #0
@@ -10801,7 +10801,7 @@ _08017A70:
 	b _08017A82
 	.align 2, 0
 _08017A74: .4byte 0x082C0DEC
-_08017A78:
+.LGetChatLeaderActionRequestMessage_Case0:
 	ldr r1, _08017A90
 	adds r0, r7, #0
 	bl StringExpandPlaceholders

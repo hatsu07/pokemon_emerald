@@ -1144,12 +1144,12 @@ _08112700: .4byte 0x03005B60
 _08112704: .4byte 0x020380D7
 _08112708: .4byte 0x0811270C
 _0811270C: @ jump table
-	.4byte _08112720 @ case 0
-	.4byte _08112820 @ case 1
-	.4byte _08112864 @ case 2
-	.4byte _081128CC @ case 3
-	.4byte _081128F8 @ case 4
-_08112720:
+	.4byte .LAnimTask_SpiteTargetShadow_Step1_Case0 @ case 0
+	.4byte .LAnimTask_SpiteTargetShadow_Step1_Case1 @ case 1
+	.4byte .LAnimTask_SpiteTargetShadow_Step1_Case2 @ case 2
+	.4byte .LAnimTask_SpiteTargetShadow_Step1_Case3 @ case 3
+	.4byte .LAnimTask_SpiteTargetShadow_Step1_Case4 @ case 4
+.LAnimTask_SpiteTargetShadow_Step1_Case0:
 	ldr r7, _08112758
 	adds r0, r7, #0
 	bl AllocSpritePalette
@@ -1273,7 +1273,7 @@ _08112818:
 	movs r0, #0
 	bl ClearGpuRegBits
 	b _08112916
-_08112820:
+.LAnimTask_SpiteTargetShadow_Step1_Case1:
 	movs r1, #0x24
 	ldrsh r0, [r5, r1]
 	adds r0, #0x10
@@ -1302,7 +1302,7 @@ _08112854: .4byte 0x020373B4
 _08112858: .4byte 0x020377B4
 _0811285C: .4byte 0x04000008
 _08112860: .4byte 0x00003C0D
-_08112864:
+.LAnimTask_SpiteTargetShadow_Step1_Case2:
 	ldr r2, _081128A0
 	movs r0, #0x22
 	ldrsh r1, [r5, r0]
@@ -1357,7 +1357,7 @@ _081128BC:
 	lsrs r0, r0, #0x18
 	strh r0, [r5, #0x1c]
 	b _08112916
-_081128CC:
+.LAnimTask_SpiteTargetShadow_Step1_Case3:
 	cmp r6, #1
 	bne _081128E0
 	ldr r1, _081128DC
@@ -1378,7 +1378,7 @@ _081128E8:
 	b _08112916
 	.align 2, 0
 _081128F4: .4byte 0x00003F44
-_081128F8:
+.LAnimTask_SpiteTargetShadow_Step1_Case4:
 	cmp r6, #1
 	bne _08112908
 	movs r1, #0x80
@@ -2960,13 +2960,13 @@ _0811357A:
 _08113584: .4byte 0x03005B60
 _08113588: .4byte 0x0811358C
 _0811358C: @ jump table
-	.4byte _081135A4 @ case 0
-	.4byte _08113614 @ case 1
-	.4byte _08113656 @ case 2
-	.4byte _0811366A @ case 3
-	.4byte _081136C0 @ case 4
-	.4byte _081136D0 @ case 5
-_081135A4:
+	.4byte .LAnimTask_GrudgeFlames_Step_Case0 @ case 0
+	.4byte .LAnimTask_GrudgeFlames_Step_Case1 @ case 1
+	.4byte .LAnimTask_GrudgeFlames_Step_Case2 @ case 2
+	.4byte .LAnimTask_GrudgeFlames_Step_Case3 @ case 3
+	.4byte .LAnimTask_GrudgeFlames_Step_Case4 @ case 4
+	.4byte .LAnimTask_GrudgeFlames_Step_Case5 @ case 5
+.LAnimTask_GrudgeFlames_Step_Case0:
 	movs r6, #0
 _081135A6:
 	movs r2, #0x1a
@@ -3021,7 +3021,7 @@ _081135FA:
 _08113608: .4byte gGrudgeFlameSpriteTemplate
 _0811360C: .4byte 0x020205AC
 _08113610: .4byte 0x020380D6
-_08113614:
+.LAnimTask_GrudgeFlames_Step_Case1:
 	ldrh r0, [r4, #0xa]
 	adds r0, #1
 	strh r0, [r4, #0xa]
@@ -3057,7 +3057,7 @@ _08113640:
 	movs r0, #0
 	strh r0, [r4, #0xa]
 	b _081136AA
-_08113656:
+.LAnimTask_GrudgeFlames_Step_Case2:
 	ldrh r0, [r4, #0xa]
 	adds r0, #1
 	strh r0, [r4, #0xa]
@@ -3068,7 +3068,7 @@ _08113656:
 	movs r0, #0
 	strh r0, [r4, #0xa]
 	b _081136C8
-_0811366A:
+.LAnimTask_GrudgeFlames_Step_Case3:
 	ldrh r0, [r4, #0xa]
 	adds r0, #1
 	strh r0, [r4, #0xa]
@@ -3115,7 +3115,7 @@ _081136B0:
 	movs r0, #0x52
 	bl SetGpuReg
 	b _081136E6
-_081136C0:
+.LAnimTask_GrudgeFlames_Step_Case4:
 	movs r2, #0x16
 	ldrsh r0, [r4, r2]
 	cmp r0, #0
@@ -3125,7 +3125,7 @@ _081136C8:
 	adds r0, #1
 	strh r0, [r4, #8]
 	b _081136E6
-_081136D0:
+.LAnimTask_GrudgeFlames_Step_Case5:
 	movs r0, #0x50
 	movs r1, #0
 	bl SetGpuReg

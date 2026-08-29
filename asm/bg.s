@@ -282,56 +282,56 @@ GetBgControlAttribute: @ 0x080014C4
 _080014FC: .4byte 0x030008E0
 _08001500: .4byte 0x08001504
 _08001504: @ jump table
-	.4byte _08001524 @ case 0
-	.4byte _0800152E @ case 1
-	.4byte _08001538 @ case 2
-	.4byte _08001542 @ case 3
-	.4byte _0800154C @ case 4
-	.4byte _08001554 @ case 5
-	.4byte _0800155E @ case 6
-	.4byte _08001568 @ case 7
-_08001524:
+	.4byte .LGetBgControlAttribute_Case0 @ case 0
+	.4byte .LGetBgControlAttribute_Case1 @ case 1
+	.4byte .LGetBgControlAttribute_Case2 @ case 2
+	.4byte .LGetBgControlAttribute_Case3 @ case 3
+	.4byte .LGetBgControlAttribute_Case4 @ case 4
+	.4byte .LGetBgControlAttribute_Case5 @ case 5
+	.4byte .LGetBgControlAttribute_Case6 @ case 6
+	.4byte .LGetBgControlAttribute_Case7 @ case 7
+.LGetBgControlAttribute_Case0:
 	adds r0, r2, r3
 	ldrb r0, [r0]
 	lsls r0, r0, #0x1f
 	lsrs r0, r0, #0x1f
 	b _08001572
-_0800152E:
+.LGetBgControlAttribute_Case1:
 	adds r0, r2, r3
 	ldrb r0, [r0, #1]
 	lsls r0, r0, #0x1e
 	lsrs r0, r0, #0x1e
 	b _08001572
-_08001538:
+.LGetBgControlAttribute_Case2:
 	adds r0, r2, r3
 	ldrb r0, [r0, #1]
 	lsls r0, r0, #0x19
 	lsrs r0, r0, #0x1b
 	b _08001572
-_08001542:
+.LGetBgControlAttribute_Case3:
 	adds r0, r2, r3
 	ldrb r0, [r0]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1e
 	b _08001572
-_0800154C:
+.LGetBgControlAttribute_Case4:
 	adds r0, r2, r3
 	ldrb r0, [r0, #1]
 	lsrs r0, r0, #7
 	b _08001572
-_08001554:
+.LGetBgControlAttribute_Case5:
 	adds r0, r2, r3
 	ldrb r0, [r0]
 	lsls r0, r0, #0x1a
 	lsrs r0, r0, #0x1e
 	b _08001572
-_0800155E:
+.LGetBgControlAttribute_Case6:
 	adds r0, r2, r3
 	ldrb r0, [r0]
 	lsls r0, r0, #0x19
 	lsrs r0, r0, #0x1f
 	b _08001572
-_08001568:
+.LGetBgControlAttribute_Case7:
 	adds r0, r2, r3
 	ldrb r0, [r0]
 	lsrs r0, r0, #7
@@ -1181,14 +1181,14 @@ SetBgAttribute: @ 0x08001B70
 	.align 2, 0
 _08001B90: .4byte 0x08001B94
 _08001B94: @ jump table
-	.4byte _08001BB0 @ case 0
-	.4byte _08001BC0 @ case 1
-	.4byte _08001BD2 @ case 2
-	.4byte _08001BE8 @ case 3
-	.4byte _08001BFC @ case 4
-	.4byte _08001C14 @ case 5
-	.4byte _08001BF2 @ case 6
-_08001BB0:
+	.4byte .LSetBgAttribute_Case0 @ case 0
+	.4byte .LSetBgAttribute_Case1 @ case 1
+	.4byte .LSetBgAttribute_Case2 @ case 2
+	.4byte .LSetBgAttribute_Case3 @ case 3
+	.4byte .LSetBgAttribute_Case4 @ case 4
+	.4byte .LSetBgAttribute_Case5 @ case 5
+	.4byte .LSetBgAttribute_Case6 @ case 6
+.LSetBgAttribute_Case0:
 	movs r0, #0xff
 	str r0, [sp]
 	str r0, [sp, #4]
@@ -1197,7 +1197,7 @@ _08001BB0:
 	adds r0, r4, #0
 	adds r1, r3, #0
 	b _08001C0A
-_08001BC0:
+.LSetBgAttribute_Case1:
 	movs r0, #0xff
 	str r0, [sp]
 	str r0, [sp, #4]
@@ -1207,7 +1207,7 @@ _08001BC0:
 	movs r1, #0xff
 	adds r2, r3, #0
 	b _08001C0C
-_08001BD2:
+.LSetBgAttribute_Case2:
 	movs r0, #0xff
 	str r0, [sp]
 	str r0, [sp, #4]
@@ -1218,19 +1218,19 @@ _08001BD2:
 	movs r2, #0xff
 	bl SetBgControlAttributes
 	b _08001C2A
-_08001BE8:
+.LSetBgAttribute_Case3:
 	str r3, [sp]
 	movs r0, #0xff
 	str r0, [sp, #4]
 	str r0, [sp, #8]
 	b _08001C04
-_08001BF2:
+.LSetBgAttribute_Case6:
 	movs r0, #0xff
 	str r0, [sp]
 	str r3, [sp, #4]
 	str r0, [sp, #8]
 	b _08001C04
-_08001BFC:
+.LSetBgAttribute_Case4:
 	movs r0, #0xff
 	str r0, [sp]
 	str r0, [sp, #4]
@@ -1245,7 +1245,7 @@ _08001C0C:
 	movs r3, #0xff
 	bl SetBgControlAttributes
 	b _08001C2A
-_08001C14:
+.LSetBgAttribute_Case5:
 	movs r0, #0xff
 	str r0, [sp]
 	str r0, [sp, #4]
@@ -1282,52 +1282,52 @@ GetBgAttribute: @ 0x08001C34
 	.align 2, 0
 _08001C50: .4byte 0x08001C54
 _08001C54: @ jump table
-	.4byte _08001C7C @ case 0
-	.4byte _08001C86 @ case 1
-	.4byte _08001C90 @ case 2
-	.4byte _08001C9A @ case 3
-	.4byte _08001CAE @ case 4
-	.4byte _08001CB8 @ case 5
-	.4byte _08001CA4 @ case 6
-	.4byte _08001CC2 @ case 7
-	.4byte _08001CF0 @ case 8
-	.4byte _08001CFC @ case 9
-_08001C7C:
+	.4byte .LGetBgAttribute_Case0 @ case 0
+	.4byte .LGetBgAttribute_Case1 @ case 1
+	.4byte .LGetBgAttribute_Case2 @ case 2
+	.4byte .LGetBgAttribute_Case3 @ case 3
+	.4byte .LGetBgAttribute_Case4 @ case 4
+	.4byte .LGetBgAttribute_Case5 @ case 5
+	.4byte .LGetBgAttribute_Case6 @ case 6
+	.4byte .LGetBgAttribute_Case7 @ case 7
+	.4byte .LGetBgAttribute_Case8 @ case 8
+	.4byte .LGetBgAttribute_Case9 @ case 9
+.LGetBgAttribute_Case0:
 	adds r0, r4, #0
 	movs r1, #2
 	bl GetBgControlAttribute
 	b _08001CF6
-_08001C86:
+.LGetBgAttribute_Case1:
 	adds r0, r4, #0
 	movs r1, #3
 	bl GetBgControlAttribute
 	b _08001CF6
-_08001C90:
+.LGetBgAttribute_Case2:
 	adds r0, r4, #0
 	movs r1, #4
 	bl GetBgControlAttribute
 	b _08001CF6
-_08001C9A:
+.LGetBgAttribute_Case3:
 	adds r0, r4, #0
 	movs r1, #5
 	bl GetBgControlAttribute
 	b _08001CF6
-_08001CA4:
+.LGetBgAttribute_Case6:
 	adds r0, r4, #0
 	movs r1, #6
 	bl GetBgControlAttribute
 	b _08001CF6
-_08001CAE:
+.LGetBgAttribute_Case4:
 	adds r0, r4, #0
 	movs r1, #7
 	bl GetBgControlAttribute
 	b _08001CF6
-_08001CB8:
+.LGetBgAttribute_Case5:
 	adds r0, r4, #0
 	movs r1, #8
 	bl GetBgControlAttribute
 	b _08001CF6
-_08001CC2:
+.LGetBgAttribute_Case7:
 	adds r0, r4, #0
 	bl GetBgType
 	cmp r0, #0
@@ -1350,14 +1350,14 @@ _08001CE2:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x10
 	b _08001D12
-_08001CF0:
+.LGetBgAttribute_Case8:
 	adds r0, r4, #0
 	bl GetBgType
 _08001CF6:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	b _08001D12
-_08001CFC:
+.LGetBgAttribute_Case9:
 	ldr r0, _08001D0C
 	lsls r1, r4, #4
 	adds r1, r1, r0
@@ -1832,22 +1832,22 @@ Unused_AdjustBgMosaic: @ 0x0800204C
 _08002080: .4byte 0x08002084
 _08002084: @ jump table
 	.4byte _080020A0 @ case 0
-	.4byte _080020A8 @ case 1
-	.4byte _080020AE @ case 2
-	.4byte _080020C0 @ case 3
-	.4byte _080020D6 @ case 4
-	.4byte _080020DC @ case 5
-	.4byte _080020EE @ case 6
+	.4byte .LUnused_AdjustBgMosaic_Case1 @ case 1
+	.4byte .LUnused_AdjustBgMosaic_Case2 @ case 2
+	.4byte .LUnused_AdjustBgMosaic_Case3 @ case 3
+	.4byte .LUnused_AdjustBgMosaic_Case4 @ case 4
+	.4byte .LUnused_AdjustBgMosaic_Case5 @ case 5
+	.4byte .LUnused_AdjustBgMosaic_Case6 @ case 6
 _080020A0:
 	movs r3, #0xf
 	ands r3, r4
 	lsrs r2, r4, #4
 	b _08002102
-_080020A8:
+.LUnused_AdjustBgMosaic_Case1:
 	movs r3, #0xf
 	ands r3, r4
 	b _08002102
-_080020AE:
+.LUnused_AdjustBgMosaic_Case2:
 	lsls r0, r3, #0x10
 	asrs r0, r0, #0x10
 	adds r0, r0, r4
@@ -1858,7 +1858,7 @@ _080020AE:
 _080020BC:
 	adds r0, r3, r4
 	b _080020D0
-_080020C0:
+.LUnused_AdjustBgMosaic_Case3:
 	lsls r0, r3, #0x10
 	asrs r0, r0, #0x10
 	subs r0, r0, r4
@@ -1872,11 +1872,11 @@ _080020D0:
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
 	b _08002102
-_080020D6:
+.LUnused_AdjustBgMosaic_Case4:
 	movs r2, #0xf
 	ands r2, r4
 	b _08002102
-_080020DC:
+.LUnused_AdjustBgMosaic_Case5:
 	lsls r0, r2, #0x10
 	asrs r0, r0, #0x10
 	adds r0, r0, r4
@@ -1887,7 +1887,7 @@ _080020DC:
 _080020EA:
 	adds r0, r2, r4
 	b _080020FE
-_080020EE:
+.LUnused_AdjustBgMosaic_Case6:
 	lsls r0, r2, #0x10
 	asrs r0, r0, #0x10
 	subs r0, r0, r4

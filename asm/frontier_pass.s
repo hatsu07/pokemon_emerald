@@ -495,18 +495,18 @@ _080C4D94:
 _080C4DA0: .4byte 0x0203998C
 _080C4DA4: .4byte 0x080C4DA8
 _080C4DA8: @ jump table
-	.4byte _080C4DD4 @ case 0
-	.4byte _080C4DEA @ case 1
-	.4byte _080C4DF0 @ case 2
-	.4byte _080C4E06 @ case 3
-	.4byte _080C4E0C @ case 4
-	.4byte _080C4E5C @ case 5
-	.4byte _080C4E6C @ case 6
-	.4byte _080C4ECC @ case 7
-	.4byte _080C4F20 @ case 8
-	.4byte _080C4F80 @ case 9
-	.4byte _080C4FCC @ case 10
-_080C4DD4:
+	.4byte .LInitFrontierPass_Case0 @ case 0
+	.4byte .LInitFrontierPass_Case1 @ case 1
+	.4byte .LInitFrontierPass_Case2 @ case 2
+	.4byte .LInitFrontierPass_Case3 @ case 3
+	.4byte .LInitFrontierPass_Case4 @ case 4
+	.4byte .LInitFrontierPass_Case5 @ case 5
+	.4byte .LInitFrontierPass_Case6 @ case 6
+	.4byte .LInitFrontierPass_Case7 @ case 7
+	.4byte .LInitFrontierPass_Case8 @ case 8
+	.4byte .LInitFrontierPass_Case9 @ case 9
+	.4byte .LInitFrontierPass_Case10 @ case 10
+.LInitFrontierPass_Case0:
 	movs r0, #0
 	bl SetVBlankCallback
 	bl ScanlineEffect_Stop
@@ -514,20 +514,20 @@ _080C4DD4:
 	movs r0, #2
 	bl DisableInterrupts
 	b _080C4FF0
-_080C4DEA:
+.LInitFrontierPass_Case1:
 	bl ResetGpuRegsAndBgs
 	b _080C4FF0
-_080C4DF0:
+.LInitFrontierPass_Case2:
 	bl ResetTasks
 	bl ResetSpriteData
 	bl FreeAllSpritePalettes
 	bl ResetPaletteFade
 	bl reset_temp_tile_data_buffers
 	b _080C4FF0
-_080C4E06:
+.LInitFrontierPass_Case3:
 	bl AllocateFrontierPassGfx
 	b _080C4FF0
-_080C4E0C:
+.LInitFrontierPass_Case4:
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
 	ldr r1, _080C4E4C
@@ -559,14 +559,14 @@ _080C4E4C: .4byte gFrontierPassBgTemplates
 _080C4E50: .4byte 0x02039990
 _080C4E54: .4byte 0x00001032
 _080C4E58: .4byte 0x00002032
-_080C4E5C:
+.LInitFrontierPass_Case5:
 	ldr r0, _080C4E68
 	bl InitWindows
 	bl DeactivateAllTextPrinters
 	b _080C4FF0
 	.align 2, 0
 _080C4E68: .4byte gFrontierPassWindowTemplates
-_080C4E6C:
+.LInitFrontierPass_Case6:
 	ldr r0, _080C4EB4
 	add r1, sp, #8
 	bl malloc_and_decompress
@@ -604,7 +604,7 @@ _080C4EBC: .4byte gFrontierPassMapAndCardZoomedOut_Tilemap
 _080C4EC0: .4byte gFrontierPassBattleRecord_Tilemap
 _080C4EC4: .4byte gFrontierPassData_085469A4
 _080C4EC8: .4byte gFrontierPassMapAndCard_Gfx
-_080C4ECC:
+.LInitFrontierPass_Case7:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -641,7 +641,7 @@ _080C4ED8:
 	movs r0, #2
 	bl CopyBgTilemapBufferToVram
 	b _080C4FF0
-_080C4F20:
+.LInitFrontierPass_Case8:
 	ldr r4, _080C4F78
 	movs r2, #0xd0
 	lsls r2, r2, #1
@@ -684,7 +684,7 @@ _080C4F70:
 	.align 2, 0
 _080C4F78: .4byte gFrontierPassData_085467E4
 _080C4F7C: .4byte 0x0203998C
-_080C4F80:
+.LInitFrontierPass_Case9:
 	movs r1, #0x82
 	lsls r1, r1, #5
 	movs r0, #0
@@ -714,7 +714,7 @@ _080C4F80:
 	b _080C4FF0
 	.align 2, 0
 _080C4FC8: .4byte 0x080C4CA9
-_080C4FCC:
+.LInitFrontierPass_Case10:
 	bl AnimateSprites
 	bl BuildOamBuffer
 	bl UpdatePaletteFade
@@ -765,13 +765,13 @@ HideFrontierPass: @ 0x080C5008
 _080C5024: .4byte 0x0203998C
 _080C5028: .4byte 0x080C502C
 _080C502C: @ jump table
-	.4byte _080C5044 @ case 0
-	.4byte _080C506C @ case 1
-	.4byte _080C5078 @ case 2
-	.4byte _080C50A2 @ case 3
-	.4byte _080C50A8 @ case 4
-	.4byte _080C50BA @ case 5
-_080C5044:
+	.4byte .LHideFrontierPass_Case0 @ case 0
+	.4byte .LHideFrontierPass_Case1 @ case 1
+	.4byte .LHideFrontierPass_Case2 @ case 2
+	.4byte .LHideFrontierPass_Case3 @ case 3
+	.4byte .LHideFrontierPass_Case4 @ case 4
+	.4byte .LHideFrontierPass_Case5 @ case 5
+.LHideFrontierPass_Case0:
 	ldr r0, [r2]
 	ldrb r0, [r0, #0xe]
 	movs r1, #0xe
@@ -792,13 +792,13 @@ _080C5066:
 	ldr r1, [r2]
 	movs r0, #2
 	b _080C50E8
-_080C506C:
+.LHideFrontierPass_Case1:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080C50E0
 	b _080C50EA
-_080C5078:
+.LHideFrontierPass_Case2:
 	movs r0, #0
 	movs r1, #0
 	bl SetGpuReg
@@ -813,16 +813,16 @@ _080C5078:
 	bl ScanlineEffect_Stop
 	bl SetVBlankHBlankCallbacksToNull
 	b _080C50E0
-_080C50A2:
+.LHideFrontierPass_Case3:
 	bl FreeCursorAndSymbolSprites
 	b _080C50E0
-_080C50A8:
+.LHideFrontierPass_Case4:
 	bl ResetGpuRegsAndBgs
 	bl ResetTasks
 	bl ResetSpriteData
 	bl FreeAllSpritePalettes
 	b _080C50E0
-_080C50BA:
+.LHideFrontierPass_Case5:
 	movs r0, #0
 	bl UnsetBgTilemapBuffer
 	movs r0, #1
@@ -2480,30 +2480,30 @@ _080C5DC8:
 _080C5DD4: .4byte 0x0203998C
 _080C5DD8: .4byte 0x080C5DDC
 _080C5DDC: @ jump table
-	.4byte _080C5DFC @ case 0
-	.4byte _080C5E0C @ case 1
-	.4byte _080C5E12 @ case 2
-	.4byte _080C5E24 @ case 3
-	.4byte _080C5EAC @ case 4
-	.4byte _080C5ED4 @ case 5
-	.4byte _080C5F14 @ case 6
-	.4byte _080C5F64 @ case 7
-_080C5DFC:
+	.4byte .LInitFrontierMap_Case0 @ case 0
+	.4byte .LInitFrontierMap_Case1 @ case 1
+	.4byte .LInitFrontierMap_Case2 @ case 2
+	.4byte .LInitFrontierMap_Case3 @ case 3
+	.4byte .LInitFrontierMap_Case4 @ case 4
+	.4byte .LInitFrontierMap_Case5 @ case 5
+	.4byte .LInitFrontierMap_Case6 @ case 6
+	.4byte .LInitFrontierMap_Case7 @ case 7
+.LInitFrontierMap_Case0:
 	movs r0, #0
 	bl SetVBlankCallback
 	bl ScanlineEffect_Stop
 	bl SetVBlankHBlankCallbacksToNull
 	b _080C5F80
-_080C5E0C:
+.LInitFrontierMap_Case1:
 	bl ResetGpuRegsAndBgs
 	b _080C5F80
-_080C5E12:
+.LInitFrontierMap_Case2:
 	bl ResetSpriteData
 	bl FreeAllSpritePalettes
 	bl ResetPaletteFade
 	bl reset_temp_tile_data_buffers
 	b _080C5F80
-_080C5E24:
+.LInitFrontierMap_Case3:
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
 	ldr r1, _080C5E9C
@@ -2558,7 +2558,7 @@ _080C5E9C: .4byte gFrontierPassMapBgTemplates
 _080C5EA0: .4byte 0x02039994
 _080C5EA4: .4byte 0x00001012
 _080C5EA8: .4byte 0x00002012
-_080C5EAC:
+.LInitFrontierMap_Case4:
 	ldr r0, _080C5ECC
 	bl InitWindows
 	bl DeactivateAllTextPrinters
@@ -2574,7 +2574,7 @@ _080C5EAC:
 	.align 2, 0
 _080C5ECC: .4byte gFrontierPassMapWindowTemplates
 _080C5ED0: .4byte gFrontierPassMapScreen_Gfx
-_080C5ED4:
+.LInitFrontierMap_Case5:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2601,7 +2601,7 @@ _080C5F04:
 	.align 2, 0
 _080C5F0C: .4byte gFrontierPassData_085467E4
 _080C5F10: .4byte gFrontierPassMapScreen_Tilemap
-_080C5F14:
+.LInitFrontierMap_Case6:
 	movs r1, #0x82
 	lsls r1, r1, #5
 	movs r0, #0
@@ -2632,7 +2632,7 @@ _080C5F14:
 	.align 2, 0
 _080C5F5C: .4byte 0x080C4CA9
 _080C5F60: .4byte 0x00007FFF
-_080C5F64:
+.LInitFrontierMap_Case7:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -2680,13 +2680,13 @@ ExitFrontierMap: @ 0x080C5F98
 _080C5FB0: .4byte 0x0203998C
 _080C5FB4: .4byte 0x080C5FB8
 _080C5FB8: @ jump table
-	.4byte _080C5FD0 @ case 0
-	.4byte _080C5FE8 @ case 1
-	.4byte _080C600E @ case 2
-	.4byte _080C601E @ case 3
-	.4byte _080C6060 @ case 4
-	.4byte _080C606E @ case 5
-_080C5FD0:
+	.4byte .LExitFrontierMap_Case0 @ case 0
+	.4byte .LExitFrontierMap_Case1 @ case 1
+	.4byte .LExitFrontierMap_Case2 @ case 2
+	.4byte .LExitFrontierMap_Case3 @ case 3
+	.4byte .LExitFrontierMap_Case4 @ case 4
+	.4byte .LExitFrontierMap_Case5 @ case 5
+.LExitFrontierMap_Case0:
 	movs r0, #1
 	rsbs r0, r0, #0
 	ldr r1, _080C5FE4
@@ -2698,7 +2698,7 @@ _080C5FD0:
 	b _080C6090
 	.align 2, 0
 _080C5FE4: .4byte 0x00007FFF
-_080C5FE8:
+.LExitFrontierMap_Case1:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2713,13 +2713,13 @@ _080C5FE8:
 	movs r0, #2
 	bl HideBg
 	b _080C6090
-_080C600E:
+.LExitFrontierMap_Case2:
 	movs r0, #0
 	bl SetVBlankCallback
 	bl ScanlineEffect_Stop
 	bl SetVBlankHBlankCallbacksToNull
 	b _080C6090
-_080C601E:
+.LExitFrontierMap_Case3:
 	ldr r4, _080C605C
 	ldr r0, [r4]
 	ldr r0, [r0, #4]
@@ -2749,12 +2749,12 @@ _080C6056:
 	b _080C6090
 	.align 2, 0
 _080C605C: .4byte 0x02039994
-_080C6060:
+.LExitFrontierMap_Case4:
 	bl ResetGpuRegsAndBgs
 	bl ResetSpriteData
 	bl FreeAllSpritePalettes
 	b _080C6090
-_080C606E:
+.LExitFrontierMap_Case5:
 	movs r0, #0
 	bl UnsetBgTilemapBuffer
 	movs r0, #1
@@ -2811,16 +2811,16 @@ _080C60C2:
 _080C60CC: .4byte 0x03005B68
 _080C60D0: .4byte 0x080C60D4
 _080C60D4: @ jump table
-	.4byte _080C60EC @ case 0
-	.4byte _080C60F2 @ case 1
-	.4byte _080C6158 @ case 2
-	.4byte _080C6180 @ case 3
-	.4byte _080C61B0 @ case 4
-	.4byte _080C61BA @ case 5
-_080C60EC:
+	.4byte .LTask_HandleFrontierMap_Case0 @ case 0
+	.4byte .LTask_HandleFrontierMap_Case1 @ case 1
+	.4byte .LTask_HandleFrontierMap_Case2 @ case 2
+	.4byte .LTask_HandleFrontierMap_Case3 @ case 3
+	.4byte .LTask_HandleFrontierMap_Case4 @ case 4
+	.4byte .LTask_HandleFrontierMap_Case5 @ case 5
+.LTask_HandleFrontierMap_Case0:
 	bl InitFrontierMap
 	b _080C61B4
-_080C60F2:
+.LTask_HandleFrontierMap_Case1:
 	ldr r0, _080C610C
 	ldrh r1, [r0, #0x2e]
 	movs r2, #2
@@ -2870,7 +2870,7 @@ _080C6150: .4byte 0x02039994
 _080C6154:
 	movs r0, #3
 	b _080C61CA
-_080C6158:
+.LTask_HandleFrontierMap_Case2:
 	movs r1, #2
 	ldrsh r0, [r4, r1]
 	cmp r0, #3
@@ -2890,7 +2890,7 @@ _080C616E:
 	b _080C61A0
 	.align 2, 0
 _080C617C: .4byte 0x02039994
-_080C6180:
+.LTask_HandleFrontierMap_Case3:
 	movs r1, #2
 	ldrsh r0, [r4, r1]
 	cmp r0, #3
@@ -2915,13 +2915,13 @@ _080C61A0:
 	b _080C61CC
 	.align 2, 0
 _080C61AC: .4byte 0x02039994
-_080C61B0:
+.LTask_HandleFrontierMap_Case4:
 	bl ExitFrontierMap
 _080C61B4:
 	cmp r0, #0
 	bne _080C61C6
 	b _080C61CC
-_080C61BA:
+.LTask_HandleFrontierMap_Case5:
 	adds r0, r2, #0
 	bl DestroyTask
 	bl FreeFrontierMap

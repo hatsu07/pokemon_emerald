@@ -591,15 +591,15 @@ _0813E0B8: .4byte 0x02024190
 _0813E0BC: .4byte 0x03002360
 _0813E0C0: .4byte 0x0813E0C4
 _0813E0C4: @ jump table
-	.4byte _0813E0E4 @ case 0
-	.4byte _0813E154 @ case 1
-	.4byte _0813E17C @ case 2
-	.4byte _0813E182 @ case 3
-	.4byte _0813E1AC @ case 4
-	.4byte _0813E1F4 @ case 5
-	.4byte _0813E264 @ case 6
-	.4byte _0813E29C @ case 7
-_0813E0E4:
+	.4byte .LCB2_TradeEvolutionSceneLoadGraphics_Case0 @ case 0
+	.4byte .LCB2_TradeEvolutionSceneLoadGraphics_Case1 @ case 1
+	.4byte .LCB2_TradeEvolutionSceneLoadGraphics_Case2 @ case 2
+	.4byte .LCB2_TradeEvolutionSceneLoadGraphics_Case3 @ case 3
+	.4byte .LCB2_TradeEvolutionSceneLoadGraphics_Case4 @ case 4
+	.4byte .LCB2_TradeEvolutionSceneLoadGraphics_Case5 @ case 5
+	.4byte .LCB2_TradeEvolutionSceneLoadGraphics_Case6 @ case 6
+	.4byte .LCB2_TradeEvolutionSceneLoadGraphics_Case7 @ case 7
+.LCB2_TradeEvolutionSceneLoadGraphics_Case0:
 	movs r0, #0
 	movs r1, #0
 	bl SetGpuReg
@@ -643,7 +643,7 @@ _0813E144: .4byte 0x02022AD0
 _0813E148: .4byte 0x02022AD2
 _0813E14C: .4byte 0x02022AD4
 _0813E150: .4byte 0x02022AD6
-_0813E154:
+.LCB2_TradeEvolutionSceneLoadGraphics_Case1:
 	bl ResetPaletteFade
 	ldr r0, _0813E170
 	bl SetHBlankCallback
@@ -658,10 +658,10 @@ _0813E154:
 _0813E170: .4byte 0x0813FDA1
 _0813E174: .4byte 0x0813FE2D
 _0813E178: .4byte 0x03002360
-_0813E17C:
+.LCB2_TradeEvolutionSceneLoadGraphics_Case2:
 	bl LoadTradeAnimGfx
 	b _0813E284
-_0813E182:
+.LCB2_TradeEvolutionSceneLoadGraphics_Case3:
 	movs r0, #0x20
 	str r0, [sp]
 	str r0, [sp, #4]
@@ -681,7 +681,7 @@ _0813E182:
 	b _0813E28C
 	.align 2, 0
 _0813E1A8: .4byte 0x03002360
-_0813E1AC:
+.LCB2_TradeEvolutionSceneLoadGraphics_Case4:
 	adds r0, r4, #0
 	movs r1, #1
 	bl GetMonData
@@ -711,7 +711,7 @@ _0813E1AC:
 	.align 2, 0
 _0813E1EC: .4byte 0x082DDA1C
 _0813E1F0: .4byte 0x02024178
-_0813E1F4:
+.LCB2_TradeEvolutionSceneLoadGraphics_Case5:
 	adds r0, r6, #0
 	movs r1, #1
 	bl SetMultiuseSpriteTemplateToPokemon
@@ -759,7 +759,7 @@ _0813E254: .4byte 0x0203A84C
 _0813E258: .4byte 0x020205AC
 _0813E25C: .4byte 0x080394FD
 _0813E260: .4byte 0x03002360
-_0813E264:
+.LCB2_TradeEvolutionSceneLoadGraphics_Case6:
 	ldr r0, _0813E294
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -787,7 +787,7 @@ _0813E28C:
 	.align 2, 0
 _0813E294: .4byte 0x0300319C
 _0813E298: .4byte 0x03002360
-_0813E29C:
+.LCB2_TradeEvolutionSceneLoadGraphics_Case7:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -1282,7 +1282,7 @@ _0813E6DC: @ jump table
 	.4byte _0813E738 @ case 0
 	.4byte _0813E79C @ case 1
 	.4byte _0813E7DC @ case 2
-	.4byte _0813E808 @ case 3
+	.4byte .LTask_EvolutionScene_Case3 @ case 3
 	.4byte _0813E838 @ case 4
 	.4byte _0813E878 @ case 5
 	.4byte _0813E8B0 @ case 6
@@ -1292,16 +1292,16 @@ _0813E6DC: @ jump table
 	.4byte _0813E988 @ case 10
 	.4byte _0813E9B4 @ case 11
 	.4byte _0813E9E0 @ case 12
-	.4byte _0813EA2C @ case 13
-	.4byte _0813EA58 @ case 14
-	.4byte _0813EAE4 @ case 15
-	.4byte _0813EB90 @ case 16
-	.4byte _0813EBFC @ case 17
-	.4byte _0813EC3C @ case 18
-	.4byte _0813EC70 @ case 19
-	.4byte _0813ECD8 @ case 20
-	.4byte _0813ED34 @ case 21
-	.4byte _0813ED70 @ case 22
+	.4byte .LTask_EvolutionScene_Case13 @ case 13
+	.4byte .LTask_EvolutionScene_Case14 @ case 14
+	.4byte .LTask_EvolutionScene_Case15 @ case 15
+	.4byte .LTask_EvolutionScene_Case16 @ case 16
+	.4byte .LTask_EvolutionScene_Case17 @ case 17
+	.4byte .LTask_EvolutionScene_Case18 @ case 18
+	.4byte .LTask_EvolutionScene_Case19 @ case 19
+	.4byte .LTask_EvolutionScene_Case20 @ case 20
+	.4byte .LTask_EvolutionScene_Case21 @ case 21
+	.4byte .LTask_EvolutionScene_Case22 @ case 22
 _0813E738:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -1392,7 +1392,7 @@ _0813E7EC:
 	.align 2, 0
 _0813E800: .4byte 0x0203A84C
 _0813E804: .4byte 0x03005B60
-_0813E808:
+.LTask_EvolutionScene_Case3:
 	ldr r0, _0813E830
 	ldr r0, [r0]
 	ldrb r0, [r0]
@@ -1642,7 +1642,7 @@ _0813E9EE:
 _0813EA20: .4byte 0x020373F4
 _0813EA24: .4byte 0x0203A84C
 _0813EA28: .4byte 0x03005B60
-_0813EA2C:
+.LTask_EvolutionScene_Case13:
 	ldr r0, _0813EA50
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -1663,7 +1663,7 @@ _0813EA3C:
 	.align 2, 0
 _0813EA50: .4byte 0x02037C74
 _0813EA54: .4byte 0x0203A84C
-_0813EA58:
+.LTask_EvolutionScene_Case14:
 	bl IsCryFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1718,7 +1718,7 @@ _0813EAD4: .4byte 0x02021C7C
 _0813EAD8: .4byte 0x085ABB0F
 _0813EADC: .4byte 0x00000173
 _0813EAE0: .4byte 0x03005B60
-_0813EAE4:
+.LTask_EvolutionScene_Case15:
 	movs r0, #0
 	bl IsTextPrinterActive
 	lsls r0, r0, #0x10
@@ -1800,7 +1800,7 @@ _0813EB70:
 	b _0813ED1A
 	.align 2, 0
 _0813EB8C: .4byte 0x03005B60
-_0813EB90:
+.LTask_EvolutionScene_Case16:
 	ldr r0, _0813EBF0
 	ldrb r1, [r0, #7]
 	movs r2, #0x80
@@ -1848,7 +1848,7 @@ _0813EBCE:
 _0813EBF0: .4byte 0x02037C74
 _0813EBF4: .4byte 0x0203A84C
 _0813EBF8: .4byte 0x03005F28
-_0813EBFC:
+.LTask_EvolutionScene_Case17:
 	ldr r0, _0813EC30
 	ldrb r1, [r0, #2]
 	lsls r0, r1, #2
@@ -1877,7 +1877,7 @@ _0813EC10:
 _0813EC30: .4byte 0x02023FD6
 _0813EC34: .4byte 0x0006001C
 _0813EC38: .4byte 0x00007FFF
-_0813EC3C:
+.LTask_EvolutionScene_Case18:
 	ldr r0, _0813EC68
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -1905,7 +1905,7 @@ _0813EC5E:
 	.align 2, 0
 _0813EC68: .4byte 0x02037C74
 _0813EC6C: .4byte 0x0203A84C
-_0813EC70:
+.LTask_EvolutionScene_Case19:
 	ldr r0, _0813EC9C
 	ldr r0, [r0]
 	ldrb r0, [r0]
@@ -1952,7 +1952,7 @@ _0813ECB4:
 _0813ECCC: .4byte 0x02021C7C
 _0813ECD0: .4byte 0x085ABB28
 _0813ECD4: .4byte 0x03005B60
-_0813ECD8:
+.LTask_EvolutionScene_Case20:
 	movs r0, #0
 	bl IsTextPrinterActive
 	lsls r0, r0, #0x10
@@ -1992,7 +1992,7 @@ _0813ED24: .4byte 0x0000016F
 _0813ED28: .4byte gBattleStringsTable
 _0813ED2C: .4byte 0x02022AE0
 _0813ED30: .4byte 0x03005B60
-_0813ED34:
+.LTask_EvolutionScene_Case21:
 	movs r0, #0
 	bl IsTextPrinterActive
 	lsls r0, r0, #0x10
@@ -2024,7 +2024,7 @@ _0813ED66:
 	b _0813F26C
 	.align 2, 0
 _0813ED6C: .4byte 0x03005B60
-_0813ED70:
+.LTask_EvolutionScene_Case22:
 	mov r3, r8
 	adds r0, r3, r7
 	lsls r0, r0, #3
@@ -2642,7 +2642,7 @@ _0813F2CC: @ jump table
 	.4byte _0813F320 @ case 0
 	.4byte _0813F34C @ case 1
 	.4byte _0813F374 @ case 2
-	.4byte _0813F3A4 @ case 3
+	.4byte .LTask_TradeEvolutionScene_Case3 @ case 3
 	.4byte _0813F3DC @ case 4
 	.4byte _0813F448 @ case 5
 	.4byte _0813F488 @ case 6
@@ -2651,15 +2651,15 @@ _0813F2CC: @ jump table
 	.4byte _0813F510 @ case 9
 	.4byte _0813F53C @ case 10
 	.4byte _0813F560 @ case 11
-	.4byte _0813F5A0 @ case 12
-	.4byte _0813F62C @ case 13
-	.4byte _0813F6E0 @ case 14
-	.4byte _0813F724 @ case 15
-	.4byte _0813F78C @ case 16
-	.4byte _0813F7C0 @ case 17
-	.4byte _0813F804 @ case 18
-	.4byte _0813F860 @ case 19
-	.4byte _0813F8A0 @ case 20
+	.4byte .LTask_TradeEvolutionScene_Case12 @ case 12
+	.4byte .LTask_TradeEvolutionScene_Case13 @ case 13
+	.4byte .LTask_TradeEvolutionScene_Case14 @ case 14
+	.4byte .LTask_TradeEvolutionScene_Case15 @ case 15
+	.4byte .LTask_TradeEvolutionScene_Case16 @ case 16
+	.4byte .LTask_TradeEvolutionScene_Case17 @ case 17
+	.4byte .LTask_TradeEvolutionScene_Case18 @ case 18
+	.4byte .LTask_TradeEvolutionScene_Case19 @ case 19
+	.4byte .LTask_TradeEvolutionScene_Case20 @ case 20
 _0813F320:
 	ldr r4, _0813F340
 	ldr r1, _0813F344
@@ -2719,7 +2719,7 @@ _0813F382:
 	.align 2, 0
 _0813F39C: .4byte 0x00000179
 _0813F3A0: .4byte 0x03005B60
-_0813F3A4:
+.LTask_TradeEvolutionScene_Case3:
 	bl IsSEPlaying
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2949,7 +2949,7 @@ _0813F56E:
 _0813F594: .4byte 0x0203A84C
 _0813F598: .4byte 0x03005B60
 _0813F59C: .4byte 0x020373F4
-_0813F5A0:
+.LTask_TradeEvolutionScene_Case12:
 	bl IsCryFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -3005,7 +3005,7 @@ _0813F61C: .4byte 0x02021C7C
 _0813F620: .4byte 0x085ABB0F
 _0813F624: .4byte 0x00000173
 _0813F628: .4byte 0x03005B60
-_0813F62C:
+.LTask_TradeEvolutionScene_Case13:
 	movs r0, #0
 	bl IsTextPrinterActive
 	lsls r0, r0, #0x10
@@ -3088,7 +3088,7 @@ _0813F6B8:
 _0813F6D4: .4byte 0x00000179
 _0813F6D8: .4byte 0x08595430
 _0813F6DC: .4byte 0x03005B60
-_0813F6E0:
+.LTask_TradeEvolutionScene_Case14:
 	movs r0, #0
 	bl IsTextPrinterActive
 	lsls r0, r0, #0x10
@@ -3117,7 +3117,7 @@ _0813F6F0:
 _0813F718: .4byte 0x0203A84C
 _0813F71C: .4byte 0x030030B4
 _0813F720: .4byte 0x03005F28
-_0813F724:
+.LTask_TradeEvolutionScene_Case15:
 	ldr r0, _0813F778
 	ldrb r1, [r0, #2]
 	lsls r0, r1, #2
@@ -3167,7 +3167,7 @@ _0813F77C: .4byte 0x020205AC
 _0813F780: .4byte 0x0203A84C
 _0813F784: .4byte 0x0004001C
 _0813F788: .4byte 0x00007FFF
-_0813F78C:
+.LTask_TradeEvolutionScene_Case16:
 	ldr r0, _0813F7B8
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -3193,7 +3193,7 @@ _0813F7AE:
 	.align 2, 0
 _0813F7B8: .4byte 0x02037C74
 _0813F7BC: .4byte 0x0203A84C
-_0813F7C0:
+.LTask_TradeEvolutionScene_Case17:
 	ldr r0, _0813F7F4
 	ldr r0, [r0]
 	ldrb r0, [r0]
@@ -3223,7 +3223,7 @@ _0813F7F4: .4byte 0x0203A84C
 _0813F7F8: .4byte 0x02021C7C
 _0813F7FC: .4byte 0x085ABB3E
 _0813F800: .4byte 0x03005B60
-_0813F804:
+.LTask_TradeEvolutionScene_Case18:
 	movs r0, #0
 	bl IsTextPrinterActive
 	lsls r0, r0, #0x10
@@ -3264,7 +3264,7 @@ _0813F850: .4byte 0x0000016F
 _0813F854: .4byte gBattleStringsTable
 _0813F858: .4byte 0x02022AE0
 _0813F85C: .4byte 0x03005B60
-_0813F860:
+.LTask_TradeEvolutionScene_Case19:
 	movs r0, #0
 	bl IsTextPrinterActive
 	lsls r0, r0, #0x10
@@ -3297,7 +3297,7 @@ _0813F894:
 	b _0813FD8C
 	.align 2, 0
 _0813F89C: .4byte 0x03005B60
-_0813F8A0:
+.LTask_TradeEvolutionScene_Case20:
 	lsls r1, r7, #2
 	adds r0, r1, r7
 	lsls r0, r0, #3

@@ -1153,13 +1153,13 @@ _0806FD2A:
 	.align 2, 0
 _0806FD40: .4byte 0x0806FD44
 _0806FD44: @ jump table
-	.4byte _0806FD5C @ case 0
-	.4byte _0806FD7A @ case 1
-	.4byte _0806FD94 @ case 2
-	.4byte _0806FDAE @ case 3
-	.4byte _0806FDC8 @ case 4
-	.4byte _0806FDE8 @ case 5
-_0806FD5C:
+	.4byte .LInheritIVs_Case0 @ case 0
+	.4byte .LInheritIVs_Case1 @ case 1
+	.4byte .LInheritIVs_Case2 @ case 2
+	.4byte .LInheritIVs_Case3 @ case 3
+	.4byte .LInheritIVs_Case4 @ case 4
+	.4byte .LInheritIVs_Case5 @ case 5
+.LInheritIVs_Case0:
 	adds r0, r7, r5
 	ldrb r1, [r0]
 	movs r0, #0x8c
@@ -1173,7 +1173,7 @@ _0806FD5C:
 	movs r1, #0x27
 	bl SetMonData
 	b _0806FE06
-_0806FD7A:
+.LInheritIVs_Case1:
 	add r4, sp, #0x10
 	adds r0, r7, r5
 	ldrb r1, [r0]
@@ -1186,7 +1186,7 @@ _0806FD7A:
 	mov r0, sb
 	movs r1, #0x28
 	b _0806FDE0
-_0806FD94:
+.LInheritIVs_Case2:
 	add r4, sp, #0x10
 	adds r0, r7, r5
 	ldrb r1, [r0]
@@ -1199,7 +1199,7 @@ _0806FD94:
 	mov r0, sb
 	movs r1, #0x29
 	b _0806FDE0
-_0806FDAE:
+.LInheritIVs_Case3:
 	add r4, sp, #0x10
 	adds r0, r7, r5
 	ldrb r1, [r0]
@@ -1212,7 +1212,7 @@ _0806FDAE:
 	mov r0, sb
 	movs r1, #0x2a
 	b _0806FDE0
-_0806FDC8:
+.LInheritIVs_Case4:
 	add r4, sp, #0x10
 	adds r0, r7, r5
 	ldrb r1, [r0]
@@ -1228,7 +1228,7 @@ _0806FDE0:
 	adds r2, r4, #0
 	bl SetMonData
 	b _0806FE06
-_0806FDE8:
+.LInheritIVs_Case5:
 	add r4, sp, #0x10
 	adds r0, r7, r5
 	ldrb r1, [r0]

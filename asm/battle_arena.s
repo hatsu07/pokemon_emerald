@@ -43,18 +43,18 @@ _081A4E58:
 	.align 2, 0
 _081A4E64: .4byte 0x081A4E68
 _081A4E68: @ jump table
-	.4byte _081A4E94 @ case 0
-	.4byte _081A4EE4 @ case 1
-	.4byte _081A4F0C @ case 2
-	.4byte _081A4FA4 @ case 3
-	.4byte _081A4FFC @ case 4
-	.4byte _081A501C @ case 5
-	.4byte _081A503C @ case 6
-	.4byte _081A5080 @ case 7
+	.4byte .LBattleArena_ShowJudgmentWindow_Case0 @ case 0
+	.4byte .LBattleArena_ShowJudgmentWindow_Case1 @ case 1
+	.4byte .LBattleArena_ShowJudgmentWindow_Case2 @ case 2
+	.4byte .LBattleArena_ShowJudgmentWindow_Case3 @ case 3
+	.4byte .LBattleArena_ShowJudgmentWindow_Case4 @ case 4
+	.4byte .LBattleArena_ShowJudgmentWindow_Case5 @ case 5
+	.4byte .LBattleArena_ShowJudgmentWindow_Case6 @ case 6
+	.4byte .LBattleArena_ShowJudgmentWindow_Case7 @ case 7
 	.4byte _081A512E @ case 8
-	.4byte _081A50C4 @ case 9
-	.4byte _081A5110 @ case 10
-_081A4E94:
+	.4byte .LBattleArena_ShowJudgmentWindow_Case9 @ case 9
+	.4byte .LBattleArena_ShowJudgmentWindow_Case10 @ case 10
+.LBattleArena_ShowJudgmentWindow_Case0:
 	ldr r0, _081A4ECC
 	movs r1, #0
 	str r1, [sp]
@@ -86,7 +86,7 @@ _081A4ED4: .4byte 0x085DD7AC
 _081A4ED8: .4byte gBattleArenaJudgmentSymbolsPalette
 _081A4EDC: .4byte 0x02022AD8
 _081A4EE0: .4byte 0x02022ADA
-_081A4EE4:
+.LBattleArena_ShowJudgmentWindow_Case1:
 	ldr r0, _081A4F08
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -106,7 +106,7 @@ _081A4EF6:
 	b _081A512E
 	.align 2, 0
 _081A4F08: .4byte 0x02037C74
-_081A4F0C:
+.LBattleArena_ShowJudgmentWindow_Case2:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -163,7 +163,7 @@ _081A4F94: .4byte 0x085ABDA3
 _081A4F98: .4byte 0x085ABDA7
 _081A4F9C: .4byte 0x085ABDAA
 _081A4FA0: .4byte gBattleArenaData_085ABDAE
-_081A4FA4:
+.LBattleArena_ShowJudgmentWindow_Case3:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -203,7 +203,7 @@ _081A4FBE:
 _081A4FF0: .4byte 0x00003F3F
 _081A4FF4: .4byte 0x085DD794
 _081A4FF8: .4byte 0x020205AC
-_081A4FFC:
+.LBattleArena_ShowJudgmentWindow_Case4:
 	ldr r0, _081A5018
 	bl PlaySE
 	movs r0, #0x50
@@ -217,7 +217,7 @@ _081A4FFC:
 	b _081A5054
 	.align 2, 0
 _081A5018: .4byte 0x00000109
-_081A501C:
+.LBattleArena_ShowJudgmentWindow_Case5:
 	ldr r0, _081A5038
 	bl PlaySE
 	movs r0, #0x50
@@ -231,7 +231,7 @@ _081A501C:
 	b _081A5054
 	.align 2, 0
 _081A5038: .4byte 0x00000109
-_081A503C:
+.LBattleArena_ShowJudgmentWindow_Case6:
 	ldr r0, _081A5074
 	bl PlaySE
 	movs r0, #0x50
@@ -259,7 +259,7 @@ _081A5054:
 _081A5074: .4byte 0x00000109
 _081A5078: .4byte gBattleArenaData_085ABDAE
 _081A507C: .4byte 0x02022AE0
-_081A5080:
+.LBattleArena_ShowJudgmentWindow_Case7:
 	movs r0, #0x85
 	lsls r0, r0, #1
 	bl PlaySE
@@ -291,7 +291,7 @@ _081A50BC: .4byte 0x02024118
 _081A50C0:
 	movs r6, #4
 	b _081A512E
-_081A50C4:
+.LBattleArena_ShowJudgmentWindow_Case9:
 	ldr r1, _081A5100
 	movs r0, #0x48
 	bl SetGpuReg
@@ -322,7 +322,7 @@ _081A5100: .4byte 0x00003F3E
 _081A5104: .4byte 0x030074D0
 _081A5108: .4byte 0x0000FFFF
 _081A510C: .4byte 0x7FFFFF1C
-_081A5110:
+.LBattleArena_ShowJudgmentWindow_Case10:
 	ldr r0, _081A5140
 	ldrb r1, [r0, #7]
 	movs r0, #0x80

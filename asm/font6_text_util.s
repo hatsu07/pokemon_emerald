@@ -168,15 +168,15 @@ _081BA02C: @ jump table
 	.4byte _081BA118 @ case 4
 	.4byte _081BA11E @ case 5
 	.4byte _081B9FFE @ case 6
-	.4byte _081BA138 @ case 7
-	.4byte _081BA148 @ case 8
-	.4byte _081BA15C @ case 9
-	.4byte _081BA160 @ case 10
-	.4byte _081BA168 @ case 11
-	.4byte _081BA172 @ case 12
-	.4byte _081BA17E @ case 13
-	.4byte _081BA18E @ case 14
-	.4byte _081BA160 @ case 15
+	.4byte .LFont6Func_Case7 @ case 7
+	.4byte .LFont6Func_Case8 @ case 8
+	.4byte .LFont6Func_Case9 @ case 9
+	.4byte .LFont6Func_Case10_15 @ case 10
+	.4byte .LFont6Func_Case11 @ case 11
+	.4byte .LFont6Func_Case12 @ case 12
+	.4byte .LFont6Func_Case13 @ case 13
+	.4byte .LFont6Func_Case14 @ case 14
+	.4byte .LFont6Func_Case10_15 @ case 15
 _081BA06C:
 	ldr r2, [r6]
 	ldrb r1, [r2]
@@ -286,7 +286,7 @@ _081BA11E:
 	ldr r0, [r6]
 	adds r0, #1
 	b _081BA164
-_081BA138:
+.LFont6Func_Case7:
 	ldr r0, [r6]
 	ldrb r1, [r0]
 	strb r1, [r6, #0x1e]
@@ -295,7 +295,7 @@ _081BA138:
 	movs r0, #6
 	strb r0, [r6, #0x1c]
 	b _081B9FFE
-_081BA148:
+.LFont6Func_Case8:
 	movs r0, #1
 	strb r0, [r6, #0x1c]
 	ldrb r1, [r2]
@@ -306,29 +306,29 @@ _081BA148:
 	movs r0, #0
 	strb r0, [r4, #2]
 	b _081BA1AE
-_081BA15C:
+.LFont6Func_Case9:
 	movs r0, #5
 	b _081BA2EA
-_081BA160:
+.LFont6Func_Case10_15:
 	ldr r0, [r6]
 	adds r0, #2
 _081BA164:
 	str r0, [r6]
 	b _081B9FFE
-_081BA168:
+.LFont6Func_Case11:
 	ldr r1, [r6]
 	adds r0, r1, #1
 	str r0, [r6]
 	ldrb r3, [r1, #1]
 	b _081BA1CE
-_081BA172:
+.LFont6Func_Case12:
 	ldr r1, [r6]
 	ldrb r0, [r1]
 	ldrb r2, [r6, #6]
 	adds r0, r0, r2
 	strb r0, [r6, #8]
 	b _081BA188
-_081BA17E:
+.LFont6Func_Case13:
 	ldr r1, [r6]
 	ldrb r0, [r1]
 	ldrb r2, [r6, #7]
@@ -338,7 +338,7 @@ _081BA188:
 	adds r1, #1
 	str r1, [r6]
 	b _081B9FFE
-_081BA18E:
+.LFont6Func_Case14:
 	ldrb r0, [r6, #4]
 	ldrb r2, [r6, #0xd]
 	lsls r2, r2, #0x1c

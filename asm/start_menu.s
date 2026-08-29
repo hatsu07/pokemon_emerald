@@ -553,24 +553,24 @@ InitStartMenuStep: @ 0x0809F16C
 _0809F188: .4byte 0x020372B9
 _0809F18C: .4byte 0x0809F190
 _0809F190: @ jump table
-	.4byte _0809F1A8 @ case 0
-	.4byte _0809F1B0 @ case 1
-	.4byte _0809F1BC @ case 2
-	.4byte _0809F1E4 @ case 3
-	.4byte _0809F208 @ case 4
-	.4byte _0809F224 @ case 5
-_0809F1A8:
+	.4byte .LInitStartMenuStep_Case0 @ case 0
+	.4byte .LInitStartMenuStep_Case1 @ case 1
+	.4byte .LInitStartMenuStep_Case2 @ case 2
+	.4byte .LInitStartMenuStep_Case3 @ case 3
+	.4byte .LInitStartMenuStep_Case4 @ case 4
+	.4byte .LInitStartMenuStep_Case5 @ case 5
+.LInitStartMenuStep_Case0:
 	ldrb r0, [r2]
 	adds r0, #1
 	strb r0, [r2]
 	b _0809F264
-_0809F1B0:
+.LInitStartMenuStep_Case1:
 	bl BuildStartMenuActions
 	ldr r1, _0809F1B8
 	b _0809F218
 	.align 2, 0
 _0809F1B8: .4byte 0x020372B9
-_0809F1BC:
+.LInitStartMenuStep_Case2:
 	bl LoadMessageBoxAndBorderGfx
 	ldr r0, _0809F1DC
 	ldrb r0, [r0]
@@ -586,7 +586,7 @@ _0809F1BC:
 	.align 2, 0
 _0809F1DC: .4byte 0x020372AF
 _0809F1E0: .4byte 0x020372B9
-_0809F1E4:
+.LInitStartMenuStep_Case3:
 	bl GetSafariZoneFlag
 	cmp r0, #0
 	beq _0809F1F0
@@ -602,7 +602,7 @@ _0809F1FE:
 	b _0809F218
 	.align 2, 0
 _0809F204: .4byte 0x020372B9
-_0809F208:
+.LInitStartMenuStep_Case4:
 	ldr r4, _0809F220
 	adds r0, r4, #0
 	movs r1, #2
@@ -617,7 +617,7 @@ _0809F218:
 	b _0809F264
 	.align 2, 0
 _0809F220: .4byte 0x020372BA
-_0809F224:
+.LInitStartMenuStep_Case5:
 	bl GetStartMenuWindowId
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2064,12 +2064,12 @@ _0809FCCE:
 	.align 2, 0
 _0809FCD8: .4byte 0x0809FCDC
 _0809FCDC: @ jump table
-	.4byte _0809FCF0 @ case 0
-	.4byte _0809FD68 @ case 1
-	.4byte _0809FD7A @ case 2
-	.4byte _0809FDAC @ case 3
-	.4byte _0809FDD0 @ case 4
-_0809FCF0:
+	.4byte .LInitSaveWindowAfterLinkBattle_Case0 @ case 0
+	.4byte .LInitSaveWindowAfterLinkBattle_Case1 @ case 1
+	.4byte .LInitSaveWindowAfterLinkBattle_Case2 @ case 2
+	.4byte .LInitSaveWindowAfterLinkBattle_Case3 @ case 3
+	.4byte .LInitSaveWindowAfterLinkBattle_Case4 @ case 4
+.LInitSaveWindowAfterLinkBattle_Case0:
 	movs r0, #0
 	movs r1, #0
 	bl SetGpuReg
@@ -2125,13 +2125,13 @@ _0809FD32:
 _0809FD5C: .4byte 0x040000D4
 _0809FD60: .4byte 0x81000200
 _0809FD64: .4byte 0x81000800
-_0809FD68:
+.LInitSaveWindowAfterLinkBattle_Case1:
 	bl ResetSpriteData
 	bl ResetTasks
 	bl ResetPaletteFade
 	bl ScanlineEffect_Clear
 	b _0809FDD4
-_0809FD7A:
+.LInitSaveWindowAfterLinkBattle_Case2:
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
 	ldr r1, _0809FDA4
@@ -2150,7 +2150,7 @@ _0809FD7A:
 	.align 2, 0
 _0809FDA4: .4byte gStartMenuData_084E8C94
 _0809FDA8: .4byte gStartMenuData_084E8C98
-_0809FDAC:
+.LInitSaveWindowAfterLinkBattle_Case3:
 	movs r0, #0
 	bl ShowBg
 	movs r0, #1
@@ -2165,7 +2165,7 @@ _0809FDAC:
 	b _0809FDD4
 	.align 2, 0
 _0809FDCC: .4byte 0x0809FCB1
-_0809FDD0:
+.LInitSaveWindowAfterLinkBattle_Case4:
 	movs r0, #1
 	b _0809FDDE
 _0809FDD4:
@@ -2250,14 +2250,14 @@ _0809FE5C: .4byte 0x03005B68
 _0809FE60: .4byte 0x02037C74
 _0809FE64: .4byte 0x0809FE68
 _0809FE68: @ jump table
-	.4byte _0809FE84 @ case 0
-	.4byte _0809FF08 @ case 1
-	.4byte _0809FF14 @ case 2
-	.4byte _0809FF34 @ case 3
-	.4byte _0809FF48 @ case 4
-	.4byte _0809FF60 @ case 5
-	.4byte _0809FF70 @ case 6
-_0809FE84:
+	.4byte .LTask_SaveAfterLinkBattle_Case0 @ case 0
+	.4byte .LTask_SaveAfterLinkBattle_Case1 @ case 1
+	.4byte .LTask_SaveAfterLinkBattle_Case2 @ case 2
+	.4byte .LTask_SaveAfterLinkBattle_Case3 @ case 3
+	.4byte .LTask_SaveAfterLinkBattle_Case4 @ case 4
+	.4byte .LTask_SaveAfterLinkBattle_Case5 @ case 5
+	.4byte .LTask_SaveAfterLinkBattle_Case6 @ case 6
+.LTask_SaveAfterLinkBattle_Case0:
 	movs r0, #0
 	movs r1, #0x11
 	bl FillWindowPixelBuffer
@@ -2316,12 +2316,12 @@ _0809FEF8:
 	b _0809FF7E
 	.align 2, 0
 _0809FF04: .4byte 0x030027A0
-_0809FF08:
+.LTask_SaveAfterLinkBattle_Case1:
 	bl SetContinueGameWarpStatusToDynamicWarp
 	bl FullSaveGame
 	movs r0, #2
 	b _0809FF7E
-_0809FF14:
+.LTask_SaveAfterLinkBattle_Case2:
 	bl CheckSaveFile
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2335,7 +2335,7 @@ _0809FF14:
 	b _0809FF80
 	.align 2, 0
 _0809FF30: .4byte 0x030027A0
-_0809FF34:
+.LTask_SaveAfterLinkBattle_Case3:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -2345,7 +2345,7 @@ _0809FF34:
 	bl BeginNormalPaletteFade
 	movs r0, #4
 	b _0809FF7E
-_0809FF48:
+.LTask_SaveAfterLinkBattle_Case4:
 	bl FreeAllWindowBuffers
 	ldr r0, _0809FF5C
 	ldr r0, [r0, #8]
@@ -2355,7 +2355,7 @@ _0809FF48:
 	b _0809FF80
 	.align 2, 0
 _0809FF5C: .4byte 0x03002360
-_0809FF60:
+.LTask_SaveAfterLinkBattle_Case5:
 	ldr r0, _0809FF6C
 	movs r1, #5
 	bl CreateTask
@@ -2363,7 +2363,7 @@ _0809FF60:
 	b _0809FF7E
 	.align 2, 0
 _0809FF6C: .4byte 0x081535C5
-_0809FF70:
+.LTask_SaveAfterLinkBattle_Case6:
 	ldr r0, _0809FF88
 	bl FuncIsActiveTask
 	lsls r0, r0, #0x18

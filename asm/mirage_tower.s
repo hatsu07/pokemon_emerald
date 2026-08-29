@@ -765,21 +765,21 @@ _081BE8AC:
 _081BE8B8: .4byte 0x03005B60
 _081BE8BC: .4byte 0x081BE8C0
 _081BE8C0: @ jump table
-	.4byte _081BE8DC @ case 0
-	.4byte _081BE8EC @ case 1
-	.4byte _081BE924 @ case 2
-	.4byte _081BE94C @ case 3
-	.4byte _081BE994 @ case 4
-	.4byte _081BE99C @ case 5
-	.4byte _081BE9B8 @ case 6
-_081BE8DC:
+	.4byte .LInitMirageTowerShake_Case0 @ case 0
+	.4byte .LInitMirageTowerShake_Case1 @ case 1
+	.4byte .LInitMirageTowerShake_Case2 @ case 2
+	.4byte .LInitMirageTowerShake_Case3 @ case 3
+	.4byte .LInitMirageTowerShake_Case4 @ case 4
+	.4byte .LInitMirageTowerShake_Case5 @ case 5
+	.4byte .LInitMirageTowerShake_Case6 @ case 6
+.LInitMirageTowerShake_Case0:
 	bl FreeAllWindowBuffers
 	movs r0, #0
 	movs r1, #7
 	movs r2, #2
 	bl SetBgAttribute
 	b _081BE9A0
-_081BE8EC:
+.LInitMirageTowerShake_Case1:
 	ldr r4, _081BE91C
 	movs r0, #0x92
 	lsls r0, r0, #4
@@ -802,7 +802,7 @@ _081BE8EC:
 	.align 2, 0
 _081BE91C: .4byte 0x0203CBD0
 _081BE920: .4byte 0x0203CBD4
-_081BE924:
+.LInitMirageTowerShake_Case2:
 	ldr r0, _081BE944
 	ldr r4, _081BE948
 	ldr r1, [r4]
@@ -819,7 +819,7 @@ _081BE924:
 	.align 2, 0
 _081BE944: .4byte gMirageTowerData_085E7430
 _081BE948: .4byte 0x0203CBD0
-_081BE94C:
+.LInitMirageTowerShake_Case3:
 	ldr r0, _081BE988
 	ldr r1, [r0]
 	movs r0, #0
@@ -851,11 +851,11 @@ _081BE974:
 _081BE988: .4byte 0x0203CBD4
 _081BE98C: .4byte gMirageTowerData_085E7D50
 _081BE990: .4byte 0x03005B60
-_081BE994:
+.LInitMirageTowerShake_Case4:
 	movs r0, #0
 	bl ShowBg
 	b _081BE9A0
-_081BE99C:
+.LInitMirageTowerShake_Case5:
 	bl SetInvisibleMirageTowerMetatiles
 _081BE9A0:
 	ldr r0, _081BE9B4
@@ -869,7 +869,7 @@ _081BE9A0:
 	b _081BE9DC
 	.align 2, 0
 _081BE9B4: .4byte 0x03005B60
-_081BE9B8:
+.LInitMirageTowerShake_Case6:
 	ldr r4, _081BE9E4
 	movs r0, #4
 	bl Alloc
@@ -928,15 +928,15 @@ _081BEA18:
 _081BEA24: .4byte 0x03005B60
 _081BEA28: .4byte 0x081BEA2C
 _081BEA2C: @ jump table
-	.4byte _081BEA4C @ case 0
+	.4byte .LDoMirageTowerDisintegration_Case0 @ case 0
 	.4byte _081BEC9E @ case 1
-	.4byte _081BEA60 @ case 2
-	.4byte _081BEC00 @ case 3
-	.4byte _081BEC30 @ case 4
-	.4byte _081BEC6C @ case 5
-	.4byte _081BEC8C @ case 6
-	.4byte _081BEC94 @ case 7
-_081BEA4C:
+	.4byte .LDoMirageTowerDisintegration_Case2 @ case 2
+	.4byte .LDoMirageTowerDisintegration_Case3 @ case 3
+	.4byte .LDoMirageTowerDisintegration_Case4 @ case 4
+	.4byte .LDoMirageTowerDisintegration_Case5 @ case 5
+	.4byte .LDoMirageTowerDisintegration_Case6 @ case 6
+	.4byte .LDoMirageTowerDisintegration_Case7 @ case 7
+.LDoMirageTowerDisintegration_Case0:
 	ldr r4, _081BEA5C
 	movs r0, #0xc0
 	lsls r0, r0, #2
@@ -945,7 +945,7 @@ _081BEA4C:
 	b _081BEC9E
 	.align 2, 0
 _081BEA5C: .4byte 0x0203CBDC
-_081BEA60:
+.LDoMirageTowerDisintegration_Case2:
 	mov r1, sl
 	lsls r0, r1, #2
 	adds r1, r0, r1
@@ -1152,7 +1152,7 @@ _081BEBF0: .4byte 0x0203CBDC
 _081BEBF4: .4byte 0x03005B60
 _081BEBF8: .4byte 0x0203CBD0
 _081BEBFC: .4byte 0x0203CBE0
-_081BEC00:
+.LDoMirageTowerDisintegration_Case3:
 	movs r0, #0
 	bl UnsetBgTilemapBuffer
 	ldr r0, _081BEC28
@@ -1173,7 +1173,7 @@ _081BEC18:
 	.align 2, 0
 _081BEC28: .4byte 0x081BE851
 _081BEC2C: .4byte 0x0203CBE0
-_081BEC30:
+.LDoMirageTowerDisintegration_Case4:
 	ldr r4, _081BEC5C
 	ldr r0, [r4]
 	bl Free
@@ -1197,7 +1197,7 @@ _081BEC5C: .4byte 0x0203CBE0
 _081BEC60: .4byte 0x0203CBDC
 _081BEC64: .4byte 0x0203CBD0
 _081BEC68: .4byte 0x0203CBD4
-_081BEC6C:
+.LDoMirageTowerDisintegration_Case5:
 	movs r0, #0xc
 	movs r1, #2
 	bl SetGpuRegBits
@@ -1210,11 +1210,11 @@ _081BEC6C:
 	bl SetBgAttribute
 	bl InitStandardTextBoxWindows
 	b _081BEC9E
-_081BEC8C:
+.LDoMirageTowerDisintegration_Case6:
 	movs r0, #0
 	bl ShowBg
 	b _081BEC9E
-_081BEC94:
+.LDoMirageTowerDisintegration_Case7:
 	mov r0, sl
 	bl DestroyTask
 	bl EnableBothScriptContexts
@@ -1271,15 +1271,15 @@ _081BECE8:
 _081BECF4: .4byte 0x03005B60
 _081BECF8: .4byte 0x081BECFC
 _081BECFC: @ jump table
-	.4byte _081BED1C @ case 0
-	.4byte _081BED50 @ case 1
-	.4byte _081BED78 @ case 2
-	.4byte _081BED8C @ case 3
-	.4byte _081BEDE4 @ case 4
-	.4byte _081BEE0C @ case 5
-	.4byte _081BEE68 @ case 6
-	.4byte _081BEEC0 @ case 7
-_081BED1C:
+	.4byte .LDoFossilFallAndSink_Case0 @ case 0
+	.4byte .LDoFossilFallAndSink_Case1 @ case 1
+	.4byte .LDoFossilFallAndSink_Case2 @ case 2
+	.4byte .LDoFossilFallAndSink_Case3 @ case 3
+	.4byte .LDoFossilFallAndSink_Case4 @ case 4
+	.4byte .LDoFossilFallAndSink_Case5 @ case 5
+	.4byte .LDoFossilFallAndSink_Case6 @ case 6
+	.4byte .LDoFossilFallAndSink_Case7 @ case 7
+.LDoFossilFallAndSink_Case0:
 	ldr r4, _081BED4C
 	movs r0, #0x14
 	bl AllocZeroed
@@ -1302,7 +1302,7 @@ _081BED1C:
 	b _081BEEC4
 	.align 2, 0
 _081BED4C: .4byte 0x0203CBD8
-_081BED50:
+.LDoFossilFallAndSink_Case1:
 	ldr r0, _081BED70
 	ldr r0, [r0]
 	ldr r1, [r0]
@@ -1322,7 +1322,7 @@ _081BED5A:
 	.align 2, 0
 _081BED70: .4byte 0x0203CBD8
 _081BED74: .4byte gMirageTowerData_085E7E00
-_081BED78:
+.LDoFossilFallAndSink_Case2:
 	ldr r0, _081BED88
 	ldr r0, [r0]
 	ldr r1, [r0, #4]
@@ -1333,7 +1333,7 @@ _081BED78:
 	b _081BEEC4
 	.align 2, 0
 _081BED88: .4byte 0x0203CBD8
-_081BED8C:
+.LDoFossilFallAndSink_Case3:
 	mov r1, sp
 	ldr r0, _081BEE00
 	ldm r0!, {r2, r3, r4}
@@ -1377,7 +1377,7 @@ _081BED8C:
 	adds r0, r0, r2
 	movs r1, #1
 	strh r1, [r0, #0x30]
-_081BEDE4:
+.LDoFossilFallAndSink_Case4:
 	movs r5, #0
 	ldr r2, _081BEE04
 _081BEDE8:
@@ -1396,7 +1396,7 @@ _081BEDE8:
 _081BEE00: .4byte gMirageTowerData_085E7FBC
 _081BEE04: .4byte 0x0203CBD8
 _081BEE08: .4byte 0x020205AC
-_081BEE0C:
+.LDoFossilFallAndSink_Case5:
 	movs r5, #0
 	movs r6, #0xff
 	ldr r0, _081BEE58
@@ -1439,7 +1439,7 @@ _081BEE58: .4byte 0x000001FF
 _081BEE5C: .4byte 0x0203CBD8
 _081BEE60: .4byte 0x020205AC
 _081BEE64: .4byte 0x081BEEE5
-_081BEE68:
+.LDoFossilFallAndSink_Case6:
 	ldr r3, _081BEEB4
 	ldr r5, _081BEEB8
 	ldr r0, [r5]
@@ -1477,7 +1477,7 @@ _081BEE68:
 _081BEEB4: .4byte 0x020205AC
 _081BEEB8: .4byte 0x0203CBD8
 _081BEEBC: .4byte 0x08007141
-_081BEEC0:
+.LDoFossilFallAndSink_Case7:
 	bl EnableBothScriptContexts
 _081BEEC4:
 	ldr r0, _081BEEE0

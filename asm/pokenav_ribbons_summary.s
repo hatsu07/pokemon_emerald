@@ -883,17 +883,17 @@ _081D0130:
 	.align 2, 0
 _081D013C: .4byte 0x081D0140
 _081D0140: @ jump table
-	.4byte _081D0168 @ case 0
-	.4byte _081D01B4 @ case 1
-	.4byte _081D0224 @ case 2
-	.4byte _081D0238 @ case 3
-	.4byte _081D024C @ case 4
-	.4byte _081D0260 @ case 5
-	.4byte _081D0274 @ case 6
-	.4byte _081D0288 @ case 7
-	.4byte _081D0298 @ case 8
-	.4byte _081D02EC @ case 9
-_081D0168:
+	.4byte .LLoopedTask_OpenRibbonsSummaryMenu_Case0 @ case 0
+	.4byte .LLoopedTask_OpenRibbonsSummaryMenu_Case1 @ case 1
+	.4byte .LLoopedTask_OpenRibbonsSummaryMenu_Case2 @ case 2
+	.4byte .LLoopedTask_OpenRibbonsSummaryMenu_Case3 @ case 3
+	.4byte .LLoopedTask_OpenRibbonsSummaryMenu_Case4 @ case 4
+	.4byte .LLoopedTask_OpenRibbonsSummaryMenu_Case5 @ case 5
+	.4byte .LLoopedTask_OpenRibbonsSummaryMenu_Case6 @ case 6
+	.4byte .LLoopedTask_OpenRibbonsSummaryMenu_Case7 @ case 7
+	.4byte .LLoopedTask_OpenRibbonsSummaryMenu_Case8 @ case 8
+	.4byte .LLoopedTask_OpenRibbonsSummaryMenu_Case9 @ case 9
+.LLoopedTask_OpenRibbonsSummaryMenu_Case0:
 	ldr r0, _081D01A4
 	movs r1, #2
 	bl InitBgTemplates
@@ -923,7 +923,7 @@ _081D01A4: .4byte gPokenavUnk10Data_085F7214
 _081D01A8: .4byte gPokenavRibbonsSummaryBg_Gfx
 _081D01AC: .4byte gPokenavRibbonsSummaryBg_Tilemap
 _081D01B0: .4byte gPokenavUnk10Data_085F648C
-_081D01B4:
+.LLoopedTask_OpenRibbonsSummaryMenu_Case1:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -970,7 +970,7 @@ _081D0214: .4byte sRibbonIconsSmall_Gfx
 _081D0218: .4byte 0x0000081C
 _081D021C: .4byte gPokenavUnk10Data_085F6674
 _081D0220: .4byte gPokenavUnk10Data_085F6714
-_081D0224:
+.LLoopedTask_OpenRibbonsSummaryMenu_Case2:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -979,7 +979,7 @@ _081D0224:
 	bl AddRibbonCountWindow
 	movs r0, #0
 	b _081D02FA
-_081D0238:
+.LLoopedTask_OpenRibbonsSummaryMenu_Case3:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -988,7 +988,7 @@ _081D0238:
 	bl AddRibbonSummaryMonNameWindow
 	movs r0, #0
 	b _081D02FA
-_081D024C:
+.LLoopedTask_OpenRibbonsSummaryMenu_Case4:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -997,7 +997,7 @@ _081D024C:
 	bl sub_081D076C
 	movs r0, #0
 	b _081D02FA
-_081D0260:
+.LLoopedTask_OpenRibbonsSummaryMenu_Case5:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1008,7 +1008,7 @@ _081D026C:
 	bl CopyBgTilemapBufferToVram
 	movs r0, #0
 	b _081D02FA
-_081D0274:
+.LLoopedTask_OpenRibbonsSummaryMenu_Case6:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1017,14 +1017,14 @@ _081D0274:
 	bl ResetSpritesAndDrawMonFrontPic
 	movs r0, #1
 	b _081D02FA
-_081D0288:
+.LLoopedTask_OpenRibbonsSummaryMenu_Case7:
 	adds r0, r5, #0
 	bl DrawAllRibbonsSmall
 	movs r0, #0xa
 	bl PrintHelpBarText
 	movs r0, #0
 	b _081D02FA
-_081D0298:
+.LLoopedTask_OpenRibbonsSummaryMenu_Case8:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1057,7 +1057,7 @@ _081D0298:
 	bl PokenavFadeScreen
 	movs r0, #0
 	b _081D02FA
-_081D02EC:
+.LLoopedTask_OpenRibbonsSummaryMenu_Case9:
 	bl IsDma3ManagerBusyWithBgCopy_
 	cmp r0, #0
 	beq _081D02F8
@@ -1120,21 +1120,21 @@ LoopedTask_SwitchRibbonsSummaryMon: @ 0x081D0334
 	.align 2, 0
 _081D0350: .4byte 0x081D0354
 _081D0354: @ jump table
-	.4byte _081D0370 @ case 0
-	.4byte _081D0380 @ case 1
-	.4byte _081D0394 @ case 2
-	.4byte _081D039E @ case 3
-	.4byte _081D03A8 @ case 4
-	.4byte _081D03B2 @ case 5
-	.4byte _081D03C6 @ case 6
-_081D0370:
+	.4byte .LLoopedTask_SwitchRibbonsSummaryMon_Case0 @ case 0
+	.4byte .LLoopedTask_SwitchRibbonsSummaryMon_Case1 @ case 1
+	.4byte .LLoopedTask_SwitchRibbonsSummaryMon_Case2 @ case 2
+	.4byte .LLoopedTask_SwitchRibbonsSummaryMon_Case3 @ case 3
+	.4byte .LLoopedTask_SwitchRibbonsSummaryMon_Case4 @ case 4
+	.4byte .LLoopedTask_SwitchRibbonsSummaryMon_Case5 @ case 5
+	.4byte .LLoopedTask_SwitchRibbonsSummaryMon_Case6 @ case 6
+.LLoopedTask_SwitchRibbonsSummaryMon_Case0:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r4, #0
 	bl SlideMonSpriteOff
 	movs r0, #0
 	b _081D03D6
-_081D0380:
+.LLoopedTask_SwitchRibbonsSummaryMon_Case1:
 	adds r0, r4, #0
 	bl IsMonSpriteAnimating
 	cmp r0, #0
@@ -1143,22 +1143,22 @@ _081D0380:
 	bl sub_081D06A0
 	movs r0, #1
 	b _081D03D6
-_081D0394:
+.LLoopedTask_SwitchRibbonsSummaryMon_Case2:
 	adds r0, r4, #0
 	bl DrawAllRibbonsSmall
 	movs r0, #1
 	b _081D03D6
-_081D039E:
+.LLoopedTask_SwitchRibbonsSummaryMon_Case3:
 	adds r0, r4, #0
 	bl sub_081D081C
 	movs r0, #1
 	b _081D03D6
-_081D03A8:
+.LLoopedTask_SwitchRibbonsSummaryMon_Case4:
 	adds r0, r4, #0
 	bl PrintCurrentMonRibbonCount
 	movs r0, #1
 	b _081D03D6
-_081D03B2:
+.LLoopedTask_SwitchRibbonsSummaryMon_Case5:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1167,7 +1167,7 @@ _081D03B2:
 	bl SlideMonSpriteOn
 	movs r0, #0
 	b _081D03D6
-_081D03C6:
+.LLoopedTask_SwitchRibbonsSummaryMon_Case6:
 	adds r0, r4, #0
 	bl IsMonSpriteAnimating
 	cmp r0, #0

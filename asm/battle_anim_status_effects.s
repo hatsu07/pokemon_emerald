@@ -681,20 +681,20 @@ _080A9A6C:
 _080A9A78: .4byte 0x02024174
 _080A9A7C: .4byte 0x080A9A80
 _080A9A80: @ jump table
-	.4byte _080A9B30 @ case 0
-	.4byte _080A9B36 @ case 1
-	.4byte _080A9B3C @ case 2
-	.4byte _080A9B42 @ case 3
-	.4byte _080A9B48 @ case 4
-	.4byte _080A9B4E @ case 5
-	.4byte _080A9B54 @ case 6
-	.4byte _080A9B5A @ case 7
-	.4byte _080A9B60 @ case 8
-	.4byte _080A9B66 @ case 9
-	.4byte _080A9B6C @ case 10
-	.4byte _080A9B72 @ case 11
-	.4byte _080A9B78 @ case 12
-	.4byte _080A9B7E @ case 13
+	.4byte .LAnimTask_StatsChange_Case0 @ case 0
+	.4byte .LAnimTask_StatsChange_Case1 @ case 1
+	.4byte .LAnimTask_StatsChange_Case2 @ case 2
+	.4byte .LAnimTask_StatsChange_Case3 @ case 3
+	.4byte .LAnimTask_StatsChange_Case4 @ case 4
+	.4byte .LAnimTask_StatsChange_Case5 @ case 5
+	.4byte .LAnimTask_StatsChange_Case6 @ case 6
+	.4byte .LAnimTask_StatsChange_Case7 @ case 7
+	.4byte .LAnimTask_StatsChange_Case8 @ case 8
+	.4byte .LAnimTask_StatsChange_Case9 @ case 9
+	.4byte .LAnimTask_StatsChange_Case10 @ case 10
+	.4byte .LAnimTask_StatsChange_Case11 @ case 11
+	.4byte .LAnimTask_StatsChange_Case12 @ case 12
+	.4byte .LAnimTask_StatsChange_Case13 @ case 13
 	.4byte _080A9BF0 @ case 14
 	.4byte _080A9BF0 @ case 15
 	.4byte _080A9BF0 @ case 16
@@ -705,158 +705,158 @@ _080A9A80: @ jump table
 	.4byte _080A9BF0 @ case 21
 	.4byte _080A9BF0 @ case 22
 	.4byte _080A9BF0 @ case 23
-	.4byte _080A9B84 @ case 24
-	.4byte _080A9B88 @ case 25
-	.4byte _080A9B8C @ case 26
-	.4byte _080A9B90 @ case 27
-	.4byte _080A9B94 @ case 28
-	.4byte _080A9B98 @ case 29
-	.4byte _080A9B9C @ case 30
-	.4byte _080A9BA0 @ case 31
-	.4byte _080A9BA8 @ case 32
-	.4byte _080A9BB0 @ case 33
-	.4byte _080A9BB8 @ case 34
-	.4byte _080A9BC0 @ case 35
-	.4byte _080A9BC8 @ case 36
-	.4byte _080A9BD0 @ case 37
+	.4byte .LAnimTask_StatsChange_Case24 @ case 24
+	.4byte .LAnimTask_StatsChange_Case25 @ case 25
+	.4byte .LAnimTask_StatsChange_Case26 @ case 26
+	.4byte .LAnimTask_StatsChange_Case27 @ case 27
+	.4byte .LAnimTask_StatsChange_Case28 @ case 28
+	.4byte .LAnimTask_StatsChange_Case29 @ case 29
+	.4byte .LAnimTask_StatsChange_Case30 @ case 30
+	.4byte .LAnimTask_StatsChange_Case31 @ case 31
+	.4byte .LAnimTask_StatsChange_Case32 @ case 32
+	.4byte .LAnimTask_StatsChange_Case33 @ case 33
+	.4byte .LAnimTask_StatsChange_Case34 @ case 34
+	.4byte .LAnimTask_StatsChange_Case35 @ case 35
+	.4byte .LAnimTask_StatsChange_Case36 @ case 36
+	.4byte .LAnimTask_StatsChange_Case37 @ case 37
 	.4byte _080A9BF0 @ case 38
 	.4byte _080A9BF0 @ case 39
-	.4byte _080A9BD8 @ case 40
-	.4byte _080A9BDC @ case 41
-	.4byte _080A9BE0 @ case 42
-	.4byte _080A9BE8 @ case 43
-_080A9B30:
+	.4byte .LAnimTask_StatsChange_Case40 @ case 40
+	.4byte .LAnimTask_StatsChange_Case41 @ case 41
+	.4byte .LAnimTask_StatsChange_Case42 @ case 42
+	.4byte .LAnimTask_StatsChange_Case43 @ case 43
+.LAnimTask_StatsChange_Case0:
 	movs r5, #0
 	movs r2, #0
 	b _080A9BF8
-_080A9B36:
+.LAnimTask_StatsChange_Case1:
 	movs r5, #0
 	movs r2, #1
 	b _080A9BF8
-_080A9B3C:
+.LAnimTask_StatsChange_Case2:
 	movs r5, #0
 	movs r2, #3
 	b _080A9BF8
-_080A9B42:
+.LAnimTask_StatsChange_Case3:
 	movs r5, #0
 	movs r2, #5
 	b _080A9BF8
-_080A9B48:
+.LAnimTask_StatsChange_Case4:
 	movs r5, #0
 	movs r2, #6
 	b _080A9BF8
-_080A9B4E:
+.LAnimTask_StatsChange_Case5:
 	movs r5, #0
 	movs r2, #2
 	b _080A9BF8
-_080A9B54:
+.LAnimTask_StatsChange_Case6:
 	movs r5, #0
 	movs r2, #4
 	b _080A9BF8
-_080A9B5A:
+.LAnimTask_StatsChange_Case7:
 	movs r5, #1
 	movs r2, #0
 	b _080A9BF8
-_080A9B60:
+.LAnimTask_StatsChange_Case8:
 	movs r5, #1
 	movs r2, #1
 	b _080A9BF8
-_080A9B66:
+.LAnimTask_StatsChange_Case9:
 	movs r5, #1
 	movs r2, #3
 	b _080A9BF8
-_080A9B6C:
+.LAnimTask_StatsChange_Case10:
 	movs r5, #1
 	movs r2, #5
 	b _080A9BF8
-_080A9B72:
+.LAnimTask_StatsChange_Case11:
 	movs r5, #1
 	movs r2, #6
 	b _080A9BF8
-_080A9B78:
+.LAnimTask_StatsChange_Case12:
 	movs r5, #1
 	movs r2, #2
 	b _080A9BF8
-_080A9B7E:
+.LAnimTask_StatsChange_Case13:
 	movs r5, #1
 	movs r2, #4
 	b _080A9BF8
-_080A9B84:
+.LAnimTask_StatsChange_Case24:
 	movs r5, #0
 	b _080A9BA2
-_080A9B88:
+.LAnimTask_StatsChange_Case25:
 	movs r5, #0
 	b _080A9BAA
-_080A9B8C:
+.LAnimTask_StatsChange_Case26:
 	movs r5, #0
 	b _080A9BB2
-_080A9B90:
+.LAnimTask_StatsChange_Case27:
 	movs r5, #0
 	b _080A9BBA
-_080A9B94:
+.LAnimTask_StatsChange_Case28:
 	movs r5, #0
 	b _080A9BC2
-_080A9B98:
+.LAnimTask_StatsChange_Case29:
 	movs r5, #0
 	b _080A9BCA
-_080A9B9C:
+.LAnimTask_StatsChange_Case30:
 	movs r5, #0
 	b _080A9BD2
-_080A9BA0:
+.LAnimTask_StatsChange_Case31:
 	movs r5, #1
 _080A9BA2:
 	movs r2, #0
 	movs r3, #1
 	b _080A9BF8
-_080A9BA8:
+.LAnimTask_StatsChange_Case32:
 	movs r5, #1
 _080A9BAA:
 	movs r2, #1
 	movs r3, #1
 	b _080A9BF8
-_080A9BB0:
+.LAnimTask_StatsChange_Case33:
 	movs r5, #1
 _080A9BB2:
 	movs r2, #3
 	movs r3, #1
 	b _080A9BF8
-_080A9BB8:
+.LAnimTask_StatsChange_Case34:
 	movs r5, #1
 _080A9BBA:
 	movs r2, #5
 	movs r3, #1
 	b _080A9BF8
-_080A9BC0:
+.LAnimTask_StatsChange_Case35:
 	movs r5, #1
 _080A9BC2:
 	movs r2, #6
 	movs r3, #1
 	b _080A9BF8
-_080A9BC8:
+.LAnimTask_StatsChange_Case36:
 	movs r5, #1
 _080A9BCA:
 	movs r2, #2
 	movs r3, #1
 	b _080A9BF8
-_080A9BD0:
+.LAnimTask_StatsChange_Case37:
 	movs r5, #1
 _080A9BD2:
 	movs r2, #4
 	movs r3, #1
 	b _080A9BF8
-_080A9BD8:
+.LAnimTask_StatsChange_Case40:
 	movs r5, #0
 	b _080A9BE2
-_080A9BDC:
+.LAnimTask_StatsChange_Case41:
 	movs r5, #0
 	b _080A9BEA
-_080A9BE0:
+.LAnimTask_StatsChange_Case42:
 	movs r5, #1
 _080A9BE2:
 	movs r2, #0xff
 	movs r3, #0
 	b _080A9BF8
-_080A9BE8:
+.LAnimTask_StatsChange_Case43:
 	movs r5, #1
 _080A9BEA:
 	movs r2, #0xff

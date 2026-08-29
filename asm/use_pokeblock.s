@@ -207,23 +207,23 @@ _081661A0:
 _081661AC: .4byte 0x0203B95C
 _081661B0: .4byte 0x081661B4
 _081661B4: @ jump table
-	.4byte _081661F4 @ case 0
-	.4byte _08166218 @ case 1
-	.4byte _08166222 @ case 2
-	.4byte _08166240 @ case 3
-	.4byte _08166270 @ case 4
-	.4byte _08166274 @ case 5
-	.4byte _08166280 @ case 6
-	.4byte _08166290 @ case 7
-	.4byte _0816629C @ case 8
-	.4byte _081662A8 @ case 9
-	.4byte _081662C4 @ case 10
-	.4byte _081662C8 @ case 11
-	.4byte _081662F0 @ case 12
-	.4byte _0816631C @ case 13
-	.4byte _08166334 @ case 14
-	.4byte _0816635C @ case 15
-_081661F4:
+	.4byte .LLoadUsePokeblockMenu_Case0 @ case 0
+	.4byte .LLoadUsePokeblockMenu_Case1 @ case 1
+	.4byte .LLoadUsePokeblockMenu_Case2 @ case 2
+	.4byte .LLoadUsePokeblockMenu_Case3 @ case 3
+	.4byte .LLoadUsePokeblockMenu_Case4 @ case 4
+	.4byte .LLoadUsePokeblockMenu_Case5 @ case 5
+	.4byte .LLoadUsePokeblockMenu_Case6 @ case 6
+	.4byte .LLoadUsePokeblockMenu_Case7 @ case 7
+	.4byte .LLoadUsePokeblockMenu_Case8 @ case 8
+	.4byte .LLoadUsePokeblockMenu_Case9 @ case 9
+	.4byte .LLoadUsePokeblockMenu_Case10 @ case 10
+	.4byte .LLoadUsePokeblockMenu_Case11 @ case 11
+	.4byte .LLoadUsePokeblockMenu_Case12 @ case 12
+	.4byte .LLoadUsePokeblockMenu_Case13 @ case 13
+	.4byte .LLoadUsePokeblockMenu_Case14 @ case 14
+	.4byte .LLoadUsePokeblockMenu_Case15 @ case 15
+.LLoadUsePokeblockMenu_Case0:
 	ldr r2, _0816620C
 	ldr r0, [r2]
 	ldr r1, _08166210
@@ -239,11 +239,11 @@ _081661F4:
 _0816620C: .4byte 0x0203B978
 _08166210: .4byte 0x00007B10
 _08166214: .4byte 0x00007C58
-_08166218:
+.LLoadUsePokeblockMenu_Case1:
 	bl ResetSpriteData
 	bl FreeAllSpritePalettes
 	b _08166348
-_08166222:
+.LLoadUsePokeblockMenu_Case2:
 	movs r0, #0
 	bl SetVBlankCallback
 	movs r0, #0
@@ -256,7 +256,7 @@ _08166222:
 	b _08166348
 	.align 2, 0
 _0816623C: .4byte 0x05006000
-_08166240:
+.LLoadUsePokeblockMenu_Case3:
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
 	ldr r1, _08166268
@@ -274,16 +274,16 @@ _08166240:
 	.align 2, 0
 _08166268: .4byte sBgTemplates
 _0816626C: .4byte sWindowTemplates
-_08166270:
+.LLoadUsePokeblockMenu_Case4:
 	ldr r1, [r2]
 	b _0816634C
-_08166274:
+.LLoadUsePokeblockMenu_Case5:
 	bl LoadConditionTitle
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08166362
 	b _08166348
-_08166280:
+.LLoadUsePokeblockMenu_Case6:
 	ldr r1, _0816628C
 	movs r0, #0x14
 	strh r0, [r1]
@@ -291,18 +291,18 @@ _08166280:
 	b _08166348
 	.align 2, 0
 _0816628C: .4byte 0x03002350
-_08166290:
+.LLoadUsePokeblockMenu_Case7:
 	bl LoadUsePokeblockMenuGfx
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08166362
 	b _08166348
-_0816629C:
+.LLoadUsePokeblockMenu_Case8:
 	movs r0, #0
 	bl UpdateMonPic
 	bl LoadAndCreateSelectionIcons
 	b _08166348
-_081662A8:
+.LLoadUsePokeblockMenu_Case9:
 	ldr r0, _081662BC
 	ldr r0, [r0]
 	ldr r1, _081662C0
@@ -315,10 +315,10 @@ _081662A8:
 	.align 2, 0
 _081662BC: .4byte 0x0203B978
 _081662C0: .4byte 0x00007B0E
-_081662C4:
+.LLoadUsePokeblockMenu_Case10:
 	ldr r1, [r2]
 	b _0816634C
-_081662C8:
+.LLoadUsePokeblockMenu_Case11:
 	ldr r5, _081662E4
 	ldr r1, [r5]
 	ldr r4, _081662E8
@@ -334,7 +334,7 @@ _081662C8:
 _081662E4: .4byte 0x0203B978
 _081662E8: .4byte 0x00007C58
 _081662EC: .4byte 0x00007C6C
-_081662F0:
+.LLoadUsePokeblockMenu_Case12:
 	ldr r4, _08166314
 	ldr r0, [r4]
 	ldr r1, _08166318
@@ -354,7 +354,7 @@ _081662F0:
 	.align 2, 0
 _08166314: .4byte 0x0203B978
 _08166318: .4byte 0x00007C58
-_0816631C:
+.LLoadUsePokeblockMenu_Case13:
 	ldr r0, _0816632C
 	ldr r0, [r0]
 	ldr r2, _08166330
@@ -364,7 +364,7 @@ _0816631C:
 	.align 2, 0
 _0816632C: .4byte 0x0203B978
 _08166330: .4byte 0x00007C58
-_08166334:
+.LLoadUsePokeblockMenu_Case14:
 	movs r0, #0
 	movs r1, #1
 	bl UpdateMonInfoText
@@ -383,7 +383,7 @@ _0816634C:
 	b _08166362
 	.align 2, 0
 _08166358: .4byte 0x0203B95C
-_0816635C:
+.LLoadUsePokeblockMenu_Case15:
 	ldr r0, _0816636C
 	bl SetUsePokeblockCallback
 _08166362:
@@ -510,15 +510,15 @@ _08166450:
 _0816645C: .4byte 0x0203B95C
 _08166460: .4byte 0x08166464
 _08166464: @ jump table
-	.4byte _08166484 @ case 0
-	.4byte _08166568 @ case 1
+	.4byte .LUsePokeblockMenu_Case0 @ case 0
+	.4byte .LUsePokeblockMenu_Case1 @ case 1
 	.4byte _0816661A @ case 2
-	.4byte _08166594 @ case 3
+	.4byte .LUsePokeblockMenu_Case3 @ case 3
 	.4byte _0816661A @ case 4
-	.4byte _081665A0 @ case 5
-	.4byte _081665B8 @ case 6
-	.4byte _08166600 @ case 7
-_08166484:
+	.4byte .LUsePokeblockMenu_Case5 @ case 5
+	.4byte .LUsePokeblockMenu_Case6 @ case 6
+	.4byte .LUsePokeblockMenu_Case7 @ case 7
+.LUsePokeblockMenu_Case0:
 	ldr r2, _081664B4
 	ldrh r1, [r2, #0x2c]
 	movs r0, #0x40
@@ -619,7 +619,7 @@ _08166558:
 	b _08166618
 	.align 2, 0
 _08166564: .4byte 0x0203B95C
-_08166568:
+.LUsePokeblockMenu_Case1:
 	ldr r0, _08166588
 	ldr r0, [r0]
 	ldr r1, _0816658C
@@ -638,13 +638,13 @@ _08166568:
 _08166588: .4byte 0x0203B978
 _0816658C: .4byte 0x00008044
 _08166590: .4byte 0x0203B95C
-_08166594:
+.LUsePokeblockMenu_Case3:
 	ldr r0, _0816659C
 	bl SetUsePokeblockCallback
 	b _0816661A
 	.align 2, 0
 _0816659C: .4byte 0x081669F9
-_081665A0:
+.LUsePokeblockMenu_Case5:
 	bl AskUsePokeblock
 	ldr r0, _081665B4
 	ldr r1, [r0]
@@ -655,7 +655,7 @@ _081665A0:
 	b _0816661A
 	.align 2, 0
 _081665B4: .4byte 0x0203B95C
-_081665B8:
+.LUsePokeblockMenu_Case6:
 	bl HandleAskUsePokeblockInput
 	lsls r0, r0, #0x18
 	asrs r1, r0, #0x18
@@ -691,7 +691,7 @@ _081665F4:
 	b _0816661A
 	.align 2, 0
 _081665FC: .4byte 0x08166629
-_08166600:
+.LUsePokeblockMenu_Case7:
 	ldr r0, _08166620
 	ldrh r1, [r0, #0x2e]
 	movs r0, #3
@@ -833,14 +833,14 @@ _08166718:
 _08166724: .4byte 0x0203B95C
 _08166728: .4byte 0x0816672C
 _0816672C: @ jump table
-	.4byte _08166748 @ case 0
-	.4byte _0816677E @ case 1
+	.4byte .LShowUsePokeblockMenuForResults_Case0 @ case 0
+	.4byte .LShowUsePokeblockMenuForResults_Case1 @ case 1
 	.4byte _08166824 @ case 2
-	.4byte _081667AC @ case 3
-	.4byte _081667BA @ case 4
-	.4byte _081667D4 @ case 5
-	.4byte _08166800 @ case 6
-_08166748:
+	.4byte .LShowUsePokeblockMenuForResults_Case3 @ case 3
+	.4byte .LShowUsePokeblockMenuForResults_Case4 @ case 4
+	.4byte .LShowUsePokeblockMenuForResults_Case5 @ case 5
+	.4byte .LShowUsePokeblockMenuForResults_Case6 @ case 6
+.LShowUsePokeblockMenuForResults_Case0:
 	ldr r0, _08166768
 	ldr r0, [r0]
 	ldr r1, _0816676C
@@ -866,7 +866,7 @@ _08166774:
 	movs r1, #3
 	strb r1, [r0]
 	b _08166824
-_0816677E:
+.LShowUsePokeblockMenuForResults_Case1:
 	ldr r0, _081667A0
 	ldr r0, [r0]
 	ldr r1, _081667A4
@@ -886,14 +886,14 @@ _0816677E:
 _081667A0: .4byte 0x0203B978
 _081667A4: .4byte 0x00008044
 _081667A8: .4byte 0x0203B95C
-_081667AC:
+.LShowUsePokeblockMenuForResults_Case3:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0x10
 	movs r2, #0
 	bl BlendPalettes
 	b _081667EA
-_081667BA:
+.LShowUsePokeblockMenuForResults_Case4:
 	movs r0, #0
 	bl ShowBg
 	movs r0, #1
@@ -903,7 +903,7 @@ _081667BA:
 	movs r0, #2
 	bl ShowBg
 	b _081667EA
-_081667D4:
+.LShowUsePokeblockMenuForResults_Case5:
 	ldr r0, _081667F8
 	bl SetVBlankCallback
 	movs r0, #1
@@ -925,7 +925,7 @@ _081667EE:
 	.align 2, 0
 _081667F8: .4byte 0x0816614D
 _081667FC: .4byte 0x0203B95C
-_08166800:
+.LShowUsePokeblockMenuForResults_Case6:
 	ldr r0, _0816682C
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -975,13 +975,13 @@ _08166852:
 _0816685C: .4byte 0x0203B95C
 _08166860: .4byte 0x08166864
 _08166864: @ jump table
-	.4byte _0816687C @ case 0
-	.4byte _081668B8 @ case 1
-	.4byte _081668CC @ case 2
-	.4byte _08166920 @ case 3
-	.4byte _081669A0 @ case 4
-	.4byte _081669C2 @ case 5
-_0816687C:
+	.4byte .LShowPokeblockResults_Case0 @ case 0
+	.4byte .LShowPokeblockResults_Case1 @ case 1
+	.4byte .LShowPokeblockResults_Case2 @ case 2
+	.4byte .LShowPokeblockResults_Case3 @ case 3
+	.4byte .LShowPokeblockResults_Case4 @ case 4
+	.4byte .LShowPokeblockResults_Case5 @ case 5
+.LShowPokeblockResults_Case0:
 	ldr r4, [r5]
 	ldr r3, _081668A8
 	str r3, [r4, #0xc]
@@ -1008,7 +1008,7 @@ _081668A8: .4byte 0x02024190
 _081668AC: .4byte 0x0203B978
 _081668B0: .4byte 0x00008041
 _081668B4: .4byte 0x00007B1C
-_081668B8:
+.LShowPokeblockResults_Case1:
 	ldr r0, _081668C8
 	ldrh r1, [r0, #0x2e]
 	movs r0, #3
@@ -1020,7 +1020,7 @@ _081668C6:
 	b _081669B6
 	.align 2, 0
 _081668C8: .4byte 0x03002360
-_081668CC:
+.LShowPokeblockResults_Case2:
 	bl CalculateConditionEnhancements
 	ldr r6, _0816690C
 	ldr r0, [r6]
@@ -1054,7 +1054,7 @@ _08166910: .4byte 0x0203B978
 _08166914: .4byte 0x00007CA8
 _08166918: .4byte 0x00007C58
 _0816691C: .4byte 0x00007FB3
-_08166920:
+.LShowPokeblockResults_Case3:
 	ldr r5, _08166984
 	ldr r0, [r5]
 	ldr r1, _08166988
@@ -1110,7 +1110,7 @@ _08166990: .4byte 0x00008040
 _08166994: .4byte 0x00007FB3
 _08166998: .4byte 0x00007B1C
 _0816699C: .4byte 0x0203B95C
-_081669A0:
+.LShowPokeblockResults_Case4:
 	ldr r1, [r5]
 	adds r1, #0x52
 	ldrb r0, [r1]
@@ -1129,7 +1129,7 @@ _081669B8:
 	adds r0, #1
 	strb r0, [r1]
 	b _081669E6
-_081669C2:
+.LShowPokeblockResults_Case5:
 	ldr r0, _081669EC
 	ldrh r1, [r0, #0x2e]
 	movs r0, #3
@@ -2855,19 +2855,19 @@ _08167754: .4byte 0x0203B978
 _08167758: .4byte 0x00008048
 _0816775C: .4byte 0x08167760
 _08167760: @ jump table
-	.4byte _08167790 @ case 0
-	.4byte _08167808 @ case 1
-	.4byte _0816783C @ case 2
-	.4byte _0816784C @ case 3
-	.4byte _08167860 @ case 4
-	.4byte _08167878 @ case 5
-	.4byte _081678A0 @ case 6
-	.4byte _081678B4 @ case 7
-	.4byte _081678D8 @ case 8
-	.4byte _081678F0 @ case 9
-	.4byte _08167920 @ case 10
-	.4byte _0816793C @ case 11
-_08167790:
+	.4byte .LLoadUsePokeblockMenuGfx_Case0 @ case 0
+	.4byte .LLoadUsePokeblockMenuGfx_Case1 @ case 1
+	.4byte .LLoadUsePokeblockMenuGfx_Case2 @ case 2
+	.4byte .LLoadUsePokeblockMenuGfx_Case3 @ case 3
+	.4byte .LLoadUsePokeblockMenuGfx_Case4 @ case 4
+	.4byte .LLoadUsePokeblockMenuGfx_Case5 @ case 5
+	.4byte .LLoadUsePokeblockMenuGfx_Case6 @ case 6
+	.4byte .LLoadUsePokeblockMenuGfx_Case7 @ case 7
+	.4byte .LLoadUsePokeblockMenuGfx_Case8 @ case 8
+	.4byte .LLoadUsePokeblockMenuGfx_Case9 @ case 9
+	.4byte .LLoadUsePokeblockMenuGfx_Case10 @ case 10
+	.4byte .LLoadUsePokeblockMenuGfx_Case11 @ case 11
+.LLoadUsePokeblockMenuGfx_Case0:
 	movs r0, #0
 	movs r1, #0
 	movs r2, #0
@@ -2915,7 +2915,7 @@ _08167790:
 	.align 2, 0
 _08167800: .4byte 0x00007040
 _08167804: .4byte 0x0000040B
-_08167808:
+.LLoadUsePokeblockMenuGfx_Case1:
 	ldr r4, _08167830
 	movs r0, #0xfa
 	lsls r0, r0, #4
@@ -2936,14 +2936,14 @@ _08167808:
 _08167830: .4byte 0x0203B970
 _08167834: .4byte 0x0203B96C
 _08167838: .4byte 0x0203B974
-_0816783C:
+.LLoadUsePokeblockMenuGfx_Case2:
 	ldr r0, _08167844
 	ldr r1, _08167848
 	b _081678A4
 	.align 2, 0
 _08167844: .4byte sMonFrame_Tilemap
 _08167848: .4byte 0x0203B974
-_0816784C:
+.LLoadUsePokeblockMenuGfx_Case3:
 	ldr r1, _0816785C
 	movs r0, #3
 	movs r2, #0xe0
@@ -2952,7 +2952,7 @@ _0816784C:
 	b _08167982
 	.align 2, 0
 _0816785C: .4byte sMonFrame_Gfx
-_08167860:
+.LLoadUsePokeblockMenuGfx_Case4:
 	ldr r0, _08167874
 	ldr r1, [r0]
 	movs r2, #0xa0
@@ -2963,7 +2963,7 @@ _08167860:
 	b _08167982
 	.align 2, 0
 _08167874: .4byte 0x0203B974
-_08167878:
+.LLoadUsePokeblockMenuGfx_Case5:
 	ldr r0, _08167890
 	movs r1, #0xd0
 	movs r2, #0x20
@@ -2980,7 +2980,7 @@ _08167890: .4byte sMonFrame_Pal
 _08167894: .4byte 0x0203B978
 _08167898: .4byte 0x00007B0E
 _0816789C: .4byte 0x0000FFB0
-_081678A0:
+.LLoadUsePokeblockMenuGfx_Case6:
 	ldr r0, _081678AC
 	ldr r1, _081678B0
 _081678A4:
@@ -2990,7 +2990,7 @@ _081678A4:
 	.align 2, 0
 _081678AC: .4byte gUsePokeblockGraph_Gfx
 _081678B0: .4byte 0x0203B970
-_081678B4:
+.LLoadUsePokeblockMenuGfx_Case7:
 	ldr r0, _081678CC
 	ldr r1, _081678D0
 	ldr r1, [r1]
@@ -3004,7 +3004,7 @@ _081678B4:
 _081678CC: .4byte gUsePokeblockGraph_Tilemap
 _081678D0: .4byte 0x0203B96C
 _081678D4: .4byte gUsePokeblockGraph_Pal
-_081678D8:
+.LLoadUsePokeblockMenuGfx_Case8:
 	ldr r0, _081678EC
 	ldr r1, [r0]
 	movs r2, #0xfa
@@ -3016,7 +3016,7 @@ _081678D8:
 	b _08167982
 	.align 2, 0
 _081678EC: .4byte 0x0203B970
-_081678F0:
+.LLoadUsePokeblockMenuGfx_Case9:
 	ldr r0, _08167918
 	ldr r1, [r0]
 	movs r0, #1
@@ -3036,7 +3036,7 @@ _081678F0:
 	.align 2, 0
 _08167918: .4byte 0x0203B96C
 _0816791C: .4byte sNatureWindowTilemap
-_08167920:
+.LLoadUsePokeblockMenuGfx_Case10:
 	ldr r0, _08167930
 	ldr r1, _08167934
 	ldr r1, [r1]
@@ -3048,7 +3048,7 @@ _08167920:
 _08167930: .4byte sGraphData_Tilemap
 _08167934: .4byte 0x0203B978
 _08167938: .4byte 0x00007304
-_0816793C:
+.LLoadUsePokeblockMenuGfx_Case11:
 	ldr r0, _0816796C
 	ldr r1, [r0]
 	ldr r0, _08167970

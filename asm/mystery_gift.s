@@ -1071,27 +1071,27 @@ MysteryGift_GetCardStatFromLinkData: @ 0x0801B244
 	.align 2, 0
 _0801B258: .4byte 0x0801B25C
 _0801B25C: @ jump table
-	.4byte _0801B270 @ case 0
-	.4byte _0801B274 @ case 1
-	.4byte _0801B278 @ case 2
-	.4byte _0801B27C @ case 3
-	.4byte _0801B288 @ case 4
-_0801B270:
+	.4byte .LMysteryGift_GetCardStatFromLinkData_Case0 @ case 0
+	.4byte .LMysteryGift_GetCardStatFromLinkData_Case1 @ case 1
+	.4byte .LMysteryGift_GetCardStatFromLinkData_Case2 @ case 2
+	.4byte .LMysteryGift_GetCardStatFromLinkData_Case3 @ case 3
+	.4byte .LMysteryGift_GetCardStatFromLinkData_Case4 @ case 4
+.LMysteryGift_GetCardStatFromLinkData_Case0:
 	ldrh r0, [r2, #0x20]
 	b _0801B29E
-_0801B274:
+.LMysteryGift_GetCardStatFromLinkData_Case1:
 	ldrh r0, [r2, #0x22]
 	b _0801B29E
-_0801B278:
+.LMysteryGift_GetCardStatFromLinkData_Case2:
 	ldrh r0, [r2, #0x24]
 	b _0801B29E
-_0801B27C:
+.LMysteryGift_GetCardStatFromLinkData_Case3:
 	adds r0, r2, #0
 	bl GetNumStampsInLinkData
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	b _0801B29E
-_0801B288:
+.LMysteryGift_GetCardStatFromLinkData_Case4:
 	adds r0, r2, #0
 	adds r0, #0x44
 	ldrb r0, [r0]
@@ -1206,12 +1206,12 @@ mevent_081445C0: @ 0x0801B354
 	.align 2, 0
 _0801B364: .4byte 0x0801B368
 _0801B368: @ jump table
-	.4byte _0801B37C @ case 0
-	.4byte _0801B3A4 @ case 1
-	.4byte _0801B3CC @ case 2
-	.4byte _0801B3F4 @ case 3
-	.4byte _0801B418 @ case 4
-_0801B37C:
+	.4byte .Lmevent_081445C0_Case0 @ case 0
+	.4byte .Lmevent_081445C0_Case1 @ case 1
+	.4byte .Lmevent_081445C0_Case2 @ case 2
+	.4byte .Lmevent_081445C0_Case3 @ case 3
+	.4byte .Lmevent_081445C0_Case4 @ case 4
+.Lmevent_081445C0_Case0:
 	ldr r0, _0801B398
 	ldr r2, [r0]
 	ldr r1, _0801B39C
@@ -1229,7 +1229,7 @@ _0801B37C:
 _0801B398: .4byte 0x03005AEC
 _0801B39C: .4byte 0x00003314
 _0801B3A0: .4byte 0x000033BC
-_0801B3A4:
+.Lmevent_081445C0_Case1:
 	ldr r0, _0801B3C0
 	ldr r2, [r0]
 	ldr r1, _0801B3C4
@@ -1247,7 +1247,7 @@ _0801B3A4:
 _0801B3C0: .4byte 0x03005AEC
 _0801B3C4: .4byte 0x00003314
 _0801B3C8: .4byte 0x000033BC
-_0801B3CC:
+.Lmevent_081445C0_Case2:
 	ldr r0, _0801B3E8
 	ldr r2, [r0]
 	ldr r1, _0801B3EC
@@ -1265,7 +1265,7 @@ _0801B3CC:
 _0801B3E8: .4byte 0x03005AEC
 _0801B3EC: .4byte 0x00003314
 _0801B3F0: .4byte 0x000033BC
-_0801B3F4:
+.Lmevent_081445C0_Case3:
 	ldr r0, _0801B410
 	ldr r0, [r0]
 	ldr r1, _0801B414
@@ -1282,7 +1282,7 @@ _0801B3F4:
 	.align 2, 0
 _0801B410: .4byte 0x03005AEC
 _0801B414: .4byte 0x00003314
-_0801B418:
+.Lmevent_081445C0_Case4:
 	ldr r0, _0801B430
 	ldr r0, [r0]
 	ldr r1, _0801B434

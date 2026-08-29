@@ -882,12 +882,12 @@ _081145CA:
 _081145D4: .4byte 0x03005B60
 _081145D8: .4byte 0x081145DC
 _081145DC: @ jump table
-	.4byte _081145F0 @ case 0
-	.4byte _08114652 @ case 1
-	.4byte _0811466C @ case 2
-	.4byte _081146A8 @ case 3
-	.4byte _081146BC @ case 4
-_081145F0:
+	.4byte .LAnimTask_MoveAttackerMementoShadow_Step_Case0 @ case 0
+	.4byte .LAnimTask_MoveAttackerMementoShadow_Step_Case1 @ case 1
+	.4byte .LAnimTask_MoveAttackerMementoShadow_Step_Case2 @ case 2
+	.4byte .LAnimTask_MoveAttackerMementoShadow_Step_Case3 @ case 3
+	.4byte .LAnimTask_MoveAttackerMementoShadow_Step_Case4 @ case 4
+.LAnimTask_MoveAttackerMementoShadow_Step_Case0:
 	ldrh r0, [r4, #0xa]
 	adds r0, #1
 	strh r0, [r4, #0xa]
@@ -938,7 +938,7 @@ _0811462E:
 	cmp r0, #8
 	bne _081146C2
 	b _081146AE
-_08114652:
+.LAnimTask_MoveAttackerMementoShadow_Step_Case1:
 	ldrh r0, [r4, #0x10]
 	subs r0, #8
 	strh r0, [r4, #0x10]
@@ -951,7 +951,7 @@ _08114652:
 	cmp r1, r0
 	bge _081146C2
 	b _081146AE
-_0811466C:
+.LAnimTask_MoveAttackerMementoShadow_Step_Case2:
 	ldrh r0, [r4, #0x10]
 	subs r0, #8
 	strh r0, [r4, #0x10]
@@ -982,7 +982,7 @@ _0811468E:
 	b _081146AE
 	.align 2, 0
 _081146A4: .4byte 0x02022AD8
-_081146A8:
+.LAnimTask_MoveAttackerMementoShadow_Step_Case3:
 	ldr r1, _081146B8
 	movs r0, #3
 	strb r0, [r1, #0x15]
@@ -993,7 +993,7 @@ _081146AE:
 	b _081146C2
 	.align 2, 0
 _081146B8: .4byte 0x020397C8
-_081146BC:
+.LAnimTask_MoveAttackerMementoShadow_Step_Case4:
 	adds r0, r2, #0
 	bl DestroyAnimVisualTask
 _081146C2:
@@ -1028,12 +1028,12 @@ _081146E4:
 _081146F0: .4byte 0x03005B60
 _081146F4: .4byte 0x081146F8
 _081146F8: @ jump table
-	.4byte _0811470C @ case 0
-	.4byte _08114790 @ case 1
-	.4byte _081147D4 @ case 2
-	.4byte _08114840 @ case 3
-	.4byte _081148A8 @ case 4
-_0811470C:
+	.4byte .LAnimTask_MoveTargetMementoShadow_Case0 @ case 0
+	.4byte .LAnimTask_MoveTargetMementoShadow_Case1 @ case 1
+	.4byte .LAnimTask_MoveTargetMementoShadow_Case2 @ case 2
+	.4byte .LAnimTask_MoveTargetMementoShadow_Case3 @ case 3
+	.4byte .LAnimTask_MoveTargetMementoShadow_Case4 @ case 4
+.LAnimTask_MoveTargetMementoShadow_Case0:
 	bl IsContest
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1089,7 +1089,7 @@ _0811477E:
 	.align 2, 0
 _08114788: .4byte 0x00003F44
 _0811478C: .4byte 0x02022ACC
-_08114790:
+.LAnimTask_MoveTargetMementoShadow_Case1:
 	movs r1, #0xe
 	ldrsh r0, [r5, r1]
 	cmp r0, #1
@@ -1122,7 +1122,7 @@ _081147C8:
 	b _08114894
 	.align 2, 0
 _081147D0: .4byte 0x02022AD2
-_081147D4:
+.LAnimTask_MoveTargetMementoShadow_Case2:
 	ldr r4, _08114820
 	ldrb r0, [r4]
 	movs r1, #1
@@ -1174,7 +1174,7 @@ _0811482A:
 	b _08114894
 	.align 2, 0
 _0811483C: .4byte 0x0000FFC0
-_08114840:
+.LAnimTask_MoveTargetMementoShadow_Case3:
 	movs r1, #0xe
 	ldrsh r0, [r5, r1]
 	cmp r0, #1
@@ -1228,7 +1228,7 @@ _08114894:
 _0811489C: .4byte 0x0400001A
 _081148A0: .4byte 0x020388C8
 _081148A4: .4byte 0xA2600001
-_081148A8:
+.LAnimTask_MoveTargetMementoShadow_Case4:
 	movs r1, #0xe
 	ldrsh r0, [r5, r1]
 	cmp r0, #1
@@ -1304,12 +1304,12 @@ _08114932:
 _0811493C: .4byte 0x03005B60
 _08114940: .4byte 0x08114944
 _08114944: @ jump table
-	.4byte _08114958 @ case 0
-	.4byte _08114984 @ case 1
-	.4byte _081149EC @ case 2
-	.4byte _08114A4E @ case 3
-	.4byte _08114A60 @ case 4
-_08114958:
+	.4byte .LAnimTask_MoveTargetMementoShadow_Step_Case0 @ case 0
+	.4byte .LAnimTask_MoveTargetMementoShadow_Step_Case1 @ case 1
+	.4byte .LAnimTask_MoveTargetMementoShadow_Step_Case2 @ case 2
+	.4byte .LAnimTask_MoveTargetMementoShadow_Step_Case3 @ case 3
+	.4byte .LAnimTask_MoveTargetMementoShadow_Step_Case4 @ case 4
+.LAnimTask_MoveTargetMementoShadow_Step_Case0:
 	ldrh r0, [r4, #0x12]
 	adds r0, #8
 	strh r0, [r4, #0x12]
@@ -1333,7 +1333,7 @@ _0811496E:
 	b _08114A82
 _08114982:
 	b _08114A54
-_08114984:
+.LAnimTask_MoveTargetMementoShadow_Step_Case1:
 	movs r3, #0x26
 	ldrsh r0, [r4, r3]
 	movs r2, #0x24
@@ -1387,7 +1387,7 @@ _081149C6:
 	b _08114A54
 	.align 2, 0
 _081149E8: .4byte 0x02022AD8
-_081149EC:
+.LAnimTask_MoveTargetMementoShadow_Step_Case2:
 	ldrh r0, [r4, #0xa]
 	adds r0, #1
 	strh r0, [r4, #0xa]
@@ -1438,7 +1438,7 @@ _08114A2A:
 	cmp r0, #0x10
 	bne _08114A82
 	b _08114A54
-_08114A4E:
+.LAnimTask_MoveTargetMementoShadow_Step_Case3:
 	ldr r1, _08114A5C
 	movs r0, #3
 	strb r0, [r1, #0x15]
@@ -1449,7 +1449,7 @@ _08114A54:
 	b _08114A82
 	.align 2, 0
 _08114A5C: .4byte 0x020397C8
-_08114A60:
+.LAnimTask_MoveTargetMementoShadow_Step_Case4:
 	ldr r0, _08114A88
 	movs r1, #0
 	strh r1, [r0]
@@ -2269,30 +2269,30 @@ AnimTask_SetGreyscaleOrOriginalPal: @ 0x081150EC
 _0811510C: .4byte 0x020380BE
 _08115110: .4byte 0x08115114
 _08115114: @ jump table
-	.4byte _08115134 @ case 0
-	.4byte _08115134 @ case 1
-	.4byte _08115134 @ case 2
-	.4byte _08115134 @ case 3
-	.4byte _08115140 @ case 4
-	.4byte _08115144 @ case 5
-	.4byte _08115148 @ case 6
-	.4byte _0811514C @ case 7
-_08115134:
+	.4byte .LAnimTask_SetGreyscaleOrOriginalPal_Case0_1_2_3 @ case 0
+	.4byte .LAnimTask_SetGreyscaleOrOriginalPal_Case0_1_2_3 @ case 1
+	.4byte .LAnimTask_SetGreyscaleOrOriginalPal_Case0_1_2_3 @ case 2
+	.4byte .LAnimTask_SetGreyscaleOrOriginalPal_Case0_1_2_3 @ case 3
+	.4byte .LAnimTask_SetGreyscaleOrOriginalPal_Case4 @ case 4
+	.4byte .LAnimTask_SetGreyscaleOrOriginalPal_Case5 @ case 5
+	.4byte .LAnimTask_SetGreyscaleOrOriginalPal_Case6 @ case 6
+	.4byte .LAnimTask_SetGreyscaleOrOriginalPal_Case7 @ case 7
+.LAnimTask_SetGreyscaleOrOriginalPal_Case0_1_2_3:
 	ldrb r0, [r2]
 	bl GetAnimBattlerSpriteId
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
 	b _08115152
-_08115140:
+.LAnimTask_SetGreyscaleOrOriginalPal_Case4:
 	movs r4, #0
 	b _08115158
-_08115144:
+.LAnimTask_SetGreyscaleOrOriginalPal_Case5:
 	movs r4, #2
 	b _08115158
-_08115148:
+.LAnimTask_SetGreyscaleOrOriginalPal_Case6:
 	movs r4, #1
 	b _08115158
-_0811514C:
+.LAnimTask_SetGreyscaleOrOriginalPal_Case7:
 	movs r4, #3
 	b _08115158
 _08115150:

@@ -30,12 +30,12 @@ _080A5552:
 	.align 2, 0
 _080A5560: .4byte 0x080A5564
 _080A5564: @ jump table
-	.4byte _080A5578 @ case 0
-	.4byte _080A55A0 @ case 1
-	.4byte _080A5578 @ case 2
+	.4byte .LGetBattlerSpriteCoord_Case0_2 @ case 0
+	.4byte .LGetBattlerSpriteCoord_Case1 @ case 1
+	.4byte .LGetBattlerSpriteCoord_Case0_2 @ case 2
 	.4byte _080A55C8 @ case 3
 	.4byte _080A55C8 @ case 4
-_080A5578:
+.LGetBattlerSpriteCoord_Case0_2:
 	ldr r4, _080A5598
 	adds r0, r5, #0
 	bl GetBattlerPosition
@@ -53,7 +53,7 @@ _080A5578:
 	.align 2, 0
 _080A5598: .4byte sBattlerCoords
 _080A559C: .4byte 0x02022C90
-_080A55A0:
+.LGetBattlerSpriteCoord_Case1:
 	ldr r4, _080A55C0
 	adds r0, r5, #0
 	bl GetBattlerPosition

@@ -275,14 +275,14 @@ _08035718:
 _08035730: .4byte 0x08035734
 _08035734: @ jump table
 	.4byte _08035758 @ case 0
-	.4byte _080357A4 @ case 1
-	.4byte _080357CC @ case 2
-	.4byte _080357F4 @ case 3
-	.4byte _0803581C @ case 4
-	.4byte _08035844 @ case 5
-	.4byte _0803586C @ case 6
-	.4byte _08035894 @ case 7
-	.4byte _080358C4 @ case 8
+	.4byte .LDrawMainBattleBackground_Case1 @ case 1
+	.4byte .LDrawMainBattleBackground_Case2 @ case 2
+	.4byte .LDrawMainBattleBackground_Case3 @ case 3
+	.4byte .LDrawMainBattleBackground_Case4 @ case 4
+	.4byte .LDrawMainBattleBackground_Case5 @ case 5
+	.4byte .LDrawMainBattleBackground_Case6 @ case 6
+	.4byte .LDrawMainBattleBackground_Case7 @ case 7
+	.4byte .LDrawMainBattleBackground_Case8 @ case 8
 _08035758:
 	ldr r4, _08035794
 	ldr r5, _08035798
@@ -316,7 +316,7 @@ _08035794: .4byte 0x082EBA00
 _08035798: .4byte 0x02022C94
 _0803579C: .4byte 0x06008000
 _080357A0: .4byte 0x0600D000
-_080357A4:
+.LDrawMainBattleBackground_Case1:
 	ldr r0, _080357B8
 	ldr r1, _080357BC
 	bl LZDecompressWram
@@ -331,7 +331,7 @@ _080357BC: .4byte 0x06008000
 _080357C0: .4byte gBattleEnvironmentTilemap_Building
 _080357C4: .4byte 0x0600D000
 _080357C8: .4byte gBattleEnvironmentPalette_BuildingGym
-_080357CC:
+.LDrawMainBattleBackground_Case2:
 	ldr r0, _080357E0
 	ldr r1, _080357E4
 	bl LZDecompressWram
@@ -346,7 +346,7 @@ _080357E4: .4byte 0x06008000
 _080357E8: .4byte gBattleEnvironmentTilemap_Stadium
 _080357EC: .4byte 0x0600D000
 _080357F0: .4byte gBattleEnvironmentPalette_StadiumMagma
-_080357F4:
+.LDrawMainBattleBackground_Case3:
 	ldr r0, _08035808
 	ldr r1, _0803580C
 	bl LZDecompressWram
@@ -361,7 +361,7 @@ _0803580C: .4byte 0x06008000
 _08035810: .4byte gBattleEnvironmentTilemap_Stadium
 _08035814: .4byte 0x0600D000
 _08035818: .4byte gBattleEnvironmentPalette_StadiumAqua
-_0803581C:
+.LDrawMainBattleBackground_Case4:
 	ldr r0, _08035830
 	ldr r1, _08035834
 	bl LZDecompressWram
@@ -376,7 +376,7 @@ _08035834: .4byte 0x06008000
 _08035838: .4byte gBattleEnvironmentTilemap_Stadium
 _0803583C: .4byte 0x0600D000
 _08035840: .4byte gBattleEnvironmentPalette_StadiumSidney
-_08035844:
+.LDrawMainBattleBackground_Case5:
 	ldr r0, _08035858
 	ldr r1, _0803585C
 	bl LZDecompressWram
@@ -391,7 +391,7 @@ _0803585C: .4byte 0x06008000
 _08035860: .4byte gBattleEnvironmentTilemap_Stadium
 _08035864: .4byte 0x0600D000
 _08035868: .4byte gBattleEnvironmentPalette_StadiumPhoebe
-_0803586C:
+.LDrawMainBattleBackground_Case6:
 	ldr r0, _08035880
 	ldr r1, _08035884
 	bl LZDecompressWram
@@ -406,7 +406,7 @@ _08035884: .4byte 0x06008000
 _08035888: .4byte gBattleEnvironmentTilemap_Stadium
 _0803588C: .4byte 0x0600D000
 _08035890: .4byte gBattleEnvironmentPalette_StadiumGlacia
-_08035894:
+.LDrawMainBattleBackground_Case7:
 	ldr r0, _080358B0
 	ldr r1, _080358B4
 	bl LZDecompressWram
@@ -425,7 +425,7 @@ _080358B4: .4byte 0x06008000
 _080358B8: .4byte gBattleEnvironmentTilemap_Stadium
 _080358BC: .4byte 0x0600D000
 _080358C0: .4byte gBattleEnvironmentPalette_StadiumDrake
-_080358C4:
+.LDrawMainBattleBackground_Case8:
 	ldr r0, _080358E4
 	ldr r1, _080358E8
 	bl LZDecompressWram
@@ -1572,14 +1572,14 @@ _08036232:
 	.align 2, 0
 _0803623C: .4byte 0x08036240
 _08036240: @ jump table
-	.4byte _0803625C @ case 0
+	.4byte .LLoadChosenBattleElement_Case0 @ case 0
 	.4byte _0803626A @ case 1
 	.4byte _08036284 @ case 2
 	.4byte _08036294 @ case 3
 	.4byte _08036388 @ case 4
 	.4byte _08036490 @ case 5
 	.4byte _080365A4 @ case 6
-_0803625C:
+.LLoadChosenBattleElement_Case0:
 	movs r0, #0x8c
 	lsls r0, r0, #0x14
 	movs r1, #0xc0

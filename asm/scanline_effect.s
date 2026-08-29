@@ -278,57 +278,57 @@ _080B98FC:
 _080B9928: .4byte 0x03005B60
 _080B992C: .4byte 0x080B9930
 _080B9930: @ jump table
-	.4byte _080B996C @ case 0
+	.4byte .LTaskFunc_UpdateWavePerFrame_Case0 @ case 0
 	.4byte _080B99A8 @ case 1
-	.4byte _080B9974 @ case 2
+	.4byte .LTaskFunc_UpdateWavePerFrame_Case2 @ case 2
 	.4byte _080B99A8 @ case 3
-	.4byte _080B997C @ case 4
+	.4byte .LTaskFunc_UpdateWavePerFrame_Case4 @ case 4
 	.4byte _080B99A8 @ case 5
-	.4byte _080B9984 @ case 6
+	.4byte .LTaskFunc_UpdateWavePerFrame_Case6 @ case 6
 	.4byte _080B99A8 @ case 7
-	.4byte _080B998C @ case 8
+	.4byte .LTaskFunc_UpdateWavePerFrame_Case8 @ case 8
 	.4byte _080B99A8 @ case 9
-	.4byte _080B9994 @ case 10
+	.4byte .LTaskFunc_UpdateWavePerFrame_Case10 @ case 10
 	.4byte _080B99A8 @ case 11
-	.4byte _080B999C @ case 12
+	.4byte .LTaskFunc_UpdateWavePerFrame_Case12 @ case 12
 	.4byte _080B99A8 @ case 13
-	.4byte _080B99A4 @ case 14
-_080B996C:
+	.4byte .LTaskFunc_UpdateWavePerFrame_Case14 @ case 14
+.LTaskFunc_UpdateWavePerFrame_Case0:
 	ldr r0, _080B9970
 	b _080B99A6
 	.align 2, 0
 _080B9970: .4byte 0x02022AC8
-_080B9974:
+.LTaskFunc_UpdateWavePerFrame_Case2:
 	ldr r0, _080B9978
 	b _080B99A6
 	.align 2, 0
 _080B9978: .4byte 0x02022ACA
-_080B997C:
+.LTaskFunc_UpdateWavePerFrame_Case4:
 	ldr r0, _080B9980
 	b _080B99A6
 	.align 2, 0
 _080B9980: .4byte 0x02022ACC
-_080B9984:
+.LTaskFunc_UpdateWavePerFrame_Case6:
 	ldr r0, _080B9988
 	b _080B99A6
 	.align 2, 0
 _080B9988: .4byte 0x02022ACE
-_080B998C:
+.LTaskFunc_UpdateWavePerFrame_Case8:
 	ldr r0, _080B9990
 	b _080B99A6
 	.align 2, 0
 _080B9990: .4byte 0x02022AD0
-_080B9994:
+.LTaskFunc_UpdateWavePerFrame_Case10:
 	ldr r0, _080B9998
 	b _080B99A6
 	.align 2, 0
 _080B9998: .4byte 0x02022AD2
-_080B999C:
+.LTaskFunc_UpdateWavePerFrame_Case12:
 	ldr r0, _080B99A0
 	b _080B99A6
 	.align 2, 0
 _080B99A0: .4byte 0x02022AD4
-_080B99A4:
+.LTaskFunc_UpdateWavePerFrame_Case14:
 	ldr r0, _080B9A08
 _080B99A6:
 	ldrh r6, [r0]
@@ -685,17 +685,17 @@ _080B9C58: .4byte 0x03002360
 _080B9C5C: .4byte 0x080B9C60
 _080B9C60: @ jump table
 	.4byte _080B9C90 @ case 0
-	.4byte _080B9CA4 @ case 1
-	.4byte _080B9DF4 @ case 2
-	.4byte _080B9E14 @ case 3
-	.4byte _080B9E38 @ case 4
-	.4byte _080B9E70 @ case 5
-	.4byte _080B9E80 @ case 6
-	.4byte _080B9E98 @ case 7
-	.4byte _080B9EA0 @ case 8
-	.4byte _080B9EB8 @ case 9
-	.4byte _080B9ECC @ case 10
-	.4byte _080B9F64 @ case 11
+	.4byte .LCB2_InitOptionMenu_Case1 @ case 1
+	.4byte .LCB2_InitOptionMenu_Case2 @ case 2
+	.4byte .LCB2_InitOptionMenu_Case3 @ case 3
+	.4byte .LCB2_InitOptionMenu_Case4 @ case 4
+	.4byte .LCB2_InitOptionMenu_Case5 @ case 5
+	.4byte .LCB2_InitOptionMenu_Case6 @ case 6
+	.4byte .LCB2_InitOptionMenu_Case7 @ case 7
+	.4byte .LCB2_InitOptionMenu_Case8 @ case 8
+	.4byte .LCB2_InitOptionMenu_Case9 @ case 9
+	.4byte .LCB2_InitOptionMenu_Case10 @ case 10
+	.4byte .LCB2_InitOptionMenu_Case11 @ case 11
 _080B9C90:
 	movs r0, #0
 	bl SetVBlankCallback
@@ -706,7 +706,7 @@ _080B9C90:
 	b _080B9F4C
 	.align 2, 0
 _080B9CA0: .4byte 0x03002360
-_080B9CA4:
+.LCB2_InitOptionMenu_Case1:
 	movs r3, #0xc0
 	lsls r3, r3, #0x13
 	movs r4, #0xc0
@@ -849,7 +849,7 @@ _080B9DE4: .4byte 0x040000D4
 _080B9DE8: .4byte 0x81000800
 _080B9DEC: .4byte gScanlineEffectData_08537414
 _080B9DF0: .4byte gScanlineEffectData_085373FC
-_080B9DF4:
+.LCB2_InitOptionMenu_Case2:
 	bl ResetPaletteFade
 	bl ScanlineEffect_Stop
 	bl ResetTasks
@@ -861,7 +861,7 @@ _080B9DF4:
 	b _080B9F4C
 	.align 2, 0
 _080B9E10: .4byte 0x03002360
-_080B9E14:
+.LCB2_InitOptionMenu_Case3:
 	ldr r0, _080B9E34
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x14]
@@ -877,7 +877,7 @@ _080B9E14:
 	b _080B9F44
 	.align 2, 0
 _080B9E34: .4byte 0x03005AF0
-_080B9E38:
+.LCB2_InitOptionMenu_Case4:
 	ldr r0, _080B9E64
 	movs r1, #0
 	movs r2, #2
@@ -900,7 +900,7 @@ _080B9E38:
 _080B9E64: .4byte gScanlineEffectData_0853741C
 _080B9E68: .4byte 0x03005AF0
 _080B9E6C: .4byte 0x03002360
-_080B9E70:
+.LCB2_InitOptionMenu_Case5:
 	ldr r0, _080B9E7C
 	movs r1, #0x10
 	movs r2, #0x20
@@ -908,7 +908,7 @@ _080B9E70:
 	b _080B9F44
 	.align 2, 0
 _080B9E7C: .4byte gScanlineEffectData_085372B0
-_080B9E80:
+.LCB2_InitOptionMenu_Case6:
 	movs r0, #0
 	bl PutWindowTilemap
 	bl DrawTextOption
@@ -919,12 +919,12 @@ _080B9E80:
 	b _080B9F4C
 	.align 2, 0
 _080B9E94: .4byte 0x03002360
-_080B9E98:
+.LCB2_InitOptionMenu_Case7:
 	movs r0, #0x87
 	lsls r0, r0, #3
 	adds r1, r2, r0
 	b _080B9F4C
-_080B9EA0:
+.LCB2_InitOptionMenu_Case8:
 	movs r0, #1
 	bl PutWindowTilemap
 	bl sub_080BA834
@@ -935,7 +935,7 @@ _080B9EA0:
 	ldrb r0, [r1]
 	adds r0, #1
 	strb r0, [r1]
-_080B9EB8:
+.LCB2_InitOptionMenu_Case9:
 	bl sub_080BA890
 	ldr r1, _080B9EC8
 	movs r0, #0x87
@@ -944,7 +944,7 @@ _080B9EB8:
 	b _080B9F4C
 	.align 2, 0
 _080B9EC8: .4byte 0x03002360
-_080B9ECC:
+.LCB2_InitOptionMenu_Case10:
 	ldr r0, _080B9F54
 	movs r1, #0
 	bl CreateTask
@@ -1011,7 +1011,7 @@ _080B9F54: .4byte 0x080B9F95
 _080B9F58: .4byte 0x03005B60
 _080B9F5C: .4byte 0x03005AF0
 _080B9F60: .4byte 0x03002360
-_080B9F64:
+.LCB2_InitOptionMenu_Case11:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -1183,13 +1183,13 @@ _080BA092:
 _080BA09C: .4byte 0x03005B60
 _080BA0A0: .4byte 0x080BA0A4
 _080BA0A4: @ jump table
-	.4byte _080BA0BC @ case 0
-	.4byte _080BA0E2 @ case 1
-	.4byte _080BA108 @ case 2
-	.4byte _080BA12E @ case 3
-	.4byte _080BA154 @ case 4
-	.4byte _080BA17A @ case 5
-_080BA0BC:
+	.4byte .LTask_OptionMenuProcessInput_Case0 @ case 0
+	.4byte .LTask_OptionMenuProcessInput_Case1 @ case 1
+	.4byte .LTask_OptionMenuProcessInput_Case2 @ case 2
+	.4byte .LTask_OptionMenuProcessInput_Case3 @ case 3
+	.4byte .LTask_OptionMenuProcessInput_Case4 @ case 4
+	.4byte .LTask_OptionMenuProcessInput_Case5 @ case 5
+.LTask_OptionMenuProcessInput_Case0:
 	adds r4, r2, r4
 	lsls r4, r4, #3
 	adds r4, r4, r7
@@ -1207,7 +1207,7 @@ _080BA0BC:
 	adds r0, r1, #0
 	bl BattleScene_DrawChoices
 	b _080BA19E
-_080BA0E2:
+.LTask_OptionMenuProcessInput_Case1:
 	adds r4, r2, r4
 	lsls r4, r4, #3
 	adds r4, r4, r7
@@ -1225,7 +1225,7 @@ _080BA0E2:
 	adds r0, r1, #0
 	bl Sound_DrawChoices
 	b _080BA19E
-_080BA108:
+.LTask_OptionMenuProcessInput_Case2:
 	adds r4, r2, r4
 	lsls r4, r4, #3
 	adds r4, r4, r7
@@ -1243,7 +1243,7 @@ _080BA108:
 	adds r0, r1, #0
 	bl TextSpeed_ProcessInput
 	b _080BA19E
-_080BA12E:
+.LTask_OptionMenuProcessInput_Case3:
 	adds r4, r2, r4
 	lsls r4, r4, #3
 	adds r4, r4, r7
@@ -1261,7 +1261,7 @@ _080BA12E:
 	adds r0, r1, #0
 	bl TextSpeed_DrawChoices
 	b _080BA19E
-_080BA154:
+.LTask_OptionMenuProcessInput_Case4:
 	adds r4, r2, r4
 	lsls r4, r4, #3
 	adds r4, r4, r7
@@ -1279,7 +1279,7 @@ _080BA154:
 	adds r0, r1, #0
 	bl sub_080BA780
 	b _080BA19E
-_080BA17A:
+.LTask_OptionMenuProcessInput_Case5:
 	adds r4, r2, r4
 	lsls r4, r4, #3
 	adds r4, r4, r7

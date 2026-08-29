@@ -272,41 +272,41 @@ _081607B2:
 _081607BC: .4byte 0x0203B900
 _081607C0: .4byte 0x081607C4
 _081607C4: @ jump table
-	.4byte _0816084C @ case 0
-	.4byte _08160866 @ case 1
-	.4byte _08160880 @ case 2
-	.4byte _08160888 @ case 3
-	.4byte _08160890 @ case 4
-	.4byte _08160898 @ case 5
-	.4byte _081608B4 @ case 6
+	.4byte .LDoMoveRelearnerMain_Case0 @ case 0
+	.4byte .LDoMoveRelearnerMain_Case1 @ case 1
+	.4byte .LDoMoveRelearnerMain_Case2 @ case 2
+	.4byte .LDoMoveRelearnerMain_Case3 @ case 3
+	.4byte .LDoMoveRelearnerMain_Case4 @ case 4
+	.4byte .LDoMoveRelearnerMain_Case5 @ case 5
+	.4byte .LDoMoveRelearnerMain_Case6 @ case 6
 	.4byte _08160DB6 @ case 7
-	.4byte _081608BC @ case 8
-	.4byte _081608DC @ case 9
+	.4byte .LDoMoveRelearnerMain_Case8 @ case 8
+	.4byte .LDoMoveRelearnerMain_Case9 @ case 9
 	.4byte _08160DB6 @ case 10
 	.4byte _08160DB6 @ case 11
-	.4byte _08160978 @ case 12
-	.4byte _08160998 @ case 13
-	.4byte _08160BEC @ case 14
-	.4byte _08160C0C @ case 15
-	.4byte _081609EC @ case 16
-	.4byte _08160A04 @ case 17
-	.4byte _08160A20 @ case 18
-	.4byte _08160B50 @ case 19
-	.4byte _08160B7C @ case 20
-	.4byte _08160BCC @ case 21
-	.4byte _08160BDA @ case 22
+	.4byte .LDoMoveRelearnerMain_Case12 @ case 12
+	.4byte .LDoMoveRelearnerMain_Case13 @ case 13
+	.4byte .LDoMoveRelearnerMain_Case14 @ case 14
+	.4byte .LDoMoveRelearnerMain_Case15 @ case 15
+	.4byte .LDoMoveRelearnerMain_Case16 @ case 16
+	.4byte .LDoMoveRelearnerMain_Case17 @ case 17
+	.4byte .LDoMoveRelearnerMain_Case18 @ case 18
+	.4byte .LDoMoveRelearnerMain_Case19 @ case 19
+	.4byte .LDoMoveRelearnerMain_Case20 @ case 20
+	.4byte .LDoMoveRelearnerMain_Case21 @ case 21
+	.4byte .LDoMoveRelearnerMain_Case22 @ case 22
 	.4byte _08160DB6 @ case 23
-	.4byte _08160A60 @ case 24
-	.4byte _08160A94 @ case 25
-	.4byte _08160AB4 @ case 26
-	.4byte _08160B10 @ case 27
-	.4byte _08160C30 @ case 28
-	.4byte _08160C7C @ case 29
-	.4byte _08160D38 @ case 30
-	.4byte _08160D64 @ case 31
-	.4byte _08160D84 @ case 32
-	.4byte _08160D9C @ case 33
-_0816084C:
+	.4byte .LDoMoveRelearnerMain_Case24 @ case 24
+	.4byte .LDoMoveRelearnerMain_Case25 @ case 25
+	.4byte .LDoMoveRelearnerMain_Case26 @ case 26
+	.4byte .LDoMoveRelearnerMain_Case27 @ case 27
+	.4byte .LDoMoveRelearnerMain_Case28 @ case 28
+	.4byte .LDoMoveRelearnerMain_Case29 @ case 29
+	.4byte .LDoMoveRelearnerMain_Case30 @ case 30
+	.4byte .LDoMoveRelearnerMain_Case31 @ case 31
+	.4byte .LDoMoveRelearnerMain_Case32 @ case 32
+	.4byte .LDoMoveRelearnerMain_Case33 @ case 33
+.LDoMoveRelearnerMain_Case0:
 	ldr r1, [r7]
 	ldrb r0, [r1]
 	adds r0, #1
@@ -319,7 +319,7 @@ _0816084C:
 	str r4, [sp]
 	movs r1, #0
 	b _08160BE2
-_08160866:
+.LDoMoveRelearnerMain_Case1:
 	ldr r0, _0816087C
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -333,20 +333,20 @@ _08160874:
 	b _08160DB4
 	.align 2, 0
 _0816087C: .4byte 0x02037C74
-_08160880:
+.LDoMoveRelearnerMain_Case2:
 	ldr r1, [r7]
 	ldrb r0, [r1]
 	adds r0, #1
 	b _08160DB4
-_08160888:
+.LDoMoveRelearnerMain_Case3:
 	movs r0, #0
 	bl HideHeartSpritesAndShowTeachMoveText
 	b _0816089E
-_08160890:
+.LDoMoveRelearnerMain_Case4:
 	movs r0, #0
 	bl sub_08160E70
 	b _08160DB6
-_08160898:
+.LDoMoveRelearnerMain_Case5:
 	movs r0, #0
 	bl ShowTeachMoveText
 _0816089E:
@@ -359,11 +359,11 @@ _0816089E:
 	b _08160DB6
 	.align 2, 0
 _081608B0: .4byte 0x0203B900
-_081608B4:
+.LDoMoveRelearnerMain_Case6:
 	movs r0, #1
 	bl sub_08160E70
 	b _08160DB6
-_081608BC:
+.LDoMoveRelearnerMain_Case8:
 	bl MoveRelearnerRunTextPrinters
 	lsls r0, r0, #0x10
 	cmp r0, #0
@@ -378,7 +378,7 @@ _081608C8:
 	b _08160DB4
 	.align 2, 0
 _081608D8: .4byte 0x0203B900
-_081608DC:
+.LDoMoveRelearnerMain_Case9:
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
 	asrs r1, r0, #0x18
@@ -452,7 +452,7 @@ _0816096A:
 	b _08160DB4
 	.align 2, 0
 _08160974: .4byte 0x0203B900
-_08160978:
+.LDoMoveRelearnerMain_Case12:
 	bl MoveRelearnerRunTextPrinters
 	lsls r0, r0, #0x10
 	cmp r0, #0
@@ -467,7 +467,7 @@ _08160984:
 	b _08160DB4
 	.align 2, 0
 _08160994: .4byte 0x0203B900
-_08160998:
+.LDoMoveRelearnerMain_Case13:
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
 	asrs r1, r0, #0x18
@@ -509,7 +509,7 @@ _081609DE:
 	b _08160DB4
 	.align 2, 0
 _081609E8: .4byte 0x0203B900
-_081609EC:
+.LDoMoveRelearnerMain_Case16:
 	ldr r0, _081609FC
 	bl FormatAndPrintText
 	ldr r0, _08160A00
@@ -520,7 +520,7 @@ _081609EC:
 	.align 2, 0
 _081609FC: .4byte gMoveRelearnerData_085AD9D4
 _08160A00: .4byte 0x0203B900
-_08160A04:
+.LDoMoveRelearnerMain_Case17:
 	bl MoveRelearnerRunTextPrinters
 	lsls r0, r0, #0x10
 	cmp r0, #0
@@ -534,7 +534,7 @@ _08160A10:
 	b _08160DB4
 	.align 2, 0
 _08160A1C: .4byte 0x0203B900
-_08160A20:
+.LDoMoveRelearnerMain_Case18:
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
 	asrs r1, r0, #0x18
@@ -564,7 +564,7 @@ _08160A52:
 	b _08160DB4
 	.align 2, 0
 _08160A5C: .4byte 0x0203B900
-_08160A60:
+.LDoMoveRelearnerMain_Case24:
 	ldr r4, _08160A84
 	bl GetCurrentSelectedMove
 	adds r1, r0, #0
@@ -585,7 +585,7 @@ _08160A84: .4byte 0x02021C54
 _08160A88: .4byte 0x082EACC4
 _08160A8C: .4byte 0x085ADA27
 _08160A90: .4byte 0x0203B900
-_08160A94:
+.LDoMoveRelearnerMain_Case25:
 	bl MoveRelearnerRunTextPrinters
 	lsls r0, r0, #0x10
 	cmp r0, #0
@@ -600,7 +600,7 @@ _08160AA0:
 	b _08160DB4
 	.align 2, 0
 _08160AB0: .4byte 0x0203B900
-_08160AB4:
+.LDoMoveRelearnerMain_Case26:
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
 	asrs r1, r0, #0x18
@@ -647,7 +647,7 @@ _08160B04:
 	b _08160DB4
 	.align 2, 0
 _08160B0C: .4byte 0x0203B900
-_08160B10:
+.LDoMoveRelearnerMain_Case27:
 	bl MoveRelearnerRunTextPrinters
 	lsls r0, r0, #0x10
 	cmp r0, #0
@@ -679,7 +679,7 @@ _08160B42:
 	b _08160DB4
 	.align 2, 0
 _08160B4C: .4byte 0x0203B900
-_08160B50:
+.LDoMoveRelearnerMain_Case19:
 	bl MoveRelearnerRunTextPrinters
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
@@ -700,7 +700,7 @@ _08160B5E:
 	b _08160DB6
 	.align 2, 0
 _08160B78: .4byte 0x0203B900
-_08160B7C:
+.LDoMoveRelearnerMain_Case20:
 	ldr r0, _08160BB8
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -734,7 +734,7 @@ _08160BBC: .4byte 0x02024190
 _08160BC0: .4byte 0x0203B900
 _08160BC4: .4byte 0x0202418D
 _08160BC8: .4byte 0x08160679
-_08160BCC:
+.LDoMoveRelearnerMain_Case21:
 	bl MoveRelearnerRunTextPrinters
 	lsls r0, r0, #0x10
 	cmp r0, #0
@@ -742,7 +742,7 @@ _08160BCC:
 	b _08160DB6
 _08160BD8:
 	b _08160DAE
-_08160BDA:
+.LDoMoveRelearnerMain_Case22:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -752,7 +752,7 @@ _08160BE2:
 	movs r3, #0
 	bl BeginNormalPaletteFade
 	b _08160DB6
-_08160BEC:
+.LDoMoveRelearnerMain_Case14:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -767,7 +767,7 @@ _08160BEC:
 	b _08160DB4
 	.align 2, 0
 _08160C08: .4byte 0x0203B900
-_08160C0C:
+.LDoMoveRelearnerMain_Case15:
 	ldr r0, _08160C28
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -783,7 +783,7 @@ _08160C1A:
 	.align 2, 0
 _08160C28: .4byte 0x02037C74
 _08160C2C: .4byte 0x08085A31
-_08160C30:
+.LDoMoveRelearnerMain_Case28:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -817,7 +817,7 @@ _08160C6E:
 	movs r1, #2
 	bl CopyWindowToVram
 	b _08160DB6
-_08160C7C:
+.LDoMoveRelearnerMain_Case29:
 	ldr r0, _08160C9C
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -900,7 +900,7 @@ _08160D28: .4byte 0x082EACC4
 _08160D2C: .4byte 0x02021C54
 _08160D30: .4byte gMoveRelearnerData_085ADA42
 _08160D34: .4byte 0x02037280
-_08160D38:
+.LDoMoveRelearnerMain_Case30:
 	bl MoveRelearnerRunTextPrinters
 	lsls r0, r0, #0x10
 	cmp r0, #0
@@ -918,7 +918,7 @@ _08160D38:
 _08160D58: .4byte gMoveRelearnerData_085ADA67
 _08160D5C: .4byte 0x0203B900
 _08160D60: .4byte 0x0000016F
-_08160D64:
+.LDoMoveRelearnerMain_Case31:
 	bl MoveRelearnerRunTextPrinters
 	lsls r0, r0, #0x10
 	cmp r0, #0
@@ -932,7 +932,7 @@ _08160D64:
 	.align 2, 0
 _08160D7C: .4byte 0x0000016F
 _08160D80: .4byte 0x0203B900
-_08160D84:
+.LDoMoveRelearnerMain_Case32:
 	bl IsFanfareTaskInactive
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -943,7 +943,7 @@ _08160D84:
 	b _08160DB4
 	.align 2, 0
 _08160D98: .4byte 0x0203B900
-_08160D9C:
+.LDoMoveRelearnerMain_Case33:
 	ldr r0, _08160DC0
 	ldrh r1, [r0, #0x2e]
 	movs r0, #1

@@ -2150,14 +2150,14 @@ _08196A08:
 	.align 2, 0
 _08196A14: .4byte 0x08196A18
 _08196A18: @ jump table
-	.4byte _08196A90 @ case 0
-	.4byte _08196A34 @ case 1
-	.4byte _08196AC4 @ case 2
-	.4byte _08196B2C @ case 3
-	.4byte _08196A68 @ case 4
-	.4byte _08196AF8 @ case 5
-	.4byte _08196B54 @ case 6
-_08196A34:
+	.4byte .LGetFrontierStreakInfo_Case0 @ case 0
+	.4byte .LGetFrontierStreakInfo_Case1 @ case 1
+	.4byte .LGetFrontierStreakInfo_Case2 @ case 2
+	.4byte .LGetFrontierStreakInfo_Case3 @ case 3
+	.4byte .LGetFrontierStreakInfo_Case4 @ case 4
+	.4byte .LGetFrontierStreakInfo_Case5 @ case 5
+	.4byte .LGetFrontierStreakInfo_Case6 @ case 6
+.LGetFrontierStreakInfo_Case1:
 	movs r3, #0
 	ldr r0, _08196A60
 	ldr r0, [r0]
@@ -2185,7 +2185,7 @@ _08196A4E:
 	.align 2, 0
 _08196A60: .4byte 0x03005AF0
 _08196A64: .4byte 0x00000D14
-_08196A68:
+.LGetFrontierStreakInfo_Case4:
 	ldr r0, _08196A88
 	ldr r0, [r0]
 	ldr r1, _08196A8C
@@ -2206,7 +2206,7 @@ _08196A7A:
 	.align 2, 0
 _08196A88: .4byte 0x03005AF0
 _08196A8C: .4byte 0x00000E08
-_08196A90:
+.LGetFrontierStreakInfo_Case0:
 	movs r3, #0
 	ldr r0, _08196AC0
 	ldr r0, [r0]
@@ -2235,7 +2235,7 @@ _08196AAC:
 	b _08196B72
 	.align 2, 0
 _08196AC0: .4byte 0x03005AF0
-_08196AC4:
+.LGetFrontierStreakInfo_Case2:
 	movs r3, #0
 	ldr r0, _08196AF4
 	ldr r0, [r0]
@@ -2264,7 +2264,7 @@ _08196AE0:
 	b _08196B72
 	.align 2, 0
 _08196AF4: .4byte 0x03005AF0
-_08196AF8:
+.LGetFrontierStreakInfo_Case5:
 	movs r3, #0
 	ldr r0, _08196B24
 	ldr r0, [r0]
@@ -2293,7 +2293,7 @@ _08196B12:
 	.align 2, 0
 _08196B24: .4byte 0x03005AF0
 _08196B28: .4byte 0x00000DEA
-_08196B2C:
+.LGetFrontierStreakInfo_Case3:
 	ldr r0, _08196B4C
 	ldr r0, [r0]
 	ldr r1, _08196B50
@@ -2315,7 +2315,7 @@ _08196B3E:
 	.align 2, 0
 _08196B4C: .4byte 0x03005AF0
 _08196B50: .4byte 0x00000DDE
-_08196B54:
+.LGetFrontierStreakInfo_Case6:
 	ldr r0, _08196B7C
 	ldr r0, [r0]
 	ldr r1, _08196B80

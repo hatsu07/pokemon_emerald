@@ -137,14 +137,14 @@ _081700A8: .4byte 0x0203B99C
 _081700AC: .4byte 0x0000088C
 _081700B0: .4byte 0x081700B4
 _081700B4: @ jump table
-	.4byte _081700D0 @ case 0
-	.4byte _081700F8 @ case 1
-	.4byte _08170144 @ case 2
-	.4byte _0817016C @ case 3
-	.4byte _08170180 @ case 4
-	.4byte _081701AC @ case 5
-	.4byte _081701D4 @ case 6
-_081700D0:
+	.4byte .LFieldUpdateRegionMap_Case0 @ case 0
+	.4byte .LFieldUpdateRegionMap_Case1 @ case 1
+	.4byte .LFieldUpdateRegionMap_Case2 @ case 2
+	.4byte .LFieldUpdateRegionMap_Case3 @ case 3
+	.4byte .LFieldUpdateRegionMap_Case4 @ case 4
+	.4byte .LFieldUpdateRegionMap_Case5 @ case 5
+	.4byte .LFieldUpdateRegionMap_Case6 @ case 6
+.LFieldUpdateRegionMap_Case0:
 	ldr r0, [r4]
 	adds r0, #8
 	movs r1, #0
@@ -161,7 +161,7 @@ _081700D0:
 	b _081701C4
 	.align 2, 0
 _081700F4: .4byte 0x0000088C
-_081700F8:
+.LFieldUpdateRegionMap_Case1:
 	movs r0, #1
 	movs r1, #0
 	movs r2, #0x23
@@ -194,7 +194,7 @@ _081700F8:
 	b _081701B8
 	.align 2, 0
 _08170140: .4byte 0x085C611C
-_08170144:
+.LFieldUpdateRegionMap_Case2:
 	movs r1, #0x82
 	lsls r1, r1, #5
 	movs r0, #0
@@ -211,7 +211,7 @@ _08170144:
 	.align 2, 0
 _08170164: .4byte 0x0203B99C
 _08170168: .4byte 0x0000088C
-_0817016C:
+.LFieldUpdateRegionMap_Case3:
 	ldr r0, _0817017C
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -222,7 +222,7 @@ _0817016C:
 	b _081701C0
 	.align 2, 0
 _0817017C: .4byte 0x02037C74
-_08170180:
+.LFieldUpdateRegionMap_Case4:
 	bl ProcessRegionMapInput
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -243,7 +243,7 @@ _08170192:
 	.align 2, 0
 _081701A4: .4byte 0x0203B99C
 _081701A8: .4byte 0x0000088C
-_081701AC:
+.LFieldUpdateRegionMap_Case5:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -265,7 +265,7 @@ _081701C4:
 	.align 2, 0
 _081701CC: .4byte 0x0203B99C
 _081701D0: .4byte 0x0000088C
-_081701D4:
+.LFieldUpdateRegionMap_Case6:
 	ldr r0, _0817020C
 	ldrb r1, [r0, #7]
 	movs r0, #0x80

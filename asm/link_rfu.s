@@ -546,56 +546,56 @@ _0800BD58:
 	.align 2, 0
 _0800BD6C: .4byte 0x0800BD70
 _0800BD70: @ jump table
-	.4byte _0800BDA8 @ case 0
-	.4byte _0800BDB4 @ case 1
-	.4byte _0800BDB4 @ case 2
+	.4byte .Lrfu_LMAN_stopManager_Case0 @ case 0
+	.4byte .Lrfu_LMAN_stopManager_Case1_2 @ case 1
+	.4byte .Lrfu_LMAN_stopManager_Case1_2 @ case 2
 	.4byte _0800BE14 @ case 3
-	.4byte _0800BDBE @ case 4
-	.4byte _0800BDC8 @ case 5
-	.4byte _0800BDC8 @ case 6
-	.4byte _0800BDD2 @ case 7
-	.4byte _0800BDDC @ case 8
-	.4byte _0800BDDC @ case 9
+	.4byte .Lrfu_LMAN_stopManager_Case4 @ case 4
+	.4byte .Lrfu_LMAN_stopManager_Case5_6 @ case 5
+	.4byte .Lrfu_LMAN_stopManager_Case5_6 @ case 6
+	.4byte .Lrfu_LMAN_stopManager_Case7 @ case 7
+	.4byte .Lrfu_LMAN_stopManager_Case8_9 @ case 8
+	.4byte .Lrfu_LMAN_stopManager_Case8_9 @ case 9
 	.4byte _0800BE14 @ case 10
-	.4byte _0800BDE2 @ case 11
-	.4byte _0800BE08 @ case 12
-	.4byte _0800BE08 @ case 13
-_0800BDA8:
+	.4byte .Lrfu_LMAN_stopManager_Case11 @ case 11
+	.4byte .Lrfu_LMAN_stopManager_Case12_13 @ case 12
+	.4byte .Lrfu_LMAN_stopManager_Case12_13 @ case 13
+.Lrfu_LMAN_stopManager_Case0:
 	movs r1, #0
 	movs r0, #8
 	strb r0, [r5, #4]
 	strb r1, [r5, #5]
 	movs r2, #0x13
 	b _0800BE14
-_0800BDB4:
+.Lrfu_LMAN_stopManager_Case1_2:
 	movs r0, #7
 	strb r0, [r5, #4]
 	movs r0, #8
 	strb r0, [r5, #5]
 	b _0800BE14
-_0800BDBE:
+.Lrfu_LMAN_stopManager_Case4:
 	movs r0, #0
 	strb r0, [r5, #5]
 	strb r0, [r5, #4]
 	movs r2, #0x21
 	b _0800BE14
-_0800BDC8:
+.Lrfu_LMAN_stopManager_Case5_6:
 	movs r1, #0
 	movs r0, #0xb
 	strb r0, [r5, #4]
 	strb r1, [r5, #5]
 	b _0800BE14
-_0800BDD2:
+.Lrfu_LMAN_stopManager_Case7:
 	movs r0, #0
 	strb r0, [r5, #5]
 	strb r0, [r5, #4]
 	movs r2, #0x23
 	b _0800BE14
-_0800BDDC:
+.Lrfu_LMAN_stopManager_Case8_9:
 	movs r0, #0xe
 	strb r0, [r5, #4]
 	b _0800BE14
-_0800BDE2:
+.Lrfu_LMAN_stopManager_Case11:
 	ldrb r0, [r5, #0x11]
 	strb r0, [r5, #4]
 	ldrb r0, [r5, #0x12]
@@ -613,7 +613,7 @@ _0800BDE2:
 	b _0800BE22
 	.align 2, 0
 _0800BE04: .4byte 0x03007630
-_0800BE08:
+.Lrfu_LMAN_stopManager_Case12_13:
 	movs r0, #0x12
 	strb r0, [r5, #4]
 	b _0800BE14
@@ -932,30 +932,30 @@ _0800C04E:
 _0800C058: .4byte 0x030041E0
 _0800C05C: .4byte 0x0800C060
 _0800C060: @ jump table
-	.4byte _0800C0E0 @ case 0
-	.4byte _0800C118 @ case 1
-	.4byte _0800C11E @ case 2
-	.4byte _0800C134 @ case 3
-	.4byte _0800C14C @ case 4
-	.4byte _0800C152 @ case 5
-	.4byte _0800C158 @ case 6
+	.4byte .Lrfu_LMAN_manager_entity_Case0 @ case 0
+	.4byte .Lrfu_LMAN_manager_entity_Case1 @ case 1
+	.4byte .Lrfu_LMAN_manager_entity_Case2 @ case 2
+	.4byte .Lrfu_LMAN_manager_entity_Case3 @ case 3
+	.4byte .Lrfu_LMAN_manager_entity_Case4 @ case 4
+	.4byte .Lrfu_LMAN_manager_entity_Case5 @ case 5
+	.4byte .Lrfu_LMAN_manager_entity_Case6 @ case 6
 	.4byte _0800C1B2 @ case 7
-	.4byte _0800C15E @ case 8
-	.4byte _0800C164 @ case 9
-	.4byte _0800C16A @ case 10
-	.4byte _0800C170 @ case 11
-	.4byte _0800C180 @ case 12
-	.4byte _0800C186 @ case 13
+	.4byte .Lrfu_LMAN_manager_entity_Case8 @ case 8
+	.4byte .Lrfu_LMAN_manager_entity_Case9 @ case 9
+	.4byte .Lrfu_LMAN_manager_entity_Case10 @ case 10
+	.4byte .Lrfu_LMAN_manager_entity_Case11 @ case 11
+	.4byte .Lrfu_LMAN_manager_entity_Case12 @ case 12
+	.4byte .Lrfu_LMAN_manager_entity_Case13 @ case 13
 	.4byte _0800C1B2 @ case 14
-	.4byte _0800C18C @ case 15
-	.4byte _0800C19C @ case 16
-	.4byte _0800C1A2 @ case 17
-	.4byte _0800C1A8 @ case 18
+	.4byte .Lrfu_LMAN_manager_entity_Case15 @ case 15
+	.4byte .Lrfu_LMAN_manager_entity_Case16 @ case 16
+	.4byte .Lrfu_LMAN_manager_entity_Case17 @ case 17
+	.4byte .Lrfu_LMAN_manager_entity_Case18 @ case 18
 	.4byte _0800C1B2 @ case 19
-	.4byte _0800C1AE @ case 20
+	.4byte .Lrfu_LMAN_manager_entity_Case20 @ case 20
 	.4byte _0800C1B2 @ case 21
-	.4byte _0800C0BC @ case 22
-_0800C0BC:
+	.4byte .Lrfu_LMAN_manager_entity_Case22 @ case 22
+.Lrfu_LMAN_manager_entity_Case22:
 	bl rfu_LMAN_REQBN_softReset_and_checkID
 	ldr r1, _0800C0D8
 	movs r2, #0xff
@@ -972,7 +972,7 @@ _0800C0CA:
 	.align 2, 0
 _0800C0D8: .4byte 0x00008001
 _0800C0DC: .4byte 0x030041E0
-_0800C0E0:
+.Lrfu_LMAN_manager_entity_Case0:
 	bl rfu_LMAN_REQBN_softReset_and_checkID
 	ldr r1, _0800C0F8
 	cmp r0, r1
@@ -998,10 +998,10 @@ _0800C10A:
 	b _0800C1B2
 	.align 2, 0
 _0800C114: .4byte 0x030041E0
-_0800C118:
+.Lrfu_LMAN_manager_entity_Case1:
 	bl rfu_REQ_reset
 	b _0800C1B2
-_0800C11E:
+.Lrfu_LMAN_manager_entity_Case2:
 	ldr r0, _0800C130
 	ldr r2, [r0, #0x3c]
 	ldrh r0, [r2, #2]
@@ -1011,7 +1011,7 @@ _0800C11E:
 	b _0800C1B2
 	.align 2, 0
 _0800C130: .4byte 0x030041E0
-_0800C134:
+.Lrfu_LMAN_manager_entity_Case3:
 	ldr r0, _0800C148
 	ldr r3, [r0, #0x3c]
 	ldrb r0, [r3, #4]
@@ -1022,38 +1022,38 @@ _0800C134:
 	b _0800C1B2
 	.align 2, 0
 _0800C148: .4byte 0x030041E0
-_0800C14C:
+.Lrfu_LMAN_manager_entity_Case4:
 	bl rfu_REQ_startSearchChild
 	b _0800C1B2
-_0800C152:
+.Lrfu_LMAN_manager_entity_Case5:
 	bl rfu_REQ_pollSearchChild
 	b _0800C1B2
-_0800C158:
+.Lrfu_LMAN_manager_entity_Case6:
 	bl rfu_REQ_endSearchChild
 	b _0800C1B2
-_0800C15E:
+.Lrfu_LMAN_manager_entity_Case8:
 	bl rfu_REQ_startSearchParent
 	b _0800C1B2
-_0800C164:
+.Lrfu_LMAN_manager_entity_Case9:
 	bl rfu_REQ_pollSearchParent
 	b _0800C1B2
-_0800C16A:
+.Lrfu_LMAN_manager_entity_Case10:
 	bl rfu_REQ_endSearchParent
 	b _0800C1B2
-_0800C170:
+.Lrfu_LMAN_manager_entity_Case11:
 	ldr r0, _0800C17C
 	ldrh r0, [r0, #0x1e]
 	bl rfu_REQ_startConnectParent
 	b _0800C1B2
 	.align 2, 0
 _0800C17C: .4byte 0x030041E0
-_0800C180:
+.Lrfu_LMAN_manager_entity_Case12:
 	bl rfu_REQ_pollConnectParent
 	b _0800C1B2
-_0800C186:
+.Lrfu_LMAN_manager_entity_Case13:
 	bl rfu_REQ_endConnectParent
 	b _0800C1B2
-_0800C18C:
+.Lrfu_LMAN_manager_entity_Case15:
 	ldr r0, _0800C198
 	ldr r0, [r0]
 	ldrb r0, [r0, #3]
@@ -1061,16 +1061,16 @@ _0800C18C:
 	b _0800C1B2
 	.align 2, 0
 _0800C198: .4byte 0x03007630
-_0800C19C:
+.Lrfu_LMAN_manager_entity_Case16:
 	bl rfu_REQ_CHILD_pollConnectRecovery
 	b _0800C1B2
-_0800C1A2:
+.Lrfu_LMAN_manager_entity_Case17:
 	bl rfu_REQ_CHILD_endConnectRecovery
 	b _0800C1B2
-_0800C1A8:
+.Lrfu_LMAN_manager_entity_Case18:
 	bl rfu_REQ_changeMasterSlave
 	b _0800C1B2
-_0800C1AE:
+.Lrfu_LMAN_manager_entity_Case20:
 	bl rfu_REQ_stopMode
 _0800C1B2:
 	bl rfu_waitREQComplete
@@ -1211,30 +1211,30 @@ _0800C29C:
 _0800C2A8: .4byte 0x030041E0
 _0800C2AC: .4byte 0x0800C2B0
 _0800C2B0: @ jump table
-	.4byte _0800C368 @ case 0
+	.4byte .Lrfu_LMAN_REQ_callback_Case0 @ case 0
 	.4byte _0800C746 @ case 1
 	.4byte _0800C746 @ case 2
 	.4byte _0800C746 @ case 3
 	.4byte _0800C746 @ case 4
 	.4byte _0800C746 @ case 5
-	.4byte _0800C394 @ case 6
-	.4byte _0800C380 @ case 7
+	.4byte .Lrfu_LMAN_REQ_callback_Case6 @ case 6
+	.4byte .Lrfu_LMAN_REQ_callback_Case7 @ case 7
 	.4byte _0800C746 @ case 8
-	.4byte _0800C3A8 @ case 9
-	.4byte _0800C3B8 @ case 10
-	.4byte _0800C3DC @ case 11
-	.4byte _0800C3FC @ case 12
-	.4byte _0800C41C @ case 13
-	.4byte _0800C48C @ case 14
-	.4byte _0800C4BE @ case 15
-	.4byte _0800C4D4 @ case 16
-	.4byte _0800C51C @ case 17
+	.4byte .Lrfu_LMAN_REQ_callback_Case9 @ case 9
+	.4byte .Lrfu_LMAN_REQ_callback_Case10 @ case 10
+	.4byte .Lrfu_LMAN_REQ_callback_Case11 @ case 11
+	.4byte .Lrfu_LMAN_REQ_callback_Case12 @ case 12
+	.4byte .Lrfu_LMAN_REQ_callback_Case13 @ case 13
+	.4byte .Lrfu_LMAN_REQ_callback_Case14 @ case 14
+	.4byte .Lrfu_LMAN_REQ_callback_Case15 @ case 15
+	.4byte .Lrfu_LMAN_REQ_callback_Case16 @ case 16
+	.4byte .Lrfu_LMAN_REQ_callback_Case17 @ case 17
 	.4byte _0800C746 @ case 18
 	.4byte _0800C746 @ case 19
 	.4byte _0800C746 @ case 20
 	.4byte _0800C746 @ case 21
 	.4byte _0800C746 @ case 22
-	.4byte _0800C694 @ case 23
+	.4byte .Lrfu_LMAN_REQ_callback_Case23 @ case 23
 	.4byte _0800C746 @ case 24
 	.4byte _0800C746 @ case 25
 	.4byte _0800C746 @ case 26
@@ -1245,9 +1245,9 @@ _0800C2B0: @ jump table
 	.4byte _0800C746 @ case 31
 	.4byte _0800C746 @ case 32
 	.4byte _0800C746 @ case 33
-	.4byte _0800C58C @ case 34
-	.4byte _0800C5D8 @ case 35
-	.4byte _0800C620 @ case 36
+	.4byte .Lrfu_LMAN_REQ_callback_Case34 @ case 34
+	.4byte .Lrfu_LMAN_REQ_callback_Case35 @ case 35
+	.4byte .Lrfu_LMAN_REQ_callback_Case36 @ case 36
 	.4byte _0800C746 @ case 37
 	.4byte _0800C746 @ case 38
 	.4byte _0800C746 @ case 39
@@ -1256,8 +1256,8 @@ _0800C2B0: @ jump table
 	.4byte _0800C746 @ case 42
 	.4byte _0800C746 @ case 43
 	.4byte _0800C746 @ case 44
-	.4byte _0800C734 @ case 45
-_0800C368:
+	.4byte .Lrfu_LMAN_REQ_callback_Case45 @ case 45
+.Lrfu_LMAN_REQ_callback_Case0:
 	cmp r6, #0
 	beq _0800C36E
 	b _0800C746
@@ -1270,7 +1270,7 @@ _0800C36E:
 	b _0800C746
 	.align 2, 0
 _0800C37C: .4byte 0x030041E0
-_0800C380:
+.Lrfu_LMAN_REQ_callback_Case7:
 	cmp r6, #0
 	beq _0800C386
 	b _0800C746
@@ -1282,7 +1282,7 @@ _0800C386:
 	b _0800C746
 	.align 2, 0
 _0800C390: .4byte 0x030041E0
-_0800C394:
+.Lrfu_LMAN_REQ_callback_Case6:
 	cmp r6, #0
 	beq _0800C39A
 	b _0800C746
@@ -1294,7 +1294,7 @@ _0800C39A:
 	b _0800C6B2
 	.align 2, 0
 _0800C3A4: .4byte 0x030041E0
-_0800C3A8:
+.Lrfu_LMAN_REQ_callback_Case9:
 	cmp r6, #0
 	beq _0800C3AE
 	b _0800C746
@@ -1304,7 +1304,7 @@ _0800C3AE:
 	b _0800C4C8
 	.align 2, 0
 _0800C3B4: .4byte 0x030041E0
-_0800C3B8:
+.Lrfu_LMAN_REQ_callback_Case10:
 	ldr r1, _0800C3D8
 	ldrh r0, [r1, #0x1a]
 	cmp r0, #0
@@ -1325,7 +1325,7 @@ _0800C3CE:
 	b _0800C746
 	.align 2, 0
 _0800C3D8: .4byte 0x030041E0
-_0800C3DC:
+.Lrfu_LMAN_REQ_callback_Case11:
 	cmp r6, #0
 	beq _0800C3E2
 	b _0800C746
@@ -1343,7 +1343,7 @@ _0800C3F2:
 	b _0800C6B2
 	.align 2, 0
 _0800C3F8: .4byte 0x030041E0
-_0800C3FC:
+.Lrfu_LMAN_REQ_callback_Case12:
 	cmp r6, #0
 	beq _0800C402
 	b _0800C746
@@ -1362,7 +1362,7 @@ _0800C412:
 	b _0800C4C8
 	.align 2, 0
 _0800C418: .4byte 0x030041E0
-_0800C41C:
+.Lrfu_LMAN_REQ_callback_Case13:
 	cmp r6, #0
 	bne _0800C462
 	bl rfu_LMAN_CHILD_checkEnableParentCandidate
@@ -1417,7 +1417,7 @@ _0800C478:
 	.align 2, 0
 _0800C484: .4byte 0x030041E0
 _0800C488: .4byte 0x03007630
-_0800C48C:
+.Lrfu_LMAN_REQ_callback_Case14:
 	cmp r6, #0
 	beq _0800C492
 	b _0800C746
@@ -1446,7 +1446,7 @@ _0800C4B6:
 	strb r0, [r2, #4]
 	strb r0, [r2, #7]
 	b _0800C746
-_0800C4BE:
+.Lrfu_LMAN_REQ_callback_Case15:
 	cmp r6, #0
 	beq _0800C4C4
 	b _0800C746
@@ -1459,7 +1459,7 @@ _0800C4C8:
 	b _0800C746
 	.align 2, 0
 _0800C4D0: .4byte 0x030041E0
-_0800C4D4:
+.Lrfu_LMAN_REQ_callback_Case16:
 	cmp r6, #0
 	bne _0800C4F8
 	ldr r4, _0800C514
@@ -1497,7 +1497,7 @@ _0800C50E:
 	.align 2, 0
 _0800C514: .4byte 0x030041F0
 _0800C518: .4byte 0x030041E0
-_0800C51C:
+.Lrfu_LMAN_REQ_callback_Case17:
 	cmp r6, #0
 	beq _0800C522
 	b _0800C746
@@ -1555,7 +1555,7 @@ _0800C578:
 	b _0800C746
 	.align 2, 0
 _0800C588: .4byte 0x030041E0
-_0800C58C:
+.Lrfu_LMAN_REQ_callback_Case34:
 	cmp r6, #0
 	beq _0800C592
 	b _0800C746
@@ -1598,7 +1598,7 @@ _0800C5C4:
 	b _0800C746
 	.align 2, 0
 _0800C5D4: .4byte 0x03007630
-_0800C5D8:
+.Lrfu_LMAN_REQ_callback_Case35:
 	cmp r6, #0
 	bne _0800C5F6
 	mov r0, sp
@@ -1637,7 +1637,7 @@ _0800C616:
 	b _0800C746
 	.align 2, 0
 _0800C61C: .4byte 0x030041E0
-_0800C620:
+.Lrfu_LMAN_REQ_callback_Case36:
 	cmp r6, #0
 	beq _0800C626
 	b _0800C746
@@ -1695,7 +1695,7 @@ _0800C664:
 	.align 2, 0
 _0800C68C: .4byte 0x030041E0
 _0800C690: .4byte 0x03007630
-_0800C694:
+.Lrfu_LMAN_REQ_callback_Case23:
 	cmp r6, #0
 	bne _0800C746
 	ldr r5, _0800C6BC
@@ -1770,7 +1770,7 @@ _0800C6C0:
 	b _0800C746
 	.align 2, 0
 _0800C730: .4byte 0x03007630
-_0800C734:
+.Lrfu_LMAN_REQ_callback_Case45:
 	cmp r6, #0
 	bne _0800C746
 	ldr r0, _0800C750
@@ -3133,33 +3133,33 @@ rfu_LMAN_forceChangeSP: @ 0x0800D114
 _0800D134: .4byte 0x030041E0
 _0800D138: .4byte 0x0800D13C
 _0800D13C: @ jump table
-	.4byte _0800D158 @ case 0
-	.4byte _0800D160 @ case 1
-	.4byte _0800D16A @ case 2
-	.4byte _0800D16A @ case 3
-	.4byte _0800D170 @ case 4
-	.4byte _0800D170 @ case 5
-	.4byte _0800D176 @ case 6
-_0800D158:
+	.4byte .Lrfu_LMAN_forceChangeSP_Case0 @ case 0
+	.4byte .Lrfu_LMAN_forceChangeSP_Case1 @ case 1
+	.4byte .Lrfu_LMAN_forceChangeSP_Case2_3 @ case 2
+	.4byte .Lrfu_LMAN_forceChangeSP_Case2_3 @ case 3
+	.4byte .Lrfu_LMAN_forceChangeSP_Case4_5 @ case 4
+	.4byte .Lrfu_LMAN_forceChangeSP_Case4_5 @ case 5
+	.4byte .Lrfu_LMAN_forceChangeSP_Case6 @ case 6
+.Lrfu_LMAN_forceChangeSP_Case0:
 	movs r0, #3
 	strb r0, [r2, #7]
 	movs r0, #9
 	b _0800D17C
-_0800D160:
+.Lrfu_LMAN_forceChangeSP_Case1:
 	movs r0, #2
 	strb r0, [r2, #7]
 	movs r0, #1
 	strh r0, [r2, #0x1a]
 	b _0800D17E
-_0800D16A:
+.Lrfu_LMAN_forceChangeSP_Case2_3:
 	movs r0, #2
 	strb r0, [r2, #7]
 	b _0800D17E
-_0800D170:
+.Lrfu_LMAN_forceChangeSP_Case4_5:
 	movs r0, #0x28
 	strh r0, [r2, #0x1a]
 	b _0800D17E
-_0800D176:
+.Lrfu_LMAN_forceChangeSP_Case6:
 	movs r0, #0x28
 	strh r0, [r2, #0x1a]
 	movs r0, #0xa
@@ -5417,11 +5417,11 @@ _0800E220:
 _0800E22C: .4byte 0x030050A0
 _0800E230: .4byte 0x0800E234
 _0800E234: @ jump table
-	.4byte _0800E280 @ case 0
+	.4byte .LTask_ParentSearchForChildren_Case0 @ case 0
 	.4byte _0800E326 @ case 1
-	.4byte _0800E2A8 @ case 2
+	.4byte .LTask_ParentSearchForChildren_Case2 @ case 2
 	.4byte _0800E326 @ case 3
-	.4byte _0800E2D8 @ case 4
+	.4byte .LTask_ParentSearchForChildren_Case4 @ case 4
 	.4byte _0800E326 @ case 5
 	.4byte _0800E326 @ case 6
 	.4byte _0800E326 @ case 7
@@ -5435,8 +5435,8 @@ _0800E234: @ jump table
 	.4byte _0800E326 @ case 15
 	.4byte _0800E326 @ case 16
 	.4byte _0800E326 @ case 17
-	.4byte _0800E2EC @ case 18
-_0800E280:
+	.4byte .LTask_ParentSearchForChildren_Case18 @ case 18
+.LTask_ParentSearchForChildren_Case0:
 	ldr r0, _0800E29C
 	bl rfu_LMAN_initializeRFU
 	ldr r0, _0800E2A0
@@ -5453,7 +5453,7 @@ _0800E280:
 _0800E29C: .4byte 0x020227E4
 _0800E2A0: .4byte 0x030050A0
 _0800E2A4: .4byte 0x03005B60
-_0800E2A8:
+.LTask_ParentSearchForChildren_Case2:
 	ldr r4, _0800E2CC
 	ldrb r0, [r4, #0xc]
 	ldr r3, _0800E2D0
@@ -5474,7 +5474,7 @@ _0800E2A8:
 _0800E2CC: .4byte 0x030050A0
 _0800E2D0: .4byte 0x082C0430
 _0800E2D4: .4byte 0x03005B60
-_0800E2D8:
+.LTask_ParentSearchForChildren_Case4:
 	movs r0, #0
 	bl rfu_LMAN_stopManager
 	ldr r1, _0800E2E8
@@ -5483,7 +5483,7 @@ _0800E2D8:
 	b _0800E326
 	.align 2, 0
 _0800E2E8: .4byte 0x030050A0
-_0800E2EC:
+.LTask_ParentSearchForChildren_Case18:
 	ldr r4, _0800E32C
 	ldr r0, _0800E330
 	adds r1, r4, r0
@@ -5664,20 +5664,20 @@ _0800E422:
 _0800E42C: .4byte 0x030050A0
 _0800E430: .4byte 0x0800E434
 _0800E434: @ jump table
-	.4byte _0800E468 @ case 0
+	.4byte .LTask_ChildSearchForParent_Case0 @ case 0
 	.4byte _0800E55E @ case 1
 	.4byte _0800E55E @ case 2
 	.4byte _0800E55E @ case 3
 	.4byte _0800E55E @ case 4
 	.4byte _0800E55E @ case 5
-	.4byte _0800E480 @ case 6
+	.4byte .LTask_ChildSearchForParent_Case6 @ case 6
 	.4byte _0800E55E @ case 7
 	.4byte _0800E55E @ case 8
-	.4byte _0800E4A8 @ case 9
+	.4byte .LTask_ChildSearchForParent_Case9 @ case 9
 	.4byte _0800E55E @ case 10
-	.4byte _0800E4BC @ case 11
-	.4byte _0800E500 @ case 12
-_0800E468:
+	.4byte .LTask_ChildSearchForParent_Case11 @ case 11
+	.4byte .LTask_ChildSearchForParent_Case12 @ case 12
+.LTask_ChildSearchForParent_Case0:
 	ldr r0, _0800E478
 	bl rfu_LMAN_initializeRFU
 	ldr r0, _0800E47C
@@ -5687,7 +5687,7 @@ _0800E468:
 	.align 2, 0
 _0800E478: .4byte 0x082C0358
 _0800E47C: .4byte 0x030050A0
-_0800E480:
+.LTask_ChildSearchForParent_Case6:
 	ldrb r0, [r7, #0xc]
 	ldr r3, _0800E4A0
 	movs r1, #0
@@ -5706,7 +5706,7 @@ _0800E490:
 	.align 2, 0
 _0800E4A0: .4byte 0x082C0430
 _0800E4A4: .4byte 0x03005B60
-_0800E4A8:
+.LTask_ChildSearchForParent_Case9:
 	ldr r0, _0800E4B8
 	lsls r1, r6, #2
 	adds r1, r1, r6
@@ -5717,7 +5717,7 @@ _0800E4A8:
 	b _0800E55E
 	.align 2, 0
 _0800E4B8: .4byte 0x03005B60
-_0800E4BC:
+.LTask_ChildSearchForParent_Case11:
 	bl GetJoinGroupStatus
 	cmp r0, #6
 	beq _0800E4E0
@@ -5750,7 +5750,7 @@ _0800E4E0:
 	.align 2, 0
 _0800E4F8: .4byte 0x030050A0
 _0800E4FC: .4byte 0x0000099C
-_0800E500:
+.LTask_ChildSearchForParent_Case12:
 	ldr r0, _0800E564
 	adds r4, r7, r0
 	ldrb r0, [r4]
@@ -5918,7 +5918,7 @@ _0800E654: .4byte 0x030041E0
 _0800E658: .4byte 0x030050A0
 _0800E65C: .4byte 0x0800E660
 _0800E660: @ jump table
-	.4byte _0800E6AC @ case 0
+	.4byte .LTask_UnionRoomListen_Case0 @ case 0
 	.4byte _0800E7BA @ case 1
 	.4byte _0800E7BA @ case 2
 	.4byte _0800E7BA @ case 3
@@ -5931,13 +5931,13 @@ _0800E660: @ jump table
 	.4byte _0800E7BA @ case 10
 	.4byte _0800E7BA @ case 11
 	.4byte _0800E7BA @ case 12
-	.4byte _0800E6FC @ case 13
-	.4byte _0800E75C @ case 14
+	.4byte .LTask_UnionRoomListen_Case13 @ case 13
+	.4byte .LTask_UnionRoomListen_Case14 @ case 14
 	.4byte _0800E7BA @ case 15
-	.4byte _0800E770 @ case 16
-	.4byte _0800E6D4 @ case 17
+	.4byte .LTask_UnionRoomListen_Case16 @ case 16
+	.4byte .LTask_UnionRoomListen_Case17 @ case 17
 	.4byte _0800E7BA @ case 18
-_0800E6AC:
+.LTask_UnionRoomListen_Case0:
 	ldr r0, _0800E6C8
 	bl rfu_LMAN_initializeRFU
 	ldr r0, _0800E6CC
@@ -5954,7 +5954,7 @@ _0800E6AC:
 _0800E6C8: .4byte 0x020227E4
 _0800E6CC: .4byte 0x030050A0
 _0800E6D0: .4byte 0x03005B60
-_0800E6D4:
+.LTask_UnionRoomListen_Case17:
 	ldr r3, _0800E6F0
 	movs r0, #2
 	movs r1, #0
@@ -5970,7 +5970,7 @@ _0800E6D4:
 _0800E6F0: .4byte 0x082C0430
 _0800E6F4: .4byte 0x0800E7F5
 _0800E6F8: .4byte 0x030050A0
-_0800E6FC:
+.LTask_UnionRoomListen_Case13:
 	ldr r1, _0800E740
 	adds r0, r6, r1
 	ldrb r1, [r0]
@@ -6013,7 +6013,7 @@ _0800E74C:
 	b _0800E7BA
 	.align 2, 0
 _0800E758: .4byte 0x0801034D
-_0800E75C:
+.LTask_UnionRoomListen_Case14:
 	movs r0, #0
 	bl rfu_LMAN_stopManager
 	ldr r1, _0800E76C
@@ -6022,7 +6022,7 @@ _0800E75C:
 	b _0800E7BA
 	.align 2, 0
 _0800E76C: .4byte 0x030050A0
-_0800E770:
+.LTask_UnionRoomListen_Case16:
 	ldr r0, _0800E7C0
 	adds r1, r6, r0
 	ldrb r0, [r1]
@@ -10104,13 +10104,13 @@ _08010610: .4byte 0x00000996
 _08010614: .4byte 0x03005B60
 _08010618: .4byte 0x0801061C
 _0801061C: @ jump table
-	.4byte _08010634 @ case 0
-	.4byte _08010654 @ case 1
-	.4byte _0801066C @ case 2
-	.4byte _080106B0 @ case 3
-	.4byte _080106FA @ case 4
-	.4byte _08010784 @ case 5
-_08010634:
+	.4byte .LTask_PlayerExchangeUpdate_Case0 @ case 0
+	.4byte .LTask_PlayerExchangeUpdate_Case1 @ case 1
+	.4byte .LTask_PlayerExchangeUpdate_Case2 @ case 2
+	.4byte .LTask_PlayerExchangeUpdate_Case3 @ case 3
+	.4byte .LTask_PlayerExchangeUpdate_Case4 @ case 4
+	.4byte .LTask_PlayerExchangeUpdate_Case5 @ case 5
+.LTask_PlayerExchangeUpdate_Case0:
 	ldr r0, _08010650
 	ldrh r0, [r0]
 	cmp r0, #0
@@ -10125,7 +10125,7 @@ _0801063E:
 	b _0801073A
 	.align 2, 0
 _08010650: .4byte 0x030031B0
-_08010654:
+.LTask_PlayerExchangeUpdate_Case1:
 	ldr r0, _08010668
 	ldrh r0, [r0]
 	cmp r0, #0
@@ -10138,7 +10138,7 @@ _0801065E:
 	b _08010742
 	.align 2, 0
 _08010668: .4byte 0x030031B0
-_0801066C:
+.LTask_PlayerExchangeUpdate_Case2:
 	bl GetBlockReceivedStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -10170,7 +10170,7 @@ _08010680:
 	.align 2, 0
 _080106A8: .4byte 0x0202207C
 _080106AC: .4byte 0x020226A0
-_080106B0:
+.LTask_PlayerExchangeUpdate_Case3:
 	ldr r5, _0801074C
 	adds r1, r5, #0
 	ldr r0, _08010750
@@ -10208,7 +10208,7 @@ _080106D2:
 	ldrh r0, [r1, #8]
 	adds r0, #1
 	strh r0, [r1, #8]
-_080106FA:
+.LTask_PlayerExchangeUpdate_Case4:
 	ldr r5, _0801074C
 	ldr r1, _08010754
 	ldrb r0, [r1, #0xd]
@@ -10273,7 +10273,7 @@ _08010764:
 	b _080107DC
 	.align 2, 0
 _08010780: .4byte 0x0000099D
-_08010784:
+.LTask_PlayerExchangeUpdate_Case5:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0

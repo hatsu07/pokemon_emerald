@@ -638,18 +638,18 @@ _080AAD6C: .4byte 0x000006CB
 _080AAD70: .4byte 0x000006CA
 _080AAD74: .4byte 0x080AAD78
 _080AAD78: @ jump table
-	.4byte _080AADA4 @ case 0
-	.4byte _080AADA4 @ case 1
-	.4byte _080AADA4 @ case 2
-	.4byte _080AADF0 @ case 3
+	.4byte .LFadeInScreenWithWeather_Case0_1_2_8_10 @ case 0
+	.4byte .LFadeInScreenWithWeather_Case0_1_2_8_10 @ case 1
+	.4byte .LFadeInScreenWithWeather_Case0_1_2_8_10 @ case 2
+	.4byte .LFadeInScreenWithWeather_Case3 @ case 3
 	.4byte _080AAE18 @ case 4
 	.4byte _080AAE18 @ case 5
 	.4byte _080AAE18 @ case 6
 	.4byte _080AAE18 @ case 7
-	.4byte _080AADA4 @ case 8
-	.4byte _080AADCC @ case 9
-	.4byte _080AADA4 @ case 10
-_080AADA4:
+	.4byte .LFadeInScreenWithWeather_Case0_1_2_8_10 @ case 8
+	.4byte .LFadeInScreenWithWeather_Case9 @ case 9
+	.4byte .LFadeInScreenWithWeather_Case0_1_2_8_10 @ case 10
+.LFadeInScreenWithWeather_Case0_1_2_8_10:
 	bl FadeInScreen_RainShowShade
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -667,7 +667,7 @@ _080AADA4:
 	.align 2, 0
 _080AADC4: .4byte 0x020380F4
 _080AADC8: .4byte 0x000006C6
-_080AADCC:
+.LFadeInScreenWithWeather_Case9:
 	bl FadeInScreen_Drought
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -684,7 +684,7 @@ _080AADCC:
 	.align 2, 0
 _080AADE8: .4byte 0x020380F4
 _080AADEC: .4byte 0x000006C6
-_080AADF0:
+.LFadeInScreenWithWeather_Case3:
 	bl FadeInScreen_Fog1
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18

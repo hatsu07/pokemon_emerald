@@ -4627,44 +4627,44 @@ _0828F914:
 	.align 2, 0
 _0828F920: .4byte 0x0828F924
 _0828F924: @ jump table
-	.4byte _0828F96C @ case 0
-	.4byte _0828F970 @ case 1
-	.4byte _0828F978 @ case 2
-	.4byte _0828F980 @ case 3
-	.4byte _0828F98A @ case 4
-	.4byte _0828F998 @ case 5
-	.4byte _0828F9A6 @ case 6
-	.4byte _0828F9AE @ case 7
-	.4byte _0828F9B6 @ case 8
-	.4byte _0828F9BE @ case 9
-	.4byte _0828F9C6 @ case 10
-	.4byte _0828F9CE @ case 11
-	.4byte _0828F9D6 @ case 12
-	.4byte _0828F9E4 @ case 13
-	.4byte _0828F9F2 @ case 14
-	.4byte _0828FA00 @ case 15
-	.4byte _0828FA0E @ case 16
-	.4byte _0828FA1C @ case 17
-_0828F96C:
+	.4byte .Lply_memacc_Case0 @ case 0
+	.4byte .Lply_memacc_Case1 @ case 1
+	.4byte .Lply_memacc_Case2 @ case 2
+	.4byte .Lply_memacc_Case3 @ case 3
+	.4byte .Lply_memacc_Case4 @ case 4
+	.4byte .Lply_memacc_Case5 @ case 5
+	.4byte .Lply_memacc_Case6 @ case 6
+	.4byte .Lply_memacc_Case7 @ case 7
+	.4byte .Lply_memacc_Case8 @ case 8
+	.4byte .Lply_memacc_Case9 @ case 9
+	.4byte .Lply_memacc_Case10 @ case 10
+	.4byte .Lply_memacc_Case11 @ case 11
+	.4byte .Lply_memacc_Case12 @ case 12
+	.4byte .Lply_memacc_Case13 @ case 13
+	.4byte .Lply_memacc_Case14 @ case 14
+	.4byte .Lply_memacc_Case15 @ case 15
+	.4byte .Lply_memacc_Case16 @ case 16
+	.4byte .Lply_memacc_Case17 @ case 17
+.Lply_memacc_Case0:
 	strb r2, [r3]
 	b _0828FA42
-_0828F970:
+.Lply_memacc_Case1:
 	ldrb r1, [r3]
 	adds r0, r1, r2
 	strb r0, [r3]
 	b _0828FA42
-_0828F978:
+.Lply_memacc_Case2:
 	ldrb r1, [r3]
 	subs r0, r1, r2
 	strb r0, [r3]
 	b _0828FA42
-_0828F980:
+.Lply_memacc_Case3:
 	ldr r0, [r4, #0x18]
 	adds r0, r0, r2
 	ldrb r0, [r0]
 	strb r0, [r3]
 	b _0828FA42
-_0828F98A:
+.Lply_memacc_Case4:
 	ldr r0, [r4, #0x18]
 	adds r0, r0, r2
 	ldrb r1, [r3]
@@ -4672,7 +4672,7 @@ _0828F98A:
 	adds r0, r1, r0
 	strb r0, [r3]
 	b _0828FA42
-_0828F998:
+.Lply_memacc_Case5:
 	ldr r0, [r4, #0x18]
 	adds r0, r0, r2
 	ldrb r1, [r3]
@@ -4680,37 +4680,37 @@ _0828F998:
 	subs r0, r1, r0
 	strb r0, [r3]
 	b _0828FA42
-_0828F9A6:
+.Lply_memacc_Case6:
 	ldrb r3, [r3]
 	cmp r3, r2
 	beq _0828FA28
 	b _0828FA3C
-_0828F9AE:
+.Lply_memacc_Case7:
 	ldrb r3, [r3]
 	cmp r3, r2
 	bne _0828FA28
 	b _0828FA3C
-_0828F9B6:
+.Lply_memacc_Case8:
 	ldrb r3, [r3]
 	cmp r3, r2
 	bhi _0828FA28
 	b _0828FA3C
-_0828F9BE:
+.Lply_memacc_Case9:
 	ldrb r3, [r3]
 	cmp r3, r2
 	bhs _0828FA28
 	b _0828FA3C
-_0828F9C6:
+.Lply_memacc_Case10:
 	ldrb r3, [r3]
 	cmp r3, r2
 	bls _0828FA28
 	b _0828FA3C
-_0828F9CE:
+.Lply_memacc_Case11:
 	ldrb r3, [r3]
 	cmp r3, r2
 	blo _0828FA28
 	b _0828FA3C
-_0828F9D6:
+.Lply_memacc_Case12:
 	ldr r0, [r4, #0x18]
 	adds r0, r0, r2
 	ldrb r3, [r3]
@@ -4718,7 +4718,7 @@ _0828F9D6:
 	cmp r3, r0
 	beq _0828FA28
 	b _0828FA3C
-_0828F9E4:
+.Lply_memacc_Case13:
 	ldr r0, [r4, #0x18]
 	adds r0, r0, r2
 	ldrb r3, [r3]
@@ -4726,7 +4726,7 @@ _0828F9E4:
 	cmp r3, r0
 	bne _0828FA28
 	b _0828FA3C
-_0828F9F2:
+.Lply_memacc_Case14:
 	ldr r0, [r4, #0x18]
 	adds r0, r0, r2
 	ldrb r3, [r3]
@@ -4734,7 +4734,7 @@ _0828F9F2:
 	cmp r3, r0
 	bhi _0828FA28
 	b _0828FA3C
-_0828FA00:
+.Lply_memacc_Case15:
 	ldr r0, [r4, #0x18]
 	adds r0, r0, r2
 	ldrb r3, [r3]
@@ -4742,7 +4742,7 @@ _0828FA00:
 	cmp r3, r0
 	bhs _0828FA28
 	b _0828FA3C
-_0828FA0E:
+.Lply_memacc_Case16:
 	ldr r0, [r4, #0x18]
 	adds r0, r0, r2
 	ldrb r3, [r3]
@@ -4750,7 +4750,7 @@ _0828FA0E:
 	cmp r3, r0
 	bls _0828FA28
 	b _0828FA3C
-_0828FA1C:
+.Lply_memacc_Case17:
 	ldr r0, [r4, #0x18]
 	adds r0, r0, r2
 	ldrb r3, [r3]

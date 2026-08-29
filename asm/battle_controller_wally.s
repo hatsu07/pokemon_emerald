@@ -101,13 +101,13 @@ _0816825E:
 _08168268: .4byte 0x02024140
 _0816826C: .4byte 0x08168270
 _08168270: @ jump table
-	.4byte _08168288 @ case 0
-	.4byte _0816829A @ case 1
-	.4byte _081682B8 @ case 2
-	.4byte _081682D6 @ case 3
-	.4byte _08168310 @ case 4
-	.4byte _08168348 @ case 5
-_08168288:
+	.4byte .LWallyHandleActions_Case0 @ case 0
+	.4byte .LWallyHandleActions_Case1 @ case 1
+	.4byte .LWallyHandleActions_Case2 @ case 2
+	.4byte .LWallyHandleActions_Case3 @ case 3
+	.4byte .LWallyHandleActions_Case4 @ case 4
+	.4byte .LWallyHandleActions_Case5 @ case 5
+.LWallyHandleActions_Case0:
 	ldr r0, [r4]
 	adds r0, #0x96
 	movs r1, #0x40
@@ -117,7 +117,7 @@ _08168288:
 	ldrb r0, [r1]
 	adds r0, #1
 	strb r0, [r1]
-_0816829A:
+.LWallyHandleActions_Case1:
 	ldr r1, [r4]
 	adds r1, #0x96
 	ldrb r0, [r1]
@@ -132,7 +132,7 @@ _0816829A:
 	movs r0, #1
 	movs r1, #0
 	b _081682EC
-_081682B8:
+.LWallyHandleActions_Case2:
 	ldr r1, [r4]
 	adds r1, #0x96
 	ldrb r0, [r1]
@@ -147,7 +147,7 @@ _081682B8:
 	movs r0, #1
 	movs r1, #0
 	b _081682EC
-_081682D6:
+.LWallyHandleActions_Case3:
 	ldr r1, [r4]
 	adds r1, #0x96
 	ldrb r0, [r1]
@@ -176,7 +176,7 @@ _081682EC:
 	movs r1, #0x40
 	strb r1, [r0]
 	b _0816836C
-_08168310:
+.LWallyHandleActions_Case4:
 	ldr r1, [r4]
 	adds r1, #0x96
 	ldrb r0, [r1]
@@ -202,7 +202,7 @@ _08168310:
 	adds r0, #1
 	strb r0, [r1]
 	b _0816836C
-_08168348:
+.LWallyHandleActions_Case5:
 	ldr r1, [r4]
 	adds r1, #0x96
 	ldrb r0, [r1]
@@ -1092,67 +1092,67 @@ _08168A50: .4byte 0x02022D08
 _08168A54: .4byte 0x02023D08
 _08168A58: .4byte 0x08168A5C
 _08168A5C: @ jump table
-	.4byte _08168B4C @ case 0
-	.4byte _08168D70 @ case 1
-	.4byte _08168D80 @ case 2
-	.4byte _08168D90 @ case 3
-	.4byte _08168DF8 @ case 4
-	.4byte _08168DF8 @ case 5
-	.4byte _08168DF8 @ case 6
-	.4byte _08168DF8 @ case 7
-	.4byte _08168E14 @ case 8
-	.4byte _08168E50 @ case 9
-	.4byte _08168E50 @ case 10
-	.4byte _08168E50 @ case 11
-	.4byte _08168E50 @ case 12
+	.4byte .LCopyWallyMonData_Case0 @ case 0
+	.4byte .LCopyWallyMonData_Case1 @ case 1
+	.4byte .LCopyWallyMonData_Case2 @ case 2
+	.4byte .LCopyWallyMonData_Case3 @ case 3
+	.4byte .LCopyWallyMonData_Case4_5_6_7 @ case 4
+	.4byte .LCopyWallyMonData_Case4_5_6_7 @ case 5
+	.4byte .LCopyWallyMonData_Case4_5_6_7 @ case 6
+	.4byte .LCopyWallyMonData_Case4_5_6_7 @ case 7
+	.4byte .LCopyWallyMonData_Case8 @ case 8
+	.4byte .LCopyWallyMonData_Case9_10_11_12 @ case 9
+	.4byte .LCopyWallyMonData_Case9_10_11_12 @ case 10
+	.4byte .LCopyWallyMonData_Case9_10_11_12 @ case 11
+	.4byte .LCopyWallyMonData_Case9_10_11_12 @ case 12
 	.4byte _081691B2 @ case 13
 	.4byte _081691B2 @ case 14
 	.4byte _081691B2 @ case 15
 	.4byte _081691B2 @ case 16
-	.4byte _08168E6C @ case 17
-	.4byte _08168E7C @ case 18
-	.4byte _08168EAC @ case 19
-	.4byte _08168EBC @ case 20
-	.4byte _08168ECC @ case 21
-	.4byte _08168EDC @ case 22
-	.4byte _08168EEC @ case 23
-	.4byte _08168EFC @ case 24
-	.4byte _08168F0C @ case 25
-	.4byte _08168F1C @ case 26
-	.4byte _08168F2C @ case 27
-	.4byte _08168F3C @ case 28
-	.4byte _08168F4C @ case 29
-	.4byte _08168F5C @ case 30
-	.4byte _08168F6C @ case 31
-	.4byte _08168FBC @ case 32
-	.4byte _08168FCC @ case 33
-	.4byte _08168FDC @ case 34
-	.4byte _08168FEC @ case 35
-	.4byte _08168FFC @ case 36
-	.4byte _0816900C @ case 37
-	.4byte _0816901C @ case 38
-	.4byte _0816902C @ case 39
-	.4byte _0816903C @ case 40
-	.4byte _08169070 @ case 41
-	.4byte _08169080 @ case 42
-	.4byte _08169090 @ case 43
-	.4byte _081690A0 @ case 44
-	.4byte _081690B0 @ case 45
-	.4byte _081690C0 @ case 46
-	.4byte _081690D0 @ case 47
-	.4byte _081690E0 @ case 48
-	.4byte _08169100 @ case 49
-	.4byte _08169110 @ case 50
-	.4byte _08169120 @ case 51
-	.4byte _08169130 @ case 52
-	.4byte _08169140 @ case 53
-	.4byte _08169150 @ case 54
-	.4byte _08169160 @ case 55
-	.4byte _08169170 @ case 56
-	.4byte _08169180 @ case 57
-	.4byte _08169190 @ case 58
-	.4byte _081691A0 @ case 59
-_08168B4C:
+	.4byte .LCopyWallyMonData_Case17 @ case 17
+	.4byte .LCopyWallyMonData_Case18 @ case 18
+	.4byte .LCopyWallyMonData_Case19 @ case 19
+	.4byte .LCopyWallyMonData_Case20 @ case 20
+	.4byte .LCopyWallyMonData_Case21 @ case 21
+	.4byte .LCopyWallyMonData_Case22 @ case 22
+	.4byte .LCopyWallyMonData_Case23 @ case 23
+	.4byte .LCopyWallyMonData_Case24 @ case 24
+	.4byte .LCopyWallyMonData_Case25 @ case 25
+	.4byte .LCopyWallyMonData_Case26 @ case 26
+	.4byte .LCopyWallyMonData_Case27 @ case 27
+	.4byte .LCopyWallyMonData_Case28 @ case 28
+	.4byte .LCopyWallyMonData_Case29 @ case 29
+	.4byte .LCopyWallyMonData_Case30 @ case 30
+	.4byte .LCopyWallyMonData_Case31 @ case 31
+	.4byte .LCopyWallyMonData_Case32 @ case 32
+	.4byte .LCopyWallyMonData_Case33 @ case 33
+	.4byte .LCopyWallyMonData_Case34 @ case 34
+	.4byte .LCopyWallyMonData_Case35 @ case 35
+	.4byte .LCopyWallyMonData_Case36 @ case 36
+	.4byte .LCopyWallyMonData_Case37 @ case 37
+	.4byte .LCopyWallyMonData_Case38 @ case 38
+	.4byte .LCopyWallyMonData_Case39 @ case 39
+	.4byte .LCopyWallyMonData_Case40 @ case 40
+	.4byte .LCopyWallyMonData_Case41 @ case 41
+	.4byte .LCopyWallyMonData_Case42 @ case 42
+	.4byte .LCopyWallyMonData_Case43 @ case 43
+	.4byte .LCopyWallyMonData_Case44 @ case 44
+	.4byte .LCopyWallyMonData_Case45 @ case 45
+	.4byte .LCopyWallyMonData_Case46 @ case 46
+	.4byte .LCopyWallyMonData_Case47 @ case 47
+	.4byte .LCopyWallyMonData_Case48 @ case 48
+	.4byte .LCopyWallyMonData_Case49 @ case 49
+	.4byte .LCopyWallyMonData_Case50 @ case 50
+	.4byte .LCopyWallyMonData_Case51 @ case 51
+	.4byte .LCopyWallyMonData_Case52 @ case 52
+	.4byte .LCopyWallyMonData_Case53 @ case 53
+	.4byte .LCopyWallyMonData_Case54 @ case 54
+	.4byte .LCopyWallyMonData_Case55 @ case 55
+	.4byte .LCopyWallyMonData_Case56 @ case 56
+	.4byte .LCopyWallyMonData_Case57 @ case 57
+	.4byte .LCopyWallyMonData_Case58 @ case 58
+	.4byte .LCopyWallyMonData_Case59 @ case 59
+.LCopyWallyMonData_Case0:
 	movs r0, #0x64
 	adds r4, r5, #0
 	muls r4, r0, r4
@@ -1397,7 +1397,7 @@ _08168D60: .4byte 0x02024190
 _08168D64: .4byte 0xFFFFFC1F
 _08168D68: .4byte 0xFFF07FFF
 _08168D6C: .4byte 0xFFFFFE0F
-_08168D70:
+.LCopyWallyMonData_Case1:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168D7C
@@ -1406,7 +1406,7 @@ _08168D70:
 	b _081690EA
 	.align 2, 0
 _08168D7C: .4byte 0x02024190
-_08168D80:
+.LCopyWallyMonData_Case2:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168D8C
@@ -1415,7 +1415,7 @@ _08168D80:
 	b _081690EA
 	.align 2, 0
 _08168D8C: .4byte 0x02024190
-_08168D90:
+.LCopyWallyMonData_Case3:
 	movs r6, #0
 	add r2, sp, #0x58
 	mov sb, r2
@@ -1467,7 +1467,7 @@ _08168DE4:
 	b _081691B2
 	.align 2, 0
 _08168DF4: .4byte 0x02024190
-_08168DF8:
+.LCopyWallyMonData_Case4_5_6_7:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168E10
@@ -1481,7 +1481,7 @@ _08168DF8:
 	b _081690EA
 	.align 2, 0
 _08168E10: .4byte 0x02024190
-_08168E14:
+.LCopyWallyMonData_Case8:
 	movs r6, #0
 	movs r0, #0x64
 	adds r4, r5, #0
@@ -1511,7 +1511,7 @@ _08168E20:
 	b _081691B2
 	.align 2, 0
 _08168E4C: .4byte 0x02024190
-_08168E50:
+.LCopyWallyMonData_Case9_10_11_12:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168E68
@@ -1525,7 +1525,7 @@ _08168E50:
 	b _081691AA
 	.align 2, 0
 _08168E68: .4byte 0x02024190
-_08168E6C:
+.LCopyWallyMonData_Case17:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168E78
@@ -1534,7 +1534,7 @@ _08168E6C:
 	b _08168E86
 	.align 2, 0
 _08168E78: .4byte 0x02024190
-_08168E7C:
+.LCopyWallyMonData_Case18:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168EA8
@@ -1558,7 +1558,7 @@ _08168E86:
 	b _081691B2
 	.align 2, 0
 _08168EA8: .4byte 0x02024190
-_08168EAC:
+.LCopyWallyMonData_Case19:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168EB8
@@ -1567,7 +1567,7 @@ _08168EAC:
 	b _081691AA
 	.align 2, 0
 _08168EB8: .4byte 0x02024190
-_08168EBC:
+.LCopyWallyMonData_Case20:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168EC8
@@ -1576,7 +1576,7 @@ _08168EBC:
 	b _081691AA
 	.align 2, 0
 _08168EC8: .4byte 0x02024190
-_08168ECC:
+.LCopyWallyMonData_Case21:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168ED8
@@ -1585,7 +1585,7 @@ _08168ECC:
 	b _081691AA
 	.align 2, 0
 _08168ED8: .4byte 0x02024190
-_08168EDC:
+.LCopyWallyMonData_Case22:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168EE8
@@ -1594,7 +1594,7 @@ _08168EDC:
 	b _081691AA
 	.align 2, 0
 _08168EE8: .4byte 0x02024190
-_08168EEC:
+.LCopyWallyMonData_Case23:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168EF8
@@ -1603,7 +1603,7 @@ _08168EEC:
 	b _081691AA
 	.align 2, 0
 _08168EF8: .4byte 0x02024190
-_08168EFC:
+.LCopyWallyMonData_Case24:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168F08
@@ -1612,7 +1612,7 @@ _08168EFC:
 	b _081691AA
 	.align 2, 0
 _08168F08: .4byte 0x02024190
-_08168F0C:
+.LCopyWallyMonData_Case25:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168F18
@@ -1621,7 +1621,7 @@ _08168F0C:
 	b _081691AA
 	.align 2, 0
 _08168F18: .4byte 0x02024190
-_08168F1C:
+.LCopyWallyMonData_Case26:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168F28
@@ -1630,7 +1630,7 @@ _08168F1C:
 	b _081691AA
 	.align 2, 0
 _08168F28: .4byte 0x02024190
-_08168F2C:
+.LCopyWallyMonData_Case27:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168F38
@@ -1639,7 +1639,7 @@ _08168F2C:
 	b _081691AA
 	.align 2, 0
 _08168F38: .4byte 0x02024190
-_08168F3C:
+.LCopyWallyMonData_Case28:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168F48
@@ -1648,7 +1648,7 @@ _08168F3C:
 	b _081691AA
 	.align 2, 0
 _08168F48: .4byte 0x02024190
-_08168F4C:
+.LCopyWallyMonData_Case29:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168F58
@@ -1657,7 +1657,7 @@ _08168F4C:
 	b _081691AA
 	.align 2, 0
 _08168F58: .4byte 0x02024190
-_08168F5C:
+.LCopyWallyMonData_Case30:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168F68
@@ -1666,7 +1666,7 @@ _08168F5C:
 	b _081691AA
 	.align 2, 0
 _08168F68: .4byte 0x02024190
-_08168F6C:
+.LCopyWallyMonData_Case31:
 	movs r0, #0x64
 	adds r4, r5, #0
 	muls r4, r0, r4
@@ -1700,7 +1700,7 @@ _08168F6C:
 	b _081691B2
 	.align 2, 0
 _08168FB8: .4byte 0x02024190
-_08168FBC:
+.LCopyWallyMonData_Case32:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168FC8
@@ -1709,7 +1709,7 @@ _08168FBC:
 	b _081691AA
 	.align 2, 0
 _08168FC8: .4byte 0x02024190
-_08168FCC:
+.LCopyWallyMonData_Case33:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168FD8
@@ -1718,7 +1718,7 @@ _08168FCC:
 	b _081691AA
 	.align 2, 0
 _08168FD8: .4byte 0x02024190
-_08168FDC:
+.LCopyWallyMonData_Case34:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168FE8
@@ -1727,7 +1727,7 @@ _08168FDC:
 	b _081691AA
 	.align 2, 0
 _08168FE8: .4byte 0x02024190
-_08168FEC:
+.LCopyWallyMonData_Case35:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08168FF8
@@ -1736,7 +1736,7 @@ _08168FEC:
 	b _081691AA
 	.align 2, 0
 _08168FF8: .4byte 0x02024190
-_08168FFC:
+.LCopyWallyMonData_Case36:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169008
@@ -1745,7 +1745,7 @@ _08168FFC:
 	b _081691AA
 	.align 2, 0
 _08169008: .4byte 0x02024190
-_0816900C:
+.LCopyWallyMonData_Case37:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169018
@@ -1754,7 +1754,7 @@ _0816900C:
 	b _081691AA
 	.align 2, 0
 _08169018: .4byte 0x02024190
-_0816901C:
+.LCopyWallyMonData_Case38:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169028
@@ -1763,7 +1763,7 @@ _0816901C:
 	b _08169046
 	.align 2, 0
 _08169028: .4byte 0x02024190
-_0816902C:
+.LCopyWallyMonData_Case39:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169038
@@ -1772,7 +1772,7 @@ _0816902C:
 	b _081690EA
 	.align 2, 0
 _08169038: .4byte 0x02024190
-_0816903C:
+.LCopyWallyMonData_Case40:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _0816906C
@@ -1798,7 +1798,7 @@ _08169046:
 	b _081691B2
 	.align 2, 0
 _0816906C: .4byte 0x02024190
-_08169070:
+.LCopyWallyMonData_Case41:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _0816907C
@@ -1807,7 +1807,7 @@ _08169070:
 	b _081691AA
 	.align 2, 0
 _0816907C: .4byte 0x02024190
-_08169080:
+.LCopyWallyMonData_Case42:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _0816908C
@@ -1816,7 +1816,7 @@ _08169080:
 	b _081690EA
 	.align 2, 0
 _0816908C: .4byte 0x02024190
-_08169090:
+.LCopyWallyMonData_Case43:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _0816909C
@@ -1825,7 +1825,7 @@ _08169090:
 	b _081690EA
 	.align 2, 0
 _0816909C: .4byte 0x02024190
-_081690A0:
+.LCopyWallyMonData_Case44:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081690AC
@@ -1834,7 +1834,7 @@ _081690A0:
 	b _081690EA
 	.align 2, 0
 _081690AC: .4byte 0x02024190
-_081690B0:
+.LCopyWallyMonData_Case45:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081690BC
@@ -1843,7 +1843,7 @@ _081690B0:
 	b _081690EA
 	.align 2, 0
 _081690BC: .4byte 0x02024190
-_081690C0:
+.LCopyWallyMonData_Case46:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081690CC
@@ -1852,7 +1852,7 @@ _081690C0:
 	b _081690EA
 	.align 2, 0
 _081690CC: .4byte 0x02024190
-_081690D0:
+.LCopyWallyMonData_Case47:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081690DC
@@ -1861,7 +1861,7 @@ _081690D0:
 	b _081690EA
 	.align 2, 0
 _081690DC: .4byte 0x02024190
-_081690E0:
+.LCopyWallyMonData_Case48:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081690FC
@@ -1878,7 +1878,7 @@ _081690EA:
 	b _081691B2
 	.align 2, 0
 _081690FC: .4byte 0x02024190
-_08169100:
+.LCopyWallyMonData_Case49:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _0816910C
@@ -1887,7 +1887,7 @@ _08169100:
 	b _081691AA
 	.align 2, 0
 _0816910C: .4byte 0x02024190
-_08169110:
+.LCopyWallyMonData_Case50:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _0816911C
@@ -1896,7 +1896,7 @@ _08169110:
 	b _081691AA
 	.align 2, 0
 _0816911C: .4byte 0x02024190
-_08169120:
+.LCopyWallyMonData_Case51:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _0816912C
@@ -1905,7 +1905,7 @@ _08169120:
 	b _081691AA
 	.align 2, 0
 _0816912C: .4byte 0x02024190
-_08169130:
+.LCopyWallyMonData_Case52:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _0816913C
@@ -1914,7 +1914,7 @@ _08169130:
 	b _081691AA
 	.align 2, 0
 _0816913C: .4byte 0x02024190
-_08169140:
+.LCopyWallyMonData_Case53:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _0816914C
@@ -1923,7 +1923,7 @@ _08169140:
 	b _081691AA
 	.align 2, 0
 _0816914C: .4byte 0x02024190
-_08169150:
+.LCopyWallyMonData_Case54:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _0816915C
@@ -1932,7 +1932,7 @@ _08169150:
 	b _081691AA
 	.align 2, 0
 _0816915C: .4byte 0x02024190
-_08169160:
+.LCopyWallyMonData_Case55:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _0816916C
@@ -1941,7 +1941,7 @@ _08169160:
 	b _081691AA
 	.align 2, 0
 _0816916C: .4byte 0x02024190
-_08169170:
+.LCopyWallyMonData_Case56:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _0816917C
@@ -1950,7 +1950,7 @@ _08169170:
 	b _081691AA
 	.align 2, 0
 _0816917C: .4byte 0x02024190
-_08169180:
+.LCopyWallyMonData_Case57:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _0816918C
@@ -1959,7 +1959,7 @@ _08169180:
 	b _081691AA
 	.align 2, 0
 _0816918C: .4byte 0x02024190
-_08169190:
+.LCopyWallyMonData_Case58:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _0816919C
@@ -1968,7 +1968,7 @@ _08169190:
 	b _081691AA
 	.align 2, 0
 _0816919C: .4byte 0x02024190
-_081691A0:
+.LCopyWallyMonData_Case59:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081691C4
@@ -2081,67 +2081,67 @@ _08169264: .4byte 0x02023D08
 _08169268: .4byte 0x02022D0B
 _0816926C: .4byte 0x08169270
 _08169270: @ jump table
-	.4byte _08169360 @ case 0
-	.4byte _081694F8 @ case 1
-	.4byte _08169518 @ case 2
-	.4byte _08169538 @ case 3
-	.4byte _08169590 @ case 4
-	.4byte _08169590 @ case 5
-	.4byte _08169590 @ case 6
-	.4byte _08169590 @ case 7
-	.4byte _081695B8 @ case 8
-	.4byte _0816961C @ case 9
-	.4byte _0816961C @ case 10
-	.4byte _0816961C @ case 11
-	.4byte _0816961C @ case 12
+	.4byte .LSetWallyMonData_Case0 @ case 0
+	.4byte .LSetWallyMonData_Case1 @ case 1
+	.4byte .LSetWallyMonData_Case2 @ case 2
+	.4byte .LSetWallyMonData_Case3 @ case 3
+	.4byte .LSetWallyMonData_Case4_5_6_7 @ case 4
+	.4byte .LSetWallyMonData_Case4_5_6_7 @ case 5
+	.4byte .LSetWallyMonData_Case4_5_6_7 @ case 6
+	.4byte .LSetWallyMonData_Case4_5_6_7 @ case 7
+	.4byte .LSetWallyMonData_Case8 @ case 8
+	.4byte .LSetWallyMonData_Case9_10_11_12 @ case 9
+	.4byte .LSetWallyMonData_Case9_10_11_12 @ case 10
+	.4byte .LSetWallyMonData_Case9_10_11_12 @ case 11
+	.4byte .LSetWallyMonData_Case9_10_11_12 @ case 12
 	.4byte _08169BF2 @ case 13
 	.4byte _08169BF2 @ case 14
 	.4byte _08169BF2 @ case 15
 	.4byte _08169BF2 @ case 16
-	.4byte _0816964C @ case 17
-	.4byte _0816966C @ case 18
-	.4byte _0816968C @ case 19
-	.4byte _081696AC @ case 20
-	.4byte _081696CC @ case 21
-	.4byte _081696EC @ case 22
-	.4byte _0816970C @ case 23
-	.4byte _0816972C @ case 24
-	.4byte _0816974C @ case 25
-	.4byte _0816976C @ case 26
-	.4byte _0816978C @ case 27
-	.4byte _081697AC @ case 28
-	.4byte _081697CC @ case 29
-	.4byte _081697EC @ case 30
-	.4byte _0816980C @ case 31
-	.4byte _0816987C @ case 32
-	.4byte _0816989C @ case 33
-	.4byte _081698BC @ case 34
-	.4byte _081698DC @ case 35
-	.4byte _081698FC @ case 36
-	.4byte _0816991C @ case 37
-	.4byte _0816993C @ case 38
-	.4byte _0816995C @ case 39
-	.4byte _0816997C @ case 40
-	.4byte _0816999C @ case 41
-	.4byte _081699BC @ case 42
-	.4byte _081699DC @ case 43
-	.4byte _081699FC @ case 44
-	.4byte _08169A1C @ case 45
-	.4byte _08169A3C @ case 46
-	.4byte _08169A5C @ case 47
-	.4byte _08169A7C @ case 48
-	.4byte _08169A9C @ case 49
-	.4byte _08169ABC @ case 50
-	.4byte _08169ADC @ case 51
-	.4byte _08169AFC @ case 52
-	.4byte _08169B1C @ case 53
-	.4byte _08169B3C @ case 54
-	.4byte _08169B5C @ case 55
-	.4byte _08169B7C @ case 56
-	.4byte _08169B9C @ case 57
-	.4byte _08169BBC @ case 58
-	.4byte _08169BDC @ case 59
-_08169360:
+	.4byte .LSetWallyMonData_Case17 @ case 17
+	.4byte .LSetWallyMonData_Case18 @ case 18
+	.4byte .LSetWallyMonData_Case19 @ case 19
+	.4byte .LSetWallyMonData_Case20 @ case 20
+	.4byte .LSetWallyMonData_Case21 @ case 21
+	.4byte .LSetWallyMonData_Case22 @ case 22
+	.4byte .LSetWallyMonData_Case23 @ case 23
+	.4byte .LSetWallyMonData_Case24 @ case 24
+	.4byte .LSetWallyMonData_Case25 @ case 25
+	.4byte .LSetWallyMonData_Case26 @ case 26
+	.4byte .LSetWallyMonData_Case27 @ case 27
+	.4byte .LSetWallyMonData_Case28 @ case 28
+	.4byte .LSetWallyMonData_Case29 @ case 29
+	.4byte .LSetWallyMonData_Case30 @ case 30
+	.4byte .LSetWallyMonData_Case31 @ case 31
+	.4byte .LSetWallyMonData_Case32 @ case 32
+	.4byte .LSetWallyMonData_Case33 @ case 33
+	.4byte .LSetWallyMonData_Case34 @ case 34
+	.4byte .LSetWallyMonData_Case35 @ case 35
+	.4byte .LSetWallyMonData_Case36 @ case 36
+	.4byte .LSetWallyMonData_Case37 @ case 37
+	.4byte .LSetWallyMonData_Case38 @ case 38
+	.4byte .LSetWallyMonData_Case39 @ case 39
+	.4byte .LSetWallyMonData_Case40 @ case 40
+	.4byte .LSetWallyMonData_Case41 @ case 41
+	.4byte .LSetWallyMonData_Case42 @ case 42
+	.4byte .LSetWallyMonData_Case43 @ case 43
+	.4byte .LSetWallyMonData_Case44 @ case 44
+	.4byte .LSetWallyMonData_Case45 @ case 45
+	.4byte .LSetWallyMonData_Case46 @ case 46
+	.4byte .LSetWallyMonData_Case47 @ case 47
+	.4byte .LSetWallyMonData_Case48 @ case 48
+	.4byte .LSetWallyMonData_Case49 @ case 49
+	.4byte .LSetWallyMonData_Case50 @ case 50
+	.4byte .LSetWallyMonData_Case51 @ case 51
+	.4byte .LSetWallyMonData_Case52 @ case 52
+	.4byte .LSetWallyMonData_Case53 @ case 53
+	.4byte .LSetWallyMonData_Case54 @ case 54
+	.4byte .LSetWallyMonData_Case55 @ case 55
+	.4byte .LSetWallyMonData_Case56 @ case 56
+	.4byte .LSetWallyMonData_Case57 @ case 57
+	.4byte .LSetWallyMonData_Case58 @ case 58
+	.4byte .LSetWallyMonData_Case59 @ case 59
+.LSetWallyMonData_Case0:
 	movs r0, #0x64
 	adds r4, r5, #0
 	muls r4, r0, r4
@@ -2323,7 +2323,7 @@ _081693C6:
 	b _08169BF2
 	.align 2, 0
 _081694F4: .4byte 0x02024190
-_081694F8:
+.LSetWallyMonData_Case1:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169510
@@ -2338,7 +2338,7 @@ _081694F8:
 	.align 2, 0
 _08169510: .4byte 0x02024190
 _08169514: .4byte 0x02023D08
-_08169518:
+.LSetWallyMonData_Case2:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169530
@@ -2353,7 +2353,7 @@ _08169518:
 	.align 2, 0
 _08169530: .4byte 0x02024190
 _08169534: .4byte 0x02023D08
-_08169538:
+.LSetWallyMonData_Case3:
 	movs r0, #0
 	mov r8, r0
 	movs r0, #0xc
@@ -2395,7 +2395,7 @@ _08169552:
 	b _08169BF2
 	.align 2, 0
 _0816958C: .4byte 0x02024190
-_08169590:
+.LSetWallyMonData_Case4_5_6_7:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081695AC
@@ -2413,7 +2413,7 @@ _08169590:
 _081695AC: .4byte 0x02024190
 _081695B0: .4byte 0x02022D08
 _081695B4: .4byte 0x02023D08
-_081695B8:
+.LSetWallyMonData_Case8:
 	movs r0, #0x64
 	adds r4, r5, #0
 	muls r4, r0, r4
@@ -2458,7 +2458,7 @@ _081695B8:
 	.align 2, 0
 _08169614: .4byte 0x02024190
 _08169618: .4byte 0x02023D08
-_0816961C:
+.LSetWallyMonData_Case9_10_11_12:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169640
@@ -2480,7 +2480,7 @@ _08169634:
 _08169640: .4byte 0x02024190
 _08169644: .4byte 0x02022D08
 _08169648: .4byte 0x02023D08
-_0816964C:
+.LSetWallyMonData_Case17:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169664
@@ -2495,7 +2495,7 @@ _0816964C:
 	.align 2, 0
 _08169664: .4byte 0x02024190
 _08169668: .4byte 0x02023D08
-_0816966C:
+.LSetWallyMonData_Case18:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169684
@@ -2510,7 +2510,7 @@ _0816966C:
 	.align 2, 0
 _08169684: .4byte 0x02024190
 _08169688: .4byte 0x02023D08
-_0816968C:
+.LSetWallyMonData_Case19:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081696A4
@@ -2525,7 +2525,7 @@ _0816968C:
 	.align 2, 0
 _081696A4: .4byte 0x02024190
 _081696A8: .4byte 0x02023D08
-_081696AC:
+.LSetWallyMonData_Case20:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081696C4
@@ -2540,7 +2540,7 @@ _081696AC:
 	.align 2, 0
 _081696C4: .4byte 0x02024190
 _081696C8: .4byte 0x02023D08
-_081696CC:
+.LSetWallyMonData_Case21:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081696E4
@@ -2555,7 +2555,7 @@ _081696CC:
 	.align 2, 0
 _081696E4: .4byte 0x02024190
 _081696E8: .4byte 0x02023D08
-_081696EC:
+.LSetWallyMonData_Case22:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169704
@@ -2570,7 +2570,7 @@ _081696EC:
 	.align 2, 0
 _08169704: .4byte 0x02024190
 _08169708: .4byte 0x02023D08
-_0816970C:
+.LSetWallyMonData_Case23:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169724
@@ -2585,7 +2585,7 @@ _0816970C:
 	.align 2, 0
 _08169724: .4byte 0x02024190
 _08169728: .4byte 0x02023D08
-_0816972C:
+.LSetWallyMonData_Case24:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169744
@@ -2600,7 +2600,7 @@ _0816972C:
 	.align 2, 0
 _08169744: .4byte 0x02024190
 _08169748: .4byte 0x02023D08
-_0816974C:
+.LSetWallyMonData_Case25:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169764
@@ -2615,7 +2615,7 @@ _0816974C:
 	.align 2, 0
 _08169764: .4byte 0x02024190
 _08169768: .4byte 0x02023D08
-_0816976C:
+.LSetWallyMonData_Case26:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169784
@@ -2630,7 +2630,7 @@ _0816976C:
 	.align 2, 0
 _08169784: .4byte 0x02024190
 _08169788: .4byte 0x02023D08
-_0816978C:
+.LSetWallyMonData_Case27:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081697A4
@@ -2645,7 +2645,7 @@ _0816978C:
 	.align 2, 0
 _081697A4: .4byte 0x02024190
 _081697A8: .4byte 0x02023D08
-_081697AC:
+.LSetWallyMonData_Case28:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081697C4
@@ -2660,7 +2660,7 @@ _081697AC:
 	.align 2, 0
 _081697C4: .4byte 0x02024190
 _081697C8: .4byte 0x02023D08
-_081697CC:
+.LSetWallyMonData_Case29:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081697E4
@@ -2675,7 +2675,7 @@ _081697CC:
 	.align 2, 0
 _081697E4: .4byte 0x02024190
 _081697E8: .4byte 0x02023D08
-_081697EC:
+.LSetWallyMonData_Case30:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169804
@@ -2690,7 +2690,7 @@ _081697EC:
 	.align 2, 0
 _08169804: .4byte 0x02024190
 _08169808: .4byte 0x02023D08
-_0816980C:
+.LSetWallyMonData_Case31:
 	movs r0, #0x64
 	adds r4, r5, #0
 	muls r4, r0, r4
@@ -2740,7 +2740,7 @@ _0816980C:
 	.align 2, 0
 _08169874: .4byte 0x02024190
 _08169878: .4byte 0x02023D08
-_0816987C:
+.LSetWallyMonData_Case32:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169894
@@ -2755,7 +2755,7 @@ _0816987C:
 	.align 2, 0
 _08169894: .4byte 0x02024190
 _08169898: .4byte 0x02023D08
-_0816989C:
+.LSetWallyMonData_Case33:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081698B4
@@ -2770,7 +2770,7 @@ _0816989C:
 	.align 2, 0
 _081698B4: .4byte 0x02024190
 _081698B8: .4byte 0x02023D08
-_081698BC:
+.LSetWallyMonData_Case34:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081698D4
@@ -2785,7 +2785,7 @@ _081698BC:
 	.align 2, 0
 _081698D4: .4byte 0x02024190
 _081698D8: .4byte 0x02023D08
-_081698DC:
+.LSetWallyMonData_Case35:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081698F4
@@ -2800,7 +2800,7 @@ _081698DC:
 	.align 2, 0
 _081698F4: .4byte 0x02024190
 _081698F8: .4byte 0x02023D08
-_081698FC:
+.LSetWallyMonData_Case36:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169914
@@ -2815,7 +2815,7 @@ _081698FC:
 	.align 2, 0
 _08169914: .4byte 0x02024190
 _08169918: .4byte 0x02023D08
-_0816991C:
+.LSetWallyMonData_Case37:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169934
@@ -2831,7 +2831,7 @@ _0816992C:
 	.align 2, 0
 _08169934: .4byte 0x02024190
 _08169938: .4byte 0x02023D08
-_0816993C:
+.LSetWallyMonData_Case38:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169954
@@ -2846,7 +2846,7 @@ _0816993C:
 	.align 2, 0
 _08169954: .4byte 0x02024190
 _08169958: .4byte 0x02023D08
-_0816995C:
+.LSetWallyMonData_Case39:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169974
@@ -2861,7 +2861,7 @@ _0816995C:
 	.align 2, 0
 _08169974: .4byte 0x02024190
 _08169978: .4byte 0x02023D08
-_0816997C:
+.LSetWallyMonData_Case40:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169994
@@ -2876,7 +2876,7 @@ _0816997C:
 	.align 2, 0
 _08169994: .4byte 0x02024190
 _08169998: .4byte 0x02023D08
-_0816999C:
+.LSetWallyMonData_Case41:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081699B4
@@ -2891,7 +2891,7 @@ _0816999C:
 	.align 2, 0
 _081699B4: .4byte 0x02024190
 _081699B8: .4byte 0x02023D08
-_081699BC:
+.LSetWallyMonData_Case42:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081699D4
@@ -2906,7 +2906,7 @@ _081699BC:
 	.align 2, 0
 _081699D4: .4byte 0x02024190
 _081699D8: .4byte 0x02023D08
-_081699DC:
+.LSetWallyMonData_Case43:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081699F4
@@ -2921,7 +2921,7 @@ _081699DC:
 	.align 2, 0
 _081699F4: .4byte 0x02024190
 _081699F8: .4byte 0x02023D08
-_081699FC:
+.LSetWallyMonData_Case44:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169A14
@@ -2936,7 +2936,7 @@ _081699FC:
 	.align 2, 0
 _08169A14: .4byte 0x02024190
 _08169A18: .4byte 0x02023D08
-_08169A1C:
+.LSetWallyMonData_Case45:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169A34
@@ -2951,7 +2951,7 @@ _08169A1C:
 	.align 2, 0
 _08169A34: .4byte 0x02024190
 _08169A38: .4byte 0x02023D08
-_08169A3C:
+.LSetWallyMonData_Case46:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169A54
@@ -2966,7 +2966,7 @@ _08169A3C:
 	.align 2, 0
 _08169A54: .4byte 0x02024190
 _08169A58: .4byte 0x02023D08
-_08169A5C:
+.LSetWallyMonData_Case47:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169A74
@@ -2981,7 +2981,7 @@ _08169A5C:
 	.align 2, 0
 _08169A74: .4byte 0x02024190
 _08169A78: .4byte 0x02023D08
-_08169A7C:
+.LSetWallyMonData_Case48:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169A94
@@ -2996,7 +2996,7 @@ _08169A7C:
 	.align 2, 0
 _08169A94: .4byte 0x02024190
 _08169A98: .4byte 0x02023D08
-_08169A9C:
+.LSetWallyMonData_Case49:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169AB4
@@ -3011,7 +3011,7 @@ _08169A9C:
 	.align 2, 0
 _08169AB4: .4byte 0x02024190
 _08169AB8: .4byte 0x02023D08
-_08169ABC:
+.LSetWallyMonData_Case50:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169AD4
@@ -3026,7 +3026,7 @@ _08169ABC:
 	.align 2, 0
 _08169AD4: .4byte 0x02024190
 _08169AD8: .4byte 0x02023D08
-_08169ADC:
+.LSetWallyMonData_Case51:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169AF4
@@ -3041,7 +3041,7 @@ _08169ADC:
 	.align 2, 0
 _08169AF4: .4byte 0x02024190
 _08169AF8: .4byte 0x02023D08
-_08169AFC:
+.LSetWallyMonData_Case52:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169B14
@@ -3056,7 +3056,7 @@ _08169AFC:
 	.align 2, 0
 _08169B14: .4byte 0x02024190
 _08169B18: .4byte 0x02023D08
-_08169B1C:
+.LSetWallyMonData_Case53:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169B34
@@ -3071,7 +3071,7 @@ _08169B1C:
 	.align 2, 0
 _08169B34: .4byte 0x02024190
 _08169B38: .4byte 0x02023D08
-_08169B3C:
+.LSetWallyMonData_Case54:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169B54
@@ -3086,7 +3086,7 @@ _08169B3C:
 	.align 2, 0
 _08169B54: .4byte 0x02024190
 _08169B58: .4byte 0x02023D08
-_08169B5C:
+.LSetWallyMonData_Case55:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169B74
@@ -3101,7 +3101,7 @@ _08169B5C:
 	.align 2, 0
 _08169B74: .4byte 0x02024190
 _08169B78: .4byte 0x02023D08
-_08169B7C:
+.LSetWallyMonData_Case56:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169B94
@@ -3116,7 +3116,7 @@ _08169B7C:
 	.align 2, 0
 _08169B94: .4byte 0x02024190
 _08169B98: .4byte 0x02023D08
-_08169B9C:
+.LSetWallyMonData_Case57:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169BB4
@@ -3131,7 +3131,7 @@ _08169B9C:
 	.align 2, 0
 _08169BB4: .4byte 0x02024190
 _08169BB8: .4byte 0x02023D08
-_08169BBC:
+.LSetWallyMonData_Case58:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169BD4
@@ -3146,7 +3146,7 @@ _08169BBC:
 	.align 2, 0
 _08169BD4: .4byte 0x02024190
 _08169BD8: .4byte 0x02023D08
-_08169BDC:
+.LSetWallyMonData_Case59:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _08169C1C

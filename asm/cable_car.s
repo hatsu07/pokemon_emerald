@@ -76,15 +76,15 @@ _0814FCCC: .4byte 0x03002360
 _0814FCD0: .4byte 0x0814FCD4
 _0814FCD4: @ jump table
 	.4byte _0814FCFC @ case 0
-	.4byte _0814FDB4 @ case 1
-	.4byte _0814FE6C @ case 2
-	.4byte _0814FF2C @ case 3
-	.4byte _0814FF58 @ case 4
-	.4byte _0814FF74 @ case 5
-	.4byte _0814FFD4 @ case 6
-	.4byte _0815006C @ case 7
-	.4byte _0815016C @ case 8
-	.4byte _081501A4 @ case 9
+	.4byte .LCableCarMainCallback_Setup_Case1 @ case 1
+	.4byte .LCableCarMainCallback_Setup_Case2 @ case 2
+	.4byte .LCableCarMainCallback_Setup_Case3 @ case 3
+	.4byte .LCableCarMainCallback_Setup_Case4 @ case 4
+	.4byte .LCableCarMainCallback_Setup_Case5 @ case 5
+	.4byte .LCableCarMainCallback_Setup_Case6 @ case 6
+	.4byte .LCableCarMainCallback_Setup_Case7 @ case 7
+	.4byte .LCableCarMainCallback_Setup_Case8 @ case 8
+	.4byte .LCableCarMainCallback_Setup_Case9 @ case 9
 _0814FCFC:
 	movs r0, #0
 	bl SetVBlankCallback
@@ -171,7 +171,7 @@ _0814FDA4: .4byte 0x81000800
 _0814FDA8: .4byte 0x0203A878
 _0814FDAC: .4byte 0x00004110
 _0814FDB0: .4byte 0x03002360
-_0814FDB4:
+.LCableCarMainCallback_Setup_Case1:
 	bl ResetSpriteData
 	bl ResetTasks
 	bl FreeAllSpritePalettes
@@ -243,7 +243,7 @@ _0814FE5C: .4byte 0x000030FC
 _0814FE60: .4byte 0x02021B38
 _0814FE64: .4byte 0x02021B3A
 _0814FE68: .4byte 0x03002360
-_0814FE6C:
+.LCableCarMainCallback_Setup_Case2:
 	movs r4, #0
 	add r5, sp, #0x14
 	ldr r6, _0814FEF4
@@ -320,7 +320,7 @@ _0814FF1C: .4byte 0x00004108
 _0814FF20: .4byte gCableCarData_085AC924
 _0814FF24: .4byte gCableCarBg_Gfx
 _0814FF28: .4byte 0x03002360
-_0814FF2C:
+.LCableCarMainCallback_Setup_Case3:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -341,7 +341,7 @@ _0814FF38:
 	.align 2, 0
 _0814FF50: .4byte gCableCarData_08DBA7C0
 _0814FF54: .4byte 0x03002360
-_0814FF58:
+.LCableCarMainCallback_Setup_Case4:
 	bl LoadCableCarSprites
 	bl RunTasks
 	ldr r1, _0814FF70
@@ -353,7 +353,7 @@ _0814FF58:
 	b _08150200
 	.align 2, 0
 _0814FF70: .4byte 0x03002360
-_0814FF74:
+.LCableCarMainCallback_Setup_Case5:
 	ldr r0, _0814FF8C
 	ldr r0, [r0]
 	ldrb r0, [r0, #2]
@@ -405,7 +405,7 @@ _0814FFBA:
 	b _08150200
 	.align 2, 0
 _0814FFD0: .4byte gWeatherPtr
-_0814FFD4:
+.LCableCarMainCallback_Setup_Case6:
 	ldr r6, _08150058
 	ldr r0, [r6]
 	movs r1, #0x82
@@ -474,7 +474,7 @@ _0815005C: .4byte 0x00004104
 _08150060: .4byte 0x00004108
 _08150064: .4byte 0x0000410C
 _08150068: .4byte 0x03002360
-_0815006C:
+.LCableCarMainCallback_Setup_Case7:
 	ldr r0, _0815015C
 	ldrb r0, [r0]
 	bl MathUtil_SetupMode
@@ -591,7 +591,7 @@ _0815015C: .4byte 0x02037280
 _08150160: .4byte 0x0203A878
 _08150164: .4byte 0x000040FC
 _08150168: .4byte 0x03002360
-_0815016C:
+.LCableCarMainCallback_Setup_Case8:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -615,7 +615,7 @@ _0815016C:
 	.align 2, 0
 _0815019C: .4byte 0x000001A9
 _081501A0: .4byte 0x03002360
-_081501A4:
+.LCableCarMainCallback_Setup_Case9:
 	ldr r3, _081501D8
 	ldrh r2, [r3]
 	movs r0, #0

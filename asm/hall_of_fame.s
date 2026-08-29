@@ -49,12 +49,12 @@ _08173374:
 _08173380: .4byte 0x03002360
 _08173384: .4byte 0x08173388
 _08173388: @ jump table
-	.4byte _0817339C @ case 0
-	.4byte _081733CC @ case 1
-	.4byte _081733D2 @ case 2
-	.4byte _08173404 @ case 3
-	.4byte _08173440 @ case 4
-_0817339C:
+	.4byte .LInitHallOfFameScreen_Case0 @ case 0
+	.4byte .LInitHallOfFameScreen_Case1 @ case 1
+	.4byte .LInitHallOfFameScreen_Case2 @ case 2
+	.4byte .LInitHallOfFameScreen_Case3 @ case 3
+	.4byte .LInitHallOfFameScreen_Case4 @ case 4
+.LInitHallOfFameScreen_Case0:
 	movs r0, #0
 	bl SetVBlankCallback
 	bl ClearVramOamPltt_LoadHofPal
@@ -73,10 +73,10 @@ _0817339C:
 _081733C0: .4byte 0x0203B9A8
 _081733C4: .4byte 0x00002014
 _081733C8: .4byte 0x03002360
-_081733CC:
+.LInitHallOfFameScreen_Case1:
 	bl LoadHofGfx
 	b _08173426
-_081733D2:
+.LInitHallOfFameScreen_Case2:
 	ldr r1, _081733FC
 	movs r0, #0x50
 	bl SetGpuReg
@@ -96,7 +96,7 @@ _081733D2:
 	.align 2, 0
 _081733FC: .4byte 0x00003F42
 _08173400: .4byte 0x0203B9A8
-_08173404:
+.LInitHallOfFameScreen_Case3:
 	bl LoadHofBgs
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -123,7 +123,7 @@ _08173426:
 	.align 2, 0
 _08173438: .4byte 0x08173331
 _0817343C: .4byte 0x03002360
-_08173440:
+.LInitHallOfFameScreen_Case4:
 	bl UpdatePaletteFade
 	ldr r0, _08173464
 	ldrb r1, [r0, #7]
@@ -1549,11 +1549,11 @@ _08173F94: .4byte 0x03002360
 _08173F98: .4byte 0x08173F9C
 _08173F9C: @ jump table
 	.4byte _08173FB4 @ case 0
-	.4byte _08173FE4 @ case 1
-	.4byte _08173FF8 @ case 2
-	.4byte _08174024 @ case 3
-	.4byte _08174064 @ case 4
-	.4byte _08174094 @ case 5
+	.4byte .LCB2_DoHallOfFamePC_Case1 @ case 1
+	.4byte .LCB2_DoHallOfFamePC_Case2 @ case 2
+	.4byte .LCB2_DoHallOfFamePC_Case3 @ case 3
+	.4byte .LCB2_DoHallOfFamePC_Case4 @ case 4
+	.4byte .LCB2_DoHallOfFamePC_Case5 @ case 5
 _08173FB4:
 	movs r0, #0
 	bl SetVBlankCallback
@@ -1573,7 +1573,7 @@ _08173FB4:
 _08173FD8: .4byte 0x0203B9A8
 _08173FDC: .4byte 0x00002014
 _08173FE0: .4byte 0x03002360
-_08173FE4:
+.LCB2_DoHallOfFamePC_Case1:
 	bl LoadHofGfx
 	ldr r1, _08173FF4
 	movs r3, #0x87
@@ -1582,7 +1582,7 @@ _08173FE4:
 	b _08174086
 	.align 2, 0
 _08173FF4: .4byte 0x03002360
-_08173FF8:
+.LCB2_DoHallOfFamePC_Case2:
 	movs r0, #0x50
 	movs r1, #0
 	bl SetGpuReg
@@ -1600,7 +1600,7 @@ _08173FF8:
 	b _08174086
 	.align 2, 0
 _08174020: .4byte 0x03002360
-_08174024:
+.LCB2_DoHallOfFamePC_Case3:
 	bl LoadHofBgs
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1627,7 +1627,7 @@ _08174054: .4byte 0x0201C000
 _08174058: .4byte gHallOfFameData_085C6790
 _0817405C: .4byte 0x08173331
 _08174060: .4byte 0x03002360
-_08174064:
+.LCB2_DoHallOfFamePC_Case4:
 	bl RunTasks
 	bl AnimateSprites
 	bl BuildOamBuffer
@@ -1647,7 +1647,7 @@ _08174086:
 	b _081740EC
 	.align 2, 0
 _08174090: .4byte 0x03002360
-_08174094:
+.LCB2_DoHallOfFamePC_Case5:
 	ldr r1, _081740F4
 	movs r0, #0x50
 	bl SetGpuReg
@@ -3433,12 +3433,12 @@ LoadHofBgs: @ 0x08174F28
 _08174F40: .4byte 0x0203B9A8
 _08174F44: .4byte 0x08174F48
 _08174F48: @ jump table
-	.4byte _08174F5C @ case 0
-	.4byte _08174F74 @ case 1
-	.4byte _08174F80 @ case 2
-	.4byte _08174FD6 @ case 3
-	.4byte _08174FE0 @ case 4
-_08174F5C:
+	.4byte .LLoadHofBgs_Case0 @ case 0
+	.4byte .LLoadHofBgs_Case1 @ case 1
+	.4byte .LLoadHofBgs_Case2 @ case 2
+	.4byte .LLoadHofBgs_Case3 @ case 3
+	.4byte .LLoadHofBgs_Case4 @ case 4
+.LLoadHofBgs_Case0:
 	ldr r1, _08174F70
 	movs r0, #0
 	str r0, [sp]
@@ -3449,13 +3449,13 @@ _08174F5C:
 	b _0817500C
 	.align 2, 0
 _08174F70: .4byte sHallOfFame_Gfx
-_08174F74:
+.LLoadHofBgs_Case1:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0817500C
 	b _08175016
-_08174F80:
+.LLoadHofBgs_Case2:
 	movs r4, #0x20
 	str r4, [sp]
 	movs r0, #2
@@ -3493,11 +3493,11 @@ _08174F80:
 	movs r0, #3
 	bl CopyBgTilemapBufferToVram
 	b _0817500C
-_08174FD6:
+.LLoadHofBgs_Case3:
 	bl InitStandardTextBoxWindows
 	bl InitTextBoxGfxAndPrinters
 	b _0817500C
-_08174FE0:
+.LLoadHofBgs_Case4:
 	movs r1, #0x82
 	lsls r1, r1, #5
 	movs r0, #0

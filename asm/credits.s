@@ -1114,16 +1114,16 @@ _08175CD8: .4byte 0x03005B60
 _08175CDC: .4byte 0x08175CE0
 _08175CE0: @ jump table
 	.4byte _08175D0C @ case 0
-	.4byte _08175D3C @ case 1
-	.4byte _08175D5C @ case 2
-	.4byte _08175E16 @ case 3
-	.4byte _08175E3C @ case 4
-	.4byte _08175EA8 @ case 5
+	.4byte .LTask_UpdatePage_Case1 @ case 1
+	.4byte .LTask_UpdatePage_Case2 @ case 2
+	.4byte .LTask_UpdatePage_Case3 @ case 3
+	.4byte .LTask_UpdatePage_Case4 @ case 4
+	.4byte .LTask_UpdatePage_Case5 @ case 5
 	.4byte _08175D0C @ case 6
 	.4byte _08175D0C @ case 7
 	.4byte _08175D0C @ case 8
 	.4byte _08175D0C @ case 9
-	.4byte _08175EDC @ case 10
+	.4byte .LTask_UpdatePage_Case10 @ case 10
 _08175D0C:
 	ldr r0, _08175D34
 	ldrb r1, [r0, #7]
@@ -1149,7 +1149,7 @@ _08175D1E:
 	.align 2, 0
 _08175D34: .4byte 0x02037C74
 _08175D38: .4byte 0x0203B9AC
-_08175D3C:
+.LTask_UpdatePage_Case1:
 	lsls r0, r6, #2
 	adds r0, r0, r6
 	lsls r0, r0, #3
@@ -1167,7 +1167,7 @@ _08175D54:
 	adds r0, #1
 	strh r0, [r1, #8]
 	b _08175F0A
-_08175D5C:
+.LTask_UpdatePage_Case2:
 	lsls r2, r6, #2
 	adds r0, r2, r6
 	lsls r0, r0, #3
@@ -1260,7 +1260,7 @@ _08175E10:
 	movs r0, #0xa
 	strh r0, [r3, #8]
 	b _08175F0A
-_08175E16:
+.LTask_UpdatePage_Case3:
 	ldr r0, _08175E38
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -1279,7 +1279,7 @@ _08175E16:
 	b _08175F0A
 	.align 2, 0
 _08175E38: .4byte 0x02037C74
-_08175E3C:
+.LTask_UpdatePage_Case4:
 	lsls r0, r6, #2
 	adds r0, r0, r6
 	lsls r0, r0, #3
@@ -1336,7 +1336,7 @@ _08175E96:
 	b _08175F0A
 	.align 2, 0
 _08175EA4: .4byte 0x00001967
-_08175EA8:
+.LTask_UpdatePage_Case5:
 	ldr r0, _08175ED4
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -1360,7 +1360,7 @@ _08175EA8:
 	.align 2, 0
 _08175ED4: .4byte 0x02037C74
 _08175ED8: .4byte 0x03005B60
-_08175EDC:
+.LTask_UpdatePage_Case10:
 	lsls r0, r6, #2
 	adds r0, r0, r6
 	lsls r0, r0, #3
@@ -1727,17 +1727,17 @@ _08176178:
 _08176184: .4byte 0x03005B60
 _08176188: .4byte 0x0817618C
 _0817618C: @ jump table
-	.4byte _08176258 @ case 0
-	.4byte _0817627C @ case 1
-	.4byte _081762D0 @ case 2
-	.4byte _081762E8 @ case 3
-	.4byte _08176324 @ case 4
-	.4byte _08176348 @ case 5
-	.4byte _08176394 @ case 6
+	.4byte .LTask_BikeScene_Case0 @ case 0
+	.4byte .LTask_BikeScene_Case1 @ case 1
+	.4byte .LTask_BikeScene_Case2 @ case 2
+	.4byte .LTask_BikeScene_Case3 @ case 3
+	.4byte .LTask_BikeScene_Case4 @ case 4
+	.4byte .LTask_BikeScene_Case5 @ case 5
+	.4byte .LTask_BikeScene_Case6 @ case 6
 	.4byte _08176424 @ case 7
 	.4byte _08176424 @ case 8
 	.4byte _08176424 @ case 9
-	.4byte _081763A0 @ case 10
+	.4byte .LTask_BikeScene_Case10 @ case 10
 	.4byte _08176424 @ case 11
 	.4byte _08176424 @ case 12
 	.4byte _08176424 @ case 13
@@ -1747,7 +1747,7 @@ _0817618C: @ jump table
 	.4byte _08176424 @ case 17
 	.4byte _08176424 @ case 18
 	.4byte _08176424 @ case 19
-	.4byte _081763C0 @ case 20
+	.4byte .LTask_BikeScene_Case20 @ case 20
 	.4byte _08176424 @ case 21
 	.4byte _08176424 @ case 22
 	.4byte _08176424 @ case 23
@@ -1757,7 +1757,7 @@ _0817618C: @ jump table
 	.4byte _08176424 @ case 27
 	.4byte _08176424 @ case 28
 	.4byte _08176424 @ case 29
-	.4byte _081763E4 @ case 30
+	.4byte .LTask_BikeScene_Case30 @ case 30
 	.4byte _08176424 @ case 31
 	.4byte _08176424 @ case 32
 	.4byte _08176424 @ case 33
@@ -1777,8 +1777,8 @@ _0817618C: @ jump table
 	.4byte _08176424 @ case 47
 	.4byte _08176424 @ case 48
 	.4byte _08176424 @ case 49
-	.4byte _08176418 @ case 50
-_08176258:
+	.4byte .LTask_BikeScene_Case50 @ case 50
+.LTask_BikeScene_Case0:
 	lsls r4, r5, #2
 	adds r4, r4, r5
 	lsls r4, r4, #3
@@ -1795,7 +1795,7 @@ _08176258:
 	b _081762A0
 	.align 2, 0
 _08176278: .4byte 0x0203B9F2
-_0817627C:
+.LTask_BikeScene_Case1:
 	ldr r7, _081762A8
 	movs r3, #0
 	ldrsh r4, [r7, r3]
@@ -1838,7 +1838,7 @@ _081762AC:
 	b _08176340
 	.align 2, 0
 _081762CC: .4byte 0x020205AC
-_081762D0:
+.LTask_BikeScene_Case2:
 	lsls r0, r5, #2
 	adds r0, r0, r5
 	lsls r0, r0, #3
@@ -1851,7 +1851,7 @@ _081762D0:
 	adds r0, r2, #1
 	strh r0, [r1, #0x12]
 	b _0817635E
-_081762E8:
+.LTask_BikeScene_Case3:
 	ldr r3, _08176320
 	lsls r2, r5, #2
 	adds r2, r2, r5
@@ -1881,7 +1881,7 @@ _081762E8:
 	b _08176424
 	.align 2, 0
 _08176320: .4byte 0x020205AC
-_08176324:
+.LTask_BikeScene_Case4:
 	lsls r0, r5, #2
 	adds r0, r0, r5
 	lsls r0, r0, #3
@@ -1902,7 +1902,7 @@ _08176340:
 	adds r0, #1
 	strh r0, [r1, #8]
 	b _08176424
-_08176348:
+.LTask_BikeScene_Case5:
 	lsls r0, r5, #2
 	adds r0, r0, r5
 	lsls r0, r0, #3
@@ -1940,14 +1940,14 @@ _08176374:
 	b _08176424
 	.align 2, 0
 _08176390: .4byte 0x020205AC
-_08176394:
+.LTask_BikeScene_Case6:
 	lsls r0, r5, #2
 	adds r0, r0, r5
 	lsls r0, r0, #3
 	adds r0, r0, r6
 	movs r1, #0x32
 	b _08176422
-_081763A0:
+.LTask_BikeScene_Case10:
 	ldr r3, _081763BC
 	lsls r1, r5, #2
 	adds r1, r1, r5
@@ -1963,7 +1963,7 @@ _081763A0:
 	b _081763D8
 	.align 2, 0
 _081763BC: .4byte 0x020205AC
-_081763C0:
+.LTask_BikeScene_Case20:
 	ldr r3, _081763E0
 	lsls r1, r5, #2
 	adds r1, r1, r5
@@ -1983,7 +1983,7 @@ _081763D8:
 	b _08176424
 	.align 2, 0
 _081763E0: .4byte 0x020205AC
-_081763E4:
+.LTask_BikeScene_Case30:
 	ldr r3, _08176414
 	lsls r2, r5, #2
 	adds r2, r2, r5
@@ -2010,7 +2010,7 @@ _081763E4:
 	b _08176424
 	.align 2, 0
 _08176414: .4byte 0x020205AC
-_08176418:
+.LTask_BikeScene_Case50:
 	lsls r0, r5, #2
 	adds r0, r0, r5
 	lsls r0, r0, #3
@@ -2092,12 +2092,12 @@ _0817649E:
 	.align 2, 0
 _081764A8: .4byte 0x081764AC
 _081764AC: @ jump table
-	.4byte _081764C0 @ case 0
-	.4byte _08176568 @ case 1
-	.4byte _08176614 @ case 2
-	.4byte _081766C0 @ case 3
-	.4byte _08176770 @ case 4
-_081764C0:
+	.4byte .LSetBikeScene_Case0 @ case 0
+	.4byte .LSetBikeScene_Case1 @ case 1
+	.4byte .LSetBikeScene_Case2 @ case 2
+	.4byte .LSetBikeScene_Case3 @ case 3
+	.4byte .LSetBikeScene_Case4 @ case 4
+.LSetBikeScene_Case0:
 	ldr r5, _08176560
 	ldr r0, _08176564
 	lsls r4, r7, #2
@@ -2181,7 +2181,7 @@ _081764C0:
 	.align 2, 0
 _08176560: .4byte 0x020205AC
 _08176564: .4byte 0x03005B60
-_08176568:
+.LSetBikeScene_Case1:
 	ldr r5, _0817660C
 	ldr r0, _08176610
 	lsls r4, r7, #2
@@ -2266,7 +2266,7 @@ _08176568:
 	.align 2, 0
 _0817660C: .4byte 0x020205AC
 _08176610: .4byte 0x03005B60
-_08176614:
+.LSetBikeScene_Case2:
 	ldr r5, _081766B8
 	ldr r0, _081766BC
 	lsls r4, r7, #2
@@ -2352,7 +2352,7 @@ _08176614:
 	.align 2, 0
 _081766B8: .4byte 0x020205AC
 _081766BC: .4byte 0x03005B60
-_081766C0:
+.LSetBikeScene_Case3:
 	ldr r5, _08176764
 	ldr r0, _08176768
 	lsls r4, r7, #2
@@ -2438,7 +2438,7 @@ _081766C0:
 _08176764: .4byte 0x020205AC
 _08176768: .4byte 0x03005B60
 _0817676C: .4byte 0x0000FFE0
-_08176770:
+.LSetBikeScene_Case4:
 	ldr r5, _081768A8
 	ldr r0, _081768AC
 	lsls r4, r7, #2
@@ -3402,16 +3402,16 @@ _08176EF8:
 _08176F10: .4byte 0x08176F14
 _08176F14: @ jump table
 	.4byte _08176F40 @ case 0
-	.4byte _08176F9A @ case 1
-	.4byte _0817701C @ case 2
-	.4byte _08177052 @ case 3
+	.4byte .LSpriteCB_CreditsMon_Case1 @ case 1
+	.4byte .LSpriteCB_CreditsMon_Case2 @ case 2
+	.4byte .LSpriteCB_CreditsMon_Case3 @ case 3
 	.4byte _08176F40 @ case 4
 	.4byte _08176F40 @ case 5
 	.4byte _08176F40 @ case 6
 	.4byte _08176F40 @ case 7
 	.4byte _08176F40 @ case 8
 	.4byte _0817708A @ case 9
-	.4byte _08177092 @ case 10
+	.4byte .LSpriteCB_CreditsMon_Case10 @ case 10
 _08176F40:
 	ldrb r1, [r5, #1]
 	movs r0, #4
@@ -3456,7 +3456,7 @@ _08176F40:
 	movs r0, #1
 	strh r0, [r5, #0x2e]
 	b _081770A8
-_08176F9A:
+.LSpriteCB_CreditsMon_Case1:
 	ldrh r1, [r5, #0x32]
 	movs r2, #0x32
 	ldrsh r0, [r5, r2]
@@ -3527,7 +3527,7 @@ _08177014:
 	adds r0, #2
 	strh r0, [r5, #0x20]
 	b _081770A8
-_0817701C:
+.LSpriteCB_CreditsMon_Case2:
 	ldrh r1, [r5, #0x34]
 	movs r2, #0x34
 	ldrsh r0, [r5, r2]
@@ -3554,7 +3554,7 @@ _0817702C:
 	movs r0, #0x10
 	strh r0, [r5, #0x34]
 	b _0817708A
-_08177052:
+.LSpriteCB_CreditsMon_Case3:
 	ldrh r1, [r5, #0x34]
 	movs r2, #0x34
 	ldrsh r0, [r5, r2]
@@ -3588,7 +3588,7 @@ _0817708A:
 	adds r0, #1
 	strh r0, [r5, #0x2e]
 	b _081770A8
-_08177092:
+.LSpriteCB_CreditsMon_Case10:
 	movs r0, #0x50
 	movs r1, #0
 	bl SetGpuReg

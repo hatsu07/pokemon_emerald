@@ -136,15 +136,15 @@ _0801B6BE:
 	.align 2, 0
 _0801B6C8: .4byte 0x0801B6CC
 _0801B6CC: @ jump table
-	.4byte _0801B6EC @ case 0
-	.4byte _0801B6FE @ case 1
-	.4byte _0801B70C @ case 2
-	.4byte _0801B7A0 @ case 3
-	.4byte _0801B824 @ case 4
-	.4byte _0801B82A @ case 5
-	.4byte _0801B844 @ case 6
-	.4byte _0801B84A @ case 7
-_0801B6EC:
+	.4byte .LFadeToWonderCardMenu_Case0 @ case 0
+	.4byte .LFadeToWonderCardMenu_Case1 @ case 1
+	.4byte .LFadeToWonderCardMenu_Case2 @ case 2
+	.4byte .LFadeToWonderCardMenu_Case3 @ case 3
+	.4byte .LFadeToWonderCardMenu_Case4 @ case 4
+	.4byte .LFadeToWonderCardMenu_Case5 @ case 5
+	.4byte .LFadeToWonderCardMenu_Case6 @ case 6
+	.4byte .LFadeToWonderCardMenu_Case7 @ case 7
+.LFadeToWonderCardMenu_Case0:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -153,7 +153,7 @@ _0801B6EC:
 	movs r3, #0x10
 	bl BeginNormalPaletteFade
 	b _0801B896
-_0801B6FE:
+.LFadeToWonderCardMenu_Case1:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -161,7 +161,7 @@ _0801B6FE:
 	b _0801B896
 _0801B70A:
 	b _0801B8A2
-_0801B70C:
+.LFadeToWonderCardMenu_Case2:
 	movs r5, #0x1e
 	str r5, [sp]
 	movs r4, #0x14
@@ -224,7 +224,7 @@ _0801B70C:
 	.align 2, 0
 _0801B798: .4byte 0x02022928
 _0801B79C: .4byte 0x082C3348
-_0801B7A0:
+.LFadeToWonderCardMenu_Case3:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -282,10 +282,10 @@ _0801B7A0:
 	.align 2, 0
 _0801B81C: .4byte 0x02037C74
 _0801B820: .4byte 0x02022928
-_0801B824:
+.LFadeToWonderCardMenu_Case4:
 	bl sub_0801B9F0
 	b _0801B896
-_0801B82A:
+.LFadeToWonderCardMenu_Case5:
 	movs r0, #0
 	bl sub_0801BCA4
 	movs r0, #1
@@ -295,10 +295,10 @@ _0801B82A:
 	movs r0, #1
 	bl CopyBgTilemapBufferToVram
 	b _0801B896
-_0801B844:
+.LFadeToWonderCardMenu_Case6:
 	bl LoadMonIconPalettes
 	b _0801B896
-_0801B84A:
+.LFadeToWonderCardMenu_Case7:
 	movs r0, #1
 	bl ShowBg
 	movs r0, #2
@@ -375,13 +375,13 @@ _0801B8C8:
 	.align 2, 0
 _0801B8DC: .4byte 0x0801B8E0
 _0801B8E0: @ jump table
-	.4byte _0801B8F8 @ case 0
-	.4byte _0801B90A @ case 1
-	.4byte _0801B916 @ case 2
-	.4byte _0801B95E @ case 3
-	.4byte _0801B990 @ case 4
-	.4byte _0801B99A @ case 5
-_0801B8F8:
+	.4byte .LFadeOutFromWonderCard_Case0 @ case 0
+	.4byte .LFadeOutFromWonderCard_Case1 @ case 1
+	.4byte .LFadeOutFromWonderCard_Case2 @ case 2
+	.4byte .LFadeOutFromWonderCard_Case3 @ case 3
+	.4byte .LFadeOutFromWonderCard_Case4 @ case 4
+	.4byte .LFadeOutFromWonderCard_Case5 @ case 5
+.LFadeOutFromWonderCard_Case0:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -390,13 +390,13 @@ _0801B8F8:
 	movs r3, #0x10
 	bl BeginNormalPaletteFade
 	b _0801B9D6
-_0801B90A:
+.LFadeOutFromWonderCard_Case1:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0801B9D6
 	b _0801B9E2
-_0801B916:
+.LFadeOutFromWonderCard_Case2:
 	movs r5, #0x1e
 	str r5, [sp]
 	movs r4, #0x14
@@ -427,7 +427,7 @@ _0801B916:
 	movs r0, #2
 	bl CopyBgTilemapBufferToVram
 	b _0801B9D6
-_0801B95E:
+.LFadeOutFromWonderCard_Case3:
 	movs r0, #1
 	bl HideBg
 	movs r0, #2
@@ -448,11 +448,11 @@ _0801B95E:
 	b _0801B9D6
 	.align 2, 0
 _0801B98C: .4byte 0x02022928
-_0801B990:
+.LFadeOutFromWonderCard_Case4:
 	bl DestroyCardSprites
 	bl FreeMonIconPalettes
 	b _0801B9D6
-_0801B99A:
+.LFadeOutFromWonderCard_Case5:
 	ldr r0, _0801B9BC
 	ldrb r0, [r0]
 	bl PrintMysteryGiftOrEReaderTopMenu
@@ -1638,14 +1638,14 @@ _0801C2D8:
 	.align 2, 0
 _0801C2E4: .4byte 0x0801C2E8
 _0801C2E8: @ jump table
-	.4byte _0801C304 @ case 0
-	.4byte _0801C316 @ case 1
-	.4byte _0801C37C @ case 2
-	.4byte _0801C418 @ case 3
-	.4byte _0801C4D4 @ case 4
-	.4byte _0801C4DA @ case 5
-	.4byte _0801C4EC @ case 6
-_0801C304:
+	.4byte .LFadeToWonderNewsMenu_Case0 @ case 0
+	.4byte .LFadeToWonderNewsMenu_Case1 @ case 1
+	.4byte .LFadeToWonderNewsMenu_Case2 @ case 2
+	.4byte .LFadeToWonderNewsMenu_Case3 @ case 3
+	.4byte .LFadeToWonderNewsMenu_Case4 @ case 4
+	.4byte .LFadeToWonderNewsMenu_Case5 @ case 5
+	.4byte .LFadeToWonderNewsMenu_Case6 @ case 6
+.LFadeToWonderNewsMenu_Case0:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -1654,7 +1654,7 @@ _0801C304:
 	movs r3, #0x10
 	bl BeginNormalPaletteFade
 	b _0801C55A
-_0801C316:
+.LFadeToWonderNewsMenu_Case1:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1696,7 +1696,7 @@ _0801C322:
 	b _0801C55A
 	.align 2, 0
 _0801C378: .4byte 0x00001C98
-_0801C37C:
+.LFadeToWonderNewsMenu_Case2:
 	movs r5, #0x1e
 	str r5, [sp]
 	movs r4, #0x14
@@ -1762,7 +1762,7 @@ _0801C37C:
 	.align 2, 0
 _0801C410: .4byte 0x0202292C
 _0801C414: .4byte 0x082C4314
-_0801C418:
+.LFadeToWonderNewsMenu_Case3:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -1848,17 +1848,17 @@ _0801C426:
 	.align 2, 0
 _0801C4CC: .4byte 0x02037C74
 _0801C4D0: .4byte 0x0202292C
-_0801C4D4:
+.LFadeToWonderNewsMenu_Case4:
 	bl sub_0801C8B4
 	b _0801C55A
-_0801C4DA:
+.LFadeToWonderNewsMenu_Case5:
 	bl sub_0801C95C
 	movs r0, #0
 	bl CopyBgTilemapBufferToVram
 	movs r0, #2
 	bl CopyBgTilemapBufferToVram
 	b _0801C55A
-_0801C4EC:
+.LFadeToWonderNewsMenu_Case6:
 	movs r0, #1
 	bl ShowBg
 	movs r0, #2
@@ -1962,13 +1962,13 @@ _0801C5AC:
 	.align 2, 0
 _0801C5B8: .4byte 0x0801C5BC
 _0801C5BC: @ jump table
-	.4byte _0801C5D4 @ case 0
-	.4byte _0801C5E6 @ case 1
-	.4byte _0801C628 @ case 2
-	.4byte _0801C688 @ case 3
-	.4byte _0801C6B0 @ case 4
-	.4byte _0801C6E4 @ case 5
-_0801C5D4:
+	.4byte .LFadeOutFromWonderNews_Case0 @ case 0
+	.4byte .LFadeOutFromWonderNews_Case1 @ case 1
+	.4byte .LFadeOutFromWonderNews_Case2 @ case 2
+	.4byte .LFadeOutFromWonderNews_Case3 @ case 3
+	.4byte .LFadeOutFromWonderNews_Case4 @ case 4
+	.4byte .LFadeOutFromWonderNews_Case5 @ case 5
+.LFadeOutFromWonderNews_Case0:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -1977,7 +1977,7 @@ _0801C5D4:
 	movs r3, #0x10
 	bl BeginNormalPaletteFade
 	b _0801C72E
-_0801C5E6:
+.LFadeOutFromWonderNews_Case1:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2005,7 +2005,7 @@ _0801C5F2:
 	movs r0, #0
 	bl ClearGpuRegBits
 	b _0801C72E
-_0801C628:
+.LFadeOutFromWonderNews_Case2:
 	movs r4, #0x1e
 	str r4, [sp]
 	movs r5, #0x14
@@ -2046,7 +2046,7 @@ _0801C628:
 	movs r0, #3
 	bl CopyBgTilemapBufferToVram
 	b _0801C72E
-_0801C688:
+.LFadeOutFromWonderNews_Case3:
 	movs r0, #1
 	bl HideBg
 	movs r0, #2
@@ -2063,7 +2063,7 @@ _0801C688:
 	b _0801C72E
 	.align 2, 0
 _0801C6AC: .4byte 0x0202292C
-_0801C6B0:
+.LFadeOutFromWonderNews_Case4:
 	movs r0, #2
 	movs r1, #0
 	movs r2, #0
@@ -2087,7 +2087,7 @@ _0801C6B0:
 	b _0801C72E
 	.align 2, 0
 _0801C6E0: .4byte 0x0202292C
-_0801C6E4:
+.LFadeOutFromWonderNews_Case5:
 	ldr r0, _0801C710
 	ldrb r0, [r0]
 	bl PrintMysteryGiftOrEReaderTopMenu

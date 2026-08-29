@@ -1396,12 +1396,12 @@ _0810C9EC: .4byte 0x0000FFFF
 _0810C9F0: .4byte 0x03005B60
 _0810C9F4: .4byte 0x0810C9F8
 _0810C9F8: @ jump table
-	.4byte _0810CA0C @ case 0
-	.4byte _0810CA64 @ case 1
-	.4byte _0810CA86 @ case 2
-	.4byte _0810CACA @ case 3
-	.4byte _0810CAEC @ case 4
-_0810CA0C:
+	.4byte .LAnimTask_Haze2_Case0 @ case 0
+	.4byte .LAnimTask_Haze2_Case1 @ case 1
+	.4byte .LAnimTask_Haze2_Case2 @ case 2
+	.4byte .LAnimTask_Haze2_Case3 @ case 3
+	.4byte .LAnimTask_Haze2_Case4 @ case 4
+.LAnimTask_Haze2_Case0:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -1445,7 +1445,7 @@ _0810CA26:
 	b _0810CB2A
 	.align 2, 0
 _0810CA60: .4byte sHazeBlendAmounts
-_0810CA64:
+.LAnimTask_Haze2_Case1:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -1463,7 +1463,7 @@ _0810CA64:
 	adds r0, #1
 	strh r0, [r1, #0x20]
 	b _0810CB2A
-_0810CA86:
+.LAnimTask_Haze2_Case2:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -1497,7 +1497,7 @@ _0810CA86:
 	strh r0, [r4, #0x20]
 	strh r1, [r4, #0x1e]
 	b _0810CB2A
-_0810CACA:
+.LAnimTask_Haze2_Case3:
 	mov r0, sp
 	bl GetBattleAnimBg1Data
 	movs r0, #1
@@ -1512,7 +1512,7 @@ _0810CACA:
 	ldrh r0, [r1, #0x20]
 	adds r0, #1
 	strh r0, [r1, #0x20]
-_0810CAEC:
+.LAnimTask_Haze2_Case4:
 	bl IsContest
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1695,12 +1695,12 @@ _0810CC70: .4byte 0x02022ACC
 _0810CC74: .4byte 0x03005B60
 _0810CC78: .4byte 0x0810CC7C
 _0810CC7C: @ jump table
-	.4byte _0810CC90 @ case 0
-	.4byte _0810CCD4 @ case 1
-	.4byte _0810CCF6 @ case 2
-	.4byte _0810CD3A @ case 3
-	.4byte _0810CD5C @ case 4
-_0810CC90:
+	.4byte .LAnimTask_OverlayFogTiles_Case0 @ case 0
+	.4byte .LAnimTask_OverlayFogTiles_Case1 @ case 1
+	.4byte .LAnimTask_OverlayFogTiles_Case2 @ case 2
+	.4byte .LAnimTask_OverlayFogTiles_Case3 @ case 3
+	.4byte .LAnimTask_OverlayFogTiles_Case4 @ case 4
+.LAnimTask_OverlayFogTiles_Case0:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -1734,7 +1734,7 @@ _0810CC90:
 	b _0810CD9A
 	.align 2, 0
 _0810CCD0: .4byte sMistBlendAmounts
-_0810CCD4:
+.LAnimTask_OverlayFogTiles_Case1:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -1752,7 +1752,7 @@ _0810CCD4:
 	adds r0, #1
 	strh r0, [r1, #0x20]
 	b _0810CD9A
-_0810CCF6:
+.LAnimTask_OverlayFogTiles_Case2:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -1786,7 +1786,7 @@ _0810CCF6:
 	strh r0, [r4, #0x20]
 	strh r1, [r4, #0x1e]
 	b _0810CD9A
-_0810CD3A:
+.LAnimTask_OverlayFogTiles_Case3:
 	mov r0, sp
 	bl GetBattleAnimBg1Data
 	movs r0, #1
@@ -1801,7 +1801,7 @@ _0810CD3A:
 	ldrh r0, [r1, #0x20]
 	adds r0, #1
 	strh r0, [r1, #0x20]
-_0810CD5C:
+.LAnimTask_OverlayFogTiles_Case4:
 	bl IsContest
 	lsls r0, r0, #0x18
 	cmp r0, #0

@@ -1070,15 +1070,15 @@ _0809D93C:
 	.align 2, 0
 _0809D968: .4byte 0x0809D96C
 _0809D96C: @ jump table
-	.4byte _0809D98C @ case 0
+	.4byte .LFortreeBridgePerStepCallback_Case0 @ case 0
 	.4byte _0809D9C2 @ case 1
 	.4byte _0809D9C2 @ case 2
 	.4byte _0809D9C2 @ case 3
-	.4byte _0809D99E @ case 4
+	.4byte .LFortreeBridgePerStepCallback_Case4 @ case 4
 	.4byte _0809D9C2 @ case 5
 	.4byte _0809D9C2 @ case 6
 	.4byte _0809D9C2 @ case 7
-_0809D98C:
+.LFortreeBridgePerStepCallback_Case0:
 	mov r2, sl
 	lsls r0, r2, #0x10
 	asrs r0, r0, #0x10
@@ -1087,7 +1087,7 @@ _0809D98C:
 	asrs r1, r1, #0x10
 	bl CurrentMapDrawMetatileAt
 	b _0809D9C2
-_0809D99E:
+.LFortreeBridgePerStepCallback_Case4:
 	mov r0, sl
 	lsls r5, r0, #0x10
 	asrs r5, r5, #0x10

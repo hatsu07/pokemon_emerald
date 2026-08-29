@@ -2853,12 +2853,12 @@ BattleAICmd_get_type: @ 0x08131DB4
 _08131DCC: .4byte 0x0203A804
 _08131DD0: .4byte 0x08131DD4
 _08131DD4: @ jump table
-	.4byte _08131E0C @ case 0
-	.4byte _08131DE8 @ case 1
-	.4byte _08131E54 @ case 2
-	.4byte _08131E30 @ case 3
-	.4byte _08131E78 @ case 4
-_08131DE8:
+	.4byte .LBattleAICmd_get_type_Case0 @ case 0
+	.4byte .LBattleAICmd_get_type_Case1 @ case 1
+	.4byte .LBattleAICmd_get_type_Case2 @ case 2
+	.4byte .LBattleAICmd_get_type_Case3 @ case 3
+	.4byte .LBattleAICmd_get_type_Case4 @ case 4
+.LBattleAICmd_get_type_Case1:
 	ldr r0, _08131E00
 	ldr r0, [r0]
 	ldr r3, [r0, #0x14]
@@ -2875,7 +2875,7 @@ _08131DE8:
 _08131E00: .4byte 0x0202414C
 _08131E04: .4byte 0x02023D28
 _08131E08: .4byte 0x0203A808
-_08131E0C:
+.LBattleAICmd_get_type_Case0:
 	ldr r0, _08131E24
 	ldr r0, [r0]
 	ldr r3, [r0, #0x14]
@@ -2892,7 +2892,7 @@ _08131E0C:
 _08131E24: .4byte 0x0202414C
 _08131E28: .4byte 0x02023D28
 _08131E2C: .4byte 0x02023EB0
-_08131E30:
+.LBattleAICmd_get_type_Case3:
 	ldr r0, _08131E48
 	ldr r0, [r0]
 	ldr r3, [r0, #0x14]
@@ -2909,7 +2909,7 @@ _08131E30:
 _08131E48: .4byte 0x0202414C
 _08131E4C: .4byte 0x02023D28
 _08131E50: .4byte 0x0203A808
-_08131E54:
+.LBattleAICmd_get_type_Case2:
 	ldr r0, _08131E6C
 	ldr r0, [r0]
 	ldr r3, [r0, #0x14]
@@ -2926,7 +2926,7 @@ _08131E54:
 _08131E6C: .4byte 0x0202414C
 _08131E70: .4byte 0x02023D28
 _08131E74: .4byte 0x02023EB0
-_08131E78:
+.LBattleAICmd_get_type_Case4:
 	ldr r0, _08131E9C
 	ldr r0, [r0]
 	ldr r3, [r0, #0x14]

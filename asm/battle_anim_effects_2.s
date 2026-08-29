@@ -2409,13 +2409,13 @@ _08104F36:
 _08104F40: .4byte 0x03005B60
 _08104F44: .4byte 0x08104F48
 _08104F48: @ jump table
-	.4byte _08104F60 @ case 0
-	.4byte _08104FA8 @ case 1
-	.4byte _08104FDE @ case 2
-	.4byte _08104FE4 @ case 3
-	.4byte _08104FF4 @ case 4
-	.4byte _08105028 @ case 5
-_08104F60:
+	.4byte .LAnimTask_MinimizeStep1_Case0 @ case 0
+	.4byte .LAnimTask_MinimizeStep1_Case1 @ case 1
+	.4byte .LAnimTask_MinimizeStep1_Case2 @ case 2
+	.4byte .LAnimTask_MinimizeStep1_Case3 @ case 3
+	.4byte .LAnimTask_MinimizeStep1_Case4 @ case 4
+	.4byte .LAnimTask_MinimizeStep1_Case5 @ case 5
+.LAnimTask_MinimizeStep1_Case0:
 	movs r2, #0xc
 	ldrsh r0, [r4, r2]
 	cmp r0, #0
@@ -2451,7 +2451,7 @@ _08104F78:
 	adds r0, #1
 	strh r0, [r4, #0x12]
 	b _08105020
-_08104FA8:
+.LAnimTask_MinimizeStep1_Case1:
 	movs r1, #0x14
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
@@ -2478,11 +2478,11 @@ _08104FBE:
 	movs r0, #2
 	strh r0, [r4, #0xa]
 	b _08105046
-_08104FDE:
+.LAnimTask_MinimizeStep1_Case2:
 	movs r0, #0
 	strh r0, [r4, #0xa]
 	b _08105046
-_08104FE4:
+.LAnimTask_MinimizeStep1_Case3:
 	ldrh r0, [r4, #0xc]
 	adds r0, #1
 	strh r0, [r4, #0xc]
@@ -2491,7 +2491,7 @@ _08104FE4:
 	cmp r0, #0x20
 	ble _08105046
 	b _0810501C
-_08104FF4:
+.LAnimTask_MinimizeStep1_Case4:
 	ldrh r0, [r4, #0xc]
 	adds r0, #2
 	strh r0, [r4, #0xc]
@@ -2518,7 +2518,7 @@ _08105020:
 	adds r0, #1
 	strh r0, [r4, #0xa]
 	b _08105046
-_08105028:
+.LAnimTask_MinimizeStep1_Case5:
 	ldrb r0, [r4, #8]
 	bl ResetSpriteRotScale
 	ldr r2, _0810504C
@@ -6149,12 +6149,12 @@ _08106C16:
 _08106C20: .4byte 0x03005B60
 _08106C24: .4byte 0x08106C28
 _08106C28: @ jump table
-	.4byte _08106C3C @ case 0
-	.4byte _08106C80 @ case 1
-	.4byte _08106CA2 @ case 2
-	.4byte _08106CE6 @ case 3
-	.4byte _08106D0C @ case 4
-_08106C3C:
+	.4byte .LAnimTask_HeartsBackground_Step_Case0 @ case 0
+	.4byte .LAnimTask_HeartsBackground_Step_Case1 @ case 1
+	.4byte .LAnimTask_HeartsBackground_Step_Case2 @ case 2
+	.4byte .LAnimTask_HeartsBackground_Step_Case3 @ case 3
+	.4byte .LAnimTask_HeartsBackground_Step_Case4 @ case 4
+.LAnimTask_HeartsBackground_Step_Case0:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -6188,7 +6188,7 @@ _08106C3C:
 	strh r0, [r4, #0x20]
 	strh r5, [r4, #0x1e]
 	b _08106D40
-_08106C80:
+.LAnimTask_HeartsBackground_Step_Case1:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -6206,7 +6206,7 @@ _08106C80:
 	adds r0, #1
 	strh r0, [r1, #0x20]
 	b _08106D40
-_08106CA2:
+.LAnimTask_HeartsBackground_Step_Case2:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -6240,7 +6240,7 @@ _08106CA2:
 	strh r0, [r4, #0x20]
 	strh r1, [r4, #0x1e]
 	b _08106D40
-_08106CE6:
+.LAnimTask_HeartsBackground_Step_Case3:
 	mov r0, sp
 	bl GetBattleAnimBg1Data
 	mov r0, sp
@@ -6257,7 +6257,7 @@ _08106CE6:
 	b _08106D40
 	.align 2, 0
 _08106D08: .4byte 0x03005B60
-_08106D0C:
+.LAnimTask_HeartsBackground_Step_Case4:
 	bl IsContest
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -6421,12 +6421,12 @@ _08106E5A:
 _08106E64: .4byte 0x03005B60
 _08106E68: .4byte 0x08106E6C
 _08106E6C: @ jump table
-	.4byte _08106E80 @ case 0
-	.4byte _08106EC4 @ case 1
-	.4byte _08106EE6 @ case 2
-	.4byte _08106F2A @ case 3
-	.4byte _08106F4C @ case 4
-_08106E80:
+	.4byte .LAnimTask_ScaryFace_Step_Case0 @ case 0
+	.4byte .LAnimTask_ScaryFace_Step_Case1 @ case 1
+	.4byte .LAnimTask_ScaryFace_Step_Case2 @ case 2
+	.4byte .LAnimTask_ScaryFace_Step_Case3 @ case 3
+	.4byte .LAnimTask_ScaryFace_Step_Case4 @ case 4
+.LAnimTask_ScaryFace_Step_Case0:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -6460,7 +6460,7 @@ _08106E80:
 	strh r0, [r4, #0x20]
 	strh r5, [r4, #0x1e]
 	b _08106F80
-_08106EC4:
+.LAnimTask_ScaryFace_Step_Case1:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -6478,7 +6478,7 @@ _08106EC4:
 	adds r0, #1
 	strh r0, [r1, #0x20]
 	b _08106F80
-_08106EE6:
+.LAnimTask_ScaryFace_Step_Case2:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -6512,7 +6512,7 @@ _08106EE6:
 	strh r0, [r4, #0x20]
 	strh r1, [r4, #0x1e]
 	b _08106F80
-_08106F2A:
+.LAnimTask_ScaryFace_Step_Case3:
 	mov r0, sp
 	bl GetBattleAnimBg1Data
 	movs r0, #1
@@ -6527,7 +6527,7 @@ _08106F2A:
 	ldrh r0, [r1, #0x20]
 	adds r0, #1
 	strh r0, [r1, #0x20]
-_08106F4C:
+.LAnimTask_ScaryFace_Step_Case4:
 	bl IsContest
 	lsls r0, r0, #0x18
 	cmp r0, #0

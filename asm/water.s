@@ -2047,15 +2047,15 @@ _081089AC:
 _081089B8: .4byte 0x03005B60
 _081089BC: .4byte 0x081089C0
 _081089C0: @ jump table
-	.4byte _081089E0 @ case 0
-	.4byte _08108A06 @ case 1
-	.4byte _08108A98 @ case 2
-	.4byte _08108ACE @ case 3
-	.4byte _08108AE2 @ case 4
-	.4byte _08108AF0 @ case 5
-	.4byte _08108B70 @ case 6
-	.4byte _08108BBC @ case 7
-_081089E0:
+	.4byte .LAnimTask_WaterSpoutLaunch_Step_Case0 @ case 0
+	.4byte .LAnimTask_WaterSpoutLaunch_Step_Case1 @ case 1
+	.4byte .LAnimTask_WaterSpoutLaunch_Step_Case2 @ case 2
+	.4byte .LAnimTask_WaterSpoutLaunch_Step_Case3 @ case 3
+	.4byte .LAnimTask_WaterSpoutLaunch_Step_Case4 @ case 4
+	.4byte .LAnimTask_WaterSpoutLaunch_Step_Case5 @ case 5
+	.4byte .LAnimTask_WaterSpoutLaunch_Step_Case6 @ case 6
+	.4byte .LAnimTask_WaterSpoutLaunch_Step_Case7 @ case 7
+.LAnimTask_WaterSpoutLaunch_Step_Case0:
 	ldrh r1, [r4, #0x26]
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -2074,7 +2074,7 @@ _081089E0:
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
-_08108A06:
+.LAnimTask_WaterSpoutLaunch_Step_Case1:
 	ldrh r0, [r4, #0xe]
 	adds r0, #1
 	strh r0, [r4, #0xe]
@@ -2148,7 +2148,7 @@ _08108A72:
 	.align 2, 0
 _08108A90: .4byte 0x020205AC
 _08108A94: .4byte 0x0000FFFD
-_08108A98:
+.LAnimTask_WaterSpoutLaunch_Step_Case2:
 	ldrh r0, [r4, #0xe]
 	adds r0, #1
 	strh r0, [r4, #0xe]
@@ -2176,7 +2176,7 @@ _08108AA8:
 	movs r0, #0
 	strh r0, [r4, #0xe]
 	b _08108BAE
-_08108ACE:
+.LAnimTask_WaterSpoutLaunch_Step_Case3:
 	adds r0, r4, #0
 	bl UpdateEruptAnimTask
 	lsls r0, r0, #0x18
@@ -2186,14 +2186,14 @@ _08108ACE:
 	strh r0, [r4, #0xe]
 	strh r0, [r4, #0x10]
 	b _08108BAE
-_08108AE2:
+.LAnimTask_WaterSpoutLaunch_Step_Case4:
 	adds r0, r4, #0
 	adds r1, r2, #0
 	bl CreateWaterSpoutLaunchDroplets
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
-_08108AF0:
+.LAnimTask_WaterSpoutLaunch_Step_Case5:
 	ldrh r0, [r4, #0xe]
 	adds r0, #1
 	strh r0, [r4, #0xe]
@@ -2258,7 +2258,7 @@ _08108B3A:
 	b _08108BAE
 	.align 2, 0
 _08108B6C: .4byte 0x020205AC
-_08108B70:
+.LAnimTask_WaterSpoutLaunch_Step_Case6:
 	ldr r6, _08108BB8
 	movs r0, #0x26
 	ldrsh r1, [r4, r0]
@@ -2296,7 +2296,7 @@ _08108BAE:
 	b _08108BCA
 	.align 2, 0
 _08108BB8: .4byte 0x020205AC
-_08108BBC:
+.LAnimTask_WaterSpoutLaunch_Step_Case7:
 	movs r1, #0xc
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
@@ -3106,14 +3106,14 @@ _081091E2:
 _081091EC: .4byte 0x03005B60
 _081091F0: .4byte 0x081091F4
 _081091F4: @ jump table
-	.4byte _08109210 @ case 0
-	.4byte _08109220 @ case 1
-	.4byte _0810923A @ case 2
-	.4byte _0810927C @ case 3
-	.4byte _0810929E @ case 4
-	.4byte _081092CC @ case 5
-	.4byte _081092F2 @ case 6
-_08109210:
+	.4byte .LAnimTask_WaterSport_Step_Case0 @ case 0
+	.4byte .LAnimTask_WaterSport_Step_Case1 @ case 1
+	.4byte .LAnimTask_WaterSport_Step_Case2 @ case 2
+	.4byte .LAnimTask_WaterSport_Step_Case3 @ case 3
+	.4byte .LAnimTask_WaterSport_Step_Case4 @ case 4
+	.4byte .LAnimTask_WaterSport_Step_Case5 @ case 5
+	.4byte .LAnimTask_WaterSport_Step_Case6 @ case 6
+.LAnimTask_WaterSport_Step_Case0:
 	adds r0, r4, #0
 	bl CreateWaterSportDroplet
 	movs r1, #0x1c
@@ -3121,7 +3121,7 @@ _08109210:
 	cmp r0, #0
 	beq _08109308
 	b _081092FA
-_08109220:
+.LAnimTask_WaterSport_Step_Case1:
 	adds r0, r4, #0
 	bl CreateWaterSportDroplet
 	ldrh r0, [r4, #0xa]
@@ -3134,7 +3134,7 @@ _08109220:
 	movs r0, #0
 	strh r0, [r4, #0xa]
 	b _081092FA
-_0810923A:
+.LAnimTask_WaterSport_Step_Case2:
 	adds r0, r4, #0
 	bl CreateWaterSportDroplet
 	movs r1, #0x16
@@ -3168,7 +3168,7 @@ _0810923A:
 _08109278:
 	strh r2, [r4, #0xa]
 	b _081092FA
-_0810927C:
+.LAnimTask_WaterSport_Step_Case3:
 	adds r0, r4, #0
 	bl CreateWaterSportDroplet
 	movs r0, #0x16
@@ -3185,7 +3185,7 @@ _0810927C:
 	cmp r0, #7
 	ble _08109308
 	b _081092FA
-_0810929E:
+.LAnimTask_WaterSport_Step_Case4:
 	adds r0, r4, #0
 	bl CreateWaterSportDroplet
 	movs r1, #0x16
@@ -3208,7 +3208,7 @@ _0810929E:
 	movs r0, #0
 	strh r0, [r4, #0xa]
 	b _081092FA
-_081092CC:
+.LAnimTask_WaterSport_Step_Case5:
 	adds r0, r4, #0
 	bl CreateWaterSportDroplet
 	movs r0, #0x16
@@ -3227,7 +3227,7 @@ _081092CC:
 	movs r0, #2
 	strh r0, [r4, #8]
 	b _08109308
-_081092F2:
+.LAnimTask_WaterSport_Step_Case6:
 	movs r1, #0x18
 	ldrsh r0, [r4, r1]
 	cmp r0, #0

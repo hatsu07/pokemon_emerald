@@ -155,26 +155,26 @@ ExchangeDataAndGetLinkupStatus: @ 0x080B1D54
 	.align 2, 0
 _080B1D78: .4byte 0x080B1D7C
 _080B1D7C: @ jump table
-	.4byte _080B1D98 @ case 0
+	.4byte .LExchangeDataAndGetLinkupStatus_Case0 @ case 0
 	.4byte _080B1DCC @ case 1
-	.4byte _080B1D9C @ case 2
-	.4byte _080B1DA0 @ case 3
-	.4byte _080B1DA4 @ case 4
-	.4byte _080B1DA8 @ case 5
-	.4byte _080B1DC8 @ case 6
-_080B1D98:
+	.4byte .LExchangeDataAndGetLinkupStatus_Case2 @ case 2
+	.4byte .LExchangeDataAndGetLinkupStatus_Case3 @ case 3
+	.4byte .LExchangeDataAndGetLinkupStatus_Case4 @ case 4
+	.4byte .LExchangeDataAndGetLinkupStatus_Case5 @ case 5
+	.4byte .LExchangeDataAndGetLinkupStatus_Case6 @ case 6
+.LExchangeDataAndGetLinkupStatus_Case0:
 	movs r0, #1
 	b _080B1DCE
-_080B1D9C:
+.LExchangeDataAndGetLinkupStatus_Case2:
 	movs r0, #3
 	b _080B1DCE
-_080B1DA0:
+.LExchangeDataAndGetLinkupStatus_Case3:
 	movs r0, #7
 	b _080B1DCE
-_080B1DA4:
+.LExchangeDataAndGetLinkupStatus_Case4:
 	movs r0, #9
 	b _080B1DCE
-_080B1DA8:
+.LExchangeDataAndGetLinkupStatus_Case5:
 	ldr r4, _080B1DC4
 	bl GetLinkPlayerCount_2
 	adds r1, r0, #0
@@ -188,7 +188,7 @@ _080B1DA8:
 	b _080B1DCE
 	.align 2, 0
 _080B1DC4: .4byte 0x02021C40
-_080B1DC8:
+.LExchangeDataAndGetLinkupStatus_Case6:
 	movs r0, #0xa
 	b _080B1DCE
 _080B1DCC:
@@ -1493,37 +1493,37 @@ _080B2814:
 _080B2828: .4byte 0x02037280
 _080B282C: .4byte 0x080B2830
 _080B2830: @ jump table
-	.4byte _080B2854 @ case 0
-	.4byte _080B2864 @ case 1
-	.4byte _080B28BC @ case 2
-	.4byte _080B28CC @ case 3
-	.4byte _080B2874 @ case 4
+	.4byte .LCreateTask_ReestablishCableClubLink_Case0 @ case 0
+	.4byte .LCreateTask_ReestablishCableClubLink_Case1 @ case 1
+	.4byte .LCreateTask_ReestablishCableClubLink_Case2 @ case 2
+	.4byte .LCreateTask_ReestablishCableClubLink_Case3 @ case 3
+	.4byte .LCreateTask_ReestablishCableClubLink_Case4 @ case 4
 	.4byte _080B28D4 @ case 5
 	.4byte _080B28D4 @ case 6
 	.4byte _080B28D4 @ case 7
-	.4byte _080B2884 @ case 8
-_080B2854:
+	.4byte .LCreateTask_ReestablishCableClubLink_Case8 @ case 8
+.LCreateTask_ReestablishCableClubLink_Case0:
 	ldr r1, _080B285C
 	ldr r2, _080B2860
 	b _080B28D0
 	.align 2, 0
 _080B285C: .4byte 0x0202267E
 _080B2860: .4byte 0x00002233
-_080B2864:
+.LCreateTask_ReestablishCableClubLink_Case1:
 	ldr r1, _080B286C
 	ldr r2, _080B2870
 	b _080B28D0
 	.align 2, 0
 _080B286C: .4byte 0x0202267E
 _080B2870: .4byte 0x00002244
-_080B2874:
+.LCreateTask_ReestablishCableClubLink_Case4:
 	ldr r1, _080B287C
 	ldr r2, _080B2880
 	b _080B28D0
 	.align 2, 0
 _080B287C: .4byte 0x0202267E
 _080B2880: .4byte 0x00002255
-_080B2884:
+.LCreateTask_ReestablishCableClubLink_Case8:
 	ldr r0, _080B289C
 	ldr r0, [r0]
 	ldr r1, _080B28A0
@@ -1548,14 +1548,14 @@ _080B28AC:
 	.align 2, 0
 _080B28B4: .4byte 0x0202267E
 _080B28B8: .4byte 0x00002277
-_080B28BC:
+.LCreateTask_ReestablishCableClubLink_Case2:
 	ldr r1, _080B28C4
 	ldr r2, _080B28C8
 	b _080B28D0
 	.align 2, 0
 _080B28C4: .4byte 0x0202267E
 _080B28C8: .4byte 0x00001111
-_080B28CC:
+.LCreateTask_ReestablishCableClubLink_Case3:
 	ldr r1, _080B28E4
 	ldr r2, _080B28E8
 _080B28D0:
@@ -1796,13 +1796,13 @@ Task_StartWiredCableClubBattle: @ 0x080B2A60
 _080B2A84: .4byte 0x03005B60
 _080B2A88: .4byte 0x080B2A8C
 _080B2A8C: @ jump table
-	.4byte _080B2AA4 @ case 0
-	.4byte _080B2AC4 @ case 1
-	.4byte _080B2AD4 @ case 2
-	.4byte _080B2AE4 @ case 3
-	.4byte _080B2AEA @ case 4
-	.4byte _080B2B00 @ case 5
-_080B2AA4:
+	.4byte .LTask_StartWiredCableClubBattle_Case0 @ case 0
+	.4byte .LTask_StartWiredCableClubBattle_Case1 @ case 1
+	.4byte .LTask_StartWiredCableClubBattle_Case2 @ case 2
+	.4byte .LTask_StartWiredCableClubBattle_Case3 @ case 3
+	.4byte .LTask_StartWiredCableClubBattle_Case4 @ case 4
+	.4byte .LTask_StartWiredCableClubBattle_Case5 @ case 5
+.LTask_StartWiredCableClubBattle_Case0:
 	movs r0, #1
 	movs r1, #0
 	bl FadeScreen
@@ -1815,7 +1815,7 @@ _080B2AA4:
 	.align 2, 0
 _080B2ABC: .4byte 0x0202267E
 _080B2AC0: .4byte 0x00002211
-_080B2AC4:
+.LTask_StartWiredCableClubBattle_Case1:
 	ldr r0, _080B2AD0
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -1823,7 +1823,7 @@ _080B2AC4:
 	b _080B2AEE
 	.align 2, 0
 _080B2AD0: .4byte 0x02037C74
-_080B2AD4:
+.LTask_StartWiredCableClubBattle_Case2:
 	ldrh r0, [r4, #0xa]
 	adds r0, #1
 	strh r0, [r4, #0xa]
@@ -1832,10 +1832,10 @@ _080B2AD4:
 	cmp r0, #0x14
 	ble _080B2B4C
 	b _080B2AF2
-_080B2AE4:
+.LTask_StartWiredCableClubBattle_Case3:
 	bl SetCloseLinkCallback
 	b _080B2AF2
-_080B2AEA:
+.LTask_StartWiredCableClubBattle_Case4:
 	ldr r0, _080B2AFC
 	ldrb r0, [r0]
 _080B2AEE:
@@ -1848,7 +1848,7 @@ _080B2AF2:
 	b _080B2B4C
 	.align 2, 0
 _080B2AFC: .4byte 0x030031C4
-_080B2B00:
+.LTask_StartWiredCableClubBattle_Case5:
 	ldr r0, _080B2B14
 	ldr r0, [r0, #4]
 	movs r1, #1
@@ -1919,15 +1919,15 @@ _080B2B82:
 _080B2B8C: .4byte 0x03005B68
 _080B2B90: .4byte 0x080B2B94
 _080B2B94: @ jump table
-	.4byte _080B2BB4 @ case 0
-	.4byte _080B2BD8 @ case 1
-	.4byte _080B2BF0 @ case 2
-	.4byte _080B2C04 @ case 3
-	.4byte _080B2C58 @ case 4
-	.4byte _080B2C6C @ case 5
-	.4byte _080B2C76 @ case 6
-	.4byte _080B2C86 @ case 7
-_080B2BB4:
+	.4byte .LTask_StartWirelessCableClubBattle_Case0 @ case 0
+	.4byte .LTask_StartWirelessCableClubBattle_Case1 @ case 1
+	.4byte .LTask_StartWirelessCableClubBattle_Case2 @ case 2
+	.4byte .LTask_StartWirelessCableClubBattle_Case3 @ case 3
+	.4byte .LTask_StartWirelessCableClubBattle_Case4 @ case 4
+	.4byte .LTask_StartWirelessCableClubBattle_Case5 @ case 5
+	.4byte .LTask_StartWirelessCableClubBattle_Case6 @ case 6
+	.4byte .LTask_StartWirelessCableClubBattle_Case7 @ case 7
+.LTask_StartWirelessCableClubBattle_Case0:
 	movs r0, #1
 	movs r1, #0
 	bl FadeScreen
@@ -1942,7 +1942,7 @@ _080B2BB4:
 	.align 2, 0
 _080B2BD0: .4byte 0x0202267E
 _080B2BD4: .4byte 0x00002211
-_080B2BD8:
+.LTask_StartWirelessCableClubBattle_Case1:
 	ldr r0, _080B2BEC
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -1956,7 +1956,7 @@ _080B2BE6:
 	b _080B2CDA
 	.align 2, 0
 _080B2BEC: .4byte 0x02037C74
-_080B2BF0:
+.LTask_StartWirelessCableClubBattle_Case2:
 	ldr r1, _080B2C00
 	movs r0, #0
 	movs r2, #0x1c
@@ -1966,7 +1966,7 @@ _080B2BF0:
 	b _080B2CDA
 	.align 2, 0
 _080B2C00: .4byte 0x02022684
-_080B2C04:
+.LTask_StartWirelessCableClubBattle_Case3:
 	bl GetBlockReceivedStatus
 	adds r4, r0, #0
 	bl GetLinkPlayerCountAsBitFlags
@@ -2006,7 +2006,7 @@ _080B2C40:
 	b _080B2CDA
 	.align 2, 0
 _080B2C54: .4byte 0x0202207C
-_080B2C58:
+.LTask_StartWirelessCableClubBattle_Case4:
 	ldrh r0, [r5, #2]
 	adds r0, #1
 	strh r0, [r5, #2]
@@ -2017,12 +2017,12 @@ _080B2C58:
 	movs r0, #5
 	strh r0, [r5]
 	b _080B2CDA
-_080B2C6C:
+.LTask_StartWirelessCableClubBattle_Case5:
 	bl SetLinkStandbyCallback
 	movs r0, #6
 	strh r0, [r5]
 	b _080B2CDA
-_080B2C76:
+.LTask_StartWirelessCableClubBattle_Case6:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2030,7 +2030,7 @@ _080B2C76:
 	movs r0, #7
 	strh r0, [r5]
 	b _080B2CDA
-_080B2C86:
+.LTask_StartWirelessCableClubBattle_Case7:
 	ldr r0, _080B2C9C
 	ldr r0, [r0, #4]
 	movs r1, #1

@@ -5291,32 +5291,32 @@ SetSecretBaseSecretsTvFlags_Poster: @ 0x080EC038
 _080EC068: .4byte 0xFFFFFCE4
 _080EC06C: .4byte 0x080EC070
 _080EC070: @ jump table
-	.4byte _080EC0D4 @ case 0
-	.4byte _080EC0D4 @ case 1
-	.4byte _080EC0D4 @ case 2
-	.4byte _080EC0D4 @ case 3
+	.4byte .LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24 @ case 0
+	.4byte .LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24 @ case 1
+	.4byte .LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24 @ case 2
+	.4byte .LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24 @ case 3
 	.4byte _080EC0FC @ case 4
 	.4byte _080EC0FC @ case 5
 	.4byte _080EC0FC @ case 6
 	.4byte _080EC0FC @ case 7
-	.4byte _080EC0D4 @ case 8
-	.4byte _080EC0D4 @ case 9
-	.4byte _080EC0D4 @ case 10
-	.4byte _080EC0D4 @ case 11
+	.4byte .LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24 @ case 8
+	.4byte .LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24 @ case 9
+	.4byte .LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24 @ case 10
+	.4byte .LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24 @ case 11
 	.4byte _080EC0FC @ case 12
 	.4byte _080EC0FC @ case 13
 	.4byte _080EC0FC @ case 14
 	.4byte _080EC0FC @ case 15
-	.4byte _080EC0D4 @ case 16
-	.4byte _080EC0D4 @ case 17
+	.4byte .LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24 @ case 16
+	.4byte .LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24 @ case 17
 	.4byte _080EC0FC @ case 18
 	.4byte _080EC0FC @ case 19
-	.4byte _080EC0D4 @ case 20
-	.4byte _080EC0D4 @ case 21
-	.4byte _080EC0D4 @ case 22
-	.4byte _080EC0D4 @ case 23
-	.4byte _080EC0D4 @ case 24
-_080EC0D4:
+	.4byte .LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24 @ case 20
+	.4byte .LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24 @ case 21
+	.4byte .LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24 @ case 22
+	.4byte .LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24 @ case 23
+	.4byte .LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24 @ case 24
+.LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24:
 	ldr r0, _080EC104
 	bl VarGet
 	lsls r0, r0, #0x10
@@ -5374,14 +5374,14 @@ _080EC134:
 _080EC140: .4byte 0xFFFFFDD4
 _080EC144: .4byte 0x080EC148
 _080EC148: @ jump table
-	.4byte _080EC4D0 @ case 0
-	.4byte _080EC51C @ case 1
-	.4byte _080EC51C @ case 2
-	.4byte _080EC51C @ case 3
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case0_7 @ case 0
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case1_2_3 @ case 1
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case1_2_3 @ case 2
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case1_2_3 @ case 3
 	.4byte _080EC570 @ case 4
 	.4byte _080EC570 @ case 5
 	.4byte _080EC570 @ case 6
-	.4byte _080EC4D0 @ case 7
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case0_7 @ case 7
 	.4byte _080EC570 @ case 8
 	.4byte _080EC570 @ case 9
 	.4byte _080EC570 @ case 10
@@ -5465,15 +5465,15 @@ _080EC148: @ jump table
 	.4byte _080EC570 @ case 88
 	.4byte _080EC570 @ case 89
 	.4byte _080EC570 @ case 90
-	.4byte _080EC54C @ case 91
-	.4byte _080EC4F4 @ case 92
-	.4byte _080EC4F4 @ case 93
-	.4byte _080EC488 @ case 94
-	.4byte _080EC488 @ case 95
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 91
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case92_93 @ case 92
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case92_93 @ case 93
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case94_95 @ case 94
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case94_95 @ case 95
 	.4byte _080EC570 @ case 96
 	.4byte _080EC570 @ case 97
 	.4byte _080EC570 @ case 98
-	.4byte _080EC54C @ case 99
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 99
 	.4byte _080EC570 @ case 100
 	.4byte _080EC570 @ case 101
 	.4byte _080EC570 @ case 102
@@ -5482,14 +5482,14 @@ _080EC148: @ jump table
 	.4byte _080EC570 @ case 105
 	.4byte _080EC570 @ case 106
 	.4byte _080EC570 @ case 107
-	.4byte _080EC54C @ case 108
-	.4byte _080EC54C @ case 109
-	.4byte _080EC54C @ case 110
-	.4byte _080EC54C @ case 111
-	.4byte _080EC54C @ case 112
-	.4byte _080EC54C @ case 113
-	.4byte _080EC54C @ case 114
-	.4byte _080EC54C @ case 115
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 108
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 109
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 110
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 111
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 112
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 113
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 114
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 115
 	.4byte _080EC570 @ case 116
 	.4byte _080EC570 @ case 117
 	.4byte _080EC570 @ case 118
@@ -5501,19 +5501,19 @@ _080EC148: @ jump table
 	.4byte _080EC570 @ case 124
 	.4byte _080EC570 @ case 125
 	.4byte _080EC570 @ case 126
-	.4byte _080EC54C @ case 127
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 127
 	.4byte _080EC570 @ case 128
 	.4byte _080EC570 @ case 129
 	.4byte _080EC570 @ case 130
 	.4byte _080EC570 @ case 131
-	.4byte _080EC54C @ case 132
-	.4byte _080EC54C @ case 133
-	.4byte _080EC54C @ case 134
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 132
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 133
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 134
 	.4byte _080EC570 @ case 135
-	.4byte _080EC54C @ case 136
-	.4byte _080EC54C @ case 137
-	.4byte _080EC54C @ case 138
-	.4byte _080EC54C @ case 139
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 136
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 137
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 138
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 139
 	.4byte _080EC570 @ case 140
 	.4byte _080EC570 @ case 141
 	.4byte _080EC570 @ case 142
@@ -5533,11 +5533,11 @@ _080EC148: @ jump table
 	.4byte _080EC570 @ case 156
 	.4byte _080EC570 @ case 157
 	.4byte _080EC570 @ case 158
-	.4byte _080EC54C @ case 159
-	.4byte _080EC54C @ case 160
-	.4byte _080EC54C @ case 161
-	.4byte _080EC54C @ case 162
-	.4byte _080EC54C @ case 163
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 159
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 160
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 161
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 162
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163 @ case 163
 	.4byte _080EC570 @ case 164
 	.4byte _080EC570 @ case 165
 	.4byte _080EC570 @ case 166
@@ -5546,12 +5546,12 @@ _080EC148: @ jump table
 	.4byte _080EC570 @ case 169
 	.4byte _080EC570 @ case 170
 	.4byte _080EC570 @ case 171
-	.4byte _080EC4AC @ case 172
-	.4byte _080EC4AC @ case 173
-	.4byte _080EC4AC @ case 174
-	.4byte _080EC4AC @ case 175
-	.4byte _080EC4AC @ case 176
-	.4byte _080EC4AC @ case 177
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207 @ case 172
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207 @ case 173
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207 @ case 174
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207 @ case 175
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207 @ case 176
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207 @ case 177
 	.4byte _080EC570 @ case 178
 	.4byte _080EC570 @ case 179
 	.4byte _080EC570 @ case 180
@@ -5562,14 +5562,14 @@ _080EC148: @ jump table
 	.4byte _080EC570 @ case 185
 	.4byte _080EC570 @ case 186
 	.4byte _080EC570 @ case 187
-	.4byte _080EC4AC @ case 188
-	.4byte _080EC4AC @ case 189
-	.4byte _080EC4AC @ case 190
-	.4byte _080EC4AC @ case 191
-	.4byte _080EC4AC @ case 192
-	.4byte _080EC4AC @ case 193
-	.4byte _080EC4AC @ case 194
-	.4byte _080EC4AC @ case 195
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207 @ case 188
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207 @ case 189
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207 @ case 190
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207 @ case 191
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207 @ case 192
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207 @ case 193
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207 @ case 194
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207 @ case 195
 	.4byte _080EC570 @ case 196
 	.4byte _080EC570 @ case 197
 	.4byte _080EC570 @ case 198
@@ -5578,11 +5578,11 @@ _080EC148: @ jump table
 	.4byte _080EC570 @ case 201
 	.4byte _080EC570 @ case 202
 	.4byte _080EC570 @ case 203
-	.4byte _080EC4AC @ case 204
-	.4byte _080EC4AC @ case 205
-	.4byte _080EC4AC @ case 206
-	.4byte _080EC4AC @ case 207
-_080EC488:
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207 @ case 204
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207 @ case 205
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207 @ case 206
+	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207 @ case 207
+.LSetSecretBaseSecretsTvFlags_MiscFurnature_Case94_95:
 	ldr r0, _080EC4A4
 	bl VarGet
 	lsls r0, r0, #0x10
@@ -5597,7 +5597,7 @@ _080EC488:
 	.align 2, 0
 _080EC4A4: .4byte 0x00004054
 _080EC4A8: .4byte 0x000040EE
-_080EC4AC:
+.LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207:
 	ldr r0, _080EC4C8
 	bl VarGet
 	lsls r0, r0, #0x10
@@ -5612,7 +5612,7 @@ _080EC4AC:
 	.align 2, 0
 _080EC4C8: .4byte 0x00004054
 _080EC4CC: .4byte 0x000040EE
-_080EC4D0:
+.LSetSecretBaseSecretsTvFlags_MiscFurnature_Case0_7:
 	ldr r0, _080EC4EC
 	bl VarGet
 	lsls r0, r0, #0x10
@@ -5627,7 +5627,7 @@ _080EC4D0:
 	.align 2, 0
 _080EC4EC: .4byte 0x00004054
 _080EC4F0: .4byte 0x000040EF
-_080EC4F4:
+.LSetSecretBaseSecretsTvFlags_MiscFurnature_Case92_93:
 	ldr r0, _080EC514
 	bl VarGet
 	lsls r0, r0, #0x10
@@ -5644,7 +5644,7 @@ _080EC4F4:
 	.align 2, 0
 _080EC514: .4byte 0x00004054
 _080EC518: .4byte 0x000040EF
-_080EC51C:
+.LSetSecretBaseSecretsTvFlags_MiscFurnature_Case1_2_3:
 	ldr r0, _080EC544
 	bl VarGet
 	lsls r0, r0, #0x10
@@ -5665,7 +5665,7 @@ _080EC534:
 	.align 2, 0
 _080EC544: .4byte 0x00004054
 _080EC548: .4byte 0x000040EF
-_080EC54C:
+.LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163:
 	ldr r0, _080EC578
 	bl VarGet
 	lsls r0, r0, #0x10
@@ -5721,13 +5721,13 @@ _080EC5A8:
 _080EC5B4: .4byte 0xFFFFFD6F
 _080EC5B8: .4byte 0x080EC5BC
 _080EC5BC: @ jump table
-	.4byte _080EC694 @ case 0
+	.4byte .LSetSecretBaseSecretsTvFlags_LargeDecorationSpot_Case0_3_6_16_20_24_28_42_45_50_53 @ case 0
 	.4byte _080EC6B8 @ case 1
 	.4byte _080EC6B8 @ case 2
-	.4byte _080EC694 @ case 3
+	.4byte .LSetSecretBaseSecretsTvFlags_LargeDecorationSpot_Case0_3_6_16_20_24_28_42_45_50_53 @ case 3
 	.4byte _080EC6B8 @ case 4
 	.4byte _080EC6B8 @ case 5
-	.4byte _080EC694 @ case 6
+	.4byte .LSetSecretBaseSecretsTvFlags_LargeDecorationSpot_Case0_3_6_16_20_24_28_42_45_50_53 @ case 6
 	.4byte _080EC6B8 @ case 7
 	.4byte _080EC6B8 @ case 8
 	.4byte _080EC6B8 @ case 9
@@ -5737,19 +5737,19 @@ _080EC5BC: @ jump table
 	.4byte _080EC6B8 @ case 13
 	.4byte _080EC6B8 @ case 14
 	.4byte _080EC6B8 @ case 15
-	.4byte _080EC694 @ case 16
+	.4byte .LSetSecretBaseSecretsTvFlags_LargeDecorationSpot_Case0_3_6_16_20_24_28_42_45_50_53 @ case 16
 	.4byte _080EC6B8 @ case 17
 	.4byte _080EC6B8 @ case 18
 	.4byte _080EC6B8 @ case 19
-	.4byte _080EC694 @ case 20
+	.4byte .LSetSecretBaseSecretsTvFlags_LargeDecorationSpot_Case0_3_6_16_20_24_28_42_45_50_53 @ case 20
 	.4byte _080EC6B8 @ case 21
 	.4byte _080EC6B8 @ case 22
 	.4byte _080EC6B8 @ case 23
-	.4byte _080EC694 @ case 24
+	.4byte .LSetSecretBaseSecretsTvFlags_LargeDecorationSpot_Case0_3_6_16_20_24_28_42_45_50_53 @ case 24
 	.4byte _080EC6B8 @ case 25
 	.4byte _080EC6B8 @ case 26
 	.4byte _080EC6B8 @ case 27
-	.4byte _080EC694 @ case 28
+	.4byte .LSetSecretBaseSecretsTvFlags_LargeDecorationSpot_Case0_3_6_16_20_24_28_42_45_50_53 @ case 28
 	.4byte _080EC6B8 @ case 29
 	.4byte _080EC6B8 @ case 30
 	.4byte _080EC6B8 @ case 31
@@ -5763,19 +5763,19 @@ _080EC5BC: @ jump table
 	.4byte _080EC6B8 @ case 39
 	.4byte _080EC6B8 @ case 40
 	.4byte _080EC6B8 @ case 41
-	.4byte _080EC694 @ case 42
+	.4byte .LSetSecretBaseSecretsTvFlags_LargeDecorationSpot_Case0_3_6_16_20_24_28_42_45_50_53 @ case 42
 	.4byte _080EC6B8 @ case 43
 	.4byte _080EC6B8 @ case 44
-	.4byte _080EC694 @ case 45
+	.4byte .LSetSecretBaseSecretsTvFlags_LargeDecorationSpot_Case0_3_6_16_20_24_28_42_45_50_53 @ case 45
 	.4byte _080EC6B8 @ case 46
 	.4byte _080EC6B8 @ case 47
 	.4byte _080EC6B8 @ case 48
 	.4byte _080EC6B8 @ case 49
-	.4byte _080EC694 @ case 50
+	.4byte .LSetSecretBaseSecretsTvFlags_LargeDecorationSpot_Case0_3_6_16_20_24_28_42_45_50_53 @ case 50
 	.4byte _080EC6B8 @ case 51
 	.4byte _080EC6B8 @ case 52
-	.4byte _080EC694 @ case 53
-_080EC694:
+	.4byte .LSetSecretBaseSecretsTvFlags_LargeDecorationSpot_Case0_3_6_16_20_24_28_42_45_50_53 @ case 53
+.LSetSecretBaseSecretsTvFlags_LargeDecorationSpot_Case0_3_6_16_20_24_28_42_45_50_53:
 	ldr r0, _080EC6C0
 	bl VarGet
 	lsls r0, r0, #0x10
@@ -5831,9 +5831,9 @@ _080EC6F0:
 _080EC6FC: .4byte 0xFFFFFDDB
 _080EC700: .4byte 0x080EC704
 _080EC704: @ jump table
-	.4byte _080EC9E8 @ case 0
-	.4byte _080EC9E8 @ case 1
-	.4byte _080EC9E8 @ case 2
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case0_1_2 @ case 0
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case0_1_2 @ case 1
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case0_1_2 @ case 2
 	.4byte _080ECA0C @ case 3
 	.4byte _080ECA0C @ case 4
 	.4byte _080ECA0C @ case 5
@@ -5922,8 +5922,8 @@ _080EC704: @ jump table
 	.4byte _080ECA0C @ case 88
 	.4byte _080ECA0C @ case 89
 	.4byte _080ECA0C @ case 90
-	.4byte _080EC9B4 @ case 91
-	.4byte _080EC9B4 @ case 92
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case91_92 @ case 91
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case91_92 @ case 92
 	.4byte _080ECA0C @ case 93
 	.4byte _080ECA0C @ case 94
 	.4byte _080ECA0C @ case 95
@@ -5938,13 +5938,13 @@ _080EC704: @ jump table
 	.4byte _080ECA0C @ case 104
 	.4byte _080ECA0C @ case 105
 	.4byte _080ECA0C @ case 106
-	.4byte _080EC990 @ case 107
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 107
 	.4byte _080ECA0C @ case 108
-	.4byte _080EC990 @ case 109
-	.4byte _080EC990 @ case 110
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 109
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 110
 	.4byte _080ECA0C @ case 111
-	.4byte _080EC990 @ case 112
-	.4byte _080EC990 @ case 113
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 112
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 113
 	.4byte _080ECA0C @ case 114
 	.4byte _080ECA0C @ case 115
 	.4byte _080ECA0C @ case 116
@@ -5954,22 +5954,22 @@ _080EC704: @ jump table
 	.4byte _080ECA0C @ case 120
 	.4byte _080ECA0C @ case 121
 	.4byte _080ECA0C @ case 122
-	.4byte _080EC990 @ case 123
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 123
 	.4byte _080ECA0C @ case 124
-	.4byte _080EC990 @ case 125
-	.4byte _080EC990 @ case 126
-	.4byte _080EC990 @ case 127
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 125
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 126
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 127
 	.4byte _080ECA0C @ case 128
-	.4byte _080EC990 @ case 129
-	.4byte _080EC990 @ case 130
-	.4byte _080EC990 @ case 131
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 129
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 130
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 131
 	.4byte _080ECA0C @ case 132
-	.4byte _080EC990 @ case 133
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 133
 	.4byte _080ECA0C @ case 134
-	.4byte _080EC990 @ case 135
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 135
 	.4byte _080ECA0C @ case 136
-	.4byte _080EC990 @ case 137
-	.4byte _080EC990 @ case 138
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 137
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 138
 	.4byte _080ECA0C @ case 139
 	.4byte _080ECA0C @ case 140
 	.4byte _080ECA0C @ case 141
@@ -5982,19 +5982,19 @@ _080EC704: @ jump table
 	.4byte _080ECA0C @ case 148
 	.4byte _080ECA0C @ case 149
 	.4byte _080ECA0C @ case 150
-	.4byte _080EC990 @ case 151
-	.4byte _080EC990 @ case 152
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 151
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 152
 	.4byte _080ECA0C @ case 153
-	.4byte _080EC990 @ case 154
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 154
 	.4byte _080ECA0C @ case 155
 	.4byte _080ECA0C @ case 156
 	.4byte _080ECA0C @ case 157
 	.4byte _080ECA0C @ case 158
-	.4byte _080EC990 @ case 159
-	.4byte _080EC990 @ case 160
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 159
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 160
 	.4byte _080ECA0C @ case 161
-	.4byte _080EC990 @ case 162
-_080EC990:
+	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162 @ case 162
+.LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case107_109_110_112_113_123_125_126_127_129_130_131_133_135_137_138_151_152_154_159_160_162:
 	ldr r0, _080EC9AC
 	bl VarGet
 	lsls r0, r0, #0x10
@@ -6009,7 +6009,7 @@ _080EC990:
 	.align 2, 0
 _080EC9AC: .4byte 0x00004054
 _080EC9B0: .4byte 0x000040EF
-_080EC9B4:
+.LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case91_92:
 	ldr r0, _080EC9E0
 	bl VarGet
 	lsls r0, r0, #0x10
@@ -6032,7 +6032,7 @@ _080EC9D0:
 	.align 2, 0
 _080EC9E0: .4byte 0x00004054
 _080EC9E4: .4byte 0x000040EF
-_080EC9E8:
+.LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case0_1_2:
 	ldr r0, _080ECA14
 	bl VarGet
 	lsls r0, r0, #0x10

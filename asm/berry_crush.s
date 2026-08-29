@@ -604,17 +604,17 @@ _08020D90:
 	.align 2, 0
 _08020D9C: .4byte 0x08020DA0
 _08020DA0: @ jump table
-	.4byte _08020DC8 @ case 0
-	.4byte _08020DE6 @ case 1
-	.4byte _08020E0C @ case 2
-	.4byte _08020E1A @ case 3
-	.4byte _08020EA4 @ case 4
-	.4byte _08020EEA @ case 5
-	.4byte _08020F18 @ case 6
-	.4byte _08020F48 @ case 7
-	.4byte _08020FA4 @ case 8
-	.4byte _08020FE0 @ case 9
-_08020DC8:
+	.4byte .LShowGameDisplay_Case0 @ case 0
+	.4byte .LShowGameDisplay_Case1 @ case 1
+	.4byte .LShowGameDisplay_Case2 @ case 2
+	.4byte .LShowGameDisplay_Case3 @ case 3
+	.4byte .LShowGameDisplay_Case4 @ case 4
+	.4byte .LShowGameDisplay_Case5 @ case 5
+	.4byte .LShowGameDisplay_Case6 @ case 6
+	.4byte .LShowGameDisplay_Case7 @ case 7
+	.4byte .LShowGameDisplay_Case8 @ case 8
+	.4byte .LShowGameDisplay_Case9 @ case 9
+.LShowGameDisplay_Case0:
 	movs r0, #0
 	bl SetVBlankCallback
 	movs r0, #0
@@ -625,7 +625,7 @@ _08020DC8:
 	bl ScanlineEffect_Stop
 	bl reset_temp_tile_data_buffers
 	b _08021028
-_08020DE6:
+.LShowGameDisplay_Case1:
 	add r0, sp, #8
 	movs r4, #0
 	strh r4, [r0]
@@ -641,12 +641,12 @@ _08020DE6:
 	.align 2, 0
 _08020E04: .4byte 0x01000200
 _08020E08: .4byte 0x030030BC
-_08020E0C:
+.LShowGameDisplay_Case2:
 	bl ResetPaletteFade
 	bl ResetSpriteData
 	bl FreeAllSpritePalettes
 	b _08021028
-_08020E1A:
+.LShowGameDisplay_Case3:
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
 	ldr r1, _08020E98
@@ -701,7 +701,7 @@ _08020E1A:
 _08020E98: .4byte gBerryCrushData_082C5EE0
 _08020E9C: .4byte 0x000021AC
 _08020EA0: .4byte 0x000031AC
-_08020EA4:
+.LShowGameDisplay_Case4:
 	movs r4, #0x20
 	str r4, [sp]
 	str r4, [sp, #4]
@@ -733,7 +733,7 @@ _08020EA4:
 	movs r3, #0
 	bl FillBgTilemapBufferRect_Palette0
 	b _08021028
-_08020EEA:
+.LShowGameDisplay_Case5:
 	movs r0, #0
 	bl CopyBgTilemapBufferToVram
 	movs r0, #1
@@ -752,7 +752,7 @@ _08020EEA:
 	b _08021028
 	.align 2, 0
 _08020F14: .4byte gBerryCrush_Crusher_Gfx
-_08020F18:
+.LShowGameDisplay_Case6:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -773,7 +773,7 @@ _08020F24:
 	b _08021028
 	.align 2, 0
 _08020F44: .4byte 0x02037C74
-_08020F48:
+.LShowGameDisplay_Case7:
 	ldr r0, _08020F94
 	movs r2, #0xc0
 	lsls r2, r2, #1
@@ -808,7 +808,7 @@ _08020F94: .4byte gBerryCrushData_082C5F84
 _08020F98: .4byte sCrusherTop_Tilemap
 _08020F9C: .4byte sContainerCap_Tilemap
 _08020FA0: .4byte sBg_Tilemap
-_08020FA4:
+.LShowGameDisplay_Case8:
 	bl LoadWirelessStatusIndicatorSpriteGfx
 	movs r0, #0
 	movs r1, #0
@@ -833,7 +833,7 @@ _08020FA4:
 	b _08021028
 	.align 2, 0
 _08020FDC: .4byte 0x02021B3A
-_08020FE0:
+.LShowGameDisplay_Case9:
 	ldr r2, _08021024
 	ldrb r1, [r2, #8]
 	movs r0, #0x7f
@@ -901,23 +901,23 @@ _08021054:
 	.align 2, 0
 _08021060: .4byte 0x08021064
 _08021064: @ jump table
-	.4byte _08021084 @ case 0
-	.4byte _0802108A @ case 1
-	.4byte _08021094 @ case 2
-	.4byte _080210AA @ case 3
-	.4byte _080210B6 @ case 4
-	.4byte _08021112 @ case 5
-	.4byte _08021152 @ case 6
-	.4byte _08021162 @ case 7
-_08021084:
+	.4byte .LHideGameDisplay_Case0 @ case 0
+	.4byte .LHideGameDisplay_Case1 @ case 1
+	.4byte .LHideGameDisplay_Case2 @ case 2
+	.4byte .LHideGameDisplay_Case3 @ case 3
+	.4byte .LHideGameDisplay_Case4 @ case 4
+	.4byte .LHideGameDisplay_Case5 @ case 5
+	.4byte .LHideGameDisplay_Case6 @ case 6
+	.4byte .LHideGameDisplay_Case7 @ case 7
+.LHideGameDisplay_Case0:
 	bl Rfu_SetLinkStandbyCallback
 	b _0802116A
-_0802108A:
+.LHideGameDisplay_Case1:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08021170
-_08021094:
+.LHideGameDisplay_Case2:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -927,13 +927,13 @@ _08021094:
 	bl BeginNormalPaletteFade
 	bl UpdatePaletteFade
 	b _0802116A
-_080210AA:
+.LHideGameDisplay_Case3:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0802116A
 	b _08021170
-_080210B6:
+.LHideGameDisplay_Case4:
 	movs r4, #0x20
 	str r4, [sp]
 	str r4, [sp, #4]
@@ -972,7 +972,7 @@ _080210B6:
 	movs r0, #3
 	bl CopyBgTilemapBufferToVram
 	b _0802116A
-_08021112:
+.LHideGameDisplay_Case5:
 	bl FreeAllWindowBuffers
 	movs r0, #0
 	bl HideBg
@@ -995,13 +995,13 @@ _08021112:
 	movs r0, #0
 	bl ClearGpuRegBits
 	b _0802116A
-_08021152:
+.LHideGameDisplay_Case6:
 	bl DestroyWirelessStatusIndicatorSprite
 	adds r0, r5, #0
 	bl DestroyGameSprites
 	bl DigitObjUtil_Free
 	b _0802116A
-_08021162:
+.LHideGameDisplay_Case7:
 	movs r0, #0
 	strb r0, [r5, #0xc]
 	movs r0, #1
@@ -2595,13 +2595,13 @@ _08021DF0:
 	.align 2, 0
 _08021DFC: .4byte 0x08021E00
 _08021E00: @ jump table
-	.4byte _08021E18 @ case 0
-	.4byte _08021E64 @ case 1
-	.4byte _08021E78 @ case 2
-	.4byte _08021E9C @ case 3
-	.4byte _08021F68 @ case 4
-	.4byte _08021F70 @ case 5
-_08021E18:
+	.4byte .LOpenResultsWindow_Case0 @ case 0
+	.4byte .LOpenResultsWindow_Case1 @ case 1
+	.4byte .LOpenResultsWindow_Case2 @ case 2
+	.4byte .LOpenResultsWindow_Case3 @ case 3
+	.4byte .LOpenResultsWindow_Case4 @ case 4
+	.4byte .LOpenResultsWindow_Case5 @ case 5
+.LOpenResultsWindow_Case0:
 	ldrb r0, [r4, #9]
 	subs r0, #2
 	lsls r0, r0, #0x18
@@ -2639,7 +2639,7 @@ _08021E4A:
 	b _08021F88
 	.align 2, 0
 _08021E60: .4byte gBerryCrushData_082C5F5C
-_08021E64:
+.LOpenResultsWindow_Case1:
 	adds r4, r6, #0
 	adds r4, #0x82
 	ldrb r0, [r4]
@@ -2648,7 +2648,7 @@ _08021E64:
 	movs r1, #0
 	bl FillWindowPixelBuffer
 	b _08021F88
-_08021E78:
+.LOpenResultsWindow_Case2:
 	adds r5, r6, #0
 	adds r5, #0x82
 	ldrb r0, [r5]
@@ -2664,7 +2664,7 @@ _08021E78:
 	b _08021F88
 	.align 2, 0
 _08021E98: .4byte 0x0000021D
-_08021E9C:
+.LOpenResultsWindow_Case3:
 	ldrb r0, [r4, #9]
 	subs r0, #2
 	lsls r0, r0, #0x18
@@ -2762,11 +2762,11 @@ _08021F44:
 	b _08021F88
 	.align 2, 0
 _08021F64: .4byte 0x085CCA40
-_08021F68:
+.LOpenResultsWindow_Case4:
 	adds r0, r4, #0
 	bl PrintCrushingResults
 	b _08021F88
-_08021F70:
+.LOpenResultsWindow_Case5:
 	adds r0, r6, #0
 	adds r0, #0x82
 	ldrb r0, [r0]
@@ -4475,13 +4475,13 @@ _08022C90:
 	.align 2, 0
 _08022C9C: .4byte 0x08022CA0
 _08022CA0: @ jump table
-	.4byte _08022CB8 @ case 0
-	.4byte _08022CD8 @ case 1
-	.4byte _08022CDE @ case 2
-	.4byte _08022D12 @ case 3
-	.4byte _08022D22 @ case 4
-	.4byte _08022DB0 @ case 5
-_08022CB8:
+	.4byte .LCmd_WaitForOthersToPickBerries_Case0 @ case 0
+	.4byte .LCmd_WaitForOthersToPickBerries_Case1 @ case 1
+	.4byte .LCmd_WaitForOthersToPickBerries_Case2 @ case 2
+	.4byte .LCmd_WaitForOthersToPickBerries_Case3 @ case 3
+	.4byte .LCmd_WaitForOthersToPickBerries_Case4 @ case 4
+	.4byte .LCmd_WaitForOthersToPickBerries_Case5 @ case 5
+.LCmd_WaitForOthersToPickBerries_Case0:
 	movs r0, #1
 	str r0, [sp]
 	adds r0, r2, #0
@@ -4496,10 +4496,10 @@ _08022CB8:
 	movs r2, #0
 	bl RunOrScheduleCommand
 	b _08022DD2
-_08022CD8:
+.LCmd_WaitForOthersToPickBerries_Case1:
 	bl Rfu_SetLinkStandbyCallback
 	b _08022DCC
-_08022CDE:
+.LCmd_WaitForOthersToPickBerries_Case2:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -4523,7 +4523,7 @@ _08022CDE:
 	movs r2, #2
 	bl SendBlock
 	b _08022DCC
-_08022D12:
+.LCmd_WaitForOthersToPickBerries_Case3:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -4531,7 +4531,7 @@ _08022D12:
 	movs r0, #0
 	strh r0, [r5, #0x10]
 	b _08022DCC
-_08022D22:
+.LCmd_WaitForOthersToPickBerries_Case4:
 	bl GetBlockReceivedStatus
 	ldr r2, _08022DA4
 	ldrb r4, [r5, #9]
@@ -4601,7 +4601,7 @@ _08022D8A:
 _08022DA4: .4byte sBerryCrushReceivedPlayerBitmasks
 _08022DA8: .4byte 0x0202207C
 _08022DAC: .4byte gBerryCrush_BerryData
-_08022DB0:
+.LCmd_WaitForOthersToPickBerries_Case5:
 	movs r0, #0
 	movs r1, #1
 	bl DrawDialogueFrame
@@ -4643,14 +4643,14 @@ _08022DE8:
 	.align 2, 0
 _08022DF4: .4byte 0x08022DF8
 _08022DF8: @ jump table
-	.4byte _08022E14 @ case 0
-	.4byte _08022E26 @ case 1
-	.4byte _08022E54 @ case 2
-	.4byte _08022E8C @ case 3
-	.4byte _08022EBC @ case 4
-	.4byte _08022EDE @ case 5
-	.4byte _08022EF0 @ case 6
-_08022E14:
+	.4byte .LCmd_DropBerriesIntoCrusher_Case0 @ case 0
+	.4byte .LCmd_DropBerriesIntoCrusher_Case1 @ case 1
+	.4byte .LCmd_DropBerriesIntoCrusher_Case2 @ case 2
+	.4byte .LCmd_DropBerriesIntoCrusher_Case3 @ case 3
+	.4byte .LCmd_DropBerriesIntoCrusher_Case4 @ case 4
+	.4byte .LCmd_DropBerriesIntoCrusher_Case5 @ case 5
+	.4byte .LCmd_DropBerriesIntoCrusher_Case6 @ case 6
+.LCmd_DropBerriesIntoCrusher_Case0:
 	movs r0, #0x92
 	lsls r0, r0, #1
 	adds r1, r4, r0
@@ -4658,7 +4658,7 @@ _08022E14:
 	bl CreateBerrySprites
 	bl Rfu_SetLinkStandbyCallback
 	b _08022F14
-_08022E26:
+.LCmd_DropBerriesIntoCrusher_Case1:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -4680,7 +4680,7 @@ _08022E26:
 	b _08022F14
 	.align 2, 0
 _08022E50: .4byte 0x00000125
-_08022E54:
+.LCmd_DropBerriesIntoCrusher_Case2:
 	movs r0, #0x92
 	lsls r0, r0, #1
 	adds r3, r4, r0
@@ -4707,7 +4707,7 @@ _08022E54:
 	b _08022F14
 	.align 2, 0
 _08022E88: .4byte 0x08021339
-_08022E8C:
+.LCmd_DropBerriesIntoCrusher_Case3:
 	movs r3, #0x92
 	lsls r3, r3, #1
 	adds r2, r4, r3
@@ -4730,7 +4730,7 @@ _08022E8C:
 	b _08022F14
 	.align 2, 0
 _08022EB8: .4byte 0x08021339
-_08022EBC:
+.LCmd_DropBerriesIntoCrusher_Case4:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -4748,7 +4748,7 @@ _08022ED8:
 	movs r0, #0
 	strb r0, [r1]
 	b _08022F14
-_08022EDE:
+.LCmd_DropBerriesIntoCrusher_Case5:
 	movs r3, #0x92
 	lsls r3, r3, #1
 	adds r1, r4, r3
@@ -4756,7 +4756,7 @@ _08022EDE:
 	bl BerryCrushFreeBerrySpriteGfx
 	bl Rfu_SetLinkStandbyCallback
 	b _08022F14
-_08022EF0:
+.LCmd_DropBerriesIntoCrusher_Case6:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5951,13 +5951,13 @@ _080237D0:
 	.align 2, 0
 _080237DC: .4byte 0x080237E0
 _080237E0: @ jump table
-	.4byte _080237F8 @ case 0
-	.4byte _08023820 @ case 1
-	.4byte _08023870 @ case 2
-	.4byte _080238F0 @ case 3
-	.4byte _0802390E @ case 4
-	.4byte _08023928 @ case 5
-_080237F8:
+	.4byte .LCmd_FinishGame_Case0 @ case 0
+	.4byte .LCmd_FinishGame_Case1 @ case 1
+	.4byte .LCmd_FinishGame_Case2 @ case 2
+	.4byte .LCmd_FinishGame_Case3 @ case 3
+	.4byte .LCmd_FinishGame_Case4 @ case 4
+	.4byte .LCmd_FinishGame_Case5 @ case 5
+.LCmd_FinishGame_Case0:
 	movs r0, #8
 	strh r0, [r4, #0x12]
 	movs r0, #0xd6
@@ -5975,7 +5975,7 @@ _080237F8:
 	b _08023946
 	.align 2, 0
 _0802381C: .4byte 0x000003FF
-_08023820:
+.LCmd_FinishGame_Case1:
 	movs r1, #0x92
 	lsls r1, r1, #1
 	adds r5, r4, r1
@@ -6014,7 +6014,7 @@ _08023836:
 _08023864: .4byte 0x000003FF
 _08023868: .4byte 0x00000125
 _0802386C: .4byte sBerryCrushIntroOutroVibrationData
-_08023870:
+.LCmd_FinishGame_Case2:
 	ldr r7, _080238E8
 	movs r0, #0x92
 	lsls r0, r0, #1
@@ -6075,7 +6075,7 @@ _08023870:
 	.align 2, 0
 _080238E8: .4byte sBerryCrushIntroOutroVibrationData
 _080238EC: .4byte 0x00000125
-_080238F0:
+.LCmd_FinishGame_Case3:
 	movs r0, #0
 	strh r0, [r4, #0x2c]
 	movs r0, #0x12
@@ -6088,7 +6088,7 @@ _080238F0:
 	movs r1, #0
 	bl SetGpuReg
 	b _08023946
-_0802390E:
+.LCmd_FinishGame_Case4:
 	movs r2, #0x92
 	lsls r2, r2, #1
 	adds r1, r4, r2
@@ -6100,7 +6100,7 @@ _0802390E:
 	movs r0, #0
 	strh r0, [r4, #0x10]
 	b _08023946
-_08023928:
+.LCmd_FinishGame_Case5:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -6265,15 +6265,15 @@ _08023A56:
 	.align 2, 0
 _08023A60: .4byte 0x08023A64
 _08023A64: @ jump table
-	.4byte _08023A84 @ case 0
-	.4byte _08023ACA @ case 1
-	.4byte _08023ADE @ case 2
-	.4byte _08023B52 @ case 3
-	.4byte _08023CE2 @ case 4
-	.4byte _08023D8E @ case 5
-	.4byte _08023DA0 @ case 6
-	.4byte _08023DD4 @ case 7
-_08023A84:
+	.4byte .LCmd_TabulateResults_Case0 @ case 0
+	.4byte .LCmd_TabulateResults_Case1 @ case 1
+	.4byte .LCmd_TabulateResults_Case2 @ case 2
+	.4byte .LCmd_TabulateResults_Case3 @ case 3
+	.4byte .LCmd_TabulateResults_Case4 @ case 4
+	.4byte .LCmd_TabulateResults_Case5 @ case 5
+	.4byte .LCmd_TabulateResults_Case6 @ case 6
+	.4byte .LCmd_TabulateResults_Case7 @ case 7
+.LCmd_TabulateResults_Case0:
 	mov r4, r8
 	adds r4, #0x42
 	adds r0, r4, #0
@@ -6308,7 +6308,7 @@ _08023AAC:
 	movs r2, #2
 	bl SendBlock
 	b _08023DF4
-_08023ACA:
+.LCmd_TabulateResults_Case1:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -6319,7 +6319,7 @@ _08023AD6:
 	mov r6, r8
 	strh r0, [r6, #0x10]
 	b _08023DF4
-_08023ADE:
+.LCmd_TabulateResults_Case2:
 	bl GetBlockReceivedStatus
 	ldr r2, _08023B44
 	mov r1, r8
@@ -6379,7 +6379,7 @@ _08023B4C:
 	movs r0, #6
 	mov r1, r8
 	b _08023DFA
-_08023B52:
+.LCmd_TabulateResults_Case3:
 	mov r0, r8
 	adds r0, #0x68
 	movs r1, #0
@@ -6577,7 +6577,7 @@ _08023CC4:
 	cmp sb, r5
 	blo _08023BFC
 	b _08023DF4
-_08023CE2:
+.LCmd_TabulateResults_Case4:
 	movs r6, #0
 	mov sb, r6
 	mov r1, r8
@@ -6669,7 +6669,7 @@ _08023D82:
 	movs r2, #0x30
 	bl SendBlock
 	b _08023DF4
-_08023D8E:
+.LCmd_TabulateResults_Case5:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -6678,7 +6678,7 @@ _08023D8E:
 	mov r3, r8
 	strh r0, [r3, #0x10]
 	b _08023DF4
-_08023DA0:
+.LCmd_TabulateResults_Case6:
 	bl GetBlockReceivedStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -6701,7 +6701,7 @@ _08023DA0:
 	b _08023DF4
 	.align 2, 0
 _08023DD0: .4byte 0x0202207C
-_08023DD4:
+.LCmd_TabulateResults_Case7:
 	bl SaveResults
 	movs r0, #0x12
 	movs r1, #1
@@ -6752,12 +6752,12 @@ Cmd_ShowResults: @ 0x08023E10
 	.align 2, 0
 _08023E28: .4byte 0x08023E2C
 _08023E2C: @ jump table
-	.4byte _08023E40 @ case 0
-	.4byte _08023E52 @ case 1
-	.4byte _08023E64 @ case 2
-	.4byte _08023E94 @ case 3
-	.4byte _08023EA4 @ case 4
-_08023E40:
+	.4byte .LCmd_ShowResults_Case0 @ case 0
+	.4byte .LCmd_ShowResults_Case1 @ case 1
+	.4byte .LCmd_ShowResults_Case2 @ case 2
+	.4byte .LCmd_ShowResults_Case3 @ case 3
+	.4byte .LCmd_ShowResults_Case4 @ case 4
+.LCmd_ShowResults_Case0:
 	movs r0, #0x92
 	lsls r0, r0, #1
 	adds r1, r5, r0
@@ -6766,7 +6766,7 @@ _08023E40:
 	cmp r0, #0
 	bne _08023EEC
 	b _08023EF2
-_08023E52:
+.LCmd_ShowResults_Case1:
 	movs r0, #0
 	bl CopyBgTilemapBufferToVram
 	movs r0, #0x92
@@ -6775,7 +6775,7 @@ _08023E52:
 	movs r0, #0x1e
 	strb r0, [r1]
 	b _08023EEC
-_08023E64:
+.LCmd_ShowResults_Case2:
 	movs r0, #0x92
 	lsls r0, r0, #1
 	adds r1, r5, r0
@@ -6799,7 +6799,7 @@ _08023E76:
 	b _08023EEC
 	.align 2, 0
 _08023E90: .4byte 0x03002360
-_08023E94:
+.LCmd_ShowResults_Case3:
 	ldrh r0, [r5, #0x12]
 	cmp r0, #0xc
 	bhi _08023EEC
@@ -6808,7 +6808,7 @@ _08023E94:
 	strh r0, [r5, #0x12]
 	strb r1, [r5, #0xc]
 	b _08023EF2
-_08023EA4:
+.LCmd_ShowResults_Case4:
 	ldr r0, _08023EE4
 	ldr r1, [r5, #0x1c]
 	movs r2, #0
@@ -6868,12 +6868,12 @@ Cmd_SaveGame: @ 0x08023EFC
 	.align 2, 0
 _08023F14: .4byte 0x08023F18
 _08023F18: @ jump table
-	.4byte _08023F2C @ case 0
-	.4byte _08023F68 @ case 1
-	.4byte _08023F6E @ case 2
-	.4byte _08023FB8 @ case 3
-	.4byte _08023FCC @ case 4
-_08023F2C:
+	.4byte .LCmd_SaveGame_Case0 @ case 0
+	.4byte .LCmd_SaveGame_Case1 @ case 1
+	.4byte .LCmd_SaveGame_Case2 @ case 2
+	.4byte .LCmd_SaveGame_Case3 @ case 3
+	.4byte .LCmd_SaveGame_Case4 @ case 4
+.LCmd_SaveGame_Case0:
 	ldrh r1, [r5, #0x28]
 	ldr r0, _08023F64
 	cmp r1, r0
@@ -6901,10 +6901,10 @@ _08023F3E:
 	b _08023FE6
 	.align 2, 0
 _08023F64: .4byte 0x00008C9F
-_08023F68:
+.LCmd_SaveGame_Case1:
 	bl Rfu_SetLinkStandbyCallback
 	b _08023FE0
-_08023F6E:
+.LCmd_SaveGame_Case2:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -6935,7 +6935,7 @@ _08023F6E:
 	.align 2, 0
 _08023FB0: .4byte 0x08277071
 _08023FB4: .4byte 0x081535C5
-_08023FB8:
+.LCmd_SaveGame_Case3:
 	ldr r0, _08023FC8
 	bl FuncIsActiveTask
 	lsls r0, r0, #0x18
@@ -6944,7 +6944,7 @@ _08023FB8:
 	b _08023FE6
 	.align 2, 0
 _08023FC8: .4byte 0x081535C5
-_08023FCC:
+.LCmd_SaveGame_Case4:
 	movs r0, #0x14
 	movs r1, #1
 	movs r2, #0

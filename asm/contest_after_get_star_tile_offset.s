@@ -219,24 +219,24 @@ GetStatusSymbolTileOffset: @ 0x080DAEAC
 	.align 2, 0
 _080DAEC4: .4byte 0x080DAEC8
 _080DAEC8: @ jump table
-	.4byte _080DAEDC @ case 0
-	.4byte _080DAEE0 @ case 1
-	.4byte _080DAEE4 @ case 2
-	.4byte _080DAEE8 @ case 3
-	.4byte _080DAEEC @ case 4
-_080DAEDC:
+	.4byte .LGetStatusSymbolTileOffset_Case0 @ case 0
+	.4byte .LGetStatusSymbolTileOffset_Case1 @ case 1
+	.4byte .LGetStatusSymbolTileOffset_Case2 @ case 2
+	.4byte .LGetStatusSymbolTileOffset_Case3 @ case 3
+	.4byte .LGetStatusSymbolTileOffset_Case4 @ case 4
+.LGetStatusSymbolTileOffset_Case0:
 	movs r0, #0x80
 	b _080DAEEE
-_080DAEE0:
+.LGetStatusSymbolTileOffset_Case1:
 	movs r0, #0x84
 	b _080DAEEE
-_080DAEE4:
+.LGetStatusSymbolTileOffset_Case2:
 	movs r0, #0x86
 	b _080DAEEE
-_080DAEE8:
+.LGetStatusSymbolTileOffset_Case3:
 	movs r0, #0x88
 	b _080DAEEE
-_080DAEEC:
+.LGetStatusSymbolTileOffset_Case4:
 	movs r0, #0x82
 _080DAEEE:
 	movs r1, #0x90
@@ -4484,16 +4484,16 @@ _080DCE98:
 _080DCEA4: .4byte 0x02039BD4
 _080DCEA8: .4byte 0x080DCEAC
 _080DCEAC: @ jump table
-	.4byte _080DCED0 @ case 0
-	.4byte _080DCED0 @ case 1
-	.4byte _080DCF00 @ case 2
-	.4byte _080DCF34 @ case 3
-	.4byte _080DCF68 @ case 4
-	.4byte _080DCF9C @ case 5
-	.4byte _080DCFD0 @ case 6
+	.4byte .LDoJudgeSpeechBubble_Case0_1 @ case 0
+	.4byte .LDoJudgeSpeechBubble_Case0_1 @ case 1
+	.4byte .LDoJudgeSpeechBubble_Case2 @ case 2
+	.4byte .LDoJudgeSpeechBubble_Case3 @ case 3
+	.4byte .LDoJudgeSpeechBubble_Case4 @ case 4
+	.4byte .LDoJudgeSpeechBubble_Case5 @ case 5
+	.4byte .LDoJudgeSpeechBubble_Case6 @ case 6
 	.4byte _080DD038 @ case 7
-	.4byte _080DD004 @ case 8
-_080DCED0:
+	.4byte .LDoJudgeSpeechBubble_Case8 @ case 8
+.LDoJudgeSpeechBubble_Case0_1:
 	ldr r0, _080DCEF4
 	lsls r4, r5, #4
 	adds r1, r4, r5
@@ -4514,7 +4514,7 @@ _080DCED0:
 _080DCEF4: .4byte 0x020205AC
 _080DCEF8: .4byte 0x000003FF
 _080DCEFC: .4byte 0xFFFFFC00
-_080DCF00:
+.LDoJudgeSpeechBubble_Case2:
 	ldr r0, _080DCF28
 	lsls r4, r5, #4
 	adds r1, r4, r5
@@ -4537,7 +4537,7 @@ _080DCF00:
 _080DCF28: .4byte 0x020205AC
 _080DCF2C: .4byte 0x000003FF
 _080DCF30: .4byte 0xFFFFFC00
-_080DCF34:
+.LDoJudgeSpeechBubble_Case3:
 	ldr r0, _080DCF5C
 	lsls r4, r5, #4
 	adds r1, r4, r5
@@ -4560,7 +4560,7 @@ _080DCF34:
 _080DCF5C: .4byte 0x020205AC
 _080DCF60: .4byte 0x000003FF
 _080DCF64: .4byte 0xFFFFFC00
-_080DCF68:
+.LDoJudgeSpeechBubble_Case4:
 	ldr r0, _080DCF90
 	lsls r4, r5, #4
 	adds r1, r4, r5
@@ -4583,7 +4583,7 @@ _080DCF68:
 _080DCF90: .4byte 0x020205AC
 _080DCF94: .4byte 0x000003FF
 _080DCF98: .4byte 0xFFFFFC00
-_080DCF9C:
+.LDoJudgeSpeechBubble_Case5:
 	ldr r0, _080DCFC4
 	lsls r4, r5, #4
 	adds r1, r4, r5
@@ -4606,7 +4606,7 @@ _080DCF9C:
 _080DCFC4: .4byte 0x020205AC
 _080DCFC8: .4byte 0x000003FF
 _080DCFCC: .4byte 0xFFFFFC00
-_080DCFD0:
+.LDoJudgeSpeechBubble_Case6:
 	ldr r0, _080DCFF8
 	lsls r4, r5, #4
 	adds r1, r4, r5
@@ -4629,7 +4629,7 @@ _080DCFD0:
 _080DCFF8: .4byte 0x020205AC
 _080DCFFC: .4byte 0x000003FF
 _080DD000: .4byte 0xFFFFFC00
-_080DD004:
+.LDoJudgeSpeechBubble_Case8:
 	ldr r0, _080DD02C
 	lsls r4, r5, #4
 	adds r1, r4, r5
@@ -7001,7 +7001,7 @@ _080DE230: .4byte 0x080DE234
 _080DE234: @ jump table
 	.4byte _080DE2C4 @ case 0
 	.4byte _080DE2C4 @ case 1
-	.4byte _080DE2B8 @ case 2
+	.4byte .LSelectContestMoveBankTarget_Case2_16 @ case 2
 	.4byte _080DE2C4 @ case 3
 	.4byte _080DE2C4 @ case 4
 	.4byte _080DE2C4 @ case 5
@@ -7015,7 +7015,7 @@ _080DE234: @ jump table
 	.4byte _080DE2C4 @ case 13
 	.4byte _080DE2C4 @ case 14
 	.4byte _080DE2C4 @ case 15
-	.4byte _080DE2B8 @ case 16
+	.4byte .LSelectContestMoveBankTarget_Case2_16 @ case 16
 	.4byte _080DE2C4 @ case 17
 	.4byte _080DE2C4 @ case 18
 	.4byte _080DE2C4 @ case 19
@@ -7032,7 +7032,7 @@ _080DE234: @ jump table
 	.4byte _080DE2C4 @ case 30
 	.4byte _080DE2C4 @ case 31
 	.4byte _080DE2C4 @ case 32
-_080DE2B8:
+.LSelectContestMoveBankTarget_Case2_16:
 	ldr r1, _080DE2C0
 	movs r0, #2
 	b _080DE2C8
@@ -7366,23 +7366,23 @@ _080DE51C: .4byte 0x02039BCC
 _080DE520: .4byte 0x080DE524
 _080DE524: @ jump table
 	.4byte _080DE554 @ case 0
-	.4byte _080DE538 @ case 1
-	.4byte _080DE53E @ case 2
-	.4byte _080DE544 @ case 3
-	.4byte _080DE54A @ case 4
-_080DE538:
+	.4byte .LSaveContestWinner_Case1 @ case 1
+	.4byte .LSaveContestWinner_Case2 @ case 2
+	.4byte .LSaveContestWinner_Case3 @ case 3
+	.4byte .LSaveContestWinner_Case4 @ case 4
+.LSaveContestWinner_Case1:
 	mov r0, r8
 	adds r0, #3
 	b _080DE54E
-_080DE53E:
+.LSaveContestWinner_Case2:
 	mov r0, r8
 	adds r0, #6
 	b _080DE54E
-_080DE544:
+.LSaveContestWinner_Case3:
 	mov r0, r8
 	adds r0, #9
 	b _080DE54E
-_080DE54A:
+.LSaveContestWinner_Case4:
 	mov r0, r8
 	adds r0, #0xc
 _080DE54E:
@@ -7610,21 +7610,21 @@ _080DE700:
 _080DE714: .4byte 0x02039BCC
 _080DE718: .4byte 0x080DE71C
 _080DE71C: @ jump table
-	.4byte _080DE730 @ case 0
-	.4byte _080DE734 @ case 1
-	.4byte _080DE738 @ case 2
-	.4byte _080DE73C @ case 3
+	.4byte .LGetContestWinnerSaveIdx_Case0 @ case 0
+	.4byte .LGetContestWinnerSaveIdx_Case1 @ case 1
+	.4byte .LGetContestWinnerSaveIdx_Case2 @ case 2
+	.4byte .LGetContestWinnerSaveIdx_Case3 @ case 3
 	.4byte _080DE740 @ case 4
-_080DE730:
+.LGetContestWinnerSaveIdx_Case0:
 	movs r0, #8
 	b _080DE742
-_080DE734:
+.LGetContestWinnerSaveIdx_Case1:
 	movs r0, #9
 	b _080DE742
-_080DE738:
+.LGetContestWinnerSaveIdx_Case2:
 	movs r0, #0xa
 	b _080DE742
-_080DE73C:
+.LGetContestWinnerSaveIdx_Case3:
 	movs r0, #0xb
 	b _080DE742
 _080DE740:

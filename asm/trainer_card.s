@@ -128,24 +128,24 @@ _080C1DA2:
 _080C1DAC: .4byte 0x02039988
 _080C1DB0: .4byte 0x080C1DB4
 _080C1DB4: @ jump table
-	.4byte _080C1DF8 @ case 0
-	.4byte _080C1E0E @ case 1
-	.4byte _080C1E1C @ case 2
-	.4byte _080C1E24 @ case 3
-	.4byte _080C1E38 @ case 4
-	.4byte _080C1E4C @ case 5
-	.4byte _080C1E60 @ case 6
-	.4byte _080C1E66 @ case 7
-	.4byte _080C1EC8 @ case 8
-	.4byte _080C1EF4 @ case 9
-	.4byte _080C1F10 @ case 10
-	.4byte _080C1FC8 @ case 11
-	.4byte _080C1F9C @ case 12
-	.4byte _080C20D6 @ case 13
-	.4byte _080C20C4 @ case 14
-	.4byte _080C2058 @ case 15
-	.4byte _080C2094 @ case 16
-_080C1DF8:
+	.4byte .LTask_TrainerCard_Case0 @ case 0
+	.4byte .LTask_TrainerCard_Case1 @ case 1
+	.4byte .LTask_TrainerCard_Case2 @ case 2
+	.4byte .LTask_TrainerCard_Case3 @ case 3
+	.4byte .LTask_TrainerCard_Case4 @ case 4
+	.4byte .LTask_TrainerCard_Case5 @ case 5
+	.4byte .LTask_TrainerCard_Case6 @ case 6
+	.4byte .LTask_TrainerCard_Case7 @ case 7
+	.4byte .LTask_TrainerCard_Case8 @ case 8
+	.4byte .LTask_TrainerCard_Case9 @ case 9
+	.4byte .LTask_TrainerCard_Case10 @ case 10
+	.4byte .LTask_TrainerCard_Case11 @ case 11
+	.4byte .LTask_TrainerCard_Case12 @ case 12
+	.4byte .LTask_TrainerCard_Case13 @ case 13
+	.4byte .LTask_TrainerCard_Case14 @ case 14
+	.4byte .LTask_TrainerCard_Case15 @ case 15
+	.4byte .LTask_TrainerCard_Case16 @ case 16
+.LTask_TrainerCard_Case0:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -156,7 +156,7 @@ _080C1E04:
 	movs r1, #0
 	bl FillWindowPixelBuffer
 	b _080C1F00
-_080C1E0E:
+.LTask_TrainerCard_Case1:
 	bl PrintAllOnCardPage1
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -164,11 +164,11 @@ _080C1E0E:
 	b _080C20F6
 _080C1E1A:
 	b _080C1F00
-_080C1E1C:
+.LTask_TrainerCard_Case2:
 	movs r0, #1
 	bl PrintHofDebutStringOnCard
 	b _080C1F00
-_080C1E24:
+.LTask_TrainerCard_Case3:
 	movs r0, #2
 	movs r1, #0
 	bl FillWindowPixelBuffer
@@ -176,7 +176,7 @@ _080C1E24:
 	movs r0, #2
 	bl PrintHofDebutStringOnCard
 	b _080C1F00
-_080C1E38:
+.LTask_TrainerCard_Case4:
 	ldr r0, [r4]
 	ldr r1, _080C1E48
 	adds r0, r0, r1
@@ -185,7 +185,7 @@ _080C1E38:
 	b _080C1F04
 	.align 2, 0
 _080C1E48: .4byte 0x00000EE4
-_080C1E4C:
+.LTask_TrainerCard_Case5:
 	ldr r0, [r4]
 	ldr r2, _080C1E5C
 	adds r0, r0, r2
@@ -194,10 +194,10 @@ _080C1E4C:
 	b _080C1F04
 	.align 2, 0
 _080C1E5C: .4byte 0x00000584
-_080C1E60:
+.LTask_TrainerCard_Case6:
 	bl TrainerCard_PrintStarsAndBadgesOnCard
 	b _080C1F00
-_080C1E66:
+.LTask_TrainerCard_Case7:
 	ldr r0, _080C1EB8
 	ldrb r0, [r0]
 	cmp r0, #1
@@ -240,7 +240,7 @@ _080C1EB8: .4byte 0x0300319C
 _080C1EBC: .4byte 0x030031C4
 _080C1EC0: .4byte 0x02039988
 _080C1EC4: .4byte 0x080C1CBD
-_080C1EC8:
+.LTask_TrainerCard_Case8:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -262,7 +262,7 @@ _080C1EE0:
 	b _080C20F6
 	.align 2, 0
 _080C1EF0: .4byte 0x02039988
-_080C1EF4:
+.LTask_TrainerCard_Case9:
 	bl IsSEPlaying
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -278,7 +278,7 @@ _080C1F04:
 	b _080C20F6
 	.align 2, 0
 _080C1F0C: .4byte 0x02039988
-_080C1F10:
+.LTask_TrainerCard_Case10:
 	ldr r0, _080C1F58
 	ldrb r5, [r0]
 	cmp r5, #0
@@ -343,7 +343,7 @@ _080C1F8C:
 	.align 2, 0
 _080C1F94: .4byte 0x030031C4
 _080C1F98: .4byte 0x02039988
-_080C1F9C:
+.LTask_TrainerCard_Case12:
 	bl IsCardFlipTaskActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -364,7 +364,7 @@ _080C1FB2:
 	b _080C20F6
 	.align 2, 0
 _080C1FC4: .4byte 0x02039988
-_080C1FC8:
+.LTask_TrainerCard_Case11:
 	ldr r0, _080C1FFC
 	ldrh r1, [r0, #0x2e]
 	movs r0, #2
@@ -436,7 +436,7 @@ _080C204C:
 	b _080C20A0
 	.align 2, 0
 _080C2054: .4byte 0x02039988
-_080C2058:
+.LTask_TrainerCard_Case15:
 	bl SetCloseLinkCallback
 	movs r0, #0
 	movs r1, #1
@@ -462,7 +462,7 @@ _080C2058:
 	.align 2, 0
 _080C208C: .4byte 0x085CC3A7
 _080C2090: .4byte 0x02039988
-_080C2094:
+.LTask_TrainerCard_Case16:
 	ldr r0, _080C20C0
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -486,7 +486,7 @@ _080C20A0:
 	b _080C20F6
 	.align 2, 0
 _080C20C0: .4byte 0x030031C4
-_080C20C4:
+.LTask_TrainerCard_Case14:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -494,7 +494,7 @@ _080C20C4:
 	adds r0, r5, #0
 	bl CloseTrainerCard
 	b _080C20F6
-_080C20D6:
+.LTask_TrainerCard_Case13:
 	bl IsCardFlipTaskActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -536,13 +536,13 @@ _080C2112:
 _080C211C: .4byte 0x02039988
 _080C2120: .4byte 0x080C2124
 _080C2124: @ jump table
-	.4byte _080C213C @ case 0
-	.4byte _080C2170 @ case 1
-	.4byte _080C21A4 @ case 2
-	.4byte _080C2204 @ case 3
-	.4byte _080C2238 @ case 4
-	.4byte _080C226C @ case 5
-_080C213C:
+	.4byte .LLoadCardGfx_Case0 @ case 0
+	.4byte .LLoadCardGfx_Case1 @ case 1
+	.4byte .LLoadCardGfx_Case2 @ case 2
+	.4byte .LLoadCardGfx_Case3 @ case 3
+	.4byte .LLoadCardGfx_Case4 @ case 4
+	.4byte .LLoadCardGfx_Case5 @ case 5
+.LLoadCardGfx_Case0:
 	ldr r0, _080C2150
 	ldr r1, [r0]
 	ldr r2, _080C2154
@@ -565,7 +565,7 @@ _080C2160:
 	.align 2, 0
 _080C2168: .4byte gKantoTrainerCardBg_Tilemap
 _080C216C: .4byte 0x00000EE4
-_080C2170:
+.LLoadCardGfx_Case1:
 	ldr r0, _080C2184
 	ldr r1, [r0]
 	ldr r2, _080C2188
@@ -588,7 +588,7 @@ _080C2194:
 	.align 2, 0
 _080C219C: .4byte gKantoTrainerCardBack_Tilemap
 _080C21A0: .4byte 0x00000A34
-_080C21A4:
+.LLoadCardGfx_Case2:
 	ldr r0, _080C21C0
 	ldr r1, [r0]
 	ldrb r0, [r1, #5]
@@ -632,7 +632,7 @@ _080C21F4:
 	.align 2, 0
 _080C21FC: .4byte gKantoTrainerCardFrontLink_Tilemap
 _080C2200: .4byte 0x00000584
-_080C2204:
+.LLoadCardGfx_Case3:
 	ldr r0, _080C2218
 	ldr r1, [r0]
 	ldr r2, _080C221C
@@ -655,7 +655,7 @@ _080C2228:
 	.align 2, 0
 _080C2230: .4byte sKantoTrainerCardBadges_Gfx
 _080C2234: .4byte 0x00001394
-_080C2238:
+.LLoadCardGfx_Case4:
 	ldr r0, _080C224C
 	ldr r1, [r0]
 	ldr r2, _080C2250
@@ -678,7 +678,7 @@ _080C225C:
 	.align 2, 0
 _080C2264: .4byte gKantoTrainerCard_Gfx
 _080C2268: .4byte 0x00001994
-_080C226C:
+.LLoadCardGfx_Case5:
 	ldr r0, _080C2288
 	ldr r1, [r0]
 	ldr r2, _080C228C
@@ -739,18 +739,18 @@ _080C22CA:
 _080C22D4: .4byte 0x03002360
 _080C22D8: .4byte 0x080C22DC
 _080C22DC: @ jump table
-	.4byte _080C2308 @ case 0
-	.4byte _080C2320 @ case 1
-	.4byte _080C2348 @ case 2
-	.4byte _080C2380 @ case 3
-	.4byte _080C239A @ case 4
-	.4byte _080C23A4 @ case 5
-	.4byte _080C23B8 @ case 6
-	.4byte _080C23BE @ case 7
-	.4byte _080C23D0 @ case 8
-	.4byte _080C23D6 @ case 9
-	.4byte _080C23E8 @ case 10
-_080C2308:
+	.4byte .LCB2_InitTrainerCard_Case0 @ case 0
+	.4byte .LCB2_InitTrainerCard_Case1 @ case 1
+	.4byte .LCB2_InitTrainerCard_Case2 @ case 2
+	.4byte .LCB2_InitTrainerCard_Case3 @ case 3
+	.4byte .LCB2_InitTrainerCard_Case4 @ case 4
+	.4byte .LCB2_InitTrainerCard_Case5 @ case 5
+	.4byte .LCB2_InitTrainerCard_Case6 @ case 6
+	.4byte .LCB2_InitTrainerCard_Case7 @ case 7
+	.4byte .LCB2_InitTrainerCard_Case8 @ case 8
+	.4byte .LCB2_InitTrainerCard_Case9 @ case 9
+	.4byte .LCB2_InitTrainerCard_Case10 @ case 10
+.LCB2_InitTrainerCard_Case0:
 	bl ResetGpuRegs
 	bl SetUpTrainerCardTask
 	ldr r1, _080C231C
@@ -760,7 +760,7 @@ _080C2308:
 	b _080C23FC
 	.align 2, 0
 _080C231C: .4byte 0x03002360
-_080C2320:
+.LCB2_InitTrainerCard_Case1:
 	movs r1, #0xe0
 	lsls r1, r1, #0x13
 	movs r0, #0
@@ -779,7 +779,7 @@ _080C2320:
 	.align 2, 0
 _080C2340: .4byte 0x040000D4
 _080C2344: .4byte 0x85000100
-_080C2348:
+.LCB2_InitTrainerCard_Case2:
 	ldr r0, _080C2374
 	ldr r0, [r0]
 	movs r1, #0xa3
@@ -807,7 +807,7 @@ _080C236C:
 _080C2374: .4byte 0x02039988
 _080C2378: .4byte 0x040000D4
 _080C237C: .4byte 0x81000200
-_080C2380:
+.LCB2_InitTrainerCard_Case3:
 	bl ResetSpriteData
 	bl FreeAllSpritePalettes
 	bl ResetPaletteFade
@@ -818,12 +818,12 @@ _080C2380:
 	ldrb r0, [r1]
 	adds r0, #1
 	strb r0, [r1]
-_080C239A:
+.LCB2_InitTrainerCard_Case4:
 	bl InitBgsAndWindows
 	b _080C23F4
 	.align 2, 0
 _080C23A0: .4byte 0x03002360
-_080C23A4:
+.LCB2_InitTrainerCard_Case5:
 	bl LoadMonIconGfx
 	ldr r1, _080C23B4
 	movs r0, #0x87
@@ -832,10 +832,10 @@ _080C23A4:
 	b _080C23FC
 	.align 2, 0
 _080C23B4: .4byte 0x03002360
-_080C23B8:
+.LCB2_InitTrainerCard_Case6:
 	bl LoadCardGfx
 	b _080C23EC
-_080C23BE:
+.LCB2_InitTrainerCard_Case7:
 	bl LoadStickerGfx
 	ldr r1, _080C23CC
 	movs r0, #0x87
@@ -844,10 +844,10 @@ _080C23BE:
 	b _080C23FC
 	.align 2, 0
 _080C23CC: .4byte 0x03002360
-_080C23D0:
+.LCB2_InitTrainerCard_Case8:
 	bl HandleGpuRegs
 	b _080C23F4
-_080C23D6:
+.LCB2_InitTrainerCard_Case9:
 	bl PrintAllVariableNumsOnCardPage2
 	ldr r1, _080C23E4
 	movs r0, #0x87
@@ -856,7 +856,7 @@ _080C23D6:
 	b _080C23FC
 	.align 2, 0
 _080C23E4: .4byte 0x03002360
-_080C23E8:
+.LCB2_InitTrainerCard_Case10:
 	bl SetCardBgsAndPals
 _080C23EC:
 	lsls r0, r0, #0x18
@@ -1710,28 +1710,28 @@ PrintAllOnCardPage1: @ 0x080C2A68
 _080C2A80: .4byte 0x02039988
 _080C2A84: .4byte 0x080C2A88
 _080C2A88: @ jump table
-	.4byte _080C2AA0 @ case 0
-	.4byte _080C2AA6 @ case 1
-	.4byte _080C2AAC @ case 2
-	.4byte _080C2AB2 @ case 3
-	.4byte _080C2AB8 @ case 4
-	.4byte _080C2ABE @ case 5
-_080C2AA0:
+	.4byte .LPrintAllOnCardPage1_Case0 @ case 0
+	.4byte .LPrintAllOnCardPage1_Case1 @ case 1
+	.4byte .LPrintAllOnCardPage1_Case2 @ case 2
+	.4byte .LPrintAllOnCardPage1_Case3 @ case 3
+	.4byte .LPrintAllOnCardPage1_Case4 @ case 4
+	.4byte .LPrintAllOnCardPage1_Case5 @ case 5
+.LPrintAllOnCardPage1_Case0:
 	bl sub_080C2BA4
 	b _080C2ACC
-_080C2AA6:
+.LPrintAllOnCardPage1_Case1:
 	bl PrintNameOnCard
 	b _080C2ACC
-_080C2AAC:
+.LPrintAllOnCardPage1_Case2:
 	bl PrintProfilePhraseOnCard
 	b _080C2ACC
-_080C2AB2:
+.LPrintAllOnCardPage1_Case3:
 	bl PrintPokedexOnCard
 	b _080C2ACC
-_080C2AB8:
+.LPrintAllOnCardPage1_Case4:
 	bl PrintMoneyOnCard
 	b _080C2ACC
-_080C2ABE:
+.LPrintAllOnCardPage1_Case5:
 	bl PrintString
 	b _080C2ACC
 _080C2AC4:
@@ -1770,39 +1770,39 @@ PrintStringsOnCardPage2: @ 0x080C2AE0
 _080C2AF8: .4byte 0x02039988
 _080C2AFC: .4byte 0x080C2B00
 _080C2B00: @ jump table
-	.4byte _080C2B20 @ case 0
-	.4byte _080C2B26 @ case 1
-	.4byte _080C2B2C @ case 2
-	.4byte _080C2B32 @ case 3
-	.4byte _080C2B38 @ case 4
-	.4byte _080C2B42 @ case 5
-	.4byte _080C2B4C @ case 6
-	.4byte _080C2B56 @ case 7
-_080C2B20:
+	.4byte .LPrintStringsOnCardPage2_Case0 @ case 0
+	.4byte .LPrintStringsOnCardPage2_Case1 @ case 1
+	.4byte .LPrintStringsOnCardPage2_Case2 @ case 2
+	.4byte .LPrintStringsOnCardPage2_Case3 @ case 3
+	.4byte .LPrintStringsOnCardPage2_Case4 @ case 4
+	.4byte .LPrintStringsOnCardPage2_Case5 @ case 5
+	.4byte .LPrintStringsOnCardPage2_Case6 @ case 6
+	.4byte .LPrintStringsOnCardPage2_Case7 @ case 7
+.LPrintStringsOnCardPage2_Case0:
 	bl sub_080C323C
 	b _080C2B64
-_080C2B26:
+.LPrintStringsOnCardPage2_Case1:
 	bl PrintWinsLossesStringOnCard
 	b _080C2B64
-_080C2B2C:
+.LPrintStringsOnCardPage2_Case2:
 	bl PrintIdOnCard
 	b _080C2B64
-_080C2B32:
+.LPrintStringsOnCardPage2_Case3:
 	bl PrintBattleFacilityStringOnCard
 	b _080C2B64
-_080C2B38:
+.LPrintStringsOnCardPage2_Case4:
 	bl PrintBerryCrushStringOnCard
 	bl PrintContestStringOnCard
 	b _080C2B64
-_080C2B42:
+.LPrintStringsOnCardPage2_Case5:
 	bl PrintUnionStringOnCard
 	bl PrintPokeblockStringOnCard
 	b _080C2B64
-_080C2B4C:
+.LPrintStringsOnCardPage2_Case6:
 	bl TrainerCard_PrintPokemonIconsOnCard
 	bl sub_080C395C
 	b _080C2B64
-_080C2B56:
+.LPrintStringsOnCardPage2_Case7:
 	bl PrintNameOnCard2
 	b _080C2B64
 _080C2B5C:
@@ -3930,12 +3930,12 @@ _080C3CF4:
 _080C3D00: .4byte 0x02039988
 _080C3D04: .4byte 0x080C3D08
 _080C3D08: @ jump table
-	.4byte _080C3D1C @ case 0
-	.4byte _080C3D34 @ case 1
-	.4byte _080C3D54 @ case 2
-	.4byte _080C3E0C @ case 3
-	.4byte _080C3E34 @ case 4
-_080C3D1C:
+	.4byte .LSetCardBgsAndPals_Case0 @ case 0
+	.4byte .LSetCardBgsAndPals_Case1 @ case 1
+	.4byte .LSetCardBgsAndPals_Case2 @ case 2
+	.4byte .LSetCardBgsAndPals_Case3 @ case 3
+	.4byte .LSetCardBgsAndPals_Case4 @ case 4
+.LSetCardBgsAndPals_Case0:
 	ldr r0, _080C3D2C
 	ldr r1, [r0]
 	ldr r0, _080C3D30
@@ -3947,7 +3947,7 @@ _080C3D1C:
 	.align 2, 0
 _080C3D2C: .4byte 0x02039988
 _080C3D30: .4byte 0x00001394
-_080C3D34:
+.LSetCardBgsAndPals_Case1:
 	ldr r0, _080C3D4C
 	ldr r1, [r0]
 	ldr r3, _080C3D50
@@ -3962,7 +3962,7 @@ _080C3D42:
 	.align 2, 0
 _080C3D4C: .4byte 0x02039988
 _080C3D50: .4byte 0x00001994
-_080C3D54:
+.LSetCardBgsAndPals_Case2:
 	ldr r4, _080C3D9C
 	ldr r2, [r4]
 	ldr r1, _080C3DA0
@@ -4041,7 +4041,7 @@ _080C3DFC: .4byte 0x00000521
 _080C3E00: .4byte gTrainerCardData_0854616C
 _080C3E04: .4byte gTrainerCardData_0854612C
 _080C3E08: .4byte gTrainerCardData_0854618C
-_080C3E0C:
+.LSetCardBgsAndPals_Case3:
 	ldr r4, _080C3E28
 	ldr r1, [r4]
 	ldr r3, _080C3E2C
@@ -4058,7 +4058,7 @@ _080C3E0C:
 _080C3E28: .4byte 0x02039988
 _080C3E2C: .4byte 0x00003C94
 _080C3E30: .4byte 0x00005C94
-_080C3E34:
+.LSetCardBgsAndPals_Case4:
 	movs r4, #0x20
 	str r4, [sp]
 	str r4, [sp, #4]
@@ -4879,12 +4879,12 @@ _080C4454:
 _080C4468: .4byte 0x02039988
 _080C446C: .4byte 0x080C4470
 _080C4470: @ jump table
-	.4byte _080C4484 @ case 0
-	.4byte _080C44A0 @ case 1
-	.4byte _080C44C0 @ case 2
-	.4byte _080C44E4 @ case 3
-	.4byte _080C4502 @ case 4
-_080C4484:
+	.4byte .LTask_DrawFlippedCardSide_Case0 @ case 0
+	.4byte .LTask_DrawFlippedCardSide_Case1 @ case 1
+	.4byte .LTask_DrawFlippedCardSide_Case2 @ case 2
+	.4byte .LTask_DrawFlippedCardSide_Case3 @ case 3
+	.4byte .LTask_DrawFlippedCardSide_Case4 @ case 4
+.LTask_DrawFlippedCardSide_Case0:
 	movs r0, #1
 	movs r1, #0
 	bl FillWindowPixelBuffer
@@ -4897,7 +4897,7 @@ _080C4484:
 	movs r3, #0
 	bl FillBgTilemapBufferRect_Palette0
 	b _080C452A
-_080C44A0:
+.LTask_DrawFlippedCardSide_Case1:
 	ldr r0, [r2]
 	ldrb r0, [r0, #8]
 	cmp r0, #0
@@ -4913,7 +4913,7 @@ _080C44B4:
 	cmp r0, #0
 	bne _080C452A
 	b _080C453C
-_080C44C0:
+.LTask_DrawFlippedCardSide_Case2:
 	ldr r0, _080C44D4
 	ldr r1, [r0]
 	ldrb r0, [r1, #8]
@@ -4930,7 +4930,7 @@ _080C44DC:
 	movs r0, #1
 	bl PrintHofDebutStringOnCard
 	b _080C452A
-_080C44E4:
+.LTask_DrawFlippedCardSide_Case3:
 	ldr r0, _080C44F4
 	ldr r0, [r0]
 	ldrb r0, [r0, #8]
@@ -4945,7 +4945,7 @@ _080C44F8:
 	movs r1, #0
 	bl FillWindowPixelBuffer
 	b _080C452A
-_080C4502:
+.LTask_DrawFlippedCardSide_Case4:
 	ldr r0, _080C4514
 	ldr r0, [r0]
 	ldrb r0, [r0, #8]

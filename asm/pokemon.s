@@ -1721,12 +1721,12 @@ ShouldIgnoreDeoxysForm: @ 0x08068438
 _08068450: .4byte 0x08068454
 _08068454: @ jump table
 	.4byte _0806850E @ case 0
-	.4byte _0806846C @ case 1
+	.4byte .LShouldIgnoreDeoxysForm_Case1 @ case 1
 	.4byte _08068540 @ case 2
-	.4byte _08068498 @ case 3
+	.4byte .LShouldIgnoreDeoxysForm_Case3 @ case 3
 	.4byte _08068540 @ case 4
-	.4byte _080684D0 @ case 5
-_0806846C:
+	.4byte .LShouldIgnoreDeoxysForm_Case5 @ case 5
+.LShouldIgnoreDeoxysForm_Case1:
 	ldr r0, _0806848C
 	ldr r0, [r0]
 	movs r1, #0x40
@@ -1746,7 +1746,7 @@ _0806846C:
 _0806848C: .4byte 0x02022C90
 _08068490: .4byte 0x03002360
 _08068494: .4byte 0x00000439
-_08068498:
+.LShouldIgnoreDeoxysForm_Case3:
 	ldr r0, _080684C4
 	ldr r0, [r0]
 	movs r1, #0x40
@@ -1772,7 +1772,7 @@ _08068498:
 _080684C4: .4byte 0x02022C90
 _080684C8: .4byte 0x03002360
 _080684CC: .4byte 0x00000439
-_080684D0:
+.LShouldIgnoreDeoxysForm_Case5:
 	ldr r0, _08068514
 	ldr r2, [r0]
 	movs r3, #2
@@ -5023,31 +5023,31 @@ _08069DC8:
 	.align 2, 0
 _08069DD4: .4byte 0x08069DD8
 _08069DD8: @ jump table
-	.4byte _08069E38 @ case 0
-	.4byte _08069E5C @ case 1
-	.4byte _08069E78 @ case 2
-	.4byte _08069E8E @ case 3
-	.4byte _08069EA4 @ case 4
-	.4byte _08069EC0 @ case 5
-	.4byte _08069ED6 @ case 6
-	.4byte _08069EEC @ case 7
-	.4byte _08069EFC @ case 8
-	.4byte _08069F1A @ case 9
-	.4byte _08069F32 @ case 10
-	.4byte _08069F42 @ case 11
-	.4byte _08069F56 @ case 12
-	.4byte _08069F68 @ case 13
-	.4byte _08069F7A @ case 14
-	.4byte _08069F8C @ case 15
-	.4byte _08069F9E @ case 16
-	.4byte _08069FB0 @ case 17
-	.4byte _08069FC2 @ case 18
-	.4byte _08069FD8 @ case 19
-	.4byte _08069FEC @ case 20
-	.4byte _08069FFA @ case 21
-	.4byte _0806A00C @ case 22
-	.4byte _0806A020 @ case 23
-_08069E38:
+	.4byte .LGetSubstruct_Case0 @ case 0
+	.4byte .LGetSubstruct_Case1 @ case 1
+	.4byte .LGetSubstruct_Case2 @ case 2
+	.4byte .LGetSubstruct_Case3 @ case 3
+	.4byte .LGetSubstruct_Case4 @ case 4
+	.4byte .LGetSubstruct_Case5 @ case 5
+	.4byte .LGetSubstruct_Case6 @ case 6
+	.4byte .LGetSubstruct_Case7 @ case 7
+	.4byte .LGetSubstruct_Case8 @ case 8
+	.4byte .LGetSubstruct_Case9 @ case 9
+	.4byte .LGetSubstruct_Case10 @ case 10
+	.4byte .LGetSubstruct_Case11 @ case 11
+	.4byte .LGetSubstruct_Case12 @ case 12
+	.4byte .LGetSubstruct_Case13 @ case 13
+	.4byte .LGetSubstruct_Case14 @ case 14
+	.4byte .LGetSubstruct_Case15 @ case 15
+	.4byte .LGetSubstruct_Case16 @ case 16
+	.4byte .LGetSubstruct_Case17 @ case 17
+	.4byte .LGetSubstruct_Case18 @ case 18
+	.4byte .LGetSubstruct_Case19 @ case 19
+	.4byte .LGetSubstruct_Case20 @ case 20
+	.4byte .LGetSubstruct_Case21 @ case 21
+	.4byte .LGetSubstruct_Case22 @ case 22
+	.4byte .LGetSubstruct_Case23 @ case 23
+.LGetSubstruct_Case0:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5072,7 +5072,7 @@ _08069E54:
 	b _0806A050
 _08069E5A:
 	b _0806A03C
-_08069E5C:
+.LGetSubstruct_Case1:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5091,7 +5091,7 @@ _08069E70:
 	b _0806A050
 _08069E76:
 	b _0806A042
-_08069E78:
+.LGetSubstruct_Case2:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5105,7 +5105,7 @@ _08069E82:
 	b _0806A048
 _08069E8C:
 	b _08069E54
-_08069E8E:
+.LGetSubstruct_Case3:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5119,7 +5119,7 @@ _08069E98:
 	b _0806A048
 _08069EA2:
 	b _08069E70
-_08069EA4:
+.LGetSubstruct_Case4:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5138,7 +5138,7 @@ _08069EB8:
 	b _0806A050
 _08069EBE:
 	b _0806A048
-_08069EC0:
+.LGetSubstruct_Case5:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5152,7 +5152,7 @@ _08069ECA:
 	b _0806A042
 _08069ED4:
 	b _08069EB8
-_08069ED6:
+.LGetSubstruct_Case6:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5167,7 +5167,7 @@ _08069EE4:
 	b _0806A048
 _08069EEA:
 	b _0806A050
-_08069EEC:
+.LGetSubstruct_Case7:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5177,7 +5177,7 @@ _08069EF6:
 	cmp r4, #1
 	ble _08069EE4
 	b _08069E6A
-_08069EFC:
+.LGetSubstruct_Case8:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5198,7 +5198,7 @@ _08069F12:
 	b _0806A048
 _08069F18:
 	b _08069E54
-_08069F1A:
+.LGetSubstruct_Case9:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5214,7 +5214,7 @@ _08069F2A:
 	b _0806A048
 _08069F30:
 	b _08069E70
-_08069F32:
+.LGetSubstruct_Case10:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5224,7 +5224,7 @@ _08069F3C:
 	cmp r4, #1
 	ble _08069F0A
 	b _08069EB2
-_08069F42:
+.LGetSubstruct_Case11:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5236,7 +5236,7 @@ _08069F4C:
 	cmp r4, #2
 	beq _0806A042
 	b _08069EB8
-_08069F56:
+.LGetSubstruct_Case12:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5246,7 +5246,7 @@ _08069F56:
 	cmp r4, #2
 	beq _0806A04E
 	b _08069E54
-_08069F68:
+.LGetSubstruct_Case13:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5256,7 +5256,7 @@ _08069F68:
 	cmp r4, #2
 	beq _0806A04E
 	b _08069E70
-_08069F7A:
+.LGetSubstruct_Case14:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5266,7 +5266,7 @@ _08069F7A:
 	cmp r4, #2
 	beq _0806A04E
 	b _08069E54
-_08069F8C:
+.LGetSubstruct_Case15:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5276,7 +5276,7 @@ _08069F8C:
 	cmp r4, #2
 	beq _0806A04E
 	b _08069E70
-_08069F9E:
+.LGetSubstruct_Case16:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5286,7 +5286,7 @@ _08069F9E:
 	cmp r4, #2
 	beq _0806A04E
 	b _08069EB8
-_08069FB0:
+.LGetSubstruct_Case17:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5296,7 +5296,7 @@ _08069FB0:
 	cmp r4, #2
 	beq _0806A04E
 	b _08069EB8
-_08069FC2:
+.LGetSubstruct_Case18:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5310,7 +5310,7 @@ _08069FD2:
 	cmp r4, #3
 	bne _0806A050
 	b _0806A04E
-_08069FD8:
+.LGetSubstruct_Case19:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5322,7 +5322,7 @@ _08069FE6:
 	cmp r4, #2
 	beq _0806A042
 	b _08069FD2
-_08069FEC:
+.LGetSubstruct_Case20:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5330,7 +5330,7 @@ _08069FEC:
 	cmp r4, #1
 	ble _08069F0A
 	b _08069FCE
-_08069FFA:
+.LGetSubstruct_Case21:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5340,7 +5340,7 @@ _08069FFA:
 	cmp r4, #2
 	beq _0806A042
 	b _08069FD2
-_0806A00C:
+.LGetSubstruct_Case22:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5352,7 +5352,7 @@ _0806A01A:
 	cmp r4, #2
 	beq _0806A048
 	b _08069FD2
-_0806A020:
+.LGetSubstruct_Case23:
 	adds r0, r5, #0
 	adds r0, #0x20
 	cmp r4, #1
@@ -5409,16 +5409,16 @@ _0806A068:
 	.align 2, 0
 _0806A074: .4byte 0x0806A078
 _0806A078: @ jump table
-	.4byte _0806A100 @ case 0
-	.4byte _0806A104 @ case 1
-	.4byte _0806A10C @ case 2
-	.4byte _0806A114 @ case 3
-	.4byte _0806A11C @ case 4
-	.4byte _0806A12E @ case 5
-	.4byte _0806A140 @ case 6
-	.4byte _0806A152 @ case 7
-	.4byte _0806A164 @ case 8
-	.4byte _0806A19E @ case 9
+	.4byte .LGetMonData_Case0 @ case 0
+	.4byte .LGetMonData_Case1 @ case 1
+	.4byte .LGetMonData_Case2 @ case 2
+	.4byte .LGetMonData_Case3 @ case 3
+	.4byte .LGetMonData_Case4 @ case 4
+	.4byte .LGetMonData_Case5 @ case 5
+	.4byte .LGetMonData_Case6 @ case 6
+	.4byte .LGetMonData_Case7 @ case 7
+	.4byte .LGetMonData_Case8 @ case 8
+	.4byte .LGetMonData_Case9 @ case 9
 	.4byte _0806A1A6 @ case 10
 	.4byte _0806A1A6 @ case 11
 	.4byte _0806A1A6 @ case 12
@@ -5443,25 +5443,25 @@ _0806A078: @ jump table
 	.4byte _0806A186 @ case 31
 	.4byte _0806A18E @ case 32
 	.4byte _0806A196 @ case 33
-_0806A100:
+.LGetMonData_Case0:
 	ldr r0, [r4, #0x50]
 	b _0806A1AE
-_0806A104:
+.LGetMonData_Case1:
 	adds r0, r4, #0
 	adds r0, #0x54
 	ldrb r0, [r0]
 	b _0806A1AE
-_0806A10C:
+.LGetMonData_Case2:
 	adds r0, r4, #0
 	adds r0, #0x56
 	ldrh r0, [r0]
 	b _0806A1AE
-_0806A114:
+.LGetMonData_Case3:
 	adds r0, r4, #0
 	adds r0, #0x58
 	ldrh r0, [r0]
 	b _0806A1AE
-_0806A11C:
+.LGetMonData_Case4:
 	adds r0, r4, #0
 	movs r1, #1
 	bl GetDeoxysStat
@@ -5470,7 +5470,7 @@ _0806A11C:
 	cmp r0, #0
 	bne _0806A1AE
 	b _0806A176
-_0806A12E:
+.LGetMonData_Case5:
 	adds r0, r4, #0
 	movs r1, #2
 	bl GetDeoxysStat
@@ -5479,7 +5479,7 @@ _0806A12E:
 	cmp r0, #0
 	bne _0806A1AE
 	b _0806A17E
-_0806A140:
+.LGetMonData_Case6:
 	adds r0, r4, #0
 	movs r1, #3
 	bl GetDeoxysStat
@@ -5488,7 +5488,7 @@ _0806A140:
 	cmp r0, #0
 	bne _0806A1AE
 	b _0806A186
-_0806A152:
+.LGetMonData_Case7:
 	adds r0, r4, #0
 	movs r1, #4
 	bl GetDeoxysStat
@@ -5497,7 +5497,7 @@ _0806A152:
 	cmp r0, #0
 	bne _0806A1AE
 	b _0806A18E
-_0806A164:
+.LGetMonData_Case8:
 	adds r0, r4, #0
 	movs r1, #5
 	bl GetDeoxysStat
@@ -5531,7 +5531,7 @@ _0806A196:
 	adds r0, #0x62
 	ldrh r0, [r0]
 	b _0806A1AE
-_0806A19E:
+.LGetMonData_Case9:
 	adds r0, r4, #0
 	adds r0, #0x55
 	ldrb r0, [r0]
@@ -5619,61 +5619,61 @@ _0806A23A:
 	.align 2, 0
 _0806A244: .4byte 0x0806A248
 _0806A248: @ jump table
-	.4byte _0806A398 @ case 0
-	.4byte _0806A39E @ case 1
-	.4byte _0806A3A4 @ case 2
-	.4byte _0806A3DE @ case 3
-	.4byte _0806A3E4 @ case 4
-	.4byte _0806A3EA @ case 5
-	.4byte _0806A3F0 @ case 6
-	.4byte _0806A3F6 @ case 7
-	.4byte _0806A412 @ case 8
-	.4byte _0806A418 @ case 9
-	.4byte _0806A41E @ case 10
-	.4byte _0806A424 @ case 11
-	.4byte _0806A43C @ case 12
-	.4byte _0806A454 @ case 13
-	.4byte _0806A454 @ case 14
-	.4byte _0806A454 @ case 15
-	.4byte _0806A454 @ case 16
-	.4byte _0806A460 @ case 17
-	.4byte _0806A460 @ case 18
-	.4byte _0806A460 @ case 19
-	.4byte _0806A460 @ case 20
-	.4byte _0806A448 @ case 21
-	.4byte _0806A482 @ case 22
-	.4byte _0806A486 @ case 23
-	.4byte _0806A48A @ case 24
-	.4byte _0806A442 @ case 25
-	.4byte _0806A46A @ case 26
-	.4byte _0806A46E @ case 27
-	.4byte _0806A472 @ case 28
-	.4byte _0806A476 @ case 29
-	.4byte _0806A47A @ case 30
-	.4byte _0806A47E @ case 31
-	.4byte _0806A44E @ case 32
-	.4byte _0806A48E @ case 33
-	.4byte _0806A49A @ case 34
-	.4byte _0806A49E @ case 35
-	.4byte _0806A4A2 @ case 36
-	.4byte _0806A4AA @ case 37
-	.4byte _0806A4B2 @ case 38
-	.4byte _0806A4BC @ case 39
-	.4byte _0806A4C4 @ case 40
-	.4byte _0806A4CC @ case 41
-	.4byte _0806A4D4 @ case 42
-	.4byte _0806A4DC @ case 43
-	.4byte _0806A4E4 @ case 44
-	.4byte _0806A4EC @ case 45
-	.4byte _0806A4F0 @ case 46
-	.4byte _0806A492 @ case 47
-	.4byte _0806A496 @ case 48
-	.4byte _0806A4B6 @ case 49
-	.4byte _0806A4F6 @ case 50
-	.4byte _0806A4FE @ case 51
-	.4byte _0806A506 @ case 52
-	.4byte _0806A50E @ case 53
-	.4byte _0806A516 @ case 54
+	.4byte .LGetBoxMonData_Case0 @ case 0
+	.4byte .LGetBoxMonData_Case1 @ case 1
+	.4byte .LGetBoxMonData_Case2 @ case 2
+	.4byte .LGetBoxMonData_Case3 @ case 3
+	.4byte .LGetBoxMonData_Case4 @ case 4
+	.4byte .LGetBoxMonData_Case5 @ case 5
+	.4byte .LGetBoxMonData_Case6 @ case 6
+	.4byte .LGetBoxMonData_Case7 @ case 7
+	.4byte .LGetBoxMonData_Case8 @ case 8
+	.4byte .LGetBoxMonData_Case9 @ case 9
+	.4byte .LGetBoxMonData_Case10 @ case 10
+	.4byte .LGetBoxMonData_Case11 @ case 11
+	.4byte .LGetBoxMonData_Case12 @ case 12
+	.4byte .LGetBoxMonData_Case13_14_15_16 @ case 13
+	.4byte .LGetBoxMonData_Case13_14_15_16 @ case 14
+	.4byte .LGetBoxMonData_Case13_14_15_16 @ case 15
+	.4byte .LGetBoxMonData_Case13_14_15_16 @ case 16
+	.4byte .LGetBoxMonData_Case17_18_19_20 @ case 17
+	.4byte .LGetBoxMonData_Case17_18_19_20 @ case 18
+	.4byte .LGetBoxMonData_Case17_18_19_20 @ case 19
+	.4byte .LGetBoxMonData_Case17_18_19_20 @ case 20
+	.4byte .LGetBoxMonData_Case21 @ case 21
+	.4byte .LGetBoxMonData_Case22 @ case 22
+	.4byte .LGetBoxMonData_Case23 @ case 23
+	.4byte .LGetBoxMonData_Case24 @ case 24
+	.4byte .LGetBoxMonData_Case25 @ case 25
+	.4byte .LGetBoxMonData_Case26 @ case 26
+	.4byte .LGetBoxMonData_Case27 @ case 27
+	.4byte .LGetBoxMonData_Case28 @ case 28
+	.4byte .LGetBoxMonData_Case29 @ case 29
+	.4byte .LGetBoxMonData_Case30 @ case 30
+	.4byte .LGetBoxMonData_Case31 @ case 31
+	.4byte .LGetBoxMonData_Case32 @ case 32
+	.4byte .LGetBoxMonData_Case33 @ case 33
+	.4byte .LGetBoxMonData_Case34 @ case 34
+	.4byte .LGetBoxMonData_Case35 @ case 35
+	.4byte .LGetBoxMonData_Case36 @ case 36
+	.4byte .LGetBoxMonData_Case37 @ case 37
+	.4byte .LGetBoxMonData_Case38 @ case 38
+	.4byte .LGetBoxMonData_Case39 @ case 39
+	.4byte .LGetBoxMonData_Case40 @ case 40
+	.4byte .LGetBoxMonData_Case41 @ case 41
+	.4byte .LGetBoxMonData_Case42 @ case 42
+	.4byte .LGetBoxMonData_Case43 @ case 43
+	.4byte .LGetBoxMonData_Case44 @ case 44
+	.4byte .LGetBoxMonData_Case45 @ case 45
+	.4byte .LGetBoxMonData_Case46 @ case 46
+	.4byte .LGetBoxMonData_Case47 @ case 47
+	.4byte .LGetBoxMonData_Case48 @ case 48
+	.4byte .LGetBoxMonData_Case49 @ case 49
+	.4byte .LGetBoxMonData_Case50 @ case 50
+	.4byte .LGetBoxMonData_Case51 @ case 51
+	.4byte .LGetBoxMonData_Case52 @ case 52
+	.4byte .LGetBoxMonData_Case53 @ case 53
+	.4byte .LGetBoxMonData_Case54 @ case 54
 	.4byte _0806A754 @ case 55
 	.4byte _0806A754 @ case 56
 	.4byte _0806A754 @ case 57
@@ -5684,34 +5684,34 @@ _0806A248: @ jump table
 	.4byte _0806A754 @ case 62
 	.4byte _0806A754 @ case 63
 	.4byte _0806A754 @ case 64
-	.4byte _0806A57C @ case 65
-	.4byte _0806A5A2 @ case 66
-	.4byte _0806A51E @ case 67
-	.4byte _0806A524 @ case 68
-	.4byte _0806A528 @ case 69
-	.4byte _0806A52C @ case 70
-	.4byte _0806A530 @ case 71
-	.4byte _0806A538 @ case 72
-	.4byte _0806A540 @ case 73
-	.4byte _0806A548 @ case 74
-	.4byte _0806A550 @ case 75
-	.4byte _0806A556 @ case 76
-	.4byte _0806A55E @ case 77
-	.4byte _0806A566 @ case 78
-	.4byte _0806A56E @ case 79
-	.4byte _0806A576 @ case 80
-	.4byte _0806A5DC @ case 81
-	.4byte _0806A638 @ case 82
-	.4byte _0806A6BA @ case 83
-_0806A398:
+	.4byte .LGetBoxMonData_Case65 @ case 65
+	.4byte .LGetBoxMonData_Case66 @ case 66
+	.4byte .LGetBoxMonData_Case67 @ case 67
+	.4byte .LGetBoxMonData_Case68 @ case 68
+	.4byte .LGetBoxMonData_Case69 @ case 69
+	.4byte .LGetBoxMonData_Case70 @ case 70
+	.4byte .LGetBoxMonData_Case71 @ case 71
+	.4byte .LGetBoxMonData_Case72 @ case 72
+	.4byte .LGetBoxMonData_Case73 @ case 73
+	.4byte .LGetBoxMonData_Case74 @ case 74
+	.4byte .LGetBoxMonData_Case75 @ case 75
+	.4byte .LGetBoxMonData_Case76 @ case 76
+	.4byte .LGetBoxMonData_Case77 @ case 77
+	.4byte .LGetBoxMonData_Case78 @ case 78
+	.4byte .LGetBoxMonData_Case79 @ case 79
+	.4byte .LGetBoxMonData_Case80 @ case 80
+	.4byte .LGetBoxMonData_Case81 @ case 81
+	.4byte .LGetBoxMonData_Case82 @ case 82
+	.4byte .LGetBoxMonData_Case83 @ case 83
+.LGetBoxMonData_Case0:
 	mov r1, sb
 	ldr r4, [r1]
 	b _0806A754
-_0806A39E:
+.LGetBoxMonData_Case1:
 	mov r2, sb
 	ldr r4, [r2, #4]
 	b _0806A754
-_0806A3A4:
+.LGetBoxMonData_Case2:
 	mov r0, sb
 	ldrb r1, [r0, #0x13]
 	movs r0, #1
@@ -5744,23 +5744,23 @@ _0806A3CE:
 	cmp r4, #9
 	bls _0806A3CE
 	b _0806A40A
-_0806A3DE:
+.LGetBoxMonData_Case3:
 	mov r1, sb
 	ldrb r4, [r1, #0x12]
 	b _0806A754
-_0806A3E4:
+.LGetBoxMonData_Case4:
 	mov r2, sb
 	ldrb r0, [r2, #0x13]
 	b _0806A558
-_0806A3EA:
+.LGetBoxMonData_Case5:
 	mov r7, sb
 	ldrb r0, [r7, #0x13]
 	b _0806A560
-_0806A3F0:
+.LGetBoxMonData_Case6:
 	mov r1, sb
 	ldrb r0, [r1, #0x13]
 	b _0806A568
-_0806A3F6:
+.LGetBoxMonData_Case7:
 	movs r4, #0
 	mov r2, sb
 	adds r2, #0x14
@@ -5777,19 +5777,19 @@ _0806A40A:
 	movs r0, #0xff
 	strb r0, [r1]
 	b _0806A754
-_0806A412:
+.LGetBoxMonData_Case8:
 	mov r2, sb
 	ldrb r4, [r2, #0x1b]
 	b _0806A754
-_0806A418:
+.LGetBoxMonData_Case9:
 	mov r7, sb
 	ldrh r4, [r7, #0x1c]
 	b _0806A754
-_0806A41E:
+.LGetBoxMonData_Case10:
 	mov r0, sb
 	ldrh r4, [r0, #0x1e]
 	b _0806A754
-_0806A424:
+.LGetBoxMonData_Case11:
 	mov r2, sb
 	ldrb r1, [r2, #0x13]
 	movs r0, #1
@@ -5803,223 +5803,223 @@ _0806A436:
 	mov r7, r8
 	ldrh r4, [r7]
 	b _0806A754
-_0806A43C:
+.LGetBoxMonData_Case12:
 	mov r0, r8
 	ldrh r4, [r0, #2]
 	b _0806A754
-_0806A442:
+.LGetBoxMonData_Case25:
 	mov r1, r8
 	ldr r4, [r1, #4]
 	b _0806A754
-_0806A448:
+.LGetBoxMonData_Case21:
 	mov r2, r8
 	ldrb r4, [r2, #8]
 	b _0806A754
-_0806A44E:
+.LGetBoxMonData_Case32:
 	mov r7, r8
 	ldrb r4, [r7, #9]
 	b _0806A754
-_0806A454:
+.LGetBoxMonData_Case13_14_15_16:
 	ldr r0, [sp]
 	subs r0, #0xd
 	lsls r0, r0, #1
 	add r0, sl
 	ldrh r4, [r0]
 	b _0806A754
-_0806A460:
+.LGetBoxMonData_Case17_18_19_20:
 	ldr r0, [sp]
 	add r0, sl
 	subs r0, #9
 	ldrb r4, [r0]
 	b _0806A754
-_0806A46A:
+.LGetBoxMonData_Case26:
 	ldrb r4, [r6]
 	b _0806A754
-_0806A46E:
+.LGetBoxMonData_Case27:
 	ldrb r4, [r6, #1]
 	b _0806A754
-_0806A472:
+.LGetBoxMonData_Case28:
 	ldrb r4, [r6, #2]
 	b _0806A754
-_0806A476:
+.LGetBoxMonData_Case29:
 	ldrb r4, [r6, #3]
 	b _0806A754
-_0806A47A:
+.LGetBoxMonData_Case30:
 	ldrb r4, [r6, #4]
 	b _0806A754
-_0806A47E:
+.LGetBoxMonData_Case31:
 	ldrb r4, [r6, #5]
 	b _0806A754
-_0806A482:
+.LGetBoxMonData_Case22:
 	ldrb r4, [r6, #6]
 	b _0806A754
-_0806A486:
+.LGetBoxMonData_Case23:
 	ldrb r4, [r6, #7]
 	b _0806A754
-_0806A48A:
+.LGetBoxMonData_Case24:
 	ldrb r4, [r6, #8]
 	b _0806A754
-_0806A48E:
+.LGetBoxMonData_Case33:
 	ldrb r4, [r6, #9]
 	b _0806A754
-_0806A492:
+.LGetBoxMonData_Case47:
 	ldrb r4, [r6, #0xa]
 	b _0806A754
-_0806A496:
+.LGetBoxMonData_Case48:
 	ldrb r4, [r6, #0xb]
 	b _0806A754
-_0806A49A:
+.LGetBoxMonData_Case34:
 	ldrb r4, [r5]
 	b _0806A754
-_0806A49E:
+.LGetBoxMonData_Case35:
 	ldrb r4, [r5, #1]
 	b _0806A754
-_0806A4A2:
+.LGetBoxMonData_Case36:
 	ldrb r0, [r5, #2]
 	lsls r0, r0, #0x19
 	lsrs r4, r0, #0x19
 	b _0806A754
-_0806A4AA:
+.LGetBoxMonData_Case37:
 	ldrh r0, [r5, #2]
 	lsls r0, r0, #0x15
 	lsrs r4, r0, #0x1c
 	b _0806A754
-_0806A4B2:
+.LGetBoxMonData_Case38:
 	ldrb r0, [r5, #3]
 	b _0806A570
-_0806A4B6:
+.LGetBoxMonData_Case49:
 	ldrb r0, [r5, #3]
 	lsrs r4, r0, #7
 	b _0806A754
-_0806A4BC:
+.LGetBoxMonData_Case39:
 	ldrb r0, [r5, #4]
 	lsls r0, r0, #0x1b
 	lsrs r4, r0, #0x1b
 	b _0806A754
-_0806A4C4:
+.LGetBoxMonData_Case40:
 	ldrh r0, [r5, #4]
 	lsls r0, r0, #0x16
 	lsrs r4, r0, #0x1b
 	b _0806A754
-_0806A4CC:
+.LGetBoxMonData_Case41:
 	ldrb r0, [r5, #5]
 	lsls r0, r0, #0x19
 	lsrs r4, r0, #0x1b
 	b _0806A754
-_0806A4D4:
+.LGetBoxMonData_Case42:
 	ldr r0, [r5, #4]
 	lsls r0, r0, #0xc
 	lsrs r4, r0, #0x1b
 	b _0806A754
-_0806A4DC:
+.LGetBoxMonData_Case43:
 	ldrh r0, [r5, #6]
 	lsls r0, r0, #0x17
 	lsrs r4, r0, #0x1b
 	b _0806A754
-_0806A4E4:
+.LGetBoxMonData_Case44:
 	ldrb r0, [r5, #7]
 	lsls r0, r0, #0x1a
 	lsrs r4, r0, #0x1b
 	b _0806A754
-_0806A4EC:
+.LGetBoxMonData_Case45:
 	ldrb r0, [r5, #7]
 	b _0806A54A
-_0806A4F0:
+.LGetBoxMonData_Case46:
 	ldrb r0, [r5, #7]
 	lsrs r4, r0, #7
 	b _0806A754
-_0806A4F6:
+.LGetBoxMonData_Case50:
 	ldrb r0, [r5, #8]
 	lsls r0, r0, #0x1d
 	lsrs r4, r0, #0x1d
 	b _0806A754
-_0806A4FE:
+.LGetBoxMonData_Case51:
 	ldrb r0, [r5, #8]
 	lsls r0, r0, #0x1a
 	lsrs r4, r0, #0x1d
 	b _0806A754
-_0806A506:
+.LGetBoxMonData_Case52:
 	ldrh r0, [r5, #8]
 	lsls r0, r0, #0x17
 	lsrs r4, r0, #0x1d
 	b _0806A754
-_0806A50E:
+.LGetBoxMonData_Case53:
 	ldrb r0, [r5, #9]
 	lsls r0, r0, #0x1c
 	lsrs r4, r0, #0x1d
 	b _0806A754
-_0806A516:
+.LGetBoxMonData_Case54:
 	ldrb r0, [r5, #9]
 	lsls r0, r0, #0x19
 	lsrs r4, r0, #0x1d
 	b _0806A754
-_0806A51E:
+.LGetBoxMonData_Case67:
 	ldrb r0, [r5, #9]
 	lsrs r4, r0, #7
 	b _0806A754
-_0806A524:
+.LGetBoxMonData_Case68:
 	ldrb r0, [r5, #0xa]
 	b _0806A558
-_0806A528:
+.LGetBoxMonData_Case69:
 	ldrb r0, [r5, #0xa]
 	b _0806A560
-_0806A52C:
+.LGetBoxMonData_Case70:
 	ldrb r0, [r5, #0xa]
 	b _0806A568
-_0806A530:
+.LGetBoxMonData_Case71:
 	ldrb r0, [r5, #0xa]
 	lsls r0, r0, #0x1c
 	lsrs r4, r0, #0x1f
 	b _0806A754
-_0806A538:
+.LGetBoxMonData_Case72:
 	ldrb r0, [r5, #0xa]
 	lsls r0, r0, #0x1b
 	lsrs r4, r0, #0x1f
 	b _0806A754
-_0806A540:
+.LGetBoxMonData_Case73:
 	ldrb r0, [r5, #0xa]
 	lsls r0, r0, #0x1a
 	lsrs r4, r0, #0x1f
 	b _0806A754
-_0806A548:
+.LGetBoxMonData_Case74:
 	ldrb r0, [r5, #0xa]
 _0806A54A:
 	lsls r0, r0, #0x19
 	lsrs r4, r0, #0x1f
 	b _0806A754
-_0806A550:
+.LGetBoxMonData_Case75:
 	ldrb r0, [r5, #0xa]
 	lsrs r4, r0, #7
 	b _0806A754
-_0806A556:
+.LGetBoxMonData_Case76:
 	ldrb r0, [r5, #0xb]
 _0806A558:
 	lsls r0, r0, #0x1f
 	lsrs r4, r0, #0x1f
 	b _0806A754
-_0806A55E:
+.LGetBoxMonData_Case77:
 	ldrb r0, [r5, #0xb]
 _0806A560:
 	lsls r0, r0, #0x1e
 	lsrs r4, r0, #0x1f
 	b _0806A754
-_0806A566:
+.LGetBoxMonData_Case78:
 	ldrb r0, [r5, #0xb]
 _0806A568:
 	lsls r0, r0, #0x1d
 	lsrs r4, r0, #0x1f
 	b _0806A754
-_0806A56E:
+.LGetBoxMonData_Case79:
 	ldrb r0, [r5, #0xb]
 _0806A570:
 	lsls r0, r0, #0x19
 	lsrs r4, r0, #0x1c
 	b _0806A754
-_0806A576:
+.LGetBoxMonData_Case80:
 	ldrb r0, [r5, #0xb]
 	lsrs r4, r0, #7
 	b _0806A754
-_0806A57C:
+.LGetBoxMonData_Case65:
 	mov r0, r8
 	ldrh r4, [r0]
 	cmp r4, #0
@@ -6041,7 +6041,7 @@ _0806A59C:
 	movs r4, #0xce
 	lsls r4, r4, #1
 	b _0806A754
-_0806A5A2:
+.LGetBoxMonData_Case66:
 	ldrb r0, [r5, #4]
 	lsls r0, r0, #0x1b
 	lsrs r4, r0, #0x1b
@@ -6071,7 +6071,7 @@ _0806A5A2:
 	lsls r0, r0, #0x19
 	orrs r4, r0
 	b _0806A754
-_0806A5DC:
+.LGetBoxMonData_Case81:
 	mov r1, r8
 	ldrh r0, [r1]
 	cmp r0, #0
@@ -6122,7 +6122,7 @@ _0806A622:
 	.align 2, 0
 _0806A630: .4byte 0x00000163
 _0806A634: .4byte 0x082FACB4
-_0806A638:
+.LGetBoxMonData_Case82:
 	movs r4, #0
 	mov r1, r8
 	ldrh r0, [r1]
@@ -6190,7 +6190,7 @@ _0806A64E:
 	lsrs r1, r1, #0x1f
 	adds r4, r4, r1
 	b _0806A754
-_0806A6BA:
+.LGetBoxMonData_Case83:
 	movs r4, #0
 	mov r2, r8
 	ldrh r0, [r2]
@@ -6303,18 +6303,18 @@ SetMonData: @ 0x0806A774
 	.align 2, 0
 _0806A78C: .4byte 0x0806A790
 _0806A790: @ jump table
-	.4byte _0806A7BC @ case 0
-	.4byte _0806A7D4 @ case 1
-	.4byte _0806A7DE @ case 2
-	.4byte _0806A7EE @ case 3
-	.4byte _0806A7FE @ case 4
-	.4byte _0806A80E @ case 5
-	.4byte _0806A81E @ case 6
-	.4byte _0806A82E @ case 7
-	.4byte _0806A83E @ case 8
-	.4byte _0806A84E @ case 9
+	.4byte .LSetMonData_Case0 @ case 0
+	.4byte .LSetMonData_Case1 @ case 1
+	.4byte .LSetMonData_Case2 @ case 2
+	.4byte .LSetMonData_Case3 @ case 3
+	.4byte .LSetMonData_Case4 @ case 4
+	.4byte .LSetMonData_Case5 @ case 5
+	.4byte .LSetMonData_Case6 @ case 6
+	.4byte .LSetMonData_Case7 @ case 7
+	.4byte .LSetMonData_Case8 @ case 8
+	.4byte .LSetMonData_Case9 @ case 9
 	.4byte _0806A85E @ case 10
-_0806A7BC:
+.LSetMonData_Case0:
 	ldrb r1, [r2]
 	ldrb r0, [r2, #1]
 	lsls r0, r0, #8
@@ -6327,13 +6327,13 @@ _0806A7BC:
 	adds r1, r1, r0
 	str r1, [r3, #0x50]
 	b _0806A85E
-_0806A7D4:
+.LSetMonData_Case1:
 	ldrb r1, [r2]
 	adds r0, r3, #0
 	adds r0, #0x54
 	strb r1, [r0]
 	b _0806A85E
-_0806A7DE:
+.LSetMonData_Case2:
 	ldrb r0, [r2]
 	ldrb r1, [r2, #1]
 	lsls r1, r1, #8
@@ -6342,7 +6342,7 @@ _0806A7DE:
 	adds r1, #0x56
 	strh r0, [r1]
 	b _0806A85E
-_0806A7EE:
+.LSetMonData_Case3:
 	ldrb r0, [r2]
 	ldrb r1, [r2, #1]
 	lsls r1, r1, #8
@@ -6351,7 +6351,7 @@ _0806A7EE:
 	adds r1, #0x58
 	strh r0, [r1]
 	b _0806A85E
-_0806A7FE:
+.LSetMonData_Case4:
 	ldrb r0, [r2]
 	ldrb r1, [r2, #1]
 	lsls r1, r1, #8
@@ -6360,7 +6360,7 @@ _0806A7FE:
 	adds r1, #0x5a
 	strh r0, [r1]
 	b _0806A85E
-_0806A80E:
+.LSetMonData_Case5:
 	ldrb r0, [r2]
 	ldrb r1, [r2, #1]
 	lsls r1, r1, #8
@@ -6369,7 +6369,7 @@ _0806A80E:
 	adds r1, #0x5c
 	strh r0, [r1]
 	b _0806A85E
-_0806A81E:
+.LSetMonData_Case6:
 	ldrb r0, [r2]
 	ldrb r1, [r2, #1]
 	lsls r1, r1, #8
@@ -6378,7 +6378,7 @@ _0806A81E:
 	adds r1, #0x5e
 	strh r0, [r1]
 	b _0806A85E
-_0806A82E:
+.LSetMonData_Case7:
 	ldrb r0, [r2]
 	ldrb r1, [r2, #1]
 	lsls r1, r1, #8
@@ -6387,7 +6387,7 @@ _0806A82E:
 	adds r1, #0x60
 	strh r0, [r1]
 	b _0806A85E
-_0806A83E:
+.LSetMonData_Case8:
 	ldrb r0, [r2]
 	ldrb r1, [r2, #1]
 	lsls r1, r1, #8
@@ -6396,7 +6396,7 @@ _0806A83E:
 	adds r1, #0x62
 	strh r0, [r1]
 	b _0806A85E
-_0806A84E:
+.LSetMonData_Case9:
 	ldrb r1, [r2]
 	adds r0, r3, #0
 	adds r0, #0x55
@@ -6484,61 +6484,61 @@ _0806A8EC:
 	.align 2, 0
 _0806A8F8: .4byte 0x0806A8FC
 _0806A8FC: @ jump table
-	.4byte _0806AA40 @ case 0
-	.4byte _0806AA58 @ case 1
-	.4byte _0806AA70 @ case 2
-	.4byte _0806AA86 @ case 3
-	.4byte _0806AA8C @ case 4
-	.4byte _0806AA9C @ case 5
-	.4byte _0806AAAE @ case 6
-	.4byte _0806AAC0 @ case 7
-	.4byte _0806AAD6 @ case 8
-	.4byte _0806AADC @ case 9
-	.4byte _0806AAE8 @ case 10
-	.4byte _0806AAF4 @ case 11
-	.4byte _0806AB14 @ case 12
-	.4byte _0806AB4C @ case 13
-	.4byte _0806AB4C @ case 14
-	.4byte _0806AB4C @ case 15
-	.4byte _0806AB4C @ case 16
-	.4byte _0806AB60 @ case 17
-	.4byte _0806AB60 @ case 18
-	.4byte _0806AB60 @ case 19
-	.4byte _0806AB60 @ case 20
-	.4byte _0806AB3C @ case 21
-	.4byte _0806AB90 @ case 22
-	.4byte _0806AB96 @ case 23
-	.4byte _0806AB9C @ case 24
-	.4byte _0806AB22 @ case 25
-	.4byte _0806AB6C @ case 26
-	.4byte _0806AB72 @ case 27
-	.4byte _0806AB78 @ case 28
-	.4byte _0806AB7E @ case 29
-	.4byte _0806AB84 @ case 30
-	.4byte _0806AB8A @ case 31
-	.4byte _0806AB44 @ case 32
-	.4byte _0806ABA2 @ case 33
-	.4byte _0806ABB4 @ case 34
-	.4byte _0806ABBA @ case 35
-	.4byte _0806ABC0 @ case 36
-	.4byte _0806ABD4 @ case 37
-	.4byte _0806ABEC @ case 38
-	.4byte _0806AC12 @ case 39
-	.4byte _0806AC26 @ case 40
-	.4byte _0806AC40 @ case 41
-	.4byte _0806AC56 @ case 42
-	.4byte _0806AC70 @ case 43
-	.4byte _0806AC88 @ case 44
-	.4byte _0806AC9C @ case 45
-	.4byte _0806ACCC @ case 46
-	.4byte _0806ABA8 @ case 47
-	.4byte _0806ABAE @ case 48
-	.4byte _0806AC02 @ case 49
-	.4byte _0806ACDC @ case 50
-	.4byte _0806ACEA @ case 51
-	.4byte _0806AD00 @ case 52
-	.4byte _0806AD18 @ case 53
-	.4byte _0806AD28 @ case 54
+	.4byte .LSetBoxMonData_Case0 @ case 0
+	.4byte .LSetBoxMonData_Case1 @ case 1
+	.4byte .LSetBoxMonData_Case2 @ case 2
+	.4byte .LSetBoxMonData_Case3 @ case 3
+	.4byte .LSetBoxMonData_Case4 @ case 4
+	.4byte .LSetBoxMonData_Case5 @ case 5
+	.4byte .LSetBoxMonData_Case6 @ case 6
+	.4byte .LSetBoxMonData_Case7 @ case 7
+	.4byte .LSetBoxMonData_Case8 @ case 8
+	.4byte .LSetBoxMonData_Case9 @ case 9
+	.4byte .LSetBoxMonData_Case10 @ case 10
+	.4byte .LSetBoxMonData_Case11 @ case 11
+	.4byte .LSetBoxMonData_Case12 @ case 12
+	.4byte .LSetBoxMonData_Case13_14_15_16 @ case 13
+	.4byte .LSetBoxMonData_Case13_14_15_16 @ case 14
+	.4byte .LSetBoxMonData_Case13_14_15_16 @ case 15
+	.4byte .LSetBoxMonData_Case13_14_15_16 @ case 16
+	.4byte .LSetBoxMonData_Case17_18_19_20 @ case 17
+	.4byte .LSetBoxMonData_Case17_18_19_20 @ case 18
+	.4byte .LSetBoxMonData_Case17_18_19_20 @ case 19
+	.4byte .LSetBoxMonData_Case17_18_19_20 @ case 20
+	.4byte .LSetBoxMonData_Case21 @ case 21
+	.4byte .LSetBoxMonData_Case22 @ case 22
+	.4byte .LSetBoxMonData_Case23 @ case 23
+	.4byte .LSetBoxMonData_Case24 @ case 24
+	.4byte .LSetBoxMonData_Case25 @ case 25
+	.4byte .LSetBoxMonData_Case26 @ case 26
+	.4byte .LSetBoxMonData_Case27 @ case 27
+	.4byte .LSetBoxMonData_Case28 @ case 28
+	.4byte .LSetBoxMonData_Case29 @ case 29
+	.4byte .LSetBoxMonData_Case30 @ case 30
+	.4byte .LSetBoxMonData_Case31 @ case 31
+	.4byte .LSetBoxMonData_Case32 @ case 32
+	.4byte .LSetBoxMonData_Case33 @ case 33
+	.4byte .LSetBoxMonData_Case34 @ case 34
+	.4byte .LSetBoxMonData_Case35 @ case 35
+	.4byte .LSetBoxMonData_Case36 @ case 36
+	.4byte .LSetBoxMonData_Case37 @ case 37
+	.4byte .LSetBoxMonData_Case38 @ case 38
+	.4byte .LSetBoxMonData_Case39 @ case 39
+	.4byte .LSetBoxMonData_Case40 @ case 40
+	.4byte .LSetBoxMonData_Case41 @ case 41
+	.4byte .LSetBoxMonData_Case42 @ case 42
+	.4byte .LSetBoxMonData_Case43 @ case 43
+	.4byte .LSetBoxMonData_Case44 @ case 44
+	.4byte .LSetBoxMonData_Case45 @ case 45
+	.4byte .LSetBoxMonData_Case46 @ case 46
+	.4byte .LSetBoxMonData_Case47 @ case 47
+	.4byte .LSetBoxMonData_Case48 @ case 48
+	.4byte .LSetBoxMonData_Case49 @ case 49
+	.4byte .LSetBoxMonData_Case50 @ case 50
+	.4byte .LSetBoxMonData_Case51 @ case 51
+	.4byte .LSetBoxMonData_Case52 @ case 52
+	.4byte .LSetBoxMonData_Case53 @ case 53
+	.4byte .LSetBoxMonData_Case54 @ case 54
 	.4byte _0806AEA0 @ case 55
 	.4byte _0806AEA0 @ case 56
 	.4byte _0806AEA0 @ case 57
@@ -6550,22 +6550,22 @@ _0806A8FC: @ jump table
 	.4byte _0806AEA0 @ case 63
 	.4byte _0806AEA0 @ case 64
 	.4byte _0806AEA0 @ case 65
-	.4byte _0806AE26 @ case 66
-	.4byte _0806AD3E @ case 67
-	.4byte _0806AD4E @ case 68
-	.4byte _0806AD5C @ case 69
-	.4byte _0806AD6C @ case 70
-	.4byte _0806AD7C @ case 71
-	.4byte _0806AD8C @ case 72
-	.4byte _0806AD9C @ case 73
-	.4byte _0806ADAC @ case 74
-	.4byte _0806ADC2 @ case 75
-	.4byte _0806ADD2 @ case 76
-	.4byte _0806ADE0 @ case 77
-	.4byte _0806ADF0 @ case 78
-	.4byte _0806AE00 @ case 79
-	.4byte _0806AE16 @ case 80
-_0806AA40:
+	.4byte .LSetBoxMonData_Case66 @ case 66
+	.4byte .LSetBoxMonData_Case67 @ case 67
+	.4byte .LSetBoxMonData_Case68 @ case 68
+	.4byte .LSetBoxMonData_Case69 @ case 69
+	.4byte .LSetBoxMonData_Case70 @ case 70
+	.4byte .LSetBoxMonData_Case71 @ case 71
+	.4byte .LSetBoxMonData_Case72 @ case 72
+	.4byte .LSetBoxMonData_Case73 @ case 73
+	.4byte .LSetBoxMonData_Case74 @ case 74
+	.4byte .LSetBoxMonData_Case75 @ case 75
+	.4byte .LSetBoxMonData_Case76 @ case 76
+	.4byte .LSetBoxMonData_Case77 @ case 77
+	.4byte .LSetBoxMonData_Case78 @ case 78
+	.4byte .LSetBoxMonData_Case79 @ case 79
+	.4byte .LSetBoxMonData_Case80 @ case 80
+.LSetBoxMonData_Case0:
 	ldrb r1, [r4]
 	ldrb r0, [r4, #1]
 	lsls r0, r0, #8
@@ -6578,7 +6578,7 @@ _0806AA40:
 	adds r1, r1, r0
 	str r1, [r7]
 	b _0806AEA0
-_0806AA58:
+.LSetBoxMonData_Case1:
 	ldrb r1, [r4]
 	ldrb r0, [r4, #1]
 	lsls r0, r0, #8
@@ -6591,7 +6591,7 @@ _0806AA58:
 	adds r1, r1, r0
 	str r1, [r7, #4]
 	b _0806AEA0
-_0806AA70:
+.LSetBoxMonData_Case2:
 	movs r2, #0
 	adds r3, r7, #0
 	adds r3, #8
@@ -6604,11 +6604,11 @@ _0806AA76:
 	cmp r2, #9
 	ble _0806AA76
 	b _0806AEA0
-_0806AA86:
+.LSetBoxMonData_Case3:
 	ldrb r0, [r4]
 	strb r0, [r7, #0x12]
 	b _0806AEA0
-_0806AA8C:
+.LSetBoxMonData_Case4:
 	ldrb r0, [r4]
 	movs r1, #1
 	ands r1, r0
@@ -6617,7 +6617,7 @@ _0806AA8C:
 	rsbs r0, r0, #0
 	ands r0, r2
 	b _0806ACBA
-_0806AA9C:
+.LSetBoxMonData_Case5:
 	ldrb r0, [r4]
 	movs r1, #1
 	ands r1, r0
@@ -6627,7 +6627,7 @@ _0806AA9C:
 	rsbs r0, r0, #0
 	ands r0, r2
 	b _0806ACBA
-_0806AAAE:
+.LSetBoxMonData_Case6:
 	ldrb r0, [r4]
 	movs r1, #1
 	ands r1, r0
@@ -6637,7 +6637,7 @@ _0806AAAE:
 	rsbs r0, r0, #0
 	ands r0, r2
 	b _0806ACBA
-_0806AAC0:
+.LSetBoxMonData_Case7:
 	movs r2, #0
 	adds r3, r7, #0
 	adds r3, #0x14
@@ -6650,25 +6650,25 @@ _0806AAC6:
 	cmp r2, #6
 	ble _0806AAC6
 	b _0806AEA0
-_0806AAD6:
+.LSetBoxMonData_Case8:
 	ldrb r0, [r4]
 	strb r0, [r7, #0x1b]
 	b _0806AEA0
-_0806AADC:
+.LSetBoxMonData_Case9:
 	ldrb r1, [r4]
 	ldrb r0, [r4, #1]
 	lsls r0, r0, #8
 	adds r1, r1, r0
 	strh r1, [r7, #0x1c]
 	b _0806AEA0
-_0806AAE8:
+.LSetBoxMonData_Case10:
 	ldrb r1, [r4]
 	ldrb r0, [r4, #1]
 	lsls r0, r0, #8
 	adds r1, r1, r0
 	strh r1, [r7, #0x1e]
 	b _0806AEA0
-_0806AAF4:
+.LSetBoxMonData_Case11:
 	ldrb r1, [r4]
 	ldrb r0, [r4, #1]
 	lsls r0, r0, #8
@@ -6686,7 +6686,7 @@ _0806AB0C:
 	movs r0, #3
 	rsbs r0, r0, #0
 	b _0806ACC6
-_0806AB14:
+.LSetBoxMonData_Case12:
 	ldrb r1, [r4]
 	ldrb r0, [r4, #1]
 	lsls r0, r0, #8
@@ -6694,7 +6694,7 @@ _0806AB14:
 	mov r0, r8
 	strh r1, [r0, #2]
 	b _0806AEA0
-_0806AB22:
+.LSetBoxMonData_Case25:
 	ldrb r1, [r4]
 	ldrb r0, [r4, #1]
 	lsls r0, r0, #8
@@ -6708,17 +6708,17 @@ _0806AB22:
 	mov r0, r8
 	str r1, [r0, #4]
 	b _0806AEA0
-_0806AB3C:
+.LSetBoxMonData_Case21:
 	ldrb r0, [r4]
 	mov r1, r8
 	strb r0, [r1, #8]
 	b _0806AEA0
-_0806AB44:
+.LSetBoxMonData_Case32:
 	ldrb r0, [r4]
 	mov r1, r8
 	strb r0, [r1, #9]
 	b _0806AEA0
-_0806AB4C:
+.LSetBoxMonData_Case13_14_15_16:
 	mov r2, sl
 	subs r2, #0xd
 	lsls r2, r2, #1
@@ -6729,70 +6729,70 @@ _0806AB4C:
 	adds r1, r1, r0
 	strh r1, [r2]
 	b _0806AEA0
-_0806AB60:
+.LSetBoxMonData_Case17_18_19_20:
 	mov r0, sb
 	add r0, sl
 	subs r0, #9
 	ldrb r1, [r4]
 	strb r1, [r0]
 	b _0806AEA0
-_0806AB6C:
+.LSetBoxMonData_Case26:
 	ldrb r0, [r4]
 	strb r0, [r6]
 	b _0806AEA0
-_0806AB72:
+.LSetBoxMonData_Case27:
 	ldrb r0, [r4]
 	strb r0, [r6, #1]
 	b _0806AEA0
-_0806AB78:
+.LSetBoxMonData_Case28:
 	ldrb r0, [r4]
 	strb r0, [r6, #2]
 	b _0806AEA0
-_0806AB7E:
+.LSetBoxMonData_Case29:
 	ldrb r0, [r4]
 	strb r0, [r6, #3]
 	b _0806AEA0
-_0806AB84:
+.LSetBoxMonData_Case30:
 	ldrb r0, [r4]
 	strb r0, [r6, #4]
 	b _0806AEA0
-_0806AB8A:
+.LSetBoxMonData_Case31:
 	ldrb r0, [r4]
 	strb r0, [r6, #5]
 	b _0806AEA0
-_0806AB90:
+.LSetBoxMonData_Case22:
 	ldrb r0, [r4]
 	strb r0, [r6, #6]
 	b _0806AEA0
-_0806AB96:
+.LSetBoxMonData_Case23:
 	ldrb r0, [r4]
 	strb r0, [r6, #7]
 	b _0806AEA0
-_0806AB9C:
+.LSetBoxMonData_Case24:
 	ldrb r0, [r4]
 	strb r0, [r6, #8]
 	b _0806AEA0
-_0806ABA2:
+.LSetBoxMonData_Case33:
 	ldrb r0, [r4]
 	strb r0, [r6, #9]
 	b _0806AEA0
-_0806ABA8:
+.LSetBoxMonData_Case47:
 	ldrb r0, [r4]
 	strb r0, [r6, #0xa]
 	b _0806AEA0
-_0806ABAE:
+.LSetBoxMonData_Case48:
 	ldrb r0, [r4]
 	strb r0, [r6, #0xb]
 	b _0806AEA0
-_0806ABB4:
+.LSetBoxMonData_Case34:
 	ldrb r0, [r4]
 	strb r0, [r5]
 	b _0806AEA0
-_0806ABBA:
+.LSetBoxMonData_Case35:
 	ldrb r0, [r4]
 	strb r0, [r5, #1]
 	b _0806AEA0
-_0806ABC0:
+.LSetBoxMonData_Case36:
 	ldrb r1, [r4]
 	movs r0, #0x7f
 	ands r1, r0
@@ -6803,7 +6803,7 @@ _0806ABC0:
 	orrs r0, r1
 	strb r0, [r5, #2]
 	b _0806AEA0
-_0806ABD4:
+.LSetBoxMonData_Case37:
 	ldrb r1, [r4]
 	movs r0, #0xf
 	ands r1, r0
@@ -6816,7 +6816,7 @@ _0806ABD4:
 	b _0806AEA0
 	.align 2, 0
 _0806ABE8: .4byte 0xFFFFF87F
-_0806ABEC:
+.LSetBoxMonData_Case38:
 	ldrb r1, [r4]
 	movs r0, #0xf
 	ands r1, r0
@@ -6828,7 +6828,7 @@ _0806ABEC:
 	orrs r0, r1
 	strb r0, [r5, #3]
 	b _0806AEA0
-_0806AC02:
+.LSetBoxMonData_Case49:
 	ldrb r0, [r4]
 	lsls r0, r0, #7
 	ldrb r2, [r5, #3]
@@ -6837,7 +6837,7 @@ _0806AC02:
 	orrs r1, r0
 	strb r1, [r5, #3]
 	b _0806AEA0
-_0806AC12:
+.LSetBoxMonData_Case39:
 	ldrb r1, [r4]
 	movs r0, #0x1f
 	ands r1, r0
@@ -6848,7 +6848,7 @@ _0806AC12:
 	orrs r0, r1
 	strb r0, [r5, #4]
 	b _0806AEA0
-_0806AC26:
+.LSetBoxMonData_Case40:
 	ldrb r1, [r4]
 	movs r0, #0x1f
 	ands r1, r0
@@ -6861,7 +6861,7 @@ _0806AC26:
 	b _0806AEA0
 	.align 2, 0
 _0806AC3C: .4byte 0xFFFFFC1F
-_0806AC40:
+.LSetBoxMonData_Case41:
 	ldrb r1, [r4]
 	movs r0, #0x1f
 	ands r1, r0
@@ -6873,7 +6873,7 @@ _0806AC40:
 	orrs r0, r1
 	strb r0, [r5, #5]
 	b _0806AEA0
-_0806AC56:
+.LSetBoxMonData_Case42:
 	ldrb r2, [r4]
 	movs r0, #0x1f
 	ands r2, r0
@@ -6886,7 +6886,7 @@ _0806AC56:
 	b _0806AEA0
 	.align 2, 0
 _0806AC6C: .4byte 0xFFF07FFF
-_0806AC70:
+.LSetBoxMonData_Case43:
 	ldrb r1, [r4]
 	movs r0, #0x1f
 	ands r1, r0
@@ -6899,7 +6899,7 @@ _0806AC70:
 	b _0806AEA0
 	.align 2, 0
 _0806AC84: .4byte 0xFFFFFE0F
-_0806AC88:
+.LSetBoxMonData_Case44:
 	ldrb r1, [r4]
 	movs r0, #0x1f
 	ands r1, r0
@@ -6910,7 +6910,7 @@ _0806AC88:
 	ands r0, r2
 	orrs r0, r1
 	b _0806AE9E
-_0806AC9C:
+.LSetBoxMonData_Case45:
 	ldrb r1, [r4]
 	movs r0, #1
 	ands r1, r0
@@ -6938,7 +6938,7 @@ _0806ACC6:
 	ands r0, r1
 	strb r0, [r7, #0x13]
 	b _0806AEA0
-_0806ACCC:
+.LSetBoxMonData_Case46:
 	ldrb r0, [r4]
 	lsls r0, r0, #7
 	ldrb r2, [r5, #7]
@@ -6947,7 +6947,7 @@ _0806ACCC:
 	orrs r1, r0
 	strb r1, [r5, #7]
 	b _0806AEA0
-_0806ACDC:
+.LSetBoxMonData_Case50:
 	ldrb r1, [r4]
 	movs r0, #7
 	ands r1, r0
@@ -6955,7 +6955,7 @@ _0806ACDC:
 	movs r0, #8
 	rsbs r0, r0, #0
 	b _0806ACF8
-_0806ACEA:
+.LSetBoxMonData_Case51:
 	ldrb r1, [r4]
 	movs r0, #7
 	ands r1, r0
@@ -6968,7 +6968,7 @@ _0806ACF8:
 	orrs r0, r1
 	strb r0, [r5, #8]
 	b _0806AEA0
-_0806AD00:
+.LSetBoxMonData_Case52:
 	ldrb r1, [r4]
 	movs r0, #7
 	ands r1, r0
@@ -6981,7 +6981,7 @@ _0806AD00:
 	b _0806AEA0
 	.align 2, 0
 _0806AD14: .4byte 0xFFFFFE3F
-_0806AD18:
+.LSetBoxMonData_Case53:
 	ldrb r1, [r4]
 	movs r0, #7
 	ands r1, r0
@@ -6990,7 +6990,7 @@ _0806AD18:
 	movs r0, #0xf
 	rsbs r0, r0, #0
 	b _0806AD36
-_0806AD28:
+.LSetBoxMonData_Case54:
 	ldrb r1, [r4]
 	movs r0, #7
 	ands r1, r0
@@ -7003,7 +7003,7 @@ _0806AD36:
 	orrs r0, r1
 	strb r0, [r5, #9]
 	b _0806AEA0
-_0806AD3E:
+.LSetBoxMonData_Case67:
 	ldrb r0, [r4]
 	lsls r0, r0, #7
 	ldrb r2, [r5, #9]
@@ -7012,7 +7012,7 @@ _0806AD3E:
 	orrs r1, r0
 	strb r1, [r5, #9]
 	b _0806AEA0
-_0806AD4E:
+.LSetBoxMonData_Case68:
 	ldrb r1, [r4]
 	movs r0, #1
 	ands r1, r0
@@ -7020,7 +7020,7 @@ _0806AD4E:
 	movs r0, #2
 	rsbs r0, r0, #0
 	b _0806ADBA
-_0806AD5C:
+.LSetBoxMonData_Case69:
 	ldrb r1, [r4]
 	movs r0, #1
 	ands r1, r0
@@ -7029,7 +7029,7 @@ _0806AD5C:
 	movs r0, #3
 	rsbs r0, r0, #0
 	b _0806ADBA
-_0806AD6C:
+.LSetBoxMonData_Case70:
 	ldrb r1, [r4]
 	movs r0, #1
 	ands r1, r0
@@ -7038,7 +7038,7 @@ _0806AD6C:
 	movs r0, #5
 	rsbs r0, r0, #0
 	b _0806ADBA
-_0806AD7C:
+.LSetBoxMonData_Case71:
 	ldrb r1, [r4]
 	movs r0, #1
 	ands r1, r0
@@ -7047,7 +7047,7 @@ _0806AD7C:
 	movs r0, #9
 	rsbs r0, r0, #0
 	b _0806ADBA
-_0806AD8C:
+.LSetBoxMonData_Case72:
 	ldrb r1, [r4]
 	movs r0, #1
 	ands r1, r0
@@ -7056,7 +7056,7 @@ _0806AD8C:
 	movs r0, #0x11
 	rsbs r0, r0, #0
 	b _0806ADBA
-_0806AD9C:
+.LSetBoxMonData_Case73:
 	ldrb r1, [r4]
 	movs r0, #1
 	ands r1, r0
@@ -7065,7 +7065,7 @@ _0806AD9C:
 	movs r0, #0x21
 	rsbs r0, r0, #0
 	b _0806ADBA
-_0806ADAC:
+.LSetBoxMonData_Case74:
 	ldrb r1, [r4]
 	movs r0, #1
 	ands r1, r0
@@ -7078,7 +7078,7 @@ _0806ADBA:
 	orrs r0, r1
 	strb r0, [r5, #0xa]
 	b _0806AEA0
-_0806ADC2:
+.LSetBoxMonData_Case75:
 	ldrb r0, [r4]
 	lsls r0, r0, #7
 	ldrb r2, [r5, #0xa]
@@ -7087,7 +7087,7 @@ _0806ADC2:
 	orrs r1, r0
 	strb r1, [r5, #0xa]
 	b _0806AEA0
-_0806ADD2:
+.LSetBoxMonData_Case76:
 	ldrb r1, [r4]
 	movs r0, #1
 	ands r1, r0
@@ -7095,7 +7095,7 @@ _0806ADD2:
 	movs r0, #2
 	rsbs r0, r0, #0
 	b _0806AE0E
-_0806ADE0:
+.LSetBoxMonData_Case77:
 	ldrb r1, [r4]
 	movs r0, #1
 	ands r1, r0
@@ -7104,7 +7104,7 @@ _0806ADE0:
 	movs r0, #3
 	rsbs r0, r0, #0
 	b _0806AE0E
-_0806ADF0:
+.LSetBoxMonData_Case78:
 	ldrb r1, [r4]
 	movs r0, #1
 	ands r1, r0
@@ -7113,7 +7113,7 @@ _0806ADF0:
 	movs r0, #5
 	rsbs r0, r0, #0
 	b _0806AE0E
-_0806AE00:
+.LSetBoxMonData_Case79:
 	ldrb r1, [r4]
 	movs r0, #0xf
 	ands r1, r0
@@ -7126,7 +7126,7 @@ _0806AE0E:
 	orrs r0, r1
 	strb r0, [r5, #0xb]
 	b _0806AEA0
-_0806AE16:
+.LSetBoxMonData_Case80:
 	ldrb r0, [r4]
 	lsls r0, r0, #7
 	ldrb r2, [r5, #0xb]
@@ -7135,7 +7135,7 @@ _0806AE16:
 	orrs r1, r0
 	strb r1, [r5, #0xb]
 	b _0806AEA0
-_0806AE26:
+.LSetBoxMonData_Case66:
 	ldrb r3, [r4]
 	ldrb r0, [r4, #1]
 	lsls r0, r0, #8
@@ -8643,13 +8643,13 @@ _0806B9CA:
 	.align 2, 0
 _0806B9D4: .4byte 0x0806B9D8
 _0806B9D8: @ jump table
-	.4byte _0806B9F0 @ case 0
-	.4byte _0806BAC0 @ case 1
+	.4byte .LPokemonUseItemEffects_Case0 @ case 0
+	.4byte .LPokemonUseItemEffects_Case1 @ case 1
 	.4byte _0806BB50 @ case 2
 	.4byte _0806BBE4 @ case 3
 	.4byte _0806BDC4 @ case 4
 	.4byte _0806C482 @ case 5
-_0806B9F0:
+.LPokemonUseItemEffects_Case0:
 	ldr r1, [sp, #0x24]
 	ldr r3, [sp, #0x1c]
 	adds r2, r1, r3
@@ -8752,7 +8752,7 @@ _0806BAB0: .4byte 0x00000439
 _0806BAB4: .4byte 0x02023D28
 _0806BAB8: .4byte 0xFFF0FFFF
 _0806BABC: .4byte 0x02023D08
-_0806BAC0:
+.LPokemonUseItemEffects_Case1:
 	ldr r1, [sp, #0x24]
 	ldr r3, [sp, #0x1c]
 	adds r2, r1, r3
@@ -9258,15 +9258,15 @@ _0806BEC8: .4byte 0x082FA6AA
 _0806BECC: .4byte 0x082FA6B2
 _0806BED0: .4byte 0x0806BED4
 _0806BED4: @ jump table
-	.4byte _0806BEF4 @ case 0
-	.4byte _0806BEF4 @ case 1
+	.4byte .LPokemonUseItemEffects_Case0_1 @ case 0
+	.4byte .LPokemonUseItemEffects_Case0_1 @ case 1
 	.4byte _0806BFA0 @ case 2
 	.4byte _0806C1C4 @ case 3
 	.4byte _0806C46E @ case 4
 	.4byte _0806C46E @ case 5
 	.4byte _0806C46E @ case 6
 	.4byte _0806C458 @ case 7
-_0806BEF4:
+.LPokemonUseItemEffects_Case0_1:
 	mov r0, r8
 	bl GetMonEVCount
 	lsls r0, r0, #0x10
@@ -9979,15 +9979,15 @@ _0806C4AC:
 	.align 2, 0
 _0806C4B8: .4byte 0x0806C4BC
 _0806C4BC: @ jump table
-	.4byte _0806C4DC @ case 0
-	.4byte _0806C4DC @ case 1
-	.4byte _0806C4DC @ case 2
-	.4byte _0806C4DC @ case 3
+	.4byte .LPokemonUseItemEffects_Case0_1_2_3 @ case 0
+	.4byte .LPokemonUseItemEffects_Case0_1_2_3 @ case 1
+	.4byte .LPokemonUseItemEffects_Case0_1_2_3 @ case 2
+	.4byte .LPokemonUseItemEffects_Case0_1_2_3 @ case 3
 	.4byte _0806C57C @ case 4
 	.4byte _0806C658 @ case 5
-	.4byte _0806C6C4 @ case 6
+	.4byte .LPokemonUseItemEffects_Case6 @ case 6
 	.4byte _0806C72C @ case 7
-_0806C4DC:
+.LPokemonUseItemEffects_Case0_1_2_3:
 	mov r0, r8
 	bl GetMonEVCount
 	lsls r0, r0, #0x10
@@ -10227,7 +10227,7 @@ _0806C68A:
 	str r0, [sp, #8]
 	adds r2, r4, #0
 	b _0806C79C
-_0806C6C4:
+.LPokemonUseItemEffects_Case6:
 	mov r0, r8
 	movs r1, #0x20
 	movs r2, #0
@@ -10563,13 +10563,13 @@ _0806C930: .4byte 0x0806C934
 _0806C934: @ jump table
 	.4byte _0806C960 @ case 0
 	.4byte _0806C960 @ case 1
-	.4byte _0806C954 @ case 2
+	.4byte .LGetItemEffectParamOffset_Case2 @ case 2
 	.4byte _0806C960 @ case 3
 	.4byte _0806C978 @ case 4
 	.4byte _0806C978 @ case 5
 	.4byte _0806C978 @ case 6
-	.4byte _0806C974 @ case 7
-_0806C954:
+	.4byte .LGetItemEffectParamOffset_Case7 @ case 7
+.LGetItemEffectParamOffset_Case2:
 	movs r0, #0x10
 	ands r0, r3
 	cmp r0, #0
@@ -10588,7 +10588,7 @@ _0806C96C:
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
 	b _0806C978
-_0806C974:
+.LGetItemEffectParamOffset_Case7:
 	cmp r2, r4
 	beq _0806C8C4
 _0806C978:
@@ -10969,22 +10969,22 @@ _0806CC4A:
 _0806CC54: .4byte 0x082F5CA4
 _0806CC58: .4byte 0x0806CC5C
 _0806CC5C: @ jump table
-	.4byte _0806CC98 @ case 0
-	.4byte _0806CCAA @ case 1
-	.4byte _0806CCCC @ case 2
-	.4byte _0806CCFC @ case 3
+	.4byte .LGetEvolutionTargetSpecies_Case0 @ case 0
+	.4byte .LGetEvolutionTargetSpecies_Case1 @ case 1
+	.4byte .LGetEvolutionTargetSpecies_Case2 @ case 2
+	.4byte .LGetEvolutionTargetSpecies_Case3 @ case 3
 	.4byte _0806CDF6 @ case 4
 	.4byte _0806CDF6 @ case 5
 	.4byte _0806CDF6 @ case 6
-	.4byte _0806CD0C @ case 7
-	.4byte _0806CD36 @ case 8
-	.4byte _0806CD60 @ case 9
-	.4byte _0806CD8E @ case 10
-	.4byte _0806CDAE @ case 11
-	.4byte _0806CDD2 @ case 12
+	.4byte .LGetEvolutionTargetSpecies_Case7 @ case 7
+	.4byte .LGetEvolutionTargetSpecies_Case8 @ case 8
+	.4byte .LGetEvolutionTargetSpecies_Case9 @ case 9
+	.4byte .LGetEvolutionTargetSpecies_Case10 @ case 10
+	.4byte .LGetEvolutionTargetSpecies_Case11 @ case 11
+	.4byte .LGetEvolutionTargetSpecies_Case12 @ case 12
 	.4byte _0806CDF6 @ case 13
-	.4byte _0806CDE2 @ case 14
-_0806CC98:
+	.4byte .LGetEvolutionTargetSpecies_Case14 @ case 14
+.LGetEvolutionTargetSpecies_Case0:
 	ldr r1, [sp, #8]
 	cmp r1, #0xdb
 	bhi _0806CCA0
@@ -10995,7 +10995,7 @@ _0806CCA0:
 	adds r0, r4, r0
 	adds r0, r0, r3
 	b _0806CCEC
-_0806CCAA:
+.LGetEvolutionTargetSpecies_Case1:
 	bl RtcCalcLocalTime
 	ldr r0, _0806CCC8
 	ldrb r0, [r0, #2]
@@ -11014,7 +11014,7 @@ _0806CCC6:
 	b _0806CCE2
 	.align 2, 0
 _0806CCC8: .4byte 0x03005A50
-_0806CCCC:
+.LGetEvolutionTargetSpecies_Case2:
 	bl RtcCalcLocalTime
 	ldr r0, _0806CCF4
 	ldrb r0, [r0, #2]
@@ -11039,7 +11039,7 @@ _0806CCEC:
 	.align 2, 0
 _0806CCF4: .4byte 0x03005A50
 _0806CCF8: .4byte 0x082F5CA4
-_0806CCFC:
+.LGetEvolutionTargetSpecies_Case3:
 	adds r0, r6, r7
 	lsls r0, r0, #3
 	adds r0, r4, r0
@@ -11048,7 +11048,7 @@ _0806CCFC:
 	cmp r0, sb
 	bhi _0806CDF6
 	b _0806CDF2
-_0806CD0C:
+.LGetEvolutionTargetSpecies_Case7:
 	adds r0, r6, r7
 	lsls r0, r0, #3
 	adds r0, r4, r0
@@ -11068,7 +11068,7 @@ _0806CD0C:
 	cmp r4, r0
 	bls _0806CDF6
 	b _0806CD88
-_0806CD36:
+.LGetEvolutionTargetSpecies_Case8:
 	adds r0, r6, r7
 	lsls r0, r0, #3
 	adds r0, r4, r0
@@ -11088,7 +11088,7 @@ _0806CD36:
 	cmp r4, r0
 	bne _0806CDF6
 	b _0806CD88
-_0806CD60:
+.LGetEvolutionTargetSpecies_Case9:
 	adds r0, r6, r7
 	lsls r0, r0, #3
 	adds r0, r4, r0
@@ -11111,7 +11111,7 @@ _0806CD88:
 	ldrh r5, [r5, #4]
 	mov sl, r5
 	b _0806CDF6
-_0806CD8E:
+.LGetEvolutionTargetSpecies_Case10:
 	adds r0, r6, r7
 	lsls r0, r0, #3
 	adds r0, r4, r0
@@ -11127,7 +11127,7 @@ _0806CD8E:
 	cmp r0, #4
 	bhi _0806CDF6
 	b _0806CDCC
-_0806CDAE:
+.LGetEvolutionTargetSpecies_Case11:
 	adds r0, r6, r7
 	lsls r0, r0, #3
 	adds r0, r4, r0
@@ -11146,7 +11146,7 @@ _0806CDCC:
 	ldrh r4, [r4, #4]
 	mov sl, r4
 	b _0806CDF6
-_0806CDD2:
+.LGetEvolutionTargetSpecies_Case12:
 	adds r0, r6, r7
 	lsls r0, r0, #3
 	adds r0, r4, r0
@@ -11155,7 +11155,7 @@ _0806CDD2:
 	cmp r0, sb
 	bhi _0806CDF6
 	b _0806CDF2
-_0806CDE2:
+.LGetEvolutionTargetSpecies_Case14:
 	adds r0, r6, r7
 	lsls r0, r0, #3
 	adds r0, r4, r0
@@ -12277,13 +12277,13 @@ _0806D5BA:
 	.align 2, 0
 _0806D5C8: .4byte 0x0806D5CC
 _0806D5CC: @ jump table
-	.4byte _0806D5E4 @ case 0
-	.4byte _0806D5F8 @ case 1
-	.4byte _0806D60C @ case 2
-	.4byte _0806D620 @ case 3
-	.4byte _0806D634 @ case 4
-	.4byte _0806D648 @ case 5
-_0806D5E4:
+	.4byte .LMonGainEVs_Case0 @ case 0
+	.4byte .LMonGainEVs_Case1 @ case 1
+	.4byte .LMonGainEVs_Case2 @ case 2
+	.4byte .LMonGainEVs_Case3 @ case 3
+	.4byte .LMonGainEVs_Case4 @ case 4
+	.4byte .LMonGainEVs_Case5 @ case 5
+.LMonGainEVs_Case0:
 	ldr r0, _0806D5F4
 	lsls r1, r5, #3
 	subs r1, r1, r5
@@ -12294,7 +12294,7 @@ _0806D5E4:
 	b _0806D656
 	.align 2, 0
 _0806D5F4: .4byte 0x082F0D54
-_0806D5F8:
+.LMonGainEVs_Case1:
 	ldr r0, _0806D608
 	lsls r1, r5, #3
 	subs r1, r1, r5
@@ -12304,7 +12304,7 @@ _0806D5F8:
 	b _0806D654
 	.align 2, 0
 _0806D608: .4byte 0x082F0D54
-_0806D60C:
+.LMonGainEVs_Case2:
 	ldr r0, _0806D61C
 	lsls r1, r5, #3
 	subs r1, r1, r5
@@ -12315,7 +12315,7 @@ _0806D60C:
 	b _0806D656
 	.align 2, 0
 _0806D61C: .4byte 0x082F0D54
-_0806D620:
+.LMonGainEVs_Case3:
 	ldr r0, _0806D630
 	lsls r1, r5, #3
 	subs r1, r1, r5
@@ -12326,7 +12326,7 @@ _0806D620:
 	b _0806D658
 	.align 2, 0
 _0806D630: .4byte 0x082F0D54
-_0806D634:
+.LMonGainEVs_Case4:
 	ldr r0, _0806D644
 	lsls r1, r5, #3
 	subs r1, r1, r5
@@ -12337,7 +12337,7 @@ _0806D634:
 	b _0806D656
 	.align 2, 0
 _0806D644: .4byte 0x082F0D54
-_0806D648:
+.LMonGainEVs_Case5:
 	ldr r0, _0806D684
 	lsls r1, r5, #3
 	subs r1, r1, r5
@@ -13579,17 +13579,17 @@ _0806DF54: .4byte 0x082E383C
 _0806DF58: .4byte 0x0203886A
 _0806DF5C: .4byte 0x0806DF60
 _0806DF60: @ jump table
-	.4byte _0806E060 @ case 0
+	.4byte .LGetBattleBGM_Case0_6_8_46 @ case 0
 	.4byte _0806E0C8 @ case 1
 	.4byte _0806E0C8 @ case 2
 	.4byte _0806E0C8 @ case 3
 	.4byte _0806E0C8 @ case 4
 	.4byte _0806E0C8 @ case 5
-	.4byte _0806E060 @ case 6
+	.4byte .LGetBattleBGM_Case0_6_8_46 @ case 6
 	.4byte _0806E0C8 @ case 7
-	.4byte _0806E060 @ case 8
+	.4byte .LGetBattleBGM_Case0_6_8_46 @ case 8
 	.4byte _0806E0C8 @ case 9
-	.4byte _0806E058 @ case 10
+	.4byte .LGetBattleBGM_Case10_50 @ case 10
 	.4byte _0806E0C8 @ case 11
 	.4byte _0806E0C8 @ case 12
 	.4byte _0806E0C8 @ case 13
@@ -13607,14 +13607,14 @@ _0806DF60: @ jump table
 	.4byte _0806E0C8 @ case 25
 	.4byte _0806E0C8 @ case 26
 	.4byte _0806E0C8 @ case 27
-	.4byte _0806E0B8 @ case 28
-	.4byte _0806E068 @ case 29
+	.4byte .LGetBattleBGM_Case28 @ case 28
+	.4byte .LGetBattleBGM_Case29 @ case 29
 	.4byte _0806E0C8 @ case 30
 	.4byte _0806E0C8 @ case 31
 	.4byte _0806E0C8 @ case 32
 	.4byte _0806E0C8 @ case 33
 	.4byte _0806E0C8 @ case 34
-	.4byte _0806E070 @ case 35
+	.4byte .LGetBattleBGM_Case35 @ case 35
 	.4byte _0806E0C8 @ case 36
 	.4byte _0806E0C8 @ case 37
 	.4byte _0806E0C8 @ case 38
@@ -13625,42 +13625,42 @@ _0806DF60: @ jump table
 	.4byte _0806E0C8 @ case 43
 	.4byte _0806E0C8 @ case 44
 	.4byte _0806E0C8 @ case 45
-	.4byte _0806E060 @ case 46
-	.4byte _0806E076 @ case 47
+	.4byte .LGetBattleBGM_Case0_6_8_46 @ case 46
+	.4byte .LGetBattleBGM_Case47 @ case 47
 	.4byte _0806E0C8 @ case 48
 	.4byte _0806E0C8 @ case 49
-	.4byte _0806E058 @ case 50
+	.4byte .LGetBattleBGM_Case10_50 @ case 50
 	.4byte _0806E0C8 @ case 51
 	.4byte _0806E0C8 @ case 52
 	.4byte _0806E0C8 @ case 53
 	.4byte _0806E0C8 @ case 54
-	.4byte _0806E0BE @ case 55
-	.4byte _0806E0BE @ case 56
-	.4byte _0806E0BE @ case 57
-	.4byte _0806E0BE @ case 58
-	.4byte _0806E0BE @ case 59
-	.4byte _0806E0BE @ case 60
-	.4byte _0806E0BE @ case 61
-_0806E058:
+	.4byte .LGetBattleBGM_Case55_56_57_58_59_60_61 @ case 55
+	.4byte .LGetBattleBGM_Case55_56_57_58_59_60_61 @ case 56
+	.4byte .LGetBattleBGM_Case55_56_57_58_59_60_61 @ case 57
+	.4byte .LGetBattleBGM_Case55_56_57_58_59_60_61 @ case 58
+	.4byte .LGetBattleBGM_Case55_56_57_58_59_60_61 @ case 59
+	.4byte .LGetBattleBGM_Case55_56_57_58_59_60_61 @ case 60
+	.4byte .LGetBattleBGM_Case55_56_57_58_59_60_61 @ case 61
+.LGetBattleBGM_Case10_50:
 	ldr r0, _0806E05C
 	b _0806E0D2
 	.align 2, 0
 _0806E05C: .4byte 0x000001E3
-_0806E060:
+.LGetBattleBGM_Case0_6_8_46:
 	ldr r0, _0806E064
 	b _0806E0D2
 	.align 2, 0
 _0806E064: .4byte 0x000001DB
-_0806E068:
+.LGetBattleBGM_Case29:
 	ldr r0, _0806E06C
 	b _0806E0D2
 	.align 2, 0
 _0806E06C: .4byte 0x000001DD
-_0806E070:
+.LGetBattleBGM_Case35:
 	movs r0, #0xef
 	lsls r0, r0, #1
 	b _0806E0D2
-_0806E076:
+.LGetBattleBGM_Case47:
 	ldr r0, _0806E088
 	ldr r0, [r0]
 	ldr r1, _0806E08C
@@ -13689,11 +13689,11 @@ _0806E094:
 _0806E0AC: .4byte 0x0203886A
 _0806E0B0: .4byte 0x082E3840
 _0806E0B4: .4byte 0x085ABC7E
-_0806E0B8:
+.LGetBattleBGM_Case28:
 	movs r0, #0xf1
 	lsls r0, r0, #1
 	b _0806E0D2
-_0806E0BE:
+.LGetBattleBGM_Case55_56_57_58_59_60_61:
 	ldr r0, _0806E0C4
 	b _0806E0D2
 	.align 2, 0

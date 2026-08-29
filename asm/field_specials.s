@@ -460,29 +460,29 @@ _0813809C: .4byte 0x0000404A
 _081380A0: .4byte 0x000040B4
 _081380A4: .4byte 0x081380A8
 _081380A8: @ jump table
-	.4byte _081380D0 @ case 0
-	.4byte _081380E0 @ case 1
-	.4byte _081380D4 @ case 2
-	.4byte _081380D8 @ case 3
-	.4byte _081380D8 @ case 4
-	.4byte _081380DC @ case 5
-	.4byte _08138108 @ case 6
-	.4byte _081380D0 @ case 7
-	.4byte _081380D4 @ case 8
-	.4byte _081380DC @ case 9
-_081380D0:
+	.4byte .LGetSSTidalLocation_Case0_7 @ case 0
+	.4byte .LGetSSTidalLocation_Case1 @ case 1
+	.4byte .LGetSSTidalLocation_Case2_8 @ case 2
+	.4byte .LGetSSTidalLocation_Case3_4 @ case 3
+	.4byte .LGetSSTidalLocation_Case3_4 @ case 4
+	.4byte .LGetSSTidalLocation_Case5_9 @ case 5
+	.4byte .LGetSSTidalLocation_Case6 @ case 6
+	.4byte .LGetSSTidalLocation_Case0_7 @ case 7
+	.4byte .LGetSSTidalLocation_Case2_8 @ case 8
+	.4byte .LGetSSTidalLocation_Case5_9 @ case 9
+.LGetSSTidalLocation_Case0_7:
 	movs r0, #1
 	b _0813813E
-_081380D4:
+.LGetSSTidalLocation_Case2_8:
 	movs r0, #4
 	b _0813813E
-_081380D8:
+.LGetSSTidalLocation_Case3_4:
 	movs r0, #2
 	b _0813813E
-_081380DC:
+.LGetSSTidalLocation_Case5_9:
 	movs r0, #3
 	b _0813813E
-_081380E0:
+.LGetSSTidalLocation_Case1:
 	ldrh r0, [r4]
 	cmp r0, #0x3b
 	bhi _081380F0
@@ -505,7 +505,7 @@ _081380FE:
 	ldrh r0, [r4]
 	subs r0, #0x8c
 	b _08138130
-_08138108:
+.LGetSSTidalLocation_Case6:
 	ldrh r0, [r4]
 	cmp r0, #0x41
 	bhi _08138118
@@ -1176,164 +1176,164 @@ _081385CA:
 _081385D4: .4byte 0xFFFFFDE6
 _081385D8: .4byte 0x081385DC
 _081385DC: @ jump table
-	.4byte _08138762 @ case 0
+	.4byte .LMauvilleGymSpecial2_Case0 @ case 0
 	.4byte _081387A4 @ case 1
 	.4byte _081387A4 @ case 2
 	.4byte _081387A4 @ case 3
 	.4byte _081387A4 @ case 4
 	.4byte _081387A4 @ case 5
-	.4byte _081386BC @ case 6
-	.4byte _081386C2 @ case 7
-	.4byte _081386FC @ case 8
-	.4byte _08138704 @ case 9
+	.4byte .LMauvilleGymSpecial2_Case6 @ case 6
+	.4byte .LMauvilleGymSpecial2_Case7 @ case 7
+	.4byte .LMauvilleGymSpecial2_Case8 @ case 8
+	.4byte .LMauvilleGymSpecial2_Case9 @ case 9
 	.4byte _081387A4 @ case 10
 	.4byte _081387A4 @ case 11
 	.4byte _081387A4 @ case 12
 	.4byte _081387A4 @ case 13
-	.4byte _081386CC @ case 14
-	.4byte _081386D2 @ case 15
-	.4byte _0813870C @ case 16
-	.4byte _08138714 @ case 17
+	.4byte .LMauvilleGymSpecial2_Case14 @ case 14
+	.4byte .LMauvilleGymSpecial2_Case15 @ case 15
+	.4byte .LMauvilleGymSpecial2_Case16 @ case 16
+	.4byte .LMauvilleGymSpecial2_Case17 @ case 17
 	.4byte _081387A4 @ case 18
 	.4byte _081387A4 @ case 19
 	.4byte _081387A4 @ case 20
 	.4byte _081387A4 @ case 21
-	.4byte _081386DC @ case 22
-	.4byte _081386E2 @ case 23
-	.4byte _0813871C @ case 24
-	.4byte _08138724 @ case 25
+	.4byte .LMauvilleGymSpecial2_Case22 @ case 22
+	.4byte .LMauvilleGymSpecial2_Case23 @ case 23
+	.4byte .LMauvilleGymSpecial2_Case24 @ case 24
+	.4byte .LMauvilleGymSpecial2_Case25 @ case 25
 	.4byte _081387A4 @ case 26
 	.4byte _081387A4 @ case 27
 	.4byte _081387A4 @ case 28
 	.4byte _081387A4 @ case 29
-	.4byte _081386EC @ case 30
-	.4byte _081386F4 @ case 31
-	.4byte _0813872C @ case 32
-	.4byte _08138734 @ case 33
+	.4byte .LMauvilleGymSpecial2_Case30 @ case 30
+	.4byte .LMauvilleGymSpecial2_Case31 @ case 31
+	.4byte .LMauvilleGymSpecial2_Case32 @ case 32
+	.4byte .LMauvilleGymSpecial2_Case33 @ case 33
 	.4byte _081387A4 @ case 34
 	.4byte _081387A4 @ case 35
 	.4byte _081387A4 @ case 36
 	.4byte _081387A4 @ case 37
-	.4byte _0813873C @ case 38
-	.4byte _0813874C @ case 39
-	.4byte _0813875C @ case 40
-	.4byte _08138784 @ case 41
+	.4byte .LMauvilleGymSpecial2_Case38 @ case 38
+	.4byte .LMauvilleGymSpecial2_Case39 @ case 39
+	.4byte .LMauvilleGymSpecial2_Case40 @ case 40
+	.4byte .LMauvilleGymSpecial2_Case41 @ case 41
 	.4byte _081387A4 @ case 42
 	.4byte _081387A4 @ case 43
 	.4byte _081387A4 @ case 44
 	.4byte _081387A4 @ case 45
-	.4byte _08138744 @ case 46
-	.4byte _08138754 @ case 47
+	.4byte .LMauvilleGymSpecial2_Case46 @ case 46
+	.4byte .LMauvilleGymSpecial2_Case47 @ case 47
 	.4byte _081387A4 @ case 48
 	.4byte _081387A4 @ case 49
 	.4byte _081387A4 @ case 50
 	.4byte _081387A4 @ case 51
 	.4byte _081387A4 @ case 52
 	.4byte _081387A4 @ case 53
-	.4byte _0813879A @ case 54
-	.4byte _0813878C @ case 55
-_081386BC:
+	.4byte .LMauvilleGymSpecial2_Case54 @ case 54
+	.4byte .LMauvilleGymSpecial2_Case55 @ case 55
+.LMauvilleGymSpecial2_Case6:
 	movs r2, #0x8c
 	lsls r2, r2, #2
 	b _08138790
-_081386C2:
+.LMauvilleGymSpecial2_Case7:
 	ldr r2, _081386C8
 	b _08138790
 	.align 2, 0
 _081386C8: .4byte 0x00000231
-_081386CC:
+.LMauvilleGymSpecial2_Case14:
 	movs r2, #0x8e
 	lsls r2, r2, #2
 	b _08138790
-_081386D2:
+.LMauvilleGymSpecial2_Case15:
 	ldr r2, _081386D8
 	b _08138790
 	.align 2, 0
 _081386D8: .4byte 0x00000239
-_081386DC:
+.LMauvilleGymSpecial2_Case22:
 	movs r2, #0x88
 	lsls r2, r2, #2
 	b _08138790
-_081386E2:
+.LMauvilleGymSpecial2_Case23:
 	ldr r2, _081386E8
 	b _08138790
 	.align 2, 0
 _081386E8: .4byte 0x00000221
-_081386EC:
+.LMauvilleGymSpecial2_Case30:
 	ldr r2, _081386F0
 	b _08138790
 	.align 2, 0
 _081386F0: .4byte 0x00000E28
-_081386F4:
+.LMauvilleGymSpecial2_Case31:
 	ldr r2, _081386F8
 	b _08138790
 	.align 2, 0
 _081386F8: .4byte 0x00000E29
-_081386FC:
+.LMauvilleGymSpecial2_Case8:
 	ldr r2, _08138700
 	b _08138790
 	.align 2, 0
 _08138700: .4byte 0x00000232
-_08138704:
+.LMauvilleGymSpecial2_Case9:
 	ldr r2, _08138708
 	b _08138790
 	.align 2, 0
 _08138708: .4byte 0x00000233
-_0813870C:
+.LMauvilleGymSpecial2_Case16:
 	ldr r2, _08138710
 	b _08138790
 	.align 2, 0
 _08138710: .4byte 0x0000023A
-_08138714:
+.LMauvilleGymSpecial2_Case17:
 	ldr r2, _08138718
 	b _08138790
 	.align 2, 0
 _08138718: .4byte 0x0000023B
-_0813871C:
+.LMauvilleGymSpecial2_Case24:
 	ldr r2, _08138720
 	b _08138790
 	.align 2, 0
 _08138720: .4byte 0x00000222
-_08138724:
+.LMauvilleGymSpecial2_Case25:
 	ldr r2, _08138728
 	b _08138790
 	.align 2, 0
 _08138728: .4byte 0x00000223
-_0813872C:
+.LMauvilleGymSpecial2_Case32:
 	ldr r2, _08138730
 	b _08138790
 	.align 2, 0
 _08138730: .4byte 0x00000E2A
-_08138734:
+.LMauvilleGymSpecial2_Case33:
 	ldr r2, _08138738
 	b _08138790
 	.align 2, 0
 _08138738: .4byte 0x00000E2B
-_0813873C:
+.LMauvilleGymSpecial2_Case38:
 	ldr r2, _08138740
 	b _08138790
 	.align 2, 0
 _08138740: .4byte 0x00000E42
-_08138744:
+.LMauvilleGymSpecial2_Case46:
 	ldr r2, _08138748
 	b _08138790
 	.align 2, 0
 _08138748: .4byte 0x0000021A
-_0813874C:
+.LMauvilleGymSpecial2_Case39:
 	ldr r2, _08138750
 	b _08138790
 	.align 2, 0
 _08138750: .4byte 0x00000E43
-_08138754:
+.LMauvilleGymSpecial2_Case47:
 	ldr r2, _08138758
 	b _08138790
 	.align 2, 0
 _08138758: .4byte 0x0000021A
-_0813875C:
+.LMauvilleGymSpecial2_Case40:
 	movs r2, #0xe4
 	lsls r2, r2, #4
 	b _08138790
-_08138762:
+.LMauvilleGymSpecial2_Case0:
 	subs r1, r5, #1
 	adds r0, r4, #0
 	bl MapGridGetMetatileIdAt
@@ -1350,12 +1350,12 @@ _0813877C:
 	b _08138790
 	.align 2, 0
 _08138780: .4byte 0x00000E49
-_08138784:
+.LMauvilleGymSpecial2_Case41:
 	ldr r2, _08138788
 	b _08138790
 	.align 2, 0
 _08138788: .4byte 0x00000E41
-_0813878C:
+.LMauvilleGymSpecial2_Case55:
 	movs r2, #0xe5
 	lsls r2, r2, #4
 _08138790:
@@ -1363,7 +1363,7 @@ _08138790:
 	adds r1, r5, #0
 	bl MapGridSetMetatileIdAt
 	b _081387A4
-_0813879A:
+.LMauvilleGymSpecial2_Case54:
 	ldr r2, _081387BC
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -1425,18 +1425,18 @@ _08138800: .4byte 0x00000206
 _08138804: .4byte 0xFFFFFDE0
 _08138808: .4byte 0x0813880C
 _0813880C: @ jump table
-	.4byte _081388D0 @ case 0
-	.4byte _081388D6 @ case 1
-	.4byte _081388F0 @ case 2
-	.4byte _081388F8 @ case 3
+	.4byte .LMauvilleGymSpecial3_Case0 @ case 0
+	.4byte .LMauvilleGymSpecial3_Case1 @ case 1
+	.4byte .LMauvilleGymSpecial3_Case2 @ case 2
+	.4byte .LMauvilleGymSpecial3_Case3 @ case 3
 	.4byte _0813893A @ case 4
 	.4byte _0813893A @ case 5
 	.4byte _0813893A @ case 6
 	.4byte _0813893A @ case 7
-	.4byte _081388E0 @ case 8
-	.4byte _081388E6 @ case 9
-	.4byte _08138900 @ case 10
-	.4byte _08138908 @ case 11
+	.4byte .LMauvilleGymSpecial3_Case8 @ case 8
+	.4byte .LMauvilleGymSpecial3_Case9 @ case 9
+	.4byte .LMauvilleGymSpecial3_Case10 @ case 10
+	.4byte .LMauvilleGymSpecial3_Case11 @ case 11
 	.4byte _0813893A @ case 12
 	.4byte _0813893A @ case 13
 	.4byte _0813893A @ case 14
@@ -1457,72 +1457,72 @@ _0813880C: @ jump table
 	.4byte _0813893A @ case 29
 	.4byte _0813893A @ case 30
 	.4byte _0813893A @ case 31
-	.4byte _08138910 @ case 32
-	.4byte _08138918 @ case 33
+	.4byte .LMauvilleGymSpecial3_Case32 @ case 32
+	.4byte .LMauvilleGymSpecial3_Case33 @ case 33
 	.4byte _0813893A @ case 34
 	.4byte _0813893A @ case 35
 	.4byte _0813893A @ case 36
 	.4byte _0813893A @ case 37
 	.4byte _0813893A @ case 38
 	.4byte _0813893A @ case 39
-	.4byte _08138920 @ case 40
-	.4byte _08138920 @ case 41
+	.4byte .LMauvilleGymSpecial3_Case40_41 @ case 40
+	.4byte .LMauvilleGymSpecial3_Case40_41 @ case 41
 	.4byte _0813893A @ case 42
 	.4byte _0813893A @ case 43
 	.4byte _0813893A @ case 44
 	.4byte _0813893A @ case 45
 	.4byte _0813893A @ case 46
 	.4byte _0813893A @ case 47
-	.4byte _08138930 @ case 48
-_081388D0:
+	.4byte .LMauvilleGymSpecial3_Case48 @ case 48
+.LMauvilleGymSpecial3_Case0:
 	movs r2, #0x8c
 	lsls r2, r2, #2
 	b _08138922
-_081388D6:
+.LMauvilleGymSpecial3_Case1:
 	ldr r2, _081388DC
 	b _08138922
 	.align 2, 0
 _081388DC: .4byte 0x00000231
-_081388E0:
+.LMauvilleGymSpecial3_Case8:
 	movs r2, #0x8e
 	lsls r2, r2, #2
 	b _08138922
-_081388E6:
+.LMauvilleGymSpecial3_Case9:
 	ldr r2, _081388EC
 	b _08138922
 	.align 2, 0
 _081388EC: .4byte 0x00000239
-_081388F0:
+.LMauvilleGymSpecial3_Case2:
 	ldr r2, _081388F4
 	b _08138922
 	.align 2, 0
 _081388F4: .4byte 0x00000232
-_081388F8:
+.LMauvilleGymSpecial3_Case3:
 	ldr r2, _081388FC
 	b _08138922
 	.align 2, 0
 _081388FC: .4byte 0x00000233
-_08138900:
+.LMauvilleGymSpecial3_Case10:
 	ldr r2, _08138904
 	b _08138922
 	.align 2, 0
 _08138904: .4byte 0x0000023A
-_08138908:
+.LMauvilleGymSpecial3_Case11:
 	ldr r2, _0813890C
 	b _08138922
 	.align 2, 0
 _0813890C: .4byte 0x0000023B
-_08138910:
+.LMauvilleGymSpecial3_Case32:
 	ldr r2, _08138914
 	b _08138922
 	.align 2, 0
 _08138914: .4byte 0x00000E42
-_08138918:
+.LMauvilleGymSpecial3_Case33:
 	ldr r2, _0813891C
 	b _08138922
 	.align 2, 0
 _0813891C: .4byte 0x00000E43
-_08138920:
+.LMauvilleGymSpecial3_Case40_41:
 	ldr r2, _0813892C
 _08138922:
 	adds r0, r4, #0
@@ -1531,7 +1531,7 @@ _08138922:
 	b _0813893A
 	.align 2, 0
 _0813892C: .4byte 0x0000021A
-_08138930:
+.LMauvilleGymSpecial3_Case48:
 	ldr r2, _08138950
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -1648,15 +1648,15 @@ PetalburgGymFunc: @ 0x081389E8
 	.align 2, 0
 _08138A0C: .4byte 0x08138A10
 _08138A10: @ jump table
-	.4byte _08138A30 @ case 0
-	.4byte _08138A42 @ case 1
-	.4byte _08138A54 @ case 2
-	.4byte _08138A66 @ case 3
-	.4byte _08138A74 @ case 4
-	.4byte _08138A8A @ case 5
-	.4byte _08138A96 @ case 6
-	.4byte _08138AA4 @ case 7
-_08138A30:
+	.4byte .LPetalburgGymFunc_Case0 @ case 0
+	.4byte .LPetalburgGymFunc_Case1 @ case 1
+	.4byte .LPetalburgGymFunc_Case2 @ case 2
+	.4byte .LPetalburgGymFunc_Case3 @ case 3
+	.4byte .LPetalburgGymFunc_Case4 @ case 4
+	.4byte .LPetalburgGymFunc_Case5 @ case 5
+	.4byte .LPetalburgGymFunc_Case6 @ case 6
+	.4byte .LPetalburgGymFunc_Case7 @ case 7
+.LPetalburgGymFunc_Case0:
 	movs r7, #2
 	mov r1, sp
 	movs r0, #1
@@ -1666,7 +1666,7 @@ _08138A30:
 	add r1, sp, #8
 	movs r0, #0x68
 	b _08138A84
-_08138A42:
+.LPetalburgGymFunc_Case1:
 	movs r7, #2
 	mov r1, sp
 	movs r0, #1
@@ -1676,7 +1676,7 @@ _08138A42:
 	add r1, sp, #8
 	movs r0, #0x4e
 	b _08138A84
-_08138A54:
+.LPetalburgGymFunc_Case2:
 	movs r7, #2
 	mov r1, sp
 	movs r0, #1
@@ -1686,7 +1686,7 @@ _08138A54:
 	add r1, sp, #8
 	movs r0, #0x5b
 	b _08138A84
-_08138A66:
+.LPetalburgGymFunc_Case3:
 	movs r7, #1
 	mov r1, sp
 	movs r0, #7
@@ -1694,7 +1694,7 @@ _08138A66:
 	add r1, sp, #8
 	movs r0, #0x27
 	b _08138AAE
-_08138A74:
+.LPetalburgGymFunc_Case4:
 	movs r7, #2
 	mov r1, sp
 	movs r0, #1
@@ -1707,14 +1707,14 @@ _08138A84:
 	strh r0, [r1]
 	strh r0, [r1, #2]
 	b _08138AB0
-_08138A8A:
+.LPetalburgGymFunc_Case5:
 	movs r7, #1
 	mov r0, sp
 	strh r7, [r0]
 	add r1, sp, #8
 	movs r0, #0x41
 	b _08138AAE
-_08138A96:
+.LPetalburgGymFunc_Case6:
 	movs r7, #1
 	mov r1, sp
 	movs r0, #7
@@ -1722,7 +1722,7 @@ _08138A96:
 	add r1, sp, #8
 	movs r0, #0xd
 	b _08138AAE
-_08138AA4:
+.LPetalburgGymFunc_Case7:
 	movs r7, #1
 	mov r0, sp
 	strh r7, [r0]
@@ -3866,24 +3866,24 @@ _08139A24: .4byte 0x03005AEC
 _08139A28: .4byte 0x08139A2C
 _08139A2C: @ jump table
 	.4byte _08139A58 @ case 0
-	.4byte _08139A44 @ case 1
-	.4byte _08139A48 @ case 2
-	.4byte _08139A4C @ case 3
-	.4byte _08139A50 @ case 4
-	.4byte _08139A54 @ case 5
-_08139A44:
+	.4byte .LSetDepartmentStoreFloorVar_Case1 @ case 1
+	.4byte .LSetDepartmentStoreFloorVar_Case2 @ case 2
+	.4byte .LSetDepartmentStoreFloorVar_Case3 @ case 3
+	.4byte .LSetDepartmentStoreFloorVar_Case4 @ case 4
+	.4byte .LSetDepartmentStoreFloorVar_Case5 @ case 5
+.LSetDepartmentStoreFloorVar_Case1:
 	movs r1, #5
 	b _08139A5A
-_08139A48:
+.LSetDepartmentStoreFloorVar_Case2:
 	movs r1, #6
 	b _08139A5A
-_08139A4C:
+.LSetDepartmentStoreFloorVar_Case3:
 	movs r1, #7
 	b _08139A5A
-_08139A50:
+.LSetDepartmentStoreFloorVar_Case4:
 	movs r1, #8
 	b _08139A5A
-_08139A54:
+.LSetDepartmentStoreFloorVar_Case5:
 	movs r1, #0xf
 	b _08139A5A
 _08139A58:
@@ -3929,31 +3929,31 @@ _08139A9C: .4byte 0x0203A82E
 _08139AA0: .4byte 0x03005AEC
 _08139AA4: .4byte 0x08139AA8
 _08139AA8: @ jump table
-	.4byte _08139ADA @ case 0
-	.4byte _08139AD2 @ case 1
-	.4byte _08139ACA @ case 2
-	.4byte _08139AC2 @ case 3
-	.4byte _08139ABC @ case 4
-_08139ABC:
+	.4byte .LGetDeptStoreDefaultFloorChoice_Case0 @ case 0
+	.4byte .LGetDeptStoreDefaultFloorChoice_Case1 @ case 1
+	.4byte .LGetDeptStoreDefaultFloorChoice_Case2 @ case 2
+	.4byte .LGetDeptStoreDefaultFloorChoice_Case3 @ case 3
+	.4byte .LGetDeptStoreDefaultFloorChoice_Case4 @ case 4
+.LGetDeptStoreDefaultFloorChoice_Case4:
 	movs r0, #0
 	strh r0, [r2]
 	b _08139AE0
-_08139AC2:
+.LGetDeptStoreDefaultFloorChoice_Case3:
 	movs r0, #0
 	strh r0, [r2]
 	movs r0, #1
 	b _08139AE0
-_08139ACA:
+.LGetDeptStoreDefaultFloorChoice_Case2:
 	movs r0, #0
 	strh r0, [r2]
 	movs r0, #2
 	b _08139AE0
-_08139AD2:
+.LGetDeptStoreDefaultFloorChoice_Case1:
 	movs r0, #0
 	strh r0, [r2]
 	movs r0, #3
 	b _08139AE0
-_08139ADA:
+.LGetDeptStoreDefaultFloorChoice_Case0:
 	movs r0, #0
 	strh r0, [r2]
 	movs r0, #4
@@ -4561,17 +4561,17 @@ _08139F70:
 _08139F7C: .4byte 0x0000402F
 _08139F80: .4byte 0x08139F84
 _08139F84: @ jump table
-	.4byte _08139FAC @ case 0
-	.4byte _08139FAC @ case 1
-	.4byte _08139FAC @ case 2
-	.4byte _08139FAC @ case 3
-	.4byte _08139FD0 @ case 4
-	.4byte _08139FF0 @ case 5
-	.4byte _0813A008 @ case 6
-	.4byte _0813A020 @ case 7
-	.4byte _0813A038 @ case 8
-	.4byte _0813A050 @ case 9
-_08139FAC:
+	.4byte .LShowFrontierManiacMessage_Case0_1_2_3 @ case 0
+	.4byte .LShowFrontierManiacMessage_Case0_1_2_3 @ case 1
+	.4byte .LShowFrontierManiacMessage_Case0_1_2_3 @ case 2
+	.4byte .LShowFrontierManiacMessage_Case0_1_2_3 @ case 3
+	.4byte .LShowFrontierManiacMessage_Case4 @ case 4
+	.4byte .LShowFrontierManiacMessage_Case5 @ case 5
+	.4byte .LShowFrontierManiacMessage_Case6 @ case 6
+	.4byte .LShowFrontierManiacMessage_Case7 @ case 7
+	.4byte .LShowFrontierManiacMessage_Case8 @ case 8
+	.4byte .LShowFrontierManiacMessage_Case9 @ case 9
+.LShowFrontierManiacMessage_Case0_1_2_3:
 	ldr r0, _08139FC8
 	ldr r0, [r0]
 	movs r3, #0xce
@@ -4589,7 +4589,7 @@ _08139FAC:
 	.align 2, 0
 _08139FC8: .4byte 0x03005AF0
 _08139FCC: .4byte 0x00000CE2
-_08139FD0:
+.LShowFrontierManiacMessage_Case4:
 	ldr r0, _08139FE8
 	ldr r0, [r0]
 	ldr r3, _08139FEC
@@ -4605,7 +4605,7 @@ _08139FDA:
 	.align 2, 0
 _08139FE8: .4byte 0x03005AF0
 _08139FEC: .4byte 0x00000D0C
-_08139FF0:
+.LShowFrontierManiacMessage_Case5:
 	ldr r0, _08139FFC
 	ldr r0, [r0]
 	ldr r1, _0813A000
@@ -4616,7 +4616,7 @@ _08139FF0:
 _08139FFC: .4byte 0x03005AF0
 _0813A000: .4byte 0x00000DE2
 _0813A004: .4byte 0x00000DE4
-_0813A008:
+.LShowFrontierManiacMessage_Case6:
 	ldr r0, _0813A014
 	ldr r0, [r0]
 	ldr r1, _0813A018
@@ -4627,7 +4627,7 @@ _0813A008:
 _0813A014: .4byte 0x03005AF0
 _0813A018: .4byte 0x00000DC8
 _0813A01C: .4byte 0x00000DCA
-_0813A020:
+.LShowFrontierManiacMessage_Case7:
 	ldr r0, _0813A02C
 	ldr r0, [r0]
 	ldr r1, _0813A030
@@ -4638,7 +4638,7 @@ _0813A020:
 _0813A02C: .4byte 0x03005AF0
 _0813A030: .4byte 0x00000DDA
 _0813A034: .4byte 0x00000DDC
-_0813A038:
+.LShowFrontierManiacMessage_Case8:
 	ldr r0, _0813A044
 	ldr r0, [r0]
 	ldr r1, _0813A048
@@ -4649,7 +4649,7 @@ _0813A038:
 _0813A044: .4byte 0x03005AF0
 _0813A048: .4byte 0x00000E04
 _0813A04C: .4byte 0x00000E06
-_0813A050:
+.LShowFrontierManiacMessage_Case9:
 	ldr r0, _0813A068
 	ldr r0, [r0]
 	ldr r1, _0813A06C
@@ -4820,20 +4820,20 @@ _0813A198: .4byte 0x03005B60
 _0813A19C: .4byte 0x02037280
 _0813A1A0: .4byte 0x0813A1A4
 _0813A1A4: @ jump table
-	.4byte _0813A1D8 @ case 0
-	.4byte _0813A1E6 @ case 1
-	.4byte _0813A1FE @ case 2
-	.4byte _0813A212 @ case 3
-	.4byte _0813A22C @ case 4
-	.4byte _0813A244 @ case 5
-	.4byte _0813A25E @ case 6
-	.4byte _0813A278 @ case 7
-	.4byte _0813A296 @ case 8
-	.4byte _0813A2B0 @ case 9
-	.4byte _0813A2B0 @ case 10
-	.4byte _0813A2CA @ case 11
-	.4byte _0813A2E4 @ case 12
-_0813A1D8:
+	.4byte .LShowScrollableMultichoice_Case0 @ case 0
+	.4byte .LShowScrollableMultichoice_Case1 @ case 1
+	.4byte .LShowScrollableMultichoice_Case2 @ case 2
+	.4byte .LShowScrollableMultichoice_Case3 @ case 3
+	.4byte .LShowScrollableMultichoice_Case4 @ case 4
+	.4byte .LShowScrollableMultichoice_Case5 @ case 5
+	.4byte .LShowScrollableMultichoice_Case6 @ case 6
+	.4byte .LShowScrollableMultichoice_Case7 @ case 7
+	.4byte .LShowScrollableMultichoice_Case8 @ case 8
+	.4byte .LShowScrollableMultichoice_Case9_10 @ case 9
+	.4byte .LShowScrollableMultichoice_Case9_10 @ case 10
+	.4byte .LShowScrollableMultichoice_Case11 @ case 11
+	.4byte .LShowScrollableMultichoice_Case12 @ case 12
+.LShowScrollableMultichoice_Case0:
 	movs r1, #0
 	movs r0, #1
 	strh r0, [r3, #8]
@@ -4841,7 +4841,7 @@ _0813A1D8:
 	strh r0, [r3, #0xc]
 	strh r0, [r3, #0xe]
 	b _0813A2F8
-_0813A1E6:
+.LShowScrollableMultichoice_Case1:
 	movs r1, #0
 	movs r0, #5
 	strh r0, [r3, #8]
@@ -4854,7 +4854,7 @@ _0813A1E6:
 	strh r0, [r3, #0x10]
 	movs r0, #0xa
 	b _0813A2FA
-_0813A1FE:
+.LShowScrollableMultichoice_Case2:
 	movs r2, #0
 	movs r0, #6
 	strh r0, [r3, #8]
@@ -4865,7 +4865,7 @@ _0813A1FE:
 	strh r0, [r3, #0xe]
 	movs r0, #7
 	b _0813A28C
-_0813A212:
+.LShowScrollableMultichoice_Case3:
 	movs r1, #0
 	movs r0, #6
 	strh r0, [r3, #8]
@@ -4879,7 +4879,7 @@ _0813A212:
 	strh r0, [r3, #0x10]
 	movs r0, #0xc
 	b _0813A2FA
-_0813A22C:
+.LShowScrollableMultichoice_Case4:
 	movs r1, #0
 	movs r0, #6
 	strh r0, [r3, #8]
@@ -4892,7 +4892,7 @@ _0813A22C:
 	strh r0, [r3, #0x10]
 	movs r0, #0xc
 	b _0813A2FA
-_0813A244:
+.LShowScrollableMultichoice_Case5:
 	movs r1, #0
 	movs r0, #6
 	strh r0, [r3, #8]
@@ -4906,7 +4906,7 @@ _0813A244:
 	strh r0, [r3, #0x10]
 	movs r0, #0xc
 	b _0813A2FA
-_0813A25E:
+.LShowScrollableMultichoice_Case6:
 	movs r1, #0
 	movs r0, #6
 	strh r0, [r3, #8]
@@ -4920,7 +4920,7 @@ _0813A25E:
 	strh r0, [r3, #0x10]
 	movs r0, #0xc
 	b _0813A2FA
-_0813A278:
+.LShowScrollableMultichoice_Case7:
 	movs r2, #0
 	movs r0, #6
 	strh r0, [r3, #8]
@@ -4937,7 +4937,7 @@ _0813A28C:
 	strh r2, [r3, #0x14]
 	strh r4, [r3, #0x26]
 	b _0813A30E
-_0813A296:
+.LShowScrollableMultichoice_Case8:
 	movs r1, #0
 	movs r0, #6
 	strh r0, [r3, #8]
@@ -4951,7 +4951,7 @@ _0813A296:
 	strh r0, [r3, #0x10]
 	movs r0, #0xc
 	b _0813A2FA
-_0813A2B0:
+.LShowScrollableMultichoice_Case9_10:
 	movs r1, #0
 	movs r0, #6
 	strh r0, [r3, #8]
@@ -4965,7 +4965,7 @@ _0813A2B0:
 	strh r0, [r3, #0x10]
 	movs r0, #0xc
 	b _0813A2FA
-_0813A2CA:
+.LShowScrollableMultichoice_Case11:
 	movs r1, #0
 	movs r0, #6
 	strh r0, [r3, #8]
@@ -4979,7 +4979,7 @@ _0813A2CA:
 	strh r0, [r3, #0x10]
 	movs r0, #0xc
 	b _0813A2FA
-_0813A2E4:
+.LShowScrollableMultichoice_Case12:
 	movs r1, #0
 	movs r0, #6
 	strh r0, [r3, #8]
@@ -7408,17 +7408,17 @@ _0813B5CE:
 _0813B5D8: .4byte 0x03005B60
 _0813B5DC: .4byte 0x0813B5E0
 _0813B5E0: @ jump table
-	.4byte _0813B608 @ case 0
-	.4byte _0813B61C @ case 1
-	.4byte _0813B64C @ case 2
-	.4byte _0813B6EC @ case 3
-	.4byte _0813B71C @ case 4
-	.4byte _0813B760 @ case 5
-	.4byte _0813B79C @ case 6
-	.4byte _0813B7AA @ case 7
-	.4byte _0813B7BC @ case 8
-	.4byte _0813B7E0 @ case 9
-_0813B608:
+	.4byte .LTask_LinkRetireStatusWithBattleTowerPartner_Case0 @ case 0
+	.4byte .LTask_LinkRetireStatusWithBattleTowerPartner_Case1 @ case 1
+	.4byte .LTask_LinkRetireStatusWithBattleTowerPartner_Case2 @ case 2
+	.4byte .LTask_LinkRetireStatusWithBattleTowerPartner_Case3 @ case 3
+	.4byte .LTask_LinkRetireStatusWithBattleTowerPartner_Case4 @ case 4
+	.4byte .LTask_LinkRetireStatusWithBattleTowerPartner_Case5 @ case 5
+	.4byte .LTask_LinkRetireStatusWithBattleTowerPartner_Case6 @ case 6
+	.4byte .LTask_LinkRetireStatusWithBattleTowerPartner_Case7 @ case 7
+	.4byte .LTask_LinkRetireStatusWithBattleTowerPartner_Case8 @ case 8
+	.4byte .LTask_LinkRetireStatusWithBattleTowerPartner_Case9 @ case 9
+.LTask_LinkRetireStatusWithBattleTowerPartner_Case0:
 	ldr r0, _0813B618
 	bl FuncIsActiveTask
 	lsls r0, r0, #0x18
@@ -7429,7 +7429,7 @@ _0813B616:
 	b _0813B7C8
 	.align 2, 0
 _0813B618: .4byte 0x080B3251
-_0813B61C:
+.LTask_LinkRetireStatusWithBattleTowerPartner_Case1:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -7452,7 +7452,7 @@ _0813B636:
 	b _0813B740
 	.align 2, 0
 _0813B648: .4byte 0x02037280
-_0813B64C:
+.LTask_LinkRetireStatusWithBattleTowerPartner_Case2:
 	bl GetBlockReceivedStatus
 	movs r1, #2
 	ands r1, r0
@@ -7529,7 +7529,7 @@ _0813B6E4:
 	b _0813B7C8
 	.align 2, 0
 _0813B6E8: .4byte 0x02037290
-_0813B6EC:
+.LTask_LinkRetireStatusWithBattleTowerPartner_Case3:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -7550,7 +7550,7 @@ _0813B6FA:
 	b _0813B740
 	.align 2, 0
 _0813B718: .4byte 0x02037290
-_0813B71C:
+.LTask_LinkRetireStatusWithBattleTowerPartner_Case4:
 	bl GetBlockReceivedStatus
 	movs r1, #1
 	ands r1, r0
@@ -7580,7 +7580,7 @@ _0813B740:
 _0813B754: .4byte 0x02037290
 _0813B758: .4byte 0x0202207C
 _0813B75C: .4byte 0x03005B60
-_0813B760:
+.LTask_LinkRetireStatusWithBattleTowerPartner_Case5:
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -7606,14 +7606,14 @@ _0813B784:
 	.align 2, 0
 _0813B794: .4byte 0x02037290
 _0813B798: .4byte 0x08226D61
-_0813B79C:
+.LTask_LinkRetireStatusWithBattleTowerPartner_Case6:
 	movs r0, #0
 	bl IsTextPrinterActive
 	lsls r0, r0, #0x10
 	cmp r0, #0
 	bne _0813B7FE
 	b _0813B7C8
-_0813B7AA:
+.LTask_LinkRetireStatusWithBattleTowerPartner_Case7:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -7621,7 +7621,7 @@ _0813B7AA:
 	bne _0813B7FE
 	bl SetLinkStandbyCallback
 	b _0813B7C8
-_0813B7BC:
+.LTask_LinkRetireStatusWithBattleTowerPartner_Case8:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -7639,7 +7639,7 @@ _0813B7C8:
 	b _0813B7FE
 	.align 2, 0
 _0813B7DC: .4byte 0x03005B60
-_0813B7E0:
+.LTask_LinkRetireStatusWithBattleTowerPartner_Case9:
 	ldr r0, _0813B804
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -8462,29 +8462,29 @@ _0813BE0C: .4byte 0x0813BE10
 _0813BE10: @ jump table
 	.4byte _0813BE4C @ case 0
 	.4byte _0813BE4C @ case 1
-	.4byte _0813BE30 @ case 2
-	.4byte _0813BE36 @ case 3
-	.4byte _0813BE3C @ case 4
-	.4byte _0813BE42 @ case 5
-	.4byte _0813BE48 @ case 6
+	.4byte .LBufferStreakTrainerText_Case2 @ case 2
+	.4byte .LBufferStreakTrainerText_Case3 @ case 3
+	.4byte .LBufferStreakTrainerText_Case4 @ case 4
+	.4byte .LBufferStreakTrainerText_Case5 @ case 5
+	.4byte .LBufferStreakTrainerText_Case6 @ case 6
 	.4byte _0813BE4C @ case 7
-_0813BE30:
+.LBufferStreakTrainerText_Case2:
 	movs r3, #0
 	movs r2, #3
 	b _0813BE4C
-_0813BE36:
+.LBufferStreakTrainerText_Case3:
 	movs r3, #0
 	movs r2, #1
 	b _0813BE4C
-_0813BE3C:
+.LBufferStreakTrainerText_Case4:
 	movs r3, #1
 	movs r2, #0
 	b _0813BE4C
-_0813BE42:
+.LBufferStreakTrainerText_Case5:
 	movs r3, #0
 	movs r2, #4
 	b _0813BE4C
-_0813BE48:
+.LBufferStreakTrainerText_Case6:
 	movs r3, #1
 	movs r2, #5
 _0813BE4C:
@@ -8523,12 +8523,12 @@ BufferFanClubTrainerName_: @ 0x0813BE68
 _0813BE88: .4byte 0x0813BE8C
 _0813BE8C: @ jump table
 	.4byte _0813BF08 @ case 0
-	.4byte _0813BEA4 @ case 1
-	.4byte _0813BEB8 @ case 2
-	.4byte _0813BECC @ case 3
-	.4byte _0813BEE0 @ case 4
-	.4byte _0813BEF4 @ case 5
-_0813BEA4:
+	.4byte .LBufferFanClubTrainerName__Case1 @ case 1
+	.4byte .LBufferFanClubTrainerName__Case2 @ case 2
+	.4byte .LBufferFanClubTrainerName__Case3 @ case 3
+	.4byte .LBufferFanClubTrainerName__Case4 @ case 4
+	.4byte .LBufferFanClubTrainerName__Case5 @ case 5
+.LBufferFanClubTrainerName__Case1:
 	ldr r0, _0813BEB0
 	ldr r1, _0813BEB4
 	bl StringCopy
@@ -8536,7 +8536,7 @@ _0813BEA4:
 	.align 2, 0
 _0813BEB0: .4byte 0x02021C40
 _0813BEB4: .4byte 0x085CA9E8
-_0813BEB8:
+.LBufferFanClubTrainerName__Case2:
 	ldr r0, _0813BEC4
 	ldr r1, _0813BEC8
 	bl StringCopy
@@ -8544,7 +8544,7 @@ _0813BEB8:
 	.align 2, 0
 _0813BEC4: .4byte 0x02021C40
 _0813BEC8: .4byte 0x085CA9EC
-_0813BECC:
+.LBufferFanClubTrainerName__Case3:
 	ldr r0, _0813BED8
 	ldr r1, _0813BEDC
 	bl StringCopy
@@ -8552,7 +8552,7 @@ _0813BECC:
 	.align 2, 0
 _0813BED8: .4byte 0x02021C40
 _0813BEDC: .4byte 0x085CA9F0
-_0813BEE0:
+.LBufferFanClubTrainerName__Case4:
 	ldr r0, _0813BEEC
 	ldr r1, _0813BEF0
 	bl StringCopy
@@ -8560,7 +8560,7 @@ _0813BEE0:
 	.align 2, 0
 _0813BEEC: .4byte 0x02021C40
 _0813BEF0: .4byte 0x085CA9F3
-_0813BEF4:
+.LBufferFanClubTrainerName__Case5:
 	ldr r0, _0813BF00
 	ldr r1, _0813BF04
 	bl StringCopy

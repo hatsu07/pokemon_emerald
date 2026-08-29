@@ -1233,13 +1233,13 @@ _080F6A52:
 _080F6A5C: .4byte 0x03005B60
 _080F6A60: .4byte 0x080F6A64
 _080F6A64: @ jump table
-	.4byte _080F6A7C @ case 0
-	.4byte _080F6AA0 @ case 1
-	.4byte _080F6ABE @ case 2
-	.4byte _080F6AF8 @ case 3
-	.4byte _080F6B60 @ case 4
-	.4byte _080F6C0C @ case 5
-_080F6A7C:
+	.4byte .LTask_AnnounceWinner_Case0 @ case 0
+	.4byte .LTask_AnnounceWinner_Case1 @ case 1
+	.4byte .LTask_AnnounceWinner_Case2 @ case 2
+	.4byte .LTask_AnnounceWinner_Case3 @ case 3
+	.4byte .LTask_AnnounceWinner_Case4 @ case 4
+	.4byte .LTask_AnnounceWinner_Case5 @ case 5
+.LTask_AnnounceWinner_Case0:
 	ldr r0, _080F6A9C
 	ldr r0, [r0]
 	ldr r0, [r0]
@@ -1258,7 +1258,7 @@ _080F6A8A:
 	b _080F6C1C
 	.align 2, 0
 _080F6A9C: .4byte 0x02039D00
-_080F6AA0:
+.LTask_AnnounceWinner_Case1:
 	lsls r0, r5, #2
 	adds r0, r0, r5
 	lsls r0, r0, #3
@@ -1275,7 +1275,7 @@ _080F6AB8:
 	movs r0, #0
 	strh r0, [r1, #0xa]
 	b _080F6BE4
-_080F6ABE:
+.LTask_AnnounceWinner_Case2:
 	movs r4, #0
 	lsls r6, r5, #2
 	ldr r7, _080F6AEC
@@ -1302,7 +1302,7 @@ _080F6AC4:
 _080F6AEC: .4byte 0x03005B60
 _080F6AF0: .4byte 0x080F7C6D
 _080F6AF4: .4byte 0x02039BC0
-_080F6AF8:
+.LTask_AnnounceWinner_Case3:
 	ldr r0, _080F6B54
 	ldr r0, [r0]
 	ldr r0, [r0]
@@ -1355,7 +1355,7 @@ _080F6B48:
 _080F6B54: .4byte 0x02039D00
 _080F6B58: .4byte 0x080F7D4D
 _080F6B5C: .4byte 0x02039BC0
-_080F6B60:
+.LTask_AnnounceWinner_Case4:
 	lsls r1, r5, #2
 	adds r0, r1, r5
 	lsls r0, r0, #3
@@ -1433,7 +1433,7 @@ _080F6BFC: .4byte 0x085CC4C6
 _080F6C00: .4byte 0x02039D00
 _080F6C04: .4byte 0x0000FFFF
 _080F6C08: .4byte 0x03005B60
-_080F6C0C:
+.LTask_AnnounceWinner_Case5:
 	lsls r0, r5, #2
 	adds r0, r0, r5
 	lsls r0, r0, #3
@@ -1481,13 +1481,13 @@ _080F6C4C:
 _080F6C58: .4byte 0x03005B60
 _080F6C5C: .4byte 0x080F6C60
 _080F6C60: @ jump table
-	.4byte _080F6C78 @ case 0
-	.4byte _080F6DB0 @ case 1
-	.4byte _080F6E00 @ case 2
-	.4byte _080F6E14 @ case 3
-	.4byte _080F6E5C @ case 4
-	.4byte _080F6EA0 @ case 5
-_080F6C78:
+	.4byte .LTask_ShowWinnerMonBanner_Case0 @ case 0
+	.4byte .LTask_ShowWinnerMonBanner_Case1 @ case 1
+	.4byte .LTask_ShowWinnerMonBanner_Case2 @ case 2
+	.4byte .LTask_ShowWinnerMonBanner_Case3 @ case 3
+	.4byte .LTask_ShowWinnerMonBanner_Case4 @ case 4
+	.4byte .LTask_ShowWinnerMonBanner_Case5 @ case 5
+.LTask_ShowWinnerMonBanner_Case0:
 	ldr r1, _080F6CE4
 	movs r0, #0xf0
 	strh r0, [r1]
@@ -1624,7 +1624,7 @@ _080F6DA0: .4byte 0x08569324
 _080F6DA4: .4byte 0x0856932C
 _080F6DA8: .4byte 0x080F7F01
 _080F6DAC: .4byte 0x03005B60
-_080F6DB0:
+.LTask_ShowWinnerMonBanner_Case1:
 	lsls r0, r7, #2
 	adds r0, r0, r7
 	lsls r0, r0, #3
@@ -1667,7 +1667,7 @@ _080F6DDE:
 	b _080F6EC0
 	.align 2, 0
 _080F6DFC: .4byte 0x02022ADA
-_080F6E00:
+.LTask_ShowWinnerMonBanner_Case2:
 	ldr r0, _080F6E10
 	ldr r0, [r0]
 	ldr r0, [r0]
@@ -1677,7 +1677,7 @@ _080F6E00:
 	b _080F6E88
 	.align 2, 0
 _080F6E10: .4byte 0x02039D00
-_080F6E14:
+.LTask_ShowWinnerMonBanner_Case3:
 	lsls r0, r7, #2
 	adds r0, r0, r7
 	lsls r0, r0, #3
@@ -1711,7 +1711,7 @@ _080F6E14:
 _080F6E50: .4byte 0x020205AC
 _080F6E54: .4byte 0x02039D00
 _080F6E58: .4byte 0x080F7EB1
-_080F6E5C:
+.LTask_ShowWinnerMonBanner_Case4:
 	ldr r0, _080F6E98
 	ldr r0, [r0]
 	ldr r0, [r0]
@@ -1747,7 +1747,7 @@ _080F6E88:
 	.align 2, 0
 _080F6E98: .4byte 0x02039D00
 _080F6E9C: .4byte 0x02022ADA
-_080F6EA0:
+.LTask_ShowWinnerMonBanner_Case5:
 	ldr r0, _080F6ED0
 	ldr r0, [r0]
 	ldr r2, [r0]
@@ -5066,28 +5066,28 @@ _080F8834: .4byte 0x02024190
 _080F8838: .4byte 0x02039BCC
 _080F883C: .4byte 0x080F8840
 _080F8840: @ jump table
-	.4byte _080F8854 @ case 0
-	.4byte _080F885A @ case 1
-	.4byte _080F8860 @ case 2
-	.4byte _080F8866 @ case 3
-	.4byte _080F886C @ case 4
-_080F8854:
+	.4byte .LHasMonWonThisContestBefore_Case0 @ case 0
+	.4byte .LHasMonWonThisContestBefore_Case1 @ case 1
+	.4byte .LHasMonWonThisContestBefore_Case2 @ case 2
+	.4byte .LHasMonWonThisContestBefore_Case3 @ case 3
+	.4byte .LHasMonWonThisContestBefore_Case4 @ case 4
+.LHasMonWonThisContestBefore_Case0:
 	adds r0, r2, #0
 	movs r1, #0x32
 	b _080F8870
-_080F885A:
+.LHasMonWonThisContestBefore_Case1:
 	adds r0, r2, #0
 	movs r1, #0x33
 	b _080F8870
-_080F8860:
+.LHasMonWonThisContestBefore_Case2:
 	adds r0, r2, #0
 	movs r1, #0x34
 	b _080F8870
-_080F8866:
+.LHasMonWonThisContestBefore_Case3:
 	adds r0, r2, #0
 	movs r1, #0x35
 	b _080F8870
-_080F886C:
+.LHasMonWonThisContestBefore_Case4:
 	adds r0, r2, #0
 	movs r1, #0x36
 _080F8870:
@@ -5136,12 +5136,12 @@ _080F88B8: .4byte 0x02039BC5
 _080F88BC: .4byte 0x02039BCC
 _080F88C0: .4byte 0x080F88C4
 _080F88C4: @ jump table
-	.4byte _080F88D8 @ case 0
-	.4byte _080F8948 @ case 1
-	.4byte _080F89B4 @ case 2
-	.4byte _080F8A20 @ case 3
-	.4byte _080F8A88 @ case 4
-_080F88D8:
+	.4byte .LGiveMonContestRibbon_Case0 @ case 0
+	.4byte .LGiveMonContestRibbon_Case1 @ case 1
+	.4byte .LGiveMonContestRibbon_Case2 @ case 2
+	.4byte .LGiveMonContestRibbon_Case3 @ case 3
+	.4byte .LGiveMonContestRibbon_Case4 @ case 4
+.LGiveMonContestRibbon_Case0:
 	ldr r6, _080F893C
 	ldrb r0, [r6]
 	movs r5, #0x64
@@ -5194,7 +5194,7 @@ _080F892C:
 _080F893C: .4byte 0x02039BC4
 _080F8940: .4byte 0x02024190
 _080F8944: .4byte 0x02039BCE
-_080F8948:
+.LGiveMonContestRibbon_Case1:
 	mov r4, sp
 	ldr r7, _080F89A8
 	ldrb r0, [r7]
@@ -5246,7 +5246,7 @@ _080F899A:
 _080F89A8: .4byte 0x02039BC4
 _080F89AC: .4byte 0x02024190
 _080F89B0: .4byte 0x02039BCE
-_080F89B4:
+.LGiveMonContestRibbon_Case2:
 	mov r4, sp
 	ldr r7, _080F8A14
 	ldrb r0, [r7]
@@ -5296,7 +5296,7 @@ _080F89DE:
 _080F8A14: .4byte 0x02039BC4
 _080F8A18: .4byte 0x02024190
 _080F8A1C: .4byte 0x02039BCE
-_080F8A20:
+.LGiveMonContestRibbon_Case3:
 	mov r4, sp
 	ldr r7, _080F8A7C
 	ldrb r0, [r7]
@@ -5342,7 +5342,7 @@ _080F8A20:
 _080F8A7C: .4byte 0x02039BC4
 _080F8A80: .4byte 0x02024190
 _080F8A84: .4byte 0x02039BCE
-_080F8A88:
+.LGiveMonContestRibbon_Case4:
 	mov r4, sp
 	ldr r7, _080F8AE8
 	ldrb r0, [r7]

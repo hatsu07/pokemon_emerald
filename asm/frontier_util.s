@@ -49,17 +49,17 @@ _081A1670: .4byte 0x00000CA8
 _081A1674: .4byte 0x081A1678
 _081A1678: @ jump table
 	.4byte _081A16CA @ case 0
-	.4byte _081A168C @ case 1
-	.4byte _081A16B8 @ case 2
-	.4byte _081A1694 @ case 3
-	.4byte _081A1690 @ case 4
-_081A168C:
+	.4byte .LGetChallengeStatus_Case1 @ case 1
+	.4byte .LGetChallengeStatus_Case2 @ case 2
+	.4byte .LGetChallengeStatus_Case3 @ case 3
+	.4byte .LGetChallengeStatus_Case4 @ case 4
+.LGetChallengeStatus_Case1:
 	movs r0, #0
 	b _081A1696
-_081A1690:
+.LGetChallengeStatus_Case4:
 	movs r0, #0
 	b _081A1696
-_081A1694:
+.LGetChallengeStatus_Case3:
 	movs r0, #1
 _081A1696:
 	bl FrontierGamblerSetWonOrLost
@@ -75,7 +75,7 @@ _081A1696:
 	.align 2, 0
 _081A16B0: .4byte 0x03005AF0
 _081A16B4: .4byte 0x00000CA8
-_081A16B8:
+.LGetChallengeStatus_Case2:
 	movs r0, #0x80
 	lsls r0, r0, #7
 	ldr r1, _081A16D0
@@ -123,15 +123,15 @@ _081A1708: .4byte 0x000040CF
 _081A170C: .4byte 0x02037282
 _081A1710: .4byte 0x081A1714
 _081A1714: @ jump table
-	.4byte _081A1734 @ case 0
-	.4byte _081A1750 @ case 1
-	.4byte _081A1770 @ case 2
-	.4byte _081A178C @ case 3
+	.4byte .LGetFrontierData_Case0 @ case 0
+	.4byte .LGetFrontierData_Case1 @ case 1
+	.4byte .LGetFrontierData_Case2 @ case 2
+	.4byte .LGetFrontierData_Case3 @ case 3
 	.4byte _081A17FE @ case 4
-	.4byte _081A17A8 @ case 5
-	.4byte _081A17C0 @ case 6
-	.4byte _081A17E0 @ case 7
-_081A1734:
+	.4byte .LGetFrontierData_Case5 @ case 5
+	.4byte .LGetFrontierData_Case6 @ case 6
+	.4byte .LGetFrontierData_Case7 @ case 7
+.LGetFrontierData_Case0:
 	ldr r1, _081A1744
 	ldr r0, _081A1748
 	ldr r0, [r0]
@@ -144,7 +144,7 @@ _081A1734:
 _081A1744: .4byte 0x02037290
 _081A1748: .4byte 0x03005AF0
 _081A174C: .4byte 0x00000CA8
-_081A1750:
+.LGetFrontierData_Case1:
 	ldr r1, _081A1764
 	ldr r0, _081A1768
 	ldr r0, [r0]
@@ -159,7 +159,7 @@ _081A1750:
 _081A1764: .4byte 0x02037290
 _081A1768: .4byte 0x03005AF0
 _081A176C: .4byte 0x00000CA9
-_081A1770:
+.LGetFrontierData_Case2:
 	ldr r1, _081A1780
 	ldr r0, _081A1784
 	ldr r0, [r0]
@@ -172,7 +172,7 @@ _081A1770:
 _081A1780: .4byte 0x02037290
 _081A1784: .4byte 0x03005AF0
 _081A1788: .4byte 0x00000CB2
-_081A178C:
+.LGetFrontierData_Case3:
 	ldr r1, _081A179C
 	ldr r0, _081A17A0
 	ldr r0, [r0]
@@ -185,7 +185,7 @@ _081A178C:
 _081A179C: .4byte 0x02037290
 _081A17A0: .4byte 0x03005AF0
 _081A17A4: .4byte 0x00000CA9
-_081A17A8:
+.LGetFrontierData_Case5:
 	ldr r2, _081A17B8
 	ldr r1, _081A17BC
 	ldrb r0, [r1]
@@ -196,7 +196,7 @@ _081A17A8:
 	.align 2, 0
 _081A17B8: .4byte 0x02037290
 _081A17BC: .4byte 0x02023FDE
-_081A17C0:
+.LGetFrontierData_Case6:
 	ldr r1, _081A17D4
 	ldr r0, _081A17D8
 	ldr r0, [r0]
@@ -212,7 +212,7 @@ _081A17CE:
 _081A17D4: .4byte 0x02037290
 _081A17D8: .4byte 0x03005AF0
 _081A17DC: .4byte 0x00000CA9
-_081A17E0:
+.LGetFrontierData_Case7:
 	ldr r4, _081A1804
 	ldr r0, _081A1808
 	ldr r2, [r0]
@@ -269,15 +269,15 @@ _081A1840: .4byte 0x000040CF
 _081A1844: .4byte 0x02037282
 _081A1848: .4byte 0x081A184C
 _081A184C: @ jump table
-	.4byte _081A186C @ case 0
-	.4byte _081A1888 @ case 1
-	.4byte _081A18B4 @ case 2
-	.4byte _081A18D0 @ case 3
-	.4byte _081A18F8 @ case 4
+	.4byte .LSetFrontierData_Case0 @ case 0
+	.4byte .LSetFrontierData_Case1 @ case 1
+	.4byte .LSetFrontierData_Case2 @ case 2
+	.4byte .LSetFrontierData_Case3 @ case 3
+	.4byte .LSetFrontierData_Case4 @ case 4
 	.4byte _081A196C @ case 5
-	.4byte _081A1924 @ case 6
-	.4byte _081A1950 @ case 7
-_081A186C:
+	.4byte .LSetFrontierData_Case6 @ case 6
+	.4byte .LSetFrontierData_Case7 @ case 7
+.LSetFrontierData_Case0:
 	ldr r0, _081A187C
 	ldr r0, [r0]
 	ldr r1, _081A1880
@@ -290,7 +290,7 @@ _081A186C:
 _081A187C: .4byte 0x03005AF0
 _081A1880: .4byte 0x02037284
 _081A1884: .4byte 0x00000CA8
-_081A1888:
+.LSetFrontierData_Case1:
 	ldr r0, _081A18A8
 	ldr r2, [r0]
 	ldr r0, _081A18AC
@@ -310,7 +310,7 @@ _081A1888:
 _081A18A8: .4byte 0x03005AF0
 _081A18AC: .4byte 0x02037284
 _081A18B0: .4byte 0x00000CA9
-_081A18B4:
+.LSetFrontierData_Case2:
 	ldr r0, _081A18C4
 	ldr r0, [r0]
 	ldr r1, _081A18C8
@@ -323,7 +323,7 @@ _081A18B4:
 _081A18C4: .4byte 0x03005AF0
 _081A18C8: .4byte 0x02037284
 _081A18CC: .4byte 0x00000CB2
-_081A18D0:
+.LSetFrontierData_Case3:
 	ldr r0, _081A18EC
 	ldr r3, [r0]
 	ldr r0, _081A18F0
@@ -341,7 +341,7 @@ _081A18D0:
 _081A18EC: .4byte 0x03005AF0
 _081A18F0: .4byte 0x02037284
 _081A18F4: .4byte 0x00000CA9
-_081A18F8:
+.LSetFrontierData_Case4:
 	movs r2, #0
 	ldr r5, _081A1918
 	ldr r4, _081A191C
@@ -362,7 +362,7 @@ _081A1900:
 _081A1918: .4byte 0x03005AF0
 _081A191C: .4byte 0x00000CAA
 _081A1920: .4byte 0x0203CBC4
-_081A1924:
+.LSetFrontierData_Case6:
 	ldr r0, _081A1944
 	ldr r3, [r0]
 	ldr r0, _081A1948
@@ -384,7 +384,7 @@ _081A193C:
 _081A1944: .4byte 0x03005AF0
 _081A1948: .4byte 0x02037284
 _081A194C: .4byte 0x00000CA9
-_081A1950:
+.LSetFrontierData_Case7:
 	ldr r0, _081A1974
 	ldr r2, [r0]
 	movs r0, #0xd0
@@ -538,40 +538,40 @@ _081A1A64: .4byte 0x02037284
 _081A1A68: .4byte 0x02037282
 _081A1A6C: .4byte 0x081A1A70
 _081A1A70: @ jump table
-	.4byte _081A1A90 @ case 0
-	.4byte _081A1A98 @ case 1
-	.4byte _081A1AA0 @ case 2
-	.4byte _081A1AB6 @ case 3
-	.4byte _081A1AAE @ case 4
-	.4byte _081A1AA8 @ case 5
-	.4byte _081A1ABC @ case 6
-	.4byte _081A1AC2 @ case 7
-_081A1A90:
+	.4byte .LShowFacilityResultsWindow_Case0 @ case 0
+	.4byte .LShowFacilityResultsWindow_Case1 @ case 1
+	.4byte .LShowFacilityResultsWindow_Case2 @ case 2
+	.4byte .LShowFacilityResultsWindow_Case3 @ case 3
+	.4byte .LShowFacilityResultsWindow_Case4 @ case 4
+	.4byte .LShowFacilityResultsWindow_Case5 @ case 5
+	.4byte .LShowFacilityResultsWindow_Case6 @ case 6
+	.4byte .LShowFacilityResultsWindow_Case7 @ case 7
+.LShowFacilityResultsWindow_Case0:
 	ldrb r0, [r2]
 	bl ShowTowerResultsWindow
 	b _081A1AC6
-_081A1A98:
+.LShowFacilityResultsWindow_Case1:
 	ldrb r0, [r2]
 	bl ShowDomeResultsWindow
 	b _081A1AC6
-_081A1AA0:
+.LShowFacilityResultsWindow_Case2:
 	ldrb r0, [r2]
 	bl ShowPalaceResultsWindow
 	b _081A1AC6
-_081A1AA8:
+.LShowFacilityResultsWindow_Case5:
 	bl ShowPikeResultsWindow
 	b _081A1AC6
-_081A1AAE:
+.LShowFacilityResultsWindow_Case4:
 	ldrb r0, [r2]
 	bl ShowFactoryResultsWindow
 	b _081A1AC6
-_081A1AB6:
+.LShowFacilityResultsWindow_Case3:
 	bl ShowArenaResultsWindow
 	b _081A1AC6
-_081A1ABC:
+.LShowFacilityResultsWindow_Case6:
 	bl ShowPyramidResultsWindow
 	b _081A1AC6
-_081A1AC2:
+.LShowFacilityResultsWindow_Case7:
 	bl PrintHallRecords
 _081A1AC6:
 	pop {r0}
@@ -3135,14 +3135,14 @@ _081A2FD8: .4byte 0x000040CF
 _081A2FDC: .4byte 0x000040CE
 _081A2FE0: .4byte 0x081A2FE4
 _081A2FE4: @ jump table
-	.4byte _081A3000 @ case 0
-	.4byte _081A3138 @ case 1
-	.4byte _081A31A0 @ case 2
-	.4byte _081A3208 @ case 3
-	.4byte _081A3258 @ case 4
-	.4byte _081A32DA @ case 5
-	.4byte _081A3324 @ case 6
-_081A3000:
+	.4byte .LCheckPutFrontierTVShowOnAir_Case0 @ case 0
+	.4byte .LCheckPutFrontierTVShowOnAir_Case1 @ case 1
+	.4byte .LCheckPutFrontierTVShowOnAir_Case2 @ case 2
+	.4byte .LCheckPutFrontierTVShowOnAir_Case3 @ case 3
+	.4byte .LCheckPutFrontierTVShowOnAir_Case4 @ case 4
+	.4byte .LCheckPutFrontierTVShowOnAir_Case5 @ case 5
+	.4byte .LCheckPutFrontierTVShowOnAir_Case6 @ case 6
+.LCheckPutFrontierTVShowOnAir_Case0:
 	ldr r2, _081A30D0
 	mov r8, r2
 	ldr r1, [r2]
@@ -3298,7 +3298,7 @@ _081A3124:
 	movs r1, #4
 	bl TryPutFrontierTVShowOnAir
 	b _081A335E
-_081A3138:
+.LCheckPutFrontierTVShowOnAir_Case1:
 	ldr r7, _081A3184
 	ldr r0, [r7]
 	lsls r5, r5, #1
@@ -3350,7 +3350,7 @@ _081A3190:
 	movs r1, #6
 	bl TryPutFrontierTVShowOnAir
 	b _081A335E
-_081A31A0:
+.LCheckPutFrontierTVShowOnAir_Case2:
 	ldr r7, _081A31F0
 	ldr r0, [r7]
 	lsls r5, r5, #1
@@ -3402,7 +3402,7 @@ _081A31F8:
 	movs r1, #0xc
 	bl TryPutFrontierTVShowOnAir
 	b _081A335E
-_081A3208:
+.LCheckPutFrontierTVShowOnAir_Case3:
 	ldr r6, _081A324C
 	ldr r1, [r6]
 	lsls r4, r5, #1
@@ -3441,7 +3441,7 @@ _081A323A:
 _081A324C: .4byte 0x03005AF0
 _081A3250: .4byte 0x00000DDA
 _081A3254: .4byte 0x00000DDE
-_081A3258:
+.LCheckPutFrontierTVShowOnAir_Case4:
 	ldr r7, _081A32B4
 	mov sb, r7
 	mov r0, sb
@@ -3501,7 +3501,7 @@ _081A32C8:
 	movs r1, #8
 	bl TryPutFrontierTVShowOnAir
 	b _081A335E
-_081A32DA:
+.LCheckPutFrontierTVShowOnAir_Case5:
 	ldr r6, _081A3318
 	ldr r1, [r6]
 	lsls r4, r5, #1
@@ -3534,7 +3534,7 @@ _081A32DA:
 _081A3318: .4byte 0x03005AF0
 _081A331C: .4byte 0x00000E04
 _081A3320: .4byte 0x00000E08
-_081A3324:
+.LCheckPutFrontierTVShowOnAir_Case6:
 	ldr r6, _081A3370
 	ldr r1, [r6]
 	lsls r4, r5, #1
@@ -4097,14 +4097,14 @@ _081A3798: .4byte 0x000040CE
 _081A379C: .4byte 0x000040CF
 _081A37A0: .4byte 0x081A37A4
 _081A37A4: @ jump table
-	.4byte _081A37C0 @ case 0
-	.4byte _081A37D4 @ case 1
-	.4byte _081A37EC @ case 2
-	.4byte _081A3804 @ case 3
-	.4byte _081A3818 @ case 4
-	.4byte _081A3830 @ case 5
-	.4byte _081A3844 @ case 6
-_081A37C0:
+	.4byte .LGetCurrentFacilityWinStreak_Case0 @ case 0
+	.4byte .LGetCurrentFacilityWinStreak_Case1 @ case 1
+	.4byte .LGetCurrentFacilityWinStreak_Case2 @ case 2
+	.4byte .LGetCurrentFacilityWinStreak_Case3 @ case 3
+	.4byte .LGetCurrentFacilityWinStreak_Case4 @ case 4
+	.4byte .LGetCurrentFacilityWinStreak_Case5 @ case 5
+	.4byte .LGetCurrentFacilityWinStreak_Case6 @ case 6
+.LGetCurrentFacilityWinStreak_Case0:
 	ldr r0, _081A37D0
 	ldr r0, [r0]
 	lsls r1, r4, #1
@@ -4115,7 +4115,7 @@ _081A37C0:
 	b _081A384C
 	.align 2, 0
 _081A37D0: .4byte 0x03005AF0
-_081A37D4:
+.LGetCurrentFacilityWinStreak_Case1:
 	ldr r0, _081A37E4
 	ldr r0, [r0]
 	lsls r1, r4, #1
@@ -4126,7 +4126,7 @@ _081A37D4:
 	.align 2, 0
 _081A37E4: .4byte 0x03005AF0
 _081A37E8: .4byte 0x00000D0C
-_081A37EC:
+.LGetCurrentFacilityWinStreak_Case2:
 	ldr r0, _081A37FC
 	ldr r0, [r0]
 	lsls r1, r4, #1
@@ -4137,7 +4137,7 @@ _081A37EC:
 	.align 2, 0
 _081A37FC: .4byte 0x03005AF0
 _081A3800: .4byte 0x00000DC8
-_081A3804:
+.LGetCurrentFacilityWinStreak_Case3:
 	ldr r0, _081A3810
 	ldr r0, [r0]
 	lsls r1, r4, #1
@@ -4146,7 +4146,7 @@ _081A3804:
 	.align 2, 0
 _081A3810: .4byte 0x03005AF0
 _081A3814: .4byte 0x00000DDA
-_081A3818:
+.LGetCurrentFacilityWinStreak_Case4:
 	ldr r0, _081A3828
 	ldr r0, [r0]
 	lsls r1, r4, #1
@@ -4157,7 +4157,7 @@ _081A3818:
 	.align 2, 0
 _081A3828: .4byte 0x03005AF0
 _081A382C: .4byte 0x00000DE2
-_081A3830:
+.LGetCurrentFacilityWinStreak_Case5:
 	ldr r0, _081A383C
 	ldr r0, [r0]
 	lsls r1, r4, #1
@@ -4166,7 +4166,7 @@ _081A3830:
 	.align 2, 0
 _081A383C: .4byte 0x03005AF0
 _081A3840: .4byte 0x00000E04
-_081A3844:
+.LGetCurrentFacilityWinStreak_Case6:
 	ldr r0, _081A3854
 	ldr r0, [r0]
 	lsls r1, r4, #1
@@ -4303,14 +4303,14 @@ _081A3940: .4byte 0x000040CF
 _081A3944: .4byte 0x000040CE
 _081A3948: .4byte 0x081A394C
 _081A394C: @ jump table
-	.4byte _081A3968 @ case 0
-	.4byte _081A397C @ case 1
-	.4byte _081A3998 @ case 2
-	.4byte _081A39B0 @ case 3
-	.4byte _081A39C4 @ case 4
-	.4byte _081A39DC @ case 5
-	.4byte _081A39F8 @ case 6
-_081A3968:
+	.4byte .LGiveBattlePoints_Case0 @ case 0
+	.4byte .LGiveBattlePoints_Case1 @ case 1
+	.4byte .LGiveBattlePoints_Case2 @ case 2
+	.4byte .LGiveBattlePoints_Case3 @ case 3
+	.4byte .LGiveBattlePoints_Case4 @ case 4
+	.4byte .LGiveBattlePoints_Case5 @ case 5
+	.4byte .LGiveBattlePoints_Case6 @ case 6
+.LGiveBattlePoints_Case0:
 	ldr r0, _081A3978
 	ldr r0, [r0]
 	lsls r1, r4, #1
@@ -4321,7 +4321,7 @@ _081A3968:
 	b _081A3A00
 	.align 2, 0
 _081A3978: .4byte 0x03005AF0
-_081A397C:
+.LGiveBattlePoints_Case1:
 	ldr r0, _081A3990
 	ldr r0, [r0]
 	lsls r1, r4, #1
@@ -4335,7 +4335,7 @@ _081A397C:
 	.align 2, 0
 _081A3990: .4byte 0x03005AF0
 _081A3994: .4byte 0x00000D0C
-_081A3998:
+.LGiveBattlePoints_Case2:
 	ldr r0, _081A39A8
 	ldr r0, [r0]
 	lsls r1, r4, #1
@@ -4346,7 +4346,7 @@ _081A3998:
 	.align 2, 0
 _081A39A8: .4byte 0x03005AF0
 _081A39AC: .4byte 0x00000DC8
-_081A39B0:
+.LGiveBattlePoints_Case3:
 	ldr r0, _081A39BC
 	ldr r0, [r0]
 	lsls r1, r4, #1
@@ -4355,7 +4355,7 @@ _081A39B0:
 	.align 2, 0
 _081A39BC: .4byte 0x03005AF0
 _081A39C0: .4byte 0x00000DDA
-_081A39C4:
+.LGiveBattlePoints_Case4:
 	ldr r0, _081A39D4
 	ldr r0, [r0]
 	lsls r1, r4, #1
@@ -4366,7 +4366,7 @@ _081A39C4:
 	.align 2, 0
 _081A39D4: .4byte 0x03005AF0
 _081A39D8: .4byte 0x00000DE2
-_081A39DC:
+.LGiveBattlePoints_Case5:
 	ldr r0, _081A39F0
 	ldr r0, [r0]
 	lsls r1, r4, #1
@@ -4379,7 +4379,7 @@ _081A39DC:
 	.align 2, 0
 _081A39F0: .4byte 0x03005AF0
 _081A39F4: .4byte 0x00000E04
-_081A39F8:
+.LGiveBattlePoints_Case6:
 	ldr r0, _081A3AA0
 	ldr r0, [r0]
 	lsls r1, r4, #1
@@ -5033,14 +5033,14 @@ _081A3EF8: .4byte 0x000040CE
 _081A3EFC: .4byte 0x000040CF
 _081A3F00: .4byte 0x081A3F04
 _081A3F04: @ jump table
-	.4byte _081A3F20 @ case 0
-	.4byte _081A3F68 @ case 1
-	.4byte _081A3FA8 @ case 2
-	.4byte _081A3FC4 @ case 3
-	.4byte _081A3FD8 @ case 4
-	.4byte _081A3FF4 @ case 5
-	.4byte _081A4008 @ case 6
-_081A3F20:
+	.4byte .LIncrementWinStreak_Case0 @ case 0
+	.4byte .LIncrementWinStreak_Case1 @ case 1
+	.4byte .LIncrementWinStreak_Case2 @ case 2
+	.4byte .LIncrementWinStreak_Case3 @ case 3
+	.4byte .LIncrementWinStreak_Case4 @ case 4
+	.4byte .LIncrementWinStreak_Case5 @ case 5
+	.4byte .LIncrementWinStreak_Case6 @ case 6
+.LIncrementWinStreak_Case0:
 	ldr r7, _081A3F5C
 	ldr r0, [r7]
 	lsls r4, r4, #1
@@ -5073,7 +5073,7 @@ _081A3F20:
 _081A3F5C: .4byte 0x03005AF0
 _081A3F60: .4byte 0x0000270E
 _081A3F64: .4byte 0x00000D02
-_081A3F68:
+.LIncrementWinStreak_Case1:
 	ldr r6, _081A3F98
 	ldr r0, [r6]
 	lsls r2, r4, #1
@@ -5103,7 +5103,7 @@ _081A3F98: .4byte 0x03005AF0
 _081A3F9C: .4byte 0x00000D0C
 _081A3FA0: .4byte 0x0000270E
 _081A3FA4: .4byte 0x00000D1C
-_081A3FA8:
+.LIncrementWinStreak_Case2:
 	ldr r0, _081A3FBC
 	ldr r2, [r0]
 	lsls r0, r4, #1
@@ -5116,7 +5116,7 @@ _081A3FA8:
 	.align 2, 0
 _081A3FBC: .4byte 0x03005AF0
 _081A3FC0: .4byte 0x00000DC8
-_081A3FC4:
+.LIncrementWinStreak_Case3:
 	ldr r0, _081A3FD0
 	ldr r0, [r0]
 	lsls r1, r4, #1
@@ -5126,7 +5126,7 @@ _081A3FC4:
 	.align 2, 0
 _081A3FD0: .4byte 0x03005AF0
 _081A3FD4: .4byte 0x00000DDA
-_081A3FD8:
+.LIncrementWinStreak_Case4:
 	ldr r0, _081A3FEC
 	ldr r2, [r0]
 	lsls r0, r4, #1
@@ -5139,7 +5139,7 @@ _081A3FD8:
 	.align 2, 0
 _081A3FEC: .4byte 0x03005AF0
 _081A3FF0: .4byte 0x00000DE2
-_081A3FF4:
+.LIncrementWinStreak_Case5:
 	ldr r0, _081A4000
 	ldr r0, [r0]
 	lsls r1, r4, #1
@@ -5149,7 +5149,7 @@ _081A3FF4:
 	.align 2, 0
 _081A4000: .4byte 0x03005AF0
 _081A4004: .4byte 0x00000E04
-_081A4008:
+.LIncrementWinStreak_Case6:
 	ldr r0, _081A4028
 	ldr r0, [r0]
 	lsls r1, r4, #1

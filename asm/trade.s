@@ -343,30 +343,30 @@ _08076DF2:
 _08076DFC: .4byte 0x03002360
 _08076E00: .4byte 0x08076E04
 _08076E04: @ jump table
-	.4byte _08076E60 @ case 0
-	.4byte _08076EAC @ case 1
-	.4byte _08076F68 @ case 2
-	.4byte _08076F94 @ case 3
-	.4byte _08076FF0 @ case 4
-	.4byte _08077050 @ case 5
-	.4byte _08077090 @ case 6
-	.4byte _080770B0 @ case 7
-	.4byte _080771F0 @ case 8
-	.4byte _08077218 @ case 9
-	.4byte _0807723C @ case 10
-	.4byte _080772C4 @ case 11
-	.4byte _080772D2 @ case 12
-	.4byte _08077378 @ case 13
-	.4byte _08077424 @ case 14
-	.4byte _08077464 @ case 15
-	.4byte _0807747E @ case 16
-	.4byte _0807748C @ case 17
-	.4byte _080774A0 @ case 18
-	.4byte _080774C0 @ case 19
-	.4byte _080774E0 @ case 20
-	.4byte _080774F4 @ case 21
-	.4byte _08077514 @ case 22
-_08076E60:
+	.4byte .LCB2_CreateTradeMenu_Case0 @ case 0
+	.4byte .LCB2_CreateTradeMenu_Case1 @ case 1
+	.4byte .LCB2_CreateTradeMenu_Case2 @ case 2
+	.4byte .LCB2_CreateTradeMenu_Case3 @ case 3
+	.4byte .LCB2_CreateTradeMenu_Case4 @ case 4
+	.4byte .LCB2_CreateTradeMenu_Case5 @ case 5
+	.4byte .LCB2_CreateTradeMenu_Case6 @ case 6
+	.4byte .LCB2_CreateTradeMenu_Case7 @ case 7
+	.4byte .LCB2_CreateTradeMenu_Case8 @ case 8
+	.4byte .LCB2_CreateTradeMenu_Case9 @ case 9
+	.4byte .LCB2_CreateTradeMenu_Case10 @ case 10
+	.4byte .LCB2_CreateTradeMenu_Case11 @ case 11
+	.4byte .LCB2_CreateTradeMenu_Case12 @ case 12
+	.4byte .LCB2_CreateTradeMenu_Case13 @ case 13
+	.4byte .LCB2_CreateTradeMenu_Case14 @ case 14
+	.4byte .LCB2_CreateTradeMenu_Case15 @ case 15
+	.4byte .LCB2_CreateTradeMenu_Case16 @ case 16
+	.4byte .LCB2_CreateTradeMenu_Case17 @ case 17
+	.4byte .LCB2_CreateTradeMenu_Case18 @ case 18
+	.4byte .LCB2_CreateTradeMenu_Case19 @ case 19
+	.4byte .LCB2_CreateTradeMenu_Case20 @ case 20
+	.4byte .LCB2_CreateTradeMenu_Case21 @ case 21
+	.4byte .LCB2_CreateTradeMenu_Case22 @ case 22
+.LCB2_CreateTradeMenu_Case0:
 	ldr r4, _08076E98
 	ldr r0, _08076E9C
 	bl AllocZeroed
@@ -398,7 +398,7 @@ _08076E9C: .4byte 0x000010F0
 _08076EA0: .4byte 0x02031E28
 _08076EA4: .4byte 0x02031E2C
 _08076EA8: .4byte 0x03002360
-_08076EAC:
+.LCB2_CreateTradeMenu_Case1:
 	ldr r2, _08076F14
 	ldrb r1, [r2, #8]
 	movs r0, #0x7f
@@ -480,7 +480,7 @@ _08076F54:
 	b _0807752A
 	.align 2, 0
 _08076F64: .4byte 0x03002360
-_08076F68:
+.LCB2_CreateTradeMenu_Case2:
 	ldr r2, _08076F90
 	ldr r1, [r2]
 	adds r1, #0xa8
@@ -503,7 +503,7 @@ _08076F82:
 	b _08077506
 	.align 2, 0
 _08076F90: .4byte 0x02031F3C
-_08076F94:
+.LCB2_CreateTradeMenu_Case3:
 	bl GetLinkPlayerCount_2
 	adds r4, r0, #0
 	bl GetSavedPlayerCount
@@ -546,7 +546,7 @@ _08076FE0:
 	b _08077506
 	.align 2, 0
 _08076FEC: .4byte 0x03002360
-_08076FF0:
+.LCB2_CreateTradeMenu_Case4:
 	ldr r0, _08077040
 	ldrb r0, [r0]
 	cmp r0, #1
@@ -589,7 +589,7 @@ _08077040: .4byte 0x030031C4
 _08077044: .4byte 0x03002360
 _08077048: .4byte 0x02031F3C
 _0807704C: .4byte 0x0300319C
-_08077050:
+.LCB2_CreateTradeMenu_Case5:
 	ldr r0, _08077080
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -620,7 +620,7 @@ _08077088:
 	lsls r2, r2, #3
 	adds r1, r3, r2
 	b _08077506
-_08077090:
+.LCB2_CreateTradeMenu_Case6:
 	bl shedinja_maker_maybe
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -635,7 +635,7 @@ _0807709C:
 	b _08077506
 	.align 2, 0
 _080770AC: .4byte 0x03002360
-_080770B0:
+.LCB2_CreateTradeMenu_Case7:
 	bl CalculateEnemyPartyCount
 	movs r0, #0
 	movs r1, #0
@@ -782,7 +782,7 @@ _080771E0: .4byte 0xFFF40000
 _080771E4: .4byte 0x080D28B5
 _080771E8: .4byte 0x020243E8
 _080771EC: .4byte 0x03002360
-_080771F0:
+.LCB2_CreateTradeMenu_Case8:
 	bl LoadHeldItemIcons
 	ldr r0, _08077210
 	ldr r1, [r0]
@@ -799,7 +799,7 @@ _080771F0:
 	.align 2, 0
 _08077210: .4byte 0x02031F3C
 _08077214: .4byte 0x03002360
-_08077218:
+.LCB2_CreateTradeMenu_Case9:
 	ldr r0, _08077234
 	ldr r1, [r0]
 	adds r0, r1, #0
@@ -815,7 +815,7 @@ _08077218:
 	.align 2, 0
 _08077234: .4byte 0x02031F3C
 _08077238: .4byte 0x03002360
-_0807723C:
+.LCB2_CreateTradeMenu_Case10:
 	ldr r0, _080772A8
 	ldr r0, [r0]
 	ldr r6, _080772AC
@@ -873,7 +873,7 @@ _080772B4: .4byte 0x020226A8
 _080772B8: .4byte gTradeData_08300AFC
 _080772BC: .4byte 0x03002360
 _080772C0: .4byte 0x02031F3C
-_080772C4:
+.LCB2_CreateTradeMenu_Case11:
 	bl LoadUISpriteGfx
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -881,7 +881,7 @@ _080772C4:
 	b _0807752A
 _080772D0:
 	b _080774FE
-_080772D2:
+.LCB2_CreateTradeMenu_Case12:
 	ldr r0, _0807736C
 	ldr r0, [r0]
 	bl StringLength
@@ -959,7 +959,7 @@ _0807733C:
 _0807736C: .4byte 0x03005AF0
 _08077370: .4byte gTradeData_083008A4
 _08077374: .4byte 0x020226A8
-_08077378:
+.LCB2_CreateTradeMenu_Case13:
 	add r1, sp, #0x10
 	ldr r0, _08077410
 	ldm r0!, {r3, r4, r7}
@@ -1038,7 +1038,7 @@ _08077414: .4byte gTradeData_0830088C
 _08077418: .4byte gTradeData_08300A1C
 _0807741C: .4byte 0x02031F3C
 _08077420: .4byte 0x03002360
-_08077424:
+.LCB2_CreateTradeMenu_Case14:
 	movs r0, #0
 	bl ComputePartyTradeableFlags
 	movs r0, #0
@@ -1064,7 +1064,7 @@ _08077424:
 _08077458: .4byte 0x02031F3C
 _0807745C: .4byte 0x03002360
 _08077460: .4byte 0x000001B3
-_08077464:
+.LCB2_CreateTradeMenu_Case15:
 	movs r0, #1
 	bl ComputePartyTradeableFlags
 	movs r0, #1
@@ -1076,13 +1076,13 @@ _08077464:
 	ldrb r0, [r1]
 	adds r0, #1
 	strb r0, [r1]
-_0807747E:
+.LCB2_CreateTradeMenu_Case16:
 	movs r0, #0
 	bl LoadTradeBgGfx
 	b _080774FE
 	.align 2, 0
 _08077488: .4byte 0x03002360
-_0807748C:
+.LCB2_CreateTradeMenu_Case17:
 	movs r0, #1
 	bl LoadTradeBgGfx
 	ldr r1, _0807749C
@@ -1092,7 +1092,7 @@ _0807748C:
 	b _08077506
 	.align 2, 0
 _0807749C: .4byte 0x03002360
-_080774A0:
+.LCB2_CreateTradeMenu_Case18:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -1107,7 +1107,7 @@ _080774A0:
 	b _08077506
 	.align 2, 0
 _080774BC: .4byte 0x03002360
-_080774C0:
+.LCB2_CreateTradeMenu_Case19:
 	movs r1, #0x82
 	lsls r1, r1, #5
 	movs r0, #0
@@ -1121,7 +1121,7 @@ _080774C0:
 	b _08077506
 	.align 2, 0
 _080774DC: .4byte 0x03002360
-_080774E0:
+.LCB2_CreateTradeMenu_Case20:
 	movs r0, #0
 	bl ComputePartyHPBarLevels
 	ldr r1, _080774F0
@@ -1131,7 +1131,7 @@ _080774E0:
 	b _08077506
 	.align 2, 0
 _080774F0: .4byte 0x03002360
-_080774F4:
+.LCB2_CreateTradeMenu_Case21:
 	movs r0, #1
 	bl ComputePartyHPBarLevels
 	bl SetTradePartyHPBarSprites
@@ -1147,7 +1147,7 @@ _08077506:
 	b _0807752A
 	.align 2, 0
 _08077510: .4byte 0x03002360
-_08077514:
+.LCB2_CreateTradeMenu_Case22:
 	ldr r0, _0807754C
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -1201,30 +1201,30 @@ _08077572:
 _0807757C: .4byte 0x03002360
 _08077580: .4byte 0x08077584
 _08077584: @ jump table
-	.4byte _080775E0 @ case 0
-	.4byte _080775F4 @ case 1
-	.4byte _080775FC @ case 2
-	.4byte _08077604 @ case 3
-	.4byte _0807760C @ case 4
-	.4byte _08077620 @ case 5
-	.4byte _08077648 @ case 6
-	.4byte _08077650 @ case 7
-	.4byte _08077788 @ case 8
-	.4byte _080777B0 @ case 9
-	.4byte _080777D4 @ case 10
-	.4byte _0807785C @ case 11
-	.4byte _08077878 @ case 12
-	.4byte _08077928 @ case 13
+	.4byte .LCB2_ReturnToTradeMenu_Case0 @ case 0
+	.4byte .LCB2_ReturnToTradeMenu_Case1 @ case 1
+	.4byte .LCB2_ReturnToTradeMenu_Case2 @ case 2
+	.4byte .LCB2_ReturnToTradeMenu_Case3 @ case 3
+	.4byte .LCB2_ReturnToTradeMenu_Case4 @ case 4
+	.4byte .LCB2_ReturnToTradeMenu_Case5 @ case 5
+	.4byte .LCB2_ReturnToTradeMenu_Case6 @ case 6
+	.4byte .LCB2_ReturnToTradeMenu_Case7 @ case 7
+	.4byte .LCB2_ReturnToTradeMenu_Case8 @ case 8
+	.4byte .LCB2_ReturnToTradeMenu_Case9 @ case 9
+	.4byte .LCB2_ReturnToTradeMenu_Case10 @ case 10
+	.4byte .LCB2_ReturnToTradeMenu_Case11 @ case 11
+	.4byte .LCB2_ReturnToTradeMenu_Case12 @ case 12
+	.4byte .LCB2_ReturnToTradeMenu_Case13 @ case 13
 	.4byte _08077ABE @ case 14
 	.4byte _08077ABE @ case 15
-	.4byte _080779F4 @ case 16
-	.4byte _08077A08 @ case 17
-	.4byte _08077A30 @ case 18
-	.4byte _08077A6C @ case 19
-	.4byte _08077A8C @ case 20
-	.4byte _08077A94 @ case 21
-	.4byte _08077AAC @ case 22
-_080775E0:
+	.4byte .LCB2_ReturnToTradeMenu_Case16 @ case 16
+	.4byte .LCB2_ReturnToTradeMenu_Case17 @ case 17
+	.4byte .LCB2_ReturnToTradeMenu_Case18 @ case 18
+	.4byte .LCB2_ReturnToTradeMenu_Case19 @ case 19
+	.4byte .LCB2_ReturnToTradeMenu_Case20 @ case 20
+	.4byte .LCB2_ReturnToTradeMenu_Case21 @ case 21
+	.4byte .LCB2_ReturnToTradeMenu_Case22 @ case 22
+.LCB2_ReturnToTradeMenu_Case0:
 	bl InitTradeMenu
 	ldr r1, _080775F0
 	movs r3, #0x87
@@ -1233,22 +1233,22 @@ _080775E0:
 	b _08077AA0
 	.align 2, 0
 _080775F0: .4byte 0x03002360
-_080775F4:
+.LCB2_ReturnToTradeMenu_Case1:
 	movs r4, #0x87
 	lsls r4, r4, #3
 	adds r1, r2, r4
 	b _0807782E
-_080775FC:
+.LCB2_ReturnToTradeMenu_Case2:
 	movs r5, #0x87
 	lsls r5, r5, #3
 	adds r1, r2, r5
 	b _08077AA0
-_08077604:
+.LCB2_ReturnToTradeMenu_Case3:
 	movs r7, #0x87
 	lsls r7, r7, #3
 	adds r1, r2, r7
 	b _08077AA0
-_0807760C:
+.LCB2_ReturnToTradeMenu_Case4:
 	bl CalculatePlayerPartyCount
 	ldr r1, _0807761C
 	movs r0, #0x87
@@ -1257,7 +1257,7 @@ _0807760C:
 	b _08077AA0
 	.align 2, 0
 _0807761C: .4byte 0x03002360
-_08077620:
+.LCB2_ReturnToTradeMenu_Case5:
 	ldr r0, _08077640
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -1275,12 +1275,12 @@ _08077634:
 	.align 2, 0
 _08077640: .4byte 0x0300319C
 _08077644: .4byte 0x03002360
-_08077648:
+.LCB2_ReturnToTradeMenu_Case6:
 	movs r3, #0x87
 	lsls r3, r3, #3
 	adds r1, r2, r3
 	b _08077AA0
-_08077650:
+.LCB2_ReturnToTradeMenu_Case7:
 	bl CalculateEnemyPartyCount
 	ldr r4, _08077768
 	ldr r0, [r4]
@@ -1424,7 +1424,7 @@ _08077778: .4byte 0x02024190
 _0807777C: .4byte 0xFFF40000
 _08077780: .4byte 0x080D28B5
 _08077784: .4byte 0x020243E8
-_08077788:
+.LCB2_ReturnToTradeMenu_Case8:
 	bl LoadHeldItemIcons
 	ldr r0, _080777A8
 	ldr r1, [r0]
@@ -1441,7 +1441,7 @@ _08077788:
 	.align 2, 0
 _080777A8: .4byte 0x02031F3C
 _080777AC: .4byte 0x03002360
-_080777B0:
+.LCB2_ReturnToTradeMenu_Case9:
 	ldr r0, _080777CC
 	ldr r1, [r0]
 	adds r0, r1, #0
@@ -1457,7 +1457,7 @@ _080777B0:
 	.align 2, 0
 _080777CC: .4byte 0x02031F3C
 _080777D0: .4byte 0x03002360
-_080777D4:
+.LCB2_ReturnToTradeMenu_Case10:
 	ldr r0, _08077840
 	ldr r0, [r0]
 	ldr r6, _08077844
@@ -1516,7 +1516,7 @@ _0807784C: .4byte 0x020226A8
 _08077850: .4byte gTradeData_08300AFC
 _08077854: .4byte 0x03002360
 _08077858: .4byte 0x02031F3C
-_0807785C:
+.LCB2_ReturnToTradeMenu_Case11:
 	bl LoadUISpriteGfx
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1530,7 +1530,7 @@ _08077868:
 	b _08077AA0
 	.align 2, 0
 _08077874: .4byte 0x03002360
-_08077878:
+.LCB2_ReturnToTradeMenu_Case12:
 	ldr r0, _08077918
 	ldr r0, [r0]
 	bl StringLength
@@ -1613,7 +1613,7 @@ _08077918: .4byte 0x03005AF0
 _0807791C: .4byte gTradeData_083008A4
 _08077920: .4byte 0x020226A8
 _08077924: .4byte 0x03002360
-_08077928:
+.LCB2_ReturnToTradeMenu_Case13:
 	add r1, sp, #0xc
 	ldr r0, _08077994
 	ldm r0!, {r4, r5, r7}
@@ -1711,7 +1711,7 @@ _080779E4: .4byte 0x0203CBEC
 _080779E8: .4byte gTradeData_0830088C
 _080779EC: .4byte gTradeData_08300A1C
 _080779F0: .4byte 0x03002360
-_080779F4:
+.LCB2_ReturnToTradeMenu_Case16:
 	movs r0, #0
 	bl LoadTradeBgGfx
 	ldr r1, _08077A04
@@ -1721,7 +1721,7 @@ _080779F4:
 	b _08077AA0
 	.align 2, 0
 _08077A04: .4byte 0x03002360
-_08077A08:
+.LCB2_ReturnToTradeMenu_Case17:
 	movs r0, #1
 	bl LoadTradeBgGfx
 	ldr r2, _08077A28
@@ -1739,7 +1739,7 @@ _08077A08:
 	.align 2, 0
 _08077A28: .4byte 0x02031F3C
 _08077A2C: .4byte 0x03002360
-_08077A30:
+.LCB2_ReturnToTradeMenu_Case18:
 	ldr r2, _08077A64
 	ldrb r1, [r2, #8]
 	movs r0, #0x7f
@@ -1766,7 +1766,7 @@ _08077A30:
 	.align 2, 0
 _08077A64: .4byte 0x02037C74
 _08077A68: .4byte 0x03002360
-_08077A6C:
+.LCB2_ReturnToTradeMenu_Case19:
 	movs r1, #0x82
 	lsls r1, r1, #5
 	movs r0, #0
@@ -1780,12 +1780,12 @@ _08077A6C:
 	b _08077AA0
 	.align 2, 0
 _08077A88: .4byte 0x03002360
-_08077A8C:
+.LCB2_ReturnToTradeMenu_Case20:
 	movs r5, #0x87
 	lsls r5, r5, #3
 	adds r1, r2, r5
 	b _08077AA0
-_08077A94:
+.LCB2_ReturnToTradeMenu_Case21:
 	bl SetTradePartyHPBarSprites
 _08077A98:
 	ldr r1, _08077AA8
@@ -1799,7 +1799,7 @@ _08077AA0:
 	b _08077ABE
 	.align 2, 0
 _08077AA8: .4byte 0x03002360
-_08077AAC:
+.LCB2_ReturnToTradeMenu_Case22:
 	ldr r0, _08077ADC
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -2251,29 +2251,29 @@ _08077E38:
 _08077E44: .4byte 0x02031F3C
 _08077E48: .4byte 0x08077E4C
 _08077E4C: @ jump table
-	.4byte _08077EA4 @ case 0
-	.4byte _08077ED0 @ case 1
-	.4byte _080780EC @ case 2
-	.4byte _08077EFC @ case 3
-	.4byte _08077F10 @ case 4
-	.4byte _08077F44 @ case 5
-	.4byte _080780EC @ case 6
-	.4byte _08077F60 @ case 7
-	.4byte _08077F74 @ case 8
-	.4byte _08077FA8 @ case 9
-	.4byte _080780EC @ case 10
-	.4byte _08077FC4 @ case 11
-	.4byte _08077FD8 @ case 12
-	.4byte _0807800C @ case 13
-	.4byte _080780EC @ case 14
-	.4byte _08078034 @ case 15
-	.4byte _08078048 @ case 16
-	.4byte _0807807C @ case 17
-	.4byte _080780EC @ case 18
-	.4byte _080780A4 @ case 19
-	.4byte _080780B8 @ case 20
-	.4byte _080780E8 @ case 21
-_08077EA4:
+	.4byte .Lshedinja_maker_maybe_Case0 @ case 0
+	.4byte .Lshedinja_maker_maybe_Case1 @ case 1
+	.4byte .Lshedinja_maker_maybe_Case2_6_10_14_18 @ case 2
+	.4byte .Lshedinja_maker_maybe_Case3 @ case 3
+	.4byte .Lshedinja_maker_maybe_Case4 @ case 4
+	.4byte .Lshedinja_maker_maybe_Case5 @ case 5
+	.4byte .Lshedinja_maker_maybe_Case2_6_10_14_18 @ case 6
+	.4byte .Lshedinja_maker_maybe_Case7 @ case 7
+	.4byte .Lshedinja_maker_maybe_Case8 @ case 8
+	.4byte .Lshedinja_maker_maybe_Case9 @ case 9
+	.4byte .Lshedinja_maker_maybe_Case2_6_10_14_18 @ case 10
+	.4byte .Lshedinja_maker_maybe_Case11 @ case 11
+	.4byte .Lshedinja_maker_maybe_Case12 @ case 12
+	.4byte .Lshedinja_maker_maybe_Case13 @ case 13
+	.4byte .Lshedinja_maker_maybe_Case2_6_10_14_18 @ case 14
+	.4byte .Lshedinja_maker_maybe_Case15 @ case 15
+	.4byte .Lshedinja_maker_maybe_Case16 @ case 16
+	.4byte .Lshedinja_maker_maybe_Case17 @ case 17
+	.4byte .Lshedinja_maker_maybe_Case2_6_10_14_18 @ case 18
+	.4byte .Lshedinja_maker_maybe_Case19 @ case 19
+	.4byte .Lshedinja_maker_maybe_Case20 @ case 20
+	.4byte .Lshedinja_maker_maybe_Case21 @ case 21
+.Lshedinja_maker_maybe_Case0:
 	ldr r0, _08077EC4
 	ldr r1, _08077EC8
 	movs r2, #0xc8
@@ -2293,7 +2293,7 @@ _08077EA4:
 _08077EC4: .4byte 0x0202257C
 _08077EC8: .4byte 0x02024190
 _08077ECC: .4byte 0x02031F3C
-_08077ED0:
+.Lshedinja_maker_maybe_Case1:
 	bl IsLinkTradeTaskFinished
 	cmp r0, #0
 	bne _08077EDA
@@ -2314,7 +2314,7 @@ _08077EEC:
 	b _0807810A
 	.align 2, 0
 _08077EF8: .4byte 0x02031F3C
-_08077EFC:
+.Lshedinja_maker_maybe_Case3:
 	cmp r5, #0
 	bne _08077F06
 	movs r0, #1
@@ -2325,7 +2325,7 @@ _08077F06:
 	b _0807810A
 	.align 2, 0
 _08077F0C: .4byte 0x02031F3C
-_08077F10:
+.Lshedinja_maker_maybe_Case4:
 	bl _GetBlockReceivedStatus
 	cmp r0, #3
 	beq _08077F1A
@@ -2348,7 +2348,7 @@ _08077F1A:
 _08077F38: .4byte 0x020243E8
 _08077F3C: .4byte 0x0202207C
 _08077F40: .4byte 0x02031F3C
-_08077F44:
+.Lshedinja_maker_maybe_Case5:
 	ldr r0, _08077F54
 	ldr r1, _08077F58
 	movs r2, #0xc8
@@ -2360,7 +2360,7 @@ _08077F44:
 _08077F54: .4byte 0x0202257C
 _08077F58: .4byte 0x02024258
 _08077F5C: .4byte 0x02031F3C
-_08077F60:
+.Lshedinja_maker_maybe_Case7:
 	cmp r5, #0
 	bne _08077F6A
 	movs r0, #1
@@ -2371,7 +2371,7 @@ _08077F6A:
 	b _0807810A
 	.align 2, 0
 _08077F70: .4byte 0x02031F3C
-_08077F74:
+.Lshedinja_maker_maybe_Case8:
 	bl _GetBlockReceivedStatus
 	cmp r0, #3
 	beq _08077F7E
@@ -2394,7 +2394,7 @@ _08077F7E:
 _08077F9C: .4byte 0x020244B0
 _08077FA0: .4byte 0x0202207C
 _08077FA4: .4byte 0x02031F3C
-_08077FA8:
+.Lshedinja_maker_maybe_Case9:
 	ldr r0, _08077FB8
 	ldr r1, _08077FBC
 	movs r2, #0xc8
@@ -2406,7 +2406,7 @@ _08077FA8:
 _08077FB8: .4byte 0x0202257C
 _08077FBC: .4byte 0x02024320
 _08077FC0: .4byte 0x02031F3C
-_08077FC4:
+.Lshedinja_maker_maybe_Case11:
 	cmp r5, #0
 	bne _08077FCE
 	movs r0, #1
@@ -2417,7 +2417,7 @@ _08077FCE:
 	b _0807810A
 	.align 2, 0
 _08077FD4: .4byte 0x02031F3C
-_08077FD8:
+.Lshedinja_maker_maybe_Case12:
 	bl _GetBlockReceivedStatus
 	cmp r0, #3
 	beq _08077FE2
@@ -2440,7 +2440,7 @@ _08077FE2:
 _08078000: .4byte 0x02024578
 _08078004: .4byte 0x0202207C
 _08078008: .4byte 0x02031F3C
-_0807800C:
+.Lshedinja_maker_maybe_Case13:
 	ldr r0, _08078024
 	ldr r1, _08078028
 	ldr r1, [r1]
@@ -2456,7 +2456,7 @@ _08078024: .4byte 0x0202257C
 _08078028: .4byte 0x03005AEC
 _0807802C: .4byte 0x00002BE0
 _08078030: .4byte 0x02031F3C
-_08078034:
+.Lshedinja_maker_maybe_Case15:
 	cmp r5, #0
 	bne _0807803E
 	movs r0, #3
@@ -2467,7 +2467,7 @@ _0807803E:
 	b _0807810A
 	.align 2, 0
 _08078044: .4byte 0x02031F3C
-_08078048:
+.Lshedinja_maker_maybe_Case16:
 	bl _GetBlockReceivedStatus
 	cmp r0, #3
 	bne _08078112
@@ -2488,7 +2488,7 @@ _08078048:
 _08078070: .4byte 0x02031E60
 _08078074: .4byte 0x0202207C
 _08078078: .4byte 0x02031F3C
-_0807807C:
+.Lshedinja_maker_maybe_Case17:
 	ldr r0, _08078094
 	ldr r1, _08078098
 	ldr r1, [r1]
@@ -2504,7 +2504,7 @@ _08078094: .4byte 0x0202257C
 _08078098: .4byte 0x03005AEC
 _0807809C: .4byte 0x000031A8
 _080780A0: .4byte 0x02031F3C
-_080780A4:
+.Lshedinja_maker_maybe_Case19:
 	cmp r5, #0
 	bne _080780AE
 	movs r0, #4
@@ -2515,7 +2515,7 @@ _080780AE:
 	b _0807810A
 	.align 2, 0
 _080780B4: .4byte 0x02031F3C
-_080780B8:
+.Lshedinja_maker_maybe_Case20:
 	bl _GetBlockReceivedStatus
 	cmp r0, #3
 	bne _08078112
@@ -2536,10 +2536,10 @@ _080780B8:
 	.align 2, 0
 _080780E0: .4byte 0x02031F3C
 _080780E4: .4byte 0x0202207C
-_080780E8:
+.Lshedinja_maker_maybe_Case21:
 	movs r0, #1
 	b _08078114
-_080780EC:
+.Lshedinja_maker_maybe_Case2_6_10_14_18:
 	ldr r2, _0807811C
 	ldr r1, [r2]
 	adds r1, #0xa8
@@ -3668,13 +3668,13 @@ _080789C8: .4byte 0x0202418D
 _080789CC: .4byte 0x02031F3C
 _080789D0: .4byte 0x080789D4
 _080789D4: @ jump table
-	.4byte _080789EC @ case 0
-	.4byte _08078A14 @ case 1
-	.4byte _08078A1A @ case 2
-	.4byte _08078A20 @ case 3
-	.4byte _08078A1A @ case 4
-	.4byte _08078A20 @ case 5
-_080789EC:
+	.4byte .LCB_ProcessSelectedMonInput_Case0 @ case 0
+	.4byte .LCB_ProcessSelectedMonInput_Case1 @ case 1
+	.4byte .LCB_ProcessSelectedMonInput_Case2_4 @ case 2
+	.4byte .LCB_ProcessSelectedMonInput_Case3_5 @ case 3
+	.4byte .LCB_ProcessSelectedMonInput_Case2_4 @ case 4
+	.4byte .LCB_ProcessSelectedMonInput_Case3_5 @ case 5
+.LCB_ProcessSelectedMonInput_Case0:
 	bl SetReadyToTrade
 	ldr r2, _08078A0C
 	ldr r0, _08078A10
@@ -3693,15 +3693,15 @@ _080789EC:
 	.align 2, 0
 _08078A0C: .4byte 0x020205AC
 _08078A10: .4byte 0x02031F3C
-_08078A14:
+.LCB_ProcessSelectedMonInput_Case1:
 	movs r0, #3
 	movs r1, #3
 	b _08078A24
-_08078A1A:
+.LCB_ProcessSelectedMonInput_Case2_4:
 	movs r0, #3
 	movs r1, #6
 	b _08078A24
-_08078A20:
+.LCB_ProcessSelectedMonInput_Case3_5:
 	movs r0, #3
 	movs r1, #7
 _08078A24:
@@ -4460,73 +4460,73 @@ RunTradeMenuCallback: @ 0x08078FC0
 _08078FD8: .4byte 0x02031F3C
 _08078FDC: .4byte 0x08078FE0
 _08078FE0: @ jump table
-	.4byte _08079028 @ case 0
-	.4byte _0807902E @ case 1
-	.4byte _08079034 @ case 2
-	.4byte _0807903A @ case 3
-	.4byte _08079040 @ case 4
+	.4byte .LRunTradeMenuCallback_Case0 @ case 0
+	.4byte .LRunTradeMenuCallback_Case1 @ case 1
+	.4byte .LRunTradeMenuCallback_Case2 @ case 2
+	.4byte .LRunTradeMenuCallback_Case3 @ case 3
+	.4byte .LRunTradeMenuCallback_Case4 @ case 4
 	.4byte _0807908C @ case 5
-	.4byte _08079046 @ case 6
-	.4byte _0807904C @ case 7
-	.4byte _08079052 @ case 8
-	.4byte _08079058 @ case 9
-	.4byte _0807905E @ case 10
-	.4byte _08079064 @ case 11
-	.4byte _0807906A @ case 12
-	.4byte _08079070 @ case 13
-	.4byte _08079076 @ case 14
-	.4byte _0807907C @ case 15
-	.4byte _08079082 @ case 16
-	.4byte _08079088 @ case 17
-_08079028:
+	.4byte .LRunTradeMenuCallback_Case6 @ case 6
+	.4byte .LRunTradeMenuCallback_Case7 @ case 7
+	.4byte .LRunTradeMenuCallback_Case8 @ case 8
+	.4byte .LRunTradeMenuCallback_Case9 @ case 9
+	.4byte .LRunTradeMenuCallback_Case10 @ case 10
+	.4byte .LRunTradeMenuCallback_Case11 @ case 11
+	.4byte .LRunTradeMenuCallback_Case12 @ case 12
+	.4byte .LRunTradeMenuCallback_Case13 @ case 13
+	.4byte .LRunTradeMenuCallback_Case14 @ case 14
+	.4byte .LRunTradeMenuCallback_Case15 @ case 15
+	.4byte .LRunTradeMenuCallback_Case16 @ case 16
+	.4byte .LRunTradeMenuCallback_Case17 @ case 17
+.LRunTradeMenuCallback_Case0:
 	bl CB_ProcessMenuInput
 	b _0807908C
-_0807902E:
+.LRunTradeMenuCallback_Case1:
 	bl CB_ProcessSelectedMonInput
 	b _0807908C
-_08079034:
+.LRunTradeMenuCallback_Case2:
 	bl CB_ShowTradeMonSummaryScreen
 	b _0807908C
-_0807903A:
+.LRunTradeMenuCallback_Case3:
 	bl CB_ProcessConfirmTradeInput
 	b _0807908C
-_08079040:
+.LRunTradeMenuCallback_Case4:
 	bl CB_ProcessCancelTradeInput
 	b _0807908C
-_08079046:
+.LRunTradeMenuCallback_Case6:
 	bl CB_SetSelectedMons
 	b _0807908C
-_0807904C:
+.LRunTradeMenuCallback_Case7:
 	bl CB_PrintIsThisTradeOkay
 	b _0807908C
-_08079052:
+.LRunTradeMenuCallback_Case8:
 	bl CB_HandleTradeCanceled
 	b _0807908C
-_08079058:
+.LRunTradeMenuCallback_Case9:
 	bl CB_FadeToStartTrade
 	b _0807908C
-_0807905E:
+.LRunTradeMenuCallback_Case10:
 	bl CB_WaitToStartTrade
 	b _0807908C
-_08079064:
+.LRunTradeMenuCallback_Case11:
 	bl CB_InitExitCanceledTrade
 	b _0807908C
-_0807906A:
+.LRunTradeMenuCallback_Case12:
 	bl CB_ExitCanceledTrade
 	b _0807908C
-_08079070:
+.LRunTradeMenuCallback_Case13:
 	bl CB_StartLinkTrade
 	b _0807908C
-_08079076:
+.LRunTradeMenuCallback_Case14:
 	bl Wait2SecondsAndCreateYesNoMenu
 	b _0807908C
-_0807907C:
+.LRunTradeMenuCallback_Case15:
 	bl CB_ChooseMonAfterButtonPress
 	b _0807908C
-_08079082:
+.LRunTradeMenuCallback_Case16:
 	bl CB_WaitToStartRfuTrade
 	b _0807908C
-_08079088:
+.LRunTradeMenuCallback_Case17:
 	bl CB_PartnersMonWasInvalid
 _0807908C:
 	pop {r0}
@@ -5910,16 +5910,16 @@ _08079B30:
 _08079B44: .4byte 0x000008D4
 _08079B48: .4byte 0x08079B4C
 _08079B4C: @ jump table
-	.4byte _08079B70 @ case 0
-	.4byte _08079B84 @ case 1
-	.4byte _08079B8C @ case 2
-	.4byte _08079B94 @ case 3
-	.4byte _08079B94 @ case 4
-	.4byte _08079B94 @ case 5
-	.4byte _08079B9C @ case 6
-	.4byte _08079BA4 @ case 7
-	.4byte _08079BAC @ case 8
-_08079B70:
+	.4byte .LDoQueuedActions_Case0 @ case 0
+	.4byte .LDoQueuedActions_Case1 @ case 1
+	.4byte .LDoQueuedActions_Case2 @ case 2
+	.4byte .LDoQueuedActions_Case3_4_5 @ case 3
+	.4byte .LDoQueuedActions_Case3_4_5 @ case 4
+	.4byte .LDoQueuedActions_Case3_4_5 @ case 5
+	.4byte .LDoQueuedActions_Case6 @ case 6
+	.4byte .LDoQueuedActions_Case7 @ case 7
+	.4byte .LDoQueuedActions_Case8 @ case 8
+.LDoQueuedActions_Case0:
 	ldr r0, _08079B80
 	ldr r0, [r0]
 	adds r0, #0x80
@@ -5928,27 +5928,27 @@ _08079B70:
 	b _08079BB2
 	.align 2, 0
 _08079B80: .4byte 0x02031F3C
-_08079B84:
+.LDoQueuedActions_Case1:
 	movs r0, #0
 	bl PrintTradeMessage
 	b _08079BB2
-_08079B8C:
+.LDoQueuedActions_Case2:
 	movs r0, #2
 	bl PrintTradeMessage
 	b _08079BB2
-_08079B94:
+.LDoQueuedActions_Case3_4_5:
 	movs r0, #3
 	bl PrintTradeMessage
 	b _08079BB2
-_08079B9C:
+.LDoQueuedActions_Case6:
 	movs r0, #6
 	bl PrintTradeMessage
 	b _08079BB2
-_08079BA4:
+.LDoQueuedActions_Case7:
 	movs r0, #7
 	bl PrintTradeMessage
 	b _08079BB2
-_08079BAC:
+.LDoQueuedActions_Case8:
 	movs r0, #8
 	bl PrintTradeMessage
 _08079BB2:
@@ -6062,27 +6062,27 @@ _08079C80: .4byte 0xFFFF0000
 _08079C84: .4byte 0x0000FFFF
 _08079C88: .4byte 0x08079C8C
 _08079C8C: @ jump table
-	.4byte _08079CD0 @ case 0
-	.4byte _08079CD0 @ case 1
-	.4byte _08079CD0 @ case 2
-	.4byte _08079CD0 @ case 3
-	.4byte _08079CD0 @ case 4
-	.4byte _08079CD0 @ case 5
-	.4byte _08079CD0 @ case 6
-	.4byte _08079CD4 @ case 7
-	.4byte _08079CEC @ case 8
-	.4byte _08079CEC @ case 9
-	.4byte _08079CEC @ case 10
-	.4byte _08079CEC @ case 11
-	.4byte _08079CEC @ case 12
-	.4byte _08079CF0 @ case 13
-	.4byte _08079CFC @ case 14
-	.4byte _08079D08 @ case 15
-	.4byte _08079D24 @ case 16
-_08079CD0:
+	.4byte .LLoadUISpriteGfx_Case0_1_2_3_4_5_6 @ case 0
+	.4byte .LLoadUISpriteGfx_Case0_1_2_3_4_5_6 @ case 1
+	.4byte .LLoadUISpriteGfx_Case0_1_2_3_4_5_6 @ case 2
+	.4byte .LLoadUISpriteGfx_Case0_1_2_3_4_5_6 @ case 3
+	.4byte .LLoadUISpriteGfx_Case0_1_2_3_4_5_6 @ case 4
+	.4byte .LLoadUISpriteGfx_Case0_1_2_3_4_5_6 @ case 5
+	.4byte .LLoadUISpriteGfx_Case0_1_2_3_4_5_6 @ case 6
+	.4byte .LLoadUISpriteGfx_Case7 @ case 7
+	.4byte .LLoadUISpriteGfx_Case8_9_10_11_12 @ case 8
+	.4byte .LLoadUISpriteGfx_Case8_9_10_11_12 @ case 9
+	.4byte .LLoadUISpriteGfx_Case8_9_10_11_12 @ case 10
+	.4byte .LLoadUISpriteGfx_Case8_9_10_11_12 @ case 11
+	.4byte .LLoadUISpriteGfx_Case8_9_10_11_12 @ case 12
+	.4byte .LLoadUISpriteGfx_Case13 @ case 13
+	.4byte .LLoadUISpriteGfx_Case14 @ case 14
+	.4byte .LLoadUISpriteGfx_Case15 @ case 15
+	.4byte .LLoadUISpriteGfx_Case16 @ case 16
+.LLoadUISpriteGfx_Case0_1_2_3_4_5_6:
 	mov r0, sp
 	b _08079D0A
-_08079CD4:
+.LLoadUISpriteGfx_Case7:
 	mov r0, sp
 	bl LoadSpriteSheet
 	ldr r1, _08079CE8
@@ -6093,22 +6093,22 @@ _08079CD4:
 	b _08079D12
 	.align 2, 0
 _08079CE8: .4byte 0x02031F3C
-_08079CEC:
+.LLoadUISpriteGfx_Case8_9_10_11_12:
 	mov r0, sp
 	b _08079D0A
-_08079CF0:
+.LLoadUISpriteGfx_Case13:
 	ldr r0, _08079CF8
 	bl LoadSpritePalette
 	b _08079D0E
 	.align 2, 0
 _08079CF8: .4byte gTradeData_083008DC
-_08079CFC:
+.LLoadUISpriteGfx_Case14:
 	ldr r0, _08079D04
 	bl LoadSpritePalette
 	b _08079D0E
 	.align 2, 0
 _08079D04: .4byte gTradeData_0830083C
-_08079D08:
+.LLoadUISpriteGfx_Case15:
 	ldr r0, _08079D1C
 _08079D0A:
 	bl LoadSpriteSheet
@@ -6124,7 +6124,7 @@ _08079D12:
 	.align 2, 0
 _08079D1C: .4byte gTradeData_08300834
 _08079D20: .4byte 0x02031F3C
-_08079D24:
+.LLoadUISpriteGfx_Case16:
 	ldr r0, [r4]
 	adds r0, #0xa8
 	movs r1, #0
@@ -7724,20 +7724,20 @@ _0807A8C2:
 _0807A8CC: .4byte 0x03002360
 _0807A8D0: .4byte 0x0807A8D4
 _0807A8D4: @ jump table
-	.4byte _0807A908 @ case 0
-	.4byte _0807A9B4 @ case 1
-	.4byte _0807A9F8 @ case 2
-	.4byte _0807AA18 @ case 3
-	.4byte _0807AA62 @ case 4
-	.4byte _0807AA90 @ case 5
-	.4byte _0807AAB4 @ case 6
-	.4byte _0807AACC @ case 7
-	.4byte _0807AAD6 @ case 8
-	.4byte _0807AAF0 @ case 9
-	.4byte _0807AB0C @ case 10
-	.4byte _0807AB30 @ case 11
-	.4byte _0807AB4C @ case 12
-_0807A908:
+	.4byte .LCB2_LinkTrade_Case0 @ case 0
+	.4byte .LCB2_LinkTrade_Case1 @ case 1
+	.4byte .LCB2_LinkTrade_Case2 @ case 2
+	.4byte .LCB2_LinkTrade_Case3 @ case 3
+	.4byte .LCB2_LinkTrade_Case4 @ case 4
+	.4byte .LCB2_LinkTrade_Case5 @ case 5
+	.4byte .LCB2_LinkTrade_Case6 @ case 6
+	.4byte .LCB2_LinkTrade_Case7 @ case 7
+	.4byte .LCB2_LinkTrade_Case8 @ case 8
+	.4byte .LCB2_LinkTrade_Case9 @ case 9
+	.4byte .LCB2_LinkTrade_Case10 @ case 10
+	.4byte .LCB2_LinkTrade_Case11 @ case 11
+	.4byte .LCB2_LinkTrade_Case12 @ case 12
+.LCB2_LinkTrade_Case0:
 	ldr r0, _0807A99C
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -7810,7 +7810,7 @@ _0807A9A4: .4byte 0x00001144
 _0807A9A8: .4byte 0x02031F40
 _0807A9AC: .4byte 0x0807A681
 _0807A9B0: .4byte 0x03002360
-_0807A9B4:
+.LCB2_LinkTrade_Case1:
 	ldr r0, _0807A9E0
 	ldrb r5, [r0]
 	cmp r5, #0
@@ -7842,7 +7842,7 @@ _0807A9EC:
 	movs r0, #4
 	strb r0, [r1]
 	b _0807AB72
-_0807A9F8:
+.LCB2_LinkTrade_Case2:
 	ldr r0, _0807AA14
 	ldr r1, [r0]
 	ldr r0, [r1, #0x64]
@@ -7860,7 +7860,7 @@ _0807AA08:
 	b _0807AB40
 	.align 2, 0
 _0807AA14: .4byte 0x02031F40
-_0807AA18:
+.LCB2_LinkTrade_Case3:
 	bl IsLinkMaster
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -7895,7 +7895,7 @@ _0807AA58: .4byte 0x03002360
 _0807AA5C:
 	bl CheckForLinkTimeout
 	b _0807AB72
-_0807AA62:
+.LCB2_LinkTrade_Case4:
 	bl CheckForLinkTimeout
 	ldr r0, _0807AA88
 	ldrb r0, [r0]
@@ -7918,7 +7918,7 @@ _0807AA7E:
 	.align 2, 0
 _0807AA88: .4byte 0x030031C4
 _0807AA8C: .4byte 0x03002360
-_0807AA90:
+.LCB2_LinkTrade_Case5:
 	ldr r2, _0807AAB0
 	ldr r0, [r2]
 	adds r0, #0x72
@@ -7935,7 +7935,7 @@ _0807AA90:
 	b _0807AB38
 	.align 2, 0
 _0807AAB0: .4byte 0x02031F40
-_0807AAB4:
+.LCB2_LinkTrade_Case6:
 	movs r0, #0
 	movs r1, #1
 	bl LoadTradeMonPic
@@ -7946,12 +7946,12 @@ _0807AAB4:
 	b _0807AB40
 	.align 2, 0
 _0807AAC8: .4byte 0x03002360
-_0807AACC:
+.LCB2_LinkTrade_Case7:
 	movs r0, #1
 	movs r1, #0
 	bl LoadTradeMonPic
 	b _0807AB38
-_0807AAD6:
+.LCB2_LinkTrade_Case8:
 	movs r0, #1
 	movs r1, #1
 	bl LoadTradeMonPic
@@ -7963,7 +7963,7 @@ _0807AAD6:
 	b _0807AB40
 	.align 2, 0
 _0807AAEC: .4byte 0x03002360
-_0807AAF0:
+.LCB2_LinkTrade_Case9:
 	bl LoadTradeSequenceSpriteSheetsAndPalettes
 	ldr r0, _0807AB04
 	bl LoadSpriteSheet
@@ -7973,7 +7973,7 @@ _0807AAF0:
 	.align 2, 0
 _0807AB04: .4byte sPokeBallSpriteSheet
 _0807AB08: .4byte sPokeBallSpritePalette
-_0807AB0C:
+.LCB2_LinkTrade_Case10:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -7990,7 +7990,7 @@ _0807AB0C:
 	b _0807AB40
 	.align 2, 0
 _0807AB2C: .4byte 0x03002360
-_0807AB30:
+.LCB2_LinkTrade_Case11:
 	bl InitTradeSequenceBgGpuRegs
 	bl SetTradeSceneStrings
 _0807AB38:
@@ -8005,7 +8005,7 @@ _0807AB40:
 	b _0807AB72
 	.align 2, 0
 _0807AB48: .4byte 0x03002360
-_0807AB4C:
+.LCB2_LinkTrade_Case12:
 	ldr r0, _0807AB90
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -8193,20 +8193,20 @@ _0807ACDC:
 _0807ACE8: .4byte 0x03002360
 _0807ACEC: .4byte 0x0807ACF0
 _0807ACF0: @ jump table
-	.4byte _0807AD24 @ case 0
+	.4byte .LCB2_InitInGameTrade_Case0 @ case 0
 	.4byte _0807AE7A @ case 1
 	.4byte _0807AE7A @ case 2
 	.4byte _0807AE7A @ case 3
 	.4byte _0807AE7A @ case 4
-	.4byte _0807ADE8 @ case 5
-	.4byte _0807ADF2 @ case 6
-	.4byte _0807ADFC @ case 7
-	.4byte _0807AE0C @ case 8
-	.4byte _0807AE2C @ case 9
-	.4byte _0807AE48 @ case 10
-	.4byte _0807AE50 @ case 11
-	.4byte _0807AE74 @ case 12
-_0807AD24:
+	.4byte .LCB2_InitInGameTrade_Case5 @ case 5
+	.4byte .LCB2_InitInGameTrade_Case6 @ case 6
+	.4byte .LCB2_InitInGameTrade_Case7 @ case 7
+	.4byte .LCB2_InitInGameTrade_Case8 @ case 8
+	.4byte .LCB2_InitInGameTrade_Case9 @ case 9
+	.4byte .LCB2_InitInGameTrade_Case10 @ case 10
+	.4byte .LCB2_InitInGameTrade_Case11 @ case 11
+	.4byte .LCB2_InitInGameTrade_Case12 @ case 12
+.LCB2_InitInGameTrade_Case0:
 	ldr r1, _0807ADC8
 	ldr r0, _0807ADCC
 	ldrh r0, [r0]
@@ -8287,24 +8287,24 @@ _0807ADD8: .4byte 0x020243E8
 _0807ADDC: .4byte 0x02031F40
 _0807ADE0: .4byte 0x0807A681
 _0807ADE4: .4byte 0x03002360
-_0807ADE8:
+.LCB2_InitInGameTrade_Case5:
 	movs r0, #0
 	movs r1, #0
 	bl LoadTradeMonPic
 	b _0807AE60
-_0807ADF2:
+.LCB2_InitInGameTrade_Case6:
 	movs r0, #0
 	movs r1, #1
 	bl LoadTradeMonPic
 	b _0807AE60
-_0807ADFC:
+.LCB2_InitInGameTrade_Case7:
 	movs r0, #1
 	movs r1, #0
 	bl LoadTradeMonPic
 	movs r0, #0
 	bl ShowBg
 	b _0807AE60
-_0807AE0C:
+.LCB2_InitInGameTrade_Case8:
 	movs r0, #1
 	movs r1, #1
 	bl LoadTradeMonPic
@@ -8317,7 +8317,7 @@ _0807AE0C:
 	movs r1, #3
 	bl CopyWindowToVram
 	b _0807AE60
-_0807AE2C:
+.LCB2_InitInGameTrade_Case9:
 	bl LoadTradeSequenceSpriteSheetsAndPalettes
 	ldr r0, _0807AE40
 	bl LoadSpriteSheet
@@ -8327,11 +8327,11 @@ _0807AE2C:
 	.align 2, 0
 _0807AE40: .4byte sPokeBallSpriteSheet
 _0807AE44: .4byte sPokeBallSpritePalette
-_0807AE48:
+.LCB2_InitInGameTrade_Case10:
 	movs r0, #0
 	bl ShowBg
 	b _0807AE60
-_0807AE50:
+.LCB2_InitInGameTrade_Case11:
 	movs r0, #5
 	bl SetTradeSequenceBgGpuRegs
 	movs r0, #0
@@ -8348,7 +8348,7 @@ _0807AE60:
 	b _0807AE7A
 	.align 2, 0
 _0807AE70: .4byte 0x03002360
-_0807AE74:
+.LCB2_InitInGameTrade_Case12:
 	ldr r0, _0807AE98
 	bl SetMainCallback2
 _0807AE7A:
@@ -8603,15 +8603,15 @@ _0807B070:
 	.align 2, 0
 _0807B07C: .4byte 0x0807B080
 _0807B080: @ jump table
-	.4byte _0807B0A0 @ case 0
-	.4byte _0807B114 @ case 1
-	.4byte _0807B1BC @ case 2
-	.4byte _0807B230 @ case 3
-	.4byte _0807B278 @ case 4
-	.4byte _0807B344 @ case 5
-	.4byte _0807B35C @ case 6
-	.4byte _0807B434 @ case 7
-_0807B0A0:
+	.4byte .LSetTradeSequenceBgGpuRegs_Case0 @ case 0
+	.4byte .LSetTradeSequenceBgGpuRegs_Case1 @ case 1
+	.4byte .LSetTradeSequenceBgGpuRegs_Case2 @ case 2
+	.4byte .LSetTradeSequenceBgGpuRegs_Case3 @ case 3
+	.4byte .LSetTradeSequenceBgGpuRegs_Case4 @ case 4
+	.4byte .LSetTradeSequenceBgGpuRegs_Case5 @ case 5
+	.4byte .LSetTradeSequenceBgGpuRegs_Case6 @ case 6
+	.4byte .LSetTradeSequenceBgGpuRegs_Case7 @ case 7
+.LSetTradeSequenceBgGpuRegs_Case0:
 	ldr r0, _0807B0F8
 	ldr r1, [r0]
 	adds r2, r1, #0
@@ -8661,7 +8661,7 @@ _0807B104: .4byte gTradeGba_Gfx
 _0807B108: .4byte 0x06004000
 _0807B10C: .4byte 0x040000D4
 _0807B110: .4byte 0x80000800
-_0807B114:
+.LSetTradeSequenceBgGpuRegs_Case1:
 	ldr r4, _0807B14C
 	ldr r2, [r4]
 	adds r1, r2, #0
@@ -8738,7 +8738,7 @@ _0807B1AC: .4byte 0x06002800
 _0807B1B0: .4byte 0x040000D4
 _0807B1B4: .4byte 0x80000800
 _0807B1B8: .4byte gTradeGba_Gfx
-_0807B1BC:
+.LSetTradeSequenceBgGpuRegs_Case2:
 	ldr r0, _0807B1E8
 	ldr r2, [r0]
 	adds r0, r2, #0
@@ -8788,7 +8788,7 @@ _0807B220: .4byte sCableCloseup_Map
 _0807B224: .4byte 0x06002800
 _0807B228: .4byte 0x040000D4
 _0807B22C: .4byte 0x80000400
-_0807B230:
+.LSetTradeSequenceBgGpuRegs_Case3:
 	ldr r0, _0807B260
 	movs r1, #0x30
 	movs r2, #0x20
@@ -8817,7 +8817,7 @@ _0807B268: .4byte 0x06004000
 _0807B26C: .4byte sWirelessSignal_Tilemap
 _0807B270: .4byte 0x06009000
 _0807B274: .4byte 0x02031F40
-_0807B278:
+.LSetTradeSequenceBgGpuRegs_Case4:
 	ldr r1, _0807B2FC
 	movs r0, #0
 	bl SetGpuReg
@@ -8907,7 +8907,7 @@ _0807B334: .4byte sGbaAffineMapWireless
 _0807B338: .4byte 0x06009000
 _0807B33C: .4byte 0x040000D4
 _0807B340: .4byte 0x80000080
-_0807B344:
+.LSetTradeSequenceBgGpuRegs_Case5:
 	ldr r0, _0807B358
 	ldr r0, [r0]
 	adds r1, r0, #0
@@ -8919,7 +8919,7 @@ _0807B344:
 	b _0807B4A0
 	.align 2, 0
 _0807B358: .4byte 0x02031F40
-_0807B35C:
+.LSetTradeSequenceBgGpuRegs_Case6:
 	ldr r1, _0807B3EC
 	movs r0, #0
 	bl SetGpuReg
@@ -9014,7 +9014,7 @@ _0807B424: .4byte sGbaAffineMapWireless
 _0807B428: .4byte 0x06009000
 _0807B42C: .4byte 0x040000D4
 _0807B430: .4byte 0x80000080
-_0807B434:
+.LSetTradeSequenceBgGpuRegs_Case7:
 	ldr r0, _0807B4A8
 	ldr r0, [r0]
 	adds r1, r0, #0
@@ -9259,8 +9259,8 @@ _0807B648: .4byte 0x02031F40
 _0807B64C: .4byte 0x0000010B
 _0807B650: .4byte 0x0807B654
 _0807B654: @ jump table
-	.4byte _0807BA84 @ case 0
-	.4byte _0807BAFC @ case 1
+	.4byte .LDoTradeAnim_Cable_Case0 @ case 0
+	.4byte .LDoTradeAnim_Cable_Case1 @ case 1
 	.4byte _0807C9EC @ case 2
 	.4byte _0807C9EC @ case 3
 	.4byte _0807C9EC @ case 4
@@ -9269,49 +9269,49 @@ _0807B654: @ jump table
 	.4byte _0807C9EC @ case 7
 	.4byte _0807C9EC @ case 8
 	.4byte _0807C9EC @ case 9
-	.4byte _0807BB58 @ case 10
-	.4byte _0807BBA0 @ case 11
-	.4byte _0807BC14 @ case 12
+	.4byte .LDoTradeAnim_Cable_Case10 @ case 10
+	.4byte .LDoTradeAnim_Cable_Case11 @ case 11
+	.4byte .LDoTradeAnim_Cable_Case12 @ case 12
 	.4byte _0807C9EC @ case 13
-	.4byte _0807BC80 @ case 14
+	.4byte .LDoTradeAnim_Cable_Case14 @ case 14
 	.4byte _0807C9EC @ case 15
 	.4byte _0807C9EC @ case 16
 	.4byte _0807C9EC @ case 17
 	.4byte _0807C9EC @ case 18
 	.4byte _0807C9EC @ case 19
-	.4byte _0807BCA4 @ case 20
-	.4byte _0807BCD4 @ case 21
-	.4byte _0807BCE6 @ case 22
-	.4byte _0807BD08 @ case 23
-	.4byte _0807BD50 @ case 24
-	.4byte _0807BD80 @ case 25
-	.4byte _0807BDC8 @ case 26
-	.4byte _0807BE18 @ case 27
-	.4byte _0807BE6C @ case 28
-	.4byte _0807BEF0 @ case 29
-	.4byte _0807BF14 @ case 30
-	.4byte _0807BF60 @ case 31
-	.4byte _0807BFAC @ case 32
-	.4byte _0807C008 @ case 33
-	.4byte _0807C068 @ case 34
-	.4byte _0807C07C @ case 35
-	.4byte _0807C090 @ case 36
-	.4byte _0807C0A4 @ case 37
-	.4byte _0807C1CC @ case 38
-	.4byte _0807C29C @ case 39
-	.4byte _0807C324 @ case 40
-	.4byte _0807C39C @ case 41
-	.4byte _0807C3AC @ case 42
-	.4byte _0807C3CC @ case 43
-	.4byte _0807C41C @ case 44
-	.4byte _0807C43A @ case 45
-	.4byte _0807C478 @ case 46
-	.4byte _0807C488 @ case 47
-	.4byte _0807C500 @ case 48
+	.4byte .LDoTradeAnim_Cable_Case20 @ case 20
+	.4byte .LDoTradeAnim_Cable_Case21 @ case 21
+	.4byte .LDoTradeAnim_Cable_Case22 @ case 22
+	.4byte .LDoTradeAnim_Cable_Case23 @ case 23
+	.4byte .LDoTradeAnim_Cable_Case24 @ case 24
+	.4byte .LDoTradeAnim_Cable_Case25 @ case 25
+	.4byte .LDoTradeAnim_Cable_Case26 @ case 26
+	.4byte .LDoTradeAnim_Cable_Case27 @ case 27
+	.4byte .LDoTradeAnim_Cable_Case28 @ case 28
+	.4byte .LDoTradeAnim_Cable_Case29 @ case 29
+	.4byte .LDoTradeAnim_Cable_Case30 @ case 30
+	.4byte .LDoTradeAnim_Cable_Case31 @ case 31
+	.4byte .LDoTradeAnim_Cable_Case32 @ case 32
+	.4byte .LDoTradeAnim_Cable_Case33 @ case 33
+	.4byte .LDoTradeAnim_Cable_Case34 @ case 34
+	.4byte .LDoTradeAnim_Cable_Case35 @ case 35
+	.4byte .LDoTradeAnim_Cable_Case36 @ case 36
+	.4byte .LDoTradeAnim_Cable_Case37 @ case 37
+	.4byte .LDoTradeAnim_Cable_Case38 @ case 38
+	.4byte .LDoTradeAnim_Cable_Case39 @ case 39
+	.4byte .LDoTradeAnim_Cable_Case40 @ case 40
+	.4byte .LDoTradeAnim_Cable_Case41 @ case 41
+	.4byte .LDoTradeAnim_Cable_Case42 @ case 42
+	.4byte .LDoTradeAnim_Cable_Case43 @ case 43
+	.4byte .LDoTradeAnim_Cable_Case44 @ case 44
+	.4byte .LDoTradeAnim_Cable_Case45 @ case 45
+	.4byte .LDoTradeAnim_Cable_Case46 @ case 46
+	.4byte .LDoTradeAnim_Cable_Case47 @ case 47
+	.4byte .LDoTradeAnim_Cable_Case48 @ case 48
 	.4byte _0807C9EC @ case 49
-	.4byte _0807C528 @ case 50
-	.4byte _0807C568 @ case 51
-	.4byte _0807C5A8 @ case 52
+	.4byte .LDoTradeAnim_Cable_Case50 @ case 50
+	.4byte .LDoTradeAnim_Cable_Case51 @ case 51
+	.4byte .LDoTradeAnim_Cable_Case52 @ case 52
 	.4byte _0807C9EC @ case 53
 	.4byte _0807C9EC @ case 54
 	.4byte _0807C9EC @ case 55
@@ -9319,21 +9319,21 @@ _0807B654: @ jump table
 	.4byte _0807C9EC @ case 57
 	.4byte _0807C9EC @ case 58
 	.4byte _0807C9EC @ case 59
-	.4byte _0807C5C8 @ case 60
-	.4byte _0807C5F0 @ case 61
-	.4byte _0807C60C @ case 62
-	.4byte _0807C62C @ case 63
-	.4byte _0807C6D4 @ case 64
-	.4byte _0807C708 @ case 65
-	.4byte _0807C754 @ case 66
-	.4byte _0807C814 @ case 67
-	.4byte _0807C88C @ case 68
-	.4byte _0807C8D8 @ case 69
-	.4byte _0807C8E8 @ case 70
-	.4byte _0807C8EE @ case 71
-	.4byte _0807C914 @ case 72
-	.4byte _0807C970 @ case 73
-	.4byte _0807C994 @ case 74
+	.4byte .LDoTradeAnim_Cable_Case60 @ case 60
+	.4byte .LDoTradeAnim_Cable_Case61 @ case 61
+	.4byte .LDoTradeAnim_Cable_Case62 @ case 62
+	.4byte .LDoTradeAnim_Cable_Case63 @ case 63
+	.4byte .LDoTradeAnim_Cable_Case64 @ case 64
+	.4byte .LDoTradeAnim_Cable_Case65 @ case 65
+	.4byte .LDoTradeAnim_Cable_Case66 @ case 66
+	.4byte .LDoTradeAnim_Cable_Case67 @ case 67
+	.4byte .LDoTradeAnim_Cable_Case68 @ case 68
+	.4byte .LDoTradeAnim_Cable_Case69 @ case 69
+	.4byte .LDoTradeAnim_Cable_Case70 @ case 70
+	.4byte .LDoTradeAnim_Cable_Case71 @ case 71
+	.4byte .LDoTradeAnim_Cable_Case72 @ case 72
+	.4byte .LDoTradeAnim_Cable_Case73 @ case 73
+	.4byte .LDoTradeAnim_Cable_Case74 @ case 74
 	.4byte _0807C9EC @ case 75
 	.4byte _0807C9EC @ case 76
 	.4byte _0807C9EC @ case 77
@@ -9426,7 +9426,7 @@ _0807B654: @ jump table
 	.4byte _0807C9EC @ case 164
 	.4byte _0807C9EC @ case 165
 	.4byte _0807C9EC @ case 166
-	.4byte _0807C850 @ case 167
+	.4byte .LDoTradeAnim_Cable_Case167 @ case 167
 	.4byte _0807C9EC @ case 168
 	.4byte _0807C9EC @ case 169
 	.4byte _0807C9EC @ case 170
@@ -9459,7 +9459,7 @@ _0807B654: @ jump table
 	.4byte _0807C9EC @ case 197
 	.4byte _0807C9EC @ case 198
 	.4byte _0807C9EC @ case 199
-	.4byte _0807BE98 @ case 200
+	.4byte .LDoTradeAnim_Cable_Case200 @ case 200
 	.4byte _0807C9EC @ case 201
 	.4byte _0807C9EC @ case 202
 	.4byte _0807C9EC @ case 203
@@ -9526,8 +9526,8 @@ _0807B654: @ jump table
 	.4byte _0807C9EC @ case 264
 	.4byte _0807C9EC @ case 265
 	.4byte _0807C9EC @ case 266
-	.4byte _0807C870 @ case 267
-_0807BA84:
+	.4byte .LDoTradeAnim_Cable_Case267 @ case 267
+.LDoTradeAnim_Cable_Case0:
 	ldr r3, _0807BAEC
 	ldr r0, [r7]
 	adds r0, #0x8e
@@ -9582,7 +9582,7 @@ _0807BAEC: .4byte 0x020205AC
 _0807BAF0: .4byte 0x0000FF4C
 _0807BAF4: .4byte 0x082D45C8
 _0807BAF8: .4byte 0x00000179
-_0807BAFC:
+.LDoTradeAnim_Cable_Case1:
 	ldr r5, [r7]
 	adds r6, r5, #0
 	adds r6, #0xe6
@@ -9626,7 +9626,7 @@ _0807BB30:
 	bl _0807C9EC
 	.align 2, 0
 _0807BB54: .4byte 0x020205AC
-_0807BB58:
+.LDoTradeAnim_Cable_Case10:
 	ldr r4, _0807BB94
 	ldr r1, _0807BB98
 	adds r0, r4, #0
@@ -9658,7 +9658,7 @@ _0807BB86:
 _0807BB94: .4byte 0x02021C7C
 _0807BB98: .4byte 0x0830D240
 _0807BB9C: .4byte 0x02031F40
-_0807BBA0:
+.LDoTradeAnim_Cable_Case11:
 	ldr r1, [r7]
 	ldr r0, [r1, #0x64]
 	adds r0, #1
@@ -9710,7 +9710,7 @@ _0807BC04: .4byte 0x020205AC
 _0807BC08: .4byte 0x000FFFFF
 _0807BC0C: .4byte 0x02021C7C
 _0807BC10: .4byte 0x0830D24F
-_0807BC14:
+.LDoTradeAnim_Cable_Case12:
 	ldr r5, _0807BC70
 	ldr r0, [r7]
 	adds r0, #0xd2
@@ -9759,7 +9759,7 @@ _0807BC70: .4byte 0x020205AC
 _0807BC74: .4byte 0x08007141
 _0807BC78: .4byte sSpriteTemplate_Pokeball
 _0807BC7C: .4byte 0x0807E011
-_0807BC80:
+.LDoTradeAnim_Cable_Case14:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -9775,7 +9775,7 @@ _0807BC80:
 	bl _0807C9EC
 	.align 2, 0
 _0807BCA0: .4byte 0x02031F40
-_0807BCA4:
+.LDoTradeAnim_Cable_Case20:
 	ldr r0, _0807BCD0
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -9795,7 +9795,7 @@ _0807BCB4:
 	bl _0807C980
 	.align 2, 0
 _0807BCD0: .4byte 0x02037C74
-_0807BCD4:
+.LDoTradeAnim_Cable_Case21:
 	movs r1, #1
 	rsbs r1, r1, #0
 	movs r0, #0
@@ -9804,7 +9804,7 @@ _0807BCD4:
 	movs r2, #0x10
 	movs r3, #0
 	bl _0807C97C
-_0807BCE6:
+.LDoTradeAnim_Cable_Case22:
 	ldr r0, _0807BD04
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -9820,7 +9820,7 @@ _0807BCF6:
 	bl _0807C9EC
 	.align 2, 0
 _0807BD04: .4byte 0x02037C74
-_0807BD08:
+.LDoTradeAnim_Cable_Case23:
 	ldr r4, _0807BD24
 	ldr r0, [r4]
 	adds r2, r0, #0
@@ -9856,7 +9856,7 @@ _0807BD44:
 	bl _0807C594
 	.align 2, 0
 _0807BD4C: .4byte 0x02031F40
-_0807BD50:
+.LDoTradeAnim_Cable_Case24:
 	ldr r1, [r7]
 	ldr r0, [r1, #0x64]
 	adds r0, #1
@@ -9878,7 +9878,7 @@ _0807BD60:
 	bl _0807C984
 	.align 2, 0
 _0807BD7C: .4byte sSpriteTemplate_GbaScreenFlash_Long
-_0807BD80:
+.LDoTradeAnim_Cable_Case25:
 	ldr r2, _0807BDC0
 	ldr r0, [r7]
 	adds r0, #0x91
@@ -9909,7 +9909,7 @@ _0807BDA0:
 	.align 2, 0
 _0807BDC0: .4byte 0x020205AC
 _0807BDC4: .4byte 0x0000040C
-_0807BDC8:
+.LDoTradeAnim_Cable_Case26:
 	ldr r2, [r7]
 	adds r0, r2, #0
 	adds r0, #0xe0
@@ -9948,7 +9948,7 @@ _0807BDFC:
 	bl _0807C9EC
 	.align 2, 0
 _0807BE14: .4byte sSpriteTemplate_CableEnd
-_0807BE18:
+.LDoTradeAnim_Cable_Case27:
 	ldr r0, _0807BE5C
 	movs r1, #0x80
 	movs r2, #0x50
@@ -9983,7 +9983,7 @@ _0807BE5C: .4byte sSpriteTemplate_LinkMonGlow
 _0807BE60: .4byte 0x02031F40
 _0807BE64: .4byte sSpriteTemplate_LinkMonShadow
 _0807BE68: .4byte 0x020205AC
-_0807BE6C:
+.LDoTradeAnim_Cable_Case28:
 	ldr r2, [r7]
 	adds r1, r2, #0
 	adds r1, #0xe0
@@ -10004,7 +10004,7 @@ _0807BE86:
 	bl _0807C9EC
 	.align 2, 0
 _0807BE94: .4byte 0x00001241
-_0807BE98:
+.LDoTradeAnim_Cable_Case200:
 	ldr r2, _0807BEEC
 	ldr r4, [r7]
 	adds r3, r4, #0
@@ -10047,7 +10047,7 @@ _0807BEDE:
 	bl _0807C9EC
 	.align 2, 0
 _0807BEEC: .4byte 0x020205AC
-_0807BEF0:
+.LDoTradeAnim_Cable_Case29:
 	movs r1, #1
 	rsbs r1, r1, #0
 	movs r0, #0
@@ -10064,7 +10064,7 @@ _0807BEF0:
 	bl _0807C9EC
 	.align 2, 0
 _0807BF10: .4byte 0x02031F40
-_0807BF14:
+.LDoTradeAnim_Cable_Case30:
 	ldr r0, _0807BF58
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -10097,7 +10097,7 @@ _0807BF24:
 	.align 2, 0
 _0807BF58: .4byte 0x02037C74
 _0807BF5C: .4byte 0x020205AC
-_0807BF60:
+.LDoTradeAnim_Cable_Case31:
 	movs r1, #1
 	rsbs r1, r1, #0
 	movs r0, #0
@@ -10130,7 +10130,7 @@ _0807BF60:
 	.align 2, 0
 _0807BFA4: .4byte sSpriteTemplate_LinkMonShadow
 _0807BFA8: .4byte 0x02031F40
-_0807BFAC:
+.LDoTradeAnim_Cable_Case32:
 	ldr r0, _0807BFFC
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -10173,7 +10173,7 @@ _0807BFCA:
 _0807BFFC: .4byte 0x02037C74
 _0807C000: .4byte 0x02031F40
 _0807C004: .4byte 0x020205AC
-_0807C008:
+.LDoTradeAnim_Cable_Case33:
 	ldr r5, _0807C064
 	ldr r4, [r7]
 	adds r2, r4, #0
@@ -10221,7 +10221,7 @@ _0807C04E:
 	bl _0807C984
 	.align 2, 0
 _0807C064: .4byte 0x020205AC
-_0807C068:
+.LDoTradeAnim_Cable_Case34:
 	ldr r2, _0807C078
 	movs r0, #1
 	movs r1, #0x10
@@ -10229,7 +10229,7 @@ _0807C068:
 	bl _0807C980
 	.align 2, 0
 _0807C078: .4byte 0x0000FFFF
-_0807C07C:
+.LDoTradeAnim_Cable_Case35:
 	ldr r2, _0807C08C
 	movs r0, #1
 	movs r1, #0
@@ -10237,7 +10237,7 @@ _0807C07C:
 	bl _0807C980
 	.align 2, 0
 _0807C08C: .4byte 0x0000FFFF
-_0807C090:
+.LDoTradeAnim_Cable_Case36:
 	ldr r2, _0807C0A0
 	movs r0, #1
 	movs r1, #0x10
@@ -10245,7 +10245,7 @@ _0807C090:
 	bl _0807C980
 	.align 2, 0
 _0807C0A0: .4byte 0x0000FFFF
-_0807C0A4:
+.LDoTradeAnim_Cable_Case37:
 	ldr r5, _0807C110
 	ldr r0, [r5]
 	adds r0, #0xf0
@@ -10384,7 +10384,7 @@ _0807C132:
 _0807C1C0: .4byte 0x020205AC
 _0807C1C4: .4byte 0x02031F40
 _0807C1C8: .4byte 0x0000FFE0
-_0807C1CC:
+.LDoTradeAnim_Cable_Case38:
 	ldr r4, _0807C294
 	ldr r2, [r7]
 	adds r3, r2, #0
@@ -10487,7 +10487,7 @@ _0807C234:
 	.align 2, 0
 _0807C294: .4byte 0x020205AC
 _0807C298: .4byte 0x0000FFFF
-_0807C29C:
+.LDoTradeAnim_Cable_Case39:
 	ldr r4, _0807C320
 	ldr r2, [r7]
 	adds r3, r2, #0
@@ -10554,7 +10554,7 @@ _0807C2DE:
 	b _0807C9EC
 	.align 2, 0
 _0807C320: .4byte 0x020205AC
-_0807C324:
+.LDoTradeAnim_Cable_Case40:
 	ldr r0, _0807C38C
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -10608,7 +10608,7 @@ _0807C38C: .4byte 0x02037C74
 _0807C390: .4byte sSpriteTemplate_LinkMonGlow
 _0807C394: .4byte sSpriteTemplate_LinkMonShadow
 _0807C398: .4byte 0x020205AC
-_0807C39C:
+.LDoTradeAnim_Cable_Case41:
 	movs r1, #1
 	rsbs r1, r1, #0
 	movs r0, #0
@@ -10617,7 +10617,7 @@ _0807C39C:
 	movs r2, #0x10
 	movs r3, #0
 	b _0807C97C
-_0807C3AC:
+.LDoTradeAnim_Cable_Case42:
 	movs r1, #0x92
 	lsls r1, r1, #5
 	movs r0, #0
@@ -10633,7 +10633,7 @@ _0807C3C4:
 	b _0807C980
 	.align 2, 0
 _0807C3C8: .4byte 0x02037C74
-_0807C3CC:
+.LDoTradeAnim_Cable_Case43:
 	ldr r2, _0807C418
 	ldr r4, [r7]
 	adds r3, r4, #0
@@ -10674,7 +10674,7 @@ _0807C412:
 	b _0807C984
 	.align 2, 0
 _0807C418: .4byte 0x020205AC
-_0807C41C:
+.LDoTradeAnim_Cable_Case44:
 	ldr r1, [r7]
 	adds r5, r1, #0
 	adds r5, #0xe0
@@ -10691,7 +10691,7 @@ _0807C41C:
 _0807C436:
 	strh r6, [r5]
 	b _0807C984
-_0807C43A:
+.LDoTradeAnim_Cable_Case45:
 	ldr r0, [r7]
 	adds r0, #0x90
 	ldrb r1, [r0]
@@ -10720,7 +10720,7 @@ _0807C43A:
 	b _0807C9EC
 	.align 2, 0
 _0807C474: .4byte 0x020205AC
-_0807C478:
+.LDoTradeAnim_Cable_Case46:
 	ldr r1, [r7]
 	ldr r0, [r1, #0x64]
 	adds r0, #1
@@ -10730,7 +10730,7 @@ _0807C478:
 	b _0807C9EC
 _0807C486:
 	b _0807C984
-_0807C488:
+.LDoTradeAnim_Cable_Case47:
 	ldr r1, [r7]
 	adds r2, r1, #0
 	adds r2, #0xe0
@@ -10791,7 +10791,7 @@ _0807C4CA:
 _0807C4F4: .4byte sSpriteTemplate_CableEnd
 _0807C4F8: .4byte 0x020205AC
 _0807C4FC: .4byte 0x0807A551
-_0807C500:
+.LDoTradeAnim_Cable_Case48:
 	ldr r0, _0807C520
 	movs r1, #0x78
 	movs r2, #0x50
@@ -10809,7 +10809,7 @@ _0807C500:
 	.align 2, 0
 _0807C520: .4byte sSpriteTemplate_GbaScreenFlash_Long
 _0807C524: .4byte 0x02031F40
-_0807C528:
+.LDoTradeAnim_Cable_Case50:
 	ldr r2, _0807C564
 	ldr r0, [r7]
 	adds r0, #0x91
@@ -10840,7 +10840,7 @@ _0807C546:
 	b _0807C9EC
 	.align 2, 0
 _0807C564: .4byte 0x020205AC
-_0807C568:
+.LDoTradeAnim_Cable_Case51:
 	ldr r1, [r7]
 	adds r2, r1, #0
 	adds r2, #0xea
@@ -10874,7 +10874,7 @@ _0807C594:
 	adds r4, #0xe8
 	strh r0, [r4]
 	b _0807C9EC
-_0807C5A8:
+.LDoTradeAnim_Cable_Case52:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -10890,7 +10890,7 @@ _0807C5A8:
 	b _0807C9EC
 	.align 2, 0
 _0807C5C4: .4byte 0x02031F40
-_0807C5C8:
+.LDoTradeAnim_Cable_Case60:
 	ldr r4, _0807C5EC
 	ldrb r1, [r4, #7]
 	movs r0, #0x80
@@ -10910,7 +10910,7 @@ _0807C5D6:
 	b _0807C980
 	.align 2, 0
 _0807C5EC: .4byte 0x02037C74
-_0807C5F0:
+.LDoTradeAnim_Cable_Case61:
 	ldr r2, _0807C608
 	ldrb r1, [r2, #8]
 	movs r0, #0x7f
@@ -10925,7 +10925,7 @@ _0807C5F0:
 	b _0807C97C
 	.align 2, 0
 _0807C608: .4byte 0x02037C74
-_0807C60C:
+.LDoTradeAnim_Cable_Case62:
 	movs r1, #0xa2
 	lsls r1, r1, #5
 	movs r0, #0
@@ -10941,7 +10941,7 @@ _0807C624:
 	b _0807C980
 	.align 2, 0
 _0807C628: .4byte 0x02037C74
-_0807C62C:
+.LDoTradeAnim_Cable_Case63:
 	ldr r0, _0807C6C0
 	movs r2, #8
 	rsbs r2, r2, #0
@@ -11017,7 +11017,7 @@ _0807C6C4: .4byte 0x02031F40
 _0807C6C8: .4byte 0x020205AC
 _0807C6CC: .4byte 0x0807E0E5
 _0807C6D0: .4byte 0x0000FFFF
-_0807C6D4:
+.LDoTradeAnim_Cable_Case64:
 	ldr r2, _0807C700
 	ldr r0, [r7]
 	adds r0, #0xd3
@@ -11042,7 +11042,7 @@ _0807C6D4:
 	.align 2, 0
 _0807C700: .4byte 0x020205AC
 _0807C704: .4byte 0x0000FFFF
-_0807C708:
+.LDoTradeAnim_Cable_Case65:
 	ldr r2, _0807C744
 	ldr r3, [r7]
 	adds r0, r3, #0
@@ -11077,7 +11077,7 @@ _0807C744: .4byte 0x020205AC
 _0807C748: .4byte 0x08007141
 _0807C74C: .4byte 0x082DDA1C
 _0807C750: .4byte 0x02024178
-_0807C754:
+.LDoTradeAnim_Cable_Case66:
 	ldr r4, _0807C808
 	ldr r2, [r7]
 	adds r6, r2, #0
@@ -11168,7 +11168,7 @@ _0807C754:
 _0807C808: .4byte 0x020205AC
 _0807C80C: .4byte 0x082D45C8
 _0807C810: .4byte 0x000FFFFF
-_0807C814:
+.LDoTradeAnim_Cable_Case67:
 	movs r1, #0xaa
 	lsls r1, r1, #5
 	movs r0, #0
@@ -11195,7 +11195,7 @@ _0807C83E:
 _0807C844: .4byte 0x02021C7C
 _0807C848: .4byte 0x0830D258
 _0807C84C: .4byte 0x02031F40
-_0807C850:
+.LDoTradeAnim_Cable_Case167:
 	ldr r3, [r7]
 	ldr r0, [r3, #0x64]
 	adds r0, #1
@@ -11213,7 +11213,7 @@ _0807C85E:
 	b _0807C9EC
 	.align 2, 0
 _0807C86C: .4byte 0x0000010B
-_0807C870:
+.LDoTradeAnim_Cable_Case267:
 	bl IsCryFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -11228,7 +11228,7 @@ _0807C87C:
 	b _0807C9EC
 	.align 2, 0
 _0807C888: .4byte 0x02031F40
-_0807C88C:
+.LDoTradeAnim_Cable_Case68:
 	ldr r1, [r7]
 	ldr r0, [r1, #0x64]
 	adds r0, #1
@@ -11264,7 +11264,7 @@ _0807C8A8:
 _0807C8CC: .4byte 0x00000173
 _0807C8D0: .4byte 0x02021C7C
 _0807C8D4: .4byte 0x0830D26A
-_0807C8D8:
+.LDoTradeAnim_Cable_Case69:
 	ldr r1, [r7]
 	ldr r0, [r1, #0x64]
 	adds r0, #1
@@ -11274,10 +11274,10 @@ _0807C8D8:
 	b _0807C9EC
 _0807C8E6:
 	b _0807C984
-_0807C8E8:
+.LDoTradeAnim_Cable_Case70:
 	bl CheckPartnersMonForRibbons
 	b _0807C980
-_0807C8EE:
+.LDoTradeAnim_Cable_Case71:
 	ldr r2, [r7]
 	adds r0, r2, #0
 	adds r0, #0xee
@@ -11297,7 +11297,7 @@ _0807C8FE:
 	b _0807C984
 	.align 2, 0
 _0807C910: .4byte 0x03002360
-_0807C914:
+.LDoTradeAnim_Cable_Case72:
 	ldr r0, _0807C958
 	ldrb r0, [r0]
 	movs r1, #0
@@ -11336,7 +11336,7 @@ _0807C960: .4byte 0x0807B045
 _0807C964: .4byte 0x02031F38
 _0807C968: .4byte 0x02024190
 _0807C96C: .4byte 0x02031F40
-_0807C970:
+.LDoTradeAnim_Cable_Case73:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -11356,7 +11356,7 @@ _0807C984:
 	b _0807C9EC
 	.align 2, 0
 _0807C990: .4byte 0x02031F40
-_0807C994:
+.LDoTradeAnim_Cable_Case74:
 	ldr r0, _0807C9F8
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -11426,8 +11426,8 @@ _0807CA24: .4byte 0x02031F40
 _0807CA28: .4byte 0x0000010B
 _0807CA2C: .4byte 0x0807CA30
 _0807CA30: @ jump table
-	.4byte _0807CE60 @ case 0
-	.4byte _0807CED8 @ case 1
+	.4byte .LDoTradeAnim_Wireless_Case0 @ case 0
+	.4byte .LDoTradeAnim_Wireless_Case1 @ case 1
 	.4byte _0807DE38 @ case 2
 	.4byte _0807DE38 @ case 3
 	.4byte _0807DE38 @ case 4
@@ -11436,49 +11436,49 @@ _0807CA30: @ jump table
 	.4byte _0807DE38 @ case 7
 	.4byte _0807DE38 @ case 8
 	.4byte _0807DE38 @ case 9
-	.4byte _0807CF34 @ case 10
-	.4byte _0807CF7C @ case 11
-	.4byte _0807CFF0 @ case 12
+	.4byte .LDoTradeAnim_Wireless_Case10 @ case 10
+	.4byte .LDoTradeAnim_Wireless_Case11 @ case 11
+	.4byte .LDoTradeAnim_Wireless_Case12 @ case 12
 	.4byte _0807DE38 @ case 13
-	.4byte _0807D05C @ case 14
+	.4byte .LDoTradeAnim_Wireless_Case14 @ case 14
 	.4byte _0807DE38 @ case 15
 	.4byte _0807DE38 @ case 16
 	.4byte _0807DE38 @ case 17
 	.4byte _0807DE38 @ case 18
 	.4byte _0807DE38 @ case 19
-	.4byte _0807D080 @ case 20
-	.4byte _0807D0B0 @ case 21
-	.4byte _0807D0C2 @ case 22
-	.4byte _0807D0E4 @ case 23
+	.4byte .LDoTradeAnim_Wireless_Case20 @ case 20
+	.4byte .LDoTradeAnim_Wireless_Case21 @ case 21
+	.4byte .LDoTradeAnim_Wireless_Case22 @ case 22
+	.4byte .LDoTradeAnim_Wireless_Case23 @ case 23
 	.4byte _0807DE38 @ case 24
 	.4byte _0807DE38 @ case 25
-	.4byte _0807D1DC @ case 26
-	.4byte _0807D1FC @ case 27
-	.4byte _0807D268 @ case 28
-	.4byte _0807D2EC @ case 29
-	.4byte _0807D310 @ case 30
-	.4byte _0807D35C @ case 31
-	.4byte _0807D3A8 @ case 32
-	.4byte _0807D404 @ case 33
-	.4byte _0807D470 @ case 34
-	.4byte _0807D484 @ case 35
-	.4byte _0807D498 @ case 36
-	.4byte _0807D4AC @ case 37
-	.4byte _0807D5D4 @ case 38
-	.4byte _0807D6A4 @ case 39
-	.4byte _0807D72C @ case 40
-	.4byte _0807D7CC @ case 41
-	.4byte _0807D7DC @ case 42
-	.4byte _0807D7FC @ case 43
+	.4byte .LDoTradeAnim_Wireless_Case26 @ case 26
+	.4byte .LDoTradeAnim_Wireless_Case27 @ case 27
+	.4byte .LDoTradeAnim_Wireless_Case28 @ case 28
+	.4byte .LDoTradeAnim_Wireless_Case29 @ case 29
+	.4byte .LDoTradeAnim_Wireless_Case30 @ case 30
+	.4byte .LDoTradeAnim_Wireless_Case31 @ case 31
+	.4byte .LDoTradeAnim_Wireless_Case32 @ case 32
+	.4byte .LDoTradeAnim_Wireless_Case33 @ case 33
+	.4byte .LDoTradeAnim_Wireless_Case34 @ case 34
+	.4byte .LDoTradeAnim_Wireless_Case35 @ case 35
+	.4byte .LDoTradeAnim_Wireless_Case36 @ case 36
+	.4byte .LDoTradeAnim_Wireless_Case37 @ case 37
+	.4byte .LDoTradeAnim_Wireless_Case38 @ case 38
+	.4byte .LDoTradeAnim_Wireless_Case39 @ case 39
+	.4byte .LDoTradeAnim_Wireless_Case40 @ case 40
+	.4byte .LDoTradeAnim_Wireless_Case41 @ case 41
+	.4byte .LDoTradeAnim_Wireless_Case42 @ case 42
+	.4byte .LDoTradeAnim_Wireless_Case43 @ case 43
 	.4byte _0807DE38 @ case 44
 	.4byte _0807DE38 @ case 45
-	.4byte _0807D920 @ case 46
-	.4byte _0807D930 @ case 47
-	.4byte _0807D94E @ case 48
+	.4byte .LDoTradeAnim_Wireless_Case46 @ case 46
+	.4byte .LDoTradeAnim_Wireless_Case47 @ case 47
+	.4byte .LDoTradeAnim_Wireless_Case48 @ case 48
 	.4byte _0807DE38 @ case 49
-	.4byte _0807D974 @ case 50
-	.4byte _0807D9B4 @ case 51
-	.4byte _0807D9F4 @ case 52
+	.4byte .LDoTradeAnim_Wireless_Case50 @ case 50
+	.4byte .LDoTradeAnim_Wireless_Case51 @ case 51
+	.4byte .LDoTradeAnim_Wireless_Case52 @ case 52
 	.4byte _0807DE38 @ case 53
 	.4byte _0807DE38 @ case 54
 	.4byte _0807DE38 @ case 55
@@ -11486,21 +11486,21 @@ _0807CA30: @ jump table
 	.4byte _0807DE38 @ case 57
 	.4byte _0807DE38 @ case 58
 	.4byte _0807DE38 @ case 59
-	.4byte _0807DA14 @ case 60
-	.4byte _0807DA3C @ case 61
-	.4byte _0807DA58 @ case 62
-	.4byte _0807DA78 @ case 63
-	.4byte _0807DB20 @ case 64
-	.4byte _0807DB54 @ case 65
-	.4byte _0807DBA0 @ case 66
-	.4byte _0807DC60 @ case 67
-	.4byte _0807DCD8 @ case 68
-	.4byte _0807DD24 @ case 69
-	.4byte _0807DD34 @ case 70
-	.4byte _0807DD3A @ case 71
-	.4byte _0807DD60 @ case 72
-	.4byte _0807DDBC @ case 73
-	.4byte _0807DDE0 @ case 74
+	.4byte .LDoTradeAnim_Wireless_Case60 @ case 60
+	.4byte .LDoTradeAnim_Wireless_Case61 @ case 61
+	.4byte .LDoTradeAnim_Wireless_Case62 @ case 62
+	.4byte .LDoTradeAnim_Wireless_Case63 @ case 63
+	.4byte .LDoTradeAnim_Wireless_Case64 @ case 64
+	.4byte .LDoTradeAnim_Wireless_Case65 @ case 65
+	.4byte .LDoTradeAnim_Wireless_Case66 @ case 66
+	.4byte .LDoTradeAnim_Wireless_Case67 @ case 67
+	.4byte .LDoTradeAnim_Wireless_Case68 @ case 68
+	.4byte .LDoTradeAnim_Wireless_Case69 @ case 69
+	.4byte .LDoTradeAnim_Wireless_Case70 @ case 70
+	.4byte .LDoTradeAnim_Wireless_Case71 @ case 71
+	.4byte .LDoTradeAnim_Wireless_Case72 @ case 72
+	.4byte .LDoTradeAnim_Wireless_Case73 @ case 73
+	.4byte .LDoTradeAnim_Wireless_Case74 @ case 74
 	.4byte _0807DE38 @ case 75
 	.4byte _0807DE38 @ case 76
 	.4byte _0807DE38 @ case 77
@@ -11550,9 +11550,9 @@ _0807CA30: @ jump table
 	.4byte _0807DE38 @ case 121
 	.4byte _0807DE38 @ case 122
 	.4byte _0807DE38 @ case 123
-	.4byte _0807D12C @ case 124
-	.4byte _0807D160 @ case 125
-	.4byte _0807D1B4 @ case 126
+	.4byte .LDoTradeAnim_Wireless_Case124 @ case 124
+	.4byte .LDoTradeAnim_Wireless_Case125 @ case 125
+	.4byte .LDoTradeAnim_Wireless_Case126 @ case 126
 	.4byte _0807DE38 @ case 127
 	.4byte _0807DE38 @ case 128
 	.4byte _0807DE38 @ case 129
@@ -11570,9 +11570,9 @@ _0807CA30: @ jump table
 	.4byte _0807DE38 @ case 141
 	.4byte _0807DE38 @ case 142
 	.4byte _0807DE38 @ case 143
-	.4byte _0807D854 @ case 144
-	.4byte _0807D8BC @ case 145
-	.4byte _0807D8F8 @ case 146
+	.4byte .LDoTradeAnim_Wireless_Case144 @ case 144
+	.4byte .LDoTradeAnim_Wireless_Case145 @ case 145
+	.4byte .LDoTradeAnim_Wireless_Case146 @ case 146
 	.4byte _0807DE38 @ case 147
 	.4byte _0807DE38 @ case 148
 	.4byte _0807DE38 @ case 149
@@ -11593,7 +11593,7 @@ _0807CA30: @ jump table
 	.4byte _0807DE38 @ case 164
 	.4byte _0807DE38 @ case 165
 	.4byte _0807DE38 @ case 166
-	.4byte _0807DC9C @ case 167
+	.4byte .LDoTradeAnim_Wireless_Case167 @ case 167
 	.4byte _0807DE38 @ case 168
 	.4byte _0807DE38 @ case 169
 	.4byte _0807DE38 @ case 170
@@ -11626,7 +11626,7 @@ _0807CA30: @ jump table
 	.4byte _0807DE38 @ case 197
 	.4byte _0807DE38 @ case 198
 	.4byte _0807DE38 @ case 199
-	.4byte _0807D294 @ case 200
+	.4byte .LDoTradeAnim_Wireless_Case200 @ case 200
 	.4byte _0807DE38 @ case 201
 	.4byte _0807DE38 @ case 202
 	.4byte _0807DE38 @ case 203
@@ -11693,8 +11693,8 @@ _0807CA30: @ jump table
 	.4byte _0807DE38 @ case 264
 	.4byte _0807DE38 @ case 265
 	.4byte _0807DE38 @ case 266
-	.4byte _0807DCBC @ case 267
-_0807CE60:
+	.4byte .LDoTradeAnim_Wireless_Case267 @ case 267
+.LDoTradeAnim_Wireless_Case0:
 	ldr r3, _0807CEC8
 	ldr r0, [r7]
 	adds r0, #0x8e
@@ -11749,7 +11749,7 @@ _0807CEC8: .4byte 0x020205AC
 _0807CECC: .4byte 0x0000FF4C
 _0807CED0: .4byte 0x082D45C8
 _0807CED4: .4byte 0x00000179
-_0807CED8:
+.LDoTradeAnim_Wireless_Case1:
 	ldr r5, [r7]
 	adds r6, r5, #0
 	adds r6, #0xe6
@@ -11793,7 +11793,7 @@ _0807CF0C:
 	bl _0807DE38
 	.align 2, 0
 _0807CF30: .4byte 0x020205AC
-_0807CF34:
+.LDoTradeAnim_Wireless_Case10:
 	ldr r4, _0807CF70
 	ldr r1, _0807CF74
 	adds r0, r4, #0
@@ -11825,7 +11825,7 @@ _0807CF62:
 _0807CF70: .4byte 0x02021C7C
 _0807CF74: .4byte 0x0830D240
 _0807CF78: .4byte 0x02031F40
-_0807CF7C:
+.LDoTradeAnim_Wireless_Case11:
 	ldr r1, [r7]
 	ldr r0, [r1, #0x64]
 	adds r0, #1
@@ -11877,7 +11877,7 @@ _0807CFE0: .4byte 0x020205AC
 _0807CFE4: .4byte 0x000FFFFF
 _0807CFE8: .4byte 0x02021C7C
 _0807CFEC: .4byte 0x0830D24F
-_0807CFF0:
+.LDoTradeAnim_Wireless_Case12:
 	ldr r5, _0807D04C
 	ldr r0, [r7]
 	adds r0, #0xd2
@@ -11926,7 +11926,7 @@ _0807D04C: .4byte 0x020205AC
 _0807D050: .4byte 0x08007141
 _0807D054: .4byte sSpriteTemplate_Pokeball
 _0807D058: .4byte 0x0807E011
-_0807D05C:
+.LDoTradeAnim_Wireless_Case14:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -11942,7 +11942,7 @@ _0807D05C:
 	bl _0807DE38
 	.align 2, 0
 _0807D07C: .4byte 0x02031F40
-_0807D080:
+.LDoTradeAnim_Wireless_Case20:
 	ldr r0, _0807D0AC
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -11962,7 +11962,7 @@ _0807D090:
 	bl _0807DDCC
 	.align 2, 0
 _0807D0AC: .4byte 0x02037C74
-_0807D0B0:
+.LDoTradeAnim_Wireless_Case21:
 	movs r1, #1
 	rsbs r1, r1, #0
 	movs r0, #0
@@ -11971,7 +11971,7 @@ _0807D0B0:
 	movs r2, #0x10
 	movs r3, #0
 	bl _0807DDC8
-_0807D0C2:
+.LDoTradeAnim_Wireless_Case22:
 	ldr r0, _0807D0E0
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -11987,7 +11987,7 @@ _0807D0D2:
 	bl _0807DE38
 	.align 2, 0
 _0807D0E0: .4byte 0x02037C74
-_0807D0E4:
+.LDoTradeAnim_Wireless_Case23:
 	ldr r4, _0807D100
 	ldr r0, [r4]
 	adds r2, r0, #0
@@ -12022,7 +12022,7 @@ _0807D11E:
 	bl _0807D9E0
 	.align 2, 0
 _0807D128: .4byte 0x02031F40
-_0807D12C:
+.LDoTradeAnim_Wireless_Case124:
 	ldr r1, [r7]
 	ldr r0, [r1, #0x64]
 	adds r0, #1
@@ -12045,7 +12045,7 @@ _0807D13C:
 	bl _0807DDD0
 	.align 2, 0
 _0807D15C: .4byte sSpriteTemplate_GbaScreenFlash_Short
-_0807D160:
+.LDoTradeAnim_Wireless_Case125:
 	ldr r2, _0807D1A8
 	ldr r0, [r7]
 	adds r0, #0x91
@@ -12080,7 +12080,7 @@ _0807D180:
 _0807D1A8: .4byte 0x020205AC
 _0807D1AC: .4byte 0x00000452
 _0807D1B0: .4byte 0x0807EC49
-_0807D1B4:
+.LDoTradeAnim_Wireless_Case126:
 	ldr r0, _0807D1D4
 	bl FuncIsActiveTask
 	lsls r0, r0, #0x18
@@ -12097,7 +12097,7 @@ _0807D1C4:
 	.align 2, 0
 _0807D1D4: .4byte 0x0807EC49
 _0807D1D8: .4byte 0x02031F40
-_0807D1DC:
+.LDoTradeAnim_Wireless_Case26:
 	ldr r2, [r7]
 	adds r0, r2, #0
 	adds r0, #0xe0
@@ -12113,7 +12113,7 @@ _0807D1DC:
 _0807D1F6:
 	adds r1, r2, #0
 	bl _0807DDD0
-_0807D1FC:
+.LDoTradeAnim_Wireless_Case27:
 	ldr r0, _0807D254
 	movs r1, #0x78
 	movs r2, #0x50
@@ -12160,7 +12160,7 @@ _0807D258: .4byte 0x02031F40
 _0807D25C: .4byte 0x020205AC
 _0807D260: .4byte 0x0807A4BD
 _0807D264: .4byte sSpriteTemplate_LinkMonShadow
-_0807D268:
+.LDoTradeAnim_Wireless_Case28:
 	ldr r2, [r7]
 	adds r1, r2, #0
 	adds r1, #0xe0
@@ -12181,7 +12181,7 @@ _0807D282:
 	bl _0807DE38
 	.align 2, 0
 _0807D290: .4byte 0x00001241
-_0807D294:
+.LDoTradeAnim_Wireless_Case200:
 	ldr r2, _0807D2E8
 	ldr r4, [r7]
 	adds r3, r4, #0
@@ -12224,7 +12224,7 @@ _0807D2DA:
 	bl _0807DE38
 	.align 2, 0
 _0807D2E8: .4byte 0x020205AC
-_0807D2EC:
+.LDoTradeAnim_Wireless_Case29:
 	movs r1, #1
 	rsbs r1, r1, #0
 	movs r0, #0
@@ -12241,7 +12241,7 @@ _0807D2EC:
 	bl _0807DE38
 	.align 2, 0
 _0807D30C: .4byte 0x02031F40
-_0807D310:
+.LDoTradeAnim_Wireless_Case30:
 	ldr r0, _0807D354
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -12274,7 +12274,7 @@ _0807D320:
 	.align 2, 0
 _0807D354: .4byte 0x02037C74
 _0807D358: .4byte 0x020205AC
-_0807D35C:
+.LDoTradeAnim_Wireless_Case31:
 	movs r1, #1
 	rsbs r1, r1, #0
 	movs r0, #0
@@ -12307,7 +12307,7 @@ _0807D35C:
 	.align 2, 0
 _0807D3A0: .4byte sSpriteTemplate_LinkMonShadow
 _0807D3A4: .4byte 0x02031F40
-_0807D3A8:
+.LDoTradeAnim_Wireless_Case32:
 	ldr r0, _0807D3F8
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -12350,7 +12350,7 @@ _0807D3C6:
 _0807D3F8: .4byte 0x02037C74
 _0807D3FC: .4byte 0x02031F40
 _0807D400: .4byte 0x020205AC
-_0807D404:
+.LDoTradeAnim_Wireless_Case33:
 	ldr r5, _0807D468
 	ldr r4, [r7]
 	adds r2, r4, #0
@@ -12404,7 +12404,7 @@ _0807D44A:
 	.align 2, 0
 _0807D468: .4byte 0x020205AC
 _0807D46C: .4byte 0x0807ED1D
-_0807D470:
+.LDoTradeAnim_Wireless_Case34:
 	ldr r2, _0807D480
 	movs r0, #8
 	movs r1, #0x10
@@ -12412,7 +12412,7 @@ _0807D470:
 	bl _0807DDCC
 	.align 2, 0
 _0807D480: .4byte 0x0000FFFF
-_0807D484:
+.LDoTradeAnim_Wireless_Case35:
 	ldr r2, _0807D494
 	movs r0, #8
 	movs r1, #0x10
@@ -12420,7 +12420,7 @@ _0807D484:
 	bl _0807DDCC
 	.align 2, 0
 _0807D494: .4byte 0x0000FFFF
-_0807D498:
+.LDoTradeAnim_Wireless_Case36:
 	ldr r2, _0807D4A8
 	movs r0, #8
 	movs r1, #0x10
@@ -12428,7 +12428,7 @@ _0807D498:
 	bl _0807DDCC
 	.align 2, 0
 _0807D4A8: .4byte 0x0000FFFF
-_0807D4AC:
+.LDoTradeAnim_Wireless_Case37:
 	ldr r5, _0807D518
 	ldr r0, [r5]
 	adds r0, #0xf0
@@ -12567,7 +12567,7 @@ _0807D53A:
 _0807D5C8: .4byte 0x020205AC
 _0807D5CC: .4byte 0x02031F40
 _0807D5D0: .4byte 0x0000FFE0
-_0807D5D4:
+.LDoTradeAnim_Wireless_Case38:
 	ldr r4, _0807D69C
 	ldr r2, [r7]
 	adds r3, r2, #0
@@ -12670,7 +12670,7 @@ _0807D692:
 	.align 2, 0
 _0807D69C: .4byte 0x020205AC
 _0807D6A0: .4byte 0x0807EDD5
-_0807D6A4:
+.LDoTradeAnim_Wireless_Case39:
 	ldr r4, _0807D728
 	ldr r2, [r7]
 	adds r3, r2, #0
@@ -12737,7 +12737,7 @@ _0807D6E6:
 	b _0807DE38
 	.align 2, 0
 _0807D728: .4byte 0x020205AC
-_0807D72C:
+.LDoTradeAnim_Wireless_Case40:
 	ldr r0, _0807D7B8
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -12810,7 +12810,7 @@ _0807D7BC: .4byte sSpriteTemplate_LinkMonGlow
 _0807D7C0: .4byte 0x020205AC
 _0807D7C4: .4byte 0x0807A4BD
 _0807D7C8: .4byte sSpriteTemplate_LinkMonShadow
-_0807D7CC:
+.LDoTradeAnim_Wireless_Case41:
 	movs r1, #1
 	rsbs r1, r1, #0
 	movs r0, #0
@@ -12819,7 +12819,7 @@ _0807D7CC:
 	movs r2, #0x10
 	movs r3, #0
 	b _0807DDC8
-_0807D7DC:
+.LDoTradeAnim_Wireless_Case42:
 	movs r1, #0x92
 	lsls r1, r1, #5
 	movs r0, #0
@@ -12835,7 +12835,7 @@ _0807D7F4:
 	b _0807DDCC
 	.align 2, 0
 _0807D7F8: .4byte 0x02037C74
-_0807D7FC:
+.LDoTradeAnim_Wireless_Case43:
 	ldr r2, _0807D850
 	ldr r4, [r7]
 	adds r3, r4, #0
@@ -12881,7 +12881,7 @@ _0807D842:
 	b _0807DE38
 	.align 2, 0
 _0807D850: .4byte 0x020205AC
-_0807D854:
+.LDoTradeAnim_Wireless_Case144:
 	movs r1, #0xb2
 	lsls r1, r1, #5
 	movs r0, #0
@@ -12932,7 +12932,7 @@ _0807D8AC:
 _0807D8B0: .4byte 0x02031F40
 _0807D8B4: .4byte 0x0807EC49
 _0807D8B8: .4byte 0x03005B60
-_0807D8BC:
+.LDoTradeAnim_Wireless_Case145:
 	ldr r0, [r7]
 	adds r0, #0x90
 	ldrb r1, [r0]
@@ -12961,7 +12961,7 @@ _0807D8BC:
 	b _0807DE38
 	.align 2, 0
 _0807D8F4: .4byte 0x020205AC
-_0807D8F8:
+.LDoTradeAnim_Wireless_Case146:
 	ldr r0, _0807D918
 	bl FuncIsActiveTask
 	lsls r0, r0, #0x18
@@ -12981,7 +12981,7 @@ _0807D908:
 	.align 2, 0
 _0807D918: .4byte 0x0807EC49
 _0807D91C: .4byte 0x02031F40
-_0807D920:
+.LDoTradeAnim_Wireless_Case46:
 	ldr r1, [r7]
 	ldr r0, [r1, #0x64]
 	adds r0, #1
@@ -12991,7 +12991,7 @@ _0807D920:
 	b _0807DE38
 _0807D92E:
 	b _0807DDD0
-_0807D930:
+.LDoTradeAnim_Wireless_Case47:
 	ldr r1, [r7]
 	adds r5, r1, #0
 	adds r5, #0xe0
@@ -13008,7 +13008,7 @@ _0807D930:
 _0807D94A:
 	strh r6, [r5]
 	b _0807DDD0
-_0807D94E:
+.LDoTradeAnim_Wireless_Case48:
 	ldr r0, _0807D96C
 	movs r1, #0x78
 	movs r2, #0x50
@@ -13026,7 +13026,7 @@ _0807D94E:
 	.align 2, 0
 _0807D96C: .4byte sSpriteTemplate_GbaScreenFlash_Long
 _0807D970: .4byte 0x02031F40
-_0807D974:
+.LDoTradeAnim_Wireless_Case50:
 	ldr r2, _0807D9B0
 	ldr r0, [r7]
 	adds r0, #0x91
@@ -13057,7 +13057,7 @@ _0807D992:
 	b _0807DE38
 	.align 2, 0
 _0807D9B0: .4byte 0x020205AC
-_0807D9B4:
+.LDoTradeAnim_Wireless_Case51:
 	ldr r1, [r7]
 	adds r2, r1, #0
 	adds r2, #0xea
@@ -13091,7 +13091,7 @@ _0807D9E0:
 	adds r4, #0xe8
 	strh r0, [r4]
 	b _0807DE38
-_0807D9F4:
+.LDoTradeAnim_Wireless_Case52:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -13107,7 +13107,7 @@ _0807D9F4:
 	b _0807DE38
 	.align 2, 0
 _0807DA10: .4byte 0x02031F40
-_0807DA14:
+.LDoTradeAnim_Wireless_Case60:
 	ldr r4, _0807DA38
 	ldrb r1, [r4, #7]
 	movs r0, #0x80
@@ -13127,7 +13127,7 @@ _0807DA22:
 	b _0807DDCC
 	.align 2, 0
 _0807DA38: .4byte 0x02037C74
-_0807DA3C:
+.LDoTradeAnim_Wireless_Case61:
 	ldr r2, _0807DA54
 	ldrb r1, [r2, #8]
 	movs r0, #0x7f
@@ -13142,7 +13142,7 @@ _0807DA3C:
 	b _0807DDC8
 	.align 2, 0
 _0807DA54: .4byte 0x02037C74
-_0807DA58:
+.LDoTradeAnim_Wireless_Case62:
 	movs r1, #0xa2
 	lsls r1, r1, #5
 	movs r0, #0
@@ -13158,7 +13158,7 @@ _0807DA70:
 	b _0807DDCC
 	.align 2, 0
 _0807DA74: .4byte 0x02037C74
-_0807DA78:
+.LDoTradeAnim_Wireless_Case63:
 	ldr r0, _0807DB0C
 	movs r2, #8
 	rsbs r2, r2, #0
@@ -13234,7 +13234,7 @@ _0807DB10: .4byte 0x02031F40
 _0807DB14: .4byte 0x020205AC
 _0807DB18: .4byte 0x0807E0E5
 _0807DB1C: .4byte 0x0000FFFF
-_0807DB20:
+.LDoTradeAnim_Wireless_Case64:
 	ldr r2, _0807DB4C
 	ldr r0, [r7]
 	adds r0, #0xd3
@@ -13259,7 +13259,7 @@ _0807DB20:
 	.align 2, 0
 _0807DB4C: .4byte 0x020205AC
 _0807DB50: .4byte 0x0000FFFF
-_0807DB54:
+.LDoTradeAnim_Wireless_Case65:
 	ldr r2, _0807DB90
 	ldr r3, [r7]
 	adds r0, r3, #0
@@ -13294,7 +13294,7 @@ _0807DB90: .4byte 0x020205AC
 _0807DB94: .4byte 0x08007141
 _0807DB98: .4byte 0x082DDA1C
 _0807DB9C: .4byte 0x02024178
-_0807DBA0:
+.LDoTradeAnim_Wireless_Case66:
 	ldr r4, _0807DC54
 	ldr r2, [r7]
 	adds r6, r2, #0
@@ -13385,7 +13385,7 @@ _0807DBA0:
 _0807DC54: .4byte 0x020205AC
 _0807DC58: .4byte 0x082D45C8
 _0807DC5C: .4byte 0x000FFFFF
-_0807DC60:
+.LDoTradeAnim_Wireless_Case67:
 	movs r1, #0xaa
 	lsls r1, r1, #5
 	movs r0, #0
@@ -13412,7 +13412,7 @@ _0807DC8A:
 _0807DC90: .4byte 0x02021C7C
 _0807DC94: .4byte 0x0830D258
 _0807DC98: .4byte 0x02031F40
-_0807DC9C:
+.LDoTradeAnim_Wireless_Case167:
 	ldr r3, [r7]
 	ldr r0, [r3, #0x64]
 	adds r0, #1
@@ -13430,7 +13430,7 @@ _0807DCAA:
 	b _0807DE38
 	.align 2, 0
 _0807DCB8: .4byte 0x0000010B
-_0807DCBC:
+.LDoTradeAnim_Wireless_Case267:
 	bl IsCryFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -13445,7 +13445,7 @@ _0807DCC8:
 	b _0807DE38
 	.align 2, 0
 _0807DCD4: .4byte 0x02031F40
-_0807DCD8:
+.LDoTradeAnim_Wireless_Case68:
 	ldr r1, [r7]
 	ldr r0, [r1, #0x64]
 	adds r0, #1
@@ -13481,7 +13481,7 @@ _0807DCF4:
 _0807DD18: .4byte 0x00000173
 _0807DD1C: .4byte 0x02021C7C
 _0807DD20: .4byte 0x0830D26A
-_0807DD24:
+.LDoTradeAnim_Wireless_Case69:
 	ldr r1, [r7]
 	ldr r0, [r1, #0x64]
 	adds r0, #1
@@ -13491,10 +13491,10 @@ _0807DD24:
 	b _0807DE38
 _0807DD32:
 	b _0807DDD0
-_0807DD34:
+.LDoTradeAnim_Wireless_Case70:
 	bl CheckPartnersMonForRibbons
 	b _0807DDCC
-_0807DD3A:
+.LDoTradeAnim_Wireless_Case71:
 	ldr r2, [r7]
 	adds r0, r2, #0
 	adds r0, #0xee
@@ -13514,7 +13514,7 @@ _0807DD4A:
 	b _0807DDD0
 	.align 2, 0
 _0807DD5C: .4byte 0x03002360
-_0807DD60:
+.LDoTradeAnim_Wireless_Case72:
 	ldr r0, _0807DDA4
 	ldrb r0, [r0]
 	movs r1, #0
@@ -13553,7 +13553,7 @@ _0807DDAC: .4byte 0x0807B045
 _0807DDB0: .4byte 0x02031F38
 _0807DDB4: .4byte 0x02024190
 _0807DDB8: .4byte 0x02031F40
-_0807DDBC:
+.LDoTradeAnim_Wireless_Case73:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -13573,7 +13573,7 @@ _0807DDD0:
 	b _0807DE38
 	.align 2, 0
 _0807DDDC: .4byte 0x02031F40
-_0807DDE0:
+.LDoTradeAnim_Wireless_Case74:
 	ldr r0, _0807DE44
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -14528,16 +14528,16 @@ _0807E59E:
 _0807E5A8: .4byte 0x03002360
 _0807E5AC: .4byte 0x0807E5B0
 _0807E5B0: @ jump table
-	.4byte _0807E748 @ case 0
-	.4byte _0807E764 @ case 1
-	.4byte _0807E7D0 @ case 2
+	.4byte .LCB2_SaveAndEndTrade_Case0 @ case 0
+	.4byte .LCB2_SaveAndEndTrade_Case1 @ case 1
+	.4byte .LCB2_SaveAndEndTrade_Case2 @ case 2
 	.4byte _0807EA72 @ case 3
-	.4byte _0807E8B0 @ case 4
-	.4byte _0807E974 @ case 5
-	.4byte _0807E99C @ case 6
-	.4byte _0807E9B6 @ case 7
-	.4byte _0807E9DC @ case 8
-	.4byte _0807EA28 @ case 9
+	.4byte .LCB2_SaveAndEndTrade_Case4 @ case 4
+	.4byte .LCB2_SaveAndEndTrade_Case5 @ case 5
+	.4byte .LCB2_SaveAndEndTrade_Case6 @ case 6
+	.4byte .LCB2_SaveAndEndTrade_Case7 @ case 7
+	.4byte .LCB2_SaveAndEndTrade_Case8 @ case 8
+	.4byte .LCB2_SaveAndEndTrade_Case9 @ case 9
 	.4byte _0807EA72 @ case 10
 	.4byte _0807EA72 @ case 11
 	.4byte _0807EA72 @ case 12
@@ -14568,9 +14568,9 @@ _0807E5B0: @ jump table
 	.4byte _0807EA72 @ case 37
 	.4byte _0807EA72 @ case 38
 	.4byte _0807EA72 @ case 39
-	.4byte _0807E8D4 @ case 40
-	.4byte _0807E924 @ case 41
-	.4byte _0807E952 @ case 42
+	.4byte .LCB2_SaveAndEndTrade_Case40 @ case 40
+	.4byte .LCB2_SaveAndEndTrade_Case41 @ case 41
+	.4byte .LCB2_SaveAndEndTrade_Case42 @ case 42
 	.4byte _0807EA72 @ case 43
 	.4byte _0807EA72 @ case 44
 	.4byte _0807EA72 @ case 45
@@ -14578,9 +14578,9 @@ _0807E5B0: @ jump table
 	.4byte _0807EA72 @ case 47
 	.4byte _0807EA72 @ case 48
 	.4byte _0807EA72 @ case 49
-	.4byte _0807E7F8 @ case 50
-	.4byte _0807E854 @ case 51
-	.4byte _0807E870 @ case 52
+	.4byte .LCB2_SaveAndEndTrade_Case50 @ case 50
+	.4byte .LCB2_SaveAndEndTrade_Case51 @ case 51
+	.4byte .LCB2_SaveAndEndTrade_Case52 @ case 52
 	.4byte _0807EA72 @ case 53
 	.4byte _0807EA72 @ case 54
 	.4byte _0807EA72 @ case 55
@@ -14628,9 +14628,9 @@ _0807E5B0: @ jump table
 	.4byte _0807EA72 @ case 97
 	.4byte _0807EA72 @ case 98
 	.4byte _0807EA72 @ case 99
-	.4byte _0807E77C @ case 100
-	.4byte _0807E7B4 @ case 101
-_0807E748:
+	.4byte .LCB2_SaveAndEndTrade_Case100 @ case 100
+	.4byte .LCB2_SaveAndEndTrade_Case101 @ case 101
+.LCB2_SaveAndEndTrade_Case0:
 	movs r0, #0x87
 	lsls r0, r0, #3
 	adds r1, r2, r0
@@ -14643,7 +14643,7 @@ _0807E748:
 	.align 2, 0
 _0807E75C: .4byte 0x02021C7C
 _0807E760: .4byte 0x08595430
-_0807E764:
+.LCB2_SaveAndEndTrade_Case1:
 	movs r0, #0
 	bl SetTradeLinkStandbyCallback
 	ldr r0, _0807E778
@@ -14655,7 +14655,7 @@ _0807E764:
 	b _0807E8C0
 	.align 2, 0
 _0807E778: .4byte 0x03002360
-_0807E77C:
+.LCB2_SaveAndEndTrade_Case100:
 	ldr r0, _0807E7AC
 	ldr r3, [r0]
 	ldr r0, [r3, #0x64]
@@ -14684,7 +14684,7 @@ _0807E7A2:
 	.align 2, 0
 _0807E7AC: .4byte 0x02031F40
 _0807E7B0: .4byte 0x03002360
-_0807E7B4:
+.LCB2_SaveAndEndTrade_Case101:
 	bl _IsLinkTaskFinished
 	cmp r0, #0
 	bne _0807E7BE
@@ -14700,7 +14700,7 @@ _0807E7C6:
 	b _0807EA72
 	.align 2, 0
 _0807E7CC: .4byte 0x03002360
-_0807E7D0:
+.LCB2_SaveAndEndTrade_Case2:
 	movs r0, #0x87
 	lsls r0, r0, #3
 	adds r1, r2, r0
@@ -14719,7 +14719,7 @@ _0807E7DE:
 	.align 2, 0
 _0807E7F0: .4byte 0x02021C7C
 _0807E7F4: .4byte 0x08277071
-_0807E7F8:
+.LCB2_SaveAndEndTrade_Case50:
 	bl InUnionRoom
 	cmp r0, #0
 	bne _0807E806
@@ -14760,7 +14760,7 @@ _0807E82E:
 _0807E848: .4byte 0x0300319C
 _0807E84C: .4byte 0x020226A0
 _0807E850: .4byte 0x03002360
-_0807E854:
+.LCB2_SaveAndEndTrade_Case51:
 	ldr r0, _0807E86C
 	ldr r1, [r0]
 	ldr r0, [r1, #0x64]
@@ -14776,7 +14776,7 @@ _0807E864:
 	b _0807EA1C
 	.align 2, 0
 _0807E86C: .4byte 0x02031F40
-_0807E870:
+.LCB2_SaveAndEndTrade_Case52:
 	bl LinkFullSave_WriteSector
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -14806,7 +14806,7 @@ _0807E894:
 	.align 2, 0
 _0807E8A8: .4byte 0x02031F40
 _0807E8AC: .4byte 0x03002360
-_0807E8B0:
+.LCB2_SaveAndEndTrade_Case4:
 	bl LinkFullSave_ReplaceLastSector
 	ldr r0, _0807E8CC
 	movs r1, #0x87
@@ -14824,7 +14824,7 @@ _0807E8C2:
 	.align 2, 0
 _0807E8CC: .4byte 0x03002360
 _0807E8D0: .4byte 0x02031F40
-_0807E8D4:
+.LCB2_SaveAndEndTrade_Case40:
 	ldr r4, _0807E908
 	ldr r1, [r4]
 	ldr r0, [r1, #0x64]
@@ -14864,7 +14864,7 @@ _0807E912:
 	b _0807EA72
 	.align 2, 0
 _0807E920: .4byte 0x03002360
-_0807E924:
+.LCB2_SaveAndEndTrade_Case41:
 	ldr r0, _0807E944
 	ldr r1, [r0]
 	ldr r0, [r1, #0x64]
@@ -14886,7 +14886,7 @@ _0807E94C:
 	subs r0, #1
 	str r0, [r1, #0x64]
 	b _0807EA72
-_0807E952:
+.LCB2_SaveAndEndTrade_Case42:
 	bl _IsLinkTaskFinished
 	cmp r0, #0
 	bne _0807E95C
@@ -14902,7 +14902,7 @@ _0807E95C:
 	b _0807EA72
 	.align 2, 0
 _0807E970: .4byte 0x03002360
-_0807E974:
+.LCB2_SaveAndEndTrade_Case5:
 	ldr r0, _0807E998
 	ldr r1, [r0]
 	ldr r0, [r1, #0x64]
@@ -14921,7 +14921,7 @@ _0807E974:
 	b _0807EA72
 	.align 2, 0
 _0807E998: .4byte 0x02031F40
-_0807E99C:
+.LCB2_SaveAndEndTrade_Case6:
 	bl _IsLinkTaskFinished
 	cmp r0, #0
 	beq _0807EA72
@@ -14933,7 +14933,7 @@ _0807E99C:
 	movs r3, #0x10
 	bl BeginNormalPaletteFade
 	b _0807EA14
-_0807E9B6:
+.LCB2_SaveAndEndTrade_Case7:
 	ldr r0, _0807E9D4
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -14950,7 +14950,7 @@ _0807E9B6:
 	.align 2, 0
 _0807E9D4: .4byte 0x02037C74
 _0807E9D8: .4byte 0x03002360
-_0807E9DC:
+.LCB2_SaveAndEndTrade_Case8:
 	bl IsBGMStopped
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -14986,7 +14986,7 @@ _0807EA1C:
 	b _0807EA72
 	.align 2, 0
 _0807EA24: .4byte 0x03002360
-_0807EA28:
+.LCB2_SaveAndEndTrade_Case9:
 	ldr r0, _0807EA50
 	ldrb r0, [r0]
 	cmp r0, #0

@@ -727,12 +727,12 @@ SpriteCB_BallThrow_Shake: @ 0x08075378
 	.align 2, 0
 _08075390: .4byte 0x08075394
 _08075394: @ jump table
-	.4byte _080753A8 @ case 0
-	.4byte _080753DA @ case 1
-	.4byte _080753A8 @ case 2
-	.4byte _0807542E @ case 3
+	.4byte .LSpriteCB_BallThrow_Shake_Case0_2 @ case 0
+	.4byte .LSpriteCB_BallThrow_Shake_Case1 @ case 1
+	.4byte .LSpriteCB_BallThrow_Shake_Case0_2 @ case 2
+	.4byte .LSpriteCB_BallThrow_Shake_Case3 @ case 3
 	.4byte _08075478 @ case 4
-_080753A8:
+.LSpriteCB_BallThrow_Shake_Case0_2:
 	ldrh r0, [r4, #0x36]
 	ldrh r2, [r4, #0x24]
 	adds r1, r0, r2
@@ -758,7 +758,7 @@ _080753A8:
 	movs r0, #0
 	strh r0, [r4, #0x38]
 	b _080754BE
-_080753DA:
+.LSpriteCB_BallThrow_Shake_Case1:
 	ldrh r0, [r4, #0x38]
 	adds r0, #1
 	strh r0, [r4, #0x38]
@@ -801,7 +801,7 @@ _08075420:
 	orrs r1, r2
 	strb r1, [r0]
 	b _080754BE
-_0807542E:
+.LSpriteCB_BallThrow_Shake_Case3:
 	movs r1, #0x80
 	lsls r1, r1, #1
 	adds r0, r1, #0
@@ -919,9 +919,9 @@ _08075504: .4byte 0x03005B60
 _08075508: .4byte 0x0807550C
 _0807550C: @ jump table
 	.4byte _08075590 @ case 0
-	.4byte _080755BC @ case 1
-	.4byte _080755E2 @ case 2
-	.4byte _0807565C @ case 3
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case1 @ case 1
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case2 @ case 2
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case3 @ case 3
 	.4byte _08075590 @ case 4
 	.4byte _08075590 @ case 5
 	.4byte _08075590 @ case 6
@@ -938,7 +938,7 @@ _0807550C: @ jump table
 	.4byte _08075590 @ case 17
 	.4byte _08075590 @ case 18
 	.4byte _08075590 @ case 19
-	.4byte _08075600 @ case 20
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case20 @ case 20
 	.4byte _08075590 @ case 21
 	.4byte _08075590 @ case 22
 	.4byte _08075590 @ case 23
@@ -948,9 +948,9 @@ _0807550C: @ jump table
 	.4byte _08075590 @ case 27
 	.4byte _08075590 @ case 28
 	.4byte _08075590 @ case 29
-	.4byte _0807566E @ case 30
-	.4byte _08075686 @ case 31
-	.4byte _080756B0 @ case 32
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case30 @ case 30
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case31 @ case 31
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case32 @ case 32
 _08075590:
 	ldr r0, _080755B8
 	lsls r1, r7, #4
@@ -974,7 +974,7 @@ _080755A6:
 	b _0807570C
 	.align 2, 0
 _080755B8: .4byte 0x020205AC
-_080755BC:
+.LTask_PlayCryWhenReleasedFromBall_Case1:
 	adds r0, r3, #0
 	bl ShouldPlayNormalMonCry
 	cmp r0, #1
@@ -992,7 +992,7 @@ _080755D4:
 	movs r2, #0xb
 	bl PlayCry3
 	b _08075636
-_080755E2:
+.LTask_PlayCryWhenReleasedFromBall_Case2:
 	bl StopCryAndClearCrySongs
 	ldr r1, _080755FC
 	lsls r0, r4, #2
@@ -1006,7 +1006,7 @@ _080755E2:
 	b _0807570C
 	.align 2, 0
 _080755FC: .4byte 0x03005B60
-_08075600:
+.LTask_PlayCryWhenReleasedFromBall_Case20:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -1051,7 +1051,7 @@ _08075636:
 	b _0807570C
 	.align 2, 0
 _08075658: .4byte 0x02024174
-_0807565C:
+.LTask_PlayCryWhenReleasedFromBall_Case3:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -1061,7 +1061,7 @@ _0807565C:
 	movs r1, #0x1e
 	strh r1, [r0, #0x26]
 	b _0807570C
-_0807566E:
+.LTask_PlayCryWhenReleasedFromBall_Case30:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -1074,7 +1074,7 @@ _0807566E:
 	ldrh r0, [r1, #0x26]
 	adds r0, #1
 	strh r0, [r1, #0x26]
-_08075686:
+.LTask_PlayCryWhenReleasedFromBall_Case31:
 	bl IsCryPlayingOrClearCrySongs
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1093,7 +1093,7 @@ _08075686:
 	b _0807570C
 	.align 2, 0
 _080756AC: .4byte 0x03005B60
-_080756B0:
+.LTask_PlayCryWhenReleasedFromBall_Case32:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3

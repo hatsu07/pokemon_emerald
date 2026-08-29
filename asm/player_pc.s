@@ -2594,56 +2594,56 @@ ItemStorage_GetItemPcResponse: @ 0x0816C070
 _0816C088: .4byte 0xFFFF0009
 _0816C08C: .4byte 0x0816C090
 _0816C090: @ jump table
-	.4byte _0816C0F4 @ case 0
-	.4byte _0816C0EC @ case 1
-	.4byte _0816C0E4 @ case 2
-	.4byte _0816C0DC @ case 3
-	.4byte _0816C0D4 @ case 4
-	.4byte _0816C0CC @ case 5
-	.4byte _0816C0C4 @ case 6
-	.4byte _0816C0BC @ case 7
-	.4byte _0816C0B4 @ case 8
-_0816C0B4:
+	.4byte .LItemStorage_GetItemPcResponse_Case0 @ case 0
+	.4byte .LItemStorage_GetItemPcResponse_Case1 @ case 1
+	.4byte .LItemStorage_GetItemPcResponse_Case2 @ case 2
+	.4byte .LItemStorage_GetItemPcResponse_Case3 @ case 3
+	.4byte .LItemStorage_GetItemPcResponse_Case4 @ case 4
+	.4byte .LItemStorage_GetItemPcResponse_Case5 @ case 5
+	.4byte .LItemStorage_GetItemPcResponse_Case6 @ case 6
+	.4byte .LItemStorage_GetItemPcResponse_Case7 @ case 7
+	.4byte .LItemStorage_GetItemPcResponse_Case8 @ case 8
+.LItemStorage_GetItemPcResponse_Case8:
 	ldr r0, _0816C0B8
 	b _0816C102
 	.align 2, 0
 _0816C0B8: .4byte 0x085C9423
-_0816C0BC:
+.LItemStorage_GetItemPcResponse_Case7:
 	ldr r0, _0816C0C0
 	b _0816C102
 	.align 2, 0
 _0816C0C0: .4byte 0x085CA938
-_0816C0C4:
+.LItemStorage_GetItemPcResponse_Case6:
 	ldr r0, _0816C0C8
 	b _0816C102
 	.align 2, 0
 _0816C0C8: .4byte 0x085CA949
-_0816C0CC:
+.LItemStorage_GetItemPcResponse_Case5:
 	ldr r0, _0816C0D0
 	b _0816C102
 	.align 2, 0
 _0816C0D0: .4byte 0x085C9523
-_0816C0D4:
+.LItemStorage_GetItemPcResponse_Case4:
 	ldr r0, _0816C0D8
 	b _0816C102
 	.align 2, 0
 _0816C0D8: .4byte 0x085C9532
-_0816C0DC:
+.LItemStorage_GetItemPcResponse_Case3:
 	ldr r0, _0816C0E0
 	b _0816C102
 	.align 2, 0
 _0816C0E0: .4byte 0x085CA925
-_0816C0E4:
+.LItemStorage_GetItemPcResponse_Case2:
 	ldr r0, _0816C0E8
 	b _0816C102
 	.align 2, 0
 _0816C0E8: .4byte 0x085C9506
-_0816C0EC:
+.LItemStorage_GetItemPcResponse_Case1:
 	ldr r0, _0816C0F0
 	b _0816C102
 	.align 2, 0
 _0816C0F0: .4byte 0x085C9540
-_0816C0F4:
+.LItemStorage_GetItemPcResponse_Case0:
 	ldr r0, _0816C0F8
 	b _0816C102
 	.align 2, 0

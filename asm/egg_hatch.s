@@ -540,16 +540,16 @@ _080711BC:
 _080711C8: .4byte 0x03002360
 _080711CC: .4byte 0x080711D0
 _080711D0: @ jump table
-	.4byte _080711F4 @ case 0
-	.4byte _080712C0 @ case 1
-	.4byte _080712D8 @ case 2
-	.4byte _08071308 @ case 3
-	.4byte _08071328 @ case 4
-	.4byte _08071340 @ case 5
-	.4byte _08071358 @ case 6
-	.4byte _08071374 @ case 7
-	.4byte _080713CC @ case 8
-_080711F4:
+	.4byte .LCB2_EggHatch_0_Case0 @ case 0
+	.4byte .LCB2_EggHatch_0_Case1 @ case 1
+	.4byte .LCB2_EggHatch_0_Case2 @ case 2
+	.4byte .LCB2_EggHatch_0_Case3 @ case 3
+	.4byte .LCB2_EggHatch_0_Case4 @ case 4
+	.4byte .LCB2_EggHatch_0_Case5 @ case 5
+	.4byte .LCB2_EggHatch_0_Case6 @ case 6
+	.4byte .LCB2_EggHatch_0_Case7 @ case 7
+	.4byte .LCB2_EggHatch_0_Case8 @ case 8
+.LCB2_EggHatch_0_Case0:
 	movs r0, #0
 	movs r1, #0
 	bl SetGpuReg
@@ -623,7 +623,7 @@ _080712B0: .4byte 0x02037280
 _080712B4: .4byte 0x08071135
 _080712B8: .4byte 0x02037282
 _080712BC: .4byte 0x082FCA5C
-_080712C0:
+.LCB2_EggHatch_0_Case1:
 	ldr r0, _080712D0
 	bl InitWindows
 	ldr r0, _080712D4
@@ -634,7 +634,7 @@ _080712C0:
 	.align 2, 0
 _080712D0: .4byte 0x082FCA64
 _080712D4: .4byte 0x03000DE0
-_080712D8:
+.LCB2_EggHatch_0_Case2:
 	movs r1, #0x8c
 	lsls r1, r1, #0x14
 	movs r0, #0
@@ -655,7 +655,7 @@ _080712D8:
 	.align 2, 0
 _08071300: .4byte gBattleInterface_Textbox_Tilemap
 _08071304: .4byte gBattleInterface_Textbox_Pal
-_08071308:
+.LCB2_EggHatch_0_Case3:
 	ldr r0, _0807131C
 	bl LoadSpriteSheet
 	ldr r0, _08071320
@@ -667,7 +667,7 @@ _08071308:
 _0807131C: .4byte 0x082FC9DC
 _08071320: .4byte 0x082FC9E4
 _08071324: .4byte 0x082FC9EC
-_08071328:
+.LCB2_EggHatch_0_Case4:
 	movs r0, #0
 	bl CopyBgTilemapBufferToVram
 	ldr r0, _0807133C
@@ -677,7 +677,7 @@ _08071328:
 	b _080713AA
 	.align 2, 0
 _0807133C: .4byte 0x03000DE0
-_08071340:
+.LCB2_EggHatch_0_Case5:
 	ldr r0, _08071354
 	ldr r3, [r0]
 	ldrb r2, [r3, #4]
@@ -688,7 +688,7 @@ _08071340:
 	b _080713AA
 	.align 2, 0
 _08071354: .4byte 0x03000DE0
-_08071358:
+.LCB2_EggHatch_0_Case6:
 	ldr r4, _08071370
 	ldr r3, [r4]
 	ldrb r2, [r3, #4]
@@ -701,7 +701,7 @@ _08071358:
 	b _080713AA
 	.align 2, 0
 _08071370: .4byte 0x03000DE0
-_08071374:
+.LCB2_EggHatch_0_Case7:
 	movs r1, #0x82
 	lsls r1, r1, #5
 	movs r0, #0
@@ -738,7 +738,7 @@ _080713BC: .4byte gTradeGba2_Pal
 _080713C0: .4byte gTradeGba_Gfx
 _080713C4: .4byte gTradePlatform_Tilemap
 _080713C8: .4byte 0x03002360
-_080713CC:
+.LCB2_EggHatch_0_Case8:
 	ldr r0, _080713F8
 	bl SetMainCallback2
 	ldr r0, _080713FC
@@ -857,20 +857,20 @@ _080714B0:
 _080714BC: .4byte 0x03000DE0
 _080714C0: .4byte 0x080714C4
 _080714C4: @ jump table
-	.4byte _080714F8 @ case 0
-	.4byte _08071544 @ case 1
-	.4byte _0807156C @ case 2
-	.4byte _080715A4 @ case 3
-	.4byte _080715FC @ case 4
-	.4byte _08071628 @ case 5
-	.4byte _0807168C @ case 6
-	.4byte _0807169A @ case 7
-	.4byte _080716A8 @ case 8
-	.4byte _080716EC @ case 9
-	.4byte _0807172C @ case 10
-	.4byte _080717C4 @ case 11
-	.4byte _080717E4 @ case 12
-_080714F8:
+	.4byte .LCB2_EggHatch_1_Case0 @ case 0
+	.4byte .LCB2_EggHatch_1_Case1 @ case 1
+	.4byte .LCB2_EggHatch_1_Case2 @ case 2
+	.4byte .LCB2_EggHatch_1_Case3 @ case 3
+	.4byte .LCB2_EggHatch_1_Case4 @ case 4
+	.4byte .LCB2_EggHatch_1_Case5 @ case 5
+	.4byte .LCB2_EggHatch_1_Case6 @ case 6
+	.4byte .LCB2_EggHatch_1_Case7 @ case 7
+	.4byte .LCB2_EggHatch_1_Case8 @ case 8
+	.4byte .LCB2_EggHatch_1_Case9 @ case 9
+	.4byte .LCB2_EggHatch_1_Case10 @ case 10
+	.4byte .LCB2_EggHatch_1_Case11 @ case 11
+	.4byte .LCB2_EggHatch_1_Case12 @ case 12
+.LCB2_EggHatch_1_Case0:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -902,7 +902,7 @@ _080714F8:
 _08071538: .4byte 0x082FC9F4
 _0807153C: .4byte 0x03000DE0
 _08071540: .4byte 0x08071441
-_08071544:
+.LCB2_EggHatch_1_Case1:
 	ldr r0, _08071568
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -923,7 +923,7 @@ _08071556:
 	b _080717D8
 	.align 2, 0
 _08071568: .4byte 0x02037C74
-_0807156C:
+.LCB2_EggHatch_1_Case2:
 	ldr r1, [r5]
 	ldrb r0, [r1, #3]
 	adds r0, #1
@@ -952,7 +952,7 @@ _0807157E:
 	.align 2, 0
 _0807159C: .4byte 0x020205AC
 _080715A0: .4byte 0x08071845
-_080715A4:
+.LCB2_EggHatch_1_Case3:
 	ldr r4, _080715F0
 	ldr r2, [r5]
 	ldrb r1, [r2]
@@ -993,7 +993,7 @@ _080715C0:
 _080715F0: .4byte 0x020205AC
 _080715F4: .4byte 0x08007141
 _080715F8: .4byte 0x02024190
-_080715FC:
+.LCB2_EggHatch_1_Case4:
 	ldr r2, _08071620
 	ldr r3, [r5]
 	ldrb r1, [r3, #1]
@@ -1015,7 +1015,7 @@ _08071616:
 	.align 2, 0
 _08071620: .4byte 0x020205AC
 _08071624: .4byte 0x08007141
-_08071628:
+.LCB2_EggHatch_1_Case5:
 	ldr r0, [r5]
 	ldrb r1, [r0, #4]
 	movs r0, #0x64
@@ -1056,7 +1056,7 @@ _0807167C: .4byte 0x02021C40
 _08071680: .4byte 0x02021C7C
 _08071684: .4byte 0x085CC874
 _08071688: .4byte 0x00000173
-_0807168C:
+.LCB2_EggHatch_1_Case6:
 	bl IsFanfareTaskInactive
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1064,7 +1064,7 @@ _0807168C:
 	b _08071816
 _08071698:
 	b _080717D4
-_0807169A:
+.LCB2_EggHatch_1_Case7:
 	bl IsFanfareTaskInactive
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1072,7 +1072,7 @@ _0807169A:
 	b _08071816
 _080716A6:
 	b _080717D4
-_080716A8:
+.LCB2_EggHatch_1_Case8:
 	ldr r0, [r5]
 	ldrb r1, [r0, #4]
 	movs r0, #0x64
@@ -1100,7 +1100,7 @@ _080716DC: .4byte 0x02024190
 _080716E0: .4byte 0x02021C40
 _080716E4: .4byte 0x02021C7C
 _080716E8: .4byte 0x085CC888
-_080716EC:
+.LCB2_EggHatch_1_Case9:
 	ldr r0, [r5]
 	ldrb r0, [r0, #8]
 	bl IsTextPrinterActive
@@ -1130,7 +1130,7 @@ _080716FE:
 	b _080717D8
 	.align 2, 0
 _08071728: .4byte 0x082FCA74
-_0807172C:
+.LCB2_EggHatch_1_Case10:
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
 	asrs r1, r0, #0x18
@@ -1199,7 +1199,7 @@ _080717B4: .4byte 0x03000DE0
 _080717B8: .4byte 0x02024190
 _080717BC: .4byte 0x02021C68
 _080717C0: .4byte 0x08071401
-_080717C4:
+.LCB2_EggHatch_1_Case11:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -1217,7 +1217,7 @@ _080717D8:
 	b _08071816
 	.align 2, 0
 _080717E0: .4byte 0x03000DE0
-_080717E4:
+.LCB2_EggHatch_1_Case12:
 	ldr r0, _08071838
 	ldrb r1, [r0, #7]
 	movs r0, #0x80

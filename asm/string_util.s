@@ -601,11 +601,11 @@ _08008BE8: .4byte 0x08008BEC
 _08008BEC: @ jump table
 	.4byte _08008CA6 @ case 0
 	.4byte _08008CA6 @ case 1
-	.4byte _08008C18 @ case 2
-	.4byte _08008C04 @ case 3
+	.4byte .LStringExpandPlaceholders_Case2 @ case 2
+	.4byte .LStringExpandPlaceholders_Case3 @ case 3
 	.4byte _08008CA6 @ case 4
-	.4byte _08008CAC @ case 5
-_08008C04:
+	.4byte .LStringExpandPlaceholders_Case5 @ case 5
+.LStringExpandPlaceholders_Case3:
 	ldrb r0, [r5]
 	adds r5, #1
 	bl GetExpandedPlaceholder
@@ -614,7 +614,7 @@ _08008C04:
 	bl StringExpandPlaceholders
 	adds r4, r0, #0
 	b _08008BD2
-_08008C18:
+.LStringExpandPlaceholders_Case2:
 	strb r2, [r4]
 	adds r4, #1
 	ldrb r2, [r5]
@@ -632,14 +632,14 @@ _08008C18:
 	.align 2, 0
 _08008C34: .4byte 0x08008C38
 _08008C38: @ jump table
-	.4byte _08008C8C @ case 0
+	.4byte .LStringExpandPlaceholders_Case0 @ case 0
 	.4byte _08008C9C @ case 1
 	.4byte _08008C9C @ case 2
 	.4byte _08008BD2 @ case 3
 	.4byte _08008C9C @ case 4
 	.4byte _08008BD2 @ case 5
 	.4byte _08008C9C @ case 6
-	.4byte _08008C94 @ case 7
+	.4byte .LStringExpandPlaceholders_Case7 @ case 7
 	.4byte _08008C9C @ case 8
 	.4byte _08008C9C @ case 9
 	.4byte _08008C9C @ case 10
@@ -653,12 +653,12 @@ _08008C38: @ jump table
 	.4byte _08008BD2 @ case 18
 	.4byte _08008BD2 @ case 19
 	.4byte _08008BD2 @ case 20
-_08008C8C:
+.LStringExpandPlaceholders_Case0:
 	ldrb r0, [r5]
 	strb r0, [r4]
 	adds r5, #1
 	adds r4, #1
-_08008C94:
+.LStringExpandPlaceholders_Case7:
 	ldrb r0, [r5]
 	strb r0, [r4]
 	adds r5, #1
@@ -673,7 +673,7 @@ _08008CA6:
 	strb r2, [r4]
 	adds r4, #1
 	b _08008BD2
-_08008CAC:
+.LStringExpandPlaceholders_Case5:
 	movs r0, #0xff
 	strb r0, [r4]
 	adds r0, r4, #0

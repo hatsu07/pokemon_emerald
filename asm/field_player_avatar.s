@@ -2440,10 +2440,10 @@ _0808B498: .4byte 0x02036FF0
 _0808B49C: .4byte 0x020205AC
 _0808B4A0: .4byte 0x0808B4A4
 _0808B4A4: @ jump table
-	.4byte _0808B568 @ case 0
-	.4byte _0808B56E @ case 1
-	.4byte _0808B578 @ case 2
-	.4byte _0808B57E @ case 3
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case0_45 @ case 0
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case1_46 @ case 1
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case2_47 @ case 2
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case3_48 @ case 3
 	.4byte _0808B588 @ case 4
 	.4byte _0808B588 @ case 5
 	.4byte _0808B588 @ case 6
@@ -2485,26 +2485,26 @@ _0808B4A4: @ jump table
 	.4byte _0808B588 @ case 42
 	.4byte _0808B588 @ case 43
 	.4byte _0808B588 @ case 44
-	.4byte _0808B568 @ case 45
-	.4byte _0808B56E @ case 46
-	.4byte _0808B578 @ case 47
-	.4byte _0808B57E @ case 48
-_0808B568:
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case0_45 @ case 45
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case1_46 @ case 46
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case2_47 @ case 47
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case3_48 @ case 48
+.Lplayer_get_pos_including_state_based_drift_Case0_45:
 	ldrh r0, [r5]
 	adds r0, #1
 	b _0808B572
-_0808B56E:
+.Lplayer_get_pos_including_state_based_drift_Case1_46:
 	ldrh r0, [r5]
 	subs r0, #1
 _0808B572:
 	strh r0, [r5]
 	movs r0, #1
 	b _0808B594
-_0808B578:
+.Lplayer_get_pos_including_state_based_drift_Case2_47:
 	ldrh r0, [r4]
 	subs r0, #1
 	b _0808B582
-_0808B57E:
+.Lplayer_get_pos_including_state_based_drift_Case3_48:
 	ldrh r0, [r4]
 	adds r0, #1
 _0808B582:

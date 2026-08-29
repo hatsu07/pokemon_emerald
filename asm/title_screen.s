@@ -515,11 +515,11 @@ _080AA088: .4byte 0x03002360
 _080AA08C: .4byte 0x080AA090
 _080AA090: @ jump table
 	.4byte _080AA0A8 @ case 0
-	.4byte _080AA18C @ case 1
-	.4byte _080AA26C @ case 2
-	.4byte _080AA2B4 @ case 3
-	.4byte _080AA2E8 @ case 4
-	.4byte _080AA3C4 @ case 5
+	.4byte .LCB2_InitTitleScreen_Case1 @ case 1
+	.4byte .LCB2_InitTitleScreen_Case2 @ case 2
+	.4byte .LCB2_InitTitleScreen_Case3 @ case 3
+	.4byte .LCB2_InitTitleScreen_Case4 @ case 4
+	.4byte .LCB2_InitTitleScreen_Case5 @ case 5
 _080AA0A8:
 	movs r0, #0
 	bl SetVBlankCallback
@@ -613,7 +613,7 @@ _080AA17C: .4byte 0x85000100
 _080AA180: .4byte 0x05000002
 _080AA184: .4byte 0x810001FF
 _080AA188: .4byte 0x03002360
-_080AA18C:
+.LCB2_InitTitleScreen_Case1:
 	ldr r0, _080AA224
 	movs r1, #0xc0
 	lsls r1, r1, #0x13
@@ -691,7 +691,7 @@ _080AA25C: .4byte 0x0851AD8C
 _080AA260: .4byte 0x0851ADD8
 _080AA264: .4byte 0x0851AD9C
 _080AA268: .4byte 0x03002360
-_080AA26C:
+.LCB2_InitTitleScreen_Case2:
 	ldr r0, _080AA2A4
 	movs r1, #0
 	bl CreateTask
@@ -723,7 +723,7 @@ _080AA2A4: .4byte 0x080AA419
 _080AA2A8: .4byte 0x03005B60
 _080AA2AC: .4byte 0x0000FFF0
 _080AA2B0: .4byte 0x03002360
-_080AA2B4:
+.LCB2_InitTitleScreen_Case3:
 	movs r0, #1
 	rsbs r0, r0, #0
 	ldr r1, _080AA2DC
@@ -745,7 +745,7 @@ _080AA2B4:
 _080AA2DC: .4byte 0x0000FFFF
 _080AA2E0: .4byte 0x080AA049
 _080AA2E4: .4byte 0x03002360
-_080AA2E8:
+.LCB2_InitTitleScreen_Case4:
 	movs r2, #0x80
 	lsls r2, r2, #1
 	movs r0, #0x78
@@ -827,7 +827,7 @@ _080AA3B4: .4byte 0x00004981
 _080AA3B8: .4byte 0x0000B441
 _080AA3BC: .4byte 0x0000019D
 _080AA3C0: .4byte 0x03002360
-_080AA3C4:
+.LCB2_InitTitleScreen_Case5:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18

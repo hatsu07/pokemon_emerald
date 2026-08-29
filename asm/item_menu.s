@@ -339,32 +339,32 @@ _081AAB46:
 _081AAB50: .4byte 0x03002360
 _081AAB54: .4byte 0x081AAB58
 _081AAB58: @ jump table
-	.4byte _081AABAC @ case 0
-	.4byte _081AABB6 @ case 1
-	.4byte _081AABC8 @ case 2
-	.4byte _081AABCE @ case 3
-	.4byte _081AABF0 @ case 4
-	.4byte _081AABF6 @ case 5
-	.4byte _081AABFE @ case 6
-	.4byte _081AAC1C @ case 7
-	.4byte _081AAC44 @ case 8
-	.4byte _081AAC52 @ case 9
-	.4byte _081AAC64 @ case 10
-	.4byte _081AAC72 @ case 11
-	.4byte _081AAC84 @ case 12
-	.4byte _081AAC94 @ case 13
-	.4byte _081AACC4 @ case 14
-	.4byte _081AAD10 @ case 15
-	.4byte _081AAD2C @ case 16
-	.4byte _081AAD32 @ case 17
-	.4byte _081AAD48 @ case 18
-	.4byte _081AAD4E @ case 19
-	.4byte _081AAD68 @ case 20
-_081AABAC:
+	.4byte .LSetupBagMenu_Case0 @ case 0
+	.4byte .LSetupBagMenu_Case1 @ case 1
+	.4byte .LSetupBagMenu_Case2 @ case 2
+	.4byte .LSetupBagMenu_Case3 @ case 3
+	.4byte .LSetupBagMenu_Case4 @ case 4
+	.4byte .LSetupBagMenu_Case5 @ case 5
+	.4byte .LSetupBagMenu_Case6 @ case 6
+	.4byte .LSetupBagMenu_Case7 @ case 7
+	.4byte .LSetupBagMenu_Case8 @ case 8
+	.4byte .LSetupBagMenu_Case9 @ case 9
+	.4byte .LSetupBagMenu_Case10 @ case 10
+	.4byte .LSetupBagMenu_Case11 @ case 11
+	.4byte .LSetupBagMenu_Case12 @ case 12
+	.4byte .LSetupBagMenu_Case13 @ case 13
+	.4byte .LSetupBagMenu_Case14 @ case 14
+	.4byte .LSetupBagMenu_Case15 @ case 15
+	.4byte .LSetupBagMenu_Case16 @ case 16
+	.4byte .LSetupBagMenu_Case17 @ case 17
+	.4byte .LSetupBagMenu_Case18 @ case 18
+	.4byte .LSetupBagMenu_Case19 @ case 19
+	.4byte .LSetupBagMenu_Case20 @ case 20
+.LSetupBagMenu_Case0:
 	bl SetVBlankHBlankCallbacksToNull
 	bl clear_scheduled_bg_copies_to_vram
 	b _081AAD82
-_081AABB6:
+.LSetupBagMenu_Case1:
 	bl ScanlineEffect_Stop
 	ldr r1, _081AABC4
 	movs r2, #0x87
@@ -373,10 +373,10 @@ _081AABB6:
 	b _081AAD8A
 	.align 2, 0
 _081AABC4: .4byte 0x03002360
-_081AABC8:
+.LSetupBagMenu_Case2:
 	bl FreeAllSpritePalettes
 	b _081AAD82
-_081AABCE:
+.LSetupBagMenu_Case3:
 	bl ResetPaletteFade
 	ldr r2, _081AABE8
 	ldrb r0, [r2, #8]
@@ -391,15 +391,15 @@ _081AABCE:
 	.align 2, 0
 _081AABE8: .4byte 0x02037C74
 _081AABEC: .4byte 0x03002360
-_081AABF0:
+.LSetupBagMenu_Case4:
 	bl ResetSpriteData
 	b _081AAD82
-_081AABF6:
+.LSetupBagMenu_Case5:
 	movs r0, #0x87
 	lsls r0, r0, #3
 	adds r1, r2, r0
 	b _081AAD8A
-_081AABFE:
+.LSetupBagMenu_Case6:
 	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -413,7 +413,7 @@ _081AAC0C:
 	b _081AAD8A
 	.align 2, 0
 _081AAC18: .4byte 0x03002360
-_081AAC1C:
+.LSetupBagMenu_Case7:
 	bl BagMenu_InitBGs
 	ldr r0, _081AAC38
 	ldr r0, [r0]
@@ -430,7 +430,7 @@ _081AAC1C:
 _081AAC38: .4byte 0x0203CB20
 _081AAC3C: .4byte 0x00000834
 _081AAC40: .4byte 0x03002360
-_081AAC44:
+.LSetupBagMenu_Case8:
 	bl LoadBagMenu_Graphics
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -438,7 +438,7 @@ _081AAC44:
 	b _081AADB4
 _081AAC50:
 	b _081AAD82
-_081AAC52:
+.LSetupBagMenu_Case9:
 	bl SetupBagMenu_Textboxes
 	ldr r1, _081AAC60
 	movs r2, #0x87
@@ -447,12 +447,12 @@ _081AAC52:
 	b _081AAD8A
 	.align 2, 0
 _081AAC60: .4byte 0x03002360
-_081AAC64:
+.LSetupBagMenu_Case10:
 	bl UpdatePocketItemLists
 	bl SetPocketListPositions
 	bl InitPocketScrollPositions
 	b _081AAD82
-_081AAC72:
+.LSetupBagMenu_Case11:
 	bl AllocateBagItemListBuffers
 	ldr r1, _081AAC80
 	movs r2, #0x87
@@ -461,14 +461,14 @@ _081AAC72:
 	b _081AAD8A
 	.align 2, 0
 _081AAC80: .4byte 0x03002360
-_081AAC84:
+.LSetupBagMenu_Case12:
 	ldr r0, _081AAC90
 	ldrb r0, [r0, #5]
 	bl LoadBagItemListBuffers
 	b _081AAD82
 	.align 2, 0
 _081AAC90: .4byte 0x0203CB24
-_081AAC94:
+.LSetupBagMenu_Case13:
 	ldr r4, _081AACB8
 	ldrb r1, [r4, #5]
 	lsls r0, r1, #3
@@ -489,7 +489,7 @@ _081AAC94:
 _081AACB8: .4byte 0x0203CB24
 _081AACBC: .4byte 0x085C9742
 _081AACC0: .4byte 0x03002360
-_081AACC4:
+.LSetupBagMenu_Case14:
 	ldr r4, _081AAD04
 	ldrb r0, [r4, #4]
 	bl CreateBagInputHandlerTask
@@ -523,7 +523,7 @@ _081AACC4:
 _081AAD04: .4byte 0x0203CB24
 _081AAD08: .4byte 0x03006050
 _081AAD0C: .4byte 0x03005B60
-_081AAD10:
+.LSetupBagMenu_Case15:
 	ldr r0, _081AAD24
 	ldrb r0, [r0, #5]
 	bl AddBagVisualSprite
@@ -535,10 +535,10 @@ _081AAD10:
 	.align 2, 0
 _081AAD24: .4byte 0x0203CB24
 _081AAD28: .4byte 0x03002360
-_081AAD2C:
+.LSetupBagMenu_Case16:
 	bl CreateItemMenuSwapLine
 	b _081AAD82
-_081AAD32:
+.LSetupBagMenu_Case17:
 	bl bag_menu_add_pocket_scroll_arrow_indicators_maybe
 	bl bag_menu_add_list_scroll_arrow_indicators_maybe
 	ldr r1, _081AAD44
@@ -548,10 +548,10 @@ _081AAD32:
 	b _081AAD8A
 	.align 2, 0
 _081AAD44: .4byte 0x03002360
-_081AAD48:
+.LSetupBagMenu_Case18:
 	bl BagMenu_PrepareTMHMMoveWindow
 	b _081AAD82
-_081AAD4E:
+.LSetupBagMenu_Case19:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0x10
@@ -564,7 +564,7 @@ _081AAD4E:
 	b _081AAD8A
 	.align 2, 0
 _081AAD64: .4byte 0x03002360
-_081AAD68:
+.LSetupBagMenu_Case20:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -679,12 +679,12 @@ _081AAE4C: .4byte 0x0203CB20
 _081AAE50: .4byte 0x00000834
 _081AAE54: .4byte 0x081AAE58
 _081AAE58: @ jump table
-	.4byte _081AAE6C @ case 0
-	.4byte _081AAE88 @ case 1
-	.4byte _081AAEAC @ case 2
-	.4byte _081AAEE4 @ case 3
-	.4byte _081AAF18 @ case 4
-_081AAE6C:
+	.4byte .LLoadBagMenu_Graphics_Case0 @ case 0
+	.4byte .LLoadBagMenu_Graphics_Case1 @ case 1
+	.4byte .LLoadBagMenu_Graphics_Case2 @ case 2
+	.4byte .LLoadBagMenu_Graphics_Case3 @ case 3
+	.4byte .LLoadBagMenu_Graphics_Case4 @ case 4
+.LLoadBagMenu_Graphics_Case0:
 	bl reset_temp_tile_data_buffers
 	ldr r1, _081AAE84
 	movs r0, #0
@@ -696,7 +696,7 @@ _081AAE6C:
 	b _081AAF1E
 	.align 2, 0
 _081AAE84: .4byte gBagScreen_Gfx
-_081AAE88:
+.LLoadBagMenu_Graphics_Case1:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -712,7 +712,7 @@ _081AAE88:
 	.align 2, 0
 _081AAEA4: .4byte gBagScreen_GfxTileMap
 _081AAEA8: .4byte 0x0203CB20
-_081AAEAC:
+.LLoadBagMenu_Graphics_Case2:
 	bl IsWallysBag
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -738,7 +738,7 @@ _081AAED4:
 	b _081AAF1E
 	.align 2, 0
 _081AAEE0: .4byte gBagScreenMale_Pal
-_081AAEE4:
+.LLoadBagMenu_Graphics_Case3:
 	bl IsWallysBag
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -762,7 +762,7 @@ _081AAF0C:
 	b _081AAF1E
 	.align 2, 0
 _081AAF14: .4byte gBagFemaleSpriteSheet
-_081AAF18:
+.LLoadBagMenu_Graphics_Case4:
 	ldr r0, _081AAF30
 	bl LoadCompressedSpritePalette
 _081AAF1E:
@@ -3380,17 +3380,17 @@ _081AC418:
 _081AC424: .4byte 0x0203CB24
 _081AC428: .4byte 0x081AC42C
 _081AC42C: @ jump table
-	.4byte _081AC454 @ case 0
+	.4byte .LOpenContextMenu_Case0_9 @ case 0
 	.4byte _081AC5F0 @ case 1
 	.4byte _081AC5F0 @ case 2
 	.4byte _081AC5F0 @ case 3
 	.4byte _081AC4AC @ case 4
 	.4byte _081AC5F0 @ case 5
-	.4byte _081AC530 @ case 6
-	.4byte _081AC590 @ case 7
-	.4byte _081AC4D0 @ case 8
-	.4byte _081AC454 @ case 9
-_081AC454:
+	.4byte .LOpenContextMenu_Case6 @ case 6
+	.4byte .LOpenContextMenu_Case7 @ case 7
+	.4byte .LOpenContextMenu_Case8 @ case 8
+	.4byte .LOpenContextMenu_Case0_9 @ case 9
+.LOpenContextMenu_Case0_9:
 	ldr r0, _081AC478
 	ldrh r0, [r0]
 	bl ItemId_GetSecondaryId
@@ -3445,7 +3445,7 @@ _081AC4AC:
 _081AC4C4: .4byte 0x0203CB20
 _081AC4C8: .4byte 0x085DF87F
 _081AC4CC: .4byte 0x00000828
-_081AC4D0:
+.LOpenContextMenu_Case8:
 	ldr r4, _081AC4FC
 	ldrh r0, [r4]
 	bl ItemId_GetHoldEffectParam
@@ -3487,7 +3487,7 @@ _081AC50C:
 _081AC524: .4byte 0x0203CB20
 _081AC528: .4byte 0x085DF87E
 _081AC52C: .4byte 0x00000828
-_081AC530:
+.LOpenContextMenu_Case6:
 	ldr r4, _081AC55C
 	ldrh r0, [r4]
 	bl ItemId_GetHoldEffectParam
@@ -3529,7 +3529,7 @@ _081AC56C:
 _081AC584: .4byte 0x0203CB20
 _081AC588: .4byte 0x085DF87E
 _081AC58C: .4byte 0x00000828
-_081AC590:
+.LOpenContextMenu_Case7:
 	ldr r4, _081AC5BC
 	ldrh r0, [r4]
 	bl ItemId_GetHoldEffectParam
@@ -3641,12 +3641,12 @@ _081AC672:
 _081AC67C: .4byte 0x0203CB24
 _081AC680: .4byte 0x081AC684
 _081AC684: @ jump table
-	.4byte _081AC698 @ case 0
-	.4byte _081AC778 @ case 1
-	.4byte _081AC79C @ case 2
-	.4byte _081AC7C0 @ case 3
+	.4byte .LOpenContextMenu_Case0 @ case 0
+	.4byte .LOpenContextMenu_Case1 @ case 1
+	.4byte .LOpenContextMenu_Case2 @ case 2
+	.4byte .LOpenContextMenu_Case3 @ case 3
 	.4byte _081AC6F0 @ case 4
-_081AC698:
+.LOpenContextMenu_Case0:
 	ldr r4, _081AC6DC
 	ldr r1, [r4]
 	movs r0, #0x82
@@ -3746,7 +3746,7 @@ _081AC768: .4byte 0x00000496
 _081AC76C: .4byte 0x0203CB48
 _081AC770: .4byte 0x00000825
 _081AC774: .4byte 0x00000103
-_081AC778:
+.LOpenContextMenu_Case1:
 	ldr r0, _081AC790
 	ldr r1, [r0]
 	movs r0, #0x82
@@ -3762,7 +3762,7 @@ _081AC778:
 _081AC790: .4byte 0x0203CB20
 _081AC794: .4byte 0x085DF86C
 _081AC798: .4byte 0x00000828
-_081AC79C:
+.LOpenContextMenu_Case2:
 	ldr r0, _081AC7B4
 	ldr r1, [r0]
 	movs r0, #0x82
@@ -3778,7 +3778,7 @@ _081AC79C:
 _081AC7B4: .4byte 0x0203CB20
 _081AC7B8: .4byte 0x085DF870
 _081AC7BC: .4byte 0x00000828
-_081AC7C0:
+.LOpenContextMenu_Case3:
 	ldr r0, _081AC800
 	ldr r1, [r0]
 	movs r0, #0x82

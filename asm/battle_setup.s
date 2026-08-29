@@ -751,13 +751,13 @@ _080B053C: @ jump table
 	.4byte _080B0598 @ case 0
 	.4byte _080B0598 @ case 1
 	.4byte _080B0598 @ case 2
-	.4byte _080B0560 @ case 3
-	.4byte _080B0584 @ case 4
-	.4byte _080B0588 @ case 5
+	.4byte .LBattleSetup_GetTerrainId_Case3 @ case 3
+	.4byte .LBattleSetup_GetTerrainId_Case4 @ case 4
+	.4byte .LBattleSetup_GetTerrainId_Case5 @ case 5
 	.4byte _080B0598 @ case 6
-	.4byte _080B0570 @ case 7
-	.4byte _080B0570 @ case 8
-_080B0560:
+	.4byte .LBattleSetup_GetTerrainId_Case7_8 @ case 7
+	.4byte .LBattleSetup_GetTerrainId_Case7_8 @ case 8
+.LBattleSetup_GetTerrainId_Case3:
 	lsls r0, r5, #0x18
 	lsrs r4, r0, #0x18
 	adds r0, r4, #0
@@ -765,7 +765,7 @@ _080B0560:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B0574
-_080B0570:
+.LBattleSetup_GetTerrainId_Case7_8:
 	movs r0, #8
 	b _080B0616
 _080B0574:
@@ -776,10 +776,10 @@ _080B0574:
 	bne _080B05DC
 	movs r0, #7
 	b _080B0616
-_080B0584:
+.LBattleSetup_GetTerrainId_Case4:
 	movs r0, #3
 	b _080B0616
-_080B0588:
+.LBattleSetup_GetTerrainId_Case5:
 	lsls r0, r5, #0x18
 	lsrs r0, r0, #0x18
 	bl MetatileBehavior_IsSurfableWaterOrUnderwater
@@ -1612,13 +1612,13 @@ IsPlayerDefeated: @ 0x080B0B94
 _080B0BA8: .4byte 0x080B0BAC
 _080B0BAC: @ jump table
 	.4byte _080B0BCC @ case 0
-	.4byte _080B0BC8 @ case 1
-	.4byte _080B0BC8 @ case 2
+	.4byte .LIsPlayerDefeated_Case1_2 @ case 1
+	.4byte .LIsPlayerDefeated_Case1_2 @ case 2
 	.4byte _080B0BCC @ case 3
 	.4byte _080B0BCC @ case 4
 	.4byte _080B0BCC @ case 5
 	.4byte _080B0BCC @ case 6
-_080B0BC8:
+.LIsPlayerDefeated_Case1_2:
 	movs r0, #1
 	b _080B0BCE
 _080B0BCC:
@@ -1712,52 +1712,52 @@ _080B0C62:
 	.align 2, 0
 _080B0C74: .4byte 0x080B0C78
 _080B0C78: @ jump table
-	.4byte _080B0C94 @ case 0
-	.4byte _080B0CA2 @ case 1
-	.4byte _080B0CB0 @ case 2
-	.4byte _080B0CBE @ case 3
-	.4byte _080B0CC6 @ case 4
-	.4byte _080B0CCE @ case 5
-	.4byte _080B0CD8 @ case 6
-_080B0C94:
+	.4byte .LTrainerBattleLoadArgs_Case0 @ case 0
+	.4byte .LTrainerBattleLoadArgs_Case1 @ case 1
+	.4byte .LTrainerBattleLoadArgs_Case2 @ case 2
+	.4byte .LTrainerBattleLoadArgs_Case3 @ case 3
+	.4byte .LTrainerBattleLoadArgs_Case4 @ case 4
+	.4byte .LTrainerBattleLoadArgs_Case5 @ case 5
+	.4byte .LTrainerBattleLoadArgs_Case6 @ case 6
+.LTrainerBattleLoadArgs_Case0:
 	adds r0, r5, #0
 	bl TrainerBattleLoadArg8
 	ldr r1, [r4]
 	strb r0, [r1]
 	adds r5, #1
 	b _080B0CD4
-_080B0CA2:
+.LTrainerBattleLoadArgs_Case1:
 	adds r0, r5, #0
 	bl TrainerBattleLoadArg16
 	ldr r1, [r4]
 	strh r0, [r1]
 	adds r5, #2
 	b _080B0CD4
-_080B0CB0:
+.LTrainerBattleLoadArgs_Case2:
 	adds r0, r5, #0
 	bl TrainerBattleLoadArg32
 	ldr r1, [r4]
 	str r0, [r1]
 	adds r5, #4
 	b _080B0CD4
-_080B0CBE:
+.LTrainerBattleLoadArgs_Case3:
 	ldr r1, [r4]
 	movs r0, #0
 	strb r0, [r1]
 	b _080B0CD4
-_080B0CC6:
+.LTrainerBattleLoadArgs_Case4:
 	ldr r1, [r4]
 	movs r0, #0
 	strh r0, [r1]
 	b _080B0CD4
-_080B0CCE:
+.LTrainerBattleLoadArgs_Case5:
 	ldr r1, [r4]
 	movs r0, #0
 	str r0, [r1]
 _080B0CD4:
 	adds r4, #8
 	b _080B0C62
-_080B0CD8:
+.LTrainerBattleLoadArgs_Case6:
 	ldr r0, [r4]
 	str r5, [r0]
 	pop {r4, r5}
@@ -1820,19 +1820,19 @@ _080B0D3C:
 _080B0D48: .4byte 0x02038868
 _080B0D4C: .4byte 0x080B0D50
 _080B0D50: @ jump table
-	.4byte _080B0DB8 @ case 0
-	.4byte _080B0D9C @ case 1
-	.4byte _080B0D80 @ case 2
-	.4byte _080B0D94 @ case 3
-	.4byte _080B0E00 @ case 4
-	.4byte _080B0DC0 @ case 5
-	.4byte _080B0DD8 @ case 6
-	.4byte _080B0DC0 @ case 7
-	.4byte _080B0E28 @ case 8
-	.4byte _080B0E7C @ case 9
-	.4byte _080B0E84 @ case 10
-	.4byte _080B0E94 @ case 11
-_080B0D80:
+	.4byte .LBattleSetup_ConfigureTrainerBattle_Case0 @ case 0
+	.4byte .LBattleSetup_ConfigureTrainerBattle_Case1 @ case 1
+	.4byte .LBattleSetup_ConfigureTrainerBattle_Case2 @ case 2
+	.4byte .LBattleSetup_ConfigureTrainerBattle_Case3 @ case 3
+	.4byte .LBattleSetup_ConfigureTrainerBattle_Case4 @ case 4
+	.4byte .LBattleSetup_ConfigureTrainerBattle_Case5_7 @ case 5
+	.4byte .LBattleSetup_ConfigureTrainerBattle_Case6 @ case 6
+	.4byte .LBattleSetup_ConfigureTrainerBattle_Case5_7 @ case 7
+	.4byte .LBattleSetup_ConfigureTrainerBattle_Case8 @ case 8
+	.4byte .LBattleSetup_ConfigureTrainerBattle_Case9 @ case 9
+	.4byte .LBattleSetup_ConfigureTrainerBattle_Case10 @ case 10
+	.4byte .LBattleSetup_ConfigureTrainerBattle_Case11 @ case 11
+.LBattleSetup_ConfigureTrainerBattle_Case2:
 	ldr r0, _080B0D8C
 	adds r1, r5, #0
 	bl TrainerBattleLoadArgs
@@ -1841,12 +1841,12 @@ _080B0D80:
 	.align 2, 0
 _080B0D8C: .4byte gBattleSetupData_0852AC20
 _080B0D90: .4byte 0x0824245C
-_080B0D94:
+.LBattleSetup_ConfigureTrainerBattle_Case3:
 	ldr r0, _080B0D98
 	b _080B0DC2
 	.align 2, 0
 _080B0D98: .4byte gBattleSetupData_0852ABD8
-_080B0D9C:
+.LBattleSetup_ConfigureTrainerBattle_Case1:
 	ldr r0, _080B0DA8
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -1861,12 +1861,12 @@ _080B0DB0:
 	b _080B0F02
 	.align 2, 0
 _080B0DB4: .4byte gBattleSetupData_0852ACF8
-_080B0DB8:
+.LBattleSetup_ConfigureTrainerBattle_Case0:
 	ldr r0, _080B0DBC
 	b _080B0EEA
 	.align 2, 0
 _080B0DBC: .4byte gBattleSetupData_0852AB90
-_080B0DC0:
+.LBattleSetup_ConfigureTrainerBattle_Case5_7:
 	ldr r0, _080B0DD0
 _080B0DC2:
 	adds r1, r5, #0
@@ -1877,7 +1877,7 @@ _080B0DC2:
 	.align 2, 0
 _080B0DD0: .4byte gBattleSetupData_0852AC68
 _080B0DD4: .4byte 0x08242424
-_080B0DD8:
+.LBattleSetup_ConfigureTrainerBattle_Case6:
 	ldr r0, _080B0DF4
 	adds r1, r5, #0
 	bl TrainerBattleLoadArgs
@@ -1892,7 +1892,7 @@ _080B0DD8:
 _080B0DF4: .4byte gBattleSetupData_0852ABD8
 _080B0DF8: .4byte 0x0203886A
 _080B0DFC: .4byte 0x08242492
-_080B0E00:
+.LBattleSetup_ConfigureTrainerBattle_Case4:
 	ldr r0, _080B0E1C
 	adds r1, r5, #0
 	bl TrainerBattleLoadArgs
@@ -1907,7 +1907,7 @@ _080B0E00:
 _080B0E1C: .4byte gBattleSetupData_0852AB48
 _080B0E20: .4byte 0x0203886A
 _080B0E24: .4byte 0x0824246B
-_080B0E28:
+.LBattleSetup_ConfigureTrainerBattle_Case8:
 	ldr r0, _080B0E48
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -1942,12 +1942,12 @@ _080B0E6A:
 _080B0E70: .4byte gBattleSetupData_0852ACB0
 _080B0E74: .4byte 0x02037292
 _080B0E78: .4byte 0x0203886C
-_080B0E7C:
+.LBattleSetup_ConfigureTrainerBattle_Case9:
 	ldr r0, _080B0E80
 	b _080B0E86
 	.align 2, 0
 _080B0E80: .4byte gBattleSetupData_0852AB48
-_080B0E84:
+.LBattleSetup_ConfigureTrainerBattle_Case10:
 	ldr r0, _080B0E90
 _080B0E86:
 	adds r1, r5, #0
@@ -1956,7 +1956,7 @@ _080B0E86:
 	b _080B0F0A
 	.align 2, 0
 _080B0E90: .4byte gBattleSetupData_0852ACB0
-_080B0E94:
+.LBattleSetup_ConfigureTrainerBattle_Case11:
 	ldr r0, _080B0EB4
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -2713,78 +2713,78 @@ _080B149C: .4byte 0x0203886C
 _080B14A0: .4byte 0x02038868
 _080B14A4: .4byte 0x080B14A8
 _080B14A8: @ jump table
-	.4byte _080B14E0 @ case 0
-	.4byte _080B14E6 @ case 1
-	.4byte _080B14F0 @ case 2
+	.4byte .LSetUpTrainerEncounterMusic_Case0 @ case 0
+	.4byte .LSetUpTrainerEncounterMusic_Case1 @ case 1
+	.4byte .LSetUpTrainerEncounterMusic_Case2 @ case 2
 	.4byte _080B1548 @ case 3
-	.4byte _080B14F8 @ case 4
-	.4byte _080B14FE @ case 5
-	.4byte _080B1508 @ case 6
-	.4byte _080B1510 @ case 7
-	.4byte _080B1518 @ case 8
-	.4byte _080B1520 @ case 9
-	.4byte _080B1528 @ case 10
-	.4byte _080B152E @ case 11
-	.4byte _080B1538 @ case 12
-	.4byte _080B1540 @ case 13
-_080B14E0:
+	.4byte .LSetUpTrainerEncounterMusic_Case4 @ case 4
+	.4byte .LSetUpTrainerEncounterMusic_Case5 @ case 5
+	.4byte .LSetUpTrainerEncounterMusic_Case6 @ case 6
+	.4byte .LSetUpTrainerEncounterMusic_Case7 @ case 7
+	.4byte .LSetUpTrainerEncounterMusic_Case8 @ case 8
+	.4byte .LSetUpTrainerEncounterMusic_Case9 @ case 9
+	.4byte .LSetUpTrainerEncounterMusic_Case10 @ case 10
+	.4byte .LSetUpTrainerEncounterMusic_Case11 @ case 11
+	.4byte .LSetUpTrainerEncounterMusic_Case12 @ case 12
+	.4byte .LSetUpTrainerEncounterMusic_Case13 @ case 13
+.LSetUpTrainerEncounterMusic_Case0:
 	movs r0, #0xbe
 	lsls r0, r0, #1
 	b _080B154A
-_080B14E6:
+.LSetUpTrainerEncounterMusic_Case1:
 	ldr r0, _080B14EC
 	b _080B154A
 	.align 2, 0
 _080B14EC: .4byte 0x00000197
-_080B14F0:
+.LSetUpTrainerEncounterMusic_Case2:
 	ldr r0, _080B14F4
 	b _080B154A
 	.align 2, 0
 _080B14F4: .4byte 0x0000017B
-_080B14F8:
+.LSetUpTrainerEncounterMusic_Case4:
 	movs r0, #0xd0
 	lsls r0, r0, #1
 	b _080B154A
-_080B14FE:
+.LSetUpTrainerEncounterMusic_Case5:
 	ldr r0, _080B1504
 	b _080B154A
 	.align 2, 0
 _080B1504: .4byte 0x000001A1
-_080B1508:
+.LSetUpTrainerEncounterMusic_Case6:
 	ldr r0, _080B150C
 	b _080B154A
 	.align 2, 0
 _080B150C: .4byte 0x000001A3
-_080B1510:
+.LSetUpTrainerEncounterMusic_Case7:
 	ldr r0, _080B1514
 	b _080B154A
 	.align 2, 0
 _080B1514: .4byte 0x000001B9
-_080B1518:
+.LSetUpTrainerEncounterMusic_Case8:
 	ldr r0, _080B151C
 	b _080B154A
 	.align 2, 0
 _080B151C: .4byte 0x00000181
-_080B1520:
+.LSetUpTrainerEncounterMusic_Case9:
 	ldr r0, _080B1524
 	b _080B154A
 	.align 2, 0
 _080B1524: .4byte 0x000001C1
-_080B1528:
+.LSetUpTrainerEncounterMusic_Case10:
 	movs r0, #0xe1
 	lsls r0, r0, #1
 	b _080B154A
-_080B152E:
+.LSetUpTrainerEncounterMusic_Case11:
 	ldr r0, _080B1534
 	b _080B154A
 	.align 2, 0
 _080B1534: .4byte 0x000001C3
-_080B1538:
+.LSetUpTrainerEncounterMusic_Case12:
 	ldr r0, _080B153C
 	b _080B154A
 	.align 2, 0
 _080B153C: .4byte 0x000001C5
-_080B1540:
+.LSetUpTrainerEncounterMusic_Case13:
 	ldr r0, _080B1544
 	b _080B154A
 	.align 2, 0

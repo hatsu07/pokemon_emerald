@@ -91,22 +91,22 @@ LoopedTask_sub_81C8254: @ 0x081C79FC
 	.align 2, 0
 _081C7A20: .4byte 0x081C7A24
 _081C7A24: @ jump table
-	.4byte _081C7A38 @ case 0
-	.4byte _081C7A42 @ case 1
-	.4byte _081C7A4C @ case 2
-	.4byte _081C7A60 @ case 3
-	.4byte _081C7A74 @ case 4
-_081C7A38:
+	.4byte .LLoopedTask_sub_81C8254_Case0 @ case 0
+	.4byte .LLoopedTask_sub_81C8254_Case1 @ case 1
+	.4byte .LLoopedTask_sub_81C8254_Case2 @ case 2
+	.4byte .LLoopedTask_sub_81C8254_Case3 @ case 3
+	.4byte .LLoopedTask_sub_81C8254_Case4 @ case 4
+.LLoopedTask_sub_81C8254_Case0:
 	adds r0, r2, #0
 	bl InitPokenavListBg
 	movs r0, #0
 	b _081C7A80
-_081C7A42:
+.LLoopedTask_sub_81C8254_Case1:
 	adds r0, r2, #0
 	bl InitPokenavListWindow
 	movs r0, #0
 	b _081C7A80
-_081C7A4C:
+.LLoopedTask_sub_81C8254_Case2:
 	ldr r1, _081C7A5C
 	adds r0, r2, r1
 	adds r1, r2, #0
@@ -115,7 +115,7 @@ _081C7A4C:
 	b _081C7A80
 	.align 2, 0
 _081C7A5C: .4byte 0x00000888
-_081C7A60:
+.LLoopedTask_sub_81C8254_Case3:
 	bl IsPrintListItemsTaskActive
 	cmp r0, #0
 	beq _081C7A6C
@@ -126,7 +126,7 @@ _081C7A6C:
 	bl LoadListArrowGfx
 	movs r0, #1
 	b _081C7A80
-_081C7A74:
+.LLoopedTask_sub_81C8254_Case4:
 	ldr r1, _081C7A88
 	adds r0, r2, r1
 	adds r1, r2, #0
@@ -939,16 +939,16 @@ LoopedTask_sub_81C8870: @ 0x081C8018
 	.align 2, 0
 _081C8034: .4byte 0x081C8038
 _081C8038: @ jump table
-	.4byte _081C804C @ case 0
-	.4byte _081C8054 @ case 1
-	.4byte _081C8080 @ case 2
-	.4byte _081C80C0 @ case 3
-	.4byte _081C80E0 @ case 4
-_081C804C:
+	.4byte .LLoopedTask_sub_81C8870_Case0 @ case 0
+	.4byte .LLoopedTask_sub_81C8870_Case1 @ case 1
+	.4byte .LLoopedTask_sub_81C8870_Case2 @ case 2
+	.4byte .LLoopedTask_sub_81C8870_Case3 @ case 3
+	.4byte .LLoopedTask_sub_81C8870_Case4 @ case 4
+.LLoopedTask_sub_81C8870_Case0:
 	adds r0, r4, #0
 	movs r1, #1
 	bl ToggleMatchCallArrows
-_081C8054:
+.LLoopedTask_sub_81C8870_Case1:
 	ldr r0, _081C8078
 	adds r5, r4, r0
 	ldr r1, _081C807C
@@ -970,7 +970,7 @@ _081C8072:
 	.align 2, 0
 _081C8078: .4byte 0x0000089C
 _081C807C: .4byte 0x0000088E
-_081C8080:
+.LLoopedTask_sub_81C8870_Case2:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1000,7 +1000,7 @@ _081C80A4:
 	b _081C8072
 	.align 2, 0
 _081C80BC: .4byte 0x0000088E
-_081C80C0:
+.LLoopedTask_sub_81C8870_Case3:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1015,7 +1015,7 @@ _081C80C0:
 	b _081C8072
 	.align 2, 0
 _081C80DC: .4byte 0x0000088E
-_081C80E0:
+.LLoopedTask_sub_81C8870_Case4:
 	bl PokenavList_IsMoveWindowTaskActive
 	adds r1, r0, #0
 	cmp r1, #0
@@ -1061,15 +1061,15 @@ _081C811A:
 	.align 2, 0
 _081C8128: .4byte 0x081C812C
 _081C812C: @ jump table
-	.4byte _081C814C @ case 0
-	.4byte _081C815C @ case 1
-	.4byte _081C8166 @ case 2
-	.4byte _081C8178 @ case 3
-	.4byte _081C8182 @ case 4
-	.4byte _081C8194 @ case 5
-	.4byte _081C819E @ case 6
-	.4byte _081C81B0 @ case 7
-_081C814C:
+	.4byte .LLoopedTask_sub_81C8958_Case0 @ case 0
+	.4byte .LLoopedTask_sub_81C8958_Case1 @ case 1
+	.4byte .LLoopedTask_sub_81C8958_Case2 @ case 2
+	.4byte .LLoopedTask_sub_81C8958_Case3 @ case 3
+	.4byte .LLoopedTask_sub_81C8958_Case4 @ case 4
+	.4byte .LLoopedTask_sub_81C8958_Case5 @ case 5
+	.4byte .LLoopedTask_sub_81C8958_Case6 @ case 6
+	.4byte .LLoopedTask_sub_81C8958_Case7 @ case 7
+.LLoopedTask_sub_81C8958_Case0:
 	ldr r1, _081C8158
 	adds r0, r4, r1
 	adds r1, r4, #0
@@ -1077,12 +1077,12 @@ _081C814C:
 	b _081C81C8
 	.align 2, 0
 _081C8158: .4byte 0x00000888
-_081C815C:
+.LLoopedTask_sub_81C8958_Case1:
 	adds r0, r4, #0
 	movs r1, #0
 	bl PrintMatchCallFieldNames
 	b _081C81C8
-_081C8166:
+.LLoopedTask_sub_81C8958_Case2:
 	ldr r1, _081C8174
 	adds r0, r4, r1
 	adds r1, r4, #0
@@ -1091,12 +1091,12 @@ _081C8166:
 	b _081C81C8
 	.align 2, 0
 _081C8174: .4byte 0x00000888
-_081C8178:
+.LLoopedTask_sub_81C8958_Case3:
 	adds r0, r4, #0
 	movs r1, #1
 	bl PrintMatchCallFieldNames
 	b _081C81C8
-_081C8182:
+.LLoopedTask_sub_81C8958_Case4:
 	ldr r1, _081C8190
 	adds r0, r4, r1
 	adds r1, r4, #0
@@ -1105,12 +1105,12 @@ _081C8182:
 	b _081C81C8
 	.align 2, 0
 _081C8190: .4byte 0x00000888
-_081C8194:
+.LLoopedTask_sub_81C8958_Case5:
 	adds r0, r4, #0
 	movs r1, #2
 	bl PrintMatchCallFieldNames
 	b _081C81C8
-_081C819E:
+.LLoopedTask_sub_81C8958_Case6:
 	ldr r1, _081C81AC
 	adds r0, r4, r1
 	adds r1, r4, #0
@@ -1119,7 +1119,7 @@ _081C819E:
 	b _081C81C8
 	.align 2, 0
 _081C81AC: .4byte 0x00000888
-_081C81B0:
+.LLoopedTask_sub_81C8958_Case7:
 	ldr r1, _081C81C0
 	adds r0, r4, r1
 	adds r1, r4, #0
@@ -1167,20 +1167,20 @@ _081C81F4:
 _081C8200: .4byte 0x00000888
 _081C8204: .4byte 0x081C8208
 _081C8208: @ jump table
-	.4byte _081C8224 @ case 0
-	.4byte _081C8230 @ case 1
-	.4byte _081C8290 @ case 2
-	.4byte _081C82A4 @ case 3
-	.4byte _081C82BC @ case 4
-	.4byte _081C82DC @ case 5
-	.4byte _081C8304 @ case 6
-_081C8224:
+	.4byte .LLoopedTask_sub_81C8A28_Case0 @ case 0
+	.4byte .LLoopedTask_sub_81C8A28_Case1 @ case 1
+	.4byte .LLoopedTask_sub_81C8A28_Case2 @ case 2
+	.4byte .LLoopedTask_sub_81C8A28_Case3 @ case 3
+	.4byte .LLoopedTask_sub_81C8A28_Case4 @ case 4
+	.4byte .LLoopedTask_sub_81C8A28_Case5 @ case 5
+	.4byte .LLoopedTask_sub_81C8A28_Case6 @ case 6
+.LLoopedTask_sub_81C8A28_Case0:
 	adds r0, r6, #0
 	adds r1, r2, #0
 	bl sub_081C84F4
 	movs r0, #0
 	b _081C830E
-_081C8230:
+.LLoopedTask_sub_81C8A28_Case1:
 	ldr r1, _081C8254
 	adds r7, r4, r1
 	ldr r0, [r7]
@@ -1230,7 +1230,7 @@ _081C827C:
 	str r5, [r7]
 	movs r0, #0
 	b _081C830E
-_081C8290:
+.LLoopedTask_sub_81C8A28_Case2:
 	ldr r2, _081C82A0
 	adds r0, r4, r2
 	ldr r0, [r0]
@@ -1240,7 +1240,7 @@ _081C8290:
 	b _081C830E
 	.align 2, 0
 _081C82A0: .4byte 0x0000089C
-_081C82A4:
+.LLoopedTask_sub_81C8A28_Case3:
 	bl PokenavList_IsMoveWindowTaskActive
 	adds r1, r0, #0
 	cmp r1, #0
@@ -1253,7 +1253,7 @@ _081C82B4:
 	b _081C830E
 	.align 2, 0
 _081C82B8: .4byte 0x0000089C
-_081C82BC:
+.LLoopedTask_sub_81C8A28_Case4:
 	ldr r0, [r6, #0x10]
 	ldrh r1, [r6]
 	ldr r3, _081C82D8
@@ -1269,7 +1269,7 @@ _081C82BC:
 	b _081C830E
 	.align 2, 0
 _081C82D8: .4byte 0x0000089C
-_081C82DC:
+.LLoopedTask_sub_81C8A28_Case5:
 	bl IsPrintListItemsTaskActive
 	cmp r0, #0
 	bne _081C824E
@@ -1289,7 +1289,7 @@ _081C82FA:
 	b _081C830E
 	.align 2, 0
 _081C8300: .4byte 0x0000089C
-_081C8304:
+.LLoopedTask_sub_81C8A28_Case6:
 	adds r0, r2, #0
 	movs r1, #0
 	bl ToggleMatchCallArrows

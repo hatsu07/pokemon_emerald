@@ -654,26 +654,26 @@ _081BA850:
 	.align 2, 0
 _081BA870: .4byte 0x081BA874
 _081BA874: @ jump table
-	.4byte _081BA898 @ case 0
-	.4byte _081BA898 @ case 1
-	.4byte _081BA898 @ case 2
-	.4byte _081BA898 @ case 3
-	.4byte _081BA8A2 @ case 4
-	.4byte _081BA8A8 @ case 5
-	.4byte _081BA8A8 @ case 6
-	.4byte _081BA8A8 @ case 7
-	.4byte _081BA8A8 @ case 8
-_081BA898:
+	.4byte .LMultiBootStartMaster_Case0_1_2_3 @ case 0
+	.4byte .LMultiBootStartMaster_Case0_1_2_3 @ case 1
+	.4byte .LMultiBootStartMaster_Case0_1_2_3 @ case 2
+	.4byte .LMultiBootStartMaster_Case0_1_2_3 @ case 3
+	.4byte .LMultiBootStartMaster_Case4 @ case 4
+	.4byte .LMultiBootStartMaster_Case5_6_7_8 @ case 5
+	.4byte .LMultiBootStartMaster_Case5_6_7_8 @ case 6
+	.4byte .LMultiBootStartMaster_Case5_6_7_8 @ case 7
+	.4byte .LMultiBootStartMaster_Case5_6_7_8 @ case 8
+.LMultiBootStartMaster_Case0_1_2_3:
 	lsls r3, r5, #3
 	asrs r1, r2, #0x18
 	movs r0, #3
 	subs r0, r0, r1
 	b _081BA8AE
-_081BA8A2:
+.LMultiBootStartMaster_Case4:
 	movs r0, #0x38
 	adds r3, r5, #0
 	b _081BA8AE
-_081BA8A8:
+.LMultiBootStartMaster_Case5_6_7_8:
 	lsls r3, r5, #3
 	asrs r0, r2, #0x18
 	subs r0, #1

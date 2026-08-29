@@ -341,15 +341,15 @@ _080249A4:
 _080249B0: .4byte 0x0202294C
 _080249B4: .4byte 0x080249B8
 _080249B8: @ jump table
-	.4byte _080249D8 @ case 0
-	.4byte _080249EC @ case 1
-	.4byte _08024A14 @ case 2
-	.4byte _08024A22 @ case 3
-	.4byte _08024A48 @ case 4
-	.4byte _08024A9C @ case 5
-	.4byte _08024AAE @ case 6
-	.4byte _08024AD8 @ case 7
-_080249D8:
+	.4byte .LTask_StartDodrioGame_Case0 @ case 0
+	.4byte .LTask_StartDodrioGame_Case1 @ case 1
+	.4byte .LTask_StartDodrioGame_Case2 @ case 2
+	.4byte .LTask_StartDodrioGame_Case3 @ case 3
+	.4byte .LTask_StartDodrioGame_Case4 @ case 4
+	.4byte .LTask_StartDodrioGame_Case5 @ case 5
+	.4byte .LTask_StartDodrioGame_Case6 @ case 6
+	.4byte .LTask_StartDodrioGame_Case7 @ case 7
+.LTask_StartDodrioGame_Case0:
 	movs r0, #0
 	bl SetVBlankCallback
 	ldr r0, _080249E8
@@ -358,7 +358,7 @@ _080249D8:
 	b _08024AE8
 	.align 2, 0
 _080249E8: .4byte 0x080256D9
-_080249EC:
+.LTask_StartDodrioGame_Case1:
 	ldr r0, _08024A0C
 	bl FuncIsActiveTask
 	lsls r0, r0, #0x18
@@ -377,13 +377,13 @@ _080249FA:
 	.align 2, 0
 _08024A0C: .4byte 0x080256D9
 _08024A10: .4byte 0x0202294C
-_08024A14:
+.LTask_StartDodrioGame_Case2:
 	bl IsGfxFuncActive
 	cmp r0, #0
 	bne _08024B08
 	bl Rfu_SetLinkStandbyCallback
 	b _08024AE8
-_08024A22:
+.LTask_StartDodrioGame_Case3:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -399,7 +399,7 @@ _08024A22:
 	b _08024AE8
 	.align 2, 0
 _08024A44: .4byte 0x030031C4
-_08024A48:
+.LTask_StartDodrioGame_Case4:
 	ldr r0, _08024A94
 	ldr r0, [r0]
 	adds r0, #0x24
@@ -440,13 +440,13 @@ _08024A82:
 	.align 2, 0
 _08024A94: .4byte 0x0202294C
 _08024A98: .4byte 0x0000318C
-_08024A9C:
+.LTask_StartDodrioGame_Case5:
 	bl sub_08028760
 	bl CreateDodrioBerryPickingBerrySprites
 	bl sub_08028A70
 	bl CreateStatusBarSprites
 	b _08024AE8
-_08024AAE:
+.LTask_StartDodrioGame_Case6:
 	movs r4, #1
 	rsbs r4, r4, #0
 	adds r0, r4, #0
@@ -465,7 +465,7 @@ _08024AAE:
 	b _08024AE8
 	.align 2, 0
 _08024AD4: .4byte 0x08025FAD
-_08024AD8:
+.LTask_StartDodrioGame_Case7:
 	bl UpdatePaletteFade
 	ldr r0, _08024AF4
 	ldrb r1, [r0, #7]
@@ -646,13 +646,13 @@ DoCountdown: @ 0x08024C00
 _08024C1C: .4byte 0x0202294C
 _08024C20: .4byte 0x08024C24
 _08024C24: @ jump table
-	.4byte _08024C3C @ case 0
-	.4byte _08024C58 @ case 1
-	.4byte _08024C68 @ case 2
-	.4byte _08024C8C @ case 3
-	.4byte _08024CA0 @ case 4
-	.4byte _08024CC0 @ case 5
-_08024C3C:
+	.4byte .LDoCountdown_Case0 @ case 0
+	.4byte .LDoCountdown_Case1 @ case 1
+	.4byte .LDoCountdown_Case2 @ case 2
+	.4byte .LDoCountdown_Case3 @ case 3
+	.4byte .LDoCountdown_Case4 @ case 4
+	.4byte .LDoCountdown_Case5 @ case 5
+.LDoCountdown_Case0:
 	movs r0, #0
 	str r0, [sp]
 	movs r0, #7
@@ -665,14 +665,14 @@ _08024C3C:
 	b _08024CB8
 	.align 2, 0
 _08024C54: .4byte 0x0202294C
-_08024C58:
+.LDoCountdown_Case1:
 	bl Rfu_SetLinkStandbyCallback
 	ldr r0, _08024C64
 	ldr r1, [r0]
 	b _08024CB8
 	.align 2, 0
 _08024C64: .4byte 0x0202294C
-_08024C68:
+.LDoCountdown_Case2:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -689,7 +689,7 @@ _08024C68:
 	b _08024CD0
 	.align 2, 0
 _08024C88: .4byte 0x0202294C
-_08024C8C:
+.LDoCountdown_Case3:
 	bl IsMinigameCountdownRunning
 	cmp r0, #0
 	bne _08024CD0
@@ -698,7 +698,7 @@ _08024C8C:
 	b _08024CB8
 	.align 2, 0
 _08024C9C: .4byte 0x0202294C
-_08024CA0:
+.LDoCountdown_Case4:
 	ldr r1, [r4]
 	adds r1, #0x30
 	ldrb r0, [r1]
@@ -715,7 +715,7 @@ _08024CB8:
 	adds r0, #1
 	strb r0, [r1, #0x10]
 	b _08024CD0
-_08024CC0:
+.LDoCountdown_Case5:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1295,12 +1295,12 @@ _08025102:
 _0802510C: .4byte 0x0202294C
 _08025110: .4byte 0x08025114
 _08025114: @ jump table
-	.4byte _08025128 @ case 0
-	.4byte _0802514C @ case 1
-	.4byte _08025164 @ case 2
-	.4byte _08025184 @ case 3
-	.4byte _080251A4 @ case 4
-_08025128:
+	.4byte .LDoResults_Case0 @ case 0
+	.4byte .LDoResults_Case1 @ case 1
+	.4byte .LDoResults_Case2 @ case 2
+	.4byte .LDoResults_Case3 @ case 3
+	.4byte .LDoResults_Case4 @ case 4
+.LDoResults_Case0:
 	bl TryUpdateDodrioBerryPickingRecords
 	movs r0, #1
 	bl SetStatusBarInvisibility
@@ -1314,7 +1314,7 @@ _08025128:
 	b _08025210
 	.align 2, 0
 _08025148: .4byte 0x0202294C
-_0802514C:
+.LDoResults_Case1:
 	bl IsGfxFuncActive
 	cmp r0, #0
 	bne _0802522E
@@ -1325,7 +1325,7 @@ _0802514C:
 	b _08025210
 	.align 2, 0
 _08025160: .4byte 0x0202294C
-_08025164:
+.LDoResults_Case2:
 	bl sub_0802A488
 	mov r1, sp
 	strb r0, [r1]
@@ -1340,7 +1340,7 @@ _08025164:
 	b _08025210
 	.align 2, 0
 _08025180: .4byte 0x0202294C
-_08025184:
+.LDoResults_Case3:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1356,7 +1356,7 @@ _08025184:
 	b _0802522E
 	.align 2, 0
 _080251A0: .4byte 0x0202294C
-_080251A4:
+.LDoResults_Case4:
 	bl AllLinkBlocksReceived
 	cmp r0, #0
 	beq _080251EA
@@ -1453,15 +1453,15 @@ _08025248:
 _08025254: .4byte 0x0202294C
 _08025258: .4byte 0x0802525C
 _0802525C: @ jump table
-	.4byte _0802527C @ case 0
-	.4byte _0802529C @ case 1
-	.4byte _080252B8 @ case 2
-	.4byte _080252CC @ case 3
-	.4byte _080252E8 @ case 4
-	.4byte _08025304 @ case 5
-	.4byte _0802532C @ case 6
-	.4byte _08025340 @ case 7
-_0802527C:
+	.4byte .LAskPlayAgain_Case0 @ case 0
+	.4byte .LAskPlayAgain_Case1 @ case 1
+	.4byte .LAskPlayAgain_Case2 @ case 2
+	.4byte .LAskPlayAgain_Case3 @ case 3
+	.4byte .LAskPlayAgain_Case4 @ case 4
+	.4byte .LAskPlayAgain_Case5 @ case 5
+	.4byte .LAskPlayAgain_Case6 @ case 6
+	.4byte .LAskPlayAgain_Case7 @ case 7
+.LAskPlayAgain_Case0:
 	bl GetHighestScore
 	ldr r1, _08025294
 	cmp r0, r1
@@ -1475,7 +1475,7 @@ _0802528C:
 	.align 2, 0
 _08025294: .4byte 0x00000BB7
 _08025298: .4byte 0x0202294C
-_0802529C:
+.LAskPlayAgain_Case1:
 	bl IsGfxFuncActive
 	cmp r0, #0
 	beq _080252A6
@@ -1488,7 +1488,7 @@ _080252A6:
 	b _080253B0
 	.align 2, 0
 _080252B4: .4byte 0x0202294C
-_080252B8:
+.LAskPlayAgain_Case2:
 	bl ResetBerryAndStatusBarSprites
 	bl ResetForPlayAgainPrompt
 	ldr r0, _080252C8
@@ -1496,7 +1496,7 @@ _080252B8:
 	b _080253B0
 	.align 2, 0
 _080252C8: .4byte 0x0202294C
-_080252CC:
+.LAskPlayAgain_Case3:
 	bl sub_0802A488
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1511,7 +1511,7 @@ _080252DE:
 	b _080253B0
 	.align 2, 0
 _080252E4: .4byte 0x0202294C
-_080252E8:
+.LAskPlayAgain_Case4:
 	bl IsGfxFuncActive
 	cmp r0, #0
 	beq _080252F2
@@ -1524,7 +1524,7 @@ _080252F2:
 	b _080253B0
 	.align 2, 0
 _08025300: .4byte 0x0202294C
-_08025304:
+.LAskPlayAgain_Case5:
 	bl sub_0802A488
 	mov r1, sp
 	strb r0, [r1]
@@ -1542,7 +1542,7 @@ _08025304:
 	b _080253B0
 	.align 2, 0
 _08025328: .4byte 0x0202294C
-_0802532C:
+.LAskPlayAgain_Case6:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1552,7 +1552,7 @@ _0802532C:
 	b _080253B0
 	.align 2, 0
 _0802533C: .4byte 0x0202294C
-_08025340:
+.LAskPlayAgain_Case7:
 	bl AllLinkBlocksReceived
 	cmp r0, #0
 	beq _08025386
@@ -1818,14 +1818,14 @@ _08025530:
 _0802553C: .4byte 0x0202294C
 _08025540: .4byte 0x08025544
 _08025544: @ jump table
-	.4byte _08025560 @ case 0
-	.4byte _08025600 @ case 1
-	.4byte _08025578 @ case 2
-	.4byte _080255CA @ case 3
-	.4byte _080255D0 @ case 4
-	.4byte _080255E0 @ case 5
-	.4byte _08025600 @ case 6
-_08025560:
+	.4byte .LResetGame_Case0 @ case 0
+	.4byte .LResetGame_Case1_6 @ case 1
+	.4byte .LResetGame_Case2 @ case 2
+	.4byte .LResetGame_Case3 @ case 3
+	.4byte .LResetGame_Case4 @ case 4
+	.4byte .LResetGame_Case5 @ case 5
+	.4byte .LResetGame_Case1_6 @ case 6
+.LResetGame_Case0:
 	movs r0, #9
 	bl SetGfxFuncById
 	movs r0, #1
@@ -1836,7 +1836,7 @@ _08025560:
 	movs r3, #0x10
 	bl BeginNormalPaletteFade
 	b _08025610
-_08025578:
+.LResetGame_Case2:
 	movs r0, #0
 	movs r1, #0
 	movs r2, #0
@@ -1870,17 +1870,17 @@ _08025578:
 	movs r2, #0
 	bl ChangeBgY
 	b _08025610
-_080255CA:
+.LResetGame_Case3:
 	bl StopMapMusic
 	b _08025610
-_080255D0:
+.LResetGame_Case4:
 	ldr r0, _080255DC
 	bl PlayNewMapMusic
 	bl StartCloudMovement
 	b _08025610
 	.align 2, 0
 _080255DC: .4byte 0x0000021E
-_080255E0:
+.LResetGame_Case5:
 	movs r4, #1
 	rsbs r4, r4, #0
 	adds r0, r4, #0
@@ -1895,7 +1895,7 @@ _080255E0:
 	movs r3, #0
 	bl BeginNormalPaletteFade
 	b _08025610
-_08025600:
+.LResetGame_Case1_6:
 	bl UpdatePaletteFade
 	ldr r0, _0802561C
 	ldrb r1, [r0, #7]
@@ -4421,32 +4421,32 @@ GetActiveBerryColumns: @ 0x0802691C
 	.align 2, 0
 _08026934: .4byte 0x08026938
 _08026938: @ jump table
-	.4byte _0802694C @ case 0
-	.4byte _08026954 @ case 1
-	.4byte _0802695C @ case 2
-	.4byte _08026964 @ case 3
-	.4byte _0802696C @ case 4
-_0802694C:
+	.4byte .LGetActiveBerryColumns_Case0 @ case 0
+	.4byte .LGetActiveBerryColumns_Case1 @ case 1
+	.4byte .LGetActiveBerryColumns_Case2 @ case 2
+	.4byte .LGetActiveBerryColumns_Case3 @ case 3
+	.4byte .LGetActiveBerryColumns_Case4 @ case 4
+.LGetActiveBerryColumns_Case0:
 	movs r0, #4
 	strb r0, [r3]
 	movs r0, #7
 	b _08026972
-_08026954:
+.LGetActiveBerryColumns_Case1:
 	movs r0, #3
 	strb r0, [r3]
 	movs r0, #8
 	b _08026972
-_0802695C:
+.LGetActiveBerryColumns_Case2:
 	movs r0, #2
 	strb r0, [r3]
 	movs r0, #9
 	b _08026972
-_08026964:
+.LGetActiveBerryColumns_Case3:
 	movs r0, #1
 	strb r0, [r3]
 	movs r0, #0xa
 	b _08026972
-_0802696C:
+.LGetActiveBerryColumns_Case4:
 	movs r0, #0
 	strb r0, [r3]
 	movs r0, #0xb
@@ -5035,8 +5035,8 @@ _08026D78: @ jump table
 	.4byte _08026E00 @ case 5
 	.4byte _08026E0C @ case 6
 	.4byte _08026E20 @ case 7
-	.4byte _08026E2C @ case 8
-	.4byte _08026E44 @ case 9
+	.4byte .LIncrementBerryResult_Case8 @ case 8
+	.4byte .LIncrementBerryResult_Case9 @ case 9
 _08026DA0:
 	ldr r0, _08026DB4
 	ldr r1, [r0]
@@ -5111,7 +5111,7 @@ _08026E20:
 	b _08026FE4
 	.align 2, 0
 _08026E28: .4byte 0x0202294C
-_08026E2C:
+.LIncrementBerryResult_Case8:
 	ldr r0, _08026E40
 	ldr r1, [r0]
 	adds r2, r1, #0
@@ -5123,7 +5123,7 @@ _08026E2C:
 	b _08026FE6
 	.align 2, 0
 _08026E40: .4byte 0x0202294C
-_08026E44:
+.LIncrementBerryResult_Case9:
 	ldr r0, _08026E4C
 	ldr r1, [r0]
 	adds r1, #0x68
@@ -9181,11 +9181,11 @@ GetDodrioXPos: @ 0x08028C40
 _08028C5C: .4byte 0x08028C60
 _08028C60: @ jump table
 	.4byte _08028CE0 @ case 0
-	.4byte _08028C74 @ case 1
+	.4byte .LGetDodrioXPos_Case1 @ case 1
 	.4byte _08028C7E @ case 2
 	.4byte _08028C92 @ case 3
-	.4byte _08028CBA @ case 4
-_08028C74:
+	.4byte .LGetDodrioXPos_Case4 @ case 4
+.LGetDodrioXPos_Case1:
 	cmp r2, #0
 	beq _08028CAA
 	cmp r2, #1
@@ -9229,7 +9229,7 @@ _08028CB2:
 _08028CB6:
 	movs r3, #6
 	b _08028CF2
-_08028CBA:
+.LGetDodrioXPos_Case4:
 	cmp r2, #4
 	bhi _08028CF2
 	lsls r0, r2, #2
@@ -9728,15 +9728,15 @@ _08029080: .4byte 0x020229AC
 _08029084: .4byte 0x00003014
 _08029088: .4byte 0x0802908C
 _0802908C: @ jump table
-	.4byte _080290A0 @ case 0
-	.4byte _080290A6 @ case 1
-	.4byte _080290C0 @ case 2
-	.4byte _08029104 @ case 3
-	.4byte _08029130 @ case 4
-_080290A0:
+	.4byte .LLoadGfx_Case0 @ case 0
+	.4byte .LLoadGfx_Case1 @ case 1
+	.4byte .LLoadGfx_Case2 @ case 2
+	.4byte .LLoadGfx_Case3 @ case 3
+	.4byte .LLoadGfx_Case4 @ case 4
+.LLoadGfx_Case0:
 	bl InitBgs
 	b _08029140
-_080290A6:
+.LLoadGfx_Case1:
 	bl sub_0802A5DC
 	cmp r0, #1
 	bne _08029166
@@ -9748,7 +9748,7 @@ _080290A6:
 	.align 2, 0
 _080290B8: .4byte 0x020229AC
 _080290BC: .4byte 0x00003014
-_080290C0:
+.LLoadGfx_Case2:
 	ldr r1, _080290F8
 	movs r0, #3
 	movs r2, #0
@@ -9775,7 +9775,7 @@ _080290C0:
 _080290F8: .4byte gDodrioBerryPickingData_082CE364
 _080290FC: .4byte gDodrioBerryPickingData_082CE820
 _08029100: .4byte gDodrioBerryPickingData_082CE5D0
-_08029104:
+.LLoadGfx_Case3:
 	movs r0, #0
 	bl ShowBg
 	movs r0, #3
@@ -9792,7 +9792,7 @@ _08029104:
 	.align 2, 0
 _08029128: .4byte 0x020229AC
 _0802912C: .4byte 0x00003014
-_08029130:
+.LLoadGfx_Case4:
 	ldr r0, _08029150
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x14]
@@ -10376,19 +10376,19 @@ _080295D4: .4byte 0x020229AC
 _080295D8: .4byte 0x00003014
 _080295DC: .4byte 0x080295E0
 _080295E0: @ jump table
-	.4byte _08029610 @ case 0
-	.4byte _0802962C @ case 1
-	.4byte _08029684 @ case 2
-	.4byte _08029888 @ case 3
-	.4byte _080298D4 @ case 4
-	.4byte _08029918 @ case 5
-	.4byte _0802997C @ case 6
-	.4byte _080299B8 @ case 7
-	.4byte _080299FC @ case 8
-	.4byte _08029ABC @ case 9
-	.4byte _08029C20 @ case 10
-	.4byte _08029C74 @ case 11
-_08029610:
+	.4byte .LShowResults_Case0 @ case 0
+	.4byte .LShowResults_Case1 @ case 1
+	.4byte .LShowResults_Case2 @ case 2
+	.4byte .LShowResults_Case3 @ case 3
+	.4byte .LShowResults_Case4 @ case 4
+	.4byte .LShowResults_Case5 @ case 5
+	.4byte .LShowResults_Case6 @ case 6
+	.4byte .LShowResults_Case7 @ case 7
+	.4byte .LShowResults_Case8 @ case 8
+	.4byte .LShowResults_Case9 @ case 9
+	.4byte .LShowResults_Case10 @ case 10
+	.4byte .LShowResults_Case11 @ case 11
+.LShowResults_Case0:
 	bl SetScoreResults
 	ldr r0, _08029624
 	ldr r1, [r0]
@@ -10400,7 +10400,7 @@ _08029610:
 	.align 2, 0
 _08029624: .4byte 0x020229AC
 _08029628: .4byte 0x0000301C
-_0802962C:
+.LShowResults_Case1:
 	ldr r6, _08029674
 	adds r0, r6, #0
 	bl AddWindow
@@ -10436,7 +10436,7 @@ _08029674: .4byte gDodrioBerryPickingData_082CB448
 _08029678: .4byte 0x020229AC
 _0802967C: .4byte 0x00003008
 _08029680: .4byte 0x00003009
-_08029684:
+.LShowResults_Case2:
 	ldr r4, _080297D0
 	ldr r0, [r4]
 	ldr r5, _080297D4
@@ -10666,7 +10666,7 @@ _08029878: .4byte sDodrioBerryPickingResultsYCoords
 _0802987C: .4byte 0x02021C7C
 _08029880: .4byte 0x00003008
 _08029884: .4byte 0x00003014
-_08029888:
+.LShowResults_Case3:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -10697,7 +10697,7 @@ _080298C4: .4byte 0x020229AC
 _080298C8: .4byte 0x00003008
 _080298CC: .4byte 0x00003009
 _080298D0: .4byte 0x00003014
-_080298D4:
+.LShowResults_Case4:
 	ldr r4, _0802990C
 	ldr r0, [r4]
 	ldr r1, _08029910
@@ -10730,7 +10730,7 @@ _080298FA:
 _0802990C: .4byte 0x020229AC
 _08029910: .4byte 0x0000301C
 _08029914: .4byte 0x03002360
-_08029918:
+.LShowResults_Case5:
 	ldr r4, _0802996C
 	ldr r0, [r4]
 	ldr r5, _08029970
@@ -10773,7 +10773,7 @@ _0802996C: .4byte 0x020229AC
 _08029970: .4byte 0x00003008
 _08029974: .4byte 0x00003009
 _08029978: .4byte 0x085CCD5A
-_0802997C:
+.LShowResults_Case6:
 	ldr r0, [sp, #0xc]
 	bl PrintRankedScores
 	ldr r4, _080299A8
@@ -10798,7 +10798,7 @@ _080299A8: .4byte 0x020229AC
 _080299AC: .4byte 0x00003008
 _080299B0: .4byte 0x00003009
 _080299B4: .4byte 0x00003014
-_080299B8:
+.LShowResults_Case7:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -10827,7 +10827,7 @@ _080299EC: .4byte 0x020229AC
 _080299F0: .4byte 0x00003008
 _080299F4: .4byte 0x00003009
 _080299F8: .4byte 0x00003014
-_080299FC:
+.LShowResults_Case8:
 	ldr r4, _08029A44
 	ldr r0, [r4]
 	ldr r1, _08029A48
@@ -10911,7 +10911,7 @@ _08029AAC: .4byte 0x00003014
 _08029AB0: .4byte 0x020229AC
 _08029AB4: .4byte 0x00003009
 _08029AB8: .4byte gDodrioBerryPickingData_082CB458
-_08029ABC:
+.LShowResults_Case9:
 	ldr r0, _08029B94
 	bl PlayNewMapMusic
 	ldr r4, _08029B98
@@ -11059,7 +11059,7 @@ _08029C10: .4byte 0x00003009
 _08029C14: .4byte 0x02021C7C
 _08029C18: .4byte 0x00003008
 _08029C1C: .4byte 0x00003014
-_08029C20:
+.LShowResults_Case10:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -11093,7 +11093,7 @@ _08029C64: .4byte 0x00003008
 _08029C68: .4byte 0x00003009
 _08029C6C: .4byte 0x0000020B
 _08029C70: .4byte 0x00003014
-_08029C74:
+.LShowResults_Case11:
 	ldr r4, _08029CB0
 	ldr r0, [r4]
 	ldr r1, _08029CB4

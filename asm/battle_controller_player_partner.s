@@ -1883,67 +1883,67 @@ _081BB9A8: .4byte 0x02022D08
 _081BB9AC: .4byte 0x02023D08
 _081BB9B0: .4byte 0x081BB9B4
 _081BB9B4: @ jump table
-	.4byte _081BBAA4 @ case 0
-	.4byte _081BBCC8 @ case 1
-	.4byte _081BBCD8 @ case 2
-	.4byte _081BBCE8 @ case 3
-	.4byte _081BBD50 @ case 4
-	.4byte _081BBD50 @ case 5
-	.4byte _081BBD50 @ case 6
-	.4byte _081BBD50 @ case 7
-	.4byte _081BBD6C @ case 8
-	.4byte _081BBDA8 @ case 9
-	.4byte _081BBDA8 @ case 10
-	.4byte _081BBDA8 @ case 11
-	.4byte _081BBDA8 @ case 12
+	.4byte .LCopyPlayerPartnerMonData_Case0 @ case 0
+	.4byte .LCopyPlayerPartnerMonData_Case1 @ case 1
+	.4byte .LCopyPlayerPartnerMonData_Case2 @ case 2
+	.4byte .LCopyPlayerPartnerMonData_Case3 @ case 3
+	.4byte .LCopyPlayerPartnerMonData_Case4_5_6_7 @ case 4
+	.4byte .LCopyPlayerPartnerMonData_Case4_5_6_7 @ case 5
+	.4byte .LCopyPlayerPartnerMonData_Case4_5_6_7 @ case 6
+	.4byte .LCopyPlayerPartnerMonData_Case4_5_6_7 @ case 7
+	.4byte .LCopyPlayerPartnerMonData_Case8 @ case 8
+	.4byte .LCopyPlayerPartnerMonData_Case9_10_11_12 @ case 9
+	.4byte .LCopyPlayerPartnerMonData_Case9_10_11_12 @ case 10
+	.4byte .LCopyPlayerPartnerMonData_Case9_10_11_12 @ case 11
+	.4byte .LCopyPlayerPartnerMonData_Case9_10_11_12 @ case 12
 	.4byte _081BC10A @ case 13
 	.4byte _081BC10A @ case 14
 	.4byte _081BC10A @ case 15
 	.4byte _081BC10A @ case 16
-	.4byte _081BBDC4 @ case 17
-	.4byte _081BBDD4 @ case 18
-	.4byte _081BBE04 @ case 19
-	.4byte _081BBE14 @ case 20
-	.4byte _081BBE24 @ case 21
-	.4byte _081BBE34 @ case 22
-	.4byte _081BBE44 @ case 23
-	.4byte _081BBE54 @ case 24
-	.4byte _081BBE64 @ case 25
-	.4byte _081BBE74 @ case 26
-	.4byte _081BBE84 @ case 27
-	.4byte _081BBE94 @ case 28
-	.4byte _081BBEA4 @ case 29
-	.4byte _081BBEB4 @ case 30
-	.4byte _081BBEC4 @ case 31
-	.4byte _081BBF14 @ case 32
-	.4byte _081BBF24 @ case 33
-	.4byte _081BBF34 @ case 34
-	.4byte _081BBF44 @ case 35
-	.4byte _081BBF54 @ case 36
-	.4byte _081BBF64 @ case 37
-	.4byte _081BBF74 @ case 38
-	.4byte _081BBF84 @ case 39
-	.4byte _081BBF94 @ case 40
-	.4byte _081BBFC8 @ case 41
-	.4byte _081BBFD8 @ case 42
-	.4byte _081BBFE8 @ case 43
-	.4byte _081BBFF8 @ case 44
-	.4byte _081BC008 @ case 45
-	.4byte _081BC018 @ case 46
-	.4byte _081BC028 @ case 47
-	.4byte _081BC038 @ case 48
-	.4byte _081BC058 @ case 49
-	.4byte _081BC068 @ case 50
-	.4byte _081BC078 @ case 51
-	.4byte _081BC088 @ case 52
-	.4byte _081BC098 @ case 53
-	.4byte _081BC0A8 @ case 54
-	.4byte _081BC0B8 @ case 55
-	.4byte _081BC0C8 @ case 56
-	.4byte _081BC0D8 @ case 57
-	.4byte _081BC0E8 @ case 58
-	.4byte _081BC0F8 @ case 59
-_081BBAA4:
+	.4byte .LCopyPlayerPartnerMonData_Case17 @ case 17
+	.4byte .LCopyPlayerPartnerMonData_Case18 @ case 18
+	.4byte .LCopyPlayerPartnerMonData_Case19 @ case 19
+	.4byte .LCopyPlayerPartnerMonData_Case20 @ case 20
+	.4byte .LCopyPlayerPartnerMonData_Case21 @ case 21
+	.4byte .LCopyPlayerPartnerMonData_Case22 @ case 22
+	.4byte .LCopyPlayerPartnerMonData_Case23 @ case 23
+	.4byte .LCopyPlayerPartnerMonData_Case24 @ case 24
+	.4byte .LCopyPlayerPartnerMonData_Case25 @ case 25
+	.4byte .LCopyPlayerPartnerMonData_Case26 @ case 26
+	.4byte .LCopyPlayerPartnerMonData_Case27 @ case 27
+	.4byte .LCopyPlayerPartnerMonData_Case28 @ case 28
+	.4byte .LCopyPlayerPartnerMonData_Case29 @ case 29
+	.4byte .LCopyPlayerPartnerMonData_Case30 @ case 30
+	.4byte .LCopyPlayerPartnerMonData_Case31 @ case 31
+	.4byte .LCopyPlayerPartnerMonData_Case32 @ case 32
+	.4byte .LCopyPlayerPartnerMonData_Case33 @ case 33
+	.4byte .LCopyPlayerPartnerMonData_Case34 @ case 34
+	.4byte .LCopyPlayerPartnerMonData_Case35 @ case 35
+	.4byte .LCopyPlayerPartnerMonData_Case36 @ case 36
+	.4byte .LCopyPlayerPartnerMonData_Case37 @ case 37
+	.4byte .LCopyPlayerPartnerMonData_Case38 @ case 38
+	.4byte .LCopyPlayerPartnerMonData_Case39 @ case 39
+	.4byte .LCopyPlayerPartnerMonData_Case40 @ case 40
+	.4byte .LCopyPlayerPartnerMonData_Case41 @ case 41
+	.4byte .LCopyPlayerPartnerMonData_Case42 @ case 42
+	.4byte .LCopyPlayerPartnerMonData_Case43 @ case 43
+	.4byte .LCopyPlayerPartnerMonData_Case44 @ case 44
+	.4byte .LCopyPlayerPartnerMonData_Case45 @ case 45
+	.4byte .LCopyPlayerPartnerMonData_Case46 @ case 46
+	.4byte .LCopyPlayerPartnerMonData_Case47 @ case 47
+	.4byte .LCopyPlayerPartnerMonData_Case48 @ case 48
+	.4byte .LCopyPlayerPartnerMonData_Case49 @ case 49
+	.4byte .LCopyPlayerPartnerMonData_Case50 @ case 50
+	.4byte .LCopyPlayerPartnerMonData_Case51 @ case 51
+	.4byte .LCopyPlayerPartnerMonData_Case52 @ case 52
+	.4byte .LCopyPlayerPartnerMonData_Case53 @ case 53
+	.4byte .LCopyPlayerPartnerMonData_Case54 @ case 54
+	.4byte .LCopyPlayerPartnerMonData_Case55 @ case 55
+	.4byte .LCopyPlayerPartnerMonData_Case56 @ case 56
+	.4byte .LCopyPlayerPartnerMonData_Case57 @ case 57
+	.4byte .LCopyPlayerPartnerMonData_Case58 @ case 58
+	.4byte .LCopyPlayerPartnerMonData_Case59 @ case 59
+.LCopyPlayerPartnerMonData_Case0:
 	movs r0, #0x64
 	adds r4, r5, #0
 	muls r4, r0, r4
@@ -2188,7 +2188,7 @@ _081BBCB8: .4byte 0x02024190
 _081BBCBC: .4byte 0xFFFFFC1F
 _081BBCC0: .4byte 0xFFF07FFF
 _081BBCC4: .4byte 0xFFFFFE0F
-_081BBCC8:
+.LCopyPlayerPartnerMonData_Case1:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBCD4
@@ -2197,7 +2197,7 @@ _081BBCC8:
 	b _081BC042
 	.align 2, 0
 _081BBCD4: .4byte 0x02024190
-_081BBCD8:
+.LCopyPlayerPartnerMonData_Case2:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBCE4
@@ -2206,7 +2206,7 @@ _081BBCD8:
 	b _081BC042
 	.align 2, 0
 _081BBCE4: .4byte 0x02024190
-_081BBCE8:
+.LCopyPlayerPartnerMonData_Case3:
 	movs r6, #0
 	add r2, sp, #0x58
 	mov sb, r2
@@ -2258,7 +2258,7 @@ _081BBD3C:
 	b _081BC10A
 	.align 2, 0
 _081BBD4C: .4byte 0x02024190
-_081BBD50:
+.LCopyPlayerPartnerMonData_Case4_5_6_7:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBD68
@@ -2272,7 +2272,7 @@ _081BBD50:
 	b _081BC042
 	.align 2, 0
 _081BBD68: .4byte 0x02024190
-_081BBD6C:
+.LCopyPlayerPartnerMonData_Case8:
 	movs r6, #0
 	movs r0, #0x64
 	adds r4, r5, #0
@@ -2302,7 +2302,7 @@ _081BBD78:
 	b _081BC10A
 	.align 2, 0
 _081BBDA4: .4byte 0x02024190
-_081BBDA8:
+.LCopyPlayerPartnerMonData_Case9_10_11_12:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBDC0
@@ -2316,7 +2316,7 @@ _081BBDA8:
 	b _081BC102
 	.align 2, 0
 _081BBDC0: .4byte 0x02024190
-_081BBDC4:
+.LCopyPlayerPartnerMonData_Case17:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBDD0
@@ -2325,7 +2325,7 @@ _081BBDC4:
 	b _081BBDDE
 	.align 2, 0
 _081BBDD0: .4byte 0x02024190
-_081BBDD4:
+.LCopyPlayerPartnerMonData_Case18:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBE00
@@ -2349,7 +2349,7 @@ _081BBDDE:
 	b _081BC10A
 	.align 2, 0
 _081BBE00: .4byte 0x02024190
-_081BBE04:
+.LCopyPlayerPartnerMonData_Case19:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBE10
@@ -2358,7 +2358,7 @@ _081BBE04:
 	b _081BC102
 	.align 2, 0
 _081BBE10: .4byte 0x02024190
-_081BBE14:
+.LCopyPlayerPartnerMonData_Case20:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBE20
@@ -2367,7 +2367,7 @@ _081BBE14:
 	b _081BC102
 	.align 2, 0
 _081BBE20: .4byte 0x02024190
-_081BBE24:
+.LCopyPlayerPartnerMonData_Case21:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBE30
@@ -2376,7 +2376,7 @@ _081BBE24:
 	b _081BC102
 	.align 2, 0
 _081BBE30: .4byte 0x02024190
-_081BBE34:
+.LCopyPlayerPartnerMonData_Case22:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBE40
@@ -2385,7 +2385,7 @@ _081BBE34:
 	b _081BC102
 	.align 2, 0
 _081BBE40: .4byte 0x02024190
-_081BBE44:
+.LCopyPlayerPartnerMonData_Case23:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBE50
@@ -2394,7 +2394,7 @@ _081BBE44:
 	b _081BC102
 	.align 2, 0
 _081BBE50: .4byte 0x02024190
-_081BBE54:
+.LCopyPlayerPartnerMonData_Case24:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBE60
@@ -2403,7 +2403,7 @@ _081BBE54:
 	b _081BC102
 	.align 2, 0
 _081BBE60: .4byte 0x02024190
-_081BBE64:
+.LCopyPlayerPartnerMonData_Case25:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBE70
@@ -2412,7 +2412,7 @@ _081BBE64:
 	b _081BC102
 	.align 2, 0
 _081BBE70: .4byte 0x02024190
-_081BBE74:
+.LCopyPlayerPartnerMonData_Case26:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBE80
@@ -2421,7 +2421,7 @@ _081BBE74:
 	b _081BC102
 	.align 2, 0
 _081BBE80: .4byte 0x02024190
-_081BBE84:
+.LCopyPlayerPartnerMonData_Case27:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBE90
@@ -2430,7 +2430,7 @@ _081BBE84:
 	b _081BC102
 	.align 2, 0
 _081BBE90: .4byte 0x02024190
-_081BBE94:
+.LCopyPlayerPartnerMonData_Case28:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBEA0
@@ -2439,7 +2439,7 @@ _081BBE94:
 	b _081BC102
 	.align 2, 0
 _081BBEA0: .4byte 0x02024190
-_081BBEA4:
+.LCopyPlayerPartnerMonData_Case29:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBEB0
@@ -2448,7 +2448,7 @@ _081BBEA4:
 	b _081BC102
 	.align 2, 0
 _081BBEB0: .4byte 0x02024190
-_081BBEB4:
+.LCopyPlayerPartnerMonData_Case30:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBEC0
@@ -2457,7 +2457,7 @@ _081BBEB4:
 	b _081BC102
 	.align 2, 0
 _081BBEC0: .4byte 0x02024190
-_081BBEC4:
+.LCopyPlayerPartnerMonData_Case31:
 	movs r0, #0x64
 	adds r4, r5, #0
 	muls r4, r0, r4
@@ -2491,7 +2491,7 @@ _081BBEC4:
 	b _081BC10A
 	.align 2, 0
 _081BBF10: .4byte 0x02024190
-_081BBF14:
+.LCopyPlayerPartnerMonData_Case32:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBF20
@@ -2500,7 +2500,7 @@ _081BBF14:
 	b _081BC102
 	.align 2, 0
 _081BBF20: .4byte 0x02024190
-_081BBF24:
+.LCopyPlayerPartnerMonData_Case33:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBF30
@@ -2509,7 +2509,7 @@ _081BBF24:
 	b _081BC102
 	.align 2, 0
 _081BBF30: .4byte 0x02024190
-_081BBF34:
+.LCopyPlayerPartnerMonData_Case34:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBF40
@@ -2518,7 +2518,7 @@ _081BBF34:
 	b _081BC102
 	.align 2, 0
 _081BBF40: .4byte 0x02024190
-_081BBF44:
+.LCopyPlayerPartnerMonData_Case35:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBF50
@@ -2527,7 +2527,7 @@ _081BBF44:
 	b _081BC102
 	.align 2, 0
 _081BBF50: .4byte 0x02024190
-_081BBF54:
+.LCopyPlayerPartnerMonData_Case36:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBF60
@@ -2536,7 +2536,7 @@ _081BBF54:
 	b _081BC102
 	.align 2, 0
 _081BBF60: .4byte 0x02024190
-_081BBF64:
+.LCopyPlayerPartnerMonData_Case37:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBF70
@@ -2545,7 +2545,7 @@ _081BBF64:
 	b _081BC102
 	.align 2, 0
 _081BBF70: .4byte 0x02024190
-_081BBF74:
+.LCopyPlayerPartnerMonData_Case38:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBF80
@@ -2554,7 +2554,7 @@ _081BBF74:
 	b _081BBF9E
 	.align 2, 0
 _081BBF80: .4byte 0x02024190
-_081BBF84:
+.LCopyPlayerPartnerMonData_Case39:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBF90
@@ -2563,7 +2563,7 @@ _081BBF84:
 	b _081BC042
 	.align 2, 0
 _081BBF90: .4byte 0x02024190
-_081BBF94:
+.LCopyPlayerPartnerMonData_Case40:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBFC4
@@ -2589,7 +2589,7 @@ _081BBF9E:
 	b _081BC10A
 	.align 2, 0
 _081BBFC4: .4byte 0x02024190
-_081BBFC8:
+.LCopyPlayerPartnerMonData_Case41:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBFD4
@@ -2598,7 +2598,7 @@ _081BBFC8:
 	b _081BC102
 	.align 2, 0
 _081BBFD4: .4byte 0x02024190
-_081BBFD8:
+.LCopyPlayerPartnerMonData_Case42:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBFE4
@@ -2607,7 +2607,7 @@ _081BBFD8:
 	b _081BC042
 	.align 2, 0
 _081BBFE4: .4byte 0x02024190
-_081BBFE8:
+.LCopyPlayerPartnerMonData_Case43:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BBFF4
@@ -2616,7 +2616,7 @@ _081BBFE8:
 	b _081BC042
 	.align 2, 0
 _081BBFF4: .4byte 0x02024190
-_081BBFF8:
+.LCopyPlayerPartnerMonData_Case44:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC004
@@ -2625,7 +2625,7 @@ _081BBFF8:
 	b _081BC042
 	.align 2, 0
 _081BC004: .4byte 0x02024190
-_081BC008:
+.LCopyPlayerPartnerMonData_Case45:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC014
@@ -2634,7 +2634,7 @@ _081BC008:
 	b _081BC042
 	.align 2, 0
 _081BC014: .4byte 0x02024190
-_081BC018:
+.LCopyPlayerPartnerMonData_Case46:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC024
@@ -2643,7 +2643,7 @@ _081BC018:
 	b _081BC042
 	.align 2, 0
 _081BC024: .4byte 0x02024190
-_081BC028:
+.LCopyPlayerPartnerMonData_Case47:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC034
@@ -2652,7 +2652,7 @@ _081BC028:
 	b _081BC042
 	.align 2, 0
 _081BC034: .4byte 0x02024190
-_081BC038:
+.LCopyPlayerPartnerMonData_Case48:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC054
@@ -2669,7 +2669,7 @@ _081BC042:
 	b _081BC10A
 	.align 2, 0
 _081BC054: .4byte 0x02024190
-_081BC058:
+.LCopyPlayerPartnerMonData_Case49:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC064
@@ -2678,7 +2678,7 @@ _081BC058:
 	b _081BC102
 	.align 2, 0
 _081BC064: .4byte 0x02024190
-_081BC068:
+.LCopyPlayerPartnerMonData_Case50:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC074
@@ -2687,7 +2687,7 @@ _081BC068:
 	b _081BC102
 	.align 2, 0
 _081BC074: .4byte 0x02024190
-_081BC078:
+.LCopyPlayerPartnerMonData_Case51:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC084
@@ -2696,7 +2696,7 @@ _081BC078:
 	b _081BC102
 	.align 2, 0
 _081BC084: .4byte 0x02024190
-_081BC088:
+.LCopyPlayerPartnerMonData_Case52:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC094
@@ -2705,7 +2705,7 @@ _081BC088:
 	b _081BC102
 	.align 2, 0
 _081BC094: .4byte 0x02024190
-_081BC098:
+.LCopyPlayerPartnerMonData_Case53:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC0A4
@@ -2714,7 +2714,7 @@ _081BC098:
 	b _081BC102
 	.align 2, 0
 _081BC0A4: .4byte 0x02024190
-_081BC0A8:
+.LCopyPlayerPartnerMonData_Case54:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC0B4
@@ -2723,7 +2723,7 @@ _081BC0A8:
 	b _081BC102
 	.align 2, 0
 _081BC0B4: .4byte 0x02024190
-_081BC0B8:
+.LCopyPlayerPartnerMonData_Case55:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC0C4
@@ -2732,7 +2732,7 @@ _081BC0B8:
 	b _081BC102
 	.align 2, 0
 _081BC0C4: .4byte 0x02024190
-_081BC0C8:
+.LCopyPlayerPartnerMonData_Case56:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC0D4
@@ -2741,7 +2741,7 @@ _081BC0C8:
 	b _081BC102
 	.align 2, 0
 _081BC0D4: .4byte 0x02024190
-_081BC0D8:
+.LCopyPlayerPartnerMonData_Case57:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC0E4
@@ -2750,7 +2750,7 @@ _081BC0D8:
 	b _081BC102
 	.align 2, 0
 _081BC0E4: .4byte 0x02024190
-_081BC0E8:
+.LCopyPlayerPartnerMonData_Case58:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC0F4
@@ -2759,7 +2759,7 @@ _081BC0E8:
 	b _081BC102
 	.align 2, 0
 _081BC0F4: .4byte 0x02024190
-_081BC0F8:
+.LCopyPlayerPartnerMonData_Case59:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC11C
@@ -2872,67 +2872,67 @@ _081BC1BC: .4byte 0x02023D08
 _081BC1C0: .4byte 0x02022D0B
 _081BC1C4: .4byte 0x081BC1C8
 _081BC1C8: @ jump table
-	.4byte _081BC2B8 @ case 0
-	.4byte _081BC450 @ case 1
-	.4byte _081BC470 @ case 2
-	.4byte _081BC490 @ case 3
-	.4byte _081BC4E8 @ case 4
-	.4byte _081BC4E8 @ case 5
-	.4byte _081BC4E8 @ case 6
-	.4byte _081BC4E8 @ case 7
-	.4byte _081BC510 @ case 8
-	.4byte _081BC574 @ case 9
-	.4byte _081BC574 @ case 10
-	.4byte _081BC574 @ case 11
-	.4byte _081BC574 @ case 12
+	.4byte .LSetPlayerPartnerMonData_Case0 @ case 0
+	.4byte .LSetPlayerPartnerMonData_Case1 @ case 1
+	.4byte .LSetPlayerPartnerMonData_Case2 @ case 2
+	.4byte .LSetPlayerPartnerMonData_Case3 @ case 3
+	.4byte .LSetPlayerPartnerMonData_Case4_5_6_7 @ case 4
+	.4byte .LSetPlayerPartnerMonData_Case4_5_6_7 @ case 5
+	.4byte .LSetPlayerPartnerMonData_Case4_5_6_7 @ case 6
+	.4byte .LSetPlayerPartnerMonData_Case4_5_6_7 @ case 7
+	.4byte .LSetPlayerPartnerMonData_Case8 @ case 8
+	.4byte .LSetPlayerPartnerMonData_Case9_10_11_12 @ case 9
+	.4byte .LSetPlayerPartnerMonData_Case9_10_11_12 @ case 10
+	.4byte .LSetPlayerPartnerMonData_Case9_10_11_12 @ case 11
+	.4byte .LSetPlayerPartnerMonData_Case9_10_11_12 @ case 12
 	.4byte _081BCB4A @ case 13
 	.4byte _081BCB4A @ case 14
 	.4byte _081BCB4A @ case 15
 	.4byte _081BCB4A @ case 16
-	.4byte _081BC5A4 @ case 17
-	.4byte _081BC5C4 @ case 18
-	.4byte _081BC5E4 @ case 19
-	.4byte _081BC604 @ case 20
-	.4byte _081BC624 @ case 21
-	.4byte _081BC644 @ case 22
-	.4byte _081BC664 @ case 23
-	.4byte _081BC684 @ case 24
-	.4byte _081BC6A4 @ case 25
-	.4byte _081BC6C4 @ case 26
-	.4byte _081BC6E4 @ case 27
-	.4byte _081BC704 @ case 28
-	.4byte _081BC724 @ case 29
-	.4byte _081BC744 @ case 30
-	.4byte _081BC764 @ case 31
-	.4byte _081BC7D4 @ case 32
-	.4byte _081BC7F4 @ case 33
-	.4byte _081BC814 @ case 34
-	.4byte _081BC834 @ case 35
-	.4byte _081BC854 @ case 36
-	.4byte _081BC874 @ case 37
-	.4byte _081BC894 @ case 38
-	.4byte _081BC8B4 @ case 39
-	.4byte _081BC8D4 @ case 40
-	.4byte _081BC8F4 @ case 41
-	.4byte _081BC914 @ case 42
-	.4byte _081BC934 @ case 43
-	.4byte _081BC954 @ case 44
-	.4byte _081BC974 @ case 45
-	.4byte _081BC994 @ case 46
-	.4byte _081BC9B4 @ case 47
-	.4byte _081BC9D4 @ case 48
-	.4byte _081BC9F4 @ case 49
-	.4byte _081BCA14 @ case 50
-	.4byte _081BCA34 @ case 51
-	.4byte _081BCA54 @ case 52
-	.4byte _081BCA74 @ case 53
-	.4byte _081BCA94 @ case 54
-	.4byte _081BCAB4 @ case 55
-	.4byte _081BCAD4 @ case 56
-	.4byte _081BCAF4 @ case 57
-	.4byte _081BCB14 @ case 58
-	.4byte _081BCB34 @ case 59
-_081BC2B8:
+	.4byte .LSetPlayerPartnerMonData_Case17 @ case 17
+	.4byte .LSetPlayerPartnerMonData_Case18 @ case 18
+	.4byte .LSetPlayerPartnerMonData_Case19 @ case 19
+	.4byte .LSetPlayerPartnerMonData_Case20 @ case 20
+	.4byte .LSetPlayerPartnerMonData_Case21 @ case 21
+	.4byte .LSetPlayerPartnerMonData_Case22 @ case 22
+	.4byte .LSetPlayerPartnerMonData_Case23 @ case 23
+	.4byte .LSetPlayerPartnerMonData_Case24 @ case 24
+	.4byte .LSetPlayerPartnerMonData_Case25 @ case 25
+	.4byte .LSetPlayerPartnerMonData_Case26 @ case 26
+	.4byte .LSetPlayerPartnerMonData_Case27 @ case 27
+	.4byte .LSetPlayerPartnerMonData_Case28 @ case 28
+	.4byte .LSetPlayerPartnerMonData_Case29 @ case 29
+	.4byte .LSetPlayerPartnerMonData_Case30 @ case 30
+	.4byte .LSetPlayerPartnerMonData_Case31 @ case 31
+	.4byte .LSetPlayerPartnerMonData_Case32 @ case 32
+	.4byte .LSetPlayerPartnerMonData_Case33 @ case 33
+	.4byte .LSetPlayerPartnerMonData_Case34 @ case 34
+	.4byte .LSetPlayerPartnerMonData_Case35 @ case 35
+	.4byte .LSetPlayerPartnerMonData_Case36 @ case 36
+	.4byte .LSetPlayerPartnerMonData_Case37 @ case 37
+	.4byte .LSetPlayerPartnerMonData_Case38 @ case 38
+	.4byte .LSetPlayerPartnerMonData_Case39 @ case 39
+	.4byte .LSetPlayerPartnerMonData_Case40 @ case 40
+	.4byte .LSetPlayerPartnerMonData_Case41 @ case 41
+	.4byte .LSetPlayerPartnerMonData_Case42 @ case 42
+	.4byte .LSetPlayerPartnerMonData_Case43 @ case 43
+	.4byte .LSetPlayerPartnerMonData_Case44 @ case 44
+	.4byte .LSetPlayerPartnerMonData_Case45 @ case 45
+	.4byte .LSetPlayerPartnerMonData_Case46 @ case 46
+	.4byte .LSetPlayerPartnerMonData_Case47 @ case 47
+	.4byte .LSetPlayerPartnerMonData_Case48 @ case 48
+	.4byte .LSetPlayerPartnerMonData_Case49 @ case 49
+	.4byte .LSetPlayerPartnerMonData_Case50 @ case 50
+	.4byte .LSetPlayerPartnerMonData_Case51 @ case 51
+	.4byte .LSetPlayerPartnerMonData_Case52 @ case 52
+	.4byte .LSetPlayerPartnerMonData_Case53 @ case 53
+	.4byte .LSetPlayerPartnerMonData_Case54 @ case 54
+	.4byte .LSetPlayerPartnerMonData_Case55 @ case 55
+	.4byte .LSetPlayerPartnerMonData_Case56 @ case 56
+	.4byte .LSetPlayerPartnerMonData_Case57 @ case 57
+	.4byte .LSetPlayerPartnerMonData_Case58 @ case 58
+	.4byte .LSetPlayerPartnerMonData_Case59 @ case 59
+.LSetPlayerPartnerMonData_Case0:
 	movs r0, #0x64
 	adds r4, r5, #0
 	muls r4, r0, r4
@@ -3114,7 +3114,7 @@ _081BC31E:
 	b _081BCB4A
 	.align 2, 0
 _081BC44C: .4byte 0x02024190
-_081BC450:
+.LSetPlayerPartnerMonData_Case1:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC468
@@ -3129,7 +3129,7 @@ _081BC450:
 	.align 2, 0
 _081BC468: .4byte 0x02024190
 _081BC46C: .4byte 0x02023D08
-_081BC470:
+.LSetPlayerPartnerMonData_Case2:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC488
@@ -3144,7 +3144,7 @@ _081BC470:
 	.align 2, 0
 _081BC488: .4byte 0x02024190
 _081BC48C: .4byte 0x02023D08
-_081BC490:
+.LSetPlayerPartnerMonData_Case3:
 	movs r0, #0
 	mov r8, r0
 	movs r0, #0xc
@@ -3186,7 +3186,7 @@ _081BC4AA:
 	b _081BCB4A
 	.align 2, 0
 _081BC4E4: .4byte 0x02024190
-_081BC4E8:
+.LSetPlayerPartnerMonData_Case4_5_6_7:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC504
@@ -3204,7 +3204,7 @@ _081BC4E8:
 _081BC504: .4byte 0x02024190
 _081BC508: .4byte 0x02022D08
 _081BC50C: .4byte 0x02023D08
-_081BC510:
+.LSetPlayerPartnerMonData_Case8:
 	movs r0, #0x64
 	adds r4, r5, #0
 	muls r4, r0, r4
@@ -3249,7 +3249,7 @@ _081BC510:
 	.align 2, 0
 _081BC56C: .4byte 0x02024190
 _081BC570: .4byte 0x02023D08
-_081BC574:
+.LSetPlayerPartnerMonData_Case9_10_11_12:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC598
@@ -3271,7 +3271,7 @@ _081BC58C:
 _081BC598: .4byte 0x02024190
 _081BC59C: .4byte 0x02022D08
 _081BC5A0: .4byte 0x02023D08
-_081BC5A4:
+.LSetPlayerPartnerMonData_Case17:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC5BC
@@ -3286,7 +3286,7 @@ _081BC5A4:
 	.align 2, 0
 _081BC5BC: .4byte 0x02024190
 _081BC5C0: .4byte 0x02023D08
-_081BC5C4:
+.LSetPlayerPartnerMonData_Case18:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC5DC
@@ -3301,7 +3301,7 @@ _081BC5C4:
 	.align 2, 0
 _081BC5DC: .4byte 0x02024190
 _081BC5E0: .4byte 0x02023D08
-_081BC5E4:
+.LSetPlayerPartnerMonData_Case19:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC5FC
@@ -3316,7 +3316,7 @@ _081BC5E4:
 	.align 2, 0
 _081BC5FC: .4byte 0x02024190
 _081BC600: .4byte 0x02023D08
-_081BC604:
+.LSetPlayerPartnerMonData_Case20:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC61C
@@ -3331,7 +3331,7 @@ _081BC604:
 	.align 2, 0
 _081BC61C: .4byte 0x02024190
 _081BC620: .4byte 0x02023D08
-_081BC624:
+.LSetPlayerPartnerMonData_Case21:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC63C
@@ -3346,7 +3346,7 @@ _081BC624:
 	.align 2, 0
 _081BC63C: .4byte 0x02024190
 _081BC640: .4byte 0x02023D08
-_081BC644:
+.LSetPlayerPartnerMonData_Case22:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC65C
@@ -3361,7 +3361,7 @@ _081BC644:
 	.align 2, 0
 _081BC65C: .4byte 0x02024190
 _081BC660: .4byte 0x02023D08
-_081BC664:
+.LSetPlayerPartnerMonData_Case23:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC67C
@@ -3376,7 +3376,7 @@ _081BC664:
 	.align 2, 0
 _081BC67C: .4byte 0x02024190
 _081BC680: .4byte 0x02023D08
-_081BC684:
+.LSetPlayerPartnerMonData_Case24:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC69C
@@ -3391,7 +3391,7 @@ _081BC684:
 	.align 2, 0
 _081BC69C: .4byte 0x02024190
 _081BC6A0: .4byte 0x02023D08
-_081BC6A4:
+.LSetPlayerPartnerMonData_Case25:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC6BC
@@ -3406,7 +3406,7 @@ _081BC6A4:
 	.align 2, 0
 _081BC6BC: .4byte 0x02024190
 _081BC6C0: .4byte 0x02023D08
-_081BC6C4:
+.LSetPlayerPartnerMonData_Case26:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC6DC
@@ -3421,7 +3421,7 @@ _081BC6C4:
 	.align 2, 0
 _081BC6DC: .4byte 0x02024190
 _081BC6E0: .4byte 0x02023D08
-_081BC6E4:
+.LSetPlayerPartnerMonData_Case27:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC6FC
@@ -3436,7 +3436,7 @@ _081BC6E4:
 	.align 2, 0
 _081BC6FC: .4byte 0x02024190
 _081BC700: .4byte 0x02023D08
-_081BC704:
+.LSetPlayerPartnerMonData_Case28:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC71C
@@ -3451,7 +3451,7 @@ _081BC704:
 	.align 2, 0
 _081BC71C: .4byte 0x02024190
 _081BC720: .4byte 0x02023D08
-_081BC724:
+.LSetPlayerPartnerMonData_Case29:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC73C
@@ -3466,7 +3466,7 @@ _081BC724:
 	.align 2, 0
 _081BC73C: .4byte 0x02024190
 _081BC740: .4byte 0x02023D08
-_081BC744:
+.LSetPlayerPartnerMonData_Case30:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC75C
@@ -3481,7 +3481,7 @@ _081BC744:
 	.align 2, 0
 _081BC75C: .4byte 0x02024190
 _081BC760: .4byte 0x02023D08
-_081BC764:
+.LSetPlayerPartnerMonData_Case31:
 	movs r0, #0x64
 	adds r4, r5, #0
 	muls r4, r0, r4
@@ -3531,7 +3531,7 @@ _081BC764:
 	.align 2, 0
 _081BC7CC: .4byte 0x02024190
 _081BC7D0: .4byte 0x02023D08
-_081BC7D4:
+.LSetPlayerPartnerMonData_Case32:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC7EC
@@ -3546,7 +3546,7 @@ _081BC7D4:
 	.align 2, 0
 _081BC7EC: .4byte 0x02024190
 _081BC7F0: .4byte 0x02023D08
-_081BC7F4:
+.LSetPlayerPartnerMonData_Case33:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC80C
@@ -3561,7 +3561,7 @@ _081BC7F4:
 	.align 2, 0
 _081BC80C: .4byte 0x02024190
 _081BC810: .4byte 0x02023D08
-_081BC814:
+.LSetPlayerPartnerMonData_Case34:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC82C
@@ -3576,7 +3576,7 @@ _081BC814:
 	.align 2, 0
 _081BC82C: .4byte 0x02024190
 _081BC830: .4byte 0x02023D08
-_081BC834:
+.LSetPlayerPartnerMonData_Case35:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC84C
@@ -3591,7 +3591,7 @@ _081BC834:
 	.align 2, 0
 _081BC84C: .4byte 0x02024190
 _081BC850: .4byte 0x02023D08
-_081BC854:
+.LSetPlayerPartnerMonData_Case36:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC86C
@@ -3606,7 +3606,7 @@ _081BC854:
 	.align 2, 0
 _081BC86C: .4byte 0x02024190
 _081BC870: .4byte 0x02023D08
-_081BC874:
+.LSetPlayerPartnerMonData_Case37:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC88C
@@ -3622,7 +3622,7 @@ _081BC884:
 	.align 2, 0
 _081BC88C: .4byte 0x02024190
 _081BC890: .4byte 0x02023D08
-_081BC894:
+.LSetPlayerPartnerMonData_Case38:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC8AC
@@ -3637,7 +3637,7 @@ _081BC894:
 	.align 2, 0
 _081BC8AC: .4byte 0x02024190
 _081BC8B0: .4byte 0x02023D08
-_081BC8B4:
+.LSetPlayerPartnerMonData_Case39:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC8CC
@@ -3652,7 +3652,7 @@ _081BC8B4:
 	.align 2, 0
 _081BC8CC: .4byte 0x02024190
 _081BC8D0: .4byte 0x02023D08
-_081BC8D4:
+.LSetPlayerPartnerMonData_Case40:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC8EC
@@ -3667,7 +3667,7 @@ _081BC8D4:
 	.align 2, 0
 _081BC8EC: .4byte 0x02024190
 _081BC8F0: .4byte 0x02023D08
-_081BC8F4:
+.LSetPlayerPartnerMonData_Case41:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC90C
@@ -3682,7 +3682,7 @@ _081BC8F4:
 	.align 2, 0
 _081BC90C: .4byte 0x02024190
 _081BC910: .4byte 0x02023D08
-_081BC914:
+.LSetPlayerPartnerMonData_Case42:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC92C
@@ -3697,7 +3697,7 @@ _081BC914:
 	.align 2, 0
 _081BC92C: .4byte 0x02024190
 _081BC930: .4byte 0x02023D08
-_081BC934:
+.LSetPlayerPartnerMonData_Case43:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC94C
@@ -3712,7 +3712,7 @@ _081BC934:
 	.align 2, 0
 _081BC94C: .4byte 0x02024190
 _081BC950: .4byte 0x02023D08
-_081BC954:
+.LSetPlayerPartnerMonData_Case44:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC96C
@@ -3727,7 +3727,7 @@ _081BC954:
 	.align 2, 0
 _081BC96C: .4byte 0x02024190
 _081BC970: .4byte 0x02023D08
-_081BC974:
+.LSetPlayerPartnerMonData_Case45:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC98C
@@ -3742,7 +3742,7 @@ _081BC974:
 	.align 2, 0
 _081BC98C: .4byte 0x02024190
 _081BC990: .4byte 0x02023D08
-_081BC994:
+.LSetPlayerPartnerMonData_Case46:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC9AC
@@ -3757,7 +3757,7 @@ _081BC994:
 	.align 2, 0
 _081BC9AC: .4byte 0x02024190
 _081BC9B0: .4byte 0x02023D08
-_081BC9B4:
+.LSetPlayerPartnerMonData_Case47:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC9CC
@@ -3772,7 +3772,7 @@ _081BC9B4:
 	.align 2, 0
 _081BC9CC: .4byte 0x02024190
 _081BC9D0: .4byte 0x02023D08
-_081BC9D4:
+.LSetPlayerPartnerMonData_Case48:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BC9EC
@@ -3787,7 +3787,7 @@ _081BC9D4:
 	.align 2, 0
 _081BC9EC: .4byte 0x02024190
 _081BC9F0: .4byte 0x02023D08
-_081BC9F4:
+.LSetPlayerPartnerMonData_Case49:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BCA0C
@@ -3802,7 +3802,7 @@ _081BC9F4:
 	.align 2, 0
 _081BCA0C: .4byte 0x02024190
 _081BCA10: .4byte 0x02023D08
-_081BCA14:
+.LSetPlayerPartnerMonData_Case50:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BCA2C
@@ -3817,7 +3817,7 @@ _081BCA14:
 	.align 2, 0
 _081BCA2C: .4byte 0x02024190
 _081BCA30: .4byte 0x02023D08
-_081BCA34:
+.LSetPlayerPartnerMonData_Case51:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BCA4C
@@ -3832,7 +3832,7 @@ _081BCA34:
 	.align 2, 0
 _081BCA4C: .4byte 0x02024190
 _081BCA50: .4byte 0x02023D08
-_081BCA54:
+.LSetPlayerPartnerMonData_Case52:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BCA6C
@@ -3847,7 +3847,7 @@ _081BCA54:
 	.align 2, 0
 _081BCA6C: .4byte 0x02024190
 _081BCA70: .4byte 0x02023D08
-_081BCA74:
+.LSetPlayerPartnerMonData_Case53:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BCA8C
@@ -3862,7 +3862,7 @@ _081BCA74:
 	.align 2, 0
 _081BCA8C: .4byte 0x02024190
 _081BCA90: .4byte 0x02023D08
-_081BCA94:
+.LSetPlayerPartnerMonData_Case54:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BCAAC
@@ -3877,7 +3877,7 @@ _081BCA94:
 	.align 2, 0
 _081BCAAC: .4byte 0x02024190
 _081BCAB0: .4byte 0x02023D08
-_081BCAB4:
+.LSetPlayerPartnerMonData_Case55:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BCACC
@@ -3892,7 +3892,7 @@ _081BCAB4:
 	.align 2, 0
 _081BCACC: .4byte 0x02024190
 _081BCAD0: .4byte 0x02023D08
-_081BCAD4:
+.LSetPlayerPartnerMonData_Case56:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BCAEC
@@ -3907,7 +3907,7 @@ _081BCAD4:
 	.align 2, 0
 _081BCAEC: .4byte 0x02024190
 _081BCAF0: .4byte 0x02023D08
-_081BCAF4:
+.LSetPlayerPartnerMonData_Case57:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BCB0C
@@ -3922,7 +3922,7 @@ _081BCAF4:
 	.align 2, 0
 _081BCB0C: .4byte 0x02024190
 _081BCB10: .4byte 0x02023D08
-_081BCB14:
+.LSetPlayerPartnerMonData_Case58:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BCB2C
@@ -3937,7 +3937,7 @@ _081BCB14:
 	.align 2, 0
 _081BCB2C: .4byte 0x02024190
 _081BCB30: .4byte 0x02023D08
-_081BCB34:
+.LSetPlayerPartnerMonData_Case59:
 	movs r0, #0x64
 	muls r0, r5, r0
 	ldr r1, _081BCB74

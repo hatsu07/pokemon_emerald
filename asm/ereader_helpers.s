@@ -677,14 +677,14 @@ _081D3406:
 _081D3410: .4byte 0x030012C0
 _081D3414: .4byte 0x081D3418
 _081D3418: @ jump table
-	.4byte _081D3434 @ case 0
-	.4byte _081D3448 @ case 1
-	.4byte _081D3468 @ case 2
-	.4byte _081D347C @ case 3
-	.4byte _081D34F4 @ case 4
-	.4byte _081D3504 @ case 5
-	.4byte _081D353C @ case 6
-_081D3434:
+	.4byte .LEReaderHandleTransfer_Case0 @ case 0
+	.4byte .LEReaderHandleTransfer_Case1 @ case 1
+	.4byte .LEReaderHandleTransfer_Case2 @ case 2
+	.4byte .LEReaderHandleTransfer_Case3 @ case 3
+	.4byte .LEReaderHandleTransfer_Case4 @ case 4
+	.4byte .LEReaderHandleTransfer_Case5 @ case 5
+	.4byte .LEReaderHandleTransfer_Case6 @ case 6
+.LEReaderHandleTransfer_Case0:
 	bl OpenSerialMulti
 	ldr r1, _081D3444
 	movs r0, #1
@@ -693,7 +693,7 @@ _081D3434:
 	b _081D354C
 	.align 2, 0
 _081D3444: .4byte 0x030012C0
-_081D3448:
+.LEReaderHandleTransfer_Case1:
 	adds r0, r2, #0
 	bl DetermineSendRecvState
 	lsls r0, r0, #0x10
@@ -710,7 +710,7 @@ _081D3462:
 	b _081D3484
 	.align 2, 0
 _081D3464: .4byte 0x030031E4
-_081D3468:
+.LEReaderHandleTransfer_Case2:
 	bl OpenSerial32
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -719,7 +719,7 @@ _081D3468:
 	ldr r1, _081D3490
 	movs r0, #3
 	strb r0, [r1, #1]
-_081D347C:
+.LEReaderHandleTransfer_Case3:
 	ldr r0, _081D3494
 	ldrb r0, [r0]
 	cmp r0, #2
@@ -778,7 +778,7 @@ _081D34E4:
 	b _081D354C
 	.align 2, 0
 _081D34F0: .4byte 0x030012C0
-_081D34F4:
+.LEReaderHandleTransfer_Case4:
 	bl OpenSerialMulti
 	ldr r1, _081D3500
 	movs r0, #5
@@ -786,7 +786,7 @@ _081D34F4:
 	b _081D354C
 	.align 2, 0
 _081D3500: .4byte 0x030012C0
-_081D3504:
+.LEReaderHandleTransfer_Case5:
 	ldr r0, _081D3534
 	ldrb r0, [r0]
 	cmp r0, #1
@@ -814,7 +814,7 @@ _081D3518:
 	.align 2, 0
 _081D3534: .4byte 0x030012C0
 _081D3538: .4byte 0x030012DE
-_081D353C:
+.LEReaderHandleTransfer_Case6:
 	ldr r4, _081D3564
 	ldrb r0, [r4, #2]
 	cmp r0, #0

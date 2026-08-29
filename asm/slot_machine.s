@@ -111,42 +111,42 @@ CB2_SlotMachineSetup: @ 0x0812A598
 _0812A5B4: .4byte 0x03002360
 _0812A5B8: .4byte 0x0812A5BC
 _0812A5BC: @ jump table
-	.4byte _0812A5EC @ case 0
-	.4byte _0812A5F6 @ case 1
-	.4byte _0812A5FC @ case 2
-	.4byte _0812A606 @ case 3
-	.4byte _0812A60C @ case 4
-	.4byte _0812A612 @ case 5
-	.4byte _0812A618 @ case 6
-	.4byte _0812A61E @ case 7
-	.4byte _0812A648 @ case 8
-	.4byte _0812A64E @ case 9
-	.4byte _0812A654 @ case 10
-	.4byte _0812A670 @ case 11
-_0812A5EC:
+	.4byte .LCB2_SlotMachineSetup_Case0 @ case 0
+	.4byte .LCB2_SlotMachineSetup_Case1 @ case 1
+	.4byte .LCB2_SlotMachineSetup_Case2 @ case 2
+	.4byte .LCB2_SlotMachineSetup_Case3 @ case 3
+	.4byte .LCB2_SlotMachineSetup_Case4 @ case 4
+	.4byte .LCB2_SlotMachineSetup_Case5 @ case 5
+	.4byte .LCB2_SlotMachineSetup_Case6 @ case 6
+	.4byte .LCB2_SlotMachineSetup_Case7 @ case 7
+	.4byte .LCB2_SlotMachineSetup_Case8 @ case 8
+	.4byte .LCB2_SlotMachineSetup_Case9 @ case 9
+	.4byte .LCB2_SlotMachineSetup_Case10 @ case 10
+	.4byte .LCB2_SlotMachineSetup_Case11 @ case 11
+.LCB2_SlotMachineSetup_Case0:
 	bl SlotMachineSetup_0_0
 	bl SlotMachineSetup_0_1
 	b _0812A65C
-_0812A5F6:
+.LCB2_SlotMachineSetup_Case1:
 	bl SlotMachineSetup_1_0
 	b _0812A65C
-_0812A5FC:
+.LCB2_SlotMachineSetup_Case2:
 	bl SlotMachineSetup_2_0
 	bl SlotMachineSetup_2_1
 	b _0812A65C
-_0812A606:
+.LCB2_SlotMachineSetup_Case3:
 	bl SlotMachineSetup_3_0
 	b _0812A65C
-_0812A60C:
+.LCB2_SlotMachineSetup_Case4:
 	bl SlotMachineSetup_4_0
 	b _0812A65C
-_0812A612:
+.LCB2_SlotMachineSetup_Case5:
 	bl SlotMachineSetup_5_0
 	b _0812A65C
-_0812A618:
+.LCB2_SlotMachineSetup_Case6:
 	bl SlotMachineSetup_6_0
 	b _0812A65C
-_0812A61E:
+.LCB2_SlotMachineSetup_Case7:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -163,13 +163,13 @@ _0812A61E:
 	movs r0, #3
 	bl ShowBg
 	b _0812A65C
-_0812A648:
+.LCB2_SlotMachineSetup_Case8:
 	bl SlotMachineSetup_8_0
 	b _0812A65C
-_0812A64E:
+.LCB2_SlotMachineSetup_Case9:
 	bl SlotMachineSetup_9_0
 	b _0812A65C
-_0812A654:
+.LCB2_SlotMachineSetup_Case10:
 	bl SlotMachineSetup_10_0
 	bl SlotMachineSetupGameplayTasks
 _0812A65C:
@@ -183,7 +183,7 @@ _0812A65C:
 	b _0812A676
 	.align 2, 0
 _0812A66C: .4byte 0x03002360
-_0812A670:
+.LCB2_SlotMachineSetup_Case11:
 	ldr r0, _0812A67C
 	bl SetMainCallback2
 _0812A676:
@@ -10323,13 +10323,13 @@ SpriteCB_DigitalDisplay_ReelTimeNumber: @ 0x0812F22C
 	.align 2, 0
 _0812F244: .4byte 0x0812F248
 _0812F248: @ jump table
-	.4byte _0812F260 @ case 0
-	.4byte _0812F278 @ case 1
-	.4byte _0812F298 @ case 2
-	.4byte _0812F2AC @ case 3
-	.4byte _0812F2BC @ case 4
-	.4byte _0812F2D2 @ case 5
-_0812F260:
+	.4byte .LSpriteCB_DigitalDisplay_ReelTimeNumber_Case0 @ case 0
+	.4byte .LSpriteCB_DigitalDisplay_ReelTimeNumber_Case1 @ case 1
+	.4byte .LSpriteCB_DigitalDisplay_ReelTimeNumber_Case2 @ case 2
+	.4byte .LSpriteCB_DigitalDisplay_ReelTimeNumber_Case3 @ case 3
+	.4byte .LSpriteCB_DigitalDisplay_ReelTimeNumber_Case4 @ case 4
+	.4byte .LSpriteCB_DigitalDisplay_ReelTimeNumber_Case5 @ case 5
+.LSpriteCB_DigitalDisplay_ReelTimeNumber_Case0:
 	ldr r0, _0812F294
 	ldr r0, [r0]
 	ldrb r1, [r0, #0xa]
@@ -10341,7 +10341,7 @@ _0812F260:
 	ldrh r0, [r4, #0x2e]
 	adds r0, #1
 	strh r0, [r4, #0x2e]
-_0812F278:
+.LSpriteCB_DigitalDisplay_ReelTimeNumber_Case1:
 	ldrh r0, [r4, #0x30]
 	adds r0, #1
 	strh r0, [r4, #0x30]
@@ -10357,7 +10357,7 @@ _0812F278:
 	b _0812F2D6
 	.align 2, 0
 _0812F294: .4byte 0x0203A800
-_0812F298:
+.LSpriteCB_DigitalDisplay_ReelTimeNumber_Case2:
 	ldrh r0, [r4, #0x20]
 	adds r0, #4
 	strh r0, [r4, #0x20]
@@ -10368,7 +10368,7 @@ _0812F298:
 	movs r0, #0xd0
 	strh r0, [r4, #0x20]
 	b _0812F2CA
-_0812F2AC:
+.LSpriteCB_DigitalDisplay_ReelTimeNumber_Case3:
 	ldrh r0, [r4, #0x30]
 	adds r0, #1
 	strh r0, [r4, #0x30]
@@ -10377,7 +10377,7 @@ _0812F2AC:
 	cmp r0, #0x5a
 	ble _0812F2D6
 	b _0812F2CA
-_0812F2BC:
+.LSpriteCB_DigitalDisplay_ReelTimeNumber_Case4:
 	ldrh r0, [r4, #0x20]
 	adds r0, #4
 	strh r0, [r4, #0x20]
@@ -10390,7 +10390,7 @@ _0812F2CA:
 	adds r0, #1
 	strh r0, [r4, #0x2e]
 	b _0812F2D6
-_0812F2D2:
+.LSpriteCB_DigitalDisplay_ReelTimeNumber_Case5:
 	movs r0, #0
 	strh r0, [r4, #0x3c]
 _0812F2D6:

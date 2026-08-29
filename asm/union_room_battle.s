@@ -1585,13 +1585,13 @@ _0801A18C:
 _0801A198: .4byte 0x03005B60
 _0801A19C: .4byte 0x0801A1A0
 _0801A1A0: @ jump table
-	.4byte _0801A1B8 @ case 0
-	.4byte _0801A1D4 @ case 1
-	.4byte _0801A1F8 @ case 2
-	.4byte _0801A214 @ case 3
-	.4byte _0801A32C @ case 4
-	.4byte _0801A354 @ case 5
-_0801A1B8:
+	.4byte .LTask_WirelessCommunicationScreen_Case0 @ case 0
+	.4byte .LTask_WirelessCommunicationScreen_Case1 @ case 1
+	.4byte .LTask_WirelessCommunicationScreen_Case2 @ case 2
+	.4byte .LTask_WirelessCommunicationScreen_Case3 @ case 3
+	.4byte .LTask_WirelessCommunicationScreen_Case4 @ case 4
+	.4byte .LTask_WirelessCommunicationScreen_Case5 @ case 5
+.LTask_WirelessCommunicationScreen_Case0:
 	bl PrintHeaderTexts
 	ldr r0, _0801A1D0
 	lsls r1, r5, #2
@@ -1604,7 +1604,7 @@ _0801A1B8:
 	b _0801A36C
 	.align 2, 0
 _0801A1D0: .4byte 0x03005B60
-_0801A1D4:
+.LTask_WirelessCommunicationScreen_Case1:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -1619,7 +1619,7 @@ _0801A1D4:
 	movs r0, #0
 	bl ShowBg
 	b _0801A33C
-_0801A1F8:
+.LTask_WirelessCommunicationScreen_Case2:
 	ldr r0, _0801A210
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -1635,7 +1635,7 @@ _0801A206:
 	b _0801A346
 	.align 2, 0
 _0801A210: .4byte 0x02037C74
-_0801A214:
+.LTask_WirelessCommunicationScreen_Case3:
 	ldr r0, _0801A28C
 	ldr r0, [r0]
 	adds r1, r0, #0
@@ -1764,7 +1764,7 @@ _0801A31C: .4byte 0x03002360
 _0801A320: .4byte 0x03005B60
 _0801A324: .4byte 0x03000DAC
 _0801A328: .4byte 0x03005B68
-_0801A32C:
+.LTask_WirelessCommunicationScreen_Case4:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -1785,7 +1785,7 @@ _0801A346:
 	b _0801A36C
 	.align 2, 0
 _0801A350: .4byte 0x03005B60
-_0801A354:
+.LTask_WirelessCommunicationScreen_Case5:
 	ldr r0, _0801A37C
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -1836,12 +1836,12 @@ WCSS_AddTextPrinterParameterized: @ 0x0801A384
 	.align 2, 0
 _0801A3B0: .4byte 0x0801A3B4
 _0801A3B4: @ jump table
-	.4byte _0801A3C8 @ case 0
-	.4byte _0801A3D6 @ case 1
-	.4byte _0801A3E4 @ case 2
-	.4byte _0801A3F2 @ case 3
-	.4byte _0801A400 @ case 4
-_0801A3C8:
+	.4byte .LWCSS_AddTextPrinterParameterized_Case0 @ case 0
+	.4byte .LWCSS_AddTextPrinterParameterized_Case1 @ case 1
+	.4byte .LWCSS_AddTextPrinterParameterized_Case2 @ case 2
+	.4byte .LWCSS_AddTextPrinterParameterized_Case3 @ case 3
+	.4byte .LWCSS_AddTextPrinterParameterized_Case4 @ case 4
+.LWCSS_AddTextPrinterParameterized_Case0:
 	add r1, sp, #0x14
 	movs r0, #0
 	strb r0, [r1]
@@ -1849,7 +1849,7 @@ _0801A3C8:
 	strb r0, [r1, #1]
 	movs r0, #3
 	b _0801A40C
-_0801A3D6:
+.LWCSS_AddTextPrinterParameterized_Case1:
 	add r1, sp, #0x14
 	movs r0, #0
 	strb r0, [r1]
@@ -1857,7 +1857,7 @@ _0801A3D6:
 	strb r0, [r1, #1]
 	movs r0, #3
 	b _0801A40C
-_0801A3E4:
+.LWCSS_AddTextPrinterParameterized_Case2:
 	add r1, sp, #0x14
 	movs r0, #0
 	strb r0, [r1]
@@ -1865,7 +1865,7 @@ _0801A3E4:
 	strb r0, [r1, #1]
 	movs r0, #5
 	b _0801A40C
-_0801A3F2:
+.LWCSS_AddTextPrinterParameterized_Case3:
 	add r1, sp, #0x14
 	movs r0, #0
 	strb r0, [r1]
@@ -1873,7 +1873,7 @@ _0801A3F2:
 	strb r0, [r1, #1]
 	movs r0, #6
 	b _0801A40C
-_0801A400:
+.LWCSS_AddTextPrinterParameterized_Case4:
 	add r1, sp, #0x14
 	movs r0, #0
 	strb r0, [r1]
@@ -2326,16 +2326,16 @@ _0801A73E:
 _0801A748: .4byte 0x03002360
 _0801A74C: .4byte 0x0801A750
 _0801A750: @ jump table
-	.4byte _0801A820 @ case 0
-	.4byte _0801A8D0 @ case 1
-	.4byte _0801A8F8 @ case 2
-	.4byte _0801A91C @ case 3
-	.4byte _0801A96C @ case 4
+	.4byte .LCB2_UnionRoomBattle_Case0 @ case 0
+	.4byte .LCB2_UnionRoomBattle_Case1 @ case 1
+	.4byte .LCB2_UnionRoomBattle_Case2 @ case 2
+	.4byte .LCB2_UnionRoomBattle_Case3 @ case 3
+	.4byte .LCB2_UnionRoomBattle_Case4 @ case 4
 	.4byte _0801AA82 @ case 5
-	.4byte _0801AA50 @ case 6
-	.4byte _0801AA2C @ case 7
-	.4byte _0801AA50 @ case 8
-	.4byte _0801AA6C @ case 9
+	.4byte .LCB2_UnionRoomBattle_Case6_8 @ case 6
+	.4byte .LCB2_UnionRoomBattle_Case7 @ case 7
+	.4byte .LCB2_UnionRoomBattle_Case6_8 @ case 8
+	.4byte .LCB2_UnionRoomBattle_Case9 @ case 9
 	.4byte _0801AA82 @ case 10
 	.4byte _0801AA82 @ case 11
 	.4byte _0801AA82 @ case 12
@@ -2376,9 +2376,9 @@ _0801A750: @ jump table
 	.4byte _0801AA82 @ case 47
 	.4byte _0801AA82 @ case 48
 	.4byte _0801AA82 @ case 49
-	.4byte _0801A9F8 @ case 50
-	.4byte _0801AA14 @ case 51
-_0801A820:
+	.4byte .LCB2_UnionRoomBattle_Case50 @ case 50
+	.4byte .LCB2_UnionRoomBattle_Case51 @ case 51
+.LCB2_UnionRoomBattle_Case0:
 	movs r0, #0
 	movs r1, #0
 	bl SetGpuReg
@@ -2445,7 +2445,7 @@ _0801A8C0: .4byte 0x082C32AC
 _0801A8C4: .4byte 0x082C32B0
 _0801A8C8: .4byte 0x0801A715
 _0801A8CC: .4byte 0x03002360
-_0801A8D0:
+.LCB2_UnionRoomBattle_Case1:
 	ldr r0, _0801A8EC
 	ldr r0, [r0]
 	ldr r1, _0801A8F0
@@ -2464,7 +2464,7 @@ _0801A8E2:
 _0801A8EC: .4byte 0x02022920
 _0801A8F0: .4byte 0x082C32C3
 _0801A8F4: .4byte 0x03002360
-_0801A8F8:
+.LCB2_UnionRoomBattle_Case2:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -2481,7 +2481,7 @@ _0801A8F8:
 	b _0801AA5E
 	.align 2, 0
 _0801A918: .4byte 0x03002360
-_0801A91C:
+.LCB2_UnionRoomBattle_Case3:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2519,7 +2519,7 @@ _0801A94E:
 	.align 2, 0
 _0801A964: .4byte 0x0202257C
 _0801A968: .4byte 0x03002360
-_0801A96C:
+.LCB2_UnionRoomBattle_Case4:
 	bl GetBlockReceivedStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2584,7 +2584,7 @@ _0801A9EA:
 	b _0801AA82
 	.align 2, 0
 _0801A9F4: .4byte 0x03002360
-_0801A9F8:
+.LCB2_UnionRoomBattle_Case50:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2597,7 +2597,7 @@ _0801A9F8:
 	b _0801AA5E
 	.align 2, 0
 _0801AA10: .4byte 0x03002360
-_0801AA14:
+.LCB2_UnionRoomBattle_Case51:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2607,7 +2607,7 @@ _0801AA14:
 	b _0801AA82
 	.align 2, 0
 _0801AA28: .4byte 0x0801A5A9
-_0801AA2C:
+.LCB2_UnionRoomBattle_Case7:
 	ldr r0, _0801AA44
 	ldr r0, [r0]
 	ldr r1, _0801AA48
@@ -2622,7 +2622,7 @@ _0801AA2C:
 _0801AA44: .4byte 0x02022920
 _0801AA48: .4byte 0x082C32F3
 _0801AA4C: .4byte 0x08085A31
-_0801AA50:
+.LCB2_UnionRoomBattle_Case6_8:
 	ldr r0, _0801AA68
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -2637,7 +2637,7 @@ _0801AA5E:
 	b _0801AA82
 	.align 2, 0
 _0801AA68: .4byte 0x030031C4
-_0801AA6C:
+.LCB2_UnionRoomBattle_Case9:
 	ldr r0, _0801AAA0
 	ldr r0, [r0]
 	ldr r1, _0801AAA4

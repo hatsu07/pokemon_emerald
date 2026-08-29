@@ -1723,24 +1723,24 @@ _0818E38C: .4byte 0x03005AEC
 _0818E390: .4byte 0x00003B58
 _0818E394: .4byte 0x0818E398
 _0818E398: @ jump table
-	.4byte _0818E3AC @ case 0
-	.4byte _0818E3B0 @ case 1
-	.4byte _0818E3B4 @ case 2
-	.4byte _0818E3B8 @ case 3
-	.4byte _0818E3BC @ case 4
-_0818E3AC:
+	.4byte .LGivePokeblockToContestLady_Case0 @ case 0
+	.4byte .LGivePokeblockToContestLady_Case1 @ case 1
+	.4byte .LGivePokeblockToContestLady_Case2 @ case 2
+	.4byte .LGivePokeblockToContestLady_Case3 @ case 3
+	.4byte .LGivePokeblockToContestLady_Case4 @ case 4
+.LGivePokeblockToContestLady_Case0:
 	ldrb r0, [r2, #1]
 	b _0818E3BE
-_0818E3B0:
+.LGivePokeblockToContestLady_Case1:
 	ldrb r0, [r2, #2]
 	b _0818E3BE
-_0818E3B4:
+.LGivePokeblockToContestLady_Case2:
 	ldrb r0, [r2, #3]
 	b _0818E3BE
-_0818E3B8:
+.LGivePokeblockToContestLady_Case3:
 	ldrb r0, [r2, #4]
 	b _0818E3BE
-_0818E3BC:
+.LGivePokeblockToContestLady_Case4:
 	ldrb r0, [r2, #5]
 _0818E3BE:
 	cmp r0, #0

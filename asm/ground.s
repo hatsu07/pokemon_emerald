@@ -466,12 +466,12 @@ _08115566:
 _08115570: .4byte 0x03005B60
 _08115574: .4byte 0x08115578
 _08115578: @ jump table
-	.4byte _0811558C @ case 0
-	.4byte _08115614 @ case 1
-	.4byte _08115624 @ case 2
-	.4byte _081156C8 @ case 3
-	.4byte _081156DC @ case 4
-_0811558C:
+	.4byte .LAnimTask_DigBounceMovement_Case0 @ case 0
+	.4byte .LAnimTask_DigBounceMovement_Case1 @ case 1
+	.4byte .LAnimTask_DigBounceMovement_Case2 @ case 2
+	.4byte .LAnimTask_DigBounceMovement_Case3 @ case 3
+	.4byte .LAnimTask_DigBounceMovement_Case4 @ case 4
+.LAnimTask_DigBounceMovement_Case0:
 	movs r0, #0
 	bl GetAnimBattlerSpriteId
 	lsls r0, r0, #0x18
@@ -535,7 +535,7 @@ _08115604: .4byte 0x02022AD0
 _08115608: .4byte 0x02022AD2
 _0811560C: .4byte 0x020380D6
 _08115610: .4byte 0x020205AC
-_08115614:
+.LAnimTask_DigBounceMovement_Case1:
 	ldrb r0, [r4, #0x1e]
 	movs r2, #0x24
 	ldrsh r1, [r4, r2]
@@ -543,7 +543,7 @@ _08115614:
 	ldrsh r2, [r4, r3]
 	bl SetDigScanlineEffect
 	b _081156CE
-_08115624:
+.LAnimTask_DigBounceMovement_Case2:
 	ldrh r0, [r4, #0xc]
 	adds r0, #6
 	movs r1, #0x7f
@@ -628,7 +628,7 @@ _0811569E:
 	.align 2, 0
 _081156C0: .4byte 0x02022AD2
 _081156C4: .4byte 0x020205AC
-_081156C8:
+.LAnimTask_DigBounceMovement_Case3:
 	ldr r1, _081156D8
 	movs r0, #3
 	strb r0, [r1, #0x15]
@@ -639,7 +639,7 @@ _081156CE:
 	b _081156FA
 	.align 2, 0
 _081156D8: .4byte 0x020397C8
-_081156DC:
+.LAnimTask_DigBounceMovement_Case4:
 	adds r0, r2, #0
 	bl DestroyAnimVisualTask
 	ldr r2, _08115700
@@ -838,12 +838,12 @@ AnimTask_DigRiseUpFromHole: @ 0x08115828
 _0811584C: .4byte 0x03005B60
 _08115850: .4byte 0x08115854
 _08115854: @ jump table
-	.4byte _08115868 @ case 0
-	.4byte _081158BC @ case 1
-	.4byte _081158CA @ case 2
-	.4byte _081158E4 @ case 3
-	.4byte _08115924 @ case 4
-_08115868:
+	.4byte .LAnimTask_DigRiseUpFromHole_Case0 @ case 0
+	.4byte .LAnimTask_DigRiseUpFromHole_Case1 @ case 1
+	.4byte .LAnimTask_DigRiseUpFromHole_Case2 @ case 2
+	.4byte .LAnimTask_DigRiseUpFromHole_Case3 @ case 3
+	.4byte .LAnimTask_DigRiseUpFromHole_Case4 @ case 4
+.LAnimTask_DigRiseUpFromHole_Case0:
 	movs r0, #0
 	bl GetAnimBattlerSpriteId
 	lsls r0, r0, #0x18
@@ -881,14 +881,14 @@ _08115896:
 	.align 2, 0
 _081158B4: .4byte 0x02022AD0
 _081158B8: .4byte 0x020380D6
-_081158BC:
+.LAnimTask_DigRiseUpFromHole_Case1:
 	ldrb r0, [r4, #0x1e]
 	movs r1, #0x26
 	ldrsh r2, [r4, r1]
 	movs r1, #0
 	bl SetDigScanlineEffect
 	b _08115912
-_081158CA:
+.LAnimTask_DigRiseUpFromHole_Case2:
 	ldr r2, _081158E0
 	movs r0, #0x1c
 	ldrsh r1, [r4, r0]
@@ -901,7 +901,7 @@ _081158CA:
 	b _08115912
 	.align 2, 0
 _081158E0: .4byte 0x020205AC
-_081158E4:
+.LAnimTask_DigRiseUpFromHole_Case3:
 	ldr r2, _0811591C
 	movs r0, #0x1c
 	ldrsh r1, [r4, r0]
@@ -933,7 +933,7 @@ _08115912:
 	.align 2, 0
 _0811591C: .4byte 0x020205AC
 _08115920: .4byte 0x020397C8
-_08115924:
+.LAnimTask_DigRiseUpFromHole_Case4:
 	adds r0, r2, #0
 	bl DestroyAnimVisualTask
 _0811592A:

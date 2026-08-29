@@ -56,30 +56,30 @@ SetupRoomEventObjects: @ 0x081A6E08
 _081A6E24: .4byte 0x03001288
 _081A6E28: .4byte 0x081A6E2C
 _081A6E2C: @ jump table
-	.4byte _081A6E50 @ case 0
-	.4byte _081A6E5A @ case 1
-	.4byte _081A6E5E @ case 2
-	.4byte _081A6E68 @ case 3
-	.4byte _081A6E7C @ case 4
+	.4byte .LSetupRoomEventObjects_Case0 @ case 0
+	.4byte .LSetupRoomEventObjects_Case1 @ case 1
+	.4byte .LSetupRoomEventObjects_Case2 @ case 2
+	.4byte .LSetupRoomEventObjects_Case3 @ case 3
+	.4byte .LSetupRoomEventObjects_Case4 @ case 4
 	.4byte _081A6E56 @ case 5
-	.4byte _081A6E80 @ case 6
-	.4byte _081A6E88 @ case 7
-	.4byte _081A6E8E @ case 8
-_081A6E50:
+	.4byte .LSetupRoomEventObjects_Case6 @ case 6
+	.4byte .LSetupRoomEventObjects_Case7 @ case 7
+	.4byte .LSetupRoomEventObjects_Case8 @ case 8
+.LSetupRoomEventObjects_Case0:
 	movs r0, #0
 	bl PrepareOneTrainer
 _081A6E56:
 	movs r4, #0
 	b _081A6E9A
-_081A6E5A:
+.LSetupRoomEventObjects_Case1:
 	movs r5, #0x1c
 	b _081A6E9A
-_081A6E5E:
+.LSetupRoomEventObjects_Case2:
 	bl GetNPCRoomGraphicsId
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	b _081A6E9A
-_081A6E68:
+.LSetupRoomEventObjects_Case3:
 	movs r5, #0x30
 	ldr r0, _081A6E78
 	ldrb r0, [r0]
@@ -90,17 +90,17 @@ _081A6E68:
 	b _081A6E98
 	.align 2, 0
 _081A6E78: .4byte 0x03001289
-_081A6E7C:
+.LSetupRoomEventObjects_Case4:
 	movs r5, #0x30
 	b _081A6E9A
-_081A6E80:
+.LSetupRoomEventObjects_Case6:
 	movs r0, #1
 	bl PrepareOneTrainer
 	b _081A6E94
-_081A6E88:
+.LSetupRoomEventObjects_Case7:
 	bl PrepareTwoTrainers
 	b _081A6E56
-_081A6E8E:
+.LSetupRoomEventObjects_Case8:
 	movs r0, #5
 	bl SetFrontierBrainEventObjGfx
 _081A6E94:
@@ -155,12 +155,12 @@ _081A6EE8: .4byte 0x00000CA9
 _081A6EEC: .4byte 0x02037282
 _081A6EF0: .4byte 0x081A6EF4
 _081A6EF4: @ jump table
-	.4byte _081A6F08 @ case 0
-	.4byte _081A6F20 @ case 1
-	.4byte _081A6F44 @ case 2
-	.4byte _081A6F68 @ case 3
-	.4byte _081A6F8C @ case 4
-_081A6F08:
+	.4byte .LGetBattlePikeData_Case0 @ case 0
+	.4byte .LGetBattlePikeData_Case1 @ case 1
+	.4byte .LGetBattlePikeData_Case2 @ case 2
+	.4byte .LGetBattlePikeData_Case3 @ case 3
+	.4byte .LGetBattlePikeData_Case4 @ case 4
+.LGetBattlePikeData_Case0:
 	ldr r0, _081A6F18
 	ldr r1, [r3]
 	ldr r3, _081A6F1C
@@ -171,7 +171,7 @@ _081A6F08:
 	.align 2, 0
 _081A6F18: .4byte 0x02037290
 _081A6F1C: .4byte 0x00000E02
-_081A6F20:
+.LGetBattlePikeData_Case1:
 	ldr r2, _081A6F38
 	ldr r1, [r3]
 	ldr r3, _081A6F3C
@@ -188,7 +188,7 @@ _081A6F20:
 _081A6F38: .4byte 0x02037290
 _081A6F3C: .4byte 0x00000CA9
 _081A6F40: .4byte 0x00000E04
-_081A6F44:
+.LGetBattlePikeData_Case2:
 	ldr r2, _081A6F5C
 	ldr r1, [r3]
 	ldr r3, _081A6F60
@@ -205,7 +205,7 @@ _081A6F44:
 _081A6F5C: .4byte 0x02037290
 _081A6F60: .4byte 0x00000CA9
 _081A6F64: .4byte 0x00000E08
-_081A6F68:
+.LGetBattlePikeData_Case3:
 	ldr r2, _081A6F80
 	ldr r1, [r3]
 	ldr r3, _081A6F84
@@ -222,7 +222,7 @@ _081A6F68:
 _081A6F80: .4byte 0x02037290
 _081A6F84: .4byte 0x00000CA9
 _081A6F88: .4byte 0x00000E0C
-_081A6F8C:
+.LGetBattlePikeData_Case4:
 	cmp r2, #0
 	beq _081A6FA8
 	ldr r2, _081A6FA0
@@ -284,12 +284,12 @@ _081A6FF4: .4byte 0x00000CA9
 _081A6FF8: .4byte 0x02037282
 _081A6FFC: .4byte 0x081A7000
 _081A7000: @ jump table
-	.4byte _081A7014 @ case 0
-	.4byte _081A702C @ case 1
-	.4byte _081A7058 @ case 2
-	.4byte _081A7094 @ case 3
-	.4byte _081A70C4 @ case 4
-_081A7014:
+	.4byte .LSetBattlePikeData_Case0 @ case 0
+	.4byte .LSetBattlePikeData_Case1 @ case 1
+	.4byte .LSetBattlePikeData_Case2 @ case 2
+	.4byte .LSetBattlePikeData_Case3 @ case 3
+	.4byte .LSetBattlePikeData_Case4 @ case 4
+.LSetBattlePikeData_Case0:
 	ldr r0, [r2]
 	ldr r1, _081A7024
 	ldrh r1, [r1]
@@ -300,7 +300,7 @@ _081A7014:
 	.align 2, 0
 _081A7024: .4byte 0x02037284
 _081A7028: .4byte 0x00000E02
-_081A702C:
+.LSetBattlePikeData_Case1:
 	ldr r0, _081A7048
 	ldrh r3, [r0]
 	ldr r0, _081A704C
@@ -321,7 +321,7 @@ _081A7048: .4byte 0x02037284
 _081A704C: .4byte 0x0000270F
 _081A7050: .4byte 0x00000CA9
 _081A7054: .4byte 0x00000E04
-_081A7058:
+.LSetBattlePikeData_Case2:
 	ldr r0, _081A7084
 	ldrh r4, [r0]
 	adds r3, r4, #0
@@ -349,7 +349,7 @@ _081A7084: .4byte 0x02037284
 _081A7088: .4byte 0x0000270F
 _081A708C: .4byte 0x00000CA9
 _081A7090: .4byte 0x00000E08
-_081A7094:
+.LSetBattlePikeData_Case3:
 	ldr r0, _081A70B4
 	ldrh r3, [r0]
 	ldr r0, _081A70B8
@@ -372,7 +372,7 @@ _081A70B4: .4byte 0x02037284
 _081A70B8: .4byte 0x0000270F
 _081A70BC: .4byte 0x00000CA9
 _081A70C0: .4byte 0x00000E0C
-_081A70C4:
+.LSetBattlePikeData_Case4:
 	cmp r3, #0
 	beq _081A70FC
 	ldr r0, _081A70E0

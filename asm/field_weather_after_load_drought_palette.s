@@ -406,53 +406,53 @@ SetFieldWeather: @ 0x080ABB70
 	.align 2, 0
 _080ABB88: .4byte 0x080ABB8C
 _080ABB8C: @ jump table
-	.4byte _080ABBB4 @ case 0
-	.4byte _080ABBBC @ case 1
-	.4byte _080ABBC4 @ case 2
-	.4byte _080ABBCC @ case 3
-	.4byte _080ABBD4 @ case 4
-	.4byte _080ABBDC @ case 5
-	.4byte _080ABBE4 @ case 6
-	.4byte _080ABBEC @ case 7
-	.4byte _080ABBF4 @ case 8
-	.4byte _080ABBFC @ case 9
-_080ABBB4:
+	.4byte .LSetFieldWeather_Case0 @ case 0
+	.4byte .LSetFieldWeather_Case1 @ case 1
+	.4byte .LSetFieldWeather_Case2 @ case 2
+	.4byte .LSetFieldWeather_Case3 @ case 3
+	.4byte .LSetFieldWeather_Case4 @ case 4
+	.4byte .LSetFieldWeather_Case5 @ case 5
+	.4byte .LSetFieldWeather_Case6 @ case 6
+	.4byte .LSetFieldWeather_Case7 @ case 7
+	.4byte .LSetFieldWeather_Case8 @ case 8
+	.4byte .LSetFieldWeather_Case9 @ case 9
+.LSetFieldWeather_Case0:
 	movs r0, #1
 	bl SetWeather
 	b _080ABC02
-_080ABBBC:
+.LSetFieldWeather_Case1:
 	movs r0, #2
 	bl SetWeather
 	b _080ABC02
-_080ABBC4:
+.LSetFieldWeather_Case2:
 	movs r0, #3
 	bl SetWeather
 	b _080ABC02
-_080ABBCC:
+.LSetFieldWeather_Case3:
 	movs r0, #4
 	bl SetWeather
 	b _080ABC02
-_080ABBD4:
+.LSetFieldWeather_Case4:
 	movs r0, #5
 	bl SetWeather
 	b _080ABC02
-_080ABBDC:
+.LSetFieldWeather_Case5:
 	movs r0, #6
 	bl SetWeather
 	b _080ABC02
-_080ABBE4:
+.LSetFieldWeather_Case6:
 	movs r0, #9
 	bl SetWeather
 	b _080ABC02
-_080ABBEC:
+.LSetFieldWeather_Case7:
 	movs r0, #7
 	bl SetWeather
 	b _080ABC02
-_080ABBF4:
+.LSetFieldWeather_Case8:
 	movs r0, #8
 	bl SetWeather
 	b _080ABC02
-_080ABBFC:
+.LSetFieldWeather_Case9:
 	movs r0, #0xb
 	bl SetWeather
 _080ABC02:

@@ -105,13 +105,13 @@ _0814E250: .4byte 0x0203A870
 _0814E254: .4byte 0x02022C1C
 _0814E258: .4byte 0x0814E25C
 _0814E25C: @ jump table
-	.4byte _0814E274 @ case 0
-	.4byte _0814E354 @ case 1
-	.4byte _0814E43C @ case 2
-	.4byte _0814E4D8 @ case 3
-	.4byte _0814E5A0 @ case 4
-	.4byte _0814E600 @ case 5
-_0814E274:
+	.4byte .LBufferStringBattle_Case0 @ case 0
+	.4byte .LBufferStringBattle_Case1 @ case 1
+	.4byte .LBufferStringBattle_Case2 @ case 2
+	.4byte .LBufferStringBattle_Case3 @ case 3
+	.4byte .LBufferStringBattle_Case4 @ case 4
+	.4byte .LBufferStringBattle_Case5 @ case 5
+.LBufferStringBattle_Case0:
 	ldr r0, _0814E2AC
 	ldr r2, [r0]
 	movs r0, #8
@@ -224,7 +224,7 @@ _0814E346:
 	.align 2, 0
 _0814E34C: .4byte gBattleMessageData_085AAE0C
 _0814E350: .4byte gBattleMessageData_085AAE36
-_0814E354:
+.LBufferStringBattle_Case1:
 	mov r1, ip
 	ldrb r0, [r1]
 	bl GetBattlerSide
@@ -342,7 +342,7 @@ _0814E42C: .4byte 0x02000002
 _0814E430: .4byte 0x0203886A
 _0814E434: .4byte sText_LinkTrainerSentOutPkmn
 _0814E438: .4byte sText_Trainer1SentOutPkmn
-_0814E43C:
+.LBufferStringBattle_Case2:
 	mov r1, ip
 	ldrb r0, [r1]
 	bl GetBattlerSide
@@ -421,7 +421,7 @@ _0814E4D0:
 	b _0814E788
 	.align 2, 0
 _0814E4D4: .4byte sText_Trainer1WithdrewPkmn
-_0814E4D8:
+.LBufferStringBattle_Case3:
 	mov r4, r8
 	ldrb r0, [r4, #0x17]
 	bl GetBattlerSide
@@ -524,7 +524,7 @@ _0814E59A:
 	b _0814E574
 	.align 2, 0
 _0814E59C: .4byte gBattleMessageData_085ABDE1
-_0814E5A0:
+.LBufferStringBattle_Case4:
 	mov r0, sb
 	bl ChooseMoveUsedParticle
 	ldr r0, _0814E5CC
@@ -566,7 +566,7 @@ _0814E5EA:
 _0814E5F4: .4byte 0x02022C1C
 _0814E5F8: .4byte 0x082EACC4
 _0814E5FC: .4byte sText_AttackerUsedX
-_0814E600:
+.LBufferStringBattle_Case5:
 	ldr r4, _0814E640
 	ldrb r1, [r4]
 	movs r0, #0x80
@@ -851,59 +851,59 @@ _0814E808:
 	.align 2, 0
 _0814E814: .4byte 0x0814E818
 _0814E818: @ jump table
-	.4byte _0814E8E8 @ case 0
-	.4byte _0814E8FC @ case 1
-	.4byte _0814E922 @ case 2
-	.4byte _0814E92C @ case 3
-	.4byte _0814E938 @ case 4
-	.4byte _0814E944 @ case 5
-	.4byte _0814E978 @ case 6
-	.4byte _0814E9AC @ case 7
-	.4byte _0814E9E0 @ case 8
-	.4byte _0814EA14 @ case 9
-	.4byte _0814EA50 @ case 10
-	.4byte _0814EA90 @ case 11
-	.4byte _0814EAD0 @ case 12
-	.4byte _0814EB10 @ case 13
-	.4byte _0814EBC8 @ case 14
-	.4byte _0814EC50 @ case 15
-	.4byte _0814ECEC @ case 16
-	.4byte _0814ED88 @ case 17
-	.4byte _0814EE24 @ case 18
-	.4byte _0814EEC0 @ case 19
-	.4byte _0814EF5C @ case 20
-	.4byte _0814EF74 @ case 21
-	.4byte _0814EFB0 @ case 22
-	.4byte _0814F098 @ case 23
-	.4byte _0814F0A0 @ case 24
-	.4byte _0814F0B0 @ case 25
-	.4byte _0814F0C0 @ case 26
-	.4byte _0814F0D0 @ case 27
-	.4byte _0814F0F0 @ case 28
-	.4byte _0814F178 @ case 29
-	.4byte _0814F242 @ case 30
-	.4byte _0814F254 @ case 31
-	.4byte _0814F268 @ case 32
-	.4byte _0814F27C @ case 33
-	.4byte _0814F2A0 @ case 34
-	.4byte _0814F2BC @ case 35
-	.4byte _0814F2E4 @ case 36
-	.4byte _0814F324 @ case 37
-	.4byte _0814F354 @ case 38
-	.4byte _0814F3E8 @ case 39
-	.4byte _0814F434 @ case 40
-	.4byte _0814F43C @ case 41
-	.4byte _0814F408 @ case 42
-	.4byte _0814F410 @ case 43
-	.4byte _0814F460 @ case 44
-	.4byte _0814F468 @ case 45
-	.4byte _0814F48C @ case 46
-	.4byte _0814F4D8 @ case 47
-	.4byte _0814F524 @ case 48
-	.4byte _0814F564 @ case 49
-	.4byte _0814F5B0 @ case 50
-	.4byte _0814F5D0 @ case 51
-_0814E8E8:
+	.4byte .LBattleStringExpandPlaceholders_Case0 @ case 0
+	.4byte .LBattleStringExpandPlaceholders_Case1 @ case 1
+	.4byte .LBattleStringExpandPlaceholders_Case2 @ case 2
+	.4byte .LBattleStringExpandPlaceholders_Case3 @ case 3
+	.4byte .LBattleStringExpandPlaceholders_Case4 @ case 4
+	.4byte .LBattleStringExpandPlaceholders_Case5 @ case 5
+	.4byte .LBattleStringExpandPlaceholders_Case6 @ case 6
+	.4byte .LBattleStringExpandPlaceholders_Case7 @ case 7
+	.4byte .LBattleStringExpandPlaceholders_Case8 @ case 8
+	.4byte .LBattleStringExpandPlaceholders_Case9 @ case 9
+	.4byte .LBattleStringExpandPlaceholders_Case10 @ case 10
+	.4byte .LBattleStringExpandPlaceholders_Case11 @ case 11
+	.4byte .LBattleStringExpandPlaceholders_Case12 @ case 12
+	.4byte .LBattleStringExpandPlaceholders_Case13 @ case 13
+	.4byte .LBattleStringExpandPlaceholders_Case14 @ case 14
+	.4byte .LBattleStringExpandPlaceholders_Case15 @ case 15
+	.4byte .LBattleStringExpandPlaceholders_Case16 @ case 16
+	.4byte .LBattleStringExpandPlaceholders_Case17 @ case 17
+	.4byte .LBattleStringExpandPlaceholders_Case18 @ case 18
+	.4byte .LBattleStringExpandPlaceholders_Case19 @ case 19
+	.4byte .LBattleStringExpandPlaceholders_Case20 @ case 20
+	.4byte .LBattleStringExpandPlaceholders_Case21 @ case 21
+	.4byte .LBattleStringExpandPlaceholders_Case22 @ case 22
+	.4byte .LBattleStringExpandPlaceholders_Case23 @ case 23
+	.4byte .LBattleStringExpandPlaceholders_Case24 @ case 24
+	.4byte .LBattleStringExpandPlaceholders_Case25 @ case 25
+	.4byte .LBattleStringExpandPlaceholders_Case26 @ case 26
+	.4byte .LBattleStringExpandPlaceholders_Case27 @ case 27
+	.4byte .LBattleStringExpandPlaceholders_Case28 @ case 28
+	.4byte .LBattleStringExpandPlaceholders_Case29 @ case 29
+	.4byte .LBattleStringExpandPlaceholders_Case30 @ case 30
+	.4byte .LBattleStringExpandPlaceholders_Case31 @ case 31
+	.4byte .LBattleStringExpandPlaceholders_Case32 @ case 32
+	.4byte .LBattleStringExpandPlaceholders_Case33 @ case 33
+	.4byte .LBattleStringExpandPlaceholders_Case34 @ case 34
+	.4byte .LBattleStringExpandPlaceholders_Case35 @ case 35
+	.4byte .LBattleStringExpandPlaceholders_Case36 @ case 36
+	.4byte .LBattleStringExpandPlaceholders_Case37 @ case 37
+	.4byte .LBattleStringExpandPlaceholders_Case38 @ case 38
+	.4byte .LBattleStringExpandPlaceholders_Case39 @ case 39
+	.4byte .LBattleStringExpandPlaceholders_Case40 @ case 40
+	.4byte .LBattleStringExpandPlaceholders_Case41 @ case 41
+	.4byte .LBattleStringExpandPlaceholders_Case42 @ case 42
+	.4byte .LBattleStringExpandPlaceholders_Case43 @ case 43
+	.4byte .LBattleStringExpandPlaceholders_Case44 @ case 44
+	.4byte .LBattleStringExpandPlaceholders_Case45 @ case 45
+	.4byte .LBattleStringExpandPlaceholders_Case46 @ case 46
+	.4byte .LBattleStringExpandPlaceholders_Case47 @ case 47
+	.4byte .LBattleStringExpandPlaceholders_Case48 @ case 48
+	.4byte .LBattleStringExpandPlaceholders_Case49 @ case 49
+	.4byte .LBattleStringExpandPlaceholders_Case50 @ case 50
+	.4byte .LBattleStringExpandPlaceholders_Case51 @ case 51
+.LBattleStringExpandPlaceholders_Case0:
 	ldr r1, _0814E8F4
 	ldrb r0, [r1]
 	cmp r0, #0xfd
@@ -913,7 +913,7 @@ _0814E8E8:
 	.align 2, 0
 _0814E8F4: .4byte 0x02022C0C
 _0814E8F8: .4byte 0x02021C40
-_0814E8FC:
+.LBattleStringExpandPlaceholders_Case1:
 	ldr r1, _0814E914
 	ldrb r0, [r1]
 	cmp r0, #0xfd
@@ -930,22 +930,22 @@ _0814E918: .4byte 0x02021C54
 _0814E91C:
 	adds r4, r1, #0
 	bl _0814F5DC
-_0814E922:
+.LBattleStringExpandPlaceholders_Case2:
 	ldr r4, _0814E928
 	bl _0814F5DC
 	.align 2, 0
 _0814E928: .4byte 0x02021C40
-_0814E92C:
+.LBattleStringExpandPlaceholders_Case3:
 	ldr r4, _0814E934
 	bl _0814F5DC
 	.align 2, 0
 _0814E934: .4byte 0x02021C54
-_0814E938:
+.LBattleStringExpandPlaceholders_Case4:
 	ldr r4, _0814E940
 	bl _0814F5DC
 	.align 2, 0
 _0814E940: .4byte 0x02021C68
-_0814E944:
+.LBattleStringExpandPlaceholders_Case5:
 	movs r0, #0
 	bl GetBattlerAtPosition
 	ldr r1, _0814E970
@@ -966,7 +966,7 @@ _0814E944:
 	.align 2, 0
 _0814E970: .4byte 0x02023D12
 _0814E974: .4byte 0x02024190
-_0814E978:
+.LBattleStringExpandPlaceholders_Case6:
 	movs r0, #1
 	bl GetBattlerAtPosition
 	ldr r1, _0814E9A4
@@ -987,7 +987,7 @@ _0814E978:
 	.align 2, 0
 _0814E9A4: .4byte 0x02023D12
 _0814E9A8: .4byte 0x020243E8
-_0814E9AC:
+.LBattleStringExpandPlaceholders_Case7:
 	movs r0, #2
 	bl GetBattlerAtPosition
 	ldr r1, _0814E9D8
@@ -1008,7 +1008,7 @@ _0814E9AC:
 	.align 2, 0
 _0814E9D8: .4byte 0x02023D12
 _0814E9DC: .4byte 0x02024190
-_0814E9E0:
+.LBattleStringExpandPlaceholders_Case8:
 	movs r0, #3
 	bl GetBattlerAtPosition
 	ldr r1, _0814EA0C
@@ -1029,7 +1029,7 @@ _0814E9E0:
 	.align 2, 0
 _0814EA0C: .4byte 0x02023D12
 _0814EA10: .4byte 0x020243E8
-_0814EA14:
+.LBattleStringExpandPlaceholders_Case9:
 	ldr r2, _0814EA44
 	ldr r1, _0814EA48
 	lsls r0, r7, #3
@@ -1054,7 +1054,7 @@ _0814EA14:
 _0814EA44: .4byte 0x02023D12
 _0814EA48: .4byte 0x020226A0
 _0814EA4C: .4byte 0x02024190
-_0814EA50:
+.LBattleStringExpandPlaceholders_Case10:
 	ldr r2, _0814EA84
 	ldr r1, _0814EA88
 	lsls r0, r7, #3
@@ -1081,7 +1081,7 @@ _0814EA50:
 _0814EA84: .4byte 0x02023D12
 _0814EA88: .4byte 0x020226A0
 _0814EA8C: .4byte 0x020243E8
-_0814EA90:
+.LBattleStringExpandPlaceholders_Case11:
 	ldr r2, _0814EAC4
 	ldr r1, _0814EAC8
 	lsls r0, r7, #3
@@ -1108,7 +1108,7 @@ _0814EA90:
 _0814EAC4: .4byte 0x02023D12
 _0814EAC8: .4byte 0x020226A0
 _0814EACC: .4byte 0x02024190
-_0814EAD0:
+.LBattleStringExpandPlaceholders_Case12:
 	ldr r2, _0814EB04
 	ldr r1, _0814EB08
 	lsls r0, r7, #3
@@ -1135,7 +1135,7 @@ _0814EAD0:
 _0814EB04: .4byte 0x02023D12
 _0814EB08: .4byte 0x020226A0
 _0814EB0C: .4byte 0x020243E8
-_0814EB10:
+.LBattleStringExpandPlaceholders_Case13:
 	ldr r4, _0814EB34
 	ldrb r0, [r4]
 	bl GetBattlerSide
@@ -1216,7 +1216,7 @@ _0814EBB6:
 	.align 2, 0
 _0814EBC0: .4byte 0x02023D12
 _0814EBC4: .4byte 0x02024190
-_0814EBC8:
+.LBattleStringExpandPlaceholders_Case14:
 	ldr r4, _0814EC04
 	ldrb r0, [r4]
 	bl GetBattlerSide
@@ -1274,7 +1274,7 @@ _0814EC3C:
 	.align 2, 0
 _0814EC48: .4byte 0x02023D12
 _0814EC4C: .4byte 0x020243E8
-_0814EC50:
+.LBattleStringExpandPlaceholders_Case15:
 	ldr r5, _0814ECA8
 	ldrb r0, [r5]
 	bl GetBattlerSide
@@ -1347,7 +1347,7 @@ _0814ECDA:
 	.align 2, 0
 _0814ECE4: .4byte 0x02023D12
 _0814ECE8: .4byte 0x02024190
-_0814ECEC:
+.LBattleStringExpandPlaceholders_Case16:
 	ldr r5, _0814ED44
 	ldrb r0, [r5]
 	bl GetBattlerSide
@@ -1420,7 +1420,7 @@ _0814ED76:
 	.align 2, 0
 _0814ED80: .4byte 0x02023D12
 _0814ED84: .4byte 0x02024190
-_0814ED88:
+.LBattleStringExpandPlaceholders_Case17:
 	ldr r5, _0814EDE0
 	ldrb r0, [r5]
 	bl GetBattlerSide
@@ -1493,7 +1493,7 @@ _0814EE12:
 	.align 2, 0
 _0814EE1C: .4byte 0x02023D12
 _0814EE20: .4byte 0x02024190
-_0814EE24:
+.LBattleStringExpandPlaceholders_Case18:
 	ldr r5, _0814EE7C
 	ldrb r0, [r5]
 	bl GetBattlerSide
@@ -1566,7 +1566,7 @@ _0814EEAE:
 	.align 2, 0
 _0814EEB8: .4byte 0x02023D12
 _0814EEBC: .4byte 0x02024190
-_0814EEC0:
+.LBattleStringExpandPlaceholders_Case19:
 	ldr r5, _0814EF18
 	ldrb r0, [r5, #0x17]
 	bl GetBattlerSide
@@ -1639,7 +1639,7 @@ _0814EF4A:
 	.align 2, 0
 _0814EF54: .4byte 0x02023D12
 _0814EF58: .4byte 0x02024190
-_0814EF5C:
+.LBattleStringExpandPlaceholders_Case20:
 	ldr r0, _0814EF70
 	ldr r2, [r0]
 	ldrh r1, [r2]
@@ -1651,7 +1651,7 @@ _0814EF5C:
 	b _0814EFA2
 	.align 2, 0
 _0814EF70: .4byte 0x0203A874
-_0814EF74:
+.LBattleStringExpandPlaceholders_Case21:
 	ldr r0, _0814EF94
 	ldr r2, [r0]
 	ldrh r1, [r2, #2]
@@ -1682,7 +1682,7 @@ _0814EFA2:
 	b _0814F5DC
 	.align 2, 0
 _0814EFAC: .4byte 0x082EACC4
-_0814EFB0:
+.LBattleStringExpandPlaceholders_Case22:
 	ldr r0, _0814EFE4
 	ldr r1, [r0]
 	ldr r0, _0814EFE8
@@ -1788,26 +1788,26 @@ _0814F086:
 	b _0814F5DA
 	.align 2, 0
 _0814F094: .4byte 0x02023EAC
-_0814F098:
+.LBattleStringExpandPlaceholders_Case23:
 	ldr r0, _0814F09C
 	b _0814F0D8
 	.align 2, 0
 _0814F09C: .4byte 0x02023EAE
-_0814F0A0:
+.LBattleStringExpandPlaceholders_Case24:
 	ldr r1, _0814F0A8
 	ldr r0, _0814F0AC
 	b _0814F0D4
 	.align 2, 0
 _0814F0A8: .4byte 0x0203A870
 _0814F0AC: .4byte 0x02023EAF
-_0814F0B0:
+.LBattleStringExpandPlaceholders_Case25:
 	ldr r1, _0814F0B8
 	ldr r0, _0814F0BC
 	b _0814F0D4
 	.align 2, 0
 _0814F0B8: .4byte 0x0203A870
 _0814F0BC: .4byte 0x02023EB0
-_0814F0C0:
+.LBattleStringExpandPlaceholders_Case26:
 	ldr r1, _0814F0C8
 	ldr r0, _0814F0CC
 	ldrb r0, [r0, #0x17]
@@ -1815,7 +1815,7 @@ _0814F0C0:
 	.align 2, 0
 _0814F0C8: .4byte 0x0203A870
 _0814F0CC: .4byte 0x02024118
-_0814F0D0:
+.LBattleStringExpandPlaceholders_Case27:
 	ldr r1, _0814F0E4
 	ldr r0, _0814F0E8
 _0814F0D4:
@@ -1832,7 +1832,7 @@ _0814F0D8:
 _0814F0E4: .4byte 0x0203A870
 _0814F0E8: .4byte 0x02023EB2
 _0814F0EC: .4byte 0x082EBDC4
-_0814F0F0:
+.LBattleStringExpandPlaceholders_Case28:
 	ldr r0, _0814F104
 	ldr r1, [r0]
 	movs r0, #0x80
@@ -1901,7 +1901,7 @@ _0814F166:
 	b _0814F5BE
 	.align 2, 0
 _0814F174: .4byte 0x082E383C
-_0814F178:
+.LBattleStringExpandPlaceholders_Case29:
 	ldr r0, _0814F1AC
 	ldr r1, [r0]
 	movs r0, #0x80
@@ -2004,7 +2004,7 @@ _0814F22C:
 _0814F23E:
 	ldrh r0, [r3]
 	b _0814F514
-_0814F242:
+.LBattleStringExpandPlaceholders_Case30:
 	lsls r0, r7, #3
 	subs r0, r0, r7
 	lsls r0, r0, #2
@@ -2013,7 +2013,7 @@ _0814F242:
 	b _0814F5DC
 	.align 2, 0
 _0814F250: .4byte 0x020226A8
-_0814F254:
+.LBattleStringExpandPlaceholders_Case31:
 	ldr r4, _0814F264
 	lsls r0, r7, #3
 	subs r0, r0, r7
@@ -2024,7 +2024,7 @@ _0814F254:
 	b _0814F28A
 	.align 2, 0
 _0814F264: .4byte 0x020226A0
-_0814F268:
+.LBattleStringExpandPlaceholders_Case32:
 	ldr r4, _0814F278
 	lsls r0, r7, #3
 	subs r0, r0, r7
@@ -2035,7 +2035,7 @@ _0814F268:
 	b _0814F28A
 	.align 2, 0
 _0814F278: .4byte 0x020226A0
-_0814F27C:
+.LBattleStringExpandPlaceholders_Case33:
 	ldr r4, _0814F29C
 	lsls r0, r7, #3
 	subs r0, r0, r7
@@ -2054,7 +2054,7 @@ _0814F28A:
 	b _0814F5DC
 	.align 2, 0
 _0814F29C: .4byte 0x020226A0
-_0814F2A0:
+.LBattleStringExpandPlaceholders_Case34:
 	ldr r0, _0814F2B4
 	ldrb r0, [r0, #0x17]
 	bl GetBattlerMultiplayerId
@@ -2067,7 +2067,7 @@ _0814F2A0:
 	.align 2, 0
 _0814F2B4: .4byte 0x02024118
 _0814F2B8: .4byte 0x020226A8
-_0814F2BC:
+.LBattleStringExpandPlaceholders_Case35:
 	ldr r0, _0814F2D0
 	ldr r0, [r0]
 	movs r1, #0x80
@@ -2086,7 +2086,7 @@ _0814F2D8:
 	b _0814F5DC
 	.align 2, 0
 _0814F2E0: .4byte 0x03005AF0
-_0814F2E4:
+.LBattleStringExpandPlaceholders_Case36:
 	ldr r0, _0814F2F8
 	ldr r1, [r0]
 	ldr r0, _0814F2FC
@@ -2117,7 +2117,7 @@ _0814F31C:
 	bl GetTrainerALoseText
 	adds r4, r0, #0
 	b _0814F5DC
-_0814F324:
+.LBattleStringExpandPlaceholders_Case37:
 	ldr r0, _0814F334
 	ldr r1, [r0]
 	ldr r0, _0814F338
@@ -2142,7 +2142,7 @@ _0814F34C:
 	b _0814F59C
 	.align 2, 0
 _0814F350: .4byte 0x0203886A
-_0814F354:
+.LBattleStringExpandPlaceholders_Case38:
 	ldr r0, _0814F3A8
 	ldrb r0, [r0, #0x17]
 	bl GetBattlerSide
@@ -2212,7 +2212,7 @@ _0814F3D8:
 	.align 2, 0
 _0814F3E0: .4byte 0x02024140
 _0814F3E4: .4byte 0x02024190
-_0814F3E8:
+.LBattleStringExpandPlaceholders_Case39:
 	ldr r0, _0814F3FC
 	bl FlagGet
 	lsls r0, r0, #0x18
@@ -2227,12 +2227,12 @@ _0814F3F8:
 _0814F3FC: .4byte 0x000008AB
 _0814F400: .4byte 0x085AB225
 _0814F404: .4byte 0x085AB22A
-_0814F408:
+.LBattleStringExpandPlaceholders_Case42:
 	ldr r0, _0814F40C
 	b _0814F412
 	.align 2, 0
 _0814F40C: .4byte 0x02023EAF
-_0814F410:
+.LBattleStringExpandPlaceholders_Case43:
 	ldr r0, _0814F428
 _0814F412:
 	ldrb r0, [r0]
@@ -2249,12 +2249,12 @@ _0814F422:
 _0814F428: .4byte 0x02023EB0
 _0814F42C: .4byte 0x085AB020
 _0814F430: .4byte 0x085AB025
-_0814F434:
+.LBattleStringExpandPlaceholders_Case40:
 	ldr r0, _0814F438
 	b _0814F43E
 	.align 2, 0
 _0814F438: .4byte 0x02023EAF
-_0814F43C:
+.LBattleStringExpandPlaceholders_Case41:
 	ldr r0, _0814F454
 _0814F43E:
 	ldrb r0, [r0]
@@ -2271,12 +2271,12 @@ _0814F44E:
 _0814F454: .4byte 0x02023EB0
 _0814F458: .4byte 0x085AB016
 _0814F45C: .4byte 0x085AB01B
-_0814F460:
+.LBattleStringExpandPlaceholders_Case44:
 	ldr r0, _0814F464
 	b _0814F46A
 	.align 2, 0
 _0814F464: .4byte 0x02023EAF
-_0814F468:
+.LBattleStringExpandPlaceholders_Case45:
 	ldr r0, _0814F480
 _0814F46A:
 	ldrb r0, [r0]
@@ -2293,7 +2293,7 @@ _0814F47A:
 _0814F480: .4byte 0x02023EB0
 _0814F484: .4byte 0x085AB02A
 _0814F488: .4byte 0x085AB02F
-_0814F48C:
+.LBattleStringExpandPlaceholders_Case46:
 	ldr r0, _0814F49C
 	ldr r1, [r0]
 	ldr r0, _0814F4A0
@@ -2330,7 +2330,7 @@ _0814F4C0:
 	.align 2, 0
 _0814F4D0: .4byte 0x082E383C
 _0814F4D4: .4byte 0x0203886C
-_0814F4D8:
+.LBattleStringExpandPlaceholders_Case47:
 	ldr r0, _0814F4E8
 	ldr r1, [r0]
 	ldr r0, _0814F4EC
@@ -2367,7 +2367,7 @@ _0814F514:
 	.align 2, 0
 _0814F51C: .4byte 0x0203886C
 _0814F520: .4byte 0x082E3840
-_0814F524:
+.LBattleStringExpandPlaceholders_Case48:
 	ldr r0, _0814F538
 	ldr r1, [r0]
 	ldr r0, _0814F53C
@@ -2398,7 +2398,7 @@ _0814F55C:
 	bl GetTrainerBLoseText
 	adds r4, r0, #0
 	b _0814F5DC
-_0814F564:
+.LBattleStringExpandPlaceholders_Case49:
 	ldr r0, _0814F580
 	ldr r1, [r0]
 	ldr r0, _0814F584
@@ -2435,7 +2435,7 @@ _0814F5A0:
 	.align 2, 0
 _0814F5A8: .4byte 0x0203886C
 _0814F5AC: .4byte 0x02021C7C
-_0814F5B0:
+.LBattleStringExpandPlaceholders_Case50:
 	ldr r0, _0814F5C8
 _0814F5B2:
 	ldrh r0, [r0]
@@ -2454,7 +2454,7 @@ _0814F5BE:
 	.align 2, 0
 _0814F5C8: .4byte 0x0203886E
 _0814F5CC: .4byte 0x082E3564
-_0814F5D0:
+.LBattleStringExpandPlaceholders_Case51:
 	ldr r0, _0814F628
 _0814F5D2:
 	ldrh r1, [r0]
@@ -2579,18 +2579,18 @@ _0814F68E:
 	.align 2, 0
 _0814F698: .4byte 0x0814F69C
 _0814F69C: @ jump table
-	.4byte _0814F6C8 @ case 0
-	.4byte _0814F6E4 @ case 1
-	.4byte _0814F738 @ case 2
-	.4byte _0814F750 @ case 3
-	.4byte _0814F760 @ case 4
-	.4byte _0814F7D8 @ case 5
-	.4byte _0814F7EC @ case 6
-	.4byte _0814F7FE @ case 7
-	.4byte _0814F844 @ case 8
-	.4byte _0814F858 @ case 9
-	.4byte _0814F870 @ case 10
-_0814F6C8:
+	.4byte .LExpandBattleTextBuffPlaceholders_Case0 @ case 0
+	.4byte .LExpandBattleTextBuffPlaceholders_Case1 @ case 1
+	.4byte .LExpandBattleTextBuffPlaceholders_Case2 @ case 2
+	.4byte .LExpandBattleTextBuffPlaceholders_Case3 @ case 3
+	.4byte .LExpandBattleTextBuffPlaceholders_Case4 @ case 4
+	.4byte .LExpandBattleTextBuffPlaceholders_Case5 @ case 5
+	.4byte .LExpandBattleTextBuffPlaceholders_Case6 @ case 6
+	.4byte .LExpandBattleTextBuffPlaceholders_Case7 @ case 7
+	.4byte .LExpandBattleTextBuffPlaceholders_Case8 @ case 8
+	.4byte .LExpandBattleTextBuffPlaceholders_Case9 @ case 9
+	.4byte .LExpandBattleTextBuffPlaceholders_Case10 @ case 10
+.LExpandBattleTextBuffPlaceholders_Case0:
 	adds r0, r5, r7
 	ldrb r1, [r0, #1]
 	ldrb r0, [r0, #2]
@@ -2604,7 +2604,7 @@ _0814F6C8:
 	b _0814F8D6
 	.align 2, 0
 _0814F6E0: .4byte gBattleStringsTable
-_0814F6E4:
+.LExpandBattleTextBuffPlaceholders_Case1:
 	ldrb r0, [r4, #1]
 	cmp r0, #2
 	beq _0814F700
@@ -2652,7 +2652,7 @@ _0814F722:
 	ldrb r4, [r4, #1]
 	adds r5, r0, r4
 	b _0814F8F8
-_0814F738:
+.LExpandBattleTextBuffPlaceholders_Case2:
 	adds r0, r5, r7
 	ldrb r1, [r0, #1]
 	ldrb r0, [r0, #2]
@@ -2664,7 +2664,7 @@ _0814F738:
 	b _0814F8D6
 	.align 2, 0
 _0814F74C: .4byte 0x082EACC4
-_0814F750:
+.LExpandBattleTextBuffPlaceholders_Case3:
 	adds r0, r5, r7
 	ldrb r0, [r0, #1]
 	lsls r1, r0, #2
@@ -2673,7 +2673,7 @@ _0814F750:
 	b _0814F860
 	.align 2, 0
 _0814F75C: .4byte 0x082EBC88
-_0814F760:
+.LExpandBattleTextBuffPlaceholders_Case4:
 	ldrb r0, [r4, #1]
 	bl GetBattlerSide
 	lsls r0, r0, #0x18
@@ -2728,7 +2728,7 @@ _0814F7C0:
 	.align 2, 0
 _0814F7D0: .4byte 0x085AB009
 _0814F7D4: .4byte 0x020243E8
-_0814F7D8:
+.LExpandBattleTextBuffPlaceholders_Case5:
 	ldr r1, _0814F7E8
 	adds r0, r5, r7
 	ldrb r0, [r0, #1]
@@ -2738,7 +2738,7 @@ _0814F7D8:
 	b _0814F862
 	.align 2, 0
 _0814F7E8: .4byte 0x085AB08C
-_0814F7EC:
+.LExpandBattleTextBuffPlaceholders_Case6:
 	adds r0, r5, r7
 	ldrb r1, [r0, #1]
 	ldrb r0, [r0, #2]
@@ -2747,7 +2747,7 @@ _0814F7EC:
 	adds r0, r6, #0
 	bl GetSpeciesName
 	b _0814F8F6
-_0814F7FE:
+.LExpandBattleTextBuffPlaceholders_Case7:
 	adds r4, r5, r7
 	ldrb r0, [r4, #1]
 	bl GetBattlerSide
@@ -2780,7 +2780,7 @@ _0814F836:
 	b _0814F8F6
 	.align 2, 0
 _0814F840: .4byte 0x020243E8
-_0814F844:
+.LExpandBattleTextBuffPlaceholders_Case8:
 	ldr r1, _0814F854
 	adds r0, r5, r7
 	ldrb r0, [r0, #1]
@@ -2790,7 +2790,7 @@ _0814F844:
 	b _0814F862
 	.align 2, 0
 _0814F854: .4byte gBattleMessageData_085AB0D0
-_0814F858:
+.LExpandBattleTextBuffPlaceholders_Case9:
 	adds r0, r5, r7
 	ldrb r1, [r0, #1]
 	lsls r1, r1, #3
@@ -2804,7 +2804,7 @@ _0814F862:
 	b _0814F8F8
 	.align 2, 0
 _0814F86C: .4byte 0x082EBDC4
-_0814F870:
+.LExpandBattleTextBuffPlaceholders_Case10:
 	adds r0, r5, r7
 	ldrb r2, [r0, #1]
 	ldrb r0, [r0, #2]
@@ -2973,27 +2973,27 @@ _0814F9A8: .4byte sGrammarMoveUsedTable
 _0814F9AC: .4byte 0x0203A874
 _0814F9B0: .4byte 0x0814F9B4
 _0814F9B4: @ jump table
-	.4byte _0814F9C8 @ case 0
-	.4byte _0814F9D0 @ case 1
-	.4byte _0814F9D8 @ case 2
-	.4byte _0814F9E0 @ case 3
-	.4byte _0814F9F0 @ case 4
-_0814F9C8:
+	.4byte .LChooseTypeOfMoveUsedString_Case0 @ case 0
+	.4byte .LChooseTypeOfMoveUsedString_Case1 @ case 1
+	.4byte .LChooseTypeOfMoveUsedString_Case2 @ case 2
+	.4byte .LChooseTypeOfMoveUsedString_Case3 @ case 3
+	.4byte .LChooseTypeOfMoveUsedString_Case4 @ case 4
+.LChooseTypeOfMoveUsedString_Case0:
 	ldr r1, _0814F9CC
 	b _0814F9E2
 	.align 2, 0
 _0814F9CC: .4byte 0x085AB03C
-_0814F9D0:
+.LChooseTypeOfMoveUsedString_Case1:
 	ldr r1, _0814F9D4
 	b _0814F9E2
 	.align 2, 0
 _0814F9D4: .4byte 0x085AB044
-_0814F9D8:
+.LChooseTypeOfMoveUsedString_Case2:
 	ldr r1, _0814F9DC
 	b _0814F9E2
 	.align 2, 0
 _0814F9DC: .4byte 0x085AB048
-_0814F9E0:
+.LChooseTypeOfMoveUsedString_Case3:
 	ldr r1, _0814F9EC
 _0814F9E2:
 	adds r0, r3, #0
@@ -3001,7 +3001,7 @@ _0814F9E2:
 	b _0814F9F8
 	.align 2, 0
 _0814F9EC: .4byte 0x085AB04E
-_0814F9F0:
+.LChooseTypeOfMoveUsedString_Case4:
 	ldr r1, _0814FA00
 	adds r0, r3, #0
 	bl StringCopy

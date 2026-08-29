@@ -2568,13 +2568,13 @@ _08063C08: .4byte 0x02023D08
 _08063C0C: .4byte 0x02024140
 _08063C10: .4byte 0x08063C14
 _08063C14: @ jump table
-	.4byte _08063C2C @ case 0
-	.4byte _08063C58 @ case 1
-	.4byte _08063CA0 @ case 2
-	.4byte _08063DF8 @ case 3
-	.4byte _08063ED8 @ case 4
+	.4byte .LShouldUseItem_Case0 @ case 0
+	.4byte .LShouldUseItem_Case1 @ case 1
+	.4byte .LShouldUseItem_Case2 @ case 2
+	.4byte .LShouldUseItem_Case3 @ case 3
+	.4byte .LShouldUseItem_Case4 @ case 4
 	.4byte _08063F60 @ case 5
-_08063C2C:
+.LShouldUseItem_Case0:
 	ldr r2, _08063C50
 	ldr r0, _08063C54
 	ldrb r1, [r0]
@@ -2597,7 +2597,7 @@ _08063C4A:
 	.align 2, 0
 _08063C50: .4byte 0x02023D28
 _08063C54: .4byte 0x02023D08
-_08063C58:
+.LShouldUseItem_Case1:
 	mov r0, sb
 	movs r1, #4
 	movs r2, #4
@@ -2635,7 +2635,7 @@ _08063C96:
 	.align 2, 0
 _08063C98: .4byte 0x02023D28
 _08063C9C: .4byte 0x02023D08
-_08063CA0:
+.LShouldUseItem_Case2:
 	ldr r3, _08063DEC
 	ldrb r0, [r3]
 	lsrs r0, r0, #1
@@ -2813,7 +2813,7 @@ _08063DDA:
 _08063DEC: .4byte 0x02023D08
 _08063DF0: .4byte 0x02024140
 _08063DF4: .4byte 0x02023D28
-_08063DF8:
+.LShouldUseItem_Case3:
 	ldr r4, _08063ECC
 	ldrb r0, [r4]
 	lsrs r0, r0, #1
@@ -2929,7 +2929,7 @@ _08063EB6:
 _08063ECC: .4byte 0x02023D08
 _08063ED0: .4byte 0x02024140
 _08063ED4: .4byte 0x02023F60
-_08063ED8:
+.LShouldUseItem_Case4:
 	ldr r4, _08063F40
 	ldrb r0, [r4]
 	bl GetBattlerSide

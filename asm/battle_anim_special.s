@@ -1135,49 +1135,49 @@ ItemIdToBallId: @ 0x08170B68
 	.align 2, 0
 _08170B80: .4byte 0x08170B84
 _08170B84: @ jump table
-	.4byte _08170BB4 @ case 0
-	.4byte _08170BB8 @ case 1
-	.4byte _08170BBC @ case 2
+	.4byte .LItemIdToBallId_Case0 @ case 0
+	.4byte .LItemIdToBallId_Case1 @ case 1
+	.4byte .LItemIdToBallId_Case2 @ case 2
 	.4byte _08170BE0 @ case 3
-	.4byte _08170BC0 @ case 4
-	.4byte _08170BC4 @ case 5
-	.4byte _08170BC8 @ case 6
-	.4byte _08170BCC @ case 7
-	.4byte _08170BD0 @ case 8
-	.4byte _08170BD4 @ case 9
-	.4byte _08170BD8 @ case 10
-	.4byte _08170BDC @ case 11
-_08170BB4:
+	.4byte .LItemIdToBallId_Case4 @ case 4
+	.4byte .LItemIdToBallId_Case5 @ case 5
+	.4byte .LItemIdToBallId_Case6 @ case 6
+	.4byte .LItemIdToBallId_Case7 @ case 7
+	.4byte .LItemIdToBallId_Case8 @ case 8
+	.4byte .LItemIdToBallId_Case9 @ case 9
+	.4byte .LItemIdToBallId_Case10 @ case 10
+	.4byte .LItemIdToBallId_Case11 @ case 11
+.LItemIdToBallId_Case0:
 	movs r0, #4
 	b _08170BE2
-_08170BB8:
+.LItemIdToBallId_Case1:
 	movs r0, #3
 	b _08170BE2
-_08170BBC:
+.LItemIdToBallId_Case2:
 	movs r0, #1
 	b _08170BE2
-_08170BC0:
+.LItemIdToBallId_Case4:
 	movs r0, #2
 	b _08170BE2
-_08170BC4:
+.LItemIdToBallId_Case5:
 	movs r0, #5
 	b _08170BE2
-_08170BC8:
+.LItemIdToBallId_Case6:
 	movs r0, #6
 	b _08170BE2
-_08170BCC:
+.LItemIdToBallId_Case7:
 	movs r0, #7
 	b _08170BE2
-_08170BD0:
+.LItemIdToBallId_Case8:
 	movs r0, #8
 	b _08170BE2
-_08170BD4:
+.LItemIdToBallId_Case9:
 	movs r0, #9
 	b _08170BE2
-_08170BD8:
+.LItemIdToBallId_Case10:
 	movs r0, #0xa
 	b _08170BE2
-_08170BDC:
+.LItemIdToBallId_Case11:
 	movs r0, #0xb
 	b _08170BE2
 _08170BE0:
@@ -2099,14 +2099,14 @@ _08171314:
 	.align 2, 0
 _08171320: .4byte 0x08171324
 _08171324: @ jump table
-	.4byte _08171340 @ case 0
-	.4byte _08171392 @ case 1
-	.4byte _081713D8 @ case 2
-	.4byte _08171438 @ case 3
+	.4byte .LSpriteCB_Ball_Wobble_Step_Case0 @ case 0
+	.4byte .LSpriteCB_Ball_Wobble_Step_Case1 @ case 1
+	.4byte .LSpriteCB_Ball_Wobble_Step_Case2 @ case 2
+	.4byte .LSpriteCB_Ball_Wobble_Step_Case3 @ case 3
 	.4byte _08171488 @ case 4
-	.4byte _081714EC @ case 5
+	.4byte .LSpriteCB_Ball_Wobble_Step_Case5 @ case 5
 	.4byte _0817154C @ case 6
-_08171340:
+.LSpriteCB_Ball_Wobble_Step_Case0:
 	ldr r1, _08171364
 	ldr r5, [r1]
 	ldr r2, [r5, #8]
@@ -2150,7 +2150,7 @@ _0817136E:
 	b _08171592
 _08171390:
 	b _08171428
-_08171392:
+.LSpriteCB_Ball_Wobble_Step_Case1:
 	ldrh r0, [r4, #0x38]
 	adds r0, #1
 	strh r0, [r4, #0x38]
@@ -2185,7 +2185,7 @@ _081713CE:
 	movs r1, #1
 	bl ChangeSpriteAffineAnim
 	b _08171592
-_081713D8:
+.LSpriteCB_Ball_Wobble_Step_Case2:
 	ldr r1, _081713FC
 	ldr r5, [r1]
 	ldr r2, [r5, #8]
@@ -2236,7 +2236,7 @@ _08171428:
 	strh r0, [r4, #0x34]
 	strh r3, [r4, #0x38]
 	b _08171592
-_08171438:
+.LSpriteCB_Ball_Wobble_Step_Case3:
 	ldrh r0, [r4, #0x38]
 	adds r1, r0, #1
 	strh r1, [r4, #0x38]
@@ -2330,7 +2330,7 @@ _081714B6:
 	rsbs r0, r0, #0
 	strh r0, [r4, #0x36]
 	b _08171592
-_081714EC:
+.LSpriteCB_Ball_Wobble_Step_Case5:
 	movs r6, #0x80
 	lsls r6, r6, #1
 	adds r0, r6, #0

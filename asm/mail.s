@@ -170,32 +170,32 @@ _0812169C:
 _081216A8: .4byte 0x03002360
 _081216AC: .4byte 0x081216B0
 _081216B0: @ jump table
-	.4byte _081216FC @ case 0
-	.4byte _0812170A @ case 1
-	.4byte _08121724 @ case 2
-	.4byte _0812172A @ case 3
-	.4byte _08121730 @ case 4
-	.4byte _08121736 @ case 5
-	.4byte _08121790 @ case 6
-	.4byte _081217C8 @ case 7
-	.4byte _081217D8 @ case 8
-	.4byte _08121808 @ case 9
-	.4byte _08121816 @ case 10
-	.4byte _08121864 @ case 11
-	.4byte _08121878 @ case 12
-	.4byte _08121938 @ case 13
-	.4byte _08121950 @ case 14
-	.4byte _0812196C @ case 15
-	.4byte _08121976 @ case 16
-	.4byte _08121990 @ case 17
-	.4byte _081219F4 @ case 18
-_081216FC:
+	.4byte .LMailReadBuildGraphics_Case0 @ case 0
+	.4byte .LMailReadBuildGraphics_Case1 @ case 1
+	.4byte .LMailReadBuildGraphics_Case2 @ case 2
+	.4byte .LMailReadBuildGraphics_Case3 @ case 3
+	.4byte .LMailReadBuildGraphics_Case4 @ case 4
+	.4byte .LMailReadBuildGraphics_Case5 @ case 5
+	.4byte .LMailReadBuildGraphics_Case6 @ case 6
+	.4byte .LMailReadBuildGraphics_Case7 @ case 7
+	.4byte .LMailReadBuildGraphics_Case8 @ case 8
+	.4byte .LMailReadBuildGraphics_Case9 @ case 9
+	.4byte .LMailReadBuildGraphics_Case10 @ case 10
+	.4byte .LMailReadBuildGraphics_Case11 @ case 11
+	.4byte .LMailReadBuildGraphics_Case12 @ case 12
+	.4byte .LMailReadBuildGraphics_Case13 @ case 13
+	.4byte .LMailReadBuildGraphics_Case14 @ case 14
+	.4byte .LMailReadBuildGraphics_Case15 @ case 15
+	.4byte .LMailReadBuildGraphics_Case16 @ case 16
+	.4byte .LMailReadBuildGraphics_Case17 @ case 17
+	.4byte .LMailReadBuildGraphics_Case18 @ case 18
+.LMailReadBuildGraphics_Case0:
 	movs r0, #0
 	bl SetVBlankCallback
 	bl ScanlineEffect_Stop
 	movs r0, #0
 	b _08121788
-_0812170A:
+.LMailReadBuildGraphics_Case1:
 	add r1, sp, #8
 	movs r0, #0
 	strh r0, [r1]
@@ -207,16 +207,16 @@ _0812170A:
 	b _08121A44
 	.align 2, 0
 _08121720: .4byte 0x01000200
-_08121724:
+.LMailReadBuildGraphics_Case2:
 	bl ResetPaletteFade
 	b _08121A44
-_0812172A:
+.LMailReadBuildGraphics_Case3:
 	bl ResetTasks
 	b _08121A44
-_08121730:
+.LMailReadBuildGraphics_Case4:
 	bl ResetSpriteData
 	b _08121A44
-_08121736:
+.LMailReadBuildGraphics_Case5:
 	bl FreeAllSpritePalettes
 	bl reset_temp_tile_data_buffers
 	movs r0, #0x10
@@ -251,7 +251,7 @@ _08121788:
 	movs r1, #0
 	bl SetGpuReg
 	b _08121A44
-_08121790:
+.LMailReadBuildGraphics_Case6:
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
 	ldr r1, _081217BC
@@ -273,14 +273,14 @@ _08121790:
 _081217BC: .4byte gMailData_0857AEB4
 _081217C0: .4byte 0x02039E00
 _081217C4: .4byte 0x000010EC
-_081217C8:
+.LMailReadBuildGraphics_Case7:
 	ldr r0, _081217D4
 	bl InitWindows
 	bl DeactivateAllTextPrinters
 	b _08121A44
 	.align 2, 0
 _081217D4: .4byte gMailData_0857AEC0
-_081217D8:
+.LMailReadBuildGraphics_Case8:
 	ldr r2, _08121800
 	ldr r0, _08121804
 	ldr r0, [r0]
@@ -302,7 +302,7 @@ _081217D8:
 	.align 2, 0
 _08121800: .4byte gMailData_0857AEE4
 _08121804: .4byte 0x02039E00
-_08121808:
+.LMailReadBuildGraphics_Case9:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -310,7 +310,7 @@ _08121808:
 	b _08121A44
 _08121814:
 	b _08121A52
-_08121816:
+.LMailReadBuildGraphics_Case10:
 	movs r5, #0x1e
 	str r5, [sp]
 	movs r4, #0x14
@@ -346,7 +346,7 @@ _08121816:
 	.align 2, 0
 _0812185C: .4byte gMailData_0857AEE4
 _08121860: .4byte 0x02039E00
-_08121864:
+.LMailReadBuildGraphics_Case11:
 	movs r0, #0
 	bl CopyBgTilemapBufferToVram
 	movs r0, #1
@@ -354,7 +354,7 @@ _08121864:
 	movs r0, #2
 	bl CopyBgTilemapBufferToVram
 	b _08121A44
-_08121878:
+.LMailReadBuildGraphics_Case12:
 	bl GetOverworldTextboxPalettePtr
 	movs r1, #0xf0
 	movs r2, #0x20
@@ -442,7 +442,7 @@ _08121928: .4byte 0x02039E00
 _0812192C: .4byte 0x020377B4
 _08121930: .4byte gMailData_0857AEDC
 _08121934: .4byte 0x03005AF0
-_08121938:
+.LMailReadBuildGraphics_Case13:
 	ldr r0, _0812194C
 	ldr r0, [r0]
 	adds r0, #0xd8
@@ -455,7 +455,7 @@ _08121946:
 	b _08121A44
 	.align 2, 0
 _0812194C: .4byte 0x02039E00
-_08121950:
+.LMailReadBuildGraphics_Case14:
 	ldr r0, _08121968
 	ldr r0, [r0]
 	adds r0, #0xd8
@@ -467,12 +467,12 @@ _08121950:
 	b _08121A44
 	.align 2, 0
 _08121968: .4byte 0x02039E00
-_0812196C:
+.LMailReadBuildGraphics_Case15:
 	bl Overworld_IsRecvQueueAtMax
 	cmp r0, #1
 	bne _08121A44
 	b _08121A52
-_08121976:
+.LMailReadBuildGraphics_Case16:
 	ldr r0, _08121988
 	bl SetVBlankCallback
 	ldr r2, _0812198C
@@ -484,7 +484,7 @@ _08121976:
 	.align 2, 0
 _08121988: .4byte 0x08121C61
 _0812198C: .4byte 0x02037C74
-_08121990:
+.LMailReadBuildGraphics_Case17:
 	ldr r5, _081219B4
 	ldr r0, [r5]
 	adds r0, #0xd4
@@ -533,7 +533,7 @@ _081219E2:
 	b _08121A44
 	.align 2, 0
 _081219F0: .4byte 0x08007141
-_081219F4:
+.LMailReadBuildGraphics_Case18:
 	movs r1, #0x82
 	lsls r1, r1, #5
 	movs r0, #0

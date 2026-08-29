@@ -1207,23 +1207,23 @@ _0813C90C:
 _0813C918: .4byte 0x03002360
 _0813C91C: .4byte 0x0813C920
 _0813C920: @ jump table
-	.4byte _0813C940 @ case 0
-	.4byte _0813C94C @ case 1
-	.4byte _0813C952 @ case 2
-	.4byte _0813C984 @ case 3
-	.4byte _0813C99A @ case 4
-	.4byte _0813C9BA @ case 5
-	.4byte _0813C9CC @ case 6
-	.4byte _0813C9F0 @ case 7
-_0813C940:
+	.4byte .LCB2_ShowTrainerHillRecords_Case0 @ case 0
+	.4byte .LCB2_ShowTrainerHillRecords_Case1 @ case 1
+	.4byte .LCB2_ShowTrainerHillRecords_Case2 @ case 2
+	.4byte .LCB2_ShowTrainerHillRecords_Case3 @ case 3
+	.4byte .LCB2_ShowTrainerHillRecords_Case4 @ case 4
+	.4byte .LCB2_ShowTrainerHillRecords_Case5 @ case 5
+	.4byte .LCB2_ShowTrainerHillRecords_Case6 @ case 6
+	.4byte .LCB2_ShowTrainerHillRecords_Case7 @ case 7
+.LCB2_ShowTrainerHillRecords_Case0:
 	movs r0, #0
 	bl SetVBlankCallback
 	bl ClearVramOamPlttRegs
 	b _0813C9DC
-_0813C94C:
+.LCB2_ShowTrainerHillRecords_Case1:
 	bl ClearTasksAndGraphicalStructs
 	b _0813C9DC
-_0813C952:
+.LCB2_ShowTrainerHillRecords_Case2:
 	ldr r4, _0813C97C
 	movs r0, #0x80
 	lsls r0, r0, #4
@@ -1243,7 +1243,7 @@ _0813C952:
 	.align 2, 0
 _0813C97C: .4byte 0x0203A844
 _0813C980: .4byte sTrainerHillRecordsBgTemplates
-_0813C984:
+.LCB2_ShowTrainerHillRecords_Case3:
 	movs r0, #3
 	bl LoadTrainerHillRecordsWindowGfx
 	movs r0, #0
@@ -1252,7 +1252,7 @@ _0813C984:
 	movs r2, #0x20
 	bl LoadPalette
 	b _0813C9DC
-_0813C99A:
+.LCB2_ShowTrainerHillRecords_Case4:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1265,14 +1265,14 @@ _0813C99A:
 	movs r0, #3
 	bl CopyBgTilemapBufferToVram
 	b _0813C9DC
-_0813C9BA:
+.LCB2_ShowTrainerHillRecords_Case5:
 	ldr r0, _0813C9C8
 	bl InitWindows
 	bl DeactivateAllTextPrinters
 	b _0813C9DC
 	.align 2, 0
 _0813C9C8: .4byte sTrainerHillRecordsWindowTemplates
-_0813C9CC:
+.LCB2_ShowTrainerHillRecords_Case6:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -1291,7 +1291,7 @@ _0813C9DC:
 	b _0813CA18
 	.align 2, 0
 _0813C9EC: .4byte 0x03002360
-_0813C9F0:
+.LCB2_ShowTrainerHillRecords_Case7:
 	bl SetDispcntReg
 	ldr r0, _0813CA20
 	bl SetVBlankCallback

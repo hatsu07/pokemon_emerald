@@ -615,13 +615,13 @@ _080E694E:
 _080E6958: .4byte 0x03005B68
 _080E695C: .4byte 0x080E6960
 _080E6960: @ jump table
-	.4byte _080E6978 @ case 0
-	.4byte _080E69F0 @ case 1
-	.4byte _080E6A24 @ case 2
-	.4byte _080E6A44 @ case 3
-	.4byte _080E6A84 @ case 4
-	.4byte _080E6A98 @ case 5
-_080E6978:
+	.4byte .LTask_RecordMixing_Main_Case0 @ case 0
+	.4byte .LTask_RecordMixing_Main_Case1 @ case 1
+	.4byte .LTask_RecordMixing_Main_Case2 @ case 2
+	.4byte .LTask_RecordMixing_Main_Case3 @ case 3
+	.4byte .LTask_RecordMixing_Main_Case4 @ case 4
+	.4byte .LTask_RecordMixing_Main_Case5 @ case 5
+.LTask_RecordMixing_Main_Case0:
 	ldr r4, _080E69D0
 	ldr r0, _080E69D4
 	bl Alloc
@@ -666,7 +666,7 @@ _080E69E0: .4byte 0x02037282
 _080E69E4: .4byte 0x03001130
 _080E69E8: .4byte 0x080E6AFD
 _080E69EC: .4byte 0x080E6901
-_080E69F0:
+.LTask_RecordMixing_Main_Case1:
 	ldr r2, _080E6A1C
 	movs r0, #0x14
 	ldrsh r1, [r5, r0]
@@ -688,7 +688,7 @@ _080E69F0:
 	.align 2, 0
 _080E6A1C: .4byte 0x03005B60
 _080E6A20: .4byte 0x00000894
-_080E6A24:
+.LTask_RecordMixing_Main_Case2:
 	ldr r0, _080E6A40
 	movs r1, #0xa
 	bl CreateTask
@@ -702,7 +702,7 @@ _080E6A24:
 	b _080E6AE2
 	.align 2, 0
 _080E6A40: .4byte 0x080E77E1
-_080E6A44:
+.LTask_RecordMixing_Main_Case3:
 	ldr r2, _080E6A78
 	movs r0, #0x14
 	ldrsh r1, [r5, r0]
@@ -732,7 +732,7 @@ _080E6A6E:
 _080E6A78: .4byte 0x03005B60
 _080E6A7C: .4byte 0x0300319C
 _080E6A80: .4byte 0x08566CB1
-_080E6A84:
+.LTask_RecordMixing_Main_Case4:
 	ldrh r0, [r5, #0x10]
 	adds r0, #1
 	strh r0, [r5, #0x10]
@@ -743,7 +743,7 @@ _080E6A84:
 	movs r0, #5
 	strh r0, [r5]
 	b _080E6AE2
-_080E6A98:
+.LTask_RecordMixing_Main_Case5:
 	ldr r2, _080E6AE8
 	movs r0, #0x14
 	ldrsh r1, [r5, r0]
@@ -1098,12 +1098,12 @@ Task_SendPacket: @ 0x080E6D44
 _080E6D68: .4byte 0x03005B60
 _080E6D6C: .4byte 0x080E6D70
 _080E6D70: @ jump table
-	.4byte _080E6D84 @ case 0
-	.4byte _080E6DA8 @ case 1
+	.4byte .LTask_SendPacket_Case0 @ case 0
+	.4byte .LTask_SendPacket_Case1 @ case 1
 	.4byte _080E6DFC @ case 2
-	.4byte _080E6DBA @ case 3
-	.4byte _080E6DE6 @ case 4
-_080E6D84:
+	.4byte .LTask_SendPacket_Case3 @ case 3
+	.4byte .LTask_SendPacket_Case4 @ case 4
+.LTask_SendPacket_Case0:
 	adds r0, r5, #0
 	adds r0, #0xc
 	bl LoadPtrFromTaskData
@@ -1119,7 +1119,7 @@ _080E6D84:
 	b _080E6DD4
 	.align 2, 0
 _080E6DA4: .4byte 0x0202257C
-_080E6DA8:
+.LTask_SendPacket_Case1:
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1127,7 +1127,7 @@ _080E6DA8:
 	movs r0, #1
 	bl SendBlockRequest
 	b _080E6DD4
-_080E6DBA:
+.LTask_SendPacket_Case3:
 	ldrh r0, [r5, #0x10]
 	adds r0, #1
 	strh r0, [r5, #0x10]
@@ -1151,7 +1151,7 @@ _080E6DE0:
 	movs r0, #0
 	strh r0, [r5, #8]
 	b _080E6DFC
-_080E6DE6:
+.LTask_SendPacket_Case4:
 	movs r1, #0x1c
 	ldrsh r0, [r5, r1]
 	lsls r1, r0, #2

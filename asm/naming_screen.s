@@ -90,38 +90,38 @@ C2_NamingScreen: @ 0x080E22D0
 _080E22EC: .4byte 0x03002360
 _080E22F0: .4byte 0x080E22F4
 _080E22F4: @ jump table
-	.4byte _080E2314 @ case 0
-	.4byte _080E231E @ case 1
-	.4byte _080E2324 @ case 2
-	.4byte _080E232A @ case 3
-	.4byte _080E2334 @ case 4
-	.4byte _080E233A @ case 5
-	.4byte _080E2340 @ case 6
-	.4byte _080E2346 @ case 7
-_080E2314:
+	.4byte .LC2_NamingScreen_Case0 @ case 0
+	.4byte .LC2_NamingScreen_Case1 @ case 1
+	.4byte .LC2_NamingScreen_Case2 @ case 2
+	.4byte .LC2_NamingScreen_Case3 @ case 3
+	.4byte .LC2_NamingScreen_Case4 @ case 4
+	.4byte .LC2_NamingScreen_Case5 @ case 5
+	.4byte .LC2_NamingScreen_Case6 @ case 6
+	.4byte .LC2_NamingScreen_Case7 @ case 7
+.LC2_NamingScreen_Case0:
 	bl NamingScreen_TurnOffScreen
 	bl NamingScreen_Init
 	b _080E2352
-_080E231E:
+.LC2_NamingScreen_Case1:
 	bl NamingScreen_InitBGs
 	b _080E2352
-_080E2324:
+.LC2_NamingScreen_Case2:
 	bl ResetPaletteFade
 	b _080E2352
-_080E232A:
+.LC2_NamingScreen_Case3:
 	bl ResetSpriteData
 	bl FreeAllSpritePalettes
 	b _080E2352
-_080E2334:
+.LC2_NamingScreen_Case4:
 	bl ResetTasks
 	b _080E2352
-_080E233A:
+.LC2_NamingScreen_Case5:
 	bl choose_name_or_words_screen_apply_bg_pals
 	b _080E2352
-_080E2340:
+.LC2_NamingScreen_Case6:
 	bl choose_name_or_words_screen_load_bg_tile_patterns
 	b _080E2352
-_080E2346:
+.LC2_NamingScreen_Case7:
 	bl CreateSprites
 	bl UpdatePaletteFade
 	bl SetCursorPos

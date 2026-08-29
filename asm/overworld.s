@@ -2705,12 +2705,12 @@ UpdateAmbientCry: @ 0x080853A4
 	.align 2, 0
 _080853C4: .4byte 0x080853C8
 _080853C8: @ jump table
-	.4byte _080853DC @ case 0
-	.4byte _080853F0 @ case 1
-	.4byte _0808540C @ case 2
-	.4byte _08085474 @ case 3
+	.4byte .LUpdateAmbientCry_Case0 @ case 0
+	.4byte .LUpdateAmbientCry_Case1 @ case 1
+	.4byte .LUpdateAmbientCry_Case2 @ case 2
+	.4byte .LUpdateAmbientCry_Case3 @ case 3
 	.4byte _08085488 @ case 4
-_080853DC:
+.LUpdateAmbientCry_Case0:
 	ldr r0, _080853E8
 	ldrh r0, [r0]
 	cmp r0, #0
@@ -2722,7 +2722,7 @@ _080853E8: .4byte 0x02031FA4
 _080853EC:
 	movs r0, #1
 	b _08085486
-_080853F0:
+.LUpdateAmbientCry_Case1:
 	bl Random
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2735,7 +2735,7 @@ _080853F0:
 	strh r0, [r7]
 	movs r0, #3
 	b _08085486
-_0808540C:
+.LUpdateAmbientCry_Case2:
 	movs r0, #1
 	mov sb, r0
 	bl CalculatePlayerPartyCount
@@ -2785,7 +2785,7 @@ _0808544C:
 	b _08085486
 	.align 2, 0
 _08085470: .4byte 0x02024190
-_08085474:
+.LUpdateAmbientCry_Case3:
 	ldrh r0, [r7]
 	subs r0, #1
 	strh r0, [r7]
@@ -3930,64 +3930,64 @@ _08085D68:
 	.align 2, 0
 _08085D74: .4byte 0x08085D78
 _08085D78: @ jump table
-	.4byte _08085DB0 @ case 0
-	.4byte _08085DC6 @ case 1
-	.4byte _08085DCE @ case 2
-	.4byte _08085DD6 @ case 3
-	.4byte _08085DE8 @ case 4
-	.4byte _08085DF6 @ case 5
-	.4byte _08085DFC @ case 6
-	.4byte _08085E0C @ case 7
-	.4byte _08085E1C @ case 8
-	.4byte _08085E38 @ case 9
-	.4byte _08085E3E @ case 10
-	.4byte _08085E44 @ case 11
-	.4byte _08085E60 @ case 12
-	.4byte _08085E72 @ case 13
-_08085DB0:
+	.4byte .Lmap_loading_iteration_3_Case0 @ case 0
+	.4byte .Lmap_loading_iteration_3_Case1 @ case 1
+	.4byte .Lmap_loading_iteration_3_Case2 @ case 2
+	.4byte .Lmap_loading_iteration_3_Case3 @ case 3
+	.4byte .Lmap_loading_iteration_3_Case4 @ case 4
+	.4byte .Lmap_loading_iteration_3_Case5 @ case 5
+	.4byte .Lmap_loading_iteration_3_Case6 @ case 6
+	.4byte .Lmap_loading_iteration_3_Case7 @ case 7
+	.4byte .Lmap_loading_iteration_3_Case8 @ case 8
+	.4byte .Lmap_loading_iteration_3_Case9 @ case 9
+	.4byte .Lmap_loading_iteration_3_Case10 @ case 10
+	.4byte .Lmap_loading_iteration_3_Case11 @ case 11
+	.4byte .Lmap_loading_iteration_3_Case12 @ case 12
+	.4byte .Lmap_loading_iteration_3_Case13 @ case 13
+.Lmap_loading_iteration_3_Case0:
 	bl InitOverworldBgs
 	bl ScriptContext1_Init
 	bl ScriptContext2_Disable
 	bl ResetMirageTowerAndSaveBlockPtrs
 	bl ResetScreenForMapLoad
 	b _08085E6A
-_08085DC6:
+.Lmap_loading_iteration_3_Case1:
 	movs r0, #1
 	bl mli0_load_map
 	b _08085E6A
-_08085DCE:
+.Lmap_loading_iteration_3_Case2:
 	movs r0, #1
 	bl ResumeMap
 	b _08085E6A
-_08085DD6:
+.Lmap_loading_iteration_3_Case3:
 	bl OffsetCameraFocusByLinkPlayerId
 	bl InitObjectEventsLink
 	bl SpawnLinkPlayers
 	bl SetCameraToTrackGuestPlayer
 	b _08085E6A
-_08085DE8:
+.Lmap_loading_iteration_3_Case4:
 	bl InitCurrentFlashLevelScanlineEffect
 	bl InitOverworldGraphicsRegisters
 	bl InitTextBoxGfxAndPrinters
 	b _08085E6A
-_08085DF6:
+.Lmap_loading_iteration_3_Case5:
 	bl move_tilemap_camera_to_upper_left_corner
 	b _08085E6A
-_08085DFC:
+.Lmap_loading_iteration_3_Case6:
 	ldr r0, _08085E08
 	ldr r0, [r0]
 	bl copy_map_tileset1_to_vram
 	b _08085E6A
 	.align 2, 0
 _08085E08: .4byte 0x02036FB8
-_08085E0C:
+.Lmap_loading_iteration_3_Case7:
 	ldr r0, _08085E18
 	ldr r0, [r0]
 	bl copy_map_tileset2_to_vram
 	b _08085E6A
 	.align 2, 0
 _08085E18: .4byte 0x02036FB8
-_08085E1C:
+.Lmap_loading_iteration_3_Case8:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3999,13 +3999,13 @@ _08085E1C:
 	b _08085E6A
 	.align 2, 0
 _08085E34: .4byte 0x02036FB8
-_08085E38:
+.Lmap_loading_iteration_3_Case9:
 	bl DrawWholeMapView
 	b _08085E6A
-_08085E3E:
+.Lmap_loading_iteration_3_Case10:
 	bl InitTilesetAnimations
 	b _08085E6A
-_08085E44:
+.Lmap_loading_iteration_3_Case11:
 	ldr r0, _08085E5C
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -4017,7 +4017,7 @@ _08085E44:
 	b _08085E6A
 	.align 2, 0
 _08085E5C: .4byte 0x0300319C
-_08085E60:
+.Lmap_loading_iteration_3_Case12:
 	bl map_post_load_hook_exec
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -4027,7 +4027,7 @@ _08085E6A:
 	adds r0, #1
 	strb r0, [r4]
 	b _08085E76
-_08085E72:
+.Lmap_loading_iteration_3_Case13:
 	movs r0, #1
 	b _08085E78
 _08085E76:
@@ -4057,60 +4057,60 @@ _08085E8E:
 	.align 2, 0
 _08085E98: .4byte 0x08085E9C
 _08085E9C: @ jump table
-	.4byte _08085ED4 @ case 0
-	.4byte _08085EE0 @ case 1
-	.4byte _08085EEA @ case 2
-	.4byte _08085EF2 @ case 3
-	.4byte _08085EFC @ case 4
-	.4byte _08085F0A @ case 5
-	.4byte _08085F10 @ case 6
-	.4byte _08085F20 @ case 7
-	.4byte _08085F30 @ case 8
-	.4byte _08085F4C @ case 9
-	.4byte _08085F52 @ case 10
-	.4byte _08085F58 @ case 11
-	.4byte _08085F7C @ case 12
-	.4byte _08085F8E @ case 13
-_08085ED4:
+	.4byte .Lload_map_stuff_Case0 @ case 0
+	.4byte .Lload_map_stuff_Case1 @ case 1
+	.4byte .Lload_map_stuff_Case2 @ case 2
+	.4byte .Lload_map_stuff_Case3 @ case 3
+	.4byte .Lload_map_stuff_Case4 @ case 4
+	.4byte .Lload_map_stuff_Case5 @ case 5
+	.4byte .Lload_map_stuff_Case6 @ case 6
+	.4byte .Lload_map_stuff_Case7 @ case 7
+	.4byte .Lload_map_stuff_Case8 @ case 8
+	.4byte .Lload_map_stuff_Case9 @ case 9
+	.4byte .Lload_map_stuff_Case10 @ case 10
+	.4byte .Lload_map_stuff_Case11 @ case 11
+	.4byte .Lload_map_stuff_Case12 @ case 12
+	.4byte .Lload_map_stuff_Case13 @ case 13
+.Lload_map_stuff_Case0:
 	bl FieldClearVBlankHBlankCallbacks
 	adds r0, r5, #0
 	bl mli0_load_map
 	b _08085F86
-_08085EE0:
+.Lload_map_stuff_Case1:
 	bl ResetMirageTowerAndSaveBlockPtrs
 	bl ResetScreenForMapLoad
 	b _08085F86
-_08085EEA:
+.Lload_map_stuff_Case2:
 	adds r0, r5, #0
 	bl ResumeMap
 	b _08085F86
-_08085EF2:
+.Lload_map_stuff_Case3:
 	bl mli4_mapscripts_and_other
 	bl SetCameraToTrackPlayer
 	b _08085F86
-_08085EFC:
+.Lload_map_stuff_Case4:
 	bl InitCurrentFlashLevelScanlineEffect
 	bl InitOverworldGraphicsRegisters
 	bl InitTextBoxGfxAndPrinters
 	b _08085F86
-_08085F0A:
+.Lload_map_stuff_Case5:
 	bl move_tilemap_camera_to_upper_left_corner
 	b _08085F86
-_08085F10:
+.Lload_map_stuff_Case6:
 	ldr r0, _08085F1C
 	ldr r0, [r0]
 	bl copy_map_tileset1_to_vram
 	b _08085F86
 	.align 2, 0
 _08085F1C: .4byte 0x02036FB8
-_08085F20:
+.Lload_map_stuff_Case7:
 	ldr r0, _08085F2C
 	ldr r0, [r0]
 	bl copy_map_tileset2_to_vram
 	b _08085F86
 	.align 2, 0
 _08085F2C: .4byte 0x02036FB8
-_08085F30:
+.Lload_map_stuff_Case8:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4122,13 +4122,13 @@ _08085F30:
 	b _08085F86
 	.align 2, 0
 _08085F48: .4byte 0x02036FB8
-_08085F4C:
+.Lload_map_stuff_Case9:
 	bl DrawWholeMapView
 	b _08085F86
-_08085F52:
+.Lload_map_stuff_Case10:
 	bl InitTilesetAnimations
 	b _08085F86
-_08085F58:
+.Lload_map_stuff_Case11:
 	ldr r0, _08085F78
 	ldrb r1, [r0, #0x1a]
 	movs r0, #0xf8
@@ -4144,7 +4144,7 @@ _08085F58:
 	b _08085F86
 	.align 2, 0
 _08085F78: .4byte 0x02036FB8
-_08085F7C:
+.Lload_map_stuff_Case12:
 	bl map_post_load_hook_exec
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -4154,7 +4154,7 @@ _08085F86:
 	adds r0, #1
 	strb r0, [r4]
 	b _08085F92
-_08085F8E:
+.Lload_map_stuff_Case13:
 	movs r0, #1
 	b _08085F94
 _08085F92:
@@ -4235,57 +4235,57 @@ _08086008:
 	.align 2, 0
 _08086014: .4byte 0x08086018
 _08086018: @ jump table
-	.4byte _08086050 @ case 0
-	.4byte _0808605E @ case 1
-	.4byte _08086066 @ case 2
-	.4byte _08086074 @ case 3
-	.4byte _08086082 @ case 4
-	.4byte _08086088 @ case 5
-	.4byte _08086098 @ case 6
-	.4byte _080860A8 @ case 7
-	.4byte _080860C4 @ case 8
-	.4byte _080860CA @ case 9
+	.4byte .Lmap_loading_iteration_2_link_Case0 @ case 0
+	.4byte .Lmap_loading_iteration_2_link_Case1 @ case 1
+	.4byte .Lmap_loading_iteration_2_link_Case2 @ case 2
+	.4byte .Lmap_loading_iteration_2_link_Case3 @ case 3
+	.4byte .Lmap_loading_iteration_2_link_Case4 @ case 4
+	.4byte .Lmap_loading_iteration_2_link_Case5 @ case 5
+	.4byte .Lmap_loading_iteration_2_link_Case6 @ case 6
+	.4byte .Lmap_loading_iteration_2_link_Case7 @ case 7
+	.4byte .Lmap_loading_iteration_2_link_Case8 @ case 8
+	.4byte .Lmap_loading_iteration_2_link_Case9 @ case 9
 	.4byte _080860F6 @ case 10
-	.4byte _080860D0 @ case 11
-	.4byte _080860EC @ case 12
-	.4byte _080860FE @ case 13
-_08086050:
+	.4byte .Lmap_loading_iteration_2_link_Case11 @ case 11
+	.4byte .Lmap_loading_iteration_2_link_Case12 @ case 12
+	.4byte .Lmap_loading_iteration_2_link_Case13 @ case 13
+.Lmap_loading_iteration_2_link_Case0:
 	bl FieldClearVBlankHBlankCallbacks
 	bl ResetMirageTowerAndSaveBlockPtrs
 	bl ResetScreenForMapLoad
 	b _080860F6
-_0808605E:
+.Lmap_loading_iteration_2_link_Case1:
 	movs r0, #1
 	bl ResumeMap
 	b _080860F6
-_08086066:
+.Lmap_loading_iteration_2_link_Case2:
 	bl CreateLinkPlayerSprites
 	bl InitObjectEventsReturnToField
 	bl SetCameraToTrackGuestPlayer_2
 	b _080860F6
-_08086074:
+.Lmap_loading_iteration_2_link_Case3:
 	bl InitCurrentFlashLevelScanlineEffect
 	bl InitOverworldGraphicsRegisters
 	bl InitTextBoxGfxAndPrinters
 	b _080860F6
-_08086082:
+.Lmap_loading_iteration_2_link_Case4:
 	bl move_tilemap_camera_to_upper_left_corner
 	b _080860F6
-_08086088:
+.Lmap_loading_iteration_2_link_Case5:
 	ldr r0, _08086094
 	ldr r0, [r0]
 	bl copy_map_tileset1_to_vram
 	b _080860F6
 	.align 2, 0
 _08086094: .4byte 0x02036FB8
-_08086098:
+.Lmap_loading_iteration_2_link_Case6:
 	ldr r0, _080860A4
 	ldr r0, [r0]
 	bl copy_map_tileset2_to_vram
 	b _080860F6
 	.align 2, 0
 _080860A4: .4byte 0x02036FB8
-_080860A8:
+.Lmap_loading_iteration_2_link_Case7:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4297,13 +4297,13 @@ _080860A8:
 	b _080860F6
 	.align 2, 0
 _080860C0: .4byte 0x02036FB8
-_080860C4:
+.Lmap_loading_iteration_2_link_Case8:
 	bl DrawWholeMapView
 	b _080860F6
-_080860CA:
+.Lmap_loading_iteration_2_link_Case9:
 	bl InitTilesetAnimations
 	b _080860F6
-_080860D0:
+.Lmap_loading_iteration_2_link_Case11:
 	ldr r0, _080860E8
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -4315,7 +4315,7 @@ _080860D0:
 	b _080860F6
 	.align 2, 0
 _080860E8: .4byte 0x0300319C
-_080860EC:
+.Lmap_loading_iteration_2_link_Case12:
 	bl map_post_load_hook_exec
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -4325,7 +4325,7 @@ _080860F6:
 	adds r0, #1
 	strb r0, [r4]
 	b _0808610C
-_080860FE:
+.Lmap_loading_iteration_2_link_Case13:
 	bl SetFieldVBlankCallback
 	ldrb r0, [r4]
 	adds r0, #1
@@ -5098,18 +5098,18 @@ _08086706:
 	.align 2, 0
 _08086710: .4byte 0x08086714
 _08086714: @ jump table
-	.4byte _0808676C @ case 0
+	.4byte .LHandleLinkPlayerKeyInput_Case0 @ case 0
 	.4byte _08086816 @ case 1
 	.4byte _08086816 @ case 2
 	.4byte _08086816 @ case 3
 	.4byte _08086816 @ case 4
 	.4byte _08086816 @ case 5
-	.4byte _08086740 @ case 6
-	.4byte _08086798 @ case 7
+	.4byte .LHandleLinkPlayerKeyInput_Case6 @ case 6
+	.4byte .LHandleLinkPlayerKeyInput_Case7 @ case 7
 	.4byte _08086816 @ case 8
-	.4byte _080867C8 @ case 9
-	.4byte _080867F4 @ case 10
-_08086740:
+	.4byte .LHandleLinkPlayerKeyInput_Case9 @ case 9
+	.4byte .LHandleLinkPlayerKeyInput_Case10 @ case 10
+.LHandleLinkPlayerKeyInput_Case6:
 	adds r0, r6, #0
 	bl CanCableClubPlayerPressStart
 	cmp r0, #0
@@ -5128,7 +5128,7 @@ _08086740:
 	.align 2, 0
 _08086764: .4byte 0x03000E10
 _08086768: .4byte 0x08086A5D
-_0808676C:
+.LHandleLinkPlayerKeyInput_Case0:
 	adds r0, r6, #0
 	bl PlayerIsAtSouthExit
 	cmp r0, #1
@@ -5147,7 +5147,7 @@ _0808676C:
 	.align 2, 0
 _08086790: .4byte 0x03000E10
 _08086794: .4byte 0x08086A5D
-_08086798:
+.LHandleLinkPlayerKeyInput_Case7:
 	adds r0, r6, #0
 	bl TryInteractWithPlayer
 	adds r4, r0, #0
@@ -5168,7 +5168,7 @@ _08086798:
 	.align 2, 0
 _080867C0: .4byte 0x03000E10
 _080867C4: .4byte 0x08086A5D
-_080867C8:
+.LHandleLinkPlayerKeyInput_Case9:
 	adds r0, r6, #0
 	bl IsCableClubPlayerUnfrozen
 	cmp r0, #0
@@ -5187,7 +5187,7 @@ _080867C8:
 	.align 2, 0
 _080867EC: .4byte 0x03000E10
 _080867F0: .4byte 0x08086A81
-_080867F4:
+.LHandleLinkPlayerKeyInput_Case10:
 	adds r0, r6, #0
 	bl IsCableClubPlayerUnfrozen
 	cmp r0, #0
@@ -6964,26 +6964,26 @@ FlipVerticalAndClearForced: @ 0x08087444
 	.align 2, 0
 _08087460: .4byte 0x08087464
 _08087464: @ jump table
-	.4byte _0808748C @ case 0
-	.4byte _08087490 @ case 1
-	.4byte _08087494 @ case 2
-	.4byte _08087498 @ case 3
+	.4byte .LFlipVerticalAndClearForced_Case0_6 @ case 0
+	.4byte .LFlipVerticalAndClearForced_Case1_7 @ case 1
+	.4byte .LFlipVerticalAndClearForced_Case2_8 @ case 2
+	.4byte .LFlipVerticalAndClearForced_Case3_9 @ case 3
 	.4byte _0808749C @ case 4
 	.4byte _0808749C @ case 5
-	.4byte _0808748C @ case 6
-	.4byte _08087490 @ case 7
-	.4byte _08087494 @ case 8
-	.4byte _08087498 @ case 9
-_0808748C:
+	.4byte .LFlipVerticalAndClearForced_Case0_6 @ case 6
+	.4byte .LFlipVerticalAndClearForced_Case1_7 @ case 7
+	.4byte .LFlipVerticalAndClearForced_Case2_8 @ case 8
+	.4byte .LFlipVerticalAndClearForced_Case3_9 @ case 9
+.LFlipVerticalAndClearForced_Case0_6:
 	movs r0, #2
 	b _0808749E
-_08087490:
+.LFlipVerticalAndClearForced_Case1_7:
 	movs r0, #1
 	b _0808749E
-_08087494:
+.LFlipVerticalAndClearForced_Case2_8:
 	movs r0, #3
 	b _0808749E
-_08087498:
+.LFlipVerticalAndClearForced_Case3_9:
 	movs r0, #4
 	b _0808749E
 _0808749C:
@@ -7104,24 +7104,24 @@ _08087564: .4byte 0x02031FA8
 _08087568: .4byte 0x02036FF0
 _0808756C: .4byte 0x08087570
 _08087570: @ jump table
-	.4byte _08087590 @ case 0
-	.4byte _08087590 @ case 1
-	.4byte _0808759C @ case 2
-	.4byte _08087584 @ case 3
-	.4byte _08087584 @ case 4
-_08087584:
+	.4byte .LCreateLinkPlayerSprite_Case0_1 @ case 0
+	.4byte .LCreateLinkPlayerSprite_Case0_1 @ case 1
+	.4byte .LCreateLinkPlayerSprite_Case2 @ case 2
+	.4byte .LCreateLinkPlayerSprite_Case3_4 @ case 3
+	.4byte .LCreateLinkPlayerSprite_Case3_4 @ case 4
+.LCreateLinkPlayerSprite_Case3_4:
 	ldrb r0, [r4]
 	lsls r0, r0, #0x1e
 	lsrs r0, r0, #0x1f
 	bl GetFRLGAvatarGraphicsIdByGender
 	b _080875A8
-_08087590:
+.LCreateLinkPlayerSprite_Case0_1:
 	ldrb r0, [r4]
 	lsls r0, r0, #0x1e
 	lsrs r0, r0, #0x1f
 	bl GetRSAvatarGraphicsIdByGender
 	b _080875A8
-_0808759C:
+.LCreateLinkPlayerSprite_Case2:
 	ldrb r1, [r4]
 	lsls r1, r1, #0x1e
 	lsrs r1, r1, #0x1f

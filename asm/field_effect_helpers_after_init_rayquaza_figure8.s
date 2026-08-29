@@ -135,16 +135,16 @@ _08155ECA:
 	.align 2, 0
 _08155ED4: .4byte 0x08155ED8
 _08155ED8: @ jump table
-	.4byte _08155EFC @ case 0
-	.4byte _08155F70 @ case 1
-	.4byte _08155FA8 @ case 2
-	.4byte _08155FCC @ case 3
-	.4byte _08155FFC @ case 4
-	.4byte _08156010 @ case 5
-	.4byte _0815601C @ case 6
-	.4byte _0815604A @ case 7
-	.4byte _0815605C @ case 8
-_08155EFC:
+	.4byte .LUpdateRayquazaSpotlightEffect_Case0 @ case 0
+	.4byte .LUpdateRayquazaSpotlightEffect_Case1 @ case 1
+	.4byte .LUpdateRayquazaSpotlightEffect_Case2 @ case 2
+	.4byte .LUpdateRayquazaSpotlightEffect_Case3 @ case 3
+	.4byte .LUpdateRayquazaSpotlightEffect_Case4 @ case 4
+	.4byte .LUpdateRayquazaSpotlightEffect_Case5 @ case 5
+	.4byte .LUpdateRayquazaSpotlightEffect_Case6 @ case 6
+	.4byte .LUpdateRayquazaSpotlightEffect_Case7 @ case 7
+	.4byte .LUpdateRayquazaSpotlightEffect_Case8 @ case 8
+.LUpdateRayquazaSpotlightEffect_Case0:
 	movs r2, #0x2e
 	ldrsh r0, [r5, r2]
 	movs r1, #3
@@ -203,7 +203,7 @@ _08155F5E:
 _08155F64: .4byte 0x0600F800
 _08155F68: .4byte 0x0000BFF4
 _08155F6C: .4byte 0x00000137
-_08155F70:
+.LUpdateRayquazaSpotlightEffect_Case1:
 	ldr r4, _08155FA4
 	movs r3, #0x2e
 	ldrsh r0, [r5, r3]
@@ -230,7 +230,7 @@ _08155F70:
 	b _08156092
 	.align 2, 0
 _08155FA4: .4byte 0x082FA8CC
-_08155FA8:
+.LUpdateRayquazaSpotlightEffect_Case2:
 	movs r3, #0x2e
 	ldrsh r0, [r5, r3]
 	cmp r0, #0x3c
@@ -250,7 +250,7 @@ _08155FBA:
 	movs r0, #3
 	strh r0, [r5, #0x32]
 	b _08156092
-_08155FCC:
+.LUpdateRayquazaSpotlightEffect_Case3:
 	ldrh r2, [r5, #0x26]
 	movs r0, #0x26
 	ldrsh r1, [r5, r0]
@@ -277,7 +277,7 @@ _08155FF6:
 	adds r0, r2, #1
 	strh r0, [r5, #0x26]
 	b _08156092
-_08155FFC:
+.LUpdateRayquazaSpotlightEffect_Case4:
 	movs r1, #0x2e
 	ldrsh r0, [r5, r1]
 	cmp r0, #0x3c
@@ -288,13 +288,13 @@ _08155FFC:
 	strh r1, [r5, #0x2e]
 	strh r1, [r5, #0x38]
 	b _08156092
-_08156010:
+.LUpdateRayquazaSpotlightEffect_Case5:
 	adds r0, r5, #0
 	bl InitRayquazaForFigure8Anim
 	movs r1, #0
 	movs r0, #6
 	b _08156056
-_0815601C:
+.LUpdateRayquazaSpotlightEffect_Case6:
 	adds r0, r5, #0
 	bl AnimateRayquazaInFigure8
 	lsls r0, r0, #0x18
@@ -317,7 +317,7 @@ _08156042:
 	movs r0, #7
 	strh r0, [r5, #0x32]
 	b _08156092
-_0815604A:
+.LUpdateRayquazaSpotlightEffect_Case7:
 	movs r2, #0x2e
 	ldrsh r0, [r5, r2]
 	cmp r0, #0x1e
@@ -328,7 +328,7 @@ _08156056:
 	strh r0, [r5, #0x32]
 	strh r1, [r5, #0x2e]
 	b _08156092
-_0815605C:
+.LUpdateRayquazaSpotlightEffect_Case8:
 	movs r1, #0
 	ldr r6, _081560CC
 	movs r4, #0

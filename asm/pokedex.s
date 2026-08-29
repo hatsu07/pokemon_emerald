@@ -1754,11 +1754,11 @@ _080BB890: .4byte 0x03002360
 _080BB894: .4byte 0x080BB898
 _080BB898: @ jump table
 	.4byte _080BB8FE @ case 0
-	.4byte _080BB8AC @ case 1
-	.4byte _080BB8D0 @ case 2
-	.4byte _080BB920 @ case 3
-	.4byte _080BB950 @ case 4
-_080BB8AC:
+	.4byte .LHandleButtonPress_StartMenu_Case1 @ case 1
+	.4byte .LHandleButtonPress_StartMenu_Case2 @ case 2
+	.4byte .LHandleButtonPress_StartMenu_Case3 @ case 3
+	.4byte .LHandleButtonPress_StartMenu_Case4 @ case 4
+.LHandleButtonPress_StartMenu_Case1:
 	ldr r5, _080BB8C4
 	ldr r1, [r5]
 	ldr r4, _080BB8C8
@@ -1774,7 +1774,7 @@ _080BB8AC:
 _080BB8C4: .4byte 0x020397EC
 _080BB8C8: .4byte 0x0000060E
 _080BB8CC: .4byte 0x0000062C
-_080BB8D0:
+.LHandleButtonPress_StartMenu_Case2:
 	ldr r5, _080BB90C
 	ldr r2, [r5]
 	ldr r0, _080BB910
@@ -1810,7 +1810,7 @@ _080BB910: .4byte 0x0000060C
 _080BB914: .4byte 0x0000060E
 _080BB918: .4byte 0x0000062C
 _080BB91C: .4byte 0x03002360
-_080BB920:
+.LHandleButtonPress_StartMenu_Case3:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -1831,7 +1831,7 @@ _080BB920:
 	.align 2, 0
 _080BB948: .4byte 0x03005B60
 _080BB94C: .4byte 0x080BBB19
-_080BB950:
+.LHandleButtonPress_StartMenu_Case4:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -2222,12 +2222,12 @@ _080BBC74: .4byte 0x03002360
 _080BBC78: .4byte 0x080BBC7C
 _080BBC7C: @ jump table
 	.4byte _080BBC98 @ case 0
-	.4byte _080BBE08 @ case 1
-	.4byte _080BBE38 @ case 2
-	.4byte _080BBE40 @ case 3
-	.4byte _080BBEA4 @ case 4
-	.4byte _080BBECC @ case 5
-	.4byte _080BBF54 @ case 6
+	.4byte .LLoadPokedexListPage_Case1 @ case 1
+	.4byte .LLoadPokedexListPage_Case2 @ case 2
+	.4byte .LLoadPokedexListPage_Case3 @ case 3
+	.4byte .LLoadPokedexListPage_Case4 @ case 4
+	.4byte .LLoadPokedexListPage_Case5 @ case 5
+	.4byte .LLoadPokedexListPage_Case6 @ case 6
 _080BBC98:
 	ldr r0, _080BBD58
 	ldrb r1, [r0, #7]
@@ -2379,7 +2379,7 @@ _080BBDF8: .4byte 0x020397EC
 _080BBDFC: .4byte 0x0000064C
 _080BBE00: .4byte gPokedexData_08539BF8
 _080BBE04: .4byte 0x03002360
-_080BBE08:
+.LLoadPokedexListPage_Case1:
 	bl ResetSpriteData
 	bl FreeAllSpritePalettes
 	ldr r1, _080BBE2C
@@ -2396,12 +2396,12 @@ _080BBE08:
 _080BBE2C: .4byte 0x030030BC
 _080BBE30: .4byte gPokedexData_08539BBC
 _080BBE34: .4byte gPokedexData_08539BCC
-_080BBE38:
+.LLoadPokedexListPage_Case2:
 	movs r2, #0x87
 	lsls r2, r2, #3
 	adds r1, r3, r2
 	b _080BBF3C
-_080BBE40:
+.LLoadPokedexListPage_Case3:
 	cmp r5, #0
 	bne _080BBE58
 	ldr r0, _080BBE94
@@ -2444,7 +2444,7 @@ _080BBE94: .4byte 0x020397EC
 _080BBE98: .4byte 0x00000612
 _080BBE9C: .4byte 0x0000060E
 _080BBEA0: .4byte 0x0000064F
-_080BBEA4:
+.LLoadPokedexListPage_Case4:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -2462,7 +2462,7 @@ _080BBEA4:
 	.align 2, 0
 _080BBEC4: .4byte 0x080BAAAD
 _080BBEC8: .4byte 0x03002360
-_080BBECC:
+.LLoadPokedexListPage_Case5:
 	ldr r1, _080BBF44
 	movs r0, #0x48
 	bl SetGpuReg
@@ -2516,7 +2516,7 @@ _080BBF44: .4byte 0x00003F3F
 _080BBF48: .4byte 0x00001D3F
 _080BBF4C: .4byte 0x00009040
 _080BBF50: .4byte 0x03002360
-_080BBF54:
+.LLoadPokedexListPage_Case6:
 	ldr r0, _080BBF70
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -2675,13 +2675,13 @@ _080BC06E:
 	.align 2, 0
 _080BC078: .4byte 0x080BC07C
 _080BC07C: @ jump table
-	.4byte _080BC094 @ case 0
-	.4byte _080BC208 @ case 1
-	.4byte _080BC2B4 @ case 2
-	.4byte _080BC344 @ case 3
-	.4byte _080BC3DC @ case 4
-	.4byte _080BC46C @ case 5
-_080BC094:
+	.4byte .LCreatePokedexList_Case0 @ case 0
+	.4byte .LCreatePokedexList_Case1 @ case 1
+	.4byte .LCreatePokedexList_Case2 @ case 2
+	.4byte .LCreatePokedexList_Case3 @ case 3
+	.4byte .LCreatePokedexList_Case4 @ case 4
+	.4byte .LCreatePokedexList_Case5 @ case 5
+.LCreatePokedexList_Case0:
 	mov r0, sp
 	ldrh r0, [r0, #2]
 	cmp r0, #0
@@ -2869,7 +2869,7 @@ _080BC1EE:
 	.align 2, 0
 _080BC200: .4byte 0x020397EC
 _080BC204: .4byte 0x0000060C
-_080BC208:
+.LCreatePokedexList_Case1:
 	movs r4, #0
 	mov r5, sp
 	ldr r3, _080BC2A8
@@ -2952,7 +2952,7 @@ _080BC294:
 _080BC2A8: .4byte 0x020397EC
 _080BC2AC: .4byte 0x0000060C
 _080BC2B0: .4byte gPokedexData_08538FF4
-_080BC2B4:
+.LCreatePokedexList_Case2:
 	ldr r4, _080BC330
 	lsls r0, r4, #0x10
 	mov r5, sp
@@ -3020,7 +3020,7 @@ _080BC334: .4byte 0x020397EC
 _080BC338: .4byte 0x0000060C
 _080BC33C: .4byte gPokedexData_0853932A
 _080BC340: .4byte 0xFFFF0000
-_080BC344:
+.LCreatePokedexList_Case3:
 	movs r4, #0
 	mov r5, sp
 	ldr r7, _080BC3CC
@@ -3093,7 +3093,7 @@ _080BC3CC: .4byte 0x020397EC
 _080BC3D0: .4byte 0x0000060C
 _080BC3D4: .4byte 0x00000181
 _080BC3D8: .4byte gPokedexData_0853932A
-_080BC3DC:
+.LCreatePokedexList_Case4:
 	ldr r4, _080BC458
 	lsls r0, r4, #0x10
 	mov r5, sp
@@ -3161,7 +3161,7 @@ _080BC45C: .4byte 0x020397EC
 _080BC460: .4byte 0x0000060C
 _080BC464: .4byte gPokedexData_0853962E
 _080BC468: .4byte 0xFFFF0000
-_080BC46C:
+.LCreatePokedexList_Case5:
 	movs r4, #0
 	mov r5, sp
 	ldr r7, _080BC554
@@ -7944,16 +7944,16 @@ _080BEAF8: .4byte 0x03002360
 _080BEAFC: .4byte 0x080BEB00
 _080BEB00: @ jump table
 	.4byte _080BEB2C @ case 0
-	.4byte _080BEB94 @ case 1
-	.4byte _080BEBE4 @ case 2
-	.4byte _080BEC10 @ case 3
-	.4byte _080BEC24 @ case 4
-	.4byte _080BEC6C @ case 5
-	.4byte _080BECB8 @ case 6
-	.4byte _080BED34 @ case 7
-	.4byte _080BEDB0 @ case 8
-	.4byte _080BEDDC @ case 9
-	.4byte _080BEE2C @ case 10
+	.4byte .LTask_LoadCryScreen_Case1 @ case 1
+	.4byte .LTask_LoadCryScreen_Case2 @ case 2
+	.4byte .LTask_LoadCryScreen_Case3 @ case 3
+	.4byte .LTask_LoadCryScreen_Case4 @ case 4
+	.4byte .LTask_LoadCryScreen_Case5 @ case 5
+	.4byte .LTask_LoadCryScreen_Case6 @ case 6
+	.4byte .LTask_LoadCryScreen_Case7 @ case 7
+	.4byte .LTask_LoadCryScreen_Case8 @ case 8
+	.4byte .LTask_LoadCryScreen_Case9 @ case 9
+	.4byte .LTask_LoadCryScreen_Case10 @ case 10
 _080BEB2C:
 	ldr r0, _080BEB78
 	ldrb r1, [r0, #7]
@@ -7998,7 +7998,7 @@ _080BEB84: .4byte 0x0000064A
 _080BEB88: .4byte 0x03005E14
 _080BEB8C: .4byte 0x03002360
 _080BEB90: .4byte 0x0000064D
-_080BEB94:
+.LTask_LoadCryScreen_Case1:
 	ldr r1, _080BEBD8
 	movs r2, #0x80
 	lsls r2, r2, #6
@@ -8030,7 +8030,7 @@ _080BEB94:
 _080BEBD8: .4byte gPokedexMenu_Gfx
 _080BEBDC: .4byte gPokedexCryScreen_Tilemap
 _080BEBE0: .4byte 0x03002360
-_080BEBE4:
+.LTask_LoadCryScreen_Case2:
 	movs r0, #0xd
 	bl LoadScreenSelectBarSubmenu
 	movs r0, #1
@@ -8048,7 +8048,7 @@ _080BEBE4:
 	.align 2, 0
 _080BEC08: .4byte 0x020397EC
 _080BEC0C: .4byte 0x0000064C
-_080BEC10:
+.LTask_LoadCryScreen_Case3:
 	bl ResetPaletteFade
 	ldr r1, _080BEC20
 	movs r2, #0x87
@@ -8057,7 +8057,7 @@ _080BEC10:
 	b _080BEE1E
 	.align 2, 0
 _080BEC20: .4byte 0x03002360
-_080BEC24:
+.LTask_LoadCryScreen_Case4:
 	ldr r0, _080BEC5C
 	ldr r0, [r0]
 	ldrh r1, [r0]
@@ -8088,7 +8088,7 @@ _080BEC5C: .4byte 0x020397F4
 _080BEC60: .4byte gPokedexData_085C8FD4
 _080BEC64: .4byte 0x085C8FD6
 _080BEC68: .4byte 0x03002360
-_080BEC6C:
+.LTask_LoadCryScreen_Case5:
 	ldr r0, _080BECA8
 	ldr r0, [r0]
 	ldrh r0, [r0]
@@ -8123,7 +8123,7 @@ _080BECA8: .4byte 0x020397F4
 _080BECAC: .4byte 0x03005B60
 _080BECB0: .4byte 0x020205AC
 _080BECB4: .4byte 0x03005F2C
-_080BECB8:
+.LTask_LoadCryScreen_Case6:
 	ldr r1, _080BED14
 	ldr r0, [sp, #4]
 	ands r0, r1
@@ -8179,7 +8179,7 @@ _080BED24: .4byte 0xFFFF00FF
 _080BED28: .4byte 0xFFFFFF00
 _080BED2C: .4byte 0x03002360
 _080BED30: .4byte 0x03005F2C
-_080BED34:
+.LTask_LoadCryScreen_Case7:
 	ldr r1, _080BEDA0
 	ldr r0, [sp, #0xc]
 	ands r0, r1
@@ -8232,7 +8232,7 @@ _080BEDA0: .4byte 0x00FFFFFF
 _080BEDA4: .4byte 0xFFFFFF00
 _080BEDA8: .4byte 0xFFFF00FF
 _080BEDAC: .4byte 0x03002360
-_080BEDB0:
+.LTask_LoadCryScreen_Case8:
 	movs r0, #0x15
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -8251,7 +8251,7 @@ _080BEDB0:
 	.align 2, 0
 _080BEDD4: .4byte 0x03005E14
 _080BEDD8: .4byte 0x03002360
-_080BEDDC:
+.LTask_LoadCryScreen_Case9:
 	movs r0, #0x50
 	movs r1, #0
 	bl SetGpuReg
@@ -8285,7 +8285,7 @@ _080BEE1E:
 	b _080BEE4E
 	.align 2, 0
 _080BEE28: .4byte 0x03002360
-_080BEE2C:
+.LTask_LoadCryScreen_Case10:
 	ldr r0, _080BEE58
 	ldr r0, [r0]
 	ldr r1, _080BEE5C
@@ -8626,15 +8626,15 @@ _080BF0EC: .4byte 0x03002360
 _080BF0F0: .4byte 0x080BF0F4
 _080BF0F4: @ jump table
 	.4byte _080BF11C @ case 0
-	.4byte _080BF174 @ case 1
-	.4byte _080BF1AC @ case 2
-	.4byte _080BF1D8 @ case 3
-	.4byte _080BF228 @ case 4
-	.4byte _080BF22E @ case 5
-	.4byte _080BF2E8 @ case 6
-	.4byte _080BF3A4 @ case 7
-	.4byte _080BF3D0 @ case 8
-	.4byte _080BF420 @ case 9
+	.4byte .LTask_LoadSizeScreen_Case1 @ case 1
+	.4byte .LTask_LoadSizeScreen_Case2 @ case 2
+	.4byte .LTask_LoadSizeScreen_Case3 @ case 3
+	.4byte .LTask_LoadSizeScreen_Case4 @ case 4
+	.4byte .LTask_LoadSizeScreen_Case5 @ case 5
+	.4byte .LTask_LoadSizeScreen_Case6 @ case 6
+	.4byte .LTask_LoadSizeScreen_Case7 @ case 7
+	.4byte .LTask_LoadSizeScreen_Case8 @ case 8
+	.4byte .LTask_LoadSizeScreen_Case9 @ case 9
 _080BF11C:
 	ldr r0, _080BF160
 	ldrb r1, [r0, #7]
@@ -8675,7 +8675,7 @@ _080BF164: .4byte 0x020397EC
 _080BF168: .4byte 0x0000064A
 _080BF16C: .4byte 0x03005E14
 _080BF170: .4byte 0x0000064D
-_080BF174:
+.LTask_LoadSizeScreen_Case1:
 	ldr r1, _080BF1A4
 	movs r2, #0x80
 	lsls r2, r2, #6
@@ -8698,7 +8698,7 @@ _080BF174:
 	.align 2, 0
 _080BF1A4: .4byte gPokedexMenu_Gfx
 _080BF1A8: .4byte gPokedexSizeScreen_Tilemap
-_080BF1AC:
+.LTask_LoadSizeScreen_Case2:
 	movs r0, #0xd
 	bl LoadScreenSelectBarSubmenu
 	movs r0, #2
@@ -8716,7 +8716,7 @@ _080BF1AC:
 	.align 2, 0
 _080BF1D0: .4byte 0x020397EC
 _080BF1D4: .4byte 0x0000064C
-_080BF1D8:
+.LTask_LoadSizeScreen_Case3:
 	ldr r0, _080BF214
 	ldr r0, [r0]
 	ldrh r1, [r0]
@@ -8748,10 +8748,10 @@ _080BF218: .4byte gPokedexData_085C8FDB
 _080BF21C: .4byte 0x03005AF0
 _080BF220: .4byte 0x085C8FDD
 _080BF224: .4byte 0x03002360
-_080BF228:
+.LTask_LoadSizeScreen_Case4:
 	bl ResetPaletteFade
 	b _080BF40A
-_080BF22E:
+.LTask_LoadSizeScreen_Case5:
 	ldr r0, _080BF2CC
 	ldr r0, [r0]
 	ldrb r0, [r0, #8]
@@ -8835,7 +8835,7 @@ _080BF2D8: .4byte 0x020397F4
 _080BF2DC: .4byte 0x085430F0
 _080BF2E0: .4byte 0x03005B60
 _080BF2E4: .4byte 0x03002360
-_080BF2E8:
+.LTask_LoadSizeScreen_Case6:
 	ldr r5, _080BF390
 	ldr r0, [r5]
 	ldrh r0, [r0]
@@ -8918,7 +8918,7 @@ _080BF394: .4byte 0x020205AC
 _080BF398: .4byte 0x0854069C
 _080BF39C: .4byte 0x085430F0
 _080BF3A0: .4byte 0x03005B60
-_080BF3A4:
+.LTask_LoadSizeScreen_Case7:
 	movs r0, #0x15
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -8937,7 +8937,7 @@ _080BF3A4:
 	.align 2, 0
 _080BF3C8: .4byte 0x03005E14
 _080BF3CC: .4byte 0x03002360
-_080BF3D0:
+.LTask_LoadSizeScreen_Case8:
 	movs r0, #0x50
 	movs r1, #0
 	bl SetGpuReg
@@ -8971,7 +8971,7 @@ _080BF412:
 	b _080BF450
 	.align 2, 0
 _080BF41C: .4byte 0x03002360
-_080BF420:
+.LTask_LoadSizeScreen_Case9:
 	ldr r0, _080BF458
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -11648,10 +11648,10 @@ _080C0874: .4byte 0x03002360
 _080C0878: .4byte 0x080C087C
 _080C087C: @ jump table
 	.4byte _080C0890 @ case 0
-	.4byte _080C0984 @ case 1
-	.4byte _080C09F0 @ case 2
-	.4byte _080C0A10 @ case 3
-	.4byte _080C0A60 @ case 4
+	.4byte .LTask_LoadSearchMenu_Case1 @ case 1
+	.4byte .LTask_LoadSearchMenu_Case2 @ case 2
+	.4byte .LTask_LoadSearchMenu_Case3 @ case 3
+	.4byte .LTask_LoadSearchMenu_Case4 @ case 4
 _080C0890:
 	ldr r0, _080C0938
 	ldrb r1, [r0, #7]
@@ -11750,7 +11750,7 @@ _080C0960:
 _080C0978: .4byte gPokedexSearchMenuNational_Tilemap
 _080C097C: .4byte 0x085437DE
 _080C0980: .4byte 0x03002360
-_080C0984:
+.LTask_LoadSearchMenu_Case1:
 	ldr r0, _080C09E4
 	bl LoadCompressedSpriteSheet
 	ldr r0, _080C09E8
@@ -11793,7 +11793,7 @@ _080C09A2:
 _080C09E4: .4byte gPokedexData_08539BBC
 _080C09E8: .4byte gPokedexData_08539BCC
 _080C09EC: .4byte 0x03005B68
-_080C09F0:
+.LTask_LoadSearchMenu_Case2:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -11808,7 +11808,7 @@ _080C09F0:
 	b _080C0A52
 	.align 2, 0
 _080C0A0C: .4byte 0x03002360
-_080C0A10:
+.LTask_LoadSearchMenu_Case3:
 	movs r0, #0x50
 	movs r1, #0
 	bl SetGpuReg
@@ -11842,7 +11842,7 @@ _080C0A52:
 	b _080C0A86
 	.align 2, 0
 _080C0A5C: .4byte 0x03002360
-_080C0A60:
+.LTask_LoadSearchMenu_Case4:
 	ldr r0, _080C0A90
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -13065,18 +13065,18 @@ DrawSearchMenuItemBgHighlight: @ 0x080C1440
 	.align 2, 0
 _080C1468: .4byte 0x080C146C
 _080C146C: @ jump table
-	.4byte _080C1498 @ case 0
-	.4byte _080C1498 @ case 1
-	.4byte _080C1498 @ case 2
-	.4byte _080C14A8 @ case 3
-	.4byte _080C14A8 @ case 4
-	.4byte _080C14C0 @ case 5
-	.4byte _080C14C0 @ case 6
-	.4byte _080C14A8 @ case 7
-	.4byte _080C14A8 @ case 8
-	.4byte _080C14E8 @ case 9
-	.4byte _080C14D8 @ case 10
-_080C1498:
+	.4byte .LDrawSearchMenuItemBgHighlight_Case0_1_2 @ case 0
+	.4byte .LDrawSearchMenuItemBgHighlight_Case0_1_2 @ case 1
+	.4byte .LDrawSearchMenuItemBgHighlight_Case0_1_2 @ case 2
+	.4byte .LDrawSearchMenuItemBgHighlight_Case3_4_7_8 @ case 3
+	.4byte .LDrawSearchMenuItemBgHighlight_Case3_4_7_8 @ case 4
+	.4byte .LDrawSearchMenuItemBgHighlight_Case5_6 @ case 5
+	.4byte .LDrawSearchMenuItemBgHighlight_Case5_6 @ case 6
+	.4byte .LDrawSearchMenuItemBgHighlight_Case3_4_7_8 @ case 7
+	.4byte .LDrawSearchMenuItemBgHighlight_Case3_4_7_8 @ case 8
+	.4byte .LDrawSearchMenuItemBgHighlight_Case9 @ case 9
+	.4byte .LDrawSearchMenuItemBgHighlight_Case10 @ case 10
+.LDrawSearchMenuItemBgHighlight_Case0_1_2:
 	ldr r1, _080C14A4
 	lsls r0, r4, #3
 	adds r0, r0, r1
@@ -13085,7 +13085,7 @@ _080C1498:
 	b _080C1506
 	.align 2, 0
 _080C14A4: .4byte gPokedexData_08544134
-_080C14A8:
+.LDrawSearchMenuItemBgHighlight_Case3_4_7_8:
 	ldr r2, _080C14D4
 	subs r1, r4, #3
 	lsls r0, r1, #1
@@ -13097,7 +13097,7 @@ _080C14A8:
 	ldrb r3, [r0, #6]
 	adds r0, r5, #0
 	bl SetSearchRectHighlight
-_080C14C0:
+.LDrawSearchMenuItemBgHighlight_Case5_6:
 	ldr r2, _080C14D4
 	subs r1, r4, #3
 	lsls r0, r1, #1
@@ -13110,7 +13110,7 @@ _080C14C0:
 	b _080C1508
 	.align 2, 0
 _080C14D4: .4byte gPokedexData_0854414C
-_080C14D8:
+.LDrawSearchMenuItemBgHighlight_Case10:
 	ldr r0, _080C14E4
 	ldrb r1, [r0, #0x1c]
 	ldrb r2, [r0, #0x1d]
@@ -13118,7 +13118,7 @@ _080C14D8:
 	b _080C1508
 	.align 2, 0
 _080C14E4: .4byte gPokedexData_0854414C
-_080C14E8:
+.LDrawSearchMenuItemBgHighlight_Case9:
 	bl IsNationalPokedexEnabled
 	cmp r0, #0
 	bne _080C1514
@@ -13353,44 +13353,44 @@ HighlightSelectedSearchMenuItem: @ 0x080C16B8
 	.align 2, 0
 _080C16D4: .4byte 0x080C16D8
 _080C16D8: @ jump table
-	.4byte _080C16F4 @ case 0
-	.4byte _080C16F8 @ case 1
-	.4byte _080C16FC @ case 2
-	.4byte _080C170A @ case 3
-	.4byte _080C1718 @ case 4
-	.4byte _080C171C @ case 5
-	.4byte _080C1728 @ case 6
-_080C16F4:
+	.4byte .LHighlightSelectedSearchMenuItem_Case0 @ case 0
+	.4byte .LHighlightSelectedSearchMenuItem_Case1 @ case 1
+	.4byte .LHighlightSelectedSearchMenuItem_Case2 @ case 2
+	.4byte .LHighlightSelectedSearchMenuItem_Case3 @ case 3
+	.4byte .LHighlightSelectedSearchMenuItem_Case4 @ case 4
+	.4byte .LHighlightSelectedSearchMenuItem_Case5 @ case 5
+	.4byte .LHighlightSelectedSearchMenuItem_Case6 @ case 6
+.LHighlightSelectedSearchMenuItem_Case0:
 	movs r0, #3
 	b _080C171E
-_080C16F8:
+.LHighlightSelectedSearchMenuItem_Case1:
 	movs r0, #4
 	b _080C171E
-_080C16FC:
+.LHighlightSelectedSearchMenuItem_Case2:
 	movs r0, #0xa
 	movs r1, #0
 	movs r2, #0
 	bl DrawSearchMenuItemBgHighlight
 	movs r0, #5
 	b _080C171E
-_080C170A:
+.LHighlightSelectedSearchMenuItem_Case3:
 	movs r0, #0xa
 	movs r1, #0
 	movs r2, #0
 	bl DrawSearchMenuItemBgHighlight
 	movs r0, #6
 	b _080C171E
-_080C1718:
+.LHighlightSelectedSearchMenuItem_Case4:
 	movs r0, #7
 	b _080C171E
-_080C171C:
+.LHighlightSelectedSearchMenuItem_Case5:
 	movs r0, #8
 _080C171E:
 	movs r1, #0
 	movs r2, #0
 	bl DrawSearchMenuItemBgHighlight
 	b _080C1732
-_080C1728:
+.LHighlightSelectedSearchMenuItem_Case6:
 	movs r0, #9
 	movs r1, #0
 	movs r2, #0

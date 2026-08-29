@@ -908,18 +908,18 @@ _0810B0D2:
 	.align 2, 0
 _0810B0F0: .4byte 0x0810B0F4
 _0810B0F4: @ jump table
-	.4byte _0810B120 @ case 0
+	.4byte .LAnimTask_ElectricBolt_Step_Case0 @ case 0
 	.4byte _0810B1C8 @ case 1
-	.4byte _0810B134 @ case 2
+	.4byte .LAnimTask_ElectricBolt_Step_Case2 @ case 2
 	.4byte _0810B1C8 @ case 3
-	.4byte _0810B154 @ case 4
+	.4byte .LAnimTask_ElectricBolt_Step_Case4 @ case 4
 	.4byte _0810B1C8 @ case 5
-	.4byte _0810B16A @ case 6
+	.4byte .LAnimTask_ElectricBolt_Step_Case6 @ case 6
 	.4byte _0810B1C8 @ case 7
-	.4byte _0810B18C @ case 8
+	.4byte .LAnimTask_ElectricBolt_Step_Case8 @ case 8
 	.4byte _0810B1C8 @ case 9
-	.4byte _0810B1C0 @ case 10
-_0810B120:
+	.4byte .LAnimTask_ElectricBolt_Step_Case10 @ case 10
+.LAnimTask_ElectricBolt_Step_Case0:
 	ldr r0, _0810B130
 	lsls r1, r4, #0x10
 	asrs r1, r1, #0x10
@@ -930,7 +930,7 @@ _0810B120:
 	b _0810B1A2
 	.align 2, 0
 _0810B130: .4byte gBattleAnimationEffectData
-_0810B134:
+.LAnimTask_ElectricBolt_Step_Case2:
 	mov r0, ip
 	lsls r3, r0, #0x11
 	mov r1, r8
@@ -946,7 +946,7 @@ _0810B134:
 	b _0810B1A2
 	.align 2, 0
 _0810B150: .4byte gBattleAnimationEffectData
-_0810B154:
+.LAnimTask_ElectricBolt_Step_Case4:
 	mov r3, ip
 	lsls r0, r3, #0x10
 	asrs r0, r0, #0x10
@@ -958,7 +958,7 @@ _0810B154:
 	lsrs r0, r0, #0x10
 	mov r8, r0
 	b _0810B196
-_0810B16A:
+.LAnimTask_ElectricBolt_Step_Case6:
 	mov r0, ip
 	lsls r3, r0, #0x12
 	lsls r0, r2, #1
@@ -975,7 +975,7 @@ _0810B16A:
 	b _0810B1A2
 	.align 2, 0
 _0810B188: .4byte gBattleAnimationEffectData
-_0810B18C:
+.LAnimTask_ElectricBolt_Step_Case8:
 	mov r1, ip
 	lsls r0, r1, #0x10
 	asrs r0, r0, #0x10
@@ -1003,7 +1003,7 @@ _0810B1A2:
 	b _0810B1C8
 	.align 2, 0
 _0810B1BC: .4byte gBattleAnimationEffectData
-_0810B1C0:
+.LAnimTask_ElectricBolt_Step_Case10:
 	mov r0, sb
 	bl DestroyAnimVisualTask
 	b _0810B20C
@@ -2239,12 +2239,12 @@ _0810BB06:
 _0810BB10: .4byte 0x03005B60
 _0810BB14: .4byte 0x0810BB18
 _0810BB18: @ jump table
-	.4byte _0810BB2C @ case 0
-	.4byte _0810BBBC @ case 1
-	.4byte _0810BBF8 @ case 2
-	.4byte _0810BC54 @ case 3
-	.4byte _0810BC64 @ case 4
-_0810BB2C:
+	.4byte .LAnimTask_ShockWaveProgressingBolt_Case0 @ case 0
+	.4byte .LAnimTask_ShockWaveProgressingBolt_Case1 @ case 1
+	.4byte .LAnimTask_ShockWaveProgressingBolt_Case2 @ case 2
+	.4byte .LAnimTask_ShockWaveProgressingBolt_Case3 @ case 3
+	.4byte .LAnimTask_ShockWaveProgressingBolt_Case4 @ case 4
+.LAnimTask_ShockWaveProgressingBolt_Case0:
 	ldr r4, _0810BBB0
 	ldrb r0, [r4]
 	movs r1, #2
@@ -2308,7 +2308,7 @@ _0810BB2C:
 _0810BBB0: .4byte 0x020380D6
 _0810BBB4: .4byte 0x020380D7
 _0810BBB8: .4byte 0x0000FFFF
-_0810BBBC:
+.LAnimTask_ShockWaveProgressingBolt_Case1:
 	ldrh r0, [r5, #0xa]
 	adds r0, #1
 	strh r0, [r5, #0xa]
@@ -2341,7 +2341,7 @@ _0810BBEC:
 	cmp r0, #0
 	beq _0810BC78
 	b _0810BC6E
-_0810BBF8:
+.LAnimTask_ShockWaveProgressingBolt_Case2:
 	ldrh r1, [r5, #0x1e]
 	movs r2, #0x1e
 	ldrsh r0, [r5, r2]
@@ -2390,7 +2390,7 @@ _0810BC42:
 	b _0810BC76
 	.align 2, 0
 _0810BC50: .4byte 0x0000FFFF
-_0810BC54:
+.LAnimTask_ShockWaveProgressingBolt_Case3:
 	movs r1, #0xe
 	ldrsh r0, [r5, r1]
 	cmp r0, #0
@@ -2398,7 +2398,7 @@ _0810BC54:
 	adds r0, r2, #0
 	bl DestroyAnimVisualTask
 	b _0810BC78
-_0810BC64:
+.LAnimTask_ShockWaveProgressingBolt_Case4:
 	ldrh r1, [r5, #0x1e]
 	movs r2, #0x1e
 	ldrsh r0, [r5, r2]

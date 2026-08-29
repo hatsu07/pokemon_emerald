@@ -111,12 +111,12 @@ _0812FEA6:
 _0812FEB0: .4byte 0x03002360
 _0812FEB4: .4byte 0x0812FEB8
 _0812FEB8: @ jump table
-	.4byte _0812FECC @ case 0
-	.4byte _0812FF00 @ case 1
-	.4byte _0812FF4C @ case 2
-	.4byte _0812FF62 @ case 3
-	.4byte _0812FF8C @ case 4
-_0812FECC:
+	.4byte .LShowContestPainting_Case0 @ case 0
+	.4byte .LShowContestPainting_Case1 @ case 1
+	.4byte .LShowContestPainting_Case2 @ case 2
+	.4byte .LShowContestPainting_Case3 @ case 3
+	.4byte .LShowContestPainting_Case4 @ case 4
+.LShowContestPainting_Case0:
 	bl ScanlineEffect_Stop
 	movs r0, #0
 	bl SetVBlankCallback
@@ -136,7 +136,7 @@ _0812FECC:
 _0812FEF4: .4byte 0x03005F00
 _0812FEF8: .4byte 0x02039BDC
 _0812FEFC: .4byte 0x03002360
-_0812FF00:
+.LShowContestPainting_Case1:
 	bl ResetPaletteFade
 	movs r2, #0xc0
 	lsls r2, r2, #0x13
@@ -173,7 +173,7 @@ _0812FF1A:
 	.align 2, 0
 _0812FF44: .4byte 0x040000D4
 _0812FF48: .4byte 0x85000400
-_0812FF4C:
+.LShowContestPainting_Case2:
 	ldrh r0, [r4, #0x20]
 	bl SeedRng
 	bl InitKeys
@@ -182,7 +182,7 @@ _0812FF4C:
 	lsls r0, r0, #3
 	adds r1, r4, r0
 	b _0812FF76
-_0812FF62:
+.LShowContestPainting_Case3:
 	ldr r0, _0812FF80
 	ldrb r0, [r0]
 	ldr r1, _0812FF84
@@ -202,7 +202,7 @@ _0812FF76:
 _0812FF80: .4byte 0x02039BFD
 _0812FF84: .4byte 0x02039BFC
 _0812FF88: .4byte 0x03002360
-_0812FF8C:
+.LShowContestPainting_Case4:
 	ldr r0, _0812FFE0
 	ldrb r0, [r0]
 	ldr r1, _0812FFE4
@@ -1233,7 +1233,7 @@ _0813080C: @ jump table
 	.4byte _0813089C @ case 1
 	.4byte _0813089C @ case 2
 	.4byte _0813089C @ case 3
-	.4byte _08130898 @ case 4
+	.4byte .LDoContestPaintingImageProcessing_Case4_34 @ case 4
 	.4byte _0813089C @ case 5
 	.4byte _0813089C @ case 6
 	.4byte _0813089C @ case 7
@@ -1263,8 +1263,8 @@ _0813080C: @ jump table
 	.4byte _0813089C @ case 31
 	.4byte _0813089C @ case 32
 	.4byte _0813089C @ case 33
-	.4byte _08130898 @ case 34
-_08130898:
+	.4byte .LDoContestPaintingImageProcessing_Case4_34 @ case 34
+.LDoContestPaintingImageProcessing_Case4_34:
 	movs r0, #3
 	b _0813089E
 _0813089C:

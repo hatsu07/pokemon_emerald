@@ -175,10 +175,10 @@ _0817B0B8: .4byte 0x06007800
 _0817B0BC: .4byte 0x0817B0C0
 _0817B0C0: @ jump table
 	.4byte _0817B0D4 @ case 0
-	.4byte _0817B130 @ case 1
-	.4byte _0817B19C @ case 2
-	.4byte _0817B19C @ case 3
-	.4byte _0817B1F4 @ case 4
+	.4byte .LLoadCreditsSceneGraphics_Case1 @ case 1
+	.4byte .LLoadCreditsSceneGraphics_Case2_3 @ case 2
+	.4byte .LLoadCreditsSceneGraphics_Case2_3 @ case 3
+	.4byte .LLoadCreditsSceneGraphics_Case4 @ case 4
 _0817B0D4:
 	ldr r0, _0817B10C
 	movs r1, #0xf0
@@ -212,7 +212,7 @@ _0817B120: .4byte gIntroCreditsCloudsSpriteSheet
 _0817B124: .4byte gIntroCreditsCloudsObjGfx
 _0817B128: .4byte 0x06010000
 _0817B12C: .4byte gIntroCreditsScene0CloudsObjPalette
-_0817B130:
+.LLoadCreditsSceneGraphics_Case1:
 	ldr r0, _0817B178
 	movs r1, #0xf0
 	movs r2, #0x20
@@ -251,7 +251,7 @@ _0817B18C: .4byte gIntroCreditsCloudsSpriteSheet
 _0817B190: .4byte gIntroCreditsCloudsObjGfx
 _0817B194: .4byte 0x06010000
 _0817B198: .4byte gIntroCreditsScene1CloudsObjPalette
-_0817B19C:
+.LLoadCreditsSceneGraphics_Case2_3:
 	ldr r0, _0817B1DC
 	movs r1, #0xf0
 	movs r2, #0x20
@@ -284,7 +284,7 @@ _0817B1E4: .4byte gIntroCreditsMountainsBgTilemaps
 _0817B1E8: .4byte 0x06003000
 _0817B1EC: .4byte gIntroCreditsMountainsPalette
 _0817B1F0: .4byte gIntroCreditsMountainsSpriteSheet
-_0817B1F4:
+.LLoadCreditsSceneGraphics_Case4:
 	ldr r0, _0817B244
 	movs r1, #0xf0
 	movs r2, #0x20

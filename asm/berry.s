@@ -308,7 +308,7 @@ BerryTreeGrow: @ 0x080E0D14
 	ands r0, r1
 	cmp r0, #0
 	beq _080E0D26
-_080E0D22:
+.LBerryTreeGrow_Case0:
 	movs r0, #0
 	b _080E0DB2
 _080E0D26:
@@ -324,17 +324,17 @@ _080E0D26:
 	.align 2, 0
 _080E0D38: .4byte 0x080E0D3C
 _080E0D3C: @ jump table
-	.4byte _080E0D22 @ case 0
-	.4byte _080E0D5C @ case 1
-	.4byte _080E0D5C @ case 2
-	.4byte _080E0D5C @ case 3
-	.4byte _080E0D54 @ case 4
-	.4byte _080E0D74 @ case 5
-_080E0D54:
+	.4byte .LBerryTreeGrow_Case0 @ case 0
+	.4byte .LBerryTreeGrow_Case1_2_3 @ case 1
+	.4byte .LBerryTreeGrow_Case1_2_3 @ case 2
+	.4byte .LBerryTreeGrow_Case1_2_3 @ case 3
+	.4byte .LBerryTreeGrow_Case4 @ case 4
+	.4byte .LBerryTreeGrow_Case5 @ case 5
+.LBerryTreeGrow_Case4:
 	adds r0, r4, #0
 	bl CalcBerryYield
 	strb r0, [r4, #4]
-_080E0D5C:
+.LBerryTreeGrow_Case1_2_3:
 	ldrb r2, [r4, #1]
 	lsls r1, r2, #0x19
 	lsrs r1, r1, #0x19
@@ -347,7 +347,7 @@ _080E0D5C:
 	orrs r0, r1
 	strb r0, [r4, #1]
 	b _080E0DB0
-_080E0D74:
+.LBerryTreeGrow_Case5:
 	ldrb r0, [r4, #5]
 	movs r1, #0x11
 	rsbs r1, r1, #0

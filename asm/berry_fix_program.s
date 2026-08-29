@@ -263,23 +263,23 @@ _081BF0D8:
 _081BF0E4: .4byte 0x03005B68
 _081BF0E8: .4byte 0x081BF0EC
 _081BF0EC: @ jump table
-	.4byte _081BF118 @ case 0
-	.4byte _081BF122 @ case 1
-	.4byte _081BF140 @ case 2
+	.4byte .Lberry_fix_main_Case0 @ case 0
+	.4byte .Lberry_fix_main_Case1 @ case 1
+	.4byte .Lberry_fix_main_Case2 @ case 2
 	.4byte _081BF272 @ case 3
-	.4byte _081BF15C @ case 4
-	.4byte _081BF194 @ case 5
-	.4byte _081BF200 @ case 6
-	.4byte _081BF236 @ case 7
-	.4byte _081BF23A @ case 8
-	.4byte _081BF258 @ case 9
-	.4byte _081BF262 @ case 10
-_081BF118:
+	.4byte .Lberry_fix_main_Case4 @ case 4
+	.4byte .Lberry_fix_main_Case5 @ case 5
+	.4byte .Lberry_fix_main_Case6 @ case 6
+	.4byte .Lberry_fix_main_Case7 @ case 7
+	.4byte .Lberry_fix_main_Case8 @ case 8
+	.4byte .Lberry_fix_main_Case9 @ case 9
+	.4byte .Lberry_fix_main_Case10 @ case 10
+.Lberry_fix_main_Case0:
 	movs r0, #5
 	bl LoadBerryFixProgramGfx
 	movs r0, #1
 	b _081BF270
-_081BF122:
+.Lberry_fix_main_Case1:
 	ldr r0, _081BF13C
 	ldrh r1, [r0, #0x2e]
 	movs r0, #1
@@ -294,7 +294,7 @@ _081BF130:
 	b _081BF270
 	.align 2, 0
 _081BF13C: .4byte 0x03002360
-_081BF140:
+.Lberry_fix_main_Case2:
 	ldr r0, _081BF158
 	ldrh r1, [r0, #0x2e]
 	movs r0, #1
@@ -309,7 +309,7 @@ _081BF14E:
 	b _081BF270
 	.align 2, 0
 _081BF158: .4byte 0x03002360
-_081BF15C:
+.Lberry_fix_main_Case4:
 	ldr r0, _081BF180
 	ldr r1, _081BF184
 	str r1, [r0]
@@ -333,7 +333,7 @@ _081BF184: .4byte gMultiBootProgram_EReader_End
 _081BF188: .4byte 0x03006078
 _081BF18C: .4byte 0x089158E0
 _081BF190: .4byte 0x03006080
-_081BF194:
+.Lberry_fix_main_Case5:
 	ldr r0, _081BF1DC
 	ldrb r6, [r0, #0x18]
 	adds r4, r0, #0
@@ -383,7 +383,7 @@ _081BF1F0:
 	b _081BF272
 	.align 2, 0
 _081BF1FC: .4byte 0x03006074
-_081BF200:
+.Lberry_fix_main_Case6:
 	ldr r4, _081BF220
 	adds r0, r4, #0
 	bl MultiBootMain
@@ -408,10 +408,10 @@ _081BF228:
 	bne _081BF272
 	movs r0, #9
 	b _081BF270
-_081BF236:
+.Lberry_fix_main_Case7:
 	movs r0, #8
 	b _081BF270
-_081BF23A:
+.Lberry_fix_main_Case8:
 	ldr r0, _081BF254
 	ldrh r1, [r0, #0x2e]
 	movs r0, #1
@@ -424,12 +424,12 @@ _081BF23A:
 	b _081BF272
 	.align 2, 0
 _081BF254: .4byte 0x03002360
-_081BF258:
+.Lberry_fix_main_Case9:
 	movs r0, #4
 	bl LoadBerryFixProgramGfx
 	movs r0, #0xa
 	b _081BF270
-_081BF262:
+.Lberry_fix_main_Case10:
 	ldr r0, _081BF27C
 	ldrh r1, [r0, #0x2e]
 	movs r0, #1

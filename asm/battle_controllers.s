@@ -1803,13 +1803,13 @@ _08033328:
 _08033334: .4byte 0x03005B60
 _08033338: .4byte 0x0803333C
 _0803333C: @ jump table
-	.4byte _08033354 @ case 0
-	.4byte _08033362 @ case 1
-	.4byte _0803337E @ case 2
-	.4byte _08033408 @ case 3
-	.4byte _0803347E @ case 4
-	.4byte _080334BC @ case 5
-_08033354:
+	.4byte .LTask_HandleSendLinkBuffersData_Case0 @ case 0
+	.4byte .LTask_HandleSendLinkBuffersData_Case1 @ case 1
+	.4byte .LTask_HandleSendLinkBuffersData_Case2 @ case 2
+	.4byte .LTask_HandleSendLinkBuffersData_Case3 @ case 3
+	.4byte .LTask_HandleSendLinkBuffersData_Case4 @ case 4
+	.4byte .LTask_HandleSendLinkBuffersData_Case5 @ case 5
+.LTask_HandleSendLinkBuffersData_Case0:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -1817,7 +1817,7 @@ _08033354:
 	movs r1, #0x64
 	strh r1, [r0, #0x1c]
 	b _0803338E
-_08033362:
+.LTask_HandleSendLinkBuffersData_Case1:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -1833,7 +1833,7 @@ _08033378:
 	ldrh r0, [r1, #0x1e]
 	adds r0, #1
 	b _080334D6
-_0803337E:
+.LTask_HandleSendLinkBuffersData_Case2:
 	ldr r0, _08033398
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -1904,7 +1904,7 @@ _080333F4:
 	b _080334D6
 	.align 2, 0
 _08033404: .4byte 0x03005B60
-_08033408:
+.LTask_HandleSendLinkBuffersData_Case3:
 	lsls r1, r4, #2
 	adds r0, r1, r4
 	lsls r0, r0, #3
@@ -1964,7 +1964,7 @@ _08033478:
 	subs r0, #1
 	strh r0, [r2, #0x22]
 	b _080334D8
-_0803347E:
+.LTask_HandleSendLinkBuffersData_Case4:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1993,7 +1993,7 @@ _0803347E:
 	.align 2, 0
 _080334B4: .4byte 0x03005B60
 _080334B8: .4byte 0x02024144
-_080334BC:
+.LTask_HandleSendLinkBuffersData_Case5:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3

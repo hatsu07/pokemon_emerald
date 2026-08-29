@@ -28,33 +28,33 @@ _0801D464:
 _0801D470: .4byte 0x0801D474
 _0801D474: @ jump table
 	.4byte _0801D614 @ case 0
-	.4byte _0801D4CC @ case 1
-	.4byte _0801D4D4 @ case 2
-	.4byte _0801D4E4 @ case 3
+	.4byte .Lmainseq_4_Case1 @ case 1
+	.4byte .Lmainseq_4_Case2 @ case 2
+	.4byte .Lmainseq_4_Case3 @ case 3
 	.4byte _0801D51E @ case 4
-	.4byte _0801D526 @ case 5
-	.4byte _0801D50E @ case 6
-	.4byte _0801D518 @ case 7
-	.4byte _0801D574 @ case 8
-	.4byte _0801D5A0 @ case 9
-	.4byte _0801D598 @ case 10
-	.4byte _0801D53C @ case 11
-	.4byte _0801D552 @ case 12
-	.4byte _0801D568 @ case 13
-	.4byte _0801D58C @ case 14
-	.4byte _0801D5C8 @ case 15
-	.4byte _0801D5CC @ case 16
-	.4byte _0801D5D4 @ case 17
-	.4byte _0801D5E0 @ case 18
-	.4byte _0801D4FA @ case 19
-	.4byte _0801D4E8 @ case 20
-	.4byte _0801D600 @ case 21
-_0801D4CC:
+	.4byte .Lmainseq_4_Case5 @ case 5
+	.4byte .Lmainseq_4_Case6 @ case 6
+	.4byte .Lmainseq_4_Case7 @ case 7
+	.4byte .Lmainseq_4_Case8 @ case 8
+	.4byte .Lmainseq_4_Case9 @ case 9
+	.4byte .Lmainseq_4_Case10 @ case 10
+	.4byte .Lmainseq_4_Case11 @ case 11
+	.4byte .Lmainseq_4_Case12 @ case 12
+	.4byte .Lmainseq_4_Case13 @ case 13
+	.4byte .Lmainseq_4_Case14 @ case 14
+	.4byte .Lmainseq_4_Case15 @ case 15
+	.4byte .Lmainseq_4_Case16 @ case 16
+	.4byte .Lmainseq_4_Case17 @ case 17
+	.4byte .Lmainseq_4_Case18 @ case 18
+	.4byte .Lmainseq_4_Case19 @ case 19
+	.4byte .Lmainseq_4_Case20 @ case 20
+	.4byte .Lmainseq_4_Case21 @ case 21
+.Lmainseq_4_Case1:
 	ldr r0, [r2, #4]
 	str r0, [r4, #4]
 	movs r0, #1
 	b _0801D60E
-_0801D4D4:
+.Lmainseq_4_Case2:
 	adds r0, r4, #0
 	adds r0, #0x24
 	ldr r1, [r2, #4]
@@ -62,10 +62,10 @@ _0801D4D4:
 	bl mevent_srv_sub_init_recv
 	movs r0, #2
 	b _0801D60E
-_0801D4E4:
+.Lmainseq_4_Case3:
 	movs r0, #3
 	b _0801D60E
-_0801D4E8:
+.Lmainseq_4_Case20:
 	adds r0, r4, #0
 	adds r0, #0x24
 	ldr r2, [r4, #0x14]
@@ -74,7 +74,7 @@ _0801D4E8:
 	bl mevent_srv_sub_init_send
 	movs r0, #3
 	b _0801D60E
-_0801D4FA:
+.Lmainseq_4_Case19:
 	ldrb r0, [r2, #4]
 	bl GetGameStat
 	adds r2, r0, #0
@@ -83,14 +83,14 @@ _0801D4FA:
 	bl mevent_client_send_word
 	movs r0, #3
 	b _0801D60E
-_0801D50E:
+.Lmainseq_4_Case6:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _0801D516
 	b _0801D614
 _0801D516:
 	b _0801D51E
-_0801D518:
+.Lmainseq_4_Case7:
 	ldr r0, [r4, #4]
 	cmp r0, #1
 	bne _0801D614
@@ -98,7 +98,7 @@ _0801D51E:
 	adds r0, r4, #0
 	bl mevent_client_jmp_buffer
 	b _0801D614
-_0801D526:
+.Lmainseq_4_Case5:
 	ldr r0, [r4, #0x20]
 	ldr r1, [r4, #0x18]
 	movs r2, #0x40
@@ -109,7 +109,7 @@ _0801D526:
 	str r0, [r4, #0xc]
 	movs r0, #2
 	b _0801D616
-_0801D53C:
+.Lmainseq_4_Case11:
 	ldr r0, [r4, #0x20]
 	ldr r1, [r4, #0x18]
 	movs r2, #0x40
@@ -120,7 +120,7 @@ _0801D53C:
 	str r0, [r4, #0xc]
 	movs r0, #3
 	b _0801D616
-_0801D552:
+.Lmainseq_4_Case12:
 	ldr r0, [r4, #0x20]
 	ldr r1, [r4, #0x18]
 	movs r2, #0x40
@@ -131,14 +131,14 @@ _0801D552:
 	str r0, [r4, #0xc]
 	movs r0, #5
 	b _0801D616
-_0801D568:
+.Lmainseq_4_Case13:
 	movs r0, #5
 	str r0, [r4, #8]
 	movs r0, #0
 	str r0, [r4, #0xc]
 	movs r0, #4
 	b _0801D616
-_0801D574:
+.Lmainseq_4_Case8:
 	ldr r0, [r4, #0x14]
 	ldr r1, [r4, #0x4c]
 	bl MysteryGift_LoadLinkGameData
@@ -149,17 +149,17 @@ _0801D574:
 	movs r3, #0x64
 	bl mevent_srv_sub_init_send
 	b _0801D614
-_0801D58C:
+.Lmainseq_4_Case14:
 	ldr r2, [r4, #4]
 	adds r0, r4, #0
 	movs r1, #0x13
 	bl mevent_client_send_word
 	b _0801D614
-_0801D598:
+.Lmainseq_4_Case10:
 	ldr r0, [r4, #0x18]
 	bl SaveWonderCard
 	b _0801D614
-_0801D5A0:
+.Lmainseq_4_Case9:
 	ldr r0, [r4, #0x18]
 	bl sub_0801AC74
 	cmp r0, #0
@@ -177,20 +177,20 @@ _0801D5BC:
 	movs r2, #1
 	bl mevent_client_send_word
 	b _0801D614
-_0801D5C8:
+.Lmainseq_4_Case15:
 	movs r0, #6
 	b _0801D60E
-_0801D5CC:
+.Lmainseq_4_Case16:
 	ldr r0, [r4, #0x18]
 	bl MysteryGift_TrySaveStamp
 	b _0801D614
-_0801D5D4:
+.Lmainseq_4_Case17:
 	ldr r0, [r4, #0x18]
 	movs r1, #0xfa
 	lsls r1, r1, #2
 	bl InitRamScript_NoEventObject
 	b _0801D614
-_0801D5E0:
+.Lmainseq_4_Case18:
 	ldr r0, _0801D5F8
 	ldr r0, [r0]
 	ldr r1, _0801D5FC
@@ -203,7 +203,7 @@ _0801D5E0:
 	.align 2, 0
 _0801D5F8: .4byte 0x03005AF0
 _0801D5FC: .4byte 0x00000BEC
-_0801D600:
+.Lmainseq_4_Case21:
 	ldr r0, _0801D61C
 	ldr r1, [r4, #0x18]
 	movs r2, #0x80

@@ -821,14 +821,14 @@ _08109D3C:
 _08109D48: .4byte 0x03005B60
 _08109D4C: .4byte 0x08109D50
 _08109D50: @ jump table
-	.4byte _08109D6C @ case 0
-	.4byte _08109D92 @ case 1
-	.4byte _08109E44 @ case 2
-	.4byte _08109EA4 @ case 3
-	.4byte _08109EC2 @ case 4
-	.4byte _08109F98 @ case 5
-	.4byte _08109FEC @ case 6
-_08109D6C:
+	.4byte .LAnimTask_EruptionLaunchRocks_Step_Case0 @ case 0
+	.4byte .LAnimTask_EruptionLaunchRocks_Step_Case1 @ case 1
+	.4byte .LAnimTask_EruptionLaunchRocks_Step_Case2 @ case 2
+	.4byte .LAnimTask_EruptionLaunchRocks_Step_Case3 @ case 3
+	.4byte .LAnimTask_EruptionLaunchRocks_Step_Case4 @ case 4
+	.4byte .LAnimTask_EruptionLaunchRocks_Step_Case5 @ case 5
+	.4byte .LAnimTask_EruptionLaunchRocks_Step_Case6 @ case 6
+.LAnimTask_EruptionLaunchRocks_Step_Case0:
 	ldrh r1, [r4, #0x26]
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -847,7 +847,7 @@ _08109D6C:
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
-_08109D92:
+.LAnimTask_EruptionLaunchRocks_Step_Case1:
 	ldrh r0, [r4, #0xa]
 	adds r0, #1
 	strh r0, [r4, #0xa]
@@ -938,7 +938,7 @@ _08109E18:
 	.align 2, 0
 _08109E3C: .4byte 0x020205AC
 _08109E40: .4byte 0x0000FFFD
-_08109E44:
+.LAnimTask_EruptionLaunchRocks_Step_Case2:
 	ldrh r0, [r4, #0xa]
 	adds r0, #1
 	strh r0, [r4, #0xa]
@@ -988,7 +988,7 @@ _08109E9E:
 	movs r0, #0
 	strh r0, [r4, #0xa]
 	b _08109FE0
-_08109EA4:
+.LAnimTask_EruptionLaunchRocks_Step_Case3:
 	adds r0, r4, #0
 	bl UpdateEruptAnimTask
 	lsls r0, r0, #0x18
@@ -1003,7 +1003,7 @@ _08109EB2:
 	movs r2, #6
 	bl CreateEruptionLaunchRocks
 	b _08109FE0
-_08109EC2:
+.LAnimTask_EruptionLaunchRocks_Step_Case4:
 	ldrh r0, [r4, #0xa]
 	adds r0, #1
 	strh r0, [r4, #0xa]
@@ -1112,7 +1112,7 @@ _08109F88:
 	b _08109FE0
 	.align 2, 0
 _08109F94: .4byte 0x020205AC
-_08109F98:
+.LAnimTask_EruptionLaunchRocks_Step_Case5:
 	movs r1, #0x12
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
@@ -1155,7 +1155,7 @@ _08109FE0:
 	b _08109FFA
 	.align 2, 0
 _08109FE8: .4byte 0x020205AC
-_08109FEC:
+.LAnimTask_EruptionLaunchRocks_Step_Case6:
 	movs r1, #0x14
 	ldrsh r0, [r4, r1]
 	cmp r0, #0

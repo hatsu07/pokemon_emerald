@@ -1532,14 +1532,14 @@ _081A03DC:
 	.align 2, 0
 _081A03E8: .4byte 0x081A03EC
 _081A03EC: @ jump table
-	.4byte _081A0408 @ case 0
-	.4byte _081A0424 @ case 1
-	.4byte _081A04A0 @ case 2
-	.4byte _081A04E8 @ case 3
-	.4byte _081A0514 @ case 4
+	.4byte .LCreateMenuWithAnswers_Case0 @ case 0
+	.4byte .LCreateMenuWithAnswers_Case1 @ case 1
+	.4byte .LCreateMenuWithAnswers_Case2 @ case 2
+	.4byte .LCreateMenuWithAnswers_Case3 @ case 3
+	.4byte .LCreateMenuWithAnswers_Case4 @ case 4
 	.4byte _081A054C @ case 5
-	.4byte _081A0530 @ case 6
-_081A0408:
+	.4byte .LCreateMenuWithAnswers_Case6 @ case 6
+.LCreateMenuWithAnswers_Case0:
 	movs r0, #0x12
 	mov sl, r0
 	movs r5, #8
@@ -1553,7 +1553,7 @@ _081A0408:
 	.align 2, 0
 _081A041C: .4byte 0x085CAB0D
 _081A0420: .4byte 0x085CAB13
-_081A0424:
+.LCreateMenuWithAnswers_Case1:
 	movs r7, #3
 	movs r0, #0x12
 	mov sl, r0
@@ -1615,7 +1615,7 @@ _081A0448:
 _081A0494: .4byte 0x082EA31C
 _081A0498: .4byte 0x03005AF0
 _081A049C: .4byte gApprenticeData_085DC228
-_081A04A0:
+.LCreateMenuWithAnswers_Case2:
 	movs r0, #0x12
 	mov sl, r0
 	movs r5, #8
@@ -1651,7 +1651,7 @@ _081A04BC:
 _081A04DC: .4byte 0x03005AF0
 _081A04E0: .4byte 0x03006030
 _081A04E4: .4byte 0x082EA31C
-_081A04E8:
+.LCreateMenuWithAnswers_Case3:
 	movs r0, #0x11
 	mov sl, r0
 	movs r5, #8
@@ -1672,7 +1672,7 @@ _081A04E8:
 	.align 2, 0
 _081A050C: .4byte 0x03006030
 _081A0510: .4byte 0x082EACC4
-_081A0514:
+.LCreateMenuWithAnswers_Case4:
 	movs r0, #0x12
 	mov sl, r0
 	movs r5, #8
@@ -1686,7 +1686,7 @@ _081A0514:
 	.align 2, 0
 _081A0528: .4byte 0x085CC47F
 _081A052C: .4byte 0x085CC486
-_081A0530:
+.LCreateMenuWithAnswers_Case6:
 	movs r0, #0x14
 	mov sl, r0
 	movs r5, #8

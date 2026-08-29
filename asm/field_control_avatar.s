@@ -761,33 +761,33 @@ _0809BD68:
 _0809BD78: .4byte 0x0809BD7C
 _0809BD7C: @ jump table
 	.4byte _0809BE08 @ case 0
-	.4byte _0809BDA0 @ case 1
-	.4byte _0809BDA8 @ case 2
-	.4byte _0809BDAE @ case 3
-	.4byte _0809BDB4 @ case 4
-	.4byte _0809BDBA @ case 5
-	.4byte _0809BDBA @ case 6
-	.4byte _0809BDBA @ case 7
-	.4byte _0809BDE8 @ case 8
-_0809BDA0:
+	.4byte .LGetInteractedBackgroundEventScript_Case1 @ case 1
+	.4byte .LGetInteractedBackgroundEventScript_Case2 @ case 2
+	.4byte .LGetInteractedBackgroundEventScript_Case3 @ case 3
+	.4byte .LGetInteractedBackgroundEventScript_Case4 @ case 4
+	.4byte .LGetInteractedBackgroundEventScript_Case5_6_7 @ case 5
+	.4byte .LGetInteractedBackgroundEventScript_Case5_6_7 @ case 6
+	.4byte .LGetInteractedBackgroundEventScript_Case5_6_7 @ case 7
+	.4byte .LGetInteractedBackgroundEventScript_Case8 @ case 8
+.LGetInteractedBackgroundEventScript_Case1:
 	cmp r5, #2
 	beq _0809BE08
 _0809BDA4:
 	movs r0, #0
 	b _0809BE0A
-_0809BDA8:
+.LGetInteractedBackgroundEventScript_Case2:
 	cmp r5, #1
 	beq _0809BE08
 	b _0809BDA4
-_0809BDAE:
+.LGetInteractedBackgroundEventScript_Case3:
 	cmp r5, #4
 	beq _0809BE08
 	b _0809BDA4
-_0809BDB4:
+.LGetInteractedBackgroundEventScript_Case4:
 	cmp r5, #3
 	beq _0809BE08
 	b _0809BDA4
-_0809BDBA:
+.LGetInteractedBackgroundEventScript_Case5_6_7:
 	ldr r1, _0809BDDC
 	lsrs r0, r2, #0x10
 	movs r3, #0xfa
@@ -808,7 +808,7 @@ _0809BDBA:
 _0809BDDC: .4byte 0x02037280
 _0809BDE0: .4byte 0x02037282
 _0809BDE4: .4byte 0x08242D49
-_0809BDE8:
+.LGetInteractedBackgroundEventScript_Case8:
 	cmp r5, #2
 	bne _0809BDA4
 	ldr r0, _0809BE00
