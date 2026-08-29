@@ -2135,8 +2135,8 @@ ItemId_GetHoldEffectParam: @ 0x080D6D68
 _080D6D88: .4byte 0x0855CEE8
 	thumb_func_end ItemId_GetHoldEffectParam
 
-	thumb_func_start sub_080D6D8C
-sub_080D6D8C: @ 0x080D6D8C
+	thumb_func_start ItemId_GetDescription
+ItemId_GetDescription: @ 0x080D6D8C
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2154,7 +2154,7 @@ sub_080D6D8C: @ 0x080D6D8C
 	bx r1
 	.align 2, 0
 _080D6DAC: .4byte 0x0855CEE8
-	thumb_func_end sub_080D6D8C
+	thumb_func_end ItemId_GetDescription
 
 	thumb_func_start ItemId_GetImportance
 ItemId_GetImportance: @ 0x080D6DB0

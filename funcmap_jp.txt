@@ -7338,7 +7338,7 @@ item.s
 080d6d1c item.s sub_080d6d1c
 080d6d40 item.s ItemId_GetHoldEffect
 080d6d68 item.s ItemId_GetHoldEffectParam
-080d6d8c item.s sub_080d6d8c
+080d6d8c item.s ItemId_GetDescription
 080d6db0 item.s ItemId_GetImportance
 080d6dd4 item.s ItemId_GetPocket
 080d6df8 item.s sub_080d6df8
