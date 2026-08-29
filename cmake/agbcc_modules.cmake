@@ -464,4 +464,6 @@ add_agbcc_module(WALDA_PHRASE_MATCHING walda_phrase)
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT DIRECTION_ACTIONS BATCH439
 add_agbcc_module(EVENT_OBJECT_DIRECTION_ACTIONS event_object_movement_direction_actions)
+add_agbcc_module(EVENT_OBJECT_DIRECTION_ACTIONS_STANDARD event_object_movement_direction_actions_standard)
+add_agbcc_module(EVENT_OBJECT_DIRECTION_ACTIONS_ACRO event_object_movement_direction_actions_acro)
 # END MATCHING AGBCC EVENT_OBJECT DIRECTION_ACTIONS BATCH439
