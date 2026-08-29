@@ -3712,8 +3712,8 @@ _080EB468:
 	bx r0
 	thumb_func_end SecretBasePerStepCallback
 
-	thumb_func_start sub_080EB470
-sub_080EB470: @ 0x080EB470
+	thumb_func_start SetSecretBaseDataAndLanguage
+SetSecretBaseDataAndLanguage: @ 0x080EB470
 	push {r4, r5, r6, lr}
 	adds r3, r0, #0
 	adds r4, r2, #0
@@ -3757,7 +3757,7 @@ _080EB4BC: .4byte 0x03005AEC
 _080EB4C0: .4byte 0x00001A9C
 _080EB4C4: .4byte 0x00001A9D
 _080EB4C8: .4byte 0x00001AA9
-	thumb_func_end sub_080EB470
+	thumb_func_end SetSecretBaseDataAndLanguage
 
 	thumb_func_start SecretBasesHaveSameTrainerId
 SecretBasesHaveSameTrainerId: @ 0x080EB4CC
@@ -4057,7 +4057,7 @@ _080EB6D0:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl sub_080EB470
+	bl SetSecretBaseDataAndLanguage
 	adds r0, r4, #0
 	b _080EB6E0
 _080EB6DE:
