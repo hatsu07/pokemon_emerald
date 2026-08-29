@@ -4502,7 +4502,7 @@ MovementType_WanderAround_Step1: @ 0x0808EDD0
 MovementType_WanderAround_Step2: @ 0x0808EDFC
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808EE30
@@ -4621,7 +4621,7 @@ MovementType_WanderAround_Step6: @ 0x0808EED4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808EEF2
@@ -5256,7 +5256,7 @@ MovementType_LookAround_Step2: @ 0x0808F338
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808F36E
@@ -5435,7 +5435,7 @@ MovementType_WanderUpAndDown_Step1: @ 0x0808F44C
 MovementType_WanderUpAndDown_Step2: @ 0x0808F478
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808F4AC
@@ -5554,7 +5554,7 @@ MovementType_WanderUpAndDown_Step6: @ 0x0808F550
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808F56E
@@ -5657,7 +5657,7 @@ MovementType_WanderLeftAndRight_Step1: @ 0x0808F5D0
 MovementType_WanderLeftAndRight_Step2: @ 0x0808F5FC
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808F630
@@ -5776,7 +5776,7 @@ MovementType_WanderLeftAndRight_Step6: @ 0x0808F6D4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808F6F2
@@ -5865,7 +5865,7 @@ MovementType_FaceDirection_Step0: @ 0x0808F740
 MovementType_FaceDirection_Step1: @ 0x0808F76C
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0808F77E
@@ -6051,7 +6051,7 @@ _0808F8B2:
 MovementType_BerryTreeGrowth_Step1: @ 0x0808F8B8
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0808F8CA
@@ -6283,7 +6283,7 @@ MovementType_FaceDownAndUp_Step2: @ 0x0808FA44
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808FA7A
@@ -6463,7 +6463,7 @@ MovementType_FaceLeftAndRight_Step2: @ 0x0808FB84
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808FBBA
@@ -6643,7 +6643,7 @@ MovementType_FaceUpAndLeft_Step2: @ 0x0808FCC4
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808FCFA
@@ -6823,7 +6823,7 @@ MovementType_FaceUpAndRight_Step2: @ 0x0808FE04
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808FE3A
@@ -7003,7 +7003,7 @@ MovementType_FaceDownAndLeft_Step2: @ 0x0808FF44
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808FF7A
@@ -7183,7 +7183,7 @@ MovementType_FaceDownAndRight_Step2: @ 0x08090084
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080900BA
@@ -7363,7 +7363,7 @@ MovementType_FaceDownUpAndLeft_Step2: @ 0x080901C4
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080901FA
@@ -7543,7 +7543,7 @@ MovementType_FaceDownUpAndRight_Step2: @ 0x08090304
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0809033A
@@ -7723,7 +7723,7 @@ MovementType_FaceUpLeftAndRight_Step2: @ 0x08090444
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0809047A
@@ -7905,7 +7905,7 @@ MovementType_FaceDownLeftAndRight_Step2: @ 0x08090584
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080905BA
@@ -8070,7 +8070,7 @@ MovementType_RotateCounterclockwise_Step0: @ 0x08090684
 MovementType_RotateCounterclockwise_Step1: @ 0x080906B0
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080906CA
@@ -8219,7 +8219,7 @@ MovementType_RotateClockwise_Step0: @ 0x08090788
 MovementType_RotateClockwise_Step1: @ 0x080907B4
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080907CE
@@ -8479,7 +8479,7 @@ MovementType_WalkBackAndForth_Step3: @ 0x08090990
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080909AE
@@ -8605,7 +8605,7 @@ MovementType_WalkSequence_Step2: @ 0x08090A80
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08090A9E
@@ -10687,7 +10687,7 @@ MovementType_CopyPlayer_Step2: @ 0x08091890
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080918AE
@@ -11669,7 +11669,7 @@ MovementType_Hidden_Step0: @ 0x0809201C
 MovementType_MoveInPlace_Step1: @ 0x08092028
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0809203A
@@ -12021,7 +12021,7 @@ MovementType_Invisible_Step0: @ 0x08092248
 MovementType_Invisible_Step1: @ 0x0809227C
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_08093234
+	bl EventObjectExecSingleMovementAction
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0809228E

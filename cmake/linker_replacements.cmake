@@ -441,7 +441,8 @@ replace_linker_text_placement(
 string(CONCAT EVENT_OBJECT_SINGLE_MOVEMENT_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/event_object_movement_before_direction_actions.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_direction_actions.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_direction_actions_before_set_single_movement.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_direction_actions_standard.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_face_opposite_direction.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_direction_actions_acro.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_get_opposite_direction.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_facing_direction_pair.o(.text);
     ${C_BUILD_DIR}/event_object_movement_state_to_direction.o(.text);
-    ${ASM_BUILD_DIR}/event_object_movement_after_direction_actions_before_set_single_movement.o(.text.event_object_direction_actions_suffix);\\n"
+    ${C_BUILD_DIR}/event_object_movement_exec_held_action.o(.text);
+    ${C_BUILD_DIR}/event_object_movement_exec_single_action.o(.text);\\n"
     "        ${C_BUILD_DIR}/event_object_set_single_movement.o(.text);\\n"
     "        ${ASM_BUILD_DIR}/event_object_movement_after_set_single_movement_before_init_movement_delay.o(.text);\n        ${C_BUILD_DIR}/event_object_init_movement_delay.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_init_movement_delay_before_init_figure8_sprite.o(.text);\n        ${C_BUILD_DIR}/event_object_init_figure8_sprite.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_init_figure8_sprite.o(.text);")
 replace_linker_text_placement(

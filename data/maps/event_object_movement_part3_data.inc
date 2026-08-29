@@ -773,10 +773,11 @@ gEventObjectMovementData_084E6093:
 gStateToDirectionTable: @ 0x084E6093
 	.byte 0x02, 0x01, 0x04, 0x03, 0x01, 0x02, 0x03, 0x04, 0x04, 0x03, 0x01, 0x02, 0x03, 0x04, 0x02, 0x01
 	.byte 0x00
-	@ pret/pokeemerald-jp direct xref for 0x084E60A4: event_object_movement.s: sub_0809321C, sub_08093258
+	@ Movement-action dispatch table used by the held and single movement executors.
 	.globl gEventObjectMovementData_084E60A4
 gEventObjectMovementData_084E60A4:
 	@ confirmed contiguous ROM pointer table: 158 entries from this address
+.globl gMovementActionFuncTablePointers
 gMovementActionFuncTablePointers: @ 0x084E60A4
 	@ 158-entry movement action dispatch table used by EventObjectExecHeldMovementAction.
 	.4byte sMovementActionFuncs_FaceDown @ movement action 0
