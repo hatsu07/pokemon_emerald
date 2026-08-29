@@ -8372,19 +8372,19 @@ field_poison.s
 080f9ee4 field_poison.s Task_WhiteOut
 080f9fbc field_poison.s ExecuteWhiteOut
 080f9fd4 field_poison.s DoPoisonFieldEffect
-080fa058 field_poison.s sub_080FA058
+080fa058 field_poison.s GetMonSizeHash
 080fa0fc field_poison.s sub_080FA0FC
-080fa12c field_poison.s sub_080FA12C
+080fa12c field_poison.s GetMonSize
 080fa1a0 field_poison.s sub_080FA1A0
 080fa1f0 field_poison.s sub_080FA1F0
 080fa280 field_poison.s sub_080FA280
 080fa2ec field_poison.s sub_080FA2EC
 080fa300 field_poison.s sub_080FA300
-080fa31c field_poison.s sub_080FA31C
+080fa31c field_poison.s CompareSeedotSize
 080fa344 field_poison.s sub_080FA344
 080fa358 field_poison.s sub_080FA358
-080fa374 field_poison.s sub_080FA374
-080fa3a0 field_poison.s sub_080FA3A0
+080fa374 field_poison.s CompareLotadSize
+080fa3a0 field_poison.s GiveGiftRibbonToParty
 fldeff_misc.s
 080fa43c fldeff_misc.s sub_080FA43C_jp
 080fa464 fldeff_misc.s sub_080FA464_jp
@@ -10494,9 +10494,9 @@ fldeff_rocksmash.s
 08135718 fldeff_rocksmash.s sub_08135718_jp
 08135738 fldeff_rocksmash.s FldEff_UseRockSmash
 08135768 fldeff_rocksmash.s sub_08135768_jp
-08135780 fldeff_rocksmash.s sub_08135780
+08135780 fldeff_rocksmash.s SetUpFieldMove_Dig
 081357b4 fldeff_rocksmash.s sub_081357B4
-081357d4 fldeff_rocksmash.s sub_081357D4
+081357d4 fldeff_rocksmash.s FldEff_UseDig
 08135810 fldeff_rocksmash.s sub_08135810
 pokeblock.spokeblock.s
 08135850 pokeblock.spokeblock.s sub_08135850

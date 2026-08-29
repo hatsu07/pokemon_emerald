@@ -305,7 +305,7 @@ gPartyMenuData_085E1636: @ 0x085E1636
 	.4byte TYPE_ELECTRIC
 	.4byte SetUpFieldMove_Teleport
 	.4byte TYPE_ELECTRIC
-	.4byte sub_08135780
+	.4byte SetUpFieldMove_Dig
 	.4byte TYPE_ELECTRIC
 	.4byte SetUpFieldMove_SecretPower
 	.4byte TYPE_ELECTRIC

@@ -385,8 +385,8 @@ sub_08135768: @ 0x08135768
 	.align 2, 0
 	thumb_func_end sub_08135768
 
-	thumb_func_start sub_08135780
-sub_08135780: @ 0x08135780
+	thumb_func_start SetUpFieldMove_Dig
+SetUpFieldMove_Dig: @ 0x08135780
 	push {lr}
 	bl CanUseEscapeRopeOnCurrMap
 	lsls r0, r0, #0x18
@@ -411,7 +411,7 @@ _081357A4: .4byte 0x03005B10
 _081357A8: .4byte 0x081B53D9
 _081357AC: .4byte 0x0203CBB8
 _081357B0: .4byte 0x081357B5
-	thumb_func_end sub_08135780
+	thumb_func_end SetUpFieldMove_Dig
 
 	thumb_func_start sub_081357B4
 sub_081357B4: @ 0x081357B4
@@ -430,8 +430,8 @@ sub_081357B4: @ 0x081357B4
 _081357D0: .4byte 0x020388A8
 	thumb_func_end sub_081357B4
 
-	thumb_func_start sub_081357D4
-sub_081357D4: @ 0x081357D4
+	thumb_func_start FldEff_UseDig
+FldEff_UseDig: @ 0x081357D4
 	push {lr}
 	bl oei_task_add
 	lsls r0, r0, #0x18
@@ -458,7 +458,7 @@ _08135800:
 	.align 2, 0
 _08135808: .4byte 0x03005B60
 _0813580C: .4byte 0x08135811
-	thumb_func_end sub_081357D4
+	thumb_func_end FldEff_UseDig
 
 	thumb_func_start sub_08135810
 sub_08135810: @ 0x08135810

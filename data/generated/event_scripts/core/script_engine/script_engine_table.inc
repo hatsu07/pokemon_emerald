@@ -385,9 +385,9 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x075, CreateAvailableDecorationsMenu
 	script_special_handler 0x076, ScrSpecial_TraderDoDecorationTrade
 	script_special_handler 0x077, sub_080FA300
-	script_special_handler 0x078, sub_080FA31C
+	script_special_handler 0x078, CompareSeedotSize
 	script_special_handler 0x079, sub_080FA358
-	script_special_handler 0x07A, sub_080FA374
+	script_special_handler 0x07A, CompareLotadSize
 	script_special_handler 0x07B, TV_PutNameRaterShowOnTheAirIfNicknameChanged
 	script_special_handler 0x07C, TV_CopyNicknameToStringVar1AndEnsureTerminated
 	script_special_handler 0x07D, TV_CheckMonOTIDEqualsPlayerID

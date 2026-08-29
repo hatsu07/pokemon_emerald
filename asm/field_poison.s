@@ -331,8 +331,8 @@ _080FA04E:
 	.align 2, 0
 	thumb_func_end DoPoisonFieldEffect
 
-	thumb_func_start sub_080FA058
-sub_080FA058: @ 0x080FA058
+	thumb_func_start GetMonSizeHash
+GetMonSizeHash: @ 0x080FA058
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -408,7 +408,7 @@ sub_080FA058: @ 0x080FA058
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080FA058
+	thumb_func_end GetMonSizeHash
 
 	thumb_func_start sub_080FA0FC
 sub_080FA0FC: @ 0x080FA0FC
@@ -441,8 +441,8 @@ _080FA128:
 	bx r1
 	thumb_func_end sub_080FA0FC
 
-	thumb_func_start sub_080FA12C
-sub_080FA12C: @ 0x080FA12C
+	thumb_func_start GetMonSize
+GetMonSize: @ 0x080FA12C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r6, r1, #0
@@ -494,7 +494,7 @@ sub_080FA12C: @ 0x080FA12C
 	bx r1
 	.align 2, 0
 _080FA19C: .4byte 0x085694D0
-	thumb_func_end sub_080FA12C
+	thumb_func_end GetMonSize
 
 	thumb_func_start sub_080FA1A0
 sub_080FA1A0: @ 0x080FA1A0
@@ -572,16 +572,16 @@ _080FA234: .4byte 0x02024190
 _080FA238:
 	mov r4, sp
 	adds r0, r5, #0
-	bl sub_080FA058
+	bl GetMonSizeHash
 	strh r0, [r4]
 	mov r0, sp
 	ldrh r1, [r0]
 	adds r0, r6, #0
-	bl sub_080FA12C
+	bl GetMonSize
 	adds r5, r0, #0
 	ldrh r1, [r7]
 	adds r0, r6, #0
-	bl sub_080FA12C
+	bl GetMonSize
 	adds r4, r0, #0
 	ldr r0, _080FA270
 	adds r1, r5, #0
@@ -614,7 +614,7 @@ sub_080FA280: @ 0x080FA280
 	lsrs r4, r4, #0x10
 	ldrh r1, [r5]
 	adds r0, r4, #0
-	bl sub_080FA12C
+	bl GetMonSize
 	adds r1, r0, #0
 	ldr r0, _080FA2C0
 	bl sub_080FA1A0
@@ -682,8 +682,8 @@ sub_080FA300: @ 0x080FA300
 _080FA318: .4byte 0x00004047
 	thumb_func_end sub_080FA300
 
-	thumb_func_start sub_080FA31C
-sub_080FA31C: @ 0x080FA31C
+	thumb_func_start CompareSeedotSize
+CompareSeedotSize: @ 0x080FA31C
 	push {r4, lr}
 	ldr r0, _080FA33C
 	bl GetVarPointer
@@ -701,7 +701,7 @@ sub_080FA31C: @ 0x080FA31C
 	.align 2, 0
 _080FA33C: .4byte 0x00004047
 _080FA340: .4byte 0x02037290
-	thumb_func_end sub_080FA31C
+	thumb_func_end CompareSeedotSize
 
 	thumb_func_start InitLotadSizeRecord
 InitLotadSizeRecord: @ 0x080FA344
@@ -731,8 +731,8 @@ _080FA36C: .4byte 0x0000404F
 _080FA370: .4byte 0x00000127
 	thumb_func_end sub_080FA358
 
-	thumb_func_start sub_080FA374
-sub_080FA374: @ 0x080FA374
+	thumb_func_start CompareLotadSize
+CompareLotadSize: @ 0x080FA374
 	push {r4, lr}
 	ldr r0, _080FA394
 	bl GetVarPointer
@@ -750,10 +750,10 @@ sub_080FA374: @ 0x080FA374
 _080FA394: .4byte 0x0000404F
 _080FA398: .4byte 0x02037290
 _080FA39C: .4byte 0x00000127
-	thumb_func_end sub_080FA374
+	thumb_func_end CompareLotadSize
 
-	thumb_func_start sub_080FA3A0
-sub_080FA3A0: @ 0x080FA3A0
+	thumb_func_start GiveGiftRibbonToParty
+GiveGiftRibbonToParty: @ 0x080FA3A0
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -826,4 +826,4 @@ _080FA42C: .4byte 0x03005AEC
 _080FA430: .4byte 0x000031A8
 _080FA434: .4byte 0x02024190
 _080FA438: .4byte 0x0000089B
-	thumb_func_end sub_080FA3A0
+	thumb_func_end GiveGiftRibbonToParty
