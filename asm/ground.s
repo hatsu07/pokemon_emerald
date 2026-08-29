@@ -1738,8 +1738,8 @@ _08115F18: .4byte 0x02022AD4
 _08115F1C: .4byte 0x02022AD6
 	thumb_func_end AnimTask_PositionFissureBgOnBattler
 
-	thumb_func_start sub_08115F20
-sub_08115F20: @ 0x08115F20
+	thumb_func_start WaitForFissureCompletion
+WaitForFissureCompletion: @ 0x08115F20
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1782,5 +1782,5 @@ _08115F6C:
 	.align 2, 0
 _08115F74: .4byte 0x02022AD4
 _08115F78: .4byte 0x02022AD6
-	thumb_func_end sub_08115F20
+	thumb_func_end WaitForFissureCompletion
 
