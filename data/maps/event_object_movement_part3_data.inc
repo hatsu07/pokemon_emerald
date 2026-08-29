@@ -760,6 +760,7 @@ gOppositeDirections: @ 0x084E607B
 	@ pret/pokeemerald-jp direct xref for 0x084E6083: event_object_movement.s: zffu_offset_calc
 	.globl gEventObjectMovementData_084E6083
 gEventObjectMovementData_084E6083:
+.globl gFacingDirectionPairOffsets
 gFacingDirectionPairOffsets: @ 0x084E6083
 	.byte 0x02, 0x01, 0x04, 0x03
 	.byte 0x01, 0x02, 0x03, 0x04
@@ -768,6 +769,7 @@ gFacingDirectionPairOffsets: @ 0x084E6083
 	@ pret/pokeemerald-jp direct xref for 0x084E6093: event_object_movement.s: state_to_direction
 	.globl gEventObjectMovementData_084E6093
 gEventObjectMovementData_084E6093:
+.globl gStateToDirectionTable
 gStateToDirectionTable: @ 0x084E6093
 	.byte 0x02, 0x01, 0x04, 0x03, 0x01, 0x02, 0x03, 0x04, 0x04, 0x03, 0x01, 0x02, 0x03, 0x04, 0x02, 0x01
 	.byte 0x00

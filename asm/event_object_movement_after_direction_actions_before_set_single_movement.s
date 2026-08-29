@@ -1277,59 +1277,7 @@ _08092C70:
 
 .section .text.event_object_direction_actions_suffix, "ax", %progbits
 
-	thumb_func_start zffu_offset_calc
-zffu_offset_calc: @ 0x080931A4
-	lsls r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	ldr r2, _080931B8
-	lsrs r0, r0, #0x16
-	subs r0, #5
-	adds r1, r1, r0
-	adds r1, r1, r2
-	ldrb r0, [r1]
-	bx lr
-	.align 2, 0
-_080931B8: .4byte gEventObjectMovementData_084E6083
-	thumb_func_end zffu_offset_calc
 
-	thumb_func_start state_to_direction
-state_to_direction: @ 0x080931BC
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r1, #0
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	cmp r1, #0
-	beq _080931DC
-	cmp r2, #0
-	beq _080931DC
-	cmp r1, #4
-	bhi _080931DC
-	cmp r2, #4
-	bls _080931E0
-_080931DC:
-	movs r0, #0
-	b _080931F2
-_080931E0:
-	adds r1, r2, #0
-	bl zffu_offset_calc
-	ldr r2, _080931F8
-	lsls r1, r4, #2
-	subs r1, #5
-	adds r0, r0, r1
-	adds r0, r0, r2
-	ldrb r0, [r0]
-_080931F2:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080931F8: .4byte gEventObjectMovementData_084E6093
-	thumb_func_end state_to_direction
 
 	thumb_func_start EventObjectExecHeldMovementAction
 EventObjectExecHeldMovementAction: @ 0x080931FC
