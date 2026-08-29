@@ -376,7 +376,7 @@ ShowEasyChatScreen: @ 0x0811AD40
 	ldrh r0, [r0]
 	cmp r0, #0x14
 	bls _0811AD4E
-	b _0811B024
+	b .LShowEasyChatScreen_Case16
 _0811AD4E:
 	lsls r0, r0, #2
 	ldr r1, _0811AD5C
@@ -403,7 +403,7 @@ _0811AD60: @ jump table
 	.4byte .LShowEasyChatScreen_Case13 @ case 13
 	.4byte .LShowEasyChatScreen_Case14 @ case 14
 	.4byte .LShowEasyChatScreen_Case15 @ case 15
-	.4byte _0811B024 @ case 16
+	.4byte .LShowEasyChatScreen_Case16 @ case 16
 	.4byte .LShowEasyChatScreen_Case17 @ case 17
 	.4byte .LShowEasyChatScreen_Case18 @ case 18
 	.4byte .LShowEasyChatScreen_Case19 @ case 19
@@ -691,7 +691,7 @@ _0811B012:
 	adds r1, r4, #0
 	adds r3, r5, #0
 	bl DoEasyChatScreen
-_0811B024:
+.LShowEasyChatScreen_Case16:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -4438,7 +4438,7 @@ RunEasyChatFunction: @ 0x0811CA30
 	ldrh r0, [r0, #4]
 	cmp r0, #0x22
 	bls _0811CA3E
-	b _0811CB8E
+	b .LRunEasyChatFunction_Case0_24_25_26_27_28
 _0811CA3E:
 	lsls r0, r0, #2
 	ldr r1, _0811CA4C
@@ -4449,7 +4449,7 @@ _0811CA3E:
 _0811CA48: .4byte 0x02039DE8
 _0811CA4C: .4byte 0x0811CA50
 _0811CA50: @ jump table
-	.4byte _0811CB8E @ case 0
+	.4byte .LRunEasyChatFunction_Case0_24_25_26_27_28 @ case 0
 	.4byte .LRunEasyChatFunction_Case1 @ case 1
 	.4byte .LRunEasyChatFunction_Case2 @ case 2
 	.4byte .LRunEasyChatFunction_Case3 @ case 3
@@ -4473,11 +4473,11 @@ _0811CA50: @ jump table
 	.4byte .LRunEasyChatFunction_Case21 @ case 21
 	.4byte .LRunEasyChatFunction_Case22 @ case 22
 	.4byte .LRunEasyChatFunction_Case23 @ case 23
-	.4byte _0811CB8E @ case 24
-	.4byte _0811CB8E @ case 25
-	.4byte _0811CB8E @ case 26
-	.4byte _0811CB8E @ case 27
-	.4byte _0811CB8E @ case 28
+	.4byte .LRunEasyChatFunction_Case0_24_25_26_27_28 @ case 24
+	.4byte .LRunEasyChatFunction_Case0_24_25_26_27_28 @ case 25
+	.4byte .LRunEasyChatFunction_Case0_24_25_26_27_28 @ case 26
+	.4byte .LRunEasyChatFunction_Case0_24_25_26_27_28 @ case 27
+	.4byte .LRunEasyChatFunction_Case0_24_25_26_27_28 @ case 28
 	.4byte .LRunEasyChatFunction_Case29 @ case 29
 	.4byte .LRunEasyChatFunction_Case30 @ case 30
 	.4byte .LRunEasyChatFunction_Case31 @ case 31
@@ -4574,7 +4574,7 @@ _0811CB88:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	b _0811CB90
-_0811CB8E:
+.LRunEasyChatFunction_Case0_24_25_26_27_28:
 	movs r0, #0
 _0811CB90:
 	pop {r1}
@@ -7630,7 +7630,7 @@ DrawLowerWindowFrame: @ 0x0811E2F0
 	bl FillBgTilemapBufferRect_Palette0
 	cmp r4, #0x16
 	bls _0811E312
-	b _0811E42E
+	b .LDrawLowerWindowFrame_Case0
 _0811E312:
 	lsls r0, r4, #2
 	ldr r1, _0811E31C
@@ -7640,7 +7640,7 @@ _0811E312:
 	.align 2, 0
 _0811E31C: .4byte 0x0811E320
 _0811E320: @ jump table
-	.4byte _0811E42E @ case 0
+	.4byte .LDrawLowerWindowFrame_Case0 @ case 0
 	.4byte .LDrawLowerWindowFrame_Case1 @ case 1
 	.4byte .LDrawLowerWindowFrame_Case2 @ case 2
 	.4byte .LDrawLowerWindowFrame_Case3 @ case 3
@@ -7695,7 +7695,7 @@ _0811E320: @ jump table
 _0811E3AA:
 	movs r3, #2
 	bl BufferLowerWindowFrame
-	b _0811E42E
+	b .LDrawLowerWindowFrame_Case0
 .LDrawLowerWindowFrame_Case11:
 	movs r0, #1
 	movs r1, #0xa
@@ -7738,35 +7738,35 @@ _0811E3AA:
 _0811E3F0:
 	movs r3, #0xa
 	bl BufferLowerWindowFrame
-	b _0811E42E
+	b .LDrawLowerWindowFrame_Case0
 .LDrawLowerWindowFrame_Case9_19:
 	movs r0, #1
 	movs r1, #0xb
 	movs r2, #0x17
 	movs r3, #8
 	bl BufferLowerWindowFrame
-	b _0811E42E
+	b .LDrawLowerWindowFrame_Case0
 .LDrawLowerWindowFrame_Case8_20:
 	movs r0, #1
 	movs r1, #0xc
 	movs r2, #0x17
 	movs r3, #6
 	bl BufferLowerWindowFrame
-	b _0811E42E
+	b .LDrawLowerWindowFrame_Case0
 .LDrawLowerWindowFrame_Case7_21:
 	movs r0, #1
 	movs r1, #0xd
 	movs r2, #0x17
 	movs r3, #4
 	bl BufferLowerWindowFrame
-	b _0811E42E
+	b .LDrawLowerWindowFrame_Case0
 .LDrawLowerWindowFrame_Case22:
 	movs r0, #1
 	movs r1, #0xe
 	movs r2, #0x17
 	movs r3, #2
 	bl BufferLowerWindowFrame
-_0811E42E:
+.LDrawLowerWindowFrame_Case0:
 	movs r0, #1
 	bl CopyBgTilemapBufferToVram
 	add sp, #8
@@ -11139,7 +11139,7 @@ IsEasyChatIndexAndGroupUnlocked: @ 0x0811FCB8
 	lsls r1, r1, #0x18
 	lsrs r2, r1, #0x18
 	cmp r2, #0x15
-	bhi _0811FD6E
+	bhi .LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17
 	lsls r0, r2, #2
 	ldr r1, _0811FCD0
 	adds r0, r0, r1
@@ -11149,25 +11149,25 @@ IsEasyChatIndexAndGroupUnlocked: @ 0x0811FCB8
 _0811FCD0: .4byte 0x0811FCD4
 _0811FCD4: @ jump table
 	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case0 @ case 0
-	.4byte _0811FD6E @ case 1
-	.4byte _0811FD6E @ case 2
-	.4byte _0811FD6E @ case 3
-	.4byte _0811FD6E @ case 4
-	.4byte _0811FD6E @ case 5
-	.4byte _0811FD6E @ case 6
-	.4byte _0811FD6E @ case 7
-	.4byte _0811FD6E @ case 8
-	.4byte _0811FD6E @ case 9
-	.4byte _0811FD6E @ case 10
-	.4byte _0811FD6E @ case 11
-	.4byte _0811FD6E @ case 12
-	.4byte _0811FD6E @ case 13
-	.4byte _0811FD6E @ case 14
-	.4byte _0811FD6E @ case 15
-	.4byte _0811FD6E @ case 16
-	.4byte _0811FD6E @ case 17
-	.4byte _0811FD5C @ case 18
-	.4byte _0811FD5C @ case 19
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 1
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 2
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 3
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 4
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 5
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 6
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 7
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 8
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 9
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 10
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 11
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 12
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 13
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 14
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 15
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 16
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 17
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case18_19 @ case 18
+	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case18_19 @ case 19
 	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case20 @ case 20
 	.4byte .LIsEasyChatIndexAndGroupUnlocked_Case21 @ case 21
 .LIsEasyChatIndexAndGroupUnlocked_Case0:
@@ -11184,14 +11184,14 @@ _0811FCD4: @ jump table
 	adds r0, r4, #0
 	bl GetFooterOptionXOffset
 	cmp r0, #0
-	beq _0811FD5C
+	beq .LIsEasyChatIndexAndGroupUnlocked_Case18_19
 	adds r0, r4, #0
 	bl HoennToNationalOrder
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	movs r1, #0
 	bl GetSetPokedexFlag
-_0811FD5C:
+.LIsEasyChatIndexAndGroupUnlocked_Case18_19:
 	movs r0, #1
 	b _0811FD80
 .LIsEasyChatIndexAndGroupUnlocked_Case20:
@@ -11201,7 +11201,7 @@ _0811FD5C:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	b _0811FD80
-_0811FD6E:
+.LIsEasyChatIndexAndGroupUnlocked_Case1_2_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17:
 	ldr r1, _0811FD88
 	lsls r0, r2, #3
 	adds r0, r0, r1

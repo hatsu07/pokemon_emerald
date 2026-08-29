@@ -9180,7 +9180,7 @@ GetDodrioXPos: @ 0x08028C40
 	.align 2, 0
 _08028C5C: .4byte 0x08028C60
 _08028C60: @ jump table
-	.4byte _08028CE0 @ case 0
+	.4byte .LGetDodrioXPos_Case0 @ case 0
 	.4byte .LGetDodrioXPos_Case1 @ case 1
 	.4byte _08028C7E @ case 2
 	.4byte _08028C92 @ case 3
@@ -9197,7 +9197,7 @@ _08028C7E:
 	cmp r2, #1
 	bgt _08028C8C
 	cmp r2, #0
-	beq _08028CE0
+	beq .LGetDodrioXPos_Case0
 	b _08028CF2
 _08028C8C:
 	cmp r2, #2
@@ -9240,12 +9240,12 @@ _08028CB6:
 	.align 2, 0
 _08028CC8: .4byte 0x08028CCC
 _08028CCC: @ jump table
-	.4byte _08028CE0 @ case 0
+	.4byte .LGetDodrioXPos_Case0 @ case 0
 	.4byte _08028CE4 @ case 1
 	.4byte _08028CE8 @ case 2
 	.4byte _08028CEC @ case 3
 	.4byte _08028CF0 @ case 4
-_08028CE0:
+.LGetDodrioXPos_Case0:
 	movs r3, #0xf
 	b _08028CF2
 _08028CE4:

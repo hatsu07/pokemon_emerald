@@ -549,14 +549,14 @@ _0800BD70: @ jump table
 	.4byte .Lrfu_LMAN_stopManager_Case0 @ case 0
 	.4byte .Lrfu_LMAN_stopManager_Case1_2 @ case 1
 	.4byte .Lrfu_LMAN_stopManager_Case1_2 @ case 2
-	.4byte _0800BE14 @ case 3
+	.4byte .Lrfu_LMAN_stopManager_Case3_10 @ case 3
 	.4byte .Lrfu_LMAN_stopManager_Case4 @ case 4
 	.4byte .Lrfu_LMAN_stopManager_Case5_6 @ case 5
 	.4byte .Lrfu_LMAN_stopManager_Case5_6 @ case 6
 	.4byte .Lrfu_LMAN_stopManager_Case7 @ case 7
 	.4byte .Lrfu_LMAN_stopManager_Case8_9 @ case 8
 	.4byte .Lrfu_LMAN_stopManager_Case8_9 @ case 9
-	.4byte _0800BE14 @ case 10
+	.4byte .Lrfu_LMAN_stopManager_Case3_10 @ case 10
 	.4byte .Lrfu_LMAN_stopManager_Case11 @ case 11
 	.4byte .Lrfu_LMAN_stopManager_Case12_13 @ case 12
 	.4byte .Lrfu_LMAN_stopManager_Case12_13 @ case 13
@@ -566,35 +566,35 @@ _0800BD70: @ jump table
 	strb r0, [r5, #4]
 	strb r1, [r5, #5]
 	movs r2, #0x13
-	b _0800BE14
+	b .Lrfu_LMAN_stopManager_Case3_10
 .Lrfu_LMAN_stopManager_Case1_2:
 	movs r0, #7
 	strb r0, [r5, #4]
 	movs r0, #8
 	strb r0, [r5, #5]
-	b _0800BE14
+	b .Lrfu_LMAN_stopManager_Case3_10
 .Lrfu_LMAN_stopManager_Case4:
 	movs r0, #0
 	strb r0, [r5, #5]
 	strb r0, [r5, #4]
 	movs r2, #0x21
-	b _0800BE14
+	b .Lrfu_LMAN_stopManager_Case3_10
 .Lrfu_LMAN_stopManager_Case5_6:
 	movs r1, #0
 	movs r0, #0xb
 	strb r0, [r5, #4]
 	strb r1, [r5, #5]
-	b _0800BE14
+	b .Lrfu_LMAN_stopManager_Case3_10
 .Lrfu_LMAN_stopManager_Case7:
 	movs r0, #0
 	strb r0, [r5, #5]
 	strb r0, [r5, #4]
 	movs r2, #0x23
-	b _0800BE14
+	b .Lrfu_LMAN_stopManager_Case3_10
 .Lrfu_LMAN_stopManager_Case8_9:
 	movs r0, #0xe
 	strb r0, [r5, #4]
-	b _0800BE14
+	b .Lrfu_LMAN_stopManager_Case3_10
 .Lrfu_LMAN_stopManager_Case11:
 	ldrb r0, [r5, #0x11]
 	strb r0, [r5, #4]
@@ -616,12 +616,12 @@ _0800BE04: .4byte 0x03007630
 .Lrfu_LMAN_stopManager_Case12_13:
 	movs r0, #0x12
 	strb r0, [r5, #4]
-	b _0800BE14
+	b .Lrfu_LMAN_stopManager_Case3_10
 _0800BE0E:
 	strb r2, [r5, #5]
 	strb r2, [r5, #4]
 	movs r2, #0x43
-_0800BE14:
+.Lrfu_LMAN_stopManager_Case3_10:
 	ldrb r0, [r5, #4]
 	cmp r0, #0
 	bne _0800BE22
@@ -921,7 +921,7 @@ _0800C03C:
 	subs r0, #1
 	cmp r0, #0x16
 	bls _0800C04E
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 _0800C04E:
 	lsls r0, r0, #2
 	ldr r1, _0800C05C
@@ -939,21 +939,21 @@ _0800C060: @ jump table
 	.4byte .Lrfu_LMAN_manager_entity_Case4 @ case 4
 	.4byte .Lrfu_LMAN_manager_entity_Case5 @ case 5
 	.4byte .Lrfu_LMAN_manager_entity_Case6 @ case 6
-	.4byte _0800C1B2 @ case 7
+	.4byte .Lrfu_LMAN_manager_entity_Case7_14_19_21 @ case 7
 	.4byte .Lrfu_LMAN_manager_entity_Case8 @ case 8
 	.4byte .Lrfu_LMAN_manager_entity_Case9 @ case 9
 	.4byte .Lrfu_LMAN_manager_entity_Case10 @ case 10
 	.4byte .Lrfu_LMAN_manager_entity_Case11 @ case 11
 	.4byte .Lrfu_LMAN_manager_entity_Case12 @ case 12
 	.4byte .Lrfu_LMAN_manager_entity_Case13 @ case 13
-	.4byte _0800C1B2 @ case 14
+	.4byte .Lrfu_LMAN_manager_entity_Case7_14_19_21 @ case 14
 	.4byte .Lrfu_LMAN_manager_entity_Case15 @ case 15
 	.4byte .Lrfu_LMAN_manager_entity_Case16 @ case 16
 	.4byte .Lrfu_LMAN_manager_entity_Case17 @ case 17
 	.4byte .Lrfu_LMAN_manager_entity_Case18 @ case 18
-	.4byte _0800C1B2 @ case 19
+	.4byte .Lrfu_LMAN_manager_entity_Case7_14_19_21 @ case 19
 	.4byte .Lrfu_LMAN_manager_entity_Case20 @ case 20
-	.4byte _0800C1B2 @ case 21
+	.4byte .Lrfu_LMAN_manager_entity_Case7_14_19_21 @ case 21
 	.4byte .Lrfu_LMAN_manager_entity_Case22 @ case 22
 .Lrfu_LMAN_manager_entity_Case22:
 	bl rfu_LMAN_REQBN_softReset_and_checkID
@@ -982,7 +982,7 @@ _0800C0DC: .4byte 0x030041E0
 	strb r1, [r0, #4]
 	movs r1, #3
 	strb r1, [r0, #5]
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 	.align 2, 0
 _0800C0F8: .4byte 0x00008001
 _0800C0FC: .4byte 0x030041E0
@@ -995,12 +995,12 @@ _0800C100:
 _0800C10A:
 	movs r1, #0
 	bl rfu_LMAN_occureCallback
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 	.align 2, 0
 _0800C114: .4byte 0x030041E0
 .Lrfu_LMAN_manager_entity_Case1:
 	bl rfu_REQ_reset
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 .Lrfu_LMAN_manager_entity_Case2:
 	ldr r0, _0800C130
 	ldr r2, [r0, #0x3c]
@@ -1008,7 +1008,7 @@ _0800C114: .4byte 0x030041E0
 	ldrb r1, [r2]
 	ldrb r2, [r2, #1]
 	bl rfu_REQ_configSystem
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 	.align 2, 0
 _0800C130: .4byte 0x030041E0
 .Lrfu_LMAN_manager_entity_Case3:
@@ -1019,60 +1019,60 @@ _0800C130: .4byte 0x030041E0
 	ldr r2, [r3, #8]
 	ldr r3, [r3, #0xc]
 	bl rfu_REQ_configGameData
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 	.align 2, 0
 _0800C148: .4byte 0x030041E0
 .Lrfu_LMAN_manager_entity_Case4:
 	bl rfu_REQ_startSearchChild
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 .Lrfu_LMAN_manager_entity_Case5:
 	bl rfu_REQ_pollSearchChild
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 .Lrfu_LMAN_manager_entity_Case6:
 	bl rfu_REQ_endSearchChild
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 .Lrfu_LMAN_manager_entity_Case8:
 	bl rfu_REQ_startSearchParent
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 .Lrfu_LMAN_manager_entity_Case9:
 	bl rfu_REQ_pollSearchParent
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 .Lrfu_LMAN_manager_entity_Case10:
 	bl rfu_REQ_endSearchParent
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 .Lrfu_LMAN_manager_entity_Case11:
 	ldr r0, _0800C17C
 	ldrh r0, [r0, #0x1e]
 	bl rfu_REQ_startConnectParent
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 	.align 2, 0
 _0800C17C: .4byte 0x030041E0
 .Lrfu_LMAN_manager_entity_Case12:
 	bl rfu_REQ_pollConnectParent
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 .Lrfu_LMAN_manager_entity_Case13:
 	bl rfu_REQ_endConnectParent
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 .Lrfu_LMAN_manager_entity_Case15:
 	ldr r0, _0800C198
 	ldr r0, [r0]
 	ldrb r0, [r0, #3]
 	bl rfu_REQ_CHILD_startConnectRecovery
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 	.align 2, 0
 _0800C198: .4byte 0x03007630
 .Lrfu_LMAN_manager_entity_Case16:
 	bl rfu_REQ_CHILD_pollConnectRecovery
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 .Lrfu_LMAN_manager_entity_Case17:
 	bl rfu_REQ_CHILD_endConnectRecovery
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 .Lrfu_LMAN_manager_entity_Case18:
 	bl rfu_REQ_changeMasterSlave
-	b _0800C1B2
+	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 .Lrfu_LMAN_manager_entity_Case20:
 	bl rfu_REQ_stopMode
-_0800C1B2:
+.Lrfu_LMAN_manager_entity_Case7_14_19_21:
 	bl rfu_waitREQComplete
 	ldr r1, _0800C1F8
 	movs r0, #0
@@ -1200,7 +1200,7 @@ _0800C28E:
 	subs r0, #0x10
 	cmp r0, #0x2d
 	bls _0800C29C
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C29C:
 	lsls r0, r0, #2
 	ldr r1, _0800C2AC
@@ -1212,14 +1212,14 @@ _0800C2A8: .4byte 0x030041E0
 _0800C2AC: .4byte 0x0800C2B0
 _0800C2B0: @ jump table
 	.4byte .Lrfu_LMAN_REQ_callback_Case0 @ case 0
-	.4byte _0800C746 @ case 1
-	.4byte _0800C746 @ case 2
-	.4byte _0800C746 @ case 3
-	.4byte _0800C746 @ case 4
-	.4byte _0800C746 @ case 5
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 1
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 2
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 3
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 4
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 5
 	.4byte .Lrfu_LMAN_REQ_callback_Case6 @ case 6
 	.4byte .Lrfu_LMAN_REQ_callback_Case7 @ case 7
-	.4byte _0800C746 @ case 8
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 8
 	.4byte .Lrfu_LMAN_REQ_callback_Case9 @ case 9
 	.4byte .Lrfu_LMAN_REQ_callback_Case10 @ case 10
 	.4byte .Lrfu_LMAN_REQ_callback_Case11 @ case 11
@@ -1229,63 +1229,63 @@ _0800C2B0: @ jump table
 	.4byte .Lrfu_LMAN_REQ_callback_Case15 @ case 15
 	.4byte .Lrfu_LMAN_REQ_callback_Case16 @ case 16
 	.4byte .Lrfu_LMAN_REQ_callback_Case17 @ case 17
-	.4byte _0800C746 @ case 18
-	.4byte _0800C746 @ case 19
-	.4byte _0800C746 @ case 20
-	.4byte _0800C746 @ case 21
-	.4byte _0800C746 @ case 22
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 18
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 19
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 20
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 21
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 22
 	.4byte .Lrfu_LMAN_REQ_callback_Case23 @ case 23
-	.4byte _0800C746 @ case 24
-	.4byte _0800C746 @ case 25
-	.4byte _0800C746 @ case 26
-	.4byte _0800C746 @ case 27
-	.4byte _0800C746 @ case 28
-	.4byte _0800C746 @ case 29
-	.4byte _0800C746 @ case 30
-	.4byte _0800C746 @ case 31
-	.4byte _0800C746 @ case 32
-	.4byte _0800C746 @ case 33
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 24
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 25
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 26
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 27
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 28
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 29
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 30
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 31
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 32
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 33
 	.4byte .Lrfu_LMAN_REQ_callback_Case34 @ case 34
 	.4byte .Lrfu_LMAN_REQ_callback_Case35 @ case 35
 	.4byte .Lrfu_LMAN_REQ_callback_Case36 @ case 36
-	.4byte _0800C746 @ case 37
-	.4byte _0800C746 @ case 38
-	.4byte _0800C746 @ case 39
-	.4byte _0800C746 @ case 40
-	.4byte _0800C746 @ case 41
-	.4byte _0800C746 @ case 42
-	.4byte _0800C746 @ case 43
-	.4byte _0800C746 @ case 44
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 37
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 38
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 39
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 40
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 41
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 42
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 43
+	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 44
 	.4byte .Lrfu_LMAN_REQ_callback_Case45 @ case 45
 .Lrfu_LMAN_REQ_callback_Case0:
 	cmp r6, #0
 	beq _0800C36E
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C36E:
 	ldr r0, _0800C37C
 	ldrb r1, [r0, #5]
 	strb r1, [r0, #4]
 	movs r1, #4
 	strb r1, [r0, #5]
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	.align 2, 0
 _0800C37C: .4byte 0x030041E0
 .Lrfu_LMAN_REQ_callback_Case7:
 	cmp r6, #0
 	beq _0800C386
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C386:
 	ldr r0, _0800C390
 	ldrb r1, [r0, #5]
 	strb r1, [r0, #4]
 	strb r6, [r0, #5]
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	.align 2, 0
 _0800C390: .4byte 0x030041E0
 .Lrfu_LMAN_REQ_callback_Case6:
 	cmp r6, #0
 	beq _0800C39A
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C39A:
 	ldr r0, _0800C3A4
 	strb r6, [r0, #5]
@@ -1297,7 +1297,7 @@ _0800C3A4: .4byte 0x030041E0
 .Lrfu_LMAN_REQ_callback_Case9:
 	cmp r6, #0
 	beq _0800C3AE
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C3AE:
 	ldr r1, _0800C3B4
 	movs r0, #6
@@ -1309,26 +1309,26 @@ _0800C3B4: .4byte 0x030041E0
 	ldrh r0, [r1, #0x1a]
 	cmp r0, #0
 	bne _0800C3C2
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C3C2:
 	subs r0, #1
 	strh r0, [r1, #0x1a]
 	lsls r0, r0, #0x10
 	cmp r0, #0
 	beq _0800C3CE
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C3CE:
 	movs r0, #7
 	strb r0, [r1, #4]
 	movs r0, #8
 	strb r0, [r1, #5]
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	.align 2, 0
 _0800C3D8: .4byte 0x030041E0
 .Lrfu_LMAN_REQ_callback_Case11:
 	cmp r6, #0
 	beq _0800C3E2
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C3E2:
 	ldr r0, _0800C3F8
 	ldrb r1, [r0, #5]
@@ -1337,7 +1337,7 @@ _0800C3E2:
 	ldrb r0, [r0, #7]
 	cmp r0, #0
 	beq _0800C3F2
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C3F2:
 	movs r0, #0x13
 	b _0800C6B2
@@ -1346,7 +1346,7 @@ _0800C3F8: .4byte 0x030041E0
 .Lrfu_LMAN_REQ_callback_Case12:
 	cmp r6, #0
 	beq _0800C402
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C402:
 	ldrb r0, [r7, #0xb]
 	cmp r0, #1
@@ -1400,27 +1400,27 @@ _0800C462:
 	ldrh r0, [r1, #0x1a]
 	cmp r0, #0
 	bne _0800C46C
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C46C:
 	subs r0, #1
 	strh r0, [r1, #0x1a]
 	lsls r0, r0, #0x10
 	cmp r0, #0
 	beq _0800C478
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C478:
 	movs r0, #0xb
 	strb r0, [r1, #4]
 	movs r0, #0
 	strb r0, [r1, #5]
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	.align 2, 0
 _0800C484: .4byte 0x030041E0
 _0800C488: .4byte 0x03007630
 .Lrfu_LMAN_REQ_callback_Case14:
 	cmp r6, #0
 	beq _0800C492
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C492:
 	ldr r2, _0800C4AC
 	ldrb r0, [r2, #5]
@@ -1431,7 +1431,7 @@ _0800C492:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0800C4A6
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C4A6:
 	movs r0, #0x21
 	b _0800C6B2
@@ -1440,23 +1440,23 @@ _0800C4AC: .4byte 0x030041E0
 _0800C4B0:
 	cmp r1, #7
 	bne _0800C4B6
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C4B6:
 	movs r0, #5
 	strb r0, [r2, #4]
 	strb r0, [r2, #7]
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 .Lrfu_LMAN_REQ_callback_Case15:
 	cmp r6, #0
 	beq _0800C4C4
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C4C4:
 	ldr r1, _0800C4D0
 	movs r0, #0xd
 _0800C4C8:
 	strb r0, [r1, #5]
 	strb r0, [r1, #4]
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	.align 2, 0
 _0800C4D0: .4byte 0x030041E0
 .Lrfu_LMAN_REQ_callback_Case16:
@@ -1482,25 +1482,25 @@ _0800C4F8:
 	ldrh r0, [r1, #0x1a]
 	cmp r0, #0
 	bne _0800C502
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C502:
 	subs r0, #1
 	strh r0, [r1, #0x1a]
 	lsls r0, r0, #0x10
 	cmp r0, #0
 	beq _0800C50E
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C50E:
 	movs r0, #0xe
 	strb r0, [r1, #4]
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	.align 2, 0
 _0800C514: .4byte 0x030041F0
 _0800C518: .4byte 0x030041E0
 .Lrfu_LMAN_REQ_callback_Case17:
 	cmp r6, #0
 	beq _0800C522
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C522:
 	ldr r4, _0800C554
 	mov r0, sp
@@ -1509,7 +1509,7 @@ _0800C522:
 	lsls r0, r0, #0x10
 	cmp r0, #0
 	beq _0800C534
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C534:
 	mov r0, sp
 	ldrb r0, [r0]
@@ -1552,13 +1552,13 @@ _0800C578:
 	bl rfu_LMAN_occureCallback
 	movs r0, #0
 	strh r0, [r4, #0x1e]
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	.align 2, 0
 _0800C588: .4byte 0x030041E0
 .Lrfu_LMAN_REQ_callback_Case34:
 	cmp r6, #0
 	beq _0800C592
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C592:
 	ldr r2, _0800C5D4
 	ldr r3, [r2]
@@ -1574,7 +1574,7 @@ _0800C592:
 	ands r0, r1
 	cmp r0, #0
 	beq _0800C5B0
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C5B0:
 	adds r1, r7, #0
 	movs r3, #1
@@ -1586,7 +1586,7 @@ _0800C5B4:
 	lsrs r0, r0, #0x18
 	cmp r0, #3
 	bls _0800C5C4
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C5C4:
 	ldr r0, [r2]
 	ldrb r0, [r0, #3]
@@ -1595,7 +1595,7 @@ _0800C5C4:
 	ands r0, r3
 	cmp r0, #0
 	beq _0800C5B4
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	.align 2, 0
 _0800C5D4: .4byte 0x03007630
 .Lrfu_LMAN_REQ_callback_Case35:
@@ -1623,31 +1623,31 @@ _0800C5F6:
 	ldrh r0, [r1]
 	cmp r0, #0
 	bne _0800C60A
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C60A:
 	subs r0, #1
 	strh r0, [r1]
 	lsls r0, r0, #0x10
 	cmp r0, #0
 	beq _0800C616
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C616:
 	movs r0, #0x12
 	strb r0, [r2, #4]
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	.align 2, 0
 _0800C61C: .4byte 0x030041E0
 .Lrfu_LMAN_REQ_callback_Case36:
 	cmp r6, #0
 	beq _0800C626
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C626:
 	mov r0, sp
 	bl rfu_CHILD_getConnectRecoveryStatus
 	lsls r0, r0, #0x10
 	cmp r0, #0
 	beq _0800C634
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 _0800C634:
 	mov r0, sp
 	ldrb r0, [r0]
@@ -1691,13 +1691,13 @@ _0800C664:
 	movs r1, #1
 	bl rfu_LMAN_occureCallback
 	strh r4, [r5, #0x1e]
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	.align 2, 0
 _0800C68C: .4byte 0x030041E0
 _0800C690: .4byte 0x03007630
 .Lrfu_LMAN_REQ_callback_Case23:
 	cmp r6, #0
-	bne _0800C746
+	bne .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	ldr r5, _0800C6BC
 	ldrb r1, [r5, #5]
 	adds r0, r1, #0
@@ -1714,12 +1714,12 @@ _0800C690: .4byte 0x03007630
 _0800C6B2:
 	movs r1, #0
 	bl rfu_LMAN_occureCallback
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	.align 2, 0
 _0800C6BC: .4byte 0x030041E0
 _0800C6C0:
 	cmp r0, #0xf
-	bne _0800C746
+	bne .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	strb r1, [r5, #4]
 	ldrb r0, [r5, #2]
 	movs r4, #1
@@ -1751,7 +1751,7 @@ _0800C6C0:
 	strb r0, [r4]
 	lsls r0, r0, #0x18
 	cmp r0, #0
-	beq _0800C746
+	beq .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	strb r7, [r5, #5]
 	strb r7, [r5, #4]
 	bl rfu_LMAN_managerChangeAgbClockMaster
@@ -1767,19 +1767,19 @@ _0800C6C0:
 	movs r0, #0x25
 	movs r1, #1
 	bl rfu_LMAN_occureCallback
-	b _0800C746
+	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	.align 2, 0
 _0800C730: .4byte 0x03007630
 .Lrfu_LMAN_REQ_callback_Case45:
 	cmp r6, #0
-	bne _0800C746
+	bne .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	ldr r0, _0800C750
 	strb r6, [r0, #5]
 	strb r6, [r0, #4]
 	movs r0, #0x42
 	movs r1, #0
 	bl rfu_LMAN_occureCallback
-_0800C746:
+.Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44:
 	ldr r1, _0800C750
 	movs r0, #1
 	strb r0, [r1, #0xe]
@@ -5406,7 +5406,7 @@ Task_ParentSearchForChildren: @ 0x0800E20C
 	ldrh r0, [r0, #4]
 	cmp r0, #0x12
 	bls _0800E220
-	b _0800E326
+	b .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17
 _0800E220:
 	lsls r0, r0, #2
 	ldr r1, _0800E230
@@ -5418,23 +5418,23 @@ _0800E22C: .4byte 0x030050A0
 _0800E230: .4byte 0x0800E234
 _0800E234: @ jump table
 	.4byte .LTask_ParentSearchForChildren_Case0 @ case 0
-	.4byte _0800E326 @ case 1
+	.4byte .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 1
 	.4byte .LTask_ParentSearchForChildren_Case2 @ case 2
-	.4byte _0800E326 @ case 3
+	.4byte .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 3
 	.4byte .LTask_ParentSearchForChildren_Case4 @ case 4
-	.4byte _0800E326 @ case 5
-	.4byte _0800E326 @ case 6
-	.4byte _0800E326 @ case 7
-	.4byte _0800E326 @ case 8
-	.4byte _0800E326 @ case 9
-	.4byte _0800E326 @ case 10
-	.4byte _0800E326 @ case 11
-	.4byte _0800E326 @ case 12
-	.4byte _0800E326 @ case 13
-	.4byte _0800E326 @ case 14
-	.4byte _0800E326 @ case 15
-	.4byte _0800E326 @ case 16
-	.4byte _0800E326 @ case 17
+	.4byte .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 5
+	.4byte .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 6
+	.4byte .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 7
+	.4byte .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 8
+	.4byte .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 9
+	.4byte .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 10
+	.4byte .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 11
+	.4byte .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 12
+	.4byte .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 13
+	.4byte .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 14
+	.4byte .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 15
+	.4byte .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 16
+	.4byte .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 17
 	.4byte .LTask_ParentSearchForChildren_Case18 @ case 18
 .LTask_ParentSearchForChildren_Case0:
 	ldr r0, _0800E29C
@@ -5448,7 +5448,7 @@ _0800E234: @ jump table
 	lsls r0, r0, #3
 	adds r0, r0, r1
 	strh r2, [r0, #0xa]
-	b _0800E326
+	b .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17
 	.align 2, 0
 _0800E29C: .4byte 0x020227E4
 _0800E2A0: .4byte 0x030050A0
@@ -5469,7 +5469,7 @@ _0800E2A4: .4byte 0x03005B60
 	adds r0, r0, r1
 	movs r1, #6
 	strh r1, [r0, #0xa]
-	b _0800E326
+	b .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17
 	.align 2, 0
 _0800E2CC: .4byte 0x030050A0
 _0800E2D0: .4byte 0x082C0430
@@ -5480,7 +5480,7 @@ _0800E2D4: .4byte 0x03005B60
 	ldr r1, _0800E2E8
 	movs r0, #5
 	strh r0, [r1, #4]
-	b _0800E326
+	b .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17
 	.align 2, 0
 _0800E2E8: .4byte 0x030050A0
 .LTask_ParentSearchForChildren_Case18:
@@ -5508,7 +5508,7 @@ _0800E2E8: .4byte 0x030050A0
 	bl CreateTask
 	adds r0, r5, #0
 	bl DestroyTask
-_0800E326:
+.LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -5653,7 +5653,7 @@ Task_ChildSearchForParent: @ 0x0800E410
 	adds r7, r0, #0
 	cmp r3, #0xc
 	bls _0800E422
-	b _0800E55E
+	b .LTask_ChildSearchForParent_Case1_2_3_4_5_7_8_10
 _0800E422:
 	lsls r0, r3, #2
 	ldr r1, _0800E430
@@ -5665,16 +5665,16 @@ _0800E42C: .4byte 0x030050A0
 _0800E430: .4byte 0x0800E434
 _0800E434: @ jump table
 	.4byte .LTask_ChildSearchForParent_Case0 @ case 0
-	.4byte _0800E55E @ case 1
-	.4byte _0800E55E @ case 2
-	.4byte _0800E55E @ case 3
-	.4byte _0800E55E @ case 4
-	.4byte _0800E55E @ case 5
+	.4byte .LTask_ChildSearchForParent_Case1_2_3_4_5_7_8_10 @ case 1
+	.4byte .LTask_ChildSearchForParent_Case1_2_3_4_5_7_8_10 @ case 2
+	.4byte .LTask_ChildSearchForParent_Case1_2_3_4_5_7_8_10 @ case 3
+	.4byte .LTask_ChildSearchForParent_Case1_2_3_4_5_7_8_10 @ case 4
+	.4byte .LTask_ChildSearchForParent_Case1_2_3_4_5_7_8_10 @ case 5
 	.4byte .LTask_ChildSearchForParent_Case6 @ case 6
-	.4byte _0800E55E @ case 7
-	.4byte _0800E55E @ case 8
+	.4byte .LTask_ChildSearchForParent_Case1_2_3_4_5_7_8_10 @ case 7
+	.4byte .LTask_ChildSearchForParent_Case1_2_3_4_5_7_8_10 @ case 8
 	.4byte .LTask_ChildSearchForParent_Case9 @ case 9
-	.4byte _0800E55E @ case 10
+	.4byte .LTask_ChildSearchForParent_Case1_2_3_4_5_7_8_10 @ case 10
 	.4byte .LTask_ChildSearchForParent_Case11 @ case 11
 	.4byte .LTask_ChildSearchForParent_Case12 @ case 12
 .LTask_ChildSearchForParent_Case0:
@@ -5702,7 +5702,7 @@ _0800E490:
 	lsls r0, r0, #3
 	adds r0, r0, r1
 	strh r2, [r0, #0xa]
-	b _0800E55E
+	b .LTask_ChildSearchForParent_Case1_2_3_4_5_7_8_10
 	.align 2, 0
 _0800E4A0: .4byte 0x082C0430
 _0800E4A4: .4byte 0x03005B60
@@ -5714,7 +5714,7 @@ _0800E4A4: .4byte 0x03005B60
 	adds r1, r1, r0
 	movs r0, #0xa
 	strh r0, [r1, #0xa]
-	b _0800E55E
+	b .LTask_ChildSearchForParent_Case1_2_3_4_5_7_8_10
 	.align 2, 0
 _0800E4B8: .4byte 0x03005B60
 .LTask_ChildSearchForParent_Case11:
@@ -5725,16 +5725,16 @@ _0800E4B8: .4byte 0x03005B60
 	bgt _0800E4CE
 	cmp r0, #5
 	beq _0800E4D4
-	b _0800E55E
+	b .LTask_ChildSearchForParent_Case1_2_3_4_5_7_8_10
 _0800E4CE:
 	cmp r0, #9
 	beq _0800E4E0
-	b _0800E55E
+	b .LTask_ChildSearchForParent_Case1_2_3_4_5_7_8_10
 _0800E4D4:
 	ldr r1, _0800E4DC
 	movs r0, #0xc
 	strh r0, [r1, #4]
-	b _0800E55E
+	b .LTask_ChildSearchForParent_Case1_2_3_4_5_7_8_10
 	.align 2, 0
 _0800E4DC: .4byte 0x030050A0
 _0800E4E0:
@@ -5746,7 +5746,7 @@ _0800E4E0:
 	strb r1, [r0]
 	adds r0, r6, #0
 	bl DestroyTask
-	b _0800E55E
+	b .LTask_ChildSearchForParent_Case1_2_3_4_5_7_8_10
 	.align 2, 0
 _0800E4F8: .4byte 0x030050A0
 _0800E4FC: .4byte 0x0000099C
@@ -5793,7 +5793,7 @@ _0800E556:
 	ldr r0, _0800E574
 	movs r1, #5
 	bl CreateTask
-_0800E55E:
+.LTask_ChildSearchForParent_Case1_2_3_4_5_7_8_10:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -5906,7 +5906,7 @@ _0800E63C:
 	adds r6, r0, #0
 	cmp r2, #0x12
 	bls _0800E648
-	b _0800E7BA
+	b .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18
 _0800E648:
 	lsls r0, r2, #2
 	ldr r1, _0800E65C
@@ -5919,24 +5919,24 @@ _0800E658: .4byte 0x030050A0
 _0800E65C: .4byte 0x0800E660
 _0800E660: @ jump table
 	.4byte .LTask_UnionRoomListen_Case0 @ case 0
-	.4byte _0800E7BA @ case 1
-	.4byte _0800E7BA @ case 2
-	.4byte _0800E7BA @ case 3
-	.4byte _0800E7BA @ case 4
-	.4byte _0800E7BA @ case 5
-	.4byte _0800E7BA @ case 6
-	.4byte _0800E7BA @ case 7
-	.4byte _0800E7BA @ case 8
-	.4byte _0800E7BA @ case 9
-	.4byte _0800E7BA @ case 10
-	.4byte _0800E7BA @ case 11
-	.4byte _0800E7BA @ case 12
+	.4byte .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18 @ case 1
+	.4byte .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18 @ case 2
+	.4byte .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18 @ case 3
+	.4byte .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18 @ case 4
+	.4byte .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18 @ case 5
+	.4byte .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18 @ case 6
+	.4byte .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18 @ case 7
+	.4byte .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18 @ case 8
+	.4byte .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18 @ case 9
+	.4byte .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18 @ case 10
+	.4byte .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18 @ case 11
+	.4byte .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18 @ case 12
 	.4byte .LTask_UnionRoomListen_Case13 @ case 13
 	.4byte .LTask_UnionRoomListen_Case14 @ case 14
-	.4byte _0800E7BA @ case 15
+	.4byte .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18 @ case 15
 	.4byte .LTask_UnionRoomListen_Case16 @ case 16
 	.4byte .LTask_UnionRoomListen_Case17 @ case 17
-	.4byte _0800E7BA @ case 18
+	.4byte .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18 @ case 18
 .LTask_UnionRoomListen_Case0:
 	ldr r0, _0800E6C8
 	bl rfu_LMAN_initializeRFU
@@ -5949,7 +5949,7 @@ _0800E660: @ jump table
 	lsls r0, r0, #3
 	adds r0, r0, r1
 	strh r2, [r0, #0xa]
-	b _0800E7BA
+	b .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18
 	.align 2, 0
 _0800E6C8: .4byte 0x020227E4
 _0800E6CC: .4byte 0x030050A0
@@ -5965,7 +5965,7 @@ _0800E6D0: .4byte 0x03005B60
 	ldr r1, _0800E6F8
 	movs r0, #0x12
 	strh r0, [r1, #4]
-	b _0800E7BA
+	b .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18
 	.align 2, 0
 _0800E6F0: .4byte 0x082C0430
 _0800E6F4: .4byte 0x0800E7F5
@@ -5985,7 +5985,7 @@ _0800E6F8: .4byte 0x030050A0
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	cmp r0, #0
-	bne _0800E7BA
+	bne .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18
 	strb r0, [r6, #0xc]
 	adds r0, r5, #0
 	bl DestroyTask
@@ -6001,7 +6001,7 @@ _0800E6F8: .4byte 0x030050A0
 	ldr r0, _0800E748
 	movs r1, #1
 	bl CreateTask
-	b _0800E7BA
+	b .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18
 	.align 2, 0
 _0800E740: .4byte 0x000008F6
 _0800E744: .4byte 0x03005B60
@@ -6010,7 +6010,7 @@ _0800E74C:
 	ldr r0, _0800E758
 	movs r1, #5
 	bl CreateTask
-	b _0800E7BA
+	b .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18
 	.align 2, 0
 _0800E758: .4byte 0x0801034D
 .LTask_UnionRoomListen_Case14:
@@ -6019,7 +6019,7 @@ _0800E758: .4byte 0x0801034D
 	ldr r1, _0800E76C
 	movs r0, #0xf
 	strh r0, [r1, #4]
-	b _0800E7BA
+	b .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18
 	.align 2, 0
 _0800E76C: .4byte 0x030050A0
 .LTask_UnionRoomListen_Case16:
@@ -6054,7 +6054,7 @@ _0800E76C: .4byte 0x030050A0
 	strb r4, [r0]
 	adds r0, r5, #0
 	bl DestroyTask
-_0800E7BA:
+.LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0

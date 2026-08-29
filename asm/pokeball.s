@@ -718,7 +718,7 @@ SpriteCB_BallThrow_Shake: @ 0x08075378
 	movs r1, #0xff
 	ands r1, r0
 	cmp r1, #4
-	bhi _08075478
+	bhi .LSpriteCB_BallThrow_Shake_Case4
 	lsls r0, r1, #2
 	ldr r1, _08075390
 	adds r0, r0, r1
@@ -731,7 +731,7 @@ _08075394: @ jump table
 	.4byte .LSpriteCB_BallThrow_Shake_Case1 @ case 1
 	.4byte .LSpriteCB_BallThrow_Shake_Case0_2 @ case 2
 	.4byte .LSpriteCB_BallThrow_Shake_Case3 @ case 3
-	.4byte _08075478 @ case 4
+	.4byte .LSpriteCB_BallThrow_Shake_Case4 @ case 4
 .LSpriteCB_BallThrow_Shake_Case0_2:
 	ldrh r0, [r4, #0x36]
 	ldrh r2, [r4, #0x24]
@@ -841,7 +841,7 @@ _0807546A:
 	orrs r0, r1
 	strb r0, [r2]
 	b _080754BE
-_08075478:
+.LSpriteCB_BallThrow_Shake_Case4:
 	ldrh r0, [r4, #0x38]
 	adds r0, #1
 	strh r0, [r4, #0x38]
@@ -908,7 +908,7 @@ Task_PlayCryWhenReleasedFromBall: @ 0x080754C4
 	movs r1, #0x26
 	ldrsh r0, [r0, r1]
 	cmp r0, #0x20
-	bhi _08075590
+	bhi .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29
 	lsls r0, r0, #2
 	ldr r1, _08075508
 	adds r0, r0, r1
@@ -918,40 +918,40 @@ Task_PlayCryWhenReleasedFromBall: @ 0x080754C4
 _08075504: .4byte 0x03005B60
 _08075508: .4byte 0x0807550C
 _0807550C: @ jump table
-	.4byte _08075590 @ case 0
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 0
 	.4byte .LTask_PlayCryWhenReleasedFromBall_Case1 @ case 1
 	.4byte .LTask_PlayCryWhenReleasedFromBall_Case2 @ case 2
 	.4byte .LTask_PlayCryWhenReleasedFromBall_Case3 @ case 3
-	.4byte _08075590 @ case 4
-	.4byte _08075590 @ case 5
-	.4byte _08075590 @ case 6
-	.4byte _08075590 @ case 7
-	.4byte _08075590 @ case 8
-	.4byte _08075590 @ case 9
-	.4byte _08075590 @ case 10
-	.4byte _08075590 @ case 11
-	.4byte _08075590 @ case 12
-	.4byte _08075590 @ case 13
-	.4byte _08075590 @ case 14
-	.4byte _08075590 @ case 15
-	.4byte _08075590 @ case 16
-	.4byte _08075590 @ case 17
-	.4byte _08075590 @ case 18
-	.4byte _08075590 @ case 19
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 4
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 5
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 6
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 7
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 8
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 9
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 10
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 11
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 12
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 13
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 14
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 15
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 16
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 17
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 18
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 19
 	.4byte .LTask_PlayCryWhenReleasedFromBall_Case20 @ case 20
-	.4byte _08075590 @ case 21
-	.4byte _08075590 @ case 22
-	.4byte _08075590 @ case 23
-	.4byte _08075590 @ case 24
-	.4byte _08075590 @ case 25
-	.4byte _08075590 @ case 26
-	.4byte _08075590 @ case 27
-	.4byte _08075590 @ case 28
-	.4byte _08075590 @ case 29
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 21
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 22
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 23
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 24
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 25
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 26
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 27
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 28
+	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 29
 	.4byte .LTask_PlayCryWhenReleasedFromBall_Case30 @ case 30
 	.4byte .LTask_PlayCryWhenReleasedFromBall_Case31 @ case 31
 	.4byte .LTask_PlayCryWhenReleasedFromBall_Case32 @ case 32
-_08075590:
+.LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29:
 	ldr r0, _080755B8
 	lsls r1, r7, #4
 	adds r1, r1, r7

@@ -2040,7 +2040,7 @@ _08030460:
 _08030464: .4byte 0x0000617F
 _08030468:
 	cmp r4, #4
-	bhi _08030490
+	bhi .LHighlightSelectedMainMenuItem_Case0
 	lsls r0, r4, #2
 	ldr r1, _08030478
 	adds r0, r0, r1
@@ -2049,12 +2049,12 @@ _08030468:
 	.align 2, 0
 _08030478: .4byte 0x0803047C
 _0803047C: @ jump table
-	.4byte _08030490 @ case 0
+	.4byte .LHighlightSelectedMainMenuItem_Case0 @ case 0
 	.4byte .LHighlightSelectedMainMenuItem_Case1 @ case 1
 	.4byte .LHighlightSelectedMainMenuItem_Case2 @ case 2
 	.4byte .LHighlightSelectedMainMenuItem_Case3 @ case 3
 	.4byte .LHighlightSelectedMainMenuItem_Case4 @ case 4
-_08030490:
+.LHighlightSelectedMainMenuItem_Case0:
 	ldr r1, _08030494
 	b _080304CE
 	.align 2, 0

@@ -425,7 +425,7 @@ AnimMeanLookEye_Step3: @ 0x0815A32C
 	movs r1, #0x34
 	ldrsh r0, [r4, r1]
 	cmp r0, #6
-	bhi _0815A384
+	bhi .LAnimMeanLookEye_Step3_Case6
 	lsls r0, r0, #2
 	ldr r1, _0815A344
 	adds r0, r0, r1
@@ -440,7 +440,7 @@ _0815A348: @ jump table
 	.4byte .LAnimMeanLookEye_Step3_Case2_3 @ case 3
 	.4byte .LAnimMeanLookEye_Step3_Case4_5 @ case 4
 	.4byte .LAnimMeanLookEye_Step3_Case4_5 @ case 5
-	.4byte _0815A384 @ case 6
+	.4byte .LAnimMeanLookEye_Step3_Case6 @ case 6
 .LAnimMeanLookEye_Step3_Case0_1:
 	movs r1, #0
 	movs r0, #1
@@ -459,7 +459,7 @@ _0815A378: .4byte 0x0000FFFF
 	strh r0, [r4, #0x24]
 	movs r0, #1
 	b _0815A38A
-_0815A384:
+.LAnimMeanLookEye_Step3_Case6:
 	movs r0, #0
 	strh r0, [r4, #0x24]
 	ldr r0, _0815A3D0
@@ -12263,7 +12263,7 @@ AnimTask_SnatchPartnerMove: @ 0x0815FEFC
 	adds r3, r1, #0
 	cmp r0, #4
 	bls _0815FF18
-	b _0816006A
+	b .LAnimTask_SnatchPartnerMove_Case4
 _0815FF18:
 	lsls r0, r0, #2
 	ldr r1, _0815FF28
@@ -12278,7 +12278,7 @@ _0815FF2C: @ jump table
 	.4byte .LAnimTask_SnatchPartnerMove_Case1 @ case 1
 	.4byte .LAnimTask_SnatchPartnerMove_Case2 @ case 2
 	.4byte .LAnimTask_SnatchPartnerMove_Case3 @ case 3
-	.4byte _0816006A @ case 4
+	.4byte .LAnimTask_SnatchPartnerMove_Case4 @ case 4
 .LAnimTask_SnatchPartnerMove_Case0:
 	ldr r0, _0815FF84
 	ldrb r0, [r0]
@@ -12428,7 +12428,7 @@ _08160062:
 	adds r0, #1
 	strh r0, [r2, #0x26]
 	b _08160088
-_0816006A:
+.LAnimTask_SnatchPartnerMove_Case4:
 	ldr r1, _08160090
 	ldr r0, _08160094
 	ldrb r0, [r0]

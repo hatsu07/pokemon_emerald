@@ -2427,7 +2427,7 @@ ShouldUseItem: @ 0x08063AC4
 	lsrs r0, r0, #0x18
 	cmp r0, #2
 	bne _08063AF6
-	b _08063F60
+	b .LShouldUseItem_Case5
 _08063AF6:
 	ldr r0, _08063BB0
 	ldrb r0, [r0]
@@ -2573,7 +2573,7 @@ _08063C14: @ jump table
 	.4byte .LShouldUseItem_Case2 @ case 2
 	.4byte .LShouldUseItem_Case3 @ case 3
 	.4byte .LShouldUseItem_Case4 @ case 4
-	.4byte _08063F60 @ case 5
+	.4byte .LShouldUseItem_Case5 @ case 5
 .LShouldUseItem_Case0:
 	ldr r2, _08063C50
 	ldr r0, _08063C54
@@ -2992,9 +2992,9 @@ _08063F54:
 	add r8, r0
 	mov r1, r8
 	cmp r1, #3
-	bgt _08063F60
+	bgt .LShouldUseItem_Case5
 	b _08063B56
-_08063F60:
+.LShouldUseItem_Case5:
 	movs r0, #0
 _08063F62:
 	add sp, #4

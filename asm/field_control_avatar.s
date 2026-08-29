@@ -751,7 +751,7 @@ _0809BD64: .4byte 0x08276D3D
 _0809BD68:
 	ldrb r0, [r0, #5]
 	cmp r0, #8
-	bhi _0809BE08
+	bhi .LGetInteractedBackgroundEventScript_Case0
 	lsls r0, r0, #2
 	ldr r1, _0809BD78
 	adds r0, r0, r1
@@ -760,7 +760,7 @@ _0809BD68:
 	.align 2, 0
 _0809BD78: .4byte 0x0809BD7C
 _0809BD7C: @ jump table
-	.4byte _0809BE08 @ case 0
+	.4byte .LGetInteractedBackgroundEventScript_Case0 @ case 0
 	.4byte .LGetInteractedBackgroundEventScript_Case1 @ case 1
 	.4byte .LGetInteractedBackgroundEventScript_Case2 @ case 2
 	.4byte .LGetInteractedBackgroundEventScript_Case3 @ case 3
@@ -771,21 +771,21 @@ _0809BD7C: @ jump table
 	.4byte .LGetInteractedBackgroundEventScript_Case8 @ case 8
 .LGetInteractedBackgroundEventScript_Case1:
 	cmp r5, #2
-	beq _0809BE08
+	beq .LGetInteractedBackgroundEventScript_Case0
 _0809BDA4:
 	movs r0, #0
 	b _0809BE0A
 .LGetInteractedBackgroundEventScript_Case2:
 	cmp r5, #1
-	beq _0809BE08
+	beq .LGetInteractedBackgroundEventScript_Case0
 	b _0809BDA4
 .LGetInteractedBackgroundEventScript_Case3:
 	cmp r5, #4
-	beq _0809BE08
+	beq .LGetInteractedBackgroundEventScript_Case0
 	b _0809BDA4
 .LGetInteractedBackgroundEventScript_Case4:
 	cmp r5, #3
-	beq _0809BE08
+	beq .LGetInteractedBackgroundEventScript_Case0
 	b _0809BDA4
 .LGetInteractedBackgroundEventScript_Case5_6_7:
 	ldr r1, _0809BDDC
@@ -822,7 +822,7 @@ _0809BDE4: .4byte 0x08242D49
 	.align 2, 0
 _0809BE00: .4byte 0x02037280
 _0809BE04: .4byte 0x08245AA0
-_0809BE08:
+.LGetInteractedBackgroundEventScript_Case0:
 	adds r0, r2, #0
 _0809BE0A:
 	pop {r4, r5}

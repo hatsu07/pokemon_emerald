@@ -4572,7 +4572,7 @@ GetStatusIconForBattlerId: @ 0x08074118
 	adds r0, r2, #0
 	subs r0, #0x15
 	cmp r0, #0xc
-	bhi _080741D8
+	bhi .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 	lsls r0, r0, #2
 	ldr r1, _08074134
 	adds r0, r0, r1
@@ -4582,78 +4582,78 @@ GetStatusIconForBattlerId: @ 0x08074118
 _08074134: .4byte 0x08074138
 _08074138: @ jump table
 	.4byte .LGetStatusIconForBattlerId_Case0 @ case 0
-	.4byte _080741D8 @ case 1
-	.4byte _080741D8 @ case 2
+	.4byte .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11 @ case 1
+	.4byte .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11 @ case 2
 	.4byte .LGetStatusIconForBattlerId_Case3 @ case 3
-	.4byte _080741D8 @ case 4
-	.4byte _080741D8 @ case 5
+	.4byte .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11 @ case 4
+	.4byte .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11 @ case 5
 	.4byte .LGetStatusIconForBattlerId_Case6 @ case 6
-	.4byte _080741D8 @ case 7
-	.4byte _080741D8 @ case 8
+	.4byte .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11 @ case 7
+	.4byte .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11 @ case 8
 	.4byte .LGetStatusIconForBattlerId_Case9 @ case 9
-	.4byte _080741D8 @ case 10
-	.4byte _080741D8 @ case 11
+	.4byte .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11 @ case 10
+	.4byte .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11 @ case 11
 	.4byte .LGetStatusIconForBattlerId_Case12 @ case 12
 .LGetStatusIconForBattlerId_Case0:
 	movs r2, #0x15
 	cmp r3, #0
-	beq _080741D8
+	beq .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 	movs r2, #0x47
 	cmp r3, #1
-	beq _080741D8
+	beq .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 	movs r2, #0x65
 	cmp r3, #2
-	bne _080741D8
+	bne .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 	movs r2, #0x56
-	b _080741D8
+	b .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 .LGetStatusIconForBattlerId_Case3:
 	movs r2, #0x18
 	cmp r3, #0
-	beq _080741D8
+	beq .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 	movs r2, #0x4a
 	cmp r3, #1
-	beq _080741D8
+	beq .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 	movs r2, #0x68
 	cmp r3, #2
-	bne _080741D8
+	bne .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 	movs r2, #0x59
-	b _080741D8
+	b .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 .LGetStatusIconForBattlerId_Case6:
 	movs r2, #0x1b
 	cmp r3, #0
-	beq _080741D8
+	beq .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 	movs r2, #0x4d
 	cmp r3, #1
-	beq _080741D8
+	beq .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 	movs r2, #0x6b
 	cmp r3, #2
-	bne _080741D8
+	bne .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 	movs r2, #0x5c
-	b _080741D8
+	b .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 .LGetStatusIconForBattlerId_Case9:
 	movs r2, #0x1e
 	cmp r3, #0
-	beq _080741D8
+	beq .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 	movs r2, #0x50
 	cmp r3, #1
-	beq _080741D8
+	beq .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 	movs r2, #0x6e
 	cmp r3, #2
-	bne _080741D8
+	bne .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 	movs r2, #0x5f
-	b _080741D8
+	b .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 .LGetStatusIconForBattlerId_Case12:
 	movs r2, #0x21
 	cmp r3, #0
-	beq _080741D8
+	beq .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 	movs r2, #0x53
 	cmp r3, #1
-	beq _080741D8
+	beq .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 	movs r2, #0x71
 	cmp r3, #2
-	bne _080741D8
+	bne .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11
 	movs r2, #0x62
-_080741D8:
+.LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11:
 	adds r0, r2, #0
 	pop {r1}
 	bx r1

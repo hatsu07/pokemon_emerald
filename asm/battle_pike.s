@@ -61,14 +61,14 @@ _081A6E2C: @ jump table
 	.4byte .LSetupRoomEventObjects_Case2 @ case 2
 	.4byte .LSetupRoomEventObjects_Case3 @ case 3
 	.4byte .LSetupRoomEventObjects_Case4 @ case 4
-	.4byte _081A6E56 @ case 5
+	.4byte .LSetupRoomEventObjects_Case5 @ case 5
 	.4byte .LSetupRoomEventObjects_Case6 @ case 6
 	.4byte .LSetupRoomEventObjects_Case7 @ case 7
 	.4byte .LSetupRoomEventObjects_Case8 @ case 8
 .LSetupRoomEventObjects_Case0:
 	movs r0, #0
 	bl PrepareOneTrainer
-_081A6E56:
+.LSetupRoomEventObjects_Case5:
 	movs r4, #0
 	b _081A6E9A
 .LSetupRoomEventObjects_Case1:
@@ -99,7 +99,7 @@ _081A6E78: .4byte 0x03001289
 	b _081A6E94
 .LSetupRoomEventObjects_Case7:
 	bl PrepareTwoTrainers
-	b _081A6E56
+	b .LSetupRoomEventObjects_Case5
 .LSetupRoomEventObjects_Case8:
 	movs r0, #5
 	bl SetFrontierBrainEventObjGfx

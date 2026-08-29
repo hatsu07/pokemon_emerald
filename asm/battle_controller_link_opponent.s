@@ -1732,7 +1732,7 @@ CopyLinkOpponentMonData: @ 0x08064D38
 	ldrb r0, [r0]
 	cmp r0, #0x3b
 	bls _08064D62
-	bl _080654CE
+	bl .LCopyLinkOpponentMonData_Case13_14_15_16
 _08064D62:
 	lsls r0, r0, #2
 	ldr r1, _08064D74
@@ -1757,10 +1757,10 @@ _08064D78: @ jump table
 	.4byte .LCopyLinkOpponentMonData_Case9_10_11_12 @ case 10
 	.4byte .LCopyLinkOpponentMonData_Case9_10_11_12 @ case 11
 	.4byte .LCopyLinkOpponentMonData_Case9_10_11_12 @ case 12
-	.4byte _080654CE @ case 13
-	.4byte _080654CE @ case 14
-	.4byte _080654CE @ case 15
-	.4byte _080654CE @ case 16
+	.4byte .LCopyLinkOpponentMonData_Case13_14_15_16 @ case 13
+	.4byte .LCopyLinkOpponentMonData_Case13_14_15_16 @ case 14
+	.4byte .LCopyLinkOpponentMonData_Case13_14_15_16 @ case 15
+	.4byte .LCopyLinkOpponentMonData_Case13_14_15_16 @ case 16
 	.4byte .LCopyLinkOpponentMonData_Case17 @ case 17
 	.4byte .LCopyLinkOpponentMonData_Case18 @ case 18
 	.4byte .LCopyLinkOpponentMonData_Case19 @ case 19
@@ -2043,7 +2043,7 @@ _0806506C:
 	adds r6, #1
 	cmp r6, #0x57
 	bls _0806506C
-	b _080654CE
+	b .LCopyLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _0806507C: .4byte 0x020243E8
 _08065080: .4byte 0xFFFFFC1F
@@ -2116,7 +2116,7 @@ _08065100:
 	adds r6, #1
 	cmp r6, #0xf
 	bls _08065100
-	b _080654CE
+	b .LCopyLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065110: .4byte 0x020243E8
 .LCopyLinkOpponentMonData_Case4_5_6_7:
@@ -2160,7 +2160,7 @@ _0806513C:
 	adds r1, r7, r6
 	strb r0, [r1]
 	adds r6, #1
-	b _080654CE
+	b .LCopyLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065168: .4byte 0x020243E8
 .LCopyLinkOpponentMonData_Case9_10_11_12:
@@ -2207,7 +2207,7 @@ _080651A2:
 	lsrs r0, r0, #0x10
 	strb r0, [r7, #2]
 	movs r6, #3
-	b _080654CE
+	b .LCopyLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _080651C4: .4byte 0x020243E8
 .LCopyLinkOpponentMonData_Case19:
@@ -2349,7 +2349,7 @@ _08065284: .4byte 0x020243E8
 	bl GetMonData
 	strb r0, [r7, #5]
 	movs r6, #6
-	b _080654CE
+	b .LCopyLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _080652D4: .4byte 0x020243E8
 .LCopyLinkOpponentMonData_Case32:
@@ -2447,7 +2447,7 @@ _08065362:
 	lsrs r0, r1, #0x18
 	strb r0, [r7, #3]
 	movs r6, #4
-	b _080654CE
+	b .LCopyLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065388: .4byte 0x020243E8
 .LCopyLinkOpponentMonData_Case41:
@@ -2527,7 +2527,7 @@ _08065406:
 	lsrs r0, r0, #8
 	strb r0, [r7, #1]
 	movs r6, #2
-	b _080654CE
+	b .LCopyLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065418: .4byte 0x020243E8
 .LCopyLinkOpponentMonData_Case49:
@@ -2630,7 +2630,7 @@ _080654C6:
 	bl GetMonData
 	strb r0, [r7]
 	movs r6, #1
-_080654CE:
+.LCopyLinkOpponentMonData_Case13_14_15_16:
 	adds r0, r6, #0
 	add sp, #0x90
 	pop {r3, r4, r5}
@@ -2722,7 +2722,7 @@ SetLinkOpponentMonData: @ 0x08065548
 	adds r3, r2, #0
 	cmp r0, #0x3b
 	bls _08065576
-	bl _08065E54
+	bl .LSetLinkOpponentMonData_Case13_14_15_16
 _08065576:
 	lsls r0, r0, #2
 	ldr r1, _08065588
@@ -2747,10 +2747,10 @@ _0806558C: @ jump table
 	.4byte .LSetLinkOpponentMonData_Case9_10_11_12 @ case 10
 	.4byte .LSetLinkOpponentMonData_Case9_10_11_12 @ case 11
 	.4byte .LSetLinkOpponentMonData_Case9_10_11_12 @ case 12
-	.4byte _08065E54 @ case 13
-	.4byte _08065E54 @ case 14
-	.4byte _08065E54 @ case 15
-	.4byte _08065E54 @ case 16
+	.4byte .LSetLinkOpponentMonData_Case13_14_15_16 @ case 13
+	.4byte .LSetLinkOpponentMonData_Case13_14_15_16 @ case 14
+	.4byte .LSetLinkOpponentMonData_Case13_14_15_16 @ case 15
+	.4byte .LSetLinkOpponentMonData_Case13_14_15_16 @ case 16
 	.4byte .LSetLinkOpponentMonData_Case17 @ case 17
 	.4byte .LSetLinkOpponentMonData_Case18 @ case 18
 	.4byte .LSetLinkOpponentMonData_Case19 @ case 19
@@ -2973,7 +2973,7 @@ _080656E2:
 	movs r1, #0x3f
 	ldr r2, [sp, #0x14]
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065810: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case1:
@@ -2986,7 +2986,7 @@ _08065810: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0xb
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _0806582C: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case2:
@@ -2999,7 +2999,7 @@ _0806582C: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0xc
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065848: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case3:
@@ -3040,7 +3040,7 @@ _08065864:
 	movs r1, #0x15
 	mov r2, sb
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _0806589C: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case4_5_6_7:
@@ -3104,7 +3104,7 @@ _080658BC: .4byte 0x02022D08
 	adds r0, r4, #0
 	movs r1, #0x15
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065924: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case9_10_11_12:
@@ -3123,7 +3123,7 @@ _0806593E:
 	adds r3, #3
 	adds r2, r2, r3
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065948: .4byte 0x020243E8
 _0806594C: .4byte 0x02022D08
@@ -3137,7 +3137,7 @@ _0806594C: .4byte 0x02022D08
 	adds r2, r2, r3
 	movs r1, #1
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065968: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case18:
@@ -3150,7 +3150,7 @@ _08065968: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x19
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065984: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case19:
@@ -3163,7 +3163,7 @@ _08065984: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x1a
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _080659A0: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case20:
@@ -3176,7 +3176,7 @@ _080659A0: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x1b
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _080659BC: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case21:
@@ -3189,7 +3189,7 @@ _080659BC: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x1c
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _080659D8: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case22:
@@ -3202,7 +3202,7 @@ _080659D8: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x1d
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _080659F4: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case23:
@@ -3215,7 +3215,7 @@ _080659F4: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x1e
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065A10: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case24:
@@ -3228,7 +3228,7 @@ _08065A10: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x1f
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065A2C: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case25:
@@ -3241,7 +3241,7 @@ _08065A2C: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x20
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065A48: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case26:
@@ -3254,7 +3254,7 @@ _08065A48: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x22
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065A64: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case27:
@@ -3267,7 +3267,7 @@ _08065A64: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x23
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065A80: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case28:
@@ -3280,7 +3280,7 @@ _08065A80: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x24
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065A9C: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case29:
@@ -3293,7 +3293,7 @@ _08065A9C: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x25
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065AB8: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case30:
@@ -3306,7 +3306,7 @@ _08065AB8: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x26
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065AD4: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case31:
@@ -3373,7 +3373,7 @@ _08065B48: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x27
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065B64: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case33:
@@ -3386,7 +3386,7 @@ _08065B64: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x28
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065B80: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case34:
@@ -3399,7 +3399,7 @@ _08065B80: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x29
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065B9C: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case35:
@@ -3412,7 +3412,7 @@ _08065B9C: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x2a
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065BB8: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case36:
@@ -3425,7 +3425,7 @@ _08065BB8: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x2b
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065BD4: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case37:
@@ -3439,7 +3439,7 @@ _08065BD4: .4byte 0x020243E8
 _08065BE6:
 	movs r1, #0x2c
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065BF0: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case38:
@@ -3452,7 +3452,7 @@ _08065BF0: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065C0C: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case39:
@@ -3465,7 +3465,7 @@ _08065C0C: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #9
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065C28: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case40:
@@ -3478,7 +3478,7 @@ _08065C28: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x37
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065C44: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case41:
@@ -3491,7 +3491,7 @@ _08065C44: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x38
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065C60: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case42:
@@ -3504,7 +3504,7 @@ _08065C60: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x39
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065C7C: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case43:
@@ -3517,7 +3517,7 @@ _08065C7C: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x3a
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065C98: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case44:
@@ -3530,7 +3530,7 @@ _08065C98: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x3b
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065CB4: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case45:
@@ -3543,7 +3543,7 @@ _08065CB4: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x3c
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065CD0: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case46:
@@ -3556,7 +3556,7 @@ _08065CD0: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x3d
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065CEC: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case47:
@@ -3569,7 +3569,7 @@ _08065CEC: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x3e
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065D08: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case48:
@@ -3582,7 +3582,7 @@ _08065D08: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x3f
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065D24: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case49:
@@ -3595,7 +3595,7 @@ _08065D24: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x16
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065D40: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case50:
@@ -3608,7 +3608,7 @@ _08065D40: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x17
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065D5C: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case51:
@@ -3621,7 +3621,7 @@ _08065D5C: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x18
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065D78: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case52:
@@ -3634,7 +3634,7 @@ _08065D78: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x21
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065D94: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case53:
@@ -3647,7 +3647,7 @@ _08065D94: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x2f
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065DB0: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case54:
@@ -3660,7 +3660,7 @@ _08065DB0: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x30
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065DCC: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case55:
@@ -3673,7 +3673,7 @@ _08065DCC: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x32
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065DE8: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case56:
@@ -3686,7 +3686,7 @@ _08065DE8: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x33
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065E04: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case57:
@@ -3699,7 +3699,7 @@ _08065E04: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x34
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065E20: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case58:
@@ -3712,7 +3712,7 @@ _08065E20: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x35
 	bl SetMonData
-	b _08065E54
+	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065E3C: .4byte 0x020243E8
 .LSetLinkOpponentMonData_Case59:
@@ -3725,7 +3725,7 @@ _08065E3C: .4byte 0x020243E8
 	adds r2, r2, r3
 	movs r1, #0x36
 	bl SetMonData
-_08065E54:
+.LSetLinkOpponentMonData_Case13_14_15_16:
 	add sp, #0x38
 	pop {r3, r4, r5}
 	mov r8, r3

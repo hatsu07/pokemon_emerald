@@ -2444,7 +2444,7 @@ Cb_MainPSS: @ 0x080C7B48
 	ldrb r0, [r0]
 	cmp r0, #0xb
 	bls _080C7B56
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 _080C7B56:
 	lsls r0, r0, #2
 	ldr r1, _080C7B64
@@ -2474,7 +2474,7 @@ _080C7B98:
 	subs r0, #1
 	cmp r0, #0x19
 	bls _080C7BA8
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 _080C7BA8:
 	lsls r0, r0, #2
 	ldr r1, _080C7BB4
@@ -2485,8 +2485,8 @@ _080C7BA8:
 _080C7BB4: .4byte 0x080C7BB8
 _080C7BB8: @ jump table
 	.4byte _080C7C20 @ case 0
-	.4byte _080C803A @ case 1
-	.4byte _080C803A @ case 2
+	.4byte .LCb_MainPSS_Case1_2 @ case 1
+	.4byte .LCb_MainPSS_Case1_2 @ case 2
 	.4byte _080C7CB0 @ case 3
 	.4byte _080C7C34 @ case 4
 	.4byte _080C7C68 @ case 5
@@ -2517,7 +2517,7 @@ _080C7C20:
 	ldr r1, [r0]
 	movs r0, #1
 	strb r0, [r1]
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7C30: .4byte 0x020399A8
 _080C7C34:
@@ -2534,14 +2534,14 @@ _080C7C34:
 	ldr r1, [r4]
 	movs r0, #3
 	strb r0, [r1]
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7C54: .4byte 0x020399A8
 _080C7C58:
 	bl ClearSavedCursorPos
 	ldr r0, _080C7C64
 	bl SetPSSCallback
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7C64: .4byte 0x080C8045
 _080C7C68:
@@ -2571,23 +2571,23 @@ _080C7C98: .4byte 0x00000CE6
 _080C7C9C:
 	cmp r0, #3
 	beq _080C7CA2
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 _080C7CA2:
 	ldr r0, _080C7CAC
 	bl SetPSSCallback
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7CAC: .4byte 0x080C8085
 _080C7CB0:
 	ldr r0, _080C7CB8
 	bl SetPSSCallback
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7CB8: .4byte 0x080C9485
 .LCb_MainPSS_Case18:
 	ldr r0, _080C7CC4
 	bl SetPSSCallback
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7CC4: .4byte 0x080C95B9
 _080C7CC8:
@@ -2595,13 +2595,13 @@ _080C7CC8:
 	bl PlaySE
 	ldr r0, _080C7CD8
 	bl SetPSSCallback
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7CD8: .4byte 0x080C8FC9
 _080C7CDC:
 	ldr r0, _080C7CE4
 	bl SetPSSCallback
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7CE4: .4byte 0x080C8101
 _080C7CE8:
@@ -2661,7 +2661,7 @@ _080C7D58:
 	ldr r1, [r4]
 	movs r0, #0xa
 	strb r0, [r1]
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 _080C7D64:
 	bl CanMovePartyMon
 	lsls r0, r0, #0x18
@@ -2680,7 +2680,7 @@ _080C7D82:
 	ldr r1, [r4]
 	movs r0, #5
 	strb r0, [r1]
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7D8C: .4byte 0x020399A8
 _080C7D90: .4byte 0x00000CE6
@@ -2689,7 +2689,7 @@ _080C7D94:
 	bl PlaySE
 	ldr r0, _080C7DA4
 	bl SetPSSCallback
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7DA4: .4byte 0x080C8615
 .LCb_MainPSS_Case12:
@@ -2710,7 +2710,7 @@ _080C7DC4:
 	ldr r1, [r0]
 	movs r0, #4
 	strb r0, [r1]
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7DD0: .4byte 0x020399A8
 _080C7DD4:
@@ -2718,7 +2718,7 @@ _080C7DD4:
 	bl PlaySE
 	ldr r0, _080C7DE4
 	bl SetPSSCallback
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7DE4: .4byte 0x080C84E5
 _080C7DE8:
@@ -2726,7 +2726,7 @@ _080C7DE8:
 	bl PlaySE
 	ldr r0, _080C7DF8
 	bl SetPSSCallback
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7DF8: .4byte 0x080C852D
 .LCb_MainPSS_Case14:
@@ -2734,7 +2734,7 @@ _080C7DF8: .4byte 0x080C852D
 	bl PlaySE
 	ldr r0, _080C7E0C
 	bl SetPSSCallback
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7E0C: .4byte 0x080C8489
 .LCb_MainPSS_Case15:
@@ -2742,7 +2742,7 @@ _080C7E0C: .4byte 0x080C8489
 	bl PlaySE
 	ldr r0, _080C7E20
 	bl SetPSSCallback
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7E20: .4byte 0x080C89C5
 .LCb_MainPSS_Case16:
@@ -2750,7 +2750,7 @@ _080C7E20: .4byte 0x080C89C5
 	bl PlaySE
 	ldr r0, _080C7E34
 	bl SetPSSCallback
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7E34: .4byte 0x080C8A79
 .LCb_MainPSS_Case17:
@@ -2758,7 +2758,7 @@ _080C7E34: .4byte 0x080C8A79
 	bl PlaySE
 	ldr r0, _080C7E48
 	bl SetPSSCallback
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7E48: .4byte 0x080C8C4D
 .LCb_MainPSS_Case19:
@@ -2773,7 +2773,7 @@ _080C7E48: .4byte 0x080C8C4D
 	ldr r1, [r0]
 	movs r0, #8
 	strb r0, [r1]
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7E68: .4byte 0x020399A8
 .LCb_MainPSS_Case20:
@@ -2794,7 +2794,7 @@ _080C7E82:
 	ldr r1, [r0]
 	movs r0, #9
 	strb r0, [r1]
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7E90: .4byte 0x020399A8
 .LCb_MainPSS_Case25:
@@ -2807,19 +2807,19 @@ _080C7E9C:
 	ldr r1, [r0]
 	movs r0, #7
 	strb r0, [r1]
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7EAC: .4byte 0x020399A8
 .LCb_MainPSS_Case23:
 	movs r0, #0x20
 	bl PlaySE
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 .LCb_MainPSS_Case1:
 	bl UpdateCursorPos
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080C7EC4
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 _080C7EC4:
 	bl IsCursorOnCloseBox
 	lsls r0, r0, #0x18
@@ -2849,7 +2849,7 @@ _080C7EF4: .4byte 0x00000CEA
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080C7F04
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 _080C7F04:
 	ldr r0, _080C7F44
 	ldr r0, [r0]
@@ -2877,7 +2877,7 @@ _080C7F2C:
 	ldr r1, [r4]
 	movs r0, #0xb
 	strb r0, [r1]
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7F44: .4byte 0x020399A8
 _080C7F48: .4byte 0x000002CA
@@ -2888,14 +2888,14 @@ _080C7F50:
 	movs r0, #0xf3
 	ands r0, r1
 	cmp r0, #0
-	beq _080C803A
+	beq .LCb_MainPSS_Case1_2
 	bl ClearBottomWindow
 	ldr r0, _080C7F70
 	ldr r1, [r0]
 _080C7F64:
 	movs r0, #0
 	strb r0, [r1]
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7F6C: .4byte 0x03002360
 _080C7F70: .4byte 0x020399A8
@@ -2914,7 +2914,7 @@ _080C7F86:
 	ldr r1, [r0]
 	movs r0, #6
 	strb r0, [r1]
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7F94: .4byte 0x020399A8
 _080C7F98:
@@ -2923,11 +2923,11 @@ _080C7F98:
 	movs r0, #0xf3
 	ands r0, r1
 	cmp r0, #0
-	beq _080C803A
+	beq .LCb_MainPSS_Case1_2
 	bl ClearBottomWindow
 	ldr r0, _080C7FB4
 	bl SetPSSCallback
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7FB0: .4byte 0x03002360
 _080C7FB4: .4byte 0x080C7B49
@@ -2938,11 +2938,11 @@ _080C7FBE:
 	bl MultiMove_RunFunction
 	lsls r0, r0, #0x18
 	cmp r0, #0
-	bne _080C803A
+	bne .LCb_MainPSS_Case1_2
 _080C7FC8:
 	ldr r0, _080C7FD0
 	bl SetPSSCallback
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7FD0: .4byte 0x080C842D
 _080C7FD4:
@@ -2950,7 +2950,7 @@ _080C7FD4:
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	cmp r4, #0
-	bne _080C803A
+	bne .LCb_MainPSS_Case1_2
 	ldr r5, _080C7FF8
 	ldr r0, [r5]
 	ldr r1, _080C7FFC
@@ -2962,7 +2962,7 @@ _080C7FD4:
 _080C7FF2:
 	ldr r0, [r5]
 	strb r4, [r0]
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C7FF8: .4byte 0x020399A8
 _080C7FFC: .4byte 0x00000CEA
@@ -2970,7 +2970,7 @@ _080C8000:
 	bl IsItemIconAnimActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
-	bne _080C803A
+	bne .LCb_MainPSS_Case1_2
 	ldr r4, _080C8020
 	ldr r0, [r4]
 	ldr r1, _080C8024
@@ -2981,7 +2981,7 @@ _080C8012:
 	ldr r1, [r4]
 	movs r0, #2
 	strb r0, [r1]
-	b _080C803A
+	b .LCb_MainPSS_Case1_2
 	.align 2, 0
 _080C8020: .4byte 0x020399A8
 _080C8024: .4byte 0x000002CA
@@ -2991,11 +2991,11 @@ _080C802C:
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	cmp r1, #0
-	bne _080C803A
+	bne .LCb_MainPSS_Case1_2
 	ldr r0, _080C8040
 	ldr r0, [r0]
 	strb r1, [r0]
-_080C803A:
+.LCb_MainPSS_Case1_2:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -3109,7 +3109,7 @@ Cb_OnSelectedMon: @ 0x080C8100
 	ldrb r0, [r0]
 	cmp r0, #6
 	bls _080C810E
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 _080C810E:
 	lsls r0, r0, #2
 	ldr r1, _080C811C
@@ -3132,7 +3132,7 @@ _080C8120: @ jump table
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080C8148
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 _080C8148:
 	movs r0, #5
 	bl PlaySE
@@ -3172,7 +3172,7 @@ _080C818E:
 	ldr r1, [r0]
 	movs r0, #1
 	strb r0, [r1]
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C819C: .4byte 0x020399A8
 .LCb_OnSelectedMon_Case1:
@@ -3180,13 +3180,13 @@ _080C819C: .4byte 0x020399A8
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080C81AC
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 _080C81AC:
 	ldr r0, _080C81B8
 	ldr r1, [r0]
 	movs r0, #2
 	strb r0, [r1]
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C81B8: .4byte 0x020399A8
 _080C81BC:
@@ -3196,7 +3196,7 @@ _080C81BC:
 	asrs r0, r0, #0x10
 	cmp r0, #0x12
 	bls _080C81CC
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 _080C81CC:
 	lsls r0, r0, #2
 	ldr r1, _080C81D8
@@ -3216,9 +3216,9 @@ _080C81DC: @ jump table
 	.4byte .LCb_OnSelectedMon_Case7 @ case 7
 	.4byte .LCb_OnSelectedMon_Case8 @ case 8
 	.4byte .LCb_OnSelectedMon_Case9 @ case 9
-	.4byte _080C841E @ case 10
-	.4byte _080C841E @ case 11
-	.4byte _080C841E @ case 12
+	.4byte .LCb_OnSelectedMon_Case10_11_12 @ case 10
+	.4byte .LCb_OnSelectedMon_Case10_11_12 @ case 11
+	.4byte .LCb_OnSelectedMon_Case10_11_12 @ case 12
 	.4byte .LCb_OnSelectedMon_Case13 @ case 13
 	.4byte .LCb_OnSelectedMon_Case14 @ case 14
 	.4byte .LCb_OnSelectedMon_Case15 @ case 15
@@ -3229,7 +3229,7 @@ _080C81DC: @ jump table
 	bl ClearBottomWindow
 	ldr r0, _080C8234
 	bl SetPSSCallback
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C8234: .4byte 0x080C7B49
 _080C8238:
@@ -3242,7 +3242,7 @@ _080C8238:
 	bl ClearBottomWindow
 	ldr r0, _080C8254
 	bl SetPSSCallback
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C8254: .4byte 0x080C842D
 _080C8258:
@@ -3251,7 +3251,7 @@ _080C8258:
 	bl ClearBottomWindow
 	ldr r0, _080C826C
 	bl SetPSSCallback
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C826C: .4byte 0x080C8489
 _080C8270:
@@ -3264,7 +3264,7 @@ _080C8270:
 	bl ClearBottomWindow
 	ldr r0, _080C828C
 	bl SetPSSCallback
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C828C: .4byte 0x080C84E5
 _080C8290:
@@ -3273,7 +3273,7 @@ _080C8290:
 	bl ClearBottomWindow
 	ldr r0, _080C82A4
 	bl SetPSSCallback
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C82A4: .4byte 0x080C852D
 _080C82A8:
@@ -3295,7 +3295,7 @@ _080C82A8:
 	bl ClearBottomWindow
 	ldr r0, _080C82E0
 	bl SetPSSCallback
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C82D8: .4byte 0x020399A8
 _080C82DC: .4byte 0x00000CE6
@@ -3310,7 +3310,7 @@ _080C82EE:
 	ldr r1, [r0]
 	movs r0, #3
 	strb r0, [r1]
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C82F8: .4byte 0x020399A8
 _080C82FC:
@@ -3323,7 +3323,7 @@ _080C82FC:
 	beq _080C8318
 	movs r0, #5
 	strb r0, [r1]
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C8310: .4byte 0x020399A8
 _080C8314: .4byte 0x00000CED
@@ -3339,7 +3339,7 @@ _080C8328:
 	ldr r1, [r4]
 	movs r0, #4
 	strb r0, [r1]
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C8330: .4byte 0x00000CE6
 _080C8334:
@@ -3347,7 +3347,7 @@ _080C8334:
 	bl PlaySE
 	ldr r0, _080C8344
 	bl SetPSSCallback
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C8344: .4byte 0x080C8751
 .LCb_OnSelectedMon_Case7:
@@ -3355,7 +3355,7 @@ _080C8344: .4byte 0x080C8751
 	bl PlaySE
 	ldr r0, _080C8358
 	bl SetPSSCallback
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C8358: .4byte 0x080C93C5
 .LCb_OnSelectedMon_Case9:
@@ -3363,7 +3363,7 @@ _080C8358: .4byte 0x080C93C5
 	bl PlaySE
 	ldr r0, _080C836C
 	bl SetPSSCallback
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C836C: .4byte 0x080C8941
 .LCb_OnSelectedMon_Case13:
@@ -3371,7 +3371,7 @@ _080C836C: .4byte 0x080C8941
 	bl PlaySE
 	ldr r0, _080C8380
 	bl SetPSSCallback
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C8380: .4byte 0x080C89C5
 .LCb_OnSelectedMon_Case14:
@@ -3379,13 +3379,13 @@ _080C8380: .4byte 0x080C89C5
 	bl PlaySE
 	ldr r0, _080C8394
 	bl SetPSSCallback
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C8394: .4byte 0x080C8A79
 .LCb_OnSelectedMon_Case17:
 	ldr r0, _080C83A0
 	bl SetPSSCallback
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C83A0: .4byte 0x080C8B35
 .LCb_OnSelectedMon_Case16:
@@ -3393,7 +3393,7 @@ _080C83A0: .4byte 0x080C8B35
 	bl PlaySE
 	ldr r0, _080C83B4
 	bl SetPSSCallback
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C83B4: .4byte 0x080C8C4D
 .LCb_OnSelectedMon_Case15:
@@ -3401,13 +3401,13 @@ _080C83B4: .4byte 0x080C8C4D
 	bl PlaySE
 	ldr r0, _080C83C8
 	bl SetPSSCallback
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C83C8: .4byte 0x080C9425
 .LCb_OnSelectedMon_Case18:
 	ldr r0, _080C83D4
 	bl SetPSSCallback
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C83D4: .4byte 0x080C8D35
 _080C83D8:
@@ -3430,7 +3430,7 @@ _080C83F4:
 	ldr r1, [r0]
 	movs r0, #6
 	strb r0, [r1]
-	b _080C841E
+	b .LCb_OnSelectedMon_Case10_11_12
 	.align 2, 0
 _080C8404: .4byte 0x020399A8
 _080C8408:
@@ -3439,11 +3439,11 @@ _080C8408:
 	movs r0, #0xf3
 	ands r0, r1
 	cmp r0, #0
-	beq _080C841E
+	beq .LCb_OnSelectedMon_Case10_11_12
 	bl ClearBottomWindow
 	ldr r0, _080C8428
 	bl SetPSSCallback
-_080C841E:
+.LCb_OnSelectedMon_Case10_11_12:
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -3852,7 +3852,7 @@ _080C8770: @ jump table
 	.4byte .LCb_ReleaseMon_Case4 @ case 4
 	.4byte .LCb_ReleaseMon_Case5 @ case 5
 	.4byte .LCb_ReleaseMon_Case6 @ case 6
-	.4byte _080C8894 @ case 7
+	.4byte .LCb_ReleaseMon_Case7 @ case 7
 	.4byte .LCb_ReleaseMon_Case8 @ case 8
 	.4byte .LCb_ReleaseMon_Case9 @ case 9
 	.4byte .LCb_ReleaseMon_Case10 @ case 10
@@ -3890,7 +3890,7 @@ _080C87DC:
 	b _080C8932
 _080C87E2:
 	bl ClearBottomWindow
-	b _080C8894
+	b .LCb_ReleaseMon_Case7
 _080C87E8:
 	bl ClearBottomWindow
 	bl InitCanRelaseMonVars
@@ -3969,7 +3969,7 @@ _080C8878: .4byte 0x020399A8
 	bl BoxSetMosaic
 	bl UpdatePartySlotColors
 	b _080C88F8
-_080C8894:
+.LCb_ReleaseMon_Case7:
 	ldr r0, _080C889C
 	bl SetPSSCallback
 	b _080C8932
@@ -4853,13 +4853,13 @@ Cb_HandleBoxOptions: @ 0x080C8FC8
 	bgt _080C8FE4
 	cmp r0, #0
 	beq _080C8FEA
-	b _080C90B4
+	b .LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9
 	.align 2, 0
 _080C8FE0: .4byte 0x020399A8
 _080C8FE4:
 	cmp r0, #2
 	beq _080C9010
-	b _080C90B4
+	b .LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9
 _080C8FEA:
 	movs r0, #1
 	bl PrintStorageActionText
@@ -4868,12 +4868,12 @@ _080C8FEA:
 	ldrb r0, [r1]
 	adds r0, #1
 	strb r0, [r1]
-	b _080C90B4
+	b .LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9
 _080C8FFE:
 	bl IsMenuLoading
 	lsls r0, r0, #0x18
 	cmp r0, #0
-	bne _080C90B4
+	bne .LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9
 	ldr r1, [r4]
 	ldrb r0, [r1]
 	adds r0, #1
@@ -4884,7 +4884,7 @@ _080C9010:
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	cmp r0, #0xc
-	bhi _080C90B4
+	bhi .LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9
 	lsls r0, r0, #2
 	ldr r1, _080C9028
 	adds r0, r0, r1
@@ -4895,14 +4895,14 @@ _080C9028: .4byte 0x080C902C
 _080C902C: @ jump table
 	.4byte .LCb_HandleBoxOptions_Case0_1 @ case 0
 	.4byte .LCb_HandleBoxOptions_Case0_1 @ case 1
-	.4byte _080C90B4 @ case 2
-	.4byte _080C90B4 @ case 3
-	.4byte _080C90B4 @ case 4
-	.4byte _080C90B4 @ case 5
-	.4byte _080C90B4 @ case 6
-	.4byte _080C90B4 @ case 7
-	.4byte _080C90B4 @ case 8
-	.4byte _080C90B4 @ case 9
+	.4byte .LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9 @ case 2
+	.4byte .LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9 @ case 3
+	.4byte .LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9 @ case 4
+	.4byte .LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9 @ case 5
+	.4byte .LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9 @ case 6
+	.4byte .LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9 @ case 7
+	.4byte .LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9 @ case 8
+	.4byte .LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9 @ case 9
 	.4byte .LCb_HandleBoxOptions_Case10 @ case 10
 	.4byte .LCb_HandleBoxOptions_Case11 @ case 11
 	.4byte .LCb_HandleBoxOptions_Case12 @ case 12
@@ -4912,7 +4912,7 @@ _080C902C: @ jump table
 	bl ClearBottomWindow
 	ldr r0, _080C9074
 	bl SetPSSCallback
-	b _080C90B4
+	b .LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9
 	.align 2, 0
 _080C9074: .4byte 0x080C7B49
 .LCb_HandleBoxOptions_Case12:
@@ -4920,7 +4920,7 @@ _080C9074: .4byte 0x080C7B49
 	bl PlaySE
 	ldr r0, _080C9088
 	bl SetPSSCallback
-	b _080C90B4
+	b .LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9
 	.align 2, 0
 _080C9088: .4byte 0x080C9365
 .LCb_HandleBoxOptions_Case11:
@@ -4929,7 +4929,7 @@ _080C9088: .4byte 0x080C9365
 	bl ClearBottomWindow
 	ldr r0, _080C90A0
 	bl SetPSSCallback
-	b _080C90B4
+	b .LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9
 	.align 2, 0
 _080C90A0: .4byte 0x080C90C1
 .LCb_HandleBoxOptions_Case10:
@@ -4938,7 +4938,7 @@ _080C90A0: .4byte 0x080C90C1
 	bl ClearBottomWindow
 	ldr r0, _080C90BC
 	bl SetPSSCallback
-_080C90B4:
+.LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9:
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -7441,7 +7441,7 @@ PrintStorageActionText: @ 0x080CA4BC
 	adds r0, r0, r1
 	ldrb r0, [r0, #4]
 	cmp r0, #7
-	bhi _080CA594
+	bhi .LPrintStorageActionText_Case0
 	lsls r0, r0, #2
 	ldr r1, _080CA4E4
 	adds r0, r0, r1
@@ -7451,7 +7451,7 @@ PrintStorageActionText: @ 0x080CA4BC
 _080CA4E0: .4byte sPokemonStorageMessages
 _080CA4E4: .4byte 0x080CA4E8
 _080CA4E8: @ jump table
-	.4byte _080CA594 @ case 0
+	.4byte .LPrintStorageActionText_Case0 @ case 0
 	.4byte .LPrintStorageActionText_Case1_2_3 @ case 1
 	.4byte .LPrintStorageActionText_Case1_2_3 @ case 2
 	.4byte .LPrintStorageActionText_Case1_2_3 @ case 3
@@ -7476,7 +7476,7 @@ _080CA518: .4byte 0x00000CEE
 _080CA524:
 	movs r0, #0
 	bl DynamicPlaceholderTextUtil_SetPlaceholderPtr
-	b _080CA594
+	b .LPrintStorageActionText_Case0
 	.align 2, 0
 _080CA52C: .4byte 0x020399A8
 _080CA530: .4byte 0x000021E0
@@ -7526,7 +7526,7 @@ _080CA57A:
 	adds r1, r1, r0
 	movs r0, #0
 	bl DynamicPlaceholderTextUtil_SetPlaceholderPtr
-_080CA594:
+.LPrintStorageActionText_Case0:
 	ldr r5, _080CA5F0
 	ldr r0, [r5]
 	ldr r4, _080CA5F8
@@ -16393,11 +16393,11 @@ _080CEA9C:
 	movs r0, #1
 	ands r0, r1
 	cmp r0, #0
-	beq _080CEB60
+	beq .LInBoxInput_Normal_Case5_6_7_8_9_10_13
 	bl SetSelectionMenuTexts
 	lsls r0, r0, #0x18
 	cmp r0, #0
-	beq _080CEB60
+	beq .LInBoxInput_Normal_Case5_6_7_8_9_10_13
 	ldr r0, _080CEABC
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -16422,7 +16422,7 @@ _080CEAD0:
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #0xe
-	bhi _080CEB60
+	bhi .LInBoxInput_Normal_Case5_6_7_8_9_10_13
 	lsls r0, r0, #2
 	ldr r1, _080CEAF0
 	adds r0, r0, r1
@@ -16437,15 +16437,15 @@ _080CEAF4: @ jump table
 	.4byte .LInBoxInput_Normal_Case2 @ case 2
 	.4byte .LInBoxInput_Normal_Case3 @ case 3
 	.4byte .LInBoxInput_Normal_Case4 @ case 4
-	.4byte _080CEB60 @ case 5
-	.4byte _080CEB60 @ case 6
-	.4byte _080CEB60 @ case 7
-	.4byte _080CEB60 @ case 8
-	.4byte _080CEB60 @ case 9
-	.4byte _080CEB60 @ case 10
+	.4byte .LInBoxInput_Normal_Case5_6_7_8_9_10_13 @ case 5
+	.4byte .LInBoxInput_Normal_Case5_6_7_8_9_10_13 @ case 6
+	.4byte .LInBoxInput_Normal_Case5_6_7_8_9_10_13 @ case 7
+	.4byte .LInBoxInput_Normal_Case5_6_7_8_9_10_13 @ case 8
+	.4byte .LInBoxInput_Normal_Case5_6_7_8_9_10_13 @ case 9
+	.4byte .LInBoxInput_Normal_Case5_6_7_8_9_10_13 @ case 10
 	.4byte .LInBoxInput_Normal_Case11 @ case 11
 	.4byte .LInBoxInput_Normal_Case12 @ case 12
-	.4byte _080CEB60 @ case 13
+	.4byte .LInBoxInput_Normal_Case5_6_7_8_9_10_13 @ case 13
 	.4byte .LInBoxInput_Normal_Case14 @ case 14
 .LInBoxInput_Normal_Case0:
 	movs r0, #0xb
@@ -16479,7 +16479,7 @@ _080CEB50:
 	b _080CEBE2
 	.align 2, 0
 _080CEB5C: .4byte 0x000021FF
-_080CEB60:
+.LInBoxInput_Normal_Case5_6_7_8_9_10_13:
 	ldr r2, _080CEB70
 	ldrh r1, [r2, #0x2e]
 	movs r0, #2
@@ -16976,7 +16976,7 @@ _080CEF1A:
 	movs r0, #1
 	ands r0, r1
 	cmp r0, #0
-	beq _080CEFD8
+	beq .LHandleInput_InParty_Case5_6_7_8_9_10_13
 	movs r0, #0
 	ldrsb r0, [r5, r0]
 	cmp r0, #6
@@ -16990,12 +16990,12 @@ _080CEF1A:
 _080CEF3A:
 	movs r0, #1
 	mov r8, r0
-	b _080CEFD8
+	b .LHandleInput_InParty_Case5_6_7_8_9_10_13
 _080CEF40:
 	bl SetSelectionMenuTexts
 	lsls r0, r0, #0x18
 	cmp r0, #0
-	beq _080CEFD8
+	beq .LHandleInput_InParty_Case5_6_7_8_9_10_13
 	ldr r0, _080CEF58
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -17011,7 +17011,7 @@ _080CEF5C:
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #0xe
-	bhi _080CEFD8
+	bhi .LHandleInput_InParty_Case5_6_7_8_9_10_13
 	lsls r0, r0, #2
 	ldr r1, _080CEF78
 	adds r0, r0, r1
@@ -17025,15 +17025,15 @@ _080CEF7C: @ jump table
 	.4byte .LHandleInput_InParty_Case2 @ case 2
 	.4byte .LHandleInput_InParty_Case3 @ case 3
 	.4byte .LHandleInput_InParty_Case4 @ case 4
-	.4byte _080CEFD8 @ case 5
-	.4byte _080CEFD8 @ case 6
-	.4byte _080CEFD8 @ case 7
-	.4byte _080CEFD8 @ case 8
-	.4byte _080CEFD8 @ case 9
-	.4byte _080CEFD8 @ case 10
+	.4byte .LHandleInput_InParty_Case5_6_7_8_9_10_13 @ case 5
+	.4byte .LHandleInput_InParty_Case5_6_7_8_9_10_13 @ case 6
+	.4byte .LHandleInput_InParty_Case5_6_7_8_9_10_13 @ case 7
+	.4byte .LHandleInput_InParty_Case5_6_7_8_9_10_13 @ case 8
+	.4byte .LHandleInput_InParty_Case5_6_7_8_9_10_13 @ case 9
+	.4byte .LHandleInput_InParty_Case5_6_7_8_9_10_13 @ case 10
 	.4byte .LHandleInput_InParty_Case11 @ case 11
 	.4byte .LHandleInput_InParty_Case12 @ case 12
-	.4byte _080CEFD8 @ case 13
+	.4byte .LHandleInput_InParty_Case5_6_7_8_9_10_13 @ case 13
 	.4byte .LHandleInput_InParty_Case14 @ case 14
 .LHandleInput_InParty_Case0:
 	movs r0, #0xb
@@ -17059,7 +17059,7 @@ _080CEF7C: @ jump table
 .LHandleInput_InParty_Case14:
 	movs r0, #0x12
 	b _080CF054
-_080CEFD8:
+.LHandleInput_InParty_Case5_6_7_8_9_10_13:
 	ldr r2, _080CEFF4
 	ldrh r1, [r2, #0x2e]
 	movs r0, #2
@@ -21131,11 +21131,11 @@ SetItemIconCallback: @ 0x080D0EA4
 	lsrs r3, r3, #0x18
 	cmp r4, #2
 	bls _080D0EBC
-	b _080D0FCE
+	b .LSetItemIconCallback_Case5_6
 _080D0EBC:
 	cmp r0, #7
 	bls _080D0EC2
-	b _080D0FCE
+	b .LSetItemIconCallback_Case5_6
 _080D0EC2:
 	lsls r0, r0, #2
 	ldr r1, _080D0ECC
@@ -21150,8 +21150,8 @@ _080D0ED0: @ jump table
 	.4byte .LSetItemIconCallback_Case2 @ case 2
 	.4byte .LSetItemIconCallback_Case3 @ case 3
 	.4byte .LSetItemIconCallback_Case4 @ case 4
-	.4byte _080D0FCE @ case 5
-	.4byte _080D0FCE @ case 6
+	.4byte .LSetItemIconCallback_Case5_6 @ case 5
+	.4byte .LSetItemIconCallback_Case5_6 @ case 6
 	.4byte .LSetItemIconCallback_Case7 @ case 7
 .LSetItemIconCallback_Case0:
 	ldr r0, _080D0F08
@@ -21223,7 +21223,7 @@ _080D0F60: .4byte 0x080D13B5
 	strh r5, [r2, #0x3a]
 	ldr r0, [r0]
 	strh r3, [r0, #0x3c]
-	b _080D0FCE
+	b .LSetItemIconCallback_Case5_6
 	.align 2, 0
 _080D0F84: .4byte 0x020399A8
 _080D0F88: .4byte 0x00002204
@@ -21260,7 +21260,7 @@ _080D0FB8: .4byte 0x080D14D1
 	ldr r0, _080D0FDC
 _080D0FCC:
 	str r0, [r1, #0x1c]
-_080D0FCE:
+.LSetItemIconCallback_Case5_6:
 	pop {r4, r5}
 	pop {r0}
 	bx r0

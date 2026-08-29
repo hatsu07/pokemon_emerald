@@ -21,7 +21,7 @@ GetBattlerSpriteCoord: @ 0x080A5534
 	movs r4, #1
 _080A5552:
 	cmp r4, #4
-	bhi _080A55C8
+	bhi .LGetBattlerSpriteCoord_Case3_4
 	lsls r0, r4, #2
 	ldr r1, _080A5560
 	adds r0, r0, r1
@@ -33,8 +33,8 @@ _080A5564: @ jump table
 	.4byte .LGetBattlerSpriteCoord_Case0_2 @ case 0
 	.4byte .LGetBattlerSpriteCoord_Case1 @ case 1
 	.4byte .LGetBattlerSpriteCoord_Case0_2 @ case 2
-	.4byte _080A55C8 @ case 3
-	.4byte _080A55C8 @ case 4
+	.4byte .LGetBattlerSpriteCoord_Case3_4 @ case 3
+	.4byte .LGetBattlerSpriteCoord_Case3_4 @ case 4
 .LGetBattlerSpriteCoord_Case0_2:
 	ldr r4, _080A5598
 	adds r0, r5, #0
@@ -71,7 +71,7 @@ _080A559C: .4byte 0x02022C90
 	.align 2, 0
 _080A55C0: .4byte sBattlerCoords
 _080A55C4: .4byte 0x02022C90
-_080A55C8:
+.LGetBattlerSpriteCoord_Case3_4:
 	bl IsContest
 	lsls r0, r0, #0x18
 	cmp r0, #0

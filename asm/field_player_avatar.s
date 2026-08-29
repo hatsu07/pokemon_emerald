@@ -2405,7 +2405,7 @@ player_get_pos_including_state_based_drift: @ 0x0808B440
 	ands r0, r1
 	cmp r0, #0x40
 	beq _0808B460
-	b _0808B588
+	b .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44
 _0808B460:
 	ldr r2, _0808B49C
 	ldrb r1, [r3, #4]
@@ -2417,7 +2417,7 @@ _0808B460:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _0808B476
-	b _0808B588
+	b .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44
 _0808B476:
 	ldrh r0, [r3, #0x10]
 	strh r0, [r4]
@@ -2427,7 +2427,7 @@ _0808B476:
 	subs r0, #8
 	cmp r0, #0x30
 	bls _0808B488
-	b _0808B588
+	b .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44
 _0808B488:
 	lsls r0, r0, #2
 	ldr r1, _0808B4A0
@@ -2444,47 +2444,47 @@ _0808B4A4: @ jump table
 	.4byte .Lplayer_get_pos_including_state_based_drift_Case1_46 @ case 1
 	.4byte .Lplayer_get_pos_including_state_based_drift_Case2_47 @ case 2
 	.4byte .Lplayer_get_pos_including_state_based_drift_Case3_48 @ case 3
-	.4byte _0808B588 @ case 4
-	.4byte _0808B588 @ case 5
-	.4byte _0808B588 @ case 6
-	.4byte _0808B588 @ case 7
-	.4byte _0808B588 @ case 8
-	.4byte _0808B588 @ case 9
-	.4byte _0808B588 @ case 10
-	.4byte _0808B588 @ case 11
-	.4byte _0808B588 @ case 12
-	.4byte _0808B588 @ case 13
-	.4byte _0808B588 @ case 14
-	.4byte _0808B588 @ case 15
-	.4byte _0808B588 @ case 16
-	.4byte _0808B588 @ case 17
-	.4byte _0808B588 @ case 18
-	.4byte _0808B588 @ case 19
-	.4byte _0808B588 @ case 20
-	.4byte _0808B588 @ case 21
-	.4byte _0808B588 @ case 22
-	.4byte _0808B588 @ case 23
-	.4byte _0808B588 @ case 24
-	.4byte _0808B588 @ case 25
-	.4byte _0808B588 @ case 26
-	.4byte _0808B588 @ case 27
-	.4byte _0808B588 @ case 28
-	.4byte _0808B588 @ case 29
-	.4byte _0808B588 @ case 30
-	.4byte _0808B588 @ case 31
-	.4byte _0808B588 @ case 32
-	.4byte _0808B588 @ case 33
-	.4byte _0808B588 @ case 34
-	.4byte _0808B588 @ case 35
-	.4byte _0808B588 @ case 36
-	.4byte _0808B588 @ case 37
-	.4byte _0808B588 @ case 38
-	.4byte _0808B588 @ case 39
-	.4byte _0808B588 @ case 40
-	.4byte _0808B588 @ case 41
-	.4byte _0808B588 @ case 42
-	.4byte _0808B588 @ case 43
-	.4byte _0808B588 @ case 44
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 4
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 5
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 6
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 7
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 8
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 9
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 10
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 11
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 12
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 13
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 14
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 15
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 16
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 17
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 18
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 19
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 20
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 21
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 22
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 23
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 24
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 25
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 26
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 27
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 28
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 29
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 30
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 31
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 32
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 33
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 34
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 35
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 36
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 37
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 38
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 39
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 40
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 41
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 42
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 43
+	.4byte .Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44 @ case 44
 	.4byte .Lplayer_get_pos_including_state_based_drift_Case0_45 @ case 45
 	.4byte .Lplayer_get_pos_including_state_based_drift_Case1_46 @ case 46
 	.4byte .Lplayer_get_pos_including_state_based_drift_Case2_47 @ case 47
@@ -2511,7 +2511,7 @@ _0808B582:
 	strh r0, [r4]
 	movs r0, #1
 	b _0808B594
-_0808B588:
+.Lplayer_get_pos_including_state_based_drift_Case4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44:
 	movs r1, #1
 	rsbs r1, r1, #0
 	adds r0, r1, #0

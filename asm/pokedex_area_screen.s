@@ -912,7 +912,7 @@ _0813D0D2:
 	bne _0813D104
 	ldr r0, _0813D100
 	strh r0, [r3]
-	b _0813D2A8
+	b .LBuildAreaGlowTilemap_Case3_7
 	.align 2, 0
 _0813D0F4: .4byte 0x0203A848
 _0813D0F8: .4byte 0x0000027F
@@ -921,7 +921,7 @@ _0813D100: .4byte 0x0000A010
 _0813D104:
 	cmp r2, #0
 	bne _0813D10A
-	b _0813D2A8
+	b .LBuildAreaGlowTilemap_Case3_7
 _0813D10A:
 	movs r2, #0xa0
 	lsls r2, r2, #8
@@ -988,12 +988,12 @@ _0813D16C:
 	ands r2, r0
 	cmp r2, #0
 	bne _0813D186
-	b _0813D2A8
+	b .LBuildAreaGlowTilemap_Case3_7
 _0813D186:
 	strh r1, [r4]
 	cmp r3, #0xa
 	bls _0813D18E
-	b _0813D2A8
+	b .LBuildAreaGlowTilemap_Case3_7
 _0813D18E:
 	lsls r0, r3, #2
 	ldr r1, _0813D1A8
@@ -1010,17 +1010,17 @@ _0813D1AC: @ jump table
 	.4byte .LBuildAreaGlowTilemap_Case0 @ case 0
 	.4byte .LBuildAreaGlowTilemap_Case1 @ case 1
 	.4byte .LBuildAreaGlowTilemap_Case2 @ case 2
-	.4byte _0813D2A8 @ case 3
+	.4byte .LBuildAreaGlowTilemap_Case3_7 @ case 3
 	.4byte .LBuildAreaGlowTilemap_Case4 @ case 4
 	.4byte .LBuildAreaGlowTilemap_Case5_6 @ case 5
 	.4byte .LBuildAreaGlowTilemap_Case5_6 @ case 6
-	.4byte _0813D2A8 @ case 7
+	.4byte .LBuildAreaGlowTilemap_Case3_7 @ case 7
 	.4byte .LBuildAreaGlowTilemap_Case8 @ case 8
 	.4byte .LBuildAreaGlowTilemap_Case9_10 @ case 9
 	.4byte .LBuildAreaGlowTilemap_Case9_10 @ case 10
 .LBuildAreaGlowTilemap_Case0:
 	cmp r2, #0
-	beq _0813D2A8
+	beq .LBuildAreaGlowTilemap_Case3_7
 	mov r1, sb
 	ldr r0, [r1]
 	movs r1, #0x8b
@@ -1033,7 +1033,7 @@ _0813D1AC: @ jump table
 	b _0813D21E
 .LBuildAreaGlowTilemap_Case2:
 	cmp r2, #0
-	beq _0813D2A8
+	beq .LBuildAreaGlowTilemap_Case3_7
 	mov r1, sb
 	ldr r0, [r1]
 	movs r1, #0x8b
@@ -1046,7 +1046,7 @@ _0813D1AC: @ jump table
 	b _0813D21E
 .LBuildAreaGlowTilemap_Case1:
 	cmp r2, #0
-	beq _0813D2A8
+	beq .LBuildAreaGlowTilemap_Case3_7
 	mov r1, sb
 	ldr r0, [r1]
 	movs r1, #0x8b
@@ -1059,10 +1059,10 @@ _0813D1AC: @ jump table
 _0813D21E:
 	adds r1, r1, r2
 	strh r1, [r0]
-	b _0813D2A8
+	b .LBuildAreaGlowTilemap_Case3_7
 .LBuildAreaGlowTilemap_Case8:
 	cmp r2, #0
-	beq _0813D2A8
+	beq .LBuildAreaGlowTilemap_Case3_7
 	movs r0, #0x80
 	ands r0, r2
 	lsls r0, r0, #0x10
@@ -1088,7 +1088,7 @@ _0813D240:
 	b _0813D2A6
 .LBuildAreaGlowTilemap_Case4:
 	cmp r2, #0
-	beq _0813D2A8
+	beq .LBuildAreaGlowTilemap_Case3_7
 	movs r0, #0x40
 	ands r0, r2
 	lsls r0, r0, #0x10
@@ -1133,7 +1133,7 @@ _0813D270:
 	adds r0, #0x25
 _0813D2A6:
 	strh r0, [r1]
-_0813D2A8:
+.LBuildAreaGlowTilemap_Case3_7:
 	adds r0, r7, #1
 	lsls r0, r0, #0x10
 	lsrs r7, r0, #0x10

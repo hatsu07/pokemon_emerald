@@ -3381,7 +3381,7 @@ HandleSpecialTrainerBattleEnd: @ 0x081638D4
 	adds r0, #0x26
 	ldrb r0, [r0]
 	cmp r0, #0xa
-	bhi _081639A0
+	bhi .LHandleSpecialTrainerBattleEnd_Case8
 	lsls r0, r0, #2
 	ldr r1, _081638F4
 	adds r0, r0, r1
@@ -3399,7 +3399,7 @@ _081638F8: @ jump table
 	.4byte .LHandleSpecialTrainerBattleEnd_Case0_3_4_5_6_7_9_10 @ case 5
 	.4byte .LHandleSpecialTrainerBattleEnd_Case0_3_4_5_6_7_9_10 @ case 6
 	.4byte .LHandleSpecialTrainerBattleEnd_Case0_3_4_5_6_7_9_10 @ case 7
-	.4byte _081639A0 @ case 8
+	.4byte .LHandleSpecialTrainerBattleEnd_Case8 @ case 8
 	.4byte .LHandleSpecialTrainerBattleEnd_Case0_3_4_5_6_7_9_10 @ case 9
 	.4byte .LHandleSpecialTrainerBattleEnd_Case0_3_4_5_6_7_9_10 @ case 10
 .LHandleSpecialTrainerBattleEnd_Case0_3_4_5_6_7_9_10:
@@ -3416,9 +3416,9 @@ _081638F8: @ jump table
 	movs r1, #0x14
 	bl __umodsi3
 	cmp r0, #0
-	bne _081639A0
+	bne .LHandleSpecialTrainerBattleEnd_Case8
 	bl UpdateGymLeaderRematch
-	b _081639A0
+	b .LHandleSpecialTrainerBattleEnd_Case8
 	.align 2, 0
 _08163948: .4byte 0x03005AF0
 _0816394C: .4byte 0x00000EBC
@@ -3426,7 +3426,7 @@ _08163950: .4byte 0x00FFFFFE
 _08163954:
 	ldr r0, _0816395C
 	str r0, [r1]
-	b _081639A0
+	b .LHandleSpecialTrainerBattleEnd_Case8
 	.align 2, 0
 _0816395C: .4byte 0x00FFFFFF
 .LHandleSpecialTrainerBattleEnd_Case1:
@@ -3454,13 +3454,13 @@ _08163964:
 	adds r5, #1
 	cmp r5, #5
 	ble _08163964
-	b _081639A0
+	b .LHandleSpecialTrainerBattleEnd_Case8
 	.align 2, 0
 _08163994: .4byte 0x03005AEC
 _08163998: .4byte 0x02024190
 .LHandleSpecialTrainerBattleEnd_Case2:
 	bl CopyEReaderTrainerFarewellMessage
-_081639A0:
+.LHandleSpecialTrainerBattleEnd_Case8:
 	ldr r0, _081639B0
 	bl SetMainCallback2
 	add sp, #4
@@ -5144,7 +5144,7 @@ _0816478A:
 	ldrh r0, [r0]
 	cmp r0, #4
 	bls _08164794
-	b _081649A2
+	b .LShowPartnerCandidateMessage_Case4
 _08164794:
 	lsls r0, r0, #2
 	ldr r1, _081647A4
@@ -5159,7 +5159,7 @@ _081647A8: @ jump table
 	.4byte .LShowPartnerCandidateMessage_Case1 @ case 1
 	.4byte .LShowPartnerCandidateMessage_Case2 @ case 2
 	.4byte .LShowPartnerCandidateMessage_Case3 @ case 3
-	.4byte _081649A2 @ case 4
+	.4byte .LShowPartnerCandidateMessage_Case4 @ case 4
 .LShowPartnerCandidateMessage_Case0:
 	movs r0, #0xfa
 	lsls r0, r0, #1
@@ -5177,7 +5177,7 @@ _081647D2:
 	ldr r0, _081647E0
 	adds r1, r7, #0
 	bl GetFrontierTrainerName
-	b _081649A2
+	b .LShowPartnerCandidateMessage_Case4
 	.align 2, 0
 _081647DC: .4byte 0x0000018F
 _081647E0: .4byte 0x02021C40
@@ -5233,7 +5233,7 @@ _08164806:
 	ldr r4, [sp, #4]
 	lsrs r1, r4, #0x10
 	bl GetFrontierTrainerName
-	b _081649A2
+	b .LShowPartnerCandidateMessage_Case4
 	.align 2, 0
 _08164850: .4byte 0x03005AF0
 _08164854: .4byte 0x02021C40
@@ -5262,7 +5262,7 @@ _08164888:
 	adds r0, r7, #0
 	ldrh r1, [r1]
 	bl sub_081645E4
-	b _081649A2
+	b .LShowPartnerCandidateMessage_Case4
 	.align 2, 0
 _08164894: .4byte 0x03005AF0
 _08164898: .4byte 0x00000CC6
@@ -5397,7 +5397,7 @@ _08164982:
 	ldr r2, _081649D0
 	adds r0, r0, r2
 	strh r7, [r0]
-_081649A2:
+.LShowPartnerCandidateMessage_Case4:
 	movs r0, #0xfa
 	lsls r0, r0, #1
 	cmp r7, r0
@@ -5505,7 +5505,7 @@ LoadLinkMultiOpponentsData: @ 0x08164A54
 	ldrh r0, [r0]
 	cmp r0, #6
 	bls _08164A8C
-	b _08164C96
+	b .LLoadLinkMultiOpponentsData_Case6
 _08164A8C:
 	lsls r0, r0, #2
 	ldr r1, _08164AAC
@@ -5526,7 +5526,7 @@ _08164AB0: @ jump table
 	.4byte .LLoadLinkMultiOpponentsData_Case3 @ case 3
 	.4byte .LLoadLinkMultiOpponentsData_Case4 @ case 4
 	.4byte .LLoadLinkMultiOpponentsData_Case5 @ case 5
-	.4byte _08164C96 @ case 6
+	.4byte .LLoadLinkMultiOpponentsData_Case6 @ case 6
 .LLoadLinkMultiOpponentsData_Case0:
 	cmp r5, #3
 	beq _08164AD2
@@ -5548,7 +5548,7 @@ _08164AD2:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08164AF8
-	b _08164C96
+	b .LLoadLinkMultiOpponentsData_Case6
 _08164AF8:
 	bl bitmask_all_link_players_but_self
 	lsls r0, r0, #0x18
@@ -5569,7 +5569,7 @@ _08164B18: .4byte 0x02037290
 	ands r1, r0
 	cmp r1, #3
 	beq _08164B2A
-	b _08164C96
+	b .LLoadLinkMultiOpponentsData_Case6
 _08164B2A:
 	bl ResetBlockReceivedFlags
 	ldr r1, _08164BB0
@@ -5649,7 +5649,7 @@ _08164BBC: .4byte 0x02037290
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
-	beq _08164C96
+	beq .LLoadLinkMultiOpponentsData_Case6
 	bl bitmask_all_link_players_but_self
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5671,7 +5671,7 @@ _08164BF0: .4byte 0x02037290
 	movs r1, #3
 	ands r1, r0
 	cmp r1, #3
-	bne _08164C96
+	bne .LLoadLinkMultiOpponentsData_Case6
 	bl ResetBlockReceivedFlags
 	ldr r4, _08164C58
 	ldr r0, [r4]
@@ -5731,13 +5731,13 @@ _08164C84: .4byte 0x02037290
 	ldr r0, _08164CA4
 	ldrb r0, [r0]
 	cmp r0, #0
-	bne _08164C96
+	bne .LLoadLinkMultiOpponentsData_Case6
 _08164C90:
 	ldr r1, _08164CA8
 	movs r0, #6
 _08164C94:
 	strh r0, [r1]
-_08164C96:
+.LLoadLinkMultiOpponentsData_Case6:
 	add sp, #4
 	pop {r3, r4}
 	mov r8, r3

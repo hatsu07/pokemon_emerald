@@ -1059,7 +1059,7 @@ InterviewAfter: @ 0x080ED25C
 	ldrh r0, [r0]
 	subs r0, #1
 	cmp r0, #7
-	bhi _080ED2C4
+	bhi .LInterviewAfter_Case4
 	lsls r0, r0, #2
 	ldr r1, _080ED278
 	adds r0, r0, r1
@@ -1073,31 +1073,31 @@ _080ED27C: @ jump table
 	.4byte .LInterviewAfter_Case1 @ case 1
 	.4byte .LInterviewAfter_Case2 @ case 2
 	.4byte .LInterviewAfter_Case3 @ case 3
-	.4byte _080ED2C4 @ case 4
+	.4byte .LInterviewAfter_Case4 @ case 4
 	.4byte .LInterviewAfter_Case5 @ case 5
 	.4byte .LInterviewAfter_Case6 @ case 6
 	.4byte .LInterviewAfter_Case7 @ case 7
 .LInterviewAfter_Case0:
 	bl InterviewAfter_FanClubLetter
-	b _080ED2C4
+	b .LInterviewAfter_Case4
 .LInterviewAfter_Case1:
 	bl InterviewAfter_RecentHappenings
-	b _080ED2C4
+	b .LInterviewAfter_Case4
 .LInterviewAfter_Case2:
 	bl InterviewAfter_PkmnFanClubOpinions
-	b _080ED2C4
+	b .LInterviewAfter_Case4
 .LInterviewAfter_Case3:
 	bl InterviewAfter_DummyShow4
-	b _080ED2C4
+	b .LInterviewAfter_Case4
 .LInterviewAfter_Case5:
 	bl InterviewAfter_BravoTrainerPokemonProfile
-	b _080ED2C4
+	b .LInterviewAfter_Case4
 .LInterviewAfter_Case6:
 	bl InterviewAfter_BravoTrainerBattleTowerProfile
-	b _080ED2C4
+	b .LInterviewAfter_Case4
 .LInterviewAfter_Case7:
 	bl InterviewAfter_ContestLiveUpdates
-_080ED2C4:
+.LInterviewAfter_Case4:
 	pop {r0}
 	bx r0
 	thumb_func_end InterviewAfter
@@ -4373,7 +4373,7 @@ _080EED1E:
 	ldrb r0, [r0]
 	subs r0, #1
 	cmp r0, #9
-	bhi _080EEDA2
+	bhi .LTryPutBreakingNewsOnAir_Case8
 	lsls r0, r0, #2
 	ldr r1, _080EED60
 	adds r0, r0, r1
@@ -4397,7 +4397,7 @@ _080EED64: @ jump table
 	.4byte .LTryPutBreakingNewsOnAir_Case5_9 @ case 5
 	.4byte .LTryPutBreakingNewsOnAir_Case6 @ case 6
 	.4byte .LTryPutBreakingNewsOnAir_Case3_4_7 @ case 7
-	.4byte _080EEDA2 @ case 8
+	.4byte .LTryPutBreakingNewsOnAir_Case8 @ case 8
 	.4byte .LTryPutBreakingNewsOnAir_Case5_9 @ case 9
 .LTryPutBreakingNewsOnAir_Case1_2:
 	movs r0, #0
@@ -4416,7 +4416,7 @@ _080EED64: @ jump table
 	movs r0, #3
 _080EEDA0:
 	strb r0, [r4, #5]
-_080EEDA2:
+.LTryPutBreakingNewsOnAir_Case8:
 	ldr r1, _080EEDC4
 	ldrh r0, [r1, #0x20]
 	strh r0, [r4, #2]
@@ -6877,7 +6877,7 @@ InterviewBefore: @ 0x080F00BC
 	ldrh r0, [r0]
 	subs r0, #1
 	cmp r0, #0xa
-	bhi _080F014A
+	bhi .LInterviewBefore_Case9
 	lsls r0, r0, #2
 	ldr r1, _080F00E0
 	adds r0, r0, r1
@@ -6897,38 +6897,38 @@ _080F00E4: @ jump table
 	.4byte .LInterviewBefore_Case6 @ case 6
 	.4byte .LInterviewBefore_Case7 @ case 7
 	.4byte .LInterviewBefore_Case8 @ case 8
-	.4byte _080F014A @ case 9
+	.4byte .LInterviewBefore_Case9 @ case 9
 	.4byte .LInterviewBefore_Case10 @ case 10
 .LInterviewBefore_Case0:
 	bl InterviewBefore_FanClubLetter
-	b _080F014A
+	b .LInterviewBefore_Case9
 .LInterviewBefore_Case1:
 	bl InterviewBefore_RecentHappenings
-	b _080F014A
+	b .LInterviewBefore_Case9
 .LInterviewBefore_Case2:
 	bl InterviewBefore_PkmnFanClubOpinions
-	b _080F014A
+	b .LInterviewBefore_Case9
 .LInterviewBefore_Case3:
 	bl InterviewBefore_Dummy
-	b _080F014A
+	b .LInterviewBefore_Case9
 .LInterviewBefore_Case4:
 	bl InterviewBefore_NameRater
-	b _080F014A
+	b .LInterviewBefore_Case9
 .LInterviewBefore_Case5:
 	bl InterviewBefore_BravoTrainerPkmnProfile
-	b _080F014A
+	b .LInterviewBefore_Case9
 .LInterviewBefore_Case6:
 	bl InterviewBefore_BravoTrainerBTProfile
-	b _080F014A
+	b .LInterviewBefore_Case9
 .LInterviewBefore_Case7:
 	bl InterviewBefore_ContestLiveUpdates
-	b _080F014A
+	b .LInterviewBefore_Case9
 .LInterviewBefore_Case8:
 	bl InterviewBefore_3CheersForPokeblocks
-	b _080F014A
+	b .LInterviewBefore_Case9
 .LInterviewBefore_Case10:
 	bl InterviewBefore_FanClubSpecial
-_080F014A:
+.LInterviewBefore_Case9:
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -9158,7 +9158,7 @@ _080F11F2:
 	adds r7, r2, #0
 	cmp r0, #0x29
 	bls _080F120E
-	b _080F15B4
+	b .LDeactivateShowsWithUnseenSpecies_Case13_14_15_16_17_18_19_20_40
 _080F120E:
 	lsls r0, r0, #2
 	ldr r1, _080F1220
@@ -9170,48 +9170,48 @@ _080F1218: .4byte 0x03005AEC
 _080F121C: .4byte 0x000027CC
 _080F1220: .4byte 0x080F1224
 _080F1224: @ jump table
-	.4byte _080F15BE @ case 0
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 0
 	.4byte _080F1324 @ case 1
-	.4byte _080F15BE @ case 2
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 2
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case3 @ case 3
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case4 @ case 4
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case5 @ case 5
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case6 @ case 6
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case7 @ case 7
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case8 @ case 8
-	.4byte _080F15BE @ case 9
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 9
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case10 @ case 10
-	.4byte _080F15BE @ case 11
-	.4byte _080F15BE @ case 12
-	.4byte _080F15B4 @ case 13
-	.4byte _080F15B4 @ case 14
-	.4byte _080F15B4 @ case 15
-	.4byte _080F15B4 @ case 16
-	.4byte _080F15B4 @ case 17
-	.4byte _080F15B4 @ case 18
-	.4byte _080F15B4 @ case 19
-	.4byte _080F15B4 @ case 20
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 11
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 12
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case13_14_15_16_17_18_19_20_40 @ case 13
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case13_14_15_16_17_18_19_20_40 @ case 14
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case13_14_15_16_17_18_19_20_40 @ case 15
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case13_14_15_16_17_18_19_20_40 @ case 16
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case13_14_15_16_17_18_19_20_40 @ case 17
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case13_14_15_16_17_18_19_20_40 @ case 18
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case13_14_15_16_17_18_19_20_40 @ case 19
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case13_14_15_16_17_18_19_20_40 @ case 20
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case21 @ case 21
-	.4byte _080F15BE @ case 22
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 22
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case23 @ case 23
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case24 @ case 24
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case25 @ case 25
-	.4byte _080F15BE @ case 26
-	.4byte _080F15BE @ case 27
-	.4byte _080F15BE @ case 28
-	.4byte _080F15BE @ case 29
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 26
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 27
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 28
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 29
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case30 @ case 30
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case31 @ case 31
-	.4byte _080F15BE @ case 32
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 32
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case33 @ case 33
-	.4byte _080F15BE @ case 34
-	.4byte _080F15BE @ case 35
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 34
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 35
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case36 @ case 36
-	.4byte _080F15BE @ case 37
-	.4byte _080F15BE @ case 38
-	.4byte _080F15BE @ case 39
-	.4byte _080F15B4 @ case 40
-	.4byte _080F15BE @ case 41
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 37
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 38
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 39
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case13_14_15_16_17_18_19_20_40 @ case 40
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 41
 .LDeactivateShowsWithUnseenSpecies_Case8:
 	ldr r0, [r3]
 	mov r1, sb
@@ -9447,7 +9447,7 @@ _080F148C:
 _080F148E:
 	lsrs r1, r1, #0x18
 	bl DeactivateShowIfNotSeenSpecies
-	b _080F15BE
+	b .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41
 	.align 2, 0
 _080F1498: .4byte 0x000027CC
 .LDeactivateShowsWithUnseenSpecies_Case33:
@@ -9473,7 +9473,7 @@ _080F14AC:
 _080F14C2:
 	adds r1, r5, #0
 	bl DeactivateShowIfNotSeenSpecies
-	b _080F15BE
+	b .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41
 	.align 2, 0
 _080F14CC: .4byte 0x000027CC
 .LDeactivateShowsWithUnseenSpecies_Case36:
@@ -9506,7 +9506,7 @@ _080F14CC: .4byte 0x000027CC
 	subs r0, #1
 	mov r6, r8
 	cmp r0, #0xc
-	bhi _080F15BE
+	bhi .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41
 	lsls r0, r0, #2
 	ldr r1, _080F1520
 	adds r0, r0, r1
@@ -9518,8 +9518,8 @@ _080F1520: .4byte 0x080F1524
 _080F1524: @ jump table
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_4_5_6_7_8_9_10_11_12 @ case 0
 	.4byte _080F157C @ case 1
-	.4byte _080F15BE @ case 2
-	.4byte _080F15BE @ case 3
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 2
+	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41 @ case 3
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_4_5_6_7_8_9_10_11_12 @ case 4
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_4_5_6_7_8_9_10_11_12 @ case 5
 	.4byte .LDeactivateShowsWithUnseenSpecies_Case0_4_5_6_7_8_9_10_11_12 @ case 6
@@ -9541,7 +9541,7 @@ _080F1524: @ jump table
 	ldrh r0, [r0, #8]
 	lsrs r1, r6, #0x18
 	bl DeactivateShowIfNotSeenSpecies
-	b _080F15BE
+	b .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41
 	.align 2, 0
 _080F1574: .4byte 0x03005AEC
 _080F1578: .4byte 0x000027CC
@@ -9566,16 +9566,16 @@ _080F157C:
 	ldrh r0, [r4, #0xa]
 	adds r1, r6, #0
 	bl DeactivateShowIfNotSeenSpecies
-	b _080F15BE
+	b .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41
 	.align 2, 0
 _080F15AC: .4byte 0x03005AEC
 _080F15B0: .4byte 0x000027CC
-_080F15B4:
+.LDeactivateShowsWithUnseenSpecies_Case13_14_15_16_17_18_19_20_40:
 	mov r2, sb
 	lsls r0, r2, #0x18
 	lsrs r0, r0, #0x18
 	bl SetTvShowInactive
-_080F15BE:
+.LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41:
 	mov r0, sb
 	adds r0, #1
 	lsls r0, r0, #0x10
@@ -10210,7 +10210,7 @@ _080F1A50:
 	adds r2, r0, #0
 	cmp r1, #0x28
 	bls _080F1A64
-	b _080F1CD0
+	b .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39
 _080F1A64:
 	lsls r0, r1, #2
 	ldr r1, _080F1A70
@@ -10223,43 +10223,43 @@ _080F1A74: @ jump table
 	.4byte .LTranslateShowNames_Case0_1 @ case 0
 	.4byte .LTranslateShowNames_Case0_1 @ case 1
 	.4byte .LTranslateShowNames_Case2 @ case 2
-	.4byte _080F1CD0 @ case 3
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 3
 	.4byte .LTranslateShowNames_Case4 @ case 4
 	.4byte .LTranslateShowNames_Case5 @ case 5
 	.4byte .LTranslateShowNames_Case6 @ case 6
-	.4byte _080F1CD0 @ case 7
-	.4byte _080F1CD0 @ case 8
-	.4byte _080F1CD0 @ case 9
-	.4byte _080F1CD0 @ case 10
-	.4byte _080F1CD0 @ case 11
-	.4byte _080F1CD0 @ case 12
-	.4byte _080F1CD0 @ case 13
-	.4byte _080F1CD0 @ case 14
-	.4byte _080F1CD0 @ case 15
-	.4byte _080F1CD0 @ case 16
-	.4byte _080F1CD0 @ case 17
-	.4byte _080F1CD0 @ case 18
-	.4byte _080F1CD0 @ case 19
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 7
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 8
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 9
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 10
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 11
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 12
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 13
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 14
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 15
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 16
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 17
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 18
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 19
 	.4byte .LTranslateShowNames_Case20 @ case 20
 	.4byte .LTranslateShowNames_Case21 @ case 21
 	.4byte .LTranslateShowNames_Case22 @ case 22
 	.4byte .LTranslateShowNames_Case23 @ case 23
 	.4byte .LTranslateShowNames_Case24 @ case 24
-	.4byte _080F1CD0 @ case 25
-	.4byte _080F1CD0 @ case 26
-	.4byte _080F1CD0 @ case 27
-	.4byte _080F1CD0 @ case 28
-	.4byte _080F1CD0 @ case 29
-	.4byte _080F1CD0 @ case 30
-	.4byte _080F1CD0 @ case 31
-	.4byte _080F1CD0 @ case 32
-	.4byte _080F1CD0 @ case 33
-	.4byte _080F1CD0 @ case 34
-	.4byte _080F1CD0 @ case 35
-	.4byte _080F1CD0 @ case 36
-	.4byte _080F1CD0 @ case 37
-	.4byte _080F1CD0 @ case 38
-	.4byte _080F1CD0 @ case 39
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 25
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 26
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 27
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 28
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 29
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 30
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 31
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 32
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 33
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 34
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 35
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 36
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 37
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 38
+	.4byte .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39 @ case 39
 	.4byte .LTranslateShowNames_Case40 @ case 40
 .LTranslateShowNames_Case0_1:
 	adds r0, r2, r7
@@ -10273,7 +10273,7 @@ _080F1A74: @ jump table
 	ldr r1, [r4]
 	movs r0, #1
 	strb r0, [r1, #0x18]
-	b _080F1CD0
+	b .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39
 _080F1B32:
 	ldr r0, [r4]
 	b _080F1CCE
@@ -10302,11 +10302,11 @@ _080F1B54:
 	ldr r1, [r4, #4]
 	movs r0, #1
 	strb r0, [r1, #0xe]
-	b _080F1CD0
+	b .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39
 _080F1B68:
 	ldr r0, [r4, #4]
 	strb r5, [r0, #0xe]
-	b _080F1CD0
+	b .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39
 .LTranslateShowNames_Case20:
 	adds r0, r2, r7
 	lsls r0, r0, #2
@@ -10334,7 +10334,7 @@ _080F1B8C:
 _080F1B9C:
 	ldr r0, [r4, #0x18]
 	strb r5, [r0, #3]
-	b _080F1CD0
+	b .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39
 .LTranslateShowNames_Case21:
 	adds r0, r2, r7
 	lsls r0, r0, #2
@@ -10348,11 +10348,11 @@ _080F1B9C:
 _080F1BB6:
 	movs r0, #1
 	strb r0, [r1, #3]
-	b _080F1CD0
+	b .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39
 _080F1BBC:
 	ldr r0, [r4, #0x1c]
 	strb r5, [r0, #3]
-	b _080F1CD0
+	b .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39
 .LTranslateShowNames_Case6:
 	adds r0, r2, r7
 	lsls r0, r0, #2
@@ -10378,11 +10378,11 @@ _080F1BE0:
 	ldr r1, [r4, #0x14]
 	movs r0, #1
 	strb r0, [r1, #0x1e]
-	b _080F1CD0
+	b .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39
 _080F1BF4:
 	ldr r0, [r4, #0x14]
 	strb r5, [r0, #0x1e]
-	b _080F1CD0
+	b .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39
 .LTranslateShowNames_Case5:
 	adds r0, r2, r7
 	lsls r0, r0, #2
@@ -10410,7 +10410,7 @@ _080F1C18:
 _080F1C28:
 	ldr r0, [r4, #0x10]
 	strb r5, [r0, #0x1f]
-	b _080F1CD0
+	b .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39
 .LTranslateShowNames_Case4:
 	adds r0, r2, r7
 	lsls r0, r0, #2
@@ -10437,11 +10437,11 @@ _080F1C4C:
 _080F1C5A:
 	movs r0, #1
 	strb r0, [r1, #0x1f]
-	b _080F1CD0
+	b .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39
 _080F1C60:
 	ldr r0, [r4, #0xc]
 	strb r5, [r0, #0x1f]
-	b _080F1CD0
+	b .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39
 .LTranslateShowNames_Case22:
 	adds r0, r2, r7
 	lsls r0, r0, #2
@@ -10454,11 +10454,11 @@ _080F1C60:
 	ldr r1, [r4, #8]
 	movs r0, #1
 	strb r0, [r1, #2]
-	b _080F1CD0
+	b .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39
 _080F1C80:
 	ldr r0, [r4, #8]
 	strb r5, [r0, #2]
-	b _080F1CD0
+	b .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39
 .LTranslateShowNames_Case23:
 	adds r0, r2, r7
 	lsls r0, r0, #2
@@ -10471,11 +10471,11 @@ _080F1C80:
 	ldr r1, [r4, #0x20]
 	movs r0, #1
 	strb r0, [r1, #6]
-	b _080F1CD0
+	b .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39
 _080F1CA0:
 	ldr r0, [r4, #0x20]
 	strb r5, [r0, #6]
-	b _080F1CD0
+	b .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39
 .LTranslateShowNames_Case24:
 	adds r0, r2, r7
 	lsls r0, r0, #2
@@ -10488,11 +10488,11 @@ _080F1CA0:
 	ldr r1, [r4, #0x24]
 	movs r0, #1
 	strb r0, [r1, #0xb]
-	b _080F1CD0
+	b .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39
 _080F1CC0:
 	ldr r0, [r4, #0x24]
 	strb r5, [r0, #0xb]
-	b _080F1CD0
+	b .LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39
 .LTranslateShowNames_Case40:
 	adds r0, r2, r7
 	lsls r0, r0, #2
@@ -10500,7 +10500,7 @@ _080F1CC0:
 	str r0, [r4, #0x28]
 _080F1CCE:
 	strb r5, [r0, #0x18]
-_080F1CD0:
+.LTranslateShowNames_Case3_7_8_9_10_11_12_13_14_15_16_17_18_19_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39:
 	adds r7, #1
 	cmp r7, #0x17
 	bgt _080F1CD8
@@ -10568,7 +10568,7 @@ DoTVShow: @ 0x080F1D28
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080F1D46
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 _080F1D46:
 	subs r1, #1
 	adds r0, r2, r1
@@ -10576,7 +10576,7 @@ _080F1D46:
 	subs r0, #1
 	cmp r0, #0x28
 	bls _080F1D54
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 _080F1D54:
 	lsls r0, r0, #2
 	ldr r1, _080F1D6C
@@ -10601,14 +10601,14 @@ _080F1D70: @ jump table
 	.4byte .LDoTVShow_Case9 @ case 9
 	.4byte .LDoTVShow_Case10 @ case 10
 	.4byte .LDoTVShow_Case11 @ case 11
-	.4byte _080F1ED2 @ case 12
-	.4byte _080F1ED2 @ case 13
-	.4byte _080F1ED2 @ case 14
-	.4byte _080F1ED2 @ case 15
-	.4byte _080F1ED2 @ case 16
-	.4byte _080F1ED2 @ case 17
-	.4byte _080F1ED2 @ case 18
-	.4byte _080F1ED2 @ case 19
+	.4byte .LDoTVShow_Case12_13_14_15_16_17_18_19_39 @ case 12
+	.4byte .LDoTVShow_Case12_13_14_15_16_17_18_19_39 @ case 13
+	.4byte .LDoTVShow_Case12_13_14_15_16_17_18_19_39 @ case 14
+	.4byte .LDoTVShow_Case12_13_14_15_16_17_18_19_39 @ case 15
+	.4byte .LDoTVShow_Case12_13_14_15_16_17_18_19_39 @ case 16
+	.4byte .LDoTVShow_Case12_13_14_15_16_17_18_19_39 @ case 17
+	.4byte .LDoTVShow_Case12_13_14_15_16_17_18_19_39 @ case 18
+	.4byte .LDoTVShow_Case12_13_14_15_16_17_18_19_39 @ case 19
 	.4byte .LDoTVShow_Case20 @ case 20
 	.4byte .LDoTVShow_Case21 @ case 21
 	.4byte .LDoTVShow_Case22 @ case 22
@@ -10628,104 +10628,104 @@ _080F1D70: @ jump table
 	.4byte .LDoTVShow_Case36 @ case 36
 	.4byte .LDoTVShow_Case37 @ case 37
 	.4byte .LDoTVShow_Case38 @ case 38
-	.4byte _080F1ED2 @ case 39
+	.4byte .LDoTVShow_Case12_13_14_15_16_17_18_19_39 @ case 39
 	.4byte .LDoTVShow_Case40 @ case 40
 .LDoTVShow_Case0:
 	bl DoTVShowPokemonFanClubLetter
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case1:
 	bl DoTVShowRecentHappenings
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case2:
 	bl DoTVShowPokemonFanClubOpinions
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case3:
 	bl DoTVShowDummiedOut
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case40:
 	bl DoTVShowPokemonNewsMassOutbreak
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case5:
 	bl DoTVShowBravoTrainerPokemonProfile
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case6:
 	bl DoTVShowBravoTrainerBattleTower
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case20:
 	bl DoTVShowPokemonTodaySuccessfulCapture
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case21:
 	bl DoTVShowTodaysSmartShopper
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case4:
 	bl DoTVShowTheNameRaterShow
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case7:
 	bl DoTVShowPokemonContestLiveUpdates
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case9:
 	bl DoTVShowPokemonBattleUpdate
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case8:
 	bl DoTVShow3CheersForPokeblocks
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case22:
 	bl DoTVShowPokemonTodayFailedCapture
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case23:
 	bl DoTVShowPokemonAngler
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case24:
 	bl DoTVShowTheWorldOfMasters
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case25:
 	bl DoTVShowTodaysRivalTrainer
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case26:
 	bl DoTVShowDewfordTrendWatcherNetwork
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case27:
 	bl DoTVShowHoennTreasureInvestigators
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case28:
 	bl DoTVShowFindThatGamer
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case29:
 	bl DoTVShowBreakingNewsTV
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case30:
 	bl DoTVShowSecretBaseVisit
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case31:
 	bl DoTVShowPokemonLotteryWinnerFlashReport
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case32:
 	bl DoTVShowThePokemonBattleSeminar
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case10:
 	bl DoTVShowTrainerFanClubSpecial
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case33:
 	bl DoTVShowTrainerFanClub
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case34:
 	bl DoTVShowSpotTheCuties
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case35:
 	bl DoTVShowPokemonNewsBattleFrontier
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case36:
 	bl DoTVShowWhatsNo1InHoennToday
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case37:
 	bl DoTVShowSecretBaseSecrets
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case38:
 	bl DoTVShowSafariFanClub
-	b _080F1ED2
+	b .LDoTVShow_Case12_13_14_15_16_17_18_19_39
 .LDoTVShow_Case11:
 	bl DoTVShowPokemonContestLiveUpdates2
-_080F1ED2:
+.LDoTVShow_Case12_13_14_15_16_17_18_19_39:
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -12306,7 +12306,7 @@ DoTVShowPokemonFanClubLetter: @ 0x080F2CB8
 	adds r6, r0, #0
 	cmp r7, #0x33
 	bls _080F2CE0
-	b _080F2ED0
+	b .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 _080F2CE0:
 	lsls r0, r7, #2
 	ldr r1, _080F2D00
@@ -12329,48 +12329,48 @@ _080F2D04: @ jump table
 	.4byte .LDoTVShowPokemonFanClubLetter_Case4_5_6 @ case 5
 	.4byte .LDoTVShowPokemonFanClubLetter_Case4_5_6 @ case 6
 	.4byte .LDoTVShowPokemonFanClubLetter_Case7 @ case 7
-	.4byte _080F2ED0 @ case 8
-	.4byte _080F2ED0 @ case 9
-	.4byte _080F2ED0 @ case 10
-	.4byte _080F2ED0 @ case 11
-	.4byte _080F2ED0 @ case 12
-	.4byte _080F2ED0 @ case 13
-	.4byte _080F2ED0 @ case 14
-	.4byte _080F2ED0 @ case 15
-	.4byte _080F2ED0 @ case 16
-	.4byte _080F2ED0 @ case 17
-	.4byte _080F2ED0 @ case 18
-	.4byte _080F2ED0 @ case 19
-	.4byte _080F2ED0 @ case 20
-	.4byte _080F2ED0 @ case 21
-	.4byte _080F2ED0 @ case 22
-	.4byte _080F2ED0 @ case 23
-	.4byte _080F2ED0 @ case 24
-	.4byte _080F2ED0 @ case 25
-	.4byte _080F2ED0 @ case 26
-	.4byte _080F2ED0 @ case 27
-	.4byte _080F2ED0 @ case 28
-	.4byte _080F2ED0 @ case 29
-	.4byte _080F2ED0 @ case 30
-	.4byte _080F2ED0 @ case 31
-	.4byte _080F2ED0 @ case 32
-	.4byte _080F2ED0 @ case 33
-	.4byte _080F2ED0 @ case 34
-	.4byte _080F2ED0 @ case 35
-	.4byte _080F2ED0 @ case 36
-	.4byte _080F2ED0 @ case 37
-	.4byte _080F2ED0 @ case 38
-	.4byte _080F2ED0 @ case 39
-	.4byte _080F2ED0 @ case 40
-	.4byte _080F2ED0 @ case 41
-	.4byte _080F2ED0 @ case 42
-	.4byte _080F2ED0 @ case 43
-	.4byte _080F2ED0 @ case 44
-	.4byte _080F2ED0 @ case 45
-	.4byte _080F2ED0 @ case 46
-	.4byte _080F2ED0 @ case 47
-	.4byte _080F2ED0 @ case 48
-	.4byte _080F2ED0 @ case 49
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 8
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 9
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 10
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 11
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 12
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 13
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 14
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 15
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 16
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 17
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 18
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 19
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 20
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 21
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 22
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 23
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 24
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 25
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 26
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 27
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 28
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 29
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 30
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 31
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 32
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 33
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 34
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 35
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 36
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 37
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 38
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 39
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 40
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 41
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 42
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 43
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 44
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 45
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 46
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 47
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 48
+	.4byte .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 49
 	.4byte .LDoTVShowPokemonFanClubLetter_Case50 @ case 50
 	.4byte .LDoTVShowPokemonFanClubLetter_Case51 @ case 51
 .LDoTVShowPokemonFanClubLetter_Case0:
@@ -12389,7 +12389,7 @@ _080F2D04: @ jump table
 	ldr r1, _080F2E04
 	movs r0, #0x32
 	strb r0, [r1]
-	b _080F2ED0
+	b .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
 _080F2DF8: .4byte 0x02021C40
 _080F2DFC: .4byte 0x02021C54
@@ -12407,20 +12407,20 @@ _080F2E04: .4byte 0x02039CFC
 	ldr r1, _080F2E24
 	movs r0, #2
 	strb r0, [r1]
-	b _080F2ED0
+	b .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
 _080F2E24: .4byte 0x02039CFC
 _080F2E28:
 	ldr r1, _080F2E30
 	adds r0, r2, #2
 	strb r0, [r1]
-	b _080F2ED0
+	b .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
 _080F2E30: .4byte 0x02039CFC
 .LDoTVShowPokemonFanClubLetter_Case2:
 	movs r0, #0x33
 	strb r0, [r6]
-	b _080F2ED0
+	b .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 .LDoTVShowPokemonFanClubLetter_Case3:
 	bl Random
 	ldrb r4, [r6]
@@ -12431,14 +12431,14 @@ _080F2E30: .4byte 0x02039CFC
 	bl __umodsi3
 	adds r0, r0, r4
 	strb r0, [r6]
-	b _080F2ED0
+	b .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 .LDoTVShowPokemonFanClubLetter_Case4_5_6:
 	adds r0, r5, #0
 	bl TV_FanClubLetter_RandomWordToStringVar3
 	ldr r1, _080F2E60
 	movs r0, #7
 	strb r0, [r1]
-	b _080F2ED0
+	b .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
 _080F2E60: .4byte 0x02039CFC
 .LDoTVShowPokemonFanClubLetter_Case7:
@@ -12454,7 +12454,7 @@ _080F2E60: .4byte 0x02039CFC
 	adds r1, r2, #0
 	bl TV_PrintIntToStringVar
 	bl TVShowDone
-	b _080F2ED0
+	b .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 .LDoTVShowPokemonFanClubLetter_Case50:
 	ldr r4, _080F2EA4
 	adds r1, r5, #4
@@ -12487,7 +12487,7 @@ _080F2EA8: .4byte 0x02039CFC
 	.align 2, 0
 _080F2EC8: .4byte 0x02021C7C
 _080F2ECC: .4byte 0x02039CFC
-_080F2ED0:
+.LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49:
 	ldr r0, _080F2EE4
 	lsls r1, r7, #2
 	adds r1, r1, r0
@@ -12522,7 +12522,7 @@ DoTVShowRecentHappenings: @ 0x080F2EE8
 	adds r7, r0, #0
 	cmp r6, #0x32
 	bls _080F2F10
-	b _080F3068
+	b .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 _080F2F10:
 	lsls r0, r6, #2
 	ldr r1, _080F2F30
@@ -12543,50 +12543,50 @@ _080F2F34: @ jump table
 	.4byte .LDoTVShowRecentHappenings_Case2_3_4 @ case 3
 	.4byte .LDoTVShowRecentHappenings_Case2_3_4 @ case 4
 	.4byte .LDoTVShowRecentHappenings_Case5 @ case 5
-	.4byte _080F3068 @ case 6
-	.4byte _080F3068 @ case 7
-	.4byte _080F3068 @ case 8
-	.4byte _080F3068 @ case 9
-	.4byte _080F3068 @ case 10
-	.4byte _080F3068 @ case 11
-	.4byte _080F3068 @ case 12
-	.4byte _080F3068 @ case 13
-	.4byte _080F3068 @ case 14
-	.4byte _080F3068 @ case 15
-	.4byte _080F3068 @ case 16
-	.4byte _080F3068 @ case 17
-	.4byte _080F3068 @ case 18
-	.4byte _080F3068 @ case 19
-	.4byte _080F3068 @ case 20
-	.4byte _080F3068 @ case 21
-	.4byte _080F3068 @ case 22
-	.4byte _080F3068 @ case 23
-	.4byte _080F3068 @ case 24
-	.4byte _080F3068 @ case 25
-	.4byte _080F3068 @ case 26
-	.4byte _080F3068 @ case 27
-	.4byte _080F3068 @ case 28
-	.4byte _080F3068 @ case 29
-	.4byte _080F3068 @ case 30
-	.4byte _080F3068 @ case 31
-	.4byte _080F3068 @ case 32
-	.4byte _080F3068 @ case 33
-	.4byte _080F3068 @ case 34
-	.4byte _080F3068 @ case 35
-	.4byte _080F3068 @ case 36
-	.4byte _080F3068 @ case 37
-	.4byte _080F3068 @ case 38
-	.4byte _080F3068 @ case 39
-	.4byte _080F3068 @ case 40
-	.4byte _080F3068 @ case 41
-	.4byte _080F3068 @ case 42
-	.4byte _080F3068 @ case 43
-	.4byte _080F3068 @ case 44
-	.4byte _080F3068 @ case 45
-	.4byte _080F3068 @ case 46
-	.4byte _080F3068 @ case 47
-	.4byte _080F3068 @ case 48
-	.4byte _080F3068 @ case 49
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 6
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 7
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 8
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 9
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 10
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 11
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 12
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 13
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 14
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 15
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 16
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 17
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 18
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 19
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 20
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 21
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 22
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 23
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 24
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 25
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 26
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 27
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 28
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 29
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 30
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 31
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 32
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 33
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 34
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 35
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 36
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 37
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 38
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 39
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 40
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 41
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 42
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 43
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 44
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 45
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 46
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 47
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 48
+	.4byte .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49 @ case 49
 	.4byte .LDoTVShowRecentHappenings_Case50 @ case 50
 .LDoTVShowRecentHappenings_Case0:
 	ldr r0, _080F3018
@@ -12598,7 +12598,7 @@ _080F2F34: @ jump table
 	ldr r1, _080F301C
 	movs r0, #0x32
 	strb r0, [r1]
-	b _080F3068
+	b .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
 _080F3018: .4byte 0x02021C40
 _080F301C: .4byte 0x02039CFC
@@ -12612,14 +12612,14 @@ _080F301C: .4byte 0x02039CFC
 	bl __umodsi3
 	adds r0, r0, r4
 	strb r0, [r7]
-	b _080F3068
+	b .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 .LDoTVShowRecentHappenings_Case2_3_4:
 	movs r0, #5
 	strb r0, [r7]
-	b _080F3068
+	b .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 .LDoTVShowRecentHappenings_Case5:
 	bl TVShowDone
-	b _080F3068
+	b .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 .LDoTVShowRecentHappenings_Case50:
 	ldr r4, _080F3060
 	adds r1, r5, #4
@@ -12636,7 +12636,7 @@ _080F301C: .4byte 0x02039CFC
 	.align 2, 0
 _080F3060: .4byte 0x02021C7C
 _080F3064: .4byte 0x02039CFC
-_080F3068:
+.LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49:
 	ldr r0, _080F307C
 	lsls r1, r6, #2
 	adds r1, r1, r0

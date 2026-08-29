@@ -745,7 +745,7 @@ ResetMauvilleOldManFlag: @ 0x08120B50
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #4
-	bhi _08120B96
+	bhi .LResetMauvilleOldManFlag_Case4
 	lsls r0, r0, #2
 	ldr r1, _08120B68
 	adds r0, r0, r1
@@ -758,19 +758,19 @@ _08120B6C: @ jump table
 	.4byte .LResetMauvilleOldManFlag_Case1 @ case 1
 	.4byte .LResetMauvilleOldManFlag_Case2 @ case 2
 	.4byte .LResetMauvilleOldManFlag_Case3 @ case 3
-	.4byte _08120B96 @ case 4
+	.4byte .LResetMauvilleOldManFlag_Case4 @ case 4
 .LResetMauvilleOldManFlag_Case0:
 	bl ResetBardFlag
-	b _08120B96
+	b .LResetMauvilleOldManFlag_Case4
 .LResetMauvilleOldManFlag_Case1:
 	bl ResetHipsterFlag
-	b _08120B96
+	b .LResetMauvilleOldManFlag_Case4
 .LResetMauvilleOldManFlag_Case3:
 	bl SetupTrader
-	b _08120B96
+	b .LResetMauvilleOldManFlag_Case4
 .LResetMauvilleOldManFlag_Case2:
 	bl SetupStoryteller
-_08120B96:
+.LResetMauvilleOldManFlag_Case4:
 	bl ScrSpecial_SetMauvilleOldManEventObjGfx
 	pop {r0}
 	bx r0

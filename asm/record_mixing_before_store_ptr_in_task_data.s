@@ -1088,7 +1088,7 @@ Task_SendPacket: @ 0x080E6D44
 	ldrsh r1, [r5, r2]
 	adds r2, r0, #0
 	cmp r1, #4
-	bhi _080E6DFC
+	bhi .LTask_SendPacket_Case2
 	lsls r0, r1, #2
 	ldr r1, _080E6D6C
 	adds r0, r0, r1
@@ -1100,7 +1100,7 @@ _080E6D6C: .4byte 0x080E6D70
 _080E6D70: @ jump table
 	.4byte .LTask_SendPacket_Case0 @ case 0
 	.4byte .LTask_SendPacket_Case1 @ case 1
-	.4byte _080E6DFC @ case 2
+	.4byte .LTask_SendPacket_Case2 @ case 2
 	.4byte .LTask_SendPacket_Case3 @ case 3
 	.4byte .LTask_SendPacket_Case4 @ case 4
 .LTask_SendPacket_Case0:
@@ -1144,13 +1144,13 @@ _080E6DD4:
 	ldrh r0, [r5, #8]
 	adds r0, #1
 	strh r0, [r5, #8]
-	b _080E6DFC
+	b .LTask_SendPacket_Case2
 	.align 2, 0
 _080E6DDC: .4byte 0x0300115C
 _080E6DE0:
 	movs r0, #0
 	strh r0, [r5, #8]
-	b _080E6DFC
+	b .LTask_SendPacket_Case2
 .LTask_SendPacket_Case4:
 	movs r1, #0x1c
 	ldrsh r0, [r5, r1]
@@ -1160,10 +1160,10 @@ _080E6DE0:
 	adds r1, r1, r2
 	ldrb r0, [r1, #4]
 	cmp r0, #0
-	bne _080E6DFC
+	bne .LTask_SendPacket_Case2
 	ldr r0, _080E6E04
 	str r0, [r5]
-_080E6DFC:
+.LTask_SendPacket_Case2:
 	pop {r4, r5}
 	pop {r0}
 	bx r0

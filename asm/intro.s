@@ -5682,7 +5682,7 @@ SpriteCB_IntroGraphicsBicycle: @ 0x0816F7B8
 	movs r1, #0x2e
 	ldrsh r0, [r4, r1]
 	cmp r0, #4
-	bhi _0816F846
+	bhi .LSpriteCB_IntroGraphicsBicycle_Case3
 	lsls r0, r0, #2
 	ldr r1, _0816F7D0
 	adds r0, r0, r1
@@ -5694,7 +5694,7 @@ _0816F7D4: @ jump table
 	.4byte .LSpriteCB_IntroGraphicsBicycle_Case0 @ case 0
 	.4byte .LSpriteCB_IntroGraphicsBicycle_Case1 @ case 1
 	.4byte .LSpriteCB_IntroGraphicsBicycle_Case2 @ case 2
-	.4byte _0816F846 @ case 3
+	.4byte .LSpriteCB_IntroGraphicsBicycle_Case3 @ case 3
 	.4byte .LSpriteCB_IntroGraphicsBicycle_Case4 @ case 4
 .LSpriteCB_IntroGraphicsBicycle_Case0:
 	adds r0, r4, #0
@@ -5742,11 +5742,11 @@ _0816F830: .4byte 0x03005FE0
 	movs r0, #0x20
 	rsbs r0, r0, #0
 	cmp r1, r0
-	ble _0816F846
+	ble .LSpriteCB_IntroGraphicsBicycle_Case3
 	subs r0, r2, #2
 _0816F844:
 	strh r0, [r4, #0x20]
-_0816F846:
+.LSpriteCB_IntroGraphicsBicycle_Case3:
 	ldr r0, _0816F860
 	ldr r0, [r0]
 	movs r1, #7

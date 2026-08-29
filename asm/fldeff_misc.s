@@ -1200,7 +1200,7 @@ Task_SecretBasePCTurnOn: @ 0x080FAD10
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	cmp r0, #0x10
-	bhi _080FADDE
+	bhi .LTask_SecretBasePCTurnOn_Case1_2_3_5_6_7_9_10_11_13_14_15
 	lsls r0, r0, #2
 	ldr r1, _080FAD3C
 	adds r0, r0, r1
@@ -1211,21 +1211,21 @@ _080FAD38: .4byte 0x03005B68
 _080FAD3C: .4byte 0x080FAD40
 _080FAD40: @ jump table
 	.4byte .LTask_SecretBasePCTurnOn_Case0_8 @ case 0
-	.4byte _080FADDE @ case 1
-	.4byte _080FADDE @ case 2
-	.4byte _080FADDE @ case 3
+	.4byte .LTask_SecretBasePCTurnOn_Case1_2_3_5_6_7_9_10_11_13_14_15 @ case 1
+	.4byte .LTask_SecretBasePCTurnOn_Case1_2_3_5_6_7_9_10_11_13_14_15 @ case 2
+	.4byte .LTask_SecretBasePCTurnOn_Case1_2_3_5_6_7_9_10_11_13_14_15 @ case 3
 	.4byte .LTask_SecretBasePCTurnOn_Case4_12 @ case 4
-	.4byte _080FADDE @ case 5
-	.4byte _080FADDE @ case 6
-	.4byte _080FADDE @ case 7
+	.4byte .LTask_SecretBasePCTurnOn_Case1_2_3_5_6_7_9_10_11_13_14_15 @ case 5
+	.4byte .LTask_SecretBasePCTurnOn_Case1_2_3_5_6_7_9_10_11_13_14_15 @ case 6
+	.4byte .LTask_SecretBasePCTurnOn_Case1_2_3_5_6_7_9_10_11_13_14_15 @ case 7
 	.4byte .LTask_SecretBasePCTurnOn_Case0_8 @ case 8
-	.4byte _080FADDE @ case 9
-	.4byte _080FADDE @ case 10
-	.4byte _080FADDE @ case 11
+	.4byte .LTask_SecretBasePCTurnOn_Case1_2_3_5_6_7_9_10_11_13_14_15 @ case 9
+	.4byte .LTask_SecretBasePCTurnOn_Case1_2_3_5_6_7_9_10_11_13_14_15 @ case 10
+	.4byte .LTask_SecretBasePCTurnOn_Case1_2_3_5_6_7_9_10_11_13_14_15 @ case 11
 	.4byte .LTask_SecretBasePCTurnOn_Case4_12 @ case 12
-	.4byte _080FADDE @ case 13
-	.4byte _080FADDE @ case 14
-	.4byte _080FADDE @ case 15
+	.4byte .LTask_SecretBasePCTurnOn_Case1_2_3_5_6_7_9_10_11_13_14_15 @ case 13
+	.4byte .LTask_SecretBasePCTurnOn_Case1_2_3_5_6_7_9_10_11_13_14_15 @ case 14
+	.4byte .LTask_SecretBasePCTurnOn_Case1_2_3_5_6_7_9_10_11_13_14_15 @ case 15
 	.4byte .LTask_SecretBasePCTurnOn_Case16 @ case 16
 .LTask_SecretBasePCTurnOn_Case0_8:
 	movs r1, #0
@@ -1249,7 +1249,7 @@ _080FAD9E:
 	movs r2, #2
 	ldrsh r1, [r4, r2]
 	bl CurrentMapDrawMetatileAt
-	b _080FADDE
+	b .LTask_SecretBasePCTurnOn_Case1_2_3_5_6_7_9_10_11_13_14_15
 .LTask_SecretBasePCTurnOn_Case16:
 	movs r1, #0
 	ldrsh r0, [r4, r1]
@@ -1269,7 +1269,7 @@ _080FAD9E:
 	adds r0, r5, #0
 	bl DestroyTask
 	b _080FADE4
-_080FADDE:
+.LTask_SecretBasePCTurnOn_Case1_2_3_5_6_7_9_10_11_13_14_15:
 	ldrh r0, [r4, #4]
 	adds r0, #1
 	strh r0, [r4, #4]
@@ -1637,7 +1637,7 @@ _080FB078:
 	asrs r0, r0, #0x10
 	cmp r0, #0x3b
 	bls _080FB08A
-	b _080FB1CE
+	b .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58
 _080FB08A:
 	lsls r0, r0, #2
 	ldr r1, _080FB09C
@@ -1656,91 +1656,91 @@ _080FB0A0: @ jump table
 	.4byte .LTask_SecretBaseMusicNoteMatSound_Case4 @ case 4
 	.4byte .LTask_SecretBaseMusicNoteMatSound_Case5 @ case 5
 	.4byte .LTask_SecretBaseMusicNoteMatSound_Case6 @ case 6
-	.4byte _080FB1CE @ case 7
-	.4byte _080FB1CE @ case 8
-	.4byte _080FB1CE @ case 9
-	.4byte _080FB1CE @ case 10
-	.4byte _080FB1CE @ case 11
-	.4byte _080FB1CE @ case 12
-	.4byte _080FB1CE @ case 13
-	.4byte _080FB1CE @ case 14
-	.4byte _080FB1CE @ case 15
-	.4byte _080FB1CE @ case 16
-	.4byte _080FB1CE @ case 17
-	.4byte _080FB1CE @ case 18
-	.4byte _080FB1CE @ case 19
-	.4byte _080FB1CE @ case 20
-	.4byte _080FB1CE @ case 21
-	.4byte _080FB1CE @ case 22
-	.4byte _080FB1CE @ case 23
-	.4byte _080FB1CE @ case 24
-	.4byte _080FB1CE @ case 25
-	.4byte _080FB1CE @ case 26
-	.4byte _080FB1CE @ case 27
-	.4byte _080FB1CE @ case 28
-	.4byte _080FB1CE @ case 29
-	.4byte _080FB1CE @ case 30
-	.4byte _080FB1CE @ case 31
-	.4byte _080FB1CE @ case 32
-	.4byte _080FB1CE @ case 33
-	.4byte _080FB1CE @ case 34
-	.4byte _080FB1CE @ case 35
-	.4byte _080FB1CE @ case 36
-	.4byte _080FB1CE @ case 37
-	.4byte _080FB1CE @ case 38
-	.4byte _080FB1CE @ case 39
-	.4byte _080FB1CE @ case 40
-	.4byte _080FB1CE @ case 41
-	.4byte _080FB1CE @ case 42
-	.4byte _080FB1CE @ case 43
-	.4byte _080FB1CE @ case 44
-	.4byte _080FB1CE @ case 45
-	.4byte _080FB1CE @ case 46
-	.4byte _080FB1CE @ case 47
-	.4byte _080FB1CE @ case 48
-	.4byte _080FB1CE @ case 49
-	.4byte _080FB1CE @ case 50
-	.4byte _080FB1CE @ case 51
-	.4byte _080FB1CE @ case 52
-	.4byte _080FB1CE @ case 53
-	.4byte _080FB1CE @ case 54
-	.4byte _080FB1CE @ case 55
-	.4byte _080FB1CE @ case 56
-	.4byte _080FB1CE @ case 57
-	.4byte _080FB1CE @ case 58
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 7
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 8
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 9
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 10
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 11
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 12
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 13
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 14
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 15
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 16
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 17
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 18
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 19
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 20
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 21
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 22
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 23
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 24
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 25
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 26
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 27
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 28
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 29
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 30
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 31
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 32
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 33
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 34
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 35
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 36
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 37
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 38
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 39
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 40
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 41
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 42
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 43
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 44
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 45
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 46
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 47
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 48
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 49
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 50
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 51
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 52
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 53
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 54
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 55
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 56
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 57
+	.4byte .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58 @ case 58
 	.4byte .LTask_SecretBaseMusicNoteMatSound_Case59 @ case 59
 .LTask_SecretBaseMusicNoteMatSound_Case0:
 	movs r0, #0x3e
 	bl PlaySE
-	b _080FB1CE
+	b .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58
 .LTask_SecretBaseMusicNoteMatSound_Case1:
 	movs r0, #0x3f
 	bl PlaySE
-	b _080FB1CE
+	b .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58
 .LTask_SecretBaseMusicNoteMatSound_Case2:
 	movs r0, #0x40
 	bl PlaySE
-	b _080FB1CE
+	b .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58
 .LTask_SecretBaseMusicNoteMatSound_Case3:
 	movs r0, #0x41
 	bl PlaySE
-	b _080FB1CE
+	b .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58
 .LTask_SecretBaseMusicNoteMatSound_Case4:
 	movs r0, #0x42
 	bl PlaySE
-	b _080FB1CE
+	b .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58
 .LTask_SecretBaseMusicNoteMatSound_Case5:
 	movs r0, #0x43
 	bl PlaySE
-	b _080FB1CE
+	b .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58
 .LTask_SecretBaseMusicNoteMatSound_Case6:
 	movs r0, #0x44
 	bl PlaySE
-	b _080FB1CE
+	b .LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58
 .LTask_SecretBaseMusicNoteMatSound_Case59:
 	movs r0, #0x45
 	bl PlaySE
-_080FB1CE:
+.LTask_SecretBaseMusicNoteMatSound_Case7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58:
 	adds r0, r4, #0
 	bl DestroyTask
 	b _080FB1DA

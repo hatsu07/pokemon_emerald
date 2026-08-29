@@ -2736,7 +2736,7 @@ _08005844: @ jump table
 	.4byte _08005A8C @ case 2
 	.4byte _08005A88 @ case 3
 	.4byte _08005888 @ case 4
-	.4byte _08005A80 @ case 5
+	.4byte .LRenderText_Case4_5_16_17_18_19 @ case 5
 	.4byte _08005864 @ case 6
 	.4byte _08005C40 @ case 7
 _08005864:
@@ -2779,9 +2779,9 @@ _080058A8: @ jump table
 	.4byte _0800592A @ case 1
 	.4byte _0800594E @ case 2
 	.4byte _08005968 @ case 3
-	.4byte _08005A80 @ case 4
+	.4byte .LRenderText_Case4_5_16_17_18_19 @ case 4
 	.4byte _080059B6 @ case 5
-	.4byte _080059B2 @ case 6
+	.4byte .LRenderText_Case6_20_21 @ case 6
 	.4byte .LRenderText_Case7 @ case 7
 	.4byte .LRenderText_Case8 @ case 8
 	.4byte .LRenderText_Case9 @ case 9
@@ -2791,12 +2791,12 @@ _080058A8: @ jump table
 	.4byte .LRenderText_Case13 @ case 13
 	.4byte .LRenderText_Case14 @ case 14
 	.4byte .LRenderText_Case15 @ case 15
-	.4byte _08005A80 @ case 16
-	.4byte _08005A80 @ case 17
-	.4byte _08005A80 @ case 18
-	.4byte _08005A80 @ case 19
-	.4byte _080059B2 @ case 20
-	.4byte _080059B2 @ case 21
+	.4byte .LRenderText_Case4_5_16_17_18_19 @ case 16
+	.4byte .LRenderText_Case4_5_16_17_18_19 @ case 17
+	.4byte .LRenderText_Case4_5_16_17_18_19 @ case 18
+	.4byte .LRenderText_Case4_5_16_17_18_19 @ case 19
+	.4byte .LRenderText_Case6_20_21 @ case 20
+	.4byte .LRenderText_Case6_20_21 @ case 21
 	.4byte .LRenderText_Case22 @ case 22
 	.4byte .LRenderText_Case23 @ case 23
 _08005908:
@@ -2889,7 +2889,7 @@ _080059A6:
 	lsrs r2, r2, #0x1c
 _080059AE:
 	bl GenerateFontHalfRowLookupTable
-_080059B2:
+.LRenderText_Case6_20_21:
 	movs r0, #2
 	b _08005C42
 _080059B6:
@@ -2903,7 +2903,7 @@ _080059B6:
 	ands r0, r2
 	orrs r0, r1
 	strb r0, [r4]
-	b _08005A80
+	b .LRenderText_Case4_5_16_17_18_19
 .LRenderText_Case7:
 	ldr r0, [r6]
 	ldrb r1, [r0]
@@ -2912,7 +2912,7 @@ _080059B6:
 	str r0, [r6]
 	movs r0, #6
 	strb r0, [r6, #0x1c]
-	b _080059B2
+	b .LRenderText_Case6_20_21
 .LRenderText_Case8:
 	movs r0, #1
 	strb r0, [r6, #0x1c]
@@ -2942,7 +2942,7 @@ _080059F4: .4byte 0x030030B4
 	str r1, [r6]
 	adds r0, r3, #0
 	bl PlayBGM
-	b _080059B2
+	b .LRenderText_Case6_20_21
 .LRenderText_Case15:
 	ldr r0, [r6]
 	ldrb r3, [r0]
@@ -2955,7 +2955,7 @@ _080059F4: .4byte 0x030030B4
 	str r1, [r6]
 	adds r0, r3, #0
 	bl PlaySE
-	b _080059B2
+	b .LRenderText_Case6_20_21
 .LRenderText_Case12:
 	ldr r1, [r6]
 	ldrb r0, [r1]
@@ -2972,7 +2972,7 @@ _080059F4: .4byte 0x030030B4
 _08005A46:
 	adds r1, #1
 	str r1, [r6]
-	b _080059B2
+	b .LRenderText_Case6_20_21
 .LRenderText_Case14:
 	ldrb r0, [r6, #4]
 	ldrb r2, [r6, #0xd]
@@ -2986,24 +2986,24 @@ _08005A46:
 	ldrb r0, [r6, #7]
 _08005A62:
 	strb r0, [r6, #9]
-	b _080059B2
+	b .LRenderText_Case6_20_21
 .LRenderText_Case22:
 	ldr r0, _08005A70
 	bl m4aMPlayStop
-	b _080059B2
+	b .LRenderText_Case6_20_21
 	.align 2, 0
 _08005A70: .4byte 0x030074D0
 .LRenderText_Case23:
 	ldr r0, _08005A7C
 	bl m4aMPlayContinue
-	b _080059B2
+	b .LRenderText_Case6_20_21
 	.align 2, 0
 _08005A7C: .4byte 0x030074D0
-_08005A80:
+.LRenderText_Case4_5_16_17_18_19:
 	ldr r0, [r6]
 	adds r0, #1
 	str r0, [r6]
-	b _080059B2
+	b .LRenderText_Case6_20_21
 _08005A88:
 	movs r0, #2
 	b _08005A8E
@@ -3277,8 +3277,8 @@ _08005C8C: @ jump table
 	.4byte .LGetStringWidthFixedWidthFont_Case0_1_2_4_5_6_7_11_12_13_16_17_18_19 @ case 0
 	.4byte .LGetStringWidthFixedWidthFont_Case1_2 @ case 1
 	.4byte .LGetStringWidthFixedWidthFont_Case1_2 @ case 2
-	.4byte _08005D44 @ case 3
-	.4byte _08005D44 @ case 4
+	.4byte .LGetStringWidthFixedWidthFont_Case3_4_6_8_9_14_20_21 @ case 3
+	.4byte .LGetStringWidthFixedWidthFont_Case3_4_6_8_9_14_20_21 @ case 4
 	.4byte .LGetStringWidthFixedWidthFont_Case5 @ case 5
 	.4byte .LGetStringWidthFixedWidthFont_Case0_1_2_4_5_6_7_11_12_13_16_17_18_19 @ case 6
 	.4byte .LGetStringWidthFixedWidthFont_Case7_8 @ case 7
@@ -3291,14 +3291,14 @@ _08005C8C: @ jump table
 	adds r0, r6, #1
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
-	b _08005D44
+	b .LGetStringWidthFixedWidthFont_Case3_4_6_8_9_14_20_21
 .LGetStringWidthFixedWidthFont_Case5:
 	adds r0, r4, r2
 	ldrb r0, [r0]
 	adds r2, #1
 	subs r0, #1
 	cmp r0, #0x15
-	bhi _08005D44
+	bhi .LGetStringWidthFixedWidthFont_Case3_4_6_8_9_14_20_21
 	lsls r0, r0, #2
 	ldr r1, _08005CD8
 	adds r0, r0, r1
@@ -3313,36 +3313,36 @@ _08005CDC: @ jump table
 	.4byte .LGetStringWidthFixedWidthFont_Case3 @ case 3
 	.4byte .LGetStringWidthFixedWidthFont_Case0_1_2_4_5_6_7_11_12_13_16_17_18_19 @ case 4
 	.4byte .LGetStringWidthFixedWidthFont_Case0_1_2_4_5_6_7_11_12_13_16_17_18_19 @ case 5
-	.4byte _08005D44 @ case 6
+	.4byte .LGetStringWidthFixedWidthFont_Case3_4_6_8_9_14_20_21 @ case 6
 	.4byte .LGetStringWidthFixedWidthFont_Case0_1_2_4_5_6_7_11_12_13_16_17_18_19 @ case 7
-	.4byte _08005D44 @ case 8
-	.4byte _08005D44 @ case 9
+	.4byte .LGetStringWidthFixedWidthFont_Case3_4_6_8_9_14_20_21 @ case 8
+	.4byte .LGetStringWidthFixedWidthFont_Case3_4_6_8_9_14_20_21 @ case 9
 	.4byte .LGetStringWidthFixedWidthFont_Case10_15 @ case 10
 	.4byte .LGetStringWidthFixedWidthFont_Case0_1_2_4_5_6_7_11_12_13_16_17_18_19 @ case 11
 	.4byte .LGetStringWidthFixedWidthFont_Case0_1_2_4_5_6_7_11_12_13_16_17_18_19 @ case 12
 	.4byte .LGetStringWidthFixedWidthFont_Case0_1_2_4_5_6_7_11_12_13_16_17_18_19 @ case 13
-	.4byte _08005D44 @ case 14
+	.4byte .LGetStringWidthFixedWidthFont_Case3_4_6_8_9_14_20_21 @ case 14
 	.4byte .LGetStringWidthFixedWidthFont_Case10_15 @ case 15
 	.4byte .LGetStringWidthFixedWidthFont_Case0_1_2_4_5_6_7_11_12_13_16_17_18_19 @ case 16
 	.4byte .LGetStringWidthFixedWidthFont_Case0_1_2_4_5_6_7_11_12_13_16_17_18_19 @ case 17
 	.4byte .LGetStringWidthFixedWidthFont_Case0_1_2_4_5_6_7_11_12_13_16_17_18_19 @ case 18
 	.4byte .LGetStringWidthFixedWidthFont_Case0_1_2_4_5_6_7_11_12_13_16_17_18_19 @ case 19
-	.4byte _08005D44 @ case 20
-	.4byte _08005D44 @ case 21
+	.4byte .LGetStringWidthFixedWidthFont_Case3_4_6_8_9_14_20_21 @ case 20
+	.4byte .LGetStringWidthFixedWidthFont_Case3_4_6_8_9_14_20_21 @ case 21
 .LGetStringWidthFixedWidthFont_Case3:
 	adds r2, #1
 .LGetStringWidthFixedWidthFont_Case10_15:
 	adds r2, #1
 .LGetStringWidthFixedWidthFont_Case0_1_2_4_5_6_7_11_12_13_16_17_18_19:
 	adds r2, #1
-	b _08005D44
+	b .LGetStringWidthFixedWidthFont_Case3_4_6_8_9_14_20_21
 .LGetStringWidthFixedWidthFont_Case1_2:
 	adds r2, #1
 _08005D3E:
 	adds r0, r5, #1
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
-_08005D44:
+.LGetStringWidthFixedWidthFont_Case3_4_6_8_9_14_20_21:
 	cmp r3, #0xff
 	bne _08005C70
 	movs r5, #0
@@ -3463,23 +3463,23 @@ _08005E04:
 	.align 2, 0
 _08005E10: .4byte 0x08005E14
 _08005E14: @ jump table
-	.4byte _08005E6E @ case 0
+	.4byte .LGetStringWidth_Case0 @ case 0
 	.4byte .LGetStringWidth_Case1_2 @ case 1
 	.4byte .LGetStringWidth_Case1_2 @ case 2
-	.4byte _08005F58 @ case 3
-	.4byte _08005F58 @ case 4
+	.4byte .LGetStringWidth_Case3_4_6_8_9_14_20_21 @ case 3
+	.4byte .LGetStringWidth_Case3_4_6_8_9_14_20_21 @ case 4
 	.4byte _08005E9A @ case 5
 	.4byte .LGetStringWidth_Case6 @ case 6
 	.4byte .LGetStringWidth_Case7 @ case 7
 .LGetStringWidth_Case7:
 	cmp r8, sb
 	bhi _08005E3A
-	b _08005F58
+	b .LGetStringWidth_Case3_4_6_8_9_14_20_21
 _08005E3A:
 	mov sb, r8
 	movs r2, #0
 	mov r8, r2
-	b _08005F58
+	b .LGetStringWidth_Case3_4_6_8_9_14_20_21
 .LGetStringWidth_Case6:
 	adds r4, #1
 	ldrb r0, [r4]
@@ -3496,17 +3496,17 @@ _08005E54:
 	b _08005DCC
 _08005E5A:
 	ldr r5, _08005E60
-	b _08005E6E
+	b .LGetStringWidth_Case0
 	.align 2, 0
 _08005E60: .4byte 0x02021C40
 _08005E64:
 	ldr r5, _08005E68
-	b _08005E6E
+	b .LGetStringWidth_Case0
 	.align 2, 0
 _08005E68: .4byte 0x02021C54
 _08005E6C:
 	ldr r5, _08005E80
-_08005E6E:
+.LGetStringWidth_Case0:
 	cmp r5, #0
 	bne _08005E90
 	adds r4, #1
@@ -3527,13 +3527,13 @@ _08005E90:
 	cmp r0, #0xff
 	bne _08005E84
 	movs r5, #0
-	b _08005F58
+	b .LGetStringWidth_Case3_4_6_8_9_14_20_21
 _08005E9A:
 	adds r4, #1
 	ldrb r0, [r4]
 	subs r0, #1
 	cmp r0, #0x15
-	bhi _08005F58
+	bhi .LGetStringWidth_Case3_4_6_8_9_14_20_21
 	lsls r0, r0, #2
 	ldr r1, _08005EB0
 	adds r0, r0, r1
@@ -3542,33 +3542,33 @@ _08005E9A:
 	.align 2, 0
 _08005EB0: .4byte 0x08005EB4
 _08005EB4: @ jump table
-	.4byte _08005F3C @ case 0
-	.4byte _08005F3C @ case 1
-	.4byte _08005F3C @ case 2
+	.4byte .LGetStringWidth_Case0_1_2_4_7_11_12_13_16_17_18_19 @ case 0
+	.4byte .LGetStringWidth_Case0_1_2_4_7_11_12_13_16_17_18_19 @ case 1
+	.4byte .LGetStringWidth_Case0_1_2_4_7_11_12_13_16_17_18_19 @ case 2
 	.4byte .LGetStringWidth_Case3 @ case 3
-	.4byte _08005F3C @ case 4
+	.4byte .LGetStringWidth_Case0_1_2_4_7_11_12_13_16_17_18_19 @ case 4
 	.4byte _08005F12 @ case 5
-	.4byte _08005F58 @ case 6
-	.4byte _08005F3C @ case 7
-	.4byte _08005F58 @ case 8
-	.4byte _08005F58 @ case 9
+	.4byte .LGetStringWidth_Case3_4_6_8_9_14_20_21 @ case 6
+	.4byte .LGetStringWidth_Case0_1_2_4_7_11_12_13_16_17_18_19 @ case 7
+	.4byte .LGetStringWidth_Case3_4_6_8_9_14_20_21 @ case 8
+	.4byte .LGetStringWidth_Case3_4_6_8_9_14_20_21 @ case 9
 	.4byte .LGetStringWidth_Case10_15 @ case 10
-	.4byte _08005F3C @ case 11
-	.4byte _08005F3C @ case 12
-	.4byte _08005F3C @ case 13
-	.4byte _08005F58 @ case 14
+	.4byte .LGetStringWidth_Case0_1_2_4_7_11_12_13_16_17_18_19 @ case 11
+	.4byte .LGetStringWidth_Case0_1_2_4_7_11_12_13_16_17_18_19 @ case 12
+	.4byte .LGetStringWidth_Case0_1_2_4_7_11_12_13_16_17_18_19 @ case 13
+	.4byte .LGetStringWidth_Case3_4_6_8_9_14_20_21 @ case 14
 	.4byte .LGetStringWidth_Case10_15 @ case 15
-	.4byte _08005F3C @ case 16
-	.4byte _08005F3C @ case 17
-	.4byte _08005F3C @ case 18
-	.4byte _08005F3C @ case 19
-	.4byte _08005F58 @ case 20
-	.4byte _08005F58 @ case 21
+	.4byte .LGetStringWidth_Case0_1_2_4_7_11_12_13_16_17_18_19 @ case 16
+	.4byte .LGetStringWidth_Case0_1_2_4_7_11_12_13_16_17_18_19 @ case 17
+	.4byte .LGetStringWidth_Case0_1_2_4_7_11_12_13_16_17_18_19 @ case 18
+	.4byte .LGetStringWidth_Case0_1_2_4_7_11_12_13_16_17_18_19 @ case 19
+	.4byte .LGetStringWidth_Case3_4_6_8_9_14_20_21 @ case 20
+	.4byte .LGetStringWidth_Case3_4_6_8_9_14_20_21 @ case 21
 .LGetStringWidth_Case3:
 	adds r4, #1
 .LGetStringWidth_Case10_15:
 	adds r4, #1
-	b _08005F3C
+	b .LGetStringWidth_Case0_1_2_4_7_11_12_13_16_17_18_19
 _08005F12:
 	adds r4, #1
 	ldrb r0, [r4]
@@ -3583,16 +3583,16 @@ _08005F22:
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
-	bne _08005F58
+	bne .LGetStringWidth_Case3_4_6_8_9_14_20_21
 	ldrb r0, [r4]
 	movs r1, #2
 	bl GetFontAttribute
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
-	b _08005F58
-_08005F3C:
+	b .LGetStringWidth_Case3_4_6_8_9_14_20_21
+.LGetStringWidth_Case0_1_2_4_7_11_12_13_16_17_18_19:
 	adds r4, #1
-	b _08005F58
+	b .LGetStringWidth_Case3_4_6_8_9_14_20_21
 .LGetStringWidth_Case1_2:
 	adds r4, #1
 	ldrb r0, [r4]
@@ -3607,7 +3607,7 @@ _08005F50:
 	bl _call_via_r6
 	adds r0, r0, r7
 	add r8, r0
-_08005F58:
+.LGetStringWidth_Case3_4_6_8_9_14_20_21:
 	adds r4, #1
 _08005F5A:
 	ldrb r0, [r4]
@@ -3681,22 +3681,22 @@ _08005FBE:
 	.align 2, 0
 _08005FD8: .4byte 0x08005FDC
 _08005FDC: @ jump table
-	.4byte _080060B2 @ case 0
-	.4byte _080060B2 @ case 1
-	.4byte _080060B2 @ case 2
-	.4byte _080060F2 @ case 3
-	.4byte _080060F2 @ case 4
+	.4byte .LRenderTextFont9_Case0_1_2_4_6_7_11_12_13_16_17_18_19 @ case 0
+	.4byte .LRenderTextFont9_Case0_1_2_4_6_7_11_12_13_16_17_18_19 @ case 1
+	.4byte .LRenderTextFont9_Case0_1_2_4_6_7_11_12_13_16_17_18_19 @ case 2
+	.4byte .LRenderTextFont9_Case3_4_6_7_8_9_14_20_21 @ case 3
+	.4byte .LRenderTextFont9_Case3_4_6_7_8_9_14_20_21 @ case 4
 	.4byte _08006000 @ case 5
-	.4byte _080060B2 @ case 6
-	.4byte _080060F2 @ case 7
-	.4byte _080060F2 @ case 8
+	.4byte .LRenderTextFont9_Case0_1_2_4_6_7_11_12_13_16_17_18_19 @ case 6
+	.4byte .LRenderTextFont9_Case3_4_6_7_8_9_14_20_21 @ case 7
+	.4byte .LRenderTextFont9_Case3_4_6_7_8_9_14_20_21 @ case 8
 _08006000:
 	adds r0, r7, r6
 	ldrb r0, [r0]
 	adds r6, #1
 	subs r0, #1
 	cmp r0, #0x15
-	bhi _080060F2
+	bhi .LRenderTextFont9_Case3_4_6_7_8_9_14_20_21
 	lsls r0, r0, #2
 	ldr r1, _08006018
 	adds r0, r0, r1
@@ -3707,26 +3707,26 @@ _08006018: .4byte 0x0800601C
 _0800601C: @ jump table
 	.4byte .LRenderTextFont9_Case0 @ case 0
 	.4byte .LRenderTextFont9_Case1 @ case 1
-	.4byte _08006098 @ case 2
+	.4byte .LRenderTextFont9_Case2 @ case 2
 	.4byte .LRenderTextFont9_Case3 @ case 3
-	.4byte _080060B2 @ case 4
+	.4byte .LRenderTextFont9_Case0_1_2_4_6_7_11_12_13_16_17_18_19 @ case 4
 	.4byte _080060AC @ case 5
-	.4byte _080060F2 @ case 6
-	.4byte _080060B2 @ case 7
-	.4byte _080060F2 @ case 8
-	.4byte _080060F2 @ case 9
+	.4byte .LRenderTextFont9_Case3_4_6_7_8_9_14_20_21 @ case 6
+	.4byte .LRenderTextFont9_Case0_1_2_4_6_7_11_12_13_16_17_18_19 @ case 7
+	.4byte .LRenderTextFont9_Case3_4_6_7_8_9_14_20_21 @ case 8
+	.4byte .LRenderTextFont9_Case3_4_6_7_8_9_14_20_21 @ case 9
 	.4byte .LRenderTextFont9_Case10_15 @ case 10
-	.4byte _080060B2 @ case 11
-	.4byte _080060B2 @ case 12
-	.4byte _080060B2 @ case 13
-	.4byte _080060F2 @ case 14
+	.4byte .LRenderTextFont9_Case0_1_2_4_6_7_11_12_13_16_17_18_19 @ case 11
+	.4byte .LRenderTextFont9_Case0_1_2_4_6_7_11_12_13_16_17_18_19 @ case 12
+	.4byte .LRenderTextFont9_Case0_1_2_4_6_7_11_12_13_16_17_18_19 @ case 13
+	.4byte .LRenderTextFont9_Case3_4_6_7_8_9_14_20_21 @ case 14
 	.4byte .LRenderTextFont9_Case10_15 @ case 15
-	.4byte _080060B2 @ case 16
-	.4byte _080060B2 @ case 17
-	.4byte _080060B2 @ case 18
-	.4byte _080060B2 @ case 19
-	.4byte _080060F2 @ case 20
-	.4byte _080060F2 @ case 21
+	.4byte .LRenderTextFont9_Case0_1_2_4_6_7_11_12_13_16_17_18_19 @ case 16
+	.4byte .LRenderTextFont9_Case0_1_2_4_6_7_11_12_13_16_17_18_19 @ case 17
+	.4byte .LRenderTextFont9_Case0_1_2_4_6_7_11_12_13_16_17_18_19 @ case 18
+	.4byte .LRenderTextFont9_Case0_1_2_4_6_7_11_12_13_16_17_18_19 @ case 19
+	.4byte .LRenderTextFont9_Case3_4_6_7_8_9_14_20_21 @ case 20
+	.4byte .LRenderTextFont9_Case3_4_6_7_8_9_14_20_21 @ case 21
 .LRenderTextFont9_Case3:
 	adds r0, r7, r6
 	ldrb r0, [r0]
@@ -3736,7 +3736,7 @@ _0800601C: @ jump table
 	ldrb r0, [r0]
 	str r0, [sp, #0xc]
 	adds r6, #1
-	b _08006098
+	b .LRenderTextFont9_Case2
 .LRenderTextFont9_Case0:
 	adds r0, r7, r6
 	ldrb r0, [r0]
@@ -3748,7 +3748,7 @@ _0800601C: @ jump table
 	ldrb r0, [r0]
 	str r0, [sp, #0xc]
 	b _0800609E
-_08006098:
+.LRenderTextFont9_Case2:
 	adds r0, r7, r6
 	ldrb r0, [r0]
 	mov sl, r0
@@ -3759,17 +3759,17 @@ _080060A2:
 	ldr r1, [sp, #0xc]
 	mov r2, sl
 	bl GenerateFontHalfRowLookupTable
-	b _080060F2
+	b .LRenderTextFont9_Case3_4_6_7_8_9_14_20_21
 _080060AC:
 	adds r0, r7, r6
 	ldrb r0, [r0]
 	str r0, [sp, #4]
-_080060B2:
+.LRenderTextFont9_Case0_1_2_4_6_7_11_12_13_16_17_18_19:
 	adds r6, #1
-	b _080060F2
+	b .LRenderTextFont9_Case3_4_6_7_8_9_14_20_21
 .LRenderTextFont9_Case10_15:
 	adds r6, #1
-	b _080060B2
+	b .LRenderTextFont9_Case0_1_2_4_6_7_11_12_13_16_17_18_19
 _080060BA:
 	ldr r0, [sp, #4]
 	cmp r0, #1
@@ -3797,7 +3797,7 @@ _080060D2:
 	bl CpuSet
 	movs r0, #0x40
 	add sb, r0
-_080060F2:
+.LRenderTextFont9_Case3_4_6_7_8_9_14_20_21:
 	mov r0, r8
 	cmp r0, #0xff
 	beq _080060FA

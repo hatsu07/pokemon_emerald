@@ -5337,7 +5337,7 @@ _0804868C:
 	ldr r0, _080486AC
 	ands r1, r0
 	str r1, [r2]
-	bl _080495F2
+	bl .LSetMoveEffect_Case48_49_50_51
 	.align 2, 0
 _08048698: .4byte 0x02023EAE
 _0804869C: .4byte 0x02023EB8
@@ -5674,7 +5674,7 @@ _08048924: .4byte 0x02023FD6
 _08048928:
 	ldr r4, _08048930
 	strb r0, [r4, #5]
-	bl _080495F2
+	bl .LSetMoveEffect_Case48_49_50_51
 	.align 2, 0
 _08048930: .4byte 0x02023FD6
 _08048934:
@@ -5705,7 +5705,7 @@ _0804895A:
 _08048960:
 	ldr r1, _08048968
 	strb r0, [r1, #5]
-	bl _080495F2
+	bl .LSetMoveEffect_Case48_49_50_51
 	.align 2, 0
 _08048968: .4byte 0x02023FD6
 _0804896C:
@@ -5980,7 +5980,7 @@ _08048BA6:
 	subs r0, r3, #7
 	cmp r0, #0x34
 	bls _08048BB0
-	bl _080495F2
+	bl .LSetMoveEffect_Case48_49_50_51
 _08048BB0:
 	lsls r0, r0, #2
 	ldr r1, _08048BC4
@@ -6040,10 +6040,10 @@ _08048BC8: @ jump table
 	.4byte .LSetMoveEffect_Case39_40_41_42_43_44_45 @ case 45
 	.4byte .LSetMoveEffect_Case46 @ case 46
 	.4byte .LSetMoveEffect_Case47 @ case 47
-	.4byte _080495F2 @ case 48
-	.4byte _080495F2 @ case 49
-	.4byte _080495F2 @ case 50
-	.4byte _080495F2 @ case 51
+	.4byte .LSetMoveEffect_Case48_49_50_51 @ case 48
+	.4byte .LSetMoveEffect_Case48_49_50_51 @ case 49
+	.4byte .LSetMoveEffect_Case48_49_50_51 @ case 50
+	.4byte .LSetMoveEffect_Case48_49_50_51 @ case 51
 	.4byte .LSetMoveEffect_Case52 @ case 52
 .LSetMoveEffect_Case0:
 	mov r1, sb
@@ -6125,7 +6125,7 @@ _08048D30:
 	ldr r1, _08048D4C
 	ldr r0, _08048D50
 	str r0, [r1]
-	bl _080495F2
+	bl .LSetMoveEffect_Case48_49_50_51
 	.align 2, 0
 _08048D48: .4byte 0x02023EAE
 _08048D4C: .4byte 0x02023EB8
@@ -6290,7 +6290,7 @@ _08048E9A:
 	movs r0, #0
 	movs r1, #0
 	bl SetMoveEffect
-	b _080495F2
+	b .LSetMoveEffect_Case48_49_50_51
 	.align 2, 0
 _08048EB8: .4byte 0x02023FD6
 .LSetMoveEffect_Case5:
@@ -6396,7 +6396,7 @@ _08048F20:
 	ldrh r4, [r6]
 	cmp r0, r4
 	bne _08048F8E
-	b _080495F2
+	b .LSetMoveEffect_Case48_49_50_51
 _08048F8E:
 	adds r1, r2, #0
 	adds r2, r6, #0
@@ -6408,7 +6408,7 @@ _08048F92:
 	lsrs r0, r0, #0x18
 	cmp r0, #4
 	bls _08048FA2
-	b _080495F2
+	b .LSetMoveEffect_Case48_49_50_51
 _08048FA2:
 	ldrb r0, [r1, #5]
 	lsls r0, r0, #1
@@ -6417,7 +6417,7 @@ _08048FA2:
 	ldrh r4, [r2]
 	cmp r0, r4
 	bne _08048F92
-	b _080495F2
+	b .LSetMoveEffect_Case48_49_50_51
 	.align 2, 0
 _08048FB4: .4byte 0x02024140
 _08048FB8: .4byte 0x02023E8E
@@ -6730,7 +6730,7 @@ _08049214:
 	ldrb r0, [r7]
 	ldrb r1, [r1]
 	bl RecordAbilityBattle
-	b _080495F2
+	b .LSetMoveEffect_Case48_49_50_51
 	.align 2, 0
 _08049258: .4byte 0x0A3F0902
 _0804925C: .4byte 0x02024074
@@ -6841,7 +6841,7 @@ _080492BC:
 	adds r0, r0, r1
 	adds r0, #0xc9
 	strb r6, [r0]
-	b _080495F2
+	b .LSetMoveEffect_Case48_49_50_51
 	.align 2, 0
 _08049348: .4byte 0x02023EAF
 _0804934C: .4byte 0x02024140
@@ -7036,7 +7036,7 @@ _080494C0:
 	ldr r0, [r2]
 	orrs r0, r1
 	str r0, [r2]
-	b _080495F2
+	b .LSetMoveEffect_Case48_49_50_51
 	.align 2, 0
 _080494F8: .4byte 0x02023F0C
 _080494FC: .4byte 0x02023E8E
@@ -7064,7 +7064,7 @@ _080494FC: .4byte 0x02023E8E
 	ldrb r0, [r4]
 	movs r1, #0x3c
 	bl RecordAbilityBattle
-	b _080495F2
+	b .LSetMoveEffect_Case48_49_50_51
 	.align 2, 0
 _08049534: .4byte 0x02023EAE
 _08049538: .4byte 0x02023EB8
@@ -7127,7 +7127,7 @@ _08049540:
 	adds r0, r0, r1
 	adds r0, #0xc9
 	strb r5, [r0]
-	b _080495F2
+	b .LSetMoveEffect_Case48_49_50_51
 	.align 2, 0
 _080495B8: .4byte 0x02023EAC
 _080495BC: .4byte 0x02024074
@@ -7141,7 +7141,7 @@ _080495D4:
 	ldr r0, [r1]
 	adds r0, #1
 	str r0, [r1]
-	b _080495F2
+	b .LSetMoveEffect_Case48_49_50_51
 	.align 2, 0
 _080495E0: .4byte 0x02023EB8
 .LSetMoveEffect_Case52:
@@ -7152,7 +7152,7 @@ _080495E0: .4byte 0x02023EB8
 	ldr r0, _0804960C
 _080495F0:
 	str r0, [r4]
-_080495F2:
+.LSetMoveEffect_Case48_49_50_51:
 	ldr r1, _08049610
 	movs r0, #0
 	strb r0, [r1, #3]
@@ -11710,7 +11710,7 @@ _0804B94E:
 	ldrb r0, [r3, #0x14]
 	cmp r0, #0x11
 	bls _0804B95A
-	bl _0804C1A0
+	bl .Latk49_moveend_Case17
 _0804B95A:
 	lsls r0, r0, #2
 	ldr r1, _0804B964
@@ -11737,7 +11737,7 @@ _0804B968: @ jump table
 	.4byte .Latk49_moveend_Case14 @ case 14
 	.4byte .Latk49_moveend_Case15 @ case 15
 	.4byte .Latk49_moveend_Case16 @ case 16
-	.4byte _0804C1A0 @ case 17
+	.4byte .Latk49_moveend_Case17 @ case 17
 .Latk49_moveend_Case0:
 	ldr r6, _0804BA68
 	ldr r5, _0804BA6C
@@ -11983,7 +11983,7 @@ _0804BB9C:
 	mov sl, r5
 	ldr r0, _0804BBA8
 	mov ip, r0
-	b _0804C1A0
+	b .Latk49_moveend_Case17
 	.align 2, 0
 _0804BBA8: .4byte 0x02024118
 .Latk49_moveend_Case5:
@@ -12083,7 +12083,7 @@ _0804BC56:
 	ldrb r0, [r2, #0x14]
 	adds r0, #1
 	strb r0, [r2, #0x14]
-	b _0804C1A0
+	b .Latk49_moveend_Case17
 	.align 2, 0
 _0804BC60: .4byte 0x02023F24
 _0804BC64: .4byte 0x02023E90
@@ -12136,7 +12136,7 @@ _0804BCB4: .4byte 0x02023D28
 	mov sl, r2
 	ldr r3, _0804BCD4
 	mov ip, r3
-	b _0804C1A0
+	b .Latk49_moveend_Case17
 	.align 2, 0
 _0804BCD4: .4byte 0x02024118
 .Latk49_moveend_Case12:
@@ -12250,7 +12250,7 @@ _0804BDB4:
 	adds r0, #1
 	strb r0, [r1, #0x14]
 	mov ip, r1
-	b _0804C1A0
+	b .Latk49_moveend_Case17
 	.align 2, 0
 _0804BDC0: .4byte 0x02024118
 .Latk49_moveend_Case10:
@@ -12314,7 +12314,7 @@ _0804BE32:
 	ldrb r0, [r1, #0x14]
 	adds r0, #1
 	strb r0, [r1, #0x14]
-	b _0804C1A0
+	b .Latk49_moveend_Case17
 	.align 2, 0
 _0804BE3C: .4byte 0x02023D10
 _0804BE40: .4byte 0x02023F60
@@ -12544,7 +12544,7 @@ _0804C018:
 	ldrb r0, [r4, #0x14]
 	adds r0, #1
 	strb r0, [r4, #0x14]
-	b _0804C1A0
+	b .Latk49_moveend_Case17
 	.align 2, 0
 _0804C024: .4byte 0x02023EF4
 _0804C028: .4byte 0x0000FFFF
@@ -12647,7 +12647,7 @@ _0804C0E6:
 	ldrb r0, [r5, #0x14]
 	adds r0, #1
 	strb r0, [r5, #0x14]
-	b _0804C1A0
+	b .Latk49_moveend_Case17
 	.align 2, 0
 _0804C0F0: .4byte 0x02023EB4
 _0804C0F4: .4byte 0x082FACB4
@@ -12728,7 +12728,7 @@ _0804C198:
 	ldrb r0, [r3, #0x14]
 	adds r0, #1
 	strb r0, [r3, #0x14]
-_0804C1A0:
+.Latk49_moveend_Case17:
 	ldr r4, [sp, #0x10]
 	cmp r4, #1
 	bne _0804C1B2
@@ -32592,8 +32592,8 @@ _08056004: @ jump table
 	.4byte .LatkEF_handleballthrow_Case2 @ case 2
 	.4byte .LatkEF_handleballthrow_Case3 @ case 3
 	.4byte .LatkEF_handleballthrow_Case4 @ case 4
-	.4byte _08056082 @ case 5
-	.4byte _08056082 @ case 6
+	.4byte .LatkEF_handleballthrow_Case5_6 @ case 5
+	.4byte .LatkEF_handleballthrow_Case5_6 @ case 6
 .LatkEF_handleballthrow_Case0:
 	ldr r2, _08056048
 	ldr r0, _0805604C
@@ -32614,7 +32614,7 @@ _08056004: @ jump table
 	beq _080560B4
 	cmp r0, #6
 	beq _080560B4
-	b _08056082
+	b .LatkEF_handleballthrow_Case5_6
 	.align 2, 0
 _08056048: .4byte 0x02023D28
 _0805604C: .4byte 0x02023EB0
@@ -32637,14 +32637,14 @@ _0805604C: .4byte 0x02023EB0
 	adds r0, #0x2a
 	ldrb r1, [r0]
 	cmp r1, #0x27
-	bhi _08056082
+	bhi .LatkEF_handleballthrow_Case5_6
 	movs r0, #0x28
 	subs r0, r0, r1
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	cmp r4, #9
 	bhi _080560E2
-_08056082:
+.LatkEF_handleballthrow_Case5_6:
 	movs r4, #0xa
 	b _080560E2
 	.align 2, 0

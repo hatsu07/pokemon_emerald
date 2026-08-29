@@ -1216,7 +1216,7 @@ DoContestPaintingImageProcessing: @ 0x081307B8
 	subs r0, r3, #2
 	adds r4, r1, #0
 	cmp r0, #0x22
-	bhi _0813089C
+	bhi .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33
 	lsls r0, r0, #2
 	ldr r1, _08130808
 	adds r0, r0, r1
@@ -1229,45 +1229,45 @@ _08130800: .4byte 0x03005F04
 _08130804: .4byte 0x03005F00
 _08130808: .4byte 0x0813080C
 _0813080C: @ jump table
-	.4byte _0813089C @ case 0
-	.4byte _0813089C @ case 1
-	.4byte _0813089C @ case 2
-	.4byte _0813089C @ case 3
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 0
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 1
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 2
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 3
 	.4byte .LDoContestPaintingImageProcessing_Case4_34 @ case 4
-	.4byte _0813089C @ case 5
-	.4byte _0813089C @ case 6
-	.4byte _0813089C @ case 7
-	.4byte _0813089C @ case 8
-	.4byte _0813089C @ case 9
-	.4byte _0813089C @ case 10
-	.4byte _0813089C @ case 11
-	.4byte _0813089C @ case 12
-	.4byte _0813089C @ case 13
-	.4byte _0813089C @ case 14
-	.4byte _0813089C @ case 15
-	.4byte _0813089C @ case 16
-	.4byte _0813089C @ case 17
-	.4byte _0813089C @ case 18
-	.4byte _0813089C @ case 19
-	.4byte _0813089C @ case 20
-	.4byte _0813089C @ case 21
-	.4byte _0813089C @ case 22
-	.4byte _0813089C @ case 23
-	.4byte _0813089C @ case 24
-	.4byte _0813089C @ case 25
-	.4byte _0813089C @ case 26
-	.4byte _0813089C @ case 27
-	.4byte _0813089C @ case 28
-	.4byte _0813089C @ case 29
-	.4byte _0813089C @ case 30
-	.4byte _0813089C @ case 31
-	.4byte _0813089C @ case 32
-	.4byte _0813089C @ case 33
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 5
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 6
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 7
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 8
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 9
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 10
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 11
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 12
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 13
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 14
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 15
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 16
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 17
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 18
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 19
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 20
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 21
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 22
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 23
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 24
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 25
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 26
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 27
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 28
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 29
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 30
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 31
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 32
+	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 33
 	.4byte .LDoContestPaintingImageProcessing_Case4_34 @ case 34
 .LDoContestPaintingImageProcessing_Case4_34:
 	movs r0, #3
 	b _0813089E
-_0813089C:
+.LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33:
 	movs r0, #1
 _0813089E:
 	strh r0, [r4, #0x14]

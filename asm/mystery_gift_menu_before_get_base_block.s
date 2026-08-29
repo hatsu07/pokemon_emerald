@@ -1769,7 +1769,7 @@ task00_mystery_gift: @ 0x08018C5C
 	ldrb r0, [r5, #8]
 	cmp r0, #0x25
 	bls _08018C76
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _08018C76:
 	lsls r0, r0, #2
 	ldr r1, _08018C84
@@ -1799,7 +1799,7 @@ _08018C88: @ jump table
 	.4byte .Ltask00_mystery_gift_Case16_36 @ case 16
 	.4byte .Ltask00_mystery_gift_Case17 @ case 17
 	.4byte .Ltask00_mystery_gift_Case18 @ case 18
-	.4byte _0801931A @ case 19
+	.4byte .Ltask00_mystery_gift_Case19 @ case 19
 	.4byte .Ltask00_mystery_gift_Case20 @ case 20
 	.4byte .Ltask00_mystery_gift_Case21 @ case 21
 	.4byte .Ltask00_mystery_gift_Case22 @ case 22
@@ -1822,7 +1822,7 @@ _08018D20:
 	movs r0, #1
 _08018D22:
 	strb r0, [r5, #8]
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _08018D26:
 	adds r0, r5, #0
 	adds r0, #9
@@ -1838,7 +1838,7 @@ _08018D26:
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _08018D60
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _08018D46:
 	movs r0, #0
 	strb r0, [r5, #0xc]
@@ -1908,20 +1908,20 @@ _08018DB0:
 	rsbs r0, r0, #0
 	cmp r4, r0
 	beq _08018DEA
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _08018DD0:
 	bl ClearTextWindow
 	movs r1, #0
 	movs r0, #5
 	strb r0, [r5, #8]
 	strb r1, [r5, #0xd]
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _08018DDE:
 	bl ClearTextWindow
 	movs r0, #5
 	strb r0, [r5, #8]
 	strb r4, [r5, #0xd]
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _08018DEA:
 	bl ClearTextWindow
 	ldrb r0, [r5, #0xc]
@@ -1988,7 +1988,7 @@ _08018E56:
 	strb r0, [r5, #8]
 	ldrb r0, [r5, #0xc]
 	bl mevent_client_do_init
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 	.align 2, 0
 _08018E74: .4byte 0x030031C4
 _08018E78:
@@ -1996,7 +1996,7 @@ _08018E78:
 	ldrh r0, [r0]
 	cmp r0, #5
 	beq _08018E82
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _08018E82:
 	movs r0, #1
 	bl ClearScreenInBg0
@@ -2016,7 +2016,7 @@ _08018E9C: .4byte 0x082C276C
 	subs r0, #2
 	cmp r0, #4
 	bls _08018EAE
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _08018EAE:
 	lsls r0, r0, #2
 	ldr r1, _08018EB8
@@ -2045,7 +2045,7 @@ _08018EDC:
 	movs r2, #0x40
 	bl memcpy
 	bl mevent_client_inc_flag
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _08018EF2:
 	movs r0, #0xa
 	b _08018D22
@@ -2058,7 +2058,7 @@ _08018EFA:
 	ldr r0, _08018F08
 	ldr r1, _08018F0C
 	bl StringCopy
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 	.align 2, 0
 _08018F08: .4byte 0x02021C40
 _08018F0C: .4byte 0x020226A8
@@ -2088,7 +2088,7 @@ _08018F0C: .4byte 0x020226A8
 	bl MG_PrintTextOnWindow1AndWaitButton
 	cmp r0, #0
 	bne _08018F4A
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _08018F4A:
 	b _08018FAE
 .Ltask00_mystery_gift_Case11:
@@ -2132,7 +2132,7 @@ _08018F96:
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _08018FA8
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 	.align 2, 0
 _08018FA0: .4byte 0x082C27DC
 _08018FA4:
@@ -2151,7 +2151,7 @@ _08018FAE:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08018FC0
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _08018FC0:
 	bl DestroyWirelessStatusIndicatorSprite
 	movs r0, #0xe
@@ -2165,7 +2165,7 @@ _08018FC8: .4byte 0x030031C4
 	bl PrintStringAndWait2Seconds
 	cmp r0, #0
 	bne _08018FDC
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _08018FDC:
 	ldrb r0, [r5, #0xd]
 	cmp r0, #1
@@ -2207,7 +2207,7 @@ _0801902A:
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _08019032
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _08019032:
 	ldrb r0, [r5, #0xe]
 	cmp r0, #3
@@ -2234,7 +2234,7 @@ _08019054:
 	bl mevent_save_game
 	cmp r0, #0
 	bne _08019064
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _08019064:
 	b _08019230
 .Ltask00_mystery_gift_Case18:
@@ -2244,7 +2244,7 @@ _08019064:
 	bl HandleLoadWonderCardOrNews
 	cmp r0, #0
 	bne _08019076
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _08019076:
 	b _0801912C
 .Ltask00_mystery_gift_Case20:
@@ -2265,7 +2265,7 @@ _0801908E:
 	ands r0, r1
 	cmp r0, #0
 	bne _0801909A
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _0801909A:
 	b _080190BE
 	.align 2, 0
@@ -2278,7 +2278,7 @@ _080190A0:
 	beq _080190B8
 	cmp r0, #1
 	beq _080190BE
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 	.align 2, 0
 _080190B4: .4byte 0x03002360
 _080190B8:
@@ -2329,7 +2329,7 @@ _080190FA:
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _08019122
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _08019116:
 	movs r0, #0x1c
 	b _08018D22
@@ -2360,7 +2360,7 @@ _0801912C:
 	ble _08019178
 	cmp r1, #1
 	beq _0801918C
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _0801914C:
 	ldrb r0, [r5, #0xc]
 	cmp r0, #0
@@ -2388,7 +2388,7 @@ _08019178:
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _0801918C
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 	.align 2, 0
 _08019184: .4byte 0x082C2ACC
 _08019188:
@@ -2402,7 +2402,7 @@ _0801918C:
 	bl TearDownCardOrNews_ReturnToTopMenu
 	cmp r0, #0
 	bne _0801919C
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _0801919C:
 	ldrb r0, [r5, #0xc]
 	bl DestroyNewsOrCard
@@ -2414,7 +2414,7 @@ _0801919C:
 	bl mevent_save_game
 	cmp r0, #0
 	bne _080191B4
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _080191B4:
 	movs r0, #0x1a
 	b _08018D22
@@ -2434,7 +2434,7 @@ _080191B4:
 _080191D2:
 	cmp r0, #0
 	bne _080191D8
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _080191D8:
 	movs r0, #3
 	b _08018D22
@@ -2443,7 +2443,7 @@ _080191D8:
 	bl TearDownCardOrNews_ReturnToTopMenu
 	cmp r0, #0
 	bne _080191E8
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _080191E8:
 	ldrb r0, [r5, #0xc]
 	cmp r0, #0
@@ -2479,7 +2479,7 @@ _08019220:
 	ldrh r0, [r0]
 	cmp r0, #5
 	beq _0801922A
-	b _0801931A
+	b .Ltask00_mystery_gift_Case19
 _0801922A:
 	movs r0, #1
 	bl ClearScreenInBg0
@@ -2521,7 +2521,7 @@ _08019278: .4byte 0x082C29AC
 	adds r0, r5, #0
 	bl mevent_srv_common_do_exec
 	cmp r0, #3
-	bne _0801931A
+	bne .Ltask00_mystery_gift_Case19
 	ldrh r0, [r5]
 	strb r0, [r5, #0xe]
 	movs r0, #0x21
@@ -2540,7 +2540,7 @@ _080192A4: .4byte 0x020226C4
 	ldr r0, _080192B8
 	ldrb r0, [r0]
 	cmp r0, #0
-	bne _0801931A
+	bne .Ltask00_mystery_gift_Case19
 	bl DestroyWirelessStatusIndicatorSprite
 	movs r0, #0x23
 	b _08018D22
@@ -2554,7 +2554,7 @@ _080192B8: .4byte 0x030031C4
 	adds r1, r5, #0
 	bl PrintMGSendStatus
 	cmp r0, #0
-	beq _0801931A
+	beq .Ltask00_mystery_gift_Case19
 	ldr r0, [r5, #0xc]
 	ldr r1, _080192E4
 	ands r0, r1
@@ -2576,7 +2576,7 @@ _080192E8: .4byte 0x00030100
 	bl MG_PrintTextOnWindow1AndWaitButton
 _080192F6:
 	cmp r0, #0
-	beq _0801931A
+	beq .Ltask00_mystery_gift_Case19
 _080192FA:
 	movs r0, #0
 	b _08018D22
@@ -2590,7 +2590,7 @@ _08019300: .4byte 0x082C2790
 	bl DestroyTask
 	ldr r0, _08019324
 	bl SetMainCallback2
-_0801931A:
+.Ltask00_mystery_gift_Case19:
 	add sp, #4
 	pop {r4, r5}
 	pop {r0}

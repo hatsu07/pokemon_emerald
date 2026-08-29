@@ -626,7 +626,7 @@ _080AAD4E:
 	ldrb r0, [r0]
 	subs r0, #3
 	cmp r0, #0xa
-	bhi _080AAE18
+	bhi .LFadeInScreenWithWeather_Case4_5_6_7
 	lsls r0, r0, #2
 	ldr r1, _080AAD74
 	adds r0, r0, r1
@@ -642,10 +642,10 @@ _080AAD78: @ jump table
 	.4byte .LFadeInScreenWithWeather_Case0_1_2_8_10 @ case 1
 	.4byte .LFadeInScreenWithWeather_Case0_1_2_8_10 @ case 2
 	.4byte .LFadeInScreenWithWeather_Case3 @ case 3
-	.4byte _080AAE18 @ case 4
-	.4byte _080AAE18 @ case 5
-	.4byte _080AAE18 @ case 6
-	.4byte _080AAE18 @ case 7
+	.4byte .LFadeInScreenWithWeather_Case4_5_6_7 @ case 4
+	.4byte .LFadeInScreenWithWeather_Case4_5_6_7 @ case 5
+	.4byte .LFadeInScreenWithWeather_Case4_5_6_7 @ case 6
+	.4byte .LFadeInScreenWithWeather_Case4_5_6_7 @ case 7
 	.4byte .LFadeInScreenWithWeather_Case0_1_2_8_10 @ case 8
 	.4byte .LFadeInScreenWithWeather_Case9 @ case 9
 	.4byte .LFadeInScreenWithWeather_Case0_1_2_8_10 @ case 10
@@ -703,7 +703,7 @@ _080AADEC: .4byte 0x000006C6
 	.align 2, 0
 _080AAE10: .4byte 0x020380F4
 _080AAE14: .4byte 0x000006C6
-_080AAE18:
+.LFadeInScreenWithWeather_Case4_5_6_7:
 	ldr r0, _080AAE3C
 	ldrb r1, [r0, #7]
 	movs r0, #0x80

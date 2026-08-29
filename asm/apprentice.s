@@ -1522,7 +1522,7 @@ CreateMenuWithAnswers: @ 0x081A03C4
 	movs r7, #2
 	cmp r0, #6
 	bls _081A03DC
-	b _081A054C
+	b .LCreateMenuWithAnswers_Case5
 _081A03DC:
 	lsls r0, r0, #2
 	ldr r1, _081A03E8
@@ -1537,7 +1537,7 @@ _081A03EC: @ jump table
 	.4byte .LCreateMenuWithAnswers_Case2 @ case 2
 	.4byte .LCreateMenuWithAnswers_Case3 @ case 3
 	.4byte .LCreateMenuWithAnswers_Case4 @ case 4
-	.4byte _081A054C @ case 5
+	.4byte .LCreateMenuWithAnswers_Case5 @ case 5
 	.4byte .LCreateMenuWithAnswers_Case6 @ case 6
 .LCreateMenuWithAnswers_Case0:
 	movs r0, #0x12
@@ -1700,7 +1700,7 @@ _081A052C: .4byte 0x085CC486
 	.align 2, 0
 _081A0544: .4byte 0x085CAAD8
 _081A0548: .4byte 0x085CAADB
-_081A054C:
+.LCreateMenuWithAnswers_Case5:
 	movs r0, #0
 	mov sl, r0
 	movs r5, #0

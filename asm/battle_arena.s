@@ -51,7 +51,7 @@ _081A4E68: @ jump table
 	.4byte .LBattleArena_ShowJudgmentWindow_Case5 @ case 5
 	.4byte .LBattleArena_ShowJudgmentWindow_Case6 @ case 6
 	.4byte .LBattleArena_ShowJudgmentWindow_Case7 @ case 7
-	.4byte _081A512E @ case 8
+	.4byte .LBattleArena_ShowJudgmentWindow_Case8 @ case 8
 	.4byte .LBattleArena_ShowJudgmentWindow_Case9 @ case 9
 	.4byte .LBattleArena_ShowJudgmentWindow_Case10 @ case 10
 .LBattleArena_ShowJudgmentWindow_Case0:
@@ -78,7 +78,7 @@ _081A4E68: @ jump table
 	ldr r1, _081A4EE0
 	movs r0, #0x70
 	strh r0, [r1]
-	b _081A512E
+	b .LBattleArena_ShowJudgmentWindow_Case8
 	.align 2, 0
 _081A4ECC: .4byte 0x7FFFFF1C
 _081A4ED0: .4byte 0x00003F3E
@@ -103,7 +103,7 @@ _081A4EF6:
 	movs r2, #0x17
 	movs r3, #0xd
 	bl HandleBattleWindow
-	b _081A512E
+	b .LBattleArena_ShowJudgmentWindow_Case8
 	.align 2, 0
 _081A4F08: .4byte 0x02037C74
 .LBattleArena_ShowJudgmentWindow_Case2:
@@ -151,7 +151,7 @@ _081A4F18:
 	adds r0, r4, #0
 	movs r1, #0x15
 	bl BattleMessage_BattlePutTextOnWindow
-	b _081A512E
+	b .LBattleArena_ShowJudgmentWindow_Case8
 	.align 2, 0
 _081A4F7C: .4byte 0x02022C0C
 _081A4F80: .4byte 0x02022C1C
@@ -273,7 +273,7 @@ _081A507C: .4byte 0x02022AE0
 	ldr r1, _081A50A8
 	movs r0, #0
 	strb r0, [r1, #0x17]
-	b _081A512E
+	b .LBattleArena_ShowJudgmentWindow_Case8
 	.align 2, 0
 _081A50A0: .4byte 0x02022C0C
 _081A50A4: .4byte 0x02022C1C
@@ -285,12 +285,12 @@ _081A50AC:
 	ldr r1, _081A50BC
 	movs r0, #1
 	strb r0, [r1, #0x17]
-	b _081A512E
+	b .LBattleArena_ShowJudgmentWindow_Case8
 	.align 2, 0
 _081A50BC: .4byte 0x02024118
 _081A50C0:
 	movs r6, #4
-	b _081A512E
+	b .LBattleArena_ShowJudgmentWindow_Case8
 .LBattleArena_ShowJudgmentWindow_Case9:
 	ldr r1, _081A5100
 	movs r0, #0x48
@@ -316,7 +316,7 @@ _081A50C0:
 	movs r2, #8
 	movs r3, #0
 	bl BeginNormalPaletteFade
-	b _081A512E
+	b .LBattleArena_ShowJudgmentWindow_Case8
 	.align 2, 0
 _081A5100: .4byte 0x00003F3E
 _081A5104: .4byte 0x030074D0
@@ -337,7 +337,7 @@ _081A510C: .4byte 0x7FFFFF1C
 	bl FreeSpriteTilesByTag
 _081A512C:
 	movs r6, #1
-_081A512E:
+.LBattleArena_ShowJudgmentWindow_Case8:
 	ldrb r0, [r5]
 	adds r0, #1
 	strb r0, [r5]

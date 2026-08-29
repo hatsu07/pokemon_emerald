@@ -5579,7 +5579,7 @@ TranslateWeatherNum: @ 0x080AE7E4
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #0x15
-	bhi _080AE8B0
+	bhi .LTranslateWeatherNum_Case0_16_17_18_19
 	lsls r0, r0, #2
 	ldr r1, _080AE7F8
 	adds r0, r0, r1
@@ -5588,7 +5588,7 @@ TranslateWeatherNum: @ 0x080AE7E4
 	.align 2, 0
 _080AE7F8: .4byte 0x080AE7FC
 _080AE7FC: @ jump table
-	.4byte _080AE8B0 @ case 0
+	.4byte .LTranslateWeatherNum_Case0_16_17_18_19 @ case 0
 	.4byte .LTranslateWeatherNum_Case1 @ case 1
 	.4byte .LTranslateWeatherNum_Case2 @ case 2
 	.4byte .LTranslateWeatherNum_Case3 @ case 3
@@ -5604,10 +5604,10 @@ _080AE7FC: @ jump table
 	.4byte .LTranslateWeatherNum_Case13 @ case 13
 	.4byte .LTranslateWeatherNum_Case14 @ case 14
 	.4byte .LTranslateWeatherNum_Case15 @ case 15
-	.4byte _080AE8B0 @ case 16
-	.4byte _080AE8B0 @ case 17
-	.4byte _080AE8B0 @ case 18
-	.4byte _080AE8B0 @ case 19
+	.4byte .LTranslateWeatherNum_Case0_16_17_18_19 @ case 16
+	.4byte .LTranslateWeatherNum_Case0_16_17_18_19 @ case 17
+	.4byte .LTranslateWeatherNum_Case0_16_17_18_19 @ case 18
+	.4byte .LTranslateWeatherNum_Case0_16_17_18_19 @ case 19
 	.4byte .LTranslateWeatherNum_Case20 @ case 20
 	.4byte .LTranslateWeatherNum_Case21 @ case 21
 .LTranslateWeatherNum_Case1:
@@ -5673,7 +5673,7 @@ _080AE89A:
 	.align 2, 0
 _080AE8A8: .4byte gFieldWeatherEffectData_0852AAFC
 _080AE8AC: .4byte 0x03005AEC
-_080AE8B0:
+.LTranslateWeatherNum_Case0_16_17_18_19:
 	movs r0, #0
 _080AE8B2:
 	pop {r1}

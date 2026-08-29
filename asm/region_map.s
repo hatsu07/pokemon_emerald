@@ -1608,7 +1608,7 @@ _081238E8:
 	lsrs r0, r0, #0x18
 	subs r0, #1
 	cmp r0, #8
-	bhi _08123934
+	bhi .LRegionMap_InitializeStateBasedOnPlayerLocation_Case0_1_2_4_5
 	lsls r0, r0, #2
 	ldr r1, _0812390C
 	adds r0, r0, r1
@@ -1617,16 +1617,16 @@ _081238E8:
 	.align 2, 0
 _0812390C: .4byte 0x08123910
 _08123910: @ jump table
-	.4byte _08123934 @ case 0
-	.4byte _08123934 @ case 1
-	.4byte _08123934 @ case 2
+	.4byte .LRegionMap_InitializeStateBasedOnPlayerLocation_Case0_1_2_4_5 @ case 0
+	.4byte .LRegionMap_InitializeStateBasedOnPlayerLocation_Case0_1_2_4_5 @ case 1
+	.4byte .LRegionMap_InitializeStateBasedOnPlayerLocation_Case0_1_2_4_5 @ case 2
 	.4byte .LRegionMap_InitializeStateBasedOnPlayerLocation_Case3_6 @ case 3
-	.4byte _08123934 @ case 4
-	.4byte _08123934 @ case 5
+	.4byte .LRegionMap_InitializeStateBasedOnPlayerLocation_Case0_1_2_4_5 @ case 4
+	.4byte .LRegionMap_InitializeStateBasedOnPlayerLocation_Case0_1_2_4_5 @ case 5
 	.4byte .LRegionMap_InitializeStateBasedOnPlayerLocation_Case3_6 @ case 6
 	.4byte .LRegionMap_InitializeStateBasedOnPlayerLocation_Case7 @ case 7
 	.4byte .LRegionMap_InitializeStateBasedOnPlayerLocation_Case8 @ case 8
-_08123934:
+.LRegionMap_InitializeStateBasedOnPlayerLocation_Case0_1_2_4_5:
 	ldr r4, _0812396C
 	ldr r0, [r4]
 	ldr r3, _08123970
@@ -2020,7 +2020,7 @@ RegionMap_InitializeStateBasedOnSSTidalLocation: @ 0x08123C0C
 	lsrs r0, r0, #0x18
 	mov sl, r5
 	cmp r0, #4
-	bhi _08123CA0
+	bhi .LRegionMap_InitializeStateBasedOnSSTidalLocation_Case0
 	lsls r0, r0, #2
 	ldr r1, _08123C48
 	adds r0, r0, r1
@@ -2029,7 +2029,7 @@ RegionMap_InitializeStateBasedOnSSTidalLocation: @ 0x08123C0C
 	.align 2, 0
 _08123C48: .4byte 0x08123C4C
 _08123C4C: @ jump table
-	.4byte _08123CA0 @ case 0
+	.4byte .LRegionMap_InitializeStateBasedOnSSTidalLocation_Case0 @ case 0
 	.4byte .LRegionMap_InitializeStateBasedOnSSTidalLocation_Case1 @ case 1
 	.4byte .LRegionMap_InitializeStateBasedOnSSTidalLocation_Case2 @ case 2
 	.4byte .LRegionMap_InitializeStateBasedOnSSTidalLocation_Case3 @ case 3
@@ -2066,7 +2066,7 @@ _08123C8C: .4byte 0x02039E10
 	b _08123D1C
 	.align 2, 0
 _08123C9C: .4byte 0x02039E10
-_08123CA0:
+.LRegionMap_InitializeStateBasedOnSSTidalLocation_Case0:
 	mov r0, sp
 	ldrb r0, [r0]
 	ldrb r1, [r4]
@@ -4285,12 +4285,12 @@ CB_FlyMapInput: @ 0x08124D4C
 	ldr r0, [r0]
 	ldrh r0, [r0, #4]
 	cmp r0, #0
-	bne _08124DE0
+	bne .LCB_FlyMapInput_Case0_1_2
 	bl ProcessRegionMapInput
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #5
-	bhi _08124DE0
+	bhi .LCB_FlyMapInput_Case0_1_2
 	lsls r0, r0, #2
 	ldr r1, _08124D74
 	adds r0, r0, r1
@@ -4300,15 +4300,15 @@ CB_FlyMapInput: @ 0x08124D4C
 _08124D70: .4byte 0x02039E14
 _08124D74: .4byte 0x08124D78
 _08124D78: @ jump table
-	.4byte _08124DE0 @ case 0
-	.4byte _08124DE0 @ case 1
-	.4byte _08124DE0 @ case 2
+	.4byte .LCB_FlyMapInput_Case0_1_2 @ case 0
+	.4byte .LCB_FlyMapInput_Case0_1_2 @ case 1
+	.4byte .LCB_FlyMapInput_Case0_1_2 @ case 2
 	.4byte .LCB_FlyMapInput_Case3 @ case 3
 	.4byte .LCB_FlyMapInput_Case4 @ case 4
 	.4byte .LCB_FlyMapInput_Case5 @ case 5
 .LCB_FlyMapInput_Case3:
 	bl DrawFlyDestTextWindow
-	b _08124DE0
+	b .LCB_FlyMapInput_Case0_1_2
 .LCB_FlyMapInput_Case4:
 	ldr r4, _08124DBC
 	ldr r0, [r4]
@@ -4316,7 +4316,7 @@ _08124D78: @ jump table
 	cmp r0, #2
 	beq _08124DA4
 	cmp r0, #4
-	bne _08124DE0
+	bne .LCB_FlyMapInput_Case0_1_2
 _08124DA4:
 	movs r0, #5
 	bl m4aSongNumStart
@@ -4327,7 +4327,7 @@ _08124DA4:
 	strb r1, [r0]
 	ldr r0, _08124DC4
 	bl SetFlyMapCallback
-	b _08124DE0
+	b .LCB_FlyMapInput_Case0_1_2
 	.align 2, 0
 _08124DBC: .4byte 0x02039E14
 _08124DC0: .4byte 0x00000A72
@@ -4343,7 +4343,7 @@ _08124DC4: .4byte CB_FadeOutFlyMap + 1
 	strb r1, [r0]
 	ldr r0, _08124DF0
 	bl SetFlyMapCallback
-_08124DE0:
+.LCB_FlyMapInput_Case0_1_2:
 	pop {r4}
 	pop {r0}
 	bx r0

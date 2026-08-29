@@ -1126,7 +1126,7 @@ ItemIdToBallId: @ 0x08170B68
 	lsrs r0, r0, #0x10
 	subs r0, #1
 	cmp r0, #0xb
-	bhi _08170BE0
+	bhi .LItemIdToBallId_Case3
 	lsls r0, r0, #2
 	ldr r1, _08170B80
 	adds r0, r0, r1
@@ -1138,7 +1138,7 @@ _08170B84: @ jump table
 	.4byte .LItemIdToBallId_Case0 @ case 0
 	.4byte .LItemIdToBallId_Case1 @ case 1
 	.4byte .LItemIdToBallId_Case2 @ case 2
-	.4byte _08170BE0 @ case 3
+	.4byte .LItemIdToBallId_Case3 @ case 3
 	.4byte .LItemIdToBallId_Case4 @ case 4
 	.4byte .LItemIdToBallId_Case5 @ case 5
 	.4byte .LItemIdToBallId_Case6 @ case 6
@@ -1180,7 +1180,7 @@ _08170B84: @ jump table
 .LItemIdToBallId_Case11:
 	movs r0, #0xb
 	b _08170BE2
-_08170BE0:
+.LItemIdToBallId_Case3:
 	movs r0, #0
 _08170BE2:
 	pop {r1}
@@ -2089,7 +2089,7 @@ SpriteCB_Ball_Wobble_Step: @ 0x08171304
 	ands r1, r0
 	cmp r1, #6
 	bls _08171314
-	b _0817154C
+	b .LSpriteCB_Ball_Wobble_Step_Case6
 _08171314:
 	lsls r0, r1, #2
 	ldr r1, _08171320
@@ -2103,9 +2103,9 @@ _08171324: @ jump table
 	.4byte .LSpriteCB_Ball_Wobble_Step_Case1 @ case 1
 	.4byte .LSpriteCB_Ball_Wobble_Step_Case2 @ case 2
 	.4byte .LSpriteCB_Ball_Wobble_Step_Case3 @ case 3
-	.4byte _08171488 @ case 4
+	.4byte .LSpriteCB_Ball_Wobble_Step_Case4 @ case 4
 	.4byte .LSpriteCB_Ball_Wobble_Step_Case5 @ case 5
-	.4byte _0817154C @ case 6
+	.4byte .LSpriteCB_Ball_Wobble_Step_Case6 @ case 6
 .LSpriteCB_Ball_Wobble_Step_Case0:
 	ldr r1, _08171364
 	ldr r5, [r1]
@@ -2273,12 +2273,12 @@ _08171452:
 	adds r0, r4, #0
 	movs r1, #2
 	bl ChangeSpriteAffineAnim
-	b _08171488
+	b .LSpriteCB_Ball_Wobble_Step_Case4
 _08171480:
 	adds r0, r4, #0
 	movs r1, #1
 	bl ChangeSpriteAffineAnim
-_08171488:
+.LSpriteCB_Ball_Wobble_Step_Case4:
 	ldr r1, _081714AC
 	ldr r5, [r1]
 	ldr r2, [r5, #8]
@@ -2379,7 +2379,7 @@ _0817153E:
 	orrs r0, r1
 	strb r0, [r2]
 	b _08171592
-_0817154C:
+.LSpriteCB_Ball_Wobble_Step_Case6:
 	ldrh r0, [r4, #0x38]
 	adds r0, #1
 	strh r0, [r4, #0x38]

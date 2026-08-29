@@ -1061,7 +1061,7 @@ _0809D93C:
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	cmp r0, #7
-	bhi _0809D9C2
+	bhi .LFortreeBridgePerStepCallback_Case1_2_3_5_6_7
 	lsls r0, r0, #2
 	ldr r1, _0809D968
 	adds r0, r0, r1
@@ -1071,13 +1071,13 @@ _0809D93C:
 _0809D968: .4byte 0x0809D96C
 _0809D96C: @ jump table
 	.4byte .LFortreeBridgePerStepCallback_Case0 @ case 0
-	.4byte _0809D9C2 @ case 1
-	.4byte _0809D9C2 @ case 2
-	.4byte _0809D9C2 @ case 3
+	.4byte .LFortreeBridgePerStepCallback_Case1_2_3_5_6_7 @ case 1
+	.4byte .LFortreeBridgePerStepCallback_Case1_2_3_5_6_7 @ case 2
+	.4byte .LFortreeBridgePerStepCallback_Case1_2_3_5_6_7 @ case 3
 	.4byte .LFortreeBridgePerStepCallback_Case4 @ case 4
-	.4byte _0809D9C2 @ case 5
-	.4byte _0809D9C2 @ case 6
-	.4byte _0809D9C2 @ case 7
+	.4byte .LFortreeBridgePerStepCallback_Case1_2_3_5_6_7 @ case 5
+	.4byte .LFortreeBridgePerStepCallback_Case1_2_3_5_6_7 @ case 6
+	.4byte .LFortreeBridgePerStepCallback_Case1_2_3_5_6_7 @ case 7
 .LFortreeBridgePerStepCallback_Case0:
 	mov r2, sl
 	lsls r0, r2, #0x10
@@ -1086,7 +1086,7 @@ _0809D96C: @ jump table
 	lsls r1, r3, #0x10
 	asrs r1, r1, #0x10
 	bl CurrentMapDrawMetatileAt
-	b _0809D9C2
+	b .LFortreeBridgePerStepCallback_Case1_2_3_5_6_7
 .LFortreeBridgePerStepCallback_Case4:
 	mov r0, sl
 	lsls r5, r0, #0x10
@@ -1103,7 +1103,7 @@ _0809D96C: @ jump table
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl SetNormalFortreeBridgeMetatile
-_0809D9C2:
+.LFortreeBridgePerStepCallback_Case1_2_3_5_6_7:
 	movs r2, #0xc
 	ldrsh r0, [r6, r2]
 	cmp r0, #0

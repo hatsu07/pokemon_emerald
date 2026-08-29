@@ -265,7 +265,7 @@ _08035718:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #8
-	bhi _08035758
+	bhi .LDrawMainBattleBackground_Case0
 	lsls r0, r0, #2
 	ldr r1, _08035730
 	adds r0, r0, r1
@@ -274,7 +274,7 @@ _08035718:
 	.align 2, 0
 _08035730: .4byte 0x08035734
 _08035734: @ jump table
-	.4byte _08035758 @ case 0
+	.4byte .LDrawMainBattleBackground_Case0 @ case 0
 	.4byte .LDrawMainBattleBackground_Case1 @ case 1
 	.4byte .LDrawMainBattleBackground_Case2 @ case 2
 	.4byte .LDrawMainBattleBackground_Case3 @ case 3
@@ -283,7 +283,7 @@ _08035734: @ jump table
 	.4byte .LDrawMainBattleBackground_Case6 @ case 6
 	.4byte .LDrawMainBattleBackground_Case7 @ case 7
 	.4byte .LDrawMainBattleBackground_Case8 @ case 8
-_08035758:
+.LDrawMainBattleBackground_Case0:
 	ldr r4, _08035794
 	ldr r5, _08035798
 	ldrb r1, [r5]
@@ -1853,7 +1853,7 @@ _08036490:
 	ands r0, r1
 	cmp r0, #0
 	beq _0803649E
-	b _08036594
+	b .LLoadChosenBattleElement_Case8
 _0803649E:
 	movs r0, #0x80
 	lsls r0, r0, #5
@@ -1924,7 +1924,7 @@ _0803651C: @ jump table
 	.4byte _0803657C @ case 5
 	.4byte _08036584 @ case 6
 	.4byte _0803658C @ case 7
-	.4byte _08036594 @ case 8
+	.4byte .LLoadChosenBattleElement_Case8 @ case 8
 _08036540:
 	ldr r2, _08036554
 	ldr r0, _08036558
@@ -1974,7 +1974,7 @@ _0803658C:
 	b _08036596
 	.align 2, 0
 _08036590: .4byte gBattleEnvironmentPalette_StadiumDrake
-_08036594:
+.LLoadChosenBattleElement_Case8:
 	ldr r0, _080365A0
 _08036596:
 	movs r1, #0x20

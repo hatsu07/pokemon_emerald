@@ -2696,7 +2696,7 @@ UpdateAmbientCry: @ 0x080853A4
 	movs r1, #0
 	ldrsh r0, [r6, r1]
 	cmp r0, #4
-	bhi _08085488
+	bhi .LUpdateAmbientCry_Case4
 	lsls r0, r0, #2
 	ldr r1, _080853C4
 	adds r0, r0, r1
@@ -2709,7 +2709,7 @@ _080853C8: @ jump table
 	.4byte .LUpdateAmbientCry_Case1 @ case 1
 	.4byte .LUpdateAmbientCry_Case2 @ case 2
 	.4byte .LUpdateAmbientCry_Case3 @ case 3
-	.4byte _08085488 @ case 4
+	.4byte .LUpdateAmbientCry_Case4 @ case 4
 .LUpdateAmbientCry_Case0:
 	ldr r0, _080853E8
 	ldrh r0, [r0]
@@ -2791,12 +2791,12 @@ _08085470: .4byte 0x02024190
 	strh r0, [r7]
 	lsls r0, r0, #0x10
 	cmp r0, #0
-	bne _08085488
+	bne .LUpdateAmbientCry_Case4
 	bl PlayAmbientCry
 	movs r0, #2
 _08085486:
 	strh r0, [r6]
-_08085488:
+.LUpdateAmbientCry_Case4:
 	pop {r3, r4}
 	mov r8, r3
 	mov sb, r4
@@ -4245,7 +4245,7 @@ _08086018: @ jump table
 	.4byte .Lmap_loading_iteration_2_link_Case7 @ case 7
 	.4byte .Lmap_loading_iteration_2_link_Case8 @ case 8
 	.4byte .Lmap_loading_iteration_2_link_Case9 @ case 9
-	.4byte _080860F6 @ case 10
+	.4byte .Lmap_loading_iteration_2_link_Case10 @ case 10
 	.4byte .Lmap_loading_iteration_2_link_Case11 @ case 11
 	.4byte .Lmap_loading_iteration_2_link_Case12 @ case 12
 	.4byte .Lmap_loading_iteration_2_link_Case13 @ case 13
@@ -4253,36 +4253,36 @@ _08086018: @ jump table
 	bl FieldClearVBlankHBlankCallbacks
 	bl ResetMirageTowerAndSaveBlockPtrs
 	bl ResetScreenForMapLoad
-	b _080860F6
+	b .Lmap_loading_iteration_2_link_Case10
 .Lmap_loading_iteration_2_link_Case1:
 	movs r0, #1
 	bl ResumeMap
-	b _080860F6
+	b .Lmap_loading_iteration_2_link_Case10
 .Lmap_loading_iteration_2_link_Case2:
 	bl CreateLinkPlayerSprites
 	bl InitObjectEventsReturnToField
 	bl SetCameraToTrackGuestPlayer_2
-	b _080860F6
+	b .Lmap_loading_iteration_2_link_Case10
 .Lmap_loading_iteration_2_link_Case3:
 	bl InitCurrentFlashLevelScanlineEffect
 	bl InitOverworldGraphicsRegisters
 	bl InitTextBoxGfxAndPrinters
-	b _080860F6
+	b .Lmap_loading_iteration_2_link_Case10
 .Lmap_loading_iteration_2_link_Case4:
 	bl move_tilemap_camera_to_upper_left_corner
-	b _080860F6
+	b .Lmap_loading_iteration_2_link_Case10
 .Lmap_loading_iteration_2_link_Case5:
 	ldr r0, _08086094
 	ldr r0, [r0]
 	bl copy_map_tileset1_to_vram
-	b _080860F6
+	b .Lmap_loading_iteration_2_link_Case10
 	.align 2, 0
 _08086094: .4byte 0x02036FB8
 .Lmap_loading_iteration_2_link_Case6:
 	ldr r0, _080860A4
 	ldr r0, [r0]
 	bl copy_map_tileset2_to_vram
-	b _080860F6
+	b .Lmap_loading_iteration_2_link_Case10
 	.align 2, 0
 _080860A4: .4byte 0x02036FB8
 .Lmap_loading_iteration_2_link_Case7:
@@ -4294,25 +4294,25 @@ _080860A4: .4byte 0x02036FB8
 	ldr r0, _080860C0
 	ldr r0, [r0]
 	bl apply_map_tileset1_tileset2_palette
-	b _080860F6
+	b .Lmap_loading_iteration_2_link_Case10
 	.align 2, 0
 _080860C0: .4byte 0x02036FB8
 .Lmap_loading_iteration_2_link_Case8:
 	bl DrawWholeMapView
-	b _080860F6
+	b .Lmap_loading_iteration_2_link_Case10
 .Lmap_loading_iteration_2_link_Case9:
 	bl InitTilesetAnimations
-	b _080860F6
+	b .Lmap_loading_iteration_2_link_Case10
 .Lmap_loading_iteration_2_link_Case11:
 	ldr r0, _080860E8
 	ldrb r0, [r0]
 	cmp r0, #0
-	beq _080860F6
+	beq .Lmap_loading_iteration_2_link_Case10
 	bl LoadWirelessStatusIndicatorSpriteGfx
 	movs r0, #0
 	movs r1, #0
 	bl CreateWirelessStatusIndicatorSprite
-	b _080860F6
+	b .Lmap_loading_iteration_2_link_Case10
 	.align 2, 0
 _080860E8: .4byte 0x0300319C
 .Lmap_loading_iteration_2_link_Case12:
@@ -4320,7 +4320,7 @@ _080860E8: .4byte 0x0300319C
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808610C
-_080860F6:
+.Lmap_loading_iteration_2_link_Case10:
 	ldrb r0, [r4]
 	adds r0, #1
 	strb r0, [r4]
@@ -5040,7 +5040,7 @@ HandleLinkPlayerKeyInput: @ 0x0808667C
 	ldrb r0, [r5]
 	cmp r0, #0x80
 	beq _0808669C
-	b _08086816
+	b .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 _0808669C:
 	adds r0, r6, #0
 	bl TryGetTileEventScript
@@ -5088,7 +5088,7 @@ _080866FC:
 	subs r0, #0x12
 	cmp r0, #0xa
 	bls _08086706
-	b _08086816
+	b .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 _08086706:
 	lsls r0, r0, #2
 	ldr r1, _08086710
@@ -5099,32 +5099,32 @@ _08086706:
 _08086710: .4byte 0x08086714
 _08086714: @ jump table
 	.4byte .LHandleLinkPlayerKeyInput_Case0 @ case 0
-	.4byte _08086816 @ case 1
-	.4byte _08086816 @ case 2
-	.4byte _08086816 @ case 3
-	.4byte _08086816 @ case 4
-	.4byte _08086816 @ case 5
+	.4byte .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8 @ case 1
+	.4byte .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8 @ case 2
+	.4byte .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8 @ case 3
+	.4byte .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8 @ case 4
+	.4byte .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8 @ case 5
 	.4byte .LHandleLinkPlayerKeyInput_Case6 @ case 6
 	.4byte .LHandleLinkPlayerKeyInput_Case7 @ case 7
-	.4byte _08086816 @ case 8
+	.4byte .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8 @ case 8
 	.4byte .LHandleLinkPlayerKeyInput_Case9 @ case 9
 	.4byte .LHandleLinkPlayerKeyInput_Case10 @ case 10
 .LHandleLinkPlayerKeyInput_Case6:
 	adds r0, r6, #0
 	bl CanCableClubPlayerPressStart
 	cmp r0, #0
-	beq _08086816
+	beq .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	ldr r0, _08086764
 	adds r0, r7, r0
 	movs r1, #0x81
 	strb r1, [r0]
 	ldrb r0, [r6, #1]
 	cmp r0, #0
-	beq _08086816
+	beq .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	ldr r0, _08086768
 	bl SetKeyInterceptCallback
 	bl InitLinkRoomStartMenuScript
-	b _08086816
+	b .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	.align 2, 0
 _08086764: .4byte 0x03000E10
 _08086768: .4byte 0x08086A5D
@@ -5132,18 +5132,18 @@ _08086768: .4byte 0x08086A5D
 	adds r0, r6, #0
 	bl PlayerIsAtSouthExit
 	cmp r0, #1
-	bne _08086816
+	bne .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	ldr r0, _08086790
 	adds r0, r7, r0
 	movs r1, #0x81
 	strb r1, [r0]
 	ldrb r0, [r6, #1]
 	cmp r0, #0
-	beq _08086816
+	beq .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	ldr r0, _08086794
 	bl SetKeyInterceptCallback
 	bl CreateConfirmLeaveTradeRoomPrompt
-	b _08086816
+	b .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	.align 2, 0
 _08086790: .4byte 0x03000E10
 _08086794: .4byte 0x08086A5D
@@ -5152,19 +5152,19 @@ _08086794: .4byte 0x08086A5D
 	bl TryInteractWithPlayer
 	adds r4, r0, #0
 	cmp r4, #0
-	beq _08086816
+	beq .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	ldr r0, _080867C0
 	adds r0, r7, r0
 	movs r1, #0x81
 	strb r1, [r0]
 	ldrb r0, [r6, #1]
 	cmp r0, #0
-	beq _08086816
+	beq .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	ldr r0, _080867C4
 	bl SetKeyInterceptCallback
 	adds r0, r4, #0
 	bl sub_08086ECC
-	b _08086816
+	b .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	.align 2, 0
 _080867C0: .4byte 0x03000E10
 _080867C4: .4byte 0x08086A5D
@@ -5172,18 +5172,18 @@ _080867C4: .4byte 0x08086A5D
 	adds r0, r6, #0
 	bl IsCableClubPlayerUnfrozen
 	cmp r0, #0
-	beq _08086816
+	beq .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	ldr r0, _080867EC
 	adds r0, r7, r0
 	movs r1, #0x81
 	strb r1, [r0]
 	ldrb r0, [r6, #1]
 	cmp r0, #0
-	beq _08086816
+	beq .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	ldr r0, _080867F0
 	bl SetKeyInterceptCallback
 	bl InitLinkPlayerQueueScript
-	b _08086816
+	b .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	.align 2, 0
 _080867EC: .4byte 0x03000E10
 _080867F0: .4byte 0x08086A81
@@ -5191,18 +5191,18 @@ _080867F0: .4byte 0x08086A81
 	adds r0, r6, #0
 	bl IsCableClubPlayerUnfrozen
 	cmp r0, #0
-	beq _08086816
+	beq .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	ldr r0, _08086828
 	adds r0, r7, r0
 	movs r1, #0x81
 	strb r1, [r0]
 	ldrb r0, [r6, #1]
 	cmp r0, #0
-	beq _08086816
+	beq .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	ldr r0, _0808682C
 	bl SetKeyInterceptCallback
 	bl InitLinkPlayerQueueScript
-_08086816:
+.LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8:
 	mov r0, r8
 	cmp r0, #0x17
 	beq _0808683C
@@ -6955,7 +6955,7 @@ FlipVerticalAndClearForced: @ 0x08087444
 	lsrs r2, r1, #0x18
 	subs r0, #1
 	cmp r0, #9
-	bhi _0808749C
+	bhi .LFlipVerticalAndClearForced_Case4_5
 	lsls r0, r0, #2
 	ldr r1, _08087460
 	adds r0, r0, r1
@@ -6968,8 +6968,8 @@ _08087464: @ jump table
 	.4byte .LFlipVerticalAndClearForced_Case1_7 @ case 1
 	.4byte .LFlipVerticalAndClearForced_Case2_8 @ case 2
 	.4byte .LFlipVerticalAndClearForced_Case3_9 @ case 3
-	.4byte _0808749C @ case 4
-	.4byte _0808749C @ case 5
+	.4byte .LFlipVerticalAndClearForced_Case4_5 @ case 4
+	.4byte .LFlipVerticalAndClearForced_Case4_5 @ case 5
 	.4byte .LFlipVerticalAndClearForced_Case0_6 @ case 6
 	.4byte .LFlipVerticalAndClearForced_Case1_7 @ case 7
 	.4byte .LFlipVerticalAndClearForced_Case2_8 @ case 8
@@ -6986,7 +6986,7 @@ _08087464: @ jump table
 .LFlipVerticalAndClearForced_Case3_9:
 	movs r0, #4
 	b _0808749E
-_0808749C:
+.LFlipVerticalAndClearForced_Case4_5:
 	adds r0, r2, #0
 _0808749E:
 	pop {r1}

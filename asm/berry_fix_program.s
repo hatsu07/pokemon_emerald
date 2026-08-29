@@ -252,7 +252,7 @@ berry_fix_main: @ 0x081BF0BC
 	ldrsh r0, [r5, r1]
 	cmp r0, #0xa
 	bls _081BF0D8
-	b _081BF272
+	b .Lberry_fix_main_Case3
 _081BF0D8:
 	lsls r0, r0, #2
 	ldr r1, _081BF0E8
@@ -266,7 +266,7 @@ _081BF0EC: @ jump table
 	.4byte .Lberry_fix_main_Case0 @ case 0
 	.4byte .Lberry_fix_main_Case1 @ case 1
 	.4byte .Lberry_fix_main_Case2 @ case 2
-	.4byte _081BF272 @ case 3
+	.4byte .Lberry_fix_main_Case3 @ case 3
 	.4byte .Lberry_fix_main_Case4 @ case 4
 	.4byte .Lberry_fix_main_Case5 @ case 5
 	.4byte .Lberry_fix_main_Case6 @ case 6
@@ -286,7 +286,7 @@ _081BF0EC: @ jump table
 	ands r0, r1
 	cmp r0, #0
 	bne _081BF130
-	b _081BF272
+	b .Lberry_fix_main_Case3
 _081BF130:
 	movs r0, #0
 	bl LoadBerryFixProgramGfx
@@ -301,7 +301,7 @@ _081BF13C: .4byte 0x03002360
 	ands r0, r1
 	cmp r0, #0
 	bne _081BF14E
-	b _081BF272
+	b .Lberry_fix_main_Case3
 _081BF14E:
 	movs r0, #1
 	bl LoadBerryFixProgramGfx
@@ -380,7 +380,7 @@ _081BF1F0:
 	bl MultiBootMain
 	ldr r1, _081BF1FC
 	str r0, [r1]
-	b _081BF272
+	b .Lberry_fix_main_Case3
 	.align 2, 0
 _081BF1FC: .4byte 0x03006074
 .Lberry_fix_main_Case6:
@@ -405,7 +405,7 @@ _081BF228:
 	movs r0, #2
 	ands r0, r1
 	cmp r0, #0
-	bne _081BF272
+	bne .Lberry_fix_main_Case3
 	movs r0, #9
 	b _081BF270
 .Lberry_fix_main_Case7:
@@ -417,11 +417,11 @@ _081BF228:
 	movs r0, #1
 	ands r0, r1
 	cmp r0, #0
-	beq _081BF272
+	beq .Lberry_fix_main_Case3
 	adds r0, r2, #0
 	bl DestroyTask
 	bl DoSoftReset
-	b _081BF272
+	b .Lberry_fix_main_Case3
 	.align 2, 0
 _081BF254: .4byte 0x03002360
 .Lberry_fix_main_Case9:
@@ -435,11 +435,11 @@ _081BF254: .4byte 0x03002360
 	movs r0, #1
 	ands r0, r1
 	cmp r0, #0
-	beq _081BF272
+	beq .Lberry_fix_main_Case3
 	movs r0, #0
 _081BF270:
 	strh r0, [r5]
-_081BF272:
+.Lberry_fix_main_Case3:
 	add sp, #4
 	pop {r4, r5, r6}
 	pop {r0}

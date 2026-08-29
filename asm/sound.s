@@ -23,7 +23,7 @@ MapMusicMain: @ 0x080A26B0
 	ldrb r1, [r0]
 	adds r2, r0, #0
 	cmp r1, #7
-	bhi _080A2792
+	bhi .LMapMusicMain_Case0_2_3_4
 	lsls r0, r1, #2
 	ldr r1, _080A26CC
 	adds r0, r0, r1
@@ -33,11 +33,11 @@ MapMusicMain: @ 0x080A26B0
 _080A26C8: .4byte 0x03000F4C
 _080A26CC: .4byte 0x080A26D0
 _080A26D0: @ jump table
-	.4byte _080A2792 @ case 0
+	.4byte .LMapMusicMain_Case0_2_3_4 @ case 0
 	.4byte .LMapMusicMain_Case1 @ case 1
-	.4byte _080A2792 @ case 2
-	.4byte _080A2792 @ case 3
-	.4byte _080A2792 @ case 4
+	.4byte .LMapMusicMain_Case0_2_3_4 @ case 2
+	.4byte .LMapMusicMain_Case0_2_3_4 @ case 3
+	.4byte .LMapMusicMain_Case0_2_3_4 @ case 4
 	.4byte .LMapMusicMain_Case5 @ case 5
 	.4byte .LMapMusicMain_Case6 @ case 6
 	.4byte .LMapMusicMain_Case7 @ case 7
@@ -47,20 +47,20 @@ _080A26D0: @ jump table
 	ldr r0, _080A2700
 	ldrh r0, [r0]
 	bl PlayBGM
-	b _080A2792
+	b .LMapMusicMain_Case0_2_3_4
 	.align 2, 0
 _080A2700: .4byte 0x03000F48
 .LMapMusicMain_Case5:
 	bl IsBGMStopped
 	lsls r0, r0, #0x18
 	cmp r0, #0
-	beq _080A2792
+	beq .LMapMusicMain_Case0_2_3_4
 	ldr r0, _080A271C
 	movs r1, #0
 	strh r1, [r0]
 	ldr r0, _080A2720
 	strb r1, [r0]
-	b _080A2792
+	b .LMapMusicMain_Case0_2_3_4
 	.align 2, 0
 _080A271C: .4byte 0x03000F4A
 _080A2720: .4byte 0x03000F4C
@@ -68,11 +68,11 @@ _080A2720: .4byte 0x03000F4C
 	bl IsBGMStopped
 	lsls r0, r0, #0x18
 	cmp r0, #0
-	beq _080A2792
+	beq .LMapMusicMain_Case0_2_3_4
 	bl IsFanfareTaskInactive
 	lsls r0, r0, #0x18
 	cmp r0, #0
-	beq _080A2792
+	beq .LMapMusicMain_Case0_2_3_4
 	ldr r2, _080A2754
 	ldr r1, _080A2758
 	ldrh r0, [r1]
@@ -84,7 +84,7 @@ _080A2720: .4byte 0x03000F4C
 	strb r0, [r1]
 	ldrh r0, [r2]
 	bl PlayBGM
-	b _080A2792
+	b .LMapMusicMain_Case0_2_3_4
 	.align 2, 0
 _080A2754: .4byte 0x03000F48
 _080A2758: .4byte 0x03000F4A
@@ -93,11 +93,11 @@ _080A275C: .4byte 0x03000F4C
 	bl IsBGMStopped
 	lsls r0, r0, #0x18
 	cmp r0, #0
-	beq _080A2792
+	beq .LMapMusicMain_Case0_2_3_4
 	bl IsFanfareTaskInactive
 	lsls r0, r0, #0x18
 	cmp r0, #0
-	beq _080A2792
+	beq .LMapMusicMain_Case0_2_3_4
 	ldr r4, _080A2798
 	ldrh r0, [r4]
 	ldr r5, _080A279C
@@ -112,7 +112,7 @@ _080A275C: .4byte 0x03000F4C
 	movs r0, #2
 	strb r0, [r1]
 	strb r2, [r5]
-_080A2792:
+.LMapMusicMain_Case0_2_3_4:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -895,7 +895,7 @@ PlayCryInternal: @ 0x080A2D14
 	lsls r4, r4, #6
 	mov r8, r5
 	cmp r1, #0xc
-	bhi _080A2E2A
+	bhi .LPlayCryInternal_Case0
 	lsls r0, r1, #2
 	ldr r1, _080A2D60
 	adds r0, r0, r1
@@ -905,7 +905,7 @@ PlayCryInternal: @ 0x080A2D14
 _080A2D5C: .4byte 0xFFFF0000
 _080A2D60: .4byte 0x080A2D64
 _080A2D64: @ jump table
-	.4byte _080A2E2A @ case 0
+	.4byte .LPlayCryInternal_Case0 @ case 0
 	.4byte .LPlayCryInternal_Case1 @ case 1
 	.4byte .LPlayCryInternal_Case2 @ case 2
 	.4byte .LPlayCryInternal_Case3 @ case 3
@@ -921,7 +921,7 @@ _080A2D64: @ jump table
 .LPlayCryInternal_Case1:
 	movs r6, #0x14
 	movs r5, #0xe1
-	b _080A2E2A
+	b .LPlayCryInternal_Case0
 .LPlayCryInternal_Case2:
 	movs r5, #0xe1
 	ldr r4, _080A2DA8
@@ -936,7 +936,7 @@ _080A2DA8: .4byte 0x00003CF0
 	movs r3, #0x14
 	mov r8, r3
 	movs r2, #0x5a
-	b _080A2E2A
+	b .LPlayCryInternal_Case0
 	.align 2, 0
 _080A2DBC: .4byte 0x00003DB8
 .LPlayCryInternal_Case4:
@@ -949,13 +949,13 @@ _080A2DBC: .4byte 0x00003DB8
 _080A2DCC:
 	mov r8, r1
 	movs r2, #0x5a
-	b _080A2E2A
+	b .LPlayCryInternal_Case0
 	.align 2, 0
 _080A2DD4: .4byte 0x00003CF0
 .LPlayCryInternal_Case5:
 	movs r5, #0xc8
 	ldr r4, _080A2DE0
-	b _080A2E2A
+	b .LPlayCryInternal_Case0
 	.align 2, 0
 _080A2DE0: .4byte 0x00003868
 .LPlayCryInternal_Case6:
@@ -964,7 +964,7 @@ _080A2DE0: .4byte 0x00003868
 	movs r3, #0xc0
 	mov r8, r3
 	movs r2, #0x46
-	b _080A2E2A
+	b .LPlayCryInternal_Case0
 	.align 2, 0
 _080A2DF0: .4byte 0x00003CC3
 .LPlayCryInternal_Case7:
@@ -972,27 +972,27 @@ _080A2DF0: .4byte 0x00003CC3
 	movs r5, #0x64
 	movs r4, #0xe8
 	lsls r4, r4, #6
-	b _080A2E2A
+	b .LPlayCryInternal_Case0
 .LPlayCryInternal_Case8:
 	movs r6, #0x3c
 	movs r5, #0xe1
 	movs r4, #0xf4
 	lsls r4, r4, #6
-	b _080A2E2A
+	b .LPlayCryInternal_Case0
 .LPlayCryInternal_Case9:
 	movs r6, #0xf
 	movs r0, #1
 	mov sb, r0
 	movs r5, #0x7d
 	ldr r4, _080A2E14
-	b _080A2E2A
+	b .LPlayCryInternal_Case0
 	.align 2, 0
 _080A2E14: .4byte 0x00003B60
 .LPlayCryInternal_Case10:
 	movs r6, #0x64
 	movs r5, #0xe1
 	ldr r4, _080A2E20
-	b _080A2E2A
+	b .LPlayCryInternal_Case0
 	.align 2, 0
 _080A2E20: .4byte 0x00003B60
 .LPlayCryInternal_Case12:
@@ -1000,7 +1000,7 @@ _080A2E20: .4byte 0x00003B60
 	movs r5, #0xe1
 .LPlayCryInternal_Case11:
 	ldr r4, _080A2E84
-_080A2E2A:
+.LPlayCryInternal_Case0:
 	adds r0, r2, #0
 	bl SetPokemonCryVolume
 	mov r1, sl

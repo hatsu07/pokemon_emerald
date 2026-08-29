@@ -917,7 +917,7 @@ DoMirageTowerDisintegration: @ 0x081BE9EC
 	adds r6, r1, #0
 	cmp r0, #7
 	bls _081BEA18
-	b _081BEC9E
+	b .LDoMirageTowerDisintegration_Case1
 _081BEA18:
 	lsls r0, r0, #2
 	ldr r1, _081BEA28
@@ -929,7 +929,7 @@ _081BEA24: .4byte 0x03005B60
 _081BEA28: .4byte 0x081BEA2C
 _081BEA2C: @ jump table
 	.4byte .LDoMirageTowerDisintegration_Case0 @ case 0
-	.4byte _081BEC9E @ case 1
+	.4byte .LDoMirageTowerDisintegration_Case1 @ case 1
 	.4byte .LDoMirageTowerDisintegration_Case2 @ case 2
 	.4byte .LDoMirageTowerDisintegration_Case3 @ case 3
 	.4byte .LDoMirageTowerDisintegration_Case4 @ case 4
@@ -942,7 +942,7 @@ _081BEA2C: @ jump table
 	lsls r0, r0, #2
 	bl AllocZeroed
 	str r0, [r4]
-	b _081BEC9E
+	b .LDoMirageTowerDisintegration_Case1
 	.align 2, 0
 _081BEA5C: .4byte 0x0203CBDC
 .LDoMirageTowerDisintegration_Case2:
@@ -1145,7 +1145,7 @@ _081BEBCE:
 	adds r0, r0, r4
 	ldrb r0, [r0, #4]
 	cmp r0, #0x2f
-	bhi _081BEC9E
+	bhi .LDoMirageTowerDisintegration_Case1
 	b _081BECB0
 	.align 2, 0
 _081BEBF0: .4byte 0x0203CBDC
@@ -1169,7 +1169,7 @@ _081BEC18:
 	strh r0, [r1]
 	strh r0, [r1, #2]
 	bl SetBgShakeOffsets
-	b _081BEC9E
+	b .LDoMirageTowerDisintegration_Case1
 	.align 2, 0
 _081BEC28: .4byte 0x081BE851
 _081BEC2C: .4byte 0x0203CBE0
@@ -1191,7 +1191,7 @@ _081BEC2C: .4byte 0x0203CBE0
 	ldr r0, [r4]
 	bl Free
 	str r5, [r4]
-	b _081BEC9E
+	b .LDoMirageTowerDisintegration_Case1
 	.align 2, 0
 _081BEC5C: .4byte 0x0203CBE0
 _081BEC60: .4byte 0x0203CBDC
@@ -1209,16 +1209,16 @@ _081BEC68: .4byte 0x0203CBD4
 	movs r2, #0
 	bl SetBgAttribute
 	bl InitStandardTextBoxWindows
-	b _081BEC9E
+	b .LDoMirageTowerDisintegration_Case1
 .LDoMirageTowerDisintegration_Case6:
 	movs r0, #0
 	bl ShowBg
-	b _081BEC9E
+	b .LDoMirageTowerDisintegration_Case1
 .LDoMirageTowerDisintegration_Case7:
 	mov r0, sl
 	bl DestroyTask
 	bl EnableBothScriptContexts
-_081BEC9E:
+.LDoMirageTowerDisintegration_Case1:
 	ldr r0, _081BECC0
 	mov r2, sl
 	lsls r1, r2, #2

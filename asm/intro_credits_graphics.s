@@ -161,7 +161,7 @@ LoadCreditsSceneGraphics: @ 0x0817B088
 	ldr r1, _0817B0B8
 	bl LZ77UnCompVram
 	cmp r4, #4
-	bhi _0817B0D4
+	bhi .LLoadCreditsSceneGraphics_Case0
 	lsls r0, r4, #2
 	ldr r1, _0817B0BC
 	adds r0, r0, r1
@@ -174,12 +174,12 @@ _0817B0B4: .4byte gIntroCreditsCommonBgTilemap
 _0817B0B8: .4byte 0x06007800
 _0817B0BC: .4byte 0x0817B0C0
 _0817B0C0: @ jump table
-	.4byte _0817B0D4 @ case 0
+	.4byte .LLoadCreditsSceneGraphics_Case0 @ case 0
 	.4byte .LLoadCreditsSceneGraphics_Case1 @ case 1
 	.4byte .LLoadCreditsSceneGraphics_Case2_3 @ case 2
 	.4byte .LLoadCreditsSceneGraphics_Case2_3 @ case 3
 	.4byte .LLoadCreditsSceneGraphics_Case4 @ case 4
-_0817B0D4:
+.LLoadCreditsSceneGraphics_Case0:
 	ldr r0, _0817B10C
 	movs r1, #0xf0
 	movs r2, #0x20

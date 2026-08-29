@@ -264,11 +264,11 @@ _080B98FC:
 	mov sl, r1
 	mov sb, r2
 	cmp r0, #0
-	beq _080B99A8
+	beq .LTaskFunc_UpdateWavePerFrame_Case1_3_5_7_9_11_13
 	movs r1, #0x14
 	ldrsh r0, [r3, r1]
 	cmp r0, #0xe
-	bhi _080B99A8
+	bhi .LTaskFunc_UpdateWavePerFrame_Case1_3_5_7_9_11_13
 	lsls r0, r0, #2
 	ldr r1, _080B992C
 	adds r0, r0, r1
@@ -279,19 +279,19 @@ _080B9928: .4byte 0x03005B60
 _080B992C: .4byte 0x080B9930
 _080B9930: @ jump table
 	.4byte .LTaskFunc_UpdateWavePerFrame_Case0 @ case 0
-	.4byte _080B99A8 @ case 1
+	.4byte .LTaskFunc_UpdateWavePerFrame_Case1_3_5_7_9_11_13 @ case 1
 	.4byte .LTaskFunc_UpdateWavePerFrame_Case2 @ case 2
-	.4byte _080B99A8 @ case 3
+	.4byte .LTaskFunc_UpdateWavePerFrame_Case1_3_5_7_9_11_13 @ case 3
 	.4byte .LTaskFunc_UpdateWavePerFrame_Case4 @ case 4
-	.4byte _080B99A8 @ case 5
+	.4byte .LTaskFunc_UpdateWavePerFrame_Case1_3_5_7_9_11_13 @ case 5
 	.4byte .LTaskFunc_UpdateWavePerFrame_Case6 @ case 6
-	.4byte _080B99A8 @ case 7
+	.4byte .LTaskFunc_UpdateWavePerFrame_Case1_3_5_7_9_11_13 @ case 7
 	.4byte .LTaskFunc_UpdateWavePerFrame_Case8 @ case 8
-	.4byte _080B99A8 @ case 9
+	.4byte .LTaskFunc_UpdateWavePerFrame_Case1_3_5_7_9_11_13 @ case 9
 	.4byte .LTaskFunc_UpdateWavePerFrame_Case10 @ case 10
-	.4byte _080B99A8 @ case 11
+	.4byte .LTaskFunc_UpdateWavePerFrame_Case1_3_5_7_9_11_13 @ case 11
 	.4byte .LTaskFunc_UpdateWavePerFrame_Case12 @ case 12
-	.4byte _080B99A8 @ case 13
+	.4byte .LTaskFunc_UpdateWavePerFrame_Case1_3_5_7_9_11_13 @ case 13
 	.4byte .LTaskFunc_UpdateWavePerFrame_Case14 @ case 14
 .LTaskFunc_UpdateWavePerFrame_Case0:
 	ldr r0, _080B9970
@@ -332,7 +332,7 @@ _080B99A0: .4byte 0x02022AD4
 	ldr r0, _080B9A08
 _080B99A6:
 	ldrh r6, [r0]
-_080B99A8:
+.LTaskFunc_UpdateWavePerFrame_Case1_3_5_7_9_11_13:
 	mov r0, sb
 	add r0, ip
 	lsls r0, r0, #3
@@ -674,7 +674,7 @@ CB2_InitOptionMenu: @ 0x080B9C34
 	ldrb r0, [r0]
 	adds r2, r1, #0
 	cmp r0, #0xb
-	bhi _080B9C90
+	bhi .LCB2_InitOptionMenu_Case0
 	lsls r0, r0, #2
 	ldr r1, _080B9C5C
 	adds r0, r0, r1
@@ -684,7 +684,7 @@ CB2_InitOptionMenu: @ 0x080B9C34
 _080B9C58: .4byte 0x03002360
 _080B9C5C: .4byte 0x080B9C60
 _080B9C60: @ jump table
-	.4byte _080B9C90 @ case 0
+	.4byte .LCB2_InitOptionMenu_Case0 @ case 0
 	.4byte .LCB2_InitOptionMenu_Case1 @ case 1
 	.4byte .LCB2_InitOptionMenu_Case2 @ case 2
 	.4byte .LCB2_InitOptionMenu_Case3 @ case 3
@@ -696,7 +696,7 @@ _080B9C60: @ jump table
 	.4byte .LCB2_InitOptionMenu_Case9 @ case 9
 	.4byte .LCB2_InitOptionMenu_Case10 @ case 10
 	.4byte .LCB2_InitOptionMenu_Case11 @ case 11
-_080B9C90:
+.LCB2_InitOptionMenu_Case0:
 	movs r0, #0
 	bl SetVBlankCallback
 	ldr r1, _080B9CA0

@@ -3890,7 +3890,7 @@ _0817E974:
 	subs r0, #1
 	cmp r0, #0xe
 	bls _0817E97C
-	b _0817ED68
+	b .LAddPointsOnFainting_Case14
 _0817E97C:
 	lsls r0, r0, #2
 	ldr r1, _0817E994
@@ -3917,7 +3917,7 @@ _0817E998: @ jump table
 	.4byte .LAddPointsOnFainting_Case11 @ case 11
 	.4byte .LAddPointsOnFainting_Case12 @ case 12
 	.4byte .LAddPointsOnFainting_Case13 @ case 13
-	.4byte _0817ED68 @ case 14
+	.4byte .LAddPointsOnFainting_Case14 @ case 14
 .LAddPointsOnFainting_Case0:
 	lsls r0, r3, #3
 	lsls r1, r4, #4
@@ -3930,7 +3930,7 @@ _0817E998: @ jump table
 	lsrs r1, r0, #0x1d
 	cmp r1, #0
 	bne _0817E9EC
-	b _0817ED68
+	b .LAddPointsOnFainting_Case14
 _0817E9EC:
 	movs r0, #1
 	adds r2, r4, #0
@@ -3954,7 +3954,7 @@ _0817E9EC:
 	lsrs r1, r0, #0x1d
 	cmp r1, #0
 	bne _0817EA18
-	b _0817ED68
+	b .LAddPointsOnFainting_Case14
 _0817EA18:
 	movs r0, #1
 	adds r2, r4, #0
@@ -3998,7 +3998,7 @@ _0817EA60:
 	lsrs r1, r0, #0x1d
 	cmp r1, #0
 	bne _0817EA6C
-	b _0817ED68
+	b .LAddPointsOnFainting_Case14
 _0817EA6C:
 	movs r0, #1
 	adds r2, r4, #0
@@ -4022,7 +4022,7 @@ _0817EA6C:
 	lsrs r3, r0, #0x1d
 	cmp r3, #0
 	bne _0817EA98
-	b _0817ED68
+	b .LAddPointsOnFainting_Case14
 _0817EA98:
 	movs r0, #1
 	adds r2, r4, #0
@@ -4043,7 +4043,7 @@ _0817EA98:
 	lsrs r1, r0, #0x1d
 	cmp r1, #0
 	bne _0817EABE
-	b _0817ED68
+	b .LAddPointsOnFainting_Case14
 _0817EABE:
 	movs r0, #1
 	adds r2, r4, #0
@@ -4067,7 +4067,7 @@ _0817EABE:
 	lsrs r1, r0, #0x1d
 	cmp r1, #0
 	bne _0817EAEA
-	b _0817ED68
+	b .LAddPointsOnFainting_Case14
 _0817EAEA:
 	movs r0, #1
 	adds r2, r4, #0
@@ -4089,7 +4089,7 @@ _0817EAEA:
 	lsrs r1, r0, #0x1d
 	cmp r1, #0
 	bne _0817EB12
-	b _0817ED68
+	b .LAddPointsOnFainting_Case14
 _0817EB12:
 	movs r0, #1
 	adds r2, r4, #0
@@ -4104,7 +4104,7 @@ _0817EB12:
 	lsrs r0, r0, #0x1d
 	cmp r0, #0
 	bne _0817EB2C
-	b _0817ED68
+	b .LAddPointsOnFainting_Case14
 _0817EB2C:
 	adds r2, r4, #0
 	subs r1, r0, #1
@@ -4131,7 +4131,7 @@ _0817EB2C:
 	lsrs r0, r0, #0x1d
 	cmp r0, #0
 	bne _0817EB5E
-	b _0817ED68
+	b .LAddPointsOnFainting_Case14
 _0817EB5E:
 	adds r2, r4, #0
 	subs r1, r0, #1
@@ -4195,7 +4195,7 @@ _0817EBC0:
 	lsls r0, r0, #0x19
 	cmp r0, #0
 	blt _0817EBDA
-	b _0817ED68
+	b .LAddPointsOnFainting_Case14
 _0817EBDA:
 	movs r0, #1
 	adds r2, r4, #0
@@ -4227,7 +4227,7 @@ _0817EBFC: .4byte 0x02023EAF
 	lsrs r5, r0, #0x1d
 	cmp r5, #0
 	bne _0817EC1A
-	b _0817ED68
+	b .LAddPointsOnFainting_Case14
 _0817EC1A:
 	movs r0, #1
 	adds r2, r4, #0
@@ -4272,7 +4272,7 @@ _0817EC64:
 	subs r5, #1
 	cmp r5, #0
 	bge _0817EC40
-	b _0817ED68
+	b .LAddPointsOnFainting_Case14
 .LAddPointsOnFainting_Case12:
 	lsls r0, r4, #1
 	adds r0, r0, r4
@@ -4307,7 +4307,7 @@ _0817EC9C:
 	ldrb r1, [r1]
 	lsls r0, r1, #0x1f
 	cmp r0, #0
-	beq _0817ED68
+	beq .LAddPointsOnFainting_Case14
 	movs r0, #1
 	adds r2, r4, #0
 	eors r2, r0
@@ -4321,7 +4321,7 @@ _0817EC9C:
 	b _0817ED34
 .LAddPointsOnFainting_Case13:
 	cmp r7, #1
-	bne _0817ED68
+	bne .LAddPointsOnFainting_Case14
 	adds r2, r4, #0
 	ldr r1, _0817ECF4
 	ldr r0, _0817ECF8
@@ -4363,7 +4363,7 @@ _0817ECFC:
 	lsls r0, r0, #0x1d
 	lsrs r1, r0, #0x1d
 	cmp r1, #0
-	beq _0817ED68
+	beq .LAddPointsOnFainting_Case14
 	movs r0, #1
 _0817ED22:
 	eors r2, r0
@@ -4385,7 +4385,7 @@ _0817ED34:
 _0817ED3A:
 	movs r1, #0
 	bl AddMovePoints
-	b _0817ED68
+	b .LAddPointsOnFainting_Case14
 _0817ED42:
 	adds r2, r4, #0
 	ldr r1, _0817ED74
@@ -4405,7 +4405,7 @@ _0817ED42:
 	movs r0, #0x14
 	movs r1, #0
 	bl AddMovePoints
-_0817ED68:
+.LAddPointsOnFainting_Case14:
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7}

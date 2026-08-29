@@ -739,7 +739,7 @@ _080E77FA:
 _080E7804: .4byte 0x03005B60
 _080E7808: .4byte 0x080E780C
 _080E780C: @ jump table
-	.4byte _080E78DA @ case 0
+	.4byte .LTask_DoRecordMixing_Case0 @ case 0
 	.4byte .LTask_DoRecordMixing_Case1 @ case 1
 	.4byte .LTask_DoRecordMixing_Case2 @ case 2
 	.4byte .LTask_DoRecordMixing_Case3 @ case 3
@@ -752,14 +752,14 @@ _080E780C: @ jump table
 .LTask_DoRecordMixing_Case1:
 	bl Link_AnyPartnersPlayingRubyOrSapphire
 	cmp r0, #0
-	bne _080E78DA
+	bne .LTask_DoRecordMixing_Case0
 	movs r0, #6
 	strh r0, [r4, #8]
 	b _080E78F2
 .LTask_DoRecordMixing_Case2:
 	bl SetContinueGameWarpStatusToDynamicWarp
 	bl FullSaveGame
-	b _080E78DA
+	b .LTask_DoRecordMixing_Case0
 .LTask_DoRecordMixing_Case3:
 	bl CheckSaveFile
 	lsls r0, r0, #0x18
@@ -780,7 +780,7 @@ _080E780C: @ jump table
 	cmp r0, #0xa
 	ble _080E78F2
 	bl SetCloseLinkCallback
-	b _080E78DA
+	b .LTask_DoRecordMixing_Case0
 .LTask_DoRecordMixing_Case5:
 	ldr r0, _080E7888
 	ldrb r0, [r0]
@@ -800,7 +800,7 @@ _080E7888: .4byte 0x030031C4
 	ldr r0, _080E78A4
 	movs r1, #5
 	bl CreateTask
-	b _080E78DA
+	b .LTask_DoRecordMixing_Case0
 	.align 2, 0
 _080E78A4: .4byte 0x081535C5
 .LTask_DoRecordMixing_Case7:
@@ -827,7 +827,7 @@ _080E78D0:
 	b _080E78F2
 .LTask_DoRecordMixing_Case8:
 	bl SetLinkStandbyCallback
-_080E78DA:
+.LTask_DoRecordMixing_Case0:
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]

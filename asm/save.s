@@ -1443,7 +1443,7 @@ HandleSavingData: @ 0x08153154
 	str r0, [r1]
 	bl UpdateSaveAddresses
 	cmp r4, #5
-	bhi _081531FC
+	bhi .LHandleSavingData_Case0
 	lsls r0, r4, #2
 	ldr r1, _08153178
 	adds r0, r0, r1
@@ -1453,7 +1453,7 @@ HandleSavingData: @ 0x08153154
 _08153174: .4byte 0x0203CC28
 _08153178: .4byte 0x0815317C
 _0815317C: @ jump table
-	.4byte _081531FC @ case 0
+	.4byte .LHandleSavingData_Case0 @ case 0
 	.4byte .LHandleSavingData_Case1_2 @ case 1
 	.4byte .LHandleSavingData_Case1_2 @ case 2
 	.4byte .LHandleSavingData_Case3 @ case 3
@@ -1503,7 +1503,7 @@ _081531EC: .4byte 0x000003E6
 _081531F0: .4byte 0x0000FFFF
 _081531F4: .4byte 0x03005F60
 _081531F8: .4byte 0x0201C000
-_081531FC:
+.LHandleSavingData_Case0:
 	bl SaveSerializedGame
 	ldr r0, _0815320C
 	ldr r1, _08153210

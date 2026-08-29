@@ -1567,7 +1567,7 @@ Task_HandleSelectionScreenMenu: @ 0x0819ADC4
 	adds r6, r1, #0
 	cmp r0, #0xb
 	bls _0819ADE4
-	b _0819B00E
+	b .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9
 _0819ADE4:
 	lsls r0, r0, #2
 	ldr r1, _0819ADF4
@@ -1580,14 +1580,14 @@ _0819ADF4: .4byte 0x0819ADF8
 _0819ADF8: @ jump table
 	.4byte .LTask_HandleSelectionScreenMenu_Case0 @ case 0
 	.4byte .LTask_HandleSelectionScreenMenu_Case1 @ case 1
-	.4byte _0819B00E @ case 2
-	.4byte _0819B00E @ case 3
-	.4byte _0819B00E @ case 4
-	.4byte _0819B00E @ case 5
-	.4byte _0819B00E @ case 6
+	.4byte .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9 @ case 2
+	.4byte .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9 @ case 3
+	.4byte .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9 @ case 4
+	.4byte .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9 @ case 5
+	.4byte .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9 @ case 6
 	.4byte .LTask_HandleSelectionScreenMenu_Case7 @ case 7
-	.4byte _0819B00E @ case 8
-	.4byte _0819B00E @ case 9
+	.4byte .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9 @ case 8
+	.4byte .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9 @ case 9
 	.4byte .LTask_HandleSelectionScreenMenu_Case10 @ case 10
 	.4byte .LTask_HandleSelectionScreenMenu_Case11 @ case 11
 .LTask_HandleSelectionScreenMenu_Case0:
@@ -1624,7 +1624,7 @@ _0819AE58: .4byte 0x03005B60
 	ldrb r0, [r0]
 	cmp r0, #1
 	bne _0819AE6E
-	b _0819B00E
+	b .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9
 _0819AE6E:
 	bl Select_ShowMenuOptions
 	ldr r1, [r4]
@@ -1677,7 +1677,7 @@ _0819AEC8:
 	strh r1, [r0, #8]
 	ldr r1, _0819AEE4
 	str r1, [r0]
-	b _0819B00E
+	b .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9
 	.align 2, 0
 _0819AEE0: .4byte 0x03005B60
 _0819AEE4: .4byte 0x0819ACCD
@@ -1704,7 +1704,7 @@ _0819AF00:
 	strh r1, [r0, #8]
 	ldr r1, _0819AF18
 	str r1, [r0]
-	b _0819B00E
+	b .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9
 	.align 2, 0
 _0819AF14: .4byte 0x03005B60
 _0819AF18: .4byte 0x0819AAA9
@@ -1741,7 +1741,7 @@ _0819AF4C:
 _0819AF5A:
 	ldr r1, _0819AF6C
 	str r1, [r0]
-	b _0819B00E
+	b .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9
 	.align 2, 0
 _0819AF60: .4byte 0x03001278
 _0819AF64: .4byte 0x000002A2
@@ -1758,17 +1758,17 @@ _0819AF70:
 	movs r0, #1
 	rsbs r0, r0, #0
 	bl Select_UpdateMenuCursorPosition
-	b _0819B00E
+	b .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9
 _0819AF8A:
 	movs r0, #0x80
 	ands r0, r1
 	cmp r0, #0
-	beq _0819B00E
+	beq .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9
 	movs r0, #5
 	bl PlaySE
 	movs r0, #1
 	bl Select_UpdateMenuCursorPosition
-	b _0819B00E
+	b .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9
 .LTask_HandleSelectionScreenMenu_Case10:
 	ldr r0, _0819AFEC
 	ldrb r1, [r0, #7]
@@ -1777,7 +1777,7 @@ _0819AF8A:
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
 	cmp r3, #0
-	bne _0819B00E
+	bne .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9
 	ldr r4, _0819AFF0
 	ldr r2, [r4]
 	ldrb r0, [r2, #6]
@@ -1808,7 +1808,7 @@ _0819AFD8:
 _0819AFE4:
 	movs r1, #3
 	strh r1, [r0, #8]
-	b _0819B00E
+	b .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9
 	.align 2, 0
 _0819AFEC: .4byte 0x02037C74
 _0819AFF0: .4byte 0x03001278
@@ -1824,7 +1824,7 @@ _0819AFF8: .4byte 0x020373B4
 	movs r0, #0xc
 _0819B00C:
 	strh r0, [r1, #8]
-_0819B00E:
+.LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0

@@ -1822,7 +1822,7 @@ Unused_AdjustBgMosaic: @ 0x0800204C
 	lsls r0, r0, #8
 	ands r5, r0
 	cmp r6, #6
-	bhi _080020A0
+	bhi .LUnused_AdjustBgMosaic_Case0
 	lsls r0, r6, #2
 	ldr r1, _08002080
 	adds r0, r0, r1
@@ -1831,14 +1831,14 @@ Unused_AdjustBgMosaic: @ 0x0800204C
 	.align 2, 0
 _08002080: .4byte 0x08002084
 _08002084: @ jump table
-	.4byte _080020A0 @ case 0
+	.4byte .LUnused_AdjustBgMosaic_Case0 @ case 0
 	.4byte .LUnused_AdjustBgMosaic_Case1 @ case 1
 	.4byte .LUnused_AdjustBgMosaic_Case2 @ case 2
 	.4byte .LUnused_AdjustBgMosaic_Case3 @ case 3
 	.4byte .LUnused_AdjustBgMosaic_Case4 @ case 4
 	.4byte .LUnused_AdjustBgMosaic_Case5 @ case 5
 	.4byte .LUnused_AdjustBgMosaic_Case6 @ case 6
-_080020A0:
+.LUnused_AdjustBgMosaic_Case0:
 	movs r3, #0xf
 	ands r3, r4
 	lsrs r2, r4, #4

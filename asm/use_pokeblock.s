@@ -499,7 +499,7 @@ UsePokeblockMenu: @ 0x08166440
 	ldrb r0, [r0]
 	cmp r0, #7
 	bls _08166450
-	b _0816661A
+	b .LUsePokeblockMenu_Case2_4
 _08166450:
 	lsls r0, r0, #2
 	ldr r1, _08166460
@@ -512,9 +512,9 @@ _08166460: .4byte 0x08166464
 _08166464: @ jump table
 	.4byte .LUsePokeblockMenu_Case0 @ case 0
 	.4byte .LUsePokeblockMenu_Case1 @ case 1
-	.4byte _0816661A @ case 2
+	.4byte .LUsePokeblockMenu_Case2_4 @ case 2
 	.4byte .LUsePokeblockMenu_Case3 @ case 3
-	.4byte _0816661A @ case 4
+	.4byte .LUsePokeblockMenu_Case2_4 @ case 4
 	.4byte .LUsePokeblockMenu_Case5 @ case 5
 	.4byte .LUsePokeblockMenu_Case6 @ case 6
 	.4byte .LUsePokeblockMenu_Case7 @ case 7
@@ -587,7 +587,7 @@ _0816651C:
 	ands r0, r1
 	cmp r0, #0
 	bne _08166526
-	b _0816661A
+	b .LUsePokeblockMenu_Case2_4
 _08166526:
 	movs r0, #5
 	bl PlaySE
@@ -629,7 +629,7 @@ _08166564: .4byte 0x0203B95C
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	cmp r1, #0
-	bne _0816661A
+	bne .LUsePokeblockMenu_Case2_4
 	ldr r0, _08166590
 	ldr r0, [r0]
 	adds r0, #0x50
@@ -641,7 +641,7 @@ _08166590: .4byte 0x0203B95C
 .LUsePokeblockMenu_Case3:
 	ldr r0, _0816659C
 	bl SetUsePokeblockCallback
-	b _0816661A
+	b .LUsePokeblockMenu_Case2_4
 	.align 2, 0
 _0816659C: .4byte 0x081669F9
 .LUsePokeblockMenu_Case5:
@@ -652,7 +652,7 @@ _0816659C: .4byte 0x081669F9
 	ldrb r0, [r1]
 	adds r0, #1
 	strb r0, [r1]
-	b _0816661A
+	b .LUsePokeblockMenu_Case2_4
 	.align 2, 0
 _081665B4: .4byte 0x0203B95C
 .LUsePokeblockMenu_Case6:
@@ -667,10 +667,10 @@ _081665B4: .4byte 0x0203B95C
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _08166610
-	b _0816661A
+	b .LUsePokeblockMenu_Case2_4
 _081665D2:
 	cmp r1, #1
-	bne _0816661A
+	bne .LUsePokeblockMenu_Case2_4
 	b _08166610
 _081665D8:
 	bl IsSheenMaxed
@@ -688,7 +688,7 @@ _081665F0: .4byte 0x0203B95C
 _081665F4:
 	ldr r0, _081665FC
 	bl SetUsePokeblockCallback
-	b _0816661A
+	b .LUsePokeblockMenu_Case2_4
 	.align 2, 0
 _081665FC: .4byte 0x08166629
 .LUsePokeblockMenu_Case7:
@@ -697,7 +697,7 @@ _081665FC: .4byte 0x08166629
 	movs r0, #3
 	ands r0, r1
 	cmp r0, #0
-	beq _0816661A
+	beq .LUsePokeblockMenu_Case2_4
 	bl EraseMenuWindow
 _08166610:
 	ldr r0, _08166624
@@ -706,7 +706,7 @@ _08166610:
 	movs r1, #0
 _08166618:
 	strb r1, [r0]
-_0816661A:
+.LUsePokeblockMenu_Case2_4:
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -822,7 +822,7 @@ ShowUsePokeblockMenuForResults: @ 0x08166704
 	adds r4, r1, #0
 	cmp r0, #6
 	bls _08166718
-	b _08166824
+	b .LShowUsePokeblockMenuForResults_Case2
 _08166718:
 	lsls r0, r0, #2
 	ldr r1, _08166728
@@ -835,7 +835,7 @@ _08166728: .4byte 0x0816672C
 _0816672C: @ jump table
 	.4byte .LShowUsePokeblockMenuForResults_Case0 @ case 0
 	.4byte .LShowUsePokeblockMenuForResults_Case1 @ case 1
-	.4byte _08166824 @ case 2
+	.4byte .LShowUsePokeblockMenuForResults_Case2 @ case 2
 	.4byte .LShowUsePokeblockMenuForResults_Case3 @ case 3
 	.4byte .LShowUsePokeblockMenuForResults_Case4 @ case 4
 	.4byte .LShowUsePokeblockMenuForResults_Case5 @ case 5
@@ -865,7 +865,7 @@ _08166774:
 	adds r0, #0x50
 	movs r1, #3
 	strb r1, [r0]
-	b _08166824
+	b .LShowUsePokeblockMenuForResults_Case2
 .LShowUsePokeblockMenuForResults_Case1:
 	ldr r0, _081667A0
 	ldr r0, [r0]
@@ -876,12 +876,12 @@ _08166774:
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	cmp r1, #0
-	bne _08166824
+	bne .LShowUsePokeblockMenuForResults_Case2
 	ldr r0, _081667A8
 	ldr r0, [r0]
 	adds r0, #0x50
 	strb r1, [r0]
-	b _08166824
+	b .LShowUsePokeblockMenuForResults_Case2
 	.align 2, 0
 _081667A0: .4byte 0x0203B978
 _081667A4: .4byte 0x00008044
@@ -921,7 +921,7 @@ _081667EE:
 	ldrb r0, [r1]
 	adds r0, #1
 	strb r0, [r1]
-	b _08166824
+	b .LShowUsePokeblockMenuForResults_Case2
 	.align 2, 0
 _081667F8: .4byte 0x0816614D
 _081667FC: .4byte 0x0203B95C
@@ -931,7 +931,7 @@ _081667FC: .4byte 0x0203B95C
 	movs r0, #0x80
 	ands r0, r1
 	cmp r0, #0
-	bne _08166824
+	bne .LShowUsePokeblockMenuForResults_Case2
 	ldr r0, _08166830
 	ldr r0, [r0]
 	ldr r1, _08166834
@@ -941,7 +941,7 @@ _081667FC: .4byte 0x0203B95C
 	bl SetUsePokeblockCallback
 	ldr r0, _0816683C
 	bl SetMainCallback2
-_08166824:
+.LShowUsePokeblockMenuForResults_Case2:
 	add sp, #4
 	pop {r4}
 	pop {r0}

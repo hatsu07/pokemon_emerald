@@ -9919,7 +9919,7 @@ Task_HandleTourneyTreeInput: @ 0x0819353C
 	adds r2, r1, #0
 	cmp r0, #7
 	bls _0819355E
-	b _081937A2
+	b .LTask_HandleTourneyTreeInput_Case4_6
 _0819355E:
 	lsls r0, r0, #2
 	ldr r1, _0819356C
@@ -9934,9 +9934,9 @@ _08193570: @ jump table
 	.4byte .LTask_HandleTourneyTreeInput_Case1 @ case 1
 	.4byte .LTask_HandleTourneyTreeInput_Case2 @ case 2
 	.4byte .LTask_HandleTourneyTreeInput_Case3 @ case 3
-	.4byte _081937A2 @ case 4
+	.4byte .LTask_HandleTourneyTreeInput_Case4_6 @ case 4
 	.4byte .LTask_HandleTourneyTreeInput_Case5 @ case 5
-	.4byte _081937A2 @ case 6
+	.4byte .LTask_HandleTourneyTreeInput_Case4_6 @ case 6
 	.4byte .LTask_HandleTourneyTreeInput_Case7 @ case 7
 .LTask_HandleTourneyTreeInput_Case0:
 	ldr r0, _081935D4
@@ -9947,7 +9947,7 @@ _08193570: @ jump table
 	lsrs r1, r0, #0x18
 	cmp r1, #0
 	beq _081935A2
-	b _081937A2
+	b .LTask_HandleTourneyTreeInput_Case4_6
 _081935A2:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -9970,7 +9970,7 @@ _081935A2:
 	adds r0, r0, r1
 	movs r1, #1
 	bl StartSpriteAnim
-	b _081937A2
+	b .LTask_HandleTourneyTreeInput_Case4_6
 	.align 2, 0
 _081935D4: .4byte 0x02037C74
 _081935D8: .4byte 0x03005B60
@@ -9982,7 +9982,7 @@ _081935DC: .4byte 0x020205AC
 	ands r0, r1
 	cmp r0, #0
 	beq _081935EE
-	b _081937A2
+	b .LTask_HandleTourneyTreeInput_Case4_6
 _081935EE:
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -9990,7 +9990,7 @@ _081935EE:
 	adds r0, r0, r2
 	movs r1, #2
 	strh r1, [r0, #8]
-	b _081937A2
+	b .LTask_HandleTourneyTreeInput_Case4_6
 	.align 2, 0
 _081935FC: .4byte 0x02037C74
 .LTask_HandleTourneyTreeInput_Case2:
@@ -10000,7 +10000,7 @@ _081935FC: .4byte 0x02037C74
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	bne _08193610
-	b _081937A2
+	b .LTask_HandleTourneyTreeInput_Case4_6
 _08193610:
 	cmp r0, #1
 	ble _0819361C
@@ -10023,7 +10023,7 @@ _0819361C:
 	adds r0, r0, r1
 	movs r1, #7
 	strh r1, [r0, #8]
-	b _081937A2
+	b .LTask_HandleTourneyTreeInput_Case4_6
 	.align 2, 0
 _0819363C: .4byte 0x03005B60
 _08193640:
@@ -10041,7 +10041,7 @@ _08193640:
 	adds r0, r0, r1
 	movs r1, #3
 	strh r1, [r0, #8]
-	b _081937A2
+	b .LTask_HandleTourneyTreeInput_Case4_6
 	.align 2, 0
 _08193660: .4byte 0x03005B60
 _08193664:
@@ -10059,7 +10059,7 @@ _08193664:
 	adds r0, r0, r1
 	movs r1, #5
 	strh r1, [r0, #8]
-	b _081937A2
+	b .LTask_HandleTourneyTreeInput_Case4_6
 	.align 2, 0
 _08193684: .4byte 0x03005B60
 .LTask_HandleTourneyTreeInput_Case3:
@@ -10071,7 +10071,7 @@ _08193684: .4byte 0x03005B60
 	lsrs r6, r0, #0x18
 	cmp r6, #0
 	beq _0819369A
-	b _081937A2
+	b .LTask_HandleTourneyTreeInput_Case4_6
 _0819369A:
 	bl FreeAllWindowBuffers
 	bl ScanlineEffect_Stop
@@ -10107,7 +10107,7 @@ _0819369A:
 	ldr r0, _081936FC
 	ldr r0, [r0]
 	strb r3, [r0, #0x10]
-	b _081937A2
+	b .LTask_HandleTourneyTreeInput_Case4_6
 	.align 2, 0
 _081936E8: .4byte 0x02037C74
 _081936EC: .4byte 0x0203CA48
@@ -10123,7 +10123,7 @@ _081936FC: .4byte 0x0203CA44
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	cmp r6, #0
-	bne _081937A2
+	bne .LTask_HandleTourneyTreeInput_Case4_6
 	bl FreeAllWindowBuffers
 	bl ScanlineEffect_Stop
 	ldr r4, _08193758
@@ -10153,7 +10153,7 @@ _081936FC: .4byte 0x0203CA44
 	adds r0, r0, r2
 	movs r1, #6
 	strh r1, [r0, #8]
-	b _081937A2
+	b .LTask_HandleTourneyTreeInput_Case4_6
 	.align 2, 0
 _08193754: .4byte 0x02037C74
 _08193758: .4byte 0x0203CA48
@@ -10167,7 +10167,7 @@ _08193760: .4byte 0x03005B60
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	cmp r6, #0
-	bne _081937A2
+	bne .LTask_HandleTourneyTreeInput_Case4_6
 	bl FreeAllWindowBuffers
 	bl ScanlineEffect_Stop
 	ldr r4, _081937B0
@@ -10185,7 +10185,7 @@ _08193760: .4byte 0x03005B60
 	bl DestroyTask
 	adds r0, r5, #0
 	bl DestroyTask
-_081937A2:
+.LTask_HandleTourneyTreeInput_Case4_6:
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r0}

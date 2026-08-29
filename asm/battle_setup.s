@@ -738,7 +738,7 @@ _080B0512:
 	ldrb r0, [r0, #0x17]
 	subs r0, #1
 	cmp r0, #8
-	bhi _080B0598
+	bhi .LBattleSetup_GetTerrainId_Case0_1_2_6
 	lsls r0, r0, #2
 	ldr r1, _080B0538
 	adds r0, r0, r1
@@ -748,13 +748,13 @@ _080B0512:
 _080B0534: .4byte 0x02036FB8
 _080B0538: .4byte 0x080B053C
 _080B053C: @ jump table
-	.4byte _080B0598 @ case 0
-	.4byte _080B0598 @ case 1
-	.4byte _080B0598 @ case 2
+	.4byte .LBattleSetup_GetTerrainId_Case0_1_2_6 @ case 0
+	.4byte .LBattleSetup_GetTerrainId_Case0_1_2_6 @ case 1
+	.4byte .LBattleSetup_GetTerrainId_Case0_1_2_6 @ case 2
 	.4byte .LBattleSetup_GetTerrainId_Case3 @ case 3
 	.4byte .LBattleSetup_GetTerrainId_Case4 @ case 4
 	.4byte .LBattleSetup_GetTerrainId_Case5 @ case 5
-	.4byte _080B0598 @ case 6
+	.4byte .LBattleSetup_GetTerrainId_Case0_1_2_6 @ case 6
 	.4byte .LBattleSetup_GetTerrainId_Case7_8 @ case 7
 	.4byte .LBattleSetup_GetTerrainId_Case7_8 @ case 8
 .LBattleSetup_GetTerrainId_Case3:
@@ -787,7 +787,7 @@ _080B0574:
 	cmp r0, #0
 	bne _080B05EE
 	b _080B060C
-_080B0598:
+.LBattleSetup_GetTerrainId_Case0_1_2_6:
 	lsls r0, r5, #0x18
 	lsrs r4, r0, #0x18
 	adds r0, r4, #0
@@ -1602,7 +1602,7 @@ IsPlayerDefeated: @ 0x080B0B94
 	push {lr}
 	subs r0, #1
 	cmp r0, #6
-	bhi _080B0BCC
+	bhi .LIsPlayerDefeated_Case0_3_4_5_6
 	lsls r0, r0, #2
 	ldr r1, _080B0BA8
 	adds r0, r0, r1
@@ -1611,17 +1611,17 @@ IsPlayerDefeated: @ 0x080B0B94
 	.align 2, 0
 _080B0BA8: .4byte 0x080B0BAC
 _080B0BAC: @ jump table
-	.4byte _080B0BCC @ case 0
+	.4byte .LIsPlayerDefeated_Case0_3_4_5_6 @ case 0
 	.4byte .LIsPlayerDefeated_Case1_2 @ case 1
 	.4byte .LIsPlayerDefeated_Case1_2 @ case 2
-	.4byte _080B0BCC @ case 3
-	.4byte _080B0BCC @ case 4
-	.4byte _080B0BCC @ case 5
-	.4byte _080B0BCC @ case 6
+	.4byte .LIsPlayerDefeated_Case0_3_4_5_6 @ case 3
+	.4byte .LIsPlayerDefeated_Case0_3_4_5_6 @ case 4
+	.4byte .LIsPlayerDefeated_Case0_3_4_5_6 @ case 5
+	.4byte .LIsPlayerDefeated_Case0_3_4_5_6 @ case 6
 .LIsPlayerDefeated_Case1_2:
 	movs r0, #1
 	b _080B0BCE
-_080B0BCC:
+.LIsPlayerDefeated_Case0_3_4_5_6:
 	movs r0, #0
 _080B0BCE:
 	pop {r1}
@@ -2702,7 +2702,7 @@ _080B1476:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #0xd
-	bhi _080B1548
+	bhi .LSetUpTrainerEncounterMusic_Case3
 	lsls r0, r0, #2
 	ldr r1, _080B14A4
 	adds r0, r0, r1
@@ -2716,7 +2716,7 @@ _080B14A8: @ jump table
 	.4byte .LSetUpTrainerEncounterMusic_Case0 @ case 0
 	.4byte .LSetUpTrainerEncounterMusic_Case1 @ case 1
 	.4byte .LSetUpTrainerEncounterMusic_Case2 @ case 2
-	.4byte _080B1548 @ case 3
+	.4byte .LSetUpTrainerEncounterMusic_Case3 @ case 3
 	.4byte .LSetUpTrainerEncounterMusic_Case4 @ case 4
 	.4byte .LSetUpTrainerEncounterMusic_Case5 @ case 5
 	.4byte .LSetUpTrainerEncounterMusic_Case6 @ case 6
@@ -2789,7 +2789,7 @@ _080B153C: .4byte 0x000001C5
 	b _080B154A
 	.align 2, 0
 _080B1544: .4byte 0x0000018D
-_080B1548:
+.LSetUpTrainerEncounterMusic_Case3:
 	ldr r0, _080B1554
 _080B154A:
 	bl PlayNewMapMusic

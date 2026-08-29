@@ -146,7 +146,7 @@ ExchangeDataAndGetLinkupStatus: @ 0x080B1D54
 	lsrs r0, r0, #0x18
 	subs r0, #1
 	cmp r0, #6
-	bhi _080B1DCC
+	bhi .LExchangeDataAndGetLinkupStatus_Case1
 	lsls r0, r0, #2
 	ldr r1, _080B1D78
 	adds r0, r0, r1
@@ -156,7 +156,7 @@ ExchangeDataAndGetLinkupStatus: @ 0x080B1D54
 _080B1D78: .4byte 0x080B1D7C
 _080B1D7C: @ jump table
 	.4byte .LExchangeDataAndGetLinkupStatus_Case0 @ case 0
-	.4byte _080B1DCC @ case 1
+	.4byte .LExchangeDataAndGetLinkupStatus_Case1 @ case 1
 	.4byte .LExchangeDataAndGetLinkupStatus_Case2 @ case 2
 	.4byte .LExchangeDataAndGetLinkupStatus_Case3 @ case 3
 	.4byte .LExchangeDataAndGetLinkupStatus_Case4 @ case 4
@@ -191,7 +191,7 @@ _080B1DC4: .4byte 0x02021C40
 .LExchangeDataAndGetLinkupStatus_Case6:
 	movs r0, #0xa
 	b _080B1DCE
-_080B1DCC:
+.LExchangeDataAndGetLinkupStatus_Case1:
 	movs r0, #0
 _080B1DCE:
 	pop {r4}
@@ -1483,7 +1483,7 @@ _080B2814:
 	ldrh r0, [r0]
 	subs r0, #1
 	cmp r0, #8
-	bhi _080B28D4
+	bhi .LCreateTask_ReestablishCableClubLink_Case5_6_7
 	lsls r0, r0, #2
 	ldr r1, _080B282C
 	adds r0, r0, r1
@@ -1498,9 +1498,9 @@ _080B2830: @ jump table
 	.4byte .LCreateTask_ReestablishCableClubLink_Case2 @ case 2
 	.4byte .LCreateTask_ReestablishCableClubLink_Case3 @ case 3
 	.4byte .LCreateTask_ReestablishCableClubLink_Case4 @ case 4
-	.4byte _080B28D4 @ case 5
-	.4byte _080B28D4 @ case 6
-	.4byte _080B28D4 @ case 7
+	.4byte .LCreateTask_ReestablishCableClubLink_Case5_6_7 @ case 5
+	.4byte .LCreateTask_ReestablishCableClubLink_Case5_6_7 @ case 6
+	.4byte .LCreateTask_ReestablishCableClubLink_Case5_6_7 @ case 7
 	.4byte .LCreateTask_ReestablishCableClubLink_Case8 @ case 8
 .LCreateTask_ReestablishCableClubLink_Case0:
 	ldr r1, _080B285C
@@ -1561,7 +1561,7 @@ _080B28C8: .4byte 0x00001111
 _080B28D0:
 	adds r0, r2, #0
 	strh r0, [r1]
-_080B28D4:
+.LCreateTask_ReestablishCableClubLink_Case5_6_7:
 	ldr r0, _080B28EC
 	movs r1, #0x50
 	bl CreateTask

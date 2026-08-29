@@ -2004,7 +2004,7 @@ SetWindowAttribute: @ 0x08003F78
 	lsls r1, r1, #0x18
 	lsrs r0, r1, #0x18
 	cmp r0, #7
-	bhi _08004012
+	bhi .LSetWindowAttribute_Case0_3_4
 	lsls r0, r0, #2
 	ldr r1, _08003F90
 	adds r0, r0, r1
@@ -2013,11 +2013,11 @@ SetWindowAttribute: @ 0x08003F78
 	.align 2, 0
 _08003F90: .4byte 0x08003F94
 _08003F94: @ jump table
-	.4byte _08004012 @ case 0
+	.4byte .LSetWindowAttribute_Case0_3_4 @ case 0
 	.4byte .LSetWindowAttribute_Case1 @ case 1
 	.4byte .LSetWindowAttribute_Case2 @ case 2
-	.4byte _08004012 @ case 3
-	.4byte _08004012 @ case 4
+	.4byte .LSetWindowAttribute_Case0_3_4 @ case 3
+	.4byte .LSetWindowAttribute_Case0_3_4 @ case 4
 	.4byte .LSetWindowAttribute_Case5 @ case 5
 	.4byte .LSetWindowAttribute_Case6 @ case 6
 	.4byte .LSetWindowAttribute_Case7 @ case 7
@@ -2073,7 +2073,7 @@ _08004000: .4byte 0x02020004
 	adds r1, #8
 	adds r0, r0, r1
 	str r2, [r0]
-_08004012:
+.LSetWindowAttribute_Case0_3_4:
 	movs r0, #1
 _08004014:
 	pop {r1}

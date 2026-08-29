@@ -1743,7 +1743,7 @@ _080BB87A:
 	adds r0, r5, r1
 	ldrh r0, [r0]
 	cmp r0, #4
-	bhi _080BB8FE
+	bhi .LHandleButtonPress_StartMenu_Case0
 	lsls r0, r0, #2
 	ldr r1, _080BB894
 	adds r0, r0, r1
@@ -1753,7 +1753,7 @@ _080BB87A:
 _080BB890: .4byte 0x03002360
 _080BB894: .4byte 0x080BB898
 _080BB898: @ jump table
-	.4byte _080BB8FE @ case 0
+	.4byte .LHandleButtonPress_StartMenu_Case0 @ case 0
 	.4byte .LHandleButtonPress_StartMenu_Case1 @ case 1
 	.4byte .LHandleButtonPress_StartMenu_Case2 @ case 2
 	.4byte .LHandleButtonPress_StartMenu_Case3 @ case 3
@@ -1797,7 +1797,7 @@ _080BB8EE:
 	ldrh r0, [r0]
 	movs r1, #0xe
 	bl CreateInitialPokemonSprites
-_080BB8FE:
+.LHandleButtonPress_StartMenu_Case0:
 	ldr r2, _080BB91C
 	ldrh r1, [r2, #0x2e]
 	movs r0, #8
@@ -2211,7 +2211,7 @@ LoadPokedexListPage: @ 0x080BBC50
 	ldrb r0, [r0]
 	adds r3, r1, #0
 	cmp r0, #6
-	bhi _080BBC98
+	bhi .LLoadPokedexListPage_Case0
 	lsls r0, r0, #2
 	ldr r1, _080BBC78
 	adds r0, r0, r1
@@ -2221,14 +2221,14 @@ LoadPokedexListPage: @ 0x080BBC50
 _080BBC74: .4byte 0x03002360
 _080BBC78: .4byte 0x080BBC7C
 _080BBC7C: @ jump table
-	.4byte _080BBC98 @ case 0
+	.4byte .LLoadPokedexListPage_Case0 @ case 0
 	.4byte .LLoadPokedexListPage_Case1 @ case 1
 	.4byte .LLoadPokedexListPage_Case2 @ case 2
 	.4byte .LLoadPokedexListPage_Case3 @ case 3
 	.4byte .LLoadPokedexListPage_Case4 @ case 4
 	.4byte .LLoadPokedexListPage_Case5 @ case 5
 	.4byte .LLoadPokedexListPage_Case6 @ case 6
-_080BBC98:
+.LLoadPokedexListPage_Case0:
 	ldr r0, _080BBD58
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -7933,7 +7933,7 @@ Task_LoadCryScreen: @ 0x080BEAD4
 	ldrb r0, [r0]
 	adds r2, r1, #0
 	cmp r0, #0xa
-	bhi _080BEB2C
+	bhi .LTask_LoadCryScreen_Case0
 	lsls r0, r0, #2
 	ldr r1, _080BEAFC
 	adds r0, r0, r1
@@ -7943,7 +7943,7 @@ Task_LoadCryScreen: @ 0x080BEAD4
 _080BEAF8: .4byte 0x03002360
 _080BEAFC: .4byte 0x080BEB00
 _080BEB00: @ jump table
-	.4byte _080BEB2C @ case 0
+	.4byte .LTask_LoadCryScreen_Case0 @ case 0
 	.4byte .LTask_LoadCryScreen_Case1 @ case 1
 	.4byte .LTask_LoadCryScreen_Case2 @ case 2
 	.4byte .LTask_LoadCryScreen_Case3 @ case 3
@@ -7954,7 +7954,7 @@ _080BEB00: @ jump table
 	.4byte .LTask_LoadCryScreen_Case8 @ case 8
 	.4byte .LTask_LoadCryScreen_Case9 @ case 9
 	.4byte .LTask_LoadCryScreen_Case10 @ case 10
-_080BEB2C:
+.LTask_LoadCryScreen_Case0:
 	ldr r0, _080BEB78
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -8615,7 +8615,7 @@ Task_LoadSizeScreen: @ 0x080BF0C8
 	ldrb r0, [r0]
 	adds r5, r1, #0
 	cmp r0, #9
-	bhi _080BF11C
+	bhi .LTask_LoadSizeScreen_Case0
 	lsls r0, r0, #2
 	ldr r1, _080BF0F0
 	adds r0, r0, r1
@@ -8625,7 +8625,7 @@ Task_LoadSizeScreen: @ 0x080BF0C8
 _080BF0EC: .4byte 0x03002360
 _080BF0F0: .4byte 0x080BF0F4
 _080BF0F4: @ jump table
-	.4byte _080BF11C @ case 0
+	.4byte .LTask_LoadSizeScreen_Case0 @ case 0
 	.4byte .LTask_LoadSizeScreen_Case1 @ case 1
 	.4byte .LTask_LoadSizeScreen_Case2 @ case 2
 	.4byte .LTask_LoadSizeScreen_Case3 @ case 3
@@ -8635,7 +8635,7 @@ _080BF0F4: @ jump table
 	.4byte .LTask_LoadSizeScreen_Case7 @ case 7
 	.4byte .LTask_LoadSizeScreen_Case8 @ case 8
 	.4byte .LTask_LoadSizeScreen_Case9 @ case 9
-_080BF11C:
+.LTask_LoadSizeScreen_Case0:
 	ldr r0, _080BF160
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -11637,7 +11637,7 @@ Task_LoadSearchMenu: @ 0x080C0850
 	ldrb r0, [r0]
 	adds r3, r1, #0
 	cmp r0, #4
-	bhi _080C0890
+	bhi .LTask_LoadSearchMenu_Case0
 	lsls r0, r0, #2
 	ldr r1, _080C0878
 	adds r0, r0, r1
@@ -11647,12 +11647,12 @@ Task_LoadSearchMenu: @ 0x080C0850
 _080C0874: .4byte 0x03002360
 _080C0878: .4byte 0x080C087C
 _080C087C: @ jump table
-	.4byte _080C0890 @ case 0
+	.4byte .LTask_LoadSearchMenu_Case0 @ case 0
 	.4byte .LTask_LoadSearchMenu_Case1 @ case 1
 	.4byte .LTask_LoadSearchMenu_Case2 @ case 2
 	.4byte .LTask_LoadSearchMenu_Case3 @ case 3
 	.4byte .LTask_LoadSearchMenu_Case4 @ case 4
-_080C0890:
+.LTask_LoadSearchMenu_Case0:
 	ldr r0, _080C0938
 	ldrb r1, [r0, #7]
 	movs r0, #0x80

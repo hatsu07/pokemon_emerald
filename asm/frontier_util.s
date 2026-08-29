@@ -37,7 +37,7 @@ GetChallengeStatus: @ 0x081A1648
 	adds r0, r0, r1
 	ldrb r0, [r0]
 	cmp r0, #4
-	bhi _081A16CA
+	bhi .LGetChallengeStatus_Case0
 	lsls r0, r0, #2
 	ldr r1, _081A1674
 	adds r0, r0, r1
@@ -48,7 +48,7 @@ _081A166C: .4byte 0x03005AF0
 _081A1670: .4byte 0x00000CA8
 _081A1674: .4byte 0x081A1678
 _081A1678: @ jump table
-	.4byte _081A16CA @ case 0
+	.4byte .LGetChallengeStatus_Case0 @ case 0
 	.4byte .LGetChallengeStatus_Case1 @ case 1
 	.4byte .LGetChallengeStatus_Case2 @ case 2
 	.4byte .LGetChallengeStatus_Case3 @ case 3
@@ -71,7 +71,7 @@ _081A1696:
 	adds r1, r1, r2
 	ldrb r1, [r1]
 	bl VarSet
-	b _081A16CA
+	b .LGetChallengeStatus_Case0
 	.align 2, 0
 _081A16B0: .4byte 0x03005AF0
 _081A16B4: .4byte 0x00000CA8
@@ -84,7 +84,7 @@ _081A16B4: .4byte 0x00000CA8
 	adds r1, r1, r2
 	ldrb r1, [r1]
 	bl VarSet
-_081A16CA:
+.LGetChallengeStatus_Case0:
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -111,7 +111,7 @@ _081A16F4:
 	ldrh r0, [r0]
 	cmp r0, #7
 	bls _081A16FE
-	b _081A17FE
+	b .LGetFrontierData_Case4
 _081A16FE:
 	lsls r0, r0, #2
 	ldr r1, _081A1710
@@ -127,7 +127,7 @@ _081A1714: @ jump table
 	.4byte .LGetFrontierData_Case1 @ case 1
 	.4byte .LGetFrontierData_Case2 @ case 2
 	.4byte .LGetFrontierData_Case3 @ case 3
-	.4byte _081A17FE @ case 4
+	.4byte .LGetFrontierData_Case4 @ case 4
 	.4byte .LGetFrontierData_Case5 @ case 5
 	.4byte .LGetFrontierData_Case6 @ case 6
 	.4byte .LGetFrontierData_Case7 @ case 7
@@ -139,7 +139,7 @@ _081A1714: @ jump table
 	adds r0, r0, r2
 	ldrb r0, [r0]
 	strh r0, [r1]
-	b _081A17FE
+	b .LGetFrontierData_Case4
 	.align 2, 0
 _081A1744: .4byte 0x02037290
 _081A1748: .4byte 0x03005AF0
@@ -154,7 +154,7 @@ _081A174C: .4byte 0x00000CA8
 	lsls r0, r0, #0x1e
 	lsrs r0, r0, #0x1e
 	strh r0, [r1]
-	b _081A17FE
+	b .LGetFrontierData_Case4
 	.align 2, 0
 _081A1764: .4byte 0x02037290
 _081A1768: .4byte 0x03005AF0
@@ -167,7 +167,7 @@ _081A176C: .4byte 0x00000CA9
 	adds r0, r0, r2
 	ldrh r0, [r0]
 	strh r0, [r1]
-	b _081A17FE
+	b .LGetFrontierData_Case4
 	.align 2, 0
 _081A1780: .4byte 0x02037290
 _081A1784: .4byte 0x03005AF0
@@ -192,7 +192,7 @@ _081A17A4: .4byte 0x00000CA9
 	strh r0, [r2]
 	movs r0, #0
 	strb r0, [r1]
-	b _081A17FE
+	b .LGetFrontierData_Case4
 	.align 2, 0
 _081A17B8: .4byte 0x02037290
 _081A17BC: .4byte 0x02023FDE
@@ -207,7 +207,7 @@ _081A17BC: .4byte 0x02023FDE
 _081A17CE:
 	lsrs r0, r0, #0x1f
 	strh r0, [r1]
-	b _081A17FE
+	b .LGetFrontierData_Case4
 	.align 2, 0
 _081A17D4: .4byte 0x02037290
 _081A17D8: .4byte 0x03005AF0
@@ -228,7 +228,7 @@ _081A17DC: .4byte 0x00000CA9
 	ldrh r0, [r0]
 	ands r0, r1
 	strh r0, [r4]
-_081A17FE:
+.LGetFrontierData_Case4:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -257,7 +257,7 @@ _081A182C:
 	ldrh r0, [r0]
 	cmp r0, #7
 	bls _081A1836
-	b _081A196C
+	b .LSetFrontierData_Case5
 _081A1836:
 	lsls r0, r0, #2
 	ldr r1, _081A1848
@@ -274,7 +274,7 @@ _081A184C: @ jump table
 	.4byte .LSetFrontierData_Case2 @ case 2
 	.4byte .LSetFrontierData_Case3 @ case 3
 	.4byte .LSetFrontierData_Case4 @ case 4
-	.4byte _081A196C @ case 5
+	.4byte .LSetFrontierData_Case5 @ case 5
 	.4byte .LSetFrontierData_Case6 @ case 6
 	.4byte .LSetFrontierData_Case7 @ case 7
 .LSetFrontierData_Case0:
@@ -285,7 +285,7 @@ _081A184C: @ jump table
 	ldr r2, _081A1884
 	adds r0, r0, r2
 	strb r1, [r0]
-	b _081A196C
+	b .LSetFrontierData_Case5
 	.align 2, 0
 _081A187C: .4byte 0x03005AF0
 _081A1880: .4byte 0x02037284
@@ -305,7 +305,7 @@ _081A1884: .4byte 0x00000CA8
 	ands r0, r3
 	orrs r0, r1
 	strb r0, [r2]
-	b _081A196C
+	b .LSetFrontierData_Case5
 	.align 2, 0
 _081A18A8: .4byte 0x03005AF0
 _081A18AC: .4byte 0x02037284
@@ -318,7 +318,7 @@ _081A18B0: .4byte 0x00000CA9
 	ldr r2, _081A18CC
 	adds r0, r0, r2
 	strh r1, [r0]
-	b _081A196C
+	b .LSetFrontierData_Case5
 	.align 2, 0
 _081A18C4: .4byte 0x03005AF0
 _081A18C8: .4byte 0x02037284
@@ -357,7 +357,7 @@ _081A1900:
 	adds r2, #1
 	cmp r2, #3
 	ble _081A1900
-	b _081A196C
+	b .LSetFrontierData_Case5
 	.align 2, 0
 _081A1918: .4byte 0x03005AF0
 _081A191C: .4byte 0x00000CAA
@@ -379,7 +379,7 @@ _081A193C:
 	ands r0, r2
 	orrs r0, r1
 	strb r0, [r3]
-	b _081A196C
+	b .LSetFrontierData_Case5
 	.align 2, 0
 _081A1944: .4byte 0x03005AF0
 _081A1948: .4byte 0x02037284
@@ -399,7 +399,7 @@ _081A194C: .4byte 0x00000CA9
 	ldrh r1, [r1]
 	orrs r0, r1
 	strh r0, [r2]
-_081A196C:
+.LSetFrontierData_Case5:
 	pop {r4, r5}
 	pop {r0}
 	bx r0

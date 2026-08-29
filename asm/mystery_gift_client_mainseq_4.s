@@ -17,7 +17,7 @@ mainseq_4: @ 0x0801D44C
 	ldr r0, [r2]
 	cmp r0, #0x15
 	bls _0801D464
-	b _0801D614
+	b .Lmainseq_4_Case0
 _0801D464:
 	lsls r0, r0, #2
 	ldr r1, _0801D470
@@ -27,11 +27,11 @@ _0801D464:
 	.align 2, 0
 _0801D470: .4byte 0x0801D474
 _0801D474: @ jump table
-	.4byte _0801D614 @ case 0
+	.4byte .Lmainseq_4_Case0 @ case 0
 	.4byte .Lmainseq_4_Case1 @ case 1
 	.4byte .Lmainseq_4_Case2 @ case 2
 	.4byte .Lmainseq_4_Case3 @ case 3
-	.4byte _0801D51E @ case 4
+	.4byte .Lmainseq_4_Case4 @ case 4
 	.4byte .Lmainseq_4_Case5 @ case 5
 	.4byte .Lmainseq_4_Case6 @ case 6
 	.4byte .Lmainseq_4_Case7 @ case 7
@@ -87,17 +87,17 @@ _0801D474: @ jump table
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _0801D516
-	b _0801D614
+	b .Lmainseq_4_Case0
 _0801D516:
-	b _0801D51E
+	b .Lmainseq_4_Case4
 .Lmainseq_4_Case7:
 	ldr r0, [r4, #4]
 	cmp r0, #1
-	bne _0801D614
-_0801D51E:
+	bne .Lmainseq_4_Case0
+.Lmainseq_4_Case4:
 	adds r0, r4, #0
 	bl mevent_client_jmp_buffer
-	b _0801D614
+	b .Lmainseq_4_Case0
 .Lmainseq_4_Case5:
 	ldr r0, [r4, #0x20]
 	ldr r1, [r4, #0x18]
@@ -148,17 +148,17 @@ _0801D51E:
 	movs r1, #0x11
 	movs r3, #0x64
 	bl mevent_srv_sub_init_send
-	b _0801D614
+	b .Lmainseq_4_Case0
 .Lmainseq_4_Case14:
 	ldr r2, [r4, #4]
 	adds r0, r4, #0
 	movs r1, #0x13
 	bl mevent_client_send_word
-	b _0801D614
+	b .Lmainseq_4_Case0
 .Lmainseq_4_Case10:
 	ldr r0, [r4, #0x18]
 	bl SaveWonderCard
-	b _0801D614
+	b .Lmainseq_4_Case0
 .Lmainseq_4_Case9:
 	ldr r0, [r4, #0x18]
 	bl sub_0801AC74
@@ -170,26 +170,26 @@ _0801D51E:
 	movs r1, #0x13
 	movs r2, #0
 	bl mevent_client_send_word
-	b _0801D614
+	b .Lmainseq_4_Case0
 _0801D5BC:
 	adds r0, r4, #0
 	movs r1, #0x13
 	movs r2, #1
 	bl mevent_client_send_word
-	b _0801D614
+	b .Lmainseq_4_Case0
 .Lmainseq_4_Case15:
 	movs r0, #6
 	b _0801D60E
 .Lmainseq_4_Case16:
 	ldr r0, [r4, #0x18]
 	bl MysteryGift_TrySaveStamp
-	b _0801D614
+	b .Lmainseq_4_Case0
 .Lmainseq_4_Case17:
 	ldr r0, [r4, #0x18]
 	movs r1, #0xfa
 	lsls r1, r1, #2
 	bl InitRamScript_NoEventObject
-	b _0801D614
+	b .Lmainseq_4_Case0
 .Lmainseq_4_Case18:
 	ldr r0, _0801D5F8
 	ldr r0, [r0]
@@ -199,7 +199,7 @@ _0801D5BC:
 	movs r2, #0xbc
 	bl memcpy
 	bl ValidateEReaderTrainer
-	b _0801D614
+	b .Lmainseq_4_Case0
 	.align 2, 0
 _0801D5F8: .4byte 0x03005AF0
 _0801D5FC: .4byte 0x00000BEC
@@ -214,7 +214,7 @@ _0801D60E:
 	str r0, [r4, #8]
 	movs r0, #0
 	str r0, [r4, #0xc]
-_0801D614:
+.Lmainseq_4_Case0:
 	movs r0, #1
 _0801D616:
 	pop {r4}

@@ -880,7 +880,7 @@ UpdateGridSelectionRect: @ 0x08140A80
 	lsrs r4, r0, #0x18
 	cmp r4, #0xf
 	bls _08140A92
-	b _08140BB0
+	b .LUpdateGridSelectionRect_Case6_7_8_9_11_12_13_14
 _08140A92:
 	lsls r0, r4, #2
 	ldr r1, _08140A9C
@@ -896,15 +896,15 @@ _08140AA0: @ jump table
 	.4byte .LUpdateGridSelectionRect_Case1_2_3_4 @ case 3
 	.4byte .LUpdateGridSelectionRect_Case1_2_3_4 @ case 4
 	.4byte .LUpdateGridSelectionRect_Case5_10_15 @ case 5
-	.4byte _08140BB0 @ case 6
-	.4byte _08140BB0 @ case 7
-	.4byte _08140BB0 @ case 8
-	.4byte _08140BB0 @ case 9
+	.4byte .LUpdateGridSelectionRect_Case6_7_8_9_11_12_13_14 @ case 6
+	.4byte .LUpdateGridSelectionRect_Case6_7_8_9_11_12_13_14 @ case 7
+	.4byte .LUpdateGridSelectionRect_Case6_7_8_9_11_12_13_14 @ case 8
+	.4byte .LUpdateGridSelectionRect_Case6_7_8_9_11_12_13_14 @ case 9
 	.4byte .LUpdateGridSelectionRect_Case5_10_15 @ case 10
-	.4byte _08140BB0 @ case 11
-	.4byte _08140BB0 @ case 12
-	.4byte _08140BB0 @ case 13
-	.4byte _08140BB0 @ case 14
+	.4byte .LUpdateGridSelectionRect_Case6_7_8_9_11_12_13_14 @ case 11
+	.4byte .LUpdateGridSelectionRect_Case6_7_8_9_11_12_13_14 @ case 12
+	.4byte .LUpdateGridSelectionRect_Case6_7_8_9_11_12_13_14 @ case 13
+	.4byte .LUpdateGridSelectionRect_Case6_7_8_9_11_12_13_14 @ case 14
 	.4byte .LUpdateGridSelectionRect_Case5_10_15 @ case 15
 .LUpdateGridSelectionRect_Case0:
 	ldr r0, _08140B00
@@ -1003,7 +1003,7 @@ _08140B54: .4byte 0x00000232
 	.align 2, 0
 _08140BA8: .4byte 0x0203A854
 _08140BAC: .4byte 0x0000397C
-_08140BB0:
+.LUpdateGridSelectionRect_Case6_7_8_9_11_12_13_14:
 	adds r0, r4, #0
 	movs r1, #5
 	bl __umodsi3
@@ -3912,7 +3912,7 @@ IsHitInBetSelection: @ 0x081422B0
 	cmp r0, #0x12
 	bhi _08142344
 	cmp r2, #0xf
-	bhi _08142340
+	bhi .LIsHitInBetSelection_Case6_7_8_9_11_12_13_14
 	lsls r0, r2, #2
 	ldr r1, _081422D4
 	adds r0, r0, r1
@@ -3927,15 +3927,15 @@ _081422D8: @ jump table
 	.4byte .LIsHitInBetSelection_Case1_2_3_4 @ case 3
 	.4byte .LIsHitInBetSelection_Case1_2_3_4 @ case 4
 	.4byte .LIsHitInBetSelection_Case5_10_15 @ case 5
-	.4byte _08142340 @ case 6
-	.4byte _08142340 @ case 7
-	.4byte _08142340 @ case 8
-	.4byte _08142340 @ case 9
+	.4byte .LIsHitInBetSelection_Case6_7_8_9_11_12_13_14 @ case 6
+	.4byte .LIsHitInBetSelection_Case6_7_8_9_11_12_13_14 @ case 7
+	.4byte .LIsHitInBetSelection_Case6_7_8_9_11_12_13_14 @ case 8
+	.4byte .LIsHitInBetSelection_Case6_7_8_9_11_12_13_14 @ case 9
 	.4byte .LIsHitInBetSelection_Case5_10_15 @ case 10
-	.4byte _08142340 @ case 11
-	.4byte _08142340 @ case 12
-	.4byte _08142340 @ case 13
-	.4byte _08142340 @ case 14
+	.4byte .LIsHitInBetSelection_Case6_7_8_9_11_12_13_14 @ case 11
+	.4byte .LIsHitInBetSelection_Case6_7_8_9_11_12_13_14 @ case 12
+	.4byte .LIsHitInBetSelection_Case6_7_8_9_11_12_13_14 @ case 13
+	.4byte .LIsHitInBetSelection_Case6_7_8_9_11_12_13_14 @ case 14
 	.4byte .LIsHitInBetSelection_Case5_10_15 @ case 15
 .LIsHitInBetSelection_Case0:
 	movs r0, #3
@@ -3961,7 +3961,7 @@ _081422D8: @ jump table
 _0814233C:
 	movs r0, #1
 	b _08142346
-_08142340:
+.LIsHitInBetSelection_Case6_7_8_9_11_12_13_14:
 	cmp r3, r2
 	beq _0814233C
 _08142344:
@@ -4319,7 +4319,7 @@ DrawGridBackground: @ 0x081425C4
 	movs r3, #7
 	bl sub_08152034
 	cmp r5, #0xf
-	bhi _081426C4
+	bhi .LDrawGridBackground_Case6_7_8_9_11_12_13_14
 	lsls r0, r5, #2
 	ldr r1, _0814261C
 	adds r0, r0, r1
@@ -4331,21 +4331,21 @@ _08142614: .4byte 0x0000117C
 _08142618: .4byte 0x0000397C
 _0814261C: .4byte 0x08142620
 _08142620: @ jump table
-	.4byte _08142800 @ case 0
+	.4byte .LDrawGridBackground_Case0 @ case 0
 	.4byte .LDrawGridBackground_Case1_2_3_4 @ case 1
 	.4byte .LDrawGridBackground_Case1_2_3_4 @ case 2
 	.4byte .LDrawGridBackground_Case1_2_3_4 @ case 3
 	.4byte .LDrawGridBackground_Case1_2_3_4 @ case 4
 	.4byte .LDrawGridBackground_Case5_10_15 @ case 5
-	.4byte _081426C4 @ case 6
-	.4byte _081426C4 @ case 7
-	.4byte _081426C4 @ case 8
-	.4byte _081426C4 @ case 9
+	.4byte .LDrawGridBackground_Case6_7_8_9_11_12_13_14 @ case 6
+	.4byte .LDrawGridBackground_Case6_7_8_9_11_12_13_14 @ case 7
+	.4byte .LDrawGridBackground_Case6_7_8_9_11_12_13_14 @ case 8
+	.4byte .LDrawGridBackground_Case6_7_8_9_11_12_13_14 @ case 9
 	.4byte .LDrawGridBackground_Case5_10_15 @ case 10
-	.4byte _081426C4 @ case 11
-	.4byte _081426C4 @ case 12
-	.4byte _081426C4 @ case 13
-	.4byte _081426C4 @ case 14
+	.4byte .LDrawGridBackground_Case6_7_8_9_11_12_13_14 @ case 11
+	.4byte .LDrawGridBackground_Case6_7_8_9_11_12_13_14 @ case 12
+	.4byte .LDrawGridBackground_Case6_7_8_9_11_12_13_14 @ case 13
+	.4byte .LDrawGridBackground_Case6_7_8_9_11_12_13_14 @ case 14
 	.4byte .LDrawGridBackground_Case5_10_15 @ case 15
 .LDrawGridBackground_Case1_2_3_4:
 	movs r0, #4
@@ -4401,7 +4401,7 @@ _081426AA:
 	cmp r0, r1
 	blo _081426AA
 	b _081426CC
-_081426C4:
+.LDrawGridBackground_Case6_7_8_9_11_12_13_14:
 	movs r2, #1
 	str r2, [sp, #0x18]
 	add r0, sp, #0x10
@@ -4415,7 +4415,7 @@ _081426CC:
 	ldr r1, [sp, #0x18]
 	cmp r0, r1
 	blo _081426DE
-	b _08142800
+	b .LDrawGridBackground_Case0
 _081426DE:
 	mov r2, sp
 	adds r2, #0xe
@@ -4563,9 +4563,9 @@ _081427EE:
 	ldrb r0, [r2]
 	ldr r1, [sp, #0x18]
 	cmp r0, r1
-	bhs _08142800
+	bhs .LDrawGridBackground_Case0
 	b _081426F0
-_08142800:
+.LDrawGridBackground_Case0:
 	add sp, #0x2c
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -6595,7 +6595,7 @@ SetBallCounterNumLeft: @ 0x081437F8
 _08143812:
 	cmp r2, #6
 	bls _08143818
-	b _08143974
+	b .LSetBallCounterNumLeft_Case0
 _08143818:
 	lsls r0, r2, #2
 	ldr r1, _08143828
@@ -6606,7 +6606,7 @@ _08143818:
 _08143824: .4byte 0x0203A854
 _08143828: .4byte 0x0814382C
 _0814382C: @ jump table
-	.4byte _08143974 @ case 0
+	.4byte .LSetBallCounterNumLeft_Case0 @ case 0
 	.4byte .LSetBallCounterNumLeft_Case1 @ case 1
 	.4byte .LSetBallCounterNumLeft_Case2 @ case 2
 	.4byte .LSetBallCounterNumLeft_Case3 @ case 3
@@ -6766,7 +6766,7 @@ _08143952:
 _08143968: .4byte 0x020205AC
 _0814396C: .4byte 0x000003FF
 _08143970: .4byte 0xFFFFFC00
-_08143974:
+.LSetBallCounterNumLeft_Case0:
 	movs r4, #0
 	lsls r7, r6, #2
 	ldr r6, _081439CC

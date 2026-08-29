@@ -602,7 +602,7 @@ Chat_AskQuitChatting: @ 0x0801E064
 	adds r2, r1, #0
 	cmp r0, #0xa
 	bls _0801E074
-	b _0801E27C
+	b .LChat_AskQuitChatting_Case6_7
 _0801E074:
 	lsls r0, r0, #2
 	ldr r1, _0801E084
@@ -619,8 +619,8 @@ _0801E088: @ jump table
 	.4byte .LChat_AskQuitChatting_Case3 @ case 3
 	.4byte .LChat_AskQuitChatting_Case4 @ case 4
 	.4byte .LChat_AskQuitChatting_Case5 @ case 5
-	.4byte _0801E27C @ case 6
-	.4byte _0801E27C @ case 7
+	.4byte .LChat_AskQuitChatting_Case6_7 @ case 6
+	.4byte .LChat_AskQuitChatting_Case6_7 @ case 7
 	.4byte .LChat_AskQuitChatting_Case8 @ case 8
 	.4byte .LChat_AskQuitChatting_Case9 @ case 9
 	.4byte .LChat_AskQuitChatting_Case10 @ case 10
@@ -632,7 +632,7 @@ _0801E088: @ jump table
 	ldr r1, [r0]
 	movs r0, #1
 	strh r0, [r1, #6]
-	b _0801E27C
+	b .LChat_AskQuitChatting_Case6_7
 	.align 2, 0
 _0801E0C8: .4byte 0x02022938
 .LChat_AskQuitChatting_Case1:
@@ -641,13 +641,13 @@ _0801E0C8: .4byte 0x02022938
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0801E0DA
-	b _0801E27C
+	b .LChat_AskQuitChatting_Case6_7
 _0801E0DA:
 	ldr r0, _0801E0E4
 	ldr r1, [r0]
 	movs r0, #2
 	strh r0, [r1, #6]
-	b _0801E27C
+	b .LChat_AskQuitChatting_Case6_7
 	.align 2, 0
 _0801E0E4: .4byte 0x02022938
 .LChat_AskQuitChatting_Case2:
@@ -662,11 +662,11 @@ _0801E0E4: .4byte 0x02022938
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _0801E1BA
-	b _0801E27C
+	b .LChat_AskQuitChatting_Case6_7
 _0801E102:
 	cmp r1, #1
 	beq _0801E108
-	b _0801E27C
+	b .LChat_AskQuitChatting_Case6_7
 _0801E108:
 	b _0801E1BA
 _0801E10A:
@@ -685,7 +685,7 @@ _0801E10A:
 	ldr r1, [r4]
 	movs r0, #9
 	strh r0, [r1, #6]
-	b _0801E27C
+	b .LChat_AskQuitChatting_Case6_7
 	.align 2, 0
 _0801E130: .4byte 0x02022938
 _0801E134:
@@ -696,25 +696,25 @@ _0801E134:
 	ldr r1, [r4]
 	movs r0, #4
 	strh r0, [r1, #6]
-	b _0801E27C
+	b .LChat_AskQuitChatting_Case6_7
 .LChat_AskQuitChatting_Case3:
 	movs r0, #0
 	bl sub_0801F454
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0801E154
-	b _0801E27C
+	b .LChat_AskQuitChatting_Case6_7
 _0801E154:
 	movs r0, #1
 	bl SetChatFunction
-	b _0801E27C
+	b .LChat_AskQuitChatting_Case6_7
 .LChat_AskQuitChatting_Case9:
 	movs r0, #0
 	bl sub_0801F454
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0801E16A
-	b _0801E27C
+	b .LChat_AskQuitChatting_Case6_7
 _0801E16A:
 	movs r0, #0x14
 	movs r1, #0
@@ -723,7 +723,7 @@ _0801E16A:
 	ldr r1, [r0]
 	movs r0, #0xa
 	strh r0, [r1, #6]
-	b _0801E27C
+	b .LChat_AskQuitChatting_Case6_7
 	.align 2, 0
 _0801E17C: .4byte 0x02022938
 .LChat_AskQuitChatting_Case10:
@@ -732,13 +732,13 @@ _0801E17C: .4byte 0x02022938
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0801E18E
-	b _0801E27C
+	b .LChat_AskQuitChatting_Case6_7
 _0801E18E:
 	ldr r0, _0801E198
 	ldr r1, [r0]
 	movs r0, #8
 	strh r0, [r1, #6]
-	b _0801E27C
+	b .LChat_AskQuitChatting_Case6_7
 	.align 2, 0
 _0801E198: .4byte 0x02022938
 .LChat_AskQuitChatting_Case8:
@@ -753,10 +753,10 @@ _0801E198: .4byte 0x02022938
 	rsbs r0, r0, #0
 	cmp r5, r0
 	beq _0801E1BA
-	b _0801E27C
+	b .LChat_AskQuitChatting_Case6_7
 _0801E1B6:
 	cmp r5, #1
-	bne _0801E27C
+	bne .LChat_AskQuitChatting_Case6_7
 _0801E1BA:
 	movs r0, #7
 	movs r1, #0
@@ -765,7 +765,7 @@ _0801E1BA:
 	ldr r1, [r0]
 	movs r0, #3
 	strh r0, [r1, #6]
-	b _0801E27C
+	b .LChat_AskQuitChatting_Case6_7
 	.align 2, 0
 _0801E1CC: .4byte 0x02022938
 _0801E1D0:
@@ -783,7 +783,7 @@ _0801E1D0:
 	lsls r2, r2, #1
 	adds r0, r0, r2
 	strh r5, [r0]
-	b _0801E27C
+	b .LChat_AskQuitChatting_Case6_7
 	.align 2, 0
 _0801E1F4: .4byte 0x02022938
 .LChat_AskQuitChatting_Case4:
@@ -821,7 +821,7 @@ _0801E238:
 	ldr r0, _0801E244
 	ldrb r0, [r0]
 	cmp r0, #0
-	bne _0801E27C
+	bne .LChat_AskQuitChatting_Case6_7
 	b _0801E250
 	.align 2, 0
 _0801E244: .4byte 0x030031C4
@@ -833,7 +833,7 @@ _0801E244: .4byte 0x030031C4
 _0801E250:
 	movs r0, #9
 	bl SetChatFunction
-	b _0801E27C
+	b .LChat_AskQuitChatting_Case6_7
 	.align 2, 0
 _0801E258: .4byte 0x030031C4
 _0801E25C:
@@ -848,12 +848,12 @@ _0801E25C:
 	movs r1, #0x96
 	lsls r1, r1, #0x11
 	cmp r0, r1
-	bls _0801E27C
+	bls .LChat_AskQuitChatting_Case6_7
 	movs r0, #0
 	strh r0, [r2]
 	movs r0, #4
 	strh r0, [r3, #6]
-_0801E27C:
+.LChat_AskQuitChatting_Case6_7:
 	pop {r4, r5}
 	pop {r0}
 	bx r0

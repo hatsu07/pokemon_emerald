@@ -584,13 +584,13 @@ StringExpandPlaceholders: @ 0x08008BCC
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-_08008BD2:
+.LStringExpandPlaceholders_Case3_5_11_17_18_19_20:
 	ldrb r2, [r5]
 	adds r5, #1
 	adds r0, r2, #0
 	subs r0, #0xfa
 	cmp r0, #5
-	bhi _08008CA6
+	bhi .LStringExpandPlaceholders_Case0_1_4
 	lsls r0, r0, #2
 	ldr r1, _08008BE8
 	adds r0, r0, r1
@@ -599,11 +599,11 @@ _08008BD2:
 	.align 2, 0
 _08008BE8: .4byte 0x08008BEC
 _08008BEC: @ jump table
-	.4byte _08008CA6 @ case 0
-	.4byte _08008CA6 @ case 1
+	.4byte .LStringExpandPlaceholders_Case0_1_4 @ case 0
+	.4byte .LStringExpandPlaceholders_Case0_1_4 @ case 1
 	.4byte .LStringExpandPlaceholders_Case2 @ case 2
 	.4byte .LStringExpandPlaceholders_Case3 @ case 3
-	.4byte _08008CA6 @ case 4
+	.4byte .LStringExpandPlaceholders_Case0_1_4 @ case 4
 	.4byte .LStringExpandPlaceholders_Case5 @ case 5
 .LStringExpandPlaceholders_Case3:
 	ldrb r0, [r5]
@@ -613,7 +613,7 @@ _08008BEC: @ jump table
 	adds r0, r4, #0
 	bl StringExpandPlaceholders
 	adds r4, r0, #0
-	b _08008BD2
+	b .LStringExpandPlaceholders_Case3_5_11_17_18_19_20
 .LStringExpandPlaceholders_Case2:
 	strb r2, [r4]
 	adds r4, #1
@@ -623,7 +623,7 @@ _08008BEC: @ jump table
 	adds r4, #1
 	subs r0, r2, #4
 	cmp r0, #0x14
-	bhi _08008C9C
+	bhi .LStringExpandPlaceholders_Case1_2_4_6_8_9_10_12_13_14_15_16
 	lsls r0, r0, #2
 	ldr r1, _08008C34
 	adds r0, r0, r1
@@ -633,26 +633,26 @@ _08008BEC: @ jump table
 _08008C34: .4byte 0x08008C38
 _08008C38: @ jump table
 	.4byte .LStringExpandPlaceholders_Case0 @ case 0
-	.4byte _08008C9C @ case 1
-	.4byte _08008C9C @ case 2
-	.4byte _08008BD2 @ case 3
-	.4byte _08008C9C @ case 4
-	.4byte _08008BD2 @ case 5
-	.4byte _08008C9C @ case 6
+	.4byte .LStringExpandPlaceholders_Case1_2_4_6_8_9_10_12_13_14_15_16 @ case 1
+	.4byte .LStringExpandPlaceholders_Case1_2_4_6_8_9_10_12_13_14_15_16 @ case 2
+	.4byte .LStringExpandPlaceholders_Case3_5_11_17_18_19_20 @ case 3
+	.4byte .LStringExpandPlaceholders_Case1_2_4_6_8_9_10_12_13_14_15_16 @ case 4
+	.4byte .LStringExpandPlaceholders_Case3_5_11_17_18_19_20 @ case 5
+	.4byte .LStringExpandPlaceholders_Case1_2_4_6_8_9_10_12_13_14_15_16 @ case 6
 	.4byte .LStringExpandPlaceholders_Case7 @ case 7
-	.4byte _08008C9C @ case 8
-	.4byte _08008C9C @ case 9
-	.4byte _08008C9C @ case 10
-	.4byte _08008BD2 @ case 11
-	.4byte _08008C9C @ case 12
-	.4byte _08008C9C @ case 13
-	.4byte _08008C9C @ case 14
-	.4byte _08008C9C @ case 15
-	.4byte _08008C9C @ case 16
-	.4byte _08008BD2 @ case 17
-	.4byte _08008BD2 @ case 18
-	.4byte _08008BD2 @ case 19
-	.4byte _08008BD2 @ case 20
+	.4byte .LStringExpandPlaceholders_Case1_2_4_6_8_9_10_12_13_14_15_16 @ case 8
+	.4byte .LStringExpandPlaceholders_Case1_2_4_6_8_9_10_12_13_14_15_16 @ case 9
+	.4byte .LStringExpandPlaceholders_Case1_2_4_6_8_9_10_12_13_14_15_16 @ case 10
+	.4byte .LStringExpandPlaceholders_Case3_5_11_17_18_19_20 @ case 11
+	.4byte .LStringExpandPlaceholders_Case1_2_4_6_8_9_10_12_13_14_15_16 @ case 12
+	.4byte .LStringExpandPlaceholders_Case1_2_4_6_8_9_10_12_13_14_15_16 @ case 13
+	.4byte .LStringExpandPlaceholders_Case1_2_4_6_8_9_10_12_13_14_15_16 @ case 14
+	.4byte .LStringExpandPlaceholders_Case1_2_4_6_8_9_10_12_13_14_15_16 @ case 15
+	.4byte .LStringExpandPlaceholders_Case1_2_4_6_8_9_10_12_13_14_15_16 @ case 16
+	.4byte .LStringExpandPlaceholders_Case3_5_11_17_18_19_20 @ case 17
+	.4byte .LStringExpandPlaceholders_Case3_5_11_17_18_19_20 @ case 18
+	.4byte .LStringExpandPlaceholders_Case3_5_11_17_18_19_20 @ case 19
+	.4byte .LStringExpandPlaceholders_Case3_5_11_17_18_19_20 @ case 20
 .LStringExpandPlaceholders_Case0:
 	ldrb r0, [r5]
 	strb r0, [r4]
@@ -663,16 +663,16 @@ _08008C38: @ jump table
 	strb r0, [r4]
 	adds r5, #1
 	adds r4, #1
-_08008C9C:
+.LStringExpandPlaceholders_Case1_2_4_6_8_9_10_12_13_14_15_16:
 	ldrb r0, [r5]
 	strb r0, [r4]
 	adds r5, #1
 	adds r4, #1
-	b _08008BD2
-_08008CA6:
+	b .LStringExpandPlaceholders_Case3_5_11_17_18_19_20
+.LStringExpandPlaceholders_Case0_1_4:
 	strb r2, [r4]
 	adds r4, #1
-	b _08008BD2
+	b .LStringExpandPlaceholders_Case3_5_11_17_18_19_20
 .LStringExpandPlaceholders_Case5:
 	movs r0, #0xff
 	strb r0, [r4]

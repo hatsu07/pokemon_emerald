@@ -102,7 +102,7 @@ Task_MapNamePopUpWindow: @ 0x080D4100
 	ldrsh r1, [r4, r2]
 	adds r3, r0, #0
 	cmp r1, #6
-	bhi _080D41EA
+	bhi .LTask_MapNamePopUpWindow_Case3
 	lsls r0, r1, #2
 	ldr r1, _080D4128
 	adds r0, r0, r1
@@ -115,7 +115,7 @@ _080D412C: @ jump table
 	.4byte .LTask_MapNamePopUpWindow_Case0 @ case 0
 	.4byte .LTask_MapNamePopUpWindow_Case1 @ case 1
 	.4byte .LTask_MapNamePopUpWindow_Case2 @ case 2
-	.4byte _080D41EA @ case 3
+	.4byte .LTask_MapNamePopUpWindow_Case3 @ case 3
 	.4byte .LTask_MapNamePopUpWindow_Case4 @ case 4
 	.4byte .LTask_MapNamePopUpWindow_Case5 @ case 5
 	.4byte .LTask_MapNamePopUpWindow_Case6 @ case 6
@@ -127,11 +127,11 @@ _080D412C: @ jump table
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	cmp r0, #0x1e
-	ble _080D41EA
+	ble .LTask_MapNamePopUpWindow_Case3
 	strh r1, [r4, #8]
 	strh r1, [r4, #0x10]
 	bl ShowMapNamePopUpWindow
-	b _080D41EA
+	b .LTask_MapNamePopUpWindow_Case3
 .LTask_MapNamePopUpWindow_Case0:
 	ldrh r0, [r4, #0xc]
 	subs r0, #2
@@ -139,7 +139,7 @@ _080D412C: @ jump table
 	strh r0, [r4, #0xc]
 	lsls r0, r0, #0x10
 	cmp r0, #0
-	bgt _080D41EA
+	bgt .LTask_MapNamePopUpWindow_Case3
 	strh r2, [r4, #0xc]
 	movs r0, #1
 	strh r0, [r4, #8]
@@ -150,7 +150,7 @@ _080D412C: @ jump table
 	lsls r0, r0, #3
 	adds r0, r0, r3
 	strh r2, [r0, #0xa]
-	b _080D41EA
+	b .LTask_MapNamePopUpWindow_Case3
 	.align 2, 0
 _080D4188: .4byte 0x02039A74
 .LTask_MapNamePopUpWindow_Case1:
@@ -160,12 +160,12 @@ _080D4188: .4byte 0x02039A74
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	cmp r0, #0x78
-	ble _080D41EA
+	ble .LTask_MapNamePopUpWindow_Case3
 	movs r0, #0
 	strh r0, [r4, #0xa]
 	movs r0, #2
 	strh r0, [r4, #8]
-	b _080D41EA
+	b .LTask_MapNamePopUpWindow_Case3
 .LTask_MapNamePopUpWindow_Case2:
 	ldrh r0, [r4, #0xc]
 	adds r0, #2
@@ -174,7 +174,7 @@ _080D4188: .4byte 0x02039A74
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	cmp r0, #0x27
-	ble _080D41EA
+	ble .LTask_MapNamePopUpWindow_Case3
 	movs r0, #0x28
 	strh r0, [r4, #0xc]
 	movs r2, #0xe
@@ -185,7 +185,7 @@ _080D4188: .4byte 0x02039A74
 	strh r0, [r4, #8]
 	strh r1, [r4, #0x10]
 	strh r1, [r4, #0xe]
-	b _080D41EA
+	b .LTask_MapNamePopUpWindow_Case3
 _080D41CA:
 	movs r0, #4
 	strh r0, [r4, #8]
@@ -198,11 +198,11 @@ _080D41CA:
 	bl DrawStdWindowFrame
 	movs r0, #5
 	strh r0, [r4, #8]
-	b _080D41EA
+	b .LTask_MapNamePopUpWindow_Case3
 .LTask_MapNamePopUpWindow_Case5:
 	bl HideMapNamePopUpWindow
 	b _080D41F2
-_080D41EA:
+.LTask_MapNamePopUpWindow_Case3:
 	ldrh r1, [r4, #0xc]
 	movs r0, #0x12
 	bl SetGpuReg

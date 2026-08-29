@@ -65,7 +65,7 @@ CableCarMainCallback_Setup: @ 0x0814FCA4
 	ldrb r0, [r0]
 	adds r6, r1, #0
 	cmp r0, #9
-	bhi _0814FCFC
+	bhi .LCableCarMainCallback_Setup_Case0
 	lsls r0, r0, #2
 	ldr r1, _0814FCD0
 	adds r0, r0, r1
@@ -75,7 +75,7 @@ CableCarMainCallback_Setup: @ 0x0814FCA4
 _0814FCCC: .4byte 0x03002360
 _0814FCD0: .4byte 0x0814FCD4
 _0814FCD4: @ jump table
-	.4byte _0814FCFC @ case 0
+	.4byte .LCableCarMainCallback_Setup_Case0 @ case 0
 	.4byte .LCableCarMainCallback_Setup_Case1 @ case 1
 	.4byte .LCableCarMainCallback_Setup_Case2 @ case 2
 	.4byte .LCableCarMainCallback_Setup_Case3 @ case 3
@@ -85,7 +85,7 @@ _0814FCD4: @ jump table
 	.4byte .LCableCarMainCallback_Setup_Case7 @ case 7
 	.4byte .LCableCarMainCallback_Setup_Case8 @ case 8
 	.4byte .LCableCarMainCallback_Setup_Case9 @ case 9
-_0814FCFC:
+.LCableCarMainCallback_Setup_Case0:
 	movs r0, #0
 	bl SetVBlankCallback
 	movs r0, #0

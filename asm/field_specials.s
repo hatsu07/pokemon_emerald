@@ -1165,7 +1165,7 @@ _081385B8:
 	adds r0, r0, r1
 	cmp r0, #0x37
 	bls _081385CA
-	b _081387A4
+	b .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53
 _081385CA:
 	lsls r0, r0, #2
 	ldr r1, _081385D8
@@ -1177,59 +1177,59 @@ _081385D4: .4byte 0xFFFFFDE6
 _081385D8: .4byte 0x081385DC
 _081385DC: @ jump table
 	.4byte .LMauvilleGymSpecial2_Case0 @ case 0
-	.4byte _081387A4 @ case 1
-	.4byte _081387A4 @ case 2
-	.4byte _081387A4 @ case 3
-	.4byte _081387A4 @ case 4
-	.4byte _081387A4 @ case 5
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 1
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 2
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 3
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 4
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 5
 	.4byte .LMauvilleGymSpecial2_Case6 @ case 6
 	.4byte .LMauvilleGymSpecial2_Case7 @ case 7
 	.4byte .LMauvilleGymSpecial2_Case8 @ case 8
 	.4byte .LMauvilleGymSpecial2_Case9 @ case 9
-	.4byte _081387A4 @ case 10
-	.4byte _081387A4 @ case 11
-	.4byte _081387A4 @ case 12
-	.4byte _081387A4 @ case 13
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 10
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 11
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 12
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 13
 	.4byte .LMauvilleGymSpecial2_Case14 @ case 14
 	.4byte .LMauvilleGymSpecial2_Case15 @ case 15
 	.4byte .LMauvilleGymSpecial2_Case16 @ case 16
 	.4byte .LMauvilleGymSpecial2_Case17 @ case 17
-	.4byte _081387A4 @ case 18
-	.4byte _081387A4 @ case 19
-	.4byte _081387A4 @ case 20
-	.4byte _081387A4 @ case 21
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 18
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 19
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 20
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 21
 	.4byte .LMauvilleGymSpecial2_Case22 @ case 22
 	.4byte .LMauvilleGymSpecial2_Case23 @ case 23
 	.4byte .LMauvilleGymSpecial2_Case24 @ case 24
 	.4byte .LMauvilleGymSpecial2_Case25 @ case 25
-	.4byte _081387A4 @ case 26
-	.4byte _081387A4 @ case 27
-	.4byte _081387A4 @ case 28
-	.4byte _081387A4 @ case 29
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 26
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 27
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 28
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 29
 	.4byte .LMauvilleGymSpecial2_Case30 @ case 30
 	.4byte .LMauvilleGymSpecial2_Case31 @ case 31
 	.4byte .LMauvilleGymSpecial2_Case32 @ case 32
 	.4byte .LMauvilleGymSpecial2_Case33 @ case 33
-	.4byte _081387A4 @ case 34
-	.4byte _081387A4 @ case 35
-	.4byte _081387A4 @ case 36
-	.4byte _081387A4 @ case 37
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 34
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 35
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 36
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 37
 	.4byte .LMauvilleGymSpecial2_Case38 @ case 38
 	.4byte .LMauvilleGymSpecial2_Case39 @ case 39
 	.4byte .LMauvilleGymSpecial2_Case40 @ case 40
 	.4byte .LMauvilleGymSpecial2_Case41 @ case 41
-	.4byte _081387A4 @ case 42
-	.4byte _081387A4 @ case 43
-	.4byte _081387A4 @ case 44
-	.4byte _081387A4 @ case 45
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 42
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 43
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 44
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 45
 	.4byte .LMauvilleGymSpecial2_Case46 @ case 46
 	.4byte .LMauvilleGymSpecial2_Case47 @ case 47
-	.4byte _081387A4 @ case 48
-	.4byte _081387A4 @ case 49
-	.4byte _081387A4 @ case 50
-	.4byte _081387A4 @ case 51
-	.4byte _081387A4 @ case 52
-	.4byte _081387A4 @ case 53
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 48
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 49
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 50
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 51
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 52
+	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 53
 	.4byte .LMauvilleGymSpecial2_Case54 @ case 54
 	.4byte .LMauvilleGymSpecial2_Case55 @ case 55
 .LMauvilleGymSpecial2_Case6:
@@ -1362,13 +1362,13 @@ _08138790:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MapGridSetMetatileIdAt
-	b _081387A4
+	b .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53
 .LMauvilleGymSpecial2_Case54:
 	ldr r2, _081387BC
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MapGridSetMetatileIdAt
-_081387A4:
+.LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53:
 	adds r4, #1
 	cmp r4, #0xf
 	bgt _081387AC
@@ -1412,7 +1412,7 @@ _081387DE:
 	adds r0, r0, r1
 	cmp r0, #0x30
 	bls _081387F0
-	b _0813893A
+	b .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47
 _081387F0:
 	lsls r0, r0, #2
 	ldr r1, _08138808
@@ -1429,50 +1429,50 @@ _0813880C: @ jump table
 	.4byte .LMauvilleGymSpecial3_Case1 @ case 1
 	.4byte .LMauvilleGymSpecial3_Case2 @ case 2
 	.4byte .LMauvilleGymSpecial3_Case3 @ case 3
-	.4byte _0813893A @ case 4
-	.4byte _0813893A @ case 5
-	.4byte _0813893A @ case 6
-	.4byte _0813893A @ case 7
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 4
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 5
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 6
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 7
 	.4byte .LMauvilleGymSpecial3_Case8 @ case 8
 	.4byte .LMauvilleGymSpecial3_Case9 @ case 9
 	.4byte .LMauvilleGymSpecial3_Case10 @ case 10
 	.4byte .LMauvilleGymSpecial3_Case11 @ case 11
-	.4byte _0813893A @ case 12
-	.4byte _0813893A @ case 13
-	.4byte _0813893A @ case 14
-	.4byte _0813893A @ case 15
-	.4byte _0813893A @ case 16
-	.4byte _0813893A @ case 17
-	.4byte _0813893A @ case 18
-	.4byte _0813893A @ case 19
-	.4byte _0813893A @ case 20
-	.4byte _0813893A @ case 21
-	.4byte _0813893A @ case 22
-	.4byte _0813893A @ case 23
-	.4byte _0813893A @ case 24
-	.4byte _0813893A @ case 25
-	.4byte _0813893A @ case 26
-	.4byte _0813893A @ case 27
-	.4byte _0813893A @ case 28
-	.4byte _0813893A @ case 29
-	.4byte _0813893A @ case 30
-	.4byte _0813893A @ case 31
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 12
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 13
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 14
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 15
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 16
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 17
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 18
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 19
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 20
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 21
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 22
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 23
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 24
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 25
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 26
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 27
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 28
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 29
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 30
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 31
 	.4byte .LMauvilleGymSpecial3_Case32 @ case 32
 	.4byte .LMauvilleGymSpecial3_Case33 @ case 33
-	.4byte _0813893A @ case 34
-	.4byte _0813893A @ case 35
-	.4byte _0813893A @ case 36
-	.4byte _0813893A @ case 37
-	.4byte _0813893A @ case 38
-	.4byte _0813893A @ case 39
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 34
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 35
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 36
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 37
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 38
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 39
 	.4byte .LMauvilleGymSpecial3_Case40_41 @ case 40
 	.4byte .LMauvilleGymSpecial3_Case40_41 @ case 41
-	.4byte _0813893A @ case 42
-	.4byte _0813893A @ case 43
-	.4byte _0813893A @ case 44
-	.4byte _0813893A @ case 45
-	.4byte _0813893A @ case 46
-	.4byte _0813893A @ case 47
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 42
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 43
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 44
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 45
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 46
+	.4byte .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47 @ case 47
 	.4byte .LMauvilleGymSpecial3_Case48 @ case 48
 .LMauvilleGymSpecial3_Case0:
 	movs r2, #0x8c
@@ -1528,7 +1528,7 @@ _08138922:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MapGridSetMetatileIdAt
-	b _0813893A
+	b .LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47
 	.align 2, 0
 _0813892C: .4byte 0x0000021A
 .LMauvilleGymSpecial3_Case48:
@@ -1536,7 +1536,7 @@ _0813892C: .4byte 0x0000021A
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl MapGridSetMetatileIdAt
-_0813893A:
+.LMauvilleGymSpecial3_Case4_5_6_7_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_34_35_36_37_38_39_42_43_44_45_46_47:
 	adds r4, #1
 	cmp r4, #0xf
 	bgt _08138942
@@ -3855,7 +3855,7 @@ SetDepartmentStoreFloorVar: @ 0x08139A08
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #5
-	bhi _08139A58
+	bhi .LSetDepartmentStoreFloorVar_Case0
 	lsls r0, r0, #2
 	ldr r1, _08139A28
 	adds r0, r0, r1
@@ -3865,7 +3865,7 @@ SetDepartmentStoreFloorVar: @ 0x08139A08
 _08139A24: .4byte 0x03005AEC
 _08139A28: .4byte 0x08139A2C
 _08139A2C: @ jump table
-	.4byte _08139A58 @ case 0
+	.4byte .LSetDepartmentStoreFloorVar_Case0 @ case 0
 	.4byte .LSetDepartmentStoreFloorVar_Case1 @ case 1
 	.4byte .LSetDepartmentStoreFloorVar_Case2 @ case 2
 	.4byte .LSetDepartmentStoreFloorVar_Case3 @ case 3
@@ -3886,7 +3886,7 @@ _08139A2C: @ jump table
 .LSetDepartmentStoreFloorVar_Case5:
 	movs r1, #0xf
 	b _08139A5A
-_08139A58:
+.LSetDepartmentStoreFloorVar_Case0:
 	movs r1, #4
 _08139A5A:
 	ldr r0, _08139A64
@@ -8450,7 +8450,7 @@ BufferStreakTrainerText: @ 0x0813BDEC
 	ldrh r0, [r0]
 	subs r0, #8
 	cmp r0, #7
-	bhi _0813BE4C
+	bhi .LBufferStreakTrainerText_Case0_1_7
 	lsls r0, r0, #2
 	ldr r1, _0813BE0C
 	adds r0, r0, r1
@@ -8460,34 +8460,34 @@ BufferStreakTrainerText: @ 0x0813BDEC
 _0813BE08: .4byte 0x02037280
 _0813BE0C: .4byte 0x0813BE10
 _0813BE10: @ jump table
-	.4byte _0813BE4C @ case 0
-	.4byte _0813BE4C @ case 1
+	.4byte .LBufferStreakTrainerText_Case0_1_7 @ case 0
+	.4byte .LBufferStreakTrainerText_Case0_1_7 @ case 1
 	.4byte .LBufferStreakTrainerText_Case2 @ case 2
 	.4byte .LBufferStreakTrainerText_Case3 @ case 3
 	.4byte .LBufferStreakTrainerText_Case4 @ case 4
 	.4byte .LBufferStreakTrainerText_Case5 @ case 5
 	.4byte .LBufferStreakTrainerText_Case6 @ case 6
-	.4byte _0813BE4C @ case 7
+	.4byte .LBufferStreakTrainerText_Case0_1_7 @ case 7
 .LBufferStreakTrainerText_Case2:
 	movs r3, #0
 	movs r2, #3
-	b _0813BE4C
+	b .LBufferStreakTrainerText_Case0_1_7
 .LBufferStreakTrainerText_Case3:
 	movs r3, #0
 	movs r2, #1
-	b _0813BE4C
+	b .LBufferStreakTrainerText_Case0_1_7
 .LBufferStreakTrainerText_Case4:
 	movs r3, #1
 	movs r2, #0
-	b _0813BE4C
+	b .LBufferStreakTrainerText_Case0_1_7
 .LBufferStreakTrainerText_Case5:
 	movs r3, #0
 	movs r2, #4
-	b _0813BE4C
+	b .LBufferStreakTrainerText_Case0_1_7
 .LBufferStreakTrainerText_Case6:
 	movs r3, #1
 	movs r2, #5
-_0813BE4C:
+.LBufferStreakTrainerText_Case0_1_7:
 	ldr r0, _0813BE60
 	ldr r0, [r0]
 	ldr r1, _0813BE64
@@ -8513,7 +8513,7 @@ BufferFanClubTrainerName_: @ 0x0813BE68
 	cmp r0, #0xff
 	bne _0813BF1C
 	cmp r2, #5
-	bhi _0813BF08
+	bhi .LBufferFanClubTrainerName__Case0
 	lsls r0, r2, #2
 	ldr r1, _0813BE88
 	adds r0, r0, r1
@@ -8522,7 +8522,7 @@ BufferFanClubTrainerName_: @ 0x0813BE68
 	.align 2, 0
 _0813BE88: .4byte 0x0813BE8C
 _0813BE8C: @ jump table
-	.4byte _0813BF08 @ case 0
+	.4byte .LBufferFanClubTrainerName__Case0 @ case 0
 	.4byte .LBufferFanClubTrainerName__Case1 @ case 1
 	.4byte .LBufferFanClubTrainerName__Case2 @ case 2
 	.4byte .LBufferFanClubTrainerName__Case3 @ case 3
@@ -8568,7 +8568,7 @@ _0813BEF0: .4byte 0x085CA9F3
 	.align 2, 0
 _0813BF00: .4byte 0x02021C40
 _0813BF04: .4byte 0x085CA9F7
-_0813BF08:
+.LBufferFanClubTrainerName__Case0:
 	ldr r0, _0813BF14
 	ldr r1, _0813BF18
 	bl StringCopy

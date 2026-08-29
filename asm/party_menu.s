@@ -2557,7 +2557,7 @@ _081B10FC:
 	subs r0, #3
 	cmp r0, #0xa
 	bls _081B1108
-	b _081B1262
+	b .LHandleChooseMonSelection_Case1_6
 _081B1108:
 	lsls r0, r0, #2
 	ldr r1, _081B1118
@@ -2569,12 +2569,12 @@ _081B1114: .4byte 0x0203CB94
 _081B1118: .4byte 0x081B111C
 _081B111C: @ jump table
 	.4byte .LHandleChooseMonSelection_Case0 @ case 0
-	.4byte _081B1262 @ case 1
+	.4byte .LHandleChooseMonSelection_Case1_6 @ case 1
 	.4byte .LHandleChooseMonSelection_Case2_3 @ case 2
 	.4byte .LHandleChooseMonSelection_Case2_3 @ case 3
 	.4byte .LHandleChooseMonSelection_Case4 @ case 4
 	.4byte .LHandleChooseMonSelection_Case5 @ case 5
-	.4byte _081B1262 @ case 6
+	.4byte .LHandleChooseMonSelection_Case1_6 @ case 6
 	.4byte .LHandleChooseMonSelection_Case7 @ case 7
 	.4byte .LHandleChooseMonSelection_Case8 @ case 8
 	.4byte .LHandleChooseMonSelection_Case9 @ case 9
@@ -2703,7 +2703,7 @@ _081B122C: .4byte 0x0203CB90
 	adds r0, r5, #0
 	bl TryEnterMonForMinigame
 	b _081B126E
-_081B1262:
+.LHandleChooseMonSelection_Case1_6:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r5, #0
@@ -6795,7 +6795,7 @@ GetPartyMenuActionsType: @ 0x081B31DC
 	lsrs r0, r0, #0x1c
 	adds r2, r1, #0
 	cmp r0, #0xc
-	bhi _081B329E
+	bhi .LGetPartyMenuActionsType_Case2_3_5_7_11
 	lsls r0, r0, #2
 	ldr r1, _081B31FC
 	adds r0, r0, r1
@@ -6807,16 +6807,16 @@ _081B31FC: .4byte 0x081B3200
 _081B3200: @ jump table
 	.4byte .LGetPartyMenuActionsType_Case0 @ case 0
 	.4byte .LGetPartyMenuActionsType_Case1 @ case 1
-	.4byte _081B329E @ case 2
-	.4byte _081B329E @ case 3
+	.4byte .LGetPartyMenuActionsType_Case2_3_5_7_11 @ case 2
+	.4byte .LGetPartyMenuActionsType_Case2_3_5_7_11 @ case 3
 	.4byte .LGetPartyMenuActionsType_Case4 @ case 4
-	.4byte _081B329E @ case 5
+	.4byte .LGetPartyMenuActionsType_Case2_3_5_7_11 @ case 5
 	.4byte .LGetPartyMenuActionsType_Case6 @ case 6
-	.4byte _081B329E @ case 7
+	.4byte .LGetPartyMenuActionsType_Case2_3_5_7_11 @ case 7
 	.4byte .LGetPartyMenuActionsType_Case8 @ case 8
 	.4byte .LGetPartyMenuActionsType_Case9 @ case 9
 	.4byte .LGetPartyMenuActionsType_Case10 @ case 10
-	.4byte _081B329E @ case 11
+	.4byte .LGetPartyMenuActionsType_Case2_3_5_7_11 @ case 11
 	.4byte .LGetPartyMenuActionsType_Case12 @ case 12
 .LGetPartyMenuActionsType_Case0:
 	bl InMultiBattleRoom
@@ -6828,7 +6828,7 @@ _081B3200: @ jump table
 	movs r1, #0x2d
 	bl GetMonData
 	cmp r0, #0
-	beq _081B329E
+	beq .LGetPartyMenuActionsType_Case2_3_5_7_11
 _081B324C:
 	movs r1, #1
 	b _081B32A0
@@ -6877,7 +6877,7 @@ _081B3278:
 .LGetPartyMenuActionsType_Case12:
 	movs r1, #0xd
 	b _081B32A0
-_081B329E:
+.LGetPartyMenuActionsType_Case2_3_5_7_11:
 	movs r1, #0
 _081B32A0:
 	adds r0, r1, #0
@@ -10655,7 +10655,7 @@ _081B51C4:
 _081B51DA:
 	subs r0, r4, #5
 	cmp r0, #7
-	bhi _081B52C4
+	bhi .LCursorCb_FieldMove_Case1_2_5
 	lsls r0, r0, #2
 	ldr r1, _081B51F0
 	adds r0, r0, r1
@@ -10666,11 +10666,11 @@ _081B51EC: .4byte 0x085E1654
 _081B51F0: .4byte 0x081B51F4
 _081B51F4: @ jump table
 	.4byte .LCursorCb_FieldMove_Case0 @ case 0
-	.4byte _081B52C4 @ case 1
-	.4byte _081B52C4 @ case 2
+	.4byte .LCursorCb_FieldMove_Case1_2_5 @ case 1
+	.4byte .LCursorCb_FieldMove_Case1_2_5 @ case 2
 	.4byte .LCursorCb_FieldMove_Case3 @ case 3
 	.4byte .LCursorCb_FieldMove_Case4 @ case 4
-	.4byte _081B52C4 @ case 5
+	.4byte .LCursorCb_FieldMove_Case1_2_5 @ case 5
 	.4byte .LCursorCb_FieldMove_Case6_7 @ case 6
 	.4byte .LCursorCb_FieldMove_Case6_7 @ case 7
 .LCursorCb_FieldMove_Case6_7:
@@ -10749,7 +10749,7 @@ _081B52B0: .4byte 0x0203CB90
 	.align 2, 0
 _081B52BC: .4byte 0x0203CB94
 _081B52C0: .4byte 0x0812469D
-_081B52C4:
+.LCursorCb_FieldMove_Case1_2_5:
 	ldr r1, _081B52D4
 	ldr r0, _081B52D8
 _081B52C8:
@@ -12494,7 +12494,7 @@ GetMedicineItemEffectMessage: @ 0x081B5FB0
 	subs r0, #3
 	cmp r0, #0x12
 	bls _081B5FC6
-	b _081B615C
+	b .LGetMedicineItemEffectMessage_Case7_15
 _081B5FC6:
 	lsls r0, r0, #2
 	ldr r1, _081B5FD0
@@ -12511,7 +12511,7 @@ _081B5FD4: @ jump table
 	.4byte .LGetMedicineItemEffectMessage_Case4 @ case 4
 	.4byte .LGetMedicineItemEffectMessage_Case5 @ case 5
 	.4byte .LGetMedicineItemEffectMessage_Case6 @ case 6
-	.4byte _081B615C @ case 7
+	.4byte .LGetMedicineItemEffectMessage_Case7_15 @ case 7
 	.4byte .LGetMedicineItemEffectMessage_Case8 @ case 8
 	.4byte .LGetMedicineItemEffectMessage_Case9 @ case 9
 	.4byte .LGetMedicineItemEffectMessage_Case10 @ case 10
@@ -12519,7 +12519,7 @@ _081B5FD4: @ jump table
 	.4byte .LGetMedicineItemEffectMessage_Case12 @ case 12
 	.4byte .LGetMedicineItemEffectMessage_Case13 @ case 13
 	.4byte .LGetMedicineItemEffectMessage_Case14 @ case 14
-	.4byte _081B615C @ case 15
+	.4byte .LGetMedicineItemEffectMessage_Case7_15 @ case 15
 	.4byte .LGetMedicineItemEffectMessage_Case16_17 @ case 16
 	.4byte .LGetMedicineItemEffectMessage_Case16_17 @ case 17
 	.4byte .LGetMedicineItemEffectMessage_Case18 @ case 18
@@ -12652,7 +12652,7 @@ _081B6144: .4byte 0x085C9F3B
 	.align 2, 0
 _081B6154: .4byte 0x02021C7C
 _081B6158: .4byte 0x085C9F06
-_081B615C:
+.LGetMedicineItemEffectMessage_Case7_15:
 	ldr r0, _081B6168
 	ldr r1, _081B616C
 	bl StringExpandPlaceholders

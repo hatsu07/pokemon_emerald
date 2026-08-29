@@ -1538,7 +1538,7 @@ CB2_DoHallOfFamePC: @ 0x08173F78
 	adds r0, r0, r1
 	ldrb r0, [r0]
 	cmp r0, #5
-	bhi _08173FB4
+	bhi .LCB2_DoHallOfFamePC_Case0
 	lsls r0, r0, #2
 	ldr r1, _08173F98
 	adds r0, r0, r1
@@ -1548,13 +1548,13 @@ CB2_DoHallOfFamePC: @ 0x08173F78
 _08173F94: .4byte 0x03002360
 _08173F98: .4byte 0x08173F9C
 _08173F9C: @ jump table
-	.4byte _08173FB4 @ case 0
+	.4byte .LCB2_DoHallOfFamePC_Case0 @ case 0
 	.4byte .LCB2_DoHallOfFamePC_Case1 @ case 1
 	.4byte .LCB2_DoHallOfFamePC_Case2 @ case 2
 	.4byte .LCB2_DoHallOfFamePC_Case3 @ case 3
 	.4byte .LCB2_DoHallOfFamePC_Case4 @ case 4
 	.4byte .LCB2_DoHallOfFamePC_Case5 @ case 5
-_08173FB4:
+.LCB2_DoHallOfFamePC_Case0:
 	movs r0, #0
 	bl SetVBlankCallback
 	bl ClearVramOamPltt_LoadHofPal

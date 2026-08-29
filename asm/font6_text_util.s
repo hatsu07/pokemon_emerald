@@ -134,7 +134,7 @@ _081B9FE0:
 	ldrb r0, [r6, #9]
 	adds r0, r0, r1
 	strb r0, [r6, #9]
-_081B9FFE:
+.LFont6Func_Case6:
 	movs r0, #2
 	b _081BA302
 	.align 2, 0
@@ -167,7 +167,7 @@ _081BA02C: @ jump table
 	.4byte _081BA0CC @ case 3
 	.4byte _081BA118 @ case 4
 	.4byte _081BA11E @ case 5
-	.4byte _081B9FFE @ case 6
+	.4byte .LFont6Func_Case6 @ case 6
 	.4byte .LFont6Func_Case7 @ case 7
 	.4byte .LFont6Func_Case8 @ case 8
 	.4byte .LFont6Func_Case9 @ case 9
@@ -267,7 +267,7 @@ _081BA10A:
 	lsrs r2, r2, #0x1c
 _081BA112:
 	bl GenerateFontHalfRowLookupTable
-	b _081B9FFE
+	b .LFont6Func_Case6
 _081BA118:
 	ldr r0, [r6]
 	adds r0, #1
@@ -294,7 +294,7 @@ _081BA11E:
 	str r0, [r6]
 	movs r0, #6
 	strb r0, [r6, #0x1c]
-	b _081B9FFE
+	b .LFont6Func_Case6
 .LFont6Func_Case8:
 	movs r0, #1
 	strb r0, [r6, #0x1c]
@@ -314,7 +314,7 @@ _081BA11E:
 	adds r0, #2
 _081BA164:
 	str r0, [r6]
-	b _081B9FFE
+	b .LFont6Func_Case6
 .LFont6Func_Case11:
 	ldr r1, [r6]
 	adds r0, r1, #1
@@ -337,7 +337,7 @@ _081BA164:
 _081BA188:
 	adds r1, #1
 	str r1, [r6]
-	b _081B9FFE
+	b .LFont6Func_Case6
 .LFont6Func_Case14:
 	ldrb r0, [r6, #4]
 	ldrb r2, [r6, #0xd]
@@ -346,7 +346,7 @@ _081BA188:
 	orrs r1, r2
 	lsrs r1, r1, #0x18
 	bl FillWindowPixelBuffer
-	b _081B9FFE
+	b .LFont6Func_Case6
 _081BA1A0:
 	movs r0, #2
 	b _081BA1A6

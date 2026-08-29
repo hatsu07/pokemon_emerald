@@ -899,7 +899,7 @@ _0810B0D2:
 	ldrsh r0, [r0, r3]
 	mov sl, r1
 	cmp r0, #0xa
-	bhi _0810B1C8
+	bhi .LAnimTask_ElectricBolt_Step_Case1_3_5_7_9
 	lsls r0, r0, #2
 	ldr r1, _0810B0F0
 	adds r0, r0, r1
@@ -909,15 +909,15 @@ _0810B0D2:
 _0810B0F0: .4byte 0x0810B0F4
 _0810B0F4: @ jump table
 	.4byte .LAnimTask_ElectricBolt_Step_Case0 @ case 0
-	.4byte _0810B1C8 @ case 1
+	.4byte .LAnimTask_ElectricBolt_Step_Case1_3_5_7_9 @ case 1
 	.4byte .LAnimTask_ElectricBolt_Step_Case2 @ case 2
-	.4byte _0810B1C8 @ case 3
+	.4byte .LAnimTask_ElectricBolt_Step_Case1_3_5_7_9 @ case 3
 	.4byte .LAnimTask_ElectricBolt_Step_Case4 @ case 4
-	.4byte _0810B1C8 @ case 5
+	.4byte .LAnimTask_ElectricBolt_Step_Case1_3_5_7_9 @ case 5
 	.4byte .LAnimTask_ElectricBolt_Step_Case6 @ case 6
-	.4byte _0810B1C8 @ case 7
+	.4byte .LAnimTask_ElectricBolt_Step_Case1_3_5_7_9 @ case 7
 	.4byte .LAnimTask_ElectricBolt_Step_Case8 @ case 8
-	.4byte _0810B1C8 @ case 9
+	.4byte .LAnimTask_ElectricBolt_Step_Case1_3_5_7_9 @ case 9
 	.4byte .LAnimTask_ElectricBolt_Step_Case10 @ case 10
 .LAnimTask_ElectricBolt_Step_Case0:
 	ldr r0, _0810B130
@@ -1000,14 +1000,14 @@ _0810B1A2:
 	adds r0, r7, #1
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
-	b _0810B1C8
+	b .LAnimTask_ElectricBolt_Step_Case1_3_5_7_9
 	.align 2, 0
 _0810B1BC: .4byte gBattleAnimationEffectData
 .LAnimTask_ElectricBolt_Step_Case10:
 	mov r0, sb
 	bl DestroyAnimVisualTask
 	b _0810B20C
-_0810B1C8:
+.LAnimTask_ElectricBolt_Step_Case1_3_5_7_9:
 	cmp r7, #0
 	beq _0810B1FC
 	ldr r4, _0810B21C

@@ -90,7 +90,7 @@ DoesContestCategoryHaveMuseumPainting: @ 0x080F90F4
 	ldr r0, _080F9108
 	ldrh r0, [r0]
 	cmp r0, #4
-	bhi _080F9134
+	bhi .LDoesContestCategoryHaveMuseumPainting_Case4
 	lsls r0, r0, #2
 	ldr r1, _080F910C
 	adds r0, r0, r1
@@ -104,7 +104,7 @@ _080F9110: @ jump table
 	.4byte .LDoesContestCategoryHaveMuseumPainting_Case1 @ case 1
 	.4byte .LDoesContestCategoryHaveMuseumPainting_Case2 @ case 2
 	.4byte .LDoesContestCategoryHaveMuseumPainting_Case3 @ case 3
-	.4byte _080F9134 @ case 4
+	.4byte .LDoesContestCategoryHaveMuseumPainting_Case4 @ case 4
 .LDoesContestCategoryHaveMuseumPainting_Case0:
 	movs r1, #8
 	b _080F9136
@@ -117,7 +117,7 @@ _080F9110: @ jump table
 .LDoesContestCategoryHaveMuseumPainting_Case3:
 	movs r1, #0xb
 	b _080F9136
-_080F9134:
+.LDoesContestCategoryHaveMuseumPainting_Case4:
 	movs r1, #0xc
 _080F9136:
 	ldr r0, _080F9150
@@ -939,7 +939,7 @@ Task_ShowContestEntryMonPic: @ 0x080F9778
 	ldrsh r0, [r5, r2]
 	adds r2, r1, #0
 	cmp r0, #4
-	bhi _080F9828
+	bhi .LTask_ShowContestEntryMonPic_Case2
 	lsls r0, r0, #2
 	ldr r1, _080F97A0
 	adds r0, r0, r1
@@ -949,9 +949,9 @@ Task_ShowContestEntryMonPic: @ 0x080F9778
 _080F979C: .4byte 0x03005B60
 _080F97A0: .4byte 0x080F97A4
 _080F97A4: @ jump table
-	.4byte _080F9808 @ case 0
+	.4byte .LTask_ShowContestEntryMonPic_Case0 @ case 0
 	.4byte .LTask_ShowContestEntryMonPic_Case1 @ case 1
-	.4byte _080F9828 @ case 2
+	.4byte .LTask_ShowContestEntryMonPic_Case2 @ case 2
 	.4byte .LTask_ShowContestEntryMonPic_Case3 @ case 3
 	.4byte .LTask_ShowContestEntryMonPic_Case4 @ case 4
 .LTask_ShowContestEntryMonPic_Case1:
@@ -965,7 +965,7 @@ _080F97A4: @ jump table
 	strh r0, [r5, #0x12]
 	movs r1, #1
 	bl SetStandardWindowBorderStyle
-	b _080F9808
+	b .LTask_ShowContestEntryMonPic_Case0
 .LTask_ShowContestEntryMonPic_Case3:
 	movs r0, #0xc
 	ldrsh r1, [r5, r0]
@@ -991,11 +991,11 @@ _080F97A4: @ jump table
 _080F9802:
 	adds r0, r4, #0
 	bl DestroySprite
-_080F9808:
+.LTask_ShowContestEntryMonPic_Case0:
 	ldrh r0, [r5, #8]
 	adds r0, #1
 	strh r0, [r5, #8]
-	b _080F9828
+	b .LTask_ShowContestEntryMonPic_Case2
 	.align 2, 0
 _080F9810: .4byte 0x020205AC
 .LTask_ShowContestEntryMonPic_Case4:
@@ -1007,7 +1007,7 @@ _080F9810: .4byte 0x020205AC
 	bl ClearToTransparentAndRemoveWindow
 	adds r0, r4, #0
 	bl DestroyTask
-_080F9828:
+.LTask_ShowContestEntryMonPic_Case2:
 	pop {r4, r5}
 	pop {r0}
 	bx r0

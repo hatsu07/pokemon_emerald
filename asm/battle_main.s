@@ -1571,7 +1571,7 @@ _080372B0: .4byte 0x02023FD6
 _080372B4: .4byte 0x080372B8
 _080372B8: @ jump table
 	.4byte .LCB2_HandleStartMultiPartnerBattle_Case0 @ case 0
-	.4byte _08037334 @ case 1
+	.4byte .LCB2_HandleStartMultiPartnerBattle_Case1 @ case 1
 	.4byte .LCB2_HandleStartMultiPartnerBattle_Case2 @ case 2
 	.4byte .LCB2_HandleStartMultiPartnerBattle_Case3 @ case 3
 	.4byte .LCB2_HandleStartMultiPartnerBattle_Case4 @ case 4
@@ -1608,9 +1608,9 @@ _08037328:
 	ldr r0, _080373D4
 	ldrb r0, [r0]
 	cmp r0, #0
-	beq _08037334
+	beq .LCB2_HandleStartMultiPartnerBattle_Case1
 	bl LoadWirelessStatusIndicatorSpriteGfx
-_08037334:
+.LCB2_HandleStartMultiPartnerBattle_Case1:
 	ldr r2, _080373D8
 	ldr r1, [r2]
 	movs r3, #2
@@ -10737,7 +10737,7 @@ _0803BC9C:
 	ldrb r0, [r0]
 	cmp r0, #0xc
 	bls _0803BCC8
-	b _0803C308
+	b .LHandleTurnActionSelectionState_Case3_4_7_8_9_10_11
 _0803BCC8:
 	lsls r0, r0, #2
 	ldr r1, _0803BCE8
@@ -10755,15 +10755,15 @@ _0803BCEC: @ jump table
 	.4byte _0803BD20 @ case 0
 	.4byte _0803BE74 @ case 1
 	.4byte _0803BEAC @ case 2
-	.4byte _0803C308 @ case 3
-	.4byte _0803C308 @ case 4
+	.4byte .LHandleTurnActionSelectionState_Case3_4_7_8_9_10_11 @ case 3
+	.4byte .LHandleTurnActionSelectionState_Case3_4_7_8_9_10_11 @ case 4
 	.4byte _0803C084 @ case 5
-	.4byte _0803C0D0 @ case 6
-	.4byte _0803C308 @ case 7
-	.4byte _0803C308 @ case 8
-	.4byte _0803C308 @ case 9
-	.4byte _0803C308 @ case 10
-	.4byte _0803C308 @ case 11
+	.4byte .LHandleTurnActionSelectionState_Case6 @ case 6
+	.4byte .LHandleTurnActionSelectionState_Case3_4_7_8_9_10_11 @ case 7
+	.4byte .LHandleTurnActionSelectionState_Case3_4_7_8_9_10_11 @ case 8
+	.4byte .LHandleTurnActionSelectionState_Case3_4_7_8_9_10_11 @ case 9
+	.4byte .LHandleTurnActionSelectionState_Case3_4_7_8_9_10_11 @ case 10
+	.4byte .LHandleTurnActionSelectionState_Case3_4_7_8_9_10_11 @ case 11
 	.4byte .LHandleTurnActionSelectionState_Case12 @ case 12
 _0803BD20:
 	bl AreAllMovesUnusable
@@ -10932,7 +10932,7 @@ _0803BE74:
 	ands r0, r1
 	cmp r0, #0
 	bne _0803BE82
-	b _0803C0D0
+	b .LHandleTurnActionSelectionState_Case6
 _0803BE82:
 	ldr r4, _0803BEA0
 	ldrb r0, [r4]
@@ -11173,7 +11173,7 @@ _0803C072:
 	ldr r0, _0803C080
 	ldrb r0, [r0]
 	bl MarkBattlerForControllerExec
-	b _0803C308
+	b .LHandleTurnActionSelectionState_Case3_4_7_8_9_10_11
 	.align 2, 0
 _0803C07C: .4byte 0x02024140
 _0803C080: .4byte 0x02023D08
@@ -11182,7 +11182,7 @@ _0803C084:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0803C090
-	b _0803C308
+	b .LHandleTurnActionSelectionState_Case3_4_7_8_9_10_11
 _0803C090:
 	ldr r1, _0803C0BC
 	ldr r3, _0803C0C0
@@ -11211,7 +11211,7 @@ _0803C0C0: .4byte 0x02023D08
 _0803C0C4: .4byte 0x08289099
 _0803C0C8: .4byte 0x02023FD6
 _0803C0CC: .4byte 0x02024140
-_0803C0D0:
+.LHandleTurnActionSelectionState_Case6:
 	ldr r2, _0803C0F0
 	ldr r4, _0803C0F4
 	ldrb r1, [r4]
@@ -11224,7 +11224,7 @@ _0803C0D0:
 	bl BtlController_EmitChooseItem
 	ldrb r0, [r4]
 	bl MarkBattlerForControllerExec
-	b _0803C308
+	b .LHandleTurnActionSelectionState_Case3_4_7_8_9_10_11
 	.align 2, 0
 _0803C0F0: .4byte 0x02024140
 _0803C0F4: .4byte 0x02023D08
@@ -11457,7 +11457,7 @@ _0803C2F2:
 	b _0803C9B4
 	.align 2, 0
 _0803C304: .4byte 0x02023D08
-_0803C308:
+.LHandleTurnActionSelectionState_Case3_4_7_8_9_10_11:
 	ldr r1, _0803C348
 	ldr r2, [r1]
 	movs r5, #8
@@ -13760,9 +13760,9 @@ _0803D564:
 	ldr r0, _0803D59C
 	cmp r1, r0
 	bne _0803D58A
-	b _0803D6CA
+	b .LHandleEndTurn_BattleWon_Case29
 _0803D58A:
-	b _0803D6D4
+	b .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49
 	.align 2, 0
 _0803D58C: .4byte 0x043F0900
 _0803D590: .4byte 0x02023EB8
@@ -13790,7 +13790,7 @@ _0803D5AC:
 	subs r0, #3
 	cmp r0, #0x32
 	bls _0803D5CA
-	b _0803D6D4
+	b .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49
 _0803D5CA:
 	lsls r0, r0, #2
 	ldr r1, _0803D5E4
@@ -13805,55 +13805,55 @@ _0803D5E0: .4byte 0x0203886A
 _0803D5E4: .4byte 0x0803D5E8
 _0803D5E8: @ jump table
 	.4byte .LHandleEndTurn_BattleWon_Case0_6_8_10_46_50 @ case 0
-	.4byte _0803D6D4 @ case 1
-	.4byte _0803D6D4 @ case 2
-	.4byte _0803D6D4 @ case 3
-	.4byte _0803D6D4 @ case 4
-	.4byte _0803D6D4 @ case 5
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 1
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 2
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 3
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 4
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 5
 	.4byte .LHandleEndTurn_BattleWon_Case0_6_8_10_46_50 @ case 6
-	.4byte _0803D6D4 @ case 7
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 7
 	.4byte .LHandleEndTurn_BattleWon_Case0_6_8_10_46_50 @ case 8
-	.4byte _0803D6D4 @ case 9
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 9
 	.4byte .LHandleEndTurn_BattleWon_Case0_6_8_10_46_50 @ case 10
-	.4byte _0803D6D4 @ case 11
-	.4byte _0803D6D4 @ case 12
-	.4byte _0803D6D4 @ case 13
-	.4byte _0803D6D4 @ case 14
-	.4byte _0803D6D4 @ case 15
-	.4byte _0803D6D4 @ case 16
-	.4byte _0803D6D4 @ case 17
-	.4byte _0803D6D4 @ case 18
-	.4byte _0803D6D4 @ case 19
-	.4byte _0803D6D4 @ case 20
-	.4byte _0803D6D4 @ case 21
-	.4byte _0803D6D4 @ case 22
-	.4byte _0803D6D4 @ case 23
-	.4byte _0803D6D4 @ case 24
-	.4byte _0803D6D4 @ case 25
-	.4byte _0803D6D4 @ case 26
-	.4byte _0803D6D4 @ case 27
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 11
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 12
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 13
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 14
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 15
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 16
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 17
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 18
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 19
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 20
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 21
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 22
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 23
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 24
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 25
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 26
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 27
 	.4byte .LHandleEndTurn_BattleWon_Case28_35 @ case 28
-	.4byte _0803D6CA @ case 29
-	.4byte _0803D6D4 @ case 30
-	.4byte _0803D6D4 @ case 31
-	.4byte _0803D6D4 @ case 32
-	.4byte _0803D6D4 @ case 33
-	.4byte _0803D6D4 @ case 34
+	.4byte .LHandleEndTurn_BattleWon_Case29 @ case 29
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 30
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 31
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 32
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 33
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 34
 	.4byte .LHandleEndTurn_BattleWon_Case28_35 @ case 35
-	.4byte _0803D6D4 @ case 36
-	.4byte _0803D6D4 @ case 37
-	.4byte _0803D6D4 @ case 38
-	.4byte _0803D6D4 @ case 39
-	.4byte _0803D6D4 @ case 40
-	.4byte _0803D6D4 @ case 41
-	.4byte _0803D6D4 @ case 42
-	.4byte _0803D6D4 @ case 43
-	.4byte _0803D6D4 @ case 44
-	.4byte _0803D6D4 @ case 45
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 36
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 37
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 38
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 39
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 40
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 41
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 42
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 43
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 44
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 45
 	.4byte .LHandleEndTurn_BattleWon_Case0_6_8_10_46_50 @ case 46
-	.4byte _0803D6D4 @ case 47
-	.4byte _0803D6D4 @ case 48
-	.4byte _0803D6D4 @ case 49
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 47
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 48
+	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 49
 	.4byte .LHandleEndTurn_BattleWon_Case0_6_8_10_46_50 @ case 50
 .LHandleEndTurn_BattleWon_Case28_35:
 	ldr r0, _0803D6BC
@@ -13866,12 +13866,12 @@ _0803D6BC: .4byte 0x00000163
 	lsls r0, r0, #1
 	bl PlayBGM
 	b _0803D6E4
-_0803D6CA:
+.LHandleEndTurn_BattleWon_Case29:
 	movs r0, #0xb1
 	lsls r0, r0, #1
 	bl PlayBGM
 	b _0803D6E4
-_0803D6D4:
+.LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49:
 	movs r0, #0xce
 	lsls r0, r0, #1
 	bl PlayBGM
@@ -15710,7 +15710,7 @@ _0803E628:
 	mov sl, r2
 	cmp r0, #4
 	bls _0803E654
-	b _0803E81E
+	b .LHandleAction_UseItem_Case0_1
 _0803E654:
 	lsls r0, r0, #2
 	ldr r1, _0803E674
@@ -15725,8 +15725,8 @@ _0803E66C: .4byte 0x0828A2C4
 _0803E670: .4byte 0x02023D27
 _0803E674: .4byte 0x0803E678
 _0803E678: @ jump table
-	.4byte _0803E81E @ case 0
-	.4byte _0803E81E @ case 1
+	.4byte .LHandleAction_UseItem_Case0_1 @ case 0
+	.4byte .LHandleAction_UseItem_Case0_1 @ case 1
 	.4byte .LHandleAction_UseItem_Case2 @ case 2
 	.4byte .LHandleAction_UseItem_Case3 @ case 3
 	.4byte .LHandleAction_UseItem_Case4 @ case 4
@@ -15755,11 +15755,11 @@ _0803E678: @ jump table
 	mov sl, r2
 	cmp r0, #0
 	bne _0803E6BE
-	b _0803E81E
+	b .LHandleAction_UseItem_Case0_1
 _0803E6BE:
 	movs r0, #5
 	strb r0, [r5, #5]
-	b _0803E81E
+	b .LHandleAction_UseItem_Case0_1
 	.align 2, 0
 _0803E6C4: .4byte 0x02023FD6
 _0803E6C8: .4byte 0x02023EAF
@@ -15797,7 +15797,7 @@ _0803E6E8:
 	ands r0, r1
 	cmp r0, #0
 	beq _0803E6E8
-	b _0803E81E
+	b .LHandleAction_UseItem_Case0_1
 	.align 2, 0
 _0803E714: .4byte 0x02023EB8
 _0803E718: .4byte 0x0828A2C4
@@ -15828,7 +15828,7 @@ _0803E71C: .4byte 0x02023D27
 	ldr r6, _0803E760
 	ldr r0, _0803E764
 	mov sl, r0
-	b _0803E81E
+	b .LHandleAction_UseItem_Case0_1
 	.align 2, 0
 _0803E754: .4byte 0x02023FD6
 _0803E758: .4byte 0x02023EAF
@@ -15894,7 +15894,7 @@ _0803E7CC:
 	mov r2, ip
 	strb r0, [r2, #0x10]
 	strb r1, [r2, #0x11]
-	b _0803E81E
+	b .LHandleAction_UseItem_Case0_1
 	.align 2, 0
 _0803E7DC: .4byte 0x02022C0C
 _0803E7E0: .4byte 0x02022C1C
@@ -15926,7 +15926,7 @@ _0803E810:
 	ldr r6, _0803E858
 	ldr r2, _0803E85C
 	mov sl, r2
-_0803E81E:
+.LHandleAction_UseItem_Case0_1:
 	mov r1, r8
 	ldrb r0, [r1]
 	lsrs r0, r0, #1

@@ -670,7 +670,7 @@ AnimTask_StatsChange: @ 0x080A9A54
 	subs r0, #0xf
 	cmp r0, #0x2b
 	bls _080A9A6C
-	b _080A9BF0
+	b .LAnimTask_StatsChange_Case14_15_16_17_18_19_20_21_22_23_38_39
 _080A9A6C:
 	lsls r0, r0, #2
 	ldr r1, _080A9A7C
@@ -695,16 +695,16 @@ _080A9A80: @ jump table
 	.4byte .LAnimTask_StatsChange_Case11 @ case 11
 	.4byte .LAnimTask_StatsChange_Case12 @ case 12
 	.4byte .LAnimTask_StatsChange_Case13 @ case 13
-	.4byte _080A9BF0 @ case 14
-	.4byte _080A9BF0 @ case 15
-	.4byte _080A9BF0 @ case 16
-	.4byte _080A9BF0 @ case 17
-	.4byte _080A9BF0 @ case 18
-	.4byte _080A9BF0 @ case 19
-	.4byte _080A9BF0 @ case 20
-	.4byte _080A9BF0 @ case 21
-	.4byte _080A9BF0 @ case 22
-	.4byte _080A9BF0 @ case 23
+	.4byte .LAnimTask_StatsChange_Case14_15_16_17_18_19_20_21_22_23_38_39 @ case 14
+	.4byte .LAnimTask_StatsChange_Case14_15_16_17_18_19_20_21_22_23_38_39 @ case 15
+	.4byte .LAnimTask_StatsChange_Case14_15_16_17_18_19_20_21_22_23_38_39 @ case 16
+	.4byte .LAnimTask_StatsChange_Case14_15_16_17_18_19_20_21_22_23_38_39 @ case 17
+	.4byte .LAnimTask_StatsChange_Case14_15_16_17_18_19_20_21_22_23_38_39 @ case 18
+	.4byte .LAnimTask_StatsChange_Case14_15_16_17_18_19_20_21_22_23_38_39 @ case 19
+	.4byte .LAnimTask_StatsChange_Case14_15_16_17_18_19_20_21_22_23_38_39 @ case 20
+	.4byte .LAnimTask_StatsChange_Case14_15_16_17_18_19_20_21_22_23_38_39 @ case 21
+	.4byte .LAnimTask_StatsChange_Case14_15_16_17_18_19_20_21_22_23_38_39 @ case 22
+	.4byte .LAnimTask_StatsChange_Case14_15_16_17_18_19_20_21_22_23_38_39 @ case 23
 	.4byte .LAnimTask_StatsChange_Case24 @ case 24
 	.4byte .LAnimTask_StatsChange_Case25 @ case 25
 	.4byte .LAnimTask_StatsChange_Case26 @ case 26
@@ -719,8 +719,8 @@ _080A9A80: @ jump table
 	.4byte .LAnimTask_StatsChange_Case35 @ case 35
 	.4byte .LAnimTask_StatsChange_Case36 @ case 36
 	.4byte .LAnimTask_StatsChange_Case37 @ case 37
-	.4byte _080A9BF0 @ case 38
-	.4byte _080A9BF0 @ case 39
+	.4byte .LAnimTask_StatsChange_Case14_15_16_17_18_19_20_21_22_23_38_39 @ case 38
+	.4byte .LAnimTask_StatsChange_Case14_15_16_17_18_19_20_21_22_23_38_39 @ case 39
 	.4byte .LAnimTask_StatsChange_Case40 @ case 40
 	.4byte .LAnimTask_StatsChange_Case41 @ case 41
 	.4byte .LAnimTask_StatsChange_Case42 @ case 42
@@ -862,7 +862,7 @@ _080A9BEA:
 	movs r2, #0xff
 	movs r3, #1
 	b _080A9BF8
-_080A9BF0:
+.LAnimTask_StatsChange_Case14_15_16_17_18_19_20_21_22_23_38_39:
 	adds r0, r4, #0
 	bl DestroyAnimVisualTask
 	b _080A9C1A

@@ -1261,7 +1261,7 @@ Task_RaiseCurtainAtStart: @ 0x080D7934
 	ldrsh r0, [r0, r2]
 	adds r2, r1, #0
 	cmp r0, #4
-	bhi _080D7A34
+	bhi .LTask_RaiseCurtainAtStart_Case4
 	lsls r0, r0, #2
 	ldr r1, _080D7960
 	adds r0, r0, r1
@@ -1275,7 +1275,7 @@ _080D7964: @ jump table
 	.4byte .LTask_RaiseCurtainAtStart_Case1 @ case 1
 	.4byte .LTask_RaiseCurtainAtStart_Case2 @ case 2
 	.4byte .LTask_RaiseCurtainAtStart_Case3 @ case 3
-	.4byte _080D7A34 @ case 4
+	.4byte .LTask_RaiseCurtainAtStart_Case4 @ case 4
 .LTask_RaiseCurtainAtStart_Case0:
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -1366,7 +1366,7 @@ _080D7A26:
 	b _080D7A58
 	.align 2, 0
 _080D7A30: .4byte 0x03005B60
-_080D7A34:
+.LTask_RaiseCurtainAtStart_Case4:
 	ldr r0, _080D7A60
 	ldr r0, [r0]
 	ldr r0, [r0]
@@ -2473,7 +2473,7 @@ Task_DoAppeals: @ 0x080D8334
 	adds r4, r1, #0
 	cmp r0, #0x3b
 	bls _080D836A
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D836A:
 	lsls r0, r0, #2
 	ldr r1, _080D837C
@@ -2527,9 +2527,9 @@ _080D8380: @ jump table
 	.4byte .LTask_DoAppeals_Case39 @ case 39
 	.4byte .LTask_DoAppeals_Case40 @ case 40
 	.4byte .LTask_DoAppeals_Case41 @ case 41
-	.4byte _080D98F0 @ case 42
+	.4byte .LTask_DoAppeals_Case42_44 @ case 42
 	.4byte .LTask_DoAppeals_Case43 @ case 43
-	.4byte _080D98F0 @ case 44
+	.4byte .LTask_DoAppeals_Case42_44 @ case 44
 	.4byte .LTask_DoAppeals_Case45 @ case 45
 	.4byte .LTask_DoAppeals_Case46 @ case 46
 	.4byte .LTask_DoAppeals_Case47 @ case 47
@@ -2610,7 +2610,7 @@ _080D84D0:
 	lsls r0, r0, #3
 	adds r0, r0, r1
 	strh r5, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D84FC: .4byte 0x02039BD4
 _080D8500: .4byte 0x02039BCA
@@ -2627,7 +2627,7 @@ _080D8510:
 	adds r1, r1, r0
 	movs r0, #2
 	strh r0, [r1, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8528: .4byte 0x03005B60
 _080D852C:
@@ -2639,7 +2639,7 @@ _080D852C:
 	ands r0, r1
 	cmp r0, #0
 	beq _080D8540
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D8540:
 	mov r5, r8
 	lsls r0, r5, #2
@@ -2648,7 +2648,7 @@ _080D8540:
 	adds r0, r0, r4
 	movs r1, #2
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D8552:
 	adds r0, r6, #0
 	bl SetContestLiveUpdateFlags
@@ -2681,7 +2681,7 @@ _080D8582:
 	adds r1, r1, r0
 	movs r0, #0x1f
 	strh r0, [r1, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8598: .4byte 0x02039BD4
 _080D859C: .4byte 0x03005B60
@@ -2696,7 +2696,7 @@ _080D85A0:
 	strh r6, [r1, #0x1c]
 	movs r0, #3
 	strh r0, [r1, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D85BC: .4byte 0x03005B60
 _080D85C0:
@@ -2771,7 +2771,7 @@ _080D85CC:
 	movs r1, #0
 	bl BlinkContestantBox
 	strh r7, [r4, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D865C: .4byte 0x02024188
 _080D8660: .4byte 0x02039AA0
@@ -2797,7 +2797,7 @@ _080D8678:
 	ldr r0, _080D86C0
 	cmp r1, r0
 	beq _080D869C
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D869C:
 	mov r3, sb
 	ldr r0, [r3]
@@ -2809,11 +2809,11 @@ _080D869C:
 	ands r0, r1
 	cmp r0, #0
 	beq _080D86B4
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D86B4:
 	movs r0, #5
 	strh r0, [r2, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D86BC: .4byte 0x020205AC
 _080D86C0: .4byte 0x08007141
@@ -2837,7 +2837,7 @@ _080D86C0: .4byte 0x08007141
 	adds r0, r0, r4
 	movs r1, #0x21
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D86EE:
 	bl ContestClearGeneralTextWindow
 	ldr r0, _080D8720
@@ -2889,7 +2889,7 @@ _080D8740:
 	adds r0, r0, r1
 	movs r1, #6
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8768: .4byte 0x02021C54
 _080D876C: .4byte 0x08560E80
@@ -2901,7 +2901,7 @@ _080D8778: .4byte 0x03005B60
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _080D878A
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D878A:
 	ldr r0, _080D87A8
 	ldr r0, [r0]
@@ -2916,7 +2916,7 @@ _080D878A:
 	adds r0, r0, r1
 	movs r1, #7
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D87A8: .4byte 0x02039BD4
 _080D87AC: .4byte 0x03005B60
@@ -2955,7 +2955,7 @@ _080D87AC: .4byte 0x03005B60
 	adds r0, r0, r1
 	movs r1, #8
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8804: .4byte 0x03005B60
 .LTask_DoAppeals_Case8:
@@ -2966,7 +2966,7 @@ _080D8804: .4byte 0x03005B60
 	ldrb r4, [r0]
 	cmp r4, #0
 	beq _080D881C
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D881C:
 	adds r0, r6, #0
 	bl ClearMoveAnimData
@@ -2986,7 +2986,7 @@ _080D881C:
 	strh r4, [r1, #0x1c]
 	movs r0, #9
 	strh r0, [r1, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8848: .4byte 0x02038098
 _080D884C: .4byte 0x0203809D
@@ -3026,13 +3026,13 @@ _080D8880: .4byte 0x03005B60
 	asrs r0, r0, #0x10
 	cmp r0, #0x1e
 	bgt _080D88A0
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D88A0:
 	movs r0, #0
 	strh r0, [r2, #0x1c]
 	movs r0, #7
 	strh r0, [r2, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 .LTask_DoAppeals_Case23:
 	mov r0, r8
 	lsls r2, r0, #2
@@ -3066,7 +3066,7 @@ _080D88A0:
 	strb r1, [r0, #0x13]
 	movs r0, #0x18
 	strh r0, [r7, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D88F2:
 	ldrb r0, [r3, #0x14]
 	cmp r0, #0xff
@@ -3120,7 +3120,7 @@ _080D8924:
 	adds r0, r0, r1
 	movs r1, #0x18
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D895C: .4byte 0x03005B60
 _080D8960:
@@ -3130,16 +3130,16 @@ _080D8960:
 	adds r0, r0, r4
 	movs r1, #0x30
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D8970:
 	movs r0, #0x30
 	strh r0, [r7, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 .LTask_DoAppeals_Case24:
 	bl Contest_RunTextPrinters
 	cmp r0, #0
 	beq _080D8984
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D8984:
 	ldr r0, _080D8998
 	mov r2, r8
@@ -3150,7 +3150,7 @@ _080D898A:
 	adds r1, r1, r0
 	movs r0, #0x17
 	strh r0, [r1, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8998: .4byte 0x03005B60
 .LTask_DoAppeals_Case48:
@@ -3189,7 +3189,7 @@ _080D89D2:
 	adds r1, r1, r0
 	movs r0, #0x31
 	strh r0, [r1, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D89E8: .4byte 0x03005B60
 .LTask_DoAppeals_Case49:
@@ -3201,7 +3201,7 @@ _080D89E8: .4byte 0x03005B60
 	ands r0, r1
 	cmp r0, #0
 	beq _080D8A00
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D8A00:
 	mov r5, r8
 	lsls r0, r5, #2
@@ -3210,7 +3210,7 @@ _080D8A00:
 	adds r0, r0, r4
 	movs r1, #0x2f
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 .LTask_DoAppeals_Case47:
 	movs r0, #1
 	bl ShowHideNextTurnGfx
@@ -3222,7 +3222,7 @@ _080D8A00:
 	adds r1, r1, r0
 	movs r0, #0xc
 	strh r0, [r1, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8A2C: .4byte 0x03005B60
 .LTask_DoAppeals_Case12:
@@ -3246,7 +3246,7 @@ _080D8A2C: .4byte 0x03005B60
 	adds r0, r0, r1
 	movs r1, #0xd
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8A60: .4byte 0x03005B60
 .LTask_DoAppeals_Case13:
@@ -3262,7 +3262,7 @@ _080D8A60: .4byte 0x03005B60
 	ands r0, r1
 	cmp r0, #0
 	beq _080D8A80
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D8A80:
 	mov r1, r8
 	lsls r0, r1, #2
@@ -3271,7 +3271,7 @@ _080D8A80:
 	adds r0, r0, r4
 	movs r1, #0x23
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 .LTask_DoAppeals_Case35:
 	mov r2, sb
 	ldr r0, [r2]
@@ -3296,7 +3296,7 @@ _080D8AB0:
 	adds r1, r1, r0
 	movs r0, #0x24
 	strh r0, [r1, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8AC4: .4byte 0x03005B60
 .LTask_DoAppeals_Case36:
@@ -3308,7 +3308,7 @@ _080D8AC4: .4byte 0x03005B60
 	ands r0, r1
 	cmp r0, #0
 	beq _080D8ADC
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D8ADC:
 	mov r1, r8
 	lsls r0, r1, #2
@@ -3317,7 +3317,7 @@ _080D8ADC:
 	adds r0, r0, r4
 	movs r1, #0x25
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 .LTask_DoAppeals_Case37:
 	adds r0, r6, #0
 	movs r1, #1
@@ -3335,7 +3335,7 @@ _080D8ADC:
 	strh r1, [r0, #0x1c]
 	movs r1, #0x26
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8B14: .4byte 0x03005B60
 _080D8B18:
@@ -3361,14 +3361,14 @@ _080D8B28: .4byte 0x03005B60
 	asrs r0, r0, #0x10
 	cmp r0, #0x14
 	bgt _080D8B48
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D8B48:
 	movs r0, #0
 	strh r0, [r1, #0x1c]
 _080D8B4C:
 	movs r0, #0x32
 	strh r0, [r1, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 .LTask_DoAppeals_Case50:
 	adds r0, r6, #0
 	bl DrawStatusSymbol
@@ -3386,7 +3386,7 @@ _080D8B66:
 	adds r1, r1, r0
 	movs r0, #0x19
 	strh r0, [r1, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8B7C: .4byte 0x03005B60
 .LTask_DoAppeals_Case25:
@@ -3399,7 +3399,7 @@ _080D8B7C: .4byte 0x03005B60
 	strh r1, [r0, #0xa]
 	movs r1, #0x1a
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 .LTask_DoAppeals_Case26:
 	movs r3, #0
 	movs r5, #0
@@ -3498,7 +3498,7 @@ _080D8C1A:
 	strb r0, [r4, #0x13]
 	movs r0, #0x1b
 	strh r0, [r5, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8C58: .4byte 0x02039BC6
 _080D8C5C:
@@ -3511,12 +3511,12 @@ _080D8C5C:
 	movs r1, #0x33
 	strh r1, [r0, #8]
 	bl DrawStatusSymbols
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 .LTask_DoAppeals_Case27:
 	bl Contest_RunTextPrinters
 	cmp r0, #0
 	beq _080D8C80
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D8C80:
 	ldr r0, _080D8C94
 	mov r2, r8
@@ -3526,7 +3526,7 @@ _080D8C80:
 	adds r1, r1, r0
 	movs r0, #0x1c
 	strh r0, [r1, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8C94: .4byte 0x03005B60
 .LTask_DoAppeals_Case28:
@@ -3576,7 +3576,7 @@ _080D8CC2:
 	adds r0, r0, r1
 	movs r1, #0x1d
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8CF8: .4byte 0x02039BC6
 _080D8CFC: .4byte 0x03005B60
@@ -3612,7 +3612,7 @@ _080D8D26:
 	ands r0, r1
 	cmp r0, #0
 	beq _080D8D3E
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D8D3E:
 	mov r0, sl
 	add r0, r8
@@ -3620,7 +3620,7 @@ _080D8D3E:
 	adds r0, r0, r4
 	movs r1, #0x27
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8D50: .4byte 0x02039BC6
 .LTask_DoAppeals_Case39:
@@ -3663,7 +3663,7 @@ _080D8D7E:
 	strh r1, [r0, #0x1c]
 	movs r1, #0x28
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8DA4: .4byte 0x02039BC6
 _080D8DA8: .4byte 0x03005B60
@@ -3689,14 +3689,14 @@ _080D8DB8: .4byte 0x03005B60
 	asrs r0, r0, #0x10
 	cmp r0, #0x14
 	bgt _080D8DD8
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D8DD8:
 	movs r0, #0
 	strh r0, [r1, #0x1c]
 _080D8DDC:
 	movs r0, #0x1e
 	strh r0, [r1, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 .LTask_DoAppeals_Case30:
 	movs r7, #0
 	ldr r2, _080D8E30
@@ -3774,7 +3774,7 @@ _080D8E68:
 	strh r0, [r1, #0xa]
 	movs r0, #0x1a
 	strh r0, [r1, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8E80: .4byte 0x02039BD4
 _080D8E84: .4byte 0x03005B60
@@ -3792,7 +3792,7 @@ _080D8E84: .4byte 0x03005B60
 	mov sl, r2
 	cmp r0, #9
 	bgt _080D8EA6
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D8EA6:
 	movs r0, #0
 	strh r0, [r4, #0x1c]
@@ -3835,7 +3835,7 @@ _080D8EEE:
 	adds r1, r1, r0
 	movs r0, #0x34
 	strh r0, [r1, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8F00: .4byte 0x02021C40
 _080D8F04: .4byte 0x02039AA2
@@ -3846,7 +3846,7 @@ _080D8F10: .4byte 0x03005B60
 	bl Contest_RunTextPrinters
 	cmp r0, #0
 	beq _080D8F20
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D8F20:
 	ldr r0, _080D8F4C
 	ldr r0, [r0]
@@ -3868,7 +3868,7 @@ _080D8F20:
 	adds r1, r1, r0
 	movs r0, #0x11
 	strh r0, [r1, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8F4C: .4byte 0x02039BD4
 _080D8F50: .4byte 0x03005B60
@@ -3881,7 +3881,7 @@ _080D8F54:
 	adds r1, r1, r0
 	movs r0, #0xe
 	strh r0, [r1, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8F68: .4byte 0x03005B60
 .LTask_DoAppeals_Case14:
@@ -3960,7 +3960,7 @@ _080D8FD4:
 _080D900A:
 	movs r1, #0x2d
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D9014: .4byte 0x02021C40
 _080D9018: .4byte 0x02039AA2
@@ -3976,7 +3976,7 @@ _080D9024: .4byte 0x03005B60
 	ands r0, r1
 	cmp r0, #0
 	beq _080D903C
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D903C:
 	ldrb r0, [r2, #0x11]
 	bl StartStopFlashJudgeAttentionEye
@@ -3988,14 +3988,14 @@ _080D903C:
 	adds r0, r0, r1
 	movs r1, #0xf
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D9058: .4byte 0x03005B60
 .LTask_DoAppeals_Case15:
 	bl Contest_RunTextPrinters
 	cmp r0, #0
 	beq _080D9068
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D9068:
 	ldr r1, _080D90C4
 	mov r5, r8
@@ -4010,7 +4010,7 @@ _080D9068:
 	asrs r0, r0, #0x10
 	cmp r0, #0x32
 	bgt _080D9086
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D9086:
 	ldr r7, _080D90C8
 	ldr r0, [r7]
@@ -4040,7 +4040,7 @@ _080D9086:
 _080D90BA:
 	mov r3, r8
 	strh r3, [r4, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D90C4: .4byte 0x03005B60
 _080D90C8: .4byte 0x02039BD4
@@ -4057,7 +4057,7 @@ _080D90C8: .4byte 0x02039BD4
 	lsrs r1, r0, #0x18
 	cmp r1, #0
 	beq _080D90E8
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 _080D90E8:
 	mov r2, r8
 	lsls r0, r2, #2
@@ -4067,7 +4067,7 @@ _080D90E8:
 	strh r1, [r0, #0x1c]
 	movs r1, #0x11
 	strh r1, [r0, #8]
-	bl _080D98F0
+	bl .LTask_DoAppeals_Case42_44
 .LTask_DoAppeals_Case17:
 	mov r3, sb
 	ldr r0, [r3]
@@ -4105,7 +4105,7 @@ _080D90E8:
 	bl DoJudgeSpeechBubble
 	movs r0, #0x2e
 	strh r0, [r4, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D9150: .4byte 0x02021C40
 _080D9154: .4byte 0x02039AA2
@@ -4120,7 +4120,7 @@ _080D9164:
 	adds r0, r0, r4
 	movs r1, #0x29
 	strh r1, [r0, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 .LTask_DoAppeals_Case46:
 	mov r2, sb
 	ldr r0, [r2]
@@ -4130,7 +4130,7 @@ _080D9164:
 	ands r0, r1
 	cmp r0, #0
 	beq _080D9186
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D9186:
 	mov r3, r8
 	lsls r0, r3, #2
@@ -4139,12 +4139,12 @@ _080D9186:
 	adds r0, r0, r4
 	movs r1, #0x13
 	strh r1, [r0, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 .LTask_DoAppeals_Case19:
 	bl Contest_RunTextPrinters
 	cmp r0, #0
 	beq _080D91A0
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D91A0:
 	ldr r5, _080D91DC
 	ldr r0, [r5]
@@ -4174,7 +4174,7 @@ _080D91A0:
 	adds r0, r0, r1
 	movs r1, #0x12
 	strh r1, [r0, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D91DC: .4byte 0x02039BD4
 _080D91E0: .4byte 0x03005B60
@@ -4192,7 +4192,7 @@ _080D91E0: .4byte 0x03005B60
 	lsrs r3, r0, #0x18
 	cmp r3, #0
 	beq _080D9202
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D9202:
 	ldr r0, _080D9220
 	mov r5, r8
@@ -4204,7 +4204,7 @@ _080D9202:
 	bl ContestClearGeneralTextWindow
 	movs r0, #0x29
 	strh r0, [r4, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D921C: .4byte 0x02039BD4
 _080D9220: .4byte 0x03005B60
@@ -4229,7 +4229,7 @@ _080D9220: .4byte 0x03005B60
 	adds r0, r0, r4
 	movs r1, #0x39
 	strh r1, [r0, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D924E:
 	mov r3, sb
 	ldr r1, [r3]
@@ -4379,7 +4379,7 @@ _080D936C:
 	bge _080D939C
 	movs r0, #0x35
 	strh r0, [r1, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D9390: .4byte 0x02021C7C
 _080D9394: .4byte 0x0824C029
@@ -4387,7 +4387,7 @@ _080D9398: .4byte 0x03005B60
 _080D939C:
 	movs r0, #0x36
 	strh r0, [r1, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 .LTask_DoAppeals_Case53:
 	mov r5, r8
 	lsls r0, r5, #2
@@ -4402,13 +4402,13 @@ _080D939C:
 	bgt _080D93BE
 	cmp r3, #0
 	beq _080D93C8
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D93BE:
 	cmp r3, #2
 	beq _080D9404
 	cmp r3, #3
 	beq _080D943E
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D93C8:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -4427,12 +4427,12 @@ _080D93E0:
 	ands r3, r0
 	cmp r3, #0
 	beq _080D93F0
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D93F0:
 	bl Contest_RunTextPrinters
 	cmp r0, #0
 	beq _080D93FA
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D93FA:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -4449,7 +4449,7 @@ _080D9404:
 	lsrs r2, r0, #0x18
 	cmp r2, #0
 	beq _080D941A
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D941A:
 	ldrh r0, [r4, #0x1e]
 	adds r1, r0, #1
@@ -4458,7 +4458,7 @@ _080D941A:
 	asrs r0, r0, #0x10
 	cmp r0, #0x1d
 	bgt _080D942A
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D942A:
 	strh r2, [r4, #0x1e]
 	movs r1, #1
@@ -4469,7 +4469,7 @@ _080D9436:
 	ldrh r0, [r4, #0x1c]
 	adds r0, #1
 	strh r0, [r4, #0x1c]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D943E:
 	ldr r0, _080D945C
 	ldrb r1, [r0, #7]
@@ -4479,13 +4479,13 @@ _080D943E:
 	lsrs r0, r0, #0x18
 	cmp r0, #0
 	beq _080D9450
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D9450:
 	strh r0, [r4, #0x1c]
 	strh r0, [r4, #0x1e]
 	movs r0, #0x2b
 	strh r0, [r4, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D945C: .4byte 0x02037C74
 .LTask_DoAppeals_Case54:
@@ -4499,7 +4499,7 @@ _080D945C: .4byte 0x02037C74
 	mov sl, r1
 	cmp r0, #4
 	bls _080D9476
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D9476:
 	lsls r0, r0, #2
 	ldr r1, _080D9480
@@ -4518,7 +4518,7 @@ _080D9498:
 	bl Contest_RunTextPrinters
 	cmp r0, #0
 	beq _080D94A2
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D94A2:
 	movs r0, #1
 	movs r1, #1
@@ -4532,7 +4532,7 @@ _080D94A8:
 	ands r0, r1
 	cmp r0, #0
 	beq _080D94BA
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D94BA:
 	bl AnimateAudience
 	movs r0, #0xdf
@@ -4551,7 +4551,7 @@ _080D94CC:
 	lsrs r3, r0, #0x18
 	cmp r3, #0
 	beq _080D94E2
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D94E2:
 	mov r0, sl
 	add r0, r8
@@ -4564,7 +4564,7 @@ _080D94E2:
 	asrs r0, r0, #0x10
 	cmp r0, #0x1d
 	bgt _080D94FA
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D94FA:
 	strh r3, [r5, #0x1e]
 	ldr r0, [r2, #4]
@@ -4594,7 +4594,7 @@ _080D94FA:
 	ldrh r0, [r5, #0x1c]
 	adds r0, #1
 	strh r0, [r5, #0x1c]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D9536:
 	mov r4, sb
 	ldr r2, [r4]
@@ -4606,7 +4606,7 @@ _080D9536:
 	ands r0, r1
 	cmp r0, #0
 	beq _080D954C
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D954C:
 	ldr r0, [r2]
 	ldrb r1, [r0, #6]
@@ -4614,7 +4614,7 @@ _080D954C:
 	ands r0, r1
 	cmp r0, #0
 	beq _080D955A
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D955A:
 	movs r1, #1
 	rsbs r1, r1, #0
@@ -4630,7 +4630,7 @@ _080D9564:
 	ldrh r0, [r1, #0x1c]
 	adds r0, #1
 	strh r0, [r1, #0x1c]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D9578: .4byte 0x03005B60
 _080D957C:
@@ -4642,7 +4642,7 @@ _080D957C:
 	lsrs r3, r0, #0x18
 	cmp r3, #0
 	beq _080D958E
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D958E:
 	mov r0, sl
 	add r0, r8
@@ -4652,7 +4652,7 @@ _080D958E:
 	strh r3, [r0, #0x1e]
 	movs r1, #0x2b
 	strh r1, [r0, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D95A0: .4byte 0x02037C74
 .LTask_DoAppeals_Case43:
@@ -4666,7 +4666,7 @@ _080D95A0: .4byte 0x02037C74
 	ands r0, r1
 	cmp r0, #0
 	beq _080D95BA
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D95BA:
 	bl ContestClearGeneralTextWindow
 	ldr r0, _080D95C8
@@ -4719,7 +4719,7 @@ _080D95C8: .4byte 0x03005B60
 	adds r0, r0, r1
 	movs r1, #0x3a
 	strh r1, [r0, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D9630: .4byte 0x02021C68
 _080D9634: .4byte 0x02039BD4
@@ -4734,7 +4734,7 @@ _080D9650: .4byte 0x03005B60
 	bl Contest_RunTextPrinters
 	cmp r0, #0
 	beq _080D965E
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D965E:
 	bl ContestClearGeneralTextWindow
 	ldr r4, _080D9688
@@ -4752,7 +4752,7 @@ _080D965E:
 	adds r0, r0, r1
 	movs r1, #0x3b
 	strh r1, [r0, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D9688: .4byte 0x02021C7C
 _080D968C: .4byte 0x0824C0B1
@@ -4761,7 +4761,7 @@ _080D9690: .4byte 0x03005B60
 	bl Contest_RunTextPrinters
 	cmp r0, #0
 	beq _080D969E
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D969E:
 	bl ContestClearGeneralTextWindow
 	ldr r0, _080D96AC
@@ -4820,7 +4820,7 @@ _080D96D0:
 	adds r0, r0, r1
 	movs r1, #0x22
 	strh r1, [r0, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D971C: .4byte 0x02021C40
 _080D9720: .4byte 0x02039AA2
@@ -4833,7 +4833,7 @@ _080D9734: .4byte 0x03005B60
 	bl Contest_RunTextPrinters
 	cmp r0, #0
 	beq _080D9742
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D9742:
 	ldr r0, _080D9754
 	mov r4, r8
@@ -4844,7 +4844,7 @@ _080D9748:
 	adds r1, r1, r0
 	movs r0, #0x37
 	strh r0, [r1, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D9754: .4byte 0x03005B60
 .LTask_DoAppeals_Case55:
@@ -4857,7 +4857,7 @@ _080D9754: .4byte 0x03005B60
 	adds r1, r1, r0
 	movs r0, #0x38
 	strh r0, [r1, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D9770: .4byte 0x03005B60
 .LTask_DoAppeals_Case56:
@@ -4871,7 +4871,7 @@ _080D9770: .4byte 0x03005B60
 	lsrs r1, r0, #0x18
 	cmp r1, #0
 	beq _080D978A
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 _080D978A:
 	movs r0, #0x13
 	ldrsb r0, [r2, r0]
@@ -4888,7 +4888,7 @@ _080D9798:
 	adds r1, r1, r0
 	movs r0, #0xa
 	strh r0, [r1, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D97AC: .4byte 0x03005B60
 .LTask_DoAppeals_Case10:
@@ -4908,7 +4908,7 @@ _080D97AC: .4byte 0x03005B60
 	str r1, [r0]
 	movs r0, #0xb
 	strh r0, [r2, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D97D4: .4byte 0x020205AC
 _080D97D8: .4byte 0x080D9955
@@ -4929,14 +4929,14 @@ _080D97D8: .4byte 0x080D9955
 	ldrb r0, [r0]
 	lsls r0, r0, #0x1d
 	cmp r0, #0
-	bge _080D98F0
+	bge .LTask_DoAppeals_Case42_44
 	adds r0, r6, #0
 	bl FreeSpriteOamMatrix
 	adds r0, r6, #0
 	bl DestroySprite
 	movs r0, #0x14
 	strh r0, [r4, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D9810: .4byte 0x020205AC
 .LTask_DoAppeals_Case20:
@@ -4949,7 +4949,7 @@ _080D9810: .4byte 0x020205AC
 	strh r1, [r0, #0x1c]
 	movs r1, #0x15
 	strh r1, [r0, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 .LTask_DoAppeals_Case31:
 	bl ContestClearGeneralTextWindow
 	ldr r0, _080D985C
@@ -4972,7 +4972,7 @@ _080D9810: .4byte 0x020205AC
 	adds r0, r0, r1
 	movs r1, #0x20
 	strh r1, [r0, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D985C: .4byte 0x02021C40
 _080D9860: .4byte 0x02039AA2
@@ -4982,7 +4982,7 @@ _080D986C: .4byte 0x03005B60
 .LTask_DoAppeals_Case32:
 	bl Contest_RunTextPrinters
 	cmp r0, #0
-	bne _080D98F0
+	bne .LTask_DoAppeals_Case42_44
 	ldr r0, _080D988C
 	mov r3, r8
 	lsls r1, r3, #2
@@ -4991,7 +4991,7 @@ _080D986C: .4byte 0x03005B60
 	adds r1, r1, r0
 	movs r0, #0x15
 	strh r0, [r1, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D988C: .4byte 0x03005B60
 .LTask_DoAppeals_Case21:
@@ -5006,12 +5006,12 @@ _080D988C: .4byte 0x03005B60
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	cmp r0, #0x1d
-	ble _080D98F0
+	ble .LTask_DoAppeals_Case42_44
 	movs r0, #0
 	strh r0, [r1, #0x1c]
 	movs r0, #0x16
 	strh r0, [r1, #8]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 .LTask_DoAppeals_Case22:
 	mov r1, sb
 	ldr r0, [r1]
@@ -5034,7 +5034,7 @@ _080D988C: .4byte 0x03005B60
 	strh r2, [r0, #0xc]
 	ldr r1, _080D98E0
 	str r1, [r0]
-	b _080D98F0
+	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D98E0: .4byte 0x080D9989
 _080D98E4:
@@ -5044,7 +5044,7 @@ _080D98E4:
 	lsls r0, r0, #3
 	adds r0, r0, r4
 	strh r2, [r0, #8]
-_080D98F0:
+.LTask_DoAppeals_Case42_44:
 	add sp, #8
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -6927,7 +6927,7 @@ CalculateContestantRound1Points: @ 0x080DA744
 	lsls r1, r1, #0x18
 	lsrs r0, r1, #0x18
 	cmp r0, #4
-	bhi _080DA7D0
+	bhi .LCalculateContestantRound1Points_Case4
 	lsls r0, r0, #2
 	ldr r1, _080DA75C
 	adds r0, r0, r1
@@ -6940,7 +6940,7 @@ _080DA760: @ jump table
 	.4byte .LCalculateContestantRound1Points_Case1 @ case 1
 	.4byte .LCalculateContestantRound1Points_Case2 @ case 2
 	.4byte .LCalculateContestantRound1Points_Case3 @ case 3
-	.4byte _080DA7D0 @ case 4
+	.4byte .LCalculateContestantRound1Points_Case4 @ case 4
 .LCalculateContestantRound1Points_Case0:
 	ldr r0, _080DA788
 	lsls r2, r2, #6
@@ -6992,7 +6992,7 @@ _080DA7BE:
 	b _080DA7E4
 	.align 2, 0
 _080DA7CC: .4byte 0x02039AA0
-_080DA7D0:
+.LCalculateContestantRound1Points_Case4:
 	ldr r0, _080DA7FC
 	lsls r2, r2, #6
 	adds r1, r2, r0

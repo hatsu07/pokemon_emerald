@@ -5214,7 +5214,7 @@ CopyPlayerMonData: @ 0x08059A84
 	ldrb r0, [r0]
 	cmp r0, #0x3b
 	bls _08059AAE
-	bl _0805A21A
+	bl .LCopyPlayerMonData_Case13_14_15_16
 _08059AAE:
 	lsls r0, r0, #2
 	ldr r1, _08059AC0
@@ -5239,10 +5239,10 @@ _08059AC4: @ jump table
 	.4byte .LCopyPlayerMonData_Case9_10_11_12 @ case 10
 	.4byte .LCopyPlayerMonData_Case9_10_11_12 @ case 11
 	.4byte .LCopyPlayerMonData_Case9_10_11_12 @ case 12
-	.4byte _0805A21A @ case 13
-	.4byte _0805A21A @ case 14
-	.4byte _0805A21A @ case 15
-	.4byte _0805A21A @ case 16
+	.4byte .LCopyPlayerMonData_Case13_14_15_16 @ case 13
+	.4byte .LCopyPlayerMonData_Case13_14_15_16 @ case 14
+	.4byte .LCopyPlayerMonData_Case13_14_15_16 @ case 15
+	.4byte .LCopyPlayerMonData_Case13_14_15_16 @ case 16
 	.4byte .LCopyPlayerMonData_Case17 @ case 17
 	.4byte .LCopyPlayerMonData_Case18 @ case 18
 	.4byte .LCopyPlayerMonData_Case19 @ case 19
@@ -5525,7 +5525,7 @@ _08059DB8:
 	adds r6, #1
 	cmp r6, #0x57
 	bls _08059DB8
-	b _0805A21A
+	b .LCopyPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _08059DC8: .4byte 0x02024190
 _08059DCC: .4byte 0xFFFFFC1F
@@ -5598,7 +5598,7 @@ _08059E4C:
 	adds r6, #1
 	cmp r6, #0xf
 	bls _08059E4C
-	b _0805A21A
+	b .LCopyPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _08059E5C: .4byte 0x02024190
 .LCopyPlayerMonData_Case4_5_6_7:
@@ -5642,7 +5642,7 @@ _08059E88:
 	adds r1, r7, r6
 	strb r0, [r1]
 	adds r6, #1
-	b _0805A21A
+	b .LCopyPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _08059EB4: .4byte 0x02024190
 .LCopyPlayerMonData_Case9_10_11_12:
@@ -5689,7 +5689,7 @@ _08059EEE:
 	lsrs r0, r0, #0x10
 	strb r0, [r7, #2]
 	movs r6, #3
-	b _0805A21A
+	b .LCopyPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _08059F10: .4byte 0x02024190
 .LCopyPlayerMonData_Case19:
@@ -5831,7 +5831,7 @@ _08059FD0: .4byte 0x02024190
 	bl GetMonData
 	strb r0, [r7, #5]
 	movs r6, #6
-	b _0805A21A
+	b .LCopyPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A020: .4byte 0x02024190
 .LCopyPlayerMonData_Case32:
@@ -5929,7 +5929,7 @@ _0805A0AE:
 	lsrs r0, r1, #0x18
 	strb r0, [r7, #3]
 	movs r6, #4
-	b _0805A21A
+	b .LCopyPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A0D4: .4byte 0x02024190
 .LCopyPlayerMonData_Case41:
@@ -6009,7 +6009,7 @@ _0805A152:
 	lsrs r0, r0, #8
 	strb r0, [r7, #1]
 	movs r6, #2
-	b _0805A21A
+	b .LCopyPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A164: .4byte 0x02024190
 .LCopyPlayerMonData_Case49:
@@ -6112,7 +6112,7 @@ _0805A212:
 	bl GetMonData
 	strb r0, [r7]
 	movs r6, #1
-_0805A21A:
+.LCopyPlayerMonData_Case13_14_15_16:
 	adds r0, r6, #0
 	add sp, #0x90
 	pop {r3, r4, r5}
@@ -6262,7 +6262,7 @@ SetPlayerMonData: @ 0x0805A310
 	adds r7, r2, #0
 	cmp r0, #0x3b
 	bls _0805A33C
-	bl _0805ACD6
+	bl .LSetPlayerMonData_Case13_14_15_16
 _0805A33C:
 	lsls r0, r0, #2
 	ldr r1, _0805A350
@@ -6287,10 +6287,10 @@ _0805A354: @ jump table
 	.4byte .LSetPlayerMonData_Case9_10_11_12 @ case 10
 	.4byte .LSetPlayerMonData_Case9_10_11_12 @ case 11
 	.4byte .LSetPlayerMonData_Case9_10_11_12 @ case 12
-	.4byte _0805ACD6 @ case 13
-	.4byte _0805ACD6 @ case 14
-	.4byte _0805ACD6 @ case 15
-	.4byte _0805ACD6 @ case 16
+	.4byte .LSetPlayerMonData_Case13_14_15_16 @ case 13
+	.4byte .LSetPlayerMonData_Case13_14_15_16 @ case 14
+	.4byte .LSetPlayerMonData_Case13_14_15_16 @ case 15
+	.4byte .LSetPlayerMonData_Case13_14_15_16 @ case 16
 	.4byte .LSetPlayerMonData_Case17 @ case 17
 	.4byte .LSetPlayerMonData_Case18 @ case 18
 	.4byte .LSetPlayerMonData_Case19 @ case 19
@@ -6513,7 +6513,7 @@ _0805A4AA:
 	movs r1, #0x3f
 	ldr r2, [sp, #0x14]
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A5D8: .4byte 0x02024190
 .LSetPlayerMonData_Case1:
@@ -6527,7 +6527,7 @@ _0805A5D8: .4byte 0x02024190
 	adds r2, r2, r7
 	movs r1, #0xb
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A5F4: .4byte 0x02024190
 _0805A5F8: .4byte 0x02023D08
@@ -6542,7 +6542,7 @@ _0805A5F8: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0xc
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A614: .4byte 0x02024190
 _0805A618: .4byte 0x02023D08
@@ -6585,7 +6585,7 @@ _0805A636:
 	movs r1, #0x15
 	mov r2, sb
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A670: .4byte 0x02024190
 .LSetPlayerMonData_Case4_5_6_7:
@@ -6647,7 +6647,7 @@ _0805A698: .4byte 0x02023D08
 	adds r0, r4, #0
 	movs r1, #0x15
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A6F8: .4byte 0x02024190
 _0805A6FC: .4byte 0x02023D08
@@ -6668,7 +6668,7 @@ _0805A718:
 	adds r3, #3
 	adds r2, r2, r3
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A724: .4byte 0x02024190
 _0805A728: .4byte 0x02022D08
@@ -6684,7 +6684,7 @@ _0805A72C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #1
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A748: .4byte 0x02024190
 _0805A74C: .4byte 0x02023D08
@@ -6699,7 +6699,7 @@ _0805A74C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x19
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A768: .4byte 0x02024190
 _0805A76C: .4byte 0x02023D08
@@ -6714,7 +6714,7 @@ _0805A76C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x1a
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A788: .4byte 0x02024190
 _0805A78C: .4byte 0x02023D08
@@ -6729,7 +6729,7 @@ _0805A78C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x1b
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A7A8: .4byte 0x02024190
 _0805A7AC: .4byte 0x02023D08
@@ -6744,7 +6744,7 @@ _0805A7AC: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x1c
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A7C8: .4byte 0x02024190
 _0805A7CC: .4byte 0x02023D08
@@ -6759,7 +6759,7 @@ _0805A7CC: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x1d
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A7E8: .4byte 0x02024190
 _0805A7EC: .4byte 0x02023D08
@@ -6774,7 +6774,7 @@ _0805A7EC: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x1e
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A808: .4byte 0x02024190
 _0805A80C: .4byte 0x02023D08
@@ -6789,7 +6789,7 @@ _0805A80C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x1f
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A828: .4byte 0x02024190
 _0805A82C: .4byte 0x02023D08
@@ -6804,7 +6804,7 @@ _0805A82C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x20
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A848: .4byte 0x02024190
 _0805A84C: .4byte 0x02023D08
@@ -6819,7 +6819,7 @@ _0805A84C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x22
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A868: .4byte 0x02024190
 _0805A86C: .4byte 0x02023D08
@@ -6834,7 +6834,7 @@ _0805A86C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x23
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A888: .4byte 0x02024190
 _0805A88C: .4byte 0x02023D08
@@ -6849,7 +6849,7 @@ _0805A88C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x24
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A8A8: .4byte 0x02024190
 _0805A8AC: .4byte 0x02023D08
@@ -6864,7 +6864,7 @@ _0805A8AC: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x25
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A8C8: .4byte 0x02024190
 _0805A8CC: .4byte 0x02023D08
@@ -6879,7 +6879,7 @@ _0805A8CC: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x26
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A8E8: .4byte 0x02024190
 _0805A8EC: .4byte 0x02023D08
@@ -6944,7 +6944,7 @@ _0805A95C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x27
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A978: .4byte 0x02024190
 _0805A97C: .4byte 0x02023D08
@@ -6959,7 +6959,7 @@ _0805A97C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x28
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A998: .4byte 0x02024190
 _0805A99C: .4byte 0x02023D08
@@ -6974,7 +6974,7 @@ _0805A99C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x29
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A9B8: .4byte 0x02024190
 _0805A9BC: .4byte 0x02023D08
@@ -6989,7 +6989,7 @@ _0805A9BC: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x2a
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A9D8: .4byte 0x02024190
 _0805A9DC: .4byte 0x02023D08
@@ -7004,7 +7004,7 @@ _0805A9DC: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x2b
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805A9F8: .4byte 0x02024190
 _0805A9FC: .4byte 0x02023D08
@@ -7020,7 +7020,7 @@ _0805A9FC: .4byte 0x02023D08
 _0805AA10:
 	movs r1, #0x2c
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805AA18: .4byte 0x02024190
 _0805AA1C: .4byte 0x02023D08
@@ -7035,7 +7035,7 @@ _0805AA1C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805AA38: .4byte 0x02024190
 _0805AA3C: .4byte 0x02023D08
@@ -7050,7 +7050,7 @@ _0805AA3C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #9
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805AA58: .4byte 0x02024190
 _0805AA5C: .4byte 0x02023D08
@@ -7065,7 +7065,7 @@ _0805AA5C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x37
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805AA78: .4byte 0x02024190
 _0805AA7C: .4byte 0x02023D08
@@ -7080,7 +7080,7 @@ _0805AA7C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x38
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805AA98: .4byte 0x02024190
 _0805AA9C: .4byte 0x02023D08
@@ -7095,7 +7095,7 @@ _0805AA9C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x39
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805AAB8: .4byte 0x02024190
 _0805AABC: .4byte 0x02023D08
@@ -7110,7 +7110,7 @@ _0805AABC: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x3a
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805AAD8: .4byte 0x02024190
 _0805AADC: .4byte 0x02023D08
@@ -7125,7 +7125,7 @@ _0805AADC: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x3b
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805AAF8: .4byte 0x02024190
 _0805AAFC: .4byte 0x02023D08
@@ -7140,7 +7140,7 @@ _0805AAFC: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x3c
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805AB18: .4byte 0x02024190
 _0805AB1C: .4byte 0x02023D08
@@ -7155,7 +7155,7 @@ _0805AB1C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x3d
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805AB38: .4byte 0x02024190
 _0805AB3C: .4byte 0x02023D08
@@ -7170,7 +7170,7 @@ _0805AB3C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x3e
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805AB58: .4byte 0x02024190
 _0805AB5C: .4byte 0x02023D08
@@ -7185,7 +7185,7 @@ _0805AB5C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x3f
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805AB78: .4byte 0x02024190
 _0805AB7C: .4byte 0x02023D08
@@ -7200,7 +7200,7 @@ _0805AB7C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x16
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805AB98: .4byte 0x02024190
 _0805AB9C: .4byte 0x02023D08
@@ -7215,7 +7215,7 @@ _0805AB9C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x17
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805ABB8: .4byte 0x02024190
 _0805ABBC: .4byte 0x02023D08
@@ -7230,7 +7230,7 @@ _0805ABBC: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x18
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805ABD8: .4byte 0x02024190
 _0805ABDC: .4byte 0x02023D08
@@ -7245,7 +7245,7 @@ _0805ABDC: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x21
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805ABF8: .4byte 0x02024190
 _0805ABFC: .4byte 0x02023D08
@@ -7260,7 +7260,7 @@ _0805ABFC: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x2f
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805AC18: .4byte 0x02024190
 _0805AC1C: .4byte 0x02023D08
@@ -7275,7 +7275,7 @@ _0805AC1C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x30
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805AC38: .4byte 0x02024190
 _0805AC3C: .4byte 0x02023D08
@@ -7290,7 +7290,7 @@ _0805AC3C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x32
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805AC58: .4byte 0x02024190
 _0805AC5C: .4byte 0x02023D08
@@ -7305,7 +7305,7 @@ _0805AC5C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x33
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805AC78: .4byte 0x02024190
 _0805AC7C: .4byte 0x02023D08
@@ -7320,7 +7320,7 @@ _0805AC7C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x34
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805AC98: .4byte 0x02024190
 _0805AC9C: .4byte 0x02023D08
@@ -7335,7 +7335,7 @@ _0805AC9C: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x35
 	bl SetMonData
-	b _0805ACD6
+	b .LSetPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0805ACB8: .4byte 0x02024190
 _0805ACBC: .4byte 0x02023D08
@@ -7350,7 +7350,7 @@ _0805ACBC: .4byte 0x02023D08
 	adds r2, r2, r7
 	movs r1, #0x36
 	bl SetMonData
-_0805ACD6:
+.LSetPlayerMonData_Case13_14_15_16:
 	ldr r2, _0805AD08
 	ldr r0, _0805AD04
 	ldrb r1, [r0]

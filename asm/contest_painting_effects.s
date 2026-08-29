@@ -180,7 +180,7 @@ ApplyImageProcessingEffects: @ 0x08124F14
 	subs r0, #2
 	cmp r0, #0x22
 	bls _08124F50
-	b _0812509C
+	b .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33
 _08124F50:
 	lsls r0, r0, #2
 	ldr r1, _08124F7C
@@ -199,52 +199,52 @@ _08124F78: .4byte 0x03005EAC
 _08124F7C: .4byte 0x08124F80
 _08124F80: @ jump table
 	.4byte .LApplyImageProcessingEffects_Case0 @ case 0
-	.4byte _0812509C @ case 1
-	.4byte _0812509C @ case 2
-	.4byte _0812509C @ case 3
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 1
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 2
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 3
 	.4byte .LApplyImageProcessingEffects_Case4 @ case 4
-	.4byte _0812509C @ case 5
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 5
 	.4byte .LApplyImageProcessingEffects_Case6 @ case 6
 	.4byte .LApplyImageProcessingEffects_Case7 @ case 7
 	.4byte .LApplyImageProcessingEffects_Case8 @ case 8
 	.4byte .LApplyImageProcessingEffects_Case9 @ case 9
-	.4byte _0812509C @ case 10
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 10
 	.4byte .LApplyImageProcessingEffects_Case11 @ case 11
-	.4byte _0812509C @ case 12
-	.4byte _0812509C @ case 13
-	.4byte _0812509C @ case 14
-	.4byte _0812509C @ case 15
-	.4byte _0812509C @ case 16
-	.4byte _0812509C @ case 17
-	.4byte _0812509C @ case 18
-	.4byte _0812509C @ case 19
-	.4byte _0812509C @ case 20
-	.4byte _0812509C @ case 21
-	.4byte _0812509C @ case 22
-	.4byte _0812509C @ case 23
-	.4byte _0812509C @ case 24
-	.4byte _0812509C @ case 25
-	.4byte _0812509C @ case 26
-	.4byte _0812509C @ case 27
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 12
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 13
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 14
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 15
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 16
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 17
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 18
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 19
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 20
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 21
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 22
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 23
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 24
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 25
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 26
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 27
 	.4byte .LApplyImageProcessingEffects_Case28 @ case 28
 	.4byte .LApplyImageProcessingEffects_Case29 @ case 29
 	.4byte .LApplyImageProcessingEffects_Case30 @ case 30
 	.4byte .LApplyImageProcessingEffects_Case31 @ case 31
-	.4byte _0812509C @ case 32
-	.4byte _0812509C @ case 33
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 32
+	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 33
 	.4byte .LApplyImageProcessingEffects_Case34 @ case 34
 .LApplyImageProcessingEffects_Case0:
 	bl ApplyImageEffect_Pointillism
-	b _0812509C
+	b .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33
 .LApplyImageProcessingEffects_Case6:
 	bl ApplyImageEffect_Blur
-	b _0812509C
+	b .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33
 .LApplyImageProcessingEffects_Case7:
 	bl ApplyImageEffect_BlackOutline
 	ldr r0, _08125028
 	ldrb r0, [r0]
 	bl ApplyImageEffect_CoolColors
-	b _0812509C
+	b .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33
 	.align 2, 0
 _08125028: .4byte 0x03005EB8
 .LApplyImageProcessingEffects_Case8:
@@ -253,31 +253,31 @@ _08125028: .4byte 0x03005EB8
 	bl ApplyImageEffect_BlackOrWhite
 .LApplyImageProcessingEffects_Case29:
 	bl ApplyImageEffect_Invert
-	b _0812509C
+	b .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33
 .LApplyImageProcessingEffects_Case9:
 	bl ApplyImageEffect_BlackOutline
 	bl ApplyImageEffect_BlurRight
 	bl ApplyImageEffect_BlurRight
 	bl ApplyImageEffect_BlurDown
 	bl ApplyImageEffect_BlackOrWhite
-	b _0812509C
+	b .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33
 .LApplyImageProcessingEffects_Case11:
 	bl ApplyImageEffect_Shimmer
-	b _0812509C
+	b .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33
 .LApplyImageProcessingEffects_Case28:
 	bl ApplyImageEffect_BlackOutline
-	b _0812509C
+	b .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33
 .LApplyImageProcessingEffects_Case30:
 	bl ApplyImageEffect_BlurRight
-	b _0812509C
+	b .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33
 .LApplyImageProcessingEffects_Case31:
 	bl ApplyImageEffect_BlurDown
-	b _0812509C
+	b .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33
 .LApplyImageProcessingEffects_Case4:
 	bl ApplyImageEffect_Grayscale
 	movs r0, #3
 	bl ApplyImageEffect_RedChannelGrayscale
-	b _0812509C
+	b .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33
 .LApplyImageProcessingEffects_Case34:
 	bl ApplyImageEffect_BlackOutline
 	bl ApplyImageEffect_BlurRight
@@ -289,7 +289,7 @@ _08125028: .4byte 0x03005EB8
 	bl ApplyImageEffect_RedChannelGrayscale
 	movs r0, #4
 	bl ApplyImageEffect_RedChannelGrayscaleHighlight
-_0812509C:
+.LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33:
 	pop {r0}
 	bx r0
 	thumb_func_end ApplyImageProcessingEffects

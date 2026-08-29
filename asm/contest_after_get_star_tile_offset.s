@@ -4473,7 +4473,7 @@ DoJudgeSpeechBubble: @ 0x080DCE84
 	ldrb r5, [r0, #0x12]
 	cmp r1, #8
 	bls _080DCE98
-	b _080DD038
+	b .LDoJudgeSpeechBubble_Case7
 _080DCE98:
 	lsls r0, r1, #2
 	ldr r1, _080DCEA8
@@ -4491,7 +4491,7 @@ _080DCEAC: @ jump table
 	.4byte .LDoJudgeSpeechBubble_Case4 @ case 4
 	.4byte .LDoJudgeSpeechBubble_Case5 @ case 5
 	.4byte .LDoJudgeSpeechBubble_Case6 @ case 6
-	.4byte _080DD038 @ case 7
+	.4byte .LDoJudgeSpeechBubble_Case7 @ case 7
 	.4byte .LDoJudgeSpeechBubble_Case8 @ case 8
 .LDoJudgeSpeechBubble_Case0_1:
 	ldr r0, _080DCEF4
@@ -4652,7 +4652,7 @@ _080DD000: .4byte 0xFFFFFC00
 _080DD02C: .4byte 0x020205AC
 _080DD030: .4byte 0x000003FF
 _080DD034: .4byte 0xFFFFFC00
-_080DD038:
+.LDoJudgeSpeechBubble_Case7:
 	ldr r0, _080DD090
 	lsls r4, r5, #4
 	adds r1, r4, r5
@@ -6989,7 +6989,7 @@ SelectContestMoveBankTarget: @ 0x080DE20C
 	adds r1, r1, r2
 	ldrb r0, [r1, #6]
 	cmp r0, #0x20
-	bhi _080DE2C4
+	bhi .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32
 	lsls r0, r0, #2
 	ldr r1, _080DE230
 	adds r0, r0, r1
@@ -6999,46 +6999,46 @@ SelectContestMoveBankTarget: @ 0x080DE20C
 _080DE22C: .4byte 0x082ED220
 _080DE230: .4byte 0x080DE234
 _080DE234: @ jump table
-	.4byte _080DE2C4 @ case 0
-	.4byte _080DE2C4 @ case 1
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 0
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 1
 	.4byte .LSelectContestMoveBankTarget_Case2_16 @ case 2
-	.4byte _080DE2C4 @ case 3
-	.4byte _080DE2C4 @ case 4
-	.4byte _080DE2C4 @ case 5
-	.4byte _080DE2C4 @ case 6
-	.4byte _080DE2C4 @ case 7
-	.4byte _080DE2C4 @ case 8
-	.4byte _080DE2C4 @ case 9
-	.4byte _080DE2C4 @ case 10
-	.4byte _080DE2C4 @ case 11
-	.4byte _080DE2C4 @ case 12
-	.4byte _080DE2C4 @ case 13
-	.4byte _080DE2C4 @ case 14
-	.4byte _080DE2C4 @ case 15
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 3
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 4
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 5
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 6
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 7
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 8
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 9
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 10
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 11
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 12
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 13
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 14
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 15
 	.4byte .LSelectContestMoveBankTarget_Case2_16 @ case 16
-	.4byte _080DE2C4 @ case 17
-	.4byte _080DE2C4 @ case 18
-	.4byte _080DE2C4 @ case 19
-	.4byte _080DE2C4 @ case 20
-	.4byte _080DE2C4 @ case 21
-	.4byte _080DE2C4 @ case 22
-	.4byte _080DE2C4 @ case 23
-	.4byte _080DE2C4 @ case 24
-	.4byte _080DE2C4 @ case 25
-	.4byte _080DE2C4 @ case 26
-	.4byte _080DE2C4 @ case 27
-	.4byte _080DE2C4 @ case 28
-	.4byte _080DE2C4 @ case 29
-	.4byte _080DE2C4 @ case 30
-	.4byte _080DE2C4 @ case 31
-	.4byte _080DE2C4 @ case 32
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 17
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 18
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 19
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 20
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 21
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 22
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 23
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 24
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 25
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 26
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 27
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 28
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 29
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 30
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 31
+	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 32
 .LSelectContestMoveBankTarget_Case2_16:
 	ldr r1, _080DE2C0
 	movs r0, #2
 	b _080DE2C8
 	.align 2, 0
 _080DE2C0: .4byte 0x02023EB0
-_080DE2C4:
+.LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32:
 	ldr r1, _080DE2D0
 	movs r0, #3
 _080DE2C8:
@@ -7355,7 +7355,7 @@ _080DE508:
 	ldr r0, _080DE51C
 	ldrh r0, [r0]
 	cmp r0, #4
-	bhi _080DE554
+	bhi .LSaveContestWinner_Case0
 	lsls r0, r0, #2
 	ldr r1, _080DE520
 	adds r0, r0, r1
@@ -7365,7 +7365,7 @@ _080DE508:
 _080DE51C: .4byte 0x02039BCC
 _080DE520: .4byte 0x080DE524
 _080DE524: @ jump table
-	.4byte _080DE554 @ case 0
+	.4byte .LSaveContestWinner_Case0 @ case 0
 	.4byte .LSaveContestWinner_Case1 @ case 1
 	.4byte .LSaveContestWinner_Case2 @ case 2
 	.4byte .LSaveContestWinner_Case3 @ case 3
@@ -7389,7 +7389,7 @@ _080DE54E:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	mov r8, r0
-_080DE554:
+.LSaveContestWinner_Case0:
 	ldr r1, [sp]
 	cmp r1, #0xfe
 	bne _080DE55C
@@ -7600,7 +7600,7 @@ _080DE700:
 	ldr r0, _080DE714
 	ldrh r0, [r0]
 	cmp r0, #4
-	bhi _080DE740
+	bhi .LGetContestWinnerSaveIdx_Case4
 	lsls r0, r0, #2
 	ldr r1, _080DE718
 	adds r0, r0, r1
@@ -7614,7 +7614,7 @@ _080DE71C: @ jump table
 	.4byte .LGetContestWinnerSaveIdx_Case1 @ case 1
 	.4byte .LGetContestWinnerSaveIdx_Case2 @ case 2
 	.4byte .LGetContestWinnerSaveIdx_Case3 @ case 3
-	.4byte _080DE740 @ case 4
+	.4byte .LGetContestWinnerSaveIdx_Case4 @ case 4
 .LGetContestWinnerSaveIdx_Case0:
 	movs r0, #8
 	b _080DE742
@@ -7627,7 +7627,7 @@ _080DE71C: @ jump table
 .LGetContestWinnerSaveIdx_Case3:
 	movs r0, #0xb
 	b _080DE742
-_080DE740:
+.LGetContestWinnerSaveIdx_Case4:
 	movs r0, #0xc
 _080DE742:
 	pop {r4, r5, r6, r7}

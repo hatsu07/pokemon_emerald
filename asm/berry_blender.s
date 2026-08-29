@@ -1045,7 +1045,7 @@ CB2_StartBlenderLink: @ 0x0807FA20
 	adds r2, r1, #0
 	cmp r0, #0x15
 	bls _0807FA32
-	b _0807FF4E
+	b .LCB2_StartBlenderLink_Case6_7_17
 _0807FA32:
 	lsls r0, r0, #2
 	ldr r1, _0807FA40
@@ -1062,8 +1062,8 @@ _0807FA44: @ jump table
 	.4byte .LCB2_StartBlenderLink_Case3 @ case 3
 	.4byte .LCB2_StartBlenderLink_Case4 @ case 4
 	.4byte .LCB2_StartBlenderLink_Case5 @ case 5
-	.4byte _0807FF4E @ case 6
-	.4byte _0807FF4E @ case 7
+	.4byte .LCB2_StartBlenderLink_Case6_7_17 @ case 6
+	.4byte .LCB2_StartBlenderLink_Case6_7_17 @ case 7
 	.4byte .LCB2_StartBlenderLink_Case8 @ case 8
 	.4byte .LCB2_StartBlenderLink_Case9 @ case 9
 	.4byte .LCB2_StartBlenderLink_Case10 @ case 10
@@ -1073,8 +1073,8 @@ _0807FA44: @ jump table
 	.4byte .LCB2_StartBlenderLink_Case14 @ case 14
 	.4byte .LCB2_StartBlenderLink_Case15 @ case 15
 	.4byte .LCB2_StartBlenderLink_Case16 @ case 16
-	.4byte _0807FF4E @ case 17
-	.4byte _0807FF00 @ case 18
+	.4byte .LCB2_StartBlenderLink_Case6_7_17 @ case 17
+	.4byte .LCB2_StartBlenderLink_Case18 @ case 18
 	.4byte .LCB2_StartBlenderLink_Case19 @ case 19
 	.4byte .LCB2_StartBlenderLink_Case20 @ case 20
 	.4byte .LCB2_StartBlenderLink_Case21 @ case 21
@@ -1136,7 +1136,7 @@ _0807FB04: .4byte 0x02031F44
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0807FB14
-	b _0807FF4E
+	b .LCB2_StartBlenderLink_Case6_7_17
 _0807FB14:
 	ldr r0, _0807FB24
 	ldr r1, [r0]
@@ -1144,7 +1144,7 @@ _0807FB14:
 	adds r0, #1
 	strb r0, [r1]
 	bl UpdateBlenderCenter
-	b _0807FF4E
+	b .LCB2_StartBlenderLink_Case6_7_17
 	.align 2, 0
 _0807FB24: .4byte 0x02031F44
 .LCB2_StartBlenderLink_Case2:
@@ -1183,19 +1183,19 @@ _0807FB2E:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0807FB72
-	b _0807FF00
+	b .LCB2_StartBlenderLink_Case18
 _0807FB72:
 	ldr r0, _0807FBA0
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0807FB7C
-	b _0807FF00
+	b .LCB2_StartBlenderLink_Case18
 _0807FB7C:
 	bl LoadWirelessStatusIndicatorSpriteGfx
 	movs r0, #0
 	movs r1, #0
 	bl CreateWirelessStatusIndicatorSprite
-	b _0807FF00
+	b .LCB2_StartBlenderLink_Case18
 	.align 2, 0
 _0807FB8C: .4byte gBerryBlenderData_0830F8B8
 _0807FB90: .4byte 0x02031F44
@@ -1211,7 +1211,7 @@ _0807FBA0: .4byte 0x0300319C
 	movs r2, #0x10
 	movs r3, #0
 	bl BeginNormalPaletteFade
-	b _0807FF00
+	b .LCB2_StartBlenderLink_Case18
 .LCB2_StartBlenderLink_Case4:
 	bl DrawBlenderBg
 	ldr r0, _0807FBCC
@@ -1220,9 +1220,9 @@ _0807FBA0: .4byte 0x0300319C
 	ands r0, r1
 	cmp r0, #0
 	beq _0807FBC8
-	b _0807FF4E
+	b .LCB2_StartBlenderLink_Case6_7_17
 _0807FBC8:
-	b _0807FF00
+	b .LCB2_StartBlenderLink_Case18
 	.align 2, 0
 _0807FBCC: .4byte 0x02037C74
 .LCB2_StartBlenderLink_Case5:
@@ -1242,7 +1242,7 @@ _0807FBCC: .4byte 0x02037C74
 	lsls r1, r1, #1
 	adds r0, r0, r1
 	str r2, [r0]
-	b _0807FF4E
+	b .LCB2_StartBlenderLink_Case6_7_17
 	.align 2, 0
 _0807FBF4: .4byte 0x02031F44
 _0807FBF8: .4byte 0x000011B4
@@ -1277,7 +1277,7 @@ _0807FBFC: .4byte 0x0830F78E
 	lsls r3, r3, #1
 	adds r0, r0, r3
 	str r6, [r0]
-	b _0807FF4E
+	b .LCB2_StartBlenderLink_Case6_7_17
 	.align 2, 0
 _0807FC44: .4byte 0x02031F44
 _0807FC48: .4byte 0x0203CB48
@@ -1287,18 +1287,18 @@ _0807FC4C: .4byte 0x0202257C
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0807FC5C
-	b _0807FF4E
+	b .LCB2_StartBlenderLink_Case6_7_17
 _0807FC5C:
 	bl ResetBlockReceivedFlags
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0807FC6C
-	b _0807FF00
+	b .LCB2_StartBlenderLink_Case18
 _0807FC6C:
 	movs r0, #4
 	bl SendBlockRequest
-	b _0807FF00
+	b .LCB2_StartBlenderLink_Case18
 .LCB2_StartBlenderLink_Case10:
 	ldr r6, _0807FCB0
 	ldr r1, [r6]
@@ -1310,7 +1310,7 @@ _0807FC6C:
 	str r0, [r1]
 	cmp r0, #0x14
 	bgt _0807FC8A
-	b _0807FF4E
+	b .LCB2_StartBlenderLink_Case6_7_17
 _0807FC8A:
 	movs r0, #4
 	movs r1, #1
@@ -1322,7 +1322,7 @@ _0807FC8A:
 	lsls r0, r0, #0x18
 	cmp r4, r0
 	beq _0807FCA6
-	b _0807FF4E
+	b .LCB2_StartBlenderLink_Case6_7_17
 _0807FCA6:
 	movs r5, #0
 	adds r7, r6, #0
@@ -1358,7 +1358,7 @@ _0807FCDC:
 	cmp r5, r0
 	blt _0807FCB4
 	bl ResetBlockReceivedFlags
-	b _0807FF00
+	b .LCB2_StartBlenderLink_Case18
 	.align 2, 0
 _0807FCF0: .4byte 0x0202207C
 _0807FCF4:
@@ -1428,7 +1428,7 @@ _0807FD60: .4byte gBerryBlenderData_0830F8C0
 	str r0, [r1]
 	cmp r0, #0x3c
 	bgt _0807FD78
-	b _0807FF4E
+	b .LCB2_StartBlenderLink_Case6_7_17
 _0807FD78:
 	movs r1, #0x8a
 	lsls r1, r1, #1
@@ -1476,7 +1476,7 @@ _0807FDC6:
 	adds r0, r0, r1
 	movs r1, #0
 	str r1, [r0]
-	b _0807FF4E
+	b .LCB2_StartBlenderLink_Case6_7_17
 	.align 2, 0
 _0807FDD8: .4byte 0x02031F44
 .LCB2_StartBlenderLink_Case13:
@@ -1484,7 +1484,7 @@ _0807FDD8: .4byte 0x02031F44
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0807FDE8
-	b _0807FF4E
+	b .LCB2_StartBlenderLink_Case6_7_17
 _0807FDE8:
 	ldr r2, _0807FE0C
 	ldr r1, [r2]
@@ -1500,7 +1500,7 @@ _0807FDE8:
 	bl PlaySE
 	movs r0, #2
 	bl ShowBg
-	b _0807FF4E
+	b .LCB2_StartBlenderLink_Case6_7_17
 	.align 2, 0
 _0807FE0C: .4byte 0x02031F44
 .LCB2_StartBlenderLink_Case14:
@@ -1595,7 +1595,7 @@ _0807FEC6:
 	lsls r1, r1, #1
 	adds r0, r0, r1
 	bl DrawBlenderCenter
-	b _0807FF4E
+	b .LCB2_StartBlenderLink_Case6_7_17
 	.align 2, 0
 _0807FED4: .4byte 0x02031F44
 .LCB2_StartBlenderLink_Case16:
@@ -1605,26 +1605,26 @@ _0807FED4: .4byte 0x02031F44
 	movs r1, #0x78
 	movs r3, #3
 	bl CreateSprite
-	b _0807FF00
+	b .LCB2_StartBlenderLink_Case18
 	.align 2, 0
 _0807FEE8: .4byte gBerryBlenderData_0830FB1C
 .LCB2_StartBlenderLink_Case19:
 	bl SetLinkStandbyCallback
-	b _0807FF00
+	b .LCB2_StartBlenderLink_Case18
 .LCB2_StartBlenderLink_Case20:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
-	beq _0807FF4E
+	beq .LCB2_StartBlenderLink_Case6_7_17
 	bl SetBerryBlenderLinkCallback
-_0807FF00:
+.LCB2_StartBlenderLink_Case18:
 	ldr r0, _0807FF0C
 	ldr r1, [r0]
 _0807FF04:
 	ldrb r0, [r1]
 	adds r0, #1
 	strb r0, [r1]
-	b _0807FF4E
+	b .LCB2_StartBlenderLink_Case6_7_17
 	.align 2, 0
 _0807FF0C: .4byte 0x02031F44
 .LCB2_StartBlenderLink_Case21:
@@ -1656,7 +1656,7 @@ _0807FF0C: .4byte 0x02031F44
 _0807FF48:
 	adds r0, r4, #0
 	bl PlayBGM
-_0807FF4E:
+.LCB2_StartBlenderLink_Case6_7_17:
 	ldr r0, _0807FF84
 	ldr r1, [r0]
 	movs r3, #0x8e
@@ -2130,7 +2130,7 @@ CB2_StartBlenderLocal: @ 0x080802F0
 	adds r2, r1, #0
 	cmp r0, #0x15
 	bls _08080302
-	b _080807CA
+	b .LCB2_StartBlenderLocal_Case5_6_7_9_10_17
 _08080302:
 	lsls r0, r0, #2
 	ldr r1, _08080310
@@ -2146,22 +2146,22 @@ _08080314: @ jump table
 	.4byte .LCB2_StartBlenderLocal_Case2 @ case 2
 	.4byte .LCB2_StartBlenderLocal_Case3 @ case 3
 	.4byte .LCB2_StartBlenderLocal_Case4 @ case 4
-	.4byte _080807CA @ case 5
-	.4byte _080807CA @ case 6
-	.4byte _080807CA @ case 7
+	.4byte .LCB2_StartBlenderLocal_Case5_6_7_9_10_17 @ case 5
+	.4byte .LCB2_StartBlenderLocal_Case5_6_7_9_10_17 @ case 6
+	.4byte .LCB2_StartBlenderLocal_Case5_6_7_9_10_17 @ case 7
 	.4byte .LCB2_StartBlenderLocal_Case8 @ case 8
-	.4byte _080807CA @ case 9
-	.4byte _080807CA @ case 10
+	.4byte .LCB2_StartBlenderLocal_Case5_6_7_9_10_17 @ case 9
+	.4byte .LCB2_StartBlenderLocal_Case5_6_7_9_10_17 @ case 10
 	.4byte .LCB2_StartBlenderLocal_Case11 @ case 11
 	.4byte .LCB2_StartBlenderLocal_Case12 @ case 12
 	.4byte .LCB2_StartBlenderLocal_Case13 @ case 13
 	.4byte .LCB2_StartBlenderLocal_Case14 @ case 14
 	.4byte .LCB2_StartBlenderLocal_Case15 @ case 15
 	.4byte .LCB2_StartBlenderLocal_Case16 @ case 16
-	.4byte _080807CA @ case 17
-	.4byte _080806CA @ case 18
-	.4byte _080806CA @ case 19
-	.4byte _080806CA @ case 20
+	.4byte .LCB2_StartBlenderLocal_Case5_6_7_9_10_17 @ case 17
+	.4byte .LCB2_StartBlenderLocal_Case18_19_20 @ case 18
+	.4byte .LCB2_StartBlenderLocal_Case18_19_20 @ case 19
+	.4byte .LCB2_StartBlenderLocal_Case18_19_20 @ case 20
 	.4byte .LCB2_StartBlenderLocal_Case21 @ case 21
 .LCB2_StartBlenderLocal_Case0:
 	bl SetWirelessCommType0
@@ -2236,7 +2236,7 @@ _080803FC: .4byte 0x00004422
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0808040C
-	b _080807CA
+	b .LCB2_StartBlenderLocal_Case5_6_7_9_10_17
 _0808040C:
 	ldr r0, _0808041C
 	ldr r1, [r0]
@@ -2244,7 +2244,7 @@ _0808040C:
 	adds r0, #1
 	strb r0, [r1]
 	bl UpdateBlenderCenter
-	b _080807CA
+	b .LCB2_StartBlenderLocal_Case5_6_7_9_10_17
 	.align 2, 0
 _0808041C: .4byte 0x02031F44
 .LCB2_StartBlenderLocal_Case2:
@@ -2279,7 +2279,7 @@ _08080426:
 	adds r4, #1
 	cmp r4, #3
 	ble _08080426
-	b _080806CA
+	b .LCB2_StartBlenderLocal_Case18_19_20
 	.align 2, 0
 _08080464: .4byte gBerryBlenderData_0830F8B8
 _08080468: .4byte 0x02031F44
@@ -2304,7 +2304,7 @@ _08080470: .4byte 0x020205AC
 	lsls r3, r3, #1
 	adds r0, r0, r3
 	str r4, [r0]
-	b _080807CA
+	b .LCB2_StartBlenderLocal_Case5_6_7_9_10_17
 	.align 2, 0
 _0808049C: .4byte 0x02031F44
 .LCB2_StartBlenderLocal_Case4:
@@ -2326,12 +2326,12 @@ _080804B8:
 	ands r0, r1
 	cmp r0, #0
 	beq _080804C6
-	b _080807CA
+	b .LCB2_StartBlenderLocal_Case5_6_7_9_10_17
 _080804C6:
 	ldr r1, [r4]
 	movs r0, #8
 	strb r0, [r1]
-	b _080807CA
+	b .LCB2_StartBlenderLocal_Case5_6_7_9_10_17
 	.align 2, 0
 _080804D0: .4byte 0x02031F44
 _080804D4: .4byte 0x02037C74
@@ -2346,7 +2346,7 @@ _080804D4: .4byte 0x02037C74
 	lsls r1, r1, #1
 	adds r0, r0, r1
 	strb r3, [r0]
-	b _080807CA
+	b .LCB2_StartBlenderLocal_Case5_6_7_9_10_17
 	.align 2, 0
 _080804F0: .4byte 0x02031F44
 _080804F4:
@@ -2411,7 +2411,7 @@ _08080554: .4byte 0x02031F44
 	str r0, [r1]
 	cmp r0, #0x3c
 	bgt _0808056C
-	b _080807CA
+	b .LCB2_StartBlenderLocal_Case5_6_7_9_10_17
 _0808056C:
 	movs r5, #0x8a
 	lsls r5, r5, #1
@@ -2456,7 +2456,7 @@ _080805B4:
 	adds r0, r0, r3
 	movs r1, #0
 	str r1, [r0]
-	b _080807CA
+	b .LCB2_StartBlenderLocal_Case5_6_7_9_10_17
 	.align 2, 0
 _080805C8: .4byte 0x02031F44
 .LCB2_StartBlenderLocal_Case13:
@@ -2475,7 +2475,7 @@ _080805C8: .4byte 0x02031F44
 	bl DrawBlenderCenter
 	movs r0, #2
 	bl ShowBg
-	b _080807CA
+	b .LCB2_StartBlenderLocal_Case5_6_7_9_10_17
 	.align 2, 0
 _080805F4: .4byte 0x02031F44
 .LCB2_StartBlenderLocal_Case14:
@@ -2545,7 +2545,7 @@ _08080678:
 	lsls r5, r5, #1
 	adds r0, r0, r5
 	bl DrawBlenderCenter
-	b _080807CA
+	b .LCB2_StartBlenderLocal_Case5_6_7_9_10_17
 	.align 2, 0
 _08080688: .4byte 0x02031F44
 _0808068C: .4byte gBerryBlenderData_0830F8CC
@@ -2567,7 +2567,7 @@ _080806A8:
 	lsls r1, r1, #1
 	adds r0, r0, r1
 	bl DrawBlenderCenter
-	b _080807CA
+	b .LCB2_StartBlenderLocal_Case5_6_7_9_10_17
 	.align 2, 0
 _080806B8: .4byte 0x02031F44
 .LCB2_StartBlenderLocal_Case16:
@@ -2577,14 +2577,14 @@ _080806B8: .4byte 0x02031F44
 	movs r1, #0x78
 	movs r3, #3
 	bl CreateSprite
-_080806CA:
+.LCB2_StartBlenderLocal_Case18_19_20:
 	ldr r0, _080806DC
 	ldr r1, [r0]
 _080806CE:
 	ldrb r0, [r1]
 	adds r0, #1
 	strb r0, [r1]
-	b _080807CA
+	b .LCB2_StartBlenderLocal_Case5_6_7_9_10_17
 	.align 2, 0
 _080806D8: .4byte gBerryBlenderData_0830FB1C
 _080806DC: .4byte 0x02031F44
@@ -2696,7 +2696,7 @@ _080807BA:
 	movs r0, #0x35
 	bl PlaySE
 	bl Blender_ControlHitPitch
-_080807CA:
+.LCB2_StartBlenderLocal_Case5_6_7_9_10_17:
 	ldr r0, _0808080C
 	ldr r1, [r0]
 	movs r2, #0x8e
@@ -5095,7 +5095,7 @@ _08081A20: @ jump table
 	.4byte .LCB2_HandleBlenderEndGame_Case4 @ case 4
 	.4byte .LCB2_HandleBlenderEndGame_Case5 @ case 5
 	.4byte .LCB2_HandleBlenderEndGame_Case6 @ case 6
-	.4byte _08081E74 @ case 7
+	.4byte .LCB2_HandleBlenderEndGame_Case7 @ case 7
 	.4byte .LCB2_HandleBlenderEndGame_Case8 @ case 8
 	.4byte .LCB2_HandleBlenderEndGame_Case9 @ case 9
 	.4byte .LCB2_HandleBlenderEndGame_Case10 @ case 10
@@ -5127,7 +5127,7 @@ _08081A80:
 	ldrh r0, [r0]
 	cmp r4, r0
 	blo _08081A68
-	b _08081E74
+	b .LCB2_HandleBlenderEndGame_Case7
 	.align 2, 0
 _08081A8C: .4byte 0x02031F44
 _08081A90: .4byte 0x02037280
@@ -5181,7 +5181,7 @@ _08081AEC: .4byte 0x03007550
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08081AFC
-	b _08081E74
+	b .LCB2_HandleBlenderEndGame_Case7
 _08081AFC:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -5389,7 +5389,7 @@ _08081C90: .4byte 0x02031F44
 	bne _08081CA0
 	b _08081EBA
 _08081CA0:
-	b _08081E74
+	b .LCB2_HandleBlenderEndGame_Case7
 .LCB2_HandleBlenderEndGame_Case5:
 	bl Blender_PrintBlendingResults
 	lsls r0, r0, #0x18
@@ -5403,13 +5403,13 @@ _08081CAE:
 	bne _08081CC4
 	movs r0, #0x22
 	bl IncrementGameStat
-	b _08081E74
+	b .LCB2_HandleBlenderEndGame_Case7
 	.align 2, 0
 _08081CC0: .4byte 0x03005AF8
 _08081CC4:
 	movs r0, #0x21
 	bl IncrementGameStat
-	b _08081E74
+	b .LCB2_HandleBlenderEndGame_Case7
 .LCB2_HandleBlenderEndGame_Case6:
 	ldr r6, _08081CF4
 	ldr r4, [r6]
@@ -5584,7 +5584,7 @@ _08081E28:
 	ldr r0, _08081E34
 _08081E30:
 	strh r0, [r6, #2]
-	b _08081E74
+	b .LCB2_HandleBlenderEndGame_Case7
 	.align 2, 0
 _08081E34: .4byte 0x00007779
 _08081E38:
@@ -5602,7 +5602,7 @@ _08081E48: .4byte 0x00008888
 	ldr r0, _08081E68
 	ldrb r0, [r0]
 	cmp r0, #0
-	beq _08081E74
+	beq .LCB2_HandleBlenderEndGame_Case7
 	ldr r0, _08081E6C
 	bl SetMainCallback2
 	ldr r2, _08081E70
@@ -5616,7 +5616,7 @@ _08081E48: .4byte 0x00008888
 _08081E68: .4byte 0x03005AF8
 _08081E6C: .4byte 0x08082341
 _08081E70: .4byte 0x02031F44
-_08081E74:
+.LCB2_HandleBlenderEndGame_Case7:
 	ldr r0, _08081E84
 	ldr r1, [r0]
 _08081E78:
@@ -6200,7 +6200,7 @@ CB2_HandlePlayerPlayAgainChoice: @ 0x08082340
 	adds r6, r1, #0
 	cmp r0, #0xa
 	bls _08082352
-	b _080824AE
+	b .LCB2_HandlePlayerPlayAgainChoice_Case4_5_6_7_8
 _08082352:
 	lsls r0, r0, #2
 	ldr r1, _08082360
@@ -6215,11 +6215,11 @@ _08082364: @ jump table
 	.4byte .LCB2_HandlePlayerPlayAgainChoice_Case1 @ case 1
 	.4byte .LCB2_HandlePlayerPlayAgainChoice_Case2 @ case 2
 	.4byte .LCB2_HandlePlayerPlayAgainChoice_Case3 @ case 3
-	.4byte _080824AE @ case 4
-	.4byte _080824AE @ case 5
-	.4byte _080824AE @ case 6
-	.4byte _080824AE @ case 7
-	.4byte _080824AE @ case 8
+	.4byte .LCB2_HandlePlayerPlayAgainChoice_Case4_5_6_7_8 @ case 4
+	.4byte .LCB2_HandlePlayerPlayAgainChoice_Case4_5_6_7_8 @ case 5
+	.4byte .LCB2_HandlePlayerPlayAgainChoice_Case4_5_6_7_8 @ case 6
+	.4byte .LCB2_HandlePlayerPlayAgainChoice_Case4_5_6_7_8 @ case 7
+	.4byte .LCB2_HandlePlayerPlayAgainChoice_Case4_5_6_7_8 @ case 8
 	.4byte .LCB2_HandlePlayerPlayAgainChoice_Case9 @ case 9
 	.4byte .LCB2_HandlePlayerPlayAgainChoice_Case10 @ case 10
 .LCB2_HandlePlayerPlayAgainChoice_Case0:
@@ -6247,11 +6247,11 @@ _080823B2:
 	adds r0, #0x70
 	ldrh r0, [r0]
 	cmp r0, #3
-	bne _080824AE
+	bne .LCB2_HandlePlayerPlayAgainChoice_Case4_5_6_7_8
 	adds r1, #0x63
 	movs r0, #1
 	strb r0, [r1]
-	b _080824AE
+	b .LCB2_HandlePlayerPlayAgainChoice_Case4_5_6_7_8
 .LCB2_HandlePlayerPlayAgainChoice_Case1:
 	ldr r0, [r6]
 	adds r0, #0x63
@@ -6265,7 +6265,7 @@ _080823B2:
 	ldr r0, _080823E8
 	ldr r1, _080823EC
 	bl StringCopy
-	b _080824AE
+	b .LCB2_HandlePlayerPlayAgainChoice_Case4_5_6_7_8
 	.align 2, 0
 _080823E4: .4byte 0x000011B4
 _080823E8: .4byte 0x02021C7C
@@ -6284,7 +6284,7 @@ _080823EC: .4byte 0x0830F7D8
 	ldr r0, _08082414
 	ldr r1, _08082418
 	bl StringCopy
-	b _080824AE
+	b .LCB2_HandlePlayerPlayAgainChoice_Case4_5_6_7_8
 	.align 2, 0
 _08082410: .4byte 0x000011B4
 _08082414: .4byte 0x02021C7C
@@ -6302,12 +6302,12 @@ _08082418: .4byte 0x0830F7B2
 	adds r1, r5, #0
 	bl Blender_PrintText
 	cmp r0, #0
-	beq _080824AE
+	beq .LCB2_HandlePlayerPlayAgainChoice_Case4_5_6_7_8
 	ldr r0, [r6]
 	adds r0, #0x63
 	movs r1, #9
 	strb r1, [r0]
-	b _080824AE
+	b .LCB2_HandlePlayerPlayAgainChoice_Case4_5_6_7_8
 	.align 2, 0
 _08082444: .4byte 0x000011B4
 _08082448: .4byte 0x02021C7C
@@ -6320,7 +6320,7 @@ _08082448: .4byte 0x02021C7C
 	ldrb r0, [r1]
 	adds r0, #1
 	strb r0, [r1]
-	b _080824AE
+	b .LCB2_HandlePlayerPlayAgainChoice_Case4_5_6_7_8
 	.align 2, 0
 _08082460: .4byte 0x02031F44
 .LCB2_HandlePlayerPlayAgainChoice_Case10:
@@ -6329,7 +6329,7 @@ _08082460: .4byte 0x02031F44
 	movs r0, #0x80
 	ands r0, r1
 	cmp r0, #0
-	bne _080824AE
+	bne .LCB2_HandlePlayerPlayAgainChoice_Case4_5_6_7_8
 	ldr r0, [r6]
 	adds r0, #0x70
 	ldrh r0, [r0]
@@ -6355,7 +6355,7 @@ _08082492:
 	bl Free
 	movs r0, #0
 	str r0, [r4]
-_080824AE:
+.LCB2_HandlePlayerPlayAgainChoice_Case4_5_6_7_8:
 	bl ProcessLinkPlayerCmds
 	ldr r0, _080824EC
 	ldr r1, [r0]

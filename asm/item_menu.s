@@ -3369,7 +3369,7 @@ OpenContextMenu: @ 0x081AC408
 	subs r0, #1
 	cmp r0, #9
 	bls _081AC418
-	b _081AC5F0
+	b .LOpenContextMenu_Case1_2_3_5
 _081AC418:
 	lsls r0, r0, #2
 	ldr r1, _081AC428
@@ -3381,11 +3381,11 @@ _081AC424: .4byte 0x0203CB24
 _081AC428: .4byte 0x081AC42C
 _081AC42C: @ jump table
 	.4byte .LOpenContextMenu_Case0_9 @ case 0
-	.4byte _081AC5F0 @ case 1
-	.4byte _081AC5F0 @ case 2
-	.4byte _081AC5F0 @ case 3
+	.4byte .LOpenContextMenu_Case1_2_3_5 @ case 1
+	.4byte .LOpenContextMenu_Case1_2_3_5 @ case 2
+	.4byte .LOpenContextMenu_Case1_2_3_5 @ case 3
 	.4byte _081AC4AC @ case 4
-	.4byte _081AC5F0 @ case 5
+	.4byte .LOpenContextMenu_Case1_2_3_5 @ case 5
 	.4byte .LOpenContextMenu_Case6 @ case 6
 	.4byte .LOpenContextMenu_Case7 @ case 7
 	.4byte .LOpenContextMenu_Case8 @ case 8
@@ -3571,7 +3571,7 @@ _081AC5CC:
 _081AC5E4: .4byte 0x0203CB20
 _081AC5E8: .4byte 0x085DF87E
 _081AC5EC: .4byte 0x00000828
-_081AC5F0:
+.LOpenContextMenu_Case1_2_3_5:
 	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18

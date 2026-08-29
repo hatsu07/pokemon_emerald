@@ -165,7 +165,7 @@ _081C6968: .4byte 0x081C696C
 _081C696C: @ jump table
 	.4byte .LTask_RunLoopedTask_Case0 @ case 0
 	.4byte .LTask_RunLoopedTask_Case1 @ case 1
-	.4byte _081C699E @ case 2
+	.4byte .LTask_RunLoopedTask_Case2 @ case 2
 	.4byte .LTask_RunLoopedTask_Case3 @ case 3
 	.4byte .LTask_RunLoopedTask_Case4 @ case 4
 .LTask_RunLoopedTask_Case1:
@@ -176,11 +176,11 @@ _081C696C: @ jump table
 	ldrh r0, [r4]
 	adds r0, #1
 	strh r0, [r4]
-	b _081C699E
+	b .LTask_RunLoopedTask_Case2
 .LTask_RunLoopedTask_Case4:
 	adds r0, r5, #0
 	bl DestroyTask
-	b _081C699E
+	b .LTask_RunLoopedTask_Case2
 _081C6996:
 	subs r0, #5
 _081C6998:
@@ -188,7 +188,7 @@ _081C6998:
 .LTask_RunLoopedTask_Case3:
 	cmp r7, #0
 	beq _081C694C
-_081C699E:
+.LTask_RunLoopedTask_Case2:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -201,7 +201,7 @@ Task_RunLoopedTask_LinkMode: @ 0x081C69A4
 	lsrs r5, r0, #0x18
 	bl Overworld_IsRecvQueueAtMax
 	cmp r0, #0
-	bne _081C6A0A
+	bne .LTask_RunLoopedTask_LinkMode_Case2_3
 	adds r0, r5, #0
 	movs r1, #1
 	bl GetWordTaskArg
@@ -227,8 +227,8 @@ _081C69E0: .4byte 0x081C69E4
 _081C69E4: @ jump table
 	.4byte .LTask_RunLoopedTask_LinkMode_Case0_1 @ case 0
 	.4byte .LTask_RunLoopedTask_LinkMode_Case0_1 @ case 1
-	.4byte _081C6A0A @ case 2
-	.4byte _081C6A0A @ case 3
+	.4byte .LTask_RunLoopedTask_LinkMode_Case2_3 @ case 2
+	.4byte .LTask_RunLoopedTask_LinkMode_Case2_3 @ case 3
 	.4byte .LTask_RunLoopedTask_LinkMode_Case4 @ case 4
 .LTask_RunLoopedTask_LinkMode_Case0_1:
 	ldrh r0, [r4]
@@ -237,12 +237,12 @@ _081C69E4: @ jump table
 .LTask_RunLoopedTask_LinkMode_Case4:
 	adds r0, r5, #0
 	bl DestroyTask
-	b _081C6A0A
+	b .LTask_RunLoopedTask_LinkMode_Case2_3
 _081C6A06:
 	subs r0, #5
 _081C6A08:
 	strh r0, [r4]
-_081C6A0A:
+.LTask_RunLoopedTask_LinkMode_Case2_3:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
