@@ -1274,60 +1274,8 @@ _08092C70:
 	thumb_func_end UpdateEventObjectCurrentMovement
 
 .section .text.event_object_direction_actions_middle, "ax", %progbits
-thumb_func_start EventObjectFaceOppositeDirection
-EventObjectFaceOppositeDirection: @ 0x08092F8C
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r0, r1, #0x18
-	lsrs r0, r0, #0x18
-	bl GetOppositeDirection
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetFaceDirectionMovementAction
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl EventObjectSetHeldMovement
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end EventObjectFaceOppositeDirection
 
 .section .text.event_object_direction_actions_suffix, "ax", %progbits
-thumb_func_start GetOppositeDirection
-GetOppositeDirection: @ 0x08093170
-	push {r4, lr}
-	sub sp, #8
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	ldr r1, _08093194
-	mov r0, sp
-	movs r2, #8
-	bl memcpy
-	subs r1, r4, #1
-	lsls r0, r1, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #7
-	bhi _08093198
-	mov r2, sp
-	adds r0, r2, r1
-	ldrb r0, [r0]
-	b _0809319A
-	.align 2, 0
-_08093194: .4byte gEventObjectMovementData_084E607B
-_08093198:
-	adds r0, r4, #0
-_0809319A:
-	add sp, #8
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetOppositeDirection
 
 	thumb_func_start zffu_offset_calc
 zffu_offset_calc: @ 0x080931A4

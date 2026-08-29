@@ -753,6 +753,7 @@ gAcroEndWheelieMoveDirectionMovementActions: @ 0x084E6076
 	@ pret/pokeemerald-jp direct xref for 0x084E607B: event_object_movement.s: GetOppositeDirection
 	.globl gEventObjectMovementData_084E607B
 gEventObjectMovementData_084E607B:
+.globl gOppositeDirections
 gOppositeDirections: @ 0x084E607B
 	@ Indexed by direction id - 1 for direction ids 1-8.
 	.byte 0x02, 0x01, 0x04, 0x03, 0x08, 0x07, 0x06, 0x05
