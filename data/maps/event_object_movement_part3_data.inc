@@ -455,66 +455,77 @@ gJumpSpecialMovementActionsByDirection: @ 0x084E5F3B
 	@ pret/pokeemerald-jp direct xref for 0x084E5F44: event_object_movement.s: GetPlayerRunMovementAction
 	.globl gEventObjectMovementData_084E5F44
 gEventObjectMovementData_084E5F44:
+.global gPlayerRunMovementActionsByDirection
 gPlayerRunMovementActionsByDirection: @ 0x084E5F44
 	@ Indexed by direction id 0-8.
 	.byte 0x10, 0x10, 0x11, 0x12, 0x13, 0x10, 0x10, 0x11, 0x11
 	@ pret/pokeemerald-jp direct xref for 0x084E5F4D: event_object_movement.s: GetRideWaterCurrentMovementAction
 	.globl gEventObjectMovementData_084E5F4D
 gEventObjectMovementData_084E5F4D:
+.global gRideWaterCurrentMovementActionsByDirection
 gRideWaterCurrentMovementActionsByDirection: @ 0x084E5F4D
 	@ Indexed by direction id 0-8.
 	.byte 0x14, 0x14, 0x15, 0x16, 0x17, 0x14, 0x14, 0x15, 0x15
 	@ pret/pokeemerald-jp direct xref for 0x084E5F56: event_object_movement.s: GetSlideMovementAction
 	.globl gEventObjectMovementData_084E5F56
 gEventObjectMovementData_084E5F56:
+.global gSlideMovementActionsByDirection
 gSlideMovementActionsByDirection: @ 0x084E5F56
 	@ Indexed by direction id 0-8.
 	.byte 0x14, 0x14, 0x15, 0x16, 0x17, 0x14, 0x14, 0x15, 0x15
 	@ pret/pokeemerald-jp direct xref for 0x084E5F5F: event_object_movement.s: GetWalkFastMovementAction
 	.globl gEventObjectMovementData_084E5F5F
 gEventObjectMovementData_084E5F5F:
+.global gWalkFastMovementActionsByDirection
 gWalkFastMovementActionsByDirection: @ 0x084E5F5F
 	@ Indexed by direction id 0-8.
 	.byte 0x18, 0x18, 0x19, 0x1A, 0x1B, 0x18, 0x18, 0x19, 0x19
 	@ pret/pokeemerald-jp direct xref for 0x084E5F68: event_object_movement.s: GetWalkFastestMovementAction
 	.globl gEventObjectMovementData_084E5F68
 gEventObjectMovementData_084E5F68:
+.global gWalkFastestMovementActionsByDirection
 gWalkFastestMovementActionsByDirection: @ 0x084E5F68
 	@ Indexed by direction id 0-8.
 	.byte 0x1C, 0x1C, 0x1D, 0x1E, 0x1F, 0x1C, 0x1C, 0x1D, 0x1D
 	@ pret/pokeemerald-jp direct xref for 0x084E5F71: event_object_movement.s: GetWalkInPlaceFastMovementAction
 	.globl gEventObjectMovementData_084E5F71
 gEventObjectMovementData_084E5F71:
+.global gWalkInPlaceFastMovementActionsByDirection
 gWalkInPlaceFastMovementActionsByDirection: @ 0x084E5F71
 	@ Indexed by direction id 0-8.
 	.byte 0x20, 0x20, 0x21, 0x22, 0x23, 0x20, 0x20, 0x21, 0x21
 	@ pret/pokeemerald-jp direct xref for 0x084E5F7A: event_object_movement.s: GetWalkInPlaceFastestMovementAction
 	.globl gEventObjectMovementData_084E5F7A
 gEventObjectMovementData_084E5F7A:
+.global gWalkInPlaceFastestMovementActionsByDirection
 gWalkInPlaceFastestMovementActionsByDirection: @ 0x084E5F7A
 	@ Indexed by direction id 0-8.
 	.byte 0x24, 0x24, 0x25, 0x26, 0x27, 0x24, 0x24, 0x25, 0x25
 	@ pret/pokeemerald-jp direct xref for 0x084E5F83: event_object_movement.s: GetWalkInPlaceNormalMovementAction
 	.globl gEventObjectMovementData_084E5F83
 gEventObjectMovementData_084E5F83:
+.global gWalkInPlaceNormalMovementActionsByDirection
 gWalkInPlaceNormalMovementActionsByDirection: @ 0x084E5F83
 	@ Indexed by direction id 0-8.
 	.byte 0x00, 0x00, 0x01, 0x02, 0x03, 0x00, 0x00, 0x01, 0x01
 	@ pret/pokeemerald-jp direct xref for 0x084E5F8C: event_object_movement.s: GetWalkInPlaceSlowMovementAction
 	.globl gEventObjectMovementData_084E5F8C
 gEventObjectMovementData_084E5F8C:
+.global gWalkInPlaceSlowMovementActionsByDirection
 gWalkInPlaceSlowMovementActionsByDirection: @ 0x084E5F8C
 	@ Indexed by direction id 0-8.
 	.byte 0x04, 0x04, 0x05, 0x06, 0x07, 0x04, 0x04, 0x05, 0x05
 	@ pret/pokeemerald-jp direct xref for 0x084E5F95: event_object_movement.s: GetWalkNormalMovementAction
 	.globl gEventObjectMovementData_084E5F95
 gEventObjectMovementData_084E5F95:
+.global gWalkNormalMovementActionsByDirection
 gWalkNormalMovementActionsByDirection: @ 0x084E5F95
 	@ Indexed by direction id 0-8.
 	.byte 0x08, 0x08, 0x09, 0x0A, 0x0B, 0x08, 0x08, 0x09, 0x09
 	@ pret/pokeemerald-jp direct xref for 0x084E5F9E: event_object_movement.s: GetWalkSlowMovementAction
 	.globl gEventObjectMovementData_084E5F9E
 gEventObjectMovementData_084E5F9E:
+.global gWalkSlowMovementActionsByDirection
 gWalkSlowMovementActionsByDirection: @ 0x084E5F9E
 	@ Indexed by direction id 0-8.
 	.byte 0x14, 0x14, 0x15, 0x16, 0x17, 0x14, 0x14, 0x15, 0x15
