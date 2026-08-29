@@ -53,7 +53,7 @@ sPointerTable_085DD93C:
 	.4byte SwapRentalMons
 	.4byte FactoryDummy2
 	.4byte SelectInitialRentalMons
-	.4byte sub_081A5F30
+	.4byte BattleFactory_SwapRentalMons
 	.4byte SetPerformedRentalSwap
 	.4byte SetRentalsToOpponentParty
 	.4byte SetPlayerAndOpponentParties

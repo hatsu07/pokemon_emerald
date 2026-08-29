@@ -5671,8 +5671,8 @@ _0803216A:
 _08032170: .4byte 0x08032175
 	thumb_func_end NewGameBirchSpeech_ShowDialogueWindow
 
-	thumb_func_start sub_08032174
-sub_08032174: @ 0x08032174
+	thumb_func_start NewGameBirchSpeech_CreateDialogueWindowBorder
+NewGameBirchSpeech_CreateDialogueWindowBorder: @ 0x08032174
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6044,7 +6044,7 @@ _080324A4: .4byte 0x000008E7
 _080324A8: .4byte 0x000008E8
 _080324AC: .4byte 0x000008E9
 _080324B0: .4byte 0x000008EA
-	thumb_func_end sub_08032174
+	thumb_func_end NewGameBirchSpeech_CreateDialogueWindowBorder
 
 	thumb_func_start Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox
 Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox: @ 0x080324B4

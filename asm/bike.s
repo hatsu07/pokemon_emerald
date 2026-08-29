@@ -1238,8 +1238,8 @@ _0811A2DC: .4byte 0x02037230
 _0811A2E0: .4byte 0x02036FF0
 	thumb_func_end AcroBikeTransition_SideJump
 
-	thumb_func_start sub_0811A2E4
-sub_0811A2E4: @ 0x0811A2E4
+	thumb_func_start Bike_AcroBikeTransition_TurnJump
+Bike_AcroBikeTransition_TurnJump: @ 0x0811A2E4
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1247,7 +1247,7 @@ sub_0811A2E4: @ 0x0811A2E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0811A2E4
+	thumb_func_end Bike_AcroBikeTransition_TurnJump
 
 	thumb_func_start AcroBikeTransition_WheelieMoving
 AcroBikeTransition_WheelieMoving: @ 0x0811A2F4

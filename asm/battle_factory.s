@@ -408,14 +408,14 @@ SelectInitialRentalMons: @ 0x081A5F20
 	.align 2, 0
 	thumb_func_end SelectInitialRentalMons
 
-	thumb_func_start sub_081A5F30
-sub_081A5F30: @ 0x081A5F30
+	thumb_func_start BattleFactory_SwapRentalMons
+BattleFactory_SwapRentalMons: @ 0x081A5F30
 	push {lr}
 	bl DoBattleFactorySwapScreen
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081A5F30
+	thumb_func_end BattleFactory_SwapRentalMons
 
 	thumb_func_start SetPerformedRentalSwap
 SetPerformedRentalSwap: @ 0x081A5F3C

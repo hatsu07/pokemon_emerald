@@ -1026,8 +1026,8 @@ sLinkPartnerBufferCommands: @ 0x085A9544
 	.4byte LinkPartnerHandleCmd23
 	.4byte LinkPartnerHandleHealthBarUpdate
 	.4byte LinkPartnerHandleExpUpdate
-	.4byte sub_0814D7F8
-	.4byte sub_0814D870
+	.4byte BattleControllerLinkPartner_LinkPartnerHandleStatusIconUpdate
+	.4byte BattleControllerLinkPartner_LinkPartnerHandleStatusAnimation
 	.4byte LinkPartnerHandleStatusXor
 	.4byte LinkPartnerHandleDataTransfer
 	.4byte LinkPartnerHandleDMA3Transfer
@@ -1041,9 +1041,9 @@ sLinkPartnerBufferCommands: @ 0x085A9544
 	.4byte LinkPartnerHandleCmd38
 	.4byte LinkPartnerHandleCmd39
 	.4byte LinkPartnerHandleCmd40
-	.4byte sub_0814D9D8
+	.4byte BattleControllerLinkPartner_LinkPartnerHandleHitAnimation
 	.4byte LinkPartnerHandleCmd42
-	.4byte sub_0814DA54
+	.4byte BattleControllerLinkPartner_LinkPartnerHandlePlaySE
 	.4byte LinkPartnerHandlePlayFanfareOrBGM
 	.4byte LinkPartnerHandleFaintingCry
 	.4byte LinkPartnerHandleIntroSlide

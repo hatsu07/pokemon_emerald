@@ -46,7 +46,7 @@ sLinkOpponentBufferCommands:
 	.4byte LinkOpponentHandleCmd42
 	.4byte LinkOpponentHandlePlaySE
 	.4byte LinkOpponentHandlePlayFanfareOrBGM
-	.4byte sub_0806707C
+	.4byte BattleControllerLinkOpponent_LinkOpponentHandleFaintingCry
 	.4byte LinkOpponentHandleIntroSlide
 	.4byte LinkOpponentHandleIntroTrainerBallThrow
 	.4byte sub_080672FC

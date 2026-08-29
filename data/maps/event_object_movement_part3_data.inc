@@ -1008,23 +1008,23 @@ sMovementActionFuncs_Jump2Right: @ 0x084E6440
 sMovementActionFuncs_Delay1: @ 0x084E644C
 	.4byte MovementAction_Delay1_Step0
 	.4byte MovementAction_Delay_Step1
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_Delay2: @ 0x084E6458
 	.4byte MovementAction_Delay2_Step0
 	.4byte MovementAction_Delay_Step1
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_Delay4: @ 0x084E6464
 	.4byte MovementAction_Delay4_Step0
 	.4byte MovementAction_Delay_Step1
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_Delay8: @ 0x084E6470
 	.4byte MovementAction_Delay8_Step0
 	.4byte MovementAction_Delay_Step1
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_Delay16: @ 0x084E647C
 	.4byte MovementAction_Delay16_Step0
 	.4byte MovementAction_Delay_Step1
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_WalkFastDown: @ 0x084E6488
 	.4byte MovementAction_WalkFastDown_Step0
 	.4byte MovementAction_WalkFastDown_Step1
@@ -1258,63 +1258,63 @@ sMovementActionFuncs_NurseJoyBowDown: @ 0x084E672C
 	.4byte MovementAction_PauseSpriteAnim
 sMovementActionFuncs_EnableJumpLandingGroundEffect: @ 0x084E6738
 	.4byte MovementAction_EnableJumpLandingGroundEffect_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_DisableJumpLandingGroundEffect: @ 0x084E6740
 	.4byte MovementAction_DisableJumpLandingGroundEffect_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_DisableAnimation: @ 0x084E6748
 	.4byte MovementAction_DisableAnimation_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_RestoreAnimation: @ 0x084E6750
 	.4byte MovementAction_RestoreAnimation_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_SetInvisible: @ 0x084E6758
 	.4byte MovementAction_SetInvisible_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_SetVisible: @ 0x084E6760
 	.4byte MovementAction_SetVisible_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_EmoteExclamationMark: @ 0x084E6768
 	.4byte MovementAction_EmoteExclamationMark_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_EmoteQuestionMark: @ 0x084E6770
 	.4byte MovementAction_EmoteQuestionMark_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_EmoteHeart: @ 0x084E6778
 	.4byte MovementAction_EmoteHeart_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_RevealTrainer: @ 0x084E6780
 	.4byte MovementAction_RevealTrainer_Step0
 	.4byte MovementAction_RevealTrainer_Step1
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_RockSmashBreak: @ 0x084E678C
 	.4byte MovementAction_RockSmashBreak_Step0
 	.4byte MovementAction_RockSmashBreak_Step1
 	.4byte MovementAction_RockSmashBreak_Step2
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_CutTree: @ 0x084E679C
 	.4byte MovementAction_CutTree_Step0
 	.4byte MovementAction_CutTree_Step1
 	.4byte MovementAction_CutTree_Step2
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_SetFixedPriority: @ 0x084E67AC
 	.4byte MovementAction_SetFixedPriority_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_ClearFixedPriority: @ 0x084E67B4
 	.4byte MovementAction_ClearFixedPriority_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_InitAffineAnim: @ 0x084E67BC
 	.4byte MovementAction_InitAffineAnim_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_ClearAffineAnim: @ 0x084E67C4
 	.4byte MovementAction_ClearAffineAnim_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_HideReflection: @ 0x084E67CC
 	.4byte MovementAction_HideReflection_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_ShowReflection: @ 0x084E67D4
 	.4byte MovementAction_ShowReflection_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_WalkDownStartAffine: @ 0x084E67DC
 	.4byte MovementAction_WalkDownStartAffine_Step0
 	.4byte MovementAction_WalkDownStartAffine_Step1
@@ -1468,7 +1468,7 @@ sMovementActionFuncs_sub_08095AF0: @ 0x084E69A0
 	.4byte MovementAction_AcroPopWheelieMoveLeft_Step1
 	.4byte MovementAction_PauseSpriteAnim
 sMovementActionFuncs_sub_08095B30: @ 0x084E69AC
-	.4byte sub_08095B30
+	.4byte EventObjectMovement_MovementAction_AcroPopWheelieMoveRight_Step0
 	.4byte MovementAction_AcroPopWheelieMoveRight_Step1
 	.4byte MovementAction_PauseSpriteAnim
 sMovementActionFuncs_AcroWheelieMoveDown: @ 0x084E69B8
@@ -1505,13 +1505,13 @@ sMovementActionFuncs_AcroEndWheelieMoveRight: @ 0x084E6A0C
 	.4byte MovementAction_PauseSpriteAnim
 sMovementActionFuncs_Levitate: @ 0x084E6A18
 	.4byte MovementAction_Levitate_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_StopLevitate: @ 0x084E6A20
 	.4byte MovementAction_StopLevitate_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_DestroyExtraTaskIfAtTop: @ 0x084E6A28
 	.4byte MovementAction_DestroyExtraTaskIfAtTop_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 	@ Resolved pointer table; original ROM range 0x4E6A30..0x4E6A37.
 	.4byte PSR_T_BIT
 	.4byte TYPE_DRAGON
@@ -1580,8 +1580,8 @@ gBikeTireTrackDirections: @ 0x084E6AB8
 	.4byte GroundEffect_IceReflection
 	.4byte GroundEffect_FlowingWater
 	.4byte GroundEffect_SandTracks
-	.4byte sub_08096984
-	.4byte sub_08096A54
+	.4byte EventObjectMovement_GroundEffect_DeepSandTracks
+	.4byte EventObjectMovement_GroundEffect_Ripple
 	.4byte GroundEffect_StepOnPuddle
 	.4byte GroundEffect_SandHeap
 	.4byte GroundEffect_JumpOnTallGrass
@@ -1724,10 +1724,10 @@ gEventObjectMovementAssertFile: @ 0x084E6CA8
 	.4byte MAP_NUM_ROUTE133
 sMovementActionFuncs_StoreAndLockAnim: @ 0x084E6CB8
 	.4byte MovementAction_StoreAndLockAnim_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_FreeAndUnlockAnim: @ 0x084E6CC0
 	.4byte MovementAction_FreeAndUnlockAnim_Step0
-	.4byte sub_08095E28
+	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_FlyUp: @ 0x084E6CC8
 	.4byte MovementAction_FlyUp_Step0
 	.4byte MovementAction_FlyUp_Step1

@@ -31,7 +31,7 @@
 	.include "data/pokeblock/use_screen_tables.inc"
 
 	.4byte WallyHandleGetMonData
-	.4byte sub_081691C8
+	.4byte BattleControllerWally_WallyHandleGetRawMonData
 	.4byte WallyHandleSetMonData
 	.4byte WallyHandleSetRawMonData
 	.4byte WallyHandleLoadMonSprite
@@ -64,7 +64,7 @@
 	.4byte WallyHandlePlayBGM
 	.4byte WallyHandleCmd32
 	.4byte WallyHandleTwoReturnValues
-	.4byte sub_0816A548
+	.4byte BattleControllerWally_WallyHandleChosenMonReturnValue
 	.4byte WallyHandleClearUnkVar
 	.4byte WallyHandleOneReturnValue_Duplicate
 	.4byte WallyHandleCmd37

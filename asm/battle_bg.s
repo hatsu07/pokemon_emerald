@@ -679,7 +679,7 @@ sub_08035AA0: @ 0x08035AA0
 	bne _08035ABC
 	ldr r0, _08035AB8
 	movs r1, #0x15
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	b _08035BBC
 	.align 2, 0
 _08035AB4: .4byte 0x02023FDE
@@ -762,10 +762,10 @@ _08035B36:
 _08035B50:
 	ldr r0, _08035B6C
 	movs r1, #0x17
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r0, _08035B70
 	movs r1, #0x16
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	b _08035BBC
 	.align 2, 0
 _08035B64: .4byte 0x020226A0
@@ -787,10 +787,10 @@ _08035B74:
 _08035B8A:
 	ldr r0, _08035BA4
 	movs r1, #0x16
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r0, _08035BA8
 	movs r1, #0x17
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	b _08035BBC
 	.align 2, 0
 _08035B9C: .4byte 0x020226A0
@@ -800,10 +800,10 @@ _08035BA8: .4byte gBattleBgData_085ABC88
 _08035BAC:
 	ldr r0, _08035BC0
 	movs r1, #0x17
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r0, _08035BC4
 	movs r1, #0x16
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 _08035BBC:
 	pop {r0}
 	bx r0
@@ -879,14 +879,14 @@ _08035C34:
 _08035C3E:
 	add r0, sp, #4
 	movs r1, #0x11
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldrb r1, [r4, #0x10]
 	movs r0, #4
 	b _08035C6C
 _08035C4C:
 	add r0, sp, #4
 	movs r1, #0x12
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldrb r1, [r4, #0x10]
 	movs r0, #4
 	str r0, [sp]
@@ -896,7 +896,7 @@ _08035C4C:
 _08035C60:
 	add r0, sp, #4
 	movs r1, #0x13
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldrb r1, [r4, #0x10]
 	movs r0, #8
 _08035C6C:
@@ -910,7 +910,7 @@ _08035C72:
 _08035C7A:
 	add r0, sp, #4
 	movs r1, #0x14
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldrb r1, [r4, #0x10]
 	movs r0, #8
 	str r0, [sp]
@@ -952,7 +952,7 @@ _08035CBE:
 	bl StringCopy7
 	add r0, sp, #4
 	movs r1, #0xf
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	lsls r1, r6, #3
 	subs r1, r1, r6
 	lsls r1, r1, #2
@@ -961,7 +961,7 @@ _08035CBE:
 	bl StringCopy7
 	add r0, sp, #4
 	movs r1, #0x10
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	movs r4, #7
 	str r4, [sp]
 	adds r0, r7, #0

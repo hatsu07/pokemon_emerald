@@ -3013,8 +3013,8 @@ _0814F9F8:
 _0814FA00: .4byte 0x085AB055
 	thumb_func_end ChooseTypeOfMoveUsedString
 
-	thumb_func_start sub_0814FA04
-sub_0814FA04: @ 0x0814FA04
+	thumb_func_start BattleMessage_BattlePutTextOnWindow
+BattleMessage_BattlePutTextOnWindow: @ 0x0814FA04
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3206,7 +3206,7 @@ _0814FB6A:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0814FA04
+	thumb_func_end BattleMessage_BattlePutTextOnWindow
 
 	thumb_func_start SetPpNumbersPaletteInMoveSelection
 SetPpNumbersPaletteInMoveSelection: @ 0x0814FB80

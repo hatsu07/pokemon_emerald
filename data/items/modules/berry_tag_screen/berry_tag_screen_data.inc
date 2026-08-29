@@ -22,7 +22,7 @@ sText_FirmSlash: @ 0x085C9782
 	.space 0x4 - (. - sText_FirmSlash)
 	.endif
 
-	@ asm/berry_tag_screen.s:684 sub_0817804C
+	@ asm/berry_tag_screen.s:684 BerryTagScreen_PrintBerrySize
 	.globl gText_Rom_5C9786
 gText_Rom_5C9786: @ 0x085C9786
 	.string "{0xFD}{0x02},{0xFD}{0x03}cm{EOS}"

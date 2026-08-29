@@ -20,8 +20,8 @@ sSafariBufferCommands: @ 0x085ACD28
 	.4byte SafariHandleTrainerSlideBack
 	.4byte SafariHandleFaintAnimation
 	.4byte SafariHandlePaletteFade
-	.4byte sub_0815984C
-	.4byte sub_081598A0
+	.4byte BattleControllerSafari_SafariHandleSuccessBallThrowAnim
+	.4byte BattleControllerSafari_SafariHandleBallThrowAnim
 	.4byte SafariHandlePause
 	.4byte SafariHandleMoveAnimation
 	.4byte SafariHandlePrintString

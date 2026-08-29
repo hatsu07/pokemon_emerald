@@ -4724,7 +4724,7 @@ LinkPartnerHandlePrintString: @ 0x0814D650
 	bl BufferStringBattle
 	ldr r0, _0814D69C
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _0814D6A0
 	ldrb r0, [r5]
 	lsls r0, r0, #2
@@ -4926,8 +4926,8 @@ LinkPartnerHandleExpUpdate: @ 0x0814D7EC
 	.align 2, 0
 	thumb_func_end LinkPartnerHandleExpUpdate
 
-	thumb_func_start sub_0814D7F8
-sub_0814D7F8: @ 0x0814D7F8
+	thumb_func_start BattleControllerLinkPartner_LinkPartnerHandleStatusIconUpdate
+BattleControllerLinkPartner_LinkPartnerHandleStatusIconUpdate: @ 0x0814D7F8
 	push {r4, lr}
 	ldr r4, _0814D854
 	ldrb r0, [r4]
@@ -4980,10 +4980,10 @@ _0814D860: .4byte 0x02024190
 _0814D864: .4byte 0x02024174
 _0814D868: .4byte 0x03005AC0
 _0814D86C: .4byte 0x0814B879
-	thumb_func_end sub_0814D7F8
+	thumb_func_end BattleControllerLinkPartner_LinkPartnerHandleStatusIconUpdate
 
-	thumb_func_start sub_0814D870
-sub_0814D870: @ 0x0814D870
+	thumb_func_start BattleControllerLinkPartner_LinkPartnerHandleStatusAnimation
+BattleControllerLinkPartner_LinkPartnerHandleStatusAnimation: @ 0x0814D870
 	push {r4, r5, lr}
 	ldr r5, _0814D8C8
 	ldrb r0, [r5]
@@ -5031,7 +5031,7 @@ _0814D8C8: .4byte 0x02023D08
 _0814D8CC: .4byte 0x02022D08
 _0814D8D0: .4byte 0x03005AC0
 _0814D8D4: .4byte 0x0814B879
-	thumb_func_end sub_0814D870
+	thumb_func_end BattleControllerLinkPartner_LinkPartnerHandleStatusAnimation
 
 	thumb_func_start LinkPartnerHandleStatusXor
 LinkPartnerHandleStatusXor: @ 0x0814D8D8
@@ -5195,8 +5195,8 @@ LinkPartnerHandleCmd40: @ 0x0814D9B0
 _0814D9D4: .4byte 0x020229C0
 	thumb_func_end LinkPartnerHandleCmd40
 
-	thumb_func_start sub_0814D9D8
-sub_0814D9D8: @ 0x0814D9D8
+	thumb_func_start BattleControllerLinkPartner_LinkPartnerHandleHitAnimation
+BattleControllerLinkPartner_LinkPartnerHandleHitAnimation: @ 0x0814D9D8
 	push {r4, lr}
 	ldr r3, _0814DA00
 	ldr r2, _0814DA04
@@ -5248,7 +5248,7 @@ _0814DA36:
 _0814DA3C: .4byte 0x0202415D
 _0814DA40: .4byte 0x03005AC0
 _0814DA44: .4byte 0x0814B525
-	thumb_func_end sub_0814D9D8
+	thumb_func_end BattleControllerLinkPartner_LinkPartnerHandleHitAnimation
 
 	thumb_func_start LinkPartnerHandleCmd42
 LinkPartnerHandleCmd42: @ 0x0814DA48
@@ -5259,8 +5259,8 @@ LinkPartnerHandleCmd42: @ 0x0814DA48
 	.align 2, 0
 	thumb_func_end LinkPartnerHandleCmd42
 
-	thumb_func_start sub_0814DA54
-sub_0814DA54: @ 0x0814DA54
+	thumb_func_start BattleControllerLinkPartner_LinkPartnerHandlePlaySE
+BattleControllerLinkPartner_LinkPartnerHandlePlaySE: @ 0x0814DA54
 	push {r4, lr}
 	ldr r4, _0814DA90
 	ldrb r0, [r4]
@@ -5292,7 +5292,7 @@ _0814DA68:
 	.align 2, 0
 _0814DA90: .4byte 0x02023D08
 _0814DA94: .4byte 0x02022D08
-	thumb_func_end sub_0814DA54
+	thumb_func_end BattleControllerLinkPartner_LinkPartnerHandlePlaySE
 
 	thumb_func_start LinkPartnerHandlePlayFanfareOrBGM
 LinkPartnerHandlePlayFanfareOrBGM: @ 0x0814DA98

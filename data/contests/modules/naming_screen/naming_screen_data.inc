@@ -4,7 +4,7 @@ gText_Rom_5C93ED: @ 0x085C93ED
 	.string "なし{EOS}"
 	.string "かいじょ{EOS}"
 
-	@ asm/berry_tag_screen.s:704 sub_0817804C
+	@ asm/berry_tag_screen.s:704 BerryTagScreen_PrintBerrySize
 	.globl gText_Rom_5C93F5
 gText_Rom_5C93F5: @ 0x085C93F5
 	.string "？？？{EOS}"

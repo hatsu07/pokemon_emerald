@@ -5545,7 +5545,7 @@ OpponentHandlePrintString: @ 0x08061B18
 	bl BufferStringBattle
 	ldr r0, _08061B68
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _08061B6C
 	ldrb r0, [r5]
 	lsls r0, r0, #2
@@ -7122,23 +7122,23 @@ _08062774: .4byte 0x03005AC0
 _08062778: .4byte 0x0805FAD5
 	thumb_func_end OpponentHandleBattleAnimation
 
-	thumb_func_start sub_0806277C
-sub_0806277C: @ 0x0806277C
+	thumb_func_start BattleControllerOpponent_OpponentHandleLinkStandbyMsg
+BattleControllerOpponent_OpponentHandleLinkStandbyMsg: @ 0x0806277C
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0806277C
+	thumb_func_end BattleControllerOpponent_OpponentHandleLinkStandbyMsg
 
-	thumb_func_start sub_08062788
-sub_08062788: @ 0x08062788
+	thumb_func_start BattleControllerOpponent_OpponentHandleResetActionMoveSelection
+BattleControllerOpponent_OpponentHandleResetActionMoveSelection: @ 0x08062788
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08062788
+	thumb_func_end BattleControllerOpponent_OpponentHandleResetActionMoveSelection
 
 	thumb_func_start OpponentHandleCmd55
 OpponentHandleCmd55: @ 0x08062794

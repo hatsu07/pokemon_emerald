@@ -3490,7 +3490,7 @@ RecordedOpponentHandlePrintString: @ 0x08188BBC
 	bl BufferStringBattle
 	ldr r0, _08188C04
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _08188C08
 	ldrb r0, [r4]
 	lsls r0, r0, #2

@@ -31,7 +31,7 @@ sPlayerBufferCommands:
 	.4byte PlayerHandleStatusIconUpdate
 	.4byte PlayerHandleStatusAnimation
 	.4byte PlayerHandleStatusXor
-	.4byte sub_0805C32C
+	.4byte BattleControllerPlayer_PlayerHandleDataTransfer
 	.4byte PlayerHandleDMA3Transfer
 	.4byte PlayerHandlePlayBGM
 	.4byte PlayerHandleCmd32
@@ -43,12 +43,12 @@ sPlayerBufferCommands:
 	.4byte PlayerHandleCmd38
 	.4byte PlayerHandleCmd39
 	.4byte PlayerHandleCmd40
-	.4byte sub_0805C50C
+	.4byte BattleControllerPlayer_PlayerHandleHitAnimation
 	.4byte PlayerHandleCantSwitch
 	.4byte PlayerHandlePlaySE
 	.4byte PlayerHandlePlayFanfareOrBGM
 	.4byte PlayerHandleFaintingCry
-	.4byte sub_0805C668
+	.4byte BattleControllerPlayer_PlayerHandleIntroSlide
 	.4byte PlayerHandleIntroTrainerBallThrow
 	.4byte PlayerHandleDrawPartyStatusSummary
 	.4byte PlayerHandleHidePartyStatusSummary

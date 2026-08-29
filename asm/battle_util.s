@@ -12290,8 +12290,8 @@ _080454EC: .4byte 0x02023F50
 _080454F0: .4byte 0xFFFFBFFF
 	thumb_func_end ClearFuryCutterDestinyBondGrudge
 
-	thumb_func_start sub_080454F4
-sub_080454F4: @ 0x080454F4
+	thumb_func_start BattleUtil_HandleAction_RunBattleScript
+BattleUtil_HandleAction_RunBattleScript: @ 0x080454F4
 	push {lr}
 	ldr r0, _08045514
 	ldr r0, [r0]
@@ -12312,7 +12312,7 @@ _08045510:
 _08045514: .4byte 0x02023D0C
 _08045518: .4byte 0x082EC694
 _0804551C: .4byte 0x02023EB8
-	thumb_func_end sub_080454F4
+	thumb_func_end BattleUtil_HandleAction_RunBattleScript
 
 	thumb_func_start GetMoveTarget
 GetMoveTarget: @ 0x08045520

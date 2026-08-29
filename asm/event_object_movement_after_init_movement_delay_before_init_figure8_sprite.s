@@ -4446,8 +4446,8 @@ _08095B28:
 	.align 2, 0
 	thumb_func_end MovementAction_AcroPopWheelieMoveLeft_Step1
 
-	thumb_func_start sub_08095B30
-sub_08095B30: @ 0x08095B30
+	thumb_func_start EventObjectMovement_MovementAction_AcroPopWheelieMoveRight_Step0
+EventObjectMovement_MovementAction_AcroPopWheelieMoveRight_Step0: @ 0x08095B30
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -4462,7 +4462,7 @@ sub_08095B30: @ 0x08095B30
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08095B30
+	thumb_func_end EventObjectMovement_MovementAction_AcroPopWheelieMoveRight_Step0
 
 	thumb_func_start MovementAction_AcroPopWheelieMoveRight_Step1
 MovementAction_AcroPopWheelieMoveRight_Step1: @ 0x08095B50
@@ -4901,11 +4901,11 @@ _08095E20:
 	.align 2, 0
 	thumb_func_end MovementAction_DestroyExtraTaskIfAtTop_Step0
 
-	thumb_func_start sub_08095E28
-sub_08095E28: @ 0x08095E28
+	thumb_func_start EventObjectMovement_MovementAction_Finish
+EventObjectMovement_MovementAction_Finish: @ 0x08095E28
 	movs r0, #1
 	bx lr
-	thumb_func_end sub_08095E28
+	thumb_func_end EventObjectMovement_MovementAction_Finish
 
 	thumb_func_start MovementAction_PauseSpriteAnim
 MovementAction_PauseSpriteAnim: @ 0x08095E2C
@@ -6492,8 +6492,8 @@ GroundEffect_SandTracks: @ 0x08096958
 _08096980: .4byte 0x084E6AA8
 	thumb_func_end GroundEffect_SandTracks
 
-	thumb_func_start sub_08096984
-sub_08096984: @ 0x08096984
+	thumb_func_start EventObjectMovement_GroundEffect_DeepSandTracks
+EventObjectMovement_GroundEffect_DeepSandTracks: @ 0x08096984
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -6513,7 +6513,7 @@ sub_08096984: @ 0x08096984
 	bx r0
 	.align 2, 0
 _080969AC: .4byte 0x084E6AA8
-	thumb_func_end sub_08096984
+	thumb_func_end EventObjectMovement_GroundEffect_DeepSandTracks
 
 	thumb_func_start DoTracksGroundEffect_None
 DoTracksGroundEffect_None: @ 0x080969B0
@@ -6604,14 +6604,14 @@ _08096A4C: .4byte 0x020388A8
 _08096A50: .4byte gEventObjectMovementData_084E6AB8
 	thumb_func_end DoTracksGroundEffect_BikeTireTracks
 
-	thumb_func_start sub_08096A54
-sub_08096A54: @ 0x08096A54
+	thumb_func_start EventObjectMovement_GroundEffect_Ripple
+EventObjectMovement_GroundEffect_Ripple: @ 0x08096A54
 	push {lr}
 	bl DoRippleFieldEffect
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08096A54
+	thumb_func_end EventObjectMovement_GroundEffect_Ripple
 
 	thumb_func_start GroundEffect_StepOnPuddle
 GroundEffect_StepOnPuddle: @ 0x08096A60

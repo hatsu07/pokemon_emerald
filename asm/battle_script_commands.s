@@ -16059,7 +16059,7 @@ _0804DCB4:
 	bl HandleBattleWindow
 	ldr r0, _0804DCE0
 	movs r1, #0xc
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _0804DCE4
 	ldrb r0, [r1, #0x1f]
 	adds r0, #1
@@ -16459,7 +16459,7 @@ _0804E010:
 	bl HandleBattleWindow
 	ldr r0, _0804E038
 	movs r1, #0xc
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldrb r0, [r5, #0x1f]
 	adds r0, #1
 	strb r0, [r5, #0x1f]
@@ -17451,7 +17451,7 @@ _0804E7F0:
 	bl HandleBattleWindow
 	ldr r0, _0804E818
 	movs r1, #0xc
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldrb r0, [r5]
 	adds r0, #1
 	strb r0, [r5]
@@ -19458,7 +19458,7 @@ _0804F844:
 	bl TryGetStatusString
 	ldr r0, _0804F868
 	movs r1, #0x16
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	b _0804F97C
 	.align 2, 0
 _0804F860: .4byte gStatusConditionStringsTable
@@ -33590,7 +33590,7 @@ _0805683C:
 	bl HandleBattleWindow
 	ldr r0, _08056868
 	movs r1, #0xc
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _0805686C
 	ldrb r0, [r1]
 	adds r0, #1

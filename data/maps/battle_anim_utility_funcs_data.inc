@@ -44,7 +44,7 @@ sAcroBikeTransitions:
 	.4byte AcroBikeTransition_WheelieHoppingStanding
 	.4byte AcroBikeTransition_WheelieHoppingMoving
 	.4byte AcroBikeTransition_SideJump
-	.4byte sub_0811A2E4
+	.4byte Bike_AcroBikeTransition_TurnJump
 	.4byte AcroBikeTransition_WheelieMoving
 	.4byte AcroBikeTransition_WheelieRisingMoving
 	.4byte AcroBikeTransition_WheelieLoweringMoving

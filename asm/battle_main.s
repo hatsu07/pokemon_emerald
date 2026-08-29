@@ -4854,7 +4854,7 @@ _08038DE0:
 	bl SetLinkStandbyCallback
 	ldr r0, _08038DFC
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	b _08038E26
 	.align 2, 0
 _08038DFC: .4byte 0x08226D53
@@ -5226,7 +5226,7 @@ _08039124:
 _08039132:
 	ldr r0, _08039148
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _0803914C
 	ldrb r0, [r1]
 	adds r0, #1
@@ -5252,7 +5252,7 @@ _08039160:
 	bl HandleBattleWindow
 	ldr r0, _08039184
 	movs r1, #0xc
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r4, _08039188
 	movs r0, #1
 	strb r0, [r4, #1]
@@ -5367,7 +5367,7 @@ _0803923E:
 	bl SetLinkStandbyCallback
 	ldr r0, _08039278
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 _08039268:
 	ldr r1, _0803927C
 	ldrb r0, [r1]
@@ -5468,7 +5468,7 @@ _0803933A:
 	bl TryGetStatusString
 	ldr r0, _08039350
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	movs r0, #0x80
 	strb r0, [r4, #1]
 	b _0803939E
@@ -5509,7 +5509,7 @@ _0803935C:
 	bl SetLinkStandbyCallback
 	ldr r0, _080393B4
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 _0803939E:
 	ldrb r0, [r4]
 	adds r0, #1
@@ -9718,7 +9718,7 @@ _0803B42E:
 	strb r1, [r0]
 	ldr r0, _0803B520
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _0803B524
 	ldr r0, _0803B528
 	str r0, [r1]
@@ -10065,7 +10065,7 @@ _0803B72A:
 	strb r1, [r0]
 	mov r0, sb
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _0803B78C
 	ldr r0, _0803B790
 	str r0, [r1]

@@ -58,8 +58,8 @@ sOpponentBufferCommands:
 	.4byte sub_080626A8 @ OpponentHandleEndBounceEffect (Thumb)
 	.4byte OpponentHandleSpriteInvisibility @ OpponentHandleSpriteInvisibility (Thumb)
 	.4byte OpponentHandleBattleAnimation @ OpponentHandleBattleAnimation (Thumb)
-	.4byte sub_0806277C @ OpponentHandleLinkStandbyMsg (Thumb)
-	.4byte sub_08062788 @ OpponentHandleResetActionMoveSelection (Thumb)
+	.4byte BattleControllerOpponent_OpponentHandleLinkStandbyMsg @ OpponentHandleLinkStandbyMsg (Thumb)
+	.4byte BattleControllerOpponent_OpponentHandleResetActionMoveSelection @ OpponentHandleResetActionMoveSelection (Thumb)
 	.4byte OpponentHandleCmd55 @ OpponentHandleEndLinkBattle (Thumb)
 	.4byte sub_080627D8 @ OpponentCmdEnd (Thumb)
 sOpponentControllerUnused: @ 0x082ED134

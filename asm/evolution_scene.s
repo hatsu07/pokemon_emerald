@@ -1360,7 +1360,7 @@ _0813E7AC:
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r0, _0813E7D8
 	mov r2, r8
 	adds r1, r2, r7
@@ -1676,7 +1676,7 @@ _0813EA66:
 	bl StringExpandPlaceholders
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r0, _0813EADC
 	bl PlayBGM
 	ldr r2, _0813EAE0
@@ -1939,7 +1939,7 @@ _0813ECAC:
 _0813ECB4:
 	ldr r0, _0813ECCC
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _0813ECD4
 	mov r2, r8
 	adds r0, r2, r7
@@ -1974,7 +1974,7 @@ _0813ECF2:
 	bl TryGetStatusString
 	ldr r0, _0813ED2C
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r0, _0813ED30
 	mov r3, r8
 	adds r1, r3, r7
@@ -2076,7 +2076,7 @@ _0813EDDE:
 	bl TryGetStatusString
 	ldr r0, _0813EE08
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r0, _0813EE0C
 	mov r2, r8
 	adds r1, r2, r7
@@ -2108,7 +2108,7 @@ _0813EE2A:
 	bl TryGetStatusString
 	ldr r0, _0813EE50
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r0, _0813EE54
 	mov r3, r8
 	adds r1, r3, r7
@@ -2136,7 +2136,7 @@ _0813EE58:
 	bl TryGetStatusString
 	ldr r0, _0813EEEC
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r0, _0813EEF0
 	mov r2, r8
 	adds r1, r2, r7
@@ -2172,7 +2172,7 @@ _0813EEB2:
 	bl HandleBattleWindow
 	ldr r0, _0813EEF4
 	movs r1, #0xc
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r0, _0813EEF0
 	mov r3, r8
 	adds r1, r3, r7
@@ -2396,7 +2396,7 @@ _0813F090:
 	bl TryGetStatusString
 	ldr r0, _0813F0D4
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _0813F0D8
 	mov r2, r8
 	adds r0, r2, r7
@@ -2452,7 +2452,7 @@ _0813F124:
 	bl TryGetStatusString
 	ldr r0, _0813F150
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r0, _0813F154
 	mov r2, r8
 	adds r1, r2, r7
@@ -2484,7 +2484,7 @@ _0813F172:
 	bl TryGetStatusString
 	ldr r0, _0813F198
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r0, _0813F19C
 	mov r3, r8
 	adds r1, r3, r7
@@ -2515,7 +2515,7 @@ _0813F1A0:
 	bl TryGetStatusString
 	ldr r0, _0813F1E0
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _0813F1E4
 	mov r2, r8
 	adds r0, r2, r7
@@ -2534,7 +2534,7 @@ _0813F1E8:
 	bl TryGetStatusString
 	ldr r0, _0813F214
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _0813F218
 	mov r3, r8
 	adds r0, r3, r7
@@ -2557,7 +2557,7 @@ _0813F21C:
 	bl TryGetStatusString
 	ldr r0, _0813F240
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _0813F244
 	mov r2, r8
 	adds r0, r2, r7

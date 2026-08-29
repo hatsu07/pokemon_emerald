@@ -579,7 +579,7 @@ _08177FC8: .4byte 0x085C97BD
 PrintAllBerryData: @ 0x08177FCC
 	push {lr}
 	bl PrintBerryNumberAndName
-	bl sub_0817804C
+	bl BerryTagScreen_PrintBerrySize
 	bl PrintBerryFirmness
 	bl PrintBerryDescription1
 	bl PrintBerryDescription2
@@ -633,8 +633,8 @@ _08178044: .4byte 0x02021C7C
 _08178048: .4byte 0x085C97B5
 	thumb_func_end PrintBerryNumberAndName
 
-	thumb_func_start sub_0817804C
-sub_0817804C: @ 0x0817804C
+	thumb_func_start BerryTagScreen_PrintBerrySize
+BerryTagScreen_PrintBerrySize: @ 0x0817804C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r0, _081780D0
@@ -716,7 +716,7 @@ _081780FA:
 	bx r0
 	.align 2, 0
 _08178104: .4byte 0x085C93F5
-	thumb_func_end sub_0817804C
+	thumb_func_end BerryTagScreen_PrintBerrySize
 
 	thumb_func_start PrintBerryFirmness
 PrintBerryFirmness: @ 0x08178108
@@ -1533,7 +1533,7 @@ _0817873A:
 	bl PrintBerryFirmness
 	b _0817875E
 _08178740:
-	bl sub_0817804C
+	bl BerryTagScreen_PrintBerrySize
 	b _0817875E
 _08178746:
 	bl DestroyBerrySprite

@@ -5221,7 +5221,7 @@ RecordedPlayerHandlePrintString: @ 0x0818C168
 	bl BufferStringBattle
 	ldr r0, _0818C1B0
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _0818C1B4
 	ldrb r0, [r4]
 	lsls r0, r0, #2
@@ -5715,14 +5715,14 @@ sub_0818C548: @ 0x0818C548
 	.align 2, 0
 	thumb_func_end sub_0818C548
 
-	thumb_func_start sub_0818C554
-sub_0818C554: @ 0x0818C554
+	thumb_func_start BattleControllerRecordedPlayer_RecordedPlayerHandleOneReturnValue
+BattleControllerRecordedPlayer_RecordedPlayerHandleOneReturnValue: @ 0x0818C554
 	push {lr}
 	bl RecordedPlayerBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0818C554
+	thumb_func_end BattleControllerRecordedPlayer_RecordedPlayerHandleOneReturnValue
 
 	thumb_func_start RecordedPlayerHandleOneReturnValue_Duplicate
 RecordedPlayerHandleOneReturnValue_Duplicate: @ 0x0818C560
@@ -5814,8 +5814,8 @@ RecordedPlayerHandleCmd40: @ 0x0818C5D8
 _0818C5FC: .4byte 0x020229C0
 	thumb_func_end RecordedPlayerHandleCmd40
 
-	thumb_func_start sub_0818C600
-sub_0818C600: @ 0x0818C600
+	thumb_func_start BattleControllerRecordedPlayer_RecordedPlayerHandleHitAnimation
+BattleControllerRecordedPlayer_RecordedPlayerHandleHitAnimation: @ 0x0818C600
 	push {r4, lr}
 	ldr r3, _0818C628
 	ldr r2, _0818C62C
@@ -5867,7 +5867,7 @@ _0818C65E:
 _0818C664: .4byte 0x0202415D
 _0818C668: .4byte 0x03005AC0
 _0818C66C: .4byte 0x08189F65
-	thumb_func_end sub_0818C600
+	thumb_func_end BattleControllerRecordedPlayer_RecordedPlayerHandleHitAnimation
 
 	thumb_func_start RecordedPlayerHandleCmd42
 RecordedPlayerHandleCmd42: @ 0x0818C670
@@ -5878,8 +5878,8 @@ RecordedPlayerHandleCmd42: @ 0x0818C670
 	.align 2, 0
 	thumb_func_end RecordedPlayerHandleCmd42
 
-	thumb_func_start sub_0818C67C
-sub_0818C67C: @ 0x0818C67C
+	thumb_func_start BattleControllerRecordedPlayer_RecordedPlayerHandlePlaySE
+BattleControllerRecordedPlayer_RecordedPlayerHandlePlaySE: @ 0x0818C67C
 	push {r4, lr}
 	ldr r4, _0818C6B8
 	ldrb r0, [r4]
@@ -5911,7 +5911,7 @@ _0818C690:
 	.align 2, 0
 _0818C6B8: .4byte 0x02023D08
 _0818C6BC: .4byte 0x02022D08
-	thumb_func_end sub_0818C67C
+	thumb_func_end BattleControllerRecordedPlayer_RecordedPlayerHandlePlaySE
 
 	thumb_func_start RecordedPlayerHandlePlayFanfareOrBGM
 RecordedPlayerHandlePlayFanfareOrBGM: @ 0x0818C6C0

@@ -1378,7 +1378,7 @@ _08057B90:
 	bl MoveSelectionCreateCursorAt
 	ldr r0, _08057BBC
 	movs r1, #0xb
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _08057BC0
 	ldr r0, _08057BC4
 	ldrb r0, [r0]
@@ -4732,7 +4732,7 @@ _080596DE:
 	bl StringCopy
 	lsrs r1, r6, #0x18
 	mov r0, r8
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldrh r0, [r4]
 	cmp r0, #0
 	beq _08059708
@@ -4769,13 +4769,13 @@ PlayerHandleTwoReturnValues: @ 0x08059734
 	bl StringCopy
 	adds r0, r4, #0
 	movs r1, #7
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _08059768
 	adds r0, r4, #0
 	bl StringCopy
 	adds r0, r4, #0
 	movs r1, #8
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -4828,7 +4828,7 @@ MoveSelectionDisplayPpNumber: @ 0x0805976C
 	bl ConvertIntToDecimalStringN
 	adds r0, r6, #0
 	movs r1, #9
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 _080597C8:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -4869,7 +4869,7 @@ ActionSelectionCreateCursorAt: @ 0x080597E0
 	bl StringCopy
 	adds r0, r4, #0
 	movs r1, #0xa
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -5123,7 +5123,7 @@ PrintLinkStandbyMsg: @ 0x080599DC
 	strh r1, [r0]
 	ldr r0, _08059A0C
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 _080599FC:
 	pop {r0}
 	bx r0
@@ -9168,7 +9168,7 @@ PlayerHandlePrintString: @ 0x0805BB9C
 	bl BufferStringBattle
 	ldr r0, _0805BBF0
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _0805BBF4
 	ldrb r0, [r5]
 	lsls r0, r0, #2
@@ -9257,7 +9257,7 @@ PlayerHandleChooseAction: @ 0x0805BC60
 	bl BattleTv_ClearExplosionFaintCause
 	ldr r0, _0805BCBC
 	movs r1, #2
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	movs r4, #0
 _0805BC7E:
 	lsls r0, r4, #0x18
@@ -9277,7 +9277,7 @@ _0805BC7E:
 	bl TryGetStatusString
 	ldr r0, _0805BCC8
 	movs r1, #1
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -9310,7 +9310,7 @@ PlayerHandleUnknownYesNoBox: @ 0x0805BCCC
 	bl HandleBattleWindow
 	ldr r0, _0805BD14
 	movs r1, #0xc
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _0805BD18
 	movs r0, #1
 	strb r0, [r1]
@@ -10061,14 +10061,14 @@ _0805C324: .4byte 0x02024190
 _0805C328: .4byte 0x02022D08
 	thumb_func_end PlayerHandleStatusXor
 
-	thumb_func_start sub_0805C32C
-sub_0805C32C: @ 0x0805C32C
+	thumb_func_start BattleControllerPlayer_PlayerHandleDataTransfer
+BattleControllerPlayer_PlayerHandleDataTransfer: @ 0x0805C32C
 	push {lr}
 	bl PlayerBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0805C32C
+	thumb_func_end BattleControllerPlayer_PlayerHandleDataTransfer
 
 	thumb_func_start PlayerHandleDMA3Transfer
 PlayerHandleDMA3Transfer: @ 0x0805C338
@@ -10321,8 +10321,8 @@ PlayerHandleCmd40: @ 0x0805C4E4
 _0805C508: .4byte 0x020229C0
 	thumb_func_end PlayerHandleCmd40
 
-	thumb_func_start sub_0805C50C
-sub_0805C50C: @ 0x0805C50C
+	thumb_func_start BattleControllerPlayer_PlayerHandleHitAnimation
+BattleControllerPlayer_PlayerHandleHitAnimation: @ 0x0805C50C
 	push {r4, lr}
 	ldr r3, _0805C534
 	ldr r2, _0805C538
@@ -10374,7 +10374,7 @@ _0805C56A:
 _0805C570: .4byte 0x0202415D
 _0805C574: .4byte 0x03005AC0
 _0805C578: .4byte 0x08059569
-	thumb_func_end sub_0805C50C
+	thumb_func_end BattleControllerPlayer_PlayerHandleHitAnimation
 
 	thumb_func_start PlayerHandleCantSwitch
 PlayerHandleCantSwitch: @ 0x0805C57C
@@ -10496,8 +10496,8 @@ _0805C660: .4byte 0x02023D08
 _0805C664: .4byte 0x02024190
 	thumb_func_end PlayerHandleFaintingCry
 
-	thumb_func_start sub_0805C668
-sub_0805C668: @ 0x0805C668
+	thumb_func_start BattleControllerPlayer_PlayerHandleIntroSlide
+BattleControllerPlayer_PlayerHandleIntroSlide: @ 0x0805C668
 	push {lr}
 	ldr r1, _0805C690
 	ldr r0, _0805C694
@@ -10519,7 +10519,7 @@ sub_0805C668: @ 0x0805C668
 _0805C690: .4byte 0x02022D08
 _0805C694: .4byte 0x02023D08
 _0805C698: .4byte 0x020240A0
-	thumb_func_end sub_0805C668
+	thumb_func_end BattleControllerPlayer_PlayerHandleIntroSlide
 
 	thumb_func_start PlayerHandleIntroTrainerBallThrow
 PlayerHandleIntroTrainerBallThrow: @ 0x0805C69C

@@ -128,29 +128,29 @@ _081A4F18:
 	ldr r4, _081A4F88
 	adds r0, r4, #0
 	movs r1, #0xf
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r0, _081A4F8C
 	movs r1, #0x10
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r0, _081A4F90
 	bl TryGetStatusString
 	adds r0, r4, #0
 	movs r1, #0x11
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r0, _081A4F94
 	movs r1, #0x12
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r0, _081A4F98
 	movs r1, #0x13
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r0, _081A4F9C
 	movs r1, #0x14
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r0, _081A4FA0
 	bl TryGetStatusString
 	adds r0, r4, #0
 	movs r1, #0x15
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	b _081A512E
 	.align 2, 0
 _081A4F7C: .4byte 0x02022C0C
@@ -249,7 +249,7 @@ _081A5054:
 	bl TryGetStatusString
 	ldr r0, _081A507C
 	movs r1, #0x15
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldrb r0, [r5]
 	adds r0, #1
 	strb r0, [r5]

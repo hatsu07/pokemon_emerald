@@ -5387,7 +5387,7 @@ PlayerPartnerHandlePrintString: @ 0x081BD6E8
 	bl BufferStringBattle
 	ldr r0, _081BD730
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _081BD734
 	ldrb r0, [r4]
 	lsls r0, r0, #2

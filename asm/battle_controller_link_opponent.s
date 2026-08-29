@@ -5402,7 +5402,7 @@ LinkOpponentHandlePrintString: @ 0x08066BD8
 	bl BufferStringBattle
 	ldr r0, _08066C24
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _08066C28
 	ldrb r0, [r5]
 	lsls r0, r0, #2
@@ -6018,8 +6018,8 @@ _08067070:
 	.align 2, 0
 	thumb_func_end LinkOpponentHandlePlayFanfareOrBGM
 
-	thumb_func_start sub_0806707C
-sub_0806707C: @ 0x0806707C
+	thumb_func_start BattleControllerLinkOpponent_LinkOpponentHandleFaintingCry
+BattleControllerLinkOpponent_LinkOpponentHandleFaintingCry: @ 0x0806707C
 	push {lr}
 	ldr r1, _080670AC
 	ldr r0, _080670B0
@@ -6045,7 +6045,7 @@ sub_0806707C: @ 0x0806707C
 _080670AC: .4byte 0x02023D12
 _080670B0: .4byte 0x02023D08
 _080670B4: .4byte 0x020243E8
-	thumb_func_end sub_0806707C
+	thumb_func_end BattleControllerLinkOpponent_LinkOpponentHandleFaintingCry
 
 	thumb_func_start LinkOpponentHandleIntroSlide
 LinkOpponentHandleIntroSlide: @ 0x080670B8

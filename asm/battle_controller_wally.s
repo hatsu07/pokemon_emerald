@@ -1992,14 +1992,14 @@ _081691B2:
 _081691C4: .4byte 0x02024190
 	thumb_func_end CopyWallyMonData
 
-	thumb_func_start sub_081691C8
-sub_081691C8: @ 0x081691C8
+	thumb_func_start BattleControllerWally_WallyHandleGetRawMonData
+BattleControllerWally_WallyHandleGetRawMonData: @ 0x081691C8
 	push {lr}
 	bl PlayerHandleGetRawMonData
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081691C8
+	thumb_func_end BattleControllerWally_WallyHandleGetRawMonData
 
 	thumb_func_start WallyHandleSetMonData
 WallyHandleSetMonData: @ 0x081691D4
@@ -3904,7 +3904,7 @@ WallyHandlePrintString: @ 0x0816A1C0
 	bl BufferStringBattle
 	ldr r0, _0816A208
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _0816A20C
 	ldrb r0, [r4]
 	lsls r0, r0, #2
@@ -3987,7 +3987,7 @@ WallyHandleChooseAction: @ 0x0816A278
 	str r1, [r0]
 	ldr r0, _0816A2D0
 	movs r1, #2
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	movs r4, #0
 _0816A292:
 	lsls r0, r4, #0x18
@@ -4007,7 +4007,7 @@ _0816A292:
 	bl TryGetStatusString
 	ldr r0, _0816A2DC
 	movs r1, #1
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -4353,14 +4353,14 @@ WallyHandleTwoReturnValues: @ 0x0816A53C
 	.align 2, 0
 	thumb_func_end WallyHandleTwoReturnValues
 
-	thumb_func_start sub_0816A548
-sub_0816A548: @ 0x0816A548
+	thumb_func_start BattleControllerWally_WallyHandleChosenMonReturnValue
+BattleControllerWally_WallyHandleChosenMonReturnValue: @ 0x0816A548
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0816A548
+	thumb_func_end BattleControllerWally_WallyHandleChosenMonReturnValue
 
 	thumb_func_start WallyHandleClearUnkVar
 WallyHandleClearUnkVar: @ 0x0816A554

@@ -759,8 +759,8 @@ SafariHandlePaletteFade: @ 0x08159840
 	.align 2, 0
 	thumb_func_end SafariHandlePaletteFade
 
-	thumb_func_start sub_0815984C
-sub_0815984C: @ 0x0815984C
+	thumb_func_start BattleControllerSafari_SafariHandleSuccessBallThrowAnim
+BattleControllerSafari_SafariHandleSuccessBallThrowAnim: @ 0x0815984C
 	push {r4, r5, lr}
 	ldr r0, _0815988C
 	ldr r0, [r0]
@@ -796,10 +796,10 @@ _08159890: .4byte 0x0202415D
 _08159894: .4byte 0x02023D08
 _08159898: .4byte 0x03005AC0
 _0815989C: .4byte 0x08159561
-	thumb_func_end sub_0815984C
+	thumb_func_end BattleControllerSafari_SafariHandleSuccessBallThrowAnim
 
-	thumb_func_start sub_081598A0
-sub_081598A0: @ 0x081598A0
+	thumb_func_start BattleControllerSafari_SafariHandleBallThrowAnim
+BattleControllerSafari_SafariHandleBallThrowAnim: @ 0x081598A0
 	push {r4, r5, lr}
 	ldr r1, _081598E8
 	ldr r5, _081598EC
@@ -841,7 +841,7 @@ _081598F0: .4byte 0x02024174
 _081598F4: .4byte 0x0202415D
 _081598F8: .4byte 0x03005AC0
 _081598FC: .4byte 0x08159561
-	thumb_func_end sub_081598A0
+	thumb_func_end BattleControllerSafari_SafariHandleBallThrowAnim
 
 	thumb_func_start SafariHandlePause
 SafariHandlePause: @ 0x08159900
@@ -878,7 +878,7 @@ SafariHandlePrintString: @ 0x08159918
 	bl BufferStringBattle
 	ldr r0, _08159960
 	movs r1, #0
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	ldr r1, _08159964
 	ldrb r0, [r4]
 	lsls r0, r0, #2
@@ -961,7 +961,7 @@ SafariHandleChooseAction: @ 0x081599D0
 	str r1, [r0]
 	ldr r0, _08159A28
 	movs r1, #2
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	movs r4, #0
 _081599EA:
 	lsls r0, r4, #0x18
@@ -981,7 +981,7 @@ _081599EA:
 	bl TryGetStatusString
 	ldr r0, _08159A34
 	movs r1, #1
-	bl sub_0814FA04
+	bl BattleMessage_BattlePutTextOnWindow
 	pop {r4}
 	pop {r0}
 	bx r0
