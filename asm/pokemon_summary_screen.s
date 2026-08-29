@@ -405,7 +405,7 @@ _081BF5D8: .4byte 0x03002360
 	bl Summary_PrintMonInfo
 	b _081BF746
 .LSummaryScreen_LoadGraphics_Case12:
-	bl sub_081C21CC
+	bl PrintPageNamesAndStatsPageToWindows
 	ldr r1, _081BF5F0
 	movs r0, #0x87
 	lsls r0, r0, #3
@@ -5790,8 +5790,8 @@ _081C21AE:
 _081C21C8: .4byte gPokemonSummaryScreenData_085ED223
 	thumb_func_end PrintAOrBButtonIcon
 
-	thumb_func_start sub_081C21CC
-sub_081C21CC: @ 0x081C21CC
+	thumb_func_start PrintPageNamesAndStatsPageToWindows
+PrintPageNamesAndStatsPageToWindows: @ 0x081C21CC
 	push {r4, r5, lr}
 	sub sp, #8
 	ldr r1, _081C2374
@@ -6002,7 +6002,7 @@ _081C23C4: .4byte 0x085CA3A0
 _081C23C8: .4byte 0x085CA3A5
 _081C23CC: .4byte 0x085CA3AB
 _081C23D0: .4byte 0x085CA3B0
-	thumb_func_end sub_081C21CC
+	thumb_func_end PrintPageNamesAndStatsPageToWindows
 
 	thumb_func_start CreatePageWindowTilemaps
 CreatePageWindowTilemaps: @ 0x081C23D4
