@@ -1545,7 +1545,7 @@ pokemon_jump.s
 0802df2c pokemon_jump.s sub_0802DF2C_jp
 0802df5c pokemon_jump.s sub_0802DF5C_jp
 0802dfc8 pokemon_jump.s sub_0802DFC8_jp
-0802e024 pokemon_jump.s sub_0802E024
+0802e024 pokemon_jump.s GetPokeJumpRecords
 0802e034 pokemon_jump.s ResetPokeJumpResults
 0802e04c pokemon_jump.s sub_0802E04C
 0802e0a0 pokemon_jump.s sub_0802E0A0_jp
