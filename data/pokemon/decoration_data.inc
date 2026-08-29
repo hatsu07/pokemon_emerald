@@ -24,7 +24,7 @@
 	.4byte DecorationItemsMenuAction_Cancel
 	.4byte DecorationItemsMenuAction_Trade
 	.4byte DecorationItemsMenuAction_Cancel
-	@ pret/pokeemerald-jp direct xref for 0x08581A74: decoration.s: sub_081269BC
+	@ pret/pokeemerald-jp direct xref for 0x08581A74: decoration.s: AddDecorationWindow
 	.globl gDecorationData_08581A74
 gDecorationData_08581A74: @ 0x08581A74
 	@ analyzed canonical ROM range 0x08581A74-0x08581A93

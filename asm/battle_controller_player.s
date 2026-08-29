@@ -3561,7 +3561,7 @@ MoveSelectionDisplayMoveType: @ 0x08058D40
 	adds r0, r0, r6
 	ldrb r0, [r0]
 	movs r2, #0
-	bl sub_080726F4
+	bl UpdateHpTextInHealthbox
 	b _08058DA2
 	.align 2, 0
 _08058D80: .4byte 0x02023D08
@@ -9805,7 +9805,7 @@ _0805C0D0:
 	ldrb r0, [r0]
 	movs r1, #0
 	movs r2, #0
-	bl sub_080726F4
+	bl UpdateHpTextInHealthbox
 _0805C10E:
 	ldr r1, _0805C138
 	ldr r0, _0805C13C

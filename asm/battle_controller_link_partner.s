@@ -553,7 +553,7 @@ LinkPartnerHandleSwitchInAnim: @ 0x0814B390
 	adds r0, r0, r6
 	ldrb r0, [r0]
 	movs r2, #0
-	bl sub_080726F4
+	bl UpdateHpTextInHealthbox
 	b _0814B3F2
 	.align 2, 0
 _0814B3D0: .4byte 0x02023D08

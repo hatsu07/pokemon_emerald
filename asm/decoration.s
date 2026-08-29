@@ -56,8 +56,8 @@ _081269B4: .4byte 0x0000271C
 _081269B8: .4byte 0x00002728
 	thumb_func_end InitDecorationContextItems
 
-	thumb_func_start sub_081269BC
-sub_081269BC: @ 0x081269BC
+	thumb_func_start AddDecorationWindow
+AddDecorationWindow: @ 0x081269BC
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -83,7 +83,7 @@ sub_081269BC: @ 0x081269BC
 	.align 2, 0
 _081269F0: .4byte 0x02039E54
 _081269F4: .4byte gDecorationData_08581A74
-	thumb_func_end sub_081269BC
+	thumb_func_end AddDecorationWindow
 
 	thumb_func_start RemoveDecorationWindow
 RemoveDecorationWindow: @ 0x081269F8
@@ -114,7 +114,7 @@ AddDecorationActionsWindow: @ 0x08126A28
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	movs r0, #0
-	bl sub_081269BC
+	bl AddDecorationWindow
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
@@ -548,7 +548,7 @@ SecretBasePC_PrepMenuForSelectingStoredDecors: @ 0x08126D94
 	movs r0, #0
 	bl RemoveDecorationWindow
 	adds r0, r4, #0
-	bl sub_08126DC4
+	bl InitDecorationCategoriesWindow
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -556,15 +556,15 @@ SecretBasePC_PrepMenuForSelectingStoredDecors: @ 0x08126D94
 _08126DC0: .4byte gDecorationData_08581A94
 	thumb_func_end SecretBasePC_PrepMenuForSelectingStoredDecors
 
-	thumb_func_start sub_08126DC4
-sub_08126DC4: @ 0x08126DC4
+	thumb_func_start InitDecorationCategoriesWindow
+InitDecorationCategoriesWindow: @ 0x08126DC4
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	movs r0, #1
-	bl sub_081269BC
+	bl AddDecorationWindow
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
 	lsrs r5, r5, #0x18
@@ -597,7 +597,7 @@ sub_08126DC4: @ 0x08126DC4
 _08126E10: .4byte 0x02039E3F
 _08126E14: .4byte 0x03005B60
 _08126E18: .4byte 0x08127041
-	thumb_func_end sub_08126DC4
+	thumb_func_end InitDecorationCategoriesWindow
 
 	thumb_func_start sub_08126E1C
 sub_08126E1C: @ 0x08126E1C
@@ -991,7 +991,7 @@ ReturnToDecorationCategoriesAfterInvalidSelection: @ 0x08127138
 	movs r1, #0
 	bl DrawDialogueFrame
 	adds r0, r4, #0
-	bl sub_08126DC4
+	bl InitDecorationCategoriesWindow
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -1077,7 +1077,7 @@ ShowDecorationCategoriesWindow: @ 0x081271C0
 	ldr r0, _08127204
 	strb r2, [r0]
 	adds r0, r4, #0
-	bl sub_08126DC4
+	bl InitDecorationCategoriesWindow
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -1510,7 +1510,7 @@ AddDecorationItemsWindow: @ 0x08127530
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	movs r0, #1
-	bl sub_081269BC
+	bl AddDecorationWindow
 	adds r0, r4, #0
 	bl InitDecorationItemsWindow
 	pop {r4}
@@ -1531,7 +1531,7 @@ InitDecorationItemsWindow: @ 0x0812754C
 	ldr r0, _081275B0
 	adds r5, r5, r0
 	movs r0, #3
-	bl sub_081269BC
+	bl AddDecorationWindow
 	ldr r0, _081275B4
 	ldrb r0, [r0]
 	bl ShowDecorationCategorySummaryWindow
@@ -1695,7 +1695,7 @@ ShowDecorationCategorySummaryWindow: @ 0x081276C4
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	movs r0, #2
-	bl sub_081269BC
+	bl AddDecorationWindow
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #0
@@ -2102,7 +2102,7 @@ Task_ShowDecorationItemsWindow: @ 0x081279C4
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	movs r0, #1
-	bl sub_081269BC
+	bl AddDecorationWindow
 	adds r0, r4, #0
 	bl ShowDecorationItemsWindow
 	pop {r4}
@@ -2150,7 +2150,7 @@ ReturnToDecorationItemsAfterInvalidSelection: @ 0x08127A0C
 	movs r1, #0
 	bl DrawDialogueFrame
 	movs r0, #1
-	bl sub_081269BC
+	bl AddDecorationWindow
 	adds r0, r4, #0
 	bl ShowDecorationItemsWindow
 _08127A32:

@@ -3427,7 +3427,7 @@ _080BC62C:
 	ldrh r0, [r0]
 	movs r1, #0x17
 	adds r2, r4, #0
-	bl sub_080BC978
+	bl CreateMonName
 	b _080BC6A0
 _080BC67E:
 	adds r0, r5, #0
@@ -3443,7 +3443,7 @@ _080BC67E:
 	movs r0, #0
 	movs r1, #0x17
 	adds r2, r4, #0
-	bl sub_080BC978
+	bl CreateMonName
 _080BC6A0:
 	movs r0, #0x80
 	lsls r0, r0, #9
@@ -3575,7 +3575,7 @@ _080BC764:
 	movs r0, #0
 _080BC7A8:
 	movs r1, #0x17
-	bl sub_080BC978
+	bl CreateMonName
 	b _080BC87A
 _080BC7B0:
 	adds r0, r1, #5
@@ -3656,7 +3656,7 @@ _080BC808:
 	ldrh r0, [r0]
 	movs r1, #0x17
 	adds r2, r4, #0
-	bl sub_080BC978
+	bl CreateMonName
 	b _080BC87A
 _080BC858:
 	adds r0, r5, #0
@@ -3672,7 +3672,7 @@ _080BC858:
 	movs r0, #0
 	movs r1, #0x17
 	adds r2, r4, #0
-	bl sub_080BC978
+	bl CreateMonName
 _080BC87A:
 	movs r0, #0
 	movs r1, #2
@@ -3801,8 +3801,8 @@ _080BC970:
 	bx r0
 	thumb_func_end CreateCaughtBall
 
-	thumb_func_start sub_080BC978
-sub_080BC978: @ 0x080BC978
+	thumb_func_start CreateMonName
+CreateMonName: @ 0x080BC978
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3895,7 +3895,7 @@ _080BCA0E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080BC978
+	thumb_func_end CreateMonName
 
 	thumb_func_start ClearMonListEntry
 ClearMonListEntry: @ 0x080BCA2C

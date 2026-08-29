@@ -947,7 +947,7 @@ sub_08189DD0: @ 0x08189DD0
 	adds r0, r0, r6
 	ldrb r0, [r0]
 	movs r2, #0
-	bl sub_080726F4
+	bl UpdateHpTextInHealthbox
 	b _08189E32
 	.align 2, 0
 _08189E10: .4byte 0x02023D08
@@ -5511,7 +5511,7 @@ _0818C3A4:
 	ldrb r0, [r0]
 	movs r1, #0
 	movs r2, #0
-	bl sub_080726F4
+	bl UpdateHpTextInHealthbox
 _0818C3DE:
 	ldr r1, _0818C408
 	ldr r0, _0818C40C

@@ -553,7 +553,7 @@ CompleteOnHealthbarDone: @ 0x081BAEB0
 	adds r0, r0, r6
 	ldrb r0, [r0]
 	movs r2, #0
-	bl sub_080726F4
+	bl UpdateHpTextInHealthbox
 	b _081BAF12
 	.align 2, 0
 _081BAEF0: .4byte 0x02023D08

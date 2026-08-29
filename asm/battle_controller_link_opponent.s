@@ -1049,7 +1049,7 @@ LinkOpponentHandleFaintingCry: @ 0x080647A4
 	adds r0, r0, r5
 	ldrb r0, [r0]
 	movs r2, #0
-	bl sub_080726F4
+	bl UpdateHpTextInHealthbox
 	b _080647F0
 	.align 2, 0
 _080647E4: .4byte 0x02023D08

@@ -3836,7 +3836,7 @@ sub_08186A30: @ 0x08186A30
 	adds r0, r0, r5
 	ldrb r0, [r0]
 	movs r2, #0
-	bl sub_080726F4
+	bl UpdateHpTextInHealthbox
 	b _08186A7C
 	.align 2, 0
 _08186A70: .4byte 0x02023D08

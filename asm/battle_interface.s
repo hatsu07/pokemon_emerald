@@ -1289,8 +1289,8 @@ _080726EC: .4byte 0x085CC4EE
 _080726F0: .4byte 0x02024178
 	thumb_func_end UpdateLvlInHealthbox
 
-	thumb_func_start sub_080726F4
-sub_080726F4: @ 0x080726F4
+	thumb_func_start UpdateHpTextInHealthbox
+UpdateHpTextInHealthbox: @ 0x080726F4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1415,7 +1415,7 @@ _080727EC: .4byte 0x02024178
 _080727F0: .4byte 0x020205AC
 _080727F4: .4byte 0x06010000
 _080727F8: .4byte 0x04000008
-	thumb_func_end sub_080726F4
+	thumb_func_end UpdateHpTextInHealthbox
 
 	thumb_func_start UpdateHpTextInHealthboxInDoubles
 UpdateHpTextInHealthboxInDoubles: @ 0x080727FC
@@ -4986,7 +4986,7 @@ _08074464:
 	asrs r1, r1, #0x10
 	adds r0, r6, #0
 	movs r2, #0
-	bl sub_080726F4
+	bl UpdateHpTextInHealthbox
 _0807447E:
 	cmp r7, #2
 	beq _08074486
@@ -5001,7 +5001,7 @@ _08074486:
 	asrs r1, r1, #0x10
 	adds r0, r6, #0
 	movs r2, #1
-	bl sub_080726F4
+	bl UpdateHpTextInHealthbox
 _0807449C:
 	cmp r7, #5
 	beq _080744A4

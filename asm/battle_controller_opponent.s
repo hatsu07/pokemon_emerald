@@ -1131,7 +1131,7 @@ sub_0805F65C: @ 0x0805F65C
 	adds r0, r0, r5
 	ldrb r0, [r0]
 	movs r2, #0
-	bl sub_080726F4
+	bl UpdateHpTextInHealthbox
 	b _0805F6A8
 	.align 2, 0
 _0805F69C: .4byte 0x02023D08

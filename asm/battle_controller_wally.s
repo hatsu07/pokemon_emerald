@@ -720,7 +720,7 @@ sub_0816873C: @ 0x0816873C
 	adds r0, r0, r6
 	ldrb r0, [r0]
 	movs r2, #0
-	bl sub_080726F4
+	bl UpdateHpTextInHealthbox
 	b _0816879E
 	.align 2, 0
 _0816877C: .4byte 0x02023D08
@@ -4247,7 +4247,7 @@ _0816A46C:
 	ldrb r0, [r0]
 	movs r1, #0
 	movs r2, #0
-	bl sub_080726F4
+	bl UpdateHpTextInHealthbox
 _0816A4A6:
 	ldr r1, _0816A4D0
 	ldr r0, _0816A4D4
