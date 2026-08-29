@@ -2025,8 +2025,8 @@ _08176422:
 	.align 2, 0
 	thumb_func_end Task_BikeScene
 
-	thumb_func_start sub_0817642C
-sub_0817642C: @ 0x0817642C
+	thumb_func_start Task_CycleSceneryPalette
+Task_CycleSceneryPalette: @ 0x0817642C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2038,7 +2038,7 @@ sub_0817642C: @ 0x0817642C
 	movs r2, #8
 	ldrsh r0, [r1, r2]
 	cmp r0, #4
-	bhi _0817646C
+	bhi .LTask_CycleSceneryPalette_Case0_1
 	lsls r0, r0, #2
 	ldr r1, _08176454
 	adds r0, r0, r1
@@ -2048,27 +2048,27 @@ sub_0817642C: @ 0x0817642C
 _08176450: .4byte 0x03005B60
 _08176454: .4byte 0x08176458
 _08176458: @ jump table
-	.4byte _0817646C @ case 0
-	.4byte _0817646C @ case 1
-	.4byte _08176474 @ case 2
-	.4byte _08176474 @ case 3
-	.4byte _0817647C @ case 4
-_0817646C:
+	.4byte .LTask_CycleSceneryPalette_Case0_1 @ case 0
+	.4byte .LTask_CycleSceneryPalette_Case0_1 @ case 1
+	.4byte .LTask_CycleSceneryPalette_Case2_3 @ case 2
+	.4byte .LTask_CycleSceneryPalette_Case2_3 @ case 3
+	.4byte .LTask_CycleSceneryPalette_Case4 @ case 4
+.LTask_CycleSceneryPalette_Case0_1:
 	movs r0, #0
 	bl CycleSceneryPalette
 	b _08176482
-_08176474:
+.LTask_CycleSceneryPalette_Case2_3:
 	movs r0, #1
 	bl CycleSceneryPalette
 	b _08176482
-_0817647C:
+.LTask_CycleSceneryPalette_Case4:
 	movs r0, #2
 	bl CycleSceneryPalette
 _08176482:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0817642C
+	thumb_func_end Task_CycleSceneryPalette
 
 	thumb_func_start SetBikeScene
 SetBikeScene: @ 0x08176488

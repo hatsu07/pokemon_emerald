@@ -1109,8 +1109,8 @@ _0813071C: .4byte 0xFFFFFC00
 _08130720: .4byte 0xFFFFFE00
 	thumb_func_end InitPaintingMonOamData
 
-	thumb_func_start sub_08130724
-sub_08130724: @ 0x08130724
+	thumb_func_start GetImageEffectForContestWinner
+GetImageEffectForContestWinner: @ 0x08130724
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1142,30 +1142,30 @@ _0813074C:
 _0813075C: .4byte 0x03005F00
 _08130760: .4byte 0x08130764
 _08130764: @ jump table
-	.4byte _08130778 @ case 0
-	.4byte _0813077C @ case 1
-	.4byte _08130780 @ case 2
-	.4byte _08130784 @ case 3
-	.4byte _08130788 @ case 4
-_08130778:
+	.4byte .LGetImageEffectForContestWinner_Case0 @ case 0
+	.4byte .LGetImageEffectForContestWinner_Case1 @ case 1
+	.4byte .LGetImageEffectForContestWinner_Case2 @ case 2
+	.4byte .LGetImageEffectForContestWinner_Case3 @ case 3
+	.4byte .LGetImageEffectForContestWinner_Case4 @ case 4
+.LGetImageEffectForContestWinner_Case0:
 	movs r0, #9
 	b _0813078A
-_0813077C:
+.LGetImageEffectForContestWinner_Case1:
 	movs r0, #0xd
 	b _0813078A
-_08130780:
+.LGetImageEffectForContestWinner_Case2:
 	movs r0, #2
 	b _0813078A
-_08130784:
+.LGetImageEffectForContestWinner_Case3:
 	movs r0, #0x24
 	b _0813078A
-_08130788:
+.LGetImageEffectForContestWinner_Case4:
 	movs r0, #6
 _0813078A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08130724
+	thumb_func_end GetImageEffectForContestWinner
 
 	thumb_func_start AllocPaintingResources
 AllocPaintingResources: @ 0x08130790
@@ -1313,7 +1313,7 @@ sub_081308DC: @ 0x081308DC
 	movs r1, #0
 	bl InitContestMonPixels
 	adds r0, r4, #0
-	bl sub_08130724
+	bl GetImageEffectForContestWinner
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	bl DoContestPaintingImageProcessing

@@ -165,7 +165,7 @@ gPokenavCityMap_Petalburg_0: @ 0x085F4A3C
 gRegionMapCityZoomText_Gfx: @ 0x085F4A98
 	.incbin "build/graphics/pokenav/region_map/city_zoom_text_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F4CFC: pokenav_match_call_gfx.s: sub_081CBE48
+	@ pret/pokeemerald-jp direct xref for 0x085F4CFC: pokenav_match_call_gfx.s: LoopedTask_OpenRegionMap
 	.globl gPokenavUnk4Data_085F4CFC
 gPokenavUnk4Data_085F4CFC: @ 0x085F4CFC
 	@ analyzed canonical ROM range 0x085F4CFC-0x085F4D07
@@ -323,7 +323,7 @@ gPokenavUnk4Data_085F4DF4: @ 0x085F4DF4
 	@ analyzed canonical ROM range 0x085F4DF4-0x085F4E0B
 sSpriteTemplate_085F4DF4: @ 0x085F4DF4
 	rodata_sprite_template 0x0006, 0x000B, gPokenavMapUiSpriteOam, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_081CC634
-	@ pret/pokeemerald-jp direct xref for 0x085F4E0C: pokenav_match_call_gfx.s: sub_081CD5F4
+	@ pret/pokeemerald-jp direct xref for 0x085F4E0C: pokenav_match_call_gfx.s: LoopedTask_OpenConditionGraphMenu
 	.globl gPokenavUnk4Data_085F4E0C
 gPokenavUnk4Data_085F4E0C: @ 0x085F4E0C
 	@ analyzed canonical ROM range 0x085F4E0C-0x085F4E2B
@@ -331,7 +331,7 @@ gPokenavUnk4Data_085F4E0C: @ 0x085F4E0C
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x0C, 0x33, 0x8C, 0x39, 0xD7, 0x62, 0x77, 0x7B, 0xFE, 0x7F, 0x10, 0x4A, 0x7F, 0x32, 0x5F, 0x5B
 	.byte 0xDF, 0x1F, 0xFF, 0x5B, 0x8E, 0x3B, 0xFA, 0x5F, 0xBF, 0x6A, 0x7F, 0x7F, 0x70, 0x7E, 0xBB, 0x7F
-	@ pret/pokeemerald-jp direct xref for 0x085F4E2C: pokenav_match_call_gfx.s: sub_081CD5F4; use_pokeblock.s: LoadUsePokeblockMenuGfx
+	@ pret/pokeemerald-jp direct xref for 0x085F4E2C: pokenav_match_call_gfx.s: LoopedTask_OpenConditionGraphMenu; use_pokeblock.s: LoadUsePokeblockMenuGfx
 	.globl gConditionGraphData_Pal
 gConditionGraphData_Pal: @ 0x085F4E2C
 	@ 16-color condition graph data palette.
@@ -340,7 +340,7 @@ gConditionGraphData_Pal: @ 0x085F4E2C
 	.if (. - gConditionGraphData_Pal) != 0x20
 	.error "gConditionGraphData_Pal size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085F4E4C: pokenav_match_call_gfx.s: sub_081CD5F4; use_pokeblock.s: LoadUsePokeblockMenuGfx
+	@ pret/pokeemerald-jp direct xref for 0x085F4E4C: pokenav_match_call_gfx.s: LoopedTask_OpenConditionGraphMenu; use_pokeblock.s: LoadUsePokeblockMenuGfx
 	.globl gConditionText_Pal
 gConditionText_Pal: @ 0x085F4E4C
 	@ 16-color text palette used by the condition graph / Pokeblock screen.
@@ -377,7 +377,7 @@ sConditionGraphData_Tilemap:
 	.if (. - sConditionGraphData_Tilemap) != 0xFC
 	.error "sConditionGraphData_Tilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085F58FC: pokenav_match_call_gfx.s: sub_081CD5F4
+	@ pret/pokeemerald-jp direct xref for 0x085F58FC: pokenav_match_call_gfx.s: LoopedTask_OpenConditionGraphMenu
 	.globl gPokenavUnk4Data_085F58FC
 gPokenavUnk4Data_085F58FC: @ 0x085F58FC
 	@ analyzed canonical ROM range 0x085F58FC-0x085F5943
@@ -396,35 +396,35 @@ gPokenavUnk4Data_085F5944: @ 0x085F5944
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x77, 0x7B, 0x14, 0x73, 0x35, 0x73, 0xFF, 0x7F, 0xBC, 0x7B, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F5964: pokenav_match_call_gfx.s: sub_081CD5F4
+	@ pret/pokeemerald-jp direct xref for 0x085F5964: pokenav_match_call_gfx.s: LoopedTask_OpenConditionGraphMenu
 	.globl gPokenavUnk4Data_085F5964
 gPokenavUnk4Data_085F5964: @ 0x085F5964
 	@ analyzed canonical ROM range 0x085F5964-0x085F596F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x11F5, 0x0000, 0x21DE, 0x0000, 0x31EB, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085F5970: pokenav_match_call_gfx.s: sub_081CD5F4
+	@ pret/pokeemerald-jp direct xref for 0x085F5970: pokenav_match_call_gfx.s: LoopedTask_OpenConditionGraphMenu
 	.globl gPokenavUnk4Data_085F5970
 gPokenavUnk4Data_085F5970: @ 0x085F5970
 	@ analyzed canonical ROM range 0x085F5970-0x085F5977
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0D01, 0x0C01, 0x0F04, 0x0002
-	@ pret/pokeemerald-jp direct xref for 0x085F5978: pokenav_match_call_gfx.s: sub_081CD5F4
+	@ pret/pokeemerald-jp direct xref for 0x085F5978: pokenav_match_call_gfx.s: LoopedTask_OpenConditionGraphMenu
 	.globl gPokenavUnk4Data_085F5978
 gPokenavUnk4Data_085F5978: @ 0x085F5978
 	@ analyzed canonical ROM range 0x085F5978-0x085F597F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0101, 0x0706, 0x0F02, 0x0032
-	@ pret/pokeemerald-jp direct xref for 0x085F5980: pokenav_match_call_gfx.s: sub_081CD5F4
+	@ pret/pokeemerald-jp direct xref for 0x085F5980: pokenav_match_call_gfx.s: LoopedTask_OpenConditionGraphMenu
 	.globl gPokenavUnk4Data_085F5980
 gPokenavUnk4Data_085F5980: @ 0x085F5980
 	@ analyzed canonical ROM range 0x085F5980-0x085F5987
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0101, 0x051C, 0x0F02, 0x0040
-	@ pret/pokeemerald-jp direct xref for 0x085F5988: pokenav_match_call_gfx.s: sub_081CD5F4
+	@ pret/pokeemerald-jp direct xref for 0x085F5988: pokenav_match_call_gfx.s: LoopedTask_OpenConditionGraphMenu
 	.globl gPokenavUnk4Data_085F5988
 gPokenavUnk4Data_085F5988: @ 0x085F5988
 	@ analyzed canonical ROM range 0x085F5988-0x085F598F
@@ -432,7 +432,7 @@ gPokenavUnk4Data_085F5988: @ 0x085F5988
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0D01, 0x031C, 0x0F02, 0x0040
 	.4byte NULL
-	.4byte sub_081CDADC
+	.4byte LoopedTask_TransitionMons
 	.4byte sub_081CDA30
 	.4byte sub_081CDC38
 	.4byte sub_081CDD44

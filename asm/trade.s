@@ -15541,8 +15541,8 @@ _0807EE94:
 	.align 2, 0
 	thumb_func_end Task_CloseCenterWhiteColumn
 
-	thumb_func_start sub_0807EE9C
-sub_0807EE9C: @ 0x0807EE9C
+	thumb_func_start CB2_SaveAndEndWirelessTrade
+CB2_SaveAndEndWirelessTrade: @ 0x0807EE9C
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r1, _0807EEBC
@@ -15564,20 +15564,20 @@ _0807EEB2:
 _0807EEBC: .4byte 0x03002360
 _0807EEC0: .4byte 0x0807EEC4
 _0807EEC4: @ jump table
-	.4byte _0807EEF8 @ case 0
-	.4byte _0807EF20 @ case 1
-	.4byte _0807EF38 @ case 2
-	.4byte _0807EF88 @ case 3
-	.4byte _0807EFA8 @ case 4
-	.4byte _0807EFE4 @ case 5
-	.4byte _0807F008 @ case 6
-	.4byte _0807F058 @ case 7
-	.4byte _0807F086 @ case 8
-	.4byte _0807F0A4 @ case 9
-	.4byte _0807F0CC @ case 10
-	.4byte _0807F0FC @ case 11
-	.4byte _0807F130 @ case 12
-_0807EEF8:
+	.4byte .LCB2_SaveAndEndWirelessTrade_Case0 @ case 0
+	.4byte .LCB2_SaveAndEndWirelessTrade_Case1 @ case 1
+	.4byte .LCB2_SaveAndEndWirelessTrade_Case2 @ case 2
+	.4byte .LCB2_SaveAndEndWirelessTrade_Case3 @ case 3
+	.4byte .LCB2_SaveAndEndWirelessTrade_Case4 @ case 4
+	.4byte .LCB2_SaveAndEndWirelessTrade_Case5 @ case 5
+	.4byte .LCB2_SaveAndEndWirelessTrade_Case6 @ case 6
+	.4byte .LCB2_SaveAndEndWirelessTrade_Case7 @ case 7
+	.4byte .LCB2_SaveAndEndWirelessTrade_Case8 @ case 8
+	.4byte .LCB2_SaveAndEndWirelessTrade_Case9 @ case 9
+	.4byte .LCB2_SaveAndEndWirelessTrade_Case10 @ case 10
+	.4byte .LCB2_SaveAndEndWirelessTrade_Case11 @ case 11
+	.4byte .LCB2_SaveAndEndWirelessTrade_Case12 @ case 12
+.LCB2_SaveAndEndWirelessTrade_Case0:
 	movs r0, #0x87
 	lsls r0, r0, #3
 	adds r1, r2, r0
@@ -15595,7 +15595,7 @@ _0807EEF8:
 	.align 2, 0
 _0807EF18: .4byte 0x02021C7C
 _0807EF1C: .4byte 0x08595430
-_0807EF20:
+.LCB2_SaveAndEndWirelessTrade_Case1:
 	movs r0, #0
 	bl SetTradeLinkStandbyCallback
 	ldr r0, _0807EF34
@@ -15607,7 +15607,7 @@ _0807EF20:
 	b _0807EFF4
 	.align 2, 0
 _0807EF34: .4byte 0x03002360
-_0807EF38:
+.LCB2_SaveAndEndWirelessTrade_Case2:
 	bl _IsLinkTaskFinished
 	cmp r0, #0
 	bne _0807EF42
@@ -15640,7 +15640,7 @@ _0807EF78: .4byte 0x03002360
 _0807EF7C: .4byte 0x02021C7C
 _0807EF80: .4byte 0x08277071
 _0807EF84: .4byte 0x02031F40
-_0807EF88:
+.LCB2_SaveAndEndWirelessTrade_Case3:
 	ldr r0, _0807EFA4
 	ldr r1, [r0]
 	ldr r0, [r1, #0x64]
@@ -15658,7 +15658,7 @@ _0807EF98:
 	b _0807F144
 	.align 2, 0
 _0807EFA4: .4byte 0x02031F40
-_0807EFA8:
+.LCB2_SaveAndEndWirelessTrade_Case4:
 	bl LinkFullSave_WriteSector
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -15687,7 +15687,7 @@ _0807EFC8:
 	.align 2, 0
 _0807EFDC: .4byte 0x02031F40
 _0807EFE0: .4byte 0x03002360
-_0807EFE4:
+.LCB2_SaveAndEndWirelessTrade_Case5:
 	bl LinkFullSave_ReplaceLastSector
 	ldr r0, _0807F000
 	movs r1, #0x87
@@ -15704,7 +15704,7 @@ _0807EFF4:
 	.align 2, 0
 _0807F000: .4byte 0x03002360
 _0807F004: .4byte 0x02031F40
-_0807F008:
+.LCB2_SaveAndEndWirelessTrade_Case6:
 	ldr r4, _0807F03C
 	ldr r1, [r4]
 	ldr r0, [r1, #0x64]
@@ -15744,7 +15744,7 @@ _0807F046:
 	b _0807F144
 	.align 2, 0
 _0807F054: .4byte 0x03002360
-_0807F058:
+.LCB2_SaveAndEndWirelessTrade_Case7:
 	ldr r0, _0807F078
 	ldr r1, [r0]
 	ldr r0, [r1, #0x64]
@@ -15766,7 +15766,7 @@ _0807F080:
 	subs r0, #1
 	str r0, [r1, #0x64]
 	b _0807F144
-_0807F086:
+.LCB2_SaveAndEndWirelessTrade_Case8:
 	bl _IsLinkTaskFinished
 	cmp r0, #0
 	beq _0807F144
@@ -15780,7 +15780,7 @@ _0807F086:
 	b _0807F144
 	.align 2, 0
 _0807F0A0: .4byte 0x03002360
-_0807F0A4:
+.LCB2_SaveAndEndWirelessTrade_Case9:
 	ldr r0, _0807F0C8
 	ldr r1, [r0]
 	ldr r0, [r1, #0x64]
@@ -15799,7 +15799,7 @@ _0807F0A4:
 	b _0807F144
 	.align 2, 0
 _0807F0C8: .4byte 0x02031F40
-_0807F0CC:
+.LCB2_SaveAndEndWirelessTrade_Case10:
 	bl _IsLinkTaskFinished
 	cmp r0, #0
 	beq _0807F144
@@ -15821,7 +15821,7 @@ _0807F0CC:
 	b _0807F144
 	.align 2, 0
 _0807F0F8: .4byte 0x03002360
-_0807F0FC:
+.LCB2_SaveAndEndWirelessTrade_Case11:
 	ldr r0, _0807F128
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -15845,7 +15845,7 @@ _0807F0FC:
 	.align 2, 0
 _0807F128: .4byte 0x02037C74
 _0807F12C: .4byte 0x03002360
-_0807F130:
+.LCB2_SaveAndEndWirelessTrade_Case12:
 	bl _IsLinkTaskFinished
 	cmp r0, #0
 	beq _0807F144
@@ -15871,4 +15871,4 @@ _0807F152:
 	.align 2, 0
 _0807F168: .4byte 0x030027A0
 _0807F16C: .4byte 0x0807EAA1
-	thumb_func_end sub_0807EE9C
+	thumb_func_end CB2_SaveAndEndWirelessTrade

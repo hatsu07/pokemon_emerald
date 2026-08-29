@@ -10505,9 +10505,9 @@ pokeblock.spokeblock.s
 0813596c pokeblock.spokeblock.s sub_0813596C
 08135988 pokeblock.spokeblock.s sub_08135988
 0813599c pokeblock.spokeblock.s sub_0813599C
-081359c8 pokeblock.spokeblock.s sub_081359C8
+081359c8 pokeblock.spokeblock.s InitPokeblockMenu
 08135c2c pokeblock.spokeblock.s sub_08135C2C
-08135c88 pokeblock.spokeblock.s sub_08135C88
+08135c88 pokeblock.spokeblock.s LoadPokeblockMenuGfx
 08135d74 pokeblock.spokeblock.s sub_08135D74
 08135dcc pokeblock.spokeblock.s sub_08135DCC
 08135df8 pokeblock.spokeblock.s sub_08135DF8
@@ -13323,7 +13323,7 @@ battle_dome.s
 08193ab0 battle_dome.s GetWinningMove
 08193e00 battle_dome.s Task_ShowTourneyTree
 08194490 battle_dome.s sub_08194490
-081944f4 battle_dome.s sub_081944F4
+081944f4 battle_dome.s Task_HandleStaticTourneyTreeInput
 08194754 battle_dome.s CB2_BattleDome
 08194770 battle_dome.s VblankCb0_BattleDome
 081947ec battle_dome.s HblankCb_BattleDome
@@ -15230,7 +15230,7 @@ pokenav_unk_4.s
 081cbdf8 pokenav_unk_4.s sub_081CBDF8
 081cbe10 pokenav_unk_4.s sub_081CBE10
 081cbe24 pokenav_unk_4.s sub_081CBE24
-081cbe48 pokenav_unk_4.s sub_081CBE48
+081cbe48 pokenav_unk_4.s LoopedTask_OpenRegionMap
 081cbf9c pokenav_unk_4.s sub_081CBF9C
 081cbfcc pokenav_unk_4.s sub_081CBFCC
 081cc02c pokenav_unk_4.s sub_081CC02C
@@ -15290,9 +15290,9 @@ pokenav_unk_4.s
 081cd5c4 pokenav_unk_4.s sub_081CD5C4
 081cd5d8 pokenav_unk_4.s sub_081CD5D8
 081cd5e0 pokenav_unk_4.s sub_081CD5E0
-081cd5f4 pokenav_unk_4.s sub_081CD5F4
+081cd5f4 pokenav_unk_4.s LoopedTask_OpenConditionGraphMenu
 081cda30 pokenav_unk_4.s sub_081CDA30
-081cdadc pokenav_unk_4.s sub_081CDADC
+081cdadc pokenav_unk_4.s LoopedTask_TransitionMons
 081cdc38 pokenav_unk_4.s sub_081CDC38
 081cdd44 pokenav_unk_4.s sub_081CDD44
 081cde1c pokenav_unk_4.s sub_081CDE1C

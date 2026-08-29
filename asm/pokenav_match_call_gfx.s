@@ -2687,8 +2687,8 @@ _081CBE42:
 	.align 2, 0
 	thumb_func_end sub_081CBE24
 
-	thumb_func_start sub_081CBE48
-sub_081CBE48: @ 0x081CBE48
+	thumb_func_start LoopedTask_OpenRegionMap
+LoopedTask_OpenRegionMap: @ 0x081CBE48
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #4
@@ -2706,15 +2706,15 @@ _081CBE5A:
 	.align 2, 0
 _081CBE64: .4byte 0x081CBE68
 _081CBE68: @ jump table
-	.4byte _081CBE88 @ case 0
-	.4byte _081CBED8 @ case 1
-	.4byte _081CBF0A @ case 2
-	.4byte _081CBF12 @ case 3
-	.4byte _081CBF22 @ case 4
-	.4byte _081CBF36 @ case 5
-	.4byte _081CBF58 @ case 6
-	.4byte _081CBF7E @ case 7
-_081CBE88:
+	.4byte .LLoopedTask_OpenRegionMap_Case0 @ case 0
+	.4byte .LLoopedTask_OpenRegionMap_Case1 @ case 1
+	.4byte .LLoopedTask_OpenRegionMap_Case2 @ case 2
+	.4byte .LLoopedTask_OpenRegionMap_Case3 @ case 3
+	.4byte .LLoopedTask_OpenRegionMap_Case4 @ case 4
+	.4byte .LLoopedTask_OpenRegionMap_Case5 @ case 5
+	.4byte .LLoopedTask_OpenRegionMap_Case6 @ case 6
+	.4byte .LLoopedTask_OpenRegionMap_Case7 @ case 7
+.LLoopedTask_OpenRegionMap_Case0:
 	movs r0, #0
 	bl InitKeys_
 	movs r0, #1
@@ -2746,7 +2746,7 @@ _081CBED0:
 	b _081CBF94
 	.align 2, 0
 _081CBED4: .4byte gPokenavUnk4Data_085F4CFC
-_081CBED8:
+.LLoopedTask_OpenRegionMap_Case1:
 	bl LoadRegionMapGfx
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2767,19 +2767,19 @@ _081CBF00:
 	movs r1, #6
 	bl BlendRegionMap
 	b _081CBED0
-_081CBF0A:
+.LLoopedTask_OpenRegionMap_Case2:
 	bl sub_081CC450
 _081CBF0E:
 	movs r0, #1
 	b _081CBF94
-_081CBF12:
+.LLoopedTask_OpenRegionMap_Case3:
 	bl sub_081CC464
 	cmp r0, #0
 	bne _081CBF8E
 	adds r0, r5, #0
 	bl sub_081CC170
 	b _081CBF0E
-_081CBF22:
+.LLoopedTask_OpenRegionMap_Case4:
 	bl sub_081CC250
 	cmp r0, #0
 	bne _081CBF8E
@@ -2787,7 +2787,7 @@ _081CBF22:
 	bl sub_081CC260
 	bl FadeToBlackExceptPrimary
 	b _081CBED0
-_081CBF36:
+.LLoopedTask_OpenRegionMap_Case5:
 	adds r0, r5, #0
 	bl sub_081CC38C
 	cmp r0, #0
@@ -2801,7 +2801,7 @@ _081CBF36:
 	b _081CBED0
 	.align 2, 0
 _081CBF54: .4byte 0x081CBDF9
-_081CBF58:
+.LLoopedTask_OpenRegionMap_Case6:
 	bl sub_081CBE24
 	lsls r0, r0, #0x18
 	movs r4, #5
@@ -2818,7 +2818,7 @@ _081CBF66:
 	movs r0, #1
 	bl PokenavFadeScreen
 	b _081CBED0
-_081CBF7E:
+.LLoopedTask_OpenRegionMap_Case7:
 	bl IsDma3ManagerBusyWithBgCopy_
 	cmp r0, #0
 	bne _081CBF8E
@@ -2835,7 +2835,7 @@ _081CBF94:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CBE48
+	thumb_func_end LoopedTask_OpenRegionMap
 
 	thumb_func_start sub_081CBF9C
 sub_081CBF9C: @ 0x081CBF9C
@@ -5779,8 +5779,8 @@ sub_081CD5E0: @ 0x081CD5E0
 	.align 2, 0
 	thumb_func_end sub_081CD5E0
 
-	thumb_func_start sub_081CD5F4
-sub_081CD5F4: @ 0x081CD5F4
+	thumb_func_start LoopedTask_OpenConditionGraphMenu
+LoopedTask_OpenConditionGraphMenu: @ 0x081CD5F4
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -5799,35 +5799,35 @@ _081CD608:
 	.align 2, 0
 _081CD614: .4byte 0x081CD618
 _081CD618: @ jump table
-	.4byte _081CD66C @ case 0
-	.4byte _081CD678 @ case 1
-	.4byte _081CD6F4 @ case 2
-	.4byte _081CD718 @ case 3
-	.4byte _081CD790 @ case 4
-	.4byte _081CD7D4 @ case 5
-	.4byte _081CD810 @ case 6
-	.4byte _081CD878 @ case 7
-	.4byte _081CD880 @ case 8
-	.4byte _081CD886 @ case 9
-	.4byte _081CD896 @ case 10
-	.4byte _081CD8A6 @ case 11
-	.4byte _081CD8B6 @ case 12
-	.4byte _081CD8CC @ case 13
-	.4byte _081CD928 @ case 14
-	.4byte _081CD94C @ case 15
-	.4byte _081CD978 @ case 16
-	.4byte _081CD99C @ case 17
-	.4byte _081CD9AA @ case 18
-	.4byte _081CD9BA @ case 19
-	.4byte _081CD9C2 @ case 20
-_081CD66C:
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case0 @ case 0
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case1 @ case 1
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case2 @ case 2
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case3 @ case 3
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case4 @ case 4
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case5 @ case 5
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case6 @ case 6
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case7 @ case 7
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case8 @ case 8
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case9 @ case 9
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case10 @ case 10
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case11 @ case 11
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case12 @ case 12
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case13 @ case 13
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case14 @ case 14
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case15 @ case 15
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case16 @ case 16
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case17 @ case 17
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case18 @ case 18
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case19 @ case 19
+	.4byte .LLoopedTask_OpenConditionGraphMenu_Case20 @ case 20
+.LLoopedTask_OpenConditionGraphMenu_Case0:
 	bl sub_081CCB04
 	cmp r0, #1
 	beq _081CD676
 	b _081CDA20
 _081CD676:
 	b _081CD710
-_081CD678:
+.LLoopedTask_OpenConditionGraphMenu_Case1:
 	ldr r0, _081CD6E0
 	movs r1, #3
 	bl InitBgTemplates
@@ -5875,7 +5875,7 @@ _081CD6E4: .4byte 0x00007940
 _081CD6E8: .4byte 0x00000844
 _081CD6EC: .4byte 0x0000040B
 _081CD6F0: .4byte gPokenavCondition_Gfx
-_081CD6F4:
+.LLoopedTask_OpenConditionGraphMenu_Case2:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5895,7 +5895,7 @@ _081CD710:
 	b _081CDA26
 	.align 2, 0
 _081CD714: .4byte sConditionGraphData_Gfx
-_081CD718:
+.LLoopedTask_OpenConditionGraphMenu_Case3:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5944,7 +5944,7 @@ _081CD780: .4byte gPokenavUnk4Data_085F4E0C
 _081CD784: .4byte gConditionText_Pal
 _081CD788: .4byte 0x00001814
 _081CD78C: .4byte 0x0000FFB0
-_081CD790:
+.LLoopedTask_OpenConditionGraphMenu_Case4:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -5972,7 +5972,7 @@ _081CD79C:
 _081CD7C8: .4byte sConditionGraphData_Tilemap
 _081CD7CC: .4byte 0x00001004
 _081CD7D0: .4byte gConditionGraphData_Pal
-_081CD7D4:
+.LLoopedTask_OpenConditionGraphMenu_Case5:
 	movs r0, #1
 	movs r1, #0
 	movs r2, #0
@@ -5998,7 +5998,7 @@ _081CD7D4:
 	.align 2, 0
 _081CD808: .4byte 0x00000804
 _081CD80C: .4byte 0x05000200
-_081CD810:
+.LLoopedTask_OpenConditionGraphMenu_Case6:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -6040,14 +6040,14 @@ _081CD868: .4byte gPokenavUnk4Data_085F5980
 _081CD86C: .4byte 0x00001822
 _081CD870: .4byte gPokenavUnk4Data_085F5988
 _081CD874: .4byte 0x00001823
-_081CD878:
+.LLoopedTask_OpenConditionGraphMenu_Case7:
 	movs r0, #0
 	bl sub_081CE464
 	b _081CD710
-_081CD880:
+.LLoopedTask_OpenConditionGraphMenu_Case8:
 	bl sub_081CE118
 	b _081CD710
-_081CD886:
+.LLoopedTask_OpenConditionGraphMenu_Case9:
 	bl sub_081CD4BC
 	cmp r0, #1
 	beq _081CD890
@@ -6055,7 +6055,7 @@ _081CD886:
 _081CD890:
 	bl sub_081CE068
 	b _081CD710
-_081CD896:
+.LLoopedTask_OpenConditionGraphMenu_Case10:
 	bl sub_081CD3E4
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -6063,7 +6063,7 @@ _081CD896:
 	lsrs r1, r1, #0x10
 	movs r0, #0
 	b _081CD8C4
-_081CD8A6:
+.LLoopedTask_OpenConditionGraphMenu_Case11:
 	bl sub_081CD3E4
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -6071,7 +6071,7 @@ _081CD8A6:
 	lsrs r1, r1, #0x10
 	movs r0, #1
 	b _081CD8C4
-_081CD8B6:
+.LLoopedTask_OpenConditionGraphMenu_Case12:
 	bl sub_081CD3E4
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -6082,7 +6082,7 @@ _081CD8C4:
 	movs r2, #1
 	bl sub_081CDEB4
 	b _081CD710
-_081CD8CC:
+.LLoopedTask_OpenConditionGraphMenu_Case13:
 	bl sub_081CD3E4
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -6122,7 +6122,7 @@ _081CD8FC:
 _081CD91C: .4byte 0x00001821
 _081CD920: .4byte 0x00001822
 _081CD924: .4byte 0x00001823
-_081CD928:
+.LLoopedTask_OpenConditionGraphMenu_Case14:
 	movs r0, #1
 	bl ShowBg
 	movs r0, #2
@@ -6137,7 +6137,7 @@ _081CD944:
 	movs r0, #4
 	bl PrintHelpBarText
 	b _081CD710
-_081CD94C:
+.LLoopedTask_OpenConditionGraphMenu_Case15:
 	movs r0, #1
 	bl PokenavFadeScreen
 	bl sub_081CD4BC
@@ -6156,7 +6156,7 @@ _081CD95C:
 	movs r2, #0
 	bl ShowLeftHeaderGfx
 	b _081CD710
-_081CD978:
+.LLoopedTask_OpenConditionGraphMenu_Case16:
 	bl IsDma3ManagerBusyWithBgCopy_
 	cmp r0, #0
 	bne _081CDA20
@@ -6172,23 +6172,23 @@ _081CD990:
 	b _081CD710
 	.align 2, 0
 _081CD998: .4byte 0x081CE579
-_081CD99C:
+.LLoopedTask_OpenConditionGraphMenu_Case17:
 	bl sub_081CE5C4
 	bl sub_081CD3D0
 	bl sub_081D16F4
 	b _081CD710
-_081CD9AA:
+.LLoopedTask_OpenConditionGraphMenu_Case18:
 	bl sub_081CD3D0
 	bl ConditionGraph_ResetScanline
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081CDA20
 	b _081CD710
-_081CD9BA:
+.LLoopedTask_OpenConditionGraphMenu_Case19:
 	movs r0, #1
 	bl sub_081CE5A8
 	b _081CD710
-_081CD9C2:
+.LLoopedTask_OpenConditionGraphMenu_Case20:
 	bl sub_081CD3D0
 	ldr r2, _081CDA14
 	adds r1, r5, r2
@@ -6237,7 +6237,7 @@ _081CDA26:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CD5F4
+	thumb_func_end LoopedTask_OpenConditionGraphMenu
 
 	thumb_func_start sub_081CDA30
 sub_081CDA30: @ 0x081CDA30
@@ -6324,8 +6324,8 @@ _081CDAD6:
 	bx r1
 	thumb_func_end sub_081CDA30
 
-	thumb_func_start sub_081CDADC
-sub_081CDADC: @ 0x081CDADC
+	thumb_func_start LoopedTask_TransitionMons
+LoopedTask_TransitionMons: @ 0x081CDADC
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #0xc
@@ -6345,27 +6345,27 @@ _081CDAF4:
 	.align 2, 0
 _081CDB00: .4byte 0x081CDB04
 _081CDB04: @ jump table
-	.4byte _081CDB2C @ case 0
-	.4byte _081CDB30 @ case 1
-	.4byte _081CDB3A @ case 2
-	.4byte _081CDB50 @ case 3
-	.4byte _081CDB58 @ case 4
-	.4byte _081CDB78 @ case 5
-	.4byte _081CDB88 @ case 6
-	.4byte _081CDB98 @ case 7
-	.4byte _081CDBAE @ case 8
-	.4byte _081CDBC8 @ case 9
-_081CDB2C:
+	.4byte .LLoopedTask_TransitionMons_Case0 @ case 0
+	.4byte .LLoopedTask_TransitionMons_Case1 @ case 1
+	.4byte .LLoopedTask_TransitionMons_Case2 @ case 2
+	.4byte .LLoopedTask_TransitionMons_Case3 @ case 3
+	.4byte .LLoopedTask_TransitionMons_Case4 @ case 4
+	.4byte .LLoopedTask_TransitionMons_Case5 @ case 5
+	.4byte .LLoopedTask_TransitionMons_Case6 @ case 6
+	.4byte .LLoopedTask_TransitionMons_Case7 @ case 7
+	.4byte .LLoopedTask_TransitionMons_Case8 @ case 8
+	.4byte .LLoopedTask_TransitionMons_Case9 @ case 9
+.LLoopedTask_TransitionMons_Case0:
 	movs r0, #0
 	b _081CDB32
-_081CDB30:
+.LLoopedTask_TransitionMons_Case1:
 	movs r0, #1
 _081CDB32:
 	bl sub_081CCC88
 _081CDB36:
 	movs r0, #1
 	b _081CDC32
-_081CDB3A:
+.LLoopedTask_TransitionMons_Case2:
 	movs r0, #2
 	bl sub_081CCC88
 	ldr r1, _081CDB4C
@@ -6374,11 +6374,11 @@ _081CDB3A:
 	b _081CDB36
 	.align 2, 0
 _081CDB4C: .4byte 0x000028E0
-_081CDB50:
+.LLoopedTask_TransitionMons_Case3:
 	adds r0, r2, #0
 	bl ConditionGraph_TryUpdate
 	b _081CDB36
-_081CDB58:
+.LLoopedTask_TransitionMons_Case4:
 	ldr r1, _081CDB74
 	adds r0, r6, r1
 	bl MoveConditionMonOffscreen
@@ -6392,7 +6392,7 @@ _081CDB58:
 	b _081CDB36
 	.align 2, 0
 _081CDB74: .4byte 0x00001814
-_081CDB78:
+.LLoopedTask_TransitionMons_Case5:
 	bl sub_081CD3E4
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -6400,7 +6400,7 @@ _081CDB78:
 	lsrs r1, r1, #0x10
 	movs r0, #0
 	b _081CDBA6
-_081CDB88:
+.LLoopedTask_TransitionMons_Case6:
 	bl sub_081CD3E4
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -6408,7 +6408,7 @@ _081CDB88:
 	lsrs r1, r1, #0x10
 	movs r0, #1
 	b _081CDBA6
-_081CDB98:
+.LLoopedTask_TransitionMons_Case7:
 	bl sub_081CD3E4
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -6419,7 +6419,7 @@ _081CDBA6:
 	movs r2, #0
 	bl sub_081CDEB4
 	b _081CDB36
-_081CDBAE:
+.LLoopedTask_TransitionMons_Case8:
 	bl sub_081CD3E4
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -6431,7 +6431,7 @@ _081CDBAE:
 	cmp r0, #1
 	beq _081CDB36
 	b _081CDC2C
-_081CDBC8:
+.LLoopedTask_TransitionMons_Case9:
 	bl sub_081CD3D0
 	adds r2, r0, #0
 	ldr r0, _081CDC20
@@ -6481,7 +6481,7 @@ _081CDC32:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CDADC
+	thumb_func_end LoopedTask_TransitionMons
 
 	thumb_func_start sub_081CDC38
 sub_081CDC38: @ 0x081CDC38

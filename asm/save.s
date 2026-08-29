@@ -2002,8 +2002,8 @@ _081535BE:
 	bx r1
 	thumb_func_end TryWriteSpecialSaveSection
 
-	thumb_func_start sub_081535C4
-sub_081535C4: @ 0x081535C4
+	thumb_func_start Task_LinkFullSave
+Task_LinkFullSave: @ 0x081535C4
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -2027,19 +2027,19 @@ _081535DE:
 _081535E8: .4byte 0x03005B68
 _081535EC: .4byte 0x081535F0
 _081535F0: @ jump table
-	.4byte _08153620 @ case 0
-	.4byte _08153630 @ case 1
-	.4byte _0815363A @ case 2
-	.4byte _08153656 @ case 3
-	.4byte _08153668 @ case 4
-	.4byte _0815367E @ case 5
-	.4byte _08153694 @ case 6
-	.4byte _0815369E @ case 7
-	.4byte _081536B4 @ case 8
-	.4byte _081536C8 @ case 9
-	.4byte _081536D2 @ case 10
-	.4byte _081536E4 @ case 11
-_08153620:
+	.4byte .LTask_LinkFullSave_Case0 @ case 0
+	.4byte .LTask_LinkFullSave_Case1 @ case 1
+	.4byte .LTask_LinkFullSave_Case2 @ case 2
+	.4byte .LTask_LinkFullSave_Case3 @ case 3
+	.4byte .LTask_LinkFullSave_Case4 @ case 4
+	.4byte .LTask_LinkFullSave_Case5 @ case 5
+	.4byte .LTask_LinkFullSave_Case6 @ case 6
+	.4byte .LTask_LinkFullSave_Case7 @ case 7
+	.4byte .LTask_LinkFullSave_Case8 @ case 8
+	.4byte .LTask_LinkFullSave_Case9 @ case 9
+	.4byte .LTask_LinkFullSave_Case10 @ case 10
+	.4byte .LTask_LinkFullSave_Case11 @ case 11
+.LTask_LinkFullSave_Case0:
 	ldr r0, _0815362C
 	movs r1, #1
 	strb r1, [r0]
@@ -2048,12 +2048,12 @@ _08153620:
 	b _081536FE
 	.align 2, 0
 _0815362C: .4byte 0x030027A0
-_08153630:
+.LTask_LinkFullSave_Case1:
 	bl SetLinkStandbyCallback
 	movs r0, #2
 	strh r0, [r4]
 	b _081536FE
-_0815363A:
+.LTask_LinkFullSave_Case2:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2067,7 +2067,7 @@ _08153650:
 	movs r0, #3
 	strh r0, [r4]
 	b _081536FE
-_08153656:
+.LTask_LinkFullSave_Case3:
 	movs r1, #4
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
@@ -2076,7 +2076,7 @@ _08153656:
 _08153662:
 	bl LinkFullSave_Init
 	b _0815368E
-_08153668:
+.LTask_LinkFullSave_Case4:
 	ldrh r0, [r4, #2]
 	adds r0, #1
 	strh r0, [r4, #2]
@@ -2088,7 +2088,7 @@ _08153668:
 	strh r0, [r4, #2]
 	strh r1, [r4]
 	b _081536FE
-_0815367E:
+.LTask_LinkFullSave_Case5:
 	bl LinkFullSave_WriteSector
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2100,12 +2100,12 @@ _0815368E:
 	movs r0, #4
 	strh r0, [r4]
 	b _081536FE
-_08153694:
+.LTask_LinkFullSave_Case6:
 	bl LinkFullSave_ReplaceLastSector
 	movs r0, #7
 	strh r0, [r4]
 	b _081536FE
-_0815369E:
+.LTask_LinkFullSave_Case7:
 	movs r1, #4
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
@@ -2116,7 +2116,7 @@ _081536AA:
 	movs r0, #8
 	strh r0, [r4]
 	b _081536FE
-_081536B4:
+.LTask_LinkFullSave_Case8:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2125,12 +2125,12 @@ _081536B4:
 	movs r0, #9
 	strh r0, [r4]
 	b _081536FE
-_081536C8:
+.LTask_LinkFullSave_Case9:
 	bl SetLinkStandbyCallback
 	movs r0, #0xa
 	strh r0, [r4]
 	b _081536FE
-_081536D2:
+.LTask_LinkFullSave_Case10:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -2139,7 +2139,7 @@ _081536D2:
 	adds r0, #1
 	strh r0, [r4]
 	b _081536FE
-_081536E4:
+.LTask_LinkFullSave_Case11:
 	ldrh r0, [r4, #2]
 	adds r0, #1
 	strh r0, [r4, #2]
@@ -2158,5 +2158,5 @@ _081536FE:
 	bx r0
 	.align 2, 0
 _08153704: .4byte 0x030027A0
-	thumb_func_end sub_081535C4
+	thumb_func_end Task_LinkFullSave
 

@@ -11820,8 +11820,8 @@ _081944EC: .4byte 0x085D678C
 _081944F0: .4byte 0x085D688C
 	thumb_func_end DrawTourneyAdvancementLine
 
-	thumb_func_start sub_081944F4
-sub_081944F4: @ 0x081944F4
+	thumb_func_start Task_HandleStaticTourneyTreeInput
+Task_HandleStaticTourneyTreeInput: @ 0x081944F4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -11851,12 +11851,12 @@ _0819451A:
 _08194524: .4byte 0x03005B60
 _08194528: .4byte 0x0819452C
 _0819452C: @ jump table
-	.4byte _08194540 @ case 0
-	.4byte _08194564 @ case 1
-	.4byte _081946D4 @ case 2
-	.4byte _081946EE @ case 3
-	.4byte _08194724 @ case 4
-_08194540:
+	.4byte .LTask_HandleStaticTourneyTreeInput_Case0 @ case 0
+	.4byte .LTask_HandleStaticTourneyTreeInput_Case1 @ case 1
+	.4byte .LTask_HandleStaticTourneyTreeInput_Case2 @ case 2
+	.4byte .LTask_HandleStaticTourneyTreeInput_Case3 @ case 3
+	.4byte .LTask_HandleStaticTourneyTreeInput_Case4 @ case 4
+.LTask_HandleStaticTourneyTreeInput_Case0:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -11874,7 +11874,7 @@ _08194540:
 	b _0819473C
 	.align 2, 0
 _08194560: .4byte 0x03005B60
-_08194564:
+.LTask_HandleStaticTourneyTreeInput_Case1:
 	ldr r0, _0819460C
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -12049,7 +12049,7 @@ _081946C4: .4byte gBattleDomeTrainerNamePositions
 _081946C8: .4byte gBattleDomeTrainerNameYCoords
 _081946CC: .4byte 0x03005AF0
 _081946D0: .4byte 0x00000D25
-_081946D4:
+.LTask_HandleStaticTourneyTreeInput_Case2:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -12063,7 +12063,7 @@ _081946D4:
 	movs r0, #3
 	strh r0, [r1, #8]
 	b _0819473C
-_081946EE:
+.LTask_HandleStaticTourneyTreeInput_Case3:
 	ldr r0, _0819471C
 	ldrh r1, [r0, #0x2e]
 	movs r0, #3
@@ -12088,7 +12088,7 @@ _081946EE:
 	.align 2, 0
 _0819471C: .4byte 0x03002360
 _08194720: .4byte 0x03005B60
-_08194724:
+.LTask_HandleStaticTourneyTreeInput_Case4:
 	ldr r0, _0819474C
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -12111,7 +12111,7 @@ _0819473C:
 	.align 2, 0
 _0819474C: .4byte 0x02037C74
 _08194750: .4byte 0x08085B35
-	thumb_func_end sub_081944F4
+	thumb_func_end Task_HandleStaticTourneyTreeInput
 
 	thumb_func_start CB2_BattleDome
 CB2_BattleDome: @ 0x08194754

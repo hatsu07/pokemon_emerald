@@ -176,7 +176,7 @@ _0813599E:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	beq _081359C2
-	bl sub_081359C8
+	bl InitPokeblockMenu
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -192,8 +192,8 @@ _081359C2:
 	.align 2, 0
 	thumb_func_end sub_0813599C
 
-	thumb_func_start sub_081359C8
-sub_081359C8: @ 0x081359C8
+	thumb_func_start InitPokeblockMenu
+InitPokeblockMenu: @ 0x081359C8
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _081359E8
@@ -214,30 +214,30 @@ _081359DC:
 _081359E8: .4byte 0x03002360
 _081359EC: .4byte 0x081359F0
 _081359F0: @ jump table
-	.4byte _08135A3C @ case 0
-	.4byte _08135A46 @ case 1
-	.4byte _08135A58 @ case 2
-	.4byte _08135A5E @ case 3
-	.4byte _08135A80 @ case 4
-	.4byte _08135A86 @ case 5
-	.4byte _08135AA4 @ case 6
-	.4byte _08135AC0 @ case 7
-	.4byte _08135ADC @ case 8
-	.4byte _08135AEA @ case 9
-	.4byte _08135B14 @ case 10
-	.4byte _08135B2C @ case 11
-	.4byte _08135B4C @ case 12
-	.4byte _08135B52 @ case 13
-	.4byte _08135B64 @ case 14
-	.4byte _08135B6A @ case 15
-	.4byte _08135BB4 @ case 16
-	.4byte _08135BBA @ case 17
-	.4byte _08135BD4 @ case 18
-_08135A3C:
+	.4byte .LInitPokeblockMenu_Case0 @ case 0
+	.4byte .LInitPokeblockMenu_Case1 @ case 1
+	.4byte .LInitPokeblockMenu_Case2 @ case 2
+	.4byte .LInitPokeblockMenu_Case3 @ case 3
+	.4byte .LInitPokeblockMenu_Case4 @ case 4
+	.4byte .LInitPokeblockMenu_Case5 @ case 5
+	.4byte .LInitPokeblockMenu_Case6 @ case 6
+	.4byte .LInitPokeblockMenu_Case7 @ case 7
+	.4byte .LInitPokeblockMenu_Case8 @ case 8
+	.4byte .LInitPokeblockMenu_Case9 @ case 9
+	.4byte .LInitPokeblockMenu_Case10 @ case 10
+	.4byte .LInitPokeblockMenu_Case11 @ case 11
+	.4byte .LInitPokeblockMenu_Case12 @ case 12
+	.4byte .LInitPokeblockMenu_Case13 @ case 13
+	.4byte .LInitPokeblockMenu_Case14 @ case 14
+	.4byte .LInitPokeblockMenu_Case15 @ case 15
+	.4byte .LInitPokeblockMenu_Case16 @ case 16
+	.4byte .LInitPokeblockMenu_Case17 @ case 17
+	.4byte .LInitPokeblockMenu_Case18 @ case 18
+.LInitPokeblockMenu_Case0:
 	bl SetVBlankHBlankCallbacksToNull
 	bl clear_scheduled_bg_copies_to_vram
 	b _08135BEE
-_08135A46:
+.LInitPokeblockMenu_Case1:
 	bl ScanlineEffect_Stop
 	ldr r1, _08135A54
 	movs r0, #0x87
@@ -246,10 +246,10 @@ _08135A46:
 	b _08135BF6
 	.align 2, 0
 _08135A54: .4byte 0x03002360
-_08135A58:
+.LInitPokeblockMenu_Case2:
 	bl FreeAllSpritePalettes
 	b _08135BEE
-_08135A5E:
+.LInitPokeblockMenu_Case3:
 	bl ResetPaletteFade
 	ldr r2, _08135A78
 	ldrb r0, [r2, #8]
@@ -264,10 +264,10 @@ _08135A5E:
 	.align 2, 0
 _08135A78: .4byte 0x02037C74
 _08135A7C: .4byte 0x03002360
-_08135A80:
+.LInitPokeblockMenu_Case4:
 	bl ResetSpriteData
 	b _08135BEE
-_08135A86:
+.LInitPokeblockMenu_Case5:
 	ldr r0, _08135A9C
 	ldr r0, [r0]
 	ldr r1, _08135AA0
@@ -282,7 +282,7 @@ _08135A96:
 	.align 2, 0
 _08135A9C: .4byte 0x0203A81C
 _08135AA0: .4byte 0x00000809
-_08135AA4:
+.LInitPokeblockMenu_Case6:
 	bl sub_08135C2C
 	ldr r0, _08135AB8
 	ldr r0, [r0]
@@ -294,8 +294,8 @@ _08135AA4:
 	.align 2, 0
 _08135AB8: .4byte 0x0203A81C
 _08135ABC: .4byte 0x00000D36
-_08135AC0:
-	bl sub_08135C88
+.LInitPokeblockMenu_Case7:
+	bl LoadPokeblockMenuGfx
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08135ACC
@@ -308,12 +308,12 @@ _08135ACC:
 	b _08135BF6
 	.align 2, 0
 _08135AD8: .4byte 0x03002360
-_08135ADC:
+.LInitPokeblockMenu_Case8:
 	bl sub_0813629C
 	bl sub_08136320
 	bl sub_08136384
 	b _08135BEE
-_08135AEA:
+.LInitPokeblockMenu_Case9:
 	movs r0, #0x38
 	movs r1, #0x40
 	movs r2, #0
@@ -332,7 +332,7 @@ _08135AEA:
 _08135B08: .4byte 0x0203A81C
 _08135B0C: .4byte 0x00000D2C
 _08135B10: .4byte 0x03002360
-_08135B14:
+.LInitPokeblockMenu_Case10:
 	ldr r0, _08135B24
 	ldr r0, [r0]
 	ldr r1, _08135B28
@@ -343,7 +343,7 @@ _08135B14:
 	.align 2, 0
 _08135B24: .4byte 0x0203A81C
 _08135B28: .4byte 0x00000D2D
-_08135B2C:
+.LInitPokeblockMenu_Case11:
 	ldr r0, _08135B40
 	ldrh r0, [r0, #4]
 	ldr r1, _08135B44
@@ -357,10 +357,10 @@ _08135B2C:
 _08135B40: .4byte 0x0203A814
 _08135B44: .4byte 0x00001005
 _08135B48: .4byte 0x03002360
-_08135B4C:
+.LInitPokeblockMenu_Case12:
 	bl sub_08135D74
 	b _08135BEE
-_08135B52:
+.LInitPokeblockMenu_Case13:
 	bl sub_08135E60
 	ldr r1, _08135B60
 	movs r0, #0x87
@@ -369,10 +369,10 @@ _08135B52:
 	b _08135BF6
 	.align 2, 0
 _08135B60: .4byte 0x03002360
-_08135B64:
+.LInitPokeblockMenu_Case14:
 	bl sub_081363FC
 	b _08135BEE
-_08135B6A:
+.LInitPokeblockMenu_Case15:
 	ldr r0, _08135BA0
 	movs r1, #0
 	bl CreateTask
@@ -403,10 +403,10 @@ _08135BA4: .4byte 0x03006050
 _08135BA8: .4byte 0x0203A814
 _08135BAC: .4byte 0x03005B60
 _08135BB0: .4byte 0x03002360
-_08135BB4:
+.LInitPokeblockMenu_Case16:
 	bl sub_08135DF8
 	b _08135BEE
-_08135BBA:
+.LInitPokeblockMenu_Case17:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0x10
@@ -419,7 +419,7 @@ _08135BBA:
 	b _08135BF6
 	.align 2, 0
 _08135BD0: .4byte 0x03002360
-_08135BD4:
+.LInitPokeblockMenu_Case18:
 	movs r0, #1
 	rsbs r0, r0, #0
 	movs r1, #0
@@ -463,7 +463,7 @@ _08135C22:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081359C8
+	thumb_func_end InitPokeblockMenu
 
 	thumb_func_start sub_08135C2C
 sub_08135C2C: @ 0x08135C2C
@@ -502,8 +502,8 @@ _08135C80: .4byte gPokeblockSpokeblockData_0859206C
 _08135C84: .4byte 0x0203A81C
 	thumb_func_end sub_08135C2C
 
-	thumb_func_start sub_08135C88
-sub_08135C88: @ 0x08135C88
+	thumb_func_start LoadPokeblockMenuGfx
+LoadPokeblockMenuGfx: @ 0x08135C88
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _08135CA8
@@ -524,13 +524,13 @@ _08135CA8: .4byte 0x0203A81C
 _08135CAC: .4byte 0x00000D36
 _08135CB0: .4byte 0x08135CB4
 _08135CB4: @ jump table
-	.4byte _08135CCC @ case 0
-	.4byte _08135CE8 @ case 1
-	.4byte _08135D0C @ case 2
-	.4byte _08135D1C @ case 3
-	.4byte _08135D28 @ case 4
-	.4byte _08135D4C @ case 5
-_08135CCC:
+	.4byte .LLoadPokeblockMenuGfx_Case0 @ case 0
+	.4byte .LLoadPokeblockMenuGfx_Case1 @ case 1
+	.4byte .LLoadPokeblockMenuGfx_Case2 @ case 2
+	.4byte .LLoadPokeblockMenuGfx_Case3 @ case 3
+	.4byte .LLoadPokeblockMenuGfx_Case4 @ case 4
+	.4byte .LLoadPokeblockMenuGfx_Case5 @ case 5
+.LLoadPokeblockMenuGfx_Case0:
 	bl reset_temp_tile_data_buffers
 	ldr r1, _08135CE4
 	movs r0, #0
@@ -542,7 +542,7 @@ _08135CCC:
 	b _08135D2E
 	.align 2, 0
 _08135CE4: .4byte gMenuPokeblock_Gfx
-_08135CE8:
+.LLoadPokeblockMenuGfx_Case1:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -557,7 +557,7 @@ _08135CE8:
 	.align 2, 0
 _08135D04: .4byte gMenuPokeblock_Tilemap
 _08135D08: .4byte 0x0203A81C
-_08135D0C:
+.LLoadPokeblockMenuGfx_Case2:
 	ldr r0, _08135D18
 	movs r1, #0
 	movs r2, #0xc0
@@ -565,13 +565,13 @@ _08135D0C:
 	b _08135D2E
 	.align 2, 0
 _08135D18: .4byte gMenuPokeblock_Pal
-_08135D1C:
+.LLoadPokeblockMenuGfx_Case3:
 	ldr r0, _08135D24
 	bl LoadCompressedSpriteSheet
 	b _08135D2E
 	.align 2, 0
 _08135D24: .4byte gPokeblockCase_SpriteSheet
-_08135D28:
+.LLoadPokeblockMenuGfx_Case4:
 	ldr r0, _08135D40
 	bl LoadCompressedSpritePalette
 _08135D2E:
@@ -588,7 +588,7 @@ _08135D32:
 _08135D40: .4byte gPokeblockCase_SpritePal
 _08135D44: .4byte 0x0203A81C
 _08135D48: .4byte 0x00000D36
-_08135D4C:
+.LLoadPokeblockMenuGfx_Case5:
 	bl LoadListMenuArrowsGfx
 	ldr r0, _08135D60
 	ldr r0, [r0]
@@ -609,7 +609,7 @@ _08135D6A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08135C88
+	thumb_func_end LoadPokeblockMenuGfx
 
 	thumb_func_start sub_08135D74
 sub_08135D74: @ 0x08135D74

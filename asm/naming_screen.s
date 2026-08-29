@@ -502,8 +502,8 @@ _080E2670: .4byte 0x080E2679
 _080E2674: .4byte 0x080E474D
 	thumb_func_end CreateNamingScreenTask
 
-	thumb_func_start sub_080E2678
-sub_080E2678: @ 0x080E2678
+	thumb_func_start Task_NamingScreen
+Task_NamingScreen: @ 0x080E2678
 	push {lr}
 	ldr r0, _080E2694
 	ldr r0, [r0]
@@ -522,50 +522,50 @@ _080E2694: .4byte 0x02039C34
 _080E2698: .4byte 0x00001E10
 _080E269C: .4byte 0x080E26A0
 _080E26A0: @ jump table
-	.4byte _080E26C8 @ case 0
-	.4byte _080E26D6 @ case 1
-	.4byte _080E26E0 @ case 2
-	.4byte _080E26DC @ case 3
-	.4byte _080E26E6 @ case 4
-	.4byte _080E26EC @ case 5
-	.4byte _080E26F2 @ case 6
-	.4byte _080E26F8 @ case 7
-	.4byte _080E26FE @ case 8
-	.4byte _080E2704 @ case 9
-_080E26C8:
+	.4byte .LTask_NamingScreen_Case0 @ case 0
+	.4byte .LTask_NamingScreen_Case1 @ case 1
+	.4byte .LTask_NamingScreen_Case2 @ case 2
+	.4byte .LTask_NamingScreen_Case3 @ case 3
+	.4byte .LTask_NamingScreen_Case4 @ case 4
+	.4byte .LTask_NamingScreen_Case5 @ case 5
+	.4byte .LTask_NamingScreen_Case6 @ case 6
+	.4byte .LTask_NamingScreen_Case7 @ case 7
+	.4byte .LTask_NamingScreen_Case8 @ case 8
+	.4byte .LTask_NamingScreen_Case9 @ case 9
+.LTask_NamingScreen_Case0:
 	bl MainState_BeginFadeIn
 	bl SetSpritesVisible
 	bl NamingScreen_InitDisplayMode
 	b _080E2708
-_080E26D6:
+.LTask_NamingScreen_Case1:
 	bl MainState_WaitFadeIn
 	b _080E2708
-_080E26DC:
+.LTask_NamingScreen_Case3:
 	bl MainState_MoveToOKButton
-_080E26E0:
+.LTask_NamingScreen_Case2:
 	bl MainState_HandleInput
 	b _080E2708
-_080E26E6:
+.LTask_NamingScreen_Case4:
 	bl MainState_StartPageSwap
 	b _080E2708
-_080E26EC:
+.LTask_NamingScreen_Case5:
 	bl sub_080E2C14
 	b _080E2708
-_080E26F2:
+.LTask_NamingScreen_Case6:
 	bl MainState_6
 	b _080E2708
-_080E26F8:
+.LTask_NamingScreen_Case7:
 	bl MainState_WaitSentToPCMessage
 	b _080E2708
-_080E26FE:
+.LTask_NamingScreen_Case8:
 	bl MainState_BeginFadeInOut
 	b _080E2708
-_080E2704:
+.LTask_NamingScreen_Case9:
 	bl MainState_WaitFadeOutAndExit
 _080E2708:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080E2678
+	thumb_func_end Task_NamingScreen
 
 	thumb_func_start sub_080E270C
 sub_080E270C: @ 0x080E270C

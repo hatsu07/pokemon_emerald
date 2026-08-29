@@ -485,14 +485,14 @@ gPokedexData_08543120: @ 0x08543120
 	.2byte 0x0002, 0x2000, 0x0014, 0x0001, 0x1902, 0x0208, 0x0F02, 0x0281
 	.2byte 0x0000, 0x200C, 0x0807, 0x0285, 0x1202, 0x0A03, 0x0908, 0x0365
 	.2byte 0x00FF, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x08543148: pokedex.s: sub_080BF6F4
+	@ pret/pokeemerald-jp direct xref for 0x08543148: pokedex.s: Task_DisplayCaughtMonDexPage
 	.globl gPokedexData_08543148
 gPokedexData_08543148: @ 0x08543148
 	@ analyzed canonical ROM range 0x08543148-0x0854314F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x20EA, 0x0000, 0x30F7, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x08543150: pokedex.s: sub_080BF6F4
+	@ pret/pokeemerald-jp direct xref for 0x08543150: pokedex.s: Task_DisplayCaughtMonDexPage
 	.globl gPokedexData_08543150
 gPokedexData_08543150: @ 0x08543150
 	@ analyzed canonical ROM range 0x08543150-0x08543167
@@ -1267,14 +1267,14 @@ gPokedexData_085443B0: @ 0x085443B0
 	.byte 0x00, 0x01
 	.space 0x1, 0x00
 .elseif .L__merged_file_select_734848f43c88 == 3
-	@ pret/pokeemerald-jp direct xref for 0x085C8FC5: pokedex.s: Task_LoadInfoScreen, sub_080BF6F4
+	@ pret/pokeemerald-jp direct xref for 0x085C8FC5: pokedex.s: Task_LoadInfoScreen, Task_DisplayCaughtMonDexPage
 	.globl gPokedexData_085C8FC5
 gPokedexData_085C8FC5: @ 0x085C8FC5
 	@ analyzed canonical ROM range 0x085C8FC5-0x085C8FCB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x7 bytes=7
 	.byte 0x00, 0x00, 0x00, 0xB8, 0x00, 0xE1, 0xFF
-	@ pret/pokeemerald-jp direct xref for 0x085C8FCC: pokedex.s: Task_LoadInfoScreen, sub_080BF6F4
+	@ pret/pokeemerald-jp direct xref for 0x085C8FCC: pokedex.s: Task_LoadInfoScreen, Task_DisplayCaughtMonDexPage
 	.globl gPokedexData_085C8FCC
 gPokedexData_085C8FCC: @ 0x085C8FCC
 	@ analyzed canonical ROM range 0x085C8FCC-0x085C8FD3

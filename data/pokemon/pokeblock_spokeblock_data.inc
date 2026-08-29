@@ -114,13 +114,13 @@ gPokeblockSpokeblockData_0859213C: @ 0x0859213C
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x14, 0x21, 0x59, 0x08
-	@ pret/pokeemerald-jp direct xref for 0x08592140: pokeblock.s: sub_08135C88; pokeblock_feed.s: LoadMonAndSceneGfx
+	@ pret/pokeemerald-jp direct xref for 0x08592140: pokeblock.s: LoadPokeblockMenuGfx; pokeblock_feed.s: LoadMonAndSceneGfx
 	.globl gPokeblockCase_SpriteSheet
 gPokeblockCase_SpriteSheet: @ 0x08592140
 	@ analyzed canonical ROM range 0x08592140-0x08592147
 	@ struct CompressedSpriteSheet: data=0x08D9B72C, size=0x0800, tag=0x39D0.
 	.byte 0x2C, 0xB7, 0xD9, 0x08, 0x00, 0x08, 0xD0, 0x39
-	@ pret/pokeemerald-jp direct xref for 0x08592148: pokeblock.s: sub_08135C88; pokeblock_feed.s: LoadMonAndSceneGfx
+	@ pret/pokeemerald-jp direct xref for 0x08592148: pokeblock.s: LoadPokeblockMenuGfx; pokeblock_feed.s: LoadMonAndSceneGfx
 	.globl gPokeblockCase_SpritePal
 gPokeblockCase_SpritePal: @ 0x08592148
 	@ analyzed canonical ROM range 0x08592148-0x0859214F

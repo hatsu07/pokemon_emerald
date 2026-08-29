@@ -9344,8 +9344,8 @@ _080BF6EC: .4byte 0x080BF6F5
 _080BF6F0: .4byte 0x03005B60
 	thumb_func_end CreateDexDisplayMonDataTask
 
-	thumb_func_start sub_080BF6F4
-sub_080BF6F4: @ 0x080BF6F4
+	thumb_func_start Task_DisplayCaughtMonDexPage
+Task_DisplayCaughtMonDexPage: @ 0x080BF6F4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -9360,7 +9360,7 @@ sub_080BF6F4: @ 0x080BF6F4
 	ldrsh r0, [r0, r2]
 	adds r4, r1, #0
 	cmp r0, #6
-	bhi _080BF740
+	bhi .LTask_DisplayCaughtMonDexPage_Case0
 	lsls r0, r0, #2
 	ldr r1, _080BF720
 	adds r0, r0, r1
@@ -9370,14 +9370,14 @@ sub_080BF6F4: @ 0x080BF6F4
 _080BF71C: .4byte 0x03005B60
 _080BF720: .4byte 0x080BF724
 _080BF724: @ jump table
-	.4byte _080BF740 @ case 0
-	.4byte _080BF7C8 @ case 1
-	.4byte _080BF834 @ case 2
-	.4byte _080BF83E @ case 3
-	.4byte _080BF904 @ case 4
-	.4byte _080BF95C @ case 5
-	.4byte _080BF9A0 @ case 6
-_080BF740:
+	.4byte .LTask_DisplayCaughtMonDexPage_Case0 @ case 0
+	.4byte .LTask_DisplayCaughtMonDexPage_Case1 @ case 1
+	.4byte .LTask_DisplayCaughtMonDexPage_Case2 @ case 2
+	.4byte .LTask_DisplayCaughtMonDexPage_Case3 @ case 3
+	.4byte .LTask_DisplayCaughtMonDexPage_Case4 @ case 4
+	.4byte .LTask_DisplayCaughtMonDexPage_Case5 @ case 5
+	.4byte .LTask_DisplayCaughtMonDexPage_Case6 @ case 6
+.LTask_DisplayCaughtMonDexPage_Case0:
 	ldr r0, _080BF7B0
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -9431,7 +9431,7 @@ _080BF7B8: .4byte 0x03002360
 _080BF7BC: .4byte gPokedexData_08543148
 _080BF7C0: .4byte gPokedexData_08543150
 _080BF7C4: .4byte 0x03005B60
-_080BF7C8:
+.LTask_DisplayCaughtMonDexPage_Case1:
 	ldr r1, _080BF828
 	movs r2, #0x80
 	lsls r2, r2, #6
@@ -9474,13 +9474,13 @@ _080BF7C8:
 _080BF828: .4byte gPokedexMenu_Gfx
 _080BF82C: .4byte gPokedexInfoScreen_Tilemap
 _080BF830: .4byte 0x03005B60
-_080BF834:
+.LTask_DisplayCaughtMonDexPage_Case2:
 	lsls r0, r7, #2
 	adds r0, r0, r7
 	lsls r0, r0, #3
 	adds r0, r0, r4
 	b _080BF994
-_080BF83E:
+.LTask_DisplayCaughtMonDexPage_Case3:
 	ldr r0, _080BF868
 	movs r1, #3
 	movs r2, #0
@@ -9563,7 +9563,7 @@ _080BF8F4: .4byte 0x085C8FBB
 _080BF8F8: .4byte gPokedexData_085C8FC5
 _080BF8FC: .4byte gPokedexData_085C8FCC
 _080BF900: .4byte 0x0854069C
-_080BF904:
+.LTask_DisplayCaughtMonDexPage_Case4:
 	adds r0, r5, #0
 	movs r1, #0x30
 	movs r2, #0x38
@@ -9603,7 +9603,7 @@ _080BF904:
 _080BF950: .4byte 0x020205AC
 _080BF954: .4byte 0x03005E14
 _080BF958: .4byte 0x03005B60
-_080BF95C:
+.LTask_DisplayCaughtMonDexPage_Case5:
 	movs r0, #0x50
 	movs r1, #0
 	bl SetGpuReg
@@ -9634,7 +9634,7 @@ _080BF994:
 	b _080BF9D0
 	.align 2, 0
 _080BF99C: .4byte 0x03005B60
-_080BF9A0:
+.LTask_DisplayCaughtMonDexPage_Case6:
 	ldr r0, _080BF9D8
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -9666,7 +9666,7 @@ _080BF9D0:
 _080BF9D8: .4byte 0x02037C74
 _080BF9DC: .4byte 0x03005B60
 _080BF9E0: .4byte 0x080BF9E5
-	thumb_func_end sub_080BF6F4
+	thumb_func_end Task_DisplayCaughtMonDexPage
 
 	thumb_func_start Task_HandleCaughtMonPageInput
 Task_HandleCaughtMonPageInput: @ 0x080BF9E4
