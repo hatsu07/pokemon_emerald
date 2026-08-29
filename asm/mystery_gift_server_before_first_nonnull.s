@@ -165,33 +165,3 @@ _0801CC54: .4byte 0x082C4A74
 _0801CC58: .4byte 0x00000101
 _0801CC5C: .4byte 0x082C4A84
 	thumb_func_end mevent_srv_common_init_send
-
-	thumb_func_start mevent_first_if_not_null_else_second
-mevent_first_if_not_null_else_second: @ 0x0801CC60
-	push {lr}
-	cmp r0, #0
-	bne _0801CC68
-	adds r0, r1, #0
-_0801CC68:
-	pop {r1}
-	bx r1
-	thumb_func_end mevent_first_if_not_null_else_second
-
-	thumb_func_start mevent_compare_pointers
-mevent_compare_pointers: @ 0x0801CC6C
-	push {lr}
-	cmp r1, r0
-	bhs _0801CC76
-	movs r0, #0
-	b _0801CC80
-_0801CC76:
-	cmp r1, r0
-	beq _0801CC7E
-	movs r0, #2
-	b _0801CC80
-_0801CC7E:
-	movs r0, #1
-_0801CC80:
-	pop {r1}
-	bx r1
-	thumb_func_end mevent_compare_pointers
