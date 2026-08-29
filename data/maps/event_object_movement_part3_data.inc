@@ -431,24 +431,28 @@ sMovementDirections_WalkSequenceRightDownLeftUp: @ 0x084E5EA8
 	@ pret/pokeemerald-jp direct xref for 0x084E5F20: event_object_movement.s: GetJumpInPlaceMovementAction
 	.globl gEventObjectMovementData_084E5F20
 gEventObjectMovementData_084E5F20:
+.global gJumpInPlaceMovementActionsByDirection
 gJumpInPlaceMovementActionsByDirection: @ 0x084E5F20
 	@ Indexed by direction id 0-8.
 	.byte 0x00, 0x00, 0x01, 0x02, 0x03, 0x00, 0x00, 0x01, 0x01
 	@ pret/pokeemerald-jp direct xref for 0x084E5F29: event_object_movement.s: GetJumpInPlaceTurnAroundMovementAction
 	.globl gEventObjectMovementData_084E5F29
 gEventObjectMovementData_084E5F29:
+.global gJumpInPlaceTurnAroundMovementActionsByDirection
 gJumpInPlaceTurnAroundMovementActionsByDirection: @ 0x084E5F29
 	@ Indexed by direction id 0-8.
 	.byte 0x04, 0x04, 0x05, 0x06, 0x07, 0x04, 0x04, 0x05, 0x05
 	@ pret/pokeemerald-jp direct xref for 0x084E5F32: event_object_movement.s: GetJumpMovementAction
 	.globl gEventObjectMovementData_084E5F32
 gEventObjectMovementData_084E5F32:
+.global gJumpMovementActionsByDirection
 gJumpMovementActionsByDirection: @ 0x084E5F32
 	@ Indexed by direction id 0-8.
 	.byte 0x08, 0x08, 0x09, 0x0A, 0x0B, 0x08, 0x08, 0x09, 0x09
 	@ pret/pokeemerald-jp direct xref for 0x084E5F3B: event_object_movement.s: GetJumpSpecialMovementAction
 	.globl gEventObjectMovementData_084E5F3B
 gEventObjectMovementData_084E5F3B:
+.global gJumpSpecialMovementActionsByDirection
 gJumpSpecialMovementActionsByDirection: @ 0x084E5F3B
 	@ Indexed by direction id 0-8.
 	.byte 0x0C, 0x0C, 0x0D, 0x0E, 0x0F, 0x0C, 0x0C, 0x0D, 0x0D

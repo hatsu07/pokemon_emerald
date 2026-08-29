@@ -1,6 +1,9 @@
 typedef unsigned char u8;
-typedef unsigned int u32;
 
+extern const u8 gJumpInPlaceMovementActionsByDirection[];
+extern const u8 gJumpInPlaceTurnAroundMovementActionsByDirection[];
+extern const u8 gJumpMovementActionsByDirection[];
+extern const u8 gJumpSpecialMovementActionsByDirection[];
 extern const u8 gPlayerRunMovementActionsByDirection[];
 extern const u8 gRideWaterCurrentMovementActionsByDirection[];
 extern const u8 gSlideMovementActionsByDirection[];
@@ -12,6 +15,26 @@ extern const u8 gWalkInPlaceNormalMovementActionsByDirection[];
 extern const u8 gWalkInPlaceSlowMovementActionsByDirection[];
 extern const u8 gWalkNormalMovementActionsByDirection[];
 extern const u8 gWalkSlowMovementActionsByDirection[];
+
+u8 GetJumpInPlaceMovementAction(u8 direction)
+{
+    return gJumpInPlaceMovementActionsByDirection[direction];
+}
+
+u8 GetJumpInPlaceTurnAroundMovementAction(u8 direction)
+{
+    return gJumpInPlaceTurnAroundMovementActionsByDirection[direction];
+}
+
+u8 GetJumpMovementAction(u8 direction)
+{
+    return gJumpMovementActionsByDirection[direction];
+}
+
+u8 GetJumpSpecialMovementAction(u8 direction)
+{
+    return gJumpSpecialMovementActionsByDirection[direction];
+}
 
 u8 GetPlayerRunMovementAction(u8 direction)
 {
