@@ -549,3 +549,13 @@ replace_linker_text_placement(
 # BEGIN MATCHING AGBCC MYSTERY GIFT SERVER COMPARE_POINTERS BATCH434
 # Batch433 trailing target-only ASM replaced directly by compare-pointers C.
 # END MATCHING AGBCC MYSTERY GIFT SERVER COMPARE_POINTERS BATCH434
+# BEGIN MATCHING AGBCC WALDA_PHRASE SET_WALLPAPER_DATA_BIT BATCH436
+string(CONCAT WALDA_PHRASE_SET_WALLPAPER_DATA_BIT_NEW_PLACEMENT
+    "${ASM_BUILD_DIR}/walda_phrase_before_set_wallpaper_data_bit.o(.text);\\n"
+    "        ${C_BUILD_DIR}/walda_phrase_set_wallpaper_data_bit.o(.text);\\n"
+    "        ${ASM_BUILD_DIR}/walda_phrase_after_set_wallpaper_data_bit.o(.text);")
+replace_linker_text_placement(
+    walda_phrase
+    "${WALDA_PHRASE_SET_WALLPAPER_DATA_BIT_NEW_PLACEMENT}"
+    "Batch436 SetWallpaperDataBit")
+# END MATCHING AGBCC WALDA_PHRASE SET_WALLPAPER_DATA_BIT BATCH436
