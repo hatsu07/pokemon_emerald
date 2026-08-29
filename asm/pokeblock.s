@@ -317,7 +317,7 @@ _08135AEA:
 	movs r0, #0x38
 	movs r1, #0x40
 	movs r2, #0
-	bl sub_08136484
+	bl CreatePokeblockCaseSprite
 	ldr r1, _08135B08
 	ldr r1, [r1]
 	ldr r2, _08135B0C
@@ -854,7 +854,7 @@ sub_08135F30: @ 0x08135F30
 	mov r2, sb
 	ldr r0, [r2]
 	adds r0, r0, r4
-	bl sub_08136F14
+	bl GetHighestPokeblocksFlavorLevel
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -880,8 +880,8 @@ _08135FAC: .4byte 0x02021C40
 _08135FB0: .4byte gPokeblockSpokeblockData_085C9864
 	thumb_func_end sub_08135F30
 
-	thumb_func_start sub_08135FB4
-sub_08135FB4: @ 0x08135FB4
+	thumb_func_start MovePokeblockMenuCursor
+MovePokeblockMenuCursor: @ 0x08135FB4
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x18
@@ -923,7 +923,7 @@ _08136000: .4byte 0x0203A81C
 _08136004: .4byte 0x00000D2C
 _08136008: .4byte 0x081364B1
 _0813600C: .4byte 0x00000D35
-	thumb_func_end sub_08135FB4
+	thumb_func_end MovePokeblockMenuCursor
 
 	thumb_func_start sub_08136010
 sub_08136010: @ 0x08136010
@@ -958,7 +958,7 @@ _08136046:
 	lsls r1, r4, #0x18
 	lsrs r1, r1, #0x18
 	mov r0, r8
-	bl sub_0813700C
+	bl GetPokeblockData
 	lsls r0, r0, #0x10
 	adds r7, r4, #0
 	cmp r0, #0
@@ -1106,8 +1106,8 @@ sub_08136150: @ 0x08136150
 	.align 2, 0
 	thumb_func_end sub_08136150
 
-	thumb_func_start sub_08136180
-sub_08136180: @ 0x08136180
+	thumb_func_start CompactPokeblockSlots
+CompactPokeblockSlots: @ 0x08136180
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1167,7 +1167,7 @@ _081361D2:
 	.align 2, 0
 _081361E8: .4byte 0x03005AEC
 _081361EC: .4byte 0x00000848
-	thumb_func_end sub_08136180
+	thumb_func_end CompactPokeblockSlots
 
 	thumb_func_start sub_081361F0
 sub_081361F0: @ 0x081361F0
@@ -1266,7 +1266,7 @@ _08136298: .4byte 0x0203A814
 	thumb_func_start sub_0813629C
 sub_0813629C: @ 0x0813629C
 	push {r4, r5, lr}
-	bl sub_08136180
+	bl CompactPokeblockSlots
 	ldr r0, _081362FC
 	ldr r0, [r0]
 	ldr r1, _08136300
@@ -1517,8 +1517,8 @@ _0813647C: .4byte 0x0203A81C
 _08136480: .4byte 0x00000D34
 	thumb_func_end sub_08136458
 
-	thumb_func_start sub_08136484
-sub_08136484: @ 0x08136484
+	thumb_func_start CreatePokeblockCaseSprite
+CreatePokeblockCaseSprite: @ 0x08136484
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -1540,7 +1540,7 @@ sub_08136484: @ 0x08136484
 	bx r1
 	.align 2, 0
 _081364AC: .4byte gPokeblockSpokeblockData_08592150
-	thumb_func_end sub_08136484
+	thumb_func_end CreatePokeblockCaseSprite
 
 	thumb_func_start sub_081364B0
 sub_081364B0: @ 0x081364B0
@@ -2248,7 +2248,7 @@ sub_08136A50: @ 0x08136A50
 	movs r0, #5
 	bl PlaySE
 	adds r0, r5, #0
-	bl sub_08136E58
+	bl PokeblockAction_Cancel
 	b _08136AAC
 _08136A88:
 	movs r0, #5
@@ -2277,8 +2277,8 @@ _08136AB8: .4byte 0x0203A81C
 _08136ABC: .4byte 0x00000804
 	thumb_func_end sub_08136A50
 
-	thumb_func_start sub_08136AC0
-sub_08136AC0: @ 0x08136AC0
+	thumb_func_start PokeblockAction_UseOnField
+PokeblockAction_UseOnField: @ 0x08136AC0
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2295,10 +2295,10 @@ sub_08136AC0: @ 0x08136AC0
 	.align 2, 0
 _08136ADC: .4byte 0x0203A81C
 _08136AE0: .4byte 0x08136AE5
-	thumb_func_end sub_08136AC0
+	thumb_func_end PokeblockAction_UseOnField
 
-	thumb_func_start sub_08136AE4
-sub_08136AE4: @ 0x08136AE4
+	thumb_func_start UsePokeblockOnField
+UsePokeblockOnField: @ 0x08136AE4
 	push {lr}
 	ldr r2, _08136B00
 	ldr r0, _08136B04
@@ -2317,7 +2317,7 @@ _08136B00: .4byte 0x03005AEC
 _08136B04: .4byte 0x0203CB48
 _08136B08: .4byte 0x00000848
 _08136B0C: .4byte 0x08136B11
-	thumb_func_end sub_08136AE4
+	thumb_func_end UsePokeblockOnField
 
 	thumb_func_start sub_08136B10
 sub_08136B10: @ 0x08136B10
@@ -2332,8 +2332,8 @@ sub_08136B10: @ 0x08136B10
 _08136B20: .4byte 0x0203A814
 	thumb_func_end sub_08136B10
 
-	thumb_func_start sub_08136B24
-sub_08136B24: @ 0x08136B24
+	thumb_func_start PokeblockAction_Toss
+PokeblockAction_Toss: @ 0x08136B24
 	push {r4, r5, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -2394,10 +2394,10 @@ _08136BA8: .4byte 0x00000848
 _08136BAC: .4byte 0x02021C7C
 _08136BB0: .4byte 0x085C9869
 _08136BB4: .4byte 0x08136BB9
-	thumb_func_end sub_08136B24
+	thumb_func_end PokeblockAction_Toss
 
-	thumb_func_start sub_08136BB8
-sub_08136BB8: @ 0x08136BB8
+	thumb_func_start CreateTossPokeblockYesNoMenu
+CreateTossPokeblockYesNoMenu: @ 0x08136BB8
 	push {lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -2420,7 +2420,7 @@ sub_08136BB8: @ 0x08136BB8
 	.align 2, 0
 _08136BE0: .4byte gPokeblockSpokeblockData_085921F4
 _08136BE4: .4byte gPokeblockSpokeblockData_085920F0
-	thumb_func_end sub_08136BB8
+	thumb_func_end CreateTossPokeblockYesNoMenu
 
 	thumb_func_start sub_08136BE8
 sub_08136BE8: @ 0x08136BE8
@@ -2566,7 +2566,7 @@ sub_08136CFC: @ 0x08136CFC
 	adds r2, r2, r6
 	ldr r1, [r5]
 	adds r1, r1, r2
-	bl sub_08137054
+	bl PokeblockGetGain
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
@@ -2623,8 +2623,8 @@ _08136D8A:
 	bx r0
 	thumb_func_end sub_08136CFC
 
-	thumb_func_start sub_08136D9C
-sub_08136D9C: @ 0x08136D9C
+	thumb_func_start PokeblockAction_UseOnPokeblockFeeder
+PokeblockAction_UseOnPokeblockFeeder: @ 0x08136D9C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2666,10 +2666,10 @@ _08136DF0: .4byte 0x08592078
 _08136DF4: .4byte 0x03005AEC
 _08136DF8: .4byte 0x00000848
 _08136DFC: .4byte 0x02037290
-	thumb_func_end sub_08136D9C
+	thumb_func_end PokeblockAction_UseOnPokeblockFeeder
 
-	thumb_func_start sub_08136E00
-sub_08136E00: @ 0x08136E00
+	thumb_func_start PokeblockAction_GiveToContestLady
+PokeblockAction_GiveToContestLady: @ 0x08136E00
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2706,10 +2706,10 @@ _08136E48: .4byte 0x03005AEC
 _08136E4C: .4byte 0x0203CB48
 _08136E50: .4byte 0x00000848
 _08136E54: .4byte 0x02037290
-	thumb_func_end sub_08136E00
+	thumb_func_end PokeblockAction_GiveToContestLady
 
-	thumb_func_start sub_08136E58
-sub_08136E58: @ 0x08136E58
+	thumb_func_start PokeblockAction_Cancel
+PokeblockAction_Cancel: @ 0x08136E58
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2734,10 +2734,10 @@ sub_08136E58: @ 0x08136E58
 	.align 2, 0
 _08136E88: .4byte 0x03005B68
 _08136E8C: .4byte 0x08136609
-	thumb_func_end sub_08136E58
+	thumb_func_end PokeblockAction_Cancel
 
-	thumb_func_start sub_08136E90
-sub_08136E90: @ 0x08136E90
+	thumb_func_start ClearPokeblock
+ClearPokeblock: @ 0x08136E90
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	ldr r3, _08136EE8
@@ -2786,7 +2786,7 @@ _08136EE8: .4byte 0x03005AEC
 _08136EEC: .4byte 0x00000848
 _08136EF0: .4byte 0x00000849
 _08136EF4: .4byte 0x0000084E
-	thumb_func_end sub_08136E90
+	thumb_func_end ClearPokeblock
 
 	thumb_func_start ClearPokeblocks
 ClearPokeblocks: @ 0x08136EF8
@@ -2794,7 +2794,7 @@ ClearPokeblocks: @ 0x08136EF8
 	movs r4, #0
 _08136EFC:
 	adds r0, r4, #0
-	bl sub_08136E90
+	bl ClearPokeblock
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2806,12 +2806,12 @@ _08136EFC:
 	.align 2, 0
 	thumb_func_end ClearPokeblocks
 
-	thumb_func_start sub_08136F14
-sub_08136F14: @ 0x08136F14
+	thumb_func_start GetHighestPokeblocksFlavorLevel
+GetHighestPokeblocksFlavorLevel: @ 0x08136F14
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r1, #1
-	bl sub_0813700C
+	bl GetPokeblockData
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	movs r1, #1
@@ -2821,7 +2821,7 @@ _08136F24:
 	lsrs r4, r0, #0x18
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_0813700C
+	bl GetPokeblockData
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r5, r0
@@ -2836,13 +2836,13 @@ _08136F3C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08136F14
+	thumb_func_end GetHighestPokeblocksFlavorLevel
 
 	thumb_func_start sub_08136F4C
 sub_08136F4C: @ 0x08136F4C
 	push {lr}
 	movs r1, #6
-	bl sub_0813700C
+	bl GetPokeblockData
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #0x63
@@ -2937,7 +2937,7 @@ sub_08136FD8: @ 0x08136FD8
 	cmp r0, #0
 	beq _08137004
 	adds r0, r2, #0
-	bl sub_08136E90
+	bl ClearPokeblock
 	movs r0, #1
 	b _08137006
 	.align 2, 0
@@ -2951,8 +2951,8 @@ _08137006:
 	.align 2, 0
 	thumb_func_end sub_08136FD8
 
-	thumb_func_start sub_0813700C
-sub_0813700C: @ 0x0813700C
+	thumb_func_start GetPokeblockData
+GetPokeblockData: @ 0x0813700C
 	push {lr}
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -2997,10 +2997,10 @@ _0813704E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0813700C
+	thumb_func_end GetPokeblockData
 
-	thumb_func_start sub_08137054
-sub_08137054: @ 0x08137054
+	thumb_func_start PokeblockGetGain
+PokeblockGetGain: @ 0x08137054
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3020,7 +3020,7 @@ _0813706E:
 	lsrs r5, r0, #0x18
 	mov r0, r8
 	adds r1, r5, #0
-	bl sub_0813700C
+	bl GetPokeblockData
 	lsls r0, r0, #0x10
 	asrs r1, r0, #0x10
 	cmp r1, #0
@@ -3050,14 +3050,14 @@ _0813709A:
 	bx r1
 	.align 2, 0
 _081370B0: .4byte gPokeblockFlavorCompatibilityTable
-	thumb_func_end sub_08137054
+	thumb_func_end PokeblockGetGain
 
-	thumb_func_start sub_081370B4
-sub_081370B4: @ 0x081370B4
+	thumb_func_start PokeblockCopyName
+PokeblockCopyName: @ 0x081370B4
 	push {r4, lr}
 	adds r4, r1, #0
 	movs r1, #0
-	bl sub_0813700C
+	bl GetPokeblockData
 	lsls r0, r0, #0x18
 	ldr r1, _081370D4
 	lsrs r0, r0, #0x16
@@ -3070,7 +3070,7 @@ sub_081370B4: @ 0x081370B4
 	bx r0
 	.align 2, 0
 _081370D4: .4byte 0x08592078
-	thumb_func_end sub_081370B4
+	thumb_func_end PokeblockCopyName
 
 	thumb_func_start sub_081370D8
 sub_081370D8: @ 0x081370D8
@@ -3085,7 +3085,7 @@ _081370E4:
 	ldr r0, _0813710C
 	adds r1, r1, r0
 	adds r0, r5, #0
-	bl sub_08137054
+	bl PokeblockGetGain
 	lsls r0, r0, #0x10
 	cmp r0, #0
 	ble _08137110
@@ -3114,8 +3114,8 @@ _0813711C:
 	.align 2, 0
 	thumb_func_end sub_081370D8
 
-	thumb_func_start sub_08137124
-sub_08137124: @ 0x08137124
+	thumb_func_start GetPokeblocksFlavor
+GetPokeblocksFlavor: @ 0x08137124
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r7, #0
@@ -3125,13 +3125,13 @@ _0813712C:
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	adds r0, r5, #0
-	bl sub_0813700C
+	bl GetPokeblockData
 	adds r4, r0, #0
 	adds r1, r6, #1
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	adds r0, r5, #0
-	bl sub_0813700C
+	bl GetPokeblockData
 	lsls r4, r4, #0x10
 	lsls r0, r0, #0x10
 	lsls r1, r6, #0x10
@@ -3152,4 +3152,4 @@ _08137152:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08137124
+	thumb_func_end GetPokeblocksFlavor

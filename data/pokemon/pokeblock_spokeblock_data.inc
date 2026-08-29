@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x08591FEC: pokeblock.s: sub_08137054; pokemon.s: sub_0806E2E4, sub_0806E30C
+	@ pret/pokeemerald-jp direct xref for 0x08591FEC: pokeblock.s: PokeblockGetGain; pokemon.s: sub_0806E2E4, sub_0806E30C
 	.globl gPokeblockFlavorCompatibilityTable
 gPokeblockFlavorCompatibilityTable: @ 0x08591FEC
 	@ s8 [NUM_NATURES][FLAVOR_COUNT]: Spicy, Dry, Sweet, Bitter, Sour.
@@ -54,17 +54,17 @@ gPokeblockSpokeblockData_0859206C: @ 0x0859206C
 	.4byte gText_Rom_5C982D
 	.4byte gText_Rom_5C9835
 	.4byte gText_Rom_5C93A3
-	.4byte sub_08136AC0
+	.4byte PokeblockAction_UseOnField
 	.4byte gPartyMenuActionText_Toss
-	.4byte sub_08136B24
+	.4byte PokeblockAction_Toss
 	.4byte gText_Exit
-	.4byte sub_08136E58
+	.4byte PokeblockAction_Cancel
 	.4byte gText_Rom_5C93A3
 	.4byte sub_08136CFC
 	.4byte gText_Rom_5C93A3
-	.4byte sub_08136D9C
+	.4byte PokeblockAction_UseOnPokeblockFeeder
 	.4byte gText_Rom_5C9438
-	.4byte sub_08136E00
+	.4byte PokeblockAction_GiveToContestLady
 	@ pret/pokeemerald-jp direct xref for 0x085920E4: pokeblock.s: sub_08135850
 	.globl gPokeblockSpokeblockData_085920E4
 gPokeblockSpokeblockData_085920E4: @ 0x085920E4
@@ -93,7 +93,7 @@ gPokeblockSpokeblockData_085920EB: @ 0x085920EB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x05, 0x02, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085920F0: pokeblock.s: sub_08136BB8
+	@ pret/pokeemerald-jp direct xref for 0x085920F0: pokeblock.s: CreateTossPokeblockYesNoMenu
 	.globl gPokeblockSpokeblockData_085920F0
 gPokeblockSpokeblockData_085920F0: @ 0x085920F0
 	@ analyzed canonical ROM range 0x085920F0-0x0859213B
@@ -126,7 +126,7 @@ gPokeblockCase_SpritePal: @ 0x08592148
 	@ analyzed canonical ROM range 0x08592148-0x0859214F
 	@ struct CompressedSpritePalette: data=0x08D9B9EC, tag=0x39D0, ABI pad=0.
 	.byte 0xEC, 0xB9, 0xD9, 0x08, 0xD0, 0x39, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08592150: pokeblock.s: sub_08136484
+	@ pret/pokeemerald-jp direct xref for 0x08592150: pokeblock.s: CreatePokeblockCaseSprite
 	.globl gPokeblockSpokeblockData_08592150
 gPokeblockSpokeblockData_08592150: @ 0x08592150
 	@ analyzed canonical ROM range 0x08592150-0x08592167
@@ -160,7 +160,7 @@ gPokeblockSpokeblockData_08592194: @ 0x08592194
 	.2byte 0x0800, 0x040F, 0x0F02, 0x0130, 0x0B00, 0x0211, 0x0F02, 0x0138
 	.2byte 0x0801, 0x0505, 0x0F06, 0x013C, 0x0801, 0x0507, 0x0F04, 0x015A
 	.2byte 0x0401, 0x160F, 0x0F04, 0x016E, 0x00FF, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085921F4: pokeblock.s: sub_08136BB8
+	@ pret/pokeemerald-jp direct xref for 0x085921F4: pokeblock.s: CreateTossPokeblockYesNoMenu
 	.globl gPokeblockSpokeblockData_085921F4
 gPokeblockSpokeblockData_085921F4: @ 0x085921F4
 	@ analyzed canonical ROM range 0x085921F4-0x085921FB

@@ -535,7 +535,7 @@ SetPokeblockSpritePal: @ 0x08179EA4
 	adds r1, r1, r0
 	adds r0, r1, #0
 	movs r1, #0
-	bl sub_0813700C
+	bl GetPokeblockData
 	lsls r0, r0, #0x18
 	ldr r2, _08179EDC
 	ldr r1, _08179EE0
@@ -784,7 +784,7 @@ Task_HandleMonAtePokeblock: @ 0x0817A07C
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, r4, #0
-	bl sub_08137054
+	bl PokeblockGetGain
 	ldr r6, _0817A0EC
 	strh r0, [r6]
 	ldr r1, _0817A0F0
@@ -792,7 +792,7 @@ Task_HandleMonAtePokeblock: @ 0x0817A07C
 	bl GetMonNickname
 	ldr r1, _0817A0F4
 	adds r0, r4, #0
-	bl sub_081370B4
+	bl PokeblockCopyName
 	movs r1, #0
 	ldrsh r0, [r6, r1]
 	cmp r0, #0
@@ -1108,7 +1108,7 @@ CreatePokeblockCaseSpriteForFeeding: @ 0x0817A35C
 	movs r0, #0xbc
 	movs r1, #0x64
 	movs r2, #2
-	bl sub_08136484
+	bl CreatePokeblockCaseSprite
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18

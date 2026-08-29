@@ -1841,7 +1841,7 @@ _081789D8:
 	movs r0, #0
 	movs r2, #1
 	movs r3, #2
-	bl sub_08178D7C
+	bl BerryTagScreen_PrintMysteryMenuText
 	ldr r1, _081789FC
 	movs r2, #0x87
 	lsls r2, r2, #3
@@ -1899,7 +1899,7 @@ _08178A50:
 	movs r0, #0
 	movs r2, #1
 	movs r3, #2
-	bl sub_08178D7C
+	bl BerryTagScreen_PrintMysteryMenuText
 	ldr r1, _08178A80
 	movs r0, #0x87
 	lsls r0, r0, #3
@@ -1947,7 +1947,7 @@ _08178A94:
 	movs r0, #1
 	movs r2, #1
 	movs r3, #2
-	bl sub_08178D7C
+	bl BerryTagScreen_PrintMysteryMenuText
 	movs r0, #1
 	bl PutWindowTilemap
 	movs r0, #1
@@ -2003,7 +2003,7 @@ _08178B20:
 	adds r1, r4, #0
 	movs r2, #1
 	movs r3, #2
-	bl sub_08178D7C
+	bl BerryTagScreen_PrintMysteryMenuText
 	ldr r0, _08178B60
 	movs r2, #0x87
 	lsls r2, r2, #3
@@ -2024,7 +2024,7 @@ _08178B64:
 	movs r0, #0
 	movs r2, #1
 	movs r3, #2
-	bl sub_08178D7C
+	bl BerryTagScreen_PrintMysteryMenuText
 	b _08178CEC
 	.align 2, 0
 _08178B80: .4byte gBerryTagScreenData_085CD133
@@ -2041,7 +2041,7 @@ _08178B88:
 	adds r1, r4, #0
 	movs r2, #1
 	movs r3, #2
-	bl sub_08178D7C
+	bl BerryTagScreen_PrintMysteryMenuText
 	ldr r0, _08178BB4
 	movs r1, #0x87
 	lsls r1, r1, #3
@@ -2149,7 +2149,7 @@ _08178C74:
 	movs r0, #0
 	movs r2, #1
 	movs r3, #2
-	bl sub_08178D7C
+	bl BerryTagScreen_PrintMysteryMenuText
 	ldr r1, _08178C94
 	movs r2, #0x87
 	lsls r2, r2, #3
@@ -2241,7 +2241,7 @@ _08178D10:
 	adds r1, r4, #0
 	movs r2, #1
 	movs r3, #2
-	bl sub_08178D7C
+	bl BerryTagScreen_PrintMysteryMenuText
 	ldr r0, _08178D78
 	movs r1, #0x87
 	lsls r1, r1, #3
@@ -2265,8 +2265,8 @@ _08178D74: .4byte 0x02021C7C
 _08178D78: .4byte 0x03002360
 	thumb_func_end CB2_MysteryEventMenu
 
-	thumb_func_start sub_08178D7C
-sub_08178D7C: @ 0x08178D7C
+	thumb_func_start BerryTagScreen_PrintMysteryMenuText
+BerryTagScreen_PrintMysteryMenuText: @ 0x08178D7C
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -2329,5 +2329,5 @@ sub_08178D7C: @ 0x08178D7C
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08178D7C
+	thumb_func_end BerryTagScreen_PrintMysteryMenuText
 

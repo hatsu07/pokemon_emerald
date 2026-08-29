@@ -740,7 +740,7 @@ _080B454A:
 	adds r4, r1, r5
 	ldrb r0, [r4]
 	adds r1, r7, #0
-	bl sub_08137054
+	bl PokeblockGetGain
 	lsls r0, r0, #0x10
 	cmp r0, #0
 	bgt _080B45A0

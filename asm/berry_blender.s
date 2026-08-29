@@ -8181,7 +8181,7 @@ Blender_PrintMadePokeblockString: @ 0x080832A0
 	adds r0, r6, #0
 	bl StringAppend
 	adds r0, r5, #0
-	bl sub_08136F14
+	bl GetHighestPokeblocksFlavorLevel
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
@@ -8971,7 +8971,7 @@ TryAddContestLinkTvShow: @ 0x0808391C
 	sub sp, #4
 	adds r6, r0, #0
 	adds r7, r1, #0
-	bl sub_08136F14
+	bl GetHighestPokeblocksFlavorLevel
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
@@ -9024,7 +9024,7 @@ TryAddContestLinkTvShow: @ 0x0808391C
 	adds r0, r7, #0
 	bl StringCopy
 	adds r0, r6, #0
-	bl sub_08137124
+	bl GetPokeblocksFlavor
 	strb r0, [r7, #8]
 	ldrb r1, [r7, #8]
 	ldrb r2, [r7, #9]
@@ -9081,7 +9081,7 @@ _080839E0:
 	adds r0, r7, #0
 	bl StringCopy
 	adds r0, r6, #0
-	bl sub_08137124
+	bl GetPokeblocksFlavor
 	strb r0, [r7, #8]
 	ldrb r1, [r7, #8]
 	ldrb r2, [r7, #9]

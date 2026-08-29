@@ -514,7 +514,7 @@ _081BA74E:
 	cmp r0, #1
 	bne _081BA786
 _081BA776:
-	bl sub_081BA9E4
+	bl MultiBootWaitSendDone
 	b _081BA3D2
 _081BA77C:
 	adds r0, r7, #0
@@ -860,8 +860,8 @@ _081BA9DE:
 	bx lr
 	thumb_func_end MultiBootWaitCycles
 
-	thumb_func_start sub_081BA9E4
-sub_081BA9E4: @ 0x081BA9E4
+	thumb_func_start MultiBootWaitSendDone
+MultiBootWaitSendDone: @ 0x081BA9E4
 	push {r4, r5, lr}
 	movs r2, #0
 	ldr r3, _081BAA18
@@ -891,5 +891,5 @@ _081BAA08:
 	.align 2, 0
 _081BAA18: .4byte 0x04000128
 _081BAA1C: .4byte 0x0000795C
-	thumb_func_end sub_081BA9E4
+	thumb_func_end MultiBootWaitSendDone
 

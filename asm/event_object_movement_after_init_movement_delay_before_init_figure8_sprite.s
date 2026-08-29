@@ -5140,7 +5140,7 @@ GetAllGroundEffectFlags_OnSpawn: @ 0x08095FA8
 	bl GetGroundEffectFlags_TallGrassOnSpawn
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0809615C
+	bl EventObjectMovement_GetGroundEffectFlags_LongGrassOnSpawn
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl GetGroundEffectFlags_SandHeap
@@ -5344,8 +5344,8 @@ _08096154:
 	.align 2, 0
 	thumb_func_end GetGroundEffectFlags_LongGrassOnSpawn
 
-	thumb_func_start sub_0809615C
-sub_0809615C: @ 0x0809615C
+	thumb_func_start EventObjectMovement_GetGroundEffectFlags_LongGrassOnSpawn
+EventObjectMovement_GetGroundEffectFlags_LongGrassOnSpawn: @ 0x0809615C
 	push {r4, lr}
 	adds r4, r1, #0
 	ldrb r0, [r0, #0x1e]
@@ -5362,7 +5362,7 @@ _08096174:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0809615C
+	thumb_func_end EventObjectMovement_GetGroundEffectFlags_LongGrassOnSpawn
 
 	thumb_func_start GetGroundEffectFlags_LongGrassOnBeginStep
 GetGroundEffectFlags_LongGrassOnBeginStep: @ 0x0809617C

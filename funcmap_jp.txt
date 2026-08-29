@@ -4699,7 +4699,7 @@ event_object_movement.s
 080960c0 event_object_movement.s GetGroundEffectFlags_Reflection
 0809611c event_object_movement.s GetGroundEffectFlags_TallGrassOnSpawn
 0809613c event_object_movement.s GetGroundEffectFlags_LongGrassOnSpawn
-0809615c event_object_movement.s sub_0809615C
+0809615c event_object_movement.s EventObjectMovement_GetGroundEffectFlags_LongGrassOnSpawn
 0809617c event_object_movement.s GetGroundEffectFlags_LongGrassOnBeginStep
 0809619c event_object_movement.s GetGroundEffectFlags_Tracks
 080961dc event_object_movement.s GetGroundEffectFlags_SandHeap
@@ -10513,10 +10513,10 @@ pokeblock.spokeblock.s
 08135df8 pokeblock.spokeblock.s sub_08135DF8
 08135e60 pokeblock.spokeblock.s sub_08135E60
 08135f30 pokeblock.spokeblock.s sub_08135F30
-08135fb4 pokeblock.spokeblock.s sub_08135FB4
+08135fb4 pokeblock.spokeblock.s MovePokeblockMenuCursor
 08136010 pokeblock.spokeblock.s sub_08136010
 08136150 pokeblock.spokeblock.s sub_08136150
-08136180 pokeblock.spokeblock.s sub_08136180
+08136180 pokeblock.spokeblock.s CompactPokeblockSlots
 081361f0 pokeblock.spokeblock.s sub_081361F0
 0813628c pokeblock.spokeblock.s sub_0813628C
 0813629c pokeblock.spokeblock.s sub_0813629C
@@ -10524,7 +10524,7 @@ pokeblock.spokeblock.s
 08136384 pokeblock.spokeblock.s sub_08136384
 081363fc pokeblock.spokeblock.s sub_081363FC
 08136458 pokeblock.spokeblock.s sub_08136458
-08136484 pokeblock.spokeblock.s sub_08136484
+08136484 pokeblock.spokeblock.s CreatePokeblockCaseSprite
 081364b0 pokeblock.spokeblock.s sub_081364B0
 0813652c pokeblock.spokeblock.s sub_0813652C
 08136564 pokeblock.spokeblock.s sub_08136564
@@ -10533,30 +10533,30 @@ pokeblock.spokeblock.s
 08136894 pokeblock.spokeblock.s sub_08136894
 08136978 pokeblock.spokeblock.s sub_08136978
 08136a50 pokeblock.spokeblock.s sub_08136A50
-08136ac0 pokeblock.spokeblock.s sub_08136AC0
-08136ae4 pokeblock.spokeblock.s sub_08136AE4
+08136ac0 pokeblock.spokeblock.s PokeblockAction_UseOnField
+08136ae4 pokeblock.spokeblock.s UsePokeblockOnField
 08136b10 pokeblock.spokeblock.s sub_08136B10
-08136b24 pokeblock.spokeblock.s sub_08136B24
-08136bb8 pokeblock.spokeblock.s sub_08136BB8
+08136b24 pokeblock.spokeblock.s PokeblockAction_Toss
+08136bb8 pokeblock.spokeblock.s CreateTossPokeblockYesNoMenu
 08136be8 pokeblock.spokeblock.s sub_08136BE8
 08136c30 pokeblock.spokeblock.s sub_08136C30
 08136cc4 pokeblock.spokeblock.s sub_08136CC4
 08136cfc pokeblock.spokeblock.s sub_08136CFC
-08136d9c pokeblock.spokeblock.s sub_08136D9C
-08136e00 pokeblock.spokeblock.s sub_08136E00
-08136e58 pokeblock.spokeblock.s sub_08136E58
-08136e90 pokeblock.spokeblock.s sub_08136E90
+08136d9c pokeblock.spokeblock.s PokeblockAction_UseOnPokeblockFeeder
+08136e00 pokeblock.spokeblock.s PokeblockAction_GiveToContestLady
+08136e58 pokeblock.spokeblock.s PokeblockAction_Cancel
+08136e90 pokeblock.spokeblock.s ClearPokeblock
 08136ef8 pokeblock.spokeblock.s sub_08136EF8
-08136f14 pokeblock.spokeblock.s sub_08136F14
+08136f14 pokeblock.spokeblock.s GetHighestPokeblocksFlavorLevel
 08136f4c pokeblock.spokeblock.s sub_08136F4C
 08136f64 pokeblock.spokeblock.s sub_08136F64
 08136f9c pokeblock.spokeblock.s sub_08136F9C
 08136fd8 pokeblock.spokeblock.s sub_08136FD8
-0813700c pokeblock.spokeblock.s sub_0813700C
-08137054 pokeblock.spokeblock.s sub_08137054
-081370b4 pokeblock.spokeblock.s sub_081370B4
+0813700c pokeblock.spokeblock.s GetPokeblockData
+08137054 pokeblock.spokeblock.s PokeblockGetGain
+081370b4 pokeblock.spokeblock.s PokeblockCopyName
 081370d8 pokeblock.spokeblock.s sub_081370D8
-08137124 pokeblock.spokeblock.s sub_08137124
+08137124 pokeblock.spokeblock.s GetPokeblocksFlavor
 fldeff_flash.s
 0813716c fldeff_flash.s SetUpFieldMove_Flash
 081371e8 fldeff_flash.s hm2_flash
@@ -12561,7 +12561,7 @@ berry_tag_screen.s
 0817882c berry_tag_screen.s CB2_InitMysteryEventMenu
 081788f8 berry_tag_screen.s GetEventLoadMessage
 08178930 berry_tag_screen.s CB2_MysteryEventMenu
-08178d7c berry_tag_screen.s sub_08178D7C
+08178d7c berry_tag_screen.s BerryTagScreen_PrintMysteryMenuText
 save_failed_screen.s
 08178dfc save_failed_screen.s SaveFailedScreenTextPrint
 08178e48 save_failed_screen.s DoSaveFailedScreen
@@ -14551,7 +14551,7 @@ multiboot.s
 081ba8cc multiboot.s sub_081BA8CC
 081ba8e0 multiboot.s sub_081BA8E0
 081ba9cc multiboot.s sub_081BA9CC
-081ba9e4 multiboot.s sub_081BA9E4
+081ba9e4 multiboot.s MultiBootWaitSendDone
 unk_81BAD84.s
 081baa20 unk_81BAD84.s sub_081BAA20_jp
 battle_controller_player_partner.s
