@@ -6322,8 +6322,8 @@ SpriteCB_FreeOpponentSprite: @ 0x080672E0
 	bx r0
 	thumb_func_end SpriteCB_FreeOpponentSprite
 
-	thumb_func_start sub_080672FC
-sub_080672FC: @ 0x080672FC
+	thumb_func_start BattleControllerLinkOpponent_LinkOpponentHandleDrawPartyStatusSummary
+BattleControllerLinkOpponent_LinkOpponentHandleDrawPartyStatusSummary: @ 0x080672FC
 	push {r4, r5, r6, r7, lr}
 	ldr r1, _08067324
 	ldr r0, _08067328
@@ -6455,7 +6455,7 @@ _08067400: .4byte 0x02024158
 _08067404: .4byte 0x02024174
 _08067408: .4byte 0x03005AC0
 _0806740C: .4byte 0x08067411
-	thumb_func_end sub_080672FC
+	thumb_func_end BattleControllerLinkOpponent_LinkOpponentHandleDrawPartyStatusSummary
 
 	thumb_func_start sub_08067410
 sub_08067410: @ 0x08067410

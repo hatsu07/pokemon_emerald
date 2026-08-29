@@ -49,7 +49,7 @@ sLinkOpponentBufferCommands:
 	.4byte BattleControllerLinkOpponent_LinkOpponentHandleFaintingCry
 	.4byte LinkOpponentHandleIntroSlide
 	.4byte LinkOpponentHandleIntroTrainerBallThrow
-	.4byte sub_080672FC
+	.4byte BattleControllerLinkOpponent_LinkOpponentHandleDrawPartyStatusSummary
 	.4byte LinkOpponentHandleHidePartyStatusSummary
 	.4byte LinkOpponentHandleEndBounceEffect
 	.4byte LinkOpponentHandleSpriteInvisibility
