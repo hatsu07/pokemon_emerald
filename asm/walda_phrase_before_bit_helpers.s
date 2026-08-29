@@ -398,22 +398,3 @@ _081D95E8:
 	bx r0
 	.align 2, 0
 	thumb_func_end MaskWallpaperData
-
-	thumb_func_start GetWallpaperDataBit
-GetWallpaperDataBit: @ 0x081D95F0
-	push {lr}
-	lsrs r3, r1, #3
-	movs r2, #7
-	ands r2, r1
-	movs r1, #0x80
-	asrs r1, r2
-	adds r0, r0, r3
-	ldrb r0, [r0]
-	ands r0, r1
-	cmp r0, #0
-	beq _081D9608
-	movs r0, #1
-_081D9608:
-	pop {r1}
-	bx r1
-	thumb_func_end GetWallpaperDataBit
