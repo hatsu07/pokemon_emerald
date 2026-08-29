@@ -1529,8 +1529,8 @@ _08116AE8:
 	.align 2, 0
 	thumb_func_end AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled
 
-	thumb_func_start sub_08116AF4
-sub_08116AF4: @ 0x08116AF4
+	thumb_func_start AnimTask_ShakeBattlePlatforms
+AnimTask_ShakeBattlePlatforms: @ 0x08116AF4
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1567,8 +1567,8 @@ _08116B34: .4byte 0x03005B60
 _08116B38: .4byte 0x020380BE
 _08116B3C: .4byte 0x02022AD4
 _08116B40: .4byte 0x02022AD6
-_08116B44: .4byte 0x08116B49
-	thumb_func_end sub_08116AF4
+_08116B44: .4byte AnimTask_ShakeBattlePlatforms_Step + 1
+	thumb_func_end AnimTask_ShakeBattlePlatforms
 
 	thumb_func_start AnimTask_ShakeBattlePlatforms_Step
 AnimTask_ShakeBattlePlatforms_Step: @ 0x08116B48

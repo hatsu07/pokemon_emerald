@@ -7859,7 +7859,7 @@ BattleAnimScript_08283681: @ 0x08283681
 	ba_createsprite gHyperVoiceRingSpriteTemplate, ANIM_ATTACKER, 0, 45, 0, 0, 0, 0, 0, 1
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 1, 1, 0, 6, 1
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 3, 1, 0, 6, 1
-	ba_createvisualtask sub_08116AF4, 2, 1, 0, 6, 1
+	ba_createvisualtask AnimTask_ShakeBattlePlatforms, 2, 1, 0, 6, 1
 	ba_createvisualtask SoundTask_WaitForCry, 5
 	ba_return
 Move_SAND_TOMB:
@@ -8438,7 +8438,7 @@ Move_BLAST_BURN:
 	ba_createsprite 0x0857100C, ANIM_ATTACKER, 70, 60, -30, 24, 0, 0, 0
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_TARGET, 2, -4, 3, 1, 0
 	ba_createvisualtask AnimTask_ShakeMon, 5, 1, 12, 0, 20, 1
-	ba_createvisualtask sub_08116AF4, 2, 2, 0, 10, 1
+	ba_createvisualtask AnimTask_ShakeBattlePlatforms, 2, 2, 0, 10, 1
 	ba_createsprite 0x0857100C, ANIM_ATTACKER, 66, 96, 0, 24, 0, 0, 0
 	ba_createsprite 0x0857100C, ANIM_ATTACKER, 66, 60, 30, 24, 0, 0, 0
 	ba_createsprite 0x0857100C, ANIM_ATTACKER, 2, 0, 48, 24, 0, 0, 0
@@ -8451,32 +8451,32 @@ Move_BLAST_BURN:
 Move_ROCK_TOMB:
 	ba_loadspritegfx 0x280A
 	ba_loadspritegfx 0x274A
-	ba_createvisualtask sub_08116AF4, 2, 2, 0, 10, 1
+	ba_createvisualtask AnimTask_ShakeBattlePlatforms, 2, 2, 0, 10, 1
 	ba_waitforvisualfinish
 	ba_createsprite 0x0857283C, ANIM_TARGET, 2, 20, 12, 64, 114, 0
 	ba_delay 8
-	ba_createvisualtask sub_08116AF4, 2, 0, 2, 3, 1
+	ba_createvisualtask AnimTask_ShakeBattlePlatforms, 2, 0, 2, 3, 1
 	ba_playsewithpan 0x00D6, SOUND_PAN_TARGET
 	ba_delay 8
 	ba_createsprite 0x0857283C, ANIM_TARGET, 2, -20, 12, 64, 98, 0
 	ba_delay 8
-	ba_createvisualtask sub_08116AF4, 2, 0, 2, 3, 1
+	ba_createvisualtask AnimTask_ShakeBattlePlatforms, 2, 0, 2, 3, 1
 	ba_playsewithpan 0x00D6, SOUND_PAN_TARGET
 	ba_delay 8
 	ba_createsprite 0x0857283C, ANIM_TARGET, 66, 3, 6, 64, 82, 0
 	ba_delay 8
-	ba_createvisualtask sub_08116AF4, 2, 0, 2, 3, 1
+	ba_createvisualtask AnimTask_ShakeBattlePlatforms, 2, 0, 2, 3, 1
 	ba_playsewithpan 0x00D6, SOUND_PAN_TARGET
 	ba_delay 8
 	ba_createsprite 0x0857283C, ANIM_TARGET, 2, -3, 13, 64, 66, 0
 	ba_delay 8
-	ba_createvisualtask sub_08116AF4, 2, 0, 2, 3, 1
+	ba_createvisualtask AnimTask_ShakeBattlePlatforms, 2, 0, 2, 3, 1
 	ba_playsewithpan 0x00D6, SOUND_PAN_TARGET
 	ba_delay 24
 	ba_playsewithpan 0x00D7, SOUND_PAN_TARGET
 	ba_createsprite 0x08572390, ANIM_TARGET, 5, 1, 50
 	ba_createvisualtask AnimTask_ShakeMon, 5, 1, 3, 0, 20, 1
-	ba_createvisualtask sub_08116AF4, 2, 2, 0, 10, 1
+	ba_createvisualtask AnimTask_ShakeBattlePlatforms, 2, 2, 0, 10, 1
 	ba_waitforvisualfinish
 	ba_end
 Move_SILVER_WIND:
