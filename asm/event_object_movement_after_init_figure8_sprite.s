@@ -604,7 +604,7 @@ TurnVirtualObject: @ 0x080974E8
 	ldr r0, _08097520
 	adds r4, r4, r0
 	adds r0, r5, #0
-	bl GetJumpInPlaceMovementAction
+	bl GetFaceDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18

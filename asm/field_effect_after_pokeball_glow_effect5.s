@@ -534,7 +534,7 @@ FallWarpEffect_Init: @ 0x080B6324
 	bl GetPlayerFacingDirection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -931,7 +931,7 @@ _080B6662:
 	bl GetPlayerFacingDirection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -1213,7 +1213,7 @@ EscalatorWarpIn_Init: @ 0x080B686C
 	ldr r0, _080B68D0
 	adds r4, r4, r0
 	movs r0, #4
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -1466,7 +1466,7 @@ EscalatorWarpIn_End: @ 0x080B6A4C
 	bl CameraObjectReset1
 	bl ScriptContext2_Disable
 	movs r0, #4
-	bl sub_08092CF8
+	bl GetWalkNormalMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -1638,7 +1638,7 @@ WaterfallFieldEffect_RideUp: @ 0x080B6BA8
 	adds r5, r0, #0
 	adds r4, r1, #0
 	movs r0, #2
-	bl sub_08092CCC
+	bl GetWalkSlowMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -2335,7 +2335,7 @@ LavaridgeGymB1FWarpExitEffect_PopOut: @ 0x080B70C0
 	movs r0, #0xaf
 	bl PlaySE
 	movs r0, #4
-	bl sub_08092E84
+	bl GetJumpMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -2576,7 +2576,7 @@ _080B72C4:
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl GetWalkInPlaceFasterMovementAction
+	bl GetWalkInPlaceFastestMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -2906,7 +2906,7 @@ _080B7564:
 	lsrs r0, r0, #0x1c
 	add r0, sp
 	ldrb r0, [r0]
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -3085,7 +3085,7 @@ _080B76D4:
 	lsrs r0, r0, #0x1c
 	add r0, sp
 	ldrb r0, [r0]
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -5070,7 +5070,7 @@ SurfFieldEffect_JumpOnSurfBlob: @ 0x080B8600
 	bl MovementAction_AcroEndWheelieFaceLeft_Step0
 	ldrb r0, [r4, #0x18]
 	lsrs r0, r0, #4
-	bl sub_08092EB0
+	bl GetJumpSpecialMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -5124,7 +5124,7 @@ SurfFieldEffect_End: @ 0x080B867C
 	strb r0, [r5]
 	ldrb r0, [r4, #0x18]
 	lsrs r0, r0, #4
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18

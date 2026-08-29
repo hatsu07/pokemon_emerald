@@ -373,7 +373,7 @@ MovementAction_WalkInPlaceSlowDown_Step0: @ 0x08093F70
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #1
-	bl GetJumpInPlaceTurnAroundMovementAction
+	bl GetMoveDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -402,7 +402,7 @@ MovementAction_WalkInPlaceSlowUp_Step0: @ 0x08093FA8
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #2
-	bl GetJumpInPlaceTurnAroundMovementAction
+	bl GetMoveDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -431,7 +431,7 @@ MovementAction_WalkInPlaceSlowLeft_Step0: @ 0x08093FE0
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #3
-	bl GetJumpInPlaceTurnAroundMovementAction
+	bl GetMoveDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -460,7 +460,7 @@ MovementAction_WalkInPlaceSlowRight_Step0: @ 0x08094018
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #4
-	bl GetJumpInPlaceTurnAroundMovementAction
+	bl GetMoveDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -489,7 +489,7 @@ MovementAction_WalkInPlaceNormalDown_Step0: @ 0x08094050
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #1
-	bl GetJumpInPlaceTurnAroundMovementAction
+	bl GetMoveDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -518,7 +518,7 @@ MovementAction_WalkInPlaceNormalUp_Step0: @ 0x08094088
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #2
-	bl GetJumpInPlaceTurnAroundMovementAction
+	bl GetMoveDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -547,7 +547,7 @@ MovementAction_WalkInPlaceNormalLeft_Step0: @ 0x080940C0
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #3
-	bl GetJumpInPlaceTurnAroundMovementAction
+	bl GetMoveDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -576,7 +576,7 @@ MovementAction_WalkInPlaceNormalRight_Step0: @ 0x080940F8
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #4
-	bl GetJumpInPlaceTurnAroundMovementAction
+	bl GetMoveDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -605,7 +605,7 @@ MovementAction_WalkInPlaceFastDown_Step0: @ 0x08094130
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #1
-	bl GetJumpMovementAction
+	bl GetMoveDirectionFastAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -634,7 +634,7 @@ MovementAction_WalkInPlaceFastUp_Step0: @ 0x08094168
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #2
-	bl GetJumpMovementAction
+	bl GetMoveDirectionFastAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -663,7 +663,7 @@ MovementAction_WalkInPlaceFastLeft_Step0: @ 0x080941A0
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #3
-	bl GetJumpMovementAction
+	bl GetMoveDirectionFastAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -692,7 +692,7 @@ MovementAction_WalkInPlaceFastRight_Step0: @ 0x080941D8
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #4
-	bl GetJumpMovementAction
+	bl GetMoveDirectionFastAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -721,7 +721,7 @@ MovementAction_WalkInPlaceFastestDown_Step0: @ 0x08094210
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #1
-	bl GetJumpSpecialMovementAction
+	bl GetMoveDirectionFasterAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -750,7 +750,7 @@ MovementAction_WalkInPlaceFastestUp_Step0: @ 0x08094248
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #2
-	bl GetJumpSpecialMovementAction
+	bl GetMoveDirectionFasterAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -779,7 +779,7 @@ MovementAction_WalkInPlaceFastestLeft_Step0: @ 0x08094280
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #3
-	bl GetJumpSpecialMovementAction
+	bl GetMoveDirectionFasterAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -808,7 +808,7 @@ MovementAction_WalkInPlaceFastestRight_Step0: @ 0x080942B8
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #4
-	bl GetJumpSpecialMovementAction
+	bl GetMoveDirectionFasterAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -1528,7 +1528,7 @@ InitJumpSpecial: @ 0x08094754
 	movs r3, #1
 	bl InitJump
 	adds r0, r4, #0
-	bl GetRideWaterCurrentMovementAction
+	bl GetJumpSpecialDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -3147,7 +3147,7 @@ AcroWheelieFaceDirection: @ 0x08095230
 	adds r0, r5, #0
 	bl ShiftStillEventObjectCoords
 	adds r0, r4, #0
-	bl GetWalkInPlaceFastestMovementAction
+	bl GetAcroWheeliePedalDirectionAnimNum
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -3217,7 +3217,7 @@ MovementAction_AcroPopWheelieDown_Step0: @ 0x080952B0
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #1
-	bl GetSlideMovementAction
+	bl GetAcroWheelieDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -3237,7 +3237,7 @@ MovementAction_AcroPopWheelieUp_Step0: @ 0x080952D4
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #2
-	bl GetSlideMovementAction
+	bl GetAcroWheelieDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -3257,7 +3257,7 @@ MovementAction_AcroPopWheelieLeft_Step0: @ 0x080952F8
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #3
-	bl GetSlideMovementAction
+	bl GetAcroWheelieDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -3277,7 +3277,7 @@ MovementAction_AcroPopWheelieRight_Step0: @ 0x0809531C
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #4
-	bl GetSlideMovementAction
+	bl GetAcroWheelieDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -3297,7 +3297,7 @@ MovementAction_AcroEndWheelieFaceDown_Step0: @ 0x08095340
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #1
-	bl GetWalkFastestMovementAction
+	bl GetAcroEndWheelieDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -3317,7 +3317,7 @@ MovementAction_AcroEndWheelieFaceUp_Step0: @ 0x08095364
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #2
-	bl GetWalkFastestMovementAction
+	bl GetAcroEndWheelieDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -3337,7 +3337,7 @@ sub_08095388: @ 0x08095388
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #3
-	bl GetWalkFastestMovementAction
+	bl GetAcroEndWheelieDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -3357,7 +3357,7 @@ MovementAction_AcroEndWheelieFaceRight_Step0: @ 0x080953AC
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #4
-	bl GetWalkFastestMovementAction
+	bl GetAcroEndWheelieDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -3377,7 +3377,7 @@ MovementAction_UnusedAcroActionDown_Step0: @ 0x080953D0
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #1
-	bl GetWalkInPlaceFastMovementAction
+	bl GetAcroUnusedActionDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -3397,7 +3397,7 @@ MovementAction_UnusedAcroActionUp_Step0: @ 0x080953F4
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #2
-	bl GetWalkInPlaceFastMovementAction
+	bl GetAcroUnusedActionDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -3417,7 +3417,7 @@ MovementAction_UnusedAcroActionLeft_Step0: @ 0x08095418
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #3
-	bl GetWalkInPlaceFastMovementAction
+	bl GetAcroUnusedActionDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -3437,7 +3437,7 @@ MovementAction_UnusedAcroActionRight_Step0: @ 0x0809543C
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #4
-	bl GetWalkInPlaceFastMovementAction
+	bl GetAcroUnusedActionDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -3558,7 +3558,7 @@ InitAcroWheelieJump: @ 0x080954F4
 	adds r2, r4, #0
 	bl InitJump
 	adds r0, r4, #0
-	bl GetSlideMovementAction
+	bl GetAcroWheelieDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -4192,7 +4192,7 @@ MovementAction_AcroWheelieInPlaceDown_Step0: @ 0x08095958
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #1
-	bl GetWalkInPlaceFastestMovementAction
+	bl GetAcroWheeliePedalDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -4221,7 +4221,7 @@ MovementAction_AcroWheelieInPlaceUp_Step0: @ 0x08095990
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #2
-	bl GetWalkInPlaceFastestMovementAction
+	bl GetAcroWheeliePedalDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -4250,7 +4250,7 @@ MovementAction_AcroWheelieInPlaceLeft_Step0: @ 0x080959C8
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #3
-	bl GetWalkInPlaceFastestMovementAction
+	bl GetAcroWheeliePedalDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -4279,7 +4279,7 @@ MovementAction_AcroWheelieInPlaceRight_Step0: @ 0x08095A00
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #4
-	bl GetWalkInPlaceFastestMovementAction
+	bl GetAcroWheeliePedalDirectionAnimNum
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -4314,7 +4314,7 @@ InitAcroPopWheelie: @ 0x08095A38
 	ldrb r0, [r5, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl GetSlideMovementAction
+	bl GetAcroWheelieDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -4498,7 +4498,7 @@ InitAcroWheelieMove: @ 0x08095B70
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl GetWalkInPlaceFastestMovementAction
+	bl GetAcroWheeliePedalDirectionAnimNum
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -4679,7 +4679,7 @@ InitAcroEndWheelie: @ 0x08095CA0
 	ldrb r0, [r5, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl GetWalkFastestMovementAction
+	bl GetAcroEndWheelieDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18

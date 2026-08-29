@@ -7205,7 +7205,7 @@ SpriteCB_LinkPlayer: @ 0x080875F0
 	cmp r0, #0
 	bne _0808765C
 	ldrb r0, [r6, #0x19]
-	bl GetJumpInPlaceMovementAction
+	bl GetFaceDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -7217,7 +7217,7 @@ _08087654: .4byte 0x02031FA8
 _08087658: .4byte 0x02036FF0
 _0808765C:
 	ldrb r0, [r6, #0x19]
-	bl GetJumpInPlaceTurnAroundMovementAction
+	bl GetMoveDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18

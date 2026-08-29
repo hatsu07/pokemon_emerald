@@ -755,7 +755,7 @@ _080AEE9E:
 	bl GetPlayerFacingDirection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092CF8
+	bl GetWalkNormalMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18

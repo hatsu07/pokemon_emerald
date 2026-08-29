@@ -1873,7 +1873,7 @@ PlayerGoSpeed1: @ 0x0808B084
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092CF8
+	bl GetWalkNormalMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #2
@@ -1887,7 +1887,7 @@ PlayerGoSpeed2: @ 0x0808B09C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092D24
+	bl GetWalkFastMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #2
@@ -1901,7 +1901,7 @@ PlayerRideWaterCurrent: @ 0x0808B0B4
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092D50
+	bl GetRideWaterCurrentMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #2
@@ -1915,7 +1915,7 @@ PlayerGoSpeed4: @ 0x0808B0CC
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl GetWalkFasterMovementAction
+	bl GetWalkFastestMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #2
@@ -1929,7 +1929,7 @@ PlayerRun: @ 0x0808B0E4
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092DD4
+	bl GetPlayerRunMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #2
@@ -1947,7 +1947,7 @@ PlayerOnBikeCollide: @ 0x0808B0FC
 	adds r0, r4, #0
 	bl PlayCollisionSoundIfNotFacingWarp
 	adds r0, r4, #0
-	bl sub_08092F08
+	bl GetWalkInPlaceNormalMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #2
@@ -1962,7 +1962,7 @@ PlayerOnBikeCollideWithFarawayIslandMew: @ 0x0808B120
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092F08
+	bl GetWalkInPlaceNormalMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #2
@@ -1980,7 +1980,7 @@ PlayerNotOnBikeCollide: @ 0x0808B138
 	adds r0, r4, #0
 	bl PlayCollisionSoundIfNotFacingWarp
 	adds r0, r4, #0
-	bl sub_08092EDC
+	bl GetWalkInPlaceSlowMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #2
@@ -1995,7 +1995,7 @@ PlayerNotOnBikeCollideWithFarawayIslandMew: @ 0x0808B15C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092EDC
+	bl GetWalkInPlaceSlowMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #2
@@ -2009,7 +2009,7 @@ PlayerFaceDirection: @ 0x0808B174
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #1
@@ -2023,7 +2023,7 @@ PlayerTurnInPlace: @ 0x0808B18C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092F34
+	bl GetWalkInPlaceFastMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #1
@@ -2041,7 +2041,7 @@ PlayerJumpLedge: @ 0x0808B1A4
 	movs r0, #0xa
 	bl PlaySE
 	adds r0, r4, #0
-	bl sub_08092E00
+	bl GetJump2MovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #8
@@ -2074,7 +2074,7 @@ _0808B1D6:
 	ldrb r0, [r0, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	bl PlayerForceSetHeldMovement
@@ -2092,7 +2092,7 @@ PlayerIdleWheelie: @ 0x0808B20C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092FB8
+	bl GetAcroWheelieFaceDirectionMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #1
@@ -2106,7 +2106,7 @@ PlayerStartWheelie: @ 0x0808B224
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092FE4
+	bl GetAcroPopWheelieFaceDirectionMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #1
@@ -2120,7 +2120,7 @@ PlayerEndWheelie: @ 0x0808B23C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl EventObjectExecSingleMovementAction
+	bl GetAcroEndWheelieFaceDirectionMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #1
@@ -2138,7 +2138,7 @@ PlayerStandingHoppingWheelie: @ 0x0808B254
 	movs r0, #0x22
 	bl PlaySE
 	adds r0, r4, #0
-	bl sub_0809303C
+	bl GetAcroWheelieHopFaceDirectionMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #1
@@ -2157,7 +2157,7 @@ PlayerMovingHoppingWheelie: @ 0x0808B278
 	movs r0, #0x22
 	bl PlaySE
 	adds r0, r4, #0
-	bl GetAcroEndWheelieFaceDirectionMovementAction
+	bl GetAcroWheelieHopDirectionMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #2
@@ -2176,7 +2176,7 @@ PlayerLedgeHoppingWheelie: @ 0x0808B29C
 	movs r0, #0x22
 	bl PlaySE
 	adds r0, r4, #0
-	bl sub_08093094
+	bl GetAcroWheelieJumpDirectionMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #8
@@ -2195,7 +2195,7 @@ PlayerAcroTurnJump: @ 0x0808B2C0
 	movs r0, #0x22
 	bl PlaySE
 	adds r0, r4, #0
-	bl sub_08092E58
+	bl GetJumpInPlaceTurnAroundMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #1
@@ -2214,7 +2214,7 @@ PlayerWheelieInPlace: @ 0x0808B2E4
 	movs r0, #7
 	bl PlaySE
 	adds r0, r4, #0
-	bl sub_080930C0
+	bl GetAcroWheelieInPlaceDirectionMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #2
@@ -2229,7 +2229,7 @@ PlayerPopWheelieWhileMoving: @ 0x0808B308
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080930EC
+	bl GetAcroPopWheelieMoveDirectionMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #2
@@ -2243,7 +2243,7 @@ PlayerWheelieMove: @ 0x0808B320
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08093118
+	bl GetAcroWheelieMoveDirectionMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #2
@@ -2257,7 +2257,7 @@ PlayerEndWheelieWhileMoving: @ 0x0808B338
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08093144
+	bl GetAcroEndWheelieMoveDirectionMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #2
@@ -3287,7 +3287,7 @@ SetPlayerAvatarFishing: @ 0x0808BAC0
 	ldr r0, _0808BB14
 	adds r4, r4, r0
 	adds r0, r5, #0
-	bl GetWalkInPlaceNormalMovementAction
+	bl GetFishingDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -3332,7 +3332,7 @@ PlayerUseAcroBikeOnBumpySlope: @ 0x0808BB18
 	mov r8, r0
 	add r4, r8
 	adds r0, r5, #0
-	bl GetSlideMovementAction
+	bl GetAcroWheelieDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -3383,7 +3383,7 @@ SetPlayerAvatarWatering: @ 0x0808BB8C
 	ldr r0, _0808BBE0
 	adds r4, r4, r0
 	adds r0, r5, #0
-	bl GetJumpInPlaceMovementAction
+	bl GetFaceDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -3605,14 +3605,14 @@ _0808BD54:
 	adds r0, r4, #0
 	bl MovementAction_AcroEndWheelieFaceLeft_Step0
 	ldrb r0, [r6, #0xc]
-	bl sub_08092F08
+	bl GetWalkInPlaceNormalMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	adds r0, r5, #0
 	bl EventObjectSetHeldMovement
 	ldrb r0, [r6, #0xc]
-	bl sub_08092CCC
+	bl GetWalkSlowMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -3771,7 +3771,7 @@ PlayerAvatar_DoSecretBaseMatJump: @ 0x0808BEA8
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092E2C
+	bl GetJumpInPlaceMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -3908,7 +3908,7 @@ PlayerAvatar_SecretBaseMatSpinStep1: @ 0x0808BFA8
 	add r0, sp
 	ldrb r6, [r0]
 	adds r0, r6, #0
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -3994,7 +3994,7 @@ PlayerAvatar_SecretBaseMatSpinStep3: @ 0x0808C060
 	bl GetOppositeDirection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092CCC
+	bl GetWalkSlowMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -4091,7 +4091,7 @@ _0808C138:
 	lsls r4, r4, #3
 	adds r4, r4, r0
 	ldrb r0, [r4, #8]
-	bl sub_08092EB0
+	bl GetJumpSpecialMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -4137,7 +4137,7 @@ Task_WaitStopSurfing: @ 0x0808C178
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -4529,7 +4529,7 @@ _0808C49A:
 	bl GetPlayerFacingDirection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl GetWalkNormalMovementAction
+	bl GetFishingBiteDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -4843,7 +4843,7 @@ Fishing12: @ 0x0808C704
 	bl GetPlayerFacingDirection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl GetWalkInPlaceSlowMovementAction
+	bl GetFishingNoCatchDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -4894,7 +4894,7 @@ Fishing13: @ 0x0808C774
 	bl GetPlayerFacingDirection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl GetWalkInPlaceSlowMovementAction
+	bl GetFishingNoCatchDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -5457,7 +5457,7 @@ _0808CBCE:
 	ldrsh r0, [r5, r3]
 	adds r0, r0, r1
 	ldrb r0, [r0]
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -5626,7 +5626,7 @@ _0808CD18:
 	lsrs r0, r0, #0x1c
 	adds r0, r0, r4
 	ldrb r0, [r0]
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18

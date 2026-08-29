@@ -974,7 +974,7 @@ _0808D3D4:
 	ldrb r0, [r6, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl GetJumpInPlaceMovementAction
+	bl GetFaceDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -1538,7 +1538,7 @@ _0808D8B8:
 	movs r2, #1
 	bl SetObjectSubpriorityByZCoord
 	mov r0, sl
-	bl GetJumpInPlaceMovementAction
+	bl GetFaceDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -2058,7 +2058,7 @@ _0808DC8E:
 	ldrb r0, [r6, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl GetJumpInPlaceMovementAction
+	bl GetFaceDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -2334,7 +2334,7 @@ EventObjectTurn: @ 0x0808DEB4
 	ldrb r0, [r6, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl GetJumpInPlaceMovementAction
+	bl GetFaceDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -4482,7 +4482,7 @@ MovementType_WanderAround_Step1: @ 0x0808EDD0
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -4597,7 +4597,7 @@ MovementType_WanderAround_Step5: @ 0x0808EEA4
 	adds r5, r1, #0
 	ldrb r0, [r4, #0x18]
 	lsrs r0, r0, #4
-	bl sub_08092CF8
+	bl GetWalkNormalMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -5235,7 +5235,7 @@ MovementType_LookAround_Step1: @ 0x0808F30C
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -5415,7 +5415,7 @@ MovementType_WanderUpAndDown_Step1: @ 0x0808F44C
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -5530,7 +5530,7 @@ MovementType_WanderUpAndDown_Step5: @ 0x0808F520
 	adds r5, r1, #0
 	ldrb r0, [r4, #0x18]
 	lsrs r0, r0, #4
-	bl sub_08092CF8
+	bl GetWalkNormalMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -5606,15 +5606,15 @@ MovementType_FaceDownAndLeft_callback: @ 0x0808F59C
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_FaceDownAndLeft_callback
 
-	thumb_func_start GetAcroUnusedActionDirectionAnimNum
-GetAcroUnusedActionDirectionAnimNum: @ 0x0808F5B0
+	thumb_func_start sub_0808F5B0
+sub_0808F5B0: @ 0x0808F5B0
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _0808F5B8: .4byte 0x084E5BC8
-	thumb_func_end GetAcroUnusedActionDirectionAnimNum
+	thumb_func_end sub_0808F5B0
 
 	thumb_func_start MovementType_WanderLeftAndRight_Step0
 MovementType_WanderLeftAndRight_Step0: @ 0x0808F5BC
@@ -5637,7 +5637,7 @@ MovementType_WanderLeftAndRight_Step1: @ 0x0808F5D0
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -5752,7 +5752,7 @@ MovementType_WanderLeftAndRight_Step5: @ 0x0808F6A4
 	adds r5, r1, #0
 	ldrb r0, [r4, #0x18]
 	lsrs r0, r0, #4
-	bl sub_08092CF8
+	bl GetWalkNormalMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -5828,15 +5828,15 @@ MovementType_FaceDownAndRight_callback: @ 0x0808F720
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_FaceDownAndRight_callback
 
-	thumb_func_start GetAcroWheelieDirectionAnimNum
-GetAcroWheelieDirectionAnimNum: @ 0x0808F734
+	thumb_func_start sub_0808F734
+sub_0808F734: @ 0x0808F734
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _0808F73C: .4byte 0x084E5BE8
-	thumb_func_end GetAcroWheelieDirectionAnimNum
+	thumb_func_end sub_0808F734
 
 	thumb_func_start MovementType_FaceDirection_Step0
 MovementType_FaceDirection_Step0: @ 0x0808F740
@@ -5847,7 +5847,7 @@ MovementType_FaceDirection_Step0: @ 0x0808F740
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -5943,15 +5943,15 @@ MovementType_FaceDownAndUp_callback: @ 0x0808F7E0
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_FaceDownAndUp_callback
 
-	thumb_func_start GetAcroWheeliePedalDirectionAnimNum
-GetAcroWheeliePedalDirectionAnimNum: @ 0x0808F7F4
+	thumb_func_start sub_0808F7F4
+sub_0808F7F4: @ 0x0808F7F4
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _0808F7FC: .4byte 0x084E5BF4
-	thumb_func_end GetAcroWheeliePedalDirectionAnimNum
+	thumb_func_end sub_0808F7F4
 
 	thumb_func_start MovementType_BerryTreeGrowth_Step0
 MovementType_BerryTreeGrowth_Step0: @ 0x0808F800
@@ -6231,15 +6231,15 @@ MovementType_FaceDownRightAndLeft_callback: @ 0x0808F9E4
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_FaceDownRightAndLeft_callback
 
-	thumb_func_start GetFaceDirectionAnimNum
-GetFaceDirectionAnimNum: @ 0x0808F9F8
+	thumb_func_start sub_0808F9F8
+sub_0808F9F8: @ 0x0808F9F8
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _0808FA00: .4byte 0x084E5C08
-	thumb_func_end GetFaceDirectionAnimNum
+	thumb_func_end sub_0808F9F8
 
 	thumb_func_start MovementType_FaceDownAndUp_Step0
 MovementType_FaceDownAndUp_Step0: @ 0x0808FA04
@@ -6262,7 +6262,7 @@ MovementType_FaceDownAndUp_Step1: @ 0x0808FA18
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -6411,15 +6411,15 @@ MovementType_FaceDownUpAndLeft_callback: @ 0x0808FB24
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_FaceDownUpAndLeft_callback
 
-	thumb_func_start GetFishingBiteDirectionAnimNum
-GetFishingBiteDirectionAnimNum: @ 0x0808FB38
+	thumb_func_start sub_0808FB38
+sub_0808FB38: @ 0x0808FB38
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _0808FB40: .4byte 0x084E5C1C
-	thumb_func_end GetFishingBiteDirectionAnimNum
+	thumb_func_end sub_0808FB38
 
 	thumb_func_start MovementType_FaceLeftAndRight_Step0
 MovementType_FaceLeftAndRight_Step0: @ 0x0808FB44
@@ -6442,7 +6442,7 @@ MovementType_FaceLeftAndRight_Step1: @ 0x0808FB58
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -6591,15 +6591,15 @@ MovementType_FaceDownUpAndRight_callback: @ 0x0808FC64
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_FaceDownUpAndRight_callback
 
-	thumb_func_start GetFishingDirectionAnimNum
-GetFishingDirectionAnimNum: @ 0x0808FC78
+	thumb_func_start sub_0808FC78
+sub_0808FC78: @ 0x0808FC78
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _0808FC80: .4byte 0x084E5C30
-	thumb_func_end GetFishingDirectionAnimNum
+	thumb_func_end sub_0808FC78
 
 	thumb_func_start MovementType_FaceUpAndLeft_Step0
 MovementType_FaceUpAndLeft_Step0: @ 0x0808FC84
@@ -6622,7 +6622,7 @@ MovementType_FaceUpAndLeft_Step1: @ 0x0808FC98
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -6771,15 +6771,15 @@ MovementType_FaceLeftAndRight_callback: @ 0x0808FDA4
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_FaceLeftAndRight_callback
 
-	thumb_func_start GetFishingNoCatchDirectionAnimNum
-GetFishingNoCatchDirectionAnimNum: @ 0x0808FDB8
+	thumb_func_start sub_0808FDB8
+sub_0808FDB8: @ 0x0808FDB8
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _0808FDC0: .4byte 0x084E5C48
-	thumb_func_end GetFishingNoCatchDirectionAnimNum
+	thumb_func_end sub_0808FDB8
 
 	thumb_func_start MovementType_FaceUpAndRight_Step0
 MovementType_FaceUpAndRight_Step0: @ 0x0808FDC4
@@ -6802,7 +6802,7 @@ MovementType_FaceUpAndRight_Step1: @ 0x0808FDD8
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -6951,15 +6951,15 @@ MovementType_FaceUpAndLeft_callback: @ 0x0808FEE4
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_FaceUpAndLeft_callback
 
-	thumb_func_start GetJumpSpecialDirectionAnimNum
-GetJumpSpecialDirectionAnimNum: @ 0x0808FEF8
+	thumb_func_start sub_0808FEF8
+sub_0808FEF8: @ 0x0808FEF8
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _0808FF00: .4byte 0x084E5C60
-	thumb_func_end GetJumpSpecialDirectionAnimNum
+	thumb_func_end sub_0808FEF8
 
 	thumb_func_start MovementType_FaceDownAndLeft_Step0
 MovementType_FaceDownAndLeft_Step0: @ 0x0808FF04
@@ -6982,7 +6982,7 @@ MovementType_FaceDownAndLeft_Step1: @ 0x0808FF18
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -7131,15 +7131,15 @@ MovementType_FaceUpAndRight_callback: @ 0x08090024
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_FaceUpAndRight_callback
 
-	thumb_func_start GetMoveDirectionAnimNum
-GetMoveDirectionAnimNum: @ 0x08090038
+	thumb_func_start sub_08090038
+sub_08090038: @ 0x08090038
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08090040: .4byte 0x084E5C78
-	thumb_func_end GetMoveDirectionAnimNum
+	thumb_func_end sub_08090038
 
 	thumb_func_start MovementType_FaceDownAndRight_Step0
 MovementType_FaceDownAndRight_Step0: @ 0x08090044
@@ -7162,7 +7162,7 @@ MovementType_FaceDownAndRight_Step1: @ 0x08090058
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -7311,15 +7311,15 @@ MovementType_FaceUpRightAndLeft_callback: @ 0x08090164
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_FaceUpRightAndLeft_callback
 
-	thumb_func_start GetMoveDirectionFastAnimNum
-GetMoveDirectionFastAnimNum: @ 0x08090178
+	thumb_func_start sub_08090178
+sub_08090178: @ 0x08090178
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08090180: .4byte 0x084E5C90
-	thumb_func_end GetMoveDirectionFastAnimNum
+	thumb_func_end sub_08090178
 
 	thumb_func_start MovementType_FaceDownUpAndLeft_Step0
 MovementType_FaceDownUpAndLeft_Step0: @ 0x08090184
@@ -7342,7 +7342,7 @@ MovementType_FaceDownUpAndLeft_Step1: @ 0x08090198
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -7491,15 +7491,15 @@ MovementType_Hidden_Callback: @ 0x080902A4
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_Hidden_Callback
 
-	thumb_func_start GetMoveDirectionFasterAnimNum
-GetMoveDirectionFasterAnimNum: @ 0x080902B8
+	thumb_func_start sub_080902B8
+sub_080902B8: @ 0x080902B8
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _080902C0: .4byte 0x084E5CA8
-	thumb_func_end GetMoveDirectionFasterAnimNum
+	thumb_func_end sub_080902B8
 
 	thumb_func_start MovementType_FaceDownUpAndRight_Step0
 MovementType_FaceDownUpAndRight_Step0: @ 0x080902C4
@@ -7522,7 +7522,7 @@ MovementType_FaceDownUpAndRight_Step1: @ 0x080902D8
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -7671,15 +7671,15 @@ MovementType_Invisible_callback: @ 0x080903E4
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_Invisible_callback
 
-	thumb_func_start GetMoveDirectionFastestAnimNum
-GetMoveDirectionFastestAnimNum: @ 0x080903F8
+	thumb_func_start sub_080903F8
+sub_080903F8: @ 0x080903F8
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08090400: .4byte 0x084E5CC0
-	thumb_func_end GetMoveDirectionFastestAnimNum
+	thumb_func_end sub_080903F8
 
 	thumb_func_start MovementType_FaceUpLeftAndRight_Step0
 MovementType_FaceUpLeftAndRight_Step0: @ 0x08090404
@@ -7702,7 +7702,7 @@ MovementType_FaceUpLeftAndRight_Step1: @ 0x08090418
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -7853,15 +7853,15 @@ MovementType_JogInPlace_callback: @ 0x08090524
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_JogInPlace_callback
 
-	thumb_func_start GetRunningDirectionAnimNum
-GetRunningDirectionAnimNum: @ 0x08090538
+	thumb_func_start sub_08090538
+sub_08090538: @ 0x08090538
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08090540: .4byte 0x084E5CD8
-	thumb_func_end GetRunningDirectionAnimNum
+	thumb_func_end sub_08090538
 
 	thumb_func_start MovementType_FaceDownLeftAndRight_Step0
 MovementType_FaceDownLeftAndRight_Step0: @ 0x08090544
@@ -7884,7 +7884,7 @@ MovementType_FaceDownLeftAndRight_Step1: @ 0x08090558
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -8052,7 +8052,7 @@ MovementType_RotateCounterclockwise_Step0: @ 0x08090684
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -8201,7 +8201,7 @@ MovementType_RotateClockwise_Step0: @ 0x08090788
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -8418,7 +8418,7 @@ _08090908:
 	lsrs r5, r0, #0x18
 	ldrb r0, [r4, #0x18]
 	lsrs r0, r0, #4
-	bl sub_08092CF8
+	bl GetWalkNormalMovementAction
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	cmp r5, #1
@@ -8438,7 +8438,7 @@ _08090908:
 	bl SetEventObjectDirection
 	ldrb r0, [r4, #0x18]
 	lsrs r0, r0, #4
-	bl sub_08092CF8
+	bl GetWalkNormalMovementAction
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	ldrb r1, [r4, #0x18]
@@ -8453,7 +8453,7 @@ _0809095E:
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092F08
+	bl GetWalkInPlaceNormalMovementAction
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 _08090970:
@@ -8540,7 +8540,7 @@ _080909EE:
 	bl SetEventObjectDirection
 	ldrb r0, [r4, #0x18]
 	lsrs r0, r0, #4
-	bl sub_08092CF8
+	bl GetWalkNormalMovementAction
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	ldrb r1, [r4, #0x18]
@@ -8561,7 +8561,7 @@ _080909EE:
 	bl SetEventObjectDirection
 	ldrb r0, [r4, #0x18]
 	lsrs r0, r0, #4
-	bl sub_08092CF8
+	bl GetWalkNormalMovementAction
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	ldrb r1, [r4, #0x18]
@@ -8576,7 +8576,7 @@ _08090A48:
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092F08
+	bl GetWalkInPlaceNormalMovementAction
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 _08090A5A:
@@ -10727,7 +10727,7 @@ CopyablePlayerMovement_FaceDirection: @ 0x080918BC
 	adds r1, #0x21
 	ldrb r1, [r1]
 	bl state_to_direction
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -10786,7 +10786,7 @@ CopyablePlayerMovement_GoSpeed0: @ 0x08091904
 	mov r2, sp
 	bl EventObjectMoveDestCoords
 	adds r0, r5, #0
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -10816,7 +10816,7 @@ _08091982:
 	adds r3, r6, #0
 	bl EventObjectMoveDestCoords
 	adds r0, r5, #0
-	bl sub_08092CF8
+	bl GetWalkNormalMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -10851,7 +10851,7 @@ _08091982:
 	bne _080919F4
 _080919E0:
 	adds r0, r5, #0
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -10905,7 +10905,7 @@ CopyablePlayerMovement_GoSpeed1: @ 0x08091A14
 	adds r3, r5, #0
 	bl EventObjectMoveDestCoords
 	adds r0, r6, #0
-	bl sub_08092D24
+	bl GetWalkFastMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -10940,7 +10940,7 @@ CopyablePlayerMovement_GoSpeed1: @ 0x08091A14
 	bne _08091AAE
 _08091A9A:
 	adds r0, r6, #0
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -10994,7 +10994,7 @@ CopyablePlayerMovement_GoSpeed2: @ 0x08091ACC
 	adds r3, r5, #0
 	bl EventObjectMoveDestCoords
 	adds r0, r6, #0
-	bl GetWalkFasterMovementAction
+	bl GetWalkFastestMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -11029,7 +11029,7 @@ CopyablePlayerMovement_GoSpeed2: @ 0x08091ACC
 	bne _08091B66
 _08091B52:
 	adds r0, r6, #0
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -11083,7 +11083,7 @@ CopyablePlayerMovement_Slide: @ 0x08091B84
 	adds r3, r5, #0
 	bl EventObjectMoveDestCoords
 	adds r0, r6, #0
-	bl sub_08092DA8
+	bl GetSlideMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -11118,7 +11118,7 @@ CopyablePlayerMovement_Slide: @ 0x08091B84
 	bne _08091C1E
 _08091C0A:
 	adds r0, r6, #0
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -11158,7 +11158,7 @@ cph_IM_DIFFERENT: @ 0x08091C3C
 	adds r1, #0x21
 	ldrb r1, [r1]
 	bl state_to_direction
-	bl sub_08092E2C
+	bl GetJumpInPlaceMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -11208,7 +11208,7 @@ CopyablePlayerMovement_GoSpeed4: @ 0x08091C84
 	adds r3, r5, #0
 	bl EventObjectMoveDestCoords
 	adds r0, r6, #0
-	bl sub_08092E84
+	bl GetJumpMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -11243,7 +11243,7 @@ CopyablePlayerMovement_GoSpeed4: @ 0x08091C84
 	bne _08091D1E
 _08091D0A:
 	adds r0, r6, #0
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -11304,7 +11304,7 @@ CopyablePlayerMovement_Jump: @ 0x08091D3C
 	movs r3, #2
 	bl MoveCoordsInDirection
 	adds r0, r6, #0
-	bl sub_08092E00
+	bl GetJump2MovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -11339,7 +11339,7 @@ CopyablePlayerMovement_Jump: @ 0x08091D3C
 	bne _08091DE4
 _08091DD0:
 	adds r0, r6, #0
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -11646,15 +11646,15 @@ sub_08091FFC: @ 0x08091FFC
 	lsls r0, r0, #0x18
 	thumb_func_end sub_08091FFC
 
-	thumb_func_start GetAcroEndWheelieMoveDirectionMovementAction
-GetAcroEndWheelieMoveDirectionMovementAction: @ 0x08092010
+	thumb_func_start sub_08092010
+sub_08092010: @ 0x08092010
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08092018: .4byte 0x084E5EF0
-	thumb_func_end GetAcroEndWheelieMoveDirectionMovementAction
+	thumb_func_end sub_08092010
 
 	thumb_func_start MovementType_Hidden_Step0
 MovementType_Hidden_Step0: @ 0x0809201C
@@ -11703,8 +11703,8 @@ _08092060: .4byte 0x02036FF0
 _08092064: .4byte 0x08092069
 	thumb_func_end MovementType_WalkInPlace
 
-	thumb_func_start GetAcroPopWheelieFaceDirectionMovementAction
-GetAcroPopWheelieFaceDirectionMovementAction: @ 0x08092068
+	thumb_func_start sub_08092068
+sub_08092068: @ 0x08092068
 	push {r4, lr}
 	ldr r3, _08092084
 	movs r4, #0x30
@@ -11714,17 +11714,17 @@ GetAcroPopWheelieFaceDirectionMovementAction: @ 0x08092068
 	ldr r2, [r2]
 	bl _call_via_r2
 	lsls r0, r0, #0x18
-	thumb_func_end GetAcroPopWheelieFaceDirectionMovementAction
+	thumb_func_end sub_08092068
 
-	thumb_func_start GetAcroPopWheelieMoveDirectionMovementAction
-GetAcroPopWheelieMoveDirectionMovementAction: @ 0x0809207C
+	thumb_func_start sub_0809207C
+sub_0809207C: @ 0x0809207C
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08092084: .4byte 0x084E5EF4
-	thumb_func_end GetAcroPopWheelieMoveDirectionMovementAction
+	thumb_func_end sub_0809207C
 
 	thumb_func_start MovementType_WalkInPlace_Step0
 MovementType_WalkInPlace_Step0: @ 0x08092088
@@ -11735,7 +11735,7 @@ MovementType_WalkInPlace_Step0: @ 0x08092088
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092F08
+	bl GetWalkInPlaceNormalMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -11769,8 +11769,8 @@ _080920D0: .4byte 0x02036FF0
 _080920D4: .4byte 0x080920D9
 	thumb_func_end MovementType_WalkSlowlyInPlace
 
-	thumb_func_start GetAcroWheelieFaceDirectionMovementAction
-GetAcroWheelieFaceDirectionMovementAction: @ 0x080920D8
+	thumb_func_start sub_080920D8
+sub_080920D8: @ 0x080920D8
 	push {r4, lr}
 	ldr r3, _080920F4
 	movs r4, #0x30
@@ -11780,17 +11780,17 @@ GetAcroWheelieFaceDirectionMovementAction: @ 0x080920D8
 	ldr r2, [r2]
 	bl _call_via_r2
 	lsls r0, r0, #0x18
-	thumb_func_end GetAcroWheelieFaceDirectionMovementAction
+	thumb_func_end sub_080920D8
 
-	thumb_func_start GetAcroWheelieHopDirectionMovementAction
-GetAcroWheelieHopDirectionMovementAction: @ 0x080920EC
+	thumb_func_start sub_080920EC
+sub_080920EC: @ 0x080920EC
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _080920F4: .4byte 0x084E5EFC
-	thumb_func_end GetAcroWheelieHopDirectionMovementAction
+	thumb_func_end sub_080920EC
 
 	thumb_func_start MovementType_WalkSlowlyInPlace_Step0
 MovementType_WalkSlowlyInPlace_Step0: @ 0x080920F8
@@ -11801,7 +11801,7 @@ MovementType_WalkSlowlyInPlace_Step0: @ 0x080920F8
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092EDC
+	bl GetWalkInPlaceSlowMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -11835,8 +11835,8 @@ _08092140: .4byte 0x02036FF0
 _08092144: .4byte 0x08092149
 	thumb_func_end MovementType_JogInPlace
 
-	thumb_func_start GetAcroWheelieHopFaceDirectionMovementAction
-GetAcroWheelieHopFaceDirectionMovementAction: @ 0x08092148
+	thumb_func_start sub_08092148
+sub_08092148: @ 0x08092148
 	push {r4, lr}
 	ldr r3, _08092164
 	movs r4, #0x30
@@ -11846,17 +11846,17 @@ GetAcroWheelieHopFaceDirectionMovementAction: @ 0x08092148
 	ldr r2, [r2]
 	bl _call_via_r2
 	lsls r0, r0, #0x18
-	thumb_func_end GetAcroWheelieHopFaceDirectionMovementAction
+	thumb_func_end sub_08092148
 
-	thumb_func_start GetAcroWheelieInPlaceDirectionMovementAction
-GetAcroWheelieInPlaceDirectionMovementAction: @ 0x0809215C
+	thumb_func_start sub_0809215C
+sub_0809215C: @ 0x0809215C
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08092164: .4byte 0x084E5F04
-	thumb_func_end GetAcroWheelieInPlaceDirectionMovementAction
+	thumb_func_end sub_0809215C
 
 	thumb_func_start MovementType_JogInPlace_Step0
 MovementType_JogInPlace_Step0: @ 0x08092168
@@ -11867,7 +11867,7 @@ MovementType_JogInPlace_Step0: @ 0x08092168
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092F34
+	bl GetWalkInPlaceFastMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -11901,8 +11901,8 @@ _080921B0: .4byte 0x02036FF0
 _080921B4: .4byte 0x080921B9
 	thumb_func_end MovementType_RunInPlace
 
-	thumb_func_start GetAcroWheelieJumpDirectionMovementAction
-GetAcroWheelieJumpDirectionMovementAction: @ 0x080921B8
+	thumb_func_start sub_080921B8
+sub_080921B8: @ 0x080921B8
 	push {r4, lr}
 	ldr r3, _080921D4
 	movs r4, #0x30
@@ -11912,17 +11912,17 @@ GetAcroWheelieJumpDirectionMovementAction: @ 0x080921B8
 	ldr r2, [r2]
 	bl _call_via_r2
 	lsls r0, r0, #0x18
-	thumb_func_end GetAcroWheelieJumpDirectionMovementAction
+	thumb_func_end sub_080921B8
 
-	thumb_func_start GetAcroWheelieMoveDirectionMovementAction
-GetAcroWheelieMoveDirectionMovementAction: @ 0x080921CC
+	thumb_func_start sub_080921CC
+sub_080921CC: @ 0x080921CC
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _080921D4: .4byte 0x084E5F0C
-	thumb_func_end GetAcroWheelieMoveDirectionMovementAction
+	thumb_func_end sub_080921CC
 
 	thumb_func_start MovementType_RunInPlace_Step0
 MovementType_RunInPlace_Step0: @ 0x080921D8
@@ -11933,7 +11933,7 @@ MovementType_RunInPlace_Step0: @ 0x080921D8
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl GetWalkInPlaceFasterMovementAction
+	bl GetWalkInPlaceFastestMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -11967,8 +11967,8 @@ _08092220: .4byte 0x02036FF0
 _08092224: .4byte 0x08092229
 	thumb_func_end MovementType_Invisible
 
-	thumb_func_start GetFaceDirectionMovementAction
-GetFaceDirectionMovementAction: @ 0x08092228
+	thumb_func_start sub_08092228
+sub_08092228: @ 0x08092228
 	push {r4, lr}
 	ldr r3, _08092244
 	movs r4, #0x30
@@ -11978,17 +11978,17 @@ GetFaceDirectionMovementAction: @ 0x08092228
 	ldr r2, [r2]
 	bl _call_via_r2
 	lsls r0, r0, #0x18
-	thumb_func_end GetFaceDirectionMovementAction
+	thumb_func_end sub_08092228
 
-	thumb_func_start GetJump2MovementAction
-GetJump2MovementAction: @ 0x0809223C
+	thumb_func_start sub_0809223C
+sub_0809223C: @ 0x0809223C
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08092244: .4byte 0x084E5F14
-	thumb_func_end GetJump2MovementAction
+	thumb_func_end sub_0809223C
 
 	thumb_func_start MovementType_Invisible_Step0
 MovementType_Invisible_Step0: @ 0x08092248
@@ -11999,7 +11999,7 @@ MovementType_Invisible_Step0: @ 0x08092248
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18

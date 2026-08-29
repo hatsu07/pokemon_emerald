@@ -1273,8 +1273,8 @@ _08092C70:
 	.align 2, 0
 	thumb_func_end UpdateEventObjectCurrentMovement
 
-	thumb_func_start sub_08092CA0
-sub_08092CA0: @ 0x08092CA0
+	thumb_func_start GetFaceDirectionMovementAction
+GetFaceDirectionMovementAction: @ 0x08092CA0
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1296,10 +1296,10 @@ _08092CB8:
 	bx r1
 	.align 2, 0
 _08092CC8: .4byte gEventObjectMovementData_084E5FF4
-	thumb_func_end sub_08092CA0
+	thumb_func_end GetFaceDirectionMovementAction
 
-	thumb_func_start sub_08092CCC
-sub_08092CCC: @ 0x08092CCC
+	thumb_func_start GetWalkSlowMovementAction
+GetWalkSlowMovementAction: @ 0x08092CCC
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1321,10 +1321,10 @@ _08092CE4:
 	bx r1
 	.align 2, 0
 _08092CF4: .4byte gEventObjectMovementData_084E5FF9
-	thumb_func_end sub_08092CCC
+	thumb_func_end GetWalkSlowMovementAction
 
-	thumb_func_start sub_08092CF8
-sub_08092CF8: @ 0x08092CF8
+	thumb_func_start GetWalkNormalMovementAction
+GetWalkNormalMovementAction: @ 0x08092CF8
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1346,10 +1346,10 @@ _08092D10:
 	bx r1
 	.align 2, 0
 _08092D20: .4byte gEventObjectMovementData_084E5FFE
-	thumb_func_end sub_08092CF8
+	thumb_func_end GetWalkNormalMovementAction
 
-	thumb_func_start sub_08092D24
-sub_08092D24: @ 0x08092D24
+	thumb_func_start GetWalkFastMovementAction
+GetWalkFastMovementAction: @ 0x08092D24
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1371,10 +1371,10 @@ _08092D3C:
 	bx r1
 	.align 2, 0
 _08092D4C: .4byte gEventObjectMovementData_084E6003
-	thumb_func_end sub_08092D24
+	thumb_func_end GetWalkFastMovementAction
 
-	thumb_func_start sub_08092D50
-sub_08092D50: @ 0x08092D50
+	thumb_func_start GetRideWaterCurrentMovementAction
+GetRideWaterCurrentMovementAction: @ 0x08092D50
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1396,10 +1396,10 @@ _08092D68:
 	bx r1
 	.align 2, 0
 _08092D78: .4byte gEventObjectMovementData_084E6008
-	thumb_func_end sub_08092D50
+	thumb_func_end GetRideWaterCurrentMovementAction
 
-	thumb_func_start GetWalkFasterMovementAction
-GetWalkFasterMovementAction: @ 0x08092D7C
+	thumb_func_start GetWalkFastestMovementAction
+GetWalkFastestMovementAction: @ 0x08092D7C
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1421,10 +1421,10 @@ _08092D94:
 	bx r1
 	.align 2, 0
 _08092DA4: .4byte gEventObjectMovementData_084E600D
-	thumb_func_end GetWalkFasterMovementAction
+	thumb_func_end GetWalkFastestMovementAction
 
-	thumb_func_start sub_08092DA8
-sub_08092DA8: @ 0x08092DA8
+	thumb_func_start GetSlideMovementAction
+GetSlideMovementAction: @ 0x08092DA8
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1446,10 +1446,10 @@ _08092DC0:
 	bx r1
 	.align 2, 0
 _08092DD0: .4byte gEventObjectMovementData_084E6012
-	thumb_func_end sub_08092DA8
+	thumb_func_end GetSlideMovementAction
 
-	thumb_func_start sub_08092DD4
-sub_08092DD4: @ 0x08092DD4
+	thumb_func_start GetPlayerRunMovementAction
+GetPlayerRunMovementAction: @ 0x08092DD4
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1471,10 +1471,10 @@ _08092DEC:
 	bx r1
 	.align 2, 0
 _08092DFC: .4byte gEventObjectMovementData_084E6017
-	thumb_func_end sub_08092DD4
+	thumb_func_end GetPlayerRunMovementAction
 
-	thumb_func_start sub_08092E00
-sub_08092E00: @ 0x08092E00
+	thumb_func_start GetJump2MovementAction
+GetJump2MovementAction: @ 0x08092E00
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1496,10 +1496,10 @@ _08092E18:
 	bx r1
 	.align 2, 0
 _08092E28: .4byte gEventObjectMovementData_084E601C
-	thumb_func_end sub_08092E00
+	thumb_func_end GetJump2MovementAction
 
-	thumb_func_start sub_08092E2C
-sub_08092E2C: @ 0x08092E2C
+	thumb_func_start GetJumpInPlaceMovementAction
+GetJumpInPlaceMovementAction: @ 0x08092E2C
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1521,10 +1521,10 @@ _08092E44:
 	bx r1
 	.align 2, 0
 _08092E54: .4byte gEventObjectMovementData_084E6021
-	thumb_func_end sub_08092E2C
+	thumb_func_end GetJumpInPlaceMovementAction
 
-	thumb_func_start sub_08092E58
-sub_08092E58: @ 0x08092E58
+	thumb_func_start GetJumpInPlaceTurnAroundMovementAction
+GetJumpInPlaceTurnAroundMovementAction: @ 0x08092E58
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1546,10 +1546,10 @@ _08092E70:
 	bx r1
 	.align 2, 0
 _08092E80: .4byte gEventObjectMovementData_084E6026
-	thumb_func_end sub_08092E58
+	thumb_func_end GetJumpInPlaceTurnAroundMovementAction
 
-	thumb_func_start sub_08092E84
-sub_08092E84: @ 0x08092E84
+	thumb_func_start GetJumpMovementAction
+GetJumpMovementAction: @ 0x08092E84
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1571,10 +1571,10 @@ _08092E9C:
 	bx r1
 	.align 2, 0
 _08092EAC: .4byte gEventObjectMovementData_084E602B
-	thumb_func_end sub_08092E84
+	thumb_func_end GetJumpMovementAction
 
-	thumb_func_start sub_08092EB0
-sub_08092EB0: @ 0x08092EB0
+	thumb_func_start GetJumpSpecialMovementAction
+GetJumpSpecialMovementAction: @ 0x08092EB0
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1596,10 +1596,10 @@ _08092EC8:
 	bx r1
 	.align 2, 0
 _08092ED8: .4byte gEventObjectMovementData_084E6030
-	thumb_func_end sub_08092EB0
+	thumb_func_end GetJumpSpecialMovementAction
 
-	thumb_func_start sub_08092EDC
-sub_08092EDC: @ 0x08092EDC
+	thumb_func_start GetWalkInPlaceSlowMovementAction
+GetWalkInPlaceSlowMovementAction: @ 0x08092EDC
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1621,10 +1621,10 @@ _08092EF4:
 	bx r1
 	.align 2, 0
 _08092F04: .4byte gEventObjectMovementData_084E6035
-	thumb_func_end sub_08092EDC
+	thumb_func_end GetWalkInPlaceSlowMovementAction
 
-	thumb_func_start sub_08092F08
-sub_08092F08: @ 0x08092F08
+	thumb_func_start GetWalkInPlaceNormalMovementAction
+GetWalkInPlaceNormalMovementAction: @ 0x08092F08
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1646,10 +1646,10 @@ _08092F20:
 	bx r1
 	.align 2, 0
 _08092F30: .4byte gEventObjectMovementData_084E603A
-	thumb_func_end sub_08092F08
+	thumb_func_end GetWalkInPlaceNormalMovementAction
 
-	thumb_func_start sub_08092F34
-sub_08092F34: @ 0x08092F34
+	thumb_func_start GetWalkInPlaceFastMovementAction
+GetWalkInPlaceFastMovementAction: @ 0x08092F34
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1671,10 +1671,10 @@ _08092F4C:
 	bx r1
 	.align 2, 0
 _08092F5C: .4byte gEventObjectMovementData_084E603F
-	thumb_func_end sub_08092F34
+	thumb_func_end GetWalkInPlaceFastMovementAction
 
-	thumb_func_start GetWalkInPlaceFasterMovementAction
-GetWalkInPlaceFasterMovementAction: @ 0x08092F60
+	thumb_func_start GetWalkInPlaceFastestMovementAction
+GetWalkInPlaceFastestMovementAction: @ 0x08092F60
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1696,7 +1696,7 @@ _08092F78:
 	bx r1
 	.align 2, 0
 _08092F88: .4byte gEventObjectMovementData_084E6044
-	thumb_func_end GetWalkInPlaceFasterMovementAction
+	thumb_func_end GetWalkInPlaceFastestMovementAction
 
 	thumb_func_start EventObjectFaceOppositeDirection
 EventObjectFaceOppositeDirection: @ 0x08092F8C
@@ -1707,7 +1707,7 @@ EventObjectFaceOppositeDirection: @ 0x08092F8C
 	bl GetOppositeDirection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -1721,8 +1721,8 @@ EventObjectFaceOppositeDirection: @ 0x08092F8C
 	.align 2, 0
 	thumb_func_end EventObjectFaceOppositeDirection
 
-	thumb_func_start sub_08092FB8
-sub_08092FB8: @ 0x08092FB8
+	thumb_func_start GetAcroWheelieFaceDirectionMovementAction
+GetAcroWheelieFaceDirectionMovementAction: @ 0x08092FB8
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1744,10 +1744,10 @@ _08092FD0:
 	bx r1
 	.align 2, 0
 _08092FE0: .4byte gEventObjectMovementData_084E6049
-	thumb_func_end sub_08092FB8
+	thumb_func_end GetAcroWheelieFaceDirectionMovementAction
 
-	thumb_func_start sub_08092FE4
-sub_08092FE4: @ 0x08092FE4
+	thumb_func_start GetAcroPopWheelieFaceDirectionMovementAction
+GetAcroPopWheelieFaceDirectionMovementAction: @ 0x08092FE4
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1769,10 +1769,10 @@ _08092FFC:
 	bx r1
 	.align 2, 0
 _0809300C: .4byte gEventObjectMovementData_084E604E
-	thumb_func_end sub_08092FE4
+	thumb_func_end GetAcroPopWheelieFaceDirectionMovementAction
 
-	thumb_func_start EventObjectExecSingleMovementAction
-EventObjectExecSingleMovementAction: @ 0x08093010
+	thumb_func_start GetAcroEndWheelieFaceDirectionMovementAction
+GetAcroEndWheelieFaceDirectionMovementAction: @ 0x08093010
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1794,10 +1794,10 @@ _08093028:
 	bx r1
 	.align 2, 0
 _08093038: .4byte gEventObjectMovementData_084E6053
-	thumb_func_end EventObjectExecSingleMovementAction
+	thumb_func_end GetAcroEndWheelieFaceDirectionMovementAction
 
-	thumb_func_start sub_0809303C
-sub_0809303C: @ 0x0809303C
+	thumb_func_start GetAcroWheelieHopFaceDirectionMovementAction
+GetAcroWheelieHopFaceDirectionMovementAction: @ 0x0809303C
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1819,10 +1819,10 @@ _08093054:
 	bx r1
 	.align 2, 0
 _08093064: .4byte gEventObjectMovementData_084E6058
-	thumb_func_end sub_0809303C
+	thumb_func_end GetAcroWheelieHopFaceDirectionMovementAction
 
-	thumb_func_start GetAcroEndWheelieFaceDirectionMovementAction
-GetAcroEndWheelieFaceDirectionMovementAction: @ 0x08093068
+	thumb_func_start GetAcroWheelieHopDirectionMovementAction
+GetAcroWheelieHopDirectionMovementAction: @ 0x08093068
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1844,10 +1844,10 @@ _08093080:
 	bx r1
 	.align 2, 0
 _08093090: .4byte gEventObjectMovementData_084E605D
-	thumb_func_end GetAcroEndWheelieFaceDirectionMovementAction
+	thumb_func_end GetAcroWheelieHopDirectionMovementAction
 
-	thumb_func_start sub_08093094
-sub_08093094: @ 0x08093094
+	thumb_func_start GetAcroWheelieJumpDirectionMovementAction
+GetAcroWheelieJumpDirectionMovementAction: @ 0x08093094
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1869,10 +1869,10 @@ _080930AC:
 	bx r1
 	.align 2, 0
 _080930BC: .4byte gEventObjectMovementData_084E6062
-	thumb_func_end sub_08093094
+	thumb_func_end GetAcroWheelieJumpDirectionMovementAction
 
-	thumb_func_start sub_080930C0
-sub_080930C0: @ 0x080930C0
+	thumb_func_start GetAcroWheelieInPlaceDirectionMovementAction
+GetAcroWheelieInPlaceDirectionMovementAction: @ 0x080930C0
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1894,10 +1894,10 @@ _080930D8:
 	bx r1
 	.align 2, 0
 _080930E8: .4byte gEventObjectMovementData_084E6067
-	thumb_func_end sub_080930C0
+	thumb_func_end GetAcroWheelieInPlaceDirectionMovementAction
 
-	thumb_func_start sub_080930EC
-sub_080930EC: @ 0x080930EC
+	thumb_func_start GetAcroPopWheelieMoveDirectionMovementAction
+GetAcroPopWheelieMoveDirectionMovementAction: @ 0x080930EC
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1919,10 +1919,10 @@ _08093104:
 	bx r1
 	.align 2, 0
 _08093114: .4byte gEventObjectMovementData_084E606C
-	thumb_func_end sub_080930EC
+	thumb_func_end GetAcroPopWheelieMoveDirectionMovementAction
 
-	thumb_func_start sub_08093118
-sub_08093118: @ 0x08093118
+	thumb_func_start GetAcroWheelieMoveDirectionMovementAction
+GetAcroWheelieMoveDirectionMovementAction: @ 0x08093118
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1944,10 +1944,10 @@ _08093130:
 	bx r1
 	.align 2, 0
 _08093140: .4byte gEventObjectMovementData_084E6071
-	thumb_func_end sub_08093118
+	thumb_func_end GetAcroWheelieMoveDirectionMovementAction
 
-	thumb_func_start sub_08093144
-sub_08093144: @ 0x08093144
+	thumb_func_start GetAcroEndWheelieMoveDirectionMovementAction
+GetAcroEndWheelieMoveDirectionMovementAction: @ 0x08093144
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1969,7 +1969,7 @@ _0809315C:
 	bx r1
 	.align 2, 0
 _0809316C: .4byte gEventObjectMovementData_084E6076
-	thumb_func_end sub_08093144
+	thumb_func_end GetAcroEndWheelieMoveDirectionMovementAction
 
 	thumb_func_start GetOppositeDirection
 GetOppositeDirection: @ 0x08093170

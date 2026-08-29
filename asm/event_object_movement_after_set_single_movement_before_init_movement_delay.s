@@ -15,7 +15,7 @@ FaceDirection: @ 0x0809327C
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl GetJumpInPlaceTurnAroundMovementAction
+	bl GetMoveDirectionAnimNum
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -217,7 +217,7 @@ StartRunningAnim: @ 0x080933F8
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl GetWalkSlowMovementAction
+	bl GetRunningDirectionAnimNum
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -329,7 +329,7 @@ InitWalkSlow: @ 0x080934D0
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl GetJumpInPlaceTurnAroundMovementAction
+	bl GetMoveDirectionAnimNum
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -1109,7 +1109,7 @@ maybe_shadow_1: @ 0x080939F0
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl GetJumpInPlaceTurnAroundMovementAction
+	bl GetMoveDirectionAnimNum
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -1308,7 +1308,7 @@ _08093B6A:
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl GetJumpInPlaceTurnAroundMovementAction
+	bl GetMoveDirectionAnimNum
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18

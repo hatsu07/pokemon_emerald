@@ -818,7 +818,7 @@ ShowSSTidalWhileSailing: @ 0x080FBF5C
 	cmp r0, #2
 	bne _080FBFBC
 	movs r0, #4
-	bl GetJumpInPlaceMovementAction
+	bl GetFaceDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -831,7 +831,7 @@ _080FBFB4: .4byte 0x020205AC
 _080FBFB8: .4byte 0x000040B4
 _080FBFBC:
 	movs r0, #3
-	bl GetJumpInPlaceMovementAction
+	bl GetFaceDirectionAnimNum
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18

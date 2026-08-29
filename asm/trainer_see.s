@@ -767,7 +767,7 @@ TrainerExclamationMark: @ 0x080B38D4
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -846,7 +846,7 @@ _080B3976:
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CF8
+	bl GetWalkNormalMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -939,7 +939,7 @@ _080B3A2A:
 	bl GetOppositeDirection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -1156,7 +1156,7 @@ JumpInPlaceHiddenTrainer: @ 0x080B3B90
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092E2C
+	bl GetJumpInPlaceMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -1658,7 +1658,7 @@ sub_080B3F60: @ 0x080B3F60
 	bl GetOppositeDirection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	ldr r3, _080B3FC0
 	strb r0, [r3]
 	movs r0, #0xfe
@@ -1688,7 +1688,7 @@ _080B3FC8:
 	ldrb r0, [r0, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_08092CA0
+	bl GetFaceDirectionMovementAction
 	ldr r3, _080B4008
 	strb r0, [r3]
 	movs r0, #0xfe

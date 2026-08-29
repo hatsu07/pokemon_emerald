@@ -2479,7 +2479,7 @@ _080FB78C:
 	bl GetPlayerFacingDirection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092F08
+	bl GetWalkInPlaceNormalMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -2535,7 +2535,7 @@ Task_WateringBerryTreeAnim_2: @ 0x080FB7D4
 	bl GetPlayerFacingDirection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08092F08
+	bl GetWalkInPlaceNormalMovementAction
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18

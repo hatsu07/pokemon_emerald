@@ -1,92 +1,92 @@
 typedef unsigned char u8;
 
-extern const u8 gJumpInPlaceMovementActionsByDirection[];
-extern const u8 gJumpInPlaceTurnAroundMovementActionsByDirection[];
-extern const u8 gJumpMovementActionsByDirection[];
-extern const u8 gJumpSpecialMovementActionsByDirection[];
-extern const u8 gPlayerRunMovementActionsByDirection[];
-extern const u8 gRideWaterCurrentMovementActionsByDirection[];
-extern const u8 gSlideMovementActionsByDirection[];
-extern const u8 gWalkFastMovementActionsByDirection[];
-extern const u8 gWalkFastestMovementActionsByDirection[];
-extern const u8 gWalkInPlaceFastMovementActionsByDirection[];
-extern const u8 gWalkInPlaceFastestMovementActionsByDirection[];
-extern const u8 gWalkInPlaceNormalMovementActionsByDirection[];
-extern const u8 gWalkInPlaceSlowMovementActionsByDirection[];
-extern const u8 gWalkNormalMovementActionsByDirection[];
-extern const u8 gWalkSlowMovementActionsByDirection[];
+extern const u8 gFaceDirectionAnimNumsByDirection[];
+extern const u8 gMoveDirectionAnimNumsByDirection[];
+extern const u8 gMoveDirectionFastAnimNumsByDirection[];
+extern const u8 gMoveDirectionFasterAnimNumsByDirection[];
+extern const u8 gMoveDirectionFastestAnimNumsByDirection[];
+extern const u8 gJumpSpecialDirectionAnimNumsByDirection[];
+extern const u8 gAcroWheelieDirectionAnimNumsByDirection[];
+extern const u8 gAcroUnusedDirectionAnimNumsByDirection[];
+extern const u8 gAcroEndWheelieDirectionAnimNumsByDirection[];
+extern const u8 gAcroUnusedActionDirectionAnimNumsByDirection[];
+extern const u8 gAcroWheeliePedalDirectionAnimNumsByDirection[];
+extern const u8 gFishingDirectionAnimNumsByDirection[];
+extern const u8 gFishingNoCatchDirectionAnimNumsByDirection[];
+extern const u8 gFishingBiteDirectionAnimNumsByDirection[];
+extern const u8 gRunningDirectionAnimNumsByDirection[];
 
-u8 GetJumpInPlaceMovementAction(u8 direction)
+u8 GetFaceDirectionAnimNum(u8 direction)
 {
-    return gJumpInPlaceMovementActionsByDirection[direction];
+    return gFaceDirectionAnimNumsByDirection[direction];
 }
 
-u8 GetJumpInPlaceTurnAroundMovementAction(u8 direction)
+u8 GetMoveDirectionAnimNum(u8 direction)
 {
-    return gJumpInPlaceTurnAroundMovementActionsByDirection[direction];
+    return gMoveDirectionAnimNumsByDirection[direction];
 }
 
-u8 GetJumpMovementAction(u8 direction)
+u8 GetMoveDirectionFastAnimNum(u8 direction)
 {
-    return gJumpMovementActionsByDirection[direction];
+    return gMoveDirectionFastAnimNumsByDirection[direction];
 }
 
-u8 GetJumpSpecialMovementAction(u8 direction)
+u8 GetMoveDirectionFasterAnimNum(u8 direction)
 {
-    return gJumpSpecialMovementActionsByDirection[direction];
+    return gMoveDirectionFasterAnimNumsByDirection[direction];
 }
 
-u8 GetPlayerRunMovementAction(u8 direction)
+u8 GetMoveDirectionFastestAnimNum(u8 direction)
 {
-    return gPlayerRunMovementActionsByDirection[direction];
+    return gMoveDirectionFastestAnimNumsByDirection[direction];
 }
 
-u8 GetRideWaterCurrentMovementAction(u8 direction)
+u8 GetJumpSpecialDirectionAnimNum(u8 direction)
 {
-    return gRideWaterCurrentMovementActionsByDirection[direction];
+    return gJumpSpecialDirectionAnimNumsByDirection[direction];
 }
 
-u8 GetSlideMovementAction(u8 direction)
+u8 GetAcroWheelieDirectionAnimNum(u8 direction)
 {
-    return gSlideMovementActionsByDirection[direction];
+    return gAcroWheelieDirectionAnimNumsByDirection[direction];
 }
 
-u8 GetWalkFastMovementAction(u8 direction)
+u8 GetAcroUnusedDirectionAnimNum(u8 direction)
 {
-    return gWalkFastMovementActionsByDirection[direction];
+    return gAcroUnusedDirectionAnimNumsByDirection[direction];
 }
 
-u8 GetWalkFastestMovementAction(u8 direction)
+u8 GetAcroEndWheelieDirectionAnimNum(u8 direction)
 {
-    return gWalkFastestMovementActionsByDirection[direction];
+    return gAcroEndWheelieDirectionAnimNumsByDirection[direction];
 }
 
-u8 GetWalkInPlaceFastMovementAction(u8 direction)
+u8 GetAcroUnusedActionDirectionAnimNum(u8 direction)
 {
-    return gWalkInPlaceFastMovementActionsByDirection[direction];
+    return gAcroUnusedActionDirectionAnimNumsByDirection[direction];
 }
 
-u8 GetWalkInPlaceFastestMovementAction(u8 direction)
+u8 GetAcroWheeliePedalDirectionAnimNum(u8 direction)
 {
-    return gWalkInPlaceFastestMovementActionsByDirection[direction];
+    return gAcroWheeliePedalDirectionAnimNumsByDirection[direction];
 }
 
-u8 GetWalkInPlaceNormalMovementAction(u8 direction)
+u8 GetFishingDirectionAnimNum(u8 direction)
 {
-    return gWalkInPlaceNormalMovementActionsByDirection[direction];
+    return gFishingDirectionAnimNumsByDirection[direction];
 }
 
-u8 GetWalkInPlaceSlowMovementAction(u8 direction)
+u8 GetFishingNoCatchDirectionAnimNum(u8 direction)
 {
-    return gWalkInPlaceSlowMovementActionsByDirection[direction];
+    return gFishingNoCatchDirectionAnimNumsByDirection[direction];
 }
 
-u8 GetWalkNormalMovementAction(u8 direction)
+u8 GetFishingBiteDirectionAnimNum(u8 direction)
 {
-    return gWalkNormalMovementActionsByDirection[direction];
+    return gFishingBiteDirectionAnimNumsByDirection[direction];
 }
 
-u8 GetWalkSlowMovementAction(u8 direction)
+u8 GetRunningDirectionAnimNum(u8 direction)
 {
-    return gWalkSlowMovementActionsByDirection[direction];
+    return gRunningDirectionAnimNumsByDirection[direction];
 }

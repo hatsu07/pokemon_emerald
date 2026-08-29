@@ -1224,7 +1224,7 @@ _0811A2A8:
 	orrs r0, r1
 	strb r0, [r4, #1]
 	adds r0, r5, #0
-	bl sub_08092E84
+	bl GetJumpMovementAction
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #2
