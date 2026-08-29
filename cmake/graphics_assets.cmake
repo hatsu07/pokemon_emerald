@@ -15,8 +15,15 @@ file(GLOB_RECURSE GRAPHICS_SCAN_FILES CONFIGURE_DEPENDS
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
     ${GRAPHICS_SCAN_FILES})
 
-file(GLOB LZ77_RAW_PNG_SOURCES CONFIGURE_DEPENDS
+set(LZ77_RAW_IMAGE_MAP_FILE
+    "${CMAKE_SOURCE_DIR}/graphics/lz77_raw/lz77_raw_images.tsv")
+file(GLOB_RECURSE LZ77_RAW_PNG_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_SOURCE_DIR}/graphics/lz77_raw/*.png")
+set(LZ77_RAW_IMAGE_MAP)
+if(EXISTS "${LZ77_RAW_IMAGE_MAP_FILE}")
+    file(STRINGS "${LZ77_RAW_IMAGE_MAP_FILE}" LZ77_RAW_IMAGE_MAP
+        REGEX "^[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][ \t]+[^# \t]+")
+endif()
 
 set(GRAPHICS_RELATIVE_OUTPUTS)
 
@@ -2665,8 +2672,20 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
         set(LZ77_RAW_KEY "${CMAKE_MATCH_1}")
         set(LZ77_RAW_MANIFEST
             "${CMAKE_SOURCE_DIR}/assets/lz77_raw/lz77_exact_plan.json")
-        set(LZ77_RAW_PNG
-            "${CMAKE_SOURCE_DIR}/graphics/lz77_raw/${LZ77_RAW_KEY}.png")
+        set(LZ77_RAW_PNG "")
+        foreach(LZ77_RAW_IMAGE_ENTRY IN LISTS LZ77_RAW_IMAGE_MAP)
+            string(REGEX MATCH
+                "^([0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f])[ \t]+([^# \t]+)"
+                LZ77_RAW_IMAGE_MATCH "${LZ77_RAW_IMAGE_ENTRY}")
+            if(CMAKE_MATCH_1 STREQUAL LZ77_RAW_KEY)
+                set(LZ77_RAW_PNG
+                    "${CMAKE_SOURCE_DIR}/graphics/lz77_raw/${CMAKE_MATCH_2}.png")
+            endif()
+        endforeach()
+        if(NOT LZ77_RAW_PNG)
+            set(LZ77_RAW_PNG
+                "${CMAKE_SOURCE_DIR}/graphics/lz77_raw/${LZ77_RAW_KEY}.png")
+        endif()
         if(EXISTS "${LZ77_RAW_PNG}")
             set(LZ77_RAW_TEMP "${OUTPUT_ABS}.raw")
             add_custom_command(
@@ -2684,6 +2703,7 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
                 COMMAND "${CMAKE_COMMAND}" -E rm -f "${LZ77_RAW_TEMP}"
                 DEPENDS
                     "${LZ77_RAW_PNG}"
+                    "${LZ77_RAW_IMAGE_MAP_FILE}"
                     "${LZ77_RAW_MANIFEST}"
                     "${CMAKE_SOURCE_DIR}/tools/png_to_gba_indexed.py"
                     "${CMAKE_SOURCE_DIR}/tools/lz77_raw_exact_assets.py"
