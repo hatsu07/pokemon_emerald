@@ -338,7 +338,7 @@ gApprenticeData_085DCAFF: @ 0x085DCAFF
 	.4byte SetApprenticePartyMon
 	.4byte InitQuestionData
 	.4byte FreeQuestionData
-	.4byte sub_081A0ED4
+	.4byte ApprenticeBufferString
 	.4byte SetApprenticeMonMove
 	.4byte SetLeadApprenticeMon
 	.4byte Script_ApprenticeOpenBagMenu

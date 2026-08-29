@@ -2433,7 +2433,7 @@ _0809FFE8:
 	movs r0, #3
 	adds r1, r5, #0
 	movs r2, #6
-	bl sub_08199FDC
+	bl BufferSaveMenuText
 	ldrb r0, [r6]
 	str r4, [sp]
 	movs r7, #0xff
@@ -2458,7 +2458,7 @@ _0809FFE8:
 	movs r0, #0
 	adds r1, r5, #0
 	mov r2, sb
-	bl sub_08199FDC
+	bl BufferSaveMenuText
 	movs r0, #0xff
 	strb r0, [r5, #0xb]
 	ldrb r0, [r6]
@@ -2479,7 +2479,7 @@ _0809FFE8:
 	movs r0, #4
 	adds r1, r5, #0
 	mov r2, sb
-	bl sub_08199FDC
+	bl BufferSaveMenuText
 	ldrb r0, [r6]
 	str r4, [sp]
 	str r7, [sp, #4]
@@ -2508,7 +2508,7 @@ _0809FFE8:
 	movs r0, #1
 	adds r1, r5, #0
 	mov r2, sb
-	bl sub_08199FDC
+	bl BufferSaveMenuText
 	ldrb r0, [r6]
 	str r4, [sp]
 	str r7, [sp, #4]
@@ -2532,7 +2532,7 @@ _080A00B6:
 	movs r0, #2
 	adds r1, r5, #0
 	mov r2, sb
-	bl sub_08199FDC
+	bl BufferSaveMenuText
 	ldr r1, _080A0104
 	ldr r0, [r1]
 	ldrh r0, [r0, #0xe]

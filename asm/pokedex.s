@@ -6836,8 +6836,8 @@ _080BE1C0: .4byte 0x020397F4
 _080BE1C4: .4byte 0x03005B60
 	thumb_func_end StartInfoScreenScroll
 
-	thumb_func_start sub_080BE1C8
-sub_080BE1C8: @ 0x080BE1C8
+	thumb_func_start Task_LoadInfoScreen
+Task_LoadInfoScreen: @ 0x080BE1C8
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -6849,7 +6849,7 @@ sub_080BE1C8: @ 0x080BE1C8
 	ldrb r0, [r0]
 	adds r5, r1, #0
 	cmp r0, #0xa
-	bhi _080BE220
+	bhi .LTask_LoadInfoScreen_Case0
 	lsls r0, r0, #2
 	ldr r1, _080BE1F0
 	adds r0, r0, r1
@@ -6859,18 +6859,18 @@ sub_080BE1C8: @ 0x080BE1C8
 _080BE1EC: .4byte 0x03002360
 _080BE1F0: .4byte 0x080BE1F4
 _080BE1F4: @ jump table
-	.4byte _080BE220 @ case 0
-	.4byte _080BE294 @ case 1
-	.4byte _080BE2F4 @ case 2
-	.4byte _080BE334 @ case 3
-	.4byte _080BE33C @ case 4
-	.4byte _080BE498 @ case 5
-	.4byte _080BE4E4 @ case 6
-	.4byte _080BE540 @ case 7
-	.4byte _080BE588 @ case 8
-	.4byte _080BE5E2 @ case 9
-	.4byte _080BE600 @ case 10
-_080BE220:
+	.4byte .LTask_LoadInfoScreen_Case0 @ case 0
+	.4byte .LTask_LoadInfoScreen_Case1 @ case 1
+	.4byte .LTask_LoadInfoScreen_Case2 @ case 2
+	.4byte .LTask_LoadInfoScreen_Case3 @ case 3
+	.4byte .LTask_LoadInfoScreen_Case4 @ case 4
+	.4byte .LTask_LoadInfoScreen_Case5 @ case 5
+	.4byte .LTask_LoadInfoScreen_Case6 @ case 6
+	.4byte .LTask_LoadInfoScreen_Case7 @ case 7
+	.4byte .LTask_LoadInfoScreen_Case8 @ case 8
+	.4byte .LTask_LoadInfoScreen_Case9 @ case 9
+	.4byte .LTask_LoadInfoScreen_Case10 @ case 10
+.LTask_LoadInfoScreen_Case0:
 	ldr r0, _080BE280
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -6925,7 +6925,7 @@ _080BE284: .4byte 0x020397EC
 _080BE288: .4byte 0x0000064A
 _080BE28C: .4byte 0x03005E14
 _080BE290: .4byte 0x03005B60
-_080BE294:
+.LTask_LoadInfoScreen_Case1:
 	ldr r1, _080BE2E4
 	movs r2, #0x80
 	lsls r2, r2, #6
@@ -6964,7 +6964,7 @@ _080BE2E4: .4byte gPokedexMenu_Gfx
 _080BE2E8: .4byte gPokedexInfoScreen_Tilemap
 _080BE2EC: .4byte 0x020397F4
 _080BE2F0: .4byte 0x03002360
-_080BE2F4:
+.LTask_LoadInfoScreen_Case2:
 	movs r0, #0xd
 	bl LoadScreenSelectBarMain
 	ldr r4, _080BE324
@@ -6991,12 +6991,12 @@ _080BE324: .4byte 0x020397EC
 _080BE328: .4byte 0x0000064D
 _080BE32C: .4byte 0x0000064C
 _080BE330: .4byte 0x03002360
-_080BE334:
+.LTask_LoadInfoScreen_Case3:
 	movs r0, #0x87
 	lsls r0, r0, #3
 	adds r1, r5, r0
 	b _080BE5F4
-_080BE33C:
+.LTask_LoadInfoScreen_Case4:
 	ldr r0, _080BE368
 	ldr r0, [r0]
 	ldr r1, _080BE36C
@@ -7143,7 +7143,7 @@ _080BE488: .4byte 0x085C8FAC
 _080BE48C: .4byte gPokedexData_085C8FB3
 _080BE490: .4byte 0x08539C50
 _080BE494: .4byte 0x020373B6
-_080BE498:
+.LTask_LoadInfoScreen_Case5:
 	ldr r0, _080BE4D8
 	lsls r1, r4, #2
 	adds r1, r1, r4
@@ -7180,7 +7180,7 @@ _080BE4AC:
 _080BE4D8: .4byte 0x03005B60
 _080BE4DC: .4byte 0x020397F4
 _080BE4E0: .4byte 0x020205AC
-_080BE4E4:
+.LTask_LoadInfoScreen_Case6:
 	movs r3, #0
 	ldr r0, _080BE534
 	lsls r1, r4, #2
@@ -7225,7 +7225,7 @@ _080BE51C:
 _080BE534: .4byte 0x03005B60
 _080BE538: .4byte 0x020205AC
 _080BE53C: .4byte 0x03005E14
-_080BE540:
+.LTask_LoadInfoScreen_Case7:
 	movs r0, #0x50
 	movs r1, #0
 	bl SetGpuReg
@@ -7254,7 +7254,7 @@ _080BE540:
 	b _080BE5F4
 	.align 2, 0
 _080BE584: .4byte 0x03002360
-_080BE588:
+.LTask_LoadInfoScreen_Case8:
 	ldr r0, _080BE5D0
 	ldrb r1, [r0, #7]
 	movs r0, #0x80
@@ -7296,7 +7296,7 @@ _080BE5DC:
 	adds r0, r3, #1
 	strb r0, [r2]
 	b _080BE624
-_080BE5E2:
+.LTask_LoadInfoScreen_Case9:
 	bl IsCryPlayingOrClearCrySongs
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -7313,7 +7313,7 @@ _080BE5F4:
 	b _080BE624
 	.align 2, 0
 _080BE5FC: .4byte 0x03002360
-_080BE600:
+.LTask_LoadInfoScreen_Case10:
 	ldr r1, _080BE62C
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -7340,7 +7340,7 @@ _080BE624:
 	.align 2, 0
 _080BE62C: .4byte 0x03005B60
 _080BE630: .4byte 0x080BE679
-	thumb_func_end sub_080BE1C8
+	thumb_func_end Task_LoadInfoScreen
 
 	thumb_func_start FreeInfoScreenWindowAndBgBuffers
 FreeInfoScreenWindowAndBgBuffers: @ 0x080BE634
@@ -11774,7 +11774,7 @@ _080C09A2:
 	cmp r1, #0xf
 	bls _080C09A2
 	adds r0, r4, #0
-	bl sub_080C1A5C
+	bl SetDefaultSearchModeAndOrder
 	movs r0, #0
 	bl sub_080C1684
 	adds r0, r4, #0
@@ -12148,7 +12148,7 @@ _080C0CBC:
 	movs r0, #0x17
 	bl PlaySE
 	adds r0, r5, #0
-	bl sub_080C1A5C
+	bl SetDefaultSearchModeAndOrder
 	ldr r0, _080C0CF4
 	lsls r1, r5, #2
 	adds r1, r1, r5
@@ -12198,7 +12198,7 @@ _080C0CFC:
 	strh r3, [r1]
 	adds r0, r5, #0
 	movs r1, #5
-	bl sub_080C19BC
+	bl GetSearchModeSelection
 	ldr r4, _080C0DA0
 	ldr r1, [r4]
 	strb r0, [r1, #0x19]
@@ -12217,7 +12217,7 @@ _080C0D58:
 	strh r1, [r0]
 	adds r0, r5, #0
 	movs r1, #4
-	bl sub_080C19BC
+	bl GetSearchModeSelection
 	ldr r1, [r4]
 	strb r0, [r1, #0x18]
 	ldr r0, [r7]
@@ -12426,7 +12426,7 @@ Task_StartPokedexSearch: @ 0x080C0F24
 	lsrs r5, r5, #0x18
 	adds r0, r5, #0
 	movs r1, #5
-	bl sub_080C19BC
+	bl GetSearchModeSelection
 	mov sl, r0
 	mov r0, sl
 	lsls r0, r0, #0x18
@@ -12434,7 +12434,7 @@ Task_StartPokedexSearch: @ 0x080C0F24
 	mov sl, r0
 	adds r0, r5, #0
 	movs r1, #4
-	bl sub_080C19BC
+	bl GetSearchModeSelection
 	mov sb, r0
 	mov r0, sb
 	lsls r0, r0, #0x18
@@ -12442,7 +12442,7 @@ Task_StartPokedexSearch: @ 0x080C0F24
 	mov sb, r0
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_080C19BC
+	bl GetSearchModeSelection
 	mov r8, r0
 	mov r0, r8
 	lsls r0, r0, #0x18
@@ -12450,19 +12450,19 @@ Task_StartPokedexSearch: @ 0x080C0F24
 	mov r8, r0
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080C19BC
+	bl GetSearchModeSelection
 	adds r6, r0, #0
 	lsls r6, r6, #0x18
 	lsrs r6, r6, #0x18
 	adds r0, r5, #0
 	movs r1, #2
-	bl sub_080C19BC
+	bl GetSearchModeSelection
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r5, #0
 	movs r1, #3
-	bl sub_080C19BC
+	bl GetSearchModeSelection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	str r4, [sp]
@@ -12582,7 +12582,7 @@ Task_SearchCompleteWaitForInput: @ 0x080C1058
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #5
-	bl sub_080C19BC
+	bl GetSearchModeSelection
 	ldr r1, [r5]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -12591,7 +12591,7 @@ Task_SearchCompleteWaitForInput: @ 0x080C1058
 	strh r0, [r1]
 	adds r0, r4, #0
 	movs r1, #4
-	bl sub_080C19BC
+	bl GetSearchModeSelection
 	ldr r1, [r5]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -13719,8 +13719,8 @@ _080C1990:
 	bx r0
 	thumb_func_end sub_080C1918
 
-	thumb_func_start sub_080C19BC
-sub_080C19BC: @ 0x080C19BC
+	thumb_func_start GetSearchModeSelection
+GetSearchModeSelection: @ 0x080C19BC
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -13757,32 +13757,32 @@ _080C19FC: .4byte 0x03005B68
 _080C1A00: .4byte gPokedexData_085443CC
 _080C1A04: .4byte 0x080C1A08
 _080C1A08: @ jump table
-	.4byte _080C1A34 @ case 0
-	.4byte _080C1A3E @ case 1
-	.4byte _080C1A4E @ case 2
-	.4byte _080C1A4E @ case 3
-	.4byte _080C1A2C @ case 4
-	.4byte _080C1A24 @ case 5
+	.4byte .LGetSearchModeSelection_Case0 @ case 0
+	.4byte .LGetSearchModeSelection_Case1 @ case 1
+	.4byte .LGetSearchModeSelection_Case2_3 @ case 2
+	.4byte .LGetSearchModeSelection_Case2_3 @ case 3
+	.4byte .LGetSearchModeSelection_Case4 @ case 4
+	.4byte .LGetSearchModeSelection_Case5 @ case 5
 _080C1A20:
 	movs r0, #0
 	b _080C1A54
-_080C1A24:
+.LGetSearchModeSelection_Case5:
 	ldr r0, _080C1A28
 	b _080C1A50
 	.align 2, 0
 _080C1A28: .4byte gPokedexData_085443B0
-_080C1A2C:
+.LGetSearchModeSelection_Case4:
 	ldr r0, _080C1A30
 	b _080C1A50
 	.align 2, 0
 _080C1A30: .4byte 0x085443B2
-_080C1A34:
+.LGetSearchModeSelection_Case0:
 	cmp r2, #0
 	beq _080C1A42
 	lsls r0, r2, #0x18
 	lsrs r0, r0, #0x18
 	b _080C1A54
-_080C1A3E:
+.LGetSearchModeSelection_Case1:
 	cmp r2, #0
 	bne _080C1A46
 _080C1A42:
@@ -13793,7 +13793,7 @@ _080C1A46:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	b _080C1A54
-_080C1A4E:
+.LGetSearchModeSelection_Case2_3:
 	ldr r0, _080C1A58
 _080C1A50:
 	adds r0, r2, r0
@@ -13803,10 +13803,10 @@ _080C1A54:
 	bx r1
 	.align 2, 0
 _080C1A58: .4byte 0x085443B8
-	thumb_func_end sub_080C19BC
+	thumb_func_end GetSearchModeSelection
 
-	thumb_func_start sub_080C1A5C
-sub_080C1A5C: @ 0x080C1A5C
+	thumb_func_start SetDefaultSearchModeAndOrder
+SetDefaultSearchModeAndOrder: @ 0x080C1A5C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -13842,7 +13842,7 @@ _080C1A86:
 	ldrh r0, [r0]
 	adds r5, r1, #0
 	cmp r0, #5
-	bhi _080C1ACC
+	bhi .LSetDefaultSearchModeAndOrder_Case0
 	lsls r0, r0, #2
 	ldr r1, _080C1AB0
 	adds r0, r0, r1
@@ -13852,28 +13852,28 @@ _080C1A86:
 _080C1AAC: .4byte 0x03005B60
 _080C1AB0: .4byte 0x080C1AB4
 _080C1AB4: @ jump table
-	.4byte _080C1ACC @ case 0
-	.4byte _080C1AD0 @ case 1
-	.4byte _080C1AD4 @ case 2
-	.4byte _080C1AD8 @ case 3
-	.4byte _080C1ADC @ case 4
-	.4byte _080C1AE0 @ case 5
-_080C1ACC:
+	.4byte .LSetDefaultSearchModeAndOrder_Case0 @ case 0
+	.4byte .LSetDefaultSearchModeAndOrder_Case1 @ case 1
+	.4byte .LSetDefaultSearchModeAndOrder_Case2 @ case 2
+	.4byte .LSetDefaultSearchModeAndOrder_Case3 @ case 3
+	.4byte .LSetDefaultSearchModeAndOrder_Case4 @ case 4
+	.4byte .LSetDefaultSearchModeAndOrder_Case5 @ case 5
+.LSetDefaultSearchModeAndOrder_Case0:
 	movs r3, #0
 	b _080C1AE2
-_080C1AD0:
+.LSetDefaultSearchModeAndOrder_Case1:
 	movs r3, #1
 	b _080C1AE2
-_080C1AD4:
+.LSetDefaultSearchModeAndOrder_Case2:
 	movs r3, #2
 	b _080C1AE2
-_080C1AD8:
+.LSetDefaultSearchModeAndOrder_Case3:
 	movs r3, #3
 	b _080C1AE2
-_080C1ADC:
+.LSetDefaultSearchModeAndOrder_Case4:
 	movs r3, #4
 	b _080C1AE2
-_080C1AE0:
+.LSetDefaultSearchModeAndOrder_Case5:
 	movs r3, #5
 _080C1AE2:
 	adds r0, r2, r4
@@ -13883,7 +13883,7 @@ _080C1AE2:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080C1A5C
+	thumb_func_end SetDefaultSearchModeAndOrder
 
 	thumb_func_start SearchParamCantScrollUp
 SearchParamCantScrollUp: @ 0x080C1AF0

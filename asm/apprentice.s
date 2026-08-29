@@ -2977,8 +2977,8 @@ FreeQuestionData: @ 0x081A0EBC
 _081A0ED0: .4byte 0x03006030
 	thumb_func_end FreeQuestionData
 
-	thumb_func_start sub_081A0ED4
-sub_081A0ED4: @ 0x081A0ED4
+	thumb_func_start ApprenticeBufferString
+ApprenticeBufferString: @ 0x081A0ED4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	ldr r0, _081A0EEC
@@ -3025,17 +3025,17 @@ _081A0F20: .4byte 0x02021C68
 _081A0F24: .4byte 0x02037284
 _081A0F28: .4byte 0x081A0F2C
 _081A0F2C: @ jump table
-	.4byte _081A0F54 @ case 0
-	.4byte _081A0F70 @ case 1
-	.4byte _081A0F8C @ case 2
-	.4byte _081A0FA8 @ case 3
-	.4byte _081A0FC0 @ case 4
-	.4byte _081A0FD8 @ case 5
-	.4byte _081A0FFC @ case 6
-	.4byte _081A106C @ case 7
-	.4byte _081A1048 @ case 8
-	.4byte _081A108C @ case 9
-_081A0F54:
+	.4byte .LApprenticeBufferString_Case0 @ case 0
+	.4byte .LApprenticeBufferString_Case1 @ case 1
+	.4byte .LApprenticeBufferString_Case2 @ case 2
+	.4byte .LApprenticeBufferString_Case3 @ case 3
+	.4byte .LApprenticeBufferString_Case4 @ case 4
+	.4byte .LApprenticeBufferString_Case5 @ case 5
+	.4byte .LApprenticeBufferString_Case6 @ case 6
+	.4byte .LApprenticeBufferString_Case7 @ case 7
+	.4byte .LApprenticeBufferString_Case8 @ case 8
+	.4byte .LApprenticeBufferString_Case9 @ case 9
+.LApprenticeBufferString_Case0:
 	ldr r0, _081A0F68
 	ldr r0, [r0]
 	ldrh r0, [r0]
@@ -3048,7 +3048,7 @@ _081A0F54:
 	.align 2, 0
 _081A0F68: .4byte 0x03006030
 _081A0F6C: .4byte 0x082EA31C
-_081A0F70:
+.LApprenticeBufferString_Case1:
 	ldr r0, _081A0F84
 	ldr r0, [r0]
 	ldrh r0, [r0, #2]
@@ -3061,7 +3061,7 @@ _081A0F70:
 	.align 2, 0
 _081A0F84: .4byte 0x03006030
 _081A0F88: .4byte 0x082EA31C
-_081A0F8C:
+.LApprenticeBufferString_Case2:
 	ldr r0, _081A0FA0
 	ldr r0, [r0]
 	ldrh r0, [r0]
@@ -3074,7 +3074,7 @@ _081A0F8C:
 	.align 2, 0
 _081A0FA0: .4byte 0x03006030
 _081A0FA4: .4byte 0x082EA31C
-_081A0FA8:
+.LApprenticeBufferString_Case3:
 	ldr r0, _081A0FB8
 	ldr r0, [r0]
 	ldrh r1, [r0, #4]
@@ -3085,7 +3085,7 @@ _081A0FA8:
 	.align 2, 0
 _081A0FB8: .4byte 0x03006030
 _081A0FBC: .4byte 0x082EACC4
-_081A0FC0:
+.LApprenticeBufferString_Case4:
 	ldr r0, _081A0FD0
 	ldr r0, [r0]
 	ldrh r1, [r0, #6]
@@ -3096,7 +3096,7 @@ _081A0FC0:
 	.align 2, 0
 _081A0FD0: .4byte 0x03006030
 _081A0FD4: .4byte 0x082EACC4
-_081A0FD8:
+.LApprenticeBufferString_Case5:
 	ldr r0, _081A0FF8
 	ldr r1, [r0]
 	adds r0, r1, #0
@@ -3114,7 +3114,7 @@ _081A0FD8:
 	b _081A107C
 	.align 2, 0
 _081A0FF8: .4byte 0x03005AF0
-_081A0FFC:
+.LApprenticeBufferString_Case6:
 	movs r3, #0
 	ldr r7, _081A1040
 	ldr r6, _081A1044
@@ -3153,7 +3153,7 @@ _081A1034:
 	.align 2, 0
 _081A1040: .4byte 0x03005AF0
 _081A1044: .4byte 0x085DC21C
-_081A1048:
+.LApprenticeBufferString_Case8:
 	ldr r0, _081A105C
 	ldr r0, [r0]
 	adds r0, #0xb1
@@ -3172,7 +3172,7 @@ _081A1064:
 	b _081A107C
 	.align 2, 0
 _081A1068: .4byte 0x085CAB13
-_081A106C:
+.LApprenticeBufferString_Case7:
 	ldr r0, _081A1084
 	ldr r0, [r0]
 	movs r1, #0x82
@@ -3187,7 +3187,7 @@ _081A107C:
 	.align 2, 0
 _081A1084: .4byte 0x03005AF0
 _081A1088: .4byte 0x02021C7C
-_081A108C:
+.LApprenticeBufferString_Case9:
 	ldr r0, _081A10C4
 	ldr r3, [r0]
 	adds r1, r3, #0
@@ -3247,7 +3247,7 @@ _081A10F2:
 	.align 2, 0
 _081A10FC: .4byte 0x085DC21C
 _081A1100: .4byte 0x082EA31C
-	thumb_func_end sub_081A0ED4
+	thumb_func_end ApprenticeBufferString
 
 	thumb_func_start SetLeadApprenticeMon
 SetLeadApprenticeMon: @ 0x081A1104

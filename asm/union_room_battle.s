@@ -903,8 +903,8 @@ _08019BF8:
 	bx r0
 	thumb_func_end AssembleGroup
 
-	thumb_func_start sub_08019C08
-sub_08019C08: @ 0x08019C08
+	thumb_func_start SpawnGroupLeaderAndMembers
+SpawnGroupLeaderAndMembers: @ 0x08019C08
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -913,7 +913,7 @@ sub_08019C08: @ 0x08019C08
 	lsrs r0, r0, #0x19
 	subs r0, #0x40
 	cmp r0, #0x14
-	bhi _08019CAC
+	bhi .LSpawnGroupLeaderAndMembers_Case2_3_6_7_9_10_11_12_13_14_15_16
 	lsls r0, r0, #2
 	ldr r1, _08019C24
 	adds r0, r0, r1
@@ -922,28 +922,28 @@ sub_08019C08: @ 0x08019C08
 	.align 2, 0
 _08019C24: .4byte 0x08019C28
 _08019C28: @ jump table
-	.4byte _08019C7C @ case 0
-	.4byte _08019C9C @ case 1
-	.4byte _08019CAC @ case 2
-	.4byte _08019CAC @ case 3
-	.4byte _08019C9C @ case 4
-	.4byte _08019C9C @ case 5
-	.4byte _08019CAC @ case 6
-	.4byte _08019CAC @ case 7
-	.4byte _08019C9C @ case 8
-	.4byte _08019CAC @ case 9
-	.4byte _08019CAC @ case 10
-	.4byte _08019CAC @ case 11
-	.4byte _08019CAC @ case 12
-	.4byte _08019CAC @ case 13
-	.4byte _08019CAC @ case 14
-	.4byte _08019CAC @ case 15
-	.4byte _08019CAC @ case 16
-	.4byte _08019C9C @ case 17
-	.4byte _08019C9C @ case 18
-	.4byte _08019C9C @ case 19
-	.4byte _08019C7C @ case 20
-_08019C7C:
+	.4byte .LSpawnGroupLeaderAndMembers_Case0_20 @ case 0
+	.4byte .LSpawnGroupLeaderAndMembers_Case1_4_5_8_17_18_19 @ case 1
+	.4byte .LSpawnGroupLeaderAndMembers_Case2_3_6_7_9_10_11_12_13_14_15_16 @ case 2
+	.4byte .LSpawnGroupLeaderAndMembers_Case2_3_6_7_9_10_11_12_13_14_15_16 @ case 3
+	.4byte .LSpawnGroupLeaderAndMembers_Case1_4_5_8_17_18_19 @ case 4
+	.4byte .LSpawnGroupLeaderAndMembers_Case1_4_5_8_17_18_19 @ case 5
+	.4byte .LSpawnGroupLeaderAndMembers_Case2_3_6_7_9_10_11_12_13_14_15_16 @ case 6
+	.4byte .LSpawnGroupLeaderAndMembers_Case2_3_6_7_9_10_11_12_13_14_15_16 @ case 7
+	.4byte .LSpawnGroupLeaderAndMembers_Case1_4_5_8_17_18_19 @ case 8
+	.4byte .LSpawnGroupLeaderAndMembers_Case2_3_6_7_9_10_11_12_13_14_15_16 @ case 9
+	.4byte .LSpawnGroupLeaderAndMembers_Case2_3_6_7_9_10_11_12_13_14_15_16 @ case 10
+	.4byte .LSpawnGroupLeaderAndMembers_Case2_3_6_7_9_10_11_12_13_14_15_16 @ case 11
+	.4byte .LSpawnGroupLeaderAndMembers_Case2_3_6_7_9_10_11_12_13_14_15_16 @ case 12
+	.4byte .LSpawnGroupLeaderAndMembers_Case2_3_6_7_9_10_11_12_13_14_15_16 @ case 13
+	.4byte .LSpawnGroupLeaderAndMembers_Case2_3_6_7_9_10_11_12_13_14_15_16 @ case 14
+	.4byte .LSpawnGroupLeaderAndMembers_Case2_3_6_7_9_10_11_12_13_14_15_16 @ case 15
+	.4byte .LSpawnGroupLeaderAndMembers_Case2_3_6_7_9_10_11_12_13_14_15_16 @ case 16
+	.4byte .LSpawnGroupLeaderAndMembers_Case1_4_5_8_17_18_19 @ case 17
+	.4byte .LSpawnGroupLeaderAndMembers_Case1_4_5_8_17_18_19 @ case 18
+	.4byte .LSpawnGroupLeaderAndMembers_Case1_4_5_8_17_18_19 @ case 19
+	.4byte .LSpawnGroupLeaderAndMembers_Case0_20 @ case 20
+.LSpawnGroupLeaderAndMembers_Case0_20:
 	ldrb r1, [r4, #0xb]
 	lsls r1, r1, #0x1f
 	lsrs r1, r1, #0x1f
@@ -959,14 +959,14 @@ _08019C8C:
 	cmp r4, #4
 	bls _08019C8C
 	b _08019CB8
-_08019C9C:
+.LSpawnGroupLeaderAndMembers_Case1_4_5_8_17_18_19:
 	adds r0, r5, #0
 	bl sub_0801976C
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl AssembleGroup
 	b _08019CB8
-_08019CAC:
+.LSpawnGroupLeaderAndMembers_Case2_3_6_7_9_10_11_12_13_14_15_16:
 	ldr r0, _08019CC0
 	ldr r1, _08019CC4
 	ldr r2, _08019CC8
@@ -980,7 +980,7 @@ _08019CB8:
 _08019CC0: .4byte 0x082C2BDC
 _08019CC4: .4byte 0x000003D3
 _08019CC8: .4byte 0x082C2BF0
-	thumb_func_end sub_08019C08
+	thumb_func_end SpawnGroupLeaderAndMembers
 
 	thumb_func_start sub_08019CCC
 sub_08019CCC: @ 0x08019CCC
@@ -1017,7 +1017,7 @@ _08019CF8:
 	bne _08019D10
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08019C08
+	bl SpawnGroupLeaderAndMembers
 	b _08019D1C
 	.align 2, 0
 _08019D0C: .4byte 0x0202291C

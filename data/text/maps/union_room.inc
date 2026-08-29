@@ -34,7 +34,7 @@ sText_AwaitingCommunication2:
 	.string "ともだちからの　れんらくを\nまっています{EOS}"
 	.space 3, 0 @ alignment
 
-	@ asm/union_room.s:233 sub_08012134
+	@ asm/union_room.s:233 GetAwaitingCommunicationText
 	.globl gText_Rom_2C069C
 gText_Rom_2C069C: @ 0x082C069C
 	.string "{STR_VAR_1}！\nともだちからの　れんらくを　まっています{EOS}"

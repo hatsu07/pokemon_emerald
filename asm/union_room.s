@@ -184,14 +184,14 @@ _0801212C: .4byte 0x03005AF0
 _08012130: .4byte 0x082C0648
 	thumb_func_end sub_080120A8
 
-	thumb_func_start sub_08012134
-sub_08012134: @ 0x08012134
+	thumb_func_start GetAwaitingCommunicationText
+GetAwaitingCommunicationText: @ 0x08012134
 	push {lr}
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	subs r0, r1, #1
 	cmp r0, #0x1b
-	bhi _080121C8
+	bhi .LGetAwaitingCommunicationText_Case4_7_11_12_16_17_18_19_20_21
 	lsls r0, r0, #2
 	ldr r1, _0801214C
 	adds r0, r0, r1
@@ -200,45 +200,45 @@ sub_08012134: @ 0x08012134
 	.align 2, 0
 _0801214C: .4byte 0x08012150
 _08012150: @ jump table
-	.4byte _080121C0 @ case 0
-	.4byte _080121C0 @ case 1
-	.4byte _080121C0 @ case 2
-	.4byte _080121C0 @ case 3
-	.4byte _080121C8 @ case 4
-	.4byte _080121C0 @ case 5
-	.4byte _080121C0 @ case 6
-	.4byte _080121C8 @ case 7
-	.4byte _080121C0 @ case 8
-	.4byte _080121C0 @ case 9
-	.4byte _080121C0 @ case 10
-	.4byte _080121C8 @ case 11
-	.4byte _080121C8 @ case 12
-	.4byte _080121C0 @ case 13
-	.4byte _080121C0 @ case 14
-	.4byte _080121C0 @ case 15
-	.4byte _080121C8 @ case 16
-	.4byte _080121C8 @ case 17
-	.4byte _080121C8 @ case 18
-	.4byte _080121C8 @ case 19
-	.4byte _080121C8 @ case 20
-	.4byte _080121C8 @ case 21
-	.4byte _080121C0 @ case 22
-	.4byte _080121C0 @ case 23
-	.4byte _080121C0 @ case 24
-	.4byte _080121C0 @ case 25
-	.4byte _080121C0 @ case 26
-	.4byte _080121C0 @ case 27
-_080121C0:
+	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 0
+	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 1
+	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 2
+	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 3
+	.4byte .LGetAwaitingCommunicationText_Case4_7_11_12_16_17_18_19_20_21 @ case 4
+	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 5
+	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 6
+	.4byte .LGetAwaitingCommunicationText_Case4_7_11_12_16_17_18_19_20_21 @ case 7
+	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 8
+	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 9
+	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 10
+	.4byte .LGetAwaitingCommunicationText_Case4_7_11_12_16_17_18_19_20_21 @ case 11
+	.4byte .LGetAwaitingCommunicationText_Case4_7_11_12_16_17_18_19_20_21 @ case 12
+	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 13
+	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 14
+	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 15
+	.4byte .LGetAwaitingCommunicationText_Case4_7_11_12_16_17_18_19_20_21 @ case 16
+	.4byte .LGetAwaitingCommunicationText_Case4_7_11_12_16_17_18_19_20_21 @ case 17
+	.4byte .LGetAwaitingCommunicationText_Case4_7_11_12_16_17_18_19_20_21 @ case 18
+	.4byte .LGetAwaitingCommunicationText_Case4_7_11_12_16_17_18_19_20_21 @ case 19
+	.4byte .LGetAwaitingCommunicationText_Case4_7_11_12_16_17_18_19_20_21 @ case 20
+	.4byte .LGetAwaitingCommunicationText_Case4_7_11_12_16_17_18_19_20_21 @ case 21
+	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 22
+	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 23
+	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 24
+	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 25
+	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 26
+	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 27
+.LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27:
 	ldr r0, _080121CC
 	ldr r1, _080121D0
 	bl StringExpandPlaceholders
-_080121C8:
+.LGetAwaitingCommunicationText_Case4_7_11_12_16_17_18_19_20_21:
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080121CC: .4byte 0x02021C7C
 _080121D0: .4byte 0x082C069C
-	thumb_func_end sub_08012134
+	thumb_func_end GetAwaitingCommunicationText
 
 	thumb_func_start IsActivityWithVariableGroupSize
 IsActivityWithVariableGroupSize: @ 0x080121D4
@@ -592,7 +592,7 @@ _0801252C: .4byte 0x082C069C
 _08012530:
 	ldr r0, _0801254C
 	ldrb r1, [r4]
-	bl sub_08012134
+	bl GetAwaitingCommunicationText
 _08012538:
 	ldrb r0, [r5, #0x11]
 	ldr r1, _08012550
@@ -4476,7 +4476,7 @@ _080146C0: .4byte 0x082C2064
 	bl StringCopy
 	ldr r0, _080146F0
 	ldrb r1, [r4]
-	bl sub_08012134
+	bl GetAwaitingCommunicationText
 	movs r0, #3
 	strb r0, [r5, #0xc]
 	b _080149FA

@@ -4830,7 +4830,7 @@ _08026C18:
 	adds r0, r1, #0
 _08026C1A:
 	adds r1, r5, #0
-	bl sub_08026C30
+	bl GetNewBerryIdByDifficulty
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r3}
@@ -4841,8 +4841,8 @@ _08026C1A:
 	.align 2, 0
 	thumb_func_end GetNewBerryId
 
-	thumb_func_start sub_08026C30
-sub_08026C30: @ 0x08026C30
+	thumb_func_start GetNewBerryIdByDifficulty
+GetNewBerryIdByDifficulty: @ 0x08026C30
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4858,7 +4858,7 @@ sub_08026C30: @ 0x08026C30
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #6
-	bhi _08026C9E
+	bhi .LGetNewBerryIdByDifficulty_Case0
 	lsls r0, r0, #2
 	ldr r1, _08026C60
 	adds r0, r0, r1
@@ -4868,45 +4868,45 @@ sub_08026C30: @ 0x08026C30
 _08026C5C: .4byte 0x0202294C
 _08026C60: .4byte 0x08026C64
 _08026C64: @ jump table
-	.4byte _08026C9E @ case 0
-	.4byte _08026C96 @ case 1
-	.4byte _08026CA2 @ case 2
-	.4byte _08026C80 @ case 3
-	.4byte _08026C86 @ case 4
-	.4byte _08026C8C @ case 5
-	.4byte _08026C92 @ case 6
-_08026C80:
+	.4byte .LGetNewBerryIdByDifficulty_Case0 @ case 0
+	.4byte .LGetNewBerryIdByDifficulty_Case1 @ case 1
+	.4byte .LGetNewBerryIdByDifficulty_Case2 @ case 2
+	.4byte .LGetNewBerryIdByDifficulty_Case3 @ case 3
+	.4byte .LGetNewBerryIdByDifficulty_Case4 @ case 4
+	.4byte .LGetNewBerryIdByDifficulty_Case5 @ case 5
+	.4byte .LGetNewBerryIdByDifficulty_Case6 @ case 6
+.LGetNewBerryIdByDifficulty_Case3:
 	cmp r4, #0
-	beq _08026C96
-	b _08026C9E
-_08026C86:
+	beq .LGetNewBerryIdByDifficulty_Case1
+	b .LGetNewBerryIdByDifficulty_Case0
+.LGetNewBerryIdByDifficulty_Case4:
 	cmp r4, #0
-	beq _08026CA2
-	b _08026C9E
-_08026C8C:
+	beq .LGetNewBerryIdByDifficulty_Case2
+	b .LGetNewBerryIdByDifficulty_Case0
+.LGetNewBerryIdByDifficulty_Case5:
 	cmp r4, #2
-	beq _08026C96
-	b _08026CA2
-_08026C92:
+	beq .LGetNewBerryIdByDifficulty_Case1
+	b .LGetNewBerryIdByDifficulty_Case2
+.LGetNewBerryIdByDifficulty_Case6:
 	cmp r4, #0
 	bne _08026C9A
-_08026C96:
+.LGetNewBerryIdByDifficulty_Case1:
 	movs r0, #1
 	b _08026CA4
 _08026C9A:
 	cmp r4, #1
-	beq _08026CA2
-_08026C9E:
+	beq .LGetNewBerryIdByDifficulty_Case2
+.LGetNewBerryIdByDifficulty_Case0:
 	movs r0, #0
 	b _08026CA4
-_08026CA2:
+.LGetNewBerryIdByDifficulty_Case2:
 	movs r0, #2
 _08026CA4:
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08026C30
+	thumb_func_end GetNewBerryIdByDifficulty
 
 	thumb_func_start IsTotalBerriesMissedOver10
 IsTotalBerriesMissedOver10: @ 0x08026CAC

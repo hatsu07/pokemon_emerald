@@ -1258,7 +1258,7 @@ sPointerTable_08544318:
 	.4byte gTypeName_Dark @ +0x8C
 	.4byte 0 @ +0x90
 	.4byte 0 @ +0x94
-	@ pret/pokeemerald-jp direct xref for 0x085443B0: pokedex.s: sub_080C19BC
+	@ pret/pokeemerald-jp direct xref for 0x085443B0: pokedex.s: GetSearchModeSelection
 	.globl gPokedexData_085443B0
 gPokedexData_085443B0: @ 0x085443B0
 	@ analyzed canonical ROM range 0x085443B0-0x085443B1
@@ -1267,14 +1267,14 @@ gPokedexData_085443B0: @ 0x085443B0
 	.byte 0x00, 0x01
 	.space 0x1, 0x00
 .elseif .L__merged_file_select_734848f43c88 == 3
-	@ pret/pokeemerald-jp direct xref for 0x085C8FC5: pokedex.s: sub_080BE1C8, sub_080BF6F4
+	@ pret/pokeemerald-jp direct xref for 0x085C8FC5: pokedex.s: Task_LoadInfoScreen, sub_080BF6F4
 	.globl gPokedexData_085C8FC5
 gPokedexData_085C8FC5: @ 0x085C8FC5
 	@ analyzed canonical ROM range 0x085C8FC5-0x085C8FCB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x7 bytes=7
 	.byte 0x00, 0x00, 0x00, 0xB8, 0x00, 0xE1, 0xFF
-	@ pret/pokeemerald-jp direct xref for 0x085C8FCC: pokedex.s: sub_080BE1C8, sub_080BF6F4
+	@ pret/pokeemerald-jp direct xref for 0x085C8FCC: pokedex.s: Task_LoadInfoScreen, sub_080BF6F4
 	.globl gPokedexData_085C8FCC
 gPokedexData_085C8FCC: @ 0x085C8FCC
 	@ analyzed canonical ROM range 0x085C8FCC-0x085C8FD3

@@ -6604,8 +6604,8 @@ _08199FD4: .4byte gMenuData_085D7B70
 _08199FD8: .4byte gMenuData_085D7C38
 	thumb_func_end blit_move_info_icon
 
-	thumb_func_start sub_08199FDC
-sub_08199FDC: @ 0x08199FDC
+	thumb_func_start BufferSaveMenuText
+BufferSaveMenuText: @ 0x08199FDC
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -6638,12 +6638,12 @@ sub_08199FDC: @ 0x08199FDC
 	.align 2, 0
 _0819A018: .4byte 0x0819A01C
 _0819A01C: @ jump table
-	.4byte _0819A030 @ case 0
-	.4byte _0819A040 @ case 1
-	.4byte _0819A072 @ case 2
-	.4byte _0819A0A0 @ case 3
-	.4byte _0819A0B0 @ case 4
-_0819A030:
+	.4byte .LBufferSaveMenuText_Case0 @ case 0
+	.4byte .LBufferSaveMenuText_Case1 @ case 1
+	.4byte .LBufferSaveMenuText_Case2 @ case 2
+	.4byte .LBufferSaveMenuText_Case3 @ case 3
+	.4byte .LBufferSaveMenuText_Case4 @ case 4
+.LBufferSaveMenuText_Case0:
 	ldr r0, _0819A03C
 	ldr r1, [r0]
 	adds r0, r5, #0
@@ -6651,7 +6651,7 @@ _0819A030:
 	b _0819A0DE
 	.align 2, 0
 _0819A03C: .4byte 0x03005AF0
-_0819A040:
+.LBufferSaveMenuText_Case1:
 	bl IsNationalPokedexEnabled
 	cmp r0, #0
 	beq _0819A050
@@ -6675,7 +6675,7 @@ _0819A056:
 	adds r5, #1
 	movs r0, #7
 	b _0819A0D8
-_0819A072:
+.LBufferSaveMenuText_Case2:
 	ldr r4, _0819A09C
 	ldr r0, [r4]
 	ldrh r1, [r0, #0xe]
@@ -6696,7 +6696,7 @@ _0819A072:
 	b _0819A0DE
 	.align 2, 0
 _0819A09C: .4byte 0x03005AF0
-_0819A0A0:
+.LBufferSaveMenuText_Case3:
 	ldr r0, _0819A0AC
 	ldrb r1, [r0, #0x14]
 	adds r0, r5, #0
@@ -6704,7 +6704,7 @@ _0819A0A0:
 	b _0819A0DE
 	.align 2, 0
 _0819A0AC: .4byte 0x02036FB8
-_0819A0B0:
+.LBufferSaveMenuText_Case4:
 	ldr r4, _0819A0E4
 	movs r6, #0
 	adds r7, r5, #1
@@ -6737,5 +6737,5 @@ _0819A0DE:
 	.align 2, 0
 _0819A0E4: .4byte 0x00000867
 _0819A0E8: .4byte 0x0000086E
-	thumb_func_end sub_08199FDC
+	thumb_func_end BufferSaveMenuText
 

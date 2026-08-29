@@ -785,8 +785,8 @@ _08159072:
 	bx r0
 	thumb_func_end SoundTask_PlayCryWithEcho
 
-	thumb_func_start sub_08159078
-sub_08159078: @ 0x08159078
+	thumb_func_start SoundTask_PlayCryWithEcho_Step
+SoundTask_PlayCryWithEcho_Step: @ 0x08159078
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -815,13 +815,13 @@ sub_08159078: @ 0x08159078
 _081590A8: .4byte 0x03005B60
 _081590AC: .4byte 0x081590B0
 _081590B0: @ jump table
-	.4byte _081590FE @ case 0
-	.4byte _081590E4 @ case 1
-	.4byte _081590C8 @ case 2
-	.4byte _081590E4 @ case 3
-	.4byte _081590E4 @ case 4
-	.4byte _081590F4 @ case 5
-_081590C8:
+	.4byte .LSoundTask_PlayCryWithEcho_Step_Case0 @ case 0
+	.4byte .LSoundTask_PlayCryWithEcho_Step_Case1_3_4 @ case 1
+	.4byte .LSoundTask_PlayCryWithEcho_Step_Case2 @ case 2
+	.4byte .LSoundTask_PlayCryWithEcho_Step_Case1_3_4 @ case 3
+	.4byte .LSoundTask_PlayCryWithEcho_Step_Case1_3_4 @ case 4
+	.4byte .LSoundTask_PlayCryWithEcho_Step_Case5 @ case 5
+.LSoundTask_PlayCryWithEcho_Step_Case2:
 	lsls r1, r5, #0x18
 	asrs r1, r1, #0x18
 	mov r0, r8
@@ -835,7 +835,7 @@ _081590C8:
 	b _081590EC
 	.align 2, 0
 _081590E0: .4byte 0x03005B60
-_081590E4:
+.LSoundTask_PlayCryWithEcho_Step_Case1_3_4:
 	lsls r0, r4, #2
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -845,12 +845,12 @@ _081590EC:
 	adds r1, #1
 	strh r1, [r0, #0x1a]
 	b _08159140
-_081590F4:
+.LSoundTask_PlayCryWithEcho_Step_Case5:
 	bl IsCryPlaying
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08159140
-_081590FE:
+.LSoundTask_PlayCryWithEcho_Step_Case0:
 	bl StopCryAndClearCrySongs
 	ldr r0, _08159114
 	lsls r1, r4, #2
@@ -890,7 +890,7 @@ _08159140:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08159078
+	thumb_func_end SoundTask_PlayCryWithEcho_Step
 
 	thumb_func_start SoundTask_PlaySE1WithPanning
 SoundTask_PlaySE1WithPanning: @ 0x0815914C
