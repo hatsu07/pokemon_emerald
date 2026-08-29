@@ -502,7 +502,7 @@ gPokemonJumpData_082D251C: @ 0x082D251C
 	@ analyzed canonical ROM range 0x082D251C-0x082D2533
 sSpriteTemplate_082D251C: @ 0x082D251C
 	rodata_sprite_template 0x0000, 0x0000, 0x082D2468, 0x082D2490, 0, 0x082D250C, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x082D2534: pokemon_jump.s: sub_0802EC60
+	@ pret/pokeemerald-jp direct xref for 0x082D2534: pokemon_jump.s: CreateStartSprite
 	.globl gPokemonJumpData_082D2534
 gPokemonJumpData_082D2534: @ 0x082D2534
 	@ analyzed canonical ROM range 0x082D2534-0x082D254B
