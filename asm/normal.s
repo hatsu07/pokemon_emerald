@@ -1939,11 +1939,11 @@ _08116E24:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116E30: .4byte 0x08116E35
+_08116E30: .4byte AnimFlashingHitSplat_Step + 1
 	thumb_func_end AnimFlashingHitSplat
 
-	thumb_func_start sub_08116E34
-sub_08116E34: @ 0x08116E34
+	thumb_func_start AnimFlashingHitSplat_Step
+AnimFlashingHitSplat_Step: @ 0x08116E34
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #0x3e
@@ -1974,5 +1974,5 @@ _08116E6A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08116E34
+	thumb_func_end AnimFlashingHitSplat_Step
 
