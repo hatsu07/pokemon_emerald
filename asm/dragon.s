@@ -874,7 +874,7 @@ _08113EC4:
 	.align 2, 0
 _08113EDC: .4byte 0x020380BE
 _08113EE0: .4byte 0x020380D6
-_08113EE4: .4byte 0x08113EED
+_08113EE4: .4byte AnimOverheatFlame_Step + 1
 _08113EE8: .4byte 0x02039DCC
 	thumb_func_end AnimOverheatFlame
 
