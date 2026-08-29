@@ -8885,7 +8885,7 @@ Move_KNOCK_OFF:
 	ba_waitforvisualfinish
 	ba_end
 Move_DOOM_DESIRE:
-	ba_createvisualtask sub_081151B0, 2
+	ba_createvisualtask GetIsDoomDesireHitTurn, 2
 	ba_delay 1
 	ba_monbg ANIM_ATK_PARTNER
 	ba_createvisualtask AnimTask_SetGreyscaleOrOriginalPal, 5, 1, 0

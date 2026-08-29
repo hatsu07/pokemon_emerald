@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_08113EEC
-sub_08113EEC: @ 0x08113EEC
+	thumb_func_start AnimOverheatFlame_Step
+AnimOverheatFlame_Step: @ 0x08113EEC
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x30]
@@ -41,7 +41,7 @@ _08113F30:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08113EEC
+	thumb_func_end AnimOverheatFlame_Step
 
 	thumb_func_start AnimTask_AttackerFadeToInvisible
 AnimTask_AttackerFadeToInvisible: @ 0x08113F38
@@ -2344,8 +2344,8 @@ _081151A8: .4byte 0x020205AC
 _081151AC: .4byte 0x020380BE
 	thumb_func_end AnimTask_SetGreyscaleOrOriginalPal
 
-	thumb_func_start sub_081151B0
-sub_081151B0: @ 0x081151B0
+	thumb_func_start GetIsDoomDesireHitTurn
+GetIsDoomDesireHitTurn: @ 0x081151B0
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -2371,5 +2371,5 @@ _081151D0:
 	.align 2, 0
 _081151DC: .4byte 0x020380D2
 _081151E0: .4byte 0x020380BE
-	thumb_func_end sub_081151B0
+	thumb_func_end GetIsDoomDesireHitTurn
 

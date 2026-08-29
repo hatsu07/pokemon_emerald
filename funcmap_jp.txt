@@ -9243,7 +9243,7 @@ dark.s
 08114d48 dark.s AnimTask_MetallicShine
 08114f98 dark.s sub_08114F98_jp
 081150ec dark.s AnimTask_SetGreyscaleOrOriginalPal
-081151b0 dark.s sub_081151B0
+081151b0 dark.s GetIsDoomDesireHitTurn
 ground.s
 081151e4 ground.s AnimBonemerangProjectile
 0811524c ground.s AnimBonemerangProjectileStep
