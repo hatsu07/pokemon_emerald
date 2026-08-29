@@ -947,7 +947,7 @@ _0811B1D4:
 	bne _0811B216
 	ldr r0, [r4]
 	adds r0, #0x14
-	bl sub_0811C5F4
+	bl GetQuizTitle
 	ldr r0, [r4]
 	adds r1, r0, #0
 	adds r1, #0x14
@@ -3889,8 +3889,8 @@ _0811C5EC: .4byte 0x00003B58
 _0811C5F0: .4byte 0x0000FFFF
 	thumb_func_end IsQuizAnswerEmpty
 
-	thumb_func_start sub_0811C5F4
-sub_0811C5F4: @ 0x0811C5F4
+	thumb_func_start GetQuizTitle
+GetQuizTitle: @ 0x0811C5F4
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _0811C61C
@@ -3924,7 +3924,7 @@ _0811C62C:
 	.align 2, 0
 _0811C63C: .4byte 0x085CBC85
 _0811C640: .4byte gEasyChatData_085CBC7B
-	thumb_func_end sub_0811C5F4
+	thumb_func_end GetQuizTitle
 
 	thumb_func_start BufferCurrentPhraseToStringVar2
 BufferCurrentPhraseToStringVar2: @ 0x0811C644
@@ -4488,10 +4488,10 @@ _0811CADC:
 	bl ReprintPhrase
 	b _0811CB88
 _0811CAE2:
-	bl sub_0811CBCC
+	bl UpdateMainCursor
 	b _0811CB88
 _0811CAE8:
-	bl sub_0811CC88
+	bl UpdateMainCursorOnButtons
 	b _0811CB88
 _0811CAEE:
 	bl ShowConfirmDeleteAllPrompt
@@ -4614,8 +4614,8 @@ _0811CBC6:
 	bx r1
 	thumb_func_end ReprintPhrase
 
-	thumb_func_start sub_0811CBCC
-sub_0811CBCC: @ 0x0811CBCC
+	thumb_func_start UpdateMainCursor
+UpdateMainCursor: @ 0x0811CBCC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4694,7 +4694,7 @@ _0811CC56:
 	lsrs r0, r0, #0x18
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
-	bl sub_0811E76C
+	bl SetMainCursorPos
 	movs r0, #0
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -4705,10 +4705,10 @@ _0811CC56:
 	bx r1
 	.align 2, 0
 _0811CC84: .4byte sPhraseFrameDimensions
-	thumb_func_end sub_0811CBCC
+	thumb_func_end UpdateMainCursor
 
-	thumb_func_start sub_0811CC88
-sub_0811CC88: @ 0x0811CC88
+	thumb_func_start UpdateMainCursorOnButtons
+UpdateMainCursorOnButtons: @ 0x0811CC88
 	push {r4, lr}
 	ldr r4, _0811CCB0
 	bl GetMainCursorColumn
@@ -4722,7 +4722,7 @@ sub_0811CC88: @ 0x0811CC88
 	adds r0, r0, r4
 	ldrb r0, [r0]
 	movs r1, #0xa
-	bl sub_0811E76C
+	bl SetMainCursorPos
 	movs r0, #0
 	pop {r4}
 	pop {r1}
@@ -4730,7 +4730,7 @@ sub_0811CC88: @ 0x0811CC88
 	.align 2, 0
 _0811CCB0: .4byte sEasyChatClearControlText
 _0811CCB4: .4byte 0x02039DE8
-	thumb_func_end sub_0811CC88
+	thumb_func_end UpdateMainCursorOnButtons
 
 	thumb_func_start ShowConfirmExitPrompt
 ShowConfirmExitPrompt: @ 0x0811CCB8
@@ -4750,7 +4750,7 @@ _0811CCD0:
 	movs r0, #2
 	bl PrintEasyChatStdMessage
 	movs r0, #1
-	bl sub_0811DAE4
+	bl CreateEasyChatYesNoMenu
 	ldr r1, [r4]
 	ldrh r0, [r1]
 	adds r0, #1
@@ -4787,7 +4787,7 @@ _0811CD14:
 	movs r0, #3
 	bl PrintEasyChatStdMessage
 	movs r0, #0
-	bl sub_0811DAE4
+	bl CreateEasyChatYesNoMenu
 	ldr r1, [r4]
 	ldrh r0, [r1]
 	adds r0, #1
@@ -4824,7 +4824,7 @@ _0811CD58:
 	movs r0, #1
 	bl PrintEasyChatStdMessage
 	movs r0, #1
-	bl sub_0811DAE4
+	bl CreateEasyChatYesNoMenu
 	ldr r1, [r4]
 	ldrh r0, [r1]
 	adds r0, #1
@@ -6547,8 +6547,8 @@ _0811DADC: .4byte 0x085CBC62
 _0811DAE0: .4byte 0x085CBC6D
 	thumb_func_end PrintEasyChatStdMessage
 
-	thumb_func_start sub_0811DAE4
-sub_0811DAE4: @ 0x0811DAE4
+	thumb_func_start CreateEasyChatYesNoMenu
+CreateEasyChatYesNoMenu: @ 0x0811DAE4
 	push {lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -6569,7 +6569,7 @@ sub_0811DAE4: @ 0x0811DAE4
 	bx r0
 	.align 2, 0
 _0811DB0C: .4byte sEasyChatYesNoWindowTemplate
-	thumb_func_end sub_0811DAE4
+	thumb_func_end CreateEasyChatYesNoMenu
 
 	thumb_func_start AddPhraseWindow
 AddPhraseWindow: @ 0x0811DB10
@@ -8199,8 +8199,8 @@ _0811E762:
 _0811E768: .4byte 0x0000FFFA
 	thumb_func_end SpriteCB_Cursor
 
-	thumb_func_start sub_0811E76C
-sub_0811E76C: @ 0x0811E76C
+	thumb_func_start SetMainCursorPos
+SetMainCursorPos: @ 0x0811E76C
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -8227,7 +8227,7 @@ sub_0811E76C: @ 0x0811E76C
 	bx r0
 	.align 2, 0
 _0811E79C: .4byte 0x02039DE8
-	thumb_func_end sub_0811E76C
+	thumb_func_end SetMainCursorPos
 
 	thumb_func_start StopMainCursorAnim
 StopMainCursorAnim: @ 0x0811E7A0

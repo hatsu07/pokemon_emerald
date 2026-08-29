@@ -3225,12 +3225,12 @@ _08118804:
 _0811880C: .4byte 0x03005B60
 _08118810: .4byte 0x02024174
 _08118814: .4byte 0x020380D6
-_08118818: .4byte 0x08118821
+_08118818: .4byte AnimTask_WaitAndRestoreVisibility + 1
 _0811881C: .4byte 0x0203809E
 	thumb_func_end AnimTask_SetAttackerInvisibleWaitForSignal
 
-	thumb_func_start sub_08118820
-sub_08118820: @ 0x08118820
+	thumb_func_start AnimTask_WaitAndRestoreVisibility
+AnimTask_WaitAndRestoreVisibility: @ 0x08118820
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3273,5 +3273,5 @@ _0811886C: .4byte 0x020380BE
 _08118870: .4byte 0x02024174
 _08118874: .4byte 0x020380D6
 _08118878: .4byte 0x03005B60
-	thumb_func_end sub_08118820
+	thumb_func_end AnimTask_WaitAndRestoreVisibility
 

@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x085CBC7B: easy_chat.s: sub_0811C5F4
+	@ pret/pokeemerald-jp direct xref for 0x085CBC7B: easy_chat.s: GetQuizTitle
 	.globl gEasyChatData_085CBC7B
 gEasyChatData_085CBC7B: @ 0x085CBC7B
 	@ analyzed canonical ROM range 0x085CBC7B-0x085CBC80

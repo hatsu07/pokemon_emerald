@@ -374,11 +374,11 @@ sEasyChatWindowTemplates: @ 0x0857438C
 	.byte 0x02, 0x01, 0x00, 0x1C, 0x20, 0x03, 0x00, 0x00
 	@ DUMMY
 	.byte 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085743AC: easy_chat.s: sub_0811DAE4
+	@ pret/pokeemerald-jp direct xref for 0x085743AC: easy_chat.s: CreateEasyChatYesNoMenu
 	.globl sEasyChatYesNoWindowTemplate
 sEasyChatYesNoWindowTemplate: @ 0x085743AC
 	.byte 0x00, 0x16, 0x09, 0x05, 0x04, 0x0F, 0x62, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085743B4: easy_chat.s: sub_0811CC88
+	@ pret/pokeemerald-jp direct xref for 0x085743B4: easy_chat.s: UpdateMainCursorOnButtons
 	.globl sEasyChatClearControlText
 sEasyChatClearControlText: @ 0x085743B4
 	@ Localized control-text bytes; semantic role matches the one-off clear string.
