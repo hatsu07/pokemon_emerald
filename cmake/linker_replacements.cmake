@@ -317,8 +317,7 @@ replace_linker_text_placement(
 
 # BEGIN MATCHING AGBCC MOSSDEEP GYM HYBRID BATCH383
 string(CONCAT MOSSDEEP_GYM_NEW_PLACEMENT
-    "${C_BUILD_DIR}/mossdeep_gym_init.o(.text);\n"
-    "        ${C_BUILD_DIR}/mossdeep_gym_finish.o(.text);\n"
+    "${C_BUILD_DIR}/mossdeep_gym.o(.text);\n"
     "        ${ASM_BUILD_DIR}/mossdeep_gym_move_events.o(.text);\n"
     "        ${ASM_BUILD_DIR}/mossdeep_gym_turn_events.o(.text);\n"
     "        ${C_BUILD_DIR}/mossdeep_gym_add_event_object.o(.text);\n"
@@ -488,16 +487,16 @@ replace_linker_text_placement(
     "${RECORD_MIXING_STORE_PTR_IN_TASK_DATA_NEW_PLACEMENT}"
     "Batch413 StorePtrInTaskData")
 # END MATCHING AGBCC RECORD_MIXING STORE_PTR_IN_TASK_DATA BATCH413
-# BEGIN MATCHING AGBCC SCRIPT SETUP_NATIVE_SCRIPT BATCH414
-string(CONCAT SCRIPT_SETUP_NATIVE_SCRIPT_NEW_PLACEMENT
+# BEGIN MATCHING AGBCC SCRIPT NATIVE CONTROL BATCH414
+string(CONCAT SCRIPT_NATIVE_CONTROL_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/script_before_setup_native_script.o(.text);\\n"
-    "        ${C_BUILD_DIR}/script_setup_native_script.o(.text);\\n"
-    "        ${C_BUILD_DIR}/script_stop_script.o(.text);\n        ${ASM_BUILD_DIR}/script_after_stop_script_before_script_push.o(.text);\n        ${C_BUILD_DIR}/script_push.o(.text);\n        ${ASM_BUILD_DIR}/script_after_script_push_before_script_jump.o(.text);\n        ${C_BUILD_DIR}/script_jump.o(.text);\n        ${C_BUILD_DIR}/script_call.o(.text);\n        ${C_BUILD_DIR}/script_return.o(.text);\n        ${ASM_BUILD_DIR}/script_after_script_return_before_read_word.o(.text);\n        ${C_BUILD_DIR}/script_read_word.o(.text);\n        ${ASM_BUILD_DIR}/script_after_read_word.o(.text);")
+    "        ${C_BUILD_DIR}/script_native_control.o(.text);\\n"
+    "        ${ASM_BUILD_DIR}/script_after_stop_script_before_script_push.o(.text);\n        ${C_BUILD_DIR}/script_push.o(.text);\n        ${ASM_BUILD_DIR}/script_after_script_push_before_script_jump.o(.text);\n        ${C_BUILD_DIR}/script_jump_call_return.o(.text);\n        ${ASM_BUILD_DIR}/script_after_script_return_before_read_word.o(.text);\n        ${C_BUILD_DIR}/script_read_word.o(.text);\n        ${ASM_BUILD_DIR}/script_after_read_word.o(.text);")
 replace_linker_text_placement(
     script
-    "${SCRIPT_SETUP_NATIVE_SCRIPT_NEW_PLACEMENT}"
-    "Batch414 SetupNativeScript")
-# END MATCHING AGBCC SCRIPT SETUP_NATIVE_SCRIPT BATCH414
+    "${SCRIPT_NATIVE_CONTROL_NEW_PLACEMENT}"
+    "Batch414 script native control")
+# END MATCHING AGBCC SCRIPT NATIVE CONTROL BATCH414
 # BEGIN MATCHING AGBCC BATTLE_GFX_SFX_UTIL SPRITE_SET_INVISIBLE BATCH416
 string(CONCAT BATTLE_GFX_SFX_UTIL_SPRITE_SET_INVISIBLE_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/battle_gfx_sfx_util_before_sprite_set_invisible.o(.text);\\n"
@@ -528,19 +527,14 @@ replace_linker_text_placement(
     "${MYSTERY_GIFT_MENU_GET_MYSTERY_GIFT_BASE_BLOCK_NEW_PLACEMENT}"
     "Batch426 GetMysteryGiftBaseBlock")
 # END MATCHING AGBCC MYSTERY_GIFT_MENU GET_MYSTERY_GIFT_BASE_BLOCK BATCH426
-# BEGIN MATCHING AGBCC FIELD_CAMERA RESET_CAMERA_OFFSET BATCH431
-string(CONCAT FIELD_CAMERA_RESET_CAMERA_OFFSET_NEW_PLACEMENT
-    "${C_BUILD_DIR}/field_camera_reset_offset.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_camera_add_tile_offset.o(.text);\n        ${ASM_BUILD_DIR}/field_camera_after_add_tile_offset.o(.text);")
+# BEGIN MATCHING AGBCC FIELD_CAMERA OFFSET BATCH431
+string(CONCAT FIELD_CAMERA_OFFSET_NEW_PLACEMENT
+    "${C_BUILD_DIR}/field_camera_offset.o(.text);\n        ${ASM_BUILD_DIR}/field_camera_after_add_tile_offset.o(.text);")
 replace_linker_text_placement(
     field_camera
-    "${FIELD_CAMERA_RESET_CAMERA_OFFSET_NEW_PLACEMENT}"
-    "Batch431 ResetCameraOffset")
-# END MATCHING AGBCC FIELD_CAMERA RESET_CAMERA_OFFSET BATCH431
-
-# BEGIN MATCHING AGBCC FIELD_CAMERA ADD_CAMERA_TILE_OFFSET BATCH432
-# Batch431 trailing ASM is refined into AddCameraTileOffset C + trailing ASM.
-# END MATCHING AGBCC FIELD_CAMERA ADD_CAMERA_TILE_OFFSET BATCH432
+    "${FIELD_CAMERA_OFFSET_NEW_PLACEMENT}"
+    "Batch431 field camera offset")
+# END MATCHING AGBCC FIELD_CAMERA OFFSET BATCH431
 
 # BEGIN MATCHING AGBCC MYSTERY GIFT SERVER FIRST_NONNULL_ELSE_SECOND BATCH433
 # Batch427 before-ASM refined into before/C/after around first-nonnull helper.
