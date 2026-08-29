@@ -4821,8 +4821,8 @@ _08074318: .4byte 0x020205AC
 _0807431C: .4byte 0x06010000
 	thumb_func_end AddTextPrinterAndCreateWindowOnHealthbox
 
-	thumb_func_start sub_08074320
-sub_08074320: @ 0x08074320
+	thumb_func_start UpdateLeftNoOfBallsTextOnHealthbox
+UpdateLeftNoOfBallsTextOnHealthbox: @ 0x08074320
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4915,7 +4915,7 @@ _080743E0: .4byte 0x020205AC
 _080743E4: .4byte 0x02024178
 _080743E8: .4byte 0x06010000
 _080743EC: .4byte 0x04000008
-	thumb_func_end sub_08074320
+	thumb_func_end UpdateLeftNoOfBallsTextOnHealthbox
 
 	thumb_func_start UpdateHealthboxAttribute
 UpdateHealthboxAttribute: @ 0x080743F0
@@ -5121,7 +5121,7 @@ _08074586:
 	cmp r0, #1
 	bhi _0807461E
 	adds r0, r6, #0
-	bl sub_08074320
+	bl UpdateLeftNoOfBallsTextOnHealthbox
 	b _0807461E
 	.align 2, 0
 _0807459C: .4byte 0x020205AC
