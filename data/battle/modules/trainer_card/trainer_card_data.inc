@@ -278,72 +278,54 @@ gKantoTrainerCardBg_Tilemap: @ 0x08545C94
 	.globl sHoennTrainerCardFemaleBg_Pal
 sHoennTrainerCardFemaleBg_Pal: @ 0x0854610C
 	@ analyzed canonical ROM range 0x0854610C-0x0854612B
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x45FC, 0x38D4, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x0854612C: trainer_card.s: SetCardBgsAndPals
 	.globl sKantoTrainerCardFemaleBg_Pal
 sKantoTrainerCardFemaleBg_Pal: @ 0x0854612C
 	@ analyzed canonical ROM range 0x0854612C-0x0854614B
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x91, 0x39, 0x1F, 0x7C, 0x1F, 0x7C, 0x1F, 0x7C, 0x1F, 0x7C, 0x1F, 0x7C, 0x1F, 0x7C, 0x1F, 0x7C
 	.byte 0x1F, 0x7C, 0x1F, 0x7C, 0x57, 0x0A, 0x5F, 0x2B, 0x5C, 0x2A, 0x9A, 0x15, 0x18, 0x63, 0x6B, 0x2D
 	@ pret/pokeemerald-jp direct xref for 0x0854614C: trainer_card.s: SetCardBgsAndPals
 	.globl sHoennTrainerCardBadges_Pal
 sHoennTrainerCardBadges_Pal: @ 0x0854614C
 	@ analyzed canonical ROM range 0x0854614C-0x0854616B
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x91, 0x39, 0xFF, 0x7F, 0x5A, 0x6B, 0xD6, 0x5A, 0xEF, 0x3D, 0x3F, 0x1E, 0xFB, 0x04, 0xED, 0x7E
 	.byte 0x28, 0x62, 0x5F, 0x33, 0xDD, 0x1E, 0xF8, 0x61, 0x32, 0x4D, 0xED, 0x7E, 0x39, 0x67, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0854616C: trainer_card.s: SetCardBgsAndPals
 	.globl sKantoTrainerCardBadges_Pal
 sKantoTrainerCardBadges_Pal: @ 0x0854616C
 	@ analyzed canonical ROM range 0x0854616C-0x0854618B
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x91, 0x39, 0xFF, 0x7F, 0x5A, 0x6B, 0xD6, 0x5A, 0xEF, 0x3D, 0x3F, 0x1E, 0xFB, 0x04, 0xED, 0x7E
 	.byte 0x28, 0x62, 0x5F, 0x33, 0xDD, 0x1E, 0xF8, 0x61, 0x32, 0x4D, 0xED, 0x7E, 0x39, 0x67, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0854618C: trainer_card.s: SetCardBgsAndPals
 	.globl sTrainerCardStar_Pal
 sTrainerCardStar_Pal: @ 0x0854618C
 	@ analyzed canonical ROM range 0x0854618C-0x085461AB
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x3991, 0x031E, 0x0299, 0x031E, 0x031E, 0x031E, 0x031E, 0x031E
 	.2byte 0x0000, 0x0000, 0x0A57, 0x2B5F, 0x0000, 0x0000, 0x0A57, 0x031E
 	@ pret/pokeemerald-jp direct xref for 0x085461AC: trainer_card.s: LoadStickerGfx
 	.globl sTrainerCardSticker1_Pal
 sTrainerCardSticker1_Pal: @ 0x085461AC
 	@ analyzed canonical ROM range 0x085461AC-0x085461CB
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0xDF, 0x5F, 0xFF, 0x7F, 0x1F, 0x53, 0xDD, 0x7B, 0x7B, 0x73, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085461CC: trainer_card.s: LoadStickerGfx
 	.globl sTrainerCardSticker2_Pal
 sTrainerCardSticker2_Pal: @ 0x085461CC
 	@ analyzed canonical ROM range 0x085461CC-0x085461EB
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0xDF, 0x5F, 0xFF, 0x7F, 0x0C, 0x77, 0xDD, 0x7B, 0x7B, 0x73, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085461EC: trainer_card.s: LoadStickerGfx
 	.globl sTrainerCardSticker3_Pal
 sTrainerCardSticker3_Pal: @ 0x085461EC
 	@ analyzed canonical ROM range 0x085461EC-0x0854620B
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x5FDF, 0x7FFF, 0x279E, 0x7BDD, 0x737B, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x0854620C: trainer_card.s: LoadStickerGfx
 	.globl sTrainerCardSticker4_Pal
 sTrainerCardSticker4_Pal: @ 0x0854620C
 	@ analyzed canonical ROM range 0x0854620C-0x0854622B
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0xDF, 0x5F, 0xFF, 0x7F, 0x0D, 0x4A, 0xDD, 0x7B, 0x7B, 0x73, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	@ semantic exact asset for 0x0854622C: sHoennTrainerCardBadges_Gfx
@@ -364,15 +346,11 @@ sKantoTrainerCardBadges_Gfx:
 	.globl sTrainerCardBgTemplates
 sTrainerCardBgTemplates: @ 0x08546714
 	@ analyzed canonical ROM range 0x08546714-0x08546723
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x25B0, 0x0000, 0x01D9, 0x0000, 0x31E2, 0x0000, 0x11F3, 0x0030
 	@ pret/pokeemerald-jp direct xref for 0x08546724: trainer_card.s: InitBgsAndWindows
 	.globl sTrainerCardWindowTemplates
 sTrainerCardWindowTemplates: @ 0x08546724
 	@ analyzed canonical ROM range 0x08546724-0x08546743
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x0401, 0x160F, 0x0F04, 0x0241, 0x0101, 0x1B01, 0x0F12, 0x0001
 	.2byte 0x1303, 0x0905, 0x080A, 0x0150, 0x00FF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08546744: trainer_card.s: SetCardBgsAndPals
@@ -380,7 +358,6 @@ sTrainerCardWindowTemplates: @ 0x08546724
 sHoennTrainerCardPals: @ 0x08546744
 	@ analyzed canonical ROM range 0x08546744-0x08546757
 	@ pointer/nullable table
-	@ ANALYSIS: POINTER_TABLE entries=5 size=0x14
 	.4byte gKantoTrainerCardBg_Tilemap + 0xB8
 	.4byte gKantoTrainerCardBg_Tilemap + 0x178
 	.4byte gKantoTrainerCardBg_Tilemap + 0x238
@@ -391,7 +368,6 @@ sHoennTrainerCardPals: @ 0x08546744
 sKantoTrainerCardPals: @ 0x08546758
 	@ analyzed canonical ROM range 0x08546758-0x0854676B
 	@ pointer/nullable table
-	@ ANALYSIS: POINTER_TABLE entries=5 size=0x14
 	.4byte gKantoTrainerCardBg_Tilemap + 0x118
 	.4byte gKantoTrainerCardBg_Tilemap + 0x1D8
 	.4byte gKantoTrainerCardBg_Tilemap + 0x298
@@ -407,8 +383,6 @@ sTrainerCardTextColors:
 sTrainerCardStatColors: @ 0x0854676F
 	@ Text colors used for highlighted Trainer Card statistics.
 	.byte 0x00, 0x04, 0x05
-	@ Unresolved adjacent bytes at 0x08546772-0x08546774; preserved literally.
-	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08546775: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintPokeblockStringOnCard, PrintLinkBattleResultsOnCard, PrintTimeOnCard (+9 more)
 	.globl sTrainerCardFontIds
@@ -442,15 +416,11 @@ sTrainerCardFlipTasks: @ 0x08546788
 	.globl sTrainerCardNameXByLayout
 sTrainerCardNameXByLayout: @ 0x085467A0
 	@ analyzed canonical ROM range 0x085467A0-0x085467A1
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x3C, 0x2D
 	@ pret/pokeemerald-jp direct xref for 0x085467A2: trainer_card.s: PrintNameOnCardFront
 	.globl sTrainerCardNameYByLayout
 sTrainerCardNameYByLayout: @ 0x085467A2
 	@ analyzed canonical ROM range 0x085467A2-0x085467A3
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x1E, 0x22
 	@ pret/pokeemerald-jp direct xref for 0x085467A4: trainer_card.s: PrintTimeOnCard
 	.globl sTimeColonTextColors
@@ -458,49 +428,36 @@ sTimeColonTextColors: @ 0x085467A4
 	@ analyzed canonical ROM range 0x085467A4-0x085467AB
 	@ pointer/nullable table
 	.4byte sTrainerCardTextColors @ +0x0
-	@ ANALYSIS: U32_TABLE size=0x4 entries=1
 	.4byte sTrainerCardStatColors + 0x3 @ +0x4
 	@ pret/pokeemerald-jp direct xref for 0x085467AC: trainer_card.s: PrintTimeOnCard
 	.globl sTrainerCardTimeHoursXByLayout
 sTrainerCardTimeHoursXByLayout: @ 0x085467AC
 	@ analyzed canonical ROM range 0x085467AC-0x085467AD
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x60, 0x46
 	@ pret/pokeemerald-jp direct xref for 0x085467AE: trainer_card.s: PrintTimeOnCard
 	.globl sTrainerCardTimeColonXByLayout
 sTrainerCardTimeColonXByLayout: @ 0x085467AE
 	@ analyzed canonical ROM range 0x085467AE-0x085467AF
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x78, 0x5E
 	@ pret/pokeemerald-jp direct xref for 0x085467B0: trainer_card.s: PrintTimeOnCard
 	.globl sTrainerCardTimeMinutesXByLayout
 sTrainerCardTimeMinutesXByLayout: @ 0x085467B0
 	@ analyzed canonical ROM range 0x085467B0-0x085467B1
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x80, 0x66
 	@ pret/pokeemerald-jp direct xref for 0x085467B2: trainer_card.s: PrintTimeOnCard
 	.globl sTrainerCardTimeYByLayout
 sTrainerCardTimeYByLayout: @ 0x085467B2
 	@ analyzed canonical ROM range 0x085467B2-0x085467B3
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x58, 0x5A
 	@ pret/pokeemerald-jp direct xref for 0x085467B4: trainer_card.s: PrintProfilePhraseOnCard
 	.globl sProfilePhraseLine1YByLayout
 sProfilePhraseLine1YByLayout: @ 0x085467B4
 	@ analyzed canonical ROM range 0x085467B4-0x085467B5
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x73, 0x69
 	@ pret/pokeemerald-jp direct xref for 0x085467B6: trainer_card.s: PrintProfilePhraseOnCard
 	.globl sProfilePhraseLine2YByLayout
 sProfilePhraseLine2YByLayout: @ 0x085467B6
 	@ analyzed canonical ROM range 0x085467B6-0x085467B7
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x82, 0x78
 	.globl sText_HofTime
 .elseif .L__merged_file_select_86f1543a12f3 == 3
@@ -518,8 +475,6 @@ sText_HofTime: @ 0x085467B8
 	.globl sTrainerCardStatLabelXByLayout
 sTrainerCardStatLabelXByLayout: @ 0x085467C1
 	@ analyzed canonical ROM range 0x085467C1-0x085467C3
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x0A, 0x10, 0x00
 	.globl sTrainerCardLinkBattleTypeTexts
 	sTrainerCardLinkBattleTypeTexts: @ 0x085467C4
