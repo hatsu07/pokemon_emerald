@@ -492,6 +492,16 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_SLIDE event_object_movement_slide
         "MovementAction_SlideUp_Step1=32"
         "MovementAction_SlideLeft_Step1=32"
         "MovementAction_SlideRight_Step1=32")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_PLAYER_RUN event_object_movement_player_run
+    SYMBOL_SIZES
+        "MovementAction_PlayerRunDown_Step0=32"
+        "MovementAction_PlayerRunDown_Step1=32"
+        "MovementAction_PlayerRunUp_Step0=32"
+        "MovementAction_PlayerRunUp_Step1=32"
+        "MovementAction_PlayerRunLeft_Step0=32"
+        "MovementAction_PlayerRunLeft_Step1=32"
+        "MovementAction_PlayerRunRight_Step0=32"
+        "MovementAction_PlayerRunRight_Step1=32")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
