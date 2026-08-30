@@ -147,7 +147,7 @@ gHoennTrainerCardFront_Tilemap: @ 0x08545390
 	@ analyzed canonical ROM range 0x08545390-0x0854552F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
-	.incbin "build/graphics/trainer_card/front_rom_exact.tilemap.lz"
+	.incbin "build/graphics/trainer_card/front.tilemap.lz"
 	.byte 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08545530: trainer_card.s: LoadCardGfx
 	.globl gKantoTrainerCardFront_Tilemap
@@ -156,7 +156,7 @@ gKantoTrainerCardFront_Tilemap: @ 0x08545530
 	@ analyzed canonical ROM range 0x08545530-0x085456E7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
-	.incbin "build/graphics/trainer_card/frlg/front_rom_exact.tilemap.lz"
+	.incbin "build/graphics/trainer_card/frlg/front.tilemap.lz"
 	.byte 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085456E8: trainer_card.s: LoadCardGfx
 	.globl gHoennTrainerCardBack_Tilemap
@@ -165,7 +165,7 @@ gHoennTrainerCardBack_Tilemap: @ 0x085456E8
 	@ analyzed canonical ROM range 0x085456E8-0x085457C3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
-	.incbin "build/graphics/trainer_card/back_rom_exact.tilemap.lz"
+	.incbin "build/graphics/trainer_card/back.tilemap.lz"
 	.byte 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085457C4: trainer_card.s: LoadCardGfx
 	.globl gKantoTrainerCardBack_Tilemap
@@ -174,7 +174,7 @@ gKantoTrainerCardBack_Tilemap: @ 0x085457C4
 	@ analyzed canonical ROM range 0x085457C4-0x085458EF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
-	.incbin "build/graphics/trainer_card/frlg/back_rom_exact.tilemap.lz"
+	.incbin "build/graphics/trainer_card/frlg/back.tilemap.lz"
 	.byte 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085458F0: trainer_card.s: LoadCardGfx
 	.globl gHoennTrainerCardFrontLink_Tilemap
@@ -183,7 +183,7 @@ gHoennTrainerCardFrontLink_Tilemap: @ 0x085458F0
 	@ analyzed canonical ROM range 0x085458F0-0x08545A6F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
-	.incbin "build/graphics/trainer_card/front_link_rom_exact.tilemap.lz"
+	.incbin "build/graphics/trainer_card/front_link.tilemap.lz"
 	.byte 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08545A70: trainer_card.s: LoadCardGfx
 	.globl gKantoTrainerCardFrontLink_Tilemap
@@ -192,7 +192,7 @@ gKantoTrainerCardFrontLink_Tilemap: @ 0x08545A70
 	@ analyzed canonical ROM range 0x08545A70-0x08545BFB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
-	.incbin "build/graphics/trainer_card/frlg/front_link_rom_exact.tilemap.lz"
+	.incbin "build/graphics/trainer_card/frlg/front_link.tilemap.lz"
 	.byte 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08545BFC: trainer_card.s: LoadCardGfx
 	.globl gHoennTrainerCardBg_Tilemap
@@ -201,7 +201,7 @@ gHoennTrainerCardBg_Tilemap: @ 0x08545BFC
 	@ analyzed canonical ROM range 0x08545BFC-0x08545C93
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
-	.incbin "build/graphics/trainer_card/bg_rom_exact.tilemap.lz"
+	.incbin "build/graphics/trainer_card/bg.tilemap.lz"
 	.byte 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08545C94: trainer_card.s: LoadCardGfx
 	.globl gKantoTrainerCardBg_Tilemap
@@ -210,7 +210,7 @@ gKantoTrainerCardBg_Tilemap: @ 0x08545C94
 	@ analyzed canonical ROM range 0x08545C94-0x0854610B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
-	.incbin "build/graphics/trainer_card/frlg/bg_rom_exact.tilemap.lz"
+	.incbin "build/graphics/trainer_card/frlg/bg.tilemap.lz"
 	.byte 0x00, 0x00, 0x00, 0xFF, 0x7F, 0xFF, 0x7F, 0x8C, 0x31, 0x5A, 0x67, 0x3C, 0x04, 0xFF, 0x3A, 0x64
 	.byte 0x06, 0xD2, 0x4B, 0x46, 0x65, 0x14, 0x7B, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x91, 0x39, 0xFF, 0x7F, 0xFC, 0x6F, 0x94, 0x52, 0xEF, 0x3D, 0x8C, 0x39, 0xE5
