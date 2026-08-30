@@ -562,7 +562,7 @@ gText_MailToBagMessageErased: @ 0x085CA9C2
 	.endif
 .elseif .L__inc_fragment_select_6d1b9ee012f2 == 6
 
-	@ asm/trainer_card.s:3231 PrintPokeblocksNumOnCard
+	@ asm/trainer_card.s:3231 BufferLinkPokeblocksNum
 	.globl gText_Rom_5CC3CF
 gText_Rom_5CC3CF: @ 0x085CC3CF
 	.string "{0xFD}{0x02}{COLOR}{0x02}{SHADOW}{0x03}こ{EOS}"

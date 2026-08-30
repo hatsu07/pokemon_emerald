@@ -16,7 +16,7 @@ gJPText_BattlePoints: @ 0x085CC348
 	.error "gJPText_BattlePoints must retain its original byte length"
 	.endif
 
-	@ asm/trainer_card.s:2612 sub_080C31FC
+	@ asm/trainer_card.s:2612 BufferNameForCardBack
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5CC350
 gText_Rom_5CC350: @ 0x085CC350
@@ -29,7 +29,7 @@ gText_Rom_5CC35A: @ 0x085CC35A
 	@ Decoded text from ROM range: offset=0x5CC35A, size=0xD
 	.string "はじめてのでんどういり　{EOS}"
 
-	@ asm/trainer_card.s:2808 PrintLinkResultsNumsOnCard (+1 aliases)
+	@ asm/trainer_card.s:2808 BufferLinkBattleResults (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5CC367
 gText_Rom_5CC367: @ 0x085CC367
@@ -38,7 +38,7 @@ gText_Rom_5CC367: @ 0x085CC367
 	.error "gText_Rom_5CC367 must retain its original byte length"
 	.endif
 
-	@ asm/trainer_card.s:2808 PrintLinkResultsNumsOnCard (+1 aliases)
+	@ asm/trainer_card.s:2808 BufferLinkBattleResults (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5CC370
 gText_Rom_5CC370: @ 0x085CC370
@@ -396,12 +396,12 @@ gTrainerCardData_08546758: @ 0x08546758
 	.4byte gKantoTrainerCardBg_Tilemap + 0x298
 	.4byte gKantoTrainerCardBg_Tilemap + 0x358
 	.4byte gKantoTrainerCardBg_Tilemap + 0x418
-	@ pret/pokeemerald-jp direct xref for 0x0854676C: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintContestStringOnCard, PrintIdOnCard, PrintMoneyOnCard (+10 more)
+	@ pret/pokeemerald-jp direct xref for 0x0854676C: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintPokeblockStringOnCard, PrintLinkBattleResultsOnCard, PrintTimeOnCard (+10 more)
 	.globl sTrainerCardTextColors
 sTrainerCardTextColors:
 	@ Text colors used for normal Trainer Card text.
 	.byte 0x00, 0x02, 0x03
-	@ pret/pokeemerald-jp direct xref for 0x0854676F: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintContestStringOnCard, PrintIdOnCard, PrintPokeblockStringOnCard (+3 more)
+	@ pret/pokeemerald-jp direct xref for 0x0854676F: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintPokeblockStringOnCard, PrintLinkBattleResultsOnCard, PrintContestStringOnCard (+3 more)
 	.globl sTrainerCardStatColors
 sTrainerCardStatColors: @ 0x0854676F
 	@ Text colors used for highlighted Trainer Card statistics.
@@ -409,7 +409,7 @@ sTrainerCardStatColors: @ 0x0854676F
 	@ Unresolved adjacent bytes at 0x08546772-0x08546774; preserved literally.
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08546775: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintContestStringOnCard, PrintIdOnCard, PrintMoneyOnCard (+9 more)
+	@ pret/pokeemerald-jp direct xref for 0x08546775: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintPokeblockStringOnCard, PrintLinkBattleResultsOnCard, PrintTimeOnCard (+9 more)
 	.globl gTrainerCardData_08546775
 gTrainerCardData_08546775: @ 0x08546775
 	@ analyzed canonical ROM range 0x08546775-0x08546777
@@ -438,21 +438,21 @@ sTrainerCardFlipTasks: @ 0x08546788
 	.4byte Task_SetCardFlipped
 	.4byte Task_AnimateCardFlipUp
 	.4byte Task_EndCardFlip
-	@ pret/pokeemerald-jp direct xref for 0x085467A0: trainer_card.s: sub_080C2BA4
+	@ pret/pokeemerald-jp direct xref for 0x085467A0: trainer_card.s: PrintNameOnCardFront
 	.globl gTrainerCardData_085467A0
 gTrainerCardData_085467A0: @ 0x085467A0
 	@ analyzed canonical ROM range 0x085467A0-0x085467A1
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x3C, 0x2D
-	@ pret/pokeemerald-jp direct xref for 0x085467A2: trainer_card.s: sub_080C2BA4
+	@ pret/pokeemerald-jp direct xref for 0x085467A2: trainer_card.s: PrintNameOnCardFront
 	.globl gTrainerCardData_085467A2
 gTrainerCardData_085467A2: @ 0x085467A2
 	@ analyzed canonical ROM range 0x085467A2-0x085467A3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x1E, 0x22
-	@ pret/pokeemerald-jp direct xref for 0x085467A4: trainer_card.s: PrintMoneyOnCard
+	@ pret/pokeemerald-jp direct xref for 0x085467A4: trainer_card.s: PrintTimeOnCard
 	.globl gTrainerCardData_085467A4
 gTrainerCardData_085467A4: @ 0x085467A4
 	@ analyzed canonical ROM range 0x085467A4-0x085467AB
@@ -460,42 +460,42 @@ gTrainerCardData_085467A4: @ 0x085467A4
 	.4byte sTrainerCardTextColors @ +0x0
 	@ ANALYSIS: U32_TABLE size=0x4 entries=1
 	.4byte sTrainerCardStatColors + 0x3 @ +0x4
-	@ pret/pokeemerald-jp direct xref for 0x085467AC: trainer_card.s: PrintMoneyOnCard
+	@ pret/pokeemerald-jp direct xref for 0x085467AC: trainer_card.s: PrintTimeOnCard
 	.globl gTrainerCardData_085467AC
 gTrainerCardData_085467AC: @ 0x085467AC
 	@ analyzed canonical ROM range 0x085467AC-0x085467AD
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x60, 0x46
-	@ pret/pokeemerald-jp direct xref for 0x085467AE: trainer_card.s: PrintMoneyOnCard
+	@ pret/pokeemerald-jp direct xref for 0x085467AE: trainer_card.s: PrintTimeOnCard
 	.globl gTrainerCardData_085467AE
 gTrainerCardData_085467AE: @ 0x085467AE
 	@ analyzed canonical ROM range 0x085467AE-0x085467AF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x78, 0x5E
-	@ pret/pokeemerald-jp direct xref for 0x085467B0: trainer_card.s: PrintMoneyOnCard
+	@ pret/pokeemerald-jp direct xref for 0x085467B0: trainer_card.s: PrintTimeOnCard
 	.globl gTrainerCardData_085467B0
 gTrainerCardData_085467B0: @ 0x085467B0
 	@ analyzed canonical ROM range 0x085467B0-0x085467B1
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x80, 0x66
-	@ pret/pokeemerald-jp direct xref for 0x085467B2: trainer_card.s: PrintMoneyOnCard
+	@ pret/pokeemerald-jp direct xref for 0x085467B2: trainer_card.s: PrintTimeOnCard
 	.globl gTrainerCardData_085467B2
 gTrainerCardData_085467B2: @ 0x085467B2
 	@ analyzed canonical ROM range 0x085467B2-0x085467B3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x58, 0x5A
-	@ pret/pokeemerald-jp direct xref for 0x085467B4: trainer_card.s: PrintString
+	@ pret/pokeemerald-jp direct xref for 0x085467B4: trainer_card.s: PrintProfilePhraseOnCard
 	.globl gTrainerCardData_085467B4
 gTrainerCardData_085467B4: @ 0x085467B4
 	@ analyzed canonical ROM range 0x085467B4-0x085467B5
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x73, 0x69
-	@ pret/pokeemerald-jp direct xref for 0x085467B6: trainer_card.s: PrintString
+	@ pret/pokeemerald-jp direct xref for 0x085467B6: trainer_card.s: PrintProfilePhraseOnCard
 	.globl gTrainerCardData_085467B6
 gTrainerCardData_085467B6: @ 0x085467B6
 	@ analyzed canonical ROM range 0x085467B6-0x085467B7
@@ -514,7 +514,7 @@ sText_HofTime: @ 0x085467B8
 	.if (. - sText_HofTime) < 0x9
 	.space 0x9 - (. - sText_HofTime)
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085467C1: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintContestStringOnCard, PrintIdOnCard, PrintPokeblockStringOnCard (+3 more)
+	@ pret/pokeemerald-jp direct xref for 0x085467C1: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintPokeblockStringOnCard, PrintLinkBattleResultsOnCard, PrintContestStringOnCard (+3 more)
 	.globl gTrainerCardData_085467C1
 gTrainerCardData_085467C1: @ 0x085467C1
 	@ analyzed canonical ROM range 0x085467C1-0x085467C3
@@ -524,17 +524,17 @@ gTrainerCardData_085467C1: @ 0x085467C1
 	.4byte gText_Rom_5CC367
 	.4byte gText_Rom_5CC370
 	.4byte gText_Rom_5CC367
-	@ pret/pokeemerald-jp direct xref for 0x085467D0: trainer_card.s: TrainerCard_PrintPokemonIconsOnCard
+	@ pret/pokeemerald-jp direct xref for 0x085467D0: trainer_card.s: PrintPokemonIconsOnCard
 	.globl sTrainerCardPokemonIconPaletteSlots
 sTrainerCardPokemonIconPaletteSlots: @ 0x085467D0
 	@ Palette slots used by the six party Pokémon icons.
 	.byte 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A
-	@ pret/pokeemerald-jp direct xref for 0x085467D6: trainer_card.s: TrainerCard_PrintPokemonIconsOnCard
+	@ pret/pokeemerald-jp direct xref for 0x085467D6: trainer_card.s: PrintPokemonIconsOnCard
 	.globl sTrainerCardPokemonIconXOffsets
 sTrainerCardPokemonIconXOffsets: @ 0x085467D6
 	@ X offsets used by the six party Pokémon icons.
 	.byte 0x00, 0x04, 0x08, 0x0C, 0x10, 0x14
-	@ pret/pokeemerald-jp direct xref for 0x085467DC: trainer_card.s: PrintNameOnCard2
+	@ pret/pokeemerald-jp direct xref for 0x085467DC: trainer_card.s: PrintStickersOnCard
 	.globl sTrainerCardStickerPaletteSlots
 sTrainerCardStickerPaletteSlots: @ 0x085467DC
 	@ OBJ palette slots used by the four Trainer Card stickers.

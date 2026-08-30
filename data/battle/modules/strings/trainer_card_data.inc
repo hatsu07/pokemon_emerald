@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x085CC379: trainer_card.s: PrintIdOnCard
+	@ pret/pokeemerald-jp direct xref for 0x085CC379: trainer_card.s: PrintLinkBattleResultsOnCard
 	.globl gTrainerCardData_085CC379
 gTrainerCardData_085CC379: @ 0x085CC379
 	@ analyzed canonical ROM range 0x085CC379-0x085CC382

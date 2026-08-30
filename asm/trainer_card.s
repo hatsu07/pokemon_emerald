@@ -289,7 +289,7 @@ _080C1F0C: .4byte 0x02039988
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080C1F36
-	bl PrintMoneyOnCard
+	bl PrintTimeOnCard
 	movs r0, #1
 	bl PrintHofDebutStringOnCard
 	ldr r0, [r4]
@@ -1717,22 +1717,22 @@ _080C2A88: @ jump table
 	.4byte .LPrintAllOnCardPage1_Case4 @ case 4
 	.4byte .LPrintAllOnCardPage1_Case5 @ case 5
 .LPrintAllOnCardPage1_Case0:
-	bl sub_080C2BA4
+	bl PrintNameOnCardFront
 	b _080C2ACC
 .LPrintAllOnCardPage1_Case1:
-	bl PrintNameOnCard
+	bl PrintIdOnCard
 	b _080C2ACC
 .LPrintAllOnCardPage1_Case2:
-	bl PrintProfilePhraseOnCard
+	bl PrintMoneyOnCard
 	b _080C2ACC
 .LPrintAllOnCardPage1_Case3:
 	bl PrintPokedexOnCard
 	b _080C2ACC
 .LPrintAllOnCardPage1_Case4:
-	bl PrintMoneyOnCard
+	bl PrintTimeOnCard
 	b _080C2ACC
 .LPrintAllOnCardPage1_Case5:
-	bl PrintString
+	bl PrintProfilePhraseOnCard
 	b _080C2ACC
 _080C2AC4:
 	movs r0, #0
@@ -1779,31 +1779,31 @@ _080C2B00: @ jump table
 	.4byte .LPrintStringsOnCardPage2_Case6 @ case 6
 	.4byte .LPrintStringsOnCardPage2_Case7 @ case 7
 .LPrintStringsOnCardPage2_Case0:
-	bl sub_080C323C
+	bl PrintNameOnCardBack
 	b _080C2B64
 .LPrintStringsOnCardPage2_Case1:
-	bl PrintWinsLossesStringOnCard
+	bl PrintHofDebutTimeOnCard
 	b _080C2B64
 .LPrintStringsOnCardPage2_Case2:
-	bl PrintIdOnCard
+	bl PrintLinkBattleResultsOnCard
 	b _080C2B64
 .LPrintStringsOnCardPage2_Case3:
 	bl PrintTradesStringOnCard
 	b _080C2B64
 .LPrintStringsOnCardPage2_Case4:
 	bl PrintBerryCrushStringOnCard
-	bl PrintContestStringOnCard
+	bl PrintPokeblockStringOnCard
 	b _080C2B64
 .LPrintStringsOnCardPage2_Case5:
 	bl PrintUnionStringOnCard
-	bl PrintPokeblockStringOnCard
+	bl PrintContestStringOnCard
 	b _080C2B64
 .LPrintStringsOnCardPage2_Case6:
-	bl TrainerCard_PrintPokemonIconsOnCard
+	bl PrintPokemonIconsOnCard
 	bl PrintBattleFacilityStringOnCard
 	b _080C2B64
 .LPrintStringsOnCardPage2_Case7:
-	bl PrintNameOnCard2
+	bl PrintStickersOnCard
 	b _080C2B64
 _080C2B5C:
 	movs r0, #0
@@ -1827,22 +1827,22 @@ _080C2B74: .4byte 0x02039988
 	thumb_func_start PrintAllVariableNumsOnCardPage2
 PrintAllVariableNumsOnCardPage2: @ 0x080C2B78
 	push {lr}
-	bl sub_080C31FC
-	bl PrintHofTimeOnCard
-	bl PrintLinkResultsNumsOnCard
-	bl PrintTradesNumOnCard
-	bl PrintUnionNumOnCard
-	bl PrintBerryCrushNumOnCard
-	bl PrintPokeblocksNumOnCard
-	bl PrintContestNumOnCard
-	bl PrintBattleFacilityNumsOnCard
+	bl BufferNameForCardBack
+	bl BufferHofDebutTime
+	bl BufferLinkBattleResults
+	bl BufferNumTrades
+	bl BufferBerryCrushPoints
+	bl BufferUnionRoomStats
+	bl BufferLinkPokeblocksNum
+	bl BufferLinkContestNum
+	bl BufferBattleFacilityStats
 	pop {r0}
 	bx r0
 	.align 2, 0
 	thumb_func_end PrintAllVariableNumsOnCardPage2
 
-	thumb_func_start sub_080C2BA4
-sub_080C2BA4: @ 0x080C2BA4
+	thumb_func_start PrintNameOnCardFront
+PrintNameOnCardFront: @ 0x080C2BA4
 	push {r4, lr}
 	sub sp, #0xc
 	ldr r0, _080C2BD4
@@ -1923,10 +1923,10 @@ _080C2C4C: .4byte gTrainerCardData_085467A0
 _080C2C50: .4byte 0x02039988
 _080C2C54: .4byte 0x00000517
 _080C2C58: .4byte gTrainerCardData_085467A2
-	thumb_func_end sub_080C2BA4
+	thumb_func_end PrintNameOnCardFront
 
-	thumb_func_start PrintNameOnCard
-PrintNameOnCard: @ 0x080C2C5C
+	thumb_func_start PrintIdOnCard
+PrintIdOnCard: @ 0x080C2C5C
 	push {r4, r5, r6, lr}
 	sub sp, #0x14
 	ldr r4, _080C2CB4
@@ -2008,10 +2008,10 @@ _080C2CFE:
 _080C2D08: .4byte gTrainerCardData_08546775
 _080C2D0C: .4byte sTrainerCardTextColors
 _080C2D10: .4byte 0x085CC323
-	thumb_func_end PrintNameOnCard
+	thumb_func_end PrintIdOnCard
 
-	thumb_func_start PrintProfilePhraseOnCard
-PrintProfilePhraseOnCard: @ 0x080C2D14
+	thumb_func_start PrintMoneyOnCard
+PrintMoneyOnCard: @ 0x080C2D14
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r7, _080C2D94
@@ -2129,7 +2129,7 @@ _080C2E10: .4byte gTrainerCardData_08546775
 _080C2E14: .4byte sTrainerCardTextColors
 _080C2E18: .4byte 0x085CC329
 _080C2E1C: .4byte gTrainerCardData_085CC32F
-	thumb_func_end PrintProfilePhraseOnCard
+	thumb_func_end PrintMoneyOnCard
 
 	thumb_func_start GetCaughtMonsCount
 GetCaughtMonsCount: @ 0x080C2E20
@@ -2277,8 +2277,8 @@ _080C2F54: .4byte 0x085CC331
 _080C2F58: .4byte 0x085CC339
 	thumb_func_end PrintPokedexOnCard
 
-	thumb_func_start PrintMoneyOnCard
-PrintMoneyOnCard: @ 0x080C2F5C
+	thumb_func_start PrintTimeOnCard
+PrintTimeOnCard: @ 0x080C2F5C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2474,10 +2474,10 @@ _080C30FC: .4byte gTrainerCardData_085467AE
 _080C3100: .4byte gTrainerCardData_085467A4
 _080C3104: .4byte gTrainerCardData_085CC33C
 _080C3108: .4byte gTrainerCardData_085467B0
-	thumb_func_end PrintMoneyOnCard
+	thumb_func_end PrintTimeOnCard
 
-	thumb_func_start PrintString
-PrintString: @ 0x080C310C
+	thumb_func_start PrintProfilePhraseOnCard
+PrintProfilePhraseOnCard: @ 0x080C310C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2588,10 +2588,10 @@ _080C31EC: .4byte gTrainerCardData_085467B4
 _080C31F0: .4byte 0x00000517
 _080C31F4: .4byte sTrainerCardTextColors
 _080C31F8: .4byte gTrainerCardData_085467B6
-	thumb_func_end PrintString
+	thumb_func_end PrintProfilePhraseOnCard
 
-	thumb_func_start sub_080C31FC
-sub_080C31FC: @ 0x080C31FC
+	thumb_func_start BufferNameForCardBack
+BufferNameForCardBack: @ 0x080C31FC
 	push {r4, lr}
 	ldr r4, _080C3230
 	ldr r1, [r4]
@@ -2620,10 +2620,10 @@ _080C3228:
 _080C3230: .4byte 0x02039988
 _080C3234: .4byte 0x00000516
 _080C3238: .4byte 0x085CC350
-	thumb_func_end sub_080C31FC
+	thumb_func_end BufferNameForCardBack
 
-	thumb_func_start sub_080C323C
-sub_080C323C: @ 0x080C323C
+	thumb_func_start PrintNameOnCardBack
+PrintNameOnCardBack: @ 0x080C323C
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r5, _080C3270
@@ -2684,10 +2684,10 @@ _080C32B0:
 	.align 2, 0
 _080C32B8: .4byte gTrainerCardData_08546775
 _080C32BC: .4byte sTrainerCardTextColors
-	thumb_func_end sub_080C323C
+	thumb_func_end PrintNameOnCardBack
 
-	thumb_func_start PrintHofTimeOnCard
-PrintHofTimeOnCard: @ 0x080C32C0
+	thumb_func_start BufferHofDebutTime
+BufferHofDebutTime: @ 0x080C32C0
 	push {r4, lr}
 	ldr r4, _080C3314
 	ldr r1, [r4]
@@ -2734,10 +2734,10 @@ _080C3320: .4byte 0x02021C54
 _080C3324: .4byte 0x02021C68
 _080C3328: .4byte 0x0000052A
 _080C332C: .4byte 0x085467B8
-	thumb_func_end PrintHofTimeOnCard
+	thumb_func_end BufferHofDebutTime
 
-	thumb_func_start PrintWinsLossesStringOnCard
-PrintWinsLossesStringOnCard: @ 0x080C3330
+	thumb_func_start PrintHofDebutTimeOnCard
+PrintHofDebutTimeOnCard: @ 0x080C3330
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	ldr r6, _080C3384
@@ -2787,10 +2787,10 @@ _080C3390: .4byte 0x00000517
 _080C3394: .4byte sTrainerCardTextColors
 _080C3398: .4byte 0x085CC35A
 _080C339C: .4byte sTrainerCardStatColors
-	thumb_func_end PrintWinsLossesStringOnCard
+	thumb_func_end PrintHofDebutTimeOnCard
 
-	thumb_func_start PrintLinkResultsNumsOnCard
-PrintLinkResultsNumsOnCard: @ 0x080C33A0
+	thumb_func_start BufferLinkBattleResults
+BufferLinkBattleResults: @ 0x080C33A0
 	push {r4, lr}
 	ldr r4, _080C33F0
 	ldr r1, [r4]
@@ -2837,10 +2837,10 @@ _080C33FC: .4byte 0x00000151
 _080C3400: .4byte 0x00000534
 _080C3404: .4byte 0x00000197
 _080C3408: .4byte 0x00000536
-	thumb_func_end PrintLinkResultsNumsOnCard
+	thumb_func_end BufferLinkBattleResults
 
-	thumb_func_start PrintIdOnCard
-PrintIdOnCard: @ 0x080C340C
+	thumb_func_start PrintLinkBattleResultsOnCard
+PrintLinkBattleResultsOnCard: @ 0x080C340C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r7, _080C3494
@@ -2915,10 +2915,10 @@ _080C34A8: .4byte gTrainerCardData_085CC379
 _080C34AC: .4byte sTrainerCardStatColors
 _080C34B0: .4byte 0x00000151
 _080C34B4: .4byte 0x00000197
-	thumb_func_end PrintIdOnCard
+	thumb_func_end PrintLinkBattleResultsOnCard
 
-	thumb_func_start PrintTradesNumOnCard
-PrintTradesNumOnCard: @ 0x080C34B8
+	thumb_func_start BufferNumTrades
+BufferNumTrades: @ 0x080C34B8
 	push {lr}
 	ldr r0, _080C34DC
 	ldr r1, [r0]
@@ -2940,7 +2940,7 @@ _080C34D8:
 	.align 2, 0
 _080C34DC: .4byte 0x02039988
 _080C34E0: .4byte 0x00000223
-	thumb_func_end PrintTradesNumOnCard
+	thumb_func_end BufferNumTrades
 
 	thumb_func_start PrintTradesStringOnCard
 PrintTradesStringOnCard: @ 0x080C34E4
@@ -3017,8 +3017,8 @@ _080C357C: .4byte sTrainerCardStatColors
 _080C3580: .4byte 0x00000223
 	thumb_func_end PrintTradesStringOnCard
 
-	thumb_func_start PrintUnionNumOnCard
-PrintUnionNumOnCard: @ 0x080C3584
+	thumb_func_start BufferBerryCrushPoints
+BufferBerryCrushPoints: @ 0x080C3584
 	push {lr}
 	ldr r0, _080C35B0
 	ldr r2, [r0]
@@ -3045,7 +3045,7 @@ _080C35B0: .4byte 0x02039988
 _080C35B4: .4byte 0x00000516
 _080C35B8: .4byte 0x0000055C
 _080C35BC: .4byte 0x000002AF
-	thumb_func_end PrintUnionNumOnCard
+	thumb_func_end BufferBerryCrushPoints
 
 	thumb_func_start PrintBerryCrushStringOnCard
 PrintBerryCrushStringOnCard: @ 0x080C35C0
@@ -3111,8 +3111,8 @@ _080C3644: .4byte sTrainerCardStatColors
 _080C3648: .4byte 0x000002AF
 	thumb_func_end PrintBerryCrushStringOnCard
 
-	thumb_func_start PrintBerryCrushNumOnCard
-PrintBerryCrushNumOnCard: @ 0x080C364C
+	thumb_func_start BufferUnionRoomStats
+BufferUnionRoomStats: @ 0x080C364C
 	push {lr}
 	ldr r0, _080C3678
 	ldr r2, [r0]
@@ -3139,7 +3139,7 @@ _080C3674:
 _080C3678: .4byte 0x02039988
 _080C367C: .4byte 0x00000516
 _080C3680: .4byte 0x0000033B
-	thumb_func_end PrintBerryCrushNumOnCard
+	thumb_func_end BufferUnionRoomStats
 
 	thumb_func_start PrintUnionStringOnCard
 PrintUnionStringOnCard: @ 0x080C3684
@@ -3205,8 +3205,8 @@ _080C3708: .4byte sTrainerCardStatColors
 _080C370C: .4byte 0x0000033B
 	thumb_func_end PrintUnionStringOnCard
 
-	thumb_func_start PrintPokeblocksNumOnCard
-PrintPokeblocksNumOnCard: @ 0x080C3710
+	thumb_func_start BufferLinkPokeblocksNum
+BufferLinkPokeblocksNum: @ 0x080C3710
 	push {r4, lr}
 	ldr r4, _080C3748
 	ldr r1, [r4]
@@ -3241,10 +3241,10 @@ _080C3750: .4byte 0x0000053E
 _080C3754: .4byte 0x02021C40
 _080C3758: .4byte 0x00000381
 _080C375C: .4byte 0x085CC3CF
-	thumb_func_end PrintPokeblocksNumOnCard
+	thumb_func_end BufferLinkPokeblocksNum
 
-	thumb_func_start PrintContestStringOnCard
-PrintContestStringOnCard: @ 0x080C3760
+	thumb_func_start PrintPokeblockStringOnCard
+PrintPokeblockStringOnCard: @ 0x080C3760
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	ldr r6, _080C37C4
@@ -3305,10 +3305,10 @@ _080C37DC: .4byte sTrainerCardTextColors
 _080C37E0: .4byte 0x085CC3BF
 _080C37E4: .4byte sTrainerCardStatColors
 _080C37E8: .4byte 0x00000381
-	thumb_func_end PrintContestStringOnCard
+	thumb_func_end PrintPokeblockStringOnCard
 
-	thumb_func_start PrintContestNumOnCard
-PrintContestNumOnCard: @ 0x080C37EC
+	thumb_func_start BufferLinkContestNum
+BufferLinkContestNum: @ 0x080C37EC
 	push {lr}
 	ldr r0, _080C3818
 	ldr r1, [r0]
@@ -3336,10 +3336,10 @@ _080C3818: .4byte 0x02039988
 _080C381C: .4byte 0x00000516
 _080C3820: .4byte 0x0000053C
 _080C3824: .4byte 0x000003C7
-	thumb_func_end PrintContestNumOnCard
+	thumb_func_end BufferLinkContestNum
 
-	thumb_func_start PrintPokeblockStringOnCard
-PrintPokeblockStringOnCard: @ 0x080C3828
+	thumb_func_start PrintContestStringOnCard
+PrintContestStringOnCard: @ 0x080C3828
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	ldr r6, _080C388C
@@ -3400,10 +3400,10 @@ _080C38A4: .4byte sTrainerCardTextColors
 _080C38A8: .4byte 0x085CC3D9
 _080C38AC: .4byte sTrainerCardStatColors
 _080C38B0: .4byte 0x000003C7
-	thumb_func_end PrintPokeblockStringOnCard
+	thumb_func_end PrintContestStringOnCard
 
-	thumb_func_start PrintBattleFacilityNumsOnCard
-PrintBattleFacilityNumsOnCard: @ 0x080C38B4
+	thumb_func_start BufferBattleFacilityStats
+BufferBattleFacilityStats: @ 0x080C38B4
 	push {r4, lr}
 	ldr r4, _080C38D0
 	ldr r1, [r4]
@@ -3477,7 +3477,7 @@ _080C394C: .4byte 0x00000582
 _080C3950: .4byte 0x02021C40
 _080C3954: .4byte 0x0000040D
 _080C3958: .4byte 0x085CC3F8
-	thumb_func_end PrintBattleFacilityNumsOnCard
+	thumb_func_end BufferBattleFacilityStats
 
 	thumb_func_start PrintBattleFacilityStringOnCard
 PrintBattleFacilityStringOnCard: @ 0x080C395C
@@ -3604,8 +3604,8 @@ _080C3A68: .4byte sTrainerCardStatColors
 _080C3A6C: .4byte 0x0000040D
 	thumb_func_end PrintBattleFacilityStringOnCard
 
-	thumb_func_start TrainerCard_PrintPokemonIconsOnCard
-TrainerCard_PrintPokemonIconsOnCard: @ 0x080C3A70
+	thumb_func_start PrintPokemonIconsOnCard
+PrintPokemonIconsOnCard: @ 0x080C3A70
 	push {r4, r5, lr}
 	sub sp, #0x20
 	ldr r1, _080C3AF8
@@ -3678,7 +3678,7 @@ _080C3AFC: .4byte sTrainerCardPokemonIconXOffsets
 _080C3B00: .4byte 0x02039988
 _080C3B04: .4byte 0x00000516
 _080C3B08: .4byte 0x00000574
-	thumb_func_end TrainerCard_PrintPokemonIconsOnCard
+	thumb_func_end PrintPokemonIconsOnCard
 
 	thumb_func_start LoadMonIconGfx
 LoadMonIconGfx: @ 0x080C3B0C
@@ -3784,8 +3784,8 @@ _080C3BDC: .4byte 0x00000454
 _080C3BE0: .4byte 0x00000574
 	thumb_func_end LoadMonIconGfx
 
-	thumb_func_start PrintNameOnCard2
-PrintNameOnCard2: @ 0x080C3BE4
+	thumb_func_start PrintStickersOnCard
+PrintStickersOnCard: @ 0x080C3BE4
 	push {r4, lr}
 	sub sp, #0x14
 	ldr r1, _080C3C60
@@ -3853,7 +3853,7 @@ _080C3C58:
 _080C3C60: .4byte sTrainerCardStickerPaletteSlots
 _080C3C64: .4byte 0x02039988
 _080C3C68: .4byte 0x00000516
-	thumb_func_end PrintNameOnCard2
+	thumb_func_end PrintStickersOnCard
 
 	thumb_func_start LoadStickerGfx
 LoadStickerGfx: @ 0x080C3C6C

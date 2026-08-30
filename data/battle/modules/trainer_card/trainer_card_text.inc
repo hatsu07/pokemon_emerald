@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x085CC32F: trainer_card.s: PrintProfilePhraseOnCard
+	@ pret/pokeemerald-jp direct xref for 0x085CC32F: trainer_card.s: PrintMoneyOnCard
 	.globl gTrainerCardData_085CC32F
 gTrainerCardData_085CC32F: @ 0x085CC32F
 	@ analyzed canonical ROM range 0x085CC32F-0x085CC330
@@ -16,7 +16,7 @@ gText_Rom_5CC331: @ 0x085CC331
 gText_Rom_5CC339: @ 0x085CC339
 	@ Decoded text from ROM range: offset=0x5CC339, size=0x3
 	.string "ひき{EOS}"
-	@ pret/pokeemerald-jp direct xref for 0x085CC33C: trainer_card.s: PrintMoneyOnCard
+	@ pret/pokeemerald-jp direct xref for 0x085CC33C: trainer_card.s: PrintTimeOnCard
 	.globl gTrainerCardData_085CC33C
 gTrainerCardData_085CC33C: @ 0x085CC33C
 	@ analyzed canonical ROM range 0x085CC33C-0x085CC340
