@@ -2,12 +2,12 @@
 # Included from the top-level CMakeLists.txt and intentionally uses its scope.
 
 # BEGIN MATCHING AGBCC ITEM QUANTITY BATCH285
-# Matching compiler binaries stay outside this repository. Pin the sibling
-# pret/agbcc checkout source revision and invoke a repository-owned driver.
+# Pin the repository-local pret/agbcc checkout source revision and invoke a
+# repository-owned driver.
 set(AGBCC_EXPECTED_COMMIT
     "da598c1d918402c42c0c0d7128ba14567f3175e9")
 set(AGBCC_EXTERNAL_DIR
-    "${CMAKE_SOURCE_DIR}/../agbcc"
+    "${CMAKE_SOURCE_DIR}/agbcc"
     CACHE PATH
     "Path to the pinned pret/agbcc checkout")
 
