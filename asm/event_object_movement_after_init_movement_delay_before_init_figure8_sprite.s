@@ -35,66 +35,6 @@
 
 
 
-	thumb_func_start StartSpriteAnimInDirection
-StartSpriteAnimInDirection: @ 0x080946F0
-	push {r4, r5, r6, lr}
-	adds r6, r0, #0
-	adds r5, r1, #0
-	adds r4, r2, #0
-	adds r1, r3, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r5, #0
-	movs r2, #0
-	bl SetAndStartSpriteAnim
-	adds r0, r6, #0
-	adds r1, r4, #0
-	bl SetEventObjectDirection
-	movs r0, #1
-	strh r0, [r5, #0x32]
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	thumb_func_end StartSpriteAnimInDirection
-
-	thumb_func_start MovementAction_StartAnimInDirection_Step0
-MovementAction_StartAnimInDirection_Step0: @ 0x0809471C
-	push {lr}
-	ldrb r2, [r0, #0x18]
-	lsrs r2, r2, #4
-	adds r3, r1, #0
-	adds r3, #0x2a
-	ldrb r3, [r3]
-	bl StartSpriteAnimInDirection
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end MovementAction_StartAnimInDirection_Step0
-
-	thumb_func_start MovementAction_WaitSpriteAnim
-MovementAction_WaitSpriteAnim: @ 0x08094734
-	push {r4, lr}
-	adds r4, r1, #0
-	adds r0, r4, #0
-	bl SpriteAnimEnded
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _08094748
-	movs r0, #0
-	b _0809474E
-_08094748:
-	movs r0, #2
-	strh r0, [r4, #0x32]
-	movs r0, #1
-_0809474E:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end MovementAction_WaitSpriteAnim
-
 	thumb_func_start InitJumpSpecial
 InitJumpSpecial: @ 0x08094754
 	push {r4, r5, lr}
