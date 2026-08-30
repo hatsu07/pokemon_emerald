@@ -35,60 +35,6 @@
 
 
 
-	thumb_func_start MovementAction_WalkLeftAffine_Step0
-MovementAction_WalkLeftAffine_Step0: @ 0x08095170
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	adds r4, r1, #0
-	movs r2, #3
-	movs r3, #1
-	bl do_go_anim
-	adds r2, r4, #0
-	adds r2, #0x2c
-	ldrb r1, [r2]
-	movs r0, #0x7f
-	ands r0, r1
-	strb r0, [r2]
-	adds r0, r4, #0
-	movs r1, #2
-	bl ChangeSpriteAffineAnimIfDifferent
-	adds r0, r5, #0
-	adds r1, r4, #0
-	bl MovementAction_WalkLeftAffine_Step1
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end MovementAction_WalkLeftAffine_Step0
-
-	thumb_func_start MovementAction_WalkLeftAffine_Step1
-MovementAction_WalkLeftAffine_Step1: @ 0x080951A4
-	push {r4, lr}
-	adds r4, r1, #0
-	bl npc_obj_ministep_stop_on_arrival
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _080951B6
-	movs r0, #0
-	b _080951C8
-_080951B6:
-	adds r2, r4, #0
-	adds r2, #0x2c
-	ldrb r0, [r2]
-	movs r1, #0x80
-	orrs r0, r1
-	strb r0, [r2]
-	movs r0, #2
-	strh r0, [r4, #0x32]
-	movs r0, #1
-_080951C8:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end MovementAction_WalkLeftAffine_Step1
-
 	thumb_func_start MovementAction_WalkRightAffine_Step0
 MovementAction_WalkRightAffine_Step0: @ 0x080951D0
 	push {r4, r5, lr}
