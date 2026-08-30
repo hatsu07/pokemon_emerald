@@ -35,30 +35,6 @@
 
 
 
-	thumb_func_start MovementAction_SetFixedPriority_Step0
-MovementAction_SetFixedPriority_Step0: @ 0x08095014
-	ldrb r2, [r0, #3]
-	movs r3, #4
-	orrs r2, r3
-	strb r2, [r0, #3]
-	movs r0, #1
-	strh r0, [r1, #0x32]
-	bx lr
-	.align 2, 0
-	thumb_func_end MovementAction_SetFixedPriority_Step0
-
-	thumb_func_start MovementAction_ClearFixedPriority_Step0
-MovementAction_ClearFixedPriority_Step0: @ 0x08095024
-	ldrb r3, [r0, #3]
-	movs r2, #5
-	rsbs r2, r2, #0
-	ands r2, r3
-	strb r2, [r0, #3]
-	movs r0, #1
-	strh r0, [r1, #0x32]
-	bx lr
-	thumb_func_end MovementAction_ClearFixedPriority_Step0
-
 	thumb_func_start MovementAction_InitAffineAnim_Step0
 MovementAction_InitAffineAnim_Step0: @ 0x08095034
 	push {r4, lr}

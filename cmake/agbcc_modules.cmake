@@ -583,6 +583,10 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_BREAK_OBSTACLES event_object_movement_bre
         "MovementAction_CutTree_Step0=28"
         "MovementAction_CutTree_Step1=36"
         "MovementAction_CutTree_Step2=60")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIXED_PRIORITY event_object_movement_fixed_priority
+    SYMBOL_SIZES
+        "MovementAction_SetFixedPriority_Step0=16"
+        "MovementAction_ClearFixedPriority_Step0=16")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
