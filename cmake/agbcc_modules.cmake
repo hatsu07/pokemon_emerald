@@ -486,6 +486,12 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_WALK_FASTEST event_object_movement_walk_f
         "MovementAction_WalkFastestUp_Step1=32"
         "MovementAction_WalkFastestLeft_Step1=32"
         "MovementAction_WalkFastestRight_Step1=32")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_SLIDE event_object_movement_slide
+    SYMBOL_SIZES
+        "MovementAction_SlideDown_Step1=32"
+        "MovementAction_SlideUp_Step1=32"
+        "MovementAction_SlideLeft_Step1=32"
+        "MovementAction_SlideRight_Step1=32")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
