@@ -6799,7 +6799,7 @@ pokemon_storage_system.s
 080c743c pokemon_storage_system.s sub_080C743C_jp
 080c7470 pokemon_storage_system.s sub_080C7470_jp
 080c74a0 pokemon_storage_system.s PrintChooseBoxMenuInfo
-080c7528 pokemon_storage_system.s sub_080C7528_jp
+080c7528 pokemon_storage_system.s RenderChooseBoxMenuInfoToTiles
 080c7590 pokemon_storage_system.s sub_080C7590
 080c75c4 pokemon_storage_system.s VblankCb_PSS
 080c75f0 pokemon_storage_system.s Cb2_PSS
@@ -6919,7 +6919,7 @@ pokemon_storage_system.s
 080cb948 pokemon_storage_system.s SetMovingMonPriority
 080cb974 pokemon_storage_system.s sub_080CB974
 080cb998 pokemon_storage_system.s sub_080CB998_jp
-080cba54 pokemon_storage_system.s sub_080CBA54_jp
+080cba54 pokemon_storage_system.s DecrementMonIconSpeciesRefCount
 080cbaa4 pokemon_storage_system.s sub_080CBAA4_jp
 080cbb88 pokemon_storage_system.s DestroyBoxMonIcon
 080cbba0 pokemon_storage_system.s sub_080CBBA0_jp

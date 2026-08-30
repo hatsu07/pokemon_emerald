@@ -1494,7 +1494,7 @@ _080C7380:
 	adds r0, r7, #0
 	movs r1, #5
 	movs r2, #3
-	bl sub_080C7528
+	bl RenderChooseBoxMenuInfoToTiles
 	add sp, #0x3c
 	pop {r3}
 	mov r8, r3
@@ -1679,7 +1679,7 @@ _080C74EC:
 	adds r0, r0, r4
 	movs r1, #0
 	movs r2, #1
-	bl sub_080C7528
+	bl RenderChooseBoxMenuInfoToTiles
 	ldr r0, [r5]
 	adds r0, r0, r4
 	adds r1, r7, #0
@@ -1690,7 +1690,7 @@ _080C74EC:
 	adds r0, r0, r4
 	movs r1, #3
 	movs r2, #3
-	bl sub_080C7528
+	bl RenderChooseBoxMenuInfoToTiles
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -1698,8 +1698,8 @@ _080C74EC:
 _080C7524: .4byte 0x020399A4
 	thumb_func_end PrintChooseBoxMenuInfo
 
-	thumb_func_start sub_080C7528
-sub_080C7528: @ 0x080C7528
+	thumb_func_start RenderChooseBoxMenuInfoToTiles
+RenderChooseBoxMenuInfoToTiles: @ 0x080C7528
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -1748,7 +1748,7 @@ sub_080C7528: @ 0x080C7528
 	.align 2, 0
 _080C7588: .4byte 0x020399A4
 _080C758C: .4byte 0x06010000
-	thumb_func_end sub_080C7528
+	thumb_func_end RenderChooseBoxMenuInfoToTiles
 
 	thumb_func_start SpriteCB_ChooseBoxArrow
 SpriteCB_ChooseBoxArrow: @ 0x080C7590
@@ -10271,8 +10271,8 @@ _080CBA4C: .4byte 0x06010000
 _080CBA50: .4byte 0x04000080
 	thumb_func_end TryLoadMonIconTiles
 
-	thumb_func_start sub_080CBA54
-sub_080CBA54: @ 0x080CBA54
+	thumb_func_start DecrementMonIconSpeciesRefCount
+DecrementMonIconSpeciesRefCount: @ 0x080CBA54
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -10313,7 +10313,7 @@ _080CBA9E:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080CBA54
+	thumb_func_end DecrementMonIconSpeciesRefCount
 
 	thumb_func_start RemoveSpeciesFromIconList
 RemoveSpeciesFromIconList: @ 0x080CBAA4
@@ -10411,7 +10411,7 @@ _080CBB68: .4byte 0x000003FF
 _080CBB6C: .4byte 0xFFFFFC00
 _080CBB70:
 	adds r0, r6, #0
-	bl sub_080CBA54
+	bl DecrementMonIconSpeciesRefCount
 _080CBB76:
 	movs r0, #0
 _080CBB78:
@@ -10430,7 +10430,7 @@ DestroyBoxMonIcon: @ 0x080CBB88
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
-	bl sub_080CBA54
+	bl DecrementMonIconSpeciesRefCount
 	adds r0, r4, #0
 	bl DestroySprite
 	pop {r4}
