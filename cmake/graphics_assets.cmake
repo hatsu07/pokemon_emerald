@@ -59,6 +59,7 @@ list(APPEND GRAPHICS_RELATIVE_OUTPUTS
 set(LZ77_SEMANTIC_EXACT_MANIFEST
     "${CMAKE_SOURCE_DIR}/assets/lz77_semantic_exact/png8_build6_manifest.json")
 set(LZ77_SEMANTIC_EXACT_OUTPUTS
+    "build/graphics/priority_a/frontier_pass/bg.4bpp.lz"
     "build/graphics/berry_crush/crusher_base_rom_exact.4bpp.lz"
     "build/graphics/berry_crush/impact_rom_exact.4bpp.lz"
     "build/graphics/berry_crush/sparkle_rom_exact.4bpp.lz"
@@ -345,6 +346,7 @@ set(LZ77_SEMANTIC_EXACT_OUTPUTS
     "build/graphics/types/move_types_rom_exact.4bpp.lz"
 )
 set(LZ77_SEMANTIC_PNG_SOURCES
+    "${CMAKE_SOURCE_DIR}/graphics/priority_a/frontier_pass/bg.png"
     "${CMAKE_SOURCE_DIR}/graphics/berry_crush/crusher_base.png"
     "${CMAKE_SOURCE_DIR}/graphics/berry_crush/impact.png"
     "${CMAKE_SOURCE_DIR}/graphics/berry_crush/sparkle.png"
@@ -648,6 +650,10 @@ list(APPEND GRAPHICS_RELATIVE_OUTPUTS
     ${LZ77_SEMANTIC_EXACT_OUTPUTS}
     ${LZ77_SEMANTIC_BUILD_INPUTS})
 # END SEMANTIC156 EXACT LZ77 CONFIG
+# BEGIN FRONTIER PASS EDITABLE BG PALETTE OUTPUT
+list(APPEND GRAPHICS_RELATIVE_OUTPUTS
+    "build/graphics/priority_a/frontier_pass/bg.gbapal")
+# END FRONTIER PASS EDITABLE BG PALETTE OUTPUT
 
 # BEGIN STORAGE DEFAULT WALLPAPERS 0-6 BATCH20 OUTPUT REGISTRATION
 list(APPEND GRAPHICS_RELATIVE_OUTPUTS
@@ -1129,6 +1135,21 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
             VERBATIM)
     # END SEMANTIC156 EXACT LZ77 PIPELINE
+    # BEGIN FRONTIER PASS EDITABLE BG PALETTE PIPELINE
+    elseif("${RELATIVE_OUTPUT}" STREQUAL "build/graphics/priority_a/frontier_pass/bg.gbapal")
+        add_custom_command(
+            OUTPUT "${OUTPUT_ABS}"
+            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
+            COMMAND "${Python3_EXECUTABLE}"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/u16_text_to_binary.py"
+                --expected-words 224
+                "${CMAKE_SOURCE_DIR}/graphics/priority_a/frontier_pass/bg.gbapal.u16"
+                "${OUTPUT_ABS}"
+            DEPENDS
+                "${CMAKE_SOURCE_DIR}/graphics/priority_a/frontier_pass/bg.gbapal.u16"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/u16_text_to_binary.py"
+            VERBATIM)
+    # END FRONTIER PASS EDITABLE BG PALETTE PIPELINE
     # BEGIN TRAINER CARD EDITABLE THEME PALETTE PIPELINE
     elseif("${RELATIVE_OUTPUT}" MATCHES "^build/graphics/trainer_card/(frlg/)?(green|blue|bronze|copper|silver|gold)[.]gbapal$")
         set(TC_PAL_SUBDIR "${CMAKE_MATCH_1}")

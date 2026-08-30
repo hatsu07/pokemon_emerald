@@ -602,7 +602,7 @@ _080C4EB4: .4byte gFrontierPassMapAndCardZooming_Tilemap
 _080C4EB8: .4byte 0x02039990
 _080C4EBC: .4byte gFrontierPassMapAndCardZoomedOut_Tilemap
 _080C4EC0: .4byte gFrontierPassBattleRecord_Tilemap
-_080C4EC4: .4byte gFrontierPassData_085469A4
+_080C4EC4: .4byte gFrontierPassBg_Gfx
 _080C4EC8: .4byte gFrontierPassMapAndCard_Gfx
 .LInitFrontierPass_Case7:
 	bl free_temp_tile_data_buffers_if_possible
@@ -682,7 +682,7 @@ _080C4F70:
 	movs r0, #1
 	b _080C4FFC
 	.align 2, 0
-_080C4F78: .4byte gFrontierPassData_085467E4
+_080C4F78: .4byte gFrontierPassBg_Pal
 _080C4F7C: .4byte 0x0203998C
 .LInitFrontierPass_Case9:
 	movs r1, #0x82
@@ -2599,7 +2599,7 @@ _080C5F04:
 	bl CopyBgTilemapBufferToVram
 	b _080C5F80
 	.align 2, 0
-_080C5F0C: .4byte gFrontierPassData_085467E4
+_080C5F0C: .4byte gFrontierPassBg_Pal
 _080C5F10: .4byte gFrontierPassMapScreen_Tilemap
 .LInitFrontierMap_Case6:
 	movs r1, #0x82

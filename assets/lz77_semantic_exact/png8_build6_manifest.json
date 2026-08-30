@@ -1,6 +1,14 @@
 {
   "format": "pokemon-emerald-jp-lz77-semantic-exact-v2",
   "entries": {
+      "build/graphics/priority_a/frontier_pass/bg.4bpp.lz": {
+        "height": 256,
+        "key": "085469A4",
+        "semantic_role": "background_gfx",
+        "source": "graphics/priority_a/frontier_pass/bg.png",
+        "source_kind": "png",
+        "width": 128
+      },
     "build/graphics/berry_crush/crusher_base_rom_exact.4bpp.lz": {
       "key": "082C6C14",
       "source_kind": "png",
