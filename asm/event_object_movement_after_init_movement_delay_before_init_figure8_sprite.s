@@ -2,115 +2,11 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start MovementAction_Delay_Step1
-MovementAction_Delay_Step1: @ 0x08093D08
-	push {lr}
-	ldrh r0, [r1, #0x34]
-	subs r0, #1
-	strh r0, [r1, #0x34]
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	beq _08093D1A
-	movs r0, #0
-	b _08093D20
-_08093D1A:
-	movs r0, #2
-	strh r0, [r1, #0x32]
-	movs r0, #1
-_08093D20:
-	pop {r1}
-	bx r1
-	thumb_func_end MovementAction_Delay_Step1
 
-	thumb_func_start MovementAction_Delay1_Step0
-MovementAction_Delay1_Step0: @ 0x08093D24
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	adds r4, r1, #0
-	adds r0, r4, #0
-	movs r1, #1
-	bl InitMovementDelay
-	adds r0, r5, #0
-	adds r1, r4, #0
-	bl MovementAction_Delay_Step1
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end MovementAction_Delay1_Step0
 
-	thumb_func_start MovementAction_Delay2_Step0
-MovementAction_Delay2_Step0: @ 0x08093D44
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	adds r4, r1, #0
-	adds r0, r4, #0
-	movs r1, #2
-	bl InitMovementDelay
-	adds r0, r5, #0
-	adds r1, r4, #0
-	bl MovementAction_Delay_Step1
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end MovementAction_Delay2_Step0
 
-	thumb_func_start MovementAction_Delay4_Step0
-MovementAction_Delay4_Step0: @ 0x08093D64
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	adds r4, r1, #0
-	adds r0, r4, #0
-	movs r1, #4
-	bl InitMovementDelay
-	adds r0, r5, #0
-	adds r1, r4, #0
-	bl MovementAction_Delay_Step1
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end MovementAction_Delay4_Step0
 
-	thumb_func_start MovementAction_Delay8_Step0
-MovementAction_Delay8_Step0: @ 0x08093D84
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	adds r4, r1, #0
-	adds r0, r4, #0
-	movs r1, #8
-	bl InitMovementDelay
-	adds r0, r5, #0
-	adds r1, r4, #0
-	bl MovementAction_Delay_Step1
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end MovementAction_Delay8_Step0
 
-	thumb_func_start MovementAction_Delay16_Step0
-MovementAction_Delay16_Step0: @ 0x08093DA4
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	adds r4, r1, #0
-	adds r0, r4, #0
-	movs r1, #0x10
-	bl InitMovementDelay
-	adds r0, r5, #0
-	adds r1, r4, #0
-	bl MovementAction_Delay_Step1
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end MovementAction_Delay16_Step0
 
 	thumb_func_start MovementAction_WalkFastDown_Step0
 MovementAction_WalkFastDown_Step0: @ 0x08093DC4
