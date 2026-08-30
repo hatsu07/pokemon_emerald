@@ -143,73 +143,34 @@ sTrainerCardStickers_Gfx:
 	@ pret/pokeemerald-jp direct xref for 0x08545390: trainer_card.s: LoadCardGfx
 	.globl gHoennTrainerCardFront_Tilemap
 gHoennTrainerCardFront_Tilemap: @ 0x08545390
-	@ confirmed GBA LZ77 stream: compressed=0x19E, decompressed=0x4B0
-	@ analyzed canonical ROM range 0x08545390-0x0854552F
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/trainer_card/front.tilemap.lz"
 	.byte 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08545530: trainer_card.s: LoadCardGfx
 	.globl gKantoTrainerCardFront_Tilemap
 gKantoTrainerCardFront_Tilemap: @ 0x08545530
-	@ confirmed GBA LZ77 stream: compressed=0x1B6, decompressed=0x4B0
-	@ analyzed canonical ROM range 0x08545530-0x085456E7
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/trainer_card/frlg/front.tilemap.lz"
 	.byte 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085456E8: trainer_card.s: LoadCardGfx
 	.globl gHoennTrainerCardBack_Tilemap
 gHoennTrainerCardBack_Tilemap: @ 0x085456E8
-	@ confirmed GBA LZ77 stream: compressed=0xDB, decompressed=0x4B0
-	@ analyzed canonical ROM range 0x085456E8-0x085457C3
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/trainer_card/back.tilemap.lz"
 	.byte 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085457C4: trainer_card.s: LoadCardGfx
 	.globl gKantoTrainerCardBack_Tilemap
 gKantoTrainerCardBack_Tilemap: @ 0x085457C4
-	@ confirmed GBA LZ77 stream: compressed=0x129, decompressed=0x4B0
-	@ analyzed canonical ROM range 0x085457C4-0x085458EF
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/trainer_card/frlg/back.tilemap.lz"
 	.byte 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085458F0: trainer_card.s: LoadCardGfx
 	.globl gHoennTrainerCardFrontLink_Tilemap
 gHoennTrainerCardFrontLink_Tilemap: @ 0x085458F0
-	@ confirmed GBA LZ77 stream: compressed=0x17E, decompressed=0x4B0
-	@ analyzed canonical ROM range 0x085458F0-0x08545A6F
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/trainer_card/front_link.tilemap.lz"
 	.byte 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08545A70: trainer_card.s: LoadCardGfx
 	.globl gKantoTrainerCardFrontLink_Tilemap
 gKantoTrainerCardFrontLink_Tilemap: @ 0x08545A70
-	@ confirmed GBA LZ77 stream: compressed=0x189, decompressed=0x4B0
-	@ analyzed canonical ROM range 0x08545A70-0x08545BFB
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/trainer_card/frlg/front_link.tilemap.lz"
 	.byte 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08545BFC: trainer_card.s: LoadCardGfx
 	.globl gHoennTrainerCardBg_Tilemap
 gHoennTrainerCardBg_Tilemap: @ 0x08545BFC
-	@ confirmed GBA LZ77 stream: compressed=0x95, decompressed=0x4B0
-	@ analyzed canonical ROM range 0x08545BFC-0x08545C93
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/trainer_card/bg.tilemap.lz"
 	.byte 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08545C94: trainer_card.s: LoadCardGfx
 	.globl gKantoTrainerCardBg_Tilemap
 gKantoTrainerCardBg_Tilemap: @ 0x08545C94
-	@ confirmed GBA LZ77 stream: compressed=0x95, decompressed=0x4B0
-	@ analyzed canonical ROM range 0x08545C94-0x0854610B
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/trainer_card/frlg/bg.tilemap.lz"
 	@ 3-byte alignment padding after the compressed Kanto background tilemap.
 	.byte 0x00, 0x00, 0x00
@@ -227,77 +188,52 @@ gKantoTrainerCardBg_Tilemap: @ 0x08545C94
 	.incbin "build/graphics/trainer_card/gold.gbapal"
 	.incbin "build/graphics/trainer_card/frlg/gold.gbapal"
 
-	@ pret/pokeemerald-jp direct xref for 0x0854610C: trainer_card.s: SetCardBgsAndPals
 	.globl sHoennTrainerCardFemaleBg_Pal
 sHoennTrainerCardFemaleBg_Pal: @ 0x0854610C
-	@ analyzed canonical ROM range 0x0854610C-0x0854612B
 	.incbin "build/graphics/trainer_card/female_bg.gbapal"
-	@ pret/pokeemerald-jp direct xref for 0x0854612C: trainer_card.s: SetCardBgsAndPals
 	.globl sKantoTrainerCardFemaleBg_Pal
 sKantoTrainerCardFemaleBg_Pal: @ 0x0854612C
-	@ analyzed canonical ROM range 0x0854612C-0x0854614B
 	.incbin "build/graphics/trainer_card/frlg/female_bg.gbapal"
-	@ pret/pokeemerald-jp direct xref for 0x0854614C: trainer_card.s: SetCardBgsAndPals
 	.globl sHoennTrainerCardBadges_Pal
 sHoennTrainerCardBadges_Pal: @ 0x0854614C
-	@ analyzed canonical ROM range 0x0854614C-0x0854616B
 	.incbin "build/graphics/trainer_card/badges.gbapal"
-	@ pret/pokeemerald-jp direct xref for 0x0854616C: trainer_card.s: SetCardBgsAndPals
 	.globl sKantoTrainerCardBadges_Pal
 sKantoTrainerCardBadges_Pal: @ 0x0854616C
-	@ analyzed canonical ROM range 0x0854616C-0x0854618B
 	.incbin "build/graphics/trainer_card/frlg/badges.gbapal"
-	@ pret/pokeemerald-jp direct xref for 0x0854618C: trainer_card.s: SetCardBgsAndPals
 	.globl sTrainerCardStar_Pal
 sTrainerCardStar_Pal: @ 0x0854618C
-	@ analyzed canonical ROM range 0x0854618C-0x085461AB
 	.incbin "build/graphics/trainer_card/star.gbapal"
-	@ pret/pokeemerald-jp direct xref for 0x085461AC: trainer_card.s: LoadStickerGfx
 	.globl sTrainerCardSticker1_Pal
 sTrainerCardSticker1_Pal: @ 0x085461AC
-	@ analyzed canonical ROM range 0x085461AC-0x085461CB
 	.incbin "build/graphics/trainer_card/frlg/stickers1.gbapal"
-	@ pret/pokeemerald-jp direct xref for 0x085461CC: trainer_card.s: LoadStickerGfx
 	.globl sTrainerCardSticker2_Pal
 sTrainerCardSticker2_Pal: @ 0x085461CC
-	@ analyzed canonical ROM range 0x085461CC-0x085461EB
 	.incbin "build/graphics/trainer_card/frlg/stickers2.gbapal"
-	@ pret/pokeemerald-jp direct xref for 0x085461EC: trainer_card.s: LoadStickerGfx
 	.globl sTrainerCardSticker3_Pal
 sTrainerCardSticker3_Pal: @ 0x085461EC
-	@ analyzed canonical ROM range 0x085461EC-0x0854620B
 	.incbin "build/graphics/trainer_card/frlg/stickers3.gbapal"
-	@ pret/pokeemerald-jp direct xref for 0x0854620C: trainer_card.s: LoadStickerGfx
 	.globl sTrainerCardSticker4_Pal
 sTrainerCardSticker4_Pal: @ 0x0854620C
-	@ analyzed canonical ROM range 0x0854620C-0x0854622B
 	.incbin "build/graphics/trainer_card/frlg/stickers4.gbapal"
-	@ semantic exact asset for 0x0854622C: sHoennTrainerCardBadges_Gfx
 	.globl sHoennTrainerCardBadges_Gfx
 sHoennTrainerCardBadges_Gfx:
 	.incbin "build/graphics/trainer_card/badges.4bpp.lz"
 	.if (. - sHoennTrainerCardBadges_Gfx) != 0x248
 	.error "sHoennTrainerCardBadges_Gfx compressed size mismatch"
 	.endif
-	@ semantic exact asset for 0x08546474: sKantoTrainerCardBadges_Gfx
 	.globl sKantoTrainerCardBadges_Gfx
 sKantoTrainerCardBadges_Gfx:
 	.incbin "build/graphics/trainer_card/frlg/badges.4bpp.lz"
 	.if (. - sKantoTrainerCardBadges_Gfx) != 0x2A0
 	.error "sKantoTrainerCardBadges_Gfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x08546714: trainer_card.s: InitBgsAndWindows
 	.globl sTrainerCardBgTemplates
 sTrainerCardBgTemplates: @ 0x08546714
-	@ analyzed canonical ROM range 0x08546714-0x08546723
 	.2byte 0x25B0, 0x0000, 0x01D9, 0x0000, 0x31E2, 0x0000, 0x11F3, 0x0030
-	@ pret/pokeemerald-jp direct xref for 0x08546724: trainer_card.s: InitBgsAndWindows
 	.globl sTrainerCardWindowTemplates
 sTrainerCardWindowTemplates: @ 0x08546724
-	@ analyzed canonical ROM range 0x08546724-0x08546743
 	.2byte 0x0401, 0x160F, 0x0F04, 0x0241, 0x0101, 0x1B01, 0x0F12, 0x0001
 	.2byte 0x1303, 0x0905, 0x080A, 0x0150, 0x00FF, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x08546744: trainer_card.s: SetCardBgsAndPals
 @ Semantic aliases for the five Hoenn and five Kanto 3-palette card themes.
 @ These are zero-byte aliases into the existing ROM-exact palette region.
 .globl gHoennTrainerCardGreen_Pal
@@ -323,35 +259,27 @@ sTrainerCardWindowTemplates: @ 0x08546724
 
 	.globl sHoennTrainerCardPals
 sHoennTrainerCardPals: @ 0x08546744
-	@ analyzed canonical ROM range 0x08546744-0x08546757
-	@ pointer/nullable table
 	.4byte gHoennTrainerCardGreen_Pal
 	.4byte sHoennTrainerCardBronze_Pal
 	.4byte sHoennTrainerCardCopper_Pal
 	.4byte sHoennTrainerCardSilver_Pal
 	.4byte sHoennTrainerCardGold_Pal
-	@ pret/pokeemerald-jp direct xref for 0x08546758: trainer_card.s: SetCardBgsAndPals
 	.globl sKantoTrainerCardPals
 sKantoTrainerCardPals: @ 0x08546758
-	@ analyzed canonical ROM range 0x08546758-0x0854676B
-	@ pointer/nullable table
 	.4byte gKantoTrainerCardBlue_Pal
 	.4byte sKantoTrainerCardGreen_Pal
 	.4byte sKantoTrainerCardBronze_Pal
 	.4byte sKantoTrainerCardSilver_Pal
 	.4byte sKantoTrainerCardGold_Pal
-	@ pret/pokeemerald-jp direct xref for 0x0854676C: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintPokeblockStringOnCard, PrintLinkBattleResultsOnCard, PrintTimeOnCard (+10 more)
 	.globl sTrainerCardTextColors
 sTrainerCardTextColors:
 	@ Text colors used for normal Trainer Card text.
 	.byte 0x00, 0x02, 0x03
-	@ pret/pokeemerald-jp direct xref for 0x0854676F: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintPokeblockStringOnCard, PrintLinkBattleResultsOnCard, PrintContestStringOnCard (+3 more)
 	.globl sTrainerCardStatColors
 sTrainerCardStatColors: @ 0x0854676F
 	@ Text colors used for highlighted Trainer Card statistics.
 	.byte 0x00, 0x04, 0x05
 	.byte 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08546775: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintPokeblockStringOnCard, PrintLinkBattleResultsOnCard, PrintTimeOnCard (+9 more)
 	.globl sTrainerCardFontIds
 sTrainerCardFontIds: @ 0x08546775
 @ Font IDs used by Trainer Card text printers.
@@ -363,7 +291,6 @@ sTrainerPicOffset: @ 0x08546778
 	@ Trainer portrait X/Y offsets by card origin and gender.
 	.byte 13, 4, 13, 4 @ Kanto: male/female {x,y}
 	.byte 1, 0, 1, 0   @ Hoenn: male/female {x,y}
-	@ pret/pokeemerald-jp direct xref for 0x08546780: trainer_card.s: CreateTrainerCardTrainerPic
 	.globl sTrainerPicFacilityClass
 sTrainerPicFacilityClass: @ 0x08546780
 	@ Facility classes by card type and gender: FRLG, RS, Emerald.
@@ -379,52 +306,33 @@ sTrainerCardFlipTasks: @ 0x08546788
 	.4byte Task_SetCardFlipped
 	.4byte Task_AnimateCardFlipUp
 	.4byte Task_EndCardFlip
-	@ pret/pokeemerald-jp direct xref for 0x085467A0: trainer_card.s: PrintNameOnCardFront
 	.globl sTrainerCardNameXByLayout
 sTrainerCardNameXByLayout: @ 0x085467A0
-	@ analyzed canonical ROM range 0x085467A0-0x085467A1
 	.byte 0x3C, 0x2D
-	@ pret/pokeemerald-jp direct xref for 0x085467A2: trainer_card.s: PrintNameOnCardFront
 	.globl sTrainerCardNameYByLayout
 sTrainerCardNameYByLayout: @ 0x085467A2
-	@ analyzed canonical ROM range 0x085467A2-0x085467A3
 	.byte 0x1E, 0x22
-	@ pret/pokeemerald-jp direct xref for 0x085467A4: trainer_card.s: PrintTimeOnCard
 	.globl sTimeColonTextColors
 sTimeColonTextColors: @ 0x085467A4
-	@ analyzed canonical ROM range 0x085467A4-0x085467AB
-	@ pointer/nullable table
 	.4byte sTrainerCardTextColors @ +0x0
 	.4byte sTrainerCardStatColors + 0x3 @ +0x4
-	@ pret/pokeemerald-jp direct xref for 0x085467AC: trainer_card.s: PrintTimeOnCard
 	.globl sTrainerCardTimeHoursXByLayout
 sTrainerCardTimeHoursXByLayout: @ 0x085467AC
-	@ analyzed canonical ROM range 0x085467AC-0x085467AD
 	.byte 0x60, 0x46
-	@ pret/pokeemerald-jp direct xref for 0x085467AE: trainer_card.s: PrintTimeOnCard
 	.globl sTrainerCardTimeColonXByLayout
 sTrainerCardTimeColonXByLayout: @ 0x085467AE
-	@ analyzed canonical ROM range 0x085467AE-0x085467AF
 	.byte 0x78, 0x5E
-	@ pret/pokeemerald-jp direct xref for 0x085467B0: trainer_card.s: PrintTimeOnCard
 	.globl sTrainerCardTimeMinutesXByLayout
 sTrainerCardTimeMinutesXByLayout: @ 0x085467B0
-	@ analyzed canonical ROM range 0x085467B0-0x085467B1
 	.byte 0x80, 0x66
-	@ pret/pokeemerald-jp direct xref for 0x085467B2: trainer_card.s: PrintTimeOnCard
 	.globl sTrainerCardTimeYByLayout
 sTrainerCardTimeYByLayout: @ 0x085467B2
-	@ analyzed canonical ROM range 0x085467B2-0x085467B3
 	.byte 0x58, 0x5A
-	@ pret/pokeemerald-jp direct xref for 0x085467B4: trainer_card.s: PrintProfilePhraseOnCard
 	.globl sProfilePhraseLine1YByLayout
 sProfilePhraseLine1YByLayout: @ 0x085467B4
-	@ analyzed canonical ROM range 0x085467B4-0x085467B5
 	.byte 0x73, 0x69
-	@ pret/pokeemerald-jp direct xref for 0x085467B6: trainer_card.s: PrintProfilePhraseOnCard
 	.globl sProfilePhraseLine2YByLayout
 sProfilePhraseLine2YByLayout: @ 0x085467B6
-	@ analyzed canonical ROM range 0x085467B6-0x085467B7
 	.byte 0x82, 0x78
 	.globl sText_HofTime
 .elseif .L__merged_file_select_86f1543a12f3 == 3
@@ -438,10 +346,8 @@ sText_HofTime: @ 0x085467B8
 	.if (. - sText_HofTime) < 0x9
 	.space 0x9 - (. - sText_HofTime)
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085467C1: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintPokeblockStringOnCard, PrintLinkBattleResultsOnCard, PrintContestStringOnCard (+3 more)
 	.globl sTrainerCardStatLabelXByLayout
 sTrainerCardStatLabelXByLayout: @ 0x085467C1
-	@ analyzed canonical ROM range 0x085467C1-0x085467C3
 	.byte 0x0A, 0x10, 0x00
 	.globl sTrainerCardLinkBattleTypeTexts
 	sTrainerCardLinkBattleTypeTexts: @ 0x085467C4
@@ -449,27 +355,22 @@ sTrainerCardStatLabelXByLayout: @ 0x085467C1
 	.4byte gText_LinkBattles
 	.4byte gText_LinkCableBattles
 	.4byte gText_LinkBattles
-	@ pret/pokeemerald-jp direct xref for 0x085467D0: trainer_card.s: PrintPokemonIconsOnCard
 	.globl sTrainerCardPokemonIconPaletteSlots
 sTrainerCardPokemonIconPaletteSlots: @ 0x085467D0
 	@ Palette slots used by the six party Pokémon icons.
 	.byte 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A
-	@ pret/pokeemerald-jp direct xref for 0x085467D6: trainer_card.s: PrintPokemonIconsOnCard
 	.globl sTrainerCardPokemonIconXOffsets
 sTrainerCardPokemonIconXOffsets: @ 0x085467D6
 	@ X offsets used by the six party Pokémon icons.
 	.byte 0x00, 0x04, 0x08, 0x0C, 0x10, 0x14
-	@ pret/pokeemerald-jp direct xref for 0x085467DC: trainer_card.s: PrintStickersOnCard
 	.globl sTrainerCardStickerPaletteSlots
 sTrainerCardStickerPaletteSlots: @ 0x085467DC
 	@ OBJ palette slots used by the four Trainer Card stickers.
 	.byte 0x0B, 0x0C, 0x0D, 0x0E
-	@ pret/pokeemerald-jp direct xref for 0x085467E0: trainer_card.s: DrawStarsAndBadgesOnCard
 	.globl sTrainerCardStarsAndBadgesYOffsets
 sTrainerCardStarsAndBadgesYOffsets: @ 0x085467E0
 	@ Y offsets used when drawing Trainer Card stars and badges.
 	.byte 0x07, 0x07, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085467E4: frontier_pass.s: InitFrontierMap, InitFrontierPass
 	.globl gFrontierPassData_085467E4
 gFrontierPassData_085467E4: @ 0x085467E4
 	@ analyzed canonical ROM range 0x085467E4-0x085469A3
