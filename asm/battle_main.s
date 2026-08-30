@@ -10146,7 +10146,7 @@ _0803B7F4: .4byte 0x02023D08
 _0803B7F8: .4byte 0x020240A8
 _0803B7FC:
 	ldrh r0, [r1, #0x2e]
-	bl sub_080D6CF8
+	bl ItemId_GetHoldEffect
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
 _0803B806:
@@ -12615,11 +12615,11 @@ _0803CC68: .4byte 0x082FA6B6
 _0803CC6C: .4byte 0x020240A8
 _0803CC70:
 	ldrh r0, [r4, #0x2e]
-	bl sub_080D6CF8
+	bl ItemId_GetHoldEffect
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	ldrh r0, [r4, #0x2e]
-	bl sub_080D6D1C
+	bl ItemId_GetHoldEffectParam
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 _0803CC84:
@@ -12726,11 +12726,11 @@ _0803CD54: .4byte 0x082FA6B6
 _0803CD58: .4byte 0x020240A8
 _0803CD5C:
 	ldrh r0, [r4, #0x2e]
-	bl sub_080D6CF8
+	bl ItemId_GetHoldEffect
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
 	ldrh r0, [r4, #0x2e]
-	bl sub_080D6D1C
+	bl ItemId_GetHoldEffectParam
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 _0803CD70:
@@ -15987,7 +15987,7 @@ _0803E88C: .4byte 0x02023D28
 _0803E890: .4byte 0x020240A8
 _0803E894:
 	ldrh r0, [r1, #0x2e]
-	bl sub_080D6CF8
+	bl ItemId_GetHoldEffect
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 _0803E89E:

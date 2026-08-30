@@ -6655,7 +6655,7 @@ _080EFF22:
 	ldrh r0, [r1]
 	cmp r0, #0
 	beq _080EFF42
-	bl sub_080D6CD4
+	bl ItemId_GetPrice
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	adds r1, r6, #0

@@ -182,7 +182,7 @@ CheckBagHasItem: @ 0x080D5F3C
 	lsls r1, r1, #0x10
 	lsrs r5, r1, #0x10
 	adds r0, r7, #0
-	bl ItemId_GetImportance
+	bl ItemId_GetPocket
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080D5FCE
@@ -210,7 +210,7 @@ _080D5F7C:
 	b _080D5FD0
 _080D5F80:
 	adds r0, r7, #0
-	bl ItemId_GetImportance
+	bl ItemId_GetPocket
 	subs r0, #1
 	lsls r0, r0, #0x18
 	movs r6, #0
@@ -307,7 +307,7 @@ CheckBagHasSpace: @ 0x080D6018
 	mov r8, r0
 	lsls r1, r1, #0x10
 	lsrs r5, r1, #0x10
-	bl ItemId_GetImportance
+	bl ItemId_GetPocket
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080D611E
@@ -332,7 +332,7 @@ _080D6050:
 _080D6060: .4byte 0x00004004
 _080D6064:
 	mov r0, r8
-	bl ItemId_GetImportance
+	bl ItemId_GetPocket
 	subs r0, #1
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -462,7 +462,7 @@ AddBagItem: @ 0x080D6140
 	mov sb, r0
 	lsls r1, r1, #0x10
 	lsrs r5, r1, #0x10
-	bl ItemId_GetImportance
+	bl ItemId_GetPocket
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080D6164
@@ -490,7 +490,7 @@ _080D617C:
 _080D618C: .4byte 0x00004004
 _080D6190:
 	mov r0, sb
-	bl ItemId_GetImportance
+	bl ItemId_GetPocket
 	subs r0, #1
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -652,7 +652,7 @@ RemoveBagItem: @ 0x080D62BC
 	lsls r1, r1, #0x10
 	lsrs r7, r1, #0x10
 	movs r4, #0
-	bl ItemId_GetImportance
+	bl ItemId_GetPocket
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080D6350
@@ -680,7 +680,7 @@ _080D62F8:
 _080D6308: .4byte 0x00004004
 _080D630C:
 	mov r0, r8
-	bl ItemId_GetImportance
+	bl ItemId_GetPocket
 	subs r0, #1
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -873,7 +873,7 @@ GetPocketByItemId: @ 0x080D6480
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl ItemId_GetImportance
+	bl ItemId_GetPocket
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r1}
@@ -1501,7 +1501,7 @@ CountTotalItemQuantityInBag: @ 0x080D68D4
 	lsrs r6, r0, #0x10
 	movs r7, #0
 	adds r0, r6, #0
-	bl ItemId_GetImportance
+	bl ItemId_GetPocket
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x15
 	ldr r1, _080D6920
@@ -2008,8 +2008,8 @@ ItemId_GetName: @ 0x080D6C8C
 _080D6CAC: .4byte 0x0855CEE8
 	thumb_func_end ItemId_GetName
 
-	thumb_func_start sub_080D6CB0
-sub_080D6CB0: @ 0x080D6CB0
+	thumb_func_start ItemId_GetId
+ItemId_GetId: @ 0x080D6CB0
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2027,10 +2027,10 @@ sub_080D6CB0: @ 0x080D6CB0
 	bx r1
 	.align 2, 0
 _080D6CD0: .4byte 0x0855CEE8
-	thumb_func_end sub_080D6CB0
+	thumb_func_end ItemId_GetId
 
-	thumb_func_start sub_080D6CD4
-sub_080D6CD4: @ 0x080D6CD4
+	thumb_func_start ItemId_GetPrice
+ItemId_GetPrice: @ 0x080D6CD4
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2048,10 +2048,10 @@ sub_080D6CD4: @ 0x080D6CD4
 	bx r1
 	.align 2, 0
 _080D6CF4: .4byte 0x0855CEE8
-	thumb_func_end sub_080D6CD4
+	thumb_func_end ItemId_GetPrice
 
-	thumb_func_start sub_080D6CF8
-sub_080D6CF8: @ 0x080D6CF8
+	thumb_func_start ItemId_GetHoldEffect
+ItemId_GetHoldEffect: @ 0x080D6CF8
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2069,10 +2069,10 @@ sub_080D6CF8: @ 0x080D6CF8
 	bx r1
 	.align 2, 0
 _080D6D18: .4byte 0x0855CEE8
-	thumb_func_end sub_080D6CF8
+	thumb_func_end ItemId_GetHoldEffect
 
-	thumb_func_start sub_080D6D1C
-sub_080D6D1C: @ 0x080D6D1C
+	thumb_func_start ItemId_GetHoldEffectParam
+ItemId_GetHoldEffectParam: @ 0x080D6D1C
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2090,10 +2090,10 @@ sub_080D6D1C: @ 0x080D6D1C
 	bx r1
 	.align 2, 0
 _080D6D3C: .4byte 0x0855CEE8
-	thumb_func_end sub_080D6D1C
+	thumb_func_end ItemId_GetHoldEffectParam
 
-	thumb_func_start ItemId_GetHoldEffect
-ItemId_GetHoldEffect: @ 0x080D6D40
+	thumb_func_start ItemId_GetDescription
+ItemId_GetDescription: @ 0x080D6D40
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2112,10 +2112,10 @@ ItemId_GetHoldEffect: @ 0x080D6D40
 	bx r1
 	.align 2, 0
 _080D6D64: .4byte 0x0855CEE8
-	thumb_func_end ItemId_GetHoldEffect
+	thumb_func_end ItemId_GetDescription
 
-	thumb_func_start ItemId_GetHoldEffectParam
-ItemId_GetHoldEffectParam: @ 0x080D6D68
+	thumb_func_start ItemId_GetImportance
+ItemId_GetImportance: @ 0x080D6D68
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2133,10 +2133,10 @@ ItemId_GetHoldEffectParam: @ 0x080D6D68
 	bx r1
 	.align 2, 0
 _080D6D88: .4byte 0x0855CEE8
-	thumb_func_end ItemId_GetHoldEffectParam
+	thumb_func_end ItemId_GetImportance
 
-	thumb_func_start ItemId_GetDescription
-ItemId_GetDescription: @ 0x080D6D8C
+	thumb_func_start ItemId_GetUnknownValue
+ItemId_GetUnknownValue: @ 0x080D6D8C
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2154,10 +2154,10 @@ ItemId_GetDescription: @ 0x080D6D8C
 	bx r1
 	.align 2, 0
 _080D6DAC: .4byte 0x0855CEE8
-	thumb_func_end ItemId_GetDescription
+	thumb_func_end ItemId_GetUnknownValue
 
-	thumb_func_start ItemId_GetImportance
-ItemId_GetImportance: @ 0x080D6DB0
+	thumb_func_start ItemId_GetPocket
+ItemId_GetPocket: @ 0x080D6DB0
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2175,10 +2175,10 @@ ItemId_GetImportance: @ 0x080D6DB0
 	bx r1
 	.align 2, 0
 _080D6DD0: .4byte 0x0855CEE8
-	thumb_func_end ItemId_GetImportance
+	thumb_func_end ItemId_GetPocket
 
-	thumb_func_start ItemId_GetPocket
-ItemId_GetPocket: @ 0x080D6DD4
+	thumb_func_start ItemId_GetType
+ItemId_GetType: @ 0x080D6DD4
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2196,10 +2196,10 @@ ItemId_GetPocket: @ 0x080D6DD4
 	bx r1
 	.align 2, 0
 _080D6DF4: .4byte 0x0855CEE8
-	thumb_func_end ItemId_GetPocket
+	thumb_func_end ItemId_GetType
 
-	thumb_func_start sub_080D6DF8
-sub_080D6DF8: @ 0x080D6DF8
+	thumb_func_start ItemId_GetFieldFunc
+ItemId_GetFieldFunc: @ 0x080D6DF8
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2218,10 +2218,10 @@ sub_080D6DF8: @ 0x080D6DF8
 	bx r1
 	.align 2, 0
 _080D6E1C: .4byte 0x0855CEE8
-	thumb_func_end sub_080D6DF8
+	thumb_func_end ItemId_GetFieldFunc
 
-	thumb_func_start ItemId_GetSecondaryId
-ItemId_GetSecondaryId: @ 0x080D6E20
+	thumb_func_start ItemId_GetBattleUsage
+ItemId_GetBattleUsage: @ 0x080D6E20
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2239,10 +2239,10 @@ ItemId_GetSecondaryId: @ 0x080D6E20
 	bx r1
 	.align 2, 0
 _080D6E40: .4byte 0x0855CEE8
-	thumb_func_end ItemId_GetSecondaryId
+	thumb_func_end ItemId_GetBattleUsage
 
-	thumb_func_start sub_080D6E44
-sub_080D6E44: @ 0x080D6E44
+	thumb_func_start ItemId_GetBattleFunc
+ItemId_GetBattleFunc: @ 0x080D6E44
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2261,10 +2261,10 @@ sub_080D6E44: @ 0x080D6E44
 	bx r1
 	.align 2, 0
 _080D6E68: .4byte 0x0855CEE8
-	thumb_func_end sub_080D6E44
+	thumb_func_end ItemId_GetBattleFunc
 
-	thumb_func_start sub_080D6E6C
-sub_080D6E6C: @ 0x080D6E6C
+	thumb_func_start ItemId_GetSecondaryId
+ItemId_GetSecondaryId: @ 0x080D6E6C
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2283,5 +2283,5 @@ sub_080D6E6C: @ 0x080D6E6C
 	bx r1
 	.align 2, 0
 _080D6E90: .4byte 0x0855CEE8
-	thumb_func_end sub_080D6E6C
+	thumb_func_end ItemId_GetSecondaryId
 

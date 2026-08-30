@@ -635,7 +635,7 @@ PyramidBag_CopyItemName: @ 0x081C4C14
 	lsls r1, r1, #0x10
 	lsrs r4, r1, #0x10
 	adds r0, r4, #0
-	bl ItemId_GetImportance
+	bl ItemId_GetPocket
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #4
@@ -863,7 +863,7 @@ PrintItemDescription: @ 0x081C4DD4
 	adds r2, r2, r0
 	adds r2, r2, r3
 	ldrh r0, [r2]
-	bl ItemId_GetHoldEffect
+	bl ItemId_GetDescription
 	adds r4, r0, #0
 	b _081C4E34
 	.align 2, 0
@@ -1815,7 +1815,7 @@ _081C556C: .4byte gBattlePyramidBagData_085EF758
 _081C5570:
 	ldr r0, _081C558C
 	ldrh r0, [r0]
-	bl ItemId_GetSecondaryId
+	bl ItemId_GetBattleUsage
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081C559C
@@ -2394,7 +2394,7 @@ BagAction_UseOnField: @ 0x081C5A0C
 	lsrs r5, r0, #0x18
 	ldr r4, _081C5A48
 	ldrh r0, [r4]
-	bl ItemId_GetImportance
+	bl ItemId_GetPocket
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #5
@@ -2422,7 +2422,7 @@ _081C5A4C: .4byte 0x085C9556
 _081C5A50: .4byte 0x081C5F25
 _081C5A54:
 	ldrh r0, [r4]
-	bl sub_080D6DF8
+	bl ItemId_GetFieldFunc
 	cmp r0, #0
 	beq _081C5A7E
 	bl CloseMenuActionWindow
@@ -2432,7 +2432,7 @@ _081C5A54:
 	movs r0, #0
 	bl ScheduleBgCopyTilemapToVram
 	ldrh r0, [r4]
-	bl sub_080D6DF8
+	bl ItemId_GetFieldFunc
 	adds r1, r0, #0
 	adds r0, r5, #0
 	bl _call_via_r1
@@ -2915,7 +2915,7 @@ _081C5E84: .4byte 0x085C945C
 _081C5E88: .4byte 0x081C5EFD
 _081C5E8C:
 	ldrh r0, [r5]
-	bl ItemId_GetHoldEffectParam
+	bl ItemId_GetImportance
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081C5EB0
@@ -3040,7 +3040,7 @@ _081C5F84: .4byte 0x085C945C
 _081C5F88: .4byte 0x081C5EFD
 _081C5F8C:
 	ldrh r0, [r5]
-	bl ItemId_GetHoldEffectParam
+	bl ItemId_GetImportance
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081C5FA0
@@ -3063,12 +3063,12 @@ BagAction_UseInBattle: @ 0x081C5FAC
 	lsrs r5, r0, #0x18
 	ldr r4, _081C5FD8
 	ldrh r0, [r4]
-	bl sub_080D6E44
+	bl ItemId_GetBattleFunc
 	cmp r0, #0
 	beq _081C5FD0
 	bl CloseMenuActionWindow
 	ldrh r0, [r4]
-	bl sub_080D6E44
+	bl ItemId_GetBattleFunc
 	adds r1, r0, #0
 	adds r0, r5, #0
 	bl _call_via_r1

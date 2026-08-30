@@ -763,7 +763,7 @@ _080DF5E2:
 	cmp r0, #0
 	bne _080DF630
 	mov r0, r8
-	bl ItemId_GetHoldEffect
+	bl ItemId_GetDescription
 	adds r4, r0, #0
 	b _080DF646
 	.align 2, 0
@@ -826,7 +826,7 @@ CreateShopMenu: @ 0x080DF670
 	ldr r5, _080DF6BC
 	lsls r0, r3, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_080D6CD4
+	bl ItemId_GetPrice
 	adds r4, r0, #0
 	movs r0, #1
 	bl GetPriceReduction
@@ -2097,7 +2097,7 @@ _080E0076:
 	bne _080E00C4
 	lsls r0, r5, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_080D6CD4
+	bl ItemId_GetPrice
 	adds r4, r0, #0
 	movs r0, #1
 	bl GetPriceReduction
@@ -2163,7 +2163,7 @@ _080E0118:
 	adds r0, r5, #0
 	bl CopyItemName
 	adds r0, r5, #0
-	bl ItemId_GetImportance
+	bl ItemId_GetPocket
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #3
@@ -2371,7 +2371,7 @@ Task_BuyHowManyDialogueHandleInput: @ 0x080E02D4
 	cmp r0, #1
 	bne _080E033C
 	ldrh r0, [r5, #0xa]
-	bl sub_080D6CD4
+	bl ItemId_GetPrice
 	adds r4, r0, #0
 	movs r0, #1
 	bl GetPriceReduction

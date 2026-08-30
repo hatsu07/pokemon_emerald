@@ -1279,7 +1279,7 @@ _0803F9FC: .4byte 0x02023D08
 _0803FA00: .4byte 0x020240A8
 _0803FA04:
 	ldrh r0, [r1, #0x2e]
-	bl sub_080D6CF8
+	bl ItemId_GetHoldEffect
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 _0803FA0E:
@@ -1445,7 +1445,7 @@ _0803FB58: .4byte 0x020240A8
 _0803FB5C:
 	ldrh r0, [r1, #0x2e]
 	str r3, [sp, #0x14]
-	bl sub_080D6CF8
+	bl ItemId_GetHoldEffect
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	str r0, [sp]
@@ -9947,11 +9947,11 @@ _0804416C: .4byte 0x02023D28
 _08044170: .4byte 0x020240A8
 _08044174:
 	ldrh r0, [r4]
-	bl sub_080D6CF8
+	bl ItemId_GetHoldEffect
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	ldrh r0, [r4]
-	bl sub_080D6D1C
+	bl ItemId_GetHoldEffectParam
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 _08044188:
@@ -9981,12 +9981,12 @@ _080441B4: .4byte 0x02023EAF
 _080441B8: .4byte 0x020240A8
 _080441BC:
 	ldr r0, [sp, #0x14]
-	bl sub_080D6CF8
+	bl ItemId_GetHoldEffect
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	mov r8, r0
 	ldr r0, [sp, #0x14]
-	bl sub_080D6D1C
+	bl ItemId_GetHoldEffectParam
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 _080441D2:
@@ -10001,9 +10001,9 @@ _080441D2:
 	cmp r4, #0xaf
 	beq _080441F2
 	adds r0, r4, #0
-	bl sub_080D6CF8
+	bl ItemId_GetHoldEffect
 	adds r0, r4, #0
-	bl sub_080D6D1C
+	bl ItemId_GetHoldEffectParam
 _080441F2:
 	ldr r0, [sp, #8]
 	cmp r0, #4
@@ -11602,11 +11602,11 @@ _08044EF8: .4byte 0x02023D28
 _08044EFC: .4byte 0x020240A8
 _08044F00:
 	ldrh r0, [r4]
-	bl sub_080D6CF8
+	bl ItemId_GetHoldEffect
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	ldrh r0, [r4]
-	bl sub_080D6D1C
+	bl ItemId_GetHoldEffectParam
 _08044F10:
 	subs r0, r5, #2
 	cmp r0, #0x1a

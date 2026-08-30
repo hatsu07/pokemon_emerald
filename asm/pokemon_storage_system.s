@@ -21359,7 +21359,7 @@ _080D1074:
 _080D107A:
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	bl ItemId_GetHoldEffect
+	bl ItemId_GetDescription
 	adds r4, r0, #0
 	movs r0, #2
 	movs r1, #0x11

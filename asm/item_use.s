@@ -24,7 +24,7 @@ _080FD8D0: .4byte 0x0203CB48
 _080FD8D4: .4byte 0x03005B60
 _080FD8D8:
 	ldrh r0, [r1]
-	bl ItemId_GetPocket
+	bl ItemId_GetType
 _080FD8DE:
 	subs r0, #1
 	lsls r0, r0, #0x18
@@ -239,7 +239,7 @@ CheckIfItemIsTMHMOrEvolutionStone: @ 0x080FDA70
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
 	adds r0, r4, #0
-	bl sub_080D6DF8
+	bl ItemId_GetFieldFunc
 	ldr r1, _080FDA88
 	cmp r0, r1
 	bne _080FDA8C
@@ -249,7 +249,7 @@ CheckIfItemIsTMHMOrEvolutionStone: @ 0x080FDA70
 _080FDA88: .4byte 0x080FE79D
 _080FDA8C:
 	adds r0, r4, #0
-	bl sub_080D6DF8
+	bl ItemId_GetFieldFunc
 	ldr r1, _080FDA9C
 	cmp r0, r1
 	beq _080FDAA0
@@ -399,7 +399,7 @@ ItemUseOnFieldCB_Bike: @ 0x080FDBAC
 	lsrs r4, r0, #0x18
 	ldr r0, _080FDBC8
 	ldrh r0, [r0]
-	bl sub_080D6E6C
+	bl ItemId_GetSecondaryId
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080FDBCC
@@ -538,7 +538,7 @@ ItemUseOnFieldCB_Rod: @ 0x080FDCBC
 	lsrs r4, r4, #0x18
 	ldr r0, _080FDCE0
 	ldrh r0, [r0]
-	bl sub_080D6E6C
+	bl ItemId_GetSecondaryId
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	bl StartFishing
@@ -1721,7 +1721,7 @@ _080FE5A8: .4byte 0x08085A31
 _080FE5AC:
 	ldr r0, _080FE5C4
 	ldrh r0, [r0]
-	bl sub_080D6DF8
+	bl ItemId_GetFieldFunc
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl _call_via_r1
@@ -2134,12 +2134,12 @@ RemoveUsedItem: @ 0x080FE8A8
 	cmp r0, #0
 	bne _080FE8FC
 	ldrh r0, [r4]
-	bl ItemId_GetImportance
+	bl ItemId_GetPocket
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	bl UpdatePocketItemList
 	ldrh r0, [r4]
-	bl ItemId_GetImportance
+	bl ItemId_GetPocket
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	bl SetInitialScrollAndCursorPositions
@@ -2258,7 +2258,7 @@ Task_UseRepel: @ 0x080FE9B4
 	ldr r4, _080FE9F8
 	ldr r0, _080FE9FC
 	ldrh r0, [r0]
-	bl sub_080D6D1C
+	bl ItemId_GetHoldEffectParam
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18

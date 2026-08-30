@@ -3397,12 +3397,12 @@ _08069142:
 _08069170: .4byte 0x020240A8
 _08069174:
 	ldrh r0, [r6, #0x2e]
-	bl sub_080D6CF8
+	bl ItemId_GetHoldEffect
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	mov sb, r0
 	ldrh r0, [r6, #0x2e]
-	bl sub_080D6D1C
+	bl ItemId_GetHoldEffectParam
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 _0806918A:
@@ -3434,13 +3434,13 @@ _080691AC:
 _080691BE:
 	ldr r3, [sp, #4]
 	ldrh r0, [r3, #0x2e]
-	bl sub_080D6CF8
+	bl ItemId_GetHoldEffect
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	str r0, [sp, #0x20]
 	ldr r1, [sp, #4]
 	ldrh r0, [r1, #0x2e]
-	bl sub_080D6D1C
+	bl ItemId_GetHoldEffectParam
 _080691D4:
 	adds r0, r6, #0
 	adds r0, #0x20
@@ -8470,7 +8470,7 @@ _0806B86C:
 _0806B878: .4byte 0x03005AEC
 _0806B87C: .4byte 0x00003226
 _0806B880:
-	bl sub_080D6CF8
+	bl ItemId_GetHoldEffect
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 _0806B888:
@@ -10894,7 +10894,7 @@ GetEvolutionTargetSpecies: @ 0x0806CB5C
 _0806CBC8: .4byte 0x03005AEC
 _0806CBCC: .4byte 0x00003226
 _0806CBD0:
-	bl sub_080D6CF8
+	bl ItemId_GetHoldEffect
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 _0806CBD8:
@@ -12068,7 +12068,7 @@ _0806D424:
 _0806D430: .4byte 0x03005AEC
 _0806D434: .4byte 0x00003226
 _0806D438:
-	bl sub_080D6CF8
+	bl ItemId_GetHoldEffect
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 _0806D440:
@@ -12387,7 +12387,7 @@ _0806D694:
 _0806D6A0: .4byte 0x03005AEC
 _0806D6A4: .4byte 0x00003226
 _0806D6A8:
-	bl sub_080D6CF8
+	bl ItemId_GetHoldEffect
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 _0806D6B0:

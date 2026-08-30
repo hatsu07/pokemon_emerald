@@ -5823,7 +5823,7 @@ _081333EA:
 	adds r0, #0x44
 	adds r0, r0, r2
 	ldrb r0, [r0]
-	bl sub_080D6CF8
+	bl ItemId_GetHoldEffect
 	ldr r1, [r4]
 	b _08133426
 	.align 2, 0
@@ -5836,7 +5836,7 @@ _08133414:
 	muls r0, r2, r0
 	adds r0, r0, r1
 	ldrh r0, [r0, #0x2e]
-	bl sub_080D6CF8
+	bl ItemId_GetHoldEffect
 	ldr r1, _08133440
 	ldr r1, [r1]
 _08133426:

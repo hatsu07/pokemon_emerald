@@ -1308,7 +1308,7 @@ _081AB380:
 	cmp r0, #4
 	beq _081AB3D0
 	adds r0, r6, #0
-	bl ItemId_GetHoldEffectParam
+	bl ItemId_GetImportance
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	cmp r5, #0
@@ -1392,7 +1392,7 @@ BagMenu_PrintDescription: @ 0x081AB414
 	bl BagGetItemIdByPocketPosition
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl ItemId_GetHoldEffect
+	bl ItemId_GetDescription
 	adds r4, r0, #0
 	b _081AB460
 	.align 2, 0
@@ -3393,7 +3393,7 @@ _081AC42C: @ jump table
 .LOpenContextMenu_Case0_9:
 	ldr r0, _081AC478
 	ldrh r0, [r0]
-	bl ItemId_GetSecondaryId
+	bl ItemId_GetBattleUsage
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081AC488
@@ -3448,7 +3448,7 @@ _081AC4CC: .4byte 0x00000828
 .LOpenContextMenu_Case8:
 	ldr r4, _081AC4FC
 	ldrh r0, [r4]
-	bl ItemId_GetHoldEffectParam
+	bl ItemId_GetImportance
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081AC50C
@@ -3490,7 +3490,7 @@ _081AC52C: .4byte 0x00000828
 .LOpenContextMenu_Case6:
 	ldr r4, _081AC55C
 	ldrh r0, [r4]
-	bl ItemId_GetHoldEffectParam
+	bl ItemId_GetImportance
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081AC56C
@@ -3532,7 +3532,7 @@ _081AC58C: .4byte 0x00000828
 .LOpenContextMenu_Case7:
 	ldr r4, _081AC5BC
 	ldrh r0, [r4]
-	bl ItemId_GetHoldEffectParam
+	bl ItemId_GetImportance
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081AC5CC
@@ -4375,7 +4375,7 @@ ItemMenu_UseOutOfBattle: @ 0x081ACC74
 	lsrs r4, r0, #0x18
 	ldr r5, _081ACCAC
 	ldrh r0, [r5]
-	bl sub_080D6DF8
+	bl ItemId_GetFieldFunc
 	cmp r0, #0
 	beq _081ACCE6
 	bl BagMenu_RemoveSomeWindow
@@ -4384,7 +4384,7 @@ ItemMenu_UseOutOfBattle: @ 0x081ACC74
 	cmp r0, #0
 	bne _081ACCB0
 	ldrh r0, [r5]
-	bl ItemId_GetPocket
+	bl ItemId_GetType
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -4406,7 +4406,7 @@ _081ACCB0:
 	beq _081ACCE0
 	ldr r0, _081ACCDC
 	ldrh r0, [r0]
-	bl sub_080D6DF8
+	bl ItemId_GetFieldFunc
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl _call_via_r1
@@ -4858,7 +4858,7 @@ _081AD09C: .4byte 0x085C945C
 _081AD0A0: .4byte 0x081AD149
 _081AD0A4:
 	ldrh r0, [r5]
-	bl ItemId_GetHoldEffectParam
+	bl ItemId_GetImportance
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081AD0DC
@@ -5013,12 +5013,12 @@ ItemMenu_UseInBattle: @ 0x081AD1D4
 	lsrs r5, r0, #0x18
 	ldr r4, _081AD200
 	ldrh r0, [r4]
-	bl sub_080D6E44
+	bl ItemId_GetBattleFunc
 	cmp r0, #0
 	beq _081AD1F8
 	bl BagMenu_RemoveSomeWindow
 	ldrh r0, [r4]
-	bl sub_080D6E44
+	bl ItemId_GetBattleFunc
 	adds r1, r0, #0
 	adds r0, r5, #0
 	bl _call_via_r1
@@ -5092,7 +5092,7 @@ _081AD280:
 	cmp r0, #4
 	beq _081AD2A0
 	ldrh r0, [r4]
-	bl ItemId_GetHoldEffectParam
+	bl ItemId_GetImportance
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081AD2A0
@@ -5138,7 +5138,7 @@ _081AD2DC:
 	cmp r0, #4
 	beq _081AD30C
 	ldrh r0, [r5]
-	bl ItemId_GetHoldEffectParam
+	bl ItemId_GetImportance
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081AD30C
@@ -5215,7 +5215,7 @@ _081AD348:
 	ldrh r1, [r0]
 	strh r1, [r2]
 	ldrh r0, [r0]
-	bl sub_080D6DF8
+	bl ItemId_GetFieldFunc
 	movs r1, #8
 	bl CreateTask
 	lsls r0, r0, #0x18
@@ -5262,7 +5262,7 @@ DisplaySellItemAskString: @ 0x081AD3D4
 	adds r4, r0, r1
 	ldr r6, _081AD418
 	ldrh r0, [r6]
-	bl sub_080D6CD4
+	bl ItemId_GetPrice
 	lsls r0, r0, #0x10
 	cmp r0, #0
 	bne _081AD42C
@@ -5335,7 +5335,7 @@ DisplaySellItemPriceAndConfirm: @ 0x081AD478
 	ldr r6, _081AD4C8
 	ldr r0, _081AD4CC
 	ldrh r0, [r0]
-	bl sub_080D6CD4
+	bl ItemId_GetPrice
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x11
 	movs r2, #0x10
@@ -5424,7 +5424,7 @@ sub_081AD528: @ 0x081AD528
 	bl sub_081ABA50
 	ldr r0, _081AD574
 	ldrh r0, [r0]
-	bl sub_080D6CD4
+	bl ItemId_GetPrice
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x11
 	movs r2, #0x10
@@ -5497,7 +5497,7 @@ sub_081AD5A8: @ 0x081AD5A8
 	bl sub_081ABA50
 	ldr r0, _081AD604
 	ldrh r0, [r0]
-	bl sub_080D6CD4
+	bl ItemId_GetPrice
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x11
 	movs r2, #0x10
@@ -5570,7 +5570,7 @@ BagMenu_ConfirmSell: @ 0x081AD660
 	ldr r0, _081AD6CC
 	mov r8, r0
 	ldrh r0, [r6]
-	bl sub_080D6CD4
+	bl ItemId_GetPrice
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x11
 	movs r2, #0x10
@@ -5644,7 +5644,7 @@ SellItem: @ 0x081AD6DC
 	adds r4, r4, r1
 	mov r2, r8
 	ldrh r0, [r2]
-	bl sub_080D6CD4
+	bl ItemId_GetPrice
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x11
 	mov r3, sl
@@ -5893,7 +5893,7 @@ TryDepositItem: @ 0x081AD928
 	bl FillWindowPixelBuffer
 	ldr r4, _081AD970
 	ldrh r0, [r4]
-	bl ItemId_GetHoldEffectParam
+	bl ItemId_GetImportance
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	cmp r5, #0

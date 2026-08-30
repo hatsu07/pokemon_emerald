@@ -2181,7 +2181,7 @@ ItemStorage_PrintDescription: @ 0x0816BD24
 	lsls r1, r1, #3
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	bl ItemId_GetHoldEffect
+	bl ItemId_GetDescription
 	b _0816BD66
 	.align 2, 0
 _0816BD54: .4byte 0x0203B990
@@ -2650,7 +2650,7 @@ _0816C0F0: .4byte 0x085C9540
 _0816C0F8: .4byte 0x085C947F
 _0816C0FC:
 	adds r0, r1, #0
-	bl ItemId_GetHoldEffect
+	bl ItemId_GetDescription
 _0816C102:
 	pop {r1}
 	bx r1
@@ -3494,7 +3494,7 @@ ItemStorage_DoItemToss: @ 0x0816C7C8
 	lsls r1, r1, #3
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	bl ItemId_GetHoldEffectParam
+	bl ItemId_GetImportance
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0816C874
