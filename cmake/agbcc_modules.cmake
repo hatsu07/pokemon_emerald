@@ -587,6 +587,10 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIXED_PRIORITY event_object_movement_fixe
     SYMBOL_SIZES
         "MovementAction_SetFixedPriority_Step0=16"
         "MovementAction_ClearFixedPriority_Step0=16")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_AFFINE_ANIM event_object_movement_affine_anim
+    SYMBOL_SIZES
+        "MovementAction_InitAffineAnim_Step0=48"
+        "MovementAction_ClearAffineAnim_Step0=48")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
