@@ -1662,8 +1662,8 @@ InitBgsAndWindows: @ 0x080C29B8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C2A2C: .4byte gTrainerCardData_08546714
-_080C2A30: .4byte gTrainerCardData_08546724
+_080C2A2C: .4byte sTrainerCardBgTemplates
+_080C2A30: .4byte sTrainerCardWindowTemplates
 	thumb_func_end InitBgsAndWindows
 
 	thumb_func_start SetTrainerCardCb2
@@ -3886,10 +3886,10 @@ LoadStickerGfx: @ 0x080C3C6C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C3CB0: .4byte gTrainerCardData_085461AC
-_080C3CB4: .4byte gTrainerCardData_085461CC
-_080C3CB8: .4byte gTrainerCardData_085461EC
-_080C3CBC: .4byte gTrainerCardData_0854620C
+_080C3CB0: .4byte sTrainerCardSticker1_Pal
+_080C3CB4: .4byte sTrainerCardSticker2_Pal
+_080C3CB8: .4byte sTrainerCardSticker3_Pal
+_080C3CBC: .4byte sTrainerCardSticker4_Pal
 _080C3CC0: .4byte 0x02039988
 _080C3CC4: .4byte 0x00001794
 	thumb_func_end LoadStickerGfx

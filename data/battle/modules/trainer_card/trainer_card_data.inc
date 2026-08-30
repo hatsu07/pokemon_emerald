@@ -314,32 +314,32 @@ gTrainerCardData_0854618C: @ 0x0854618C
 	.2byte 0x3991, 0x031E, 0x0299, 0x031E, 0x031E, 0x031E, 0x031E, 0x031E
 	.2byte 0x0000, 0x0000, 0x0A57, 0x2B5F, 0x0000, 0x0000, 0x0A57, 0x031E
 	@ pret/pokeemerald-jp direct xref for 0x085461AC: trainer_card.s: LoadStickerGfx
-	.globl gTrainerCardData_085461AC
-gTrainerCardData_085461AC: @ 0x085461AC
+	.globl sTrainerCardSticker1_Pal
+sTrainerCardSticker1_Pal: @ 0x085461AC
 	@ analyzed canonical ROM range 0x085461AC-0x085461CB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0xDF, 0x5F, 0xFF, 0x7F, 0x1F, 0x53, 0xDD, 0x7B, 0x7B, 0x73, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085461CC: trainer_card.s: LoadStickerGfx
-	.globl gTrainerCardData_085461CC
-gTrainerCardData_085461CC: @ 0x085461CC
+	.globl sTrainerCardSticker2_Pal
+sTrainerCardSticker2_Pal: @ 0x085461CC
 	@ analyzed canonical ROM range 0x085461CC-0x085461EB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0xDF, 0x5F, 0xFF, 0x7F, 0x0C, 0x77, 0xDD, 0x7B, 0x7B, 0x73, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085461EC: trainer_card.s: LoadStickerGfx
-	.globl gTrainerCardData_085461EC
-gTrainerCardData_085461EC: @ 0x085461EC
+	.globl sTrainerCardSticker3_Pal
+sTrainerCardSticker3_Pal: @ 0x085461EC
 	@ analyzed canonical ROM range 0x085461EC-0x0854620B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x5FDF, 0x7FFF, 0x279E, 0x7BDD, 0x737B, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x0854620C: trainer_card.s: LoadStickerGfx
-	.globl gTrainerCardData_0854620C
-gTrainerCardData_0854620C: @ 0x0854620C
+	.globl sTrainerCardSticker4_Pal
+sTrainerCardSticker4_Pal: @ 0x0854620C
 	@ analyzed canonical ROM range 0x0854620C-0x0854622B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
@@ -360,15 +360,15 @@ sKantoTrainerCardBadges_Gfx:
 	.error "sKantoTrainerCardBadges_Gfx compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08546714: trainer_card.s: InitBgsAndWindows
-	.globl gTrainerCardData_08546714
-gTrainerCardData_08546714: @ 0x08546714
+	.globl sTrainerCardBgTemplates
+sTrainerCardBgTemplates: @ 0x08546714
 	@ analyzed canonical ROM range 0x08546714-0x08546723
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x25B0, 0x0000, 0x01D9, 0x0000, 0x31E2, 0x0000, 0x11F3, 0x0030
 	@ pret/pokeemerald-jp direct xref for 0x08546724: trainer_card.s: InitBgsAndWindows
-	.globl gTrainerCardData_08546724
-gTrainerCardData_08546724: @ 0x08546724
+	.globl sTrainerCardWindowTemplates
+sTrainerCardWindowTemplates: @ 0x08546724
 	@ analyzed canonical ROM range 0x08546724-0x08546743
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
