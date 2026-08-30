@@ -480,6 +480,12 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_RIDE_WATER_CURRENT event_object_movement_
         "MovementAction_RideWaterCurrentUp_Step1=32"
         "MovementAction_RideWaterCurrentLeft_Step1=32"
         "MovementAction_RideWaterCurrentRight_Step1=32")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_WALK_FASTEST event_object_movement_walk_fastest
+    SYMBOL_SIZES
+        "MovementAction_WalkFastestDown_Step1=32"
+        "MovementAction_WalkFastestUp_Step1=32"
+        "MovementAction_WalkFastestLeft_Step1=32"
+        "MovementAction_WalkFastestRight_Step1=32")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
