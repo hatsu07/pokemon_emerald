@@ -6710,8 +6710,8 @@ trainer_card.s
 080c3c6c trainer_card.s sub_080C3C6C_jp
 080c3cc8 trainer_card.s PrintHofDebutStringOnCard
 080c3ce4 trainer_card.s SetCardBgsAndPals
-080c3e84 trainer_card.s sub_080C3E84
-080c3ef4 trainer_card.s sub_080C3EF4
+080c3e84 trainer_card.s DrawCardScreenBackground
+080c3ef4 trainer_card.s DrawCardFrontOrBack
 080c3f64 trainer_card.s TrainerCard_PrintStarsAndBadgesOnCard
 080c4080 trainer_card.s sub_080C4080_jp
 080c41fc trainer_card.s sub_080C41FC

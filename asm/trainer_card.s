@@ -172,7 +172,7 @@ _080C1E1A:
 	movs r0, #2
 	movs r1, #0
 	bl FillWindowPixelBuffer
-	bl sub_080C48F4
+	bl CreateTrainerCardTrainerPic
 	movs r0, #2
 	bl PrintHofDebutStringOnCard
 	b _080C1F00
@@ -180,7 +180,7 @@ _080C1E1A:
 	ldr r0, [r4]
 	ldr r1, _080C1E48
 	adds r0, r0, r1
-	bl sub_080C3E84
+	bl DrawCardScreenBackground
 	ldr r1, [r4]
 	b _080C1F04
 	.align 2, 0
@@ -189,7 +189,7 @@ _080C1E48: .4byte 0x00000EE4
 	ldr r0, [r4]
 	ldr r2, _080C1E5C
 	adds r0, r0, r2
-	bl sub_080C3EF4
+	bl DrawCardFrontOrBack
 	ldr r1, [r4]
 	b _080C1F04
 	.align 2, 0
@@ -4100,8 +4100,8 @@ _080C3E76:
 _080C3E80: .4byte 0x02039988
 	thumb_func_end SetCardBgsAndPals
 
-	thumb_func_start sub_080C3E84
-sub_080C3E84: @ 0x080C3E84
+	thumb_func_start DrawCardScreenBackground
+DrawCardScreenBackground: @ 0x080C3E84
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r0, _080C3EBC
@@ -4159,10 +4159,10 @@ _080C3ECC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080C3E84
+	thumb_func_end DrawCardScreenBackground
 
-	thumb_func_start sub_080C3EF4
-sub_080C3EF4: @ 0x080C3EF4
+	thumb_func_start DrawCardFrontOrBack
+DrawCardFrontOrBack: @ 0x080C3EF4
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r0, _080C3F2C
@@ -4220,7 +4220,7 @@ _080C3F3C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080C3EF4
+	thumb_func_end DrawCardFrontOrBack
 
 	thumb_func_start TrainerCard_PrintStarsAndBadgesOnCard
 TrainerCard_PrintStarsAndBadgesOnCard: @ 0x080C3F64
@@ -4921,7 +4921,7 @@ _080C44B4:
 	bne _080C44DC
 	ldr r2, _080C44D8
 	adds r0, r1, r2
-	bl sub_080C3EF4
+	bl DrawCardFrontOrBack
 	b _080C452A
 	.align 2, 0
 _080C44D4: .4byte 0x02039988
@@ -4951,7 +4951,7 @@ _080C44F8:
 	ldrb r0, [r0, #8]
 	cmp r0, #0
 	beq _080C452A
-	bl sub_080C48F4
+	bl CreateTrainerCardTrainerPic
 	b _080C452A
 	.align 2, 0
 _080C4514: .4byte 0x02039988
@@ -5003,11 +5003,11 @@ Task_SetCardFlipped: @ 0x080C4550
 	ldr r0, [r4]
 	ldr r1, _080C45B0
 	adds r0, r0, r1
-	bl sub_080C3E84
+	bl DrawCardScreenBackground
 	ldr r0, [r4]
 	ldr r1, _080C45B4
 	adds r0, r0, r1
-	bl sub_080C3EF4
+	bl DrawCardFrontOrBack
 	bl TrainerCard_PrintStarsAndBadgesOnCard
 _080C4582:
 	movs r0, #1
@@ -5461,8 +5461,8 @@ _080C48F0:
 	bx r1
 	thumb_func_end VersionToCardType
 
-	thumb_func_start sub_080C48F4
-sub_080C48F4: @ 0x080C48F4
+	thumb_func_start CreateTrainerCardTrainerPic
+CreateTrainerCardTrainerPic: @ 0x080C48F4
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	bl InUnionRoom
@@ -5560,5 +5560,5 @@ _080C49BC: .4byte 0x02039988
 _080C49C0: .4byte 0x00000516
 _080C49C4: .4byte sTrainerPicOffset
 _080C49C8: .4byte 0x00000517
-	thumb_func_end sub_080C48F4
+	thumb_func_end CreateTrainerCardTrainerPic
 

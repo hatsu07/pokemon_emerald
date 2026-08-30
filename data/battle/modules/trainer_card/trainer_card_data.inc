@@ -416,13 +416,13 @@ gTrainerCardData_08546775: @ 0x08546775
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x00, 0x01, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08546778: trainer_card.s: sub_080C48F4
+	@ pret/pokeemerald-jp direct xref for 0x08546778: trainer_card.s: CreateTrainerCardTrainerPic
 	.globl sTrainerPicOffset
 sTrainerPicOffset: @ 0x08546778
 	@ Trainer portrait X/Y offsets by card origin and gender.
 	.byte 13, 4, 13, 4 @ Kanto: male/female {x,y}
 	.byte 1, 0, 1, 0   @ Hoenn: male/female {x,y}
-	@ pret/pokeemerald-jp direct xref for 0x08546780: trainer_card.s: sub_080C48F4
+	@ pret/pokeemerald-jp direct xref for 0x08546780: trainer_card.s: CreateTrainerCardTrainerPic
 	.globl sTrainerPicFacilityClass
 sTrainerPicFacilityClass: @ 0x08546780
 	@ Facility classes by card type and gender: FRLG, RS, Emerald.
