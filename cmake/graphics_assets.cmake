@@ -1065,6 +1065,20 @@ list(APPEND GRAPHICS_RELATIVE_OUTPUTS
     "build/graphics/trainer_hill/records_window.bin")
 # END TRAINER HILL RECORDS PLAIN BIN OUTPUT BATCH13
 
+# BEGIN TRAINER CARD REMAINING NAMED PALETTES
+list(APPEND GRAPHICS_RELATIVE_OUTPUTS
+    "build/graphics/trainer_card/female_bg.gbapal"
+    "build/graphics/trainer_card/frlg/female_bg.gbapal"
+    "build/graphics/trainer_card/badges.gbapal"
+    "build/graphics/trainer_card/frlg/badges.gbapal"
+    "build/graphics/trainer_card/star.gbapal"
+    "build/graphics/trainer_card/frlg/stickers1.gbapal"
+    "build/graphics/trainer_card/frlg/stickers2.gbapal"
+    "build/graphics/trainer_card/frlg/stickers3.gbapal"
+    "build/graphics/trainer_card/frlg/stickers4.gbapal"
+)
+# END TRAINER CARD REMAINING NAMED PALETTES
+
 # BEGIN TRAINER CARD UNCLASSIFIED PALETTE 08545D2C
 list(APPEND GRAPHICS_RELATIVE_OUTPUTS
     "build/graphics/trainer_card/palette_08545d2c.gbapal")
@@ -1149,6 +1163,26 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/u16_text_to_binary.py"
             VERBATIM)
     # END TRAINER CARD UNCLASSIFIED PALETTE 08545D2C PIPELINE
+    # BEGIN TRAINER CARD REMAINING NAMED PALETTES PIPELINE
+    elseif("${RELATIVE_OUTPUT}" MATCHES "^build/graphics/trainer_card/(frlg/)?(female_bg|badges|star|stickers[1-4])[.]gbapal$")
+        set(TC_NAMED_PAL_SUBDIR "${CMAKE_MATCH_1}")
+        set(TC_NAMED_PAL_STEM "${CMAKE_MATCH_2}")
+        set(TC_NAMED_PAL_INPUT
+            "${CMAKE_SOURCE_DIR}/graphics/trainer_card/${TC_NAMED_PAL_SUBDIR}${TC_NAMED_PAL_STEM}.gbapal.u16")
+        add_custom_command(
+            OUTPUT "${OUTPUT_ABS}"
+            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
+            COMMAND "${Python3_EXECUTABLE}"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/u16_text_to_binary.py"
+                --expected-words 16
+                "${TC_NAMED_PAL_INPUT}"
+                "${OUTPUT_ABS}"
+            DEPENDS
+                "${TC_NAMED_PAL_INPUT}"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/u16_text_to_binary.py"
+            VERBATIM)
+    # END TRAINER CARD REMAINING NAMED PALETTES PIPELINE
+
 
 
 
