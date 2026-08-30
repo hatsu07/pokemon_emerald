@@ -1582,6 +1582,9 @@ gJumpLandingGroundEffectFlags: @ 0x084E6A50
 	.4byte 0x00008000 @ surfable water / underwater
 	.4byte 0x00004000 @ shallow flowing water
 	.4byte 0x00010000 @ A tile
+	.globl gLedgeJumpMetatileBehaviorPredicates
+gLedgeJumpMetatileBehaviorPredicates: @ 0x084E6A68
+	@ Indexed by normalized movement direction in GetLedgeJumpDirection.
 	.4byte MetatileBehavior_IsJumpSouth
 	.4byte MetatileBehavior_IsJumpNorth
 	.4byte MetatileBehavior_IsJumpWest

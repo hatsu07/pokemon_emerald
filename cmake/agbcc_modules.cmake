@@ -762,6 +762,10 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_REFLECTION_HELPERS event_object_movement_
     SYMBOL_SIZES
         "EventObjectCheckForReflectiveSurface=336"
         "GetReflectionTypeByMetatileBehavior=48")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_LEDGE_JUMP event_object_movement_ledge_jump
+    SYMBOL_SIZES
+        "GetLedgeJumpDirection=92")
+
 
 
 

@@ -2,57 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start GetLedgeJumpDirection
-GetLedgeJumpDirection: @ 0x0809657C
-	push {r4, lr}
-	lsls r0, r0, #0x10
-	lsrs r3, r0, #0x10
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	lsls r2, r2, #0x18
-	lsrs r4, r2, #0x18
-	cmp r4, #0
-	beq _080965C2
-	cmp r4, #4
-	bls _08096598
-	subs r0, r4, #4
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-_08096598:
-	subs r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	lsls r0, r3, #0x10
-	asrs r0, r0, #0x10
-	lsls r1, r1, #0x10
-	asrs r1, r1, #0x10
-	bl MapGridGetMetatileBehaviorAt
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _080965C8
-	lsls r1, r4, #2
-	adds r1, r1, r2
-	ldr r1, [r1]
-	bl _call_via_r1
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _080965CC
-_080965C2:
-	movs r0, #0
-	b _080965D2
-	.align 2, 0
-_080965C8: .4byte 0x084E6A68
-_080965CC:
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-_080965D2:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end GetLedgeJumpDirection
-
 	thumb_func_start SetEventObjectSpriteOamTableForLongGrass
 SetEventObjectSpriteOamTableForLongGrass: @ 0x080965D8
 	push {r4, r5, r6, lr}
