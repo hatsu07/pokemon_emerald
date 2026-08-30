@@ -539,7 +539,7 @@ sTrainerCardPokemonIconXOffsets: @ 0x085467D6
 sTrainerCardStickerPaletteSlots: @ 0x085467DC
 	@ OBJ palette slots used by the four Trainer Card stickers.
 	.byte 0x0B, 0x0C, 0x0D, 0x0E
-	@ pret/pokeemerald-jp direct xref for 0x085467E0: trainer_card.s: TrainerCard_PrintStarsAndBadgesOnCard
+	@ pret/pokeemerald-jp direct xref for 0x085467E0: trainer_card.s: DrawStarsAndBadgesOnCard
 	.globl sTrainerCardStarsAndBadgesYOffsets
 sTrainerCardStarsAndBadgesYOffsets: @ 0x085467E0
 	@ Y offsets used when drawing Trainer Card stars and badges.

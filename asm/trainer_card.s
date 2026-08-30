@@ -157,7 +157,7 @@ _080C1E04:
 	bl FillWindowPixelBuffer
 	b _080C1F00
 .LTask_TrainerCard_Case1:
-	bl PrintAllOnCardPage1
+	bl PrintAllOnCardFront
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C1E1A
@@ -166,7 +166,7 @@ _080C1E1A:
 	b _080C1F00
 .LTask_TrainerCard_Case2:
 	movs r0, #1
-	bl PrintHofDebutStringOnCard
+	bl DrawTrainerCardWindow
 	b _080C1F00
 .LTask_TrainerCard_Case3:
 	movs r0, #2
@@ -174,7 +174,7 @@ _080C1E1A:
 	bl FillWindowPixelBuffer
 	bl CreateTrainerCardTrainerPic
 	movs r0, #2
-	bl PrintHofDebutStringOnCard
+	bl DrawTrainerCardWindow
 	b _080C1F00
 .LTask_TrainerCard_Case4:
 	ldr r0, [r4]
@@ -195,7 +195,7 @@ _080C1E48: .4byte 0x00000EE4
 	.align 2, 0
 _080C1E5C: .4byte 0x00000584
 .LTask_TrainerCard_Case6:
-	bl TrainerCard_PrintStarsAndBadgesOnCard
+	bl DrawStarsAndBadgesOnCard
 	b _080C1F00
 .LTask_TrainerCard_Case7:
 	ldr r0, _080C1EB8
@@ -291,7 +291,7 @@ _080C1F0C: .4byte 0x02039988
 	beq _080C1F36
 	bl PrintTimeOnCard
 	movs r0, #1
-	bl PrintHofDebutStringOnCard
+	bl DrawTrainerCardWindow
 	ldr r0, [r4]
 	ldr r2, _080C1F5C
 	adds r0, r0, r2
@@ -845,10 +845,10 @@ _080C23B4: .4byte 0x03002360
 	.align 2, 0
 _080C23CC: .4byte 0x03002360
 .LCB2_InitTrainerCard_Case8:
-	bl HandleGpuRegs
+	bl InitGpuRegs
 	b _080C23F4
 .LCB2_InitTrainerCard_Case9:
-	bl PrintAllVariableNumsOnCardPage2
+	bl BufferTextsVarsForCardPage2
 	ldr r1, _080C23E4
 	movs r0, #0x87
 	lsls r0, r0, #3
@@ -1487,8 +1487,8 @@ _080C289C: .4byte 0x00000867
 _080C28A0: .4byte 0x0000086E
 	thumb_func_end SetDataFromTrainerCard
 
-	thumb_func_start HandleGpuRegs
-HandleGpuRegs: @ 0x080C28A4
+	thumb_func_start InitGpuRegs
+InitGpuRegs: @ 0x080C28A4
 	push {lr}
 	movs r1, #0xc1
 	lsls r1, r1, #6
@@ -1536,7 +1536,7 @@ _080C2912:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end HandleGpuRegs
+	thumb_func_end InitGpuRegs
 
 	thumb_func_start UpdateCardFlipRegs
 UpdateCardFlipRegs: @ 0x080C2918
@@ -1693,8 +1693,8 @@ SetUpTrainerCardTask: @ 0x080C2A44
 _080C2A64: .4byte 0x080C1D8D
 	thumb_func_end SetUpTrainerCardTask
 
-	thumb_func_start PrintAllOnCardPage1
-PrintAllOnCardPage1: @ 0x080C2A68
+	thumb_func_start PrintAllOnCardFront
+PrintAllOnCardFront: @ 0x080C2A68
 	push {lr}
 	ldr r0, _080C2A80
 	ldr r1, [r0]
@@ -1751,10 +1751,10 @@ _080C2AD8:
 	bx r1
 	.align 2, 0
 _080C2ADC: .4byte 0x02039988
-	thumb_func_end PrintAllOnCardPage1
+	thumb_func_end PrintAllOnCardFront
 
-	thumb_func_start PrintStringsOnCardPage2
-PrintStringsOnCardPage2: @ 0x080C2AE0
+	thumb_func_start PrintAllOnCardBack
+PrintAllOnCardBack: @ 0x080C2AE0
 	push {lr}
 	ldr r0, _080C2AF8
 	ldr r1, [r0]
@@ -1822,10 +1822,10 @@ _080C2B70:
 	bx r1
 	.align 2, 0
 _080C2B74: .4byte 0x02039988
-	thumb_func_end PrintStringsOnCardPage2
+	thumb_func_end PrintAllOnCardBack
 
-	thumb_func_start PrintAllVariableNumsOnCardPage2
-PrintAllVariableNumsOnCardPage2: @ 0x080C2B78
+	thumb_func_start BufferTextsVarsForCardPage2
+BufferTextsVarsForCardPage2: @ 0x080C2B78
 	push {lr}
 	bl BufferNameForCardBack
 	bl BufferHofDebutTime
@@ -1839,7 +1839,7 @@ PrintAllVariableNumsOnCardPage2: @ 0x080C2B78
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end PrintAllVariableNumsOnCardPage2
+	thumb_func_end BufferTextsVarsForCardPage2
 
 	thumb_func_start PrintNameOnCardFront
 PrintNameOnCardFront: @ 0x080C2BA4
@@ -3894,8 +3894,8 @@ _080C3CC0: .4byte 0x02039988
 _080C3CC4: .4byte 0x00001794
 	thumb_func_end LoadStickerGfx
 
-	thumb_func_start PrintHofDebutStringOnCard
-PrintHofDebutStringOnCard: @ 0x080C3CC8
+	thumb_func_start DrawTrainerCardWindow
+DrawTrainerCardWindow: @ 0x080C3CC8
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -3908,7 +3908,7 @@ PrintHofDebutStringOnCard: @ 0x080C3CC8
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end PrintHofDebutStringOnCard
+	thumb_func_end DrawTrainerCardWindow
 
 	thumb_func_start SetCardBgsAndPals
 SetCardBgsAndPals: @ 0x080C3CE4
@@ -4222,8 +4222,8 @@ _080C3F3C:
 	.align 2, 0
 	thumb_func_end DrawCardFrontOrBack
 
-	thumb_func_start TrainerCard_PrintStarsAndBadgesOnCard
-TrainerCard_PrintStarsAndBadgesOnCard: @ 0x080C3F64
+	thumb_func_start DrawStarsAndBadgesOnCard
+DrawStarsAndBadgesOnCard: @ 0x080C3F64
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4359,7 +4359,7 @@ _080C4070: .4byte sTrainerCardStarsAndBadgesYOffsets
 _080C4074: .4byte 0x02039988
 _080C4078: .4byte 0x00000517
 _080C407C: .4byte 0x00000521
-	thumb_func_end TrainerCard_PrintStarsAndBadgesOnCard
+	thumb_func_end DrawStarsAndBadgesOnCard
 
 	thumb_func_start DrawCardBackStats
 DrawCardBackStats: @ 0x080C4080
@@ -4902,13 +4902,13 @@ _080C4470: @ jump table
 	ldrb r0, [r0, #8]
 	cmp r0, #0
 	bne _080C44B4
-	bl PrintStringsOnCardPage2
+	bl PrintAllOnCardBack
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C452A
 	b _080C453C
 _080C44B4:
-	bl PrintAllOnCardPage1
+	bl PrintAllOnCardFront
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C452A
@@ -4928,7 +4928,7 @@ _080C44D4: .4byte 0x02039988
 _080C44D8: .4byte 0x00000A34
 _080C44DC:
 	movs r0, #1
-	bl PrintHofDebutStringOnCard
+	bl DrawTrainerCardWindow
 	b _080C452A
 .LTask_DrawFlippedCardSide_Case3:
 	ldr r0, _080C44F4
@@ -4999,7 +4999,7 @@ Task_SetCardFlipped: @ 0x080C4550
 	cmp r0, #0
 	beq _080C4582
 	movs r0, #2
-	bl PrintHofDebutStringOnCard
+	bl DrawTrainerCardWindow
 	ldr r0, [r4]
 	ldr r1, _080C45B0
 	adds r0, r0, r1
@@ -5008,10 +5008,10 @@ Task_SetCardFlipped: @ 0x080C4550
 	ldr r1, _080C45B4
 	adds r0, r0, r1
 	bl DrawCardFrontOrBack
-	bl TrainerCard_PrintStarsAndBadgesOnCard
+	bl DrawStarsAndBadgesOnCard
 _080C4582:
 	movs r0, #1
-	bl PrintHofDebutStringOnCard
+	bl DrawTrainerCardWindow
 	ldr r2, [r4]
 	ldrb r0, [r2, #8]
 	movs r1, #1
