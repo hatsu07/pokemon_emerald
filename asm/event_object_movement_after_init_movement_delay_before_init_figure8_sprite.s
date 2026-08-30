@@ -35,65 +35,6 @@
 
 
 
-	thumb_func_start MovementAction_RevealTrainer_Step0
-MovementAction_RevealTrainer_Step0: @ 0x08094EB8
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	adds r5, r1, #0
-	ldrb r0, [r4, #6]
-	cmp r0, #0x3f
-	bne _08094ECE
-	adds r0, r4, #0
-	bl SetBuriedTrainerMovement
-	movs r0, #0
-	b _08094EF6
-_08094ECE:
-	subs r0, #0x39
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bhi _08094EF0
-	adds r0, r4, #0
-	bl StartRevealDisguise
-	movs r0, #1
-	strh r0, [r5, #0x32]
-	adds r0, r4, #0
-	adds r1, r5, #0
-	bl MovementAction_RevealTrainer_Step1
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _08094EF6
-_08094EF0:
-	movs r0, #2
-	strh r0, [r5, #0x32]
-	movs r0, #1
-_08094EF6:
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end MovementAction_RevealTrainer_Step0
-
-	thumb_func_start MovementAction_RevealTrainer_Step1
-MovementAction_RevealTrainer_Step1: @ 0x08094EFC
-	push {r4, lr}
-	adds r4, r1, #0
-	bl UpdateRevealDisguise
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _08094F0E
-	movs r0, #0
-	b _08094F14
-_08094F0E:
-	movs r0, #2
-	strh r0, [r4, #0x32]
-	movs r0, #1
-_08094F14:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end MovementAction_RevealTrainer_Step1
-
 	thumb_func_start MovementAction_RockSmashBreak_Step0
 MovementAction_RockSmashBreak_Step0: @ 0x08094F1C
 	push {r4, lr}

@@ -571,6 +571,10 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_EMOTES event_object_movement_emotes
         "MovementAction_EmoteExclamationMark_Step0=36"
         "MovementAction_EmoteQuestionMark_Step0=36"
         "MovementAction_EmoteHeart_Step0=36")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_REVEAL_TRAINER event_object_movement_reveal_trainer
+    SYMBOL_SIZES
+        "MovementAction_RevealTrainer_Step0=68"
+        "MovementAction_RevealTrainer_Step1=32")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
