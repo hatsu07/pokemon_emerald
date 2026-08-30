@@ -6770,8 +6770,8 @@ frontier_pass.s
 080c6480 frontier_pass.s PrintOnFrontierMap
 080c655c frontier_pass.s HandleFrontierMapCursorMove
 080c666c frontier_pass.s sub_080C666C_jp
-080c66a4 frontier_pass.s sub_080C66A4
-080c6738 frontier_pass.s sub_080C6738
+080c66a4 frontier_pass.s RenderFrontierPassTextInFourByteChunks
+080c6738 frontier_pass.s RenderFrontierPassTextToTiles
 pokemon_storage_system.s
 080c682c pokemon_storage_system.s CountMonsInBox
 080c6860 pokemon_storage_system.s GetFirstFreeBoxSpot

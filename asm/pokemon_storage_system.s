@@ -1738,7 +1738,7 @@ sub_080C7528: @ 0x080C7528
 	str r0, [sp, #8]
 	mov r0, r8
 	movs r3, #4
-	bl sub_080C6738
+	bl RenderFrontierPassTextToTiles
 	add sp, #0xc
 	pop {r3}
 	mov r8, r3
@@ -11582,7 +11582,7 @@ InitBoxTitle: @ 0x080CC3C4
 	adds r0, r5, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080C66A4
+	bl RenderFrontierPassTextInFourByteChunks
 	ldr r0, [sp, #0x2c]
 	bl LoadSpriteSheet
 	mov r0, r8
@@ -11769,7 +11769,7 @@ _080CC630:
 	adds r0, r5, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080C66A4
+	bl RenderFrontierPassTextInFourByteChunks
 	adds r0, r6, #0
 	bl LoadSpriteSheet
 	ldr r0, [sp, #0x28]

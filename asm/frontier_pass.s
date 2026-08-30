@@ -3525,8 +3525,8 @@ _080C6664: .4byte gFrontierPassTextColors_Map
 _080C6668: .4byte gFrontierPassMapLandmarks
 	thumb_func_end HandleFrontierMapCursorMove
 
-	thumb_func_start sub_080C666C
-sub_080C666C: @ 0x080C666C
+	thumb_func_start RenderFrontierPassTextChunkToTiles
+RenderFrontierPassTextChunkToTiles: @ 0x080C666C
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -3550,15 +3550,15 @@ _080C6686:
 	adds r0, r5, #0
 	adds r1, r6, #0
 	adds r2, r4, #0
-	bl sub_080C6738
+	bl RenderFrontierPassTextToTiles
 	add sp, #0xc
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080C666C
+	thumb_func_end RenderFrontierPassTextChunkToTiles
 
-	thumb_func_start sub_080C66A4
-sub_080C66A4: @ 0x080C66A4
+	thumb_func_start RenderFrontierPassTextInFourByteChunks
+RenderFrontierPassTextInFourByteChunks: @ 0x080C66A4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3623,7 +3623,7 @@ _080C6704:
 	adds r1, r5, #0
 	mov r2, r8
 	movs r3, #0x80
-	bl sub_080C666C
+	bl RenderFrontierPassTextChunkToTiles
 	movs r0, #0x80
 	lsls r0, r0, #1
 	adds r5, r5, r0
@@ -3637,10 +3637,10 @@ _080C672A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080C66A4
+	thumb_func_end RenderFrontierPassTextInFourByteChunks
 
-	thumb_func_start sub_080C6738
-sub_080C6738: @ 0x080C6738
+	thumb_func_start RenderFrontierPassTextToTiles
+RenderFrontierPassTextToTiles: @ 0x080C6738
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3754,5 +3754,5 @@ sub_080C6738: @ 0x080C6738
 	.align 2, 0
 _080C6824: .4byte 0x00FFFFFF
 _080C6828: .4byte 0xFFFFFF00
-	thumb_func_end sub_080C6738
+	thumb_func_end RenderFrontierPassTextToTiles
 

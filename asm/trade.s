@@ -824,7 +824,7 @@ _08077238: .4byte 0x03002360
 	str r5, [sp]
 	movs r2, #0
 	movs r3, #0
-	bl sub_080C66A4
+	bl RenderFrontierPassTextInFourByteChunks
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18
 	movs r1, #0x80
@@ -840,14 +840,14 @@ _08077238: .4byte 0x03002360
 	str r5, [sp]
 	movs r2, #0
 	movs r3, #0
-	bl sub_080C66A4
+	bl RenderFrontierPassTextInFourByteChunks
 	ldr r4, _080772B8
 	ldr r0, [r4]
 	ldr r1, [r6, #0x18]
 	str r5, [sp]
 	movs r2, #0
 	movs r3, #0
-	bl sub_080C66A4
+	bl RenderFrontierPassTextInFourByteChunks
 	ldr r0, [r4, #4]
 	ldr r1, [r6, #0x1c]
 	movs r2, #0x18
@@ -1466,7 +1466,7 @@ _080777D0: .4byte 0x03002360
 	str r5, [sp]
 	movs r2, #0
 	movs r3, #0
-	bl sub_080C66A4
+	bl RenderFrontierPassTextInFourByteChunks
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18
 	movs r1, #0x80
@@ -1482,14 +1482,14 @@ _080777D0: .4byte 0x03002360
 	str r5, [sp]
 	movs r2, #0
 	movs r3, #0
-	bl sub_080C66A4
+	bl RenderFrontierPassTextInFourByteChunks
 	ldr r4, _08077850
 	ldr r0, [r4]
 	ldr r1, [r6, #0x18]
 	str r5, [sp]
 	movs r2, #0
 	movs r3, #0
-	bl sub_080C66A4
+	bl RenderFrontierPassTextInFourByteChunks
 	ldr r0, [r4, #4]
 	ldr r1, [r6, #0x1c]
 	movs r2, #0x18
@@ -6182,7 +6182,7 @@ _08079D7C:
 	adds r1, r6, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080C66A4
+	bl RenderFrontierPassTextInFourByteChunks
 	add sp, #0x24
 	pop {r4, r5, r6}
 	pop {r0}
