@@ -3190,7 +3190,7 @@ _080C81AC:
 	.align 2, 0
 _080C81B8: .4byte 0x020399A8
 _080C81BC:
-	bl sub_080CF94C
+	bl HandlePokemonStorageMenuInput
 	adds r0, #1
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
@@ -4879,7 +4879,7 @@ _080C8FFE:
 	adds r0, #1
 	strb r0, [r1]
 _080C9010:
-	bl sub_080CF94C
+	bl HandlePokemonStorageMenuInput
 	adds r0, #1
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
@@ -4998,7 +4998,7 @@ _080C9120:
 	.align 2, 0
 _080C912C: .4byte 0x020399A8
 .LCb_HandleWallpapers_Case2:
-	bl sub_080CF94C
+	bl HandlePokemonStorageMenuInput
 	ldr r4, _080C9154
 	ldr r1, [r4]
 	ldr r5, _080C9158
@@ -5074,7 +5074,7 @@ _080C9188:
 _080C91D0: .4byte 0x020399A8
 _080C91D4: .4byte 0x0000078E
 .LCb_HandleWallpapers_Case4:
-	bl sub_080CF94C
+	bl HandlePokemonStorageMenuInput
 	ldr r4, _080C9204
 	ldr r1, [r4]
 	movs r5, #0xf2
@@ -18301,8 +18301,8 @@ IsMenuLoading: @ 0x080CF948
 	bx lr
 	thumb_func_end IsMenuLoading
 
-	thumb_func_start sub_080CF94C
-sub_080CF94C: @ 0x080CF94C
+	thumb_func_start HandlePokemonStorageMenuInput
+HandlePokemonStorageMenuInput: @ 0x080CF94C
 	push {r4, r5, lr}
 	movs r5, #2
 	rsbs r5, r5, #0
@@ -18372,7 +18372,7 @@ _080CF9C8:
 	.align 2, 0
 _080CF9D4: .4byte 0x020399A8
 _080CF9D8: .4byte 0x00000C78
-	thumb_func_end sub_080CF94C
+	thumb_func_end HandlePokemonStorageMenuInput
 
 	thumb_func_start RemoveMenu
 RemoveMenu: @ 0x080CF9DC

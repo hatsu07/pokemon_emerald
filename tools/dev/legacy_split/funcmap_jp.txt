@@ -7031,7 +7031,7 @@ pokemon_storage_system.s
 080cf814 pokemon_storage_system.s sub_080CF814
 080cf84c pokemon_storage_system.s AddMenu
 080cf948 pokemon_storage_system.s sub_080CF948_jp
-080cf94c pokemon_storage_system.s sub_080CF94C_jp
+080cf94c pokemon_storage_system.s HandlePokemonStorageMenuInput
 080cf9dc pokemon_storage_system.s sub_080CF9DC_jp
 080cfa04 pokemon_storage_system.s sub_080CFA04_jp
 080cfa58 pokemon_storage_system.s sub_080CFA58_jp
