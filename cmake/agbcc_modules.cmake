@@ -640,6 +640,34 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIGURE8 event_object_movement_figure8
         "DoFigure8Anim=56"
         "MovementAction_Figure8_Step0=32"
         "sub_080954D4=32")
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_ACRO_WHEELIE_HOP_JUMP event_object_movement_acro_wheelie_hop_jump
+    SYMBOL_SIZES
+        "InitAcroWheelieJump=68"
+        "MovementAction_AcroWheelieHopFaceDown_Step0=44"
+        "MovementAction_AcroWheelieHopFaceDown_Step1=44"
+        "MovementAction_AcroWheelieHopFaceUp_Step0=44"
+        "MovementAction_AcroWheelieHopFaceUp_Step1=44"
+        "MovementAction_AcroWheelieHopFaceLeft_Step0=44"
+        "MovementAction_AcroWheelieHopFaceLeft_Step1=44"
+        "MovementAction_AcroWheelieHopFaceRight_Step0=44"
+        "MovementAction_AcroWheelieHopFaceRight_Step1=44"
+        "MovementAction_AcroWheelieHopDown_Step0=44"
+        "MovementAction_AcroWheelieHopDown_Step1=44"
+        "MovementAction_AcroWheelieHopUp_Step0=44"
+        "MovementAction_AcroWheelieHopUp_Step1=44"
+        "MovementAction_AcroWheelieHopLeft_Step0=44"
+        "MovementAction_AcroWheelieHopLeft_Step1=44"
+        "MovementAction_AcroWheelieHopRight_Step0=44"
+        "MovementAction_AcroWheelieHopRight_Step1=44"
+        "MovementAction_AcroWheelieJumpDown_Step0=44"
+        "MovementAction_AcroWheelieJumpDown_Step1=44"
+        "MovementAction_AcroWheelieJumpUp_Step0=44"
+        "MovementAction_AcroWheelieJumpUp_Step1=44"
+        "MovementAction_AcroWheelieJumpLeft_Step0=44"
+        "MovementAction_AcroWheelieJumpLeft_Step1=44"
+        "MovementAction_AcroWheelieJumpRight_Step0=44"
+        "MovementAction_AcroWheelieJumpRight_Step1=44")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
