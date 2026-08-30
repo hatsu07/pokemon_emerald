@@ -2350,8 +2350,8 @@ _081CBBEC:
 _081CBBF4: .4byte 0x08007141
 	thumb_func_end SpriteCB_TrainerPicSlideOnscreen
 
-	thumb_func_start sub_081CBBF8
-sub_081CBBF8: @ 0x081CBBF8
+	thumb_func_start SpriteCB_MatchCallTrainerPicSlideOffscreen
+SpriteCB_MatchCallTrainerPicSlideOffscreen: @ 0x081CBBF8
 	push {lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x24]
@@ -2376,10 +2376,10 @@ _081CBC1E:
 	bx r0
 	.align 2, 0
 _081CBC24: .4byte 0x08007141
-	thumb_func_end sub_081CBBF8
+	thumb_func_end SpriteCB_MatchCallTrainerPicSlideOffscreen
 
-	thumb_func_start sub_081CBC28
-sub_081CBC28: @ 0x081CBC28
+	thumb_func_start PokenavCallback_Init_RegionMap
+PokenavCallback_Init_RegionMap: @ 0x081CBC28
 	push {r4, lr}
 	movs r0, #3
 	movs r1, #0x14
@@ -2420,10 +2420,10 @@ _081CBC6E:
 	bx r1
 	.align 2, 0
 _081CBC74: .4byte 0x081CBD09
-	thumb_func_end sub_081CBC28
+	thumb_func_end PokenavCallback_Init_RegionMap
 
-	thumb_func_start sub_081CBC78
-sub_081CBC78: @ 0x081CBC78
+	thumb_func_start FreeRegionMapSubstruct1
+FreeRegionMapSubstruct1: @ 0x081CBC78
 	push {lr}
 	bl IsRegionMapZoomed
 	ldr r1, _081CBCA4
@@ -2445,10 +2445,10 @@ sub_081CBC78: @ 0x081CBC78
 	bx r0
 	.align 2, 0
 _081CBCA4: .4byte 0x03005AF0
-	thumb_func_end sub_081CBC78
+	thumb_func_end FreeRegionMapSubstruct1
 
-	thumb_func_start sub_081CBCA8
-sub_081CBCA8: @ 0x081CBCA8
+	thumb_func_start GetRegionMapCallback
+GetRegionMapCallback: @ 0x081CBCA8
 	push {lr}
 	movs r0, #3
 	bl GetSubstructPtr
@@ -2457,10 +2457,10 @@ sub_081CBCA8: @ 0x081CBCA8
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CBCA8
+	thumb_func_end GetRegionMapCallback
 
-	thumb_func_start sub_081CBCBC
-sub_081CBCBC: @ 0x081CBCBC
+	thumb_func_start HandleRegionMapInput
+HandleRegionMapInput: @ 0x081CBCBC
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ProcessRegionMapInput
@@ -2503,10 +2503,10 @@ _081CBD02:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CBCBC
+	thumb_func_end HandleRegionMapInput
 
-	thumb_func_start sub_081CBD08
-sub_081CBD08: @ 0x081CBD08
+	thumb_func_start HandleRegionMapInputZoomDisabled
+HandleRegionMapInputZoomDisabled: @ 0x081CBD08
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081CBD1C
@@ -2528,18 +2528,18 @@ _081CBD26:
 	bx r1
 	.align 2, 0
 _081CBD2C: .4byte 0x081CBD31
-	thumb_func_end sub_081CBD08
+	thumb_func_end HandleRegionMapInputZoomDisabled
 
-	thumb_func_start sub_081CBD30
-sub_081CBD30: @ 0x081CBD30
+	thumb_func_start GetExitRegionMapMenuId
+GetExitRegionMapMenuId: @ 0x081CBD30
 	ldr r0, _081CBD34
 	bx lr
 	.align 2, 0
 _081CBD34: .4byte 0x000186A1
-	thumb_func_end sub_081CBD30
+	thumb_func_end GetExitRegionMapMenuId
 
-	thumb_func_start sub_081CBD38
-sub_081CBD38: @ 0x081CBD38
+	thumb_func_start GetZoomDisabled
+GetZoomDisabled: @ 0x081CBD38
 	push {lr}
 	movs r0, #3
 	bl GetSubstructPtr
@@ -2547,10 +2547,10 @@ sub_081CBD38: @ 0x081CBD38
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CBD38
+	thumb_func_end GetZoomDisabled
 
-	thumb_func_start sub_081CBD48
-sub_081CBD48: @ 0x081CBD48
+	thumb_func_start OpenPokenavRegionMap
+OpenPokenavRegionMap: @ 0x081CBD48
 	push {r4, lr}
 	ldr r1, _081CBD6C
 	movs r0, #4
@@ -2576,10 +2576,10 @@ _081CBD7A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CBD48
+	thumb_func_end OpenPokenavRegionMap
 
-	thumb_func_start sub_081CBD80
-sub_081CBD80: @ 0x081CBD80
+	thumb_func_start CreateRegionMapLoopedTask
+CreateRegionMapLoopedTask: @ 0x081CBD80
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #4
@@ -2600,17 +2600,17 @@ sub_081CBD80: @ 0x081CBD80
 	.align 2, 0
 _081CBDA8: .4byte 0x085F4D08
 _081CBDAC: .4byte 0x081CBE11
-	thumb_func_end sub_081CBD80
+	thumb_func_end CreateRegionMapLoopedTask
 
-	thumb_func_start sub_081CBDB0
-sub_081CBDB0: @ 0x081CBDB0
+	thumb_func_start IsRegionMapLoopedTaskActive
+IsRegionMapLoopedTaskActive: @ 0x081CBDB0
 	push {lr}
 	movs r0, #4
 	bl GetSubstructPtr
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r1}
-	thumb_func_end sub_081CBDB0
+	thumb_func_end IsRegionMapLoopedTaskActive
 
 	thumb_func_start sub_081CBDC0
 sub_081CBDC0: @ 0x081CBDC0
@@ -2618,14 +2618,14 @@ sub_081CBDC0: @ 0x081CBDC0
 	.align 2, 0
 	thumb_func_end sub_081CBDC0
 
-	thumb_func_start sub_081CBDC4
-sub_081CBDC4: @ 0x081CBDC4
+	thumb_func_start FreeRegionMapSubstruct2
+FreeRegionMapSubstruct2: @ 0x081CBDC4
 	push {r4, lr}
 	movs r0, #4
 	bl GetSubstructPtr
 	adds r4, r0, #0
 	bl FreeRegionMapIconResources
-	bl sub_081CC140
+	bl FreeCityZoomViewGfx
 	ldrb r0, [r4, #8]
 	bl RemoveWindow
 	movs r0, #0x10
@@ -2638,10 +2638,10 @@ sub_081CBDC4: @ 0x081CBDC4
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CBDC4
+	thumb_func_end FreeRegionMapSubstruct2
 
-	thumb_func_start sub_081CBDF8
-sub_081CBDF8: @ 0x081CBDF8
+	thumb_func_start VBlankCB_RegionMap
+VBlankCB_RegionMap: @ 0x081CBDF8
 	push {lr}
 	bl TransferPlttBuffer
 	bl LoadOam
@@ -2650,10 +2650,10 @@ sub_081CBDF8: @ 0x081CBDF8
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081CBDF8
+	thumb_func_end VBlankCB_RegionMap
 
-	thumb_func_start sub_081CBE10
-sub_081CBE10: @ 0x081CBE10
+	thumb_func_start GetRegionMapCurrentLoopedTaskActive
+GetRegionMapCurrentLoopedTaskActive: @ 0x081CBE10
 	push {lr}
 	movs r0, #4
 	bl GetSubstructPtr
@@ -2662,12 +2662,12 @@ sub_081CBE10: @ 0x081CBE10
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CBE10
+	thumb_func_end GetRegionMapCurrentLoopedTaskActive
 
-	thumb_func_start sub_081CBE24
-sub_081CBE24: @ 0x081CBE24
+	thumb_func_start ShouldOpenRegionMapZoomed
+ShouldOpenRegionMapZoomed: @ 0x081CBE24
 	push {lr}
-	bl sub_081CBD38
+	bl GetZoomDisabled
 	cmp r0, #0
 	bne _081CBE40
 	ldr r0, _081CBE3C
@@ -2685,7 +2685,7 @@ _081CBE42:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CBE24
+	thumb_func_end ShouldOpenRegionMapZoomed
 
 	thumb_func_start LoopedTask_OpenRegionMap
 LoopedTask_OpenRegionMap: @ 0x081CBE48
@@ -2733,14 +2733,14 @@ _081CBE68: @ jump table
 	bl GetSubstructPtr
 	adds r5, r0, #0
 	adds r4, #4
-	bl sub_081CBE24
+	bl ShouldOpenRegionMapZoomed
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl InitRegionMapData
-	bl sub_081CC114
+	bl LoadCityZoomViewGfx
 _081CBED0:
 	movs r0, #0
 	b _081CBF94
@@ -2751,7 +2751,7 @@ _081CBED4: .4byte gPokenavUnk4Data_085F4CFC
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081CBF8E
-	bl sub_081CBD38
+	bl GetZoomDisabled
 	cmp r0, #0
 	bne _081CBF00
 	movs r0, #4
@@ -2768,19 +2768,19 @@ _081CBF00:
 	bl BlendRegionMap
 	b _081CBED0
 .LLoopedTask_OpenRegionMap_Case2:
-	bl sub_081CC450
+	bl DecompressCityMaps
 _081CBF0E:
 	movs r0, #1
 	b _081CBF94
 .LLoopedTask_OpenRegionMap_Case3:
-	bl sub_081CC464
+	bl IsDecompressCityMapsActive
 	cmp r0, #0
 	bne _081CBF8E
 	adds r0, r5, #0
-	bl sub_081CC170
+	bl LoadPokenavRegionMapGfx
 	b _081CBF0E
 .LLoopedTask_OpenRegionMap_Case4:
-	bl sub_081CC250
+	bl TryFreeRegionMapTempTileDataBuffers
 	cmp r0, #0
 	bne _081CBF8E
 	adds r0, r5, #0
@@ -2789,7 +2789,7 @@ _081CBF0E:
 	b _081CBED0
 .LLoopedTask_OpenRegionMap_Case5:
 	adds r0, r5, #0
-	bl sub_081CC38C
+	bl IsDma3ManagerBusyWithRegionMapBgCopy
 	cmp r0, #0
 	bne _081CBF8E
 	movs r0, #1
@@ -2802,7 +2802,7 @@ _081CBF0E:
 	.align 2, 0
 _081CBF54: .4byte 0x081CBDF9
 .LLoopedTask_OpenRegionMap_Case6:
-	bl sub_081CBE24
+	bl ShouldOpenRegionMapZoomed
 	lsls r0, r0, #0x18
 	movs r4, #5
 	cmp r0, #0
@@ -2837,8 +2837,8 @@ _081CBF94:
 	.align 2, 0
 	thumb_func_end LoopedTask_OpenRegionMap
 
-	thumb_func_start sub_081CBF9C
-sub_081CBF9C: @ 0x081CBF9C
+	thumb_func_start LoopedTask_UpdateInfoAfterCursorMove
+LoopedTask_UpdateInfoAfterCursorMove: @ 0x081CBF9C
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #4
@@ -2853,7 +2853,7 @@ _081CBFB0:
 	movs r0, #0
 	b _081CBFC6
 _081CBFB8:
-	bl sub_081CC38C
+	bl IsDma3ManagerBusyWithRegionMapBgCopy
 	cmp r0, #0
 	beq _081CBFC4
 	movs r0, #2
@@ -2864,10 +2864,10 @@ _081CBFC6:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CBF9C
+	thumb_func_end LoopedTask_UpdateInfoAfterCursorMove
 
-	thumb_func_start sub_081CBFCC
-sub_081CBFCC: @ 0x081CBFCC
+	thumb_func_start LoopedTask_RegionMapZoomOut
+LoopedTask_RegionMapZoomOut: @ 0x081CBFCC
 	push {lr}
 	cmp r0, #1
 	beq _081CBFF6
@@ -2884,7 +2884,7 @@ _081CBFE2:
 	movs r0, #5
 	bl PlaySE
 	movs r0, #0
-	bl sub_081CC39C
+	bl ChangeBgYForZoom
 	bl SetRegionMapDataForZoom
 	movs r0, #0
 	b _081CC026
@@ -2893,7 +2893,7 @@ _081CBFF6:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081CC01A
-	bl sub_081CC3C8
+	bl IsChangeBgYForZoomActive
 	cmp r0, #0
 	bne _081CC01A
 	movs r0, #1
@@ -2916,10 +2916,10 @@ _081CC026:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CBFCC
+	thumb_func_end LoopedTask_RegionMapZoomOut
 
-	thumb_func_start sub_081CC02C
-sub_081CC02C: @ 0x081CC02C
+	thumb_func_start LoopedTask_RegionMapZoomIn
+LoopedTask_RegionMapZoomIn: @ 0x081CC02C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #4
@@ -2947,11 +2947,11 @@ _081CC050:
 	b _081CC0A8
 _081CC060:
 	adds r0, r5, #0
-	bl sub_081CC38C
+	bl IsDma3ManagerBusyWithRegionMapBgCopy
 	cmp r0, #0
 	bne _081CC09C
 	movs r0, #1
-	bl sub_081CC39C
+	bl ChangeBgYForZoom
 	bl SetRegionMapDataForZoom
 	movs r0, #0
 	b _081CC0A8
@@ -2960,7 +2960,7 @@ _081CC078:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081CC09C
-	bl sub_081CC3C8
+	bl IsChangeBgYForZoomActive
 	cmp r0, #0
 	bne _081CC09C
 	movs r0, #2
@@ -2984,10 +2984,10 @@ _081CC0A8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CC02C
+	thumb_func_end LoopedTask_RegionMapZoomIn
 
-	thumb_func_start sub_081CC0B0
-sub_081CC0B0: @ 0x081CC0B0
+	thumb_func_start LoopedTask_ExitRegionMap
+LoopedTask_ExitRegionMap: @ 0x081CC0B0
 	push {lr}
 	cmp r0, #1
 	beq _081CC0D6
@@ -3037,10 +3037,10 @@ _081CC10E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CC0B0
+	thumb_func_end LoopedTask_ExitRegionMap
 
-	thumb_func_start sub_081CC114
-sub_081CC114: @ 0x081CC114
+	thumb_func_start LoadCityZoomViewGfx
+LoadCityZoomViewGfx: @ 0x081CC114
 	push {r4, r5, lr}
 	movs r5, #0
 	ldr r4, _081CC138
@@ -3053,17 +3053,17 @@ _081CC11A:
 	beq _081CC11A
 	ldr r0, _081CC13C
 	bl Pokenav_AllocAndLoadPalettes
-	bl sub_081CC598
+	bl CreateCityZoomTextSprites
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _081CC138: .4byte gPokenavUnk4Data_085F4D1C
 _081CC13C: .4byte 0x085F4D24
-	thumb_func_end sub_081CC114
+	thumb_func_end LoadCityZoomViewGfx
 
-	thumb_func_start sub_081CC140
-sub_081CC140: @ 0x081CC140
+	thumb_func_start FreeCityZoomViewGfx
+FreeCityZoomViewGfx: @ 0x081CC140
 	push {r4, r5, lr}
 	movs r0, #4
 	bl GetSubstructPtr
@@ -3085,10 +3085,10 @@ _081CC15C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081CC140
+	thumb_func_end FreeCityZoomViewGfx
 
-	thumb_func_start sub_081CC170
-sub_081CC170: @ 0x081CC170
+	thumb_func_start LoadPokenavRegionMapGfx
+LoadPokenavRegionMapGfx: @ 0x081CC170
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -3181,10 +3181,10 @@ _081CC23E:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CC170
+	thumb_func_end LoadPokenavRegionMapGfx
 
-	thumb_func_start sub_081CC250
-sub_081CC250: @ 0x081CC250
+	thumb_func_start TryFreeRegionMapTempTileDataBuffers
+TryFreeRegionMapTempTileDataBuffers: @ 0x081CC250
 	push {lr}
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -3192,7 +3192,7 @@ sub_081CC250: @ 0x081CC250
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CC250
+	thumb_func_end TryFreeRegionMapTempTileDataBuffers
 
 	thumb_func_start UpdateMapSecInfoWindow
 UpdateMapSecInfoWindow: @ 0x081CC260
@@ -3241,12 +3241,12 @@ _081CC284: @ jump table
 	ldrh r1, [r6]
 	ldrb r2, [r6, #3]
 	adds r0, r5, #0
-	bl sub_081CC4B0
+	bl DrawCityMap
 	ldrb r0, [r5, #8]
 	movs r1, #3
 	bl CopyWindowToVram
 	movs r0, #0
-	bl sub_081CC6E4
+	bl SetCityZoomTextInvisibility
 	b _081CC380
 .LUpdateMapSecInfoWindow_Case3:
 	ldrb r0, [r5, #8]
@@ -3300,13 +3300,13 @@ _081CC318: .4byte 0x00001041
 	ldrh r1, [r6]
 	ldrb r2, [r6, #3]
 	adds r0, r5, #0
-	bl sub_081CC528
+	bl PrintLandmarkNames
 _081CC34C:
 	ldrb r0, [r5, #8]
 	movs r1, #3
 	bl CopyWindowToVram
 	movs r0, #1
-	bl sub_081CC6E4
+	bl SetCityZoomTextInvisibility
 	b _081CC380
 .LUpdateMapSecInfoWindow_Case0:
 	ldr r1, _081CC388
@@ -3323,7 +3323,7 @@ _081CC34C:
 	movs r0, #1
 	bl CopyBgTilemapBufferToVram
 	movs r0, #1
-	bl sub_081CC6E4
+	bl SetCityZoomTextInvisibility
 _081CC380:
 	add sp, #0xc
 	pop {r4, r5, r6}
@@ -3333,8 +3333,8 @@ _081CC380:
 _081CC388: .4byte 0x00001041
 	thumb_func_end UpdateMapSecInfoWindow
 
-	thumb_func_start sub_081CC38C
-sub_081CC38C: @ 0x081CC38C
+	thumb_func_start IsDma3ManagerBusyWithRegionMapBgCopy
+IsDma3ManagerBusyWithRegionMapBgCopy: @ 0x081CC38C
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -3342,10 +3342,10 @@ sub_081CC38C: @ 0x081CC38C
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CC38C
+	thumb_func_end IsDma3ManagerBusyWithRegionMapBgCopy
 
-	thumb_func_start sub_081CC39C
-sub_081CC39C: @ 0x081CC39C
+	thumb_func_start ChangeBgYForZoom
+ChangeBgYForZoom: @ 0x081CC39C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081CC3C0
@@ -3365,10 +3365,10 @@ sub_081CC39C: @ 0x081CC39C
 	.align 2, 0
 _081CC3C0: .4byte 0x081CC3DD
 _081CC3C4: .4byte 0x03005B60
-	thumb_func_end sub_081CC39C
+	thumb_func_end ChangeBgYForZoom
 
-	thumb_func_start sub_081CC3C8
-sub_081CC3C8: @ 0x081CC3C8
+	thumb_func_start IsChangeBgYForZoomActive
+IsChangeBgYForZoomActive: @ 0x081CC3C8
 	push {lr}
 	ldr r0, _081CC3D8
 	bl FuncIsActiveTask
@@ -3378,10 +3378,10 @@ sub_081CC3C8: @ 0x081CC3C8
 	bx r1
 	.align 2, 0
 _081CC3D8: .4byte 0x081CC3DD
-	thumb_func_end sub_081CC3C8
+	thumb_func_end IsChangeBgYForZoomActive
 
-	thumb_func_start sub_081CC3DC
-sub_081CC3DC: @ 0x081CC3DC
+	thumb_func_start Task_ChangeBgYForZoom
+Task_ChangeBgYForZoom: @ 0x081CC3DC
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3409,7 +3409,7 @@ sub_081CC3DC: @ 0x081CC3DC
 	adds r0, r4, #0
 	bl DestroyTask
 _081CC416:
-	bl sub_081CC6B8
+	bl UpdateCityZoomTextPosition
 	b _081CC444
 	.align 2, 0
 _081CC41C: .4byte 0x03005B60
@@ -3428,17 +3428,17 @@ _081CC420:
 	adds r0, r5, #0
 	bl DestroyTask
 _081CC440:
-	bl sub_081CC6B8
+	bl UpdateCityZoomTextPosition
 _081CC444:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _081CC44C: .4byte 0xFFFFA000
-	thumb_func_end sub_081CC3DC
+	thumb_func_end Task_ChangeBgYForZoom
 
-	thumb_func_start sub_081CC450
-sub_081CC450: @ 0x081CC450
+	thumb_func_start DecompressCityMaps
+DecompressCityMaps: @ 0x081CC450
 	push {lr}
 	ldr r0, _081CC460
 	movs r1, #1
@@ -3447,10 +3447,10 @@ sub_081CC450: @ 0x081CC450
 	bx r0
 	.align 2, 0
 _081CC460: .4byte 0x081CC475
-	thumb_func_end sub_081CC450
+	thumb_func_end DecompressCityMaps
 
-	thumb_func_start sub_081CC464
-sub_081CC464: @ 0x081CC464
+	thumb_func_start IsDecompressCityMapsActive
+IsDecompressCityMapsActive: @ 0x081CC464
 	push {lr}
 	ldr r0, _081CC470
 	bl FuncIsActiveLoopedTask
@@ -3458,10 +3458,10 @@ sub_081CC464: @ 0x081CC464
 	bx r1
 	.align 2, 0
 _081CC470: .4byte 0x081CC475
-	thumb_func_end sub_081CC464
+	thumb_func_end IsDecompressCityMapsActive
 
-	thumb_func_start sub_081CC474
-sub_081CC474: @ 0x081CC474
+	thumb_func_start LoopedTask_DecompressCityMaps
+LoopedTask_DecompressCityMaps: @ 0x081CC474
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #4
@@ -3491,10 +3491,10 @@ _081CC4A2:
 	.align 2, 0
 _081CC4A8: .4byte gPokenavUnk4Data_085F4D3C
 _081CC4AC: .4byte 0x00000818
-	thumb_func_end sub_081CC474
+	thumb_func_end LoopedTask_DecompressCityMaps
 
-	thumb_func_start sub_081CC4B0
-sub_081CC4B0: @ 0x081CC4B0
+	thumb_func_start DrawCityMap
+DrawCityMap: @ 0x081CC4B0
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -3554,10 +3554,10 @@ _081CC514:
 _081CC51C: .4byte gPokenavUnk4Data_085F4D3C
 _081CC520: .4byte 0x00001041
 _081CC524: .4byte 0x00000818
-	thumb_func_end sub_081CC4B0
+	thumb_func_end DrawCityMap
 
-	thumb_func_start sub_081CC528
-sub_081CC528: @ 0x081CC528
+	thumb_func_start PrintLandmarkNames
+PrintLandmarkNames: @ 0x081CC528
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3613,10 +3613,10 @@ _081CC574:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081CC528
+	thumb_func_end PrintLandmarkNames
 
-	thumb_func_start sub_081CC598
-sub_081CC598: @ 0x081CC598
+	thumb_func_start CreateCityZoomTextSprites
+CreateCityZoomTextSprites: @ 0x081CC598
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3691,10 +3691,10 @@ _081CC624: .4byte gPokenavUnk4Data_085F4DF4
 _081CC628: .4byte 0x020205AC
 _081CC62C: .4byte 0x000003FF
 _081CC630: .4byte 0xFFFFFC00
-	thumb_func_end sub_081CC598
+	thumb_func_end CreateCityZoomTextSprites
 
-	thumb_func_start sub_081CC634
-sub_081CC634: @ 0x081CC634
+	thumb_func_start SpriteCB_CityZoomText
+SpriteCB_CityZoomText: @ 0x081CC634
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x34]
@@ -3767,10 +3767,10 @@ _081CC6B0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081CC634
+	thumb_func_end SpriteCB_CityZoomText
 
-	thumb_func_start sub_081CC6B8
-sub_081CC6B8: @ 0x081CC6B8
+	thumb_func_start UpdateCityZoomTextPosition
+UpdateCityZoomTextPosition: @ 0x081CC6B8
 	push {r4, lr}
 	movs r0, #4
 	bl GetSubstructPtr
@@ -3792,10 +3792,10 @@ _081CC6D2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081CC6B8
+	thumb_func_end UpdateCityZoomTextPosition
 
-	thumb_func_start sub_081CC6E4
-sub_081CC6E4: @ 0x081CC6E4
+	thumb_func_start SetCityZoomTextInvisibility
+SetCityZoomTextInvisibility: @ 0x081CC6E4
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #4
@@ -3822,7 +3822,7 @@ _081CC6FE:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CC6E4
+	thumb_func_end SetCityZoomTextInvisibility
 
 	thumb_func_start sub_081CC718
 sub_081CC718: @ 0x081CC718

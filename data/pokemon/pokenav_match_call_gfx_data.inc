@@ -51,7 +51,7 @@ gPokenavUnk4Data_085F41F0: @ 0x085F41F0
 	@ analyzed canonical ROM range 0x085F41F0-0x085F4207
 sSpriteTemplate_085F41F0: @ 0x085F41F0
 	rodata_sprite_template 0x0008, 0x000D, 0x085F41E8, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x085F4208: pokenav_match_call_gfx.s: sub_081CC170
+	@ pret/pokeemerald-jp direct xref for 0x085F4208: pokenav_match_call_gfx.s: LoadPokenavRegionMapGfx
 	.globl gPokenavUnk4Data_085F4208
 gPokenavUnk4Data_085F4208: @ 0x085F4208
 	@ analyzed canonical ROM range 0x085F4208-0x085F4227
@@ -59,7 +59,7 @@ gPokenavUnk4Data_085F4208: @ 0x085F4208
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x0000, 0x7FFF, 0x0000, 0x6B5A, 0x0000, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085F4228: pokenav_match_call_gfx.s: sub_081CC170
+	@ pret/pokeemerald-jp direct xref for 0x085F4228: pokenav_match_call_gfx.s: LoadPokenavRegionMapGfx
 	.globl gPokenavUnk4Data_085F4228
 gPokenavUnk4Data_085F4228:
 	.globl gPokenavUnk4Data_085F4228
@@ -68,7 +68,7 @@ gPokenavUnk4Data_085F4228:
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x00, 0x00, 0x00, 0x00, 0x1F, 0x02, 0x1F, 0x21, 0x70, 0x7A, 0x42, 0x7C, 0x32, 0x4A, 0xFF, 0x7F
 	.byte 0x00, 0x03, 0x16, 0x36, 0x1B, 0x70, 0xF3, 0x7F, 0x9C, 0x73, 0x8E, 0x14, 0x08, 0x26, 0x19, 0x2A
-	@ pret/pokeemerald-jp direct xref for 0x085F4248: pokenav_match_call_gfx.s: sub_081CC170
+	@ pret/pokeemerald-jp direct xref for 0x085F4248: pokenav_match_call_gfx.s: LoadPokenavRegionMapGfx
 .globl sRegionMapCityZoomTiles_Gfx
 sRegionMapCityZoomTiles_Gfx: @ 0x085F4248
 	@ confirmed GBA LZ77 stream: compressed=0x1F3, decompressed=0x800
@@ -173,11 +173,11 @@ gPokenavUnk4Data_085F4CFC: @ 0x085F4CFC
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x11F5, 0x0000, 0x206A, 0x0000, 0x3402, 0x0000
 	.4byte NULL
-	.4byte sub_081CBF9C
-	.4byte sub_081CBFCC
-	.4byte sub_081CC02C
-	.4byte sub_081CC0B0
-	@ pret/pokeemerald-jp direct xref for 0x085F4D1C: pokenav_match_call_gfx.s: sub_081CC114
+	.4byte LoopedTask_UpdateInfoAfterCursorMove
+	.4byte LoopedTask_RegionMapZoomOut
+	.4byte LoopedTask_RegionMapZoomIn
+	.4byte LoopedTask_ExitRegionMap
+	@ pret/pokeemerald-jp direct xref for 0x085F4D1C: pokenav_match_call_gfx.s: LoadCityZoomViewGfx
 	.globl gPokenavUnk4Data_085F4D1C
 gPokenavUnk4Data_085F4D1C: @ 0x085F4D1C
 	@ analyzed canonical ROM range 0x085F4D1C-0x085F4D23
@@ -192,14 +192,14 @@ gPokenavUnk4Data_085F4D1C: @ 0x085F4D1C
 	.4byte TYPE_WATER
 	@ ANALYSIS: ZERO_PADDING size=0x8
 	.space 0x8, 0
-	@ pret/pokeemerald-jp direct xref for 0x085F4D34: pokenav_match_call_gfx.s: sub_081CC170
+	@ pret/pokeemerald-jp direct xref for 0x085F4D34: pokenav_match_call_gfx.s: LoadPokenavRegionMapGfx
 	.globl gPokenavUnk4Data_085F4D34
 gPokenavUnk4Data_085F4D34: @ 0x085F4D34
 	@ analyzed canonical ROM range 0x085F4D34-0x085F4D3B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x1101, 0x0C04, 0x010D, 0x004C
-	@ pret/pokeemerald-jp direct xref for 0x085F4D3C: pokenav_match_call_gfx.s: sub_081CC474, sub_081CC4B0
+	@ pret/pokeemerald-jp direct xref for 0x085F4D3C: pokenav_match_call_gfx.s: LoopedTask_DecompressCityMaps, DrawCityMap
 	.globl gPokenavUnk4Data_085F4D3C
 gPokenavUnk4Data_085F4D3C: @ 0x085F4D3C
 	@ analyzed canonical ROM range 0x085F4D3C-0x085F4DF3
@@ -317,12 +317,12 @@ gPokenavUnk4Data_085F4D3C: @ 0x085F4D3C
 	.globl gPokenavMapUiSpriteOam
 gPokenavMapUiSpriteOam: @ 0x085F4DEC
 	.2byte 0x4000, 0x4000, 0x0400, 0x0000 @ OamData
-	@ pret/pokeemerald-jp direct xref for 0x085F4DF4: pokenav_match_call_gfx.s: sub_081CC598
+	@ pret/pokeemerald-jp direct xref for 0x085F4DF4: pokenav_match_call_gfx.s: CreateCityZoomTextSprites
 	.globl gPokenavUnk4Data_085F4DF4
 gPokenavUnk4Data_085F4DF4: @ 0x085F4DF4
 	@ analyzed canonical ROM range 0x085F4DF4-0x085F4E0B
 sSpriteTemplate_085F4DF4: @ 0x085F4DF4
-	rodata_sprite_template 0x0006, 0x000B, gPokenavMapUiSpriteOam, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_081CC634
+	rodata_sprite_template 0x0006, 0x000B, gPokenavMapUiSpriteOam, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_CityZoomText
 	@ pret/pokeemerald-jp direct xref for 0x085F4E0C: pokenav_match_call_gfx.s: LoopedTask_OpenConditionGraphMenu
 	.globl gPokenavUnk4Data_085F4E0C
 gPokenavUnk4Data_085F4E0C: @ 0x085F4E0C

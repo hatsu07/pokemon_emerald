@@ -149,13 +149,13 @@ sSpriteTemplate_085EF824: @ 0x085EF824
 	.4byte IsMenuHandlerLoopedTaskActive
 	.4byte FreeMenuHandlerSubstruct1
 	.4byte FreeMenuHandlerSubstruct2
-	.4byte sub_081CBC28
-	.4byte sub_081CBCA8
-	.4byte sub_081CBD48
-	.4byte sub_081CBD80
-	.4byte sub_081CBDB0
-	.4byte sub_081CBC78
-	.4byte sub_081CBDC4
+	.4byte PokenavCallback_Init_RegionMap
+	.4byte GetRegionMapCallback
+	.4byte OpenPokenavRegionMap
+	.4byte CreateRegionMapLoopedTask
+	.4byte IsRegionMapLoopedTaskActive
+	.4byte FreeRegionMapSubstruct1
+	.4byte FreeRegionMapSubstruct2
 	.4byte sub_081CC718
 	.4byte sub_081CC7B0
 	.4byte sub_081CD534
