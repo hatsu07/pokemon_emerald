@@ -611,6 +611,13 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_WALK_RIGHT_AFFINE event_object_movement_w
     SYMBOL_SIZES
         "MovementAction_WalkRightAffine_Step0=52"
         "MovementAction_WalkRightAffine_Step1=44")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_ACRO_WHEELIE_FACE_DIRECTION event_object_movement_acro_wheelie_face_direction
+    SYMBOL_SIZES
+        "AcroWheelieFaceDirection=64"
+        "MovementAction_AcroWheelieFaceDown_Step0=16"
+        "MovementAction_AcroWheelieFaceUp_Step0=16"
+        "MovementAction_AcroWheelieFaceLeft_Step0=16"
+        "MovementAction_AcroWheelieFaceRight_Step0=16")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407

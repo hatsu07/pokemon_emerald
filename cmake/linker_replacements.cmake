@@ -500,6 +500,7 @@ string(CONCAT EVENT_OBJECT_SINGLE_MOVEMENT_NEW_PLACEMENT
         ${C_BUILD_DIR}/event_object_movement_walk_down_affine.o(.text);
         ${C_BUILD_DIR}/event_object_movement_walk_left_affine.o(.text);
         ${C_BUILD_DIR}/event_object_movement_walk_right_affine.o(.text);
+        ${C_BUILD_DIR}/event_object_movement_acro_wheelie_face_direction.o(.text);
         ${ASM_BUILD_DIR}/event_object_movement_after_init_movement_delay_before_init_figure8_sprite.o(.text);\n        ${C_BUILD_DIR}/event_object_init_figure8_sprite.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_init_figure8_sprite.o(.text);")
 replace_linker_text_placement(
     event_object_movement
