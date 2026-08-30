@@ -29,6 +29,7 @@ sudo apt install build-essential git libpng-dev cmake python3-pil gcc-arm-none-e
 ### Docker
 
 ホストに Docker がある場合は、同梱の `Dockerfile` でビルド環境を作れます。
+image build 時に固定 revision の `pret/agbcc` を `/opt` へインストールします。
 ROM は image に含めず、リポジトリを bind mount して使います。
 
 ```sh
