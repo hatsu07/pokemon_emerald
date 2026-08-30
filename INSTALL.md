@@ -123,9 +123,6 @@ sudo cp -a ginclude/. "/opt/pokeemerald-jp/agbcc-$AGBCC_REV/include/"
 printf '%s\n' "$AGBCC_REV" | sudo tee "/opt/pokeemerald-jp/agbcc-$AGBCC_REV/REVISION" >/dev/null
 ```
 
-現時点では移行中のため、上記の `/opt` 版が存在しない場合に限り
-`tools/build_deps/agbcc` の checkout を fallback として使います。
-
 ### 4. その他のビルドツールのビルド
 
 ```sh

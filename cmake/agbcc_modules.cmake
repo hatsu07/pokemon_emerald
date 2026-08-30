@@ -2,7 +2,7 @@
 # Included from the top-level CMakeLists.txt and intentionally uses its scope.
 
 # BEGIN MATCHING AGBCC ITEM QUANTITY BATCH285
-# Pin the pret/agbcc source revision and prefer an installed toolchain root.
+# Pin the pret/agbcc source revision and require an installed toolchain root.
 set(AGBCC_EXPECTED_COMMIT
     "da598c1d918402c42c0c0d7128ba14567f3175e9")
 set(AGBCC_DEFAULT_ROOT
@@ -11,12 +11,7 @@ set(AGBCC_ROOT
     ""
     CACHE PATH
     "Path to an installed pinned pret/agbcc root")
-set(AGBCC_EXTERNAL_DIR
-    "${CMAKE_SOURCE_DIR}/tools/build_deps/agbcc"
-    CACHE PATH
-    "Fallback path to the pinned pret/agbcc checkout")
 
-find_program(GIT_EXECUTABLE git)
 find_program(PYTHON3_EXECUTABLE python3 REQUIRED)
 find_program(ARM_NONE_EABI_CPP arm-none-eabi-gcc REQUIRED)
 
@@ -28,55 +23,34 @@ if(NOT AGBCC_ROOT AND EXISTS "${AGBCC_DEFAULT_ROOT}/bin/agbcc")
     set(AGBCC_ROOT "${AGBCC_DEFAULT_ROOT}")
 endif()
 
-if(AGBCC_ROOT)
-    set(AGBCC_EXECUTABLE
-        "${AGBCC_ROOT}/bin/agbcc")
-    set(AGBCC_LIBRARY_DIR
-        "${AGBCC_ROOT}/lib")
-    set(AGBCC_REVISION_FILE
-        "${AGBCC_ROOT}/REVISION")
-
-    if(NOT EXISTS "${AGBCC_EXECUTABLE}")
-        message(FATAL_ERROR
-            "matching agbcc missing: ${AGBCC_EXECUTABLE}")
-    endif()
-    if(NOT EXISTS "${AGBCC_LIBRARY_DIR}/libgcc.a"
-            OR NOT EXISTS "${AGBCC_LIBRARY_DIR}/libc.a")
-        message(FATAL_ERROR
-            "matching agbcc libraries missing from: ${AGBCC_LIBRARY_DIR}")
-    endif()
-    if(NOT EXISTS "${AGBCC_REVISION_FILE}")
-        message(FATAL_ERROR
-            "matching agbcc revision marker missing: ${AGBCC_REVISION_FILE}")
-    endif()
-
-    file(READ "${AGBCC_REVISION_FILE}" AGBCC_ACTUAL_COMMIT)
-    string(STRIP "${AGBCC_ACTUAL_COMMIT}" AGBCC_ACTUAL_COMMIT)
-else()
-    if(NOT GIT_EXECUTABLE)
-        message(FATAL_ERROR
-            "git is required to validate fallback agbcc checkout: ${AGBCC_EXTERNAL_DIR}")
-    endif()
-
-    set(AGBCC_EXECUTABLE
-        "${AGBCC_EXTERNAL_DIR}/agbcc")
-    set(AGBCC_LIBRARY_DIR
-        "${AGBCC_EXTERNAL_DIR}")
-    if(NOT EXISTS "${AGBCC_EXECUTABLE}")
-        message(FATAL_ERROR
-            "matching agbcc missing: ${AGBCC_EXECUTABLE}")
-    endif()
-
-    execute_process(
-        COMMAND "${GIT_EXECUTABLE}" -C "${AGBCC_EXTERNAL_DIR}" rev-parse HEAD
-        RESULT_VARIABLE AGBCC_REV_RESULT
-        OUTPUT_VARIABLE AGBCC_ACTUAL_COMMIT
-        OUTPUT_STRIP_TRAILING_WHITESPACE)
-    if(NOT AGBCC_REV_RESULT EQUAL 0)
-        message(FATAL_ERROR
-            "cannot read pret/agbcc revision from ${AGBCC_EXTERNAL_DIR}")
-    endif()
+if(NOT AGBCC_ROOT)
+    message(FATAL_ERROR
+        "matching agbcc root missing. Install pret/agbcc ${AGBCC_EXPECTED_COMMIT} under ${AGBCC_DEFAULT_ROOT}, or set AGBCC_ROOT.")
 endif()
+
+set(AGBCC_EXECUTABLE
+    "${AGBCC_ROOT}/bin/agbcc")
+set(AGBCC_LIBRARY_DIR
+    "${AGBCC_ROOT}/lib")
+set(AGBCC_REVISION_FILE
+    "${AGBCC_ROOT}/REVISION")
+
+if(NOT EXISTS "${AGBCC_EXECUTABLE}")
+    message(FATAL_ERROR
+        "matching agbcc missing: ${AGBCC_EXECUTABLE}")
+endif()
+if(NOT EXISTS "${AGBCC_LIBRARY_DIR}/libgcc.a"
+        OR NOT EXISTS "${AGBCC_LIBRARY_DIR}/libc.a")
+    message(FATAL_ERROR
+        "matching agbcc libraries missing from: ${AGBCC_LIBRARY_DIR}")
+endif()
+if(NOT EXISTS "${AGBCC_REVISION_FILE}")
+    message(FATAL_ERROR
+        "matching agbcc revision marker missing: ${AGBCC_REVISION_FILE}")
+endif()
+
+file(READ "${AGBCC_REVISION_FILE}" AGBCC_ACTUAL_COMMIT)
+string(STRIP "${AGBCC_ACTUAL_COMMIT}" AGBCC_ACTUAL_COMMIT)
 if(NOT AGBCC_ACTUAL_COMMIT STREQUAL AGBCC_EXPECTED_COMMIT)
     message(FATAL_ERROR
         "pret/agbcc revision mismatch: expected=${AGBCC_EXPECTED_COMMIT} actual=${AGBCC_ACTUAL_COMMIT}")
