@@ -1065,6 +1065,11 @@ list(APPEND GRAPHICS_RELATIVE_OUTPUTS
     "build/graphics/trainer_hill/records_window.bin")
 # END TRAINER HILL RECORDS PLAIN BIN OUTPUT BATCH13
 
+# BEGIN TRAINER CARD UNCLASSIFIED PALETTE 08545D2C
+list(APPEND GRAPHICS_RELATIVE_OUTPUTS
+    "build/graphics/trainer_card/palette_08545d2c.gbapal")
+# END TRAINER CARD UNCLASSIFIED PALETTE 08545D2C
+
 # BEGIN TRAINER CARD EDITABLE THEME PALETTES
 list(APPEND GRAPHICS_RELATIVE_OUTPUTS
     "build/graphics/trainer_card/green.gbapal"
@@ -1129,6 +1134,22 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/u16_text_to_binary.py"
             VERBATIM)
     # END TRAINER CARD EDITABLE THEME PALETTE PIPELINE
+    # BEGIN TRAINER CARD UNCLASSIFIED PALETTE 08545D2C PIPELINE
+    elseif("${RELATIVE_OUTPUT}" STREQUAL "build/graphics/trainer_card/palette_08545d2c.gbapal")
+        add_custom_command(
+            OUTPUT "${OUTPUT_ABS}"
+            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
+            COMMAND "${Python3_EXECUTABLE}"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/u16_text_to_binary.py"
+                --expected-words 16
+                "${CMAKE_SOURCE_DIR}/graphics/trainer_card/palette_08545d2c.gbapal.u16"
+                "${OUTPUT_ABS}"
+            DEPENDS
+                "${CMAKE_SOURCE_DIR}/graphics/trainer_card/palette_08545d2c.gbapal.u16"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/u16_text_to_binary.py"
+            VERBATIM)
+    # END TRAINER CARD UNCLASSIFIED PALETTE 08545D2C PIPELINE
+
 
 
     # BEGIN SLOT MACHINE SEMANTIC TILEMAP PIPELINE

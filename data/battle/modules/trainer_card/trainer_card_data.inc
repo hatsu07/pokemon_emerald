@@ -213,9 +213,8 @@ gKantoTrainerCardBg_Tilemap: @ 0x08545C94
 	.incbin "build/graphics/trainer_card/frlg/bg.tilemap.lz"
 	@ 3-byte alignment padding after the compressed Kanto background tilemap.
 	.byte 0x00, 0x00, 0x00
-	@ Unresolved 16-color palette at 0x08545D2C; role still unproven, kept literal.
-	.byte 0xFF, 0x7F, 0xFF, 0x7F, 0x8C, 0x31, 0x5A, 0x67, 0x3C, 0x04, 0xFF, 0x3A, 0x64, 0x06, 0xD2, 0x4B
-	.byte 0x46, 0x65, 0x14, 0x7B, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	@ Unclassified 16-color Trainer Card palette; kept neutral because no role-specific xref is proven.
+	.incbin "build/graphics/trainer_card/palette_08545d2c.gbapal"
 	@ Five Hoenn and five Kanto 3-bank Trainer Card theme palettes.
 	.incbin "build/graphics/trainer_card/green.gbapal"
 	.incbin "build/graphics/trainer_card/frlg/blue.gbapal"
