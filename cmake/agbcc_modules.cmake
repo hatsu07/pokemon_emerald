@@ -591,6 +591,10 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_AFFINE_ANIM event_object_movement_affine_
     SYMBOL_SIZES
         "MovementAction_InitAffineAnim_Step0=48"
         "MovementAction_ClearAffineAnim_Step0=48")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIXED_PRIORITY event_object_movement_reflection_visibility
+    SYMBOL_SIZES
+        "MovementAction_HideReflection_Step0=12"
+        "MovementAction_ShowReflection_Step0=16")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
