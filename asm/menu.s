@@ -2883,8 +2883,8 @@ _08198440:
 _08198448: .4byte 0x0203CA6C
 	thumb_func_end HofPCTopBar_RemoveWindow
 
-	thumb_func_start sub_0819844C
-sub_0819844C: @ 0x0819844C
+	thumb_func_start InitMenu
+InitMenu: @ 0x0819844C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2936,7 +2936,7 @@ _08198496:
 	bx r1
 	.align 2, 0
 _081984AC: .4byte 0x0203CA5C
-	thumb_func_end sub_0819844C
+	thumb_func_end InitMenu
 
 	thumb_func_start InitMenuNormal
 InitMenuNormal: @ 0x081984B0
@@ -2964,7 +2964,7 @@ InitMenuNormal: @ 0x081984B0
 	str r6, [sp, #8]
 	movs r4, #0
 	str r4, [sp, #0xc]
-	bl sub_0819844C
+	bl InitMenu
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	add sp, #0x10

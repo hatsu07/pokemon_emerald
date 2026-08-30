@@ -7026,7 +7026,7 @@ pokemon_storage_system.s
 080cf700 pokemon_storage_system.s sub_080CF700_jp
 080cf724 pokemon_storage_system.s sub_080CF724_jp
 080cf748 pokemon_storage_system.s sub_080CF748_jp
-080cf76c pokemon_storage_system.s InitMenu
+080cf76c pokemon_storage_system.s PokemonStorage_InitMenu
 080cf7b0 pokemon_storage_system.s SetMenuText
 080cf814 pokemon_storage_system.s sub_080CF814
 080cf84c pokemon_storage_system.s AddMenu
@@ -13466,7 +13466,7 @@ menu.s
 081983dc menu.s sub_081983DC_jp
 081983f4 menu.s sub_081983F4_jp
 08198418 menu.s sub_08198418_jp
-0819844c menu.s sub_0819844C_jp
+0819844c menu.s InitMenu
 081984b0 menu.s sub_081984B0_jp
 081984f0 menu.s sub_081984F0
 0819854c menu.s RedrawMenuCursor

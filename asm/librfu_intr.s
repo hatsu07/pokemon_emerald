@@ -620,7 +620,10 @@ _08292318:
 	strh r2, [r1]
 	ldmdb fp, {r4, r5, fp, sp, lr}
 	bx lr
-STWI_stop_timer_in_RAM:
+arm_func_end STWI_set_timer_in_RAM
+
+	arm_func_start STWI_stop_timer_in_RAM
+STWI_stop_timer_in_RAM: @ 0x08292354
 	mov ip, sp
 	push {fp, ip, lr, pc}
 	mov r1, #0x100
@@ -642,8 +645,7 @@ STWI_stop_timer_in_RAM:
 	bx lr
 	.align 2, 0
 _082923A0: .4byte 0x03007608
-	arm_func_end STWI_set_timer_in_RAM
-
+	arm_func_end STWI_stop_timer_in_RAM
 	arm_func_start STWI_init_slave
 STWI_init_slave: @ 0x082923A4
 	mov ip, sp

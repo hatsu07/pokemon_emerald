@@ -7618,7 +7618,7 @@ ClearBottomWindow: @ 0x080CA638
 	thumb_func_start AddWallpaperSetsMenu
 AddWallpaperSetsMenu: @ 0x080CA64C
 	push {lr}
-	bl InitMenu
+	bl PokemonStorage_InitMenu
 	movs r0, #0x12
 	bl SetMenuText
 	movs r0, #0x13
@@ -7644,7 +7644,7 @@ AddWallpapersMenu: @ 0x080CA680
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	adds r5, r4, #0
-	bl InitMenu
+	bl PokemonStorage_InitMenu
 	cmp r4, #1
 	beq _080CA6BE
 	cmp r4, #1
@@ -17457,7 +17457,7 @@ _080CF2AE:
 	thumb_func_start AddBoxMenu
 AddBoxMenu: @ 0x080CF2B4
 	push {lr}
-	bl InitMenu
+	bl PokemonStorage_InitMenu
 	movs r0, #9
 	bl SetMenuText
 	movs r0, #0xa
@@ -17474,7 +17474,7 @@ AddBoxMenu: @ 0x080CF2B4
 	thumb_func_start SetSelectionMenuTexts
 SetSelectionMenuTexts: @ 0x080CF2D8
 	push {lr}
-	bl InitMenu
+	bl PokemonStorage_InitMenu
 	ldr r0, _080CF2F0
 	ldr r0, [r0]
 	ldrb r0, [r0, #1]
@@ -18063,8 +18063,8 @@ _080CF764: .4byte 0x02039A18
 _080CF768: .4byte 0x02039A19
 	thumb_func_end TryShowItemAtCursor
 
-	thumb_func_start InitMenu
-InitMenu: @ 0x080CF76C
+	thumb_func_start PokemonStorage_InitMenu
+PokemonStorage_InitMenu: @ 0x080CF76C
 	ldr r2, _080CF7A0
 	ldr r0, [r2]
 	ldr r1, _080CF7A4
@@ -18095,7 +18095,7 @@ _080CF7A0: .4byte 0x020399A8
 _080CF7A4: .4byte 0x00000CAC
 _080CF7A8: .4byte 0x00000CAD
 _080CF7AC: .4byte 0x00000C71
-	thumb_func_end InitMenu
+	thumb_func_end PokemonStorage_InitMenu
 
 	thumb_func_start SetMenuText
 SetMenuText: @ 0x080CF7B0

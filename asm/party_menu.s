@@ -6467,7 +6467,7 @@ _081B2F4E:
 	str r1, [sp, #0xc]
 	movs r2, #0
 	movs r3, #2
-	bl sub_0819844C
+	bl InitMenu
 	movs r0, #2
 	bl ScheduleBgCopyTilemapToVram
 	ldr r0, [r4]
