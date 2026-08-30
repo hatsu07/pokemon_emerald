@@ -17,4 +17,6 @@ sInfoText_ChoiceClose_Copy_Rom_5CCAB0: @ 0x085CCAB0
 	.if (. - sInfoText_ChoiceClose_Copy_Rom_5CCAB0) < 0x4
 	.space 0x4 - (. - sInfoText_ChoiceClose_Copy_Rom_5CCAB0)
 	.endif
+	.globl gFrontierPassTextEmptyString
+	.set gFrontierPassTextEmptyString, sInfoText_ChoiceClose_Copy_Rom_5CCAB0 + 4
 	.space 0x1, 0xFF
