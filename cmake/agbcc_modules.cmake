@@ -607,6 +607,10 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_WALK_LEFT_AFFINE event_object_movement_wa
     SYMBOL_SIZES
         "MovementAction_WalkLeftAffine_Step0=52"
         "MovementAction_WalkLeftAffine_Step1=44")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_WALK_RIGHT_AFFINE event_object_movement_walk_right_affine
+    SYMBOL_SIZES
+        "MovementAction_WalkRightAffine_Step0=52"
+        "MovementAction_WalkRightAffine_Step1=44")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
