@@ -968,8 +968,8 @@ _08120592:
 _081205A0: .4byte 0x020205AC
 	thumb_func_end sub_081204F4
 
-	thumb_func_start sub_081205A4
-sub_081205A4: @ 0x081205A4
+	thumb_func_start UpdateMonMarkingTiles
+UpdateMonMarkingTiles: @ 0x081205A4
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x11
@@ -982,5 +982,5 @@ sub_081205A4: @ 0x081205A4
 	bx r0
 	.align 2, 0
 _081205BC: .4byte sMonMarkings_Gfx
-	thumb_func_end sub_081205A4
+	thumb_func_end UpdateMonMarkingTiles
 

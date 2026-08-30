@@ -8385,9 +8385,9 @@ field_poison.s
 080fa374 field_poison.s CompareLotadSize
 080fa3a0 field_poison.s GiveGiftRibbonToParty
 fldeff_misc.s
-080fa43c fldeff_misc.s sub_080FA43C_jp
-080fa464 fldeff_misc.s sub_080FA464_jp
-080fa48c fldeff_misc.s sub_080FA48C_jp
+080fa43c fldeff_misc.s ComputerScreenOpenEffect
+080fa464 fldeff_misc.s ComputerScreenCloseEffect
+080fa48c fldeff_misc.s IsComputerScreenOpenEffectActive
 080fa4a0 fldeff_misc.s FldEffPoison_IsActive
 080fa4b4 fldeff_misc.s sub_080FA4B4_jp
 080fa500 fldeff_misc.s sub_080FA500_jp
@@ -9674,7 +9674,7 @@ mon_markings.s
 081204b4 mon_markings.s sub_081204B4_jp
 081204d4 mon_markings.s sub_081204D4_jp
 081204f4 mon_markings.s sub_081204F4_jp
-081205a4 mon_markings.s sub_081205A4_jp
+081205a4 mon_markings.s UpdateMonMarkingTiles
 mauville_old_man.s
 081205c0 mauville_old_man.s SetupBard
 08120618 mauville_old_man.s SetupHipster

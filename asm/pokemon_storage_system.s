@@ -2323,14 +2323,14 @@ _080C7A60:
 	movs r0, #0x14
 	movs r1, #0
 	movs r2, #1
-	bl sub_080FA43C
+	bl ComputerScreenOpenEffect
 	ldr r1, [r4]
 	ldrb r0, [r1]
 	adds r0, #1
 	strb r0, [r1]
 	b _080C7A8A
 _080C7A7A:
-	bl sub_080FA48C
+	bl IsComputerScreenOpenEffectActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C7A8A
@@ -5518,7 +5518,7 @@ _080C9558:
 	movs r0, #0x14
 	movs r1, #0
 	movs r2, #1
-	bl sub_080FA464
+	bl ComputerScreenCloseEffect
 _080C956E:
 	ldr r0, _080C957C
 	ldr r1, [r0]
@@ -5660,7 +5660,7 @@ _080C968C:
 	movs r0, #0x14
 	movs r1, #0
 	movs r2, #0
-	bl sub_080FA464
+	bl ComputerScreenCloseEffect
 _080C96A2:
 	ldr r0, _080C96B0
 	ldr r1, [r0]
@@ -6632,7 +6632,7 @@ _080C9E52:
 	adds r2, #0xb5
 	adds r1, r1, r2
 	ldr r1, [r1]
-	bl sub_081205A4
+	bl UpdateMonMarkingTiles
 	ldr r0, [r4]
 	ldr r1, _080C9E9C
 	adds r0, r0, r1

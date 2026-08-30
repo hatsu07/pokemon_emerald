@@ -1614,7 +1614,7 @@ _08174020: .4byte 0x03002360
 	movs r0, #0
 	movs r1, #0
 	movs r2, #0
-	bl sub_080FA43C
+	bl ComputerScreenOpenEffect
 	ldr r0, _0817405C
 	bl SetVBlankCallback
 	ldr r1, _08174060
@@ -1632,7 +1632,7 @@ _08174060: .4byte 0x03002360
 	bl AnimateSprites
 	bl BuildOamBuffer
 	bl UpdatePaletteFade
-	bl sub_080FA48C
+	bl IsComputerScreenOpenEffectActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081740EC
@@ -2398,7 +2398,7 @@ Task_HofPC_HandlePaletteOnExit: @ 0x0817467C
 	movs r0, #0
 	movs r1, #0
 	movs r2, #0
-	bl sub_080FA464
+	bl ComputerScreenCloseEffect
 	ldr r1, _081746CC
 	lsls r0, r4, #2
 	adds r0, r0, r4

@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_080FA43C
-sub_080FA43C: @ 0x080FA43C
+	thumb_func_start ComputerScreenOpenEffect
+ComputerScreenOpenEffect: @ 0x080FA43C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -24,10 +24,10 @@ sub_080FA43C: @ 0x080FA43C
 	bx r0
 	.align 2, 0
 _080FA460: .4byte 0x080FA501
-	thumb_func_end sub_080FA43C
+	thumb_func_end ComputerScreenOpenEffect
 
-	thumb_func_start sub_080FA464
-sub_080FA464: @ 0x080FA464
+	thumb_func_start ComputerScreenCloseEffect
+ComputerScreenCloseEffect: @ 0x080FA464
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -47,10 +47,10 @@ sub_080FA464: @ 0x080FA464
 	bx r0
 	.align 2, 0
 _080FA488: .4byte 0x080FA66D
-	thumb_func_end sub_080FA464
+	thumb_func_end ComputerScreenCloseEffect
 
-	thumb_func_start sub_080FA48C
-sub_080FA48C: @ 0x080FA48C
+	thumb_func_start IsComputerScreenOpenEffectActive
+IsComputerScreenOpenEffectActive: @ 0x080FA48C
 	push {lr}
 	ldr r0, _080FA49C
 	bl FuncIsActiveTask
@@ -60,7 +60,7 @@ sub_080FA48C: @ 0x080FA48C
 	bx r1
 	.align 2, 0
 _080FA49C: .4byte 0x080FA501
-	thumb_func_end sub_080FA48C
+	thumb_func_end IsComputerScreenOpenEffectActive
 
 	thumb_func_start FldEffPoison_IsActive
 FldEffPoison_IsActive: @ 0x080FA4A0
