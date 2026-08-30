@@ -354,25 +354,48 @@ sTrainerCardWindowTemplates: @ 0x08546724
 	.2byte 0x0401, 0x160F, 0x0F04, 0x0241, 0x0101, 0x1B01, 0x0F12, 0x0001
 	.2byte 0x1303, 0x0905, 0x080A, 0x0150, 0x00FF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08546744: trainer_card.s: SetCardBgsAndPals
+@ Semantic aliases for the five Hoenn and five Kanto 3-palette card themes.
+@ These are zero-byte aliases into the existing ROM-exact palette region.
+.globl gHoennTrainerCardGreen_Pal
+.set gHoennTrainerCardGreen_Pal, gKantoTrainerCardBg_Tilemap + 0xB8 @ 0x08545D4C
+.globl gKantoTrainerCardBlue_Pal
+.set gKantoTrainerCardBlue_Pal, gKantoTrainerCardBg_Tilemap + 0x118 @ 0x08545DAC
+.globl sHoennTrainerCardBronze_Pal
+.set sHoennTrainerCardBronze_Pal, gKantoTrainerCardBg_Tilemap + 0x178 @ 0x08545E0C
+.globl sKantoTrainerCardGreen_Pal
+.set sKantoTrainerCardGreen_Pal, gKantoTrainerCardBg_Tilemap + 0x1D8 @ 0x08545E6C
+.globl sHoennTrainerCardCopper_Pal
+.set sHoennTrainerCardCopper_Pal, gKantoTrainerCardBg_Tilemap + 0x238 @ 0x08545ECC
+.globl sKantoTrainerCardBronze_Pal
+.set sKantoTrainerCardBronze_Pal, gKantoTrainerCardBg_Tilemap + 0x298 @ 0x08545F2C
+.globl sHoennTrainerCardSilver_Pal
+.set sHoennTrainerCardSilver_Pal, gKantoTrainerCardBg_Tilemap + 0x2F8 @ 0x08545F8C
+.globl sKantoTrainerCardSilver_Pal
+.set sKantoTrainerCardSilver_Pal, gKantoTrainerCardBg_Tilemap + 0x358 @ 0x08545FEC
+.globl sHoennTrainerCardGold_Pal
+.set sHoennTrainerCardGold_Pal, gKantoTrainerCardBg_Tilemap + 0x3B8 @ 0x0854604C
+.globl sKantoTrainerCardGold_Pal
+.set sKantoTrainerCardGold_Pal, gKantoTrainerCardBg_Tilemap + 0x418 @ 0x085460AC
+
 	.globl sHoennTrainerCardPals
 sHoennTrainerCardPals: @ 0x08546744
 	@ analyzed canonical ROM range 0x08546744-0x08546757
 	@ pointer/nullable table
-	.4byte gKantoTrainerCardBg_Tilemap + 0xB8
-	.4byte gKantoTrainerCardBg_Tilemap + 0x178
-	.4byte gKantoTrainerCardBg_Tilemap + 0x238
-	.4byte gKantoTrainerCardBg_Tilemap + 0x2F8
-	.4byte gKantoTrainerCardBg_Tilemap + 0x3B8
+	.4byte gHoennTrainerCardGreen_Pal
+	.4byte sHoennTrainerCardBronze_Pal
+	.4byte sHoennTrainerCardCopper_Pal
+	.4byte sHoennTrainerCardSilver_Pal
+	.4byte sHoennTrainerCardGold_Pal
 	@ pret/pokeemerald-jp direct xref for 0x08546758: trainer_card.s: SetCardBgsAndPals
 	.globl sKantoTrainerCardPals
 sKantoTrainerCardPals: @ 0x08546758
 	@ analyzed canonical ROM range 0x08546758-0x0854676B
 	@ pointer/nullable table
-	.4byte gKantoTrainerCardBg_Tilemap + 0x118
-	.4byte gKantoTrainerCardBg_Tilemap + 0x1D8
-	.4byte gKantoTrainerCardBg_Tilemap + 0x298
-	.4byte gKantoTrainerCardBg_Tilemap + 0x358
-	.4byte gKantoTrainerCardBg_Tilemap + 0x418
+	.4byte gKantoTrainerCardBlue_Pal
+	.4byte sKantoTrainerCardGreen_Pal
+	.4byte sKantoTrainerCardBronze_Pal
+	.4byte sKantoTrainerCardSilver_Pal
+	.4byte sKantoTrainerCardGold_Pal
 	@ pret/pokeemerald-jp direct xref for 0x0854676C: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintPokeblockStringOnCard, PrintLinkBattleResultsOnCard, PrintTimeOnCard (+10 more)
 	.globl sTrainerCardTextColors
 sTrainerCardTextColors:
