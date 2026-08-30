@@ -256,24 +256,14 @@ gFrontierPassMapLandmarks: @ 0x0854B174
 	@ pret/pokeemerald-jp direct xref for 0x0854B1E4: pokemon_storage_system.s: Task_PokemonStorageSystemPC, sub_080C6E88
 	@ Priority B: Pokémon Storage System menu and choose-box animation tables.
 	@ Text aliases are proven by pret table order and JP consumer indexing.
-	.set gPokemonStorageText_WithdrawPokemon, 0x085CB449
-	.set gPokemonStorageText_WithdrawMonDescription, 0x085CB47A
-	.set gPokemonStorageText_DepositPokemon, 0x085CB455
-	.set gPokemonStorageText_DepositMonDescription, 0x085CB4A2
-	.set gPokemonStorageText_MovePokemon, 0x085CB461
-	.set gPokemonStorageText_MoveMonDescription, 0x085CB4CA
-	.set gPokemonStorageText_MoveItems, 0x085CB46D
-	.set gPokemonStorageText_MoveItemsDescription, 0x085CB4F2
-	.set gPokemonStorageText_SeeYa, 0x085CB474
-	.set gPokemonStorageText_SeeYaDescription, 0x085CB50C
 
 	.globl gPokemonStorageMainMenuTexts
 gPokemonStorageMainMenuTexts: @ 0x0854B1E4
-	.4byte gPokemonStorageText_WithdrawPokemon, gPokemonStorageText_WithdrawMonDescription
-	.4byte gPokemonStorageText_DepositPokemon, gPokemonStorageText_DepositMonDescription
-	.4byte gPokemonStorageText_MovePokemon, gPokemonStorageText_MoveMonDescription
-	.4byte gPokemonStorageText_MoveItems, gPokemonStorageText_MoveItemsDescription
-	.4byte gPokemonStorageText_SeeYa, gPokemonStorageText_SeeYaDescription
+	.4byte gText_WithdrawPokemon, gText_WithdrawMonDescription
+	.4byte gText_DepositPokemon, gText_DepositMonDescription
+	.4byte gText_MovePokemon, gText_MoveMonDescription
+	.4byte gText_MoveItems, gText_MoveItemsDescription
+	.4byte gText_SeeYa, gText_SeeYaDescription
 
 	.globl gPokemonStorageMainMenuWindowTemplate
 gPokemonStorageMainMenuWindowTemplate: @ 0x0854B20C

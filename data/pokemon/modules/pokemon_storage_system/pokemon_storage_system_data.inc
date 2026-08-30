@@ -618,17 +618,25 @@ gText_Rom_5CB43F: @ 0x085CB43F
 
 	@ src/pokemon_storage_system.c:870 pokemon_storage_system_line_870
 	@ Preserve exact byte length: semantic suffix text pointer.
+	.globl gText_WithdrawPokemon
+gText_WithdrawPokemon: @ 0x085CB449
 .Lbatch81_text_start_gText_Rom_5CB449: @ 0x085CB449
 	.string "ポケモンを つれていく{EOS}"
 	.if (. - .Lbatch81_text_start_gText_Rom_5CB449) != 0xc
 	.error ".Lbatch81_text_start_gText_Rom_5CB449 must retain its original byte length"
 	.endif
 	@ Decoded text from ROM range: offset=0x5CB455, size=0x18
+	.globl gText_DepositPokemon
+gText_DepositPokemon: @ 0x085CB455
 	.string "ポケモンを　あずける　{EOS}"
+	.globl gText_MovePokemon
+gText_MovePokemon: @ 0x085CB461
 	.string "ボックスを　せいりする{EOS}"
 .elseif .L__inc_fragment_select_408eedb34782 == 7
 
 	@ src/pokemon_storage_system.c:873 pokemon_storage_system_line_873
+	.globl gText_MoveItems
+gText_MoveItems: @ 0x085CB46D
 .Lbatch81_text_start_gText_Rom_5CB46D: @ 0x085CB46D
 	.string "どうぐせいり{EOS}"
 	.if (. - .Lbatch81_text_start_gText_Rom_5CB46D) > 0x7
@@ -638,6 +646,8 @@ gText_Rom_5CB43F: @ 0x085CB43F
 	.space 0x7 - (. - .Lbatch81_text_start_gText_Rom_5CB46D)
 	.endif
 	@ src/data/easy_chat/easy_chat_group_greetings.h:100 easy_chat_group_greetings_line_100 (+1 aliases)
+	.globl gText_SeeYa
+gText_SeeYa: @ 0x085CB474
 .Lbatch81_text_start_gText_Rom_5CB474: @ 0x085CB474
 	.string "さようなら{EOS}"
 	.if (. - .Lbatch81_text_start_gText_Rom_5CB474) > 0x6
@@ -647,6 +657,8 @@ gText_Rom_5CB43F: @ 0x085CB43F
 	.space 0x6 - (. - .Lbatch81_text_start_gText_Rom_5CB474)
 	.endif
 	@ src/pokemon_storage_system.c:870 pokemon_storage_system_line_870
+	.globl gText_WithdrawMonDescription
+gText_WithdrawMonDescription: @ 0x085CB47A
 .Lbatch81_text_start_gText_Rom_5CB47A: @ 0x085CB47A
 	.string "ボックスに あずけている ポケモンを \nてもちに くわえる ことが できます {EOS}"
 	.if (. - .Lbatch81_text_start_gText_Rom_5CB47A) > 0x28
@@ -657,9 +669,13 @@ gText_Rom_5CB43F: @ 0x085CB43F
 	.endif
 	@ analyzed canonical ROM range 0x085CB4A2-0x085CB4C9
 	@ structured u8 payload; no safe higher-level semantic type was provable
+	.globl gText_DepositMonDescription
+gText_DepositMonDescription: @ 0x085CB4A2
 	.byte 0x13, 0x23, 0x11, 0x19, 0x00, 0x9F, 0x59, 0x73, 0x7E, 0x2D, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0xFE, 0x9A, 0xA0, 0x58, 0x5D, 0x16, 0x00, 0x01, 0x3E, 0x09, 0x29, 0x00, 0x0A
 	.byte 0x14, 0x37, 0x00, 0x44, 0x07, 0x1F, 0x0D, 0xFF
+	.globl gText_MoveMonDescription
+gText_MoveMonDescription: @ 0x085CB4CA
 .Lbatch81_text_start_gText_Rom_5CB4CA: @ 0x085CB4CA
 	.string "ボックスに あずけている ポケモンや \nてもちの ポケモンを せいり できます{EOS}"
 	.if (. - .Lbatch81_text_start_gText_Rom_5CB4CA) > 0x28
@@ -670,6 +686,8 @@ gText_Rom_5CB43F: @ 0x085CB43F
 	.endif
 
 	@ src/pokemon_storage_system.c:873 pokemon_storage_system_line_873
+	.globl gText_MoveItemsDescription
+gText_MoveItemsDescription: @ 0x085CB4F2
 .Lbatch81_text_start_gText_Rom_5CB4F2: @ 0x085CB4F2
 	.string "ポケモンが もっている どうぐを\nせいり できます{EOS}"
 	.if (. - .Lbatch81_text_start_gText_Rom_5CB4F2) > 0x1a
@@ -680,6 +698,8 @@ gText_Rom_5CB43F: @ 0x085CB43F
 	.endif
 	@ analyzed canonical ROM range 0x085CB50C-0x085CB533
 	@ structured u8 payload; no safe higher-level semantic type was provable
+	.globl gText_SeeYaDescription
+gText_SeeYaDescription: @ 0x085CB50C
 	.byte 0x1B, 0x14, 0x12, 0x00, 0x1F, 0x04, 0x19, 0x00, 0x72, 0x66, 0x85, 0xAE, 0x16, 0x00, 0x23, 0x45
 	.byte 0x28, 0x1F, 0x0D, 0xFE, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF
