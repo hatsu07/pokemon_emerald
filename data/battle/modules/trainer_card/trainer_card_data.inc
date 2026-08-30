@@ -396,12 +396,12 @@ gTrainerCardData_08546758: @ 0x08546758
 	.4byte gKantoTrainerCardBg_Tilemap + 0x298
 	.4byte gKantoTrainerCardBg_Tilemap + 0x358
 	.4byte gKantoTrainerCardBg_Tilemap + 0x418
-	@ pret/pokeemerald-jp direct xref for 0x0854676C: trainer_card.s: PrintBattleFacilityStringOnCard, PrintBerryCrushStringOnCard, PrintContestStringOnCard, PrintIdOnCard, PrintMoneyOnCard (+10 more)
+	@ pret/pokeemerald-jp direct xref for 0x0854676C: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintContestStringOnCard, PrintIdOnCard, PrintMoneyOnCard (+10 more)
 	.globl sTrainerCardTextColors
 sTrainerCardTextColors:
 	@ Text colors used for normal Trainer Card text.
 	.byte 0x00, 0x02, 0x03
-	@ pret/pokeemerald-jp direct xref for 0x0854676F: trainer_card.s: PrintBattleFacilityStringOnCard, PrintBerryCrushStringOnCard, PrintContestStringOnCard, PrintIdOnCard, PrintPokeblockStringOnCard (+3 more)
+	@ pret/pokeemerald-jp direct xref for 0x0854676F: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintContestStringOnCard, PrintIdOnCard, PrintPokeblockStringOnCard (+3 more)
 	.globl sTrainerCardStatColors
 sTrainerCardStatColors: @ 0x0854676F
 	@ Text colors used for highlighted Trainer Card statistics.
@@ -409,7 +409,7 @@ sTrainerCardStatColors: @ 0x0854676F
 	@ Unresolved adjacent bytes at 0x08546772-0x08546774; preserved literally.
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08546775: trainer_card.s: PrintBattleFacilityStringOnCard, PrintBerryCrushStringOnCard, PrintContestStringOnCard, PrintIdOnCard, PrintMoneyOnCard (+9 more)
+	@ pret/pokeemerald-jp direct xref for 0x08546775: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintContestStringOnCard, PrintIdOnCard, PrintMoneyOnCard (+9 more)
 	.globl gTrainerCardData_08546775
 gTrainerCardData_08546775: @ 0x08546775
 	@ analyzed canonical ROM range 0x08546775-0x08546777
@@ -514,7 +514,7 @@ sText_HofTime: @ 0x085467B8
 	.if (. - sText_HofTime) < 0x9
 	.space 0x9 - (. - sText_HofTime)
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085467C1: trainer_card.s: PrintBattleFacilityStringOnCard, PrintBerryCrushStringOnCard, PrintContestStringOnCard, PrintIdOnCard, PrintPokeblockStringOnCard (+3 more)
+	@ pret/pokeemerald-jp direct xref for 0x085467C1: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintContestStringOnCard, PrintIdOnCard, PrintPokeblockStringOnCard (+3 more)
 	.globl gTrainerCardData_085467C1
 gTrainerCardData_085467C1: @ 0x085467C1
 	@ analyzed canonical ROM range 0x085467C1-0x085467C3

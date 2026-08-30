@@ -6693,7 +6693,7 @@ trainer_card.s
 080c33a0 trainer_card.s PrintLinkResultsNumsOnCard
 080c340c trainer_card.s PrintIdOnCard
 080c34b8 trainer_card.s PrintTradesNumOnCard
-080c34e4 trainer_card.s PrintBattleFacilityStringOnCard
+080c34e4 trainer_card.s PrintTradesStringOnCard
 080c3584 trainer_card.s PrintUnionNumOnCard
 080c35c0 trainer_card.s PrintBerryCrushStringOnCard
 080c364c trainer_card.s PrintBerryCrushNumOnCard

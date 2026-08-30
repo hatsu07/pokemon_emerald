@@ -1788,7 +1788,7 @@ _080C2B00: @ jump table
 	bl PrintIdOnCard
 	b _080C2B64
 .LPrintStringsOnCardPage2_Case3:
-	bl PrintBattleFacilityStringOnCard
+	bl PrintTradesStringOnCard
 	b _080C2B64
 .LPrintStringsOnCardPage2_Case4:
 	bl PrintBerryCrushStringOnCard
@@ -1800,7 +1800,7 @@ _080C2B00: @ jump table
 	b _080C2B64
 .LPrintStringsOnCardPage2_Case6:
 	bl TrainerCard_PrintPokemonIconsOnCard
-	bl sub_080C395C
+	bl PrintBattleFacilityStringOnCard
 	b _080C2B64
 .LPrintStringsOnCardPage2_Case7:
 	bl PrintNameOnCard2
@@ -2942,8 +2942,8 @@ _080C34DC: .4byte 0x02039988
 _080C34E0: .4byte 0x00000223
 	thumb_func_end PrintTradesNumOnCard
 
-	thumb_func_start PrintBattleFacilityStringOnCard
-PrintBattleFacilityStringOnCard: @ 0x080C34E4
+	thumb_func_start PrintTradesStringOnCard
+PrintTradesStringOnCard: @ 0x080C34E4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r7, _080C353C
@@ -3015,7 +3015,7 @@ _080C3574:
 	.align 2, 0
 _080C357C: .4byte sTrainerCardStatColors
 _080C3580: .4byte 0x00000223
-	thumb_func_end PrintBattleFacilityStringOnCard
+	thumb_func_end PrintTradesStringOnCard
 
 	thumb_func_start PrintUnionNumOnCard
 PrintUnionNumOnCard: @ 0x080C3584
@@ -3479,8 +3479,8 @@ _080C3954: .4byte 0x0000040D
 _080C3958: .4byte 0x085CC3F8
 	thumb_func_end PrintBattleFacilityNumsOnCard
 
-	thumb_func_start sub_080C395C
-sub_080C395C: @ 0x080C395C
+	thumb_func_start PrintBattleFacilityStringOnCard
+PrintBattleFacilityStringOnCard: @ 0x080C395C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3602,7 +3602,7 @@ _080C3A60: .4byte sTrainerCardTextColors
 _080C3A64: .4byte 0x085CC3EA
 _080C3A68: .4byte sTrainerCardStatColors
 _080C3A6C: .4byte 0x0000040D
-	thumb_func_end sub_080C395C
+	thumb_func_end PrintBattleFacilityStringOnCard
 
 	thumb_func_start TrainerCard_PrintPokemonIconsOnCard
 TrainerCard_PrintPokemonIconsOnCard: @ 0x080C3A70
