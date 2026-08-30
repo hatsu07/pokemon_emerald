@@ -448,7 +448,7 @@ gPokenavUnk4Data_085F5988: @ 0x085F5988
 	.4byte InitBoxMonSearchResults
 	.4byte BuildBoxMonSearchResults
 	.4byte ConvertConditionsToListRanks
-	@ pret/pokeemerald-jp direct xref for 0x085F59D0: pokenav_match_call_gfx.s: sub_081CEB4C
+	@ pret/pokeemerald-jp direct xref for 0x085F59D0: pokenav_match_call_gfx.s: LoopedTask_OpenConditionSearchResults
 	.globl gPokenavUnk4Data_085F59D0
 gPokenavUnk4Data_085F59D0: @ 0x085F59D0
 	@ analyzed canonical ROM range 0x085F59D0-0x085F59EF
@@ -470,7 +470,7 @@ sConditionSearchResultTilemap:
 	.if (. - sConditionSearchResultTilemap) != 0xC4
 	.error "sConditionSearchResultTilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085F5B7C: pokenav_match_call_gfx.s: sub_081CEB4C
+	@ pret/pokeemerald-jp direct xref for 0x085F5B7C: pokenav_match_call_gfx.s: LoopedTask_OpenConditionSearchResults
 	.globl gPokenavUnk4Data_085F5B7C
 gPokenavUnk4Data_085F5B7C: @ 0x085F5B7C
 	@ analyzed canonical ROM range 0x085F5B7C-0x085F5B9B
@@ -478,14 +478,14 @@ gPokenavUnk4Data_085F5B7C: @ 0x085F5B7C
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x00, 0x03, 0xAC, 0x72, 0xFF, 0x7F, 0xCD, 0x3D, 0x00, 0x00, 0x65, 0x7F, 0x60, 0x55, 0x9F, 0x66
 	.byte 0x72, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F5B9C: pokenav_match_call_gfx.s: sub_081CEB4C
+	@ pret/pokeemerald-jp direct xref for 0x085F5B9C: pokenav_match_call_gfx.s: LoopedTask_OpenConditionSearchResults
 	.globl gPokenavUnk4Data_085F5B9C
 gPokenavUnk4Data_085F5B9C: @ 0x085F5B9C
 	@ analyzed canonical ROM range 0x085F5B9C-0x085F5B9F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x65, 0x20, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F5BA0: pokenav_match_call_gfx.s: sub_081CEF4C
+	@ pret/pokeemerald-jp direct xref for 0x085F5BA0: pokenav_match_call_gfx.s: CreateSearchResultsList
 	.globl gPokenavUnk4Data_085F5BA0
 gPokenavUnk4Data_085F5BA0: @ 0x085F5BA0
 	@ analyzed canonical ROM range 0x085F5BA0-0x085F5BA3
@@ -493,13 +493,13 @@ gPokenavUnk4Data_085F5BA0: @ 0x085F5BA0
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x7A, 0x30, 0x00, 0x00
 	.4byte NULL
-	.4byte sub_081CECAC
-	.4byte sub_081CED14
-	.4byte sub_081CED7C
-	.4byte sub_081CEDE4
-	.4byte sub_081CEE4C
-	.4byte sub_081CEE8C
-	@ pret/pokeemerald-jp direct xref for 0x085F5BC0: pokenav_match_call_gfx.s: sub_081CEEBC
+	.4byte LoopedTask_MoveSearchListCursorUp
+	.4byte LoopedTask_MoveSearchListCursorDown
+	.4byte LoopedTask_MoveSearchListPageUp
+	.4byte LoopedTask_MoveSearchListPageDown
+	.4byte LoopedTask_ExitConditionSearchMenu
+	.4byte LoopedTask_SelectSearchResult
+	@ pret/pokeemerald-jp direct xref for 0x085F5BC0: pokenav_match_call_gfx.s: AddSearchResultListMenuWindow
 	.globl gPokenavUnk4Data_085F5BC0
 gPokenavUnk4Data_085F5BC0: @ 0x085F5BC0
 	@ analyzed canonical ROM range 0x085F5BC0-0x085F5BC7

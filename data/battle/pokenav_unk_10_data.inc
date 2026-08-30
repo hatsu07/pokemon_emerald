@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x085CB7D6: pokenav_ribbons_summary.s: sub_081D06A0; pokenav_match_call_gfx.s: sub_081CEFA0
+	@ pret/pokeemerald-jp direct xref for 0x085CB7D6: pokenav_ribbons_summary.s: sub_081D06A0; pokenav_match_call_gfx.s: BufferSearchMonListItem
 	.globl gText_PokenavMonInfo_Male
 gText_PokenavMonInfo_Male: @ 0x085CB7D6
 	@ JP Pokenav mon-info dynamic-placeholder template selected for MON_MALE.

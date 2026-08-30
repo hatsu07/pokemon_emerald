@@ -8463,8 +8463,8 @@ FreeSearchResultSubstruct2: @ 0x081CEB2C
 	bx r0
 	thumb_func_end FreeSearchResultSubstruct2
 
-	thumb_func_start sub_081CEB4C
-sub_081CEB4C: @ 0x081CEB4C
+	thumb_func_start LoopedTask_OpenConditionSearchResults
+LoopedTask_OpenConditionSearchResults: @ 0x081CEB4C
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -8543,7 +8543,7 @@ _081CEBF4:
 	movs r1, #0x20
 	movs r2, #0x20
 	bl CopyPaletteIntoBufferUnfaded
-	bl sub_081CEF4C
+	bl CreateSearchResultsList
 	b _081CEBCC
 	.align 2, 0
 _081CEC10: .4byte gPokenavUnk4Data_085F5B7C
@@ -8552,7 +8552,7 @@ _081CEC14:
 	cmp r0, #0
 	bne _081CEC9E
 	adds r0, r5, #0
-	bl sub_081CEEBC
+	bl AddSearchResultListMenuWindow
 	movs r0, #3
 	bl PrintHelpBarText
 	b _081CEBCC
@@ -8614,10 +8614,10 @@ _081CECA4:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CEB4C
+	thumb_func_end LoopedTask_OpenConditionSearchResults
 
-	thumb_func_start sub_081CECAC
-sub_081CECAC: @ 0x081CECAC
+	thumb_func_start LoopedTask_MoveSearchListCursorUp
+LoopedTask_MoveSearchListCursorUp: @ 0x081CECAC
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #8
@@ -8656,7 +8656,7 @@ _081CECEC:
 	bne _081CED08
 _081CECF4:
 	adds r0, r5, #0
-	bl sub_081CEEE8
+	bl PrintSearchResultListMenuItems
 _081CECFA:
 	movs r0, #0
 	b _081CED0E
@@ -8674,10 +8674,10 @@ _081CED0E:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CECAC
+	thumb_func_end LoopedTask_MoveSearchListCursorUp
 
-	thumb_func_start sub_081CED14
-sub_081CED14: @ 0x081CED14
+	thumb_func_start LoopedTask_MoveSearchListCursorDown
+LoopedTask_MoveSearchListCursorDown: @ 0x081CED14
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #8
@@ -8716,7 +8716,7 @@ _081CED54:
 	bne _081CED70
 _081CED5C:
 	adds r0, r5, #0
-	bl sub_081CEEE8
+	bl PrintSearchResultListMenuItems
 _081CED62:
 	movs r0, #0
 	b _081CED76
@@ -8734,10 +8734,10 @@ _081CED76:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CED14
+	thumb_func_end LoopedTask_MoveSearchListCursorDown
 
-	thumb_func_start sub_081CED7C
-sub_081CED7C: @ 0x081CED7C
+	thumb_func_start LoopedTask_MoveSearchListPageUp
+LoopedTask_MoveSearchListPageUp: @ 0x081CED7C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #8
@@ -8776,7 +8776,7 @@ _081CEDBC:
 	bne _081CEDD8
 _081CEDC4:
 	adds r0, r5, #0
-	bl sub_081CEEE8
+	bl PrintSearchResultListMenuItems
 _081CEDCA:
 	movs r0, #0
 	b _081CEDDE
@@ -8794,10 +8794,10 @@ _081CEDDE:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CED7C
+	thumb_func_end LoopedTask_MoveSearchListPageUp
 
-	thumb_func_start sub_081CEDE4
-sub_081CEDE4: @ 0x081CEDE4
+	thumb_func_start LoopedTask_MoveSearchListPageDown
+LoopedTask_MoveSearchListPageDown: @ 0x081CEDE4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #8
@@ -8836,7 +8836,7 @@ _081CEE24:
 	bne _081CEE40
 _081CEE2C:
 	adds r0, r5, #0
-	bl sub_081CEEE8
+	bl PrintSearchResultListMenuItems
 _081CEE32:
 	movs r0, #0
 	b _081CEE46
@@ -8854,10 +8854,10 @@ _081CEE46:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CEDE4
+	thumb_func_end LoopedTask_MoveSearchListPageDown
 
-	thumb_func_start sub_081CEE4C
-sub_081CEE4C: @ 0x081CEE4C
+	thumb_func_start LoopedTask_ExitConditionSearchMenu
+LoopedTask_ExitConditionSearchMenu: @ 0x081CEE4C
 	push {lr}
 	cmp r0, #0
 	beq _081CEE58
@@ -8890,10 +8890,10 @@ _081CEE86:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CEE4C
+	thumb_func_end LoopedTask_ExitConditionSearchMenu
 
-	thumb_func_start sub_081CEE8C
-sub_081CEE8C: @ 0x081CEE8C
+	thumb_func_start LoopedTask_SelectSearchResult
+LoopedTask_SelectSearchResult: @ 0x081CEE8C
 	push {lr}
 	cmp r0, #0
 	beq _081CEE98
@@ -8919,10 +8919,10 @@ _081CEEB6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CEE8C
+	thumb_func_end LoopedTask_SelectSearchResult
 
-	thumb_func_start sub_081CEEBC
-sub_081CEEBC: @ 0x081CEEBC
+	thumb_func_start AddSearchResultListMenuWindow
+AddSearchResultListMenuWindow: @ 0x081CEEBC
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081CEEE4
@@ -8935,16 +8935,16 @@ sub_081CEEBC: @ 0x081CEEBC
 	movs r1, #1
 	bl CopyWindowToVram
 	adds r0, r4, #0
-	bl sub_081CEEE8
+	bl PrintSearchResultListMenuItems
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _081CEEE4: .4byte gPokenavUnk4Data_085F5BC0
-	thumb_func_end sub_081CEEBC
+	thumb_func_end AddSearchResultListMenuWindow
 
-	thumb_func_start sub_081CEEE8
-sub_081CEEE8: @ 0x081CEEE8
+	thumb_func_start PrintSearchResultListMenuItems
+PrintSearchResultListMenuItems: @ 0x081CEEE8
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -8986,10 +8986,10 @@ sub_081CEEE8: @ 0x081CEEE8
 _081CEF40: .4byte 0x02021C40
 _081CEF44: .4byte 0x02021C54
 _081CEF48: .4byte 0x085CB81B
-	thumb_func_end sub_081CEEE8
+	thumb_func_end PrintSearchResultListMenuItems
 
-	thumb_func_start sub_081CEF4C
-sub_081CEF4C: @ 0x081CEF4C
+	thumb_func_start CreateSearchResultsList
+CreateSearchResultsList: @ 0x081CEF4C
 	push {r4, lr}
 	sub sp, #0x18
 	bl GetSearchResultsMonDataList
@@ -9026,10 +9026,10 @@ sub_081CEF4C: @ 0x081CEF4C
 	.align 2, 0
 _081CEF98: .4byte 0x081CEFA1
 _081CEF9C: .4byte gPokenavUnk4Data_085F5BA0
-	thumb_func_end sub_081CEF4C
+	thumb_func_end CreateSearchResultsList
 
-	thumb_func_start sub_081CEFA0
-sub_081CEFA0: @ 0x081CEFA0
+	thumb_func_start BufferSearchMonListItem
+BufferSearchMonListItem: @ 0x081CEFA0
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -9134,7 +9134,7 @@ _081CF07A:
 	bx r0
 	.align 2, 0
 _081CF08C: .4byte gText_PokenavMonInfo_Genderless
-	thumb_func_end sub_081CEFA0
+	thumb_func_end BufferSearchMonListItem
 
 	thumb_func_start sub_081CF090
 sub_081CF090: @ 0x081CF090
