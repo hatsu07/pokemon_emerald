@@ -1598,12 +1598,14 @@ gObjectSubpriorityOffsetsByZCoord: @ 0x084E6A78
 	@ pret/pokeemerald-jp direct xref for 0x084E6A88: event_object_movement.s: InitObjectPriorityByZCoord, UpdateEventObjectZCoordAndPriority, ElevationToPriority
 	.globl gEventObjectMovementData_084E6A88
 gEventObjectMovementData_084E6A88:
+	.globl gObjectOamPrioritiesByZCoord
 gObjectOamPrioritiesByZCoord: @ 0x084E6A88
 	.byte 2, 2, 2, 2, 1, 2, 1, 2
 	.byte 1, 2, 1, 2, 1, 0, 0, 2
 	@ pret/pokeemerald-jp direct xref for 0x084E6A98: event_object_movement.s: InitObjectPriorityByZCoord, UpdateEventObjectZCoordAndPriority
 	.globl gEventObjectMovementData_084E6A98
 gEventObjectMovementData_084E6A98:
+	.globl gObjectPrioritiesByZCoord
 gObjectPrioritiesByZCoord: @ 0x084E6A98
 	.byte 1, 1, 1, 1, 2, 1, 2, 1
 	.byte 2, 1, 2, 1, 2, 0, 0, 1

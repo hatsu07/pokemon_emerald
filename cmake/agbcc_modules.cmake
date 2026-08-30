@@ -765,6 +765,15 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_REFLECTION_HELPERS event_object_movement_
 add_agbcc_module(EVENT_OBJECT_MOVEMENT_LEDGE_JUMP event_object_movement_ledge_jump
     SYMBOL_SIZES
         "GetLedgeJumpDirection=92")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_LONG_GRASS_ZCOORD event_object_movement_long_grass_zcoord
+    SYMBOL_SIZES
+        "SetEventObjectSpriteOamTableForLongGrass=92"
+        "IsZCoordMismatchAt=60"
+        "UpdateEventObjectZCoordAndPriority=92"
+        "InitObjectPriorityByZCoord=76"
+        "ElevationToPriority=16"
+        "EventObjectUpdateZCoord=84")
+
 
 
 

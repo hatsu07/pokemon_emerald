@@ -511,7 +511,8 @@ ${C_BUILD_DIR}/event_object_movement_offscreen_sprite_visibility.o(.text);
 ${ASM_BUILD_DIR}/event_object_movement_after_init_movement_delay_before_ground_effect_flag_helpers.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_ground_effect_flag_helpers.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_ground_effect_jump_landing.o(.text);
 ${C_BUILD_DIR}/event_object_movement_reflection_helpers.o(.text);
 ${C_BUILD_DIR}/event_object_movement_ledge_jump.o(.text);
-${ASM_BUILD_DIR}/event_object_movement_after_ledge_jump_before_init_figure8_sprite.o(.text);\n        ${C_BUILD_DIR}/event_object_init_figure8_sprite.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_init_figure8_sprite.o(.text);")
+${C_BUILD_DIR}/event_object_movement_long_grass_zcoord.o(.text);
+${ASM_BUILD_DIR}/event_object_movement_after_zcoord_helpers_before_init_figure8_sprite.o(.text);\n        ${C_BUILD_DIR}/event_object_init_figure8_sprite.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_init_figure8_sprite.o(.text);")
 replace_linker_text_placement(
     event_object_movement
     "${EVENT_OBJECT_SINGLE_MOVEMENT_NEW_PLACEMENT}"
