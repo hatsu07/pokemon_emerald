@@ -2,56 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start GetGroundEffectFlags_JumpLanding
-GetGroundEffectFlags_JumpLanding: @ 0x080963A0
-	push {r4, r5, r6, r7, lr}
-	mov r7, r8
-	push {r7}
-	adds r7, r0, #0
-	adds r6, r1, #0
-	ldr r0, [r7]
-	ldr r1, _080963DC
-	ands r0, r1
-	cmp r0, #0x20
-	bne _080963F2
-	movs r5, #0
-	ldr r0, _080963E0
-	mov r8, r0
-_080963BA:
-	lsls r4, r5, #2
-	mov r0, r8
-	adds r1, r4, r0
-	ldrb r0, [r7, #0x1e]
-	ldr r1, [r1]
-	bl _call_via_r1
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _080963E8
-	ldr r0, _080963E4
-	adds r0, r4, r0
-	ldr r1, [r6]
-	ldr r0, [r0]
-	orrs r1, r0
-	str r1, [r6]
-	b _080963F2
-	.align 2, 0
-_080963DC: .4byte 0x02000020
-_080963E0: .4byte gJumpLandingMetatileBehaviorPredicates
-_080963E4: .4byte gEventObjectMovementData_084E6A50
-_080963E8:
-	adds r0, r5, #1
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	cmp r5, #5
-	bls _080963BA
-_080963F2:
-	pop {r3}
-	mov r8, r3
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	thumb_func_end GetGroundEffectFlags_JumpLanding
-
 	thumb_func_start EventObjectCheckForReflectiveSurface
 EventObjectCheckForReflectiveSurface: @ 0x080963FC
 	push {r4, r5, r6, r7, lr}
