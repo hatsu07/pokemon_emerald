@@ -1905,7 +1905,7 @@ CreateStartMenu: @ 0x080E20A0
 	movs r1, #8
 	adds r2, r4, #0
 	movs r3, #0x56
-	bl sub_080E21F8
+	bl InitMultichoiceNoWrap
 	adds r0, r4, #0
 	movs r1, #3
 	bl CopyWindowToVram
@@ -1928,8 +1928,8 @@ _080E21F0: .4byte 0x085CADCB
 _080E21F4: .4byte 0x085CADD0
 	thumb_func_end CreateStartMenu
 
-	thumb_func_start sub_080E21F8
-sub_080E21F8: @ 0x080E21F8
+	thumb_func_start InitMultichoiceNoWrap
+InitMultichoiceNoWrap: @ 0x080E21F8
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r2, #0
@@ -1965,5 +1965,5 @@ sub_080E21F8: @ 0x080E21F8
 _080E2238: .4byte 0x02039C30
 _080E223C: .4byte 0x080E1569
 _080E2240: .4byte 0x03005B60
-	thumb_func_end sub_080E21F8
+	thumb_func_end InitMultichoiceNoWrap
 

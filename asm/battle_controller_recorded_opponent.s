@@ -4609,8 +4609,8 @@ _08189480: .4byte 0x03005AC0
 _08189484: .4byte 0x08189489
 	thumb_func_end RecordedOpponentHandleDrawPartyStatusSummary
 
-	thumb_func_start sub_08189488
-sub_08189488: @ 0x08189488
+	thumb_func_start EndDrawPartyStatusSummary
+EndDrawPartyStatusSummary: @ 0x08189488
 	push {r4, lr}
 	ldr r4, _081894C8
 	ldr r0, [r4]
@@ -4645,7 +4645,7 @@ _081894C0:
 	.align 2, 0
 _081894C8: .4byte 0x02024174
 _081894CC: .4byte 0x02023D08
-	thumb_func_end sub_08189488
+	thumb_func_end EndDrawPartyStatusSummary
 
 	thumb_func_start RecordedOpponentHandleHidePartyStatusSummary
 RecordedOpponentHandleHidePartyStatusSummary: @ 0x081894D0
