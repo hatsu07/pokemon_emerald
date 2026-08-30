@@ -507,6 +507,17 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_START_SPRITE_ANIM event_object_movement_s
         "StartSpriteAnimInDirection=44"
         "MovementAction_StartAnimInDirection_Step0=24"
         "MovementAction_WaitSpriteAnim=32")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_JUMP_SPECIAL event_object_movement_jump_special
+    SYMBOL_SIZES
+        "InitJumpSpecial=52"
+        "MovementAction_JumpSpecialDown_Step0=32"
+        "MovementAction_JumpSpecialDown_Step1=40"
+        "MovementAction_JumpSpecialUp_Step0=32"
+        "MovementAction_JumpSpecialUp_Step1=40"
+        "MovementAction_JumpSpecialLeft_Step0=32"
+        "MovementAction_JumpSpecialLeft_Step1=40"
+        "MovementAction_JumpSpecialRight_Step0=32"
+        "MovementAction_JumpSpecialRight_Step1=40")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
