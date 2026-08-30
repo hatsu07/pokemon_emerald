@@ -2224,8 +2224,8 @@ _080C2ED8: .4byte 0x0000052C
 _080C2EDC: .4byte 0x00000517
 _080C2EE0: .4byte sTrainerCardFontIds
 _080C2EE4: .4byte sTrainerCardTextColors
-_080C2EE8: .4byte 0x085CC331
-_080C2EEC: .4byte 0x085CC339
+_080C2EE8: .4byte gText_TrainerCardPokedex
+_080C2EEC: .4byte gText_TrainerCardCaughtMonsSuffix
 _080C2EF0:
 	ldr r6, _080C2F4C
 	ldrb r1, [r6, #1]
@@ -2273,8 +2273,8 @@ _080C2F44:
 	.align 2, 0
 _080C2F4C: .4byte sTrainerCardFontIds
 _080C2F50: .4byte sTrainerCardTextColors
-_080C2F54: .4byte 0x085CC331
-_080C2F58: .4byte 0x085CC339
+_080C2F54: .4byte gText_TrainerCardPokedex
+_080C2F58: .4byte gText_TrainerCardCaughtMonsSuffix
 	thumb_func_end PrintPokedexOnCard
 
 	thumb_func_start PrintTimeOnCard
@@ -2619,7 +2619,7 @@ _080C3228:
 	.align 2, 0
 _080C3230: .4byte 0x02039988
 _080C3234: .4byte 0x00000516
-_080C3238: .4byte 0x085CC350
+_080C3238: .4byte gText_TrainerCardTitleSuffix
 	thumb_func_end BufferNameForCardBack
 
 	thumb_func_start PrintNameOnCardBack
@@ -2785,7 +2785,7 @@ _080C3388: .4byte sTrainerCardFontIds
 _080C338C: .4byte sTrainerCardStatLabelXByLayout
 _080C3390: .4byte 0x00000517
 _080C3394: .4byte sTrainerCardTextColors
-_080C3398: .4byte 0x085CC35A
+_080C3398: .4byte gText_HallOfFameDebut
 _080C339C: .4byte sTrainerCardStatColors
 	thumb_func_end PrintHofDebutTimeOnCard
 
@@ -2831,7 +2831,7 @@ _080C33EA:
 	bx r0
 	.align 2, 0
 _080C33F0: .4byte 0x02039988
-_080C33F4: .4byte 0x085467C4
+_080C33F4: .4byte sTrainerCardLinkBattleTypeTexts
 _080C33F8: .4byte 0x00000516
 _080C33FC: .4byte 0x00000151
 _080C3400: .4byte 0x00000534
@@ -3451,7 +3451,7 @@ _080C3910: .4byte 0x02021C40
 _080C3914: .4byte 0x02021C54
 _080C3918: .4byte 0x0000053A
 _080C391C: .4byte 0x0000040D
-_080C3920: .4byte 0x085CC418
+_080C3920: .4byte gText_TrainerCardBattleTowerWinsStreakValues
 _080C3924:
 	ldr r2, _080C394C
 	adds r1, r1, r2

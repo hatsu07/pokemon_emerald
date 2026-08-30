@@ -5,14 +5,15 @@ gText_TrainerCardYen: @ 0x085CC32F
 	.byte 0xB7, 0xFF
 	@ src/data/easy_chat/easy_chat_group_trainer.h:100 easy_chat_group_trainer_line_100 (+4 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CC331
-gText_Rom_5CC331: @ 0x085CC331
+	.globl gText_TrainerCardPokedex
+gText_TrainerCardPokedex: @ 0x085CC331
 	.string "ポケモンずかん{EOS}"
-	.if (. - gText_Rom_5CC331) != 0x8
-	.error "gText_Rom_5CC331 must retain its original byte length"
+	.if (. - gText_TrainerCardPokedex) != 0x8
+	.error "gText_TrainerCardPokedex must retain its original byte length"
 	.endif
-	.globl gText_Rom_5CC339
-gText_Rom_5CC339: @ 0x085CC339
+	.globl gText_TrainerCardCaughtMonsSuffix
+gText_TrainerCardCaughtMonsSuffix: @ 0x085CC339
+@ Japanese counter suffix displayed after the caught Pokémon count.
 	@ Decoded text from ROM range: offset=0x5CC339, size=0x3
 	.string "ひき{EOS}"
 	@ pret/pokeemerald-jp direct xref for 0x085CC33C: trainer_card.s: PrintTimeOnCard

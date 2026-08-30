@@ -18,33 +18,34 @@ gJPText_BattlePoints: @ 0x085CC348
 
 	@ asm/trainer_card.s:2612 BufferNameForCardBack
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CC350
-gText_Rom_5CC350: @ 0x085CC350
+	.globl gText_TrainerCardTitleSuffix
+gText_TrainerCardTitleSuffix: @ 0x085CC350
+@ Suffix appended to the player's name on the back of the Trainer Card.
 	.string "のトレーナーカード{EOS}"
-	.if (. - gText_Rom_5CC350) != 0xa
-	.error "gText_Rom_5CC350 must retain its original byte length"
+	.if (. - gText_TrainerCardTitleSuffix) != 0xa
+	.error "gText_TrainerCardTitleSuffix must retain its original byte length"
 	.endif
-	.globl gText_Rom_5CC35A
-gText_Rom_5CC35A: @ 0x085CC35A
+	.globl gText_HallOfFameDebut
+gText_HallOfFameDebut: @ 0x085CC35A
 	@ Decoded text from ROM range: offset=0x5CC35A, size=0xD
 	.string "はじめてのでんどういり　{EOS}"
 
 	@ asm/trainer_card.s:2808 BufferLinkBattleResults (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CC367
-gText_Rom_5CC367: @ 0x085CC367
+	.globl gText_LinkBattles
+gText_LinkBattles: @ 0x085CC367
 	.string "つうしんたいせん{EOS}"
-	.if (. - gText_Rom_5CC367) != 0x9
-	.error "gText_Rom_5CC367 must retain its original byte length"
+	.if (. - gText_LinkBattles) != 0x9
+	.error "gText_LinkBattles must retain its original byte length"
 	.endif
 
 	@ asm/trainer_card.s:2808 BufferLinkBattleResults (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CC370
-gText_Rom_5CC370: @ 0x085CC370
+	.globl gText_LinkCableBattles
+gText_LinkCableBattles: @ 0x085CC370
 	.string "ケーブルたいせん{EOS}"
-	.if (. - gText_Rom_5CC370) != 0x9
-	.error "gText_Rom_5CC370 must retain its original byte length"
+	.if (. - gText_LinkCableBattles) != 0x9
+	.error "gText_LinkCableBattles must retain its original byte length"
 	.endif
 .elseif .L__merged_file_select_86f1543a12f3 == 2
 	@ src/strings.c:83 gText_DexSearchAlphaABC
@@ -520,9 +521,12 @@ sTrainerCardStatLabelXByLayout: @ 0x085467C1
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x0A, 0x10, 0x00
-	.4byte gText_Rom_5CC367
-	.4byte gText_Rom_5CC370
-	.4byte gText_Rom_5CC367
+	.globl sTrainerCardLinkBattleTypeTexts
+	sTrainerCardLinkBattleTypeTexts: @ 0x085467C4
+	@ Link-battle heading selected by BufferLinkBattleResults.
+	.4byte gText_LinkBattles
+	.4byte gText_LinkCableBattles
+	.4byte gText_LinkBattles
 	@ pret/pokeemerald-jp direct xref for 0x085467D0: trainer_card.s: PrintPokemonIconsOnCard
 	.globl sTrainerCardPokemonIconPaletteSlots
 sTrainerCardPokemonIconPaletteSlots: @ 0x085467D0

@@ -2,14 +2,15 @@
 	.globl gText_TrainerCardBattleTowerWinsStreak
 gText_TrainerCardBattleTowerWinsStreak: @ 0x085CC403
 .string "バトルタワー　　かち　　　　　　かちぬき{EOS}"
-	.globl gText_Rom_5CC418
-gText_Rom_5CC418: @ 0x085CC418
+	.globl gText_TrainerCardBattleTowerWinsStreakValues
+gText_TrainerCardBattleTowerWinsStreakValues: @ 0x085CC418
+@ Formats the Battle Tower wins and win-streak values buffered by BufferBattleFacilityStats.
 	.string "{0xFD}{0x02}　　　　　　{0xFD}{0x03}{EOS}"
-	.if (. - gText_Rom_5CC418) > 0xb
-	.error "gText_Rom_5CC418 may not grow beyond its original slot"
+	.if (. - gText_TrainerCardBattleTowerWinsStreakValues) > 0xb
+	.error "gText_TrainerCardBattleTowerWinsStreakValues may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CC418) < 0xb
-	.space 0xb - (. - gText_Rom_5CC418)
+	.if (. - gText_TrainerCardBattleTowerWinsStreakValues) < 0xb
+	.space 0xb - (. - gText_TrainerCardBattleTowerWinsStreakValues)
 	.endif
 	@ asm/match_call.s:2001 PopulateBattleFrontierFacilityName (+5 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
