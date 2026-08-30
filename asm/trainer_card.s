@@ -4001,8 +4001,8 @@ _080C3D9C: .4byte 0x02039988
 _080C3DA0: .4byte 0x00000516
 _080C3DA4: .4byte gTrainerCardData_08546744
 _080C3DA8: .4byte 0x00000521
-_080C3DAC: .4byte gTrainerCardData_0854614C
-_080C3DB0: .4byte gTrainerCardData_0854610C
+_080C3DAC: .4byte sHoennTrainerCardBadges_Pal
+_080C3DB0: .4byte sHoennTrainerCardFemaleBg_Pal
 _080C3DB4:
 	ldr r1, _080C3DF8
 	ldr r3, _080C3DFC
@@ -4038,9 +4038,9 @@ _080C3DEC:
 	.align 2, 0
 _080C3DF8: .4byte gTrainerCardData_08546758
 _080C3DFC: .4byte 0x00000521
-_080C3E00: .4byte gTrainerCardData_0854616C
-_080C3E04: .4byte gTrainerCardData_0854612C
-_080C3E08: .4byte gTrainerCardData_0854618C
+_080C3E00: .4byte sKantoTrainerCardBadges_Pal
+_080C3E04: .4byte sKantoTrainerCardFemaleBg_Pal
+_080C3E08: .4byte sTrainerCardStar_Pal
 .LSetCardBgsAndPals_Case3:
 	ldr r4, _080C3E28
 	ldr r1, [r4]
