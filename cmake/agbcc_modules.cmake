@@ -474,6 +474,12 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FASTEST_DOWN_STEP0 event_ob
 add_agbcc_module(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FASTEST_UP_STEP0 event_object_movement_walk_in_place_fastest_up_step0)
 add_agbcc_module(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FASTEST_LEFT_STEP0 event_object_movement_walk_in_place_fastest_left_step0)
 add_agbcc_module(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FASTEST_RIGHT_STEP0 event_object_movement_walk_in_place_fastest_right_step0)
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_RIDE_WATER_CURRENT event_object_movement_ride_water_current
+    SYMBOL_SIZES
+        "MovementAction_RideWaterCurrentDown_Step1=32"
+        "MovementAction_RideWaterCurrentUp_Step1=32"
+        "MovementAction_RideWaterCurrentLeft_Step1=32"
+        "MovementAction_RideWaterCurrentRight_Step1=32")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
