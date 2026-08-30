@@ -684,6 +684,27 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_ACRO_WHEELIE_IN_PLACE_POP event_object_mo
         "MovementAction_AcroPopWheelieMoveLeft_Step1=32"
         "EventObjectMovement_MovementAction_AcroPopWheelieMoveRight_Step0=32"
         "MovementAction_AcroPopWheelieMoveRight_Step1=32")
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_ACRO_WHEELIE_MOVE_END event_object_movement_acro_wheelie_move_end
+    SYMBOL_SIZES
+        "InitAcroWheelieMove=48"
+        "MovementAction_AcroWheelieMoveDown_Step0=32"
+        "MovementAction_AcroWheelieMoveDown_Step1=32"
+        "MovementAction_AcroWheelieMoveUp_Step0=32"
+        "MovementAction_AcroWheelieMoveUp_Step1=32"
+        "MovementAction_AcroWheelieMoveLeft_Step0=32"
+        "MovementAction_AcroWheelieMoveLeft_Step1=32"
+        "MovementAction_AcroWheelieMoveRight_Step0=32"
+        "MovementAction_AcroWheelieMoveRight_Step1=32"
+        "InitAcroEndWheelie=56"
+        "MovementAction_AcroEndWheelieMoveDown_Step0=32"
+        "MovementAction_AcroEndWheelieMoveDown_Step1=32"
+        "MovementAction_AcroEndWheelieMoveUp_Step0=32"
+        "MovementAction_AcroEndWheelieMoveUp_Step1=32"
+        "MovementAction_AcroEndWheelieMoveLeft_Step0=32"
+        "MovementAction_AcroEndWheelieMoveLeft_Step1=32"
+        "MovementAction_AcroEndWheelieMoveRight_Step0=32"
+        "MovementAction_AcroEndWheelieMoveRight_Step1=32")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
