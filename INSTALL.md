@@ -8,7 +8,7 @@
 
 | OS | 必要条件 |
 |---|---|
-| Linux | `build-essential`, `git`, `libpng-dev`, CMake 3.16以上 |
+| Linux | `build-essential`, `git`, `libpng-dev`, `python3-pil`, `gcc-arm-none-eabi`, `binutils-arm-none-eabi`, CMake 3.16以上 |
 | macOS | Xcode Command Line Tools、CMake 3.16以上 |
 | Windows 10 (build 18917+) | WSL2 |
 | Windows 10 (1709+) | WSL |
@@ -21,7 +21,7 @@
 ### Linux (Debian/Ubuntu)
 
 ```sh
-sudo apt install build-essential git libpng-dev cmake
+sudo apt install build-essential git libpng-dev cmake python3-pil gcc-arm-none-eabi binutils-arm-none-eabi
 ```
 
 `build-essential` には `make`, `gcc`, `g++` が含まれます。
@@ -105,7 +105,9 @@ sha1sum baserom.gba
 tools/build_deps/build_tools.sh
 ```
 
-このスクリプトは `tools/build_deps/` 以下のビルドツール（preproc、agbcc など）をコンパイルします。
+このスクリプトは、system install されていない場合の fallback として残している
+`tools/build_deps/` 以下のビルドツール（gbagfx、preproc、gbafix）をコンパイルします。
+`arm-none-eabi-*` は system 側のものを使用します。
 
 ### 4. CMake の構成
 

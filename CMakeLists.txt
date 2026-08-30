@@ -23,24 +23,34 @@ if(NOT SHA1SUM_EXECUTABLE)
     message(FATAL_ERROR "sha1sumが見つかりません")
 endif()
 
-set(AS      "${CMAKE_SOURCE_DIR}/tools/build_deps/binutils/bin/arm-none-eabi-as")
-set(LD      "${CMAKE_SOURCE_DIR}/tools/build_deps/binutils/bin/arm-none-eabi-ld")
-set(OBJCOPY "${CMAKE_SOURCE_DIR}/tools/build_deps/binutils/bin/arm-none-eabi-objcopy")
-set(GBAFIX  "${CMAKE_SOURCE_DIR}/tools/build_deps/gbafix/gbafix")
-set(PREPROC "${CMAKE_SOURCE_DIR}/tools/build_deps/preproc/preproc")
-set(GBAGFX  "${CMAKE_SOURCE_DIR}/tools/build_deps/gbagfx/gbagfx")
-
-foreach(REQUIRED_TOOL IN ITEMS
-        "${AS}"
-        "${LD}"
-        "${OBJCOPY}"
-        "${GBAFIX}"
-        "${PREPROC}"
-        "${GBAGFX}")
-    if(NOT EXISTS "${REQUIRED_TOOL}")
-        message(FATAL_ERROR "必要なツールが見つかりません: ${REQUIRED_TOOL}")
+function(find_required_build_tool OUT_VAR TOOL_NAME FALLBACK_DIR)
+    unset(BUILD_TOOL_PATH)
+    unset(BUILD_TOOL_PATH CACHE)
+    find_program(BUILD_TOOL_PATH "${TOOL_NAME}")
+    if(NOT BUILD_TOOL_PATH AND FALLBACK_DIR)
+        find_program(BUILD_TOOL_PATH "${TOOL_NAME}"
+            PATHS "${FALLBACK_DIR}"
+            NO_DEFAULT_PATH)
     endif()
-endforeach()
+    if(NOT BUILD_TOOL_PATH)
+        message(FATAL_ERROR "必要なツールが見つかりません: ${TOOL_NAME}")
+    endif()
+    set("${OUT_VAR}" "${BUILD_TOOL_PATH}" PARENT_SCOPE)
+    unset(BUILD_TOOL_PATH CACHE)
+endfunction()
+
+find_required_build_tool(AS arm-none-eabi-as
+    "")
+find_required_build_tool(LD arm-none-eabi-ld
+    "")
+find_required_build_tool(OBJCOPY arm-none-eabi-objcopy
+    "")
+find_required_build_tool(GBAFIX gbafix
+    "${CMAKE_SOURCE_DIR}/tools/build_deps/gbafix")
+find_required_build_tool(PREPROC preproc
+    "${CMAKE_SOURCE_DIR}/tools/build_deps/preproc")
+find_required_build_tool(GBAGFX gbagfx
+    "${CMAKE_SOURCE_DIR}/tools/build_deps/gbagfx")
 
 set(ASFLAGS -mcpu=arm7tdmi)
 

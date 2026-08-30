@@ -3938,12 +3938,12 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/build_deps/pokemon_jump_exact.py"
                 repack-png --manifest "${POKEJUMP_PLAN}" --stem "${POKEJUMP_ASSET}_gfx"
-                --gbagfx "${CMAKE_SOURCE_DIR}/tools/build_deps/gbagfx/gbagfx"
+                --gbagfx "${GBAGFX}"
                 "${POKEJUMP_INPUT}" "${OUTPUT_ABS}"
             DEPENDS "${POKEJUMP_INPUT}" "${POKEJUMP_PLAN}"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/pokemon_jump_exact.py"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/gbagfx/gbagfx"
+                "${GBAGFX}"
             VERBATIM)
     elseif("${RELATIVE_OUTPUT}" MATCHES
             "^build/graphics/pokemon_jump/(bg|venusaur|bonuses)[.]bin[.]lz$")
@@ -3979,14 +3979,14 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
                 repack-png
                 --manifest "${INTRO3_LATE_PLAN}"
                 --stem "${INTRO3_LATE_ASSET}_gfx"
-                --gbagfx "${CMAKE_SOURCE_DIR}/tools/build_deps/gbagfx/gbagfx"
+                --gbagfx "${GBAGFX}"
                 "${INTRO3_LATE_INPUT}" "${OUTPUT_ABS}"
             DEPENDS
                 "${INTRO3_LATE_INPUT}"
                 "${INTRO3_LATE_PLAN}"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/intro_scene3_exact.py"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/gbagfx/gbagfx"
+                "${GBAGFX}"
             VERBATIM)
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
@@ -4028,14 +4028,14 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
                 repack-png
                 --manifest "${INTRO3_PLAN}"
                 --stem "${INTRO3_ASSET}_gfx"
-                --gbagfx "${CMAKE_SOURCE_DIR}/tools/build_deps/gbagfx/gbagfx"
+                --gbagfx "${GBAGFX}"
                 "${INTRO3_INPUT}" "${OUTPUT_ABS}"
             DEPENDS
                 "${INTRO3_INPUT}"
                 "${INTRO3_PLAN}"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/intro_scene3_exact.py"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/gbagfx/gbagfx"
+                "${GBAGFX}"
             VERBATIM)
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
@@ -4053,14 +4053,14 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
                 repack-png
                 --manifest "${INTRO3_PLAN}"
                 --stem "legend_bg_gfx"
-                --gbagfx "${CMAKE_SOURCE_DIR}/tools/build_deps/gbagfx/gbagfx"
+                --gbagfx "${GBAGFX}"
                 "${INTRO3_INPUT}" "${OUTPUT_ABS}"
             DEPENDS
                 "${INTRO3_INPUT}"
                 "${INTRO3_PLAN}"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/intro_scene3_exact.py"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/gbagfx/gbagfx"
+                "${GBAGFX}"
             VERBATIM)
 
     elseif("${RELATIVE_OUTPUT}" MATCHES
