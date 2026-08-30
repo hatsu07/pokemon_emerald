@@ -12416,15 +12416,15 @@ _080117BC: .4byte 0x082C0358
 _080117C0: .4byte 0x0800E609
 	thumb_func_end InitializeRfuLinkManager_EnterUnionRoom
 
-	thumb_func_start sub_080117C4
-sub_080117C4: @ 0x080117C4
+	thumb_func_start ReadU16
+ReadU16: @ 0x080117C4
 	ldrb r1, [r0, #1]
 	lsls r1, r1, #8
 	ldrb r0, [r0]
 	orrs r0, r1
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_080117C4
+	thumb_func_end ReadU16
 
 	thumb_func_start GetPartnerIndexByNameAndTrainerID
 GetPartnerIndexByNameAndTrainerID: @ 0x080117D0
@@ -12451,7 +12451,7 @@ _080117EE:
 	ldr r0, [r1]
 	adds r0, r0, r5
 	adds r0, #8
-	bl sub_080117C4
+	bl ReadU16
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
 	mov r1, r8
@@ -12715,7 +12715,7 @@ Task_RfuReconnectWithParent: @ 0x080119E0
 	beq _08011A90
 	adds r0, r4, #0
 	adds r0, #0x10
-	bl sub_080117C4
+	bl ReadU16
 	adds r1, r0, #0
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -12960,7 +12960,7 @@ _08011BD0:
 	movs r2, #0x86
 	lsls r2, r2, #1
 	adds r0, r6, r2
-	bl sub_080117C4
+	bl ReadU16
 	adds r1, r0, #0
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10

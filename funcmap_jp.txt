@@ -650,7 +650,7 @@ link_rfu.s
 08011570 link_rfu.s sub_08011570_jp
 0801158c link_rfu.s GetRfuRecvQueueLength
 0801159c link_rfu.s Rfu_IsMaster
-080115a8 link_rfu.s ReadU16
+080115a8 link_rfu.s RfuVSync
 080115b4 link_rfu.s sub_080115B4_jp
 080115d4 link_rfu.s sub_080115D4_jp
 080115e8 link_rfu.s sub_080115E8_jp
@@ -661,7 +661,7 @@ link_rfu.s
 080116fc link_rfu.s sub_080116FC_jp
 08011748 link_rfu.s sub_08011748_jp
 08011770 link_rfu.s sub_08011770_jp
-080117c4 link_rfu.s sub_080117C4_jp
+080117c4 link_rfu.s ReadU16
 080117d0 link_rfu.s sub_080117D0_jp
 08011858 link_rfu.s sub_08011858_jp
 080118ac link_rfu.s sub_080118AC_jp
