@@ -705,6 +705,17 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_ACRO_WHEELIE_MOVE_END event_object_moveme
         "MovementAction_AcroEndWheelieMoveLeft_Step1=32"
         "MovementAction_AcroEndWheelieMoveRight_Step0=32"
         "MovementAction_AcroEndWheelieMoveRight_Step1=32")
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_LEVITATE_ANIM_VISIBILITY event_object_movement_levitate_anim_visibility
+    SYMBOL_SIZES
+        "MovementAction_Levitate_Step0=20"
+        "MovementAction_StopLevitate_Step0=24"
+        "MovementAction_DestroyExtraTaskIfAtTop_Step0=36"
+        "EventObjectMovement_MovementAction_Finish=4"
+        "MovementAction_PauseSpriteAnim=16"
+        "UpdateEventObjectSpriteAnimPause=28"
+        "TryEnableEventObjectAnim=48"
+        "UpdateEventObjectVisibility=24")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
