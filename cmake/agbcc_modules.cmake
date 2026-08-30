@@ -534,6 +534,16 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_JUMP_REGULAR event_object_movement_jump_r
         "MovementAction_JumpLeft_Step1=44"
         "MovementAction_JumpRight_Step0=44"
         "MovementAction_JumpRight_Step1=44")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_JUMP_IN_PLACE event_object_movement_jump_in_place
+    SYMBOL_SIZES
+        "MovementAction_JumpInPlaceDown_Step0=44"
+        "MovementAction_JumpInPlaceDown_Step1=44"
+        "MovementAction_JumpInPlaceUp_Step0=44"
+        "MovementAction_JumpInPlaceUp_Step1=44"
+        "MovementAction_JumpInPlaceLeft_Step0=44"
+        "MovementAction_JumpInPlaceLeft_Step1=44"
+        "MovementAction_JumpInPlaceRight_Step0=44"
+        "MovementAction_JumpInPlaceRight_Step1=44")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
