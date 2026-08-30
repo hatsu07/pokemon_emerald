@@ -7765,8 +7765,8 @@ _081CE664:
 _081CE66C: .4byte 0x00001828
 	thumb_func_end GetMonMarkingsData
 
-	thumb_func_start sub_081CE670
-sub_081CE670: @ 0x081CE670
+	thumb_func_start PokenavCallback_Init_ConditionSearch
+PokenavCallback_Init_ConditionSearch: @ 0x081CE670
 	push {r4, lr}
 	movs r0, #7
 	movs r1, #0x24
@@ -7807,10 +7807,10 @@ _081CE6C6:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CE670
+	thumb_func_end PokenavCallback_Init_ConditionSearch
 
-	thumb_func_start sub_081CE6CC
-sub_081CE6CC: @ 0x081CE6CC
+	thumb_func_start PokenavCallback_Init_ReturnToMonSearchList
+PokenavCallback_Init_ReturnToMonSearchList: @ 0x081CE6CC
 	push {r4, lr}
 	movs r0, #7
 	movs r1, #0x24
@@ -7842,10 +7842,10 @@ _081CE70A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CE6CC
+	thumb_func_end PokenavCallback_Init_ReturnToMonSearchList
 
-	thumb_func_start sub_081CE710
-sub_081CE710: @ 0x081CE710
+	thumb_func_start GetConditionSearchResultsCallback
+GetConditionSearchResultsCallback: @ 0x081CE710
 	push {lr}
 	movs r0, #7
 	bl GetSubstructPtr
@@ -7854,10 +7854,10 @@ sub_081CE710: @ 0x081CE710
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CE710
+	thumb_func_end GetConditionSearchResultsCallback
 
-	thumb_func_start sub_081CE724
-sub_081CE724: @ 0x081CE724
+	thumb_func_start FreeSearchResultSubstruct1
+FreeSearchResultSubstruct1: @ 0x081CE724
 	push {lr}
 	movs r0, #7
 	bl GetSubstructPtr
@@ -7872,10 +7872,10 @@ _081CE738:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081CE724
+	thumb_func_end FreeSearchResultSubstruct1
 
-	thumb_func_start sub_081CE744
-sub_081CE744: @ 0x081CE744
+	thumb_func_start HandleConditionSearchInput_WaitSetup
+HandleConditionSearchInput_WaitSetup: @ 0x081CE744
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #4]
@@ -7891,10 +7891,10 @@ _081CE756:
 	bx r1
 	.align 2, 0
 _081CE760: .4byte 0x081CE765
-	thumb_func_end sub_081CE744
+	thumb_func_end HandleConditionSearchInput_WaitSetup
 
-	thumb_func_start sub_081CE764
-sub_081CE764: @ 0x081CE764
+	thumb_func_start HandleConditionSearchInput
+HandleConditionSearchInput: @ 0x081CE764
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r2, _081CE778
@@ -7965,26 +7965,26 @@ _081CE7DA:
 	bx r1
 	.align 2, 0
 _081CE7E0: .4byte 0x081CE7ED
-	thumb_func_end sub_081CE764
+	thumb_func_end HandleConditionSearchInput
 
-	thumb_func_start sub_081CE7E4
-sub_081CE7E4: @ 0x081CE7E4
+	thumb_func_start ReturnToConditionSearchList
+ReturnToConditionSearchList: @ 0x081CE7E4
 	ldr r0, _081CE7E8
 	bx lr
 	.align 2, 0
 _081CE7E8: .4byte 0x000186A3
-	thumb_func_end sub_081CE7E4
+	thumb_func_end ReturnToConditionSearchList
 
-	thumb_func_start sub_081CE7EC
-sub_081CE7EC: @ 0x081CE7EC
+	thumb_func_start OpenConditionGraphFromSearchList
+OpenConditionGraphFromSearchList: @ 0x081CE7EC
 	ldr r0, _081CE7F0
 	bx lr
 	.align 2, 0
 _081CE7F0: .4byte 0x000186A9
-	thumb_func_end sub_081CE7EC
+	thumb_func_end OpenConditionGraphFromSearchList
 
-	thumb_func_start sub_081CE7F4
-sub_081CE7F4: @ 0x081CE7F4
+	thumb_func_start GetReturningFromGraph
+GetReturningFromGraph: @ 0x081CE7F4
 	push {lr}
 	movs r0, #7
 	bl GetSubstructPtr
@@ -7992,10 +7992,10 @@ sub_081CE7F4: @ 0x081CE7F4
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CE7F4
+	thumb_func_end GetReturningFromGraph
 
-	thumb_func_start sub_081CE804
-sub_081CE804: @ 0x081CE804
+	thumb_func_start GetSearchResultsMonDataList
+GetSearchResultsMonDataList: @ 0x081CE804
 	push {lr}
 	movs r0, #7
 	bl GetSubstructPtr
@@ -8003,10 +8003,10 @@ sub_081CE804: @ 0x081CE804
 	adds r0, #4
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CE804
+	thumb_func_end GetSearchResultsMonDataList
 
-	thumb_func_start sub_081CE814
-sub_081CE814: @ 0x081CE814
+	thumb_func_start GetSearchResultsMonListCount
+GetSearchResultsMonListCount: @ 0x081CE814
 	push {lr}
 	movs r0, #7
 	bl GetSubstructPtr
@@ -8014,10 +8014,10 @@ sub_081CE814: @ 0x081CE814
 	ldrh r0, [r0]
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CE814
+	thumb_func_end GetSearchResultsMonListCount
 
-	thumb_func_start sub_081CE824
-sub_081CE824: @ 0x081CE824
+	thumb_func_start GetSearchResultsSelectedMonRank
+GetSearchResultsSelectedMonRank: @ 0x081CE824
 	push {r4, lr}
 	movs r0, #7
 	bl GetSubstructPtr
@@ -8030,10 +8030,10 @@ sub_081CE824: @ 0x081CE824
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CE824
+	thumb_func_end GetSearchResultsSelectedMonRank
 
-	thumb_func_start sub_081CE840
-sub_081CE840: @ 0x081CE840
+	thumb_func_start GetSearchResultsCurrentListIndex
+GetSearchResultsCurrentListIndex: @ 0x081CE840
 	push {lr}
 	movs r0, #7
 	bl GetSubstructPtr
@@ -8041,10 +8041,10 @@ sub_081CE840: @ 0x081CE840
 	ldrh r0, [r0, #2]
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CE840
+	thumb_func_end GetSearchResultsCurrentListIndex
 
-	thumb_func_start sub_081CE850
-sub_081CE850: @ 0x081CE850
+	thumb_func_start GetConditionSearchLoopedTask
+GetConditionSearchLoopedTask: @ 0x081CE850
 	push {lr}
 	ldr r2, _081CE864
 	lsls r1, r0, #2
@@ -8055,10 +8055,10 @@ sub_081CE850: @ 0x081CE850
 	bx r1
 	.align 2, 0
 _081CE864: .4byte 0x085F59C0
-	thumb_func_end sub_081CE850
+	thumb_func_end GetConditionSearchLoopedTask
 
-	thumb_func_start sub_081CE868
-sub_081CE868: @ 0x081CE868
+	thumb_func_start BuildPartyMonSearchResults
+BuildPartyMonSearchResults: @ 0x081CE868
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	movs r0, #7
@@ -8110,7 +8110,7 @@ _081CE88C:
 	str r1, [sp]
 	adds r0, r6, #0
 	mov r1, sp
-	bl sub_081CE9F8
+	bl InsertMonListItem
 _081CE8D8:
 	adds r5, #1
 	cmp r5, #5
@@ -8126,10 +8126,10 @@ _081CE8E8: .4byte 0xFFFFFF00
 _081CE8EC: .4byte 0x02024190
 _081CE8F0: .4byte 0xFFFF00FF
 _081CE8F4: .4byte 0x0000FFFF
-	thumb_func_end sub_081CE868
+	thumb_func_end BuildPartyMonSearchResults
 
-	thumb_func_start sub_081CE8F8
-sub_081CE8F8: @ 0x081CE8F8
+	thumb_func_start InitBoxMonSearchResults
+InitBoxMonSearchResults: @ 0x081CE8F8
 	push {lr}
 	movs r0, #7
 	bl GetSubstructPtr
@@ -8139,10 +8139,10 @@ sub_081CE8F8: @ 0x081CE8F8
 	movs r0, #1
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CE8F8
+	thumb_func_end InitBoxMonSearchResults
 
-	thumb_func_start sub_081CE90C
-sub_081CE90C: @ 0x081CE90C
+	thumb_func_start BuildBoxMonSearchResults
+BuildBoxMonSearchResults: @ 0x081CE90C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -8189,7 +8189,7 @@ _081CE930:
 	str r1, [sp]
 	adds r0, r6, #0
 	mov r1, sp
-	bl sub_081CE9F8
+	bl InsertMonListItem
 _081CE96E:
 	movs r0, #1
 	add r8, r0
@@ -8223,10 +8223,10 @@ _081CE99E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CE90C
+	thumb_func_end BuildBoxMonSearchResults
 
-	thumb_func_start sub_081CE9AC
-sub_081CE9AC: @ 0x081CE9AC
+	thumb_func_start ConvertConditionsToListRanks
+ConvertConditionsToListRanks: @ 0x081CE9AC
 	push {r4, r5, r6, lr}
 	movs r0, #7
 	bl GetSubstructPtr
@@ -8268,10 +8268,10 @@ _081CE9EC:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CE9AC
+	thumb_func_end ConvertConditionsToListRanks
 
-	thumb_func_start sub_081CE9F8
-sub_081CE9F8: @ 0x081CE9F8
+	thumb_func_start InsertMonListItem
+InsertMonListItem: @ 0x081CE9F8
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r1, #0
@@ -8332,10 +8332,10 @@ _081CEA4C:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CE9F8
+	thumb_func_end InsertMonListItem
 
-	thumb_func_start sub_081CEA64
-sub_081CEA64: @ 0x081CEA64
+	thumb_func_start OpenConditionSearchResults
+OpenConditionSearchResults: @ 0x081CEA64
 	push {r4, lr}
 	movs r1, #0x81
 	lsls r1, r1, #4
@@ -8363,10 +8363,10 @@ _081CEA96:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CEA64
+	thumb_func_end OpenConditionSearchResults
 
-	thumb_func_start sub_081CEA9C
-sub_081CEA9C: @ 0x081CEA9C
+	thumb_func_start OpenConditionSearchListFromGraph
+OpenConditionSearchListFromGraph: @ 0x081CEA9C
 	push {r4, lr}
 	movs r1, #0x81
 	lsls r1, r1, #4
@@ -8393,10 +8393,10 @@ _081CEACE:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CEA9C
+	thumb_func_end OpenConditionSearchListFromGraph
 
-	thumb_func_start sub_081CEAD4
-sub_081CEAD4: @ 0x081CEAD4
+	thumb_func_start CreateSearchResultsLoopedTask
+CreateSearchResultsLoopedTask: @ 0x081CEAD4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #8
@@ -8417,17 +8417,17 @@ sub_081CEAD4: @ 0x081CEAD4
 	.align 2, 0
 _081CEAFC: .4byte 0x085F5BA4
 _081CEB00: .4byte 0x081CEB19
-	thumb_func_end sub_081CEAD4
+	thumb_func_end CreateSearchResultsLoopedTask
 
-	thumb_func_start sub_081CEB04
-sub_081CEB04: @ 0x081CEB04
+	thumb_func_start IsSearchResultLoopedTaskActive
+IsSearchResultLoopedTaskActive: @ 0x081CEB04
 	push {lr}
 	movs r0, #8
 	bl GetSubstructPtr
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r1}
-	thumb_func_end sub_081CEB04
+	thumb_func_end IsSearchResultLoopedTaskActive
 
 	thumb_func_start sub_081CEB14
 sub_081CEB14: @ 0x081CEB14
@@ -8435,8 +8435,8 @@ sub_081CEB14: @ 0x081CEB14
 	.align 2, 0
 	thumb_func_end sub_081CEB14
 
-	thumb_func_start sub_081CEB18
-sub_081CEB18: @ 0x081CEB18
+	thumb_func_start GetSearchResultCurrentLoopedTaskActive
+GetSearchResultCurrentLoopedTaskActive: @ 0x081CEB18
 	push {lr}
 	movs r0, #8
 	bl GetSubstructPtr
@@ -8445,10 +8445,10 @@ sub_081CEB18: @ 0x081CEB18
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CEB18
+	thumb_func_end GetSearchResultCurrentLoopedTaskActive
 
-	thumb_func_start sub_081CEB2C
-sub_081CEB2C: @ 0x081CEB2C
+	thumb_func_start FreeSearchResultSubstruct2
+FreeSearchResultSubstruct2: @ 0x081CEB2C
 	push {r4, lr}
 	movs r0, #8
 	bl GetSubstructPtr
@@ -8461,7 +8461,7 @@ sub_081CEB2C: @ 0x081CEB2C
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CEB2C
+	thumb_func_end FreeSearchResultSubstruct2
 
 	thumb_func_start sub_081CEB4C
 sub_081CEB4C: @ 0x081CEB4C
@@ -8530,7 +8530,7 @@ _081CEBE0:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081CEC9E
-	bl sub_081CE7F4
+	bl GetReturningFromGraph
 	cmp r0, #0
 	beq _081CEC9E
 	b _081CEBCC
@@ -8948,7 +8948,7 @@ sub_081CEEE8: @ 0x081CEEE8
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
-	bl sub_081CE824
+	bl GetSearchResultsSelectedMonRank
 	adds r5, r0, #0
 	bl DynamicPlaceholderTextUtil_Reset
 	ldr r4, _081CEF40
@@ -8992,15 +8992,15 @@ _081CEF48: .4byte 0x085CB81B
 sub_081CEF4C: @ 0x081CEF4C
 	push {r4, lr}
 	sub sp, #0x18
-	bl sub_081CE804
+	bl GetSearchResultsMonDataList
 	str r0, [sp]
-	bl sub_081CE814
+	bl GetSearchResultsMonListCount
 	mov r1, sp
 	movs r4, #0
 	strh r0, [r1, #4]
 	movs r0, #4
 	strb r0, [r1, #8]
-	bl sub_081CE840
+	bl GetSearchResultsCurrentListIndex
 	mov r1, sp
 	strh r0, [r1, #6]
 	movs r0, #0xe

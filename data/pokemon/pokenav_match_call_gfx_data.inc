@@ -444,10 +444,10 @@ gPokenavUnk4Data_085F5988: @ 0x085F5988
 	.4byte MAP_NUM_ROUTE109
 	.4byte MAP_NUM_ROUTE118
 	.4byte MAP_NUM_ROUTE132
-	.4byte sub_081CE868
-	.4byte sub_081CE8F8
-	.4byte sub_081CE90C
-	.4byte sub_081CE9AC
+	.4byte BuildPartyMonSearchResults
+	.4byte InitBoxMonSearchResults
+	.4byte BuildBoxMonSearchResults
+	.4byte ConvertConditionsToListRanks
 	@ pret/pokeemerald-jp direct xref for 0x085F59D0: pokenav_match_call_gfx.s: sub_081CEB4C
 	.globl gPokenavUnk4Data_085F59D0
 gPokenavUnk4Data_085F59D0: @ 0x085F59D0

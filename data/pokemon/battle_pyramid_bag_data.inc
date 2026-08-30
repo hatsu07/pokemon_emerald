@@ -163,13 +163,13 @@ sSpriteTemplate_085EF824: @ 0x085EF824
 	.4byte IsConditionGraphMenuLoopedTaskActive
 	.4byte sub_081CC900
 	.4byte FreeConditionGraphMenuSubstruct2
-	.4byte sub_081CE670
-	.4byte sub_081CE710
-	.4byte sub_081CEA64
-	.4byte sub_081CEAD4
-	.4byte sub_081CEB04
-	.4byte sub_081CE724
-	.4byte sub_081CEB2C
+	.4byte PokenavCallback_Init_ConditionSearch
+	.4byte GetConditionSearchResultsCallback
+	.4byte OpenConditionSearchResults
+	.4byte CreateSearchResultsLoopedTask
+	.4byte IsSearchResultLoopedTaskActive
+	.4byte FreeSearchResultSubstruct1
+	.4byte FreeSearchResultSubstruct2
 	.4byte sub_081CC764
 	.4byte sub_081CC7B0
 	.4byte OpenConditionGraphMenu
@@ -177,13 +177,13 @@ sSpriteTemplate_085EF824: @ 0x085EF824
 	.4byte IsConditionGraphMenuLoopedTaskActive
 	.4byte sub_081CC900
 	.4byte FreeConditionGraphMenuSubstruct2
-	.4byte sub_081CE6CC
-	.4byte sub_081CE710
-	.4byte sub_081CEA9C
-	.4byte sub_081CEAD4
-	.4byte sub_081CEB04
-	.4byte sub_081CE724
-	.4byte sub_081CEB2C
+	.4byte PokenavCallback_Init_ReturnToMonSearchList
+	.4byte GetConditionSearchResultsCallback
+	.4byte OpenConditionSearchListFromGraph
+	.4byte CreateSearchResultsLoopedTask
+	.4byte IsSearchResultLoopedTaskActive
+	.4byte FreeSearchResultSubstruct1
+	.4byte FreeSearchResultSubstruct2
 	.4byte PokenavCallback_Init_MatchCall
 	.4byte GetMatchCallCallback
 	.4byte OpenMatchCall
