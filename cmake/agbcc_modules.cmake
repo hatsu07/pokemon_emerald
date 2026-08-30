@@ -744,6 +744,18 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_OFFSCREEN_SPRITE_VISIBILITY event_object_
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_FLAG_HELPERS event_object_movement_ground_effect_flag_helpers
+    SYMBOL_SIZES
+        "GetGroundEffectFlags_LongGrassOnBeginStep=32"
+        "GetGroundEffectFlags_Tracks=64"
+        "GetGroundEffectFlags_SandHeap=80"
+        "GetGroundEffectFlags_ShallowFlowingWater=100"
+        "GetGroundEffectFlags_Puddle=48"
+        "GetGroundEffectFlags_Ripple=32"
+        "GetGroundEffectFlags_ShortGrass=80"
+        "GetGroundEffectFlags_HotSprings=80"
+        "GetGroundEffectFlags_Seaweed=32")
+
 add_agbcc_module(EVENT_OBJECT_INIT_FIGURE8_SPRITE event_object_init_figure8_sprite)
 # END MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
 

@@ -508,7 +508,7 @@ ${C_BUILD_DIR}/event_object_movement_acro_wheelie_in_place_pop.o(.text);
 ${C_BUILD_DIR}/event_object_movement_acro_wheelie_move_end.o(.text);
 ${C_BUILD_DIR}/event_object_movement_levitate_anim_visibility.o(.text);
 ${C_BUILD_DIR}/event_object_movement_offscreen_sprite_visibility.o(.text);
-${ASM_BUILD_DIR}/event_object_movement_after_init_movement_delay_before_init_figure8_sprite.o(.text);\n        ${C_BUILD_DIR}/event_object_init_figure8_sprite.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_init_figure8_sprite.o(.text);")
+${ASM_BUILD_DIR}/event_object_movement_after_init_movement_delay_before_ground_effect_flag_helpers.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_ground_effect_flag_helpers.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_ground_effect_flag_helpers_before_init_figure8_sprite.o(.text);\n        ${C_BUILD_DIR}/event_object_init_figure8_sprite.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_init_figure8_sprite.o(.text);")
 replace_linker_text_placement(
     event_object_movement
     "${EVENT_OBJECT_SINGLE_MOVEMENT_NEW_PLACEMENT}"
