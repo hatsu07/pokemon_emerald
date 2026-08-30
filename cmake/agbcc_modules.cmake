@@ -554,6 +554,13 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_JUMP_IN_PLACE_ALTERNATING event_object_mo
         "MovementAction_JumpInPlaceLeftRight_Step1=44"
         "MovementAction_JumpInPlaceRightLeft_Step0=44"
         "MovementAction_JumpInPlaceRightLeft_Step1=44")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_FACE_ORIGINAL_SIMPLE_FLAGS event_object_movement_face_original_simple_flags
+    SYMBOL_SIZES
+        "MovementAction_FaceOriginalDirection_Step0=24"
+        "MovementAction_NurseJoyBowDown_Step0=16"
+        "MovementAction_EnableJumpLandingGroundEffect_Step0=16"
+        "MovementAction_DisableJumpLandingGroundEffect_Step0=16"
+        "MovementAction_DisableAnimation_Step0=16")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407

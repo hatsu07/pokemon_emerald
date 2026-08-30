@@ -35,68 +35,6 @@
 
 
 
-	thumb_func_start MovementAction_FaceOriginalDirection_Step0
-MovementAction_FaceOriginalDirection_Step0: @ 0x08094DA8
-	push {lr}
-	ldr r3, _08094DBC
-	ldrb r2, [r0, #6]
-	adds r2, r2, r3
-	ldrb r2, [r2]
-	bl FaceDirection
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08094DBC: .4byte gEventObjectMovementData_084DDA21
-	thumb_func_end MovementAction_FaceOriginalDirection_Step0
-
-	thumb_func_start MovementAction_NurseJoyBowDown_Step0
-MovementAction_NurseJoyBowDown_Step0: @ 0x08094DC0
-	push {lr}
-	movs r2, #1
-	movs r3, #0x14
-	bl StartSpriteAnimInDirection
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end MovementAction_NurseJoyBowDown_Step0
-
-	thumb_func_start MovementAction_EnableJumpLandingGroundEffect_Step0
-MovementAction_EnableJumpLandingGroundEffect_Step0: @ 0x08094DD0
-	ldrb r3, [r0, #3]
-	movs r2, #3
-	rsbs r2, r2, #0
-	ands r2, r3
-	strb r2, [r0, #3]
-	movs r0, #1
-	strh r0, [r1, #0x32]
-	bx lr
-	thumb_func_end MovementAction_EnableJumpLandingGroundEffect_Step0
-
-	thumb_func_start MovementAction_DisableJumpLandingGroundEffect_Step0
-MovementAction_DisableJumpLandingGroundEffect_Step0: @ 0x08094DE0
-	ldrb r2, [r0, #3]
-	movs r3, #2
-	orrs r2, r3
-	strb r2, [r0, #3]
-	movs r0, #1
-	strh r0, [r1, #0x32]
-	bx lr
-	.align 2, 0
-	thumb_func_end MovementAction_DisableJumpLandingGroundEffect_Step0
-
-	thumb_func_start MovementAction_DisableAnimation_Step0
-MovementAction_DisableAnimation_Step0: @ 0x08094DF0
-	ldrb r2, [r0, #1]
-	movs r3, #0x10
-	orrs r2, r3
-	strb r2, [r0, #1]
-	movs r0, #1
-	strh r0, [r1, #0x32]
-	bx lr
-	.align 2, 0
-	thumb_func_end MovementAction_DisableAnimation_Step0
-
 	thumb_func_start MovementAction_RestoreAnimation_Step0
 MovementAction_RestoreAnimation_Step0: @ 0x08094E00
 	push {r4, r5, lr}
