@@ -3,48 +3,8 @@
 	@ Priority A: Frontier Pass fully split into exact assets and typed tables.
 	@ reference ROM is used only by tools/semanticize_priority_a_full.py; build uses the extracted files below.
 	@ Priority A external targets identified from Frontier Pass consumers / pret declarations.
-	@ Local aliases emit no bytes and avoid depending on C static symbol visibility.
-	.set gPriorityAFrontierPassCursorPal, gFrontierPassBg_Pal + 0x100 @ gFrontierPassCursor_Pal
-	.set gPriorityAFrontierPassMapCursorPal, gFrontierPassBg_Pal + 0x120 @ gFrontierPassMapCursor_Pal
-	.set gPriorityAFrontierPassMedalsSilverPal, gFrontierPassBg_Pal + 0x140 @ gFrontierPassMedalsSilver_Pal
-	.set gPriorityAFrontierPassMedalsGoldPal, gFrontierPassBg_Pal + 0x160 @ gFrontierPassMedalsGold_Pal
-	.set gPriorityAFrontierPassMaleHeadPal, gFrontierPassBg_Pal + 0x180 @ sMaleHead_Pal
-	.set gPriorityAFrontierPassFemaleHeadPal, gFrontierPassBg_Pal + 0x1A0 @ sFemaleHead_Pal
-	.set gPriorityAFrontierPassOam16x16, gOamData_AffineOff_ObjNormal_16x16 @ gOamData_AffineOff_ObjNormal_16x16
-	.set gPriorityAFrontierPassOam32x16, gOamData_AffineOff_ObjNormal_32x16 @ gOamData_AffineOff_ObjNormal_32x16
-	.set gPriorityAFrontierPassDummyAffineAnimTable, gDummySpriteAffineAnimTable @ gDummySpriteAffineAnimTable
-	.set gPriorityAFrontierPassSpriteCallbackDummy, SpriteCallbackDummy @ SpriteCallbackDummy (Thumb)
-	.set gPriorityAFrontierPassSpriteCbDummy, SpriteCb_Dummy @ JP SpriteCb_Dummy (Thumb)
+	@ Frontier Pass consumers reference proven semantic symbols directly.
 
-	.set gPriorityAFrontierPassTextThereIsNoBattleRecord, gFrontierPassTextThereIsNoBattleRecord
-	.set gPriorityAFrontierPassTextCheckFrontierMap, gFrontierPassTextCheckFrontierMap
-	.set gPriorityAFrontierPassTextCheckTrainerCard, gFrontierPassTextCheckTrainerCard
-	.set gPriorityAFrontierPassTextViewRecordedBattle, gFrontierPassTextViewRecordedBattle
-	.set gPriorityAFrontierPassTextPutAwayFrontierPass, gFrontierPassTextPutAwayFrontierPass
-	.set gPriorityAFrontierPassTextCurrentBattlePoints, gFrontierPassTextCurrentBattlePoints
-	.set gPriorityAFrontierPassTextCollectedSymbols, gFrontierPassTextCollectedSymbols
-	.set gPriorityAFrontierPassTextBattleTowerAbilitySymbol, gFrontierPassTextBattleTowerAbilitySymbol
-	.set gPriorityAFrontierPassTextBattleDomeTacticsSymbol, gFrontierPassTextBattleDomeTacticsSymbol
-	.set gPriorityAFrontierPassTextBattlePalaceSpiritsSymbol, gFrontierPassTextBattlePalaceSpiritsSymbol
-	.set gPriorityAFrontierPassTextBattleArenaGutsSymbol, gFrontierPassTextBattleArenaGutsSymbol
-	.set gPriorityAFrontierPassTextBattleFactoryKnowledgeSymbol, gFrontierPassTextBattleFactoryKnowledgeSymbol
-	.set gPriorityAFrontierPassTextBattlePikeLuckSymbol, gFrontierPassTextBattlePikeLuckSymbol
-	.set gPriorityAFrontierPassTextBattlePyramidBraveSymbol, gFrontierPassTextBattlePyramidBraveSymbol
-	.set gPriorityAFrontierPassTextEmptyString, gFrontierPassTextEmptyString
-	.set gPriorityAFrontierPassTextBattleTowerName, gFrontierPassTextBattleTowerName
-	.set gPriorityAFrontierPassTextBattleTowerDesc, gFrontierPassTextBattleTowerDesc
-	.set gPriorityAFrontierPassTextBattleDomeName, gFrontierPassTextBattleDomeName
-	.set gPriorityAFrontierPassTextBattleDomeDesc, gFrontierPassTextBattleDomeDesc
-	.set gPriorityAFrontierPassTextBattlePalaceName, gFrontierPassTextBattlePalaceName
-	.set gPriorityAFrontierPassTextBattlePalaceDesc, gFrontierPassTextBattlePalaceDesc
-	.set gPriorityAFrontierPassTextBattleArenaName, gFrontierPassTextBattleArenaName
-	.set gPriorityAFrontierPassTextBattleArenaDesc, gFrontierPassTextBattleArenaDesc
-	.set gPriorityAFrontierPassTextBattleFactoryName, gFrontierPassTextBattleFactoryName
-	.set gPriorityAFrontierPassTextBattleFactoryDesc, gFrontierPassTextBattleFactoryDesc
-	.set gPriorityAFrontierPassTextBattlePikeName, gFrontierPassTextBattlePikeName
-	.set gPriorityAFrontierPassTextBattlePikeDesc, gFrontierPassTextBattlePikeDesc
-	.set gPriorityAFrontierPassTextBattlePyramidName, gFrontierPassTextBattlePyramidName
-	.set gPriorityAFrontierPassTextBattlePyramidDesc, gFrontierPassTextBattlePyramidDesc
 	.globl gFrontierPassMapScreen_Gfx
 gFrontierPassMapScreen_Gfx: @ 0x08548168
 	.incbin "build/graphics/priority_a/frontier_pass/map_screen.4bpp.lz"
@@ -182,12 +142,12 @@ gFrontierPassHeadsSpriteSheet: @ 0x0854AFF8
 	rodata_compressed_sprite_sheet 0, 0x0000, 0x0000
 	.globl gFrontierPassSpritePalettes
 gFrontierPassSpritePalettes: @ 0x0854B008
-	rodata_sprite_palette gPriorityAFrontierPassCursorPal, 0x0000
-	rodata_sprite_palette gPriorityAFrontierPassMapCursorPal, 0x0001
-	rodata_sprite_palette gPriorityAFrontierPassMedalsSilverPal, 0x0002
-	rodata_sprite_palette gPriorityAFrontierPassMedalsGoldPal, 0x0003
-	rodata_sprite_palette gPriorityAFrontierPassMaleHeadPal, 0x0004
-	rodata_sprite_palette gPriorityAFrontierPassFemaleHeadPal, 0x0005
+	rodata_sprite_palette gFrontierPassBg_Pal + 0x100, 0x0000
+	rodata_sprite_palette gFrontierPassBg_Pal + 0x120, 0x0001
+	rodata_sprite_palette gFrontierPassBg_Pal + 0x140, 0x0002
+	rodata_sprite_palette gFrontierPassBg_Pal + 0x160, 0x0003
+	rodata_sprite_palette gFrontierPassBg_Pal + 0x180, 0x0004
+	rodata_sprite_palette gFrontierPassBg_Pal + 0x1A0, 0x0005
 	rodata_sprite_palette 0, 0x0000
 	.globl gFrontierPassAnim_Frame1_Unused
 gFrontierPassAnim_Frame1_Unused: @ 0x0854B040
@@ -257,42 +217,42 @@ gFrontierPassAffineAnims_Unused: @ 0x0854B0D4
 	.4byte gFrontierPassAffineAnim_Unused
 	.globl gFrontierPassCursorSpriteTemplate
 gFrontierPassCursorSpriteTemplate: @ 0x0854B0D8
-	rodata_sprite_template 0x0000, 0x0000, gPriorityAFrontierPassOam16x16, gFrontierPassAnims_TwoFrame, 0, gPriorityAFrontierPassDummyAffineAnimTable, gPriorityAFrontierPassSpriteCallbackDummy
+	rodata_sprite_template 0x0000, 0x0000, gOamData_AffineOff_ObjNormal_16x16, gFrontierPassAnims_TwoFrame, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	.globl gFrontierPassMapIndicatorSpriteTemplate
 gFrontierPassMapIndicatorSpriteTemplate: @ 0x0854B0F0
-	rodata_sprite_template 0x0001, 0x0001, gPriorityAFrontierPassOam32x16, gFrontierPassAnims_MapIndicator, 0, gPriorityAFrontierPassDummyAffineAnimTable, gPriorityAFrontierPassSpriteCallbackDummy
+	rodata_sprite_template 0x0001, 0x0001, gOamData_AffineOff_ObjNormal_32x16, gFrontierPassAnims_MapIndicator, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	.globl gFrontierPassMedalSpriteTemplate
 gFrontierPassMedalSpriteTemplate: @ 0x0854B108
-	rodata_sprite_template 0x0002, 0x0002, gPriorityAFrontierPassOam16x16, gFrontierPassAnims_Medal, 0, gPriorityAFrontierPassDummyAffineAnimTable, gPriorityAFrontierPassSpriteCallbackDummy
+	rodata_sprite_template 0x0002, 0x0002, gOamData_AffineOff_ObjNormal_16x16, gFrontierPassAnims_Medal, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	.globl gFrontierPassPlayerHeadSpriteTemplate
 gFrontierPassPlayerHeadSpriteTemplate: @ 0x0854B120
-	rodata_sprite_template 0x0004, 0x0004, gPriorityAFrontierPassOam16x16, gFrontierPassAnims_TwoFrame, 0, gPriorityAFrontierPassDummyAffineAnimTable, gPriorityAFrontierPassSpriteCbDummy
+	rodata_sprite_template 0x0004, 0x0004, gOamData_AffineOff_ObjNormal_16x16, gFrontierPassAnims_TwoFrame, 0, gDummySpriteAffineAnimTable, SpriteCb_Dummy
 	.globl gFrontierPassAreaDescriptions
 gFrontierPassAreaDescriptions: @ 0x0854B138
-	.4byte gPriorityAFrontierPassTextThereIsNoBattleRecord
-	.4byte gPriorityAFrontierPassTextCheckFrontierMap
-	.4byte gPriorityAFrontierPassTextCheckTrainerCard
-	.4byte gPriorityAFrontierPassTextViewRecordedBattle
-	.4byte gPriorityAFrontierPassTextPutAwayFrontierPass
-	.4byte gPriorityAFrontierPassTextCurrentBattlePoints
-	.4byte gPriorityAFrontierPassTextCollectedSymbols
-	.4byte gPriorityAFrontierPassTextBattleTowerAbilitySymbol
-	.4byte gPriorityAFrontierPassTextBattleDomeTacticsSymbol
-	.4byte gPriorityAFrontierPassTextBattlePalaceSpiritsSymbol
-	.4byte gPriorityAFrontierPassTextBattleArenaGutsSymbol
-	.4byte gPriorityAFrontierPassTextBattleFactoryKnowledgeSymbol
-	.4byte gPriorityAFrontierPassTextBattlePikeLuckSymbol
-	.4byte gPriorityAFrontierPassTextBattlePyramidBraveSymbol
-	.4byte gPriorityAFrontierPassTextEmptyString
+	.4byte gFrontierPassTextThereIsNoBattleRecord
+	.4byte gFrontierPassTextCheckFrontierMap
+	.4byte gFrontierPassTextCheckTrainerCard
+	.4byte gFrontierPassTextViewRecordedBattle
+	.4byte gFrontierPassTextPutAwayFrontierPass
+	.4byte gFrontierPassTextCurrentBattlePoints
+	.4byte gFrontierPassTextCollectedSymbols
+	.4byte gFrontierPassTextBattleTowerAbilitySymbol
+	.4byte gFrontierPassTextBattleDomeTacticsSymbol
+	.4byte gFrontierPassTextBattlePalaceSpiritsSymbol
+	.4byte gFrontierPassTextBattleArenaGutsSymbol
+	.4byte gFrontierPassTextBattleFactoryKnowledgeSymbol
+	.4byte gFrontierPassTextBattlePikeLuckSymbol
+	.4byte gFrontierPassTextBattlePyramidBraveSymbol
+	.4byte gFrontierPassTextEmptyString
 	.globl gFrontierPassMapLandmarks
 gFrontierPassMapLandmarks: @ 0x0854B174
-	frontier_pass_landmark gPriorityAFrontierPassTextBattleTowerName, gPriorityAFrontierPassTextBattleTowerDesc, 89, 40, 1 @ facility 0
-	frontier_pass_landmark gPriorityAFrontierPassTextBattleDomeName, gPriorityAFrontierPassTextBattleDomeDesc, 33, 42, 1 @ facility 1
-	frontier_pass_landmark gPriorityAFrontierPassTextBattlePalaceName, gPriorityAFrontierPassTextBattlePalaceDesc, 120, 86, 0 @ facility 2
-	frontier_pass_landmark gPriorityAFrontierPassTextBattleArenaName, gPriorityAFrontierPassTextBattleArenaDesc, 114, 59, 0 @ facility 3
-	frontier_pass_landmark gPriorityAFrontierPassTextBattleFactoryName, gPriorityAFrontierPassTextBattleFactoryDesc, 25, 67, 0 @ facility 4
-	frontier_pass_landmark gPriorityAFrontierPassTextBattlePikeName, gPriorityAFrontierPassTextBattlePikeDesc, 57, 57, 1 @ facility 5
-	frontier_pass_landmark gPriorityAFrontierPassTextBattlePyramidName, gPriorityAFrontierPassTextBattlePyramidDesc, 134, 41, 1 @ facility 6
+	frontier_pass_landmark gFrontierPassTextBattleTowerName, gFrontierPassTextBattleTowerDesc, 89, 40, 1 @ facility 0
+	frontier_pass_landmark gFrontierPassTextBattleDomeName, gFrontierPassTextBattleDomeDesc, 33, 42, 1 @ facility 1
+	frontier_pass_landmark gFrontierPassTextBattlePalaceName, gFrontierPassTextBattlePalaceDesc, 120, 86, 0 @ facility 2
+	frontier_pass_landmark gFrontierPassTextBattleArenaName, gFrontierPassTextBattleArenaDesc, 114, 59, 0 @ facility 3
+	frontier_pass_landmark gFrontierPassTextBattleFactoryName, gFrontierPassTextBattleFactoryDesc, 25, 67, 0 @ facility 4
+	frontier_pass_landmark gFrontierPassTextBattlePikeName, gFrontierPassTextBattlePikeDesc, 57, 57, 1 @ facility 5
+	frontier_pass_landmark gFrontierPassTextBattlePyramidName, gFrontierPassTextBattlePyramidDesc, 134, 41, 1 @ facility 6
 	@ pret/pokeemerald-jp direct xref for 0x0854B1E4: pokemon_storage_system.s: Task_PokemonStorageSystemPC, sub_080C6E88
 	@ Priority B: Pokémon Storage System menu and choose-box animation tables.
 	@ Text aliases are proven by pret table order and JP consumer indexing.

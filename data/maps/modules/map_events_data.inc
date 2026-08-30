@@ -13002,9 +13002,9 @@ Route124_DivingTreasureHuntersHouse_MapEvents: @ 0x08517514
 .set JP_ANIM_TAG_MONSTER_FOOT, 0x2743 @ ANIM_TAG_MONSTER_FOOT
 .set JP_ANIM_TAG_IMPACT,       0x2797 @ ANIM_TAG_IMPACT
 
-.set sOamData_AffineOff_ObjNormal_16x16, gPriorityAFrontierPassOam16x16
-.set sOamData_AffineOff_ObjNormal_32x32, gPriorityAFrontierPassOam16x16 + 0x8
-.set sOamData_AffineDouble_ObjNormal_16x16, gPriorityAFrontierPassOam16x16 + 0xC0
+.set sOamData_AffineOff_ObjNormal_16x16, gOamData_AffineOff_ObjNormal_16x16
+.set sOamData_AffineOff_ObjNormal_32x32, gOamData_AffineOff_ObjNormal_32x32
+.set sOamData_AffineDouble_ObjNormal_16x16, gOamData_AffineDouble_ObjNormal_16x16
 
 .globl sAnim_FlickeringOrb
 sAnim_FlickeringOrb: @ 0x08517528
