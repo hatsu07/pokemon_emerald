@@ -12,7 +12,7 @@ ROM一致を保ちながら段階的に semanticize します。
 ## クイックスタート
 
 1. リポジトリ直下に日本版ROMを `baserom.gba` として置く
-2. ツールが未ビルドなら `./build_tools.sh`
+2. ツールが未ビルドなら `tools/build_deps/build_tools.sh`
 3. ソースを編集する
 4. ビルドする
 
@@ -131,7 +131,7 @@ build/pokeemerald_jp.gba
 | `docs/graphics_assets.md` | 画像資産化方針 | 画像化済みraw LZ77と残すべき非画像rawの扱い |
 | `docs/map_layout_editing.md` | マップHTML編集 | マップチップ/メタタイル属性確認HTMLの使い方 |
 | `constants/` | 定数定義 | 今後のシンボル化で参照される |
-| `ld_script_jp.txt` | リンカスクリプト（配置） | セクション順・アドレス配置 |
+| `cmake/linker/ld_script_jp.txt` | リンカスクリプト（配置） | セクション順・アドレス配置 |
 | `tools/dev/legacy_split/funcmap_jp.txt` | 関数名↔アドレス対応 | 旧分割ツール用の解析補助 |
 | `tools/build_deps/` | preproc / as / ld / gbafix など | リポジトリ同梱のビルド依存 |
 | `tools/dev/` | 抽出・検証・移行用ツール | 単発調査や手動作業用 |
@@ -390,7 +390,7 @@ gText_Rom_1E45F1:
 ```sh
 cmake --build build --parallel
 sha1sum build/pokeemerald_jp.gba
-cat rom_jp.sha1
+cat cmake/checksums/rom_jp.sha1
 ```
 
 両者が一致すれば成功。

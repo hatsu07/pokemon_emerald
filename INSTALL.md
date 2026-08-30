@@ -71,7 +71,7 @@ sha1sum baserom.gba
 ### 3. ビルドツールのビルド
 
 ```sh
-./build_tools.sh
+tools/build_deps/build_tools.sh
 ```
 
 このスクリプトは `tools/build_deps/` 以下のビルドツール（preproc、agbcc など）をコンパイルします。
@@ -124,7 +124,7 @@ cmake --build build --parallel
 ### ビルドが失敗する場合
 
 1. 必要なパッケージが全てインストールされているか確認
-2. `./build_tools.sh` を再実行
+2. `tools/build_deps/build_tools.sh` を再実行
 3. `cmake -S . -B build` を再実行してからビルド
 
 ### SHA-1 が一致しない場合

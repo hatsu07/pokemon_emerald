@@ -165,7 +165,7 @@
 
 ```sh
 # 日本版ROMを baserom.gba として配置したうえで
-./build_tools.sh
+tools/build_deps/build_tools.sh
 cmake -S . -B build
 cmake --build build --target pokeemerald_jp -j4
 cmake --build build --target compare -j4

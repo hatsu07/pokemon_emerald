@@ -141,7 +141,9 @@ set(GENERATED_CRT0 "${GENERATED_DIR}/crt0.s")
 
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
     "${CRT0_SOURCE}"
-    "${CMAKE_SOURCE_DIR}/ld_script_jp.txt")
+    "${CMAKE_SOURCE_DIR}/cmake/linker/ld_script_jp.txt"
+    "${CMAKE_SOURCE_DIR}/cmake/linker/sym_ewram_jp.txt"
+    "${CMAKE_SOURCE_DIR}/cmake/linker/sym_iwram_jp.txt")
 
 file(READ "${CRT0_SOURCE}" CRT0_CONTENT)
 string(REPLACE
@@ -376,12 +378,22 @@ include("${CMAKE_SOURCE_DIR}/cmake/agbcc_modules.cmake")
 # ---------------------------------------------------------------------------
 
 set(LINKER_SCRIPT_SOURCE
-    "${CMAKE_SOURCE_DIR}/ld_script_jp.txt")
+    "${CMAKE_SOURCE_DIR}/cmake/linker/ld_script_jp.txt")
 set(LINKER_SCRIPT
     "${CMAKE_BINARY_DIR}/ld_script_jp.ld")
 
 file(READ "${LINKER_SCRIPT_SOURCE}" LINKER_SCRIPT_CONTENT)
 
+string(REPLACE
+    "INCLUDE \"sym_ewram_jp.txt\""
+    "INCLUDE \"${CMAKE_SOURCE_DIR}/cmake/linker/sym_ewram_jp.txt\""
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+string(REPLACE
+    "INCLUDE \"sym_iwram_jp.txt\""
+    "INCLUDE \"${CMAKE_SOURCE_DIR}/cmake/linker/sym_iwram_jp.txt\""
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
 # リンカスクリプト内の配置順は変更せず、入力.oの場所だけ変更する。
 string(REPLACE
     "asm/"
@@ -442,7 +454,7 @@ add_custom_target(compare
         "${CMAKE_BINARY_DIR}"
         "${SHA1SUM_EXECUTABLE}"
         -c
-        "${CMAKE_SOURCE_DIR}/rom_jp.sha1"
+        "${CMAKE_SOURCE_DIR}/cmake/checksums/rom_jp.sha1"
     DEPENDS "${ROM_FILE}"
     VERBATIM)
 
