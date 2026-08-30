@@ -716,6 +716,11 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_LEVITATE_ANIM_VISIBILITY event_object_mov
         "UpdateEventObjectSpriteAnimPause=28"
         "TryEnableEventObjectAnim=48"
         "UpdateEventObjectVisibility=24")
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_OFFSCREEN_SPRITE_VISIBILITY event_object_movement_offscreen_sprite_visibility
+    SYMBOL_SIZES
+        "UpdateObjectEventOffscreen=224"
+        "UpdateEventObjSpriteVisibility=40")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
