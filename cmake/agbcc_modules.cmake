@@ -633,6 +633,13 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_ACRO_POP_END_UNUSED event_object_movement
         "MovementAction_UnusedAcroActionUp_Step0=36"
         "MovementAction_UnusedAcroActionLeft_Step0=36"
         "MovementAction_UnusedAcroActionRight_Step0=36")
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIGURE8 event_object_movement_figure8
+    SYMBOL_SIZES
+        "InitFigure8Anim=28"
+        "DoFigure8Anim=56"
+        "MovementAction_Figure8_Step0=32"
+        "sub_080954D4=32")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
