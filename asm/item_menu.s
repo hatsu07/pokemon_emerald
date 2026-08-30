@@ -3863,7 +3863,7 @@ _081AC87A:
 	bl BagMenu_AddWindow
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_081AC8BC
+	bl PrintContextMenuItems
 	b _081AC8B2
 _081AC888:
 	cmp r0, #4
@@ -3874,7 +3874,7 @@ _081AC888:
 	lsrs r0, r0, #0x18
 	movs r1, #2
 	movs r2, #2
-	bl sub_081AC938
+	bl PrintContextMenuItemGrid
 	b _081AC8B2
 _081AC8A0:
 	movs r0, #3
@@ -3883,7 +3883,7 @@ _081AC8A0:
 	lsrs r0, r0, #0x18
 	movs r1, #2
 	movs r2, #3
-	bl sub_081AC938
+	bl PrintContextMenuItemGrid
 _081AC8B2:
 	add sp, #0x14
 	pop {r4, r5}
@@ -3892,8 +3892,8 @@ _081AC8B2:
 	.align 2, 0
 	thumb_func_end OpenContextMenu
 
-	thumb_func_start sub_081AC8BC
-sub_081AC8BC: @ 0x081AC8BC
+	thumb_func_start PrintContextMenuItems
+PrintContextMenuItems: @ 0x081AC8BC
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -3951,10 +3951,10 @@ sub_081AC8BC: @ 0x081AC8BC
 _081AC92C: .4byte 0x0203CB20
 _081AC930: .4byte 0x00000828
 _081AC934: .4byte 0x085DF7EC
-	thumb_func_end sub_081AC8BC
+	thumb_func_end PrintContextMenuItems
 
-	thumb_func_start sub_081AC938
-sub_081AC938: @ 0x081AC938
+	thumb_func_start PrintContextMenuItemGrid
+PrintContextMenuItemGrid: @ 0x081AC938
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -4007,7 +4007,7 @@ sub_081AC938: @ 0x081AC938
 	.align 2, 0
 _081AC9A0: .4byte 0x085DF7EC
 _081AC9A4: .4byte 0x0203CB20
-	thumb_func_end sub_081AC938
+	thumb_func_end PrintContextMenuItemGrid
 
 	thumb_func_start Task_ItemContext_Normal
 Task_ItemContext_Normal: @ 0x081AC9A8

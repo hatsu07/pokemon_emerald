@@ -14016,9 +14016,9 @@ item_menu.s
 081ac25c item_menu.s sub_081AC25C_jp
 081ac354 item_menu.s sub_081AC354_jp
 081ac408 item_menu.s sub_081AC408_jp
-081ac8bc item_menu.s sub_081AC8BC_jp
-081ac938 item_menu.s sub_081AC938_jp
-081ac9a8 item_menu.s unknown_item_menu_type
+081ac8bc item_menu.s PrintContextMenuItems
+081ac938 item_menu.s PrintContextMenuItemGrid
+081ac9a8 item_menu.s Task_ItemContext_Normal
 081ac9fc item_menu.s Task_HandleInBattleItemMenuInput
 081aca70 item_menu.s Task_HandleOutOfBattleItemMenuInput
 081acbf4 item_menu.s sub_081ACBF4
