@@ -524,6 +524,16 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_FACE_PLAYER_LOCK event_object_movement_fa
         "MovementAction_FaceAwayPlayer_Step0=100"
         "MovementAction_LockFacingDirection_Step0=16"
         "MovementAction_UnlockFacingDirection_Step0=16")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_JUMP_REGULAR event_object_movement_jump_regular
+    SYMBOL_SIZES
+        "MovementAction_JumpDown_Step0=44"
+        "MovementAction_JumpDown_Step1=44"
+        "MovementAction_JumpUp_Step0=44"
+        "MovementAction_JumpUp_Step1=44"
+        "MovementAction_JumpLeft_Step0=44"
+        "MovementAction_JumpLeft_Step1=44"
+        "MovementAction_JumpRight_Step0=44"
+        "MovementAction_JumpRight_Step1=44")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
