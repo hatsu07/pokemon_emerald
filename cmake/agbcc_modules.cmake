@@ -758,6 +758,11 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_FLAG_HELPERS event_object_m
 add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_JUMP_LANDING event_object_movement_ground_effect_jump_landing
     SYMBOL_SIZES
         "GetGroundEffectFlags_JumpLanding=92")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_REFLECTION_HELPERS event_object_movement_reflection_helpers
+    SYMBOL_SIZES
+        "EventObjectCheckForReflectiveSurface=336"
+        "GetReflectionTypeByMetatileBehavior=48")
+
 
 
 add_agbcc_module(EVENT_OBJECT_INIT_FIGURE8_SPRITE event_object_init_figure8_sprite)
