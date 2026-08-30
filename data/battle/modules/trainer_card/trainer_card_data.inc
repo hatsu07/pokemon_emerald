@@ -375,8 +375,8 @@ sTrainerCardWindowTemplates: @ 0x08546724
 	.2byte 0x0401, 0x160F, 0x0F04, 0x0241, 0x0101, 0x1B01, 0x0F12, 0x0001
 	.2byte 0x1303, 0x0905, 0x080A, 0x0150, 0x00FF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08546744: trainer_card.s: SetCardBgsAndPals
-	.globl gTrainerCardData_08546744
-gTrainerCardData_08546744: @ 0x08546744
+	.globl sHoennTrainerCardPals
+sHoennTrainerCardPals: @ 0x08546744
 	@ analyzed canonical ROM range 0x08546744-0x08546757
 	@ pointer/nullable table
 	@ ANALYSIS: POINTER_TABLE entries=5 size=0x14
@@ -386,8 +386,8 @@ gTrainerCardData_08546744: @ 0x08546744
 	.4byte gKantoTrainerCardBg_Tilemap + 0x2F8
 	.4byte gKantoTrainerCardBg_Tilemap + 0x3B8
 	@ pret/pokeemerald-jp direct xref for 0x08546758: trainer_card.s: SetCardBgsAndPals
-	.globl gTrainerCardData_08546758
-gTrainerCardData_08546758: @ 0x08546758
+	.globl sKantoTrainerCardPals
+sKantoTrainerCardPals: @ 0x08546758
 	@ analyzed canonical ROM range 0x08546758-0x0854676B
 	@ pointer/nullable table
 	@ ANALYSIS: POINTER_TABLE entries=5 size=0x14
@@ -410,13 +410,12 @@ sTrainerCardStatColors: @ 0x0854676F
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08546775: trainer_card.s: PrintTradesStringOnCard, PrintBerryCrushStringOnCard, PrintPokeblockStringOnCard, PrintLinkBattleResultsOnCard, PrintTimeOnCard (+9 more)
-	.globl gTrainerCardData_08546775
-gTrainerCardData_08546775: @ 0x08546775
-	@ analyzed canonical ROM range 0x08546775-0x08546777
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x3 bytes=3
-	.byte 0x00, 0x01, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08546778: trainer_card.s: CreateTrainerCardTrainerPic
+	.globl sTrainerCardFontIds
+sTrainerCardFontIds: @ 0x08546775
+@ Font IDs used by Trainer Card text printers.
+.byte 0x00, 0x01
+@ Unreferenced padding byte retained for exact ROM layout.
+.byte 0x00
 	.globl sTrainerPicOffset
 sTrainerPicOffset: @ 0x08546778
 	@ Trainer portrait X/Y offsets by card origin and gender.

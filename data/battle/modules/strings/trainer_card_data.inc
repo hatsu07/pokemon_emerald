@@ -1,12 +1,7 @@
 	@ pret/pokeemerald-jp direct xref for 0x085CC379: trainer_card.s: PrintLinkBattleResultsOnCard
-	.globl gTrainerCardData_085CC379
-gTrainerCardData_085CC379: @ 0x085CC379
-	@ analyzed canonical ROM range 0x085CC379-0x085CC382
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0xA entries=5
-	.2byte 0x1106, 0x0000, 0x0000, 0x1F00, 0xFF09
-	@ src/strings.c:683 gText_PokemonTrades
-	@ Preserve exact byte length: semantic suffix text pointer.
+	.globl gText_TrainerCardWinsLosses
+gText_TrainerCardWinsLosses: @ 0x085CC379
+.string "かち　　　　　まけ{EOS}"
 	.globl gText_PokemonTrades
 gText_PokemonTrades: @ 0x085CC383
 	.string "ポケモンつうしんこうかん{EOS}"

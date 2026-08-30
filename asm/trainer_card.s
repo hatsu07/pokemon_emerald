@@ -1869,7 +1869,7 @@ PrintNameOnCardFront: @ 0x080C2BA4
 	.align 2, 0
 _080C2BD4: .4byte 0x02039988
 _080C2BD8: .4byte 0x00000516
-_080C2BDC: .4byte gTrainerCardData_08546775
+_080C2BDC: .4byte sTrainerCardFontIds
 _080C2BE0: .4byte sTrainerCardTextColors
 _080C2BE4: .4byte 0x085CC31F
 _080C2BE8:
@@ -1916,7 +1916,7 @@ _080C2C04:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C2C40: .4byte gTrainerCardData_08546775
+_080C2C40: .4byte sTrainerCardFontIds
 _080C2C44: .4byte sTrainerCardTextColors
 _080C2C48: .4byte 0x085CC31F
 _080C2C4C: .4byte sTrainerCardNameXByLayout
@@ -1972,7 +1972,7 @@ PrintIdOnCard: @ 0x080C2C5C
 _080C2CB4: .4byte 0x02039988
 _080C2CB8: .4byte 0x0000052E
 _080C2CBC: .4byte 0x00000516
-_080C2CC0: .4byte gTrainerCardData_08546775
+_080C2CC0: .4byte sTrainerCardFontIds
 _080C2CC4: .4byte sTrainerCardTextColors
 _080C2CC8: .4byte 0x085CC323
 _080C2CCC:
@@ -2005,7 +2005,7 @@ _080C2CFE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C2D08: .4byte gTrainerCardData_08546775
+_080C2D08: .4byte sTrainerCardFontIds
 _080C2D0C: .4byte sTrainerCardTextColors
 _080C2D10: .4byte 0x085CC323
 	thumb_func_end PrintIdOnCard
@@ -2076,7 +2076,7 @@ _080C2D94: .4byte 0x02021C7C
 _080C2D98: .4byte 0x02039988
 _080C2D9C: .4byte 0x00000544
 _080C2DA0: .4byte 0x00000517
-_080C2DA4: .4byte gTrainerCardData_08546775
+_080C2DA4: .4byte sTrainerCardFontIds
 _080C2DA8: .4byte sTrainerCardTextColors
 _080C2DAC: .4byte 0x085CC329
 _080C2DB0: .4byte gText_TrainerCardYen
@@ -2125,7 +2125,7 @@ _080C2E08:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C2E10: .4byte gTrainerCardData_08546775
+_080C2E10: .4byte sTrainerCardFontIds
 _080C2E14: .4byte sTrainerCardTextColors
 _080C2E18: .4byte 0x085CC329
 _080C2E1C: .4byte gText_TrainerCardYen
@@ -2222,7 +2222,7 @@ _080C2ED0: .4byte 0x02021C7C
 _080C2ED4: .4byte 0x02039988
 _080C2ED8: .4byte 0x0000052C
 _080C2EDC: .4byte 0x00000517
-_080C2EE0: .4byte gTrainerCardData_08546775
+_080C2EE0: .4byte sTrainerCardFontIds
 _080C2EE4: .4byte sTrainerCardTextColors
 _080C2EE8: .4byte 0x085CC331
 _080C2EEC: .4byte 0x085CC339
@@ -2271,7 +2271,7 @@ _080C2F44:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C2F4C: .4byte gTrainerCardData_08546775
+_080C2F4C: .4byte sTrainerCardFontIds
 _080C2F50: .4byte sTrainerCardTextColors
 _080C2F54: .4byte 0x085CC331
 _080C2F58: .4byte 0x085CC339
@@ -2361,7 +2361,7 @@ _080C2FF4: .4byte 0x000003E7
 _080C2FF8: .4byte sTrainerCardTimeHoursXByLayout
 _080C2FFC: .4byte 0x00000517
 _080C3000: .4byte sTrainerCardTimeYByLayout
-_080C3004: .4byte gTrainerCardData_08546775
+_080C3004: .4byte sTrainerCardFontIds
 _080C3008: .4byte sTrainerCardTextColors
 _080C300C: .4byte 0x085CC341
 _080C3010:
@@ -2462,7 +2462,7 @@ _080C302C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C30DC: .4byte gTrainerCardData_08546775
+_080C30DC: .4byte sTrainerCardFontIds
 _080C30E0: .4byte sTrainerCardTextColors
 _080C30E4: .4byte 0x085CC341
 _080C30E8: .4byte 0x02021C7C
@@ -2472,7 +2472,7 @@ _080C30F4: .4byte 0x00000517
 _080C30F8: .4byte sTrainerCardTimeYByLayout
 _080C30FC: .4byte sTrainerCardTimeColonXByLayout
 _080C3100: .4byte sTimeColonTextColors
-_080C3104: .4byte gTrainerCardData_085CC33C
+_080C3104: .4byte gText_TrainerCardColon
 _080C3108: .4byte sTrainerCardTimeMinutesXByLayout
 	thumb_func_end PrintTimeOnCard
 
@@ -2651,7 +2651,7 @@ PrintNameOnCardBack: @ 0x080C323C
 	.align 2, 0
 _080C3270: .4byte 0x02039988
 _080C3274: .4byte 0x00000517
-_080C3278: .4byte gTrainerCardData_08546775
+_080C3278: .4byte sTrainerCardFontIds
 _080C327C: .4byte sTrainerCardTextColors
 _080C3280:
 	adds r1, r2, #0
@@ -2682,7 +2682,7 @@ _080C32B0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C32B8: .4byte gTrainerCardData_08546775
+_080C32B8: .4byte sTrainerCardFontIds
 _080C32BC: .4byte sTrainerCardTextColors
 	thumb_func_end PrintNameOnCardBack
 
@@ -2781,7 +2781,7 @@ _080C337C:
 	bx r0
 	.align 2, 0
 _080C3384: .4byte 0x02039988
-_080C3388: .4byte gTrainerCardData_08546775
+_080C3388: .4byte sTrainerCardFontIds
 _080C338C: .4byte sTrainerCardStatLabelXByLayout
 _080C3390: .4byte 0x00000517
 _080C3394: .4byte sTrainerCardTextColors
@@ -2907,11 +2907,11 @@ _080C348A:
 	bx r0
 	.align 2, 0
 _080C3494: .4byte 0x02039988
-_080C3498: .4byte gTrainerCardData_08546775
+_080C3498: .4byte sTrainerCardFontIds
 _080C349C: .4byte sTrainerCardStatLabelXByLayout
 _080C34A0: .4byte 0x00000517
 _080C34A4: .4byte sTrainerCardTextColors
-_080C34A8: .4byte gTrainerCardData_085CC379
+_080C34A8: .4byte gText_TrainerCardWinsLosses
 _080C34AC: .4byte sTrainerCardStatColors
 _080C34B0: .4byte 0x00000151
 _080C34B4: .4byte 0x00000197
@@ -2988,7 +2988,7 @@ PrintTradesStringOnCard: @ 0x080C34E4
 	b _080C3574
 	.align 2, 0
 _080C353C: .4byte 0x02039988
-_080C3540: .4byte gTrainerCardData_08546775
+_080C3540: .4byte sTrainerCardFontIds
 _080C3544: .4byte sTrainerCardStatLabelXByLayout
 _080C3548: .4byte 0x00000517
 _080C354C: .4byte sTrainerCardTextColors
@@ -3102,7 +3102,7 @@ _080C361C:
 _080C3624: .4byte 0x02039988
 _080C3628: .4byte 0x00000516
 _080C362C: .4byte 0x0000055C
-_080C3630: .4byte gTrainerCardData_08546775
+_080C3630: .4byte sTrainerCardFontIds
 _080C3634: .4byte sTrainerCardStatLabelXByLayout
 _080C3638: .4byte 0x00000517
 _080C363C: .4byte sTrainerCardTextColors
@@ -3196,7 +3196,7 @@ _080C36E2:
 	.align 2, 0
 _080C36EC: .4byte 0x02039988
 _080C36F0: .4byte 0x00000516
-_080C36F4: .4byte gTrainerCardData_08546775
+_080C36F4: .4byte sTrainerCardFontIds
 _080C36F8: .4byte sTrainerCardStatLabelXByLayout
 _080C36FC: .4byte 0x00000517
 _080C3700: .4byte sTrainerCardTextColors
@@ -3298,7 +3298,7 @@ _080C37BC:
 _080C37C4: .4byte 0x02039988
 _080C37C8: .4byte 0x00000516
 _080C37CC: .4byte 0x0000053E
-_080C37D0: .4byte gTrainerCardData_08546775
+_080C37D0: .4byte sTrainerCardFontIds
 _080C37D4: .4byte sTrainerCardStatLabelXByLayout
 _080C37D8: .4byte 0x00000517
 _080C37DC: .4byte sTrainerCardTextColors
@@ -3393,7 +3393,7 @@ _080C3884:
 _080C388C: .4byte 0x02039988
 _080C3890: .4byte 0x00000516
 _080C3894: .4byte 0x0000053C
-_080C3898: .4byte gTrainerCardData_08546775
+_080C3898: .4byte sTrainerCardFontIds
 _080C389C: .4byte sTrainerCardStatLabelXByLayout
 _080C38A0: .4byte 0x00000517
 _080C38A4: .4byte sTrainerCardTextColors
@@ -3543,11 +3543,11 @@ _080C3984:
 	bl AddTextPrinterParameterized3
 	b _080C3A42
 	.align 2, 0
-_080C39DC: .4byte gTrainerCardData_08546775
+_080C39DC: .4byte sTrainerCardFontIds
 _080C39E0: .4byte sTrainerCardStatLabelXByLayout
 _080C39E4: .4byte 0x00000517
 _080C39E8: .4byte sTrainerCardTextColors
-_080C39EC: .4byte gTrainerCardData_085CC403
+_080C39EC: .4byte gText_TrainerCardBattleTowerWinsStreak
 _080C39F0: .4byte sTrainerCardStatColors
 _080C39F4: .4byte 0x0000040D
 _080C39F8:
@@ -3595,7 +3595,7 @@ _080C3A42:
 	bx r0
 	.align 2, 0
 _080C3A50: .4byte 0x00000582
-_080C3A54: .4byte gTrainerCardData_08546775
+_080C3A54: .4byte sTrainerCardFontIds
 _080C3A58: .4byte sTrainerCardStatLabelXByLayout
 _080C3A5C: .4byte 0x00000517
 _080C3A60: .4byte sTrainerCardTextColors
@@ -3999,7 +3999,7 @@ _080C3D50: .4byte 0x00001994
 	.align 2, 0
 _080C3D9C: .4byte 0x02039988
 _080C3DA0: .4byte 0x00000516
-_080C3DA4: .4byte gTrainerCardData_08546744
+_080C3DA4: .4byte sHoennTrainerCardPals
 _080C3DA8: .4byte 0x00000521
 _080C3DAC: .4byte sHoennTrainerCardBadges_Pal
 _080C3DB0: .4byte sHoennTrainerCardFemaleBg_Pal
@@ -4036,7 +4036,7 @@ _080C3DEC:
 	bl LoadPalette
 	b _080C3E6A
 	.align 2, 0
-_080C3DF8: .4byte gTrainerCardData_08546758
+_080C3DF8: .4byte sKantoTrainerCardPals
 _080C3DFC: .4byte 0x00000521
 _080C3E00: .4byte sKantoTrainerCardBadges_Pal
 _080C3E04: .4byte sKantoTrainerCardFemaleBg_Pal
