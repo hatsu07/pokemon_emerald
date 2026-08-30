@@ -561,6 +561,11 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_FACE_ORIGINAL_SIMPLE_FLAGS event_object_m
         "MovementAction_EnableJumpLandingGroundEffect_Step0=16"
         "MovementAction_DisableJumpLandingGroundEffect_Step0=16"
         "MovementAction_DisableAnimation_Step0=16")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_RESTORE_ANIMATION_VISIBILITY event_object_movement_restore_animation_visibility
+    SYMBOL_SIZES
+        "MovementAction_RestoreAnimation_Step0=44"
+        "MovementAction_SetInvisible_Step0=16"
+        "MovementAction_SetVisible_Step0=16")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407

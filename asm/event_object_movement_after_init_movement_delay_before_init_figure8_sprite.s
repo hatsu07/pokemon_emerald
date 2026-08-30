@@ -35,55 +35,6 @@
 
 
 
-	thumb_func_start MovementAction_RestoreAnimation_Step0
-MovementAction_RestoreAnimation_Step0: @ 0x08094E00
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	adds r5, r1, #0
-	ldrb r0, [r4, #5]
-	bl GetEventObjectGraphicsInfo
-	ldrb r1, [r0, #0xc]
-	lsls r1, r1, #0x19
-	lsrs r1, r1, #0x1f
-	lsls r1, r1, #4
-	ldrb r2, [r4, #1]
-	movs r0, #0x11
-	rsbs r0, r0, #0
-	ands r0, r2
-	orrs r0, r1
-	strb r0, [r4, #1]
-	movs r0, #1
-	strh r0, [r5, #0x32]
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end MovementAction_RestoreAnimation_Step0
-
-	thumb_func_start MovementAction_SetInvisible_Step0
-MovementAction_SetInvisible_Step0: @ 0x08094E2C
-	ldrb r2, [r0, #1]
-	movs r3, #0x20
-	orrs r2, r3
-	strb r2, [r0, #1]
-	movs r0, #1
-	strh r0, [r1, #0x32]
-	bx lr
-	.align 2, 0
-	thumb_func_end MovementAction_SetInvisible_Step0
-
-	thumb_func_start MovementAction_SetVisible_Step0
-MovementAction_SetVisible_Step0: @ 0x08094E3C
-	ldrb r3, [r0, #1]
-	movs r2, #0x21
-	rsbs r2, r2, #0
-	ands r2, r3
-	strb r2, [r0, #1]
-	movs r0, #1
-	strh r0, [r1, #0x32]
-	bx lr
-	thumb_func_end MovementAction_SetVisible_Step0
-
 	thumb_func_start MovementAction_EmoteExclamationMark_Step0
 MovementAction_EmoteExclamationMark_Step0: @ 0x08094E4C
 	push {r4, lr}
