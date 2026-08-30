@@ -574,7 +574,7 @@ set(AUDIO_BUILD_DIR "${CMAKE_BINARY_DIR}/audio")
 set(DIRECTSOUND_MANIFEST
     "${CMAKE_SOURCE_DIR}/audio/direct_sound/manifest.json")
 set(DIRECTSOUND_CODEC
-    "${CMAKE_SOURCE_DIR}/tools/direct_sound_asset_codec.py")
+    "${CMAKE_SOURCE_DIR}/tools/build_deps/direct_sound_asset_codec.py")
 
 file(GLOB_RECURSE DIRECTSOUND_WAV_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_SOURCE_DIR}/audio/direct_sound/*.wav")

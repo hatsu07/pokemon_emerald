@@ -13,10 +13,10 @@ What this script does:
 Run from the repository root.
 
 Recommended first run:
-    python3 tools/extract_wild_encounters.py --dry-run
+    python3 tools/dev/extract_wild_encounters.py --dry-run
 
 Apply:
-    python3 tools/extract_wild_encounters.py
+    python3 tools/dev/extract_wild_encounters.py
 
 Then:
     make -j4

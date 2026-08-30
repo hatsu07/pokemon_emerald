@@ -20,7 +20,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--gbagfx",
         type=Path,
-        default=Path("tools/gbagfx/gbagfx"),
+        default=Path("tools/build_deps/gbagfx/gbagfx"),
         help="gbagfxのパス",
     )
     parser.add_argument(

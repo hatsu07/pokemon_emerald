@@ -23,12 +23,12 @@ if(NOT SHA1SUM_EXECUTABLE)
     message(FATAL_ERROR "sha1sumが見つかりません")
 endif()
 
-set(AS      "${CMAKE_SOURCE_DIR}/tools/binutils/bin/arm-none-eabi-as")
-set(LD      "${CMAKE_SOURCE_DIR}/tools/binutils/bin/arm-none-eabi-ld")
-set(OBJCOPY "${CMAKE_SOURCE_DIR}/tools/binutils/bin/arm-none-eabi-objcopy")
-set(GBAFIX  "${CMAKE_SOURCE_DIR}/tools/gbafix/gbafix")
-set(PREPROC "${CMAKE_SOURCE_DIR}/tools/preproc/preproc")
-set(GBAGFX  "${CMAKE_SOURCE_DIR}/tools/gbagfx/gbagfx")
+set(AS      "${CMAKE_SOURCE_DIR}/tools/build_deps/binutils/bin/arm-none-eabi-as")
+set(LD      "${CMAKE_SOURCE_DIR}/tools/build_deps/binutils/bin/arm-none-eabi-ld")
+set(OBJCOPY "${CMAKE_SOURCE_DIR}/tools/build_deps/binutils/bin/arm-none-eabi-objcopy")
+set(GBAFIX  "${CMAKE_SOURCE_DIR}/tools/build_deps/gbafix/gbafix")
+set(PREPROC "${CMAKE_SOURCE_DIR}/tools/build_deps/preproc/preproc")
+set(GBAGFX  "${CMAKE_SOURCE_DIR}/tools/build_deps/gbagfx/gbagfx")
 
 foreach(REQUIRED_TOOL IN ITEMS
         "${AS}"
@@ -124,7 +124,7 @@ add_custom_command(
     OUTPUT "${NINTENDO_LOGO_BIN}"
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${GRAPHICS_BUILD_DIR}"
     COMMAND "${Python3_EXECUTABLE}"
-        "${CMAKE_SOURCE_DIR}/tools/gba_logo_converter.py"
+        "${CMAKE_SOURCE_DIR}/tools/build_deps/gba_logo_converter.py"
         encode
         "${NINTENDO_LOGO_PNG}"
         "${NINTENDO_LOGO_BIN}"
@@ -132,7 +132,7 @@ add_custom_command(
         "test \"$(wc -c < \"${NINTENDO_LOGO_BIN}\")\" -eq 156"
     DEPENDS
         "${NINTENDO_LOGO_PNG}"
-        "${CMAKE_SOURCE_DIR}/tools/gba_logo_converter.py"
+        "${CMAKE_SOURCE_DIR}/tools/build_deps/gba_logo_converter.py"
     VERBATIM)
 
 # crt0.sはソースを変更せず、Nintendoロゴの.incbinだけbuild配下へ向ける。
@@ -177,7 +177,7 @@ add_custom_command(
         "${MOVES_8117_EXACT_OUTPUT_DIR}"
     COMMAND
         "${Python3_EXECUTABLE}"
-        "${CMAKE_SOURCE_DIR}/tools/moves_8117_exact_assets_batch.py"
+        "${CMAKE_SOURCE_DIR}/tools/build_deps/moves_8117_exact_assets_batch.py"
         --manifest "${MOVES_8117_EXACT_MANIFEST}"
         --repo-root "${CMAKE_SOURCE_DIR}"
         --output-dir "${MOVES_8117_EXACT_OUTPUT_DIR}"
@@ -185,9 +185,9 @@ add_custom_command(
     DEPENDS
         ${MOVES_8117_EXACT_EDITABLE_SOURCES}
         "${MOVES_8117_EXACT_MANIFEST}"
-        "${CMAKE_SOURCE_DIR}/tools/moves_8117_exact_assets.py"
-        "${CMAKE_SOURCE_DIR}/tools/moves_8117_exact_assets_batch.py"
-        "${CMAKE_SOURCE_DIR}/tools/lz77_exact.py"
+        "${CMAKE_SOURCE_DIR}/tools/build_deps/moves_8117_exact_assets.py"
+        "${CMAKE_SOURCE_DIR}/tools/build_deps/moves_8117_exact_assets_batch.py"
+        "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
     WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
     VERBATIM)
 # END MOVES 8117 LZ77 BUILD EXACT PIPELINE
@@ -219,7 +219,7 @@ set(AUDIO_BUILD_DIR "${CMAKE_BINARY_DIR}/audio")
 set(DIRECTSOUND_MANIFEST
     "${CMAKE_SOURCE_DIR}/audio/direct_sound/manifest.json")
 set(DIRECTSOUND_CODEC
-    "${CMAKE_SOURCE_DIR}/tools/direct_sound_asset_codec.py")
+    "${CMAKE_SOURCE_DIR}/tools/build_deps/direct_sound_asset_codec.py")
 
 file(GLOB_RECURSE DIRECTSOUND_WAV_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_SOURCE_DIR}/audio/direct_sound/*.wav")
@@ -272,12 +272,12 @@ foreach(M4A_SONG_JSON IN LISTS M4A_SONG_JSONS)
         OUTPUT "${M4A_SONG_INC}"
         COMMAND "${CMAKE_COMMAND}" -E make_directory "${M4A_SONG_BUILD_DIR}"
         COMMAND "${Python3_EXECUTABLE}"
-            "${CMAKE_SOURCE_DIR}/tools/build_m4a_song.py"
+            "${CMAKE_SOURCE_DIR}/tools/build_deps/build_m4a_song.py"
             "${M4A_SONG_JSON}"
             --output "${M4A_SONG_INC}"
         DEPENDS
             "${M4A_SONG_JSON}"
-            "${CMAKE_SOURCE_DIR}/tools/build_m4a_song.py"
+            "${CMAKE_SOURCE_DIR}/tools/build_deps/build_m4a_song.py"
         WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
         VERBATIM)
 endforeach()

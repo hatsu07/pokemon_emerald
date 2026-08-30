@@ -95,7 +95,7 @@
 ### Phase 2 - Documentation / テキスト基盤
 
 - [x] 日本語文字コード表（`data/charmap/charmap.txt`）
-- [x] `.string` ビルド連携（`tools/preproc` + `CMakeLists.txt`）
+- [x] `.string` ビルド連携（`tools/build_deps/preproc` + `CMakeLists.txt`）
 - [x] オダマキ博士オープニングセリフのテキスト化（`data/text/events/birch_speech.inc`）
 - [x] セリフ参照のシンボル化（`asm/main_menu.s` → `gText_Birch_*`）
 - [x] ミシロタウンNPC 3件のテキスト化（`data/text/maps/littleroot_town.inc`）

@@ -13,7 +13,7 @@ DRY_RUN=0
 
 usage() {
     cat <<'EOF'
-usage: tools/export_m4a_songs.sh [--force] [--dry-run] [SONG_ID...]
+usage: tools/dev/export_m4a_songs.sh [--force] [--dry-run] [SONG_ID...]
 
 Export existing SongHeader_MUS_* or SongHeader_SE_* songs to audio/songs/<SONG_ID>/.
 Songs that fail are skipped and logged.
@@ -171,7 +171,7 @@ for label in labels:
 exact_lines = head_lines[min(start for start, _end in spans):max(end for _start, end in spans)]
 stub_start = include_index
 if include_index > 0 and current_lines[include_index - 1] == (
-    f"\t@ Generated from audio/songs/{song_id}/song.json by tools/export_m4a_songs.sh."
+    f"\t@ Generated from audio/songs/{song_id}/song.json by tools/dev/export_m4a_songs.sh."
 ):
     stub_start -= 1
 stub_end = include_index + 1
@@ -199,7 +199,7 @@ for row in "${SONG_ROWS[@]}"; do
     ((total++))
     song_json="$OUTPUT_ROOT/$song_id/song.json"
     if ((FORCE == 0)) && [[ -f "$song_json" ]]; then
-        if python3 tools/build_m4a_song.py "$song_json" \
+        if python3 tools/build_deps/build_m4a_song.py "$song_json" \
             --output "$WORK_ROOT/${song_id}.validate.inc" \
             >"$LOG_DIR/${song_id}.validate.log" 2>&1; then
             printf '%s\t%s\talready exported\n' "$song_id" "$song_number" >> "$SKIPPED_LOG"
@@ -219,7 +219,7 @@ for row in "${SONG_ROWS[@]}"; do
     work_song_json="$work_output_root/$song_id/song.json"
     source_read_path="$work_dir/source_fragments.inc"
     fragments_json="$work_dir/source_fragments.json"
-    if ! source_file="$(python3 tools/export_m4a_song_fragments.py \
+    if ! source_file="$(python3 tools/dev/export_m4a_song_fragments.py \
         "$song_id" \
         "${SEARCH_PATHS[@]}" \
         --source-read-path "$source_read_path" \
@@ -244,7 +244,7 @@ for row in "${SONG_ROWS[@]}"; do
         continue
     fi
 
-    if ! python3 tools/export_m4a_song.py \
+    if ! python3 tools/dev/export_m4a_song.py \
         "$song_id" \
         --song-number "$song_number" \
         --source "$source_file" \
@@ -288,7 +288,7 @@ if not any(f"{song['symbol']}:" in line for line in song["exact"]["lines"]):
     raise SystemExit(f"{song_json}: exact source block does not define {song['symbol']}")
 
 stub = [
-    f"\t@ Generated from audio/songs/{song_id}/song.json by tools/export_m4a_songs.sh.",
+    f"\t@ Generated from audio/songs/{song_id}/song.json by tools/dev/export_m4a_songs.sh.",
     include_line,
     "",
 ]

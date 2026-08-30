@@ -124,7 +124,7 @@ def main() -> int:
     parser.add_argument("rom", nargs="?", type=Path, default=Path("baserom.gba"))
     parser.add_argument("--inc", type=Path, default=Path("data/pokemon/mon_front_pics.inc"))
     parser.add_argument("--output-dir", type=Path, default=Path("graphics/pokemon/front_pics"))
-    parser.add_argument("--gbagfx", type=Path, default=Path("tools/gbagfx/gbagfx"))
+    parser.add_argument("--gbagfx", type=Path, default=Path("tools/build_deps/gbagfx/gbagfx"))
     parser.add_argument("--table-offset", type=lambda x: int(x, 0), default=DEFAULT_TABLE_OFFSET)
     parser.add_argument("--count", type=int, default=DEFAULT_ENTRY_COUNT)
     parser.add_argument("--width", type=int, default=8)

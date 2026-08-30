@@ -224,7 +224,7 @@ def main() -> None:
         )
 
     lines: list[str] = [
-        "@ Auto-generated from baserom.gba by tools/extract_items.py",
+        "@ Auto-generated from baserom.gba by tools/dev/extract_items.py",
         "@",
         f"@ Item structure size: 0x{ITEM_STRUCT_SIZE:X} bytes",
         f"@ Item count: {ITEM_COUNT}",

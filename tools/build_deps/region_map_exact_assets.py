@@ -6,8 +6,8 @@ import sys
 from pathlib import Path
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools" / "build_deps"))
 from lz77_exact import indexed_png_to_4bpp, repack_raw_with_plan
 
 def indexed_png_to_8bpp(path: Path) -> bytes:

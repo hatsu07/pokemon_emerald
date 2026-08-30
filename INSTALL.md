@@ -74,7 +74,7 @@ sha1sum baserom.gba
 ./build_tools.sh
 ```
 
-このスクリプトは `tools/` 以下のビルドツール（preproc、agbcc など）をコンパイルします。
+このスクリプトは `tools/build_deps/` 以下のビルドツール（preproc、agbcc など）をコンパイルします。
 
 ### 4. CMake の構成
 

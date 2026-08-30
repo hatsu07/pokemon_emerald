@@ -8,8 +8,8 @@ logos: `encode` validates that the input is a monochrome 104x16 image and
 writes the one valid standard byte sequence.
 
 Usage:
-    python3 tools/gba_logo_converter.py encode input.png output.bin
-    python3 tools/gba_logo_converter.py verify input.png output.bin
+    python3 tools/build_deps/gba_logo_converter.py encode input.png output.bin
+    python3 tools/build_deps/gba_logo_converter.py verify input.png output.bin
 """
 
 from __future__ import annotations

@@ -12,7 +12,7 @@ from pathlib import Path
 from PIL import Image
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 MAP_LAYOUT_SOURCE = ROOT / "data/items/items_decoration_data.inc"
 BEHAVIOR_FLAGS_SOURCE = ROOT / "data/maps/maps_data.inc"
 METATILE_VALUES_DOC = ROOT / "docs/metatile_values.md"

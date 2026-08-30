@@ -431,7 +431,7 @@ def detect_evolution_layout(
         raise SystemExit(
             "進化テーブルのレイアウトを検出できませんでした。\n"
             "診断モードを実行してください:\n"
-            "python3 tools/extract_evolutions.py --scan-evo-layout"
+            "python3 tools/dev/extract_evolutions.py --scan-evo-layout"
         )
 
     if len(layouts) > 1:
@@ -613,7 +613,7 @@ def main() -> None:
     table_size = max(0, species_count - 1) * species_stride
 
     lines: list[str] = [
-        "@ Auto-generated from baserom.gba by tools/extract_evolutions.py",
+        "@ Auto-generated from baserom.gba by tools/dev/extract_evolutions.py",
         f"@ Species 1 ROM offset: 0x{species1_offset:08X}",
         f"@ Species count: {species_count}",
         f"@ Evolutions per species: {EVOS_PER_MON}",

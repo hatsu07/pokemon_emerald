@@ -23,10 +23,10 @@ Default outputs:
     decoded_item_names.txt
 
 Usage:
-    python3 tools/recover_jp_charmap.py baserom.gba
+    python3 tools/dev/recover_jp_charmap.py baserom.gba
 
 Optional font extraction:
-    python3 tools/recover_jp_charmap.py baserom.gba \
+    python3 tools/dev/recover_jp_charmap.py baserom.gba \
         --font-offset 0x123456 --font-bpp 2 --glyph-width 8 --glyph-height 8
 
 The optional font mode is deliberately generic because Emerald contains multiple

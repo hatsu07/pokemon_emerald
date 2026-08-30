@@ -101,7 +101,7 @@ def main():
     parser.add_argument('--make-compare', action='store_true', help='make compareを実行')
     parser.add_argument('--verify-text', help='特定のテキストファイルを検証')
     parser.add_argument('--charmap', default='data/charmap/charmap.txt', help='data/charmap/charmap.txtパス')
-    parser.add_argument('--preproc', default='tools/preproc/preproc', help='preproc実行ファイルパス')
+    parser.add_argument('--preproc', default='tools/build_deps/preproc/preproc', help='preproc実行ファイルパス')
     
     args = parser.parse_args()
     

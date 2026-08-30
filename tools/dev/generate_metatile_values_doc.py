@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 BEHAVIOR_FLAGS_SOURCE = ROOT / "data/maps/maps_data.inc"
 
 BEHAVIOR_FLAG_VALUES = {
@@ -227,7 +227,7 @@ def render_doc() -> str:
         "再生成:",
         "",
         "```sh",
-        "python3 tools/generate_metatile_values_doc.py --output docs/metatile_values.md",
+        "python3 tools/dev/generate_metatile_values_doc.py --output docs/metatile_values.md",
         "```",
         "",
         "## マップ配置値 `gMapData_*`",

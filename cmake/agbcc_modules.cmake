@@ -7,7 +7,7 @@
 set(AGBCC_EXPECTED_COMMIT
     "da598c1d918402c42c0c0d7128ba14567f3175e9")
 set(AGBCC_EXTERNAL_DIR
-    "${CMAKE_SOURCE_DIR}/agbcc"
+    "${CMAKE_SOURCE_DIR}/tools/build_deps/agbcc"
     CACHE PATH
     "Path to the pinned pret/agbcc checkout")
 
@@ -38,7 +38,7 @@ endif()
 
 set(C_BUILD_DIR "${CMAKE_BINARY_DIR}/c")
 set(AGBCC_COMPILE_DRIVER
-    "${CMAKE_SOURCE_DIR}/tools/compile_agbcc.py")
+    "${CMAKE_SOURCE_DIR}/tools/build_deps/compile_agbcc.py")
 
 set_property(DIRECTORY APPEND PROPERTY ADDITIONAL_CLEAN_FILES
     "${C_BUILD_DIR}")

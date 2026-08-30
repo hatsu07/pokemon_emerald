@@ -7,6 +7,7 @@ import struct
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "build_deps"))
 from gba_graphics import (
     decode_4bpp_tiled,
     extract_lz77,

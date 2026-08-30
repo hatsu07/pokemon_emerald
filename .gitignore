@@ -17,8 +17,8 @@
 *.fwjpnfont
 sound/**/*.bin
 sound/songs/midi/*.s
-tools/agbcc
-tools/binutils
+tools/build_deps/agbcc/
+tools/build_deps/binutils/
 tools/br_ips/br_ips
 tools/br_ips/ips_patch
 *.map

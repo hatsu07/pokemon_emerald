@@ -177,4 +177,3 @@ sBattleEnvironmentTable:
 	.4byte gBattleEnvironmentAnimTiles_Building @ gBattleEnvironmentAnimTiles_Building
 	.4byte gBattleEnvironmentAnimTilemap_Building @ gBattleEnvironmentAnimTilemap_Building
 	.4byte gBattleEnvironmentPalette_Plain
-	
