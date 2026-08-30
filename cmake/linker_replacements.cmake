@@ -484,6 +484,14 @@ string(CONCAT EVENT_OBJECT_SINGLE_MOVEMENT_NEW_PLACEMENT
     "        ${C_BUILD_DIR}/event_object_movement_walk_normal_left_step1.o(.text);\\n"
     "        ${C_BUILD_DIR}/event_object_movement_walk_normal_right_step0.o(.text);\\n"
     "        ${C_BUILD_DIR}/event_object_movement_walk_normal_right_step1.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_init_jump.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_maybe_shadow_1.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_update_jump_anim.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_do_jump_anim_step.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_do_jump_special_anim_step.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_do_jump_anim.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_do_jump_special_anim.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_do_jump_in_place_anim.o(.text);\\n"
     "        ${ASM_BUILD_DIR}/event_object_movement_after_set_single_movement_before_init_movement_delay.o(.text);\n        ${C_BUILD_DIR}/event_object_init_movement_delay.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_init_movement_delay_before_init_figure8_sprite.o(.text);\n        ${C_BUILD_DIR}/event_object_init_figure8_sprite.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_init_figure8_sprite.o(.text);")
 replace_linker_text_placement(
     event_object_movement
