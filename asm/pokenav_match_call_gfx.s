@@ -95,8 +95,8 @@ FreeMatchCallSubstruct2: @ 0x081CAA84
 	bx r0
 	thumb_func_end FreeMatchCallSubstruct2
 
-	thumb_func_start sub_081CAAB4
-sub_081CAAB4: @ 0x081CAAB4
+	thumb_func_start GetCurrentLoopedTaskActive
+GetCurrentLoopedTaskActive: @ 0x081CAAB4
 	push {lr}
 	movs r0, #6
 	bl GetSubstructPtr
@@ -105,7 +105,7 @@ sub_081CAAB4: @ 0x081CAAB4
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CAAB4
+	thumb_func_end GetCurrentLoopedTaskActive
 
 	thumb_func_start LoopedTask_OpenMatchCall
 LoopedTask_OpenMatchCall: @ 0x081CAAC8
@@ -318,8 +318,8 @@ _081CACAA:
 	.align 2, 0
 	thumb_func_end LoopedTask_OpenMatchCall
 
-	thumb_func_start sub_081CACB4
-sub_081CACB4: @ 0x081CACB4
+	thumb_func_start MatchCallListCursorDown
+MatchCallListCursorDown: @ 0x081CACB4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -378,10 +378,10 @@ _081CAD18:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CACB4
+	thumb_func_end MatchCallListCursorDown
 
-	thumb_func_start sub_081CAD20
-sub_081CAD20: @ 0x081CAD20
+	thumb_func_start MatchCallListCursorUp
+MatchCallListCursorUp: @ 0x081CAD20
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -440,10 +440,10 @@ _081CAD84:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CAD20
+	thumb_func_end MatchCallListCursorUp
 
-	thumb_func_start sub_081CAD8C
-sub_081CAD8C: @ 0x081CAD8C
+	thumb_func_start MatchCallListPageDown
+MatchCallListPageDown: @ 0x081CAD8C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -502,10 +502,10 @@ _081CADF0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CAD8C
+	thumb_func_end MatchCallListPageDown
 
-	thumb_func_start sub_081CADF8
-sub_081CADF8: @ 0x081CADF8
+	thumb_func_start MatchCallListPageUp
+MatchCallListPageUp: @ 0x081CADF8
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -564,7 +564,7 @@ _081CAE5C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CADF8
+	thumb_func_end MatchCallListPageUp
 
 	thumb_func_start SelectMatchCallEntry
 SelectMatchCallEntry: @ 0x081CAE64
@@ -616,7 +616,7 @@ MoveMatchCallOptionsCursor: @ 0x081CAEA8
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
 	adds r0, r4, #0
-	bl sub_081CBA98
+	bl UpdateCursorGfxPos
 	movs r0, #4
 	pop {r4}
 	pop {r1}
@@ -694,7 +694,7 @@ _081CAF48:
 	cmp r4, #0
 	bne _081CAF8A
 	adds r0, r5, #0
-	bl sub_081CB82C
+	bl PrintCallingDots
 	ldr r0, _081CAF68
 	bl PlaySE
 	strb r4, [r5, #0xe]
@@ -704,7 +704,7 @@ _081CAF48:
 _081CAF68: .4byte 0x00000107
 _081CAF6C:
 	adds r0, r5, #0
-	bl sub_081CB854
+	bl WaitForCallingDotsText
 	cmp r0, #0
 	bne _081CAF8A
 	adds r0, r5, #0
@@ -763,12 +763,12 @@ _081CAFD2:
 	cmp r0, #0
 	bne _081CAFF0
 	adds r0, r5, #0
-	bl sub_081CB86C
+	bl PrintTrainerIsCloseBy
 	movs r0, #0
 	b _081CAFF6
 _081CAFE6:
 	adds r0, r5, #0
-	bl sub_081CB894
+	bl WaitForTrainerIsCloseByText
 	cmp r0, #0
 	beq _081CAFF4
 _081CAFF0:
@@ -972,7 +972,7 @@ _081CB15C: @ jump table
 	bl PlaySE
 	strh r5, [r4, #0x16]
 	adds r0, r4, #0
-	bl sub_081CBB74
+	bl TrainerPicSlideOffscreen
 	movs r0, #0
 	b _081CB1D6
 .LShowCheckPageDown_Case1:
@@ -1038,7 +1038,7 @@ _081CB1FC:
 	movs r0, #5
 	bl PlaySE
 	adds r0, r5, #0
-	bl sub_081CBB74
+	bl TrainerPicSlideOffscreen
 	bl PokenavList_ReshowListFromCheckPage
 	movs r0, #0
 	b _081CB242
@@ -1104,7 +1104,7 @@ _081CB268: @ jump table
 	bl PlaySE
 	strh r5, [r4, #0x16]
 	adds r0, r4, #0
-	bl sub_081CBB74
+	bl TrainerPicSlideOffscreen
 	movs r0, #0
 	b _081CB2E2
 .LShowCheckPageUp_Case1:
@@ -1837,8 +1837,8 @@ IsDma3ManagerBusyWithBgCopy2: @ 0x081CB81C
 	.align 2, 0
 	thumb_func_end IsDma3ManagerBusyWithBgCopy2
 
-	thumb_func_start sub_081CB82C
-sub_081CB82C: @ 0x081CB82C
+	thumb_func_start PrintCallingDots
+PrintCallingDots: @ 0x081CB82C
 	push {lr}
 	sub sp, #0xc
 	ldrb r0, [r0, #0x14]
@@ -1857,10 +1857,10 @@ sub_081CB82C: @ 0x081CB82C
 	bx r0
 	.align 2, 0
 _081CB850: .4byte 0x085F4194
-	thumb_func_end sub_081CB82C
+	thumb_func_end PrintCallingDots
 
-	thumb_func_start sub_081CB854
-sub_081CB854: @ 0x081CB854
+	thumb_func_start WaitForCallingDotsText
+WaitForCallingDotsText: @ 0x081CB854
 	push {r4, lr}
 	adds r4, r0, #0
 	bl RunTextPrinters
@@ -1871,10 +1871,10 @@ sub_081CB854: @ 0x081CB854
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CB854
+	thumb_func_end WaitForCallingDotsText
 
-	thumb_func_start sub_081CB86C
-sub_081CB86C: @ 0x081CB86C
+	thumb_func_start PrintTrainerIsCloseBy
+PrintTrainerIsCloseBy: @ 0x081CB86C
 	push {lr}
 	sub sp, #0xc
 	ldrb r0, [r0, #0x14]
@@ -1893,10 +1893,10 @@ sub_081CB86C: @ 0x081CB86C
 	bx r0
 	.align 2, 0
 _081CB890: .4byte 0x085CB7A8
-	thumb_func_end sub_081CB86C
+	thumb_func_end PrintTrainerIsCloseBy
 
-	thumb_func_start sub_081CB894
-sub_081CB894: @ 0x081CB894
+	thumb_func_start WaitForTrainerIsCloseByText
+WaitForTrainerIsCloseByText: @ 0x081CB894
 	push {r4, lr}
 	adds r4, r0, #0
 	bl RunTextPrinters
@@ -1907,7 +1907,7 @@ sub_081CB894: @ 0x081CB894
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CB894
+	thumb_func_end WaitForTrainerIsCloseByText
 
 	thumb_func_start PrintMatchCallMessage
 PrintMatchCallMessage: @ 0x081CB8AC
@@ -2062,7 +2062,7 @@ _081CB978:
 	lsls r1, r1, #1
 	adds r0, r0, r1
 	strh r0, [r6, #0x1a]
-	bl sub_081CBAC4
+	bl CreateMatchCallTrainerPicSprite
 	str r0, [r6, #0x20]
 	adds r0, #0x3e
 	ldrb r1, [r0]
@@ -2135,7 +2135,7 @@ CreateOptionsCursorSprite: @ 0x081CBA44
 	str r1, [r4, #0x1c]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_081CBA98
+	bl UpdateCursorGfxPos
 _081CBA74:
 	pop {r4, r5}
 	pop {r0}
@@ -2158,13 +2158,13 @@ CloseMatchCallSelectOptionsWindow: @ 0x081CBA84
 	bx r0
 	thumb_func_end CloseMatchCallSelectOptionsWindow
 
-	thumb_func_start sub_081CBA98
-sub_081CBA98: @ 0x081CBA98
+	thumb_func_start UpdateCursorGfxPos
+UpdateCursorGfxPos: @ 0x081CBA98
 	ldr r0, [r0, #0x1c]
 	lsls r1, r1, #4
 	strh r1, [r0, #0x26]
 	bx lr
-	thumb_func_end sub_081CBA98
+	thumb_func_end UpdateCursorGfxPos
 
 	thumb_func_start SpriteCB_OptionsCursor
 SpriteCB_OptionsCursor: @ 0x081CBAA0
@@ -2189,8 +2189,8 @@ _081CBAC0:
 	bx r0
 	thumb_func_end SpriteCB_OptionsCursor
 
-	thumb_func_start sub_081CBAC4
-sub_081CBAC4: @ 0x081CBAC4
+	thumb_func_start CreateMatchCallTrainerPicSprite
+CreateMatchCallTrainerPicSprite: @ 0x081CBAC4
 	push {lr}
 	ldr r0, _081CBAE8
 	movs r1, #0x2c
@@ -2210,7 +2210,7 @@ sub_081CBAC4: @ 0x081CBAC4
 	.align 2, 0
 _081CBAE8: .4byte gPokenavUnk4Data_085F41F0
 _081CBAEC: .4byte 0x020205AC
-	thumb_func_end sub_081CBAC4
+	thumb_func_end CreateMatchCallTrainerPicSprite
 
 	thumb_func_start LoadCheckPageTrainerPic
 LoadCheckPageTrainerPic: @ 0x081CBAF0
@@ -2271,15 +2271,15 @@ _081CBB6C: .4byte 0x00001824
 _081CBB70: .4byte 0x081CBB95
 	thumb_func_end LoadCheckPageTrainerPic
 
-	thumb_func_start sub_081CBB74
-sub_081CBB74: @ 0x081CBB74
+	thumb_func_start TrainerPicSlideOffscreen
+TrainerPicSlideOffscreen: @ 0x081CBB74
 	ldr r1, [r0, #0x20]
 	ldr r0, _081CBB7C
 	str r0, [r1, #0x1c]
 	bx lr
 	.align 2, 0
 _081CBB7C: .4byte 0x081CBBF9
-	thumb_func_end sub_081CBB74
+	thumb_func_end TrainerPicSlideOffscreen
 
 	thumb_func_start WaitForTrainerPic
 WaitForTrainerPic: @ 0x081CBB80

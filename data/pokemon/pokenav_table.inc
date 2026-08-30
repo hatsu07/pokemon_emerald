@@ -410,10 +410,10 @@ gPokenavUnk4Data_085F4134: @ 0x085F4134
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x77, 0x30, 0x00, 0x00
 	.4byte NULL
-	.4byte sub_081CACB4
-	.4byte sub_081CAD20
-	.4byte sub_081CAD8C
-	.4byte sub_081CADF8
+	.4byte MatchCallListCursorDown
+	.4byte MatchCallListCursorUp
+	.4byte MatchCallListPageDown
+	.4byte MatchCallListPageUp
 	.4byte SelectMatchCallEntry
 	.4byte MoveMatchCallOptionsCursor
 	.4byte CancelMatchCallSelection

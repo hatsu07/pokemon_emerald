@@ -45,7 +45,7 @@ gPokenavUnk4Data_085F41D0: @ 0x085F41D0
 	.4byte SpriteCB_OptionsCursor @ +0x14
 	.4byte 0xC0000000 @ +0x18
 	.4byte 0x00000400 @ +0x1C
-	@ pret/pokeemerald-jp direct xref for 0x085F41F0: pokenav_match_call_gfx.s: sub_081CBAC4
+	@ pret/pokeemerald-jp direct xref for 0x085F41F0: pokenav_match_call_gfx.s: CreateMatchCallTrainerPicSprite
 	.globl gPokenavUnk4Data_085F41F0
 gPokenavUnk4Data_085F41F0: @ 0x085F41F0
 	@ analyzed canonical ROM range 0x085F41F0-0x085F4207
