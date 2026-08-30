@@ -6785,7 +6785,7 @@ pokemon_storage_system.s
 080c6af4 pokemon_storage_system.s Task_PokemonStorageSystemPC
 080c6e04 pokemon_storage_system.s ShowPokemonStorageSystemPC
 080c6e34 pokemon_storage_system.s FieldCb_ReturnToPcMenu
-080c6e88 pokemon_storage_system.s sub_080C6E88_jp
+080c6e88 pokemon_storage_system.s CreatePokemonStorageMainMenu
 080c6f10 pokemon_storage_system.s Cb2_ExitPSS
 080c6f3c pokemon_storage_system.s StorageSystemGetNextMonIndex
 080c7008 pokemon_storage_system.s ResetPokemonStorageSystem
@@ -6798,7 +6798,7 @@ pokemon_storage_system.s
 080c73d0 pokemon_storage_system.s sub_080C73D0_jp
 080c743c pokemon_storage_system.s sub_080C743C_jp
 080c7470 pokemon_storage_system.s sub_080C7470_jp
-080c74a0 pokemon_storage_system.s sub_080C74A0_jp
+080c74a0 pokemon_storage_system.s PrintChooseBoxMenuInfo
 080c7528 pokemon_storage_system.s sub_080C7528_jp
 080c7590 pokemon_storage_system.s sub_080C7590
 080c75c4 pokemon_storage_system.s VblankCb_PSS
@@ -7011,7 +7011,7 @@ pokemon_storage_system.s
 080cee40 pokemon_storage_system.s HandleInput_InParty
 080cf060 pokemon_storage_system.s HandleInput_OnBox
 080cf154 pokemon_storage_system.s HandleInput_OnButtons
-080cf268 pokemon_storage_system.s sub_080CF268_jp
+080cf268 pokemon_storage_system.s HandlePokemonStorageInput
 080cf2b4 pokemon_storage_system.s AddBoxMenu
 080cf2d8 pokemon_storage_system.s sub_080CF2D8
 080cf300 pokemon_storage_system.s sub_080CF300_jp
@@ -7147,12 +7147,12 @@ pokemon_storage_system.s
 080d21b8 pokemon_storage_system.s sub_080D21B8_jp
 080d2200 pokemon_storage_system.s sub_080D2200_jp
 080d2298 pokemon_storage_system.s sub_080D2298_jp
-080d2330 pokemon_storage_system.s sub_080D2330_jp
+080d2330 pokemon_storage_system.s PokemonStorageTransferUtil_Init
 080d2344 pokemon_storage_system.s sub_080D2344_jp
 080d238c pokemon_storage_system.s sub_080D238C_jp
 080d2428 pokemon_storage_system.s sub_080D2428_jp
 080d2460 pokemon_storage_system.s sub_080D2460_jp
-080d24bc pokemon_storage_system.s sub_080D24BC_jp
+080d24bc pokemon_storage_system.s PokemonStorageTransferUtil_DmaFillRows
 pokemon_icon.s
 080d2564 pokemon_icon.s CreateMonIcon
 080d2618 pokemon_icon.s sub_080D2618

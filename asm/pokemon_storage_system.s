@@ -431,7 +431,7 @@ _080C6B24: @ jump table
 	ldrb r0, [r5, #0xa]
 	adds r1, r5, #0
 	adds r1, #0x26
-	bl sub_080C6E88
+	bl CreatePokemonStorageMainMenu
 	bl LoadMessageBoxAndBorderGfx
 	movs r0, #0
 	movs r1, #0
@@ -832,8 +832,8 @@ _080C6E80: .4byte 0x03005B60
 _080C6E84: .4byte 0x020399A0
 	thumb_func_end FieldCb_ReturnToPcMenu
 
-	thumb_func_start sub_080C6E88
-sub_080C6E88: @ 0x080C6E88
+	thumb_func_start CreatePokemonStorageMainMenu
+CreatePokemonStorageMainMenu: @ 0x080C6E88
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -895,7 +895,7 @@ sub_080C6E88: @ 0x080C6E88
 	.align 2, 0
 _080C6F08: .4byte gPokemonStorageMainMenuWindowTemplate
 _080C6F0C: .4byte gPokemonStorageMainMenuTexts
-	thumb_func_end sub_080C6E88
+	thumb_func_end CreatePokemonStorageMainMenu
 
 	thumb_func_start Cb2_ExitPSS
 Cb2_ExitPSS: @ 0x080C6F10
@@ -1490,7 +1490,7 @@ _080C7380:
 	lsrs r4, r0, #0x10
 	cmp r4, #1
 	bls _080C7338
-	bl sub_080C74A0
+	bl PrintChooseBoxMenuInfo
 	adds r0, r7, #0
 	movs r1, #5
 	movs r2, #3
@@ -1596,7 +1596,7 @@ ChooseBoxMenu_MoveRight: @ 0x080C743C
 	movs r1, #0
 	strb r1, [r0]
 _080C7462:
-	bl sub_080C74A0
+	bl PrintChooseBoxMenuInfo
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -1625,14 +1625,14 @@ _080C748E:
 	lsls r3, r3, #2
 	adds r0, r2, r3
 	strb r1, [r0]
-	bl sub_080C74A0
+	bl PrintChooseBoxMenuInfo
 	pop {r0}
 	bx r0
 	.align 2, 0
 	thumb_func_end ChooseBoxMenu_MoveLeft
 
-	thumb_func_start sub_080C74A0
-sub_080C74A0: @ 0x080C74A0
+	thumb_func_start PrintChooseBoxMenuInfo
+PrintChooseBoxMenuInfo: @ 0x080C74A0
 	push {r4, r5, r6, r7, lr}
 	ldr r6, _080C7524
 	ldr r0, [r6]
@@ -1696,7 +1696,7 @@ _080C74EC:
 	bx r0
 	.align 2, 0
 _080C7524: .4byte 0x020399A4
-	thumb_func_end sub_080C74A0
+	thumb_func_end PrintChooseBoxMenuInfo
 
 	thumb_func_start sub_080C7528
 sub_080C7528: @ 0x080C7528
@@ -1966,7 +1966,7 @@ ResetForPokeStorage: @ 0x080C7734
 	adds r0, #8
 	adds r1, #0x10
 	movs r2, #8
-	bl sub_080D2330
+	bl PokemonStorageTransferUtil_Init
 	ldr r1, _080C77AC
 	movs r0, #0x14
 	strh r0, [r1]
@@ -2468,7 +2468,7 @@ _080C7B68: @ jump table
 	.4byte _080C8000 @ case 10
 	.4byte _080C8028 @ case 11
 _080C7B98:
-	bl sub_080CF268
+	bl HandlePokemonStorageInput
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	subs r0, #1
@@ -17410,8 +17410,8 @@ _080CF25E:
 	bx r1
 	thumb_func_end HandleInput_OnButtons
 
-	thumb_func_start sub_080CF268
-sub_080CF268: @ 0x080CF268
+	thumb_func_start HandlePokemonStorageInput
+HandlePokemonStorageInput: @ 0x080CF268
 	push {r4, r5, lr}
 	movs r3, #0
 	ldr r0, _080CF294
@@ -17452,7 +17452,7 @@ _080CF2AE:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080CF268
+	thumb_func_end HandlePokemonStorageInput
 
 	thumb_func_start AddBoxMenu
 AddBoxMenu: @ 0x080CF2B4
@@ -23962,8 +23962,8 @@ _080D231C:
 _080D232C: .4byte 0x02039A24
 	thumb_func_end TilemapUtil_Draw
 
-	thumb_func_start sub_080D2330
-sub_080D2330: @ 0x080D2330
+	thumb_func_start PokemonStorageTransferUtil_Init
+PokemonStorageTransferUtil_Init: @ 0x080D2330
 	ldr r3, _080D2340
 	str r0, [r3]
 	str r1, [r0]
@@ -23973,7 +23973,7 @@ sub_080D2330: @ 0x080D2330
 	bx lr
 	.align 2, 0
 _080D2340: .4byte 0x02039A2C
-	thumb_func_end sub_080D2330
+	thumb_func_end PokemonStorageTransferUtil_Init
 
 	thumb_func_start UnkUtil_Run
 UnkUtil_Run: @ 0x080D2344
@@ -24183,8 +24183,8 @@ _080D24B6:
 	bx r1
 	thumb_func_end UnkUtil_DmaAdd
 
-	thumb_func_start sub_080D24BC
-sub_080D24BC: @ 0x080D24BC
+	thumb_func_start PokemonStorageTransferUtil_DmaFillRows
+PokemonStorageTransferUtil_DmaFillRows: @ 0x080D24BC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -24271,5 +24271,5 @@ _080D254A:
 	.align 2, 0
 _080D255C: .4byte 0x040000D4
 _080D2560: .4byte 0x81000800
-	thumb_func_end sub_080D24BC
+	thumb_func_end PokemonStorageTransferUtil_DmaFillRows
 

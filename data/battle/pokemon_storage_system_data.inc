@@ -253,7 +253,7 @@ gFrontierPassMapLandmarks: @ 0x0854B174
 	frontier_pass_landmark gFrontierPassTextBattleFactoryName, gFrontierPassTextBattleFactoryDesc, 25, 67, 0 @ facility 4
 	frontier_pass_landmark gFrontierPassTextBattlePikeName, gFrontierPassTextBattlePikeDesc, 57, 57, 1 @ facility 5
 	frontier_pass_landmark gFrontierPassTextBattlePyramidName, gFrontierPassTextBattlePyramidDesc, 134, 41, 1 @ facility 6
-	@ pret/pokeemerald-jp direct xref for 0x0854B1E4: pokemon_storage_system.s: Task_PokemonStorageSystemPC, sub_080C6E88
+	@ pret/pokeemerald-jp direct xref for 0x0854B1E4: pokemon_storage_system.s: Task_PokemonStorageSystemPC, CreatePokemonStorageMainMenu
 	@ Priority B: Pokémon Storage System menu and choose-box animation tables.
 	@ Text aliases are proven by pret table order and JP consumer indexing.
 
