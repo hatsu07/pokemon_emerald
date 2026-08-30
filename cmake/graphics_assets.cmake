@@ -1065,6 +1065,21 @@ list(APPEND GRAPHICS_RELATIVE_OUTPUTS
     "build/graphics/trainer_hill/records_window.bin")
 # END TRAINER HILL RECORDS PLAIN BIN OUTPUT BATCH13
 
+# BEGIN TRAINER CARD EDITABLE THEME PALETTES
+list(APPEND GRAPHICS_RELATIVE_OUTPUTS
+    "build/graphics/trainer_card/green.gbapal"
+    "build/graphics/trainer_card/frlg/blue.gbapal"
+    "build/graphics/trainer_card/bronze.gbapal"
+    "build/graphics/trainer_card/frlg/green.gbapal"
+    "build/graphics/trainer_card/copper.gbapal"
+    "build/graphics/trainer_card/frlg/bronze.gbapal"
+    "build/graphics/trainer_card/silver.gbapal"
+    "build/graphics/trainer_card/frlg/silver.gbapal"
+    "build/graphics/trainer_card/gold.gbapal"
+    "build/graphics/trainer_card/frlg/gold.gbapal"
+)
+# END TRAINER CARD EDITABLE THEME PALETTES
+
 macro(add_graphics_rule RELATIVE_OUTPUT)
     set(OUTPUT_ABS "${CMAKE_SOURCE_DIR}/${RELATIVE_OUTPUT}")
     get_filename_component(OUTPUT_DIR "${OUTPUT_ABS}" DIRECTORY)
@@ -1095,6 +1110,26 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
             VERBATIM)
     # END SEMANTIC156 EXACT LZ77 PIPELINE
+    # BEGIN TRAINER CARD EDITABLE THEME PALETTE PIPELINE
+    elseif("${RELATIVE_OUTPUT}" MATCHES "^build/graphics/trainer_card/(frlg/)?(green|blue|bronze|copper|silver|gold)[.]gbapal$")
+        set(TC_PAL_SUBDIR "${CMAKE_MATCH_1}")
+        set(TC_PAL_STEM "${CMAKE_MATCH_2}")
+        set(TC_PAL_INPUT
+            "${CMAKE_SOURCE_DIR}/graphics/trainer_card/${TC_PAL_SUBDIR}${TC_PAL_STEM}.gbapal.u16")
+        add_custom_command(
+            OUTPUT "${OUTPUT_ABS}"
+            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
+            COMMAND "${Python3_EXECUTABLE}"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/u16_text_to_binary.py"
+                --expected-words 48
+                "${TC_PAL_INPUT}"
+                "${OUTPUT_ABS}"
+            DEPENDS
+                "${TC_PAL_INPUT}"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/u16_text_to_binary.py"
+            VERBATIM)
+    # END TRAINER CARD EDITABLE THEME PALETTE PIPELINE
+
 
     # BEGIN SLOT MACHINE SEMANTIC TILEMAP PIPELINE
     # BEGIN WALLPAPER ICON EXACT LZ77 BATCH10
