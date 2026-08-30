@@ -4,17 +4,17 @@
 	@ reference ROM is used only by tools/semanticize_priority_a_full.py; build uses the extracted files below.
 	@ Priority A external targets identified from Frontier Pass consumers / pret declarations.
 	@ Local aliases emit no bytes and avoid depending on C static symbol visibility.
-	.set gPriorityAFrontierPassCursorPal, 0x085468E4 @ gFrontierPassCursor_Pal
-	.set gPriorityAFrontierPassMapCursorPal, 0x08546904 @ gFrontierPassMapCursor_Pal
-	.set gPriorityAFrontierPassMedalsSilverPal, 0x08546924 @ gFrontierPassMedalsSilver_Pal
-	.set gPriorityAFrontierPassMedalsGoldPal, 0x08546944 @ gFrontierPassMedalsGold_Pal
-	.set gPriorityAFrontierPassMaleHeadPal, 0x08546964 @ sMaleHead_Pal
-	.set gPriorityAFrontierPassFemaleHeadPal, 0x08546984 @ sFemaleHead_Pal
+	.set gPriorityAFrontierPassCursorPal, gFrontierPassBg_Pal + 0x100 @ gFrontierPassCursor_Pal
+	.set gPriorityAFrontierPassMapCursorPal, gFrontierPassBg_Pal + 0x120 @ gFrontierPassMapCursor_Pal
+	.set gPriorityAFrontierPassMedalsSilverPal, gFrontierPassBg_Pal + 0x140 @ gFrontierPassMedalsSilver_Pal
+	.set gPriorityAFrontierPassMedalsGoldPal, gFrontierPassBg_Pal + 0x160 @ gFrontierPassMedalsGold_Pal
+	.set gPriorityAFrontierPassMaleHeadPal, gFrontierPassBg_Pal + 0x180 @ sMaleHead_Pal
+	.set gPriorityAFrontierPassFemaleHeadPal, gFrontierPassBg_Pal + 0x1A0 @ sFemaleHead_Pal
 	.set gPriorityAFrontierPassOam16x16, gOamData_AffineOff_ObjNormal_16x16 @ gOamData_AffineOff_ObjNormal_16x16
 	.set gPriorityAFrontierPassOam32x16, gOamData_AffineOff_ObjNormal_32x16 @ gOamData_AffineOff_ObjNormal_32x16
-	.set gPriorityAFrontierPassDummyAffineAnimTable, 0x082BF310 @ gDummySpriteAffineAnimTable
-	.set gPriorityAFrontierPassSpriteCallbackDummy, 0x08007141 @ SpriteCallbackDummy (Thumb)
-	.set gPriorityAFrontierPassSpriteCbDummy, 0x080C5D3D @ JP SpriteCb_Dummy (Thumb)
+	.set gPriorityAFrontierPassDummyAffineAnimTable, gDummySpriteAffineAnimTable @ gDummySpriteAffineAnimTable
+	.set gPriorityAFrontierPassSpriteCallbackDummy, SpriteCallbackDummy @ SpriteCallbackDummy (Thumb)
+	.set gPriorityAFrontierPassSpriteCbDummy, SpriteCb_Dummy @ JP SpriteCb_Dummy (Thumb)
 
 	.set gPriorityAFrontierPassTextThereIsNoBattleRecord, 0x085CCB94
 	.set gPriorityAFrontierPassTextCheckFrontierMap, 0x085CCAB5
