@@ -3789,7 +3789,7 @@ _080C86E4: .4byte 0x020399A8
 	.align 2, 0
 _080C86FC: .4byte 0x020399A8
 .LCb_DepositMenu_Case3:
-	bl GetWaldaWallpaperPatternId
+	bl GetNumPartySpritesCompacting
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C873E
@@ -3961,7 +3961,7 @@ _080C886C:
 	.align 2, 0
 _080C8878: .4byte 0x020399A8
 .LCb_ReleaseMon_Case6:
-	bl GetWaldaWallpaperPatternId
+	bl GetNumPartySpritesCompacting
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C8932
@@ -4764,7 +4764,7 @@ _080C8F24:
 	strb r0, [r1]
 	b _080C8F4A
 _080C8F36:
-	bl GetWaldaWallpaperPatternId
+	bl GetNumPartySpritesCompacting
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080C8F4A
@@ -9157,8 +9157,8 @@ _080CB228: .4byte 0x020399A8
 _080CB22C: .4byte 0x00000C5E
 	thumb_func_end CompactPartySprites
 
-	thumb_func_start GetWaldaWallpaperPatternId
-GetWaldaWallpaperPatternId: @ 0x080CB230
+	thumb_func_start GetNumPartySpritesCompacting
+GetNumPartySpritesCompacting: @ 0x080CB230
 	ldr r0, _080CB23C
 	ldr r0, [r0]
 	ldr r1, _080CB240
@@ -9168,7 +9168,7 @@ GetWaldaWallpaperPatternId: @ 0x080CB230
 	.align 2, 0
 _080CB23C: .4byte 0x020399A8
 _080CB240: .4byte 0x00000C5E
-	thumb_func_end GetWaldaWallpaperPatternId
+	thumb_func_end GetNumPartySpritesCompacting
 
 	thumb_func_start MovePartySpriteToNextSlot
 MovePartySpriteToNextSlot: @ 0x080CB244
@@ -11135,7 +11135,7 @@ _080CC12C: .4byte 0x02037434
 _080CC130: .4byte 0x020399A8
 _080CC134: .4byte 0x00000A68
 _080CC138:
-	bl sub_080D1D48
+	bl GetWaldaWallpaperPatternId
 	lsls r1, r0, #1
 	adds r1, r1, r0
 	lsls r1, r1, #2
@@ -11162,13 +11162,13 @@ _080CC138:
 	adds r1, r1, r4
 	movs r2, #0x20
 	bl CpuSet
-	bl sub_080D1DB0
+	bl GetWaldaWallpaperColorsPtr
 	ldr r1, [r7]
 	ldr r2, _080CC1CC
 	adds r1, r1, r2
 	movs r2, #2
 	bl CpuSet
-	bl sub_080D1DB0
+	bl GetWaldaWallpaperColorsPtr
 	ldr r1, [r7]
 	ldr r3, _080CC1D0
 	adds r1, r1, r3
@@ -11590,7 +11590,7 @@ InitBoxTitle: @ 0x080CC3C4
 	bl StringLength
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl GetWaldaWallpaperColorsPtr
+	bl GetBoxTitleBaseX
 	movs r4, #0
 	lsls r0, r0, #0x10
 	asrs r6, r0, #0x10
@@ -11786,7 +11786,7 @@ _080CC630:
 	bl StringLength
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl GetWaldaWallpaperColorsPtr
+	bl GetBoxTitleBaseX
 	lsls r0, r0, #0x10
 	mov r3, sl
 	lsls r2, r3, #0x18
@@ -12050,8 +12050,8 @@ _080CC890: .4byte 0x0000071E
 _080CC894: .4byte 0x020373B4
 	thumb_func_end CycleBoxTitleColor
 
-	thumb_func_start GetWaldaWallpaperColorsPtr
-GetWaldaWallpaperColorsPtr: @ 0x080CC898
+	thumb_func_start GetBoxTitleBaseX
+GetBoxTitleBaseX: @ 0x080CC898
 	adds r1, r0, #0
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0xe
@@ -12060,7 +12060,7 @@ GetWaldaWallpaperColorsPtr: @ 0x080CC898
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	bx lr
-	thumb_func_end GetWaldaWallpaperColorsPtr
+	thumb_func_end GetBoxTitleBaseX
 
 	thumb_func_start CreateBoxScrollArrows
 CreateBoxScrollArrows: @ 0x080CC8A8
@@ -13689,10 +13689,6 @@ DoMonPlaceChange: @ 0x080CD528
 	adds r0, r0, r1
 	ldr r0, [r0]
 	bl _call_via_r0
-	thumb_func_end DoMonPlaceChange
-
-	thumb_func_start sub_080CD538
-sub_080CD538: @ 0x080CD538
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r1}
@@ -13700,7 +13696,7 @@ sub_080CD538: @ 0x080CD538
 	.align 2, 0
 _080CD540: .4byte 0x020399A8
 _080CD544: .4byte 0x00000D8C
-	thumb_func_end sub_080CD538
+	thumb_func_end DoMonPlaceChange
 
 	thumb_func_start MonPlaceChange_Move
 MonPlaceChange_Move: @ 0x080CD548
@@ -23134,8 +23130,8 @@ _080D1D40: .4byte 0x03005AEC
 _080D1D44: .4byte 0x00003D86
 	thumb_func_end IsWaldaWallpaperUnlocked
 
-	thumb_func_start sub_080D1D48
-sub_080D1D48: @ 0x080D1D48
+	thumb_func_start GetWaldaWallpaperPatternId
+GetWaldaWallpaperPatternId: @ 0x080D1D48
 	ldr r0, _080D1D54
 	ldr r0, [r0]
 	ldr r1, _080D1D58
@@ -23145,7 +23141,7 @@ sub_080D1D48: @ 0x080D1D48
 	.align 2, 0
 _080D1D54: .4byte 0x03005AEC
 _080D1D58: .4byte 0x00003D85
-	thumb_func_end sub_080D1D48
+	thumb_func_end GetWaldaWallpaperPatternId
 
 	thumb_func_start SetWaldaWallpaperPatternId
 SetWaldaWallpaperPatternId: @ 0x080D1D5C
@@ -23200,8 +23196,8 @@ _080D1DA8: .4byte 0x03005AEC
 _080D1DAC: .4byte 0x00003D84
 	thumb_func_end SetWaldaWallpaperIconId
 
-	thumb_func_start sub_080D1DB0
-sub_080D1DB0: @ 0x080D1DB0
+	thumb_func_start GetWaldaWallpaperColorsPtr
+GetWaldaWallpaperColorsPtr: @ 0x080D1DB0
 	ldr r0, _080D1DBC
 	ldr r0, [r0]
 	ldr r1, _080D1DC0
@@ -23210,7 +23206,7 @@ sub_080D1DB0: @ 0x080D1DB0
 	.align 2, 0
 _080D1DBC: .4byte 0x03005AEC
 _080D1DC0: .4byte 0x00003D70
-	thumb_func_end sub_080D1DB0
+	thumb_func_end GetWaldaWallpaperColorsPtr
 
 	thumb_func_start SetWaldaWallpaperColors
 SetWaldaWallpaperColors: @ 0x080D1DC4

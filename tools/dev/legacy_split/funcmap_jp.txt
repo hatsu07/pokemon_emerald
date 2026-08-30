@@ -6899,7 +6899,7 @@ pokemon_storage_system.s
 080cb020 pokemon_storage_system.s SetBoxMonIconObjMode
 080cb05c pokemon_storage_system.s CreatePartyMonsSprites
 080cb1c4 pokemon_storage_system.s sub_080CB1C4
-080cb230 pokemon_storage_system.s GetWaldaWallpaperPatternId
+080cb230 pokemon_storage_system.s GetNumPartySpritesCompacting
 080cb244 pokemon_storage_system.s sub_080CB244_jp
 080cb2b0 pokemon_storage_system.s sub_080CB2B0
 080cb338 pokemon_storage_system.s DestroyMovingMonIcon
@@ -6940,7 +6940,7 @@ pokemon_storage_system.s
 080cc7bc pokemon_storage_system.s sub_080CC7BC_jp
 080cc7f0 pokemon_storage_system.s sub_080CC7F0_jp
 080cc828 pokemon_storage_system.s sub_080CC828_jp
-080cc898 pokemon_storage_system.s GetWaldaWallpaperColorsPtr
+080cc898 pokemon_storage_system.s GetBoxTitleBaseX
 080cc8a8 pokemon_storage_system.s sub_080CC8A8_jp
 080cc934 pokemon_storage_system.s sub_080CC934_jp
 080cc9d4 pokemon_storage_system.s sub_080CC9D4_jp
@@ -6964,7 +6964,6 @@ pokemon_storage_system.s
 080cd4b4 pokemon_storage_system.s InitMonPlaceChange
 080cd4e0 pokemon_storage_system.s sub_080CD4E0
 080cd528 pokemon_storage_system.s DoMonPlaceChange
-080cd538 pokemon_storage_system.s sub_080CD538_jp
 080cd548 pokemon_storage_system.s MonPlaceChange_Move
 080cd5d8 pokemon_storage_system.s MonPlaceChange_Place
 080cd654 pokemon_storage_system.s MonPlaceChange_Shift
@@ -7127,11 +7126,11 @@ pokemon_storage_system.s
 080d1ccc pokemon_storage_system.s ResetWaldaWallpaper
 080d1d20 pokemon_storage_system.s SetWaldaWallpaperLockedOrUnlocked
 080d1d34 pokemon_storage_system.s IsWaldaWallpaperUnlocked
-080d1d48 pokemon_storage_system.s sub_080D1D48_jp
+080d1d48 pokemon_storage_system.s GetWaldaWallpaperPatternId
 080d1d5c pokemon_storage_system.s SetWaldaWallpaperPatternId
 080d1d7c pokemon_storage_system.s GetWaldaWallpaperIconId
 080d1d90 pokemon_storage_system.s SetWaldaWallpaperIconId
-080d1db0 pokemon_storage_system.s sub_080D1DB0_jp
+080d1db0 pokemon_storage_system.s GetWaldaWallpaperColorsPtr
 080d1dc4 pokemon_storage_system.s SetWaldaWallpaperColors
 080d1de8 pokemon_storage_system.s GetWaldaPhrasePtr
 080d1dfc pokemon_storage_system.s SetWaldaPhrase
