@@ -1522,11 +1522,11 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
         add_custom_command(
             OUTPUT "${OUTPUT_ABS}"
             COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/build_deps/battle_transition_exact.py"
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 gfx --manifest "${BTRANS_PLAN}" --key "${BTRANS_STEM}"
                 "${INPUT_PNG}" "${OUTPUT_ABS}"
             DEPENDS "${INPUT_PNG}" "${BTRANS_PLAN}"
-                    "${CMAKE_SOURCE_DIR}/tools/build_deps/battle_transition_exact.py"
+                    "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                     "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
             VERBATIM)
 
@@ -1539,11 +1539,11 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
         add_custom_command(
             OUTPUT "${OUTPUT_ABS}"
             COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/build_deps/battle_transition_exact.py"
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 u16 --manifest "${BTRANS_PLAN}" --key "${BTRANS_STEM}_tilemap"
                 "${INPUT_TILEMAP}" "${OUTPUT_ABS}"
             DEPENDS "${INPUT_TILEMAP}" "${BTRANS_PLAN}"
-                    "${CMAKE_SOURCE_DIR}/tools/build_deps/battle_transition_exact.py"
+                    "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                     "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
             VERBATIM)
     # END BATTLE TRANSITION EXACT PIPELINE
@@ -1711,13 +1711,13 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             OUTPUT "${OUTPUT_ABS}"
             COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
             COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/battle_bg_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 gfx --manifest "${BATTLE_BG_PLAN}" --key "link_vs_frame_gfx"
                 "${BATTLE_BG_INPUT}" "${OUTPUT_ABS}"
             DEPENDS
                 "${BATTLE_BG_INPUT}"
                 "${BATTLE_BG_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/battle_bg_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
             VERBATIM)
 
@@ -1731,13 +1731,13 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             OUTPUT "${OUTPUT_ABS}"
             COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
             COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/battle_bg_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 pal --manifest "${BATTLE_BG_PLAN}" --key "link_vs_frame_palette"
                 "${BATTLE_BG_INPUT}" "${OUTPUT_ABS}"
             DEPENDS
                 "${BATTLE_BG_INPUT}"
                 "${BATTLE_BG_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/battle_bg_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
             VERBATIM)
 
@@ -1752,13 +1752,13 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             OUTPUT "${OUTPUT_ABS}"
             COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
             COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/battle_bg_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 u16 --manifest "${BATTLE_BG_PLAN}" --key "${BATTLE_BG_STEM}_tilemap"
                 "${BATTLE_BG_INPUT}" "${OUTPUT_ABS}"
             DEPENDS
                 "${BATTLE_BG_INPUT}"
                 "${BATTLE_BG_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/battle_bg_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
             VERBATIM)
     # END BATTLE BG EXACT PIPELINE
@@ -1776,13 +1776,13 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             OUTPUT "${OUTPUT_ABS}"
             COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
             COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/easy_chat_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 gfx --manifest "${EASY_CHAT_PLAN}" --key "${EASY_CHAT_KEY}"
                 "${EASY_CHAT_INPUT}" "${OUTPUT_ABS}"
             DEPENDS
                 "${EASY_CHAT_INPUT}"
                 "${EASY_CHAT_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/easy_chat_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
             VERBATIM)
 
@@ -1796,13 +1796,13 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             OUTPUT "${OUTPUT_ABS}"
             COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
             COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/easy_chat_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 u16 --manifest "${EASY_CHAT_PLAN}" --key "window_tilemap"
                 "${EASY_CHAT_INPUT}" "${OUTPUT_ABS}"
             DEPENDS
                 "${EASY_CHAT_INPUT}"
                 "${EASY_CHAT_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/easy_chat_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
             VERBATIM)
     # END EASY CHAT EXACT PIPELINE
@@ -1816,13 +1816,13 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             OUTPUT "${OUTPUT_ABS}"
             COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
             COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/berry_tag_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 gfx --manifest "${BERRY_TAG_PLAN}" --key "check_berry_gfx"
                 "${BERRY_TAG_INPUT}" "${OUTPUT_ABS}"
             DEPENDS
                 "${BERRY_TAG_INPUT}"
                 "${BERRY_TAG_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/berry_tag_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
             VERBATIM)
 
@@ -1836,7 +1836,7 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             OUTPUT "${OUTPUT_ABS}"
             COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
             COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/berry_tag_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 pal6 --manifest "${BERRY_TAG_PLAN}" --key "check_berry_pal"
                 "${BERRY_TAG_PAL_PREFIX}" "${OUTPUT_ABS}"
             DEPENDS
@@ -1847,7 +1847,7 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
                 "${CMAKE_SOURCE_DIR}/graphics/bag/check_berry_palette_4.png"
                 "${CMAKE_SOURCE_DIR}/graphics/bag/check_berry_palette_5.png"
                 "${BERRY_TAG_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/berry_tag_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
             VERBATIM)
 
@@ -1859,13 +1859,13 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             OUTPUT "${OUTPUT_ABS}"
             COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
             COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/berry_tag_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 u16 --manifest "${BERRY_TAG_PLAN}" --key "berry_tag_gfx"
                 "${BERRY_TAG_INPUT}" "${OUTPUT_ABS}"
             DEPENDS
                 "${BERRY_TAG_INPUT}"
                 "${BERRY_TAG_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/berry_tag_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
             VERBATIM)
     # END BERRY TAG EXACT PIPELINE
@@ -1881,13 +1881,13 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             OUTPUT "${OUTPUT_ABS}"
             COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
             COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/cave_transition_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 gfx --manifest "${CAVE_TRANSITION_PLAN}" --key "tiles"
                 "${CAVE_TRANSITION_INPUT}" "${OUTPUT_ABS}"
             DEPENDS
                 "${CAVE_TRANSITION_INPUT}"
                 "${CAVE_TRANSITION_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/cave_transition_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
             VERBATIM)
 
@@ -1901,13 +1901,13 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             OUTPUT "${OUTPUT_ABS}"
             COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
             COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/cave_transition_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 u16 --manifest "${CAVE_TRANSITION_PLAN}" --key "tilemap"
                 "${CAVE_TRANSITION_INPUT}" "${OUTPUT_ABS}"
             DEPENDS
                 "${CAVE_TRANSITION_INPUT}"
                 "${CAVE_TRANSITION_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/cave_transition_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
             VERBATIM)
     # END CAVE TRANSITION EXACT PIPELINE
@@ -1917,21 +1917,21 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "build/graphics/roulette_jp_remaining/window.4bpp.lz")
         set(ROULETTE_JP_INPUT "${CMAKE_SOURCE_DIR}/graphics/roulette/window.png")
         set(ROULETTE_JP_PLAN "${CMAKE_SOURCE_DIR}/graphics/roulette/jp_remaining_exact_plans.json")
-        add_keyed_exact_rule(roulette_jp_remaining_exact.py
+        add_keyed_exact_rule(exact_lz77_asset.py
             gfx "${ROULETTE_JP_PLAN}" menu_gfx "${ROULETTE_JP_INPUT}")
 
     elseif("${RELATIVE_OUTPUT}" STREQUAL
             "build/graphics/roulette_jp_remaining/grid.bin.lz")
         set(ROULETTE_JP_INPUT "${CMAKE_SOURCE_DIR}/graphics/roulette/grid.tilemap.u16")
         set(ROULETTE_JP_PLAN "${CMAKE_SOURCE_DIR}/graphics/roulette/jp_remaining_exact_plans.json")
-        add_keyed_exact_rule(roulette_jp_remaining_exact.py
+        add_keyed_exact_rule(exact_lz77_asset.py
             u16 "${ROULETTE_JP_PLAN}" grid_tilemap "${ROULETTE_JP_INPUT}")
 
     elseif("${RELATIVE_OUTPUT}" STREQUAL
             "build/graphics/roulette_jp_remaining/wheel.bin.lz")
         set(ROULETTE_JP_INPUT "${CMAKE_SOURCE_DIR}/graphics/roulette/wheel.tilemap.u16")
         set(ROULETTE_JP_PLAN "${CMAKE_SOURCE_DIR}/graphics/roulette/jp_remaining_exact_plans.json")
-        add_keyed_exact_rule(roulette_jp_remaining_exact.py
+        add_keyed_exact_rule(exact_lz77_asset.py
             u16 "${ROULETTE_JP_PLAN}" wheel_tilemap "${ROULETTE_JP_INPUT}")
     # END ROULETTE JP REMAINING EXACT PIPELINE
 
@@ -1940,7 +1940,7 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "build/graphics/trade_jp_wireless/crossing_highlight_wireless.bin.lz")
         set(TRADE_WIRELESS_INPUT "${CMAKE_SOURCE_DIR}/graphics/trade/crossing_highlight_wireless.tilemap.u16")
         set(TRADE_WIRELESS_PLAN "${CMAKE_SOURCE_DIR}/graphics/trade/jp_wireless_exact_plans.json")
-        add_keyed_exact_rule(trade_wireless_exact.py
+        add_keyed_exact_rule(exact_lz77_asset.py
             u16 "${TRADE_WIRELESS_PLAN}" wireless_closeup_map
             "${TRADE_WIRELESS_INPUT}")
 
@@ -1948,7 +1948,7 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "build/graphics/trade_jp_wireless/wireless_signal.4bpp.lz")
         set(TRADE_WIRELESS_INPUT "${CMAKE_SOURCE_DIR}/graphics/trade/wireless_signal.png")
         set(TRADE_WIRELESS_PLAN "${CMAKE_SOURCE_DIR}/graphics/trade/jp_wireless_exact_plans.json")
-        add_keyed_exact_rule(trade_wireless_exact.py
+        add_keyed_exact_rule(exact_lz77_asset.py
             gfx "${TRADE_WIRELESS_PLAN}" wireless_signal_gfx
             "${TRADE_WIRELESS_INPUT}")
     # END TRADE WIRELESS EXACT PIPELINE
@@ -1958,7 +1958,7 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "build/graphics/pokeblock_jp_remaining/menu.4bpp.lz")
         set(POKEBLOCK_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/pokeblock/menu.png")
         set(POKEBLOCK_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/pokeblock/jp_remaining_exact_plans.json")
-        add_keyed_exact_rule(pokeblock_remaining_exact.py
+        add_keyed_exact_rule(exact_lz77_asset.py
             gfx "${POKEBLOCK_REMAINING_PLAN}" menu_gfx
             "${POKEBLOCK_REMAINING_INPUT}")
 
@@ -1966,7 +1966,7 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "build/graphics/pokeblock_jp_remaining/menu.bin.lz")
         set(POKEBLOCK_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/pokeblock/menu.tilemap.u16")
         set(POKEBLOCK_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/pokeblock/jp_remaining_exact_plans.json")
-        add_keyed_exact_rule(pokeblock_remaining_exact.py
+        add_keyed_exact_rule(exact_lz77_asset.py
             u16 "${POKEBLOCK_REMAINING_PLAN}" menu_tilemap
             "${POKEBLOCK_REMAINING_INPUT}")
 
@@ -1974,7 +1974,7 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "build/graphics/pokeblock_jp_remaining/feeding_bg.bin.lz")
         set(POKEBLOCK_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/pokeblock/feeding_bg.tilemap.u16")
         set(POKEBLOCK_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/pokeblock/jp_remaining_exact_plans.json")
-        add_keyed_exact_rule(pokeblock_remaining_exact.py
+        add_keyed_exact_rule(exact_lz77_asset.py
             u16 "${POKEBLOCK_REMAINING_PLAN}" feeding_bg_tilemap
             "${POKEBLOCK_REMAINING_INPUT}")
     # END POKEBLOCK REMAINING EXACT PIPELINE
@@ -1990,14 +1990,14 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             OUTPUT "${OUTPUT_ABS}"
             COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
             COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/shop_menu_palette_exact.py"
-                --manifest "${SHOP_MENU_PAL_PLAN}"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
+                pal --manifest "${SHOP_MENU_PAL_PLAN}"
                 --key "menu_palette"
                 "${SHOP_MENU_PAL_INPUT}" "${OUTPUT_ABS}"
             DEPENDS
                 "${SHOP_MENU_PAL_INPUT}"
                 "${SHOP_MENU_PAL_PLAN}"
-                "${CMAKE_SOURCE_DIR}/tools/build_deps/shop_menu_palette_exact.py"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/exact_lz77_asset.py"
                 "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
             VERBATIM)
     # END SHOP MENU PALETTE EXACT PIPELINE
@@ -2007,7 +2007,7 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "build/graphics/final_remaining/birch_speech_shadow.4bpp.lz")
         set(FINAL_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/birch_speech/shadow.png")
         set(FINAL_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/final_remaining_exact_plans.json")
-        add_keyed_exact_rule(final_remaining_graphics_exact.py
+        add_keyed_exact_rule(exact_lz77_asset.py
             gfx4 "${FINAL_REMAINING_PLAN}" birch_speech_shadow
             "${FINAL_REMAINING_INPUT}")
 
@@ -2015,7 +2015,7 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "build/graphics/final_remaining/pokedex_cry_meter.4bpp.lz")
         set(FINAL_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/pokedex/cry_meter.png")
         set(FINAL_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/final_remaining_exact_plans.json")
-        add_keyed_exact_rule(final_remaining_graphics_exact.py
+        add_keyed_exact_rule(exact_lz77_asset.py
             gfx4 "${FINAL_REMAINING_PLAN}" cry_meter
             "${FINAL_REMAINING_INPUT}")
 
@@ -2023,7 +2023,7 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "build/graphics/final_remaining/cable_car_trees.bin.lz")
         set(FINAL_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/cable_car/trees.tilemap.u16")
         set(FINAL_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/final_remaining_exact_plans.json")
-        add_keyed_exact_rule(final_remaining_graphics_exact.py
+        add_keyed_exact_rule(exact_lz77_asset.py
             u16 "${FINAL_REMAINING_PLAN}" cable_car_trees
             "${FINAL_REMAINING_INPUT}")
 
@@ -2031,7 +2031,7 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "build/graphics/final_remaining/hall_of_fame.4bpp.lz")
         set(FINAL_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/misc/japanese_hof.png")
         set(FINAL_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/final_remaining_exact_plans.json")
-        add_keyed_exact_rule(final_remaining_graphics_exact.py
+        add_keyed_exact_rule(exact_lz77_asset.py
             gfx4 "${FINAL_REMAINING_PLAN}" hall_of_fame
             "${FINAL_REMAINING_INPUT}")
 
@@ -2039,7 +2039,7 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "build/graphics/final_remaining/credits_end.4bpp.lz")
         set(FINAL_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/credits/the_end_copyright.png")
         set(FINAL_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/final_remaining_exact_plans.json")
-        add_keyed_exact_rule(final_remaining_graphics_exact.py
+        add_keyed_exact_rule(exact_lz77_asset.py
             gfx4 "${FINAL_REMAINING_PLAN}" credits_end
             "${FINAL_REMAINING_INPUT}")
 
@@ -2047,7 +2047,7 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "build/graphics/final_remaining/pokenav_icon.4bpp.lz")
         set(FINAL_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/pokenav/match_call/nav_icon.png")
         set(FINAL_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/final_remaining_exact_plans.json")
-        add_keyed_exact_rule(final_remaining_graphics_exact.py
+        add_keyed_exact_rule(exact_lz77_asset.py
             gfx4 "${FINAL_REMAINING_PLAN}" pokenav_icon
             "${FINAL_REMAINING_INPUT}")
 
@@ -2055,7 +2055,7 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "build/graphics/final_remaining/berry_blender_center.bin.lz")
         set(FINAL_REMAINING_INPUT "${CMAKE_SOURCE_DIR}/graphics/berry_blender/center.png")
         set(FINAL_REMAINING_PLAN "${CMAKE_SOURCE_DIR}/graphics/final_remaining_exact_plans.json")
-        add_keyed_exact_rule(final_remaining_graphics_exact.py
+        add_keyed_exact_rule(exact_lz77_asset.py
             gfx8 "${FINAL_REMAINING_PLAN}" berry_blender_center
             "${FINAL_REMAINING_INPUT}")
 
