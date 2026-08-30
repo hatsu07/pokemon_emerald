@@ -413,7 +413,7 @@ add_custom_command(
         -Map "${MAP_FILE}"
         -o "${ELF_FILE}"
         ${ALL_OBJECTS}
-        -L "${CMAKE_SOURCE_DIR}/tools/agbcc/lib"
+        -L "${AGBCC_EXTERNAL_DIR}"
         -lgcc
         -lc
     COMMAND "${GBAFIX}"
