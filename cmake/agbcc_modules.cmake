@@ -566,6 +566,11 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_RESTORE_ANIMATION_VISIBILITY event_object
         "MovementAction_RestoreAnimation_Step0=44"
         "MovementAction_SetInvisible_Step0=16"
         "MovementAction_SetVisible_Step0=16")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_EMOTES event_object_movement_emotes
+    SYMBOL_SIZES
+        "MovementAction_EmoteExclamationMark_Step0=36"
+        "MovementAction_EmoteQuestionMark_Step0=36"
+        "MovementAction_EmoteHeart_Step0=36")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407

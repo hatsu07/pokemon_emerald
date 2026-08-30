@@ -35,66 +35,6 @@
 
 
 
-	thumb_func_start MovementAction_EmoteExclamationMark_Step0
-MovementAction_EmoteExclamationMark_Step0: @ 0x08094E4C
-	push {r4, lr}
-	adds r4, r1, #0
-	ldr r1, _08094E6C
-	adds r2, r1, #4
-	adds r3, r1, #0
-	adds r3, #8
-	bl EventObjectGetLocalIdAndMap
-	movs r0, #0
-	bl FieldEffectStart
-	movs r0, #1
-	strh r0, [r4, #0x32]
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08094E6C: .4byte 0x020388A8
-	thumb_func_end MovementAction_EmoteExclamationMark_Step0
-
-	thumb_func_start MovementAction_EmoteQuestionMark_Step0
-MovementAction_EmoteQuestionMark_Step0: @ 0x08094E70
-	push {r4, lr}
-	adds r4, r1, #0
-	ldr r1, _08094E90
-	adds r2, r1, #4
-	adds r3, r1, #0
-	adds r3, #8
-	bl EventObjectGetLocalIdAndMap
-	movs r0, #0x21
-	bl FieldEffectStart
-	movs r0, #1
-	strh r0, [r4, #0x32]
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08094E90: .4byte 0x020388A8
-	thumb_func_end MovementAction_EmoteQuestionMark_Step0
-
-	thumb_func_start MovementAction_EmoteHeart_Step0
-MovementAction_EmoteHeart_Step0: @ 0x08094E94
-	push {r4, lr}
-	adds r4, r1, #0
-	ldr r1, _08094EB4
-	adds r2, r1, #4
-	adds r3, r1, #0
-	adds r3, #8
-	bl EventObjectGetLocalIdAndMap
-	movs r0, #0x2e
-	bl FieldEffectStart
-	movs r0, #1
-	strh r0, [r4, #0x32]
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08094EB4: .4byte 0x020388A8
-	thumb_func_end MovementAction_EmoteHeart_Step0
-
 	thumb_func_start MovementAction_RevealTrainer_Step0
 MovementAction_RevealTrainer_Step0: @ 0x08094EB8
 	push {r4, r5, lr}
