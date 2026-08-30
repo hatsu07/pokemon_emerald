@@ -435,7 +435,7 @@ add_custom_command(
         -Map "${MAP_FILE}"
         -o "${ELF_FILE}"
         ${ALL_OBJECTS}
-        -L "${AGBCC_EXTERNAL_DIR}"
+        -L "${AGBCC_LIBRARY_DIR}"
         -lgcc
         -lc
     COMMAND "${GBAFIX}"

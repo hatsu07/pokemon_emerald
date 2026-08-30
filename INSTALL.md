@@ -99,7 +99,33 @@ sha1sum baserom.gba
 # d7cf8f156ba9c455d164e1ea780a6bf1945465c2  baserom.gba
 ```
 
-### 3. ビルドツールのビルド
+### 3. agbcc のインストール
+
+matching C のビルドには、固定 revision の `pret/agbcc` が必要です。
+CMake は既定で `/opt/pokeemerald-jp/agbcc-da598c1d918402c42c0c0d7128ba14567f3175e9`
+を優先します。別の場所へ入れる場合は `AGBCC_ROOT` を指定してください。
+
+```sh
+AGBCC_REV=da598c1d918402c42c0c0d7128ba14567f3175e9
+git clone https://github.com/pret/agbcc.git /tmp/agbcc
+cd /tmp/agbcc
+git checkout "$AGBCC_REV"
+./build.sh
+
+sudo install -d "/opt/pokeemerald-jp/agbcc-$AGBCC_REV/bin"
+sudo install -d "/opt/pokeemerald-jp/agbcc-$AGBCC_REV/lib"
+sudo install -d "/opt/pokeemerald-jp/agbcc-$AGBCC_REV/include"
+sudo install -m 755 agbcc old_agbcc agbcc_arm "/opt/pokeemerald-jp/agbcc-$AGBCC_REV/bin/"
+sudo install -m 644 libgcc.a libc.a "/opt/pokeemerald-jp/agbcc-$AGBCC_REV/lib/"
+sudo cp -a libc/include/. "/opt/pokeemerald-jp/agbcc-$AGBCC_REV/include/"
+sudo cp -a ginclude/. "/opt/pokeemerald-jp/agbcc-$AGBCC_REV/include/"
+printf '%s\n' "$AGBCC_REV" | sudo tee "/opt/pokeemerald-jp/agbcc-$AGBCC_REV/REVISION" >/dev/null
+```
+
+現時点では移行中のため、上記の `/opt` 版が存在しない場合に限り
+`tools/build_deps/agbcc` の checkout を fallback として使います。
+
+### 4. その他のビルドツールのビルド
 
 ```sh
 tools/build_deps/build_tools.sh
@@ -109,7 +135,7 @@ tools/build_deps/build_tools.sh
 `tools/build_deps/` 以下のビルドツール（gbagfx、preproc、gbafix）をコンパイルします。
 `arm-none-eabi-*` は system 側のものを使用します。
 
-### 4. CMake の構成
+### 5. CMake の構成
 
 ```sh
 cmake -S . -B build
@@ -117,7 +143,7 @@ cmake -S . -B build
 
 ビルドディレクトリ名は、プロジェクト設定に合わせて `build` を使用してください。
 
-### 5. ビルド
+### 6. ビルド
 
 ```sh
 cmake --build build --parallel

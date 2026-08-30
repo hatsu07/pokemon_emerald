@@ -165,7 +165,8 @@
 
 ```sh
 # 日本版ROMを baserom.gba として配置したうえで
-# system の arm-none-eabi-* を使用し、repo 内の fallback ツールをビルド
+# system の arm-none-eabi-* と /opt の agbcc を優先し、
+# repo 内に残している fallback ツールをビルド
 tools/build_deps/build_tools.sh
 cmake -S . -B build
 cmake --build build --target pokeemerald_jp -j4
