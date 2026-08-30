@@ -9,6 +9,8 @@ from typing import List
 from collections import defaultdict
 from graph_search import elf_funcs, decode
 
+TOOL_DIR = os.path.dirname(__file__)
+
 
 def us_first_funcs(paths):
     funcs = {}  # Maps function names to path names
@@ -156,7 +158,7 @@ def modularize(jp_addr, us_labels, jp_f, us_f):
     jp_modules = []
     module = None
     func_list = []
-    with open('funcmap_jp.txt', 'r') as f_in:
+    with open(os.path.join(TOOL_DIR, 'funcmap_jp.txt'), 'r') as f_in:
         for line in f_in:
             m = mod_reg.match(line)
             if m:
@@ -169,7 +171,7 @@ def modularize(jp_addr, us_labels, jp_f, us_f):
             addr, label, name = m.groups()
             addr, label = int(addr, 16), None if label == 'None' else label
             func_list.append((addr, label, name, jp_addr[addr][2]))
-    f_out = open('funcmap_jp_3.txt', 'w', buffering=1)
+    f_out = open(os.path.join(TOOL_DIR, 'funcmap_jp_3.txt'), 'w', buffering=1)
     for module, func_list in jp_modules:  # For each module
         print(f'\r{module} 0', end='')
         count = 0
@@ -296,12 +298,12 @@ def write_config(map_path, cfg_path, out):  # Write config data
 
 
 def compare():
-    us_addr = read_funcmap('funcmap_us.txt')
-    jp_addr = read_funcmap('funcmap_jp.txt')
+    us_addr = read_funcmap(os.path.join(TOOL_DIR, 'funcmap_us.txt'))
+    jp_addr = read_funcmap(os.path.join(TOOL_DIR, 'funcmap_jp.txt'))
     jp_names = {name: (label, addr) for addr, (label, name) in jp_addr.items()}
     us_only = {}
     print('US only:')
-    out = open('exclusive.txt', 'w')
+    out = open(os.path.join(TOOL_DIR, 'exclusive.txt'), 'w')
     out.write('US only:\n')
     for addr, (label, name) in us_addr.items():
         if not name.startswith('sub_') and name not in jp_names:
@@ -319,7 +321,7 @@ def compare():
 
 def sequence(path):  # Write the sequence of functions to a file, for diffing
     unk_re = re.compile(r'sub_([\da-fA-F]{7,8})')
-    with open('funcs.txt', 'w') as f_out:
+    with open(os.path.join(TOOL_DIR, 'funcs.txt'), 'w') as f_out:
         func_map = read_funcmap(path)
         for addr in sorted(func_map):
             _, name = func_map[addr]
@@ -366,7 +368,7 @@ def splitrom(asm_path, cfg_path):  # Splits a rom file into modules
     unk_count = 0
     start_re = re.compile(r'\s+(arm_func_start|thumb_func_start)\s+(\S+)\r?\n')
     addr_re = re.compile(r'(\S+): @ 0x([\da-fA-F]{7,8})\r?\n')
-    log = open('load_order.txt', 'w')
+    log = open(os.path.join(TOOL_DIR, 'load_order.txt'), 'w')
     with open(os.path.join(asm_path, 'rom.s'), 'r') as f:
         for line in f:
             m = start_re.match(line)
@@ -416,6 +418,6 @@ if __name__ == '__main__':
     # jp_addr = {addr: (label, name, size) for name, (label, addr, size) in jp_labels.items()}
     # with open('pokeemerald_jp.gba', 'rb') as jp_f, open('../pokeemerald/pokeemerald.gba', 'rb') as us_f:
     #     modularize(jp_addr, us_labels, jp_f, us_f)
-    # write_config('funcmap_jp.txt', 'pokeemerald_jp.cfg', 'pokeemerald_jp.cfg')
+    # write_config(os.path.join(TOOL_DIR, 'funcmap_jp.txt'), os.path.join(TOOL_DIR, 'pokeemerald_jp.cfg'), os.path.join(TOOL_DIR, 'pokeemerald_jp.cfg'))
     # disasmfix('asm/rom.s')
-    splitrom('asm', 'pokeemerald_jp.cfg')
+    splitrom('asm', os.path.join(TOOL_DIR, 'pokeemerald_jp.cfg'))

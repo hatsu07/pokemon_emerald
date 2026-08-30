@@ -7,7 +7,8 @@ from contextlib import ExitStack
 from itertools import chain
 
 
-config_path = 'pokeemerald_jp.cfg'
+tool_dir = os.path.dirname(__file__)
+config_path = os.path.join(tool_dir, 'pokeemerald_jp.cfg')
 asm_path = os.path.join('asm', '*.s')
 
 

@@ -132,12 +132,9 @@ build/pokeemerald_jp.gba
 | `docs/map_layout_editing.md` | マップHTML編集 | マップチップ/メタタイル属性確認HTMLの使い方 |
 | `constants/` | 定数定義 | 今後のシンボル化で参照される |
 | `ld_script_jp.txt` | リンカスクリプト（配置） | セクション順・アドレス配置 |
-| `funcmap_jp.txt` | 関数名↔アドレス対応 | 解析・改変箇所の特定に使う |
-| `tools/` | preproc / as / ld / gbafix など | ビルドツール |
-| | `tools/extract_all_text.py` | **テキスト一括抽出ツール**（全通常テキストを固定アドレスで抽出） |
-| | `tools/extract_texts.py` | 旧・個別テキスト抽出ツール（単発調査用） |
-| | `tools/update_event_scripts.py` | 旧・event_scripts.s更新ツール（単発調査用） |
-| | `tools/verify_matching.py` | 旧・マッチング検証ツール（単発調査用） |
+| `tools/dev/legacy_split/funcmap_jp.txt` | 関数名↔アドレス対応 | 旧分割ツール用の解析補助 |
+| `tools/build_deps/` | preproc / as / ld / gbafix など | リポジトリ同梱のビルド依存 |
+| `tools/dev/` | 抽出・検証・移行用ツール | 単発調査や手動作業用 |
 | `baserom.gba` | オリジナルROM（配布しない） | `.incbin` の元データ |
 | `build/pokeemerald_jp.gba` | ビルド成果物 | エミュレータで起動するROM |
 
@@ -181,7 +178,7 @@ build/pokeemerald_jp.gba
 
 ### 3. ゲームロジック（ASM）を変える
 
-| 例 | ファイルの目安（`funcmap_jp.txt` で確認） |
+| 例 | ファイルの目安（`tools/dev/legacy_split/funcmap_jp.txt` で確認） |
 |---|---|
 | 戦闘処理 | `asm/battle_*.s` |
 | フィールド移動 | `asm/overworld.s`, `asm/field_*.s` |
@@ -191,10 +188,10 @@ build/pokeemerald_jp.gba
 
 手順の例:
 
-1. `funcmap_jp.txt` や `pokeemerald_jp.map` で関数名を探す
+1. `tools/dev/legacy_split/funcmap_jp.txt` や `build/pokeemerald_jp.map` で関数名を探す
 2. 対応する `asm/*.s` を編集
 3. `cmake --build build --parallel` → エミュレータで確認
-4. 必要なら `./asmdiff.sh` でオリジナルとの差を見る
+4. 必要なら `tools/dev/legacy_split/asmdiff.sh` でオリジナルとの差を見る
 
 英語版 pret/pokeemerald の C ソースを対照すると意図がわかりやすいです。
 
@@ -448,7 +445,7 @@ cat rom_jp.sha1
 | 内容 | 探し方のヒント |
 |---|---|
 | 主人公のママ・ミシロのNPC | `event_scripts.s` 内の文字列領域をデコード |
-| ジムリーダー・四天王セリフ | 同上 + `funcmap_jp.txt` |
+| ジムリーダー・四天王セリフ | 同上 + `tools/dev/legacy_split/funcmap_jp.txt` |
 | 技名・特性名・アイテム名 | 名前テーブル（data 側） |
 | バトルメッセージ | `asm/battle_message.s` 周辺 |
 
