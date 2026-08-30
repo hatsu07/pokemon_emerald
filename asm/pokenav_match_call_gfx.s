@@ -3986,7 +3986,7 @@ sub_081CC850: @ 0x081CC850
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081CC8CA
-	bl sub_081CE648
+	bl GetMonMarkingsData
 	ldr r1, _081CC8A8
 	adds r5, r6, r1
 	movs r1, #0
@@ -5679,8 +5679,8 @@ sub_081CD510: @ 0x081CD510
 _081CD530: .4byte 0x00006786
 	thumb_func_end sub_081CD510
 
-	thumb_func_start sub_081CD534
-sub_081CD534: @ 0x081CD534
+	thumb_func_start OpenConditionGraphMenu
+OpenConditionGraphMenu: @ 0x081CD534
 	push {r4, lr}
 	ldr r1, _081CD56C
 	movs r0, #0xc
@@ -5719,10 +5719,10 @@ _081CD586:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CD534
+	thumb_func_end OpenConditionGraphMenu
 
-	thumb_func_start sub_081CD58C
-sub_081CD58C: @ 0x081CD58C
+	thumb_func_start CreateConditionGraphMenuLoopedTask
+CreateConditionGraphMenuLoopedTask: @ 0x081CD58C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xc
@@ -5746,10 +5746,10 @@ sub_081CD58C: @ 0x081CD58C
 _081CD5B8: .4byte 0x085F5990
 _081CD5BC: .4byte 0x00001810
 _081CD5C0: .4byte 0x081CD5E1
-	thumb_func_end sub_081CD58C
+	thumb_func_end CreateConditionGraphMenuLoopedTask
 
-	thumb_func_start sub_081CD5C4
-sub_081CD5C4: @ 0x081CD5C4
+	thumb_func_start IsConditionGraphMenuLoopedTaskActive
+IsConditionGraphMenuLoopedTaskActive: @ 0x081CD5C4
 	push {lr}
 	movs r0, #0xc
 	bl GetSubstructPtr
@@ -5758,7 +5758,7 @@ sub_081CD5C4: @ 0x081CD5C4
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r1}
-	thumb_func_end sub_081CD5C4
+	thumb_func_end IsConditionGraphMenuLoopedTaskActive
 
 	thumb_func_start sub_081CD5D8
 sub_081CD5D8: @ 0x081CD5D8
@@ -5767,8 +5767,8 @@ sub_081CD5D8: @ 0x081CD5D8
 _081CD5DC: .4byte 0x00001810
 	thumb_func_end sub_081CD5D8
 
-	thumb_func_start sub_081CD5E0
-sub_081CD5E0: @ 0x081CD5E0
+	thumb_func_start GetConditionGraphMenuLoopedTaskActive
+GetConditionGraphMenuLoopedTaskActive: @ 0x081CD5E0
 	push {lr}
 	movs r0, #0xc
 	bl GetSubstructPtr
@@ -5777,7 +5777,7 @@ sub_081CD5E0: @ 0x081CD5E0
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CD5E0
+	thumb_func_end GetConditionGraphMenuLoopedTaskActive
 
 	thumb_func_start LoopedTask_OpenConditionGraphMenu
 LoopedTask_OpenConditionGraphMenu: @ 0x081CD5F4
@@ -6042,10 +6042,10 @@ _081CD870: .4byte gPokenavUnk4Data_085F5988
 _081CD874: .4byte 0x00001823
 .LLoopedTask_OpenConditionGraphMenu_Case7:
 	movs r0, #0
-	bl sub_081CE464
+	bl CreateConditionMonPic
 	b _081CD710
 .LLoopedTask_OpenConditionGraphMenu_Case8:
-	bl sub_081CE118
+	bl CreateMonMarkingsOrPokeballIndicators
 	b _081CD710
 .LLoopedTask_OpenConditionGraphMenu_Case9:
 	bl sub_081CD4BC
@@ -6053,7 +6053,7 @@ _081CD874: .4byte 0x00001823
 	beq _081CD890
 	b _081CD710
 _081CD890:
-	bl sub_081CE068
+	bl CopyUnusedConditionWindowsToVram
 	b _081CD710
 .LLoopedTask_OpenConditionGraphMenu_Case10:
 	bl sub_081CD3E4
@@ -6080,7 +6080,7 @@ _081CD890:
 	movs r0, #2
 _081CD8C4:
 	movs r2, #1
-	bl sub_081CDEB4
+	bl UpdateConditionGraphMenuWindows
 	b _081CD710
 .LLoopedTask_OpenConditionGraphMenu_Case13:
 	bl sub_081CD3E4
@@ -6090,7 +6090,7 @@ _081CD8C4:
 	lsrs r1, r1, #0x10
 	movs r0, #3
 	movs r2, #1
-	bl sub_081CDEB4
+	bl UpdateConditionGraphMenuWindows
 	cmp r0, #1
 	beq _081CD8E6
 	b _081CDA20
@@ -6173,7 +6173,7 @@ _081CD990:
 	.align 2, 0
 _081CD998: .4byte 0x081CE579
 .LLoopedTask_OpenConditionGraphMenu_Case17:
-	bl sub_081CE5C4
+	bl DoConditionGraphEnterTransition
 	bl sub_081CD3D0
 	bl sub_081D16F4
 	b _081CD710
@@ -6186,7 +6186,7 @@ _081CD998: .4byte 0x081CE579
 	b _081CD710
 .LLoopedTask_OpenConditionGraphMenu_Case19:
 	movs r0, #1
-	bl sub_081CE5A8
+	bl ToggleGraphData
 	b _081CD710
 .LLoopedTask_OpenConditionGraphMenu_Case20:
 	bl sub_081CD3D0
@@ -6239,8 +6239,8 @@ _081CDA26:
 	.align 2, 0
 	thumb_func_end LoopedTask_OpenConditionGraphMenu
 
-	thumb_func_start sub_081CDA30
-sub_081CDA30: @ 0x081CDA30
+	thumb_func_start LoopedTask_ExitConditionGraphMenu
+LoopedTask_ExitConditionGraphMenu: @ 0x081CDA30
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xc
@@ -6260,7 +6260,7 @@ _081CDA4A:
 	beq _081CDA9E
 	b _081CDAD4
 _081CDA54:
-	bl sub_081CE5FC
+	bl DoConditionGraphExitTransition
 	ldr r1, _081CDA64
 	adds r0, r5, r1
 	bl DestroyConditionSparkleSprites
@@ -6277,7 +6277,7 @@ _081CDA68:
 	cmp r0, #0
 	bne _081CDAAE
 	movs r0, #0
-	bl sub_081CE5A8
+	bl ToggleGraphData
 	movs r0, #1
 	b _081CDAD6
 	.align 2, 0
@@ -6322,7 +6322,7 @@ _081CDAD6:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CDA30
+	thumb_func_end LoopedTask_ExitConditionGraphMenu
 
 	thumb_func_start LoopedTask_TransitionMons
 LoopedTask_TransitionMons: @ 0x081CDADC
@@ -6388,7 +6388,7 @@ _081CDB4C: .4byte 0x000028E0
 	bl sub_081CD3E4
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_081CE464
+	bl CreateConditionMonPic
 	b _081CDB36
 	.align 2, 0
 _081CDB74: .4byte 0x00001814
@@ -6417,7 +6417,7 @@ _081CDB74: .4byte 0x00001814
 	movs r0, #2
 _081CDBA6:
 	movs r2, #0
-	bl sub_081CDEB4
+	bl UpdateConditionGraphMenuWindows
 	b _081CDB36
 .LLoopedTask_TransitionMons_Case8:
 	bl sub_081CD3E4
@@ -6427,7 +6427,7 @@ _081CDBA6:
 	lsrs r1, r1, #0x10
 	movs r0, #3
 	movs r2, #0
-	bl sub_081CDEB4
+	bl UpdateConditionGraphMenuWindows
 	cmp r0, #1
 	beq _081CDB36
 	b _081CDC2C
@@ -6525,7 +6525,7 @@ _081CDC86:
 	bl sub_081CD3E4
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_081CE464
+	bl CreateConditionMonPic
 	movs r0, #1
 	b _081CDD3E
 .LLoopedTask_MoveCursorNoTransition_Case4:
@@ -6553,7 +6553,7 @@ _081CDC86:
 	movs r0, #2
 _081CDCCC:
 	movs r2, #0
-	bl sub_081CDEB4
+	bl UpdateConditionGraphMenuWindows
 	movs r0, #1
 	b _081CDD3E
 .LLoopedTask_MoveCursorNoTransition_Case7:
@@ -6564,7 +6564,7 @@ _081CDCCC:
 	lsrs r1, r1, #0x10
 	movs r0, #3
 	movs r2, #0
-	bl sub_081CDEB4
+	bl UpdateConditionGraphMenuWindows
 	cmp r0, #1
 	bne _081CDD38
 	movs r0, #1
@@ -6608,8 +6608,8 @@ _081CDD3E:
 	bx r1
 	thumb_func_end LoopedTask_MoveCursorNoTransition
 
-	thumb_func_start sub_081CDD44
-sub_081CDD44: @ 0x081CDD44
+	thumb_func_start LoopedTask_SlideMonOut
+LoopedTask_SlideMonOut: @ 0x081CDD44
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xc
@@ -6688,7 +6688,7 @@ _081CDDE0:
 	movs r0, #2
 _081CDDEE:
 	movs r2, #0
-	bl sub_081CDEB4
+	bl UpdateConditionGraphMenuWindows
 	b _081CDD8E
 _081CDDF6:
 	bl sub_081CD3E4
@@ -6698,7 +6698,7 @@ _081CDDF6:
 	lsrs r1, r1, #0x10
 	movs r0, #3
 	movs r2, #0
-	bl sub_081CDEB4
+	bl UpdateConditionGraphMenuWindows
 	cmp r0, #1
 	beq _081CDD8E
 _081CDE0E:
@@ -6711,10 +6711,10 @@ _081CDE14:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CDD44
+	thumb_func_end LoopedTask_SlideMonOut
 
-	thumb_func_start sub_081CDE1C
-sub_081CDE1C: @ 0x081CDE1C
+	thumb_func_start LoopedTask_OpenMonMarkingsWindow
+LoopedTask_OpenMonMarkingsWindow: @ 0x081CDE1C
 	push {lr}
 	cmp r0, #1
 	beq _081CDE46
@@ -6752,10 +6752,10 @@ _081CDE5A:
 _081CDE5C:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CDE1C
+	thumb_func_end LoopedTask_OpenMonMarkingsWindow
 
-	thumb_func_start sub_081CDE60
-sub_081CDE60: @ 0x081CDE60
+	thumb_func_start LoopedTask_CloseMonMarkingsWindow
+LoopedTask_CloseMonMarkingsWindow: @ 0x081CDE60
 	push {lr}
 	cmp r0, #1
 	beq _081CDE7E
@@ -6788,10 +6788,10 @@ _081CDE92:
 _081CDE94:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CDE60
+	thumb_func_end LoopedTask_CloseMonMarkingsWindow
 
-	thumb_func_start sub_081CDE98
-sub_081CDE98: @ 0x081CDE98
+	thumb_func_start UnusedPrintNumberString
+UnusedPrintNumberString: @ 0x081CDE98
 	push {lr}
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -6804,10 +6804,10 @@ sub_081CDE98: @ 0x081CDE98
 	bx r1
 	.align 2, 0
 _081CDEB0: .4byte 0x085CB7CE
-	thumb_func_end sub_081CDE98
+	thumb_func_end UnusedPrintNumberString
 
-	thumb_func_start sub_081CDEB4
-sub_081CDEB4: @ 0x081CDEB4
+	thumb_func_start UpdateConditionGraphMenuWindows
+UpdateConditionGraphMenuWindows: @ 0x081CDEB4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	lsls r0, r0, #0x18
@@ -6923,7 +6923,7 @@ _081CDF5C:
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
 	adds r0, r4, #0
-	bl sub_081CDE98
+	bl UnusedPrintNumberString
 	ldr r4, _081CDFCC
 	adds r0, r4, #0
 	add r1, sp, #0xc
@@ -7018,10 +7018,10 @@ _081CE05E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CDEB4
+	thumb_func_end UpdateConditionGraphMenuWindows
 
-	thumb_func_start sub_081CE068
-sub_081CE068: @ 0x081CE068
+	thumb_func_start CopyUnusedConditionWindowsToVram
+CopyUnusedConditionWindowsToVram: @ 0x081CE068
 	push {r4, lr}
 	movs r0, #0xc
 	bl GetSubstructPtr
@@ -7042,10 +7042,10 @@ sub_081CE068: @ 0x081CE068
 	.align 2, 0
 _081CE090: .4byte 0x00001822
 _081CE094: .4byte 0x00001823
-	thumb_func_end sub_081CE068
+	thumb_func_end CopyUnusedConditionWindowsToVram
 
-	thumb_func_start sub_081CE098
-sub_081CE098: @ 0x081CE098
+	thumb_func_start SpriteCB_PartyPokeball
+SpriteCB_PartyPokeball: @ 0x081CE098
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x2e
@@ -7067,10 +7067,10 @@ _081CE0BE:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CE098
+	thumb_func_end SpriteCB_PartyPokeball
 
-	thumb_func_start sub_081CE0C4
-sub_081CE0C4: @ 0x081CE0C4
+	thumb_func_start HighlightCurrentPartyIndexPokeball
+HighlightCurrentPartyIndexPokeball: @ 0x081CE0C4
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl sub_081CD3C0
@@ -7098,10 +7098,10 @@ _081CE0E6:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CE0C4
+	thumb_func_end HighlightCurrentPartyIndexPokeball
 
-	thumb_func_start sub_081CE0FC
-sub_081CE0FC: @ 0x081CE0FC
+	thumb_func_start MonMarkingsCallback
+MonMarkingsCallback: @ 0x081CE0FC
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_081CD4DC
@@ -7114,10 +7114,10 @@ sub_081CE0FC: @ 0x081CE0FC
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081CE0FC
+	thumb_func_end MonMarkingsCallback
 
-	thumb_func_start sub_081CE118
-sub_081CE118: @ 0x081CE118
+	thumb_func_start CreateMonMarkingsOrPokeballIndicators
+CreateMonMarkingsOrPokeballIndicators: @ 0x081CE118
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7364,10 +7364,10 @@ _081CE2FA:
 	bx r0
 	.align 2, 0
 _081CE324: .4byte 0x00001806
-	thumb_func_end sub_081CE118
+	thumb_func_end CreateMonMarkingsOrPokeballIndicators
 
-	thumb_func_start sub_081CE328
-sub_081CE328: @ 0x081CE328
+	thumb_func_start FreeConditionMenuGfx
+FreeConditionMenuGfx: @ 0x081CE328
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl sub_081CD4BC
@@ -7441,10 +7441,10 @@ _081CE3C2:
 _081CE3C8: .4byte 0x00001806
 _081CE3CC: .4byte 0x020205AC
 _081CE3D0: .4byte 0x00001816
-	thumb_func_end sub_081CE328
+	thumb_func_end FreeConditionMenuGfx
 
-	thumb_func_start sub_081CE3D4
-sub_081CE3D4: @ 0x081CE3D4
+	thumb_func_start FreeConditionGraphMenuSubstruct2
+FreeConditionGraphMenuSubstruct2: @ 0x081CE3D4
 	push {r4, lr}
 	movs r0, #0xc
 	bl GetSubstructPtr
@@ -7482,17 +7482,17 @@ _081CE424:
 	movs r0, #0
 	bl SetGpuReg
 	adds r0, r4, #0
-	bl sub_081CE328
-	bl sub_081CE59C
+	bl FreeConditionMenuGfx
+	bl SetExitVBlank
 	movs r0, #0xc
 	bl FreePokenavSubstruct
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CE3D4
+	thumb_func_end FreeConditionGraphMenuSubstruct2
 
-	thumb_func_start sub_081CE444
-sub_081CE444: @ 0x081CE444
+	thumb_func_start MonPicGfxSpriteCallback
+MonPicGfxSpriteCallback: @ 0x081CE444
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xc
@@ -7507,10 +7507,10 @@ sub_081CE444: @ 0x081CE444
 	bx r0
 	.align 2, 0
 _081CE460: .4byte 0x00001814
-	thumb_func_end sub_081CE444
+	thumb_func_end MonPicGfxSpriteCallback
 
-	thumb_func_start sub_081CE464
-sub_081CE464: @ 0x081CE464
+	thumb_func_start CreateConditionMonPic
+CreateConditionMonPic: @ 0x081CE464
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7631,10 +7631,10 @@ _081CE568: .4byte 0x0000181C
 _081CE56C: .4byte 0x040000D4
 _081CE570: .4byte 0x80000400
 _081CE574: .4byte 0x00001818
-	thumb_func_end sub_081CE464
+	thumb_func_end CreateConditionMonPic
 
-	thumb_func_start sub_081CE578
-sub_081CE578: @ 0x081CE578
+	thumb_func_start VBlankCB_PokenavConditionGraph
+VBlankCB_PokenavConditionGraph: @ 0x081CE578
 	push {r4, lr}
 	bl sub_081CD3D0
 	adds r4, r0, #0
@@ -7647,19 +7647,19 @@ sub_081CE578: @ 0x081CE578
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CE578
+	thumb_func_end VBlankCB_PokenavConditionGraph
 
-	thumb_func_start sub_081CE59C
-sub_081CE59C: @ 0x081CE59C
+	thumb_func_start SetExitVBlank
+SetExitVBlank: @ 0x081CE59C
 	push {lr}
 	bl SetPokenavVBlankCallback
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081CE59C
+	thumb_func_end SetExitVBlank
 
-	thumb_func_start sub_081CE5A8
-sub_081CE5A8: @ 0x081CE5A8
+	thumb_func_start ToggleGraphData
+ToggleGraphData: @ 0x081CE5A8
 	push {lr}
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -7674,10 +7674,10 @@ _081CE5BE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081CE5A8
+	thumb_func_end ToggleGraphData
 
-	thumb_func_start sub_081CE5C4
-sub_081CE5C4: @ 0x081CE5C4
+	thumb_func_start DoConditionGraphEnterTransition
+DoConditionGraphEnterTransition: @ 0x081CE5C4
 	push {r4, lr}
 	bl sub_081CD3D0
 	adds r4, r0, #0
@@ -7702,10 +7702,10 @@ sub_081CE5C4: @ 0x081CE5C4
 	bx r0
 	.align 2, 0
 _081CE5F8: .4byte 0x030012B0
-	thumb_func_end sub_081CE5C4
+	thumb_func_end DoConditionGraphEnterTransition
 
-	thumb_func_start sub_081CE5FC
-sub_081CE5FC: @ 0x081CE5FC
+	thumb_func_start DoConditionGraphExitTransition
+DoConditionGraphExitTransition: @ 0x081CE5FC
 	push {r4, r5, lr}
 	bl sub_081CD3D0
 	adds r5, r0, #0
@@ -7740,10 +7740,10 @@ _081CE640:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081CE5FC
+	thumb_func_end DoConditionGraphExitTransition
 
-	thumb_func_start sub_081CE648
-sub_081CE648: @ 0x081CE648
+	thumb_func_start GetMonMarkingsData
+GetMonMarkingsData: @ 0x081CE648
 	push {r4, lr}
 	movs r0, #0xc
 	bl GetSubstructPtr
@@ -7763,7 +7763,7 @@ _081CE664:
 	bx r1
 	.align 2, 0
 _081CE66C: .4byte 0x00001828
-	thumb_func_end sub_081CE648
+	thumb_func_end GetMonMarkingsData
 
 	thumb_func_start sub_081CE670
 sub_081CE670: @ 0x081CE670

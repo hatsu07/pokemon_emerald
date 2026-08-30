@@ -158,11 +158,11 @@ sSpriteTemplate_085EF824: @ 0x085EF824
 	.4byte FreeRegionMapSubstruct2
 	.4byte sub_081CC718
 	.4byte sub_081CC7B0
-	.4byte sub_081CD534
-	.4byte sub_081CD58C
-	.4byte sub_081CD5C4
+	.4byte OpenConditionGraphMenu
+	.4byte CreateConditionGraphMenuLoopedTask
+	.4byte IsConditionGraphMenuLoopedTaskActive
 	.4byte sub_081CC900
-	.4byte sub_081CE3D4
+	.4byte FreeConditionGraphMenuSubstruct2
 	.4byte sub_081CE670
 	.4byte sub_081CE710
 	.4byte sub_081CEA64
@@ -172,11 +172,11 @@ sSpriteTemplate_085EF824: @ 0x085EF824
 	.4byte sub_081CEB2C
 	.4byte sub_081CC764
 	.4byte sub_081CC7B0
-	.4byte sub_081CD534
-	.4byte sub_081CD58C
-	.4byte sub_081CD5C4
+	.4byte OpenConditionGraphMenu
+	.4byte CreateConditionGraphMenuLoopedTask
+	.4byte IsConditionGraphMenuLoopedTaskActive
 	.4byte sub_081CC900
-	.4byte sub_081CE3D4
+	.4byte FreeConditionGraphMenuSubstruct2
 	.4byte sub_081CE6CC
 	.4byte sub_081CE710
 	.4byte sub_081CEA9C

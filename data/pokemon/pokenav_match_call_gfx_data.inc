@@ -388,7 +388,7 @@ gPokenavUnk4Data_085F58FC: @ 0x085F58FC
 	.2byte 0x1005, 0x1075, 0x1074, 0x1005, 0x1005, 0x1005, 0x1005, 0x1005
 	.2byte 0x1005, 0x1005, 0x1075, 0x1076, 0x1077, 0x1077, 0x1077, 0x1077
 	.2byte 0x1077, 0x1077, 0x1077, 0x1078
-	@ pret/pokeemerald-jp direct xref for 0x085F5944: pokenav_match_call_gfx.s: sub_081CE118
+	@ pret/pokeemerald-jp direct xref for 0x085F5944: pokenav_match_call_gfx.s: CreateMonMarkingsOrPokeballIndicators
 	.globl gPokenavUnk4Data_085F5944
 gPokenavUnk4Data_085F5944: @ 0x085F5944
 	@ analyzed canonical ROM range 0x085F5944-0x085F5963
@@ -433,11 +433,11 @@ gPokenavUnk4Data_085F5988: @ 0x085F5988
 	.2byte 0x0D01, 0x031C, 0x0F02, 0x0040
 	.4byte NULL
 	.4byte LoopedTask_TransitionMons
-	.4byte sub_081CDA30
+	.4byte LoopedTask_ExitConditionGraphMenu
 	.4byte LoopedTask_MoveCursorNoTransition
-	.4byte sub_081CDD44
-	.4byte sub_081CDE1C
-	.4byte sub_081CDE60
+	.4byte LoopedTask_SlideMonOut
+	.4byte LoopedTask_OpenMonMarkingsWindow
+	.4byte LoopedTask_CloseMonMarkingsWindow
 	@ Resolved pointer table; original ROM range 0x5F59AC..0x5F59BF.
 	.4byte MAP_NUM_ROUTE107
 	.4byte PSR_ABT_MODE
