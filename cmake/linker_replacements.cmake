@@ -468,6 +468,22 @@ string(CONCAT EVENT_OBJECT_SINGLE_MOVEMENT_NEW_PLACEMENT
     "        ${C_BUILD_DIR}/event_object_movement_walk_slow_left_step1.o(.text);\\n"
     "        ${C_BUILD_DIR}/event_object_movement_walk_slow_right_step0.o(.text);\\n"
     "        ${C_BUILD_DIR}/event_object_movement_walk_slow_right_step1.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_normal_diagonal_up_left_step0.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_normal_diagonal_up_left_step1.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_normal_diagonal_up_right_step0.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_normal_diagonal_up_right_step1.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_normal_diagonal_down_left_step0.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_normal_diagonal_down_left_step1.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_normal_diagonal_down_right_step0.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_normal_diagonal_down_right_step1.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_normal_down_step0.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_normal_down_step1.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_normal_up_step0.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_normal_up_step1.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_normal_left_step0.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_normal_left_step1.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_normal_right_step0.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_normal_right_step1.o(.text);\\n"
     "        ${ASM_BUILD_DIR}/event_object_movement_after_set_single_movement_before_init_movement_delay.o(.text);\n        ${C_BUILD_DIR}/event_object_init_movement_delay.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_init_movement_delay_before_init_figure8_sprite.o(.text);\n        ${C_BUILD_DIR}/event_object_init_figure8_sprite.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_init_figure8_sprite.o(.text);")
 replace_linker_text_placement(
     event_object_movement
