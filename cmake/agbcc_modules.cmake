@@ -618,6 +618,21 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_ACRO_WHEELIE_FACE_DIRECTION event_object_
         "MovementAction_AcroWheelieFaceUp_Step0=16"
         "MovementAction_AcroWheelieFaceLeft_Step0=16"
         "MovementAction_AcroWheelieFaceRight_Step0=16")
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_ACRO_POP_END_UNUSED event_object_movement_acro_pop_end_unused
+    SYMBOL_SIZES
+        "MovementAction_AcroPopWheelieDown_Step0=36"
+        "MovementAction_AcroPopWheelieUp_Step0=36"
+        "MovementAction_AcroPopWheelieLeft_Step0=36"
+        "MovementAction_AcroPopWheelieRight_Step0=36"
+        "MovementAction_AcroEndWheelieFaceDown_Step0=36"
+        "MovementAction_AcroEndWheelieFaceUp_Step0=36"
+        "sub_08095388=36"
+        "MovementAction_AcroEndWheelieFaceRight_Step0=36"
+        "MovementAction_UnusedAcroActionDown_Step0=36"
+        "MovementAction_UnusedAcroActionUp_Step0=36"
+        "MovementAction_UnusedAcroActionLeft_Step0=36"
+        "MovementAction_UnusedAcroActionRight_Step0=36")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
