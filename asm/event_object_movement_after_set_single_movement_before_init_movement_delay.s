@@ -2,83 +2,10 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start FaceDirection
-FaceDirection: @ 0x0809327C
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	adds r5, r1, #0
-	lsls r1, r2, #0x18
-	lsrs r1, r1, #0x18
-	bl SetEventObjectDirection
-	adds r0, r4, #0
-	bl ShiftStillEventObjectCoords
-	ldrb r0, [r4, #0x18]
-	lsls r0, r0, #0x1c
-	lsrs r0, r0, #0x1c
-	bl GetMoveDirectionAnimNum
-	adds r2, r0, #0
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	adds r0, r4, #0
-	adds r1, r5, #0
-	bl obj_npc_animation_step
-	adds r2, r5, #0
-	adds r2, #0x2c
-	ldrb r0, [r2]
-	movs r1, #0x40
-	orrs r0, r1
-	strb r0, [r2]
-	movs r0, #1
-	strh r0, [r5, #0x32]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end FaceDirection
 
-	thumb_func_start MovementAction_FaceDown_Step0
-MovementAction_FaceDown_Step0: @ 0x080932C0
-	push {lr}
-	movs r2, #1
-	bl FaceDirection
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end MovementAction_FaceDown_Step0
 
-	thumb_func_start MovementAction_FaceUp_Step0
-MovementAction_FaceUp_Step0: @ 0x080932D0
-	push {lr}
-	movs r2, #2
-	bl FaceDirection
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end MovementAction_FaceUp_Step0
 
-	thumb_func_start MovementAction_FaceLeft_Step0
-MovementAction_FaceLeft_Step0: @ 0x080932E0
-	push {lr}
-	movs r2, #3
-	bl FaceDirection
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end MovementAction_FaceLeft_Step0
 
-	thumb_func_start MovementAction_FaceRight_Step0
-MovementAction_FaceRight_Step0: @ 0x080932F0
-	push {lr}
-	movs r2, #4
-	bl FaceDirection
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end MovementAction_FaceRight_Step0
 
 	thumb_func_start npc_apply_direction
 npc_apply_direction: @ 0x08093300
