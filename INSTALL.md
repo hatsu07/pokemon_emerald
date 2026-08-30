@@ -26,6 +26,37 @@ sudo apt install build-essential git libpng-dev cmake
 
 `build-essential` には `make`, `gcc`, `g++` が含まれます。
 
+### Docker
+
+ホストに Docker がある場合は、同梱の `Dockerfile` でビルド環境を作れます。
+ROM は image に含めず、リポジトリを bind mount して使います。
+
+```sh
+docker build \
+  --build-arg USER_ID="$(id -u)" \
+  --build-arg GROUP_ID="$(id -g)" \
+  -t pokeemerald-jp-build .
+```
+
+以降のビルドは、リポジトリ直下に `baserom.gba` を置いた状態で実行します。
+
+```sh
+docker run --rm \
+  -v "$PWD:$PWD" \
+  -w "$PWD" \
+  pokeemerald-jp-build \
+  sh -lc 'tools/build_deps/build_tools.sh && cmake -S . -B build && cmake --build build --target compare -j"$(nproc)"'
+```
+
+対話シェルに入る場合:
+
+```sh
+docker run --rm -it \
+  -v "$PWD:$PWD" \
+  -w "$PWD" \
+  pokeemerald-jp-build
+```
+
 ### macOS
 
 ```sh

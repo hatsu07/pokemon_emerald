@@ -173,6 +173,21 @@ cmake --build build --target compare -j4
 
 成果物: `build/pokeemerald_jp.gba`
 
+Docker で同じビルド環境を使う場合:
+
+```sh
+docker build \
+  --build-arg USER_ID="$(id -u)" \
+  --build-arg GROUP_ID="$(id -g)" \
+  -t pokeemerald-jp-build .
+
+docker run --rm \
+  -v "$PWD:$PWD" \
+  -w "$PWD" \
+  pokeemerald-jp-build \
+  sh -lc 'tools/build_deps/build_tools.sh && cmake -S . -B build && cmake --build build --target compare -j"$(nproc)"'
+```
+
 ---
 
 ## 将来的な予定
