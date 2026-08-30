@@ -191,13 +191,13 @@ sSpriteTemplate_085EF824: @ 0x085EF824
 	.4byte IsMatchCallLoopedTaskActive
 	.4byte FreeMatchCallSubstruct1
 	.4byte FreeMatchCallSubstruct2
-	.4byte sub_081CF090
-	.4byte sub_081CF108
-	.4byte sub_081CF4A4
-	.4byte sub_081CF514
-	.4byte sub_081CF544
-	.4byte sub_081CF11C
-	.4byte sub_081CF56C
+	.4byte PokenavCallback_Init_MonRibbonList
+	.4byte GetRibbonsMonListCallback
+	.4byte OpenRibbonsMonList
+	.4byte CreateRibbonsMonListLoopedTask
+	.4byte IsRibbonsMonListLoopedTaskActive
+	.4byte FreeRibbonsMonList
+	.4byte FreeRibbonsMonMenu
 	.4byte PokenavCallback_Init_RibbonsSummaryMenu
 	.4byte GetRibbonsSummaryMenuCallback
 	.4byte OpenRibbonsSummaryMenu
@@ -205,10 +205,10 @@ sSpriteTemplate_085EF824: @ 0x085EF824
 	.4byte IsRibbonsSummaryLoopedTaskActive
 	.4byte FreeRibbonsSummaryScreen1
 	.4byte FreeRibbonsSummaryScreen2
-	.4byte sub_081CF0D8
-	.4byte sub_081CF108
-	.4byte sub_081CF4DC
-	.4byte sub_081CF514
-	.4byte sub_081CF544
-	.4byte sub_081CF11C
-	.4byte sub_081CF56C
+	.4byte PokenavCallback_Init_RibbonsMonListFromSummary
+	.4byte GetRibbonsMonListCallback
+	.4byte OpenRibbonsMonListFromRibbonsSummary
+	.4byte CreateRibbonsMonListLoopedTask
+	.4byte IsRibbonsMonListLoopedTaskActive
+	.4byte FreeRibbonsMonList
+	.4byte FreeRibbonsMonMenu

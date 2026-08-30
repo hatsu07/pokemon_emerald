@@ -506,10 +506,10 @@ gPokenavUnk4Data_085F5BC0: @ 0x085F5BC0
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0101, 0x0706, 0x0102, 0x0014
-	.4byte sub_081CF260
-	.4byte sub_081CF300
-	.4byte sub_081CF314
-	@ pret/pokeemerald-jp direct xref for 0x085F5BD4: pokenav_match_call_gfx.s: sub_081CF58C
+	.4byte BuildPartyMonRibbonList
+	.4byte InitBoxMonRibbonList
+	.4byte BuildBoxMonRibbonList
+	@ pret/pokeemerald-jp direct xref for 0x085F5BD4: pokenav_match_call_gfx.s: LoopedTask_OpenRibbonsMonList
 	.globl gPokenavUnk4Data_085F5BD4
 gPokenavUnk4Data_085F5BD4: @ 0x085F5BD4
 	@ analyzed canonical ROM range 0x085F5BD4-0x085F5BF3
@@ -531,7 +531,7 @@ sMonRibbonListFrameTilemap:
 	.if (. - sMonRibbonListFrameTilemap) != 0xC4
 	.error "sMonRibbonListFrameTilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085F5D80: pokenav_match_call_gfx.s: sub_081CF58C
+	@ pret/pokeemerald-jp direct xref for 0x085F5D80: pokenav_match_call_gfx.s: LoopedTask_OpenRibbonsMonList
 	.globl gPokenavUnk4Data_085F5D80
 gPokenavUnk4Data_085F5D80: @ 0x085F5D80
 	@ analyzed canonical ROM range 0x085F5D80-0x085F5D9F
@@ -539,7 +539,7 @@ gPokenavUnk4Data_085F5D80: @ 0x085F5D80
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x0300, 0x367F, 0x7FFF, 0x3DCD, 0x0000, 0x7F65, 0x5560, 0x669F
 	.2byte 0x1072, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085F5DA0: pokenav_match_call_gfx.s: sub_081CF58C
+	@ pret/pokeemerald-jp direct xref for 0x085F5DA0: pokenav_match_call_gfx.s: LoopedTask_OpenRibbonsMonList
 	.globl gPokenavUnk4Data_085F5DA0
 gPokenavUnk4Data_085F5DA0: @ 0x085F5DA0
 	@ analyzed canonical ROM range 0x085F5DA0-0x085F5DA3
@@ -554,11 +554,11 @@ gPokenavUnk4Data_085F5DA4: @ 0x085F5DA4
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x7A, 0x30, 0x00, 0x00
 	.4byte NULL
-	.4byte sub_081CF6D0
-	.4byte sub_081CF738
-	.4byte sub_081CF7A0
-	.4byte sub_081CF808
-	.4byte sub_081CF870
+	.4byte LoopedTask_RibbonsListMoveCursorUp
+	.4byte LoopedTask_RibbonsListMoveCursorDown
+	.4byte LoopedTask_RibbonsListMovePageUp
+	.4byte LoopedTask_RibbonsListMovePageDown
+	.4byte LoopedTask_RibbonsListReturnToMainMenu
 	.4byte sub_081CF8B0
 	@ pret/pokeemerald-jp direct xref for 0x085F5DC4: pokenav_match_call_gfx.s: sub_081CF8E0
 	.globl gPokenavUnk4Data_085F5DC4

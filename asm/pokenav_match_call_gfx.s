@@ -9136,8 +9136,8 @@ _081CF07A:
 _081CF08C: .4byte gText_PokenavMonInfo_Genderless
 	thumb_func_end BufferSearchMonListItem
 
-	thumb_func_start sub_081CF090
-sub_081CF090: @ 0x081CF090
+	thumb_func_start PokenavCallback_Init_MonRibbonList
+PokenavCallback_Init_MonRibbonList: @ 0x081CF090
 	push {r4, lr}
 	movs r0, #9
 	movs r1, #0x20
@@ -9171,10 +9171,10 @@ _081CF0D2:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CF090
+	thumb_func_end PokenavCallback_Init_MonRibbonList
 
-	thumb_func_start sub_081CF0D8
-sub_081CF0D8: @ 0x081CF0D8
+	thumb_func_start PokenavCallback_Init_RibbonsMonListFromSummary
+PokenavCallback_Init_RibbonsMonListFromSummary: @ 0x081CF0D8
 	push {r4, lr}
 	movs r0, #9
 	movs r1, #0x20
@@ -9198,10 +9198,10 @@ _081CF102:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CF0D8
+	thumb_func_end PokenavCallback_Init_RibbonsMonListFromSummary
 
-	thumb_func_start sub_081CF108
-sub_081CF108: @ 0x081CF108
+	thumb_func_start GetRibbonsMonListCallback
+GetRibbonsMonListCallback: @ 0x081CF108
 	push {lr}
 	movs r0, #9
 	bl GetSubstructPtr
@@ -9210,10 +9210,10 @@ sub_081CF108: @ 0x081CF108
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CF108
+	thumb_func_end GetRibbonsMonListCallback
 
-	thumb_func_start sub_081CF11C
-sub_081CF11C: @ 0x081CF11C
+	thumb_func_start FreeRibbonsMonList
+FreeRibbonsMonList: @ 0x081CF11C
 	push {lr}
 	movs r0, #9
 	bl GetSubstructPtr
@@ -9228,10 +9228,10 @@ _081CF130:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081CF11C
+	thumb_func_end FreeRibbonsMonList
 
-	thumb_func_start sub_081CF13C
-sub_081CF13C: @ 0x081CF13C
+	thumb_func_start HandleRibbonsMonListInput_WaitListInit
+HandleRibbonsMonListInput_WaitListInit: @ 0x081CF13C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #4]
@@ -9247,10 +9247,10 @@ _081CF14E:
 	bx r1
 	.align 2, 0
 _081CF158: .4byte 0x081CF15D
-	thumb_func_end sub_081CF13C
+	thumb_func_end HandleRibbonsMonListInput_WaitListInit
 
-	thumb_func_start sub_081CF15C
-sub_081CF15C: @ 0x081CF15C
+	thumb_func_start HandleRibbonsMonListInput
+HandleRibbonsMonListInput: @ 0x081CF15C
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r2, _081CF170
@@ -9321,26 +9321,26 @@ _081CF1D2:
 	bx r1
 	.align 2, 0
 _081CF1D8: .4byte 0x081CF1E5
-	thumb_func_end sub_081CF15C
+	thumb_func_end HandleRibbonsMonListInput
 
-	thumb_func_start sub_081CF1DC
-sub_081CF1DC: @ 0x081CF1DC
+	thumb_func_start RibbonsMonMenu_ReturnToMainMenu
+RibbonsMonMenu_ReturnToMainMenu: @ 0x081CF1DC
 	ldr r0, _081CF1E0
 	bx lr
 	.align 2, 0
 _081CF1E0: .4byte 0x000186A5
-	thumb_func_end sub_081CF1DC
+	thumb_func_end RibbonsMonMenu_ReturnToMainMenu
 
-	thumb_func_start sub_081CF1E4
-sub_081CF1E4: @ 0x081CF1E4
+	thumb_func_start RibbonsMonMenu_ToSummaryScreen
+RibbonsMonMenu_ToSummaryScreen: @ 0x081CF1E4
 	ldr r0, _081CF1E8
 	bx lr
 	.align 2, 0
 _081CF1E8: .4byte 0x000186AD
-	thumb_func_end sub_081CF1E4
+	thumb_func_end RibbonsMonMenu_ToSummaryScreen
 
-	thumb_func_start sub_081CF1EC
-sub_081CF1EC: @ 0x081CF1EC
+	thumb_func_start UpdateMonListBgs
+UpdateMonListBgs: @ 0x081CF1EC
 	push {lr}
 	movs r0, #9
 	bl GetSubstructPtr
@@ -9348,10 +9348,10 @@ sub_081CF1EC: @ 0x081CF1EC
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CF1EC
+	thumb_func_end UpdateMonListBgs
 
-	thumb_func_start sub_081CF1FC
-sub_081CF1FC: @ 0x081CF1FC
+	thumb_func_start GetMonRibbonMonListData
+GetMonRibbonMonListData: @ 0x081CF1FC
 	push {lr}
 	movs r0, #9
 	bl GetSubstructPtr
@@ -9359,10 +9359,10 @@ sub_081CF1FC: @ 0x081CF1FC
 	adds r0, #4
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CF1FC
+	thumb_func_end GetMonRibbonMonListData
 
-	thumb_func_start sub_081CF20C
-sub_081CF20C: @ 0x081CF20C
+	thumb_func_start GetRibbonsMonListCount
+GetRibbonsMonListCount: @ 0x081CF20C
 	push {lr}
 	movs r0, #9
 	bl GetSubstructPtr
@@ -9370,10 +9370,10 @@ sub_081CF20C: @ 0x081CF20C
 	ldrh r0, [r0]
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CF20C
+	thumb_func_end GetRibbonsMonListCount
 
-	thumb_func_start sub_081CF21C
-sub_081CF21C: @ 0x081CF21C
+	thumb_func_start GetMonRibbonSelectedMonData
+GetMonRibbonSelectedMonData: @ 0x081CF21C
 	push {r4, lr}
 	movs r0, #9
 	bl GetSubstructPtr
@@ -9386,10 +9386,10 @@ sub_081CF21C: @ 0x081CF21C
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CF21C
+	thumb_func_end GetMonRibbonSelectedMonData
 
-	thumb_func_start sub_081CF238
-sub_081CF238: @ 0x081CF238
+	thumb_func_start GetRibbonListMenuCurrIndex
+GetRibbonListMenuCurrIndex: @ 0x081CF238
 	push {lr}
 	movs r0, #9
 	bl GetSubstructPtr
@@ -9397,10 +9397,10 @@ sub_081CF238: @ 0x081CF238
 	ldrh r0, [r0, #2]
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CF238
+	thumb_func_end GetRibbonListMenuCurrIndex
 
-	thumb_func_start sub_081CF248
-sub_081CF248: @ 0x081CF248
+	thumb_func_start GetMonRibbonListLoopTaskFunc
+GetMonRibbonListLoopTaskFunc: @ 0x081CF248
 	push {lr}
 	ldr r2, _081CF25C
 	lsls r1, r0, #2
@@ -9411,10 +9411,10 @@ sub_081CF248: @ 0x081CF248
 	bx r1
 	.align 2, 0
 _081CF25C: .4byte 0x085F5BC8
-	thumb_func_end sub_081CF248
+	thumb_func_end GetMonRibbonListLoopTaskFunc
 
-	thumb_func_start sub_081CF260
-sub_081CF260: @ 0x081CF260
+	thumb_func_start BuildPartyMonRibbonList
+BuildPartyMonRibbonList: @ 0x081CF260
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	movs r0, #9
@@ -9472,7 +9472,7 @@ _081CF284:
 	str r0, [sp]
 	adds r0, r6, #0
 	mov r1, sp
-	bl sub_081CF3C0
+	bl InsertRibbonMonListItem
 _081CF2DE:
 	adds r5, #1
 	cmp r5, #5
@@ -9488,10 +9488,10 @@ _081CF2F0: .4byte 0xFFFFFF00
 _081CF2F4: .4byte 0x02024190
 _081CF2F8: .4byte 0xFFFF00FF
 _081CF2FC: .4byte 0x0000FFFF
-	thumb_func_end sub_081CF260
+	thumb_func_end BuildPartyMonRibbonList
 
-	thumb_func_start sub_081CF300
-sub_081CF300: @ 0x081CF300
+	thumb_func_start InitBoxMonRibbonList
+InitBoxMonRibbonList: @ 0x081CF300
 	push {lr}
 	movs r0, #9
 	bl GetSubstructPtr
@@ -9501,10 +9501,10 @@ sub_081CF300: @ 0x081CF300
 	movs r0, #1
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CF300
+	thumb_func_end InitBoxMonRibbonList
 
-	thumb_func_start sub_081CF314
-sub_081CF314: @ 0x081CF314
+	thumb_func_start BuildBoxMonRibbonList
+BuildBoxMonRibbonList: @ 0x081CF314
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -9552,7 +9552,7 @@ _081CF334:
 	str r0, [sp]
 	mov r0, r8
 	mov r1, sp
-	bl sub_081CF3C0
+	bl InsertRibbonMonListItem
 _081CF37A:
 	movs r1, #1
 	add sb, r1
@@ -9590,10 +9590,10 @@ _081CF3B0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CF314
+	thumb_func_end BuildBoxMonRibbonList
 
-	thumb_func_start sub_081CF3C0
-sub_081CF3C0: @ 0x081CF3C0
+	thumb_func_start InsertRibbonMonListItem
+InsertRibbonMonListItem: @ 0x081CF3C0
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r1, #0
@@ -9654,10 +9654,10 @@ _081CF414:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CF3C0
+	thumb_func_end InsertRibbonMonListItem
 
-	thumb_func_start sub_081CF42C
-sub_081CF42C: @ 0x081CF42C
+	thumb_func_start PlayerHasRibbonsMon
+PlayerHasRibbonsMon: @ 0x081CF42C
 	push {r4, r5, r6, lr}
 	movs r5, #0
 _081CF430:
@@ -9719,10 +9719,10 @@ _081CF49E:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CF42C
+	thumb_func_end PlayerHasRibbonsMon
 
-	thumb_func_start sub_081CF4A4
-sub_081CF4A4: @ 0x081CF4A4
+	thumb_func_start OpenRibbonsMonList
+OpenRibbonsMonList: @ 0x081CF4A4
 	push {r4, lr}
 	movs r1, #0x81
 	lsls r1, r1, #4
@@ -9750,10 +9750,10 @@ _081CF4D6:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CF4A4
+	thumb_func_end OpenRibbonsMonList
 
-	thumb_func_start sub_081CF4DC
-sub_081CF4DC: @ 0x081CF4DC
+	thumb_func_start OpenRibbonsMonListFromRibbonsSummary
+OpenRibbonsMonListFromRibbonsSummary: @ 0x081CF4DC
 	push {r4, lr}
 	movs r1, #0x81
 	lsls r1, r1, #4
@@ -9780,10 +9780,10 @@ _081CF50E:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CF4DC
+	thumb_func_end OpenRibbonsMonListFromRibbonsSummary
 
-	thumb_func_start sub_081CF514
-sub_081CF514: @ 0x081CF514
+	thumb_func_start CreateRibbonsMonListLoopedTask
+CreateRibbonsMonListLoopedTask: @ 0x081CF514
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xa
@@ -9804,17 +9804,17 @@ sub_081CF514: @ 0x081CF514
 	.align 2, 0
 _081CF53C: .4byte 0x085F5DA8
 _081CF540: .4byte 0x081CF559
-	thumb_func_end sub_081CF514
+	thumb_func_end CreateRibbonsMonListLoopedTask
 
-	thumb_func_start sub_081CF544
-sub_081CF544: @ 0x081CF544
+	thumb_func_start IsRibbonsMonListLoopedTaskActive
+IsRibbonsMonListLoopedTaskActive: @ 0x081CF544
 	push {lr}
 	movs r0, #0xa
 	bl GetSubstructPtr
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r1}
-	thumb_func_end sub_081CF544
+	thumb_func_end IsRibbonsMonListLoopedTaskActive
 
 	thumb_func_start sub_081CF554
 sub_081CF554: @ 0x081CF554
@@ -9822,8 +9822,8 @@ sub_081CF554: @ 0x081CF554
 	.align 2, 0
 	thumb_func_end sub_081CF554
 
-	thumb_func_start sub_081CF558
-sub_081CF558: @ 0x081CF558
+	thumb_func_start GetRibbonsMonCurrentLoopedTaskActive
+GetRibbonsMonCurrentLoopedTaskActive: @ 0x081CF558
 	push {lr}
 	movs r0, #0xa
 	bl GetSubstructPtr
@@ -9832,10 +9832,10 @@ sub_081CF558: @ 0x081CF558
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CF558
+	thumb_func_end GetRibbonsMonCurrentLoopedTaskActive
 
-	thumb_func_start sub_081CF56C
-sub_081CF56C: @ 0x081CF56C
+	thumb_func_start FreeRibbonsMonMenu
+FreeRibbonsMonMenu: @ 0x081CF56C
 	push {r4, lr}
 	movs r0, #0xa
 	bl GetSubstructPtr
@@ -9848,10 +9848,10 @@ sub_081CF56C: @ 0x081CF56C
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CF56C
+	thumb_func_end FreeRibbonsMonMenu
 
-	thumb_func_start sub_081CF58C
-sub_081CF58C: @ 0x081CF58C
+	thumb_func_start LoopedTask_OpenRibbonsMonList
+LoopedTask_OpenRibbonsMonList: @ 0x081CF58C
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -9915,7 +9915,7 @@ _081CF61C:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081CF6C2
-	bl sub_081CF1EC
+	bl UpdateMonListBgs
 	cmp r0, #0
 	beq _081CF6C2
 	movs r0, #1
@@ -9989,10 +9989,10 @@ _081CF6C8:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CF58C
+	thumb_func_end LoopedTask_OpenRibbonsMonList
 
-	thumb_func_start sub_081CF6D0
-sub_081CF6D0: @ 0x081CF6D0
+	thumb_func_start LoopedTask_RibbonsListMoveCursorUp
+LoopedTask_RibbonsListMoveCursorUp: @ 0x081CF6D0
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xa
@@ -10049,10 +10049,10 @@ _081CF732:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CF6D0
+	thumb_func_end LoopedTask_RibbonsListMoveCursorUp
 
-	thumb_func_start sub_081CF738
-sub_081CF738: @ 0x081CF738
+	thumb_func_start LoopedTask_RibbonsListMoveCursorDown
+LoopedTask_RibbonsListMoveCursorDown: @ 0x081CF738
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xa
@@ -10109,10 +10109,10 @@ _081CF79A:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CF738
+	thumb_func_end LoopedTask_RibbonsListMoveCursorDown
 
-	thumb_func_start sub_081CF7A0
-sub_081CF7A0: @ 0x081CF7A0
+	thumb_func_start LoopedTask_RibbonsListMovePageUp
+LoopedTask_RibbonsListMovePageUp: @ 0x081CF7A0
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xa
@@ -10169,10 +10169,10 @@ _081CF802:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CF7A0
+	thumb_func_end LoopedTask_RibbonsListMovePageUp
 
-	thumb_func_start sub_081CF808
-sub_081CF808: @ 0x081CF808
+	thumb_func_start LoopedTask_RibbonsListMovePageDown
+LoopedTask_RibbonsListMovePageDown: @ 0x081CF808
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xa
@@ -10229,10 +10229,10 @@ _081CF86A:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CF808
+	thumb_func_end LoopedTask_RibbonsListMovePageDown
 
-	thumb_func_start sub_081CF870
-sub_081CF870: @ 0x081CF870
+	thumb_func_start LoopedTask_RibbonsListReturnToMainMenu
+LoopedTask_RibbonsListReturnToMainMenu: @ 0x081CF870
 	push {lr}
 	cmp r0, #0
 	beq _081CF87C
@@ -10265,7 +10265,7 @@ _081CF8AA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CF870
+	thumb_func_end LoopedTask_RibbonsListReturnToMainMenu
 
 	thumb_func_start sub_081CF8B0
 sub_081CF8B0: @ 0x081CF8B0
@@ -10308,7 +10308,7 @@ sub_081CF8E0: @ 0x081CF8E0
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	bl PutWindowTilemap
-	bl sub_081CF20C
+	bl GetRibbonsMonListCount
 	adds r1, r0, #0
 	ldr r4, _081CF950
 	adds r0, r4, #0
@@ -10388,15 +10388,15 @@ _081CF9A0: .4byte 0x02021C40
 sub_081CF9A4: @ 0x081CF9A4
 	push {r4, lr}
 	sub sp, #0x18
-	bl sub_081CF1FC
+	bl GetMonRibbonMonListData
 	str r0, [sp]
-	bl sub_081CF20C
+	bl GetRibbonsMonListCount
 	mov r1, sp
 	movs r4, #0
 	strh r0, [r1, #4]
 	movs r0, #4
 	strb r0, [r1, #8]
-	bl sub_081CF238
+	bl GetRibbonListMenuCurrIndex
 	mov r1, sp
 	strh r0, [r1, #6]
 	movs r0, #0xe
