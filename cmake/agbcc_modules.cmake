@@ -575,6 +575,14 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_REVEAL_TRAINER event_object_movement_reve
     SYMBOL_SIZES
         "MovementAction_RevealTrainer_Step0=68"
         "MovementAction_RevealTrainer_Step1=32")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_BREAK_OBSTACLES event_object_movement_break_obstacles
+    SYMBOL_SIZES
+        "MovementAction_RockSmashBreak_Step0=28"
+        "MovementAction_RockSmashBreak_Step1=36"
+        "MovementAction_RockSmashBreak_Step2=60"
+        "MovementAction_CutTree_Step0=28"
+        "MovementAction_CutTree_Step1=36"
+        "MovementAction_CutTree_Step2=60")
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
