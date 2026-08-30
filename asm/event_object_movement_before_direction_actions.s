@@ -10356,17 +10356,13 @@ sub_08091648: @ 0x08091648
 	ldr r2, [r2]
 	bl _call_via_r2
 	lsls r0, r0, #0x18
-	thumb_func_end sub_08091648
-
-	thumb_func_start MovementAction_WalkSlowDiagonalUpLeft_Step1
-MovementAction_WalkSlowDiagonalUpLeft_Step1: @ 0x0809165C
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08091664: .4byte 0x084E5E7C
-	thumb_func_end MovementAction_WalkSlowDiagonalUpLeft_Step1
+	thumb_func_end sub_08091648
 
 	thumb_func_start MovementType_WalkSequenceDownLeftUpRight_Step1
 MovementType_WalkSequenceDownLeftUpRight_Step1: @ 0x08091668

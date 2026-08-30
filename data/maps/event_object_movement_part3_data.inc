@@ -952,6 +952,8 @@ sMovementActionFuncs_FaceLeft: @ 0x084E632C
 sMovementActionFuncs_FaceRight: @ 0x084E6334
 	.4byte MovementAction_FaceRight_Step0
 	.4byte MovementAction_PauseSpriteAnim
+	.globl gDirectionAnimFuncTable
+	gDirectionAnimFuncTable:
 	.4byte GetMoveDirectionAnimNum
 	.4byte GetMoveDirectionFastAnimNum
 	.4byte GetMoveDirectionFastAnimNum
@@ -959,7 +961,7 @@ sMovementActionFuncs_FaceRight: @ 0x084E6334
 	.4byte GetMoveDirectionFastestAnimNum
 sMovementActionFuncs_WalkSlowDiagonalUpLeft: @ 0x084E6350
 	.4byte MovementAction_WalkSlowDiagonalUpLeft_Step0
-	.4byte sub_08093554
+	.4byte MovementAction_WalkSlowDiagonalUpLeft_Step1
 	.4byte MovementAction_PauseSpriteAnim
 sMovementActionFuncs_WalkSlowDiagonalUpRight: @ 0x084E635C
 	.4byte MovementAction_WalkSlowDiagonalUpRight_Step0

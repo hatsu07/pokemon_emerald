@@ -444,7 +444,16 @@ string(CONCAT EVENT_OBJECT_SINGLE_MOVEMENT_NEW_PLACEMENT
     ${C_BUILD_DIR}/event_object_movement_exec_held_action.o(.text);
     ${C_BUILD_DIR}/event_object_movement_exec_single_action.o(.text);\\n"
     "        ${C_BUILD_DIR}/event_object_set_single_movement.o(.text);\\n"
-    ${C_BUILD_DIR}/event_object_movement_face_direction.o(.text);
+    "        ${C_BUILD_DIR}/event_object_movement_face_direction.o(.text);\n"
+    "        ${C_BUILD_DIR}/event_object_movement_npc_apply_direction.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_do_go_anim.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_start_running_anim.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_ministep_stop_on_arrival.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_init_walk_slow_npc.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_init_walk_slow.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_slow_update.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_slow_diagonal_up_left_step0.o(.text);\\n"
+    "        ${C_BUILD_DIR}/event_object_movement_walk_slow_diagonal_up_left_step1.o(.text);\\n"
     "        ${ASM_BUILD_DIR}/event_object_movement_after_set_single_movement_before_init_movement_delay.o(.text);\n        ${C_BUILD_DIR}/event_object_init_movement_delay.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_init_movement_delay_before_init_figure8_sprite.o(.text);\n        ${C_BUILD_DIR}/event_object_init_figure8_sprite.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_init_figure8_sprite.o(.text);")
 replace_linker_text_placement(
     event_object_movement
