@@ -76,7 +76,10 @@
 
 ## グラフィックデータ
 
-ポケモン画像・パレット・アイコンは `data/pokemon/`、ボール画像テーブルは `data/pokeball/` に構造化されています。その他のグラフィックは主に `data/rodata/*.inc` の未構造化領域に残っています。
+ポケモン画像・パレット・アイコンは `data/pokemon/`、ボール画像テーブルは
+`data/pokeball/` に構造化されています。画像化できたraw LZ77タイルは
+`graphics/lz77_raw/*.png` に移行済みです。その他のグラフィックは
+`graphics/**`、`data/**/*.inc`、またはexact復元用の生成経路に残っています。
 
 ### グラフィック種別
 
@@ -87,6 +90,7 @@
 | パレット | 16色/256色 | 色定義 |
 | 背景 | 4bpp/8bpp タイルマップ | 戦闘背景・タイトル画面 |
 | ウィンドウ | 4bpp タイル | メニュー・メッセージボックス |
+| raw LZ77画像 | 4bpp tiled PNG | `graphics/lz77_raw/` の意味名PNGから exact LZ77 を生成 |
 
 ### グラフィックツール
 
@@ -94,10 +98,14 @@
 
 | ツール | 用途 |
 |---|---|
-| `tools/gbagfx/` | GBA用グラフィック変換（expansion側で利用） |
+| `tools/gbagfx/` | GBA用グラフィック変換 |
 | `tools/preproc/preproc` | テキスト・制御コードのバイナリ変換 |
+| `tools/png_to_gba_indexed.py` | インデックスカラーPNGをGBA 4bpp/8bpp rawへ変換 |
+| `tools/gba_graphics.py` | GBAタイル/パレット変換の共通処理 |
 
 将来的には Porymap（マップエディタ）や Porytiles（タイルエディタ）の日本語版対応を予定しています。
+
+raw LZ77画像の現状は [graphics_assets.md](graphics_assets.md) を参照してください。
 
 ---
 

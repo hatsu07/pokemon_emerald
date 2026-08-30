@@ -130,14 +130,19 @@
   - [x] トレーナー、野生出現、ひみつきちのもようがえ、ボール画像テーブル
 - [x] `.rodata` 冒頭の機能別分割（`data/rodata/*.inc`）
 - [x] ダミーウィンドウテンプレートの構造化（`sDummyWindowTemplate`、`0x0829BEB0`、8バイト）
+- [x] BGM/SEの資産化（`audio/songs/<song_id>/song.json`、`preview.mid`、`studio.mid`、曲別 `.sf2`）
+- [x] DirectSound波形のWAV化（`audio/direct_sound/**/*.wav`）
+- [x] 全マップHTML生成（`map_layout_editor/`）
+- [x] 画像化可能なraw LZ77タイルのPNG化（`graphics/lz77_raw/*.png`）
 
 ### Phase 3 - Modding
 
-- [ ] C化・論理編集しやすい構成
+- [ ] gameplay/application ASM の matching C 化
 - [ ] マップ / イベント追加基盤
 - [ ] ポケモン・技・アイテム等のデータ編集基盤
+- [ ] 新規BGM/SEの `mode=authored` 追加経路
 
-**最新更新**: 2026-08-10
+**最新更新**: 2026-08-30
 
 - Phase 1 (Matching) 完了
 - SHA-1: `d7cf8f156ba9c455d164e1ea780a6bf1945465c2`（オリジナルと一致）
@@ -146,6 +151,9 @@
 - **rodata テキスト/データの分割・構造化完了**: `data/` 以下に戦闘・コンテスト・クレジット・アイテム・マップ・メニュー・技・ポケモン・リボンデータを分割・構造化
 - **主要ゲームデータを構造化**: `data/pokemon/`、`data/moves/`、`data/items/`、`data/abilities/`、`data/trainers/`、`data/wild_encounters/`、`data/decorations/`、`data/pokeball/` に編集可能な定義を配置
 - **`.rodata` 冒頭の機能別分割**: 旧 `data/rodata.inc` 相当の冒頭データを `data/rodata/main.inc`、`window.inc`、`text.inc`、`fonts.inc`、`sprite.inc` などへ分割。`sDummyWindowTemplate` は `.incbin` を使わない8バイトのフィールド定義に変換
+- **音源資産化**: export済みBGM/SE 478件を `audio/songs/` に統一し、DirectSound波形493件を `.wav` 化
+- **マップ編集補助**: 全マップHTMLを `map_layout_editor/` に生成し、マップチップ、進入値、Z coord/高さを確認可能
+- **画像資産化**: 画像化可能なraw LZ77タイル35件を `graphics/lz77_raw/*.png` に移行
 - テキスト編集方法は [docs/text_editing.md](docs/text_editing.md) に集約
 - ハック手順は [docs/hacking.md](docs/hacking.md) に集約
 

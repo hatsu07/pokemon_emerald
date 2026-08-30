@@ -63,17 +63,21 @@ cmake --build build --target compare --parallel
 
 ## 2. 個別抽出（旧方式・参考）
 
-Expansionのスクリプトから特定のテキストを抽出し、incbinブロックを分割して組み込む手順です。
+任意の外部スクリプト資料から特定のテキストを抽出し、
+incbinブロックを分割して組み込む旧手順です。
+現在の通常作業では、まず `data/text/generated/manifest.json` と
+`data/text/rom_text_layout.json` を使います。
 
 ### ツール
 
 #### 2.1 extract_texts.py
 
-Expansionのscripts.incからテキストを抽出し、日本版ROMで位置を特定して`.string`形式で出力します。
+外部の `scripts.inc` からテキストを抽出し、日本版ROMで位置を特定して
+`.string` 形式で出力します。外部資料の固定パスは repo に含まれません。
 
 ```bash
 python3 tools/extract_texts.py \
-  --expansion-scripts PokeEm-expansion-CanuseJP/data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc \
+  --expansion-scripts /path/to/external/scripts.inc \
   --rom baserom.gba \
   --charmap data/charmap/charmap.txt \
   --preproc tools/preproc/preproc \
@@ -134,19 +138,21 @@ python3 tools/verify_matching.py \
 
 ツールを使用しない場合の手動手順：
 
-#### ステップ1: Expansionスクリプトからテキストを抽出
+#### ステップ1: ROM内の参照元からテキストを特定
 
-`PokeEm-expansion-CanuseJP/data/maps/[マップ名]/scripts.inc` を開き、テキストラベルを探します。
+`data/event_scripts.s`、`data/text/generated/manifest.json`、または
+`data/text/rom_text_layout.json` から対象ラベルとROM範囲を探します。
 
 例:
 ```asm
 LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork:
-	.string "{JPN}え? オダマキはかせ?\p..."
+	.string "え? オダマキはかせ?\p..."
 ```
 
-#### ステップ2: {JPN}プレフィックスを除去
+#### ステップ2: 外部資料由来の制御コードを確認
 
-日本版オリジナルROMでは `{JPN}` (FC 15) プレフィックスは使われていないため、これを除去します。
+日本版オリジナルROMでは `{JPN}` (FC 15) プレフィックスは使われていないため、
+外部資料に含まれる場合は除去します。
 
 ```asm
 # 変更前

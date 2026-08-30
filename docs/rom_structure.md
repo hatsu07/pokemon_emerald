@@ -12,7 +12,9 @@
 > `data/text/rom_text_layout.json` に保存されています。また、抽出器 `tools/extract_all_text.py`
 > により常に再現可能なため、個別の incbin 分割作業は不要になりました。
 >
-> 2026-08-03現在、`.rodata` の主要ゲームデータと冒頭部分も用途別の `.inc` に構造化されています。
+> 2026-08-30現在、`.rodata` の主要ゲームデータと冒頭部分も用途別の `.inc` に構造化されています。
+> また、export済みBGM/SE、DirectSound波形、raw LZ77画像、マップHTMLも
+> 専用ディレクトリで管理されています。
 
 このドキュメントは、日本版『ポケットモンスター エメラルド』（pokeemerald-jp）のROM構造を説明します。
 
@@ -188,6 +190,10 @@
 | `data/wild_encounters/` | 通常・大量発生・バトルピラミッドの野生出現 |
 | `data/decorations/` | もようがえデータ・説明・タイル |
 | `data/pokeball/` | ボール画像テーブル |
+| `audio/songs/` | export済みBGM/SEの exact song asset |
+| `audio/direct_sound/` | DirectSound波形WAV |
+| `graphics/lz77_raw/` | raw LZ77由来の意味名PNG |
+| `map_layout_editor/` | 全マップHTML確認/編集ビュー |
 
 これらは元のアドレス、エントリ幅、配置順を維持するアセンブリ定義です。編集時は各マクロのエントリサイズを変えず、最後に `cmake --build build --target compare` で一致を確認します。
 
@@ -198,3 +204,6 @@
 - [hacking.md](hacking.md) - ハックガイド・ファイル対応表
 - [text_editing.md](text_editing.md) - 日本語テキスト編集
 - [text_extraction_guide.md](text_extraction_guide.md) - テキスト抽出ガイド
+- [bgm_assets.md](bgm_assets.md) - BGM/SE資産化方針
+- [graphics_assets.md](graphics_assets.md) - 画像資産化方針
+- [map_layout_editing.md](map_layout_editing.md) - マップHTML編集

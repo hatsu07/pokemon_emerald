@@ -2,7 +2,10 @@
 
 日本版『ポケットモンスター エメラルド』デコンパイル（pokeemerald-jp）で、**どのファイルを直すとゲーム内の何が変わるか**をまとめたドキュメントです。
 
-現状は Phase 2 の途中です。多くのデータはまだ `baserom.gba` からの `.incbin` で、テキスト化・C化が進んだ箇所から編集しやすくなります。
+現状は matching C と資産化の途中です。主要データ、通常テキスト、
+export済みBGM/SE、マップ確認HTML、画像化できたraw LZ77タイルは
+編集しやすい入口に移行済みです。未移行のASMや非画像rawデータは、
+ROM一致を保ちながら段階的に semanticize します。
 
 ---
 
@@ -23,7 +26,7 @@ cmake --build build --parallel
 
 ---
 
-## 現在の進捗（2026-08-03）
+## 現在の進捗（2026-08-30）
 
 ### 完了した内容
 
@@ -37,13 +40,18 @@ cmake --build build --parallel
 - **rodata データの分割・構造化完了**：`data/text/rodata/` 以下に戦闘・コンテスト・クレジット・アイテム・マップ・メニュー・技・ポケモン・リボンデータを分割・構造化。
 - **主要ゲームデータを構造化**：ポケモン、技、アイテム、特性、トレーナー、野生出現、もようがえ、ボール画像テーブルを用途別の `.inc` に分離した。
 - **`.rodata` 冒頭を機能別に分割**：`data/rodata/*.inc` に `main`、`window`、`text`、`fonts`、`sprite` などを分離した。`sDummyWindowTemplate`（`0x0829BEB0`）は8バイトのフィールド定義になり、`baserom.gba` への依存を除去した。
+- **BGM/SEを資産化**：export済み478曲を `audio/songs/<song_id>/song.json`、`preview.mid`、`studio.mid`、曲別 `.sf2`、`track_map.json` で管理する。
+- **DirectSound波形をWAV化**：493件を `audio/direct_sound/**/*.wav` から生成する。
+- **マップ確認/編集HTMLを追加**：全マップ分のHTMLを `map_layout_editor/` に置き、メタタイル、進入値、Z coord/高さを確認できる。
+- **raw LZ77画像をPNG化**：画像として往復可能な35件を `graphics/lz77_raw/*.png` に移行し、非画像の `08912744.u8` だけを `.u8` として残した。
+- **matching C化を継続**：`src/*.c` は111ファイル。隣接配置できる小断片は結合済みで、ASMを挟む断片は分割を維持する。
 - テキスト編集方法は [text_editing.md](text_editing.md) に集約。
 
 ### 次の作業
 
-1. 各種データのC化・編集しやすい構成への移行
-2. マップ / イベント追加基盤の構築
-3. ポケモン・技・アイテム等のデータ編集基盤の構築
+1. gameplay/application ASM の matching C 化
+2. 残るraw資産の semanticize と編集可能形式への移行
+3. `mode=authored` による新規BGM/SE追加経路の整備
 
 ---
 
@@ -115,7 +123,13 @@ build/pokeemerald_jp.gba
 | `data/text/generated/manifest.json` | 抽出テキストのマニフェスト | ラベル・ROMアドレス・元バイト長・検証根拠を格納 |
 | `data/text/rom_text_layout.json` | ROMテキストレイアウト定義 | 再生成に必要なラベル・範囲情報 |
 | `data/charmap/charmap.txt` | 日本語文字コード表 | `.string` 編集の前提 |
-| `docs/bgm_assets.md` | BGM資産化方針 | 既存BGMのexact復元と新規BGM追加を同じ形で管理する方針 |
+| `audio/songs/` | BGM/SEの資産化ソース | `song.json` から exact M4A include を生成 |
+| `audio/direct_sound/` | DirectSound波形 | `.wav` からM4A用サンプル `.bin` を生成 |
+| `graphics/lz77_raw/` | raw LZ77由来の画像 | 意味名PNGと `lz77_raw_images.tsv` から exact LZ77 を生成 |
+| `map_layout_editor/` | 全マップHTML | マップチップ、進入値、Z coord/高さの確認 |
+| `docs/bgm_assets.md` | BGM/SE資産化方針 | 既存BGM/SEのexact復元と新規曲追加を同じ形で管理する方針 |
+| `docs/graphics_assets.md` | 画像資産化方針 | 画像化済みraw LZ77と残すべき非画像rawの扱い |
+| `docs/map_layout_editing.md` | マップHTML編集 | マップチップ/メタタイル属性確認HTMLの使い方 |
 | `constants/` | 定数定義 | 今後のシンボル化で参照される |
 | `ld_script_jp.txt` | リンカスクリプト（配置） | セクション順・アドレス配置 |
 | `funcmap_jp.txt` | 関数名↔アドレス対応 | 解析・改変箇所の特定に使う |
@@ -126,7 +140,6 @@ build/pokeemerald_jp.gba
 | | `tools/verify_matching.py` | 旧・マッチング検証ツール（単発調査用） |
 | `baserom.gba` | オリジナルROM（配布しない） | `.incbin` の元データ |
 | `build/pokeemerald_jp.gba` | ビルド成果物 | エミュレータで起動するROM |
-| `PokeEm-expansion-CanuseJP/` | 参考用（日本語対応expansion） | 将来の拡張の参考。本ビルドには未統合 |
 
 ---
 
@@ -210,7 +223,8 @@ Phase 3 で C・JSON・Porymap 連携を目指します。
 |---|---|
 | スクリプト／マップデータは主に `.incbin` | イベントスクリプトのテキスト化、Porymap 対応 |
 
-`data/event_scripts.s` が入り口です。オダマキ文言以外はまだバイナリ塊が多いです。
+`data/event_scripts.s` が入り口です。マップの見た目と属性確認は
+[map_layout_editing.md](map_layout_editing.md) と `map_layout_editor/` を参照してください。
 
 ### 6. グラフィック・フォントを変える
 
@@ -219,8 +233,11 @@ Phase 3 で C・JSON・Porymap 連携を目指します。
 | ポケモン前後画像・パレット・アイコン | `data/pokemon/mon_*`、`data/pokemon/icon_table.inc` |
 | ボール画像テーブル | `data/pokeball/ball_sprite_tables.inc` |
 | 文字幅・字形 | `data/rodata/fonts.inc`（未構造化部分は `.incbin`） |
-| その他の画像・タイル | `data/rodata/*.inc` などの未構造化領域 |
-| 参考ツール | `tools/gbagfx/`（expansion 側で利用される系統） |
+| raw LZ77由来の画像 | `graphics/lz77_raw/*.png` |
+| その他の画像・タイル | `graphics/**`、`data/**/*.inc` の未移行領域 |
+| 変換ツール | `tools/gbagfx/`、`tools/png_to_gba_indexed.py`、`tools/gba_graphics.py` |
+
+詳細は [graphics_assets.md](graphics_assets.md) を参照。
 
 ---
 
@@ -273,7 +290,7 @@ Phase 3 で C・JSON・Porymap 連携を目指します。
 | 元データ | `event_scripts.s` の `EventScript_JP_081E27F7` incbin ブロック（`0x1e27f7`, `0xaab6`バイト） |
 | 新ファイル | `data/text/littleroot_town.inc` |
 | シンボル | `gText_LittlerootTown_FatMan_*`, `gText_LittlerootTown_Boy_*`, `gText_LittlerootTown_Twin_*` |
-| テキスト参照元 | `PokeEm-expansion-CanuseJP/data/maps/LittlerootTown/scripts.inc` |
+| テキスト参照元 | 現在は repo 内の `data/text/littleroot_town.inc` と `data/event_scripts.s` |
 
 `EventScript_JP_081E27F7` ブロックは以下のように分割済み：
 
@@ -412,12 +429,9 @@ cat rom_jp.sha1
 | `{JPN}` | `FC 15` | **Expansion用。日本版オリジナルROMでは使用されていない** |
 | `\p` | `FB` | ≠ `FC 09`（英語版と異なる）。日本版は `FB` |
 
-**重要：** Expansion (`PokeEm-expansion-CanuseJP`) の `scripts.inc` にある `.string` は
-`{JPN}` プレフィックスが付いているが、**日本版オリジナルROMにはこのプレフィックスが存在しない**。
-テキスト化する際は `{JPN}` を除去した形で記述すること。
-
-Expansion のテキストはテキスト内容の参照として使えるが、バイト列は日本版オリジナルと異なる。
-オリジナルのバイト列は必ず `baserom.gba` から直接確認すること。
+**重要：** 日本版オリジナルROMでは `{JPN}` プレフィックスを使わない。
+外部資料の `.string` に `{JPN}` が付いている場合でも、repo 内へ取り込むときは
+必ず `baserom.gba` 由来のバイト列と照合すること。
 
 ### charmap の特殊な点
 

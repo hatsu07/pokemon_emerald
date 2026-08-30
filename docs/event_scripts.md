@@ -275,4 +275,3 @@ MapName_EventScript_Sign::
 - [rom_structure.md](rom_structure.md) - ROM構造ドキュメント
 - [text_extraction_guide.md](text_extraction_guide.md) - テキスト抽出ガイド
 - [hacking.md](hacking.md) - ハックガイド
-- [PokeEm-expansion-CanuseJP/data/maps/](../PokeEm-expansion-CanuseJP/data/maps/) - Expansion スクリプト（参考）
