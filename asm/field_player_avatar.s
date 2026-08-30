@@ -2689,8 +2689,8 @@ GetPlayerAvatarGraphicsIdByStateIdAndGender: @ 0x0808B6A0
 _0808B6B4: .4byte gFieldPlayerAvatarData_0846F908
 	thumb_func_end GetPlayerAvatarGraphicsIdByStateIdAndGender
 
-	thumb_func_start sub_0808B6B8
-sub_0808B6B8: @ 0x0808B6B8
+	thumb_func_start GetRivalAvatarGraphicsIdByStateIdAndGender
+GetRivalAvatarGraphicsIdByStateIdAndGender: @ 0x0808B6B8
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -2702,7 +2702,7 @@ sub_0808B6B8: @ 0x0808B6B8
 	bx lr
 	.align 2, 0
 _0808B6CC: .4byte gFieldPlayerAvatarData_0846F918
-	thumb_func_end sub_0808B6B8
+	thumb_func_end GetRivalAvatarGraphicsIdByStateIdAndGender
 
 	thumb_func_start GetFRLGAvatarGraphicsIdByGender
 GetFRLGAvatarGraphicsIdByGender: @ 0x0808B6D0
@@ -2735,7 +2735,7 @@ GetPlayerAvatarGraphicsIdByStateId: @ 0x0808B6F0
 	lsrs r0, r0, #0x18
 	ldr r1, _0808B708
 	ldrb r1, [r1, #7]
-	bl sub_0808B6B8
+	bl GetRivalAvatarGraphicsIdByStateIdAndGender
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r1}
@@ -3102,7 +3102,7 @@ InitPlayerAvatar: @ 0x0808B944
 	strb r0, [r1]
 	movs r0, #0
 	mov r1, r8
-	bl sub_0808B6B8
+	bl GetRivalAvatarGraphicsIdByStateIdAndGender
 	mov r1, sp
 	movs r3, #0
 	strb r0, [r1, #1]

@@ -478,7 +478,7 @@ gPlayerAvatarGraphicsIdsByStateAndGender: @ 0x0846F908
 	.byte 0x89, 0x8A
 	@ state 7: unused/dummy
 	.byte 0xBF, 0xC0
-	@ pret/pokeemerald-jp direct xref for 0x0846F918: field_player_avatar.s: sub_0808B6B8
+	@ pret/pokeemerald-jp direct xref for 0x0846F918: field_player_avatar.s: GetRivalAvatarGraphicsIdByStateIdAndGender
 	.globl gFieldPlayerAvatarData_0846F918
 gFieldPlayerAvatarData_0846F918: @ 0x0846F918
 gPlayerAvatarGraphicsIdsByStateAndSaveGender: @ 0x0846F918
