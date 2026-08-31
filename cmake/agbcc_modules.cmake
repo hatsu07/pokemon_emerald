@@ -862,6 +862,11 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_NPC_MINISTEP event_object_movement_npc_mi
         "obj_npc_ministep=104"
         "SetWalkSlowSpriteData=16"
         "UpdateWalkSlowAnim=60")
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIGURE8_OFFSETS event_object_movement_figure8_offsets
+    SYMBOL_SIZES
+        "GetFigure8YOffset=20"
+        "GetFigure8XOffset=20")
 add_agbcc_module(EVENT_OBJECT_INIT_FIGURE8_SPRITE event_object_init_figure8_sprite)
 # END MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
 
