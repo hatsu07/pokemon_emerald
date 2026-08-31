@@ -1698,6 +1698,7 @@ sMiniStepCallbackSequence_2Frames: @ 0x084E6BA0
 	@ pret/pokeemerald-jp direct xref for 0x084E6BA8: event_object_movement.s: obj_npc_ministep
 	.globl gEventObjectMovementData_084E6BA8
 gEventObjectMovementData_084E6BA8:
+	.globl gMiniStepCallbackSequencesByDurationSlot
 gMiniStepCallbackSequencesByDurationSlot: @ 0x084E6BA8
 	@ Indexed by the duration slot in obj_npc_ministep.
 	.4byte sMiniStepCallbackSequence_16Frames
@@ -1708,6 +1709,7 @@ gMiniStepCallbackSequencesByDurationSlot: @ 0x084E6BA8
 	@ pret/pokeemerald-jp direct xref for 0x084E6BBC: event_object_movement.s: obj_npc_ministep
 	.globl gEventObjectMovementData_084E6BBC
 gEventObjectMovementData_084E6BBC:
+	.globl gMiniStepDurations
 gMiniStepDurations: @ 0x084E6BBC
 	.2byte 16, 8, 6, 4, 2
 	@ pret/pokeemerald-jp direct xref for 0x084E6BC6: event_object_movement.s: GetFigure8XOffset
