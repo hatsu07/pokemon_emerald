@@ -935,6 +935,23 @@ add_agbcc_module(EVENT_OBJECT_INIT_FIGURE8_SPRITE event_object_init_figure8_spri
 # END MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
+add_agbcc_module(FIELD_EFFECT_SCRIPT_INTERPRETER field_effect_script_interpreter
+    SYMBOL_SIZES
+        "FieldEffectStart=72"
+        "FieldEffectCmd_loadtiles=20"
+        "FieldEffectCmd_loadfadedpal=20"
+        "FieldEffectCmd_loadpal=20"
+        "FieldEffectCmd_callnative=20"
+        "FieldEffectCmd_end=4"
+        "FieldEffectCmd_loadgfx_callnative=40"
+        "FieldEffectCmd_loadtiles_callnative=36"
+        "FieldEffectCmd_loadfadedpal_callnative=36"
+        "FieldEffectScript_ReadWord=24"
+        "FieldEffectScript_LoadTiles=48"
+        "FieldEffectScript_LoadFadedPalette=40"
+        "FieldEffectScript_LoadPalette=24"
+        "FieldEffectScript_CallNative=28")
+
 add_agbcc_module(FIELD_EFFECT_POKEBALL_GLOW_EFFECT5 field_effect_pokeball_glow_effect5)
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
