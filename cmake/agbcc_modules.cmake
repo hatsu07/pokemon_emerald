@@ -779,6 +779,25 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_SUBPRIORITY_FRONTIER event_object_movemen
         "EventObjectUpdateSubpriority=28"
         "AreZCoordsCompatible=32")
 
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_REFLECTION_WRAPPERS event_object_movement_ground_effect_reflection_wrappers
+    SYMBOL_SIZES
+        "GroundEffect_WaterReflection=12"
+        "GroundEffect_IceReflection=12"
+        "GroundEffect_FlowingWater=16")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_TRACKS_NONE event_object_movement_ground_effect_tracks_none
+    SYMBOL_SIZES
+        "DoTracksGroundEffect_None=4")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_RIPPLE_PUDDLE_SANDHEAP event_object_movement_ground_effect_ripple_puddle_sandheap
+    SYMBOL_SIZES
+        "EventObjectMovement_GroundEffect_Ripple=12"
+        "GroundEffect_StepOnPuddle=16"
+        "GroundEffect_SandHeap=16")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_SHORT_GRASS_HOT_SPRINGS event_object_movement_ground_effect_short_grass_hot_springs
+    SYMBOL_SIZES
+        "GroundEffect_ShortGrass=16"
+        "GroundEffect_HotSprings=16")
+
+
 
 
 

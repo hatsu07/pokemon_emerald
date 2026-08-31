@@ -513,7 +513,15 @@ ${C_BUILD_DIR}/event_object_movement_reflection_helpers.o(.text);
 ${C_BUILD_DIR}/event_object_movement_ledge_jump.o(.text);
 ${C_BUILD_DIR}/event_object_movement_long_grass_zcoord.o(.text);
 ${C_BUILD_DIR}/event_object_movement_subpriority_frontier.o(.text);
-${ASM_BUILD_DIR}/event_object_movement_after_subpriority_frontier_before_init_figure8_sprite.o(.text);\n        ${C_BUILD_DIR}/event_object_init_figure8_sprite.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_init_figure8_sprite.o(.text);")
+${ASM_BUILD_DIR}/event_object_movement_after_subpriority_frontier_before_init_figure8_sprite.o(.text);
+${C_BUILD_DIR}/event_object_movement_ground_effect_reflection_wrappers.o(.text);
+${ASM_BUILD_DIR}/event_object_movement_ground_effect_bridge_after_reflections.o(.text);
+${C_BUILD_DIR}/event_object_movement_ground_effect_tracks_none.o(.text);
+${ASM_BUILD_DIR}/event_object_movement_ground_effect_bridge_after_tracks_none.o(.text);
+${C_BUILD_DIR}/event_object_movement_ground_effect_ripple_puddle_sandheap.o(.text);
+${ASM_BUILD_DIR}/event_object_movement_ground_effect_bridge_after_puddle_sandheap.o(.text);
+${C_BUILD_DIR}/event_object_movement_ground_effect_short_grass_hot_springs.o(.text);
+${ASM_BUILD_DIR}/event_object_movement_after_ground_effect_small_wrappers_before_init_figure8_sprite.o(.text);\n        ${C_BUILD_DIR}/event_object_init_figure8_sprite.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_init_figure8_sprite.o(.text);")
 replace_linker_text_placement(
     event_object_movement
     "${EVENT_OBJECT_SINGLE_MOVEMENT_NEW_PLACEMENT}"
