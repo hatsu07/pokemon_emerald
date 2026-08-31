@@ -641,7 +641,7 @@ gPokenavUnk10Data_085F7240: @ 0x085F7240
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0E02, 0x0C01, 0x0A02, 0x0054
-	@ pret/pokeemerald-jp direct xref for 0x085F7248: pokenav_ribbons_summary.s: sub_081D076C
+	@ pret/pokeemerald-jp direct xref for 0x085F7248: pokenav_ribbons_summary.s: AddRibbonListIndexWindow
 	.globl gPokenavUnk10Data_085F7248
 gPokenavUnk10Data_085F7248: @ 0x085F7248
 	@ analyzed canonical ROM range 0x085F7248-0x085F7257

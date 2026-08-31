@@ -217,13 +217,13 @@ _081CFC7A:
 _081CFC80: .4byte 0x081CFB75
 	thumb_func_end HandleExpandedRibbonInput
 
-	thumb_func_start sub_081CFC84
-sub_081CFC84: @ 0x081CFC84
+	thumb_func_start ReturnToRibbonsListFromSummary
+ReturnToRibbonsListFromSummary: @ 0x081CFC84
 	ldr r0, _081CFC88
 	bx lr
 	.align 2, 0
 _081CFC88: .4byte 0x000186AE
-	thumb_func_end sub_081CFC84
+	thumb_func_end ReturnToRibbonsListFromSummary
 
 	thumb_func_start TrySelectRibbonUp
 TrySelectRibbonUp: @ 0x081CFC8C
@@ -851,8 +851,8 @@ FreeRibbonsSummaryScreen2: @ 0x081D00A4
 	bx r0
 	thumb_func_end FreeRibbonsSummaryScreen2
 
-	thumb_func_start sub_081D0108
-sub_081D0108: @ 0x081D0108
+	thumb_func_start GetRibbonsSummaryCurrentLoopedTaskActive
+GetRibbonsSummaryCurrentLoopedTaskActive: @ 0x081D0108
 	push {lr}
 	movs r0, #0xe
 	bl GetSubstructPtr
@@ -861,7 +861,7 @@ sub_081D0108: @ 0x081D0108
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081D0108
+	thumb_func_end GetRibbonsSummaryCurrentLoopedTaskActive
 
 	thumb_func_start LoopedTask_OpenRibbonsSummaryMenu
 LoopedTask_OpenRibbonsSummaryMenu: @ 0x081D011C
@@ -994,7 +994,7 @@ _081D0220: .4byte gPokenavUnk10Data_085F6714
 	cmp r0, #0
 	bne _081D02F4
 	adds r0, r5, #0
-	bl sub_081D076C
+	bl AddRibbonListIndexWindow
 	movs r0, #0
 	b _081D02FA
 .LLoopedTask_OpenRibbonsSummaryMenu_Case5:
@@ -1140,7 +1140,7 @@ _081D0354: @ jump table
 	cmp r0, #0
 	bne _081D03D0
 	adds r0, r4, #0
-	bl sub_081D06A0
+	bl PrintRibbbonsSummaryMonInfo
 	movs r0, #1
 	b _081D03D6
 .LLoopedTask_SwitchRibbonsSummaryMon_Case2:
@@ -1150,7 +1150,7 @@ _081D0354: @ jump table
 	b _081D03D6
 .LLoopedTask_SwitchRibbonsSummaryMon_Case3:
 	adds r0, r4, #0
-	bl sub_081D081C
+	bl PrintRibbonsMonListIndex
 	movs r0, #1
 	b _081D03D6
 .LLoopedTask_SwitchRibbonsSummaryMon_Case4:
@@ -1533,7 +1533,7 @@ AddRibbonSummaryMonNameWindow: @ 0x081D067C
 	lsrs r0, r0, #0x18
 	bl PutWindowTilemap
 	adds r0, r4, #0
-	bl sub_081D06A0
+	bl PrintRibbbonsSummaryMonInfo
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -1541,8 +1541,8 @@ AddRibbonSummaryMonNameWindow: @ 0x081D067C
 _081D069C: .4byte gPokenavUnk10Data_085F7240
 	thumb_func_end AddRibbonSummaryMonNameWindow
 
-	thumb_func_start sub_081D06A0
-sub_081D06A0: @ 0x081D06A0
+	thumb_func_start PrintRibbbonsSummaryMonInfo
+PrintRibbbonsSummaryMonInfo: @ 0x081D06A0
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1631,10 +1631,10 @@ _081D0726:
 	.align 2, 0
 _081D0764: .4byte gText_PokenavMonInfo_Female
 _081D0768: .4byte 0x02021C7C
-	thumb_func_end sub_081D06A0
+	thumb_func_end PrintRibbbonsSummaryMonInfo
 
-	thumb_func_start sub_081D076C
-sub_081D076C: @ 0x081D076C
+	thumb_func_start AddRibbonListIndexWindow
+AddRibbonListIndexWindow: @ 0x081D076C
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _081D07B4
@@ -1656,18 +1656,18 @@ sub_081D076C: @ 0x081D076C
 	ldrb r0, [r5, #0xe]
 	bl PutWindowTilemap
 	ldrh r0, [r5, #0xe]
-	bl sub_081D07B8
+	bl PrintRibbonsMonListCount
 	adds r0, r5, #0
-	bl sub_081D081C
+	bl PrintRibbonsMonListIndex
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _081D07B4: .4byte gPokenavUnk10Data_085F7248
-	thumb_func_end sub_081D076C
+	thumb_func_end AddRibbonListIndexWindow
 
-	thumb_func_start sub_081D07B8
-sub_081D07B8: @ 0x081D07B8
+	thumb_func_start PrintRibbonsMonListCount
+PrintRibbonsMonListCount: @ 0x081D07B8
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -1712,10 +1712,10 @@ sub_081D07B8: @ 0x081D07B8
 	bx r0
 	.align 2, 0
 _081D0818: .4byte 0x02021C40
-	thumb_func_end sub_081D07B8
+	thumb_func_end PrintRibbonsMonListCount
 
-	thumb_func_start sub_081D081C
-sub_081D081C: @ 0x081D081C
+	thumb_func_start PrintRibbonsMonListIndex
+PrintRibbonsMonListIndex: @ 0x081D081C
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -1747,7 +1747,7 @@ sub_081D081C: @ 0x081D081C
 	bx r0
 	.align 2, 0
 _081D0860: .4byte 0x02021C40
-	thumb_func_end sub_081D081C
+	thumb_func_end PrintRibbonsMonListIndex
 
 	thumb_func_start ResetSpritesAndDrawMonFrontPic
 ResetSpritesAndDrawMonFrontPic: @ 0x081D0864
