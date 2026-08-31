@@ -839,6 +839,14 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DISPATCH event_object_movem
         "DoGroundEffects_OnSpawn=76"
         "DoGroundEffects_OnBeginStep=84"
         "DoGroundEffects_OnFinishStep=84")
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_FREEZE_UNFREEZE event_object_movement_freeze_unfreeze
+    SYMBOL_SIZES
+        "FreezeEventObject=144"
+        "FreezeEventObjects=60"
+        "FreezeEventObjectsExceptOne=68"
+        "UnfreezeEventObject=104"
+        "UnfreezeEventObjects=48")
 add_agbcc_module(EVENT_OBJECT_INIT_FIGURE8_SPRITE event_object_init_figure8_sprite)
 # END MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
 
