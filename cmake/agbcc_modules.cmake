@@ -868,6 +868,13 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIGURE8_OFFSETS event_object_movement_fig
         "GetFigure8YOffset=20"
         "GetFigure8XOffset=20")
 
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_DELAY_SPRITE_ANIM event_object_movement_delay_sprite_anim
+    SYMBOL_SIZES
+        "SetMovementDelay=4"
+        "WaitForMovementDelay=24"
+        "SetAndStartSpriteAnim=40"
+        "SpriteAnimEnded=24")
 add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIGURE8_JUMP event_object_movement_figure8_jump
     SYMBOL_SIZES
         "AnimateSpriteInFigure8=200"

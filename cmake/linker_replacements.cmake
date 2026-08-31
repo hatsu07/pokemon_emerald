@@ -530,6 +530,7 @@ ${C_BUILD_DIR}/event_object_movement_ground_effect_dispatch.o(.text);
         ${C_BUILD_DIR}/event_object_movement_ministep_steps.o(.text);
         ${C_BUILD_DIR}/event_object_movement_npc_ministep.o(.text);
         ${C_BUILD_DIR}/event_object_movement_figure8_offsets.o(.text);\n        ${C_BUILD_DIR}/event_object_init_figure8_sprite.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_figure8_jump.o(.text);
+        ${C_BUILD_DIR}/event_object_movement_delay_sprite_anim.o(.text);
         ${ASM_BUILD_DIR}/event_object_movement_after_init_figure8_sprite.o(.text);")
 replace_linker_text_placement(
     event_object_movement
