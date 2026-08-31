@@ -952,6 +952,17 @@ add_agbcc_module(FIELD_EFFECT_SCRIPT_INTERPRETER field_effect_script_interpreter
         "FieldEffectScript_LoadPalette=24"
         "FieldEffectScript_CallNative=28")
 
+add_agbcc_module(FIELD_EFFECT_RESOURCE_ACTIVE_LIST field_effect_resource_active_list
+    SYMBOL_SIZES
+        "FieldEffectFreeGraphicsResources=36"
+        "FieldEffectStop=24"
+        "FieldEffectFreeTilesIfUnused=100"
+        "FieldEffectFreePaletteIfUnused=88"
+        "FieldEffectActiveListClear=36"
+        "FieldEffectActiveListAdd=44"
+        "FieldEffectActiveListRemove=48"
+        "FieldEffectActiveListContains=44")
+
 add_agbcc_module(FIELD_EFFECT_POKEBALL_GLOW_EFFECT5 field_effect_pokeball_glow_effect5)
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
