@@ -283,15 +283,15 @@ _0801B79C: .4byte 0x082C3348
 _0801B81C: .4byte 0x02037C74
 _0801B820: .4byte 0x02022928
 .LFadeToWonderCardMenu_Case4:
-	bl sub_0801B9F0
+	bl BufferCardText
 	b _0801B896
 .LFadeToWonderCardMenu_Case5:
 	movs r0, #0
-	bl sub_0801BCA4
+	bl DrawCardWindow
 	movs r0, #1
-	bl sub_0801BCA4
+	bl DrawCardWindow
 	movs r0, #2
-	bl sub_0801BCA4
+	bl DrawCardWindow
 	movs r0, #1
 	bl CopyBgTilemapBufferToVram
 	b _0801B896
@@ -497,8 +497,8 @@ _0801B9E4:
 _0801B9EC: .4byte 0x02022928
 	thumb_func_end FadeOutFromWonderCard
 
-	thumb_func_start sub_0801B9F0
-sub_0801B9F0: @ 0x0801B9F0
+	thumb_func_start BufferCardText
+BufferCardText: @ 0x0801B9F0
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -840,10 +840,10 @@ _0801BC96:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0801B9F0
+	thumb_func_end BufferCardText
 
-	thumb_func_start sub_0801BCA4
-sub_0801BCA4: @ 0x0801BCA4
+	thumb_func_start DrawCardWindow
+DrawCardWindow: @ 0x0801BCA4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1297,7 +1297,7 @@ _0801C02A:
 	.align 2, 0
 _0801C044: .4byte 0x082C3344
 _0801C048: .4byte 0x082C333C
-	thumb_func_end sub_0801BCA4
+	thumb_func_end DrawCardWindow
 
 	thumb_func_start CreateCardSprites
 CreateCardSprites: @ 0x0801C04C
@@ -1849,10 +1849,10 @@ _0801C426:
 _0801C4CC: .4byte 0x02037C74
 _0801C4D0: .4byte 0x0202292C
 .LFadeToWonderNewsMenu_Case4:
-	bl sub_0801C8B4
+	bl BufferNewsText
 	b _0801C55A
 .LFadeToWonderNewsMenu_Case5:
-	bl sub_0801C95C
+	bl DrawNewsWindows
 	movs r0, #0
 	bl CopyBgTilemapBufferToVram
 	movs r0, #2
@@ -2232,7 +2232,7 @@ MENews_GetInput: @ 0x0801C7D4
 	adds r6, r2, #0
 	cmp r0, #0
 	beq _0801C800
-	bl sub_0801CA6C
+	bl UpdateNewsScroll
 _0801C7F6:
 	movs r0, #0xff
 	b _0801C8AE
@@ -2339,8 +2339,8 @@ _0801C8AE:
 	bx r1
 	thumb_func_end MENews_GetInput
 
-	thumb_func_start sub_0801C8B4
-sub_0801C8B4: @ 0x0801C8B4
+	thumb_func_start BufferNewsText
+BufferNewsText: @ 0x0801C8B4
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	ldr r4, _0801C94C
@@ -2421,10 +2421,10 @@ _0801C94C: .4byte 0x0202292C
 _0801C950: .4byte 0x00000107
 _0801C954: .4byte 0x0000011B
 _0801C958: .4byte 0x082C4324
-	thumb_func_end sub_0801C8B4
+	thumb_func_end BufferNewsText
 
-	thumb_func_start sub_0801C95C
-sub_0801C95C: @ 0x0801C95C
+	thumb_func_start DrawNewsWindows
+DrawNewsWindows: @ 0x0801C95C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	movs r7, #0
@@ -2549,10 +2549,10 @@ _0801C9F4:
 _0801CA60: .4byte 0x0202292C
 _0801CA64: .4byte 0x082C430C
 _0801CA68: .4byte 0x00000107
-	thumb_func_end sub_0801C95C
+	thumb_func_end DrawNewsWindows
 
-	thumb_func_start sub_0801CA6C
-sub_0801CA6C: @ 0x0801CA6C
+	thumb_func_start UpdateNewsScroll
+UpdateNewsScroll: @ 0x0801CA6C
 	push {r4, r5, lr}
 	ldr r0, _0801CAA0
 	ldr r1, [r0]
@@ -2645,5 +2645,5 @@ _0801CB1E:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0801CA6C
+	thumb_func_end UpdateNewsScroll
 
