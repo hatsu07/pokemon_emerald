@@ -29,7 +29,8 @@ sudo apt install build-essential git libpng-dev cmake python3-pil gcc-arm-none-e
 ### Docker
 
 ホストに Docker がある場合は、同梱の `Dockerfile` でビルド環境を作れます。
-image build 時に固定 revision の `pret/agbcc` を `/opt` へインストールします。
+image build 時に固定 revision の `pret/agbcc` と `pret/pokeemerald-jp` 由来の
+`gbagfx`、`preproc`、`gbafix` を `/opt` へインストールします。
 ROM は image に含めず、リポジトリを bind mount して使います。
 
 ```sh
@@ -46,7 +47,7 @@ docker run --rm \
   -v "$PWD:$PWD" \
   -w "$PWD" \
   pokeemerald-jp-build \
-  sh -lc 'tools/build_deps/build_tools.sh && cmake -S . -B build && cmake --build build --target compare -j"$(nproc)"'
+  sh -lc 'cmake -S . -B build && cmake --build build --target compare -j"$(nproc)"'
 ```
 
 対話シェルに入る場合:
