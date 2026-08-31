@@ -164,12 +164,12 @@ sEasyChatScreenTemplates:
 	.if (. - sEasyChatScreenTemplates) != 0x1F8
 	.error "sEasyChatScreenTemplates size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x0857332C: easy_chat.s: sub_0811C724
+	@ pret/pokeemerald-jp direct xref for 0x0857332C: easy_chat.s: DidPlayerInputQuestionnairePhrase1
 	.globl sEasyChatJpPhraseData0
 sEasyChatJpPhraseData0:
 	.2byte 0x143A, 0x1817, 0x2023, 0x200F
 
-	@ pret/pokeemerald-jp direct xref for 0x08573334: easy_chat.s: sub_0811C744
+	@ pret/pokeemerald-jp direct xref for 0x08573334: easy_chat.s: DidPlayerInputQuestionnairePhrase2
 	.globl sEasyChatJpPhraseData1
 sEasyChatJpPhraseData1:
 	.2byte 0x0A33, 0x140C, 0x143A, 0x0209
@@ -429,7 +429,7 @@ sCompressedSpriteSheets: @ 0x08574414
 
 sOamData_TriangleCursor: @ 0x08574434
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x0C, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x0857443C: easy_chat.s: CreateMainCursorSprite, sub_0811E9D0
+	@ pret/pokeemerald-jp direct xref for 0x0857443C: easy_chat.s: CreateMainCursorSprite, CreateWordSelectCursorSprite
 	.globl sSpriteTemplate_TriangleCursor
 sSpriteTemplate_TriangleCursor: @ 0x0857443C
 	rodata_sprite_template 0x0000, 0x0000, sOamData_TriangleCursor, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_Cursor
@@ -454,7 +454,7 @@ sAnims_RectangleCursor:
 	.4byte sAnim_RectangleCursor_OnButton
 	.4byte sAnim_RectangleCursor_OnOthers
 	.4byte sAnim_RectangleCursor_OnLetter
-	@ pret/pokeemerald-jp direct xref for 0x0857448C: easy_chat.s: sub_0811E7D8
+	@ pret/pokeemerald-jp direct xref for 0x0857448C: easy_chat.s: CreateRectangleCursorSprites
 	.globl sSpriteTemplate_RectangleCursor
 sSpriteTemplate_RectangleCursor: @ 0x0857448C
 	rodata_sprite_template 0x0001, 0x0001, sOamData_RectangleCursor, sAnims_RectangleCursor, 0, gDummySpriteAffineAnimTable, SpriteCB_Cursor
