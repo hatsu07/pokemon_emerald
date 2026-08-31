@@ -872,6 +872,12 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIGURE8_OFFSETS event_object_movement_fig
 
 
 
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIELD_EFFECT_OBJECT_HELPERS event_object_movement_field_effect_object_helpers
+    SYMBOL_SIZES
+        "StartFieldEffectForObjectEvent=40"
+        "DoShadowFieldEffect=28"
+        "DoRippleFieldEffect=60")
 add_agbcc_module(EVENT_OBJECT_MOVEMENT_UNION_ROOM_VIRTUAL_ANIM event_object_movement_union_room_virtual_anim
     SYMBOL_SIZES
         "MoveUnionRoomObjectUp=60"
