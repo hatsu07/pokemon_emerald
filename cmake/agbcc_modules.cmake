@@ -810,6 +810,14 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_RIPPLE_PUDDLE_SANDHEAP even
         "EventObjectMovement_GroundEffect_Ripple=12"
         "GroundEffect_StepOnPuddle=16"
         "GroundEffect_SandHeap=16")
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_JUMP_FAMILY event_object_movement_ground_effect_jump_family
+    SYMBOL_SIZES
+        "GroundEffect_JumpOnTallGrass=88"
+        "GroundEffect_JumpOnLongGrass=40"
+        "GroundEffect_JumpOnShallowWater=48"
+        "GroundEffect_JumpOnWater=48"
+        "GroundEffect_JumpLandingDust=48")
 add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_SHORT_GRASS_HOT_SPRINGS event_object_movement_ground_effect_short_grass_hot_springs
     SYMBOL_SIZES
         "GroundEffect_ShortGrass=16"
