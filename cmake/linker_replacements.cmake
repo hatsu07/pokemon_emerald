@@ -536,6 +536,7 @@ ${C_BUILD_DIR}/event_object_movement_ground_effect_dispatch.o(.text);
         ${C_BUILD_DIR}/event_object_movement_union_room_virtual_anim.o(.text);
         ${C_BUILD_DIR}/event_object_movement_field_effect_object_helpers.o(.text);
         ${C_BUILD_DIR}/event_object_movement_lock_anim.o(.text);
+        ${C_BUILD_DIR}/event_object_movement_levitate_task.o(.text);
         ${ASM_BUILD_DIR}/event_object_movement_after_init_figure8_sprite.o(.text);")
 replace_linker_text_placement(
     event_object_movement

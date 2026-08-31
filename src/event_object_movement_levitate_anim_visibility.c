@@ -30,7 +30,7 @@ struct LevitateAnimSprite
 };
 
 extern void CreateLevitateMovementTask(struct LevitateAnimObject *object);
-extern void DestroyExtraMovementTask(u8 taskId);
+extern void DestroyLevitateMovementTask(u8 taskId);
 extern void UpdateObjectEventOffscreen(
     struct LevitateAnimObject *object,
     struct LevitateAnimSprite *sprite);
@@ -51,7 +51,7 @@ u8 MovementAction_StopLevitate_Step0(
     struct LevitateAnimObject *object,
     struct LevitateAnimSprite *sprite)
 {
-    DestroyExtraMovementTask(object->warpArrowSpriteId);
+    DestroyLevitateMovementTask(object->warpArrowSpriteId);
     sprite->y2 = 0;
     sprite->movementActionId = 1;
     return 1;
@@ -63,7 +63,7 @@ u8 MovementAction_DestroyExtraTaskIfAtTop_Step0(
 {
     if (sprite->y2 == 0)
     {
-        DestroyExtraMovementTask(object->warpArrowSpriteId);
+        DestroyLevitateMovementTask(object->warpArrowSpriteId);
         sprite->movementActionId = 1;
         return 1;
     }
