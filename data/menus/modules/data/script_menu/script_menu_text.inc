@@ -246,7 +246,7 @@ sScriptMenuText_Acro: @ 0x085CAAA6
 
 .elseif .L__inc_fragment_select_ca4f67f68dc9 == 7
 
-	@ asm/dodrio_berry_picking.s:11294 sub_08029D28
+	@ asm/dodrio_berry_picking.s:11294 DodrioGame_Msg_WantToPlayAgain
 	.globl sScriptMenuText_Yes
 sScriptMenuText_Yes: @ 0x085CAAD8
 	.string "はい{EOS}"

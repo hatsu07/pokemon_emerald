@@ -273,7 +273,7 @@ gDodrioBerryPickingData_082CB458: @ 0x082CB458
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x1C06, 0x0D07, 0x0067
-	@ pret/pokeemerald-jp direct xref for 0x082CB460: dodrio_berry_picking.s: sub_08029D28
+	@ pret/pokeemerald-jp direct xref for 0x082CB460: dodrio_berry_picking.s: DodrioGame_Msg_WantToPlayAgain
 	.globl gDodrioBerryPickingData_082CB460
 gDodrioBerryPickingData_082CB460: @ 0x082CB460
 	@ analyzed canonical ROM range 0x082CB460-0x082CB46F
@@ -326,7 +326,7 @@ gDodrioBerryPickingData_082CB478: @ 0x082CB478
 	.2byte 0x0303, 0x0404, 0x0000, 0x0101, 0x0202, 0x0503, 0x0000, 0x0000
 	.2byte 0x0604, 0x0000, 0x0300, 0x0705, 0x0000, 0x0402, 0x0806, 0x0100
 	.2byte 0x0503, 0x0906
-	@ pret/pokeemerald-jp direct xref for 0x082CB67C: dodrio_berry_picking.s: sub_0802A5DC
+	@ pret/pokeemerald-jp direct xref for 0x082CB67C: dodrio_berry_picking.s: LoadBgGfx
 	.globl sDodrioBerryPickingBgPalette
 sDodrioBerryPickingBgPalette: @ 0x082CB67C
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET
@@ -337,7 +337,7 @@ sDodrioBerryPickingBgPalette: @ 0x082CB67C
 	@ Kept as exact BGR555 entries; no opaque .bin asset is introduced.
 	@ Editable palette PNG: 6 row(s), 16 colors per row.
 	.incbin "build/graphics/semantic_palettes/dodrio_berry_picking/sDodrioBerryPickingBgPalette.gbapal"
-	@ pret/pokeemerald-jp direct xref for 0x082CB73C: dodrio_berry_picking.s: sub_08028760
+	@ pret/pokeemerald-jp direct xref for 0x082CB73C: dodrio_berry_picking.s: DodrioGame_LoadBerryGfx
 .globl sBerries_Gfx
 sBerries_Gfx: @ 0x082CB73C
 	@ confirmed GBA LZ77 stream: compressed=0x1B1, decompressed=0x480
@@ -348,7 +348,7 @@ sBerries_Gfx: @ 0x082CB73C
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0xDC, 0x7F, 0xFF, 0x7F, 0xFD, 0x7F, 0xFE, 0x7F, 0x9C, 0x7B, 0xBB
 	.byte 0x7B, 0xDB, 0x7B, 0xBD, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x082CB910: dodrio_berry_picking.s: sub_0802A5DC
+	@ pret/pokeemerald-jp direct xref for 0x082CB910: dodrio_berry_picking.s: LoadBgGfx
 	.globl gDodrioBerryPickingData_082CB910
 gDodrioBerryPickingData_082CB910:
 	.globl gDodrioBerryPickingBgGfx
@@ -359,7 +359,7 @@ gDodrioBerryPickingBgGfx:
 	.if (. - gDodrioBerryPickingBgGfx) != 0x890
 	.error "gDodrioBerryPickingBgGfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x082CC1A0: dodrio_berry_picking.s: sub_0802A5DC
+	@ pret/pokeemerald-jp direct xref for 0x082CC1A0: dodrio_berry_picking.s: LoadBgGfx
 	.globl gDodrioBerryPickingData_082CC1A0
 gDodrioBerryPickingData_082CC1A0:
 	.globl gDodrioBerryPickingTreeBorderGfx
@@ -381,7 +381,7 @@ gDodrioBerryPickingStatusGfx:
 	.if (. - gDodrioBerryPickingStatusGfx) != 0x94
 	.error "gDodrioBerryPickingStatusGfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x082CD000: dodrio_berry_picking.s: sub_08028A70
+	@ pret/pokeemerald-jp direct xref for 0x082CD000: dodrio_berry_picking.s: DodrioGame_CreateCloudSprites
 	.globl gDodrioBerryPickingData_082CD000
 gDodrioBerryPickingData_082CD000:
 	.globl gDodrioBerryPickingCloudGfx
@@ -499,7 +499,7 @@ sDodrioBerryPickingUnusedSounds: @ 0x082CEB94
 	@ canonical pret/pokeemerald: sUnusedSounds
 	.byte 0xD4, 0x3E, 0x3F, 0x40, 0x41, 0x42, 0x43, 0x44, 0x45, 0xFB
 	.balign 4, 0
-	@ pret/pokeemerald-jp direct xref for 0x082CEBA0: dodrio_berry_picking.s: sub_08028760
+	@ pret/pokeemerald-jp direct xref for 0x082CEBA0: dodrio_berry_picking.s: DodrioGame_LoadBerryGfx
 	.globl sDodrioBerryPickingBerriesSpritePalette
 sDodrioBerryPickingBerriesSpritePalette: @ 0x082CEBA0
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET
@@ -527,14 +527,14 @@ sDodrioBerryPickingBerryIconSpriteTemplate: @ 0x082CEBC8
 sDodrioBerryPickingCloudMoveDelays: @ 0x082CEBE0
 	@ canonical role: SpriteCB_Cloud moveDelays
 	.byte 30, 20
-	@ pret/pokeemerald-jp direct xref for 0x082CEBE2: dodrio_berry_picking.s: sub_08028A70, ResetCloudPos
+	@ pret/pokeemerald-jp direct xref for 0x082CEBE2: dodrio_berry_picking.s: DodrioGame_CreateCloudSprites, ResetCloudPos
 	.globl sDodrioBerryPickingCloudStartCoords
 sDodrioBerryPickingCloudStartCoords: @ 0x082CEBE2
 	@ canonical role: canonical sCloudStartCoords
 	.2byte 230, 55
 	.2byte 30, 74
 	.balign 4, 0
-	@ pret/pokeemerald-jp direct xref for 0x082CEBEC: dodrio_berry_picking.s: sub_08028A70
+	@ pret/pokeemerald-jp direct xref for 0x082CEBEC: dodrio_berry_picking.s: DodrioGame_CreateCloudSprites
 	.globl sDodrioBerryPickingCloudSpritePalette
 sDodrioBerryPickingCloudSpritePalette: @ 0x082CEBEC
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET
@@ -542,7 +542,7 @@ sDodrioBerryPickingCloudSpritePalette: @ 0x082CEBEC
 	.4byte sBerries_Gfx + 0x1B4
 	.2byte 6
 	.2byte 0
-	@ pret/pokeemerald-jp direct xref for 0x082CEBF4: dodrio_berry_picking.s: sub_08028A70
+	@ pret/pokeemerald-jp direct xref for 0x082CEBF4: dodrio_berry_picking.s: DodrioGame_CreateCloudSprites
 	.globl sDodrioBerryPickingCloudSpriteTemplate
 sDodrioBerryPickingCloudSpriteTemplate: @ 0x082CEBF4
 	@ canonical role: cloud SpriteTemplate
@@ -617,19 +617,19 @@ sDodrioBerryPickingGfxFuncs: @ 0x082CEC98
 	.4byte TYPE_FLYING
 	.4byte ShowResults
 	.4byte TYPE_POISON
-	.4byte sub_08029D28
+	.4byte DodrioGame_Msg_WantToPlayAgain
 	.4byte GROWTH_FAST
 	.4byte Msg_SavingDontTurnOff
 	.4byte TYPE_ROCK
 	.4byte Msg_CommunicationStandby
 	.4byte TYPE_BUG
-	.4byte sub_0802A228
+	.4byte DodrioGame_EraseMessage
 	.4byte TYPE_GHOST
 	.4byte Msg_SomeoneDroppedOut
 	.4byte TYPE_STEEL
 	.4byte StopGfxFuncs
 	.4byte ABILITY_STATIC
-	.4byte sub_0802A41C
+	.4byte GfxIdle
 	@ pret/pokeemerald-jp direct xref for 0x082CECE8: dodrio_berry_picking.s: PrintRankedScores
 	.globl gDodrioBerryPickingData_082CECE8
 gDodrioBerryPickingData_082CECE8: @ 0x082CECE8

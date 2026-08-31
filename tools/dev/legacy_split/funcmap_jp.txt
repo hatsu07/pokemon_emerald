@@ -1301,7 +1301,7 @@ dodrio_berry_picking.s
 08027788 dodrio_berry_picking.s sub_08027788_jp
 080277e8 dodrio_berry_picking.s IncrementWithLimit
 080277f8 dodrio_berry_picking.s Min
-08027808 dodrio_berry_picking.s sub_08027808
+08027808 dodrio_berry_picking.s GetPlayerIdByPos
 0802781c dodrio_berry_picking.s sub_0802781C_jp
 0802786c dodrio_berry_picking.s sub_0802786C_jp
 0802788c dodrio_berry_picking.s sub_0802788C_jp
@@ -1375,7 +1375,7 @@ dodrio_berry_picking.s
 0802a464 dodrio_berry_picking.s sub_0802A464_jp
 0802a488 dodrio_berry_picking.s sub_0802A488_jp
 0802a49c dodrio_berry_picking.s sub_0802A49C_jp
-0802a5dc dodrio_berry_picking.s sub_0802A5DC
+0802a5dc dodrio_berry_picking.s LoadBgGfx
 pokemon_jump.s
 0802a69c pokemon_jump.s sub_0802A69C_jp
 0802a73c pokemon_jump.s sub_0802A73C_jp
