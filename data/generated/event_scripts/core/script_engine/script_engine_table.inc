@@ -342,17 +342,17 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x04A, GetMomOrDadStringForTVMessage
 	script_special_handler 0x04B, ResetTVShowState
 	script_special_handler 0x04C, GetContestWinnerId
-	script_special_handler 0x04D, sub_080F8D34
+	script_special_handler 0x04D, GetContestPlayerId
 	script_special_handler 0x04E, GetNpcContestantLocalId
-	script_special_handler 0x04F, sub_080F8BD4
-	script_special_handler 0x050, sub_080F8C14
+	script_special_handler 0x04F, BufferContestWinnerTrainerName
+	script_special_handler 0x050, BufferContestWinnerMonName
 	script_special_handler 0x051, BufferContestTrainerAndMonNames
 	script_special_handler 0x052, GetContestMonConditionRanking
 	script_special_handler 0x053, SetContestTrainerGfxIds
 	script_special_handler 0x054, TryEnterContestMon
 	script_special_handler 0x055, GetContestantNamesAtRank
 	script_special_handler 0x056, SetLinkContestPlayerGfx
-	script_special_handler 0x057, sub_080F8B84
+	script_special_handler 0x057, GetContestMonCondition
 	script_special_handler 0x058, HasMonWonThisContestBefore
 	script_special_handler 0x059, GiveMonContestRibbon
 	script_special_handler 0x05A, IsContestDebugActive

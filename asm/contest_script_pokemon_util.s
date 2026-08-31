@@ -76,9 +76,9 @@ _080F90DC: .4byte 0x02037280
 	thumb_func_start BufferContestTrainerAndMonNames
 BufferContestTrainerAndMonNames: @ 0x080F90E0
 	push {lr}
-	bl sub_080F8AF4
-	bl sub_080F8B18
-	bl sub_080F8CBC
+	bl BufferContestantTrainerName
+	bl BufferContestantMonNickname
+	bl BufferContestantMonSpecies
 	pop {r0}
 	bx r0
 	.align 2, 0

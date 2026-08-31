@@ -4871,7 +4871,7 @@ ScrCmd_showcontestresults: @ 0x0809B05C
 	thumb_func_start ScrCmd_startcontest
 ScrCmd_startcontest: @ 0x0809B06C
 	push {lr}
-	bl sub_080F8C90
+	bl StartContest
 	bl ScriptContext1_Stop
 	movs r0, #1
 	pop {r1}
@@ -4881,7 +4881,7 @@ ScrCmd_startcontest: @ 0x0809B06C
 	thumb_func_start ScrCmd_choosecontestmon
 ScrCmd_choosecontestmon: @ 0x0809B07C
 	push {lr}
-	bl sub_080F8D08
+	bl ShowContestResults
 	bl ScriptContext1_Stop
 	movs r0, #1
 	pop {r1}

@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x085CC4E4: contest_util.s: sub_080F739C
+	@ pret/pokeemerald-jp direct xref for 0x085CC4E4: contest_util.s: DrawResultsTextWindow
 	.globl gContestLink80F57C4Data_085CC4E4
 gContestLink80F57C4Data_085CC4E4: @ 0x085CC4E4
 	@ analyzed canonical ROM range 0x085CC4E4-0x085CC4E9
