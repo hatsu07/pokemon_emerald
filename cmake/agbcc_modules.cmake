@@ -869,6 +869,11 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIGURE8_OFFSETS event_object_movement_fig
         "GetFigure8XOffset=20")
 
 
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_VISIBILITY event_object_movement_visibility
+    SYMBOL_SIZES
+        "UpdateEventObjectSpriteVisibility=244"
+        "UpdateEventObjectSpriteSubpriorityAndVisibility=40")
 add_agbcc_module(EVENT_OBJECT_MOVEMENT_DELAY_SPRITE_ANIM event_object_movement_delay_sprite_anim
     SYMBOL_SIZES
         "SetMovementDelay=4"
