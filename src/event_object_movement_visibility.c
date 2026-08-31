@@ -48,7 +48,7 @@ struct VisibilitySprite
 extern s16 gSpriteCoordOffsetX;
 extern s16 gSpriteCoordOffsetY;
 
-extern void sub_080976D8(struct VisibilitySprite *sprite);
+extern void VirtualObject_UpdateAnim(struct VisibilitySprite *sprite);
 extern void SetObjectSubpriorityByZCoord(u8 elevation, struct VisibilitySprite *sprite, u8 subpriority);
 
 void UpdateEventObjectSpriteVisibility(struct VisibilitySprite *sprite, bool8 invisible)
@@ -80,7 +80,7 @@ void UpdateEventObjectSpriteVisibility(struct VisibilitySprite *sprite, bool8 in
 
 void UpdateEventObjectSpriteSubpriorityAndVisibility(struct VisibilitySprite *sprite)
 {
-    sub_080976D8(sprite);
+    VirtualObject_UpdateAnim(sprite);
     SetObjectSubpriorityByZCoord(sprite->data[1], sprite, 1);
     UpdateEventObjectSpriteVisibility(sprite, sprite->data[2]);
 }

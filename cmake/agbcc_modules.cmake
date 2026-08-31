@@ -871,6 +871,13 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIGURE8_OFFSETS event_object_movement_fig
 
 
 
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_UNION_ROOM_VIRTUAL_ANIM event_object_movement_union_room_virtual_anim
+    SYMBOL_SIZES
+        "MoveUnionRoomObjectUp=60"
+        "MoveUnionRoomObjectDown=56"
+        "VirtualObject_UpdateAnim=76"
+        "IsVirtualObjectAnimating=52")
 add_agbcc_module(EVENT_OBJECT_MOVEMENT_VIRTUAL_OBJECTS event_object_movement_virtual_objects
     SYMBOL_SIZES
         "DestroyVirtualObjects=60"
