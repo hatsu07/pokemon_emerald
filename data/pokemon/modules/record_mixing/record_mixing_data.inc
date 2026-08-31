@@ -71,7 +71,7 @@ gRecordMixingData_08566D2C: @ 0x08566D2C
 	.byte 0x5B, 0x53, 0x7E, 0x95, 0x61, 0x82, 0xA0, 0x58, 0x00, 0xBB, 0xB0, 0x0B, 0x02, 0x0E, 0x02, 0x00
 	.byte 0xBC, 0xB0
 .elseif .L__inc_fragment_select_c0bdee4b94c4 == 2
-	@ pret/pokeemerald-jp direct xref for 0x08566E00: record_mixing.s: sub_080E8FA4
+	@ pret/pokeemerald-jp direct xref for 0x08566E00: record_mixing.s: AdjustSelectedDriverParam
 	.globl gRecordMixingData_08566E00
 gRecordMixingData_08566E00: @ 0x08566E00
 	@ analyzed canonical ROM range 0x08566E00-0x08566E3F
@@ -81,7 +81,7 @@ gRecordMixingData_08566E00: @ 0x08566E00
 	.2byte 0xFF81, 0xFFFF, 0x007F, 0x0000, 0xFF80, 0xFFFF, 0x7F7F, 0x0000
 	.2byte 0x0000, 0x0000, 0xFFFF, 0x0000, 0x0000, 0x0000, 0x00FF, 0x0000
 	.2byte 0x0000, 0x0000, 0xFFFF, 0x0000, 0xFFC0, 0xFFFF, 0x003F, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x08566E40: record_mixing.s: sub_080E90C0
+	@ pret/pokeemerald-jp direct xref for 0x08566E40: record_mixing.s: PrintSignedNumber
 	.globl gRecordMixingData_08566E40
 gRecordMixingData_08566E40: @ 0x08566E40
 	@ analyzed canonical ROM range 0x08566E40-0x08566E57
@@ -89,35 +89,35 @@ gRecordMixingData_08566E40: @ 0x08566E40
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
 	.2byte 0x0001, 0x0000, 0x000A, 0x0000, 0x0064, 0x0000, 0x03E8, 0x0000
 	.2byte 0x2710, 0x0000, 0x86A0, 0x0001
-	@ pret/pokeemerald-jp direct xref for 0x08566E58: record_mixing.s: sub_080E9284, sub_080E94B8
+	@ pret/pokeemerald-jp direct xref for 0x08566E58: record_mixing.s: Task_ProcessPanTestInput, PrintPanTestMenuText
 	.globl gRecordMixingData_08566E58
 gRecordMixingData_08566E58: @ 0x08566E58
 	@ analyzed canonical ROM range 0x08566E58-0x08566E5C
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x3F, 0x00, 0xC0, 0x7F, 0x80
-	@ pret/pokeemerald-jp direct xref for 0x08566E5D: record_mixing.s: sub_080E91E4
+	@ pret/pokeemerald-jp direct xref for 0x08566E5D: record_mixing.s: Task_DrawPanTestMenu
 	.globl gRecordMixingData_08566E5D
 gRecordMixingData_08566E5D: @ 0x08566E5D
 	@ analyzed canonical ROM range 0x08566E5D-0x08566E5F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0xCD, 0xBF, 0xFF
-	@ pret/pokeemerald-jp direct xref for 0x08566E60: record_mixing.s: sub_080E91E4
+	@ pret/pokeemerald-jp direct xref for 0x08566E60: record_mixing.s: Task_DrawPanTestMenu
 	.globl gRecordMixingData_08566E60
 gRecordMixingData_08566E60: @ 0x08566E60
 	@ analyzed canonical ROM range 0x08566E60-0x08566E63
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0xCA, 0xBB, 0xC8, 0xFF
-	@ pret/pokeemerald-jp direct xref for 0x08566E64: record_mixing.s: sub_080E94B8
+	@ pret/pokeemerald-jp direct xref for 0x08566E64: record_mixing.s: PrintPanTestMenuText
 	.globl gRecordMixingData_08566E64
 gRecordMixingData_08566E64: @ 0x08566E64
 	@ analyzed canonical ROM range 0x08566E64-0x08566E68
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x00, 0x00, 0xC6, 0xCC, 0xFF
-	@ pret/pokeemerald-jp direct xref for 0x08566E69: record_mixing.s: sub_080E94B8
+	@ pret/pokeemerald-jp direct xref for 0x08566E69: record_mixing.s: PrintPanTestMenuText
 	.globl gRecordMixingData_08566E69
 gRecordMixingData_08566E69: @ 0x08566E69
 	@ analyzed canonical ROM range 0x08566E69-0x08567D87

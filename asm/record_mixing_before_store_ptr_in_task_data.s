@@ -213,7 +213,7 @@ PrepareExchangePacketForRubySapphire: @ 0x080E6530
 	adds r0, r4, #0
 	bl EmeraldBattleTowerRecordToRuby
 	adds r0, r4, #0
-	bl sub_080E8290
+	bl SanitizeRubyBattleTowerRecord
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18
 	cmp r0, #0

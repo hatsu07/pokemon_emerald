@@ -8,7 +8,7 @@ gText_Rom_566D3E: @ 0x08566D3E
 	.if (. - gText_Rom_566D3E) < 0x4
 	.space 0x4 - (. - gText_Rom_566D3E)
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x08566D42: record_mixing.s: SanitizeDayCareMailForRuby
+	@ pret/pokeemerald-jp direct xref for 0x08566D42: record_mixing.s: Task_InitSoundCheckMenu_CreateWindows
 	.globl gRecordMixingData_08566D42
 gRecordMixingData_08566D42: @ 0x08566D42
 	@ analyzed canonical ROM range 0x08566D42-0x08566D45
@@ -27,7 +27,7 @@ gText_Rom_566D4A: @ 0x08566D4A
 gText_Rom_566D56: @ 0x08566D56
 	@ Decoded text from ROM range: offset=0x566D56, size=0xE
 	.string "R…DRIVERーTEST{EOS}"
-	@ pret/pokeemerald-jp direct xref for 0x08566D64: record_mixing.s: sub_080E89EC
+	@ pret/pokeemerald-jp direct xref for 0x08566D64: record_mixing.s: Task_DrawSubmenu
 	@ Large sound-driver-test window plus the dummy terminator.
 	.globl sSoundDriverTestLargeWindowTemplates
 sSoundDriverTestLargeWindowTemplates: @ 0x08566D64

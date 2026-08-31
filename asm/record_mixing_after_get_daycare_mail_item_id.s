@@ -2110,8 +2110,8 @@ _080E8288: .4byte 0x085CCEC5
 _080E828C: .4byte 0x085CCECD
 	thumb_func_end SanitizeEmeraldBattleTowerRecord
 
-	thumb_func_start sub_080E8290
-sub_080E8290: @ 0x080E8290
+	thumb_func_start SanitizeRubyBattleTowerRecord
+SanitizeRubyBattleTowerRecord: @ 0x080E8290
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldrh r0, [r6, #2]
@@ -2152,10 +2152,10 @@ _080E82D4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080E8290
+	thumb_func_end SanitizeRubyBattleTowerRecord
 
-	thumb_func_start SanitizeRubyBattleTowerRecord
-SanitizeRubyBattleTowerRecord: @ 0x080E82DC
+	thumb_func_start CB2_SoundCheckMenu
+CB2_SoundCheckMenu: @ 0x080E82DC
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -2164,10 +2164,10 @@ SanitizeRubyBattleTowerRecord: @ 0x080E82DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end SanitizeRubyBattleTowerRecord
+	thumb_func_end CB2_SoundCheckMenu
 
-	thumb_func_start sub_080E82F4
-sub_080E82F4: @ 0x080E82F4
+	thumb_func_start VBlankCB_SoundCheckMenu
+VBlankCB_SoundCheckMenu: @ 0x080E82F4
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -2184,10 +2184,10 @@ _080E8316:
 	bx r0
 	.align 2, 0
 _080E831C: .4byte 0x02039CBC
-	thumb_func_end sub_080E82F4
+	thumb_func_end VBlankCB_SoundCheckMenu
 
-	thumb_func_start sub_080E8320
-sub_080E8320: @ 0x080E8320
+	thumb_func_start CB2_StartSoundCheckMenu
+CB2_StartSoundCheckMenu: @ 0x080E8320
 	push {r4, lr}
 	sub sp, #4
 	ldr r1, _080E8340
@@ -2220,7 +2220,7 @@ _080E8348: @ jump table
 _080E8368:
 	movs r0, #0
 	bl SetVBlankCallback
-	bl sub_080E9560
+	bl SoundCheck_InitGpuRegs
 	ldr r1, _080E837C
 	movs r0, #0x87
 	lsls r0, r0, #3
@@ -2229,7 +2229,7 @@ _080E8368:
 	.align 2, 0
 _080E837C: .4byte 0x03002360
 _080E8380:
-	bl sub_080E96A8
+	bl SoundCheck_ClearTasksAndGraphicalStructs
 	b _080E83F8
 _080E8386:
 	movs r0, #0
@@ -2238,7 +2238,7 @@ _080E8386:
 	movs r0, #0
 	movs r2, #1
 	bl InitBgsFromTemplates
-	bl sub_080E96DC
+	bl SoundCheck_ResetBgPositions
 	ldr r1, _080E83A8
 	movs r0, #0x87
 	lsls r0, r0, #3
@@ -2295,7 +2295,7 @@ _080E8400:
 	.align 2, 0
 _080E8408: .4byte 0x03002360
 _080E840C:
-	bl sub_080E96C8
+	bl SetupDispcnt
 	ldr r1, _080E8488
 	movs r0, #0x48
 	bl SetGpuReg
@@ -2355,10 +2355,10 @@ _080E8494: .4byte 0x080E84A5
 _080E8498: .4byte 0x03005B60
 _080E849C: .4byte 0x02039CBC
 _080E84A0: .4byte 0x03002360
-	thumb_func_end sub_080E8320
+	thumb_func_end CB2_StartSoundCheckMenu
 
-	thumb_func_start SanitizeDayCareMailForRuby
-SanitizeDayCareMailForRuby: @ 0x080E84A4
+	thumb_func_start Task_InitSoundCheckMenu_CreateWindows
+Task_InitSoundCheckMenu_CreateWindows: @ 0x080E84A4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2423,7 +2423,7 @@ SanitizeDayCareMailForRuby: @ 0x080E84A4
 	movs r3, #0x64
 	bl AddTextPrinterParameterized
 	movs r0, #0
-	bl sub_080E9734
+	bl PutWindowTilemapAndCopyWindowToVram
 	movs r0, #1
 	movs r1, #0
 	bl SetStandardWindowBorderStyle
@@ -2444,7 +2444,7 @@ SanitizeDayCareMailForRuby: @ 0x080E84A4
 	movs r3, #0x64
 	bl AddTextPrinterParameterized
 	movs r0, #1
-	bl sub_080E9734
+	bl PutWindowTilemapAndCopyWindowToVram
 	movs r0, #2
 	movs r1, #0
 	bl SetStandardWindowBorderStyle
@@ -2465,7 +2465,7 @@ SanitizeDayCareMailForRuby: @ 0x080E84A4
 	movs r3, #0x64
 	bl AddTextPrinterParameterized
 	movs r0, #2
-	bl sub_080E9734
+	bl PutWindowTilemapAndCopyWindowToVram
 	movs r0, #0x40
 	movs r1, #0xef
 	bl SetGpuReg
@@ -2473,7 +2473,7 @@ SanitizeDayCareMailForRuby: @ 0x080E84A4
 	movs r1, #0x30
 	bl SetGpuReg
 	movs r0, #0
-	bl sub_080E88E8
+	bl HighlightSelectedWindow
 	ldr r1, _080E85EC
 	mov r2, sl
 	lsls r0, r2, #2
@@ -2500,10 +2500,10 @@ _080E85E4: .4byte 0x08566D56
 _080E85E8: .4byte 0x02037C74
 _080E85EC: .4byte 0x03005B60
 _080E85F0: .4byte 0x080E85F5
-	thumb_func_end SanitizeDayCareMailForRuby
+	thumb_func_end Task_InitSoundCheckMenu_CreateWindows
 
-	thumb_func_start sub_080E85F4
-sub_080E85F4: @ 0x080E85F4
+	thumb_func_start Task_HandleDrawingSoundCheckMenuText
+Task_HandleDrawingSoundCheckMenuText: @ 0x080E85F4
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -2529,7 +2529,7 @@ sub_080E85F4: @ 0x080E85F4
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	movs r1, #1
-	bl sub_080E8928
+	bl PrintSoundNumber
 	ldr r1, _080E867C
 	movs r2, #0xa
 	ldrsh r0, [r4, r2]
@@ -2537,7 +2537,7 @@ sub_080E85F4: @ 0x080E85F4
 	adds r0, r0, r1
 	ldr r0, [r0]
 	movs r1, #1
-	bl sub_080E8978
+	bl PrintPaddedString
 	str r6, [sp]
 	str r5, [sp, #4]
 	movs r0, #2
@@ -2547,7 +2547,7 @@ sub_080E85F4: @ 0x080E85F4
 	bl FillWindowPixelRect
 	ldrh r0, [r4, #0xc]
 	movs r1, #2
-	bl sub_080E8928
+	bl PrintSoundNumber
 	ldr r1, _080E8680
 	movs r2, #0xc
 	ldrsh r0, [r4, r2]
@@ -2555,7 +2555,7 @@ sub_080E85F4: @ 0x080E85F4
 	adds r0, r0, r1
 	ldr r0, [r0]
 	movs r1, #2
-	bl sub_080E8978
+	bl PrintPaddedString
 	ldr r0, _080E8684
 	str r0, [r4]
 	add sp, #8
@@ -2568,10 +2568,10 @@ _080E8678: .4byte 0x0000015D
 _080E867C: .4byte 0x08568730
 _080E8680: .4byte 0x085682F8
 _080E8684: .4byte 0x080E8879
-	thumb_func_end sub_080E85F4
+	thumb_func_end Task_HandleDrawingSoundCheckMenuText
 
-	thumb_func_start sub_080E8688
-sub_080E8688: @ 0x080E8688
+	thumb_func_start Task_ProcessSoundCheckMenuInput
+Task_ProcessSoundCheckMenuInput: @ 0x080E8688
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -2732,7 +2732,7 @@ _080E87B4:
 	strh r0, [r5, #8]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080E88E8
+	bl HighlightSelectedWindow
 	b _080E8868
 _080E87CE:
 	movs r0, #0x10
@@ -2832,15 +2832,15 @@ _080E886A:
 	bx r1
 	.align 2, 0
 _080E8874: .4byte 0x02039CBC
-	thumb_func_end sub_080E8688
+	thumb_func_end Task_ProcessSoundCheckMenuInput
 
-	thumb_func_start sub_080E8878
-sub_080E8878: @ 0x080E8878
+	thumb_func_start Task_ProcessSoundCheckMenuInputAndRedraw
+Task_ProcessSoundCheckMenuInputAndRedraw: @ 0x080E8878
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	adds r0, r4, #0
-	bl sub_080E8688
+	bl Task_ProcessSoundCheckMenuInput
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080E8898
@@ -2858,10 +2858,10 @@ _080E8898:
 	.align 2, 0
 _080E88A0: .4byte 0x03005B60
 _080E88A4: .4byte 0x080E85F5
-	thumb_func_end sub_080E8878
+	thumb_func_end Task_ProcessSoundCheckMenuInputAndRedraw
 
-	thumb_func_start sub_080E88A8
-sub_080E88A8: @ 0x080E88A8
+	thumb_func_start Task_ExitToTitleScreen
+Task_ExitToTitleScreen: @ 0x080E88A8
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2874,7 +2874,7 @@ sub_080E88A8: @ 0x080E88A8
 	movs r4, #0
 _080E88BC:
 	adds r0, r4, #0
-	bl sub_080E9750
+	bl DestroyWindow
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2891,10 +2891,10 @@ _080E88D8:
 	.align 2, 0
 _080E88E0: .4byte 0x02037C74
 _080E88E4: .4byte 0x080AA06D
-	thumb_func_end sub_080E88A8
+	thumb_func_end Task_ExitToTitleScreen
 
-	thumb_func_start sub_080E88E8
-sub_080E88E8: @ 0x080E88E8
+	thumb_func_start HighlightSelectedWindow
+HighlightSelectedWindow: @ 0x080E88E8
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2925,10 +2925,10 @@ _080E8920:
 	bx r0
 	.align 2, 0
 _080E8924: .4byte 0x000070A0
-	thumb_func_end sub_080E88E8
+	thumb_func_end HighlightSelectedWindow
 
-	thumb_func_start sub_080E8928
-sub_080E8928: @ 0x080E8928
+	thumb_func_start PrintSoundNumber
+PrintSoundNumber: @ 0x080E8928
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r2, r0, #0
@@ -2959,17 +2959,17 @@ sub_080E8928: @ 0x080E8928
 	movs r3, #0
 	bl AddTextPrinterParameterized
 	adds r0, r5, #0
-	bl sub_080E9734
+	bl PutWindowTilemapAndCopyWindowToVram
 	add sp, #0xc
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080E8974: .4byte 0x02021C40
-	thumb_func_end sub_080E8928
+	thumb_func_end PrintSoundNumber
 
-	thumb_func_start sub_080E8978
-sub_080E8978: @ 0x080E8978
+	thumb_func_start PrintPaddedString
+PrintPaddedString: @ 0x080E8978
 	push {r4, lr}
 	sub sp, #0x1c
 	adds r3, r0, #0
@@ -3023,16 +3023,16 @@ _080E89C4:
 	movs r3, #0x28
 	bl AddTextPrinterParameterized
 	adds r0, r4, #0
-	bl sub_080E9734
+	bl PutWindowTilemapAndCopyWindowToVram
 	add sp, #0x1c
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080E8978
+	thumb_func_end PrintPaddedString
 
-	thumb_func_start sub_080E89EC
-sub_080E89EC: @ 0x080E89EC
+	thumb_func_start Task_DrawSubmenu
+Task_DrawSubmenu: @ 0x080E89EC
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3060,7 +3060,7 @@ _080E8A1A:
 	movs r4, #0
 _080E8A1C:
 	adds r0, r4, #0
-	bl sub_080E9750
+	bl DestroyWindow
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3119,10 +3119,10 @@ _080E8A94:
 	bx r0
 	.align 2, 0
 _080E8A9C: .4byte 0x080E8AA1
-	thumb_func_end sub_080E89EC
+	thumb_func_end Task_DrawSubmenu
 
-	thumb_func_start sub_080E8AA0
-sub_080E8AA0: @ 0x080E8AA0
+	thumb_func_start Task_DrawDriverTestMenu
+Task_DrawDriverTestMenu: @ 0x080E8AA0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3376,7 +3376,7 @@ sub_080E8AA0: @ 0x080E8AA0
 	str r4, [r0, #0x1c]
 	movs r1, #2
 	str r1, [r0, #0x20]
-	bl sub_080E900C
+	bl PrintDriverTestMenuText
 	movs r0, #9
 	str r0, [sp]
 	str r4, [sp, #4]
@@ -3424,10 +3424,10 @@ _080E8D58: .4byte 0x02039CE5
 _080E8D5C: .4byte 0x02039CC0
 _080E8D60: .4byte 0x03005B60
 _080E8D64: .4byte 0x080E8D69
-	thumb_func_end sub_080E8AA0
+	thumb_func_end Task_DrawDriverTestMenu
 
-	thumb_func_start sub_080E8D68
-sub_080E8D68: @ 0x080E8D68
+	thumb_func_start Task_ProcessDriverTestInput
+Task_ProcessDriverTestInput: @ 0x080E8D68
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -3479,7 +3479,7 @@ _080E8DC0:
 	movs r2, #1
 	eors r1, r2
 	strb r1, [r0]
-	bl sub_080E900C
+	bl PrintDriverTestMenuText
 	b _080E8F8E
 	.align 2, 0
 _080E8DD8: .4byte 0x02039CE4
@@ -3493,7 +3493,7 @@ _080E8DDC:
 	movs r1, #1
 	eors r0, r1
 	strb r0, [r4]
-	bl sub_080E900C
+	bl PrintDriverTestMenuText
 	ldrb r0, [r4]
 	bl SetPokemonCryStereo
 	b _080E8F8E
@@ -3531,8 +3531,8 @@ _080E8E2C:
 	beq _080E8E40
 	movs r0, #1
 _080E8E36:
-	bl sub_080E8FA4
-	bl sub_080E900C
+	bl AdjustSelectedDriverParam
+	bl PrintDriverTestMenuText
 	b _080E8F8E
 _080E8E40:
 	movs r0, #1
@@ -3691,7 +3691,7 @@ _080E8F6A:
 	ldrb r1, [r4]
 	cmp r0, r1
 	beq _080E8F8A
-	bl sub_080E900C
+	bl PrintDriverTestMenuText
 _080E8F8A:
 	ldrb r0, [r5]
 	strb r0, [r4]
@@ -3704,10 +3704,10 @@ _080E8F94: .4byte 0x08626A14
 _080E8F98: .4byte 0x03005E1C
 _080E8F9C: .4byte 0x02039CBD
 _080E8FA0: .4byte 0x02039CBE
-	thumb_func_end sub_080E8D68
+	thumb_func_end Task_ProcessDriverTestInput
 
-	thumb_func_start sub_080E8FA4
-sub_080E8FA4: @ 0x080E8FA4
+	thumb_func_start AdjustSelectedDriverParam
+AdjustSelectedDriverParam: @ 0x080E8FA4
 	push {r4, r5, r6, lr}
 	sub sp, #0x40
 	adds r4, r0, #0
@@ -3758,10 +3758,10 @@ _080E8FFA:
 	.align 2, 0
 _080E9004: .4byte gRecordMixingData_08566E00
 _080E9008: .4byte 0x02039CC0
-	thumb_func_end sub_080E8FA4
+	thumb_func_end AdjustSelectedDriverParam
 
-	thumb_func_start sub_080E900C
-sub_080E900C: @ 0x080E900C
+	thumb_func_start PrintDriverTestMenuText
+PrintDriverTestMenuText: @ 0x080E900C
 	push {r4, lr}
 	ldr r4, _080E90B0
 	ldr r0, [r4]
@@ -3769,65 +3769,65 @@ sub_080E900C: @ 0x080E900C
 	movs r1, #0x50
 	movs r2, #0
 	movs r3, #5
-	bl sub_080E90C0
+	bl PrintSignedNumber
 	ldr r0, [r4, #4]
 	movs r1, #0x50
 	movs r2, #0x10
 	movs r3, #5
-	bl sub_080E90C0
+	bl PrintSignedNumber
 	ldr r0, [r4, #8]
 	movs r1, #0x50
 	movs r2, #0x20
 	movs r3, #5
-	bl sub_080E90C0
+	bl PrintSignedNumber
 	ldr r0, [r4, #0xc]
 	movs r1, #0x50
 	movs r2, #0x30
 	movs r3, #5
-	bl sub_080E90C0
+	bl PrintSignedNumber
 	ldr r0, [r4, #0x10]
 	movs r1, #0x50
 	movs r2, #0x40
 	movs r3, #5
-	bl sub_080E90C0
+	bl PrintSignedNumber
 	ldr r0, [r4, #0x14]
 	movs r1, #0x50
 	movs r2, #0x50
 	movs r3, #5
-	bl sub_080E90C0
+	bl PrintSignedNumber
 	ldr r0, [r4, #0x18]
 	movs r1, #0x50
 	movs r2, #0x60
 	movs r3, #5
-	bl sub_080E90C0
+	bl PrintSignedNumber
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x50
 	movs r2, #0x70
 	movs r3, #5
-	bl sub_080E90C0
+	bl PrintSignedNumber
 	ldr r0, [r4, #0x20]
 	movs r1, #0x50
 	movs r2, #0x80
 	movs r3, #5
-	bl sub_080E90C0
+	bl PrintSignedNumber
 	ldr r0, _080E90B4
 	ldrb r0, [r0]
 	movs r1, #0xc8
 	movs r2, #0x50
 	movs r3, #1
-	bl sub_080E90C0
+	bl PrintSignedNumber
 	ldr r0, _080E90B8
 	ldrb r0, [r0]
 	movs r1, #0xc8
 	movs r2, #0x60
 	movs r3, #1
-	bl sub_080E90C0
+	bl PrintSignedNumber
 	ldr r0, _080E90BC
 	ldrb r0, [r0]
 	movs r1, #0xc8
 	movs r2, #0x70
 	movs r3, #1
-	bl sub_080E90C0
+	bl PrintSignedNumber
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -3836,10 +3836,10 @@ _080E90B0: .4byte 0x02039CC0
 _080E90B4: .4byte 0x02039CBD
 _080E90B8: .4byte 0x02039CE4
 _080E90BC: .4byte 0x02039CE5
-	thumb_func_end sub_080E900C
+	thumb_func_end PrintDriverTestMenuText
 
-	thumb_func_start sub_080E90C0
-sub_080E90C0: @ 0x080E90C0
+	thumb_func_start PrintSignedNumber
+PrintSignedNumber: @ 0x080E90C0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3979,7 +3979,7 @@ _080E91AE:
 	mov r2, sb
 	bl AddTextPrinterParameterized
 	movs r0, #0
-	bl sub_080E9734
+	bl PutWindowTilemapAndCopyWindowToVram
 	add sp, #0x38
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -3990,10 +3990,10 @@ _080E91AE:
 	bx r0
 	.align 2, 0
 _080E91E0: .4byte gRecordMixingData_08566E40
-	thumb_func_end sub_080E90C0
+	thumb_func_end PrintSignedNumber
 
-	thumb_func_start sub_080E91E4
-sub_080E91E4: @ 0x080E91E4
+	thumb_func_start Task_DrawPanTestMenu
+Task_DrawPanTestMenu: @ 0x080E91E4
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -4043,7 +4043,7 @@ sub_080E91E4: @ 0x080E91E4
 	str r4, [r0, #0x1c]
 	str r4, [r0, #0x18]
 	str r4, [r0, #0x14]
-	bl sub_080E94B8
+	bl PrintPanTestMenuText
 	ldr r1, _080E927C
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -4063,10 +4063,10 @@ _080E9274: .4byte gRecordMixingData_08566E60
 _080E9278: .4byte 0x02039CC0
 _080E927C: .4byte 0x03005B60
 _080E9280: .4byte 0x080E9285
-	thumb_func_end sub_080E91E4
+	thumb_func_end Task_DrawPanTestMenu
 
-	thumb_func_start sub_080E9284
-sub_080E9284: @ 0x080E9284
+	thumb_func_start Task_ProcessPanTestInput
+Task_ProcessPanTestInput: @ 0x080E9284
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -4199,7 +4199,7 @@ _080E9376:
 	ble _080E938E
 	str r2, [r1, #8]
 _080E938E:
-	bl sub_080E94B8
+	bl PrintPanTestMenuText
 _080E9392:
 	ldr r0, _080E93DC
 	ldrh r1, [r0, #0x2e]
@@ -4217,7 +4217,7 @@ _080E9392:
 	movs r0, #4
 	str r0, [r1, #8]
 _080E93B0:
-	bl sub_080E94B8
+	bl PrintPanTestMenuText
 _080E93B4:
 	ldr r0, _080E93DC
 	ldrh r1, [r0, #0x30]
@@ -4235,7 +4235,7 @@ _080E93B4:
 	movs r0, #0
 	str r0, [r2]
 _080E93D2:
-	bl sub_080E94B8
+	bl PrintPanTestMenuText
 	b _080E9400
 	.align 2, 0
 _080E93D8: .4byte 0x02039CC0
@@ -4255,7 +4255,7 @@ _080E93E4:
 	ldr r0, _080E940C
 	str r0, [r1]
 _080E93FC:
-	bl sub_080E94B8
+	bl PrintPanTestMenuText
 _080E9400:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -4263,10 +4263,10 @@ _080E9400:
 	.align 2, 0
 _080E9408: .4byte 0x02039CC0
 _080E940C: .4byte 0x0000010D
-	thumb_func_end sub_080E9284
+	thumb_func_end Task_ProcessPanTestInput
 
-	thumb_func_start sub_080E9410
-sub_080E9410: @ 0x080E9410
+	thumb_func_start Task_InitSoundCheckMenu
+Task_InitSoundCheckMenu: @ 0x080E9410
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4292,7 +4292,7 @@ _080E9438:
 	b _080E94A2
 _080E943E:
 	movs r0, #0
-	bl sub_080E9750
+	bl DestroyWindow
 	bl FreeAllWindowBuffers
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
@@ -4341,10 +4341,10 @@ _080E94A8: .4byte 0x00007140
 _080E94AC: .4byte 0x000011DF
 _080E94B0: .4byte 0x0000011F
 _080E94B4: .4byte 0x080E84A5
-	thumb_func_end sub_080E9410
+	thumb_func_end Task_InitSoundCheckMenu
 
-	thumb_func_start sub_080E94B8
-sub_080E94B8: @ 0x080E94B8
+	thumb_func_start PrintPanTestMenuText
+PrintPanTestMenuText: @ 0x080E94B8
 	push {r4, r5, lr}
 	sub sp, #0x1c
 	ldr r1, _080E951C
@@ -4370,7 +4370,7 @@ sub_080E94B8: @ 0x080E94B8
 	movs r1, #0x64
 	movs r2, #0xe
 	movs r3, #3
-	bl sub_080E90C0
+	bl PrintSignedNumber
 	ldr r1, _080E9528
 	ldr r0, [r4, #8]
 	adds r0, r0, r1
@@ -4409,24 +4409,24 @@ _080E953C:
 	movs r3, #0x64
 	bl AddTextPrinterParameterized
 	movs r0, #0
-	bl sub_080E9734
+	bl PutWindowTilemapAndCopyWindowToVram
 	b _080E9556
 _080E954A:
 	adds r0, r1, #0
 	movs r1, #0x64
 	movs r2, #0x1c
 	movs r3, #3
-	bl sub_080E90C0
+	bl PrintSignedNumber
 _080E9556:
 	add sp, #0x1c
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080E94B8
+	thumb_func_end PrintPanTestMenuText
 
-	thumb_func_start sub_080E9560
-sub_080E9560: @ 0x080E9560
+	thumb_func_start SoundCheck_InitGpuRegs
+SoundCheck_InitGpuRegs: @ 0x080E9560
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4569,10 +4569,10 @@ _080E9586:
 	.align 2, 0
 _080E96A0: .4byte 0x040000D4
 _080E96A4: .4byte 0x81000800
-	thumb_func_end sub_080E9560
+	thumb_func_end SoundCheck_InitGpuRegs
 
-	thumb_func_start sub_080E96A8
-sub_080E96A8: @ 0x080E96A8
+	thumb_func_start SoundCheck_ClearTasksAndGraphicalStructs
+SoundCheck_ClearTasksAndGraphicalStructs: @ 0x080E96A8
 	push {lr}
 	bl ScanlineEffect_Stop
 	bl ResetTasks
@@ -4583,10 +4583,10 @@ sub_080E96A8: @ 0x080E96A8
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080E96A8
+	thumb_func_end SoundCheck_ClearTasksAndGraphicalStructs
 
-	thumb_func_start sub_080E96C8
-sub_080E96C8: @ 0x080E96C8
+	thumb_func_start SetupDispcnt
+SetupDispcnt: @ 0x080E96C8
 	push {lr}
 	ldr r1, _080E96D8
 	movs r0, #0
@@ -4595,10 +4595,10 @@ sub_080E96C8: @ 0x080E96C8
 	bx r0
 	.align 2, 0
 _080E96D8: .4byte 0x00007140
-	thumb_func_end sub_080E96C8
+	thumb_func_end SetupDispcnt
 
-	thumb_func_start sub_080E96DC
-sub_080E96DC: @ 0x080E96DC
+	thumb_func_start SoundCheck_ResetBgPositions
+SoundCheck_ResetBgPositions: @ 0x080E96DC
 	push {lr}
 	movs r0, #0
 	movs r1, #0
@@ -4635,10 +4635,10 @@ sub_080E96DC: @ 0x080E96DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080E96DC
+	thumb_func_end SoundCheck_ResetBgPositions
 
-	thumb_func_start sub_080E9734
-sub_080E9734: @ 0x080E9734
+	thumb_func_start PutWindowTilemapAndCopyWindowToVram
+PutWindowTilemapAndCopyWindowToVram: @ 0x080E9734
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -4651,10 +4651,10 @@ sub_080E9734: @ 0x080E9734
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080E9734
+	thumb_func_end PutWindowTilemapAndCopyWindowToVram
 
-	thumb_func_start sub_080E9750
-sub_080E9750: @ 0x080E9750
+	thumb_func_start DestroyWindow
+DestroyWindow: @ 0x080E9750
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -4673,5 +4673,5 @@ sub_080E9750: @ 0x080E9750
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080E9750
+	thumb_func_end DestroyWindow
 
