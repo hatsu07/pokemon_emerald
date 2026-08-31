@@ -15382,11 +15382,11 @@ pokenav_unk_4.s
 081cf7a0 pokenav_unk_4.s LoopedTask_RibbonsListMovePageUp
 081cf808 pokenav_unk_4.s LoopedTask_RibbonsListMovePageDown
 081cf870 pokenav_unk_4.s LoopedTask_RibbonsListReturnToMainMenu
-081cf8b0 pokenav_unk_4.s sub_081CF8B0
-081cf8e0 pokenav_unk_4.s sub_081CF8E0
-081cf95c pokenav_unk_4.s sub_081CF95C
-081cf9a4 pokenav_unk_4.s sub_081CF9A4
-081cf9f8 pokenav_unk_4.s sub_081CF9F8
+081cf8b0 pokenav_unk_4.s LoopedTask_RibbonsListOpenSummary
+081cf8e0 pokenav_unk_4.s AddRibbonsMonListWindow
+081cf95c pokenav_unk_4.s UpdateIndexNumberDisplay
+081cf9a4 pokenav_unk_4.s CreateRibbonMonsList
+081cf9f8 pokenav_unk_4.s BufferRibbonMonInfoText
 pokenav_unk_10.s
 081cfb00 pokenav_unk_10.s sub_081CFB00_jp
 081cfb50 pokenav_unk_10.s sub_081CFB50_jp

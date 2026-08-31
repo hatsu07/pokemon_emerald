@@ -546,7 +546,7 @@ gPokenavUnk4Data_085F5DA0: @ 0x085F5DA0
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x65, 0x20, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F5DA4: pokenav_match_call_gfx.s: sub_081CF9A4
+	@ pret/pokeemerald-jp direct xref for 0x085F5DA4: pokenav_match_call_gfx.s: CreateRibbonMonsList
 	.globl gPokenavUnk4Data_085F5DA4
 gPokenavUnk4Data_085F5DA4: @ 0x085F5DA4
 	@ analyzed canonical ROM range 0x085F5DA4-0x085F5DA7
@@ -559,22 +559,22 @@ gPokenavUnk4Data_085F5DA4: @ 0x085F5DA4
 	.4byte LoopedTask_RibbonsListMovePageUp
 	.4byte LoopedTask_RibbonsListMovePageDown
 	.4byte LoopedTask_RibbonsListReturnToMainMenu
-	.4byte sub_081CF8B0
-	@ pret/pokeemerald-jp direct xref for 0x085F5DC4: pokenav_match_call_gfx.s: sub_081CF8E0
+	.4byte LoopedTask_RibbonsListOpenSummary
+	@ pret/pokeemerald-jp direct xref for 0x085F5DC4: pokenav_match_call_gfx.s: AddRibbonsMonListWindow
 	.globl gPokenavUnk4Data_085F5DC4
 gPokenavUnk4Data_085F5DC4: @ 0x085F5DC4
 	@ analyzed canonical ROM range 0x085F5DC4-0x085F5DCB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0101, 0x0706, 0x0102, 0x0014
-	@ pret/pokeemerald-jp direct xref for 0x085F5DCC: pokenav_match_call_gfx.s: sub_081CF8E0
+	@ pret/pokeemerald-jp direct xref for 0x085F5DCC: pokenav_match_call_gfx.s: AddRibbonsMonListWindow
 	.globl gPokenavUnk4Data_085F5DCC
 gPokenavUnk4Data_085F5DCC: @ 0x085F5DCC
 	@ analyzed canonical ROM range 0x085F5DCC-0x085F5DD2
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x7 bytes=7
 	.byte 0x00, 0x00, 0x00, 0xBA, 0xF7, 0x00, 0xFF
-	@ pret/pokeemerald-jp direct xref for 0x085F5DD3: pokenav_match_call_gfx.s: sub_081CF9F8
+	@ pret/pokeemerald-jp direct xref for 0x085F5DD3: pokenav_match_call_gfx.s: BufferRibbonMonInfoText
 	.globl gPokenavUnk4Data_085F5DD3
 gPokenavUnk4Data_085F5DD3: @ 0x085F5DD3
 	@ analyzed canonical ROM range 0x085F5DD3-0x085F5DEA
@@ -582,7 +582,7 @@ gPokenavUnk4Data_085F5DD3: @ 0x085F5DD3
 	@ ANALYSIS: U8_DATA size=0x18 bytes=24
 	.byte 0xF7, 0x00, 0x00, 0xFC, 0x04, 0x05, 0x01, 0x06, 0xB5, 0xFC, 0x04, 0x02, 0x01, 0x03, 0xBA, 0xF9
 	.byte 0x05, 0xF7, 0x01, 0x00, 0xF7, 0x02, 0x0A, 0xFF
-	@ pret/pokeemerald-jp direct xref for 0x085F5DEB: pokenav_match_call_gfx.s: sub_081CF9F8
+	@ pret/pokeemerald-jp direct xref for 0x085F5DEB: pokenav_match_call_gfx.s: BufferRibbonMonInfoText
 	.globl gPokenavUnk4Data_085F5DEB
 gPokenavUnk4Data_085F5DEB: @ 0x085F5DEB
 	@ analyzed canonical ROM range 0x085F5DEB-0x085F5E02
@@ -590,7 +590,7 @@ gPokenavUnk4Data_085F5DEB: @ 0x085F5DEB
 	@ ANALYSIS: U8_DATA size=0x18 bytes=24
 	.byte 0xF7, 0x00, 0x00, 0xFC, 0x04, 0x07, 0x01, 0x08, 0xB6, 0xFC, 0x04, 0x02, 0x01, 0x03, 0xBA, 0xF9
 	.byte 0x05, 0xF7, 0x01, 0x00, 0xF7, 0x02, 0x0A, 0xFF
-	@ pret/pokeemerald-jp direct xref for 0x085F5E03: pokenav_match_call_gfx.s: sub_081CF9F8
+	@ pret/pokeemerald-jp direct xref for 0x085F5E03: pokenav_match_call_gfx.s: BufferRibbonMonInfoText
 	.globl gPokenavUnk4Data_085F5E03
 gPokenavUnk4Data_085F5E03: @ 0x085F5E03
 	@ analyzed canonical ROM range 0x085F5E03-0x085F5E13

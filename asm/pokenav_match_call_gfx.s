@@ -9938,7 +9938,7 @@ _081CF64A:
 	movs r1, #0x20
 	movs r2, #0x20
 	bl CopyPaletteIntoBufferUnfaded
-	bl sub_081CF9A4
+	bl CreateRibbonMonsList
 	b _081CF606
 	.align 2, 0
 _081CF664: .4byte gPokenavUnk4Data_085F5D80
@@ -9947,7 +9947,7 @@ _081CF668:
 	cmp r0, #0
 	bne _081CF6C2
 	adds r0, r5, #0
-	bl sub_081CF8E0
+	bl AddRibbonsMonListWindow
 	b _081CF606
 _081CF678:
 	bl free_temp_tile_data_buffers_if_possible
@@ -10031,7 +10031,7 @@ _081CF710:
 	bne _081CF72C
 _081CF718:
 	adds r0, r5, #0
-	bl sub_081CF95C
+	bl UpdateIndexNumberDisplay
 _081CF71E:
 	movs r0, #0
 	b _081CF732
@@ -10091,7 +10091,7 @@ _081CF778:
 	bne _081CF794
 _081CF780:
 	adds r0, r5, #0
-	bl sub_081CF95C
+	bl UpdateIndexNumberDisplay
 _081CF786:
 	movs r0, #0
 	b _081CF79A
@@ -10151,7 +10151,7 @@ _081CF7E0:
 	bne _081CF7FC
 _081CF7E8:
 	adds r0, r5, #0
-	bl sub_081CF95C
+	bl UpdateIndexNumberDisplay
 _081CF7EE:
 	movs r0, #0
 	b _081CF802
@@ -10211,7 +10211,7 @@ _081CF848:
 	bne _081CF864
 _081CF850:
 	adds r0, r5, #0
-	bl sub_081CF95C
+	bl UpdateIndexNumberDisplay
 _081CF856:
 	movs r0, #0
 	b _081CF86A
@@ -10267,8 +10267,8 @@ _081CF8AA:
 	.align 2, 0
 	thumb_func_end LoopedTask_RibbonsListReturnToMainMenu
 
-	thumb_func_start sub_081CF8B0
-sub_081CF8B0: @ 0x081CF8B0
+	thumb_func_start LoopedTask_RibbonsListOpenSummary
+LoopedTask_RibbonsListOpenSummary: @ 0x081CF8B0
 	push {lr}
 	cmp r0, #0
 	beq _081CF8BC
@@ -10294,10 +10294,10 @@ _081CF8DA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CF8B0
+	thumb_func_end LoopedTask_RibbonsListOpenSummary
 
-	thumb_func_start sub_081CF8E0
-sub_081CF8E0: @ 0x081CF8E0
+	thumb_func_start AddRibbonsMonListWindow
+AddRibbonsMonListWindow: @ 0x081CF8E0
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -10337,7 +10337,7 @@ sub_081CF8E0: @ 0x081CF8E0
 	movs r1, #1
 	bl CopyWindowToVram
 	adds r0, r5, #0
-	bl sub_081CF95C
+	bl UpdateIndexNumberDisplay
 	add sp, #0xc
 	pop {r4, r5, r6}
 	pop {r0}
@@ -10347,10 +10347,10 @@ _081CF94C: .4byte gPokenavUnk4Data_085F5DC4
 _081CF950: .4byte 0x02021C40
 _081CF954: .4byte 0x02021C54
 _081CF958: .4byte gPokenavUnk4Data_085F5DCC
-	thumb_func_end sub_081CF8E0
+	thumb_func_end AddRibbonsMonListWindow
 
-	thumb_func_start sub_081CF95C
-sub_081CF95C: @ 0x081CF95C
+	thumb_func_start UpdateIndexNumberDisplay
+UpdateIndexNumberDisplay: @ 0x081CF95C
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -10382,10 +10382,10 @@ sub_081CF95C: @ 0x081CF95C
 	bx r0
 	.align 2, 0
 _081CF9A0: .4byte 0x02021C40
-	thumb_func_end sub_081CF95C
+	thumb_func_end UpdateIndexNumberDisplay
 
-	thumb_func_start sub_081CF9A4
-sub_081CF9A4: @ 0x081CF9A4
+	thumb_func_start CreateRibbonMonsList
+CreateRibbonMonsList: @ 0x081CF9A4
 	push {r4, lr}
 	sub sp, #0x18
 	bl GetMonRibbonMonListData
@@ -10422,10 +10422,10 @@ sub_081CF9A4: @ 0x081CF9A4
 	.align 2, 0
 _081CF9F0: .4byte 0x081CF9F9
 _081CF9F4: .4byte gPokenavUnk4Data_085F5DA4
-	thumb_func_end sub_081CF9A4
+	thumb_func_end CreateRibbonMonsList
 
-	thumb_func_start sub_081CF9F8
-sub_081CF9F8: @ 0x081CF9F8
+	thumb_func_start BufferRibbonMonInfoText
+BufferRibbonMonInfoText: @ 0x081CF9F8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -10540,4 +10540,4 @@ _081CFAEA:
 	bx r0
 	.align 2, 0
 _081CFAFC: .4byte gPokenavUnk4Data_085F5E03
-	thumb_func_end sub_081CF9F8
+	thumb_func_end BufferRibbonMonInfoText
