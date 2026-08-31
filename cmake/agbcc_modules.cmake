@@ -972,6 +972,11 @@ add_agbcc_module(FIELD_EFFECT_TRAINER_MON_SPRITE field_effect_trainer_mon_sprite
         "CreateMonSprite_FieldMove=136"
         "FreeResourcesAndDestroySprite=44")
 
+add_agbcc_module(FIELD_EFFECT_PALETTE_RGB field_effect_palette_rgb
+    SYMBOL_SIZES
+        "MultiplyInvertedPaletteRGBComponents=140"
+        "MultiplyPaletteRGBComponents=120")
+
 add_agbcc_module(FIELD_EFFECT_POKEBALL_GLOW_EFFECT5 field_effect_pokeball_glow_effect5)
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
