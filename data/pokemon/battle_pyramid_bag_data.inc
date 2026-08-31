@@ -156,12 +156,12 @@ sSpriteTemplate_085EF824: @ 0x085EF824
 	.4byte IsRegionMapLoopedTaskActive
 	.4byte FreeRegionMapSubstruct1
 	.4byte FreeRegionMapSubstruct2
-	.4byte sub_081CC718
-	.4byte sub_081CC7B0
+	.4byte PokenavCallback_Init_ConditionGraph_Party
+	.4byte GetConditionGraphMenuCallback
 	.4byte OpenConditionGraphMenu
 	.4byte CreateConditionGraphMenuLoopedTask
 	.4byte IsConditionGraphMenuLoopedTaskActive
-	.4byte sub_081CC900
+	.4byte FreeConditionGraphMenuSubstruct1
 	.4byte FreeConditionGraphMenuSubstruct2
 	.4byte PokenavCallback_Init_ConditionSearch
 	.4byte GetConditionSearchResultsCallback
@@ -170,12 +170,12 @@ sSpriteTemplate_085EF824: @ 0x085EF824
 	.4byte IsSearchResultLoopedTaskActive
 	.4byte FreeSearchResultSubstruct1
 	.4byte FreeSearchResultSubstruct2
-	.4byte sub_081CC764
-	.4byte sub_081CC7B0
+	.4byte PokenavCallback_Init_ConditionGraph_Search
+	.4byte GetConditionGraphMenuCallback
 	.4byte OpenConditionGraphMenu
 	.4byte CreateConditionGraphMenuLoopedTask
 	.4byte IsConditionGraphMenuLoopedTaskActive
-	.4byte sub_081CC900
+	.4byte FreeConditionGraphMenuSubstruct1
 	.4byte FreeConditionGraphMenuSubstruct2
 	.4byte PokenavCallback_Init_ReturnToMonSearchList
 	.4byte GetConditionSearchResultsCallback

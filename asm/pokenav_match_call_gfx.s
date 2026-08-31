@@ -3824,8 +3824,8 @@ _081CC6FE:
 	bx r0
 	thumb_func_end SetCityZoomTextInvisibility
 
-	thumb_func_start sub_081CC718
-sub_081CC718: @ 0x081CC718
+	thumb_func_start PokenavCallback_Init_ConditionGraph_Party
+PokenavCallback_Init_ConditionGraph_Party: @ 0x081CC718
 	push {r4, lr}
 	ldr r1, _081CC748
 	movs r0, #0xb
@@ -3836,7 +3836,7 @@ sub_081CC718: @ 0x081CC718
 	ldr r1, _081CC74C
 	adds r0, r4, r1
 	bl ConditionGraph_Init
-	bl sub_081CD0D0
+	bl InitPartyConditionListParameters
 	ldr r1, _081CC750
 	movs r0, #0x14
 	strh r0, [r1]
@@ -3858,10 +3858,10 @@ _081CC75E:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CC718
+	thumb_func_end PokenavCallback_Init_ConditionGraph_Party
 
-	thumb_func_start sub_081CC764
-sub_081CC764: @ 0x081CC764
+	thumb_func_start PokenavCallback_Init_ConditionGraph_Search
+PokenavCallback_Init_ConditionGraph_Search: @ 0x081CC764
 	push {r4, lr}
 	ldr r1, _081CC794
 	movs r0, #0xb
@@ -3872,7 +3872,7 @@ sub_081CC764: @ 0x081CC764
 	ldr r1, _081CC798
 	adds r0, r4, r1
 	bl ConditionGraph_Init
-	bl sub_081CD158
+	bl InitSearchResultsConditionList
 	ldr r1, _081CC79C
 	movs r0, #0x14
 	strh r0, [r1]
@@ -3894,10 +3894,10 @@ _081CC7AA:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CC764
+	thumb_func_end PokenavCallback_Init_ConditionGraph_Search
 
-	thumb_func_start sub_081CC7B0
-sub_081CC7B0: @ 0x081CC7B0
+	thumb_func_start GetConditionGraphMenuCallback
+GetConditionGraphMenuCallback: @ 0x081CC7B0
 	push {lr}
 	movs r0, #0xb
 	bl GetSubstructPtr
@@ -3909,17 +3909,17 @@ sub_081CC7B0: @ 0x081CC7B0
 	bx r1
 	.align 2, 0
 _081CC7C8: .4byte 0x00006304
-	thumb_func_end sub_081CC7B0
+	thumb_func_end GetConditionGraphMenuCallback
 
-	thumb_func_start sub_081CC7CC
-sub_081CC7CC: @ 0x081CC7CC
+	thumb_func_start HandlePokenavConditionMenuInput
+HandlePokenavConditionMenuInput: @ 0x081CC7CC
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x12
 	bl GetSubstructPtr
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_081CC924
+	bl ConditionGraphHandleDpadInput
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
 	cmp r2, #0
@@ -3974,10 +3974,10 @@ _081CC840:
 	.align 2, 0
 _081CC848: .4byte 0x00006304
 _081CC84C: .4byte 0x081CC851
-	thumb_func_end sub_081CC7CC
+	thumb_func_end HandlePokenavConditionMenuInput
 
-	thumb_func_start sub_081CC850
-sub_081CC850: @ 0x081CC850
+	thumb_func_start OpenMarkingsMenu
+OpenMarkingsMenu: @ 0x081CC850
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -4043,10 +4043,10 @@ _081CC8CA:
 	.align 2, 0
 _081CC8D4: .4byte 0x00006304
 _081CC8D8: .4byte 0x081CC7CD
-	thumb_func_end sub_081CC850
+	thumb_func_end OpenMarkingsMenu
 
-	thumb_func_start sub_081CC8DC
-sub_081CC8DC: @ 0x081CC8DC
+	thumb_func_start GetConditionReturnCallback
+GetConditionReturnCallback: @ 0x081CC8DC
 	push {lr}
 	movs r1, #0xc6
 	lsls r1, r1, #7
@@ -4065,10 +4065,10 @@ _081CC8F6:
 	bx r1
 	.align 2, 0
 _081CC8FC: .4byte 0x000186A2
-	thumb_func_end sub_081CC8DC
+	thumb_func_end GetConditionReturnCallback
 
-	thumb_func_start sub_081CC900
-sub_081CC900: @ 0x081CC900
+	thumb_func_start FreeConditionGraphMenuSubstruct1
+FreeConditionGraphMenuSubstruct1: @ 0x081CC900
 	push {lr}
 	movs r0, #0xb
 	bl GetSubstructPtr
@@ -4085,10 +4085,10 @@ _081CC91A:
 	bl FreePokenavSubstruct
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CC900
+	thumb_func_end FreeConditionGraphMenuSubstruct1
 
-	thumb_func_start sub_081CC924
-sub_081CC924: @ 0x081CC924
+	thumb_func_start ConditionGraphHandleDpadInput
+ConditionGraphHandleDpadInput: @ 0x081CC924
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x12
@@ -4138,7 +4138,7 @@ _081CC97E:
 	bl PlaySE
 	movs r0, #0
 _081CC986:
-	bl sub_081CC998
+	bl SwitchConditionSummaryIndex
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
 _081CC98E:
@@ -4147,10 +4147,10 @@ _081CC98E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081CC924
+	thumb_func_end ConditionGraphHandleDpadInput
 
-	thumb_func_start sub_081CC998
-sub_081CC998: @ 0x081CC998
+	thumb_func_start SwitchConditionSummaryIndex
+SwitchConditionSummaryIndex: @ 0x081CC998
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4335,10 +4335,10 @@ _081CCAFA:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CC998
+	thumb_func_end SwitchConditionSummaryIndex
 
-	thumb_func_start sub_081CCB04
-sub_081CCB04: @ 0x081CCB04
+	thumb_func_start LoadConditionGraphMenuGfx
+LoadConditionGraphMenuGfx: @ 0x081CCB04
 	push {r4, lr}
 	movs r0, #0xb
 	bl GetSubstructPtr
@@ -4376,19 +4376,19 @@ _081CCB5C:
 	movs r1, #2
 	ldrsh r0, [r2, r1]
 	movs r1, #0
-	bl sub_081CCF84
+	bl CopyMonNameGenderLocation
 	b _081CCC70
 _081CCB68:
 	movs r1, #2
 	ldrsh r0, [r2, r1]
 	movs r1, #0
-	bl sub_081CD17C
+	bl GetMonConditionGraphData
 	b _081CCC70
 _081CCB74:
 	movs r1, #2
 	ldrsh r0, [r2, r1]
 	movs r1, #0
-	bl sub_081CD2F8
+	bl ConditionGraphDrawMonPic
 	b _081CCC70
 _081CCB80:
 	ldrh r0, [r2]
@@ -4440,7 +4440,7 @@ _081CCBDC:
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	movs r1, #1
-	bl sub_081CCF84
+	bl CopyMonNameGenderLocation
 	b _081CCC70
 _081CCBE8:
 	ldrh r0, [r2, #2]
@@ -4453,7 +4453,7 @@ _081CCBF4:
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	movs r1, #1
-	bl sub_081CD17C
+	bl GetMonConditionGraphData
 	b _081CCC70
 _081CCC00:
 	ldrh r0, [r2, #2]
@@ -4466,7 +4466,7 @@ _081CCC0C:
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	movs r1, #1
-	bl sub_081CD2F8
+	bl ConditionGraphDrawMonPic
 	b _081CCC70
 _081CCC18:
 	ldrh r0, [r2, #2]
@@ -4479,7 +4479,7 @@ _081CCC24:
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	movs r1, #2
-	bl sub_081CCF84
+	bl CopyMonNameGenderLocation
 	b _081CCC70
 _081CCC30:
 	ldrh r0, [r2, #2]
@@ -4492,7 +4492,7 @@ _081CCC3C:
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	movs r1, #2
-	bl sub_081CD17C
+	bl GetMonConditionGraphData
 	b _081CCC70
 _081CCC48:
 	ldrh r0, [r2, #2]
@@ -4505,7 +4505,7 @@ _081CCC54:
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	movs r1, #2
-	bl sub_081CD2F8
+	bl ConditionGraphDrawMonPic
 	ldr r2, _081CCC6C
 	adds r1, r4, r2
 	movs r0, #0
@@ -4527,10 +4527,10 @@ _081CCC7C:
 	bx r1
 	.align 2, 0
 _081CCC84: .4byte 0x0000678A
-	thumb_func_end sub_081CCB04
+	thumb_func_end LoadConditionGraphMenuGfx
 
-	thumb_func_start sub_081CCC88
-sub_081CCC88: @ 0x081CCC88
+	thumb_func_start LoadNextConditionMenuMonData
+LoadNextConditionMenuMonData: @ 0x081CCC88
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -4557,7 +4557,7 @@ _081CCCAC:
 	ldr r2, _081CCCC4
 	adds r1, r1, r2
 	ldrb r1, [r1]
-	bl sub_081CCF84
+	bl CopyMonNameGenderLocation
 	b _081CCD04
 	.align 2, 0
 _081CCCC0: .4byte 0x00006302
@@ -4570,7 +4570,7 @@ _081CCCC8:
 	ldr r2, _081CCCE0
 	adds r1, r1, r2
 	ldrb r1, [r1]
-	bl sub_081CD17C
+	bl GetMonConditionGraphData
 	b _081CCD04
 	.align 2, 0
 _081CCCDC: .4byte 0x00006302
@@ -4583,7 +4583,7 @@ _081CCCE4:
 	ldr r2, _081CCD00
 	adds r1, r1, r2
 	ldrb r1, [r1]
-	bl sub_081CD2F8
+	bl ConditionGraphDrawMonPic
 	movs r0, #1
 	b _081CCD06
 	.align 2, 0
@@ -4595,10 +4595,10 @@ _081CCD06:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CCC88
+	thumb_func_end LoadNextConditionMenuMonData
 
-	thumb_func_start sub_081CCD0C
-sub_081CCD0C: @ 0x081CCD0C
+	thumb_func_start CopyStringLeftAlignedToConditionData
+CopyStringLeftAlignedToConditionData: @ 0x081CCD0C
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r2, r2, #0x10
@@ -4646,10 +4646,10 @@ _081CCD52:
 	bx r1
 	.align 2, 0
 _081CCD60: .4byte 0xFFFF0000
-	thumb_func_end sub_081CCD0C
+	thumb_func_end CopyStringLeftAlignedToConditionData
 
-	thumb_func_start sub_081CCD64
-sub_081CCD64: @ 0x081CCD64
+	thumb_func_start CopyConditionMonNameGender
+CopyConditionMonNameGender: @ 0x081CCD64
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4919,10 +4919,10 @@ _081CCF6C:
 	.align 2, 0
 _081CCF7C: .4byte 0xFFFF0000
 _081CCF80: .4byte 0x0000FFFF
-	thumb_func_end sub_081CCD64
+	thumb_func_end CopyConditionMonNameGender
 
-	thumb_func_start sub_081CCF84
-sub_081CCF84: @ 0x081CCF84
+	thumb_func_start CopyMonNameGenderLocation
+CopyMonNameGenderLocation: @ 0x081CCF84
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4961,7 +4961,7 @@ _081CCFC2:
 	lsls r4, r2, #0x10
 	lsrs r1, r4, #0x10
 	movs r2, #0
-	bl sub_081CCD64
+	bl CopyConditionMonNameGender
 	asrs r4, r4, #0xe
 	adds r4, r7, r4
 	ldrb r3, [r4, #4]
@@ -5019,7 +5019,7 @@ _081CD044:
 	adds r0, r4, #0
 _081CD054:
 	movs r2, #8
-	bl sub_081CCD0C
+	bl CopyStringLeftAlignedToConditionData
 	b _081CD0BC
 	.align 2, 0
 _081CD05C: .4byte 0x00006325
@@ -5081,10 +5081,10 @@ _081CD0BC:
 	.align 2, 0
 _081CD0C8: .4byte 0x00006368
 _081CD0CC: .4byte 0x00006320
-	thumb_func_end sub_081CCF84
+	thumb_func_end CopyMonNameGenderLocation
 
-	thumb_func_start sub_081CD0D0
-sub_081CD0D0: @ 0x081CD0D0
+	thumb_func_start InitPartyConditionListParameters
+InitPartyConditionListParameters: @ 0x081CD0D0
 	push {r4, r5, r6, r7, lr}
 	movs r0, #0xb
 	bl GetSubstructPtr
@@ -5151,10 +5151,10 @@ _081CD124:
 	.align 2, 0
 _081CD150: .4byte 0x02024190
 _081CD154: .4byte 0x0000678A
-	thumb_func_end sub_081CD0D0
+	thumb_func_end InitPartyConditionListParameters
 
-	thumb_func_start sub_081CD158
-sub_081CD158: @ 0x081CD158
+	thumb_func_start InitSearchResultsConditionList
+InitSearchResultsConditionList: @ 0x081CD158
 	push {lr}
 	movs r0, #0xb
 	bl GetSubstructPtr
@@ -5171,10 +5171,10 @@ sub_081CD158: @ 0x081CD158
 	bx r0
 	.align 2, 0
 _081CD178: .4byte 0x0000678A
-	thumb_func_end sub_081CD158
+	thumb_func_end InitSearchResultsConditionList
 
-	thumb_func_start sub_081CD17C
-sub_081CD17C: @ 0x081CD17C
+	thumb_func_start GetMonConditionGraphData
+GetMonConditionGraphData: @ 0x081CD17C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5352,10 +5352,10 @@ _081CD2E0:
 _081CD2EC: .4byte 0x00006428
 _081CD2F0: .4byte 0x0000643C
 _081CD2F4: .4byte 0x0000643E
-	thumb_func_end sub_081CD17C
+	thumb_func_end GetMonConditionGraphData
 
-	thumb_func_start sub_081CD2F8
-sub_081CD2F8: @ 0x081CD2F8
+	thumb_func_start ConditionGraphDrawMonPic
+ConditionGraphDrawMonPic: @ 0x081CD2F8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5442,7 +5442,7 @@ _081CD39E:
 	bx r0
 	.align 2, 0
 _081CD3AC: .4byte 0x082DDA1C
-	thumb_func_end sub_081CD2F8
+	thumb_func_end ConditionGraphDrawMonPic
 
 	thumb_func_start GetMonListCount
 GetMonListCount: @ 0x081CD3B0
@@ -5821,7 +5821,7 @@ _081CD618: @ jump table
 	.4byte .LLoopedTask_OpenConditionGraphMenu_Case19 @ case 19
 	.4byte .LLoopedTask_OpenConditionGraphMenu_Case20 @ case 20
 .LLoopedTask_OpenConditionGraphMenu_Case0:
-	bl sub_081CCB04
+	bl LoadConditionGraphMenuGfx
 	cmp r0, #1
 	beq _081CD676
 	b _081CDA20
@@ -6361,13 +6361,13 @@ _081CDB04: @ jump table
 .LLoopedTask_TransitionMons_Case1:
 	movs r0, #1
 _081CDB32:
-	bl sub_081CCC88
+	bl LoadNextConditionMenuMonData
 _081CDB36:
 	movs r0, #1
 	b _081CDC32
 .LLoopedTask_TransitionMons_Case2:
 	movs r0, #2
-	bl sub_081CCC88
+	bl LoadNextConditionMenuMonData
 	ldr r1, _081CDB4C
 	adds r0, r6, r1
 	bl DestroyConditionSparkleSprites
@@ -6518,7 +6518,7 @@ _081CDC58: @ jump table
 .LLoopedTask_MoveCursorNoTransition_Case2:
 	movs r0, #2
 _081CDC86:
-	bl sub_081CCC88
+	bl LoadNextConditionMenuMonData
 	movs r0, #1
 	b _081CDD3E
 .LLoopedTask_MoveCursorNoTransition_Case3:
@@ -6639,13 +6639,13 @@ _081CDD84:
 _081CDD88:
 	movs r0, #1
 _081CDD8A:
-	bl sub_081CCC88
+	bl LoadNextConditionMenuMonData
 _081CDD8E:
 	movs r0, #1
 	b _081CDE14
 _081CDD92:
 	movs r0, #2
-	bl sub_081CCC88
+	bl LoadNextConditionMenuMonData
 	ldr r1, _081CDDA4
 	adds r0, r5, r1
 	bl DestroyConditionSparkleSprites
