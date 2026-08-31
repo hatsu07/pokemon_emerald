@@ -25,7 +25,7 @@ extern void SetEventObjectDirection(struct EventObjectNpcMoveStub *eventObject, 
 extern void MoveCoords(u8 direction, s16 *x, s16 *y);
 extern void ShiftEventObjectCoords(struct EventObjectNpcMoveStub *eventObject, s16 x, s16 y);
 extern void oamt_npc_ministep_reset(struct SpriteNpcMoveStub *sprite, u8 direction, u8 duration);
-extern u8 FindLockedEventObjectIndex(struct EventObjectNpcMoveStub *eventObject);
+extern u8 FindLockedObjectEventIndex(struct EventObjectNpcMoveStub *eventObject);
 
 void npc_apply_direction(
     struct EventObjectNpcMoveStub *eventObject,
@@ -42,7 +42,7 @@ void npc_apply_direction(
     ShiftEventObjectCoords(eventObject, x, y);
     oamt_npc_ministep_reset(sprite, direction, duration);
     sprite->animBeginning = 0;
-    if (gEwram_JP_02037258 != 0 && FindLockedEventObjectIndex(eventObject) != 0x10)
+    if (gEwram_JP_02037258 != 0 && FindLockedObjectEventIndex(eventObject) != 0x10)
         sprite->animBeginning = 1;
     eventFlags = eventObject->flags;
     eventFlags |= 4;

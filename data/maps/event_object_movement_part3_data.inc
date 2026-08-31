@@ -1794,10 +1794,10 @@ gEventObjectMovementAssertFile: @ 0x084E6CA8
 	@ Resolved pointer table; original ROM range 0x4E6CB4..0x4E6CDF.
 	.4byte MAP_NUM_ROUTE133
 sMovementActionFuncs_StoreAndLockAnim: @ 0x084E6CB8
-	.4byte MovementAction_StoreAndLockAnim_Step0
+	.4byte MovementAction_LockAnim_Step0
 	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_FreeAndUnlockAnim: @ 0x084E6CC0
-	.4byte MovementAction_FreeAndUnlockAnim_Step0
+	.4byte MovementAction_UnlockAnim_Step0
 	.4byte EventObjectMovement_MovementAction_Finish
 sMovementActionFuncs_FlyUp: @ 0x084E6CC8
 	.4byte MovementAction_FlyUp_Step0

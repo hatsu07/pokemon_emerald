@@ -873,6 +873,12 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIGURE8_OFFSETS event_object_movement_fig
 
 
 
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_LOCK_ANIM event_object_movement_lock_anim
+    SYMBOL_SIZES
+        "MovementAction_LockAnim_Step0=160"
+        "MovementAction_UnlockAnim_Step0=136"
+        "FindLockedObjectEventIndex=44")
 add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIELD_EFFECT_OBJECT_HELPERS event_object_movement_field_effect_object_helpers
     SYMBOL_SIZES
         "StartFieldEffectForObjectEvent=40"
