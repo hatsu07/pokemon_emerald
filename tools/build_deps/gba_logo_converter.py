@@ -88,9 +88,10 @@ def load_and_validate_png(path: Path) -> Image.Image:
             image = source.convert("RGBA")
 
             if scale != 1:
+                nearest = getattr(Image, "Resampling", Image).NEAREST
                 image = image.resize(
                     (LOGO_WIDTH, LOGO_HEIGHT),
-                    Image.Resampling.NEAREST,
+                    nearest,
                 )
 
             opaque_colors: set[tuple[int, int, int]] = set()

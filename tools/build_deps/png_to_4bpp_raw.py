@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -20,7 +21,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--gbagfx",
         type=Path,
-        default=Path("tools/build_deps/gbagfx/gbagfx"),
+        default=None,
         help="gbagfxのパス",
     )
     parser.add_argument(
@@ -40,12 +41,20 @@ def main() -> int:
         print(f"エラー: PNGがありません: {args.input_png}", file=sys.stderr)
         return 1
 
-    if not args.gbagfx.is_file():
-        print(f"エラー: gbagfxがありません: {args.gbagfx}", file=sys.stderr)
+    gbagfx = args.gbagfx
+    if gbagfx is None:
+        found_gbagfx = shutil.which("gbagfx")
+        if found_gbagfx is None:
+            print("エラー: PATH上にgbagfxがありません", file=sys.stderr)
+            return 1
+        gbagfx = Path(found_gbagfx)
+
+    if not gbagfx.is_file():
+        print(f"エラー: gbagfxがありません: {gbagfx}", file=sys.stderr)
         return 1
 
-    if not os.access(args.gbagfx, os.X_OK):
-        print(f"エラー: gbagfxを実行できません: {args.gbagfx}", file=sys.stderr)
+    if not os.access(gbagfx, os.X_OK):
+        print(f"エラー: gbagfxを実行できません: {gbagfx}", file=sys.stderr)
         return 1
 
     if not str(args.output_file).endswith(".4bpp"):
@@ -62,7 +71,7 @@ def main() -> int:
             temp_output = Path(temp_dir) / "image.4bpp"
 
             subprocess.run(
-                [str(args.gbagfx), str(args.input_png), str(temp_output)],
+                [str(gbagfx), str(args.input_png), str(temp_output)],
                 check=True,
             )
 

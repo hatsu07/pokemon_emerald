@@ -23,34 +23,43 @@ if(NOT SHA1SUM_EXECUTABLE)
     message(FATAL_ERROR "sha1sumが見つかりません")
 endif()
 
-function(find_required_build_tool OUT_VAR TOOL_NAME FALLBACK_DIR)
+set(BUILD_TOOLS_REVISION 6806c3e507da87a883b437f048969a45b38250c8)
+set(BUILD_TOOLS_ROOT
+    "/opt/pokeemerald-jp/build-tools-${BUILD_TOOLS_REVISION}"
+    CACHE PATH "Installed gbagfx/preproc/gbafix root")
+
+function(find_required_build_tool OUT_VAR TOOL_NAME)
     unset(BUILD_TOOL_PATH)
     unset(BUILD_TOOL_PATH CACHE)
     find_program(BUILD_TOOL_PATH "${TOOL_NAME}")
-    if(NOT BUILD_TOOL_PATH AND FALLBACK_DIR)
+    if(NOT BUILD_TOOL_PATH AND ARGN)
         find_program(BUILD_TOOL_PATH "${TOOL_NAME}"
-            PATHS "${FALLBACK_DIR}"
+            PATHS ${ARGN}
             NO_DEFAULT_PATH)
     endif()
     if(NOT BUILD_TOOL_PATH)
-        message(FATAL_ERROR "必要なツールが見つかりません: ${TOOL_NAME}")
+        if(ARGN)
+            message(FATAL_ERROR
+                "必要なツールが見つかりません: ${TOOL_NAME}\n"
+                "PATHに追加するか、BUILD_TOOLS_ROOTを指定してください。\n"
+                "探索先: ${ARGN}")
+        else()
+            message(FATAL_ERROR "必要なツールが見つかりません: ${TOOL_NAME}")
+        endif()
     endif()
     set("${OUT_VAR}" "${BUILD_TOOL_PATH}" PARENT_SCOPE)
     unset(BUILD_TOOL_PATH CACHE)
 endfunction()
 
-find_required_build_tool(AS arm-none-eabi-as
-    "")
-find_required_build_tool(LD arm-none-eabi-ld
-    "")
-find_required_build_tool(OBJCOPY arm-none-eabi-objcopy
-    "")
+find_required_build_tool(AS arm-none-eabi-as)
+find_required_build_tool(LD arm-none-eabi-ld)
+find_required_build_tool(OBJCOPY arm-none-eabi-objcopy)
 find_required_build_tool(GBAFIX gbafix
-    "${CMAKE_SOURCE_DIR}/tools/build_deps/gbafix")
+    "${BUILD_TOOLS_ROOT}/bin")
 find_required_build_tool(PREPROC preproc
-    "${CMAKE_SOURCE_DIR}/tools/build_deps/preproc")
+    "${BUILD_TOOLS_ROOT}/bin")
 find_required_build_tool(GBAGFX gbagfx
-    "${CMAKE_SOURCE_DIR}/tools/build_deps/gbagfx")
+    "${BUILD_TOOLS_ROOT}/bin")
 
 set(ASFLAGS -mcpu=arm7tdmi)
 

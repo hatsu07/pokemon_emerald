@@ -124,14 +124,29 @@ sudo cp -a ginclude/. "/opt/pokeemerald-jp/agbcc-$AGBCC_REV/include/"
 printf '%s\n' "$AGBCC_REV" | sudo tee "/opt/pokeemerald-jp/agbcc-$AGBCC_REV/REVISION" >/dev/null
 ```
 
-### 4. その他のビルドツールのビルド
+### 4. その他のビルドツールのインストール
 
 ```sh
-tools/build_deps/build_tools.sh
+BUILD_TOOLS_REV=6806c3e507da87a883b437f048969a45b38250c8
+git clone https://github.com/pret/pokeemerald-jp.git /tmp/pokeemerald-jp-tools
+cd /tmp/pokeemerald-jp-tools
+git checkout "$BUILD_TOOLS_REV"
+
+grep -q '^#include <stdexcept>' tools/preproc/asm_file.cpp || sed -i '/^#include <cstdarg>/a #include <stdexcept>' tools/preproc/asm_file.cpp
+grep -q '^#include <stdexcept>' tools/preproc/c_file.cpp || sed -i '/^#include <memory>/a #include <stdexcept>' tools/preproc/c_file.cpp
+
+make -C tools/gbagfx
+make -C tools/preproc
+make -C tools/gbafix
+
+sudo install -d "/opt/pokeemerald-jp/build-tools-$BUILD_TOOLS_REV/bin"
+sudo install -m 755 tools/gbagfx/gbagfx tools/preproc/preproc tools/gbafix/gbafix "/opt/pokeemerald-jp/build-tools-$BUILD_TOOLS_REV/bin/"
+printf '%s\n' "$BUILD_TOOLS_REV" | sudo tee "/opt/pokeemerald-jp/build-tools-$BUILD_TOOLS_REV/REVISION" >/dev/null
 ```
 
-このスクリプトは、system install されていない場合の fallback として残している
-`tools/build_deps/` 以下のビルドツール（gbagfx、preproc、gbafix）をコンパイルします。
+CMake は `gbagfx`、`preproc`、`gbafix` を PATH から探し、見つからない場合は
+`/opt/pokeemerald-jp/build-tools-6806c3e507da87a883b437f048969a45b38250c8/bin`
+を使用します。別の場所へ入れる場合は `-DBUILD_TOOLS_ROOT=...` を指定してください。
 `arm-none-eabi-*` は system 側のものを使用します。
 
 ### 5. CMake の構成
@@ -182,7 +197,7 @@ cmake --build build --parallel
 ### ビルドが失敗する場合
 
 1. 必要なパッケージが全てインストールされているか確認
-2. `tools/build_deps/build_tools.sh` を再実行
+2. `gbagfx`、`preproc`、`gbafix` が PATH または `BUILD_TOOLS_ROOT/bin` にあるか確認
 3. `cmake -S . -B build` を再実行してからビルド
 
 ### SHA-1 が一致しない場合

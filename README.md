@@ -165,9 +165,7 @@
 
 ```sh
 # 日本版ROMを baserom.gba として配置したうえで
-# system の arm-none-eabi-* と /opt の agbcc を優先し、
-# repo 内に残している fallback ツールをビルド
-tools/build_deps/build_tools.sh
+# system の arm-none-eabi-* と /opt の agbcc/build-tools を使用
 cmake -S . -B build
 cmake --build build --target pokeemerald_jp -j4
 cmake --build build --target compare -j4
@@ -187,7 +185,7 @@ docker run --rm \
   -v "$PWD:$PWD" \
   -w "$PWD" \
   pokeemerald-jp-build \
-  sh -lc 'tools/build_deps/build_tools.sh && cmake -S . -B build && cmake --build build --target compare -j"$(nproc)"'
+  sh -lc 'cmake -S . -B build && cmake --build build --target compare -j"$(nproc)"'
 ```
 
 ---
