@@ -1542,8 +1542,8 @@ CreatePokeblockCaseSprite: @ 0x08136484
 _081364AC: .4byte gPokeblockSpokeblockData_08592150
 	thumb_func_end CreatePokeblockCaseSprite
 
-	thumb_func_start sub_081364B0
-sub_081364B0: @ 0x081364B0
+	thumb_func_start SpriteCB_ShakePokeblockCase
+SpriteCB_ShakePokeblockCase: @ 0x081364B0
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -1606,10 +1606,10 @@ _08136520:
 	bx r0
 	.align 2, 0
 _08136528: .4byte 0x08007141
-	thumb_func_end sub_081364B0
+	thumb_func_end SpriteCB_ShakePokeblockCase
 
-	thumb_func_start sub_0813652C
-sub_0813652C: @ 0x0813652C
+	thumb_func_start FadePaletteAndSetTaskToClosePokeblockCase
+FadePaletteAndSetTaskToClosePokeblockCase: @ 0x0813652C
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -1636,10 +1636,10 @@ sub_0813652C: @ 0x0813652C
 	.align 2, 0
 _0813655C: .4byte 0x03005B60
 _08136560: .4byte 0x08136565
-	thumb_func_end sub_0813652C
+	thumb_func_end FadePaletteAndSetTaskToClosePokeblockCase
 
-	thumb_func_start sub_08136564
-sub_08136564: @ 0x08136564
+	thumb_func_start Task_FreeDataAndExitPokeblockCase
+Task_FreeDataAndExitPokeblockCase: @ 0x08136564
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1710,10 +1710,10 @@ _081365FE:
 	bx r0
 	.align 2, 0
 _08136604: .4byte 0x0203A81C
-	thumb_func_end sub_08136564
+	thumb_func_end Task_FreeDataAndExitPokeblockCase
 
-	thumb_func_start sub_08136608
-sub_08136608: @ 0x08136608
+	thumb_func_start Task_HandlePokeblockMenuInput
+Task_HandlePokeblockMenuInput: @ 0x08136608
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1843,7 +1843,7 @@ _08136710:
 	mov r1, sb
 	strh r1, [r0]
 	adds r0, r7, #0
-	bl sub_0813652C
+	bl FadePaletteAndSetTaskToClosePokeblockCase
 	b _08136748
 	.align 2, 0
 _0813672C: .4byte 0x02037290
@@ -1855,7 +1855,7 @@ _08136738:
 	ldr r0, _08136758
 	strh r4, [r0]
 	adds r0, r7, #0
-	bl sub_08136978
+	bl ShowPokeblockActionsWindow
 _08136748:
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -1866,10 +1866,10 @@ _08136748:
 	bx r0
 	.align 2, 0
 _08136758: .4byte 0x0203CB48
-	thumb_func_end sub_08136608
+	thumb_func_end Task_HandlePokeblockMenuInput
 
-	thumb_func_start sub_0813675C
-sub_0813675C: @ 0x0813675C
+	thumb_func_start Task_HandlePokeblocksSwapInput
+Task_HandlePokeblocksSwapInput: @ 0x0813675C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1995,21 +1995,21 @@ _08136850:
 _08136862:
 	mov r0, r8
 	movs r1, #0
-	bl sub_08136894
+	bl UpdatePokeblockSwapMenu
 	b _08136888
 	.align 2, 0
 _0813686C: .4byte 0x03002360
 _08136870:
 	mov r0, r8
 	movs r1, #1
-	bl sub_08136894
+	bl UpdatePokeblockSwapMenu
 	b _08136888
 _0813687A:
 	movs r0, #5
 	bl PlaySE
 	mov r0, r8
 	movs r1, #0
-	bl sub_08136894
+	bl UpdatePokeblockSwapMenu
 _08136888:
 	pop {r3, r4}
 	mov r8, r3
@@ -2017,10 +2017,10 @@ _08136888:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0813675C
+	thumb_func_end Task_HandlePokeblocksSwapInput
 
-	thumb_func_start sub_08136894
-sub_08136894: @ 0x08136894
+	thumb_func_start UpdatePokeblockSwapMenu
+UpdatePokeblockSwapMenu: @ 0x08136894
 	push {r4, r5, r6, r7, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -2122,10 +2122,10 @@ _08136968: .4byte 0x00000D2D
 _0813696C: .4byte 0x00001005
 _08136970: .4byte 0x03005B60
 _08136974: .4byte 0x08136609
-	thumb_func_end sub_08136894
+	thumb_func_end UpdatePokeblockSwapMenu
 
-	thumb_func_start sub_08136978
-sub_08136978: @ 0x08136978
+	thumb_func_start ShowPokeblockActionsWindow
+ShowPokeblockActionsWindow: @ 0x08136978
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2222,10 +2222,10 @@ _08136A40: .4byte 0x085920B4
 _08136A44: .4byte 0x00000804
 _08136A48: .4byte 0x03005B60
 _08136A4C: .4byte 0x08136A51
-	thumb_func_end sub_08136978
+	thumb_func_end ShowPokeblockActionsWindow
 
-	thumb_func_start sub_08136A50
-sub_08136A50: @ 0x08136A50
+	thumb_func_start Task_HandlePokeblockActionsInput
+Task_HandlePokeblockActionsInput: @ 0x08136A50
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2275,7 +2275,7 @@ _08136AAC:
 _08136AB4: .4byte 0x085920B4
 _08136AB8: .4byte 0x0203A81C
 _08136ABC: .4byte 0x00000804
-	thumb_func_end sub_08136A50
+	thumb_func_end Task_HandlePokeblockActionsInput
 
 	thumb_func_start PokeblockAction_UseOnField
 PokeblockAction_UseOnField: @ 0x08136AC0
@@ -2289,7 +2289,7 @@ PokeblockAction_UseOnField: @ 0x08136AC0
 	adds r1, r1, r2
 	ldr r2, _08136AE0
 	str r2, [r1]
-	bl sub_0813652C
+	bl FadePaletteAndSetTaskToClosePokeblockCase
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -2615,7 +2615,7 @@ _08136D88:
 _08136D8A:
 	strh r0, [r7]
 	mov r0, r8
-	bl sub_0813652C
+	bl FadePaletteAndSetTaskToClosePokeblockCase
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7}
@@ -2655,7 +2655,7 @@ PokeblockAction_UseOnPokeblockFeeder: @ 0x08136D9C
 	movs r0, #0
 	strh r0, [r5]
 	adds r0, r4, #0
-	bl sub_0813652C
+	bl FadePaletteAndSetTaskToClosePokeblockCase
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -2696,7 +2696,7 @@ PokeblockAction_GiveToContestLady: @ 0x08136E00
 	movs r0, #0
 	strh r0, [r5]
 	adds r0, r4, #0
-	bl sub_0813652C
+	bl FadePaletteAndSetTaskToClosePokeblockCase
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
