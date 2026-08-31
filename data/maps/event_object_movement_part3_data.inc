@@ -1631,6 +1631,8 @@ gBikeTireTrackDirections: @ 0x084E6AB8
 	.byte 0x01, 0x02, 0x06, 0x05
 	.byte 0x05, 0x08, 0x03, 0x04
 	.byte 0x06, 0x07, 0x03, 0x04
+.global gGroundEffectFuncs
+gGroundEffectFuncs: @ 0x084E6AC8
 	.4byte GroundEffect_SpawnOnTallGrass
 	.4byte GroundEffect_StepOnTallGrass
 	.4byte GroundEffect_SpawnOnLongGrass

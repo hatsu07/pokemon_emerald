@@ -829,6 +829,16 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_SHORT_GRASS_HOT_SPRINGS eve
 
 
 
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DISPATCH event_object_movement_ground_effect_dispatch
+    SYMBOL_SIZES
+        "GroundEffect_Seaweed=32"
+        "DoFlaggedGroundEffects=92"
+        "filters_out_some_ground_effects=56"
+        "FilterOutStepOnPuddleGroundEffectIfJumping=28"
+        "DoGroundEffects_OnSpawn=76"
+        "DoGroundEffects_OnBeginStep=84"
+        "DoGroundEffects_OnFinishStep=84")
 add_agbcc_module(EVENT_OBJECT_INIT_FIGURE8_SPRITE event_object_init_figure8_sprite)
 # END MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
 
