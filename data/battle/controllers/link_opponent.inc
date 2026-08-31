@@ -1,7 +1,7 @@
 @ Link opponent controller table.
 	.globl sLinkOpponentBufferCommands
 sLinkOpponentBufferCommands:
-	.4byte sub_08064CC4
+	.4byte LinkOpponentHandleGetMonData
 	.4byte LinkOpponentHandleGetRawMonData
 	.4byte LinkOpponentHandleSetMonData
 	.4byte LinkOpponentHandleSetRawMonData
@@ -20,7 +20,7 @@ sLinkOpponentBufferCommands:
 	.4byte LinkOpponentHandlePrintString
 	.4byte LinkOpponentHandlePrintSelectionString
 	.4byte LinkOpponentHandleChooseAction
-	.4byte LinkOpponentHandleUnknownYesNoBox
+	.4byte LinkOpponentHandleYesNoBox
 	.4byte LinkOpponentHandleChooseMove
 	.4byte LinkOpponentHandleChooseItem
 	.4byte LinkOpponentHandleChoosePokemon
@@ -39,22 +39,22 @@ sLinkOpponentBufferCommands:
 	.4byte LinkOpponentHandleOneReturnValue
 	.4byte LinkOpponentHandleOneReturnValue_Duplicate
 	.4byte LinkOpponentHandleClearUnkVar
-	.4byte LinkOpponentHandleCmd38
-	.4byte LinkOpponentHandleCmd39
-	.4byte LinkOpponentHandleCmd40
+	.4byte LinkOpponentHandleSetUnkVar
+	.4byte LinkOpponentHandleClearUnkFlag
+	.4byte LinkOpponentHandleToggleUnkFlag
 	.4byte LinkOpponentHandleHitAnimation
-	.4byte LinkOpponentHandleCmd42
+	.4byte LinkOpponentHandleCantSwitch
 	.4byte LinkOpponentHandlePlaySE
 	.4byte LinkOpponentHandlePlayFanfareOrBGM
-	.4byte BattleControllerLinkOpponent_LinkOpponentHandleFaintingCry
+	.4byte LinkOpponentHandleFaintingCry
 	.4byte LinkOpponentHandleIntroSlide
 	.4byte LinkOpponentHandleIntroTrainerBallThrow
-	.4byte BattleControllerLinkOpponent_LinkOpponentHandleDrawPartyStatusSummary
+	.4byte LinkOpponentHandleDrawPartyStatusSummary
 	.4byte LinkOpponentHandleHidePartyStatusSummary
 	.4byte LinkOpponentHandleEndBounceEffect
 	.4byte LinkOpponentHandleSpriteInvisibility
 	.4byte LinkOpponentHandleBattleAnimation
 	.4byte LinkOpponentHandleLinkStandbyMsg
 	.4byte LinkOpponentHandleResetActionMoveSelection
-	.4byte LinkOpponentHandleCmd55
+	.4byte LinkOpponentHandleEndLinkBattle
 	.4byte LinkOpponentCmdEnd

@@ -65,8 +65,8 @@ _08063FE0:
 	bx r0
 	thumb_func_end LinkOpponentBufferRunCommand
 
-	thumb_func_start LinkOpponentHandleCmd37
-LinkOpponentHandleCmd37: @ 0x08063FE4
+	thumb_func_start LinkOpponentCompleteOnBattlerSpriteCallbackDummy
+LinkOpponentCompleteOnBattlerSpriteCallbackDummy: @ 0x08063FE4
 	push {lr}
 	ldr r2, _0806400C
 	ldr r1, _08064010
@@ -92,10 +92,10 @@ _0806400C: .4byte 0x020205AC
 _08064010: .4byte 0x02023E88
 _08064014: .4byte 0x02023D08
 _08064018: .4byte 0x08007141
-	thumb_func_end LinkOpponentHandleCmd37
+	thumb_func_end LinkOpponentCompleteOnBattlerSpriteCallbackDummy
 
-	thumb_func_start sub_0806401C
-sub_0806401C: @ 0x0806401C
+	thumb_func_start LinkOpponentCompleteOnBankSpriteCallbackDummy2
+LinkOpponentCompleteOnBankSpriteCallbackDummy2: @ 0x0806401C
 	push {lr}
 	ldr r2, _08064044
 	ldr r1, _08064048
@@ -121,7 +121,7 @@ _08064044: .4byte 0x020205AC
 _08064048: .4byte 0x02023E88
 _0806404C: .4byte 0x02023D08
 _08064050: .4byte 0x08007141
-	thumb_func_end sub_0806401C
+	thumb_func_end LinkOpponentCompleteOnBankSpriteCallbackDummy2
 
 	thumb_func_start LinkOpponentFreeTrainerSpriteAfterSlide
 LinkOpponentFreeTrainerSpriteAfterSlide: @ 0x08064054
@@ -1021,8 +1021,8 @@ _0806479A:
 _080647A0: .4byte 0x000027F9
 	thumb_func_end LinkOpponentTryShinyAnimAfterMonAnim
 
-	thumb_func_start LinkOpponentHandleFaintingCry
-LinkOpponentHandleFaintingCry: @ 0x080647A4
+	thumb_func_start LinkOpponentCompleteOnHealthbarDone
+LinkOpponentCompleteOnHealthbarDone: @ 0x080647A4
 	push {r4, r5, r6, lr}
 	ldr r6, _080647E4
 	ldrb r0, [r6]
@@ -1061,7 +1061,7 @@ _080647F0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end LinkOpponentHandleFaintingCry
+	thumb_func_end LinkOpponentCompleteOnHealthbarDone
 
 	thumb_func_start HideHealthboxAfterMonFaint
 HideHealthboxAfterMonFaint: @ 0x080647F8
@@ -1283,8 +1283,8 @@ _080649AC: .4byte 0x03005AC0
 _080649B0: .4byte 0x080649B5
 	thumb_func_end LinkOpponentSwitchIn_ShowSubstitute
 
-	thumb_func_start LinkOpponentHandleGetMonData
-LinkOpponentHandleGetMonData: @ 0x080649B4
+	thumb_func_start LinkOpponentSwitchIn_HandleSoundAndEnd
+LinkOpponentSwitchIn_HandleSoundAndEnd: @ 0x080649B4
 	push {r4, lr}
 	ldr r0, _08064A14
 	ldr r0, [r0]
@@ -1341,7 +1341,7 @@ _08064A24: .4byte 0x08007141
 _08064A28: .4byte 0x080394FD
 _08064A2C: .4byte 0x030074D0
 _08064A30: .4byte 0x0000FFFF
-	thumb_func_end LinkOpponentHandleGetMonData
+	thumb_func_end LinkOpponentSwitchIn_HandleSoundAndEnd
 
 	thumb_func_start LinkOpponentSwitchIn_ShowHealthbox
 LinkOpponentSwitchIn_ShowHealthbox: @ 0x08064A34
@@ -1543,8 +1543,8 @@ _08064BE4: .4byte 0x03005AC0
 _08064BE8: .4byte 0x08064A35
 	thumb_func_end LinkOpponentSwitchIn_TryShinyAnim
 
-	thumb_func_start LinkOpponentSwitchIn_HandleSoundAndEnd
-LinkOpponentSwitchIn_HandleSoundAndEnd: @ 0x08064BEC
+	thumb_func_start LinkOpponentCompleteOnFinishedStatusAnimation
+LinkOpponentCompleteOnFinishedStatusAnimation: @ 0x08064BEC
 	push {lr}
 	ldr r0, _08064C14
 	ldr r2, [r0]
@@ -1567,10 +1567,10 @@ _08064C0E:
 	.align 2, 0
 _08064C14: .4byte 0x02024174
 _08064C18: .4byte 0x02023D08
-	thumb_func_end LinkOpponentSwitchIn_HandleSoundAndEnd
+	thumb_func_end LinkOpponentCompleteOnFinishedStatusAnimation
 
-	thumb_func_start LinkOpponentHandleDrawPartyStatusSummary
-LinkOpponentHandleDrawPartyStatusSummary: @ 0x08064C1C
+	thumb_func_start LinkOpponentCompleteOnFinishedBattleAnimation
+LinkOpponentCompleteOnFinishedBattleAnimation: @ 0x08064C1C
 	push {lr}
 	ldr r0, _08064C44
 	ldr r2, [r0]
@@ -1593,7 +1593,7 @@ _08064C3E:
 	.align 2, 0
 _08064C44: .4byte 0x02024174
 _08064C48: .4byte 0x02023D08
-	thumb_func_end LinkOpponentHandleDrawPartyStatusSummary
+	thumb_func_end LinkOpponentCompleteOnFinishedBattleAnimation
 
 	thumb_func_start LinkOpponentBufferExecCompleted
 LinkOpponentBufferExecCompleted: @ 0x08064C4C
@@ -1652,8 +1652,8 @@ _08064CBC: .4byte 0x02023D0C
 _08064CC0: .4byte 0x082FACB4
 	thumb_func_end LinkOpponentBufferExecCompleted
 
-	thumb_func_start sub_08064CC4
-sub_08064CC4: @ 0x08064CC4
+	thumb_func_start LinkOpponentHandleGetMonData
+LinkOpponentHandleGetMonData: @ 0x08064CC4
 	push {r4, r5, r6, lr}
 	sub sp, #0x100
 	movs r6, #0
@@ -1709,7 +1709,7 @@ _08064D1E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08064CC4
+	thumb_func_end LinkOpponentHandleGetMonData
 
 	thumb_func_start CopyLinkOpponentMonData
 CopyLinkOpponentMonData: @ 0x08064D38
@@ -5442,14 +5442,14 @@ LinkOpponentHandleChooseAction: @ 0x08066C3C
 	.align 2, 0
 	thumb_func_end LinkOpponentHandleChooseAction
 
-	thumb_func_start LinkOpponentHandleUnknownYesNoBox
-LinkOpponentHandleUnknownYesNoBox: @ 0x08066C48
+	thumb_func_start LinkOpponentHandleYesNoBox
+LinkOpponentHandleYesNoBox: @ 0x08066C48
 	push {lr}
 	bl LinkOpponentBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end LinkOpponentHandleUnknownYesNoBox
+	thumb_func_end LinkOpponentHandleYesNoBox
 
 	thumb_func_start LinkOpponentHandleChooseMove
 LinkOpponentHandleChooseMove: @ 0x08066C54
@@ -5808,8 +5808,8 @@ LinkOpponentHandleClearUnkVar: @ 0x08066ECC
 _08066EE4: .4byte 0x020229C0
 	thumb_func_end LinkOpponentHandleClearUnkVar
 
-	thumb_func_start LinkOpponentHandleCmd38
-LinkOpponentHandleCmd38: @ 0x08066EE8
+	thumb_func_start LinkOpponentHandleSetUnkVar
+LinkOpponentHandleSetUnkVar: @ 0x08066EE8
 	push {lr}
 	ldr r3, _08066F14
 	ldr r1, _08066F18
@@ -5834,10 +5834,10 @@ LinkOpponentHandleCmd38: @ 0x08066EE8
 _08066F14: .4byte 0x020229C0
 _08066F18: .4byte 0x02022D08
 _08066F1C: .4byte 0x02023D08
-	thumb_func_end LinkOpponentHandleCmd38
+	thumb_func_end LinkOpponentHandleSetUnkVar
 
-	thumb_func_start LinkOpponentHandleCmd39
-LinkOpponentHandleCmd39: @ 0x08066F20
+	thumb_func_start LinkOpponentHandleClearUnkFlag
+LinkOpponentHandleClearUnkFlag: @ 0x08066F20
 	push {lr}
 	ldr r2, _08066F34
 	ldrb r1, [r2]
@@ -5849,10 +5849,10 @@ LinkOpponentHandleCmd39: @ 0x08066F20
 	bx r0
 	.align 2, 0
 _08066F34: .4byte 0x020229C0
-	thumb_func_end LinkOpponentHandleCmd39
+	thumb_func_end LinkOpponentHandleClearUnkFlag
 
-	thumb_func_start LinkOpponentHandleCmd40
-LinkOpponentHandleCmd40: @ 0x08066F38
+	thumb_func_start LinkOpponentHandleToggleUnkFlag
+LinkOpponentHandleToggleUnkFlag: @ 0x08066F38
 	push {lr}
 	ldr r3, _08066F5C
 	ldr r1, [r3]
@@ -5871,7 +5871,7 @@ LinkOpponentHandleCmd40: @ 0x08066F38
 	bx r0
 	.align 2, 0
 _08066F5C: .4byte 0x020229C0
-	thumb_func_end LinkOpponentHandleCmd40
+	thumb_func_end LinkOpponentHandleToggleUnkFlag
 
 	thumb_func_start LinkOpponentHandleHitAnimation
 LinkOpponentHandleHitAnimation: @ 0x08066F60
@@ -5928,14 +5928,14 @@ _08066FC8: .4byte 0x03005AC0
 _08066FCC: .4byte 0x080648C9
 	thumb_func_end LinkOpponentHandleHitAnimation
 
-	thumb_func_start LinkOpponentHandleCmd42
-LinkOpponentHandleCmd42: @ 0x08066FD0
+	thumb_func_start LinkOpponentHandleCantSwitch
+LinkOpponentHandleCantSwitch: @ 0x08066FD0
 	push {lr}
 	bl LinkOpponentBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end LinkOpponentHandleCmd42
+	thumb_func_end LinkOpponentHandleCantSwitch
 
 	thumb_func_start LinkOpponentHandlePlaySE
 LinkOpponentHandlePlaySE: @ 0x08066FDC
@@ -6018,8 +6018,8 @@ _08067070:
 	.align 2, 0
 	thumb_func_end LinkOpponentHandlePlayFanfareOrBGM
 
-	thumb_func_start BattleControllerLinkOpponent_LinkOpponentHandleFaintingCry
-BattleControllerLinkOpponent_LinkOpponentHandleFaintingCry: @ 0x0806707C
+	thumb_func_start LinkOpponentHandleFaintingCry
+LinkOpponentHandleFaintingCry: @ 0x0806707C
 	push {lr}
 	ldr r1, _080670AC
 	ldr r0, _080670B0
@@ -6045,7 +6045,7 @@ BattleControllerLinkOpponent_LinkOpponentHandleFaintingCry: @ 0x0806707C
 _080670AC: .4byte 0x02023D12
 _080670B0: .4byte 0x02023D08
 _080670B4: .4byte 0x020243E8
-	thumb_func_end BattleControllerLinkOpponent_LinkOpponentHandleFaintingCry
+	thumb_func_end LinkOpponentHandleFaintingCry
 
 	thumb_func_start LinkOpponentHandleIntroSlide
 LinkOpponentHandleIntroSlide: @ 0x080670B8
@@ -6322,8 +6322,8 @@ SpriteCB_FreeOpponentSprite: @ 0x080672E0
 	bx r0
 	thumb_func_end SpriteCB_FreeOpponentSprite
 
-	thumb_func_start BattleControllerLinkOpponent_LinkOpponentHandleDrawPartyStatusSummary
-BattleControllerLinkOpponent_LinkOpponentHandleDrawPartyStatusSummary: @ 0x080672FC
+	thumb_func_start LinkOpponentHandleDrawPartyStatusSummary
+LinkOpponentHandleDrawPartyStatusSummary: @ 0x080672FC
 	push {r4, r5, r6, r7, lr}
 	ldr r1, _08067324
 	ldr r0, _08067328
@@ -6455,7 +6455,7 @@ _08067400: .4byte 0x02024158
 _08067404: .4byte 0x02024174
 _08067408: .4byte 0x03005AC0
 _0806740C: .4byte 0x08067411
-	thumb_func_end BattleControllerLinkOpponent_LinkOpponentHandleDrawPartyStatusSummary
+	thumb_func_end LinkOpponentHandleDrawPartyStatusSummary
 
 	thumb_func_start LinkOpponentEndDrawPartyStatusSummary
 LinkOpponentEndDrawPartyStatusSummary: @ 0x08067410
@@ -6673,8 +6673,8 @@ LinkOpponentHandleResetActionMoveSelection: @ 0x080675A8
 	.align 2, 0
 	thumb_func_end LinkOpponentHandleResetActionMoveSelection
 
-	thumb_func_start LinkOpponentHandleCmd55
-LinkOpponentHandleCmd55: @ 0x080675B4
+	thumb_func_start LinkOpponentHandleEndLinkBattle
+LinkOpponentHandleEndLinkBattle: @ 0x080675B4
 	push {r4, r5, lr}
 	ldr r5, _080675D8
 	ldrb r0, [r5]
@@ -6744,7 +6744,7 @@ _08067644: .4byte 0x02023D08
 _08067648: .4byte 0x00000CA9
 _0806764C: .4byte 0x03005AC0
 _08067650: .4byte 0x080583C1
-	thumb_func_end LinkOpponentHandleCmd55
+	thumb_func_end LinkOpponentHandleEndLinkBattle
 
 	thumb_func_start LinkOpponentCmdEnd
 LinkOpponentCmdEnd: @ 0x08067654

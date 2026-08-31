@@ -3,11 +3,11 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_0805ED7C
-sub_0805ED7C: @ 0x0805ED7C
+	thumb_func_start OpponentDummy
+OpponentDummy: @ 0x0805ED7C
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_0805ED7C
+	thumb_func_end OpponentDummy
 
 	thumb_func_start SetControllerToOpponent
 SetControllerToOpponent: @ 0x0805ED80

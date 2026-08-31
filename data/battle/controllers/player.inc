@@ -21,7 +21,7 @@ sPlayerBufferCommands:
 	.4byte PlayerHandlePrintString
 	.4byte PlayerHandlePrintSelectionString
 	.4byte PlayerHandleChooseAction
-	.4byte PlayerHandleUnknownYesNoBox
+	.4byte PlayerHandleYesNoBox
 	.4byte PlayerHandleChooseMove
 	.4byte PlayerHandleChooseItem
 	.4byte PlayerHandleChoosePokemon
@@ -31,24 +31,24 @@ sPlayerBufferCommands:
 	.4byte PlayerHandleStatusIconUpdate
 	.4byte PlayerHandleStatusAnimation
 	.4byte PlayerHandleStatusXor
-	.4byte BattleControllerPlayer_PlayerHandleDataTransfer
+	.4byte PlayerHandleDataTransfer
 	.4byte PlayerHandleDMA3Transfer
 	.4byte PlayerHandlePlayBGM
 	.4byte PlayerHandleCmd32
-	.4byte sub_0805C428
-	.4byte sub_0805C43C
-	.4byte sub_0805C450
+	.4byte PlayerHandleTwoReturnValues
+	.4byte PlayerHandleChosenMonReturnValue
 	.4byte PlayerHandleOneReturnValue
-	.4byte PlayerHandleCmd37
-	.4byte PlayerHandleCmd38
-	.4byte PlayerHandleCmd39
-	.4byte PlayerHandleCmd40
-	.4byte BattleControllerPlayer_PlayerHandleHitAnimation
+	.4byte PlayerHandleOneReturnValue_Duplicate
+	.4byte PlayerHandleClearUnkVar
+	.4byte PlayerHandleSetUnkVar
+	.4byte PlayerHandleClearUnkFlag
+	.4byte PlayerHandleToggleUnkFlag
+	.4byte PlayerHandleHitAnimation
 	.4byte PlayerHandleCantSwitch
 	.4byte PlayerHandlePlaySE
 	.4byte PlayerHandlePlayFanfareOrBGM
 	.4byte PlayerHandleFaintingCry
-	.4byte BattleControllerPlayer_PlayerHandleIntroSlide
+	.4byte PlayerHandleIntroSlide
 	.4byte PlayerHandleIntroTrainerBallThrow
 	.4byte PlayerHandleDrawPartyStatusSummary
 	.4byte PlayerHandleHidePartyStatusSummary
@@ -57,7 +57,7 @@ sPlayerBufferCommands:
 	.4byte PlayerHandleBattleAnimation
 	.4byte PlayerHandleLinkStandbyMsg
 	.4byte PlayerHandleResetActionMoveSelection
-	.4byte PlayerHandleCmd55
+	.4byte PlayerHandleEndLinkBattle
 	.4byte PlayerCmdEnd
 
 	@ pret/pokeemerald-jp direct xref for 0x082ECF80: battle_controller_player.s: HandleInputChooseTarget

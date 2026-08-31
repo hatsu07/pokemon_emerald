@@ -2083,7 +2083,7 @@ _08058110:
 	ldr r1, _08058160
 	str r1, [r0]
 _08058142:
-	bl PlayerHandleTwoReturnValues
+	bl MoveSelectionDisplayPPString
 	bl MoveSelectionDisplayPpNumber
 	bl ActionSelectionCreateCursorAt
 	b _080582F8
@@ -2376,8 +2376,8 @@ _080583B8: .4byte 0x08038A19
 _080583BC: .4byte 0x02023FDE
 	thumb_func_end SetLinkBattleEndCallbacks
 
-	thumb_func_start sub_080583C0
-sub_080583C0: @ 0x080583C0
+	thumb_func_start SetBattleEndCallbacks
+SetBattleEndCallbacks: @ 0x080583C0
 	push {lr}
 	ldr r0, _080583F4
 	ldrb r1, [r0, #7]
@@ -2443,10 +2443,10 @@ _08058442:
 _08058448: .4byte 0x03002360
 _0805844C: .4byte 0x00000439
 _08058450: .4byte 0x03005A60
-	thumb_func_end sub_080583C0
+	thumb_func_end SetBattleEndCallbacks
 
-	thumb_func_start PlayerHandleIntroSlide
-PlayerHandleIntroSlide: @ 0x08058454
+	thumb_func_start PlayerCompleteOnBattlerSpriteCallbackDummy
+PlayerCompleteOnBattlerSpriteCallbackDummy: @ 0x08058454
 	push {lr}
 	ldr r2, _0805847C
 	ldr r1, _08058480
@@ -2472,10 +2472,10 @@ _0805847C: .4byte 0x020205AC
 _08058480: .4byte 0x02023E88
 _08058484: .4byte 0x02023D08
 _08058488: .4byte 0x08007141
-	thumb_func_end PlayerHandleIntroSlide
+	thumb_func_end PlayerCompleteOnBattlerSpriteCallbackDummy
 
-	thumb_func_start PlayerHandleChosenMonReturnValue
-PlayerHandleChosenMonReturnValue: @ 0x0805848C
+	thumb_func_start PlayerCompleteOnBankSpriteCallbackDummy2
+PlayerCompleteOnBankSpriteCallbackDummy2: @ 0x0805848C
 	push {lr}
 	ldr r2, _080584B4
 	ldr r1, _080584B8
@@ -2501,7 +2501,7 @@ _080584B4: .4byte 0x020205AC
 _080584B8: .4byte 0x02023E88
 _080584BC: .4byte 0x02023D08
 _080584C0: .4byte 0x08007141
-	thumb_func_end PlayerHandleChosenMonReturnValue
+	thumb_func_end PlayerCompleteOnBankSpriteCallbackDummy2
 
 	thumb_func_start PlayerFreeTrainerSpriteAfterSlide
 PlayerFreeTrainerSpriteAfterSlide: @ 0x080584C4
@@ -4328,8 +4328,8 @@ _080593BC: .4byte 0x020205AC
 _080593C0: .4byte 0x03005AD0
 	thumb_func_end PlayerFreeMonSpriteAfterSwitchOutAnim
 
-	thumb_func_start PlayerHandleDataTransfer
-PlayerHandleDataTransfer: @ 0x080593C4
+	thumb_func_start PlayerCompleteOnInactiveTextPrinter
+PlayerCompleteOnInactiveTextPrinter: @ 0x080593C4
 	push {lr}
 	movs r0, #0
 	bl IsTextPrinterActive
@@ -4341,7 +4341,7 @@ _080593D6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end PlayerHandleDataTransfer
+	thumb_func_end PlayerCompleteOnInactiveTextPrinter
 
 	thumb_func_start OpenPartyMenuToChooseMon
 OpenPartyMenuToChooseMon: @ 0x080593DC
@@ -4503,8 +4503,8 @@ _08059524: .4byte 0x02037C74
 _08059528: .4byte 0x0203CB48
 	thumb_func_end CompleteWhenChoseItem
 
-	thumb_func_start PlayerHandleOneReturnValue_Duplicate
-PlayerHandleOneReturnValue_Duplicate: @ 0x0805952C
+	thumb_func_start PlayerCompleteOnSpecialAnimDone
+PlayerCompleteOnSpecialAnimDone: @ 0x0805952C
 	push {lr}
 	ldr r0, _0805955C
 	ldrb r0, [r0]
@@ -4533,10 +4533,10 @@ _08059556:
 _0805955C: .4byte 0x0202415D
 _08059560: .4byte 0x02024174
 _08059564: .4byte 0x02023D08
-	thumb_func_end PlayerHandleOneReturnValue_Duplicate
+	thumb_func_end PlayerCompleteOnSpecialAnimDone
 
-	thumb_func_start PlayerHandleHitAnimation
-PlayerHandleHitAnimation: @ 0x08059568
+	thumb_func_start PlayerDoHitAnimBlinkSpriteEffect
+PlayerDoHitAnimBlinkSpriteEffect: @ 0x08059568
 	push {r4, lr}
 	ldr r1, _080595A4
 	ldr r0, _080595A8
@@ -4597,7 +4597,7 @@ _080595DE:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end PlayerHandleHitAnimation
+	thumb_func_end PlayerDoHitAnimBlinkSpriteEffect
 
 	thumb_func_start PlayerHandleUnknownYesNoInput
 PlayerHandleUnknownYesNoInput: @ 0x080595E4
@@ -4760,8 +4760,8 @@ _0805972C: .4byte 0x02022AE0
 _08059730: .4byte 0x082EACC4
 	thumb_func_end MoveSelectionDisplayMoveNames
 
-	thumb_func_start PlayerHandleTwoReturnValues
-PlayerHandleTwoReturnValues: @ 0x08059734
+	thumb_func_start MoveSelectionDisplayPPString
+MoveSelectionDisplayPPString: @ 0x08059734
 	push {r4, lr}
 	ldr r4, _08059760
 	ldr r1, _08059764
@@ -4783,7 +4783,7 @@ PlayerHandleTwoReturnValues: @ 0x08059734
 _08059760: .4byte 0x02022AE0
 _08059764: .4byte 0x085ABB9B
 _08059768: .4byte 0x085ABBA1
-	thumb_func_end PlayerHandleTwoReturnValues
+	thumb_func_end MoveSelectionDisplayPPString
 
 	thumb_func_start MoveSelectionDisplayPpNumber
 MoveSelectionDisplayPpNumber: @ 0x0805976C
@@ -9291,8 +9291,8 @@ _0805BCC4: .4byte gBattleControllerPlayerData_085ABB43
 _0805BCC8: .4byte 0x02022AE0
 	thumb_func_end PlayerHandleChooseAction
 
-	thumb_func_start PlayerHandleUnknownYesNoBox
-PlayerHandleUnknownYesNoBox: @ 0x0805BCCC
+	thumb_func_start PlayerHandleYesNoBox
+PlayerHandleYesNoBox: @ 0x0805BCCC
 	push {r4, lr}
 	sub sp, #4
 	ldr r4, _0805BD10
@@ -9336,7 +9336,7 @@ _0805BD28:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end PlayerHandleUnknownYesNoBox
+	thumb_func_end PlayerHandleYesNoBox
 
 	thumb_func_start HandleChooseMoveAfterDma3
 HandleChooseMoveAfterDma3: @ 0x0805BD30
@@ -9474,7 +9474,7 @@ InitMoveSelectionsVarsAndStrings: @ 0x0805BE2C
 	ldrb r0, [r0]
 	movs r1, #0
 	bl MoveSelectionCreateCursorAt
-	bl PlayerHandleTwoReturnValues
+	bl MoveSelectionDisplayPPString
 	bl MoveSelectionDisplayPpNumber
 	bl ActionSelectionCreateCursorAt
 	pop {r0}
@@ -10061,14 +10061,14 @@ _0805C324: .4byte 0x02024190
 _0805C328: .4byte 0x02022D08
 	thumb_func_end PlayerHandleStatusXor
 
-	thumb_func_start BattleControllerPlayer_PlayerHandleDataTransfer
-BattleControllerPlayer_PlayerHandleDataTransfer: @ 0x0805C32C
+	thumb_func_start PlayerHandleDataTransfer
+PlayerHandleDataTransfer: @ 0x0805C32C
 	push {lr}
 	bl PlayerBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end BattleControllerPlayer_PlayerHandleDataTransfer
+	thumb_func_end PlayerHandleDataTransfer
 
 	thumb_func_start PlayerHandleDMA3Transfer
 PlayerHandleDMA3Transfer: @ 0x0805C338
@@ -10192,8 +10192,8 @@ PlayerHandleCmd32: @ 0x0805C41C
 	.align 2, 0
 	thumb_func_end PlayerHandleCmd32
 
-	thumb_func_start sub_0805C428
-sub_0805C428: @ 0x0805C428
+	thumb_func_start PlayerHandleTwoReturnValues
+PlayerHandleTwoReturnValues: @ 0x0805C428
 	push {lr}
 	movs r0, #1
 	movs r1, #0
@@ -10202,10 +10202,10 @@ sub_0805C428: @ 0x0805C428
 	bl PlayerBufferExecCompleted
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0805C428
+	thumb_func_end PlayerHandleTwoReturnValues
 
-	thumb_func_start sub_0805C43C
-sub_0805C43C: @ 0x0805C43C
+	thumb_func_start PlayerHandleChosenMonReturnValue
+PlayerHandleChosenMonReturnValue: @ 0x0805C43C
 	push {lr}
 	movs r0, #1
 	movs r1, #0
@@ -10214,10 +10214,10 @@ sub_0805C43C: @ 0x0805C43C
 	bl PlayerBufferExecCompleted
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0805C43C
+	thumb_func_end PlayerHandleChosenMonReturnValue
 
-	thumb_func_start sub_0805C450
-sub_0805C450: @ 0x0805C450
+	thumb_func_start PlayerHandleOneReturnValue
+PlayerHandleOneReturnValue: @ 0x0805C450
 	push {lr}
 	movs r0, #1
 	movs r1, #0
@@ -10226,10 +10226,10 @@ sub_0805C450: @ 0x0805C450
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0805C450
+	thumb_func_end PlayerHandleOneReturnValue
 
-	thumb_func_start PlayerHandleOneReturnValue
-PlayerHandleOneReturnValue: @ 0x0805C464
+	thumb_func_start PlayerHandleOneReturnValue_Duplicate
+PlayerHandleOneReturnValue_Duplicate: @ 0x0805C464
 	push {lr}
 	movs r0, #1
 	movs r1, #0
@@ -10238,10 +10238,10 @@ PlayerHandleOneReturnValue: @ 0x0805C464
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end PlayerHandleOneReturnValue
+	thumb_func_end PlayerHandleOneReturnValue_Duplicate
 
-	thumb_func_start PlayerHandleCmd37
-PlayerHandleCmd37: @ 0x0805C478
+	thumb_func_start PlayerHandleClearUnkVar
+PlayerHandleClearUnkVar: @ 0x0805C478
 	push {lr}
 	ldr r2, _0805C490
 	ldrb r1, [r2]
@@ -10254,10 +10254,10 @@ PlayerHandleCmd37: @ 0x0805C478
 	bx r0
 	.align 2, 0
 _0805C490: .4byte 0x020229C0
-	thumb_func_end PlayerHandleCmd37
+	thumb_func_end PlayerHandleClearUnkVar
 
-	thumb_func_start PlayerHandleCmd38
-PlayerHandleCmd38: @ 0x0805C494
+	thumb_func_start PlayerHandleSetUnkVar
+PlayerHandleSetUnkVar: @ 0x0805C494
 	push {lr}
 	ldr r3, _0805C4C0
 	ldr r1, _0805C4C4
@@ -10282,10 +10282,10 @@ PlayerHandleCmd38: @ 0x0805C494
 _0805C4C0: .4byte 0x020229C0
 _0805C4C4: .4byte 0x02022D08
 _0805C4C8: .4byte 0x02023D08
-	thumb_func_end PlayerHandleCmd38
+	thumb_func_end PlayerHandleSetUnkVar
 
-	thumb_func_start PlayerHandleCmd39
-PlayerHandleCmd39: @ 0x0805C4CC
+	thumb_func_start PlayerHandleClearUnkFlag
+PlayerHandleClearUnkFlag: @ 0x0805C4CC
 	push {lr}
 	ldr r2, _0805C4E0
 	ldrb r1, [r2]
@@ -10297,10 +10297,10 @@ PlayerHandleCmd39: @ 0x0805C4CC
 	bx r0
 	.align 2, 0
 _0805C4E0: .4byte 0x020229C0
-	thumb_func_end PlayerHandleCmd39
+	thumb_func_end PlayerHandleClearUnkFlag
 
-	thumb_func_start PlayerHandleCmd40
-PlayerHandleCmd40: @ 0x0805C4E4
+	thumb_func_start PlayerHandleToggleUnkFlag
+PlayerHandleToggleUnkFlag: @ 0x0805C4E4
 	push {lr}
 	ldr r3, _0805C508
 	ldr r1, [r3]
@@ -10319,10 +10319,10 @@ PlayerHandleCmd40: @ 0x0805C4E4
 	bx r0
 	.align 2, 0
 _0805C508: .4byte 0x020229C0
-	thumb_func_end PlayerHandleCmd40
+	thumb_func_end PlayerHandleToggleUnkFlag
 
-	thumb_func_start BattleControllerPlayer_PlayerHandleHitAnimation
-BattleControllerPlayer_PlayerHandleHitAnimation: @ 0x0805C50C
+	thumb_func_start PlayerHandleHitAnimation
+PlayerHandleHitAnimation: @ 0x0805C50C
 	push {r4, lr}
 	ldr r3, _0805C534
 	ldr r2, _0805C538
@@ -10374,7 +10374,7 @@ _0805C56A:
 _0805C570: .4byte 0x0202415D
 _0805C574: .4byte 0x03005AC0
 _0805C578: .4byte 0x08059569
-	thumb_func_end BattleControllerPlayer_PlayerHandleHitAnimation
+	thumb_func_end PlayerHandleHitAnimation
 
 	thumb_func_start PlayerHandleCantSwitch
 PlayerHandleCantSwitch: @ 0x0805C57C
@@ -10496,8 +10496,8 @@ _0805C660: .4byte 0x02023D08
 _0805C664: .4byte 0x02024190
 	thumb_func_end PlayerHandleFaintingCry
 
-	thumb_func_start BattleControllerPlayer_PlayerHandleIntroSlide
-BattleControllerPlayer_PlayerHandleIntroSlide: @ 0x0805C668
+	thumb_func_start PlayerHandleIntroSlide
+PlayerHandleIntroSlide: @ 0x0805C668
 	push {lr}
 	ldr r1, _0805C690
 	ldr r0, _0805C694
@@ -10519,7 +10519,7 @@ BattleControllerPlayer_PlayerHandleIntroSlide: @ 0x0805C668
 _0805C690: .4byte 0x02022D08
 _0805C694: .4byte 0x02023D08
 _0805C698: .4byte 0x020240A0
-	thumb_func_end BattleControllerPlayer_PlayerHandleIntroSlide
+	thumb_func_end PlayerHandleIntroSlide
 
 	thumb_func_start PlayerHandleIntroTrainerBallThrow
 PlayerHandleIntroTrainerBallThrow: @ 0x0805C69C
@@ -11271,8 +11271,8 @@ _0805CCA0:
 _0805CCAC: .4byte 0x02024154
 	thumb_func_end PlayerHandleResetActionMoveSelection
 
-	thumb_func_start PlayerHandleCmd55
-PlayerHandleCmd55: @ 0x0805CCB0
+	thumb_func_start PlayerHandleEndLinkBattle
+PlayerHandleEndLinkBattle: @ 0x0805CCB0
 	push {r4, r5, lr}
 	ldr r5, _0805CD14
 	ldrb r0, [r5]
@@ -11327,7 +11327,7 @@ _0805CD20: .4byte 0x03005AF0
 _0805CD24: .4byte 0x00000CA9
 _0805CD28: .4byte 0x03005AC0
 _0805CD2C: .4byte 0x080583C1
-	thumb_func_end PlayerHandleCmd55
+	thumb_func_end PlayerHandleEndLinkBattle
 
 	thumb_func_start PlayerCmdEnd
 PlayerCmdEnd: @ 0x0805CD30
