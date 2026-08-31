@@ -342,8 +342,8 @@ _0816844C: .4byte 0x02037C74
 _08168450: .4byte 0x0203CB48
 	thumb_func_end WallyHandleCmd39
 
-	thumb_func_start sub_08168454
-sub_08168454: @ 0x08168454
+	thumb_func_start WallyIntro_TryShinyAnimShowHealthbox
+WallyIntro_TryShinyAnimShowHealthbox: @ 0x08168454
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -556,10 +556,10 @@ _08168610: .4byte 0x02022C90
 _08168614: .4byte 0x03005AD0
 _08168618: .4byte 0x03005AC0
 _0816861C: .4byte 0x08168621
-	thumb_func_end sub_08168454
+	thumb_func_end WallyIntro_TryShinyAnimShowHealthbox
 
-	thumb_func_start sub_08168620
-sub_08168620: @ 0x08168620
+	thumb_func_start WallyIntro_WaitForShinyAnimAndHealthbox
+WallyIntro_WaitForShinyAnimAndHealthbox: @ 0x08168620
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -690,10 +690,10 @@ _0816872C: .4byte 0x000027F9
 _08168730: .4byte 0x08058D11
 _08168734: .4byte 0x02023D12
 _08168738: .4byte 0x02024190
-	thumb_func_end sub_08168620
+	thumb_func_end WallyIntro_WaitForShinyAnimAndHealthbox
 
-	thumb_func_start sub_0816873C
-sub_0816873C: @ 0x0816873C
+	thumb_func_start WallyCompleteOnHealthbarDone
+WallyCompleteOnHealthbarDone: @ 0x0816873C
 	push {r4, r5, r6, lr}
 	ldr r5, _0816877C
 	ldrb r0, [r5]
@@ -744,7 +744,7 @@ _0816879E:
 	.align 2, 0
 _081687A4: .4byte 0x02023D12
 _081687A8: .4byte 0x02024190
-	thumb_func_end sub_0816873C
+	thumb_func_end WallyCompleteOnHealthbarDone
 
 	thumb_func_start WallyHandleGetRawMonData
 WallyHandleGetRawMonData: @ 0x081687AC
@@ -810,8 +810,8 @@ _08168822:
 	bx r0
 	thumb_func_end WallyHandleGetRawMonData
 
-	thumb_func_start sub_08168828
-sub_08168828: @ 0x08168828
+	thumb_func_start WallyFreeMonSpriteAfterSwitchOutAnim
+WallyFreeMonSpriteAfterSwitchOutAnim: @ 0x08168828
 	push {r4, r5, r6, lr}
 	ldr r0, _08168884
 	ldr r0, [r0]
@@ -860,7 +860,7 @@ _08168888: .4byte 0x02023D08
 _0816888C: .4byte 0x02023E88
 _08168890: .4byte 0x020205AC
 _08168894: .4byte 0x03005AD0
-	thumb_func_end sub_08168828
+	thumb_func_end WallyFreeMonSpriteAfterSwitchOutAnim
 
 	thumb_func_start WallyHandleOneReturnValue
 WallyHandleOneReturnValue: @ 0x08168898
@@ -4773,8 +4773,8 @@ _0816A880: .4byte 0x03005AC0
 _0816A884: .4byte 0x08057069
 	thumb_func_end WallyHandleIntroTrainerBallThrow
 
-	thumb_func_start sub_0816A888
-sub_0816A888: @ 0x0816A888
+	thumb_func_start WallyStartSendOutAnim
+WallyStartSendOutAnim: @ 0x0816A888
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -4948,10 +4948,10 @@ _0816A9FC: .4byte 0x02023E88
 _0816AA00: .4byte 0x020205AC
 _0816AA04: .4byte 0x02024188
 _0816AA08: .4byte 0x08007141
-	thumb_func_end sub_0816A888
+	thumb_func_end WallyStartSendOutAnim
 
-	thumb_func_start sub_0816AA0C
-sub_0816AA0C: @ 0x0816AA0C
+	thumb_func_start WallyTask_StartSendOutAnim
+WallyTask_StartSendOutAnim: @ 0x0816AA0C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -4986,7 +4986,7 @@ _0816AA30:
 	ldrh r0, [r1]
 	strb r0, [r2]
 	ldrb r0, [r4]
-	bl sub_0816A888
+	bl WallyStartSendOutAnim
 	ldr r1, _0816AA78
 	ldrb r0, [r4]
 	lsls r0, r0, #2
@@ -5006,7 +5006,7 @@ _0816AA70: .4byte 0x02022D08
 _0816AA74: .4byte 0x02023D12
 _0816AA78: .4byte 0x03005AC0
 _0816AA7C: .4byte 0x08168455
-	thumb_func_end sub_0816AA0C
+	thumb_func_end WallyTask_StartSendOutAnim
 
 	thumb_func_start WallyHandleDrawPartyStatusSummary
 WallyHandleDrawPartyStatusSummary: @ 0x0816AA80

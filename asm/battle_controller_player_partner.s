@@ -4193,7 +4193,7 @@ PlayerPartnerHandleSwitchInAnim: @ 0x081BCD10
 	lsls r1, r0, #9
 	adds r1, r1, r6
 	ldrb r1, [r1]
-	bl sub_081BCD80
+	bl PlayerPartnerStartSendOutAnim
 	ldr r1, _081BCD78
 	ldrb r0, [r5]
 	lsls r0, r0, #2
@@ -4212,8 +4212,8 @@ _081BCD78: .4byte 0x03005AC0
 _081BCD7C: .4byte 0x081BB785
 	thumb_func_end PlayerPartnerHandleSwitchInAnim
 
-	thumb_func_start sub_081BCD80
-sub_081BCD80: @ 0x081BCD80
+	thumb_func_start PlayerPartnerStartSendOutAnim
+PlayerPartnerStartSendOutAnim: @ 0x081BCD80
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -4383,7 +4383,7 @@ _081BCEEC: .4byte 0x02023E88
 _081BCEF0: .4byte 0x020205AC
 _081BCEF4: .4byte 0x02024188
 _081BCEF8: .4byte 0x08007141
-	thumb_func_end sub_081BCD80
+	thumb_func_end PlayerPartnerStartSendOutAnim
 
 	thumb_func_start PlayerPartnerHandleReturnMonToBall
 PlayerPartnerHandleReturnMonToBall: @ 0x081BCEFC
@@ -6448,8 +6448,8 @@ _081BDF5C: .4byte 0x03005AC0
 _081BDF60: .4byte 0x081BAA8D
 	thumb_func_end PlayerPartnerHandleIntroTrainerBallThrow
 
-	thumb_func_start sub_081BDF64
-sub_081BDF64: @ 0x081BDF64
+	thumb_func_start PlayerPartnerTask_StartSendOutAnim
+PlayerPartnerTask_StartSendOutAnim: @ 0x081BDF64
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -6501,7 +6501,7 @@ _081BDFB0:
 	strb r0, [r2]
 	ldrb r0, [r7]
 	movs r1, #0
-	bl sub_081BCD80
+	bl PlayerPartnerStartSendOutAnim
 	b _081BE034
 	.align 2, 0
 _081BDFD0: .4byte 0x02023D08
@@ -6521,7 +6521,7 @@ _081BDFE0:
 	strb r0, [r1]
 	ldrb r0, [r7]
 	movs r1, #0
-	bl sub_081BCD80
+	bl PlayerPartnerStartSendOutAnim
 	ldrb r0, [r7]
 	movs r6, #2
 	eors r0, r6
@@ -6544,7 +6544,7 @@ _081BDFE0:
 	bl BattleLoadPlayerMonSpriteGfx
 	ldrb r0, [r7]
 	movs r1, #0
-	bl sub_081BCD80
+	bl PlayerPartnerStartSendOutAnim
 	ldrb r0, [r7]
 	eors r0, r6
 	strb r0, [r7]
@@ -6574,7 +6574,7 @@ _081BE060: .4byte 0x02024190
 _081BE064: .4byte 0x03005AC0
 _081BE068: .4byte 0x02023D08
 _081BE06C: .4byte 0x081BACC9
-	thumb_func_end sub_081BDF64
+	thumb_func_end PlayerPartnerTask_StartSendOutAnim
 
 	thumb_func_start PlayerPartnerHandleDrawPartyStatusSummary
 PlayerPartnerHandleDrawPartyStatusSummary: @ 0x081BE070
@@ -6670,8 +6670,8 @@ _081BE12C: .4byte 0x03005AC0
 _081BE130: .4byte 0x081BE135
 	thumb_func_end PlayerPartnerHandleDrawPartyStatusSummary
 
-	thumb_func_start sub_081BE134
-sub_081BE134: @ 0x081BE134
+	thumb_func_start PlayerPartnerEndDrawPartyStatusSummary
+PlayerPartnerEndDrawPartyStatusSummary: @ 0x081BE134
 	push {r4, lr}
 	ldr r4, _081BE174
 	ldr r0, [r4]
@@ -6706,7 +6706,7 @@ _081BE16C:
 	.align 2, 0
 _081BE174: .4byte 0x02024174
 _081BE178: .4byte 0x02023D08
-	thumb_func_end sub_081BE134
+	thumb_func_end PlayerPartnerEndDrawPartyStatusSummary
 
 	thumb_func_start PlayerPartnerHandleHidePartyStatusSummary
 PlayerPartnerHandleHidePartyStatusSummary: @ 0x081BE17C

@@ -65,8 +65,8 @@ _0805EDE8:
 	bx r0
 	thumb_func_end OpponentBufferRunCommand
 
-	thumb_func_start OpponentHandleIntroSlide
-OpponentHandleIntroSlide: @ 0x0805EDEC
+	thumb_func_start OpponentCompleteOnBattlerSpriteCallbackDummy
+OpponentCompleteOnBattlerSpriteCallbackDummy: @ 0x0805EDEC
 	push {lr}
 	ldr r2, _0805EE14
 	ldr r1, _0805EE18
@@ -92,10 +92,10 @@ _0805EE14: .4byte 0x020205AC
 _0805EE18: .4byte 0x02023E88
 _0805EE1C: .4byte 0x02023D08
 _0805EE20: .4byte 0x08007141
-	thumb_func_end OpponentHandleIntroSlide
+	thumb_func_end OpponentCompleteOnBattlerSpriteCallbackDummy
 
-	thumb_func_start OpponentHandleChooseItem
-OpponentHandleChooseItem: @ 0x0805EE24
+	thumb_func_start OpponentCompleteOnBankSpriteCallbackDummy2
+OpponentCompleteOnBankSpriteCallbackDummy2: @ 0x0805EE24
 	push {lr}
 	ldr r2, _0805EE4C
 	ldr r1, _0805EE50
@@ -121,7 +121,7 @@ _0805EE4C: .4byte 0x020205AC
 _0805EE50: .4byte 0x02023E88
 _0805EE54: .4byte 0x02023D08
 _0805EE58: .4byte 0x08007141
-	thumb_func_end OpponentHandleChooseItem
+	thumb_func_end OpponentCompleteOnBankSpriteCallbackDummy2
 
 	thumb_func_start OpponentFreeTrainerSpriteAfterSlide
 OpponentFreeTrainerSpriteAfterSlide: @ 0x0805EE5C
@@ -1232,8 +1232,8 @@ _0805F760: .4byte 0x020205AC
 _0805F764: .4byte 0x03005AD0
 	thumb_func_end OpponentFreeMonSpriteAfterSwitchOutAnim
 
-	thumb_func_start OpponentHandleBallThrow
-OpponentHandleBallThrow: @ 0x0805F768
+	thumb_func_start OpponentCompleteOnInactiveTextPrinter
+OpponentCompleteOnInactiveTextPrinter: @ 0x0805F768
 	push {lr}
 	movs r0, #0
 	bl IsTextPrinterActive
@@ -1245,10 +1245,10 @@ _0805F77A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end OpponentHandleBallThrow
+	thumb_func_end OpponentCompleteOnInactiveTextPrinter
 
-	thumb_func_start OpponentHandleHitAnimation
-OpponentHandleHitAnimation: @ 0x0805F780
+	thumb_func_start OpponentDoHitAnimBlinkSpriteEffect
+OpponentDoHitAnimBlinkSpriteEffect: @ 0x0805F780
 	push {r4, lr}
 	ldr r1, _0805F7BC
 	ldr r0, _0805F7C0
@@ -1309,7 +1309,7 @@ _0805F7F6:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end OpponentHandleHitAnimation
+	thumb_func_end OpponentDoHitAnimBlinkSpriteEffect
 
 	thumb_func_start OpponentSwitchIn_ShowSubstitute
 OpponentSwitchIn_ShowSubstitute: @ 0x0805F7FC
@@ -4391,8 +4391,8 @@ _080611E8: .4byte 0x020205AC
 _080611EC: .4byte 0x03005AD0
 	thumb_func_end OpponentHandleReturnMonToBall
 
-	thumb_func_start OpponentHandleHidePartyStatusSummary
-OpponentHandleHidePartyStatusSummary: @ 0x080611F0
+	thumb_func_start OpponentDoSwitchOutAnimation
+OpponentDoSwitchOutAnimation: @ 0x080611F0
 	push {r4, r5, r6, lr}
 	ldr r6, _08061210
 	ldr r4, [r6]
@@ -4463,7 +4463,7 @@ _0806126E:
 	.align 2, 0
 _08061274: .4byte 0x03005AC0
 _08061278: .4byte 0x0805F6F5
-	thumb_func_end OpponentHandleHidePartyStatusSummary
+	thumb_func_end OpponentDoSwitchOutAnimation
 
 	thumb_func_start OpponentHandleDrawTrainerPic
 OpponentHandleDrawTrainerPic: @ 0x0806127C
@@ -5160,17 +5160,8 @@ OpponentHandlePaletteFade: @ 0x0806182C
 	.align 2, 0
 	thumb_func_end OpponentHandlePaletteFade
 
-	thumb_func_start OpponentHandlePause
-OpponentHandlePause: @ 0x08061838
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandlePause
-
 	thumb_func_start OpponentHandleSuccessBallThrowAnim
-OpponentHandleSuccessBallThrowAnim: @ 0x08061844
+OpponentHandleSuccessBallThrowAnim: @ 0x08061838
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -5178,14 +5169,23 @@ OpponentHandleSuccessBallThrowAnim: @ 0x08061844
 	.align 2, 0
 	thumb_func_end OpponentHandleSuccessBallThrowAnim
 
-	thumb_func_start OpponentHandleChosenMonReturnValue
-OpponentHandleChosenMonReturnValue: @ 0x08061850
+	thumb_func_start OpponentHandleBallThrow
+OpponentHandleBallThrow: @ 0x08061844
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end OpponentHandleChosenMonReturnValue
+	thumb_func_end OpponentHandleBallThrow
+
+	thumb_func_start OpponentHandlePause
+OpponentHandlePause: @ 0x08061850
+	push {lr}
+	bl OpponentBufferExecCompleted
+	pop {r0}
+	bx r0
+	.align 2, 0
+	thumb_func_end OpponentHandlePause
 
 	thumb_func_start OpponentHandleMoveAnimation
 OpponentHandleMoveAnimation: @ 0x0806185C
@@ -5568,14 +5568,14 @@ _08061B6C: .4byte 0x03005AC0
 _08061B70: .4byte 0x0805F769
 	thumb_func_end OpponentHandlePrintString
 
-	thumb_func_start OpponentHandleCmd23
-OpponentHandleCmd23: @ 0x08061B74
+	thumb_func_start OpponentHandlePrintSelectionString
+OpponentHandlePrintSelectionString: @ 0x08061B74
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end OpponentHandleCmd23
+	thumb_func_end OpponentHandlePrintSelectionString
 
 	thumb_func_start OpponentHandleChooseAction
 OpponentHandleChooseAction: @ 0x08061B80
@@ -5587,14 +5587,14 @@ OpponentHandleChooseAction: @ 0x08061B80
 	.align 2, 0
 	thumb_func_end OpponentHandleChooseAction
 
-	thumb_func_start OpponentHandleCmd32
-OpponentHandleCmd32: @ 0x08061B90
+	thumb_func_start OpponentHandleYesNoBox
+OpponentHandleYesNoBox: @ 0x08061B90
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end OpponentHandleCmd32
+	thumb_func_end OpponentHandleYesNoBox
 
 	thumb_func_start OpponentHandleChooseMove
 OpponentHandleChooseMove: @ 0x08061B9C
@@ -5804,8 +5804,8 @@ _08061D3A:
 	bx r0
 	thumb_func_end OpponentHandleChooseMove
 
-	thumb_func_start OpponentHandleCmd40
-OpponentHandleCmd40: @ 0x08061D40
+	thumb_func_start OpponentHandleChooseItem
+OpponentHandleChooseItem: @ 0x08061D40
 	push {lr}
 	ldr r0, _08061D64
 	ldrb r0, [r0]
@@ -5824,7 +5824,7 @@ OpponentHandleCmd40: @ 0x08061D40
 	.align 2, 0
 _08061D64: .4byte 0x02023D08
 _08061D68: .4byte 0x02024140
-	thumb_func_end OpponentHandleCmd40
+	thumb_func_end OpponentHandleChooseItem
 
 	thumb_func_start OpponentHandleChoosePokemon
 OpponentHandleChoosePokemon: @ 0x08061D6C
@@ -5952,14 +5952,14 @@ _08061E64: .4byte 0x02023D08
 _08061E68: .4byte 0x02024140
 	thumb_func_end OpponentHandleChoosePokemon
 
-	thumb_func_start OpponentHandleCmd42
-OpponentHandleCmd42: @ 0x08061E6C
+	thumb_func_start OpponentHandleCmd23
+OpponentHandleCmd23: @ 0x08061E6C
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end OpponentHandleCmd42
+	thumb_func_end OpponentHandleCmd23
 
 	thumb_func_start OpponentHandleHealthBarUpdate
 OpponentHandleHealthBarUpdate: @ 0x08061E78
@@ -6069,14 +6069,14 @@ _08061F60: .4byte 0x02023D08
 _08061F64: .4byte 0x0805F65D
 	thumb_func_end OpponentHandleHealthBarUpdate
 
-	thumb_func_start OpponentHandleDMA3Transfer
-OpponentHandleDMA3Transfer: @ 0x08061F68
+	thumb_func_start OpponentHandleExpUpdate
+OpponentHandleExpUpdate: @ 0x08061F68
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end OpponentHandleDMA3Transfer
+	thumb_func_end OpponentHandleExpUpdate
 
 	thumb_func_start OpponentHandleStatusIconUpdate
 OpponentHandleStatusIconUpdate: @ 0x08061F74
@@ -6185,8 +6185,17 @@ _0806204C: .4byte 0x03005AC0
 _08062050: .4byte 0x0805FAA5
 	thumb_func_end OpponentHandleStatusAnimation
 
+	thumb_func_start OpponentHandleStatusXor
+OpponentHandleStatusXor: @ 0x08062054
+	push {lr}
+	bl OpponentBufferExecCompleted
+	pop {r0}
+	bx r0
+	.align 2, 0
+	thumb_func_end OpponentHandleStatusXor
+
 	thumb_func_start OpponentHandleDataTransfer
-OpponentHandleDataTransfer: @ 0x08062054
+OpponentHandleDataTransfer: @ 0x08062060
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -6194,35 +6203,53 @@ OpponentHandleDataTransfer: @ 0x08062054
 	.align 2, 0
 	thumb_func_end OpponentHandleDataTransfer
 
-	thumb_func_start OpponentHandleEndBounceEffect
-OpponentHandleEndBounceEffect: @ 0x08062060
+	thumb_func_start OpponentHandleDMA3Transfer
+OpponentHandleDMA3Transfer: @ 0x0806206C
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end OpponentHandleEndBounceEffect
+	thumb_func_end OpponentHandleDMA3Transfer
 
-	thumb_func_start OpponentHandleExpUpdate
-OpponentHandleExpUpdate: @ 0x0806206C
+	thumb_func_start OpponentHandlePlayBGM
+OpponentHandlePlayBGM: @ 0x08062078
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end OpponentHandleExpUpdate
+	thumb_func_end OpponentHandlePlayBGM
 
-	thumb_func_start OpponentHandleLinkStandbyMsg
-OpponentHandleLinkStandbyMsg: @ 0x08062078
+	thumb_func_start OpponentHandleCmd32
+OpponentHandleCmd32: @ 0x08062084
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end OpponentHandleLinkStandbyMsg
+	thumb_func_end OpponentHandleCmd32
+
+	thumb_func_start OpponentHandleTwoReturnValues
+OpponentHandleTwoReturnValues: @ 0x08062090
+	push {lr}
+	bl OpponentBufferExecCompleted
+	pop {r0}
+	bx r0
+	.align 2, 0
+	thumb_func_end OpponentHandleTwoReturnValues
+
+	thumb_func_start OpponentHandleChosenMonReturnValue
+OpponentHandleChosenMonReturnValue: @ 0x0806209C
+	push {lr}
+	bl OpponentBufferExecCompleted
+	pop {r0}
+	bx r0
+	.align 2, 0
+	thumb_func_end OpponentHandleChosenMonReturnValue
 
 	thumb_func_start OpponentHandleOneReturnValue
-OpponentHandleOneReturnValue: @ 0x08062084
+OpponentHandleOneReturnValue: @ 0x080620A8
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -6231,7 +6258,7 @@ OpponentHandleOneReturnValue: @ 0x08062084
 	thumb_func_end OpponentHandleOneReturnValue
 
 	thumb_func_start OpponentHandleOneReturnValue_Duplicate
-OpponentHandleOneReturnValue_Duplicate: @ 0x08062090
+OpponentHandleOneReturnValue_Duplicate: @ 0x080620B4
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -6239,35 +6266,8 @@ OpponentHandleOneReturnValue_Duplicate: @ 0x08062090
 	.align 2, 0
 	thumb_func_end OpponentHandleOneReturnValue_Duplicate
 
-	thumb_func_start OpponentHandlePlayBGM
-OpponentHandlePlayBGM: @ 0x0806209C
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandlePlayBGM
-
-	thumb_func_start OpponentHandlePrintSelectionString
-OpponentHandlePrintSelectionString: @ 0x080620A8
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandlePrintSelectionString
-
-	thumb_func_start OpponentHandleResetActionMoveSelection
-OpponentHandleResetActionMoveSelection: @ 0x080620B4
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleResetActionMoveSelection
-
-	thumb_func_start OpponentHandleStatusXor
-OpponentHandleStatusXor: @ 0x080620C0
+	thumb_func_start OpponentHandleClearUnkVar
+OpponentHandleClearUnkVar: @ 0x080620C0
 	push {lr}
 	ldr r2, _080620D8
 	ldrb r1, [r2]
@@ -6280,10 +6280,10 @@ OpponentHandleStatusXor: @ 0x080620C0
 	bx r0
 	.align 2, 0
 _080620D8: .4byte 0x020229C0
-	thumb_func_end OpponentHandleStatusXor
+	thumb_func_end OpponentHandleClearUnkVar
 
-	thumb_func_start OpponentHandleTwoReturnValues
-OpponentHandleTwoReturnValues: @ 0x080620DC
+	thumb_func_start OpponentHandleSetUnkVar
+OpponentHandleSetUnkVar: @ 0x080620DC
 	push {lr}
 	ldr r3, _08062108
 	ldr r1, _0806210C
@@ -6308,10 +6308,10 @@ OpponentHandleTwoReturnValues: @ 0x080620DC
 _08062108: .4byte 0x020229C0
 _0806210C: .4byte 0x02022D08
 _08062110: .4byte 0x02023D08
-	thumb_func_end OpponentHandleTwoReturnValues
+	thumb_func_end OpponentHandleSetUnkVar
 
-	thumb_func_start OpponentHandleUnknownYesNoBox
-OpponentHandleUnknownYesNoBox: @ 0x08062114
+	thumb_func_start OpponentHandleClearUnkFlag
+OpponentHandleClearUnkFlag: @ 0x08062114
 	push {lr}
 	ldr r2, _08062128
 	ldrb r1, [r2]
@@ -6323,7 +6323,7 @@ OpponentHandleUnknownYesNoBox: @ 0x08062114
 	bx r0
 	.align 2, 0
 _08062128: .4byte 0x020229C0
-	thumb_func_end OpponentHandleUnknownYesNoBox
+	thumb_func_end OpponentHandleClearUnkFlag
 
 	thumb_func_start OpponentHandleToggleUnkFlag
 OpponentHandleToggleUnkFlag: @ 0x0806212C
@@ -6347,8 +6347,8 @@ OpponentHandleToggleUnkFlag: @ 0x0806212C
 _08062150: .4byte 0x020229C0
 	thumb_func_end OpponentHandleToggleUnkFlag
 
-	thumb_func_start sub_08062154
-sub_08062154: @ 0x08062154
+	thumb_func_start OpponentHandleHitAnimation
+OpponentHandleHitAnimation: @ 0x08062154
 	push {r4, lr}
 	ldr r3, _0806217C
 	ldr r2, _08062180
@@ -6400,16 +6400,16 @@ _080621B2:
 _080621B8: .4byte 0x0202415D
 _080621BC: .4byte 0x03005AC0
 _080621C0: .4byte 0x0805F781
-	thumb_func_end sub_08062154
+	thumb_func_end OpponentHandleHitAnimation
 
-	thumb_func_start OpponentCmdEnd
-OpponentCmdEnd: @ 0x080621C4
+	thumb_func_start OpponentHandleCantSwitch
+OpponentHandleCantSwitch: @ 0x080621C4
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end OpponentCmdEnd
+	thumb_func_end OpponentHandleCantSwitch
 
 	thumb_func_start OpponentHandlePlaySE
 OpponentHandlePlaySE: @ 0x080621D0
@@ -6521,8 +6521,8 @@ _080622A4: .4byte 0x02023D08
 _080622A8: .4byte 0x020243E8
 	thumb_func_end OpponentHandleFaintingCry
 
-	thumb_func_start nullsub_26
-nullsub_26: @ 0x080622AC
+	thumb_func_start OpponentHandleIntroSlide
+OpponentHandleIntroSlide: @ 0x080622AC
 	push {lr}
 	ldr r1, _080622D4
 	ldr r0, _080622D8
@@ -6544,7 +6544,7 @@ nullsub_26: @ 0x080622AC
 _080622D4: .4byte 0x02022D08
 _080622D8: .4byte 0x02023D08
 _080622DC: .4byte 0x020240A0
-	thumb_func_end nullsub_26
+	thumb_func_end OpponentHandleIntroSlide
 
 	thumb_func_start OpponentHandleIntroTrainerBallThrow
 OpponentHandleIntroTrainerBallThrow: @ 0x080622E0
@@ -6673,8 +6673,8 @@ _080623E8: .4byte 0x03005AC0
 _080623EC: .4byte 0x0805ED7D
 	thumb_func_end OpponentHandleIntroTrainerBallThrow
 
-	thumb_func_start sub_080623F0
-sub_080623F0: @ 0x080623F0
+	thumb_func_start OpponentSpriteCB_FreeOpponentSprite
+OpponentSpriteCB_FreeOpponentSprite: @ 0x080623F0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #6]
@@ -6686,10 +6686,10 @@ sub_080623F0: @ 0x080623F0
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080623F0
+	thumb_func_end OpponentSpriteCB_FreeOpponentSprite
 
-	thumb_func_start OpponentHandleDrawPartyStatusSummary
-OpponentHandleDrawPartyStatusSummary: @ 0x0806240C
+	thumb_func_start OpponentTask_StartSendOutAnim
+OpponentTask_StartSendOutAnim: @ 0x0806240C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -6799,10 +6799,10 @@ _080624EC: .4byte 0x02023D12
 _080624F0: .4byte 0x03005AC0
 _080624F4: .4byte 0x02023D08
 _080624F8: .4byte 0x0805F14D
-	thumb_func_end OpponentHandleDrawPartyStatusSummary
+	thumb_func_end OpponentTask_StartSendOutAnim
 
-	thumb_func_start sub_080624FC
-sub_080624FC: @ 0x080624FC
+	thumb_func_start OpponentHandleDrawPartyStatusSummary
+OpponentHandleDrawPartyStatusSummary: @ 0x080624FC
 	push {r4, r5, r6, r7, lr}
 	ldr r1, _08062524
 	ldr r0, _08062528
@@ -6934,10 +6934,10 @@ _08062600: .4byte 0x02024158
 _08062604: .4byte 0x02024174
 _08062608: .4byte 0x03005AC0
 _0806260C: .4byte 0x08062611
-	thumb_func_end sub_080624FC
+	thumb_func_end OpponentHandleDrawPartyStatusSummary
 
-	thumb_func_start sub_08062610
-sub_08062610: @ 0x08062610
+	thumb_func_start OpponentEndDrawPartyStatusSummary
+OpponentEndDrawPartyStatusSummary: @ 0x08062610
 	push {r4, lr}
 	ldr r4, _08062650
 	ldr r0, [r4]
@@ -6972,10 +6972,10 @@ _08062648:
 	.align 2, 0
 _08062650: .4byte 0x02024174
 _08062654: .4byte 0x02023D08
-	thumb_func_end sub_08062610
+	thumb_func_end OpponentEndDrawPartyStatusSummary
 
-	thumb_func_start sub_08062658
-sub_08062658: @ 0x08062658
+	thumb_func_start OpponentHandleHidePartyStatusSummary
+OpponentHandleHidePartyStatusSummary: @ 0x08062658
 	push {lr}
 	ldr r0, _08062694
 	ldr r1, [r0]
@@ -7011,16 +7011,16 @@ _08062698: .4byte 0x02023D08
 _0806269C: .4byte 0x03005B60
 _080626A0: .4byte 0x02024158
 _080626A4: .4byte 0x0807352D
-	thumb_func_end sub_08062658
+	thumb_func_end OpponentHandleHidePartyStatusSummary
 
-	thumb_func_start sub_080626A8
-sub_080626A8: @ 0x080626A8
+	thumb_func_start OpponentHandleEndBounceEffect
+OpponentHandleEndBounceEffect: @ 0x080626A8
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080626A8
+	thumb_func_end OpponentHandleEndBounceEffect
 
 	thumb_func_start OpponentHandleSpriteInvisibility
 OpponentHandleSpriteInvisibility: @ 0x080626B4
@@ -7122,26 +7122,26 @@ _08062774: .4byte 0x03005AC0
 _08062778: .4byte 0x0805FAD5
 	thumb_func_end OpponentHandleBattleAnimation
 
-	thumb_func_start BattleControllerOpponent_OpponentHandleLinkStandbyMsg
-BattleControllerOpponent_OpponentHandleLinkStandbyMsg: @ 0x0806277C
+	thumb_func_start OpponentHandleLinkStandbyMsg
+OpponentHandleLinkStandbyMsg: @ 0x0806277C
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end BattleControllerOpponent_OpponentHandleLinkStandbyMsg
+	thumb_func_end OpponentHandleLinkStandbyMsg
 
-	thumb_func_start BattleControllerOpponent_OpponentHandleResetActionMoveSelection
-BattleControllerOpponent_OpponentHandleResetActionMoveSelection: @ 0x08062788
+	thumb_func_start OpponentHandleResetActionMoveSelection
+OpponentHandleResetActionMoveSelection: @ 0x08062788
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end BattleControllerOpponent_OpponentHandleResetActionMoveSelection
+	thumb_func_end OpponentHandleResetActionMoveSelection
 
-	thumb_func_start OpponentHandleCmd55
-OpponentHandleCmd55: @ 0x08062794
+	thumb_func_start OpponentHandleEndLinkBattle
+OpponentHandleEndLinkBattle: @ 0x08062794
 	push {lr}
 	ldr r0, _080627C8
 	ldr r0, [r0]
@@ -7171,11 +7171,11 @@ _080627C8: .4byte 0x02022C90
 _080627CC: .4byte 0x03002360
 _080627D0: .4byte 0x00000439
 _080627D4: .4byte 0x03005A60
-	thumb_func_end OpponentHandleCmd55
+	thumb_func_end OpponentHandleEndLinkBattle
 
-	thumb_func_start sub_080627D8
-sub_080627D8: @ 0x080627D8
+	thumb_func_start OpponentCmdEnd
+OpponentCmdEnd: @ 0x080627D8
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_080627D8
+	thumb_func_end OpponentCmdEnd
 

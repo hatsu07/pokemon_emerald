@@ -2375,7 +2375,7 @@ RecordedOpponentHandleSwitchInAnim: @ 0x081882B8
 	adds r3, #2
 	adds r1, r1, r3
 	ldrb r1, [r1]
-	bl sub_08188304
+	bl RecordedOpponentStartSendOutAnim
 	ldr r1, _081882FC
 	ldrb r0, [r4]
 	lsls r0, r0, #2
@@ -2393,8 +2393,8 @@ _081882FC: .4byte 0x03005AC0
 _08188300: .4byte 0x08186DB1
 	thumb_func_end RecordedOpponentHandleSwitchInAnim
 
-	thumb_func_start sub_08188304
-sub_08188304: @ 0x08188304
+	thumb_func_start RecordedOpponentStartSendOutAnim
+RecordedOpponentStartSendOutAnim: @ 0x08188304
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -2574,7 +2574,7 @@ _08188484: .4byte 0x02023E88
 _08188488: .4byte 0x020205AC
 _0818848C: .4byte 0x02024188
 _08188490: .4byte 0x08007141
-	thumb_func_end sub_08188304
+	thumb_func_end RecordedOpponentStartSendOutAnim
 
 	thumb_func_start RecordedOpponentHandleReturnMonToBall
 RecordedOpponentHandleReturnMonToBall: @ 0x08188494
@@ -2645,8 +2645,8 @@ _08188524: .4byte 0x020205AC
 _08188528: .4byte 0x03005AD0
 	thumb_func_end RecordedOpponentHandleReturnMonToBall
 
-	thumb_func_start sub_0818852C
-sub_0818852C: @ 0x0818852C
+	thumb_func_start RecordedOpponentDoSwitchOutAnimation
+RecordedOpponentDoSwitchOutAnimation: @ 0x0818852C
 	push {r4, r5, r6, lr}
 	ldr r6, _0818854C
 	ldr r4, [r6]
@@ -2717,7 +2717,7 @@ _081885AA:
 	.align 2, 0
 _081885B0: .4byte 0x03005AC0
 _081885B4: .4byte 0x08186AC9
-	thumb_func_end sub_0818852C
+	thumb_func_end RecordedOpponentDoSwitchOutAnimation
 
 	thumb_func_start RecordedOpponentHandleDrawTrainerPic
 RecordedOpponentHandleDrawTrainerPic: @ 0x081885B8
@@ -4351,8 +4351,8 @@ _0818926C: .4byte 0x03005AC0
 _08189270: .4byte 0x08186215
 	thumb_func_end RecordedOpponentHandleIntroTrainerBallThrow
 
-	thumb_func_start sub_08189274
-sub_08189274: @ 0x08189274
+	thumb_func_start RecordedOpponentTask_StartSendOutAnim
+RecordedOpponentTask_StartSendOutAnim: @ 0x08189274
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4394,7 +4394,7 @@ _081892AE:
 	strb r0, [r2]
 	ldrb r0, [r7]
 	movs r1, #0
-	bl sub_08188304
+	bl RecordedOpponentStartSendOutAnim
 	b _08189320
 	.align 2, 0
 _081892CC: .4byte 0x02023D08
@@ -4415,7 +4415,7 @@ _081892E0:
 	strb r0, [r1]
 	ldrb r0, [r7]
 	movs r1, #0
-	bl sub_08188304
+	bl RecordedOpponentStartSendOutAnim
 	ldrb r0, [r7]
 	movs r5, #2
 	eors r0, r5
@@ -4429,7 +4429,7 @@ _081892E0:
 	strb r0, [r1]
 	ldrb r0, [r7]
 	movs r1, #0
-	bl sub_08188304
+	bl RecordedOpponentStartSendOutAnim
 	ldrb r0, [r7]
 	eors r0, r5
 	strb r0, [r7]
@@ -4457,10 +4457,10 @@ _08189348: .4byte 0x02023D12
 _0818934C: .4byte 0x03005AC0
 _08189350: .4byte 0x02023D08
 _08189354: .4byte 0x08186599
-	thumb_func_end sub_08189274
+	thumb_func_end RecordedOpponentTask_StartSendOutAnim
 
-	thumb_func_start sub_08189358
-sub_08189358: @ 0x08189358
+	thumb_func_start RecordedOpponentSpriteCB_FreeOpponentSprite
+RecordedOpponentSpriteCB_FreeOpponentSprite: @ 0x08189358
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #6]
@@ -4472,7 +4472,7 @@ sub_08189358: @ 0x08189358
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08189358
+	thumb_func_end RecordedOpponentSpriteCB_FreeOpponentSprite
 
 	thumb_func_start RecordedOpponentHandleDrawPartyStatusSummary
 RecordedOpponentHandleDrawPartyStatusSummary: @ 0x08189374
