@@ -963,6 +963,15 @@ add_agbcc_module(FIELD_EFFECT_RESOURCE_ACTIVE_LIST field_effect_resource_active_
         "FieldEffectActiveListRemove=48"
         "FieldEffectActiveListContains=44")
 
+add_agbcc_module(FIELD_EFFECT_TRAINER_MON_SPRITE field_effect_trainer_mon_sprite
+    SYMBOL_SIZES
+        "CreateTrainerSprite=160"
+        "LoadTrainerGfx_TrainerCard=56"
+        "AddNewGameBirchObject=64"
+        "CreateMonSprite_PicBox=100"
+        "CreateMonSprite_FieldMove=136"
+        "FreeResourcesAndDestroySprite=44")
+
 add_agbcc_module(FIELD_EFFECT_POKEBALL_GLOW_EFFECT5 field_effect_pokeball_glow_effect5)
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 

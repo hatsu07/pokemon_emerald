@@ -547,6 +547,7 @@ replace_linker_text_placement(
 string(CONCAT FIELD_EFFECT_POKEBALL_GLOW_EFFECT5_NEW_PLACEMENT
     "${C_BUILD_DIR}/field_effect_script_interpreter.o(.text);
         ${C_BUILD_DIR}/field_effect_resource_active_list.o(.text);
+        ${C_BUILD_DIR}/field_effect_trainer_mon_sprite.o(.text);
         ${ASM_BUILD_DIR}/field_effect_before_pokeball_glow_effect5.o(.text);\\n"
     "        ${C_BUILD_DIR}/field_effect_pokeball_glow_effect5.o(.text);\\n"
     "        ${ASM_BUILD_DIR}/field_effect_after_pokeball_glow_effect5.o(.text);")
