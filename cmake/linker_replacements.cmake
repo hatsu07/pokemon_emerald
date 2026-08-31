@@ -514,6 +514,7 @@ ${C_BUILD_DIR}/event_object_movement_ledge_jump.o(.text);
 ${C_BUILD_DIR}/event_object_movement_long_grass_zcoord.o(.text);
 ${C_BUILD_DIR}/event_object_movement_subpriority_frontier.o(.text);
 ${ASM_BUILD_DIR}/event_object_movement_after_subpriority_frontier_before_init_figure8_sprite.o(.text);
+${C_BUILD_DIR}/event_object_movement_ground_effect_tall_long_grass.o(.text);
 ${C_BUILD_DIR}/event_object_movement_ground_effect_reflection_wrappers.o(.text);
 ${ASM_BUILD_DIR}/event_object_movement_ground_effect_bridge_after_reflections.o(.text);
 ${C_BUILD_DIR}/event_object_movement_ground_effect_tracks_none.o(.text);

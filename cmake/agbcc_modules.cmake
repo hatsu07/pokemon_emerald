@@ -779,6 +779,14 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_SUBPRIORITY_FRONTIER event_object_movemen
         "EventObjectUpdateSubpriority=28"
         "AreZCoordsCompatible=32")
 
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_TALL_LONG_GRASS event_object_movement_ground_effect_tall_long_grass
+    SYMBOL_SIZES
+        "GroundEffect_SpawnOnTallGrass=76"
+        "GroundEffect_StepOnTallGrass=76"
+        "GroundEffect_SpawnOnLongGrass=76"
+        "GroundEffect_StepOnLongGrass=76")
+
+
 add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_REFLECTION_WRAPPERS event_object_movement_ground_effect_reflection_wrappers
     SYMBOL_SIZES
         "GroundEffect_WaterReflection=12"
