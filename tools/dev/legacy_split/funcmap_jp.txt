@@ -7790,10 +7790,10 @@ naming_screen.s
 080e4788 naming_screen.s VBlankCB_NamingScreen
 080e4810 naming_screen.s SetCursorPos
 080e4830 naming_screen.s sub_080E4830
-080e4868 naming_screen.s sub_080E4868
-080e4890 naming_screen.s sub_080E4890
-080e48b8 naming_screen.s sub_080E48B8
-080e48e0 naming_screen.s sub_080E48E0
+080e4868 naming_screen.s Debug_NamingScreenPlayer
+080e4890 naming_screen.s Debug_NamingScreenBox
+080e48b8 naming_screen.s Debug_NamingScreenCaughtMon
+080e48e0 naming_screen.s Debug_NamingScreenNickname
 money.s
 080e4908 money.s GetMoney
 080e491c money.s SetMoney

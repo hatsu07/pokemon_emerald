@@ -27,7 +27,7 @@ sNamingScreenCharConversionTo: @ 0x08565BC1
 	.byte 0xA2, 0xA3, 0xA4, 0xA5, 0xA6, 0xA7, 0xA8, 0xA9, 0xAA, 0xA1
 
 	@ Palette bank used when filling each keyboard page background.
-	@ Page 2 takes the early-exit path in sub_080E44A4; retain its third slot.
+	@ Page 2 takes the early-exit path in DrawKeyboardPageBackground; retain its third slot.
 	.globl sNamingScreenKeyboardPageBgPalettes
 sNamingScreenKeyboardPageBgPalettes: @ 0x08565C7B
 	.byte 2, 1, 3
@@ -195,7 +195,7 @@ sSpriteTemplate_OkButton: @ 0x08565E38
 
 	.globl sSpriteTemplate_Cursor
 sSpriteTemplate_Cursor: @ 0x08565E50
-	rodata_sprite_template 0x0007, 0x0005, sNamingScreenOam_16x16, sNamingScreenAnims_Cursor, 0, gDummySpriteAffineAnimTable, sub_080E3060
+	rodata_sprite_template 0x0007, 0x0005, sNamingScreenOam_16x16, sNamingScreenAnims_Cursor, 0, gDummySpriteAffineAnimTable, NamingScreen_SpriteCB_Cursor
 
 	.globl sSpriteTemplate_InputArrow
 sSpriteTemplate_InputArrow: @ 0x08565E68

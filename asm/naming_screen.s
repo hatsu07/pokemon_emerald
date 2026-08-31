@@ -549,7 +549,7 @@ _080E26A0: @ jump table
 	bl MainState_StartPageSwap
 	b _080E2708
 .LTask_NamingScreen_Case5:
-	bl sub_080E2C14
+	bl NamingScreen_MainState_WaitPageSwap
 	b _080E2708
 .LTask_NamingScreen_Case6:
 	bl MainState_6
@@ -567,8 +567,8 @@ _080E2708:
 	bx r0
 	thumb_func_end Task_NamingScreen
 
-	thumb_func_start sub_080E270C
-sub_080E270C: @ 0x080E270C
+	thumb_func_start IsPlayerOrWaldaNamingScreen
+IsPlayerOrWaldaNamingScreen: @ 0x080E270C
 	push {lr}
 	ldr r0, _080E2724
 	ldr r0, [r0]
@@ -591,7 +591,7 @@ _080E272E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080E270C
+	thumb_func_end IsPlayerOrWaldaNamingScreen
 
 	thumb_func_start NamingScreen_PageToNextGfxId
 NamingScreen_PageToNextGfxId: @ 0x080E2734
@@ -600,7 +600,7 @@ NamingScreen_PageToNextGfxId: @ 0x080E2734
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	ldr r5, _080E2754
-	bl sub_080E270C
+	bl IsPlayerOrWaldaNamingScreen
 	lsls r1, r0, #1
 	adds r1, r1, r0
 	adds r4, r4, r1
@@ -617,7 +617,7 @@ _080E2754: .4byte sNamingScreenPageToNextGfxId
 NamingScreen_CurrentPageToNextKeyboardId: @ 0x080E2758
 	push {r4, lr}
 	ldr r4, _080E277C
-	bl sub_080E270C
+	bl IsPlayerOrWaldaNamingScreen
 	ldr r1, _080E2780
 	ldr r2, [r1]
 	ldr r1, _080E2784
@@ -641,7 +641,7 @@ _080E2784: .4byte 0x00001E22
 NamingScreen_CurrentPageToKeyboardId: @ 0x080E2788
 	push {r4, lr}
 	ldr r4, _080E27AC
-	bl sub_080E270C
+	bl IsPlayerOrWaldaNamingScreen
 	ldr r1, _080E27B0
 	ldr r2, [r1]
 	ldr r1, _080E27B4
@@ -668,7 +668,7 @@ MainState_BeginFadeIn: @ 0x080E27B8
 	ldr r1, _080E2818
 	movs r0, #3
 	bl DrawBgTilemap
-	bl sub_080E270C
+	bl IsPlayerOrWaldaNamingScreen
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _080E2834
@@ -698,10 +698,10 @@ MainState_BeginFadeIn: @ 0x080E27B8
 	bl PrintKeyboardKeys
 	movs r0, #2
 	movs r1, #0
-	bl sub_080E44A4
+	bl DrawKeyboardPageBackground
 	movs r0, #1
 	movs r1, #1
-	bl sub_080E44A4
+	bl DrawKeyboardPageBackground
 	b _080E287A
 	.align 2, 0
 _080E2818: .4byte gNamingScreenBackground_Tilemap
@@ -737,14 +737,14 @@ _080E2834:
 	bl PrintKeyboardKeys
 	movs r0, #1
 	movs r1, #0
-	bl sub_080E44A4
+	bl DrawKeyboardPageBackground
 	movs r0, #2
 	movs r1, #1
-	bl sub_080E44A4
+	bl DrawKeyboardPageBackground
 _080E287A:
 	bl DrawTextEntry
-	bl sub_080E3E4C
-	bl sub_080E3E24
+	bl TryDrawGenderIcon
+	bl DrawTextEntryBox
 	bl PrintControls
 	movs r0, #1
 	bl CopyBgTilemapBufferToVram
@@ -837,7 +837,7 @@ MainState_MoveToOKButton: @ 0x080E293C
 	beq _080E295E
 	movs r0, #1
 	bl SetInputState
-	bl sub_080E3310
+	bl NamingScreen_MoveCursorToOKButton
 	ldr r0, _080E2964
 	ldr r0, [r0]
 	ldr r1, _080E2968
@@ -1159,8 +1159,8 @@ _080E2C0C: .4byte 0x02039C34
 _080E2C10: .4byte 0x00001E10
 	thumb_func_end MainState_StartPageSwap
 
-	thumb_func_start sub_080E2C14
-sub_080E2C14: @ 0x080E2C14
+	thumb_func_start NamingScreen_MainState_WaitPageSwap
+NamingScreen_MainState_WaitPageSwap: @ 0x080E2C14
 	push {r4, lr}
 	bl IsPageSwapAnimNotInProgress
 	lsls r0, r0, #0x18
@@ -1198,7 +1198,7 @@ _080E2C56:
 _080E2C60: .4byte 0x02039C34
 _080E2C64: .4byte 0x00001E10
 _080E2C68: .4byte 0x00001E22
-	thumb_func_end sub_080E2C14
+	thumb_func_end NamingScreen_MainState_WaitPageSwap
 
 	thumb_func_start StartPageSwapAnim
 StartPageSwapAnim: @ 0x080E2C6C
@@ -1733,8 +1733,8 @@ StartButtonFlash: @ 0x080E3040
 	bx lr
 	thumb_func_end StartButtonFlash
 
-	thumb_func_start sub_080E3060
-sub_080E3060: @ 0x080E3060
+	thumb_func_start NamingScreen_SpriteCB_Cursor
+NamingScreen_SpriteCB_Cursor: @ 0x080E3060
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0x3f
@@ -1854,7 +1854,7 @@ _080E313A:
 	bx r0
 	.align 2, 0
 _080E3140: .4byte 0x01010000
-	thumb_func_end sub_080E3060
+	thumb_func_end NamingScreen_SpriteCB_Cursor
 
 	thumb_func_start SpriteCB_InputArrow
 SpriteCB_InputArrow: @ 0x080E3144
@@ -2021,7 +2021,7 @@ CursorInit: @ 0x080E3208
 	strh r1, [r0, #0x3a]
 	movs r0, #0
 	movs r1, #0
-	bl sub_080E329C
+	bl NamingScreen_SetCursorPos
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -2032,8 +2032,8 @@ _080E3294: .4byte 0x00001E23
 _080E3298: .4byte 0x020205AC
 	thumb_func_end CursorInit
 
-	thumb_func_start sub_080E329C
-sub_080E329C: @ 0x080E329C
+	thumb_func_start NamingScreen_SetCursorPos
+NamingScreen_SetCursorPos: @ 0x080E329C
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsls r1, r1, #0x10
@@ -2068,7 +2068,7 @@ sub_080E329C: @ 0x080E329C
 _080E32D8: .4byte 0x02039C34
 _080E32DC: .4byte 0x00001E23
 _080E32E0: .4byte 0x020205AC
-	thumb_func_end sub_080E329C
+	thumb_func_end NamingScreen_SetCursorPos
 
 	thumb_func_start GetCursorPos
 GetCursorPos: @ 0x080E32E4
@@ -2093,16 +2093,16 @@ _080E3308: .4byte 0x00001E23
 _080E330C: .4byte 0x020205AC
 	thumb_func_end GetCursorPos
 
-	thumb_func_start sub_080E3310
-sub_080E3310: @ 0x080E3310
+	thumb_func_start NamingScreen_MoveCursorToOKButton
+NamingScreen_MoveCursorToOKButton: @ 0x080E3310
 	push {lr}
 	movs r0, #0x13
 	movs r1, #2
-	bl sub_080E329C
+	bl NamingScreen_SetCursorPos
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080E3310
+	thumb_func_end NamingScreen_MoveCursorToOKButton
 
 	thumb_func_start SetCursorInvisibility
 SetCursorInvisibility: @ 0x080E3320
@@ -2956,7 +2956,7 @@ _080E39A6:
 _080E39B0:
 	cmp r4, #7
 	bne _080E39BA
-	bl sub_080E40A8
+	bl CycleLastCharacterVariant
 	b _080E39DC
 _080E39BA:
 	cmp r5, #9
@@ -2974,7 +2974,7 @@ _080E39CC:
 	.align 2, 0
 _080E39D4: .4byte sNamingScreenKeyboardKeyHandlers
 _080E39D8:
-	bl sub_080E3310
+	bl NamingScreen_MoveCursorToOKButton
 _080E39DC:
 	movs r0, #0
 _080E39DE:
@@ -2995,7 +2995,7 @@ KeyboardKeyHandler_Character: @ 0x080E39E4
 	bl TryStartButtonFlash
 	cmp r4, #5
 	bne _080E3A1E
-	bl sub_080E4018
+	bl NamingScreen_AddTextCharacter
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
@@ -3169,8 +3169,8 @@ _080E3B2C: .4byte 0x080E3B35
 _080E3B30: .4byte 0x03005B60
 	thumb_func_end SetInputState
 
-	thumb_func_start sub_080E3B34
-sub_080E3B34: @ 0x080E3B34
+	thumb_func_start NamingScreen_Task_HandleInput
+NamingScreen_Task_HandleInput: @ 0x080E3B34
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -3192,7 +3192,7 @@ sub_080E3B34: @ 0x080E3B34
 	.align 2, 0
 _080E3B5C: .4byte sNamingScreenInputFuncs
 _080E3B60: .4byte 0x03005B60
-	thumb_func_end sub_080E3B34
+	thumb_func_end NamingScreen_Task_HandleInput
 
 	thumb_func_start InputState_2
 InputState_2: @ 0x080E3B64
@@ -3260,8 +3260,8 @@ _080E3BCC:
 	bx r0
 	thumb_func_end InputState_Enabled
 
-	thumb_func_start sub_080E3BD0
-sub_080E3BD0: @ 0x080E3BD0
+	thumb_func_start NamingScreen_InputState_Override
+NamingScreen_InputState_Override: @ 0x080E3BD0
 	push {lr}
 	adds r2, r0, #0
 	movs r0, #0
@@ -3280,7 +3280,7 @@ _080E3BEA:
 	bx r0
 	.align 2, 0
 _080E3BF0: .4byte 0x03002360
-	thumb_func_end sub_080E3BD0
+	thumb_func_end NamingScreen_InputState_Override
 
 	thumb_func_start HandleDpadMovement
 HandleDpadMovement: @ 0x080E3BF4
@@ -3456,7 +3456,7 @@ _080E3D36:
 	ldrsh r0, [r4, r2]
 	movs r2, #0
 	ldrsh r1, [r5, r2]
-	bl sub_080E329C
+	bl NamingScreen_SetCursorPos
 	add sp, #0x2c
 	pop {r3, r4}
 	mov r8, r3
@@ -3564,8 +3564,8 @@ _080E3E1C: .4byte 0x00001E28
 _080E3E20: .4byte 0x00001E14
 	thumb_func_end DrawMonTextEntryBox
 
-	thumb_func_start sub_080E3E24
-sub_080E3E24: @ 0x080E3E24
+	thumb_func_start DrawTextEntryBox
+DrawTextEntryBox: @ 0x080E3E24
 	push {lr}
 	ldr r1, _080E3E40
 	ldr r0, _080E3E44
@@ -3577,7 +3577,7 @@ sub_080E3E24: @ 0x080E3E24
 	adds r0, r0, r1
 	ldr r0, [r0]
 	bl _call_via_r0
-	thumb_func_end sub_080E3E24
+	thumb_func_end DrawTextEntryBox
 
 	thumb_func_start nullsub_10
 nullsub_10: @ 0x080E3E3C
@@ -3589,8 +3589,8 @@ _080E3E44: .4byte 0x02039C34
 _080E3E48: .4byte 0x00001E2C
 	thumb_func_end nullsub_10
 
-	thumb_func_start sub_080E3E4C
-sub_080E3E4C: @ 0x080E3E4C
+	thumb_func_start TryDrawGenderIcon
+TryDrawGenderIcon: @ 0x080E3E4C
 	push {lr}
 	ldr r1, _080E3E6C
 	ldr r0, _080E3E70
@@ -3604,7 +3604,7 @@ sub_080E3E4C: @ 0x080E3E4C
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r0}
-	thumb_func_end sub_080E3E4C
+	thumb_func_end TryDrawGenderIcon
 
 	thumb_func_start InputState_Disabled
 InputState_Disabled: @ 0x080E3E68
@@ -3615,11 +3615,11 @@ _080E3E70: .4byte 0x02039C34
 _080E3E74: .4byte 0x00001E28
 	thumb_func_end InputState_Disabled
 
-	thumb_func_start sub_080E3E78
-sub_080E3E78: @ 0x080E3E78
+	thumb_func_start DummyGenderIcon
+DummyGenderIcon: @ 0x080E3E78
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_080E3E78
+	thumb_func_end DummyGenderIcon
 
 	thumb_func_start DrawGenderIcon
 DrawGenderIcon: @ 0x080E3E7C
@@ -3808,7 +3808,7 @@ DeleteTextCharacter: @ 0x080E3FB8
 	movs r1, #0
 	strb r1, [r0]
 	bl DrawTextEntry
-	bl sub_080E3E4C
+	bl TryDrawGenderIcon
 	movs r0, #3
 	bl CopyBgTilemapBufferToVram
 	ldr r0, [r6]
@@ -3838,8 +3838,8 @@ _080E4006:
 _080E4014: .4byte 0x02039C34
 	thumb_func_end DeleteTextCharacter
 
-	thumb_func_start sub_080E4018
-sub_080E4018: @ 0x080E4018
+	thumb_func_start NamingScreen_AddTextCharacter
+NamingScreen_AddTextCharacter: @ 0x080E4018
 	push {r4, lr}
 	sub sp, #4
 	mov r4, sp
@@ -3859,12 +3859,12 @@ sub_080E4018: @ 0x080E4018
 	movs r4, #1
 	cmp r0, #0xff
 	bne _080E4048
-	bl sub_080E4110
+	bl TryAddDakutenToLastCharacter
 	b _080E4050
 _080E4048:
 	cmp r0, #0xfe
 	bne _080E4056
-	bl sub_080E414C
+	bl TryAddHandakutenToLastCharacter
 _080E4050:
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3874,7 +3874,7 @@ _080E4056:
 	bl AddTextCharacter
 _080E405C:
 	bl DrawTextEntry
-	bl sub_080E3E4C
+	bl TryDrawGenderIcon
 	movs r0, #3
 	bl CopyBgTilemapBufferToVram
 	movs r0, #5
@@ -3906,10 +3906,10 @@ _080E409E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080E4018
+	thumb_func_end NamingScreen_AddTextCharacter
 
-	thumb_func_start sub_080E40A8
-sub_080E40A8: @ 0x080E40A8
+	thumb_func_start CycleLastCharacterVariant
+CycleLastCharacterVariant: @ 0x080E40A8
 	push {r4, r5, r6, r7, lr}
 	movs r4, #0
 	bl GetPreviousTextCaretPosition
@@ -3950,7 +3950,7 @@ _080E40EC:
 	bne _080E40CC
 _080E40F6:
 	bl DrawTextEntry
-	bl sub_080E3E4C
+	bl TryDrawGenderIcon
 	movs r0, #3
 	bl CopyBgTilemapBufferToVram
 	movs r0, #5
@@ -3958,10 +3958,10 @@ _080E40F6:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080E40A8
+	thumb_func_end CycleLastCharacterVariant
 
-	thumb_func_start sub_080E4110
-sub_080E4110: @ 0x080E4110
+	thumb_func_start TryAddDakutenToLastCharacter
+TryAddDakutenToLastCharacter: @ 0x080E4110
 	push {r4, r5, lr}
 	bl GetPreviousTextCaretPosition
 	lsls r0, r0, #0x18
@@ -3974,7 +3974,7 @@ sub_080E4110: @ 0x080E4110
 	adds r0, r0, r5
 	ldrb r4, [r0]
 	adds r0, r4, #0
-	bl sub_080E41B0
+	bl CanAddDakuten
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080E413C
@@ -3991,10 +3991,10 @@ _080E4146:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080E4110
+	thumb_func_end TryAddDakutenToLastCharacter
 
-	thumb_func_start sub_080E414C
-sub_080E414C: @ 0x080E414C
+	thumb_func_start TryAddHandakutenToLastCharacter
+TryAddHandakutenToLastCharacter: @ 0x080E414C
 	push {r4, r5, lr}
 	bl GetPreviousTextCaretPosition
 	lsls r0, r0, #0x18
@@ -4007,7 +4007,7 @@ sub_080E414C: @ 0x080E414C
 	adds r0, r0, r5
 	ldrb r4, [r0]
 	adds r0, r4, #0
-	bl sub_080E4208
+	bl CanAddHandakuten
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _080E4178
@@ -4018,13 +4018,13 @@ _080E4174: .4byte 0x02039C34
 _080E4178:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080E4318
+	bl AddHandakutenToCharacterAt
 	movs r0, #1
 _080E4182:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080E414C
+	thumb_func_end TryAddHandakutenToLastCharacter
 
 	thumb_func_start AddTextCharacter
 AddTextCharacter: @ 0x080E4188
@@ -4049,8 +4049,8 @@ AddTextCharacter: @ 0x080E4188
 _080E41AC: .4byte 0x02039C34
 	thumb_func_end AddTextCharacter
 
-	thumb_func_start sub_080E41B0
-sub_080E41B0: @ 0x080E41B0
+	thumb_func_start CanAddDakuten
+CanAddDakuten: @ 0x080E41B0
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -4098,10 +4098,10 @@ _080E4202:
 _080E4204:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080E41B0
+	thumb_func_end CanAddDakuten
 
-	thumb_func_start sub_080E4208
-sub_080E4208: @ 0x080E4208
+	thumb_func_start CanAddHandakuten
+CanAddHandakuten: @ 0x080E4208
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -4137,7 +4137,7 @@ _080E4242:
 _080E4244:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080E4208
+	thumb_func_end CanAddHandakuten
 
 	thumb_func_start MainState_WaitPageSwap
 MainState_WaitPageSwap: @ 0x080E4248
@@ -4258,8 +4258,8 @@ _080E4302:
 _080E4314: .4byte 0x02039C34
 	thumb_func_end MainState_WaitPageSwap
 
-	thumb_func_start sub_080E4318
-sub_080E4318: @ 0x080E4318
+	thumb_func_start AddHandakutenToCharacterAt
+AddHandakutenToCharacterAt: @ 0x080E4318
 	push {lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -4314,7 +4314,7 @@ _080E4364:
 	bx r0
 	.align 2, 0
 _080E4378: .4byte 0x02039C34
-	thumb_func_end sub_080E4318
+	thumb_func_end AddHandakutenToCharacterAt
 
 	thumb_func_start SaveInputText
 SaveInputText: @ 0x080E437C
@@ -4466,8 +4466,8 @@ DrawBgTilemap: @ 0x080E4490
 	.align 2, 0
 	thumb_func_end DrawBgTilemap
 
-	thumb_func_start sub_080E44A4
-sub_080E44A4: @ 0x080E44A4
+	thumb_func_start DrawKeyboardPageBackground
+DrawKeyboardPageBackground: @ 0x080E44A4
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -4519,7 +4519,7 @@ _080E4504:
 	bx r0
 	.align 2, 0
 _080E450C: .4byte sNamingScreenKeyboardPageBgPalettes
-	thumb_func_end sub_080E44A4
+	thumb_func_end DrawKeyboardPageBackground
 
 	thumb_func_start DrawTextEntry
 DrawTextEntry: @ 0x080E4510
@@ -4707,7 +4707,7 @@ _080E4682:
 	adds r0, r0, r1
 	ldrb r5, [r0]
 	ldr r4, _080E46DC
-	bl sub_080E270C
+	bl IsPlayerOrWaldaNamingScreen
 	ldr r1, _080E46D4
 	ldr r2, [r1]
 	ldr r1, _080E46E0
@@ -4732,7 +4732,7 @@ _080E4682:
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	adds r0, r6, #0
-	bl sub_080E44A4
+	bl DrawKeyboardPageBackground
 	adds r0, r7, #0
 	bl CopyBgTilemapBufferToVram
 	pop {r4, r5, r6, r7}
@@ -4933,8 +4933,8 @@ _080E485A:
 _080E4864: .4byte sText_AlphabetUpperLower
 	thumb_func_end IsWideLetter
 
-	thumb_func_start sub_080E4868
-sub_080E4868: @ 0x080E4868
+	thumb_func_start Debug_NamingScreenPlayer
+Debug_NamingScreenPlayer: @ 0x080E4868
 	push {lr}
 	sub sp, #8
 	ldr r0, _080E4888
@@ -4953,10 +4953,10 @@ sub_080E4868: @ 0x080E4868
 	.align 2, 0
 _080E4888: .4byte 0x03005AF0
 _080E488C: .4byte 0x08085AFD
-	thumb_func_end sub_080E4868
+	thumb_func_end Debug_NamingScreenPlayer
 
-	thumb_func_start sub_080E4890
-sub_080E4890: @ 0x080E4890
+	thumb_func_start Debug_NamingScreenBox
+Debug_NamingScreenBox: @ 0x080E4890
 	push {lr}
 	sub sp, #8
 	ldr r0, _080E48B0
@@ -4975,10 +4975,10 @@ sub_080E4890: @ 0x080E4890
 	.align 2, 0
 _080E48B0: .4byte 0x03005AF0
 _080E48B4: .4byte 0x08085AFD
-	thumb_func_end sub_080E4890
+	thumb_func_end Debug_NamingScreenBox
 
-	thumb_func_start sub_080E48B8
-sub_080E48B8: @ 0x080E48B8
+	thumb_func_start Debug_NamingScreenCaughtMon
+Debug_NamingScreenCaughtMon: @ 0x080E48B8
 	push {lr}
 	sub sp, #8
 	ldr r0, _080E48D8
@@ -4997,10 +4997,10 @@ sub_080E48B8: @ 0x080E48B8
 	.align 2, 0
 _080E48D8: .4byte 0x03005AF0
 _080E48DC: .4byte 0x08085AFD
-	thumb_func_end sub_080E48B8
+	thumb_func_end Debug_NamingScreenCaughtMon
 
-	thumb_func_start sub_080E48E0
-sub_080E48E0: @ 0x080E48E0
+	thumb_func_start Debug_NamingScreenNickname
+Debug_NamingScreenNickname: @ 0x080E48E0
 	push {lr}
 	sub sp, #8
 	ldr r0, _080E4900
@@ -5019,5 +5019,5 @@ sub_080E48E0: @ 0x080E48E0
 	.align 2, 0
 _080E4900: .4byte 0x03005AF0
 _080E4904: .4byte 0x08085AFD
-	thumb_func_end sub_080E48E0
+	thumb_func_end Debug_NamingScreenNickname
 

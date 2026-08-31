@@ -16,7 +16,7 @@ sNamingScreenWindowTemplates: @ 0x08565A0C
 	rodata_window_template 0, 0,  0, 30, 2, 11, 0x074
 	rodata_window_template 0xFF, 0, 0, 0, 0, 0, 0
 
-	@ JP has two naming-screen page layouts. sub_080E270C selects row 1
+	@ JP has two naming-screen page layouts. IsPlayerOrWaldaNamingScreen selects row 1
 	@ for player/Walda screens and row 0 for the other naming screens.
 	.globl sNamingScreenPageToNextGfxId
 sNamingScreenPageToNextGfxId: @ 0x08565A3C
@@ -88,7 +88,7 @@ sNamingScreenKeyboardKeyHandlers: @ 0x08565AA4
 sNamingScreenInputFuncs: @ 0x08565AB4
 	.4byte InputState_2
 	.4byte InputState_Enabled
-	.4byte sub_080E3BD0
+	.4byte NamingScreen_InputState_Override
 
 	.globl sNamingScreenDpadDeltaX
 sNamingScreenDpadDeltaX: @ 0x08565AC0
@@ -117,7 +117,7 @@ sNamingScreenDrawTextEntryBoxFuncs: @ 0x08565AE4
 
 	.globl sNamingScreenDrawGenderIconFuncs
 sNamingScreenDrawGenderIconFuncs: @ 0x08565AF8
-	.4byte sub_080E3E78
+	.4byte DummyGenderIcon
 	.4byte DrawGenderIcon
 
 	.globl sNamingScreenGenderColors
