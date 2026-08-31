@@ -5562,7 +5562,7 @@ _08081DFC: .4byte 0x030031B0
 _08081E00: .4byte 0x02031F44
 _08081E04: .4byte 0x00009999
 _08081E08:
-	bl sub_08136F64
+	bl GetFirstFreePokeblockSlot
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	movs r1, #1
@@ -8110,7 +8110,7 @@ _080831DE:
 	movs r1, #1
 	bl RemoveBagItem
 	adds r0, r7, #0
-	bl sub_08136F9C
+	bl AddPokeblock
 	ldr r1, [r4]
 	ldr r3, _0808325C
 	adds r2, r1, r3
@@ -8186,7 +8186,7 @@ Blender_PrintMadePokeblockString: @ 0x080832A0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r5, #0
-	bl sub_08136F4C
+	bl GetPokeblocksFeel
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
 	lsrs r5, r5, #0x18
@@ -8976,7 +8976,7 @@ TryAddContestLinkTvShow: @ 0x0808391C
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r6, #0
-	bl sub_08136F4C
+	bl GetPokeblocksFeel
 	adds r1, r0, #0
 	lsls r0, r4, #2
 	adds r0, r0, r4

@@ -408,7 +408,7 @@ SafariOpenPokeblockCase: @ 0x0815959C
 	ldr r1, _081595D0
 	str r1, [r0]
 	bl FreeAllWindowBuffers
-	bl sub_08135944
+	bl OpenPokeblockCaseInBattle
 _081595C0:
 	pop {r0}
 	bx r0

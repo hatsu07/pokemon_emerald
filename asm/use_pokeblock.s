@@ -1142,7 +1142,7 @@ _081669B8:
 	bne _081669E6
 	ldr r0, _081669F0
 	ldrb r0, [r0]
-	bl sub_08136FD8
+	bl TryClearPokeblock
 	ldr r0, _081669F4
 	bl SetUsePokeblockCallback
 _081669E6:

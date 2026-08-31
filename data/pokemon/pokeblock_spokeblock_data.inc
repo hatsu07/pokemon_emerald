@@ -31,7 +31,7 @@ gPokeblockFlavorCompatibilityTable: @ 0x08591FEC
 	.if (. - gPokeblockFlavorCompatibilityTable) != 0x80
 	.error "gPokeblockFlavorCompatibilityTable size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x0859206C: pokeblock.s: sub_08135C2C
+	@ pret/pokeemerald-jp direct xref for 0x0859206C: pokeblock.s: HandlePokeblockCaseInitBackgrounds
 	.globl gPokeblockSpokeblockData_0859206C
 gPokeblockSpokeblockData_0859206C: @ 0x0859206C
 	@ analyzed canonical ROM range 0x0859206C-0x08592077
@@ -60,33 +60,33 @@ gPokeblockSpokeblockData_0859206C: @ 0x0859206C
 	.4byte gText_Exit
 	.4byte PokeblockAction_Cancel
 	.4byte gText_Rom_5C93A3
-	.4byte sub_08136CFC
+	.4byte PokeblockAction_UseInBattle
 	.4byte gText_Rom_5C93A3
 	.4byte PokeblockAction_UseOnPokeblockFeeder
 	.4byte gText_Rom_5C9438
 	.4byte PokeblockAction_GiveToContestLady
-	@ pret/pokeemerald-jp direct xref for 0x085920E4: pokeblock.s: sub_08135850
+	@ pret/pokeemerald-jp direct xref for 0x085920E4: pokeblock.s: OpenPokeblockCase
 	.globl gPokeblockSpokeblockData_085920E4
 gPokeblockSpokeblockData_085920E4: @ 0x085920E4
 	@ analyzed canonical ROM range 0x085920E4-0x085920E6
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x00, 0x01, 0x02
-	@ pret/pokeemerald-jp direct xref for 0x085920E7: pokeblock.s: sub_08135850
+	@ pret/pokeemerald-jp direct xref for 0x085920E7: pokeblock.s: OpenPokeblockCase
 	.globl gPokeblockSpokeblockData_085920E7
 gPokeblockSpokeblockData_085920E7: @ 0x085920E7
 	@ analyzed canonical ROM range 0x085920E7-0x085920E8
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x03, 0x02
-	@ pret/pokeemerald-jp direct xref for 0x085920E9: pokeblock.s: sub_08135850
+	@ pret/pokeemerald-jp direct xref for 0x085920E9: pokeblock.s: OpenPokeblockCase
 	.globl gPokeblockSpokeblockData_085920E9
 gPokeblockSpokeblockData_085920E9: @ 0x085920E9
 	@ analyzed canonical ROM range 0x085920E9-0x085920EA
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x04, 0x02
-	@ pret/pokeemerald-jp direct xref for 0x085920EB: pokeblock.s: sub_08135850
+	@ pret/pokeemerald-jp direct xref for 0x085920EB: pokeblock.s: OpenPokeblockCase
 	.globl gPokeblockSpokeblockData_085920EB
 gPokeblockSpokeblockData_085920EB: @ 0x085920EB
 	@ analyzed canonical ROM range 0x085920EB-0x085920EF
@@ -100,8 +100,8 @@ gPokeblockSpokeblockData_085920F0: @ 0x085920F0
 	@ semantic recovery: rodata; byte-verified against linked ROM
 
 	@ proven function-pointer table
-	.4byte sub_08136BE8
-	.4byte sub_08136CC4
+	.4byte TossedPokeblockMessage
+	.4byte CloseTossPokeblockWindow
 	.byte 0x16, 0x17, 0x18, 0x21, 0x2F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC0, 0x00, 0x08, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x08, 0x21, 0x59, 0x08, 0x00, 0x00, 0x00, 0x00
 	.byte 0xFE, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -132,14 +132,14 @@ gPokeblockSpokeblockData_08592150: @ 0x08592150
 	@ analyzed canonical ROM range 0x08592150-0x08592167
 sSpriteTemplate_08592150: @ 0x08592150
 	rodata_sprite_template 0x39D0, 0x39D0, 0x08592100, 0x08592110, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x08592168: pokeblock.s: sub_08135DCC
+	@ pret/pokeemerald-jp direct xref for 0x08592168: pokeblock.s: PrintOnPokeblockWindow
 	.globl gPokeblockSpokeblockData_08592168
 gPokeblockSpokeblockData_08592168: @ 0x08592168
 	@ analyzed canonical ROM range 0x08592168-0x0859216B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x00, 0x02, 0x03, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x0859216C: pokeblock.s: sub_081370D8
+	@ pret/pokeemerald-jp direct xref for 0x0859216C: pokeblock.s: CopyMonFavoritePokeblockName
 	.globl gPokeblockSpokeblockData_0859216C
 gPokeblockSpokeblockData_0859216C: @ 0x0859216C
 	@ analyzed canonical ROM range 0x0859216C-0x08592193
@@ -148,7 +148,7 @@ gPokeblockSpokeblockData_0859216C: @ 0x0859216C
 	.2byte 0x1401, 0x0000, 0x0000, 0x0014, 0x0002, 0x0014, 0x0000, 0x0014
 	.2byte 0x0003, 0x1400, 0x0000, 0x0014, 0x0004, 0x0000, 0x0014, 0x0014
 	.2byte 0x0005, 0x0000, 0x1400, 0x0014
-	@ pret/pokeemerald-jp direct xref for 0x08592194: pokeblock.s: sub_08135D74
+	@ pret/pokeemerald-jp direct xref for 0x08592194: pokeblock.s: HandlePokeblockCaseInitWindows
 	.globl gPokeblockSpokeblockData_08592194
 gPokeblockSpokeblockData_08592194: @ 0x08592194
 	@ analyzed canonical ROM range 0x08592194-0x085921F3
@@ -167,7 +167,7 @@ gPokeblockSpokeblockData_085921F4: @ 0x085921F4
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x1501, 0x0509, 0x0F04, 0x01C6
-	@ pret/pokeemerald-jp direct xref for 0x085921FC: pokeblock.s: sub_08135E60
+	@ pret/pokeemerald-jp direct xref for 0x085921FC: pokeblock.s: UpdatePokeblockList
 	.globl gPokeblockSpokeblockData_085921FC
 gPokeblockSpokeblockData_085921FC: @ 0x085921FC
 	@ analyzed canonical ROM range 0x085921FC-0x08592213

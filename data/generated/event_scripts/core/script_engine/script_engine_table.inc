@@ -425,7 +425,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x09D, StartWallyTutorialBattle
 	script_special_handler 0x09E, ChangePokemonNickname
 	script_special_handler 0x09F, sub_081B9150
-	script_special_handler 0x0A0, sub_08136F64
+	script_special_handler 0x0A0, GetFirstFreePokeblockSlot
 	script_special_handler 0x0A1, DoBerryBlending
 	script_special_handler 0x0A2, PlayRoulette
 	script_special_handler 0x0A3, ShouldMoveLilycoveFanClubMember
@@ -473,7 +473,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x0CD, EnterSafariMode
 	script_special_handler 0x0CE, ExitSafariMode
 	script_special_handler 0x0CF, GetPokeblockFeederInFront
-	script_special_handler 0x0D0, sub_08135958
+	script_special_handler 0x0D0, OpenPokeblockCaseOnFeeder
 	script_special_handler 0x0D1, IsMirageIslandPresent
 	script_special_handler 0x0D2, UpdateShoalTideFlag
 	script_special_handler 0x0D3, InitBirchState

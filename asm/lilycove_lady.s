@@ -1994,7 +1994,7 @@ OpenPokeblockCaseForContestLady: @ 0x0818E588
 	push {lr}
 	ldr r1, _0818E598
 	movs r0, #3
-	bl sub_08135850
+	bl OpenPokeblockCase
 	pop {r0}
 	bx r0
 	.align 2, 0

@@ -1553,7 +1553,7 @@ CB2_OpenPokeblockFromBag: @ 0x080FE440
 	push {lr}
 	ldr r1, _080FE450
 	movs r0, #0
-	bl sub_08135850
+	bl OpenPokeblockCase
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -1574,7 +1574,7 @@ Task_OpenRegisteredPokeblockCase: @ 0x080FE454
 	bl CleanupOverworldWindowsAndTilemaps
 	ldr r1, _080FE484
 	movs r0, #0
-	bl sub_08135850
+	bl OpenPokeblockCase
 	adds r0, r4, #0
 	bl DestroyTask
 _080FE478:

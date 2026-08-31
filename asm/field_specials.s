@@ -2796,7 +2796,7 @@ GetPokeblockNameByMonNature: @ 0x08139240
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _0813926C
-	bl sub_081370D8
+	bl CopyMonFavoritePokeblockName
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r1}
