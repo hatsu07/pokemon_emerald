@@ -41,8 +41,8 @@ _081D1376:
 _081D137C: .4byte 0x0203CC14
 	thumb_func_end MailboxMenu_Alloc
 
-	thumb_func_start sub_081D1380
-sub_081D1380: @ 0x081D1380
+	thumb_func_start MailboxMenu_AddWindow
+MailboxMenu_AddWindow: @ 0x081D1380
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -67,10 +67,10 @@ _081D13A4:
 	.align 2, 0
 _081D13AC: .4byte 0x0203CC14
 _081D13B0: .4byte gMenuSpecializedData_085F7AF4
-	thumb_func_end sub_081D1380
+	thumb_func_end MailboxMenu_AddWindow
 
-	thumb_func_start MoveRelearnerCursorCallback
-MoveRelearnerCursorCallback: @ 0x081D13B4
+	thumb_func_start MailboxMenu_RemoveWindow
+MailboxMenu_RemoveWindow: @ 0x081D13B4
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -91,10 +91,10 @@ MoveRelearnerCursorCallback: @ 0x081D13B4
 	bx r0
 	.align 2, 0
 _081D13E0: .4byte 0x0203CC14
-	thumb_func_end MoveRelearnerCursorCallback
+	thumb_func_end MailboxMenu_RemoveWindow
 
-	thumb_func_start sub_081D13E4
-sub_081D13E4: @ 0x081D13E4
+	thumb_func_start MailboxMenu_GetWindowId
+MailboxMenu_GetWindowId: @ 0x081D13E4
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _081D13F0
@@ -103,10 +103,10 @@ sub_081D13E4: @ 0x081D13E4
 	bx lr
 	.align 2, 0
 _081D13F0: .4byte 0x0203CC14
-	thumb_func_end sub_081D13E4
+	thumb_func_end MailboxMenu_GetWindowId
 
-	thumb_func_start sub_081D13F4
-sub_081D13F4: @ 0x081D13F4
+	thumb_func_start MailboxMenu_CreateList
+MailboxMenu_CreateList: @ 0x081D13F4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -205,7 +205,7 @@ _081D14B4: .4byte 0x0203CC14
 _081D14B8: .4byte 0x03005AEC
 _081D14BC: .4byte 0x00002CB8
 _081D14C0: .4byte 0x081D14C5
-	thumb_func_end sub_081D13F4
+	thumb_func_end MailboxMenu_CreateList
 
 	thumb_func_start MailboxMenu_MoveCursorFunc
 MailboxMenu_MoveCursorFunc: @ 0x081D14C4
@@ -510,8 +510,8 @@ _081D16EE:
 	bx r1
 	thumb_func_end ConditionGraph_TryUpdate
 
-	thumb_func_start sub_081D16F4
-sub_081D16F4: @ 0x081D16F4
+	thumb_func_start ConditionGraph_InitResetScanline
+ConditionGraph_InitResetScanline: @ 0x081D16F4
 	ldr r1, _081D1700
 	adds r0, r0, r1
 	movs r1, #0
@@ -519,7 +519,7 @@ sub_081D16F4: @ 0x081D16F4
 	bx lr
 	.align 2, 0
 _081D1700: .4byte 0x00000355
-	thumb_func_end sub_081D16F4
+	thumb_func_end ConditionGraph_InitResetScanline
 
 	thumb_func_start ConditionGraph_ResetScanline
 ConditionGraph_ResetScanline: @ 0x081D1704

@@ -2276,8 +2276,8 @@ IsRibbonAnimating: @ 0x081D0C40
 _081D0C50: .4byte 0x08007141
 	thumb_func_end IsRibbonAnimating
 
-	thumb_func_start sub_081D0C54
-sub_081D0C54: @ 0x081D0C54
+	thumb_func_start SpriteCB_WaitForRibbonAnimation
+SpriteCB_WaitForRibbonAnimation: @ 0x081D0C54
 	push {lr}
 	adds r3, r0, #0
 	adds r0, #0x3f
@@ -2308,5 +2308,5 @@ _081D0C86:
 	bx r0
 	.align 2, 0
 _081D0C8C: .4byte 0x08007141
-	thumb_func_end sub_081D0C54
+	thumb_func_end SpriteCB_WaitForRibbonAnimation
 

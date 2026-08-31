@@ -1035,12 +1035,12 @@ Mailbox_DrawMailboxMenu: @ 0x0816B41C
 	lsls r5, r5, #0x18
 	lsrs r5, r5, #0x18
 	movs r0, #0
-	bl sub_081D1380
+	bl MailboxMenu_AddWindow
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	movs r0, #1
-	bl sub_081D1380
+	bl MailboxMenu_AddWindow
 	ldr r2, _0816B47C
 	movs r0, #2
 	str r0, [sp]
@@ -1055,7 +1055,7 @@ Mailbox_DrawMailboxMenu: @ 0x0816B41C
 	bl ScheduleBgCopyTilemapToVram
 	ldr r4, _0816B480
 	adds r0, r4, #0
-	bl sub_081D13F4
+	bl MailboxMenu_CreateList
 	ldr r2, _0816B484
 	lsls r1, r5, #2
 	adds r1, r1, r5
@@ -1134,9 +1134,9 @@ _0816B4FE:
 	movs r0, #5
 	bl PlaySE
 	movs r0, #0
-	bl MoveRelearnerCursorCallback
+	bl MailboxMenu_RemoveWindow
 	movs r0, #1
-	bl MoveRelearnerCursorCallback
+	bl MailboxMenu_RemoveWindow
 	ldrb r0, [r4, #0xa]
 	adds r1, r7, #0
 	mov r2, r8
@@ -1217,9 +1217,9 @@ Mailbox_ReturnToPlayerPC: @ 0x0816B5A4
 	ldr r0, _0816B5E4
 	adds r4, r4, r0
 	movs r0, #0
-	bl MoveRelearnerCursorCallback
+	bl MailboxMenu_RemoveWindow
 	movs r0, #1
-	bl MoveRelearnerCursorCallback
+	bl MailboxMenu_RemoveWindow
 	ldrb r0, [r4, #0xa]
 	movs r1, #0
 	movs r2, #0
@@ -1246,7 +1246,7 @@ Mailbox_PrintMailOptions: @ 0x0816B5E8
 	lsls r5, r5, #0x18
 	lsrs r5, r5, #0x18
 	movs r0, #2
-	bl sub_081D1380
+	bl MailboxMenu_AddWindow
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
@@ -1777,7 +1777,7 @@ Mailbox_Cancel: @ 0x0816BA14
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	movs r0, #2
-	bl MoveRelearnerCursorCallback
+	bl MailboxMenu_RemoveWindow
 	movs r0, #0
 	movs r1, #0
 	bl DrawDialogueFrame

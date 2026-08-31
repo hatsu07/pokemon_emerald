@@ -328,7 +328,7 @@ _081662C0: .4byte 0x00007B0E
 	bl ConditionGraph_CalcPositions
 	ldr r0, [r5]
 	adds r0, r0, r4
-	bl sub_081D16F4
+	bl ConditionGraph_InitResetScanline
 	b _08166348
 	.align 2, 0
 _081662E4: .4byte 0x0203B978

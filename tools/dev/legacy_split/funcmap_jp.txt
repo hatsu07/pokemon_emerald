@@ -15444,7 +15444,7 @@ pokenav_unk_10.s
 081d0b64 pokenav_unk_10.s sub_081D0B64_jp
 081d0c1c pokenav_unk_10.s sub_081D0C1C_jp
 081d0c40 pokenav_unk_10.s sub_081D0C40_jp
-081d0c54 pokenav_unk_10.s sub_081D0C54
+081d0c54 pokenav_unk_10.s SpriteCB_WaitForRibbonAnimation
 pokenav_match_call_data.s
 081d0c90 pokenav_match_call_data.s MatchCallGetFunctionIndex
 081d0cd8 pokenav_match_call_data.s GetTrainerIdxByRematchIdx
@@ -15501,7 +15501,7 @@ pokenav_match_call_data.s
 menu_specialized.s
 081d1340 menu_specialized.s sub_081D1340_jp
 081d1380 menu_specialized.s sub_081D1380_jp
-081d13b4 menu_specialized.s MoveRelearnerCursorCallback
+081d13b4 menu_specialized.s MailboxMenu_RemoveWindow
 081d13e4 menu_specialized.s sub_081D13E4_jp
 081d13f4 menu_specialized.s sub_081D13F4_jp
 081d14c4 menu_specialized.s sub_081D14C4_jp

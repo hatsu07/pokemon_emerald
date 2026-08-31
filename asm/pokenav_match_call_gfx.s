@@ -6175,7 +6175,7 @@ _081CD998: .4byte 0x081CE579
 .LLoopedTask_OpenConditionGraphMenu_Case17:
 	bl DoConditionGraphEnterTransition
 	bl GetConditionGraphPtr
-	bl sub_081D16F4
+	bl ConditionGraph_InitResetScanline
 	b _081CD710
 .LLoopedTask_OpenConditionGraphMenu_Case18:
 	bl GetConditionGraphPtr

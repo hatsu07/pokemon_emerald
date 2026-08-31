@@ -572,7 +572,7 @@ _081D0FE8: .4byte 0x085F7A6C
 MatchCall_GetMessage_Type0: @ 0x081D0FEC
 	push {lr}
 	ldr r0, [r0, #0xc]
-	bl sub_081D103C
+	bl MatchCall_BufferCallMessageText
 	pop {r0}
 	bx r0
 	thumb_func_end MatchCall_GetMessage_Type0
@@ -586,7 +586,7 @@ MatchCall_GetMessage_Type1: @ 0x081D0FF8
 	cmp r0, #5
 	beq _081D100C
 	ldr r0, [r3, #0x10]
-	bl sub_081D103C
+	bl MatchCall_BufferCallMessageText
 	b _081D1014
 _081D100C:
 	ldr r0, [r3, #0x10]
@@ -601,7 +601,7 @@ _081D1014:
 MatchCall_GetMessage_Type2: @ 0x081D1018
 	push {lr}
 	ldr r0, [r0, #0xc]
-	bl sub_081D103C
+	bl MatchCall_BufferCallMessageText
 	pop {r0}
 	bx r0
 	thumb_func_end MatchCall_GetMessage_Type2
@@ -610,7 +610,7 @@ MatchCall_GetMessage_Type2: @ 0x081D1018
 MatchCall_GetMessage_Type4: @ 0x081D1024
 	push {lr}
 	ldr r0, [r0, #0xc]
-	bl sub_081D103C
+	bl MatchCall_BufferCallMessageText
 	pop {r0}
 	bx r0
 	thumb_func_end MatchCall_GetMessage_Type4
@@ -624,8 +624,8 @@ MatchCall_GetMessage_Type3: @ 0x081D1030
 	bx r0
 	thumb_func_end MatchCall_GetMessage_Type3
 
-	thumb_func_start sub_081D103C
-sub_081D103C: @ 0x081D103C
+	thumb_func_start MatchCall_BufferCallMessageText
+MatchCall_BufferCallMessageText: @ 0x081D103C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -675,7 +675,7 @@ _081D1086:
 	bx r0
 	.align 2, 0
 _081D1098: .4byte 0x0000FFFF
-	thumb_func_end sub_081D103C
+	thumb_func_end MatchCall_BufferCallMessageText
 
 	thumb_func_start MatchCall_BufferCallMessageTextByRematchTeam
 MatchCall_BufferCallMessageTextByRematchTeam: @ 0x081D109C
