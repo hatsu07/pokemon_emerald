@@ -550,6 +550,7 @@ gDeepSandTracksSpriteAnimByDirection: @ 0x084E5FA7
 	@ pret/pokeemerald-jp direct xref for 0x084E5FD0: event_object_movement.s: MoveCoords, MoveCoordsInDirection, Step1, Step2, Step3 (+3 more)
 	.globl gEventObjectMovementData_084E5FD0
 gEventObjectMovementData_084E5FD0:
+	.globl gMoveCoordOffsetsByDirection
 gMoveCoordOffsetsByDirection: @ 0x084E5FD0
 	@ Indexed by direction id 0-8 as signed x, y pairs.
 	.2byte  0,  0

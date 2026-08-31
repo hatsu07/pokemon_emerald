@@ -527,6 +527,7 @@ ${C_BUILD_DIR}/event_object_movement_ground_effect_jump_family.o(.text);
 ${C_BUILD_DIR}/event_object_movement_ground_effect_short_grass_hot_springs.o(.text);
 ${C_BUILD_DIR}/event_object_movement_ground_effect_dispatch.o(.text);
         ${C_BUILD_DIR}/event_object_movement_freeze_unfreeze.o(.text);
+        ${C_BUILD_DIR}/event_object_movement_ministep_steps.o(.text);
         ${ASM_BUILD_DIR}/event_object_movement_after_ground_effect_small_wrappers_before_init_figure8_sprite.o(.text);\n        ${C_BUILD_DIR}/event_object_init_figure8_sprite.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_init_figure8_sprite.o(.text);")
 replace_linker_text_placement(
     event_object_movement

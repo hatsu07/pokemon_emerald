@@ -847,6 +847,14 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_FREEZE_UNFREEZE event_object_movement_fre
         "FreezeEventObjectsExceptOne=68"
         "UnfreezeEventObject=104"
         "UnfreezeEventObjects=48")
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_MINISTEP_STEPS event_object_movement_ministep_steps
+    SYMBOL_SIZES
+        "Step1=32"
+        "Step2=36"
+        "Step3=40"
+        "Step4=36"
+        "Step8=36")
 add_agbcc_module(EVENT_OBJECT_INIT_FIGURE8_SPRITE event_object_init_figure8_sprite)
 # END MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
 
