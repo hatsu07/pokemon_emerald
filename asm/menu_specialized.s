@@ -1564,7 +1564,7 @@ _081D1EAA:
 	movs r2, #1
 	movs r3, #0xe
 	bl DrawStdFrameWithCustomTileAndPalette
-	bl sub_081D1EE0
+	bl MoveRelearnerPrintStaticWindowText
 	movs r0, #1
 	bl ScheduleBgCopyTilemapToVram
 	pop {r4, r5}
@@ -1573,8 +1573,8 @@ _081D1EAA:
 	.align 2, 0
 	thumb_func_end InitMoveRelearnerWindows
 
-	thumb_func_start sub_081D1EE0
-sub_081D1EE0: @ 0x081D1EE0
+	thumb_func_start MoveRelearnerPrintStaticWindowText
+MoveRelearnerPrintStaticWindowText: @ 0x081D1EE0
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -1682,7 +1682,7 @@ _081D1FC8: .4byte 0x085F7C6E
 _081D1FCC: .4byte 0x085F7C57
 _081D1FD0: .4byte 0x085F7C75
 _081D1FD4: .4byte 0x085F7C7A
-	thumb_func_end sub_081D1EE0
+	thumb_func_end MoveRelearnerPrintStaticWindowText
 
 	thumb_func_start LoadMoveRelearnerMovesList
 LoadMoveRelearnerMovesList: @ 0x081D1FD8
@@ -1715,8 +1715,8 @@ _081D2004:
 	bx r1
 	thumb_func_end LoadMoveRelearnerMovesList
 
-	thumb_func_start MoveRelearnerMenuLoadContestMoveDescription
-MoveRelearnerMenuLoadContestMoveDescription: @ 0x081D200C
+	thumb_func_start MoveRelearnerCursorCallback
+MoveRelearnerCursorCallback: @ 0x081D200C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1947,10 +1947,10 @@ _081D21F8: .4byte gMoveDescriptionTextIndexBase_JP
 _081D21FC: .4byte gContestCategoryNameTable
 _081D2200: .4byte gContestMoves
 _081D2204: .4byte gContestMoveEffectDescriptionTable
-	thumb_func_end MoveRelearnerMenuLoadContestMoveDescription
+	thumb_func_end MoveRelearnerCursorCallback
 
-	thumb_func_start MoveRelearnerPrintText
-MoveRelearnerPrintText: @ 0x081D2208
+	thumb_func_start MoveRelearnerPrintMessage
+MoveRelearnerPrintMessage: @ 0x081D2208
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -1983,7 +1983,7 @@ MoveRelearnerPrintText: @ 0x081D2208
 	bx r0
 	.align 2, 0
 _081D224C: .4byte 0x030030B4
-	thumb_func_end MoveRelearnerPrintText
+	thumb_func_end MoveRelearnerPrintMessage
 
 	thumb_func_start MoveRelearnerRunTextPrinters
 MoveRelearnerRunTextPrinters: @ 0x081D2250

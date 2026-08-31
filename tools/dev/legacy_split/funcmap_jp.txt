@@ -15522,8 +15522,8 @@ menu_specialized.s
 081d1e40 menu_specialized.s InitMoveRelearnerWindows
 081d1ee0 menu_specialized.s sub_081D1EE0_jp
 081d1fd8 menu_specialized.s LoadMoveRelearnerMovesList
-081d200c menu_specialized.s MoveRelearnerMenuLoadContestMoveDescription
-081d2208 menu_specialized.s MoveRelearnerPrintText
+081d200c menu_specialized.s MoveRelearnerCursorCallback
+081d2208 menu_specialized.s MoveRelearnerPrintMessage
 081d2250 menu_specialized.s MoveRelearnerRunTextPrinters
 081d2264 menu_specialized.s MoveRelearnerCreateYesNoMenu
 081d227c menu_specialized.s GetBoxOrPartyMonData

@@ -241,7 +241,7 @@ gMirageTowerData_085E7FF0: @ 0x085E7FF0
 	.4byte 0xFFFF0FA0 @ +0x0
 	.4byte gMirageTowerData_085E7FD4 + 0x14 @ +0x4
 	.4byte gMirageTowerData_085E7FD4 + 0x10 @ +0x8
-	@ pret/pokeemerald-jp direct xref for 0x085E7FFC: menu_specialized.s: MoveRelearnerMenuLoadContestMoveDescription; pokemon_summary_screen.s: PrintMoveDetails
+	@ pret/pokeemerald-jp direct xref for 0x085E7FFC: menu_specialized.s: MoveRelearnerCursorCallback; pokemon_summary_screen.s: PrintMoveDetails
 	.globl gMoveDescriptionTextIndexBase_JP
 gMoveDescriptionTextIndexBase_JP: @ 0x085E7FFC
 	@ JP fixed-width move-description indexing base. Each move id uses id * 0x38.
