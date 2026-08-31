@@ -1500,7 +1500,7 @@ _08162A0C:
 	cmp r0, #0
 	beq _08162A3C
 	ldr r4, _08162A38
-	bl GetRecordedBattleRecordMixFriendLanguage
+	bl GetRecordedBattleRecordMixFriendClass
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r0, r0, r4
@@ -1566,7 +1566,7 @@ _08162AB0: .4byte 0xFFFFFE70
 _08162AB4:
 	ldr r5, _08162AD4
 	ldr r4, _08162AD8
-	bl GetTextSpeedInRecordedBattle
+	bl GetRecordedBattleApprenticeId
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r1, r0, #1
@@ -1662,7 +1662,7 @@ _08162B64:
 	cmp r0, #0
 	beq _08162B94
 	ldr r4, _08162B90
-	bl GetRecordedBattleRecordMixFriendLanguage
+	bl GetRecordedBattleRecordMixFriendClass
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r0, r0, r4
@@ -1702,7 +1702,7 @@ _08162BC0:
 	beq _08162BF8
 	ldr r5, _08162BF0
 	ldr r4, _08162BF4
-	bl GetTextSpeedInRecordedBattle
+	bl GetRecordedBattleApprenticeId
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r1, r0, #1
@@ -1791,7 +1791,7 @@ _08162C74:
 	ands r0, r1
 	cmp r0, #0
 	beq _08162C9C
-	bl GetRecordedBattleRecordMixFriendLanguage
+	bl GetRecordedBattleRecordMixFriendClass
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	b _08162D10
@@ -1824,7 +1824,7 @@ _08162CC0:
 	cmp r0, #0
 	beq _08162CEC
 	ldr r4, _08162CE8
-	bl GetTextSpeedInRecordedBattle
+	bl GetRecordedBattleApprenticeId
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r1, r0, #1
@@ -1953,7 +1953,7 @@ _08162DB8:
 	cmp r0, #0
 	beq _08162DDC
 	adds r0, r6, #0
-	bl sub_081861C0
+	bl GetRecordedBattleRecordMixFriendName
 	b _08162E7C
 	.align 2, 0
 _08162DD4: .4byte 0x0000018F
@@ -1991,7 +1991,7 @@ _08162E0C:
 	beq _08162E44
 	ldr r5, _08162E40
 _08162E1C:
-	bl GetTextSpeedInRecordedBattle
+	bl GetRecordedBattleApprenticeId
 	adds r2, r6, r4
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18

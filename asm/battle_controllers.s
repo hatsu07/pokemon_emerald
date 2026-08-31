@@ -154,7 +154,7 @@ _08032622:
 	ands r0, r1
 	cmp r0, #0
 	bne _08032634
-	bl RecordedBattle_RestoreSavedParties
+	bl RecordedBattle_SaveParties
 _08032634:
 	ldr r0, [r4]
 	movs r1, #2

@@ -10,7 +10,7 @@ CB2_InitBattle: @ 0x080365B4
 	bl AllocateBattleResources
 	bl AllocateBattleSpritesData
 	bl AllocateMonSpritesGfx
-	bl sub_08185CDC
+	bl RecordedBattle_ClearFrontierPassFlag
 	ldr r0, _080365E8
 	ldr r1, [r0]
 	movs r0, #0x40
@@ -1390,7 +1390,7 @@ _0803712C: .4byte 0x0202207C
 _08037130: .4byte 0x02023FD6
 .LCB2_HandleStartBattle_Case15:
 	bl InitBattleControllers
-	bl sub_08184D04
+	bl RecordedBattle_SetTrainerInfo
 	ldr r2, _0803717C
 	movs r0, #0
 	strb r0, [r2, #1]
@@ -1997,7 +1997,7 @@ _0803767C: .4byte 0x02024578
 _08037680: .4byte 0x0202207C
 .LCB2_HandleStartMultiPartnerBattle_Case13:
 	bl InitBattleControllers
-	bl sub_08184D04
+	bl RecordedBattle_SetTrainerInfo
 	ldr r2, _080376A8
 	movs r0, #0
 	strb r0, [r2, #1]
@@ -3110,7 +3110,7 @@ _08037F92:
 _08037FA4: .4byte 0x020245DC
 .LCB2_HandleStartMultiBattle_Case7:
 	bl InitBattleControllers
-	bl sub_08184D04
+	bl RecordedBattle_SetTrainerInfo
 	ldr r3, _08037FF0
 	movs r0, #0
 	strb r0, [r3, #1]
@@ -4687,7 +4687,7 @@ _08038C64:
 	beq _08038C84
 	b _08038E7A
 _08038C84:
-	bl GetRecordedBattleFrontierFacility
+	bl RecordedBattle_GetFrontierPassFlag
 	ldr r2, _08038D08
 	ldr r1, _08038D0C
 	adds r2, r2, r1
@@ -6762,7 +6762,7 @@ _08039CD4:
 	ands r1, r0
 	cmp r1, #0
 	bne _08039CF2
-	bl GetRecordedBattleRecordMixFriendClass
+	bl GetBattleSceneInRecordedBattle
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08039CF2
@@ -14255,7 +14255,7 @@ _0803D9F6:
 	beq _0803DA12
 	bl TryPutBreakingNewsOnAir
 _0803DA12:
-	bl sub_0818619C
+	bl RecordedBattle_SetPlaybackFinished
 	movs r0, #3
 	bl BeginFastPaletteFade
 	movs r0, #5

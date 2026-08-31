@@ -3164,7 +3164,7 @@ _0814FB20:
 	cmp r1, #0
 	beq _0814FB40
 	ldr r4, _0814FB3C
-	bl GetBattleSceneInRecordedBattle
+	bl GetTextSpeedInRecordedBattle
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r0, r0, r4

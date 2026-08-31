@@ -91,8 +91,8 @@ _08184CFC: .4byte 0x0203C484
 _08184D00: .4byte 0x0202414C
 	thumb_func_end RecordedBattle_Init
 
-	thumb_func_start sub_08184D04
-sub_08184D04: @ 0x08184D04
+	thumb_func_start RecordedBattle_SetTrainerInfo
+RecordedBattle_SetTrainerInfo: @ 0x08184D04
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _08184D2C
 	ldrb r0, [r0]
@@ -222,7 +222,7 @@ _08184E08:
 _08184E10: .4byte 0x0203C94C
 _08184E14: .4byte 0x03005AF0
 _08184E18: .4byte gGameLanguage
-	thumb_func_end sub_08184D04
+	thumb_func_end RecordedBattle_SetTrainerInfo
 
 	thumb_func_start RecordedBattle_SetBattlerAction
 RecordedBattle_SetBattlerAction: @ 0x08184E1C
@@ -367,14 +367,14 @@ _08184F26:
 	.align 2, 0
 	thumb_func_end RecordedBattle_GetBattlerAction
 
-	thumb_func_start GetRecordedBattleApprenticeId
-GetRecordedBattleApprenticeId: @ 0x08184F30
+	thumb_func_start GetRecordedBattleMode
+GetRecordedBattleMode: @ 0x08184F30
 	ldr r0, _08184F38
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
 _08184F38: .4byte 0x0203C478
-	thumb_func_end GetRecordedBattleApprenticeId
+	thumb_func_end GetRecordedBattleMode
 
 	thumb_func_start RecordedBattle_BufferNewBattlerData
 RecordedBattle_BufferNewBattlerData: @ 0x08184F3C
@@ -1569,7 +1569,7 @@ CB2_RecordedBattleEnd: @ 0x0818586C
 	strh r1, [r0]
 	ldr r0, _081858D0
 	strh r1, [r0]
-	bl RecordedBattle_SaveParties
+	bl RecordedBattle_RestoreSavedParties
 	ldr r0, _081858D4
 	ldr r0, [r0]
 	bl SetMainCallback2
@@ -1914,7 +1914,7 @@ PlayRecordedBattle: @ 0x08185B7C
 	bl CopyRecordedBattleFromSave
 	cmp r0, #1
 	bne _08185BC6
-	bl RecordedBattle_RestoreSavedParties
+	bl RecordedBattle_SaveParties
 	adds r0, r4, #0
 	bl SetVariablesForRecordedBattle
 	ldr r0, _08185BD4
@@ -1959,14 +1959,14 @@ CB2_RecordedBattle: @ 0x08185BE4
 	.align 2, 0
 	thumb_func_end CB2_RecordedBattle
 
-	thumb_func_start GetRecordedBattleApprenticeLanguage
-GetRecordedBattleApprenticeLanguage: @ 0x08185BF8
+	thumb_func_start GetRecordedBattleFrontierFacility
+GetRecordedBattleFrontierFacility: @ 0x08185BF8
 	ldr r0, _08185C00
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
 _08185C00: .4byte 0x0203C47A
-	thumb_func_end GetRecordedBattleApprenticeLanguage
+	thumb_func_end GetRecordedBattleFrontierFacility
 
 	thumb_func_start GetRecordedBattleFronterBrainSymbol
 GetRecordedBattleFronterBrainSymbol: @ 0x08185C04
@@ -1977,8 +1977,8 @@ GetRecordedBattleFronterBrainSymbol: @ 0x08185C04
 _08185C0C: .4byte 0x0203C47B
 	thumb_func_end GetRecordedBattleFronterBrainSymbol
 
-	thumb_func_start RecordedBattle_RestoreSavedParties
-RecordedBattle_RestoreSavedParties: @ 0x08185C10
+	thumb_func_start RecordedBattle_SaveParties
+RecordedBattle_SaveParties: @ 0x08185C10
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	ldr r6, _08185C44
@@ -2009,10 +2009,10 @@ _08185C44: .4byte 0x0203C48C
 _08185C48: .4byte 0x02024190
 _08185C4C: .4byte 0x0203C6E4
 _08185C50: .4byte 0x020243E8
-	thumb_func_end RecordedBattle_RestoreSavedParties
+	thumb_func_end RecordedBattle_SaveParties
 
-	thumb_func_start RecordedBattle_SaveParties
-RecordedBattle_SaveParties: @ 0x08185C54
+	thumb_func_start RecordedBattle_RestoreSavedParties
+RecordedBattle_RestoreSavedParties: @ 0x08185C54
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	ldr r6, _08185C88
@@ -2043,7 +2043,7 @@ _08185C88: .4byte 0x02024190
 _08185C8C: .4byte 0x0203C48C
 _08185C90: .4byte 0x020243E8
 _08185C94: .4byte 0x0203C6E4
-	thumb_func_end RecordedBattle_SaveParties
+	thumb_func_end RecordedBattle_RestoreSavedParties
 
 	thumb_func_start GetActiveBattlerLinkPlayerGender
 GetActiveBattlerLinkPlayerGender: @ 0x08185C98
@@ -2086,15 +2086,15 @@ _08185CD6:
 	bx r1
 	thumb_func_end GetActiveBattlerLinkPlayerGender
 
-	thumb_func_start sub_08185CDC
-sub_08185CDC: @ 0x08185CDC
+	thumb_func_start RecordedBattle_ClearFrontierPassFlag
+RecordedBattle_ClearFrontierPassFlag: @ 0x08185CDC
 	ldr r1, _08185CE4
 	movs r0, #0
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
 _08185CE4: .4byte 0x0203C481
-	thumb_func_end sub_08185CDC
+	thumb_func_end RecordedBattle_ClearFrontierPassFlag
 
 	thumb_func_start RecordedBattle_SetFrontierPassFlagFromHword
 RecordedBattle_SetFrontierPassFlagFromHword: @ 0x08185CE8
@@ -2114,32 +2114,32 @@ RecordedBattle_SetFrontierPassFlagFromHword: @ 0x08185CE8
 _08185D00: .4byte 0x0203C481
 	thumb_func_end RecordedBattle_SetFrontierPassFlagFromHword
 
-	thumb_func_start GetRecordedBattleFrontierFacility
-GetRecordedBattleFrontierFacility: @ 0x08185D04
+	thumb_func_start RecordedBattle_GetFrontierPassFlag
+RecordedBattle_GetFrontierPassFlag: @ 0x08185D04
 	ldr r0, _08185D0C
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
 _08185D0C: .4byte 0x0203C481
-	thumb_func_end GetRecordedBattleFrontierFacility
+	thumb_func_end RecordedBattle_GetFrontierPassFlag
 
-	thumb_func_start GetRecordedBattleRecordMixFriendClass
-GetRecordedBattleRecordMixFriendClass: @ 0x08185D10
+	thumb_func_start GetBattleSceneInRecordedBattle
+GetBattleSceneInRecordedBattle: @ 0x08185D10
 	ldr r0, _08185D18
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
 _08185D18: .4byte 0x0203C482
-	thumb_func_end GetRecordedBattleRecordMixFriendClass
+	thumb_func_end GetBattleSceneInRecordedBattle
 
-	thumb_func_start GetBattleSceneInRecordedBattle
-GetBattleSceneInRecordedBattle: @ 0x08185D1C
+	thumb_func_start GetTextSpeedInRecordedBattle
+GetTextSpeedInRecordedBattle: @ 0x08185D1C
 	ldr r0, _08185D24
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
 _08185D24: .4byte 0x0203C483
-	thumb_func_end GetBattleSceneInRecordedBattle
+	thumb_func_end GetTextSpeedInRecordedBattle
 
 	thumb_func_start RecordedBattle_CopyBattlerMoves
 RecordedBattle_CopyBattlerMoves: @ 0x08185D28
@@ -2717,15 +2717,15 @@ GetAiScriptsInRecordedBattle: @ 0x08186190
 _08186198: .4byte 0x0203C488
 	thumb_func_end GetAiScriptsInRecordedBattle
 
-	thumb_func_start sub_0818619C
-sub_0818619C: @ 0x0818619C
+	thumb_func_start RecordedBattle_SetPlaybackFinished
+RecordedBattle_SetPlaybackFinished: @ 0x0818619C
 	ldr r1, _081861A4
 	movs r0, #1
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
 _081861A4: .4byte 0x0203C99C
-	thumb_func_end sub_0818619C
+	thumb_func_end RecordedBattle_SetPlaybackFinished
 
 	thumb_func_start RecordedBattle_CanStopPlayback
 RecordedBattle_CanStopPlayback: @ 0x081861A8
@@ -2744,8 +2744,8 @@ _081861B6:
 _081861BC: .4byte 0x0203C99C
 	thumb_func_end RecordedBattle_CanStopPlayback
 
-	thumb_func_start sub_081861C0
-sub_081861C0: @ 0x081861C0
+	thumb_func_start GetRecordedBattleRecordMixFriendName
+GetRecordedBattleRecordMixFriendName: @ 0x081861C0
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -2763,25 +2763,25 @@ _081861C8:
 	bx r0
 	.align 2, 0
 _081861DC: .4byte 0x0203C99D
-	thumb_func_end sub_081861C0
+	thumb_func_end GetRecordedBattleRecordMixFriendName
 
-	thumb_func_start GetRecordedBattleRecordMixFriendLanguage
-GetRecordedBattleRecordMixFriendLanguage: @ 0x081861E0
+	thumb_func_start GetRecordedBattleRecordMixFriendClass
+GetRecordedBattleRecordMixFriendClass: @ 0x081861E0
 	ldr r0, _081861E8
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
 _081861E8: .4byte 0x0203C9A5
-	thumb_func_end GetRecordedBattleRecordMixFriendLanguage
+	thumb_func_end GetRecordedBattleRecordMixFriendClass
 
-	thumb_func_start GetTextSpeedInRecordedBattle
-GetTextSpeedInRecordedBattle: @ 0x081861EC
+	thumb_func_start GetRecordedBattleApprenticeId
+GetRecordedBattleApprenticeId: @ 0x081861EC
 	ldr r0, _081861F4
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
 _081861F4: .4byte 0x0203C9A6
-	thumb_func_end GetTextSpeedInRecordedBattle
+	thumb_func_end GetRecordedBattleApprenticeId
 
 	thumb_func_start RecordedBattle_SaveBattleOutcome
 RecordedBattle_SaveBattleOutcome: @ 0x081861F8
@@ -2803,14 +2803,14 @@ GetRecordedBattleEasyChatSpeech: @ 0x0818620C
 _08186210: .4byte 0x0203C9A8
 	thumb_func_end GetRecordedBattleEasyChatSpeech
 
-	thumb_func_start sub_08186214
-sub_08186214: @ 0x08186214
+	thumb_func_start RecordedOpponentDummy
+RecordedOpponentDummy: @ 0x08186214
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_08186214
+	thumb_func_end RecordedOpponentDummy
 
-	thumb_func_start sub_08186218
-sub_08186218: @ 0x08186218
+	thumb_func_start SetControllerToRecordedOpponent
+SetControllerToRecordedOpponent: @ 0x08186218
 	ldr r1, _08186228
 	ldr r0, _0818622C
 	ldrb r0, [r0]
@@ -2823,10 +2823,10 @@ sub_08186218: @ 0x08186218
 _08186228: .4byte 0x03005AC0
 _0818622C: .4byte 0x02023D08
 _08186230: .4byte 0x08186235
-	thumb_func_end sub_08186218
+	thumb_func_end SetControllerToRecordedOpponent
 
-	thumb_func_start sub_08186234
-sub_08186234: @ 0x08186234
+	thumb_func_start RecordedOpponentBufferRunCommand
+RecordedOpponentBufferRunCommand: @ 0x08186234
 	push {lr}
 	ldr r2, _08186268
 	ldr r1, _0818626C
@@ -2863,10 +2863,10 @@ _0818627C:
 _08186280:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08186234
+	thumb_func_end RecordedOpponentBufferRunCommand
 
-	thumb_func_start sub_08186284
-sub_08186284: @ 0x08186284
+	thumb_func_start RecordedOpponentCompleteOnBattlerSpriteCallbackDummy
+RecordedOpponentCompleteOnBattlerSpriteCallbackDummy: @ 0x08186284
 	push {lr}
 	ldr r2, _081862AC
 	ldr r1, _081862B0
@@ -2892,10 +2892,10 @@ _081862AC: .4byte 0x020205AC
 _081862B0: .4byte 0x02023E88
 _081862B4: .4byte 0x02023D08
 _081862B8: .4byte 0x08007141
-	thumb_func_end sub_08186284
+	thumb_func_end RecordedOpponentCompleteOnBattlerSpriteCallbackDummy
 
-	thumb_func_start sub_081862BC
-sub_081862BC: @ 0x081862BC
+	thumb_func_start RecordedOpponentCompleteOnBankSpriteCallbackDummy2
+RecordedOpponentCompleteOnBankSpriteCallbackDummy2: @ 0x081862BC
 	push {lr}
 	ldr r2, _081862E4
 	ldr r1, _081862E8
@@ -2921,10 +2921,10 @@ _081862E4: .4byte 0x020205AC
 _081862E8: .4byte 0x02023E88
 _081862EC: .4byte 0x02023D08
 _081862F0: .4byte 0x08007141
-	thumb_func_end sub_081862BC
+	thumb_func_end RecordedOpponentCompleteOnBankSpriteCallbackDummy2
 
-	thumb_func_start sub_081862F4
-sub_081862F4: @ 0x081862F4
+	thumb_func_start RecordedOpponentFreeTrainerSpriteAfterSlide
+RecordedOpponentFreeTrainerSpriteAfterSlide: @ 0x081862F4
 	push {r4, r5, r6, lr}
 	ldr r5, _0818634C
 	ldr r6, _08186350
@@ -2971,10 +2971,10 @@ _0818634C: .4byte 0x020205AC
 _08186350: .4byte 0x02023E88
 _08186354: .4byte 0x02023D08
 _08186358: .4byte 0x08007141
-	thumb_func_end sub_081862F4
+	thumb_func_end RecordedOpponentFreeTrainerSpriteAfterSlide
 
-	thumb_func_start sub_0818635C
-sub_0818635C: @ 0x0818635C
+	thumb_func_start RecordedOpponentIntro_DelayAndEnd
+RecordedOpponentIntro_DelayAndEnd: @ 0x0818635C
 	push {r4, lr}
 	ldr r4, _0818639C
 	ldr r1, [r4]
@@ -3009,10 +3009,10 @@ _08186394:
 	.align 2, 0
 _0818639C: .4byte 0x02024174
 _081863A0: .4byte 0x02023D08
-	thumb_func_end sub_0818635C
+	thumb_func_end RecordedOpponentIntro_DelayAndEnd
 
-	thumb_func_start sub_081863A4
-sub_081863A4: @ 0x081863A4
+	thumb_func_start RecordedOpponentIntro_WaitForShinyAnimAndHealthbox
+RecordedOpponentIntro_WaitForShinyAnimAndHealthbox: @ 0x081863A4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3250,10 +3250,10 @@ _08186588: .4byte 0x02024174
 _0818658C: .4byte 0x000027F9
 _08186590: .4byte 0x03005AC0
 _08186594: .4byte 0x0818635D
-	thumb_func_end sub_081863A4
+	thumb_func_end RecordedOpponentIntro_WaitForShinyAnimAndHealthbox
 
-	thumb_func_start sub_08186598
-sub_08186598: @ 0x08186598
+	thumb_func_start RecordedOpponentIntro_TryShinyAnimShowHealthbox
+RecordedOpponentIntro_TryShinyAnimShowHealthbox: @ 0x08186598
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3717,10 +3717,10 @@ _08186964: .4byte 0x020243E8
 _08186968: .4byte 0x02024174
 _0818696C: .4byte 0x03005AC0
 _08186970: .4byte 0x081863A5
-	thumb_func_end sub_08186598
+	thumb_func_end RecordedOpponentIntro_TryShinyAnimShowHealthbox
 
-	thumb_func_start sub_08186974
-sub_08186974: @ 0x08186974
+	thumb_func_start RecordedOpponentTryShinyAnimAfterMonAnim
+RecordedOpponentTryShinyAnimAfterMonAnim: @ 0x08186974
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _081869D0
 	ldr r0, _081869D4
@@ -3806,10 +3806,10 @@ _08186A26:
 	bx r0
 	.align 2, 0
 _08186A2C: .4byte 0x000027F9
-	thumb_func_end sub_08186974
+	thumb_func_end RecordedOpponentTryShinyAnimAfterMonAnim
 
-	thumb_func_start sub_08186A30
-sub_08186A30: @ 0x08186A30
+	thumb_func_start RecordedOpponentCompleteOnHealthbarDone
+RecordedOpponentCompleteOnHealthbarDone: @ 0x08186A30
 	push {r4, r5, r6, lr}
 	ldr r6, _08186A70
 	ldrb r0, [r6]
@@ -3848,10 +3848,10 @@ _08186A7C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08186A30
+	thumb_func_end RecordedOpponentCompleteOnHealthbarDone
 
-	thumb_func_start sub_08186A84
-sub_08186A84: @ 0x08186A84
+	thumb_func_start RecordedOpponentHideHealthboxAfterMonFaint
+RecordedOpponentHideHealthboxAfterMonFaint: @ 0x08186A84
 	push {lr}
 	ldr r2, _08186AB8
 	ldr r0, _08186ABC
@@ -3881,10 +3881,10 @@ _08186AB8: .4byte 0x020205AC
 _08186ABC: .4byte 0x02023E88
 _08186AC0: .4byte 0x02023D08
 _08186AC4: .4byte 0x03005AD0
-	thumb_func_end sub_08186A84
+	thumb_func_end RecordedOpponentHideHealthboxAfterMonFaint
 
-	thumb_func_start sub_08186AC8
-sub_08186AC8: @ 0x08186AC8
+	thumb_func_start RecordedOpponentFreeMonSpriteAfterSwitchOutAnim
+RecordedOpponentFreeMonSpriteAfterSwitchOutAnim: @ 0x08186AC8
 	push {r4, r5, r6, lr}
 	ldr r0, _08186B28
 	ldr r0, [r0]
@@ -3935,10 +3935,10 @@ _08186B2C: .4byte 0x02023D08
 _08186B30: .4byte 0x02023E88
 _08186B34: .4byte 0x020205AC
 _08186B38: .4byte 0x03005AD0
-	thumb_func_end sub_08186AC8
+	thumb_func_end RecordedOpponentFreeMonSpriteAfterSwitchOutAnim
 
-	thumb_func_start sub_08186B3C
-sub_08186B3C: @ 0x08186B3C
+	thumb_func_start RecordedOpponentCompleteOnInactiveTextPrinter
+RecordedOpponentCompleteOnInactiveTextPrinter: @ 0x08186B3C
 	push {lr}
 	movs r0, #0
 	bl IsTextPrinterActive
@@ -3950,10 +3950,10 @@ _08186B4E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08186B3C
+	thumb_func_end RecordedOpponentCompleteOnInactiveTextPrinter
 
-	thumb_func_start sub_08186B54
-sub_08186B54: @ 0x08186B54
+	thumb_func_start RecordedOpponentDoHitAnimBlinkSpriteEffect
+RecordedOpponentDoHitAnimBlinkSpriteEffect: @ 0x08186B54
 	push {r4, lr}
 	ldr r1, _08186B90
 	ldr r0, _08186B94
@@ -4014,10 +4014,10 @@ _08186BCA:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08186B54
+	thumb_func_end RecordedOpponentDoHitAnimBlinkSpriteEffect
 
-	thumb_func_start sub_08186BD0
-sub_08186BD0: @ 0x08186BD0
+	thumb_func_start RecordedOpponentSwitchIn_ShowSubstitute
+RecordedOpponentSwitchIn_ShowSubstitute: @ 0x08186BD0
 	push {r4, lr}
 	ldr r2, _08186C24
 	ldr r0, _08186C28
@@ -4068,10 +4068,10 @@ _08186C30: .4byte 0x08007141
 _08186C34: .4byte 0x02024174
 _08186C38: .4byte 0x03005AC0
 _08186C3C: .4byte 0x08186C41
-	thumb_func_end sub_08186BD0
+	thumb_func_end RecordedOpponentSwitchIn_ShowSubstitute
 
-	thumb_func_start sub_08186C40
-sub_08186C40: @ 0x08186C40
+	thumb_func_start RecordedOpponentSwitchIn_HandleSoundAndEnd
+RecordedOpponentSwitchIn_HandleSoundAndEnd: @ 0x08186C40
 	push {r4, lr}
 	ldr r0, _08186CA0
 	ldr r0, [r0]
@@ -4128,10 +4128,10 @@ _08186CB0: .4byte 0x08007141
 _08186CB4: .4byte 0x080394FD
 _08186CB8: .4byte 0x030074D0
 _08186CBC: .4byte 0x0000FFFF
-	thumb_func_end sub_08186C40
+	thumb_func_end RecordedOpponentSwitchIn_HandleSoundAndEnd
 
-	thumb_func_start sub_08186CC0
-sub_08186CC0: @ 0x08186CC0
+	thumb_func_start RecordedOpponentSwitchIn_ShowHealthbox
+RecordedOpponentSwitchIn_ShowHealthbox: @ 0x08186CC0
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _08186D84
 	ldr r0, [r4]
@@ -4235,10 +4235,10 @@ _08186DA0: .4byte 0x02023D12
 _08186DA4: .4byte 0x020243E8
 _08186DA8: .4byte 0x03005AC0
 _08186DAC: .4byte 0x08186BD1
-	thumb_func_end sub_08186CC0
+	thumb_func_end RecordedOpponentSwitchIn_ShowHealthbox
 
-	thumb_func_start sub_08186DB0
-sub_08186DB0: @ 0x08186DB0
+	thumb_func_start RecordedOpponentSwitchIn_TryShinyAnim
+RecordedOpponentSwitchIn_TryShinyAnim: @ 0x08186DB0
 	push {r4, r5, r6, lr}
 	ldr r6, _08186E54
 	ldr r0, [r6]
@@ -4328,10 +4328,10 @@ _08186E68: .4byte 0x03005ADC
 _08186E6C: .4byte 0x08007141
 _08186E70: .4byte 0x03005AC0
 _08186E74: .4byte 0x08186CC1
-	thumb_func_end sub_08186DB0
+	thumb_func_end RecordedOpponentSwitchIn_TryShinyAnim
 
-	thumb_func_start sub_08186E78
-sub_08186E78: @ 0x08186E78
+	thumb_func_start RecordedOpponentCompleteOnFinishedStatusAnimation
+RecordedOpponentCompleteOnFinishedStatusAnimation: @ 0x08186E78
 	push {lr}
 	ldr r0, _08186EA0
 	ldr r2, [r0]
@@ -4354,10 +4354,10 @@ _08186E9A:
 	.align 2, 0
 _08186EA0: .4byte 0x02024174
 _08186EA4: .4byte 0x02023D08
-	thumb_func_end sub_08186E78
+	thumb_func_end RecordedOpponentCompleteOnFinishedStatusAnimation
 
-	thumb_func_start sub_08186EA8
-sub_08186EA8: @ 0x08186EA8
+	thumb_func_start RecordedOpponentCompleteOnFinishedBattleAnimation
+RecordedOpponentCompleteOnFinishedBattleAnimation: @ 0x08186EA8
 	push {lr}
 	ldr r0, _08186ED0
 	ldr r2, [r0]
@@ -4380,4 +4380,4 @@ _08186ECA:
 	.align 2, 0
 _08186ED0: .4byte 0x02024174
 _08186ED4: .4byte 0x02023D08
-	thumb_func_end sub_08186EA8
+	thumb_func_end RecordedOpponentCompleteOnFinishedBattleAnimation

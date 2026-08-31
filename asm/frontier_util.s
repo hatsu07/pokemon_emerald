@@ -3925,7 +3925,7 @@ _081A3638:
 	ands r0, r1
 	cmp r0, #0
 	beq _081A3668
-	bl GetTextSpeedInRecordedBattle
+	bl GetRecordedBattleApprenticeId
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
 	lsls r0, r3, #1
@@ -6264,7 +6264,7 @@ PrintHyphens: @ 0x081A48AC
 	ands r0, r1
 	cmp r0, #0
 	beq _081A48CC
-	bl GetRecordedBattleApprenticeLanguage
+	bl GetRecordedBattleFrontierFacility
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	b _081A48D6
@@ -6302,7 +6302,7 @@ sub_081A48F8: @ 0x081A48F8
 	ands r0, r1
 	cmp r0, #0
 	beq _081A4918
-	bl GetRecordedBattleApprenticeLanguage
+	bl GetRecordedBattleFrontierFacility
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	b _081A4922
@@ -6341,7 +6341,7 @@ CopyFrontierBrainTrainerName: @ 0x081A4944
 	ands r0, r1
 	cmp r0, #0
 	beq _081A4964
-	bl GetRecordedBattleApprenticeLanguage
+	bl GetRecordedBattleFrontierFacility
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	b _081A496E
@@ -6897,7 +6897,7 @@ CopyFrontierBrainText: @ 0x081A4D98
 	ands r0, r1
 	cmp r0, #0
 	beq _081A4DC4
-	bl GetRecordedBattleApprenticeLanguage
+	bl GetRecordedBattleFrontierFacility
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	bl GetRecordedBattleFronterBrainSymbol
