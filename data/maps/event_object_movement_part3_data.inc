@@ -1753,6 +1753,7 @@ sMovementOffsetSequence_084E6C76: @ 0x084E6C76
 	@ pret/pokeemerald-jp direct xref for 0x084E6C88: event_object_movement.s: GetJumpY
 	.globl gEventObjectMovementData_084E6C88
 gEventObjectMovementData_084E6C88:
+	.globl gMovementOffsetSequences
 gMovementOffsetSequences: @ 0x084E6C88
 	@ Signed offset sequences indexed by GetJumpY.
 	.4byte sMovementOffsetSequence_084E6C56
@@ -1761,22 +1762,26 @@ gMovementOffsetSequences: @ 0x084E6C88
 	@ pret/pokeemerald-jp direct xref for 0x084E6C94: event_object_movement.s: DoJumpSpriteMovement
 	.globl gEventObjectMovementData_084E6C94
 gEventObjectMovementData_084E6C94:
+	.globl gMovementOffsetDurations1
 gMovementOffsetDurations1: @ 0x084E6C94
 	.2byte 16, 16, 32
 	@ pret/pokeemerald-jp direct xref for 0x084E6C9A: event_object_movement.s: DoJumpSpriteMovement
 	.globl gEventObjectMovementData_084E6C9A
 gEventObjectMovementData_084E6C9A:
+	.globl gMovementOffsetShiftCounts1
 gMovementOffsetShiftCounts1: @ 0x084E6C9A
 	.byte 0, 0, 1
 	.byte 0 @ padding
 	@ pret/pokeemerald-jp direct xref for 0x084E6C9E: event_object_movement.s: DoJumpSpecialSpriteMovement
 	.globl gEventObjectMovementData_084E6C9E
 gEventObjectMovementData_084E6C9E:
+	.globl gMovementOffsetDurations2
 gMovementOffsetDurations2: @ 0x084E6C9E
 	.2byte 32, 32, 64
 	@ pret/pokeemerald-jp direct xref for 0x084E6CA4: event_object_movement.s: DoJumpSpecialSpriteMovement
 	.globl gEventObjectMovementData_084E6CA4
 gEventObjectMovementData_084E6CA4:
+	.globl gMovementOffsetShiftCounts2
 gMovementOffsetShiftCounts2: @ 0x084E6CA4
 	.byte 1, 1, 2
 	.byte 0 @ padding

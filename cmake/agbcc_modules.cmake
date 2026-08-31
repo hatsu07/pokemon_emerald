@@ -867,6 +867,14 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIGURE8_OFFSETS event_object_movement_fig
     SYMBOL_SIZES
         "GetFigure8YOffset=20"
         "GetFigure8XOffset=20")
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIGURE8_JUMP event_object_movement_figure8_jump
+    SYMBOL_SIZES
+        "AnimateSpriteInFigure8=200"
+        "GetJumpY=28"
+        "SetJumpSpriteData=32"
+        "DoJumpSpriteMovement=136"
+        "DoJumpSpecialSpriteMovement=148")
 add_agbcc_module(EVENT_OBJECT_INIT_FIGURE8_SPRITE event_object_init_figure8_sprite)
 # END MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
 
