@@ -65,8 +65,8 @@ _0814AFD8:
 	bx r0
 	thumb_func_end LinkPartnerBufferRunCommand
 
-	thumb_func_start sub_0814AFDC
-sub_0814AFDC: @ 0x0814AFDC
+	thumb_func_start LinkPartnerCompleteOnBattlerSpriteCallbackDummy
+LinkPartnerCompleteOnBattlerSpriteCallbackDummy: @ 0x0814AFDC
 	push {lr}
 	ldr r2, _0814B004
 	ldr r1, _0814B008
@@ -92,10 +92,10 @@ _0814B004: .4byte 0x020205AC
 _0814B008: .4byte 0x02023E88
 _0814B00C: .4byte 0x02023D08
 _0814B010: .4byte 0x08007141
-	thumb_func_end sub_0814AFDC
+	thumb_func_end LinkPartnerCompleteOnBattlerSpriteCallbackDummy
 
-	thumb_func_start sub_0814B014
-sub_0814B014: @ 0x0814B014
+	thumb_func_start LinkPartnerFreeTrainerSpriteAfterSlide
+LinkPartnerFreeTrainerSpriteAfterSlide: @ 0x0814B014
 	push {r4, r5, r6, lr}
 	ldr r6, _0814B06C
 	ldr r5, _0814B070
@@ -141,10 +141,10 @@ _0814B06C: .4byte 0x020205AC
 _0814B070: .4byte 0x02023E88
 _0814B074: .4byte 0x02023D08
 _0814B078: .4byte 0x08007141
-	thumb_func_end sub_0814B014
+	thumb_func_end LinkPartnerFreeTrainerSpriteAfterSlide
 
-	thumb_func_start sub_0814B07C
-sub_0814B07C: @ 0x0814B07C
+	thumb_func_start LinkPartnerIntro_DelayAndEnd
+LinkPartnerIntro_DelayAndEnd: @ 0x0814B07C
 	push {r4, lr}
 	ldr r4, _0814B0BC
 	ldr r1, [r4]
@@ -179,10 +179,10 @@ _0814B0B4:
 	.align 2, 0
 _0814B0BC: .4byte 0x02024174
 _0814B0C0: .4byte 0x02023D08
-	thumb_func_end sub_0814B07C
+	thumb_func_end LinkPartnerIntro_DelayAndEnd
 
-	thumb_func_start sub_0814B0C4
-sub_0814B0C4: @ 0x0814B0C4
+	thumb_func_start LinkPartnerIntro_WaitForHealthbox
+LinkPartnerIntro_WaitForHealthbox: @ 0x0814B0C4
 	push {r4, r5, r6, lr}
 	movs r6, #0
 	bl IsDoubleBattle
@@ -290,10 +290,10 @@ _0814B198: .4byte 0x08007141
 _0814B19C: .4byte 0x02024174
 _0814B1A0: .4byte 0x03005AC0
 _0814B1A4: .4byte 0x0814B07D
-	thumb_func_end sub_0814B0C4
+	thumb_func_end LinkPartnerIntro_WaitForHealthbox
 
-	thumb_func_start sub_0814B1A8
-sub_0814B1A8: @ 0x0814B1A8
+	thumb_func_start LinkPartnerIntro_ShowHealthbox
+LinkPartnerIntro_ShowHealthbox: @ 0x0814B1A8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -490,10 +490,10 @@ _0814B340: .4byte 0x02023D12
 _0814B344: .4byte 0x02024190
 _0814B348: .4byte 0x03005AC0
 _0814B34C: .4byte 0x0814B0C5
-	thumb_func_end sub_0814B1A8
+	thumb_func_end LinkPartnerIntro_ShowHealthbox
 
-	thumb_func_start sub_0814B350
-sub_0814B350: @ 0x0814B350
+	thumb_func_start LinkPartnerWaitForMonAnimAfterLoad
+LinkPartnerWaitForMonAnimAfterLoad: @ 0x0814B350
 	push {lr}
 	ldr r2, _0814B384
 	ldr r1, _0814B388
@@ -523,7 +523,7 @@ _0814B37E:
 _0814B384: .4byte 0x020205AC
 _0814B388: .4byte 0x02023E88
 _0814B38C: .4byte 0x02023D08
-	thumb_func_end sub_0814B350
+	thumb_func_end LinkPartnerWaitForMonAnimAfterLoad
 
 	thumb_func_start LinkPartnerHandleSwitchInAnim
 LinkPartnerHandleSwitchInAnim: @ 0x0814B390

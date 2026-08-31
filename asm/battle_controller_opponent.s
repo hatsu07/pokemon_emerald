@@ -123,8 +123,8 @@ _0805EE54: .4byte 0x02023D08
 _0805EE58: .4byte 0x08007141
 	thumb_func_end OpponentHandleChooseItem
 
-	thumb_func_start sub_0805EE5C
-sub_0805EE5C: @ 0x0805EE5C
+	thumb_func_start OpponentFreeTrainerSpriteAfterSlide
+OpponentFreeTrainerSpriteAfterSlide: @ 0x0805EE5C
 	push {r4, r5, r6, lr}
 	ldr r5, _0805EEB4
 	ldr r6, _0805EEB8
@@ -171,10 +171,10 @@ _0805EEB4: .4byte 0x020205AC
 _0805EEB8: .4byte 0x02023E88
 _0805EEBC: .4byte 0x02023D08
 _0805EEC0: .4byte 0x08007141
-	thumb_func_end sub_0805EE5C
+	thumb_func_end OpponentFreeTrainerSpriteAfterSlide
 
-	thumb_func_start sub_0805EEC4
-sub_0805EEC4: @ 0x0805EEC4
+	thumb_func_start OpponentIntro_DelayAndEnd
+OpponentIntro_DelayAndEnd: @ 0x0805EEC4
 	push {r4, lr}
 	ldr r4, _0805EF04
 	ldr r1, [r4]
@@ -209,10 +209,10 @@ _0805EEFC:
 	.align 2, 0
 _0805EF04: .4byte 0x02024174
 _0805EF08: .4byte 0x02023D08
-	thumb_func_end sub_0805EEC4
+	thumb_func_end OpponentIntro_DelayAndEnd
 
-	thumb_func_start sub_0805EF0C
-sub_0805EF0C: @ 0x0805EF0C
+	thumb_func_start OpponentIntro_WaitForShinyAnimAndHealthbox
+OpponentIntro_WaitForShinyAnimAndHealthbox: @ 0x0805EF0C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -491,10 +491,10 @@ _0805F13C: .4byte 0x02024174
 _0805F140: .4byte 0x02023D08
 _0805F144: .4byte 0x03005AC0
 _0805F148: .4byte 0x0805EEC5
-	thumb_func_end sub_0805EF0C
+	thumb_func_end OpponentIntro_WaitForShinyAnimAndHealthbox
 
-	thumb_func_start sub_0805F14C
-sub_0805F14C: @ 0x0805F14C
+	thumb_func_start OpponentIntro_TryShinyAnimShowHealthbox
+OpponentIntro_TryShinyAnimShowHealthbox: @ 0x0805F14C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -997,10 +997,10 @@ _0805F570: .4byte 0x020243E8
 _0805F574: .4byte 0x02024174
 _0805F578: .4byte 0x03005AC0
 _0805F57C: .4byte 0x0805EF0D
-	thumb_func_end sub_0805F14C
+	thumb_func_end OpponentIntro_TryShinyAnimShowHealthbox
 
-	thumb_func_start sub_0805F580
-sub_0805F580: @ 0x0805F580
+	thumb_func_start OpponentTryShinyAnimAfterMonAnim
+OpponentTryShinyAnimAfterMonAnim: @ 0x0805F580
 	push {r4, r5, lr}
 	ldr r2, _0805F63C
 	ldr r0, _0805F640
@@ -1101,10 +1101,10 @@ _0805F64C: .4byte 0x02023D12
 _0805F650: .4byte 0x020243E8
 _0805F654: .4byte 0x08007141
 _0805F658: .4byte 0x000027F9
-	thumb_func_end sub_0805F580
+	thumb_func_end OpponentTryShinyAnimAfterMonAnim
 
-	thumb_func_start sub_0805F65C
-sub_0805F65C: @ 0x0805F65C
+	thumb_func_start OpponentCompleteOnHealthbarDone
+OpponentCompleteOnHealthbarDone: @ 0x0805F65C
 	push {r4, r5, r6, lr}
 	ldr r6, _0805F69C
 	ldrb r0, [r6]
@@ -1143,7 +1143,7 @@ _0805F6A8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0805F65C
+	thumb_func_end OpponentCompleteOnHealthbarDone
 
 	thumb_func_start OpponentHandleCmd38
 OpponentHandleCmd38: @ 0x0805F6B0

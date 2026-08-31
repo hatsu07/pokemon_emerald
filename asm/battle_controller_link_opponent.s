@@ -123,8 +123,8 @@ _0806404C: .4byte 0x02023D08
 _08064050: .4byte 0x08007141
 	thumb_func_end sub_0806401C
 
-	thumb_func_start sub_08064054
-sub_08064054: @ 0x08064054
+	thumb_func_start LinkOpponentFreeTrainerSpriteAfterSlide
+LinkOpponentFreeTrainerSpriteAfterSlide: @ 0x08064054
 	push {r4, r5, r6, lr}
 	ldr r5, _080640AC
 	ldr r6, _080640B0
@@ -171,10 +171,10 @@ _080640AC: .4byte 0x020205AC
 _080640B0: .4byte 0x02023E88
 _080640B4: .4byte 0x02023D08
 _080640B8: .4byte 0x08007141
-	thumb_func_end sub_08064054
+	thumb_func_end LinkOpponentFreeTrainerSpriteAfterSlide
 
-	thumb_func_start sub_080640BC
-sub_080640BC: @ 0x080640BC
+	thumb_func_start LinkOpponentIntro_DelayAndEnd
+LinkOpponentIntro_DelayAndEnd: @ 0x080640BC
 	push {r4, lr}
 	ldr r4, _080640FC
 	ldr r1, [r4]
@@ -209,10 +209,10 @@ _080640F4:
 	.align 2, 0
 _080640FC: .4byte 0x02024174
 _08064100: .4byte 0x02023D08
-	thumb_func_end sub_080640BC
+	thumb_func_end LinkOpponentIntro_DelayAndEnd
 
-	thumb_func_start sub_08064104
-sub_08064104: @ 0x08064104
+	thumb_func_start LinkOpponentIntro_WaitForShinyAnimAndHealthbox
+LinkOpponentIntro_WaitForShinyAnimAndHealthbox: @ 0x08064104
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -465,10 +465,10 @@ _08064308: .4byte 0x000027F9
 _0806430C: .4byte 0x02023D08
 _08064310: .4byte 0x03005AC0
 _08064314: .4byte 0x080640BD
-	thumb_func_end sub_08064104
+	thumb_func_end LinkOpponentIntro_WaitForShinyAnimAndHealthbox
 
-	thumb_func_start sub_08064318
-sub_08064318: @ 0x08064318
+	thumb_func_start LinkOpponentIntro_TryShinyAnimShowHealthbox
+LinkOpponentIntro_TryShinyAnimShowHealthbox: @ 0x08064318
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -930,10 +930,10 @@ _080646D8: .4byte 0x02023D12
 _080646DC: .4byte 0x020243E8
 _080646E0: .4byte 0x03005AC0
 _080646E4: .4byte 0x08064105
-	thumb_func_end sub_08064318
+	thumb_func_end LinkOpponentIntro_TryShinyAnimShowHealthbox
 
-	thumb_func_start sub_080646E8
-sub_080646E8: @ 0x080646E8
+	thumb_func_start LinkOpponentTryShinyAnimAfterMonAnim
+LinkOpponentTryShinyAnimAfterMonAnim: @ 0x080646E8
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _08064744
 	ldr r0, _08064748
@@ -1019,7 +1019,7 @@ _0806479A:
 	bx r0
 	.align 2, 0
 _080647A0: .4byte 0x000027F9
-	thumb_func_end sub_080646E8
+	thumb_func_end LinkOpponentTryShinyAnimAfterMonAnim
 
 	thumb_func_start LinkOpponentHandleFaintingCry
 LinkOpponentHandleFaintingCry: @ 0x080647A4
