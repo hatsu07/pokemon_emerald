@@ -870,6 +870,16 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIGURE8_OFFSETS event_object_movement_fig
 
 
 
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_VIRTUAL_OBJECTS event_object_movement_virtual_objects
+    SYMBOL_SIZES
+        "DestroyVirtualObjects=60"
+        "GetVirtualObjectSpriteId=76"
+        "TurnVirtualObject=60"
+        "SetVirtualObjectGraphics=144"
+        "SetVirtualObjectInvisibility=72"
+        "IsVirtualObjectInvisible=56"
+        "SetVirtualObjectSpriteAnim=48")
 add_agbcc_module(EVENT_OBJECT_MOVEMENT_VISIBILITY event_object_movement_visibility
     SYMBOL_SIZES
         "UpdateEventObjectSpriteVisibility=244"
