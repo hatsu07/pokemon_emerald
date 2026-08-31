@@ -773,6 +773,12 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_LONG_GRASS_ZCOORD event_object_movement_l
         "InitObjectPriorityByZCoord=76"
         "ElevationToPriority=16"
         "EventObjectUpdateZCoord=84")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_SUBPRIORITY_FRONTIER event_object_movement_subpriority_frontier
+    SYMBOL_SIZES
+        "SetObjectSubpriorityByZCoord=72"
+        "EventObjectUpdateSubpriority=28"
+        "AreZCoordsCompatible=32")
+
 
 
 

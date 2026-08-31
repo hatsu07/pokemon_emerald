@@ -1591,6 +1591,8 @@ gLedgeJumpMetatileBehaviorPredicates: @ 0x084E6A68
 	.4byte MetatileBehavior_IsJumpEast
 	@ pret/pokeemerald-jp direct xref for 0x084E6A78: event_object_movement.s: SetObjectSubpriorityByZCoord
 	.globl gEventObjectMovementData_084E6A78
+	.globl gObjectSubprioritiesByZCoord
+gObjectSubprioritiesByZCoord: @ 0x084E6A78
 gEventObjectMovementData_084E6A78:
 gObjectSubpriorityOffsetsByZCoord: @ 0x084E6A78
 	@ Indexed by Z coord in SetObjectSubpriorityByZCoord.
