@@ -1024,8 +1024,8 @@ _081BB2BC: .4byte 0x03005AC0
 _081BB2C0: .4byte 0x081BAF21
 	thumb_func_end Task_GiveExpWithExpBar
 
-	thumb_func_start sub_081BB2C4
-sub_081BB2C4: @ 0x081BB2C4
+	thumb_func_start PlayerPartnerTask_LaunchLvlUpAnim
+PlayerPartnerTask_LaunchLvlUpAnim: @ 0x081BB2C4
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1071,10 +1071,10 @@ _081BB2F8:
 _081BB318: .4byte 0x03005B60
 _081BB31C: .4byte 0x02023D12
 _081BB320: .4byte 0x081BB325
-	thumb_func_end sub_081BB2C4
+	thumb_func_end PlayerPartnerTask_LaunchLvlUpAnim
 
-	thumb_func_start sub_081BB324
-sub_081BB324: @ 0x081BB324
+	thumb_func_start PlayerPartnerTask_UpdateLvlInHealthbox
+PlayerPartnerTask_UpdateLvlInHealthbox: @ 0x081BB324
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -1159,7 +1159,7 @@ _081BB3CC: .4byte 0x03005AD0
 _081BB3D0: .4byte 0x02024190
 _081BB3D4: .4byte 0x03005B60
 _081BB3D8: .4byte 0x081BB3DD
-	thumb_func_end sub_081BB324
+	thumb_func_end PlayerPartnerTask_UpdateLvlInHealthbox
 
 	thumb_func_start DestroyExpTaskAndCompleteOnInactiveTextPrinter
 DestroyExpTaskAndCompleteOnInactiveTextPrinter: @ 0x081BB3DC

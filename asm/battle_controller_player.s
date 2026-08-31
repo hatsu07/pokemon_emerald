@@ -156,8 +156,8 @@ _08057190: .4byte 0x02023E88
 _08057194: .4byte 0x02023D08
 	thumb_func_end CompleteOnBankSpritePosX_0
 
-	thumb_func_start sub_08057198
-sub_08057198: @ 0x08057198
+	thumb_func_start PlayerHandleInputChooseAction
+PlayerHandleInputChooseAction: @ 0x08057198
 	push {r4, r5, r6, r7, lr}
 	ldr r3, _080571E8
 	ldr r4, _080571EC
@@ -450,7 +450,7 @@ _080573F8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08057198
+	thumb_func_end PlayerHandleInputChooseAction
 
 	thumb_func_start UnusedEndBounceEffect
 UnusedEndBounceEffect: @ 0x08057400
@@ -3602,8 +3602,8 @@ _08058DC2:
 	.align 2, 0
 	thumb_func_end PlayerHandleCmd42
 
-	thumb_func_start sub_08058DC8
-sub_08058DC8: @ 0x08058DC8
+	thumb_func_start PlayerTask_GiveExpToMon
+PlayerTask_GiveExpToMon: @ 0x08058DC8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3780,10 +3780,10 @@ _08058F2A:
 	bx r0
 	.align 2, 0
 _08058F3C: .4byte 0x08058F41
-	thumb_func_end sub_08058DC8
+	thumb_func_end PlayerTask_GiveExpToMon
 
-	thumb_func_start sub_08058F40
-sub_08058F40: @ 0x08058F40
+	thumb_func_start PlayerTask_PrepareToGiveExpWithExpBar
+PlayerTask_PrepareToGiveExpWithExpBar: @ 0x08058F40
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -3878,10 +3878,10 @@ _08059000: .4byte 0x082F00B4
 _08059004: .4byte 0x082F0D54
 _08059008: .4byte 0x03005AD0
 _0805900C: .4byte 0x08059011
-	thumb_func_end sub_08058F40
+	thumb_func_end PlayerTask_PrepareToGiveExpWithExpBar
 
-	thumb_func_start sub_08059010
-sub_08059010: @ 0x08059010
+	thumb_func_start PlayerTask_GiveExpWithExpBar
+PlayerTask_GiveExpWithExpBar: @ 0x08059010
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4030,7 +4030,7 @@ _0805913C:
 	.align 2, 0
 _0805914C: .4byte 0x03005AC0
 _08059150: .4byte 0x08058DB1
-	thumb_func_end sub_08059010
+	thumb_func_end PlayerTask_GiveExpWithExpBar
 
 	thumb_func_start Task_LaunchLvlUpAnim
 Task_LaunchLvlUpAnim: @ 0x08059154
@@ -5055,8 +5055,8 @@ CB2_SetUpReshowBattleScreenAfterMenu: @ 0x0805996C
 _08059978: .4byte 0x080A8BC1
 	thumb_func_end CB2_SetUpReshowBattleScreenAfterMenu
 
-	thumb_func_start sub_0805997C
-sub_0805997C: @ 0x0805997C
+	thumb_func_start PlayerCompleteOnFinishedStatusAnimation
+PlayerCompleteOnFinishedStatusAnimation: @ 0x0805997C
 	push {lr}
 	ldr r0, _080599A4
 	ldr r2, [r0]
@@ -5079,10 +5079,10 @@ _0805999E:
 	.align 2, 0
 _080599A4: .4byte 0x02024174
 _080599A8: .4byte 0x02023D08
-	thumb_func_end sub_0805997C
+	thumb_func_end PlayerCompleteOnFinishedStatusAnimation
 
-	thumb_func_start sub_080599AC
-sub_080599AC: @ 0x080599AC
+	thumb_func_start PlayerCompleteOnFinishedBattleAnimation
+PlayerCompleteOnFinishedBattleAnimation: @ 0x080599AC
 	push {lr}
 	ldr r0, _080599D4
 	ldr r2, [r0]
@@ -5105,7 +5105,7 @@ _080599CE:
 	.align 2, 0
 _080599D4: .4byte 0x02024174
 _080599D8: .4byte 0x02023D08
-	thumb_func_end sub_080599AC
+	thumb_func_end PlayerCompleteOnFinishedBattleAnimation
 
 	thumb_func_start PrintLinkStandbyMsg
 PrintLinkStandbyMsg: @ 0x080599DC
@@ -9213,8 +9213,8 @@ _0805BC1C:
 	bx r0
 	thumb_func_end PlayerHandlePrintSelectionString
 
-	thumb_func_start sub_0805BC20
-sub_0805BC20: @ 0x0805BC20
+	thumb_func_start PlayerHandleChooseActionAfterDma3
+PlayerHandleChooseActionAfterDma3: @ 0x0805BC20
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -9242,7 +9242,7 @@ _0805BC50: .4byte 0x02022ACA
 _0805BC54: .4byte 0x03005AC0
 _0805BC58: .4byte 0x02023D08
 _0805BC5C: .4byte 0x08057199
-	thumb_func_end sub_0805BC20
+	thumb_func_end PlayerHandleChooseActionAfterDma3
 
 	thumb_func_start PlayerHandleChooseAction
 PlayerHandleChooseAction: @ 0x0805BC60

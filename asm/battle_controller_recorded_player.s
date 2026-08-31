@@ -886,8 +886,8 @@ _08189D88: .4byte 0x03005AC0
 _08189D8C: .4byte 0x081897CD
 	thumb_func_end Intro_TryShinyAnimShowHealthbox
 
-	thumb_func_start RecordedPlayerHandleBallThrowAnim
-RecordedPlayerHandleBallThrowAnim: @ 0x08189D90
+	thumb_func_start RecordedPlayerWaitForMonAnimAfterLoad
+RecordedPlayerWaitForMonAnimAfterLoad: @ 0x08189D90
 	push {lr}
 	ldr r2, _08189DC4
 	ldr r1, _08189DC8
@@ -917,7 +917,7 @@ _08189DBE:
 _08189DC4: .4byte 0x020205AC
 _08189DC8: .4byte 0x02023E88
 _08189DCC: .4byte 0x02023D08
-	thumb_func_end RecordedPlayerHandleBallThrowAnim
+	thumb_func_end RecordedPlayerWaitForMonAnimAfterLoad
 
 	thumb_func_start RecordedPlayerCompleteOnHealthbarDone
 RecordedPlayerCompleteOnHealthbarDone: @ 0x08189DD0
@@ -1096,8 +1096,8 @@ _08189F44: .4byte 0x020205AC
 _08189F48: .4byte 0x03005AD0
 	thumb_func_end RecordedPlayerFreeMonSpriteAfterSwitchOutAnim
 
-	thumb_func_start RecordedPlayerHandleChosenMonReturnValue
-RecordedPlayerHandleChosenMonReturnValue: @ 0x08189F4C
+	thumb_func_start RecordedPlayerCompleteOnInactiveTextPrinter
+RecordedPlayerCompleteOnInactiveTextPrinter: @ 0x08189F4C
 	push {lr}
 	movs r0, #0
 	bl IsTextPrinterActive
@@ -1109,10 +1109,10 @@ _08189F5E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end RecordedPlayerHandleChosenMonReturnValue
+	thumb_func_end RecordedPlayerCompleteOnInactiveTextPrinter
 
-	thumb_func_start RecordedPlayerHandleHitAnimation
-RecordedPlayerHandleHitAnimation: @ 0x08189F64
+	thumb_func_start RecordedPlayerDoHitAnimBlinkSpriteEffect
+RecordedPlayerDoHitAnimBlinkSpriteEffect: @ 0x08189F64
 	push {r4, lr}
 	ldr r1, _08189FA0
 	ldr r0, _08189FA4
@@ -1173,7 +1173,7 @@ _08189FDA:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end RecordedPlayerHandleHitAnimation
+	thumb_func_end RecordedPlayerDoHitAnimBlinkSpriteEffect
 
 	thumb_func_start RecordedPlayerSwitchIn_ShowSubstitute
 RecordedPlayerSwitchIn_ShowSubstitute: @ 0x08189FE0
@@ -1515,8 +1515,8 @@ _0818A2B0: .4byte 0x02023D0C
 _0818A2B4: .4byte 0x082FACB4
 	thumb_func_end RecordedPlayerBufferExecCompleted
 
-	thumb_func_start RecordedPlayerHandleGetRawMonData
-RecordedPlayerHandleGetRawMonData: @ 0x0818A2B8
+	thumb_func_start RecordedPlayerCompleteOnFinishedStatusAnimation
+RecordedPlayerCompleteOnFinishedStatusAnimation: @ 0x0818A2B8
 	push {lr}
 	ldr r0, _0818A2E0
 	ldr r2, [r0]
@@ -1539,10 +1539,10 @@ _0818A2DA:
 	.align 2, 0
 _0818A2E0: .4byte 0x02024174
 _0818A2E4: .4byte 0x02023D08
-	thumb_func_end RecordedPlayerHandleGetRawMonData
+	thumb_func_end RecordedPlayerCompleteOnFinishedStatusAnimation
 
-	thumb_func_start RecordedPlayerHandleOneReturnValue
-RecordedPlayerHandleOneReturnValue: @ 0x0818A2E8
+	thumb_func_start RecordedPlayerCompleteOnFinishedBattleAnimation
+RecordedPlayerCompleteOnFinishedBattleAnimation: @ 0x0818A2E8
 	push {lr}
 	ldr r0, _0818A310
 	ldr r2, [r0]
@@ -1565,7 +1565,7 @@ _0818A30A:
 	.align 2, 0
 _0818A310: .4byte 0x02024174
 _0818A314: .4byte 0x02023D08
-	thumb_func_end RecordedPlayerHandleOneReturnValue
+	thumb_func_end RecordedPlayerCompleteOnFinishedBattleAnimation
 
 	thumb_func_start RecordedPlayerHandleGetMonData
 RecordedPlayerHandleGetMonData: @ 0x0818A318
@@ -2559,14 +2559,14 @@ _0818AB1A:
 _0818AB34: .4byte 0x02024190
 	thumb_func_end CopyRecordedPlayerMonData
 
-	thumb_func_start RecordedPlayerHandleSuccessBallThrowAnim
-RecordedPlayerHandleSuccessBallThrowAnim: @ 0x0818AB38
+	thumb_func_start RecordedPlayerHandleGetRawMonData
+RecordedPlayerHandleGetRawMonData: @ 0x0818AB38
 	push {lr}
 	bl RecordedPlayerBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end RecordedPlayerHandleSuccessBallThrowAnim
+	thumb_func_end RecordedPlayerHandleGetRawMonData
 
 	thumb_func_start RecordedPlayerHandleSetMonData
 RecordedPlayerHandleSetMonData: @ 0x0818AB44
@@ -4836,23 +4836,23 @@ RecordedPlayerHandlePaletteFade: @ 0x0818BE7C
 	.align 2, 0
 	thumb_func_end RecordedPlayerHandlePaletteFade
 
-	thumb_func_start RecordedPlayerHandleTwoReturnValues
-RecordedPlayerHandleTwoReturnValues: @ 0x0818BE88
+	thumb_func_start RecordedPlayerHandleSuccessBallThrowAnim
+RecordedPlayerHandleSuccessBallThrowAnim: @ 0x0818BE88
 	push {lr}
 	bl RecordedPlayerBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end RecordedPlayerHandleTwoReturnValues
+	thumb_func_end RecordedPlayerHandleSuccessBallThrowAnim
 
-	thumb_func_start RecordedPlayerHandleChoosePokemon
-RecordedPlayerHandleChoosePokemon: @ 0x0818BE94
+	thumb_func_start RecordedPlayerHandleBallThrowAnim
+RecordedPlayerHandleBallThrowAnim: @ 0x0818BE94
 	push {lr}
 	bl RecordedPlayerBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end RecordedPlayerHandleChoosePokemon
+	thumb_func_end RecordedPlayerHandleBallThrowAnim
 
 	thumb_func_start RecordedPlayerHandlePause
 RecordedPlayerHandlePause: @ 0x0818BEA0
@@ -5320,14 +5320,14 @@ _0818C24E:
 _0818C254: .4byte 0x02023D08
 	thumb_func_end RecordedPlayerHandleChooseAction
 
-	thumb_func_start RecordedPlayerHandleUnknownYesNoBox
-RecordedPlayerHandleUnknownYesNoBox: @ 0x0818C258
+	thumb_func_start RecordedPlayerHandleYesNoBox
+RecordedPlayerHandleYesNoBox: @ 0x0818C258
 	push {lr}
 	bl RecordedPlayerBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end RecordedPlayerHandleUnknownYesNoBox
+	thumb_func_end RecordedPlayerHandleYesNoBox
 
 	thumb_func_start RecordedPlayerHandleChooseMove
 RecordedPlayerHandleChooseMove: @ 0x0818C264
@@ -5383,8 +5383,8 @@ RecordedPlayerHandleChooseItem: @ 0x0818C2C0
 	.align 2, 0
 	thumb_func_end RecordedPlayerHandleChooseItem
 
-	thumb_func_start RecordedPlayerHandlePlaySE
-RecordedPlayerHandlePlaySE: @ 0x0818C2CC
+	thumb_func_start RecordedPlayerHandleChoosePokemon
+RecordedPlayerHandleChoosePokemon: @ 0x0818C2CC
 	push {r4, lr}
 	ldr r4, _0818C300
 	ldrb r0, [r4]
@@ -5410,7 +5410,7 @@ RecordedPlayerHandlePlaySE: @ 0x0818C2CC
 	.align 2, 0
 _0818C300: .4byte 0x02023D08
 _0818C304: .4byte 0x02024140
-	thumb_func_end RecordedPlayerHandlePlaySE
+	thumb_func_end RecordedPlayerHandleChoosePokemon
 
 	thumb_func_start RecordedPlayerHandleCmd23
 RecordedPlayerHandleCmd23: @ 0x0818C308
@@ -5697,32 +5697,32 @@ RecordedPlayerHandleCmd32: @ 0x0818C530
 	.align 2, 0
 	thumb_func_end RecordedPlayerHandleCmd32
 
-	thumb_func_start sub_0818C53C
-sub_0818C53C: @ 0x0818C53C
+	thumb_func_start RecordedPlayerHandleTwoReturnValues
+RecordedPlayerHandleTwoReturnValues: @ 0x0818C53C
 	push {lr}
 	bl RecordedPlayerBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0818C53C
+	thumb_func_end RecordedPlayerHandleTwoReturnValues
 
-	thumb_func_start sub_0818C548
-sub_0818C548: @ 0x0818C548
+	thumb_func_start RecordedPlayerHandleChosenMonReturnValue
+RecordedPlayerHandleChosenMonReturnValue: @ 0x0818C548
 	push {lr}
 	bl RecordedPlayerBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0818C548
+	thumb_func_end RecordedPlayerHandleChosenMonReturnValue
 
-	thumb_func_start BattleControllerRecordedPlayer_RecordedPlayerHandleOneReturnValue
-BattleControllerRecordedPlayer_RecordedPlayerHandleOneReturnValue: @ 0x0818C554
+	thumb_func_start RecordedPlayerHandleOneReturnValue
+RecordedPlayerHandleOneReturnValue: @ 0x0818C554
 	push {lr}
 	bl RecordedPlayerBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end BattleControllerRecordedPlayer_RecordedPlayerHandleOneReturnValue
+	thumb_func_end RecordedPlayerHandleOneReturnValue
 
 	thumb_func_start RecordedPlayerHandleOneReturnValue_Duplicate
 RecordedPlayerHandleOneReturnValue_Duplicate: @ 0x0818C560
@@ -5733,8 +5733,8 @@ RecordedPlayerHandleOneReturnValue_Duplicate: @ 0x0818C560
 	.align 2, 0
 	thumb_func_end RecordedPlayerHandleOneReturnValue_Duplicate
 
-	thumb_func_start RecordedPlayerHandleCmd37
-RecordedPlayerHandleCmd37: @ 0x0818C56C
+	thumb_func_start RecordedPlayerHandleClearUnkVar
+RecordedPlayerHandleClearUnkVar: @ 0x0818C56C
 	push {lr}
 	ldr r2, _0818C584
 	ldrb r1, [r2]
@@ -5747,10 +5747,10 @@ RecordedPlayerHandleCmd37: @ 0x0818C56C
 	bx r0
 	.align 2, 0
 _0818C584: .4byte 0x020229C0
-	thumb_func_end RecordedPlayerHandleCmd37
+	thumb_func_end RecordedPlayerHandleClearUnkVar
 
-	thumb_func_start RecordedPlayerHandleCmd38
-RecordedPlayerHandleCmd38: @ 0x0818C588
+	thumb_func_start RecordedPlayerHandleSetUnkVar
+RecordedPlayerHandleSetUnkVar: @ 0x0818C588
 	push {lr}
 	ldr r3, _0818C5B4
 	ldr r1, _0818C5B8
@@ -5775,10 +5775,10 @@ RecordedPlayerHandleCmd38: @ 0x0818C588
 _0818C5B4: .4byte 0x020229C0
 _0818C5B8: .4byte 0x02022D08
 _0818C5BC: .4byte 0x02023D08
-	thumb_func_end RecordedPlayerHandleCmd38
+	thumb_func_end RecordedPlayerHandleSetUnkVar
 
-	thumb_func_start RecordedPlayerHandleCmd39
-RecordedPlayerHandleCmd39: @ 0x0818C5C0
+	thumb_func_start RecordedPlayerHandleClearUnkFlag
+RecordedPlayerHandleClearUnkFlag: @ 0x0818C5C0
 	push {lr}
 	ldr r2, _0818C5D4
 	ldrb r1, [r2]
@@ -5790,10 +5790,10 @@ RecordedPlayerHandleCmd39: @ 0x0818C5C0
 	bx r0
 	.align 2, 0
 _0818C5D4: .4byte 0x020229C0
-	thumb_func_end RecordedPlayerHandleCmd39
+	thumb_func_end RecordedPlayerHandleClearUnkFlag
 
-	thumb_func_start RecordedPlayerHandleCmd40
-RecordedPlayerHandleCmd40: @ 0x0818C5D8
+	thumb_func_start RecordedPlayerHandleToggleUnkFlag
+RecordedPlayerHandleToggleUnkFlag: @ 0x0818C5D8
 	push {lr}
 	ldr r3, _0818C5FC
 	ldr r1, [r3]
@@ -5812,10 +5812,10 @@ RecordedPlayerHandleCmd40: @ 0x0818C5D8
 	bx r0
 	.align 2, 0
 _0818C5FC: .4byte 0x020229C0
-	thumb_func_end RecordedPlayerHandleCmd40
+	thumb_func_end RecordedPlayerHandleToggleUnkFlag
 
-	thumb_func_start BattleControllerRecordedPlayer_RecordedPlayerHandleHitAnimation
-BattleControllerRecordedPlayer_RecordedPlayerHandleHitAnimation: @ 0x0818C600
+	thumb_func_start RecordedPlayerHandleHitAnimation
+RecordedPlayerHandleHitAnimation: @ 0x0818C600
 	push {r4, lr}
 	ldr r3, _0818C628
 	ldr r2, _0818C62C
@@ -5867,19 +5867,19 @@ _0818C65E:
 _0818C664: .4byte 0x0202415D
 _0818C668: .4byte 0x03005AC0
 _0818C66C: .4byte 0x08189F65
-	thumb_func_end BattleControllerRecordedPlayer_RecordedPlayerHandleHitAnimation
+	thumb_func_end RecordedPlayerHandleHitAnimation
 
-	thumb_func_start RecordedPlayerHandleCmd42
-RecordedPlayerHandleCmd42: @ 0x0818C670
+	thumb_func_start RecordedPlayerHandleCantSwitch
+RecordedPlayerHandleCantSwitch: @ 0x0818C670
 	push {lr}
 	bl RecordedPlayerBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end RecordedPlayerHandleCmd42
+	thumb_func_end RecordedPlayerHandleCantSwitch
 
-	thumb_func_start BattleControllerRecordedPlayer_RecordedPlayerHandlePlaySE
-BattleControllerRecordedPlayer_RecordedPlayerHandlePlaySE: @ 0x0818C67C
+	thumb_func_start RecordedPlayerHandlePlaySE
+RecordedPlayerHandlePlaySE: @ 0x0818C67C
 	push {r4, lr}
 	ldr r4, _0818C6B8
 	ldrb r0, [r4]
@@ -5911,7 +5911,7 @@ _0818C690:
 	.align 2, 0
 _0818C6B8: .4byte 0x02023D08
 _0818C6BC: .4byte 0x02022D08
-	thumb_func_end BattleControllerRecordedPlayer_RecordedPlayerHandlePlaySE
+	thumb_func_end RecordedPlayerHandlePlaySE
 
 	thumb_func_start RecordedPlayerHandlePlayFanfareOrBGM
 RecordedPlayerHandlePlayFanfareOrBGM: @ 0x0818C6C0
@@ -6643,8 +6643,8 @@ RecordedPlayerHandleResetActionMoveSelection: @ 0x0818CC98
 	.align 2, 0
 	thumb_func_end RecordedPlayerHandleResetActionMoveSelection
 
-	thumb_func_start RecordedPlayerHandleCmd55
-RecordedPlayerHandleCmd55: @ 0x0818CCA4
+	thumb_func_start RecordedPlayerHandleEndLinkBattle
+RecordedPlayerHandleEndLinkBattle: @ 0x0818CCA4
 	push {r4, lr}
 	ldr r2, _0818CCDC
 	ldr r1, _0818CCE0
@@ -6675,7 +6675,7 @@ _0818CCE0: .4byte 0x02022D08
 _0818CCE4: .4byte 0x02023D08
 _0818CCE8: .4byte 0x03005AC0
 _0818CCEC: .4byte 0x080583C1
-	thumb_func_end RecordedPlayerHandleCmd55
+	thumb_func_end RecordedPlayerHandleEndLinkBattle
 
 	thumb_func_start RecordedPlayerCmdEnd
 RecordedPlayerCmdEnd: @ 0x0818CCF0

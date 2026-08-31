@@ -891,8 +891,8 @@ _081688C8: .4byte 0x02023D08
 _081688CC: .4byte 0x08007141
 	thumb_func_end WallyHandleOneReturnValue
 
-	thumb_func_start sub_081688D0
-sub_081688D0: @ 0x081688D0
+	thumb_func_start WallyCompleteOnFinishedBattleAnimation
+WallyCompleteOnFinishedBattleAnimation: @ 0x081688D0
 	push {lr}
 	ldr r0, _081688F8
 	ldr r2, [r0]
@@ -915,7 +915,7 @@ _081688F2:
 	.align 2, 0
 _081688F8: .4byte 0x02024174
 _081688FC: .4byte 0x02023D08
-	thumb_func_end sub_081688D0
+	thumb_func_end WallyCompleteOnFinishedBattleAnimation
 
 	thumb_func_start WallyBufferExecCompleted
 WallyBufferExecCompleted: @ 0x08168900
@@ -974,8 +974,8 @@ _08168970: .4byte 0x02023D0C
 _08168974: .4byte 0x082FACB4
 	thumb_func_end WallyBufferExecCompleted
 
-	thumb_func_start sub_08168978
-sub_08168978: @ 0x08168978
+	thumb_func_start WallyCompleteOnFinishedStatusAnimation
+WallyCompleteOnFinishedStatusAnimation: @ 0x08168978
 	push {lr}
 	ldr r0, _081689A0
 	ldr r2, [r0]
@@ -998,7 +998,7 @@ _0816899A:
 	.align 2, 0
 _081689A0: .4byte 0x02024174
 _081689A4: .4byte 0x02023D08
-	thumb_func_end sub_08168978
+	thumb_func_end WallyCompleteOnFinishedStatusAnimation
 
 	thumb_func_start WallyHandleGetMonData
 WallyHandleGetMonData: @ 0x081689A8

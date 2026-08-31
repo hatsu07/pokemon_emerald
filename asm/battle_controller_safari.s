@@ -283,8 +283,8 @@ _081594C8: .4byte 0x02023D08
 _081594CC: .4byte 0x08007141
 	thumb_func_end CompleteOnHealthboxSpriteCallbackDummy
 
-	thumb_func_start SafariHandlePrintSelectionString
-SafariHandlePrintSelectionString: @ 0x081594D0
+	thumb_func_start SafariCompleteOnInactiveTextPrinter
+SafariCompleteOnInactiveTextPrinter: @ 0x081594D0
 	push {lr}
 	movs r0, #0
 	bl IsTextPrinterActive
@@ -296,7 +296,7 @@ _081594E2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end SafariHandlePrintSelectionString
+	thumb_func_end SafariCompleteOnInactiveTextPrinter
 
 	thumb_func_start CompleteWhenChosePokeblock
 CompleteWhenChosePokeblock: @ 0x081594E8
@@ -419,8 +419,8 @@ _081595CC: .4byte 0x02023D08
 _081595D0: .4byte 0x081595D5
 	thumb_func_end SafariOpenPokeblockCase
 
-	thumb_func_start sub_081595D4
-sub_081595D4: @ 0x081595D4
+	thumb_func_start SafariCompleteWhenChosePokeblock
+SafariCompleteWhenChosePokeblock: @ 0x081595D4
 	push {lr}
 	ldr r0, _08159600
 	ldr r1, [r0, #4]
@@ -446,7 +446,7 @@ _08159600: .4byte 0x03002360
 _08159604: .4byte 0x080380FD
 _08159608: .4byte 0x02037C74
 _0815960C: .4byte 0x0203CB48
-	thumb_func_end sub_081595D4
+	thumb_func_end SafariCompleteWhenChosePokeblock
 
 	thumb_func_start SafariHandleSuccessBallThrowAnim
 SafariHandleSuccessBallThrowAnim: @ 0x08159610
@@ -898,8 +898,8 @@ _08159964: .4byte 0x03005AC0
 _08159968: .4byte 0x081594D1
 	thumb_func_end SafariHandlePrintString
 
-	thumb_func_start sub_0815996C
-sub_0815996C: @ 0x0815996C
+	thumb_func_start SafariHandlePrintSelectionString
+SafariHandlePrintSelectionString: @ 0x0815996C
 	push {lr}
 	ldr r0, _08159984
 	ldrb r0, [r0]
@@ -916,10 +916,10 @@ _08159988:
 _0815998C:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0815996C
+	thumb_func_end SafariHandlePrintSelectionString
 
-	thumb_func_start sub_08159990
-sub_08159990: @ 0x08159990
+	thumb_func_start SafariHandleChooseActionAfterDma3
+SafariHandleChooseActionAfterDma3: @ 0x08159990
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -947,7 +947,7 @@ _081599C0: .4byte 0x02022ACA
 _081599C4: .4byte 0x03005AC0
 _081599C8: .4byte 0x02023D08
 _081599CC: .4byte 0x08159315
-	thumb_func_end sub_08159990
+	thumb_func_end SafariHandleChooseActionAfterDma3
 
 	thumb_func_start SafariHandleChooseAction
 SafariHandleChooseAction: @ 0x081599D0
