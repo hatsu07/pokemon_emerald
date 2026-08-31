@@ -1311,8 +1311,8 @@ _0805F7F6:
 	bx r0
 	thumb_func_end OpponentHandleHitAnimation
 
-	thumb_func_start sub_0805F7FC
-sub_0805F7FC: @ 0x0805F7FC
+	thumb_func_start OpponentSwitchIn_ShowSubstitute
+OpponentSwitchIn_ShowSubstitute: @ 0x0805F7FC
 	push {r4, lr}
 	ldr r2, _0805F850
 	ldr r0, _0805F854
@@ -1363,10 +1363,10 @@ _0805F85C: .4byte 0x08007141
 _0805F860: .4byte 0x02024174
 _0805F864: .4byte 0x03005AC0
 _0805F868: .4byte 0x0805F86D
-	thumb_func_end sub_0805F7FC
+	thumb_func_end OpponentSwitchIn_ShowSubstitute
 
-	thumb_func_start sub_0805F86C
-sub_0805F86C: @ 0x0805F86C
+	thumb_func_start OpponentSwitchIn_HandleSoundAndEnd
+OpponentSwitchIn_HandleSoundAndEnd: @ 0x0805F86C
 	push {r4, lr}
 	ldr r0, _0805F8CC
 	ldr r0, [r0]
@@ -1423,10 +1423,10 @@ _0805F8DC: .4byte 0x08007141
 _0805F8E0: .4byte 0x080394FD
 _0805F8E4: .4byte 0x030074D0
 _0805F8E8: .4byte 0x0000FFFF
-	thumb_func_end sub_0805F86C
+	thumb_func_end OpponentSwitchIn_HandleSoundAndEnd
 
-	thumb_func_start sub_0805F8EC
-sub_0805F8EC: @ 0x0805F8EC
+	thumb_func_start OpponentSwitchIn_ShowHealthbox
+OpponentSwitchIn_ShowHealthbox: @ 0x0805F8EC
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _0805F9B0
 	ldr r0, [r4]
@@ -1530,10 +1530,10 @@ _0805F9CC: .4byte 0x02023D12
 _0805F9D0: .4byte 0x020243E8
 _0805F9D4: .4byte 0x03005AC0
 _0805F9D8: .4byte 0x0805F7FD
-	thumb_func_end sub_0805F8EC
+	thumb_func_end OpponentSwitchIn_ShowHealthbox
 
-	thumb_func_start sub_0805F9DC
-sub_0805F9DC: @ 0x0805F9DC
+	thumb_func_start OpponentSwitchIn_TryShinyAnim
+OpponentSwitchIn_TryShinyAnim: @ 0x0805F9DC
 	push {r4, r5, r6, lr}
 	ldr r6, _0805FA80
 	ldr r0, [r6]
@@ -1623,7 +1623,7 @@ _0805FA94: .4byte 0x03005ADC
 _0805FA98: .4byte 0x08007141
 _0805FA9C: .4byte 0x03005AC0
 _0805FAA0: .4byte 0x0805F8ED
-	thumb_func_end sub_0805F9DC
+	thumb_func_end OpponentSwitchIn_TryShinyAnim
 
 	thumb_func_start OpponentHandleCmd37
 OpponentHandleCmd37: @ 0x0805FAA4
@@ -4120,7 +4120,7 @@ OpponentHandleSwitchInAnim: @ 0x08060F68
 	adds r3, #2
 	adds r1, r1, r3
 	ldrb r1, [r1]
-	bl sub_08060FC8
+	bl OpponentStartSendOutAnim
 	ldr r1, _08060FC0
 	ldrb r0, [r4]
 	lsls r0, r0, #2
@@ -4139,8 +4139,8 @@ _08060FC0: .4byte 0x03005AC0
 _08060FC4: .4byte 0x0805F9DD
 	thumb_func_end OpponentHandleSwitchInAnim
 
-	thumb_func_start sub_08060FC8
-sub_08060FC8: @ 0x08060FC8
+	thumb_func_start OpponentStartSendOutAnim
+OpponentStartSendOutAnim: @ 0x08060FC8
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -4320,7 +4320,7 @@ _08061148: .4byte 0x02023E88
 _0806114C: .4byte 0x020205AC
 _08061150: .4byte 0x02024188
 _08061154: .4byte 0x08007141
-	thumb_func_end sub_08060FC8
+	thumb_func_end OpponentStartSendOutAnim
 
 	thumb_func_start OpponentHandleReturnMonToBall
 OpponentHandleReturnMonToBall: @ 0x08061158
@@ -6736,7 +6736,7 @@ _08062450:
 	strb r0, [r2]
 	ldrb r0, [r7]
 	movs r1, #0
-	bl sub_08060FC8
+	bl OpponentStartSendOutAnim
 	b _080624C4
 	.align 2, 0
 _08062470: .4byte 0x02023D08
@@ -6757,7 +6757,7 @@ _08062484:
 	strb r0, [r1]
 	ldrb r0, [r7]
 	movs r1, #0
-	bl sub_08060FC8
+	bl OpponentStartSendOutAnim
 	ldrb r0, [r7]
 	movs r5, #2
 	eors r0, r5
@@ -6771,7 +6771,7 @@ _08062484:
 	strb r0, [r1]
 	ldrb r0, [r7]
 	movs r1, #0
-	bl sub_08060FC8
+	bl OpponentStartSendOutAnim
 	ldrb r0, [r7]
 	eors r0, r5
 	strb r0, [r7]

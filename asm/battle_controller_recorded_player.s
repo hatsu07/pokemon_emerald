@@ -1175,8 +1175,8 @@ _08189FDA:
 	bx r0
 	thumb_func_end RecordedPlayerHandleHitAnimation
 
-	thumb_func_start sub_08189FE0
-sub_08189FE0: @ 0x08189FE0
+	thumb_func_start RecordedPlayerSwitchIn_ShowSubstitute
+RecordedPlayerSwitchIn_ShowSubstitute: @ 0x08189FE0
 	push {r4, lr}
 	ldr r2, _0818A038
 	ldr r0, _0818A03C
@@ -1229,10 +1229,10 @@ _0818A044: .4byte 0x08007141
 _0818A048: .4byte 0x02024174
 _0818A04C: .4byte 0x03005AC0
 _0818A050: .4byte 0x0818A055
-	thumb_func_end sub_08189FE0
+	thumb_func_end RecordedPlayerSwitchIn_ShowSubstitute
 
-	thumb_func_start sub_0818A054
-sub_0818A054: @ 0x0818A054
+	thumb_func_start RecordedPlayerSwitchIn_WaitAndEnd
+RecordedPlayerSwitchIn_WaitAndEnd: @ 0x0818A054
 	push {lr}
 	ldr r0, _0818A094
 	ldr r1, [r0]
@@ -1271,10 +1271,10 @@ _0818A098: .4byte 0x02023D08
 _0818A09C: .4byte 0x020205AC
 _0818A0A0: .4byte 0x02023E88
 _0818A0A4: .4byte 0x08007141
-	thumb_func_end sub_0818A054
+	thumb_func_end RecordedPlayerSwitchIn_WaitAndEnd
 
-	thumb_func_start sub_0818A0A8
-sub_0818A0A8: @ 0x0818A0A8
+	thumb_func_start RecordedPlayerSwitchIn_ShowHealthbox
+RecordedPlayerSwitchIn_ShowHealthbox: @ 0x0818A0A8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1379,10 +1379,10 @@ _0818A18C: .4byte 0x020205AC
 _0818A190: .4byte 0x03005AD0
 _0818A194: .4byte 0x03005AC0
 _0818A198: .4byte 0x08189FE1
-	thumb_func_end sub_0818A0A8
+	thumb_func_end RecordedPlayerSwitchIn_ShowHealthbox
 
-	thumb_func_start sub_0818A19C
-sub_0818A19C: @ 0x0818A19C
+	thumb_func_start RecordedPlayerSwitchIn_TryShinyAnim
+RecordedPlayerSwitchIn_TryShinyAnim: @ 0x0818A19C
 	push {r4, r5, r6, lr}
 	ldr r6, _0818A21C
 	ldr r0, [r6]
@@ -1456,7 +1456,7 @@ _0818A230: .4byte 0x03005ADC
 _0818A234: .4byte 0x08007141
 _0818A238: .4byte 0x03005AC0
 _0818A23C: .4byte 0x0818A0A9
-	thumb_func_end sub_0818A19C
+	thumb_func_end RecordedPlayerSwitchIn_TryShinyAnim
 
 	thumb_func_start RecordedPlayerBufferExecCompleted
 RecordedPlayerBufferExecCompleted: @ 0x0818A240
@@ -3969,7 +3969,7 @@ RecordedPlayerHandleSwitchInAnim: @ 0x0818B728
 	lsls r1, r0, #9
 	adds r1, r1, r6
 	ldrb r1, [r1]
-	bl sub_0818B798
+	bl RecordedPlayerStartSendOutAnim
 	ldr r1, _0818B790
 	ldrb r0, [r5]
 	lsls r0, r0, #2
@@ -3988,8 +3988,8 @@ _0818B790: .4byte 0x03005AC0
 _0818B794: .4byte 0x0818A19D
 	thumb_func_end RecordedPlayerHandleSwitchInAnim
 
-	thumb_func_start sub_0818B798
-sub_0818B798: @ 0x0818B798
+	thumb_func_start RecordedPlayerStartSendOutAnim
+RecordedPlayerStartSendOutAnim: @ 0x0818B798
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -4159,7 +4159,7 @@ _0818B904: .4byte 0x02023E88
 _0818B908: .4byte 0x020205AC
 _0818B90C: .4byte 0x02024188
 _0818B910: .4byte 0x08007141
-	thumb_func_end sub_0818B798
+	thumb_func_end RecordedPlayerStartSendOutAnim
 
 	thumb_func_start RecordedPlayerHandleReturnMonToBall
 RecordedPlayerHandleReturnMonToBall: @ 0x0818B914
@@ -4228,8 +4228,8 @@ _0818B99C: .4byte 0x020205AC
 _0818B9A0: .4byte 0x03005AD0
 	thumb_func_end RecordedPlayerHandleReturnMonToBall
 
-	thumb_func_start sub_0818B9A4
-sub_0818B9A4: @ 0x0818B9A4
+	thumb_func_start RecordedPlayerDoSwitchOutAnimation
+RecordedPlayerDoSwitchOutAnimation: @ 0x0818B9A4
 	push {r4, r5, r6, lr}
 	ldr r6, _0818B9C4
 	ldr r4, [r6]
@@ -4300,7 +4300,7 @@ _0818BA22:
 	.align 2, 0
 _0818BA28: .4byte 0x03005AC0
 _0818BA2C: .4byte 0x08189EDD
-	thumb_func_end sub_0818B9A4
+	thumb_func_end RecordedPlayerDoSwitchOutAnimation
 
 	thumb_func_start RecordedPlayerHandleDrawTrainerPic
 RecordedPlayerHandleDrawTrainerPic: @ 0x0818BA30
@@ -6270,7 +6270,7 @@ _0818C99C:
 	strb r0, [r2]
 	ldrb r0, [r7]
 	movs r1, #0
-	bl sub_0818B798
+	bl RecordedPlayerStartSendOutAnim
 	b _0818CA20
 	.align 2, 0
 _0818C9BC: .4byte 0x02023D08
@@ -6290,7 +6290,7 @@ _0818C9CC:
 	strb r0, [r1]
 	ldrb r0, [r7]
 	movs r1, #0
-	bl sub_0818B798
+	bl RecordedPlayerStartSendOutAnim
 	ldrb r0, [r7]
 	movs r6, #2
 	eors r0, r6
@@ -6313,7 +6313,7 @@ _0818C9CC:
 	bl BattleLoadPlayerMonSpriteGfx
 	ldrb r0, [r7]
 	movs r1, #0
-	bl sub_0818B798
+	bl RecordedPlayerStartSendOutAnim
 	ldrb r0, [r7]
 	eors r0, r6
 	strb r0, [r7]
@@ -6439,8 +6439,8 @@ _0818CB18: .4byte 0x03005AC0
 _0818CB1C: .4byte 0x0818CB21
 	thumb_func_end RecordedPlayerHandleDrawPartyStatusSummary
 
-	thumb_func_start sub_0818CB20
-sub_0818CB20: @ 0x0818CB20
+	thumb_func_start RecordedPlayerEndDrawPartyStatusSummary
+RecordedPlayerEndDrawPartyStatusSummary: @ 0x0818CB20
 	push {r4, lr}
 	ldr r4, _0818CB60
 	ldr r0, [r4]
@@ -6475,7 +6475,7 @@ _0818CB58:
 	.align 2, 0
 _0818CB60: .4byte 0x02024174
 _0818CB64: .4byte 0x02023D08
-	thumb_func_end sub_0818CB20
+	thumb_func_end RecordedPlayerEndDrawPartyStatusSummary
 
 	thumb_func_start RecordedPlayerHandleHidePartyStatusSummary
 RecordedPlayerHandleHidePartyStatusSummary: @ 0x0818CB68

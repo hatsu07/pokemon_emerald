@@ -781,8 +781,8 @@ _0814B59A:
 	bx r0
 	thumb_func_end LinkPartnerHandleHitAnimation
 
-	thumb_func_start sub_0814B5A0
-sub_0814B5A0: @ 0x0814B5A0
+	thumb_func_start LinkPartnerSwitchIn_ShowSubstitute
+LinkPartnerSwitchIn_ShowSubstitute: @ 0x0814B5A0
 	push {r4, lr}
 	ldr r2, _0814B5F8
 	ldr r0, _0814B5FC
@@ -835,10 +835,10 @@ _0814B604: .4byte 0x08007141
 _0814B608: .4byte 0x02024174
 _0814B60C: .4byte 0x03005AC0
 _0814B610: .4byte 0x0814B615
-	thumb_func_end sub_0814B5A0
+	thumb_func_end LinkPartnerSwitchIn_ShowSubstitute
 
-	thumb_func_start sub_0814B614
-sub_0814B614: @ 0x0814B614
+	thumb_func_start LinkPartnerSwitchIn_WaitAndEnd
+LinkPartnerSwitchIn_WaitAndEnd: @ 0x0814B614
 	push {lr}
 	ldr r0, _0814B654
 	ldr r1, [r0]
@@ -877,10 +877,10 @@ _0814B658: .4byte 0x02023D08
 _0814B65C: .4byte 0x020205AC
 _0814B660: .4byte 0x02023E88
 _0814B664: .4byte 0x08007141
-	thumb_func_end sub_0814B614
+	thumb_func_end LinkPartnerSwitchIn_WaitAndEnd
 
-	thumb_func_start sub_0814B668
-sub_0814B668: @ 0x0814B668
+	thumb_func_start LinkPartnerSwitchIn_ShowHealthbox
+LinkPartnerSwitchIn_ShowHealthbox: @ 0x0814B668
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -985,10 +985,10 @@ _0814B74C: .4byte 0x020205AC
 _0814B750: .4byte 0x03005AD0
 _0814B754: .4byte 0x03005AC0
 _0814B758: .4byte 0x0814B5A1
-	thumb_func_end sub_0814B668
+	thumb_func_end LinkPartnerSwitchIn_ShowHealthbox
 
-	thumb_func_start sub_0814B75C
-sub_0814B75C: @ 0x0814B75C
+	thumb_func_start LinkPartnerSwitchIn_TryShinyAnim
+LinkPartnerSwitchIn_TryShinyAnim: @ 0x0814B75C
 	push {r4, r5, r6, lr}
 	ldr r6, _0814B7DC
 	ldr r0, [r6]
@@ -1062,7 +1062,7 @@ _0814B7F0: .4byte 0x03005ADC
 _0814B7F4: .4byte 0x08007141
 _0814B7F8: .4byte 0x03005AC0
 _0814B7FC: .4byte 0x0814B669
-	thumb_func_end sub_0814B75C
+	thumb_func_end LinkPartnerSwitchIn_TryShinyAnim
 
 	thumb_func_start LinkPartnerBufferExecCompleted
 LinkPartnerBufferExecCompleted: @ 0x0814B800
@@ -3834,8 +3834,8 @@ _0814CF5C: .4byte 0x020205AC
 _0814CF60: .4byte 0x03005AD0
 	thumb_func_end LinkPartnerHandleReturnMonToBall
 
-	thumb_func_start sub_0814CF64
-sub_0814CF64: @ 0x0814CF64
+	thumb_func_start LinkPartnerDoSwitchOutAnimation
+LinkPartnerDoSwitchOutAnimation: @ 0x0814CF64
 	push {r4, r5, r6, lr}
 	ldr r6, _0814CF84
 	ldr r4, [r6]
@@ -3906,7 +3906,7 @@ _0814CFE2:
 	.align 2, 0
 _0814CFE8: .4byte 0x03005AC0
 _0814CFEC: .4byte 0x0814B49D
-	thumb_func_end sub_0814CF64
+	thumb_func_end LinkPartnerDoSwitchOutAnimation
 
 	thumb_func_start LinkPartnerHandleDrawTrainerPic
 LinkPartnerHandleDrawTrainerPic: @ 0x0814CFF0
@@ -5870,8 +5870,8 @@ _0814DF54: .4byte 0x03005AC0
 _0814DF58: .4byte 0x0814DF5D
 	thumb_func_end LinkPartnerHandleDrawPartyStatusSummary
 
-	thumb_func_start sub_0814DF5C
-sub_0814DF5C: @ 0x0814DF5C
+	thumb_func_start LinkPartnerEndDrawPartyStatusSummary
+LinkPartnerEndDrawPartyStatusSummary: @ 0x0814DF5C
 	push {r4, lr}
 	ldr r4, _0814DF9C
 	ldr r0, [r4]
@@ -5906,7 +5906,7 @@ _0814DF94:
 	.align 2, 0
 _0814DF9C: .4byte 0x02024174
 _0814DFA0: .4byte 0x02023D08
-	thumb_func_end sub_0814DF5C
+	thumb_func_end LinkPartnerEndDrawPartyStatusSummary
 
 	thumb_func_start LinkPartnerHandleHidePartyStatusSummary
 LinkPartnerHandleHidePartyStatusSummary: @ 0x0814DFA4

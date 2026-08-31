@@ -7525,7 +7525,7 @@ PlayerHandleSwitchInAnim: @ 0x0805ADE8
 	lsls r1, r0, #9
 	adds r1, r1, r6
 	ldrb r1, [r1]
-	bl sub_0805AE74
+	bl PlayerStartSendOutAnim
 	ldr r1, _0805AE6C
 	ldrb r0, [r5]
 	lsls r0, r0, #2
@@ -7546,8 +7546,8 @@ _0805AE6C: .4byte 0x03005AC0
 _0805AE70: .4byte 0x08058C3D
 	thumb_func_end PlayerHandleSwitchInAnim
 
-	thumb_func_start sub_0805AE74
-sub_0805AE74: @ 0x0805AE74
+	thumb_func_start PlayerStartSendOutAnim
+PlayerStartSendOutAnim: @ 0x0805AE74
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -7717,7 +7717,7 @@ _0805AFE0: .4byte 0x02023E88
 _0805AFE4: .4byte 0x020205AC
 _0805AFE8: .4byte 0x02024188
 _0805AFEC: .4byte 0x08007141
-	thumb_func_end sub_0805AE74
+	thumb_func_end PlayerStartSendOutAnim
 
 	thumb_func_start PlayerHandleReturnMonToBall
 PlayerHandleReturnMonToBall: @ 0x0805AFF0
@@ -7786,8 +7786,8 @@ _0805B078: .4byte 0x020205AC
 _0805B07C: .4byte 0x03005AD0
 	thumb_func_end PlayerHandleReturnMonToBall
 
-	thumb_func_start sub_0805B080
-sub_0805B080: @ 0x0805B080
+	thumb_func_start PlayerDoSwitchOutAnimation
+PlayerDoSwitchOutAnimation: @ 0x0805B080
 	push {r4, r5, r6, lr}
 	ldr r6, _0805B0A0
 	ldr r4, [r6]
@@ -7858,7 +7858,7 @@ _0805B0FE:
 	.align 2, 0
 _0805B104: .4byte 0x03005AC0
 _0805B108: .4byte 0x08059355
-	thumb_func_end sub_0805B080
+	thumb_func_end PlayerDoSwitchOutAnimation
 
 	thumb_func_start PlayerHandleDrawTrainerPic
 PlayerHandleDrawTrainerPic: @ 0x0805B10C
@@ -10796,7 +10796,7 @@ _0805C8D0:
 	strb r0, [r2]
 	ldrb r0, [r7]
 	movs r1, #0
-	bl sub_0805AE74
+	bl PlayerStartSendOutAnim
 	b _0805C954
 	.align 2, 0
 _0805C8F0: .4byte 0x02023D08
@@ -10816,7 +10816,7 @@ _0805C900:
 	strb r0, [r1]
 	ldrb r0, [r7]
 	movs r1, #0
-	bl sub_0805AE74
+	bl PlayerStartSendOutAnim
 	ldrb r0, [r7]
 	movs r6, #2
 	eors r0, r6
@@ -10839,7 +10839,7 @@ _0805C900:
 	bl BattleLoadPlayerMonSpriteGfx
 	ldrb r0, [r7]
 	movs r1, #0
-	bl sub_0805AE74
+	bl PlayerStartSendOutAnim
 	ldrb r0, [r7]
 	eors r0, r6
 	strb r0, [r7]
@@ -10965,8 +10965,8 @@ _0805CA4C: .4byte 0x03005AC0
 _0805CA50: .4byte 0x0805CA55
 	thumb_func_end PlayerHandleDrawPartyStatusSummary
 
-	thumb_func_start sub_0805CA54
-sub_0805CA54: @ 0x0805CA54
+	thumb_func_start PlayerEndDrawPartyStatusSummary
+PlayerEndDrawPartyStatusSummary: @ 0x0805CA54
 	push {r4, lr}
 	ldr r4, _0805CA94
 	ldr r0, [r4]
@@ -11001,7 +11001,7 @@ _0805CA8C:
 	.align 2, 0
 _0805CA94: .4byte 0x02024174
 _0805CA98: .4byte 0x02023D08
-	thumb_func_end sub_0805CA54
+	thumb_func_end PlayerEndDrawPartyStatusSummary
 
 	thumb_func_start PlayerHandleHidePartyStatusSummary
 PlayerHandleHidePartyStatusSummary: @ 0x0805CA9C
