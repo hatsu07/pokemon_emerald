@@ -1178,8 +1178,8 @@ _0805F6EC: .4byte 0x02023D08
 _0805F6F0: .4byte 0x03005AD0
 	thumb_func_end OpponentHandleCmd38
 
-	thumb_func_start sub_0805F6F4
-sub_0805F6F4: @ 0x0805F6F4
+	thumb_func_start OpponentFreeMonSpriteAfterSwitchOutAnim
+OpponentFreeMonSpriteAfterSwitchOutAnim: @ 0x0805F6F4
 	push {r4, r5, r6, lr}
 	ldr r0, _0805F754
 	ldr r0, [r0]
@@ -1230,7 +1230,7 @@ _0805F758: .4byte 0x02023D08
 _0805F75C: .4byte 0x02023E88
 _0805F760: .4byte 0x020205AC
 _0805F764: .4byte 0x03005AD0
-	thumb_func_end sub_0805F6F4
+	thumb_func_end OpponentFreeMonSpriteAfterSwitchOutAnim
 
 	thumb_func_start OpponentHandleBallThrow
 OpponentHandleBallThrow: @ 0x0805F768

@@ -2503,8 +2503,8 @@ _080584BC: .4byte 0x02023D08
 _080584C0: .4byte 0x08007141
 	thumb_func_end PlayerHandleChosenMonReturnValue
 
-	thumb_func_start sub_080584C4
-sub_080584C4: @ 0x080584C4
+	thumb_func_start PlayerFreeTrainerSpriteAfterSlide
+PlayerFreeTrainerSpriteAfterSlide: @ 0x080584C4
 	push {r4, r5, r6, lr}
 	ldr r6, _08058520
 	ldr r5, _08058524
@@ -2553,10 +2553,10 @@ _08058524: .4byte 0x02023E88
 _08058528: .4byte 0x02023D08
 _0805852C: .4byte 0x08007141
 _08058530: .4byte 0x03005AF0
-	thumb_func_end sub_080584C4
+	thumb_func_end PlayerFreeTrainerSpriteAfterSlide
 
-	thumb_func_start sub_08058534
-sub_08058534: @ 0x08058534
+	thumb_func_start PlayerIntro_DelayAndEnd
+PlayerIntro_DelayAndEnd: @ 0x08058534
 	push {r4, lr}
 	ldr r4, _08058574
 	ldr r1, [r4]
@@ -2591,10 +2591,10 @@ _0805856C:
 	.align 2, 0
 _08058574: .4byte 0x02024174
 _08058578: .4byte 0x02023D08
-	thumb_func_end sub_08058534
+	thumb_func_end PlayerIntro_DelayAndEnd
 
-	thumb_func_start sub_0805857C
-sub_0805857C: @ 0x0805857C
+	thumb_func_start PlayerIntro_WaitForShinyAnimAndHealthbox
+PlayerIntro_WaitForShinyAnimAndHealthbox: @ 0x0805857C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2813,10 +2813,10 @@ _08058740: .4byte 0x02023D12
 _08058744: .4byte 0x02024190
 _08058748: .4byte 0x03005AC0
 _0805874C: .4byte 0x08058535
-	thumb_func_end sub_0805857C
+	thumb_func_end PlayerIntro_WaitForShinyAnimAndHealthbox
 
-	thumb_func_start sub_08058750
-sub_08058750: @ 0x08058750
+	thumb_func_start PlayerIntro_TryShinyAnimShowHealthbox
+PlayerIntro_TryShinyAnimShowHealthbox: @ 0x08058750
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3251,7 +3251,7 @@ _08058ADC: .4byte 0x02022C90
 _08058AE0: .4byte 0x02024174
 _08058AE4: .4byte 0x03005AC0
 _08058AE8: .4byte 0x0805857D
-	thumb_func_end sub_08058750
+	thumb_func_end PlayerIntro_TryShinyAnimShowHealthbox
 
 	thumb_func_start SwitchIn_CleanShinyAnimShowSubstitute
 SwitchIn_CleanShinyAnimShowSubstitute: @ 0x08058AEC
@@ -3360,8 +3360,8 @@ _08058BC8: .4byte 0x03005AC0
 _08058BCC: .4byte 0x08058BD1
 	thumb_func_end SwitchIn_CleanShinyAnimShowSubstitute
 
-	thumb_func_start sub_08058BD0
-sub_08058BD0: @ 0x08058BD0
+	thumb_func_start PlayerSwitchIn_HandleSoundAndEnd
+PlayerSwitchIn_HandleSoundAndEnd: @ 0x08058BD0
 	push {r4, lr}
 	ldr r0, _08058C24
 	ldr r0, [r0]
@@ -3408,7 +3408,7 @@ _08058C2C: .4byte 0x030074D0
 _08058C30: .4byte 0x0000FFFF
 _08058C34: .4byte 0x02023D12
 _08058C38: .4byte 0x02024190
-	thumb_func_end sub_08058BD0
+	thumb_func_end PlayerSwitchIn_HandleSoundAndEnd
 
 	thumb_func_start SwitchIn_TryShinyAnimShowHealthbox
 SwitchIn_TryShinyAnimShowHealthbox: @ 0x08058C3C
@@ -4205,8 +4205,8 @@ _080592B0: .4byte 0x03005AC0
 _080592B4: .4byte 0x08058DB1
 	thumb_func_end MoveSelectionDisplayPpString
 
-	thumb_func_start sub_080592B8
-sub_080592B8: @ 0x080592B8
+	thumb_func_start PlayerFreeMonSpriteAfterFaintAnim
+PlayerFreeMonSpriteAfterFaintAnim: @ 0x080592B8
 	push {r4, r5, r6, lr}
 	ldr r6, _0805933C
 	ldr r5, _08059340
@@ -4274,10 +4274,10 @@ _08059344: .4byte 0x02023D08
 _08059348: .4byte 0x02023D12
 _0805934C: .4byte 0x02024190
 _08059350: .4byte 0x03005AD0
-	thumb_func_end sub_080592B8
+	thumb_func_end PlayerFreeMonSpriteAfterFaintAnim
 
-	thumb_func_start sub_08059354
-sub_08059354: @ 0x08059354
+	thumb_func_start PlayerFreeMonSpriteAfterSwitchOutAnim
+PlayerFreeMonSpriteAfterSwitchOutAnim: @ 0x08059354
 	push {r4, r5, r6, lr}
 	ldr r0, _080593B0
 	ldr r0, [r0]
@@ -4326,7 +4326,7 @@ _080593B4: .4byte 0x02023D08
 _080593B8: .4byte 0x02023E88
 _080593BC: .4byte 0x020205AC
 _080593C0: .4byte 0x03005AD0
-	thumb_func_end sub_08059354
+	thumb_func_end PlayerFreeMonSpriteAfterSwitchOutAnim
 
 	thumb_func_start PlayerHandleDataTransfer
 PlayerHandleDataTransfer: @ 0x080593C4

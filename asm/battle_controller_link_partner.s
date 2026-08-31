@@ -525,8 +525,8 @@ _0814B388: .4byte 0x02023E88
 _0814B38C: .4byte 0x02023D08
 	thumb_func_end LinkPartnerWaitForMonAnimAfterLoad
 
-	thumb_func_start LinkPartnerHandleSwitchInAnim
-LinkPartnerHandleSwitchInAnim: @ 0x0814B390
+	thumb_func_start LinkPartnerCompleteOnHealthbarDone
+LinkPartnerCompleteOnHealthbarDone: @ 0x0814B390
 	push {r4, r5, r6, lr}
 	ldr r5, _0814B3D0
 	ldrb r0, [r5]
@@ -577,10 +577,10 @@ _0814B3F2:
 	.align 2, 0
 _0814B3F8: .4byte 0x02023D12
 _0814B3FC: .4byte 0x02024190
-	thumb_func_end LinkPartnerHandleSwitchInAnim
+	thumb_func_end LinkPartnerCompleteOnHealthbarDone
 
-	thumb_func_start sub_0814B400
-sub_0814B400: @ 0x0814B400
+	thumb_func_start LinkPartnerFreeMonSpriteAfterFaintAnim
+LinkPartnerFreeMonSpriteAfterFaintAnim: @ 0x0814B400
 	push {r4, r5, r6, lr}
 	ldr r6, _0814B484
 	ldr r5, _0814B488
@@ -648,10 +648,10 @@ _0814B48C: .4byte 0x02023D08
 _0814B490: .4byte 0x02023D12
 _0814B494: .4byte 0x02024190
 _0814B498: .4byte 0x03005AD0
-	thumb_func_end sub_0814B400
+	thumb_func_end LinkPartnerFreeMonSpriteAfterFaintAnim
 
-	thumb_func_start sub_0814B49C
-sub_0814B49C: @ 0x0814B49C
+	thumb_func_start LinkPartnerFreeMonSpriteAfterSwitchOutAnim
+LinkPartnerFreeMonSpriteAfterSwitchOutAnim: @ 0x0814B49C
 	push {r4, r5, r6, lr}
 	ldr r0, _0814B4F8
 	ldr r0, [r0]
@@ -700,7 +700,7 @@ _0814B4FC: .4byte 0x02023D08
 _0814B500: .4byte 0x02023E88
 _0814B504: .4byte 0x020205AC
 _0814B508: .4byte 0x03005AD0
-	thumb_func_end sub_0814B49C
+	thumb_func_end LinkPartnerFreeMonSpriteAfterSwitchOutAnim
 
 	thumb_func_start LinkPartnerHandlePlaySE
 LinkPartnerHandlePlaySE: @ 0x0814B50C
@@ -3542,8 +3542,8 @@ _0814CCE0: .4byte 0x03005AC0
 _0814CCE4: .4byte 0x0814B351
 	thumb_func_end LinkPartnerHandleLoadMonSprite
 
-	thumb_func_start sub_0814CCE8
-sub_0814CCE8: @ 0x0814CCE8
+	thumb_func_start LinkPartnerHandleSwitchInAnim
+LinkPartnerHandleSwitchInAnim: @ 0x0814CCE8
 	push {r4, r5, r6, lr}
 	ldr r5, _0814CD40
 	ldrb r0, [r5]
@@ -3575,7 +3575,7 @@ sub_0814CCE8: @ 0x0814CCE8
 	lsls r1, r0, #9
 	adds r1, r1, r6
 	ldrb r1, [r1]
-	bl sub_0814CD58
+	bl LinkPartnerStartSendOutAnim
 	ldr r1, _0814CD50
 	ldrb r0, [r5]
 	lsls r0, r0, #2
@@ -3592,10 +3592,10 @@ _0814CD48: .4byte 0x02023D12
 _0814CD4C: .4byte 0x02024190
 _0814CD50: .4byte 0x03005AC0
 _0814CD54: .4byte 0x0814B75D
-	thumb_func_end sub_0814CCE8
+	thumb_func_end LinkPartnerHandleSwitchInAnim
 
-	thumb_func_start sub_0814CD58
-sub_0814CD58: @ 0x0814CD58
+	thumb_func_start LinkPartnerStartSendOutAnim
+LinkPartnerStartSendOutAnim: @ 0x0814CD58
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -3765,7 +3765,7 @@ _0814CEC4: .4byte 0x02023E88
 _0814CEC8: .4byte 0x020205AC
 _0814CECC: .4byte 0x02024188
 _0814CED0: .4byte 0x08007141
-	thumb_func_end sub_0814CD58
+	thumb_func_end LinkPartnerStartSendOutAnim
 
 	thumb_func_start LinkPartnerHandleReturnMonToBall
 LinkPartnerHandleReturnMonToBall: @ 0x0814CED4
@@ -5648,8 +5648,8 @@ _0814DD84: .4byte 0x03005AC0
 _0814DD88: .4byte 0x0814AF6D
 	thumb_func_end LinkPartnerHandleIntroTrainerBallThrow
 
-	thumb_func_start sub_0814DD8C
-sub_0814DD8C: @ 0x0814DD8C
+	thumb_func_start LinkPartnerTask_StartSendOutAnim
+LinkPartnerTask_StartSendOutAnim: @ 0x0814DD8C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5701,7 +5701,7 @@ _0814DDD8:
 	strb r0, [r2]
 	ldrb r0, [r7]
 	movs r1, #0
-	bl sub_0814CD58
+	bl LinkPartnerStartSendOutAnim
 	b _0814DE5C
 	.align 2, 0
 _0814DDF8: .4byte 0x02023D08
@@ -5721,7 +5721,7 @@ _0814DE08:
 	strb r0, [r1]
 	ldrb r0, [r7]
 	movs r1, #0
-	bl sub_0814CD58
+	bl LinkPartnerStartSendOutAnim
 	ldrb r0, [r7]
 	movs r6, #2
 	eors r0, r6
@@ -5744,7 +5744,7 @@ _0814DE08:
 	bl BattleLoadPlayerMonSpriteGfx
 	ldrb r0, [r7]
 	movs r1, #0
-	bl sub_0814CD58
+	bl LinkPartnerStartSendOutAnim
 	ldrb r0, [r7]
 	eors r0, r6
 	strb r0, [r7]
@@ -5774,7 +5774,7 @@ _0814DE88: .4byte 0x02024190
 _0814DE8C: .4byte 0x03005AC0
 _0814DE90: .4byte 0x02023D08
 _0814DE94: .4byte 0x0814B1A9
-	thumb_func_end sub_0814DD8C
+	thumb_func_end LinkPartnerTask_StartSendOutAnim
 
 	thumb_func_start LinkPartnerHandleDrawPartyStatusSummary
 LinkPartnerHandleDrawPartyStatusSummary: @ 0x0814DE98

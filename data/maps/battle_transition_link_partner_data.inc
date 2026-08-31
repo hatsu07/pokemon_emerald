@@ -1005,7 +1005,7 @@ sLinkPartnerBufferCommands: @ 0x085A9544
 	.4byte LinkPartnerHandleSetMonData
 	.4byte LinkPartnerHandleSetRawMonData
 	.4byte LinkPartnerHandleLoadMonSprite
-	.4byte sub_0814CCE8
+	.4byte LinkPartnerHandleSwitchInAnim
 	.4byte LinkPartnerHandleReturnMonToBall
 	.4byte LinkPartnerHandleDrawTrainerPic
 	.4byte LinkPartnerHandleTrainerSlide

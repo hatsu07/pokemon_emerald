@@ -65,8 +65,8 @@ _081896E0:
 	bx r0
 	thumb_func_end RecordedPlayerBufferRunCommand
 
-	thumb_func_start sub_081896E4
-sub_081896E4: @ 0x081896E4
+	thumb_func_start RecordedPlayerCompleteOnBattlerSpriteCallbackDummy
+RecordedPlayerCompleteOnBattlerSpriteCallbackDummy: @ 0x081896E4
 	push {lr}
 	ldr r2, _0818970C
 	ldr r1, _08189710
@@ -92,10 +92,10 @@ _0818970C: .4byte 0x020205AC
 _08189710: .4byte 0x02023E88
 _08189714: .4byte 0x02023D08
 _08189718: .4byte 0x08007141
-	thumb_func_end sub_081896E4
+	thumb_func_end RecordedPlayerCompleteOnBattlerSpriteCallbackDummy
 
-	thumb_func_start sub_0818971C
-sub_0818971C: @ 0x0818971C
+	thumb_func_start RecordedPlayerFreeTrainerSpriteAfterSlide
+RecordedPlayerFreeTrainerSpriteAfterSlide: @ 0x0818971C
 	push {r4, r5, r6, lr}
 	ldr r6, _08189774
 	ldr r5, _08189778
@@ -141,10 +141,10 @@ _08189774: .4byte 0x020205AC
 _08189778: .4byte 0x02023E88
 _0818977C: .4byte 0x02023D08
 _08189780: .4byte 0x08007141
-	thumb_func_end sub_0818971C
+	thumb_func_end RecordedPlayerFreeTrainerSpriteAfterSlide
 
-	thumb_func_start sub_08189784
-sub_08189784: @ 0x08189784
+	thumb_func_start RecordedPlayerIntro_DelayAndEnd
+RecordedPlayerIntro_DelayAndEnd: @ 0x08189784
 	push {r4, lr}
 	ldr r4, _081897C4
 	ldr r1, [r4]
@@ -179,7 +179,7 @@ _081897BC:
 	.align 2, 0
 _081897C4: .4byte 0x02024174
 _081897C8: .4byte 0x02023D08
-	thumb_func_end sub_08189784
+	thumb_func_end RecordedPlayerIntro_DelayAndEnd
 
 	thumb_func_start Intro_WaitForShinyAnimAndHealthbox
 Intro_WaitForShinyAnimAndHealthbox: @ 0x081897CC
@@ -919,8 +919,8 @@ _08189DC8: .4byte 0x02023E88
 _08189DCC: .4byte 0x02023D08
 	thumb_func_end RecordedPlayerHandleBallThrowAnim
 
-	thumb_func_start sub_08189DD0
-sub_08189DD0: @ 0x08189DD0
+	thumb_func_start RecordedPlayerCompleteOnHealthbarDone
+RecordedPlayerCompleteOnHealthbarDone: @ 0x08189DD0
 	push {r4, r5, r6, lr}
 	ldr r5, _08189E10
 	ldrb r0, [r5]
@@ -971,10 +971,10 @@ _08189E32:
 	.align 2, 0
 _08189E38: .4byte 0x02023D12
 _08189E3C: .4byte 0x02024190
-	thumb_func_end sub_08189DD0
+	thumb_func_end RecordedPlayerCompleteOnHealthbarDone
 
-	thumb_func_start sub_08189E40
-sub_08189E40: @ 0x08189E40
+	thumb_func_start RecordedPlayerFreeMonSpriteAfterFaintAnim
+RecordedPlayerFreeMonSpriteAfterFaintAnim: @ 0x08189E40
 	push {r4, r5, r6, lr}
 	ldr r6, _08189EC4
 	ldr r5, _08189EC8
@@ -1042,10 +1042,10 @@ _08189ECC: .4byte 0x02023D08
 _08189ED0: .4byte 0x02023D12
 _08189ED4: .4byte 0x02024190
 _08189ED8: .4byte 0x03005AD0
-	thumb_func_end sub_08189E40
+	thumb_func_end RecordedPlayerFreeMonSpriteAfterFaintAnim
 
-	thumb_func_start sub_08189EDC
-sub_08189EDC: @ 0x08189EDC
+	thumb_func_start RecordedPlayerFreeMonSpriteAfterSwitchOutAnim
+RecordedPlayerFreeMonSpriteAfterSwitchOutAnim: @ 0x08189EDC
 	push {r4, r5, r6, lr}
 	ldr r0, _08189F38
 	ldr r0, [r0]
@@ -1094,7 +1094,7 @@ _08189F3C: .4byte 0x02023D08
 _08189F40: .4byte 0x02023E88
 _08189F44: .4byte 0x020205AC
 _08189F48: .4byte 0x03005AD0
-	thumb_func_end sub_08189EDC
+	thumb_func_end RecordedPlayerFreeMonSpriteAfterSwitchOutAnim
 
 	thumb_func_start RecordedPlayerHandleChosenMonReturnValue
 RecordedPlayerHandleChosenMonReturnValue: @ 0x08189F4C
@@ -6217,8 +6217,8 @@ _0818C948: .4byte 0x03005AC0
 _0818C94C: .4byte 0x08189675
 	thumb_func_end RecordedPlayerHandleIntroTrainerBallThrow
 
-	thumb_func_start sub_0818C950
-sub_0818C950: @ 0x0818C950
+	thumb_func_start RecordedPlayerTask_StartSendOutAnim
+RecordedPlayerTask_StartSendOutAnim: @ 0x0818C950
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -6343,7 +6343,7 @@ _0818CA4C: .4byte 0x02024190
 _0818CA50: .4byte 0x03005AC0
 _0818CA54: .4byte 0x02023D08
 _0818CA58: .4byte 0x08189A6D
-	thumb_func_end sub_0818C950
+	thumb_func_end RecordedPlayerTask_StartSendOutAnim
 
 	thumb_func_start RecordedPlayerHandleDrawPartyStatusSummary
 RecordedPlayerHandleDrawPartyStatusSummary: @ 0x0818CA5C

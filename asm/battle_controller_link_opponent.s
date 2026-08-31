@@ -1096,8 +1096,8 @@ _08064834: .4byte 0x02023D08
 _08064838: .4byte 0x03005AD0
 	thumb_func_end HideHealthboxAfterMonFaint
 
-	thumb_func_start sub_0806483C
-sub_0806483C: @ 0x0806483C
+	thumb_func_start LinkOpponentFreeMonSpriteAfterSwitchOutAnim
+LinkOpponentFreeMonSpriteAfterSwitchOutAnim: @ 0x0806483C
 	push {r4, r5, r6, lr}
 	ldr r0, _0806489C
 	ldr r0, [r0]
@@ -1148,10 +1148,10 @@ _080648A0: .4byte 0x02023D08
 _080648A4: .4byte 0x02023E88
 _080648A8: .4byte 0x020205AC
 _080648AC: .4byte 0x03005AD0
-	thumb_func_end sub_0806483C
+	thumb_func_end LinkOpponentFreeMonSpriteAfterSwitchOutAnim
 
-	thumb_func_start sub_080648B0
-sub_080648B0: @ 0x080648B0
+	thumb_func_start LinkOpponentCompleteOnInactiveTextPrinter
+LinkOpponentCompleteOnInactiveTextPrinter: @ 0x080648B0
 	push {lr}
 	movs r0, #0
 	bl IsTextPrinterActive
@@ -1163,10 +1163,10 @@ _080648C2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080648B0
+	thumb_func_end LinkOpponentCompleteOnInactiveTextPrinter
 
-	thumb_func_start sub_080648C8
-sub_080648C8: @ 0x080648C8
+	thumb_func_start LinkOpponentDoHitAnimBlinkSpriteEffect
+LinkOpponentDoHitAnimBlinkSpriteEffect: @ 0x080648C8
 	push {r4, lr}
 	ldr r1, _08064904
 	ldr r0, _08064908
@@ -1227,7 +1227,7 @@ _0806493E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080648C8
+	thumb_func_end LinkOpponentDoHitAnimBlinkSpriteEffect
 
 	thumb_func_start LinkOpponentSwitchIn_ShowSubstitute
 LinkOpponentSwitchIn_ShowSubstitute: @ 0x08064944
