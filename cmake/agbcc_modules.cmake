@@ -885,6 +885,15 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_LEVITATE_TASK event_object_movement_levit
         "ApplyLevitateMovement=96"
         "DestroyLevitateMovementTask=48")
 
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_FREEZE_FLY event_object_movement_freeze_fly
+    SYMBOL_SIZES
+        "FreezeObjectEventsExceptTwo=76"
+        "MovementAction_FlyUp_Step0=16"
+        "MovementAction_FlyUp_Step1=36"
+        "MovementAction_FlyDown_Step0=20"
+        "MovementAction_FlyDown_Step1=28"
+        "MovementAction_Finish=4")
+
 add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIELD_EFFECT_OBJECT_HELPERS event_object_movement_field_effect_object_helpers
     SYMBOL_SIZES
         "StartFieldEffectForObjectEvent=40"
