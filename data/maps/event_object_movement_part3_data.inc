@@ -1611,17 +1611,21 @@ gEventObjectMovementData_084E6A98:
 gObjectPrioritiesByZCoord: @ 0x084E6A98
 	.byte 1, 1, 1, 1, 2, 1, 2, 1
 	.byte 2, 1, 2, 1, 2, 0, 0, 1
+.global gGroundEffectTracksFuncs
+gGroundEffectTracksFuncs:
 	.4byte DoTracksGroundEffect_None
 	.4byte DoTracksGroundEffect_Footprints
 	.4byte DoTracksGroundEffect_BikeTireTracks
 	@ pret/pokeemerald-jp direct xref for 0x084E6AB4: event_object_movement.s: DoTracksGroundEffect_Footprints
 	.globl gEventObjectMovementData_084E6AB4
 gEventObjectMovementData_084E6AB4:
+.global gFootprintFieldEffectIds
 gFootprintFieldEffectIds: @ 0x084E6AB4
 	.2byte 0x0D, 0x18
 	@ pret/pokeemerald-jp direct xref for 0x084E6AB8: event_object_movement.s: DoTracksGroundEffect_BikeTireTracks
 	.globl gEventObjectMovementData_084E6AB8
 gEventObjectMovementData_084E6AB8:
+.global gBikeTireTrackDirections
 gBikeTireTrackDirections: @ 0x084E6AB8
 	.byte 0x01, 0x02, 0x07, 0x08
 	.byte 0x01, 0x02, 0x06, 0x05

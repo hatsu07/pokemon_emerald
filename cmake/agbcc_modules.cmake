@@ -795,6 +795,16 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_REFLECTION_WRAPPERS event_o
 add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_TRACKS_NONE event_object_movement_ground_effect_tracks_none
     SYMBOL_SIZES
         "DoTracksGroundEffect_None=4")
+
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_TRACK_DISPATCH event_object_movement_ground_effect_track_dispatch
+    SYMBOL_SIZES
+        "GroundEffect_SandTracks=44"
+        "EventObjectMovement_GroundEffect_DeepSandTracks=44")
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_FOOTPRINTS_BIKE_TRACKS event_object_movement_ground_effect_footprints_bike_tracks
+    SYMBOL_SIZES
+        "DoTracksGroundEffect_Footprints=80"
+        "DoTracksGroundEffect_BikeTireTracks=80")
+
 add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_RIPPLE_PUDDLE_SANDHEAP event_object_movement_ground_effect_ripple_puddle_sandheap
     SYMBOL_SIZES
         "EventObjectMovement_GroundEffect_Ripple=12"
