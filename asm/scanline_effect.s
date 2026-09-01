@@ -638,8 +638,8 @@ _080B9C00: .4byte 0x02038B48
 _080B9C04: .4byte 0xFFFFFD80
 	thumb_func_end ScanlineEffect_InitWave
 
-	thumb_func_start BattleScene_ProcessInput
-BattleScene_ProcessInput: @ 0x080B9C08
+	thumb_func_start OptionMenu_MainCB2
+OptionMenu_MainCB2: @ 0x080B9C08
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -648,10 +648,10 @@ BattleScene_ProcessInput: @ 0x080B9C08
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end BattleScene_ProcessInput
+	thumb_func_end OptionMenu_MainCB2
 
-	thumb_func_start BattleStyle_ProcessInput
-BattleStyle_ProcessInput: @ 0x080B9C20
+	thumb_func_start OptionMenu_VBlankCB
+OptionMenu_VBlankCB: @ 0x080B9C20
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -659,7 +659,7 @@ BattleStyle_ProcessInput: @ 0x080B9C20
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end BattleStyle_ProcessInput
+	thumb_func_end OptionMenu_VBlankCB
 
 	thumb_func_start CB2_InitOptionMenu
 CB2_InitOptionMenu: @ 0x080B9C34
@@ -927,7 +927,7 @@ _080B9E94: .4byte 0x03002360
 .LCB2_InitOptionMenu_Case8:
 	movs r0, #1
 	bl PutWindowTilemap
-	bl sub_080BA834
+	bl DrawOptionMenuTexts
 	ldr r1, _080B9EC8
 	movs r2, #0x87
 	lsls r2, r2, #3
@@ -936,7 +936,7 @@ _080B9E94: .4byte 0x03002360
 	adds r0, #1
 	strb r0, [r1]
 .LCB2_InitOptionMenu_Case9:
-	bl sub_080BA890
+	bl DrawBgWindowFrames
 	ldr r1, _080B9EC8
 	movs r0, #0x87
 	lsls r0, r0, #3
@@ -980,15 +980,15 @@ _080B9EC8: .4byte 0x03002360
 	ldrb r1, [r2, #0x14]
 	lsrs r1, r1, #3
 	strh r1, [r4, #0x14]
-	bl BattleScene_DrawChoices
-	ldrb r0, [r4, #0xc]
-	bl Sound_DrawChoices
-	ldrb r0, [r4, #0xe]
-	bl TextSpeed_ProcessInput
-	ldrb r0, [r4, #0x10]
 	bl TextSpeed_DrawChoices
+	ldrb r0, [r4, #0xc]
+	bl BattleScene_DrawChoices
+	ldrb r0, [r4, #0xe]
+	bl BattleStyle_DrawChoices
+	ldrb r0, [r4, #0x10]
+	bl Sound_DrawChoices
 	ldrb r0, [r4, #0x12]
-	bl sub_080BA780
+	bl ButtonMode_DrawChoices
 	ldrb r0, [r4, #0x14]
 	bl FrameType_DrawChoices
 	ldrb r0, [r4, #8]
@@ -1007,7 +1007,7 @@ _080B9F4C:
 	strb r0, [r1]
 	b _080B9F80
 	.align 2, 0
-_080B9F54: .4byte 0x080B9F95
+_080B9F54: .4byte Task_OptionMenuFadeIn + 1
 _080B9F58: .4byte 0x03005B60
 _080B9F5C: .4byte 0x03005AF0
 _080B9F60: .4byte 0x03002360
@@ -1031,8 +1031,8 @@ _080B9F80:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B9F8C: .4byte 0x080B9C21
-_080B9F90: .4byte 0x080B9C09
+_080B9F8C: .4byte OptionMenu_VBlankCB + 1
+_080B9F90: .4byte OptionMenu_MainCB2 + 1
 	thumb_func_end CB2_InitOptionMenu
 
 	thumb_func_start Task_OptionMenuFadeIn
@@ -1059,7 +1059,7 @@ _080B9FB4:
 	.align 2, 0
 _080B9FB8: .4byte 0x02037C74
 _080B9FBC: .4byte 0x03005B60
-_080B9FC0: .4byte 0x080B9FC5
+_080B9FC0: .4byte Task_OptionMenuProcessInput + 1
 	thumb_func_end Task_OptionMenuFadeIn
 
 	thumb_func_start Task_OptionMenuProcessInput
@@ -1104,7 +1104,7 @@ _080BA006:
 	b _080BA1B2
 	.align 2, 0
 _080BA00C: .4byte 0x03005B60
-_080BA010: .4byte 0x080BA1BD
+_080BA010: .4byte Task_OptionMenuSave + 1
 _080BA014:
 	movs r0, #0x40
 	ands r0, r1
@@ -1195,7 +1195,7 @@ _080BA0A4: @ jump table
 	adds r4, r4, r7
 	ldrb r5, [r4, #0xa]
 	adds r0, r5, #0
-	bl ButtonMode_ProcessInput
+	bl TextSpeed_ProcessInput
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, r0, #0
@@ -1205,7 +1205,7 @@ _080BA0A4: @ jump table
 	cmp r5, r0
 	beq _080BA19E
 	adds r0, r1, #0
-	bl BattleScene_DrawChoices
+	bl TextSpeed_DrawChoices
 	b _080BA19E
 .LTask_OptionMenuProcessInput_Case1:
 	adds r4, r2, r4
@@ -1213,7 +1213,7 @@ _080BA0A4: @ jump table
 	adds r4, r4, r7
 	ldrb r5, [r4, #0xc]
 	adds r0, r5, #0
-	bl BattleStyle_DrawChoices
+	bl BattleScene_ProcessInput
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, r0, #0
@@ -1223,7 +1223,7 @@ _080BA0A4: @ jump table
 	cmp r5, r0
 	beq _080BA19E
 	adds r0, r1, #0
-	bl Sound_DrawChoices
+	bl BattleScene_DrawChoices
 	b _080BA19E
 .LTask_OptionMenuProcessInput_Case2:
 	adds r4, r2, r4
@@ -1231,7 +1231,7 @@ _080BA0A4: @ jump table
 	adds r4, r4, r7
 	ldrb r5, [r4, #0xe]
 	adds r0, r5, #0
-	bl DrawOptionMenuTexts
+	bl BattleStyle_ProcessInput
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, r0, #0
@@ -1241,7 +1241,7 @@ _080BA0A4: @ jump table
 	cmp r5, r0
 	beq _080BA19E
 	adds r0, r1, #0
-	bl TextSpeed_ProcessInput
+	bl BattleStyle_DrawChoices
 	b _080BA19E
 .LTask_OptionMenuProcessInput_Case3:
 	adds r4, r2, r4
@@ -1259,7 +1259,7 @@ _080BA0A4: @ jump table
 	cmp r5, r0
 	beq _080BA19E
 	adds r0, r1, #0
-	bl TextSpeed_DrawChoices
+	bl Sound_DrawChoices
 	b _080BA19E
 .LTask_OptionMenuProcessInput_Case4:
 	adds r4, r2, r4
@@ -1267,7 +1267,7 @@ _080BA0A4: @ jump table
 	adds r4, r4, r7
 	ldrb r5, [r4, #0x12]
 	adds r0, r5, #0
-	bl ButtonMode_DrawChoices
+	bl ButtonMode_ProcessInput
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, r0, #0
@@ -1277,7 +1277,7 @@ _080BA0A4: @ jump table
 	cmp r5, r0
 	beq _080BA19E
 	adds r0, r1, #0
-	bl sub_080BA780
+	bl ButtonMode_DrawChoices
 	b _080BA19E
 .LTask_OptionMenuProcessInput_Case5:
 	adds r4, r2, r4
@@ -1394,7 +1394,7 @@ Task_OptionMenuSave: @ 0x080BA1BC
 	.align 2, 0
 _080BA254: .4byte 0x03005AF0
 _080BA258: .4byte 0x03005B60
-_080BA25C: .4byte 0x080BA261
+_080BA25C: .4byte Task_OptionMenuFadeOut + 1
 	thumb_func_end Task_OptionMenuSave
 
 	thumb_func_start Task_OptionMenuFadeOut
@@ -1512,8 +1512,8 @@ _080BA306:
 	bx r0
 	thumb_func_end DrawOptionMenuChoice
 
-	thumb_func_start ButtonMode_ProcessInput
-ButtonMode_ProcessInput: @ 0x080BA334
+	thumb_func_start TextSpeed_ProcessInput
+TextSpeed_ProcessInput: @ 0x080BA334
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1563,10 +1563,10 @@ _080BA384:
 	bx r1
 	.align 2, 0
 _080BA38C: .4byte 0x020397E8
-	thumb_func_end ButtonMode_ProcessInput
+	thumb_func_end TextSpeed_ProcessInput
 
-	thumb_func_start BattleScene_DrawChoices
-BattleScene_DrawChoices: @ 0x080BA390
+	thumb_func_start TextSpeed_DrawChoices
+TextSpeed_DrawChoices: @ 0x080BA390
 	push {lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1603,10 +1603,10 @@ BattleScene_DrawChoices: @ 0x080BA390
 _080BA3D8: .4byte 0x0853736C
 _080BA3DC: .4byte 0x08537376
 _080BA3E0: .4byte 0x08537380
-	thumb_func_end BattleScene_DrawChoices
+	thumb_func_end TextSpeed_DrawChoices
 
-	thumb_func_start BattleStyle_DrawChoices
-BattleStyle_DrawChoices: @ 0x080BA3E4
+	thumb_func_start BattleScene_ProcessInput
+BattleScene_ProcessInput: @ 0x080BA3E4
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1627,10 +1627,10 @@ _080BA3FE:
 	.align 2, 0
 _080BA404: .4byte 0x03002360
 _080BA408: .4byte 0x020397E8
-	thumb_func_end BattleStyle_DrawChoices
+	thumb_func_end BattleScene_ProcessInput
 
-	thumb_func_start Sound_DrawChoices
-Sound_DrawChoices: @ 0x080BA40C
+	thumb_func_start BattleScene_DrawChoices
+BattleScene_DrawChoices: @ 0x080BA40C
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1672,10 +1672,10 @@ Sound_DrawChoices: @ 0x080BA40C
 	.align 2, 0
 _080BA460: .4byte gScanlineEffectData_0853738A
 _080BA464: .4byte gScanlineEffectData_08537393
-	thumb_func_end Sound_DrawChoices
+	thumb_func_end BattleScene_DrawChoices
 
-	thumb_func_start DrawOptionMenuTexts
-DrawOptionMenuTexts: @ 0x080BA468
+	thumb_func_start BattleStyle_ProcessInput
+BattleStyle_ProcessInput: @ 0x080BA468
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1696,10 +1696,10 @@ _080BA482:
 	.align 2, 0
 _080BA488: .4byte 0x03002360
 _080BA48C: .4byte 0x020397E8
-	thumb_func_end DrawOptionMenuTexts
+	thumb_func_end BattleStyle_ProcessInput
 
-	thumb_func_start TextSpeed_ProcessInput
-TextSpeed_ProcessInput: @ 0x080BA490
+	thumb_func_start BattleStyle_DrawChoices
+BattleStyle_DrawChoices: @ 0x080BA490
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1741,7 +1741,7 @@ TextSpeed_ProcessInput: @ 0x080BA490
 	.align 2, 0
 _080BA4E4: .4byte 0x0853739D
 _080BA4E8: .4byte 0x085373A8
-	thumb_func_end TextSpeed_ProcessInput
+	thumb_func_end BattleStyle_DrawChoices
 
 	thumb_func_start Sound_ProcessInput
 Sound_ProcessInput: @ 0x080BA4EC
@@ -1770,8 +1770,8 @@ _080BA514: .4byte 0x03002360
 _080BA518: .4byte 0x020397E8
 	thumb_func_end Sound_ProcessInput
 
-	thumb_func_start TextSpeed_DrawChoices
-TextSpeed_DrawChoices: @ 0x080BA51C
+	thumb_func_start Sound_DrawChoices
+Sound_DrawChoices: @ 0x080BA51C
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1819,7 +1819,7 @@ TextSpeed_DrawChoices: @ 0x080BA51C
 	.align 2, 0
 _080BA57C: .4byte 0x085373B3
 _080BA580: .4byte 0x085373BE
-	thumb_func_end TextSpeed_DrawChoices
+	thumb_func_end Sound_DrawChoices
 
 	thumb_func_start FrameType_ProcessInput
 FrameType_ProcessInput: @ 0x080BA584
@@ -2026,8 +2026,8 @@ _080BA6CC:
 	.align 2, 0
 	thumb_func_end FrameType_DrawChoices
 
-	thumb_func_start ButtonMode_DrawChoices
-ButtonMode_DrawChoices: @ 0x080BA724
+	thumb_func_start ButtonMode_ProcessInput
+ButtonMode_ProcessInput: @ 0x080BA724
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -2077,10 +2077,10 @@ _080BA774:
 	bx r1
 	.align 2, 0
 _080BA77C: .4byte 0x020397E8
-	thumb_func_end ButtonMode_DrawChoices
+	thumb_func_end ButtonMode_ProcessInput
 
-	thumb_func_start sub_080BA780
-sub_080BA780: @ 0x080BA780
+	thumb_func_start ButtonMode_DrawChoices
+ButtonMode_DrawChoices: @ 0x080BA780
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -2136,7 +2136,7 @@ sub_080BA780: @ 0x080BA780
 _080BA7F4: .4byte 0x085373DA
 _080BA7F8: .4byte 0x085373E5
 _080BA7FC: .4byte gScanlineEffectData_085373EE
-	thumb_func_end sub_080BA780
+	thumb_func_end ButtonMode_DrawChoices
 
 	thumb_func_start DrawTextOption
 DrawTextOption: @ 0x080BA800
@@ -2165,8 +2165,8 @@ DrawTextOption: @ 0x080BA800
 _080BA830: .4byte 0x08537310
 	thumb_func_end DrawTextOption
 
-	thumb_func_start sub_080BA834
-sub_080BA834: @ 0x080BA834
+	thumb_func_start DrawOptionMenuTexts
+DrawOptionMenuTexts: @ 0x080BA834
 	push {r4, lr}
 	sub sp, #0xc
 	movs r0, #1
@@ -2209,10 +2209,10 @@ _080BA842:
 	bx r0
 	.align 2, 0
 _080BA88C: .4byte 0x08537350
-	thumb_func_end sub_080BA834
+	thumb_func_end DrawOptionMenuTexts
 
-	thumb_func_start sub_080BA890
-sub_080BA890: @ 0x080BA890
+	thumb_func_start DrawBgWindowFrames
+DrawBgWindowFrames: @ 0x080BA890
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2383,5 +2383,5 @@ _080BA9FC: .4byte 0x000001A3
 _080BAA00: .4byte 0x000001A5
 _080BAA04: .4byte 0x000001A7
 _080BAA08: .4byte 0x000001A9
-	thumb_func_end sub_080BA890
+	thumb_func_end DrawBgWindowFrames
 

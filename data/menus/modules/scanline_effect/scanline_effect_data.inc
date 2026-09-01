@@ -15,7 +15,7 @@ gScanlineEffectData_085372B0: @ 0x085372B0
 	.2byte 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF
 	.globl gText_MainMenuOption_Copy_MainMenu
 .elseif .L__inc_fragment_select_8940a0d08f69 == 2
-	@ pret/pokeemerald-jp direct xref for 0x085373EE: scanline_effect.s: sub_080BA780
+	@ pret/pokeemerald-jp direct xref for 0x085373EE: scanline_effect.s: ButtonMode_DrawChoices
 	.globl gScanlineEffectData_085373EE
 gScanlineEffectData_085373EE: @ 0x085373EE
 	@ analyzed canonical ROM range 0x085373EE-0x085373FB

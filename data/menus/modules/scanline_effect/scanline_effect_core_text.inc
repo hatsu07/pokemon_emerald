@@ -1,4 +1,4 @@
-	@ asm/scanline_effect.s:2188 sub_080BA834 (+1 aliases)
+	@ asm/scanline_effect.s:2188 DrawOptionMenuTexts (+1 aliases)
 	.globl gText_Rom_53731A
 gText_Rom_53731A: @ 0x0853731A
 	.string "はなしの　はやさ{EOS}"
@@ -9,7 +9,7 @@ gText_Rom_53731A: @ 0x0853731A
 	.space 0x9 - (. - gText_Rom_53731A)
 	.endif
 
-	@ asm/scanline_effect.s:2188 sub_080BA834
+	@ asm/scanline_effect.s:2188 DrawOptionMenuTexts
 	.globl gText_Rom_537323
 gText_Rom_537323: @ 0x08537323
 	.string "せんとうエフェクト{EOS}"
@@ -20,7 +20,7 @@ gText_Rom_537323: @ 0x08537323
 	.space 0xa - (. - gText_Rom_537323)
 	.endif
 
-	@ asm/scanline_effect.s:2188 sub_080BA834 (+1 aliases)
+	@ asm/scanline_effect.s:2188 DrawOptionMenuTexts (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_53732D
 gText_Rom_53732D: @ 0x0853732D
@@ -29,7 +29,7 @@ gText_Rom_53732D: @ 0x0853732D
 	.error "gText_Rom_53732D must retain its original byte length"
 	.endif
 
-	@ asm/scanline_effect.s:2188 sub_080BA834 (+1 aliases)
+	@ asm/scanline_effect.s:2188 DrawOptionMenuTexts (+1 aliases)
 	.globl gText_Rom_537336
 gText_Rom_537336: @ 0x08537336
 	.string "サウンド{EOS}"
@@ -40,7 +40,7 @@ gText_Rom_537336: @ 0x08537336
 	.space 0x5 - (. - gText_Rom_537336)
 	.endif
 
-	@ asm/scanline_effect.s:2188 sub_080BA834
+	@ asm/scanline_effect.s:2188 DrawOptionMenuTexts
 	.globl gText_Rom_53733B
 gText_Rom_53733B: @ 0x0853733B
 	.string "ウインドウ{EOS}"
@@ -51,7 +51,7 @@ gText_Rom_53733B: @ 0x0853733B
 	.space 0x6 - (. - gText_Rom_53733B)
 	.endif
 
-	@ asm/scanline_effect.s:2188 sub_080BA834 (+2 aliases)
+	@ asm/scanline_effect.s:2188 DrawOptionMenuTexts (+2 aliases)
 	.globl gText_Rom_537341
 gText_Rom_537341: @ 0x08537341
 	.string "おわる{EOS}"
@@ -62,7 +62,7 @@ gText_Rom_537341: @ 0x08537341
 	.space 0x4 - (. - gText_Rom_537341)
 	.endif
 
-	@ asm/scanline_effect.s:2188 sub_080BA834
+	@ asm/scanline_effect.s:2188 DrawOptionMenuTexts
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_537345
 gText_Rom_537345: @ 0x08537345
