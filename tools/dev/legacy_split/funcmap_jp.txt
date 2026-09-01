@@ -11674,9 +11674,9 @@ battle_anim_sound_tasks.s
 08158b94 battle_anim_sound_tasks.s sub_08158B94_jp
 08158c28 battle_anim_sound_tasks.s sub_08158C28_jp
 08158c44 battle_anim_sound_tasks.s sub_08158C44_jp
-08158cc8 battle_anim_sound_tasks.s sub_08158CC8_jp
-08158dd8 battle_anim_sound_tasks.s sub_08158DD8_jp
-08158f30 battle_anim_sound_tasks.s sub_08158F30_jp
+08158cc8 battle_anim_sound_tasks.s SoundTask_PlayCryHighPitch
+08158dd8 battle_anim_sound_tasks.s SoundTask_PlayDoubleCry
+08158f30 battle_anim_sound_tasks.s SoundTask_PlayDoubleCry_Step
 08158fb4 battle_anim_sound_tasks.s sub_08158FB4_jp
 08158ff4 battle_anim_sound_tasks.s sub_08158FF4_jp
 08159078 battle_anim_sound_tasks.s sub_08159078_jp

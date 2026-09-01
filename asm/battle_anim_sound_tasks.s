@@ -312,8 +312,8 @@ _08158CBE:
 _08158CC4: .4byte 0x03005B60
 	thumb_func_end SoundTask_LoopSEAdjustPanning_Step
 
-	thumb_func_start sub_08158CC8
-sub_08158CC8: @ 0x08158CC8
+	thumb_func_start SoundTask_PlayCryHighPitch
+SoundTask_PlayCryHighPitch: @ 0x08158CC8
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -446,10 +446,10 @@ _08158DC8:
 	.align 2, 0
 _08158DD0: .4byte 0x02023D12
 _08158DD4: .4byte 0x02024190
-	thumb_func_end sub_08158CC8
+	thumb_func_end SoundTask_PlayCryHighPitch
 
-	thumb_func_start sub_08158DD8
-sub_08158DD8: @ 0x08158DD8
+	thumb_func_start SoundTask_PlayDoubleCry
+SoundTask_PlayDoubleCry: @ 0x08158DD8
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -607,7 +607,7 @@ _08158F0C:
 	b _08158F2A
 	.align 2, 0
 _08158F1C: .4byte 0x03005B60
-_08158F20: .4byte 0x08158F31
+_08158F20: .4byte SoundTask_PlayDoubleCry_Step + 1
 _08158F24:
 	adds r0, r6, #0
 	bl DestroyAnimVisualTask
@@ -615,10 +615,10 @@ _08158F2A:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08158DD8
+	thumb_func_end SoundTask_PlayDoubleCry
 
-	thumb_func_start sub_08158F30
-sub_08158F30: @ 0x08158F30
+	thumb_func_start SoundTask_PlayDoubleCry_Step
+SoundTask_PlayDoubleCry_Step: @ 0x08158F30
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -682,7 +682,7 @@ _08158FA6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08158F30
+	thumb_func_end SoundTask_PlayDoubleCry_Step
 
 	thumb_func_start SoundTask_WaitForCry
 SoundTask_WaitForCry: @ 0x08158FB4

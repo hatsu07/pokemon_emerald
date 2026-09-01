@@ -3904,7 +3904,7 @@ Move_HOWL:
 	ba_createvisualtask AnimTask_DeepInhale, 2, 0
 	ba_delay 12
 	ba_call BattleAnimScript_0827E457
-	ba_createvisualtask sub_08158CC8, 2, 0, 3
+	ba_createvisualtask SoundTask_PlayCryHighPitch, 2, 0, 3
 	ba_waitforvisualfinish
 	ba_delay 30
 	ba_end
@@ -4464,7 +4464,7 @@ Move_ROAR:
 	ba_monbg ANIM_ATTACKER
 	ba_monbgprio_28 ANIM_ATTACKER
 	ba_setalpha 8, 8
-	ba_createvisualtask sub_08158DD8, 2, 0, 2
+	ba_createvisualtask SoundTask_PlayDoubleCry, 2, 0, 2
 	ba_createvisualtask AnimTask_ScaleMonAndRestore, 5, -5, -5, 10, 0, 1
 	ba_call BattleAnimScript_0827E457
 	ba_delay 20
@@ -4487,7 +4487,7 @@ BattleAnimScript_0827E457: @ 0x0827E457
 	ba_return
 Move_GROWL:
 	ba_loadspritegfx 0x2745
-	ba_createvisualtask sub_08158DD8, 2, 0, 255
+	ba_createvisualtask SoundTask_PlayDoubleCry, 2, 0, 255
 	ba_call BattleAnimScript_0827E457
 	ba_delay 10
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 1, 1, 0, 9, 1
