@@ -1012,6 +1012,14 @@ add_agbcc_module(FIELD_EFFECT_POKEBALL_GLOW_MONITOR field_effect_pokeball_glow_m
         "SpriteCB_PokecenterMonitor=64"
         "CreateHofMonitorSprite=132"
         "SpriteCB_HallOfFameMonitor=108")
+
+add_agbcc_module(FIELD_EFFECT_FLY field_effect_fly
+    SYMBOL_SIZES
+        "ReturnToFieldFromFlyMapSelect=32"
+        "FieldCallback_UseFly=40"
+        "Task_UseFly=128"
+        "FieldCallback_FlyIntoMap=104"
+        "Task_FlyIntoMap=92")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409

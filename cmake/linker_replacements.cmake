@@ -240,6 +240,7 @@ sPokeblockFeeders = 0x02039D20;
 gBattleResults = 0x03005A70;
 gBattleOutcome = 0x02023FDE;
 gFieldCallback = 0x03005B0C;
+gPaletteFade = 0x02037C74;
 gStringVar2 = 0x02021C54;
 gPokeblockNames = 0x08592078;
 ]=])
@@ -552,7 +553,8 @@ string(CONCAT FIELD_EFFECT_POKEBALL_GLOW_EFFECT5_NEW_PLACEMENT
         ${C_BUILD_DIR}/field_effect_pokecenter_hof.o(.text);
         ${C_BUILD_DIR}/field_effect_pokeball_glow.o(.text);\\n"
     "        ${C_BUILD_DIR}/field_effect_pokeball_glow_monitor.o(.text);\\n"
-    "        ${ASM_BUILD_DIR}/field_effect_after_pokeball_glow_effect5.o(.text);")
+    "        ${C_BUILD_DIR}/field_effect_fly.o(.text);
+        ${ASM_BUILD_DIR}/field_effect_after_pokeball_glow_effect5.o(.text);")
 replace_linker_text_placement(
     field_effect
     "${FIELD_EFFECT_POKEBALL_GLOW_EFFECT5_NEW_PLACEMENT}"
