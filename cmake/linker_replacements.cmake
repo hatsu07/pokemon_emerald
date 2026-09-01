@@ -692,3 +692,13 @@ replace_linker_text_placement(
     "Sub705 Union Room partner trainer card")
 # END MATCHING AGBCC UNION ROOM PARTNER TRAINER CARD SUB705
 # SUB706 inserts StartScriptInteraction C and the remaining union_room suffix before SUB705 C.
+
+# BEGIN MATCHING AGBCC SCANLINE EFFECT CORE BATCH771
+string(CONCAT SCANLINE_EFFECT_CORE_NEW_PLACEMENT
+    "${C_BUILD_DIR}/scanline_effect.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/scanline_effect.o(.text);")
+replace_linker_text_placement(
+    scanline_effect
+    "${SCANLINE_EFFECT_CORE_NEW_PLACEMENT}"
+    "Batch771 scanline effect core")
+# END MATCHING AGBCC SCANLINE EFFECT CORE BATCH771
