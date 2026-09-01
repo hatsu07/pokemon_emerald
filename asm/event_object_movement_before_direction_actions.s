@@ -5204,15 +5204,15 @@ MovementType_CopyPlayer_callback: @ 0x0808F2D8
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_CopyPlayer_callback
 
-	thumb_func_start sub_0808F2EC
-sub_0808F2EC: @ 0x0808F2EC
+	thumb_func_start MovementType_CopyPlayer_callback_Return
+MovementType_CopyPlayer_callback_Return: @ 0x0808F2EC
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _0808F2F4: .4byte 0x084E5B94
-	thumb_func_end sub_0808F2EC
+	thumb_func_end MovementType_CopyPlayer_callback_Return
 
 	thumb_func_start MovementType_LookAround_Step0
 MovementType_LookAround_Step0: @ 0x0808F2F8
@@ -5384,15 +5384,15 @@ MovementType_FaceDirection_callback: @ 0x0808F418
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_FaceDirection_callback
 
-	thumb_func_start sub_0808F42C
-sub_0808F42C: @ 0x0808F42C
+	thumb_func_start MovementType_FaceDirection_callback_Return
+MovementType_FaceDirection_callback_Return: @ 0x0808F42C
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _0808F434: .4byte 0x084E5BA8
-	thumb_func_end sub_0808F42C
+	thumb_func_end MovementType_FaceDirection_callback_Return
 
 	thumb_func_start MovementType_WanderUpAndDown_Step0
 MovementType_WanderUpAndDown_Step0: @ 0x0808F438
@@ -5606,15 +5606,15 @@ MovementType_FaceDownAndLeft_callback: @ 0x0808F59C
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_FaceDownAndLeft_callback
 
-	thumb_func_start sub_0808F5B0
-sub_0808F5B0: @ 0x0808F5B0
+	thumb_func_start MovementType_FaceDownAndLeft_callback_Return
+MovementType_FaceDownAndLeft_callback_Return: @ 0x0808F5B0
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _0808F5B8: .4byte 0x084E5BC8
-	thumb_func_end sub_0808F5B0
+	thumb_func_end MovementType_FaceDownAndLeft_callback_Return
 
 	thumb_func_start MovementType_WanderLeftAndRight_Step0
 MovementType_WanderLeftAndRight_Step0: @ 0x0808F5BC
@@ -5828,15 +5828,15 @@ MovementType_FaceDownAndRight_callback: @ 0x0808F720
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_FaceDownAndRight_callback
 
-	thumb_func_start sub_0808F734
-sub_0808F734: @ 0x0808F734
+	thumb_func_start MovementType_FaceDownAndRight_callback_Return
+MovementType_FaceDownAndRight_callback_Return: @ 0x0808F734
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _0808F73C: .4byte 0x084E5BE8
-	thumb_func_end sub_0808F734
+	thumb_func_end MovementType_FaceDownAndRight_callback_Return
 
 	thumb_func_start MovementType_FaceDirection_Step0
 MovementType_FaceDirection_Step0: @ 0x0808F740
@@ -5943,15 +5943,15 @@ MovementType_FaceDownAndUp_callback: @ 0x0808F7E0
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_FaceDownAndUp_callback
 
-	thumb_func_start sub_0808F7F4
-sub_0808F7F4: @ 0x0808F7F4
+	thumb_func_start MovementType_FaceDownAndUp_callback_Return
+MovementType_FaceDownAndUp_callback_Return: @ 0x0808F7F4
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _0808F7FC: .4byte 0x084E5BF4
-	thumb_func_end sub_0808F7F4
+	thumb_func_end MovementType_FaceDownAndUp_callback_Return
 
 	thumb_func_start MovementType_BerryTreeGrowth_Step0
 MovementType_BerryTreeGrowth_Step0: @ 0x0808F800
