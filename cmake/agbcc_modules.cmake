@@ -1032,6 +1032,30 @@ add_agbcc_module(FIELD_EFFECT_FALL_WARP field_effect_fall_warp
         "FallWarpEffect_Land=28"
         "FallWarpEffect_CameraShake=64"
         "FallWarpEffect_End=52")
+
+add_agbcc_module(FIELD_EFFECT_ESCALATOR_WARP field_effect_escalator_warp
+    SYMBOL_SIZES
+        "StartEscalatorWarp=60"
+        "Task_EscalatorWarpOut=56"
+        "EscalatorWarpOut_Init=32"
+        "EscalatorWarpOut_WaitForPlayer=112"
+        "EscalatorWarpOut_Up_Ride=36"
+        "EscalatorWarpOut_Up_End=16"
+        "EscalatorWarpOut_Down_Ride=36"
+        "EscalatorWarpOut_Down_End=16"
+        "RideUpEscalatorOut=76"
+        "RideDownEscalatorOut=76"
+        "FadeOutAtEndOfEscalator=16"
+        "WarpAtEndOfEscalator=84"
+        "FieldCallback_EscalatorWarpIn=40"
+        "Task_EscalatorWarpIn=56"
+        "EscalatorWarpIn_Init=124"
+        "EscalatorWarpIn_Down_Init=64"
+        "EscalatorWarpIn_Down_Ride=96"
+        "EscalatorWarpIn_Up_Init=64"
+        "EscalatorWarpIn_Up_Ride=96"
+        "EscalatorWarpIn_WaitForMovement=36"
+        "EscalatorWarpIn_End=88")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409

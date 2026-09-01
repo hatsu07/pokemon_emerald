@@ -600,12 +600,16 @@ sFallWarpFieldEffectFuncs:
 	.4byte FallWarpEffect_Land
 	.4byte FallWarpEffect_CameraShake
 	.4byte FallWarpEffect_End
+.global sEscalatorWarpOutFieldEffectFuncs
+sEscalatorWarpOutFieldEffectFuncs:
 	.4byte EscalatorWarpOut_Init
 	.4byte EscalatorWarpOut_WaitForPlayer
 	.4byte EscalatorWarpOut_Up_Ride
 	.4byte EscalatorWarpOut_Up_End
 	.4byte EscalatorWarpOut_Down_Ride
 	.4byte EscalatorWarpOut_Down_End
+.global sEscalatorWarpInFieldEffectFuncs
+sEscalatorWarpInFieldEffectFuncs:
 	.4byte EscalatorWarpIn_Init
 	.4byte EscalatorWarpIn_Down_Init
 	.4byte EscalatorWarpIn_Down_Ride
