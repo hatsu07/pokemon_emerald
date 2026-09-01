@@ -14856,9 +14856,9 @@ battle_pyramid_bag.s
 081c5310 battle_pyramid_bag.s sub_081C5310_jp
 081c5348 battle_pyramid_bag.s sub_081C5348_jp
 081c53c4 battle_pyramid_bag.s Task_HandlePyramidBagInput
-081c551c battle_pyramid_bag.s sub_081C551C_jp
-081c56a8 battle_pyramid_bag.s sub_081C56A8_jp
-081c5724 battle_pyramid_bag.s sub_081C5724_jp
+081c551c battle_pyramid_bag.s PyramidBag_OpenContextMenu
+081c56a8 battle_pyramid_bag.s PrintMenuActionText_SingleRow
+081c5724 battle_pyramid_bag.s PrintMenuActionText_MultiRow
 081c5794 battle_pyramid_bag.s HandleFewMenuActionsInput
 081c5810 battle_pyramid_bag.s HandleMenuActionInput
 081c5998 battle_pyramid_bag.s IsValidMenuAction

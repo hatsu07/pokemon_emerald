@@ -25,28 +25,28 @@ sPyramidBagListMenuTemplate: @ 0x085EF710
 	.4byte BagAction_UseInBattle
 	.4byte gBattleSetupData_085C93D0
 	.4byte NULL
-	@ pret/pokeemerald-jp direct xref for 0x085EF758: battle_pyramid_bag.s: sub_081C551C
+	@ pret/pokeemerald-jp direct xref for 0x085EF758: battle_pyramid_bag.s: PyramidBag_OpenContextMenu
 	.globl gBattlePyramidBagData_085EF758
 gBattlePyramidBagData_085EF758: @ 0x085EF758
 	@ analyzed canonical ROM range 0x085EF758-0x085EF75B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x00, 0x02, 0x01, 0x03
-	@ pret/pokeemerald-jp direct xref for 0x085EF75C: battle_pyramid_bag.s: sub_081C551C
+	@ pret/pokeemerald-jp direct xref for 0x085EF75C: battle_pyramid_bag.s: PyramidBag_OpenContextMenu
 	.globl gBattlePyramidBagData_085EF75C
 gBattlePyramidBagData_085EF75C: @ 0x085EF75C
 	@ analyzed canonical ROM range 0x085EF75C-0x085EF75D
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x01, 0x03
-	@ pret/pokeemerald-jp direct xref for 0x085EF75E: battle_pyramid_bag.s: sub_081C551C
+	@ pret/pokeemerald-jp direct xref for 0x085EF75E: battle_pyramid_bag.s: PyramidBag_OpenContextMenu
 	.globl gBattlePyramidBagData_085EF75E
 gBattlePyramidBagData_085EF75E: @ 0x085EF75E
 	@ analyzed canonical ROM range 0x085EF75E-0x085EF75F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x04, 0x03
-	@ pret/pokeemerald-jp direct xref for 0x085EF760: battle_pyramid_bag.s: sub_081C551C
+	@ pret/pokeemerald-jp direct xref for 0x085EF760: battle_pyramid_bag.s: PyramidBag_OpenContextMenu
 	.globl gBattlePyramidBagData_085EF760
 gBattlePyramidBagData_085EF760: @ 0x085EF760
 	@ analyzed canonical ROM range 0x085EF760-0x085EF763

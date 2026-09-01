@@ -1765,7 +1765,7 @@ _081C5504: .4byte 0x00000E2C
 _081C5508: .4byte 0x00000E54
 _081C550C:
 	adds r0, r5, #0
-	bl sub_081C551C
+	bl PyramidBag_OpenContextMenu
 _081C5512:
 	pop {r3}
 	mov r8, r3
@@ -1774,8 +1774,8 @@ _081C5512:
 	bx r0
 	thumb_func_end Task_HandlePyramidBagInput
 
-	thumb_func_start sub_081C551C
-sub_081C551C: @ 0x081C551C
+	thumb_func_start PyramidBag_OpenContextMenu
+PyramidBag_OpenContextMenu: @ 0x081C551C
 	push {r4, r5, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -1908,7 +1908,7 @@ _081C563E:
 	bl OpenMenuActionWindowById
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_081C56A8
+	bl PrintMenuActionText_SingleRow
 	b _081C565E
 _081C564C:
 	movs r0, #2
@@ -1917,7 +1917,7 @@ _081C564C:
 	lsrs r0, r0, #0x18
 	movs r1, #2
 	movs r2, #2
-	bl sub_081C5724
+	bl PrintMenuActionText_MultiRow
 _081C565E:
 	ldr r0, _081C567C
 	ldr r0, [r0]
@@ -1937,7 +1937,7 @@ _081C565E:
 	.align 2, 0
 _081C567C: .4byte 0x0203CBF8
 _081C5680: .4byte 0x03005B60
-_081C5684: .4byte 0x081C5811
+_081C5684: .4byte HandleMenuActionInput + 1
 _081C5688:
 	ldr r0, _081C56A0
 	lsls r1, r5, #2
@@ -1953,11 +1953,11 @@ _081C5694:
 	bx r0
 	.align 2, 0
 _081C56A0: .4byte 0x03005B60
-_081C56A4: .4byte 0x081C5795
-	thumb_func_end sub_081C551C
+_081C56A4: .4byte HandleFewMenuActionsInput + 1
+	thumb_func_end PyramidBag_OpenContextMenu
 
-	thumb_func_start sub_081C56A8
-sub_081C56A8: @ 0x081C56A8
+	thumb_func_start PrintMenuActionText_SingleRow
+PrintMenuActionText_SingleRow: @ 0x081C56A8
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -2015,10 +2015,10 @@ sub_081C56A8: @ 0x081C56A8
 _081C5718: .4byte 0x0203CBF8
 _081C571C: .4byte 0x085EF728
 _081C5720: .4byte 0x00000818
-	thumb_func_end sub_081C56A8
+	thumb_func_end PrintMenuActionText_SingleRow
 
-	thumb_func_start sub_081C5724
-sub_081C5724: @ 0x081C5724
+	thumb_func_start PrintMenuActionText_MultiRow
+PrintMenuActionText_MultiRow: @ 0x081C5724
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -2071,7 +2071,7 @@ sub_081C5724: @ 0x081C5724
 _081C5788: .4byte 0x085EF728
 _081C578C: .4byte 0x0203CBF8
 _081C5790: .4byte 0x00000818
-	thumb_func_end sub_081C5724
+	thumb_func_end PrintMenuActionText_MultiRow
 
 	thumb_func_start HandleFewMenuActionsInput
 HandleFewMenuActionsInput: @ 0x081C5794
