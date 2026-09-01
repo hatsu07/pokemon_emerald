@@ -1020,6 +1020,18 @@ add_agbcc_module(FIELD_EFFECT_FLY field_effect_fly
         "Task_UseFly=128"
         "FieldCallback_FlyIntoMap=104"
         "Task_FlyIntoMap=92")
+
+add_agbcc_module(FIELD_EFFECT_FALL_WARP field_effect_fall_warp
+    SYMBOL_SIZES
+        "FieldCB_FallWarpExit=44"
+        "Task_FallWarpFieldEffect=56"
+        "FallWarpEffect_Init=168"
+        "FallWarpEffect_WaitWeather=28"
+        "FallWarpEffect_StartFall=116"
+        "FallWarpEffect_Fall=184"
+        "FallWarpEffect_Land=28"
+        "FallWarpEffect_CameraShake=64"
+        "FallWarpEffect_End=52")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409

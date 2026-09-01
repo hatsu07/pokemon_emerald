@@ -591,6 +591,8 @@ gFieldEffectData_0853706C: @ 0x0853706C
 sPokeballGlowBlues:
 gMenuRecord_Rom_537070: @ 0x08537070
 	.space 0x4, 0x00
+.global sFallWarpFieldEffectFuncs
+sFallWarpFieldEffectFuncs:
 	.4byte FallWarpEffect_Init
 	.4byte FallWarpEffect_WaitWeather
 	.4byte FallWarpEffect_StartFall
