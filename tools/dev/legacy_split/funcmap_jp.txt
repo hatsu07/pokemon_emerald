@@ -2258,7 +2258,7 @@ battle_util2.s
 08056c38 battle_util2.s FreeBattleResources
 08056d04 battle_util2.s AdjustFriendshipOnBattleFaint
 08056dec battle_util2.s sub_08056DEC
-08056e6c battle_util2.s sub_08056E6C_jp
+08056e6c battle_util2.s BattlePalace_TryEscapeStatus
 battle_controller_player.s
 08057068 battle_controller_player.s nullsub_21
 0805706c battle_controller_player.s SetControllerToPlayer

@@ -19555,7 +19555,7 @@ _0804F924: .4byte 0x02023D08
 .Latk76_various_Case24:
 	ldr r0, _0804F938
 	ldrb r0, [r0]
-	bl sub_08056E6C
+	bl BattlePalace_TryEscapeStatus
 _0804F930:
 	cmp r0, #0
 	bne _0804F984

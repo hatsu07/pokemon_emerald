@@ -374,8 +374,8 @@ _08056E64: .4byte 0x0203CBCC
 _08056E68: .4byte 0x02024140
 	thumb_func_end SwitchPartyOrderInGameMulti
 
-	thumb_func_start sub_08056E6C
-sub_08056E6C: @ 0x08056E6C
+	thumb_func_start BattlePalace_TryEscapeStatus
+BattlePalace_TryEscapeStatus: @ 0x08056E6C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -622,5 +622,5 @@ _08057058: .4byte 0x082897FF
 _0805705C: .4byte 0x02023FD6
 _08057060: .4byte 0x02023D08
 _08057064: .4byte 0x02023D74
-	thumb_func_end sub_08056E6C
+	thumb_func_end BattlePalace_TryEscapeStatus
 
