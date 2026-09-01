@@ -1116,6 +1116,20 @@ add_agbcc_module(FIELD_EFFECT_ESCAPE_ROPE field_effect_escape_rope
         "Task_EscapeRopeWarpIn=48"
         "EscapeRopeWarpInEffect_Init=36"
         "EscapeRopeWarpInEffect_Spin=224")
+
+add_agbcc_module(FIELD_EFFECT_TELEPORT_WARP field_effect_teleport_warp
+    SYMBOL_SIZES
+        "FldEff_TeleportWarpOut=20"
+        "Task_TeleportWarpOut=48"
+        "TeleportWarpOutFieldEffect_Init=40"
+        "TeleportWarpOutFieldEffect_SpinGround=144"
+        "TeleportWarpOutFieldEffect_SpinExit=212"
+        "TeleportWarpOutFieldEffect_End=104"
+        "FieldCallback_TeleportWarpIn=80"
+        "Task_TeleportWarpIn=48"
+        "TeleportWarpInFieldEffect_Init=140"
+        "TeleportWarpInFieldEffect_SpinEnter=260"
+        "TeleportWarpInFieldEffect_SpinGround=140")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409

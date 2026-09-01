@@ -665,10 +665,14 @@ gFieldEffectData_08537128: @ 0x08537128
 sEscapeRopeWarpInEffectFuncs:
 	.4byte EscapeRopeWarpInEffect_Init
 	.4byte EscapeRopeWarpInEffect_Spin
-	.4byte TeleportFieldEffectTask1
-	.4byte TeleportFieldEffectTask2
-	.4byte TeleportFieldEffectTask3
-	.4byte TeleportFieldEffectTask4
+.global sTeleportWarpOutFieldEffectFuncs
+sTeleportWarpOutFieldEffectFuncs:
+	.4byte TeleportWarpOutFieldEffect_Init
+	.4byte TeleportWarpOutFieldEffect_SpinGround
+	.4byte TeleportWarpOutFieldEffect_SpinExit
+	.4byte TeleportWarpOutFieldEffect_End
+.global sTeleportWarpInFieldEffectFuncs
+sTeleportWarpInFieldEffectFuncs:
 	.4byte TeleportWarpInFieldEffect_Init
 	.4byte TeleportWarpInFieldEffect_SpinEnter
 	.4byte TeleportWarpInFieldEffect_SpinGround
