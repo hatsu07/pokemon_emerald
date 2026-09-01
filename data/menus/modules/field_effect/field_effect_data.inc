@@ -706,6 +706,8 @@ sFieldMoveShowMonIndoorsEffectFuncs:
 	.4byte FieldMoveShowMonIndoorsEffect_RestoreBg
 	.4byte FieldMoveShowMonIndoorsEffect_SlideBannerOff
 	.4byte FieldMoveShowMonIndoorsEffect_End
+.global sSurfFieldEffectFuncs
+sSurfFieldEffectFuncs:
 	.4byte SurfFieldEffect_Init
 	.4byte SurfFieldEffect_FieldMovePose
 	.4byte SurfFieldEffect_ShowMon

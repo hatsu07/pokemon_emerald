@@ -1167,6 +1167,16 @@ add_agbcc_module(FIELD_MOVE_MON_SPRITE field_move_mon_sprite
         "SpriteCB_FieldMoveMonSlideOnscreen=68"
         "SpriteCB_FieldMoveMonWaitAfterCry=28"
         "SpriteCB_FieldMoveMonSlideOffscreen=36")
+
+add_agbcc_module(SURF_FIELD_EFFECT field_effect_surf
+    SYMBOL_SIZES
+        "FldEff_UseSurf=64"
+        "Task_SurfFieldEffect=48"
+        "SurfFieldEffect_Init=96"
+        "SurfFieldEffect_FieldMovePose=76"
+        "SurfFieldEffect_ShowMon=72"
+        "SurfFieldEffect_JumpOnSurfBlob=124"
+        "SurfFieldEffect_End=116")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409
