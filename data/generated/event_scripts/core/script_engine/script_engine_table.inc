@@ -507,9 +507,9 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x0EF, CallBattlePikeFunction
 	script_special_handler 0x0F0, CallBattlePyramidFunction
 	script_special_handler 0x0F1, StopMapMusic
-	script_special_handler 0x0F2, sub_081B9654
-	script_special_handler 0x0F3, sub_081B9820
-	script_special_handler 0x0F4, sub_081B99A8
+	script_special_handler 0x0F2, CallVerdanturfTentFunction
+	script_special_handler 0x0F3, CallFallarborTentFunction
+	script_special_handler 0x0F4, CallSlateportTentFunction
 	script_special_handler 0x0F5, ChoosePartyForBattleFrontier
 	script_special_handler 0x0F6, ValidateEReaderTrainer
 	script_special_handler 0x0F7, GetBestBattleTowerStreak

@@ -1,6 +1,6 @@
 	.4byte InitVerdanturfTentChallenge
-	.4byte sub_081B96C8
-	.4byte sub_081B96E4
+	.4byte GetVerdanturfTentPrize
+	.4byte SetVerdanturfTentPrize
 	.4byte SetVerdanturfTentTrainerGfx
 	.4byte BufferVerdanturfTentTrainerIntro
 	.4byte SaveVerdanturfTentChallenge
@@ -14,8 +14,8 @@ gBattleTentData_085E198C: @ 0x085E198C
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x08, 0x00, 0x00, 0x00
 	.4byte InitFallarborTentChallenge
-	.4byte sub_081B9894
-	.4byte sub_081B98B0
+	.4byte GetFallarborTentPrize
+	.4byte SetFallarborTentPrize
 	.4byte SaveFallarborTentChallenge
 	.4byte SetRandomFallarborTentPrize
 	.4byte GiveFallarborTentPrize
@@ -28,15 +28,15 @@ gBattleTentData_085E19AC: @ 0x085E19AC
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x15, 0x00, 0x00, 0x00
 	.4byte InitSlateportTentChallenge
-	.4byte sub_081B9A1C
-	.4byte sub_081B9A38
+	.4byte GetSlateportTentPrize
+	.4byte SetSlateportTentPrize
 	.4byte SaveSlateportTentChallenge
 	.4byte SetRandomSlateportTentPrize
 	.4byte GiveSlateportTentPrize
-	.4byte sub_081B9B18
-	.4byte sub_081B9B28
-	.4byte sub_081B9CE0
-	.4byte sub_081B9B60
+	.4byte SlateportTent_SelectInitialRentalMons
+	.4byte SlateportTent_SwapRentalMons
+	.4byte SlateportTent_GenerateOpponentMons
+	.4byte SlateportTent_GenerateInitialRentalMons
 	@ pret/pokeemerald-jp direct xref for 0x085E19D8: battle_tent.s: SetRandomSlateportTentPrize
 	.globl gBattleTentData_085E19D8
 gBattleTentData_085E19D8: @ 0x085E19D8

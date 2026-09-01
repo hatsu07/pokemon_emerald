@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_081B9654
-sub_081B9654: @ 0x081B9654
+	thumb_func_start CallVerdanturfTentFunction
+CallVerdanturfTentFunction: @ 0x081B9654
 	push {lr}
 	ldr r1, _081B966C
 	ldr r0, _081B9670
@@ -14,15 +14,15 @@ sub_081B9654: @ 0x081B9654
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r0}
-	thumb_func_end sub_081B9654
+	thumb_func_end CallVerdanturfTentFunction
 
-	thumb_func_start sub_081B9668
-sub_081B9668: @ 0x081B9668
+	thumb_func_start CallVerdanturfTentFunction_ReturnTail
+CallVerdanturfTentFunction_ReturnTail: @ 0x081B9668
 	bx r0
 	.align 2, 0
 _081B966C: .4byte 0x085E196C
 _081B9670: .4byte 0x02037280
-	thumb_func_end sub_081B9668
+	thumb_func_end CallVerdanturfTentFunction_ReturnTail
 
 	thumb_func_start InitVerdanturfTentChallenge
 InitVerdanturfTentChallenge: @ 0x081B9674
@@ -64,8 +64,8 @@ _081B96C0: .4byte 0x00000CA9
 _081B96C4: .4byte 0x03005AEC
 	thumb_func_end InitVerdanturfTentChallenge
 
-	thumb_func_start sub_081B96C8
-sub_081B96C8: @ 0x081B96C8
+	thumb_func_start GetVerdanturfTentPrize
+GetVerdanturfTentPrize: @ 0x081B96C8
 	ldr r1, _081B96D8
 	ldr r0, _081B96DC
 	ldr r0, [r0]
@@ -78,10 +78,10 @@ sub_081B96C8: @ 0x081B96C8
 _081B96D8: .4byte 0x02037290
 _081B96DC: .4byte 0x03005AF0
 _081B96E0: .4byte 0x00000E6A
-	thumb_func_end sub_081B96C8
+	thumb_func_end GetVerdanturfTentPrize
 
-	thumb_func_start sub_081B96E4
-sub_081B96E4: @ 0x081B96E4
+	thumb_func_start SetVerdanturfTentPrize
+SetVerdanturfTentPrize: @ 0x081B96E4
 	ldr r0, _081B96F4
 	ldr r0, [r0]
 	ldr r1, _081B96F8
@@ -94,7 +94,7 @@ sub_081B96E4: @ 0x081B96E4
 _081B96F4: .4byte 0x03005AF0
 _081B96F8: .4byte 0x02037284
 _081B96FC: .4byte 0x00000E6A
-	thumb_func_end sub_081B96E4
+	thumb_func_end SetVerdanturfTentPrize
 
 	thumb_func_start SetVerdanturfTentTrainerGfx
 SetVerdanturfTentTrainerGfx: @ 0x081B9700
@@ -242,8 +242,8 @@ _081B9816:
 _081B981C: .4byte 0x02037290
 	thumb_func_end GiveVerdanturfTentPrize
 
-	thumb_func_start sub_081B9820
-sub_081B9820: @ 0x081B9820
+	thumb_func_start CallFallarborTentFunction
+CallFallarborTentFunction: @ 0x081B9820
 	push {lr}
 	ldr r1, _081B9838
 	ldr r0, _081B983C
@@ -253,15 +253,15 @@ sub_081B9820: @ 0x081B9820
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r0}
-	thumb_func_end sub_081B9820
+	thumb_func_end CallFallarborTentFunction
 
-	thumb_func_start sub_081B9834
-sub_081B9834: @ 0x081B9834
+	thumb_func_start CallFallarborTentFunction_ReturnTail
+CallFallarborTentFunction_ReturnTail: @ 0x081B9834
 	bx r0
 	.align 2, 0
 _081B9838: .4byte 0x085E1990
 _081B983C: .4byte 0x02037280
-	thumb_func_end sub_081B9834
+	thumb_func_end CallFallarborTentFunction_ReturnTail
 
 	thumb_func_start InitFallarborTentChallenge
 InitFallarborTentChallenge: @ 0x081B9840
@@ -303,8 +303,8 @@ _081B988C: .4byte 0x00000CA9
 _081B9890: .4byte 0x03005AEC
 	thumb_func_end InitFallarborTentChallenge
 
-	thumb_func_start sub_081B9894
-sub_081B9894: @ 0x081B9894
+	thumb_func_start GetFallarborTentPrize
+GetFallarborTentPrize: @ 0x081B9894
 	ldr r1, _081B98A4
 	ldr r0, _081B98A8
 	ldr r0, [r0]
@@ -317,10 +317,10 @@ sub_081B9894: @ 0x081B9894
 _081B98A4: .4byte 0x02037290
 _081B98A8: .4byte 0x03005AF0
 _081B98AC: .4byte 0x00000E6C
-	thumb_func_end sub_081B9894
+	thumb_func_end GetFallarborTentPrize
 
-	thumb_func_start sub_081B98B0
-sub_081B98B0: @ 0x081B98B0
+	thumb_func_start SetFallarborTentPrize
+SetFallarborTentPrize: @ 0x081B98B0
 	ldr r0, _081B98C0
 	ldr r0, [r0]
 	ldr r1, _081B98C4
@@ -333,7 +333,7 @@ sub_081B98B0: @ 0x081B98B0
 _081B98C0: .4byte 0x03005AF0
 _081B98C4: .4byte 0x02037284
 _081B98C8: .4byte 0x00000E6C
-	thumb_func_end sub_081B98B0
+	thumb_func_end SetFallarborTentPrize
 
 	thumb_func_start SaveFallarborTentChallenge
 SaveFallarborTentChallenge: @ 0x081B98CC
@@ -446,8 +446,8 @@ _081B99A0: .4byte 0x02021C40
 _081B99A4: .4byte 0x0203886A
 	thumb_func_end BufferFallarborTentTrainerName
 
-	thumb_func_start sub_081B99A8
-sub_081B99A8: @ 0x081B99A8
+	thumb_func_start CallSlateportTentFunction
+CallSlateportTentFunction: @ 0x081B99A8
 	push {lr}
 	ldr r1, _081B99C0
 	ldr r0, _081B99C4
@@ -457,15 +457,15 @@ sub_081B99A8: @ 0x081B99A8
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r0}
-	thumb_func_end sub_081B99A8
+	thumb_func_end CallSlateportTentFunction
 
-	thumb_func_start sub_081B99BC
-sub_081B99BC: @ 0x081B99BC
+	thumb_func_start CallSlateportTentFunction_ReturnTail
+CallSlateportTentFunction_ReturnTail: @ 0x081B99BC
 	bx r0
 	.align 2, 0
 _081B99C0: .4byte 0x085E19B0
 _081B99C4: .4byte 0x02037280
-	thumb_func_end sub_081B99BC
+	thumb_func_end CallSlateportTentFunction_ReturnTail
 
 	thumb_func_start InitSlateportTentChallenge
 InitSlateportTentChallenge: @ 0x081B99C8
@@ -507,8 +507,8 @@ _081B9A14: .4byte 0x00000CA9
 _081B9A18: .4byte 0x03005AEC
 	thumb_func_end InitSlateportTentChallenge
 
-	thumb_func_start sub_081B9A1C
-sub_081B9A1C: @ 0x081B9A1C
+	thumb_func_start GetSlateportTentPrize
+GetSlateportTentPrize: @ 0x081B9A1C
 	ldr r1, _081B9A2C
 	ldr r0, _081B9A30
 	ldr r0, [r0]
@@ -521,10 +521,10 @@ sub_081B9A1C: @ 0x081B9A1C
 _081B9A2C: .4byte 0x02037290
 _081B9A30: .4byte 0x03005AF0
 _081B9A34: .4byte 0x00000E6E
-	thumb_func_end sub_081B9A1C
+	thumb_func_end GetSlateportTentPrize
 
-	thumb_func_start sub_081B9A38
-sub_081B9A38: @ 0x081B9A38
+	thumb_func_start SetSlateportTentPrize
+SetSlateportTentPrize: @ 0x081B9A38
 	ldr r0, _081B9A48
 	ldr r0, [r0]
 	ldr r1, _081B9A4C
@@ -537,7 +537,7 @@ sub_081B9A38: @ 0x081B9A38
 _081B9A48: .4byte 0x03005AF0
 _081B9A4C: .4byte 0x02037284
 _081B9A50: .4byte 0x00000E6E
-	thumb_func_end sub_081B9A38
+	thumb_func_end SetSlateportTentPrize
 
 	thumb_func_start SaveSlateportTentChallenge
 SaveSlateportTentChallenge: @ 0x081B9A54
@@ -636,24 +636,24 @@ _081B9B0E:
 _081B9B14: .4byte 0x02037290
 	thumb_func_end GiveSlateportTentPrize
 
-	thumb_func_start sub_081B9B18
-sub_081B9B18: @ 0x081B9B18
+	thumb_func_start SlateportTent_SelectInitialRentalMons
+SlateportTent_SelectInitialRentalMons: @ 0x081B9B18
 	push {lr}
 	bl ZeroPlayerPartyMons
 	bl DoBattleFactorySelectScreen
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081B9B18
+	thumb_func_end SlateportTent_SelectInitialRentalMons
 
-	thumb_func_start sub_081B9B28
-sub_081B9B28: @ 0x081B9B28
+	thumb_func_start SlateportTent_SwapRentalMons
+SlateportTent_SwapRentalMons: @ 0x081B9B28
 	push {lr}
 	bl DoBattleFactorySwapScreen
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081B9B28
+	thumb_func_end SlateportTent_SwapRentalMons
 
 	thumb_func_start InSlateportBattleTent
 InSlateportBattleTent: @ 0x081B9B34
@@ -681,8 +681,8 @@ _081B9B58: .4byte 0x02036FB8
 _081B9B5C: .4byte 0xFFFFFE7F
 	thumb_func_end InSlateportBattleTent
 
-	thumb_func_start sub_081B9B60
-sub_081B9B60: @ 0x081B9B60
+	thumb_func_start SlateportTent_GenerateInitialRentalMons
+SlateportTent_GenerateInitialRentalMons: @ 0x081B9B60
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -876,10 +876,10 @@ _081B9CC4:
 _081B9CD4: .4byte 0x03005AF0
 _081B9CD8: .4byte 0x0203B958
 _081B9CDC: .4byte gBattleFrontierHeldItems
-	thumb_func_end sub_081B9B60
+	thumb_func_end SlateportTent_GenerateInitialRentalMons
 
-	thumb_func_start sub_081B9CE0
-sub_081B9CE0: @ 0x081B9CE0
+	thumb_func_start SlateportTent_GenerateOpponentMons
+SlateportTent_GenerateOpponentMons: @ 0x081B9CE0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1142,5 +1142,5 @@ _081B9EE0: .4byte 0x03001294
 _081B9EE4: .4byte 0x0203B958
 _081B9EE8: .4byte gBattleFrontierHeldItems
 _081B9EEC: .4byte 0x03005FD8
-	thumb_func_end sub_081B9CE0
+	thumb_func_end SlateportTent_GenerateOpponentMons
 
