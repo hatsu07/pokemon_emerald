@@ -1934,7 +1934,7 @@ _08167020:
 	adds r0, r6, r0
 	ldrb r1, [r0]
 	mov r0, sl
-	bl sub_0806E2E4
+	bl GetMonFlavorRelation
 	lsls r0, r0, #0x18
 	asrs r2, r0, #0x18
 	cmp r0, sb

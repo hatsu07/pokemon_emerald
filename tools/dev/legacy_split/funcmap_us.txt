@@ -2684,7 +2684,7 @@
 0806e7cc pokemon.s GetMonSpritePalStructFromOtIdPersonality
 0806e804 pokemon.s IsHMMove2
 0806e840 pokemon.s IsMonSpriteNotFlipped
-0806e858 pokemon.s GetMonFlavorRelation
+0806e858 pokemon.s CreateTask_PlayMapChosenOrBattleBGM
 0806e880 pokemon.s GetFlavorRelationByPersonality
 0806e8a8 pokemon.s IsTradedMon
 0806e8d4 pokemon.s IsOtherTrainer

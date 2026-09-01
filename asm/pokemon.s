@@ -13748,8 +13748,8 @@ _0806E11A:
 	bx r0
 	thumb_func_end PlayMapChosenOrBattleBGM
 
-	thumb_func_start GetMonFlavorRelation
-GetMonFlavorRelation: @ 0x0806E120
+	thumb_func_start CreateTask_PlayMapChosenOrBattleBGM
+CreateTask_PlayMapChosenOrBattleBGM: @ 0x0806E120
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
@@ -13773,7 +13773,7 @@ GetMonFlavorRelation: @ 0x0806E120
 	.align 2, 0
 _0806E150: .4byte 0x0806E159
 _0806E154: .4byte 0x03005B60
-	thumb_func_end GetMonFlavorRelation
+	thumb_func_end CreateTask_PlayMapChosenOrBattleBGM
 
 	thumb_func_start Task_PlayMapChosenOrBattleBGM
 Task_PlayMapChosenOrBattleBGM: @ 0x0806E158
@@ -13995,8 +13995,8 @@ IsMonSpriteNotFlipped: @ 0x0806E2CC
 _0806E2E0: .4byte 0x082F0D54
 	thumb_func_end IsMonSpriteNotFlipped
 
-	thumb_func_start sub_0806E2E4
-sub_0806E2E4: @ 0x0806E2E4
+	thumb_func_start GetMonFlavorRelation
+GetMonFlavorRelation: @ 0x0806E2E4
 	push {r4, lr}
 	lsls r4, r1, #0x18
 	lsrs r4, r4, #0x18
@@ -14015,7 +14015,7 @@ sub_0806E2E4: @ 0x0806E2E4
 	bx r1
 	.align 2, 0
 _0806E308: .4byte gPokeblockFlavorCompatibilityTable
-	thumb_func_end sub_0806E2E4
+	thumb_func_end GetMonFlavorRelation
 
 	thumb_func_start sub_0806E30C
 sub_0806E30C: @ 0x0806E30C

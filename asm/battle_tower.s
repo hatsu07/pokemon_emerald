@@ -3711,7 +3711,7 @@ _08163BC2:
 	movs r1, #1
 	bl CreateTask
 	movs r0, #0
-	bl GetMonFlavorRelation
+	bl CreateTask_PlayMapChosenOrBattleBGM
 	movs r0, #3
 	b _08163D38
 	.align 2, 0
