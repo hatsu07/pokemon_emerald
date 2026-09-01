@@ -466,8 +466,8 @@ _081D9B70: .4byte 0x0202207C
 _081D9B74: .4byte 0x03005E18
 	thumb_func_end Task_LinkContest_CommunicateRngEm
 
-	thumb_func_start sub_081D9B78
-sub_081D9B78: @ 0x081D9B78
+	thumb_func_start Task_LinkContest_CommunicateLeaderIdsEm
+Task_LinkContest_CommunicateLeaderIdsEm: @ 0x081D9B78
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -570,10 +570,10 @@ _081D9C2E:
 	.align 2, 0
 _081D9C40: .4byte 0x02039BD0
 _081D9C44: .4byte 0x0202207C
-	thumb_func_end sub_081D9B78
+	thumb_func_end Task_LinkContest_CommunicateLeaderIdsEm
 
-	thumb_func_start sub_081D9C48
-sub_081D9C48: @ 0x081D9C48
+	thumb_func_start Task_LinkContest_CommunicateCategoryEm
+Task_LinkContest_CommunicateCategoryEm: @ 0x081D9C48
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -676,10 +676,10 @@ _081D9CFE:
 	.align 2, 0
 _081D9D10: .4byte 0x02039BD0
 _081D9D14: .4byte 0x0202207C
-	thumb_func_end sub_081D9C48
+	thumb_func_end Task_LinkContest_CommunicateCategoryEm
 
-	thumb_func_start sub_081D9D18
-sub_081D9D18: @ 0x081D9D18
+	thumb_func_start Task_LinkContest_CommunicateAIMonsEm
+Task_LinkContest_CommunicateAIMonsEm: @ 0x081D9D18
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -762,5 +762,5 @@ _081D9DB8:
 _081D9DC0: .4byte 0x02039BD0
 _081D9DC4: .4byte 0x02039AA0
 _081D9DC8: .4byte 0x0202207C
-	thumb_func_end sub_081D9D18
+	thumb_func_end Task_LinkContest_CommunicateAIMonsEm
 

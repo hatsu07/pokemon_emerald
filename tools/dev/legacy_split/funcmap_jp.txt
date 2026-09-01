@@ -15763,9 +15763,9 @@ contest_link_81D9DE4.s
 081d99e4 contest_link_81D9DE4.s sub_081D99E4_jp
 081d9a0c contest_link_81D9DE4.s sub_081D9A0C_jp
 081d9ad4 contest_link_81D9DE4.s sub_081D9AD4_jp
-081d9b78 contest_link_81D9DE4.s sub_081D9B78_jp
-081d9c48 contest_link_81D9DE4.s sub_081D9C48_jp
-081d9d18 contest_link_81D9DE4.s sub_081D9D18_jp
+081d9b78 contest_link_81D9DE4.s Task_LinkContest_CommunicateLeaderIdsEm
+081d9c48 contest_link_81D9DE4.s Task_LinkContest_CommunicateCategoryEm
+081d9d18 contest_link_81D9DE4.s Task_LinkContest_CommunicateAIMonsEm
 gym_leader_rematch.s
 081d9dcc gym_leader_rematch.s UpdateGymLeaderRematch
 081d9e24 gym_leader_rematch.s UpdateGymLeaderRematchFromArray
