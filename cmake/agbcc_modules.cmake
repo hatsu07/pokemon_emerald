@@ -1056,6 +1056,16 @@ add_agbcc_module(FIELD_EFFECT_ESCALATOR_WARP field_effect_escalator_warp
         "EscalatorWarpIn_Up_Ride=96"
         "EscalatorWarpIn_WaitForMovement=36"
         "EscalatorWarpIn_End=88")
+
+add_agbcc_module(FIELD_EFFECT_WATERFALL field_effect_waterfall
+    SYMBOL_SIZES
+        "FldEff_UseWaterfall=56"
+        "Task_UseWaterfall=76"
+        "WaterfallFieldEffect_Init=32"
+        "WaterfallFieldEffect_ShowMon=60"
+        "WaterfallFieldEffect_WaitForShowMon=36"
+        "WaterfallFieldEffect_RideUp=40"
+        "WaterfallFieldEffect_ContinueRideOrEnd=88")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409

@@ -617,9 +617,11 @@ sEscalatorWarpInFieldEffectFuncs:
 	.4byte EscalatorWarpIn_Up_Ride
 	.4byte EscalatorWarpIn_WaitForMovement
 	.4byte EscalatorWarpIn_End
-	.4byte sub_080B6B28
-	.4byte waterfall_1_do_anim_probably
-	.4byte waterfall_2_wait_anim_finish_probably
+.global sWaterfallFieldEffectFuncs
+sWaterfallFieldEffectFuncs:
+	.4byte WaterfallFieldEffect_Init
+	.4byte WaterfallFieldEffect_ShowMon
+	.4byte WaterfallFieldEffect_WaitForShowMon
 	.4byte WaterfallFieldEffect_RideUp
 	.4byte WaterfallFieldEffect_ContinueRideOrEnd
 	.4byte dive_1_lock
