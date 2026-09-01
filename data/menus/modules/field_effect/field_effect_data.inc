@@ -750,6 +750,8 @@ gFieldEffectData_085371F4: @ 0x085371F4
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8
 	.4byte gFieldEffectData_085371A0 + 0x24
 	.4byte gFieldEffectData_085371A0 + 0x3C
+.global sFlyInFieldEffectFuncs
+sFlyInFieldEffectFuncs:
 	.4byte FlyInFieldEffect_BirdSwoopDown
 	.4byte FlyInFieldEffect_FlyInWithBird
 	.4byte FlyInFieldEffect_JumpOffBird
@@ -759,6 +761,8 @@ gFieldEffectData_085371F4: @ 0x085371F4
 	.4byte FlyInFieldEffect_End
 	@ pret/pokeemerald-jp direct xref for 0x08537218: field_effect.s: FlyInFieldEffect_JumpOffBird
 	.globl gFieldEffectData_08537218
+.global sFlyInJumpYOffsets
+sFlyInJumpYOffsets:
 gFieldEffectData_08537218: @ 0x08537218
 	@ analyzed canonical ROM range 0x08537218-0x0853723B
 	@ structured u8 payload; no safe higher-level semantic type was provable

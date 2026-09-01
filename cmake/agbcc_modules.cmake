@@ -1203,6 +1203,20 @@ add_agbcc_module(FLY_OUT_FIELD_EFFECT field_effect_fly_out
         "SetFlyBirdPlayerSpriteId=28"
         "SpriteCB_FlyBirdLeaveBall=192"
         "SpriteCB_FlyBirdSwoopDown=116")
+
+add_agbcc_module(FLY_IN_FIELD_EFFECT field_effect_fly_in
+    SYMBOL_SIZES
+        "SpriteCB_FlyBirdReturnToBall=228"
+        "StartFlyBirdReturnToBall=44"
+        "FldEff_FlyIn=20"
+        "Task_FlyIn=48"
+        "FlyInFieldEffect_BirdSwoopDown=180"
+        "FlyInFieldEffect_FlyInWithBird=108"
+        "FlyInFieldEffect_JumpOffBird=84"
+        "FlyInFieldEffect_FieldMovePose=120"
+        "FlyInFieldEffect_BirdReturnToBall=56"
+        "FlyInFieldEffect_WaitBirdReturn=56"
+        "FlyInFieldEffect_End=124")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409
