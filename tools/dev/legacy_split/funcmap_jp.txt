@@ -4338,7 +4338,7 @@ event_object_movement.s
 0809238c event_object_movement.s GetFishingNoCatchDirectionAnimNum
 0809239c event_object_movement.s GetFishingBiteDirectionAnimNum
 080923ac event_object_movement.s GetRunningDirectionAnimNum
-080923bc event_object_movement.s sub_080923BC_jp
+080923bc event_object_movement.s GetStepAnimTable
 080923e0 event_object_movement.s npc_apply_anim_looping
 08092428 event_object_movement.s obj_npc_animation_step
 08092468 event_object_movement.s GetDirectionToFace
@@ -4351,13 +4351,13 @@ event_object_movement.s
 08092738 event_object_movement.s IsMetatileDirectionallyImpassable
 08092790 event_object_movement.s DoesObjectCollideWithObjectAt
 0809280c event_object_movement.s IsBerryTreeSparkling
-08092860 event_object_movement.s sub_08092860
+08092860 event_object_movement.s SetBerryTreeJustPicked
 080928ac event_object_movement.s MoveCoords
-080928d0 event_object_movement.s sub_080928D0
+080928d0 event_object_movement.s MoveCoordsInMapCoordIncrement
 080928f8 event_object_movement.s MoveCoordsInDirection
-08092960 event_object_movement.s sub_08092960
+08092960 event_object_movement.s GetMapCoordsFromSpritePos
 080929a8 event_object_movement.s SetSpritePosToMapCoords
-08092a50 event_object_movement.s sub_08092A50
+08092a50 event_object_movement.s SetSpritePosToOffsetMapCoords
 08092a9c event_object_movement.s GetEventObjectMovingCameraOffset
 08092adc event_object_movement.s EventObjectMoveDestCoords
 08092afc event_object_movement.s EventObjectIsMovementOverridden
