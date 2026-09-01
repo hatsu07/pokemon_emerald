@@ -560,6 +560,7 @@ ${C_BUILD_DIR}/field_effect_waterfall.o(.text);
 ${C_BUILD_DIR}/field_effect_dive.o(.text);
 ${C_BUILD_DIR}/field_effect_lavaridge_gym_b1f_warp.o(.text);
 ${C_BUILD_DIR}/field_effect_lavaridge_gym_1f_warp.o(.text);
+${C_BUILD_DIR}/field_effect_escape_rope.o(.text);
 ${ASM_BUILD_DIR}/field_effect_after_pokeball_glow_effect5.o(.text);")
 replace_linker_text_placement(
     field_effect

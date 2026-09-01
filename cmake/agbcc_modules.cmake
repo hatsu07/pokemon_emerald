@@ -1105,6 +1105,17 @@ add_agbcc_module(FIELD_EFFECT_LAVARIDGE_GYM_1F_WARP field_effect_lavaridge_gym_1
         "LavaridgeGym1FWarpEffect_Warp=84"
         "FldEff_PopOutOfAsh=100"
         "SpriteCB_AshPuff=28")
+
+add_agbcc_module(FIELD_EFFECT_ESCAPE_ROPE field_effect_escape_rope
+    SYMBOL_SIZES
+        "StartEscapeRopeFieldEffect=28"
+        "Task_EscapeRopeWarpOut=48"
+        "EscapeRopeWarpOutEffect_Init=32"
+        "EscapeRopeWarpOutEffect_Spin=276"
+        "FieldCallback_EscapeRopeWarpIn=76"
+        "Task_EscapeRopeWarpIn=48"
+        "EscapeRopeWarpInEffect_Init=36"
+        "EscapeRopeWarpInEffect_Spin=224")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409

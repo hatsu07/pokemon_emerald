@@ -650,8 +650,10 @@ sLavaridgeGym1FWarpEffectFuncs:
 	.4byte LavaridgeGym1FWarpEffect_Disappear
 	.4byte LavaridgeGym1FWarpEffect_FadeOut
 	.4byte LavaridgeGym1FWarpEffect_Warp
-	.4byte EscapeRopeFieldEffect_Step0
-	.4byte EscapeRopeFieldEffect_Step1
+.global sEscapeRopeWarpOutEffectFuncs
+sEscapeRopeWarpOutEffectFuncs:
+	.4byte EscapeRopeWarpOutEffect_Init
+	.4byte EscapeRopeWarpOutEffect_Spin
 	@ pret/pokeemerald-jp direct xref for 0x08537128: field_effect.s: EscapeRopeFieldEffect_Step1, TeleportFieldEffectTask2, TeleportFieldEffectTask3, EscapeRopeWarpInEffect_Spin, TeleportWarpInFieldEffect_SpinEnter (+1 more)
 	.globl gFieldEffectData_08537128
 gFieldEffectData_08537128: @ 0x08537128
@@ -659,6 +661,8 @@ gFieldEffectData_08537128: @ 0x08537128
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0301, 0x0204, 0x0001, 0x0000
+.global sEscapeRopeWarpInEffectFuncs
+sEscapeRopeWarpInEffectFuncs:
 	.4byte EscapeRopeWarpInEffect_Init
 	.4byte EscapeRopeWarpInEffect_Spin
 	.4byte TeleportFieldEffectTask1
