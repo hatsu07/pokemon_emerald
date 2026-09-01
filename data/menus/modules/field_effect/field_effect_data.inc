@@ -772,6 +772,8 @@ gFieldEffectData_08537218: @ 0x08537218
 	.byte 0x04, 0x00, 0x08, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0853723C: field_effect.s: sub_080B9370
 	.globl gFieldEffectData_0853723C
+.global sDestroyDeoxysRockEffectFuncs
+sDestroyDeoxysRockEffectFuncs:
 gFieldEffectData_0853723C: @ 0x0853723C
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
 sPointerTable_0853723C:
@@ -789,5 +791,7 @@ sPointerTable_0853723C:
 	.byte 0x68, 0x72, 0x53, 0x08, 0x70, 0x72, 0x53, 0x08, 0x78, 0x72, 0x53, 0x08, 0x80, 0x72, 0x53, 0x08
 	@ pret/pokeemerald-jp direct xref for 0x08537298: field_effect.s: CreateDeoxysRockFragments
 	.globl gFieldEffectData_08537298
+.global sSpriteTemplate_DeoxysRockFragment
+sSpriteTemplate_DeoxysRockFragment:
 gFieldEffectData_08537298: @ 0x08537298
 	@ analyzed canonical ROM range 0x08537298-0x085372AF

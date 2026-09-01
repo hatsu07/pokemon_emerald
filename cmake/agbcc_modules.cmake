@@ -1217,6 +1217,17 @@ add_agbcc_module(FLY_IN_FIELD_EFFECT field_effect_fly_in
         "FlyInFieldEffect_BirdReturnToBall=56"
         "FlyInFieldEffect_WaitBirdReturn=56"
         "FlyInFieldEffect_End=124")
+
+add_agbcc_module(DEOXYS_ROCK_DESTROY_FIELD_EFFECT field_effect_deoxys_rock_destroy
+    SYMBOL_SIZES
+        "FldEff_DestroyDeoxysRock=96"
+        "Task_DeoxysRockCameraShake=148"
+        "StartEndingDeoxysRockCameraShake=24"
+        "Task_DestroyDeoxysRock=64"
+        "DestroyDeoxysRockEffect_CameraShake=44"
+        "DestroyDeoxysRockEffect_RockFragments=136"
+        "DestroyDeoxysRockEffect_WaitAndEnd=72"
+        "CreateDeoxysRockFragments=148")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409
