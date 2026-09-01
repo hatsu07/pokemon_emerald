@@ -1177,6 +1177,12 @@ add_agbcc_module(SURF_FIELD_EFFECT field_effect_surf
         "SurfFieldEffect_ShowMon=72"
         "SurfFieldEffect_JumpOnSurfBlob=124"
         "SurfFieldEffect_End=116")
+
+add_agbcc_module(RAYQUAZA_SPOTLIGHT_NPC_FLY_OUT field_effect_rayquaza_spotlight_npc_fly_out
+    SYMBOL_SIZES
+        "FldEff_RayquazaSpotlight=308"
+        "FldEff_NPCFlyOut=92"
+        "SpriteCB_NPCFlyOut=124")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409

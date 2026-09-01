@@ -210,6 +210,8 @@ gFieldEffectData_0853603C: @ 0x0853603C
 	.2byte 0x0802, 0x0802, 0x0802, 0x0802, 0x0802, 0x0802, 0x0802, 0x0802
 	@ pret/pokeemerald-jp direct xref for 0x085362BC: field_effect.s: FldEff_RayquazaSpotlight
 	.globl gFieldEffectData_085362BC
+.global sSpotlight_Pal
+sSpotlight_Pal:
 gFieldEffectData_085362BC: @ 0x085362BC
 	@ analyzed canonical ROM range 0x085362BC-0x085362DB
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -218,6 +220,8 @@ gFieldEffectData_085362BC: @ 0x085362BC
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085362DC: field_effect.s: FldEff_RayquazaSpotlight
 	.globl gFieldEffectData_085362DC
+.global sSpotlight_Gfx
+sSpotlight_Gfx:
 gFieldEffectData_085362DC: @ 0x085362DC
 	@ analyzed canonical ROM range 0x085362DC-0x08536E9B
 	@ structured u8 payload; no safe higher-level semantic type was provable
