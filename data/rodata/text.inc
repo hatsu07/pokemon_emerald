@@ -55,12 +55,12 @@ sWindowVerticalScrollSpeeds: @ 0x0829C63C
 
 	.globl sGlyphWidthFuncs
 sGlyphWidthFuncs: @ 0x0829C640
-	glyph_width_func FONT_SMALL,        sub_08006300
-	glyph_width_func FONT_NORMAL,       sub_08006350
-	glyph_width_func FONT_SHORT,        sub_080063F8
-	glyph_width_func FONT_SHORT_COPY_1, sub_080064B4
-	glyph_width_func FONT_SHORT_COPY_2, sub_0800655C
-	glyph_width_func FONT_SHORT_COPY_3, sub_08006620
+	glyph_width_func FONT_SMALL,        GetGlyphWidthFont9
+	glyph_width_func FONT_NORMAL,       GetGlyphWidthFont0
+	glyph_width_func FONT_SHORT,        GetGlyphWidthFont7
+	glyph_width_func FONT_SHORT_COPY_1, GetGlyphWidthFont8
+	glyph_width_func FONT_SHORT_COPY_2, GetGlyphWidthFont2
+	glyph_width_func FONT_SHORT_COPY_3, GetGlyphWidthFont1
 
 	.globl sKeypadIcons
 sKeypadIcons: @ 0x0829C670

@@ -3072,23 +3072,23 @@ _08005B04:
 	b _08005B32
 _08005B0C:
 	adds r0, r3, #0
-	bl sub_08006304
+	bl DecompressGlyphFont0
 	b _08005B32
 _08005B14:
 	adds r0, r3, #0
-	bl sub_08006354
+	bl DecompressGlyphFont7
 	b _08005B32
 _08005B1C:
 	adds r0, r3, #0
-	bl sub_08006418
+	bl DecompressGlyphFont8
 	b _08005B32
 _08005B24:
 	adds r0, r3, #0
-	bl sub_080064B8
+	bl DecompressGlyphFont2
 	b _08005B32
 _08005B2C:
 	adds r0, r3, #0
-	bl sub_0800657C
+	bl DecompressGlyphFont1
 _08005B32:
 	adds r0, r6, #0
 	bl CopyGlyphToWindow
@@ -3777,11 +3777,11 @@ _080060BA:
 	cmp r0, #7
 	bne _080060CC
 	mov r0, r8
-	bl sub_08006640
+	bl DecompressGlyph_Bold
 	b _080060D2
 _080060CC:
 	mov r0, r8
-	bl sub_08006304
+	bl DecompressGlyphFont0
 _080060D2:
 	ldr r4, _0800611C
 	ldr r5, _08006120
@@ -4080,14 +4080,14 @@ _080062F8: .4byte gFontSmallJapaneseGlyphs
 _080062FC: .4byte 0x03003030
 	thumb_func_end DecompressGlyphFont9
 
-	thumb_func_start sub_08006300
-sub_08006300: @ 0x08006300
+	thumb_func_start GetGlyphWidthFont9
+GetGlyphWidthFont9: @ 0x08006300
 	movs r0, #8
 	bx lr
-	thumb_func_end sub_08006300
+	thumb_func_end GetGlyphWidthFont9
 
-	thumb_func_start sub_08006304
-sub_08006304: @ 0x08006304
+	thumb_func_start DecompressGlyphFont0
+DecompressGlyphFont0: @ 0x08006304
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x14
@@ -4123,16 +4123,16 @@ sub_08006304: @ 0x08006304
 	.align 2, 0
 _08006348: .4byte gFontNormalJapaneseGlyphs
 _0800634C: .4byte 0x03003030
-	thumb_func_end sub_08006304
+	thumb_func_end DecompressGlyphFont0
 
-	thumb_func_start sub_08006350
-sub_08006350: @ 0x08006350
+	thumb_func_start GetGlyphWidthFont0
+GetGlyphWidthFont0: @ 0x08006350
 	movs r0, #8
 	bx lr
-	thumb_func_end sub_08006350
+	thumb_func_end GetGlyphWidthFont0
 
-	thumb_func_start sub_08006354
-sub_08006354: @ 0x08006354
+	thumb_func_start DecompressGlyphFont7
+DecompressGlyphFont7: @ 0x08006354
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -4211,10 +4211,10 @@ _080063E6:
 _080063EC: .4byte gFontSmallLatinGlyphs
 _080063F0: .4byte 0x03003030
 _080063F4: .4byte gFontSmallLatinGlyphWidths
-	thumb_func_end sub_08006354
+	thumb_func_end DecompressGlyphFont7
 
-	thumb_func_start sub_080063F8
-sub_080063F8: @ 0x080063F8
+	thumb_func_start GetGlyphWidthFont7
+GetGlyphWidthFont7: @ 0x080063F8
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -4232,10 +4232,10 @@ _08006412:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080063F8
+	thumb_func_end GetGlyphWidthFont7
 
-	thumb_func_start sub_08006418
-sub_08006418: @ 0x08006418
+	thumb_func_start DecompressGlyphFont8
+DecompressGlyphFont8: @ 0x08006418
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -4310,16 +4310,16 @@ _080064A4:
 	.align 2, 0
 _080064AC: .4byte gFontSmallLatinGlyphs
 _080064B0: .4byte 0x03003030
-	thumb_func_end sub_08006418
+	thumb_func_end DecompressGlyphFont8
 
-	thumb_func_start sub_080064B4
-sub_080064B4: @ 0x080064B4
+	thumb_func_start GetGlyphWidthFont8
+GetGlyphWidthFont8: @ 0x080064B4
 	movs r0, #0xa
 	bx lr
-	thumb_func_end sub_080064B4
+	thumb_func_end GetGlyphWidthFont8
 
-	thumb_func_start sub_080064B8
-sub_080064B8: @ 0x080064B8
+	thumb_func_start DecompressGlyphFont2
+DecompressGlyphFont2: @ 0x080064B8
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -4398,10 +4398,10 @@ _0800654A:
 _08006550: .4byte gFontNarrowLatinGlyphs
 _08006554: .4byte 0x03003030
 _08006558: .4byte gFontNarrowLatinGlyphWidths
-	thumb_func_end sub_080064B8
+	thumb_func_end DecompressGlyphFont2
 
-	thumb_func_start sub_0800655C
-sub_0800655C: @ 0x0800655C
+	thumb_func_start GetGlyphWidthFont2
+GetGlyphWidthFont2: @ 0x0800655C
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -4419,10 +4419,10 @@ _08006576:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0800655C
+	thumb_func_end GetGlyphWidthFont2
 
-	thumb_func_start sub_0800657C
-sub_0800657C: @ 0x0800657C
+	thumb_func_start DecompressGlyphFont1
+DecompressGlyphFont1: @ 0x0800657C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -4501,10 +4501,10 @@ _0800660E:
 _08006614: .4byte gFontSmallNarrowLatinGlyphs
 _08006618: .4byte 0x03003030
 _0800661C: .4byte gFontSmallNarrowLatinGlyphWidths
-	thumb_func_end sub_0800657C
+	thumb_func_end DecompressGlyphFont1
 
-	thumb_func_start sub_08006620
-sub_08006620: @ 0x08006620
+	thumb_func_start GetGlyphWidthFont1
+GetGlyphWidthFont1: @ 0x08006620
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -4522,10 +4522,10 @@ _0800663A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08006620
+	thumb_func_end GetGlyphWidthFont1
 
-	thumb_func_start sub_08006640
-sub_08006640: @ 0x08006640
+	thumb_func_start DecompressGlyph_Bold
+DecompressGlyph_Bold: @ 0x08006640
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x14
@@ -4561,5 +4561,5 @@ sub_08006640: @ 0x08006640
 	.align 2, 0
 _08006684: .4byte sFontBoldJapaneseGlyphs
 _08006688: .4byte 0x03003030
-	thumb_func_end sub_08006640
+	thumb_func_end DecompressGlyph_Bold
 
