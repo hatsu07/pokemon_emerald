@@ -977,6 +977,21 @@ add_agbcc_module(FIELD_EFFECT_PALETTE_RGB field_effect_palette_rgb
         "MultiplyInvertedPaletteRGBComponents=140"
         "MultiplyPaletteRGBComponents=120")
 
+add_agbcc_module(FIELD_EFFECT_POKECENTER_HOF field_effect_pokecenter_hof
+    SYMBOL_SIZES
+        "FldEff_PokecenterHeal=68"
+        "Task_PokecenterHeal=48"
+        "PokecenterHealEffect_Init=60"
+        "PokecenterHealEffect_WaitForBallPlacement=60"
+        "PokecenterHealEffect_WaitForBallFlashing=40"
+        "PokecenterHealEffect_WaitForSoundAndEnd=64"
+        "FldEff_HallOfFameRecord=60"
+        "Task_HallOfFameRecord=48"
+        "HallOfFameRecordEffect_Init=116"
+        "HallOfFameRecordEffect_WaitForBallPlacement=48"
+        "HallOfFameRecordEffect_WaitForBallFlashing=40"
+        "HallOfFameRecordEffect_WaitForSoundAndEnd=64")
+
 add_agbcc_module(FIELD_EFFECT_POKEBALL_GLOW_EFFECT5 field_effect_pokeball_glow_effect5)
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 

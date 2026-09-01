@@ -524,14 +524,18 @@ gFieldEffectData_08536FF8: @ 0x08536FF8
 	@ analyzed canonical ROM range 0x08536FF8-0x0853700F
 sSpriteTemplate_08536FF8: @ 0x08536FF8
 	rodata_sprite_template 0xFFFF, 0x1010, 0x08536F18, 0x08536FAC, 0x08536F40, gDummySpriteAffineAnimTable, SpriteCB_HallOfFameMonitor
-	.4byte PokecenterHealEffect_0
-	.4byte PokecenterHealEffect_1
-	.4byte PokecenterHealEffect_2
-	.4byte PokecenterHealEffect_3
-	.4byte HallOfFameRecordEffect_0
-	.4byte HallOfFameRecordEffect_1
-	.4byte HallOfFameRecordEffect_2
-	.4byte HallOfFameRecordEffect_3
+.global sPokecenterHealEffectFuncs
+sPokecenterHealEffectFuncs:
+	.4byte PokecenterHealEffect_Init
+	.4byte PokecenterHealEffect_WaitForBallPlacement
+	.4byte PokecenterHealEffect_WaitForBallFlashing
+	.4byte PokecenterHealEffect_WaitForSoundAndEnd
+.global sHallOfFameRecordEffectFuncs
+sHallOfFameRecordEffectFuncs:
+	.4byte HallOfFameRecordEffect_Init
+	.4byte HallOfFameRecordEffect_WaitForBallPlacement
+	.4byte HallOfFameRecordEffect_WaitForBallFlashing
+	.4byte HallOfFameRecordEffect_WaitForSoundAndEnd
 	.4byte PokeballGlowEffect_0
 	.4byte PokeballGlowEffect_1
 	.4byte PokeballGlowEffect_2
