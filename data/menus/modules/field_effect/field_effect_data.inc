@@ -719,6 +719,8 @@ sSurfFieldEffectFuncs:
 	.4byte SurfFieldEffect_End
 	@ pret/pokeemerald-jp direct xref for 0x085371A0: field_effect.s: Task_FlyOut
 	.globl gFieldEffectData_085371A0
+.global sFlyOutFieldEffectFuncs
+sFlyOutFieldEffectFuncs:
 gFieldEffectData_085371A0: @ 0x085371A0
 	@ confirmed contiguous ROM pointer table: 9 entries from this address
 sPointerTable_085371A0:
@@ -740,6 +742,8 @@ sPointerTable_085371A0:
 	.byte 0xF6, 0xFF, 0xF6, 0xFF, 0x00, 0x16, 0x00, 0x00, 0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085371F4: field_effect.s: SpriteCB_FlyBirdLeaveBall, SpriteCB_FlyBirdReturnToBall
 	.globl gFieldEffectData_085371F4
+.global sAffineAnims_FlyBird
+sAffineAnims_FlyBird:
 gFieldEffectData_085371F4: @ 0x085371F4
 	@ analyzed canonical ROM range 0x085371F4-0x085371FB
 	@ pointer/nullable table

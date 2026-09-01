@@ -1183,6 +1183,26 @@ add_agbcc_module(RAYQUAZA_SPOTLIGHT_NPC_FLY_OUT field_effect_rayquaza_spotlight_
         "FldEff_RayquazaSpotlight=308"
         "FldEff_NPCFlyOut=92"
         "SpriteCB_NPCFlyOut=124")
+
+add_agbcc_module(FLY_OUT_FIELD_EFFECT field_effect_fly_out
+    SYMBOL_SIZES
+        "FldEff_UseFly=48"
+        "Task_FlyOut=48"
+        "FlyOutFieldEffect_FieldMovePose=88"
+        "FlyOutFieldEffect_ShowMon=68"
+        "FlyOutFieldEffect_BirdLeaveBall=88"
+        "FlyOutFieldEffect_WaitBirdLeave=68"
+        "FlyOutFieldEffect_BirdSwoopDown=84"
+        "FlyOutFieldEffect_JumpOnBird=136"
+        "FlyOutFieldEffect_FlyOffWithBird=92"
+        "FlyOutFieldEffect_WaitFlyOff=32"
+        "FlyOutFieldEffect_End=48"
+        "CreateFlyBirdSprite=68"
+        "GetFlyBirdAnimCompleted=28"
+        "StartFlyBirdSwoopDown=60"
+        "SetFlyBirdPlayerSpriteId=28"
+        "SpriteCB_FlyBirdLeaveBall=192"
+        "SpriteCB_FlyBirdSwoopDown=116")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409
