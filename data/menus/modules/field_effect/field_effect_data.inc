@@ -502,6 +502,8 @@ gFieldEffectData_08536F70: @ 0x08536F70
 	.2byte 0xFFFF, 0x0000, 0x6F78, 0x0853, 0x6F80, 0x0853, 0x6F78, 0x0853
 	@ pret/pokeemerald-jp direct xref for 0x08536FB0: field_effect.s: PokeballGlowEffect_0
 	.globl gFieldEffectData_08536FB0
+.global sSpriteTemplate_PokeballGlow
+sSpriteTemplate_PokeballGlow:
 gFieldEffectData_08536FB0: @ 0x08536FB0
 	@ analyzed canonical ROM range 0x08536FB0-0x08536FC7
 sSpriteTemplate_08536FB0: @ 0x08536FB0
@@ -536,16 +538,20 @@ sHallOfFameRecordEffectFuncs:
 	.4byte HallOfFameRecordEffect_WaitForBallPlacement
 	.4byte HallOfFameRecordEffect_WaitForBallFlashing
 	.4byte HallOfFameRecordEffect_WaitForSoundAndEnd
-	.4byte PokeballGlowEffect_0
-	.4byte PokeballGlowEffect_1
-	.4byte PokeballGlowEffect_2
-	.4byte PokeballGlowEffect_3
-	.4byte PokeballGlowEffect_4
+.global sPokeballGlowEffectFuncs
+sPokeballGlowEffectFuncs:
+	.4byte PokeballGlowEffect_PlaceBalls
+	.4byte PokeballGlowEffect_TryPlaySe
+	.4byte PokeballGlowEffect_Flash1
+	.4byte PokeballGlowEffect_Flash2
+	.4byte PokeballGlowEffect_WaitAfterFlash
 	.4byte PokeballGlowEffect_5
 	.4byte PokeballGlowEffect_6
 	.4byte PokeballGlowEffect_7
 	@ pret/pokeemerald-jp direct xref for 0x08537050: field_effect.s: PokeballGlowEffect_0
 	.globl gFieldEffectData_08537050
+.global sPokeballCoordOffsets
+sPokeballCoordOffsets:
 gFieldEffectData_08537050: @ 0x08537050
 	@ analyzed canonical ROM range 0x08537050-0x08537067
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -554,6 +560,8 @@ gFieldEffectData_08537050: @ 0x08537050
 	.2byte 0x0000, 0x0008, 0x0006, 0x0008
 	@ pret/pokeemerald-jp direct xref for 0x08537068: field_effect.s: PokeballGlowEffect_2, PokeballGlowEffect_3
 	.globl gFieldEffectData_08537068
+.global sPokeballGlowReds
+sPokeballGlowReds:
 gFieldEffectData_08537068: @ 0x08537068
 	@ analyzed canonical ROM range 0x08537068-0x0853706B
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -561,12 +569,16 @@ gFieldEffectData_08537068: @ 0x08537068
 	.byte 0x10, 0x0C, 0x08, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0853706C: field_effect.s: PokeballGlowEffect_2, PokeballGlowEffect_3
 	.globl gFieldEffectData_0853706C
+.global sPokeballGlowGreens
+sPokeballGlowGreens:
 gFieldEffectData_0853706C: @ 0x0853706C
 	@ analyzed canonical ROM range 0x0853706C-0x0853706F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: LZ77_STREAM compressed_payload_size=0x4 decompressed_size=0x80C
 	.byte 0x10, 0x0C, 0x08, 0x00
 	.globl gMenuRecord_Rom_537070
+.global sPokeballGlowBlues
+sPokeballGlowBlues:
 gMenuRecord_Rom_537070: @ 0x08537070
 	.space 0x4, 0x00
 	.4byte FallWarpEffect_Init
