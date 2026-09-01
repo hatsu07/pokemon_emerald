@@ -10935,7 +10935,7 @@ roulette.s
 0814321c roulette.s sub_0814321C_jp
 081432b0 roulette.s sub_081432B0_jp
 0814334c roulette.s sub_0814334C_jp
-081433e0 roulette.s sub_081433E0_jp
+081433e0 roulette.s Roulette_CreateInterfaceSprites
 081435e0 roulette.s sub_081435E0_jp
 081436e0 roulette.s sub_081436E0_jp
 0814379c roulette.s sub_0814379C_jp

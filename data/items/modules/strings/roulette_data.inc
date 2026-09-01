@@ -534,7 +534,7 @@ gRouletteData_085971C4: @ 0x085971C4
 	.4byte 0x00000400 @ +0x134
 	.4byte 0x00004000 @ +0x138
 	.4byte 0x00000400 @ +0x13C
-	@ pret/pokeemerald-jp direct xref for 0x08597304: roulette.s: sub_081433E0
+	@ pret/pokeemerald-jp direct xref for 0x08597304: roulette.s: Roulette_CreateInterfaceSprites
 	.globl gRouletteData_08597304
 gRouletteData_08597304: @ 0x08597304
 	@ analyzed canonical ROM range 0x08597304-0x08597397
@@ -610,31 +610,31 @@ gRouletteBallCounterAnim: @ 0x0859737C
 	.globl gRouletteBallCounterAnims
 gRouletteBallCounterAnims: @ 0x08597394
 	.4byte gRouletteBallCounterAnim
-	@ pret/pokeemerald-jp direct xref for 0x08597398: roulette.s: sub_081433E0
+	@ pret/pokeemerald-jp direct xref for 0x08597398: roulette.s: Roulette_CreateInterfaceSprites
 	.globl gRouletteData_08597398
 gRouletteData_08597398: @ 0x08597398
 	@ analyzed canonical ROM range 0x08597398-0x085973AF
 sSpriteTemplate_08597398: @ 0x08597398
 	rodata_sprite_template 0x0007, 0x0005, 0x085972E4, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x085973B0: roulette.s: sub_081433E0
+	@ pret/pokeemerald-jp direct xref for 0x085973B0: roulette.s: Roulette_CreateInterfaceSprites
 	.globl gRouletteData_085973B0
 gRouletteData_085973B0: @ 0x085973B0
 	@ analyzed canonical ROM range 0x085973B0-0x085973C7
 sSpriteTemplate_085973B0: @ 0x085973B0
 	rodata_sprite_template 0x0008, 0x0005, 0x085972EC, 0x0859735C, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x085973C8: roulette.s: sub_081433E0
+	@ pret/pokeemerald-jp direct xref for 0x085973C8: roulette.s: Roulette_CreateInterfaceSprites
 	.globl gRouletteData_085973C8
 gRouletteData_085973C8: @ 0x085973C8
 	@ analyzed canonical ROM range 0x085973C8-0x085973DF
 sSpriteTemplate_085973C8: @ 0x085973C8
 	rodata_sprite_template 0x0009, 0x0005, 0x085972F4, 0x08597378, 0, gDummySpriteAffineAnimTable, SpriteCB_GridSquare
-	@ pret/pokeemerald-jp direct xref for 0x085973E0: roulette.s: sub_081433E0
+	@ pret/pokeemerald-jp direct xref for 0x085973E0: roulette.s: Roulette_CreateInterfaceSprites
 	.globl gRouletteData_085973E0
 gRouletteData_085973E0: @ 0x085973E0
 	@ analyzed canonical ROM range 0x085973E0-0x085973F7
 sSpriteTemplate_085973E0: @ 0x085973E0
 	rodata_sprite_template 0x000A, 0x0003, 0x085972FC, 0x08597394, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x085973F8: roulette.s: sub_081433E0
+	@ pret/pokeemerald-jp direct xref for 0x085973F8: roulette.s: Roulette_CreateInterfaceSprites
 	.globl gRouletteData_085973F8
 gRouletteData_085973F8: @ 0x085973F8
 	@ analyzed canonical ROM range 0x085973F8-0x08597417

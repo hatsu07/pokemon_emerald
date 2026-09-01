@@ -529,7 +529,7 @@ _08140784: .4byte sWheel_Tilemap
 	bl LoadOrFreeMiscSpritePalettesAndSheets
 	bl CreateWheelBallSprites
 	bl CreateWheelCenterSprite
-	bl sub_081433E0
+	bl Roulette_CreateInterfaceSprites
 	bl CreateGridSprites
 	bl CreateGridBallSprites
 	bl CreateWheelIconSprites
@@ -6058,8 +6058,8 @@ _081433D8: .4byte 0xFFFFFE98
 _081433DC: .4byte 0x02021B3C
 	thumb_func_end SpriteCB_WheelIcon
 
-	thumb_func_start sub_081433E0
-sub_081433E0: @ 0x081433E0
+	thumb_func_start Roulette_CreateInterfaceSprites
+Roulette_CreateInterfaceSprites: @ 0x081433E0
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6302,7 +6302,7 @@ _081435D0: .4byte gRouletteData_085973B0
 _081435D4: .4byte gRouletteData_085973C8
 _081435D8: .4byte gRouletteData_085973E0
 _081435DC: .4byte gRouletteData_085973F8
-	thumb_func_end sub_081433E0
+	thumb_func_end Roulette_CreateInterfaceSprites
 
 	thumb_func_start SetCreditDigits
 SetCreditDigits: @ 0x081435E0
