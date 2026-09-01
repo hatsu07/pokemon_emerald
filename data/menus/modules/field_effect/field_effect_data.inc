@@ -135,6 +135,8 @@ gFieldEffectData_08535D1C: @ 0x08535D1C
 	.2byte 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001
 	.2byte 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001
 	@ pret/pokeemerald-jp direct xref for 0x08535F9C: field_effect.s: FieldMoveShowMonIndoorsEffect_LoadGfx
+.global sFieldMoveStreaksIndoors_Gfx
+sFieldMoveStreaksIndoors_Gfx:
 	.globl gFieldEffectData_08535F9C
 gFieldEffectData_08535F9C: @ 0x08535F9C
 	@ analyzed canonical ROM range 0x08535F9C-0x0853601B
@@ -149,6 +151,8 @@ gFieldEffectData_08535F9C: @ 0x08535F9C
 	.byte 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x44, 0x44, 0x44, 0x44
 	.byte 0x44, 0x44, 0x44, 0x44, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55
 	@ pret/pokeemerald-jp direct xref for 0x0853601C: field_effect.s: FieldMoveShowMonIndoorsEffect_LoadGfx
+.global sFieldMoveStreaksIndoors_Pal
+sFieldMoveStreaksIndoors_Pal:
 	.globl gFieldEffectData_0853601C
 gFieldEffectData_0853601C: @ 0x0853601C
 	@ analyzed canonical ROM range 0x0853601C-0x0853603B
@@ -157,6 +161,8 @@ gFieldEffectData_0853601C: @ 0x0853601C
 	.2byte 0x1E20, 0x0000, 0x4A52, 0x6318, 0x7FFF, 0x726F, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x0853603C: field_effect.s: SlideIndoorBannerOnscreen
+.global sFieldMoveStreaksIndoors_Tilemap
+sFieldMoveStreaksIndoors_Tilemap:
 	.globl gFieldEffectData_0853603C
 gFieldEffectData_0853603C: @ 0x0853603C
 	@ analyzed canonical ROM range 0x0853603C-0x085362BB
@@ -691,6 +697,8 @@ sFieldMoveShowMonOutdoorsEffectFuncs:
 	.4byte FieldMoveShowMonOutdoorsEffect_ShrinkBanner
 	.4byte FieldMoveShowMonOutdoorsEffect_RestoreBg
 	.4byte FieldMoveShowMonOutdoorsEffect_End
+.global sFieldMoveShowMonIndoorsEffectFuncs
+sFieldMoveShowMonIndoorsEffectFuncs:
 	.4byte FieldMoveShowMonIndoorsEffect_Init
 	.4byte FieldMoveShowMonIndoorsEffect_LoadGfx
 	.4byte FieldMoveShowMonIndoorsEffect_SlideBannerOn

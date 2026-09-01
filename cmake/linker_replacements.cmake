@@ -563,6 +563,7 @@ ${C_BUILD_DIR}/field_effect_lavaridge_gym_1f_warp.o(.text);
 ${C_BUILD_DIR}/field_effect_escape_rope.o(.text);
 ${C_BUILD_DIR}/field_effect_teleport_warp.o(.text);
 ${C_BUILD_DIR}/field_move_show_mon_outdoors.o(.text);
+${C_BUILD_DIR}/field_move_show_mon_indoors.o(.text);
 ${ASM_BUILD_DIR}/field_effect_after_pokeball_glow_effect5.o(.text);")
 replace_linker_text_placement(
     field_effect

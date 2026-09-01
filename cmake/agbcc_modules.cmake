@@ -1145,6 +1145,21 @@ add_agbcc_module(FIELD_MOVE_SHOW_MON_OUTDOORS field_move_show_mon_outdoors
         "FieldMoveShowMonOutdoorsEffect_End=84"
         "VBlankCB_FieldMoveShowMonOutdoors=104"
         "LoadFieldMoveOutdoorStreaksTilemap=64")
+
+add_agbcc_module(FIELD_MOVE_SHOW_MON_INDOORS field_move_show_mon_indoors
+    SYMBOL_SIZES
+        "Task_FieldMoveShowMonIndoors=48"
+        "FieldMoveShowMonIndoorsEffect_Init=60"
+        "FieldMoveShowMonIndoorsEffect_LoadGfx=108"
+        "FieldMoveShowMonIndoorsEffect_SlideBannerOn=80"
+        "FieldMoveShowMonIndoorsEffect_WaitForMon=48"
+        "FieldMoveShowMonIndoorsEffect_RestoreBg=56"
+        "FieldMoveShowMonIndoorsEffect_SlideBannerOff=32"
+        "FieldMoveShowMonIndoorsEffect_End=124"
+        "VBlankCB_FieldMoveShowMonIndoors=72"
+        "AnimateIndoorShowMonBg=16"
+        "SlideIndoorBannerOnscreen=184"
+        "SlideIndoorBannerOffscreen=112")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409
