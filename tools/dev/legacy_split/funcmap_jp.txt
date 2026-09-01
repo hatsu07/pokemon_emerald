@@ -3077,9 +3077,9 @@ trade.s
 080790c8 trade.s sub_080790C8_jp
 0807946c trade.s sub_0807946C_jp
 08079564 trade.s sub_08079564_jp
-08079644 trade.s sub_08079644_jp
-08079690 trade.s sub_08079690_jp
-08079740 trade.s sub_08079740_jp
+08079644 trade.s PrintPartyMonNickname
+08079690 trade.s PrintPartyNicknames
+08079740 trade.s PrintLevelAndGender
 0807987c trade.s sub_0807987C_jp
 080798e0 trade.s sub_080798E0_jp
 080799ac trade.s sub_080799AC_jp

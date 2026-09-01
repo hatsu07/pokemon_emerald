@@ -3608,7 +3608,7 @@ sTradeStripesBG3Tilemap:
 	rodata_tilemap_entry 82, 2, 0, 0 @ [1021] raw=0x2052
 	rodata_tilemap_entry 81, 2, 0, 0 @ [1022] raw=0x2051
 	rodata_tilemap_entry 80, 2, 0, 0 @ [1023] raw=0x2050
-	@ pret/pokeemerald-jp direct xref for 0x082FFFC8: trade.s: sub_08079740
+	@ pret/pokeemerald-jp direct xref for 0x082FFFC8: trade.s: PrintLevelAndGender
 	.globl gTradeData_082FFFC8
 gTradeData_082FFFC8: @ 0x082FFFC8
 	@ analyzed canonical ROM range 0x082FFFC8-0x08300833

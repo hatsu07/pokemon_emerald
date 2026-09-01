@@ -1042,7 +1042,7 @@ _08077420: .4byte 0x03002360
 	movs r0, #0
 	bl ComputePartyTradeableFlags
 	movs r0, #0
-	bl sub_08079690
+	bl PrintPartyNicknames
 	ldr r2, _08077458
 	ldr r0, [r2]
 	movs r1, #0
@@ -1068,7 +1068,7 @@ _08077460: .4byte 0x000001B3
 	movs r0, #1
 	bl ComputePartyTradeableFlags
 	movs r0, #1
-	bl sub_08079690
+	bl PrintPartyNicknames
 	ldr r1, _08077488
 	movs r0, #0x87
 	lsls r0, r0, #3
@@ -1296,9 +1296,9 @@ _08077644: .4byte 0x03002360
 	movs r0, #0
 	bl ClearWindowTilemap
 	movs r0, #0
-	bl sub_08079690
+	bl PrintPartyNicknames
 	movs r0, #1
-	bl sub_08079690
+	bl PrintPartyNicknames
 	movs r6, #0
 	ldr r0, [r4]
 	adds r0, #0x36
@@ -4994,7 +4994,7 @@ _0807941C:
 	str r0, [sp, #4]
 	adds r0, r7, #0
 	mov r1, sl
-	bl sub_08079740
+	bl PrintLevelAndGender
 	ldr r2, _08079468
 	ldr r1, [r2]
 _0807944A:
@@ -5242,8 +5242,8 @@ _0807963C: .4byte gTradeData_08300A8A
 _08079640: .4byte 0x08300AA9
 	thumb_func_end BufferMovesString
 
-	thumb_func_start sub_08079644
-sub_08079644: @ 0x08079644
+	thumb_func_start PrintPartyMonNickname
+PrintPartyMonNickname: @ 0x08079644
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
@@ -5279,10 +5279,10 @@ sub_08079644: @ 0x08079644
 	bx r0
 	.align 2, 0
 _0807968C: .4byte sTradeTextColors
-	thumb_func_end sub_08079644
+	thumb_func_end PrintPartyMonNickname
 
-	thumb_func_start sub_08079690
-sub_08079690: @ 0x08079690
+	thumb_func_start PrintPartyNicknames
+PrintPartyNicknames: @ 0x08079690
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5344,7 +5344,7 @@ _08079706:
 	adds r0, r5, #0
 	adds r1, r6, #0
 	adds r2, r7, #0
-	bl sub_08079644
+	bl PrintPartyMonNickname
 	adds r0, r6, #1
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -5368,10 +5368,10 @@ _08079724:
 _08079734: .4byte 0x020243E8
 _08079738: .4byte 0x02024190
 _0807973C: .4byte 0x02031F3C
-	thumb_func_end sub_08079690
+	thumb_func_end PrintPartyNicknames
 
-	thumb_func_start sub_08079740
-sub_08079740: @ 0x08079740
+	thumb_func_start PrintLevelAndGender
+PrintLevelAndGender: @ 0x08079740
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5528,7 +5528,7 @@ _0807986A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08079740
+	thumb_func_end PrintLevelAndGender
 
 	thumb_func_start PrintPartyLevelsAndGenders
 PrintPartyLevelsAndGenders: @ 0x0807987C
@@ -5561,7 +5561,7 @@ _080798A2:
 	ldrb r0, [r4, #1]
 	str r0, [sp, #4]
 	adds r0, r6, #0
-	bl sub_08079740
+	bl PrintLevelAndGender
 	adds r5, #2
 	adds r4, #2
 	adds r7, #1
@@ -5695,7 +5695,7 @@ PrintTradePartnerPartyNicknames: @ 0x080799AC
 	movs r0, #1
 	bl rbox_fill_rectangle
 	movs r0, #1
-	bl sub_08079690
+	bl PrintPartyNicknames
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -5727,7 +5727,7 @@ RedrawPartyWindow: @ 0x080799C0
 	adds r0, r4, #0
 	bl PrintPartyLevelsAndGenders
 	adds r0, r4, #0
-	bl sub_08079690
+	bl PrintPartyNicknames
 	adds r0, r4, #0
 	bl ShowTradePartyMonIcons
 	ldr r0, _08079A2C
