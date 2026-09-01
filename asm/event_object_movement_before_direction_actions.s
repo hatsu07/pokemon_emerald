@@ -10345,8 +10345,8 @@ _08091640: .4byte 0x02036FF0
 _08091644: .4byte 0x08091649
 	thumb_func_end MovementType_WalkSequenceDownLeftUpRight
 
-	thumb_func_start sub_08091648
-sub_08091648: @ 0x08091648
+	thumb_func_start MovementType_WalkSequenceDownLeftUpRight_Dispatch
+MovementType_WalkSequenceDownLeftUpRight_Dispatch: @ 0x08091648
 	push {r4, lr}
 	ldr r3, _08091664
 	movs r4, #0x30
@@ -10362,7 +10362,7 @@ sub_08091648: @ 0x08091648
 	bx r1
 	.align 2, 0
 _08091664: .4byte 0x084E5E7C
-	thumb_func_end sub_08091648
+	thumb_func_end MovementType_WalkSequenceDownLeftUpRight_Dispatch
 
 	thumb_func_start MovementType_WalkSequenceDownLeftUpRight_Step1
 MovementType_WalkSequenceDownLeftUpRight_Step1: @ 0x08091668
@@ -11629,8 +11629,8 @@ _08091FF4: .4byte 0x02036FF0
 _08091FF8: .4byte 0x08091FFD
 	thumb_func_end MovementType_Hidden
 
-	thumb_func_start sub_08091FFC
-sub_08091FFC: @ 0x08091FFC
+	thumb_func_start MovementType_Hidden_Dispatch
+MovementType_Hidden_Dispatch: @ 0x08091FFC
 	push {r4, lr}
 	ldr r3, _08092018
 	movs r4, #0x30
@@ -11640,17 +11640,17 @@ sub_08091FFC: @ 0x08091FFC
 	ldr r2, [r2]
 	bl _call_via_r2
 	lsls r0, r0, #0x18
-	thumb_func_end sub_08091FFC
+	thumb_func_end MovementType_Hidden_Dispatch
 
-	thumb_func_start sub_08092010
-sub_08092010: @ 0x08092010
+	thumb_func_start MovementType_Hidden_Dispatch_Return
+MovementType_Hidden_Dispatch_Return: @ 0x08092010
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08092018: .4byte 0x084E5EF0
-	thumb_func_end sub_08092010
+	thumb_func_end MovementType_Hidden_Dispatch_Return
 
 	thumb_func_start MovementType_Hidden_Step0
 MovementType_Hidden_Step0: @ 0x0809201C
@@ -11699,8 +11699,8 @@ _08092060: .4byte 0x02036FF0
 _08092064: .4byte 0x08092069
 	thumb_func_end MovementType_WalkInPlace
 
-	thumb_func_start sub_08092068
-sub_08092068: @ 0x08092068
+	thumb_func_start MovementType_WalkInPlace_Dispatch
+MovementType_WalkInPlace_Dispatch: @ 0x08092068
 	push {r4, lr}
 	ldr r3, _08092084
 	movs r4, #0x30
@@ -11710,17 +11710,17 @@ sub_08092068: @ 0x08092068
 	ldr r2, [r2]
 	bl _call_via_r2
 	lsls r0, r0, #0x18
-	thumb_func_end sub_08092068
+	thumb_func_end MovementType_WalkInPlace_Dispatch
 
-	thumb_func_start sub_0809207C
-sub_0809207C: @ 0x0809207C
+	thumb_func_start MovementType_WalkInPlace_Dispatch_Return
+MovementType_WalkInPlace_Dispatch_Return: @ 0x0809207C
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08092084: .4byte 0x084E5EF4
-	thumb_func_end sub_0809207C
+	thumb_func_end MovementType_WalkInPlace_Dispatch_Return
 
 	thumb_func_start MovementType_WalkInPlace_Step0
 MovementType_WalkInPlace_Step0: @ 0x08092088
@@ -11765,8 +11765,8 @@ _080920D0: .4byte 0x02036FF0
 _080920D4: .4byte 0x080920D9
 	thumb_func_end MovementType_WalkSlowlyInPlace
 
-	thumb_func_start sub_080920D8
-sub_080920D8: @ 0x080920D8
+	thumb_func_start MovementType_WalkSlowlyInPlace_Dispatch
+MovementType_WalkSlowlyInPlace_Dispatch: @ 0x080920D8
 	push {r4, lr}
 	ldr r3, _080920F4
 	movs r4, #0x30
@@ -11776,17 +11776,17 @@ sub_080920D8: @ 0x080920D8
 	ldr r2, [r2]
 	bl _call_via_r2
 	lsls r0, r0, #0x18
-	thumb_func_end sub_080920D8
+	thumb_func_end MovementType_WalkSlowlyInPlace_Dispatch
 
-	thumb_func_start sub_080920EC
-sub_080920EC: @ 0x080920EC
+	thumb_func_start MovementType_WalkSlowlyInPlace_Dispatch_Return
+MovementType_WalkSlowlyInPlace_Dispatch_Return: @ 0x080920EC
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _080920F4: .4byte 0x084E5EFC
-	thumb_func_end sub_080920EC
+	thumb_func_end MovementType_WalkSlowlyInPlace_Dispatch_Return
 
 	thumb_func_start MovementType_WalkSlowlyInPlace_Step0
 MovementType_WalkSlowlyInPlace_Step0: @ 0x080920F8
@@ -11831,8 +11831,8 @@ _08092140: .4byte 0x02036FF0
 _08092144: .4byte 0x08092149
 	thumb_func_end MovementType_JogInPlace
 
-	thumb_func_start sub_08092148
-sub_08092148: @ 0x08092148
+	thumb_func_start MovementType_JogInPlace_Dispatch
+MovementType_JogInPlace_Dispatch: @ 0x08092148
 	push {r4, lr}
 	ldr r3, _08092164
 	movs r4, #0x30
@@ -11842,17 +11842,17 @@ sub_08092148: @ 0x08092148
 	ldr r2, [r2]
 	bl _call_via_r2
 	lsls r0, r0, #0x18
-	thumb_func_end sub_08092148
+	thumb_func_end MovementType_JogInPlace_Dispatch
 
-	thumb_func_start sub_0809215C
-sub_0809215C: @ 0x0809215C
+	thumb_func_start MovementType_JogInPlace_Dispatch_Return
+MovementType_JogInPlace_Dispatch_Return: @ 0x0809215C
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08092164: .4byte 0x084E5F04
-	thumb_func_end sub_0809215C
+	thumb_func_end MovementType_JogInPlace_Dispatch_Return
 
 	thumb_func_start MovementType_JogInPlace_Step0
 MovementType_JogInPlace_Step0: @ 0x08092168
@@ -11897,8 +11897,8 @@ _080921B0: .4byte 0x02036FF0
 _080921B4: .4byte 0x080921B9
 	thumb_func_end MovementType_RunInPlace
 
-	thumb_func_start sub_080921B8
-sub_080921B8: @ 0x080921B8
+	thumb_func_start MovementType_RunInPlace_Dispatch
+MovementType_RunInPlace_Dispatch: @ 0x080921B8
 	push {r4, lr}
 	ldr r3, _080921D4
 	movs r4, #0x30
@@ -11908,17 +11908,17 @@ sub_080921B8: @ 0x080921B8
 	ldr r2, [r2]
 	bl _call_via_r2
 	lsls r0, r0, #0x18
-	thumb_func_end sub_080921B8
+	thumb_func_end MovementType_RunInPlace_Dispatch
 
-	thumb_func_start sub_080921CC
-sub_080921CC: @ 0x080921CC
+	thumb_func_start MovementType_RunInPlace_Dispatch_Return
+MovementType_RunInPlace_Dispatch_Return: @ 0x080921CC
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _080921D4: .4byte 0x084E5F0C
-	thumb_func_end sub_080921CC
+	thumb_func_end MovementType_RunInPlace_Dispatch_Return
 
 	thumb_func_start MovementType_RunInPlace_Step0
 MovementType_RunInPlace_Step0: @ 0x080921D8
@@ -11963,8 +11963,8 @@ _08092220: .4byte 0x02036FF0
 _08092224: .4byte 0x08092229
 	thumb_func_end MovementType_Invisible
 
-	thumb_func_start sub_08092228
-sub_08092228: @ 0x08092228
+	thumb_func_start MovementType_Invisible_Dispatch
+MovementType_Invisible_Dispatch: @ 0x08092228
 	push {r4, lr}
 	ldr r3, _08092244
 	movs r4, #0x30
@@ -11974,17 +11974,17 @@ sub_08092228: @ 0x08092228
 	ldr r2, [r2]
 	bl _call_via_r2
 	lsls r0, r0, #0x18
-	thumb_func_end sub_08092228
+	thumb_func_end MovementType_Invisible_Dispatch
 
-	thumb_func_start sub_0809223C
-sub_0809223C: @ 0x0809223C
+	thumb_func_start MovementType_Invisible_Dispatch_Return
+MovementType_Invisible_Dispatch_Return: @ 0x0809223C
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08092244: .4byte 0x084E5F14
-	thumb_func_end sub_0809223C
+	thumb_func_end MovementType_Invisible_Dispatch_Return
 
 	thumb_func_start MovementType_Invisible_Step0
 MovementType_Invisible_Step0: @ 0x08092248
