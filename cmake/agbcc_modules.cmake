@@ -1002,7 +1002,16 @@ add_agbcc_module(FIELD_EFFECT_POKEBALL_GLOW field_effect_pokeball_glow
         "PokeballGlowEffect_Flash2=244"
         "PokeballGlowEffect_WaitAfterFlash=28")
 
-add_agbcc_module(FIELD_EFFECT_POKEBALL_GLOW_EFFECT5 field_effect_pokeball_glow_effect5)
+add_agbcc_module(FIELD_EFFECT_POKEBALL_GLOW_MONITOR field_effect_pokeball_glow_monitor
+    SYMBOL_SIZES
+        "PokeballGlowEffect_Dummy=8"
+        "PokeballGlowEffect_WaitForSound=36"
+        "PokeballGlowEffect_Idle=4"
+        "SpriteCB_PokeballGlow=40"
+        "CreatePokecenterMonitorSprite=92"
+        "SpriteCB_PokecenterMonitor=64"
+        "CreateHofMonitorSprite=132"
+        "SpriteCB_HallOfFameMonitor=108")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409

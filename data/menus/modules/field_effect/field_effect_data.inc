@@ -482,16 +482,20 @@ gFieldEffectSubsprites_PokecenterMonitor: @ 0x08536F48
 	.byte 0x04, 0xF8, 0x20, 0x80 @ Subsprite 1
 	.byte 0xF4, 0x00, 0x31, 0x80 @ Subsprite 2
 	.byte 0x04, 0x00, 0x50, 0x80 @ Subsprite 3
-	@ pret/pokeemerald-jp direct xref for 0x08536F58: field_effect.s: PokecenterHealEffectHelper
+	@ pret/pokeemerald-jp direct xref for 0x08536F58: field_effect.s: CreatePokecenterMonitorSprite
 	.globl gFieldEffectData_08536F58
+.global sSubspriteTable_PokecenterMonitor
+sSubspriteTable_PokecenterMonitor:
 gFieldEffectData_08536F58: @ 0x08536F58
 	@ analyzed canonical ROM range 0x08536F58-0x08536F6F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x18 bytes=24
 	.byte 0x04, 0x00, 0x00, 0x00, 0x48, 0x6F, 0x53, 0x08, 0xE0, 0xF8, 0x05, 0x80, 0x00, 0xF8, 0x45, 0x80
 	.byte 0xE0, 0x00, 0x85, 0x80, 0x00, 0x00, 0xC5, 0x80
-	@ pret/pokeemerald-jp direct xref for 0x08536F70: field_effect.s: HallOfFameRecordEffectHelper
+	@ pret/pokeemerald-jp direct xref for 0x08536F70: field_effect.s: CreateHofMonitorSprite
 	.globl gFieldEffectData_08536F70
+.global sSubspriteTable_HofMonitorBig
+sSubspriteTable_HofMonitorBig:
 gFieldEffectData_08536F70: @ 0x08536F70
 	@ analyzed canonical ROM range 0x08536F70-0x08536FAF
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -508,20 +512,26 @@ gFieldEffectData_08536FB0: @ 0x08536FB0
 	@ analyzed canonical ROM range 0x08536FB0-0x08536FC7
 sSpriteTemplate_08536FB0: @ 0x08536FB0
 	rodata_sprite_template 0xFFFF, 0x1007, 0x08536EC4, 0x08536FA4, 0x08536F20, gDummySpriteAffineAnimTable, SpriteCB_PokeballGlow
-	@ pret/pokeemerald-jp direct xref for 0x08536FC8: field_effect.s: PokecenterHealEffectHelper
+	@ pret/pokeemerald-jp direct xref for 0x08536FC8: field_effect.s: CreatePokecenterMonitorSprite
 	.globl gFieldEffectData_08536FC8
+.global sSpriteTemplate_PokecenterMonitor
+sSpriteTemplate_PokecenterMonitor:
 gFieldEffectData_08536FC8: @ 0x08536FC8
 	@ analyzed canonical ROM range 0x08536FC8-0x08536FDF
 sSpriteTemplate_08536FC8: @ 0x08536FC8
 	rodata_sprite_template 0xFFFF, 0x1004, 0x08536ECC, 0x08536FA4, 0x08536F28, gDummySpriteAffineAnimTable, SpriteCB_PokecenterMonitor
-	@ pret/pokeemerald-jp direct xref for 0x08536FE0: field_effect.s: HallOfFameRecordEffectHelper
+	@ pret/pokeemerald-jp direct xref for 0x08536FE0: field_effect.s: CreateHofMonitorSprite
 	.globl gFieldEffectData_08536FE0
+.global sSpriteTemplate_HofMonitorBig
+sSpriteTemplate_HofMonitorBig:
 gFieldEffectData_08536FE0: @ 0x08536FE0
 	@ analyzed canonical ROM range 0x08536FE0-0x08536FF7
 sSpriteTemplate_08536FE0: @ 0x08536FE0
 	rodata_sprite_template 0xFFFF, 0x1010, 0x08536ECC, 0x08536FAC, 0x08536F38, gDummySpriteAffineAnimTable, SpriteCB_HallOfFameMonitor
-	@ pret/pokeemerald-jp direct xref for 0x08536FF8: field_effect.s: HallOfFameRecordEffectHelper
+	@ pret/pokeemerald-jp direct xref for 0x08536FF8: field_effect.s: CreateHofMonitorSprite
 	.globl gFieldEffectData_08536FF8
+.global sSpriteTemplate_HofMonitorSmall
+sSpriteTemplate_HofMonitorSmall:
 gFieldEffectData_08536FF8: @ 0x08536FF8
 	@ analyzed canonical ROM range 0x08536FF8-0x0853700F
 sSpriteTemplate_08536FF8: @ 0x08536FF8
@@ -545,9 +555,9 @@ sPokeballGlowEffectFuncs:
 	.4byte PokeballGlowEffect_Flash1
 	.4byte PokeballGlowEffect_Flash2
 	.4byte PokeballGlowEffect_WaitAfterFlash
-	.4byte PokeballGlowEffect_5
-	.4byte PokeballGlowEffect_6
-	.4byte PokeballGlowEffect_7
+	.4byte PokeballGlowEffect_Dummy
+	.4byte PokeballGlowEffect_WaitForSound
+	.4byte PokeballGlowEffect_Idle
 	@ pret/pokeemerald-jp direct xref for 0x08537050: field_effect.s: PokeballGlowEffect_0
 	.globl gFieldEffectData_08537050
 .global sPokeballCoordOffsets

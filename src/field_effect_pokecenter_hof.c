@@ -44,8 +44,8 @@ extern void DestroySprite(struct SpriteStub *sprite);
 extern void FieldEffectActiveListRemove(u8 id);
 
 extern u8 CreatePokeballGlowSprite(s16 numMons, s16 x, s16 y, bool16 playHealSe);
-extern u8 PokecenterHealEffectHelper(s16 x, s16 y);
-extern void HallOfFameRecordEffectHelper(u8 taskId, s16 x, s16 y, bool8 mode);
+extern u8 CreatePokecenterMonitorSprite(s16 x, s16 y);
+extern void CreateHofMonitorSprite(u8 taskId, s16 x, s16 y, bool8 mode);
 
 extern const TaskStateFunc sPokecenterHealEffectFuncs[4];
 extern const TaskStateFunc sHallOfFameRecordEffectFuncs[4];
@@ -92,7 +92,7 @@ void PokecenterHealEffect_Init(struct Task *task)
     task->tState++;
     task->tGlowEffectSpriteId =
         CreatePokeballGlowSprite(task->tNumMons, task->tFirstBallX, task->tFirstBallY, TRUE);
-    task->tMonitorSpriteId = PokecenterHealEffectHelper(task->tMonitorX, task->tMonitorY);
+    task->tMonitorSpriteId = CreatePokecenterMonitorSprite(task->tMonitorX, task->tMonitorY);
 }
 
 void PokecenterHealEffect_WaitForBallPlacement(struct Task *task)
@@ -148,11 +148,11 @@ void HallOfFameRecordEffect_Init(struct Task *task)
         CreatePokeballGlowSprite(task->tNumMons, task->tFirstBallX, task->tFirstBallY, FALSE);
 
     taskId = FindTaskIdByFunc(Task_HallOfFameRecord);
-    HallOfFameRecordEffectHelper(taskId, 120, 24, FALSE);
-    HallOfFameRecordEffectHelper(taskId, 40, 8, TRUE);
-    HallOfFameRecordEffectHelper(taskId, 72, 8, TRUE);
-    HallOfFameRecordEffectHelper(taskId, 168, 8, TRUE);
-    HallOfFameRecordEffectHelper(taskId, 200, 8, TRUE);
+    CreateHofMonitorSprite(taskId, 120, 24, FALSE);
+    CreateHofMonitorSprite(taskId, 40, 8, TRUE);
+    CreateHofMonitorSprite(taskId, 72, 8, TRUE);
+    CreateHofMonitorSprite(taskId, 168, 8, TRUE);
+    CreateHofMonitorSprite(taskId, 200, 8, TRUE);
 }
 
 void HallOfFameRecordEffect_WaitForBallPlacement(struct Task *task)
