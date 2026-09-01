@@ -909,10 +909,10 @@ gMovementActionFuncTablePointers: @ 0x084E60A4
 	.4byte sMovementActionFuncs_AcroWheelieInPlaceUp @ movement action 125
 	.4byte sMovementActionFuncs_AcroWheelieInPlaceLeft @ movement action 126
 	.4byte sMovementActionFuncs_AcroWheelieInPlaceRight @ movement action 127
-	.4byte sMovementActionFuncs_sub_08095A70 @ movement action 128
-	.4byte sMovementActionFuncs_sub_08095AB0 @ movement action 129
-	.4byte sMovementActionFuncs_sub_08095AF0 @ movement action 130
-	.4byte sMovementActionFuncs_sub_08095B30 @ movement action 131
+	.4byte sMovementActionFuncs_AcroPopWheelieMoveDown @ movement action 128
+	.4byte sMovementActionFuncs_AcroPopWheelieMoveUp @ movement action 129
+	.4byte sMovementActionFuncs_AcroPopWheelieMoveLeft @ movement action 130
+	.4byte sMovementActionFuncs_AcroPopWheelieMoveRight @ movement action 131
 	.4byte sMovementActionFuncs_AcroWheelieMoveDown @ movement action 132
 	.4byte sMovementActionFuncs_AcroWheelieMoveUp @ movement action 133
 	.4byte sMovementActionFuncs_AcroWheelieMoveLeft @ movement action 134
@@ -1504,20 +1504,20 @@ sMovementActionFuncs_AcroWheelieInPlaceRight: @ 0x084E697C
 	.4byte MovementAction_AcroWheelieInPlaceRight_Step0
 	.4byte MovementAction_WalkInPlace_Step1
 	.4byte MovementAction_PauseSpriteAnim
-sMovementActionFuncs_sub_08095A70: @ 0x084E6988
-	.4byte sub_08095A70
+sMovementActionFuncs_AcroPopWheelieMoveDown: @ 0x084E6988
+	.4byte MovementAction_AcroPopWheelieMoveDown_Step0
 	.4byte MovementAction_AcroPopWheelieMoveDown_Step1
 	.4byte MovementAction_PauseSpriteAnim
-sMovementActionFuncs_sub_08095AB0: @ 0x084E6994
-	.4byte sub_08095AB0
+sMovementActionFuncs_AcroPopWheelieMoveUp: @ 0x084E6994
+	.4byte MovementAction_AcroPopWheelieMoveUp_Step0
 	.4byte MovementAction_AcroPopWheelieMoveUp_Step1
 	.4byte MovementAction_PauseSpriteAnim
-sMovementActionFuncs_sub_08095AF0: @ 0x084E69A0
-	.4byte sub_08095AF0
+sMovementActionFuncs_AcroPopWheelieMoveLeft: @ 0x084E69A0
+	.4byte MovementAction_AcroPopWheelieMoveLeft_Step0
 	.4byte MovementAction_AcroPopWheelieMoveLeft_Step1
 	.4byte MovementAction_PauseSpriteAnim
-sMovementActionFuncs_sub_08095B30: @ 0x084E69AC
-	.4byte EventObjectMovement_MovementAction_AcroPopWheelieMoveRight_Step0
+sMovementActionFuncs_AcroPopWheelieMoveRight: @ 0x084E69AC
+	.4byte MovementAction_AcroPopWheelieMoveRight_Step0
 	.4byte MovementAction_AcroPopWheelieMoveRight_Step1
 	.4byte MovementAction_PauseSpriteAnim
 sMovementActionFuncs_AcroWheelieMoveDown: @ 0x084E69B8

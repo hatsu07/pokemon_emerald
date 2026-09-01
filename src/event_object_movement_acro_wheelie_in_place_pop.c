@@ -116,7 +116,7 @@ u8 MovementAction_AcroPopWheelieMoveRight_Step1(
     struct AcroPopObject *object,
     struct AcroPopSprite *sprite);
 
-u8 sub_08095A70(
+u8 MovementAction_AcroPopWheelieMoveDown_Step0(
     struct AcroPopObject *object,
     struct AcroPopSprite *sprite)
 {
@@ -136,7 +136,7 @@ u8 MovementAction_AcroPopWheelieMoveDown_Step1(
     return 0;
 }
 
-u8 sub_08095AB0(
+u8 MovementAction_AcroPopWheelieMoveUp_Step0(
     struct AcroPopObject *object,
     struct AcroPopSprite *sprite)
 {
@@ -156,7 +156,7 @@ u8 MovementAction_AcroPopWheelieMoveUp_Step1(
     return 0;
 }
 
-u8 sub_08095AF0(
+u8 MovementAction_AcroPopWheelieMoveLeft_Step0(
     struct AcroPopObject *object,
     struct AcroPopSprite *sprite)
 {
@@ -176,7 +176,7 @@ u8 MovementAction_AcroPopWheelieMoveLeft_Step1(
     return 0;
 }
 
-u8 EventObjectMovement_MovementAction_AcroPopWheelieMoveRight_Step0(
+u8 MovementAction_AcroPopWheelieMoveRight_Step0(
     struct AcroPopObject *object,
     struct AcroPopSprite *sprite)
 {

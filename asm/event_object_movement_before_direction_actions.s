@@ -10422,8 +10422,8 @@ _080916CC: .4byte 0x02036FF0
 _080916D0: .4byte 0x080916D5
 	thumb_func_end MovementType_WalkSequenceLeftUpRightDown
 
-	thumb_func_start GetGroundEffectFlags_TallGrassOnBeginStep
-GetGroundEffectFlags_TallGrassOnBeginStep: @ 0x080916D4
+	thumb_func_start MovementType_WalkSequenceLeftUpRightDown_Dispatch
+MovementType_WalkSequenceLeftUpRightDown_Dispatch: @ 0x080916D4
 	push {r4, lr}
 	ldr r3, _080916F0
 	movs r4, #0x30
@@ -10433,17 +10433,17 @@ GetGroundEffectFlags_TallGrassOnBeginStep: @ 0x080916D4
 	ldr r2, [r2]
 	bl _call_via_r2
 	lsls r0, r0, #0x18
-	thumb_func_end GetGroundEffectFlags_TallGrassOnBeginStep
+	thumb_func_end MovementType_WalkSequenceLeftUpRightDown_Dispatch
 
-	thumb_func_start MovementAction_AcroPopWheelieMoveDown_Step0
-MovementAction_AcroPopWheelieMoveDown_Step0: @ 0x080916E8
+	thumb_func_start MovementType_WalkSequenceLeftUpRightDown_Dispatch_Return
+MovementType_WalkSequenceLeftUpRightDown_Dispatch_Return: @ 0x080916E8
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _080916F0: .4byte 0x084E5E8C
-	thumb_func_end MovementAction_AcroPopWheelieMoveDown_Step0
+	thumb_func_end MovementType_WalkSequenceLeftUpRightDown_Dispatch_Return
 
 	thumb_func_start MovementType_WalkSequenceLeftUpRightDown_Step1
 MovementType_WalkSequenceLeftUpRightDown_Step1: @ 0x080916F4
@@ -10503,8 +10503,8 @@ _08091758: .4byte 0x02036FF0
 _0809175C: .4byte 0x08091761
 	thumb_func_end MovementType_WalkSequenceRightDownLeftUp
 
-	thumb_func_start sub_08091760
-sub_08091760: @ 0x08091760
+	thumb_func_start MovementType_WalkSequenceRightDownLeftUp_Dispatch
+MovementType_WalkSequenceRightDownLeftUp_Dispatch: @ 0x08091760
 	push {r4, lr}
 	ldr r3, _0809177C
 	movs r4, #0x30
@@ -10514,17 +10514,17 @@ sub_08091760: @ 0x08091760
 	ldr r2, [r2]
 	bl _call_via_r2
 	lsls r0, r0, #0x18
-	thumb_func_end sub_08091760
+	thumb_func_end MovementType_WalkSequenceRightDownLeftUp_Dispatch
 
-	thumb_func_start MovementAction_AcroPopWheelieMoveLeft_Step0
-MovementAction_AcroPopWheelieMoveLeft_Step0: @ 0x08091774
+	thumb_func_start MovementType_WalkSequenceRightDownLeftUp_Dispatch_Return
+MovementType_WalkSequenceRightDownLeftUp_Dispatch_Return: @ 0x08091774
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _0809177C: .4byte 0x084E5E9C
-	thumb_func_end MovementAction_AcroPopWheelieMoveLeft_Step0
+	thumb_func_end MovementType_WalkSequenceRightDownLeftUp_Dispatch_Return
 
 	thumb_func_start MovementType_WalkSequenceRightDownLeftUp_Step1
 MovementType_WalkSequenceRightDownLeftUp_Step1: @ 0x08091780
@@ -10584,8 +10584,8 @@ _080917E4: .4byte 0x02036FF0
 _080917E8: .4byte 0x080917ED
 	thumb_func_end MovementType_CopyPlayer
 
-	thumb_func_start MovementAction_AcroPopWheelieMoveRight_Step0
-MovementAction_AcroPopWheelieMoveRight_Step0: @ 0x080917EC
+	thumb_func_start MovementType_CopyPlayerDispatch
+MovementType_CopyPlayerDispatch: @ 0x080917EC
 	push {r4, lr}
 	ldr r3, _08091808
 	movs r4, #0x30
@@ -10595,17 +10595,17 @@ MovementAction_AcroPopWheelieMoveRight_Step0: @ 0x080917EC
 	ldr r2, [r2]
 	bl _call_via_r2
 	lsls r0, r0, #0x18
-	thumb_func_end MovementAction_AcroPopWheelieMoveRight_Step0
+	thumb_func_end MovementType_CopyPlayerDispatch
 
-	thumb_func_start MovementAction_AcroPopWheelieMoveUp_Step0
-MovementAction_AcroPopWheelieMoveUp_Step0: @ 0x08091800
+	thumb_func_start MovementType_CopyPlayerDispatch_Return
+MovementType_CopyPlayerDispatch_Return: @ 0x08091800
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08091808: .4byte 0x084E5EAC
-	thumb_func_end MovementAction_AcroPopWheelieMoveUp_Step0
+	thumb_func_end MovementType_CopyPlayerDispatch_Return
 
 	thumb_func_start MovementType_CopyPlayer_Step0
 MovementType_CopyPlayer_Step0: @ 0x0809180C
