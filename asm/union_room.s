@@ -6542,7 +6542,7 @@ _080158FC:
 	ldr r0, _08015928
 	adds r1, r6, #0
 	movs r2, #0
-	bl sub_08017CDC
+	bl ViewURoomPartnerTrainerCard
 	movs r0, #0x28
 	bl _0801638A
 	.align 2, 0
@@ -7058,7 +7058,7 @@ _08015D92:
 	ldr r0, _08015DAC
 	adds r1, r6, #0
 	movs r2, #1
-	bl sub_08017CDC
+	bl ViewURoomPartnerTrainerCard
 	movs r0, #0x28
 	b _0801638A
 	.align 2, 0
@@ -11148,8 +11148,8 @@ _08017CD2:
 	.align 2, 0
 	thumb_func_end GetActivePartnersInfo
 
-	thumb_func_start sub_08017CDC
-sub_08017CDC: @ 0x08017CDC
+	thumb_func_start ViewURoomPartnerTrainerCard
+ViewURoomPartnerTrainerCard: @ 0x08017CDC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -11357,5 +11357,5 @@ _08017EA8:
 	bx r0
 	.align 2, 0
 _08017EB8: .4byte 0x082C1FA4
-	thumb_func_end sub_08017CDC
+	thumb_func_end ViewURoomPartnerTrainerCard
 

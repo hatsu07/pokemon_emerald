@@ -790,7 +790,7 @@ union_room.s
 08017c48 union_room.s sub_08017C48_jp
 08017c88 union_room.s sub_08017C88_jp
 08017c98 union_room.s sub_08017C98_jp
-08017cdc union_room.s sub_08017CDC_jp
+08017cdc union_room.s ViewURoomPartnerTrainerCard
 mystery_gift.s
 08017ebc mystery_gift.s vblankcb_mystery_gift_e_reader_run
 08017ed0 mystery_gift.s c2_mystery_gift_e_reader_run
