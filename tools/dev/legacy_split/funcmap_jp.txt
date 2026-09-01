@@ -6636,7 +6636,7 @@ pokedex.s
 080c0fcc pokedex.s sub_080C0FCC_jp
 080c1058 pokedex.s sub_080C1058_jp
 080c1104 pokedex.s sub_080C1104_jp
-080c117c pokedex.s sub_080C117C_jp
+080c117c pokedex.s Task_HandleSearchParameterInput
 080c137c pokedex.s sub_080C137C_jp
 080c13b4 pokedex.s sub_080C13B4_jp
 080c13dc pokedex.s sub_080C13DC_jp

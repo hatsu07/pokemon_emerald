@@ -12689,11 +12689,11 @@ Task_SelectSearchMenuItem: @ 0x080C1104
 _080C116C: .4byte 0x03005B60
 _080C1170: .4byte gPokedexData_085443CC
 _080C1174: .4byte 0x085C9299
-_080C1178: .4byte 0x080C117D
+_080C1178: .4byte Task_HandleSearchParameterInput + 1
 	thumb_func_end Task_SelectSearchMenuItem
 
-	thumb_func_start sub_080C117C
-sub_080C117C: @ 0x080C117C
+	thumb_func_start Task_HandleSearchParameterInput
+Task_HandleSearchParameterInput: @ 0x080C117C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -12933,7 +12933,7 @@ _080C136C:
 	bx r0
 	.align 2, 0
 _080C1378: .4byte 0x085C9299
-	thumb_func_end sub_080C117C
+	thumb_func_end Task_HandleSearchParameterInput
 
 	thumb_func_start Task_ExitSearch
 Task_ExitSearch: @ 0x080C137C
@@ -14002,7 +14002,7 @@ SpriteCB_SearchParameterScrollArrow: @ 0x080C1B84
 	b _080C1BF4
 	.align 2, 0
 _080C1BC4: .4byte 0x03005B60
-_080C1BC8: .4byte 0x080C117D
+_080C1BC8: .4byte Task_HandleSearchParameterInput + 1
 _080C1BCC:
 	ldrh r0, [r4, #0x2e]
 	lsls r0, r0, #0x18
