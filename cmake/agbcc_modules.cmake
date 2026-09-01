@@ -1066,6 +1066,14 @@ add_agbcc_module(FIELD_EFFECT_WATERFALL field_effect_waterfall
         "WaterfallFieldEffect_WaitForShowMon=36"
         "WaterfallFieldEffect_RideUp=40"
         "WaterfallFieldEffect_ContinueRideOrEnd=88")
+
+add_agbcc_module(FIELD_EFFECT_DIVE field_effect_dive
+    SYMBOL_SIZES
+        "FldEff_UseDive=60"
+        "Task_UseDive=56"
+        "DiveFieldEffect_Init=20"
+        "DiveFieldEffect_ShowMon=40"
+        "DiveFieldEffect_TryWarp=88")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409

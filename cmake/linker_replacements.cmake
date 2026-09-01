@@ -557,6 +557,7 @@ string(CONCAT FIELD_EFFECT_POKEBALL_GLOW_EFFECT5_NEW_PLACEMENT
         ${C_BUILD_DIR}/field_effect_fall_warp.o(.text);
 ${C_BUILD_DIR}/field_effect_escalator_warp.o(.text);
 ${C_BUILD_DIR}/field_effect_waterfall.o(.text);
+${C_BUILD_DIR}/field_effect_dive.o(.text);
 ${ASM_BUILD_DIR}/field_effect_after_pokeball_glow_effect5.o(.text);")
 replace_linker_text_placement(
     field_effect

@@ -624,9 +624,11 @@ sWaterfallFieldEffectFuncs:
 	.4byte WaterfallFieldEffect_WaitForShowMon
 	.4byte WaterfallFieldEffect_RideUp
 	.4byte WaterfallFieldEffect_ContinueRideOrEnd
-	.4byte dive_1_lock
-	.4byte dive_2_unknown
-	.4byte dive_3_unknown
+.global sDiveFieldEffectFuncs
+sDiveFieldEffectFuncs:
+	.4byte DiveFieldEffect_Init
+	.4byte DiveFieldEffect_ShowMon
+	.4byte DiveFieldEffect_TryWarp
 	.4byte LavaridgeGymB1FWarpEffect_Init
 	.4byte LavaridgeGymB1FWarpEffect_CameraShake
 	.4byte LavaridgeGymB1FWarpEffect_Launch
