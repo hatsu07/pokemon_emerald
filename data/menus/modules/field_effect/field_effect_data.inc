@@ -643,6 +643,8 @@ sLavaridgeGymB1FWarpExitEffectFuncs:
 	.4byte LavaridgeGymB1FWarpExitEffect_StartPopOut
 	.4byte LavaridgeGymB1FWarpExitEffect_PopOut
 	.4byte LavaridgeGymB1FWarpExitEffect_End
+.global sLavaridgeGym1FWarpEffectFuncs
+sLavaridgeGym1FWarpEffectFuncs:
 	.4byte LavaridgeGym1FWarpEffect_Init
 	.4byte LavaridgeGym1FWarpEffect_AshPuff
 	.4byte LavaridgeGym1FWarpEffect_Disappear
