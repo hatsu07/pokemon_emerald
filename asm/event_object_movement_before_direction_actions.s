@@ -8738,15 +8738,15 @@ MovementType_RunInPlace_callback: @ 0x08090B58
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_RunInPlace_callback
 
-	thumb_func_start sub_08090B6C
-sub_08090B6C: @ 0x08090B6C
+	thumb_func_start MovementType_RunInPlace_callback_Return
+MovementType_RunInPlace_callback_Return: @ 0x08090B6C
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08090B74: .4byte 0x084E5D40
-	thumb_func_end sub_08090B6C
+	thumb_func_end MovementType_RunInPlace_callback_Return
 
 	thumb_func_start MovementType_WalkSequenceRightLeftDownUp_Step1
 MovementType_WalkSequenceRightLeftDownUp_Step1: @ 0x08090B78
@@ -8819,15 +8819,15 @@ MovementType_WalkBackAndForth_callback: @ 0x08090BE4
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_WalkBackAndForth_callback
 
-	thumb_func_start sub_08090BF8
-sub_08090BF8: @ 0x08090BF8
+	thumb_func_start MovementType_WalkBackAndForth_callback_Return
+MovementType_WalkBackAndForth_callback_Return: @ 0x08090BF8
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08090C00: .4byte 0x084E5D50
-	thumb_func_end sub_08090BF8
+	thumb_func_end MovementType_WalkBackAndForth_callback_Return
 
 	thumb_func_start MovementType_WalkSequenceDownUpRightLeft_Step1
 MovementType_WalkSequenceDownUpRightLeft_Step1: @ 0x08090C04
@@ -8900,15 +8900,15 @@ MovementType_WalkInPlace_callback: @ 0x08090C70
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_WalkInPlace_callback
 
-	thumb_func_start sub_08090C84
-sub_08090C84: @ 0x08090C84
+	thumb_func_start MovementType_WalkInPlace_callback_Return
+MovementType_WalkInPlace_callback_Return: @ 0x08090C84
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08090C8C: .4byte 0x084E5D60
-	thumb_func_end sub_08090C84
+	thumb_func_end MovementType_WalkInPlace_callback_Return
 
 	thumb_func_start MovementType_WalkSequenceLeftDownUpRight_Step1
 MovementType_WalkSequenceLeftDownUpRight_Step1: @ 0x08090C90
@@ -8981,15 +8981,15 @@ MovementType_WalkSequenceDownLeftRightUp_callback: @ 0x08090CFC
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_WalkSequenceDownLeftRightUp_callback
 
-	thumb_func_start sub_08090D10
-sub_08090D10: @ 0x08090D10
+	thumb_func_start MovementType_WalkSequenceDownLeftRightUp_callback_Return
+MovementType_WalkSequenceDownLeftRightUp_callback_Return: @ 0x08090D10
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08090D18: .4byte 0x084E5D70
-	thumb_func_end sub_08090D10
+	thumb_func_end MovementType_WalkSequenceDownLeftRightUp_callback_Return
 
 	thumb_func_start MovementType_WalkSequenceUpLeftRightDown_Step1
 MovementType_WalkSequenceUpLeftRightDown_Step1: @ 0x08090D1C
@@ -9062,15 +9062,15 @@ MovementType_WalkSequenceDownLeftUpRight_callback: @ 0x08090D88
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_WalkSequenceDownLeftUpRight_callback
 
-	thumb_func_start sub_08090D9C
-sub_08090D9C: @ 0x08090D9C
+	thumb_func_start MovementType_WalkSequenceDownLeftUpRight_callback_Return
+MovementType_WalkSequenceDownLeftUpRight_callback_Return: @ 0x08090D9C
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08090DA4: .4byte 0x084E5D80
-	thumb_func_end sub_08090D9C
+	thumb_func_end MovementType_WalkSequenceDownLeftUpRight_callback_Return
 
 	thumb_func_start MovementType_WalkSequenceLeftRightDownUp_Step1
 MovementType_WalkSequenceLeftRightDownUp_Step1: @ 0x08090DA8
@@ -9143,15 +9143,15 @@ MovementType_WalkSequenceDownRightLeftUp_callback: @ 0x08090E14
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_WalkSequenceDownRightLeftUp_callback
 
-	thumb_func_start sub_08090E28
-sub_08090E28: @ 0x08090E28
+	thumb_func_start MovementType_WalkSequenceDownRightLeftUp_callback_Return
+MovementType_WalkSequenceDownRightLeftUp_callback_Return: @ 0x08090E28
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08090E30: .4byte 0x084E5D90
-	thumb_func_end sub_08090E28
+	thumb_func_end MovementType_WalkSequenceDownRightLeftUp_callback_Return
 
 	thumb_func_start MovementType_WalkSequenceDownUpLeftRight_Step1
 MovementType_WalkSequenceDownUpLeftRight_Step1: @ 0x08090E34
@@ -9224,15 +9224,15 @@ MovementType_WalkSequenceDownRightUpLeft_callback: @ 0x08090EA0
 	lsls r0, r0, #0x18
 	thumb_func_end MovementType_WalkSequenceDownRightUpLeft_callback
 
-	thumb_func_start sub_08090EB4
-sub_08090EB4: @ 0x08090EB4
+	thumb_func_start MovementType_WalkSequenceDownRightUpLeft_callback_Return
+MovementType_WalkSequenceDownRightUpLeft_callback_Return: @ 0x08090EB4
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _08090EBC: .4byte 0x084E5D9C
-	thumb_func_end sub_08090EB4
+	thumb_func_end MovementType_WalkSequenceDownRightUpLeft_callback_Return
 
 	thumb_func_start MovementType_WalkSequenceRightDownUpLeft_Step1
 MovementType_WalkSequenceRightDownUpLeft_Step1: @ 0x08090EC0
