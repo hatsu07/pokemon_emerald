@@ -338,7 +338,7 @@ FieldEffectScript_DestroyDeoxysRock: @ 0x0828A281
 	fe_field_eff_end
 
 FieldEffectScript_MoveDeoxysRock: @ 0x0828A287
-	fe_field_eff_callnative 0x080B9581
+	fe_field_eff_callnative FldEff_MoveDeoxysRock
 	fe_field_eff_end
 
 	.byte 0x00, 0x00, 0x00 @ alignment padding at 0x0828A28D

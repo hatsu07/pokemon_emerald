@@ -1228,6 +1228,12 @@ add_agbcc_module(DEOXYS_ROCK_DESTROY_FIELD_EFFECT field_effect_deoxys_rock_destr
         "DestroyDeoxysRockEffect_RockFragments=136"
         "DestroyDeoxysRockEffect_WaitAndEnd=72"
         "CreateDeoxysRockFragments=148")
+
+add_agbcc_module(DEOXYS_ROCK_MOVE_FIELD_EFFECT field_effect_deoxys_rock_move
+    SYMBOL_SIZES
+        "SpriteCB_DeoxysRockFragment=112"
+        "FldEff_MoveDeoxysRock=180"
+        "Task_MoveDeoxysRock=220")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409
