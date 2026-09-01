@@ -39,7 +39,9 @@ sHofMonitorSmall_Gfx: @ 0x085359DC
 sHofMonitor_Pal: @ 0x08535ADC
 	.incbin "build/graphics/field_effects/palettes/hof_monitor.gbapal"
 	@ pret/pokeemerald-jp direct xref for 0x08535AFC: field_effect.s: FieldMoveShowMonOutdoorsEffect_LoadGfx
-	.globl gFieldEffectData_08535AFC
+	.global sFieldMoveStreaksOutdoors_Gfx
+sFieldMoveStreaksOutdoors_Gfx:
+.globl gFieldEffectData_08535AFC
 gFieldEffectData_08535AFC: @ 0x08535AFC
 	@ analyzed canonical ROM range 0x08535AFC-0x08535CFB
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -76,6 +78,8 @@ gFieldEffectData_08535AFC: @ 0x08535AFC
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
+.global sFieldMoveStreaksOutdoors_Pal
+sFieldMoveStreaksOutdoors_Pal:
 	@ Resolved pointer table; original ROM range 0x535CFC..0x535D1B.
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
@@ -83,7 +87,9 @@ gFieldEffectData_08535AFC: @ 0x08535AFC
 	@ ANALYSIS: ZERO_PADDING size=0x18
 	.space 0x18, 0
 	@ pret/pokeemerald-jp direct xref for 0x08535D1C: field_effect.s: LoadFieldMoveOutdoorStreaksTilemap
-	.globl gFieldEffectData_08535D1C
+	.global sFieldMoveStreaksOutdoors_Tilemap
+sFieldMoveStreaksOutdoors_Tilemap:
+.globl gFieldEffectData_08535D1C
 gFieldEffectData_08535D1C: @ 0x08535D1C
 	@ analyzed canonical ROM range 0x08535D1C-0x08535F9B
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -676,13 +682,15 @@ sTeleportWarpInFieldEffectFuncs:
 	.4byte TeleportWarpInFieldEffect_Init
 	.4byte TeleportWarpInFieldEffect_SpinEnter
 	.4byte TeleportWarpInFieldEffect_SpinGround
+.global sFieldMoveShowMonOutdoorsEffectFuncs
+sFieldMoveShowMonOutdoorsEffectFuncs:
 	.4byte FieldMoveShowMonOutdoorsEffect_Init
 	.4byte FieldMoveShowMonOutdoorsEffect_LoadGfx
 	.4byte FieldMoveShowMonOutdoorsEffect_CreateBanner
 	.4byte FieldMoveShowMonOutdoorsEffect_WaitForMon
 	.4byte FieldMoveShowMonOutdoorsEffect_ShrinkBanner
 	.4byte FieldMoveShowMonOutdoorsEffect_RestoreBg
-	.4byte overworld_bg_setup_2
+	.4byte FieldMoveShowMonOutdoorsEffect_End
 	.4byte FieldMoveShowMonIndoorsEffect_Init
 	.4byte FieldMoveShowMonIndoorsEffect_LoadGfx
 	.4byte FieldMoveShowMonIndoorsEffect_SlideBannerOn

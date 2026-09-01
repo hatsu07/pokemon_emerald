@@ -1130,6 +1130,21 @@ add_agbcc_module(FIELD_EFFECT_TELEPORT_WARP field_effect_teleport_warp
         "TeleportWarpInFieldEffect_Init=140"
         "TeleportWarpInFieldEffect_SpinEnter=260"
         "TeleportWarpInFieldEffect_SpinGround=140")
+
+add_agbcc_module(FIELD_MOVE_SHOW_MON_OUTDOORS field_move_show_mon_outdoors
+    SYMBOL_SIZES
+        "FldEff_FieldMoveShowMon=92"
+        "FldEff_FieldMoveShowMonInit=92"
+        "Task_FieldMoveShowMonOutdoors=48"
+        "FieldMoveShowMonOutdoorsEffect_Init=116"
+        "FieldMoveShowMonOutdoorsEffect_LoadGfx=104"
+        "FieldMoveShowMonOutdoorsEffect_CreateBanner=140"
+        "FieldMoveShowMonOutdoorsEffect_WaitForMon=48"
+        "FieldMoveShowMonOutdoorsEffect_ShrinkBanner=84"
+        "FieldMoveShowMonOutdoorsEffect_RestoreBg=72"
+        "FieldMoveShowMonOutdoorsEffect_End=84"
+        "VBlankCB_FieldMoveShowMonOutdoors=104"
+        "LoadFieldMoveOutdoorStreaksTilemap=64")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409
