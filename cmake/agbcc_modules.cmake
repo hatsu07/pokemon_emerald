@@ -1160,6 +1160,13 @@ add_agbcc_module(FIELD_MOVE_SHOW_MON_INDOORS field_move_show_mon_indoors
         "AnimateIndoorShowMonBg=16"
         "SlideIndoorBannerOnscreen=184"
         "SlideIndoorBannerOffscreen=112")
+
+add_agbcc_module(FIELD_MOVE_MON_SPRITE field_move_mon_sprite
+    SYMBOL_SIZES
+        "InitFieldMoveMonSprite=96"
+        "SpriteCB_FieldMoveMonSlideOnscreen=68"
+        "SpriteCB_FieldMoveMonWaitAfterCry=28"
+        "SpriteCB_FieldMoveMonSlideOffscreen=36")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409
