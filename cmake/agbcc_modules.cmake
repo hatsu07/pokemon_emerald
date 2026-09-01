@@ -1074,6 +1074,23 @@ add_agbcc_module(FIELD_EFFECT_DIVE field_effect_dive
         "DiveFieldEffect_Init=20"
         "DiveFieldEffect_ShowMon=40"
         "DiveFieldEffect_TryWarp=88")
+
+add_agbcc_module(FIELD_EFFECT_LAVARIDGE_GYM_B1F_WARP field_effect_lavaridge_gym_b1f_warp
+    SYMBOL_SIZES
+        "StartLavaridgeGymB1FWarp=24"
+        "Task_LavaridgeGymB1FWarp=92"
+        "LavaridgeGymB1FWarpEffect_Init=56"
+        "LavaridgeGymB1FWarpEffect_CameraShake=52"
+        "LavaridgeGymB1FWarpEffect_Launch=76"
+        "LavaridgeGymB1FWarpEffect_Rise=244"
+        "LavaridgeGymB1FWarpEffect_FadeOut=28"
+        "LavaridgeGymB1FWarpEffect_Warp=84"
+        "FieldCB_LavaridgeGymB1FWarpExit=40"
+        "Task_LavaridgeGymB1FWarpExit=92"
+        "LavaridgeGymB1FWarpExitEffect_Init=48"
+        "LavaridgeGymB1FWarpExitEffect_StartPopOut=76"
+        "LavaridgeGymB1FWarpExitEffect_PopOut=84"
+        "LavaridgeGymB1FWarpExitEffect_End=56")
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409

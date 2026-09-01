@@ -629,12 +629,16 @@ sDiveFieldEffectFuncs:
 	.4byte DiveFieldEffect_Init
 	.4byte DiveFieldEffect_ShowMon
 	.4byte DiveFieldEffect_TryWarp
+.global sLavaridgeGymB1FWarpEffectFuncs
+sLavaridgeGymB1FWarpEffectFuncs:
 	.4byte LavaridgeGymB1FWarpEffect_Init
 	.4byte LavaridgeGymB1FWarpEffect_CameraShake
 	.4byte LavaridgeGymB1FWarpEffect_Launch
 	.4byte LavaridgeGymB1FWarpEffect_Rise
 	.4byte LavaridgeGymB1FWarpEffect_FadeOut
 	.4byte LavaridgeGymB1FWarpEffect_Warp
+.global sLavaridgeGymB1FWarpExitEffectFuncs
+sLavaridgeGymB1FWarpExitEffectFuncs:
 	.4byte LavaridgeGymB1FWarpExitEffect_Init
 	.4byte LavaridgeGymB1FWarpExitEffect_StartPopOut
 	.4byte LavaridgeGymB1FWarpExitEffect_PopOut
