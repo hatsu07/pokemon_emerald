@@ -5755,7 +5755,7 @@ _080D9E44: .4byte 0x02039BCA
 _080D9E48: .4byte 0x02039BC5
 _080D9E4C:
 	bl CalculateContestLiveUpdateData
-	bl sub_080DEC00
+	bl SetConestLiveUpdateTVData
 	bl ContestDebugPrintBitStrings
 _080D9E58:
 	ldr r1, _080D9E8C

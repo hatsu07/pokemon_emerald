@@ -7542,7 +7542,7 @@ contest.s
 080de748 contest.s ClearContestWinnerPicsInContestHall
 080de788 contest.s sub_080DE788
 080de958 contest.s sub_080DE958_jp
-080dec00 contest.s sub_080DEC00_jp
+080dec00 contest.s SetConestLiveUpdateTVData
 080dede0 contest.s ContestDebugToggleBitfields
 080dee2c contest.s ContestDebugPrintBitStrings
 shop.s

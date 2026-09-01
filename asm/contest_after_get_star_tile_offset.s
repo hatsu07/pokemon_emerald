@@ -8274,8 +8274,8 @@ _080DEBC8:
 _080DEBFC: .4byte 0x02039BD4
 	thumb_func_end CalculateContestLiveUpdateData
 
-	thumb_func_start sub_080DEC00
-sub_080DEC00: @ 0x080DEC00
+	thumb_func_start SetConestLiveUpdateTVData
+SetConestLiveUpdateTVData: @ 0x080DEC00
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8519,7 +8519,7 @@ _080DEDCC:
 	bx r0
 	.align 2, 0
 _080DEDDC: .4byte 0x02039BD4
-	thumb_func_end sub_080DEC00
+	thumb_func_end SetConestLiveUpdateTVData
 
 	thumb_func_start ContestDebugToggleBitfields
 ContestDebugToggleBitfields: @ 0x080DEDE0
