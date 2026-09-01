@@ -46,7 +46,7 @@ u8 DoFigure8Anim(
     return 0;
 }
 
-u8 sub_080954D4(
+u8 MovementAction_Figure8_Step1(
     struct Figure8Object *object,
     struct Figure8Sprite *sprite);
 
@@ -56,10 +56,10 @@ u8 MovementAction_Figure8_Step0(
 {
     InitFigure8Anim(object, sprite);
     sprite->movementActionId = 1;
-    return sub_080954D4(object, sprite);
+    return MovementAction_Figure8_Step1(object, sprite);
 }
 
-u8 sub_080954D4(
+u8 MovementAction_Figure8_Step1(
     struct Figure8Object *object,
     struct Figure8Sprite *sprite)
 {

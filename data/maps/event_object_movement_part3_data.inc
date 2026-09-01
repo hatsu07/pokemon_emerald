@@ -1438,7 +1438,7 @@ sMovementActionFuncs_AcroEndWheelieFaceRight: @ 0x084E6880
 	.4byte MovementAction_PauseSpriteAnim
 sMovementActionFuncs_Figure8: @ 0x084E68BC
 	.4byte MovementAction_Figure8_Step0
-	.4byte sub_080954D4
+	.4byte MovementAction_Figure8_Step1
 	.4byte MovementAction_PauseSpriteAnim
 sMovementActionFuncs_AcroWheelieHopFaceDown: @ 0x084E68C8
 	.4byte MovementAction_AcroWheelieHopFaceDown_Step0

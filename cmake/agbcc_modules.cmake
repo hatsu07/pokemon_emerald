@@ -659,7 +659,7 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_FIGURE8 event_object_movement_figure8
         "InitFigure8Anim=28"
         "DoFigure8Anim=56"
         "MovementAction_Figure8_Step0=32"
-        "sub_080954D4=32")
+        "MovementAction_Figure8_Step1=32")
 
 add_agbcc_module(EVENT_OBJECT_MOVEMENT_ACRO_WHEELIE_HOP_JUMP event_object_movement_acro_wheelie_hop_jump
     SYMBOL_SIZES

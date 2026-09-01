@@ -10264,8 +10264,8 @@ _080915B4: .4byte 0x02036FF0
 _080915B8: .4byte 0x080915BD
 	thumb_func_end MovementType_WalkSequenceUpRightDownLeft
 
-	thumb_func_start sub_080915BC
-sub_080915BC: @ 0x080915BC
+	thumb_func_start MovementType_WalkSequenceUpRightDownLeft_Dispatch
+MovementType_WalkSequenceUpRightDownLeft_Dispatch: @ 0x080915BC
 	push {r4, lr}
 	ldr r3, _080915D8
 	movs r4, #0x30
@@ -10275,17 +10275,17 @@ sub_080915BC: @ 0x080915BC
 	ldr r2, [r2]
 	bl _call_via_r2
 	lsls r0, r0, #0x18
-	thumb_func_end sub_080915BC
+	thumb_func_end MovementType_WalkSequenceUpRightDownLeft_Dispatch
 
-	thumb_func_start MovementAction_Figure8_Step1
-MovementAction_Figure8_Step1: @ 0x080915D0
+	thumb_func_start MovementType_WalkSequenceUpRightDownLeft_Dispatch_Return
+MovementType_WalkSequenceUpRightDownLeft_Dispatch_Return: @ 0x080915D0
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
 	bx r1
 	.align 2, 0
 _080915D8: .4byte 0x084E5E6C
-	thumb_func_end MovementAction_Figure8_Step1
+	thumb_func_end MovementType_WalkSequenceUpRightDownLeft_Dispatch_Return
 
 	thumb_func_start MovementType_WalkSequenceUpRightDownLeft_Step1
 MovementType_WalkSequenceUpRightDownLeft_Step1: @ 0x080915DC
