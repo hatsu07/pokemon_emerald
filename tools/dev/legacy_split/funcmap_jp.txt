@@ -788,7 +788,7 @@ union_room.s
 08017ba4 union_room.s sub_08017BA4_jp
 08017bdc union_room.s sub_08017BDC_jp
 08017c48 union_room.s sub_08017C48_jp
-08017c88 union_room.s sub_08017C88_jp
+08017c88 union_room.s StartScriptInteraction_jp
 08017c98 union_room.s sub_08017C98_jp
 08017cdc union_room.s ViewURoomPartnerTrainerCard
 mystery_gift.s

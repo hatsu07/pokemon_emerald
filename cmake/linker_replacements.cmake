@@ -677,9 +677,12 @@ replace_linker_text_placement(
 # BEGIN MATCHING AGBCC UNION ROOM PARTNER TRAINER CARD SUB705
 string(CONCAT UNION_ROOM_PARTNER_TRAINER_CARD_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/union_room.o(.text);\n"
+    "        ${C_BUILD_DIR}/union_room_start_script_interaction.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/union_room_after_start_script_interaction.o(.text);\n"
     "        ${C_BUILD_DIR}/union_room_partner_trainer_card.o(.text);")
 replace_linker_text_placement(
     union_room
     "${UNION_ROOM_PARTNER_TRAINER_CARD_NEW_PLACEMENT}"
     "Sub705 Union Room partner trainer card")
 # END MATCHING AGBCC UNION ROOM PARTNER TRAINER CARD SUB705
+# SUB706 inserts StartScriptInteraction C and the remaining union_room suffix before SUB705 C.
