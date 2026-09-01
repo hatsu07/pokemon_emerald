@@ -1348,7 +1348,7 @@ PlayerFaceHiddenItem: @ 0x080FE278
 	lsls r0, r0, #2
 	ldr r4, _080FE2E4
 	adds r0, r0, r4
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	movs r0, #0xff
 	movs r1, #0
 	movs r2, #0

@@ -51,7 +51,7 @@ extern u8 GetPlayerFacingDirection(void);
 extern void TryFadeOutOldMapMusic(void);
 extern void WarpFadeScreen(void);
 extern bool8 EventObjectIsMovementOverridden(struct ObjectEvent *);
-extern bool8 MovementAction_AcroEndWheelieFaceLeft_Step0(struct ObjectEvent *);
+extern bool8 ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *);
 extern bool8 BGMusicStopped(void);
 extern void SetEventObjectDirection(struct ObjectEvent *,u8);
 extern void SetWarpDestinationToEscapeWarp(void);
@@ -104,7 +104,7 @@ void EscapeRopeWarpOutEffect_Spin(struct Task *task)
         WarpFadeScreen();
     }
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
-    if (!EventObjectIsMovementOverridden(objectEvent) || MovementAction_AcroEndWheelieFaceLeft_Step0(objectEvent))
+    if (!EventObjectIsMovementOverridden(objectEvent) || ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
         if (task->tTimer == 0 && !(gPaletteFade[7] & 0x80) && BGMusicStopped() == TRUE)
         {
@@ -158,7 +158,7 @@ void EscapeRopeWarpInEffect_Spin(struct Task *task)
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     if (task->tSpinDelay == 0 || (--task->tSpinDelay) == 0)
     {
-        if (EventObjectIsMovementOverridden(objectEvent) && !MovementAction_AcroEndWheelieFaceLeft_Step0(objectEvent))
+        if (EventObjectIsMovementOverridden(objectEvent) && !ObjectEventClearHeldMovementIfFinished(objectEvent))
             return;
         if (task->tNumTurns > 31 && task->tStartDir == GetPlayerFacingDirection())
         {

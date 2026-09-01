@@ -1181,8 +1181,8 @@ _08092BF0:
 	bx r1
 	thumb_func_end EventObjectCheckHeldMovementStatus
 
-	thumb_func_start MovementAction_AcroEndWheelieFaceLeft_Step0
-MovementAction_AcroEndWheelieFaceLeft_Step0: @ 0x08092BF4
+	thumb_func_start ObjectEventClearHeldMovementIfFinished
+ObjectEventClearHeldMovementIfFinished: @ 0x08092BF4
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl EventObjectCheckHeldMovementStatus
@@ -1200,7 +1200,7 @@ _08092C0E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end MovementAction_AcroEndWheelieFaceLeft_Step0
+	thumb_func_end ObjectEventClearHeldMovementIfFinished
 
 	thumb_func_start EventObjectGetHeldMovementActionId
 EventObjectGetHeldMovementActionId: @ 0x08092C18

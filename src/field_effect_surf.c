@@ -56,7 +56,7 @@ extern void SetPlayerAvatarStateMask(u8 flags);
 extern void PlayerGetDestCoords(s16 *x, s16 *y);
 extern void MoveCoords(u8 direction, s16 *x, s16 *y);
 extern bool8 EventObjectIsMovementOverridden(struct ObjectEvent *objectEvent);
-extern bool8 MovementAction_AcroEndWheelieFaceLeft_Step0(struct ObjectEvent *objectEvent);
+extern bool8 ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *objectEvent);
 extern void SetPlayerAvatarFieldMove(void);
 extern void EventObjectSetHeldMovement(struct ObjectEvent *objectEvent, u8 movementActionId);
 extern bool8 EventObjectCheckHeldMovementStatus(struct ObjectEvent *objectEvent);
@@ -110,7 +110,7 @@ void SurfFieldEffect_FieldMovePose(struct Task *task)
 {
     struct ObjectEvent *objectEvent;
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
-    if (!EventObjectIsMovementOverridden(objectEvent) || MovementAction_AcroEndWheelieFaceLeft_Step0(objectEvent))
+    if (!EventObjectIsMovementOverridden(objectEvent) || ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
         SetPlayerAvatarFieldMove();
         EventObjectSetHeldMovement(objectEvent, MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
@@ -137,7 +137,7 @@ void SurfFieldEffect_JumpOnSurfBlob(struct Task *task)
     {
         objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
         EventObjectSetGraphicsId(objectEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
-        MovementAction_AcroEndWheelieFaceLeft_Step0(objectEvent);
+        ObjectEventClearHeldMovementIfFinished(objectEvent);
         EventObjectSetHeldMovement(objectEvent, GetJumpSpecialMovementAction(objectEvent->movementDirection));
         gFieldEffectArguments[0] = task->tDestX;
         gFieldEffectArguments[1] = task->tDestY;
@@ -151,7 +151,7 @@ void SurfFieldEffect_End(struct Task *task)
 {
     struct ObjectEvent *objectEvent;
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
-    if (MovementAction_AcroEndWheelieFaceLeft_Step0(objectEvent))
+    if (ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
         gPlayerAvatar.preventStep = FALSE;
         gPlayerAvatar.flags &= ~PLAYER_AVATAR_FLAG_CONTROLLABLE;

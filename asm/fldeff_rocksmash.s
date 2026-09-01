@@ -86,7 +86,7 @@ task08_080C9820: @ 0x081354F0
 	cmp r0, #0
 	beq _08135526
 	adds r0, r4, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08135572

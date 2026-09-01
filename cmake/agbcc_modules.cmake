@@ -647,7 +647,7 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_ACRO_POP_END_UNUSED event_object_movement
         "MovementAction_AcroPopWheelieRight_Step0=36"
         "MovementAction_AcroEndWheelieFaceDown_Step0=36"
         "MovementAction_AcroEndWheelieFaceUp_Step0=36"
-        "sub_08095388=36"
+        "MovementAction_AcroEndWheelieFaceLeft_Step0=36"
         "MovementAction_AcroEndWheelieFaceRight_Step0=36"
         "MovementAction_UnusedAcroActionDown_Step0=36"
         "MovementAction_UnusedAcroActionUp_Step0=36"

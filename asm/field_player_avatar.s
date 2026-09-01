@@ -97,7 +97,7 @@ TryInterruptEventObjectSpecialAnim: @ 0x0808A39C
 	cmp r0, #0
 	beq _0808A3F6
 	adds r0, r4, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0808A3F6
@@ -3580,7 +3580,7 @@ do_boulder_dust: @ 0x0808BD28
 	cmp r0, #0
 	beq _0808BD42
 	adds r0, r5, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 _0808BD42:
 	adds r0, r4, #0
 	bl EventObjectIsHeldMovementActive
@@ -3588,7 +3588,7 @@ _0808BD42:
 	cmp r0, #0
 	beq _0808BD54
 	adds r0, r4, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 _0808BD54:
 	adds r0, r5, #0
 	bl EventObjectIsMovementOverridden
@@ -3601,9 +3601,9 @@ _0808BD54:
 	cmp r0, #0
 	bne _0808BDD6
 	adds r0, r5, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	adds r0, r4, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	ldrb r0, [r6, #0xc]
 	bl GetWalkInPlaceNormalMovementAction
 	adds r1, r0, #0
@@ -3671,9 +3671,9 @@ PushBoulder_End: @ 0x0808BDE8
 	cmp r0, #0
 	beq _0808BE2A
 	adds r0, r4, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	adds r0, r5, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	ldr r1, _0808BE34
 	movs r0, #0
 	strb r0, [r1, #6]
@@ -3762,7 +3762,7 @@ PlayerAvatar_DoSecretBaseMatJump: @ 0x0808BEA8
 	movs r0, #1
 	strb r0, [r5, #6]
 	adds r0, r4, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808BF04
@@ -3898,7 +3898,7 @@ PlayerAvatar_SecretBaseMatSpinStep1: @ 0x0808BFA8
 	movs r2, #4
 	bl memcpy
 	adds r0, r5, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808C010
@@ -3958,7 +3958,7 @@ PlayerAvatar_SecretBaseMatSpinStep2: @ 0x0808C020
 	movs r2, #5
 	bl memcpy
 	adds r0, r4, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808C050
@@ -3986,7 +3986,7 @@ PlayerAvatar_SecretBaseMatSpinStep3: @ 0x0808C060
 	adds r4, r0, #0
 	adds r5, r1, #0
 	adds r0, r5, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808C0A4
@@ -4077,7 +4077,7 @@ taskFF_0805D1D4: @ 0x0808C10C
 	cmp r0, #0
 	beq _0808C138
 	adds r0, r5, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808C160
@@ -4123,7 +4123,7 @@ Task_WaitStopSurfing: @ 0x0808C178
 	ldr r1, _0808C1E8
 	adds r4, r0, r1
 	adds r0, r4, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808C1DE
@@ -5257,7 +5257,7 @@ _0808CA58:
 	b _0808CAFA
 _0808CA5E:
 	adds r0, r4, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0808CAFA

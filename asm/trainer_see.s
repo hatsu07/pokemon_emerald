@@ -834,7 +834,7 @@ TrainerMoveToPlayer: @ 0x080B3958
 	cmp r0, #0
 	beq _080B3976
 	adds r0, r4, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B39AA
@@ -882,7 +882,7 @@ PlayerFaceApproachingTrainer: @ 0x080B39B4
 	cmp r0, #0
 	beq _080B39D2
 	adds r0, r5, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B3A60
@@ -920,7 +920,7 @@ _080B39D2:
 	cmp r0, #0
 	beq _080B3A2A
 	adds r0, r4, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B3A60
@@ -976,7 +976,7 @@ WaitPlayerFaceApproachingTrainer: @ 0x080B3A70
 	cmp r0, #0
 	beq _080B3A9C
 	adds r0, r4, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B3AA2
@@ -1004,7 +1004,7 @@ RevealDisguisedTrainer: @ 0x080B3AB4
 	cmp r0, #0
 	beq _080B3AD2
 	adds r0, r4, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B3AE0
@@ -1027,7 +1027,7 @@ WaitRevealDisguisedTrainer: @ 0x080B3AE8
 	push {r4, lr}
 	adds r4, r1, #0
 	adds r0, r2, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B3AFC
@@ -1051,7 +1051,7 @@ RevealHiddenTrainer: @ 0x080B3B04
 	cmp r0, #0
 	beq _080B3B22
 	adds r0, r4, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B3B30
@@ -1152,7 +1152,7 @@ JumpInPlaceHiddenTrainer: @ 0x080B3B90
 	orrs r1, r2
 	strb r1, [r0, #5]
 	adds r0, r4, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c

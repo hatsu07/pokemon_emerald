@@ -21,7 +21,7 @@ struct MossdeepGymState
 extern void *AllocZeroed(u32 size);
 extern void Free(void *ptr);
 extern u8 GetEventObjectIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup);
-extern void MovementAction_AcroEndWheelieFaceLeft_Step0(void *eventObject);
+extern void ObjectEventClearHeldMovementIfFinished(void *eventObject);
 extern void ScriptMovement_UnfreezeObjectEvents(void);
 
 void InitMossdeepGymTiles(u8 mode)
@@ -42,7 +42,7 @@ void FinishMossdeepGymTiles(void)
     }
 
     eventObjectId = GetEventObjectIdByLocalIdAndMap(0xFF, 0, 0);
-    MovementAction_AcroEndWheelieFaceLeft_Step0(
+    ObjectEventClearHeldMovementIfFinished(
         (void *)(0x02036FF0 + eventObjectId * 36));
     ScriptMovement_UnfreezeObjectEvents();
 }

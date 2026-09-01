@@ -70,7 +70,7 @@ extern void ScriptContext2_Enable(void);
 extern void ScriptContext2_Disable(void);
 
 extern bool8 EventObjectIsMovementOverridden(struct ObjectEvent *objectEvent);
-extern bool8 MovementAction_AcroEndWheelieFaceLeft_Step0(
+extern bool8 ObjectEventClearHeldMovementIfFinished(
     struct ObjectEvent *objectEvent);
 extern void EventObjectSetHeldMovement(
     struct ObjectEvent *objectEvent,
@@ -138,7 +138,7 @@ bool8 WaterfallFieldEffect_ShowMon(
     ScriptContext2_Enable();
     if (!EventObjectIsMovementOverridden(objectEvent))
     {
-        MovementAction_AcroEndWheelieFaceLeft_Step0(objectEvent);
+        ObjectEventClearHeldMovementIfFinished(objectEvent);
         gFieldEffectArguments[0] = task->tMonId;
         FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
         task->tState++;
@@ -172,7 +172,7 @@ bool8 WaterfallFieldEffect_ContinueRideOrEnd(
     struct Task *task,
     struct ObjectEvent *objectEvent)
 {
-    if (!MovementAction_AcroEndWheelieFaceLeft_Step0(objectEvent))
+    if (!ObjectEventClearHeldMovementIfFinished(objectEvent))
         return FALSE;
 
     if (MetatileBehavior_IsWaterfall(objectEvent->currentMetatileBehavior))

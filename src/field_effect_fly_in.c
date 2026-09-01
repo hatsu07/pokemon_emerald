@@ -157,7 +157,7 @@ extern struct Sprite gSprites[MAX_SPRITES];
 
 extern u8 CreateTask(TaskFunc func, u8 priority);
 extern bool8 EventObjectIsMovementOverridden(struct ObjectEvent *);
-extern bool8 MovementAction_AcroEndWheelieFaceLeft_Step0(struct ObjectEvent *);
+extern bool8 ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *);
 extern void SetPlayerAvatarStateMask(u8 flags);
 extern void SetSurfBlob_BobState(u8 spriteId, u8 state);
 extern u8 GetPlayerAvatarGraphicsIdByStateId(u8 state);
@@ -185,7 +185,6 @@ extern void StartFlyBirdSwoopDown(u8 spriteId);
 extern void SetFlyBirdPlayerSpriteId(u8 birdSpriteId, u8 playerSpriteId);
 
 #define ObjectEventIsMovementOverridden EventObjectIsMovementOverridden
-#define ObjectEventClearHeldMovementIfFinished MovementAction_AcroEndWheelieFaceLeft_Step0
 #define ObjectEventSetGraphicsId EventObjectSetGraphicsId
 #define ObjectEventSetHeldMovement EventObjectSetHeldMovement
 #define MoveObjectEventToMapCoords MoveEventObjectToMapCoords

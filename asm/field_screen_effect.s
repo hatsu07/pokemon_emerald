@@ -661,7 +661,7 @@ _080AEDD4: .4byte 0x02036FF0
 	lsls r0, r0, #2
 	ldr r1, _080AEE18
 	adds r0, r0, r1
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	movs r0, #3
 	strh r0, [r5, #8]
 	b _080AEE46
@@ -1490,7 +1490,7 @@ _080AF464: .4byte 0x02036FF0
 	lsls r0, r0, #2
 	ldr r1, _080AF4B0
 	adds r0, r0, r1
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	movs r0, #0
 	bl SetPlayerVisibility
 	movs r0, #3

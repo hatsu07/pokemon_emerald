@@ -2467,7 +2467,7 @@ Task_WateringBerryTreeAnim_1: @ 0x080FB760
 	cmp r0, #0
 	beq _080FB78C
 	adds r0, r4, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080FB7BE
@@ -2516,7 +2516,7 @@ Task_WateringBerryTreeAnim_2: @ 0x080FB7D4
 	ldr r1, _080FB82C
 	adds r5, r0, r1
 	adds r0, r5, #0
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080FB838

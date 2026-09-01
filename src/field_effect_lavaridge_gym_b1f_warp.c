@@ -136,7 +136,7 @@ extern void ScriptContext2_Disable(void);
 extern bool8 IsWeatherNotFadingIn(void);
 extern u8 GetJumpMovementAction(u8);
 extern u8 EventObjectSetHeldMovement(struct ObjectEvent *,u8);
-extern bool8 MovementAction_AcroEndWheelieFaceLeft_Step0(struct ObjectEvent *);
+extern bool8 ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *);
 
 #define tState data[0]
 #define tShake data[1]
@@ -317,7 +317,7 @@ bool8 LavaridgeGymB1FWarpExitEffect_PopOut(struct Task *task, struct ObjectEvent
 
 bool8 LavaridgeGymB1FWarpExitEffect_End(struct Task *task, struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
-    if (MovementAction_AcroEndWheelieFaceLeft_Step0(objectEvent))
+    if (ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
         gPlayerAvatar.preventStep = FALSE;
         ScriptContext2_Disable();

@@ -81,8 +81,7 @@ u8 MovementAction_AcroEndWheelieFaceUp_Step0(
     return 0;
 }
 
-// JP duplicate-pattern left-facing end-wheelie action; preserve original symbol name.
-u8 sub_08095388(
+u8 MovementAction_AcroEndWheelieFaceLeft_Step0(
     void *object,
     void *sprite)
 {

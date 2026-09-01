@@ -891,7 +891,7 @@ gMovementActionFuncTablePointers: @ 0x084E60A4
 	.4byte sMovementActionFuncs_AcroPopWheelieRight @ movement action 107
 	.4byte sMovementActionFuncs_AcroEndWheelieFaceDown @ movement action 108
 	.4byte sMovementActionFuncs_AcroEndWheelieFaceUp @ movement action 109
-	.4byte sMovementActionFuncs_sub_08095388 @ movement action 110
+	.4byte sMovementActionFuncs_AcroEndWheelieFaceLeft @ movement action 110
 	.4byte sMovementActionFuncs_AcroEndWheelieFaceRight @ movement action 111
 	.4byte sMovementActionFuncs_AcroWheelieHopFaceDown @ movement action 112
 	.4byte sMovementActionFuncs_AcroWheelieHopFaceUp @ movement action 113
@@ -1416,8 +1416,8 @@ sMovementActionFuncs_AcroEndWheelieFaceUp: @ 0x084E6868
 	.4byte MovementAction_AcroEndWheelieFaceUp_Step0
 	.4byte MovementAction_WaitSpriteAnim
 	.4byte MovementAction_PauseSpriteAnim
-sMovementActionFuncs_sub_08095388: @ 0x084E6874
-	.4byte sub_08095388
+sMovementActionFuncs_AcroEndWheelieFaceLeft: @ 0x084E6874
+	.4byte MovementAction_AcroEndWheelieFaceLeft_Step0
 	.4byte MovementAction_WaitSpriteAnim
 	.4byte MovementAction_PauseSpriteAnim
 sMovementActionFuncs_AcroEndWheelieFaceRight: @ 0x084E6880

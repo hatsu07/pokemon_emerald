@@ -157,7 +157,7 @@ extern const void *const gFieldEffectObjectTemplatePointers[];
 
 extern u8 CreateTask(TaskFunc func, u8 priority);
 extern bool8 EventObjectIsMovementOverridden(struct ObjectEvent *);
-extern bool8 MovementAction_AcroEndWheelieFaceLeft_Step0(struct ObjectEvent *);
+extern bool8 ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *);
 extern void SetPlayerAvatarStateMask(u8 flags);
 extern void SetPlayerAvatarFieldMove(void);
 extern void EventObjectSetHeldMovement(struct ObjectEvent *, u8 movementActionId);
@@ -187,7 +187,6 @@ extern void FreeOamMatrix(u8 matrixNum);
 extern void CalcCenterToCornerVec(struct Sprite *, u8 shape, u8 size, u8 affineMode);
 
 #define ObjectEventIsMovementOverridden EventObjectIsMovementOverridden
-#define ObjectEventClearHeldMovementIfFinished MovementAction_AcroEndWheelieFaceLeft_Step0
 #define ObjectEventSetHeldMovement EventObjectSetHeldMovement
 #define ObjectEventSetGraphicsId EventObjectSetGraphicsId
 #define ObjectEventClearHeldMovementIfActive EventObjectClearHeldMovementIfActive

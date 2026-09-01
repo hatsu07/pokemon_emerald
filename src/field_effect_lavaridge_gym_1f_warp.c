@@ -60,7 +60,7 @@ extern void FieldEffectStop(struct Sprite *,u8);
 extern u8 CreateTask(TaskFunc,u8);
 extern void FreezeEventObjects(void);
 extern void CameraObjectReset2(void);
-extern bool8 MovementAction_AcroEndWheelieFaceLeft_Step0(struct ObjectEvent *);
+extern bool8 ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *);
 extern u32 FieldEffectStart(u8);
 extern u8 GetWalkInPlaceFastestMovementAction(u8);
 extern u8 EventObjectSetHeldMovement(struct ObjectEvent *,u8);
@@ -113,7 +113,7 @@ bool8 LavaridgeGym1FWarpEffect_Init(struct Task *task, struct ObjectEvent *objec
 }
 bool8 LavaridgeGym1FWarpEffect_AshPuff(struct Task *task, struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
-    if (MovementAction_AcroEndWheelieFaceLeft_Step0(objectEvent))
+    if (ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
         if (task->tAshPuffSpriteId > 3)
         {

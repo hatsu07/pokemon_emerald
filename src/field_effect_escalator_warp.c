@@ -165,7 +165,7 @@ extern void StopEscalator(void);
 extern bool8 IsEscalatorMoving(void);
 
 extern bool8 EventObjectIsMovementOverridden(struct ObjectEvent *objectEvent);
-extern bool8 MovementAction_AcroEndWheelieFaceLeft_Step0(struct ObjectEvent *objectEvent);
+extern bool8 ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *objectEvent);
 extern u8 GetPlayerFacingDirection(void);
 extern u8 GetFaceDirectionMovementAction(u8 direction);
 extern u8 GetWalkNormalMovementAction(u8 direction);
@@ -250,7 +250,7 @@ bool8 EscalatorWarpOut_WaitForPlayer(struct Task *task)
 
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     if (!EventObjectIsMovementOverridden(objectEvent)
-     || MovementAction_AcroEndWheelieFaceLeft_Step0(objectEvent))
+     || ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
         EventObjectSetHeldMovement(
             objectEvent,
@@ -478,7 +478,7 @@ bool8 EscalatorWarpIn_End(struct Task *task)
     struct ObjectEvent *objectEvent;
 
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
-    if (MovementAction_AcroEndWheelieFaceLeft_Step0(objectEvent))
+    if (ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
         CameraObjectReset1();
         ScriptContext2_Disable();

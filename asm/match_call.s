@@ -812,7 +812,7 @@ MatchCall_EndCall: @ 0x08195FF0
 	lsls r0, r0, #2
 	ldr r1, _08196050
 	adds r0, r0, r1
-	bl MovementAction_AcroEndWheelieFaceLeft_Step0
+	bl ObjectEventClearHeldMovementIfFinished
 	bl ScriptMovement_UnfreezeObjectEvents
 	bl UnfreezeEventObjects
 	bl ScriptContext2_Disable
