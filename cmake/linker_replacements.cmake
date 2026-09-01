@@ -670,3 +670,13 @@ replace_linker_text_placement(
 # BEGIN MATCHING AGBCC EVENT_OBJECT DIRECTION_ACTIONS BATCH439
 # Batch405 before ASM refined into before / grouped C / after; downstream C/ASM placements stay intact.
 # END MATCHING AGBCC EVENT_OBJECT DIRECTION_ACTIONS BATCH439
+
+# BEGIN MATCHING AGBCC UNION ROOM PARTNER TRAINER CARD SUB705
+string(CONCAT UNION_ROOM_PARTNER_TRAINER_CARD_NEW_PLACEMENT
+    "${ASM_BUILD_DIR}/union_room.o(.text);\n"
+    "        ${C_BUILD_DIR}/union_room_partner_trainer_card.o(.text);")
+replace_linker_text_placement(
+    union_room
+    "${UNION_ROOM_PARTNER_TRAINER_CARD_NEW_PLACEMENT}"
+    "Sub705 Union Room partner trainer card")
+# END MATCHING AGBCC UNION ROOM PARTNER TRAINER CARD SUB705

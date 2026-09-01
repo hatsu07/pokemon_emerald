@@ -1538,7 +1538,7 @@ sLinkGroupActivityNameTexts:
 	.4byte sText_ToughContest @ ACTIVITY_CONTEST_TOUGH
 	.4byte sText_BattleTowerLv50 @ ACTIVITY_BATTLE_TOWER
 
-	@ asm/union_room.s:11199 ViewURoomPartnerTrainerCard
+	@ src/union_room_partner_trainer_card.c: ViewURoomPartnerTrainerCard
 .Lbatch81_text_start_gText_Rom_2C1ECC: @ 0x082C1ECC
 sText_ItsNormalCard:
 	.string "ノーマルカードだ！{EOS}"
@@ -1550,7 +1550,7 @@ sText_ItsNormalCard:
 	.endif
 	.space 0x2, 0x00
 
-	@ asm/union_room.s:11199 ViewURoomPartnerTrainerCard
+	@ src/union_room_partner_trainer_card.c: ViewURoomPartnerTrainerCard
 .Lbatch81_text_start_gText_Rom_2C1ED8: @ 0x082C1ED8
 sText_ItsBronzeCard:
 	.string "ブロンズカードだ！{EOS}"
@@ -1562,7 +1562,7 @@ sText_ItsBronzeCard:
 	.endif
 	.space 0x2, 0x00
 
-	@ asm/union_room.s:11199 ViewURoomPartnerTrainerCard
+	@ src/union_room_partner_trainer_card.c: ViewURoomPartnerTrainerCard
 .Lbatch81_text_start_gText_Rom_2C1EE4: @ 0x082C1EE4
 sText_ItsCopperCard:
 	.string "カッパーカードだ！{EOS}"
@@ -1574,7 +1574,7 @@ sText_ItsCopperCard:
 	.endif
 	.space 0x2, 0x00
 
-	@ asm/union_room.s:11199 ViewURoomPartnerTrainerCard
+	@ src/union_room_partner_trainer_card.c: ViewURoomPartnerTrainerCard
 .Lbatch81_text_start_gText_Rom_2C1EF0: @ 0x082C1EF0
 sText_ItsSilverCard:
 	.string "シルバーカードだ！{EOS}"
@@ -1586,7 +1586,7 @@ sText_ItsSilverCard:
 	.endif
 	.space 0x2, 0x00
 
-	@ asm/union_room.s:11199 ViewURoomPartnerTrainerCard
+	@ src/union_room_partner_trainer_card.c: ViewURoomPartnerTrainerCard
 .Lbatch81_text_start_gText_Rom_2C1EFC: @ 0x082C1EFC
 sText_ItsGoldCard:
 	.string "ゴールドカードだ！{EOS}"
