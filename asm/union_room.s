@@ -118,8 +118,8 @@ _08012092:
 _080120A4: .4byte 0x082C0840
 	thumb_func_end PrintNumPlayersWaitingForMsg
 
-	thumb_func_start sub_080120A8
-sub_080120A8: @ 0x080120A8
+	thumb_func_start PrintLinkPartnerNameAndLevel
+PrintLinkPartnerNameAndLevel: @ 0x080120A8
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -182,7 +182,7 @@ sub_080120A8: @ 0x080120A8
 	.align 2, 0
 _0801212C: .4byte 0x03005AF0
 _08012130: .4byte 0x082C0648
-	thumb_func_end sub_080120A8
+	thumb_func_end PrintLinkPartnerNameAndLevel
 
 	thumb_func_start GetAwaitingCommunicationText
 GetAwaitingCommunicationText: @ 0x08012134
@@ -2083,7 +2083,7 @@ _0801310C: .4byte 0x02037280
 	ldrb r0, [r6, #0xd]
 	bl PutWindowTilemap
 	ldrb r0, [r6, #0xd]
-	bl sub_080120A8
+	bl PrintLinkPartnerNameAndLevel
 	ldrb r0, [r6, #0xd]
 	movs r1, #2
 	bl CopyWindowToVram
@@ -5022,7 +5022,7 @@ _08014AEC: .4byte 0x082C19CC
 	ldrb r0, [r7, #0xd]
 	bl PutWindowTilemap
 	ldrb r0, [r7, #0xd]
-	bl sub_080120A8
+	bl PrintLinkPartnerNameAndLevel
 	ldrb r0, [r7, #0xd]
 	movs r1, #2
 	bl CopyWindowToVram
@@ -6359,7 +6359,7 @@ _08015758: .4byte 0x030031C4
 	ldr r3, _08015790
 	ldr r4, _08015794
 	str r4, [sp]
-	bl sub_08016C88
+	bl HandleUnionRoomListMenu
 	adds r5, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -6579,7 +6579,7 @@ _08015960: .4byte 0x020226A0
 	lsls r1, r1, #5
 	ldr r0, [r6]
 	adds r0, r0, r1
-	bl sub_08017468
+	bl HasMetUnionRoomPlayerTrainer
 	adds r5, r0, #0
 	movs r1, #2
 	ldrsh r0, [r7, r1]
@@ -7282,7 +7282,7 @@ _08015F84: .4byte 0x082C169C
 	ldr r3, _08015FC0
 	ldr r4, _08015FC4
 	str r4, [sp]
-	bl sub_08016C88
+	bl HandleUnionRoomListMenu
 	adds r5, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -7369,7 +7369,7 @@ _08016038: .4byte 0x08085A31
 	ldr r3, _08016080
 	ldr r4, _08016084
 	str r4, [sp]
-	bl sub_08016C88
+	bl HandleUnionRoomListMenu
 	adds r5, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -8949,8 +8949,8 @@ DeleteTradeBoardWindow: @ 0x08016C78
 	.align 2, 0
 	thumb_func_end DeleteTradeBoardWindow
 
-	thumb_func_start sub_08016C88
-sub_08016C88: @ 0x08016C88
+	thumb_func_start HandleUnionRoomListMenu
+HandleUnionRoomListMenu: @ 0x08016C88
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -9050,7 +9050,7 @@ _08016D4E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08016C88
+	thumb_func_end HandleUnionRoomListMenu
 
 	thumb_func_start TradeBoardMenuHandler
 TradeBoardMenuHandler: @ 0x08016D5C
@@ -10005,8 +10005,8 @@ _08017462:
 	.align 2, 0
 	thumb_func_end GetResponseIdx_InviteToURoomActivity
 
-	thumb_func_start sub_08017468
-sub_08017468: @ 0x08017468
+	thumb_func_start HasMetUnionRoomPlayerTrainer
+HasMetUnionRoomPlayerTrainer: @ 0x08017468
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r4, #2
@@ -10019,7 +10019,7 @@ sub_08017468: @ 0x08017468
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08017468
+	thumb_func_end HasMetUnionRoomPlayerTrainer
 
 	thumb_func_start UnionRoomGetPlayerInteractionResponse
 UnionRoomGetPlayerInteractionResponse: @ 0x08017484

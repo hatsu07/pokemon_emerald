@@ -682,7 +682,7 @@ link_rfu.s
 union_room.s
 08011fd4 union_room.s nullsub_14
 08011fd8 union_room.s sub_08011FD8_jp
-080120a8 union_room.s sub_080120A8_jp
+080120a8 union_room.s PrintLinkPartnerNameAndLevel
 08012134 union_room.s sub_08012134_jp
 080121d4 union_room.s sub_080121D4_jp
 08012244 union_room.s BerryBlenderLinkBecomeLeader
@@ -753,7 +753,7 @@ union_room.s
 08016bc8 union_room.s sub_08016BC8_jp
 08016c28 union_room.s sub_08016C28_jp
 08016c78 union_room.s sub_08016C78_jp
-08016c88 union_room.s sub_08016C88_jp
+08016c88 union_room.s HandleUnionRoomListMenu
 08016d5c union_room.s sub_08016D5C_jp
 08016e74 union_room.s sub_08016E74_jp
 08016e98 union_room.s sub_08016E98_jp
@@ -768,7 +768,7 @@ union_room.s
 08017360 union_room.s sub_08017360_jp
 080173fc union_room.s sub_080173FC_jp
 08017440 union_room.s sub_08017440_jp
-08017468 union_room.s sub_08017468_jp
+08017468 union_room.s HasMetUnionRoomPlayerTrainer
 08017484 union_room.s sub_08017484_jp
 080175ec union_room.s nullsub_89
 080175f0 union_room.s sub_080175F0_jp
