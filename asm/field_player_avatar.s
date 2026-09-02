@@ -224,8 +224,8 @@ TryDoMetatileBehaviorForcedMovement: @ 0x0808A478
 	bl _call_via_r0
 	thumb_func_end TryDoMetatileBehaviorForcedMovement
 
-	thumb_func_start sub_0808A48C
-sub_0808A48C: @ 0x0808A48C
+	thumb_func_start TryDoMetatileBehaviorForcedMovement_Return
+TryDoMetatileBehaviorForcedMovement_Return: @ 0x0808A48C
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r4}
@@ -233,7 +233,7 @@ sub_0808A48C: @ 0x0808A48C
 	bx r1
 	.align 2, 0
 _0808A498: .4byte 0x0846F864
-	thumb_func_end sub_0808A48C
+	thumb_func_end TryDoMetatileBehaviorForcedMovement_Return
 
 	thumb_func_start GetForcedMovementByMetatileBehavior
 GetForcedMovementByMetatileBehavior: @ 0x0808A49C
@@ -711,13 +711,13 @@ MovePlayerNotOnBike: @ 0x0808A7CC
 	pop {r4, r5, r6}
 	thumb_func_end MovePlayerNotOnBike
 
-	thumb_func_start sub_0808A7F4
-sub_0808A7F4: @ 0x0808A7F4
+	thumb_func_start MovePlayerNotOnBike_Return
+MovePlayerNotOnBike_Return: @ 0x0808A7F4
 	pop {r0}
 	bx r0
 	.align 2, 0
 _0808A7F8: .4byte 0x0846F8B0
-	thumb_func_end sub_0808A7F4
+	thumb_func_end MovePlayerNotOnBike_Return
 
 	thumb_func_start CheckMovementInputNotOnBike
 CheckMovementInputNotOnBike: @ 0x0808A7FC
@@ -1655,7 +1655,7 @@ UpdatePlayerAvatarTransitionState: @ 0x0808AEDC
 	.align 2, 0
 _0808AF08: .4byte 0x02037230
 _0808AF0C:
-	bl sub_0808AF7C
+	bl PlayerIsAnimInCertainRangesAndNotRunning
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0808AF1A
@@ -1719,8 +1719,8 @@ _0808AF76:
 	.align 2, 0
 	thumb_func_end player_is_anim_in_certain_ranges
 
-	thumb_func_start sub_0808AF7C
-sub_0808AF7C: @ 0x0808AF7C
+	thumb_func_start PlayerIsAnimInCertainRangesAndNotRunning
+PlayerIsAnimInCertainRangesAndNotRunning: @ 0x0808AF7C
 	push {lr}
 	bl player_is_anim_in_certain_ranges
 	lsls r0, r0, #0x18
@@ -1740,7 +1740,7 @@ _0808AF9A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0808AF7C
+	thumb_func_end PlayerIsAnimInCertainRangesAndNotRunning
 
 	thumb_func_start PlayerCheckIfAnimFinishedOrInactive
 PlayerCheckIfAnimFinishedOrInactive: @ 0x0808AFA0

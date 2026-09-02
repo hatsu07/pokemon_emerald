@@ -3745,7 +3745,7 @@ field_player_avatar.s
 0808a424 field_player_avatar.s MovePlayerAvatarUsingKeypadInput
 0808a45c field_player_avatar.s PlayerAllowForcedMovementIfMovingSameDirection
 0808a478 field_player_avatar.s TryDoMetatileBehaviorForcedMovement
-0808a48c field_player_avatar.s sub_0808a48c
+0808a48c field_player_avatar.s TryDoMetatileBehaviorForcedMovement_Return
 0808a49c field_player_avatar.s GetForcedMovementByMetatileBehavior
 0808a4f8 field_player_avatar.s ForcedMovement_None
 0808a544 field_player_avatar.s DoForcedMovement
@@ -3768,7 +3768,7 @@ field_player_avatar.s
 0808a768 field_player_avatar.s ForcedMovement_0xBC
 0808a774 field_player_avatar.s ForcedMovement_MuddySlope
 0808a7cc field_player_avatar.s MovePlayerNotOnBike
-0808a7f4 field_player_avatar.s sub_0808A7F4_jp
+0808a7f4 field_player_avatar.s MovePlayerNotOnBike_Return
 0808a7fc field_player_avatar.s CheckMovementInputNotOnBike
 0808a840 field_player_avatar.s PlayerNotOnBikeNotMoving
 0808a854 field_player_avatar.s PlayerNotOnBikeTurningInPlace
@@ -3791,9 +3791,9 @@ field_player_avatar.s
 0808ae3c field_player_avatar.s PlayerAvatarTransition_Surfing
 0808ae98 field_player_avatar.s PlayerAvatarTransition_Underwater
 0808aecc field_player_avatar.s PlayerAvatarTransition_ReturnToField
-0808aedc field_player_avatar.s sub_0808AEDC
+0808aedc field_player_avatar.s UpdatePlayerAvatarTransitionState
 0808af20 field_player_avatar.s player_is_anim_in_certain_ranges
-0808af7c field_player_avatar.s sub_0808AF7C_jp
+0808af7c field_player_avatar.s PlayerIsAnimInCertainRangesAndNotRunning
 0808afa0 field_player_avatar.s PlayerCheckIfAnimFinishedOrInactive
 0808afc4 field_player_avatar.s PlayerIsAnimActive
 0808afe8 field_player_avatar.s PlayerSetCopyableMovement
