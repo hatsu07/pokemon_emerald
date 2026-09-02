@@ -3145,17 +3145,17 @@ trade.s
 0807e448 trade.s CreateInGameTradePokemon
 0807e464 trade.s sub_0807E464_jp
 0807e504 trade.s sub_0807E504_jp
-0807e588 trade.s sub_0807E588_jp
+0807e588 trade.s CB2_SaveAndEndTrade
 0807eaa0 trade.s c2_080543C4
 0807eb1c trade.s DoInGameTradeScene
-0807eb48 trade.s sub_0807EB48_jp
-0807eb84 trade.s sub_0807EB84_jp
-0807ebd4 trade.s sub_0807EBD4_jp
-0807ebe0 trade.s sub_0807EBE0
+0807eb48 trade.s Task_InGameTrade
+0807eb84 trade.s CheckPartnersMonForRibbons
+0807ebd4 trade.s LoadTradeAnimGfx
+0807ebe0 trade.s DrawTextOnTradeWindow
 0807ec48 trade.s c3_08054588
 0807ed1c trade.s c3_0805465C
-0807edd4 trade.s sub_0807EDD4_jp
-0807ee9c trade.s sub_0807EE9C_jp
+0807edd4 trade.s Task_CloseCenterWhiteColumn
+0807ee9c trade.s CB2_SaveAndEndWirelessTrade
 berry_blender.s
 0807f170 berry_blender.s Blender_ControlHitPitch
 0807f19c berry_blender.s VBlankCB0_BerryBlender
