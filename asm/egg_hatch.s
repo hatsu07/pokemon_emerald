@@ -266,8 +266,8 @@ ScriptHatchMon: @ 0x08070F90
 _08070FA0: .4byte 0x02037280
 	thumb_func_end ScriptHatchMon
 
-	thumb_func_start sub_08070FA4
-sub_08070FA4: @ 0x08070FA4
+	thumb_func_start TryBufferDaycareMonReceivedMailInfo
+TryBufferDaycareMonReceivedMailInfo: @ 0x08070FA4
 	push {r4, r5, lr}
 	sub sp, #0x20
 	lsls r1, r1, #0x18
@@ -322,7 +322,7 @@ _08071012:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08070FA4
+	thumb_func_end TryBufferDaycareMonReceivedMailInfo
 
 	thumb_func_start CheckDaycareMonReceivedMail
 CheckDaycareMonReceivedMail: @ 0x0807101C
@@ -333,7 +333,7 @@ CheckDaycareMonReceivedMail: @ 0x0807101C
 	adds r0, r0, r1
 	ldr r1, _08071040
 	ldrb r1, [r1]
-	bl sub_08070FA4
+	bl TryBufferDaycareMonReceivedMailInfo
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r1}
@@ -1878,8 +1878,8 @@ _08071CE8:
 	.align 2, 0
 	thumb_func_end GetEggStepsToSubtract
 
-	thumb_func_start sub_08071CF0
-sub_08071CF0: @ 0x08071CF0
+	thumb_func_start CountPlayerNonEggMons
+CountPlayerNonEggMons: @ 0x08071CF0
 	push {r4, lr}
 	bl CountStorageNonEggMons
 	adds r4, r0, #0
@@ -1896,4 +1896,4 @@ sub_08071CF0: @ 0x08071CF0
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08071CF0
+	thumb_func_end CountPlayerNonEggMons

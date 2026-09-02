@@ -2887,7 +2887,7 @@ egg_hatch.s
 08070d68 egg_hatch.s CreatedHatchedMon
 08070ed0 egg_hatch.s AddHatchedMonToParty
 08070f90 egg_hatch.s ScriptHatchMon
-08070fa4 egg_hatch.s sub_08070FA4_jp
+08070fa4 egg_hatch.s TryBufferDaycareMonReceivedMailInfo
 0807101c egg_hatch.s CheckDaycareMonReceivedMail
 08071044 egg_hatch.s EggHatchCreateMonSprite
 08071134 egg_hatch.s VBlankCB_EggHatch
@@ -2908,7 +2908,7 @@ egg_hatch.s
 08071ba4 egg_hatch.s CreateEggShardSprite
 08071c24 egg_hatch.s EggHatchPrintMessage
 08071c9c egg_hatch.s GetEggStepsToSubtract
-08071cf0 egg_hatch.s sub_08071CF0_jp
+08071cf0 egg_hatch.s CountPlayerNonEggMons
 battle_interface.s
 08071d14 battle_interface.s DummiedOutFunction
 08071d18 battle_interface.s Debug_DrawNumber

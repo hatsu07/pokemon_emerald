@@ -784,7 +784,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x204, sub_080B3F60
 	script_special_handler 0x205, ResetHealLocationFromDewford
 	script_special_handler 0x206, sub_081B95B8
-	script_special_handler 0x207, sub_08071CF0
+	script_special_handler 0x207, CountPlayerNonEggMons
 	script_special_handler 0x208, TryPrepareSecondApproachingTrainer
 	script_special_handler 0x209, RemoveRecordsWindow
 	script_special_handler 0x20A, CloseDeptStoreElevatorWindow
