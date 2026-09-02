@@ -2279,7 +2279,7 @@ _080AFA7C: .4byte 0x03005B60
 _080AFA80:
 	bl FreezeEventObjects
 	bl ScriptContext2_Enable
-	bl sub_0808CB04
+	bl StartPlayerSpinEntranceTask
 	ldrh r0, [r4, #8]
 	adds r0, #1
 	strh r0, [r4, #8]
@@ -2288,7 +2288,7 @@ _080AFA94:
 	bl WaitForWeatherFadeIn
 	cmp r0, #0
 	beq _080AFAB2
-	bl sub_0808CB24
+	bl IsPlayerSpinEntranceTaskActive
 	cmp r0, #1
 	beq _080AFAB2
 	bl UnfreezeEventObjects
@@ -2333,10 +2333,10 @@ _080AFAEA:
 	bl ScriptContext2_Enable
 	movs r0, #0x2d
 	bl PlaySE
-	bl sub_0808CB38
+	bl StartPlayerSpinExitTask
 	b _080AFB1E
 _080AFAFE:
-	bl sub_0808CB58
+	bl IsPlayerSpinExitTaskActive
 	cmp r0, #0
 	bne _080AFB36
 	bl WarpFadeScreen
@@ -2827,4 +2827,3 @@ _080AFEE4:
 	bx r0
 	.align 2, 0
 	thumb_func_end task50_0807F0C8
-

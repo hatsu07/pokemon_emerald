@@ -5636,7 +5636,7 @@ ScrCmd_warpD1: @ 0x0809B5B4
 	bl GetPlayerFacingDirection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_0808C9E4
+	bl SetPlayerSpinEntranceFacingDirection
 	bl DoSpinEnterWarp
 	bl ResetInitialPlayerAvatarState
 	movs r0, #1

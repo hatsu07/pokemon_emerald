@@ -3897,15 +3897,15 @@ field_player_avatar.s
 0808c7fc field_player_avatar.s Fishing15
 0808c89c field_player_avatar.s Fishing16
 0808c8e8 field_player_avatar.s AlignFishingAnimationFrames
-0808c9e4 field_player_avatar.s sub_0808C9E4
-0808c9f0 field_player_avatar.s sub_0808C9F0_jp
-0808ca04 field_player_avatar.s sub_0808CA04_jp
-0808cb04 field_player_avatar.s sub_0808CB04_jp
-0808cb24 field_player_avatar.s sub_0808CB24_jp
-0808cb38 field_player_avatar.s sub_0808CB38_jp
-0808cb58 field_player_avatar.s sub_0808CB58_jp
-0808cb6c field_player_avatar.s sub_0808CB6C_jp
-0808ccfc field_player_avatar.s sub_0808CCFC_jp
+0808c9e4 field_player_avatar.s SetPlayerSpinEntranceFacingDirection
+0808c9f0 field_player_avatar.s GetPlayerSpinEntranceFacingDirection
+0808ca04 field_player_avatar.s Task_DoPlayerSpinExit
+0808cb04 field_player_avatar.s StartPlayerSpinEntranceTask
+0808cb24 field_player_avatar.s IsPlayerSpinEntranceTaskActive
+0808cb38 field_player_avatar.s StartPlayerSpinExitTask
+0808cb58 field_player_avatar.s IsPlayerSpinExitTaskActive
+0808cb6c field_player_avatar.s Task_DoPlayerSpinEntrance
+0808ccfc field_player_avatar.s AdvancePlayerSpinHeldMovement
 event_object_movement.s
 0808cd60 event_object_movement.s ClearEventObject
 0808cd80 event_object_movement.s ClearAllEventObjects

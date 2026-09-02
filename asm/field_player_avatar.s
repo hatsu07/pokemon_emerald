@@ -5187,17 +5187,17 @@ _0808C9DC: .4byte 0x0000FFF8
 _0808C9E0: .4byte 0x02036FF0
 	thumb_func_end AlignFishingAnimationFrames
 
-	thumb_func_start sub_0808C9E4
-sub_0808C9E4: @ 0x0808C9E4
+	thumb_func_start SetPlayerSpinEntranceFacingDirection
+SetPlayerSpinEntranceFacingDirection: @ 0x0808C9E4
 	ldr r1, _0808C9EC
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
 _0808C9EC: .4byte 0x02036FEC
-	thumb_func_end sub_0808C9E4
+	thumb_func_end SetPlayerSpinEntranceFacingDirection
 
-	thumb_func_start sub_0808C9F0
-sub_0808C9F0: @ 0x0808C9F0
+	thumb_func_start GetPlayerSpinEntranceFacingDirection
+GetPlayerSpinEntranceFacingDirection: @ 0x0808C9F0
 	push {lr}
 	ldr r1, _0808CA00
 	ldrb r0, [r1]
@@ -5209,7 +5209,7 @@ _0808C9FC:
 	bx r1
 	.align 2, 0
 _0808CA00: .4byte 0x02036FEC
-	thumb_func_end sub_0808C9F0
+	thumb_func_end GetPlayerSpinEntranceFacingDirection
 
 	thumb_func_start Task_DoPlayerSpinExit
 Task_DoPlayerSpinExit: @ 0x0808CA04
@@ -5264,7 +5264,7 @@ _0808CA5E:
 	ldrb r0, [r4, #0x18]
 	lsls r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
-	bl sub_0808C9E4
+	bl SetPlayerSpinEntranceFacingDirection
 	movs r1, #0
 	mov r8, r1
 	strh r6, [r5, #2]
@@ -5302,7 +5302,7 @@ _0808CA5E:
 _0808CABA:
 	adds r1, r5, #2
 	adds r0, r4, #0
-	bl sub_0808CCFC
+	bl AdvancePlayerSpinHeldMovement
 	ldrh r0, [r5, #6]
 	ldrh r1, [r5, #4]
 	subs r0, r0, r1
@@ -5339,8 +5339,8 @@ _0808CAFA:
 	bx r0
 	thumb_func_end Task_DoPlayerSpinExit
 
-	thumb_func_start sub_0808CB04
-sub_0808CB04: @ 0x0808CB04
+	thumb_func_start StartPlayerSpinEntranceTask
+StartPlayerSpinEntranceTask: @ 0x0808CB04
 	push {r4, lr}
 	ldr r4, _0808CB20
 	adds r0, r4, #0
@@ -5354,10 +5354,10 @@ sub_0808CB04: @ 0x0808CB04
 	bx r0
 	.align 2, 0
 _0808CB20: .4byte 0x0808CB6D
-	thumb_func_end sub_0808CB04
+	thumb_func_end StartPlayerSpinEntranceTask
 
-	thumb_func_start sub_0808CB24
-sub_0808CB24: @ 0x0808CB24
+	thumb_func_start IsPlayerSpinEntranceTaskActive
+IsPlayerSpinEntranceTaskActive: @ 0x0808CB24
 	push {lr}
 	ldr r0, _0808CB34
 	bl FuncIsActiveTask
@@ -5367,10 +5367,10 @@ sub_0808CB24: @ 0x0808CB24
 	bx r1
 	.align 2, 0
 _0808CB34: .4byte 0x0808CB6D
-	thumb_func_end sub_0808CB24
+	thumb_func_end IsPlayerSpinEntranceTaskActive
 
-	thumb_func_start sub_0808CB38
-sub_0808CB38: @ 0x0808CB38
+	thumb_func_start StartPlayerSpinExitTask
+StartPlayerSpinExitTask: @ 0x0808CB38
 	push {r4, lr}
 	ldr r4, _0808CB54
 	adds r0, r4, #0
@@ -5384,10 +5384,10 @@ sub_0808CB38: @ 0x0808CB38
 	bx r0
 	.align 2, 0
 _0808CB54: .4byte 0x0808CA05
-	thumb_func_end sub_0808CB38
+	thumb_func_end StartPlayerSpinExitTask
 
-	thumb_func_start sub_0808CB58
-sub_0808CB58: @ 0x0808CB58
+	thumb_func_start IsPlayerSpinExitTaskActive
+IsPlayerSpinExitTaskActive: @ 0x0808CB58
 	push {lr}
 	ldr r0, _0808CB68
 	bl FuncIsActiveTask
@@ -5397,7 +5397,7 @@ sub_0808CB58: @ 0x0808CB58
 	bx r1
 	.align 2, 0
 _0808CB68: .4byte 0x0808CA05
-	thumb_func_end sub_0808CB58
+	thumb_func_end IsPlayerSpinExitTaskActive
 
 	thumb_func_start Task_DoPlayerSpinEntrance
 Task_DoPlayerSpinEntrance: @ 0x0808CB6C
@@ -5448,7 +5448,7 @@ _0808CBC4:
 	beq _0808CCAA
 	b _0808CCEE
 _0808CBCE:
-	bl sub_0808C9F0
+	bl GetPlayerSpinEntranceFacingDirection
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r5, #0xa]
@@ -5511,7 +5511,7 @@ _0808CBCE:
 _0808CC4E:
 	adds r1, r5, #2
 	adds r0, r4, #0
-	bl sub_0808CCFC
+	bl AdvancePlayerSpinHeldMovement
 	ldrh r0, [r5, #4]
 	ldrh r2, [r5, #6]
 	adds r1, r0, r2
@@ -5543,7 +5543,7 @@ _0808CC88: .4byte gFieldPlayerAvatarData_0846FA13
 _0808CC8C:
 	adds r1, r5, #2
 	adds r0, r4, #0
-	bl sub_0808CCFC
+	bl AdvancePlayerSpinHeldMovement
 	ldrh r0, [r5, #0x10]
 	adds r0, #1
 	strh r0, [r5, #0x10]
@@ -5561,7 +5561,7 @@ _0808CCAA:
 	ldrsh r6, [r5, r0]
 	adds r1, r5, #2
 	adds r0, r4, #0
-	bl sub_0808CCFC
+	bl AdvancePlayerSpinHeldMovement
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r6, r0
@@ -5598,8 +5598,8 @@ _0808CCEE:
 	.align 2, 0
 	thumb_func_end Task_DoPlayerSpinEntrance
 
-	thumb_func_start sub_0808CCFC
-sub_0808CCFC: @ 0x0808CCFC
+	thumb_func_start AdvancePlayerSpinHeldMovement
+AdvancePlayerSpinHeldMovement: @ 0x0808CCFC
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -5650,5 +5650,4 @@ _0808CD5A:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0808CCFC
-
+	thumb_func_end AdvancePlayerSpinHeldMovement
