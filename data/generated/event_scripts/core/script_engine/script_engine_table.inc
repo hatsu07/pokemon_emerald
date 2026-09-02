@@ -788,7 +788,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x208, TryPrepareSecondApproachingTrainer
 	script_special_handler 0x209, RemoveRecordsWindow
 	script_special_handler 0x20A, CloseDeptStoreElevatorWindow
-	script_special_handler 0x20B, sub_080B331C
+	script_special_handler 0x20B, SetCableClubLinkTypeIfNotConnected
 	.if (. - gSpecials) != 0x830
 	.error "gSpecials size changed"
 	.endif

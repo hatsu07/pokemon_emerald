@@ -2081,8 +2081,8 @@ _080B2CF4: .4byte 0x03002360
 _080B2CF8: .4byte 0x080B2D69
 	thumb_func_end Task_StartWirelessCableClubBattle
 
-	thumb_func_start sub_080B2CFC
-sub_080B2CFC: @ 0x080B2CFC
+	thumb_func_start CB2_CloseLinkAndReturnToUnionRoom
+CB2_CloseLinkAndReturnToUnionRoom: @ 0x080B2CFC
 	push {r4, lr}
 	ldr r0, _080B2D18
 	movs r1, #0x87
@@ -2135,7 +2135,7 @@ _080B2D5A:
 	bx r0
 	.align 2, 0
 _080B2D64: .4byte 0x08085A31
-	thumb_func_end sub_080B2CFC
+	thumb_func_end CB2_CloseLinkAndReturnToUnionRoom
 
 	thumb_func_start CB2_ReturnFromCableClubBattle
 CB2_ReturnFromCableClubBattle: @ 0x080B2D68
@@ -2868,8 +2868,8 @@ _080B3310:
 _080B3318: .4byte 0x030031C4
 	thumb_func_end Task_ReconnectWithLinkPlayers
 
-	thumb_func_start sub_080B331C
-sub_080B331C: @ 0x080B331C
+	thumb_func_start SetCableClubLinkTypeIfNotConnected
+SetCableClubLinkTypeIfNotConnected: @ 0x080B331C
 	push {lr}
 	ldr r0, _080B3334
 	ldrb r0, [r0]
@@ -2886,5 +2886,4 @@ _080B332E:
 _080B3334: .4byte 0x0300319C
 _080B3338: .4byte 0x0202267E
 _080B333C: .4byte 0x00002288
-	thumb_func_end sub_080B331C
-
+	thumb_func_end SetCableClubLinkTypeIfNotConnected

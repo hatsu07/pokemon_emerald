@@ -6160,7 +6160,7 @@ cable_club.s
 080b2a0c cable_club.s sub_080B2A0C_jp
 080b2a60 cable_club.s sub_080B2A60_jp
 080b2b68 cable_club.s sub_080B2B68_jp
-080b2cfc cable_club.s sub_080B2CFC_jp
+080b2cfc cable_club.s CB2_CloseLinkAndReturnToUnionRoom
 080b2d68 cable_club.s sub_080B2D68_jp
 080b2e48 cable_club.s CleanupLinkRoomState
 080b2e78 cable_club.s ExitLinkRoom
@@ -6179,7 +6179,7 @@ cable_club.s
 080b3204 cable_club.s sub_080B3204_jp
 080b3228 cable_club.s sub_080B3228_jp
 080b3250 cable_club.s sub_080B3250_jp
-080b331c cable_club.s sub_080B331C_jp
+080b331c cable_club.s SetCableClubLinkTypeIfNotConnected
 trainer_see.s
 080b3340 trainer_see.s CheckForTrainersWantingBattle
 080b3458 trainer_see.s CheckTrainer
