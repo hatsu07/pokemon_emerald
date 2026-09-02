@@ -177,7 +177,7 @@ gUnionRoomChatData_082C5704: @ 0x082C5704
 	.4byte TYPE_ROCK
 	.4byte Display_SwitchPages
 	.4byte TYPE_FIGHT
-	.4byte sub_0801F5E4
+	.4byte Display_MoveKeyboardCursor
 	.4byte TYPE_BUG
 	.4byte Display_AskQuitChatting
 	.4byte TYPE_GHOST

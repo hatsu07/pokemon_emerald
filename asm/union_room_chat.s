@@ -125,7 +125,7 @@ _0801DC9E:
 	b _0801DCE0
 _0801DCB0:
 	bl RunDisplaySubtasks
-	bl sub_0801F344
+	bl IsDisplayLoadGfxSubtaskActive
 	adds r5, r0, #0
 	cmp r5, #0
 	bne _0801DD28
@@ -256,15 +256,15 @@ _0801DDAE:
 	bl _call_via_r0
 	thumb_func_end Task_HandlePlayerInput
 
-	thumb_func_start sub_0801DDC0
-sub_0801DDC0: @ 0x0801DDC0
+	thumb_func_start Task_HandlePlayerInput_Return
+Task_HandlePlayerInput_Return: @ 0x0801DDC0
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _0801DDC8: .4byte 0x082C5064
 _0801DDCC: .4byte 0x02022938
-	thumb_func_end sub_0801DDC0
+	thumb_func_end Task_HandlePlayerInput_Return
 
 	thumb_func_start Chat_Join
 Chat_Join: @ 0x0801DDD0
@@ -434,12 +434,12 @@ _0801DF10:
 	b _0801DF3C
 _0801DF1A:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	movs r0, #1
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	cmp r4, #0
@@ -486,7 +486,7 @@ _0801DF64: @ jump table
 	b _0801DF8E
 .LChat_Switch_Case1:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801E05E
@@ -567,7 +567,7 @@ _0801E010:
 	b _0801E05E
 .LChat_Switch_Case3:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801E05E
@@ -576,12 +576,12 @@ _0801E010:
 	b _0801E05E
 .LChat_Switch_Case4:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801E05E
 	movs r0, #1
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801E05E
@@ -637,7 +637,7 @@ _0801E088: @ jump table
 _0801E0C8: .4byte 0x02022938
 .LChat_AskQuitChatting_Case1:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0801E0DA
@@ -699,7 +699,7 @@ _0801E134:
 	b .LChat_AskQuitChatting_Case6_7
 .LChat_AskQuitChatting_Case3:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0801E154
@@ -710,7 +710,7 @@ _0801E154:
 	b .LChat_AskQuitChatting_Case6_7
 .LChat_AskQuitChatting_Case9:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0801E16A
@@ -728,7 +728,7 @@ _0801E16A:
 _0801E17C: .4byte 0x02022938
 .LChat_AskQuitChatting_Case10:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0801E18E
@@ -907,7 +907,7 @@ _0801E2E4: .4byte 0x0801F0C5
 _0801E2E8: .4byte 0x02022938
 .LChat_Exit_Case1:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801E3E0
@@ -921,7 +921,7 @@ _0801E2E8: .4byte 0x02022938
 _0801E308: .4byte 0x02022938
 .LChat_Exit_Case2:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801E3E0
@@ -1061,7 +1061,7 @@ _0801E40E:
 _0801E424: .4byte 0x0801F0C5
 _0801E428:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801E486
@@ -1158,7 +1158,7 @@ _0801E4E4: .4byte 0x0801F0C5
 _0801E4E8: .4byte 0x02022938
 .LChat_Disbanded_Case1:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801E580
@@ -1177,7 +1177,7 @@ _0801E50A:
 _0801E510: .4byte 0x02022938
 .LChat_Disbanded_Case2:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #1
@@ -1310,7 +1310,7 @@ _0801E614: .4byte 0x02022938
 	b _0801E632
 .LChat_SendMessage_Case3:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801E654
@@ -1428,7 +1428,7 @@ _0801E6FE:
 _0801E718: .4byte 0x02022938
 .LChat_Register_Case2:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801E78C
@@ -1440,7 +1440,7 @@ _0801E718: .4byte 0x02022938
 _0801E730: .4byte 0x02022938
 .LChat_Register_Case3:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801E78C
@@ -1448,7 +1448,7 @@ _0801E730: .4byte 0x02022938
 	b _0801E77E
 .LChat_Register_Case4:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801E78C
@@ -1457,7 +1457,7 @@ _0801E730: .4byte 0x02022938
 	b _0801E78C
 .LChat_Register_Case5:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801E78C
@@ -1543,7 +1543,7 @@ _0801E802:
 	b _0801E9E6
 .LChat_SaveAndExit_Case1:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0801E820
@@ -1595,7 +1595,7 @@ _0801E864:
 _0801E878: .4byte 0x02022938
 .LChat_SaveAndExit_Case3:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0801E88A
@@ -1613,7 +1613,7 @@ _0801E88A:
 _0801E89C: .4byte 0x02022938
 .LChat_SaveAndExit_Case4:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0801E8AE
@@ -1662,7 +1662,7 @@ _0801E8E8:
 _0801E8FC: .4byte 0x02022938
 .LChat_SaveAndExit_Case6:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801E9E6
@@ -1679,7 +1679,7 @@ _0801E8FC: .4byte 0x02022938
 _0801E924: .4byte 0x02022938
 .LChat_SaveAndExit_Case7:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801E9E6
@@ -1706,7 +1706,7 @@ _0801E948: .4byte 0x02022938
 _0801E960: .4byte 0x02022938
 .LChat_SaveAndExit_Case9:
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801E9E6
@@ -2945,7 +2945,7 @@ _0801F23E:
 	b _0801F2D4
 .LTask_ReceiveChatMessage_Case7:
 	movs r0, #2
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0801F2D4
@@ -3047,7 +3047,7 @@ TryAllocDisplay: @ 0x0801F2E0
 	bl reset_temp_tile_data_buffers
 	bl InitScanlineEffect
 	ldr r0, [r4]
-	bl sub_0801F384
+	bl ResetDisplayStateData
 	bl ResetDisplaySubtasks
 	movs r0, #0
 	movs r1, #0
@@ -3067,16 +3067,16 @@ _0801F33E:
 	bx r1
 	thumb_func_end TryAllocDisplay
 
-	thumb_func_start sub_0801F344
-sub_0801F344: @ 0x0801F344
+	thumb_func_start IsDisplayLoadGfxSubtaskActive
+IsDisplayLoadGfxSubtaskActive: @ 0x0801F344
 	push {lr}
 	movs r0, #0
-	bl sub_0801F454
+	bl GetDisplaySubtaskStatus
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801F344
+	thumb_func_end IsDisplayLoadGfxSubtaskActive
 
 	thumb_func_start FreeDisplay
 FreeDisplay: @ 0x0801F354
@@ -3102,15 +3102,15 @@ _0801F37C: .4byte 0x0202293C
 _0801F380: .4byte 0x020397C8
 	thumb_func_end FreeDisplay
 
-	thumb_func_start sub_0801F384
-sub_0801F384: @ 0x0801F384
+	thumb_func_start ResetDisplayStateData
+ResetDisplayStateData: @ 0x0801F384
 	movs r2, #0
 	movs r1, #0xff
 	strh r1, [r0, #0x18]
 	strh r1, [r0, #0x1e]
 	strh r2, [r0, #0x1a]
 	bx lr
-	thumb_func_end sub_0801F384
+	thumb_func_end ResetDisplayStateData
 
 	thumb_func_start ResetDisplaySubtasks
 ResetDisplaySubtasks: @ 0x0801F390
@@ -3223,8 +3223,8 @@ _0801F44E:
 	bx r0
 	thumb_func_end StartDisplaySubtask
 
-	thumb_func_start sub_0801F454
-sub_0801F454: @ 0x0801F454
+	thumb_func_start GetDisplaySubtaskStatus
+GetDisplaySubtaskStatus: @ 0x0801F454
 	lsls r0, r0, #0x18
 	ldr r1, _0801F464
 	ldr r1, [r1]
@@ -3234,7 +3234,7 @@ sub_0801F454: @ 0x0801F454
 	bx lr
 	.align 2, 0
 _0801F464: .4byte 0x0202293C
-	thumb_func_end sub_0801F454
+	thumb_func_end GetDisplaySubtaskStatus
 
 	thumb_func_start Display_LoadGfx
 Display_LoadGfx: @ 0x0801F468
@@ -3432,14 +3432,14 @@ _0801F5DC:
 	.align 2, 0
 	thumb_func_end Display_SwitchPages
 
-	thumb_func_start sub_0801F5E4
-sub_0801F5E4: @ 0x0801F5E4
+	thumb_func_start Display_MoveKeyboardCursor
+Display_MoveKeyboardCursor: @ 0x0801F5E4
 	push {lr}
 	bl MoveUnionRoomChatKeyboardCursor
 	movs r0, #0
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801F5E4
+	thumb_func_end Display_MoveKeyboardCursor
 
 	thumb_func_start Display_AskQuitChatting
 Display_AskQuitChatting: @ 0x0801F5F0
@@ -5957,4 +5957,3 @@ _0802090E:
 	.align 2, 0
 _08020914: .4byte 0x02022940
 	thumb_func_end UpdateRButtonLabel
-
