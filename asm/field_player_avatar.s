@@ -3738,8 +3738,8 @@ _0808BE6E:
 	bl _call_via_r2
 	thumb_func_end DoPlayerAvatarSecretBaseMatJump
 
-	thumb_func_start sub_0808BE8C
-sub_0808BE8C: @ 0x0808BE8C
+	thumb_func_start DoPlayerAvatarSecretBaseMatJump_Return
+DoPlayerAvatarSecretBaseMatJump_Return: @ 0x0808BE8C
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0808BE6E
@@ -3751,7 +3751,7 @@ _0808BE98: .4byte 0x0846F95C
 _0808BE9C: .4byte 0x03005B60
 _0808BEA0: .4byte 0x02037230
 _0808BEA4: .4byte 0x02036FF0
-	thumb_func_end sub_0808BE8C
+	thumb_func_end DoPlayerAvatarSecretBaseMatJump_Return
 
 	thumb_func_start PlayerAvatar_DoSecretBaseMatJump
 PlayerAvatar_DoSecretBaseMatJump: @ 0x0808BEA8
@@ -3850,8 +3850,8 @@ _0808BF46:
 	bl _call_via_r2
 	thumb_func_end PlayerAvatar_DoSecretBaseMatSpin
 
-	thumb_func_start sub_0808BF64
-sub_0808BF64: @ 0x0808BF64
+	thumb_func_start PlayerAvatar_DoSecretBaseMatSpin_Return
+PlayerAvatar_DoSecretBaseMatSpin_Return: @ 0x0808BF64
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0808BF46
@@ -3863,7 +3863,7 @@ _0808BF70: .4byte 0x0846F960
 _0808BF74: .4byte 0x03005B60
 _0808BF78: .4byte 0x02037230
 _0808BF7C: .4byte 0x02036FF0
-	thumb_func_end sub_0808BF64
+	thumb_func_end PlayerAvatar_DoSecretBaseMatSpin_Return
 
 	thumb_func_start PlayerAvatar_SecretBaseMatSpinStep0
 PlayerAvatar_SecretBaseMatSpinStep0: @ 0x0808BF80
