@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_08019548
-sub_08019548: @ 0x08019548
+	thumb_func_start WaitUnionRoomPlayerEnterExitMovement
+WaitUnionRoomPlayerEnterExitMovement: @ 0x08019548
 	push {r4, lr}
 	sub sp, #4
 	ldr r1, _08019584
@@ -56,10 +56,10 @@ _080195AA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08019548
+	thumb_func_end WaitUnionRoomPlayerEnterExitMovement
 
-	thumb_func_start sub_080195B4
-sub_080195B4: @ 0x080195B4
+	thumb_func_start InitUnionRoomPlayerAnimationStates
+InitUnionRoomPlayerAnimationStates: @ 0x080195B4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080195F8
@@ -99,7 +99,7 @@ _080195FC: .4byte 0x02022918
 _08019600: .4byte 0x082C2BDC
 _08019604: .4byte 0x000001B9
 _08019608: .4byte 0x082C2BF4
-	thumb_func_end sub_080195B4
+	thumb_func_end InitUnionRoomPlayerAnimationStates
 
 	thumb_func_start AnimateUnionRoomPlayerDespawn
 AnimateUnionRoomPlayerDespawn: @ 0x0801960C
@@ -129,7 +129,7 @@ _08019620:
 _0801963C: .4byte 0x082C2C09
 _08019640:
 	adds r0, r4, #0
-	bl sub_08019548
+	bl WaitUnionRoomPlayerEnterExitMovement
 	cmp r0, #0
 	beq _0801965E
 	adds r0, r4, #0
@@ -225,7 +225,7 @@ _080196EC:
 _08019700: .4byte 0x082C2C0B
 _08019704:
 	adds r0, r5, #0
-	bl sub_08019548
+	bl WaitUnionRoomPlayerEnterExitMovement
 	cmp r0, #0
 	beq _08019716
 	movs r0, #0
@@ -282,8 +282,8 @@ _08019766:
 	bx r1
 	thumb_func_end SpawnGroupLeader
 
-	thumb_func_start sub_0801976C
-sub_0801976C: @ 0x0801976C
+	thumb_func_start RequestUnionRoomPlayerDespawn
+RequestUnionRoomPlayerDespawn: @ 0x0801976C
 	push {r4, lr}
 	ldr r1, _08019798
 	lsls r0, r0, #2
@@ -315,7 +315,7 @@ _080197A6:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801976C
+	thumb_func_end RequestUnionRoomPlayerDespawn
 
 	thumb_func_start AnimateUnionRoomPlayer
 AnimateUnionRoomPlayer: @ 0x080197AC
@@ -346,7 +346,7 @@ _080197CC:
 _080197D8:
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_08019A28
+	bl IsUnionRoomMemberVirtualObjectInvisible
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _080197FE
@@ -394,8 +394,8 @@ _0801982E:
 	bx r0
 	thumb_func_end AnimateUnionRoomPlayer
 
-	thumb_func_start sub_08019838
-sub_08019838: @ 0x08019838
+	thumb_func_start Task_AnimateUnionRoomPlayers
+Task_AnimateUnionRoomPlayers: @ 0x08019838
 	push {r4, r5, lr}
 	ldr r5, _08019868
 	ldr r0, [r5]
@@ -425,7 +425,7 @@ _08019868: .4byte 0x02022918
 _0801986C: .4byte 0x082C2BDC
 _08019870: .4byte 0x00000282
 _08019874: .4byte 0x082C2BF4
-	thumb_func_end sub_08019838
+	thumb_func_end Task_AnimateUnionRoomPlayers
 
 	thumb_func_start CreateTask_AnimateUnionRoomPlayers
 CreateTask_AnimateUnionRoomPlayers: @ 0x08019878
@@ -582,8 +582,8 @@ _08019998: .4byte 0x082C2B90
 _0801999C: .4byte 0x082C2BB0
 	thumb_func_end CreateUnionRoomPlayerSprites
 
-	thumb_func_start sub_080199A0
-sub_080199A0: @ 0x080199A0
+	thumb_func_start DestroyUnionRoomPlayerSprites
+DestroyUnionRoomPlayerSprites: @ 0x080199A0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -604,7 +604,7 @@ _080199A8:
 	bx r0
 	.align 2, 0
 _080199C4: .4byte 0x020205AC
-	thumb_func_end sub_080199A0
+	thumb_func_end DestroyUnionRoomPlayerSprites
 
 	thumb_func_start SetTilesAroundUnionRoomPlayersPassable
 SetTilesAroundUnionRoomPlayersPassable: @ 0x080199C8
@@ -638,8 +638,8 @@ _080199D4:
 	.align 2, 0
 	thumb_func_end SetTilesAroundUnionRoomPlayersPassable
 
-	thumb_func_start sub_08019A00
-sub_08019A00: @ 0x08019A00
+	thumb_func_start GetUnionRoomMemberFacingDirection
+GetUnionRoomMemberFacingDirection: @ 0x08019A00
 	push {lr}
 	adds r1, r0, #0
 	cmp r1, #0
@@ -663,10 +663,10 @@ _08019A22:
 _08019A24:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08019A00
+	thumb_func_end GetUnionRoomMemberFacingDirection
 
-	thumb_func_start sub_08019A28
-sub_08019A28: @ 0x08019A28
+	thumb_func_start IsUnionRoomMemberVirtualObjectInvisible
+IsUnionRoomMemberVirtualObjectInvisible: @ 0x08019A28
 	push {lr}
 	adds r2, r0, #0
 	lsls r0, r2, #2
@@ -678,7 +678,7 @@ sub_08019A28: @ 0x08019A28
 	bl IsVirtualObjectInvisible
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08019A28
+	thumb_func_end IsUnionRoomMemberVirtualObjectInvisible
 
 	thumb_func_start SpawnGroupMember
 SpawnGroupMember: @ 0x08019A40
@@ -697,7 +697,7 @@ SpawnGroupMember: @ 0x08019A40
 	adds r0, r0, r5
 	adds r7, r0, r6
 	adds r0, r5, #0
-	bl sub_08019A28
+	bl IsUnionRoomMemberVirtualObjectInvisible
 	cmp r0, #1
 	bne _08019A7E
 	adds r4, r7, #0
@@ -720,13 +720,13 @@ _08019A7E:
 	adds r0, r6, #0
 	adds r1, r5, #0
 	mov r2, sb
-	bl sub_08019A00
+	bl GetUnionRoomMemberFacingDirection
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_08019E68
+	bl TurnUnionRoomMember
 	add r3, sp, #4
 	adds r0, r5, #0
 	adds r1, r6, #0
@@ -961,7 +961,7 @@ _08019C8C:
 	b _08019CB8
 .LSpawnGroupLeaderAndMembers_Case1_4_5_8_17_18_19:
 	adds r0, r5, #0
-	bl sub_0801976C
+	bl RequestUnionRoomPlayerDespawn
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl AssembleGroup
@@ -982,11 +982,11 @@ _08019CC4: .4byte 0x000003D3
 _08019CC8: .4byte 0x082C2BF0
 	thumb_func_end SpawnGroupLeaderAndMembers
 
-	thumb_func_start sub_08019CCC
-sub_08019CCC: @ 0x08019CCC
+	thumb_func_start DespawnGroupLeaderAndMembers
+DespawnGroupLeaderAndMembers: @ 0x08019CCC
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	bl sub_0801976C
+	bl RequestUnionRoomPlayerDespawn
 	movs r4, #0
 _08019CD6:
 	adds r0, r5, #0
@@ -999,10 +999,10 @@ _08019CD6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08019CCC
+	thumb_func_end DespawnGroupLeaderAndMembers
 
-	thumb_func_start sub_08019CEC
-sub_08019CEC: @ 0x08019CEC
+	thumb_func_start UpdateUnionRoomGroupSprites
+UpdateUnionRoomGroupSprites: @ 0x08019CEC
 	push {r4, r5, lr}
 	ldr r2, _08019D0C
 	movs r1, #0
@@ -1026,7 +1026,7 @@ _08019D10:
 	bne _08019D1C
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08019CCC
+	bl DespawnGroupLeaderAndMembers
 _08019D1C:
 	adds r4, #0x20
 	adds r5, #1
@@ -1036,10 +1036,10 @@ _08019D1C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08019CEC
+	thumb_func_end UpdateUnionRoomGroupSprites
 
-	thumb_func_start sub_08019D2C
-sub_08019D2C: @ 0x08019D2C
+	thumb_func_start ForceUnionRoomGroupUpdate
+ForceUnionRoomGroupUpdate: @ 0x08019D2C
 	ldr r1, _08019D38
 	movs r0, #0x96
 	lsls r0, r0, #1
@@ -1047,10 +1047,10 @@ sub_08019D2C: @ 0x08019D2C
 	bx lr
 	.align 2, 0
 _08019D38: .4byte 0x0202291C
-	thumb_func_end sub_08019D2C
+	thumb_func_end ForceUnionRoomGroupUpdate
 
-	thumb_func_start sub_08019D3C
-sub_08019D3C: @ 0x08019D3C
+	thumb_func_start UpdateUnionRoomGroupSpritesAfterDelay
+UpdateUnionRoomGroupSpritesAfterDelay: @ 0x08019D3C
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _08019D5C
@@ -1062,13 +1062,13 @@ sub_08019D3C: @ 0x08019D3C
 	cmp r1, r0
 	bls _08019D56
 	adds r0, r2, #0
-	bl sub_08019CEC
+	bl UpdateUnionRoomGroupSprites
 _08019D56:
 	pop {r0}
 	bx r0
 	.align 2, 0
 _08019D5C: .4byte 0x0202291C
-	thumb_func_end sub_08019D3C
+	thumb_func_end UpdateUnionRoomGroupSpritesAfterDelay
 
 	thumb_func_start TryInteractWithUnionRoomMember
 TryInteractWithUnionRoomMember: @ 0x08019D60
@@ -1094,7 +1094,7 @@ _08019D7C:
 	ldrb r2, [r0]
 	adds r0, r6, #0
 	ldr r1, [sp, #0xc]
-	bl sub_08019E68
+	bl TurnUnionRoomMember
 	ldr r0, [sp, #4]
 	strh r6, [r0]
 	mov r1, sp
@@ -1205,8 +1205,8 @@ _08019E60: .4byte 0x082C2B90
 _08019E64: .4byte 0x082C2BB0
 	thumb_func_end TryInteractWithUnionRoomMember
 
-	thumb_func_start sub_08019E68
-sub_08019E68: @ 0x08019E68
+	thumb_func_start TurnUnionRoomMember
+TurnUnionRoomMember: @ 0x08019E68
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r1, #0
@@ -1222,27 +1222,27 @@ sub_08019E68: @ 0x08019E68
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08019E68
+	thumb_func_end TurnUnionRoomMember
 
-	thumb_func_start sub_08019E88
-sub_08019E88: @ 0x08019E88
+	thumb_func_start TurnUnionRoomMemberByData
+TurnUnionRoomMemberByData: @ 0x08019E88
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	lsls r3, r4, #5
 	adds r3, r3, r2
 	adds r2, r3, #0
-	bl sub_08019A00
+	bl GetUnionRoomMemberFacingDirection
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08019E68
+	bl TurnUnionRoomMember
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08019E88
+	thumb_func_end TurnUnionRoomMemberByData
 
 	thumb_func_start CB2_RunWirelessCommunicationScreen
 CB2_RunWirelessCommunicationScreen: @ 0x08019EAC

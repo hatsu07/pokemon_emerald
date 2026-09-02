@@ -5894,7 +5894,7 @@ _08015220: @ jump table
 	strb r0, [r1]
 	adds r0, r6, #0
 	adds r0, #0x88
-	bl sub_080195B4
+	bl InitUnionRoomPlayerAnimationStates
 	bl SetTilesAroundUnionRoomPlayersPassable
 	movs r0, #1
 	bl _0801638A
@@ -6163,7 +6163,7 @@ _080155A4:
 	bl PlaySE
 _080155AA:
 	adds r0, r6, #0
-	bl sub_08019D2C
+	bl ForceUnionRoomGroupUpdate
 	b _080155D8
 _080155B2:
 	movs r0, #0xb
@@ -6183,7 +6183,7 @@ _080155B2:
 	bl UpdateGameData_SetActivity
 _080155D8:
 	adds r0, r6, #0
-	bl sub_08019D3C
+	bl UpdateUnionRoomGroupSpritesAfterDelay
 	bl _0801638C
 .LTask_RunUnionRoom_Case23:
 	ldr r0, _08015604
@@ -6344,7 +6344,7 @@ _0801573E:
 	movs r3, #2
 	ldrsh r1, [r7, r3]
 	ldr r2, [r6]
-	bl sub_08019E88
+	bl TurnUnionRoomMemberByData
 	movs r0, #2
 	bl _0801638A
 	.align 2, 0
@@ -7165,7 +7165,7 @@ _08015E68:
 	bl DestroyTask
 	adds r0, r6, #0
 	adds r0, #0x21
-	bl sub_080199A0
+	bl DestroyUnionRoomPlayerSprites
 	movs r0, #0x11
 	b _0801638A
 .LTask_RunUnionRoom_Case17:
@@ -7739,7 +7739,7 @@ _08016348: .4byte 0x082C0CD8
 	movs r2, #2
 	ldrsh r1, [r7, r2]
 	ldr r2, [r6]
-	bl sub_08019E88
+	bl TurnUnionRoomMemberByData
 	movs r0, #4
 	b _0801638A
 	.align 2, 0
