@@ -2624,8 +2624,8 @@ GetTextEntryCursorPosition: @ 0x0801EF98
 _0801EFA0: .4byte 0x02022938
 	thumb_func_end GetTextEntryCursorPosition
 
-	thumb_func_start sub_0801EFA4
-sub_0801EFA4: @ 0x0801EFA4
+	thumb_func_start GetLastCharKeyboardPage
+GetLastCharKeyboardPage: @ 0x0801EFA4
 	push {lr}
 	bl GetLastCharOfMessagePtr
 	ldrb r1, [r0]
@@ -2659,17 +2659,17 @@ _0801EFDA:
 _0801EFDC:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801EFA4
+	thumb_func_end GetLastCharKeyboardPage
 
-	thumb_func_start sub_0801EFE0
-sub_0801EFE0: @ 0x0801EFE0
+	thumb_func_start GetReceivedPlayerName
+GetReceivedPlayerName: @ 0x0801EFE0
 	ldr r0, _0801EFE8
 	ldr r0, [r0]
 	adds r0, #0x79
 	bx lr
 	.align 2, 0
 _0801EFE8: .4byte 0x02022938
-	thumb_func_end sub_0801EFE0
+	thumb_func_end GetReceivedPlayerName
 
 	thumb_func_start copy_strings_to_sav1
 copy_strings_to_sav1: @ 0x0801EFEC
@@ -3550,7 +3550,7 @@ _0801F692:
 	movs r0, #0
 	movs r2, #3
 	movs r3, #1
-	bl sub_0801FF40
+	bl PrintTextEntryString
 	movs r0, #1
 	movs r1, #2
 	bl CopyWindowToVram
@@ -3615,7 +3615,7 @@ _0801F70C:
 	adds r1, r5, #0
 	movs r2, #0
 	movs r3, #4
-	bl sub_0801FF40
+	bl PrintTextEntryString
 	movs r0, #1
 	movs r1, #2
 	bl CopyWindowToVram
@@ -3700,7 +3700,7 @@ _0801F7B4:
 	adds r1, r5, #0
 	movs r2, #3
 	movs r3, #1
-	bl sub_0801FF40
+	bl PrintTextEntryString
 	movs r0, #1
 	movs r1, #2
 	bl CopyWindowToVram
@@ -3918,8 +3918,8 @@ _0801F978:
 	.align 2, 0
 	thumb_func_end Display_AnimateKeyboardCursor
 
-	thumb_func_start sub_0801F980
-sub_0801F980: @ 0x0801F980
+	thumb_func_start Display_PrintInputText
+Display_PrintInputText: @ 0x0801F980
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -3955,10 +3955,10 @@ _0801F9BC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801F980
+	thumb_func_end Display_PrintInputText
 
-	thumb_func_start sub_0801F9C4
-sub_0801F9C4: @ 0x0801F9C4
+	thumb_func_start Display_PrintExitingChat
+Display_PrintExitingChat: @ 0x0801F9C4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -3994,7 +3994,7 @@ _0801FA00:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801F9C4
+	thumb_func_end Display_PrintExitingChat
 
 	thumb_func_start Display_PrintLeaderLeft
 Display_PrintLeaderLeft: @ 0x0801FA08
@@ -4008,7 +4008,7 @@ Display_PrintLeaderLeft: @ 0x0801FA08
 	b _0801FA52
 _0801FA18:
 	bl DynamicPlaceholderTextUtil_Reset
-	bl sub_0801EFE0
+	bl GetReceivedPlayerName
 	adds r1, r0, #0
 	movs r0, #0
 	bl DynamicPlaceholderTextUtil_SetPlaceholderPtr
@@ -4040,8 +4040,8 @@ _0801FA54:
 	.align 2, 0
 	thumb_func_end Display_PrintLeaderLeft
 
-	thumb_func_start sub_0801FA5C
-sub_0801FA5C: @ 0x0801FA5C
+	thumb_func_start Display_AskSaveChat
+Display_AskSaveChat: @ 0x0801FA5C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -4081,10 +4081,10 @@ _0801FAA4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801FA5C
+	thumb_func_end Display_AskSaveChat
 
-	thumb_func_start sub_0801FAAC
-sub_0801FAAC: @ 0x0801FAAC
+	thumb_func_start Display_AskOverwriteSave
+Display_AskOverwriteSave: @ 0x0801FAAC
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -4124,7 +4124,7 @@ _0801FAF4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0801FAAC
+	thumb_func_end Display_AskOverwriteSave
 
 	thumb_func_start Display_PrintSavingDontTurnOff
 Display_PrintSavingDontTurnOff: @ 0x0801FAFC
@@ -4253,11 +4253,11 @@ _0801FBE0:
 	.align 2, 0
 	thumb_func_end Display_AskConfirmLeaderLeave
 
-	thumb_func_start sub_0801FBE8
-sub_0801FBE8: @ 0x0801FBE8
+	thumb_func_start DisplaySubtask_Done
+DisplaySubtask_Done: @ 0x0801FBE8
 	movs r0, #0
 	bx lr
-	thumb_func_end sub_0801FBE8
+	thumb_func_end DisplaySubtask_Done
 
 	thumb_func_start AddYesNoMenuAt
 AddYesNoMenuAt: @ 0x0801FBEC
@@ -4688,8 +4688,8 @@ FillTextEntryWindow: @ 0x0801FF14
 	.align 2, 0
 	thumb_func_end FillTextEntryWindow
 
-	thumb_func_start sub_0801FF40
-sub_0801FF40: @ 0x0801FF40
+	thumb_func_start PrintTextEntryString
+PrintTextEntryString: @ 0x0801FF40
 	push {r4, r5, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -4724,7 +4724,7 @@ sub_0801FF40: @ 0x0801FF40
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0801FF40
+	thumb_func_end PrintTextEntryString
 
 	thumb_func_start PrintCurrentKeyboardPage
 PrintCurrentKeyboardPage: @ 0x0801FF88
@@ -5919,7 +5919,7 @@ UpdateRButtonLabel: @ 0x08020898
 	.align 2, 0
 _080208CC: .4byte 0x02022940
 _080208D0:
-	bl sub_0801EFA4
+	bl GetLastCharKeyboardPage
 	adds r4, r0, #0
 	cmp r4, #3
 	bne _080208F0

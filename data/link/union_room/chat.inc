@@ -195,15 +195,15 @@ gUnionRoomChatData_082C5704: @ 0x082C5704
 	.4byte TYPE_FLYING
 	.4byte Display_AnimateKeyboardCursor
 	.4byte TYPE_ELECTRIC
-	.4byte sub_0801F980
+	.4byte Display_PrintInputText
 	.4byte PSR_IRQ_MODE
-	.4byte sub_0801F9C4
+	.4byte Display_PrintExitingChat
 	.4byte PSR_SVC_MODE
 	.4byte Display_PrintLeaderLeft
 	.4byte TYPE_PSYCHIC
-	.4byte sub_0801FA5C
+	.4byte Display_AskSaveChat
 	.4byte TYPE_ICE
-	.4byte sub_0801FAAC
+	.4byte Display_AskOverwriteSave
 	.4byte TYPE_DRAGON
 	.4byte Display_PrintSavingDontTurnOff
 	.4byte TYPE_DARK
