@@ -1246,6 +1246,34 @@ add_agbcc_module(SCANLINE_EFFECT_CORE scanline_effect
         "TaskFunc_UpdateWavePerFrame=456"
         "GenerateWave=72"
         "ScanlineEffect_InitWave=300")
+
+add_agbcc_module(OPTION_MENU_SETTINGS_CORE option_menu_settings
+    SYMBOL_SIZES
+        "MainCB2=24"
+        "VBlankCB=20"
+        "CB2_InitOptionMenu=864"
+        "Task_OptionMenuFadeIn=48"
+        "Task_OptionMenuProcessInput=504"
+        "Task_OptionMenuSave=164"
+        "Task_OptionMenuFadeOut=48"
+        "HighlightOptionMenuItem=48"
+        "DrawOptionMenuChoice=116"
+        "TextSpeed_ProcessInput=92"
+        "TextSpeed_DrawChoices=84"
+        "BattleScene_ProcessInput=40"
+        "BattleScene_DrawChoices=92"
+        "BattleStyle_ProcessInput=40"
+        "BattleStyle_DrawChoices=92"
+        "Sound_ProcessInput=48"
+        "Sound_DrawChoices=104"
+        "FrameType_ProcessInput=176"
+        "FrameType_DrawChoices=240"
+        "ButtonMode_ProcessInput=92"
+        "ButtonMode_DrawChoices=128"
+        "DrawHeaderText=52"
+        "DrawOptionMenuTexts=92"
+        "DrawBgWindowFrames=380"
+)
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409

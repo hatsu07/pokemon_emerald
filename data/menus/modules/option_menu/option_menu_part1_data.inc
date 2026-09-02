@@ -1,4 +1,6 @@
 	.space 0x2, 0x00
+	.globl sOptionMenuItemsNames
+sOptionMenuItemsNames:
 	.4byte gText_Rom_53731A
 	.4byte gText_Rom_537323
 	.4byte gText_Rom_53732D

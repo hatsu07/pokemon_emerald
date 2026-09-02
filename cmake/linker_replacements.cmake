@@ -696,6 +696,7 @@ replace_linker_text_placement(
 # BEGIN MATCHING AGBCC SCANLINE EFFECT CORE BATCH771
 string(CONCAT SCANLINE_EFFECT_CORE_NEW_PLACEMENT
     "${C_BUILD_DIR}/scanline_effect.o(.text);\n"
+    "        ${C_BUILD_DIR}/option_menu_settings.o(.text);\\n"
     "        ${ASM_BUILD_DIR}/scanline_effect.o(.text);")
 replace_linker_text_placement(
     scanline_effect
