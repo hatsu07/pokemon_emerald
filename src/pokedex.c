@@ -54,6 +54,7 @@ typedef void (*TaskFunc)(u8);
 #define SE_PC_OFF   3
 #define SE_SELECT   5
 #define SE_PIN      0x15
+#define SE_TRUCK_DOOR 0x34
 
 #define TRACKS_ALL 0xFFFF
 
@@ -319,14 +320,16 @@ extern void CB2_ReturnToFieldWithOpenMenu(void);
 extern void Free(void *ptr);
 
 extern void SpriteCB_MoveMonForInfoScreen(struct Sprite *sprite);
-extern void Task_OpenSearchResultsInfoScreenAfterMonMovement(u8 taskId);
-extern void HandleButtonPress_StartMenu(u8 taskId);
-extern void Task_ReturnToPokedexFromSearchResults(u8 taskId);
 
 #define CreateMonSpritesAtPos CreateInitialPokemonSprites
-#define Task_HandleSearchResultsStartMenuInput HandleButtonPress_StartMenu
 
 #define tLoadScreenTaskId data[0]
+
+static void Task_HandleSearchResultsStartMenuInput(u8 taskId);
+static void Task_OpenSearchResultsInfoScreenAfterMonMovement(u8 taskId);
+static void Task_WaitForExitSearchResultsInfoScreen(u8 taskId);
+static void Task_ReturnToPokedexFromSearchResults(u8 taskId);
+static void Task_ClosePokedexFromSearchResultsStartMenu(u8 taskId);
 
 void Task_OpenPokedexMainPage(u8 taskId);
 static void CB2_Pokedex(void);
@@ -768,4 +771,132 @@ static void Task_WaitForSearchResultsScroll(u8 taskId)
 {
     if (UpdateDexListScroll(sPokedexView->scrollDirection, sPokedexView->scrollMonIncrement, sPokedexView->maxScrollTimer))
         gTasks[taskId].func = Task_HandleSearchResultsInput;
+}
+
+
+static void Task_HandleSearchResultsStartMenuInput(u8 taskId)
+{
+    SetGpuReg(REG_OFFSET_BG0VOFS, sPokedexView->menuY);
+
+    if (sPokedexView->menuY != 96)
+    {
+        sPokedexView->menuY += 8;
+    }
+    else
+    {
+        if (JOY_NEW(A_BUTTON))
+        {
+            switch (sPokedexView->menuCursorPos)
+            {
+            case 0:
+            default:
+                gMain.newKeys |= START_BUTTON;
+                break;
+            case 1:
+                sPokedexView->selectedPokemon = 0;
+                sPokedexView->pokeBallRotation = POKEBALL_ROTATION_TOP;
+                ClearMonSprites();
+                CreateMonSpritesAtPos(sPokedexView->selectedPokemon, 0xE);
+                gMain.newKeys |= START_BUTTON;
+                break;
+            case 2:
+                sPokedexView->selectedPokemon = sPokedexView->pokemonListCount - 1;
+                sPokedexView->pokeBallRotation = sPokedexView->pokemonListCount * 16 + POKEBALL_ROTATION_BOTTOM;
+                ClearMonSprites();
+                CreateMonSpritesAtPos(sPokedexView->selectedPokemon, 0xE);
+                gMain.newKeys |= START_BUTTON;
+                break;
+            case 3:
+                BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
+                gTasks[taskId].func = Task_ReturnToPokedexFromSearchResults;
+                PlaySE(SE_TRUCK_DOOR);
+                break;
+            case 4:
+                BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
+                gTasks[taskId].func = Task_ClosePokedexFromSearchResultsStartMenu;
+                PlaySE(SE_PC_OFF);
+                break;
+            }
+        }
+
+        if (JOY_NEW(START_BUTTON | B_BUTTON))
+        {
+            sPokedexView->menuIsOpen = FALSE;
+            gTasks[taskId].func = Task_HandleSearchResultsInput;
+            PlaySE(SE_SELECT);
+        }
+        else if (JOY_REPEAT(DPAD_UP) && sPokedexView->menuCursorPos)
+        {
+            sPokedexView->menuCursorPos--;
+            PlaySE(SE_SELECT);
+        }
+        else if (JOY_REPEAT(DPAD_DOWN) && sPokedexView->menuCursorPos < 4)
+        {
+            sPokedexView->menuCursorPos++;
+            PlaySE(SE_SELECT);
+        }
+    }
+}
+
+static void Task_OpenSearchResultsInfoScreenAfterMonMovement(u8 taskId)
+{
+    if (gSprites[sPokedexView->selectedMonSpriteId].x == MON_PAGE_X
+     && gSprites[sPokedexView->selectedMonSpriteId].y == MON_PAGE_Y)
+    {
+        sPokedexView->currentPageBackup = sPokedexView->currentPage;
+        gTasks[taskId].tLoadScreenTaskId =
+            LoadInfoScreen(&sPokedexView->pokedexList[sPokedexView->selectedPokemon],
+                           sPokedexView->selectedMonSpriteId);
+        sPokedexView->selectedMonSpriteId = -1;
+        gTasks[taskId].func = Task_WaitForExitSearchResultsInfoScreen;
+    }
+}
+
+static void Task_WaitForExitSearchResultsInfoScreen(u8 taskId)
+{
+    if (gTasks[gTasks[taskId].tLoadScreenTaskId].isActive)
+    {
+        if (sPokedexView->currentPage == PAGE_INFO
+         && !IsInfoScreenScrolling(gTasks[taskId].tLoadScreenTaskId)
+         && TryDoInfoScreenScroll())
+        {
+            StartInfoScreenScroll(
+                &sPokedexView->pokedexList[sPokedexView->selectedPokemon],
+                gTasks[taskId].tLoadScreenTaskId);
+        }
+    }
+    else
+    {
+        gTasks[taskId].func = Task_OpenSearchResults;
+    }
+}
+
+static void Task_ReturnToPokedexFromSearchResults(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        sPokedexView->pokeBallRotation = sPokedexView->pokeBallRotationBackup;
+        sPokedexView->selectedPokemon = sPokedexView->selectedPokemonBackup;
+        sPokedexView->dexMode = sPokedexView->dexModeBackup;
+        if (!IsNationalPokedexEnabled())
+            sPokedexView->dexMode = DEX_MODE_HOENN;
+        sPokedexView->dexOrder = sPokedexView->dexOrderBackup;
+        gTasks[taskId].func = Task_OpenPokedexMainPage;
+        ClearMonSprites();
+        FreeWindowAndBgBuffers();
+    }
+}
+
+static void Task_ClosePokedexFromSearchResultsStartMenu(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        sPokedexView->pokeBallRotation = sPokedexView->pokeBallRotationBackup;
+        sPokedexView->selectedPokemon = sPokedexView->selectedPokemonBackup;
+        sPokedexView->dexMode = sPokedexView->dexModeBackup;
+        if (!IsNationalPokedexEnabled())
+            sPokedexView->dexMode = DEX_MODE_HOENN;
+        sPokedexView->dexOrder = sPokedexView->dexOrderBackup;
+        gTasks[taskId].func = Task_ClosePokedex;
+    }
 }
