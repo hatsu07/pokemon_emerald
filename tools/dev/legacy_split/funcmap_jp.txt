@@ -10306,7 +10306,7 @@ contest_painting.s
 08130724 contest_painting.s sub_08130724_jp
 08130790 contest_painting.s sub_08130790_jp
 081307b8 contest_painting.s sub_081307B8_jp
-081308dc contest_painting.s sub_081308DC_jp
+081308dc contest_painting.s InitContestPaintingImage
 battle_ai_script_commands.s
 08130920 battle_ai_script_commands.s BattleAI_HandleItemUseBeforeAISetup
 081309a4 battle_ai_script_commands.s BattleAI_SetupAIData

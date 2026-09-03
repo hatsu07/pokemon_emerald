@@ -187,7 +187,7 @@ _0812FF48: .4byte 0x85000400
 	ldrb r0, [r0]
 	ldr r1, _0812FF84
 	ldrb r1, [r1]
-	bl sub_081308DC
+	bl InitContestPaintingImage
 _0812FF6E:
 	ldr r1, _0812FF88
 	movs r2, #0x87
@@ -1297,8 +1297,8 @@ _081308D4: .4byte 0x06010000
 _081308D8: .4byte 0x03005F04
 	thumb_func_end DoContestPaintingImageProcessing
 
-	thumb_func_start sub_081308DC
-sub_081308DC: @ 0x081308DC
+	thumb_func_start InitContestPaintingImage
+InitContestPaintingImage: @ 0x081308DC
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -1327,5 +1327,4 @@ sub_081308DC: @ 0x081308DC
 	bx r0
 	.align 2, 0
 _0813091C: .4byte 0x03005F00
-	thumb_func_end sub_081308DC
-
+	thumb_func_end InitContestPaintingImage
