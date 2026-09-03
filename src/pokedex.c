@@ -3594,3 +3594,188 @@ u16 HasAllMons(void)
 #undef JP_NATIONAL_DEX_COUNT
 #undef POKEDEX_FLAG_SAVE2_PTR
 #undef POKEDEX_FLAG_SAVE1_PTR
+extern void ClearGpuRegBits(u8 regOffset, u16 mask);
+extern void CopyToWindowPixelBuffer(u8 windowId, const void *src, u16 size, u16 tileOffset);
+extern const u8 *const gMonFootprintTable[];
+
+void ResetOtherVideoRegisters(u16 regBits)
+{
+    if (!(regBits & 0x0100))
+    {
+        ClearGpuRegBits(0, 0x0100);
+        SetGpuReg(0x08, 0);
+        SetGpuReg(0x10, 0);
+        SetGpuReg(0x12, 0);
+    }
+    if (!(regBits & 0x0200))
+    {
+        ClearGpuRegBits(0, 0x0200);
+        SetGpuReg(0x0A, 0);
+        SetGpuReg(0x14, 0);
+        SetGpuReg(0x16, 0);
+    }
+    if (!(regBits & 0x0400))
+    {
+        ClearGpuRegBits(0, 0x0400);
+        SetGpuReg(0x0C, 0);
+        SetGpuReg(0x18, 0);
+        SetGpuReg(0x1A, 0);
+    }
+    if (!(regBits & 0x0800))
+    {
+        ClearGpuRegBits(0, 0x0800);
+        SetGpuReg(0x0E, 0);
+        SetGpuReg(0x1C, 0);
+        SetGpuReg(0x1E, 0);
+    }
+    if (!(regBits & 0x1000))
+    {
+        ClearGpuRegBits(0, 0x1000);
+        ResetSpriteData();
+        FreeAllSpritePalettes();
+        *(u8 *)0x030030BC = 8;
+    }
+}
+
+void PrintInfoSubMenuText(u8 windowId, const u8 *str, u8 left, u8 top)
+{
+    u8 color[3];
+
+    color[0] = 0;
+    color[1] = 15;
+    color[2] = 3;
+
+    AddTextPrinterParameterized4(
+        windowId, 1, left * 8, top * 8 + 2,
+        0, 0, color, -1, str);
+}
+
+void UnusedPrintNum(u8 windowId, u16 num, u8 left, u8 top)
+{
+    u8 str[4];
+
+    str[0] = 0xA1 + num / 100;
+    str[1] = 0xA1 + (num % 100) / 10;
+    str[2] = 0xA1 + (num % 100) % 10;
+    str[3] = 0xFF;
+    PrintInfoSubMenuText(windowId, str, left, top);
+}
+
+u8 PrintCryScreenSpeciesName(u8 windowId, u16 num, u8 left, u8 top)
+{
+    u8 str[11];
+    u8 i;
+
+    for (i = 0; i < 11; i++)
+        str[i] = 0xFF;
+
+    num = NationalPokedexNumToSpecies(num);
+    switch (num)
+    {
+    default:
+        for (i = 0; gSpeciesNames[num][i] != 0xFF && i < 10; i++)
+            str[i] = gSpeciesNames[num][i];
+        break;
+    case 0:
+        for (i = 0; i < 5; i++)
+            str[i] = 0xAE;
+        break;
+    }
+
+    PrintInfoSubMenuText(windowId, str, left, top);
+    return i;
+}
+
+void UnusedPrintMonName(u8 windowId, const u8 *name, u8 left, u8 top)
+{
+    u8 str[6];
+    u8 i;
+    u8 nameLength;
+
+    for (i = 0; i < 5; i++)
+        str[i] = 0;
+
+    for (nameLength = 0; name[nameLength] != 0 && nameLength < 5; nameLength++)
+        ;
+
+    for (i = 0; i < nameLength; i++)
+        str[5 - nameLength + i] = name[i];
+
+    str[5] = 0xFF;
+    PrintInfoSubMenuText(windowId, str, left, top);
+}
+
+void PrintDecimalNum(u8 windowId, u16 num, u8 left, u8 top)
+{
+    u8 str[6];
+    bool8 outputted = 0;
+    u8 result;
+
+    result = num / 1000;
+    if (result == 0)
+    {
+        str[0] = 0;
+        outputted = 0;
+    }
+    else
+    {
+        str[0] = 0xA1 + result;
+        outputted = 1;
+    }
+
+    result = (num % 1000) / 100;
+    if (result == 0 && !outputted)
+    {
+        str[1] = 0;
+        outputted = 0;
+    }
+    else
+    {
+        str[1] = 0xA1 + result;
+        outputted = 1;
+    }
+
+    str[2] = 0xA1 + ((num % 1000) % 100) / 10;
+    str[3] = 0xB8;
+    str[4] = 0xA1 + ((num % 1000) % 100) % 10;
+    str[5] = 0xFF;
+    PrintInfoSubMenuText(windowId, str, left, top);
+}
+
+void DrawFootprint(u8 windowId, u16 dexNum)
+{
+    u8 footprint4bpp[0x80];
+    const u8 *footprintGfx =
+        gMonFootprintTable[NationalPokedexNumToSpecies(dexNum)];
+    u16 tileIdx = 0;
+    u16 i;
+    u16 j;
+
+    for (i = 0; i < 0x20; i++)
+    {
+        u8 footprint1bpp = footprintGfx[i];
+
+        for (j = 0; j < 4; j++)
+        {
+            u8 tile = 0;
+
+            if (footprint1bpp & (1 << (2 * j)))
+                tile |= 2;
+            if (footprint1bpp & (2 << (2 * j)))
+                tile |= 0x20;
+
+            footprint4bpp[tileIdx] = tile;
+            tileIdx++;
+        }
+    }
+
+    CopyToWindowPixelBuffer(windowId, footprint4bpp, sizeof(footprint4bpp), 0);
+}
+
+void RS_DrawFootprint(u16 offset, u16 tileNum)
+{
+    *(volatile u16 *)(0x06000232 + offset * 0x800) = 0xF000 + tileNum + 0;
+    *(volatile u16 *)(0x06000234 + offset * 0x800) = 0xF000 + tileNum + 1;
+    *(volatile u16 *)(0x06000272 + offset * 0x800) = 0xF000 + tileNum + 2;
+    *(volatile u16 *)(0x06000274 + offset * 0x800) = 0xF000 + tileNum + 3;
+}
