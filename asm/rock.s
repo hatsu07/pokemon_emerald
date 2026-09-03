@@ -1481,8 +1481,8 @@ _08111DD8: .4byte 0x03005B60
 _08111DDC: .4byte 0x02022AD6
 	thumb_func_end AnimTask_MoveSeismicTossBg
 
-	thumb_func_start sub_08111DE0
-sub_08111DE0: @ 0x08111DE0
+	thumb_func_start AnimTask_ShakeSeismicTossBg
+AnimTask_ShakeSeismicTossBg: @ 0x08111DE0
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1539,5 +1539,4 @@ _08111E4C: .4byte 0x03005B60
 _08111E50: .4byte 0x02022AD6
 _08111E54: .4byte 0x020380BE
 _08111E58: .4byte 0x00000FFF
-	thumb_func_end sub_08111DE0
-
+	thumb_func_end AnimTask_ShakeSeismicTossBg

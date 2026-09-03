@@ -9165,7 +9165,7 @@ rock.s
 08111cec rock.s sub_08111CEC_jp
 08111d3c rock.s AnimTask_GetSeismicTossDamageLevel
 08111d7c rock.s sub_08111D7C_jp
-08111de0 rock.s sub_08111DE0_jp
+08111de0 rock.s AnimTask_ShakeSeismicTossBg
 ghost.s
 08111e5c ghost.s sub_08111E5C_jp
 08111ec4 ghost.s sub_08111EC4_jp

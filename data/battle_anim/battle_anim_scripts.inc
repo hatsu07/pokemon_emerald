@@ -8748,7 +8748,7 @@ Move_SEISMIC_TOSS:
 	ba_playsewithpan 0x00EE, 0x00
 	ba_waitbgfadein
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_08111DE0, 3
+	ba_createvisualtask AnimTask_ShakeSeismicTossBg, 3
 	ba_jumpargeq 0x07, 0, BattleAnimScript_082850DA
 	ba_jumpargeq 0x07, 1, BattleAnimScript_082850EB
 	ba_jumpargeq 0x07, 2, BattleAnimScript_08285103
