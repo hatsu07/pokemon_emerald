@@ -5781,8 +5781,8 @@ title_screen.s
 080aa650 title_screen.s Task_TitleScreenPhase3
 080aa7b4 title_screen.s CB2_GoToMainMenu
 080aa7d0 title_screen.s CB2_GoToResetRtcScreen
-080aa7ec title_screen.s sub_080AA7EC
-080aa808 title_screen.s sub_080AA808
+080aa7ec title_screen.s CB2_FadeToClearSaveDataScreen
+080aa808 title_screen.s CB2_GoToResetRtcScreenFromTitle
 080aa824 title_screen.s CB2_GoToBerryFixScreen
 080aa844 title_screen.s UpdateLegendaryMarkingColor
 field_weather.s

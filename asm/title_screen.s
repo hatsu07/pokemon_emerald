@@ -1186,7 +1186,7 @@ _080AA69C:
 	bl SetMainCallback2
 	b _080AA794
 	.align 2, 0
-_080AA6B0: .4byte 0x080AA7ED
+_080AA6B0: .4byte CB2_FadeToClearSaveDataScreen + 1
 _080AA6B4:
 	movs r0, #0x26
 	ands r0, r1
@@ -1208,7 +1208,7 @@ _080AA6B4:
 	bl SetMainCallback2
 	b _080AA794
 	.align 2, 0
-_080AA6E4: .4byte 0x080AA809
+_080AA6E4: .4byte CB2_GoToResetRtcScreenFromTitle + 1
 _080AA6E8:
 	ldr r0, _080AA714
 	ldrh r1, [r0, #0x2c]
@@ -1332,8 +1332,8 @@ _080AA7E2:
 _080AA7E8: .4byte 0x0816CCF1
 	thumb_func_end CB2_GoToResetRtcScreen
 
-	thumb_func_start sub_080AA7EC
-sub_080AA7EC: @ 0x080AA7EC
+	thumb_func_start CB2_FadeToClearSaveDataScreen
+CB2_FadeToClearSaveDataScreen: @ 0x080AA7EC
 	push {lr}
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -1346,10 +1346,10 @@ _080AA7FE:
 	bx r0
 	.align 2, 0
 _080AA804: .4byte 0x0817AB81
-	thumb_func_end sub_080AA7EC
+	thumb_func_end CB2_FadeToClearSaveDataScreen
 
-	thumb_func_start sub_080AA808
-sub_080AA808: @ 0x080AA808
+	thumb_func_start CB2_GoToResetRtcScreenFromTitle
+CB2_GoToResetRtcScreenFromTitle: @ 0x080AA808
 	push {lr}
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -1362,7 +1362,7 @@ _080AA81A:
 	bx r0
 	.align 2, 0
 _080AA820: .4byte 0x0809E861
-	thumb_func_end sub_080AA808
+	thumb_func_end CB2_GoToResetRtcScreenFromTitle
 
 	thumb_func_start CB2_GoToBerryFixScreen
 CB2_GoToBerryFixScreen: @ 0x080AA824
@@ -1431,4 +1431,3 @@ _080AA898:
 	bx r0
 	.align 2, 0
 	thumb_func_end UpdateLegendaryMarkingColor
-
