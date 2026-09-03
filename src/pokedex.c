@@ -442,6 +442,22 @@ extern void DestroySprite(struct Sprite *sprite);
 extern void SetOamMatrix(u8 matrixNum, u16 a, u16 b, u16 c, u16 d);
 extern const s16 gSineTable[];
 
+extern u8 CreateTask(void (*func)(u8), u8 priority);
+extern void ResetBgsAndClearDma3BusyFlags(u8 mode);
+extern void InitBgsFromTemplates(u8 bgMode, const void *templates, u8 numTemplates);
+extern void *AllocZeroed(u32 size);
+extern void SetBgTilemapBuffer(u8 bg, void *tilemap);
+extern void InitWindows(const void *templates);
+extern void DeactivateAllTextPrinters(void);
+
+extern const u8 gPokedexData_08543110[];
+extern const u8 gPokedexData_08543120[];
+
+extern void Task_LoadInfoScreen(u8 taskId);
+extern void Task_HandleInfoScreenInput(u8 taskId);
+
+#define sPokedexListItem (*(struct PokedexListItem **)0x020397F4)
+
 void CreateInterfaceSprites(u8 page);
 
 extern const u8 gPokedexData_08539BDC[];
@@ -2176,4 +2192,59 @@ void SpriteCB_DexListStartMenuCursor(struct Sprite *sprite)
             sprite->invisible = TRUE;
         }
     }
+}
+
+
+void PrintInfoScreenText(const u8 *str, u8 left, u8 top)
+{
+    u8 color[3];
+
+    color[0] = 0;
+    color[1] = 15;
+    color[2] = 3;
+
+    AddTextPrinterParameterized4(0, 1, left * 8, top * 8 + 2, 0, 0, color, -1, str);
+}
+
+u8 LoadInfoScreen(struct PokedexListItem *item, u8 monSpriteId)
+{
+    u8 taskId;
+
+    sPokedexListItem = item;
+    taskId = CreateTask(Task_LoadInfoScreen, 0);
+    gTasks[taskId].data[0] = FALSE;
+    gTasks[taskId].data[1] = TRUE;
+    gTasks[taskId].data[2] = FALSE;
+    gTasks[taskId].data[3] = FALSE;
+    gTasks[taskId].data[4] = monSpriteId;
+    gTasks[taskId].data[5] = 0xFF;
+
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(0, gPokedexData_08543110, 4);
+    SetBgTilemapBuffer(3, AllocZeroed(0x800));
+    SetBgTilemapBuffer(2, AllocZeroed(0x800));
+    SetBgTilemapBuffer(1, AllocZeroed(0x800));
+    SetBgTilemapBuffer(0, AllocZeroed(0x800));
+    InitWindows(gPokedexData_08543120);
+    DeactivateAllTextPrinters();
+
+    return taskId;
+}
+
+bool8 IsInfoScreenScrolling(u8 taskId)
+{
+    if (!gTasks[taskId].data[0] && gTasks[taskId].func == Task_HandleInfoScreenInput)
+        return FALSE;
+    else
+        return TRUE;
+}
+
+u8 StartInfoScreenScroll(struct PokedexListItem *item, u8 taskId)
+{
+    sPokedexListItem = item;
+    gTasks[taskId].data[0] = TRUE;
+    gTasks[taskId].data[1] = FALSE;
+    gTasks[taskId].data[2] = FALSE;
+    gTasks[taskId].data[3] = FALSE;
+    return taskId;
 }
