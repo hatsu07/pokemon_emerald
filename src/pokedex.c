@@ -458,6 +458,38 @@ extern void Task_LoadInfoScreen(u8 taskId);
 extern void Task_HandleInfoScreenInput(u8 taskId);
 
 #define sPokedexListItem (*(struct PokedexListItem **)0x020397F4)
+extern void Task_SwitchScreensFromInfoScreen(u8 taskId);
+extern void Task_LoadInfoScreenWaitForFade(u8 taskId);
+extern void Task_ExitInfoScreen(u8 taskId);
+extern void Task_LoadAreaScreen(u8 taskId);
+extern void Task_LoadCryScreen(u8 taskId);
+extern void Task_LoadSizeScreen(u8 taskId);
+
+struct SaveBlock2PokedexInputJP
+{
+    u8 pad000[0x13];
+    u8 optionsButtonMode;
+};
+
+#define gSaveBlock2PokedexInputJP (*(struct SaveBlock2PokedexInputJP **)0x03005AF0)
+
+#define A_BUTTON_JP      0x0001
+#define B_BUTTON_JP      0x0002
+#define DPAD_RIGHT_JP    0x0010
+#define DPAD_LEFT_JP     0x0020
+#define R_BUTTON_JP      0x0100
+#define L_BUTTON_JP      0x0200
+#define OPTIONS_BUTTON_MODE_LR_JP 1
+
+#define PALETTES_ALL_JP ((u32)-1)
+#define INFO_SCREEN_SWITCH_FADE_MASK_JP ((u32)-0x15)
+
+#define SE_INFO_CANCEL_JP 0x03
+#define SE_INFO_SWITCH_JP 0x15
+#define SE_INFO_ERROR_JP  0x20
+#define SE_INFO_SCROLL_JP 0x6C
+#define SE_INFO_PAGE_JP   0x6D
+
 extern const u8 gPokedexInfoScreen_Tilemap[];
 extern const u8 gPokedexData_085C8FC5[];
 extern const u8 gPokedexData_085C8FCC[];
@@ -2431,5 +2463,146 @@ void Task_LoadInfoScreen(u8 taskId)
         gTasks[taskId].func = Task_HandleInfoScreenInput;
         gMain.state = 0;
         break;
+    }
+}
+
+
+void FreeInfoScreenWindowAndBgBuffers(void)
+{
+    void *tilemapBuffer;
+
+    FreeAllWindowBuffers();
+    tilemapBuffer = GetBgTilemapBuffer(0);
+    if (tilemapBuffer)
+        Free(tilemapBuffer);
+    tilemapBuffer = GetBgTilemapBuffer(1);
+    if (tilemapBuffer)
+        Free(tilemapBuffer);
+    tilemapBuffer = GetBgTilemapBuffer(2);
+    if (tilemapBuffer)
+        Free(tilemapBuffer);
+    tilemapBuffer = GetBgTilemapBuffer(3);
+    if (tilemapBuffer)
+        Free(tilemapBuffer);
+}
+
+void Task_HandleInfoScreenInput(u8 taskId)
+{
+    if (gTasks[taskId].data[0])
+    {
+        BeginNormalPaletteFade(PALETTES_ALL_JP, 0, 0, 16, 0);
+        gTasks[taskId].func = Task_LoadInfoScreenWaitForFade;
+        PlaySE(SE_INFO_SCROLL_JP);
+        return;
+    }
+
+    if (gMain.newKeys & B_BUTTON_JP)
+    {
+        BeginNormalPaletteFade(PALETTES_ALL_JP, 0, 0, 16, 0);
+        gTasks[taskId].func = Task_ExitInfoScreen;
+        PlaySE(SE_INFO_CANCEL_JP);
+        return;
+    }
+
+    if (gMain.newKeys & A_BUTTON_JP)
+    {
+        switch (sPokedexView->selectedScreen)
+        {
+        case 0:
+            BeginNormalPaletteFade(INFO_SCREEN_SWITCH_FADE_MASK_JP, 0, 0, 16, 0);
+            sPokedexView->screenSwitchState = 1;
+            gTasks[taskId].func = Task_SwitchScreensFromInfoScreen;
+            PlaySE(SE_INFO_SWITCH_JP);
+            break;
+        case 1:
+            BeginNormalPaletteFade(INFO_SCREEN_SWITCH_FADE_MASK_JP, 0, 0, 16, 0);
+            sPokedexView->screenSwitchState = 2;
+            gTasks[taskId].func = Task_SwitchScreensFromInfoScreen;
+            PlaySE(SE_INFO_SWITCH_JP);
+            break;
+        case 2:
+            if (!sPokedexListItem->owned)
+            {
+                PlaySE(SE_INFO_ERROR_JP);
+            }
+            else
+            {
+                BeginNormalPaletteFade(INFO_SCREEN_SWITCH_FADE_MASK_JP, 0, 0, 16, 0);
+                sPokedexView->screenSwitchState = 3;
+                gTasks[taskId].func = Task_SwitchScreensFromInfoScreen;
+                PlaySE(SE_INFO_SWITCH_JP);
+            }
+            break;
+        case 3:
+            BeginNormalPaletteFade(PALETTES_ALL_JP, 0, 0, 16, 0);
+            gTasks[taskId].func = Task_ExitInfoScreen;
+            PlaySE(SE_INFO_CANCEL_JP);
+            break;
+        }
+        return;
+    }
+
+    if (((gMain.newKeys & DPAD_LEFT_JP)
+      || ((gMain.newKeys & L_BUTTON_JP)
+       && gSaveBlock2PokedexInputJP->optionsButtonMode == OPTIONS_BUTTON_MODE_LR_JP))
+     && sPokedexView->selectedScreen > 0)
+    {
+        sPokedexView->selectedScreen--;
+        HighlightScreenSelectBarItem(sPokedexView->selectedScreen, 0xD);
+        PlaySE(SE_INFO_PAGE_JP);
+        return;
+    }
+
+    if (((gMain.newKeys & DPAD_RIGHT_JP)
+      || ((gMain.newKeys & R_BUTTON_JP)
+       && gSaveBlock2PokedexInputJP->optionsButtonMode == OPTIONS_BUTTON_MODE_LR_JP))
+     && sPokedexView->selectedScreen < 3)
+    {
+        sPokedexView->selectedScreen++;
+        HighlightScreenSelectBarItem(sPokedexView->selectedScreen, 0xD);
+        PlaySE(SE_INFO_PAGE_JP);
+        return;
+    }
+}
+
+void Task_SwitchScreensFromInfoScreen(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        FreeAndDestroyMonPicSprite(gTasks[taskId].data[4]);
+
+        switch (sPokedexView->screenSwitchState)
+        {
+        default:
+        case 0:
+        case 1:
+            gTasks[taskId].func = Task_LoadAreaScreen;
+            break;
+        case 2:
+            gTasks[taskId].func = Task_LoadCryScreen;
+            break;
+        case 3:
+            gTasks[taskId].func = Task_LoadSizeScreen;
+            break;
+        }
+    }
+}
+
+void Task_LoadInfoScreenWaitForFade(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        FreeAndDestroyMonPicSprite(gTasks[taskId].data[4]);
+        gTasks[taskId].func = Task_LoadInfoScreen;
+    }
+}
+
+void Task_ExitInfoScreen(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        FreeAndDestroyMonPicSprite(gTasks[taskId].data[4]);
+        FreeInfoScreenWindowAndBgBuffers();
+        DestroyTask(taskId);
     }
 }
