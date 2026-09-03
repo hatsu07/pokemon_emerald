@@ -2497,7 +2497,7 @@ Move_GLARE:
 	ba_createvisualtask AnimTask_ScaryFace, 5
 	ba_playsewithpan 0x00C0, SOUND_PAN_ATTACKER
 	ba_delay 2
-	ba_createvisualtask sub_0810A8E4, 3, 20, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetInPattern, 3, 20, 1, 0
 	ba_waitforvisualfinish
 	ba_createvisualtask AnimTask_BlendBattleAnimPal, 5, 1, 0, 16, 0, 0
 	ba_end
@@ -4315,7 +4315,7 @@ Move_THUNDER:
 	ba_delay 10
 	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_delay 1
-	ba_createvisualtask sub_0810A8E4, 2, 30, 3, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetInPattern, 2, 30, 3, 1, 0
 	ba_delay 2
 	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_delay 1
@@ -7147,7 +7147,7 @@ Move_SCARY_FACE:
 	ba_createsprite gGlareEyeSpriteTemplate, ANIM_ATTACKER, 0, -16, -8
 	ba_createsprite gGlareEyeSpriteTemplate, ANIM_ATTACKER, 0, 16, -8
 	ba_waitforvisualfinish
-	ba_createvisualtask sub_0810A8E4, 3, 20, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetInPattern, 3, 20, 1, 0
 	ba_playsewithpan 0x0082, SOUND_PAN_TARGET
 	ba_createsprite 0x08572E58, ANIM_ATTACKER, 2, 27, 3, 16, 0, 0
 	ba_waitforvisualfinish
@@ -7407,7 +7407,7 @@ Move_TRI_ATTACK:
 	ba_delay 1
 	ba_createsprite 0x08570FF4, ANIM_TARGET, 2, 0, 0, 30, 30, 3, 1
 	ba_delay 2
-	ba_createvisualtask sub_0810A8E4, 2, 20, 3, 1, 1
+	ba_createvisualtask AnimTask_ShakeTargetInPattern, 2, 20, 3, 1, 1
 	ba_waitforvisualfinish
 	ba_loadspritegfx 0x2735
 	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
@@ -7418,7 +7418,7 @@ Move_TRI_ATTACK:
 	ba_delay 1
 	ba_createsprite gLightningSpriteTemplate, ANIM_TARGET, 2, 0, 16
 	ba_delay 20
-	ba_createvisualtask sub_0810A8E4, 2, 20, 3, 1, 0
+	ba_createvisualtask AnimTask_ShakeTargetInPattern, 2, 20, 3, 1, 0
 	ba_delay 2
 	ba_createvisualtask AnimTask_InvertScreenColor, 2, 257, 257, 257
 	ba_waitforvisualfinish

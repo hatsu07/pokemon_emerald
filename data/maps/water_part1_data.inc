@@ -639,12 +639,12 @@ sAnims_FireEffect_2: @ 0x0857124C
 sFireEffectSpriteTemplate_3: @ 0x08571250
 	@ ANALYSIS: SEMANTIC_SPRITE_TEMPLATE addr=0x08571250 size=0x18
 	rodata_sprite_template 0x27F8, 0x27F8, gOamData_AffineOff_ObjNormal_32x32, sAnims_FireEffect_2, 0, gDummySpriteAffineAnimTable, AnimWillOWispFire
-	@ Shake direction pattern 0; only indices 0..9 are accessed by sub_0810A8E4.
+	@ Shake direction pattern 0; only indices 0..9 are accessed by AnimTask_ShakeTargetInPattern.
 	.globl sShakeDirsPattern0
 sShakeDirsPattern0: @ 0x08571268
 	@ ANALYSIS: SEMANTIC_S8_LOOKUP_TABLE addr=0x08571268 size=0x10 count=16
 	.byte -1, -1, 0, 1, 1, 0, 0, -1, -1, 1, 1, 0, 0, -1, 0, 1
-	@ Shake direction pattern 1; only indices 0..9 are accessed by sub_0810A8E4.
+	@ Shake direction pattern 1; only indices 0..9 are accessed by AnimTask_ShakeTargetInPattern.
 	.globl sShakeDirsPattern1
 sShakeDirsPattern1: @ 0x08571278
 	@ ANALYSIS: SEMANTIC_S8_LOOKUP_TABLE addr=0x08571278 size=0x10 count=16

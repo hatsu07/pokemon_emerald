@@ -8955,7 +8955,7 @@ fire.s
 0810a60c fire.s sub_0810A60C_jp
 0810a67c fire.s sub_0810A67C
 0810a8b0 fire.s AnimTask_BlendBackground
-0810a8e4 fire.s sub_0810A8E4_jp
+0810a8e4 fire.s AnimTask_ShakeTargetInPattern
 electric.s
 0810a9f8 electric.s AnimLightning_jp
 0810aa48 electric.s AnimLightning_Step_jp

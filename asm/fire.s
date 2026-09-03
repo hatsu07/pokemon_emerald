@@ -2360,8 +2360,8 @@ AnimTask_BlendBackground: @ 0x0810A8B0
 _0810A8E0: .4byte 0x020380BE
 	thumb_func_end AnimTask_BlendBackground
 
-	thumb_func_start sub_0810A8E4
-sub_0810A8E4: @ 0x0810A8E4
+	thumb_func_start AnimTask_ShakeTargetInPattern
+AnimTask_ShakeTargetInPattern: @ 0x0810A8E4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2497,5 +2497,4 @@ _0810A9E4:
 	bx r0
 	.align 2, 0
 _0810A9F4: .4byte 0x020205AC
-	thumb_func_end sub_0810A8E4
-
+	thumb_func_end AnimTask_ShakeTargetInPattern
