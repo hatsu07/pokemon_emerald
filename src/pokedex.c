@@ -28,6 +28,20 @@ typedef void (*TaskFunc)(u8);
 
 #define DEX_MODE_HOENN 0
 #define ORDER_NUMERICAL 0
+#define DEX_MODE_NATIONAL 1
+#define ORDER_ALPHABETICAL 1
+#define ORDER_HEAVIEST 2
+#define ORDER_LIGHTEST 3
+#define ORDER_TALLEST 4
+#define ORDER_SMALLEST 5
+#define HOENN_DEX_COUNT 202
+#define LIST_SCROLL_STEP 16
+#define REG_OFFSET_BG2VOFS 0x1A
+#define COPYWIN_GFX 2
+#define FONT_NARROW 1
+#define CHAR_0 0xA1
+#define CHAR_HYPHEN 0xAE
+#define EOS 0xFF
 
 #define POKEBALL_ROTATION_TOP 64
 #define POKEBALL_ROTATION_BOTTOM 48
@@ -242,7 +256,11 @@ struct Sprite
     void (*callback)(struct Sprite *);
     s16 x;
     s16 y;
-    u8 pad024[0x44 - 0x24];
+    s16 x2;
+    s16 y2;
+    u8 pad028[0x2E - 0x28];
+    s16 data[8];
+    u8 pad03E[0x44 - 0x3E];
 };
 
 
@@ -251,6 +269,8 @@ struct PaletteFade
     u8 pad00[7];
     u8 flags:7;
     u8 active:1;
+    u8 flags2:7;
+    u8 bufferTransferDisabled:1;
 };
 extern struct PaletteFade gPaletteFade;
 
@@ -351,6 +371,37 @@ extern const u8 gPokedexData_08539BCC[];
 extern const u8 gPokedexData_085374E2[];
 extern const u8 gPokedexData_08537422[];
 extern const u8 gPokedexData_085375A2[];
+
+extern u16 SpeciesToNationalPokedexNum(u16 species);
+extern u8 GetSetPokedexFlag(u16 nationalNum, u8 caseId);
+extern u16 NationalToHoennOrder(u16 nationalNum);
+extern void AddTextPrinterParameterized4(
+    u8 windowId, u8 fontId, u8 x, u8 y,
+    s8 letterSpacing, s8 lineSpacing, const u8 *color,
+    s8 speed, const u8 *str);
+extern void *memcpy(void *dst, const void *src, unsigned long size);
+extern void BlitBitmapToWindow(
+    u8 windowId, const u8 *src, u16 x, u16 y, u16 width, u16 height);
+extern void FillWindowPixelRect(
+    u8 windowId, u8 fillValue, u16 x, u16 y, u16 width, u16 height);
+extern u16 NationalPokedexNumToSpecies(u16 nationalNum);
+extern u16 GetPokemonSpriteToDisplay(u16 selectedPokemon);
+extern u32 CreatePokedexMonSprite(u16 dexNum, s16 x, s16 y);
+extern void SpriteCB_PokedexListMonSprite(struct Sprite *sprite);
+
+extern const u16 gPokedexData_08538FF4[];
+extern const u16 gPokedexData_0853932A[];
+extern const u16 gPokedexData_0853962E[];
+extern const u8 sText_No000[];
+extern const u8 gPokedexData_08539C0E[];
+extern const u8 gSpeciesNames[][6];
+
+void PrintMonDexNumAndName(u8 windowId, u8 fontId, const u8 *str, u8 left, u8 top);
+void CreateMonListEntry(u8 position, u16 selectedPokemon, u16 ignored);
+void CreateMonDexNum(u16 entryNum, u8 left, u8 top, u16 unused);
+void CreateCaughtBall(u16 owned, u8 x, u8 y, u16 unused);
+u8 CreateMonName(u16 num, u8 left, u8 top);
+void ClearMonListEntry(u8 x, u8 y, u16 unused);
 
 extern void SpriteCB_MoveMonForInfoScreen(struct Sprite *sprite);
 
@@ -1062,4 +1113,399 @@ void FreeWindowAndBgBuffers(void)
     tilemapBuffer = GetBgTilemapBuffer(3);
     if (tilemapBuffer)
         Free(tilemapBuffer);
+}
+
+
+void CreatePokedexList(u8 dexMode, u8 order)
+{
+    u16 vars[3];
+#define temp_dexCount   vars[0]
+#define temp_isHoennDex vars[1]
+#define temp_dexNum     vars[2]
+    s16 i;
+
+    sPokedexView->pokemonListCount = 0;
+
+    switch (dexMode)
+    {
+    default:
+    case DEX_MODE_HOENN:
+        temp_dexCount = HOENN_DEX_COUNT;
+        temp_isHoennDex = TRUE;
+        break;
+    case DEX_MODE_NATIONAL:
+        if (IsNationalPokedexEnabled())
+        {
+            temp_dexCount = NATIONAL_DEX_COUNT;
+            temp_isHoennDex = FALSE;
+        }
+        else
+        {
+            temp_dexCount = HOENN_DEX_COUNT;
+            temp_isHoennDex = TRUE;
+        }
+        break;
+    }
+
+    switch (order)
+    {
+    case ORDER_NUMERICAL:
+        if (temp_isHoennDex)
+        {
+            for (i = 0; i < temp_dexCount; i++)
+            {
+                temp_dexNum = SpeciesToNationalPokedexNum(i + 1);
+                sPokedexView->pokedexList[i].dexNum = temp_dexNum;
+                sPokedexView->pokedexList[i].seen =
+                    GetSetPokedexFlag(temp_dexNum, FLAG_GET_SEEN);
+                sPokedexView->pokedexList[i].owned =
+                    GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT);
+                if (sPokedexView->pokedexList[i].seen)
+                    sPokedexView->pokemonListCount = i + 1;
+            }
+        }
+        else
+        {
+            s16 r5, r10;
+            for (i = 0, r5 = 0, r10 = 0; i < temp_dexCount; i++)
+            {
+                temp_dexNum = i + 1;
+                if (GetSetPokedexFlag(temp_dexNum, FLAG_GET_SEEN))
+                    r10 = 1;
+                if (r10)
+                {
+                    sPokedexView->pokedexList[r5].dexNum = temp_dexNum;
+                    sPokedexView->pokedexList[r5].seen =
+                        GetSetPokedexFlag(temp_dexNum, FLAG_GET_SEEN);
+                    sPokedexView->pokedexList[r5].owned =
+                        GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT);
+                    if (sPokedexView->pokedexList[r5].seen)
+                        sPokedexView->pokemonListCount = r5 + 1;
+                    r5++;
+                }
+            }
+        }
+        break;
+    case ORDER_ALPHABETICAL:
+        for (i = 0; i < 411; i++)
+        {
+            temp_dexNum = gPokedexData_08538FF4[i];
+            if (NationalToHoennOrder(temp_dexNum) <= temp_dexCount
+             && GetSetPokedexFlag(temp_dexNum, FLAG_GET_SEEN))
+            {
+                sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum =
+                    temp_dexNum;
+                sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen =
+                    TRUE;
+                sPokedexView->pokedexList[sPokedexView->pokemonListCount].owned =
+                    GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT);
+                sPokedexView->pokemonListCount++;
+            }
+        }
+        break;
+    case ORDER_HEAVIEST:
+        for (i = NATIONAL_DEX_COUNT - 1; i >= 0; i--)
+        {
+            temp_dexNum = gPokedexData_0853932A[i];
+            if (NationalToHoennOrder(temp_dexNum) <= temp_dexCount
+             && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
+            {
+                sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum =
+                    temp_dexNum;
+                sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen =
+                    TRUE;
+                sPokedexView->pokedexList[sPokedexView->pokemonListCount].owned =
+                    TRUE;
+                sPokedexView->pokemonListCount++;
+            }
+        }
+        break;
+    case ORDER_LIGHTEST:
+        for (i = 0; i < NATIONAL_DEX_COUNT; i++)
+        {
+            temp_dexNum = gPokedexData_0853932A[i];
+            if (NationalToHoennOrder(temp_dexNum) <= temp_dexCount
+             && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
+            {
+                sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum =
+                    temp_dexNum;
+                sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen =
+                    TRUE;
+                sPokedexView->pokedexList[sPokedexView->pokemonListCount].owned =
+                    TRUE;
+                sPokedexView->pokemonListCount++;
+            }
+        }
+        break;
+    case ORDER_TALLEST:
+        for (i = NATIONAL_DEX_COUNT - 1; i >= 0; i--)
+        {
+            temp_dexNum = gPokedexData_0853962E[i];
+            if (NationalToHoennOrder(temp_dexNum) <= temp_dexCount
+             && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
+            {
+                sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum =
+                    temp_dexNum;
+                sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen =
+                    TRUE;
+                sPokedexView->pokedexList[sPokedexView->pokemonListCount].owned =
+                    TRUE;
+                sPokedexView->pokemonListCount++;
+            }
+        }
+        break;
+    case ORDER_SMALLEST:
+        for (i = 0; i < NATIONAL_DEX_COUNT; i++)
+        {
+            temp_dexNum = gPokedexData_0853962E[i];
+            if (NationalToHoennOrder(temp_dexNum) <= temp_dexCount
+             && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
+            {
+                sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum =
+                    temp_dexNum;
+                sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen =
+                    TRUE;
+                sPokedexView->pokedexList[sPokedexView->pokemonListCount].owned =
+                    TRUE;
+                sPokedexView->pokemonListCount++;
+            }
+        }
+        break;
+    }
+
+    for (i = sPokedexView->pokemonListCount; i < NATIONAL_DEX_COUNT; i++)
+    {
+        sPokedexView->pokedexList[i].dexNum = 0xFFFF;
+        sPokedexView->pokedexList[i].seen = FALSE;
+        sPokedexView->pokedexList[i].owned = FALSE;
+    }
+#undef temp_dexCount
+#undef temp_isHoennDex
+#undef temp_dexNum
+}
+
+void PrintMonDexNumAndName(
+    u8 windowId, u8 fontId, const u8 *str, u8 left, u8 top)
+{
+    u8 color[3];
+
+    color[0] = 0;
+    color[1] = 15;
+    color[2] = 3;
+    AddTextPrinterParameterized4(
+        windowId, fontId, left * 8, top * 8 + 2,
+        0, 0, color, -1, str);
+}
+
+void CreateMonListEntry(u8 position, u16 selectedPokemon, u16 ignored)
+{
+    s16 entryNum;
+    u16 i;
+    u16 vOffset;
+
+    switch (position)
+    {
+    case 0:
+    default:
+        entryNum = selectedPokemon - 5;
+        for (i = 0; i <= 10; i++)
+        {
+            if (entryNum < 0
+             || entryNum >= NATIONAL_DEX_COUNT
+             || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
+            {
+                ClearMonListEntry(17, i * 2, ignored);
+            }
+            else
+            {
+                ClearMonListEntry(17, i * 2, ignored);
+                if (sPokedexView->pokedexList[entryNum].seen)
+                {
+                    CreateMonDexNum(entryNum, 18, i * 2, ignored);
+                    CreateCaughtBall(
+                        sPokedexView->pokedexList[entryNum].owned,
+                        17, i * 2, ignored);
+                    CreateMonName(
+                        sPokedexView->pokedexList[entryNum].dexNum,
+                        23, i * 2);
+                }
+                else
+                {
+                    CreateMonDexNum(entryNum, 18, i * 2, ignored);
+                    CreateCaughtBall(FALSE, 17, i * 2, ignored);
+                    CreateMonName(0, 23, i * 2);
+                }
+            }
+            entryNum++;
+        }
+        break;
+    case 1:
+        entryNum = selectedPokemon - 5;
+        if (entryNum < 0
+         || entryNum >= NATIONAL_DEX_COUNT
+         || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
+        {
+            ClearMonListEntry(17, sPokedexView->listVOffset * 2, ignored);
+        }
+        else
+        {
+            ClearMonListEntry(17, sPokedexView->listVOffset * 2, ignored);
+            if (sPokedexView->pokedexList[entryNum].seen)
+            {
+                CreateMonDexNum(
+                    entryNum, 18, sPokedexView->listVOffset * 2, ignored);
+                CreateCaughtBall(
+                    sPokedexView->pokedexList[entryNum].owned,
+                    17, sPokedexView->listVOffset * 2, ignored);
+                CreateMonName(
+                    sPokedexView->pokedexList[entryNum].dexNum,
+                    23, sPokedexView->listVOffset * 2);
+            }
+            else
+            {
+                CreateMonDexNum(
+                    entryNum, 18, sPokedexView->listVOffset * 2, ignored);
+                CreateCaughtBall(
+                    FALSE, 17, sPokedexView->listVOffset * 2, ignored);
+                CreateMonName(0, 23, sPokedexView->listVOffset * 2);
+            }
+        }
+        break;
+    case 2:
+        entryNum = selectedPokemon + 5;
+        vOffset = sPokedexView->listVOffset + 10;
+        if (vOffset >= LIST_SCROLL_STEP)
+            vOffset -= LIST_SCROLL_STEP;
+
+        if (entryNum < 0
+         || entryNum >= NATIONAL_DEX_COUNT
+         || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
+        {
+            ClearMonListEntry(17, vOffset * 2, ignored);
+        }
+        else
+        {
+            ClearMonListEntry(17, vOffset * 2, ignored);
+            if (sPokedexView->pokedexList[entryNum].seen)
+            {
+                CreateMonDexNum(entryNum, 18, vOffset * 2, ignored);
+                CreateCaughtBall(
+                    sPokedexView->pokedexList[entryNum].owned,
+                    17, vOffset * 2, ignored);
+                CreateMonName(
+                    sPokedexView->pokedexList[entryNum].dexNum,
+                    23, vOffset * 2);
+            }
+            else
+            {
+                CreateMonDexNum(entryNum, 18, vOffset * 2, ignored);
+                CreateCaughtBall(FALSE, 17, vOffset * 2, ignored);
+                CreateMonName(0, 23, vOffset * 2);
+            }
+        }
+        break;
+    }
+    CopyWindowToVram(0, COPYWIN_GFX);
+}
+
+void CreateMonDexNum(u16 entryNum, u8 left, u8 top, u16 unused)
+{
+    u8 text[6];
+    u16 dexNum;
+
+    memcpy(text, sText_No000, 6);
+    dexNum = sPokedexView->pokedexList[entryNum].dexNum;
+    if (sPokedexView->dexMode == DEX_MODE_HOENN)
+        dexNum = NationalToHoennOrder(dexNum);
+    text[2] = CHAR_0 + dexNum / 100;
+    text[3] = CHAR_0 + (dexNum % 100) / 10;
+    text[4] = CHAR_0 + (dexNum % 100) % 10;
+    PrintMonDexNumAndName(0, FONT_NARROW, text, left, top);
+}
+
+void CreateCaughtBall(u16 owned, u8 x, u8 y, u16 unused)
+{
+    if (owned)
+        BlitBitmapToWindow(
+            0, gPokedexData_08539C0E, x * 8, y * 8, 8, 16);
+    else
+        FillWindowPixelRect(0, 0, x * 8, y * 8, 8, 16);
+}
+
+u8 CreateMonName(u16 num, u8 left, u8 top)
+{
+    u8 str[11];
+    u8 i;
+
+    for (i = 0; i < 5; i++)
+        str[i] = 0;
+    str[5] = EOS;
+
+    num = NationalPokedexNumToSpecies(num);
+    if (num)
+    {
+        for (i = 0;
+             gSpeciesNames[num][i] != EOS && i <= 9;
+             i++)
+        {
+            str[i] = gSpeciesNames[num][i];
+        }
+    }
+    else
+    {
+        for (i = 0; i < 5; i++)
+            str[i] = CHAR_HYPHEN;
+    }
+
+    PrintMonDexNumAndName(0, FONT_NARROW, str, left, top);
+    return i;
+}
+
+void ClearMonListEntry(u8 x, u8 y, u16 unused)
+{
+    FillWindowPixelRect(0, 0, x * 8, y * 8, 0x60, 16);
+}
+
+void CreateInitialPokemonSprites(u16 selectedPokemon, u16 ignored)
+{
+    u8 i;
+    u16 dexNum;
+    u8 spriteId;
+
+    gPaletteFade.bufferTransferDisabled = TRUE;
+
+    for (i = 0; i < MAX_MONS_ON_SCREEN; i++)
+        sPokedexView->monSpriteIds[i] = 0xFFFF;
+    sPokedexView->selectedMonSpriteId = 0xFFFF;
+
+    dexNum = GetPokemonSpriteToDisplay(selectedPokemon - 1);
+    if (dexNum != 0xFFFF)
+    {
+        spriteId = CreatePokedexMonSprite(dexNum, 0x60, 0x50);
+        gSprites[spriteId].callback = SpriteCB_PokedexListMonSprite;
+        gSprites[spriteId].data[5] = -32;
+    }
+
+    dexNum = GetPokemonSpriteToDisplay(selectedPokemon);
+    if (dexNum != 0xFFFF)
+    {
+        spriteId = CreatePokedexMonSprite(dexNum, 0x60, 0x50);
+        gSprites[spriteId].callback = SpriteCB_PokedexListMonSprite;
+        gSprites[spriteId].data[5] = 0;
+    }
+
+    dexNum = GetPokemonSpriteToDisplay(selectedPokemon + 1);
+    if (dexNum != 0xFFFF)
+    {
+        spriteId = CreatePokedexMonSprite(dexNum, 0x60, 0x50);
+        gSprites[spriteId].callback = SpriteCB_PokedexListMonSprite;
+        gSprites[spriteId].data[5] = 32;
+    }
+
+    CreateMonListEntry(0, selectedPokemon, ignored);
+    SetGpuReg(REG_OFFSET_BG2VOFS, sPokedexView->initialVOffset);
+    sPokedexView->listVOffset = 0;
+    sPokedexView->listMovingVOffset = 0;
+
+    gPaletteFade.bufferTransferDisabled = FALSE;
 }
