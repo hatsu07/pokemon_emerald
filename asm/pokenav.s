@@ -536,7 +536,7 @@ _081C6C4C: .4byte 0x000186A0
 	movs r0, #3
 	strh r0, [r7]
 .LTask_Pokenav_Case3:
-	bl sub_081C6DA0
+	bl RunActivePokenavMenuCallback
 	adds r6, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -697,22 +697,22 @@ IsActiveMenuLoopTaskActive_: @ 0x081C6D94
 	.align 2, 0
 	thumb_func_end IsActiveMenuLoopTaskActive_
 
-	thumb_func_start sub_081C6DA0
-sub_081C6DA0: @ 0x081C6DA0
+	thumb_func_start RunActivePokenavMenuCallback
+RunActivePokenavMenuCallback: @ 0x081C6DA0
 	push {lr}
 	ldr r0, _081C6DB0
 	ldr r0, [r0]
 	ldr r0, [r0]
 	bl _call_via_r0
-	thumb_func_end sub_081C6DA0
+	thumb_func_end RunActivePokenavMenuCallback
 
-	thumb_func_start sub_081C6DAC
-sub_081C6DAC: @ 0x081C6DAC
+	thumb_func_start RunActivePokenavMenuCallback_Return
+RunActivePokenavMenuCallback_Return: @ 0x081C6DAC
 	pop {r1}
 	bx r1
 	.align 2, 0
 _081C6DB0: .4byte 0x0203CC0C
-	thumb_func_end sub_081C6DAC
+	thumb_func_end RunActivePokenavMenuCallback_Return
 
 	thumb_func_start SetVBlankCallback_
 SetVBlankCallback_: @ 0x081C6DB4
@@ -837,23 +837,22 @@ _081C6E5E:
 _081C6E68: .4byte 0x0203CC0C
 	thumb_func_end SetSelectedConditionSearch
 
-	thumb_func_start sub_081C6E6C
-sub_081C6E6C: @ 0x081C6E6C
+	thumb_func_start GetSelectedConditionSearch
+GetSelectedConditionSearch: @ 0x081C6E6C
 	ldr r0, _081C6E74
 	ldr r0, [r0]
 	ldrh r0, [r0, #0xa]
 	bx lr
 	.align 2, 0
 _081C6E74: .4byte 0x0203CC0C
-	thumb_func_end sub_081C6E6C
+	thumb_func_end GetSelectedConditionSearch
 
-	thumb_func_start sub_081C6E78
-sub_081C6E78: @ 0x081C6E78
+	thumb_func_start PokenavHasAnyRibbonMon
+PokenavHasAnyRibbonMon: @ 0x081C6E78
 	ldr r0, _081C6E80
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
 	bx lr
 	.align 2, 0
 _081C6E80: .4byte 0x0203CC0C
-	thumb_func_end sub_081C6E78
-
+	thumb_func_end PokenavHasAnyRibbonMon

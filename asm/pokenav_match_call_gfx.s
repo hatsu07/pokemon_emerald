@@ -7788,7 +7788,7 @@ PokenavCallback_Init_ConditionSearch: @ 0x081CE670
 	str r0, [r4, #4]
 	movs r0, #0
 	str r0, [r4, #0x18]
-	bl sub_081C6E6C
+	bl GetSelectedConditionSearch
 	ldr r1, _081CE6C0
 	lsls r0, r0, #2
 	adds r0, r0, r1
@@ -7825,7 +7825,7 @@ PokenavCallback_Init_ReturnToMonSearchList: @ 0x081CE6CC
 	str r0, [r4]
 	movs r0, #1
 	str r0, [r4, #0x18]
-	bl sub_081C6E6C
+	bl GetSelectedConditionSearch
 	ldr r1, _081CE704
 	lsls r0, r0, #2
 	adds r0, r0, r1
@@ -8578,7 +8578,7 @@ _081CEC2A:
 	ldr r0, [r5, #0xc]
 	cmp r0, #0
 	bne _081CEC86
-	bl sub_081C6E6C
+	bl GetSelectedConditionSearch
 	adds r4, r0, #0
 	adds r4, #8
 	lsls r4, r4, #0x18
