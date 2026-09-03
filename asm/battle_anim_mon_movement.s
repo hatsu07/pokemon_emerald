@@ -656,8 +656,8 @@ AnimTask_ShakeAndSinkMon: @ 0x080D4EC8
 	bl _call_via_r2
 	thumb_func_end AnimTask_ShakeAndSinkMon
 
-	thumb_func_start sub_080D4F10
-sub_080D4F10: @ 0x080D4F10
+	thumb_func_start AnimTask_ShakeAndSinkMon_Return
+AnimTask_ShakeAndSinkMon_Return: @ 0x080D4F10
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -666,7 +666,7 @@ _080D4F18: .4byte 0x020380BE
 _080D4F1C: .4byte 0x020205AC
 _080D4F20: .4byte 0x03005B60
 _080D4F24: .4byte 0x080D4F29
-	thumb_func_end sub_080D4F10
+	thumb_func_end AnimTask_ShakeAndSinkMon_Return
 
 	thumb_func_start AnimTask_ShakeAndSinkMonStep
 AnimTask_ShakeAndSinkMonStep: @ 0x080D4F28
@@ -2465,11 +2465,11 @@ _080D5C72:
 _080D5CE0: .4byte 0x03005B60
 _080D5CE4: .4byte 0x020380A4
 _080D5CE8: .4byte 0x020205AC
-_080D5CEC: .4byte 0x080D5CF1
+_080D5CEC: .4byte AnimTask_ShakeTargetBasedOnMovePowerOrDmgStep + 1
 	thumb_func_end AnimTask_ShakeTargetBasedOnMovePowerOrDmg
 
-	thumb_func_start sub_080D5CF0
-sub_080D5CF0: @ 0x080D5CF0
+	thumb_func_start AnimTask_ShakeTargetBasedOnMovePowerOrDmgStep
+AnimTask_ShakeTargetBasedOnMovePowerOrDmgStep: @ 0x080D5CF0
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2588,5 +2588,4 @@ _080D5DCE:
 	bx r0
 	.align 2, 0
 _080D5DD4: .4byte 0x020205AC
-	thumb_func_end sub_080D5CF0
-
+	thumb_func_end AnimTask_ShakeTargetBasedOnMovePowerOrDmgStep

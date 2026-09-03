@@ -7265,7 +7265,7 @@ battle_anim_mon_movement.s
 080d4d08 battle_anim_mon_movement.s AnimTask_ShakeMonInPlace
 080d4d8c battle_anim_mon_movement.s AnimTask_ShakeMonInPlaceStep
 080d4ec8 battle_anim_mon_movement.s AnimTask_ShakeAndSinkMon
-080d4f10 battle_anim_mon_movement.s sub_080D4F10_jp
+080d4f10 battle_anim_mon_movement.s AnimTask_ShakeAndSinkMon_Return
 080d4f28 battle_anim_mon_movement.s AnimTask_ShakeAndSinkMonStep
 080d4fbc battle_anim_mon_movement.s AnimTask_TranslateMonElliptical
 080d503c battle_anim_mon_movement.s sub_080D503C
@@ -7292,7 +7292,7 @@ battle_anim_mon_movement.s
 080d5ab0 battle_anim_mon_movement.s sub_080D5AB0_jp
 080d5b8c battle_anim_mon_movement.s sub_080D5B8C_jp
 080d5c0c battle_anim_mon_movement.s sub_080D5C0C_jp
-080d5cf0 battle_anim_mon_movement.s sub_080D5CF0_jp
+080d5cf0 battle_anim_mon_movement.s AnimTask_ShakeTargetBasedOnMovePowerOrDmgStep
 item.s
 080d5dd8 item.s GetBagItemQuantity
 080d5df0 item.s SetBagItemQuantity
