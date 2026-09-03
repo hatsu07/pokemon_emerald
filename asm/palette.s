@@ -2679,7 +2679,7 @@ BlendPalettesGradually: @ 0x080A250C
 	movs r0, #1
 	b _080A2574
 	.align 2, 0
-_080A2564: .4byte 0x080A261D
+_080A2564: .4byte Task_BlendPalettesGradually + 1
 _080A2568: .4byte 0x03005B60
 _080A256C:
 	movs r0, #0
@@ -2748,7 +2748,7 @@ _080A25CC:
 	movs r0, #1
 	b _080A25F6
 	.align 2, 0
-_080A25E4: .4byte 0x080A261D
+_080A25E4: .4byte Task_BlendPalettesGradually + 1
 _080A25E8: .4byte 0x03005B60
 _080A25EC:
 	adds r1, #0x28
@@ -2762,8 +2762,8 @@ _080A25F6:
 	bx r1
 	thumb_func_end IsBlendPalettesGraduallyTaskActive
 
-	thumb_func_start sub_080A25FC
-sub_080A25FC: @ 0x080A25FC
+	thumb_func_start DestroyBlendPalettesGraduallyTasks
+DestroyBlendPalettesGraduallyTasks: @ 0x080A25FC
 	push {lr}
 	b _080A2604
 _080A2600:
@@ -2778,11 +2778,11 @@ _080A2604:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2618: .4byte 0x080A261D
-	thumb_func_end sub_080A25FC
+_080A2618: .4byte Task_BlendPalettesGradually + 1
+	thumb_func_end DestroyBlendPalettesGraduallyTasks
 
-	thumb_func_start sub_080A261C
-sub_080A261C: @ 0x080A261C
+	thumb_func_start Task_BlendPalettesGradually
+Task_BlendPalettesGradually: @ 0x080A261C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2847,4 +2847,4 @@ _080A2694:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080A261C
+	thumb_func_end Task_BlendPalettesGradually

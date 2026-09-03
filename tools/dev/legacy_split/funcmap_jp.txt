@@ -5467,9 +5467,9 @@ palette.s
 080a2474 palette.s TintPalette_CustomTone
 080a250c palette.s sub_080A250C
 080a25c0 palette.s sub_080A25C0_jp
-080a25fc palette.s sub_080A25FC_jp
+080a25fc palette.s DestroyBlendPalettesGraduallyTasks
 080a2604 palette.s sub_080a2604
-080a261c palette.s sub_080A261C_jp
+080a261c palette.s Task_BlendPalettesGradually
 sound.s
 080a269c sound.s InitMapMusic
 080a26b0 sound.s MapMusicMain
