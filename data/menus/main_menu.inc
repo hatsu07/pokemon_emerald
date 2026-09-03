@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x082D2588: main_menu.s: CB2_NewGameBirchSpeech_ReturnFromNamingScreen, sub_0803058C
+	@ pret/pokeemerald-jp direct xref for 0x082D2588: main_menu.s: CB2_NewGameBirchSpeech_ReturnFromNamingScreen, Task_NewGameBirchSpeech_Init_StartFadeIn
 	@ Semantic names recovered from main_menu.c declaration order and JP consumers.
 	.globl sBirchSpeechBgPals
 sBirchSpeechBgPals = gMainMenuData_082D2588
@@ -12,7 +12,7 @@ gMainMenuData_082D2588: @ 0x082D2588
 	.2byte 0x08E7, 0x67F8, 0x43EF, 0x376E, 0x2EED, 0x226C, 0x19EB, 0x0000
 	.2byte 0x0000, 0x53FF, 0x37FF, 0x2F7B, 0x26F7, 0x1E73, 0x19EF, 0x116B
 	.2byte 0x08E7, 0x67F8, 0x43EF, 0x376E, 0x2EED, 0x226C, 0x19EB, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x082D25C8: main_menu.s: CB2_NewGameBirchSpeech_ReturnFromNamingScreen, sub_0803058C
+	@ pret/pokeemerald-jp direct xref for 0x082D25C8: main_menu.s: CB2_NewGameBirchSpeech_ReturnFromNamingScreen, Task_NewGameBirchSpeech_Init_StartFadeIn
 	.globl sBirchSpeechShadowGfx
 sBirchSpeechShadowGfx: @ 0x082D25C8
 	@ Semantic exact-LZ asset; source: graphics/birch_speech/shadow.png.
@@ -20,7 +20,7 @@ sBirchSpeechShadowGfx: @ 0x082D25C8
 	.if (. - sBirchSpeechShadowGfx) != 0x1B4
 	.error "sBirchSpeechShadowGfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x082D277C: main_menu.s: CB2_NewGameBirchSpeech_ReturnFromNamingScreen, sub_0803058C
+	@ pret/pokeemerald-jp direct xref for 0x082D277C: main_menu.s: CB2_NewGameBirchSpeech_ReturnFromNamingScreen, Task_NewGameBirchSpeech_Init_StartFadeIn
 	.globl gMainMenuData_082D277C
 gMainMenuData_082D277C:
 	@ confirmed GBA LZ77 stream: compressed=0x126, decompressed=0x500

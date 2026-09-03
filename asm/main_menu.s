@@ -2173,8 +2173,8 @@ Task_NewGameBirchSpeech_Init: @ 0x080304F0
 	movs r5, #0
 	thumb_func_end Task_NewGameBirchSpeech_Init
 
-	thumb_func_start sub_0803058C
-sub_0803058C: @ 0x0803058C
+	thumb_func_start Task_NewGameBirchSpeech_Init_StartFadeIn
+Task_NewGameBirchSpeech_Init_StartFadeIn: @ 0x0803058C
 	str r5, [sp]
 	movs r1, #0
 	movs r2, #0x10
@@ -2213,7 +2213,7 @@ _080305E0: .4byte sBirchSpeechBgPals
 _080305E4: .4byte 0x082D28B6
 _080305E8: .4byte 0x03005B60
 _080305EC: .4byte 0x080305F1
-	thumb_func_end sub_0803058C
+	thumb_func_end Task_NewGameBirchSpeech_Init_StartFadeIn
 
 	thumb_func_start Task_NewGameBirchSpeech_WaitToShowBirch
 Task_NewGameBirchSpeech_WaitToShowBirch: @ 0x080305F0

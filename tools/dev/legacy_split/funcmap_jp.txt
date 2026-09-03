@@ -1619,7 +1619,7 @@ main_menu.s
 080302e4 main_menu.s Task_DisplayMainMenuInvalidActionError
 080303d8 main_menu.s HighlightSelectedMainMenuItem
 080304f0 main_menu.s Task_NewGameBirchSpeech_Init
-0803058c main_menu.s sub_0803058c
+0803058c main_menu.s Task_NewGameBirchSpeech_Init_StartFadeIn
 080305f0 main_menu.s Task_NewGameBirchSpeech_WaitToShowBirch
 08030668 main_menu.s Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome
 0803070c main_menu.s Task_NewGameBirchSpeech_ThisIsAPokemon
