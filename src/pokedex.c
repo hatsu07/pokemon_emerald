@@ -248,7 +248,9 @@ struct OamData
     u16 mosaic:1;
     u16 bpp:1;
     u16 shape:2;
-    u16 attr1;
+    u16 x:9;
+    u16 matrixNum:5;
+    u16 size:2;
     u16 tileNum:10;
     u16 priority:2;
     u16 paletteNum:4;
@@ -266,7 +268,26 @@ struct Sprite
     s16 y2;
     u8 pad028[0x2E - 0x28];
     s16 data[8];
-    u8 pad03E[0x44 - 0x3E];
+    u8 inUse:1;
+    u8 coordOffsetEnabled:1;
+    u8 invisible:1;
+    u8 flags_3:1;
+    u8 flags_4:1;
+    u8 flags_5:1;
+    u8 flags_6:1;
+    u8 flags_7:1;
+    u8 hFlip:1;
+    u8 vFlip:1;
+    u8 animBeginning:1;
+    u8 affineAnimBeginning:1;
+    u8 animEnded:1;
+    u8 affineAnimEnded:1;
+    u8 usingSheet:1;
+    u8 anchored:1;
+    u16 sheetTileStart;
+    u8 subspriteTableNum:6;
+    u8 subspriteMode:2;
+    u8 subpriority;
 };
 
 
@@ -401,6 +422,23 @@ extern const u16 gPokedexData_0853962E[];
 extern const u8 sText_No000[];
 extern const u8 gPokedexData_08539C0E[];
 extern const u8 gSpeciesNames[][6];
+
+struct SpriteTemplate;
+
+extern const struct SpriteTemplate gPokedexData_08539AFC;
+extern const struct SpriteTemplate gPokedexData_08539AE4;
+extern const struct SpriteTemplate gPokedexData_08539B14;
+extern const struct SpriteTemplate gPokedexData_08539B2C;
+extern const struct SpriteTemplate gPokedexData_08539B44;
+extern const struct SpriteTemplate gPokedexData_08539B5C;
+extern const struct SpriteTemplate gPokedexData_08539B74;
+extern const struct SpriteTemplate gPokedexData_08539B8C;
+extern const struct SpriteTemplate gPokedexData_08539BA4;
+
+extern u8 CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y, u8 subpriority);
+extern void StartSpriteAnim(struct Sprite *sprite, u8 animNum);
+
+void CreateInterfaceSprites(u8 page);
 
 extern const u8 gPokedexData_08539BDC[];
 extern const u8 gPokedexData_08539BE1[];
@@ -1760,4 +1798,201 @@ u32 CreatePokedexMonSprite(u16 num, s16 x, s16 y)
         }
     }
     return 0xFFFF;
+}
+
+
+void CreateInterfaceSprites(u8 page)
+{
+    u8 spriteId;
+    u16 digitNum;
+
+    spriteId = CreateSprite(&gPokedexData_08539AFC, 184, 4, 0);
+    gSprites[spriteId].data[1] = FALSE;
+    spriteId = CreateSprite(&gPokedexData_08539AFC, 184, 156, 0);
+    gSprites[spriteId].data[1] = TRUE;
+    gSprites[spriteId].vFlip = TRUE;
+
+    CreateSprite(&gPokedexData_08539AE4, 228, 20, 0);
+    CreateSprite(&gPokedexData_08539B14, 16, 120, 0);
+
+    spriteId = CreateSprite(&gPokedexData_08539B14, 48, 120, 0);
+    StartSpriteAnim(&gSprites[spriteId], 3);
+
+    spriteId = CreateSprite(&gPokedexData_08539B14, 16, 144, 0);
+    StartSpriteAnim(&gSprites[spriteId], 2);
+    gSprites[spriteId].data[2] = 0x80;
+
+    spriteId = CreateSprite(&gPokedexData_08539B14, 48, 144, 0);
+    StartSpriteAnim(&gSprites[spriteId], 1);
+
+    spriteId = CreateSprite(&gPokedexData_08539B2C, 0, 80, 2);
+    gSprites[spriteId].oam.affineMode = 1;
+    gSprites[spriteId].oam.matrixNum = 30;
+    gSprites[spriteId].data[0] = 30;
+    gSprites[spriteId].data[1] = 0;
+
+    spriteId = CreateSprite(&gPokedexData_08539B2C, 0, 80, 2);
+    gSprites[spriteId].oam.affineMode = 1;
+    gSprites[spriteId].oam.matrixNum = 31;
+    gSprites[spriteId].data[0] = 31;
+    gSprites[spriteId].data[1] = 128;
+
+    if (page == 0)
+    {
+        bool32 drawNextDigit;
+
+        if (!IsNationalPokedexEnabled())
+        {
+            CreateSprite(&gPokedexData_08539B44, 32, 40, 1);
+            spriteId = CreateSprite(&gPokedexData_08539B44, 32, 72, 1);
+            StartSpriteAnim(&gSprites[spriteId], 1);
+
+            drawNextDigit = FALSE;
+            spriteId = CreateSprite(&gPokedexData_08539B74, 24, 48, 1);
+            digitNum = sPokedexView->seenCount / 100;
+            StartSpriteAnim(&gSprites[spriteId], digitNum);
+            if (digitNum != 0)
+                drawNextDigit = TRUE;
+            else
+                gSprites[spriteId].invisible = TRUE;
+
+            spriteId = CreateSprite(&gPokedexData_08539B74, 32, 48, 1);
+            digitNum = (sPokedexView->seenCount % 100) / 10;
+            if (digitNum != 0 || drawNextDigit)
+                StartSpriteAnim(&gSprites[spriteId], digitNum);
+            else
+                gSprites[spriteId].invisible = TRUE;
+
+            spriteId = CreateSprite(&gPokedexData_08539B74, 40, 48, 1);
+            digitNum = (sPokedexView->seenCount % 100) % 10;
+            StartSpriteAnim(&gSprites[spriteId], digitNum);
+
+            drawNextDigit = FALSE;
+            spriteId = CreateSprite(&gPokedexData_08539B74, 24, 80, 1);
+            digitNum = sPokedexView->ownCount / 100;
+            StartSpriteAnim(&gSprites[spriteId], digitNum);
+            if (digitNum != 0)
+                drawNextDigit = TRUE;
+            else
+                gSprites[spriteId].invisible = TRUE;
+
+            spriteId = CreateSprite(&gPokedexData_08539B74, 32, 80, 1);
+            digitNum = (sPokedexView->ownCount % 100) / 10;
+            if (digitNum != 0 || drawNextDigit)
+                StartSpriteAnim(&gSprites[spriteId], digitNum);
+            else
+                gSprites[spriteId].invisible = TRUE;
+
+            spriteId = CreateSprite(&gPokedexData_08539B74, 40, 80, 1);
+            digitNum = (sPokedexView->ownCount % 100) % 10;
+            StartSpriteAnim(&gSprites[spriteId], digitNum);
+        }
+        else
+        {
+            u16 seenOwnedCount;
+
+            CreateSprite(&gPokedexData_08539B44, 32, 40, 1);
+            spriteId = CreateSprite(&gPokedexData_08539B44, 32, 76, 1);
+            StartSpriteAnim(&gSprites[spriteId], 1);
+
+            CreateSprite(&gPokedexData_08539B5C, 17, 45, 1);
+            spriteId = CreateSprite(&gPokedexData_08539B5C, 17, 55, 1);
+            StartSpriteAnim(&gSprites[spriteId], 1);
+
+            CreateSprite(&gPokedexData_08539B5C, 17, 81, 1);
+            spriteId = CreateSprite(&gPokedexData_08539B5C, 17, 91, 1);
+            StartSpriteAnim(&gSprites[spriteId], 1);
+
+            seenOwnedCount = GetHoennPokedexCount(FLAG_GET_SEEN);
+            drawNextDigit = FALSE;
+            spriteId = CreateSprite(&gPokedexData_08539B8C, 40, 45, 1);
+            digitNum = seenOwnedCount / 100;
+            StartSpriteAnim(&gSprites[spriteId], digitNum);
+            if (digitNum != 0)
+                drawNextDigit = TRUE;
+            else
+                gSprites[spriteId].invisible = TRUE;
+
+            spriteId = CreateSprite(&gPokedexData_08539B8C, 48, 45, 1);
+            digitNum = (seenOwnedCount % 100) / 10;
+            if (digitNum != 0 || drawNextDigit)
+                StartSpriteAnim(&gSprites[spriteId], digitNum);
+            else
+                gSprites[spriteId].invisible = TRUE;
+
+            spriteId = CreateSprite(&gPokedexData_08539B8C, 56, 45, 1);
+            digitNum = (seenOwnedCount % 100) % 10;
+            StartSpriteAnim(&gSprites[spriteId], digitNum);
+
+            drawNextDigit = FALSE;
+            spriteId = CreateSprite(&gPokedexData_08539B8C, 40, 55, 1);
+            digitNum = sPokedexView->seenCount / 100;
+            StartSpriteAnim(&gSprites[spriteId], digitNum);
+            if (digitNum != 0)
+                drawNextDigit = TRUE;
+            else
+                gSprites[spriteId].invisible = TRUE;
+
+            spriteId = CreateSprite(&gPokedexData_08539B8C, 48, 55, 1);
+            digitNum = (sPokedexView->seenCount % 100) / 10;
+            if (digitNum != 0 || drawNextDigit)
+                StartSpriteAnim(&gSprites[spriteId], digitNum);
+            else
+                gSprites[spriteId].invisible = TRUE;
+
+            spriteId = CreateSprite(&gPokedexData_08539B8C, 56, 55, 1);
+            digitNum = (sPokedexView->seenCount % 100) % 10;
+            StartSpriteAnim(&gSprites[spriteId], digitNum);
+
+            seenOwnedCount = GetHoennPokedexCount(FLAG_GET_CAUGHT);
+
+            drawNextDigit = FALSE;
+            spriteId = CreateSprite(&gPokedexData_08539B8C, 40, 81, 1);
+            digitNum = seenOwnedCount / 100;
+            StartSpriteAnim(&gSprites[spriteId], digitNum);
+            if (digitNum != 0)
+                drawNextDigit = TRUE;
+            else
+                gSprites[spriteId].invisible = TRUE;
+
+            spriteId = CreateSprite(&gPokedexData_08539B8C, 48, 81, 1);
+            digitNum = (seenOwnedCount % 100) / 10;
+            if (digitNum != 0 || drawNextDigit)
+                StartSpriteAnim(&gSprites[spriteId], digitNum);
+            else
+                gSprites[spriteId].invisible = TRUE;
+
+            spriteId = CreateSprite(&gPokedexData_08539B8C, 56, 81, 1);
+            digitNum = (seenOwnedCount % 100) % 10;
+            StartSpriteAnim(&gSprites[spriteId], digitNum);
+
+            drawNextDigit = FALSE;
+            spriteId = CreateSprite(&gPokedexData_08539B8C, 40, 91, 1);
+            digitNum = sPokedexView->ownCount / 100;
+            StartSpriteAnim(&gSprites[spriteId], digitNum);
+            if (digitNum != 0)
+                drawNextDigit = TRUE;
+            else
+                gSprites[spriteId].invisible = TRUE;
+
+            spriteId = CreateSprite(&gPokedexData_08539B8C, 48, 91, 1);
+            digitNum = (sPokedexView->ownCount % 100) / 10;
+            if (digitNum != 0 || drawNextDigit)
+                StartSpriteAnim(&gSprites[spriteId], digitNum);
+            else
+                gSprites[spriteId].invisible = TRUE;
+
+            spriteId = CreateSprite(&gPokedexData_08539B8C, 56, 91, 1);
+            digitNum = (sPokedexView->ownCount % 100) % 10;
+            StartSpriteAnim(&gSprites[spriteId], digitNum);
+        }
+
+        spriteId = CreateSprite(&gPokedexData_08539BA4, 144, 96, 1);
+        gSprites[spriteId].invisible = TRUE;
+    }
+    else
+    {
+        spriteId = CreateSprite(&gPokedexData_08539BA4, 144, 80, 1);
+        gSprites[spriteId].invisible = TRUE;
+    }
 }
