@@ -10989,7 +10989,7 @@ pokedex_cry_screen.s
 0814591c pokedex_cry_screen.s sub_0814591C_jp
 081459e0 pokedex_cry_screen.s sub_081459E0_jp
 08145a38 pokedex_cry_screen.s sub_08145A38_jp
-08145bf0 pokedex_cry_screen.s sub_08145BF0_jp
+08145bf0 pokedex_cry_screen.s SetCryMeterNeedleTarget
 coins.s
 08145c20 coins.s PrintCoinsString
 08145c6c coins.s ShowCoinsWindow

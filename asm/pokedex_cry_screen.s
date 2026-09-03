@@ -880,7 +880,7 @@ _08145ACA:
 _08145AE2:
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x18
-	bl sub_08145BF0
+	bl SetCryMeterNeedleTarget
 	b _08145AFC
 _08145AEC:
 	ldrb r1, [r0, #0xa]
@@ -888,7 +888,7 @@ _08145AEC:
 	muls r0, r1, r0
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x18
-	bl sub_08145BF0
+	bl SetCryMeterNeedleTarget
 _08145AFA:
 	add r4, sp, #0xc
 _08145AFC:
@@ -1016,8 +1016,8 @@ _08145BE8: .4byte 0x0000FFFF
 _08145BEC: .4byte 0x082FA8CC
 	thumb_func_end SpriteCB_CryMeterNeedle
 
-	thumb_func_start sub_08145BF0
-sub_08145BF0: @ 0x08145BF0
+	thumb_func_start SetCryMeterNeedleTarget
+SetCryMeterNeedleTarget: @ 0x08145BF0
 	push {lr}
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
@@ -1043,5 +1043,4 @@ _08145C0C:
 	bx r0
 	.align 2, 0
 _08145C1C: .4byte 0x0203A864
-	thumb_func_end sub_08145BF0
-
+	thumb_func_end SetCryMeterNeedleTarget
