@@ -458,6 +458,11 @@ extern void Task_LoadInfoScreen(u8 taskId);
 extern void Task_HandleInfoScreenInput(u8 taskId);
 
 #define sPokedexListItem (*(struct PokedexListItem **)0x020397F4)
+extern void LoadScreenSelectBarSubmenu(u8 value);
+extern void HighlightSubmenuScreenSelectBarItem(u8 item, u8 value);
+extern void ShowPokedexAreaScreen(u16 species, u8 *screenSwitchState);
+extern void Task_WaitForAreaScreenInput(u8 taskId);
+extern void Task_SwitchScreensFromAreaScreen(u8 taskId);
 extern void Task_SwitchScreensFromInfoScreen(u8 taskId);
 extern void Task_LoadInfoScreenWaitForFade(u8 taskId);
 extern void Task_ExitInfoScreen(u8 taskId);
@@ -2604,5 +2609,64 @@ void Task_ExitInfoScreen(u8 taskId)
         FreeAndDestroyMonPicSprite(gTasks[taskId].data[4]);
         FreeInfoScreenWindowAndBgBuffers();
         DestroyTask(taskId);
+    }
+}
+
+
+void Task_LoadAreaScreen(u8 taskId)
+{
+    switch (gMain.state)
+    {
+    case 0:
+    default:
+        if (!gPaletteFade.active)
+        {
+            sPokedexView->currentPage = 5;
+            gPokedexVBlankCB = gMain.vblankCallback;
+            SetVBlankCallback(NULL);
+            ResetOtherVideoRegisters(0x200);
+            sPokedexView->selectedScreen = 0;
+            gMain.state = 1;
+        }
+        break;
+    case 1:
+        LoadScreenSelectBarSubmenu(0xD);
+        HighlightSubmenuScreenSelectBarItem(0, 0xD);
+        LoadPokedexBgPalette(sPokedexView->isSearchResults);
+        SetGpuReg(0xA, 0xD00);
+        gMain.state++;
+        break;
+    case 2:
+        ShowPokedexAreaScreen(
+            NationalPokedexNumToSpecies(sPokedexListItem->dexNum),
+            &sPokedexView->screenSwitchState);
+        SetVBlankCallback(gPokedexVBlankCB);
+        sPokedexView->screenSwitchState = 0;
+        gMain.state = 0;
+        gTasks[taskId].func = Task_WaitForAreaScreenInput;
+        break;
+    }
+}
+
+void Task_WaitForAreaScreenInput(u8 taskId)
+{
+    if (sPokedexView->screenSwitchState != 0)
+        gTasks[taskId].func = Task_SwitchScreensFromAreaScreen;
+}
+
+void Task_SwitchScreensFromAreaScreen(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        switch (sPokedexView->screenSwitchState)
+        {
+        case 1:
+        default:
+            gTasks[taskId].func = Task_LoadInfoScreen;
+            break;
+        case 2:
+            gTasks[taskId].func = Task_LoadCryScreen;
+            break;
+        }
     }
 }
