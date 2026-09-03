@@ -1,38 +1,45 @@
+// 基本型定義
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
 typedef unsigned int u32;
 typedef u8 bool8;
 
+// 座標16構造体
 struct Coords16
 {
-    s16 x;
-    s16 y;
+    s16 x;  // X座標
+    s16 y;  // Y座標
 };
 
+// 足跡オブジェクトイベント構造体
 struct TracksObjectEvent
 {
-    u8 filler00[0x10];
-    struct Coords16 currentCoords;
-    struct Coords16 previousCoords;
-    u8 facingDirection:4;
-    u8 movementDirection:4;
-    u8 filler19[7];
-    u8 previousMovementDirection;
+    u8 filler00[0x10];              // フィラー
+    struct Coords16 currentCoords;   // 現在の座標
+    struct Coords16 previousCoords;  // 前の座標
+    u8 facingDirection:4;           // 向き
+    u8 movementDirection:4;         // 移動方向
+    u8 filler19[7];                 // フィラー
+    u8 previousMovementDirection;    // 前の移動方向
 };
 
+// 足跡スプライト構造体
 struct TracksSprite
 {
-    u8 filler00[1];
+    u8 filler00[1];  // フィラー
 };
 
+// 外部関数宣言
 extern void *memcpy(void *dst, const void *src, unsigned long size);
 extern u32 FieldEffectStart(u8 fieldEffectId);
 
+// 外部変数宣言
 extern const u16 gFootprintFieldEffectIds[];
 extern const u8 gBikeTireTrackDirections[];
 extern u32 gFieldEffectArguments[];
 
+// 足跡地面エフェクトを実行する
 void DoTracksGroundEffect_Footprints(struct TracksObjectEvent *objEvent, struct TracksSprite *sprite, bool8 isDeepSand)
 {
     u16 fieldEffectIds[2];
@@ -46,6 +53,7 @@ void DoTracksGroundEffect_Footprints(struct TracksObjectEvent *objEvent, struct 
     FieldEffectStart(fieldEffectIds[isDeepSand]);
 }
 
+// 自転車タイヤ跡地面エフェクトを実行する
 void DoTracksGroundEffect_BikeTireTracks(struct TracksObjectEvent *objEvent, struct TracksSprite *sprite, bool8 isDeepSand)
 {
     if (objEvent->currentCoords.x != objEvent->previousCoords.x

@@ -1,34 +1,37 @@
-
+// 基本型定義
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
+// eリーダータスクデータ構造体
 struct EReaderTaskData
 {
-    u16 timer;
-    u16 unused1;
-    u16 unused2;
-    u16 unused3;
-    u8 state;
-    u8 textState;
-    u8 unused4;
-    u8 unused5;
-    u8 unused6;
-    u8 unused7;
-    u8 status;
-    u8 padF;
-    u8 *unusedBuffer;
-    u8 tail[0x14];
+    u16 timer;          // タイマー
+    u16 unused1;        // 未使用1
+    u16 unused2;        // 未使用2
+    u16 unused3;        // 未使用3
+    u8 state;           // 状態
+    u8 textState;       // テキスト状態
+    u8 unused4;         // 未使用4
+    u8 unused5;         // 未使用5
+    u8 unused6;         // 未使用6
+    u8 unused7;         // 未使用7
+    u8 status;          // ステータス
+    u8 padF;            // パディング
+    u8 *unusedBuffer;   // 未使用バッファ
+    u8 tail[0x14];      // テール
 };
 
+// eリーダーデータ構造体
 struct EReaderData
 {
-    u16 status;
-    u16 pad2;
-    u32 size;
-    u32 *data;
+    u16 status;      // ステータス
+    u16 pad2;        // パディング
+    u32 size;        // サイズ
+    u32 *data;       // データポインタ
 };
 
+// 関数マクロ定義
 #define F_PRINT MG_PrintTextOnWindow1AndWaitButton
 #define F_OPEN OpenEReaderLink
 #define F_RESET_TIMER sub_081D46DC
@@ -43,6 +46,7 @@ struct EReaderData
 #define F_VALIDATE_DATA EReader_IsReceivedDataValid
 #define F_CLOSE_CB SetCloseLinkCallbackAndType
 
+// 外部関数宣言
 extern u32 F_PRINT(u8 *state, const u8 *text);
 extern void F_OPEN(void);
 extern void F_RESET_TIMER(u16 *timer);
@@ -72,18 +76,21 @@ extern void SetMainCallback2(void (*callback)(void));
 extern const u8 gMultiBootProgram_EReader_Start[];
 extern const u8 gMultiBootProgram_EReader_End[];
 
+// メインキースタブ構造体
 struct MainKeysStub
 {
-    u8 pad00[0x2E];
-    u16 newKeys;
+    u8 pad00[0x2E];  // パディング
+    u16 newKeys;     // 新規キー
 };
 
+// アドレス定義
 #define TASK_DATA_BASE ((struct EReaderTaskData *)0x03005B68)
 #define MAIN ((volatile struct MainKeysStub *)0x03002360)
 #define RECEIVED_REMOTE_LINK_PLAYERS (*(volatile u8 *)0x030031C4)
 #define EREADER_DATA ((struct EReaderData *)0x03006110)
 #define DECOMP_BUFFER ((void *)0x0201C000)
 
+// テキスト定義
 #define TXT_RECEIVE ((const u8 *)0x085CCEEC)
 #define TXT_SELECT_CONNECT ((const u8 *)0x085CCF0B)
 #define TXT_SELECT_WITH_GBA ((const u8 *)0x085CCF2A)
@@ -98,60 +105,65 @@ struct MainKeysStub
 #define TXT_TRY_AGAIN ((const u8 *)0x085CCFD5)
 #define TXT_SAVE_FAILED ((const u8 *)0x085CD043)
 
+// ボタン定義
 #define B_BUTTON 2
 #define A_OR_B_BUTTONS 3
 #define SE_SELECT_VALUE 5
 #define FANFARE_OBTAIN_ITEM 0x172
 
+// eリーダー状態列挙
 enum
 {
-    ER_STATE_START,
-    ER_STATE_INIT_LINK,
-    ER_STATE_INIT_LINK_WAIT,
-    ER_STATE_INIT_LINK_CHECK,
-    ER_STATE_MSG_SELECT_CONNECT,
-    ER_STATE_MSG_SELECT_CONNECT_WAIT,
-    ER_STATE_TRY_LINK,
-    ER_STATE_INCORRECT_LINK,
-    ER_STATE_CONNECTING,
-    ER_STATE_TRANSFER,
-    ER_STATE_TRANSFER_END,
-    ER_STATE_TRANSFER_SUCCESS,
-    ER_STATE_LOAD_CARD_START,
-    ER_STATE_LOAD_CARD,
-    ER_STATE_WAIT_RECV_CARD,
-    ER_STATE_VALIDATE_CARD,
-    ER_STATE_WAIT_DISCONNECT,
-    ER_STATE_SAVE,
-    ER_STATE_SUCCESS_MSG,
-    ER_STATE_SUCCESS_END,
-    ER_STATE_LINK_ERROR,
-    ER_STATE_LINK_ERROR_TRY_AGAIN,
-    ER_STATE_SAVE_FAILED,
-    ER_STATE_CANCELED_CARD_READ,
-    ER_STATE_UNUSED_1,
-    ER_STATE_UNUSED_2,
-    ER_STATE_END,
+    ER_STATE_START,                // 開始
+    ER_STATE_INIT_LINK,            // リンク初期化
+    ER_STATE_INIT_LINK_WAIT,       // リンク初期化待ち
+    ER_STATE_INIT_LINK_CHECK,      // リンク初期化チェック
+    ER_STATE_MSG_SELECT_CONNECT,   // 接続選択メッセージ
+    ER_STATE_MSG_SELECT_CONNECT_WAIT, // 接続選択メッセージ待ち
+    ER_STATE_TRY_LINK,             // リンク試行
+    ER_STATE_INCORRECT_LINK,       // 不正なリンク
+    ER_STATE_CONNECTING,           // 接続中
+    ER_STATE_TRANSFER,             // 転送
+    ER_STATE_TRANSFER_END,         // 転送終了
+    ER_STATE_TRANSFER_SUCCESS,     // 転送成功
+    ER_STATE_LOAD_CARD_START,      // カードロード開始
+    ER_STATE_LOAD_CARD,            // カードロード
+    ER_STATE_WAIT_RECV_CARD,       // カード受信待ち
+    ER_STATE_VALIDATE_CARD,        // カード検証
+    ER_STATE_WAIT_DISCONNECT,      // 切断待ち
+    ER_STATE_SAVE,                 // セーブ
+    ER_STATE_SUCCESS_MSG,          // 成功メッセージ
+    ER_STATE_SUCCESS_END,          // 成功終了
+    ER_STATE_LINK_ERROR,           // リンクエラー
+    ER_STATE_LINK_ERROR_TRY_AGAIN, // リンクエラー再試行
+    ER_STATE_SAVE_FAILED,          // セーブ失敗
+    ER_STATE_CANCELED_CARD_READ,   // カード読み取りキャンセル
+    ER_STATE_UNUSED_1,             // 未使用1
+    ER_STATE_UNUSED_2,             // 未使用2
+    ER_STATE_END,                  // 終了
 };
 
+// 受信状態列挙
 enum
 {
-    RECV_ACTIVE,
-    RECV_CANCELED,
-    RECV_SUCCESS,
-    RECV_ERROR,
-    RECV_DISCONNECTED,
-    RECV_TIMEOUT,
+    RECV_ACTIVE,       // アクティブ
+    RECV_CANCELED,     // キャンセル
+    RECV_SUCCESS,      // 成功
+    RECV_ERROR,        // エラー
+    RECV_DISCONNECTED, // 切断
+    RECV_TIMEOUT,      // タイムアウト
 };
 
+// 転送状態列挙
 enum
 {
-    TRANSFER_ACTIVE,
-    TRANSFER_SUCCESS,
-    TRANSFER_CANCELED,
-    TRANSFER_TIMEOUT,
+    TRANSFER_ACTIVE,    // アクティブ
+    TRANSFER_SUCCESS,   // 成功
+    TRANSFER_CANCELED,  // キャンセル
+    TRANSFER_TIMEOUT,   // タイムアウト
 };
 
+// eリーダータスク
 void Task_EReader(u8 taskId)
 {
     struct EReaderTaskData *data = &TASK_DATA_BASE[taskId];

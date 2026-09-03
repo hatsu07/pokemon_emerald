@@ -1,5 +1,7 @@
+// 基本型定義
 typedef unsigned char u8;
 
+// 外部関数宣言
 extern u8 GetAcroWheelieDirectionAnimNum(u8 direction);
 extern u8 GetAcroEndWheelieDirectionAnimNum(u8 direction);
 extern u8 GetAcroUnusedActionDirectionAnimNum(u8 direction);
@@ -9,6 +11,7 @@ extern void StartSpriteAnimInDirection(
     u8 direction,
     u8 animNum);
 
+// アクロウィリー立ち上げ（下）ステップ0
 u8 MovementAction_AcroPopWheelieDown_Step0(
     void *object,
     void *sprite)
@@ -21,6 +24,7 @@ u8 MovementAction_AcroPopWheelieDown_Step0(
     return 0;
 }
 
+// アクロウィリー立ち上げ（上）ステップ0
 u8 MovementAction_AcroPopWheelieUp_Step0(
     void *object,
     void *sprite)
@@ -33,6 +37,7 @@ u8 MovementAction_AcroPopWheelieUp_Step0(
     return 0;
 }
 
+// アクロウィリー立ち上げ（左）ステップ0
 u8 MovementAction_AcroPopWheelieLeft_Step0(
     void *object,
     void *sprite)
@@ -45,6 +50,7 @@ u8 MovementAction_AcroPopWheelieLeft_Step0(
     return 0;
 }
 
+// アクロウィリー立ち上げ（右）ステップ0
 u8 MovementAction_AcroPopWheelieRight_Step0(
     void *object,
     void *sprite)
@@ -57,6 +63,7 @@ u8 MovementAction_AcroPopWheelieRight_Step0(
     return 0;
 }
 
+// アクロウィリー終了（下）ステップ0
 u8 MovementAction_AcroEndWheelieFaceDown_Step0(
     void *object,
     void *sprite)
@@ -69,6 +76,7 @@ u8 MovementAction_AcroEndWheelieFaceDown_Step0(
     return 0;
 }
 
+// アクロウィリー終了（上）ステップ0
 u8 MovementAction_AcroEndWheelieFaceUp_Step0(
     void *object,
     void *sprite)
@@ -81,6 +89,7 @@ u8 MovementAction_AcroEndWheelieFaceUp_Step0(
     return 0;
 }
 
+// アクロウィリー終了（左）ステップ0
 u8 MovementAction_AcroEndWheelieFaceLeft_Step0(
     void *object,
     void *sprite)
@@ -93,6 +102,7 @@ u8 MovementAction_AcroEndWheelieFaceLeft_Step0(
     return 0;
 }
 
+// アクロウィリー終了（右）ステップ0
 u8 MovementAction_AcroEndWheelieFaceRight_Step0(
     void *object,
     void *sprite)
@@ -105,6 +115,7 @@ u8 MovementAction_AcroEndWheelieFaceRight_Step0(
     return 0;
 }
 
+// 未使用アクロアクション（下）ステップ0
 u8 MovementAction_UnusedAcroActionDown_Step0(
     void *object,
     void *sprite)
@@ -117,6 +128,7 @@ u8 MovementAction_UnusedAcroActionDown_Step0(
     return 0;
 }
 
+// 未使用アクロアクション（上）ステップ0
 u8 MovementAction_UnusedAcroActionUp_Step0(
     void *object,
     void *sprite)
@@ -129,6 +141,7 @@ u8 MovementAction_UnusedAcroActionUp_Step0(
     return 0;
 }
 
+// 未使用アクロアクション（左）ステップ0
 u8 MovementAction_UnusedAcroActionLeft_Step0(
     void *object,
     void *sprite)
@@ -141,6 +154,7 @@ u8 MovementAction_UnusedAcroActionLeft_Step0(
     return 0;
 }
 
+// 未使用アクロアクション（右）ステップ0
 u8 MovementAction_UnusedAcroActionRight_Step0(
     void *object,
     void *sprite)

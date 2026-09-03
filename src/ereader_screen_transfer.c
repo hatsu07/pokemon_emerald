@@ -1,21 +1,24 @@
-
+// 基本型定義
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
+// eリーダー転送データ構造体
 struct EReaderTransferData
 {
-    u16 result;
-    u16 pad2;
-    u32 field4;
-    u32 field8;
+    u16 result;    // 結果
+    u16 pad2;      // パディング
+    u32 field4;    // フィールド4
+    u32 field8;    // フィールド8
 };
 
+// eリーダー転送状態
 #define EREADER_TRANSFER_STATE (*(volatile u8 *)0x030031E4)
 
-
+// 外部関数宣言
 extern u32 EReaderHandleTransfer(u32, u32, u32, u32);
 
+// eリーダー転送を行う
 u32 EReader_Transfer(void *ptr)
 {
     u32 *words = (u32 *)ptr;

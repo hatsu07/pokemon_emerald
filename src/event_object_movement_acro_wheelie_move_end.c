@@ -1,20 +1,24 @@
+// 基本型定義
 typedef unsigned char u8;
 typedef unsigned short u16;
 
+// アクロ移動オブジェクト構造体
 struct AcroMoveObject
 {
-    u8 filler00[0x18];
+    u8 filler00[0x18];        // フィラー
 
-    u8 facingDirection:4;
-    u8 filler18:4;
+    u8 facingDirection:4;     // 向き
+    u8 filler18:4;           // フィラー
 };
 
+// アクロ移動スプライト構造体
 struct AcroMoveSprite
 {
-    u8 filler00[0x32];
-    u16 movementActionId;
+    u8 filler00[0x32];       // フィラー
+    u16 movementActionId;    // 移動アクションID
 };
 
+// 外部関数宣言
 extern void npc_apply_direction(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite,
@@ -32,6 +36,7 @@ extern u8 npc_obj_ministep_stop_on_arrival(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite);
 
+// アクロウィリー移動を初期化する
 void InitAcroWheelieMove(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite,
@@ -45,6 +50,7 @@ void InitAcroWheelieMove(
         GetAcroWheeliePedalDirectionAnimNum(object->facingDirection));
 }
 
+// 関数宣言
 u8 MovementAction_AcroWheelieMoveDown_Step1(struct AcroMoveObject *object, struct AcroMoveSprite *sprite);
 u8 MovementAction_AcroWheelieMoveUp_Step1(struct AcroMoveObject *object, struct AcroMoveSprite *sprite);
 u8 MovementAction_AcroWheelieMoveLeft_Step1(struct AcroMoveObject *object, struct AcroMoveSprite *sprite);
@@ -54,6 +60,7 @@ u8 MovementAction_AcroEndWheelieMoveUp_Step1(struct AcroMoveObject *object, stru
 u8 MovementAction_AcroEndWheelieMoveLeft_Step1(struct AcroMoveObject *object, struct AcroMoveSprite *sprite);
 u8 MovementAction_AcroEndWheelieMoveRight_Step1(struct AcroMoveObject *object, struct AcroMoveSprite *sprite);
 
+// アクロウィリー移動（下）ステップ0
 u8 MovementAction_AcroWheelieMoveDown_Step0(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite)
@@ -62,6 +69,7 @@ u8 MovementAction_AcroWheelieMoveDown_Step0(
     return MovementAction_AcroWheelieMoveDown_Step1(object, sprite);
 }
 
+// アクロウィリー移動（下）ステップ1
 u8 MovementAction_AcroWheelieMoveDown_Step1(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite)
@@ -74,6 +82,7 @@ u8 MovementAction_AcroWheelieMoveDown_Step1(
     return 0;
 }
 
+// アクロウィリー移動（上）ステップ0
 u8 MovementAction_AcroWheelieMoveUp_Step0(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite)
@@ -82,6 +91,7 @@ u8 MovementAction_AcroWheelieMoveUp_Step0(
     return MovementAction_AcroWheelieMoveUp_Step1(object, sprite);
 }
 
+// アクロウィリー移動（上）ステップ1
 u8 MovementAction_AcroWheelieMoveUp_Step1(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite)
@@ -94,6 +104,7 @@ u8 MovementAction_AcroWheelieMoveUp_Step1(
     return 0;
 }
 
+// アクロウィリー移動（左）ステップ0
 u8 MovementAction_AcroWheelieMoveLeft_Step0(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite)
@@ -102,6 +113,7 @@ u8 MovementAction_AcroWheelieMoveLeft_Step0(
     return MovementAction_AcroWheelieMoveLeft_Step1(object, sprite);
 }
 
+// アクロウィリー移動（左）ステップ1
 u8 MovementAction_AcroWheelieMoveLeft_Step1(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite)
@@ -114,6 +126,7 @@ u8 MovementAction_AcroWheelieMoveLeft_Step1(
     return 0;
 }
 
+// アクロウィリー移動（右）ステップ0
 u8 MovementAction_AcroWheelieMoveRight_Step0(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite)
@@ -122,6 +135,7 @@ u8 MovementAction_AcroWheelieMoveRight_Step0(
     return MovementAction_AcroWheelieMoveRight_Step1(object, sprite);
 }
 
+// アクロウィリー移動（右）ステップ1
 u8 MovementAction_AcroWheelieMoveRight_Step1(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite)
@@ -134,7 +148,7 @@ u8 MovementAction_AcroWheelieMoveRight_Step1(
     return 0;
 }
 
-
+// アクロ終了ウィリーを初期化する
 void InitAcroEndWheelie(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite,
@@ -148,6 +162,7 @@ void InitAcroEndWheelie(
     SeekSpriteAnim(sprite, 0);
 }
 
+// アクロ終了ウィリー移動（下）ステップ0
 u8 MovementAction_AcroEndWheelieMoveDown_Step0(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite)
@@ -156,6 +171,7 @@ u8 MovementAction_AcroEndWheelieMoveDown_Step0(
     return MovementAction_AcroEndWheelieMoveDown_Step1(object, sprite);
 }
 
+// アクロ終了ウィリー移動（下）ステップ1
 u8 MovementAction_AcroEndWheelieMoveDown_Step1(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite)
@@ -168,6 +184,7 @@ u8 MovementAction_AcroEndWheelieMoveDown_Step1(
     return 0;
 }
 
+// アクロ終了ウィリー移動（上）ステップ0
 u8 MovementAction_AcroEndWheelieMoveUp_Step0(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite)
@@ -176,6 +193,7 @@ u8 MovementAction_AcroEndWheelieMoveUp_Step0(
     return MovementAction_AcroEndWheelieMoveUp_Step1(object, sprite);
 }
 
+// アクロ終了ウィリー移動（上）ステップ1
 u8 MovementAction_AcroEndWheelieMoveUp_Step1(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite)
@@ -188,6 +206,7 @@ u8 MovementAction_AcroEndWheelieMoveUp_Step1(
     return 0;
 }
 
+// アクロ終了ウィリー移動（左）ステップ0
 u8 MovementAction_AcroEndWheelieMoveLeft_Step0(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite)
@@ -196,6 +215,7 @@ u8 MovementAction_AcroEndWheelieMoveLeft_Step0(
     return MovementAction_AcroEndWheelieMoveLeft_Step1(object, sprite);
 }
 
+// アクロ終了ウィリー移動（左）ステップ1
 u8 MovementAction_AcroEndWheelieMoveLeft_Step1(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite)
@@ -208,6 +228,7 @@ u8 MovementAction_AcroEndWheelieMoveLeft_Step1(
     return 0;
 }
 
+// アクロ終了ウィリー移動（右）ステップ0
 u8 MovementAction_AcroEndWheelieMoveRight_Step0(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite)
@@ -216,6 +237,7 @@ u8 MovementAction_AcroEndWheelieMoveRight_Step0(
     return MovementAction_AcroEndWheelieMoveRight_Step1(object, sprite);
 }
 
+// アクロ終了ウィリー移動（右）ステップ1
 u8 MovementAction_AcroEndWheelieMoveRight_Step1(
     struct AcroMoveObject *object,
     struct AcroMoveSprite *sprite)

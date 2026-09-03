@@ -1,28 +1,35 @@
+// 基本型定義
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
 
+// 真偽値
 #define FALSE 0
 #define TRUE 1
+// 最大コイン数
 #define MAX_COINS 9999
+// 文字列変換モード（右寄せ）
 #define STR_CONV_MODE_RIGHT_ALIGN 1
 
+// ウィンドウテンプレート構造体
 struct WindowTemplateJP
 {
-    u8 data[8];
+    u8 data[8];  // ウィンドウデータ
 };
 
+// セーブブロック1（コイン）構造体
 struct SaveBlock1CoinsJP
 {
-    u8 filler[0x494];
-    u16 coins;
+    u8 filler[0x494];  // フィラー
+    u16 coins;         // コイン数
 };
 
+// セーブブロック2（暗号化キー）構造体
 struct SaveBlock2KeyJP
 {
-    u8 filler[0xAC];
-    u32 encryptionKey;
+    u8 filler[0xAC];      // フィラー
+    u32 encryptionKey;   // 暗号化キー
 };
 
 extern u8 gEwram_JP_02021C40[];
@@ -37,6 +44,7 @@ extern struct SaveBlock2KeyJP *gSaveBlock2Ptr;
 #define sCoinsWindowId gEwram_JP_0203A868
 #define gSaveBlock1Ptr_JP gIwram_JP_03005AEC
 
+// 外部関数宣言
 u8 *ConvertIntToDecimalStringN(u8 *dest, s32 value, u8 mode, u8 n);
 u8 *StringExpandPlaceholders(u8 *dest, const u8 *src);
 void AddTextPrinterParameterized(u8 windowId, u8 fontId, const u8 *str, u8 x, u8 y, u8 speed, void *callback);
@@ -48,6 +56,7 @@ void DrawStdFrameWithCustomTileAndPalette(u8 windowId, u8 copyToVram, u16 tileSt
 void DrawStdWindowFrame(u8 windowId, u8 copyToVram);
 void RemoveWindow(u8 windowId);
 
+// コイン数文字列を表示する
 void PrintCoinsString(u32 coinAmount)
 {
     ConvertIntToDecimalStringN(gStringVar1, coinAmount, STR_CONV_MODE_RIGHT_ALIGN, 4);
@@ -55,6 +64,7 @@ void PrintCoinsString(u32 coinAmount)
     AddTextPrinterParameterized(sCoinsWindowId, 1, gStringVar4, 8, 2, 0, 0);
 }
 
+// コインウィンドウを表示する
 void ShowCoinsWindow(u32 coinAmount, u8 x, u8 y)
 {
     struct WindowTemplateJP template;
@@ -69,22 +79,26 @@ void ShowCoinsWindow(u32 coinAmount, u8 x, u8 y)
     PrintCoinsString(coinAmount);
 }
 
+// コインウィンドウを非表示にする
 void HideCoinsWindow(void)
 {
     DrawStdWindowFrame(sCoinsWindowId, 1);
     RemoveWindow(sCoinsWindowId);
 }
 
+// コイン数を取得する
 u16 GetCoins(void)
 {
     return gSaveBlock1Ptr_JP->coins ^ gSaveBlock2Ptr->encryptionKey;
 }
 
+// コイン数を設定する
 void SetCoins(u16 coinAmount)
 {
     gSaveBlock1Ptr_JP->coins = coinAmount ^ gSaveBlock2Ptr->encryptionKey;
 }
 
+// コインを追加する
 u8 GiveCoins(u16 toAdd)
 {
     u16 newAmount;
@@ -106,6 +120,7 @@ u8 GiveCoins(u16 toAdd)
     return TRUE;
 }
 
+// コインを消費する
 u8 TakeCoins(u16 toSub)
 {
     u16 ownedCoins = GetCoins();

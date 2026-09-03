@@ -1,3 +1,4 @@
+// 基本型定義
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
@@ -5,30 +6,34 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 
+// 吟遊詩人音楽状態構造体
 struct BardMusicStateJP
 {
     u8 filler[0x14];
-    u16 volume;
-    s16 pitchStep;
-    s16 pitchTableIndex;
-    s16 phonemeIndex;
-    s16 holdCounter;
+    u16 volume;         // 音量
+    s16 pitchStep;      // ピッチステップ
+    s16 pitchTableIndex; // ピッチテーブルインデックス
+    s16 phonemeIndex;   // 音素インデックス
+    s16 holdCounter;    // ホールドカウンター
 };
 
+// 吟遊詩人サウンドエントリ構造体
 struct BardSoundEntryJP
 {
-    s16 songId;
-    u16 volume;
+    s16 songId;         // 曲ID
+    u16 volume;         // 音量
 };
 
 extern const s16 *const gBardPitchPatternTable[];
 extern u8 gIwram_JP_03007510[];
 
+// 音楽再生関数
 void m4aMPlayStop(void *mplayInfo);
 void m4aSongNumStart(u16 songId);
 void m4aMPlayVolumeControl(void *mplayInfo, u16 trackBits, u16 volume);
 void m4aMPlayPitchControl(void *mplayInfo, u16 trackBits, s16 pitch);
 
+// 単語のピッチを計算
 void CalcWordPitch(struct BardMusicStateJP *state, u16 pitchTableIndex, u16 phonemeIndex)
 {
     state->pitchStep = 0;
@@ -39,6 +44,7 @@ void CalcWordPitch(struct BardMusicStateJP *state, u16 pitchTableIndex, u16 phon
 
 extern const u16 gBardSoundTable[];
 
+// 単語の音素を取得
 void GetWordPhonemes(struct BardMusicStateJP *state, u8 soundIndex)
 {
     const struct BardSoundEntryJP *entry;
@@ -58,6 +64,7 @@ void GetWordPhonemes(struct BardMusicStateJP *state, u8 soundIndex)
     }
 }
 
+// 単語のサウンドを取得
 void GetWordSounds(struct BardMusicStateJP *state)
 {
     if (state->holdCounter != 0) {

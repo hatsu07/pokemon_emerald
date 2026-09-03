@@ -1,39 +1,48 @@
+// 基本型定義
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned int u32;
 
+// 座標16構造体
 struct Coords16
 {
-    s16 x;
-    s16 y;
+    s16 x;  // X座標
+    s16 y;  // Y座標
 };
 
+// 草オブジェクトイベント構造体
 struct GrassObjectEvent
 {
-    u8 filler00[8];
-    u8 localId;
-    u8 mapNum;
-    u8 mapGroup;
-    u8 currentElevation:4;
-    u8 previousElevation:4;
-    u8 filler0C[4];
-    struct Coords16 currentCoords;
+    u8 filler00[8];              // フィラー
+    u8 localId;                  // ローカルID
+    u8 mapNum;                   // マップ番号
+    u8 mapGroup;                 // マップグループ
+    u8 currentElevation:4;      // 現在の標高
+    u8 previousElevation:4;     // 前の標高
+    u8 filler0C[4];              // フィラー
+    struct Coords16 currentCoords;  // 現在の座標
 };
 
+// セーブロック1草構造体
 struct SaveBlock1GrassJP
 {
-    u8 filler00[4];
-    u8 mapGroup;
-    u8 mapNum;
+    u8 filler00[4];  // フィラー
+    u8 mapGroup;     // マップグループ
+    u8 mapNum;       // マップ番号
 };
 
+// 外部変数宣言
 extern u32 gFieldEffectArguments[];
 extern struct SaveBlock1GrassJP *gSaveBlock1Ptr;
+
+// 外部関数宣言
 extern u32 FieldEffectStart(u8 fieldEffectId);
 
-#define FLDEFF_TALL_GRASS_JP 0x04
-#define FLDEFF_LONG_GRASS_JP 0x11
+// 定数定義
+#define FLDEFF_TALL_GRASS_JP 0x04  // 背の高い草フィールドエフェクト
+#define FLDEFF_LONG_GRASS_JP 0x11  // 長草フィールドエフェクト
 
+// 背の高い草でスポーン地面エフェクト
 void GroundEffect_SpawnOnTallGrass(struct GrassObjectEvent *objEvent)
 {
     gFieldEffectArguments[0] = objEvent->currentCoords.x;
@@ -47,6 +56,7 @@ void GroundEffect_SpawnOnTallGrass(struct GrassObjectEvent *objEvent)
     FieldEffectStart(0x04);
 }
 
+// 背の高い草を踏む地面エフェクト
 void GroundEffect_StepOnTallGrass(struct GrassObjectEvent *objEvent)
 {
     gFieldEffectArguments[0] = objEvent->currentCoords.x;
@@ -60,6 +70,7 @@ void GroundEffect_StepOnTallGrass(struct GrassObjectEvent *objEvent)
     FieldEffectStart(0x04);
 }
 
+// 長草でスポーン地面エフェクト
 void GroundEffect_SpawnOnLongGrass(struct GrassObjectEvent *objEvent)
 {
     gFieldEffectArguments[0] = objEvent->currentCoords.x;
@@ -73,6 +84,7 @@ void GroundEffect_SpawnOnLongGrass(struct GrassObjectEvent *objEvent)
     FieldEffectStart(0x11);
 }
 
+// 長草を踏む地面エフェクト
 void GroundEffect_StepOnLongGrass(struct GrassObjectEvent *objEvent)
 {
     gFieldEffectArguments[0] = objEvent->currentCoords.x;

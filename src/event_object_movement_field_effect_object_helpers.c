@@ -1,33 +1,41 @@
+// 基本型定義
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed short s16;
 
+// 定数定義
 #define TRUE 1
 
+// オブジェクトイベントフィールドエフェクト構造体
 struct ObjectEventFieldEffect
 {
-    u32 fillerBits0_21:22;
-    u32 hasShadow:1;
-    u32 fillerBits23_31:9;
-    u8 filler04;
-    u8 graphicsId;
+    u32 fillerBits0_21:22;  // フィラービット0-21
+    u32 hasShadow:1;        // 影を持つ
+    u32 fillerBits23_31:9;  // フィラービット23-31
+    u8 filler04;            // フィラー
+    u8 graphicsId;          // グラフィックID
 };
 
+// フィールドエフェクトスプライト構造体
 struct FieldEffectSprite
 {
-    u8 filler00[0x20];
-    s16 x;
-    s16 y;
+    u8 filler00[0x20];  // フィラー
+    s16 x;              // X座標
+    s16 y;              // Y座標
 };
 
+// フィールドエフェクトグラフィック情報構造体
 struct FieldEffectGraphicsInfo
 {
-    u8 filler00[0x0A];
-    s16 height;
+    u8 filler00[0x0A];  // フィラー
+    s16 height;         // 高さ
 };
 
+// 外部変数宣言
 extern u32 gFieldEffectArguments[];
+
+// 外部関数宣言
 extern void EventObjectGetLocalIdAndMap(
     void *objEvent,
     u32 *arg0,
@@ -36,6 +44,7 @@ extern void EventObjectGetLocalIdAndMap(
 extern u32 FieldEffectStart(u8 fieldEffectId);
 extern const void *GetEventObjectGraphicsInfo(u8 graphicsId);
 
+// オブジェクトイベントのフィールドエフェクトを開始する
 u32 StartFieldEffectForObjectEvent(
     u8 fieldEffectId,
     struct ObjectEventFieldEffect *objEvent)
@@ -48,6 +57,7 @@ u32 StartFieldEffectForObjectEvent(
     return FieldEffectStart(fieldEffectId);
 }
 
+// 影フィールドエフェクトを実行する
 void DoShadowFieldEffect(struct ObjectEventFieldEffect *objEvent)
 {
     if (!objEvent->hasShadow)
@@ -57,6 +67,7 @@ void DoShadowFieldEffect(struct ObjectEventFieldEffect *objEvent)
     }
 }
 
+// 波紋フィールドエフェクトを実行する
 void DoRippleFieldEffect(
     struct ObjectEventFieldEffect *objEvent,
     struct FieldEffectSprite *sprite)

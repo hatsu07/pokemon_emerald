@@ -1,3 +1,4 @@
+// 基本型定義
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
@@ -5,32 +6,38 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 
+// 真偽値
 #define FALSE 0
 #define TRUE 1
 
-#define DECOR_NONE 0
-#define DECORCAT_COUNT 8
+// デコレーション定義
+#define DECOR_NONE 0        // デコレーションなし
+#define DECORCAT_COUNT 8    // デコレーションカテゴリ数
 
+// デコレーションインベントリ構造体
 struct DecorationInventoryJP
 {
-    u8 *items;
-    u8 size;
-    u8 padding[3];
+    u8 *items;          // アイテム配列へのポインタ
+    u8 size;            // サイズ
+    u8 padding[3];      // パディング
 };
 
+// デコレーション構造体
 struct DecorationJP
 {
-    u8 padding0[0x0E];
-    u8 category;
-    u8 paddingF[0x0D];
+    u8 padding0[0x0E];  // パディング
+    u8 category;        // カテゴリ
+    u8 paddingF[0x0D];  // パディング
 };
 
 extern struct DecorationInventoryJP gDecorationInventories[DECORCAT_COUNT];
 extern u8 *gSaveBlock1Ptr;
 extern struct DecorationJP gDecorations[];
 
+// 外部関数宣言
 void InitDecorationContextItems(void);
 
+// 関数宣言
 void SetDecorationInventoriesPointers(void);
 void ClearDecorationInventory(u8 category);
 void ClearDecorationInventories(void);
@@ -43,6 +50,7 @@ void CondenseDecorationsInCategory(u8 category);
 u8 GetNumOwnedDecorationsInCategory(u8 category);
 u8 GetNumOwnedDecorations(void);
 
+// デコレーションインベントリのポインタを設定する
 void SetDecorationInventoriesPointers(void)
 {
     gDecorationInventories[0].items = gSaveBlock1Ptr + 0x2734;
@@ -72,6 +80,7 @@ void SetDecorationInventoriesPointers(void)
     InitDecorationContextItems();
 }
 
+// デコレーションインベントリをクリアする
 void ClearDecorationInventory(u8 category)
 {
     u8 i;
@@ -80,6 +89,7 @@ void ClearDecorationInventory(u8 category)
         gDecorationInventories[category].items[i] = DECOR_NONE;
 }
 
+// 全てのデコレーションインベントリをクリアする
 void ClearDecorationInventories(void)
 {
     u8 category;
@@ -88,6 +98,7 @@ void ClearDecorationInventories(void)
         ClearDecorationInventory(category);
 }
 
+// 最初の空デコレーションスロットを取得する
 s8 GetFirstEmptyDecorSlot(u8 category)
 {
     s8 i;
@@ -101,6 +112,7 @@ s8 GetFirstEmptyDecorSlot(u8 category)
     return -1;
 }
 
+// デコレーションを持っているかチェックする
 u8 CheckHasDecoration(u8 decor)
 {
     u8 i;
@@ -116,6 +128,7 @@ u8 CheckHasDecoration(u8 decor)
     return FALSE;
 }
 
+// デコレーションを追加する
 u8 DecorationAdd(u8 decor)
 {
     u8 category;
@@ -133,6 +146,7 @@ u8 DecorationAdd(u8 decor)
     return TRUE;
 }
 
+// デコレーションを追加するスペースがあるかチェックする
 u8 DecorationCheckSpace(u8 decor)
 {
     if (decor == DECOR_NONE)
@@ -144,6 +158,7 @@ u8 DecorationCheckSpace(u8 decor)
     return TRUE;
 }
 
+// デコレーションを削除する
 s8 DecorationRemove(u8 decor)
 {
     u8 i;
@@ -167,6 +182,7 @@ s8 DecorationRemove(u8 decor)
     return 0;
 }
 
+// カテゴリ内のデコレーションを整理する
 void CondenseDecorationsInCategory(u8 category)
 {
     u8 i;
@@ -189,6 +205,7 @@ void CondenseDecorationsInCategory(u8 category)
     }
 }
 
+// カテゴリ内の所有デコレーション数を取得する
 u8 GetNumOwnedDecorationsInCategory(u8 category)
 {
     u8 i;
@@ -204,6 +221,7 @@ u8 GetNumOwnedDecorationsInCategory(u8 category)
     return count;
 }
 
+// 全ての所有デコレーション数を取得する
 u8 GetNumOwnedDecorations(void)
 {
     u8 category;

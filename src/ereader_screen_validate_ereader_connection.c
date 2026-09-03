@@ -1,18 +1,20 @@
-
+// 基本型定義
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned long long u64;
 
+// レジスタアドレス定義
 #define REG_IME_ADDR 0x04000208
 #define EREADER_VALIDATE_SOURCE 0x03003214
 
-
+// 検証ペア構造体
 struct ValidatePair
 {
-    u32 lo;
-    u32 hi;
+    u32 lo;  // 下位32ビット
+    u32 hi;  // 上位32ビット
 };
 
+// eリーダー接続を検証する
 u32 ValidateEReaderConnection(void)
 {
     volatile u16 backupIME = *(volatile u16 *)REG_IME_ADDR;
