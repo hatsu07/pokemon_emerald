@@ -1114,8 +1114,8 @@ _08008F34:
 	bx r1
 	thumb_func_end IsStringJapanese
 
-	thumb_func_start sub_08008F38
-sub_08008F38: @ 0x08008F38
+	thumb_func_start IsStringJapaneseN
+IsStringJapaneseN: @ 0x08008F38
 	push {r4, lr}
 	adds r3, r0, #0
 	adds r4, r1, #0
@@ -1145,5 +1145,4 @@ _08008F62:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08008F38
-
+	thumb_func_end IsStringJapaneseN

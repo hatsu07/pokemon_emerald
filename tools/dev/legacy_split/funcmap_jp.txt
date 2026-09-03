@@ -342,7 +342,7 @@ string_util.s
 08008eb8 string_util.s StringLength_Multibyte
 08008ed8 string_util.s WriteColorChangeControlCode
 08008f14 string_util.s IsStringJapanese
-08008f38 string_util.s sub_08008F38_jp
+08008f38 string_util.s IsStringJapaneseN
 link.s
 08008f68 link.s IsWirelessAdapterConnected
 08008fa0 link.s Task_DestroySelf
