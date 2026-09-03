@@ -128,7 +128,7 @@ sSpriteTemplate_Condition: @ 0x085C0A84
 	.4byte sAnims_Condition
 	.4byte 0
 	.4byte gDummySpriteAffineAnimTable
-	.4byte sub_0816817C @ upstream semantic: SpriteCB_Condition
+	.4byte SpriteCB_Condition
 
 	.globl sSpritePalette_Condition
 sSpritePalette_Condition: @ 0x085C0A9C

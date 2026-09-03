@@ -4086,8 +4086,8 @@ _08168176:
 	bx r1
 	thumb_func_end LoadConditionTitle
 
-	thumb_func_start sub_0816817C
-sub_0816817C: @ 0x0816817C
+	thumb_func_start SpriteCB_Condition
+SpriteCB_Condition: @ 0x0816817C
 	push {r4, lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x20]
@@ -4122,4 +4122,4 @@ _081681B0:
 	bx r0
 	.align 2, 0
 _081681B8: .4byte 0x08007141
-	thumb_func_end sub_0816817C
+	thumb_func_end SpriteCB_Condition

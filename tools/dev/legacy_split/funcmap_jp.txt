@@ -12096,7 +12096,7 @@ use_pokeblock.s
 08168050 use_pokeblock.s sub_08168050_jp
 0816809c use_pokeblock.s sub_0816809C_jp
 08168130 use_pokeblock.s sub_08168130_jp
-0816817c use_pokeblock.s sub_0816817C_jp
+0816817c use_pokeblock.s SpriteCB_Condition
 battle_controller_wally.s
 081681bc battle_controller_wally.s WallyCmdEnd
 081681c0 battle_controller_wally.s SetControllerToWally
