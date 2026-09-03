@@ -319,6 +319,39 @@ extern void DestroyTask(u8 taskId);
 extern void CB2_ReturnToFieldWithOpenMenu(void);
 extern void Free(void *ptr);
 
+extern void ResetBgsAndClearDma3BusyFlags(u8 mode);
+extern void InitBgsFromTemplates(u8 bgMode, const void *templates, u8 numTemplates);
+extern void SetBgTilemapBuffer(u8 bg, void *buffer);
+extern void DecompressAndLoadBgGfxUsingHeap(u8 bg, const void *src, u32 size, u16 offset, u8 mode);
+extern void CopyToBgTilemapBuffer(u8 bg, const void *src, u16 mode, u16 baseTile);
+extern void InitWindows(const void *templates);
+extern void DeactivateAllTextPrinters(void);
+extern void PutWindowTilemap(u8 windowId);
+extern void CopyWindowToVram(u8 windowId, u8 mode);
+extern void LoadCompressedSpriteSheet(const void *sheet);
+extern void LoadSpritePalettes(const void *palettes);
+extern void CreateInterfaceSprites(u8 page);
+extern void CopyBgTilemapBufferToVram(u8 bg);
+extern void ShowBg(u8 bg);
+extern void LoadPalette(const void *src, u16 offset, u16 size);
+extern const void *GetOverworldTextboxPalettePtr(void);
+extern void FreeAllWindowBuffers(void);
+extern void *GetBgTilemapBuffer(u8 bg);
+extern void LoadPokedexBgPalette(bool8 isSearchResults);
+
+extern const u8 gPokedexData_08539BE8[];
+extern const u8 gPokedexMenu_Gfx[];
+extern const u8 gPokedexList_Tilemap[];
+extern const u8 gPokedexListUnderlay_Tilemap[];
+extern const u8 gPokedexStartMenuMain_Tilemap[];
+extern const u8 gPokedexStartMenuSearchResults_Tilemap[];
+extern const u8 gPokedexData_08539BF8[];
+extern const u8 gPokedexData_08539BBC[];
+extern const u8 gPokedexData_08539BCC[];
+extern const u8 gPokedexData_085374E2[];
+extern const u8 gPokedexData_08537422[];
+extern const u8 gPokedexData_085375A2[];
+
 extern void SpriteCB_MoveMonForInfoScreen(struct Sprite *sprite);
 
 #define CreateMonSpritesAtPos CreateInitialPokemonSprites
@@ -899,4 +932,134 @@ static void Task_ClosePokedexFromSearchResultsStartMenu(u8 taskId)
         sPokedexView->dexOrder = sPokedexView->dexOrderBackup;
         gTasks[taskId].func = Task_ClosePokedex;
     }
+}
+
+
+bool8 LoadPokedexListPage(u8 page)
+{
+    switch (gMain.state)
+    {
+    case 0:
+    default:
+        if (gPaletteFade.active)
+            return 0;
+        SetVBlankCallback(0);
+        sPokedexView->currentPage = page;
+        ResetOtherVideoRegisters(0);
+        SetGpuReg(0x1A, sPokedexView->initialVOffset);
+        ResetBgsAndClearDma3BusyFlags(0);
+        InitBgsFromTemplates(0, gPokedexData_08539BE8, 4);
+        SetBgTilemapBuffer(3, AllocZeroed(0x800));
+        SetBgTilemapBuffer(2, AllocZeroed(0x800));
+        SetBgTilemapBuffer(1, AllocZeroed(0x800));
+        SetBgTilemapBuffer(0, AllocZeroed(0x800));
+        DecompressAndLoadBgGfxUsingHeap(3, gPokedexMenu_Gfx, 0x2000, 0, 0);
+        CopyToBgTilemapBuffer(1, gPokedexList_Tilemap, 0, 0);
+        CopyToBgTilemapBuffer(3, gPokedexListUnderlay_Tilemap, 0, 0);
+        if (page == PAGE_MAIN)
+            CopyToBgTilemapBuffer(0, gPokedexStartMenuMain_Tilemap, 0, 0x280);
+        else
+            CopyToBgTilemapBuffer(0, gPokedexStartMenuSearchResults_Tilemap, 0, 0x280);
+        ResetPaletteFade();
+        if (page == PAGE_MAIN)
+            sPokedexView->isSearchResults = 0;
+        else
+            sPokedexView->isSearchResults = 1;
+        LoadPokedexBgPalette(sPokedexView->isSearchResults);
+        InitWindows(gPokedexData_08539BF8);
+        DeactivateAllTextPrinters();
+        PutWindowTilemap(0);
+        CopyWindowToVram(0, 3);
+        gMain.state = 1;
+        break;
+    case 1:
+        ResetSpriteData();
+        FreeAllSpritePalettes();
+        gReservedSpritePaletteCount = 8;
+        LoadCompressedSpriteSheet(gPokedexData_08539BBC);
+        LoadSpritePalettes(gPokedexData_08539BCC);
+        CreateInterfaceSprites(page);
+        gMain.state++;
+        break;
+    case 2:
+        gMain.state++;
+        break;
+    case 3:
+        if (page == PAGE_MAIN)
+            CreatePokedexList(sPokedexView->dexMode, sPokedexView->dexOrder);
+        CreateMonSpritesAtPos(sPokedexView->selectedPokemon, 0xE);
+        sPokedexView->menuIsOpen = 0;
+        sPokedexView->menuY = 0;
+        CopyBgTilemapBufferToVram(0);
+        CopyBgTilemapBufferToVram(1);
+        CopyBgTilemapBufferToVram(2);
+        CopyBgTilemapBufferToVram(3);
+        gMain.state++;
+        break;
+    case 4:
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK);
+        SetVBlankCallback(VBlankCB_Pokedex);
+        gMain.state++;
+        break;
+    case 5:
+        SetGpuReg(0x48, 0x3F3F);
+        SetGpuReg(0x4A, 0x1D3F);
+        SetGpuReg(0x40, 0);
+        SetGpuReg(0x44, 0);
+        SetGpuReg(0x42, 0);
+        SetGpuReg(0x46, 0);
+        SetGpuReg(0x50, 0);
+        SetGpuReg(0x52, 0);
+        SetGpuReg(0x54, 0);
+        SetGpuReg(0, 0x9040);
+        ShowBg(0);
+        ShowBg(1);
+        ShowBg(2);
+        ShowBg(3);
+        gMain.state++;
+        break;
+    case 6:
+        if (!gPaletteFade.active)
+        {
+            gMain.state = 0;
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
+
+void LoadPokedexBgPalette(bool8 isSearchResults)
+{
+    if (isSearchResults == 1)
+        LoadPalette(gPokedexData_085374E2, 1, 0xBE);
+    else if (!IsNationalPokedexEnabled())
+        LoadPalette(gPokedexData_08537422, 1, 0xBE);
+    else
+        LoadPalette(gPokedexData_085375A2, 1, 0xBE);
+
+    LoadPalette(GetOverworldTextboxPalettePtr(), 0xF0, 0x20);
+}
+
+void FreeWindowAndBgBuffers(void)
+{
+    void *tilemapBuffer;
+
+    FreeAllWindowBuffers();
+
+    tilemapBuffer = GetBgTilemapBuffer(0);
+    if (tilemapBuffer)
+        Free(tilemapBuffer);
+
+    tilemapBuffer = GetBgTilemapBuffer(1);
+    if (tilemapBuffer)
+        Free(tilemapBuffer);
+
+    tilemapBuffer = GetBgTilemapBuffer(2);
+    if (tilemapBuffer)
+        Free(tilemapBuffer);
+
+    tilemapBuffer = GetBgTilemapBuffer(3);
+    if (tilemapBuffer)
+        Free(tilemapBuffer);
 }
