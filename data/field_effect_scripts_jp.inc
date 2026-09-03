@@ -220,7 +220,7 @@ FieldEffectScript_SandDisguisePlaceholder: @ 0x0828A191
 	fe_field_eff_end
 
 FieldEffectScript_UseRockSmash: @ 0x0828A197
-	fe_field_eff_callnative 0x08135739
+	fe_field_eff_callnative FldEff_UseRockSmash + 1
 	fe_field_eff_end
 
 FieldEffectScript_UseStrength: @ 0x0828A19D
@@ -228,7 +228,7 @@ FieldEffectScript_UseStrength: @ 0x0828A19D
 	fe_field_eff_end
 
 FieldEffectScript_UseDig: @ 0x0828A1A3
-	fe_field_eff_callnative 0x081357D5
+	fe_field_eff_callnative FldEff_UseDig + 1
 	fe_field_eff_end
 
 FieldEffectScript_SandPile: @ 0x0828A1A9

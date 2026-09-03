@@ -10490,13 +10490,13 @@ fldeff_rocksmash.s
 081355cc fldeff_rocksmash.s sub_081355CC_jp
 08135670 fldeff_rocksmash.s sub_08135670_jp
 081356a8 fldeff_rocksmash.s SetUpFieldMove_RockSmash
-08135718 fldeff_rocksmash.s sub_08135718_jp
+08135718 fldeff_rocksmash.s FieldCallback_RockSmash
 08135738 fldeff_rocksmash.s FldEff_UseRockSmash
-08135768 fldeff_rocksmash.s sub_08135768_jp
+08135768 fldeff_rocksmash.s FldEff_UseRockSmashFinish
 08135780 fldeff_rocksmash.s SetUpFieldMove_Dig
-081357b4 fldeff_rocksmash.s sub_081357B4
+081357b4 fldeff_rocksmash.s FieldCallback_Dig
 081357d4 fldeff_rocksmash.s FldEff_UseDig
-08135810 fldeff_rocksmash.s sub_08135810
+08135810 fldeff_rocksmash.s FldEff_UseDigFinish
 pokeblock.spokeblock.s
 08135850 pokeblock.spokeblock.s OpenPokeblockCase
 08135944 pokeblock.spokeblock.s OpenPokeblockCaseInBattle

@@ -327,7 +327,7 @@ _08135700:
 _08135708: .4byte 0x03005B10
 _0813570C: .4byte 0x081B53D9
 _08135710: .4byte 0x0203CBB8
-_08135714: .4byte 0x08135719
+_08135714: .4byte FieldCallback_RockSmash + 1
 	thumb_func_end SetUpFieldMove_RockSmash
 
 	thumb_func_start FieldCallback_RockSmash
@@ -369,11 +369,11 @@ FldEff_UseRockSmash: @ 0x08135738
 	bx r1
 	.align 2, 0
 _08135760: .4byte 0x03005B60
-_08135764: .4byte 0x08135769
+_08135764: .4byte FldEff_UseRockSmashFinish + 1
 	thumb_func_end FldEff_UseRockSmash
 
-	thumb_func_start sub_08135768
-sub_08135768: @ 0x08135768
+	thumb_func_start FldEff_UseRockSmashFinish
+FldEff_UseRockSmashFinish: @ 0x08135768
 	push {lr}
 	movs r0, #0x83
 	bl PlaySE
@@ -383,7 +383,7 @@ sub_08135768: @ 0x08135768
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08135768
+	thumb_func_end FldEff_UseRockSmashFinish
 
 	thumb_func_start SetUpFieldMove_Dig
 SetUpFieldMove_Dig: @ 0x08135780
@@ -410,11 +410,11 @@ _081357A0:
 _081357A4: .4byte 0x03005B10
 _081357A8: .4byte 0x081B53D9
 _081357AC: .4byte 0x0203CBB8
-_081357B0: .4byte 0x081357B5
+_081357B0: .4byte FieldCallback_Dig + 1
 	thumb_func_end SetUpFieldMove_Dig
 
-	thumb_func_start sub_081357B4
-sub_081357B4: @ 0x081357B4
+	thumb_func_start FieldCallback_Dig
+FieldCallback_Dig: @ 0x081357B4
 	push {lr}
 	bl Overworld_ResetStateAfterFly
 	movs r0, #0x26
@@ -428,7 +428,7 @@ sub_081357B4: @ 0x081357B4
 	bx r0
 	.align 2, 0
 _081357D0: .4byte 0x020388A8
-	thumb_func_end sub_081357B4
+	thumb_func_end FieldCallback_Dig
 
 	thumb_func_start FldEff_UseDig
 FldEff_UseDig: @ 0x081357D4
@@ -457,11 +457,11 @@ _08135800:
 	bx r1
 	.align 2, 0
 _08135808: .4byte 0x03005B60
-_0813580C: .4byte 0x08135811
+_0813580C: .4byte FldEff_UseDigFinish + 1
 	thumb_func_end FldEff_UseDig
 
-	thumb_func_start sub_08135810
-sub_08135810: @ 0x08135810
+	thumb_func_start FldEff_UseDigFinish
+FldEff_UseDigFinish: @ 0x08135810
 	push {r4, lr}
 	movs r0, #0x26
 	bl FieldEffectActiveListRemove
@@ -491,5 +491,4 @@ _08135842:
 	.align 2, 0
 _08135848: .4byte 0x080FEB0D
 _0813584C: .4byte 0x03005B60
-	thumb_func_end sub_08135810
-
+	thumb_func_end FldEff_UseDigFinish
