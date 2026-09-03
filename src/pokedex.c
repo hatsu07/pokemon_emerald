@@ -458,6 +458,18 @@ extern void Task_LoadInfoScreen(u8 taskId);
 extern void Task_HandleInfoScreenInput(u8 taskId);
 
 #define sPokedexListItem (*(struct PokedexListItem **)0x020397F4)
+extern const u8 gPokedexSizeScreen_Tilemap[];
+extern const u8 gPokedexData_085C8FDB[];
+extern u16 PlayerGenderToFrontTrainerPicId(u8 gender);
+extern u16 CreateSizeScreenTrainerPic(u16 trainerPicId, s16 x, s16 y, s8 paletteSlot);
+extern void FreeAndDestroyTrainerPicSprite(u16 spriteId);
+extern void Task_HandleSizeScreenInput(u8 taskId);
+extern void Task_SwitchScreensFromSizeScreen(u8 taskId);
+
+#define gSaveBlock2RawJP (*(u8 **)0x03005AF0)
+#define sText_SizeSuffixJP ((const u8 *)0x085C8FDD)
+#define sSizeScreenSilhouettePalJP ((const u16 *)0x085430F0)
+
 extern void m4aMPlayStop(void *mplay);
 extern void m4aMPlayContinue(void *mplay);
 extern const u8 gPokedexCryScreen_Tilemap[];
@@ -549,7 +561,12 @@ struct PokedexEntryJP
     u16 weight;
     u16 unused0A;
     const u8 *description;
-    u8 pad010[0x1C - 0x10];
+    u16 unused10;
+    u16 pokemonScale;
+    u16 pokemonOffset;
+    u16 trainerScale;
+    u16 trainerOffset;
+    u16 unused1A;
 };
 
 #define gPokedexEntriesJP ((const struct PokedexEntryJP *)0x0854069C)
@@ -2901,4 +2918,181 @@ void LoadPlayArrowPalette(bool8 cryPlaying)
     else
         color = 0x2AF;
     LoadPalette(&color, 0x5D, 2);
+}
+
+
+void Task_LoadSizeScreen(u8 taskId)
+{
+    u8 spriteId;
+
+    switch (gMain.state)
+    {
+    default:
+    case 0:
+        if (!gPaletteFade.active)
+        {
+            sPokedexView->currentPage = 7;
+            gPokedexVBlankCB = gMain.vblankCallback;
+            SetVBlankCallback(NULL);
+            ResetOtherVideoRegisters(0x200);
+            sPokedexView->selectedScreen = 2;
+            gMain.state = 1;
+        }
+        break;
+    case 1:
+        DecompressAndLoadBgGfxUsingHeap(3, gPokedexMenu_Gfx, 0x2000, 0, 0);
+        CopyToBgTilemapBuffer(3, gPokedexSizeScreen_Tilemap, 0, 0);
+        FillWindowPixelBuffer(0, 0);
+        PutWindowTilemap(0);
+        gMain.state++;
+        break;
+    case 2:
+        LoadScreenSelectBarSubmenu(0xD);
+        HighlightSubmenuScreenSelectBarItem(2, 0xD);
+        LoadPokedexBgPalette(sPokedexView->isSearchResults);
+        gMain.state++;
+        break;
+    case 3:
+        PrintCryScreenSpeciesName(0, sPokedexListItem->dexNum, 4, 0xF);
+        PrintInfoScreenText(gPokedexData_085C8FDB, 9, 0xF);
+        PrintInfoScreenText(gSaveBlock2RawJP, 0xB, 0xF);
+        PrintInfoScreenText(sText_SizeSuffixJP, 0x10, 0xF);
+        gMain.state++;
+        break;
+    case 4:
+        ResetPaletteFade();
+        gMain.state++;
+        break;
+    case 5:
+        {
+            const struct PokedexEntryJP *entries;
+            const struct PokedexListItem *item;
+
+            spriteId = CreateSizeScreenTrainerPic(
+                PlayerGenderToFrontTrainerPicId(gSaveBlock2RawJP[8]),
+                0x98, 0x38, 0);
+            gSprites[spriteId].oam.affineMode = 1;
+            gSprites[spriteId].oam.matrixNum = 1;
+            gSprites[spriteId].oam.priority = 0;
+
+            entries = gPokedexEntriesJP;
+            item = sPokedexListItem;
+            gSprites[spriteId].y2 =
+                entries[item->dexNum].trainerOffset;
+            SetOamMatrix(
+                1,
+                entries[item->dexNum].trainerScale,
+                0,
+                0,
+                entries[item->dexNum].trainerScale);
+            LoadPalette(
+                sSizeScreenSilhouettePalJP,
+                (gSprites[spriteId].oam.paletteNum + 0x10) << 4,
+                0x20);
+            gTasks[taskId].data[5] = spriteId;
+            gMain.state++;
+        }
+        break;
+    case 6:
+        {
+            const struct PokedexEntryJP *entries;
+            const struct PokedexListItem *item;
+
+            spriteId = CreateMonSpriteFromNationalDexNumber(
+                sPokedexListItem->dexNum, 0x58, 0x38, 1);
+            gSprites[spriteId].oam.affineMode = 1;
+            gSprites[spriteId].oam.matrixNum = 2;
+            gSprites[spriteId].oam.priority = 0;
+
+            entries = gPokedexEntriesJP;
+            item = sPokedexListItem;
+            gSprites[spriteId].y2 =
+                entries[item->dexNum].pokemonOffset;
+            SetOamMatrix(
+                2,
+                entries[item->dexNum].pokemonScale,
+                0,
+                0,
+                entries[item->dexNum].pokemonScale);
+            LoadPalette(
+                sSizeScreenSilhouettePalJP,
+                (gSprites[spriteId].oam.paletteNum + 0x10) << 4,
+                0x20);
+            gTasks[taskId].data[4] = spriteId;
+            CopyWindowToVram(0, 3);
+            CopyBgTilemapBufferToVram(1);
+            CopyBgTilemapBufferToVram(2);
+            CopyBgTilemapBufferToVram(3);
+            gMain.state++;
+        }
+        break;
+    case 7:
+        BeginNormalPaletteFade(
+            INFO_SCREEN_SWITCH_FADE_MASK_JP, 0, 0x10, 0, 0);
+        SetVBlankCallback(gPokedexVBlankCB);
+        gMain.state++;
+        break;
+    case 8:
+        SetGpuReg(0x50, 0);
+        SetGpuReg(0x52, 0);
+        SetGpuReg(0x54, 0);
+        SetGpuReg(0, 0x1040);
+        HideBg(0);
+        ShowBg(1);
+        ShowBg(2);
+        ShowBg(3);
+        gMain.state++;
+        break;
+    case 9:
+        if (!gPaletteFade.active)
+        {
+            sPokedexView->screenSwitchState = 0;
+            gMain.state = 0;
+            gTasks[taskId].func = Task_HandleSizeScreenInput;
+        }
+        break;
+    }
+}
+
+void Task_HandleSizeScreenInput(u8 taskId)
+{
+    if (gMain.newKeys & B_BUTTON_JP)
+    {
+        BeginNormalPaletteFade(
+            INFO_SCREEN_SWITCH_FADE_MASK_JP, 0, 0, 0x10, 0);
+        sPokedexView->screenSwitchState = 1;
+        gTasks[taskId].func = Task_SwitchScreensFromSizeScreen;
+        PlaySE(SE_INFO_CANCEL_JP);
+    }
+    else if ((gMain.newKeys & DPAD_LEFT_JP)
+          || ((gMain.newKeys & L_BUTTON_JP)
+           && gSaveBlock2PokedexInputJP->optionsButtonMode
+                  == OPTIONS_BUTTON_MODE_LR_JP))
+    {
+        BeginNormalPaletteFade(
+            INFO_SCREEN_SWITCH_FADE_MASK_JP, 0, 0, 0x10, 0);
+        sPokedexView->screenSwitchState = 2;
+        gTasks[taskId].func = Task_SwitchScreensFromSizeScreen;
+        PlaySE(SE_INFO_PAGE_JP);
+    }
+}
+
+void Task_SwitchScreensFromSizeScreen(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        FreeAndDestroyMonPicSprite(gTasks[taskId].data[4]);
+        FreeAndDestroyTrainerPicSprite(gTasks[taskId].data[5]);
+
+        switch (sPokedexView->screenSwitchState)
+        {
+        default:
+        case 1:
+            gTasks[taskId].func = Task_LoadInfoScreen;
+            break;
+        case 2:
+            gTasks[taskId].func = Task_LoadCryScreen;
+            break;
+        }
+    }
 }
