@@ -9670,10 +9670,10 @@ mon_markings.s
 081201a0 mon_markings.s sub_081201A0_jp
 0812045c mon_markings.s TaskDummy7
 08120460 mon_markings.s sub_08120460_jp
-0812049c mon_markings.s sub_0812049C_jp
+0812049c mon_markings.s SpriteCB_MonMarkingAllCombos
 081204b4 mon_markings.s sub_081204B4_jp
 081204d4 mon_markings.s sub_081204D4_jp
-081204f4 mon_markings.s sub_081204F4_jp
+081204f4 mon_markings.s CreateMonMarkingSprite
 081205a4 mon_markings.s UpdateMonMarkingTiles
 mauville_old_man.s
 081205c0 mauville_old_man.s SetupBard

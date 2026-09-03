@@ -39,7 +39,7 @@ gMonMarkingsData_0857AB38: @ 0x0857AB38
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8
 	.4byte gMonMarkingsData_0857AB00 + 0x28
 	.4byte gMonMarkingsData_0857AB00 + 0x30
-	@ pret/pokeemerald-jp direct xref for 0x0857AB40: mon_markings.s: sub_081204F4
+	@ pret/pokeemerald-jp direct xref for 0x0857AB40: mon_markings.s: CreateMonMarkingSprite
 	.globl gMonMarkingsData_0857AB40
 gMonMarkingsData_0857AB40: @ 0x0857AB40
 	@ analyzed canonical ROM range 0x0857AB40-0x0857ABC7
@@ -54,7 +54,7 @@ gMonMarkingsData_0857AB40: @ 0x0857AB40
 	.2byte 0x002C, 0x0005, 0xFFFF, 0x0000, 0x0030, 0x0005, 0xFFFF, 0x0000
 	.2byte 0x0034, 0x0005, 0xFFFF, 0x0000, 0x0038, 0x0005, 0xFFFF, 0x0000
 	.2byte 0x003C, 0x0005, 0xFFFF, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x0857ABC8: mon_markings.s: sub_081204F4
+	@ pret/pokeemerald-jp direct xref for 0x0857ABC8: mon_markings.s: CreateMonMarkingSprite
 	.globl gMonMarkingsData_0857ABC8
 gMonMarkingsData_0857ABC8: @ 0x0857ABC8
 	@ confirmed contiguous ROM pointer table: 16 entries from this address

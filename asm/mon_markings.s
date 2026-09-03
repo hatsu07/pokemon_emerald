@@ -750,7 +750,7 @@ _081203CE:
 	bl StartSpriteAnim
 	b _08120448
 	.align 2, 0
-_08120410: .4byte 0x0812049D
+_08120410: .4byte SpriteCB_MonMarkingAllCombos + 1
 _08120414: .4byte 0x02039DF0
 _08120418: .4byte 0x020205AC
 _0812041C:
@@ -830,8 +830,8 @@ _08120496:
 	.align 2, 0
 	thumb_func_end SpriteCB_Marking
 
-	thumb_func_start sub_0812049C
-sub_0812049C: @ 0x0812049C
+	thumb_func_start SpriteCB_MonMarkingAllCombos
+SpriteCB_MonMarkingAllCombos: @ 0x0812049C
 	ldr r1, _081204B0
 	ldr r1, [r1]
 	ldrb r1, [r1, #5]
@@ -844,7 +844,7 @@ sub_0812049C: @ 0x0812049C
 	bx lr
 	.align 2, 0
 _081204B0: .4byte 0x02039DF0
-	thumb_func_end sub_0812049C
+	thumb_func_end SpriteCB_MonMarkingAllCombos
 
 	thumb_func_start CreateMonMarkingAllCombosSprite
 CreateMonMarkingAllCombosSprite: @ 0x081204B4
@@ -858,7 +858,7 @@ CreateMonMarkingAllCombosSprite: @ 0x081204B4
 	ldr r2, _081204D0
 _081204C4:
 	movs r3, #0x10
-	bl sub_081204F4
+	bl CreateMonMarkingSprite
 	pop {r1}
 	bx r1
 	.align 2, 0
@@ -877,15 +877,15 @@ CreateMonMarkingComboSprite: @ 0x081204D4
 	ldr r2, _081204F0
 _081204E4:
 	movs r3, #1
-	bl sub_081204F4
+	bl CreateMonMarkingSprite
 	pop {r1}
 	bx r1
 	.align 2, 0
 _081204F0: .4byte sMonMarkings_Pal
 	thumb_func_end CreateMonMarkingComboSprite
 
-	thumb_func_start sub_081204F4
-sub_081204F4: @ 0x081204F4
+	thumb_func_start CreateMonMarkingSprite
+CreateMonMarkingSprite: @ 0x081204F4
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -966,7 +966,7 @@ _08120592:
 	bx r1
 	.align 2, 0
 _081205A0: .4byte 0x020205AC
-	thumb_func_end sub_081204F4
+	thumb_func_end CreateMonMarkingSprite
 
 	thumb_func_start UpdateMonMarkingTiles
 UpdateMonMarkingTiles: @ 0x081205A4
@@ -983,4 +983,3 @@ UpdateMonMarkingTiles: @ 0x081205A4
 	.align 2, 0
 _081205BC: .4byte sMonMarkings_Gfx
 	thumb_func_end UpdateMonMarkingTiles
-
