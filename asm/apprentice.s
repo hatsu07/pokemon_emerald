@@ -2098,26 +2098,26 @@ Script_CreateApprenticeMenu: @ 0x081A082C
 _081A083C: .4byte 0x02037282
 	thumb_func_end Script_CreateApprenticeMenu
 
-	thumb_func_start sub_081A0840
-sub_081A0840: @ 0x081A0840
+	thumb_func_start ApprenticeScriptSetId
+ApprenticeScriptSetId: @ 0x081A0840
 	push {lr}
 	bl SetApprenticeId
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081A0840
+	thumb_func_end ApprenticeScriptSetId
 
-	thumb_func_start sub_081A084C
-sub_081A084C: @ 0x081A084C
+	thumb_func_start ApprenticeScriptSetRandomQuestionData
+ApprenticeScriptSetRandomQuestionData: @ 0x081A084C
 	push {lr}
 	bl SetRandomQuestionData
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081A084C
+	thumb_func_end ApprenticeScriptSetRandomQuestionData
 
-	thumb_func_start sub_081A0858
-sub_081A0858: @ 0x081A0858
+	thumb_func_start ApprenticeIncrementQuestionsAnswered
+ApprenticeIncrementQuestionsAnswered: @ 0x081A0858
 	ldr r0, _081A0878
 	ldr r2, [r0]
 	adds r2, #0xb1
@@ -2136,10 +2136,10 @@ sub_081A0858: @ 0x081A0858
 	bx lr
 	.align 2, 0
 _081A0878: .4byte 0x03005AF0
-	thumb_func_end sub_081A0858
+	thumb_func_end ApprenticeIncrementQuestionsAnswered
 
-	thumb_func_start sub_081A087C
-sub_081A087C: @ 0x081A087C
+	thumb_func_start ApprenticeGetNumPartyMonsAssigned
+ApprenticeGetNumPartyMonsAssigned: @ 0x081A087C
 	ldr r1, _081A0890
 	ldr r0, _081A0894
 	ldr r0, [r0]
@@ -2152,10 +2152,10 @@ sub_081A087C: @ 0x081A087C
 	.align 2, 0
 _081A0890: .4byte 0x02037290
 _081A0894: .4byte 0x03005AF0
-	thumb_func_end sub_081A087C
+	thumb_func_end ApprenticeGetNumPartyMonsAssigned
 
-	thumb_func_start sub_081A0898
-sub_081A0898: @ 0x081A0898
+	thumb_func_start ApprenticeIsFinalQuestion
+ApprenticeIsFinalQuestion: @ 0x081A0898
 	push {lr}
 	ldr r3, _081A08B4
 	ldr r0, [r3]
@@ -2199,7 +2199,7 @@ _081A08E2:
 _081A08E4:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081A0898
+	thumb_func_end ApprenticeIsFinalQuestion
 
 	thumb_func_start Script_SetPlayersApprenticeLvlMode
 Script_SetPlayersApprenticeLvlMode: @ 0x081A08E8
@@ -3816,25 +3816,25 @@ _081A153C: .4byte gTowerFemaleTrainerGfxIds
 _081A1540: .4byte 0x00004010
 	thumb_func_end Script_SetPlayerApprenticeTrainerGfxId
 
-	thumb_func_start sub_081A1544
-sub_081A1544: @ 0x081A1544
+	thumb_func_start ApprenticeGetShouldCheckGone
+ApprenticeGetShouldCheckGone: @ 0x081A1544
 	ldr r1, _081A154C
 	movs r0, #1
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
 _081A154C: .4byte 0x02037280
-	thumb_func_end sub_081A1544
+	thumb_func_end ApprenticeGetShouldCheckGone
 
-	thumb_func_start sub_081A1550
-sub_081A1550: @ 0x081A1550
+	thumb_func_start ApprenticeGetShouldLeave
+ApprenticeGetShouldLeave: @ 0x081A1550
 	ldr r1, _081A1558
 	movs r0, #1
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
 _081A1558: .4byte 0x02037280
-	thumb_func_end sub_081A1550
+	thumb_func_end ApprenticeGetShouldLeave
 
 	thumb_func_start Task_SwitchToFollowupFuncAfterButtonPress
 Task_SwitchToFollowupFuncAfterButtonPress: @ 0x081A155C

@@ -13204,11 +13204,11 @@ lilycove_lady.s
 0818d914 lilycove_lady.s sub_0818D914_jp
 0818d948 lilycove_lady.s sub_0818D948_jp
 0818d958 lilycove_lady.s sub_0818D958_jp
-0818d98c lilycove_lady.s sub_0818D98C_jp
+0818d98c lilycove_lady.s LilycoveLadyHasAnotherPlayerGivenFavorLadyItem
 0818d9c8 lilycove_lady.s sub_0818D9C8_jp
 0818d9e4 lilycove_lady.s sub_0818D9E4_jp
 0818da10 lilycove_lady.s sub_0818DA10_jp
-0818da30 lilycove_lady.s sub_0818DA30_jp
+0818da30 lilycove_lady.s LilycoveLadyBufferFavorLadyPlayerName
 0818da60 lilycove_lady.s sub_0818DA60_jp
 0818da84 lilycove_lady.s sub_0818DA84_jp
 0818da90 lilycove_lady.s sub_0818DA90_jp
@@ -13222,8 +13222,8 @@ lilycove_lady.s
 0818dc74 lilycove_lady.s SetLilycoveQuizLady
 0818dd10 lilycove_lady.s sub_0818DD10
 0818dd44 lilycove_lady.s sub_0818DD44_jp
-0818dd78 lilycove_lady.s sub_0818DD78_jp
-0818dda4 lilycove_lady.s sub_0818DDA4_jp
+0818dd78 lilycove_lady.s LilycoveLadyGetQuizAuthor
+0818dda4 lilycove_lady.s LilycoveLadyBufferQuizAuthorName
 0818de50 lilycove_lady.s sub_0818DE50_jp
 0818deb4 lilycove_lady.s sub_0818DEB4_jp
 0818ded0 lilycove_lady.s sub_0818DED0_jp
@@ -13253,16 +13253,16 @@ lilycove_lady.s
 0818e3f0 lilycove_lady.s sub_0818E3F0_jp
 0818e43c lilycove_lady.s sub_0818E43C_jp
 0818e478 lilycove_lady.s sub_0818E478_jp
-0818e4a4 lilycove_lady.s sub_0818E4A4_jp
+0818e4a4 lilycove_lady.s LilycoveLadyBufferContestLadyLanguage
 0818e4c4 lilycove_lady.s sub_0818E4C4_jp
 0818e4dc lilycove_lady.s sub_0818E4DC_jp
 0818e510 lilycove_lady.s sub_0818E510_jp
 0818e53c lilycove_lady.s sub_0818E53C_jp
 0818e570 lilycove_lady.s sub_0818E570_jp
 0818e588 lilycove_lady.s sub_0818E588_jp
-0818e59c lilycove_lady.s sub_0818E59C_jp
-0818e5bc lilycove_lady.s sub_0818E5BC_jp
-0818e5ec lilycove_lady.s sub_0818E5EC_jp
+0818e59c lilycove_lady.s LilycoveLadySetContestLadyGivenPokeblock
+0818e5bc lilycove_lady.s LilycoveLadyGetContestLadyMonSpecies
+0818e5ec lilycove_lady.s LilycoveLadyGetContestLadyCategory
 0818e608 lilycove_lady.s sub_0818E608_jp
 battle_dome.s
 0818e61c battle_dome.s ReduceDomePlayerPartyTo3Mons
@@ -13664,11 +13664,11 @@ apprentice.s
 081a0744 apprentice.s Script_ResetPlayerApprentice
 081a0804 apprentice.s Script_IsPlayersApprenticeActive
 081a082c apprentice.s Script_CreateApprenticeMenu
-081a0840 apprentice.s sub_081A0840_jp
-081a084c apprentice.s sub_081A084C_jp
-081a0858 apprentice.s sub_081A0858_jp
-081a087c apprentice.s sub_081A087C_jp
-081a0898 apprentice.s sub_081A0898_jp
+081a0840 apprentice.s ApprenticeScriptSetId
+081a084c apprentice.s ApprenticeScriptSetRandomQuestionData
+081a0858 apprentice.s ApprenticeIncrementQuestionsAnswered
+081a087c apprentice.s ApprenticeGetNumPartyMonsAssigned
+081a0898 apprentice.s ApprenticeIsFinalQuestion
 081a08e8 apprentice.s Script_SetPlayersApprenticeLvlMode
 081a08fc apprentice.s Task_WaitForPrintingMessage
 081a0938 apprentice.s PrintMessage
@@ -13686,8 +13686,8 @@ apprentice.s
 081a1344 apprentice.s sub_081A1344_jp
 081a1418 apprentice.s sub_081A1418_jp
 081a14b0 apprentice.s Script_SetPlayerApprenticeTrainerGfxId
-081a1544 apprentice.s sub_081A1544
-081a1550 apprentice.s sub_081A1550_jp
+081a1544 apprentice.s ApprenticeGetShouldCheckGone
+081a1550 apprentice.s ApprenticeGetShouldLeave
 081a155c apprentice.s sub_081A155C_jp
 081a1584 apprentice.s Task_ExecuteFuncAfterButtonPress
 081a15d4 apprentice.s ExecuteFuncAfterButtonPress
@@ -14222,7 +14222,7 @@ party_menu.s
 081b2030 party_menu.s GetTutorMove
 081b2040 party_menu.s CanLearnTutorMove
 081b206c party_menu.s sub_081B206C_jp
-081b20f8 party_menu.s sub_081B20F8_jp
+081b20f8 party_menu.s InitPartyMenuBoxes
 081b2200 party_menu.s GetPartyMenuPaletteFromBuffer
 081b2214 party_menu.s BlitBitmapToPartyWindow
 081b22f4 party_menu.s BlitBitmapToPartyWindow_Default1
@@ -14246,8 +14246,8 @@ party_menu.s
 081b2cd8 party_menu.s display_pokemon_menu_message
 081b2dd0 party_menu.s sub_081B2DD0_jp
 081b2e34 party_menu.s sub_081B2E34_jp
-081b2f90 party_menu.s sub_081B2F90_jp
-081b2fdc party_menu.s sub_081B2FDC_jp
+081b2f90 party_menu.s PartyMenuPrintMessage
+081b2fdc party_menu.s PartyMenuDisplayYesNoMenu
 081b3004 party_menu.s sub_081B3004_jp
 081b3034 party_menu.s sub_081B3034_jp
 081b3054 party_menu.s sub_081B3054
@@ -14369,7 +14369,7 @@ party_menu.s
 081b6468 party_menu.s sub_081B6468_jp
 081b65bc party_menu.s ItemEffectToMonEv
 081b663c party_menu.s ItemEffectToStatString
-081b66b0 party_menu.s sub_081B66B0_jp
+081b66b0 party_menu.s PartyMenuShowMoveSelectWindow
 081b677c party_menu.s ether_effect_related_3
 081b67c4 party_menu.s dp05_ether
 081b6848 party_menu.s ether_effect_related_2
@@ -14406,8 +14406,8 @@ party_menu.s
 081b73b0 party_menu.s sub_081B73B0_jp
 081b7458 party_menu.s sub_081B7458_jp
 081b74bc party_menu.s sub_081B74BC_jp
-081b7528 party_menu.s sub_081B7528_jp
-081b75b8 party_menu.s sub_081B75B8_jp
+081b7528 party_menu.s PartyMenuDisplayMonNeedsToReplaceMove
+081b75b8 party_menu.s PartyMenuDisplayMonLearnedMove
 081b7644 party_menu.s sub_081B7644_jp
 081b768c party_menu.s sub_081B768C_jp
 081b76cc party_menu.s sub_081B76CC_jp
@@ -14479,10 +14479,10 @@ party_menu.s
 081b90a4 party_menu.s sub_081B90A4_jp
 081b90c4 party_menu.s sub_081B90C4_jp
 081b9110 party_menu.s sub_081B9110_jp
-081b9150 party_menu.s sub_081B9150_jp
-081b9170 party_menu.s sub_081B9170_jp
-081b91bc party_menu.s sub_081B91BC_jp
-081b91dc party_menu.s sub_081B91DC_jp
+081b9150 party_menu.s PartyMenuChooseContestMon
+081b9170 party_menu.s Task_PartyMenuChooseContestMon
+081b91bc party_menu.s PartyMenuChooseMonForMoveRelearner
+081b91dc party_menu.s Task_PartyMenuChooseMonForMoveRelearner
 081b9228 party_menu.s sub_081B9228_jp
 081b9280 party_menu.s sub_081B9280_jp
 081b92c0 party_menu.s sub_081B92C0_jp
@@ -14493,7 +14493,7 @@ party_menu.s
 081b9410 party_menu.s sub_081B9410_jp
 081b947c party_menu.s sub_081B947C_jp
 081b957c party_menu.s sub_081B957C_jp
-081b95b8 party_menu.s sub_081B95B8_jp
+081b95b8 party_menu.s PartyMenuIsLastMonThatKnowsSurf
 battle_tent.s
 081b9654 battle_tent.s CallVerdanturfTentFunction
 081b9668 battle_tent.s CallVerdanturfTentFunction_ReturnTail

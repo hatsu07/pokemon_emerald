@@ -2746,7 +2746,7 @@ PutLilycoveContestLadyShowOnTheAir: @ 0x080EE010
 	adds r4, r1, r0
 	adds r0, r4, #0
 	adds r0, #0x17
-	bl sub_0818E4A4
+	bl LilycoveLadyBufferContestLadyLanguage
 	ldrb r0, [r4, #0x17]
 	strb r0, [r4, #0x18]
 	movs r0, #0xc

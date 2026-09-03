@@ -324,17 +324,17 @@ gApprenticeData_085DCAFF: @ 0x085DCAFF
 	.byte 0x01, 0x01, 0x01, 0x02, 0x02, 0x02, 0x02, 0x02, 0x03, 0x00, 0x00, 0x00, 0x00
 	.4byte Script_IsPlayersApprenticeActive
 	.4byte Script_CreateApprenticeMenu
-	.4byte sub_081A0840
+	.4byte ApprenticeScriptSetId
 	.4byte ShuffleApprenticeSpecies
-	.4byte sub_081A084C
-	.4byte sub_081A0858
-	.4byte sub_081A0898
+	.4byte ApprenticeScriptSetRandomQuestionData
+	.4byte ApprenticeIncrementQuestionsAnswered
+	.4byte ApprenticeIsFinalQuestion
 	.4byte Script_SetPlayersApprenticeLvlMode
 	.4byte Script_PrintMessage
 	.4byte Script_ResetPlayerApprentice
-	.4byte sub_081A1544
+	.4byte ApprenticeGetShouldCheckGone
 	.4byte ApprenticeGetQuestion
-	.4byte sub_081A087C
+	.4byte ApprenticeGetNumPartyMonsAssigned
 	.4byte SetApprenticePartyMon
 	.4byte InitQuestionData
 	.4byte FreeQuestionData
@@ -346,7 +346,7 @@ gApprenticeData_085DCAFF: @ 0x085DCAFF
 	.4byte SaveApprentice
 	.4byte SetSavedApprenticeTrainerGfxId
 	.4byte Script_SetPlayerApprenticeTrainerGfxId
-	.4byte sub_081A1550
+	.4byte ApprenticeGetShouldLeave
 	.4byte ShiftSavedApprentices
 	@ pret/pokeemerald-jp direct xref for 0x085DCB74: apprentice.s: SetApprenticeId
 	.globl gApprenticeData_085DCB74

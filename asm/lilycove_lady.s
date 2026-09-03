@@ -378,8 +378,8 @@ _0818D984: .4byte 0x00003B58
 _0818D988: .4byte 0x02021C40
 	thumb_func_end BufferFavorLadyRequest
 
-	thumb_func_start sub_0818D98C
-sub_0818D98C: @ 0x0818D98C
+	thumb_func_start LilycoveLadyHasAnotherPlayerGivenFavorLadyItem
+LilycoveLadyHasAnotherPlayerGivenFavorLadyItem: @ 0x0818D98C
 	push {lr}
 	ldr r1, _0818D9A4
 	ldr r0, _0818D9A8
@@ -408,7 +408,7 @@ _0818D9BC:
 	.align 2, 0
 _0818D9C0: .4byte 0x02021C68
 _0818D9C4: .4byte 0x00003B5C
-	thumb_func_end sub_0818D98C
+	thumb_func_end LilycoveLadyHasAnotherPlayerGivenFavorLadyItem
 
 	thumb_func_start BufferItemName
 BufferItemName: @ 0x0818D9C8
@@ -465,8 +465,8 @@ SetFavorLadyPlayerName: @ 0x0818DA10
 	.align 2, 0
 	thumb_func_end SetFavorLadyPlayerName
 
-	thumb_func_start sub_0818DA30
-sub_0818DA30: @ 0x0818DA30
+	thumb_func_start LilycoveLadyBufferFavorLadyPlayerName
+LilycoveLadyBufferFavorLadyPlayerName: @ 0x0818DA30
 	push {lr}
 	ldr r2, _0818DA4C
 	ldr r0, _0818DA50
@@ -486,7 +486,7 @@ _0818DA50: .4byte 0x03005AEC
 _0818DA54: .4byte 0x00003B58
 _0818DA58: .4byte 0x00003B5C
 _0818DA5C: .4byte 0x02021C68
-	thumb_func_end sub_0818DA30
+	thumb_func_end LilycoveLadyBufferFavorLadyPlayerName
 
 	thumb_func_start DidFavorLadyLikeItem
 DidFavorLadyLikeItem: @ 0x0818DA60
@@ -902,10 +902,10 @@ _0818DD72:
 	.align 2, 0
 	thumb_func_end GetQuizLadyState
 
-	thumb_func_start sub_0818DD78
-sub_0818DD78: @ 0x0818DD78
+	thumb_func_start LilycoveLadyGetQuizAuthor
+LilycoveLadyGetQuizAuthor: @ 0x0818DD78
 	push {lr}
-	bl sub_0818DDA4
+	bl LilycoveLadyBufferQuizAuthorName
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #0
@@ -928,10 +928,10 @@ _0818DD9E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0818DD78
+	thumb_func_end LilycoveLadyGetQuizAuthor
 
-	thumb_func_start sub_0818DDA4
-sub_0818DDA4: @ 0x0818DDA4
+	thumb_func_start LilycoveLadyBufferQuizAuthorName
+LilycoveLadyBufferQuizAuthorName: @ 0x0818DDA4
 	push {r4, r5, r6, r7, lr}
 	movs r7, #1
 	ldr r5, _0818DDC8
@@ -1009,7 +1009,7 @@ _0818DE40: .4byte 0x02021C40
 _0818DE44: .4byte 0x00003B70
 _0818DE48: .4byte 0x03005AF0
 _0818DE4C: .4byte 0x0203CA34
-	thumb_func_end sub_0818DDA4
+	thumb_func_end LilycoveLadyBufferQuizAuthorName
 
 	thumb_func_start IsQuizTrainerIdNotPlayer
 IsQuizTrainerIdNotPlayer: @ 0x0818DE50
@@ -1112,7 +1112,7 @@ BufferQuizAuthorNameAndCheckIfLady: @ 0x0818DEF4
 	ldr r1, _0818DF18
 	adds r0, r0, r1
 	str r0, [r4]
-	bl sub_0818DDA4
+	bl LilycoveLadyBufferQuizAuthorName
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0818DF1C
@@ -1858,8 +1858,8 @@ _0818E49C: .4byte 0x00003B58
 _0818E4A0: .4byte 0x00003B5C
 	thumb_func_end BufferContestLadyPlayerName
 
-	thumb_func_start sub_0818E4A4
-sub_0818E4A4: @ 0x0818E4A4
+	thumb_func_start LilycoveLadyBufferContestLadyLanguage
+LilycoveLadyBufferContestLadyLanguage: @ 0x0818E4A4
 	ldr r2, _0818E4B8
 	ldr r1, _0818E4BC
 	ldr r1, [r1]
@@ -1873,7 +1873,7 @@ sub_0818E4A4: @ 0x0818E4A4
 _0818E4B8: .4byte 0x0203CA38
 _0818E4BC: .4byte 0x03005AEC
 _0818E4C0: .4byte 0x00003B58
-	thumb_func_end sub_0818E4A4
+	thumb_func_end LilycoveLadyBufferContestLadyLanguage
 
 	thumb_func_start BufferContestName
 BufferContestName: @ 0x0818E4C4
@@ -2001,8 +2001,8 @@ OpenPokeblockCaseForContestLady: @ 0x0818E588
 _0818E598: .4byte 0x08085A31
 	thumb_func_end OpenPokeblockCaseForContestLady
 
-	thumb_func_start sub_0818E59C
-sub_0818E59C: @ 0x0818E59C
+	thumb_func_start LilycoveLadySetContestLadyGivenPokeblock
+LilycoveLadySetContestLadyGivenPokeblock: @ 0x0818E59C
 	ldr r1, _0818E5B0
 	ldr r0, _0818E5B4
 	ldr r0, [r0]
@@ -2016,10 +2016,10 @@ sub_0818E59C: @ 0x0818E59C
 _0818E5B0: .4byte 0x0203CA38
 _0818E5B4: .4byte 0x03005AEC
 _0818E5B8: .4byte 0x00003B58
-	thumb_func_end sub_0818E59C
+	thumb_func_end LilycoveLadySetContestLadyGivenPokeblock
 
-	thumb_func_start sub_0818E5BC
-sub_0818E5BC: @ 0x0818E5BC
+	thumb_func_start LilycoveLadyGetContestLadyMonSpecies
+LilycoveLadyGetContestLadyMonSpecies: @ 0x0818E5BC
 	ldr r1, _0818E5D8
 	ldr r0, _0818E5DC
 	ldr r0, [r0]
@@ -2040,10 +2040,10 @@ _0818E5DC: .4byte 0x03005AEC
 _0818E5E0: .4byte 0x00003B58
 _0818E5E4: .4byte 0x02037282
 _0818E5E8: .4byte gContestLadyMonSpecies
-	thumb_func_end sub_0818E5BC
+	thumb_func_end LilycoveLadyGetContestLadyMonSpecies
 
-	thumb_func_start sub_0818E5EC
-sub_0818E5EC: @ 0x0818E5EC
+	thumb_func_start LilycoveLadyGetContestLadyCategory
+LilycoveLadyGetContestLadyCategory: @ 0x0818E5EC
 	ldr r1, _0818E5FC
 	ldr r0, _0818E600
 	ldr r0, [r0]
@@ -2056,7 +2056,7 @@ sub_0818E5EC: @ 0x0818E5EC
 _0818E5FC: .4byte 0x0203CA38
 _0818E600: .4byte 0x03005AEC
 _0818E604: .4byte 0x00003B58
-	thumb_func_end sub_0818E5EC
+	thumb_func_end LilycoveLadyGetContestLadyCategory
 
 	thumb_func_start sub_0818E608
 sub_0818E608: @ 0x0818E608

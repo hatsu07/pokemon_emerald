@@ -1,4 +1,4 @@
-	@ asm/lilycove_lady.s:947 sub_0818DDA4
+	@ asm/lilycove_lady.s:947 LilycoveLadyBufferQuizAuthorName
 	.globl gText_QuizLadyDefaultAnswer
 gText_QuizLadyDefaultAnswer:
 .Lbatch81_text_start_gText_Rom_5D3D90: @ 0x085D3D90

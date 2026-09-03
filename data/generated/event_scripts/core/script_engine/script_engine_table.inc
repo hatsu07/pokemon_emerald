@@ -424,7 +424,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x09C, ChooseStarter
 	script_special_handler 0x09D, StartWallyTutorialBattle
 	script_special_handler 0x09E, ChangePokemonNickname
-	script_special_handler 0x09F, sub_081B9150
+	script_special_handler 0x09F, PartyMenuChooseContestMon
 	script_special_handler 0x0A0, GetFirstFreePokeblockSlot
 	script_special_handler 0x0A1, DoBerryBlending
 	script_special_handler 0x0A2, PlayRoulette
@@ -484,7 +484,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x0D8, SetDepartmentStoreFloorVar
 	script_special_handler 0x0D9, DoPCTurnOnEffect
 	script_special_handler 0x0DA, EndLotteryCornerComputerEffect
-	script_special_handler 0x0DB, sub_081B91BC
+	script_special_handler 0x0DB, PartyMenuChooseMonForMoveRelearner
 	script_special_handler 0x0DC, MoveDeleterChooseMoveToForget
 	script_special_handler 0x0DD, MoveDeleterForgetMove
 	script_special_handler 0x0DE, BufferMoveDeleterNicknameAndMove
@@ -630,9 +630,9 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x16A, Script_GetLilycoveLadyId
 	script_special_handler 0x16B, GetFavorLadyState
 	script_special_handler 0x16C, BufferFavorLadyRequest
-	script_special_handler 0x16D, sub_0818D98C
+	script_special_handler 0x16D, LilycoveLadyHasAnotherPlayerGivenFavorLadyItem
 	script_special_handler 0x16E, BufferFavorLadyItemName
-	script_special_handler 0x16F, sub_0818DA30
+	script_special_handler 0x16F, LilycoveLadyBufferFavorLadyPlayerName
 	script_special_handler 0x170, DidFavorLadyLikeItem
 	script_special_handler 0x171, Script_FavorLadyOpenBagMenu
 	script_special_handler 0x172, Script_DoesFavorLadyLikeItem
@@ -640,7 +640,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x174, FavorLadyGetPrize
 	script_special_handler 0x175, SetFavorLadyState_Complete
 	script_special_handler 0x176, GetQuizLadyState
-	script_special_handler 0x177, sub_0818DD78
+	script_special_handler 0x177, LilycoveLadyGetQuizAuthor
 	script_special_handler 0x178, IsQuizLadyWaitingForChallenger
 	script_special_handler 0x179, QuizLadyShowQuizQuestion
 	script_special_handler 0x17A, QuizLadyGetPlayerAnswer
@@ -664,9 +664,9 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x18C, HasPlayerGivenContestLadyPokeblock
 	script_special_handler 0x18D, Script_BufferContestLadyCategoryAndMonName
 	script_special_handler 0x18E, OpenPokeblockCaseForContestLady
-	script_special_handler 0x18F, sub_0818E59C
-	script_special_handler 0x190, sub_0818E5BC
-	script_special_handler 0x191, sub_0818E5EC
+	script_special_handler 0x18F, LilycoveLadySetContestLadyGivenPokeblock
+	script_special_handler 0x190, LilycoveLadyGetContestLadyMonSpecies
+	script_special_handler 0x191, LilycoveLadyGetContestLadyCategory
 	script_special_handler 0x192, PutLilycoveContestLadyShowOnTheAir
 	script_special_handler 0x193, CloseBattlePikeCurtain
 	script_special_handler 0x194, CallApprenticeFunction
@@ -783,7 +783,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x203, ShowTrainerHillRecords
 	script_special_handler 0x204, StartTrainerFacePlayerScript
 	script_special_handler 0x205, ResetHealLocationFromDewford
-	script_special_handler 0x206, sub_081B95B8
+	script_special_handler 0x206, PartyMenuIsLastMonThatKnowsSurf
 	script_special_handler 0x207, CountPlayerNonEggMons
 	script_special_handler 0x208, TryPrepareSecondApproachingTrainer
 	script_special_handler 0x209, RemoveRecordsWindow
