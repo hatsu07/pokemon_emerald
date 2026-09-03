@@ -11309,7 +11309,7 @@ battle_message.s
 0814e7b0 battle_message.s BattleStringExpandPlaceholdersToDisplayedString
 0814e7f0 battle_message.s BattleStringExpandPlaceholders
 0814f62c battle_message.s BattlePutTextOnWindow
-0814f63c battle_message.s sub_0814F63C
+0814f63c battle_message.s BattleStringExpandPlaceholdersToDisplayedString_Return
 0814f664 battle_message.s ExpandBattleTextBuffPlaceholders
 0814f910 battle_message.s ChooseMoveUsedParticle
 0814f968 battle_message.s ChooseTypeOfMoveUsedString

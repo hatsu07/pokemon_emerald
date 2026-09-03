@@ -826,7 +826,7 @@ _0814E7E0:
 _0814E7E8:
 	mov r0, sb
 	ldrb r1, [r0]
-	bl sub_0814F63C
+	bl BattleStringExpandPlaceholdersToDisplayedString_Return
 	thumb_func_end BattleStringExpandPlaceholdersToDisplayedString
 
 	thumb_func_start BattleStringExpandPlaceholders
@@ -2522,8 +2522,8 @@ _0814F638:
 	ldrb r1, [r3]
 	thumb_func_end BattlePutTextOnWindow
 
-	thumb_func_start sub_0814F63C
-sub_0814F63C: @ 0x0814F63C
+	thumb_func_start BattleStringExpandPlaceholdersToDisplayedString_Return
+BattleStringExpandPlaceholdersToDisplayedString_Return: @ 0x0814F63C
 	adds r0, r1, #0
 	cmp r0, #0xff
 	beq _0814F646
@@ -2544,7 +2544,7 @@ _0814F646:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_0814F63C
+	thumb_func_end BattleStringExpandPlaceholdersToDisplayedString_Return
 
 	thumb_func_start ExpandBattleTextBuffPlaceholders
 ExpandBattleTextBuffPlaceholders: @ 0x0814F664
@@ -3314,4 +3314,3 @@ _0814FC46:
 	bx r1
 	.align 2, 0
 	thumb_func_end GetCurrentPpToMaxPpState
-
