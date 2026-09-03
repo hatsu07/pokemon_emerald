@@ -71,8 +71,8 @@ _08178E78: .4byte 0x0203B9CA
 _08178E7C: .4byte 0x0203B9DA
 	thumb_func_end DoSaveFailedScreen
 
-	thumb_func_start sub_08178E80
-sub_08178E80: @ 0x08178E80
+	thumb_func_start VBlankCB_SaveFailedScreen
+VBlankCB_SaveFailedScreen: @ 0x08178E80
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -80,7 +80,7 @@ sub_08178E80: @ 0x08178E80
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08178E80
+	thumb_func_end VBlankCB_SaveFailedScreen
 
 	thumb_func_start CB2_SaveFailedScreen
 CB2_SaveFailedScreen: @ 0x08178E94
@@ -328,7 +328,7 @@ _08179100: .4byte gSaveFailedClockPalette
 _08179104: .4byte gSaveFailedScreenData_084E8360
 _08179108: .4byte gStandardMenuPalette
 _0817910C: .4byte gSaveFailedScreenData_085CBD6B
-_08179110: .4byte 0x08178E81
+_08179110: .4byte VBlankCB_SaveFailedScreen + 1
 _08179114:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -499,7 +499,7 @@ _08179280: .4byte 0x0203B9CA
 _08179284: .4byte 0x03002360
 _08179288: .4byte 0x0203B9DA
 _0817928C: .4byte gSaveFailedScreenData_085CBDF7
-_08179290: .4byte 0x08178E81
+_08179290: .4byte VBlankCB_SaveFailedScreen + 1
 _08179294: .4byte 0x08179299
 	thumb_func_end CB2_GameplayCannotBeContinued
 
@@ -533,7 +533,7 @@ _081792C8:
 	.align 2, 0
 _081792D0: .4byte 0x0203B9CA
 _081792D4: .4byte 0x03002360
-_081792D8: .4byte 0x08178E81
+_081792D8: .4byte VBlankCB_SaveFailedScreen + 1
 _081792DC: .4byte 0x081792E1
 	thumb_func_end CB2_FadeAndReturnToTitleScreen
 

@@ -12564,7 +12564,7 @@ berry_tag_screen.s
 save_failed_screen.s
 08178dfc save_failed_screen.s SaveFailedScreenTextPrint
 08178e48 save_failed_screen.s DoSaveFailedScreen
-08178e80 save_failed_screen.s sub_08178E80
+08178e80 save_failed_screen.s VBlankCB_SaveFailedScreen
 08178e94 save_failed_screen.s CB2_SaveFailedScreen
 08179140 save_failed_screen.s CB2_WipeSave
 08179248 save_failed_screen.s CB2_GameplayCannotBeContinued
