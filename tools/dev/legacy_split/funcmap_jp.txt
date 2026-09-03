@@ -12046,11 +12046,11 @@ battle_tower.s
 use_pokeblock.s
 08166010 use_pokeblock.s ChooseMonToGivePokeblock
 08166058 use_pokeblock.s CB2_ReturnAndChooseMonToGivePokeblock
-081660cc use_pokeblock.s sub_081660CC_jp
-081660dc use_pokeblock.s sub_081660DC_jp
+081660cc use_pokeblock.s CB2_ReturnToUsePokeblockMenu
+081660dc use_pokeblock.s CB2_ReturnToUsePokeblockMenu_Return
 08166110 use_pokeblock.s sub_08166110_jp
-08166128 use_pokeblock.s sub_08166128_jp
-08166138 use_pokeblock.s sub_08166138_jp
+08166128 use_pokeblock.s CB2_UsePokeblockMenu
+08166138 use_pokeblock.s CB2_UsePokeblockMenu_Return
 0816614c use_pokeblock.s sub_0816614C_jp
 08166178 use_pokeblock.s sub_08166178_jp
 0816618c use_pokeblock.s sub_0816618C_jp

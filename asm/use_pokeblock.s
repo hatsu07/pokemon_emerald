@@ -31,7 +31,7 @@ _08166044: .4byte 0x00008058
 _08166048: .4byte 0x0203B95C
 _0816604C: .4byte 0x00007FD0
 _08166050: .4byte 0x0816618D
-_08166054: .4byte 0x08166129
+_08166054: .4byte CB2_UsePokeblockMenu + 1
 	thumb_func_end ChooseMonToGivePokeblock
 
 	thumb_func_start CB2_ReturnAndChooseMonToGivePokeblock
@@ -82,21 +82,21 @@ _081660B8: .4byte 0x0203B964
 _081660BC: .4byte 0x0203B960
 _081660C0: .4byte 0x0203B968
 _081660C4: .4byte 0x0816618D
-_081660C8: .4byte 0x081660CD
+_081660C8: .4byte CB2_ReturnToUsePokeblockMenu + 1
 	thumb_func_end CB2_ReturnAndChooseMonToGivePokeblock
 
-	thumb_func_start sub_081660CC
-sub_081660CC: @ 0x081660CC
+	thumb_func_start CB2_ReturnToUsePokeblockMenu
+CB2_ReturnToUsePokeblockMenu: @ 0x081660CC
 	push {r4, lr}
 	ldr r4, _08166104
 	ldr r0, [r4]
 	ldr r0, [r0]
 	bl _call_via_r0
 	bl AnimateSprites
-	thumb_func_end sub_081660CC
+	thumb_func_end CB2_ReturnToUsePokeblockMenu
 
-	thumb_func_start sub_081660DC
-sub_081660DC: @ 0x081660DC
+	thumb_func_start CB2_ReturnToUsePokeblockMenu_Return
+CB2_ReturnToUsePokeblockMenu_Return: @ 0x081660DC
 	bl BuildOamBuffer
 	bl UpdatePaletteFade
 	ldr r4, [r4]
@@ -118,7 +118,7 @@ _081660FC:
 _08166104: .4byte 0x0203B95C
 _08166108: .4byte 0x08166371
 _0816610C: .4byte 0x08166111
-	thumb_func_end sub_081660DC
+	thumb_func_end CB2_ReturnToUsePokeblockMenu_Return
 
 	thumb_func_start CB2_ShowUsePokeblockMenuForResults
 CB2_ShowUsePokeblockMenuForResults: @ 0x08166110
@@ -132,18 +132,18 @@ CB2_ShowUsePokeblockMenuForResults: @ 0x08166110
 	.align 2, 0
 	thumb_func_end CB2_ShowUsePokeblockMenuForResults
 
-	thumb_func_start sub_08166128
-sub_08166128: @ 0x08166128
+	thumb_func_start CB2_UsePokeblockMenu
+CB2_UsePokeblockMenu: @ 0x08166128
 	push {lr}
 	ldr r0, _08166148
 	ldr r0, [r0]
 	ldr r0, [r0]
 	bl _call_via_r0
 	bl AnimateSprites
-	thumb_func_end sub_08166128
+	thumb_func_end CB2_UsePokeblockMenu
 
-	thumb_func_start sub_08166138
-sub_08166138: @ 0x08166138
+	thumb_func_start CB2_UsePokeblockMenu_Return
+CB2_UsePokeblockMenu_Return: @ 0x08166138
 	bl BuildOamBuffer
 	bl RunTextPrinters
 	bl UpdatePaletteFade
@@ -151,7 +151,7 @@ sub_08166138: @ 0x08166138
 	bx r0
 	.align 2, 0
 _08166148: .4byte 0x0203B95C
-	thumb_func_end sub_08166138
+	thumb_func_end CB2_UsePokeblockMenu_Return
 
 	thumb_func_start VBlankCB_UsePokeblockMenu
 VBlankCB_UsePokeblockMenu: @ 0x0816614C
@@ -951,7 +951,7 @@ _0816682C: .4byte 0x02037C74
 _08166830: .4byte 0x0203B978
 _08166834: .4byte 0x00007B1C
 _08166838: .4byte 0x08166841
-_0816683C: .4byte 0x08166129
+_0816683C: .4byte CB2_UsePokeblockMenu + 1
 	thumb_func_end ShowUsePokeblockMenuForResults
 
 	thumb_func_start ShowPokeblockResults
@@ -4123,4 +4123,3 @@ _081681B0:
 	.align 2, 0
 _081681B8: .4byte 0x08007141
 	thumb_func_end sub_0816817C
-
