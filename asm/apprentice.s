@@ -1954,15 +1954,13 @@ CallApprenticeFunction: @ 0x081A0724
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r0}
-	thumb_func_end CallApprenticeFunction
 
-	thumb_func_start sub_081A0738
-sub_081A0738: @ 0x081A0738
+
 	bx r0
 	.align 2, 0
 _081A073C: .4byte 0x085DCB0C
 _081A0740: .4byte 0x02037280
-	thumb_func_end sub_081A0738
+	thumb_func_end CallApprenticeFunction
 
 	thumb_func_start Script_ResetPlayerApprentice
 Script_ResetPlayerApprentice: @ 0x081A0744

@@ -5,7 +5,7 @@ typedef unsigned int u32;
 
 extern u8 CreateTask(void (*func)(u8), u8 priority);
 extern void *AllocZeroed(u32 size);
-extern void sub_081D4704(u8 taskId);
+extern void Task_EReader(u8 taskId);
 
 #define EREADER_TASK_STATE_BASE 0x03005B68
 #define EREADER_TASK_CALLBACK_PTR 0x081D4705

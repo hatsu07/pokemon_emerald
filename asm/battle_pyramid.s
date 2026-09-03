@@ -14,15 +14,13 @@ CallBattlePyramidFunction: @ 0x081A8BFC
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r0}
-	thumb_func_end CallBattlePyramidFunction
 
-	thumb_func_start sub_081A8C10
-sub_081A8C10: @ 0x081A8C10
+
 	bx r0
 	.align 2, 0
 _081A8C14: .4byte 0x085DF718
 _081A8C18: .4byte 0x02037280
-	thumb_func_end sub_081A8C10
+	thumb_func_end CallBattlePyramidFunction
 
 	thumb_func_start InitPyramidChallenge
 InitPyramidChallenge: @ 0x081A8C1C

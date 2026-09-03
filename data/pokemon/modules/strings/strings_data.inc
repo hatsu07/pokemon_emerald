@@ -215,7 +215,7 @@ gJPText_AllowEReaderToLoadCard: @ 0x085CCFF2
 	.endif
 .elseif .L__inc_fragment_select_b29255c2087d == 6
 
-	@ asm/ereader_screen.s:807 sub_081D4704
+	@ asm/ereader_screen.s:807 Task_EReader
 	.globl gText_Rom_5CD010
 gText_Rom_5CD010: @ 0x085CD010
 	.string "つうしん　しゅうりょう！{EOS}"

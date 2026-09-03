@@ -14,15 +14,13 @@ CallBattleArenaFunction: @ 0x081A4E28
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r0}
-	thumb_func_end CallBattleArenaFunction
 
-	thumb_func_start sub_081A4E3C
-sub_081A4E3C: @ 0x081A4E3C
+
 	bx r0
 	.align 2, 0
 _081A4E40: .4byte 0x085DD7BC
 _081A4E44: .4byte 0x02037280
-	thumb_func_end sub_081A4E3C
+	thumb_func_end CallBattleArenaFunction
 
 	thumb_func_start BattleArena_ShowJudgmentWindow
 BattleArena_ShowJudgmentWindow: @ 0x081A4E48

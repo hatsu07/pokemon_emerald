@@ -4428,16 +4428,14 @@ DecideStop_NoBias_Reel2: @ 0x0812C638
 	adds r0, r0, r1
 	ldr r0, [r0]
 	bl _call_via_r0
-	thumb_func_end DecideStop_NoBias_Reel2
 
-	thumb_func_start sub_0812C650
-sub_0812C650: @ 0x0812C650
+
 	pop {r0}
 	bx r0
 	.align 2, 0
 _0812C654: .4byte sDecideStop_NoBias_Reel2_Bets
 _0812C658: .4byte 0x0203A800
-	thumb_func_end sub_0812C650
+	thumb_func_end DecideStop_NoBias_Reel2
 
 	thumb_func_start DecideStop_NoBias_Reel2_Bet1
 DecideStop_NoBias_Reel2_Bet1: @ 0x0812C65C
@@ -4838,16 +4836,14 @@ DecideStop_NoBias_Reel3: @ 0x0812C90C
 	adds r0, r0, r1
 	ldr r0, [r0]
 	bl _call_via_r0
-	thumb_func_end DecideStop_NoBias_Reel3
 
-	thumb_func_start sub_0812C924
-sub_0812C924: @ 0x0812C924
+
 	pop {r0}
 	bx r0
 	.align 2, 0
 _0812C928: .4byte sDecideStop_NoBias_Reel3_Bets
 _0812C92C: .4byte 0x0203A800
-	thumb_func_end sub_0812C924
+	thumb_func_end DecideStop_NoBias_Reel3
 
 	thumb_func_start DecideStop_NoBias_Reel3_Bet1
 DecideStop_NoBias_Reel3_Bet1: @ 0x0812C930
@@ -5426,16 +5422,14 @@ sub_0812CD84: @ 0x0812CD84
 	ldr r2, [r2]
 	bl _call_via_r2
 	pop {r4}
-	thumb_func_end sub_0812CD84
 
-	thumb_func_start sub_0812CDA8
-sub_0812CDA8: @ 0x0812CDA8
+
 	pop {r0}
 	bx r0
 	.align 2, 0
 _0812CDAC: .4byte sReelStopButtonTasks
 _0812CDB0: .4byte 0x03005B60
-	thumb_func_end sub_0812CDA8
+	thumb_func_end sub_0812CD84
 
 	thumb_func_start StopReelButton_Press
 StopReelButton_Press: @ 0x0812CDB4
@@ -11045,11 +11039,11 @@ _0812F788: .4byte 0x08007141
 _0812F78C: .4byte 0x0000C0E0
 	thumb_func_end SpriteCB_DigitalDisplay_AButtonStart
 
-	thumb_func_start sub_0812F790
-sub_0812F790: @ 0x0812F790
+	thumb_func_start EndDigitalDisplayScene_Dummy
+EndDigitalDisplayScene_Dummy: @ 0x0812F790
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_0812F790
+	thumb_func_end EndDigitalDisplayScene_Dummy
 
 	thumb_func_start EndDigitalDisplayScene_StopReel
 EndDigitalDisplayScene_StopReel: @ 0x0812F794

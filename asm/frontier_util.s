@@ -14,15 +14,13 @@ CallFrontierUtilFunc: @ 0x081A1628
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r0}
-	thumb_func_end CallFrontierUtilFunc
 
-	thumb_func_start sub_081A163C
-sub_081A163C: @ 0x081A163C
+
 	bx r0
 	.align 2, 0
 _081A1640: .4byte 0x085DD244
 _081A1644: .4byte 0x02037280
-	thumb_func_end sub_081A163C
+	thumb_func_end CallFrontierUtilFunc
 
 	thumb_func_start GetChallengeStatus
 GetChallengeStatus: @ 0x081A1648

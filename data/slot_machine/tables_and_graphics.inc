@@ -570,8 +570,8 @@ sDigitalDisplaySceneExitCallbacks: @ 0x085849A4
 	.4byte EndDigitalDisplayScene_InsertBet @ DIG_DISPLAY_INSERT_BET
 	.4byte EndDigitalDisplayScene_StopReel @ DIG_DISPLAY_STOP_REEL
 	.4byte EndDigitalDisplayScene_Win @ DIG_DISPLAY_WIN
-	.4byte sub_0812F790 @ DIG_DISPLAY_LOSE
-	.4byte sub_0812F790 @ DIG_DISPLAY_REEL_TIME
+	.4byte EndDigitalDisplayScene_Dummy @ DIG_DISPLAY_LOSE
+	.4byte EndDigitalDisplayScene_Dummy @ DIG_DISPLAY_REEL_TIME
 	.4byte EndDigitalDisplayScene_Win @ DIG_DISPLAY_BONUS_REG
 	.4byte EndDigitalDisplayScene_Win @ DIG_DISPLAY_BONUS_BIG
 

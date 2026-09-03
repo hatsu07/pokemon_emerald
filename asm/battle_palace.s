@@ -14,15 +14,13 @@ CallBattlePalaceFunction: @ 0x08195560
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r0}
-	thumb_func_end CallBattlePalaceFunction
 
-	thumb_func_start sub_08195574
-sub_08195574: @ 0x08195574
+
 	bx r0
 	.align 2, 0
 _08195578: .4byte gBattlePalaceFunctions
 _0819557C: .4byte 0x02037280
-	thumb_func_end sub_08195574
+	thumb_func_end CallBattlePalaceFunction
 
 	thumb_func_start InitPalaceChallenge
 InitPalaceChallenge: @ 0x08195580

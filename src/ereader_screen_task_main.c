@@ -152,7 +152,7 @@ enum
     TRANSFER_TIMEOUT,
 };
 
-void sub_081D4704(u8 taskId)
+void Task_EReader(u8 taskId)
 {
     struct EReaderTaskData *data = &TASK_DATA_BASE[taskId];
 

@@ -9181,7 +9181,6 @@ ghost.s
 081124a0 ghost.s sub_081124A0_jp
 081125c8 ghost.s sub_081125C8_jp
 081126a0 ghost.s sub_081126A0_jp
-081126bc ghost.s sub_081126BC_jp
 081126c8 ghost.s sub_081126C8_jp
 0811292c ghost.s sub_0811292C_jp
 081129c0 ghost.s sub_081129C0_jp
@@ -10130,7 +10129,6 @@ slot_machine.s
 0812c5ec slot_machine.s DecideReelTurns_NoBiasTag_Reel1
 0812c618 slot_machine.s IsBiasTag777_SwitchColor
 0812c638 slot_machine.s DecideReelTurns_NoBiasTag_Reel2
-0812c650 slot_machine.s sub_0812C650_jp
 0812c65c slot_machine.s DecideReelTurns_NoBiasTag_Reel2_Bet1
 0812c6dc slot_machine.s DecideReelTurns_NoBiasTag_Reel2_Bet2
 0812c75c slot_machine.s DecideReelTurns_NoBiasTag_Reel2_Bet3
@@ -10138,13 +10136,11 @@ slot_machine.s
 0812c88c slot_machine.s AreTagsMixed777
 0812c8bc slot_machine.s TagsDontMatchOrHaveAny7s
 0812c90c slot_machine.s DecideReelTurns_NoBiasTag_Reel3
-0812c924 slot_machine.s sub_0812C924_jp
 0812c930 slot_machine.s DecideReelTurns_NoBiasTag_Reel3_Bet1
 0812ca18 slot_machine.s DecideReelTurns_NoBiasTag_Reel3_Bet2
 0812cb90 slot_machine.s DecideReelTurns_NoBiasTag_Reel3_Bet3
 0812cd50 slot_machine.s sub_0812CD50_jp
 0812cd84 slot_machine.s sub_0812CD84_jp
-0812cda8 slot_machine.s sub_0812CDA8_jp
 0812cdb4 slot_machine.s sub_0812CDB4_jp
 0812cde8 slot_machine.s sub_0812CDE8_jp
 0812ce04 slot_machine.s sub_0812CE04_jp
@@ -10270,7 +10266,7 @@ slot_machine.s
 0812f524 slot_machine.s sub_0812F524_jp
 0812f5f0 slot_machine.s sub_0812F5F0_jp
 0812f658 slot_machine.s sub_0812F658_jp
-0812f790 slot_machine.s sub_0812F790_jp
+0812f790 slot_machine.s EndDigitalDisplayScene_Dummy
 0812f794 slot_machine.s sub_0812F794_jp
 0812f7a4 slot_machine.s sub_0812F7A4_jp
 0812f7d0 slot_machine.s sub_0812F7D0_jp
@@ -13342,7 +13338,6 @@ battle_dome.s
 08195538 battle_dome.s CopyDomeBrainTrainerName
 battle_palace.s
 08195560 battle_palace.s CallBattlePalaceFunction
-08195574 battle_palace.s sub_08195574_jp
 08195580 battle_palace.s sub_08195580_jp
 08195638 battle_palace.s sub_08195638_jp
 081956e4 battle_palace.s sub_081956E4_jp
@@ -13666,7 +13661,6 @@ apprentice.s
 081a06b0 apprentice.s RemoveAndHideWindow
 081a06cc apprentice.s CreateChooseAnswerTask
 081a0724 apprentice.s CallApprenticeFunction
-081a0738 apprentice.s sub_081A0738_jp
 081a0744 apprentice.s Script_ResetPlayerApprentice
 081a0804 apprentice.s Script_IsPlayersApprenticeActive
 081a082c apprentice.s Script_CreateApprenticeMenu
@@ -13700,7 +13694,6 @@ apprentice.s
 081a1604 apprentice.s sub_081A1604_jp
 frontier_util.s
 081a1628 frontier_util.s CallFrontierUtilFunc
-081a163c frontier_util.s sub_081A163C_jp
 081a1648 frontier_util.s sub_081A1648_jp
 081a16d8 frontier_util.s sub_081A16D8_jp
 081a1810 frontier_util.s sub_081A1810_jp
@@ -13792,7 +13785,6 @@ frontier_util.s
 081a4d98 frontier_util.s CopyFrontierBrainText
 battle_arena.s
 081a4e28 battle_arena.s CallBattleArenaFunction
-081a4e3c battle_arena.s sub_081A4E3C_jp
 081a4e48 battle_arena.s BattleArena_ShowJudgmentWindow
 081a5148 battle_arena.s ShowJudgmentSprite
 081a5288 battle_arena.s SpriteCb_JudgmentIcon
@@ -13903,7 +13895,6 @@ mossdeep_gym.s
 081a8b14 mossdeep_gym.s sub_081A8B14
 battle_pyramid.s
 081a8bfc battle_pyramid.s CallBattlePyramidFunction
-081a8c10 battle_pyramid.s sub_081A8C10_jp
 081a8c1c battle_pyramid.s InitPyramidChallenge
 081a8cb8 battle_pyramid.s GetBattlePyramidData
 081a8dc8 battle_pyramid.s SetBattlePyramidData
@@ -15282,7 +15273,6 @@ pokenav_unk_4.s
 081cd534 pokenav_unk_4.s OpenConditionGraphMenu
 081cd58c pokenav_unk_4.s CreateConditionGraphMenuLoopedTask
 081cd5c4 pokenav_unk_4.s IsConditionGraphMenuLoopedTaskActive
-081cd5d8 pokenav_unk_4.s sub_081CD5D8
 081cd5e0 pokenav_unk_4.s GetConditionGraphMenuLoopedTaskActive
 081cd5f4 pokenav_unk_4.s LoopedTask_OpenConditionGraphMenu
 081cda30 pokenav_unk_4.s LoopedTask_ExitConditionGraphMenu
@@ -15599,7 +15589,7 @@ ereader_screen.s
 081d4694 ereader_screen.s task_add_00_ereader
 081d46dc ereader_screen.s sub_081D46DC_jp
 081d46e4 ereader_screen.s sub_081D46E4_jp
-081d4704 ereader_screen.s sub_081D4704_jp
+081d4704 ereader_screen.s Task_EReader
 trainer_hill.s
 081d4b14 trainer_hill.s CallTrainerHillFunction
 081d4b3c trainer_hill.s ResetTrainerHillResults

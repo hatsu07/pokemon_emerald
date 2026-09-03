@@ -1099,16 +1099,14 @@ sub_081126A0: @ 0x081126A0
 	ldr r2, _081126C4
 	str r2, [r1]
 	bl _call_via_r2
-	thumb_func_end sub_081126A0
 
-	thumb_func_start sub_081126BC
-sub_081126BC: @ 0x081126BC
+
 	pop {r0}
 	bx r0
 	.align 2, 0
 _081126C0: .4byte 0x03005B60
 _081126C4: .4byte 0x081126C9
-	thumb_func_end sub_081126BC
+	thumb_func_end sub_081126A0
 
 	thumb_func_start AnimTask_SpiteTargetShadow_Step1
 AnimTask_SpiteTargetShadow_Step1: @ 0x081126C8

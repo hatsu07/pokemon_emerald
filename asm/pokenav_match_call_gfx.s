@@ -5748,14 +5748,12 @@ IsConditionGraphMenuLoopedTaskActive: @ 0x081CD5C4
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r1}
-	thumb_func_end IsConditionGraphMenuLoopedTaskActive
 
-	thumb_func_start sub_081CD5D8
-sub_081CD5D8: @ 0x081CD5D8
+
 	bx r1
 	.align 2, 0
 _081CD5DC: .4byte 0x00001810
-	thumb_func_end sub_081CD5D8
+	thumb_func_end IsConditionGraphMenuLoopedTaskActive
 
 	thumb_func_start GetConditionGraphMenuLoopedTaskActive
 GetConditionGraphMenuLoopedTaskActive: @ 0x081CD5E0
