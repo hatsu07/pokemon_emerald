@@ -1551,21 +1551,21 @@ gText_BattleWallyName: @ 0x085ABC7E
 	.if (. - gText_BattleWallyName) < 0x4
 	.space 0x4 - (. - gText_BattleWallyName)
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085ABC82: battle_bg.s: sub_08035AA0
+	@ pret/pokeemerald-jp direct xref for 0x085ABC82: battle_bg.s: PrintLinkBattleVsScreenText
 	.globl gBattleBgData_085ABC82
 gBattleBgData_085ABC82: @ 0x085ABC82
 	@ analyzed canonical ROM range 0x085ABC82-0x085ABC87
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0xFC, 0x02, 0x00, 0x06, 0x11, 0xFF
-	@ pret/pokeemerald-jp direct xref for 0x085ABC88: battle_bg.s: sub_08035AA0
+	@ pret/pokeemerald-jp direct xref for 0x085ABC88: battle_bg.s: PrintLinkBattleVsScreenText
 	.globl gBattleBgData_085ABC88
 gBattleBgData_085ABC88: @ 0x085ABC88
 	@ analyzed canonical ROM range 0x085ABC88-0x085ABC8D
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0xFC, 0x02, 0x00, 0x1F, 0x09, 0xFF
-	@ pret/pokeemerald-jp direct xref for 0x085ABC8E: battle_bg.s: sub_08035AA0
+	@ pret/pokeemerald-jp direct xref for 0x085ABC8E: battle_bg.s: PrintLinkBattleVsScreenText
 	.globl gBattleBgData_085ABC8E
 gBattleBgData_085ABC8E: @ 0x085ABC8E
 	@ analyzed canonical ROM range 0x085ABC8E-0x085ABC95

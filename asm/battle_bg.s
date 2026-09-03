@@ -670,8 +670,8 @@ _08035A98: .4byte 0x03005B60
 _08035A9C: .4byte 0x00006001
 	thumb_func_end DrawLinkBattleParticipantPokeballs
 
-	thumb_func_start sub_08035AA0
-sub_08035AA0: @ 0x08035AA0
+	thumb_func_start PrintLinkBattleVsScreenText
+PrintLinkBattleVsScreenText: @ 0x08035AA0
 	push {lr}
 	ldr r0, _08035AB4
 	ldrb r2, [r0]
@@ -810,7 +810,7 @@ _08035BBC:
 	.align 2, 0
 _08035BC0: .4byte gBattleBgData_085ABC82
 _08035BC4: .4byte gBattleBgData_085ABC88
-	thumb_func_end sub_08035AA0
+	thumb_func_end PrintLinkBattleVsScreenText
 
 	thumb_func_start InitLinkBattleVsScreen
 InitLinkBattleVsScreen: @ 0x08035BC8
@@ -1190,7 +1190,7 @@ _08035ED4:
 	ldrsh r0, [r1, r3]
 	cmp r0, #0
 	beq _08035EE0
-	bl sub_08035AA0
+	bl PrintLinkBattleVsScreenText
 _08035EE0:
 	movs r0, #0x78
 	bl PlaySE

@@ -1799,7 +1799,7 @@ battle_bg.s
 080355c8 battle_bg.s DrawMainBattleBackground
 080358f8 battle_bg.s LoadBattleTextboxAndBackground
 08035938 battle_bg.s sub_08035938_jp
-08035aa0 battle_bg.s sub_08035AA0_jp
+08035aa0 battle_bg.s PrintLinkBattleVsScreenText
 08035bc8 battle_bg.s sub_08035BC8
 08035fb8 battle_bg.s DrawBattleEntryBackground
 08036224 battle_bg.s LoadChosenBattleElement
