@@ -5500,7 +5500,7 @@ _0809B508:
 	.align 2, 0
 _0809B510: .4byte 0x02036FF0
 _0809B514: .4byte 0x03005B50
-_0809B518: .4byte 0x080980BD
+_0809B518: .4byte IsFreezeForApproachingTrainersFinished + 1
 	thumb_func_end ScrCmd_cmdD9
 
 	thumb_func_start ScrCmd_setmonobedient

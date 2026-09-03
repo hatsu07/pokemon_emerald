@@ -11073,7 +11073,7 @@ HandleCancelActivity: @ 0x08017C48
 	adds r4, r0, #0
 	bl UR_ClearBg0
 	bl ScriptContext2_Disable
-	bl sub_08097EAC
+	bl ReleaseSelectedObjectAndPlayer
 	ldr r1, _08017C80
 	movs r0, #0
 	strb r0, [r1]

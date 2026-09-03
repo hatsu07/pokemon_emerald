@@ -4832,12 +4832,12 @@ event_obj_lock.s
 08097e04 event_obj_lock.s sub_08097E04_jp
 08097e28 event_obj_lock.s LockSelectedEventObject
 08097e7c event_obj_lock.s ScriptUnfreezeEventObjects
-08097eac event_obj_lock.s sub_08097EAC_jp
-08097efc event_obj_lock.s sub_08097EFC_jp
-08097f24 event_obj_lock.s sub_08097F24_jp
+08097eac event_obj_lock.s ReleaseSelectedObjectAndPlayer
+08097efc event_obj_lock.s Special_FaceSelectedObjectToPlayer
+08097f24 event_obj_lock.s Special_ClearSelectedObjectHeldMovement
 08097f44 event_obj_lock.s sub_08097F44_jp
 08097fb8 event_obj_lock.s sub_08097FB8_jp
-080980bc event_obj_lock.s sub_080980BC_jp
+080980bc event_obj_lock.s IsFreezeForApproachingTrainersFinished
 text_window.s
 080980e0 text_window.s GetWindowFrameTilesPal
 08098104 text_window.s LoadMessageBoxGfx

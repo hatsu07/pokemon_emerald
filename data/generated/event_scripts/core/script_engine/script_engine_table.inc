@@ -559,8 +559,8 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x123, LeadMonHasEffortRibbon
 	script_special_handler 0x124, GiveLeadMonEffortRibbon
 	script_special_handler 0x125, Special_AreLeadMonEVsMaxedOut
-	script_special_handler 0x126, sub_08097EFC
-	script_special_handler 0x127, sub_08097F24
+	script_special_handler 0x126, Special_FaceSelectedObjectToPlayer
+	script_special_handler 0x127, Special_ClearSelectedObjectHeldMovement
 	script_special_handler 0x128, InitRoamer
 	script_special_handler 0x129, TryUpdateRusturfTunnelState
 	script_special_handler 0x12A, IsGrassTypeInParty

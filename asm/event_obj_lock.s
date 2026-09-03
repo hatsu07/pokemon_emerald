@@ -222,8 +222,8 @@ ScriptUnfreezeEventObjects: @ 0x08097E7C
 _08097EA8: .4byte 0x02036FF0
 	thumb_func_end ScriptUnfreezeEventObjects
 
-	thumb_func_start sub_08097EAC
-sub_08097EAC: @ 0x08097EAC
+	thumb_func_start ReleaseSelectedObjectAndPlayer
+ReleaseSelectedObjectAndPlayer: @ 0x08097EAC
 	push {r4, lr}
 	ldr r4, _08097EF4
 	ldr r0, _08097EF8
@@ -259,10 +259,10 @@ _08097ECA:
 	.align 2, 0
 _08097EF4: .4byte 0x02036FF0
 _08097EF8: .4byte 0x03005B50
-	thumb_func_end sub_08097EAC
+	thumb_func_end ReleaseSelectedObjectAndPlayer
 
-	thumb_func_start sub_08097EFC
-sub_08097EFC: @ 0x08097EFC
+	thumb_func_start Special_FaceSelectedObjectToPlayer
+Special_FaceSelectedObjectToPlayer: @ 0x08097EFC
 	push {lr}
 	ldr r0, _08097F18
 	ldrb r1, [r0]
@@ -280,10 +280,10 @@ sub_08097EFC: @ 0x08097EFC
 _08097F18: .4byte 0x03005B50
 _08097F1C: .4byte 0x02036FF0
 _08097F20: .4byte 0x02037294
-	thumb_func_end sub_08097EFC
+	thumb_func_end Special_FaceSelectedObjectToPlayer
 
-	thumb_func_start sub_08097F24
-sub_08097F24: @ 0x08097F24
+	thumb_func_start Special_ClearSelectedObjectHeldMovement
+Special_ClearSelectedObjectHeldMovement: @ 0x08097F24
 	push {lr}
 	ldr r0, _08097F3C
 	ldrb r1, [r0]
@@ -298,7 +298,7 @@ sub_08097F24: @ 0x08097F24
 	.align 2, 0
 _08097F3C: .4byte 0x03005B50
 _08097F40: .4byte 0x02036FF0
-	thumb_func_end sub_08097F24
+	thumb_func_end Special_ClearSelectedObjectHeldMovement
 
 	thumb_func_start Task_FreezeObjectAndPlayer
 Task_FreezeObjectAndPlayer: @ 0x08097F44
@@ -481,8 +481,8 @@ _080980B4: .4byte 0x03005B60
 _080980B8: .4byte 0x02036FF0
 	thumb_func_end FreezeForApproachingTrainers
 
-	thumb_func_start sub_080980BC
-sub_080980BC: @ 0x080980BC
+	thumb_func_start IsFreezeForApproachingTrainersFinished
+IsFreezeForApproachingTrainersFinished: @ 0x080980BC
 	push {lr}
 	ldr r0, _080980D4
 	bl FuncIsActiveTask
@@ -500,5 +500,4 @@ _080980DA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080980BC
-
+	thumb_func_end IsFreezeForApproachingTrainersFinished
