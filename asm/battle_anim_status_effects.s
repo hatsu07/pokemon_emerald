@@ -941,8 +941,8 @@ Task_DoStatusAnimation: @ 0x080A9C7C
 	ldr r0, _080A9CC8
 	thumb_func_end Task_DoStatusAnimation
 
-	thumb_func_start sub_080A9C8C
-sub_080A9C8C: @ 0x080A9C8C
+	thumb_func_start Task_DoStatusAnimation_CheckDone
+Task_DoStatusAnimation_CheckDone: @ 0x080A9C8C
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A9CBE
@@ -976,5 +976,4 @@ _080A9CC4: .4byte 0x02038098
 _080A9CC8: .4byte 0x0203809D
 _080A9CCC: .4byte 0x02024174
 _080A9CD0: .4byte 0x03005B60
-	thumb_func_end sub_080A9C8C
-
+	thumb_func_end Task_DoStatusAnimation_CheckDone

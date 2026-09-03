@@ -5763,7 +5763,7 @@ battle_anim_status_effects.s
 080a9a54 battle_anim_status_effects.s AnimTask_StatsChange
 080a9c2c battle_anim_status_effects.s LaunchStatusAnimation
 080a9c7c battle_anim_status_effects.s Task_DoStatusAnimation
-080a9c8c battle_anim_status_effects.s sub_080A9C8C
+080a9c8c battle_anim_status_effects.s Task_DoStatusAnimation_CheckDone
 title_screen.s
 080a9cd4 title_screen.s SpriteCB_VersionBannerLeft
 080a9d3c title_screen.s SpriteCB_VersionBannerRight
