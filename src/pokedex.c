@@ -3357,3 +3357,240 @@ static void SpriteCB_SlideCaughtMonToCenter(struct Sprite *sprite)
     if (sprite->y > 0x50)
         sprite->y--;
 }
+struct PokedexFlagSaveBlock2View
+{
+    u8 pad0000[0x28];
+    u8 owned[NUM_DEX_FLAG_BYTES];
+    u8 seen[NUM_DEX_FLAG_BYTES];
+};
+
+struct PokedexFlagSaveBlock1View
+{
+    u8 pad0000[0x988];
+    u8 seen1[NUM_DEX_FLAG_BYTES];
+    u8 pad09BC[0x3B24 - 0x988 - NUM_DEX_FLAG_BYTES];
+    u8 seen2[NUM_DEX_FLAG_BYTES];
+};
+
+#define POKEDEX_FLAG_SAVE2_PTR ((struct PokedexFlagSaveBlock2View *)gSaveBlock2Ptr)
+#define POKEDEX_FLAG_SAVE1_PTR ((struct PokedexFlagSaveBlock1View *)gSaveBlock1Ptr)
+
+#define JP_KANTO_DEX_COUNT 151
+#define JP_HOENN_DEX_COUNT 202
+#define JP_JOHTO_DEX_COUNT 251
+#define JP_NATIONAL_DEX_COUNT 386
+
+const u8 *sub_080BFB68(u16 dexNum)
+{
+    return gPokedexEntriesJP[dexNum].categoryName;
+}
+
+u16 GetPokedexHeightWeight(u16 dexNum, u8 data)
+{
+    register const struct PokedexEntryJP *base __asm__("r0");
+
+    switch (data)
+    {
+    case 0:
+        base = (const struct PokedexEntryJP *)0x0854069C;
+        __asm__ volatile("" : "+r"(base));
+        return base[dexNum].height;
+    case 1:
+        base = (const struct PokedexEntryJP *)0x0854069C;
+        __asm__ volatile("" : "+r"(base));
+        return base[dexNum].weight;
+    default:
+        return 1;
+    }
+}
+
+u8 GetSetPokedexFlag(u16 nationalDexNo, u8 caseID)
+{
+    u8 index;
+    u8 bit;
+    u8 mask;
+    s8 retVal;
+
+    nationalDexNo--;
+    index = nationalDexNo / 8;
+    bit = nationalDexNo % 8;
+    mask = 1 << bit;
+    retVal = 0;
+
+    switch (caseID)
+    {
+    case 0:
+        if (POKEDEX_FLAG_SAVE2_PTR->seen[index] & mask)
+        {
+            if ((POKEDEX_FLAG_SAVE2_PTR->seen[index] & mask) == (POKEDEX_FLAG_SAVE1_PTR->seen1[index] & mask)
+             && (POKEDEX_FLAG_SAVE2_PTR->seen[index] & mask) == (POKEDEX_FLAG_SAVE1_PTR->seen2[index] & mask))
+            {
+                retVal = 1;
+            }
+            else
+            {
+                POKEDEX_FLAG_SAVE2_PTR->seen[index] &= ~mask;
+                POKEDEX_FLAG_SAVE1_PTR->seen1[index] &= ~mask;
+                POKEDEX_FLAG_SAVE1_PTR->seen2[index] &= ~mask;
+                retVal = 0;
+            }
+        }
+        break;
+    case 1:
+        if (POKEDEX_FLAG_SAVE2_PTR->owned[index] & mask)
+        {
+            if ((POKEDEX_FLAG_SAVE2_PTR->owned[index] & mask) == (POKEDEX_FLAG_SAVE2_PTR->seen[index] & mask)
+             && (POKEDEX_FLAG_SAVE2_PTR->owned[index] & mask) == (POKEDEX_FLAG_SAVE1_PTR->seen1[index] & mask)
+             && (POKEDEX_FLAG_SAVE2_PTR->owned[index] & mask) == (POKEDEX_FLAG_SAVE1_PTR->seen2[index] & mask))
+            {
+                retVal = 1;
+            }
+            else
+            {
+                POKEDEX_FLAG_SAVE2_PTR->owned[index] &= ~mask;
+                POKEDEX_FLAG_SAVE2_PTR->seen[index] &= ~mask;
+                POKEDEX_FLAG_SAVE1_PTR->seen1[index] &= ~mask;
+                POKEDEX_FLAG_SAVE1_PTR->seen2[index] &= ~mask;
+                retVal = 0;
+            }
+        }
+        break;
+    case 2:
+        POKEDEX_FLAG_SAVE2_PTR->seen[index] |= mask;
+        POKEDEX_FLAG_SAVE1_PTR->seen1[index] |= mask;
+        POKEDEX_FLAG_SAVE1_PTR->seen2[index] |= mask;
+        break;
+    case 3:
+        POKEDEX_FLAG_SAVE2_PTR->owned[index] |= mask;
+        break;
+    }
+
+    return retVal;
+}
+
+u16 GetNationalPokedexCount(u8 caseID)
+{
+    u16 count = 0;
+    u16 i;
+
+    for (i = 0; i < JP_NATIONAL_DEX_COUNT; i++)
+    {
+        switch (caseID)
+        {
+        case 0:
+            if (GetSetPokedexFlag(i + 1, 0))
+                count++;
+            break;
+        case 1:
+            if (GetSetPokedexFlag(i + 1, 1))
+                count++;
+            break;
+        }
+    }
+
+    return count;
+}
+
+u16 GetHoennPokedexCount(u8 caseID)
+{
+    u16 count = 0;
+    u16 i;
+
+    for (i = 0; i < JP_HOENN_DEX_COUNT; i++)
+    {
+        switch (caseID)
+        {
+        case 0:
+            if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(i + 1), 0))
+                count++;
+            break;
+        case 1:
+            if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(i + 1), 1))
+                count++;
+            break;
+        }
+    }
+
+    return count;
+}
+
+u16 GetKantoPokedexCount(u8 caseID)
+{
+    u16 count = 0;
+    u16 i;
+
+    for (i = 0; i < JP_KANTO_DEX_COUNT; i++)
+    {
+        switch (caseID)
+        {
+        case 0:
+            if (GetSetPokedexFlag(i + 1, 0))
+                count++;
+            break;
+        case 1:
+            if (GetSetPokedexFlag(i + 1, 1))
+                count++;
+            break;
+        }
+    }
+
+    return count;
+}
+
+u16 HasAllHoennMons(void)
+{
+    u16 i;
+
+    for (i = 0; i < JP_HOENN_DEX_COUNT - 2; i++)
+    {
+        if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(i + 1), 1))
+            return 0;
+    }
+
+    return 1;
+}
+
+u8 HasAllKantoMons(void)
+{
+    u16 i;
+
+    for (i = 0; i < JP_KANTO_DEX_COUNT - 1; i++)
+    {
+        if (!GetSetPokedexFlag(i + 1, 1))
+            return 0;
+    }
+
+    return 1;
+}
+
+u16 HasAllMons(void)
+{
+    u16 i;
+
+    for (i = 0; i < JP_KANTO_DEX_COUNT - 1; i++)
+    {
+        if (!GetSetPokedexFlag(i + 1, 1))
+            return 0;
+    }
+
+    for (i = JP_KANTO_DEX_COUNT; i < JP_JOHTO_DEX_COUNT - 3; i++)
+    {
+        if (!GetSetPokedexFlag(i + 1, 1))
+            return 0;
+    }
+
+    for (i = JP_JOHTO_DEX_COUNT; i < JP_NATIONAL_DEX_COUNT - 2; i++)
+    {
+        if (!GetSetPokedexFlag(i + 1, 1))
+            return 0;
+    }
+
+    return 1;
+}
+
+#undef JP_KANTO_DEX_COUNT
+#undef JP_HOENN_DEX_COUNT
+#undef JP_JOHTO_DEX_COUNT
+#undef JP_NATIONAL_DEX_COUNT
+#undef POKEDEX_FLAG_SAVE2_PTR
+#undef POKEDEX_FLAG_SAVE1_PTR
