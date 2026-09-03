@@ -3850,3 +3850,135 @@ u16 CreateSizeScreenTrainerPic(u16 trainerPicId, s16 x, s16 y, s8 paletteSlot)
         paletteSlot,
         0xFFFF);
 }
+
+extern const u8 gPokedexData_0854410C[][4];
+
+struct PokedexSearchBaseStatsView
+{
+    u8 pad00[6];
+    u8 types[2];
+    u8 pad08[17];
+    u8 bodyColor:7;
+    u8 noFlip:1;
+    u8 pad1A[2];
+};
+
+extern const struct PokedexSearchBaseStatsView gSpeciesInfo[];
+
+int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, u8 bodyColor, u8 type1, u8 type2)
+{
+    u16 species;
+    u16 i;
+    u16 resultsCount;
+    u8 types[2];
+
+    CreatePokedexList(dexMode, order);
+
+    for (i = 0, resultsCount = 0; i < NATIONAL_DEX_COUNT; i++)
+    {
+        if (sPokedexView->pokedexList[i].seen)
+        {
+            sPokedexView->pokedexList[resultsCount] = sPokedexView->pokedexList[i];
+            resultsCount++;
+        }
+    }
+    sPokedexView->pokemonListCount = resultsCount;
+
+    if (abcGroup != 0xFF)
+    {
+        for (i = 0, resultsCount = 0; i < sPokedexView->pokemonListCount; i++)
+        {
+            u8 firstLetter;
+
+            species = NationalPokedexNumToSpecies(sPokedexView->pokedexList[i].dexNum);
+            firstLetter = gSpeciesNames[species][0];
+
+            if ((firstLetter >= gPokedexData_0854410C[abcGroup][0]
+              && firstLetter < gPokedexData_0854410C[abcGroup][0]
+                             + gPokedexData_0854410C[abcGroup][1])
+             || (firstLetter >= gPokedexData_0854410C[abcGroup][2]
+              && firstLetter < gPokedexData_0854410C[abcGroup][2]
+                             + gPokedexData_0854410C[abcGroup][3]))
+            {
+                sPokedexView->pokedexList[resultsCount] = sPokedexView->pokedexList[i];
+                resultsCount++;
+            }
+        }
+        sPokedexView->pokemonListCount = resultsCount;
+    }
+
+    if (bodyColor != 0xFF)
+    {
+        for (i = 0, resultsCount = 0; i < sPokedexView->pokemonListCount; i++)
+        {
+            species = NationalPokedexNumToSpecies(sPokedexView->pokedexList[i].dexNum);
+
+            if (bodyColor == gSpeciesInfo[species].bodyColor)
+            {
+                sPokedexView->pokedexList[resultsCount] = sPokedexView->pokedexList[i];
+                resultsCount++;
+            }
+        }
+        sPokedexView->pokemonListCount = resultsCount;
+    }
+
+    if (type1 != 0xFF || type2 != 0xFF)
+    {
+        if (type1 == 0xFF)
+        {
+            type1 = type2;
+            type2 = 0xFF;
+        }
+
+        if (type2 == 0xFF)
+        {
+            for (i = 0, resultsCount = 0; i < sPokedexView->pokemonListCount; i++)
+            {
+                if (sPokedexView->pokedexList[i].owned)
+                {
+                    species = NationalPokedexNumToSpecies(sPokedexView->pokedexList[i].dexNum);
+
+                    types[0] = gSpeciesInfo[species].types[0];
+                    types[1] = gSpeciesInfo[species].types[1];
+                    if (types[0] == type1 || types[1] == type1)
+                    {
+                        sPokedexView->pokedexList[resultsCount] = sPokedexView->pokedexList[i];
+                        resultsCount++;
+                    }
+                }
+            }
+        }
+        else
+        {
+            for (i = 0, resultsCount = 0; i < sPokedexView->pokemonListCount; i++)
+            {
+                if (sPokedexView->pokedexList[i].owned)
+                {
+                    species = NationalPokedexNumToSpecies(sPokedexView->pokedexList[i].dexNum);
+
+                    types[0] = gSpeciesInfo[species].types[0];
+                    types[1] = gSpeciesInfo[species].types[1];
+                    if ((types[0] == type1 && types[1] == type2)
+                     || (types[0] == type2 && types[1] == type1))
+                    {
+                        sPokedexView->pokedexList[resultsCount] = sPokedexView->pokedexList[i];
+                        resultsCount++;
+                    }
+                }
+            }
+        }
+        sPokedexView->pokemonListCount = resultsCount;
+    }
+
+    if (sPokedexView->pokemonListCount != 0)
+    {
+        for (i = sPokedexView->pokemonListCount; i < NATIONAL_DEX_COUNT; i++)
+        {
+            sPokedexView->pokedexList[i].dexNum = 0xFFFF;
+            sPokedexView->pokedexList[i].seen = 0;
+            sPokedexView->pokedexList[i].owned = 0;
+        }
+    }
+
+    return resultsCount;
+}
