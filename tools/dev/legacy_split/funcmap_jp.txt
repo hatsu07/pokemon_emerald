@@ -5258,7 +5258,7 @@ reset_rtc_screen.s
 0809e860 reset_rtc_screen.s CB2_InitResetRtcScreen
 0809e920 reset_rtc_screen.s sub_0809E920_jp
 0809e968 reset_rtc_screen.s CB2_ResetRtcScreen
-0809e984 reset_rtc_screen.s sub_0809E984
+0809e984 reset_rtc_screen.s VBlankCB_ResetRtcScreen
 0809e998 reset_rtc_screen.s ShowMessage
 0809e9d0 reset_rtc_screen.s Task_ShowResetRtcPrompt
 0809ead8 reset_rtc_screen.s Task_ResetRtcScreen

@@ -938,7 +938,7 @@ _0809E8A2:
 _0809E908: .4byte 0x040000D4
 _0809E90C: .4byte 0x81000200
 _0809E910: .4byte 0x81000800
-_0809E914: .4byte 0x0809E985
+_0809E914: .4byte VBlankCB_ResetRtcScreen + 1
 _0809E918: .4byte 0x0809E969
 _0809E91C: .4byte 0x0809EAD9
 	thumb_func_end CB2_InitResetRtcScreen
@@ -985,8 +985,8 @@ CB2_ResetRtcScreen: @ 0x0809E968
 	.align 2, 0
 	thumb_func_end CB2_ResetRtcScreen
 
-	thumb_func_start sub_0809E984
-sub_0809E984: @ 0x0809E984
+	thumb_func_start VBlankCB_ResetRtcScreen
+VBlankCB_ResetRtcScreen: @ 0x0809E984
 	push {lr}
 	bl ProcessSpriteCopyRequests
 	bl LoadOam
@@ -994,7 +994,7 @@ sub_0809E984: @ 0x0809E984
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0809E984
+	thumb_func_end VBlankCB_ResetRtcScreen
 
 	thumb_func_start ShowMessage
 ShowMessage: @ 0x0809E998
@@ -1391,4 +1391,3 @@ _0809ECE8: .4byte 0x03002360
 _0809ECEC: .4byte 0x0000FFFF
 _0809ECF0: .4byte 0x02037C74
 	thumb_func_end Task_ResetRtcScreen
-
