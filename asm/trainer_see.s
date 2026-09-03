@@ -1632,8 +1632,8 @@ _080B3F58:
 _080B3F5C: .4byte 0x03005DF0
 	thumb_func_end GetChosenApproachingTrainerEventObjectId
 
-	thumb_func_start sub_080B3F60
-sub_080B3F60: @ 0x080B3F60
+	thumb_func_start StartTrainerFacePlayerScript
+StartTrainerFacePlayerScript: @ 0x080B3F60
 	push {lr}
 	ldr r0, _080B3FB0
 	ldrb r0, [r0]
@@ -1709,5 +1709,4 @@ _080B4000: .4byte 0x02037230
 _080B4004: .4byte 0x02036FF0
 _080B4008: .4byte 0x03005DE4
 _080B400C: .4byte 0x03005AEC
-	thumb_func_end sub_080B3F60
-
+	thumb_func_end StartTrainerFacePlayerScript

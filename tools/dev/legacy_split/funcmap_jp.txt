@@ -6216,7 +6216,7 @@ trainer_see.s
 080b3e7c trainer_see.s SpriteCB_TrainerIcons
 080b3f14 trainer_see.s GetCurrentApproachingTrainerEventObjectId
 080b3f38 trainer_see.s GetChosenApproachingTrainerEventObjectId
-080b3f60 trainer_see.s sub_080B3F60_jp
+080b3f60 trainer_see.s StartTrainerFacePlayerScript
 wild_encounter.s
 080b4010 wild_encounter.s DisableWildEncounters
 080b401c wild_encounter.s GetRoute119WaterTileNum

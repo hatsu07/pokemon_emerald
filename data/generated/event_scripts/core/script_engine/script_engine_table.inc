@@ -781,7 +781,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x201, GetBattlePyramidHint
 	script_special_handler 0x202, LoadLinkContestPlayerPalettes
 	script_special_handler 0x203, ShowTrainerHillRecords
-	script_special_handler 0x204, sub_080B3F60
+	script_special_handler 0x204, StartTrainerFacePlayerScript
 	script_special_handler 0x205, ResetHealLocationFromDewford
 	script_special_handler 0x206, sub_081B95B8
 	script_special_handler 0x207, CountPlayerNonEggMons
