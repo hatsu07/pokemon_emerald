@@ -15,7 +15,7 @@ struct SpriteWalkStub
     u8 flags;  // フラグ
     u8 pad2D[5];  // パディング
     s16 actionFuncId;  // アクション関数ID
-}
+};
 
 
 // 移動アニメーションを実行
