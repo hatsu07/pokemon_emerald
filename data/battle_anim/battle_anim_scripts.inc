@@ -4834,7 +4834,7 @@ Move_ICE_BEAM:
 	ba_loadspritegfx 0x279D
 	ba_createsprite 0x08572E58, ANIM_ATTACKER, 2, 1, 1, 0, 7, 0
 	ba_waitforvisualfinish
-	ba_createsoundtask sub_08158B94, 183, -64, 63, 4, 4, 0, 10
+	ba_createsoundtask SoundTask_LoopSEAdjustPanning, 183, -64, 63, 4, 4, 0, 10
 	ba_createsprite 0x08571710, ANIM_ATTACKER, 2, 20, 12, 0, 12, 20
 	ba_createsprite 0x08571710, ANIM_ATTACKER, 2, 20, -12, 0, -12, 20
 	ba_delay 1
@@ -4888,7 +4888,7 @@ Move_AURORA_BEAM:
 	ba_call BattleAnimScript_0827EE17
 	ba_call BattleAnimScript_0827EE17
 	ba_setarg 0x07, 0xFFFF
-	ba_createsoundtask sub_08158B94, 183, -64, 63, 3, 6, 0, 10
+	ba_createsoundtask SoundTask_LoopSEAdjustPanning, 183, -64, 63, 3, 6, 0, 10
 	ba_createvisualtask AnimTask_ShakeMon2, 5, 1, 2, 0, 40, 1
 	ba_call BattleAnimScript_0827EE17
 	ba_call BattleAnimScript_0827EE17
@@ -6533,7 +6533,7 @@ Move_PSYBEAM:
 	ba_loadspritegfx 0x27B3
 	ba_playsewithpan 0x00BD, SOUND_PAN_ATTACKER
 	ba_call BattleAnimScript_08286258
-	ba_createsoundtask sub_08158B94, 200, -64, 63, 3, 4, 0, 15
+	ba_createsoundtask SoundTask_LoopSEAdjustPanning, 200, -64, 63, 3, 4, 0, 15
 	ba_call BattleAnimScript_08281723
 	ba_call BattleAnimScript_08281723
 	ba_createvisualtask AnimTask_SwayMon, 5, 0, 6, 2048, 4, 1
@@ -6577,7 +6577,7 @@ Move_PSYWAVE:
 	ba_playsewithpan 0x00BD, SOUND_PAN_ATTACKER
 	ba_call BattleAnimScript_08286258
 	ba_createvisualtask AnimTask_StartSinAnimTimer, 5, 100
-	ba_createsoundtask sub_08158B94, 203, -64, 63, 2, 9, 0, 10
+	ba_createsoundtask SoundTask_LoopSEAdjustPanning, 203, -64, 63, 2, 9, 0, 10
 	ba_call BattleAnimScript_082817FC
 	ba_call BattleAnimScript_082817FC
 	ba_createvisualtask AnimTask_BlendColorCycle, 2, 4, 1, 4, 0, 12, 0x7E5F
@@ -6746,7 +6746,7 @@ Move_SHADOW_BALL:
 	ba_fadetobg BG_GHOST
 	ba_waitbgfadein
 	ba_delay 15
-	ba_createsoundtask sub_08158B94, 168, -64, 63, 5, 5, 0, 5
+	ba_createsoundtask SoundTask_LoopSEAdjustPanning, 168, -64, 63, 5, 5, 0, 5
 	ba_createsprite 0x0857293C, ANIM_TARGET, 2, 16, 16, 8
 	ba_waitforvisualfinish
 	ba_playsewithpan 0x009F, SOUND_PAN_TARGET
@@ -7386,7 +7386,7 @@ Move_TRI_ATTACK:
 	ba_delay 20
 	ba_playsewithpan 0x00DC, SOUND_PAN_ATTACKER
 	ba_delay 20
-	ba_createsoundtask sub_08158B94, 220, -64, 63, 5, 6, 0, 7
+	ba_createsoundtask SoundTask_LoopSEAdjustPanning, 220, -64, 63, 5, 6, 0, 7
 	ba_waitforvisualfinish
 	ba_createsprite 0x08572E58, ANIM_ATTACKER, 2, 1, 2, 0, 16, 0
 	ba_delay 16
@@ -7712,7 +7712,7 @@ Move_HYPER_BEAM:
 	ba_createvisualtask AnimTask_ShakeMon2, 2, 0, 1, 0, 4, 1
 	ba_waitforvisualfinish
 	ba_delay 30
-	ba_createsoundtask sub_08158B94, 247, -64, 63, 1, 15, 0, 5
+	ba_createsoundtask SoundTask_LoopSEAdjustPanning, 247, -64, 63, 1, 15, 0, 5
 	ba_createvisualtask AnimTask_ShakeMon, 2, 0, 0, 4, 50, 1
 	ba_createvisualtask AnimTask_FlashAnimTagWithColor, 2, 0x27A3, 1, 12, 31, 16, 0, 0
 	ba_call BattleAnimScript_08283428

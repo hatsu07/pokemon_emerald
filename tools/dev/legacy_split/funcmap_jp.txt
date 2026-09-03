@@ -11671,8 +11671,8 @@ battle_anim_sound_tasks.s
 08158a6c battle_anim_sound_tasks.s sub_08158A6C_jp
 08158ad4 battle_anim_sound_tasks.s sub_08158AD4_jp
 08158b40 battle_anim_sound_tasks.s sub_08158B40_jp
-08158b94 battle_anim_sound_tasks.s sub_08158B94_jp
-08158c28 battle_anim_sound_tasks.s sub_08158C28_jp
+08158b94 battle_anim_sound_tasks.s SoundTask_LoopSEAdjustPanning
+08158c28 battle_anim_sound_tasks.s SoundTask_LoopSEAdjustPanning_Return
 08158c44 battle_anim_sound_tasks.s sub_08158C44_jp
 08158cc8 battle_anim_sound_tasks.s SoundTask_PlayCryHighPitch
 08158dd8 battle_anim_sound_tasks.s SoundTask_PlayDoubleCry
@@ -11683,8 +11683,8 @@ battle_anim_sound_tasks.s
 0815914c battle_anim_sound_tasks.s sub_0815914C_jp
 08159180 battle_anim_sound_tasks.s sub_08159180_jp
 081591b4 battle_anim_sound_tasks.s sub_081591B4_jp
-0815922c battle_anim_sound_tasks.s sub_0815922C
-08159244 battle_anim_sound_tasks.s sub_08159244
+0815922c battle_anim_sound_tasks.s SoundTask_AdjustPanningVar_Return
+08159244 battle_anim_sound_tasks.s SoundTask_AdjustPanningVar_Step
 battle_controller_safari.s
 081592a4 battle_controller_safari.s SpriteCB_Null4
 081592a8 battle_controller_safari.s SetControllerToSafari

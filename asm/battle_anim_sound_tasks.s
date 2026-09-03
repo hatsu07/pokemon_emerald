@@ -154,8 +154,8 @@ _08158B88:
 _08158B90: .4byte 0x03005B60
 	thumb_func_end SoundTask_FireBlast_Step2
 
-	thumb_func_start sub_08158B94
-sub_08158B94: @ 0x08158B94
+	thumb_func_start SoundTask_LoopSEAdjustPanning
+SoundTask_LoopSEAdjustPanning: @ 0x08158B94
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -226,10 +226,10 @@ sub_08158B94: @ 0x08158B94
 	mov r0, r8
 	bl _call_via_r2
 	add sp, #4
-	thumb_func_end sub_08158B94
+	thumb_func_end SoundTask_LoopSEAdjustPanning
 
-	thumb_func_start sub_08158C28
-sub_08158C28: @ 0x08158C28
+	thumb_func_start SoundTask_LoopSEAdjustPanning_Return
+SoundTask_LoopSEAdjustPanning_Return: @ 0x08158C28
 	pop {r3, r4, r5}
 	mov r8, r3
 	mov sb, r4
@@ -241,7 +241,7 @@ sub_08158C28: @ 0x08158C28
 _08158C38: .4byte 0x020380BE
 _08158C3C: .4byte 0x03005B60
 _08158C40: .4byte 0x08158C45
-	thumb_func_end sub_08158C28
+	thumb_func_end SoundTask_LoopSEAdjustPanning_Return
 
 	thumb_func_start SoundTask_LoopSEAdjustPanning_Step
 SoundTask_LoopSEAdjustPanning_Step: @ 0x08158C44
@@ -1004,8 +1004,8 @@ SoundTask_AdjustPanningVar: @ 0x081591B4
 	pop {r3, r4}
 	thumb_func_end SoundTask_AdjustPanningVar
 
-	thumb_func_start sub_0815922C
-sub_0815922C: @ 0x0815922C
+	thumb_func_start SoundTask_AdjustPanningVar_Return
+SoundTask_AdjustPanningVar_Return: @ 0x0815922C
 	mov r8, r3
 	mov sb, r4
 	pop {r4, r5, r6}
@@ -1015,10 +1015,10 @@ sub_0815922C: @ 0x0815922C
 _08159238: .4byte 0x020380BE
 _0815923C: .4byte 0x03005B60
 _08159240: .4byte 0x08159245
-	thumb_func_end sub_0815922C
+	thumb_func_end SoundTask_AdjustPanningVar_Return
 
-	thumb_func_start sub_08159244
-sub_08159244: @ 0x08159244
+	thumb_func_start SoundTask_AdjustPanningVar_Step
+SoundTask_AdjustPanningVar_Step: @ 0x08159244
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1066,5 +1066,4 @@ _08159296:
 	.align 2, 0
 _0815929C: .4byte 0x03005B60
 _081592A0: .4byte 0x020380E0
-	thumb_func_end sub_08159244
-
+	thumb_func_end SoundTask_AdjustPanningVar_Step
