@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_08113808
-sub_08113808: @ 0x08113808
+	thumb_func_start AnimMonMoveCircular_Step
+AnimMonMoveCircular_Step: @ 0x08113808
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrh r0, [r5, #0x34]
@@ -88,7 +88,7 @@ _081138A4:
 	.align 2, 0
 _081138AC: .4byte 0x020205AC
 _081138B0: .4byte 0x080A6015
-	thumb_func_end sub_08113808
+	thumb_func_end AnimMonMoveCircular_Step
 
 	thumb_func_start AnimOutrageFlame
 AnimOutrageFlame: @ 0x081138B4
@@ -877,4 +877,3 @@ _08113EE0: .4byte 0x020380D6
 _08113EE4: .4byte AnimOverheatFlame_Step + 1
 _08113EE8: .4byte 0x02039DCC
 	thumb_func_end AnimOverheatFlame
-

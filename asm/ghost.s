@@ -3283,7 +3283,6 @@ AnimMonMoveCircular: @ 0x081137B0
 _081137F4: .4byte 0x02023E88
 _081137F8: .4byte 0x020380D6
 _081137FC: .4byte 0x020380BE
-_08113800: .4byte 0x08113809
+_08113800: .4byte AnimMonMoveCircular_Step + 1
 _08113804: .4byte 0x020205AC
 	thumb_func_end AnimMonMoveCircular
-

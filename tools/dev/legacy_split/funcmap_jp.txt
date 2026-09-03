@@ -9205,7 +9205,7 @@ ghost.s
 081136ec ghost.s sub_081136EC_jp
 081137b0 ghost.s sub_081137B0_jp
 dragon.s
-08113808 dragon.s sub_08113808_jp
+08113808 dragon.s AnimMonMoveCircular_Step
 081138b4 dragon.s sub_081138B4_jp
 08113950 dragon.s sub_08113950_jp
 08113a04 dragon.s sub_08113A04_jp
