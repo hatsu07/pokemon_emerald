@@ -12516,7 +12516,7 @@ lottery_corner.s
 081776a0 lottery_corner.s SetLotteryNumber
 081776c8 lottery_corner.s GetLotteryNumber
 081776f0 lottery_corner.s SetLotteryNumber16_Unused
-08177700 lottery_corner.s sub_08177700
+08177700 lottery_corner.s VBlankCB_Diploma
 08177714 lottery_corner.s CB2_ShowDiploma
 option_menu.s
 08177894 option_menu.s MainCB2

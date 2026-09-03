@@ -399,8 +399,8 @@ SetLotteryNumber16_Unused: @ 0x081776F0
 	.align 2, 0
 	thumb_func_end SetLotteryNumber16_Unused
 
-	thumb_func_start sub_08177700
-sub_08177700: @ 0x08177700
+	thumb_func_start VBlankCB_Diploma
+VBlankCB_Diploma: @ 0x08177700
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -408,7 +408,7 @@ sub_08177700: @ 0x08177700
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08177700
+	thumb_func_end VBlankCB_Diploma
 
 	thumb_func_start CB2_ShowDiploma
 CB2_ShowDiploma: @ 0x08177714
@@ -556,8 +556,7 @@ _08177878: .4byte gLotteryCornerData_085C7A34
 _0817787C: .4byte 0x0203B9BC
 _08177880: .4byte gLotteryCornerData_085C81B0
 _08177884: .4byte gLotteryCornerData_085C7A74
-_08177888: .4byte 0x08177701
+_08177888: .4byte VBlankCB_Diploma + 1
 _0817788C: .4byte 0x08177895
 _08177890: .4byte 0x081778AD
 	thumb_func_end CB2_ShowDiploma
-
