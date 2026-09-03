@@ -3489,7 +3489,7 @@ StartUnionRoomBattle: @ 0x08013D18
 	str r0, [r1, #8]
 	ldr r0, _08013D94
 	str r6, [r0]
-	bl GetFlavorRelationByPersonality
+	bl PlayBattleBGM
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0

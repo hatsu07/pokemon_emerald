@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x08591FEC: pokeblock.s: PokeblockGetGain; pokemon.s: GetMonFlavorRelation, sub_0806E30C
+	@ pret/pokeemerald-jp direct xref for 0x08591FEC: pokeblock.s: PokeblockGetGain; pokemon.s: GetMonFlavorRelation, GetFlavorRelationByPersonality
 	.globl gPokeblockFlavorCompatibilityTable
 gPokeblockFlavorCompatibilityTable: @ 0x08591FEC
 	@ s8 [NUM_NATURES][FLAVOR_COUNT]: Spicy, Dry, Sweet, Bitter, Sour.

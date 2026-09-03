@@ -10476,7 +10476,7 @@ _08044612:
 	adds r0, r2, r0
 	ldr r0, [r0]
 	movs r1, #0
-	bl sub_0806E30C
+	bl GetFlavorRelationByPersonality
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bge _08044630
@@ -10539,7 +10539,7 @@ _08044690:
 	adds r0, r1, r0
 	ldr r0, [r0]
 	movs r1, #1
-	bl sub_0806E30C
+	bl GetFlavorRelationByPersonality
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bge _080446AE
@@ -10604,7 +10604,7 @@ _0804470C:
 	adds r0, r5, r0
 	ldr r0, [r0]
 	movs r1, #2
-	bl sub_0806E30C
+	bl GetFlavorRelationByPersonality
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bge _0804473C
@@ -10679,7 +10679,7 @@ _080447A0:
 	adds r0, r2, r0
 	ldr r0, [r0]
 	movs r1, #3
-	bl sub_0806E30C
+	bl GetFlavorRelationByPersonality
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bge _080447D0
@@ -10754,7 +10754,7 @@ _08044832:
 	adds r0, r1, r0
 	ldr r0, [r0]
 	movs r1, #4
-	bl sub_0806E30C
+	bl GetFlavorRelationByPersonality
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bge _08044864

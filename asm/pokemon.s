@@ -8617,10 +8617,10 @@ GetTrainerNameFromId: @ 0x0806B9A4
 	ldr r3, [sp, #0x10]
 	bl BeginEvolutionScene
 	movs r0, #0
-	bl PlayBattleBGM
+	bl .LPokemonUseItemEffects_Epilogue
 _0806B9B4:
 	movs r0, #1
-	bl PlayBattleBGM
+	bl .LPokemonUseItemEffects_Epilogue
 _0806B9BA:
 	str r0, [sp, #0x24]
 _0806B9BC:
@@ -10405,10 +10405,7 @@ _0806C810:
 	bl PokemonUseItemEffects
 _0806C81E:
 	ldr r0, [sp, #0x20]
-	thumb_func_end PokemonUseItemEffects
-
-	thumb_func_start PlayBattleBGM
-PlayBattleBGM: @ 0x0806C820
+.LPokemonUseItemEffects_Epilogue: @ 0x0806C820
 	add sp, #0x44
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -10417,7 +10414,7 @@ PlayBattleBGM: @ 0x0806C820
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end PlayBattleBGM
+	thumb_func_end PokemonUseItemEffects
 
 	thumb_func_start HealStatusConditions
 HealStatusConditions: @ 0x0806C830
@@ -13711,8 +13708,8 @@ _0806E0D2:
 	.align 2, 0
 	thumb_func_end GetBattleBGM
 
-	thumb_func_start GetFlavorRelationByPersonality
-GetFlavorRelationByPersonality: @ 0x0806E0D8
+	thumb_func_start PlayBattleBGM
+PlayBattleBGM: @ 0x0806E0D8
 	push {lr}
 	bl ResetMapMusic
 	bl m4aMPlayAllStop
@@ -13723,7 +13720,7 @@ GetFlavorRelationByPersonality: @ 0x0806E0D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end GetFlavorRelationByPersonality
+	thumb_func_end PlayBattleBGM
 
 	thumb_func_start PlayMapChosenOrBattleBGM
 PlayMapChosenOrBattleBGM: @ 0x0806E0F4
@@ -14017,8 +14014,8 @@ GetMonFlavorRelation: @ 0x0806E2E4
 _0806E308: .4byte gPokeblockFlavorCompatibilityTable
 	thumb_func_end GetMonFlavorRelation
 
-	thumb_func_start sub_0806E30C
-sub_0806E30C: @ 0x0806E30C
+	thumb_func_start GetFlavorRelationByPersonality
+GetFlavorRelationByPersonality: @ 0x0806E30C
 	push {r4, lr}
 	lsls r4, r1, #0x18
 	lsrs r4, r4, #0x18
@@ -14037,7 +14034,7 @@ sub_0806E30C: @ 0x0806E30C
 	bx r1
 	.align 2, 0
 _0806E330: .4byte gPokeblockFlavorCompatibilityTable
-	thumb_func_end sub_0806E30C
+	thumb_func_end GetFlavorRelationByPersonality
 
 	thumb_func_start IsTradedMon
 IsTradedMon: @ 0x0806E334

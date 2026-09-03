@@ -1440,7 +1440,7 @@ CB2_GiveStarter: @ 0x080B0A44
 	movs r3, #0
 	bl ScriptGiveMon
 	bl ResetTasks
-	bl GetFlavorRelationByPersonality
+	bl PlayBattleBGM
 	ldr r0, _080B0A90
 	bl SetMainCallback2
 	movs r0, #0

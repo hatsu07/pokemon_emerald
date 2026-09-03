@@ -2709,7 +2709,6 @@ pokemon.s
 0806b7ec pokemon.s sub_0806B7EC
 0806b9a4 pokemon.s GetTrainerNameFromId
 0806b9c0 pokemon.s PokemonUseItemEffects
-0806c820 pokemon.s PlayBattleBGM
 0806c830 pokemon.s HealStatusConditions
 0806c8a0 pokemon.s GetItemEffectParamOffset
 0806c9e8 pokemon.s BufferStatRoseMessage
@@ -2750,7 +2749,7 @@ pokemon.s
 0806de8c pokemon.s IsSpeciesInHoennDex
 0806dea8 pokemon.s ClearBattleMonForms
 0806dec0 pokemon.s GetBattleBGM
-0806e0d8 pokemon.s GetFlavorRelationByPersonality
+0806e0d8 pokemon.s PlayBattleBGM
 0806e0f4 pokemon.s PlayMapChosenOrBattleBGM
 0806e120 pokemon.s CreateTask_PlayMapChosenOrBattleBGM
 0806e158 pokemon.s Task_PlayMapChosenOrBattleBGM_jp
@@ -2761,7 +2760,7 @@ pokemon.s
 0806e290 pokemon.s IsHMMove2
 0806e2cc pokemon.s IsMonSpriteNotFlipped
 0806e2e4 pokemon.s GetMonFlavorRelation_jp
-0806e30c pokemon.s sub_0806E30C_jp
+0806e30c pokemon.s GetFlavorRelationByPersonality
 0806e334 pokemon.s IsTradedMon
 0806e360 pokemon.s IsOtherTrainer
 0806e3b0 pokemon.s GiveMonInitialMoveset
