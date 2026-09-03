@@ -127,8 +127,7 @@ gBattleTransitionFrontierCirclesSymmetricSpiralInSeq_Funcs: @ 0x085FCAE4
 	.4byte CirclesSymmetricSpiralInSeq_CreateSprites @ CirclesSymmetricSpiralInSeq_CreateSprites
 	.4byte WaitForLogoCirclesAnim @ WaitForLogoCirclesAnim
 	.4byte FadeInCenterLogoCircle @ FadeInCenterLogoCircle
-	.4byte sub_081DAB78 @ CirclesSymmetricSpiralInSeq_End
+	.4byte CirclesSymmetricSpiralInSeq_End
 
 	@ Priority C: Mystery Event Enigma Berry result messages.
 	@ These are normal localized strings consumed by MEScrCmd_setenigmaberry.
-

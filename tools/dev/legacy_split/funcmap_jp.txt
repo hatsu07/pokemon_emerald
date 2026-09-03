@@ -15804,7 +15804,7 @@ unk_transition.s
 081daa74 unk_transition.s sub_081daa74
 081daaa8 unk_transition.s Phase2Task_41
 081daae0 unk_transition.s sub_081daae0 
-081dab78 unk_transition.s sub_081dab78 
+081dab78 unk_transition.s CirclesSymmetricSpiralInSeq_End
 libgcnmultiboot.s
 0828d2f8 libgcnmultiboot.s GameCubeMultiBoot_Hash
 0828d30c libgcnmultiboot.s sGameCubeMultiBoot_Main

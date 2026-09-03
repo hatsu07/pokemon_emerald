@@ -1618,8 +1618,8 @@ _081DAB66:
 	.align 2, 0
 	thumb_func_end CirclesSymmetricSpiralInSeq_CreateSprites
 
-	thumb_func_start sub_081DAB78
-sub_081DAB78: @ 0x081DAB78
+	thumb_func_start CirclesSymmetricSpiralInSeq_End
+CirclesSymmetricSpiralInSeq_End: @ 0x081DAB78
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081DABA4
@@ -1642,5 +1642,4 @@ _081DAB9C:
 	.align 2, 0
 _081DABA4: .4byte 0x02037C74
 _081DABA8: .4byte 0x081DAAA9
-	thumb_func_end sub_081DAB78
-
+	thumb_func_end CirclesSymmetricSpiralInSeq_End
