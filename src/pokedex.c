@@ -3779,3 +3779,74 @@ void RS_DrawFootprint(u16 offset, u16 tileNum)
     *(volatile u16 *)(0x06000272 + offset * 0x800) = 0xF000 + tileNum + 2;
     *(volatile u16 *)(0x06000274 + offset * 0x800) = 0xF000 + tileNum + 3;
 }
+extern u16 CreateMonPicSprite_HandleDeoxys(u16 species, u32 otId, u32 personality, bool8 isFrontPic, s16 x, s16 y, u8 paletteSlot, u16 paletteTag);
+extern u16 CreateTrainerPicSprite(u16 species, bool8 isFrontPic, s16 x, s16 y, u8 paletteSlot, u16 paletteTag);
+
+u16 GetNextPosition(u8 direction, u16 position, u16 min, u16 max)
+{
+    switch (direction)
+    {
+    case 1:
+        if (position > min)
+            position--;
+        break;
+    case 0:
+        if (position < max)
+            position++;
+        break;
+    case 3:
+        if (position > min)
+            position--;
+        else
+            position = max;
+        break;
+    case 2:
+        if (position < max)
+            position++;
+        else
+            position = min;
+        break;
+    }
+
+    return position;
+}
+
+u32 GetPokedexMonPersonality(u16 species)
+{
+    if (species == 201 || species == 308)
+    {
+        if (species == 201)
+            return gSaveBlock2Ptr->pokedex.unownPersonality;
+        else
+            return gSaveBlock2Ptr->pokedex.spindaPersonality;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+u16 CreateMonSpriteFromNationalDexNumber(u16 nationalNum, s16 x, s16 y, u16 paletteSlot)
+{
+    nationalNum = NationalPokedexNumToSpecies(nationalNum);
+    return CreateMonPicSprite_HandleDeoxys(
+        nationalNum,
+        8,
+        GetPokedexMonPersonality(nationalNum),
+        1,
+        x,
+        y,
+        paletteSlot,
+        0xFFFF);
+}
+
+u16 CreateSizeScreenTrainerPic(u16 trainerPicId, s16 x, s16 y, s8 paletteSlot)
+{
+    return CreateTrainerPicSprite(
+        trainerPicId,
+        1,
+        x,
+        y,
+        paletteSlot,
+        0xFFFF);
+}
