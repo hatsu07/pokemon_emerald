@@ -703,3 +703,13 @@ replace_linker_text_placement(
     "${SCANLINE_EFFECT_CORE_NEW_PLACEMENT}"
     "Batch771 scanline effect core")
 # END MATCHING AGBCC SCANLINE EFFECT CORE BATCH771
+
+# BEGIN MATCHING AGBCC POKEDEX FIRST17 LINKER LAYOUT BATCH784
+string(CONCAT POKEDEX_FIRST17_NEW_PLACEMENT
+    "${C_BUILD_DIR}/pokedex.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/pokedex.o(.text);")
+replace_linker_text_placement(
+    pokedex
+    "${POKEDEX_FIRST17_NEW_PLACEMENT}"
+    "Batch784 Pokedex first17")
+# END MATCHING AGBCC POKEDEX FIRST17 LINKER LAYOUT BATCH784
