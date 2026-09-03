@@ -1626,8 +1626,8 @@ _081787F4: .4byte 0x03005B60
 _081787F8: .4byte 0x0817850D
 	thumb_func_end Task_DisplayAnotherBerry
 
-	thumb_func_start sub_081787FC
-sub_081787FC: @ 0x081787FC
+	thumb_func_start VBlankCB_BerryTagScreen
+VBlankCB_BerryTagScreen: @ 0x081787FC
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -1635,7 +1635,7 @@ sub_081787FC: @ 0x081787FC
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081787FC
+	thumb_func_end VBlankCB_BerryTagScreen
 
 	thumb_func_start CheckLanguageMatch
 CheckLanguageMatch: @ 0x08178810
@@ -1728,7 +1728,7 @@ _081788DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081788E4: .4byte 0x081787FD
+_081788E4: .4byte VBlankCB_BerryTagScreen + 1
 _081788E8: .4byte gMysteryEventBgTemplates
 _081788EC: .4byte gMysteryEventWindowTemplates
 _081788F0: .4byte 0x08008FA1
@@ -2330,4 +2330,3 @@ BerryTagScreen_PrintMysteryMenuText: @ 0x08178D7C
 	bx r0
 	.align 2, 0
 	thumb_func_end BerryTagScreen_PrintMysteryMenuText
-
