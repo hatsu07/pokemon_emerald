@@ -8993,7 +8993,7 @@ electric.s
 0810bd6c electric.s sub_0810BD6C_jp
 0810bdac electric.s sub_0810BDAC_jp
 0810be64 electric.s sub_0810BE64_jp
-0810bed4 electric.s sub_0810BED4_jp
+0810bed4 electric.s AnimShockWaveLightningSprite_Step
 ice.s
 0810bf14 ice.s sub_0810BF14_jp
 0810c098 ice.s sub_0810C098_jp

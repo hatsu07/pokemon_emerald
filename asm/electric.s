@@ -2728,7 +2728,7 @@ _0810BEA8:
 	.align 2, 0
 _0810BEC0: .4byte gLightningSpriteTemplate
 _0810BEC4: .4byte 0x020205AC
-_0810BEC8: .4byte 0x0810BED5
+_0810BEC8: .4byte AnimShockWaveLightningSprite_Step + 1
 _0810BECC:
 	movs r0, #1
 _0810BECE:
@@ -2737,8 +2737,8 @@ _0810BECE:
 	bx r1
 	thumb_func_end CreateShockWaveLightningSprite
 
-	thumb_func_start sub_0810BED4
-sub_0810BED4: @ 0x0810BED4
+	thumb_func_start AnimShockWaveLightningSprite_Step
+AnimShockWaveLightningSprite_Step: @ 0x0810BED4
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x3f
@@ -2770,5 +2770,4 @@ _0810BF08:
 	bx r0
 	.align 2, 0
 _0810BF10: .4byte 0x03005B60
-	thumb_func_end sub_0810BED4
-
+	thumb_func_end AnimShockWaveLightningSprite_Step
