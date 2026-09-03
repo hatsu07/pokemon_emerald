@@ -142,13 +142,8 @@ IsMenuHandlerLoopedTaskActive: @ 0x081C916C
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r1}
-	thumb_func_end IsMenuHandlerLoopedTaskActive
-
-	thumb_func_start sub_081C917C
-sub_081C917C: @ 0x081C917C
 	bx r1
-	.align 2, 0
-	thumb_func_end sub_081C917C
+	thumb_func_end IsMenuHandlerLoopedTaskActive
 
 	thumb_func_start FreeMenuHandlerSubstruct2
 FreeMenuHandlerSubstruct2: @ 0x081C9180

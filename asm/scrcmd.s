@@ -95,13 +95,9 @@ ScrCmd_callnative: @ 0x08098CD4
 	bl ScriptReadWord
 	bl _call_via_r0
 	movs r0, #0
-	thumb_func_end ScrCmd_callnative
-
-	thumb_func_start sub_08098CE0
-sub_08098CE0: @ 0x08098CE0
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08098CE0
+	thumb_func_end ScrCmd_callnative
 
 	thumb_func_start ScrCmd_waitstate
 ScrCmd_waitstate: @ 0x08098CE4

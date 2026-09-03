@@ -804,13 +804,8 @@ IsRibbonsSummaryLoopedTaskActive: @ 0x081D0090
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r1}
-	thumb_func_end IsRibbonsSummaryLoopedTaskActive
-
-	thumb_func_start sub_081D00A0
-sub_081D00A0: @ 0x081D00A0
 	bx r1
-	.align 2, 0
-	thumb_func_end sub_081D00A0
+	thumb_func_end IsRibbonsSummaryLoopedTaskActive
 
 	thumb_func_start FreeRibbonsSummaryScreen2
 FreeRibbonsSummaryScreen2: @ 0x081D00A4

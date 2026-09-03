@@ -4899,7 +4899,6 @@ scrcmd.s
 08098ca0 scrcmd.s ScrCmd_specialvar
 08098cc8 scrcmd.s ScrCmd_cmdDA
 08098cd4 scrcmd.s ScrCmd_callnative
-08098ce0 scrcmd.s sub_08098CE0_jp
 08098ce4 scrcmd.s ScrCmd_waitstate
 08098cf0 scrcmd.s ScrCmd_goto
 08098d08 scrcmd.s ScrCmd_return
@@ -15066,7 +15065,6 @@ pokenav_unk_2.s
 081c9104 pokenav_unk_2.s sub_081C9104_jp
 081c913c pokenav_unk_2.s sub_081C913C_jp
 081c916c pokenav_unk_2.s sub_081C916C_jp
-081c917c pokenav_unk_2.s sub_081C917C_jp
 081c9180 pokenav_unk_2.s sub_081C9180_jp
 081c91a8 pokenav_unk_2.s sub_081C91A8_jp
 081c91bc pokenav_unk_2.s sub_081C91BC_jp
@@ -15151,7 +15149,6 @@ pokenav_unk_4.s
 081caa04 pokenav_unk_4.s sub_081CAA04_jp
 081caa40 pokenav_unk_4.s sub_081CAA40_jp
 081caa70 pokenav_unk_4.s sub_081CAA70_jp
-081caa80 pokenav_unk_4.s sub_081CAA80_jp
 081caa84 pokenav_unk_4.s sub_081CAA84_jp
 081caab4 pokenav_unk_4.s sub_081CAAB4_jp
 081caac8 pokenav_unk_4.s sub_081CAAC8_jp
@@ -15223,7 +15220,6 @@ pokenav_unk_4.s
 081cbd48 pokenav_unk_4.s OpenPokenavRegionMap
 081cbd80 pokenav_unk_4.s CreateRegionMapLoopedTask
 081cbdb0 pokenav_unk_4.s IsRegionMapLoopedTaskActive
-081cbdc0 pokenav_unk_4.s sub_081CBDC0
 081cbdc4 pokenav_unk_4.s FreeRegionMapSubstruct2
 081cbdf8 pokenav_unk_4.s VBlankCB_RegionMap
 081cbe10 pokenav_unk_4.s GetRegionMapCurrentLoopedTaskActive
@@ -15335,7 +15331,6 @@ pokenav_unk_4.s
 081cea9c pokenav_unk_4.s OpenConditionSearchListFromGraph
 081cead4 pokenav_unk_4.s CreateSearchResultsLoopedTask
 081ceb04 pokenav_unk_4.s IsSearchResultLoopedTaskActive
-081ceb14 pokenav_unk_4.s sub_081CEB14
 081ceb18 pokenav_unk_4.s GetSearchResultCurrentLoopedTaskActive
 081ceb2c pokenav_unk_4.s FreeSearchResultSubstruct2
 081ceb4c pokenav_unk_4.s LoopedTask_OpenConditionSearchResults
@@ -15372,7 +15367,6 @@ pokenav_unk_4.s
 081cf4dc pokenav_unk_4.s OpenRibbonsMonListFromRibbonsSummary
 081cf514 pokenav_unk_4.s CreateRibbonsMonListLoopedTask
 081cf544 pokenav_unk_4.s IsRibbonsMonListLoopedTaskActive
-081cf554 pokenav_unk_4.s sub_081CF554
 081cf558 pokenav_unk_4.s GetRibbonsMonCurrentLoopedTaskActive
 081cf56c pokenav_unk_4.s FreeRibbonsMonMenu
 081cf58c pokenav_unk_4.s LoopedTask_OpenRibbonsMonList
@@ -15410,7 +15404,6 @@ pokenav_unk_10.s
 081d0028 pokenav_unk_10.s sub_081D0028_jp
 081d0060 pokenav_unk_10.s sub_081D0060_jp
 081d0090 pokenav_unk_10.s sub_081D0090_jp
-081d00a0 pokenav_unk_10.s sub_081D00A0_jp
 081d00a4 pokenav_unk_10.s sub_081D00A4_jp
 081d0108 pokenav_unk_10.s sub_081D0108_jp
 081d011c pokenav_unk_10.s sub_081D011C_jp

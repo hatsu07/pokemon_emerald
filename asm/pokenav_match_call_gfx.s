@@ -66,13 +66,8 @@ IsMatchCallLoopedTaskActive: @ 0x081CAA70
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r1}
-	thumb_func_end IsMatchCallLoopedTaskActive
-
-	thumb_func_start sub_081CAA80
-sub_081CAA80: @ 0x081CAA80
 	bx r1
-	.align 2, 0
-	thumb_func_end sub_081CAA80
+	thumb_func_end IsMatchCallLoopedTaskActive
 
 	thumb_func_start FreeMatchCallSubstruct2
 FreeMatchCallSubstruct2: @ 0x081CAA84
@@ -2610,13 +2605,8 @@ IsRegionMapLoopedTaskActive: @ 0x081CBDB0
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r1}
-	thumb_func_end IsRegionMapLoopedTaskActive
-
-	thumb_func_start sub_081CBDC0
-sub_081CBDC0: @ 0x081CBDC0
 	bx r1
-	.align 2, 0
-	thumb_func_end sub_081CBDC0
+	thumb_func_end IsRegionMapLoopedTaskActive
 
 	thumb_func_start FreeRegionMapSubstruct2
 FreeRegionMapSubstruct2: @ 0x081CBDC4
@@ -8427,13 +8417,8 @@ IsSearchResultLoopedTaskActive: @ 0x081CEB04
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r1}
-	thumb_func_end IsSearchResultLoopedTaskActive
-
-	thumb_func_start sub_081CEB14
-sub_081CEB14: @ 0x081CEB14
 	bx r1
-	.align 2, 0
-	thumb_func_end sub_081CEB14
+	thumb_func_end IsSearchResultLoopedTaskActive
 
 	thumb_func_start GetSearchResultCurrentLoopedTaskActive
 GetSearchResultCurrentLoopedTaskActive: @ 0x081CEB18
@@ -9814,13 +9799,8 @@ IsRibbonsMonListLoopedTaskActive: @ 0x081CF544
 	ldr r0, [r0]
 	bl _call_via_r0
 	pop {r1}
-	thumb_func_end IsRibbonsMonListLoopedTaskActive
-
-	thumb_func_start sub_081CF554
-sub_081CF554: @ 0x081CF554
 	bx r1
-	.align 2, 0
-	thumb_func_end sub_081CF554
+	thumb_func_end IsRibbonsMonListLoopedTaskActive
 
 	thumb_func_start GetRibbonsMonCurrentLoopedTaskActive
 GetRibbonsMonCurrentLoopedTaskActive: @ 0x081CF558
