@@ -3569,7 +3569,7 @@ AnimWaterPulseRing_Step: @ 0x0810952C
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl sub_081095A4
+	bl AnimWaterPulseRing_SpawnBubbles
 _08109584:
 	movs r0, #0x34
 	ldrsh r1, [r4, r0]
@@ -3589,8 +3589,8 @@ _08109596:
 	.align 2, 0
 	thumb_func_end AnimWaterPulseRing_Step
 
-	thumb_func_start sub_081095A4
-sub_081095A4: @ 0x081095A4
+	thumb_func_start AnimWaterPulseRing_SpawnBubbles
+AnimWaterPulseRing_SpawnBubbles: @ 0x081095A4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3770,5 +3770,4 @@ _081096FA:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081095A4
-
+	thumb_func_end AnimWaterPulseRing_SpawnBubbles

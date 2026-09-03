@@ -8919,7 +8919,7 @@ water.s
 081094a4 water.s sub_081094A4_jp
 081094e4 water.s sub_081094E4_jp
 0810952c water.s sub_0810952C_jp
-081095a4 water.s sub_081095A4_jp
+081095a4 water.s AnimWaterPulseRing_SpawnBubbles
 fire.s
 08109718 fire.s sub_08109718_jp
 08109758 fire.s sub_08109758_jp
