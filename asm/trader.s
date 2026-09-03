@@ -104,8 +104,8 @@ _08133AA4: .4byte 0x03005AEC
 _08133AA8: .4byte 0x00002E59
 	thumb_func_end Trader_ResetFlag
 
-	thumb_func_start sub_08133AAC
-sub_08133AAC: @ 0x08133AAC
+	thumb_func_start DrawTraderDecorationMenu
+DrawTraderDecorationMenu: @ 0x08133AAC
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -216,7 +216,7 @@ _08133B48:
 	.align 2, 0
 _08133B94: .4byte 0x08580CD1
 _08133B98: .4byte 0x085C93C8
-	thumb_func_end sub_08133AAC
+	thumb_func_end DrawTraderDecorationMenu
 
 	thumb_func_start ScrSpecial_IsDecorationFull
 ScrSpecial_IsDecorationFull: @ 0x08133B9C
@@ -584,10 +584,9 @@ ScrSpecial_TraderMenuGetDecoration: @ 0x08133E78
 	bl CreateTask
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_08133AAC
+	bl DrawTraderDecorationMenu
 	pop {r0}
 	bx r0
 	.align 2, 0
 _08133E90: .4byte 0x08133C01
 	thumb_func_end ScrSpecial_TraderMenuGetDecoration
-

@@ -15,7 +15,7 @@ gText_Rom_5C93F5: @ 0x085C93F5
 	.space 0x4 - (. - gText_Rom_5C93F5)
 	.endif
 
-	@ asm/trader.s:150 sub_08133AAC
+	@ asm/trader.s:150 DrawTraderDecorationMenu
 	.globl gText_Rom_5C93F9
 gText_Rom_5C93F9: @ 0x085C93F9
 	.string "？？？？？{EOS}"

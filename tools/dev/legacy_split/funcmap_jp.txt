@@ -10426,7 +10426,7 @@ trader.s
 081339ec trader.s ScrSpecial_TraderMenuGiveDecoration
 08133a2c trader.s TraderSetup
 08133a94 trader.s Trader_ResetFlag
-08133aac trader.s sub_08133AAC_jp
+08133aac trader.s DrawTraderDecorationMenu
 08133b9c trader.s ScrSpecial_IsDecorationFull
 08133c00 trader.s Task_HandleGetDecorationMenuInput
 08133c80 trader.s ScrSpecial_GetTraderTradedFlag
