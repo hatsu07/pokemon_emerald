@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_081D97DC
-sub_081D97DC: @ 0x081D97DC
+	thumb_func_start Task_LinkContest_StartCommunicateLeaderIdsEm
+Task_LinkContest_StartCommunicateLeaderIdsEm: @ 0x081D97DC
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -16,7 +16,7 @@ sub_081D97DC: @ 0x081D97DC
 	.align 2, 0
 _081D97F0: .4byte 0x081D9B79
 _081D97F4: .4byte 0x081D97F9
-	thumb_func_end sub_081D97DC
+	thumb_func_end Task_LinkContest_StartCommunicateLeaderIdsEm
 
 	thumb_func_start Task_LinkContest_StartCommunicateCategoryEm
 Task_LinkContest_StartCommunicateCategoryEm: @ 0x081D97F8
@@ -763,4 +763,3 @@ _081D9DC0: .4byte 0x02039BD0
 _081D9DC4: .4byte 0x02039AA0
 _081D9DC8: .4byte 0x0202207C
 	thumb_func_end Task_LinkContest_CommunicateAIMonsEm
-

@@ -15756,7 +15756,7 @@ walda_phrase.s
 081d9690 walda_phrase.s sub_081D9690_jp
 081d97c0 walda_phrase.s GetLetterTableId
 contest_link_81D9DE4.s
-081d97dc contest_link_81D9DE4.s sub_081D97DC_jp
+081d97dc contest_link_81D9DE4.s Task_LinkContest_StartCommunicateLeaderIdsEm
 081d97f8 contest_link_81D9DE4.s sub_081D97F8_jp
 081d9814 contest_link_81D9DE4.s sub_081D9814_jp
 081d99b8 contest_link_81D9DE4.s sub_081D99B8_jp

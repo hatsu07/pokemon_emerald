@@ -211,6 +211,5 @@ GetLetterTableId: @ 0x081D97C0
 	bx r0
 	.align 2, 0
 _081D97D4: .4byte 0x081D9AD5
-_081D97D8: .4byte 0x081D97DD
+_081D97D8: .4byte Task_LinkContest_StartCommunicateLeaderIdsEm + 1
 	thumb_func_end GetLetterTableId
-
