@@ -14945,8 +14945,8 @@ pokenav_main_menu.s
 081c7010 pokenav_main_menu.s sub_081C7010_jp
 081c702c pokenav_main_menu.s sub_081C702C_jp
 081c703c pokenav_main_menu.s IsPaletteFadeActive
-081c7040 pokenav_main_menu.s sub_081C7040_jp
-081c7060 pokenav_main_menu.s sub_081C7060
+081c7040 pokenav_main_menu.s StartMenuHeaderScrollDown
+081c7060 pokenav_main_menu.s StartMenuHeaderScrollUp
 081c7080 pokenav_main_menu.s MainMenuLoopedTaskIsBusy
 081c7094 pokenav_main_menu.s LoopedTask_ScrollMenuHeaderDown
 081c70dc pokenav_main_menu.s LoopedTask_ScrollMenuHeaderUp

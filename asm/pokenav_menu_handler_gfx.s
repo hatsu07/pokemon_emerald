@@ -827,7 +827,7 @@ _081C96FE:
 	bl WaitForHelpBar
 	cmp r0, #0
 	bne _081C9764
-	bl sub_081C7040
+	bl StartMenuHeaderScrollDown
 	bl ResetBldCnt
 	bl StartOptionAnimations_Exit
 	bl GetPokenavMenuType
@@ -2360,4 +2360,3 @@ sub_081CA288: @ 0x081CA288
 	bx r0
 	.align 2, 0
 	thumb_func_end sub_081CA288
-

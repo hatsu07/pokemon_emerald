@@ -233,8 +233,8 @@ IsPaletteFadeActive: @ 0x081C703C
 	.align 2, 0
 	thumb_func_end IsPaletteFadeActive
 
-	thumb_func_start sub_081C7040
-sub_081C7040: @ 0x081C7040
+	thumb_func_start StartMenuHeaderScrollDown
+StartMenuHeaderScrollDown: @ 0x081C7040
 	push {r4, lr}
 	movs r0, #0
 	bl GetSubstructPtr
@@ -248,10 +248,10 @@ sub_081C7040: @ 0x081C7040
 	bx r0
 	.align 2, 0
 _081C705C: .4byte 0x081C7095
-	thumb_func_end sub_081C7040
+	thumb_func_end StartMenuHeaderScrollDown
 
-	thumb_func_start sub_081C7060
-sub_081C7060: @ 0x081C7060
+	thumb_func_start StartMenuHeaderScrollUp
+StartMenuHeaderScrollUp: @ 0x081C7060
 	push {r4, lr}
 	movs r0, #0
 	bl GetSubstructPtr
@@ -265,7 +265,7 @@ sub_081C7060: @ 0x081C7060
 	bx r0
 	.align 2, 0
 _081C707C: .4byte 0x081C70DD
-	thumb_func_end sub_081C7060
+	thumb_func_end StartMenuHeaderScrollUp
 
 	thumb_func_start MainMenuLoopedTaskIsBusy
 MainMenuLoopedTaskIsBusy: @ 0x081C7080
@@ -1507,4 +1507,3 @@ _081C7974:
 	.align 2, 0
 _081C7978: .4byte 0x08007141
 	thumb_func_end SpriteCB_MoveLeftHeader
-

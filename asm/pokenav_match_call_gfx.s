@@ -1163,7 +1163,7 @@ _081CB2F4:
 	bl SetPokeballIconsFlashing
 	movs r0, #0
 	bl PokenavFadeScreen
-	bl sub_081C7060
+	bl StartMenuHeaderScrollUp
 	movs r0, #0
 	b _081CB328
 _081CB30E:
@@ -3012,7 +3012,7 @@ _081CC0D6:
 	cmp r0, #0
 	bne _081CC0F2
 	bl SetLeftHeaderSpritesInvisibility
-	bl sub_081C7060
+	bl StartMenuHeaderScrollUp
 	movs r0, #0
 	b _081CC10E
 _081CC0EA:
@@ -6288,7 +6288,7 @@ _081CDA88:
 	bl IsConditionMenuSearchMode
 	cmp r0, #0
 	bne _081CDA9A
-	bl sub_081C7060
+	bl StartMenuHeaderScrollUp
 _081CDA9A:
 	movs r0, #0
 	b _081CDAD6
@@ -8869,7 +8869,7 @@ _081CEE58:
 	bl PlaySE
 	movs r0, #0
 	bl PokenavFadeScreen
-	bl sub_081C7060
+	bl StartMenuHeaderScrollUp
 	movs r0, #0
 	b _081CEE86
 _081CEE6C:
@@ -10244,7 +10244,7 @@ _081CF87C:
 	bl PlaySE
 	movs r0, #0
 	bl PokenavFadeScreen
-	bl sub_081C7060
+	bl StartMenuHeaderScrollUp
 	movs r0, #0
 	b _081CF8AA
 _081CF890:
