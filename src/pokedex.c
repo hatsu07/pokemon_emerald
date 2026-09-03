@@ -438,6 +438,10 @@ extern const struct SpriteTemplate gPokedexData_08539BA4;
 extern u8 CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y, u8 subpriority);
 extern void StartSpriteAnim(struct Sprite *sprite, u8 animNum);
 
+extern void DestroySprite(struct Sprite *sprite);
+extern void SetOamMatrix(u8 matrixNum, u16 a, u16 b, u16 c, u16 d);
+extern const s16 gSineTable[];
+
 void CreateInterfaceSprites(u8 page);
 
 extern const u8 gPokedexData_08539BDC[];
@@ -1994,5 +1998,182 @@ void CreateInterfaceSprites(u8 page)
     {
         spriteId = CreateSprite(&gPokedexData_08539BA4, 144, 80, 1);
         gSprites[spriteId].invisible = TRUE;
+    }
+}
+
+
+void SpriteCB_EndMoveMonForInfoScreen(struct Sprite *sprite)
+{
+}
+
+void SpriteCB_SeenOwnInfo(struct Sprite *sprite)
+{
+    if (sPokedexView->currentPage != 0)
+        DestroySprite(sprite);
+}
+
+void SpriteCB_MoveMonForInfoScreen(struct Sprite *sprite)
+{
+    sprite->oam.priority = 0;
+    sprite->oam.affineMode = 0;
+    sprite->x2 = 0;
+    sprite->y2 = 0;
+
+    if (sprite->x != 48 || sprite->y != 56)
+    {
+        if (sprite->x > 48)
+            sprite->x--;
+        if (sprite->x < 48)
+            sprite->x++;
+
+        if (sprite->y > 56)
+            sprite->y--;
+        if (sprite->y < 56)
+            sprite->y++;
+    }
+    else
+    {
+        sprite->callback = SpriteCB_EndMoveMonForInfoScreen;
+    }
+}
+
+void SpriteCB_PokedexListMonSprite(struct Sprite *sprite)
+{
+    u8 monId = sprite->data[1];
+
+    if (sPokedexView->currentPage != 0 && sPokedexView->currentPage != 3)
+    {
+        FreeAndDestroyMonPicSprite(sPokedexView->monSpriteIds[monId]);
+        sPokedexView->monSpriteIds[monId] = 0xFFFF;
+    }
+    else
+    {
+        u32 var;
+
+        sprite->y2 = gSineTable[(u8)sprite->data[5]] * 76 / 256;
+        var = 0x10000 / gSineTable[sprite->data[5] + 64];
+        if (var > 0xFFFF)
+            var = 0xFFFF;
+
+        SetOamMatrix(sprite->data[1] + 1, 0x100, 0, 0, var);
+        sprite->oam.matrixNum = monId + 1;
+
+        if (sprite->data[5] > -64 && sprite->data[5] < 64)
+        {
+            sprite->invisible = FALSE;
+            sprite->data[0] = 1;
+        }
+        else
+        {
+            sprite->invisible = TRUE;
+        }
+
+        if ((sprite->data[5] <= -64 || sprite->data[5] >= 64) && sprite->data[0] != 0)
+        {
+            FreeAndDestroyMonPicSprite(sPokedexView->monSpriteIds[monId]);
+            sPokedexView->monSpriteIds[monId] = 0xFFFF;
+        }
+    }
+}
+
+void SpriteCB_Scrollbar(struct Sprite *sprite)
+{
+    if (sPokedexView->currentPage != 0 && sPokedexView->currentPage != 3)
+        DestroySprite(sprite);
+    else
+        sprite->y2 = sPokedexView->selectedPokemon * 120 / (sPokedexView->pokemonListCount - 1);
+}
+
+void SpriteCB_ScrollArrow(struct Sprite *sprite)
+{
+    if (sPokedexView->currentPage != 0 && sPokedexView->currentPage != 3)
+    {
+        DestroySprite(sprite);
+    }
+    else
+    {
+        u8 r0;
+
+        if (sprite->data[1])
+        {
+            if (sPokedexView->selectedPokemon == sPokedexView->pokemonListCount - 1)
+                sprite->invisible = TRUE;
+            else
+                sprite->invisible = FALSE;
+            r0 = sprite->data[2];
+        }
+        else
+        {
+            if (sPokedexView->selectedPokemon == 0)
+                sprite->invisible = TRUE;
+            else
+                sprite->invisible = FALSE;
+            r0 = sprite->data[2] - 128;
+        }
+
+        sprite->y2 = gSineTable[r0] / 64;
+        sprite->data[2] = sprite->data[2] + 8;
+
+        if (sPokedexView->menuIsOpen == FALSE
+         && sPokedexView->menuY == 0
+         && sprite->invisible == FALSE)
+            sprite->invisible = FALSE;
+        else
+            sprite->invisible = TRUE;
+    }
+}
+
+void SpriteCB_DexListInterfaceText(struct Sprite *sprite)
+{
+    if (sPokedexView->currentPage != 0 && sPokedexView->currentPage != 3)
+        DestroySprite(sprite);
+}
+
+void SpriteCB_RotatingPokeBall(struct Sprite *sprite)
+{
+    if (sPokedexView->currentPage != 0 && sPokedexView->currentPage != 3)
+    {
+        DestroySprite(sprite);
+    }
+    else
+    {
+        u8 val;
+        s16 r3;
+        s16 r0;
+
+        val = sPokedexView->pokeBallRotation + sprite->data[1];
+        r3 = gSineTable[val];
+        r0 = gSineTable[val + 64];
+        SetOamMatrix(sprite->data[0], r0, r3, -r3, r0);
+
+        val = sPokedexView->pokeBallRotation + (sprite->data[1] + 64);
+        r3 = gSineTable[val];
+        r0 = gSineTable[val + 64];
+        sprite->x2 = r0 * 40 / 256;
+        sprite->y2 = r3 * 40 / 256;
+    }
+}
+
+void SpriteCB_DexListStartMenuCursor(struct Sprite *sprite)
+{
+    if (sPokedexView->currentPage != 0 && sPokedexView->currentPage != 3)
+    {
+        DestroySprite(sprite);
+    }
+    else
+    {
+        u16 r1 = sPokedexView->currentPage == 0 ? 80 : 96;
+
+        if (sPokedexView->menuIsOpen && sPokedexView->menuY == r1)
+        {
+            sprite->invisible = FALSE;
+            sprite->y2 = sPokedexView->menuCursorPos * 16;
+            sprite->x2 = gSineTable[(u8)sprite->data[2]] / 64;
+            sprite->data[2] += 8;
+        }
+        else
+        {
+            sprite->invisible = TRUE;
+        }
     }
 }
