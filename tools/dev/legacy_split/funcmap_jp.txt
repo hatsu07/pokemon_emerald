@@ -9371,7 +9371,7 @@ bike.s
 08119ad0 bike.s MachBikeTransition_TrySpeedUp
 08119b94 bike.s MachBikeTransition_TrySlowDown
 08119c18 bike.s MovePlayerOnAcroBike
-08119c44 bike.s sub_08119C44
+08119c44 bike.s MovePlayerOnAcroBike_Return
 08119c50 bike.s CheckMovementInputAcroBike
 08119c7c bike.s AcroBikeHandleInputNormal
 08119d18 bike.s AcroBikeHandleInputTurning

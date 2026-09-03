@@ -354,14 +354,14 @@ MovePlayerOnAcroBike: @ 0x08119C18
 	add sp, #4
 	thumb_func_end MovePlayerOnAcroBike
 
-	thumb_func_start sub_08119C44
-sub_08119C44: @ 0x08119C44
+	thumb_func_start MovePlayerOnAcroBike_Return
+MovePlayerOnAcroBike_Return: @ 0x08119C44
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _08119C4C: .4byte 0x0857304C
-	thumb_func_end sub_08119C44
+	thumb_func_end MovePlayerOnAcroBike_Return
 
 	thumb_func_start CheckMovementInputAcroBike
 CheckMovementInputAcroBike: @ 0x08119C50
@@ -2293,4 +2293,3 @@ _0811AA56:
 	bx r1
 	.align 2, 0
 	thumb_func_end IsRunningDisallowed
-
