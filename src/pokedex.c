@@ -3165,3 +3165,195 @@ void HighlightSubmenuScreenSelectBarItem(u8 selectedScreen, u8 unused)
 
     CopyBgTilemapBufferToVram(1);
 }
+extern const u8 gPokedexData_08543148[];
+extern const u8 gPokedexData_08543150[];
+extern const u8 gPokedexData_08537482[];
+extern void PlayCry1(u16 species, s8 pan);
+extern const u32 *GetMonSpritePalFromSpeciesAndPersonality(u16 species, u32 otId, u32 personality);
+extern void LoadCompressedPalette(const void *src, u16 offset, u16 size);
+static void Task_DisplayCaughtMonDexPage(u8 taskId);
+static void Task_HandleCaughtMonPageInput(u8 taskId);
+static void blockset_load_palette_to_gpu(u8 taskId);
+static void SpriteCB_SlideCaughtMonToCenter(struct Sprite *sprite);
+
+u8 CreateDexDisplayMonDataTask(u16 dexNum, u32 otId, u32 personality)
+{
+    u8 taskId = CreateTask(Task_DisplayCaughtMonDexPage, 0);
+
+    gTasks[taskId].data[0] = 0;
+    gTasks[taskId].data[1] = dexNum;
+    gTasks[taskId].data[12] = otId;
+    gTasks[taskId].data[13] = otId >> 16;
+    gTasks[taskId].data[14] = personality;
+    gTasks[taskId].data[15] = personality >> 16;
+    return taskId;
+}
+
+static void Task_DisplayCaughtMonDexPage(u8 taskId)
+{
+    u8 spriteId;
+    u16 dexNum = gTasks[taskId].data[1];
+
+    switch (gTasks[taskId].data[0])
+    {
+    default:
+    case 0:
+        if (!gPaletteFade.active)
+        {
+            gPokedexVBlankCB = gMain.vblankCallback;
+            SetVBlankCallback(NULL);
+            ResetOtherVideoRegisters(0x100);
+            ResetBgsAndClearDma3BusyFlags(0);
+            InitBgsFromTemplates(0, gPokedexData_08543148, 2);
+            SetBgTilemapBuffer(3, AllocZeroed(0x800));
+            SetBgTilemapBuffer(2, AllocZeroed(0x800));
+            InitWindows(gPokedexData_08543150);
+            DeactivateAllTextPrinters();
+            gTasks[taskId].data[0] = 1;
+        }
+        break;
+    case 1:
+        DecompressAndLoadBgGfxUsingHeap(3, gPokedexMenu_Gfx, 0x2000, 0, 0);
+        CopyToBgTilemapBuffer(3, gPokedexInfoScreen_Tilemap, 0, 0);
+        FillWindowPixelBuffer(0, 0);
+        PutWindowTilemap(0);
+        PutWindowTilemap(1);
+        DrawFootprint(1, gTasks[taskId].data[1]);
+        CopyWindowToVram(1, 2);
+        ResetPaletteFade();
+        LoadPokedexBgPalette(0);
+        gTasks[taskId].data[0]++;
+        break;
+    case 2:
+        gTasks[taskId].data[0]++;
+        break;
+    case 3:
+        {
+            u32 entryOffset;
+            const u8 *entryBase;
+            const struct PokedexEntryJP *entry;
+
+            PrintInfoScreenText((const u8 *)0x085C8FE7, 3, 0);
+            if (!IsNationalPokedexEnabled())
+                UnusedPrintNum(0, NationalToHoennOrder(dexNum), 0xD, 3);
+            else
+                UnusedPrintNum(0, dexNum, 0xD, 3);
+
+            PrintCryScreenSpeciesName(0, dexNum, 0x11, 3);
+            PrintInfoScreenText((const u8 *)0x085C8FBB, 0xD, 5);
+            PrintInfoScreenText(gPokedexData_085C8FC5, 0x10, 7);
+            PrintInfoScreenText(gPokedexData_085C8FCC, 0x10, 9);
+
+            entryOffset = dexNum * 0x1C;
+            entryBase = (const u8 *)gPokedexEntriesJP;
+            entry = (const struct PokedexEntryJP *)(entryBase + entryOffset);
+
+            UnusedPrintMonName(0, entry->categoryName, 0xD, 5);
+            PrintDecimalNum(0, entry->height, 0x10, 7);
+            PrintDecimalNum(0, entry->weight, 0x10, 9);
+
+            entryBase += 0xC;
+            PrintInfoScreenText(
+                *(const u8 * const *)(entryBase + entryOffset), 3, 0xD);
+
+            CopyWindowToVram(0, 3);
+            CopyBgTilemapBufferToVram(2);
+            CopyBgTilemapBufferToVram(3);
+            gTasks[taskId].data[0]++;
+        }
+        break;
+    case 4:
+        spriteId = CreateMonSpriteFromNationalDexNumber(dexNum, 0x30, 0x38, 0);
+        gSprites[spriteId].oam.priority = 0;
+        BeginNormalPaletteFade(-1, 0, 0x10, 0, 0);
+        SetVBlankCallback(gPokedexVBlankCB);
+        gTasks[taskId].data[3] = spriteId;
+        gTasks[taskId].data[0]++;
+        break;
+    case 5:
+        SetGpuReg(0x50, 0);
+        SetGpuReg(0x52, 0);
+        SetGpuReg(0x54, 0);
+        SetGpuReg(0, 0x1040);
+        ShowBg(2);
+        ShowBg(3);
+        gTasks[taskId].data[0]++;
+        break;
+    case 6:
+        if (!gPaletteFade.active)
+        {
+            PlayCry1(NationalPokedexNumToSpecies(dexNum), 0);
+            gTasks[taskId].data[2] = 0;
+            gTasks[taskId].func = Task_HandleCaughtMonPageInput;
+        }
+        break;
+    }
+}
+
+static void Task_HandleCaughtMonPageInput(u8 taskId)
+{
+    if (gMain.newKeys & 3)
+    {
+        BeginNormalPaletteFade(0xFFFF, 0, 0, 0x10, 0);
+        gSprites[gTasks[taskId].data[3]].callback = SpriteCB_SlideCaughtMonToCenter;
+        gTasks[taskId].func = blockset_load_palette_to_gpu;
+    }
+    else if (++gTasks[taskId].data[2] & 0x10)
+    {
+        LoadPalette(gPokedexData_08537422, 0x31, 0xE);
+    }
+    else
+    {
+        LoadPalette(gPokedexData_08537482, 0x31, 0xE);
+    }
+}
+
+static void blockset_load_palette_to_gpu(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        u16 species;
+        u32 otId;
+        u32 personality;
+        u8 paletteNum;
+        const u32 *lzPaletteData;
+        void *buffer;
+
+        SetGpuReg(0, 0x1040);
+        FreeAllWindowBuffers();
+
+        buffer = GetBgTilemapBuffer(2);
+        if (buffer)
+            Free(buffer);
+
+        buffer = GetBgTilemapBuffer(3);
+        if (buffer)
+            Free(buffer);
+
+        species = NationalPokedexNumToSpecies(gTasks[taskId].data[1]);
+        otId = ((u16)gTasks[taskId].data[13] << 16)
+             | (u16)gTasks[taskId].data[12];
+        personality = ((u16)gTasks[taskId].data[15] << 16)
+                    | (u16)gTasks[taskId].data[14];
+        paletteNum = gSprites[gTasks[taskId].data[3]].oam.paletteNum;
+
+        lzPaletteData =
+            GetMonSpritePalFromSpeciesAndPersonality(species, otId, personality);
+        LoadCompressedPalette(
+            lzPaletteData, (paletteNum << 4) | 0x100, 0x20);
+        DestroyTask(taskId);
+    }
+}
+
+static void SpriteCB_SlideCaughtMonToCenter(struct Sprite *sprite)
+{
+    if (sprite->x < 0x78)
+        sprite->x += 2;
+    if (sprite->x > 0x78)
+        sprite->x -= 2;
+
+    if (sprite->y < 0x50)
+        sprite->y++;
+    if (sprite->y > 0x50)
+        sprite->y--;
+}
