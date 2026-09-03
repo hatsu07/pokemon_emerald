@@ -3096,3 +3096,72 @@ void Task_SwitchScreensFromSizeScreen(u8 taskId)
         }
     }
 }
+extern const u8 gPokedexScreenSelectBarMain_Tilemap[];
+extern const u8 gPokedexScreenSelectBarSubmenu_Tilemap[];
+
+void LoadScreenSelectBarMain(u8 unused)
+{
+    CopyToBgTilemapBuffer(1, gPokedexScreenSelectBarMain_Tilemap, 0, 0);
+}
+
+void LoadScreenSelectBarSubmenu(u8 unused)
+{
+    CopyToBgTilemapBuffer(1, gPokedexScreenSelectBarSubmenu_Tilemap, 0, 0);
+}
+
+void HighlightScreenSelectBarItem(u8 selectedScreen, u8 unused)
+{
+    u8 i;
+    u8 j;
+    u16 *ptr = GetBgTilemapBuffer(1);
+
+    for (i = 0; i < 4; i++)
+    {
+        u8 row = (i * 7) + 1;
+        u16 newPalette;
+
+        do
+        {
+            newPalette = 0x4000;
+            if (i == selectedScreen)
+                newPalette = 0x2000;
+        } while (0);
+
+        for (j = 0; j < 7; j++)
+        {
+            ptr[row + j] = (ptr[row + j] % 0x1000) | newPalette;
+            ptr[row + j + 0x20] = (ptr[row + j + 0x20] % 0x1000) | newPalette;
+        }
+    }
+
+    CopyBgTilemapBufferToVram(1);
+}
+
+void HighlightSubmenuScreenSelectBarItem(u8 selectedScreen, u8 unused)
+{
+    u8 i;
+    u8 j;
+    u16 *ptr = GetBgTilemapBuffer(1);
+
+    for (i = 0; i < 4; i++)
+    {
+        u8 row = i * 7 + 1;
+        u32 newPalette;
+
+        do
+        {
+            if (i == selectedScreen || i == 3)
+                newPalette = 0x2000;
+            else
+                newPalette = 0x4000;
+        } while (0);
+
+        for (j = 0; j < 7; j++)
+        {
+            ptr[row + j] = (ptr[row + j] % 0x1000) | newPalette;
+            ptr[row + j + 0x20] = (ptr[row + j + 0x20] % 0x1000) | newPalette;
+        }
+    }
+
+    CopyBgTilemapBufferToVram(1);
+}
