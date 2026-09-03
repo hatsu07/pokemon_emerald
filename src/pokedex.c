@@ -222,7 +222,8 @@ struct Main
     MainCallback callback1;
     MainCallback callback2;
     MainCallback savedCallback;
-    u8 pad00C[0x2E - 0x0C];
+    u8 pad00C[0x2C - 0x0C];
+    u16 heldKeys;
     u16 newKeys;
     u16 newAndRepeatedKeys;
     u8 pad032[0x438 - 0x32];
@@ -241,7 +242,12 @@ struct Task
 
 struct OamData
 {
-    u16 attr0;
+    u16 y:8;
+    u16 affineMode:2;
+    u16 objMode:2;
+    u16 mosaic:1;
+    u16 bpp:1;
+    u16 shape:2;
     u16 attr1;
     u16 tileNum:10;
     u16 priority:2;
@@ -395,6 +401,20 @@ extern const u16 gPokedexData_0853962E[];
 extern const u8 sText_No000[];
 extern const u8 gPokedexData_08539C0E[];
 extern const u8 gSpeciesNames[][6];
+
+extern const u8 gPokedexData_08539BDC[];
+extern const u8 gPokedexData_08539BE1[];
+extern u16 GetNextPosition(u8 direction, u16 position, u16 min, u16 max);
+extern void PlaySE(u16 songNum);
+extern void FreeAndDestroyMonPicSprite(u16 spriteId);
+extern u8 CreateMonSpriteFromNationalDexNumber(u16 nationalNum, s16 x, s16 y, u16 paletteSlot);
+
+bool8 UpdateDexListScroll(u8 direction, u8 monMoveIncrement, u8 scrollTimerMax);
+void CreateNewPokemonSprite(u8 direction, u16 selectedMon);
+u16 TryDoPokedexScroll(u16 selectedMon, u16 ignored);
+void UpdateSelectedMonSpriteId(void);
+bool8 TryDoInfoScreenScroll(void);
+u8 ClearMonSprites(void);
 
 void PrintMonDexNumAndName(u8 windowId, u8 fontId, const u8 *str, u8 left, u8 top);
 void CreateMonListEntry(u8 position, u16 selectedPokemon, u16 ignored);
@@ -1508,4 +1528,236 @@ void CreateInitialPokemonSprites(u16 selectedPokemon, u16 ignored)
     sPokedexView->listMovingVOffset = 0;
 
     gPaletteFade.bufferTransferDisabled = FALSE;
+}
+
+
+bool8 UpdateDexListScroll(u8 direction, u8 monMoveIncrement, u8 scrollTimerMax)
+{
+    u16 i;
+    u8 step;
+    if (sPokedexView->scrollTimer)
+    {
+        sPokedexView->scrollTimer--;
+        switch (direction)
+        {
+        case 1:
+            for (i = 0; i < MAX_MONS_ON_SCREEN; i++)
+                if (sPokedexView->monSpriteIds[i] != 0xFFFF)
+                    gSprites[sPokedexView->monSpriteIds[i]].data[5] += monMoveIncrement;
+            step = LIST_SCROLL_STEP * (scrollTimerMax - sPokedexView->scrollTimer) / scrollTimerMax;
+            SetGpuReg(REG_OFFSET_BG2VOFS, sPokedexView->initialVOffset + sPokedexView->listMovingVOffset * LIST_SCROLL_STEP - step);
+            sPokedexView->pokeBallRotation -= sPokedexView->pokeBallRotationStep;
+            break;
+        case 2:
+            for (i = 0; i < MAX_MONS_ON_SCREEN; i++)
+                if (sPokedexView->monSpriteIds[i] != 0xFFFF)
+                    gSprites[sPokedexView->monSpriteIds[i]].data[5] -= monMoveIncrement;
+            step = LIST_SCROLL_STEP * (scrollTimerMax - sPokedexView->scrollTimer) / scrollTimerMax;
+            SetGpuReg(REG_OFFSET_BG2VOFS, sPokedexView->initialVOffset + sPokedexView->listMovingVOffset * LIST_SCROLL_STEP + step);
+            sPokedexView->pokeBallRotation += sPokedexView->pokeBallRotationStep;
+            break;
+        }
+        return FALSE;
+    }
+    SetGpuReg(REG_OFFSET_BG2VOFS, sPokedexView->initialVOffset + sPokedexView->listVOffset * LIST_SCROLL_STEP);
+    return TRUE;
+}
+
+void CreateNewPokemonSprite(u8 direction, u16 selectedMon)
+{
+    u16 dexNum;
+    u8 spriteId;
+    sPokedexView->listMovingVOffset = sPokedexView->listVOffset;
+    switch (direction)
+    {
+    case 1:
+        dexNum = GetPokemonSpriteToDisplay(selectedMon - 1);
+        if (dexNum != 0xFFFF)
+        {
+            spriteId = CreatePokedexMonSprite(dexNum, 0x60, 0x50);
+            gSprites[spriteId].callback = SpriteCB_PokedexListMonSprite;
+            gSprites[spriteId].data[5] = -64;
+        }
+        if (sPokedexView->listVOffset > 0)
+            sPokedexView->listVOffset--;
+        else
+            sPokedexView->listVOffset = LIST_SCROLL_STEP - 1;
+        break;
+    case 2:
+        dexNum = GetPokemonSpriteToDisplay(selectedMon + 1);
+        if (dexNum != 0xFFFF)
+        {
+            spriteId = CreatePokedexMonSprite(dexNum, 0x60, 0x50);
+            gSprites[spriteId].callback = SpriteCB_PokedexListMonSprite;
+            gSprites[spriteId].data[5] = 64;
+        }
+        if (sPokedexView->listVOffset < LIST_SCROLL_STEP - 1)
+            sPokedexView->listVOffset++;
+        else
+            sPokedexView->listVOffset = 0;
+        break;
+    }
+}
+
+u16 TryDoPokedexScroll(u16 selectedMon, u16 ignored)
+{
+    u8 scrollTimer;
+    u8 scrollMonIncrement;
+    u8 i;
+    u16 startingPos;
+    u8 scrollDir = 0;
+
+    if ((gMain.heldKeys & 0x40) && selectedMon > 0)
+    {
+        scrollDir = 1;
+        selectedMon = GetNextPosition(1, selectedMon, 0, sPokedexView->pokemonListCount - 1);
+        CreateNewPokemonSprite(1, selectedMon);
+        CreateMonListEntry(1, selectedMon, ignored);
+        PlaySE(0x6C);
+    }
+    else if ((gMain.heldKeys & 0x80) && selectedMon < sPokedexView->pokemonListCount - 1)
+    {
+        scrollDir = 2;
+        selectedMon = GetNextPosition(0, selectedMon, 0, sPokedexView->pokemonListCount - 1);
+        CreateNewPokemonSprite(2, selectedMon);
+        CreateMonListEntry(2, selectedMon, ignored);
+        PlaySE(0x6C);
+    }
+    else if ((gMain.newKeys & 0x20) && selectedMon > 0)
+    {
+        startingPos = selectedMon;
+        for (i = 0; i < 7; i++)
+            selectedMon = GetNextPosition(1, selectedMon, 0, sPokedexView->pokemonListCount - 1);
+        sPokedexView->pokeBallRotation += 16 * (selectedMon - startingPos);
+        ClearMonSprites();
+        CreateInitialPokemonSprites(selectedMon, 0xE);
+        PlaySE(0x6D);
+    }
+    else if ((gMain.newKeys & 0x10) && selectedMon < sPokedexView->pokemonListCount - 1)
+    {
+        startingPos = selectedMon;
+        for (i = 0; i < 7; i++)
+            selectedMon = GetNextPosition(0, selectedMon, 0, sPokedexView->pokemonListCount - 1);
+        sPokedexView->pokeBallRotation += 16 * (selectedMon - startingPos);
+        ClearMonSprites();
+        CreateInitialPokemonSprites(selectedMon, 0xE);
+        PlaySE(0x6D);
+    }
+
+    if (scrollDir == 0)
+    {
+        sPokedexView->scrollSpeed = 0;
+        return selectedMon;
+    }
+
+    scrollMonIncrement = gPokedexData_08539BDC[sPokedexView->scrollSpeed / 4];
+    scrollTimer = gPokedexData_08539BE1[sPokedexView->scrollSpeed / 4];
+    sPokedexView->scrollTimer = scrollTimer;
+    sPokedexView->maxScrollTimer = scrollTimer;
+    sPokedexView->scrollMonIncrement = scrollMonIncrement;
+    sPokedexView->scrollDirection = scrollDir;
+    sPokedexView->pokeBallRotationStep = scrollMonIncrement / 2;
+    UpdateDexListScroll(sPokedexView->scrollDirection, sPokedexView->scrollMonIncrement, sPokedexView->maxScrollTimer);
+    if (sPokedexView->scrollSpeed < 12)
+        sPokedexView->scrollSpeed++;
+    return selectedMon;
+}
+
+void UpdateSelectedMonSpriteId(void)
+{
+    u16 i;
+    for (i = 0; i < MAX_MONS_ON_SCREEN; i++)
+    {
+        u16 spriteId = sPokedexView->monSpriteIds[i];
+        if (gSprites[spriteId].x2 == 0 && gSprites[spriteId].y2 == 0 && spriteId != 0xFFFF)
+            sPokedexView->selectedMonSpriteId = spriteId;
+    }
+}
+
+bool8 TryDoInfoScreenScroll(void)
+{
+    u16 nextPokemon;
+    u16 selectedPokemon = sPokedexView->selectedPokemon;
+
+    if ((gMain.newKeys & 0x40) && selectedPokemon)
+    {
+        nextPokemon = selectedPokemon;
+        while (nextPokemon != 0)
+        {
+            nextPokemon = GetNextPosition(1, nextPokemon, 0, sPokedexView->pokemonListCount - 1);
+            if (sPokedexView->pokedexList[nextPokemon].seen)
+            {
+                selectedPokemon = nextPokemon;
+                break;
+            }
+        }
+        if (sPokedexView->selectedPokemon == selectedPokemon)
+            return FALSE;
+        sPokedexView->selectedPokemon = selectedPokemon;
+        sPokedexView->pokeBallRotation -= 16;
+        return TRUE;
+    }
+    else if ((gMain.newKeys & 0x80) && selectedPokemon < sPokedexView->pokemonListCount - 1)
+    {
+        nextPokemon = selectedPokemon;
+        while (nextPokemon < sPokedexView->pokemonListCount - 1)
+        {
+            nextPokemon = GetNextPosition(0, nextPokemon, 0, sPokedexView->pokemonListCount - 1);
+            if (sPokedexView->pokedexList[nextPokemon].seen)
+            {
+                selectedPokemon = nextPokemon;
+                break;
+            }
+        }
+        if (sPokedexView->selectedPokemon == selectedPokemon)
+            return FALSE;
+        sPokedexView->selectedPokemon = selectedPokemon;
+        sPokedexView->pokeBallRotation += 16;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+u8 ClearMonSprites(void)
+{
+    u16 i;
+    for (i = 0; i < MAX_MONS_ON_SCREEN; i++)
+    {
+        if (sPokedexView->monSpriteIds[i] != 0xFFFF)
+        {
+            FreeAndDestroyMonPicSprite(sPokedexView->monSpriteIds[i]);
+            sPokedexView->monSpriteIds[i] |= 0xFFFF;
+        }
+    }
+    return FALSE;
+}
+
+u16 GetPokemonSpriteToDisplay(u16 species)
+{
+    if (species >= NATIONAL_DEX_COUNT || sPokedexView->pokedexList[species].dexNum == 0xFFFF)
+        return 0xFFFF;
+    else if (sPokedexView->pokedexList[species].seen)
+        return sPokedexView->pokedexList[species].dexNum;
+    else
+        return 0;
+}
+
+u32 CreatePokedexMonSprite(u16 num, s16 x, s16 y)
+{
+    u8 i;
+    for (i = 0; i < MAX_MONS_ON_SCREEN; i++)
+    {
+        if (sPokedexView->monSpriteIds[i] == 0xFFFF)
+        {
+            u8 spriteId = CreateMonSpriteFromNationalDexNumber(num, x, y, i);
+            gSprites[spriteId].oam.affineMode = 1;
+            gSprites[spriteId].oam.priority = 3;
+            gSprites[spriteId].data[0] = 0;
+            gSprites[spriteId].data[1] = i;
+            gSprites[spriteId].data[2] = NationalPokedexNumToSpecies(num);
+            sPokedexView->monSpriteIds[i] = spriteId;
+            return spriteId;
+        }
+    }
+    return 0xFFFF;
 }
