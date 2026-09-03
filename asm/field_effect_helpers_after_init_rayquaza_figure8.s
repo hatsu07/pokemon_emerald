@@ -452,8 +452,8 @@ _08156132:
 	.align 2, 0
 	thumb_func_end WaitFieldEffectSpriteAnim
 
-	thumb_func_start sub_08156138
-sub_08156138: @ 0x08156138
+	thumb_func_start UpdateGrassFieldEffectSubpriority
+UpdateGrassFieldEffectSubpriority: @ 0x08156138
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r0, r1, #0
@@ -554,5 +554,4 @@ _081561FA:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08156138
-
+	thumb_func_end UpdateGrassFieldEffectSubpriority

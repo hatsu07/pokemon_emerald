@@ -965,7 +965,7 @@ _0815456E:
 	lsrs r1, r1, #0x18
 	adds r0, r5, #0
 	adds r2, r6, #0
-	bl sub_08156138
+	bl UpdateGrassFieldEffectSubpriority
 _08154584:
 	add sp, #4
 	pop {r3}
@@ -1308,7 +1308,7 @@ _08154810:
 	lsrs r1, r1, #0x18
 	adds r0, r5, #0
 	movs r2, #0
-	bl sub_08156138
+	bl UpdateGrassFieldEffectSubpriority
 _08154826:
 	add sp, #4
 	pop {r3}

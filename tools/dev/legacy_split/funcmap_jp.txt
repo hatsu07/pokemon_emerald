@@ -11523,7 +11523,7 @@ field_effect_helpers.s
 08155ebc field_effect_helpers.s sub_08155EBC_jp
 081560d0 field_effect_helpers.s sub_081560D0_jp
 0815610c field_effect_helpers.s WaitFieldEffectSpriteAnim
-08156138 field_effect_helpers.s sub_08156138
+08156138 field_effect_helpers.s UpdateGrassFieldEffectSubpriority
 contest_ai.s
 08156200 contest_ai.s ContestAI_ResetAI
 08156260 contest_ai.s ContestAI_GetActionToUse
