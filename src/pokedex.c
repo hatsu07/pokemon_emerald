@@ -468,7 +468,8 @@ extern void FreeAndDestroyTrainerPicSprite(u16 spriteId);
 extern void Task_HandleSizeScreenInput(u8 taskId);
 extern void Task_SwitchScreensFromSizeScreen(u8 taskId);
 
-#define gSaveBlock2RawJP (*(u8 **)0x03005AF0)
+extern const u8 gText_PokedexRegistration[];
+#define gSaveBlock2RawJP ((u8 *)gSaveBlock2Ptr)
 #define sSizeScreenSilhouettePalJP ((const u16 *)0x085430F0)
 
 extern void m4aMPlayStop(void *mplay);
@@ -495,7 +496,7 @@ struct CryScreenWindowJP
     u8 yPos;
 };
 
-#define gMPlayInfoBgmJP ((void *)0x030074D0)
+#define gMPlayInfoBgmJP ((void *)&gMPlayInfo_BGM)
 #define gDexCryScreenStateJP (*(u8 *)0x03005F2C)
 extern void LoadScreenSelectBarSubmenu(u8 value);
 extern void HighlightSubmenuScreenSelectBarItem(u8 item, u8 value);
@@ -515,7 +516,7 @@ struct SaveBlock2PokedexInputJP
     u8 optionsButtonMode;
 };
 
-#define gSaveBlock2PokedexInputJP (*(struct SaveBlock2PokedexInputJP **)0x03005AF0)
+#define gSaveBlock2PokedexInputJP ((struct SaveBlock2PokedexInputJP *)gSaveBlock2Ptr)
 
 #define A_BUTTON_JP      0x0001
 #define B_BUTTON_JP      0x0002
@@ -3232,14 +3233,14 @@ static void Task_DisplayCaughtMonDexPage(u8 taskId)
             const u8 *entryBase;
             const struct PokedexEntryJP *entry;
 
-            PrintInfoScreenText((const u8 *)0x085C8FE7, 3, 0);
+            PrintInfoScreenText(gText_PokedexRegistration, 3, 0);
             if (!IsNationalPokedexEnabled())
                 UnusedPrintNum(0, NationalToHoennOrder(dexNum), 0xD, 3);
             else
                 UnusedPrintNum(0, dexNum, 0xD, 3);
 
             PrintCryScreenSpeciesName(0, dexNum, 0x11, 3);
-            PrintInfoScreenText((const u8 *)0x085C8FBB, 0xD, 5);
+            PrintInfoScreenText(sInfoTextOwnedCategory, 0xD, 5);
             PrintInfoScreenText(sInfoTextHeightLabel, 0x10, 7);
             PrintInfoScreenText(sInfoTextWeightLabel, 0x10, 9);
 
@@ -3391,11 +3392,11 @@ u16 GetPokedexHeightWeight(u16 dexNum, u8 data)
     switch (data)
     {
     case 0:
-        base = (const struct PokedexEntryJP *)0x0854069C;
+        base = gPokedexEntriesJP;
         __asm__ volatile("" : "+r"(base));
         return base[dexNum].height;
     case 1:
-        base = (const struct PokedexEntryJP *)0x0854069C;
+        base = gPokedexEntriesJP;
         __asm__ volatile("" : "+r"(base));
         return base[dexNum].weight;
     default:
@@ -3632,7 +3633,7 @@ void ResetOtherVideoRegisters(u16 regBits)
         ClearGpuRegBits(0, 0x1000);
         ResetSpriteData();
         FreeAllSpritePalettes();
-        *(u8 *)0x030030BC = 8;
+        gReservedSpritePaletteCount = 8;
     }
 }
 
