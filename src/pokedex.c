@@ -459,7 +459,8 @@ extern void Task_HandleInfoScreenInput(u8 taskId);
 
 #define sPokedexListItem (*(struct PokedexListItem **)0x020397F4)
 extern const u8 gPokedexSizeScreen_Tilemap[];
-extern const u8 gPokedexData_085C8FDB[];
+extern const u8 sText_SizeScreenSpeciesNameSuffixJP[];
+extern const u8 gText_SizeComparedTo[];
 extern u16 PlayerGenderToFrontTrainerPicId(u8 gender);
 extern u16 CreateSizeScreenTrainerPic(u16 trainerPicId, s16 x, s16 y, s8 paletteSlot);
 extern void FreeAndDestroyTrainerPicSprite(u16 spriteId);
@@ -467,13 +468,13 @@ extern void Task_HandleSizeScreenInput(u8 taskId);
 extern void Task_SwitchScreensFromSizeScreen(u8 taskId);
 
 #define gSaveBlock2RawJP (*(u8 **)0x03005AF0)
-#define sText_SizeSuffixJP ((const u8 *)0x085C8FDD)
 #define sSizeScreenSilhouettePalJP ((const u16 *)0x085430F0)
 
 extern void m4aMPlayStop(void *mplay);
 extern void m4aMPlayContinue(void *mplay);
 extern const u8 gPokedexCryScreen_Tilemap[];
-extern const u8 gPokedexData_085C8FD4[];
+extern const u8 sText_CryScreenSpeciesNameSuffixJP[];
+extern const u8 sText_CryScreenLabelJP[];
 extern bool8 LoadCryWaveformWindow(void *window, u8 windowId);
 extern bool8 LoadCryMeter(void *window, u8 windowId);
 extern void UpdateCryWaveformWindow(u8 windowId);
@@ -495,8 +496,6 @@ struct CryScreenWindowJP
 
 #define gMPlayInfoBgmJP ((void *)0x030074D0)
 #define gDexCryScreenStateJP (*(u8 *)0x03005F2C)
-#define sText_CrySuffixJP ((const u8 *)0x085C8FD6)
-
 extern void LoadScreenSelectBarSubmenu(u8 value);
 extern void HighlightSubmenuScreenSelectBarItem(u8 item, u8 value);
 extern void ShowPokedexAreaScreen(u16 species, u8 *screenSwitchState);
@@ -2757,8 +2756,8 @@ void Task_LoadCryScreen(u8 taskId)
             u8 nameLen;
 
             nameLen = PrintCryScreenSpeciesName(0, sPokedexListItem->dexNum, 0xB, 4);
-            PrintInfoScreenText(gPokedexData_085C8FD4, nameLen + 0xB, 4);
-            PrintInfoScreenText(sText_CrySuffixJP, 0xB, 6);
+            PrintInfoScreenText(sText_CryScreenSpeciesNameSuffixJP, nameLen + 0xB, 4);
+            PrintInfoScreenText(sText_CryScreenLabelJP, 0xB, 6);
             gMain.state++;
         }
         break;
@@ -2954,9 +2953,9 @@ void Task_LoadSizeScreen(u8 taskId)
         break;
     case 3:
         PrintCryScreenSpeciesName(0, sPokedexListItem->dexNum, 4, 0xF);
-        PrintInfoScreenText(gPokedexData_085C8FDB, 9, 0xF);
+        PrintInfoScreenText(sText_SizeScreenSpeciesNameSuffixJP, 9, 0xF);
         PrintInfoScreenText(gSaveBlock2RawJP, 0xB, 0xF);
-        PrintInfoScreenText(sText_SizeSuffixJP, 0x10, 0xF);
+        PrintInfoScreenText(gText_SizeComparedTo, 0x10, 0xF);
         gMain.state++;
         break;
     case 4:

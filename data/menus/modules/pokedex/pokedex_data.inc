@@ -1299,11 +1299,11 @@ sInfoTextWeightLabel: @ 0x085C8FCC
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0x00, 0x00, 0x00, 0xB8, 0x00, 0xDF, 0xDB, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085C8FD4: pokedex.s: Task_LoadCryScreen
-	.globl gPokedexData_085C8FD4
-gPokedexData_085C8FD4: @ 0x085C8FD4
+	.globl sText_CryScreenSpeciesNameSuffixJP
+sText_CryScreenSpeciesNameSuffixJP: @ 0x085C8FD4
 	@ analyzed canonical ROM range 0x085C8FD4-0x085C8FD5
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x19, 0xFF
-	.globl gText_Rom_5C8FD6
+	.globl sText_CryScreenLabelJP
 .endif
