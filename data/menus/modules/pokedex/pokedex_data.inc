@@ -1217,9 +1217,9 @@ sPointerTable_085442B8:
 	.4byte gText_DexSortSmallestDescription + 0x25 @ +0x18
 	.4byte gText_DexSearchColorYellow @ +0x1C
 	.4byte gText_DexSortSmallestDescription + 0x25 @ +0x20
-	.4byte gText_Rom_5C918A @ +0x24
+	.4byte gText_DexSearchColorGreen @ +0x24
 	.4byte gText_DexSortSmallestDescription + 0x25 @ +0x28
-	.4byte gText_Rom_5C918A + 0x4 @ +0x2C
+	.4byte gText_DexSearchColorBlack @ +0x2C
 	.4byte gText_DexSortSmallestDescription + 0x25 @ +0x30
 	.4byte gText_DexSearchColorBrown @ +0x34
 	.4byte gText_DexSortSmallestDescription + 0x25 @ +0x38
