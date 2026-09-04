@@ -4339,3 +4339,24 @@ void Task_WaitAndCompleteSearch(u8 taskId)
         CopyWindowToVram(0, 2);
     }
 }
+
+
+void Task_SearchCompleteWaitForInput(u8 taskId)
+{
+    if (JOY_NEW(A_BUTTON))
+    {
+        if (sPokedexView->pokemonListCount != 0)
+        {
+            sPokedexView->screenSwitchState = 1;
+            sPokedexView->dexMode = GetSearchModeSelection(taskId, 5);
+            sPokedexView->dexOrder = GetSearchModeSelection(taskId, 4);
+            gTasks[taskId].func = Task_ExitSearch;
+            PlaySE(3);
+        }
+        else
+        {
+            gTasks[taskId].func = Task_SwitchToSearchMenu;
+            PlaySE(0x17);
+        }
+    }
+}
