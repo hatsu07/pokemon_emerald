@@ -3,54 +3,6 @@
 .text
 .syntax unified
 
-	thumb_func_start CountPartyAliveNonEggMonsExcept
-CountPartyAliveNonEggMonsExcept: @ 0x080C68DC
-	push {r4, r5, r6, r7, lr}
-	lsls r0, r0, #0x18
-	movs r5, #0
-	movs r6, #0
-	lsrs r7, r0, #0x18
-_080C68E6:
-	cmp r5, r7
-	beq _080C691E
-	movs r0, #0x64
-	adds r1, r5, #0
-	muls r1, r0, r1
-	ldr r0, _080C6934
-	adds r4, r1, r0
-	adds r0, r4, #0
-	movs r1, #0xb
-	bl GetMonData
-	cmp r0, #0
-	beq _080C691E
-	adds r0, r4, #0
-	movs r1, #0x2d
-	bl GetMonData
-	cmp r0, #0
-	bne _080C691E
-	adds r0, r4, #0
-	movs r1, #0x39
-	bl GetMonData
-	cmp r0, #0
-	beq _080C691E
-	adds r0, r6, #1
-	lsls r0, r0, #0x10
-	lsrs r6, r0, #0x10
-_080C691E:
-	adds r0, r5, #1
-	lsls r0, r0, #0x10
-	lsrs r5, r0, #0x10
-	cmp r5, #5
-	bls _080C68E6
-	lsls r0, r6, #0x18
-	lsrs r0, r0, #0x18
-	pop {r4, r5, r6, r7}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080C6934: .4byte 0x02024190
-	thumb_func_end CountPartyAliveNonEggMonsExcept
-
 	thumb_func_start CountPartyAliveNonEggMons_IgnoreVar0x8004Slot
 CountPartyAliveNonEggMons_IgnoreVar0x8004Slot: @ 0x080C6938
 	push {lr}

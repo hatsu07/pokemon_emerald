@@ -58,3 +58,24 @@ u8 CountPartyNonEggMons(void)
 
     return count;
 }
+
+u8 CountPartyAliveNonEggMonsExcept(u8 ignoredSlot)
+{
+    u16 i;
+    u16 count;
+
+    for (i = 0, count = 0; i < 6; i++)
+    {
+        if (i != ignoredSlot)
+        {
+            struct Pokemon *mon = &gPlayerParty[i];
+
+            if (GetMonData(mon, 11) != 0
+             && GetMonData(mon, 45) == 0
+             && GetMonData(mon, 57) != 0)
+                count++;
+        }
+    }
+
+    return count;
+}
