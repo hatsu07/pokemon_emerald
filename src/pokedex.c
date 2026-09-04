@@ -4758,3 +4758,21 @@ void DrawOrEraseSearchParameterBox(u8 erase)
         }
     }
 }
+
+
+void PrintSearchParameterText(u8 taskId)
+{
+    const struct SearchOptionText *texts = sSearchOptions[gTasks[taskId].data[1]].texts;
+    const u16 *cursorPos = &gTasks[taskId].data[sSearchOptions[gTasks[taskId].data[1]].taskDataCursorPos];
+    const u16 *scrollOffset = &gTasks[taskId].data[sSearchOptions[gTasks[taskId].data[1]].taskDataScrollOffset];
+    u16 i;
+    u16 j;
+
+    ClearSearchMenuRect(18, 1, 28, 12);
+
+    for (i = 0, j = *scrollOffset; i < 6 && texts[j].title != NULL; i++, j++)
+        PrintSearchText(texts[j].title, 19, (u8)(i * 2 + 1));
+
+    ClearSearchMenuRect(0, 14, 29, 19);
+    PrintSearchText(texts[*cursorPos + *scrollOffset].description, 2, 15);
+}
