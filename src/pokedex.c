@@ -4297,3 +4297,18 @@ void Task_HandleSearchMenuInput(u8 taskId)
         CopyBgTilemapBufferToVram(3);
     }
 }
+
+extern void Task_WaitAndCompleteSearch(u8 taskId);
+
+void Task_StartPokedexSearch(u8 taskId)
+{
+    u8 dexMode = GetSearchModeSelection(taskId, 5);
+    u8 order = GetSearchModeSelection(taskId, 4);
+    u8 abcGroup = GetSearchModeSelection(taskId, 0);
+    u8 bodyColor = GetSearchModeSelection(taskId, 1);
+    u8 type1 = GetSearchModeSelection(taskId, 2);
+    u8 type2 = GetSearchModeSelection(taskId, 3);
+
+    DoPokedexSearch(dexMode, order, abcGroup, bodyColor, type1, type2);
+    gTasks[taskId].func = Task_WaitAndCompleteSearch;
+}
