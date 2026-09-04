@@ -4362,9 +4362,15 @@ void Task_SearchCompleteWaitForInput(u8 taskId)
     }
 }
 
+struct SearchOptionText
+{
+    const u8 *description;
+    const u8 *title;
+};
+
 struct SearchOption
 {
-    const void *texts;
+    const struct SearchOptionText *texts;
     u8 taskDataCursorPos;
     u8 taskDataScrollOffset;
     u16 numOptions;
@@ -4393,4 +4399,100 @@ void Task_SelectSearchMenuItem(u8 taskId)
     gTasks[taskId].func = Task_HandleSearchParameterInput;
     CopyWindowToVram(0, 2);
     CopyBgTilemapBufferToVram(3);
+}
+
+
+void Task_HandleSearchParameterInput(u8 taskId)
+{
+    u8 menuItem;
+    const struct SearchOptionText *texts;
+    u16 *cursorPos;
+    u16 *scrollOffset;
+    u16 maxOption;
+    bool8 moved;
+
+    menuItem = gTasks[taskId].data[1];
+    texts = sSearchOptions[menuItem].texts;
+    cursorPos = &gTasks[taskId].data[sSearchOptions[menuItem].taskDataCursorPos];
+    scrollOffset = &gTasks[taskId].data[sSearchOptions[menuItem].taskDataScrollOffset];
+    maxOption = sSearchOptions[menuItem].numOptions - 1;
+
+    if (JOY_NEW(A_BUTTON))
+    {
+        PlaySE(0x15);
+        ClearSearchMenuRect(18, 1, 28, 12);
+        DrawOrEraseSearchParameterBox(1);
+        gTasks[taskId].func = Task_SwitchToSearchMenu;
+        CopyWindowToVram(0, 2);
+        CopyBgTilemapBufferToVram(3);
+        return;
+    }
+
+    if (JOY_NEW(B_BUTTON))
+    {
+        PlaySE(0x17);
+        ClearSearchMenuRect(18, 1, 28, 12);
+        DrawOrEraseSearchParameterBox(1);
+        *cursorPos = gTasks[taskId].data[14];
+        *scrollOffset = gTasks[taskId].data[15];
+        gTasks[taskId].func = Task_SwitchToSearchMenu;
+        CopyWindowToVram(0, 2);
+        CopyBgTilemapBufferToVram(3);
+        return;
+    }
+
+    moved = FALSE;
+    if (JOY_REPEAT(DPAD_UP))
+    {
+        if (*cursorPos != 0)
+        {
+            ClearSearchMenuRect(18, (u8)(*cursorPos * 2 + 1), 18, (u8)(*cursorPos * 2 + 2));
+            (*cursorPos)--;
+            PrintSearchText(gText_SelectorArrow, 18, (u8)(*cursorPos * 2 + 1));
+            moved = TRUE;
+        }
+        else if (*scrollOffset != 0)
+        {
+            (*scrollOffset)--;
+            PrintSearchParameterText(taskId);
+            PrintSearchText(gText_SelectorArrow, 18, (u8)(*cursorPos * 2 + 1));
+            moved = TRUE;
+        }
+
+        if (moved)
+        {
+            PlaySE(5);
+            ClearSearchMenuRect(0, 14, 29, 19);
+            PrintSearchText(texts[*cursorPos + *scrollOffset].description, 2, 15);
+            CopyWindowToVram(0, 2);
+        }
+        return;
+    }
+
+    if (JOY_REPEAT(DPAD_DOWN))
+    {
+        if (*cursorPos < 5 && *cursorPos < maxOption)
+        {
+            ClearSearchMenuRect(18, (u8)(*cursorPos * 2 + 1), 18, (u8)(*cursorPos * 2 + 2));
+            (*cursorPos)++;
+            PrintSearchText(gText_SelectorArrow, 18, (u8)(*cursorPos * 2 + 1));
+            moved = TRUE;
+        }
+        else if (maxOption > 5 && *scrollOffset < maxOption - 5)
+        {
+            (*scrollOffset)++;
+            PrintSearchParameterText(taskId);
+            PrintSearchText(gText_SelectorArrow, 18, 11);
+            moved = TRUE;
+        }
+
+        if (moved)
+        {
+            PlaySE(5);
+            ClearSearchMenuRect(0, 14, 29, 19);
+            PrintSearchText(texts[*cursorPos + *scrollOffset].description, 2, 15);
+            CopyWindowToVram(0, 2);
+        }
+        return;
+    }
 }
