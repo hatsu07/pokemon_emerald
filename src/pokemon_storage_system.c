@@ -84,7 +84,9 @@ struct StoragePcTask
 
 struct StoragePcMainInput
 {
-    u8 filler[0x2E];
+    u8 filler00[0x0C];
+    void (*vblankCallback)(void);
+    u8 filler10[0x1E];
     u16 newKeys;
 };
 
@@ -128,6 +130,11 @@ void CleanupOverworldWindowsAndTilemaps(void);
 void Cb2_EnterPSS(u8 mode);
 u8 CreateTask(void (*func)(u8), u8 priority);
 void ScriptContext2_Enable(void);
+void SetVBlankCallback(void (*callback)(void));
+void pal_fill_black(void);
+extern u8 gEwram_JP_020399A0;
+#define STORAGE_PC_PREVIOUS_OPTION gEwram_JP_020399A0
+
 
 #define STORAGE_PC_STATE_LOAD 0
 #define STORAGE_PC_STATE_FADE_IN 1
@@ -433,3 +440,22 @@ void ShowPokemonStorageSystemPC(void)
     gTasks[taskId].data[1] = 0;
     ScriptContext2_Enable();
 }
+
+void FieldCb_ReturnToPcMenu(void)
+{
+    void (*savedVBlankCallback)(void);
+    void (*taskFunc)(u8);
+    u8 taskId;
+
+    savedVBlankCallback = gMain.vblankCallback;
+    SetVBlankCallback(0);
+    taskFunc = Task_PokemonStorageSystemPC;
+    taskId = CreateTask(taskFunc, 0x50);
+    gTasks[taskId].data[0] = 0;
+    gTasks[taskId].data[1] = STORAGE_PC_PREVIOUS_OPTION;
+    taskFunc(taskId);
+    SetVBlankCallback(savedVBlankCallback);
+    pal_fill_black();
+}
+
+#undef STORAGE_PC_PREVIOUS_OPTION

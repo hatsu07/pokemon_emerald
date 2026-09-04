@@ -3,43 +3,6 @@
 .text
 .syntax unified
 
-	thumb_func_start FieldCb_ReturnToPcMenu
-FieldCb_ReturnToPcMenu: @ 0x080C6E34
-	push {r4, r5, lr}
-	ldr r0, _080C6E78
-	ldr r5, [r0, #0xc]
-	movs r0, #0
-	bl SetVBlankCallback
-	ldr r4, _080C6E7C
-	adds r0, r4, #0
-	movs r1, #0x50
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _080C6E80
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	movs r2, #0
-	strh r2, [r1, #8]
-	ldr r2, _080C6E84
-	ldrb r2, [r2]
-	strh r2, [r1, #0xa]
-	bl _call_via_r4
-	adds r0, r5, #0
-	bl SetVBlankCallback
-	bl pal_fill_black
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080C6E78: .4byte 0x03002360
-_080C6E7C: .4byte 0x080C6AF5
-_080C6E80: .4byte 0x03005B60
-_080C6E84: .4byte 0x020399A0
-	thumb_func_end FieldCb_ReturnToPcMenu
-
 	thumb_func_start CreatePokemonStorageMainMenu
 CreatePokemonStorageMainMenu: @ 0x080C6E88
 	push {r4, r5, r6, lr}
