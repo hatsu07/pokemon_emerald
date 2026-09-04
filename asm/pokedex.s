@@ -1409,9 +1409,9 @@ _080C181A:
 	bx r0
 	.align 2, 0
 _080C1820: .4byte 0x03005B60
-_080C1824: .4byte gPokedexData_08544260
-_080C1828: .4byte gPokedexData_085442B8
-_080C182C: .4byte gPokedexData_08544318
+_080C1824: .4byte sDexSearchNameOptions
+_080C1828: .4byte sDexSearchColorOptions
+_080C182C: .4byte sDexSearchTypeOptions
 _080C1830: .4byte 0x08544228
 _080C1834: .4byte 0x08544210
 	thumb_func_end PrintSelectedSearchParameters

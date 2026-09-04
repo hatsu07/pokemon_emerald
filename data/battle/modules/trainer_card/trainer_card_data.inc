@@ -70,25 +70,25 @@ gPokedexData_085443CC: @ 0x085443CC
 	@ analyzed canonical ROM range 0x085443CC-0x085443FB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085443CC size=0x4 source=v54_multi_pointer
-	.4byte gPokedexData_08544260
+	.4byte sDexSearchNameOptions
 	@ ANALYSIS: POKEDEX_LIST_DESCRIPTOR_META size=0x4 addr=0x085443D0 parent=gPokedexData_085443CC scrollDataIndex=6 cursorDataIndex=7 entryCount=10
 	@ ANALYSIS: SOURCE_RANGE addr=0x085443D0 size=0x4
 	.byte 6, 7 @ scrollDataIndex, cursorDataIndex
 	.2byte 10 @ entryCount
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085443D4 size=0x4 source=v54_multi_pointer
-	.4byte gPokedexData_085442B8
+	.4byte sDexSearchColorOptions
 	@ ANALYSIS: POKEDEX_LIST_DESCRIPTOR_META size=0x4 addr=0x085443D8 parent=gPokedexData_085443CC scrollDataIndex=8 cursorDataIndex=9 entryCount=11
 	@ ANALYSIS: SOURCE_RANGE addr=0x085443D8 size=0x4
 	.byte 8, 9 @ scrollDataIndex, cursorDataIndex
 	.2byte 11 @ entryCount
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085443DC size=0x4 source=v54_multi_pointer
-	.4byte gPokedexData_08544318
+	.4byte sDexSearchTypeOptions
 	@ ANALYSIS: POKEDEX_LIST_DESCRIPTOR_META size=0x4 addr=0x085443E0 parent=gPokedexData_085443CC scrollDataIndex=10 cursorDataIndex=11 entryCount=18
 	@ ANALYSIS: SOURCE_RANGE addr=0x085443E0 size=0x4
 	.byte 10, 11 @ scrollDataIndex, cursorDataIndex
 	.2byte 18 @ entryCount
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085443E4 size=0x4 source=v54_multi_pointer
-	.4byte gPokedexData_08544318
+	.4byte sDexSearchTypeOptions
 	@ ANALYSIS: POKEDEX_LIST_DESCRIPTOR_META size=0x4 addr=0x085443E8 parent=gPokedexData_085443CC scrollDataIndex=12 cursorDataIndex=13 entryCount=18
 	@ ANALYSIS: SOURCE_RANGE addr=0x085443E8 size=0x4
 	.byte 12, 13 @ scrollDataIndex, cursorDataIndex

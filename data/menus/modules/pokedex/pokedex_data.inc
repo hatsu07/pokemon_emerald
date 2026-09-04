@@ -1171,8 +1171,8 @@ sDexOrderOptions: @ 0x08544228
 	.error "sDexOrderOptions size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08544260: pokedex.s: PrintSelectedSearchParameters
-	.globl gPokedexData_08544260
-gPokedexData_08544260: @ 0x08544260
+	.globl sDexSearchNameOptions
+sDexSearchNameOptions: @ 0x08544260
 	@ confirmed contiguous ROM pointer table: 20 entries from this address
 sPointerTable_08544260:
 	@ analyzed canonical ROM range 0x08544260-0x085442B7
@@ -1200,8 +1200,8 @@ sPointerTable_08544260:
 	.4byte 0 @ +0x50
 	.4byte 0 @ +0x54
 	@ pret/pokeemerald-jp direct xref for 0x085442B8: pokedex.s: PrintSelectedSearchParameters
-	.globl gPokedexData_085442B8
-gPokedexData_085442B8: @ 0x085442B8
+	.globl sDexSearchColorOptions
+sDexSearchColorOptions: @ 0x085442B8
 	@ confirmed contiguous ROM pointer table: 22 entries from this address
 sPointerTable_085442B8:
 	@ analyzed canonical ROM range 0x085442B8-0x08544317
@@ -1231,8 +1231,8 @@ sPointerTable_085442B8:
 	.4byte 0 @ +0x58
 	.4byte 0 @ +0x5C
 	@ pret/pokeemerald-jp direct xref for 0x08544318: pokedex.s: PrintSelectedSearchParameters
-	.globl gPokedexData_08544318
-gPokedexData_08544318: @ 0x08544318
+	.globl sDexSearchTypeOptions
+sDexSearchTypeOptions: @ 0x08544318
 	@ confirmed contiguous ROM pointer table: 36 entries from this address
 sPointerTable_08544318:
 	@ analyzed canonical ROM range 0x08544318-0x085443AF
