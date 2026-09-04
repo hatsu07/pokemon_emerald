@@ -535,10 +535,10 @@ struct SaveBlock2PokedexInputJP
 #define SE_INFO_PAGE_JP   0x6D
 
 extern const u8 gPokedexInfoScreen_Tilemap[];
-extern const u8 gPokedexData_085C8FC5[];
-extern const u8 gPokedexData_085C8FCC[];
-extern const u8 gPokedexData_085C8FA2[];
-extern const u8 gPokedexData_085C8FB3[];
+extern const u8 sInfoTextHeightLabel[];
+extern const u8 sInfoTextWeightLabel[];
+extern const u8 sInfoTextUnknownCategory[];
+extern const u8 sInfoTextUnknownWeight[];
 extern void LoadScreenSelectBarMain(u8 value);
 extern void HighlightScreenSelectBarItem(u8 item, u8 value);
 extern void UnusedPrintNum(u8 windowId, u16 num, u8 left, u8 top);
@@ -2422,8 +2422,8 @@ void Task_LoadInfoScreen(u8 taskId)
         if (sPokedexListItem->owned)
         {
             PrintInfoScreenText(sInfoTextOwnedCategory, 0xD, 5);
-            PrintInfoScreenText(gPokedexData_085C8FC5, 0x10, 7);
-            PrintInfoScreenText(gPokedexData_085C8FCC, 0x10, 9);
+            PrintInfoScreenText(sInfoTextHeightLabel, 0x10, 7);
+            PrintInfoScreenText(sInfoTextWeightLabel, 0x10, 9);
             UnusedPrintMonName(0, gPokedexEntriesJP[sPokedexListItem->dexNum].categoryName, 0xD, 5);
             PrintDecimalNum(0, gPokedexEntriesJP[sPokedexListItem->dexNum].height, 0x10, 7);
             PrintDecimalNum(0, gPokedexEntriesJP[sPokedexListItem->dexNum].weight, 0x10, 9);
@@ -2438,9 +2438,9 @@ void Task_LoadInfoScreen(u8 taskId)
         }
         else
         {
-            PrintInfoScreenText(gPokedexData_085C8FA2, 0xD, 5);
+            PrintInfoScreenText(sInfoTextUnknownCategory, 0xD, 5);
             PrintInfoScreenText(sInfoTextUnknownHeight, 0x10, 7);
-            PrintInfoScreenText(gPokedexData_085C8FB3, 0x10, 9);
+            PrintInfoScreenText(sInfoTextUnknownWeight, 0x10, 9);
             PrintInfoScreenText(sInfoTextUnknownDescription, 3, 0xD);
             LoadPalette(sInfoPaletteSource, 0x31, 0x1E);
         }
@@ -3241,8 +3241,8 @@ static void Task_DisplayCaughtMonDexPage(u8 taskId)
 
             PrintCryScreenSpeciesName(0, dexNum, 0x11, 3);
             PrintInfoScreenText((const u8 *)0x085C8FBB, 0xD, 5);
-            PrintInfoScreenText(gPokedexData_085C8FC5, 0x10, 7);
-            PrintInfoScreenText(gPokedexData_085C8FCC, 0x10, 9);
+            PrintInfoScreenText(sInfoTextHeightLabel, 0x10, 7);
+            PrintInfoScreenText(sInfoTextWeightLabel, 0x10, 9);
 
             entryOffset = dexNum * 0x1C;
             entryBase = (const u8 *)gPokedexEntriesJP;

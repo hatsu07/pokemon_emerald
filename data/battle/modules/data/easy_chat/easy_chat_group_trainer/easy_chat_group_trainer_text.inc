@@ -1,5 +1,5 @@
-	.globl gPokedexData_085C8FA2
-gPokedexData_085C8FA2: @ 0x085C8FA2
+	.globl sInfoTextUnknownCategory
+sInfoTextUnknownCategory: @ 0x085C8FA2
 	@ Referenced from asm/pokedex.s; exact 5-byte substructure is not yet proven.
 	@ ROM bytes: AC AC AC AC AC
 	.space 0x5, 0xAC
@@ -18,8 +18,8 @@ gText_Rom_5C8FAC: @ 0x085C8FAC
 	@ Decoded text from ROM range: offset=0x5C8FAC, size=0x7
 	.string "？？？,？m{EOS}"
 	@ pret/pokeemerald-jp direct xref for 0x085C8FB3: pokedex.s: Task_LoadInfoScreen
-	.globl gPokedexData_085C8FB3
-gPokedexData_085C8FB3: @ 0x085C8FB3
+	.globl sInfoTextUnknownWeight
+sInfoTextUnknownWeight: @ 0x085C8FB3
 	@ analyzed canonical ROM range 0x085C8FB3-0x085C8FBA
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
