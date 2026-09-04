@@ -4,28 +4,6 @@
 .syntax unified
 
 
-	thumb_func_start Task_ExitSearchWaitForFade
-Task_ExitSearchWaitForFade: @ 0x080C13B4
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	ldr r0, _080C13D8
-	ldrb r1, [r0, #7]
-	movs r0, #0x80
-	ands r0, r1
-	cmp r0, #0
-	bne _080C13D0
-	bl FreeSearchWindowAndBgBuffers
-	adds r0, r4, #0
-	bl DestroyTask
-_080C13D0:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080C13D8: .4byte gPaletteFade
-	thumb_func_end Task_ExitSearchWaitForFade
-
 	@ Semantic values for the remaining Pokedex ASM literal pool entries.
 @ BG text tilemap entry: bits 0-9 tile, bit 10 H-flip, bit 11 V-flip,
 @ bits 12-15 palette. These .set directives emit no ROM bytes.

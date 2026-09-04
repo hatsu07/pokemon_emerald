@@ -4508,3 +4508,13 @@ void Task_ExitSearch(u8 taskId)
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_ExitSearchWaitForFade;
 }
+
+
+void Task_ExitSearchWaitForFade(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        FreeSearchWindowAndBgBuffers();
+        DestroyTask(taskId);
+    }
+}
