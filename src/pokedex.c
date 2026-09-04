@@ -4539,3 +4539,59 @@ void SetSearchRectHighlight(u8 flags, u8 x, u8 y, u8 width)
         *(u16 *)(ptr + (y + 1) * 64 + (x + i) * 2) = temp;
     }
 }
+
+
+struct SearchMenuTopBarItem_Match
+{
+    const u8 *description;
+    u8 highlightX;
+    u8 highlightY;
+    u8 highlightWidth;
+};
+
+struct SearchMenuItem_Match
+{
+    const u8 *description;
+    u8 titleBgX;
+    u8 titleBgY;
+    u8 titleBgWidth;
+    u8 selectionBgX;
+    u8 selectionBgY;
+    u8 selectionBgWidth;
+};
+
+extern const struct SearchMenuTopBarItem_Match sSearchMenuTopBarItems[];
+extern const struct SearchMenuItem_Match sSearchMenuItems[];
+
+
+void DrawSearchMenuItemBgHighlight(u8 searchBg, bool8 unselected, bool8 disabled)
+{
+    u8 highlightFlags = (unselected & 1) | ((disabled & 1) << 1);
+
+    switch (searchBg)
+    {
+    case 0:
+    case 1:
+    case 2:
+        SetSearchRectHighlight(highlightFlags, sSearchMenuTopBarItems[searchBg].highlightX, sSearchMenuTopBarItems[searchBg].highlightY, sSearchMenuTopBarItems[searchBg].highlightWidth);
+        break;
+    case 3:
+    case 4:
+    case 7:
+    case 8:
+        SetSearchRectHighlight(highlightFlags, sSearchMenuItems[searchBg - 3].titleBgX, sSearchMenuItems[searchBg - 3].titleBgY, sSearchMenuItems[searchBg - 3].titleBgWidth);
+    case 5:
+    case 6:
+        SetSearchRectHighlight(highlightFlags, sSearchMenuItems[searchBg - 3].selectionBgX, sSearchMenuItems[searchBg - 3].selectionBgY, sSearchMenuItems[searchBg - 3].selectionBgWidth);
+        break;
+    case 10:
+        SetSearchRectHighlight(highlightFlags, sSearchMenuItems[2].titleBgX, sSearchMenuItems[2].titleBgY, sSearchMenuItems[2].titleBgWidth);
+        break;
+    case 9:
+        if (!IsNationalPokedexEnabled())
+            SetSearchRectHighlight(highlightFlags, sSearchMenuItems[searchBg - 3].titleBgX, sSearchMenuItems[searchBg - 3].titleBgY - 2, sSearchMenuItems[searchBg - 3].titleBgWidth);
+        else
+            SetSearchRectHighlight(highlightFlags, sSearchMenuItems[searchBg - 3].titleBgX, sSearchMenuItems[searchBg - 3].titleBgY, sSearchMenuItems[searchBg - 3].titleBgWidth);
+        break;
+    }
+}
