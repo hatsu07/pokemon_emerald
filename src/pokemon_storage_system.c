@@ -15,6 +15,7 @@ struct Pokemon
 u32 GetBoxMonDataAt(u8 boxId, u8 monPosition, s32 field);
 u32 GetMonData(struct Pokemon *mon, s32 field);
 extern struct Pokemon gPlayerParty[6];
+extern u16 gSpecialVar_0x8004;
 
 u8 CountMonsInBox(u8 boxId)
 {
@@ -78,4 +79,9 @@ u8 CountPartyAliveNonEggMonsExcept(u8 ignoredSlot)
     }
 
     return count;
+}
+
+u8 CountPartyAliveNonEggMons_IgnoreVar0x8004Slot(void)
+{
+    return CountPartyAliveNonEggMonsExcept((u8)gSpecialVar_0x8004);
 }

@@ -3,20 +3,6 @@
 .text
 .syntax unified
 
-	thumb_func_start CountPartyAliveNonEggMons_IgnoreVar0x8004Slot
-CountPartyAliveNonEggMons_IgnoreVar0x8004Slot: @ 0x080C6938
-	push {lr}
-	ldr r0, _080C694C
-	ldrb r0, [r0]
-	bl CountPartyAliveNonEggMonsExcept
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080C694C: .4byte 0x02037280
-	thumb_func_end CountPartyAliveNonEggMons_IgnoreVar0x8004Slot
-
 	thumb_func_start CountPartyMons
 CountPartyMons: @ 0x080C6950
 	push {r4, r5, lr}
