@@ -4642,3 +4642,11 @@ void SetInitialSearchMenuBgHighlights(u8 topBarItem)
         break;
     }
 }
+
+
+void HighlightSelectedSearchTopBarItem(u8 topBarItem)
+{
+    SetInitialSearchMenuBgHighlights(topBarItem);
+    ClearSearchMenuRect(0, 14, 29, 19);
+    PrintSearchText(sSearchMenuTopBarItems[topBarItem].description, 2, 15);
+}

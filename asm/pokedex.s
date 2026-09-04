@@ -20,32 +20,6 @@
 
 
 
-	thumb_func_start HighlightSelectedSearchTopBarItem
-HighlightSelectedSearchTopBarItem: @ 0x080C1684
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	adds r0, r4, #0
-	bl SetInitialSearchMenuBgHighlights
-	movs r0, #0
-	movs r1, #0xe
-	movs r2, #0x1d
-	movs r3, #0x13
-	bl ClearSearchMenuRect
-	ldr r0, _080C16B4
-	lsls r4, r4, #3
-	adds r4, r4, r0
-	ldr r0, [r4]
-	movs r1, #2
-	movs r2, #0xf
-	bl PrintSearchText
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080C16B4: .4byte sSearchMenuTopBarItems
-	thumb_func_end HighlightSelectedSearchTopBarItem
 
 	thumb_func_start HighlightSelectedSearchMenuItem
 HighlightSelectedSearchMenuItem: @ 0x080C16B8
