@@ -489,7 +489,7 @@ void LoadPlayArrowPalette(bool8 cryPlaying);
 
 struct CryScreenWindowJP
 {
-    u16 unk0;
+    u16 unusedValue;
     u8 unused;
     u8 paletteNo;
     u8 xPos;
@@ -2778,7 +2778,7 @@ void Task_LoadCryScreen(u8 taskId)
         {
             struct CryScreenWindowJP waveformWindow;
 
-            waveformWindow.unk0 = 0x4020;
+            waveformWindow.unusedValue = 0x4020;
             waveformWindow.unused = 31;
             waveformWindow.paletteNo = 8;
             waveformWindow.yPos = 30;
