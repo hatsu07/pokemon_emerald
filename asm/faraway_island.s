@@ -460,114 +460,114 @@ _081D3C50:
 _081D3C60:
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_081D4294
+	bl ShouldMewMoveNorth
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081D3C9C
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_081D42D8
+	bl ShouldMewMoveEast
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081D3C84
 	movs r0, #2
-	bl sub_081D43A4
+	bl GetRandomMewDirectionCandidate
 	b _081D3E92
 _081D3C84:
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_081D4360
+	bl ShouldMewMoveWest
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081D3C94
 	b _081D3AFC
 _081D3C94:
 	movs r0, #2
-	bl sub_081D43A4
+	bl GetRandomMewDirectionCandidate
 	b _081D3E92
 _081D3C9C:
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_081D431C
+	bl ShouldMewMoveSouth
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081D3CD8
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_081D42D8
+	bl ShouldMewMoveEast
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081D3CC0
 	movs r0, #2
-	bl sub_081D43A4
+	bl GetRandomMewDirectionCandidate
 	b _081D3E92
 _081D3CC0:
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_081D4360
+	bl ShouldMewMoveWest
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081D3CD0
 	b _081D3BB8
 _081D3CD0:
 	movs r0, #2
-	bl sub_081D43A4
+	bl GetRandomMewDirectionCandidate
 	b _081D3E92
 _081D3CD8:
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_081D42D8
+	bl ShouldMewMoveEast
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081D3D14
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_081D4294
+	bl ShouldMewMoveNorth
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081D3CFC
 	movs r0, #2
-	bl sub_081D43A4
+	bl GetRandomMewDirectionCandidate
 	b _081D3E92
 _081D3CFC:
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_081D431C
+	bl ShouldMewMoveSouth
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081D3D0C
 	b _081D3A88
 _081D3D0C:
 	movs r0, #2
-	bl sub_081D43A4
+	bl GetRandomMewDirectionCandidate
 	b _081D3E92
 _081D3D14:
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_081D4360
+	bl ShouldMewMoveWest
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081D3D50
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_081D4294
+	bl ShouldMewMoveNorth
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _081D3D38
 	movs r0, #2
-	bl sub_081D43A4
+	bl GetRandomMewDirectionCandidate
 	b _081D3E92
 _081D3D38:
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_081D431C
+	bl ShouldMewMoveSouth
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _081D3D48
 	b _081D3C2A
 _081D3D48:
 	movs r0, #2
-	bl sub_081D43A4
+	bl GetRandomMewDirectionCandidate
 	b _081D3E92
 _081D3D50:
 	ldr r0, _081D3EA4
@@ -1249,8 +1249,8 @@ _081D428C: .4byte 0x0203CC1C
 _081D4290: .4byte 0x020205AC
 	thumb_func_end DestroyMewEmergingGrassSprite
 
-	thumb_func_start sub_081D4294
-sub_081D4294: @ 0x081D4294
+	thumb_func_start ShouldMewMoveNorth
+ShouldMewMoveNorth: @ 0x081D4294
 	push {r4, lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x18
@@ -1285,10 +1285,10 @@ _081D42D2:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D4294
+	thumb_func_end ShouldMewMoveNorth
 
-	thumb_func_start sub_081D42D8
-sub_081D42D8: @ 0x081D42D8
+	thumb_func_start ShouldMewMoveEast
+ShouldMewMoveEast: @ 0x081D42D8
 	push {r4, lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x18
@@ -1323,10 +1323,10 @@ _081D4316:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D42D8
+	thumb_func_end ShouldMewMoveEast
 
-	thumb_func_start sub_081D431C
-sub_081D431C: @ 0x081D431C
+	thumb_func_start ShouldMewMoveSouth
+ShouldMewMoveSouth: @ 0x081D431C
 	push {r4, lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x18
@@ -1361,10 +1361,10 @@ _081D435A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D431C
+	thumb_func_end ShouldMewMoveSouth
 
-	thumb_func_start sub_081D4360
-sub_081D4360: @ 0x081D4360
+	thumb_func_start ShouldMewMoveWest
+ShouldMewMoveWest: @ 0x081D4360
 	push {r4, lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x18
@@ -1399,10 +1399,10 @@ _081D439E:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081D4360
+	thumb_func_end ShouldMewMoveWest
 
-	thumb_func_start sub_081D43A4
-sub_081D43A4: @ 0x081D43A4
+	thumb_func_start GetRandomMewDirectionCandidate
+GetRandomMewDirectionCandidate: @ 0x081D43A4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1422,5 +1422,5 @@ sub_081D43A4: @ 0x081D43A4
 	.align 2, 0
 _081D43C8: .4byte 0x030012F4
 _081D43CC: .4byte 0x0000403A
-	thumb_func_end sub_081D43A4
+	thumb_func_end GetRandomMewDirectionCandidate
 
