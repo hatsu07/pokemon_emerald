@@ -4,10 +4,17 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef signed short s16;
 
+struct Pokemon
+{
+    u8 data[100];
+};
+
 #define POKEMON_STORAGE_BOX_CAPACITY 30
 #define BOX_MON_DATA_SPECIES 11
 
 u32 GetBoxMonDataAt(u8 boxId, u8 monPosition, s32 field);
+u32 GetMonData(struct Pokemon *mon, s32 field);
+extern struct Pokemon gPlayerParty[6];
 
 u8 CountMonsInBox(u8 boxId)
 {
@@ -34,4 +41,20 @@ s16 GetFirstFreeBoxSpot(u8 boxId)
     }
 
     return -1;
+}
+
+u8 CountPartyNonEggMons(void)
+{
+    u16 i;
+    u16 count;
+
+    for (i = 0, count = 0; i < 6; i++)
+    {
+        struct Pokemon *mon = &gPlayerParty[i];
+
+        if (GetMonData(mon, 11) != 0 && GetMonData(mon, 45) == 0)
+            count++;
+    }
+
+    return count;
 }

@@ -3,45 +3,6 @@
 .text
 .syntax unified
 
-	thumb_func_start CountPartyNonEggMons
-CountPartyNonEggMons: @ 0x080C6894
-	push {r4, r5, r6, lr}
-	movs r5, #0
-	movs r6, #0
-_080C689A:
-	movs r0, #0x64
-	adds r1, r5, #0
-	muls r1, r0, r1
-	ldr r0, _080C68D8
-	adds r4, r1, r0
-	adds r0, r4, #0
-	movs r1, #0xb
-	bl GetMonData
-	cmp r0, #0
-	beq _080C68C2
-	adds r0, r4, #0
-	movs r1, #0x2d
-	bl GetMonData
-	cmp r0, #0
-	bne _080C68C2
-	adds r0, r6, #1
-	lsls r0, r0, #0x10
-	lsrs r6, r0, #0x10
-_080C68C2:
-	adds r0, r5, #1
-	lsls r0, r0, #0x10
-	lsrs r5, r0, #0x10
-	cmp r5, #5
-	bls _080C689A
-	lsls r0, r6, #0x18
-	lsrs r0, r0, #0x18
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080C68D8: .4byte 0x02024190
-	thumb_func_end CountPartyNonEggMons
-
 	thumb_func_start CountPartyAliveNonEggMonsExcept
 CountPartyAliveNonEggMonsExcept: @ 0x080C68DC
 	push {r4, r5, r6, r7, lr}
