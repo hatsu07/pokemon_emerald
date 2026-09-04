@@ -1024,8 +1024,8 @@ gPokedexSearchMenuHoenn_Tilemap:
 	.error "gPokedexSearchMenuHoenn_Tilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x0854410C: pokedex.s: DoPokedexSearch
-	.globl gPokedexData_0854410C
-gPokedexData_0854410C: @ 0x0854410C
+	.globl sLetterSearchRanges
+sLetterSearchRanges: @ 0x0854410C
 	@ analyzed canonical ROM range 0x0854410C-0x08544133
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x28 entries=20
@@ -1033,106 +1033,106 @@ gPokedexData_0854410C: @ 0x0854410C
 	.2byte 0x0560, 0x0591, 0x0565, 0x0000, 0x056A, 0x0A96, 0x056F, 0x0000
 	.2byte 0x0577, 0x0000, 0x0374, 0x037C
 	@ pret/pokeemerald-jp direct xref for 0x08544134: pokedex.s: DrawSearchMenuItemBgHighlight, HighlightSelectedSearchTopBarItem
-	.globl gPokedexData_08544134
-gPokedexData_08544134: @ 0x08544134
+	.globl sSearchMenuTopBarItems
+sSearchMenuTopBarItems: @ 0x08544134
 	@ analyzed canonical ROM range 0x08544134-0x0854414B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x08544134 size=0x4 source=v54_multi_pointer
 	.4byte gText_SearchForPkmnBasedOnParameters
-	@ ANALYSIS: POKEDEX_TILEMAP_PALETTE_REGION size=0x4 addr=0x08544138 parent=gPokedexData_08544134 x=0 y=0 width=5 padding=0
+	@ ANALYSIS: POKEDEX_TILEMAP_PALETTE_REGION size=0x4 addr=0x08544138 parent=sSearchMenuTopBarItems x=0 y=0 width=5 padding=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x08544138 size=0x4
 	.byte 0, 0, 5, 0 @ x, y, width, padding
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0854413C size=0x4 source=v54_multi_pointer
 	.4byte gText_SwitchPokedexListings
-	@ ANALYSIS: POKEDEX_TILEMAP_PALETTE_REGION size=0x4 addr=0x08544140 parent=gPokedexData_08544134 x=6 y=0 width=5 padding=0
+	@ ANALYSIS: POKEDEX_TILEMAP_PALETTE_REGION size=0x4 addr=0x08544140 parent=sSearchMenuTopBarItems x=6 y=0 width=5 padding=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x08544140 size=0x4
 	.byte 6, 0, 5, 0 @ x, y, width, padding
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x08544144 size=0x4 source=v54_multi_pointer
 	.4byte gText_ReturnToPokedex
-	@ ANALYSIS: POKEDEX_TILEMAP_PALETTE_REGION size=0x4 addr=0x08544148 parent=gPokedexData_08544134 x=12 y=0 width=5 padding=0
+	@ ANALYSIS: POKEDEX_TILEMAP_PALETTE_REGION size=0x4 addr=0x08544148 parent=sSearchMenuTopBarItems x=12 y=0 width=5 padding=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x08544148 size=0x4
 	.byte 12, 0, 5, 0 @ x, y, width, padding
 	@ pret/pokeemerald-jp direct xref for 0x0854414C: pokedex.s: DrawSearchMenuItemBgHighlight, HighlightSelectedSearchMenuItem
-	.globl gPokedexData_0854414C
-gPokedexData_0854414C: @ 0x0854414C
+	.globl sSearchMenuItems
+sSearchMenuItems: @ 0x0854414C
 	@ analyzed canonical ROM range 0x0854414C-0x0854419F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0854414C size=0x4 source=v54_multi_pointer
 	.4byte gText_ListByFirstLetter
-	@ ANALYSIS: POKEDEX_DUAL_TILEMAP_PALETTE_REGIONS size=0x8 addr=0x08544150 parent=gPokedexData_0854414C primary=0,2,5 secondary=5,2,12 padding=0,0
+	@ ANALYSIS: POKEDEX_DUAL_TILEMAP_PALETTE_REGIONS size=0x8 addr=0x08544150 parent=sSearchMenuItems primary=0,2,5 secondary=5,2,12 padding=0,0
 	@ ANALYSIS: SOURCE_RANGE addr=0x08544150 size=0x8
 	.byte 0, 2, 5 @ primary x, y, width
 	.byte 5, 2, 12 @ secondary x, y, width
 	.byte 0, 0 @ padding
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x08544158 size=0x4 source=v54_multi_pointer
 	.4byte gText_ListByBodyColor
-	@ ANALYSIS: POKEDEX_DUAL_TILEMAP_PALETTE_REGIONS size=0x8 addr=0x0854415C parent=gPokedexData_0854414C primary=0,4,5 secondary=5,4,12 padding=0,0
+	@ ANALYSIS: POKEDEX_DUAL_TILEMAP_PALETTE_REGIONS size=0x8 addr=0x0854415C parent=sSearchMenuItems primary=0,4,5 secondary=5,4,12 padding=0,0
 	@ ANALYSIS: SOURCE_RANGE addr=0x0854415C size=0x8
 	.byte 0, 4, 5 @ primary x, y, width
 	.byte 5, 4, 12 @ secondary x, y, width
 	.byte 0, 0 @ padding
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x08544164 size=0x4 source=v54_multi_pointer
 	.4byte gText_ListByType
-	@ ANALYSIS: POKEDEX_DUAL_TILEMAP_PALETTE_REGIONS size=0x8 addr=0x08544168 parent=gPokedexData_0854414C primary=0,6,5 secondary=5,6,6 padding=0,0
+	@ ANALYSIS: POKEDEX_DUAL_TILEMAP_PALETTE_REGIONS size=0x8 addr=0x08544168 parent=sSearchMenuItems primary=0,6,5 secondary=5,6,6 padding=0,0
 	@ ANALYSIS: SOURCE_RANGE addr=0x08544168 size=0x8
 	.byte 0, 6, 5 @ primary x, y, width
 	.byte 5, 6, 6 @ secondary x, y, width
 	.byte 0, 0 @ padding
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x08544170 size=0x4 source=v54_multi_pointer
 	.4byte gText_ListByType
-	@ ANALYSIS: POKEDEX_DUAL_TILEMAP_PALETTE_REGIONS size=0x8 addr=0x08544174 parent=gPokedexData_0854414C primary=0,6,5 secondary=11,6,6 padding=0,0
+	@ ANALYSIS: POKEDEX_DUAL_TILEMAP_PALETTE_REGIONS size=0x8 addr=0x08544174 parent=sSearchMenuItems primary=0,6,5 secondary=11,6,6 padding=0,0
 	@ ANALYSIS: SOURCE_RANGE addr=0x08544174 size=0x8
 	.byte 0, 6, 5 @ primary x, y, width
 	.byte 11, 6, 6 @ secondary x, y, width
 	.byte 0, 0 @ padding
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0854417C size=0x4 source=v54_multi_pointer
 	.4byte gText_SelectPokedexListingMode
-	@ ANALYSIS: POKEDEX_DUAL_TILEMAP_PALETTE_REGIONS size=0x8 addr=0x08544180 parent=gPokedexData_0854414C primary=0,8,5 secondary=5,8,12 padding=0,0
+	@ ANALYSIS: POKEDEX_DUAL_TILEMAP_PALETTE_REGIONS size=0x8 addr=0x08544180 parent=sSearchMenuItems primary=0,8,5 secondary=5,8,12 padding=0,0
 	@ ANALYSIS: SOURCE_RANGE addr=0x08544180 size=0x8
 	.byte 0, 8, 5 @ primary x, y, width
 	.byte 5, 8, 12 @ secondary x, y, width
 	.byte 0, 0 @ padding
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x08544188 size=0x4 source=v54_multi_pointer
 	.4byte gText_SelectPokedexMode
-	@ ANALYSIS: POKEDEX_DUAL_TILEMAP_PALETTE_REGIONS size=0x8 addr=0x0854418C parent=gPokedexData_0854414C primary=0,10,5 secondary=5,10,12 padding=0,0
+	@ ANALYSIS: POKEDEX_DUAL_TILEMAP_PALETTE_REGIONS size=0x8 addr=0x0854418C parent=sSearchMenuItems primary=0,10,5 secondary=5,10,12 padding=0,0
 	@ ANALYSIS: SOURCE_RANGE addr=0x0854418C size=0x8
 	.byte 0, 10, 5 @ primary x, y, width
 	.byte 5, 10, 12 @ secondary x, y, width
 	.byte 0, 0 @ padding
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x08544194 size=0x4 source=v54_multi_pointer
 	.4byte gText_ExecuteSearchSwitch
-	@ ANALYSIS: POKEDEX_DUAL_TILEMAP_PALETTE_REGIONS size=0x8 addr=0x08544198 parent=gPokedexData_0854414C primary=0,12,5 secondary=0,0,0 padding=0,0
+	@ ANALYSIS: POKEDEX_DUAL_TILEMAP_PALETTE_REGIONS size=0x8 addr=0x08544198 parent=sSearchMenuItems primary=0,12,5 secondary=0,0,0 padding=0,0
 	@ ANALYSIS: SOURCE_RANGE addr=0x08544198 size=0x8
 	.byte 0, 12, 5 @ primary x, y, width
 	.byte 0, 0, 0 @ secondary x, y, width
 	.byte 0, 0 @ padding
 	@ pret/pokeemerald-jp direct xref for 0x085441A0: pokedex.s: Task_HandleSearchMenuInput
-	.globl gPokedexData_085441A0
-gPokedexData_085441A0: @ 0x085441A0
+	.globl sSearchMovementMap_SearchNatDex
+sSearchMovementMap_SearchNatDex: @ 0x085441A0
 	@ analyzed canonical ROM range 0x085441A0-0x085441BB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x1C entries=14
 	.2byte 0xFFFF, 0x01FF, 0xFFFF, 0x0200, 0x03FF, 0x0401, 0xFF02, 0x0401
 	.2byte 0xFFFF, 0x0502, 0xFFFF, 0x0604, 0xFFFF, 0xFF05
 	@ pret/pokeemerald-jp direct xref for 0x085441BC: pokedex.s: Task_HandleSearchMenuInput
-	.globl gPokedexData_085441BC
-gPokedexData_085441BC: @ 0x085441BC
+	.globl sSearchMovementMap_ShiftNatDex
+sSearchMovementMap_ShiftNatDex: @ 0x085441BC
 	@ analyzed canonical ROM range 0x085441BC-0x085441D7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x1C entries=14
 	.2byte 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF
 	.2byte 0xFFFF, 0x05FF, 0xFFFF, 0x0604, 0xFFFF, 0xFF05
 	@ pret/pokeemerald-jp direct xref for 0x085441D8: pokedex.s: Task_HandleSearchMenuInput
-	.globl gPokedexData_085441D8
-gPokedexData_085441D8: @ 0x085441D8
+	.globl sSearchMovementMap_SearchHoennDex
+sSearchMovementMap_SearchHoennDex: @ 0x085441D8
 	@ analyzed canonical ROM range 0x085441D8-0x085441F3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x1C entries=14
 	.2byte 0xFFFF, 0x01FF, 0xFFFF, 0x0200, 0x03FF, 0x0401, 0xFF02, 0x0401
 	.2byte 0xFFFF, 0x0602, 0xFFFF, 0xFFFF, 0xFFFF, 0xFF04
 	@ pret/pokeemerald-jp direct xref for 0x085441F4: pokedex.s: Task_HandleSearchMenuInput
-	.globl gPokedexData_085441F4
-gPokedexData_085441F4: @ 0x085441F4
+	.globl sSearchMovementMap_ShiftHoennDex
+sSearchMovementMap_ShiftHoennDex: @ 0x085441F4
 	@ analyzed canonical ROM range 0x085441F4-0x0854420F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x1C entries=14

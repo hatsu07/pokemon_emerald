@@ -25,8 +25,8 @@ Task_HandleSearchMenuInput: @ 0x080C0C7C
 	b _080C0CBC
 	.align 2, 0
 _080C0CA4: .4byte 0x03005B60
-_080C0CA8: .4byte gPokedexData_085441BC
-_080C0CAC: .4byte gPokedexData_085441F4
+_080C0CA8: .4byte sSearchMovementMap_ShiftNatDex
+_080C0CAC: .4byte sSearchMovementMap_ShiftHoennDex
 _080C0CB0:
 	bl IsNationalPokedexEnabled
 	ldr r6, _080C0CE8
@@ -55,8 +55,8 @@ _080C0CBC:
 	str r0, [r1]
 	b _080C0F14
 	.align 2, 0
-_080C0CE8: .4byte gPokedexData_085441A0
-_080C0CEC: .4byte gPokedexData_085441D8
+_080C0CE8: .4byte sSearchMovementMap_SearchNatDex
+_080C0CEC: .4byte sSearchMovementMap_SearchHoennDex
 _080C0CF0: .4byte 0x03002360
 _080C0CF4: .4byte 0x03005B60
 _080C0CF8: .4byte Task_SwitchToSearchMenuTopBar + 1
@@ -981,7 +981,7 @@ _080C146C: @ jump table
 	ldrb r2, [r0, #5]
 	b _080C1506
 	.align 2, 0
-_080C14A4: .4byte gPokedexData_08544134
+_080C14A4: .4byte sSearchMenuTopBarItems
 .LDrawSearchMenuItemBgHighlight_Case3_4_7_8:
 	ldr r2, _080C14D4
 	subs r1, r4, #3
@@ -1006,7 +1006,7 @@ _080C14A4: .4byte gPokedexData_08544134
 	ldrb r3, [r0, #9]
 	b _080C1508
 	.align 2, 0
-_080C14D4: .4byte gPokedexData_0854414C
+_080C14D4: .4byte sSearchMenuItems
 .LDrawSearchMenuItemBgHighlight_Case10:
 	ldr r0, _080C14E4
 	ldrb r1, [r0, #0x1c]
@@ -1014,7 +1014,7 @@ _080C14D4: .4byte gPokedexData_0854414C
 	ldrb r3, [r0, #0x1e]
 	b _080C1508
 	.align 2, 0
-_080C14E4: .4byte gPokedexData_0854414C
+_080C14E4: .4byte sSearchMenuItems
 .LDrawSearchMenuItemBgHighlight_Case9:
 	bl IsNationalPokedexEnabled
 	cmp r0, #0
@@ -1037,7 +1037,7 @@ _080C1508:
 	bl SetSearchRectHighlight
 	b _080C152C
 	.align 2, 0
-_080C1510: .4byte gPokedexData_0854414C
+_080C1510: .4byte sSearchMenuItems
 _080C1514:
 	ldr r2, _080C1534
 	subs r1, r4, #3
@@ -1055,7 +1055,7 @@ _080C152C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C1534: .4byte gPokedexData_0854414C
+_080C1534: .4byte sSearchMenuItems
 	thumb_func_end DrawSearchMenuItemBgHighlight
 
 	thumb_func_start SetInitialSearchMenuBgHighlights
@@ -1229,7 +1229,7 @@ HighlightSelectedSearchTopBarItem: @ 0x080C1684
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C16B4: .4byte gPokedexData_08544134
+_080C16B4: .4byte sSearchMenuTopBarItems
 	thumb_func_end HighlightSelectedSearchTopBarItem
 
 	thumb_func_start HighlightSelectedSearchMenuItem
@@ -1311,7 +1311,7 @@ _080C1732:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C1758: .4byte gPokedexData_0854414C
+_080C1758: .4byte sSearchMenuItems
 	thumb_func_end HighlightSelectedSearchMenuItem
 
 	thumb_func_start PrintSelectedSearchParameters

@@ -3851,7 +3851,7 @@ u16 CreateSizeScreenTrainerPic(u16 trainerPicId, s16 x, s16 y, s8 paletteSlot)
         0xFFFF);
 }
 
-extern const u8 gPokedexData_0854410C[][4];
+extern const u8 sLetterSearchRanges[][4];
 
 struct PokedexSearchBaseStatsView
 {
@@ -3893,12 +3893,12 @@ int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, u8 bodyColor, u8 type1, u
             species = NationalPokedexNumToSpecies(sPokedexView->pokedexList[i].dexNum);
             firstLetter = gSpeciesNames[species][0];
 
-            if ((firstLetter >= gPokedexData_0854410C[abcGroup][0]
-              && firstLetter < gPokedexData_0854410C[abcGroup][0]
-                             + gPokedexData_0854410C[abcGroup][1])
-             || (firstLetter >= gPokedexData_0854410C[abcGroup][2]
-              && firstLetter < gPokedexData_0854410C[abcGroup][2]
-                             + gPokedexData_0854410C[abcGroup][3]))
+            if ((firstLetter >= sLetterSearchRanges[abcGroup][0]
+              && firstLetter < sLetterSearchRanges[abcGroup][0]
+                             + sLetterSearchRanges[abcGroup][1])
+             || (firstLetter >= sLetterSearchRanges[abcGroup][2]
+              && firstLetter < sLetterSearchRanges[abcGroup][2]
+                             + sLetterSearchRanges[abcGroup][3]))
             {
                 sPokedexView->pokedexList[resultsCount] = sPokedexView->pokedexList[i];
                 resultsCount++;
