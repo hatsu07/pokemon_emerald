@@ -181,6 +181,17 @@ u8 LoadSpritePalette();
 void LoadSpriteSheets();
 void FreeSpritePaletteByTag(u16 tag);
 void FreeSpriteTilesByTag(u16 tag);
+void ChooseBoxMenu_CreateSprites(u8 curBox);
+void ChooseBoxMenu_DestroySprites(void);
+void ChooseBoxMenu_MoveLeft(void);
+void ChooseBoxMenu_MoveRight(void);
+void PlaySE(u16 songNum);
+struct StorageMainKeyState
+{
+    u8 filler[0x2E];
+    u16 newKeys;
+};
+#define STORAGE_MAIN_KEY_STATE (*(struct StorageMainKeyState *)0x03002360)
 void *memset();
 
 extern const u16 sChooseBoxMenu_Pal[];
@@ -634,3 +645,41 @@ void FreeChooseBoxMenu(void)
     FreeSpriteTilesByTag(gEwram_JP_020399A4->tileTag);
     FreeSpriteTilesByTag(gEwram_JP_020399A4->tileTag + 1);
 }
+
+void CreateChooseBoxMenuSprites(u8 curBox)
+{
+    ChooseBoxMenu_CreateSprites(curBox);
+}
+
+void DestroyChooseBoxMenuSprites(void)
+{
+    ChooseBoxMenu_DestroySprites();
+}
+
+u8 HandleBoxChooseSelectionInput(void)
+{
+    if (STORAGE_MAIN_KEY_STATE.newKeys & 2)
+    {
+        PlaySE(5);
+        return 201;
+    }
+    if (STORAGE_MAIN_KEY_STATE.newKeys & 1)
+    {
+        PlaySE(5);
+        return gEwram_JP_020399A4->curBox;
+    }
+    if (STORAGE_MAIN_KEY_STATE.newKeys & 0x20)
+    {
+        PlaySE(5);
+        ChooseBoxMenu_MoveLeft();
+    }
+    else if (STORAGE_MAIN_KEY_STATE.newKeys & 0x10)
+    {
+        PlaySE(5);
+        ChooseBoxMenu_MoveRight();
+    }
+
+    return 200;
+}
+
+#undef STORAGE_MAIN_KEY_STATE
