@@ -936,6 +936,7 @@ gMonFootprintTable: @ 0x08543168
 	.4byte gMonIcon_DeoxysNormal + 0x8400 @ [SPECIES_DEOXYS_NORMAL]
 	.4byte gMonIcon_Chimecho + 0x400 @ [SPECIES_CHIMECHO]
 	.4byte gMonIcon_None + 0x400 @ [SPECIES_EGG]
+	.globl sPokedexUiPalettes
 sPokedexUiPalettes: @ 0x085437DC, 4 banks x 16 RGB555 colors
 	rodata_rgb5 15, 16,  0 @ [00] raw=0x020F
 	.globl sPokedexUiPalettes_Continuation

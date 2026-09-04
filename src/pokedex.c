@@ -569,10 +569,14 @@ struct PokedexEntryJP
     u16 trainerOffset;
     u16 unused1A;
 };
+extern const u8 gPokedexEntries[];
+extern const u16 sPokedexUiPalettes[];
+extern const u8 sInfoTextUnknownHeight[];
+extern const u8 sInfoTextOwnedCategory[];
 
-#define gPokedexEntriesJP ((const struct PokedexEntryJP *)0x0854069C)
-#define sInfoTextOwnedCategory ((const u8 *)0x085C8FBB)
-#define sInfoTextUnknownHeight ((const u8 *)0x085C8FAC)
+#define gPokedexEntriesJP ((const struct PokedexEntryJP *)gPokedexEntries)
+
+
 #define sInfoTextUnknownDescription ((const u8 *)0x08539C50)
 extern u8 sInfoPaletteSource[];
 
@@ -4052,7 +4056,7 @@ void Task_LoadSearchMenu(u8 taskId)
                 CopyToBgTilemapBuffer(3, gPokedexSearchMenuHoenn_Tilemap, 0, 0);
             else
                 CopyToBgTilemapBuffer(3, gPokedexSearchMenuNational_Tilemap, 0, 0);
-            LoadPalette(((const u16 *)0x085437DC) + 1, 1, 0x7E);
+            LoadPalette(sPokedexUiPalettes + 1, 1, 0x7E);
             gMain.state = 1;
         }
         break;
