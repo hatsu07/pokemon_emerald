@@ -4851,3 +4851,15 @@ void SetDefaultSearchModeAndOrder(u8 taskId)
     }
     gTasks[taskId].data[4] = selected;
 }
+
+
+bool8 SearchParamCantScrollUp(u8 taskId)
+{
+    u8 menuItem = gTasks[taskId].data[1];
+    const u16 *scrollOffset = &gTasks[taskId].data[sSearchOptions[menuItem].taskDataScrollOffset];
+    u16 maxOption = sSearchOptions[menuItem].numOptions - 1;
+
+    if (maxOption > 5 && *scrollOffset != 0)
+        return FALSE;
+    return TRUE;
+}
