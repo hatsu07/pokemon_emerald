@@ -26,7 +26,20 @@ _080C13D0:
 _080C13D8: .4byte gPaletteFade
 	thumb_func_end Task_ExitSearchWaitForFade
 
-	thumb_func_start SetSearchRectHighlight
+	@ Semantic values for the remaining Pokedex ASM literal pool entries.
+@ BG text tilemap entry: bits 0-9 tile, bit 10 H-flip, bit 11 V-flip,
+@ bits 12-15 palette. These .set directives emit no ROM bytes.
+.set .LSearchRectTileAndFlipMaskValue,        0x00000FFF
+.set .LSearchParamBoxTopLeftEntryValue,       0x00000C0B @ tile 0x0B, H+V flip
+.set .LSearchParamBoxTopEdgeEntryValue,       0x0000080D @ tile 0x0D, V flip
+.set .LSearchParamBoxTopRightEntryValue,      0x0000080B @ tile 0x0B, V flip
+.set .LSearchParamBoxLeftEdgeEntryValue,      0x0000040A @ tile 0x0A, H flip
+.set .LSearchParamBoxBottomLeftOffsetValue,   0x00000362 @ (y=13, x=17) * sizeof(u16)
+.set .LSearchParamBoxBottomLeftEntryValue,    0x0000040B @ tile 0x0B, H flip
+.set .LSearchParamBoxBottomRightOffsetValue,  0x0000037A @ (y=13, x=29) * sizeof(u16)
+.set .LPokedexViewDexModeBackupOffsetValue,   0x00000614
+
+thumb_func_start SetSearchRectHighlight
 SetSearchRectHighlight: @ 0x080C13DC
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
@@ -49,7 +62,7 @@ SetSearchRectHighlight: @ 0x080C13DC
 	bhs _080C1430
 	lsls r0, r5, #6
 	adds r7, r0, r2
-	ldr r5, _080C143C
+	ldr r5, .LSearchRectTileAndFlipMask
 	lsls r2, r6, #0xc
 _080C140C:
 	mov r0, r8
@@ -77,7 +90,7 @@ _080C1430:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C143C: .4byte 0x00000FFF
+.LSearchRectTileAndFlipMask: .4byte .LSearchRectTileAndFlipMaskValue
 	thumb_func_end SetSearchRectHighlight
 
 	thumb_func_start DrawSearchMenuItemBgHighlight
@@ -569,11 +582,11 @@ DrawOrEraseSearchParameterBox: @ 0x080C1838
 	adds r5, r0, #0
 	cmp r4, #0
 	bne _080C18EC
-	ldr r1, _080C18D0
+	ldr r1, .LSearchParamBoxTopLeftEntry
 	adds r0, r1, #0
 	strh r0, [r5, #0x22]
 	movs r2, #0x12
-	ldr r0, _080C18D4
+	ldr r0, .LSearchParamBoxTopEdgeEntry
 	adds r1, r0, #0
 _080C1858:
 	lsls r0, r2, #1
@@ -584,12 +597,12 @@ _080C1858:
 	lsrs r2, r0, #0x10
 	cmp r2, #0x1c
 	bls _080C1858
-	ldr r1, _080C18D8
+	ldr r1, .LSearchParamBoxTopRightEntry
 	adds r0, r1, #0
 	strh r0, [r5, #0x3a]
 	movs r3, #1
 	movs r6, #2
-	ldr r2, _080C18DC
+	ldr r2, .LSearchParamBoxLeftEdgeEntry
 	adds r7, r2, #0
 _080C1876:
 	lsls r0, r3, #6
@@ -614,9 +627,9 @@ _080C1882:
 	lsrs r3, r0, #0x10
 	cmp r3, #0xc
 	bls _080C1876
-	ldr r0, _080C18E0
+	ldr r0, .LSearchParamBoxBottomLeftOffset
 	adds r1, r5, r0
-	ldr r2, _080C18E4
+	ldr r2, .LSearchParamBoxBottomLeftEntry
 	adds r0, r2, #0
 	strh r0, [r1]
 	movs r2, #0x12
@@ -633,19 +646,19 @@ _080C18B2:
 	lsrs r2, r0, #0x10
 	cmp r2, #0x1c
 	bls _080C18B2
-	ldr r0, _080C18E8
+	ldr r0, .LSearchParamBoxBottomRightOffset
 	adds r1, r5, r0
 	movs r0, #0xb
 	strh r0, [r1]
 	b _080C1910
 	.align 2, 0
-_080C18D0: .4byte 0x00000C0B
-_080C18D4: .4byte 0x0000080D
-_080C18D8: .4byte 0x0000080B
-_080C18DC: .4byte 0x0000040A
-_080C18E0: .4byte 0x00000362
-_080C18E4: .4byte 0x0000040B
-_080C18E8: .4byte 0x0000037A
+.LSearchParamBoxTopLeftEntry: .4byte .LSearchParamBoxTopLeftEntryValue
+.LSearchParamBoxTopEdgeEntry: .4byte .LSearchParamBoxTopEdgeEntryValue
+.LSearchParamBoxTopRightEntry: .4byte .LSearchParamBoxTopRightEntryValue
+.LSearchParamBoxLeftEdgeEntry: .4byte .LSearchParamBoxLeftEdgeEntryValue
+.LSearchParamBoxBottomLeftOffset: .4byte .LSearchParamBoxBottomLeftOffsetValue
+.LSearchParamBoxBottomLeftEntry: .4byte .LSearchParamBoxBottomLeftEntryValue
+.LSearchParamBoxBottomRightOffset: .4byte .LSearchParamBoxBottomRightOffsetValue
 _080C18EC:
 	movs r3, #0
 	movs r6, #0x4f
@@ -851,7 +864,7 @@ SetDefaultSearchModeAndOrder: @ 0x080C1A5C
 	lsrs r4, r0, #0x18
 	ldr r1, _080C1A7C
 	ldr r0, [r1]
-	ldr r2, _080C1A80
+	ldr r2, .LPokedexViewDexModeBackupOffset
 	adds r0, r0, r2
 	ldrh r0, [r0]
 	adds r5, r1, #0
@@ -864,7 +877,7 @@ _080C1A76:
 	b _080C1A86
 	.align 2, 0
 _080C1A7C: .4byte sPokedexView
-_080C1A80: .4byte 0x00000614
+.LPokedexViewDexModeBackupOffset: .4byte .LPokedexViewDexModeBackupOffsetValue
 _080C1A84:
 	movs r3, #1
 _080C1A86:
