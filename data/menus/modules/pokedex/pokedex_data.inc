@@ -487,15 +487,15 @@ gPokedexData_08539C0E: @ 0x08539C0E
 .elseif .L__merged_file_select_734848f43c88 == 2
 	.space 0x20, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08543110: pokedex.s: LoadInfoScreen
-	.globl gPokedexData_08543110
-gPokedexData_08543110: @ 0x08543110
+	.globl gPokedexInfoScreenBgTemplates
+gPokedexInfoScreenBgTemplates: @ 0x08543110
 	@ analyzed canonical ROM range 0x08543110-0x0854311F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x30C8, 0x0000, 0x00D1, 0x0000, 0x10EA, 0x0000, 0x20F3, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08543120: pokedex.s: LoadInfoScreen
-	.globl gPokedexData_08543120
-gPokedexData_08543120: @ 0x08543120
+	.globl gPokedexInfoScreenWindowTemplates
+gPokedexInfoScreenWindowTemplates: @ 0x08543120
 	@ analyzed canonical ROM range 0x08543120-0x08543147
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x28 entries=20
@@ -503,15 +503,15 @@ gPokedexData_08543120: @ 0x08543120
 	.2byte 0x0000, 0x200C, 0x0807, 0x0285, 0x1202, 0x0A03, 0x0908, 0x0365
 	.2byte 0x00FF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08543148: pokedex.s: Task_DisplayCaughtMonDexPage
-	.globl gPokedexData_08543148
-gPokedexData_08543148: @ 0x08543148
+	.globl gPokedexNewEntryInfoScreenBgTemplates
+gPokedexNewEntryInfoScreenBgTemplates: @ 0x08543148
 	@ analyzed canonical ROM range 0x08543148-0x0854314F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x20EA, 0x0000, 0x30F7, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08543150: pokedex.s: Task_DisplayCaughtMonDexPage
-	.globl gPokedexData_08543150
-gPokedexData_08543150: @ 0x08543150
+	.globl gPokedexNewEntryInfoScreenWindowTemplates
+gPokedexNewEntryInfoScreenWindowTemplates: @ 0x08543150
 	@ analyzed canonical ROM range 0x08543150-0x08543167
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12

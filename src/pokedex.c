@@ -451,8 +451,8 @@ extern void SetBgTilemapBuffer(u8 bg, void *tilemap);
 extern void InitWindows(const void *templates);
 extern void DeactivateAllTextPrinters(void);
 
-extern const u8 gPokedexData_08543110[];
-extern const u8 gPokedexData_08543120[];
+extern const u8 gPokedexInfoScreenBgTemplates[];
+extern const u8 gPokedexInfoScreenWindowTemplates[];
 
 extern void Task_LoadInfoScreen(u8 taskId);
 extern void Task_HandleInfoScreenInput(u8 taskId);
@@ -2338,12 +2338,12 @@ u8 LoadInfoScreen(struct PokedexListItem *item, u8 monSpriteId)
     gTasks[taskId].data[5] = 0xFF;
 
     ResetBgsAndClearDma3BusyFlags(0);
-    InitBgsFromTemplates(0, gPokedexData_08543110, 4);
+    InitBgsFromTemplates(0, gPokedexInfoScreenBgTemplates, 4);
     SetBgTilemapBuffer(3, AllocZeroed(0x800));
     SetBgTilemapBuffer(2, AllocZeroed(0x800));
     SetBgTilemapBuffer(1, AllocZeroed(0x800));
     SetBgTilemapBuffer(0, AllocZeroed(0x800));
-    InitWindows(gPokedexData_08543120);
+    InitWindows(gPokedexInfoScreenWindowTemplates);
     DeactivateAllTextPrinters();
 
     return taskId;
@@ -3165,8 +3165,8 @@ void HighlightSubmenuScreenSelectBarItem(u8 selectedScreen, u8 unused)
 
     CopyBgTilemapBufferToVram(1);
 }
-extern const u8 gPokedexData_08543148[];
-extern const u8 gPokedexData_08543150[];
+extern const u8 gPokedexNewEntryInfoScreenBgTemplates[];
+extern const u8 gPokedexNewEntryInfoScreenWindowTemplates[];
 extern const u8 gPokedexData_08537482[];
 extern void PlayCry1(u16 species, s8 pan);
 extern const u32 *GetMonSpritePalFromSpeciesAndPersonality(u16 species, u32 otId, u32 personality);
@@ -3204,10 +3204,10 @@ static void Task_DisplayCaughtMonDexPage(u8 taskId)
             SetVBlankCallback(NULL);
             ResetOtherVideoRegisters(0x100);
             ResetBgsAndClearDma3BusyFlags(0);
-            InitBgsFromTemplates(0, gPokedexData_08543148, 2);
+            InitBgsFromTemplates(0, gPokedexNewEntryInfoScreenBgTemplates, 2);
             SetBgTilemapBuffer(3, AllocZeroed(0x800));
             SetBgTilemapBuffer(2, AllocZeroed(0x800));
-            InitWindows(gPokedexData_08543150);
+            InitWindows(gPokedexNewEntryInfoScreenWindowTemplates);
             DeactivateAllTextPrinters();
             gTasks[taskId].data[0] = 1;
         }
