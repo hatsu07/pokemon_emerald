@@ -4595,3 +4595,50 @@ void DrawSearchMenuItemBgHighlight(u8 searchBg, bool8 unselected, bool8 disabled
         break;
     }
 }
+
+
+void SetInitialSearchMenuBgHighlights(u8 topBarItem)
+{
+    switch (topBarItem)
+    {
+    case 0:
+        DrawSearchMenuItemBgHighlight(0, 0, 0);
+        DrawSearchMenuItemBgHighlight(1, 1, 0);
+        DrawSearchMenuItemBgHighlight(2, 1, 0);
+        DrawSearchMenuItemBgHighlight(3, 1, 0);
+        DrawSearchMenuItemBgHighlight(4, 1, 0);
+        DrawSearchMenuItemBgHighlight(10, 1, 0);
+        DrawSearchMenuItemBgHighlight(5, 1, 0);
+        DrawSearchMenuItemBgHighlight(6, 1, 0);
+        DrawSearchMenuItemBgHighlight(7, 1, 0);
+        DrawSearchMenuItemBgHighlight(8, 1, 0);
+        DrawSearchMenuItemBgHighlight(9, 1, 0);
+        break;
+    case 1:
+        DrawSearchMenuItemBgHighlight(0, 1, 0);
+        DrawSearchMenuItemBgHighlight(1, 0, 0);
+        DrawSearchMenuItemBgHighlight(2, 1, 0);
+        DrawSearchMenuItemBgHighlight(3, 1, 1);
+        DrawSearchMenuItemBgHighlight(4, 1, 1);
+        DrawSearchMenuItemBgHighlight(10, 1, 1);
+        DrawSearchMenuItemBgHighlight(5, 1, 1);
+        DrawSearchMenuItemBgHighlight(6, 1, 1);
+        DrawSearchMenuItemBgHighlight(7, 1, 0);
+        DrawSearchMenuItemBgHighlight(8, 1, 0);
+        DrawSearchMenuItemBgHighlight(9, 1, 0);
+        break;
+    case 2:
+        DrawSearchMenuItemBgHighlight(0, 1, 0);
+        DrawSearchMenuItemBgHighlight(1, 1, 0);
+        DrawSearchMenuItemBgHighlight(2, 0, 0);
+        DrawSearchMenuItemBgHighlight(3, 1, 1);
+        DrawSearchMenuItemBgHighlight(4, 1, 1);
+        DrawSearchMenuItemBgHighlight(10, 1, 1);
+        DrawSearchMenuItemBgHighlight(5, 1, 1);
+        DrawSearchMenuItemBgHighlight(6, 1, 1);
+        DrawSearchMenuItemBgHighlight(7, 1, 1);
+        DrawSearchMenuItemBgHighlight(8, 1, 1);
+        DrawSearchMenuItemBgHighlight(9, 1, 1);
+        break;
+    }
+}
