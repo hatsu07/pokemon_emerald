@@ -1139,7 +1139,7 @@ gPokedexData_085441F4: @ 0x085441F4
 	.2byte 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF
 	.2byte 0xFFFF, 0x06FF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFF04
 	.globl sDexModeOptions
-sDexModeOptions: @ sDexModeOptions
+sDexModeOptions: @ 0x08544210
 	@ struct SearchOptionText { description, title } for Pokedex mode.
 	.4byte gText_DexHoennDescription
 	.4byte gText_DexHoennTitle
@@ -1151,7 +1151,7 @@ sDexModeOptions: @ sDexModeOptions
 	.error "sDexModeOptions size mismatch"
 	.endif
 	.globl sDexOrderOptions
-sDexOrderOptions: @ sDexOrderOptions
+sDexOrderOptions: @ 0x08544228
 	@ struct SearchOptionText { description, title } for Pokedex sort order.
 	.4byte gText_DexSortNumericalDescription
 	.4byte gText_DexSortNumericalTitle
@@ -1276,8 +1276,8 @@ sPointerTable_08544318:
 	.4byte 0 @ +0x90
 	.4byte 0 @ +0x94
 	@ pret/pokeemerald-jp direct xref for 0x085443B0: pokedex.s: GetSearchModeSelection
-	.globl gPokedexData_085443B0
-gPokedexData_085443B0: @ 0x085443B0
+	.globl sPokedexModes
+sPokedexModes: @ 0x085443B0
 	@ analyzed canonical ROM range 0x085443B0-0x085443B1
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2

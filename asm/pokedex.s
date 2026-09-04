@@ -1667,12 +1667,12 @@ _080C1A20:
 	ldr r0, _080C1A28
 	b _080C1A50
 	.align 2, 0
-_080C1A28: .4byte gPokedexData_085443B0
+_080C1A28: .4byte sPokedexModes
 .LGetSearchModeSelection_Case4:
 	ldr r0, _080C1A30
 	b _080C1A50
 	.align 2, 0
-_080C1A30: .4byte 0x085443B2
+_080C1A30: .4byte sOrderOptions
 .LGetSearchModeSelection_Case0:
 	cmp r2, #0
 	beq _080C1A42
@@ -1699,7 +1699,7 @@ _080C1A54:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080C1A58: .4byte 0x085443B8
+_080C1A58: .4byte sDexSearchTypeIds
 	thumb_func_end GetSearchModeSelection
 
 	thumb_func_start SetDefaultSearchModeAndOrder

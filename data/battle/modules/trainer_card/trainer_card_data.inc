@@ -56,10 +56,14 @@ gText_DexSearchAlphaABC_Copy_Pokemon: @ 0x085443B3
 	.if (. - gText_DexSearchAlphaABC_Copy_Pokemon) != 0x6
 	.error "gText_DexSearchAlphaABC_Copy_Pokemon must retain its original byte length"
 	.endif
+	@ Pokédex search-order IDs. JP ROM shares bytes 0x085443B3-0x085443B7
+	@ with the first five bytes of the search-name text immediately above.
+	.globl sOrderOptions
+	.set sOrderOptions, gText_DexSearchAlphaABC_Copy_Pokemon - 1
 	@ Pokédex type-search IDs. TYPE_NONE (0xFF) is the shared byte at
 	@ gText_DexSearchAlphaABC_Copy_Pokemon + 0x5, supplied by the preceding text terminator.
-	.globl gPokedexSearchTypeIds
-	.set gPokedexSearchTypeIds, gText_DexSearchAlphaABC_Copy_Pokemon + 0x5
+	.globl sDexSearchTypeIds
+	.set sDexSearchTypeIds, gText_DexSearchAlphaABC_Copy_Pokemon + 0x5
 	.byte TYPE_NORMAL, TYPE_FIGHT, TYPE_FLYING, TYPE_POISON, TYPE_GROUND, TYPE_ROCK
 	.byte TYPE_BUG, TYPE_GHOST, TYPE_STEEL, TYPE_FIRE, TYPE_WATER, TYPE_GRASS
 	.byte TYPE_ELECTRIC, TYPE_PSYCHIC, TYPE_ICE, TYPE_DRAGON, TYPE_DARK
