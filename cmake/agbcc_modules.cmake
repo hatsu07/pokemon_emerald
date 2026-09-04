@@ -1368,8 +1368,8 @@ add_agbcc_module(UNION_ROOM_START_SCRIPT_INTERACTION union_room_start_script_int
 add_agbcc_module(POKEDEX pokedex)
 # END MATCHING AGBCC POKEDEX FULL C
 
-# BEGIN MATCHING AGBCC POKEMON STORAGE FIRST8
-add_agbcc_module(POKEMON_STORAGE_FIRST8 pokemon_storage_system
+# BEGIN MATCHING AGBCC POKEMON STORAGE FIRST9
+add_agbcc_module(POKEMON_STORAGE_FIRST9 pokemon_storage_system
     SYMBOL_SIZES
         "CountMonsInBox=52"
         "GetFirstFreeBoxSpot=52"
@@ -1378,5 +1378,6 @@ add_agbcc_module(POKEMON_STORAGE_FIRST8 pokemon_storage_system
         "CountPartyAliveNonEggMons_IgnoreVar0x8004Slot=24"
         "CountPartyMons=56"
         "StringCopyAndFillWithSpaces=44"
-        "UnusedWriteRectCpu=124")
-# END MATCHING AGBCC POKEMON STORAGE FIRST8
+        "UnusedWriteRectCpu=124"
+        "UnusedWriteRectDma=196")
+# END MATCHING AGBCC POKEMON STORAGE FIRST9
