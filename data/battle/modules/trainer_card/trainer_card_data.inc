@@ -64,7 +64,7 @@ gText_DexSearchAlphaABC_Copy_Pokemon: @ 0x085443B3
 	.byte TYPE_BUG, TYPE_GHOST, TYPE_STEEL, TYPE_FIRE, TYPE_WATER, TYPE_GRASS
 	.byte TYPE_ELECTRIC, TYPE_PSYCHIC, TYPE_ICE, TYPE_DRAGON, TYPE_DARK
 	.balign 4, 0
-	@ pret/pokeemerald-jp direct xref for 0x085443CC: pokedex.s: Task_SelectSearchMenuItem, Task_HandleSearchParameterInput, sub_080C1918, GetSearchModeSelection, SearchParamCantScrollUp (+1 more)
+	@ pret/pokeemerald-jp direct xref for 0x085443CC: pokedex.s: Task_SelectSearchMenuItem, Task_HandleSearchParameterInput, PrintSearchParameterText, GetSearchModeSelection, SearchParamCantScrollUp (+1 more)
 	.globl gPokedexData_085443CC
 gPokedexData_085443CC: @ 0x085443CC
 	@ analyzed canonical ROM range 0x085443CC-0x085443FB

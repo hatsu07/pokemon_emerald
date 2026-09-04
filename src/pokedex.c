@@ -4019,9 +4019,9 @@ extern const u8 gPokedexData_0854440C[];
 extern const u8 gPokedexSearchMenu_Gfx[];
 extern const u8 gPokedexSearchMenuHoenn_Tilemap[];
 extern const u8 gPokedexSearchMenuNational_Tilemap[];
-extern void sub_080C1C38(u8 taskId);
+extern void CreateSearchParameterScrollArrows(u8 taskId);
 extern void SetDefaultSearchModeAndOrder(u8 taskId);
-extern void sub_080C1684(u8 selected);
+extern void HighlightSelectedSearchTopBarItem(u8 selected);
 extern void PrintSelectedSearchParameters(u8 taskId);
 extern void Task_SwitchToSearchMenuTopBar(u8 taskId);
 
@@ -4059,11 +4059,11 @@ void Task_LoadSearchMenu(u8 taskId)
     case 1:
         LoadCompressedSpriteSheet(gPokedexData_08539BBC);
         LoadSpritePalettes(gPokedexData_08539BCC);
-        sub_080C1C38(taskId);
+        CreateSearchParameterScrollArrows(taskId);
         for (i = 0; i < 16; i++)
             gTasks[taskId].data[i] = 0;
         SetDefaultSearchModeAndOrder(taskId);
-        sub_080C1684(0);
+        HighlightSelectedSearchTopBarItem(0);
         PrintSelectedSearchParameters(taskId);
         CopyWindowToVram(0, 3);
         CopyBgTilemapBufferToVram(1);
@@ -4123,7 +4123,7 @@ void FreeSearchWindowAndBgBuffers(void)
 
 void Task_SwitchToSearchMenuTopBar(u8 taskId)
 {
-    sub_080C1684(gTasks[taskId].data[0]);
+    HighlightSelectedSearchTopBarItem(gTasks[taskId].data[0]);
     PrintSelectedSearchParameters(taskId);
     CopyWindowToVram(0, 2);
     CopyBgTilemapBufferToVram(3);
@@ -4163,7 +4163,7 @@ void Task_HandleSearchTopBarInput(u8 taskId)
     {
         PlaySE(0x6D);
         gTasks[taskId].data[0]--;
-        sub_080C1684(gTasks[taskId].data[0]);
+        HighlightSelectedSearchTopBarItem(gTasks[taskId].data[0]);
         CopyWindowToVram(0, 2);
         CopyBgTilemapBufferToVram(3);
     }
@@ -4171,7 +4171,7 @@ void Task_HandleSearchTopBarInput(u8 taskId)
     {
         PlaySE(0x6D);
         gTasks[taskId].data[0]++;
-        sub_080C1684(gTasks[taskId].data[0]);
+        HighlightSelectedSearchTopBarItem(gTasks[taskId].data[0]);
         CopyWindowToVram(0, 2);
         CopyBgTilemapBufferToVram(3);
     }

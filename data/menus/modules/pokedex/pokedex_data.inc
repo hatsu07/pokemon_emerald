@@ -355,7 +355,7 @@ gPokedexData_08539AE4: @ 0x08539AE4
 	@ analyzed canonical ROM range 0x08539AE4-0x08539AFB
 sSpriteTemplate_08539AE4: @ 0x08539AE4
 	rodata_sprite_template 0x1000, 0x1000, 0x08539934, 0x08539A64, 0, gDummySpriteAffineAnimTable, SpriteCB_Scrollbar
-	@ pret/pokeemerald-jp direct xref for 0x08539AFC: pokedex.s: CreateInterfaceSprites, sub_080C1C38
+	@ pret/pokeemerald-jp direct xref for 0x08539AFC: pokedex.s: CreateInterfaceSprites, CreateSearchParameterScrollArrows
 	.globl gPokedexData_08539AFC
 gPokedexData_08539AFC: @ 0x08539AFC
 	@ analyzed canonical ROM range 0x08539AFC-0x08539B13
@@ -1015,7 +1015,7 @@ gPokedexData_0854410C: @ 0x0854410C
 	.2byte 0x0000, 0x0000, 0x0551, 0x0000, 0x0556, 0x0587, 0x055B, 0x058C
 	.2byte 0x0560, 0x0591, 0x0565, 0x0000, 0x056A, 0x0A96, 0x056F, 0x0000
 	.2byte 0x0577, 0x0000, 0x0374, 0x037C
-	@ pret/pokeemerald-jp direct xref for 0x08544134: pokedex.s: DrawSearchMenuItemBgHighlight, sub_080C1684
+	@ pret/pokeemerald-jp direct xref for 0x08544134: pokedex.s: DrawSearchMenuItemBgHighlight, HighlightSelectedSearchTopBarItem
 	.globl gPokedexData_08544134
 gPokedexData_08544134: @ 0x08544134
 	@ analyzed canonical ROM range 0x08544134-0x0854414B

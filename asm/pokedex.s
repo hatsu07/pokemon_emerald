@@ -386,11 +386,11 @@ Task_StartPokedexSearch: @ 0x080C0F24
 	bx r0
 	.align 2, 0
 _080C0FC4: .4byte 0x03005B60
-_080C0FC8: .4byte 0x080C0FCD
+_080C0FC8: .4byte Task_WaitAndCompleteSearch + 1
 	thumb_func_end Task_StartPokedexSearch
 
-	thumb_func_start sub_080C0FCC
-sub_080C0FCC: @ 0x080C0FCC
+	thumb_func_start Task_WaitAndCompleteSearch
+Task_WaitAndCompleteSearch: @ 0x080C0FCC
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -452,7 +452,7 @@ _080C1046:
 _080C104C: .4byte 0x085C901D
 _080C1050: .4byte 0x03005B60
 _080C1054: .4byte 0x080C1059
-	thumb_func_end sub_080C0FCC
+	thumb_func_end Task_WaitAndCompleteSearch
 
 	thumb_func_start Task_SearchCompleteWaitForInput
 Task_SearchCompleteWaitForInput: @ 0x080C1058
@@ -563,7 +563,7 @@ Task_SelectSearchMenuItem: @ 0x080C1104
 	ldrh r0, [r1]
 	strh r0, [r6, #0x26]
 	adds r0, r5, #0
-	bl sub_080C1918
+	bl PrintSearchParameterText
 	ldr r0, _080C1174
 	ldrh r2, [r4]
 	lsls r2, r2, #1
@@ -712,7 +712,7 @@ _080C1274:
 	subs r0, #1
 	strh r0, [r6]
 	adds r0, r7, #0
-	bl sub_080C1918
+	bl PrintSearchParameterText
 	ldr r0, _080C12CC
 	ldrh r2, [r4]
 	lsls r2, r2, #1
@@ -793,7 +793,7 @@ _080C1318:
 	adds r0, r1, #1
 	strh r0, [r6]
 	adds r0, r7, #0
-	bl sub_080C1918
+	bl PrintSearchParameterText
 	ldr r0, _080C1378
 	movs r1, #0x12
 	movs r2, #0xb
@@ -1205,8 +1205,8 @@ _080C1680:
 	bx r0
 	thumb_func_end SetInitialSearchMenuBgHighlights
 
-	thumb_func_start sub_080C1684
-sub_080C1684: @ 0x080C1684
+	thumb_func_start HighlightSelectedSearchTopBarItem
+HighlightSelectedSearchTopBarItem: @ 0x080C1684
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1230,7 +1230,7 @@ sub_080C1684: @ 0x080C1684
 	bx r0
 	.align 2, 0
 _080C16B4: .4byte gPokedexData_08544134
-	thumb_func_end sub_080C1684
+	thumb_func_end HighlightSelectedSearchTopBarItem
 
 	thumb_func_start HighlightSelectedSearchMenuItem
 HighlightSelectedSearchMenuItem: @ 0x080C16B8
@@ -1532,8 +1532,8 @@ _080C1910:
 	.align 2, 0
 	thumb_func_end DrawOrEraseSearchParameterBox
 
-	thumb_func_start sub_080C1918
-sub_080C1918: @ 0x080C1918
+	thumb_func_start PrintSearchParameterText
+PrintSearchParameterText: @ 0x080C1918
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1614,7 +1614,7 @@ _080C1990:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080C1918
+	thumb_func_end PrintSearchParameterText
 
 	thumb_func_start GetSearchModeSelection
 GetSearchModeSelection: @ 0x080C19BC
@@ -1960,8 +1960,8 @@ _080C1C30:
 	.align 2, 0
 	thumb_func_end SpriteCB_SearchParameterScrollArrow
 
-	thumb_func_start sub_080C1C38
-sub_080C1C38: @ 0x080C1C38
+	thumb_func_start CreateSearchParameterScrollArrows
+CreateSearchParameterScrollArrows: @ 0x080C1C38
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -2024,4 +2024,4 @@ sub_080C1C38: @ 0x080C1C38
 _080C1CB0: .4byte gPokedexData_08539AFC
 _080C1CB4: .4byte 0x020205AC
 _080C1CB8: .4byte 0x080C1B85
-	thumb_func_end sub_080C1C38
+	thumb_func_end CreateSearchParameterScrollArrows
