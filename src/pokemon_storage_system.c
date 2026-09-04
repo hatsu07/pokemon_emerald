@@ -141,6 +141,17 @@ void PrintTextArray(u8 windowId, u8 fontId, u8 x, u8 y, u8 lineSpacing, u8 count
 void InitMenuNormal(u8 windowId, u8 fontId, u8 left, u8 top,
                     u8 cursorHeight, u8 itemCount, u8 initialCursorPos);
 u32 GetBoxMonData(void *boxMon, s32 field);
+void SetCurrentBox(u8 boxId);
+void ZeroBoxMonAt(u8 boxId, u8 monPosition);
+u8 *GetBoxNamePtr(u8 boxId);
+u8 *ConvertIntToDecimalStringN(u8 *dst, s32 value, u8 mode, u8 n);
+void SetBoxWallpaper(u8 boxId, u8 wallpaperId);
+void ResetWaldaWallpaper(void);
+extern const u8 gText_Box[];
+#define TOTAL_BOXES_COUNT 14
+#define IN_BOX_COUNT 30
+#define MAX_DEFAULT_WALLPAPER 3
+#define STR_CONV_MODE_LEFT_ALIGN 0
 u8 GetCurrentBoxOption(void);
 void SetMainCallback2(void (*callback)(void));
 void CB2_ReturnToField(void);
@@ -527,4 +538,27 @@ s16 StorageSystemGetNextMonIndex(struct StorageSystemBoxMonRaw *box, s8 startIdx
     }
 
     return -1;
+}
+
+void ResetPokemonStorageSystem(void)
+{
+    u16 boxId, boxPosition;
+
+    SetCurrentBox(0);
+    for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
+    {
+        for (boxPosition = 0; boxPosition < IN_BOX_COUNT; boxPosition++)
+            ZeroBoxMonAt(boxId, boxPosition);
+    }
+
+    for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
+    {
+        u8 *dest = StringCopy(GetBoxNamePtr(boxId), gText_Box);
+        ConvertIntToDecimalStringN(dest, boxId + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
+    }
+
+    for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
+        SetBoxWallpaper(boxId, boxId % (MAX_DEFAULT_WALLPAPER + 1));
+
+    ResetWaldaWallpaper();
 }

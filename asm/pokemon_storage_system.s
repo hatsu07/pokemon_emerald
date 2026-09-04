@@ -3,66 +3,6 @@
 .text
 .syntax unified
 
-	thumb_func_start ResetPokemonStorageSystem
-ResetPokemonStorageSystem: @ 0x080C7008
-	push {r4, r5, r6, lr}
-	movs r0, #0
-	bl SetCurrentBox
-	movs r5, #0
-_080C7012:
-	movs r4, #0
-	lsls r6, r5, #0x18
-_080C7016:
-	lsls r1, r4, #0x18
-	lsrs r1, r1, #0x18
-	lsrs r0, r6, #0x18
-	bl ZeroBoxMonAt
-	adds r0, r4, #1
-	lsls r0, r0, #0x10
-	lsrs r4, r0, #0x10
-	cmp r4, #0x1d
-	bls _080C7016
-	adds r0, r5, #1
-	lsls r0, r0, #0x10
-	lsrs r5, r0, #0x10
-	cmp r5, #0xd
-	bls _080C7012
-	movs r5, #0
-_080C7036:
-	lsls r0, r5, #0x18
-	lsrs r0, r0, #0x18
-	bl GetBoxNamePtr
-	ldr r1, _080C707C
-	bl StringCopy
-	adds r4, r5, #1
-	adds r1, r4, #0
-	movs r2, #0
-	movs r3, #2
-	bl ConvertIntToDecimalStringN
-	lsls r4, r4, #0x10
-	lsrs r5, r4, #0x10
-	cmp r5, #0xd
-	bls _080C7036
-	movs r5, #0
-_080C705A:
-	lsls r0, r5, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #3
-	ands r1, r5
-	bl SetBoxWallpaper
-	adds r0, r5, #1
-	lsls r0, r0, #0x10
-	lsrs r5, r0, #0x10
-	cmp r5, #0xd
-	bls _080C705A
-	bl ResetWaldaWallpaper
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080C707C: .4byte 0x085CB584
-	thumb_func_end ResetPokemonStorageSystem
-
 	thumb_func_start LoadChooseBoxMenuGfx
 LoadChooseBoxMenuGfx: @ 0x080C7080
 	push {r4, r5, r6, r7, lr}
