@@ -5,6 +5,7 @@ typedef volatile unsigned short vu16;
 typedef volatile unsigned int vu32;
 typedef signed int s32;
 typedef signed short s16;
+typedef signed char s8;
 
 struct Pokemon
 {
@@ -70,6 +71,90 @@ void CpuSet(const void *src, void *dest, u32 control);
 
 #define Dma3FillLarge16_(value, dest, size) \
     Dma3FillLarge_(value, dest, size, 16)
+
+struct StoragePcTask
+{
+    void (*func)(u8);
+    u8 isActive;
+    u8 prev;
+    u8 next;
+    u8 priority;
+    s16 data[16];
+};
+
+struct StoragePcMainInput
+{
+    u8 filler[0x2E];
+    u16 newKeys;
+};
+
+struct StoragePcPaletteFade
+{
+    u8 filler[7];
+    u8 flags;
+};
+
+struct StoragePcMenuText
+{
+    const u8 *text;
+    const u8 *desc;
+};
+
+extern struct StoragePcTask gTasks[];
+extern struct StoragePcMainInput gMain;
+extern struct StoragePcPaletteFade gPaletteFade;
+extern const struct StoragePcMenuText gPokemonStorageMainMenuTexts[];
+extern const u8 gPokemonStorageSystemData_085CB534[];
+extern const u8 gPokemonStorageSystemData_085CB55C[];
+
+void CreatePokemonStorageMainMenu(u8 whichMenu, s16 *windowIdPtr);
+void LoadMessageBoxAndBorderGfx(void);
+void ClearDialogWindowAndFrame(u8 windowId, u8 copyToVram);
+void FillWindowPixelBuffer(u8 windowId, u8 fillValue);
+void AddTextPrinterParameterized2(u8 windowId, u8 fontId, const u8 *str, u8 speed,
+                                  void *callback, u8 fgColor, u8 bgColor, u8 shadowColor);
+void CopyWindowToVram(u8 windowId, u8 mode);
+u8 IsWeatherNotFadingIn(void);
+s8 Menu_ProcessInput(void);
+void DrawStdWindowFrame(u8 windowId, u8 copyToVram);
+void ScriptContext2_Disable(void);
+void EnableBothScriptContexts(void);
+void RemoveWindow(u8 windowId);
+void DestroyTask(u8 taskId);
+void FadeScreen(u8 mode, s8 delay);
+void Menu_MoveCursor(s8 cursorDelta);
+u8 Menu_GetCursorPos(void);
+void CleanupOverworldWindowsAndTilemaps(void);
+void Cb2_EnterPSS(u8 mode);
+
+#define STORAGE_PC_STATE_LOAD 0
+#define STORAGE_PC_STATE_FADE_IN 1
+#define STORAGE_PC_STATE_HANDLE_INPUT 2
+#define STORAGE_PC_STATE_ERROR_MSG 3
+#define STORAGE_PC_STATE_ENTER_PC 4
+
+#define STORAGE_PC_OPTION_WITHDRAW 0
+#define STORAGE_PC_OPTION_DEPOSIT 1
+#define STORAGE_PC_OPTION_MOVE_ITEMS 3
+#define STORAGE_PC_OPTION_EXIT 4
+#define STORAGE_PC_OPTIONS_COUNT 5
+
+#define STORAGE_PC_MENU_NOTHING_CHOSEN (-2)
+#define STORAGE_PC_MENU_B_PRESSED (-1)
+
+#define STORAGE_PC_A_BUTTON 0x0001
+#define STORAGE_PC_B_BUTTON 0x0002
+#define STORAGE_PC_DPAD_UP 0x0040
+#define STORAGE_PC_DPAD_DOWN 0x0080
+#define STORAGE_PC_PARTY_SIZE 6
+
+#define STORAGE_PC_JOY_NEW(keys) (gMain.newKeys & (keys))
+
+#define tState data[0]
+#define tSelectedOption data[1]
+#define tInput data[2]
+#define tNextOption data[3]
+#define tWindowId data[15]
 
 extern struct Pokemon gPlayerParty[6];
 extern u16 gSpecialVar_0x8004;
@@ -196,3 +281,144 @@ void UnusedWriteRectDma(u16 *dest, u16 dest_left, u16 dest_top, u16 width, u16 h
     for (i = 0; i < height; dest += 0x20, i++)
         Dma3FillLarge16_(0, dest, width);
 }
+
+void Task_PokemonStorageSystemPC(u8 taskId)
+{
+    struct StoragePcTask *task = &gTasks[taskId];
+
+    switch (task->tState)
+    {
+    case STORAGE_PC_STATE_LOAD:
+        CreatePokemonStorageMainMenu(task->tSelectedOption, &task->tWindowId);
+        LoadMessageBoxAndBorderGfx();
+        ClearDialogWindowAndFrame(0, 0);
+        FillWindowPixelBuffer(0, 0x11);
+        AddTextPrinterParameterized2(
+            0, 1,
+            gPokemonStorageMainMenuTexts[task->tSelectedOption].desc,
+            0xFF, 0, 2, 1, 3);
+        CopyWindowToVram(0, 3);
+        CopyWindowToVram(task->tWindowId, 3);
+        task->tState++;
+        break;
+
+    case STORAGE_PC_STATE_FADE_IN:
+        if (IsWeatherNotFadingIn())
+            task->tState++;
+        break;
+
+    case STORAGE_PC_STATE_HANDLE_INPUT:
+        task->tInput = Menu_ProcessInput();
+        switch (task->tInput)
+        {
+        case STORAGE_PC_MENU_NOTHING_CHOSEN:
+            task->tNextOption = task->tSelectedOption;
+            if (STORAGE_PC_JOY_NEW(STORAGE_PC_DPAD_UP) && --task->tNextOption < 0)
+                task->tNextOption = STORAGE_PC_OPTIONS_COUNT - 1;
+            if (STORAGE_PC_JOY_NEW(STORAGE_PC_DPAD_DOWN)
+             && ++task->tNextOption > STORAGE_PC_OPTIONS_COUNT - 1)
+                task->tNextOption = 0;
+
+            if (task->tSelectedOption != task->tNextOption)
+            {
+                task->tSelectedOption = task->tNextOption;
+                FillWindowPixelBuffer(0, 0x11);
+                AddTextPrinterParameterized2(
+                    0, 1,
+                    gPokemonStorageMainMenuTexts[task->tSelectedOption].desc,
+                    0, 0, 2, 1, 3);
+            }
+            break;
+
+        case STORAGE_PC_MENU_B_PRESSED:
+        case STORAGE_PC_OPTION_EXIT:
+            DrawStdWindowFrame(task->tWindowId, 1);
+            ScriptContext2_Disable();
+            EnableBothScriptContexts();
+            RemoveWindow(task->tWindowId);
+            DestroyTask(taskId);
+            break;
+
+        default:
+            if (task->tInput == STORAGE_PC_OPTION_WITHDRAW
+             && CountPartyMons() == STORAGE_PC_PARTY_SIZE)
+            {
+                FillWindowPixelBuffer(0, 0x11);
+                AddTextPrinterParameterized2(
+                    0, 1, gPokemonStorageSystemData_085CB55C,
+                    0, 0, 2, 1, 3);
+                task->tState = STORAGE_PC_STATE_ERROR_MSG;
+            }
+            else if (task->tInput == STORAGE_PC_OPTION_DEPOSIT
+                  && CountPartyMons() == 1)
+            {
+                FillWindowPixelBuffer(0, 0x11);
+                AddTextPrinterParameterized2(
+                    0, 1, gPokemonStorageSystemData_085CB534,
+                    0, 0, 2, 1, 3);
+                task->tState = STORAGE_PC_STATE_ERROR_MSG;
+            }
+            else
+            {
+                FadeScreen(1, 0);
+                task->tState = STORAGE_PC_STATE_ENTER_PC;
+            }
+            break;
+        }
+        break;
+
+    case STORAGE_PC_STATE_ERROR_MSG:
+        if (STORAGE_PC_JOY_NEW(STORAGE_PC_A_BUTTON | STORAGE_PC_B_BUTTON))
+        {
+            FillWindowPixelBuffer(0, 0x11);
+            AddTextPrinterParameterized2(
+                0, 1,
+                gPokemonStorageMainMenuTexts[task->tSelectedOption].desc,
+                0, 0, 2, 1, 3);
+            task->tState = STORAGE_PC_STATE_HANDLE_INPUT;
+        }
+        else if (STORAGE_PC_JOY_NEW(STORAGE_PC_DPAD_UP))
+        {
+            if (--task->tSelectedOption < 0)
+                task->tSelectedOption = STORAGE_PC_OPTIONS_COUNT - 1;
+            Menu_MoveCursor(-1);
+            task->tSelectedOption = Menu_GetCursorPos();
+            FillWindowPixelBuffer(0, 0x11);
+            AddTextPrinterParameterized2(
+                0, 1,
+                gPokemonStorageMainMenuTexts[task->tSelectedOption].desc,
+                0, 0, 2, 1, 3);
+            task->tState = STORAGE_PC_STATE_HANDLE_INPUT;
+        }
+        else if (STORAGE_PC_JOY_NEW(STORAGE_PC_DPAD_DOWN))
+        {
+            if (++task->tSelectedOption > STORAGE_PC_OPTION_MOVE_ITEMS)
+                task->tSelectedOption = 0;
+            Menu_MoveCursor(1);
+            task->tSelectedOption = Menu_GetCursorPos();
+            FillWindowPixelBuffer(0, 0x11);
+            AddTextPrinterParameterized2(
+                0, 1,
+                gPokemonStorageMainMenuTexts[task->tSelectedOption].desc,
+                0, 0, 2, 1, 3);
+            task->tState = STORAGE_PC_STATE_HANDLE_INPUT;
+        }
+        break;
+
+    case STORAGE_PC_STATE_ENTER_PC:
+        if (!(gPaletteFade.flags & 0x80))
+        {
+            CleanupOverworldWindowsAndTilemaps();
+            Cb2_EnterPSS(task->tInput);
+            RemoveWindow(task->tWindowId);
+            DestroyTask(taskId);
+        }
+        break;
+    }
+}
+
+#undef tState
+#undef tSelectedOption
+#undef tInput
+#undef tNextOption
+#undef tWindowId
