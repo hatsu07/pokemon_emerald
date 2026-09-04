@@ -4686,3 +4686,38 @@ void HighlightSelectedSearchMenuItem(u8 topBarItem, u8 menuItem)
     ClearSearchMenuRect(0, 14, 29, 19);
     PrintSearchText(sSearchMenuItems[menuItem].description, 2, 15);
 }
+
+
+extern const struct SearchOptionText sDexSearchNameOptions[];
+extern const struct SearchOptionText sDexSearchColorOptions[];
+extern const struct SearchOptionText sDexSearchTypeOptions[];
+extern const struct SearchOptionText sDexOrderOptions[];
+extern const struct SearchOptionText sDexModeOptions[];
+
+void PrintSelectedSearchParameters(u8 taskId)
+{
+    u16 searchParamId;
+
+    ClearSearchMenuRect(6, 2, 15, 11);
+
+    searchParamId = gTasks[taskId].data[6] + gTasks[taskId].data[7];
+    PrintSearchText(sDexSearchNameOptions[searchParamId].title, 6, 2);
+
+    searchParamId = gTasks[taskId].data[8] + gTasks[taskId].data[9];
+    PrintSearchText(sDexSearchColorOptions[searchParamId].title, 6, 4);
+
+    searchParamId = gTasks[taskId].data[10] + gTasks[taskId].data[11];
+    PrintSearchText(sDexSearchTypeOptions[searchParamId].title, 6, 6);
+
+    searchParamId = gTasks[taskId].data[12] + gTasks[taskId].data[13];
+    PrintSearchText(sDexSearchTypeOptions[searchParamId].title, 12, 6);
+
+    searchParamId = gTasks[taskId].data[4] + gTasks[taskId].data[5];
+    PrintSearchText(sDexOrderOptions[searchParamId].title, 6, 8);
+
+    if (IsNationalPokedexEnabled())
+    {
+        searchParamId = gTasks[taskId].data[2] + gTasks[taskId].data[3];
+        PrintSearchText(sDexModeOptions[searchParamId].title, 6, 10);
+    }
+}
