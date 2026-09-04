@@ -143,7 +143,7 @@ _080C0DAC:
 	movs r1, #0xe
 	movs r2, #0x1d
 	movs r3, #0x13
-	bl sub_080C0810
+	bl ClearSearchMenuRect
 	ldr r0, _080C0DD8
 	movs r1, #2
 	movs r2, #0xf
@@ -411,7 +411,7 @@ Task_WaitAndCompleteSearch: @ 0x080C0FCC
 	movs r1, #0xe
 	movs r2, #0x1d
 	movs r3, #0x13
-	bl sub_080C0810
+	bl ClearSearchMenuRect
 	ldr r0, _080C1010
 	movs r1, #2
 	movs r2, #0xf
@@ -428,7 +428,7 @@ _080C1014:
 	movs r1, #0xe
 	movs r2, #0x1d
 	movs r3, #0x13
-	bl sub_080C0810
+	bl ClearSearchMenuRect
 	ldr r0, _080C104C
 	movs r1, #2
 	movs r2, #0xf
@@ -632,7 +632,7 @@ Task_HandleSearchParameterInput: @ 0x080C117C
 	movs r1, #1
 	movs r2, #0x1c
 	movs r3, #0xc
-	bl sub_080C0810
+	bl ClearSearchMenuRect
 	movs r0, #1
 	bl DrawOrEraseSearchParameterBox
 	b _080C1210
@@ -651,7 +651,7 @@ _080C11E8:
 	movs r1, #1
 	movs r2, #0x1c
 	movs r3, #0xc
-	bl sub_080C0810
+	bl ClearSearchMenuRect
 	movs r0, #1
 	bl DrawOrEraseSearchParameterBox
 	ldrh r0, [r5, #0x24]
@@ -690,7 +690,7 @@ _080C1228:
 	lsrs r3, r3, #0x18
 	movs r0, #0x12
 	movs r2, #0x12
-	bl sub_080C0810
+	bl ClearSearchMenuRect
 	ldrh r0, [r4]
 	subs r0, #1
 	strh r0, [r4]
@@ -732,7 +732,7 @@ _080C129C:
 	movs r1, #0xe
 	movs r2, #0x1d
 	movs r3, #0x13
-	bl sub_080C0810
+	bl ClearSearchMenuRect
 	ldrh r0, [r4]
 	ldrh r1, [r6]
 	adds r0, r0, r1
@@ -768,7 +768,7 @@ _080C12D0:
 	lsrs r3, r3, #0x18
 	movs r0, #0x12
 	movs r2, #0x12
-	bl sub_080C0810
+	bl ClearSearchMenuRect
 	ldrh r0, [r4]
 	adds r0, #1
 	strh r0, [r4]
@@ -809,7 +809,7 @@ _080C133E:
 	movs r1, #0xe
 	movs r2, #0x1d
 	movs r3, #0x13
-	bl sub_080C0810
+	bl ClearSearchMenuRect
 	ldrh r0, [r4]
 	ldrh r1, [r6]
 	adds r0, r0, r1
@@ -1217,7 +1217,7 @@ HighlightSelectedSearchTopBarItem: @ 0x080C1684
 	movs r1, #0xe
 	movs r2, #0x1d
 	movs r3, #0x13
-	bl sub_080C0810
+	bl ClearSearchMenuRect
 	ldr r0, _080C16B4
 	lsls r4, r4, #3
 	adds r4, r4, r0
@@ -1297,7 +1297,7 @@ _080C1732:
 	movs r1, #0xe
 	movs r2, #0x1d
 	movs r3, #0x13
-	bl sub_080C0810
+	bl ClearSearchMenuRect
 	ldr r0, _080C1758
 	lsls r1, r4, #1
 	adds r1, r1, r4
@@ -1324,7 +1324,7 @@ PrintSelectedSearchParameters: @ 0x080C175C
 	movs r1, #2
 	movs r2, #0xf
 	movs r3, #0xb
-	bl sub_080C0810
+	bl ClearSearchMenuRect
 	ldr r1, _080C1820
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -1563,7 +1563,7 @@ PrintSearchParameterText: @ 0x080C1918
 	movs r1, #1
 	movs r2, #0x1c
 	movs r3, #0xc
-	bl sub_080C0810
+	bl ClearSearchMenuRect
 	movs r5, #0
 	ldrh r4, [r7]
 	b _080C1986
@@ -1598,7 +1598,7 @@ _080C1990:
 	movs r1, #0xe
 	movs r2, #0x1d
 	movs r3, #0x13
-	bl sub_080C0810
+	bl ClearSearchMenuRect
 	mov r1, r8
 	ldrh r0, [r1]
 	ldrh r1, [r7]

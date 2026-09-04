@@ -4000,7 +4000,7 @@ void PrintSearchText(const u8 *str, u8 left, u8 top)
     AddTextPrinterParameterized4(0, 1, left * 8, top * 8 + 2, 0, 0, color, -1, str);
 }
 
-void sub_080C0810(u8 left, u8 top, u8 right, u8 bottom)
+void ClearSearchMenuRect(u8 left, u8 top, u8 right, u8 bottom)
 {
     int leftPrev;
     int topPrev;
