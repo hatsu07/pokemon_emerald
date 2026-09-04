@@ -59,7 +59,7 @@ _080C0CE8: .4byte gPokedexData_085441A0
 _080C0CEC: .4byte gPokedexData_085441D8
 _080C0CF0: .4byte 0x03002360
 _080C0CF4: .4byte 0x03005B60
-_080C0CF8: .4byte 0x080C0AE1
+_080C0CF8: .4byte Task_SwitchToSearchMenuTopBar + 1
 _080C0CFC:
 	movs r0, #1
 	ands r0, r1
@@ -137,7 +137,7 @@ _080C0D98: .4byte 0x0000062A
 _080C0D9C: .4byte 0x020397F0
 _080C0DA0: .4byte 0x03005AF0
 _080C0DA4: .4byte 0x00000614
-_080C0DA8: .4byte 0x080C137D
+_080C0DA8: .4byte Task_ExitSearch + 1
 _080C0DAC:
 	movs r0, #0
 	movs r1, #0xe
@@ -158,7 +158,7 @@ _080C0DAC:
 	b _080C0F14
 	.align 2, 0
 _080C0DD8: .4byte 0x085C8FFC
-_080C0DDC: .4byte 0x080C0F25
+_080C0DDC: .4byte Task_StartPokedexSearch + 1
 _080C0DE0:
 	movs r0, #0x15
 	bl PlaySE
@@ -166,7 +166,7 @@ _080C0DE0:
 	str r0, [r6]
 	b _080C0F14
 	.align 2, 0
-_080C0DEC: .4byte 0x080C1105
+_080C0DEC: .4byte Task_SelectSearchMenuItem + 1
 _080C0DF0:
 	movs r0, #0x20
 	ands r0, r1
@@ -451,7 +451,7 @@ _080C1046:
 	.align 2, 0
 _080C104C: .4byte 0x085C901D
 _080C1050: .4byte 0x03005B60
-_080C1054: .4byte 0x080C1059
+_080C1054: .4byte Task_SearchCompleteWaitForInput + 1
 	thumb_func_end Task_WaitAndCompleteSearch
 
 	thumb_func_start Task_SearchCompleteWaitForInput
@@ -513,7 +513,7 @@ _080C10CC: .4byte 0x0000064E
 _080C10D0: .4byte 0x00000612
 _080C10D4: .4byte 0x00000616
 _080C10D8: .4byte 0x03005B60
-_080C10DC: .4byte 0x080C137D
+_080C10DC: .4byte Task_ExitSearch + 1
 _080C10E0:
 	ldr r0, _080C10FC
 	lsls r1, r2, #2
@@ -530,7 +530,7 @@ _080C10F4:
 	bx r0
 	.align 2, 0
 _080C10FC: .4byte 0x03005B60
-_080C1100: .4byte 0x080C0C3D
+_080C1100: .4byte Task_SwitchToSearchMenu + 1
 	thumb_func_end Task_SearchCompleteWaitForInput
 
 	thumb_func_start Task_SelectSearchMenuItem
@@ -668,7 +668,7 @@ _080C1210:
 	bl CopyBgTilemapBufferToVram
 	b _080C136C
 	.align 2, 0
-_080C1224: .4byte 0x080C0C3D
+_080C1224: .4byte Task_SwitchToSearchMenu + 1
 _080C1228:
 	movs r3, #0
 	mov r0, ip
@@ -859,7 +859,7 @@ Task_ExitSearch: @ 0x080C137C
 	bx r0
 	.align 2, 0
 _080C13AC: .4byte 0x03005B60
-_080C13B0: .4byte 0x080C13B5
+_080C13B0: .4byte Task_ExitSearchWaitForFade + 1
 	thumb_func_end Task_ExitSearch
 
 	thumb_func_start Task_ExitSearchWaitForFade
@@ -2023,5 +2023,5 @@ CreateSearchParameterScrollArrows: @ 0x080C1C38
 	.align 2, 0
 _080C1CB0: .4byte gPokedexData_08539AFC
 _080C1CB4: .4byte 0x020205AC
-_080C1CB8: .4byte 0x080C1B85
+_080C1CB8: .4byte SpriteCB_SearchParameterScrollArrow + 1
 	thumb_func_end CreateSearchParameterScrollArrows
