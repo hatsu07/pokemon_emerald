@@ -4650,3 +4650,39 @@ void HighlightSelectedSearchTopBarItem(u8 topBarItem)
     ClearSearchMenuRect(0, 14, 29, 19);
     PrintSearchText(sSearchMenuTopBarItems[topBarItem].description, 2, 15);
 }
+
+
+void HighlightSelectedSearchMenuItem(u8 topBarItem, u8 menuItem)
+{
+    SetInitialSearchMenuBgHighlights(topBarItem);
+
+    switch (menuItem)
+    {
+    case 0:
+        DrawSearchMenuItemBgHighlight(3, 0, 0);
+        break;
+    case 1:
+        DrawSearchMenuItemBgHighlight(4, 0, 0);
+        break;
+    case 2:
+        DrawSearchMenuItemBgHighlight(10, 0, 0);
+        DrawSearchMenuItemBgHighlight(5, 0, 0);
+        break;
+    case 3:
+        DrawSearchMenuItemBgHighlight(10, 0, 0);
+        DrawSearchMenuItemBgHighlight(6, 0, 0);
+        break;
+    case 4:
+        DrawSearchMenuItemBgHighlight(7, 0, 0);
+        break;
+    case 5:
+        DrawSearchMenuItemBgHighlight(8, 0, 0);
+        break;
+    case 6:
+        DrawSearchMenuItemBgHighlight(9, 0, 0);
+        break;
+    }
+
+    ClearSearchMenuRect(0, 14, 29, 19);
+    PrintSearchText(sSearchMenuItems[menuItem].description, 2, 15);
+}
