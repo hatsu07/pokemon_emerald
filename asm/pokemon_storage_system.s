@@ -3,42 +3,6 @@
 .text
 .syntax unified
 
-	thumb_func_start FreeChooseBoxMenu
-FreeChooseBoxMenu: @ 0x080C7128
-	push {r4, r5, lr}
-	ldr r5, _080C7168
-	ldr r1, [r5]
-	movs r2, #0x8f
-	lsls r2, r2, #2
-	adds r0, r1, r2
-	ldr r0, [r0]
-	cmp r0, #0
-	beq _080C7144
-	adds r2, #6
-	adds r0, r1, r2
-	ldrh r0, [r0]
-	bl FreeSpritePaletteByTag
-_080C7144:
-	ldr r0, [r5]
-	movs r4, #0x90
-	lsls r4, r4, #2
-	adds r0, r0, r4
-	ldrh r0, [r0]
-	bl FreeSpriteTilesByTag
-	ldr r0, [r5]
-	adds r0, r0, r4
-	ldrh r0, [r0]
-	adds r0, #1
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl FreeSpriteTilesByTag
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080C7168: .4byte 0x020399A4
-	thumb_func_end FreeChooseBoxMenu
-
 	thumb_func_start CreateChooseBoxMenuSprites
 CreateChooseBoxMenuSprites: @ 0x080C716C
 	push {lr}

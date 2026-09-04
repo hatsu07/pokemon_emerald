@@ -179,6 +179,8 @@ struct StorageChooseBoxMenu
 
 u8 LoadSpritePalette();
 void LoadSpriteSheets();
+void FreeSpritePaletteByTag(u16 tag);
+void FreeSpriteTilesByTag(u16 tag);
 void *memset();
 
 extern const u16 sChooseBoxMenu_Pal[];
@@ -622,4 +624,13 @@ void LoadChooseBoxMenuGfx(struct StorageChooseBoxMenu *menu, u16 tileTag, u16 pa
     menu->paletteTag = palTag;
     menu->subpriority = subpriority;
     menu->loadedPalette = loadPal;
+}
+
+void FreeChooseBoxMenu(void)
+{
+    if (gEwram_JP_020399A4->loadedPalette)
+        FreeSpritePaletteByTag(gEwram_JP_020399A4->paletteTag);
+
+    FreeSpriteTilesByTag(gEwram_JP_020399A4->tileTag);
+    FreeSpriteTilesByTag(gEwram_JP_020399A4->tileTag + 1);
 }
