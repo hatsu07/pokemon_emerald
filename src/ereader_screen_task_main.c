@@ -34,7 +34,7 @@ struct EReaderData
 // 関数マクロ定義
 #define F_PRINT MG_PrintTextOnWindow1AndWaitButton
 #define F_OPEN OpenEReaderLink
-#define F_RESET_TIMER sub_081D46DC
+#define F_RESET_TIMER ResetTimer
 #define F_UPDATE_TIMER UpdateTimer
 #define F_IS_CHILD IsChildConnected
 #define F_ADD_TEXT AddTextPrinterToWindow1
