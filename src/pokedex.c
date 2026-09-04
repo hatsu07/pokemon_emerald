@@ -3982,3 +3982,34 @@ int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, u8 bodyColor, u8 type1, u
 
     return resultsCount;
 }
+extern void Task_LoadSearchMenu(u8 taskId);
+
+u8 LoadSearchMenu(void)
+{
+    return CreateTask(Task_LoadSearchMenu, 0);
+}
+
+void PrintSearchText(const u8 *str, u8 left, u8 top)
+{
+    u8 color[3];
+
+    color[0] = 0;
+    color[1] = 15;
+    color[2] = 2;
+
+    AddTextPrinterParameterized4(0, 1, left * 8, top * 8 + 2, 0, 0, color, -1, str);
+}
+
+void sub_080C0810(u8 left, u8 top, u8 right, u8 bottom)
+{
+    int leftPrev;
+    int topPrev;
+
+    FillWindowPixelRect(
+        0,
+        0,
+        left * 8,
+        top * 8,
+        (right - (leftPrev = left - 1)) * 8,
+        (bottom - (topPrev = top - 1)) * 8);
+}
