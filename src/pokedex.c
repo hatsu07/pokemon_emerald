@@ -4518,3 +4518,24 @@ void Task_ExitSearchWaitForFade(u8 taskId)
         DestroyTask(taskId);
     }
 }
+
+
+void SetSearchRectHighlight(u8 flags, u8 x, u8 y, u8 width)
+{
+    u16 i;
+    u16 temp;
+    u32 ptr = (u32)GetBgTilemapBuffer(3);
+
+    for (i = 0; i < width; i++)
+    {
+        temp = *(u16 *)(ptr + (y + 0) * 64 + (x + i) * 2);
+        temp &= 0x0fff;
+        temp |= (flags << 12);
+        *(u16 *)(ptr + (y + 0) * 64 + (x + i) * 2) = temp;
+
+        temp = *(u16 *)(ptr + (y + 1) * 64 + (x + i) * 2);
+        temp &= 0x0fff;
+        temp |= (flags << 12);
+        *(u16 *)(ptr + (y + 1) * 64 + (x + i) * 2) = temp;
+    }
+}

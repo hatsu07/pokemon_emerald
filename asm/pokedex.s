@@ -17,59 +17,6 @@
 .set .LSearchParamBoxBottomRightOffsetValue,  0x0000037A @ (y=13, x=29) * sizeof(u16)
 .set .LPokedexViewDexModeBackupOffsetValue,   0x00000614
 
-thumb_func_start SetSearchRectHighlight
-SetSearchRectHighlight: @ 0x080C13DC
-	push {r4, r5, r6, r7, lr}
-	mov r7, r8
-	push {r7}
-	adds r4, r3, #0
-	lsls r0, r0, #0x18
-	lsrs r6, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	mov r8, r1
-	lsls r2, r2, #0x18
-	lsrs r5, r2, #0x18
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #3
-	bl GetBgTilemapBuffer
-	adds r2, r0, #0
-	movs r3, #0
-	cmp r3, r4
-	bhs _080C1430
-	lsls r0, r5, #6
-	adds r7, r0, r2
-	ldr r5, .LSearchRectTileAndFlipMask
-	lsls r2, r6, #0xc
-_080C140C:
-	mov r0, r8
-	adds r1, r0, r3
-	lsls r1, r1, #1
-	adds r1, r1, r7
-	ldrh r0, [r1]
-	ands r0, r5
-	orrs r0, r2
-	strh r0, [r1]
-	adds r1, #0x40
-	ldrh r0, [r1]
-	ands r0, r5
-	orrs r0, r2
-	strh r0, [r1]
-	adds r0, r3, #1
-	lsls r0, r0, #0x10
-	lsrs r3, r0, #0x10
-	cmp r3, r4
-	blo _080C140C
-_080C1430:
-	pop {r3}
-	mov r8, r3
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.align 2, 0
-.LSearchRectTileAndFlipMask: .4byte .LSearchRectTileAndFlipMaskValue
-	thumb_func_end SetSearchRectHighlight
 
 	thumb_func_start DrawSearchMenuItemBgHighlight
 DrawSearchMenuItemBgHighlight: @ 0x080C1440
