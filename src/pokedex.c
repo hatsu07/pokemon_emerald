@@ -4863,3 +4863,15 @@ bool8 SearchParamCantScrollUp(u8 taskId)
         return FALSE;
     return TRUE;
 }
+
+
+bool8 SearchParamCantScrollDown(u8 taskId)
+{
+    u8 menuItem = gTasks[taskId].data[1];
+    const u16 *scrollOffset = &gTasks[taskId].data[sSearchOptions[menuItem].taskDataScrollOffset];
+    u16 maxOption = sSearchOptions[menuItem].numOptions - 1;
+
+    if (maxOption > 5 && *scrollOffset < maxOption - 5)
+        return FALSE;
+    return TRUE;
+}

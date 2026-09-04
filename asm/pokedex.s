@@ -28,47 +28,6 @@
 
 
 
-	thumb_func_start SearchParamCantScrollDown
-SearchParamCantScrollDown: @ 0x080C1B38
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r3, _080C1B74
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r0, r1, r3
-	ldrb r2, [r0, #0xa]
-	adds r3, #8
-	adds r1, r1, r3
-	ldr r0, _080C1B78
-	lsls r2, r2, #3
-	adds r2, r2, r0
-	ldrb r0, [r2, #5]
-	lsls r0, r0, #1
-	adds r1, r1, r0
-	ldrh r0, [r2, #6]
-	subs r0, #1
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	cmp r0, #5
-	bls _080C1B7C
-	ldrh r1, [r1]
-	subs r0, #5
-	cmp r1, r0
-	bge _080C1B7C
-	movs r0, #0
-	b _080C1B7E
-	.align 2, 0
-_080C1B74: .4byte gTasks
-_080C1B78: .4byte sSearchOptions
-_080C1B7C:
-	movs r0, #1
-_080C1B7E:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end SearchParamCantScrollDown
 
 	thumb_func_start SpriteCB_SearchParameterScrollArrow
 SpriteCB_SearchParameterScrollArrow: @ 0x080C1B84
