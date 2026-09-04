@@ -387,6 +387,10 @@ extern void FreeAllWindowBuffers(void);
 extern void *GetBgTilemapBuffer(u8 bg);
 extern void LoadPokedexBgPalette(bool8 isSearchResults);
 
+extern const u16 gPokedexBgHoenn_Pal[];
+extern const u16 gPokedexSearchResults_Pal[];
+extern const u16 gPokedexBgNational_Pal[];
+
 extern const u8 gPokedexListBgTemplates[];
 extern const u8 gPokedexMenu_Gfx[];
 extern const u8 gPokedexList_Tilemap[];
@@ -396,9 +400,6 @@ extern const u8 gPokedexStartMenuSearchResults_Tilemap[];
 extern const u8 gPokedexListWindowTemplates[];
 extern const u8 gPokedexInterfaceSpriteSheet[];
 extern const u8 gPokedexInterfaceSpritePalette[];
-extern const u8 gPokedexData_085374E2[];
-extern const u8 gPokedexData_08537422[];
-extern const u8 gPokedexData_085375A2[];
 
 extern u16 SpeciesToNationalPokedexNum(u16 species);
 extern u8 GetSetPokedexFlag(u16 nationalNum, u8 caseId);
@@ -1278,11 +1279,11 @@ bool8 LoadPokedexListPage(u8 page)
 void LoadPokedexBgPalette(bool8 isSearchResults)
 {
     if (isSearchResults == 1)
-        LoadPalette(gPokedexData_085374E2, 1, 0xBE);
+        LoadPalette(gPokedexSearchResults_Pal + 1, 1, 0xBE);
     else if (!IsNationalPokedexEnabled())
-        LoadPalette(gPokedexData_08537422, 1, 0xBE);
+        LoadPalette(gPokedexBgHoenn_Pal + 1, 1, 0xBE);
     else
-        LoadPalette(gPokedexData_085375A2, 1, 0xBE);
+        LoadPalette(gPokedexBgNational_Pal + 1, 1, 0xBE);
 
     LoadPalette(GetOverworldTextboxPalettePtr(), 0xF0, 0x20);
 }
@@ -3166,7 +3167,6 @@ void HighlightSubmenuScreenSelectBarItem(u8 selectedScreen, u8 unused)
 }
 extern const u8 gPokedexNewEntryInfoScreenBgTemplates[];
 extern const u8 gPokedexNewEntryInfoScreenWindowTemplates[];
-extern const u8 gPokedexData_08537482[];
 extern void PlayCry1(u16 species, s8 pan);
 extern const u32 *GetMonSpritePalFromSpeciesAndPersonality(u16 species, u32 otId, u32 personality);
 extern void LoadCompressedPalette(const void *src, u16 offset, u16 size);
@@ -3299,11 +3299,11 @@ static void Task_HandleCaughtMonPageInput(u8 taskId)
     }
     else if (++gTasks[taskId].data[2] & 0x10)
     {
-        LoadPalette(gPokedexData_08537422, 0x31, 0xE);
+        LoadPalette(gPokedexBgHoenn_Pal + 1, 0x31, 0xE);
     }
     else
     {
-        LoadPalette(gPokedexData_08537482, 0x31, 0xE);
+        LoadPalette(gPokedexBgHoenn_Pal + 49, 0x31, 0xE);
     }
 }
 
