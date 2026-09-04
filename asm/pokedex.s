@@ -54,7 +54,7 @@ Task_SelectSearchMenuItem: @ 0x080C1104
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C116C: .4byte 0x03005B60
+_080C116C: .4byte gTasks
 _080C1170: .4byte sSearchOptions
 _080C1174: .4byte gText_SelectorArrow
 _080C1178: .4byte Task_HandleSearchParameterInput + 1
@@ -108,9 +108,9 @@ Task_HandleSearchParameterInput: @ 0x080C117C
 	bl DrawOrEraseSearchParameterBox
 	b _080C1210
 	.align 2, 0
-_080C11DC: .4byte 0x03005B60
+_080C11DC: .4byte gTasks
 _080C11E0: .4byte sSearchOptions
-_080C11E4: .4byte 0x03002360
+_080C11E4: .4byte gMain
 _080C11E8:
 	movs r0, #2
 	ands r0, r1
@@ -329,7 +329,7 @@ Task_ExitSearch: @ 0x080C137C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C13AC: .4byte 0x03005B60
+_080C13AC: .4byte gTasks
 _080C13B0: .4byte Task_ExitSearchWaitForFade + 1
 	thumb_func_end Task_ExitSearch
 
@@ -352,7 +352,7 @@ _080C13D0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C13D8: .4byte 0x02037C74
+_080C13D8: .4byte gPaletteFade
 	thumb_func_end Task_ExitSearchWaitForFade
 
 	thumb_func_start SetSearchRectHighlight
@@ -879,7 +879,7 @@ _080C181A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C1820: .4byte 0x03005B60
+_080C1820: .4byte gTasks
 _080C1824: .4byte sDexSearchNameOptions
 _080C1828: .4byte sDexSearchColorOptions
 _080C182C: .4byte sDexSearchTypeOptions
@@ -1040,7 +1040,7 @@ PrintSearchParameterText: @ 0x080C1918
 	b _080C1986
 	.align 2, 0
 _080C195C: .4byte sSearchOptions
-_080C1960: .4byte 0x03005B60
+_080C1960: .4byte gTasks
 _080C1964:
 	adds r0, r1, r6
 	ldr r0, [r0, #4]
@@ -1121,7 +1121,7 @@ GetSearchModeSelection: @ 0x080C19BC
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C19FC: .4byte 0x03005B68
+_080C19FC: .4byte gTasks + 8
 _080C1A00: .4byte sSearchOptions
 _080C1A04: .4byte .LGetSearchModeSelection_JumpTable
 .LGetSearchModeSelection_JumpTable: @ 0x080C1A08
@@ -1192,7 +1192,7 @@ _080C1A76:
 	movs r3, #0
 	b _080C1A86
 	.align 2, 0
-_080C1A7C: .4byte 0x020397EC
+_080C1A7C: .4byte sPokedexView
 _080C1A80: .4byte 0x00000614
 _080C1A84:
 	movs r3, #1
@@ -1217,7 +1217,7 @@ _080C1A86:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C1AAC: .4byte 0x03005B60
+_080C1AAC: .4byte gTasks
 _080C1AB0: .4byte .LSetDefaultSearchModeAndOrder_JumpTable
 .LSetDefaultSearchModeAndOrder_JumpTable: @ 0x080C1AB4
 	.4byte .LSetDefaultSearchModeAndOrder_Case0 @ case 0
@@ -1284,7 +1284,7 @@ SearchParamCantScrollUp: @ 0x080C1AF0
 	movs r0, #0
 	b _080C1B32
 	.align 2, 0
-_080C1B28: .4byte 0x03005B60
+_080C1B28: .4byte gTasks
 _080C1B2C: .4byte sSearchOptions
 _080C1B30:
 	movs r0, #1
@@ -1326,7 +1326,7 @@ SearchParamCantScrollDown: @ 0x080C1B38
 	movs r0, #0
 	b _080C1B7E
 	.align 2, 0
-_080C1B74: .4byte 0x03005B60
+_080C1B74: .4byte gTasks
 _080C1B78: .4byte sSearchOptions
 _080C1B7C:
 	movs r0, #1
@@ -1369,7 +1369,7 @@ SpriteCB_SearchParameterScrollArrow: @ 0x080C1B84
 	orrs r0, r1
 	b _080C1BF4
 	.align 2, 0
-_080C1BC4: .4byte 0x03005B60
+_080C1BC4: .4byte gTasks
 _080C1BC8: .4byte Task_HandleSearchParameterInput + 1
 _080C1BCC:
 	ldrh r0, [r4, #0x2e]
@@ -1493,6 +1493,6 @@ CreateSearchParameterScrollArrows: @ 0x080C1C38
 	bx r0
 	.align 2, 0
 _080C1CB0: .4byte gPokedexScrollArrowSpriteTemplate
-_080C1CB4: .4byte 0x020205AC
+_080C1CB4: .4byte gSprites
 _080C1CB8: .4byte SpriteCB_SearchParameterScrollArrow + 1
 	thumb_func_end CreateSearchParameterScrollArrows

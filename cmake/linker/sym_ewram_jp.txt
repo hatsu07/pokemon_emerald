@@ -895,6 +895,7 @@ gEwram_JP_020397E4 = .;
 gEwram_JP_020397E8 = .;
 . += 0x4;
 gEwram_JP_020397EC = .;
+sPokedexView = gEwram_JP_020397EC;
 . += 0x4;
 gEwram_JP_020397F0 = .;
 . += 0x2;
