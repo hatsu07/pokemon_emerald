@@ -106,15 +106,15 @@ gPokedexData_085443CC: @ 0x085443CC
 	.byte 2, 3 @ scrollDataIndex, cursorDataIndex
 	.2byte 2 @ entryCount
 	@ pret/pokeemerald-jp direct xref for 0x085443FC: pokedex.s: Task_LoadSearchMenu
-	.globl gPokedexData_085443FC
-gPokedexData_085443FC: @ 0x085443FC
+	.globl gPokedexSearchMenuBgTemplates
+gPokedexSearchMenuBgTemplates: @ 0x085443FC
 	@ analyzed canonical ROM range 0x085443FC-0x0854440B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x00C8, 0x0000, 0x10D1, 0x0000, 0x20EA, 0x0000, 0x30F3, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x0854440C: pokedex.s: Task_LoadSearchMenu
-	.globl gPokedexData_0854440C
-gPokedexData_0854440C: @ 0x0854440C
+	.globl gPokedexSearchMenuWindowTemplates
+gPokedexSearchMenuWindowTemplates: @ 0x0854440C
 	@ analyzed canonical ROM range 0x0854440C-0x0854441B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8

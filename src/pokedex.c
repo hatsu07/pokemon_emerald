@@ -394,8 +394,8 @@ extern const u8 gPokedexListUnderlay_Tilemap[];
 extern const u8 gPokedexStartMenuMain_Tilemap[];
 extern const u8 gPokedexStartMenuSearchResults_Tilemap[];
 extern const u8 gPokedexData_08539BF8[];
-extern const u8 gPokedexData_08539BBC[];
-extern const u8 gPokedexData_08539BCC[];
+extern const u8 gPokedexInterfaceSpriteSheet[];
+extern const u8 gPokedexInterfaceSpritePalette[];
 extern const u8 gPokedexData_085374E2[];
 extern const u8 gPokedexData_08537422[];
 extern const u8 gPokedexData_085375A2[];
@@ -1223,8 +1223,8 @@ bool8 LoadPokedexListPage(u8 page)
         ResetSpriteData();
         FreeAllSpritePalettes();
         gReservedSpritePaletteCount = 8;
-        LoadCompressedSpriteSheet(gPokedexData_08539BBC);
-        LoadSpritePalettes(gPokedexData_08539BCC);
+        LoadCompressedSpriteSheet(gPokedexInterfaceSpriteSheet);
+        LoadSpritePalettes(gPokedexInterfaceSpritePalette);
         CreateInterfaceSprites(page);
         gMain.state++;
         break;
@@ -4014,8 +4014,8 @@ void ClearSearchMenuRect(u8 left, u8 top, u8 right, u8 bottom)
         (bottom - (topPrev = top - 1)) * 8);
 }
 
-extern const u8 gPokedexData_085443FC[];
-extern const u8 gPokedexData_0854440C[];
+extern const u8 gPokedexSearchMenuBgTemplates[];
+extern const u8 gPokedexSearchMenuWindowTemplates[];
 extern const u8 gPokedexSearchMenu_Gfx[];
 extern const u8 gPokedexSearchMenuHoenn_Tilemap[];
 extern const u8 gPokedexSearchMenuNational_Tilemap[];
@@ -4038,12 +4038,12 @@ void Task_LoadSearchMenu(u8 taskId)
             sPokedexView->currentPage = 2;
             ResetOtherVideoRegisters(0);
             ResetBgsAndClearDma3BusyFlags(0);
-            InitBgsFromTemplates(0, gPokedexData_085443FC, 4);
+            InitBgsFromTemplates(0, gPokedexSearchMenuBgTemplates, 4);
             SetBgTilemapBuffer(3, AllocZeroed(0x800));
             SetBgTilemapBuffer(2, AllocZeroed(0x800));
             SetBgTilemapBuffer(1, AllocZeroed(0x800));
             SetBgTilemapBuffer(0, AllocZeroed(0x800));
-            InitWindows(gPokedexData_0854440C);
+            InitWindows(gPokedexSearchMenuWindowTemplates);
             DeactivateAllTextPrinters();
             PutWindowTilemap(0);
             DecompressAndLoadBgGfxUsingHeap(3, gPokedexSearchMenu_Gfx, 0x2000, 0, 0);
@@ -4057,8 +4057,8 @@ void Task_LoadSearchMenu(u8 taskId)
         }
         break;
     case 1:
-        LoadCompressedSpriteSheet(gPokedexData_08539BBC);
-        LoadSpritePalettes(gPokedexData_08539BCC);
+        LoadCompressedSpriteSheet(gPokedexInterfaceSpriteSheet);
+        LoadSpritePalettes(gPokedexInterfaceSpritePalette);
         CreateSearchParameterScrollArrows(taskId);
         for (i = 0; i < 16; i++)
             gTasks[taskId].data[i] = 0;

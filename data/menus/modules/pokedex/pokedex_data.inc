@@ -421,15 +421,15 @@ gPokedexListStartMenuCursorSpriteTemplate: @ 0x08539BA4
 sDexListStartMenuCursorSpriteTemplate: @ 0x08539BA4
 	rodata_sprite_template 0x1000, 0x1000, sOamData_Dex8x16, sSpriteAnimTable_DexListStartMenuCursor, 0, gDummySpriteAffineAnimTable, SpriteCB_DexListStartMenuCursor
 	@ pret/pokeemerald-jp direct xref for 0x08539BBC: pokedex.s: LoadPokedexListPage, Task_LoadSearchMenu
-	.globl gPokedexData_08539BBC
-gPokedexData_08539BBC: @ 0x08539BBC
+	.globl gPokedexInterfaceSpriteSheet
+gPokedexInterfaceSpriteSheet: @ 0x08539BBC
 	@ analyzed canonical ROM range 0x08539BBC-0x08539BCB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x88EC, 0x0853, 0x2000, 0x1000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08539BCC: pokedex.s: LoadPokedexListPage, Task_LoadSearchMenu
-	.globl gPokedexData_08539BCC
-gPokedexData_08539BCC: @ 0x08539BCC
+	.globl gPokedexInterfaceSpritePalette
+gPokedexInterfaceSpritePalette: @ 0x08539BCC
 	@ analyzed canonical ROM range 0x08539BCC-0x08539BDB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
