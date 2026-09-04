@@ -4013,3 +4013,85 @@ void sub_080C0810(u8 left, u8 top, u8 right, u8 bottom)
         (right - (leftPrev = left - 1)) * 8,
         (bottom - (topPrev = top - 1)) * 8);
 }
+
+extern const u8 gPokedexData_085443FC[];
+extern const u8 gPokedexData_0854440C[];
+extern const u8 gPokedexSearchMenu_Gfx[];
+extern const u8 gPokedexSearchMenuHoenn_Tilemap[];
+extern const u8 gPokedexSearchMenuNational_Tilemap[];
+extern void sub_080C1C38(u8 taskId);
+extern void SetDefaultSearchModeAndOrder(u8 taskId);
+extern void sub_080C1684(u8 selected);
+extern void PrintSelectedSearchParameters(u8 taskId);
+extern void Task_SwitchToSearchMenuTopBar(u8 taskId);
+
+void Task_LoadSearchMenu(u8 taskId)
+{
+    u16 i;
+
+    switch (gMain.state)
+    {
+    default:
+    case 0:
+        if (!gPaletteFade.active)
+        {
+            sPokedexView->currentPage = 2;
+            ResetOtherVideoRegisters(0);
+            ResetBgsAndClearDma3BusyFlags(0);
+            InitBgsFromTemplates(0, gPokedexData_085443FC, 4);
+            SetBgTilemapBuffer(3, AllocZeroed(0x800));
+            SetBgTilemapBuffer(2, AllocZeroed(0x800));
+            SetBgTilemapBuffer(1, AllocZeroed(0x800));
+            SetBgTilemapBuffer(0, AllocZeroed(0x800));
+            InitWindows(gPokedexData_0854440C);
+            DeactivateAllTextPrinters();
+            PutWindowTilemap(0);
+            DecompressAndLoadBgGfxUsingHeap(3, gPokedexSearchMenu_Gfx, 0x2000, 0, 0);
+
+            if (!IsNationalPokedexEnabled())
+                CopyToBgTilemapBuffer(3, gPokedexSearchMenuHoenn_Tilemap, 0, 0);
+            else
+                CopyToBgTilemapBuffer(3, gPokedexSearchMenuNational_Tilemap, 0, 0);
+            LoadPalette(((const u16 *)0x085437DC) + 1, 1, 0x7E);
+            gMain.state = 1;
+        }
+        break;
+    case 1:
+        LoadCompressedSpriteSheet(gPokedexData_08539BBC);
+        LoadSpritePalettes(gPokedexData_08539BCC);
+        sub_080C1C38(taskId);
+        for (i = 0; i < 16; i++)
+            gTasks[taskId].data[i] = 0;
+        SetDefaultSearchModeAndOrder(taskId);
+        sub_080C1684(0);
+        PrintSelectedSearchParameters(taskId);
+        CopyWindowToVram(0, 3);
+        CopyBgTilemapBufferToVram(1);
+        CopyBgTilemapBufferToVram(2);
+        CopyBgTilemapBufferToVram(3);
+        gMain.state++;
+        break;
+    case 2:
+        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, 0);
+        gMain.state++;
+        break;
+    case 3:
+        SetGpuReg(0x50, 0);
+        SetGpuReg(0x52, 0);
+        SetGpuReg(0x54, 0);
+        SetGpuReg(0, 0x1040);
+        HideBg(0);
+        ShowBg(1);
+        ShowBg(2);
+        ShowBg(3);
+        gMain.state++;
+        break;
+    case 4:
+        if (!gPaletteFade.active)
+        {
+            gTasks[taskId].func = Task_SwitchToSearchMenuTopBar;
+            gMain.state = 0;
+        }
+        break;
+    }
+}
