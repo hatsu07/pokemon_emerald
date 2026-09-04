@@ -15,6 +15,7 @@ struct Pokemon
 u32 GetBoxMonDataAt(u8 boxId, u8 monPosition, s32 field);
 u32 GetMonData(struct Pokemon *mon, s32 field);
 u8 *StringCopy(u8 *dest, const u8 *src);
+void CpuSet(const void *src, void *dest, u32 control);
 extern struct Pokemon gPlayerParty[6];
 extern u16 gSpecialVar_0x8004;
 
@@ -112,4 +113,21 @@ u8 *StringCopyAndFillWithSpaces(u8 *dest, const u8 *src, u16 width)
 
     *str = 0xFF;
     return str;
+}
+
+void UnusedWriteRectCpu(u16 *dest, u16 dest_left, u16 dest_top, const u16 *src,
+                        u16 src_left, u16 src_top, u16 dest_width,
+                        u16 dest_height, u16 src_width)
+{
+    u16 i;
+
+    dest_width *= 2;
+    dest += dest_top * 0x20 + dest_left;
+    src += src_top * src_width + src_left;
+    for (i = 0; i < dest_height; i++)
+    {
+        CpuSet(src, dest, dest_width / 2);
+        dest += 0x20;
+        src += src_width;
+    }
 }

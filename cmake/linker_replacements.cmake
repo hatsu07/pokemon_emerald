@@ -713,12 +713,12 @@ replace_linker_text_placement(
     "Pokedex full C")
 # END MATCHING AGBCC POKEDEX FULL C LINKER LAYOUT
 
-# BEGIN MATCHING AGBCC POKEMON STORAGE FIRST7
-string(CONCAT POKEMON_STORAGE_FIRST7_NEW_PLACEMENT
+# BEGIN MATCHING AGBCC POKEMON STORAGE FIRST8
+string(CONCAT POKEMON_STORAGE_FIRST8_NEW_PLACEMENT
     "${C_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
     "        ${ASM_BUILD_DIR}/pokemon_storage_system.o(.text);")
 replace_linker_text_placement(
     pokemon_storage_system
-    "${POKEMON_STORAGE_FIRST7_NEW_PLACEMENT}"
-    "Pokemon storage first7 matching C")
-# END MATCHING AGBCC POKEMON STORAGE FIRST7
+    "${POKEMON_STORAGE_FIRST8_NEW_PLACEMENT}"
+    "Pokemon storage first8 matching C")
+# END MATCHING AGBCC POKEMON STORAGE FIRST8
