@@ -916,8 +916,8 @@ _081D5228:
 _081D5234: .4byte 0x02037290
 	thumb_func_end GetAllFloorsUsed
 
-	thumb_func_start sub_081D5238
-sub_081D5238: @ 0x081D5238
+	thumb_func_start GetInEReaderMode
+GetInEReaderMode: @ 0x081D5238
 	push {r4, lr}
 	bl SetUpDataStruct
 	ldr r0, _081D5260
@@ -1001,7 +1001,7 @@ _081D52E2:
 	bx r0
 	.align 2, 0
 _081D52EC: .4byte 0x02037290
-	thumb_func_end sub_081D5238
+	thumb_func_end GetInEReaderMode
 
 	thumb_func_start InTrainerHillChallenge
 InTrainerHillChallenge: @ 0x081D52F0
@@ -2463,8 +2463,8 @@ GetNumFloorsInTrainerHillChallenge: @ 0x081D5E30
 _081D5E48: .4byte 0x0203CC20
 	thumb_func_end GetNumFloorsInTrainerHillChallenge
 
-	thumb_func_start sub_081D5E4C
-sub_081D5E4C: @ 0x081D5E4C
+	thumb_func_start SetAllTrainerFlags
+SetAllTrainerFlags: @ 0x081D5E4C
 	ldr r0, _081D5E5C
 	ldr r0, [r0]
 	movs r1, #0xee
@@ -2475,7 +2475,7 @@ sub_081D5E4C: @ 0x081D5E4C
 	bx lr
 	.align 2, 0
 _081D5E5C: .4byte 0x03005AF0
-	thumb_func_end sub_081D5E4C
+	thumb_func_end SetAllTrainerFlags
 
 	thumb_func_start TryLoadTrainerHillEReaderPalette
 TryLoadTrainerHillEReaderPalette: @ 0x081D5E60
@@ -2494,8 +2494,8 @@ _081D5E74:
 _081D5E78: .4byte 0x085FB8C0
 	thumb_func_end TryLoadTrainerHillEReaderPalette
 
-	thumb_func_start sub_081D5E7C
-sub_081D5E7C: @ 0x081D5E7C
+	thumb_func_start GetGameSaved
+GetGameSaved: @ 0x081D5E7C
 	ldr r1, _081D5E90
 	ldr r0, _081D5E94
 	ldr r0, [r0]
@@ -2509,7 +2509,7 @@ sub_081D5E7C: @ 0x081D5E7C
 _081D5E90: .4byte 0x02037290
 _081D5E94: .4byte 0x03005AF0
 _081D5E98: .4byte 0x00000EF9
-	thumb_func_end sub_081D5E7C
+	thumb_func_end GetGameSaved
 
 	thumb_func_start SetGameSaved
 SetGameSaved: @ 0x081D5E9C
@@ -2555,7 +2555,7 @@ OnTrainerHillEReaderChallengeFloor: @ 0x081D5ED4
 	lsrs r0, r0, #0x18
 	cmp r0, #6
 	beq _081D5F00
-	bl sub_081D5238
+	bl GetInEReaderMode
 	ldr r0, _081D5EFC
 	ldrh r0, [r0]
 	cmp r0, #0

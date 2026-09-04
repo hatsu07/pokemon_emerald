@@ -699,7 +699,7 @@ _081D3444: .4byte 0x030012C0
 	lsls r0, r0, #0x10
 	cmp r0, #0
 	beq _081D3458
-	bl sub_081D37BC
+	bl EnableSio
 _081D3458:
 	ldr r0, _081D3464
 	ldrb r0, [r0]
@@ -763,7 +763,7 @@ _081D34BC:
 	ldrh r0, [r2]
 	cmp r0, #2
 	bls _081D34E4
-	bl sub_081D37BC
+	bl EnableSio
 	movs r0, #2
 	b _081D354A
 	.align 2, 0
@@ -771,7 +771,7 @@ _081D34D8: .4byte 0x030012DE
 _081D34DC: .4byte 0x030012E0
 _081D34E0: .4byte 0x030012C0
 _081D34E4:
-	bl sub_081D37BC
+	bl EnableSio
 	ldr r1, _081D34F0
 	movs r0, #2
 	strb r0, [r1, #2]
@@ -795,7 +795,7 @@ _081D3500: .4byte 0x030012C0
 	ldrh r0, [r0]
 	cmp r0, #2
 	bls _081D3518
-	bl sub_081D37BC
+	bl EnableSio
 _081D3518:
 	ldr r1, _081D3538
 	ldrh r0, [r1]
@@ -938,7 +938,7 @@ _081D3618: .4byte 0x04000208
 EReaderHelper_Timer3Callback: @ 0x081D361C
 	push {lr}
 	bl DisableTm3
-	bl sub_081D37BC
+	bl EnableSio
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -1113,7 +1113,7 @@ _081D373A:
 _081D375C: .4byte 0x030012E0
 _081D3760: .4byte 0x0400010E
 _081D3764:
-	bl sub_081D37BC
+	bl EnableSio
 	b _081D37AA
 _081D376A:
 	movs r0, #0
@@ -1160,8 +1160,8 @@ _081D37B4: .4byte 0x0400012A
 _081D37B8: .4byte 0x04000120
 	thumb_func_end EReaderHelper_SerialCallback
 
-	thumb_func_start sub_081D37BC
-sub_081D37BC: @ 0x081D37BC
+	thumb_func_start EnableSio
+EnableSio: @ 0x081D37BC
 	ldr r0, _081D37C8
 	ldrh r1, [r0]
 	movs r2, #0x80
@@ -1170,7 +1170,7 @@ sub_081D37BC: @ 0x081D37BC
 	bx lr
 	.align 2, 0
 _081D37C8: .4byte 0x04000128
-	thumb_func_end sub_081D37BC
+	thumb_func_end EnableSio
 
 	thumb_func_start DisableTm3
 DisableTm3: @ 0x081D37CC

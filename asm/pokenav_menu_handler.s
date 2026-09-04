@@ -358,7 +358,7 @@ _081C8C8C:
 	ldr r1, _081C8CA4
 _081C8C9A:
 	adds r0, r4, #0
-	bl sub_081C8F5C
+	bl SetMenuIdAndCB
 	movs r0, #8
 	b _081C8CC6
 	.align 2, 0
@@ -419,7 +419,7 @@ _081C8CDC:
 	strh r0, [r4, #6]
 	ldr r1, _081C8D18
 	adds r0, r4, #0
-	bl sub_081C8F5C
+	bl SetMenuIdAndCB
 	movs r0, #8
 	b _081C8D2C
 	.align 2, 0
@@ -485,7 +485,7 @@ _081C8D80:
 	strh r0, [r4, #6]
 	ldr r1, _081C8D90
 	adds r0, r4, #0
-	bl sub_081C8F5C
+	bl SetMenuIdAndCB
 	movs r0, #8
 	b _081C8DA4
 	.align 2, 0
@@ -598,7 +598,7 @@ _081C8E50:
 	strh r3, [r4, #6]
 	ldr r1, _081C8E60
 	adds r0, r4, #0
-	bl sub_081C8F5C
+	bl SetMenuIdAndCB
 	movs r0, #8
 	b _081C8EA2
 	.align 2, 0
@@ -672,7 +672,7 @@ _081C8EB8:
 	bl SetSelectedConditionSearch
 	ldr r1, _081C8EFC
 	adds r0, r4, #0
-	bl sub_081C8F5C
+	bl SetMenuIdAndCB
 	movs r0, #3
 	strh r0, [r4, #6]
 	movs r0, #8
@@ -735,21 +735,21 @@ CB2_ReturnToConditionMenu: @ 0x081C8F50
 	bx r1
 	thumb_func_end CB2_ReturnToConditionMenu
 
-	thumb_func_start sub_081C8F5C
-sub_081C8F5C: @ 0x081C8F5C
+	thumb_func_start SetMenuIdAndCB
+SetMenuIdAndCB: @ 0x081C8F5C
 	str r1, [r0, #8]
 	ldr r1, _081C8F64
 	str r1, [r0, #0xc]
 	bx lr
 	.align 2, 0
 _081C8F64: .4byte 0x081C8F69
-	thumb_func_end sub_081C8F5C
+	thumb_func_end SetMenuIdAndCB
 
-	thumb_func_start sub_081C8F68
-sub_081C8F68: @ 0x081C8F68
+	thumb_func_start GetMenuId
+GetMenuId: @ 0x081C8F68
 	ldr r0, [r0, #8]
 	bx lr
-	thumb_func_end sub_081C8F68
+	thumb_func_end GetMenuId
 
 	thumb_func_start ReturnToMainMenu
 ReturnToMainMenu: @ 0x081C8F6C

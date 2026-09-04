@@ -18,11 +18,11 @@ sPointerTable_085FB90C:
 	.4byte TrainerHillGetChallengeStatus
 	.4byte BufferChallengeTime
 	.4byte GetAllFloorsUsed
-	.4byte sub_081D5238
+	.4byte GetInEReaderMode
 	.4byte IsTrainerHillChallengeActive
 	.4byte ShowTrainerHillPostBattleText
-	.4byte sub_081D5E4C
-	.4byte sub_081D5E7C
+	.4byte SetAllTrainerFlags
+	.4byte GetGameSaved
 	.4byte SetGameSaved
 	.4byte ClearGameSaved
 	.4byte GetChallengeWon
