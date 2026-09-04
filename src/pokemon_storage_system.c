@@ -85,3 +85,17 @@ u8 CountPartyAliveNonEggMons_IgnoreVar0x8004Slot(void)
 {
     return CountPartyAliveNonEggMonsExcept((u8)gSpecialVar_0x8004);
 }
+
+u8 CountPartyMons(void)
+{
+    u16 i;
+    u16 count;
+
+    for (i = 0, count = 0; i < 6; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], 11) != 0)
+            count++;
+    }
+
+    return count;
+}

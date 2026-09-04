@@ -3,38 +3,6 @@
 .text
 .syntax unified
 
-	thumb_func_start CountPartyMons
-CountPartyMons: @ 0x080C6950
-	push {r4, r5, lr}
-	movs r4, #0
-	movs r5, #0
-_080C6956:
-	movs r0, #0x64
-	muls r0, r4, r0
-	ldr r1, _080C6984
-	adds r0, r0, r1
-	movs r1, #0xb
-	bl GetMonData
-	cmp r0, #0
-	beq _080C696E
-	adds r0, r5, #1
-	lsls r0, r0, #0x10
-	lsrs r5, r0, #0x10
-_080C696E:
-	adds r0, r4, #1
-	lsls r0, r0, #0x10
-	lsrs r4, r0, #0x10
-	cmp r4, #5
-	bls _080C6956
-	lsls r0, r5, #0x18
-	lsrs r0, r0, #0x18
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080C6984: .4byte 0x02024190
-	thumb_func_end CountPartyMons
-
 	thumb_func_start StringCopyAndFillWithSpaces
 StringCopyAndFillWithSpaces: @ 0x080C6988
 	push {r4, r5, lr}
