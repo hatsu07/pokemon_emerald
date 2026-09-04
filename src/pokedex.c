@@ -458,7 +458,7 @@ extern const u8 gPokedexInfoScreenWindowTemplates[];
 extern void Task_LoadInfoScreen(u8 taskId);
 extern void Task_HandleInfoScreenInput(u8 taskId);
 
-#define sPokedexListItem (*(struct PokedexListItem **)0x020397F4)
+extern struct PokedexListItem *sPokedexListItem;
 extern const u8 gPokedexSizeScreen_Tilemap[];
 extern const u8 sText_SizeScreenSpeciesNameSuffixJP[];
 extern const u8 gText_SizeComparedTo[];
@@ -497,7 +497,7 @@ struct CryScreenWindowJP
 };
 
 #define gMPlayInfoBgmJP ((void *)&gMPlayInfo_BGM)
-#define gDexCryScreenStateJP (*(u8 *)0x03005F2C)
+extern u8 gDexCryScreenStateJP;
 extern void LoadScreenSelectBarSubmenu(u8 value);
 extern void HighlightSubmenuScreenSelectBarItem(u8 item, u8 value);
 extern void ShowPokedexAreaScreen(u16 species, u8 *screenSwitchState);
@@ -553,7 +553,7 @@ extern void StopCryAndClearCrySongs(void);
 extern void PlayCry2(u16 species, s8 pan, u8 volume, u8 priority);
 extern bool8 IsCryPlayingOrClearCrySongs(void);
 
-#define gPokedexVBlankCB (*(MainCallback *)0x03005E14)
+extern MainCallback gPokedexVBlankCB;
 
 struct PokedexEntryJP
 {
@@ -574,7 +574,7 @@ struct PokedexEntryJP
 #define sInfoTextOwnedCategory ((const u8 *)0x085C8FBB)
 #define sInfoTextUnknownHeight ((const u8 *)0x085C8FAC)
 #define sInfoTextUnknownDescription ((const u8 *)0x08539C50)
-#define sInfoPaletteSource ((const void *)0x020373B6)
+extern u8 sInfoPaletteSource[];
 
 
 void CreateInterfaceSprites(u8 page);
