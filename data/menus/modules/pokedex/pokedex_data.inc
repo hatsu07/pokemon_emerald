@@ -1176,7 +1176,6 @@ sDexOrderOptions: @ 0x08544228
 	.globl sDexSearchNameOptions
 sDexSearchNameOptions: @ 0x08544260
 	@ confirmed contiguous ROM pointer table: 20 entries from this address
-sPointerTable_08544260:
 	@ analyzed canonical ROM range 0x08544260-0x085442B7
 	@ pointer/nullable table
 	.4byte gText_DexSortSmallestDescription + 0x25 @ +0x0
@@ -1205,7 +1204,6 @@ sPointerTable_08544260:
 	.globl sDexSearchColorOptions
 sDexSearchColorOptions: @ 0x085442B8
 	@ confirmed contiguous ROM pointer table: 22 entries from this address
-sPointerTable_085442B8:
 	@ analyzed canonical ROM range 0x085442B8-0x08544317
 	@ pointer/nullable table
 	.4byte gText_DexSortSmallestDescription + 0x25 @ +0x0
@@ -1236,7 +1234,6 @@ sPointerTable_085442B8:
 	.globl sDexSearchTypeOptions
 sDexSearchTypeOptions: @ 0x08544318
 	@ confirmed contiguous ROM pointer table: 36 entries from this address
-sPointerTable_08544318:
 	@ analyzed canonical ROM range 0x08544318-0x085443AF
 	@ pointer/nullable table
 	.4byte gText_DexSortSmallestDescription + 0x25 @ +0x0
