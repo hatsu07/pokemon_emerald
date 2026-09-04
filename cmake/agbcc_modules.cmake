@@ -1363,8 +1363,7 @@ add_agbcc_module(UNION_ROOM_START_SCRIPT_INTERACTION union_room_start_script_int
         "StartScriptInteraction=16")
 # END MATCHING AGBCC UNION ROOM START SCRIPT INTERACTION SUB706
 
-# BEGIN MATCHING AGBCC POKEDEX FIRST17 BATCH784
-# 0x080BAA0C-0x080BB833. The remaining asm/pokedex.s begins at
-# HandleButtonPress_StartMenu (0x080BB834).
+# BEGIN MATCHING AGBCC POKEDEX FULL C
+# Pokedex is fully materialized in src/pokedex.c.
 add_agbcc_module(POKEDEX pokedex)
-# END MATCHING AGBCC POKEDEX FIRST17 BATCH784
+# END MATCHING AGBCC POKEDEX FULL C

@@ -1,6 +1,6 @@
 	.globl sInfoTextUnknownCategory
 sInfoTextUnknownCategory: @ 0x085C8FA2
-	@ Referenced from asm/pokedex.s; exact 5-byte substructure is not yet proven.
+	@ Referenced by Pokedex data; exact 5-byte substructure is not yet proven.
 	@ ROM bytes: AC AC AC AC AC
 	.space 0x5, 0xAC
 	@ src/data/easy_chat/easy_chat_group_trainer.h:88 easy_chat_group_trainer_line_88 (+7 aliases)
