@@ -4360,3 +4360,36 @@ void Task_SearchCompleteWaitForInput(u8 taskId)
         }
     }
 }
+
+struct SearchOption
+{
+    const void *texts;
+    u8 taskDataCursorPos;
+    u8 taskDataScrollOffset;
+    u16 numOptions;
+};
+
+extern const struct SearchOption sSearchOptions[];
+extern const u8 gText_SelectorArrow[];
+extern void Task_HandleSearchParameterInput(u8 taskId);
+extern void DrawOrEraseSearchParameterBox(u8 erase);
+extern void PrintSearchParameterText(u8 taskId);
+
+void Task_SelectSearchMenuItem(u8 taskId)
+{
+    u8 menuItem;
+    u16 *cursorPos;
+    u16 *scrollOffset;
+
+    DrawOrEraseSearchParameterBox(0);
+    menuItem = gTasks[taskId].data[1];
+    cursorPos = &gTasks[taskId].data[sSearchOptions[menuItem].taskDataCursorPos];
+    scrollOffset = &gTasks[taskId].data[sSearchOptions[menuItem].taskDataScrollOffset];
+    gTasks[taskId].data[14] = *cursorPos;
+    gTasks[taskId].data[15] = *scrollOffset;
+    PrintSearchParameterText(taskId);
+    PrintSearchText(gText_SelectorArrow, 18, (u8)(*cursorPos * 2 + 1));
+    gTasks[taskId].func = Task_HandleSearchParameterInput;
+    CopyWindowToVram(0, 2);
+    CopyBgTilemapBufferToVram(3);
+}

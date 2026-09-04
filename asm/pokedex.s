@@ -4,62 +4,6 @@
 .syntax unified
 
 
-	thumb_func_start Task_SelectSearchMenuItem
-Task_SelectSearchMenuItem: @ 0x080C1104
-	push {r4, r5, r6, lr}
-	adds r5, r0, #0
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	movs r0, #0
-	bl DrawOrEraseSearchParameterBox
-	ldr r2, _080C116C
-	lsls r1, r5, #2
-	adds r1, r1, r5
-	lsls r1, r1, #3
-	adds r6, r1, r2
-	ldrb r0, [r6, #0xa]
-	adds r2, #8
-	adds r1, r1, r2
-	ldr r2, _080C1170
-	lsls r0, r0, #3
-	adds r0, r0, r2
-	ldrb r4, [r0, #4]
-	lsls r4, r4, #1
-	adds r4, r1, r4
-	ldrb r0, [r0, #5]
-	lsls r0, r0, #1
-	adds r1, r1, r0
-	ldrh r0, [r4]
-	strh r0, [r6, #0x24]
-	ldrh r0, [r1]
-	strh r0, [r6, #0x26]
-	adds r0, r5, #0
-	bl PrintSearchParameterText
-	ldr r0, _080C1174
-	ldrh r2, [r4]
-	lsls r2, r2, #1
-	adds r2, #1
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	movs r1, #0x12
-	bl PrintSearchText
-	ldr r0, _080C1178
-	str r0, [r6]
-	movs r0, #0
-	movs r1, #2
-	bl CopyWindowToVram
-	movs r0, #3
-	bl CopyBgTilemapBufferToVram
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080C116C: .4byte gTasks
-_080C1170: .4byte sSearchOptions
-_080C1174: .4byte gText_SelectorArrow
-_080C1178: .4byte Task_HandleSearchParameterInput + 1
-	thumb_func_end Task_SelectSearchMenuItem
-
 	thumb_func_start Task_HandleSearchParameterInput
 Task_HandleSearchParameterInput: @ 0x080C117C
 	push {r4, r5, r6, r7, lr}
