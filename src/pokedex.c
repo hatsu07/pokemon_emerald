@@ -387,13 +387,13 @@ extern void FreeAllWindowBuffers(void);
 extern void *GetBgTilemapBuffer(u8 bg);
 extern void LoadPokedexBgPalette(bool8 isSearchResults);
 
-extern const u8 gPokedexData_08539BE8[];
+extern const u8 gPokedexListBgTemplates[];
 extern const u8 gPokedexMenu_Gfx[];
 extern const u8 gPokedexList_Tilemap[];
 extern const u8 gPokedexListUnderlay_Tilemap[];
 extern const u8 gPokedexStartMenuMain_Tilemap[];
 extern const u8 gPokedexStartMenuSearchResults_Tilemap[];
-extern const u8 gPokedexData_08539BF8[];
+extern const u8 gPokedexListWindowTemplates[];
 extern const u8 gPokedexInterfaceSpriteSheet[];
 extern const u8 gPokedexInterfaceSpritePalette[];
 extern const u8 gPokedexData_085374E2[];
@@ -578,8 +578,8 @@ struct PokedexEntryJP
 
 void CreateInterfaceSprites(u8 page);
 
-extern const u8 gPokedexData_08539BDC[];
-extern const u8 gPokedexData_08539BE1[];
+extern const u8 gPokedexScrollMonIncrements[];
+extern const u8 gPokedexScrollTimers[];
 extern u16 GetNextPosition(u8 direction, u16 position, u16 min, u16 max);
 extern void PlaySE(u16 songNum);
 extern void FreeAndDestroyMonPicSprite(u16 spriteId);
@@ -1195,7 +1195,7 @@ bool8 LoadPokedexListPage(u8 page)
         ResetOtherVideoRegisters(0);
         SetGpuReg(0x1A, sPokedexView->initialVOffset);
         ResetBgsAndClearDma3BusyFlags(0);
-        InitBgsFromTemplates(0, gPokedexData_08539BE8, 4);
+        InitBgsFromTemplates(0, gPokedexListBgTemplates, 4);
         SetBgTilemapBuffer(3, AllocZeroed(0x800));
         SetBgTilemapBuffer(2, AllocZeroed(0x800));
         SetBgTilemapBuffer(1, AllocZeroed(0x800));
@@ -1213,7 +1213,7 @@ bool8 LoadPokedexListPage(u8 page)
         else
             sPokedexView->isSearchResults = 1;
         LoadPokedexBgPalette(sPokedexView->isSearchResults);
-        InitWindows(gPokedexData_08539BF8);
+        InitWindows(gPokedexListWindowTemplates);
         DeactivateAllTextPrinters();
         PutWindowTilemap(0);
         CopyWindowToVram(0, 3);
@@ -1826,8 +1826,8 @@ u16 TryDoPokedexScroll(u16 selectedMon, u16 ignored)
         return selectedMon;
     }
 
-    scrollMonIncrement = gPokedexData_08539BDC[sPokedexView->scrollSpeed / 4];
-    scrollTimer = gPokedexData_08539BE1[sPokedexView->scrollSpeed / 4];
+    scrollMonIncrement = gPokedexScrollMonIncrements[sPokedexView->scrollSpeed / 4];
+    scrollTimer = gPokedexScrollTimers[sPokedexView->scrollSpeed / 4];
     sPokedexView->scrollTimer = scrollTimer;
     sPokedexView->maxScrollTimer = scrollTimer;
     sPokedexView->scrollMonIncrement = scrollMonIncrement;

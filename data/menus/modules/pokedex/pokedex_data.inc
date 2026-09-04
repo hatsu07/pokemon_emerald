@@ -435,29 +435,29 @@ gPokedexInterfaceSpritePalette: @ 0x08539BCC
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x7420, 0x0853, 0x1000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08539BDC: pokedex.s: TryDoPokedexScroll
-	.globl gPokedexData_08539BDC
-gPokedexData_08539BDC: @ 0x08539BDC
+	.globl gPokedexScrollMonIncrements
+gPokedexScrollMonIncrements: @ 0x08539BDC
 	@ analyzed canonical ROM range 0x08539BDC-0x08539BE0
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x04, 0x08, 0x10, 0x20, 0x20
 	@ pret/pokeemerald-jp direct xref for 0x08539BE1: pokedex.s: TryDoPokedexScroll
-	.globl gPokedexData_08539BE1
-gPokedexData_08539BE1: @ 0x08539BE1
+	.globl gPokedexScrollTimers
+gPokedexScrollTimers: @ 0x08539BE1
 	@ analyzed canonical ROM range 0x08539BE1-0x08539BE7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x7 bytes=7
 	.byte 0x08, 0x04, 0x02, 0x01, 0x01, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08539BE8: pokedex.s: LoadPokedexListPage
-	.globl gPokedexData_08539BE8
-gPokedexData_08539BE8: @ 0x08539BE8
+	.globl gPokedexListBgTemplates
+gPokedexListBgTemplates: @ 0x08539BE8
 	@ analyzed canonical ROM range 0x08539BE8-0x08539BF7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x00C0, 0x0000, 0x10D1, 0x0000, 0x20EA, 0x0000, 0x30F3, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08539BF8: pokedex.s: LoadPokedexListPage
-	.globl gPokedexData_08539BF8
-gPokedexData_08539BF8: @ 0x08539BF8
+	.globl gPokedexListWindowTemplates
+gPokedexListWindowTemplates: @ 0x08539BF8
 	@ analyzed canonical ROM range 0x08539BF8-0x08539C07
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
