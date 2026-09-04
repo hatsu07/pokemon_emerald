@@ -140,6 +140,7 @@ void PrintTextArray(u8 windowId, u8 fontId, u8 x, u8 y, u8 lineSpacing, u8 count
                     const struct StoragePcMenuText *texts);
 void InitMenuNormal(u8 windowId, u8 fontId, u8 left, u8 top,
                     u8 cursorHeight, u8 itemCount, u8 initialCursorPos);
+u32 GetBoxMonData(void *boxMon, s32 field);
 u8 GetCurrentBoxOption(void);
 void SetMainCallback2(void (*callback)(void));
 void CB2_ReturnToField(void);
@@ -493,4 +494,37 @@ void Cb2_ExitPSS(void)
     gEwram_JP_020399A0 = GetCurrentBoxOption();
     gFieldCallback = FieldCb_ReturnToPcMenu;
     SetMainCallback2(CB2_ReturnToField);
+}
+
+struct StorageSystemBoxMonRaw { u8 raw[80]; };
+
+s16 StorageSystemGetNextMonIndex(struct StorageSystemBoxMonRaw *box, s8 startIdx, u8 stopIdx, u8 mode)
+{
+    s16 i;
+    s16 direction;
+
+    if (mode == 0 || mode == 1)
+        direction = 1;
+    else
+        direction = -1;
+
+    if (mode == 1 || mode == 3)
+    {
+        for (i = startIdx + direction; i >= 0 && i <= stopIdx; i += direction)
+        {
+            if (GetBoxMonData(box + i, 11) != 0)
+                return i;
+        }
+    }
+    else
+    {
+        for (i = startIdx + direction; i >= 0 && i <= stopIdx; i += direction)
+        {
+            if (GetBoxMonData(box + i, 11) != 0
+             && GetBoxMonData(box + i, 45) == 0)
+                return i;
+        }
+    }
+
+    return -1;
 }
