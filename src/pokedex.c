@@ -4776,3 +4776,36 @@ void PrintSearchParameterText(u8 taskId)
     ClearSearchMenuRect(0, 14, 29, 19);
     PrintSearchText(texts[*cursorPos + *scrollOffset].description, 2, 15);
 }
+
+
+extern const u8 sPokedexModes[];
+extern const u8 sOrderOptions[];
+extern const u8 sDexSearchTypeIds[];
+
+u8 GetSearchModeSelection(u8 taskId, u8 option)
+{
+    const u16 *cursorPos = &gTasks[taskId].data[sSearchOptions[option].taskDataCursorPos];
+    const u16 *scrollOffset = &gTasks[taskId].data[sSearchOptions[option].taskDataScrollOffset];
+    u16 id = *cursorPos + *scrollOffset;
+
+    switch (option)
+    {
+    default:
+        return 0;
+    case 5:
+        return sPokedexModes[id];
+    case 4:
+        return sOrderOptions[id];
+    case 0:
+        if (id == 0)
+            return 0xFF;
+        return id;
+    case 1:
+        if (id == 0)
+            return 0xFF;
+        return id - 1;
+    case 2:
+    case 3:
+        return sDexSearchTypeIds[id];
+    }
+}
