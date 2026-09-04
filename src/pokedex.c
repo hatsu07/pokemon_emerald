@@ -4500,3 +4500,11 @@ void Task_HandleSearchParameterInput(u8 taskId)
         return;
     }
 }
+
+extern void Task_ExitSearchWaitForFade(u8 taskId);
+
+void Task_ExitSearch(u8 taskId)
+{
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+    gTasks[taskId].func = Task_ExitSearchWaitForFade;
+}
