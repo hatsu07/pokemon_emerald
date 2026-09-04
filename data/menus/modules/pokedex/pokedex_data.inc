@@ -350,58 +350,58 @@ gPokedexData_0853962E: @ 0x0853962E
 	.2byte 0x0853, 0x9A3C, 0x0853, 0x9A44, 0x0853, 0x9A4C, 0x0853, 0x9A54
 	.2byte 0x0853, 0x9A5C, 0x0853
 	@ pret/pokeemerald-jp direct xref for 0x08539AE4: pokedex.s: CreateInterfaceSprites
-	.globl gPokedexData_08539AE4
-gPokedexData_08539AE4: @ 0x08539AE4
+	.globl gPokedexScrollBarSpriteTemplate
+gPokedexScrollBarSpriteTemplate: @ 0x08539AE4
 	@ analyzed canonical ROM range 0x08539AE4-0x08539AFB
-sSpriteTemplate_08539AE4: @ 0x08539AE4
+sScrollBarSpriteTemplate: @ 0x08539AE4
 	rodata_sprite_template 0x1000, 0x1000, 0x08539934, 0x08539A64, 0, gDummySpriteAffineAnimTable, SpriteCB_Scrollbar
 	@ pret/pokeemerald-jp direct xref for 0x08539AFC: pokedex.s: CreateInterfaceSprites, CreateSearchParameterScrollArrows
-	.globl gPokedexData_08539AFC
-gPokedexData_08539AFC: @ 0x08539AFC
+	.globl gPokedexScrollArrowSpriteTemplate
+gPokedexScrollArrowSpriteTemplate: @ 0x08539AFC
 	@ analyzed canonical ROM range 0x08539AFC-0x08539B13
-sSpriteTemplate_08539AFC: @ 0x08539AFC
+sScrollArrowSpriteTemplate: @ 0x08539AFC
 	rodata_sprite_template 0x1000, 0x1000, 0x0853993C, 0x08539A68, 0, gDummySpriteAffineAnimTable, SpriteCB_ScrollArrow
 	@ pret/pokeemerald-jp direct xref for 0x08539B14: pokedex.s: CreateInterfaceSprites
-	.globl gPokedexData_08539B14
-gPokedexData_08539B14: @ 0x08539B14
+	.globl gPokedexInterfaceTextSpriteTemplate
+gPokedexInterfaceTextSpriteTemplate: @ 0x08539B14
 	@ analyzed canonical ROM range 0x08539B14-0x08539B2B
-sSpriteTemplate_08539B14: @ 0x08539B14
+sInterfaceTextSpriteTemplate: @ 0x08539B14
 	rodata_sprite_template 0x1000, 0x1000, 0x08539944, 0x08539A70, 0, gDummySpriteAffineAnimTable, SpriteCB_DexListInterfaceText
 	@ pret/pokeemerald-jp direct xref for 0x08539B2C: pokedex.s: CreateInterfaceSprites
-	.globl gPokedexData_08539B2C
-gPokedexData_08539B2C: @ 0x08539B2C
+	.globl gPokedexRotatingPokeBallSpriteTemplate
+gPokedexRotatingPokeBallSpriteTemplate: @ 0x08539B2C
 	@ analyzed canonical ROM range 0x08539B2C-0x08539B43
-sSpriteTemplate_08539B2C: @ 0x08539B2C
+sRotatingPokeBallSpriteTemplate: @ 0x08539B2C
 	rodata_sprite_template 0x1000, 0x1000, 0x0853994C, 0x08539A6C, 0, gDummySpriteAffineAnimTable, SpriteCB_RotatingPokeBall
 	@ pret/pokeemerald-jp direct xref for 0x08539B44: pokedex.s: CreateInterfaceSprites
-	.globl gPokedexData_08539B44
-gPokedexData_08539B44: @ 0x08539B44
+	.globl gPokedexSeenOwnTextSpriteTemplate
+gPokedexSeenOwnTextSpriteTemplate: @ 0x08539B44
 	@ analyzed canonical ROM range 0x08539B44-0x08539B5B
-sSpriteTemplate_08539B44: @ 0x08539B44
+sSeenOwnTextSpriteTemplate: @ 0x08539B44
 	rodata_sprite_template 0x1000, 0x1000, 0x08539954, 0x08539A80, 0, gDummySpriteAffineAnimTable, SpriteCB_SeenOwnInfo
 	@ pret/pokeemerald-jp direct xref for 0x08539B5C: pokedex.s: CreateInterfaceSprites
-	.globl gPokedexData_08539B5C
-gPokedexData_08539B5C: @ 0x08539B5C
+	.globl gPokedexHoennNationalTextSpriteTemplate
+gPokedexHoennNationalTextSpriteTemplate: @ 0x08539B5C
 	@ analyzed canonical ROM range 0x08539B5C-0x08539B73
-sSpriteTemplate_08539B5C: @ 0x08539B5C
+sHoennNationalTextSpriteTemplate: @ 0x08539B5C
 	rodata_sprite_template 0x1000, 0x1000, 0x08539944, 0x08539A88, 0, gDummySpriteAffineAnimTable, SpriteCB_SeenOwnInfo
 	@ pret/pokeemerald-jp direct xref for 0x08539B74: pokedex.s: CreateInterfaceSprites
-	.globl gPokedexData_08539B74
-gPokedexData_08539B74: @ 0x08539B74
+	.globl gPokedexHoennDexSeenOwnNumberSpriteTemplate
+gPokedexHoennDexSeenOwnNumberSpriteTemplate: @ 0x08539B74
 	@ analyzed canonical ROM range 0x08539B74-0x08539B8B
-sSpriteTemplate_08539B74: @ 0x08539B74
+sHoennDexSeenOwnNumberSpriteTemplate: @ 0x08539B74
 	rodata_sprite_template 0x1000, 0x1000, 0x0853995C, 0x08539A90, 0, gDummySpriteAffineAnimTable, SpriteCB_SeenOwnInfo
 	@ pret/pokeemerald-jp direct xref for 0x08539B8C: pokedex.s: CreateInterfaceSprites
-	.globl gPokedexData_08539B8C
-gPokedexData_08539B8C: @ 0x08539B8C
+	.globl gPokedexNationalDexSeenOwnNumberSpriteTemplate
+gPokedexNationalDexSeenOwnNumberSpriteTemplate: @ 0x08539B8C
 	@ analyzed canonical ROM range 0x08539B8C-0x08539BA3
-sSpriteTemplate_08539B8C: @ 0x08539B8C
+sNationalDexSeenOwnNumberSpriteTemplate: @ 0x08539B8C
 	rodata_sprite_template 0x1000, 0x1000, 0x0853995C, 0x08539AB8, 0, gDummySpriteAffineAnimTable, SpriteCB_SeenOwnInfo
 	@ pret/pokeemerald-jp direct xref for 0x08539BA4: pokedex.s: CreateInterfaceSprites
-	.globl gPokedexData_08539BA4
-gPokedexData_08539BA4: @ 0x08539BA4
+	.globl gPokedexListStartMenuCursorSpriteTemplate
+gPokedexListStartMenuCursorSpriteTemplate: @ 0x08539BA4
 	@ analyzed canonical ROM range 0x08539BA4-0x08539BBB
-sSpriteTemplate_08539BA4: @ 0x08539BA4
+sDexListStartMenuCursorSpriteTemplate: @ 0x08539BA4
 	rodata_sprite_template 0x1000, 0x1000, 0x0853995C, 0x08539AE0, 0, gDummySpriteAffineAnimTable, SpriteCB_DexListStartMenuCursor
 	@ pret/pokeemerald-jp direct xref for 0x08539BBC: pokedex.s: LoadPokedexListPage, Task_LoadSearchMenu
 	.globl gPokedexData_08539BBC

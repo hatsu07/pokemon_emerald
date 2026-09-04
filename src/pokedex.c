@@ -426,15 +426,15 @@ extern const u8 gSpeciesNames[][6];
 
 struct SpriteTemplate;
 
-extern const struct SpriteTemplate gPokedexData_08539AFC;
-extern const struct SpriteTemplate gPokedexData_08539AE4;
-extern const struct SpriteTemplate gPokedexData_08539B14;
-extern const struct SpriteTemplate gPokedexData_08539B2C;
-extern const struct SpriteTemplate gPokedexData_08539B44;
-extern const struct SpriteTemplate gPokedexData_08539B5C;
-extern const struct SpriteTemplate gPokedexData_08539B74;
-extern const struct SpriteTemplate gPokedexData_08539B8C;
-extern const struct SpriteTemplate gPokedexData_08539BA4;
+extern const struct SpriteTemplate gPokedexScrollArrowSpriteTemplate;
+extern const struct SpriteTemplate gPokedexScrollBarSpriteTemplate;
+extern const struct SpriteTemplate gPokedexInterfaceTextSpriteTemplate;
+extern const struct SpriteTemplate gPokedexRotatingPokeBallSpriteTemplate;
+extern const struct SpriteTemplate gPokedexSeenOwnTextSpriteTemplate;
+extern const struct SpriteTemplate gPokedexHoennNationalTextSpriteTemplate;
+extern const struct SpriteTemplate gPokedexHoennDexSeenOwnNumberSpriteTemplate;
+extern const struct SpriteTemplate gPokedexNationalDexSeenOwnNumberSpriteTemplate;
+extern const struct SpriteTemplate gPokedexListStartMenuCursorSpriteTemplate;
 
 extern u8 CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y, u8 subpriority);
 extern void StartSpriteAnim(struct Sprite *sprite, u8 animNum);
@@ -1944,32 +1944,32 @@ void CreateInterfaceSprites(u8 page)
     u8 spriteId;
     u16 digitNum;
 
-    spriteId = CreateSprite(&gPokedexData_08539AFC, 184, 4, 0);
+    spriteId = CreateSprite(&gPokedexScrollArrowSpriteTemplate, 184, 4, 0);
     gSprites[spriteId].data[1] = FALSE;
-    spriteId = CreateSprite(&gPokedexData_08539AFC, 184, 156, 0);
+    spriteId = CreateSprite(&gPokedexScrollArrowSpriteTemplate, 184, 156, 0);
     gSprites[spriteId].data[1] = TRUE;
     gSprites[spriteId].vFlip = TRUE;
 
-    CreateSprite(&gPokedexData_08539AE4, 228, 20, 0);
-    CreateSprite(&gPokedexData_08539B14, 16, 120, 0);
+    CreateSprite(&gPokedexScrollBarSpriteTemplate, 228, 20, 0);
+    CreateSprite(&gPokedexInterfaceTextSpriteTemplate, 16, 120, 0);
 
-    spriteId = CreateSprite(&gPokedexData_08539B14, 48, 120, 0);
+    spriteId = CreateSprite(&gPokedexInterfaceTextSpriteTemplate, 48, 120, 0);
     StartSpriteAnim(&gSprites[spriteId], 3);
 
-    spriteId = CreateSprite(&gPokedexData_08539B14, 16, 144, 0);
+    spriteId = CreateSprite(&gPokedexInterfaceTextSpriteTemplate, 16, 144, 0);
     StartSpriteAnim(&gSprites[spriteId], 2);
     gSprites[spriteId].data[2] = 0x80;
 
-    spriteId = CreateSprite(&gPokedexData_08539B14, 48, 144, 0);
+    spriteId = CreateSprite(&gPokedexInterfaceTextSpriteTemplate, 48, 144, 0);
     StartSpriteAnim(&gSprites[spriteId], 1);
 
-    spriteId = CreateSprite(&gPokedexData_08539B2C, 0, 80, 2);
+    spriteId = CreateSprite(&gPokedexRotatingPokeBallSpriteTemplate, 0, 80, 2);
     gSprites[spriteId].oam.affineMode = 1;
     gSprites[spriteId].oam.matrixNum = 30;
     gSprites[spriteId].data[0] = 30;
     gSprites[spriteId].data[1] = 0;
 
-    spriteId = CreateSprite(&gPokedexData_08539B2C, 0, 80, 2);
+    spriteId = CreateSprite(&gPokedexRotatingPokeBallSpriteTemplate, 0, 80, 2);
     gSprites[spriteId].oam.affineMode = 1;
     gSprites[spriteId].oam.matrixNum = 31;
     gSprites[spriteId].data[0] = 31;
@@ -1981,12 +1981,12 @@ void CreateInterfaceSprites(u8 page)
 
         if (!IsNationalPokedexEnabled())
         {
-            CreateSprite(&gPokedexData_08539B44, 32, 40, 1);
-            spriteId = CreateSprite(&gPokedexData_08539B44, 32, 72, 1);
+            CreateSprite(&gPokedexSeenOwnTextSpriteTemplate, 32, 40, 1);
+            spriteId = CreateSprite(&gPokedexSeenOwnTextSpriteTemplate, 32, 72, 1);
             StartSpriteAnim(&gSprites[spriteId], 1);
 
             drawNextDigit = FALSE;
-            spriteId = CreateSprite(&gPokedexData_08539B74, 24, 48, 1);
+            spriteId = CreateSprite(&gPokedexHoennDexSeenOwnNumberSpriteTemplate, 24, 48, 1);
             digitNum = sPokedexView->seenCount / 100;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
             if (digitNum != 0)
@@ -1994,19 +1994,19 @@ void CreateInterfaceSprites(u8 page)
             else
                 gSprites[spriteId].invisible = TRUE;
 
-            spriteId = CreateSprite(&gPokedexData_08539B74, 32, 48, 1);
+            spriteId = CreateSprite(&gPokedexHoennDexSeenOwnNumberSpriteTemplate, 32, 48, 1);
             digitNum = (sPokedexView->seenCount % 100) / 10;
             if (digitNum != 0 || drawNextDigit)
                 StartSpriteAnim(&gSprites[spriteId], digitNum);
             else
                 gSprites[spriteId].invisible = TRUE;
 
-            spriteId = CreateSprite(&gPokedexData_08539B74, 40, 48, 1);
+            spriteId = CreateSprite(&gPokedexHoennDexSeenOwnNumberSpriteTemplate, 40, 48, 1);
             digitNum = (sPokedexView->seenCount % 100) % 10;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
 
             drawNextDigit = FALSE;
-            spriteId = CreateSprite(&gPokedexData_08539B74, 24, 80, 1);
+            spriteId = CreateSprite(&gPokedexHoennDexSeenOwnNumberSpriteTemplate, 24, 80, 1);
             digitNum = sPokedexView->ownCount / 100;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
             if (digitNum != 0)
@@ -2014,14 +2014,14 @@ void CreateInterfaceSprites(u8 page)
             else
                 gSprites[spriteId].invisible = TRUE;
 
-            spriteId = CreateSprite(&gPokedexData_08539B74, 32, 80, 1);
+            spriteId = CreateSprite(&gPokedexHoennDexSeenOwnNumberSpriteTemplate, 32, 80, 1);
             digitNum = (sPokedexView->ownCount % 100) / 10;
             if (digitNum != 0 || drawNextDigit)
                 StartSpriteAnim(&gSprites[spriteId], digitNum);
             else
                 gSprites[spriteId].invisible = TRUE;
 
-            spriteId = CreateSprite(&gPokedexData_08539B74, 40, 80, 1);
+            spriteId = CreateSprite(&gPokedexHoennDexSeenOwnNumberSpriteTemplate, 40, 80, 1);
             digitNum = (sPokedexView->ownCount % 100) % 10;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
         }
@@ -2029,21 +2029,21 @@ void CreateInterfaceSprites(u8 page)
         {
             u16 seenOwnedCount;
 
-            CreateSprite(&gPokedexData_08539B44, 32, 40, 1);
-            spriteId = CreateSprite(&gPokedexData_08539B44, 32, 76, 1);
+            CreateSprite(&gPokedexSeenOwnTextSpriteTemplate, 32, 40, 1);
+            spriteId = CreateSprite(&gPokedexSeenOwnTextSpriteTemplate, 32, 76, 1);
             StartSpriteAnim(&gSprites[spriteId], 1);
 
-            CreateSprite(&gPokedexData_08539B5C, 17, 45, 1);
-            spriteId = CreateSprite(&gPokedexData_08539B5C, 17, 55, 1);
+            CreateSprite(&gPokedexHoennNationalTextSpriteTemplate, 17, 45, 1);
+            spriteId = CreateSprite(&gPokedexHoennNationalTextSpriteTemplate, 17, 55, 1);
             StartSpriteAnim(&gSprites[spriteId], 1);
 
-            CreateSprite(&gPokedexData_08539B5C, 17, 81, 1);
-            spriteId = CreateSprite(&gPokedexData_08539B5C, 17, 91, 1);
+            CreateSprite(&gPokedexHoennNationalTextSpriteTemplate, 17, 81, 1);
+            spriteId = CreateSprite(&gPokedexHoennNationalTextSpriteTemplate, 17, 91, 1);
             StartSpriteAnim(&gSprites[spriteId], 1);
 
             seenOwnedCount = GetHoennPokedexCount(FLAG_GET_SEEN);
             drawNextDigit = FALSE;
-            spriteId = CreateSprite(&gPokedexData_08539B8C, 40, 45, 1);
+            spriteId = CreateSprite(&gPokedexNationalDexSeenOwnNumberSpriteTemplate, 40, 45, 1);
             digitNum = seenOwnedCount / 100;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
             if (digitNum != 0)
@@ -2051,19 +2051,19 @@ void CreateInterfaceSprites(u8 page)
             else
                 gSprites[spriteId].invisible = TRUE;
 
-            spriteId = CreateSprite(&gPokedexData_08539B8C, 48, 45, 1);
+            spriteId = CreateSprite(&gPokedexNationalDexSeenOwnNumberSpriteTemplate, 48, 45, 1);
             digitNum = (seenOwnedCount % 100) / 10;
             if (digitNum != 0 || drawNextDigit)
                 StartSpriteAnim(&gSprites[spriteId], digitNum);
             else
                 gSprites[spriteId].invisible = TRUE;
 
-            spriteId = CreateSprite(&gPokedexData_08539B8C, 56, 45, 1);
+            spriteId = CreateSprite(&gPokedexNationalDexSeenOwnNumberSpriteTemplate, 56, 45, 1);
             digitNum = (seenOwnedCount % 100) % 10;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
 
             drawNextDigit = FALSE;
-            spriteId = CreateSprite(&gPokedexData_08539B8C, 40, 55, 1);
+            spriteId = CreateSprite(&gPokedexNationalDexSeenOwnNumberSpriteTemplate, 40, 55, 1);
             digitNum = sPokedexView->seenCount / 100;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
             if (digitNum != 0)
@@ -2071,21 +2071,21 @@ void CreateInterfaceSprites(u8 page)
             else
                 gSprites[spriteId].invisible = TRUE;
 
-            spriteId = CreateSprite(&gPokedexData_08539B8C, 48, 55, 1);
+            spriteId = CreateSprite(&gPokedexNationalDexSeenOwnNumberSpriteTemplate, 48, 55, 1);
             digitNum = (sPokedexView->seenCount % 100) / 10;
             if (digitNum != 0 || drawNextDigit)
                 StartSpriteAnim(&gSprites[spriteId], digitNum);
             else
                 gSprites[spriteId].invisible = TRUE;
 
-            spriteId = CreateSprite(&gPokedexData_08539B8C, 56, 55, 1);
+            spriteId = CreateSprite(&gPokedexNationalDexSeenOwnNumberSpriteTemplate, 56, 55, 1);
             digitNum = (sPokedexView->seenCount % 100) % 10;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
 
             seenOwnedCount = GetHoennPokedexCount(FLAG_GET_CAUGHT);
 
             drawNextDigit = FALSE;
-            spriteId = CreateSprite(&gPokedexData_08539B8C, 40, 81, 1);
+            spriteId = CreateSprite(&gPokedexNationalDexSeenOwnNumberSpriteTemplate, 40, 81, 1);
             digitNum = seenOwnedCount / 100;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
             if (digitNum != 0)
@@ -2093,19 +2093,19 @@ void CreateInterfaceSprites(u8 page)
             else
                 gSprites[spriteId].invisible = TRUE;
 
-            spriteId = CreateSprite(&gPokedexData_08539B8C, 48, 81, 1);
+            spriteId = CreateSprite(&gPokedexNationalDexSeenOwnNumberSpriteTemplate, 48, 81, 1);
             digitNum = (seenOwnedCount % 100) / 10;
             if (digitNum != 0 || drawNextDigit)
                 StartSpriteAnim(&gSprites[spriteId], digitNum);
             else
                 gSprites[spriteId].invisible = TRUE;
 
-            spriteId = CreateSprite(&gPokedexData_08539B8C, 56, 81, 1);
+            spriteId = CreateSprite(&gPokedexNationalDexSeenOwnNumberSpriteTemplate, 56, 81, 1);
             digitNum = (seenOwnedCount % 100) % 10;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
 
             drawNextDigit = FALSE;
-            spriteId = CreateSprite(&gPokedexData_08539B8C, 40, 91, 1);
+            spriteId = CreateSprite(&gPokedexNationalDexSeenOwnNumberSpriteTemplate, 40, 91, 1);
             digitNum = sPokedexView->ownCount / 100;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
             if (digitNum != 0)
@@ -2113,24 +2113,24 @@ void CreateInterfaceSprites(u8 page)
             else
                 gSprites[spriteId].invisible = TRUE;
 
-            spriteId = CreateSprite(&gPokedexData_08539B8C, 48, 91, 1);
+            spriteId = CreateSprite(&gPokedexNationalDexSeenOwnNumberSpriteTemplate, 48, 91, 1);
             digitNum = (sPokedexView->ownCount % 100) / 10;
             if (digitNum != 0 || drawNextDigit)
                 StartSpriteAnim(&gSprites[spriteId], digitNum);
             else
                 gSprites[spriteId].invisible = TRUE;
 
-            spriteId = CreateSprite(&gPokedexData_08539B8C, 56, 91, 1);
+            spriteId = CreateSprite(&gPokedexNationalDexSeenOwnNumberSpriteTemplate, 56, 91, 1);
             digitNum = (sPokedexView->ownCount % 100) % 10;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
         }
 
-        spriteId = CreateSprite(&gPokedexData_08539BA4, 144, 96, 1);
+        spriteId = CreateSprite(&gPokedexListStartMenuCursorSpriteTemplate, 144, 96, 1);
         gSprites[spriteId].invisible = TRUE;
     }
     else
     {
-        spriteId = CreateSprite(&gPokedexData_08539BA4, 144, 80, 1);
+        spriteId = CreateSprite(&gPokedexListStartMenuCursorSpriteTemplate, 144, 80, 1);
         gSprites[spriteId].invisible = TRUE;
     }
 }

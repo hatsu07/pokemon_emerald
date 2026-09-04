@@ -2021,7 +2021,7 @@ CreateSearchParameterScrollArrows: @ 0x080C1C38
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C1CB0: .4byte gPokedexData_08539AFC
+_080C1CB0: .4byte gPokedexScrollArrowSpriteTemplate
 _080C1CB4: .4byte 0x020205AC
 _080C1CB8: .4byte SpriteCB_SearchParameterScrollArrow + 1
 	thumb_func_end CreateSearchParameterScrollArrows
