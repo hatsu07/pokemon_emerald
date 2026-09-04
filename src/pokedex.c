@@ -195,10 +195,10 @@ struct PokedexSave
     u8 order;
     u8 mode;
     u8 nationalMagic;
-    u8 unknown2;
+    u8 unusedByte;
     u32 unownPersonality;
     u32 spindaPersonality;
-    u32 unknown3;
+    u32 unusedWord;
     u8 owned[NUM_DEX_FLAG_BYTES];
     u8 seen[NUM_DEX_FLAG_BYTES];
 };
@@ -639,10 +639,10 @@ void ResetPokedex(void)
     gSaveBlock2Ptr->pokedex.mode = DEX_MODE_HOENN;
     gSaveBlock2Ptr->pokedex.order = 0;
     gSaveBlock2Ptr->pokedex.nationalMagic = 0;
-    gSaveBlock2Ptr->pokedex.unknown2 = 0;
+    gSaveBlock2Ptr->pokedex.unusedByte = 0;
     gSaveBlock2Ptr->pokedex.unownPersonality = 0;
     gSaveBlock2Ptr->pokedex.spindaPersonality = 0;
-    gSaveBlock2Ptr->pokedex.unknown3 = 0;
+    gSaveBlock2Ptr->pokedex.unusedWord = 0;
     DisableNationalPokedex();
 
     for (i = 0; i < NUM_DEX_FLAG_BYTES; i++)
