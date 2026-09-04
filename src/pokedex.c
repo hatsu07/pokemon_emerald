@@ -4312,3 +4312,30 @@ void Task_StartPokedexSearch(u8 taskId)
     DoPokedexSearch(dexMode, order, abcGroup, bodyColor, type1, type2);
     gTasks[taskId].func = Task_WaitAndCompleteSearch;
 }
+
+extern u8 IsSEPlaying(void);
+extern const u8 gText_SearchCompleted[];
+extern const u8 gText_NoMatchingPkmnWereFound[];
+extern void Task_SearchCompleteWaitForInput(u8 taskId);
+
+void Task_WaitAndCompleteSearch(u8 taskId)
+{
+    if (!IsSEPlaying())
+    {
+        if (*(u16 *)((u8 *)gEwram_JP_020397EC + 0x60C) != 0)
+        {
+            PlaySE(0x1F);
+            ClearSearchMenuRect(0, 14, 29, 19);
+            PrintSearchText(gText_SearchCompleted, 2, 15);
+        }
+        else
+        {
+            PlaySE(0x20);
+            ClearSearchMenuRect(0, 14, 29, 19);
+            PrintSearchText(gText_NoMatchingPkmnWereFound, 2, 15);
+        }
+
+        gTasks[taskId].func = Task_SearchCompleteWaitForInput;
+        CopyWindowToVram(0, 2);
+    }
+}
