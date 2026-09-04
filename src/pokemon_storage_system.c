@@ -132,6 +132,14 @@ u8 CreateTask(void (*func)(u8), u8 priority);
 void ScriptContext2_Enable(void);
 void SetVBlankCallback(void (*callback)(void));
 void pal_fill_black(void);
+extern const u8 gPokemonStorageMainMenuWindowTemplate[];
+u32 AddWindow(const void *template);
+void ClearStdWindowAndFrame(u8 windowId, u8 copyToVram);
+u32 GetFontAttribute(u8 fontId, u8 attributeId);
+void PrintTextArray(u8 windowId, u8 fontId, u8 x, u8 y, u8 lineSpacing, u8 count,
+                    const struct StoragePcMenuText *texts);
+void InitMenuNormal(u8 windowId, u8 fontId, u8 left, u8 top,
+                    u8 cursorHeight, u8 itemCount, u8 initialCursorPos);
 extern u8 gEwram_JP_020399A0;
 #define STORAGE_PC_PREVIOUS_OPTION gEwram_JP_020399A0
 
@@ -459,3 +467,19 @@ void FieldCb_ReturnToPcMenu(void)
 }
 
 #undef STORAGE_PC_PREVIOUS_OPTION
+
+void CreatePokemonStorageMainMenu(u8 whichMenu, s16 *windowIdPtr)
+{
+    u16 windowId;
+    u8 windowId8;
+    u8 fontAttr;
+
+    windowId = AddWindow(gPokemonStorageMainMenuWindowTemplate);
+    windowId8 = windowId;
+    ClearStdWindowAndFrame(windowId8, 0);
+    fontAttr = GetFontAttribute(1, 0);
+    PrintTextArray(windowId8, 1, fontAttr, 2, 0x10, 5,
+                   gPokemonStorageMainMenuTexts);
+    InitMenuNormal(windowId8, 1, 0, 2, 0x10, 5, whichMenu);
+    *windowIdPtr = windowId;
+}
