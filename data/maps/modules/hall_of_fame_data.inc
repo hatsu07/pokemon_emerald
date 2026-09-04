@@ -10,14 +10,14 @@ gText_DexSearchDontSpecify: @ 0x085C928E
 	.string "なし{EOS}"
 
 	@ asm/field_specials.s:6476 ScrollableMultichoice_RedrawPersistentMenu
-	.globl gText_Rom_5C9299
-gText_Rom_5C9299: @ 0x085C9299
+	.globl gText_SelectorArrow
+gText_SelectorArrow: @ 0x085C9299
 	.string "▶{EOS}"
-	.if (. - gText_Rom_5C9299) > 0x2
-	.error "gText_Rom_5C9299 may not grow beyond its original slot"
+	.if (. - gText_SelectorArrow) > 0x2
+	.error "gText_SelectorArrow may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C9299) < 0x2
-	.space 0x2 - (. - gText_Rom_5C9299)
+	.if (. - gText_SelectorArrow) < 0x2
+	.space 0x2 - (. - gText_SelectorArrow)
 	.endif
 	@ analyzed canonical ROM range 0x085C929B-0x085C929C
 gText_HofArrowPadding: @ 0x085C929B

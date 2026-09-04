@@ -135,7 +135,7 @@ Task_SelectSearchMenuItem: @ 0x080C1104
 	.align 2, 0
 _080C116C: .4byte 0x03005B60
 _080C1170: .4byte sSearchOptions
-_080C1174: .4byte 0x085C9299
+_080C1174: .4byte gText_SelectorArrow
 _080C1178: .4byte Task_HandleSearchParameterInput + 1
 	thumb_func_end Task_SelectSearchMenuItem
 
@@ -254,7 +254,7 @@ _080C1228:
 	bl PrintSearchText
 	b _080C129C
 	.align 2, 0
-_080C1270: .4byte 0x085C9299
+_080C1270: .4byte gText_SelectorArrow
 _080C1274:
 	ldrh r0, [r6]
 	cmp r0, #0
@@ -297,7 +297,7 @@ _080C129C:
 	bl CopyWindowToVram
 	b _080C136C
 	.align 2, 0
-_080C12CC: .4byte 0x085C9299
+_080C12CC: .4byte gText_SelectorArrow
 _080C12D0:
 	movs r0, #0x80
 	ands r0, r1
@@ -332,7 +332,7 @@ _080C12D0:
 	bl PrintSearchText
 	b _080C133E
 	.align 2, 0
-_080C1314: .4byte 0x085C9299
+_080C1314: .4byte gText_SelectorArrow
 _080C1318:
 	cmp r2, #5
 	bls _080C133A
@@ -379,7 +379,7 @@ _080C136C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C1378: .4byte 0x085C9299
+_080C1378: .4byte gText_SelectorArrow
 	thumb_func_end Task_HandleSearchParameterInput
 
 	thumb_func_start Task_ExitSearch
@@ -510,8 +510,8 @@ DrawSearchMenuItemBgHighlight: @ 0x080C1440
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C1468: .4byte 0x080C146C
-_080C146C: @ jump table
+_080C1468: .4byte .LDrawSearchMenuItemBgHighlight_JumpTable
+.LDrawSearchMenuItemBgHighlight_JumpTable: @ 0x080C146C
 	.4byte .LDrawSearchMenuItemBgHighlight_Case0_1_2 @ case 0
 	.4byte .LDrawSearchMenuItemBgHighlight_Case0_1_2 @ case 1
 	.4byte .LDrawSearchMenuItemBgHighlight_Case0_1_2 @ case 2
@@ -798,8 +798,8 @@ HighlightSelectedSearchMenuItem: @ 0x080C16B8
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C16D4: .4byte 0x080C16D8
-_080C16D8: @ jump table
+_080C16D4: .4byte .LHighlightSelectedSearchMenuItem_JumpTable
+.LHighlightSelectedSearchMenuItem_JumpTable: @ 0x080C16D8
 	.4byte .LHighlightSelectedSearchMenuItem_Case0 @ case 0
 	.4byte .LHighlightSelectedSearchMenuItem_Case1 @ case 1
 	.4byte .LHighlightSelectedSearchMenuItem_Case2 @ case 2
@@ -1202,8 +1202,8 @@ GetSearchModeSelection: @ 0x080C19BC
 	.align 2, 0
 _080C19FC: .4byte 0x03005B68
 _080C1A00: .4byte sSearchOptions
-_080C1A04: .4byte 0x080C1A08
-_080C1A08: @ jump table
+_080C1A04: .4byte .LGetSearchModeSelection_JumpTable
+.LGetSearchModeSelection_JumpTable: @ 0x080C1A08
 	.4byte .LGetSearchModeSelection_Case0 @ case 0
 	.4byte .LGetSearchModeSelection_Case1 @ case 1
 	.4byte .LGetSearchModeSelection_Case2_3 @ case 2
@@ -1297,8 +1297,8 @@ _080C1A86:
 	mov pc, r0
 	.align 2, 0
 _080C1AAC: .4byte 0x03005B60
-_080C1AB0: .4byte 0x080C1AB4
-_080C1AB4: @ jump table
+_080C1AB0: .4byte .LSetDefaultSearchModeAndOrder_JumpTable
+.LSetDefaultSearchModeAndOrder_JumpTable: @ 0x080C1AB4
 	.4byte .LSetDefaultSearchModeAndOrder_Case0 @ case 0
 	.4byte .LSetDefaultSearchModeAndOrder_Case1 @ case 1
 	.4byte .LSetDefaultSearchModeAndOrder_Case2 @ case 2
@@ -1495,7 +1495,7 @@ _080C1C12:
 	strh r0, [r4, #0x32]
 	b _080C1C30
 	.align 2, 0
-_080C1C20: .4byte 0x082FA8CC
+_080C1C20: .4byte gSineTable
 _080C1C24:
 	adds r0, r4, #0
 	adds r0, #0x3e
