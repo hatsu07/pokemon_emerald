@@ -148,6 +148,43 @@ u8 *ConvertIntToDecimalStringN(u8 *dst, s32 value, u8 mode, u8 n);
 void SetBoxWallpaper(u8 boxId, u8 wallpaperId);
 void ResetWaldaWallpaper(void);
 extern const u8 gText_Box[];
+
+struct StorageChooseBoxMenuSpritePalette
+{
+    const u16 *data;
+    u16 tag;
+};
+
+struct StorageChooseBoxMenuSpriteSheet
+{
+    const void *data;
+    u16 size;
+    u16 tag;
+};
+
+struct StorageChooseBoxMenu
+{
+    struct Sprite *menuSprite;
+    struct Sprite *menuSideSprites[4];
+    u32 unused1[3];
+    struct Sprite *arrowSprites[2];
+    u8 unused2[0x214];
+    u32 loadedPalette;
+    u16 tileTag;
+    u16 paletteTag;
+    u8 curBox;
+    u8 unused3;
+    u8 subpriority;
+};
+
+u8 LoadSpritePalette();
+void LoadSpriteSheets();
+void *memset();
+
+extern const u16 sChooseBoxMenu_Pal[];
+extern const u8 sChooseBoxMenuCenter_Gfx[];
+extern const u8 sChooseBoxMenuSides_Gfx[];
+extern struct StorageChooseBoxMenu *gEwram_JP_020399A4;
 #define TOTAL_BOXES_COUNT 14
 #define IN_BOX_COUNT 30
 #define MAX_DEFAULT_WALLPAPER 3
@@ -561,4 +598,28 @@ void ResetPokemonStorageSystem(void)
         SetBoxWallpaper(boxId, boxId % (MAX_DEFAULT_WALLPAPER + 1));
 
     ResetWaldaWallpaper();
+}
+
+void LoadChooseBoxMenuGfx(struct StorageChooseBoxMenu *menu, u16 tileTag, u16 palTag, u8 subpriority, u32 loadPal)
+{
+    struct StorageChooseBoxMenuSpritePalette palette =
+    {
+        sChooseBoxMenu_Pal, palTag
+    };
+    struct StorageChooseBoxMenuSpriteSheet sheets[] =
+    {
+        {sChooseBoxMenuCenter_Gfx, 0x800, tileTag},
+        {sChooseBoxMenuSides_Gfx,  0x180, tileTag + 1},
+        {}
+    };
+
+    if (loadPal)
+        LoadSpritePalette(&palette);
+
+    LoadSpriteSheets(sheets);
+    gEwram_JP_020399A4 = menu;
+    menu->tileTag = tileTag;
+    menu->paletteTag = palTag;
+    menu->subpriority = subpriority;
+    menu->loadedPalette = loadPal;
 }
