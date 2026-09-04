@@ -4721,3 +4721,40 @@ void PrintSelectedSearchParameters(u8 taskId)
         PrintSearchText(sDexModeOptions[searchParamId].title, 6, 10);
     }
 }
+
+
+void DrawOrEraseSearchParameterBox(u8 erase)
+{
+    u16 i;
+    u16 j;
+    u16 *ptr = GetBgTilemapBuffer(3);
+
+    if (!erase)
+    {
+        *(ptr + 0x11) = 0xC0B;
+        for (i = 0x12; i < 0x1D; i++)
+            *(ptr + i) = 0x80D;
+        *(ptr + 0x1D) = 0x80B;
+
+        for (j = 1; j < 13; j++)
+        {
+            *(ptr + 0x11 + j * 32) = 0x40A;
+            for (i = 0x12; i < 0x1D; i++)
+                *(ptr + j * 32 + i) = 2;
+            *(ptr + j * 32 + 0x1D) = 0xA;
+        }
+
+        *(ptr + 0x1B1) = 0x40B;
+        for (i = 0x12; i < 0x1D; i++)
+            *(ptr + 0x1A0 + i) = 0xD;
+        *(ptr + 0x1BD) = 0xB;
+    }
+    else
+    {
+        for (j = 0; j < 14; j++)
+        {
+            for (i = 0x11; i < 0x1E; i++)
+                *(ptr + j * 32 + i) = 0x4F;
+        }
+    }
+}
