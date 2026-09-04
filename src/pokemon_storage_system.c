@@ -14,6 +14,7 @@ struct Pokemon
 
 u32 GetBoxMonDataAt(u8 boxId, u8 monPosition, s32 field);
 u32 GetMonData(struct Pokemon *mon, s32 field);
+u8 *StringCopy(u8 *dest, const u8 *src);
 extern struct Pokemon gPlayerParty[6];
 extern u16 gSpecialVar_0x8004;
 
@@ -98,4 +99,17 @@ u8 CountPartyMons(void)
     }
 
     return count;
+}
+
+u8 *StringCopyAndFillWithSpaces(u8 *dest, const u8 *src, u16 width)
+{
+    u8 *str;
+
+    str = StringCopy(dest, src);
+    dest += width;
+    while (str < dest)
+        *str++ = 0;
+
+    *str = 0xFF;
+    return str;
 }

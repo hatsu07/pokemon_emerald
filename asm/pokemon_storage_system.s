@@ -3,33 +3,6 @@
 .text
 .syntax unified
 
-	thumb_func_start StringCopyAndFillWithSpaces
-StringCopyAndFillWithSpaces: @ 0x080C6988
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	lsls r4, r2, #0x10
-	lsrs r4, r4, #0x10
-	bl StringCopy
-	adds r1, r0, #0
-	adds r5, r5, r4
-	cmp r1, r5
-	bhs _080C69A6
-	movs r0, #0
-_080C699E:
-	strb r0, [r1]
-	adds r1, #1
-	cmp r1, r5
-	blo _080C699E
-_080C69A6:
-	movs r0, #0xff
-	strb r0, [r1]
-	adds r0, r1, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end StringCopyAndFillWithSpaces
-
 	thumb_func_start UnusedWriteRectCpu
 UnusedWriteRectCpu: @ 0x080C69B4
 	push {r4, r5, r6, r7, lr}
