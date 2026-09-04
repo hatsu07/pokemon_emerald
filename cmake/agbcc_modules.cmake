@@ -1367,3 +1367,9 @@ add_agbcc_module(UNION_ROOM_START_SCRIPT_INTERACTION union_room_start_script_int
 # Pokedex is fully materialized in src/pokedex.c.
 add_agbcc_module(POKEDEX pokedex)
 # END MATCHING AGBCC POKEDEX FULL C
+
+# BEGIN MATCHING AGBCC POKEMON STORAGE COUNT_MONS_IN_BOX
+add_agbcc_module(POKEMON_STORAGE_COUNT_MONS_IN_BOX pokemon_storage_system
+    SYMBOL_SIZES
+        "CountMonsInBox=52")
+# END MATCHING AGBCC POKEMON STORAGE COUNT_MONS_IN_BOX
