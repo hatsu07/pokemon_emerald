@@ -695,7 +695,7 @@ CreateStarterPokemonLabel: @ 0x08134480
 	bl HoennToNationalOrder
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_080BFB68
+	bl GetPokedexCategoryName
 	adds r2, r0, #0
 	movs r3, #0
 	movs r5, #0

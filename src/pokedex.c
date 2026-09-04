@@ -3384,7 +3384,7 @@ struct PokedexFlagSaveBlock1View
 #define JP_JOHTO_DEX_COUNT 251
 #define JP_NATIONAL_DEX_COUNT 386
 
-const u8 *sub_080BFB68(u16 dexNum)
+const u8 *GetPokedexCategoryName(u16 dexNum)
 {
     return gPokedexEntriesJP[dexNum].categoryName;
 }

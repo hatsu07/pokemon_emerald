@@ -6275,9 +6275,8 @@ _08086F92:
 	.align 2, 0
 	thumb_func_end Overworld_RecvKeysFromLinkIsRunning
 
-	thumb_func_start sub_08086F98
+	thumb_func_start Overworld_SendKeysToLinkIsRunning
 	.globl Overworld_SendKeysToLinkIsRunning
-sub_08086F98:
 Overworld_SendKeysToLinkIsRunning: @ 0x08086F98
 	push {lr}
 	bl GetLinkSendQueueLength
@@ -6306,7 +6305,7 @@ _08086FCA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08086F98
+	thumb_func_end Overworld_SendKeysToLinkIsRunning
 
 	thumb_func_start IsSendingKeysOverCable
 IsSendingKeysOverCable: @ 0x08086FD0
