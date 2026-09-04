@@ -176,7 +176,7 @@ struct PokedexView
     u16 scrollMonIncrement;
     u16 maxScrollTimer;
     u16 scrollSpeed;
-    u16 unkArr1[4];
+    u16 unusedU16Array[4];
     u8 filler[8];
     u8 currentPage;
     u8 currentPageBackup;
@@ -186,8 +186,8 @@ struct PokedexView
     u8 menuIsOpen;
     u16 menuCursorPos;
     s16 menuY;
-    u8 unkArr2[8];
-    u8 unkArr3[8];
+    u8 unusedU8Array1[8];
+    u8 unusedU8Array2[8];
 };
 
 struct PokedexSave
@@ -706,8 +706,8 @@ static void ResetPokedexView(struct PokedexView *pokedexView)
     pokedexView->maxScrollTimer = 0;
     pokedexView->scrollSpeed = 0;
 
-    for (i = 0; i < ARRAY_COUNT(pokedexView->unkArr1); i++)
-        pokedexView->unkArr1[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(pokedexView->unusedU16Array); i++)
+        pokedexView->unusedU16Array[i] = 0;
 
     pokedexView->currentPage = PAGE_MAIN;
     pokedexView->currentPageBackup = PAGE_MAIN;
@@ -718,11 +718,11 @@ static void ResetPokedexView(struct PokedexView *pokedexView)
     pokedexView->menuCursorPos = 0;
     pokedexView->menuY = 0;
 
-    for (i = 0; i < ARRAY_COUNT(pokedexView->unkArr2); i++)
-        pokedexView->unkArr2[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(pokedexView->unusedU8Array1); i++)
+        pokedexView->unusedU8Array1[i] = 0;
 
-    for (i = 0; i < ARRAY_COUNT(pokedexView->unkArr3); i++)
-        pokedexView->unkArr3[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(pokedexView->unusedU8Array2); i++)
+        pokedexView->unusedU8Array2[i] = 0;
 }
 
 void CB2_OpenPokedex(void)
