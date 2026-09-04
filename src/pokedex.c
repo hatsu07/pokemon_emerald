@@ -4185,3 +4185,116 @@ void Task_SwitchToSearchMenu(u8 taskId)
     CopyBgTilemapBufferToVram(3);
     gTasks[taskId].func = Task_HandleSearchMenuInput;
 }
+
+extern const u8 sSearchMovementMap_SearchNatDex[][4];
+extern const u8 sSearchMovementMap_ShiftNatDex[][4];
+extern const u8 sSearchMovementMap_SearchHoennDex[][4];
+extern const u8 sSearchMovementMap_ShiftHoennDex[][4];
+extern const u8 gText_SearchingPleaseWait[];
+extern u8 GetSearchModeSelection(u8 taskId, u8 menuItem);
+extern void Task_StartPokedexSearch(u8 taskId);
+extern void Task_SelectSearchMenuItem(u8 taskId);
+
+void Task_HandleSearchMenuInput(u8 taskId)
+{
+    const u8 (*movementMap)[4];
+
+    if (gTasks[taskId].data[0] != 0)
+    {
+        if (!IsNationalPokedexEnabled())
+            movementMap = sSearchMovementMap_ShiftHoennDex;
+        else
+            movementMap = sSearchMovementMap_ShiftNatDex;
+    }
+    else
+    {
+        if (!IsNationalPokedexEnabled())
+            movementMap = sSearchMovementMap_SearchHoennDex;
+        else
+            movementMap = sSearchMovementMap_SearchNatDex;
+    }
+
+    if (JOY_NEW(2))
+    {
+        PlaySE(0x17);
+        SetDefaultSearchModeAndOrder(taskId);
+        gTasks[taskId].func = Task_SwitchToSearchMenuTopBar;
+        return;
+    }
+
+    if (JOY_NEW(1))
+    {
+        if (gTasks[taskId].data[1] == 6)
+        {
+            if (gTasks[taskId].data[0] != 0)
+            {
+                sPokeBallRotation = 0x40;
+                sPokedexView->pokeBallRotationBackup = 0x40;
+                sLastSelectedPokemon = 0;
+                sPokedexView->selectedPokemonBackup = 0;
+                gSaveBlock2RawJP[0x19] = GetSearchModeSelection(taskId, 5);
+                if (!IsNationalPokedexEnabled())
+                    gSaveBlock2RawJP[0x19] = 0;
+                sPokedexView->dexModeBackup = gSaveBlock2RawJP[0x19];
+                gSaveBlock2RawJP[0x18] = GetSearchModeSelection(taskId, 4);
+                sPokedexView->dexOrderBackup = gSaveBlock2RawJP[0x18];
+                PlaySE(3);
+                gTasks[taskId].func = Task_ExitSearch;
+            }
+            else
+            {
+                ClearSearchMenuRect(0, 14, 29, 19);
+                PrintSearchText(gText_SearchingPleaseWait, 2, 15);
+                gTasks[taskId].func = Task_StartPokedexSearch;
+                PlaySE(0x70);
+                CopyWindowToVram(0, 2);
+            }
+        }
+        else
+        {
+            PlaySE(0x15);
+            gTasks[taskId].func = Task_SelectSearchMenuItem;
+        }
+        return;
+    }
+
+    if (JOY_NEW(0x20)
+     && movementMap[gTasks[taskId].data[1]][0] != 0xFF)
+    {
+        PlaySE(5);
+        gTasks[taskId].data[1] = movementMap[gTasks[taskId].data[1]][0];
+        HighlightSelectedSearchMenuItem(gTasks[taskId].data[0], gTasks[taskId].data[1]);
+        CopyWindowToVram(0, 2);
+        CopyBgTilemapBufferToVram(3);
+    }
+
+    if (JOY_NEW(0x10)
+     && movementMap[gTasks[taskId].data[1]][1] != 0xFF)
+    {
+        PlaySE(5);
+        gTasks[taskId].data[1] = movementMap[gTasks[taskId].data[1]][1];
+        HighlightSelectedSearchMenuItem(gTasks[taskId].data[0], gTasks[taskId].data[1]);
+        CopyWindowToVram(0, 2);
+        CopyBgTilemapBufferToVram(3);
+    }
+
+    if (JOY_NEW(0x40)
+     && movementMap[gTasks[taskId].data[1]][2] != 0xFF)
+    {
+        PlaySE(5);
+        gTasks[taskId].data[1] = movementMap[gTasks[taskId].data[1]][2];
+        HighlightSelectedSearchMenuItem(gTasks[taskId].data[0], gTasks[taskId].data[1]);
+        CopyWindowToVram(0, 2);
+        CopyBgTilemapBufferToVram(3);
+    }
+
+    if (JOY_NEW(0x80)
+     && movementMap[gTasks[taskId].data[1]][3] != 0xFF)
+    {
+        PlaySE(5);
+        gTasks[taskId].data[1] = movementMap[gTasks[taskId].data[1]][3];
+        HighlightSelectedSearchMenuItem(gTasks[taskId].data[0], gTasks[taskId].data[1]);
+        CopyWindowToVram(0, 2);
+        CopyBgTilemapBufferToVram(3);
+    }
+}
