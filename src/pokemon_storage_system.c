@@ -126,6 +126,8 @@ void Menu_MoveCursor(s8 cursorDelta);
 u8 Menu_GetCursorPos(void);
 void CleanupOverworldWindowsAndTilemaps(void);
 void Cb2_EnterPSS(u8 mode);
+u8 CreateTask(void (*func)(u8), u8 priority);
+void ScriptContext2_Enable(void);
 
 #define STORAGE_PC_STATE_LOAD 0
 #define STORAGE_PC_STATE_FADE_IN 1
@@ -422,3 +424,12 @@ void Task_PokemonStorageSystemPC(u8 taskId)
 #undef tInput
 #undef tNextOption
 #undef tWindowId
+
+void ShowPokemonStorageSystemPC(void)
+{
+    u8 taskId = CreateTask(Task_PokemonStorageSystemPC, 0x50);
+
+    gTasks[taskId].data[0] = 0;
+    gTasks[taskId].data[1] = 0;
+    ScriptContext2_Enable();
+}

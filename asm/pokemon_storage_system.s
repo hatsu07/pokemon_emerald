@@ -3,30 +3,6 @@
 .text
 .syntax unified
 
-	thumb_func_start ShowPokemonStorageSystemPC
-ShowPokemonStorageSystemPC: @ 0x080C6E04
-	push {lr}
-	ldr r0, _080C6E2C
-	movs r1, #0x50
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _080C6E30
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	movs r0, #0
-	strh r0, [r1, #8]
-	strh r0, [r1, #0xa]
-	bl ScriptContext2_Enable
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080C6E2C: .4byte 0x080C6AF5
-_080C6E30: .4byte 0x03005B60
-	thumb_func_end ShowPokemonStorageSystemPC
-
 	thumb_func_start FieldCb_ReturnToPcMenu
 FieldCb_ReturnToPcMenu: @ 0x080C6E34
 	push {r4, r5, lr}
