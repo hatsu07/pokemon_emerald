@@ -4909,3 +4909,20 @@ void SpriteCB_SearchParameterScrollArrow(struct Sprite *sprite)
         sprite->invisible = TRUE;
     }
 }
+
+
+void CreateSearchParameterScrollArrows(u8 taskId)
+{
+    u8 spriteId;
+
+    spriteId = CreateSprite(&gPokedexScrollArrowSpriteTemplate, 184, 4, 0);
+    gSprites[spriteId].sTaskId = taskId;
+    gSprites[spriteId].sIsDownArrow = FALSE;
+    gSprites[spriteId].callback = SpriteCB_SearchParameterScrollArrow;
+
+    spriteId = CreateSprite(&gPokedexScrollArrowSpriteTemplate, 184, 108, 0);
+    gSprites[spriteId].sTaskId = taskId;
+    gSprites[spriteId].sIsDownArrow = TRUE;
+    gSprites[spriteId].vFlip = TRUE;
+    gSprites[spriteId].callback = SpriteCB_SearchParameterScrollArrow;
+}
