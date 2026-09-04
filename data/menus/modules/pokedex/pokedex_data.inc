@@ -157,8 +157,8 @@ gPokedexInterface_Gfx: @ 0x085388EC
 	.error "gPokedexInterface_Gfx compressed slot size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08538FF4: pokedex.s: CreatePokedexList
-	.globl gPokedexData_08538FF4
-gPokedexData_08538FF4: @ 0x08538FF4
+	.globl gPokedexOrder_Alphabetical
+gPokedexOrder_Alphabetical: @ 0x08538FF4
 	@ analyzed canonical ROM range 0x08538FF4-0x08539329
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x336 entries=411
@@ -215,8 +215,8 @@ gPokedexData_08538FF4: @ 0x08538FF4
 	.2byte 0x017B, 0x0179, 0x0180, 0x00A6, 0x00A5, 0x0025, 0x013B, 0x0100
 	.2byte 0x00BD, 0x009E, 0x0042
 	@ pret/pokeemerald-jp direct xref for 0x0853932A: pokedex.s: CreatePokedexList
-	.globl gPokedexData_0853932A
-gPokedexData_0853932A: @ 0x0853932A
+	.globl gPokedexOrder_Weight
+gPokedexOrder_Weight: @ 0x0853932A
 	@ analyzed canonical ROM range 0x0853932A-0x0853962D
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x304 entries=386
@@ -270,8 +270,8 @@ gPokedexData_0853932A: @ 0x0853932A
 	.2byte 0x0129, 0x016A, 0x004C, 0x017E, 0x0132, 0x0141, 0x00D0, 0x008F
 	.2byte 0x0178, 0x017F
 	@ pret/pokeemerald-jp direct xref for 0x0853962E: pokedex.s: CreatePokedexList
-	.globl gPokedexData_0853962E
-gPokedexData_0853962E: @ 0x0853962E
+	.globl gPokedexOrder_Height
+gPokedexOrder_Height: @ 0x0853962E
 	@ analyzed canonical ROM range 0x0853962E-0x08539AE3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x4B6 entries=603
@@ -352,22 +352,22 @@ gPokedexData_0853962E: @ 0x0853962E
 	.2byte 0x0853, 0x9A3C, 0x0853, 0x9A44, 0x0853, 0x9A4C, 0x0853, 0x9A54
 	.2byte 0x0853, 0x9A5C, 0x0853
 	@ pret/pokeemerald-jp direct xref for 0x08539AE4: pokedex.s: CreateInterfaceSprites
-@ semantic aliases into gPokedexData_0853962E (no bytes emitted)
-	.set sOamData_ScrollBar, gPokedexData_0853962E + 0x306 @ 0x08539934
-	.set sOamData_ScrollArrow, gPokedexData_0853962E + 0x30E @ 0x0853993C
-	.set sOamData_InterfaceText, gPokedexData_0853962E + 0x316 @ 0x08539944
-	.set sOamData_RotatingPokeBall, gPokedexData_0853962E + 0x31E @ 0x0853994C
-	.set sOamData_SeenOwnText, gPokedexData_0853962E + 0x326 @ 0x08539954
-	.set sOamData_Dex8x16, gPokedexData_0853962E + 0x32E @ 0x0853995C
-	.set sSpriteAnimTable_ScrollBar, gPokedexData_0853962E + 0x436 @ 0x08539A64
-	.set sSpriteAnimTable_ScrollArrow, gPokedexData_0853962E + 0x43A @ 0x08539A68
-	.set sSpriteAnimTable_RotatingPokeBall, gPokedexData_0853962E + 0x43E @ 0x08539A6C
-	.set sSpriteAnimTable_InterfaceText, gPokedexData_0853962E + 0x442 @ 0x08539A70
-	.set sSpriteAnimTable_SeenOwnText, gPokedexData_0853962E + 0x452 @ 0x08539A80
-	.set sSpriteAnimTable_HoennNationalText, gPokedexData_0853962E + 0x45A @ 0x08539A88
-	.set sSpriteAnimTable_HoennSeenOwnNumber, gPokedexData_0853962E + 0x462 @ 0x08539A90
-	.set sSpriteAnimTable_NationalSeenOwnNumber, gPokedexData_0853962E + 0x48A @ 0x08539AB8
-	.set sSpriteAnimTable_DexListStartMenuCursor, gPokedexData_0853962E + 0x4B2 @ 0x08539AE0
+@ semantic aliases into gPokedexOrder_Height (no bytes emitted)
+	.set sOamData_ScrollBar, gPokedexOrder_Height + 0x306 @ 0x08539934
+	.set sOamData_ScrollArrow, gPokedexOrder_Height + 0x30E @ 0x0853993C
+	.set sOamData_InterfaceText, gPokedexOrder_Height + 0x316 @ 0x08539944
+	.set sOamData_RotatingPokeBall, gPokedexOrder_Height + 0x31E @ 0x0853994C
+	.set sOamData_SeenOwnText, gPokedexOrder_Height + 0x326 @ 0x08539954
+	.set sOamData_Dex8x16, gPokedexOrder_Height + 0x32E @ 0x0853995C
+	.set sSpriteAnimTable_ScrollBar, gPokedexOrder_Height + 0x436 @ 0x08539A64
+	.set sSpriteAnimTable_ScrollArrow, gPokedexOrder_Height + 0x43A @ 0x08539A68
+	.set sSpriteAnimTable_RotatingPokeBall, gPokedexOrder_Height + 0x43E @ 0x08539A6C
+	.set sSpriteAnimTable_InterfaceText, gPokedexOrder_Height + 0x442 @ 0x08539A70
+	.set sSpriteAnimTable_SeenOwnText, gPokedexOrder_Height + 0x452 @ 0x08539A80
+	.set sSpriteAnimTable_HoennNationalText, gPokedexOrder_Height + 0x45A @ 0x08539A88
+	.set sSpriteAnimTable_HoennSeenOwnNumber, gPokedexOrder_Height + 0x462 @ 0x08539A90
+	.set sSpriteAnimTable_NationalSeenOwnNumber, gPokedexOrder_Height + 0x48A @ 0x08539AB8
+	.set sSpriteAnimTable_DexListStartMenuCursor, gPokedexOrder_Height + 0x4B2 @ 0x08539AE0
 
 	.globl gPokedexScrollBarSpriteTemplate
 gPokedexScrollBarSpriteTemplate: @ 0x08539AE4
@@ -476,8 +476,8 @@ sText_No000: @ 0x08539C08
 	.space 0x6 - (. - sText_No000)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08539C0E: pokedex.s: CreateCaughtBall
-	.globl gPokedexData_08539C0E
-gPokedexData_08539C0E: @ 0x08539C0E
+	.globl sCaughtBall_Gfx
+sCaughtBall_Gfx: @ 0x08539C0E
 	@ analyzed canonical ROM range 0x08539C0E-0x08539C4F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x42 entries=33

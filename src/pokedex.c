@@ -418,11 +418,11 @@ extern u16 GetPokemonSpriteToDisplay(u16 selectedPokemon);
 extern u32 CreatePokedexMonSprite(u16 dexNum, s16 x, s16 y);
 extern void SpriteCB_PokedexListMonSprite(struct Sprite *sprite);
 
-extern const u16 gPokedexData_08538FF4[];
-extern const u16 gPokedexData_0853932A[];
-extern const u16 gPokedexData_0853962E[];
+extern const u16 gPokedexOrder_Alphabetical[];
+extern const u16 gPokedexOrder_Weight[];
+extern const u16 gPokedexOrder_Height[];
 extern const u8 sText_No000[];
-extern const u8 gPokedexData_08539C0E[];
+extern const u8 sCaughtBall_Gfx[];
 extern const u8 gSpeciesNames[][6];
 
 struct SpriteTemplate;
@@ -1385,7 +1385,7 @@ void CreatePokedexList(u8 dexMode, u8 order)
     case ORDER_ALPHABETICAL:
         for (i = 0; i < 411; i++)
         {
-            temp_dexNum = gPokedexData_08538FF4[i];
+            temp_dexNum = gPokedexOrder_Alphabetical[i];
             if (NationalToHoennOrder(temp_dexNum) <= temp_dexCount
              && GetSetPokedexFlag(temp_dexNum, FLAG_GET_SEEN))
             {
@@ -1402,7 +1402,7 @@ void CreatePokedexList(u8 dexMode, u8 order)
     case ORDER_HEAVIEST:
         for (i = NATIONAL_DEX_COUNT - 1; i >= 0; i--)
         {
-            temp_dexNum = gPokedexData_0853932A[i];
+            temp_dexNum = gPokedexOrder_Weight[i];
             if (NationalToHoennOrder(temp_dexNum) <= temp_dexCount
              && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
             {
@@ -1419,7 +1419,7 @@ void CreatePokedexList(u8 dexMode, u8 order)
     case ORDER_LIGHTEST:
         for (i = 0; i < NATIONAL_DEX_COUNT; i++)
         {
-            temp_dexNum = gPokedexData_0853932A[i];
+            temp_dexNum = gPokedexOrder_Weight[i];
             if (NationalToHoennOrder(temp_dexNum) <= temp_dexCount
              && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
             {
@@ -1436,7 +1436,7 @@ void CreatePokedexList(u8 dexMode, u8 order)
     case ORDER_TALLEST:
         for (i = NATIONAL_DEX_COUNT - 1; i >= 0; i--)
         {
-            temp_dexNum = gPokedexData_0853962E[i];
+            temp_dexNum = gPokedexOrder_Height[i];
             if (NationalToHoennOrder(temp_dexNum) <= temp_dexCount
              && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
             {
@@ -1453,7 +1453,7 @@ void CreatePokedexList(u8 dexMode, u8 order)
     case ORDER_SMALLEST:
         for (i = 0; i < NATIONAL_DEX_COUNT; i++)
         {
-            temp_dexNum = gPokedexData_0853962E[i];
+            temp_dexNum = gPokedexOrder_Height[i];
             if (NationalToHoennOrder(temp_dexNum) <= temp_dexCount
              && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
             {
@@ -1623,7 +1623,7 @@ void CreateCaughtBall(u16 owned, u8 x, u8 y, u16 unused)
 {
     if (owned)
         BlitBitmapToWindow(
-            0, gPokedexData_08539C0E, x * 8, y * 8, 8, 16);
+            0, sCaughtBall_Gfx, x * 8, y * 8, 8, 16);
     else
         FillWindowPixelRect(0, 0, x * 8, y * 8, 8, 16);
 }
