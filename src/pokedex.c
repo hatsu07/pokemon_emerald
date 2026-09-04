@@ -4875,3 +4875,37 @@ bool8 SearchParamCantScrollDown(u8 taskId)
         return FALSE;
     return TRUE;
 }
+
+
+#define sTaskId data[0]
+#define sIsDownArrow data[1]
+
+void SpriteCB_SearchParameterScrollArrow(struct Sprite *sprite)
+{
+    if (gTasks[sprite->sTaskId].func == Task_HandleSearchParameterInput)
+    {
+        u8 val;
+
+        if (sprite->sIsDownArrow)
+        {
+            if (SearchParamCantScrollDown(sprite->sTaskId))
+                sprite->invisible = TRUE;
+            else
+                sprite->invisible = FALSE;
+        }
+        else
+        {
+            if (SearchParamCantScrollUp(sprite->sTaskId))
+                sprite->invisible = TRUE;
+            else
+                sprite->invisible = FALSE;
+        }
+        val = sprite->data[2] + sprite->sIsDownArrow * 128;
+        sprite->y2 = gSineTable[val] / 128;
+        sprite->data[2] += 8;
+    }
+    else
+    {
+        sprite->invisible = TRUE;
+    }
+}
