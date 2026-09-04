@@ -1284,8 +1284,8 @@ _081D38B0: .4byte 0x030012EA
 _081D38B4: .4byte 0x030012EC
 	thumb_func_end EReaderHelper_RestoreRegsState
 
-	thumb_func_start sub_081D38B8
-sub_081D38B8: @ 0x081D38B8
+	thumb_func_start EReaderHelper_ClearsSendRecvMgr
+EReaderHelper_ClearsSendRecvMgr: @ 0x081D38B8
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -1300,5 +1300,5 @@ sub_081D38B8: @ 0x081D38B8
 	.align 2, 0
 _081D38D0: .4byte 0x030012C0
 _081D38D4: .4byte 0x05000006
-	thumb_func_end sub_081D38B8
+	thumb_func_end EReaderHelper_ClearsSendRecvMgr
 

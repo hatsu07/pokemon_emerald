@@ -285,7 +285,7 @@ _08034C6C:
 	lsrs r0, r0, #0x1e
 	lsls r1, r1, #0x1a
 	lsrs r1, r1, #0x1e
-	bl sub_08035450
+	bl GetTilesPerImage
 	ldr r1, [r6]
 	ldr r1, [r1, #4]
 	adds r1, r4, r1
@@ -1300,8 +1300,8 @@ _0803544A:
 	bx r1
 	thumb_func_end SharesPalWithAnyActive
 
-	thumb_func_start sub_08035450
-sub_08035450: @ 0x08035450
+	thumb_func_start GetTilesPerImage
+GetTilesPerImage: @ 0x08035450
 	ldr r2, _0803545C
 	lsls r0, r0, #2
 	adds r1, r1, r0
@@ -1310,7 +1310,7 @@ sub_08035450: @ 0x08035450
 	bx lr
 	.align 2, 0
 _0803545C: .4byte 0x082D2A58
-	thumb_func_end sub_08035450
+	thumb_func_end GetTilesPerImage
 
 	thumb_func_start UnusedBattleInit
 UnusedBattleInit: @ 0x08035460

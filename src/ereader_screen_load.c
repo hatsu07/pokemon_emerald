@@ -13,7 +13,7 @@ struct EReaderData
 
 // 外部関数宣言
 extern void EReaderHelper_SaveRegsState(void);
-extern void sub_081D38B8(void);
+extern void EReaderHelper_ClearsSendRecvMgr(void);
 extern void EReaderHelper_SerialCallback(void);
 extern void EReaderHelper_Timer3Callback(void);
 
@@ -38,7 +38,7 @@ void EReader_Load(struct EReaderData *eReader, int size, u32 *data)
     timer3Cb = EReaderHelper_Timer3Callback;
     intrTable[2] = (u32)timer3Cb;
     EReaderHelper_SaveRegsState();
-    sub_081D38B8();
+    EReaderHelper_ClearsSendRecvMgr();
     *(volatile u16 *)REG_IE_ADDR |= INTR_FLAG_VCOUNT_VALUE;
     *(volatile u16 *)REG_IME_ADDR = backupIME;
     eReader->status = 0;

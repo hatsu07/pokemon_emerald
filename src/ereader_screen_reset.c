@@ -3,7 +3,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 
 // 外部関数宣言
-extern void sub_081D38B8(void);
+extern void EReaderHelper_ClearsSendRecvMgr(void);
 extern void EReaderHelper_RestoreRegsState(void);
 extern void RestoreSerialTimer3IntrHandlers(void);
 
@@ -14,7 +14,7 @@ void EReader_Reset(void)
 
     saved = *(volatile u16 *)0x04000208;
     *(volatile u16 *)0x04000208 = 0;
-    sub_081D38B8();
+    EReaderHelper_ClearsSendRecvMgr();
     EReaderHelper_RestoreRegsState();
     RestoreSerialTimer3IntrHandlers();
     *(volatile u16 *)0x04000208 = saved;
