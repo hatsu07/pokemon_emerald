@@ -2,6 +2,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
+typedef signed short s16;
 
 #define POKEMON_STORAGE_BOX_CAPACITY 30
 #define BOX_MON_DATA_SPECIES 11
@@ -20,4 +21,17 @@ u8 CountMonsInBox(u8 boxId)
     }
 
     return count;
+}
+
+s16 GetFirstFreeBoxSpot(u8 boxId)
+{
+    u16 i;
+
+    for (i = 0; i < POKEMON_STORAGE_BOX_CAPACITY; i++)
+    {
+        if (GetBoxMonDataAt(boxId, i, BOX_MON_DATA_SPECIES) == 0)
+            return i;
+    }
+
+    return -1;
 }

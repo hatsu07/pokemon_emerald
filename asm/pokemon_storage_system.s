@@ -3,38 +3,6 @@
 .text
 .syntax unified
 
-	thumb_func_start GetFirstFreeBoxSpot
-GetFirstFreeBoxSpot: @ 0x080C6860
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	movs r4, #0
-_080C6868:
-	lsls r1, r4, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r5, #0
-	movs r2, #0xb
-	bl GetBoxMonDataAt
-	cmp r0, #0
-	bne _080C687E
-	lsls r0, r4, #0x10
-	asrs r0, r0, #0x10
-	b _080C688C
-_080C687E:
-	adds r0, r4, #1
-	lsls r0, r0, #0x10
-	lsrs r4, r0, #0x10
-	cmp r4, #0x1d
-	bls _080C6868
-	movs r0, #1
-	rsbs r0, r0, #0
-_080C688C:
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetFirstFreeBoxSpot
-
 	thumb_func_start CountPartyNonEggMons
 CountPartyNonEggMons: @ 0x080C6894
 	push {r4, r5, r6, lr}

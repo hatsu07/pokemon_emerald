@@ -713,12 +713,12 @@ replace_linker_text_placement(
     "Pokedex full C")
 # END MATCHING AGBCC POKEDEX FULL C LINKER LAYOUT
 
-# BEGIN MATCHING AGBCC POKEMON STORAGE COUNT_MONS_IN_BOX
-string(CONCAT POKEMON_STORAGE_COUNT_MONS_IN_BOX_NEW_PLACEMENT
+# BEGIN MATCHING AGBCC POKEMON STORAGE FIRST2
+string(CONCAT POKEMON_STORAGE_FIRST2_NEW_PLACEMENT
     "${C_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
     "        ${ASM_BUILD_DIR}/pokemon_storage_system.o(.text);")
 replace_linker_text_placement(
     pokemon_storage_system
-    "${POKEMON_STORAGE_COUNT_MONS_IN_BOX_NEW_PLACEMENT}"
-    "CountMonsInBox matching C")
-# END MATCHING AGBCC POKEMON STORAGE COUNT_MONS_IN_BOX
+    "${POKEMON_STORAGE_FIRST2_NEW_PLACEMENT}"
+    "Pokemon storage first2 matching C")
+# END MATCHING AGBCC POKEMON STORAGE FIRST2
