@@ -470,7 +470,7 @@ extern void Task_SwitchScreensFromSizeScreen(u8 taskId);
 
 extern const u8 gText_PokedexRegistration[];
 #define gSaveBlock2RawJP ((u8 *)gSaveBlock2Ptr)
-#define sSizeScreenSilhouettePalJP ((const u16 *)0x085430F0)
+extern const u16 sSizeScreenSilhouettePalJP[];
 
 extern void m4aMPlayStop(void *mplay);
 extern void m4aMPlayContinue(void *mplay);
@@ -577,7 +577,7 @@ extern const u8 sInfoTextOwnedCategory[];
 #define gPokedexEntriesJP ((const struct PokedexEntryJP *)gPokedexEntries)
 
 
-#define sInfoTextUnknownDescription ((const u8 *)0x08539C50)
+extern const u8 sInfoTextUnknownDescription[];
 extern u8 sInfoPaletteSource[];
 
 

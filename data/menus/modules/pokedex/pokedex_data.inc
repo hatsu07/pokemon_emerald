@@ -487,7 +487,10 @@ sCaughtBall_Gfx: @ 0x08539C0E
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000
 .elseif .L__merged_file_select_734848f43c88 == 2
-	.space 0x20, 0x00
+	@ 16-color black silhouette palette for the Pokedex size screen.
+	.globl sSizeScreenSilhouettePalJP
+sSizeScreenSilhouettePalJP: @ 0x085430F0
+	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08543110: pokedex.s: LoadInfoScreen
 	.globl gPokedexInfoScreenBgTemplates
 gPokedexInfoScreenBgTemplates: @ 0x08543110

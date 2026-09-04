@@ -3,9 +3,12 @@
 
 .align 2
 
-    @ ANALYSIS: FF_PADDING size=0x1
-    .fill 0x1, 1, 0xFF
+    @ Empty Pokedex description shown when no description is available.
 
+    .globl sInfoTextUnknownDescription
+sInfoTextUnknownDescription: @ 0x08539C50
+
+    .byte EOS
 gNonePokedexText:: @ 0x08539C51
     @ semanticized-mass: charmap string (31 bytes including EOS)
     .string "あたらしく　はっけんされたポケモン\nげんざい　ちょうさちゅう"
