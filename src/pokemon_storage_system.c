@@ -140,6 +140,10 @@ void PrintTextArray(u8 windowId, u8 fontId, u8 x, u8 y, u8 lineSpacing, u8 count
                     const struct StoragePcMenuText *texts);
 void InitMenuNormal(u8 windowId, u8 fontId, u8 left, u8 top,
                     u8 cursorHeight, u8 itemCount, u8 initialCursorPos);
+u8 GetCurrentBoxOption(void);
+void SetMainCallback2(void (*callback)(void));
+void CB2_ReturnToField(void);
+extern void (*gFieldCallback)(void);
 extern u8 gEwram_JP_020399A0;
 #define STORAGE_PC_PREVIOUS_OPTION gEwram_JP_020399A0
 
@@ -482,4 +486,11 @@ void CreatePokemonStorageMainMenu(u8 whichMenu, s16 *windowIdPtr)
                    gPokemonStorageMainMenuTexts);
     InitMenuNormal(windowId8, 1, 0, 2, 0x10, 5, whichMenu);
     *windowIdPtr = windowId;
+}
+
+void Cb2_ExitPSS(void)
+{
+    gEwram_JP_020399A0 = GetCurrentBoxOption();
+    gFieldCallback = FieldCb_ReturnToPcMenu;
+    SetMainCallback2(CB2_ReturnToField);
 }

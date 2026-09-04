@@ -3,26 +3,6 @@
 .text
 .syntax unified
 
-	thumb_func_start Cb2_ExitPSS
-Cb2_ExitPSS: @ 0x080C6F10
-	push {lr}
-	bl GetCurrentBoxOption
-	ldr r1, _080C6F2C
-	strb r0, [r1]
-	ldr r1, _080C6F30
-	ldr r0, _080C6F34
-	str r0, [r1]
-	ldr r0, _080C6F38
-	bl SetMainCallback2
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080C6F2C: .4byte 0x020399A0
-_080C6F30: .4byte 0x03005B0C
-_080C6F34: .4byte 0x080C6E35
-_080C6F38: .4byte 0x08085A31
-	thumb_func_end Cb2_ExitPSS
-
 	thumb_func_start StorageSystemGetNextMonIndex
 StorageSystemGetNextMonIndex: @ 0x080C6F3C
 	push {r4, r5, r6, r7, lr}
