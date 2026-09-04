@@ -4809,3 +4809,45 @@ u8 GetSearchModeSelection(u8 taskId, u8 option)
         return sDexSearchTypeIds[id];
     }
 }
+
+
+void SetDefaultSearchModeAndOrder(u8 taskId)
+{
+    u16 selected;
+
+    switch (sPokedexView->dexModeBackup)
+    {
+    case 0:
+    default:
+        selected = 0;
+        break;
+    case 1:
+        selected = 1;
+        break;
+    }
+    gTasks[taskId].data[2] = selected;
+
+    switch (sPokedexView->dexOrderBackup)
+    {
+    case 0:
+    default:
+        selected = 0;
+        break;
+    case 1:
+        selected = 1;
+        break;
+    case 2:
+        selected = 2;
+        break;
+    case 3:
+        selected = 3;
+        break;
+    case 4:
+        selected = 4;
+        break;
+    case 5:
+        selected = 5;
+        break;
+    }
+    gTasks[taskId].data[4] = selected;
+}
