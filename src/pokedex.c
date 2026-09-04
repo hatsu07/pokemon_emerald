@@ -4095,3 +4095,93 @@ void Task_LoadSearchMenu(u8 taskId)
         break;
     }
 }
+
+extern void Task_HandleSearchTopBarInput(u8 taskId);
+extern void Task_SwitchToSearchMenu(u8 taskId);
+extern void Task_HandleSearchMenuInput(u8 taskId);
+extern void Task_ExitSearch(u8 taskId);
+extern void HighlightSelectedSearchMenuItem(u8 topBarItem, u8 menuItem);
+
+void FreeSearchWindowAndBgBuffers(void)
+{
+    void *tilemapBuffer;
+
+    FreeAllWindowBuffers();
+    tilemapBuffer = GetBgTilemapBuffer(0);
+    if (tilemapBuffer)
+        Free(tilemapBuffer);
+    tilemapBuffer = GetBgTilemapBuffer(1);
+    if (tilemapBuffer)
+        Free(tilemapBuffer);
+    tilemapBuffer = GetBgTilemapBuffer(2);
+    if (tilemapBuffer)
+        Free(tilemapBuffer);
+    tilemapBuffer = GetBgTilemapBuffer(3);
+    if (tilemapBuffer)
+        Free(tilemapBuffer);
+}
+
+void Task_SwitchToSearchMenuTopBar(u8 taskId)
+{
+    sub_080C1684(gTasks[taskId].data[0]);
+    PrintSelectedSearchParameters(taskId);
+    CopyWindowToVram(0, 2);
+    CopyBgTilemapBufferToVram(3);
+    gTasks[taskId].func = Task_HandleSearchTopBarInput;
+}
+
+void Task_HandleSearchTopBarInput(u8 taskId)
+{
+    if (JOY_NEW(2))
+    {
+        PlaySE(3);
+        gTasks[taskId].func = Task_ExitSearch;
+        return;
+    }
+    if (JOY_NEW(1))
+    {
+        switch (gTasks[taskId].data[0])
+        {
+        case 0:
+            PlaySE(0x15);
+            gTasks[taskId].data[1] = 0;
+            gTasks[taskId].func = Task_SwitchToSearchMenu;
+            break;
+        case 1:
+            PlaySE(0x15);
+            gTasks[taskId].data[1] = 4;
+            gTasks[taskId].func = Task_SwitchToSearchMenu;
+            break;
+        case 2:
+            PlaySE(3);
+            gTasks[taskId].func = Task_ExitSearch;
+            break;
+        }
+        return;
+    }
+    if (JOY_NEW(0x20) && gTasks[taskId].data[0] > 0)
+    {
+        PlaySE(0x6D);
+        gTasks[taskId].data[0]--;
+        sub_080C1684(gTasks[taskId].data[0]);
+        CopyWindowToVram(0, 2);
+        CopyBgTilemapBufferToVram(3);
+    }
+    if (JOY_NEW(0x10) && gTasks[taskId].data[0] < 2)
+    {
+        PlaySE(0x6D);
+        gTasks[taskId].data[0]++;
+        sub_080C1684(gTasks[taskId].data[0]);
+        CopyWindowToVram(0, 2);
+        CopyBgTilemapBufferToVram(3);
+    }
+}
+
+void Task_SwitchToSearchMenu(u8 taskId)
+{
+    HighlightSelectedSearchMenuItem(gTasks[taskId].data[0], gTasks[taskId].data[1]);
+    PrintSelectedSearchParameters(taskId);
+    CopyWindowToVram(0, 2);
+    CopyBgTilemapBufferToVram(3);
+    gTasks[taskId].func = Task_HandleSearchMenuInput;
+}
