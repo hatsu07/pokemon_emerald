@@ -1139,7 +1139,7 @@ gPokedexData_085441F4: @ 0x085441F4
 	.2byte 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF
 	.2byte 0xFFFF, 0x06FF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFF04
 	.globl sDexModeOptions
-sDexModeOptions: @ 0x08544210
+sDexModeOptions: @ sDexModeOptions
 	@ struct SearchOptionText { description, title } for Pokedex mode.
 	.4byte gText_DexHoennDescription
 	.4byte gText_DexHoennTitle
@@ -1151,7 +1151,7 @@ sDexModeOptions: @ 0x08544210
 	.error "sDexModeOptions size mismatch"
 	.endif
 	.globl sDexOrderOptions
-sDexOrderOptions: @ 0x08544228
+sDexOrderOptions: @ sDexOrderOptions
 	@ struct SearchOptionText { description, title } for Pokedex sort order.
 	.4byte gText_DexSortNumericalDescription
 	.4byte gText_DexSortNumericalTitle

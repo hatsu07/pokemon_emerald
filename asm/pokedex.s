@@ -584,7 +584,7 @@ Task_SelectSearchMenuItem: @ 0x080C1104
 	bx r0
 	.align 2, 0
 _080C116C: .4byte 0x03005B60
-_080C1170: .4byte gPokedexData_085443CC
+_080C1170: .4byte sSearchOptions
 _080C1174: .4byte 0x085C9299
 _080C1178: .4byte Task_HandleSearchParameterInput + 1
 	thumb_func_end Task_SelectSearchMenuItem
@@ -638,7 +638,7 @@ Task_HandleSearchParameterInput: @ 0x080C117C
 	b _080C1210
 	.align 2, 0
 _080C11DC: .4byte 0x03005B60
-_080C11E0: .4byte gPokedexData_085443CC
+_080C11E0: .4byte sSearchOptions
 _080C11E4: .4byte 0x03002360
 _080C11E8:
 	movs r0, #2
@@ -1412,8 +1412,8 @@ _080C1820: .4byte 0x03005B60
 _080C1824: .4byte sDexSearchNameOptions
 _080C1828: .4byte sDexSearchColorOptions
 _080C182C: .4byte sDexSearchTypeOptions
-_080C1830: .4byte 0x08544228
-_080C1834: .4byte 0x08544210
+_080C1830: .4byte sDexOrderOptions
+_080C1834: .4byte sDexModeOptions
 	thumb_func_end PrintSelectedSearchParameters
 
 	thumb_func_start DrawOrEraseSearchParameterBox
@@ -1568,7 +1568,7 @@ PrintSearchParameterText: @ 0x080C1918
 	ldrh r4, [r7]
 	b _080C1986
 	.align 2, 0
-_080C195C: .4byte gPokedexData_085443CC
+_080C195C: .4byte sSearchOptions
 _080C1960: .4byte 0x03005B60
 _080C1964:
 	adds r0, r1, r6
@@ -1651,7 +1651,7 @@ GetSearchModeSelection: @ 0x080C19BC
 	mov pc, r0
 	.align 2, 0
 _080C19FC: .4byte 0x03005B68
-_080C1A00: .4byte gPokedexData_085443CC
+_080C1A00: .4byte sSearchOptions
 _080C1A04: .4byte 0x080C1A08
 _080C1A08: @ jump table
 	.4byte .LGetSearchModeSelection_Case0 @ case 0
@@ -1814,7 +1814,7 @@ SearchParamCantScrollUp: @ 0x080C1AF0
 	b _080C1B32
 	.align 2, 0
 _080C1B28: .4byte 0x03005B60
-_080C1B2C: .4byte gPokedexData_085443CC
+_080C1B2C: .4byte sSearchOptions
 _080C1B30:
 	movs r0, #1
 _080C1B32:
@@ -1856,7 +1856,7 @@ SearchParamCantScrollDown: @ 0x080C1B38
 	b _080C1B7E
 	.align 2, 0
 _080C1B74: .4byte 0x03005B60
-_080C1B78: .4byte gPokedexData_085443CC
+_080C1B78: .4byte sSearchOptions
 _080C1B7C:
 	movs r0, #1
 _080C1B7E:

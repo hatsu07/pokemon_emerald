@@ -65,43 +65,43 @@ gText_DexSearchAlphaABC_Copy_Pokemon: @ 0x085443B3
 	.byte TYPE_ELECTRIC, TYPE_PSYCHIC, TYPE_ICE, TYPE_DRAGON, TYPE_DARK
 	.balign 4, 0
 	@ pret/pokeemerald-jp direct xref for 0x085443CC: pokedex.s: Task_SelectSearchMenuItem, Task_HandleSearchParameterInput, PrintSearchParameterText, GetSearchModeSelection, SearchParamCantScrollUp (+1 more)
-	.globl gPokedexData_085443CC
-gPokedexData_085443CC: @ 0x085443CC
+	.globl sSearchOptions
+sSearchOptions: @ 0x085443CC
 	@ analyzed canonical ROM range 0x085443CC-0x085443FB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085443CC size=0x4 source=v54_multi_pointer
 	.4byte sDexSearchNameOptions
-	@ ANALYSIS: POKEDEX_LIST_DESCRIPTOR_META size=0x4 addr=0x085443D0 parent=gPokedexData_085443CC scrollDataIndex=6 cursorDataIndex=7 entryCount=10
+	@ ANALYSIS: POKEDEX_LIST_DESCRIPTOR_META size=0x4 addr=0x085443D0 parent=sSearchOptions scrollDataIndex=6 cursorDataIndex=7 entryCount=10
 	@ ANALYSIS: SOURCE_RANGE addr=0x085443D0 size=0x4
 	.byte 6, 7 @ scrollDataIndex, cursorDataIndex
 	.2byte 10 @ entryCount
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085443D4 size=0x4 source=v54_multi_pointer
 	.4byte sDexSearchColorOptions
-	@ ANALYSIS: POKEDEX_LIST_DESCRIPTOR_META size=0x4 addr=0x085443D8 parent=gPokedexData_085443CC scrollDataIndex=8 cursorDataIndex=9 entryCount=11
+	@ ANALYSIS: POKEDEX_LIST_DESCRIPTOR_META size=0x4 addr=0x085443D8 parent=sSearchOptions scrollDataIndex=8 cursorDataIndex=9 entryCount=11
 	@ ANALYSIS: SOURCE_RANGE addr=0x085443D8 size=0x4
 	.byte 8, 9 @ scrollDataIndex, cursorDataIndex
 	.2byte 11 @ entryCount
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085443DC size=0x4 source=v54_multi_pointer
 	.4byte sDexSearchTypeOptions
-	@ ANALYSIS: POKEDEX_LIST_DESCRIPTOR_META size=0x4 addr=0x085443E0 parent=gPokedexData_085443CC scrollDataIndex=10 cursorDataIndex=11 entryCount=18
+	@ ANALYSIS: POKEDEX_LIST_DESCRIPTOR_META size=0x4 addr=0x085443E0 parent=sSearchOptions scrollDataIndex=10 cursorDataIndex=11 entryCount=18
 	@ ANALYSIS: SOURCE_RANGE addr=0x085443E0 size=0x4
 	.byte 10, 11 @ scrollDataIndex, cursorDataIndex
 	.2byte 18 @ entryCount
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085443E4 size=0x4 source=v54_multi_pointer
 	.4byte sDexSearchTypeOptions
-	@ ANALYSIS: POKEDEX_LIST_DESCRIPTOR_META size=0x4 addr=0x085443E8 parent=gPokedexData_085443CC scrollDataIndex=12 cursorDataIndex=13 entryCount=18
+	@ ANALYSIS: POKEDEX_LIST_DESCRIPTOR_META size=0x4 addr=0x085443E8 parent=sSearchOptions scrollDataIndex=12 cursorDataIndex=13 entryCount=18
 	@ ANALYSIS: SOURCE_RANGE addr=0x085443E8 size=0x4
 	.byte 12, 13 @ scrollDataIndex, cursorDataIndex
 	.2byte 18 @ entryCount
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085443EC size=0x4 source=v54_multi_pointer
 	.4byte sDexOrderOptions
-	@ ANALYSIS: POKEDEX_LIST_DESCRIPTOR_META size=0x4 addr=0x085443F0 parent=gPokedexData_085443CC scrollDataIndex=4 cursorDataIndex=5 entryCount=6
+	@ ANALYSIS: POKEDEX_LIST_DESCRIPTOR_META size=0x4 addr=0x085443F0 parent=sSearchOptions scrollDataIndex=4 cursorDataIndex=5 entryCount=6
 	@ ANALYSIS: SOURCE_RANGE addr=0x085443F0 size=0x4
 	.byte 4, 5 @ scrollDataIndex, cursorDataIndex
 	.2byte 6 @ entryCount
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085443F4 size=0x4 source=v54_multi_pointer
 	.4byte sDexModeOptions
-	@ ANALYSIS: POKEDEX_LIST_DESCRIPTOR_META size=0x4 addr=0x085443F8 parent=gPokedexData_085443CC scrollDataIndex=2 cursorDataIndex=3 entryCount=2
+	@ ANALYSIS: POKEDEX_LIST_DESCRIPTOR_META size=0x4 addr=0x085443F8 parent=sSearchOptions scrollDataIndex=2 cursorDataIndex=3 entryCount=2
 	@ ANALYSIS: SOURCE_RANGE addr=0x085443F8 size=0x4
 	.byte 2, 3 @ scrollDataIndex, cursorDataIndex
 	.2byte 2 @ entryCount
