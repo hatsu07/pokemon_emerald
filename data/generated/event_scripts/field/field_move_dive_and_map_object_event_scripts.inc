@@ -1,32 +1,32 @@
-	@ field-script:0x256952 FieldScriptText_2569F2
-	.globl FieldScriptText_2569F2
-FieldScriptText_2569F2: @ 0x082569F2
+	@ field-script:0x256952 Text_WantToSurface
+	.globl Text_WantToSurface
+Text_WantToSurface: @ 0x082569F2
 	.string "うえから　ひかりが　さしこんでいる！\nダイビングを　つかいますか？"
 	.byte EOS
-	.if (. - FieldScriptText_2569F2) > 0x22
-	.error "FieldScriptText_2569F2 may not grow beyond its original slot"
+	.if (. - Text_WantToSurface) > 0x22
+	.error "Text_WantToSurface may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2569F2) < 0x22
-	.space 0x22 - (. - FieldScriptText_2569F2)
+	.if (. - Text_WantToSurface) < 0x22
+	.space 0x22 - (. - Text_WantToSurface)
 	.endif
 	@ analyzed canonical ROM range 0x08256A14-0x08256A1C
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_08256A14: @ 0x08256A14
 .globl EventScript_JP_08256A14
 EventScript_JP_08256A14: @ 0x08256A14
-	loadword 0x00, FieldScriptText_256A1D
+	loadword 0x00, Text_FailSweetScent
 	callstd 0x03
 	end
-	@ field-script:0x256A16 FieldScriptText_256A1D
-	.globl FieldScriptText_256A1D
-FieldScriptText_256A1D: @ 0x08256A1D
+	@ field-script:0x256A16 Text_FailSweetScent
+	.globl Text_FailSweetScent
+Text_FailSweetScent: @ 0x08256A1D
 	.string "ここには\nなにも　いないようだ……"
 	.byte EOS
-	.if (. - FieldScriptText_256A1D) > 0x12
-	.error "FieldScriptText_256A1D may not grow beyond its original slot"
+	.if (. - Text_FailSweetScent) > 0x12
+	.error "Text_FailSweetScent may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_256A1D) < 0x12
-	.space 0x12 - (. - FieldScriptText_256A1D)
+	.if (. - Text_FailSweetScent) < 0x12
+	.space 0x12 - (. - Text_FailSweetScent)
 	.endif
 	@ analyzed canonical ROM range 0x08256A2F-0x082573DD
 	@ semantic recovery: script_data; byte-verified against linked ROM

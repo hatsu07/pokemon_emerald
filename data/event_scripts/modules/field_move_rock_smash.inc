@@ -11,7 +11,7 @@ lockall
 	setfieldeffectargument 0x00, 0x800D
 	bufferpartymonnick 0x00, 0x800D
 	buffermovename 0x01, 0x00F9
-	loadword 0x00, FieldScriptText_256710
+	loadword 0x00, Text_WantToSmash
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, EventScript_JP_0825670D
@@ -61,7 +61,7 @@ FieldMoveRockSmash_Movement_RockSmashBreak: @ 0x08256701
 	rock_smash_break
 	step_end
 EventScript_JP_08256703: @ 0x08256703
-	loadword 0x00, FieldScriptText_256733
+	loadword 0x00, Text_CantSmash
 	callstd 0x04
 	releaseall
 	end

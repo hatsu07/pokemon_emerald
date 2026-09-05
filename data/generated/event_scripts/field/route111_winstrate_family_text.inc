@@ -1,60 +1,60 @@
-	@ field-script:0x211AFE FieldScriptText_211BA1
-	.globl FieldScriptText_211BA1
-FieldScriptText_211BA1: @ 0x08211BA1
+	@ field-script:0x211AFE Route111_WinstrateFamilysHouse_Text_MySonIsStrongerThanYou
+	.globl Route111_WinstrateFamilysHouse_Text_MySonIsStrongerThanYou
+Route111_WinstrateFamilysHouse_Text_MySonIsStrongerThanYou: @ 0x08211BA1
 	.string "きみほど　ポケモンを　じょうずに\nつかいこなす　トレーナーは　はじめてだ！\pだが　きみよりも\nわたしの　むすこの　ほうが　つよいぞ！\pなんたって　ポケモン　リーグへ\nちょうせんに　いった　ぐらい　だからな！{EOS}"
-	.if (. - FieldScriptText_211BA1) > 0x68
-	.error "FieldScriptText_211BA1 may not grow beyond its original slot"
+	.if (. - Route111_WinstrateFamilysHouse_Text_MySonIsStrongerThanYou) > 0x68
+	.error "Route111_WinstrateFamilysHouse_Text_MySonIsStrongerThanYou may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_211BA1) < 0x68
-	.space 0x68 - (. - FieldScriptText_211BA1)
+	.if (. - Route111_WinstrateFamilysHouse_Text_MySonIsStrongerThanYou) < 0x68
+	.space 0x68 - (. - Route111_WinstrateFamilysHouse_Text_MySonIsStrongerThanYou)
 	.endif
-	@ field-script:0x211B1C FieldScriptText_211C09
-	.globl FieldScriptText_211C09
-FieldScriptText_211C09: @ 0x08211C09
+	@ field-script:0x211B1C Route111_WinstrateFamilysHouse_Text_LikeYouToHaveMachoBrace
+	.globl Route111_WinstrateFamilysHouse_Text_LikeYouToHaveMachoBrace
+Route111_WinstrateFamilysHouse_Text_LikeYouToHaveMachoBrace: @ 0x08211C09
 	.string "この　きょうせいギプスを　つかって\nわたしたち　かぞくは\lポケモンを　きたえて　います！\pわたしたち　かぞく　ぜんいんに　かった\nあなたには　ひつようない　かもしれませんが\lぜひ　うけとって　くださいな！{EOS}"
-	.if (. - FieldScriptText_211C09) > 0x67
-	.error "FieldScriptText_211C09 may not grow beyond its original slot"
+	.if (. - Route111_WinstrateFamilysHouse_Text_LikeYouToHaveMachoBrace) > 0x67
+	.error "Route111_WinstrateFamilysHouse_Text_LikeYouToHaveMachoBrace may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_211C09) < 0x67
-	.space 0x67 - (. - FieldScriptText_211C09)
+	.if (. - Route111_WinstrateFamilysHouse_Text_LikeYouToHaveMachoBrace) < 0x67
+	.space 0x67 - (. - Route111_WinstrateFamilysHouse_Text_LikeYouToHaveMachoBrace)
 	.endif
-	@ field-script:0x211B44 FieldScriptText_211C70
-	.globl FieldScriptText_211C70
-FieldScriptText_211C70: @ 0x08211C70
+	@ field-script:0x211B44 Route111_WinstrateFamilysHouse_Text_PassionateAboutBattles
+	.globl Route111_WinstrateFamilysHouse_Text_PassionateAboutBattles
+Route111_WinstrateFamilysHouse_Text_PassionateAboutBattles: @ 0x08211C70
 	.string "わたしたちは　ポケモンでの　しょうぶに\nじょうねつを　そそいで　います！{EOS}"
-	.if (. - FieldScriptText_211C70) > 0x25
-	.error "FieldScriptText_211C70 may not grow beyond its original slot"
+	.if (. - Route111_WinstrateFamilysHouse_Text_PassionateAboutBattles) > 0x25
+	.error "Route111_WinstrateFamilysHouse_Text_PassionateAboutBattles may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_211C70) < 0x25
-	.space 0x25 - (. - FieldScriptText_211C70)
+	.if (. - Route111_WinstrateFamilysHouse_Text_PassionateAboutBattles) < 0x25
+	.space 0x25 - (. - Route111_WinstrateFamilysHouse_Text_PassionateAboutBattles)
 	.endif
-	@ field-script:0x211B59 FieldScriptText_211C95
-	.globl FieldScriptText_211C95
-FieldScriptText_211C95: @ 0x08211C95
+	@ field-script:0x211B59 Route111_WinstrateFamilysHouse_Text_StrongerFamilyMembers
+	.globl Route111_WinstrateFamilysHouse_Text_StrongerFamilyMembers
+Route111_WinstrateFamilysHouse_Text_StrongerFamilyMembers: @ 0x08211C95
 	.string "パパより　ママが　つよくて\pママより　あたしが　つよくて\pあたしより　おばあちゃんが　つよくて\pでも　おばあちゃんより　つよかったのが\nあたしの　あにき　なの！{EOS}"
-	.if (. - FieldScriptText_211C95) > 0x51
-	.error "FieldScriptText_211C95 may not grow beyond its original slot"
+	.if (. - Route111_WinstrateFamilysHouse_Text_StrongerFamilyMembers) > 0x51
+	.error "Route111_WinstrateFamilysHouse_Text_StrongerFamilyMembers may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_211C95) < 0x51
-	.space 0x51 - (. - FieldScriptText_211C95)
+	.if (. - Route111_WinstrateFamilysHouse_Text_StrongerFamilyMembers) < 0x51
+	.space 0x51 - (. - Route111_WinstrateFamilysHouse_Text_StrongerFamilyMembers)
 	.endif
-	@ field-script:0x211B77 FieldScriptText_211CE6
-	.globl FieldScriptText_211CE6
-FieldScriptText_211CE6: @ 0x08211CE6
+	@ field-script:0x211B77 Route111_WinstrateFamilysHouse_Text_GrandsonStrong
+	.globl Route111_WinstrateFamilysHouse_Text_GrandsonStrong
+Route111_WinstrateFamilysHouse_Text_GrandsonStrong: @ 0x08211CE6
 	.string "あんたが　いくら　つよくても\nわしの　まごに　あったら\lかてなくて　なきだすこと　じゃろう……\pわしら　かぞくが　しってる　トレーナーの\nだれよりも　つよかった　からのう！\pまごの　やつも　いまごろは\nポケモンリーグの　チャンピオンに\lちょうせん　しているの　じゃろうか？\pそれとも　わしの　まご　じゃから\nもう　チャンピオン　かもな……　ウヒヒ！{EOS}"
-	.if (. - FieldScriptText_211CE6) > 0xaf
-	.error "FieldScriptText_211CE6 may not grow beyond its original slot"
+	.if (. - Route111_WinstrateFamilysHouse_Text_GrandsonStrong) > 0xaf
+	.error "Route111_WinstrateFamilysHouse_Text_GrandsonStrong may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_211CE6) < 0xaf
-	.space 0xaf - (. - FieldScriptText_211CE6)
+	.if (. - Route111_WinstrateFamilysHouse_Text_GrandsonStrong) < 0xaf
+	.space 0xaf - (. - Route111_WinstrateFamilysHouse_Text_GrandsonStrong)
 	.endif
-	@ field-script:0x211B88 FieldScriptText_211D95
-	.globl FieldScriptText_211D95
-FieldScriptText_211D95: @ 0x08211D95
+	@ field-script:0x211B88 Route111_WinstrateFamilysHouse_Text_GrandsonStrongShort
+	.globl Route111_WinstrateFamilysHouse_Text_GrandsonStrongShort
+Route111_WinstrateFamilysHouse_Text_GrandsonStrongShort: @ 0x08211D95
 	.string "まごの　やつも　いまごろは\nポケモンリーグの　チャンピオンに\lちょうせん　しているの　じゃろうか？\pそれとも　わしの　まご　じゃから\nもう　チャンピオン　かもな……　ウヒヒ！{EOS}"
-	.if (. - FieldScriptText_211D95) > 0x58
-	.error "FieldScriptText_211D95 may not grow beyond its original slot"
+	.if (. - Route111_WinstrateFamilysHouse_Text_GrandsonStrongShort) > 0x58
+	.error "Route111_WinstrateFamilysHouse_Text_GrandsonStrongShort may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_211D95) < 0x58
-	.space 0x58 - (. - FieldScriptText_211D95)
+	.if (. - Route111_WinstrateFamilysHouse_Text_GrandsonStrongShort) < 0x58
+	.space 0x58 - (. - Route111_WinstrateFamilysHouse_Text_GrandsonStrongShort)
 	.endif

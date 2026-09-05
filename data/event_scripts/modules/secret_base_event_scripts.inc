@@ -232,7 +232,7 @@ EventScriptData_JP_08245C97:
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, EventScriptData_JP_08245D8D
-	loadword 0x00, FieldScriptText_2465BD
+	loadword 0x00, SecretBase_Text_AllDecorationsWillBeReturned
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, EventScriptData_JP_08245D8D

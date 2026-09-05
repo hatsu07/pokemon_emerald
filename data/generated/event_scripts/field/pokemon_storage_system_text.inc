@@ -1,72 +1,72 @@
-	@ field-script:0x21D459 FieldScriptText_2465BD
-	.globl FieldScriptText_2465BD
-FieldScriptText_2465BD: @ 0x082465BD
+	@ field-script:0x21D459 SecretBase_Text_AllDecorationsWillBeReturned
+	.globl SecretBase_Text_AllDecorationsWillBeReturned
+SecretBase_Text_AllDecorationsWillBeReturned: @ 0x082465BD
 	.string "ひみつきちの　グッズは　すべて\nパソコンに　もどります\pそれでも　よろしいですか？{EOS}"
-	.if (. - FieldScriptText_2465BD) > 0x2a
-	.error "FieldScriptText_2465BD may not grow beyond its original slot"
+	.if (. - SecretBase_Text_AllDecorationsWillBeReturned) > 0x2a
+	.error "SecretBase_Text_AllDecorationsWillBeReturned may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2465BD) < 0x2a
-	.space 0x2a - (. - FieldScriptText_2465BD)
+	.if (. - SecretBase_Text_AllDecorationsWillBeReturned) < 0x2a
+	.space 0x2a - (. - SecretBase_Text_AllDecorationsWillBeReturned)
 	.endif
-	@ field-script:0x21D4FD FieldScriptText_2465E7
-	.globl FieldScriptText_2465E7
-FieldScriptText_2465E7: @ 0x082465E7
+	@ field-script:0x21D4FD SecretBase_Text_WantToRegisterSecretBase
+	.globl SecretBase_Text_WantToRegisterSecretBase
+SecretBase_Text_WantToRegisterSecretBase: @ 0x082465E7
 	.string "{0xFD}{0x02}の　ひみつきちを\nとうろく　しますか？{EOS}"
-	.if (. - FieldScriptText_2465E7) > 0x16
-	.error "FieldScriptText_2465E7 may not grow beyond its original slot"
+	.if (. - SecretBase_Text_WantToRegisterSecretBase) > 0x16
+	.error "SecretBase_Text_WantToRegisterSecretBase may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2465E7) < 0x16
-	.space 0x16 - (. - FieldScriptText_2465E7)
+	.if (. - SecretBase_Text_WantToRegisterSecretBase) < 0x16
+	.space 0x16 - (. - SecretBase_Text_WantToRegisterSecretBase)
 	.endif
-	@ field-script:0x21D520 FieldScriptText_2465FD
-	.globl FieldScriptText_2465FD
-FieldScriptText_2465FD: @ 0x082465FD
+	@ field-script:0x21D520 SecretBase_Text_AlreadyRegisteredDelete
+	.globl SecretBase_Text_AlreadyRegisteredDelete
+SecretBase_Text_AlreadyRegisteredDelete: @ 0x082465FD
 	.string "すでに　とうろくされています\nとうろくを　かいじょ　しますか？{EOS}"
-	.if (. - FieldScriptText_2465FD) > 0x20
-	.error "FieldScriptText_2465FD may not grow beyond its original slot"
+	.if (. - SecretBase_Text_AlreadyRegisteredDelete) > 0x20
+	.error "SecretBase_Text_AlreadyRegisteredDelete may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2465FD) < 0x20
-	.space 0x20 - (. - FieldScriptText_2465FD)
+	.if (. - SecretBase_Text_AlreadyRegisteredDelete) < 0x20
+	.space 0x20 - (. - SecretBase_Text_AlreadyRegisteredDelete)
 	.endif
-	@ field-script:0x21D543 FieldScriptText_24661D
-	.globl FieldScriptText_24661D
-FieldScriptText_24661D: @ 0x0824661D
+	@ field-script:0x21D543 SecretBase_Text_TooManyBasesDeleteSome
+	.globl SecretBase_Text_TooManyBasesDeleteSome
+SecretBase_Text_TooManyBasesDeleteSome: @ 0x0824661D
 	.string "とうろく　できる　かずは\n10かしょ　まで　です\pどれか　かいじょ　すれば\nとうろく　できます{EOS}"
-	.if (. - FieldScriptText_24661D) > 0x30
-	.error "FieldScriptText_24661D may not grow beyond its original slot"
+	.if (. - SecretBase_Text_TooManyBasesDeleteSome) > 0x30
+	.error "SecretBase_Text_TooManyBasesDeleteSome may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24661D) < 0x30
-	.space 0x30 - (. - FieldScriptText_24661D)
+	.if (. - SecretBase_Text_TooManyBasesDeleteSome) < 0x30
+	.space 0x30 - (. - SecretBase_Text_TooManyBasesDeleteSome)
 	.endif
-	@ field-script:0x21D510 FieldScriptText_24664D
-	.globl FieldScriptText_24664D
-FieldScriptText_24664D: @ 0x0824664D
+	@ field-script:0x21D510 SecretBase_Text_RegistrationCompleted
+	.globl SecretBase_Text_RegistrationCompleted
+SecretBase_Text_RegistrationCompleted: @ 0x0824664D
 	.string "とうろく　しました！{EOS}"
-	.if (. - FieldScriptText_24664D) > 0xb
-	.error "FieldScriptText_24664D may not grow beyond its original slot"
+	.if (. - SecretBase_Text_RegistrationCompleted) > 0xb
+	.error "SecretBase_Text_RegistrationCompleted may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24664D) < 0xb
-	.space 0xb - (. - FieldScriptText_24664D)
+	.if (. - SecretBase_Text_RegistrationCompleted) < 0xb
+	.space 0xb - (. - SecretBase_Text_RegistrationCompleted)
 	.endif
-	@ field-script:0x21D533 FieldScriptText_246658
-	.globl FieldScriptText_246658
-FieldScriptText_246658: @ 0x08246658
+	@ field-script:0x21D533 SecretBase_Text_DataUnregistered
+	.globl SecretBase_Text_DataUnregistered
+SecretBase_Text_DataUnregistered: @ 0x08246658
 	.string "とうろくを　かいじょ　しました！{EOS}"
-	.if (. - FieldScriptText_246658) > 0x11
-	.error "FieldScriptText_246658 may not grow beyond its original slot"
+	.if (. - SecretBase_Text_DataUnregistered) > 0x11
+	.error "SecretBase_Text_DataUnregistered may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_246658) < 0x11
-	.space 0x11 - (. - FieldScriptText_246658)
+	.if (. - SecretBase_Text_DataUnregistered) < 0x11
+	.space 0x11 - (. - SecretBase_Text_DataUnregistered)
 	.endif
-	@ field-script:0x21D3AF FieldScriptText_246669
-	.globl FieldScriptText_246669
-FieldScriptText_246669: @ 0x08246669
+	@ field-script:0x21D3AF SecretBase_Text_BootUpPC
+	.globl SecretBase_Text_BootUpPC
+SecretBase_Text_BootUpPC: @ 0x08246669
 	.string "{0xFD}{0x01}は\nパソコンの　スイッチを　いれた！{EOS}"
-	.if (. - FieldScriptText_246669) > 0x15
-	.error "FieldScriptText_246669 may not grow beyond its original slot"
+	.if (. - SecretBase_Text_BootUpPC) > 0x15
+	.error "SecretBase_Text_BootUpPC may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_246669) < 0x15
-	.space 0x15 - (. - FieldScriptText_246669)
+	.if (. - SecretBase_Text_BootUpPC) < 0x15
+	.space 0x15 - (. - SecretBase_Text_BootUpPC)
 	.endif
 	@ src/pokemon_storage_system.c:8117 pokemon_storage_system_line_8117 (+1 aliases)
 	.globl gText_Rom_24667E
@@ -78,55 +78,55 @@ gText_Rom_24667E: @ 0x0824667E
 	.if (. - gText_Rom_24667E) < 0xa
 	.space 0xa - (. - gText_Rom_24667E)
 	.endif
-	@ field-script:0x21D551 FieldScriptText_246688
-	.globl FieldScriptText_246688
-FieldScriptText_246688: @ 0x08246688
+	@ field-script:0x21D551 SecretBase_Text_RegistryInfo
+	.globl SecretBase_Text_RegistryInfo
+SecretBase_Text_RegistryInfo: @ 0x08246688
 	.string "とうろくした　ひみつきちは\nあいてが　ひっこしを　しないかぎり\lなくなる　ことは　ありません\pとうろく　リストから　さくじょすると\nほかの　ひみつきちに\lかわることが　あります\pとうろくは　10かしょ　まで　できます{EOS}"
-	.if (. - FieldScriptText_246688) > 0x6d
-	.error "FieldScriptText_246688 may not grow beyond its original slot"
+	.if (. - SecretBase_Text_RegistryInfo) > 0x6d
+	.error "SecretBase_Text_RegistryInfo may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_246688) < 0x6d
-	.space 0x6d - (. - FieldScriptText_246688)
+	.if (. - SecretBase_Text_RegistryInfo) < 0x6d
+	.space 0x6d - (. - SecretBase_Text_RegistryInfo)
 	.endif
-	@ field-script:0x21D5AD FieldScriptText_2466F5
-	.globl FieldScriptText_2466F5
-FieldScriptText_2466F5: @ 0x082466F5
+	@ field-script:0x21D5AD SecretBase_Text_BattleTowerShield
+	.globl SecretBase_Text_BattleTowerShield
+SecretBase_Text_BattleTowerShield: @ 0x082466F5
 	.string "バトルタワーで　{0xFD}{0x02}にん　かちぬいた\nきねんの　{0xFD}{0x03}の　たて{EOS}"
-	.if (. - FieldScriptText_2466F5) > 0x1f
-	.error "FieldScriptText_2466F5 may not grow beyond its original slot"
+	.if (. - SecretBase_Text_BattleTowerShield) > 0x1f
+	.error "SecretBase_Text_BattleTowerShield may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2466F5) < 0x1f
-	.space 0x1f - (. - FieldScriptText_2466F5)
+	.if (. - SecretBase_Text_BattleTowerShield) < 0x1f
+	.space 0x1f - (. - SecretBase_Text_BattleTowerShield)
 	.endif
-	@ field-script:0x21D5B6 FieldScriptText_246714
-	.globl FieldScriptText_246714
-FieldScriptText_246714: @ 0x08246714
+	@ field-script:0x21D5B6 SecretBase_Text_ToyTV
+	.globl SecretBase_Text_ToyTV
+SecretBase_Text_ToyTV: @ 0x08246714
 	.string "ほんもの　そっくりの　オモチャのテレビ\nしらない　ひとが　みたら　まちがうかも！？{EOS}"
-	.if (. - FieldScriptText_246714) > 0x2a
-	.error "FieldScriptText_246714 may not grow beyond its original slot"
+	.if (. - SecretBase_Text_ToyTV) > 0x2a
+	.error "SecretBase_Text_ToyTV may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_246714) < 0x2a
-	.space 0x2a - (. - FieldScriptText_246714)
+	.if (. - SecretBase_Text_ToyTV) < 0x2a
+	.space 0x2a - (. - SecretBase_Text_ToyTV)
 	.endif
-	@ field-script:0x21D5BF FieldScriptText_24673E
-	.globl FieldScriptText_24673E
-FieldScriptText_24673E: @ 0x0824673E
+	@ field-script:0x21D5BF SecretBase_Text_SeedotTV
+	.globl SecretBase_Text_SeedotTV
+SecretBase_Text_SeedotTV: @ 0x0824673E
 	.string "タネボー　みたいな　オモチャのテレビ\nなんだか　ころがりだしそう！？{EOS}"
-	.if (. - FieldScriptText_24673E) > 0x23
-	.error "FieldScriptText_24673E may not grow beyond its original slot"
+	.if (. - SecretBase_Text_SeedotTV) > 0x23
+	.error "SecretBase_Text_SeedotTV may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24673E) < 0x23
-	.space 0x23 - (. - FieldScriptText_24673E)
+	.if (. - SecretBase_Text_SeedotTV) < 0x23
+	.space 0x23 - (. - SecretBase_Text_SeedotTV)
 	.endif
-	@ field-script:0x21D5C8 FieldScriptText_246761
-	.globl FieldScriptText_246761
-FieldScriptText_246761: @ 0x08246761
+	@ field-script:0x21D5C8 SecretBase_Text_SkittyTV
+	.globl SecretBase_Text_SkittyTV
+SecretBase_Text_SkittyTV: @ 0x08246761
 	.string "エネコ　みたいな　オモチャのテレビ\nなんだか　あるきだしそう！？{EOS}"
-	.if (. - FieldScriptText_246761) > 0x21
-	.error "FieldScriptText_246761 may not grow beyond its original slot"
+	.if (. - SecretBase_Text_SkittyTV) > 0x21
+	.error "SecretBase_Text_SkittyTV may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_246761) < 0x21
-	.space 0x21 - (. - FieldScriptText_246761)
+	.if (. - SecretBase_Text_SkittyTV) < 0x21
+	.space 0x21 - (. - SecretBase_Text_SkittyTV)
 	.endif
 	@ field-script:0x245CB4 FieldScriptText_246782
 	.globl FieldScriptText_246782

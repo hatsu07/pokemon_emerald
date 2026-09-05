@@ -1,22 +1,22 @@
-	@ field-script:0x2566A2 FieldScriptText_256710
-	.globl FieldScriptText_256710
-FieldScriptText_256710: @ 0x08256710
+	@ field-script:0x2566A2 Text_WantToSmash
+	.globl Text_WantToSmash
+Text_WantToSmash: @ 0x08256710
 	.string "ポケモンの　わざで　こわせそうだ！\n……いわくだきを　つかいますか？"
 	.byte EOS
-	.if (. - FieldScriptText_256710) > 0x23
-	.error "FieldScriptText_256710 may not grow beyond its original slot"
+	.if (. - Text_WantToSmash) > 0x23
+	.error "Text_WantToSmash may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_256710) < 0x23
-	.space 0x23 - (. - FieldScriptText_256710)
+	.if (. - Text_WantToSmash) < 0x23
+	.space 0x23 - (. - Text_WantToSmash)
 	.endif
-	@ field-script:0x256705 FieldScriptText_256733
-	.globl FieldScriptText_256733
-FieldScriptText_256733: @ 0x08256733
+	@ field-script:0x256705 Text_CantSmash
+	.globl Text_CantSmash
+Text_CantSmash: @ 0x08256733
 	.string "かたそうな　いわ　だけど……\nポケモンの　わざで　こわせるかも？"
 	.byte EOS
-	.if (. - FieldScriptText_256733) > 0x21
-	.error "FieldScriptText_256733 may not grow beyond its original slot"
+	.if (. - Text_CantSmash) > 0x21
+	.error "Text_CantSmash may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_256733) < 0x21
-	.space 0x21 - (. - FieldScriptText_256733)
+	.if (. - Text_CantSmash) < 0x21
+	.space 0x21 - (. - Text_CantSmash)
 	.endif

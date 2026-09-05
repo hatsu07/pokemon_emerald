@@ -1,42 +1,42 @@
-	@ field-script:0x25692B FieldScriptText_256985
-	.globl FieldScriptText_256985
-FieldScriptText_256985: @ 0x08256985
+	@ field-script:0x25692B Text_CantDive
+	.globl Text_CantDive
+Text_CantDive: @ 0x08256985
 	.string "ふかい　うみだ！\nポケモンの　わざで　もぐれるかも？"
 	.byte EOS
-	.if (. - FieldScriptText_256985) > 0x1b
-	.error "FieldScriptText_256985 may not grow beyond its original slot"
+	.if (. - Text_CantDive) > 0x1b
+	.error "Text_CantDive may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_256985) < 0x1b
-	.space 0x1b - (. - FieldScriptText_256985)
+	.if (. - Text_CantDive) < 0x1b
+	.space 0x1b - (. - Text_CantDive)
 	.endif
-	@ field-script:0x256907 FieldScriptText_2569A0
-	.globl FieldScriptText_2569A0
-FieldScriptText_2569A0: @ 0x082569A0
+	@ field-script:0x256907 Text_WantToDive
+	.globl Text_WantToDive
+Text_WantToDive: @ 0x082569A0
 	.string "ふかい　うみだ！\nダイビングを　つかいますか？"
 	.byte EOS
-	.if (. - FieldScriptText_2569A0) > 0x18
-	.error "FieldScriptText_2569A0 may not grow beyond its original slot"
+	.if (. - Text_WantToDive) > 0x18
+	.error "Text_WantToDive may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2569A0) < 0x18
-	.space 0x18 - (. - FieldScriptText_2569A0)
+	.if (. - Text_WantToDive) < 0x18
+	.space 0x18 - (. - Text_WantToDive)
 	.endif
-	@ field-script:0x25691A FieldScriptText_2569B8
+	@ field-script:0x25691A Text_MonUsedDive
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_2569B8
-FieldScriptText_2569B8: @ 0x082569B8
+	.globl Text_MonUsedDive
+Text_MonUsedDive: @ 0x082569B8
 	.string "{0xFD}{0x02}　は　ダイビングを　つかった！"
 	.byte EOS
-	.if (. - FieldScriptText_2569B8) != 0x12
-	.error "FieldScriptText_2569B8 must retain its original byte length"
+	.if (. - Text_MonUsedDive) != 0x12
+	.error "Text_MonUsedDive must retain its original byte length"
 	.endif
-	@ field-script:0x256977 FieldScriptText_2569CA
-	.globl FieldScriptText_2569CA
-FieldScriptText_2569CA: @ 0x082569CA
+	@ field-script:0x256977 Text_CantSurface
+	.globl Text_CantSurface
+Text_CantSurface: @ 0x082569CA
 	.string "うえから　ひかりが　さしこんでいる！\nポケモンの　わざで　ふじょうできるかも？"
 	.byte EOS
-	.if (. - FieldScriptText_2569CA) > 0x28
-	.error "FieldScriptText_2569CA may not grow beyond its original slot"
+	.if (. - Text_CantSurface) > 0x28
+	.error "Text_CantSurface may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2569CA) < 0x28
-	.space 0x28 - (. - FieldScriptText_2569CA)
+	.if (. - Text_CantSurface) < 0x28
+	.space 0x28 - (. - Text_CantSurface)
 	.endif
