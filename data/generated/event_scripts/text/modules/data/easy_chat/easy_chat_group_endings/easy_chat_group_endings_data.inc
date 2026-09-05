@@ -1074,38 +1074,38 @@ EventScript_JP_082269B3: @ 0x082269B3
 	copyvar 0x400F, 0x800D
 	copyvar 0x8000, 0x400F
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08226A0A
+	goto_if 0x01, BattleFacilityProgress_EventScript_ShowReadyFor2ndOpponentAndReturn
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08226A11
+	goto_if 0x01, BattleFacilityProgress_EventScript_ShowReadyFor3rdOpponentAndReturn
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08226A18
+	goto_if 0x01, BattleFacilityProgress_EventScript_ShowReadyFor4thOpponentAndReturn
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_08226A1F
+	goto_if 0x01, BattleFacilityProgress_EventScript_ShowReadyFor5thOpponentAndReturn
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_08226A26
+	goto_if 0x01, BattleFacilityProgress_EventScript_ShowReadyFor6thOpponentAndReturn
 	compare_var_to_value 0x8000, 0x0006
-	goto_if 0x01, EventScript_JP_08226A2D
-EventScript_JP_08226A0A: @ 0x08226A0A
+	goto_if 0x01, BattleFacilityProgress_EventScript_ShowReadyFor7thOpponentAndReturn
+BattleFacilityProgress_EventScript_ShowReadyFor2ndOpponentAndReturn: @ 0x08226A0A
 	message FieldScriptText_226BFD
 	waitmessage
 	return
-EventScript_JP_08226A11: @ 0x08226A11
+BattleFacilityProgress_EventScript_ShowReadyFor3rdOpponentAndReturn: @ 0x08226A11
 	message FieldScriptText_226C1A
 	waitmessage
 	return
-EventScript_JP_08226A18: @ 0x08226A18
+BattleFacilityProgress_EventScript_ShowReadyFor4thOpponentAndReturn: @ 0x08226A18
 	message FieldScriptText_226C37
 	waitmessage
 	return
-EventScript_JP_08226A1F: @ 0x08226A1F
+BattleFacilityProgress_EventScript_ShowReadyFor5thOpponentAndReturn: @ 0x08226A1F
 	message FieldScriptText_226C54
 	waitmessage
 	return
-EventScript_JP_08226A26: @ 0x08226A26
+BattleFacilityProgress_EventScript_ShowReadyFor6thOpponentAndReturn: @ 0x08226A26
 	message FieldScriptText_226C71
 	waitmessage
 	return
-EventScript_JP_08226A2D: @ 0x08226A2D
+BattleFacilityProgress_EventScript_ShowReadyFor7thOpponentAndReturn: @ 0x08226A2D
 	message FieldScriptText_226C8E
 	waitmessage
 	return
@@ -1113,53 +1113,53 @@ EventScript_JP_08226A34: @ 0x08226A34
 	copyvar 0x400F, 0x800D
 	copyvar 0x8000, 0x400F
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08226A80
+	goto_if 0x01, BattleFacilityProgress_EventScript_ShowReadyFor2ndOpponentAndContinue
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08226A8C
+	goto_if 0x01, BattleFacilityProgress_EventScript_ShowReadyFor3rdOpponentAndContinue
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08226A98
+	goto_if 0x01, BattleFacilityProgress_EventScript_ShowReadyFor4thOpponentAndContinue
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_08226AA4
+	goto_if 0x01, BattleFacilityProgress_EventScript_ShowReadyFor5thOpponentAndContinue
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_08226AB0
+	goto_if 0x01, BattleFacilityProgress_EventScript_ShowReadyFor6thOpponentAndContinue
 	compare_var_to_value 0x8000, 0x0006
-	goto_if 0x01, EventScript_JP_08226ABC
-EventScript_JP_08226A80: @ 0x08226A80
+	goto_if 0x01, BattleFacilityProgress_EventScript_ShowReadyFor7thOpponentAndContinue
+BattleFacilityProgress_EventScript_ShowReadyFor2ndOpponentAndContinue: @ 0x08226A80
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message FieldScriptText_226BFD
 	waitmessage
 	goto EventScript_JP_08226ACD
 	.byte 0x02
-EventScript_JP_08226A8C: @ 0x08226A8C
+BattleFacilityProgress_EventScript_ShowReadyFor3rdOpponentAndContinue: @ 0x08226A8C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message FieldScriptText_226C1A
 	waitmessage
 	goto EventScript_JP_08226ACD
 	.byte 0x02
-EventScript_JP_08226A98: @ 0x08226A98
+BattleFacilityProgress_EventScript_ShowReadyFor4thOpponentAndContinue: @ 0x08226A98
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message FieldScriptText_226C37
 	waitmessage
 	goto EventScript_JP_08226ACD
 	.byte 0x02
-EventScript_JP_08226AA4: @ 0x08226AA4
+BattleFacilityProgress_EventScript_ShowReadyFor5thOpponentAndContinue: @ 0x08226AA4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message FieldScriptText_226C54
 	waitmessage
 	goto EventScript_JP_08226ACD
 	.byte 0x02
-EventScript_JP_08226AB0: @ 0x08226AB0
+BattleFacilityProgress_EventScript_ShowReadyFor6thOpponentAndContinue: @ 0x08226AB0
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message FieldScriptText_226C71
 	waitmessage
 	goto EventScript_JP_08226ACD
 	.byte 0x02
-EventScript_JP_08226ABC: @ 0x08226ABC
+BattleFacilityProgress_EventScript_ShowReadyFor7thOpponentAndContinue: @ 0x08226ABC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message FieldScriptText_226C8E
