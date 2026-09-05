@@ -5163,7 +5163,7 @@ _08086794: .4byte 0x08086A5D
 	ldr r0, _080867C4
 	bl SetKeyInterceptCallback
 	adds r0, r4, #0
-	bl sub_08086ECC
+	bl RunInteractLocalPlayerScript
 	b .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	.align 2, 0
 _080867C0: .4byte 0x03000E10
@@ -6163,8 +6163,8 @@ CreateConfirmLeaveTradeRoomPrompt: @ 0x08086EB0
 _08086EC8: .4byte 0x082471CE
 	thumb_func_end CreateConfirmLeaveTradeRoomPrompt
 
-	thumb_func_start sub_08086ECC
-sub_08086ECC: @ 0x08086ECC
+	thumb_func_start RunInteractLocalPlayerScript
+RunInteractLocalPlayerScript: @ 0x08086ECC
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #5
@@ -6176,7 +6176,7 @@ sub_08086ECC: @ 0x08086ECC
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08086ECC
+	thumb_func_end RunInteractLocalPlayerScript
 
 	thumb_func_start RunTerminateLinkScript
 RunTerminateLinkScript: @ 0x08086EE8

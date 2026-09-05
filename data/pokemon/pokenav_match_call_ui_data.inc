@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x085F15A8: pokenav_match_call_ui.s: sub_081C8484
+	@ pret/pokeemerald-jp direct xref for 0x085F15A8: pokenav_match_call_ui.s: PrintCheckPageTrainerName_Continue
 	.globl gPokenavMatchCallUiData_085F15A8
 gPokenavMatchCallUiData_085F15A8: @ 0x085F15A8
 	@ analyzed canonical ROM range 0x085F15A8-0x085F15AB

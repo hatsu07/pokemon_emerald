@@ -2140,18 +2140,18 @@ _0813DAA8:
 _0813DAB0: .4byte 0x0203A848
 	thumb_func_end CreateAreaUnknownSprites
 
-	thumb_func_start sub_0813DAB4
-sub_0813DAB4: @ 0x0813DAB4
+	thumb_func_start CB2_BeginEvolutionScene
+CB2_BeginEvolutionScene: @ 0x0813DAB4
 	push {lr}
 	bl UpdatePaletteFade
 	bl RunTasks
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0813DAB4
+	thumb_func_end CB2_BeginEvolutionScene
 
-	thumb_func_start sub_0813DAC4
-sub_0813DAC4: @ 0x0813DAC4
+	thumb_func_start Task_BeginEvolutionScene
+Task_BeginEvolutionScene: @ 0x0813DAC4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -2214,5 +2214,5 @@ _0813DB34:
 	.align 2, 0
 _0813DB3C: .4byte 0x02037C74
 _0813DB40: .4byte 0x02024190
-	thumb_func_end sub_0813DAC4
+	thumb_func_end Task_BeginEvolutionScene
 

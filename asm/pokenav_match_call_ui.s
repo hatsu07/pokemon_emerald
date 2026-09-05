@@ -23,7 +23,7 @@ CreatePokenavList: @ 0x081C797C
 	adds r1, r6, #0
 	adds r2, r5, #0
 	adds r3, r7, #0
-	bl sub_081C8960
+	bl CopyPokenavListMenuTemplate
 	cmp r0, #0
 	beq _081C79C4
 	ldr r0, _081C79C0
@@ -1073,7 +1073,7 @@ _081C812C: @ jump table
 	ldr r1, _081C8158
 	adds r0, r4, r1
 	adds r1, r4, #0
-	bl sub_081C845C
+	bl PrintCheckPageTrainerName
 	b _081C81C8
 	.align 2, 0
 _081C8158: .4byte 0x00000888
@@ -1177,7 +1177,7 @@ _081C8208: @ jump table
 .LLoopedTask_sub_81C8A28_Case0:
 	adds r0, r6, #0
 	adds r1, r2, #0
-	bl sub_081C84F4
+	bl PrintMatchCallListTrainerName
 	movs r0, #0
 	b _081C830E
 .LLoopedTask_sub_81C8A28_Case1:
@@ -1466,8 +1466,8 @@ _081C8446:
 	.align 2, 0
 	thumb_func_end SetListMarginTile
 
-	thumb_func_start sub_081C845C
-sub_081C845C: @ 0x081C845C
+	thumb_func_start PrintCheckPageTrainerName
+PrintCheckPageTrainerName: @ 0x081C845C
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -1486,10 +1486,10 @@ sub_081C845C: @ 0x081C845C
 	ldr r2, [r4, #0x34]
 	adds r1, r6, #0
 	bl _call_via_r2
-	thumb_func_end sub_081C845C
+	thumb_func_end PrintCheckPageTrainerName
 
-	thumb_func_start sub_081C8484
-sub_081C8484: @ 0x081C8484
+	thumb_func_start PrintCheckPageTrainerName_Continue
+PrintCheckPageTrainerName_Continue: @ 0x081C8484
 	ldrh r0, [r4, #8]
 	ldrh r1, [r5]
 	ldrh r2, [r4, #0xa]
@@ -1541,10 +1541,10 @@ sub_081C8484: @ 0x081C8484
 	bx r0
 	.align 2, 0
 _081C84F0: .4byte gPokenavMatchCallUiData_085F15A8
-	thumb_func_end sub_081C8484
+	thumb_func_end PrintCheckPageTrainerName_Continue
 
-	thumb_func_start sub_081C84F4
-sub_081C84F4: @ 0x081C84F4
+	thumb_func_start PrintMatchCallListTrainerName
+PrintMatchCallListTrainerName: @ 0x081C84F4
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
@@ -1558,10 +1558,10 @@ sub_081C84F4: @ 0x081C84F4
 	ldr r2, [r4, #0x34]
 	adds r1, r5, #0
 	bl _call_via_r2
-	thumb_func_end sub_081C84F4
+	thumb_func_end PrintMatchCallListTrainerName
 
-	thumb_func_start sub_081C8510
-sub_081C8510: @ 0x081C8510
+	thumb_func_start PrintMatchCallListTrainerName_Continue
+PrintMatchCallListTrainerName_Continue: @ 0x081C8510
 	ldrb r0, [r4, #8]
 	ldrh r3, [r4, #0xa]
 	lsls r3, r3, #0x14
@@ -1600,7 +1600,7 @@ sub_081C8510: @ 0x081C8510
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C8510
+	thumb_func_end PrintMatchCallListTrainerName_Continue
 
 	thumb_func_start PrintMatchCallFieldNames
 PrintMatchCallFieldNames: @ 0x081C8564
@@ -2134,8 +2134,8 @@ _081C895A:
 	bx r0
 	thumb_func_end InitPokenavListWindowState
 
-	thumb_func_start sub_081C8960
-sub_081C8960: @ 0x081C8960
+	thumb_func_start CopyPokenavListMenuTemplate
+CopyPokenavListMenuTemplate: @ 0x081C8960
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2222,5 +2222,5 @@ _081C8A06:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C8960
+	thumb_func_end CopyPokenavListMenuTemplate
 
