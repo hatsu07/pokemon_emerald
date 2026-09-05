@@ -4999,7 +4999,7 @@ CheckLeftFriendsSecretBase: @ 0x080EBDB8
 	movs r1, #0
 	bl VarSet
 	strb r4, [r6]
-	bl sub_080EF588
+	bl TryPutSecretBaseSecretsOnAir
 	ldr r0, _080EBE20
 	movs r1, #0
 	bl VarSet

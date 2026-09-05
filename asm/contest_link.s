@@ -1370,8 +1370,8 @@ _080FD81C: .4byte 0x02039BCB
 _080FD820: .4byte 0x0202207C
 	thumb_func_end Task_LinkContest_CommunicateRound1Points
 
-	thumb_func_start sub_080FD824
-sub_080FD824: @ 0x080FD824
+	thumb_func_start Task_LinkContest_CommunicateRngJP
+Task_LinkContest_CommunicateRngJP: @ 0x080FD824
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1439,5 +1439,5 @@ _080FD8A2:
 _080FD8A8: .4byte 0x02039BC6
 _080FD8AC: .4byte 0x02039BCB
 _080FD8B0: .4byte 0x0202207C
-	thumb_func_end sub_080FD824
+	thumb_func_end Task_LinkContest_CommunicateRngJP
 

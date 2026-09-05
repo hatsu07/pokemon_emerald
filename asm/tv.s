@@ -5403,8 +5403,8 @@ _080EF580: .4byte 0x00000CAC
 _080EF584: .4byte gGameLanguage
 	thumb_func_end TryPutFrontierTVShowOnAir
 
-	thumb_func_start sub_080EF588
-sub_080EF588: @ 0x080EF588
+	thumb_func_start TryPutSecretBaseSecretsOnAir
+TryPutSecretBaseSecretsOnAir: @ 0x080EF588
 	push {r4, r5, r6, r7, lr}
 	movs r0, #0x26
 	movs r1, #0
@@ -5523,7 +5523,7 @@ _080EF690:
 	bx r0
 	.align 2, 0
 _080EF698: .4byte 0x00001AA9
-	thumb_func_end sub_080EF588
+	thumb_func_end TryPutSecretBaseSecretsOnAir
 
 	thumb_func_start ResolveNumberOneShow
 ResolveNumberOneShow: @ 0x080EF69C

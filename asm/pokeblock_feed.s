@@ -1653,7 +1653,7 @@ _0817A7EA:
 	adds r2, #2
 	adds r0, r5, r2
 	strh r1, [r0]
-	bl sub_0817AA20
+	bl CalculateMonAnimMovement
 	ldrh r0, [r4]
 	strh r0, [r6]
 	bl CalculateMonAnimMovementEnd
@@ -1877,8 +1877,8 @@ _0817AA18: .4byte 0x0000107A
 _0817AA1C: .4byte 0x0000107C
 	thumb_func_end CalculateMonAnimMovementEnd
 
-	thumb_func_start sub_0817AA20
-sub_0817AA20: @ 0x0817AA20
+	thumb_func_start CalculateMonAnimMovement
+CalculateMonAnimMovement: @ 0x0817AA20
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2047,5 +2047,5 @@ _0817AB70:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0817AA20
+	thumb_func_end CalculateMonAnimMovement
 

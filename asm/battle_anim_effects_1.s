@@ -9959,8 +9959,8 @@ _08103C74: .4byte 0x08103C7D
 _08103C78: .4byte 0x080A60A1
 	thumb_func_end AnimTauntFinger_Step1
 
-	thumb_func_start sub_08103C7C
-sub_08103C7C: @ 0x08103C7C
+	thumb_func_start AnimTauntFinger_Step2
+AnimTauntFinger_Step2: @ 0x08103C7C
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x30]
@@ -9975,5 +9975,5 @@ sub_08103C7C: @ 0x08103C7C
 _08103C94:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_08103C7C
+	thumb_func_end AnimTauntFinger_Step2
 

@@ -158,7 +158,7 @@ _081A8848: .4byte 0x03005AEC
 _081A884C:
 	mov r0, r8
 	adds r1, r5, #0
-	bl sub_081A8B14
+	bl TurnUnsavedRotatingTileObject
 _081A8854:
 	mov r0, r8
 	adds r0, #1

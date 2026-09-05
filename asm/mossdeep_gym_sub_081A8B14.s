@@ -4,8 +4,8 @@
 .syntax unified
 
 
-	thumb_func_start sub_081A8B14
-sub_081A8B14: @ 0x081A8B14
+	thumb_func_start TurnUnsavedRotatingTileObject
+TurnUnsavedRotatingTileObject: @ 0x081A8B14
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -137,6 +137,6 @@ _081A8BF6:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081A8B14
+	thumb_func_end TurnUnsavedRotatingTileObject
 
 
