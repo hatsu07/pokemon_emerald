@@ -4,8 +4,8 @@
 .syntax unified
 
 
-	thumb_func_start sub_081525AC
-sub_081525AC: @ 0x081525AC
+	thumb_func_start ConfettiUtil_Remove
+ConfettiUtil_Remove: @ 0x081525AC
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -68,4 +68,4 @@ _08152618:
 _08152620: .4byte 0xFFFFFE00
 _08152624: .4byte 0x03002598
 _08152628: .4byte gDummyOamData
-	thumb_func_end sub_081525AC
+	thumb_func_end ConfettiUtil_Remove

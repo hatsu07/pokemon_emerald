@@ -812,7 +812,7 @@ _081C96E4:
 	beq _081C975C
 	b _081C9768
 _081C96EE:
-	bl sub_081C9070
+	bl GetHelpBarTextId
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	bl PrintHelpBarText

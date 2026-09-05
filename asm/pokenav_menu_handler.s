@@ -899,8 +899,8 @@ GetCurrentMenuItemId: @ 0x081C9060
 	.align 2, 0
 	thumb_func_end GetCurrentMenuItemId
 
-	thumb_func_start sub_081C9070
-sub_081C9070: @ 0x081C9070
+	thumb_func_start GetHelpBarTextId
+GetHelpBarTextId: @ 0x081C9070
 	push {lr}
 	movs r0, #1
 	bl GetSubstructPtr
@@ -908,4 +908,4 @@ sub_081C9070: @ 0x081C9070
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C9070
+	thumb_func_end GetHelpBarTextId

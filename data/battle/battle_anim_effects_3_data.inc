@@ -3,7 +3,7 @@
 	@ analyzed canonical ROM range 0x085AD1A8-0x085AD1BF
 sSpriteTemplate_085AD1A8: @ 0x085AD1A8
 	rodata_sprite_template 0x27F9, 0x27F9, gOamData_AffineOff_ObjNormal_8x8, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimMiniTwinklingStar
-	@ pret/pokeemerald-jp direct xref for 0x085AD1C0: battle_anim_effects_3.s: sub_0815B598
+	@ pret/pokeemerald-jp direct xref for 0x085AD1C0: battle_anim_effects_3.s: AnimTask_SpitUpDeformMon
 	.globl gBattleAnimEffects3Data_085AD1C0
 gBattleAnimEffects3Data_085AD1C0: @ 0x085AD1C0
 	@ analyzed canonical ROM range 0x085AD1C0-0x085AD1E7

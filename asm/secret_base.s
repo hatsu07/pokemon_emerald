@@ -2450,8 +2450,8 @@ _080EAA44: .4byte 0x03006050
 _080EAA48: .4byte 0x08568B28
 	thumb_func_end BuildRegistryMenuItems
 
-	thumb_func_start sub_080EAA4C
-sub_080EAA4C: @ 0x080EAA4C
+	thumb_func_start RegistryMenu_OnCursorMove_JP
+RegistryMenu_OnCursorMove_JP: @ 0x080EAA4C
 	push {lr}
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -2462,7 +2462,7 @@ sub_080EAA4C: @ 0x080EAA4C
 _080EAA5C:
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080EAA4C
+	thumb_func_end RegistryMenu_OnCursorMove_JP
 
 	thumb_func_start FinalizeRegistryMenu
 FinalizeRegistryMenu: @ 0x080EAA60

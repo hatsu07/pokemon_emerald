@@ -674,8 +674,8 @@ AnimTask_FreeHealthboxPalsForLevelUp: @ 0x081707D0
 _081707EC: .4byte 0x020380D6
 	thumb_func_end AnimTask_FreeHealthboxPalsForLevelUp
 
-	thumb_func_start sub_081707F0
-sub_081707F0: @ 0x081707F0
+	thumb_func_start AnimTask_FlashHealthboxOnLevelUp
+AnimTask_FlashHealthboxOnLevelUp: @ 0x081707F0
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _08170810
@@ -695,7 +695,7 @@ sub_081707F0: @ 0x081707F0
 _08170810: .4byte 0x03005B60
 _08170814: .4byte 0x020380BE
 _08170818: .4byte 0x0817081D
-	thumb_func_end sub_081707F0
+	thumb_func_end AnimTask_FlashHealthboxOnLevelUp
 
 	thumb_func_start AnimTask_FlashHealthboxOnLevelUp_Step
 AnimTask_FlashHealthboxOnLevelUp_Step: @ 0x0817081C

@@ -3796,7 +3796,7 @@ UpdateDomeConfetti: @ 0x081751F8
 	subs r1, #1
 	strh r1, [r0, #0x26]
 	ldrb r0, [r5, #0x16]
-	bl sub_081525AC
+	bl ConfettiUtil_Remove
 	b _0817525C
 	.align 2, 0
 _08175224: .4byte 0x03005B60

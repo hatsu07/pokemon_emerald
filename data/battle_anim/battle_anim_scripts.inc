@@ -7522,7 +7522,7 @@ Move_STOCKPILE:
 	ba_loadspritegfx 0x27FB
 	ba_playsewithpan 0x008C, SOUND_PAN_ATTACKER
 	ba_createvisualtask AnimTask_BlendColorCycle, 2, 2, 8, 1, 0, 12, 0x7FFF
-	ba_createvisualtask sub_0815B598, 5
+	ba_createvisualtask AnimTask_SpitUpDeformMon, 5
 	ba_call BattleAnimScript_08282EF9
 	ba_call BattleAnimScript_08282EF9
 	ba_waitforvisualfinish
@@ -9949,7 +9949,7 @@ BattleAnimScript_08286B6A: @ 0x08286B6A
 	ba_playsewithpan 0x005B, 0x00
 	ba_createvisualtask AnimTask_LoadHealthboxPalsForLevelUp, 2
 	ba_delay 0
-	ba_createvisualtask sub_081707F0, 5, 0, 0
+	ba_createvisualtask AnimTask_FlashHealthboxOnLevelUp, 5, 0, 0
 	ba_waitforvisualfinish
 	ba_createvisualtask AnimTask_FreeHealthboxPalsForLevelUp, 2
 	ba_end

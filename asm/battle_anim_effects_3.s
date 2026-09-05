@@ -2842,8 +2842,8 @@ _0815B590:
 _0815B594: .4byte 0x0000FFFF
 	thumb_func_end AnimMiniTwinklingStar_Step
 
-	thumb_func_start sub_0815B598
-sub_0815B598: @ 0x0815B598
+	thumb_func_start AnimTask_SpitUpDeformMon
+AnimTask_SpitUpDeformMon: @ 0x0815B598
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2884,7 +2884,7 @@ _0815B5EA:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0815B598
+	thumb_func_end AnimTask_SpitUpDeformMon
 
 	thumb_func_start AnimTask_StrongFrustrationGrowAndShrink
 AnimTask_StrongFrustrationGrowAndShrink: @ 0x0815B5F0
