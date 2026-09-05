@@ -861,3 +861,52 @@ void ChooseBoxMenu_MoveLeft(void)
         (gEwram_JP_020399A4->curBox == 0 ? 13 : gEwram_JP_020399A4->curBox - 1);
     PrintChooseBoxMenuInfo();
 }
+
+u16 GetSpriteTileStartByTag(u16 tag);
+void RenderFrontierPassTextToTiles(const u8 *text, void *dest, u32 size, u8 fontId, u8 fg, u8 bg, void *buffer);
+void LoadOam(void);
+void ProcessSpriteCopyRequests(void);
+void UnkUtil_Run(void);
+void TransferPlttBuffer(void);
+void SetGpuReg(u8 regOffset, u16 value);
+void RunTasks(void);
+void do_scheduled_bg_tilemap_copies_to_vram(void);
+void ScrollBackground(void);
+void UpdateCloseBoxButtonFlash(void);
+void AnimateSprites(void);
+void BuildOamBuffer(void);
+void ResetTasks(void);
+void *Alloc(u32 size);
+u8 StorageGetCurrentBox(void);
+void Cb_InitPSS(u8 taskId);
+
+#define STORAGE_CHOOSE_RAW ((u8 *)gEwram_JP_020399A4)
+#define STORAGE_CHOOSE_TEXT (STORAGE_CHOOSE_RAW + 0x228)
+#define STORAGE_PSS_DATA (*(u8 **)0x020399A8)
+#define STORAGE_PSS_MODE (*(u8 *)0x020399AD)
+#define STORAGE_PSS_CURRENT_BOX (*(u8 *)0x020399B0)
+#define STORAGE_PSS_HALFWORD (*(u16 *)0x020399B2)
+
+
+void PrintChooseBoxMenuInfo(void)
+{
+    u8 count;
+    u8 *dst;
+
+    count = CountMonsInBox(gEwram_JP_020399A4->curBox);
+    dst = StringCopy(STORAGE_CHOOSE_TEXT, GetBoxNamePtr(gEwram_JP_020399A4->curBox));
+    while (dst < STORAGE_CHOOSE_RAW + 0x230)
+        *dst++ = 0;
+    *dst = 0xFF;
+
+    RenderChooseBoxMenuInfoToTiles(STORAGE_CHOOSE_TEXT, 0, 1);
+    ConvertIntToDecimalStringN(STORAGE_CHOOSE_TEXT, count, 1, 2);
+    RenderChooseBoxMenuInfoToTiles(STORAGE_CHOOSE_TEXT, 3, 3);
+}
+
+#undef STORAGE_CHOOSE_RAW
+#undef STORAGE_CHOOSE_TEXT
+#undef STORAGE_PSS_DATA
+#undef STORAGE_PSS_MODE
+#undef STORAGE_PSS_CURRENT_BOX
+#undef STORAGE_PSS_HALFWORD
