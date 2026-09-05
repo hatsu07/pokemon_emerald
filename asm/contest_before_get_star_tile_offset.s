@@ -6888,13 +6888,13 @@ PrintContestantTrainerName: @ 0x080DA6F8
 	lsls r2, r2, #0x14
 	adds r1, r1, r2
 	lsrs r1, r1, #0x18
-	bl sub_080DA710
+	bl PrintContestantTrainerNameWithColor
 	pop {r0}
 	bx r0
 	thumb_func_end PrintContestantTrainerName
 
-	thumb_func_start sub_080DA710
-sub_080DA710: @ 0x080DA710
+	thumb_func_start PrintContestantTrainerNameWithColor
+PrintContestantTrainerNameWithColor: @ 0x080DA710
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -6917,7 +6917,7 @@ sub_080DA710: @ 0x080DA710
 _080DA738: .4byte 0x02039AA2
 _080DA73C: .4byte 0x02039BC6
 _080DA740: .4byte 0x02022AE0
-	thumb_func_end sub_080DA710
+	thumb_func_end PrintContestantTrainerNameWithColor
 
 	thumb_func_start CalculateContestantRound1Points
 CalculateContestantRound1Points: @ 0x080DA744

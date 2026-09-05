@@ -1419,7 +1419,7 @@ StartSendingKeysToLink: @ 0x08009AB0
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08009ABE
-	bl sub_0800F2C4
+	bl StartSendingKeysToRfu
 _08009ABE:
 	ldr r1, _08009ACC
 	ldr r0, _08009AD0

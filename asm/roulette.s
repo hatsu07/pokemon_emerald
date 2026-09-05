@@ -826,8 +826,8 @@ _08140A28: .4byte 0x08262DA3
 _08140A2C: .4byte 0x08595FC4
 	thumb_func_end Task_AskKeepPlaying
 
-	thumb_func_start sub_08140A30
-sub_08140A30: @ 0x08140A30
+	thumb_func_start Task_ContinuePlaying
+Task_ContinuePlaying: @ 0x08140A30
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -848,7 +848,7 @@ sub_08140A30: @ 0x08140A30
 	.align 2, 0
 _08140A54: .4byte 0x03005B60
 _08140A58: .4byte 0x08140C99
-	thumb_func_end sub_08140A30
+	thumb_func_end Task_ContinuePlaying
 
 	thumb_func_start Task_StopPlaying
 Task_StopPlaying: @ 0x08140A5C

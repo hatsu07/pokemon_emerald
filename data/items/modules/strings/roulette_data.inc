@@ -194,7 +194,7 @@ gText_Rom_595FB4: @ 0x08595FB4
 	.space 0x3, 0x00
 	.4byte Task_AcceptMinBet
 	.4byte Task_DeclineMinBet
-	.4byte sub_08140A30
+	.4byte Task_ContinuePlaying
 	.4byte Task_StopPlaying
 	@ pret/pokeemerald-jp direct xref for 0x08595FCC: roulette.s: InitRouletteTableData
 	.globl gRouletteData_08595FCC

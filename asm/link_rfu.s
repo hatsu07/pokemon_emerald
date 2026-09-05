@@ -7509,8 +7509,8 @@ _0800F2BC: .4byte 0x030050A0
 _0800F2C0: .4byte 0x0800F255
 	thumb_func_end IsSendingKeysToRfu
 
-	thumb_func_start sub_0800F2C4
-sub_0800F2C4: @ 0x0800F2C4
+	thumb_func_start StartSendingKeysToRfu
+StartSendingKeysToRfu: @ 0x0800F2C4
 	push {r4, lr}
 	ldr r4, _0800F2E4
 	ldr r0, [r4]
@@ -7533,7 +7533,7 @@ _0800F2E8: .4byte 0x082C053C
 _0800F2EC: .4byte 0x000005E6
 _0800F2F0: .4byte 0x082C0544
 _0800F2F4: .4byte 0x0800F255
-	thumb_func_end sub_0800F2C4
+	thumb_func_end StartSendingKeysToRfu
 
 	thumb_func_start Rfu_set_zero
 Rfu_set_zero: @ 0x0800F2F8
@@ -13431,8 +13431,8 @@ _08011FA4: .4byte 0x082C05C7
 _08011FA8: .4byte 0x082C05D7
 	thumb_func_end Debug_PrintStatus
 
-	thumb_func_start sub_08011FAC
-sub_08011FAC: @ 0x08011FAC
+	thumb_func_start GetRfuSendQueueLength
+GetRfuSendQueueLength: @ 0x08011FAC
 	ldr r0, _08011FB8
 	ldr r1, _08011FBC
 	adds r0, r0, r1
@@ -13441,7 +13441,7 @@ sub_08011FAC: @ 0x08011FAC
 	.align 2, 0
 _08011FB8: .4byte 0x030050A0
 _08011FBC: .4byte 0x000008D2
-	thumb_func_end sub_08011FAC
+	thumb_func_end GetRfuSendQueueLength
 
 	thumb_func_start sub_08011FC0
 sub_08011FC0: @ 0x08011FC0
