@@ -498,7 +498,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x0E6, GetLeadMonFriendshipScore
 	script_special_handler 0x0E7, CallFrontierUtilFunc
 	script_special_handler 0x0E8, CallBattleTowerFunc
-	script_special_handler 0x0E9, sub_0818E608
+	script_special_handler 0x0E9, CallLilycoveLadyFunction
 	script_special_handler 0x0EA, CallBattlePalaceFunction
 	script_special_handler 0x0EB, CopyEReaderTrainerGreeting
 	script_special_handler 0x0EC, DoSpecialTrainerBattle

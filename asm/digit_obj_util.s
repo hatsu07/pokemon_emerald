@@ -1343,13 +1343,13 @@ _08035498: .4byte 0x020205AC
 _0803549C: .4byte 0x080354A1
 	thumb_func_end UnusedBattleInit
 
-	thumb_func_start sub_080354A0
-sub_080354A0: @ 0x080354A0
+	thumb_func_start CB2_UnusedBattleInit
+CB2_UnusedBattleInit: @ 0x080354A0
 	push {lr}
 	bl AnimateSprites
 	bl BuildOamBuffer
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_080354A0
+	thumb_func_end CB2_UnusedBattleInit
 

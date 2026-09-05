@@ -2058,8 +2058,8 @@ _0818E600: .4byte 0x03005AEC
 _0818E604: .4byte 0x00003B58
 	thumb_func_end LilycoveLadyGetContestLadyCategory
 
-	thumb_func_start sub_0818E608
-sub_0818E608: @ 0x0818E608
+	thumb_func_start CallLilycoveLadyFunction
+CallLilycoveLadyFunction: @ 0x0818E608
 	push {lr}
 	ldr r1, _0818E620
 	ldr r0, _0818E624
@@ -2075,4 +2075,4 @@ sub_0818E608: @ 0x0818E608
 	.align 2, 0
 _0818E620: .4byte 0x085D5B0C
 _0818E624: .4byte 0x02037280
-	thumb_func_end sub_0818E608
+	thumb_func_end CallLilycoveLadyFunction

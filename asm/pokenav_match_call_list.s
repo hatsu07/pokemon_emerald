@@ -157,13 +157,13 @@ _081CA3A0:
 	.align 2, 0
 	thumb_func_end CB2_HandleMatchCallInput
 
-	thumb_func_start sub_081CA3A8
-sub_081CA3A8: @ 0x081CA3A8
+	thumb_func_start GetExitMatchCallMenuId
+GetExitMatchCallMenuId: @ 0x081CA3A8
 	ldr r0, _081CA3AC
 	bx lr
 	.align 2, 0
 _081CA3AC: .4byte 0x000186A4
-	thumb_func_end sub_081CA3A8
+	thumb_func_end GetExitMatchCallMenuId
 
 	thumb_func_start CB2_HandleMatchCallOptionsInput
 CB2_HandleMatchCallOptionsInput: @ 0x081CA3B0
@@ -227,7 +227,7 @@ _081CA410:
 _081CA41E:
 	ldr r0, _081CA430
 	str r0, [r4, #0x18]
-	bl sub_081CA974
+	bl ShouldDoNearbyMessage
 	cmp r0, #0
 	beq _081CA434
 	movs r0, #9
@@ -789,8 +789,8 @@ _081CA7EC:
 	.align 2, 0
 	thumb_func_end GetMatchCallOptionId
 
-	thumb_func_start sub_081CA7F4
-sub_081CA7F4: @ 0x081CA7F4
+	thumb_func_start BufferMatchCallNameAndDesc
+BufferMatchCallNameAndDesc: @ 0x081CA7F4
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -847,7 +847,7 @@ _081CA864:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CA7F4
+	thumb_func_end BufferMatchCallNameAndDesc
 
 	thumb_func_start GetMatchTableMapSectionId
 GetMatchTableMapSectionId: @ 0x081CA86C
@@ -1003,8 +1003,8 @@ _081CA96C:
 	.align 2, 0
 	thumb_func_end HasRematchEntry
 
-	thumb_func_start sub_081CA974
-sub_081CA974: @ 0x081CA974
+	thumb_func_start ShouldDoNearbyMessage
+ShouldDoNearbyMessage: @ 0x081CA974
 	push {r4, lr}
 	movs r0, #5
 	bl GetSubstructPtr
@@ -1071,5 +1071,5 @@ _081CA9FE:
 	pop {r4}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081CA974
+	thumb_func_end ShouldDoNearbyMessage
 

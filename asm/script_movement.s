@@ -524,7 +524,7 @@ _080D2F0C:
 	adds r0, r7, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_080D2F44
+	bl ScriptMovement_TakeStep
 _080D2F30:
 	adds r0, r5, #1
 	lsls r0, r0, #0x18
@@ -538,8 +538,8 @@ _080D2F30:
 	.align 2, 0
 	thumb_func_end ScriptMovement_MoveObjects
 
-	thumb_func_start sub_080D2F44
-sub_080D2F44: @ 0x080D2F44
+	thumb_func_start ScriptMovement_TakeStep
+ScriptMovement_TakeStep: @ 0x080D2F44
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -594,5 +594,5 @@ _080D2FAE:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080D2F44
+	thumb_func_end ScriptMovement_TakeStep
 
