@@ -1,7 +1,7 @@
 	.include "data/generated/event_scripts/parts/core/preamble/data.inc"
 	.include "data/generated/event_scripts/core/script_engine/script_engine_table.inc"
 	.include "data/generated/event_scripts/maps/SlateportCity/text.inc"
-	.include "data/generated/event_scripts/parts/core/preamble/gunknown_81dddf3.inc"
+	.include "data/generated/event_scripts/parts/core/preamble/wally_pokenav_call_registration.inc"
 	.include "data/generated/event_scripts/maps/MauvilleCity/text.inc"
 	.include "data/generated/event_scripts/maps/RustboroCity/text.inc"
 	.include "data/generated/event_scripts/maps/FortreeCity/text.inc"

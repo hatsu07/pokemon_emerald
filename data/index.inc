@@ -180,7 +180,7 @@
 
 	.include "data/wild_encounters/wild_encounters.inc"
 
-	.include "data/menus/menu_text_src_main_menu_gunknown_852d9f4.inc"
+	.include "data/menus/main_menu_and_battle_pike_data.inc"
 	.include "data/menus/modules/wild_encounter/wild_encounter_declarations.inc"
 	.include "data/menus/modules/field_effect/field_effect_data.inc"
 	.set .L__inc_fragment_select_8940a0d08f69, 1
@@ -821,10 +821,10 @@
 	.include "data/battle/pokenav_match_call_gfx_data.inc"
 	.include "data/battle/menu_specialized_data.inc"
 	.include "data/battle/easy_chat_group_trainer_data.inc"
-	.include "data/battle/pokenav_unk_4_data.inc"
+	.include "data/battle/pokenav_number_suffix_text.inc"
 	.include "data/battle/easy_chat_group_events_data.inc"
-	.include "data/battle/pokenav_unk_10_data.inc"
-	.include "data/pokemon/modules/pokenav_match_call_gfx/pokenav_unk_4_data.inc"
+	.include "data/battle/pokenav_mon_info_text.inc"
+	.include "data/pokemon/modules/pokenav_match_call_gfx/pokenav_match_call_option_text.inc"
 	.include "data/text/modules/pokenav_ribbons_summary/rom_5_cb821_text.inc"
 	.include "data/text/modules/strings/rom_5_cb877_text.inc"
 	.include "data/text/modules/strings/rom_5_cb88_e_text.inc"
@@ -966,7 +966,7 @@
 	.include "data/menus/modules/strings/rom_5_dd42_f_text.inc"
 	.include "data/battle/modules/strings/frontier_util_data.inc"
 	.include "data/menus/modules/frontier_util/frontier_util_data.inc"
-	.include "data/menus/menu_text_menus_menu_text_gunknown_85dd794.inc"
+	.include "data/menus/battle_frontier_facility_data.inc"
 	.include "data/menus/modules/data/abilities/rom_5_ddc4_d_text.inc"
 	.include "data/menus/item_icon_table_data.inc"
 		.include "data/menus/modules/party_menu/party_menu_data.inc"
