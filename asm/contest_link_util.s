@@ -210,7 +210,7 @@ _081D9958:
 	ldrb r0, [r0]
 	adds r1, r2, #0
 	adds r2, r4, #0
-	bl sub_080DA460
+	bl SetLinkAIContestants
 _081D9964:
 	mov r0, sb
 	bl LinkContest_GetLeaderIndex

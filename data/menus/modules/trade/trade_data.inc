@@ -3851,7 +3851,7 @@ gTradeData_08300A8A: @ 0x08300A8A
 	.byte 0xFF, 0xFC, 0x01, 0x01, 0xFC, 0x02, 0x00, 0xFC, 0x03, 0x02, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x08300A95: daycare.s: AppendGenderSymbol
 .elseif .L__inc_fragment_select_826ea214a185 == 2
-	@ asm/trade.s:5088 sub_0807946C
+	@ asm/trade.s:5088 GetMonNicknameWidth
 	.globl gText_Rom_300AA0
 gText_Rom_300AA0: @ 0x08300AA0
 	.string "/{EOS}"
@@ -3862,7 +3862,7 @@ gText_Rom_300AA0: @ 0x08300AA0
 	.space 0x2 - (. - gText_Rom_300AA0)
 	.endif
 
-	@ asm/trade.s:5098 sub_0807946C
+	@ asm/trade.s:5098 GetMonNicknameWidth
 	.globl gText_Rom_300AA2
 gText_Rom_300AA2: @ 0x08300AA2
 	.string "Lv{EOS}"

@@ -741,7 +741,7 @@ gMatchCallGeneralTopics: @ 0x085D74B0
 	.if (. - gMatchCallGeneralTopics) != (6 * 4)
 	.error "Match Call general topic table has the wrong size"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085D74C8: match_call.s: LoadMatchCallWindowGfx, sub_08196D78
+	@ pret/pokeemerald-jp direct xref for 0x085D74C8: match_call.s: LoadMatchCallWindowGfx, MatchCall_LoadWindowTilesAndPalette
 	.globl gMatchCallData_085D74C8
 gMatchCallData_085D74C8: @ 0x085D74C8
 	@ analyzed canonical ROM range 0x085D74C8-0x085D74E7
@@ -749,7 +749,7 @@ gMatchCallData_085D74C8: @ 0x085D74C8
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x00, 0x00, 0xFF, 0x7F, 0x00, 0x00, 0x18, 0x67, 0x64, 0x4B, 0xAD, 0x5B, 0xF6, 0x6B, 0x1A, 0x7F
 	.byte 0x9D, 0x7F, 0xFF, 0x5A, 0x7F, 0x6B, 0x57, 0x02, 0xBD, 0x73, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085D74E8: match_call.s: LoadMatchCallWindowGfx, sub_08196D78
+	@ pret/pokeemerald-jp direct xref for 0x085D74E8: match_call.s: LoadMatchCallWindowGfx, MatchCall_LoadWindowTilesAndPalette
 	.globl gMatchCallData_085D74E8
 gMatchCallData_085D74E8: @ 0x085D74E8
 	@ analyzed canonical ROM range 0x085D74E8-0x085D75E7

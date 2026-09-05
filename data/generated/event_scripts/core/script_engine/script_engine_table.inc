@@ -384,9 +384,9 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x074, IsDecorationCategoryFull
 	script_special_handler 0x075, CreateAvailableDecorationsMenu
 	script_special_handler 0x076, ScrSpecial_TraderDoDecorationTrade
-	script_special_handler 0x077, sub_080FA300
+	script_special_handler 0x077, GetSeedotSizeRecordInfo
 	script_special_handler 0x078, CompareSeedotSize
-	script_special_handler 0x079, sub_080FA358
+	script_special_handler 0x079, GetLotadSizeRecordInfo
 	script_special_handler 0x07A, CompareLotadSize
 	script_special_handler 0x07B, TV_PutNameRaterShowOnTheAirIfNicknameChanged
 	script_special_handler 0x07C, TV_CopyNicknameToStringVar1AndEnsureTerminated

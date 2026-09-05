@@ -13,7 +13,7 @@ gMailData_0857AEC0: @ 0x0857AEC0
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
 	.2byte 0x0300, 0x1804, 0x0F0A, 0x0001, 0x0F00, 0x0D0F, 0x0F03, 0x00F2
 	.2byte 0x00FF, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x0857AED8: mail.s: sub_08121B64
+	@ pret/pokeemerald-jp direct xref for 0x0857AED8: mail.s: PrintMailText
 	.globl gMailData_0857AED8
 gMailData_0857AED8: @ 0x0857AED8
 	@ analyzed canonical ROM range 0x0857AED8-0x0857AEDB

@@ -410,8 +410,8 @@ GetMonSizeHash: @ 0x080FA058
 	bx r1
 	thumb_func_end GetMonSizeHash
 
-	thumb_func_start sub_080FA0FC
-sub_080FA0FC: @ 0x080FA0FC
+	thumb_func_start TranslateBigMonSizeTableIndex
+TranslateBigMonSizeTableIndex: @ 0x080FA0FC
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
@@ -439,7 +439,7 @@ _080FA11C:
 _080FA128:
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080FA0FC
+	thumb_func_end TranslateBigMonSizeTableIndex
 
 	thumb_func_start GetMonSize
 GetMonSize: @ 0x080FA12C
@@ -458,7 +458,7 @@ GetMonSize: @ 0x080FA12C
 	lsls r0, r0, #0x10
 	lsrs r7, r0, #0x10
 	adds r0, r6, #0
-	bl sub_080FA0FC
+	bl TranslateBigMonSizeTableIndex
 	lsls r0, r0, #0x18
 	ldr r1, _080FA19C
 	lsrs r0, r0, #0x15
@@ -496,8 +496,8 @@ GetMonSize: @ 0x080FA12C
 _080FA19C: .4byte 0x085694D0
 	thumb_func_end GetMonSize
 
-	thumb_func_start sub_080FA1A0
-sub_080FA1A0: @ 0x080FA1A0
+	thumb_func_start FormatMonSizeRecord
+FormatMonSizeRecord: @ 0x080FA1A0
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -531,10 +531,10 @@ sub_080FA1A0: @ 0x080FA1A0
 	bx r0
 	.align 2, 0
 _080FA1EC: .4byte 0x08569550
-	thumb_func_end sub_080FA1A0
+	thumb_func_end FormatMonSizeRecord
 
-	thumb_func_start sub_080FA1F0
-sub_080FA1F0: @ 0x080FA1F0
+	thumb_func_start CompareMonSize
+CompareMonSize: @ 0x080FA1F0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r1, #0
@@ -585,7 +585,7 @@ _080FA238:
 	adds r4, r0, #0
 	ldr r0, _080FA270
 	adds r1, r5, #0
-	bl sub_080FA1A0
+	bl FormatMonSizeRecord
 	cmp r5, r4
 	bls _080FA274
 	mov r0, sp
@@ -603,10 +603,10 @@ _080FA276:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_080FA1F0
+	thumb_func_end CompareMonSize
 
-	thumb_func_start sub_080FA280
-sub_080FA280: @ 0x080FA280
+	thumb_func_start GetMonSizeRecordInfo
+GetMonSizeRecordInfo: @ 0x080FA280
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -617,7 +617,7 @@ sub_080FA280: @ 0x080FA280
 	bl GetMonSize
 	adds r1, r0, #0
 	ldr r0, _080FA2C0
-	bl sub_080FA1A0
+	bl FormatMonSizeRecord
 	ldr r0, _080FA2C4
 	lsls r1, r4, #1
 	adds r1, r1, r4
@@ -652,7 +652,7 @@ _080FA2DE:
 	.align 2, 0
 _080FA2E4: .4byte 0x02021C54
 _080FA2E8: .4byte 0x03005AF0
-	thumb_func_end sub_080FA280
+	thumb_func_end GetMonSizeRecordInfo
 
 	thumb_func_start InitSeedotSizeRecord
 InitSeedotSizeRecord: @ 0x080FA2EC
@@ -667,20 +667,20 @@ InitSeedotSizeRecord: @ 0x080FA2EC
 _080FA2FC: .4byte 0x00004047
 	thumb_func_end InitSeedotSizeRecord
 
-	thumb_func_start sub_080FA300
-sub_080FA300: @ 0x080FA300
+	thumb_func_start GetSeedotSizeRecordInfo
+GetSeedotSizeRecordInfo: @ 0x080FA300
 	push {lr}
 	ldr r0, _080FA318
 	bl GetVarPointer
 	adds r1, r0, #0
 	movs r0, #0x95
 	lsls r0, r0, #1
-	bl sub_080FA280
+	bl GetMonSizeRecordInfo
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080FA318: .4byte 0x00004047
-	thumb_func_end sub_080FA300
+	thumb_func_end GetSeedotSizeRecordInfo
 
 	thumb_func_start CompareSeedotSize
 CompareSeedotSize: @ 0x080FA31C
@@ -691,7 +691,7 @@ CompareSeedotSize: @ 0x080FA31C
 	ldr r4, _080FA340
 	movs r0, #0x95
 	lsls r0, r0, #1
-	bl sub_080FA1F0
+	bl CompareMonSize
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4]
@@ -716,20 +716,20 @@ InitLotadSizeRecord: @ 0x080FA344
 _080FA354: .4byte 0x0000404F
 	thumb_func_end InitLotadSizeRecord
 
-	thumb_func_start sub_080FA358
-sub_080FA358: @ 0x080FA358
+	thumb_func_start GetLotadSizeRecordInfo
+GetLotadSizeRecordInfo: @ 0x080FA358
 	push {lr}
 	ldr r0, _080FA36C
 	bl GetVarPointer
 	adds r1, r0, #0
 	ldr r0, _080FA370
-	bl sub_080FA280
+	bl GetMonSizeRecordInfo
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080FA36C: .4byte 0x0000404F
 _080FA370: .4byte 0x00000127
-	thumb_func_end sub_080FA358
+	thumb_func_end GetLotadSizeRecordInfo
 
 	thumb_func_start CompareLotadSize
 CompareLotadSize: @ 0x080FA374
@@ -739,7 +739,7 @@ CompareLotadSize: @ 0x080FA374
 	adds r1, r0, #0
 	ldr r4, _080FA398
 	ldr r0, _080FA39C
-	bl sub_080FA1F0
+	bl CompareMonSize
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	strh r0, [r4]

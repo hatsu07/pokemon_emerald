@@ -2540,7 +2540,7 @@ _081C5B20:
 	movs r2, #0
 	movs r3, #2
 	bl PrintOnWindow_Font1
-	bl sub_081C5C30
+	bl ShowNumToToss
 	adds r0, r7, #0
 	subs r0, #8
 	adds r0, r6, r0
@@ -2641,8 +2641,8 @@ DontTossItem: @ 0x081C5BFC
 _081C5C2C: .4byte 0x03005B68
 	thumb_func_end DontTossItem
 
-	thumb_func_start sub_081C5C30
-sub_081C5C30: @ 0x081C5C30
+	thumb_func_start ShowNumToToss
+ShowNumToToss: @ 0x081C5C30
 	push {r4, lr}
 	sub sp, #0xc
 	ldr r0, _081C5C70
@@ -2674,10 +2674,10 @@ sub_081C5C30: @ 0x081C5C30
 _081C5C70: .4byte 0x02021C40
 _081C5C74: .4byte 0x02021C7C
 _081C5C78: .4byte 0x085C943C
-	thumb_func_end sub_081C5C30
+	thumb_func_end ShowNumToToss
 
-	thumb_func_start sub_081C5C7C
-sub_081C5C7C: @ 0x081C5C7C
+	thumb_func_start UpdateNumToToss
+UpdateNumToToss: @ 0x081C5C7C
 	push {r4, lr}
 	sub sp, #0xc
 	adds r1, r0, #0
@@ -2709,7 +2709,7 @@ sub_081C5C7C: @ 0x081C5C7C
 _081C5CB8: .4byte 0x02021C40
 _081C5CBC: .4byte 0x02021C7C
 _081C5CC0: .4byte 0x085C943C
-	thumb_func_end sub_081C5C7C
+	thumb_func_end UpdateNumToToss
 
 	thumb_func_start sub_081C5CC4
 sub_081C5CC4: @ 0x081C5CC4
@@ -2732,7 +2732,7 @@ sub_081C5CC4: @ 0x081C5CC4
 	bne _081C5CF8
 	movs r1, #0x10
 	ldrsh r0, [r4, r1]
-	bl sub_081C5C7C
+	bl UpdateNumToToss
 	b _081C5D54
 	.align 2, 0
 _081C5CF4: .4byte 0x03005B68
@@ -3157,7 +3157,7 @@ Task_BeginItemSwap: @ 0x081C5FDC
 	bl PrintSelectorArrow
 	mov r2, r8
 	ldrb r0, [r2, #2]
-	bl sub_081C680C
+	bl UpdateSwapLinePos
 	movs r0, #8
 	rsbs r0, r0, #0
 	add sb, r0
@@ -3230,7 +3230,7 @@ _081C6110:
 	bl SetSwapLineInvisibility
 	subs r4, #8
 	ldrb r0, [r4, #6]
-	bl sub_081C680C
+	bl UpdateSwapLinePos
 	movs r0, #2
 	rsbs r0, r0, #0
 	cmp r6, r0
@@ -4094,8 +4094,8 @@ _081C6804: .4byte 0x0203CBF8
 _081C6808: .4byte 0x00000807
 	thumb_func_end SetSwapLineInvisibility
 
-	thumb_func_start sub_081C680C
-sub_081C680C: @ 0x081C680C
+	thumb_func_start UpdateSwapLinePos
+UpdateSwapLinePos: @ 0x081C680C
 	push {lr}
 	adds r3, r0, #0
 	lsls r3, r3, #0x18
@@ -4116,5 +4116,5 @@ sub_081C680C: @ 0x081C680C
 	.align 2, 0
 _081C6830: .4byte 0x0203CBF8
 _081C6834: .4byte 0x00000807
-	thumb_func_end sub_081C680C
+	thumb_func_end UpdateSwapLinePos
 

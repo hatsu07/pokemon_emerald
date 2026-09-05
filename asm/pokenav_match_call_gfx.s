@@ -1755,7 +1755,7 @@ LoadCallWindowAndFade: @ 0x081CB780
 	ldrh r0, [r4, #0x14]
 	movs r1, #1
 	movs r2, #4
-	bl sub_08196D78
+	bl MatchCall_LoadWindowTilesAndPalette
 	bl FadeToBlackExceptPrimary
 	pop {r4}
 	pop {r0}
@@ -1771,7 +1771,7 @@ DrawMsgBoxForMatchCallMsg: @ 0x081CB7A4
 	ldrh r0, [r4, #0x14]
 	movs r1, #1
 	movs r2, #4
-	bl sub_08196D78
+	bl MatchCall_LoadWindowTilesAndPalette
 	ldrh r0, [r4, #0x14]
 	movs r1, #1
 	movs r2, #4

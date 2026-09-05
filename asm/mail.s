@@ -462,7 +462,7 @@ _0812194C: .4byte 0x02039E00
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08121A44
-	bl sub_08121B64
+	bl PrintMailText
 	bl RunTextPrinters
 	b _08121A44
 	.align 2, 0
@@ -721,8 +721,8 @@ _08121B5A:
 	.align 2, 0
 	thumb_func_end BufferMailText
 
-	thumb_func_start sub_08121B64
-sub_08121B64: @ 0x08121B64
+	thumb_func_start PrintMailText
+PrintMailText: @ 0x08121B64
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -843,7 +843,7 @@ _08121C10:
 	.align 2, 0
 _08121C58: .4byte 0x02039E00
 _08121C5C: .4byte gMailData_0857AED8
-	thumb_func_end sub_08121B64
+	thumb_func_end PrintMailText
 
 	thumb_func_start VBlankCB_MailRead
 VBlankCB_MailRead: @ 0x08121C60

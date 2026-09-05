@@ -4903,7 +4903,7 @@ _080792D8:
 	add r0, sp, #0x14
 	ldr r1, [sp, #0x50]
 	mov r2, sl
-	bl sub_0807946C
+	bl GetMonNicknameWidth
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	lsls r4, r7, #1
@@ -5017,8 +5017,8 @@ _08079464: .4byte sSelectedMonLevelGenderCoords_JP
 _08079468: .4byte 0x02031F3C
 	thumb_func_end DrawSelectedMonScreen
 
-	thumb_func_start sub_0807946C
-sub_0807946C: @ 0x0807946C
+	thumb_func_start GetMonNicknameWidth
+GetMonNicknameWidth: @ 0x0807946C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5131,7 +5131,7 @@ _08079544:
 	bx r1
 	.align 2, 0
 _08079560: .4byte 0x08300AA5
-	thumb_func_end sub_0807946C
+	thumb_func_end GetMonNicknameWidth
 
 	thumb_func_start BufferMovesString
 BufferMovesString: @ 0x08079564

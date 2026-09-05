@@ -2601,8 +2601,8 @@ _08196D70: .4byte gMatchCallPokedexRatingTextTable
 _08196D74: .4byte 0x0826316A
 	thumb_func_end BufferPokedexRatingForMatchCall
 
-	thumb_func_start sub_08196D78
-sub_08196D78: @ 0x08196D78
+	thumb_func_start MatchCall_LoadWindowTilesAndPalette
+MatchCall_LoadWindowTilesAndPalette: @ 0x08196D78
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
@@ -2631,7 +2631,7 @@ sub_08196D78: @ 0x08196D78
 	.align 2, 0
 _08196DB0: .4byte gMatchCallData_085D74E8
 _08196DB4: .4byte gMatchCallData_085D74C8
-	thumb_func_end sub_08196D78
+	thumb_func_end MatchCall_LoadWindowTilesAndPalette
 
 	thumb_func_start MatchCall_DrawTextBoxBorder
 MatchCall_DrawTextBoxBorder: @ 0x08196DB8

@@ -956,7 +956,7 @@ _08140B00: .4byte 0x0203A854
 	adds r0, r4, #0
 	mov r2, r8
 	movs r3, #7
-	bl sub_08152034
+	bl SetTilemapRect
 	b _08140C16
 	.align 2, 0
 _08140B4C: .4byte 0x0203A854
@@ -998,7 +998,7 @@ _08140B54: .4byte 0x00000232
 	adds r0, r4, #0
 	movs r2, #0xe
 	adds r3, r7, #0
-	bl sub_08152034
+	bl SetTilemapRect
 	b _08140C16
 	.align 2, 0
 _08140BA8: .4byte 0x0203A854
@@ -1050,7 +1050,7 @@ _08140BAC: .4byte 0x0000397C
 	adds r0, r4, #0
 	mov r2, r8
 	adds r3, r7, #0
-	bl sub_08152034
+	bl SetTilemapRect
 _08140C16:
 	add sp, #8
 	pop {r3}
@@ -4317,7 +4317,7 @@ DrawGridBackground: @ 0x081425C4
 	str r2, [sp, #4]
 	movs r2, #0xe
 	movs r3, #7
-	bl sub_08152034
+	bl SetTilemapRect
 	cmp r5, #0xf
 	bhi .LDrawGridBackground_Case6_7_8_9_11_12_13_14
 	lsls r0, r5, #2

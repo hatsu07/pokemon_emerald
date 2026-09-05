@@ -1,5 +1,5 @@
 .if .L__inc_fragment_select_d0d19ed172ef == 1
-	@ pret/pokeemerald-jp direct xref for 0x08561028: contest.s: SetContestants, sub_080DA460
+	@ pret/pokeemerald-jp direct xref for 0x08561028: contest.s: SetContestants, SetLinkAIContestants
 	.globl gContestData_08561028
 gContestData_08561028: @ 0x08561028
 	@ analyzed canonical ROM range 0x08561028-0x085611EB
@@ -35,7 +35,7 @@ gContestData_08561028: @ 0x08561028
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xFFFF, 0x0000
 	.2byte 0x0155, 0x6F60
 .elseif .L__inc_fragment_select_d0d19ed172ef == 2
-	@ pret/pokeemerald-jp direct xref for 0x08562828: contest.s: SetContestants, sub_080DA460
+	@ pret/pokeemerald-jp direct xref for 0x08562828: contest.s: SetContestants, SetLinkAIContestants
 	.globl gContestData_08562828
 gContestData_08562828: @ 0x08562828
 	@ analyzed canonical ROM range 0x08562828-0x08562887

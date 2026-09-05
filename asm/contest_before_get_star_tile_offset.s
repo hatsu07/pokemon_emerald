@@ -6530,8 +6530,8 @@ _080DA458: .4byte 0x02039AA0
 _080DA45C: .4byte 0x02039BC4
 	thumb_func_end SetContestants
 
-	thumb_func_start sub_080DA460
-sub_080DA460: @ 0x080DA460
+	thumb_func_start SetLinkAIContestants
+SetLinkAIContestants: @ 0x080DA460
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6687,7 +6687,7 @@ _080DA572:
 _080DA580: .4byte 0x02039AA0
 _080DA584: .4byte 0x02039BD0
 _080DA588: .4byte gContestData_08561028
-	thumb_func_end sub_080DA460
+	thumb_func_end SetLinkAIContestants
 
 	thumb_func_start GetContestEntryEligibility
 GetContestEntryEligibility: @ 0x080DA58C
