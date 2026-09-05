@@ -627,7 +627,7 @@ _08077088:
 	bne _0807709C
 	b _0807752A
 _0807709C:
-	bl sub_0807A028
+	bl SaveTradeGiftRibbons
 	ldr r1, _080770AC
 	movs r3, #0x87
 	lsls r3, r3, #3
@@ -2570,8 +2570,8 @@ _08078114:
 _0807811C: .4byte 0x02031F3C
 	thumb_func_end shedinja_maker_maybe
 
-	thumb_func_start sub_08078120
-sub_08078120: @ 0x08078120
+	thumb_func_start PrintIsThisTradeOkay
+PrintIsThisTradeOkay: @ 0x08078120
 	push {r4, r5, r6, lr}
 	sub sp, #0x34
 	ldr r5, _080781AC
@@ -2638,7 +2638,7 @@ _080781B4: .4byte 0x020243E8
 _080781B8: .4byte 0x08300AAE
 _080781BC: .4byte 0x08300AB1
 _080781C0: .4byte 0x06010000
-	thumb_func_end sub_08078120
+	thumb_func_end PrintIsThisTradeOkay
 
 	thumb_func_start Leader_ReadLinkBuffer
 Leader_ReadLinkBuffer: @ 0x080781C4
@@ -4184,7 +4184,7 @@ CB_PrintIsThisTradeOkay: @ 0x08078DA0
 	ldr r0, _08078DC8
 	cmp r1, r0
 	bne _08078DBC
-	bl sub_08078120
+	bl PrintIsThisTradeOkay
 	ldr r0, [r4]
 	adds r0, #0x6f
 	movs r1, #0xe
@@ -6531,8 +6531,8 @@ _0807A020: .4byte 0x02031F3C
 _0807A024: .4byte 0x020205AC
 	thumb_func_end SetTradePartyHPBarSprites
 
-	thumb_func_start sub_0807A028
-sub_0807A028: @ 0x0807A028
+	thumb_func_start SaveTradeGiftRibbons
+SaveTradeGiftRibbons: @ 0x0807A028
 	push {r4, r5, lr}
 	movs r2, #0
 	ldr r5, _0807A058
@@ -6563,7 +6563,7 @@ _0807A04C:
 _0807A058: .4byte 0x03005AEC
 _0807A05C: .4byte 0x000031A8
 _0807A060: .4byte 0x02031F3C
-	thumb_func_end sub_0807A028
+	thumb_func_end SaveTradeGiftRibbons
 
 	thumb_func_start CanTradeSelectedMon
 CanTradeSelectedMon: @ 0x0807A064
@@ -14244,7 +14244,7 @@ _CreateInGameTradePokemon: @ 0x0807E228
 	beq _0807E394
 	add r0, sp, #0x10
 	adds r1, r5, #0
-	bl sub_0807E3B4
+	bl GetInGameTradeMail
 	ldr r0, _0807E390
 	add r1, sp, #0x10
 	ldm r1!, {r2, r3, r7}
@@ -14285,8 +14285,8 @@ _0807E3A0:
 _0807E3B0: .4byte 0x020243E8
 	thumb_func_end _CreateInGameTradePokemon
 
-	thumb_func_start sub_0807E3B4
-sub_0807E3B4: @ 0x0807E3B4
+	thumb_func_start GetInGameTradeMail
+GetInGameTradeMail: @ 0x0807E3B4
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -14330,7 +14330,7 @@ _0807E3CE:
 	bx r0
 	.align 2, 0
 _0807E408: .4byte sIngameTradeMail
-	thumb_func_end sub_0807E3B4
+	thumb_func_end GetInGameTradeMail
 
 	thumb_func_start GetTradeSpecies
 GetTradeSpecies: @ 0x0807E40C

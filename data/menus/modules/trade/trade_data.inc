@@ -3896,7 +3896,7 @@ gText_Rom_300AA9: @ 0x08300AA9
 	.space 0x5 - (. - gText_Rom_300AA9)
 	.endif
 
-	@ asm/trade.s:2612 sub_08078120
+	@ asm/trade.s:2612 PrintIsThisTradeOkay
 	.globl gText_Rom_300AAE
 gText_Rom_300AAE: @ 0x08300AAE
 	.string "と　{EOS}"
@@ -3907,7 +3907,7 @@ gText_Rom_300AAE: @ 0x08300AAE
 	.space 0x3 - (. - gText_Rom_300AAE)
 	.endif
 
-	@ asm/trade.s:2618 sub_08078120
+	@ asm/trade.s:2618 PrintIsThisTradeOkay
 	.globl gText_Rom_300AB1
 gText_Rom_300AB1: @ 0x08300AB1
 	.string "を　こうかんしますか？{EOS}"

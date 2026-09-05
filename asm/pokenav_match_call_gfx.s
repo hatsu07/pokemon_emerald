@@ -1464,7 +1464,7 @@ PrintNumberRegisteredLabel: @ 0x081CB564
 	lsrs r0, r0, #0x10
 	ldr r1, _081CB578
 	movs r2, #0
-	bl sub_081CB5F8
+	bl PrintMatchCallInfoNumber
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -1487,7 +1487,7 @@ PrintNumberRegistered: @ 0x081CB57C
 	adds r0, r4, #0
 	mov r1, sp
 	movs r2, #1
-	bl sub_081CB5F8
+	bl PrintMatchCallInfoNumber
 	add sp, #4
 	pop {r4}
 	pop {r0}
@@ -1501,7 +1501,7 @@ PrintNumberOfBattlesLabel: @ 0x081CB5A8
 	lsrs r0, r0, #0x10
 	ldr r1, _081CB5BC
 	movs r2, #2
-	bl sub_081CB5F8
+	bl PrintMatchCallInfoNumber
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -1529,7 +1529,7 @@ _081CB5D8:
 	adds r0, r4, #0
 	mov r1, sp
 	movs r2, #3
-	bl sub_081CB5F8
+	bl PrintMatchCallInfoNumber
 	add sp, #8
 	pop {r4}
 	pop {r0}
@@ -1538,8 +1538,8 @@ _081CB5D8:
 _081CB5F4: .4byte 0x0001869F
 	thumb_func_end PrintNumberOfBattles
 
-	thumb_func_start sub_081CB5F8
-sub_081CB5F8: @ 0x081CB5F8
+	thumb_func_start PrintMatchCallInfoNumber
+PrintMatchCallInfoNumber: @ 0x081CB5F8
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -1574,7 +1574,7 @@ sub_081CB5F8: @ 0x081CB5F8
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081CB5F8
+	thumb_func_end PrintMatchCallInfoNumber
 
 	thumb_func_start PrintMatchCallLocation
 PrintMatchCallLocation: @ 0x081CB640

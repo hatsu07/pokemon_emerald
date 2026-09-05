@@ -873,8 +873,8 @@ _080FC00C: .4byte 0x02037230
 _080FC010: .4byte 0x080FBE59
 	thumb_func_end FieldCB_ShowPortholeView
 
-	thumb_func_start sub_080FC014
-sub_080FC014: @ 0x080FC014
+	thumb_func_start LookThroughPorthole
+LookThroughPorthole: @ 0x080FC014
 	push {lr}
 	ldr r0, _080FC04C
 	bl FlagSet
@@ -901,5 +901,5 @@ sub_080FC014: @ 0x080FC014
 _080FC04C: .4byte 0x0000088D
 _080FC050: .4byte 0x00004001
 _080FC054: .4byte 0x03005AEC
-	thumb_func_end sub_080FC014
+	thumb_func_end LookThroughPorthole
 

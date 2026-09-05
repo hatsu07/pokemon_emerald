@@ -535,7 +535,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x10B, CheckLeadMonCute
 	script_special_handler 0x10C, CheckLeadMonSmart
 	script_special_handler 0x10D, CheckLeadMonTough
-	script_special_handler 0x10E, sub_080FC014
+	script_special_handler 0x10E, LookThroughPorthole
 	script_special_handler 0x10F, DoSoftReset
 	script_special_handler 0x110, GameClear
 	script_special_handler 0x111, ShakeScreenInElevator
