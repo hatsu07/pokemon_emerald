@@ -322,7 +322,7 @@ string(CONCAT MOSSDEEP_GYM_NEW_PLACEMENT
     "        ${ASM_BUILD_DIR}/mossdeep_gym_move_events.o(.text);\n"
     "        ${ASM_BUILD_DIR}/mossdeep_gym_turn_events.o(.text);\n"
     "        ${C_BUILD_DIR}/mossdeep_gym_add_event_object.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/mossdeep_gym_sub_081A8B14.o(.text);")
+    "        ${ASM_BUILD_DIR}/mossdeep_gym_turn_unsaved_rotating_tile_object.o(.text);")
 replace_linker_text_placement(
     mossdeep_gym
     "${MOSSDEEP_GYM_NEW_PLACEMENT}"
@@ -340,7 +340,7 @@ string(CONCAT PALETTE_CONFETTI_NEW_PLACEMENT
     "        ${ASM_BUILD_DIR}/palette_confetti_set_callback.o(.text);\n"
     "        ${ASM_BUILD_DIR}/palette_confetti_set_data.o(.text);\n"
     "        ${ASM_BUILD_DIR}/palette_confetti_add_new.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/palette_confetti_sub_081525AC.o(.text);")
+    "        ${ASM_BUILD_DIR}/palette_confetti_remove.o(.text);")
 replace_linker_text_placement(
     palette_confetti_util
     "${PALETTE_CONFETTI_NEW_PLACEMENT}"

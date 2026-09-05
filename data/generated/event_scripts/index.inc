@@ -425,4 +425,4 @@
 	.include "data/battle_scripts/battle_scripts_2_jp.inc"
 	.include "data/battle_ai_scripts_jp.inc"
 	.include "data/contest_ai_scripts_jp.inc"
-	.include "data/generated/event_scripts/parts/core/script_engine/gunknown_828d2b4.inc"
+	.include "data/generated/event_scripts/parts/core/script_engine/mystery_event_script_cmd_table.inc"
