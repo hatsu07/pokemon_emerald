@@ -912,7 +912,7 @@ void PrintChooseBoxMenuInfo(void)
 #undef STORAGE_PSS_HALFWORD
 
 
-extern u8 *gEwram_JP_020399A8;
+extern struct StoragePSSMainData *gEwram_JP_020399A8;
 extern u8 gEwram_JP_020399AD;
 extern u8 gEwram_JP_020399B0;
 extern u16 gEwram_JP_020399B2;
@@ -950,7 +950,7 @@ void VblankCb_PSS(void)
     ProcessSpriteCopyRequests();
     UnkUtil_Run();
     TransferPlttBuffer();
-    SetGpuReg(0x18, *(u16 *)(gEwram_JP_020399A8 + 0x2CC));
+    SetGpuReg(0x18, *(u16 *)((u8 *)gEwram_JP_020399A8 + 0x2CC));
 }
 
 void Cb2_PSS(void)
@@ -964,3 +964,110 @@ void Cb2_PSS(void)
 }
 
 #undef STORAGE_CHOOSE_RAW
+
+void ResetPaletteFade(void);
+void ResetSpriteData(void);
+void FreeSpriteTileRanges(void);
+void FreeAllSpritePalettes(void);
+void ClearDma3Requests(void);
+void PokemonStorageTransferUtil_Init();
+void clear_scheduled_bg_copies_to_vram(void);
+void TilemapUtil_Init();
+void TilemapUtil_SetMap();
+void TilemapUtil_SetPos();
+void ClearSavedCursorPos(void);
+
+struct StoragePSSMainData
+{
+    u8 state;
+    u8 boxOption;
+    u8 filler2;
+    u8 isReopening;
+    u8 taskId;
+    u8 filler5[3];
+    u8 unkUtil[8];
+    u8 unkUtilData[8];
+    u8 filler18[0x2AF];
+    u8 closeBoxFlashing;
+    u8 filler2C8[4];
+    u16 bg2_X;
+    u8 filler2CE[0x5FF6];
+};
+typedef char StoragePSSMainDataSizeCheck[
+    sizeof(struct StoragePSSMainData) == 0x62C4 ? 1 : -1
+];
+
+extern u8 gEwram_JP_020399AC;
+extern u8 gEwram_JP_020399AD;
+extern u8 gEwram_JP_020399AE;
+extern u8 gEwram_JP_020399B0;
+extern u16 gEwram_JP_020399B2;
+extern const u16 sPkmnData_Tilemap[];
+
+#define STORAGE_HW_02021AB6 (*(u16 *)0x02021AB6)
+#define STORAGE_HW_03002350 (*(u16 *)0x03002350)
+
+struct StorageTaskFuncOnly
+{
+    void (*func)(u8);
+    u8 filler[36];
+};
+#define STORAGE_TASKS ((struct StorageTaskFuncOnly *)0x03005B60)
+
+
+void Cb2_EnterPSS(u8 boxOption)
+{
+    ResetTasks();
+    gEwram_JP_020399AD = boxOption;
+    gEwram_JP_020399A8 = Alloc(sizeof(*gEwram_JP_020399A8));
+
+    if (gEwram_JP_020399A8 == 0)
+    {
+        SetMainCallback2(Cb2_ExitPSS);
+    }
+    else
+    {
+        gEwram_JP_020399A8->boxOption = boxOption;
+        gEwram_JP_020399A8->isReopening = 0;
+        gEwram_JP_020399B2 = 0;
+        gEwram_JP_020399A8->state = 0;
+        gEwram_JP_020399A8->taskId = CreateTask(Cb_InitPSS, 3);
+        gEwram_JP_020399B0 = StorageGetCurrentBox();
+        SetMainCallback2(Cb2_PSS);
+    }
+}
+
+void Cb2_ReturnToPSS(void)
+{
+    ResetTasks();
+    gEwram_JP_020399A8 = Alloc(sizeof(*gEwram_JP_020399A8));
+
+    if (gEwram_JP_020399A8 == 0)
+    {
+        SetMainCallback2(Cb2_ExitPSS);
+    }
+    else
+    {
+        gEwram_JP_020399A8->boxOption = gEwram_JP_020399AD;
+        gEwram_JP_020399A8->isReopening = 1;
+        gEwram_JP_020399A8->state = 0;
+        gEwram_JP_020399A8->taskId = CreateTask(Cb_InitPSS, 3);
+        SetMainCallback2(Cb2_PSS);
+    }
+}
+
+void ResetAllBgCoords(void)
+{
+    SetGpuReg(0x10, 0);
+    SetGpuReg(0x12, 0);
+    SetGpuReg(0x14, 0);
+    SetGpuReg(0x16, 0);
+    SetGpuReg(0x18, 0);
+    SetGpuReg(0x1A, 0);
+    SetGpuReg(0x1C, 0);
+    SetGpuReg(0x1E, 0);
+}
+
+#undef STORAGE_HW_02021AB6
+#undef STORAGE_HW_03002350
+#undef STORAGE_TASKS
