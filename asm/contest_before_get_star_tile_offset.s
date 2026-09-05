@@ -7311,8 +7311,8 @@ SwapMoveDescAndContestTilemaps: @ 0x080DAA20
 _080DAA4C: .4byte 0x02039BD4
 	thumb_func_end SwapMoveDescAndContestTilemaps
 
-	thumb_func_start sub_080DAA50
-sub_080DAA50: @ 0x080DAA50
+	thumb_func_start GetMoveEffectSymbolTileOffset_JP
+GetMoveEffectSymbolTileOffset_JP: @ 0x080DAA50
 	push {lr}
 	lsls r0, r0, #0x10
 	lsls r1, r1, #0x18
@@ -7372,7 +7372,7 @@ _080DAABA:
 	bx r1
 	.align 2, 0
 _080DAAD0: .4byte 0x00009086
-	thumb_func_end sub_080DAA50
+	thumb_func_end GetMoveEffectSymbolTileOffset_JP
 
 	thumb_func_start GetMoveEffectSymbolTileOffset
 GetMoveEffectSymbolTileOffset: @ 0x080DAAD4
@@ -7575,7 +7575,7 @@ DrawMoveEffectSymbol: @ 0x080DAC44
 	beq _080DACC4
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080DAA50
+	bl GetMoveEffectSymbolTileOffset_JP
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10

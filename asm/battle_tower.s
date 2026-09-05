@@ -4940,8 +4940,8 @@ _081645DC: .4byte 0x00000CC2
 _081645E0: .4byte 0x00000361
 	thumb_func_end LoadMultiPartnerCandidatesData
 
-	thumb_func_start sub_081645E4
-sub_081645E4: @ 0x081645E4
+	thumb_func_start GetPotentialPartnerMoveAndSpecies
+GetPotentialPartnerMoveAndSpecies: @ 0x081645E4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5084,7 +5084,7 @@ _08164708: .4byte 0x02021C40
 _0816470C: .4byte 0x082EACC4
 _08164710: .4byte 0x02021C54
 _08164714: .4byte 0x082EA31C
-	thumb_func_end sub_081645E4
+	thumb_func_end GetPotentialPartnerMoveAndSpecies
 
 	thumb_func_start ShowPartnerCandidateMessage
 ShowPartnerCandidateMessage: @ 0x08164718
@@ -5261,7 +5261,7 @@ _08164878: .4byte 0x00000CC4
 _08164888:
 	adds r0, r7, #0
 	ldrh r1, [r1]
-	bl sub_081645E4
+	bl GetPotentialPartnerMoveAndSpecies
 	b .LShowPartnerCandidateMessage_Case4
 	.align 2, 0
 _08164894: .4byte 0x03005AF0

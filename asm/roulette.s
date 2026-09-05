@@ -10021,8 +10021,8 @@ _08145354:
 _0814535C: .4byte 0x08145061
 	thumb_func_end SpriteCB_TaillowShadow_FlyIn
 
-	thumb_func_start sub_08145360
-sub_08145360: @ 0x08145360
+	thumb_func_start SpriteCB_Taillow
+SpriteCB_Taillow: @ 0x08145360
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0814539C
@@ -10115,5 +10115,5 @@ _08145410: .4byte sRouletteTables
 _08145414: .4byte 0x020205AC
 _08145418: .4byte 0x081452E5
 _0814541C: .4byte 0x081451A5
-	thumb_func_end sub_08145360
+	thumb_func_end SpriteCB_Taillow
 

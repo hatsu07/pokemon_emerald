@@ -4481,8 +4481,8 @@ _0815C2DC: .4byte 0x02022ACC
 _0815C2E0: .4byte 0x02022ACE
 	thumb_func_end AnimTask_DoomDesireLightBeam
 
-	thumb_func_start sub_0815C2E4
-sub_0815C2E4: @ 0x0815C2E4
+	thumb_func_start AnimTask_StrongFrustrationGrowAndShrink_JP
+AnimTask_StrongFrustrationGrowAndShrink_JP: @ 0x0815C2E4
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4523,7 +4523,7 @@ _0815C336:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0815C2E4
+	thumb_func_end AnimTask_StrongFrustrationGrowAndShrink_JP
 
 	thumb_func_start AnimWeakFrustrationAngerMark
 AnimWeakFrustrationAngerMark: @ 0x0815C33C

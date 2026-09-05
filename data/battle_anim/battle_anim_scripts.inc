@@ -1398,7 +1398,7 @@ BattleAnimScript_08279AF6: @ 0x08279AF6
 	ba_createsprite gAngerMarkSpriteTemplate, ANIM_ATTACKER, 2, 0, 20, -28
 	ba_waitforvisualfinish
 	ba_delay 5
-	ba_createvisualtask sub_0815C2E4, 5
+	ba_createvisualtask AnimTask_StrongFrustrationGrowAndShrink_JP, 5
 	ba_delay 7
 	ba_playsewithpan 0x008B, SOUND_PAN_TARGET
 	ba_createsprite gBattleAnimSpriteTemplate_BasicHit, ANIM_ATTACKER, 3, 0, 8, 1, 1
