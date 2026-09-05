@@ -41,7 +41,7 @@ _0817AF4C:
 	lsls r1, r1, #1
 	movs r2, #0x20
 	bl LoadPalette
-	bl sub_0817B62C
+	bl CreateIntroCreditsCloudSprites
 	b _0817AFDE
 	.align 2, 0
 _0817AF80: .4byte gIntroCreditsCommonBgGfx
@@ -239,7 +239,7 @@ _0817B166:
 	lsls r1, r1, #1
 	movs r2, #0x20
 	bl LoadPalette
-	bl sub_0817B62C
+	bl CreateIntroCreditsCloudSprites
 	b _0817B230
 	.align 2, 0
 _0817B178: .4byte gIntroCreditsBgPalette_1
@@ -813,8 +813,8 @@ _0817B624: .4byte gIntroCreditsSceneSpriteTemplate
 _0817B628: .4byte 0x020205B4
 	thumb_func_end CreateMovingScenerySprites
 
-	thumb_func_start sub_0817B62C
-sub_0817B62C: @ 0x0817B62C
+	thumb_func_start CreateIntroCreditsCloudSprites
+CreateIntroCreditsCloudSprites: @ 0x0817B62C
 	push {lr}
 	ldr r1, _0817B640
 	ldr r2, _0817B644
@@ -826,7 +826,7 @@ sub_0817B62C: @ 0x0817B62C
 	.align 2, 0
 _0817B640: .4byte gIntroCreditsCloudsSpriteSpawns
 _0817B644: .4byte gIntroCreditsCloudsSpriteAnimTable
-	thumb_func_end sub_0817B62C
+	thumb_func_end CreateIntroCreditsCloudSprites
 
 	thumb_func_start CreateTreeSprites
 CreateTreeSprites: @ 0x0817B648

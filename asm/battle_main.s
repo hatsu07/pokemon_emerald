@@ -2101,8 +2101,8 @@ _08037768: .4byte 0x080380FD
 _0803776C: .4byte 0x02022C90
 	thumb_func_end CB2_HandleStartMultiPartnerBattle
 
-	thumb_func_start sub_08037770
-sub_08037770: @ 0x08037770
+	thumb_func_start SetMultiPartnerMenuParty
+SetMultiPartnerMenuParty: @ 0x08037770
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2185,7 +2185,7 @@ _08037786:
 _08037820: .4byte 0x02022C9C
 _08037824: .4byte 0x02024190
 _08037828: .4byte 0x02022CFC
-	thumb_func_end sub_08037770
+	thumb_func_end SetMultiPartnerMenuParty
 
 	thumb_func_start CB2_PreInitMultiBattle
 CB2_PreInitMultiBattle: @ 0x0803782C
@@ -2269,7 +2269,7 @@ _080378C4:
 	bl Alloc
 	str r0, [r4]
 	movs r0, #0
-	bl sub_08037770
+	bl SetMultiPartnerMenuParty
 	bl bitmask_all_link_players_but_self
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2497,7 +2497,7 @@ _08037AB4:
 	bl Alloc
 	str r0, [r4]
 	movs r0, #3
-	bl sub_08037770
+	bl SetMultiPartnerMenuParty
 	ldrb r0, [r5]
 	adds r0, #1
 	strb r0, [r5]

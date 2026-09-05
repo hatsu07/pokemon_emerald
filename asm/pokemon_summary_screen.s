@@ -2928,7 +2928,7 @@ _081C0AD4:
 	cmp r8, r0
 	bne _081C0B14
 	movs r0, #8
-	bl sub_081C4520
+	bl KeepMoveSelectorVisible
 	b _081C0B1A
 	.align 2, 0
 _081C0AEC: .4byte 0x0203CBE8
@@ -2948,7 +2948,7 @@ _081C0B0C: .4byte 0x0203CBE8
 _081C0B10: .4byte 0x000040C4
 _081C0B14:
 	movs r0, #0x12
-	bl sub_081C4520
+	bl KeepMoveSelectorVisible
 _081C0B1A:
 	pop {r3, r4}
 	mov r8, r3
@@ -10183,8 +10183,8 @@ _081C450A:
 	bx r0
 	thumb_func_end SetMainMoveSelectorColor
 
-	thumb_func_start sub_081C4520
-sub_081C4520: @ 0x081C4520
+	thumb_func_start KeepMoveSelectorVisible
+KeepMoveSelectorVisible: @ 0x081C4520
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -10228,5 +10228,5 @@ _081C453A:
 _081C456C: .4byte 0x0203CBE8
 _081C4570: .4byte 0x000040D3
 _081C4574: .4byte 0x020205AC
-	thumb_func_end sub_081C4520
+	thumb_func_end KeepMoveSelectorVisible
 
