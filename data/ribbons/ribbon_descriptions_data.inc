@@ -1,3 +1,28 @@
+	@ src/pokenav_ribbons_summary.c: sRibbonData
+	@ record layout: { numBits, numRibbons, ribbonId, isGiftRibbon }
+	.globl sRibbonData
+sRibbonData: @ 0x085F5E14
+	.byte 1, 1, 0, 0   @ CHAMPION_RIBBON
+	.byte 3, 4, 1, 0   @ COOL_RIBBON_NORMAL
+	.byte 3, 4, 5, 0   @ BEAUTY_RIBBON_NORMAL
+	.byte 3, 4, 9, 0   @ CUTE_RIBBON_NORMAL
+	.byte 3, 4, 13, 0  @ SMART_RIBBON_NORMAL
+	.byte 3, 4, 17, 0  @ TOUGH_RIBBON_NORMAL
+	.byte 1, 1, 21, 0  @ WINNING_RIBBON
+	.byte 1, 1, 22, 0  @ VICTORY_RIBBON
+	.byte 1, 1, 23, 0  @ ARTIST_RIBBON
+	.byte 1, 1, 24, 0  @ EFFORT_RIBBON
+	.byte 1, 1, 25, 1  @ MARINE_RIBBON
+	.byte 1, 1, 26, 1  @ LAND_RIBBON
+	.byte 1, 1, 27, 1  @ SKY_RIBBON
+	.byte 1, 1, 28, 1  @ COUNTRY_RIBBON
+	.byte 1, 1, 29, 1  @ NATIONAL_RIBBON
+	.byte 1, 1, 30, 1  @ EARTH_RIBBON
+	.byte 1, 1, 31, 1  @ WORLD_RIBBON
+	.if (. - sRibbonData) != 0x44
+	.error "sRibbonData must retain its original byte length"
+	.endif
+
 	@ src/data/text/ribbon_descriptions.h:1 gRibbonDescriptionPart1_Champion
 	.globl gRibbonDescriptionPart1_Champion
 gRibbonDescriptionPart1_Champion: @ 0x085F5E58

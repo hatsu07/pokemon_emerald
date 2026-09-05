@@ -620,7 +620,7 @@ _081CFF40:
 	blt _081CFF40
 	b _081CFF86
 	.align 2, 0
-_081CFF58: .4byte gPokenavUnk10Data_085F5E14
+_081CFF58: .4byte sRibbonData
 _081CFF5C:
 	movs r3, #0
 	adds r6, #1
