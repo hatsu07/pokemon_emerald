@@ -270,7 +270,7 @@ sPointerTable_085682F8:
 	.4byte ShowRegistryMenuDeleteConfirmation
 	.4byte sInfoText_ChoiceBack
 	.4byte ReturnToMainRegistryMenu
-	.4byte sub_080EAD68
+	.4byte DeleteRegistry_Yes_ShowDeletedMessage
 	.4byte DeleteRegistry_No
 	@ ANALYSIS: RAW_RANGE offset=0x568B0C, size=0xC
 	.byte 0x23, 0x24, 0x0F, 0x1F, 0x21, 0x2F, 0x0E, 0x14, 0x20, 0x22, 0x00, 0x00

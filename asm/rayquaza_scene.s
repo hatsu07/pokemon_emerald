@@ -6146,8 +6146,8 @@ ChasesAway_SetRayquazaAnim: @ 0x081D91A4
 _081D91EC: .4byte 0x020205AC
 	thumb_func_end ChasesAway_SetRayquazaAnim
 
-	thumb_func_start sub_081D91F0
-sub_081D91F0: @ 0x081D91F0
+	thumb_func_start Task_ChasesAway_AnimateRing
+Task_ChasesAway_AnimateRing: @ 0x081D91F0
 	push {r4, r5, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -6282,5 +6282,5 @@ _081D92F0:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_081D91F0
+	thumb_func_end Task_ChasesAway_AnimateRing
 

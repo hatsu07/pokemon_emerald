@@ -723,7 +723,7 @@ gBattleAnimScriptCmdTable: @ 0x084FE5A4
 	.4byte ScriptCmd_visible @ opcode 0x2C; Cmd_visible
 	.4byte ScriptCmd_doublebattle_2D @ opcode 0x2D; Cmd_teamattack_moveback
 	.4byte ScriptCmd_doublebattle_2E @ opcode 0x2E; Cmd_teamattack_movefwd
-	.4byte sub_080A550C @ opcode 0x2F; Cmd_stopsound
+	.4byte Cmd_stopsound @ opcode 0x2F; Cmd_stopsound
 
 	@ Compatibility / upstream table aliases.
 	.globl sScriptCmdTable

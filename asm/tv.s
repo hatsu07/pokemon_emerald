@@ -7219,8 +7219,8 @@ _080F0388: .4byte 0x03005E20
 _080F038C: .4byte 0x000027E0
 	thumb_func_end InterviewBefore_FanClubSpecial
 
-	thumb_func_start sub_080F0390
-sub_080F0390: @ 0x080F0390
+	thumb_func_start IsPartyMonNicknamed
+IsPartyMonNicknamed: @ 0x080F0390
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -7260,7 +7260,7 @@ _080F03DE:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_080F0390
+	thumb_func_end IsPartyMonNicknamed
 
 	thumb_func_start IsLeadMonNicknamedOrNotEnglish
 IsLeadMonNicknamedOrNotEnglish: @ 0x080F03E4
@@ -7268,7 +7268,7 @@ IsLeadMonNicknamedOrNotEnglish: @ 0x080F03E4
 	bl GetLeadMonIndex
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl sub_080F0390
+	bl IsPartyMonNicknamed
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r1}

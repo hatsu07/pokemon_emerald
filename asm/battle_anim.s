@@ -4525,8 +4525,8 @@ _080A5500:
 _080A5508: .4byte 0x020205AC
 	thumb_func_end ScriptCmd_doublebattle_2E
 
-	thumb_func_start sub_080A550C
-sub_080A550C: @ 0x080A550C
+	thumb_func_start Cmd_stopsound
+Cmd_stopsound: @ 0x080A550C
 	push {lr}
 	ldr r0, _080A5528
 	bl m4aMPlayStop
@@ -4542,4 +4542,4 @@ sub_080A550C: @ 0x080A550C
 _080A5528: .4byte 0x03007510
 _080A552C: .4byte 0x03007550
 _080A5530: .4byte 0x02038090
-	thumb_func_end sub_080A550C
+	thumb_func_end Cmd_stopsound

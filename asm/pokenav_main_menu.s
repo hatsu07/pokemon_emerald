@@ -49,7 +49,7 @@ ShutdownPokenav: @ 0x081C6ED0
 	sub sp, #4
 	movs r0, #0x6f
 	bl PlaySE
-	bl sub_081CA288
+	bl ResetBldCnt_
 	movs r1, #1
 	rsbs r1, r1, #0
 	movs r0, #0

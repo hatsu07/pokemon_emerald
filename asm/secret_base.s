@@ -2829,8 +2829,8 @@ _080EAD60: .4byte 0x00001A9D
 _080EAD64: .4byte 0x080EAAF1
 	thumb_func_end DeleteRegistry_Yes_Callback
 
-	thumb_func_start sub_080EAD68
-sub_080EAD68: @ 0x080EAD68
+	thumb_func_start DeleteRegistry_Yes_ShowDeletedMessage
+DeleteRegistry_Yes_ShowDeletedMessage: @ 0x080EAD68
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2842,7 +2842,7 @@ sub_080EAD68: @ 0x080EAD68
 	.align 2, 0
 _080EAD7C: .4byte 0x085CA676
 _080EAD80: .4byte 0x080EACD5
-	thumb_func_end sub_080EAD68
+	thumb_func_end DeleteRegistry_Yes_ShowDeletedMessage
 
 	thumb_func_start DeleteRegistry_No
 DeleteRegistry_No: @ 0x080EAD84

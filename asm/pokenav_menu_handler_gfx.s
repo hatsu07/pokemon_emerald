@@ -2347,11 +2347,11 @@ _081CA280: .4byte 0x000072F0
 _081CA284: .4byte 0x01000010
 	thumb_func_end SetMenuOptionGlow
 
-	thumb_func_start sub_081CA288
-sub_081CA288: @ 0x081CA288
+	thumb_func_start ResetBldCnt_
+ResetBldCnt_: @ 0x081CA288
 	push {lr}
 	bl ResetBldCnt
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081CA288
+	thumb_func_end ResetBldCnt_
