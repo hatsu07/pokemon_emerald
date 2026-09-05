@@ -654,7 +654,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x182, ClearQuizLadyQuestionAndAnswer
 	script_special_handler 0x183, QuizLadySetCustomQuestion
 	script_special_handler 0x184, QuizLadyTakePrizeForCustomQuiz
-	script_special_handler 0x185, sub_081398CC
+	script_special_handler 0x185, GetMysteryGiftCardStat
 	script_special_handler 0x186, QuizLadyRecordCustomQuizData
 	script_special_handler 0x187, QuizLadySetWaitingForChallenger
 	script_special_handler 0x188, BufferQuizCorrectAnswer

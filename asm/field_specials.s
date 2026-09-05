@@ -3673,8 +3673,8 @@ _081398C2:
 _081398C8: .4byte 0x02021C40
 	thumb_func_end BufferLottoTicketNumber
 
-	thumb_func_start sub_081398CC
-sub_081398CC: @ 0x081398CC
+	thumb_func_start GetMysteryGiftCardStat
+GetMysteryGiftCardStat: @ 0x081398CC
 	push {lr}
 	ldr r0, _081398E0
 	ldrh r0, [r0]
@@ -3727,7 +3727,7 @@ _08139926:
 _0813992C: .4byte gFieldSpecialsData_085925F8
 _08139930: .4byte 0x00000B14
 _08139934: .4byte gFieldSpecialsData_08592604
-	thumb_func_end sub_081398CC
+	thumb_func_end GetMysteryGiftCardStat
 
 	thumb_func_start BufferTMHMMoveName
 BufferTMHMMoveName: @ 0x08139938

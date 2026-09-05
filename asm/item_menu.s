@@ -476,7 +476,7 @@ _081AAC90: .4byte 0x0203CB24
 	ldr r1, _081AACBC
 	adds r0, r0, r1
 	movs r1, #0
-	bl sub_081AB4A0
+	bl BagMenu_PrintPocketName
 	ldrb r0, [r4, #5]
 	movs r1, #1
 	bl BagMenu_DrawPocketIndicatorSquare
@@ -1438,8 +1438,8 @@ _081AB498: .4byte 0x02021C7C
 _081AB49C: .4byte 0x085C9738
 	thumb_func_end BagMenu_PrintDescription
 
-	thumb_func_start sub_081AB4A0
-sub_081AB4A0: @ 0x081AB4A0
+	thumb_func_start BagMenu_PrintPocketName
+BagMenu_PrintPocketName: @ 0x081AB4A0
 	push {lr}
 	sub sp, #0x20
 	adds r2, r0, #0
@@ -1473,7 +1473,7 @@ sub_081AB4A0: @ 0x081AB4A0
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081AB4A0
+	thumb_func_end BagMenu_PrintPocketName
 
 	thumb_func_start BagMenu_PrintCursor_
 BagMenu_PrintCursor_: @ 0x081AB4E8
@@ -2636,7 +2636,7 @@ _081ABDB6:
 	bl StringAppend
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_081AB4A0
+	bl BagMenu_PrintPocketName
 	b _081ABE46
 	.align 2, 0
 _081ABDFC: .4byte 0x03005B68
@@ -2665,7 +2665,7 @@ _081ABE1C:
 	bl StringAppend
 	adds r0, r4, #0
 	movs r1, #8
-	bl sub_081AB4A0
+	bl BagMenu_PrintPocketName
 _081ABE46:
 	ldr r0, _081ABEB4
 	ldrb r0, [r0, #5]
@@ -2801,7 +2801,7 @@ _081ABF46:
 	asrs r1, r1, #0x11
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
-	bl sub_081AB4A0
+	bl BagMenu_PrintPocketName
 	b _081ABF8A
 	.align 2, 0
 _081ABF74: .4byte 0x02021C7C
@@ -2813,7 +2813,7 @@ _081ABF78:
 	subs r1, r1, r2
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
-	bl sub_081AB4A0
+	bl BagMenu_PrintPocketName
 _081ABF8A:
 	movs r1, #0x18
 	ldrsh r0, [r6, r1]
