@@ -72,8 +72,8 @@ InitMysteryEventScript: @ 0x0815375C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08153784: .4byte 0x0828D2B4
-_08153788: .4byte 0x0828D2F8
+_08153784: .4byte gMysteryEventScriptCmdTable
+_08153788: .4byte gMysteryEventScriptCmdTableEnd
 	thumb_func_end InitMysteryEventScript
 
 	thumb_func_start RunMysteryEventScriptCommand

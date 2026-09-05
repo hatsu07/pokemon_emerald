@@ -1,5 +1,5 @@
-	.globl EventScriptData_JP_0828D2B4
-EventScriptData_JP_0828D2B4: @ 0x0828D2B4
+	.globl gMysteryEventScriptCmdTable
+gMysteryEventScriptCmdTable: @ 0x0828D2B4
 	.4byte MEScrCmd_nop
 	.4byte MEScrCmd_checkcompat
 	.4byte MEScrCmd_end
@@ -17,3 +17,5 @@ EventScriptData_JP_0828D2B4: @ 0x0828D2B4
 	.4byte MEScrCmd_givenationaldex
 	.4byte MEScrCmd_checksum
 	.4byte MEScrCmd_crc
+	.globl gMysteryEventScriptCmdTableEnd
+gMysteryEventScriptCmdTableEnd: @ 0x0828D2F8
