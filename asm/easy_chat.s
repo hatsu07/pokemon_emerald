@@ -681,7 +681,7 @@ _0811AFF8: .4byte 0x00003B6C
 	.align 2, 0
 _0811B008: .4byte 0x03005AF0
 .LShowEasyChatScreen_Case20:
-	bl sub_0801AB30
+	bl GetQuestionnaireWordsPtr
 	adds r4, r0, #0
 _0811B012:
 	bl CleanupOverworldWindowsAndTilemaps
@@ -11303,7 +11303,7 @@ _0811FE0C: .4byte 0x0000FFFF
 	thumb_func_start InitQuestionnaireWords
 InitQuestionnaireWords: @ 0x0811FE10
 	push {lr}
-	bl sub_0801AB30
+	bl GetQuestionnaireWordsPtr
 	ldr r1, _0811FE28
 	adds r2, r1, #0
 	adds r1, r0, #6

@@ -351,7 +351,7 @@ _081C9346:
 	bl DrawCurrentMenuOptionLabels
 	b _081C9282
 .LLoopedTask_OpenMenu_Case6:
-	bl sub_081C9F70
+	bl Pokenav_IsDma3ManagerBusyWithBgCopy
 	cmp r0, #0
 	bne _081C9408
 	b _081C9346
@@ -457,7 +457,7 @@ _081C943A:
 	bl AreMenuOptionSpritesMoving
 	cmp r0, #0
 	bne _081C944A
-	bl sub_081C9F70
+	bl Pokenav_IsDma3ManagerBusyWithBgCopy
 	cmp r0, #0
 	beq _081C944E
 _081C944A:
@@ -528,7 +528,7 @@ _081C94C0:
 	bl IsTaskActive_UpdateBgDotsPalette
 	cmp r0, #0
 	bne _081C94E0
-	bl sub_081C9F70
+	bl Pokenav_IsDma3ManagerBusyWithBgCopy
 	cmp r0, #0
 	beq _081C94E4
 _081C94E0:
@@ -600,7 +600,7 @@ _081C9556:
 	bl IsTaskActive_UpdateBgDotsPalette
 	cmp r0, #0
 	bne _081C9576
-	bl sub_081C9F70
+	bl Pokenav_IsDma3ManagerBusyWithBgCopy
 	cmp r0, #0
 	beq _081C957A
 _081C9576:
@@ -1950,8 +1950,8 @@ _081C9F68: .4byte 0x085CB5DC
 _081C9F6C: .4byte gPokenavUnk2Data_085F2877
 	thumb_func_end PrintNoRibbonWinners
 
-	thumb_func_start sub_081C9F70
-sub_081C9F70: @ 0x081C9F70
+	thumb_func_start Pokenav_IsDma3ManagerBusyWithBgCopy
+Pokenav_IsDma3ManagerBusyWithBgCopy: @ 0x081C9F70
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -1959,7 +1959,7 @@ sub_081C9F70: @ 0x081C9F70
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C9F70
+	thumb_func_end Pokenav_IsDma3ManagerBusyWithBgCopy
 
 	thumb_func_start CreateMovingBgDotsTask
 CreateMovingBgDotsTask: @ 0x081C9F80

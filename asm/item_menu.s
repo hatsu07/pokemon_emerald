@@ -2180,8 +2180,8 @@ _081ABA48: .4byte 0x02021C7C
 _081ABA4C: .4byte 0x085C943C
 	thumb_func_end PrintItemDepositAmount
 
-	thumb_func_start sub_081ABA50
-sub_081ABA50: @ 0x081ABA50
+	thumb_func_start BagMenu_PrintItemQuantity
+BagMenu_PrintItemQuantity: @ 0x081ABA50
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -2228,7 +2228,7 @@ _081ABA74:
 _081ABAA8: .4byte 0x02021C40
 _081ABAAC: .4byte 0x02021C7C
 _081ABAB0: .4byte 0x085C943C
-	thumb_func_end sub_081ABA50
+	thumb_func_end BagMenu_PrintItemQuantity
 
 	thumb_func_start Task_BagMenu
 Task_BagMenu: @ 0x081ABAB4
@@ -3145,7 +3145,7 @@ _081AC236:
 	b _081AC252
 _081AC23E:
 	adds r0, r6, #0
-	bl sub_081AC354
+	bl BagMenu_CancelItemSwap
 	b _081AC252
 _081AC246:
 	movs r0, #5
@@ -3201,7 +3201,7 @@ DoItemSwap: @ 0x081AC25C
 	bne _081AC2BC
 _081AC2A6:
 	adds r0, r3, #0
-	bl sub_081AC354
+	bl BagMenu_CancelItemSwap
 	b _081AC32A
 	.align 2, 0
 _081AC2B0: .4byte 0x03005B68
@@ -3276,8 +3276,8 @@ _081AC34C: .4byte 0x03005B68
 _081AC350: .4byte 0x081ABAB5
 	thumb_func_end DoItemSwap
 
-	thumb_func_start sub_081AC354
-sub_081AC354: @ 0x081AC354
+	thumb_func_start BagMenu_CancelItemSwap
+BagMenu_CancelItemSwap: @ 0x081AC354
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3358,7 +3358,7 @@ _081AC3F8: .4byte 0x0203CB20
 _081AC3FC: .4byte 0x0000081A
 _081AC400: .4byte 0x03006050
 _081AC404: .4byte 0x081ABAB5
-	thumb_func_end sub_081AC354
+	thumb_func_end BagMenu_CancelItemSwap
 
 	thumb_func_start OpenContextMenu
 OpenContextMenu: @ 0x081AC408
@@ -4601,7 +4601,7 @@ Task_ChooseHowManyToToss: @ 0x081ACE3C
 	ldrb r0, [r0]
 	movs r2, #0x10
 	ldrsh r1, [r4, r2]
-	bl sub_081ABA50
+	bl BagMenu_PrintItemQuantity
 	b _081ACEBE
 	.align 2, 0
 _081ACE74: .4byte 0x03005B68
@@ -5421,7 +5421,7 @@ InitSellHowManyInput: @ 0x081AD528
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	movs r1, #1
-	bl sub_081ABA50
+	bl BagMenu_PrintItemQuantity
 	ldr r0, _081AD574
 	ldrh r0, [r0]
 	bl ItemId_GetPrice
@@ -5494,7 +5494,7 @@ Task_ChooseHowManyToSell: @ 0x081AD5A8
 	ldrb r0, [r0]
 	movs r2, #0x10
 	ldrsh r1, [r5, r2]
-	bl sub_081ABA50
+	bl BagMenu_PrintItemQuantity
 	ldr r0, _081AD604
 	ldrh r0, [r0]
 	bl ItemId_GetPrice
@@ -5829,7 +5829,7 @@ Task_ChooseHowManyToDeposit: @ 0x081AD890
 	ldrb r0, [r0]
 	movs r2, #0x10
 	ldrsh r1, [r5, r2]
-	bl sub_081ABA50
+	bl BagMenu_PrintItemQuantity
 	b _081AD922
 	.align 2, 0
 _081AD8C8: .4byte 0x03005B68

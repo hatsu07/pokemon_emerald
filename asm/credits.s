@@ -3182,8 +3182,8 @@ _08176D6C: .4byte gCreditsData_085C6C95
 _08176D70: .4byte gCreditsData_085C6CA4
 	thumb_func_end DrawTheEnd
 
-	thumb_func_start sub_08176D74
-sub_08176D74: @ 0x08176D74
+	thumb_func_start Credits_SpriteCB_Player
+Credits_SpriteCB_Player: @ 0x08176D74
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08176D8C
@@ -3265,7 +3265,7 @@ _08176E14:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08176D74
+	thumb_func_end Credits_SpriteCB_Player
 
 	thumb_func_start SpriteCB_Rival
 SpriteCB_Rival: @ 0x08176E1C

@@ -2067,8 +2067,8 @@ _081A26F4: .4byte 0x00000DDA
 _081A26F8: .4byte 0x0000270F
 	thumb_func_end PikeGetWinStreak
 
-	thumb_func_start sub_081A26FC
-sub_081A26FC: @ 0x081A26FC
+	thumb_func_start Pike_PrintPrevOrCurrentStreak
+Pike_PrintPrevOrCurrentStreak: @ 0x081A26FC
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2113,7 +2113,7 @@ _081A274C:
 	bx r0
 	.align 2, 0
 _081A2754: .4byte 0x085DD42F
-	thumb_func_end sub_081A26FC
+	thumb_func_end Pike_PrintPrevOrCurrentStreak
 
 	thumb_func_start ShowArenaResultsWindow
 ShowArenaResultsWindow: @ 0x081A2758
@@ -2185,7 +2185,7 @@ _081A277A:
 	movs r0, #0
 	movs r1, #0xb
 	movs r2, #6
-	bl sub_081A26FC
+	bl Pike_PrintPrevOrCurrentStreak
 	movs r0, #0
 	movs r1, #0xb
 	movs r2, #8
@@ -2193,7 +2193,7 @@ _081A277A:
 	movs r0, #1
 	movs r1, #0xb
 	movs r2, #0xc
-	bl sub_081A26FC
+	bl Pike_PrintPrevOrCurrentStreak
 	movs r0, #1
 	movs r1, #0xb
 	movs r2, #0xe
@@ -2732,8 +2732,8 @@ _081A2C68: .4byte 0x00000E1E
 _081A2C6C: .4byte 0x085DD42A
 	thumb_func_end PyramidGetWinStreak
 
-	thumb_func_start sub_081A2C70
-sub_081A2C70: @ 0x081A2C70
+	thumb_func_start Pyramid_GetWinStreak
+Pyramid_GetWinStreak: @ 0x081A2C70
 	push {lr}
 	lsls r0, r0, #0x18
 	ldr r1, _081A2C90
@@ -2754,10 +2754,10 @@ _081A2C8A:
 _081A2C90: .4byte 0x03005AF0
 _081A2C94: .4byte 0x00000E1A
 _081A2C98: .4byte 0x0000270F
-	thumb_func_end sub_081A2C70
+	thumb_func_end Pyramid_GetWinStreak
 
-	thumb_func_start sub_081A2C9C
-sub_081A2C9C: @ 0x081A2C9C
+	thumb_func_start Pyramid_PrintPrevOrCurrentStreak
+Pyramid_PrintPrevOrCurrentStreak: @ 0x081A2C9C
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2767,7 +2767,7 @@ sub_081A2C9C: @ 0x081A2C9C
 	lsls r2, r2, #0x18
 	lsrs r7, r2, #0x18
 	adds r0, r4, #0
-	bl sub_081A2C70
+	bl Pyramid_GetWinStreak
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
 	cmp r4, #0
@@ -2804,7 +2804,7 @@ _081A2CF0:
 	bx r0
 	.align 2, 0
 _081A2CF8: .4byte 0x085DD42F
-	thumb_func_end sub_081A2C9C
+	thumb_func_end Pyramid_PrintPrevOrCurrentStreak
 
 	thumb_func_start ShowPyramidResultsWindow
 ShowPyramidResultsWindow: @ 0x081A2CFC
@@ -2875,7 +2875,7 @@ _081A2D64:
 	movs r0, #0
 	movs r1, #0xa
 	movs r2, #6
-	bl sub_081A2C9C
+	bl Pyramid_PrintPrevOrCurrentStreak
 	movs r0, #0
 	movs r1, #0xa
 	movs r2, #8
@@ -2883,7 +2883,7 @@ _081A2D64:
 	movs r0, #1
 	movs r1, #0xa
 	movs r2, #0xc
-	bl sub_081A2C9C
+	bl Pyramid_PrintPrevOrCurrentStreak
 	movs r0, #1
 	movs r1, #0xa
 	movs r2, #0xe

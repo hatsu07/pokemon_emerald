@@ -161,7 +161,7 @@ _0801D516:
 	b .Lmainseq_4_Case0
 .Lmainseq_4_Case9:
 	ldr r0, [r4, #0x18]
-	bl sub_0801AC74
+	bl IsWonderNewsSameAsSaved
 	cmp r0, #0
 	bne _0801D5BC
 	ldr r0, [r4, #0x18]

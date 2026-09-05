@@ -51,8 +51,8 @@ _0801AB28: .4byte 0x03005AEC
 _0801AB2C: .4byte 0x000033E8
 	thumb_func_end GetSavedWonderNewsMetadata
 
-	thumb_func_start sub_0801AB30
-sub_0801AB30: @ 0x0801AB30
+	thumb_func_start GetQuestionnaireWordsPtr
+GetQuestionnaireWordsPtr: @ 0x0801AB30
 	ldr r0, _0801AB3C
 	ldr r0, [r0]
 	ldr r1, _0801AB40
@@ -61,7 +61,7 @@ sub_0801AB30: @ 0x0801AB30
 	.align 2, 0
 _0801AB3C: .4byte 0x03005AEC
 _0801AB40: .4byte 0x000033E0
-	thumb_func_end sub_0801AB30
+	thumb_func_end GetQuestionnaireWordsPtr
 
 	thumb_func_start DestroyWonderNews
 DestroyWonderNews: @ 0x0801AB44
@@ -231,8 +231,8 @@ ClearSavedWonderNewsMetadata: @ 0x0801AC50
 _0801AC70: .4byte 0x05000001
 	thumb_func_end ClearSavedWonderNewsMetadata
 
-	thumb_func_start sub_0801AC74
-sub_0801AC74: @ 0x0801AC74
+	thumb_func_start IsWonderNewsSameAsSaved
+IsWonderNewsSameAsSaved: @ 0x0801AC74
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _0801AC8C
@@ -265,7 +265,7 @@ _0801ACAA:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801AC74
+	thumb_func_end IsWonderNewsSameAsSaved
 
 	thumb_func_start DestroyWonderCard
 DestroyWonderCard: @ 0x0801ACB0

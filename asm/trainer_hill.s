@@ -580,7 +580,7 @@ GiveChallengePrize: @ 0x081D4F78
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
-	bl sub_081D5F98
+	bl TrainerHill_GetPrizeItemId
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
 	ldr r0, _081D4FB0
@@ -2651,8 +2651,8 @@ _081D5F82:
 _081D5F94: .4byte 0x0203CC20
 	thumb_func_end GetPrizeListId
 
-	thumb_func_start sub_081D5F98
-sub_081D5F98: @ 0x081D5F98
+	thumb_func_start TrainerHill_GetPrizeItemId
+TrainerHill_GetPrizeItemId: @ 0x081D5F98
 	push {r4, lr}
 	movs r3, #0
 	movs r2, #0
@@ -2748,5 +2748,5 @@ _081D6042:
 _081D6050: .4byte gTrainerHillData_085FB8B8
 _081D6054: .4byte 0x03005AEC
 _081D6058: .4byte 0x00003D64
-	thumb_func_end sub_081D5F98
+	thumb_func_end TrainerHill_GetPrizeItemId
 
