@@ -249,95 +249,69 @@
 @ sScriptMenuText_TreeckoDollAndPrice -> 0x085CABB1
 .set sScriptMenuText_TreeckoDollAndPrice, sScriptMenuText_GlassDesk + 0x8
 @ sScriptMenuText_TrickHouse_Mechadoll_55Yen -> 0x0824C40C
-.set sScriptMenuText_TrickHouse_Mechadoll_55Yen, gText_Rom_24C400 + 0xC
+.set sScriptMenuText_TrickHouse_Mechadoll_55Yen, sScriptMenuText_TrickHouse_Mechadoll_SamePrice + 0xC
 @ sScriptMenuText_TrickHouse_Mechadoll_60Yen -> 0x0824C407
-.set sScriptMenuText_TrickHouse_Mechadoll_60Yen, gText_Rom_24C400 + 0x7
+.set sScriptMenuText_TrickHouse_Mechadoll_60Yen, sScriptMenuText_TrickHouse_Mechadoll_SamePrice + 0x7
 @ sScriptMenuText_TrickHouse_Mechadoll_Azurill -> 0x0824C3A4
-.set sScriptMenuText_TrickHouse_Mechadoll_Azurill, gText_Rom_24C3A4
 @ sScriptMenuText_TrickHouse_Mechadoll_BurnHeal -> 0x0824C3F1
-.set sScriptMenuText_TrickHouse_Mechadoll_BurnHeal, gText_Rom_24C3F1
 @ sScriptMenuText_TrickHouse_Mechadoll_Carvanha -> 0x0824C3EC
-.set sScriptMenuText_TrickHouse_Mechadoll_Carvanha, gText_Rom_24C3EC
 @ sScriptMenuText_TrickHouse_Mechadoll_CostLess -> 0x0824C41D
-.set sScriptMenuText_TrickHouse_Mechadoll_CostLess, gText_Rom_24C400 + 0x1D
+.set sScriptMenuText_TrickHouse_Mechadoll_CostLess, sScriptMenuText_TrickHouse_Mechadoll_SamePrice + 0x1D
 @ sScriptMenuText_TrickHouse_Mechadoll_CostMore -> 0x0824C417
-.set sScriptMenuText_TrickHouse_Mechadoll_CostMore, gText_Rom_24C400 + 0x17
+.set sScriptMenuText_TrickHouse_Mechadoll_CostMore, sScriptMenuText_TrickHouse_Mechadoll_SamePrice + 0x17
 @ sScriptMenuText_TrickHouse_Mechadoll_Dustox -> 0x0824C3B2
-.set sScriptMenuText_TrickHouse_Mechadoll_Dustox, gText_Rom_24C3B2
 @ sScriptMenuText_TrickHouse_Mechadoll_Eight -> 0x0824C46C
-.set sScriptMenuText_TrickHouse_Mechadoll_Eight, gText_Rom_24C44E + 0x1E
+.set sScriptMenuText_TrickHouse_Mechadoll_Eight, sScriptMenuText_TrickHouse_Mechadoll_None + 0x1E
 @ sScriptMenuText_TrickHouse_Mechadoll_Eight2 -> 0x0824C477
-.set sScriptMenuText_TrickHouse_Mechadoll_Eight2, gText_Rom_24C44E + 0x29
+.set sScriptMenuText_TrickHouse_Mechadoll_Eight2, sScriptMenuText_TrickHouse_Mechadoll_None + 0x29
 @ sScriptMenuText_TrickHouse_Mechadoll_ElderlyLadies -> 0x0824C442
-.set sScriptMenuText_TrickHouse_Mechadoll_ElderlyLadies, gText_Rom_24C442
 @ sScriptMenuText_TrickHouse_Mechadoll_ElderlyMen -> 0x0824C43C
-.set sScriptMenuText_TrickHouse_Mechadoll_ElderlyMen, gText_Rom_24C43C
 @ sScriptMenuText_TrickHouse_Mechadoll_Female -> 0x0824C42F
-.set sScriptMenuText_TrickHouse_Mechadoll_Female, gText_Rom_24C423 + 0xC
+.set sScriptMenuText_TrickHouse_Mechadoll_Female, sScriptMenuText_TrickHouse_Mechadoll_SamePrice2 + 0xC
 @ sScriptMenuText_TrickHouse_Mechadoll_Four -> 0x0824C462
-.set sScriptMenuText_TrickHouse_Mechadoll_Four, gText_Rom_24C44E + 0x14
+.set sScriptMenuText_TrickHouse_Mechadoll_Four, sScriptMenuText_TrickHouse_Mechadoll_None + 0x14
 @ sScriptMenuText_TrickHouse_Mechadoll_HarborMail -> 0x0824C3F8
-.set sScriptMenuText_TrickHouse_Mechadoll_HarborMail, gText_Rom_24C3F8
 @ sScriptMenuText_TrickHouse_Mechadoll_Lotad -> 0x0824C3A8
-.set sScriptMenuText_TrickHouse_Mechadoll_Lotad, gText_Rom_24C3A8
 @ sScriptMenuText_TrickHouse_Mechadoll_Male -> 0x0824C42A
-.set sScriptMenuText_TrickHouse_Mechadoll_Male, gText_Rom_24C423 + 0x7
+.set sScriptMenuText_TrickHouse_Mechadoll_Male, sScriptMenuText_TrickHouse_Mechadoll_SamePrice2 + 0x7
 @ sScriptMenuText_TrickHouse_Mechadoll_Neither -> 0x0824C434
-.set sScriptMenuText_TrickHouse_Mechadoll_Neither, gText_Rom_24C423 + 0x11
+.set sScriptMenuText_TrickHouse_Mechadoll_Neither, sScriptMenuText_TrickHouse_Mechadoll_SamePrice2 + 0x11
 @ sScriptMenuText_TrickHouse_Mechadoll_Nincada -> 0x0824C3BD
-.set sScriptMenuText_TrickHouse_Mechadoll_Nincada, gText_Rom_24C3BD
 @ sScriptMenuText_TrickHouse_Mechadoll_None -> 0x0824C44E
-.set sScriptMenuText_TrickHouse_Mechadoll_None, gText_Rom_24C44E
 @ sScriptMenuText_TrickHouse_Mechadoll_Nothing -> 0x0824C411
-.set sScriptMenuText_TrickHouse_Mechadoll_Nothing, gText_Rom_24C400 + 0x11
+.set sScriptMenuText_TrickHouse_Mechadoll_Nothing, sScriptMenuText_TrickHouse_Mechadoll_SamePrice + 0x11
 @ sScriptMenuText_TrickHouse_Mechadoll_Oddish -> 0x0824C395
-.set sScriptMenuText_TrickHouse_Mechadoll_Oddish, gText_Rom_24C395
 @ sScriptMenuText_TrickHouse_Mechadoll_One -> 0x0824C452
-.set sScriptMenuText_TrickHouse_Mechadoll_One, gText_Rom_24C44E + 0x4
+.set sScriptMenuText_TrickHouse_Mechadoll_One, sScriptMenuText_TrickHouse_Mechadoll_None + 0x4
 @ sScriptMenuText_TrickHouse_Mechadoll_Poochyena -> 0x0824C39B
-.set sScriptMenuText_TrickHouse_Mechadoll_Poochyena, gText_Rom_24C39B
 @ sScriptMenuText_TrickHouse_Mechadoll_Poochyena2 -> 0x0824C3D2
-.set sScriptMenuText_TrickHouse_Mechadoll_Poochyena2, gText_Rom_24C3D2
 @ sScriptMenuText_TrickHouse_Mechadoll_Poochyena3 -> 0x0824C3E2
-.set sScriptMenuText_TrickHouse_Mechadoll_Poochyena3, gText_Rom_24C3E2
 @ sScriptMenuText_TrickHouse_Mechadoll_Ralts -> 0x0824C3C2
-.set sScriptMenuText_TrickHouse_Mechadoll_Ralts, gText_Rom_24C3C2
 @ sScriptMenuText_TrickHouse_Mechadoll_SameNumber -> 0x0824C448
-.set sScriptMenuText_TrickHouse_Mechadoll_SameNumber, gText_Rom_24C448
 @ sScriptMenuText_TrickHouse_Mechadoll_SamePrice -> 0x0824C400
-.set sScriptMenuText_TrickHouse_Mechadoll_SamePrice, gText_Rom_24C400
 @ sScriptMenuText_TrickHouse_Mechadoll_SamePrice2 -> 0x0824C423
-.set sScriptMenuText_TrickHouse_Mechadoll_SamePrice2, gText_Rom_24C423
 @ sScriptMenuText_TrickHouse_Mechadoll_Seven -> 0x0824C469
-.set sScriptMenuText_TrickHouse_Mechadoll_Seven, gText_Rom_24C44E + 0x1B
+.set sScriptMenuText_TrickHouse_Mechadoll_Seven, sScriptMenuText_TrickHouse_Mechadoll_None + 0x1B
 @ sScriptMenuText_TrickHouse_Mechadoll_Seven2 -> 0x0824C473
-.set sScriptMenuText_TrickHouse_Mechadoll_Seven2, gText_Rom_24C44E + 0x25
+.set sScriptMenuText_TrickHouse_Mechadoll_Seven2, sScriptMenuText_TrickHouse_Mechadoll_None + 0x25
 @ sScriptMenuText_TrickHouse_Mechadoll_Shroomish -> 0x0824C3D7
-.set sScriptMenuText_TrickHouse_Mechadoll_Shroomish, gText_Rom_24C3D7
 @ sScriptMenuText_TrickHouse_Mechadoll_Six -> 0x0824C466
-.set sScriptMenuText_TrickHouse_Mechadoll_Six, gText_Rom_24C44E + 0x18
+.set sScriptMenuText_TrickHouse_Mechadoll_Six, sScriptMenuText_TrickHouse_Mechadoll_None + 0x18
 @ sScriptMenuText_TrickHouse_Mechadoll_Six2 -> 0x0824C46F
-.set sScriptMenuText_TrickHouse_Mechadoll_Six2, gText_Rom_24C44E + 0x21
+.set sScriptMenuText_TrickHouse_Mechadoll_Six2, sScriptMenuText_TrickHouse_Mechadoll_None + 0x21
 @ sScriptMenuText_TrickHouse_Mechadoll_Slakoth -> 0x0824C3CD
-.set sScriptMenuText_TrickHouse_Mechadoll_Slakoth, gText_Rom_24C3CD
 @ sScriptMenuText_TrickHouse_Mechadoll_Taillow -> 0x0824C3A0
-.set sScriptMenuText_TrickHouse_Mechadoll_Taillow, gText_Rom_24C3A0
 @ sScriptMenuText_TrickHouse_Mechadoll_Three -> 0x0824C45E
-.set sScriptMenuText_TrickHouse_Mechadoll_Three, gText_Rom_24C44E + 0x10
+.set sScriptMenuText_TrickHouse_Mechadoll_Three, sScriptMenuText_TrickHouse_Mechadoll_None + 0x10
 @ sScriptMenuText_TrickHouse_Mechadoll_Two -> 0x0824C456
-.set sScriptMenuText_TrickHouse_Mechadoll_Two, gText_Rom_24C44E + 0x8
+.set sScriptMenuText_TrickHouse_Mechadoll_Two, sScriptMenuText_TrickHouse_Mechadoll_None + 0x8
 @ sScriptMenuText_TrickHouse_Mechadoll_Two2 -> 0x0824C45A
-.set sScriptMenuText_TrickHouse_Mechadoll_Two2, gText_Rom_24C44E + 0xC
+.set sScriptMenuText_TrickHouse_Mechadoll_Two2, sScriptMenuText_TrickHouse_Mechadoll_None + 0xC
 @ sScriptMenuText_TrickHouse_Mechadoll_Wingull -> 0x0824C3AD
-.set sScriptMenuText_TrickHouse_Mechadoll_Wingull, gText_Rom_24C3AD
 @ sScriptMenuText_TrickHouse_Mechadoll_Zigzagoon -> 0x0824C3C7
-.set sScriptMenuText_TrickHouse_Mechadoll_Zigzagoon, gText_Rom_24C3C7
 @ sScriptMenuText_TrickHouse_Mechadoll_Zigzagoon2 -> 0x0824C3DC
-.set sScriptMenuText_TrickHouse_Mechadoll_Zigzagoon2, gText_Rom_24C3DC
 @ sScriptMenuText_TrickHouse_Mechadoll_Zubat -> 0x0824C3B8
-.set sScriptMenuText_TrickHouse_Mechadoll_Zubat, gText_Rom_24C3B8
 @ sScriptMenuText_TrickHouse_Mechadoll_Zubat2 -> 0x0824C3E7
-.set sScriptMenuText_TrickHouse_Mechadoll_Zubat2, gText_Rom_24C3E7
 @ sScriptMenuText_TwoStyles -> 0x085CAE9D
 .set sScriptMenuText_TwoStyles, sScriptMenuText_JoinGroup + 0x9
 @ sScriptMenuText_TypesOfContests -> 0x085CAA2A

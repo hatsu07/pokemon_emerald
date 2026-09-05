@@ -1,10 +1,9 @@
 	@ pret/pokeemerald-jp direct xref for 0x082D2588: main_menu.s: CB2_NewGameBirchSpeech_ReturnFromNamingScreen, Task_NewGameBirchSpeech_Init_StartFadeIn
 	@ Semantic names recovered from main_menu.c declaration order and JP consumers.
 	.globl sBirchSpeechBgPals
-sBirchSpeechBgPals = gMainMenuData_082D2588
 
-	.globl gMainMenuData_082D2588
-gMainMenuData_082D2588: @ 0x082D2588
+	.globl sBirchSpeechBgPals
+sBirchSpeechBgPals: @ 0x082D2588
 	@ analyzed canonical ROM range 0x082D2588-0x082D25C7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x40 entries=32

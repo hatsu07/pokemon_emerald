@@ -45,7 +45,7 @@ gText_Rom_2556CF: @ 0x082556CF
 	.endif
 	@ analyzed canonical ROM range 0x082556D5-0x0825573E
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_082556D5: @ 0x082556D5
+MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedAction: @ 0x082556D5
 .Lbatch81_text_start_EventText_JP_082556D5: @ 0x082556D5
 	.string "ポケモンを　しんか　させた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedStory: @ 0x082556E3
@@ -97,7 +97,7 @@ gText_Rom_255832: @ 0x08255832
 	.endif
 	@ analyzed canonical ROM range 0x08255838-0x082558A7
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08255838: @ 0x08255838
+MauvilleCity_PokemonCenter_1F_Text_SafariGamesAction: @ 0x08255838
 .Lbatch81_text_start_EventText_JP_08255838: @ 0x08255838
 	.string "サファリゾーンに　はいった{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_SafariGamesStory: @ 0x08255846
@@ -149,7 +149,7 @@ gText_Rom_255984: @ 0x08255984
 	.endif
 	@ analyzed canonical ROM range 0x0825598A-0x082559E8
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0825598A: @ 0x0825598A
+MauvilleCity_PokemonCenter_1F_Text_MovedBasesAction: @ 0x0825598A
 .Lbatch81_text_start_EventText_JP_0825598A: @ 0x0825598A
 	.string "ひっこし　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_MovedBasesStory: @ 0x08255992

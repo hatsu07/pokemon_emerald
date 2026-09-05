@@ -28,7 +28,7 @@ gText_Rom_255387: @ 0x08255387
 	.endif
 	@ analyzed canonical ROM range 0x0825538D-0x082553F4
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0825538D: @ 0x0825538D
+MauvilleCity_PokemonCenter_1F_Text_TrendsStartedAction: @ 0x0825538D
 .Lbatch81_text_start_EventText_JP_0825538D: @ 0x0825538D
 	.string "りゅうこうを　つくった{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_TrendsStartedStory: @ 0x08255399

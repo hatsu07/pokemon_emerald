@@ -2724,10 +2724,9 @@ gBattleInterface_Textbox_Tilemap: @ 0x08C00530
 	@ ANALYSIS: 2 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/battle_interface/textbox_tilemap_rom_exact.tilemap.lz"
 	.byte 0x00
-	.globl gLz77Asset_08C00758
-gLz77Asset_08C00758: @ 0x08C00758
 	.globl gMonStillFrontPic_CircledQuestionMark
-	.set gMonStillFrontPic_CircledQuestionMark, gLz77Asset_08C00758
+gMonStillFrontPic_CircledQuestionMark: @ 0x08C00758
+	.globl gMonStillFrontPic_CircledQuestionMark
 	@ Semantic alias for compressed still-front sprite at 0x08C00758.
 	.incbin "build/graphics/pokemon/none/back_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00

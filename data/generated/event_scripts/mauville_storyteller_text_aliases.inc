@@ -12,7 +12,6 @@
 	.set MauvilleCity_PokemonCenter_1F_Text_TrendsStartedTitle, gText_Rom_255323 + 0x59
 
 	.globl MauvilleCity_PokemonCenter_1F_Text_TrendsStartedAction
-	.set MauvilleCity_PokemonCenter_1F_Text_TrendsStartedAction, EventScript_0825538D
 
 	.globl MauvilleCity_PokemonCenter_1F_Text_TrendsStartedStory
 
@@ -70,7 +69,6 @@
 	.set MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedTitle, gText_Rom_25566C + 0x58
 
 	.globl MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedAction
-	.set MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedAction, EventScript_082556D5
 
 	.globl MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedStory
 
@@ -92,7 +90,6 @@
 	.set MauvilleCity_PokemonCenter_1F_Text_SafariGamesTitle, gText_Rom_2557B9 + 0x69
 
 	.globl MauvilleCity_PokemonCenter_1F_Text_SafariGamesAction
-	.set MauvilleCity_PokemonCenter_1F_Text_SafariGamesAction, EventScript_08255838
 
 	.globl MauvilleCity_PokemonCenter_1F_Text_SafariGamesStory
 
@@ -114,7 +111,6 @@
 	.set MauvilleCity_PokemonCenter_1F_Text_MovedBasesTitle, gText_Rom_255918 + 0x62
 
 	.globl MauvilleCity_PokemonCenter_1F_Text_MovedBasesAction
-	.set MauvilleCity_PokemonCenter_1F_Text_MovedBasesAction, EventScript_0825598A
 
 	.globl MauvilleCity_PokemonCenter_1F_Text_MovedBasesStory
 
@@ -130,7 +126,6 @@
 	.set MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTitle, gText_Rom_2559F5 + 0x52
 
 	.globl MauvilleCity_PokemonCenter_1F_Text_UsedStruggleAction
-	.set MauvilleCity_PokemonCenter_1F_Text_UsedStruggleAction, EventScript_08255A54
 
 	.globl MauvilleCity_PokemonCenter_1F_Text_UsedStruggleStory
 
@@ -138,7 +133,6 @@
 	.set MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitle, gText_Rom_255A4E + 0x64
 
 	.globl MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsAction
-	.set MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsAction, EventScript_08255ABD
 
 	.globl MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsStory
 
@@ -166,7 +160,6 @@
 	.set MauvilleCity_PokemonCenter_1F_Text_EnteredContestsTitle, gText_Rom_255C12 + 0x61
 
 	.globl MauvilleCity_PokemonCenter_1F_Text_EnteredContestsAction
-	.set MauvilleCity_PokemonCenter_1F_Text_EnteredContestsAction, EventScript_08255C84
 
 	.globl MauvilleCity_PokemonCenter_1F_Text_EnteredContestsStory
 
@@ -181,7 +174,6 @@
 	.set MauvilleCity_PokemonCenter_1F_Text_TimesShoppedTitle, gText_Rom_255CED + 0x66
 
 	.globl MauvilleCity_PokemonCenter_1F_Text_TimesShoppedAction
-	.set MauvilleCity_PokemonCenter_1F_Text_TimesShoppedAction, EventScript_08255D63
 
 	.globl MauvilleCity_PokemonCenter_1F_Text_TimesShoppedStory
 

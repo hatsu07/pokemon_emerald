@@ -28,7 +28,7 @@ gText_Rom_255C7E: @ 0x08255C7E
 	.endif
 	@ analyzed canonical ROM range 0x08255C84-0x08255CEC
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08255C84: @ 0x08255C84
+MauvilleCity_PokemonCenter_1F_Text_EnteredContestsAction: @ 0x08255C84
 .Lbatch81_text_start_EventText_JP_08255C84: @ 0x08255C84
 	.string "コンテストに　さんか　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_EnteredContestsStory: @ 0x08255C92

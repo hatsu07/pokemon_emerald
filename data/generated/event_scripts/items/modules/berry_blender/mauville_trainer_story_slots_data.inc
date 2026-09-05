@@ -11,7 +11,7 @@ gText_Rom_255AB8: @ 0x08255AB8
 	.endif
 	@ analyzed canonical ROM range 0x08255ABD-0x08255B25
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08255ABD: @ 0x08255ABD
+MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsAction: @ 0x08255ABD
 .Lbatch81_text_start_EventText_JP_08255ABD: @ 0x08255ABD
 	.string "スロットで　おおあたり　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsStory: @ 0x08255ACC

@@ -11,7 +11,7 @@ gText_Rom_255A4E: @ 0x08255A4E
 	.endif
 	@ analyzed canonical ROM range 0x08255A54-0x08255AB7
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08255A54: @ 0x08255A54
+MauvilleCity_PokemonCenter_1F_Text_UsedStruggleAction: @ 0x08255A54
 .Lbatch81_text_start_EventText_JP_08255A54: @ 0x08255A54
 	.string "わるあがき　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_UsedStruggleStory: @ 0x08255A5D

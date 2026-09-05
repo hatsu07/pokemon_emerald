@@ -1,21 +1,21 @@
 	@ src/data/easy_chat/easy_chat_group_people.h:58 easy_chat_group_people_line_58 (+1 aliases)
-	.globl gText_Rom_24C43C
-gText_Rom_24C43C: @ 0x0824C43C
+	.globl sScriptMenuText_TrickHouse_Mechadoll_ElderlyMen
+sScriptMenuText_TrickHouse_Mechadoll_ElderlyMen: @ 0x0824C43C
 	.string "おじいさん{EOS}"
-	.if (. - gText_Rom_24C43C) > 0x6
-	.error "gText_Rom_24C43C may not grow beyond its original slot"
+	.if (. - sScriptMenuText_TrickHouse_Mechadoll_ElderlyMen) > 0x6
+	.error "sScriptMenuText_TrickHouse_Mechadoll_ElderlyMen may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24C43C) < 0x6
-	.space 0x6 - (. - gText_Rom_24C43C)
+	.if (. - sScriptMenuText_TrickHouse_Mechadoll_ElderlyMen) < 0x6
+	.space 0x6 - (. - sScriptMenuText_TrickHouse_Mechadoll_ElderlyMen)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:100 easy_chat_group_people_line_100 (+1 aliases)
-	.globl gText_Rom_24C442
-gText_Rom_24C442: @ 0x0824C442
+	.globl sScriptMenuText_TrickHouse_Mechadoll_ElderlyLadies
+sScriptMenuText_TrickHouse_Mechadoll_ElderlyLadies: @ 0x0824C442
 	.string "おばあさん{EOS}"
-	.if (. - gText_Rom_24C442) > 0x6
-	.error "gText_Rom_24C442 may not grow beyond its original slot"
+	.if (. - sScriptMenuText_TrickHouse_Mechadoll_ElderlyLadies) > 0x6
+	.error "sScriptMenuText_TrickHouse_Mechadoll_ElderlyLadies may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24C442) < 0x6
-	.space 0x6 - (. - gText_Rom_24C442)
+	.if (. - sScriptMenuText_TrickHouse_Mechadoll_ElderlyLadies) < 0x6
+	.space 0x6 - (. - sScriptMenuText_TrickHouse_Mechadoll_ElderlyLadies)
 	.endif

@@ -11,7 +11,7 @@ gText_Rom_255D5D: @ 0x08255D5D
 	.endif
 	@ analyzed canonical ROM range 0x08255D63-0x08255DCD
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08255D63: @ 0x08255D63
+MauvilleCity_PokemonCenter_1F_Text_TimesShoppedAction: @ 0x08255D63
 .Lbatch81_text_start_EventText_JP_08255D63: @ 0x08255D63
 	.string "かいものを　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_TimesShoppedStory: @ 0x08255D6C

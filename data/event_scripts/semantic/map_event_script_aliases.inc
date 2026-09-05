@@ -4279,7 +4279,6 @@
 
 @ 0x08256A2F
 .globl Route102_EventScript_ItemPotion
-.set Route102_EventScript_ItemPotion, EventScript_08256A2F
 
 @ 0x08262C92
 .globl Roulette_EventScript_Table1
@@ -4303,7 +4302,6 @@
 
 @ 0x08276832
 .globl SlateportCity_PokemonFanClub_EventScript_SwaggerTutor
-.set SlateportCity_PokemonFanClub_EventScript_SwaggerTutor, EventScript_08276832
 
 @ Additional semantic aliases for residual 0704 events.
 
