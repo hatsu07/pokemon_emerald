@@ -5744,7 +5744,7 @@ ScrCmd_buffertrainername: @ 0x0809B6E4
 	lsls r4, r4, #2
 	adds r4, r4, r1
 	ldr r4, [r4]
-	bl GetTrainerNameFromId_JP
+	bl GetTrainerNameFromId
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl StringCopy

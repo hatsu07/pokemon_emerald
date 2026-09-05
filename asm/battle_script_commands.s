@@ -18897,7 +18897,7 @@ atk75_useitemonopponent: @ 0x0804F360
 	movs r3, #1
 	str r3, [sp]
 	movs r3, #0
-	bl sub_0806B7EC
+	bl PokemonUseItemEffects
 	ldr r1, _0804F3B4
 	ldr r0, [r1]
 	adds r0, #1

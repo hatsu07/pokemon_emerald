@@ -8389,7 +8389,7 @@ ExecuteTableBasedItemEffect: @ 0x0806B7C8
 	lsrs r3, r3, #0x18
 	movs r4, #0
 	str r4, [sp]
-	bl sub_0806B7EC
+	bl PokemonUseItemEffects
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	add sp, #4
@@ -8398,8 +8398,8 @@ ExecuteTableBasedItemEffect: @ 0x0806B7C8
 	bx r1
 	thumb_func_end ExecuteTableBasedItemEffect
 
-	thumb_func_start sub_0806B7EC
-sub_0806B7EC: @ 0x0806B7EC
+	thumb_func_start PokemonUseItemEffects
+PokemonUseItemEffects: @ 0x0806B7EC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8608,10 +8608,8 @@ _0806B990:
 	.align 2, 0
 _0806B99C: .4byte 0x03005AEC
 _0806B9A0: .4byte 0x00003214
-	thumb_func_end sub_0806B7EC
 
-	thumb_func_start GetTrainerNameFromId
-GetTrainerNameFromId: @ 0x0806B9A4
+	.LPokemonUseItemEffects_BeginEvolution: @ 0x0806B9A4
 	mov r0, r8
 	movs r2, #0
 	ldr r3, [sp, #0x10]
@@ -8626,10 +8624,8 @@ _0806B9BA:
 _0806B9BC:
 	movs r5, #0
 	str r5, [sp, #0x1c]
-	thumb_func_end GetTrainerNameFromId
 
-	thumb_func_start PokemonUseItemEffects
-PokemonUseItemEffects: @ 0x0806B9C0
+	.LPokemonUseItemEffects_Loop: @ 0x0806B9C0
 	ldr r0, [sp, #0x1c]
 	cmp r0, #5
 	bls _0806B9CA
@@ -9933,7 +9929,7 @@ _0806C458:
 	lsrs r1, r0, #0x10
 	cmp r1, #0
 	beq .LPokemonUseItemEffects_Case4_5_6
-	bl GetTrainerNameFromId
+	bl .LPokemonUseItemEffects_BeginEvolution
 .LPokemonUseItemEffects_Case4_5_6:
 	ldr r1, [sp, #0x2c]
 	adds r1, #1
@@ -10402,7 +10398,7 @@ _0806C810:
 	str r2, [sp, #0x1c]
 	cmp r2, #5
 	bgt _0806C81E
-	bl PokemonUseItemEffects
+	bl .LPokemonUseItemEffects_Loop
 _0806C81E:
 	ldr r0, [sp, #0x20]
 .LPokemonUseItemEffects_Epilogue: @ 0x0806C820
@@ -15107,8 +15103,8 @@ _0806EB30: .4byte 0x082E383C
 _0806EB34: .4byte 0x082E3564
 	thumb_func_end GetTrainerClassNameFromId
 
-	thumb_func_start GetTrainerNameFromId_JP
-GetTrainerNameFromId_JP: @ 0x0806EB38
+	thumb_func_start GetTrainerNameFromId
+GetTrainerNameFromId: @ 0x0806EB38
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -15125,7 +15121,7 @@ _0806EB46:
 	.align 2, 0
 _0806EB50: .4byte 0x00000356
 _0806EB54: .4byte 0x082E3840
-	thumb_func_end GetTrainerNameFromId_JP
+	thumb_func_end GetTrainerNameFromId
 
 	thumb_func_start HasTwoFramesAnimation
 HasTwoFramesAnimation: @ 0x0806EB58
