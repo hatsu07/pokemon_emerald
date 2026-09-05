@@ -50,7 +50,7 @@ EventScript_JP_08209D71: @ 0x08209D71
 	applymovement 0x0001, PetalburgCity_Ext_FacePlayer
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, FieldScriptText_209E63
+	loadword 0x00, LilycoveCity_MoveDeletersHouse_Text_ICanMakeMonForgetMove
 	callstd 0x05
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
@@ -62,7 +62,7 @@ EventScript_JP_08209D71: @ 0x08209D71
 EventScript_JP_08209DA1: @ 0x08209DA1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_209EA5
+	loadword 0x00, LilycoveCity_MoveDeletersHouse_Text_WhichMonShouldForget
 	callstd 0x04
 	@ event command: special
 	special ChoosePartyMon
@@ -77,7 +77,7 @@ EventScript_JP_08209DA1: @ 0x08209DA1
 	special GetNumMovesSelectedMonHas
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, EventScript_JP_08209E35
-	loadword 0x00, FieldScriptText_209EB5
+	loadword 0x00, LilycoveCity_MoveDeletersHouse_Text_WhichMoveShouldBeForgotten
 	callstd 0x04
 	fadescreen 0x01
 	@ event command: special
@@ -87,7 +87,7 @@ EventScript_JP_08209DA1: @ 0x08209DA1
 	goto_if 0x01, EventScript_JP_08209DA1
 	@ event command: special
 	special BufferMoveDeleterNicknameAndMove
-	loadword 0x00, FieldScriptText_209EE2
+	loadword 0x00, LilycoveCity_MoveDeletersHouse_Text_MonsMoveShouldBeForgotten
 	callstd 0x05
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
@@ -107,7 +107,7 @@ EventScript_JP_08209E16: @ 0x08209E16
 	special MoveDeleterForgetMove
 	playfanfare 0x017A
 	waitfanfare
-	loadword 0x00, FieldScriptText_209EF1
+	loadword 0x00, LilycoveCity_MoveDeletersHouse_Text_MonHasForgottenMove
 	callstd 0x04
 	releaseall
 	end
@@ -116,17 +116,17 @@ EventScript_JP_08209E35: @ 0x08209E35
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special BufferMoveDeleterNicknameAndMove
-	loadword 0x00, FieldScriptText_209EC8
+	loadword 0x00, LilycoveCity_MoveDeletersHouse_Text_MonOnlyKnowsOneMove
 	callstd 0x04
 	releaseall
 	end
 EventScript_JP_08209E42: @ 0x08209E42
-	loadword 0x00, FieldScriptText_209F2B
+	loadword 0x00, LilycoveCity_MoveDeletersHouse_Text_EggCantForgetMoves
 	callstd 0x04
 	releaseall
 	end
 EventScript_JP_08209E4C: @ 0x08209E4C
-	loadword 0x00, FieldScriptText_209F0F
+	loadword 0x00, LilycoveCity_MoveDeletersHouse_Text_ComeAgain
 	callstd 0x04
 	releaseall
 	end
@@ -135,7 +135,7 @@ EventScript_JP_08209E56: @ 0x08209E56
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special BufferMoveDeleterNicknameAndMove
-	loadword 0x00, FieldScriptText_209F4A
+	loadword 0x00, LilycoveCity_MoveDeletersHouse_Text_CantForgetSurf
 	callstd 0x04
 	releaseall
 	end

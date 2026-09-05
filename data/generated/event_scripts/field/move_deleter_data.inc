@@ -1,92 +1,92 @@
-	@ field-script:0x209D7E FieldScriptText_209E63
-	.globl FieldScriptText_209E63
-FieldScriptText_209E63: @ 0x08209E63
+	@ field-script:0x209D7E LilycoveCity_MoveDeletersHouse_Text_ICanMakeMonForgetMove
+	.globl LilycoveCity_MoveDeletersHouse_Text_ICanMakeMonForgetMove
+LilycoveCity_MoveDeletersHouse_Text_ICanMakeMonForgetMove: @ 0x08209E63
 	.string "えーと……\nそうじゃ　わし　わすれじいさん\pポケモンの　わざを\nわすれさせる　ことが　できるんじゃ！\pわざを　わすれ　させるかね？{EOS}"
-	.if (. - FieldScriptText_209E63) > 0x42
-	.error "FieldScriptText_209E63 may not grow beyond its original slot"
+	.if (. - LilycoveCity_MoveDeletersHouse_Text_ICanMakeMonForgetMove) > 0x42
+	.error "LilycoveCity_MoveDeletersHouse_Text_ICanMakeMonForgetMove may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_209E63) < 0x42
-	.space 0x42 - (. - FieldScriptText_209E63)
+	.if (. - LilycoveCity_MoveDeletersHouse_Text_ICanMakeMonForgetMove) < 0x42
+	.space 0x42 - (. - LilycoveCity_MoveDeletersHouse_Text_ICanMakeMonForgetMove)
 	.endif
-	@ field-script:0x209DA3 FieldScriptText_209EA5
-	.globl FieldScriptText_209EA5
-FieldScriptText_209EA5: @ 0x08209EA5
+	@ field-script:0x209DA3 LilycoveCity_MoveDeletersHouse_Text_WhichMonShouldForget
+	.globl LilycoveCity_MoveDeletersHouse_Text_WhichMonShouldForget
+LilycoveCity_MoveDeletersHouse_Text_WhichMonShouldForget: @ 0x08209EA5
 	.string "どの　ポケモンに　するんじゃ？{EOS}"
-	.if (. - FieldScriptText_209EA5) > 0x10
-	.error "FieldScriptText_209EA5 may not grow beyond its original slot"
+	.if (. - LilycoveCity_MoveDeletersHouse_Text_WhichMonShouldForget) > 0x10
+	.error "LilycoveCity_MoveDeletersHouse_Text_WhichMonShouldForget may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_209EA5) < 0x10
-	.space 0x10 - (. - FieldScriptText_209EA5)
+	.if (. - LilycoveCity_MoveDeletersHouse_Text_WhichMonShouldForget) < 0x10
+	.space 0x10 - (. - LilycoveCity_MoveDeletersHouse_Text_WhichMonShouldForget)
 	.endif
-	@ field-script:0x209DD6 FieldScriptText_209EB5
-	.globl FieldScriptText_209EB5
-FieldScriptText_209EB5: @ 0x08209EB5
+	@ field-script:0x209DD6 LilycoveCity_MoveDeletersHouse_Text_WhichMoveShouldBeForgotten
+	.globl LilycoveCity_MoveDeletersHouse_Text_WhichMoveShouldBeForgotten
+LilycoveCity_MoveDeletersHouse_Text_WhichMoveShouldBeForgotten: @ 0x08209EB5
 	.string "どの　わざを\nわすれ　させるんじゃ？{EOS}"
-	.if (. - FieldScriptText_209EB5) > 0x13
-	.error "FieldScriptText_209EB5 may not grow beyond its original slot"
+	.if (. - LilycoveCity_MoveDeletersHouse_Text_WhichMoveShouldBeForgotten) > 0x13
+	.error "LilycoveCity_MoveDeletersHouse_Text_WhichMoveShouldBeForgotten may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_209EB5) < 0x13
-	.space 0x13 - (. - FieldScriptText_209EB5)
+	.if (. - LilycoveCity_MoveDeletersHouse_Text_WhichMoveShouldBeForgotten) < 0x13
+	.space 0x13 - (. - LilycoveCity_MoveDeletersHouse_Text_WhichMoveShouldBeForgotten)
 	.endif
-	@ field-script:0x209E3A FieldScriptText_209EC8
-	.globl FieldScriptText_209EC8
-FieldScriptText_209EC8: @ 0x08209EC8
+	@ field-script:0x209E3A LilycoveCity_MoveDeletersHouse_Text_MonOnlyKnowsOneMove
+	.globl LilycoveCity_MoveDeletersHouse_Text_MonOnlyKnowsOneMove
+LilycoveCity_MoveDeletersHouse_Text_MonOnlyKnowsOneMove: @ 0x08209EC8
 	.string "{0xFD}{0x02}は　わざを　1つしか\nもってない　ようじゃ……{EOS}"
-	.if (. - FieldScriptText_209EC8) > 0x1a
-	.error "FieldScriptText_209EC8 may not grow beyond its original slot"
+	.if (. - LilycoveCity_MoveDeletersHouse_Text_MonOnlyKnowsOneMove) > 0x1a
+	.error "LilycoveCity_MoveDeletersHouse_Text_MonOnlyKnowsOneMove may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_209EC8) < 0x1a
-	.space 0x1a - (. - FieldScriptText_209EC8)
+	.if (. - LilycoveCity_MoveDeletersHouse_Text_MonOnlyKnowsOneMove) < 0x1a
+	.space 0x1a - (. - LilycoveCity_MoveDeletersHouse_Text_MonOnlyKnowsOneMove)
 	.endif
-	@ field-script:0x209DF3 FieldScriptText_209EE2
-	.globl FieldScriptText_209EE2
-FieldScriptText_209EE2: @ 0x08209EE2
+	@ field-script:0x209DF3 LilycoveCity_MoveDeletersHouse_Text_MonsMoveShouldBeForgotten
+	.globl LilycoveCity_MoveDeletersHouse_Text_MonsMoveShouldBeForgotten
+LilycoveCity_MoveDeletersHouse_Text_MonsMoveShouldBeForgotten: @ 0x08209EE2
 	.string "むむ！\n{0xFD}{0x02}の　{0xFD}{0x03}じゃな？{EOS}"
-	.if (. - FieldScriptText_209EE2) > 0xf
-	.error "FieldScriptText_209EE2 may not grow beyond its original slot"
+	.if (. - LilycoveCity_MoveDeletersHouse_Text_MonsMoveShouldBeForgotten) > 0xf
+	.error "LilycoveCity_MoveDeletersHouse_Text_MonsMoveShouldBeForgotten may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_209EE2) < 0xf
-	.space 0xf - (. - FieldScriptText_209EE2)
+	.if (. - LilycoveCity_MoveDeletersHouse_Text_MonsMoveShouldBeForgotten) < 0xf
+	.space 0xf - (. - LilycoveCity_MoveDeletersHouse_Text_MonsMoveShouldBeForgotten)
 	.endif
-	@ field-script:0x209E2D FieldScriptText_209EF1
-	.globl FieldScriptText_209EF1
-FieldScriptText_209EF1: @ 0x08209EF1
+	@ field-script:0x209E2D LilycoveCity_MoveDeletersHouse_Text_MonHasForgottenMove
+	.globl LilycoveCity_MoveDeletersHouse_Text_MonHasForgottenMove
+LilycoveCity_MoveDeletersHouse_Text_MonHasForgottenMove: @ 0x08209EF1
 	.string "だいせいこう　じゃ！\p{0xFD}{0x02}は　{0xFD}{0x03}を\nわすれた　ようじゃ！{EOS}"
-	.if (. - FieldScriptText_209EF1) > 0x1e
-	.error "FieldScriptText_209EF1 may not grow beyond its original slot"
+	.if (. - LilycoveCity_MoveDeletersHouse_Text_MonHasForgottenMove) > 0x1e
+	.error "LilycoveCity_MoveDeletersHouse_Text_MonHasForgottenMove may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_209EF1) < 0x1e
-	.space 0x1e - (. - FieldScriptText_209EF1)
+	.if (. - LilycoveCity_MoveDeletersHouse_Text_MonHasForgottenMove) < 0x1e
+	.space 0x1e - (. - LilycoveCity_MoveDeletersHouse_Text_MonHasForgottenMove)
 	.endif
-	@ field-script:0x209E4E FieldScriptText_209F0F
-	.globl FieldScriptText_209F0F
-FieldScriptText_209F0F: @ 0x08209F0F
+	@ field-script:0x209E4E LilycoveCity_MoveDeletersHouse_Text_ComeAgain
+	.globl LilycoveCity_MoveDeletersHouse_Text_ComeAgain
+LilycoveCity_MoveDeletersHouse_Text_ComeAgain: @ 0x08209F0F
 	.string "わすれさせたい　わざが　あったら\nまた　くるのじゃぞ！{EOS}"
-	.if (. - FieldScriptText_209F0F) > 0x1c
-	.error "FieldScriptText_209F0F may not grow beyond its original slot"
+	.if (. - LilycoveCity_MoveDeletersHouse_Text_ComeAgain) > 0x1c
+	.error "LilycoveCity_MoveDeletersHouse_Text_ComeAgain may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_209F0F) < 0x1c
-	.space 0x1c - (. - FieldScriptText_209F0F)
+	.if (. - LilycoveCity_MoveDeletersHouse_Text_ComeAgain) < 0x1c
+	.space 0x1c - (. - LilycoveCity_MoveDeletersHouse_Text_ComeAgain)
 	.endif
-	@ field-script:0x209E44 FieldScriptText_209F2B
-	.globl FieldScriptText_209F2B
-FieldScriptText_209F2B: @ 0x08209F2B
+	@ field-script:0x209E44 LilycoveCity_MoveDeletersHouse_Text_EggCantForgetMoves
+	.globl LilycoveCity_MoveDeletersHouse_Text_EggCantForgetMoves
+LilycoveCity_MoveDeletersHouse_Text_EggCantForgetMoves: @ 0x08209F2B
 	.string "なぬ！？　タマゴは\nわざを　おぼえていない　ようじゃが……？{EOS}"
-	.if (. - FieldScriptText_209F2B) > 0x1f
-	.error "FieldScriptText_209F2B may not grow beyond its original slot"
+	.if (. - LilycoveCity_MoveDeletersHouse_Text_EggCantForgetMoves) > 0x1f
+	.error "LilycoveCity_MoveDeletersHouse_Text_EggCantForgetMoves may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_209F2B) < 0x1f
-	.space 0x1f - (. - FieldScriptText_209F2B)
+	.if (. - LilycoveCity_MoveDeletersHouse_Text_EggCantForgetMoves) < 0x1f
+	.space 0x1f - (. - LilycoveCity_MoveDeletersHouse_Text_EggCantForgetMoves)
 	.endif
-	@ field-script:0x209E5B FieldScriptText_209F4A
-	.globl FieldScriptText_209F4A
-FieldScriptText_209F4A: @ 0x08209F4A
+	@ field-script:0x209E5B LilycoveCity_MoveDeletersHouse_Text_CantForgetSurf
+	.globl LilycoveCity_MoveDeletersHouse_Text_CantForgetSurf
+LilycoveCity_MoveDeletersHouse_Text_CantForgetSurf: @ 0x08209F4A
 	.string "むむ！\p{0xFD}{0x02}は　なみのりを\nわすれたくない　ようじゃ！{EOS}"
-	.if (. - FieldScriptText_209F4A) > 0x1c
-	.error "FieldScriptText_209F4A may not grow beyond its original slot"
+	.if (. - LilycoveCity_MoveDeletersHouse_Text_CantForgetSurf) > 0x1c
+	.error "LilycoveCity_MoveDeletersHouse_Text_CantForgetSurf may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_209F4A) < 0x1c
-	.space 0x1c - (. - FieldScriptText_209F4A)
+	.if (. - LilycoveCity_MoveDeletersHouse_Text_CantForgetSurf) < 0x1c
+	.space 0x1c - (. - LilycoveCity_MoveDeletersHouse_Text_CantForgetSurf)
 	.endif
 	@ analyzed canonical ROM range 0x08209F66-0x08209F82
 	@ semantic recovery: script_data; byte-verified against linked ROM

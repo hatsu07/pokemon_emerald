@@ -1060,10 +1060,10 @@ EventScriptData_JP_08242EE0:
 	waitstate
 	goto EventScriptData_JP_08242E48
 	end
-	loadword 0x00, FieldScriptText_2439D6
+	loadword 0x00, gText_PokemartSign
 	callstd 0x03
 	end
-	loadword 0x00, FieldScriptText_2439F5
+	loadword 0x00, gText_PokemonCenterSign
 	callstd 0x03
 	end
 	.globl EventScriptData_JP_08242F08

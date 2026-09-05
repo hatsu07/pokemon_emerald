@@ -1,82 +1,82 @@
-	@ field-script:0x242EF8 FieldScriptText_2439D6
-	.globl FieldScriptText_2439D6
-FieldScriptText_2439D6: @ 0x082439D6
+	@ field-script:0x242EF8 gText_PokemartSign
+	.globl gText_PokemartSign
+gText_PokemartSign: @ 0x082439D6
 	.string "べんりなどうぐ　いろいろ　あります\n「フレンドリィショップ」{EOS}"
-	.if (. - FieldScriptText_2439D6) > 0x1f
-	.error "FieldScriptText_2439D6 may not grow beyond its original slot"
+	.if (. - gText_PokemartSign) > 0x1f
+	.error "gText_PokemartSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2439D6) < 0x1f
-	.space 0x1f - (. - FieldScriptText_2439D6)
+	.if (. - gText_PokemartSign) < 0x1f
+	.space 0x1f - (. - gText_PokemartSign)
 	.endif
-	@ field-script:0x242F01 FieldScriptText_2439F5
-	.globl FieldScriptText_2439F5
-FieldScriptText_2439F5: @ 0x082439F5
+	@ field-script:0x242F01 gText_PokemonCenterSign
+	.globl gText_PokemonCenterSign
+gText_PokemonCenterSign: @ 0x082439F5
 	.string "つかれた　ポケモンも　ひとやすみ！\n「ポケモンセンター」{EOS}"
-	.if (. - FieldScriptText_2439F5) > 0x1d
-	.error "FieldScriptText_2439F5 may not grow beyond its original slot"
+	.if (. - gText_PokemonCenterSign) > 0x1d
+	.error "gText_PokemonCenterSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2439F5) < 0x1d
-	.space 0x1d - (. - FieldScriptText_2439F5)
+	.if (. - gText_PokemonCenterSign) < 0x1d
+	.space 0x1d - (. - gText_PokemonCenterSign)
 	.endif
-	@ field-script:0x24C4FF FieldScriptText_243A12
-	.globl FieldScriptText_243A12
-FieldScriptText_243A12: @ 0x08243A12
+	@ field-script:0x24C4FF gText_MomOrDadMightLikeThisProgram
+	.globl gText_MomOrDadMightLikeThisProgram
+gText_MomOrDadMightLikeThisProgram: @ 0x08243A12
 	.string "{0xFD}{0x02}が　すきそうな　ばんぐみをやってる！\n…………………………………………………\pさきを　いそがなきゃ！{EOS}"
-	.if (. - FieldScriptText_243A12) > 0x35
-	.error "FieldScriptText_243A12 may not grow beyond its original slot"
+	.if (. - gText_MomOrDadMightLikeThisProgram) > 0x35
+	.error "gText_MomOrDadMightLikeThisProgram may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243A12) < 0x35
-	.space 0x35 - (. - FieldScriptText_243A12)
+	.if (. - gText_MomOrDadMightLikeThisProgram) < 0x35
+	.space 0x35 - (. - gText_MomOrDadMightLikeThisProgram)
 	.endif
-	@ field-script:0x20B1A6 FieldScriptText_243A47
-	.globl FieldScriptText_243A47
-FieldScriptText_243A47: @ 0x08243A47
+	@ field-script:0x20B1A6 gText_WhichFloorWouldYouLike
+	.globl gText_WhichFloorWouldYouLike
+gText_WhichFloorWouldYouLike: @ 0x08243A47
 	.string "ミナモ　デパートへ　ようこそ！\pなんかいへ　いきますか？{EOS}"
-	.if (. - FieldScriptText_243A47) > 0x1d
-	.error "FieldScriptText_243A47 may not grow beyond its original slot"
+	.if (. - gText_WhichFloorWouldYouLike) > 0x1d
+	.error "gText_WhichFloorWouldYouLike may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243A47) < 0x1d
-	.space 0x1d - (. - FieldScriptText_243A47)
+	.if (. - gText_WhichFloorWouldYouLike) < 0x1d
+	.space 0x1d - (. - gText_WhichFloorWouldYouLike)
 	.endif
-	@ field-script:0x1EA3ED FieldScriptText_243A64
-	.globl FieldScriptText_243A64
-FieldScriptText_243A64: @ 0x08243A64
+	@ field-script:0x1EA3ED gText_SandstormIsVicious
+	.globl gText_SandstormIsVicious
+gText_SandstormIsVicious: @ 0x08243A64
 	.string "さばくの　すなあらしが　ひどくて\nさきに　すすめない！{EOS}"
-	.if (. - FieldScriptText_243A64) > 0x1c
-	.error "FieldScriptText_243A64 may not grow beyond its original slot"
+	.if (. - gText_SandstormIsVicious) > 0x1c
+	.error "gText_SandstormIsVicious may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243A64) < 0x1c
-	.space 0x1c - (. - FieldScriptText_243A64)
+	.if (. - gText_SandstormIsVicious) < 0x1c
+	.space 0x1c - (. - gText_SandstormIsVicious)
 	.endif
-	@ field-script:0x2440DF FieldScriptText_243A80
-	.globl FieldScriptText_243A80
-FieldScriptText_243A80: @ 0x08243A80
+	@ field-script:0x2440DF gText_SelectWithoutRegisteredItem
+	.globl gText_SelectWithoutRegisteredItem
+gText_SelectWithoutRegisteredItem: @ 0x08243A80
 	.string "バッグに　いれてある　どうぐを\nべんりボタンに　とうろく　できます{EOS}"
-	.if (. - FieldScriptText_243A80) > 0x22
-	.error "FieldScriptText_243A80 may not grow beyond its original slot"
+	.if (. - gText_SelectWithoutRegisteredItem) > 0x22
+	.error "gText_SelectWithoutRegisteredItem may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243A80) < 0x22
-	.space 0x22 - (. - FieldScriptText_243A80)
+	.if (. - gText_SelectWithoutRegisteredItem) < 0x22
+	.space 0x22 - (. - gText_SelectWithoutRegisteredItem)
 	.endif
-	@ field-script:0x1F01FD FieldScriptText_243AA2
-	.globl FieldScriptText_243AA2
-FieldScriptText_243AA2: @ 0x08243AA2
+	@ field-script:0x1F01FD gText_PokemonTrainerSchoolEmail
+	.globl gText_PokemonTrainerSchoolEmail
+gText_PokemonTrainerSchoolEmail: @ 0x08243AA2
 	.string "パソコンに\nポケモン　トレーナー　こうざの\lメールが　きている！\p……　……　……\pポケモンが　おぼえられる　わざは　4つ！\pどんな　わざを　おぼえさせるかで\nトレーナーの　じつりょくが　とわれます！\p……　……　……{EOS}"
-	.if (. - FieldScriptText_243AA2) > 0x6e
-	.error "FieldScriptText_243AA2 may not grow beyond its original slot"
+	.if (. - gText_PokemonTrainerSchoolEmail) > 0x6e
+	.error "gText_PokemonTrainerSchoolEmail may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243AA2) < 0x6e
-	.space 0x6e - (. - FieldScriptText_243AA2)
+	.if (. - gText_PokemonTrainerSchoolEmail) < 0x6e
+	.space 0x6e - (. - gText_PokemonTrainerSchoolEmail)
 	.endif
-	@ field-script:0x1F01E2 FieldScriptText_243B10
-	.globl FieldScriptText_243B10
-FieldScriptText_243B10: @ 0x08243B10
+	@ field-script:0x1F01E2 Text_BootUpPC
+	.globl Text_BootUpPC
+Text_BootUpPC: @ 0x08243B10
 	.string "{0xFD}{0x01}は　パソコンの\nスイッチを　いれた！{EOS}"
-	.if (. - FieldScriptText_243B10) > 0x15
-	.error "FieldScriptText_243B10 may not grow beyond its original slot"
+	.if (. - Text_BootUpPC) > 0x15
+	.error "Text_BootUpPC may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243B10) < 0x15
-	.space 0x15 - (. - FieldScriptText_243B10)
+	.if (. - Text_BootUpPC) < 0x15
+	.space 0x15 - (. - Text_BootUpPC)
 	.endif
 	@ field-script:0x2592C5 FieldScriptText_243B25
 	.globl FieldScriptText_243B25

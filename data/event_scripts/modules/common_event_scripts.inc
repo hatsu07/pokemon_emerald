@@ -1,7 +1,7 @@
 	.globl EventScriptData_JP_082440DD
 EventScriptData_JP_082440DD: @ 0x082440DD
 	@ Decoded event bytecode: exact ROM size 0x9
-	loadword 0x00, FieldScriptText_243A80
+	loadword 0x00, gText_SelectWithoutRegisteredItem
 	callstd 0x03
 	end
 	.globl EventScriptData_JP_082440E6

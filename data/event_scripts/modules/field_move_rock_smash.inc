@@ -15,7 +15,7 @@ lockall
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, EventScript_JP_0825670D
-	loadword 0x00, FieldScriptText_25665C
+	loadword 0x00, Text_MonUsedFieldMove
 	callstd 0x04
 	closemessage
 	dofieldeffect 0x0025

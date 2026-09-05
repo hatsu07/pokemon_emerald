@@ -300,7 +300,7 @@ EventScript_JP_081F01D5: @ 0x081F01D5
 	@ event command: special
 	special DoLotteryCornerComputerEffect
 	playse 0x0004
-	loadword 0x00, FieldScriptText_243B10
+	loadword 0x00, Text_BootUpPC
 	callstd 0x04
 	@ event command: special
 	special BedroomPC
@@ -317,7 +317,7 @@ EventScript_JP_081F01EE: @ 0x081F01EE
 	releaseall
 	end
 EventScript_JP_081F01FB: @ 0x081F01FB
-	loadword 0x00, FieldScriptText_243AA2
+	loadword 0x00, gText_PokemonTrainerSchoolEmail
 	callstd 0x04
 	releaseall
 	end

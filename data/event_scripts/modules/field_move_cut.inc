@@ -11,11 +11,11 @@ lockall
 	setfieldeffectargument 0x00, 0x800D
 	bufferpartymonnick 0x00, 0x800D
 	buffermovename 0x01, 0x000F
-	loadword 0x00, FieldScriptText_25663B
+	loadword 0x00, Text_WantToCut
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, EventScript_JP_08256638
-	loadword 0x00, FieldScriptText_25665C
+	loadword 0x00, Text_MonUsedFieldMove
 	callstd 0x04
 	closemessage
 	dofieldeffect 0x0002
@@ -50,7 +50,7 @@ FieldMoveCut_Movement_CutTree: @ 0x0825662C
 	cut_tree
 	step_end
 EventScript_JP_0825662E: @ 0x0825662E
-	loadword 0x00, FieldScriptText_25666B
+	loadword 0x00, Text_CantCut
 	callstd 0x04
 	releaseall
 	end
