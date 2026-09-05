@@ -3377,13 +3377,13 @@ _08013C5A:
 	adds r0, r3, #0
 	adds r0, #0x60
 	ldrh r0, [r0]
-	bl sub_0801B464
+	bl MysteryGift_TryEnableStatsByFlagId
 	b _08013C9C
 	.align 2, 0
 _08013C90: .4byte 0x0202207C
 _08013C94: .4byte 0x020397F8
 _08013C98:
-	bl sub_0801B458
+	bl MysteryGift_DisableStats
 _08013C9C:
 	bl ResetBlockReceivedFlags
 	adds r0, r6, #0
@@ -3693,7 +3693,7 @@ Task_StartActivity: @ 0x08013F14
 	sub sp, #4
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
-	bl sub_0801B458
+	bl MysteryGift_DisableStats
 	ldr r0, _08013F34
 	ldrb r0, [r0]
 	subs r0, #1

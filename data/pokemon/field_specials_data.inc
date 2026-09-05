@@ -114,7 +114,7 @@ gFieldSpecialsData_08592674: @ 0x08592674
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x9 bytes=9
 	.byte 0x08, 0x10, 0x18, 0x20, 0x26, 0x2E, 0x34, 0x38, 0x39
-	@ pret/pokeemerald-jp direct xref for 0x0859267D: field_specials.s: sub_08139C68
+	@ pret/pokeemerald-jp direct xref for 0x0859267D: field_specials.s: FieldSpecial_MoveElevatorWindowLights
 	.globl gFieldSpecialsData_0859267D
 gFieldSpecialsData_0859267D: @ 0x0859267D
 	@ analyzed canonical ROM range 0x0859267D-0x08592685

@@ -1112,8 +1112,8 @@ _0801B2A8: .4byte 0x0000034F
 _0801B2AC: .4byte 0x082C3338
 	thumb_func_end MysteryGift_GetCardStatFromLinkData
 
-	thumb_func_start sub_0801B2B0
-sub_0801B2B0: @ 0x0801B2B0
+	thumb_func_start IncrementCardStat
+IncrementCardStat: @ 0x0801B2B0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r2, _0801B2D8
@@ -1191,7 +1191,7 @@ _0801B34A:
 	bx r0
 	.align 2, 0
 _0801B350: .4byte 0x000003E7
-	thumb_func_end sub_0801B2B0
+	thumb_func_end IncrementCardStat
 
 	thumb_func_start mevent_081445C0
 mevent_081445C0: @ 0x0801B354
@@ -1313,18 +1313,18 @@ _0801B450: .4byte 0x000003A7
 _0801B454: .4byte 0x082C3338
 	thumb_func_end mevent_081445C0
 
-	thumb_func_start sub_0801B458
-sub_0801B458: @ 0x0801B458
+	thumb_func_start MysteryGift_DisableStats
+MysteryGift_DisableStats: @ 0x0801B458
 	ldr r1, _0801B460
 	movs r0, #0
 	str r0, [r1]
 	bx lr
 	.align 2, 0
 _0801B460: .4byte 0x02022924
-	thumb_func_end sub_0801B458
+	thumb_func_end MysteryGift_DisableStats
 
-	thumb_func_start sub_0801B464
-sub_0801B464: @ 0x0801B464
+	thumb_func_start MysteryGift_TryEnableStatsByFlagId
+MysteryGift_TryEnableStatsByFlagId: @ 0x0801B464
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1357,10 +1357,10 @@ _0801B4A2:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_0801B464
+	thumb_func_end MysteryGift_TryEnableStatsByFlagId
 
-	thumb_func_start sub_0801B4A8
-sub_0801B4A8: @ 0x0801B4A8
+	thumb_func_start MysteryGift_TryIncrementStat
+MysteryGift_TryIncrementStat: @ 0x0801B4A8
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _0801B4D0
@@ -1401,7 +1401,7 @@ _0801B4EC:
 	movs r0, #1
 _0801B4F6:
 	movs r3, #5
-	bl sub_0801B5B8
+	bl IncrementCardStatForNewTrainer
 	b _0801B514
 	.align 2, 0
 _0801B500: .4byte 0x03005AEC
@@ -1419,7 +1419,7 @@ _0801B514:
 _0801B518: .4byte 0x082C332C
 _0801B51C: .4byte 0x000003F2
 _0801B520: .4byte 0x082C3338
-	thumb_func_end sub_0801B4A8
+	thumb_func_end MysteryGift_TryIncrementStat
 
 	thumb_func_start ClearSavedTrainerIds
 ClearSavedTrainerIds: @ 0x0801B524
@@ -1507,8 +1507,8 @@ _0801B5B0:
 	.align 2, 0
 	thumb_func_end RecordTrainerId
 
-	thumb_func_start sub_0801B5B8
-sub_0801B5B8: @ 0x0801B5B8
+	thumb_func_start IncrementCardStatForNewTrainer
+IncrementCardStatForNewTrainer: @ 0x0801B5B8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -1518,11 +1518,11 @@ sub_0801B5B8: @ 0x0801B5B8
 	cmp r0, #0
 	beq _0801B5D0
 	adds r0, r4, #0
-	bl sub_0801B2B0
+	bl IncrementCardStat
 _0801B5D0:
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0801B5B8
+	thumb_func_end IncrementCardStatForNewTrainer
 

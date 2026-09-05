@@ -4019,7 +4019,7 @@ _08139B42:
 	bl SetCameraPanningCallback
 	ldrb r1, [r4, #0xc]
 	adds r0, r5, #0
-	bl sub_08139C68
+	bl FieldSpecial_MoveElevatorWindowLights
 	movs r0, #0x59
 	bl PlaySE
 	pop {r4, r5, r6}
@@ -4150,8 +4150,8 @@ CloseDeptStoreElevatorWindow: @ 0x08139C4C
 _08139C64: .4byte 0x0203A82A
 	thumb_func_end CloseDeptStoreElevatorWindow
 
-	thumb_func_start sub_08139C68
-sub_08139C68: @ 0x08139C68
+	thumb_func_start FieldSpecial_MoveElevatorWindowLights
+FieldSpecial_MoveElevatorWindowLights: @ 0x08139C68
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -4190,7 +4190,7 @@ _08139CA8:
 _08139CB0: .4byte 0x08139CBD
 _08139CB4: .4byte 0x03005B60
 _08139CB8: .4byte gFieldSpecialsData_0859267D
-	thumb_func_end sub_08139C68
+	thumb_func_end FieldSpecial_MoveElevatorWindowLights
 
 	thumb_func_start MoveElevatorWindowLights
 MoveElevatorWindowLights: @ 0x08139CBC
