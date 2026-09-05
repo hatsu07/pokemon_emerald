@@ -76,7 +76,7 @@ gBattleScriptingCommandsTable: @ 0x082EC694
 	.4byte atk46_playanimation2
 	.4byte atk47_setgraphicalstatchangevalues
 	.4byte atk48_playstatchangeanimation
-	.4byte sub_0804B7FC
+	.4byte atk49_moveend
 	.4byte atk4A_typecalc2
 	.4byte atk4B_returnatktoball
 	.4byte atk4C_getswitchedmondata

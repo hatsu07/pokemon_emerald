@@ -4876,8 +4876,8 @@ _080416A4: .4byte 0x02023D78
 _080416A8: .4byte 0xFF7FFFFF
 	thumb_func_end TryClearRageStatuses
 
-	thumb_func_start sub_080416AC
-sub_080416AC: @ 0x080416AC
+	thumb_func_start AtkCanceller_UnableToUseMove
+AtkCanceller_UnableToUseMove: @ 0x080416AC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4894,10 +4894,8 @@ sub_080416AC: @ 0x080416AC
 	.align 2, 0
 _080416C8: .4byte 0x0202411C
 _080416CC: .4byte 0x02024140
-	thumb_func_end sub_080416AC
 
-	thumb_func_start AtkCanceller_UnableToUseMove
-AtkCanceller_UnableToUseMove: @ 0x080416D0
+	.LAtkCanceller_UnableToUseMove_080416D0: @ 0x080416D0
 	mov r3, sb
 	cmp r3, #0
 	beq _080416DA
@@ -5928,7 +5926,7 @@ _08041FB0:
 	ldrb r0, [r0]
 	cmp r0, #0xe
 	beq _08041FC8
-	bl AtkCanceller_UnableToUseMove
+	bl .LAtkCanceller_UnableToUseMove_080416D0
 _08041FC8:
 	mov r0, sb
 	cmp r0, #2
@@ -7059,7 +7057,7 @@ _080428F0:
 	mov sb, r0
 	cmp r0, #0
 	beq _08042904
-	bl sub_08043F18
+	bl .LAbilityBattleEffects_08043F18
 _08042904:
 	adds r0, r6, #1
 	lsls r0, r0, #0x18
@@ -9652,10 +9650,8 @@ _08043F00:
 _08043F0C: .4byte 0x02023D10
 _08043F10: .4byte 0x02023D28
 _08043F14: .4byte 0x02023EAE
-	thumb_func_end AbilityBattleEffects
 
-	thumb_func_start sub_08043F18
-sub_08043F18: @ 0x08043F18
+	.LAbilityBattleEffects_08043F18: @ 0x08043F18
 	ldr r0, _08043F30
 	bl BattleScriptPushCursorAndCallback
 	ldr r0, _08043F34
@@ -9834,7 +9830,7 @@ _0804407A:
 _0804408C: .4byte 0x02023D10
 _08044090: .4byte 0x02023D28
 _08044094: .4byte 0x02023EAE
-	thumb_func_end sub_08043F18
+	thumb_func_end AbilityBattleEffects
 
 	thumb_func_start BattleScriptExecute
 BattleScriptExecute: @ 0x08044098

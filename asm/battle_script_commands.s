@@ -52,7 +52,7 @@ _08045C98: .4byte 0x02023F24
 _08045C9C: .4byte 0x02023EB8
 _08045CA0: .4byte 0x08286FD6
 _08045CA4:
-	bl sub_080416AC
+	bl AtkCanceller_UnableToUseMove
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
 	cmp r2, #0
@@ -11544,8 +11544,8 @@ _0804B7EA:
 	bx r0
 	thumb_func_end atk48_playstatchangeanimation
 
-	thumb_func_start sub_0804B7FC
-sub_0804B7FC: @ 0x0804B7FC
+	thumb_func_start atk49_moveend
+atk49_moveend: @ 0x0804B7FC
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -11648,10 +11648,8 @@ _0804B8B0:
 	.align 2, 0
 _0804B8D4: .4byte 0x02023D08
 _0804B8D8: .4byte 0xFFFBFF3F
-	thumb_func_end sub_0804B7FC
 
-	thumb_func_start sub_0804B8DC
-sub_0804B8DC: @ 0x0804B8DC
+	.Latk49_moveend_0804B8DC: @ 0x0804B8DC
 	strb r2, [r7]
 	ldr r0, [r5]
 	orrs r0, r6
@@ -11697,10 +11695,8 @@ _0804B932:
 _0804B938: .4byte 0x082ED220
 _0804B93C: .4byte 0x02023E8E
 _0804B940: .4byte 0x02024118
-	thumb_func_end sub_0804B8DC
 
-	thumb_func_start atk49_moveend
-atk49_moveend: @ 0x0804B944
+	.Latk49_moveend_0804B944: @ 0x0804B944
 	mov r2, sl
 	cmp r2, #0
 	beq _0804B94E
@@ -12716,7 +12712,7 @@ _0804C110: .4byte 0x02023E90
 	ldrh r0, [r0, #0x28]
 	cmp r0, #0
 	beq _0804C18E
-	bl sub_0804B8DC
+	bl .Latk49_moveend_0804B8DC
 _0804C18E:
 	ldr r0, [r5]
 	orrs r0, r6
@@ -12755,7 +12751,7 @@ _0804C1C8:
 	ldrb r0, [r5, #0x14]
 	cmp r0, #0x11
 	beq _0804C1D4
-	bl atk49_moveend
+	bl .Latk49_moveend_0804B944
 _0804C1D4:
 	mov r1, ip
 	ldrb r0, [r1, #0x14]
