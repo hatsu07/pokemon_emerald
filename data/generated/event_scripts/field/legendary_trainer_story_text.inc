@@ -101,6 +101,9 @@ FieldScriptText_2552ED: @ 0x082552ED
 	.if (. - FieldScriptText_2552ED) < 0x29
 	.space 0x29 - (. - FieldScriptText_2552ED)
 	.endif
+
+	.globl MauvilleCity_PokemonCenter_1F_Text_SavedGameTitle
+MauvilleCity_PokemonCenter_1F_Text_SavedGameTitle: @ 0x08255316
 	@ analyzed canonical ROM range 0x08255316-0x08255322
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x7A, 0x9F, 0xAE, 0x64, 0x2D, 0x00, 0x06, 0x07, 0x1F, 0x08, 0x50, 0x10, 0x00

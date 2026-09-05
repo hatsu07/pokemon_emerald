@@ -2444,23 +2444,18 @@
 
 @ 0x0821A4B4
 .globl NewMauville_Inside_EventScript_BlueButton
-.set NewMauville_Inside_EventScript_BlueButton, FieldScriptText_21A416 + 0x9E
 
 @ 0x0821A4CC
 .globl NewMauville_Inside_EventScript_GreenButton
-.set NewMauville_Inside_EventScript_GreenButton, FieldScriptText_21A416 + 0xB6
 
 @ 0x0821A780
 .globl NewMauville_Inside_EventScript_RedButton
-.set NewMauville_Inside_EventScript_RedButton, FieldScriptText_21A416 + 0x36A
 
 @ 0x0821A7EA
 .globl NewMauville_Inside_EventScript_Generator
-.set NewMauville_Inside_EventScript_Generator, FieldScriptText_21A416 + 0x3D4
 
 @ 0x0821A80A
 .globl NewMauville_Inside_EventScript_Voltorb1
-.set NewMauville_Inside_EventScript_Voltorb1, FieldScriptText_21A416 + 0x3F4
 
 @ 0x0821A857
 .globl NewMauville_Inside_EventScript_Voltorb2
