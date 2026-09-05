@@ -3743,7 +3743,7 @@ _08085BDC:
 	beq _08085BEA
 	cmp r4, #6
 	beq _08085BEA
-	bl sub_081D5840
+	bl LoadTrainerHillFloorObjectEventScripts
 	b _08085BEE
 _08085BEA:
 	bl LoadSaveblockEventObjScripts

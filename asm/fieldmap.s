@@ -93,7 +93,7 @@ InitTrainerHillMap: @ 0x08087748
 	adds r1, r4, #0
 	bl CpuFastSet
 	adds r0, r4, #0
-	bl sub_081D590C
+	bl GenerateTrainerHillFloorLayout
 	add sp, #4
 	pop {r4}
 	pop {r0}

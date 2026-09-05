@@ -5406,8 +5406,8 @@ BagMenu_CancelSell: @ 0x081AD4F4
 _081AD524: .4byte 0x03005B68
 	thumb_func_end BagMenu_CancelSell
 
-	thumb_func_start sub_081AD528
-sub_081AD528: @ 0x081AD528
+	thumb_func_start InitSellHowManyInput
+InitSellHowManyInput: @ 0x081AD528
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5443,7 +5443,7 @@ sub_081AD528: @ 0x081AD528
 _081AD570: .4byte 0x03005B68
 _081AD574: .4byte 0x0203CB48
 _081AD578: .4byte 0x081AD5A9
-	thumb_func_end sub_081AD528
+	thumb_func_end InitSellHowManyInput
 
 	thumb_func_start bag_menu_leave_maybe_2
 bag_menu_leave_maybe_2: @ 0x081AD57C
@@ -5468,8 +5468,8 @@ _081AD5A0: .4byte 0x0203CB20
 _081AD5A4: .4byte 0x00000818
 	thumb_func_end bag_menu_leave_maybe_2
 
-	thumb_func_start sub_081AD5A8
-sub_081AD5A8: @ 0x081AD5A8
+	thumb_func_start Task_ChooseHowManyToSell
+Task_ChooseHowManyToSell: @ 0x081AD5A8
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -5548,7 +5548,7 @@ _081AD658:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081AD5A8
+	thumb_func_end Task_ChooseHowManyToSell
 
 	thumb_func_start BagMenu_ConfirmSell
 BagMenu_ConfirmSell: @ 0x081AD660
@@ -5984,8 +5984,8 @@ _081ADA10: .4byte 0x085C94DA
 _081ADA14: .4byte 0x081ADA19
 	thumb_func_end TryDepositItem
 
-	thumb_func_start sub_081ADA18
-sub_081ADA18: @ 0x081ADA18
+	thumb_func_start WaitDepositErrorMessage
+WaitDepositErrorMessage: @ 0x081ADA18
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -6017,7 +6017,7 @@ _081ADA50:
 	.align 2, 0
 _081ADA58: .4byte 0x03005B68
 _081ADA5C: .4byte 0x03002360
-	thumb_func_end sub_081ADA18
+	thumb_func_end WaitDepositErrorMessage
 
 	thumb_func_start IsWallysBag
 IsWallysBag: @ 0x081ADA60

@@ -1511,7 +1511,7 @@ LoadTrainerHillObjectEventTemplates: @ 0x081D56F0
 	lsls r1, r1, #4
 	adds r1, r0, r1
 	str r1, [sp, #4]
-	bl sub_081D5840
+	bl LoadTrainerHillFloorObjectEventScripts
 	cmp r0, #0
 	beq _081D5806
 	bl SetUpDataStruct
@@ -1656,8 +1656,8 @@ _081D5838: .4byte 0x000003BB
 _081D583C: .4byte 0x08276D0C
 	thumb_func_end LoadTrainerHillObjectEventTemplates
 
-	thumb_func_start sub_081D5840
-sub_081D5840: @ 0x081D5840
+	thumb_func_start LoadTrainerHillFloorObjectEventScripts
+LoadTrainerHillFloorObjectEventScripts: @ 0x081D5840
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r5, #1
@@ -1707,7 +1707,7 @@ _081D58A0: .4byte 0x00003D6D
 _081D58A4: .4byte 0x0203CC20
 _081D58A8: .4byte 0x00003D6E
 _081D58AC: .4byte 0x05000180
-	thumb_func_end sub_081D5840
+	thumb_func_end LoadTrainerHillFloorObjectEventScripts
 
 	thumb_func_start GetMapDataForFloor
 GetMapDataForFloor: @ 0x081D58B0
@@ -1758,8 +1758,8 @@ GetMapDataForFloor: @ 0x081D58B0
 _081D5908: .4byte 0x0203CC20
 	thumb_func_end GetMapDataForFloor
 
-	thumb_func_start sub_081D590C
-sub_081D590C: @ 0x081D590C
+	thumb_func_start GenerateTrainerHillFloorLayout
+GenerateTrainerHillFloorLayout: @ 0x081D590C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1882,7 +1882,7 @@ _081D59FC:
 	.align 2, 0
 _081D5A08: .4byte 0x02036FB8
 _081D5A0C: .4byte 0x03005B20
-	thumb_func_end sub_081D590C
+	thumb_func_end GenerateTrainerHillFloorLayout
 
 	thumb_func_start InTrainerHill
 InTrainerHill: @ 0x081D5A10
