@@ -116,7 +116,7 @@ gCgb3Vol: @ 0x085FD774
 	@ analyzed canonical ROM range 0x085FD774-0x085FD783
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x00, 0x00, 0x60, 0x60, 0x60, 0x60, 0x40, 0x40, 0x40, 0x40, 0x80, 0x80, 0x80, 0x80, 0x20, 0x20
-	@ pret/pokeemerald-jp direct xref for 0x085FD784: m4a.s: ply_note, sub_0828E23C
+	@ pret/pokeemerald-jp direct xref for 0x085FD784: m4a.s: ply_note, MPlayMain_CallFuncInR3
 	.globl gClockTable
 gClockTable: @ 0x085FD784
 	@ analyzed canonical ROM range 0x085FD784-0x085FD7B7

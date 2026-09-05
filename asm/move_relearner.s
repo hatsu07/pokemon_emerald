@@ -344,7 +344,7 @@ _0816087C: .4byte 0x02037C74
 	b _0816089E
 .LDoMoveRelearnerMain_Case4:
 	movs r0, #0
-	bl sub_08160E70
+	bl MoveRelearner_HandleInput
 	b .LDoMoveRelearnerMain_Case7_10_11_23
 .LDoMoveRelearnerMain_Case5:
 	movs r0, #0
@@ -361,7 +361,7 @@ _0816089E:
 _081608B0: .4byte 0x0203B900
 .LDoMoveRelearnerMain_Case6:
 	movs r0, #1
-	bl sub_08160E70
+	bl MoveRelearner_HandleInput
 	b .LDoMoveRelearnerMain_Case7_10_11_23
 .LDoMoveRelearnerMain_Case8:
 	bl MoveRelearnerRunTextPrinters
@@ -1049,8 +1049,8 @@ _08160E68: .4byte 0x02021C7C
 _08160E6C: .4byte 0x085AD9A0
 	thumb_func_end HideHeartSpritesAndShowTeachMoveText
 
-	thumb_func_start sub_08160E70
-sub_08160E70: @ 0x08160E70
+	thumb_func_start MoveRelearner_HandleInput
+MoveRelearner_HandleInput: @ 0x08160E70
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -1161,7 +1161,7 @@ _08160F64: .4byte 0x02021C54
 _08160F68: .4byte 0x082EACC4
 _08160F6C: .4byte 0x02021C7C
 _08160F70: .4byte 0x085AD9B2
-	thumb_func_end sub_08160E70
+	thumb_func_end MoveRelearner_HandleInput
 
 	thumb_func_start GetCurrentSelectedMove
 GetCurrentSelectedMove: @ 0x08160F74

@@ -1,5 +1,5 @@
 
-	@ asm/move_relearner.s:1128 sub_08160E70
+	@ asm/move_relearner.s:1128 MoveRelearner_HandleInput
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5ADAAF
 gText_Rom_5ADAAF: @ 0x085ADAAF

@@ -51,11 +51,11 @@ _0828D616:
 	cmp r3, #0
 	beq _0828D626
 	ldr r0, [r0, #0x24]
-	bl sub_0828DA1E
+	bl SoundMain_CallFuncInR3
 	ldr r0, [sp, #0x18]
 _0828D626:
 	ldr r3, [r0, #0x28]
-	bl sub_0828DA1E
+	bl SoundMain_CallFuncInR3
 	ldr r0, [sp, #0x18]
 	ldr r3, [r0, #0x10]
 	mov r8, r3
@@ -293,8 +293,8 @@ _0828D7FA:
 	bx r0
 	arm_func_end SoundMainRAM_Reverb
 
-	arm_func_start sub_0828D804
-sub_0828D804: @ 0x0828D804
+	arm_func_start SoundMainRAM_MixChannel
+SoundMainRAM_MixChannel: @ 0x0828D804
 	str r8, [sp]
 	ldr sb, [r4, #0x1c]
 	ldrb sl, [r4, #0xa]
@@ -302,7 +302,7 @@ sub_0828D804: @ 0x0828D804
 	ldrb r0, [r4, #1]
 	tst r0, #0x30
 	beq _0828D828
-	bl sub_0828DA24
+	bl SoundMainRAM_MixDeltaCompressedChannel
 	b _0828D9E8
 _0828D828:
 	lsl sl, sl, #0x10
@@ -460,17 +460,17 @@ _0828DA0A:
 	mov sl, r2
 	mov fp, r3
 	pop {r3}
-	arm_func_end sub_0828D804
+	arm_func_end SoundMainRAM_MixChannel
 
-	non_word_aligned_thumb_func_start sub_0828DA1E
-sub_0828DA1E: @ 0x0828DA1E
+	non_word_aligned_thumb_func_start SoundMain_CallFuncInR3
+SoundMain_CallFuncInR3: @ 0x0828DA1E
 	bx r3
 	.align 2, 0
 _0828DA20: .4byte 0x68736D53
-	thumb_func_end sub_0828DA1E
+	thumb_func_end SoundMain_CallFuncInR3
 
-	arm_func_start sub_0828DA24
-sub_0828DA24: @ 0x0828DA24
+	arm_func_start SoundMainRAM_MixDeltaCompressedChannel
+SoundMainRAM_MixDeltaCompressedChannel: @ 0x0828DA24
 	ldr r6, [r4, #0x24]
 	ldrb r0, [r4]
 	tst r0, #0x20
@@ -667,7 +667,7 @@ _0828DCB4:
 	str r7, [r5, #0x630]
 	str r6, [r5], #4
 	pop {r8, ip, pc}
-	arm_func_end sub_0828DA24
+	arm_func_end SoundMainRAM_MixDeltaCompressedChannel
 
 	arm_func_start sub_0828DCE0
 sub_0828DCE0: @ 0x0828DCE0
@@ -822,8 +822,8 @@ ld_r3_tp_adr_i: @ 0x0828DE08
 	ldr r2, [r1, #0x40]
 	thumb_func_end ld_r3_tp_adr_i
 
-	non_word_aligned_thumb_func_start sub_0828DE0A
-sub_0828DE0A: @ 0x0828DE0A
+	non_word_aligned_thumb_func_start AdvanceTrackCommandAndValidateAddress
+AdvanceTrackCommandAndValidateAddress: @ 0x0828DE0A
 	adds r3, r2, #1
 	str r3, [r1, #0x40]
 	ldrb r3, [r2]
@@ -847,7 +847,7 @@ _0828DE16:
 	str r0, [r1, #0x40]
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0828DE0A
+	thumb_func_end AdvanceTrackCommandAndValidateAddress
 
 	thumb_func_start ply_patt
 ply_patt: @ 0x0828DE34
@@ -1070,7 +1070,7 @@ ply_port: @ 0x0828DF80
 	adds r2, #1
 	ldr r0, _0828DF94
 	adds r0, r0, r3
-	bl sub_0828DE0A
+	bl AdvanceTrackCommandAndValidateAddress
 	strb r3, [r0]
 	bx ip
 	.align 2, 0
@@ -1135,7 +1135,7 @@ _0828DFEE:
 	cmp r3, #0
 	beq _0828E000
 	ldr r0, [r0, #0x3c]
-	bl sub_0828E23C
+	bl MPlayMain_CallFuncInR3
 _0828E000:
 	pop {r0}
 	push {r4, r5, r6, r7}
@@ -1245,7 +1245,7 @@ _0828E0B6:
 	subs r0, #0xcf
 	adds r1, r7, #0
 	adds r2, r5, #0
-	bl sub_0828E23C
+	bl MPlayMain_CallFuncInR3
 	b _0828E0F8
 _0828E0CC:
 	cmp r1, #0xb0
@@ -1259,7 +1259,7 @@ _0828E0CC:
 	ldr r3, [r3, r0]
 	adds r0, r7, #0
 	adds r1, r5, #0
-	bl sub_0828E23C
+	bl MPlayMain_CallFuncInR3
 	ldrb r0, [r5]
 	cmp r0, #0
 	beq _0828E154
@@ -1411,7 +1411,7 @@ _0828E1E8:
 	adds r1, r2, #0
 	ldrb r2, [r5, #9]
 	adds r0, r6, #0
-	bl sub_0828E23C
+	bl MPlayMain_CallFuncInR3
 	str r0, [r4, #0x20]
 	ldrb r0, [r4, #0x1d]
 	movs r1, #2
@@ -1451,14 +1451,14 @@ _0828E22C:
 	pop {r3}
 	thumb_func_end MPlayMain
 
-	thumb_func_start sub_0828E23C
-sub_0828E23C: @ 0x0828E23C
+	thumb_func_start MPlayMain_CallFuncInR3
+MPlayMain_CallFuncInR3: @ 0x0828E23C
 	bx r3
 	.align 2, 0
 _0828E240: .4byte gClockTable
 _0828E244: .4byte 0x03007FF0
 _0828E248: .4byte 0x68736D53
-	thumb_func_end sub_0828E23C
+	thumb_func_end MPlayMain_CallFuncInR3
 
 	thumb_func_start TrackStop
 TrackStop: @ 0x0828E24C
@@ -1483,7 +1483,7 @@ _0828E260:
 	ldr r3, _0828E28C
 	ldr r3, [r3]
 	ldr r3, [r3, #0x2c]
-	bl sub_0828E23C
+	bl MPlayMain_CallFuncInR3
 _0828E278:
 	strb r6, [r4]
 _0828E27A:
@@ -1782,7 +1782,7 @@ _0828E47C:
 	ldr r0, [sp, #0xc]
 	ldr r3, [sp, #4]
 	ldr r3, [r3, #0x30]
-	bl sub_0828E23C
+	bl MPlayMain_CallFuncInR3
 	b _0828E49C
 _0828E48E:
 	ldr r0, [r5, #0x3c]
@@ -1874,20 +1874,20 @@ _0828E516:
 	.align 2, 0
 	thumb_func_end clear_modM
 
-	thumb_func_start sub_0828E520
-sub_0828E520: @ 0x0828E520
+	thumb_func_start ld_r3_tp_adr_i_unchecked
+ld_r3_tp_adr_i_unchecked: @ 0x0828E520
 	ldr r2, [r1, #0x40]
 	adds r3, r2, #1
 	str r3, [r1, #0x40]
 	ldrb r3, [r2]
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_0828E520
+	thumb_func_end ld_r3_tp_adr_i_unchecked
 
 	thumb_func_start ply_lfos
 ply_lfos: @ 0x0828E52C
 	mov ip, lr
-	bl sub_0828E520
+	bl ld_r3_tp_adr_i_unchecked
 	strb r3, [r1, #0x19]
 	cmp r3, #0
 	bne _0828E53C
@@ -1900,7 +1900,7 @@ _0828E53C:
 	thumb_func_start ply_mod
 ply_mod: @ 0x0828E540
 	mov ip, lr
-	bl sub_0828E520
+	bl ld_r3_tp_adr_i_unchecked
 	strb r3, [r1, #0x17]
 	cmp r3, #0
 	bne _0828E550

@@ -8095,8 +8095,8 @@ _0829B8A0: .4byte 0x03001AAC
 _0829B8A4: .4byte 0x03001AB0
 	thumb_func_end initialise_monitor_handles
 
-	thumb_func_start sub_0829B8A8
-sub_0829B8A8: @ 0x0829B8A8
+	thumb_func_start get_errno
+get_errno: @ 0x0829B8A8
 	push {r4, lr}
 	movs r3, #0x13
 	movs r4, #0
@@ -8107,7 +8107,7 @@ sub_0829B8A8: @ 0x0829B8A8
 	adds r0, r2, #0
 	pop {r4, pc}
 	.align 2, 0
-	thumb_func_end sub_0829B8A8
+	thumb_func_end get_errno
 
 	thumb_func_start error
 error: @ 0x0829B8BC
@@ -8115,7 +8115,7 @@ error: @ 0x0829B8BC
 	adds r5, r0, #0
 	bl __errno
 	adds r4, r0, #0
-	bl sub_0829B8A8
+	bl get_errno
 	str r0, [r4]
 	adds r0, r5, #0
 	pop {r4, r5, pc}

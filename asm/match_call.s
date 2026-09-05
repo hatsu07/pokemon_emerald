@@ -2633,11 +2633,11 @@ _08196DB0: .4byte gMatchCallData_085D74E8
 _08196DB4: .4byte gMatchCallData_085D74C8
 	thumb_func_end sub_08196D78
 
-	thumb_func_start sub_08196DB8
-sub_08196DB8: @ 0x08196DB8
+	thumb_func_start MatchCall_DrawTextBoxBorder
+MatchCall_DrawTextBoxBorder: @ 0x08196DB8
 	push {lr}
 	bl DrawMatchCallTextBoxBorder
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08196DB8
+	thumb_func_end MatchCall_DrawTextBoxBorder

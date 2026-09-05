@@ -1775,7 +1775,7 @@ DrawMsgBoxForMatchCallMsg: @ 0x081CB7A4
 	ldrh r0, [r4, #0x14]
 	movs r1, #1
 	movs r2, #4
-	bl sub_08196DB8
+	bl MatchCall_DrawTextBoxBorder
 	ldrb r0, [r4, #0x14]
 	movs r1, #0x11
 	bl FillWindowPixelBuffer
