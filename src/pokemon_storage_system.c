@@ -991,7 +991,10 @@ struct StoragePSSMainData
     u8 closeBoxFlashing;
     u8 filler2C8[4];
     u16 bg2_X;
-    u8 filler2CE[0x5FF6];
+    u8 filler2CE[0xAD6];
+    u16 markMenuBaseTileTag;
+    u16 markMenuBasePaletteTag;
+    u8 fillerDA8[0x551C];
 };
 typedef char StoragePSSMainDataSizeCheck[
     sizeof(struct StoragePSSMainData) == 0x62C4 ? 1 : -1
@@ -1121,3 +1124,223 @@ void SetPSSCallback(void (*callback)(u8))
     gTasks[gEwram_JP_020399A8->taskId].func = callback;
     gEwram_JP_020399A8->state = 0;
 }
+
+u8 InitPSSWindows();
+u8 MultiMove_Init();
+u8 IsInitBoxActive();
+u8 IsComputerScreenOpenEffectActive();
+u8 UpdatePaletteFade();
+u8 IsDma3ManagerBusyWithBgCopy();
+void LoadSavedMovingMon();
+void SetSelectionAfterSummaryScreen();
+void GiveChosenBagItem();
+void LoadPSSMenuGfx();
+void LoadWaveformSpritePalette();
+void PutWindowTilemap();
+void ClearWindowTilemap();
+void LoadUserWindowBorderGfx();
+void InitMonIconFields();
+void InitCursor();
+void InitCursorOnReopen();
+void SetScrollingBackground();
+void InitPokeStorageBg0();
+void InitPalettesAndSprites();
+void InitSupplementalTilemaps();
+void CreateInitBoxTask();
+void unref_sub_811BBF4();
+void BufferMonMarkingsMenuTiles();
+void CreateItemIconSprites();
+void InitCursorItemIcon();
+void BlendPalettes();
+void ComputerScreenOpenEffect();
+void BeginNormalPaletteFade();
+void PrintStorageActionText();
+void ClearBottomWindow();
+void Cb_ShowPSS(u8 taskId);
+void Cb_ReshowPSS(u8 taskId);
+void Cb_MainPSS(u8 taskId);
+void Cb_ChangeScreen(u8 taskId);
+extern u8 gEwram_JP_020399AF;
+
+
+void Cb_InitPSS(u8 taskId)
+{
+    u32 zero;
+
+    switch (gEwram_JP_020399A8->state)
+    {
+    case 0:
+        SetVBlankCallback(0);
+        SetGpuReg(0, 0);
+        ResetForPokeStorage();
+
+        if (gEwram_JP_020399A8->isReopening)
+        {
+            switch (gEwram_JP_020399AF)
+            {
+            case 1:
+                LoadSavedMovingMon();
+                break;
+            case 0:
+                SetSelectionAfterSummaryScreen();
+                break;
+            case 2:
+                GiveChosenBagItem();
+                break;
+            }
+        }
+
+        LoadPSSMenuGfx();
+        LoadWaveformSpritePalette();
+        break;
+    case 1:
+        if (!InitPSSWindows())
+        {
+            SetPSSCallback(Cb_ChangeScreen);
+            return;
+        }
+        break;
+    case 2:
+        PutWindowTilemap(0);
+        ClearWindowTilemap(1);
+        zero = 0;
+        CpuSet(&zero, (void *)0x06000000, 0x05000080);
+        LoadUserWindowBorderGfx(1, 0xB, 0xE0);
+        break;
+    case 3:
+        ResetAllBgCoords();
+        if (!gEwram_JP_020399A8->isReopening)
+            InitStartingPosData();
+        break;
+    case 4:
+        InitMonIconFields();
+        if (!gEwram_JP_020399A8->isReopening)
+            InitCursor();
+        else
+            InitCursorOnReopen();
+        break;
+    case 5:
+        if (!MultiMove_Init())
+        {
+            SetPSSCallback(Cb_ChangeScreen);
+            return;
+        }
+        else
+        {
+            SetScrollingBackground();
+            InitPokeStorageBg0();
+        }
+        break;
+    case 6:
+        InitPalettesAndSprites();
+        break;
+    case 7:
+        InitSupplementalTilemaps();
+        break;
+    case 8:
+        CreateInitBoxTask(StorageGetCurrentBox());
+        break;
+    case 9:
+        if (IsInitBoxActive())
+            return;
+
+        if (gEwram_JP_020399A8->boxOption != 3)
+        {
+
+        gEwram_JP_020399A8->markMenuBaseTileTag = 0xD;
+        gEwram_JP_020399A8->markMenuBasePaletteTag = 0xDACE;
+        unref_sub_811BBF4(&gEwram_JP_020399A8->markMenuBaseTileTag);
+
+            BufferMonMarkingsMenuTiles();
+        }
+        else
+        {
+            CreateItemIconSprites();
+            InitCursorItemIcon();
+        }
+        break;
+    case 10:
+        SetMonIconTransparency();
+        if (!gEwram_JP_020399A8->isReopening)
+        {
+            BlendPalettes((u32)-1, 0x10, 0);
+            SetPSSCallback(Cb_ShowPSS);
+        }
+        else
+        {
+            BlendPalettes((u32)-1, 0x10, 0);
+            SetPSSCallback(Cb_ReshowPSS);
+        }
+        SetVBlankCallback(VblankCb_PSS);
+        return;
+    default:
+        return;
+    }
+
+    gEwram_JP_020399A8->state++;
+}
+
+void Cb_ShowPSS(u8 taskId)
+{
+    switch (gEwram_JP_020399A8->state)
+    {
+    case 0:
+        PlaySE(2);
+        ComputerScreenOpenEffect(20, 0, 1);
+        gEwram_JP_020399A8->state++;
+        break;
+    case 1:
+        if (!IsComputerScreenOpenEffectActive())
+            SetPSSCallback(Cb_MainPSS);
+        break;
+    }
+}
+
+struct StorageMainInputStub
+{
+    u8 filler[0x2E];
+    u16 newKeys;
+};
+
+#define STORAGE_MAIN_INPUT ((struct StorageMainInputStub *)0x03002360)
+#define STORAGE_SPECIAL_ITEM (*(u16 *)0x0203CB48)
+
+void Cb_ReshowPSS(u8 taskId)
+{
+    switch (gEwram_JP_020399A8->state)
+    {
+    case 0:
+        BeginNormalPaletteFade((u32)-1, -1, 0x10, 0, 0);
+        gEwram_JP_020399A8->state++;
+        break;
+    case 1:
+        if (!UpdatePaletteFade())
+        {
+            if (gEwram_JP_020399AF == 2 && STORAGE_SPECIAL_ITEM != 0)
+            {
+                PrintStorageActionText(0x1C);
+                gEwram_JP_020399A8->state++;
+            }
+            else
+            {
+                SetPSSCallback(Cb_MainPSS);
+            }
+        }
+        break;
+    case 2:
+        if (!IsDma3ManagerBusyWithBgCopy()
+         && (STORAGE_MAIN_INPUT->newKeys & 3))
+        {
+            ClearBottomWindow();
+            gEwram_JP_020399A8->state++;
+        }
+        break;
+    case 3:
+        if (!IsDma3ManagerBusyWithBgCopy())
+            SetPSSCallback(Cb_MainPSS);
+        break;
+    }
+}
+
+#undef STORAGE_MAIN_INPUT
+#undef STORAGE_SPECIAL_ITEM
