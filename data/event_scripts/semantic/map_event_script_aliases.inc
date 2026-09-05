@@ -2459,11 +2459,9 @@
 
 @ 0x0821A857
 .globl NewMauville_Inside_EventScript_Voltorb2
-.set NewMauville_Inside_EventScript_Voltorb2, FieldScriptText_21A416 + 0x441
 
 @ 0x0821A8A4
 .globl NewMauville_Inside_EventScript_Voltorb3
-.set NewMauville_Inside_EventScript_Voltorb3, FieldScriptText_21A416 + 0x48E
 
 @ 0x0821A97D
 .globl AbandonedShip_Corridors_1F_EventScript_Youngster
