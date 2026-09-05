@@ -910,3 +910,57 @@ void PrintChooseBoxMenuInfo(void)
 #undef STORAGE_PSS_MODE
 #undef STORAGE_PSS_CURRENT_BOX
 #undef STORAGE_PSS_HALFWORD
+
+
+extern u8 *gEwram_JP_020399A8;
+extern u8 gEwram_JP_020399AD;
+extern u8 gEwram_JP_020399B0;
+extern u16 gEwram_JP_020399B2;
+#define STORAGE_CHOOSE_RAW ((u8 *)gEwram_JP_020399A4)
+
+
+void RenderChooseBoxMenuInfoToTiles(u8 *text, u16 x, u16 y)
+{
+    RenderFrontierPassTextToTiles(
+        text,
+        (void *)(0x06010000
+                 + ((u32)GetSpriteTileStartByTag(gEwram_JP_020399A4->tileTag) << 5)
+                 + ((u32)y << 8)
+                 + ((u32)x << 5)),
+        0x100, 4, 15, 14, STORAGE_CHOOSE_RAW + 0x28);
+}
+
+void SpriteCB_ChooseBoxArrow(struct StorageChooseBoxSprite *sprite)
+{
+    if (++sprite->data[1] > 3)
+    {
+        sprite->data[1] = 0;
+        sprite->x2 += sprite->data[0];
+        if (++sprite->data[2] > 5)
+        {
+            sprite->data[2] = 0;
+            sprite->x2 = 0;
+        }
+    }
+}
+
+void VblankCb_PSS(void)
+{
+    LoadOam();
+    ProcessSpriteCopyRequests();
+    UnkUtil_Run();
+    TransferPlttBuffer();
+    SetGpuReg(0x18, *(u16 *)(gEwram_JP_020399A8 + 0x2CC));
+}
+
+void Cb2_PSS(void)
+{
+    RunTasks();
+    do_scheduled_bg_tilemap_copies_to_vram();
+    ScrollBackground();
+    UpdateCloseBoxButtonFlash();
+    AnimateSprites();
+    BuildOamBuffer();
+}
+
+#undef STORAGE_CHOOSE_RAW

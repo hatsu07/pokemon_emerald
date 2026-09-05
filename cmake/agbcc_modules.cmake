@@ -1368,8 +1368,8 @@ add_agbcc_module(UNION_ROOM_START_SCRIPT_INTERACTION union_room_start_script_int
 add_agbcc_module(POKEDEX pokedex)
 # END MATCHING AGBCC POKEDEX FULL C
 
-# BEGIN MATCHING AGBCC POKEMON STORAGE FIRST26
-add_agbcc_module(POKEMON_STORAGE_FIRST26 pokemon_storage_system
+# BEGIN MATCHING AGBCC POKEMON STORAGE FIRST30
+add_agbcc_module(POKEMON_STORAGE_FIRST30 pokemon_storage_system
     SYMBOL_SIZES
         "CountMonsInBox=52"
         "GetFirstFreeBoxSpot=52"
@@ -1396,5 +1396,9 @@ add_agbcc_module(POKEMON_STORAGE_FIRST26 pokemon_storage_system
         "ChooseBoxMenu_DestroySprites=108"
         "ChooseBoxMenu_MoveRight=52"
         "ChooseBoxMenu_MoveLeft=48"
-        "PrintChooseBoxMenuInfo=136")
-# END MATCHING AGBCC POKEMON STORAGE FIRST26
+        "PrintChooseBoxMenuInfo=136"
+        "RenderChooseBoxMenuInfoToTiles=104"
+        "SpriteCB_ChooseBoxArrow=52"
+        "VblankCb_PSS=44"
+        "Cb2_PSS=32")
+# END MATCHING AGBCC POKEMON STORAGE FIRST30
