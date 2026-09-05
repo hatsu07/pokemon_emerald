@@ -1612,7 +1612,7 @@ _08162B0C:
 	ldr r0, _08162B1C
 	cmp r4, r0
 	bne _08162B20
-	bl sub_081A48F8
+	bl FrontierUtil_GetFrontierBrainTrainerClass
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	b _08162C22

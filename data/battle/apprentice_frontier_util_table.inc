@@ -510,7 +510,7 @@ gFrontierUtilData_085DD228: @ 0x085DD228
 	.4byte GetFacilitySymbolCount
 	.4byte GiveFacilitySymbol
 	.4byte CheckBattleTypeFlag
-	.4byte sub_081A3CF0
+	.4byte CheckPartyIneligibility
 	.4byte ValidateVisitingTrainer
 	.4byte IncrementWinStreak
 	.4byte RestoreHeldItems

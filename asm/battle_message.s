@@ -1861,7 +1861,7 @@ _0814F124:
 	ldr r0, _0814F130
 	cmp r2, r0
 	bne _0814F134
-	bl sub_081A48F8
+	bl FrontierUtil_GetFrontierBrainTrainerClass
 	b _0814F5B8
 	.align 2, 0
 _0814F130: .4byte 0x000003FE

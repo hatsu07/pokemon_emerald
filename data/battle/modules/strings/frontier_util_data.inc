@@ -105,7 +105,7 @@ gFrontierUtilData_085DD47F: @ 0x085DD47F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xF bytes=15
 	.byte 0x46, 0x01, 0x47, 0x00, 0x49, 0x00, 0x48, 0x01, 0x4A, 0x00, 0x4B, 0x01, 0xEA, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085DD48E: frontier_util.s: AppendIfValid, sub_081A3CF0; party_menu.s: GetBattleEntryEligibility
+	@ pret/pokeemerald-jp direct xref for 0x085DD48E: frontier_util.s: AppendIfValid, CheckPartyIneligibility; party_menu.s: GetBattleEntryEligibility
 	.globl gFrontierBannedSpecies
 gFrontierBannedSpecies: @ 0x085DD48E
 	@ analyzed canonical ROM range 0x085DD48E-0x085DD4A3

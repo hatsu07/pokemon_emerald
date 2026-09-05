@@ -89,7 +89,7 @@ gFrontierUtilData_085DD564: @ 0x085DD564
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0xA2, 0xFF, 0xA3, 0xFF, 0xA4, 0xFF
-	@ pret/pokeemerald-jp direct xref for 0x085DD56A: frontier_util.s: CopyFrontierBrainTrainerName, PrintHyphens, sub_081A48F8
+	@ pret/pokeemerald-jp direct xref for 0x085DD56A: frontier_util.s: CopyFrontierBrainTrainerName, PrintHyphens, FrontierUtil_GetFrontierBrainTrainerClass
 	.globl gFrontierUtilData_085DD56A
 gFrontierUtilData_085DD56A: @ 0x085DD56A
 	@ analyzed canonical ROM range 0x085DD56A-0x085DD577

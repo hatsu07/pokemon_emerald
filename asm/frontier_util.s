@@ -4564,8 +4564,8 @@ _081A3B60:
 _081A3B64: .4byte 0x02037290
 	thumb_func_end CheckBattleTypeFlag
 
-	thumb_func_start sub_081A3B68
-sub_081A3B68: @ 0x081A3B68
+	thumb_func_start AppendCaughtBannedMonSpeciesName
+AppendCaughtBannedMonSpeciesName: @ 0x081A3B68
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -4641,7 +4641,7 @@ _081A3BFC:
 	.align 2, 0
 _081A3C04: .4byte 0x02021C40
 _081A3C08: .4byte 0x085ABC6C
-	thumb_func_end sub_081A3B68
+	thumb_func_end AppendCaughtBannedMonSpeciesName
 
 	thumb_func_start AppendIfValid
 AppendIfValid: @ 0x081A3C0C
@@ -4770,8 +4770,8 @@ _081A3CE8: .4byte gFrontierBannedSpecies
 _081A3CEC: .4byte 0x0000FFFF
 	thumb_func_end AppendIfValid
 
-	thumb_func_start sub_081A3CF0
-sub_081A3CF0: @ 0x081A3CF0
+	thumb_func_start CheckPartyIneligibility
+CheckPartyIneligibility: @ 0x081A3CF0
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4916,7 +4916,7 @@ _081A3DDC:
 _081A3E10:
 	ldrh r0, [r4]
 	ldrb r1, [r5]
-	bl sub_081A3B68
+	bl AppendCaughtBannedMonSpeciesName
 	strb r0, [r5]
 	adds r4, #2
 	ldrh r0, [r4]
@@ -4986,7 +4986,7 @@ _081A3EA0: .4byte 0x02037280
 _081A3EA4: .4byte 0x03005AF0
 _081A3EA8: .4byte 0x02037290
 _081A3EAC: .4byte 0x00000CA9
-	thumb_func_end sub_081A3CF0
+	thumb_func_end CheckPartyIneligibility
 
 	thumb_func_start ValidateVisitingTrainer
 ValidateVisitingTrainer: @ 0x081A3EB0
@@ -6290,8 +6290,8 @@ _081A48F0: .4byte 0x082E383C
 _081A48F4: .4byte gFrontierUtilData_085DD56A
 	thumb_func_end PrintHyphens
 
-	thumb_func_start sub_081A48F8
-sub_081A48F8: @ 0x081A48F8
+	thumb_func_start FrontierUtil_GetFrontierBrainTrainerClass
+FrontierUtil_GetFrontierBrainTrainerClass: @ 0x081A48F8
 	push {lr}
 	ldr r0, _081A4914
 	ldr r0, [r0]
@@ -6326,7 +6326,7 @@ _081A4922:
 _081A4938: .4byte 0x000040CF
 _081A493C: .4byte 0x082E383C
 _081A4940: .4byte gFrontierUtilData_085DD56A
-	thumb_func_end sub_081A48F8
+	thumb_func_end FrontierUtil_GetFrontierBrainTrainerClass
 
 	thumb_func_start CopyFrontierBrainTrainerName
 CopyFrontierBrainTrainerName: @ 0x081A4944
