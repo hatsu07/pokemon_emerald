@@ -130,7 +130,7 @@ CreateMenuHandlerLoopedTask: @ 0x081C913C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C9164: .4byte 0x085F2708
+_081C9164: .4byte sMenuHandlerLoopTaskFuncs
 _081C9168: .4byte 0x081C91A9
 	thumb_func_end CreateMenuHandlerLoopedTask
 
@@ -259,10 +259,10 @@ _081C9282:
 	movs r0, #0
 	b _081C940E
 	.align 2, 0
-_081C9288: .4byte gPokenavUnk2Data_085F26FC
+_081C9288: .4byte sPokenavMainMenuBgTemplates
 _081C928C: .4byte gPokenavMessageBox_Gfx
 _081C9290: .4byte gPokenavMessageBox_Tilemap
-_081C9294: .4byte gPokenavUnk2Data_085F1710
+_081C9294: .4byte gPokenavMessageBox_Pal
 .LLoopedTask_OpenMenu_Case1:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -292,7 +292,7 @@ _081C92A6:
 	.align 2, 0
 _081C92D0: .4byte sPokenavDeviceBgTiles
 _081C92D4: .4byte sPokenavDeviceBgTilemap
-_081C92D8: .4byte gPokenavUnk2Data_085F1838
+_081C92D8: .4byte sPokenavDeviceBgPal
 .LLoopedTask_OpenMenu_Case2:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -891,8 +891,8 @@ _081C9776:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C9790: .4byte gPokenavUnk2Data_085F272C
-_081C9794: .4byte gPokenavUnk2Data_085F273C
+_081C9790: .4byte sPokenavOptionsSpriteSheets
+_081C9794: .4byte sPokenavOptionsSpritePalettes
 	thumb_func_end LoadPokenavOptionPalettes
 
 	thumb_func_start FreeAndDestroyMainMenuSprites
@@ -971,7 +971,7 @@ _081C9800:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C9838: .4byte gPokenavUnk2Data_085F28B4
+_081C9838: .4byte sMenuOptionSpriteTemplate
 _081C983C: .4byte 0x020205AC
 	thumb_func_end CreateMenuOptionSprites
 
@@ -1021,7 +1021,7 @@ DrawCurrentMenuOptionLabels: @ 0x081C9874
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C9894: .4byte gPokenavUnk2Data_085F27AC
+_081C9894: .4byte sPokenavMenuOptionLabelGfx + 4
 	thumb_func_end DrawCurrentMenuOptionLabels
 
 	thumb_func_start DrawOptionLabelGfx
@@ -1781,7 +1781,7 @@ CreateMatchCallBlueLightSprite: @ 0x081C9DEC
 	str r0, [r1, #0x1c]
 	b _081C9E3C
 	.align 2, 0
-_081C9E24: .4byte gPokenavUnk2Data_085F28D4
+_081C9E24: .4byte sMatchCallBlueLightSpriteTemplate
 _081C9E28: .4byte 0x020205AC
 _081C9E2C: .4byte 0x081C9E59
 _081C9E30:
@@ -1863,7 +1863,7 @@ AddOptionDescriptionWindow: @ 0x081C9E8C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C9EBC: .4byte gPokenavUnk2Data_085F2834
+_081C9EBC: .4byte sOptionDescWindowTemplate
 	thumb_func_end AddOptionDescriptionWindow
 
 	thumb_func_start PrintCurrentOptionDescription
@@ -1906,8 +1906,8 @@ PrintCurrentOptionDescription: @ 0x081C9EC0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C9F14: .4byte 0x085F283C
-_081C9F18: .4byte gPokenavUnk2Data_085F2874
+_081C9F14: .4byte sPageDescriptions
+_081C9F18: .4byte sOptionDescTextColors
 	thumb_func_end PrintCurrentOptionDescription
 
 	thumb_func_start PrintNoRibbonWinners
@@ -1947,7 +1947,7 @@ PrintNoRibbonWinners: @ 0x081C9F1C
 	bx r0
 	.align 2, 0
 _081C9F68: .4byte 0x085CB5DC
-_081C9F6C: .4byte gPokenavUnk2Data_085F2877
+_081C9F6C: .4byte sOptionDescTextColors2
 	thumb_func_end PrintNoRibbonWinners
 
 	thumb_func_start Pokenav_IsDma3ManagerBusyWithBgCopy
@@ -2025,7 +2025,7 @@ CreateBgDotPurplePalTask: @ 0x081C9FC4
 	bx r0
 	.align 2, 0
 _081C9FF4: .4byte 0x081CA05D
-_081C9FF8: .4byte gPokenavUnk2Data_085F163E
+_081C9FF8: .4byte sPokenavBgDotsPal + 2
 	thumb_func_end CreateBgDotPurplePalTask
 
 	thumb_func_start ChangeBgDotsColorToPurple
@@ -2038,7 +2038,7 @@ ChangeBgDotsColorToPurple: @ 0x081C9FFC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CA00C: .4byte gPokenavUnk2Data_085F164A
+_081CA00C: .4byte sPokenavBgDotsPal + 14
 	thumb_func_end ChangeBgDotsColorToPurple
 
 	thumb_func_start CreateBgDotLightBluePalTask
@@ -2065,7 +2065,7 @@ CreateBgDotLightBluePalTask: @ 0x081CA010
 	bx r0
 	.align 2, 0
 _081CA040: .4byte 0x081CA05D
-_081CA044: .4byte gPokenavUnk2Data_085F164A
+_081CA044: .4byte sPokenavBgDotsPal + 14
 	thumb_func_end CreateBgDotLightBluePalTask
 
 	thumb_func_start IsTaskActive_UpdateBgDotsPalette
@@ -2180,7 +2180,7 @@ SetupPokenavMenuScanlineEffects: @ 0x081CA0D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CA134: .4byte gPokenavUnk2Data_085F28EC
+_081CA134: .4byte sPokenavMainMenuScanlineEffectParams
 _081CA138: .4byte 0x081CA0C1
 _081CA13C: .4byte 0x081CA199
 	thumb_func_end SetupPokenavMenuScanlineEffects
@@ -2340,7 +2340,7 @@ SetMenuOptionGlow: @ 0x081CA1E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CA274: .4byte gPokenavUnk2Data_085F27A8
+_081CA274: .4byte sPokenavMenuOptionLabelGfx
 _081CA278: .4byte 0x020388C8
 _081CA27C: .4byte 0x010000A0
 _081CA280: .4byte 0x000072F0
