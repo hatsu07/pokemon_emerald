@@ -1074,8 +1074,8 @@
 	.include "data/pokemon/modules/data/text/match_call_messages/match_call_messages_data.inc"
 	.include "data/pokemon/pokenav_table.inc"
 	.include "data/pokemon/pokenav_match_call_gfx_data.inc"
-	.include "data/ribbons/ribbon_text_ribbons_ribbon_text_gunknown_85f5f60.inc"
-	.include "data/ribbons/ribbon_text_ribbons_ribbon_text_gunknown_85f628c.inc"
+	.include "data/ribbons/ribbon_descriptions_data.inc"
+	.include "data/ribbons/ribbons_summary_data.inc"
 	.include "data/text/modules/pokenav_match_call_data/rom_5_f738_a_text.inc"
 	.set .L__inc_fragment_select_82dd65bc785b, 2
 	.include "data/battle/modules/pokenav_match_call_data/pokenav_match_call_data_data.inc"

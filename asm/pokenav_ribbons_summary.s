@@ -914,10 +914,10 @@ _081D0140: @ jump table
 	bl CopyPaletteIntoBufferUnfaded
 	b _081D026A
 	.align 2, 0
-_081D01A4: .4byte gPokenavUnk10Data_085F7214
+_081D01A4: .4byte sRibbonsSummaryBgTemplates
 _081D01A8: .4byte gPokenavRibbonsSummaryBg_Gfx
 _081D01AC: .4byte gPokenavRibbonsSummaryBg_Tilemap
-_081D01B0: .4byte gPokenavUnk10Data_085F648C
+_081D01B0: .4byte gPokenavRibbonsSummaryBg_Pal
 .LLoopedTask_OpenRibbonsSummaryMenu_Case1:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -963,8 +963,8 @@ _081D01C2:
 	.align 2, 0
 _081D0214: .4byte sRibbonIconsSmall_Gfx
 _081D0218: .4byte 0x0000081C
-_081D021C: .4byte gPokenavUnk10Data_085F6674
-_081D0220: .4byte gPokenavUnk10Data_085F6714
+_081D021C: .4byte sRibbonIcons1_Pal
+_081D0220: .4byte sRibbonsSummaryMonInfo_Pal
 .LLoopedTask_OpenRibbonsSummaryMenu_Case2:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -1360,7 +1360,7 @@ AddRibbonCountWindow: @ 0x081D0510
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D0530: .4byte gPokenavUnk10Data_085F7234
+_081D0530: .4byte sRibbonCountWindowTemplate
 	thumb_func_end AddRibbonCountWindow
 
 	thumb_func_start PrintCurrentMonRibbonCount
@@ -1409,7 +1409,7 @@ PrintCurrentMonRibbonCount: @ 0x081D0534
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D059C: .4byte gPokenavUnk10Data_085F723C
+_081D059C: .4byte sRibbonSummaryTextColors
 _081D05A0: .4byte 0x02021C40
 _081D05A4: .4byte 0x02021C7C
 _081D05A8: .4byte 0x085CB821
@@ -1460,8 +1460,8 @@ _081D05DE:
 	bge _081D05DE
 	b _081D065A
 	.align 2, 0
-_081D0608: .4byte gPokenavUnk10Data_085F723C
-_081D060C: .4byte gPokenavUnk10Data_085F5F60
+_081D0608: .4byte sRibbonSummaryTextColors
+_081D060C: .4byte gRibbonDescriptionPointers
 _081D0610:
 	ldr r0, _081D0670
 	ldr r0, [r0]
@@ -1514,7 +1514,7 @@ _081D0662:
 	.align 2, 0
 _081D0670: .4byte 0x03005AEC
 _081D0674: .4byte 0x0000318F
-_081D0678: .4byte gPokenavUnk10Data_085F628C
+_081D0678: .4byte gGiftRibbonDescriptionPointers
 	thumb_func_end PrintRibbonNameAndDescription
 
 	thumb_func_start AddRibbonSummaryMonNameWindow
@@ -1533,7 +1533,7 @@ AddRibbonSummaryMonNameWindow: @ 0x081D067C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D069C: .4byte gPokenavUnk10Data_085F7240
+_081D069C: .4byte sRibbonSummaryMonNameWindowTemplate
 	thumb_func_end AddRibbonSummaryMonNameWindow
 
 	thumb_func_start PrintRibbbonsSummaryMonInfo
@@ -1658,7 +1658,7 @@ AddRibbonListIndexWindow: @ 0x081D076C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D07B4: .4byte gPokenavUnk10Data_085F7248
+_081D07B4: .4byte sRibbonMonListIndexWindowTemplate
 	thumb_func_end AddRibbonListIndexWindow
 
 	thumb_func_start PrintRibbonsMonListCount
@@ -2112,7 +2112,7 @@ BufferSmallRibbonGfxData: @ 0x081D0AD8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D0B14: .4byte gPokenavUnk10Data_085F7258
+_081D0B14: .4byte sRibbonGfxData
 	thumb_func_end BufferSmallRibbonGfxData
 
 	thumb_func_start CreateBigRibbonSprite
@@ -2145,9 +2145,9 @@ CreateBigRibbonSprite: @ 0x081D0B18
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D0B54: .4byte gPokenavUnk10Data_085F72D8
-_081D0B58: .4byte gPokenavUnk10Data_085F72E0
-_081D0B5C: .4byte gPokenavUnk10Data_085F7364
+_081D0B54: .4byte sSpriteSheet_RibbonIconsBig
+_081D0B58: .4byte sSpritePalettes_RibbonIcons
+_081D0B5C: .4byte sSpriteTemplate_RibbonIconBig
 _081D0B60: .4byte 0x020205AC
 	thumb_func_end CreateBigRibbonSprite
 
@@ -2231,7 +2231,7 @@ UpdateAndZoomInSelectedRibbon: @ 0x081D0B64
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D0C0C: .4byte gPokenavUnk10Data_085F7258
+_081D0C0C: .4byte sRibbonGfxData
 _081D0C10: .4byte 0x000003FF
 _081D0C14: .4byte 0xFFFFFC00
 _081D0C18: .4byte 0x081D0C55

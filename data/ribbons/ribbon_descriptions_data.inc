@@ -115,7 +115,12 @@ gRibbonDescriptionPart2_Winning: @ 0x085F5EF5
 	.error "gRibbonDescriptionPart2_Winning must retain its original byte length"
 	.endif
 	@ Decoded text from ROM range: offset=0x5F5F03, size=0x10
+	.globl gRibbonDescriptionPart1_Victory
+gRibbonDescriptionPart1_Victory: @ 0x085F5F03
 	.string "バトルタワー　オープンレベルを{EOS}"
+	.if (. - gRibbonDescriptionPart1_Victory) != 0x10
+	.error "gRibbonDescriptionPart1_Victory must retain its original byte length"
+	.endif
 	@ src/data/text/ribbon_descriptions.h:13 gRibbonDescriptionPart2_Winning (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	@ SEMANTIC_ROLE: gRibbonDescriptionPart2_Victory (RIBBON_VICTORY_PART2_SLOT; duplicate provenance gRibbonDescriptionPart2_Winning)
@@ -161,10 +166,9 @@ gRibbonDescriptionPart2_Effort: @ 0x085F5F4D
 	.endif
 	.space 0x3, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085F5F60: pokenav_ribbons_summary.s: PrintRibbonNameAndDescription
-	.globl gPokenavUnk10Data_085F5F60
-gPokenavUnk10Data_085F5F60: @ 0x085F5F60
+	.globl gRibbonDescriptionPointers
+gRibbonDescriptionPointers: @ 0x085F5F60
 	@ confirmed contiguous ROM pointer table: 50 entries from this address
-sPointerTable_085F5F60:
 	@ analyzed canonical ROM range 0x085F5F60-0x085F6027
 	@ pointer/nullable table
 	.4byte gRibbonDescriptionPart1_Champion @ +0x0
@@ -211,7 +215,7 @@ sPointerTable_085F5F60:
 	.4byte gRibbonDescriptionPart2_MasterRank @ +0xA4
 	.4byte gRibbonDescriptionPart1_Winning @ +0xA8
 	.4byte gRibbonDescriptionPart2_Winning @ +0xAC
-	.4byte gRibbonDescriptionPart2_Winning + 0xE @ +0xB0
+	.4byte gRibbonDescriptionPart1_Victory @ +0xB0
 	.4byte gRibbonDescriptionPart2_Victory @ +0xB4
 	.4byte gRibbonDescriptionPart1_Artist @ +0xB8
 	.4byte gRibbonDescriptionPart2_Artist @ +0xBC
