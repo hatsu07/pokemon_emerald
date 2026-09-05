@@ -1069,7 +1069,7 @@
 	.include "data/pokemon/battle_pyramid_bag_data.inc"
 	.include "data/pokemon/pokenav_main_menu_data.inc"
 	.include "data/pokemon/pokenav_match_call_ui_data.inc"
-	.include "data/pokemon/pokenav_unk_1_data.inc"
+	.include "data/pokemon/pokenav_menu_handler_data.inc"
 	.include "data/pokemon/pokenav_unk_2_data.inc"
 	.include "data/pokemon/modules/data/text/match_call_messages/match_call_messages_data.inc"
 	.include "data/pokemon/pokenav_table.inc"
