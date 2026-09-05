@@ -133,7 +133,7 @@ gBattleFactoryScreenData_085DBC81: @ 0x085DBC81
 gBattleFactoryScreenData_085DBDE0: @ 0x085DBDE0
 	@ analyzed canonical ROM range 0x085DBDE0-0x085DBDF7
 sSpriteTemplate_085DBDE0: @ 0x085DBDE0
-	rodata_sprite_template 0x0064, 0x0064, 0x085DBC84, 0x085DBD0C, 0, gDummySpriteAffineAnimTable, sub_0819A0EC
+	rodata_sprite_template 0x0064, 0x0064, 0x085DBC84, 0x085DBD0C, 0, gDummySpriteAffineAnimTable, BattleFactory_SpriteCB_Pokeball
 	@ pret/pokeemerald-jp direct xref for 0x085DBDF8: battle_factory_screen.s: Select_InitAllSprites
 	.globl gBattleFactoryScreenData_085DBDF8
 gBattleFactoryScreenData_085DBDF8: @ 0x085DBDF8
@@ -212,7 +212,7 @@ gBattleFactoryScreenData_085DBEB8: @ 0x085DBEB8
 gBattleFactoryScreenData_085DC03C: @ 0x085DC03C
 	@ analyzed canonical ROM range 0x085DC03C-0x085DC053
 sSpriteTemplate_085DC03C: @ 0x085DC03C
-	rodata_sprite_template 0x0064, 0x0064, 0x085DBEE0, 0x085DBF68, 0, gDummySpriteAffineAnimTable, sub_0819A0EC
+	rodata_sprite_template 0x0064, 0x0064, 0x085DBEE0, 0x085DBF68, 0, gDummySpriteAffineAnimTable, BattleFactory_SpriteCB_Pokeball
 	@ pret/pokeemerald-jp direct xref for 0x085DC054: battle_factory_screen.s: Swap_InitAllSprites
 	.globl gBattleFactoryScreenData_085DC054
 gBattleFactoryScreenData_085DC054: @ 0x085DC054

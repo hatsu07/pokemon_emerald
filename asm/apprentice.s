@@ -3927,8 +3927,8 @@ _081A15FC: .4byte 0x081A1585
 _081A1600: .4byte 0x03005B60
 	thumb_func_end ExecuteFuncAfterButtonPress
 
-	thumb_func_start sub_081A1604
-sub_081A1604: @ 0x081A1604
+	thumb_func_start ExecuteFollowupFuncAfterButtonPress
+ExecuteFollowupFuncAfterButtonPress: @ 0x081A1604
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _081A1624
@@ -3945,5 +3945,5 @@ sub_081A1604: @ 0x081A1604
 	bx r0
 	.align 2, 0
 _081A1624: .4byte 0x081A155D
-	thumb_func_end sub_081A1604
+	thumb_func_end ExecuteFollowupFuncAfterButtonPress
 

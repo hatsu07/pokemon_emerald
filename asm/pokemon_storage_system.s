@@ -1706,7 +1706,7 @@ _080C956E:
 	.align 2, 0
 _080C957C: .4byte 0x020399A8
 .LCb_OnCloseBoxPressed_Case4:
-	bl FldEffPoison_IsActive
+	bl IsComputerScreenCloseEffectActive
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	cmp r4, #0
@@ -1848,7 +1848,7 @@ _080C96A2:
 	.align 2, 0
 _080C96B0: .4byte 0x020399A8
 .LCb_OnBPressed_Case4:
-	bl FldEffPoison_IsActive
+	bl IsComputerScreenCloseEffectActive
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
 	cmp r4, #0

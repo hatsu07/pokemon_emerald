@@ -26,14 +26,14 @@ gHallOfFameData_085C6448: @ 0x085C6448
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0200, 0x0003, 0x0504, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085C6450: hall_of_fame.s: LoadHofGfx, sub_08175268
+	@ pret/pokeemerald-jp direct xref for 0x085C6450: hall_of_fame.s: LoadHofGfx, Task_DoDomeConfetti
 	.globl gHallOfFameData_085C6450
 gHallOfFameData_085C6450: @ 0x085C6450
 	@ analyzed canonical ROM range 0x085C6450-0x085C645F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0xD4CC, 0x08C2, 0x0220, 0x03E9, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085C6460: hall_of_fame.s: LoadHofGfx, sub_08175268
+	@ pret/pokeemerald-jp direct xref for 0x085C6460: hall_of_fame.s: LoadHofGfx, Task_DoDomeConfetti
 	.globl gHallOfFameData_085C6460
 gHallOfFameData_085C6460: @ 0x085C6460
 	@ analyzed canonical ROM range 0x085C6460-0x085C646F
@@ -64,7 +64,7 @@ gHallOfFameData_085C64A0: @ 0x085C64A0
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
 	.2byte 0x0078, 0x00EA, 0x0078, 0x0040, 0x0146, 0x00F4, 0x0038, 0x0040
 	.2byte 0xFFAA, 0x00F4, 0x00B8, 0x0040
-	@ pret/pokeemerald-jp direct xref for 0x085C64B8: hall_of_fame.s: sub_08175268
+	@ pret/pokeemerald-jp direct xref for 0x085C64B8: hall_of_fame.s: Task_DoDomeConfetti
 	.globl gHallOfFameData_085C64B8
 gHallOfFameData_085C64B8:
 	.globl gHallOfFameData_085C64B8

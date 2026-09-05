@@ -23,7 +23,7 @@ Task_BattleStart: @ 0x080AFEEC
 	.align 2, 0
 _080AFF0C: .4byte 0x03005B68
 _080AFF10:
-	bl sub_080FB730
+	bl FldEffPoison_IsActive
 	cmp r0, #0
 	bne _080AFF4E
 	ldrb r0, [r4, #2]

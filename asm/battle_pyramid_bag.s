@@ -2711,8 +2711,8 @@ _081C5CBC: .4byte 0x02021C7C
 _081C5CC0: .4byte 0x085C943C
 	thumb_func_end UpdateNumToToss
 
-	thumb_func_start sub_081C5CC4
-sub_081C5CC4: @ 0x081C5CC4
+	thumb_func_start PyramidBag_Task_ChooseHowManyToToss
+PyramidBag_Task_ChooseHowManyToToss: @ 0x081C5CC4
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2778,7 +2778,7 @@ _081C5D54:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081C5CC4
+	thumb_func_end PyramidBag_Task_ChooseHowManyToToss
 
 	thumb_func_start TossItem
 TossItem: @ 0x081C5D5C

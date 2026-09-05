@@ -5403,8 +5403,8 @@ _0812CD7C: .4byte 0x0812CD85
 _0812CD80: .4byte 0x03005B60
 	thumb_func_end PressStopReelButton
 
-	thumb_func_start sub_0812CD84
-sub_0812CD84: @ 0x0812CD84
+	thumb_func_start Task_PressStopReelButton
+Task_PressStopReelButton: @ 0x0812CD84
 	push {r4, lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -5429,7 +5429,7 @@ sub_0812CD84: @ 0x0812CD84
 	.align 2, 0
 _0812CDAC: .4byte sReelStopButtonTasks
 _0812CDB0: .4byte 0x03005B60
-	thumb_func_end sub_0812CD84
+	thumb_func_end Task_PressStopReelButton
 
 	thumb_func_start StopReelButton_Press
 StopReelButton_Press: @ 0x0812CDB4

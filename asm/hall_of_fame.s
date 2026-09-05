@@ -2425,7 +2425,7 @@ Task_HofPC_HandleExit: @ 0x081746D4
 	push {r7}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
-	bl FldEffPoison_IsActive
+	bl IsComputerScreenCloseEffectActive
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0817476C
@@ -3835,8 +3835,8 @@ _0817525C:
 _08175264: .4byte 0x082FA8CC
 	thumb_func_end UpdateDomeConfetti
 
-	thumb_func_start sub_08175268
-sub_08175268: @ 0x08175268
+	thumb_func_start Task_DoDomeConfetti
+Task_DoDomeConfetti: @ 0x08175268
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3999,5 +3999,5 @@ _081753B4:
 _081753C0: .4byte 0x02037280
 _081753C4: .4byte 0x02037282
 _081753C8: .4byte 0x0000FFFF
-	thumb_func_end sub_08175268
+	thumb_func_end Task_DoDomeConfetti
 

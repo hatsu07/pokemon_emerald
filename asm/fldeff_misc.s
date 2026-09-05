@@ -62,8 +62,8 @@ IsComputerScreenOpenEffectActive: @ 0x080FA48C
 _080FA49C: .4byte 0x080FA501
 	thumb_func_end IsComputerScreenOpenEffectActive
 
-	thumb_func_start FldEffPoison_IsActive
-FldEffPoison_IsActive: @ 0x080FA4A0
+	thumb_func_start IsComputerScreenCloseEffectActive
+IsComputerScreenCloseEffectActive: @ 0x080FA4A0
 	push {lr}
 	ldr r0, _080FA4B0
 	bl FuncIsActiveTask
@@ -73,7 +73,7 @@ FldEffPoison_IsActive: @ 0x080FA4A0
 	bx r1
 	.align 2, 0
 _080FA4B0: .4byte 0x080FA66D
-	thumb_func_end FldEffPoison_IsActive
+	thumb_func_end IsComputerScreenCloseEffectActive
 
 	thumb_func_start CreateComputerScreenEffectTask
 CreateComputerScreenEffectTask: @ 0x080FA4B4
@@ -2419,8 +2419,8 @@ FldEffPoison_Start: @ 0x080FB718
 _080FB72C: .4byte 0x080FB6A9
 	thumb_func_end FldEffPoison_Start
 
-	thumb_func_start sub_080FB730
-sub_080FB730: @ 0x080FB730
+	thumb_func_start FldEffPoison_IsActive
+FldEffPoison_IsActive: @ 0x080FB730
 	push {lr}
 	ldr r0, _080FB740
 	bl FuncIsActiveTask
@@ -2430,7 +2430,7 @@ sub_080FB730: @ 0x080FB730
 	bx r1
 	.align 2, 0
 _080FB740: .4byte 0x080FB6A9
-	thumb_func_end sub_080FB730
+	thumb_func_end FldEffPoison_IsActive
 
 	thumb_func_start Task_WateringBerryTreeAnim_0
 Task_WateringBerryTreeAnim_0: @ 0x080FB744

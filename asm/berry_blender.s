@@ -744,8 +744,8 @@ SetBerrySpriteData: @ 0x0807F79C
 _0807F7C4: .4byte 0x0807F741
 	thumb_func_end SetBerrySpriteData
 
-	thumb_func_start sub_0807F7C8
-sub_0807F7C8: @ 0x0807F7C8
+	thumb_func_start BerryBlender_CreateBerrySprite
+BerryBlender_CreateBerrySprite: @ 0x0807F7C8
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -809,7 +809,7 @@ sub_0807F7C8: @ 0x0807F7C8
 	.align 2, 0
 _0807F844: .4byte 0x020205AC
 _0807F848: .4byte gBerryBlenderData_0830FB68
-	thumb_func_end sub_0807F7C8
+	thumb_func_end BerryBlender_CreateBerrySprite
 
 	thumb_func_start Blender_CopyBerryData
 Blender_CopyBerryData: @ 0x0807F84C
@@ -1370,7 +1370,7 @@ _0807FCF4:
 	ldrh r0, [r0]
 	lsls r1, r5, #0x18
 	lsrs r1, r1, #0x18
-	bl sub_0807F7C8
+	bl BerryBlender_CreateBerrySprite
 	b _0807FD3E
 .LCB2_StartBlenderLink_Case11:
 	bl GetLinkPlayerCount
@@ -2357,7 +2357,7 @@ _080804F4:
 	ldrh r0, [r0]
 	lsls r1, r4, #0x18
 	lsrs r1, r1, #0x18
-	bl sub_0807F7C8
+	bl BerryBlender_CreateBerrySprite
 	b _08080532
 .LCB2_StartBlenderLocal_Case11:
 	movs r4, #0

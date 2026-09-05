@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_0819A0EC
-sub_0819A0EC: @ 0x0819A0EC
+	thumb_func_start BattleFactory_SpriteCB_Pokeball
+BattleFactory_SpriteCB_Pokeball: @ 0x0819A0EC
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrb r4, [r5, #5]
@@ -65,7 +65,7 @@ _0819A162:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end sub_0819A0EC
+	thumb_func_end BattleFactory_SpriteCB_Pokeball
 
 	thumb_func_start Select_CB2
 Select_CB2: @ 0x0819A168

@@ -7646,8 +7646,8 @@ TossDecorationPrompt: @ 0x0812A468
 _0812A484: .4byte gDecorationData_08582300
 	thumb_func_end TossDecorationPrompt
 
-	thumb_func_start sub_0812A488
-sub_0812A488: @ 0x0812A488
+	thumb_func_start TossDecoration
+TossDecoration: @ 0x0812A488
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -7687,5 +7687,5 @@ _0812A4DC: .4byte 0x02039E1D
 _0812A4E0: .4byte 0x02021C7C
 _0812A4E4: .4byte 0x085CA829
 _0812A4E8: .4byte 0x08127A0D
-	thumb_func_end sub_0812A488
+	thumb_func_end TossDecoration
 
