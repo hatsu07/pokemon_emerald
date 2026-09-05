@@ -12137,8 +12137,8 @@ _08011586:
 	.align 2, 0
 	thumb_func_end RfuHasErrored
 
-	thumb_func_start GetRfuRecvQueueLength
-GetRfuRecvQueueLength: @ 0x0801158C
+	thumb_func_start Rfu_IsPlayerExchangeActive
+Rfu_IsPlayerExchangeActive: @ 0x0801158C
 	ldr r0, _08011598
 	movs r1, #0x9a
 	lsls r1, r1, #4
@@ -12147,7 +12147,7 @@ GetRfuRecvQueueLength: @ 0x0801158C
 	bx lr
 	.align 2, 0
 _08011598: .4byte 0x030050A0
-	thumb_func_end GetRfuRecvQueueLength
+	thumb_func_end Rfu_IsPlayerExchangeActive
 
 	thumb_func_start Rfu_IsMaster
 Rfu_IsMaster: @ 0x0801159C
@@ -13443,8 +13443,8 @@ _08011FB8: .4byte 0x030050A0
 _08011FBC: .4byte 0x000008D2
 	thumb_func_end GetRfuSendQueueLength
 
-	thumb_func_start sub_08011FC0
-sub_08011FC0: @ 0x08011FC0
+	thumb_func_start GetRfuRecvQueueLength
+GetRfuRecvQueueLength: @ 0x08011FC0
 	ldr r0, _08011FCC
 	ldr r1, _08011FD0
 	adds r0, r0, r1
@@ -13453,5 +13453,5 @@ sub_08011FC0: @ 0x08011FC0
 	.align 2, 0
 _08011FCC: .4byte 0x030050A0
 _08011FD0: .4byte 0x0000069E
-	thumb_func_end sub_08011FC0
+	thumb_func_end GetRfuRecvQueueLength
 

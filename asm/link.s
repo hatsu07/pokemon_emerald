@@ -4255,7 +4255,7 @@ _0800AFC4: .4byte 0x0300319C
 _0800AFC8: .4byte 0x03003210
 _0800AFCC: .4byte 0x00000FBD
 _0800AFD0:
-	bl sub_08011FC0
+	bl GetRfuRecvQueueLength
 _0800AFD4:
 	pop {r1}
 	bx r1
