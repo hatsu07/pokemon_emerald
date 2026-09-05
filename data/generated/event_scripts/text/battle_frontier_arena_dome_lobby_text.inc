@@ -62,21 +62,21 @@ BattleFrontier_BattleDomeLobby_Text_SelectThreeMons: @ 0x0822767D
 	.if (. - BattleFrontier_BattleDomeLobby_Text_SelectThreeMons) < 0x1f
 	.space 0x1f - (. - BattleFrontier_BattleDomeLobby_Text_SelectThreeMons)
 	.endif
-	@ field-script:0x2271E9 FieldScriptText_22769C
+	@ field-script:0x2271E9 BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsLvOpen
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_22769C
-FieldScriptText_22769C: @ 0x0822769C
+	.globl BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsLvOpen
+BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsLvOpen: @ 0x0822769C
 	.string "おきゃくさま！\pさんかできる　ポケモンが　3ひき　いません！\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してください！\pなお　タマゴ{0xFD}{0x02}さんか　させる　ことは　できません！\pじゅんびが　できましたら\nまた　おこし　ください{EOS}"
-	.if (. - FieldScriptText_22769C) != 0x75
-	.error "FieldScriptText_22769C must retain its original byte length"
+	.if (. - BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsLvOpen) != 0x75
+	.error "BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsLvOpen must retain its original byte length"
 	.endif
-	@ field-script:0x2271DC FieldScriptText_227711
+	@ field-script:0x2271DC BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsLv50
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_227711
-FieldScriptText_227711: @ 0x08227711
+	.globl BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsLv50
+BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsLv50: @ 0x08227711
 	.string "おきゃくさま！\pさんかできる　ポケモンが　3ひき　いません！\pさんかする　ためには　レベルが　50いかで\nすべて　ちがう　しゅるいの　ポケモンを\l3ひき　よういして　ください\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してください！\pなお　タマゴ{0xFD}{0x02}さんか　させる　ことは　できません！\pじゅんびが　できましたら\nまた　おこし　ください{EOS}"
-	.if (. - FieldScriptText_227711) != 0xae
-	.error "FieldScriptText_227711 must retain its original byte length"
+	.if (. - BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsLv50) != 0xae
+	.error "BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsLv50 must retain its original byte length"
 	.endif
 	@ data/maps/BattleFrontier_BattleDomeLobby/scripts.inc:506 BattleFrontier_BattleDomeLobby_Text_ShowYouToBattleDome
 	.globl BattleFrontier_BattleDomeLobby_Text_ShowYouToBattleDome
@@ -166,15 +166,15 @@ BattleFrontier_BattleDomeLobby_Text_WeveBeenWaitingForYou: @ 0x082278C2
 	.if (. - BattleFrontier_BattleDomeLobby_Text_WeveBeenWaitingForYou) < 0xc
 	.space 0xc - (. - BattleFrontier_BattleDomeLobby_Text_WeveBeenWaitingForYou)
 	.endif
-	@ field-script:0x226FAD FieldScriptText_2278CE
-	.globl FieldScriptText_2278CE
-FieldScriptText_2278CE: @ 0x082278CE
+	@ field-script:0x226FAD BattleFrontier_BattleDomeLobby_Text_OkayToSaveBeforeChallenge2
+	.globl BattleFrontier_BattleDomeLobby_Text_OkayToSaveBeforeChallenge2
+BattleFrontier_BattleDomeLobby_Text_OkayToSaveBeforeChallenge2: @ 0x082278CE
 	.string "バトルドームに　ごあんないする　まえに\nレポートを　かきますので　おまちください{EOS}"
-	.if (. - FieldScriptText_2278CE) > 0x29
-	.error "FieldScriptText_2278CE may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattleDomeLobby_Text_OkayToSaveBeforeChallenge2) > 0x29
+	.error "BattleFrontier_BattleDomeLobby_Text_OkayToSaveBeforeChallenge2 may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2278CE) < 0x29
-	.space 0x29 - (. - FieldScriptText_2278CE)
+	.if (. - BattleFrontier_BattleDomeLobby_Text_OkayToSaveBeforeChallenge2) < 0x29
+	.space 0x29 - (. - BattleFrontier_BattleDomeLobby_Text_OkayToSaveBeforeChallenge2)
 	.endif
 	@ data/maps/BattleFrontier_BattleDomeLobby/scripts.inc:551 BattleFrontier_BattleDomeLobby_Text_WelcomeDoubleBattle
 	@ Preserve exact byte length: semantic suffix text pointer.

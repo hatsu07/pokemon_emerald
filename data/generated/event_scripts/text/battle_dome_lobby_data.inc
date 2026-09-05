@@ -216,7 +216,7 @@ EventScript_JP_08226FA3: @ 0x08226FA3
 	lockall
 	loadword 0x00, BattleFrontier_BattleDomeLobby_Text_WeveBeenWaitingForYou
 	callstd 0x04
-	message FieldScriptText_2278CE
+	message BattleFrontier_BattleDomeLobby_Text_OkayToSaveBeforeChallenge2
 	waitmessage
 	setvar 0x8004, 0x000D
 	setvar 0x8005, 0x0001
@@ -381,11 +381,11 @@ EventScript_JP_082271BF: @ 0x082271BF
 	compare_var_to_value 0x8000, 0x0001
 	goto_if 0x01, EventScript_JP_082271E7
 EventScript_JP_082271DA: @ 0x082271DA
-	loadword 0x00, FieldScriptText_227711
+	loadword 0x00, BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsLv50
 	callstd 0x04
 	goto EventScript_JP_08227216
 EventScript_JP_082271E7: @ 0x082271E7
-	loadword 0x00, FieldScriptText_22769C
+	loadword 0x00, BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsLvOpen
 	callstd 0x04
 	goto EventScript_JP_08227216
 EventScript_JP_082271F4: @ 0x082271F4
