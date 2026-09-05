@@ -2699,7 +2699,7 @@ Move_SPITE:
 	ba_waitbgfadein
 	ba_monbg ANIM_DEF_PARTNER
 	ba_createvisualtask AnimTask_BlendColorCycle, 2, 2, 2, 6, 0, 8, 0x7FFF
-	ba_createvisualtask sub_081126A0, 2
+	ba_createvisualtask AnimTask_SpiteTargetShadow, 2
 	ba_loopsewithpan 0x00BD, SOUND_PAN_TARGET, 20, 3
 	ba_waitforvisualfinish
 	ba_restorebg
@@ -8909,7 +8909,7 @@ Move_SKY_UPPERCUT:
 	ba_fadetobg BG_IN_AIR
 	ba_waitbgfadeout
 	ba_playsewithpan 0x00EE, SOUND_PAN_ATTACKER
-	ba_createvisualtask sub_0810E30C, 5, 55
+	ba_createvisualtask AnimTask_MoveSkyUppercutBg, 5, 55
 	ba_waitbgfadein
 	ba_setalpha 12, 8
 	ba_delay 38

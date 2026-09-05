@@ -6264,7 +6264,7 @@ BattleAICmd_call: @ 0x08133714
 	ldr r4, _08133740
 	ldr r0, [r4]
 	adds r0, #5
-	bl sub_081339A0
+	bl BattleAI_AIStackPushVar
 	ldr r2, [r4]
 	ldrb r1, [r2, #1]
 	ldrb r0, [r2, #2]
@@ -6610,8 +6610,8 @@ _0813399A:
 	bx r0
 	thumb_func_end BattleAICmd_if_flash_fired
 
-	thumb_func_start sub_081339A0
-sub_081339A0: @ 0x081339A0
+	thumb_func_start BattleAI_AIStackPushVar
+BattleAI_AIStackPushVar: @ 0x081339A0
 	push {r4, lr}
 	ldr r1, _081339C0
 	ldr r1, [r1]
@@ -6630,7 +6630,7 @@ sub_081339A0: @ 0x081339A0
 	bx r0
 	.align 2, 0
 _081339C0: .4byte 0x0202414C
-	thumb_func_end sub_081339A0
+	thumb_func_end BattleAI_AIStackPushVar
 
 	thumb_func_start AIStackPushVar_cursor
 AIStackPushVar_cursor: @ 0x081339C4

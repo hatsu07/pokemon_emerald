@@ -1624,8 +1624,8 @@ _0810E306:
 	bx r0
 	thumb_func_end AnimFocusPunchFist
 
-	thumb_func_start sub_0810E30C
-sub_0810E30C: @ 0x0810E30C
+	thumb_func_start AnimTask_MoveSkyUppercutBg
+AnimTask_MoveSkyUppercutBg: @ 0x0810E30C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -1742,5 +1742,5 @@ _0810E3E8:
 _0810E3F0: .4byte 0x02022AD4
 _0810E3F4: .4byte 0x02022AD6
 _0810E3F8: .4byte 0x020380BE
-	thumb_func_end sub_0810E30C
+	thumb_func_end AnimTask_MoveSkyUppercutBg
 

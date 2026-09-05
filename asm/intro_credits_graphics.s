@@ -1126,8 +1126,8 @@ _0817B87C: .4byte 0x020205AC
 _0817B880: .4byte SpriteCB_FlygonRightHalf
 	thumb_func_end intro_create_flygon_sprite
 
-	thumb_func_start sub_0817B884
-sub_0817B884: @ 0x0817B884
+	thumb_func_start CreateIntroFlygonSprite
+CreateIntroFlygonSprite: @ 0x0817B884
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -1183,5 +1183,5 @@ _0817B8F0: .4byte gIntroCreditsFlygonSpriteTemplate_1
 _0817B8F4: .4byte 0xFFE00000
 _0817B8F8: .4byte 0x020205AC
 _0817B8FC: .4byte SpriteCB_FlygonRightHalf
-	thumb_func_end sub_0817B884
+	thumb_func_end CreateIntroFlygonSprite
 
