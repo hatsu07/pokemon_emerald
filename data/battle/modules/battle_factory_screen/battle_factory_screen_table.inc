@@ -1,5 +1,5 @@
 
-	@ asm/battle_factory_screen.s:8862 sub_0819E7FC
+	@ asm/battle_factory_screen.s:8862 Swap_EraseSpeciesAtFadeWindow
 	.globl gText_Rom_5DC13C
 gText_Rom_5DC13C: @ 0x085DC13C
 	.string "　　　　{EOS}"

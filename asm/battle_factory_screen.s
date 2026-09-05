@@ -5287,7 +5287,7 @@ _0819CB70:
 	movs r1, #0
 	strb r1, [r0]
 	bl Swap_PrintMonSpecies2
-	bl sub_0819E7C8
+	bl Swap_EraseSpeciesWindow
 	adds r0, r6, #0
 	bl Swap_RunActionFunc
 	b _0819CC34
@@ -5306,7 +5306,7 @@ _0819CBA4:
 	adds r0, #0x22
 	strb r5, [r0]
 	bl Swap_PrintMonSpecies2
-	bl sub_0819E7C8
+	bl Swap_EraseSpeciesWindow
 	ldr r1, _0819CBD8
 	lsrs r0, r1, #0x10
 	strh r0, [r4, #0x14]
@@ -6709,7 +6709,7 @@ _0819D690: .4byte 0x020205AC
 _0819D694: .4byte 0x03005B60
 .LSwap_Task_ScreenInfoTransitionIn_Case8:
 	bl Swap_PrintMonSpecies3
-	bl sub_0819E7FC
+	bl Swap_EraseSpeciesAtFadeWindow
 	ldr r0, _0819D6CC
 	ldr r0, [r0]
 	adds r0, #0x22
@@ -6789,7 +6789,7 @@ _0819D718: @ jump table
 	.align 2, 0
 _0819D73C: .4byte 0x03005B60
 .LSwap_Task_SwitchPartyScreen_Case1:
-	bl sub_0819E7FC
+	bl Swap_EraseSpeciesAtFadeWindow
 	ldr r2, _0819D768
 	ldr r0, _0819D76C
 	ldr r0, [r0]
@@ -6854,7 +6854,7 @@ _0819D7B2:
 	ldrsh r0, [r0, r1]
 	cmp r0, #1
 	bne _0819D8B2
-	bl sub_0819E7C8
+	bl Swap_EraseSpeciesWindow
 	ldr r0, [r4]
 	ldrb r0, [r0, #0x14]
 	cmp r0, #0
@@ -8829,8 +8829,8 @@ _0819E7C0: .4byte 0x020205AC
 _0819E7C4: .4byte 0x03001280
 	thumb_func_end Swap_ErasePopupMenu
 
-	thumb_func_start sub_0819E7C8
-sub_0819E7C8: @ 0x0819E7C8
+	thumb_func_start Swap_EraseSpeciesWindow
+Swap_EraseSpeciesWindow: @ 0x0819E7C8
 	push {lr}
 	movs r0, #6
 	bl PutWindowTilemap
@@ -8851,10 +8851,10 @@ sub_0819E7C8: @ 0x0819E7C8
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0819E7C8
+	thumb_func_end Swap_EraseSpeciesWindow
 
-	thumb_func_start sub_0819E7FC
-sub_0819E7FC: @ 0x0819E7FC
+	thumb_func_start Swap_EraseSpeciesAtFadeWindow
+Swap_EraseSpeciesAtFadeWindow: @ 0x0819E7FC
 	push {lr}
 	sub sp, #0xc
 	movs r0, #0
@@ -8884,12 +8884,12 @@ sub_0819E7FC: @ 0x0819E7FC
 	bx r0
 	.align 2, 0
 _0819E840: .4byte 0x085DC13C
-	thumb_func_end sub_0819E7FC
+	thumb_func_end Swap_EraseSpeciesAtFadeWindow
 
 	thumb_func_start Swap_EraseActionFadeWindow
 Swap_EraseActionFadeWindow: @ 0x0819E844
 	push {lr}
-	bl sub_0819E7C8
+	bl Swap_EraseSpeciesWindow
 	movs r0, #5
 	bl PutWindowTilemap
 	movs r0, #5
@@ -10383,7 +10383,7 @@ _0819F44C: .4byte 0x085DC0D5
 _0819F450: .4byte 0x03005B60
 .LTask_SwapCantHaveSameMons_Case4:
 	bl Swap_PrintMonSpecies3
-	bl sub_0819E7FC
+	bl Swap_EraseSpeciesAtFadeWindow
 	ldr r0, _0819F47C
 	ldr r0, [r0]
 	adds r0, #0x22

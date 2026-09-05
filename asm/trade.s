@@ -851,7 +851,7 @@ _08077238: .4byte 0x03002360
 	ldr r0, [r4, #4]
 	ldr r1, [r6, #0x1c]
 	movs r2, #0x18
-	bl sub_08079D3C
+	bl DrawBottomRowText
 	ldr r1, _080772BC
 	movs r0, #0x87
 	lsls r0, r0, #3
@@ -1493,7 +1493,7 @@ _080777D0: .4byte 0x03002360
 	ldr r0, [r4, #4]
 	ldr r1, [r6, #0x1c]
 	movs r2, #0x18
-	bl sub_08079D3C
+	bl DrawBottomRowText
 	ldr r1, _08077854
 	movs r3, #0x87
 	lsls r3, r3, #3
@@ -2626,7 +2626,7 @@ PrintIsThisTradeOkay: @ 0x08078120
 	adds r1, r1, r0
 	mov r0, sp
 	movs r2, #0x18
-	bl sub_08079D3C
+	bl DrawBottomRowText
 	add sp, #0x34
 	pop {r4, r5, r6}
 	pop {r0}
@@ -3555,7 +3555,7 @@ _080788B2:
 	ldr r2, _080788FC
 	adds r1, r1, r2
 	movs r2, #0x18
-	bl sub_08079D3C
+	bl DrawBottomRowText
 _080788EA:
 	add sp, #0xc
 	pop {r4, r5}
@@ -3599,7 +3599,7 @@ RedrawChooseAPokemonWindow: @ 0x08078900
 	ldr r2, _08078954
 	adds r1, r1, r2
 	movs r2, #0x18
-	bl sub_08079D3C
+	bl DrawBottomRowText
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -5740,7 +5740,7 @@ RedrawPartyWindow: @ 0x080799C0
 	ldr r2, _08079A34
 	adds r1, r1, r2
 	movs r2, #0x18
-	bl sub_08079D3C
+	bl DrawBottomRowText
 	ldr r0, [r5]
 	adds r0, #0x74
 	adds r0, r0, r4
@@ -6141,8 +6141,8 @@ _08079D32:
 	.align 2, 0
 	thumb_func_end LoadUISpriteGfx
 
-	thumb_func_start sub_08079D3C
-sub_08079D3C: @ 0x08079D3C
+	thumb_func_start DrawBottomRowText
+DrawBottomRowText: @ 0x08079D3C
 	push {r4, r5, r6, lr}
 	sub sp, #0x24
 	adds r5, r0, #0
@@ -6189,7 +6189,7 @@ _08079D7C:
 	bx r0
 	.align 2, 0
 _08079D94: .4byte 0x0201C000
-	thumb_func_end sub_08079D3C
+	thumb_func_end DrawBottomRowText
 
 	thumb_func_start ComputePartyTradeableFlags
 ComputePartyTradeableFlags: @ 0x08079D98

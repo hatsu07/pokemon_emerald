@@ -6420,15 +6420,15 @@ _08129B0A:
 	bne _08129B1E
 	strh r0, [r4, #0x18]
 	adds r0, r5, #0
-	bl sub_08129B24
+	bl ContinuePuttingAwayDecorations
 _08129B1E:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	thumb_func_end Task_ContinuePuttingAwayDecorations
 
-	thumb_func_start sub_08129B24
-sub_08129B24: @ 0x08129B24
+	thumb_func_start ContinuePuttingAwayDecorations
+ContinuePuttingAwayDecorations: @ 0x08129B24
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -6498,7 +6498,7 @@ _08129BAC: .4byte 0x0812A379
 _08129BB0: .4byte 0x0203A705
 _08129BB4: .4byte 0x03005B60
 _08129BB8: .4byte 0x08128DF9
-	thumb_func_end sub_08129B24
+	thumb_func_end ContinuePuttingAwayDecorations
 
 	thumb_func_start AttemptPutAwayDecoration
 AttemptPutAwayDecoration: @ 0x08129BBC
@@ -6702,7 +6702,7 @@ ContinuePuttingAwayDecorationsPrompt: @ 0x08129D54
 	beq _08129D74
 _08129D6E:
 	adds r0, r2, #0
-	bl sub_08129B24
+	bl ContinuePuttingAwayDecorations
 _08129D74:
 	pop {r0}
 	bx r0

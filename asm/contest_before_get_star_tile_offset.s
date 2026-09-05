@@ -1971,7 +1971,7 @@ _080D7F5C:
 	ldrb r0, [r0]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
-	bl sub_080D8064
+	bl EraseMoveSelectArrow
 	ldr r0, [r4]
 	ldr r1, [r0]
 	ldrb r0, [r1]
@@ -2021,7 +2021,7 @@ _080D7FC8:
 	ldrb r0, [r0]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
-	bl sub_080D8064
+	bl EraseMoveSelectArrow
 	ldr r0, [r4]
 	ldr r1, [r0]
 	ldrb r2, [r1]
@@ -2095,8 +2095,8 @@ DrawMoveSelectArrow: @ 0x080D8038
 	bx r0
 	thumb_func_end DrawMoveSelectArrow
 
-	thumb_func_start sub_080D8064
-sub_080D8064: @ 0x080D8064
+	thumb_func_start EraseMoveSelectArrow
+EraseMoveSelectArrow: @ 0x080D8064
 	push {lr}
 	sub sp, #0xc
 	adds r3, r0, #0
@@ -2118,7 +2118,7 @@ sub_080D8064: @ 0x080D8064
 	add sp, #0xc
 	pop {r0}
 	bx r0
-	thumb_func_end sub_080D8064
+	thumb_func_end EraseMoveSelectArrow
 
 	thumb_func_start Task_SelectedMove
 Task_SelectedMove: @ 0x080D8090
