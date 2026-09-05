@@ -65,8 +65,8 @@ _081D9684:
 	bx r0
 	thumb_func_end SetWallpaperDataFromLetter
 
-	thumb_func_start sub_081D9690
-sub_081D9690: @ 0x081D9690
+	thumb_func_start Task_LinkContest_StartCommunicationEm
+Task_LinkContest_StartCommunicationEm: @ 0x081D9690
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -197,7 +197,7 @@ _081D97B0: .4byte 0x02039BC5
 _081D97B4: .4byte 0x00000864
 _081D97B8: .4byte 0x081D9A0D
 _081D97BC: .4byte 0x081D97C1
-	thumb_func_end sub_081D9690
+	thumb_func_end Task_LinkContest_StartCommunicationEm
 
 	thumb_func_start GetLetterTableId
 GetLetterTableId: @ 0x081D97C0

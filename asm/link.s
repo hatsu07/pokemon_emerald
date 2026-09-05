@@ -1587,8 +1587,8 @@ _08009BCC:
 	.align 2, 0
 	thumb_func_end AreAnyLinkPlayersUsingVersions
 
-	thumb_func_start sub_08009BD4
-sub_08009BD4: @ 0x08009BD4
+	thumb_func_start AreAnyLinkPlayersNotJapanese
+AreAnyLinkPlayersNotJapanese: @ 0x08009BD4
 	push {r4, r5, lr}
 	movs r5, #0
 	ldr r4, _08009BDC
@@ -1616,7 +1616,7 @@ _08009BFC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_08009BD4
+	thumb_func_end AreAnyLinkPlayersNotJapanese
 
 	thumb_func_start IsFullLinkGroupWithNoRS
 IsFullLinkGroupWithNoRS: @ 0x08009C04

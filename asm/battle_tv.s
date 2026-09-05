@@ -736,7 +736,7 @@ _0817D0A6:
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
 	movs r0, #2
-	bl sub_0817D9BC
+	bl .LBattleTv_SetDataBasedOnString_0817D9BC
 .LBattleTv_SetDataBasedOnString_Case185:
 	lsls r2, r4, #1
 	adds r2, r2, r4
@@ -798,7 +798,7 @@ _0817D126:
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
 	movs r0, #2
-	bl sub_0817DA6E
+	bl .LBattleTv_SetDataBasedOnString_0817DA6E
 .LBattleTv_SetDataBasedOnString_Case137:
 	lsls r2, r4, #1
 	adds r2, r2, r4
@@ -1861,10 +1861,7 @@ _0817D9AE:
 	lsls r3, r3, #0x1c
 	lsrs r3, r3, #0x1e
 	movs r0, #9
-	thumb_func_end BattleTv_SetDataBasedOnString
-
-	thumb_func_start sub_0817D9BC
-sub_0817D9BC: @ 0x0817D9BC
+.LBattleTv_SetDataBasedOnString_0817D9BC:
 	movs r1, #3
 	bl AddMovePoints
 	b _0817DF52
@@ -1951,7 +1948,7 @@ _0817DA60:
 	lsls r3, r3, #0x1a
 	lsrs r3, r3, #0x1e
 	movs r0, #9
-sub_0817DA6E: @ 0x0817DA6E
+.LBattleTv_SetDataBasedOnString_0817DA6E:
 	movs r1, #4
 	bl AddMovePoints
 	b _0817DF52
@@ -2602,7 +2599,7 @@ _0817DF52:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_0817D9BC
+	thumb_func_end BattleTv_SetDataBasedOnString
 
 	thumb_func_start IsNotSpecialBattleString
 IsNotSpecialBattleString: @ 0x0817DF64
