@@ -17,11 +17,8 @@ IntrSIO32: @ 0x08291ADC
 	cmp r0, #0
 	ldmdbeq fp, {fp, sp, lr}
 	bxeq lr
-	arm_func_end IntrSIO32
-
-	arm_func_start sub_08291B0C
-sub_08291B0C: @ 0x08291B0C
-	bl sub_08292438
+.LIntrSIO32_CallIdCallback: @ 0x08291B0C
+	bl Callback_Dummy_ID
 	ldmdb fp, {fp, sp, lr}
 	bx lr
 _08291B18:
@@ -37,7 +34,7 @@ _08291B30:
 	bx lr
 	.align 2, 0
 _08291B3C: .4byte 0x03007608
-	arm_func_end sub_08291B0C
+	arm_func_end IntrSIO32
 
 	arm_func_start sio32intr_clock_master
 sio32intr_clock_master: @ 0x08291B40
@@ -207,7 +204,7 @@ _08291D88:
 	beq _08291DC8
 	ldrh r1, [r0, #0x12]
 	ldrb r0, [r0, #6]
-	bl sub_08292430
+	bl Callback_Dummy_M
 	b _08291DC8
 	.align 2, 0
 _08291DB4: .4byte 0x03007608
@@ -415,10 +412,7 @@ _0829205C:
 	add r3, r3, #2
 	strh r3, [r4]
 	bl STWI_stop_timer_in_RAM
-	arm_func_end sio32intr_clock_slave
-
-	arm_func_start sub_0829209C
-sub_0829209C: @ 0x0829209C
+.Lsio32intr_clock_slave_PostTransfer: @ 0x0829209C
 	ldr r0, [r6]
 	ldrh r3, [r0, #0x12]
 	cmp r3, #3
@@ -430,7 +424,7 @@ sub_0829209C: @ 0x0829209C
 	beq _082921D4
 	mov r0, #0x1ec
 	add r0, r0, #2
-	bl sub_08292434
+	bl Callback_Dummy_S
 	b _082921D4
 _082920D0:
 	mov r3, #0x120
@@ -452,7 +446,7 @@ _082920D0:
 	ldrb r0, [r0, #6]
 	mov r1, r2
 	orr r0, r0, r3, lsl #8
-	bl sub_08292434
+	bl Callback_Dummy_S
 	b _082921D4
 _08292124:
 	mov r3, #0x208
@@ -507,7 +501,7 @@ _082921A8:
 _082921D4:
 	ldmdb fp, {r4, r5, r6, fp, sp, lr}
 	bx lr
-	arm_func_end sub_0829209C
+	arm_func_end sio32intr_clock_slave
 
 	arm_func_start handshake_wait
 handshake_wait: @ 0x082921DC
@@ -686,18 +680,18 @@ STWI_init_slave: @ 0x082923A4
 _0829242C: .4byte 0x03007608
 	arm_func_end STWI_init_slave
 
-	arm_func_start sub_08292430
-sub_08292430: @ 0x08292430
+	arm_func_start Callback_Dummy_M
+Callback_Dummy_M: @ 0x08292430
 	bx r2
-	arm_func_end sub_08292430
+	arm_func_end Callback_Dummy_M
 
-	arm_func_start sub_08292434
-sub_08292434: @ 0x08292434
+	arm_func_start Callback_Dummy_S
+Callback_Dummy_S: @ 0x08292434
 	bx r1
-	arm_func_end sub_08292434
+	arm_func_end Callback_Dummy_S
 
-	arm_func_start sub_08292438
-sub_08292438: @ 0x08292438
+	arm_func_start Callback_Dummy_ID
+Callback_Dummy_ID: @ 0x08292438
 	bx r0
-	arm_func_end sub_08292438
+	arm_func_end Callback_Dummy_ID
 

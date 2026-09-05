@@ -509,10 +509,10 @@ _0828DA74:
 	ldrb r0, [r4, #1]
 	tst r0, #0x10
 	bne _0828DB80
-	bl sub_0828DCE0
+	bl F_bdpcm_decoder
 	mov r0, r1
 	add r3, r3, #1
-	bl sub_0828DCE0
+	bl F_bdpcm_decoder
 	sub r1, r1, r0
 _0828DAC8:
 	ldr r6, [r5]
@@ -538,11 +538,11 @@ _0828DAD0:
 	b _0828DB24
 _0828DB18:
 	add r3, r3, lr
-	bl sub_0828DCE0
+	bl F_bdpcm_decoder
 	mov r0, r1
 _0828DB24:
 	add r3, r3, #1
-	bl sub_0828DCE0
+	bl F_bdpcm_decoder
 	sub r1, r1, r0
 _0828DB30:
 	adds r5, r5, #0x40000000
@@ -569,10 +569,10 @@ _0828DB70:
 	b _0828DB70
 _0828DB80:
 	sub r3, r3, #1
-	bl sub_0828DCE0
+	bl F_bdpcm_decoder
 	mov r0, r1
 	sub r3, r3, #1
-	bl sub_0828DCE0
+	bl F_bdpcm_decoder
 	sub r1, r1, r0
 _0828DB98:
 	ldr r6, [r5]
@@ -598,11 +598,11 @@ _0828DBA0:
 	b _0828DBF4
 _0828DBE8:
 	sub r3, r3, lr
-	bl sub_0828DCE0
+	bl F_bdpcm_decoder
 	mov r0, r1
 _0828DBF4:
 	sub r3, r3, #1
-	bl sub_0828DCE0
+	bl F_bdpcm_decoder
 	sub r1, r1, r0
 _0828DC00:
 	adds r5, r5, #0x40000000
@@ -669,8 +669,8 @@ _0828DCB4:
 	pop {r8, ip, pc}
 	arm_func_end SoundMainRAM_MixDeltaCompressedChannel
 
-	arm_func_start sub_0828DCE0
-sub_0828DCE0: @ 0x0828DCE0
+	arm_func_start F_bdpcm_decoder
+F_bdpcm_decoder: @ 0x0828DCE0
 	push {r0, r2, r5, r6, r7, lr}
 	lsr r0, r3, #6
 	ldr r1, [r4, #0x3c]
@@ -710,7 +710,7 @@ _0828DD54:
 	.align 2, 0
 _0828DD64: .4byte 0x030012F8
 _0828DD68: .4byte gDeltaEncodingTable
-	arm_func_end sub_0828DCE0
+	arm_func_end F_bdpcm_decoder
 
 	thumb_func_start SoundMainBTM
 SoundMainBTM: @ 0x0828DD6C
@@ -796,8 +796,8 @@ _0828DDDA:
 	.align 2, 0
 	thumb_func_end MPlayJumpTableCopy
 
-	thumb_func_start sub_0828DDEC
-sub_0828DDEC: @ 0x0828DDEC
+	thumb_func_start ldrb_r3_r2
+ldrb_r3_r2: @ 0x0828DDEC
 	ldrb r3, [r2]
 _0828DDEE:
 	push {r0}
@@ -815,7 +815,7 @@ _0828DE00:
 	bx lr
 	.align 2, 0
 _0828DE04: .4byte gMPlayJumpTableTemplate
-	thumb_func_end sub_0828DDEC
+	thumb_func_end ldrb_r3_r2
 
 	thumb_func_start ld_r3_tp_adr_i
 ld_r3_tp_adr_i: @ 0x0828DE08
@@ -842,7 +842,7 @@ _0828DE16:
 	ldrb r3, [r2, #1]
 	orrs r0, r3
 	lsls r0, r0, #8
-	bl sub_0828DDEC
+	bl ldrb_r3_r2
 	orrs r0, r3
 	str r0, [r1, #0x40]
 	pop {r0}

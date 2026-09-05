@@ -908,7 +908,7 @@ _0829840C:
 	ldr r1, [sp, #0x1fc]
 	ldr r2, [sp, #0x200]
 	adds r3, r6, #0
-	bl sub_08298EA4
+	bl cvt
 	mov r8, r0
 	ldr r4, [sp, #0x1e8]
 	cmp r4, #0x67
@@ -946,7 +946,7 @@ _08298462:
 	str r1, [r0]
 	add r0, sp, #0x14
 	ldr r2, [sp, #0x1e8]
-	bl sub_08298F98
+	bl exponent
 	str r0, [sp, #0x204]
 	add r0, sp, #0x1d8
 	ldr r0, [r0]
@@ -2345,8 +2345,8 @@ _08298E94:
 	pop {r4, r5, r6, r7, pc}
 	thumb_func_end _vfprintf_r
 
-	thumb_func_start sub_08298EA4
-sub_08298EA4: @ 0x08298EA4
+	thumb_func_start cvt
+cvt: @ 0x08298EA4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2475,10 +2475,10 @@ _08298F78:
 	.align 2, 0
 _08298F90: .4byte 0x00000000
 _08298F94: .4byte 0x00000000
-	thumb_func_end sub_08298EA4
+	thumb_func_end cvt
 
-	thumb_func_start sub_08298F98
-sub_08298F98: @ 0x08298F98
+	thumb_func_start exponent
+exponent: @ 0x08298F98
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x134
 	adds r7, r0, #0
@@ -2539,7 +2539,7 @@ _08299000:
 	add sp, #0x134
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
-	thumb_func_end sub_08298F98
+	thumb_func_end exponent
 
 	thumb_func_start __swsetup
 __swsetup: @ 0x08299008
@@ -2639,8 +2639,8 @@ _082990B2:
 	pop {r4, r5, pc}
 	thumb_func_end __swsetup
 
-	thumb_func_start sub_082990B4
-sub_082990B4: @ 0x082990B4
+	thumb_func_start quorem
+quorem: @ 0x082990B4
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2823,7 +2823,7 @@ _08299204:
 	mov sb, r4
 	mov sl, r5
 	pop {r4, r5, r6, r7, pc}
-	thumb_func_end sub_082990B4
+	thumb_func_end quorem
 
 	thumb_func_start _dtoa_r
 _dtoa_r: @ 0x08299210
@@ -4202,7 +4202,7 @@ _08299D18:
 _08299D1C:
 	ldr r0, [sp, #0x5c]
 	ldr r1, [sp, #0x68]
-	bl sub_082990B4
+	bl quorem
 	adds r7, r0, #0
 	adds r7, #0x30
 	ldr r0, [sp, #0x5c]
@@ -4332,7 +4332,7 @@ _08299E00:
 _08299E12:
 	ldr r0, [sp, #0x5c]
 	ldr r1, [sp, #0x68]
-	bl sub_082990B4
+	bl quorem
 	adds r7, r0, #0
 	adds r7, #0x30
 	mov r2, sb
@@ -5597,8 +5597,8 @@ _0829A722:
 _0829A728: .4byte 0x0829A079
 	thumb_func_end __smakebuf
 
-	thumb_func_start sub_0829A72C
-sub_0829A72C: @ 0x0829A72C
+	thumb_func_start malloc_extend_top
+malloc_extend_top: @ 0x0829A72C
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5772,7 +5772,7 @@ _0829A870:
 _0829A87C: .4byte 0x0203D350
 _0829A880: .4byte 0x0203D348
 _0829A884: .4byte 0x0203D34C
-	thumb_func_end sub_0829A72C
+	thumb_func_end malloc_extend_top
 
 	thumb_func_start _malloc_r
 _malloc_r: @ 0x0829A888
@@ -6216,7 +6216,7 @@ _0829AB86:
 _0829AB9E:
 	ldr r0, [sp]
 	mov r1, r8
-	bl sub_0829A72C
+	bl malloc_extend_top
 	ldr r1, _0829ABC4
 	ldr r0, [r1, #8]
 	ldr r0, [r0, #4]

@@ -1967,8 +1967,8 @@ _082967F0: .4byte 0x00000000
 _082967F4: .4byte 0x10000000
 	thumb_func_end __unpack_d
 
-	thumb_func_start sub_082967F8
-sub_082967F8: @ 0x082967F8
+	thumb_func_start _fpadd_parts_d
+_fpadd_parts_d: @ 0x082967F8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2307,7 +2307,7 @@ _08296A54:
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
 _08296A60: .4byte 0x1FFFFFFF
-	thumb_func_end sub_082967F8
+	thumb_func_end _fpadd_parts_d
 
 	thumb_func_start __adddf3
 __adddf3: @ 0x08296A64
@@ -2327,7 +2327,7 @@ __adddf3: @ 0x08296A64
 	add r2, sp, #0x28
 	mov r0, sp
 	adds r1, r4, #0
-	bl sub_082967F8
+	bl _fpadd_parts_d
 	bl __pack_d
 	add sp, #0x4c
 	pop {r4, pc}
@@ -2355,7 +2355,7 @@ __subdf3: @ 0x08296A94
 	add r2, sp, #0x28
 	mov r0, sp
 	adds r1, r4, #0
-	bl sub_082967F8
+	bl _fpadd_parts_d
 	bl __pack_d
 	add sp, #0x4c
 	pop {r4, pc}
@@ -3786,8 +3786,8 @@ _082974A4:
 	.align 2, 0
 	thumb_func_end __unpack_f
 
-	thumb_func_start sub_082974A8
-sub_082974A8: @ 0x082974A8
+	thumb_func_start _fpadd_parts_f
+_fpadd_parts_f: @ 0x082974A8
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4008,7 +4008,7 @@ _0829761C:
 	mov r8, r3
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
-	thumb_func_end sub_082974A8
+	thumb_func_end _fpadd_parts_f
 
 	thumb_func_start __addsf3
 __addsf3: @ 0x08297624
@@ -4026,7 +4026,7 @@ __addsf3: @ 0x08297624
 	add r2, sp, #0x20
 	mov r0, sp
 	adds r1, r4, #0
-	bl sub_082974A8
+	bl _fpadd_parts_f
 	bl __pack_f
 	add sp, #0x38
 	pop {r4, pc}
@@ -4052,7 +4052,7 @@ __subsf3: @ 0x08297650
 	add r2, sp, #0x20
 	mov r0, sp
 	adds r1, r4, #0
-	bl sub_082974A8
+	bl _fpadd_parts_f
 	bl __pack_f
 	add sp, #0x38
 	pop {r4, pc}

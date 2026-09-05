@@ -1,5 +1,5 @@
 .if .L__inc_fragment_select_bcc897a871e4 == 1
-	@ pret/pokeemerald-jp direct xref for 0x085FD500: m4a.s: sub_0828DDEC
+	@ pret/pokeemerald-jp direct xref for 0x085FD500: m4a.s: ldrb_r3_r2
 	.globl gMPlayJumpTableTemplate
 gMPlayJumpTableTemplate: @ 0x085FD500
 	@ confirmed contiguous ROM pointer table: 36 entries from this address
@@ -42,7 +42,7 @@ sPointerTable_085FD500:
 	.4byte TrkVolPitSet @ +0x84
 	.4byte RealClearChain @ +0x88
 	.4byte SoundMainBTM @ +0x8C
-	@ pret/pokeemerald-jp direct xref for 0x085FD590: m4a.s: sub_0828DCE0
+	@ pret/pokeemerald-jp direct xref for 0x085FD590: m4a.s: F_bdpcm_decoder
 	.globl gDeltaEncodingTable
 gDeltaEncodingTable: @ 0x085FD590
 	@ analyzed canonical ROM range 0x085FD590-0x085FD59F

@@ -1060,8 +1060,8 @@ _082905F4:
 	bx r1
 	thumb_func_end ProgramFlashByte_MX
 
-	thumb_func_start sub_082905FC
-sub_082905FC: @ 0x082905FC
+	thumb_func_start ProgramByte
+ProgramByte: @ 0x082905FC
 	push {r4, lr}
 	ldr r4, _08290628
 	movs r2, #0xaa
@@ -1087,7 +1087,7 @@ sub_082905FC: @ 0x082905FC
 _08290628: .4byte 0x0E005555
 _0829062C: .4byte 0x0E002AAA
 _08290630: .4byte 0x030075E8
-	thumb_func_end sub_082905FC
+	thumb_func_end ProgramByte
 
 	thumb_func_start ProgramFlashSector_MX
 ProgramFlashSector_MX: @ 0x08290634
@@ -1157,7 +1157,7 @@ _082906B6:
 	beq _082906CC
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl sub_082905FC
+	bl ProgramByte
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
 	cmp r5, #0
