@@ -11016,7 +11016,7 @@ BattleFrontier_OutsideWest_ObjectEvents: @ 0x08513A7C
 	@ ObjectEventTemplate 14
 	semantic_object_event 0x0F, 0x2F, 0x00, 35, 5, 0x00, 0x02, 2, 1, 0x0000, 0x0000, BattleFrontier_OutsideWest_EventScript_Lass, 0x0000
 	@ ObjectEventTemplate 15
-	semantic_object_event 0x10, 0x17, 0x00, 11, 66, 0x00, 0x09, 1, 1, 0x0000, 0x0000, EventScript_JP_082273C3, 0x0000
+	semantic_object_event 0x10, 0x17, 0x00, 11, 66, 0x00, 0x09, 1, 1, 0x0000, 0x0000, BattleFrontier_OutsideWest_EventScript_Man3, 0x0000
 	@ ObjectEventTemplate 16
 	semantic_object_event 0x11, 0x32, 0x00, 31, 31, 0x00, 0x08, 1, 1, 0x0000, 0x0000, BattleFrontier_OutsideWest_EventScript_Fisherman1, 0x0000
 	@ ObjectEventTemplate 17
@@ -11386,13 +11386,13 @@ BattleFrontier_BattleDomeLobby_ObjectEvents: @ 0x08514794
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x55, 0x00, 5, 10, 0x00, 0x08, 1, 1, 0x0000, 0x0000, BattleFrontier_BattleDomeLobby_EventScript_SinglesAttendant, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x21, 0x00, 1, 11, 0x00, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_082273BA, 0x0000
+	semantic_object_event 0x02, 0x21, 0x00, 1, 11, 0x00, 0x02, 1, 1, 0x0000, 0x0000, BattleFrontier_BattleDomeLobby_EventScript_Man, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x2F, 0x00, 14, 14, 0x00, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_082273A8, 0x0000
+	semantic_object_event 0x03, 0x2F, 0x00, 14, 14, 0x00, 0x02, 1, 1, 0x0000, 0x0000, BattleFrontier_BattleDomeLobby_EventScript_Lass, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x11, 0x00, 18, 14, 0x00, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_082273B1, 0x0000
+	semantic_object_event 0x04, 0x11, 0x00, 18, 14, 0x00, 0x02, 1, 1, 0x0000, 0x0000, BattleFrontier_BattleDomeLobby_EventScript_FatMan, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x27, 0x00, 8, 14, 0x00, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_08227397, 0x0000
+	semantic_object_event 0x05, 0x27, 0x00, 8, 14, 0x00, 0x02, 1, 1, 0x0000, 0x0000, BattleFrontier_BattleDomeLobby_EventScript_Maniac, 0x0000
 	@ ObjectEventTemplate 5
 	semantic_object_event 0x06, 0x55, 0x00, 17, 10, 0x00, 0x08, 1, 1, 0x0000, 0x0000, BattleFrontier_BattleDomeLobby_EventScript_DoublesAttendant, 0x0000
 BattleFrontier_BattleDomeLobby_WarpEvents: @ 0x08514824
@@ -11402,13 +11402,13 @@ BattleFrontier_BattleDomeLobby_WarpEvents: @ 0x08514824
 	semantic_warp_event 12, 16, 0x00, 0x01, MAP_NUM_BATTLE_FRONTIER_OUTSIDE_WEST, MAP_GROUP_BATTLE_FRONTIER_OUTSIDE_WEST
 BattleFrontier_BattleDomeLobby_BgEvents: @ 0x08514834
 	@ BgEvent 0
-	semantic_bg_script_event 4, 10, 0x00, 0x00, EventScript_JP_082272FC
+	semantic_bg_script_event 4, 10, 0x00, 0x00, BattleFrontier_BattleDomeLobby_EventScript_ShowSinglesResults
 	@ BgEvent 1
-	semantic_bg_script_event 7, 10, 0x00, 0x00, EventScript_JP_0822732E
+	semantic_bg_script_event 7, 10, 0x00, 0x00, BattleFrontier_BattleDomeLobby_EventScript_ShowPrevTourneyTree
 	@ BgEvent 2
-	semantic_bg_script_event 18, 10, 0x00, 0x00, EventScript_JP_08227315
+	semantic_bg_script_event 18, 10, 0x00, 0x00, BattleFrontier_BattleDomeLobby_EventScript_ShowDoublesResults
 	@ BgEvent 3
-	semantic_bg_script_event 15, 10, 0x00, 0x00, EventScript_JP_082273DE
+	semantic_bg_script_event 15, 10, 0x00, 0x00, BattleFrontier_BattleDomeLobby_EventScript_RulesBoard
 BattleFrontier_BattleDomeLobby_MapEvents: @ 0x08514864
 	@ struct MapEvents
 	semantic_map_events 6, 2, 0, 4, BattleFrontier_BattleDomeLobby_ObjectEvents, BattleFrontier_BattleDomeLobby_WarpEvents, 0, BattleFrontier_BattleDomeLobby_BgEvents
