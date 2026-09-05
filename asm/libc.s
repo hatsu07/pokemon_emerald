@@ -239,8 +239,8 @@ _08297E94: .4byte 0x7FFFFFFF
 _08297E98: .4byte 0x0203CF1C
 	thumb_func_end vsprintf
 
-	thumb_func_start sub_08297E9C
-sub_08297E9C: @ 0x08297E9C
+	thumb_func_start __sprint
+__sprint: @ 0x08297E9C
 	push {r4, lr}
 	adds r4, r1, #0
 	ldr r1, [r4, #8]
@@ -258,10 +258,10 @@ _08297EB4:
 _08297EB8:
 	pop {r4, pc}
 	.align 2, 0
-	thumb_func_end sub_08297E9C
+	thumb_func_end __sprint
 
-	thumb_func_start sub_08297EBC
-sub_08297EBC: @ 0x08297EBC
+	thumb_func_start __sbprintf
+__sbprintf: @ 0x08297EBC
 	push {r4, r5, lr}
 	ldr r4, _08297F2C
 	add sp, r4
@@ -319,7 +319,7 @@ _08297F20:
 	pop {r4, r5, pc}
 	.align 2, 0
 _08297F2C: .4byte 0xFFFFFBA8
-	thumb_func_end sub_08297EBC
+	thumb_func_end __sbprintf
 
 	thumb_func_start vfprintf
 vfprintf: @ 0x08297F30
@@ -405,7 +405,7 @@ _08297FB4:
 	adds r0, r2, #0
 	adds r1, r4, #0
 	mov r2, sl
-	bl sub_08297EBC
+	bl __sbprintf
 	bl _08298E94
 _08297FD8:
 	str r4, [sp, #0x1e4]
@@ -471,7 +471,7 @@ _0829802E:
 	cmp r0, #7
 	ble _08298060
 	ldr r0, [sp, #0x1e0]
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	beq _0829805E
 	bl _08298E80
@@ -1427,7 +1427,7 @@ _082987BC:
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
 	str r3, [sp, #0x21c]
-	bl sub_08297E9C
+	bl __sprint
 	ldr r3, [sp, #0x21c]
 	cmp r0, #0
 	beq _082987E6
@@ -1457,7 +1457,7 @@ _082987F4:
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
 	str r3, [sp, #0x21c]
-	bl sub_08297E9C
+	bl __sprint
 	ldr r3, [sp, #0x21c]
 	cmp r0, #0
 	beq _0829881E
@@ -1516,7 +1516,7 @@ _08298854:
 	ldr r0, [sp, #0x1e0]
 _08298884:
 	str r3, [sp, #0x21c]
-	bl sub_08297E9C
+	bl __sprint
 	ldr r3, [sp, #0x21c]
 	cmp r0, #0
 	beq _08298892
@@ -1554,7 +1554,7 @@ _082988B0:
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
 	str r3, [sp, #0x21c]
-	bl sub_08297E9C
+	bl __sprint
 	ldr r3, [sp, #0x21c]
 	cmp r0, #0
 	beq _082988DA
@@ -1582,7 +1582,7 @@ _082988E4:
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
 	str r3, [sp, #0x21c]
-	bl sub_08297E9C
+	bl __sprint
 	ldr r3, [sp, #0x21c]
 	cmp r0, #0
 	beq _0829890E
@@ -1614,7 +1614,7 @@ _08298920:
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
 	str r3, [sp, #0x21c]
-	bl sub_08297E9C
+	bl __sprint
 	ldr r3, [sp, #0x21c]
 	cmp r0, #0
 	beq _0829894A
@@ -1641,7 +1641,7 @@ _08298954:
 	ble _0829897E
 	ldr r0, [sp, #0x1e0]
 	str r3, [sp, #0x21c]
-	bl sub_08297E9C
+	bl __sprint
 	ldr r3, [sp, #0x21c]
 	cmp r0, #0
 	beq _0829897C
@@ -1703,7 +1703,7 @@ _082989B8:
 	ble _082989F4
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	beq _082989F2
 	b _08298E80
@@ -1736,7 +1736,7 @@ _08298A0A:
 	cmp r0, #7
 	ble _08298A32
 	ldr r0, [sp, #0x1e0]
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	beq _08298A30
 	b _08298E80
@@ -1768,7 +1768,7 @@ _08298A44:
 	ble _08298A6E
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	beq _08298A6A
 	b _08298E80
@@ -1811,7 +1811,7 @@ _08298A90:
 	cmp r0, #7
 	ble _08298AC2
 	ldr r0, [sp, #0x1e0]
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	beq _08298AC0
 	b _08298E80
@@ -1833,7 +1833,7 @@ _08298AC2:
 	ble _08298AEC
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	beq _08298AEA
 	b _08298E80
@@ -1863,7 +1863,7 @@ _08298AFC:
 	ble _08298B26
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	beq _08298B22
 	b _08298E80
@@ -1888,7 +1888,7 @@ _08298B2C:
 	cmp r0, #7
 	ble _08298B52
 	ldr r0, [sp, #0x1e0]
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	beq _08298B50
 	b _08298E80
@@ -1932,7 +1932,7 @@ _08298B78:
 	ble _08298BAA
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	beq _08298BA8
 	b _08298E80
@@ -1963,7 +1963,7 @@ _08298BBC:
 	ble _08298BE6
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	beq _08298BE2
 	b _08298E80
@@ -1988,7 +1988,7 @@ _08298BEC:
 	cmp r0, #7
 	ble _08298C12
 	ldr r0, [sp, #0x1e0]
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	beq _08298C10
 	b _08298E80
@@ -2027,7 +2027,7 @@ _08298C34:
 	cmp r0, #7
 	ble _08298C5C
 	ldr r0, [sp, #0x1e0]
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	beq _08298C5A
 	b _08298E80
@@ -2052,7 +2052,7 @@ _08298C5C:
 	ble _08298C8C
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	beq _08298C8A
 	b _08298E80
@@ -2100,7 +2100,7 @@ _08298CAE:
 	cmp r0, #7
 	ble _08298CE6
 	ldr r0, [sp, #0x1e0]
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	beq _08298CE4
 	b _08298E80
@@ -2151,7 +2151,7 @@ _08298D24:
 	ble _08298D4E
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	beq _08298D4A
 	b _08298E80
@@ -2197,7 +2197,7 @@ _08298D80:
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
 _08298D92:
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	bne _08298E80
 	add r5, sp, #0x28
@@ -2222,7 +2222,7 @@ _08298DB4:
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
 _08298DBC:
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	bne _08298E80
 	add r5, sp, #0x28
@@ -2256,7 +2256,7 @@ _08298DE2:
 	ble _08298E0A
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	bne _08298E80
 	add r5, sp, #0x28
@@ -2279,7 +2279,7 @@ _08298E10:
 	ble _08298E32
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	bne _08298E80
 _08298E32:
@@ -2298,7 +2298,7 @@ _08298E3C:
 	beq _08298E56
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	bne _08298E80
 _08298E56:
@@ -2315,7 +2315,7 @@ _08298E68:
 	cmp r0, #0
 	beq _08298E7A
 	ldr r0, [sp, #0x1e0]
-	bl sub_08297E9C
+	bl __sprint
 	cmp r0, #0
 	bne _08298E80
 _08298E7A:
@@ -4544,8 +4544,8 @@ _08299F9A:
 	pop {r4, r5, r6, pc}
 	thumb_func_end fflush
 
-	thumb_func_start sub_08299F9C
-sub_08299F9C: @ 0x08299F9C
+	thumb_func_start std
+std: @ 0x08299F9C
 	push {r4, lr}
 	movs r4, #0
 	str r4, [r0]
@@ -4571,7 +4571,7 @@ _08299FC4: .4byte 0x0829B6C5
 _08299FC8: .4byte 0x0829B6F9
 _08299FCC: .4byte 0x0829B739
 _08299FD0: .4byte 0x0829B779
-	thumb_func_end sub_08299F9C
+	thumb_func_end std
 
 	thumb_func_start __sfmoreglue
 __sfmoreglue: @ 0x08299FD4
@@ -4703,21 +4703,21 @@ __sinit: @ 0x0829A098
 	movs r1, #4
 	movs r2, #0
 	adds r3, r5, #0
-	bl sub_08299F9C
+	bl std
 	movs r1, #0x8f
 	lsls r1, r1, #2
 	adds r0, r5, r1
 	movs r1, #9
 	movs r2, #1
 	adds r3, r5, #0
-	bl sub_08299F9C
+	bl std
 	movs r1, #0xa5
 	lsls r1, r1, #2
 	adds r0, r5, r1
 	movs r1, #0xa
 	movs r2, #2
 	adds r3, r5, #0
-	bl sub_08299F9C
+	bl std
 	movs r0, #0xec
 	lsls r0, r0, #1
 	adds r1, r5, r0
@@ -7971,8 +7971,8 @@ _0829B7C0:
 	.align 2, 0
 	thumb_func_end strlen
 
-	thumb_func_start sub_0829B7CC
-sub_0829B7CC: @ 0x0829B7CC
+	thumb_func_start findslot
+findslot: @ 0x0829B7CC
 	adds r3, r0, #0
 	movs r1, #0
 	ldr r2, _0829B7D4
@@ -7992,10 +7992,10 @@ _0829B7E6:
 	adds r0, r1, #0
 	bx lr
 	.align 2, 0
-	thumb_func_end sub_0829B7CC
+	thumb_func_end findslot
 
-	thumb_func_start sub_0829B7EC
-sub_0829B7EC: @ 0x0829B7EC
+	thumb_func_start remap_handle
+remap_handle: @ 0x0829B7EC
 	adds r2, r0, #0
 	ldr r0, _0829B800
 	ldr r1, [r0]
@@ -8036,7 +8036,7 @@ _0829B830:
 	bx lr
 	.align 2, 0
 _0829B834: .4byte 0x03001AAC
-	thumb_func_end sub_0829B7EC
+	thumb_func_end remap_handle
 
 	thumb_func_start initialise_monitor_handles
 initialise_monitor_handles: @ 0x0829B838
@@ -8109,8 +8109,8 @@ sub_0829B8A8: @ 0x0829B8A8
 	.align 2, 0
 	thumb_func_end sub_0829B8A8
 
-	thumb_func_start sub_0829B8BC
-sub_0829B8BC: @ 0x0829B8BC
+	thumb_func_start error
+error: @ 0x0829B8BC
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl __errno
@@ -8119,10 +8119,10 @@ sub_0829B8BC: @ 0x0829B8BC
 	str r0, [r4]
 	adds r0, r5, #0
 	pop {r4, r5, pc}
-	thumb_func_end sub_0829B8BC
+	thumb_func_end error
 
-	thumb_func_start sub_0829B8D0
-sub_0829B8D0: @ 0x0829B8D0
+	thumb_func_start wrap
+wrap: @ 0x0829B8D0
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #1
@@ -8133,10 +8133,10 @@ sub_0829B8D0: @ 0x0829B8D0
 	b _0829B8E6
 _0829B8E0:
 	adds r0, r1, #0
-	bl sub_0829B8BC
+	bl error
 _0829B8E6:
 	pop {pc}
-	thumb_func_end sub_0829B8D0
+	thumb_func_end wrap
 
 	thumb_func_start _swiread
 _swiread: @ 0x0829B8E8
@@ -8144,7 +8144,7 @@ _swiread: @ 0x0829B8E8
 	sub sp, #0xc
 	adds r4, r1, #0
 	adds r5, r2, #0
-	bl sub_0829B7EC
+	bl remap_handle
 	str r0, [sp]
 	str r4, [sp, #4]
 	str r5, [sp, #8]
@@ -8165,8 +8165,8 @@ _read: @ 0x0829B90C
 	adds r4, r0, #0
 	adds r5, r1, #0
 	adds r7, r2, #0
-	bl sub_0829B7EC
-	bl sub_0829B7CC
+	bl remap_handle
+	bl findslot
 	adds r6, r0, #0
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -8176,7 +8176,7 @@ _read: @ 0x0829B90C
 	bge _0829B936
 	movs r0, #1
 	rsbs r0, r0, #0
-	bl sub_0829B8BC
+	bl error
 	b _0829B94C
 _0829B936:
 	subs r2, r7, r0
@@ -8206,9 +8206,9 @@ _swilseek: @ 0x0829B954
 	mov r8, r0
 	adds r5, r1, #0
 	adds r4, r2, #0
-	bl sub_0829B7EC
+	bl remap_handle
 	adds r7, r0, #0
-	bl sub_0829B7CC
+	bl findslot
 	adds r6, r0, #0
 	cmp r4, #1
 	bne _0829B98A
@@ -8237,7 +8237,7 @@ _0829B98A:
 	adds r5, r5, r2
 _0829B99C:
 	mov r0, r8
-	bl sub_0829B7EC
+	bl remap_handle
 	str r0, [sp]
 	str r5, [sp, #4]
 	movs r3, #0xa
@@ -8273,7 +8273,7 @@ _0829B9D4: .4byte 0x03001AB0
 _lseek: @ 0x0829B9D8
 	push {lr}
 	bl _swilseek
-	bl sub_0829B8D0
+	bl wrap
 	pop {pc}
 	thumb_func_end _lseek
 
@@ -8283,7 +8283,7 @@ _swiwrite: @ 0x0829B9E4
 	sub sp, #0xc
 	adds r4, r1, #0
 	adds r5, r2, #0
-	bl sub_0829B7EC
+	bl remap_handle
 	str r0, [sp]
 	str r4, [sp, #4]
 	str r5, [sp, #8]
@@ -8304,8 +8304,8 @@ _write: @ 0x0829BA08
 	adds r4, r0, #0
 	adds r5, r1, #0
 	adds r6, r2, #0
-	bl sub_0829B7EC
-	bl sub_0829B7CC
+	bl remap_handle
+	bl findslot
 	adds r7, r0, #0
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -8319,7 +8319,7 @@ _write: @ 0x0829BA08
 	bne _0829BA38
 _0829BA30:
 	adds r0, r1, #0
-	bl sub_0829B8BC
+	bl error
 	b _0829BA4E
 _0829BA38:
 	subs r2, r6, r0
@@ -8352,7 +8352,7 @@ _swiopen: @ 0x0829BA54
 	movs r6, #1
 	rsbs r6, r6, #0
 	adds r0, r6, #0
-	bl sub_0829B7CC
+	bl findslot
 	mov r8, r0
 	cmp r0, #0x14
 	bne _0829BA76
@@ -8418,7 +8418,7 @@ _0829BAAC:
 _0829BAE0: .4byte 0x03001AB0
 _0829BAE4:
 	adds r0, r3, #0
-	bl sub_0829B8BC
+	bl error
 _0829BAEA:
 	add sp, #0xc
 	pop {r3}
@@ -8433,7 +8433,7 @@ _open: @ 0x0829BAF4
 	push {lr}
 	ldr r1, [sp, #4]
 	bl _swiopen
-	bl sub_0829B8D0
+	bl wrap
 	pop {r3}
 	add sp, #0xc
 	bx r3
@@ -8443,9 +8443,9 @@ _open: @ 0x0829BAF4
 _swiclose: @ 0x0829BB08
 	push {lr}
 	sub sp, #4
-	bl sub_0829B7EC
+	bl remap_handle
 	str r0, [sp]
-	bl sub_0829B7CC
+	bl findslot
 	adds r1, r0, #0
 	cmp r1, #0x14
 	beq _0829BB28
@@ -8472,7 +8472,7 @@ _0829BB38: .4byte 0x03001AB0
 _close: @ 0x0829BB3C
 	push {lr}
 	bl _swiclose
-	bl sub_0829B8D0
+	bl wrap
 	pop {pc}
 	thumb_func_end _close
 

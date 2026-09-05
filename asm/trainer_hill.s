@@ -298,7 +298,7 @@ _081D4D44:
 	adds r1, #4
 	ldr r2, _081D4D60
 	bl CpuSet
-	bl sub_081D5360
+	bl TrainerHill_ResetRunStateIfCourseChanged
 _081D4D54:
 	pop {r4}
 	pop {r0}
@@ -448,7 +448,7 @@ _081D4E6C: .4byte 0x0203CC20
 	thumb_func_start TrainerHillStartChallenge
 TrainerHillStartChallenge: @ 0x081D4E70
 	push {r4, r5, r6, lr}
-	bl sub_081D5360
+	bl TrainerHill_ResetRunStateIfCourseChanged
 	bl ReadTrainerHillAndValidate
 	cmp r0, #0
 	bne _081D4E98
@@ -1069,8 +1069,8 @@ nullsub_129: @ 0x081D535C
 	.align 2, 0
 	thumb_func_end nullsub_129
 
-	thumb_func_start sub_081D5360
-sub_081D5360: @ 0x081D5360
+	thumb_func_start TrainerHill_ResetRunStateIfCourseChanged
+TrainerHill_ResetRunStateIfCourseChanged: @ 0x081D5360
 	push {r4, lr}
 	ldr r4, _081D53AC
 	ldr r0, [r4]
@@ -1118,7 +1118,7 @@ _081D53BC: .4byte 0x00034BBF
 _081D53C0: .4byte 0x00003D6E
 _081D53C4: .4byte 0x03005AF0
 _081D53C8: .4byte 0x00000EF9
-	thumb_func_end sub_081D5360
+	thumb_func_end TrainerHill_ResetRunStateIfCourseChanged
 
 	thumb_func_start PrintOnTrainerHillRecordsWindow
 PrintOnTrainerHillRecordsWindow: @ 0x081D53CC
@@ -1142,7 +1142,7 @@ PrintOnTrainerHillRecordsWindow: @ 0x081D53CC
 	movs r2, #0
 	movs r3, #0
 	bl FillWindowPixelRect
-	bl sub_081D5360
+	bl TrainerHill_ResetRunStateIfCourseChanged
 	ldr r7, _081D5564
 	str r7, [sp]
 	movs r0, #0
