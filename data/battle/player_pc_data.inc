@@ -194,7 +194,7 @@ gPlayerPcData_085C0C70: @ 0x085C0C70
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x01, 0x03, 0x02, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085C0C74: credits.s: sub_08176B24; intro.s: LoadCopyrightGraphics
+	@ pret/pokeemerald-jp direct xref for 0x085C0C74: credits.s: LoadTheEndScreen; intro.s: LoadCopyrightGraphics
 	.include "data/intro/copyright_assets.inc"
 	@ Unclassified 2-byte residual between copyright and the proven intro scene assets.
 	.byte 0x00, 0x00

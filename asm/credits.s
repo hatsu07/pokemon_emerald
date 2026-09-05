@@ -111,8 +111,8 @@ _081754BC:
 	bx r0
 	thumb_func_end FreeCreditsBgsAndWindows
 
-	thumb_func_start sub_081754C0
-sub_081754C0: @ 0x081754C0
+	thumb_func_start PrintCreditsText
+PrintCreditsText: @ 0x081754C0
 	push {r4, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -178,7 +178,7 @@ _081754FE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_081754C0
+	thumb_func_end PrintCreditsText
 
 	thumb_func_start CB2_StartCreditsSequence
 CB2_StartCreditsSequence: @ 0x0817553C
@@ -267,7 +267,7 @@ _08175582:
 	lsls r0, r0, #2
 	bl AllocZeroed
 	str r0, [r4]
-	bl sub_08177214
+	bl DeterminePokemonToShow
 	ldr r0, [r4]
 	adds r1, r0, #0
 	adds r1, #0x78
@@ -398,8 +398,8 @@ _08175704:
 _0817570C: .4byte 0x081757AD
 	thumb_func_end Task_CreditsMain
 
-	thumb_func_start sub_08175710
-sub_08175710: @ 0x08175710
+	thumb_func_start Task_ReadyBikeScene
+Task_ReadyBikeScene: @ 0x08175710
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -429,7 +429,7 @@ _0817573E:
 _08175744: .4byte 0x02037C74
 _08175748: .4byte 0x03005B60
 _0817574C: .4byte 0x08175751
-	thumb_func_end sub_08175710
+	thumb_func_end Task_ReadyBikeScene
 
 	thumb_func_start c2_080C9BFC
 c2_080C9BFC: @ 0x08175750
@@ -475,8 +475,8 @@ _081757A4: .4byte 0x081753CD
 _081757A8: .4byte 0x0817564D
 	thumb_func_end c2_080C9BFC
 
-	thumb_func_start sub_081757AC
-sub_081757AC: @ 0x081757AC
+	thumb_func_start Task_ReadyShowMons
+Task_ReadyShowMons: @ 0x081757AC
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -506,7 +506,7 @@ _081757DA:
 _081757E0: .4byte 0x02037C74
 _081757E4: .4byte 0x03005B60
 _081757E8: .4byte 0x081757ED
-	thumb_func_end sub_081757AC
+	thumb_func_end Task_ReadyShowMons
 
 	thumb_func_start Task_LoadShowMons
 Task_LoadShowMons: @ 0x081757EC
@@ -787,7 +787,7 @@ Task_CreditsTheEnd3: @ 0x08175A24
 	lsls r1, r1, #6
 	movs r0, #0
 	movs r2, #0
-	bl sub_08176B24
+	bl LoadTheEndScreen
 	bl ResetSpriteData
 	bl FreeAllSpritePalettes
 	movs r0, #1
@@ -1206,7 +1206,7 @@ _08175D8A:
 	lsls r2, r4, #0x19
 	lsrs r2, r2, #0x18
 	ldrb r3, [r3, #1]
-	bl sub_081754C0
+	bl PrintCreditsText
 	adds r4, #1
 	cmp r4, #4
 	ble _08175D8A
@@ -1295,7 +1295,7 @@ _08175E38: .4byte 0x02037C74
 _08175E54:
 	ldrb r0, [r4, #0xc]
 	ldrb r1, [r4, #0xa]
-	bl sub_08175F1C
+	bl CheckChangeScene
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08175E6A
@@ -1392,8 +1392,8 @@ _08175F0A:
 _08175F18: .4byte 0x0203B9B4
 	thumb_func_end Task_UpdatePage
 
-	thumb_func_start sub_08175F1C
-sub_08175F1C: @ 0x08175F1C
+	thumb_func_start CheckChangeScene
+CheckChangeScene: @ 0x08175F1C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1539,7 +1539,7 @@ _0817601E:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_08175F1C
+	thumb_func_end CheckChangeScene
 
 	thumb_func_start Task_ShowMons
 Task_ShowMons: @ 0x08176024
@@ -2880,8 +2880,8 @@ _08176B1C: .4byte 0x03005B60
 _08176B20: .4byte 0x0203B9F4
 	thumb_func_end ResetCreditsTasks
 
-	thumb_func_start sub_08176B24
-sub_08176B24: @ 0x08176B24
+	thumb_func_start LoadTheEndScreen
+LoadTheEndScreen: @ 0x08176B24
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	adds r4, r2, #0
@@ -2990,7 +2990,7 @@ _08176BF4: .4byte 0x060001C8
 _08176BF8: .4byte 0x06000248
 _08176BFC: .4byte 0x060002C8
 _08176C00: .4byte 0x06000348
-	thumb_func_end sub_08176B24
+	thumb_func_end LoadTheEndScreen
 
 	thumb_func_start GetLetterMapTile
 GetLetterMapTile: @ 0x08176C04
@@ -3786,8 +3786,8 @@ _0817720C:
 	.align 2, 0
 	thumb_func_end SpriteCB_CreditsMonBg
 
-	thumb_func_start sub_08177214
-sub_08177214: @ 0x08177214
+	thumb_func_start DeterminePokemonToShow
+DeterminePokemonToShow: @ 0x08177214
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4028,4 +4028,4 @@ _081773CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end sub_08177214
+	thumb_func_end DeterminePokemonToShow

@@ -12,7 +12,7 @@ gCreditsData_085C67AC: @ 0x085C67AC
 	.2byte 0x1110, 0x0002, 0x2221, 0x0021, 0x0021, 0x0021, 0x1212, 0x0022
 	.2byte 0x2120, 0x2102, 0x1210, 0x2212, 0x2221, 0x0221, 0x1021, 0x0212
 	.2byte 0x2112, 0x2122, 0x2220, 0x2200, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085C682C: credits.s: sub_08176B24
+	@ pret/pokeemerald-jp direct xref for 0x085C682C: credits.s: LoadTheEndScreen
 	.globl sCreditsCopyrightEnd_Gfx
 sCreditsCopyrightEnd_Gfx: @ 0x085C682C
 	@ Semantic exact-LZ asset; source: graphics/credits/the_end_copyright.png.
