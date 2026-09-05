@@ -163,8 +163,8 @@ FreeMenuHandlerSubstruct2: @ 0x081C9180
 	bx r0
 	thumb_func_end FreeMenuHandlerSubstruct2
 
-	thumb_func_start sub_081C91A8
-sub_081C91A8: @ 0x081C91A8
+	thumb_func_start PokenavMenu_GetCurrentLoopedTaskActive
+PokenavMenu_GetCurrentLoopedTaskActive: @ 0x081C91A8
 	push {lr}
 	movs r0, #2
 	bl GetSubstructPtr
@@ -173,7 +173,7 @@ sub_081C91A8: @ 0x081C91A8
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C91A8
+	thumb_func_end PokenavMenu_GetCurrentLoopedTaskActive
 
 	thumb_func_start LoopedTask_OpenMenu
 LoopedTask_OpenMenu: @ 0x081C91BC

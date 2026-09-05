@@ -200,8 +200,8 @@ _081BF40C: .4byte 0x0203CBE8
 _081BF410: .4byte 0x000040C4
 	thumb_func_end ShowSelectMovePokemonSummaryScreen
 
-	thumb_func_start SummaryScreen_VBlank
-SummaryScreen_VBlank: @ 0x081BF414
+	thumb_func_start SummaryScreen_Main
+SummaryScreen_Main: @ 0x081BF414
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -211,10 +211,10 @@ SummaryScreen_VBlank: @ 0x081BF414
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end SummaryScreen_VBlank
+	thumb_func_end SummaryScreen_Main
 
-	thumb_func_start FreeSummaryScreen
-FreeSummaryScreen: @ 0x081BF430
+	thumb_func_start SummaryScreen_VBlank
+SummaryScreen_VBlank: @ 0x081BF430
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -222,7 +222,7 @@ FreeSummaryScreen: @ 0x081BF430
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end FreeSummaryScreen
+	thumb_func_end SummaryScreen_VBlank
 
 	thumb_func_start SummaryScreen_LoadingCB2
 SummaryScreen_LoadingCB2: @ 0x081BF444
@@ -1278,8 +1278,8 @@ _081BFD60: .4byte 0x000040C0
 _081BFD64: .4byte 0x0203CBE8
 	thumb_func_end SetDefaultTilemaps
 
-	thumb_func_start sub_081BFD68
-sub_081BFD68: @ 0x081BFD68
+	thumb_func_start FreeSummaryScreen
+FreeSummaryScreen: @ 0x081BFD68
 	push {lr}
 	bl FreeAllWindowBuffers
 	ldr r0, _081BFD7C
@@ -1289,7 +1289,7 @@ sub_081BFD68: @ 0x081BFD68
 	bx r0
 	.align 2, 0
 _081BFD7C: .4byte 0x0203CBE8
-	thumb_func_end sub_081BFD68
+	thumb_func_end FreeSummaryScreen
 
 	thumb_func_start BeginCloseSummaryScreen
 BeginCloseSummaryScreen: @ 0x081BFD80
@@ -1363,7 +1363,7 @@ CloseSummaryScreen: @ 0x081BFDB8
 	movs r0, #0
 	bl DestroyMonSpritesGfxManager
 _081BFE16:
-	bl sub_081BFD68
+	bl FreeSummaryScreen
 	adds r0, r5, #0
 	bl DestroyTask
 _081BFE20:
@@ -9286,7 +9286,7 @@ CreatePokemonSprite: @ 0x081C3E18
 	b _081C3F58
 _081C3E34:
 	adds r0, r3, #0
-	bl sub_081C3FBC
+	bl SummaryScreen_CreateMonSprite
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	b _081C3F78
@@ -9475,8 +9475,8 @@ _081C3FB6:
 	bx r0
 	thumb_func_end PlayMonCry
 
-	thumb_func_start sub_081C3FBC
-sub_081C3FBC: @ 0x081C3FBC
+	thumb_func_start SummaryScreen_CreateMonSprite
+SummaryScreen_CreateMonSprite: @ 0x081C3FBC
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -9544,7 +9544,7 @@ _081C403E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end sub_081C3FBC
+	thumb_func_end SummaryScreen_CreateMonSprite
 
 	thumb_func_start SpriteCB_Pokemon
 SpriteCB_Pokemon: @ 0x081C404C

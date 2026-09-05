@@ -268,8 +268,8 @@ FreeMenuHandlerSubstruct1: @ 0x081C8BDC
 	bx r0
 	thumb_func_end FreeMenuHandlerSubstruct1
 
-	thumb_func_start sub_081C8BE8
-sub_081C8BE8: @ 0x081C8BE8
+	thumb_func_start Pokenav_HandleMainMenuInput
+Pokenav_HandleMainMenuInput: @ 0x081C8BE8
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl UpdateMenuCursorPos
@@ -385,7 +385,7 @@ _081C8CC6:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	thumb_func_end sub_081C8BE8
+	thumb_func_end Pokenav_HandleMainMenuInput
 
 	thumb_func_start HandleMainMenuInputTutorial
 HandleMainMenuInputTutorial: @ 0x081C8CCC

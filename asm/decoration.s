@@ -4150,8 +4150,8 @@ PlaceDecorationPrompt: @ 0x081289AC
 _081289C8: .4byte 0x085821A8
 	thumb_func_end PlaceDecorationPrompt
 
-	thumb_func_start sub_081289CC
-sub_081289CC: @ 0x081289CC
+	thumb_func_start PlaceDecoration
+PlaceDecoration: @ 0x081289CC
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -4235,7 +4235,7 @@ _08128A7C: .4byte 0x08245DCE
 _08128A80: .4byte 0x020205AC
 _08128A84: .4byte 0x0203A704
 _08128A88: .4byte 0x02036FB8
-	thumb_func_end sub_081289CC
+	thumb_func_end PlaceDecoration
 
 	thumb_func_start PlaceDecoration_
 PlaceDecoration_: @ 0x08128A8C

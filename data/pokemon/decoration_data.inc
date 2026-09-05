@@ -326,7 +326,7 @@ gDecorationData_085821A0: @ 0x085821A0
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0xE0, 0xA6, 0x03, 0x02, 0xE5, 0x0B, 0x00, 0x00
-	.4byte sub_081289CC
+	.4byte PlaceDecoration
 	.4byte ContinueDecorating
 	.4byte CancelDecorating
 	.4byte ContinueDecorating
