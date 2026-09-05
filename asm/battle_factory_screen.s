@@ -2914,10 +2914,7 @@ Select_RunMenuOptionFunc: @ 0x0819B8A8
 	ldr r0, [r0]
 	str r0, [r2]
 	bl _call_via_r0
-	thumb_func_end Select_RunMenuOptionFunc
-
-	thumb_func_start sub_0819B8C0
-sub_0819B8C0: @ 0x0819B8C0
+.LSelect_RunMenuOptionFunc_0819B8C0:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r1}
@@ -2926,7 +2923,7 @@ sub_0819B8C0: @ 0x0819B8C0
 _0819B8C8: .4byte 0x03006028
 _0819B8CC: .4byte 0x085DBC24
 _0819B8D0: .4byte 0x03001278
-	thumb_func_end sub_0819B8C0
+	thumb_func_end Select_RunMenuOptionFunc
 
 	thumb_func_start Select_OptionRentDeselect
 Select_OptionRentDeselect: @ 0x0819B8D4

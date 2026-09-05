@@ -3318,8 +3318,8 @@ _0800D28C: .4byte 0x00000202
 _0800D290: .4byte 0x00000203
 	thumb_func_end RfuUnusedQueue_Reset
 
-	thumb_func_start sub_0800D294
-sub_0800D294: @ 0x0800D294
+	thumb_func_start RfuRecvQueue_Enqueue
+RfuRecvQueue_Enqueue: @ 0x0800D294
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -3414,7 +3414,7 @@ _0800D33E:
 	bx r0
 	.align 2, 0
 _0800D344: .4byte 0x0000057B
-	thumb_func_end sub_0800D294
+	thumb_func_end RfuRecvQueue_Enqueue
 
 	thumb_func_start RfuSendQueue_Enqueue
 RfuSendQueue_Enqueue: @ 0x0800D348
@@ -3510,8 +3510,8 @@ _0800D3EA:
 _0800D3F0: .4byte 0x00000233
 	thumb_func_end RfuSendQueue_Enqueue
 
-	thumb_func_start sub_0800D3F4
-sub_0800D3F4: @ 0x0800D3F4
+	thumb_func_start RfuRecvQueue_Dequeue
+RfuRecvQueue_Dequeue: @ 0x0800D3F4
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3601,7 +3601,7 @@ _0800D490:
 _0800D49C: .4byte 0x00000579
 _0800D4A0: .4byte 0x0000057A
 _0800D4A4: .4byte 0x04000208
-	thumb_func_end sub_0800D3F4
+	thumb_func_end RfuRecvQueue_Dequeue
 
 	thumb_func_start RfuSendQueue_Dequeue
 RfuSendQueue_Dequeue: @ 0x0800D4A8
@@ -6125,7 +6125,7 @@ _0800E7FE:
 	adds r0, r3, r1
 	ldr r2, _0800E874
 	adds r1, r3, r2
-	bl sub_0800D294
+	bl RfuRecvQueue_Enqueue
 	ldr r1, _0800E878
 	ldrh r0, [r1, #6]
 	adds r0, #1
@@ -7111,7 +7111,7 @@ RfuMain1_Child: @ 0x0800EFB0
 	sub sp, #0x58
 	ldr r0, _0800F0D4
 	mov r1, sp
-	bl sub_0800D3F4
+	bl RfuRecvQueue_Dequeue
 	movs r1, #0
 	ldr r0, _0800F0D8
 	mov ip, r0
@@ -9969,8 +9969,8 @@ _08010504:
 _08010510: .4byte 0x03005A36
 	thumb_func_end ClearSelectedLinkPlayerIds
 
-	thumb_func_start sub_08010514
-sub_08010514: @ 0x08010514
+	thumb_func_start ReceiveRfuLinkPlayers
+ReceiveRfuLinkPlayers: @ 0x08010514
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	ldr r1, _0801055C
@@ -10013,7 +10013,7 @@ _0801053A:
 _0801055C: .4byte 0x030050A0
 _08010560: .4byte 0x00000996
 _08010564: .4byte 0x020226A0
-	thumb_func_end sub_08010514
+	thumb_func_end ReceiveRfuLinkPlayers
 
 	thumb_func_start ValidateAndReceivePokemonSioInfo
 ValidateAndReceivePokemonSioInfo: @ 0x08010568
@@ -10027,7 +10027,7 @@ ValidateAndReceivePokemonSioInfo: @ 0x08010568
 	cmp r5, #0
 	bne _08010594
 	adds r0, r4, #0
-	bl sub_08010514
+	bl ReceiveRfuLinkPlayers
 	mov r0, sp
 	strh r5, [r0]
 	ldr r2, _080105A0
@@ -10398,7 +10398,7 @@ _08010872:
 	cmp r1, #0
 	beq _08010896
 	ldr r0, _0801089C
-	bl sub_08010514
+	bl ReceiveRfuLinkPlayers
 	movs r0, #0
 	bl ResetBlockReceivedFlag
 	ldr r0, _080108A0

@@ -872,16 +872,13 @@ _08121C8A:
 	adds r0, #0xd0
 	ldr r0, [r0]
 	bl _call_via_r0
-	thumb_func_end CB2_MailRead
-
-	thumb_func_start sub_08121C94
-sub_08121C94: @ 0x08121C94
+.LCB2_MailRead_08121C94:
 	pop {r4}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _08121C9C: .4byte 0x02039E00
-	thumb_func_end sub_08121C94
+	thumb_func_end CB2_MailRead
 
 	thumb_func_start CB2_WaitForPaletteExitOnKeyPress
 CB2_WaitForPaletteExitOnKeyPress: @ 0x08121CA0

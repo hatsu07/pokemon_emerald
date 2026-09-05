@@ -698,7 +698,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x1AE, GetDeptStoreDefaultFloorChoice
 	script_special_handler 0x1AF, BufferVarsForIVRater
 	script_special_handler 0x1B0, LinkContestWaitForConnection
-	script_special_handler 0x1B1, sub_0800AFEC
+	script_special_handler 0x1B1, GetWirelessCommType
 	script_special_handler 0x1B2, LinkContestTryShowWirelessIndicator
 	script_special_handler 0x1B3, LinkContestTryHideWirelessIndicator
 	script_special_handler 0x1B4, IsWirelessContest

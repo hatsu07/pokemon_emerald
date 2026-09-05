@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_08151638
-sub_08151638: @ 0x08151638
+	thumb_func_start MathUtil_Inv32
+MathUtil_Inv32: @ 0x08151638
 	push {lr}
 	adds r2, r0, #0
 	ldr r1, _08151650
@@ -16,7 +16,7 @@ sub_08151638: @ 0x08151638
 	.align 2, 0
 _0815164C: .4byte 0x00010000
 _08151650: .4byte 0x00000000
-	thumb_func_end sub_08151638
+	thumb_func_end MathUtil_Inv32
 
 	thumb_func_start RouletteFlash_Reset
 RouletteFlash_Reset: @ 0x08151654
