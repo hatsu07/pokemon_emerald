@@ -1071,3 +1071,53 @@ void ResetAllBgCoords(void)
 #undef STORAGE_HW_02021AB6
 #undef STORAGE_HW_03002350
 #undef STORAGE_TASKS
+
+
+void ResetForPokeStorage(void)
+{
+    ResetPaletteFade();
+    ResetSpriteData();
+    FreeSpriteTileRanges();
+    FreeAllSpritePalettes();
+    ClearDma3Requests();
+
+    *(u16 *)0x02021AB6 = 0x280;
+
+    PokemonStorageTransferUtil_Init(
+        &gEwram_JP_020399A8->unkUtil,
+        gEwram_JP_020399A8->unkUtilData,
+        8);
+
+    *(u16 *)0x03002350 = 20;
+
+    clear_scheduled_bg_copies_to_vram();
+    TilemapUtil_Init(3);
+    TilemapUtil_SetMap(0, 1, sPkmnData_Tilemap, 8, 4);
+    TilemapUtil_SetPos(0, 1, 0);
+
+    gEwram_JP_020399A8->closeBoxFlashing = 0;
+}
+
+void InitStartingPosData(void)
+{
+    ClearSavedCursorPos();
+    gEwram_JP_020399AC = (gEwram_JP_020399A8->boxOption == 1);
+    gEwram_JP_020399AE = 0;
+}
+
+void SetMonIconTransparency(void)
+{
+    if (gEwram_JP_020399A8->boxOption == 3)
+    {
+        SetGpuReg(0x50, 0x3F00);
+        SetGpuReg(0x52, 0x0B07);
+    }
+
+    SetGpuReg(0, 0x1F40);
+}
+
+void SetPSSCallback(void (*callback)(u8))
+{
+    gTasks[gEwram_JP_020399A8->taskId].func = callback;
+    gEwram_JP_020399A8->state = 0;
+}
