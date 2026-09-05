@@ -21,13 +21,13 @@ gText_Rom_226D61: @ 0x08226D61
 gMapScriptDispatch_BattleFrontier_BattleDomeLobby_OnResume_OnFrame_OnWarpIntoMap: @ 0x08226D8C
 	@ map script dispatch table
 	.byte 0x05
-	.4byte EventScript_JP_08226D9C
+	.4byte BattleFrontier_BattleDomeLobby_OnResume
 	.byte 0x02
 	.4byte gMapScriptConditionTable_BattleFrontier_BattleDomeLobby_OnFrame
 	.byte 0x04
 	.4byte gMapScriptConditionTable_Shared_BattleFrontier_BattleDomeLobby_BattlePyramidLobby_OnWarpIntoMap
 	.byte 0
-EventScript_JP_08226D9C: @ 0x08226D9C
+BattleFrontier_BattleDomeLobby_OnResume: @ 0x08226D9C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0015
@@ -37,33 +37,33 @@ EventScript_JP_08226D9C: @ 0x08226D9C
 gMapScriptConditionTable_Shared_BattleFrontier_BattleDomeLobby_BattlePyramidLobby_OnWarpIntoMap: @ 0x08226DA5
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_08226DAF
+	.4byte BattleFrontier_BattleDomeLobby_EventScript_TurnPlayerNorth
 	.2byte 0
-EventScript_JP_08226DAF: @ 0x08226DAF
+BattleFrontier_BattleDomeLobby_EventScript_TurnPlayerNorth: @ 0x08226DAF
 	setvar 0x4001, 0x0001
 	turnobject 0x00FF, 0x02
 	end
 gMapScriptConditionTable_BattleFrontier_BattleDomeLobby_OnFrame: @ 0x08226DB9
 	@ conditional map script table
 	.2byte 0x4000, 0x0000
-	.4byte EventScript_JP_08226DE3
+	.4byte BattleFrontier_BattleDomeLobby_EventScript_GetChallengeStatus
 	.2byte 0x4000, 0x0001
-	.4byte EventScript_JP_08226DEC
+	.4byte BattleFrontier_BattleDomeLobby_EventScript_QuitWithoutSaving
 	.2byte 0x4000, 0x0002
-	.4byte EventScript_JP_08226FA3
+	.4byte BattleFrontier_BattleDomeLobby_EventScript_ResumeChallenge
 	.2byte 0x4000, 0x0003
-	.4byte EventScript_JP_08226E45
+	.4byte BattleFrontier_BattleDomeLobby_EventScript_WonChallenge
 	.2byte 0x4000, 0x0004
-	.4byte EventScript_JP_08226EEA
+	.4byte BattleFrontier_BattleDomeLobby_EventScript_LostChallenge
 	.2byte 0
-EventScript_JP_08226DE3: @ 0x08226DE3
+BattleFrontier_BattleDomeLobby_EventScript_GetChallengeStatus: @ 0x08226DE3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0000
 	@ event command: special
 	special CallFrontierUtilFunc
 	end
-EventScript_JP_08226DEC: @ 0x08226DEC
+BattleFrontier_BattleDomeLobby_EventScript_QuitWithoutSaving: @ 0x08226DEC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -93,7 +93,7 @@ EventScript_JP_08226DEC: @ 0x08226DEC
 	setvar 0x4000, 0x00FF
 	releaseall
 	end
-EventScript_JP_08226E45: @ 0x08226E45
+BattleFrontier_BattleDomeLobby_EventScript_WonChallenge: @ 0x08226E45
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	call BattleFrontier_EventScript_IncrementWinStreak
@@ -102,14 +102,14 @@ EventScript_JP_08226E45: @ 0x08226E45
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08226E6B
+	goto_if 0x01, BattleFrontier_BattleDomeLobby_EventScript_DefeatedAce
 	loadword 0x00, BattleFrontier_BattleDomeLobby_Text_CongratsForWinningTourney
 	callstd 0x04
-	goto EventScript_JP_08226E73
-EventScript_JP_08226E6B: @ 0x08226E6B
+	goto BattleFrontier_BattleDomeLobby_EventScript_GiveBattlePoints
+BattleFrontier_BattleDomeLobby_EventScript_DefeatedAce: @ 0x08226E6B
 	loadword 0x00, BattleFrontier_BattleDomeLobby_Text_CongratsDefeatedTucker
 	callstd 0x04
-EventScript_JP_08226E73: @ 0x08226E73
+BattleFrontier_BattleDomeLobby_EventScript_GiveBattlePoints: @ 0x08226E73
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattleDomeLobby_Text_AwardTheseBattlePoints
@@ -149,8 +149,8 @@ EventScript_JP_08226E73: @ 0x08226E73
 	special LoadPlayerParty
 	@ event command: special
 	special HealPlayerParty
-	goto EventScript_JP_08226F3B
-EventScript_JP_08226EEA: @ 0x08226EEA
+	goto BattleFrontier_BattleDomeLobby_EventScript_AskRecordBattle
+BattleFrontier_BattleDomeLobby_EventScript_LostChallenge: @ 0x08226EEA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -181,7 +181,7 @@ EventScript_JP_08226EEA: @ 0x08226EEA
 	special LoadPlayerParty
 	@ event command: special
 	special HealPlayerParty
-EventScript_JP_08226F3B: @ 0x08226F3B
+BattleFrontier_BattleDomeLobby_EventScript_AskRecordBattle: @ 0x08226F3B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x000D
@@ -192,27 +192,27 @@ EventScript_JP_08226F3B: @ 0x08226F3B
 	waitse
 	call 0x0821F921
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08226F93
+	goto_if 0x01, BattleFrontier_BattleDomeLobby_EventScript_EndChallenge
 	message BattleFrontier_BattleDomeLobby_Text_RecordLastMatch
 	waitmessage
 	multichoicedefault 0x14, 0x08, 0x5E, 0x01, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08226F93
+	goto_if 0x01, BattleFrontier_BattleDomeLobby_EventScript_EndChallenge
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08226F8E
+	goto_if 0x01, BattleFrontier_BattleDomeLobby_EventScript_RecordBattle
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_08226F93
-EventScript_JP_08226F8E: @ 0x08226F8E
+	goto_if 0x01, BattleFrontier_BattleDomeLobby_EventScript_EndChallenge
+BattleFrontier_BattleDomeLobby_EventScript_RecordBattle: @ 0x08226F8E
 	call 0x0821F8F5
-EventScript_JP_08226F93: @ 0x08226F93
+BattleFrontier_BattleDomeLobby_EventScript_EndChallenge: @ 0x08226F93
 	loadword 0x00, BattleFrontier_BattleDomeLobby_Text_HopeToSeeYouAgain
 	callstd 0x04
 	closemessage
 	setvar 0x4000, 0x00FF
 	releaseall
 	end
-EventScript_JP_08226FA3: @ 0x08226FA3
+BattleFrontier_BattleDomeLobby_EventScript_ResumeChallenge: @ 0x08226FA3
 	lockall
 	loadword 0x00, BattleFrontier_BattleDomeLobby_Text_WeveBeenWaitingForYou
 	callstd 0x04
@@ -231,16 +231,16 @@ EventScript_JP_08226FA3: @ 0x08226FA3
 	special CallFrontierUtilFunc
 	setvar 0x4000, 0x00FF
 	goto EventScript_JP_0822716C
-.globl EventScript_JP_08226FDF
-EventScript_JP_08226FDF: @ 0x08226FDF
+.globl BattleFrontier_BattleDomeLobby_EventScript_SinglesAttendant
+BattleFrontier_BattleDomeLobby_EventScript_SinglesAttendant: @ 0x08226FDF
 	lock
 	faceplayer
 	setvar 0x40CF, 0x0001
 	setvar 0x40CE, 0x0000
 	goto EventScript_JP_08227003
 	.byte 0x02
-.globl EventScript_JP_08226FF1
-EventScript_JP_08226FF1: @ 0x08226FF1
+.globl BattleFrontier_BattleDomeLobby_EventScript_DoublesAttendant
+BattleFrontier_BattleDomeLobby_EventScript_DoublesAttendant: @ 0x08226FF1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock

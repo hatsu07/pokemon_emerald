@@ -11384,7 +11384,7 @@ BattleFrontier_BattleTowerMultiBattleRoom_MapEvents: @ 0x08514780
 	semantic_map_events 6, 0, 0, 0, BattleFrontier_BattleTowerMultiBattleRoom_ObjectEvents, 0, 0, 0
 BattleFrontier_BattleDomeLobby_ObjectEvents: @ 0x08514794
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x55, 0x00, 5, 10, 0x00, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_08226FDF, 0x0000
+	semantic_object_event 0x01, 0x55, 0x00, 5, 10, 0x00, 0x08, 1, 1, 0x0000, 0x0000, BattleFrontier_BattleDomeLobby_EventScript_SinglesAttendant, 0x0000
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x21, 0x00, 1, 11, 0x00, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_082273BA, 0x0000
 	@ ObjectEventTemplate 2
@@ -11394,7 +11394,7 @@ BattleFrontier_BattleDomeLobby_ObjectEvents: @ 0x08514794
 	@ ObjectEventTemplate 4
 	semantic_object_event 0x05, 0x27, 0x00, 8, 14, 0x00, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_08227397, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x55, 0x00, 17, 10, 0x00, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_08226FF1, 0x0000
+	semantic_object_event 0x06, 0x55, 0x00, 17, 10, 0x00, 0x08, 1, 1, 0x0000, 0x0000, BattleFrontier_BattleDomeLobby_EventScript_DoublesAttendant, 0x0000
 BattleFrontier_BattleDomeLobby_WarpEvents: @ 0x08514824
 	@ WarpEvent 0
 	semantic_warp_event 11, 16, 0x00, 0x01, MAP_NUM_BATTLE_FRONTIER_OUTSIDE_WEST, MAP_GROUP_BATTLE_FRONTIER_OUTSIDE_WEST
