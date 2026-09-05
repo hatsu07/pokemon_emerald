@@ -435,7 +435,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x0A7, UpdateMovedLilycoveFanClubMembers
 	script_special_handler 0x0A8, SetPlayerGotFirstFans
 	script_special_handler 0x0A9, UpdateTrainerFanClubGameClear
-	script_special_handler 0x0AA, sub_0813BFA0
+	script_special_handler 0x0AA, Script_TryGainNewFanFromCounter
 	script_special_handler 0x0AB, RockSmashWildEncounter
 	script_special_handler 0x0AC, GabbyAndTyGetBattleNum
 	script_special_handler 0x0AD, GabbyAndTyAfterInterview
@@ -570,7 +570,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x12E, DeleteRegistry_Yes
 	script_special_handler 0x12F, ScriptCheckFreePokemonStorageSpace
 	script_special_handler 0x130, DoSealedChamberShakingEffect1
-	script_special_handler 0x131, sub_08139BD4
+	script_special_handler 0x131, ShowDeptStoreElevatorFloorSelect
 	script_special_handler 0x132, GetShieldToyTVDecorationInfo
 	script_special_handler 0x133, IsPokerusInParty
 	script_special_handler 0x134, SetSootopolisGymCrackedIceMetatiles
@@ -717,8 +717,8 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x1C1, BattlePyramidChooseMonHeldItems
 	script_special_handler 0x1C2, SetBattleTowerLinkPlayerGfx
 	script_special_handler 0x1C3, ShowNatureGirlMessage
-	script_special_handler 0x1C4, sub_0813A904
-	script_special_handler 0x1C5, sub_0813A98C
+	script_special_handler 0x1C4, ShowBattlePointsWindow
+	script_special_handler 0x1C5, UpdateBattlePointsWindow
 	script_special_handler 0x1C6, CloseBattlePointsWindow
 	script_special_handler 0x1C7, GiveFrontierBattlePoints
 	script_special_handler 0x1C8, TakeFrontierBattlePoints

@@ -68,7 +68,7 @@ gFieldSpecialsData_08592604: @ 0x08592604
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x30, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08592608: field_specials.s: sub_08139BD4
+	@ pret/pokeemerald-jp direct xref for 0x08592608: field_specials.s: ShowDeptStoreElevatorFloorSelect
 	.globl gFieldSpecialsData_08592608
 gFieldSpecialsData_08592608: @ 0x08592608
 	@ analyzed canonical ROM range 0x08592608-0x0859260F
@@ -176,7 +176,7 @@ gFieldSpecialsData_08592738: @ 0x08592738
 	@ ANALYSIS: U16_TABLE size=0x14 entries=10
 	.2byte 0x0007, 0x000E, 0x0015, 0x001C, 0x0023, 0x0031, 0x003F, 0x004D
 	.2byte 0x005B, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x0859274C: field_specials.s: sub_0813A318, ScrollableMultichoice_RedrawPersistentMenu
+	@ pret/pokeemerald-jp direct xref for 0x0859274C: field_specials.s: Task_ShowScrollableMultichoice, ScrollableMultichoice_RedrawPersistentMenu
 	.globl gFieldSpecialsData_0859274C
 gFieldSpecialsData_0859274C: @ 0x0859274C
 	@ analyzed canonical ROM range 0x0859274C-0x08592A8B
@@ -393,7 +393,7 @@ gFieldSpecialsData_08592B60: @ 0x08592B60
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
 	.2byte 0x0000, 0x0001, 0x0002, 0x0100, 0x0101, 0x0400, 0x0401, 0x0200
 	.2byte 0x0201, 0x0300, 0x0500, 0x0600
-	@ pret/pokeemerald-jp direct xref for 0x08592B78: field_specials.s: sub_0813A904
+	@ pret/pokeemerald-jp direct xref for 0x08592B78: field_specials.s: ShowBattlePointsWindow
 	.globl gFieldSpecialsData_08592B78
 gFieldSpecialsData_08592B78: @ 0x08592B78
 	@ analyzed canonical ROM range 0x08592B78-0x08592B7F

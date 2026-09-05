@@ -723,7 +723,7 @@ sScriptMenuText_NavelRock: @ 0x085CAE0B
 	.byte 0x0C, 0x36, 0x03, 0x48, 0x16
 .elseif .L__inc_fragment_select_5e7795a77bd8 == 9
 
-	@ asm/field_specials.s:4112 sub_08139BD4 (+2 aliases)
+	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+2 aliases)
 	.globl sScriptMenuText_1F
 sScriptMenuText_1F: @ 0x085CB077
 	.string "1かい{EOS}"
@@ -734,7 +734,7 @@ sScriptMenuText_1F: @ 0x085CB077
 	.space 0x4 - (. - sScriptMenuText_1F)
 	.endif
 
-	@ asm/field_specials.s:4112 sub_08139BD4 (+2 aliases)
+	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+2 aliases)
 	.globl sScriptMenuText_2F
 sScriptMenuText_2F: @ 0x085CB07B
 	.string "2かい{EOS}"
@@ -745,7 +745,7 @@ sScriptMenuText_2F: @ 0x085CB07B
 	.space 0x4 - (. - sScriptMenuText_2F)
 	.endif
 
-	@ asm/field_specials.s:4112 sub_08139BD4 (+1 aliases)
+	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+1 aliases)
 	.globl sScriptMenuText_3F
 sScriptMenuText_3F: @ 0x085CB07F
 	.string "3かい{EOS}"
@@ -756,7 +756,7 @@ sScriptMenuText_3F: @ 0x085CB07F
 	.space 0x4 - (. - sScriptMenuText_3F)
 	.endif
 
-	@ asm/field_specials.s:4112 sub_08139BD4 (+1 aliases)
+	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+1 aliases)
 	.globl sScriptMenuText_4F
 sScriptMenuText_4F: @ 0x085CB083
 	.string "4かい{EOS}"
@@ -767,7 +767,7 @@ sScriptMenuText_4F: @ 0x085CB083
 	.space 0x4 - (. - sScriptMenuText_4F)
 	.endif
 
-	@ asm/field_specials.s:4112 sub_08139BD4 (+1 aliases)
+	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+1 aliases)
 	.globl sScriptMenuText_5F
 sScriptMenuText_5F: @ 0x085CB087
 	.string "5かい{EOS}"
@@ -778,7 +778,7 @@ sScriptMenuText_5F: @ 0x085CB087
 	.space 0x4 - (. - sScriptMenuText_5F)
 	.endif
 
-	@ asm/field_specials.s:4112 sub_08139BD4 (+1 aliases)
+	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+1 aliases)
 	.globl gText_Rom_5CB08B
 gText_Rom_5CB08B: @ 0x085CB08B
 	.string "6かい{EOS}"
@@ -789,7 +789,7 @@ gText_Rom_5CB08B: @ 0x085CB08B
 	.space 0x4 - (. - gText_Rom_5CB08B)
 	.endif
 
-	@ asm/field_specials.s:4112 sub_08139BD4 (+1 aliases)
+	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+1 aliases)
 	.globl gText_Rom_5CB08F
 gText_Rom_5CB08F: @ 0x085CB08F
 	.string "7かい{EOS}"
@@ -800,7 +800,7 @@ gText_Rom_5CB08F: @ 0x085CB08F
 	.space 0x4 - (. - gText_Rom_5CB08F)
 	.endif
 
-	@ asm/field_specials.s:4112 sub_08139BD4 (+1 aliases)
+	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+1 aliases)
 	.globl gText_Rom_5CB093
 gText_Rom_5CB093: @ 0x085CB093
 	.string "8かい{EOS}"
@@ -811,7 +811,7 @@ gText_Rom_5CB093: @ 0x085CB093
 	.space 0x4 - (. - gText_Rom_5CB093)
 	.endif
 
-	@ asm/field_specials.s:4112 sub_08139BD4 (+1 aliases)
+	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+1 aliases)
 	.globl gText_Rom_5CB097
 gText_Rom_5CB097: @ 0x085CB097
 	.string "9かい{EOS}"
@@ -822,7 +822,7 @@ gText_Rom_5CB097: @ 0x085CB097
 	.space 0x4 - (. - gText_Rom_5CB097)
 	.endif
 
-	@ asm/field_specials.s:4112 sub_08139BD4 (+1 aliases)
+	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+1 aliases)
 	.globl gText_Rom_5CB09B
 gText_Rom_5CB09B: @ 0x085CB09B
 	.string "10かい{EOS}"
@@ -833,7 +833,7 @@ gText_Rom_5CB09B: @ 0x085CB09B
 	.space 0x5 - (. - gText_Rom_5CB09B)
 	.endif
 
-	@ asm/field_specials.s:4112 sub_08139BD4 (+1 aliases)
+	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5CB0A0
 gText_Rom_5CB0A0: @ 0x085CB0A0
@@ -842,7 +842,7 @@ gText_Rom_5CB0A0: @ 0x085CB0A0
 	.error "gText_Rom_5CB0A0 must retain its original byte length"
 	.endif
 
-	@ asm/field_specials.s:4112 sub_08139BD4
+	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5CB0A5
 gText_Rom_5CB0A5: @ 0x085CB0A5
@@ -851,7 +851,7 @@ gText_Rom_5CB0A5: @ 0x085CB0A5
 	.error "gText_Rom_5CB0A5 must retain its original byte length"
 	.endif
 
-	@ asm/field_specials.s:4112 sub_08139BD4
+	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5CB0AA
 gText_Rom_5CB0AA: @ 0x085CB0AA
@@ -860,7 +860,7 @@ gText_Rom_5CB0AA: @ 0x085CB0AA
 	.error "gText_Rom_5CB0AA must retain its original byte length"
 	.endif
 
-	@ asm/field_specials.s:4112 sub_08139BD4
+	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5CB0AF
 gText_Rom_5CB0AF: @ 0x085CB0AF

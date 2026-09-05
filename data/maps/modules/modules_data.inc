@@ -817,7 +817,7 @@ sText_1MinutePlus: @ 0x085CB018
 	.error "sText_1MinutePlus must retain its original byte length"
 	.endif
 .elseif .L__inc_fragment_select_d376327ef753 == 4
-	@ asm/field_specials.s:4112 sub_08139BD4
+	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5CB0B4
 gText_Rom_5CB0B4: @ 0x085CB0B4
@@ -826,7 +826,7 @@ gText_Rom_5CB0B4: @ 0x085CB0B4
 	.error "gText_Rom_5CB0B4 must retain its original byte length"
 	.endif
 
-	@ asm/field_specials.s:4112 sub_08139BD4 (+1 aliases)
+	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+1 aliases)
 	.globl gText_Rom_5CB0B9
 gText_Rom_5CB0B9: @ 0x085CB0B9
 	.string "おくじょう{EOS}"
@@ -848,7 +848,7 @@ gText_ElevatorNowOn: @ 0x085CB0BF
 	.space 0x9 - (. - gText_ElevatorNowOn)
 	.endif
 
-	@ asm/field_specials.s:5777 sub_0813A904
+	@ asm/field_specials.s:5777 ShowBattlePointsWindow
 	.globl gText_Rom_5CB0C8
 gText_Rom_5CB0C8: @ 0x085CB0C8
 	.string "BP{EOS}"

@@ -4081,8 +4081,8 @@ _08139BC8:
 _08139BD0: .4byte 0x03005B68
 	thumb_func_end Task_MoveElevator
 
-	thumb_func_start sub_08139BD4
-sub_08139BD4: @ 0x08139BD4
+	thumb_func_start ShowDeptStoreElevatorFloorSelect
+ShowDeptStoreElevatorFloorSelect: @ 0x08139BD4
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	ldr r4, _08139C38
@@ -4132,7 +4132,7 @@ _08139C3C: .4byte gFieldSpecialsData_08592608
 _08139C40: .4byte 0x085CB0BF
 _08139C44: .4byte 0x08592610
 _08139C48: .4byte 0x02037282
-	thumb_func_end sub_08139BD4
+	thumb_func_end ShowDeptStoreElevatorFloorSelect
 
 	thumb_func_start CloseDeptStoreElevatorWindow
 CloseDeptStoreElevatorWindow: @ 0x08139C4C
@@ -5011,8 +5011,8 @@ _0813A30E:
 _0813A314: .4byte 0x02037290
 	thumb_func_end ShowScrollableMultichoice
 
-	thumb_func_start sub_0813A318
-sub_0813A318: @ 0x0813A318
+	thumb_func_start Task_ShowScrollableMultichoice
+Task_ShowScrollableMultichoice: @ 0x0813A318
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	lsls r0, r0, #0x18
@@ -5137,7 +5137,7 @@ _0813A424: .4byte gFieldSpecialsData_0859274C
 _0813A428: .4byte 0x02037280
 _0813A42C: .4byte 0x03005F10
 _0813A430: .4byte 0x0813A4F5
-	thumb_func_end sub_0813A318
+	thumb_func_end Task_ShowScrollableMultichoice
 
 	thumb_func_start InitScrollableMultichoice
 InitScrollableMultichoice: @ 0x0813A434
@@ -5760,8 +5760,8 @@ _0813A8F8:
 	.align 2, 0
 	thumb_func_end FrontierGamblerSetWonOrLost
 
-	thumb_func_start sub_0813A904
-sub_0813A904: @ 0x0813A904
+	thumb_func_start ShowBattlePointsWindow
+ShowBattlePointsWindow: @ 0x0813A904
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -5819,10 +5819,10 @@ _0813A97C: .4byte 0x085CB0C8
 _0813A980: .4byte 0x02021C40
 _0813A984: .4byte 0x03005AF0
 _0813A988: .4byte 0x00000EB8
-	thumb_func_end sub_0813A904
+	thumb_func_end ShowBattlePointsWindow
 
-	thumb_func_start sub_0813A98C
-sub_0813A98C: @ 0x0813A98C
+	thumb_func_start UpdateBattlePointsWindow
+UpdateBattlePointsWindow: @ 0x0813A98C
 	push {r4, lr}
 	sub sp, #0xc
 	ldr r4, _0813A9C4
@@ -5854,7 +5854,7 @@ _0813A9C4: .4byte 0x02021C40
 _0813A9C8: .4byte 0x03005AF0
 _0813A9CC: .4byte 0x00000EB8
 _0813A9D0: .4byte 0x0203A839
-	thumb_func_end sub_0813A98C
+	thumb_func_end UpdateBattlePointsWindow
 
 	thumb_func_start CloseBattlePointsWindow
 CloseBattlePointsWindow: @ 0x0813A9D4
@@ -8649,8 +8649,8 @@ _0813BF98: .4byte 0x03005AEC
 _0813BF9C: .4byte 0x0000141E
 	thumb_func_end SetPlayerGotFirstFans
 
-	thumb_func_start sub_0813BFA0
-sub_0813BFA0: @ 0x0813BFA0
+	thumb_func_start Script_TryGainNewFanFromCounter
+Script_TryGainNewFanFromCounter: @ 0x0813BFA0
 	push {lr}
 	ldr r0, _0813BFB4
 	ldrb r0, [r0]
@@ -8661,5 +8661,5 @@ sub_0813BFA0: @ 0x0813BFA0
 	bx r1
 	.align 2, 0
 _0813BFB4: .4byte 0x02037280
-	thumb_func_end sub_0813BFA0
+	thumb_func_end Script_TryGainNewFanFromCounter
 
