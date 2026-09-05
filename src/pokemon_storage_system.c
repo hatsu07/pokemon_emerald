@@ -683,3 +683,181 @@ u8 HandleBoxChooseSelectionInput(void)
 }
 
 #undef STORAGE_MAIN_KEY_STATE
+
+
+struct StorageChooseBoxOamData
+{
+    u32 y:8;
+    u32 affineMode:2;
+    u32 objMode:2;
+    u32 mosaic:1;
+    u32 bpp:1;
+    u32 shape:2;
+    u32 x:9;
+    u32 matrixNum:5;
+    u32 size:2;
+    u16 tileNum:10;
+    u16 priority:2;
+    u16 paletteNum:4;
+    u16 affineParam;
+};
+
+struct StorageChooseBoxSprite;
+typedef void (*StorageChooseBoxSpriteCallback)(struct StorageChooseBoxSprite *);
+
+struct StorageChooseBoxSpriteTemplate
+{
+    u16 tileTag;
+    u16 paletteTag;
+    const struct StorageChooseBoxOamData *oam;
+    const void *anims;
+    const void *images;
+    const void *affineAnims;
+    StorageChooseBoxSpriteCallback callback;
+};
+
+struct StorageChooseBoxSprite
+{
+    struct StorageChooseBoxOamData oam;
+    const void *anims;
+    const void *images;
+    const void *affineAnims;
+    const void *template;
+    const void *subspriteTables;
+    StorageChooseBoxSpriteCallback callback;
+    s16 x;
+    s16 y;
+    s16 x2;
+    s16 y2;
+    s8 centerToCornerVecX;
+    s8 centerToCornerVecY;
+    u8 animNum;
+    u8 animCmdIndex;
+    u8 animFlags;
+    u8 animLoopCounter;
+    s16 data[8];
+    u16 flags;
+    u16 sheetTileStart;
+    u8 subspriteInfo;
+    u8 subpriority;
+};
+
+extern struct StorageChooseBoxSprite gSprites[];
+extern const void *gDummySpriteAnimTable[];
+extern const void *gDummySpriteAffineAnimTable[];
+extern const void *gPokemonStorageAnims_ChooseBoxMenu[];
+u8 CreateSprite(const void *template, s16 x, s16 y, u8 subpriority);
+void StartSpriteAnim(void *sprite, u8 animNum);
+void DestroySprite(void *sprite);
+void SpriteCallbackDummy(struct StorageChooseBoxSprite *sprite);
+void SpriteCB_ChooseBoxArrow(struct StorageChooseBoxSprite *sprite);
+struct Sprite *CreateChooseBoxArrows(u16 x, u16 y, u8 animId, u8 priority, u8 subpriority);
+void PrintChooseBoxMenuInfo(void);
+void RenderChooseBoxMenuInfoToTiles(u8 *text, u16 x, u16 y);
+extern const u8 sText_OutOf30[];
+
+
+void ChooseBoxMenu_CreateSprites(u8 curBox)
+{
+    u16 i;
+    u8 spriteId;
+    struct StorageChooseBoxSpriteTemplate template;
+    struct StorageChooseBoxOamData oamData = {};
+
+    oamData.size = 3;
+    oamData.paletteNum = 1;
+    template = (struct StorageChooseBoxSpriteTemplate)
+    {
+        0, 0, &oamData, gDummySpriteAnimTable, 0,
+        gDummySpriteAffineAnimTable, SpriteCallbackDummy
+    };
+    {
+        u8 outOf30[4];
+        memcpy(outOf30, sText_OutOf30, 4);
+
+        gEwram_JP_020399A4->curBox = curBox;
+        template.tileTag = gEwram_JP_020399A4->tileTag;
+        template.paletteTag = gEwram_JP_020399A4->paletteTag;
+
+        spriteId = CreateSprite(&template, 160, 96, 0);
+        gEwram_JP_020399A4->menuSprite = (struct Sprite *)&gSprites[spriteId];
+
+        oamData.shape = 2;
+        oamData.size = 1;
+        template.tileTag = gEwram_JP_020399A4->tileTag + 1;
+        template.anims = gPokemonStorageAnims_ChooseBoxMenu;
+
+        for (i = 0; i < 4; i++)
+        {
+            u16 anim;
+            spriteId = CreateSprite(&template, 124, 80, gEwram_JP_020399A4->subpriority);
+            gEwram_JP_020399A4->menuSideSprites[i] = (struct Sprite *)&gSprites[spriteId];
+            anim = 0;
+            if (i & 2)
+            {
+                ((struct StorageChooseBoxSprite *)gEwram_JP_020399A4->menuSideSprites[i])->x = 196;
+                anim = 2;
+            }
+            if (i & 1)
+            {
+                ((struct StorageChooseBoxSprite *)gEwram_JP_020399A4->menuSideSprites[i])->y = 112;
+                ((struct StorageChooseBoxSprite *)gEwram_JP_020399A4->menuSideSprites[i])->oam.size = 0;
+                anim++;
+            }
+            StartSpriteAnim(gEwram_JP_020399A4->menuSideSprites[i], anim);
+        }
+
+        for (i = 0; i < 2; i++)
+        {
+            gEwram_JP_020399A4->arrowSprites[i] =
+                CreateChooseBoxArrows(72 * i + 124, 88, i, 0, gEwram_JP_020399A4->subpriority);
+            if (gEwram_JP_020399A4->arrowSprites[i] != 0)
+            {
+                ((struct StorageChooseBoxSprite *)gEwram_JP_020399A4->arrowSprites[i])->data[0] =
+                    (i == 0 ? -1 : 1);
+                ((struct StorageChooseBoxSprite *)gEwram_JP_020399A4->arrowSprites[i])->callback =
+                    SpriteCB_ChooseBoxArrow;
+            }
+        }
+
+        PrintChooseBoxMenuInfo();
+        RenderChooseBoxMenuInfoToTiles(outOf30, 5, 3);
+    }
+}
+
+void ChooseBoxMenu_DestroySprites(void)
+{
+    u16 i;
+    if (gEwram_JP_020399A4->menuSprite != 0)
+    {
+        DestroySprite(gEwram_JP_020399A4->menuSprite);
+        gEwram_JP_020399A4->menuSprite = 0;
+    }
+    for (i = 0; i < 4; i++)
+    {
+        if (gEwram_JP_020399A4->menuSideSprites[i] != 0)
+        {
+            DestroySprite(gEwram_JP_020399A4->menuSideSprites[i]);
+            gEwram_JP_020399A4->menuSideSprites[i] = 0;
+        }
+    }
+    for (i = 0; i < 2; i++)
+    {
+        if (gEwram_JP_020399A4->arrowSprites[i] != 0)
+            DestroySprite(gEwram_JP_020399A4->arrowSprites[i]);
+    }
+}
+
+void ChooseBoxMenu_MoveRight(void)
+{
+    if (++gEwram_JP_020399A4->curBox >= 14)
+        gEwram_JP_020399A4->curBox = 0;
+    PrintChooseBoxMenuInfo();
+}
+
+void ChooseBoxMenu_MoveLeft(void)
+{
+    gEwram_JP_020399A4->curBox =
+        (gEwram_JP_020399A4->curBox == 0 ? 13 : gEwram_JP_020399A4->curBox - 1);
+    PrintChooseBoxMenuInfo();
+}
