@@ -989,9 +989,15 @@ struct StoragePSSMainData
     u8 unkUtilData[8];
     u8 filler18[0x2AF];
     u8 closeBoxFlashing;
-    u8 filler2C8[4];
+    u8 closeBoxFlashTimer;
+    u8 closeBoxFlashState;
+    s16 newCurrBoxId;
     u16 bg2_X;
-    u8 filler2CE[0xAD6];
+    u8 filler2CE[0xA18];
+    u16 displayMonItemId;
+    u16 displayUnusedVar;
+    u8 setMosaic;
+    u8 fillerCEB[0xB9];
     u16 markMenuBaseTileTag;
     u16 markMenuBasePaletteTag;
     u8 fillerDA8[0x551C];
@@ -1344,3 +1350,360 @@ void Cb_ReshowPSS(u8 taskId)
 
 #undef STORAGE_MAIN_INPUT
 #undef STORAGE_SPECIAL_ITEM
+
+u8 HandlePokemonStorageInput();
+u8 GetBoxCursorPosition();
+u8 ItemIsMail();
+u8 CanMovePartyMon();
+u8 CanShiftMon();
+u8 UpdateCursorPos();
+u8 IsCursorOnCloseBox();
+u8 ScrollToBox();
+u8 MultiMove_RunFunction();
+u8 IsItemIconAnimActive();
+u8 DoShowPartyMenu();
+u8 HidePartyMenu();
+u8 GetSavedCursorPos();
+void TryHideItemAtCursor();
+void MultiMove_SetFunction();
+void StartFlashingCloseBoxButton();
+void StopFlashingCloseBoxButton();
+void BoxSetMosaic();
+void RefreshDisplayMon();
+void TryShowItemAtCursor();
+void SetUpDoShowPartyMenu();
+void SetUpHidePartyMenu();
+void SetCursorBoxPosition();
+void SetUpScrollToBox(u8 box);
+void Cb_DepositMenu(u8 taskId);
+void Cb_GiveMovingItemToMon(u8 taskId);
+void Cb_HandleBoxOptions(u8 taskId);
+void Cb_HidePartyPokemon(u8 taskId);
+void Cb_MoveMon(u8 taskId);
+void Cb_OnBPressed(u8 taskId);
+void Cb_OnCloseBoxPressed(u8 taskId);
+void Cb_OnSelectedMon(u8 taskId);
+void Cb_PlaceMon(u8 taskId);
+void Cb_ShiftMon(u8 taskId);
+void Cb_ShowPartyPokemon(u8 taskId);
+void Cb_SwitchSelectedItem(u8 taskId);
+void Cb_TakeItemForMoving(u8 taskId);
+void Cb_WithdrawMon(u8 taskId);
+
+#ifndef STORAGE_MAIN_INPUT_DEFINED_FOR_PSS
+#define STORAGE_MAIN_INPUT_DEFINED_FOR_PSS
+struct StorageMainInputForPSS
+{
+    u8 filler[0x2E];
+    u16 newKeys;
+};
+#endif
+#define STORAGE_MAIN_INPUT_PSS ((struct StorageMainInputForPSS *)0x03002360)
+
+
+void Cb_MainPSS(u8 taskId)
+{
+    switch (gEwram_JP_020399A8->state)
+    {
+    case 0:
+        switch (HandlePokemonStorageInput())
+        {
+        case 1:
+            PlaySE(5);
+            gEwram_JP_020399A8->state = 1;
+            break;
+        case 5:
+            if (gEwram_JP_020399A8->boxOption != 2
+             && gEwram_JP_020399A8->boxOption != 3)
+            {
+                PrintStorageActionText(0x10);
+                gEwram_JP_020399A8->state = 3;
+            }
+            else
+            {
+                ClearSavedCursorPos();
+                SetPSSCallback(Cb_ShowPartyPokemon);
+            }
+            break;
+        case 6:
+            if (gEwram_JP_020399A8->boxOption == 2)
+            {
+                if (GetBoxCursorPosition() && ItemIsMail(gEwram_JP_020399A8->displayMonItemId))
+                    gEwram_JP_020399A8->state = 5;
+                else
+                    SetPSSCallback(Cb_HidePartyPokemon);
+            }
+            else if (gEwram_JP_020399A8->boxOption == 3)
+            {
+                SetPSSCallback(Cb_HidePartyPokemon);
+            }
+            break;
+        case 4:
+            SetPSSCallback(Cb_OnCloseBoxPressed);
+            break;
+        case 19:
+            SetPSSCallback(Cb_OnBPressed);
+            break;
+        case 7:
+            PlaySE(5);
+            SetPSSCallback(Cb_HandleBoxOptions);
+            break;
+        case 8:
+            SetPSSCallback(Cb_OnSelectedMon);
+            break;
+        case 9:
+            PlaySE(5);
+            gEwram_JP_020399A8->newCurrBoxId = StorageGetCurrentBox() + 1;
+            if (gEwram_JP_020399A8->newCurrBoxId >= 14)
+                gEwram_JP_020399A8->newCurrBoxId = 0;
+            if (gEwram_JP_020399A8->boxOption != 3)
+            {
+                SetUpScrollToBox(gEwram_JP_020399A8->newCurrBoxId);
+                gEwram_JP_020399A8->state = 2;
+            }
+            else
+            {
+                TryHideItemAtCursor();
+                gEwram_JP_020399A8->state = 10;
+            }
+            break;
+        case 10:
+            PlaySE(5);
+            gEwram_JP_020399A8->newCurrBoxId = StorageGetCurrentBox() - 1;
+            if (gEwram_JP_020399A8->newCurrBoxId < 0)
+                gEwram_JP_020399A8->newCurrBoxId = 13;
+            if (gEwram_JP_020399A8->boxOption != 3)
+            {
+                SetUpScrollToBox(gEwram_JP_020399A8->newCurrBoxId);
+                gEwram_JP_020399A8->state = 2;
+            }
+            else
+            {
+                TryHideItemAtCursor();
+                gEwram_JP_020399A8->state = 10;
+            }
+            break;
+        case 11:
+            if (!CanMovePartyMon())
+            {
+                if (ItemIsMail(gEwram_JP_020399A8->displayMonItemId))
+                {
+                    gEwram_JP_020399A8->state = 5;
+                }
+                else
+                {
+                    PlaySE(5);
+                    SetPSSCallback(Cb_DepositMenu);
+                }
+            }
+            else
+            {
+                gEwram_JP_020399A8->state = 4;
+            }
+            break;
+        case 13:
+            if (CanMovePartyMon())
+            {
+                gEwram_JP_020399A8->state = 4;
+            }
+            else
+            {
+                PlaySE(5);
+                SetPSSCallback(Cb_MoveMon);
+            }
+            break;
+        case 14:
+            if (!CanShiftMon())
+            {
+                gEwram_JP_020399A8->state = 4;
+            }
+            else
+            {
+                PlaySE(5);
+                SetPSSCallback(Cb_ShiftMon);
+            }
+            break;
+        case 12:
+            PlaySE(5);
+            SetPSSCallback(Cb_WithdrawMon);
+            break;
+        case 15:
+            PlaySE(5);
+            SetPSSCallback(Cb_PlaceMon);
+            break;
+        case 16:
+            PlaySE(5);
+            SetPSSCallback(Cb_TakeItemForMoving);
+            break;
+        case 17:
+            PlaySE(5);
+            SetPSSCallback(Cb_GiveMovingItemToMon);
+            break;
+        case 18:
+            PlaySE(5);
+            SetPSSCallback(Cb_SwitchSelectedItem);
+            break;
+        case 20:
+            PlaySE(5);
+            MultiMove_SetFunction(0);
+            gEwram_JP_020399A8->state = 7;
+            break;
+        case 22:
+            MultiMove_SetFunction(1);
+            gEwram_JP_020399A8->state = 8;
+            break;
+        case 21:
+            PlaySE(5);
+            MultiMove_SetFunction(2);
+            gEwram_JP_020399A8->state = 9;
+            break;
+        case 23:
+            MultiMove_SetFunction(3);
+            gEwram_JP_020399A8->state = 7;
+            break;
+        case 25:
+            PlaySE(5);
+            MultiMove_SetFunction(4);
+            gEwram_JP_020399A8->state = 9;
+            break;
+        case 26:
+            PlaySE(5);
+            MultiMove_SetFunction(5);
+            gEwram_JP_020399A8->state = 7;
+            break;
+        case 24:
+            PlaySE(0x20);
+            break;
+        }
+        break;
+    case 1:
+        if (!UpdateCursorPos())
+        {
+            if (IsCursorOnCloseBox())
+                StartFlashingCloseBoxButton();
+            else
+                StopFlashingCloseBoxButton();
+
+            if (gEwram_JP_020399A8->setMosaic)
+                BoxSetMosaic();
+            gEwram_JP_020399A8->state = 0;
+        }
+        break;
+    case 2:
+        if (!ScrollToBox())
+        {
+            SetCurrentBox(gEwram_JP_020399A8->newCurrBoxId);
+            if (!gEwram_JP_020399AC && !GetBoxCursorPosition())
+            {
+                RefreshDisplayMon();
+                BoxSetMosaic();
+            }
+
+            if (gEwram_JP_020399A8->boxOption == 3)
+            {
+                TryShowItemAtCursor();
+                gEwram_JP_020399A8->state = 11;
+            }
+            else
+            {
+                gEwram_JP_020399A8->state = 0;
+            }
+        }
+        break;
+    case 3:
+        if (STORAGE_MAIN_INPUT_PSS->newKeys & 0xF3)
+        {
+            ClearBottomWindow();
+            gEwram_JP_020399A8->state = 0;
+        }
+        break;
+    case 4:
+        PlaySE(0x20);
+        PrintStorageActionText(0xD);
+        gEwram_JP_020399A8->state = 6;
+        break;
+    case 5:
+        PlaySE(0x20);
+        PrintStorageActionText(0x16);
+        gEwram_JP_020399A8->state = 6;
+        break;
+    case 6:
+        if (STORAGE_MAIN_INPUT_PSS->newKeys & 0xF3)
+        {
+            ClearBottomWindow();
+            SetPSSCallback(Cb_MainPSS);
+        }
+        break;
+    case 7:
+        if (!MultiMove_RunFunction())
+            gEwram_JP_020399A8->state = 0;
+        break;
+    case 8:
+        if (!MultiMove_RunFunction())
+            SetPSSCallback(Cb_MoveMon);
+        break;
+    case 9:
+        if (!MultiMove_RunFunction())
+        {
+            if (gEwram_JP_020399A8->setMosaic)
+                BoxSetMosaic();
+            gEwram_JP_020399A8->state = 0;
+        }
+        break;
+    case 10:
+        if (!IsItemIconAnimActive())
+        {
+            SetUpScrollToBox(gEwram_JP_020399A8->newCurrBoxId);
+            gEwram_JP_020399A8->state = 2;
+        }
+        break;
+    case 11:
+        if (!IsItemIconAnimActive())
+            gEwram_JP_020399A8->state = 0;
+        break;
+    }
+}
+
+void Cb_ShowPartyPokemon(u8 taskId)
+{
+    switch (gEwram_JP_020399A8->state)
+    {
+    case 0:
+        SetUpDoShowPartyMenu();
+        gEwram_JP_020399A8->state++;
+        break;
+    case 1:
+        if (!DoShowPartyMenu())
+            SetPSSCallback(Cb_MainPSS);
+        break;
+    }
+}
+
+void Cb_HidePartyPokemon(u8 taskId)
+{
+    switch (gEwram_JP_020399A8->state)
+    {
+    case 0:
+        PlaySE(5);
+        SetUpHidePartyMenu();
+        gEwram_JP_020399A8->state++;
+        break;
+    case 1:
+        if (!HidePartyMenu())
+        {
+            SetCursorBoxPosition(GetSavedCursorPos());
+            gEwram_JP_020399A8->state++;
+        }
+        break;
+    case 2:
+        if (!UpdateCursorPos())
+        {
+            if (gEwram_JP_020399A8->setMosaic)
+                BoxSetMosaic();
+            SetPSSCallback(Cb_MainPSS);
+        }
+        break;
+    }
+}
+
+#undef STORAGE_MAIN_INPUT_PSS
