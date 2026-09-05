@@ -1785,7 +1785,7 @@ gEventObjectMovementData_084E6CA4:
 gMovementOffsetShiftCounts2: @ 0x084E6CA4
 	.byte 1, 1, 2
 	.byte 0 @ padding
-	@ pret/pokeemerald-jp direct xref for 0x084E6CA8: event_object_movement.s: sub_080976D8
+	@ pret/pokeemerald-jp direct xref for 0x084E6CA8: event_object_movement.s: VirtualObject_UpdateAnim
 	.globl gEventObjectMovementData_084E6CA8
 gEventObjectMovementData_084E6CA8:
 gEventObjectMovementAssertFile: @ 0x084E6CA8
