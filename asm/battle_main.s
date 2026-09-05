@@ -10497,8 +10497,8 @@ _0803BAAA:
 _0803BAB4: .4byte 0x0203CBCC
 	thumb_func_end SwitchPartyOrder
 
-	thumb_func_start HandleAction_TryFinish
-HandleAction_TryFinish: @ 0x0803BAB8
+	thumb_func_start HandleTurnActionSelectionState
+HandleTurnActionSelectionState: @ 0x0803BAB8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -10516,10 +10516,8 @@ HandleAction_TryFinish: @ 0x0803BAB8
 _0803BAD4: .4byte 0x02023FD6
 _0803BAD8: .4byte 0x02023D08
 _0803BADC: .4byte 0x02023D10
-	thumb_func_end HandleAction_TryFinish
 
-	thumb_func_start HandleTurnActionSelectionState
-HandleTurnActionSelectionState: @ 0x0803BAE0
+	.LHandleTurnActionSelectionState_0803BAE0: @ 0x0803BAE0
 	ldr r4, _0803BB08
 	ldrb r0, [r4]
 	bl GetBattlerPosition
@@ -12217,7 +12215,7 @@ _0803C956:
 	ldrb r0, [r5]
 	cmp r1, r0
 	bhs _0803C962
-	bl HandleTurnActionSelectionState
+	bl .LHandleTurnActionSelectionState_0803BAE0
 _0803C962:
 	ldr r0, _0803C9E4
 	ldrb r0, [r0, #4]
@@ -16747,8 +16745,8 @@ _0803EEDC: .4byte 0x02023D27
 _0803EEE0: .4byte 0x02023D1E
 	thumb_func_end HandleAction_WallyBallThrow
 
-	thumb_func_start sub_0803EEE4
-sub_0803EEE4: @ 0x0803EEE4
+	thumb_func_start HandleAction_TryFinish
+HandleAction_TryFinish: @ 0x0803EEE4
 	push {lr}
 	bl HandleFaintedMonActions
 	lsls r0, r0, #0x18
@@ -16768,7 +16766,7 @@ _0803EF00:
 	.align 2, 0
 _0803EF04: .4byte 0x02024140
 _0803EF08: .4byte 0x02023D27
-	thumb_func_end sub_0803EEE4
+	thumb_func_end HandleAction_TryFinish
 
 	thumb_func_start HandleAction_NothingIsFainted
 HandleAction_NothingIsFainted: @ 0x0803EF0C

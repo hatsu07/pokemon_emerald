@@ -14,7 +14,7 @@ sTurnActionsFuncsTable:
 	.4byte HandleAction_SafariZoneRun
 	.4byte HandleAction_WallyBallThrow
 	.4byte BattleUtil_HandleAction_RunBattleScript
-	.4byte sub_0803EEE4
+	.4byte HandleAction_TryFinish
 	.4byte HandleAction_ActionFinished
 	.4byte HandleAction_NothingIsFainted
 

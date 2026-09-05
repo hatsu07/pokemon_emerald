@@ -9393,7 +9393,7 @@ _081C3F0A:
 	adds r4, r4, r0
 	movs r0, #0
 	movs r1, #1
-	bl EvolutionRenameMon
+	bl MonSpritesGfxManager_GetSpritePtr
 	adds r1, r0, #0
 	ldrh r2, [r5, #2]
 	ldr r3, [r5, #0xc]
@@ -9411,7 +9411,7 @@ _081C3F34:
 	adds r4, r4, r0
 	movs r0, #0
 	movs r1, #1
-	bl EvolutionRenameMon
+	bl MonSpritesGfxManager_GetSpritePtr
 	adds r1, r0, #0
 	ldrh r2, [r5, #2]
 	ldr r3, [r5, #0xc]

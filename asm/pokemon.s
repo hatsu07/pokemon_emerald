@@ -15689,8 +15689,8 @@ _0806EF74:
 	.align 2, 0
 	thumb_func_end DestroyMonSpritesGfxManager
 
-	thumb_func_start EvolutionRenameMon
-EvolutionRenameMon: @ 0x0806EF7C
+	thumb_func_start MonSpritesGfxManager_GetSpritePtr
+MonSpritesGfxManager_GetSpritePtr: @ 0x0806EF7C
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -15724,5 +15724,5 @@ _0806EFAC:
 _0806EFB4:
 	pop {r1}
 	bx r1
-	thumb_func_end EvolutionRenameMon
+	thumb_func_end MonSpritesGfxManager_GetSpritePtr
 
