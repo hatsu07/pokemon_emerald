@@ -11271,7 +11271,7 @@ LoadMenuGfx: @ 0x0812F918
 _0812F958: .4byte 0x0203A794
 _0812F95C: .4byte gSlotMachineMenu_Gfx
 _0812F960: .4byte gSlotMachineMenu_Pal
-_0812F964: .4byte sUnkPalette
+_0812F964: .4byte sSlotMachineMenuBgPalette13
 	thumb_func_end LoadMenuGfx
 
 	thumb_func_start LoadMenuAndReelOverlayTilemaps

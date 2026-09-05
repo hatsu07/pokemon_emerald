@@ -1502,15 +1502,15 @@ sPokeballShiningPalTable: @ 0x08585614
 sDigitalDisplay_Pal: @ 0x08585624
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET
 	.4byte gSlotMachineDigitalDisplay_Pal
-	.globl sUnkPalette
+	.globl sSlotMachineMenuBgPalette13
 @ Exact BGR555 color source for palettes using bit15.
 @ PNG cannot preserve the GBA palette alpha/high bit.
 .macro semantic_bgr555_color red5, green5, blue5, alpha=0
 	.2byte ((\red5) & 31) | (((\green5) & 31) << 5) | (((\blue5) & 31) << 10) | (((\alpha) & 1) << 15)
 .endm
 
-sUnkPalette: @ 0x08585628
-	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET
+sSlotMachineMenuBgPalette13: @ 0x08585628
+	@ Slot Machine menu BG palette loaded by LoadMenuGfx to BG palette bank 13.
 	@ [1] RGB_WHITEALPHA; [3] RGB(8, 8, 8)
 	semantic_bgr555_color 0, 0, 0, 0
 	semantic_bgr555_color 31, 31, 31, 1
