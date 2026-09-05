@@ -599,8 +599,8 @@ _08126E14: .4byte 0x03005B60
 _08126E18: .4byte 0x08127041
 	thumb_func_end InitDecorationCategoriesWindow
 
-	thumb_func_start sub_08126E1C
-sub_08126E1C: @ 0x08126E1C
+	thumb_func_start InitDecorationCategoriesMenuInExistingWindow
+InitDecorationCategoriesMenuInExistingWindow: @ 0x08126E1C
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -640,7 +640,7 @@ _08126E68: .4byte 0x02039E54
 _08126E6C: .4byte 0x02039E3F
 _08126E70: .4byte 0x03005B60
 _08126E74: .4byte 0x08127041
-	thumb_func_end sub_08126E1C
+	thumb_func_end InitDecorationCategoriesMenuInExistingWindow
 
 	thumb_func_start PrintDecorationCategoryMenuItems
 PrintDecorationCategoryMenuItems: @ 0x08126E78
@@ -2182,7 +2182,7 @@ DecorationItemsMenuAction_Cancel: @ 0x08127A3C
 	ldr r0, [r0]
 	bl Free
 	adds r0, r5, #0
-	bl sub_08126E1C
+	bl InitDecorationCategoriesMenuInExistingWindow
 	pop {r4, r5}
 	pop {r0}
 	bx r0

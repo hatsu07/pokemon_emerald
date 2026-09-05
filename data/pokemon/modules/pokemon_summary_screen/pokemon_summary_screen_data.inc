@@ -226,7 +226,7 @@ gPokemonSummaryScreenData_085ED114: @ 0x085ED114
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x0E00, 0x0704, 0x0602, 0x015B, 0x1800, 0x0504, 0x0602, 0x0169
 	.2byte 0x0B00, 0x1209, 0x0604, 0x0173, 0x0B00, 0x120E, 0x0604, 0x01BB
-	@ pret/pokeemerald-jp direct xref for 0x085ED134: pokemon_summary_screen.s: PrintExpPointsNextLevel, PrintHeldItemName, PrintRibbonCount, ShowPokemonSummaryScreenSet40EF, sub_081C303C
+	@ pret/pokeemerald-jp direct xref for 0x085ED134: pokemon_summary_screen.s: PrintExpPointsNextLevel, PrintHeldItemName, PrintRibbonCount, ShowPokemonSummaryScreenSet40EF, PrintLeftColumnStatsJapaneseLayout
 	.globl gPokemonSummaryScreenData_085ED134
 gPokemonSummaryScreenData_085ED134: @ 0x085ED134
 	@ analyzed canonical ROM range 0x085ED134-0x085ED15B

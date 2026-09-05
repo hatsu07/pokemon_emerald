@@ -2070,7 +2070,7 @@ _08037718: .4byte 0x02023FD6
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08037752
-	bl sub_08165F94
+	bl TrySetLinkBattleTowerEnemyPartyLevel
 	ldr r2, _0803775C
 	ldr r1, _08037760
 	ldr r0, [r1]

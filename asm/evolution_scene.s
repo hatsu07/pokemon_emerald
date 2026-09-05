@@ -1697,7 +1697,7 @@ _0813EA66:
 	ldrh r1, [r4, #0xa]
 	ldrh r2, [r4, #0xc]
 	mov r0, sb
-	bl sub_0806D23C
+	bl EvolutionRenameMonIfDefaultNickname
 	ldrh r0, [r4, #0xc]
 	bl HoennToNationalOrder
 	lsls r0, r0, #0x10
@@ -2984,7 +2984,7 @@ _0813F5AE:
 	ldrh r1, [r4, #0xa]
 	ldrh r2, [r4, #0xc]
 	mov r0, sb
-	bl sub_0806D23C
+	bl EvolutionRenameMonIfDefaultNickname
 	ldrh r0, [r4, #0xc]
 	bl HoennToNationalOrder
 	lsls r0, r0, #0x10

@@ -690,7 +690,7 @@ gPhysicalStrikeMovementSpriteTemplate: @ 0x0856E8BC
 	rodata_sprite_template 0, 0, gDummyOamData, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimBowMon
 	.globl sTipMonSpriteTemplate
 sTipMonSpriteTemplate: @ 0x0856E8D4
-	rodata_sprite_template 0, 0, gDummyOamData, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, sub_081023E0
+	rodata_sprite_template 0, 0, gDummyOamData, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimTipMon
 	.globl gSlashAnim_Sweep
 gSlashAnim_Sweep: @ 0x0856E8EC
 	rodata_anim_frame 0, 4

@@ -117,8 +117,8 @@ _080FCE28: .4byte 0x080FCE31
 _080FCE2C: .4byte 0x0202207C
 	thumb_func_end Task_LinkContest_Init
 
-	thumb_func_start sub_080FCE30
-sub_080FCE30: @ 0x080FCE30
+	thumb_func_start Task_LinkContest_StartInitFlags
+Task_LinkContest_StartInitFlags: @ 0x080FCE30
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _080FCE44
@@ -132,7 +132,7 @@ sub_080FCE30: @ 0x080FCE30
 	.align 2, 0
 _080FCE44: .4byte 0x03005B60
 _080FCE48: .4byte 0x080FCE4D
-	thumb_func_end sub_080FCE30
+	thumb_func_end Task_LinkContest_StartInitFlags
 
 	thumb_func_start Task_LinkContest_InitFlags
 Task_LinkContest_InitFlags: @ 0x080FCE4C

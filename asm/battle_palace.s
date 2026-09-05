@@ -551,8 +551,8 @@ _081959B0: .4byte gBattlePalaceVitaminPrizes
 _081959B4: .4byte 0x00000DC6
 	thumb_func_end SetRandomPalacePrize
 
-	thumb_func_start sub_081959B8
-sub_081959B8: @ 0x081959B8
+	thumb_func_start GivePalacePrize
+GivePalacePrize: @ 0x081959B8
 	push {r4, r5, lr}
 	ldr r4, _081959F0
 	ldr r0, [r4]
@@ -594,4 +594,4 @@ _08195A06:
 	bx r0
 	.align 2, 0
 _08195A0C: .4byte 0x02037290
-	thumb_func_end sub_081959B8
+	thumb_func_end GivePalacePrize

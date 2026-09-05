@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start sub_08161E88
-sub_08161E88: @ 0x08161E88
+	thumb_func_start CallBattleTowerFunc
+CallBattleTowerFunc: @ 0x08161E88
 	push {lr}
 	ldr r1, _08161EA0
 	ldr r0, _08161EA4
@@ -18,7 +18,7 @@ sub_08161E88: @ 0x08161E88
 	.align 2, 0
 _08161EA0: .4byte sBattleTowerFuncs
 _08161EA4: .4byte 0x02037280
-	thumb_func_end sub_08161E88
+	thumb_func_end CallBattleTowerFunc
 
 	thumb_func_start InitTowerChallenge
 InitTowerChallenge: @ 0x08161EA8
@@ -8241,8 +8241,8 @@ _08165F8E:
 	bx r1
 	thumb_func_end ValidateBattleTowerRecord
 
-	thumb_func_start sub_08165F94
-sub_08165F94: @ 0x08165F94
+	thumb_func_start TrySetLinkBattleTowerEnemyPartyLevel
+TrySetLinkBattleTowerEnemyPartyLevel: @ 0x08165F94
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _08165FFC
 	ldr r0, [r0]
@@ -8299,5 +8299,5 @@ _08166000: .4byte 0x02000002
 _08166004: .4byte 0x082F0D54
 _08166008: .4byte 0x082F00B4
 _0816600C: .4byte 0x020243E8
-	thumb_func_end sub_08165F94
+	thumb_func_end TrySetLinkBattleTowerEnemyPartyLevel
 

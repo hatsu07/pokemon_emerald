@@ -7264,7 +7264,7 @@ PrintSkillsPageText: @ 0x081C2DBC
 	bl PrintHeldItemName
 	bl PrintRibbonCount
 	bl BufferLeftColumnStats
-	bl sub_081C303C
+	bl PrintLeftColumnStatsJapaneseLayout
 	bl BufferRightColumnStats
 	bl ShowPokemonSummaryScreenSet40EF
 	bl PrintExpPointsNextLevel
@@ -7316,7 +7316,7 @@ _081C2E10: @ jump table
 	bl BufferLeftColumnStats
 	b _081C2E62
 .LTask_PrintSkillsPage_Case3:
-	bl sub_081C303C
+	bl PrintLeftColumnStatsJapaneseLayout
 	b _081C2E62
 .LTask_PrintSkillsPage_Case4:
 	bl BufferRightColumnStats
@@ -7548,8 +7548,8 @@ _081C3034: .4byte 0x02021C7C
 _081C3038: .4byte 0x085ED2D2
 	thumb_func_end BufferLeftColumnStats
 
-	thumb_func_start sub_081C303C
-sub_081C303C: @ 0x081C303C
+	thumb_func_start PrintLeftColumnStatsJapaneseLayout
+PrintLeftColumnStatsJapaneseLayout: @ 0x081C303C
 	push {lr}
 	sub sp, #8
 	ldr r0, _081C3060
@@ -7569,7 +7569,7 @@ sub_081C303C: @ 0x081C303C
 	.align 2, 0
 _081C3060: .4byte gPokemonSummaryScreenData_085ED134
 _081C3064: .4byte 0x02021C7C
-	thumb_func_end sub_081C303C
+	thumb_func_end PrintLeftColumnStatsJapaneseLayout
 
 	thumb_func_start BufferRightColumnStats
 BufferRightColumnStats: @ 0x081C3068

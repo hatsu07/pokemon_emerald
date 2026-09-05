@@ -6714,8 +6714,8 @@ AnimBowMon_Step4: @ 0x081023D4
 	.align 2, 0
 	thumb_func_end AnimBowMon_Step4
 
-	thumb_func_start sub_081023E0
-sub_081023E0: @ 0x081023E0
+	thumb_func_start AnimTipMon
+AnimTipMon: @ 0x081023E0
 	movs r1, #0
 	strh r1, [r0, #0x2e]
 	ldr r1, _081023EC
@@ -6723,7 +6723,7 @@ sub_081023E0: @ 0x081023E0
 	bx lr
 	.align 2, 0
 _081023EC: .4byte 0x081023F1
-	thumb_func_end sub_081023E0
+	thumb_func_end AnimTipMon
 
 	thumb_func_start AnimTipMon_Step
 AnimTipMon_Step: @ 0x081023F0
@@ -7365,8 +7365,8 @@ _081028C4: .4byte 0x081028CD
 _081028C8: .4byte 0x080A5E05
 	thumb_func_end AnimFalseSwipeSlice_Step1
 
-	thumb_func_start sub_081028CC
-sub_081028CC: @ 0x081028CC
+	thumb_func_start AnimFalseSwipeSlice_Step2
+AnimFalseSwipeSlice_Step2: @ 0x081028CC
 	movs r1, #0
 	strh r1, [r0, #0x2e]
 	strh r1, [r0, #0x30]
@@ -7375,7 +7375,7 @@ sub_081028CC: @ 0x081028CC
 	bx lr
 	.align 2, 0
 _081028D8: .4byte 0x081028DD
-	thumb_func_end sub_081028CC
+	thumb_func_end AnimFalseSwipeSlice_Step2
 
 	thumb_func_start AnimFalseSwipeSlice_Step3
 AnimFalseSwipeSlice_Step3: @ 0x081028DC

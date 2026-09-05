@@ -11781,8 +11781,8 @@ _0806D22A:
 	.align 2, 0
 	thumb_func_end DrawSpindaSpots
 
-	thumb_func_start sub_0806D23C
-sub_0806D23C: @ 0x0806D23C
+	thumb_func_start EvolutionRenameMonIfDefaultNickname
+EvolutionRenameMonIfDefaultNickname: @ 0x0806D23C
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r4, r1, #0
@@ -11817,7 +11817,7 @@ _0806D278:
 	.align 2, 0
 _0806D280: .4byte 0x02021C40
 _0806D284: .4byte 0x082EA31C
-	thumb_func_end sub_0806D23C
+	thumb_func_end EvolutionRenameMonIfDefaultNickname
 
 	thumb_func_start GetPlayerFlankId
 GetPlayerFlankId: @ 0x0806D288
@@ -15107,8 +15107,8 @@ _0806EB30: .4byte 0x082E383C
 _0806EB34: .4byte 0x082E3564
 	thumb_func_end GetTrainerClassNameFromId
 
-	thumb_func_start sub_0806EB38
-sub_0806EB38: @ 0x0806EB38
+	thumb_func_start GetTrainerNameFromId_JP
+GetTrainerNameFromId_JP: @ 0x0806EB38
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -15125,7 +15125,7 @@ _0806EB46:
 	.align 2, 0
 _0806EB50: .4byte 0x00000356
 _0806EB54: .4byte 0x082E3840
-	thumb_func_end sub_0806EB38
+	thumb_func_end GetTrainerNameFromId_JP
 
 	thumb_func_start HasTwoFramesAnimation
 HasTwoFramesAnimation: @ 0x0806EB58

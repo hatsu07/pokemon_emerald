@@ -639,7 +639,7 @@ gBattlePalaceFunctions: @ 0x085D68CC
 	.4byte IncrementPalaceStreak
 	.4byte SavePalaceChallenge
 	.4byte SetRandomPalacePrize
-	.4byte sub_081959B8
+	.4byte GivePalacePrize
 	.if (. - gBattlePalaceFunctions) != (10 * 4)
 	.error "Battle Palace function table has the wrong size"
 	.endif
