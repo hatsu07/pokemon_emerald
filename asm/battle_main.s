@@ -6559,17 +6559,14 @@ _08039B2C: .4byte 0x03005A64
 _08039B30: .4byte 0x0803A805
 	thumb_func_end BeginBattleIntro
 
-	thumb_func_start sub_08039B34
-sub_08039B34: @ 0x08039B34
+	thumb_func_start BattleMainCB1
+BattleMainCB1: @ 0x08039B34
 	push {r4, r5, lr}
 	ldr r0, _08039B74
 	ldr r0, [r0]
 	bl _call_via_r0
 	ldr r1, _08039B78
-	thumb_func_end sub_08039B34
-
-	thumb_func_start BattleMainCB1
-BattleMainCB1: @ 0x08039B40
+.LBattleMainCB1_08039B40:
 	movs r0, #0
 	strb r0, [r1]
 	ldr r0, _08039B7C
@@ -13618,8 +13615,8 @@ _0803D454: .4byte 0x02024118
 _0803D458: .4byte 0x0202414C
 	thumb_func_end CheckFocusPunch_ClearVarsBeforeTurnStarts
 
-	thumb_func_start RunBattleScriptCommands
-RunBattleScriptCommands: @ 0x0803D45C
+	thumb_func_start RunTurnActionsFunctions
+RunTurnActionsFunctions: @ 0x0803D45C
 	push {r4, r5, r6, lr}
 	ldr r6, _0803D4B0
 	ldrb r0, [r6]
@@ -13642,10 +13639,7 @@ _0803D46C:
 	ldr r0, [r0]
 	bl _call_via_r0
 	ldr r0, _0803D4C4
-	thumb_func_end RunBattleScriptCommands
-
-	thumb_func_start RunTurnActionsFunctions
-RunTurnActionsFunctions: @ 0x0803D488
+.LRunTurnActionsFunctions_0803D488:
 	ldrb r1, [r4]
 	ldrb r0, [r0]
 	cmp r1, r0
@@ -14582,8 +14576,8 @@ _0803DCC4: .4byte 0x082EC694
 _0803DCC8: .4byte 0x02023EB8
 	thumb_func_end RunBattleScriptCommands_PopCallbacksStack
 
-	thumb_func_start sub_0803DCCC
-sub_0803DCCC: @ 0x0803DCCC
+	thumb_func_start RunBattleScriptCommands
+RunBattleScriptCommands: @ 0x0803DCCC
 	push {lr}
 	ldr r0, _0803DCEC
 	ldr r0, [r0]
@@ -14604,7 +14598,7 @@ _0803DCE8:
 _0803DCEC: .4byte 0x02023D0C
 _0803DCF0: .4byte 0x082EC694
 _0803DCF4: .4byte 0x02023EB8
-	thumb_func_end sub_0803DCCC
+	thumb_func_end RunBattleScriptCommands
 
 	thumb_func_start HandleAction_UseMove
 HandleAction_UseMove: @ 0x0803DCF8
