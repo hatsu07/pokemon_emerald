@@ -42,7 +42,7 @@ EventScriptData_JP_08264358: @ 0x08264358
 EventScriptData_JP_0826439D:
 	lock
 	faceplayer
-	loadword 0x00, FieldScriptText_264A71
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_ImTheFavorLady
 	callstd 0x04
 	specialvar_ 0x800D, 0x016B
 	compare_var_to_value 0x800D, 0x0000
@@ -53,7 +53,7 @@ EventScriptData_JP_0826439D:
 	goto_if 0x01, 0x08264518
 	end
 	@ ANALYSIS: PROVEN_CROSS_BOUNDARY_EVENT addr=0x082643CE
-	loadword 0x00, FieldScriptText_264A9D
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_ThankYouForLastTime
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_RANGE addr=0x082643D4 size=0x4 source=v41_hidden_entry_bulk
 	@ callstd 0x04 @ 0x082643D4
 	callstd 0x04
@@ -63,7 +63,7 @@ EventScriptData_JP_0826439D:
 	end
 	.byte 0x25 @ special 0x016C; no matching SPECIAL_* constant
 	.2byte 0x016C
-	loadword 0x00, FieldScriptText_264A82
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_ObsessedWithThing
 	callstd 0x04
 	specialvar_ 0x800D, 0x016D
 	compare_var_to_value 0x800D, 0x0000
@@ -81,32 +81,32 @@ EventScriptData_JP_0826439D:
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, 0x0826442F
 	end
-	loadword 0x00, FieldScriptText_264AAE
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_PlayerGaveMeBadThing
 	callstd 0x04
 	goto 0x0826443D
 	@ ANALYSIS: PROVEN_UNREFERENCED_EVENT_CFG addr=0x0826442E size=0x1 source=v49_typed_owner_closed_cfg
 	@ end @ 0x0826442E
 	end
-	loadword 0x00, FieldScriptText_264AED
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_PlayerGaveMeGreatThing
 	callstd 0x04
 	goto 0x0826443D
 	@ ANALYSIS: PROVEN_UNREFERENCED_EVENT_CFG addr=0x0826443C size=0x1 source=v49_typed_owner_closed_cfg
 	@ end @ 0x0826443C
 	end
-	loadword 0x00, FieldScriptText_264B1E
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_WillYouShareThing
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x0826445C
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, 0x08264466
 	end
-	loadword 0x00, FieldScriptText_264B63
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_IsThatSoGoodbye
 	callstd 0x04
 	release
 	end
 	@ Recovered proven split event command at 0x08264466
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x08264466 raw_tail=0x2 continuation=0x4; reachability not claimed
-	loadword 0x00, FieldScriptText_264B50
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_WhatWillYouGiveMe
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_PREFIX addr=0x0826446C size=0x7 source=v41_hidden_entry_bulk
 	@ callstd 0x04 @ 0x0826446C
 	callstd 0x04
@@ -135,7 +135,7 @@ EventScriptData_JP_0826439D:
 	end
 	@ Recovered proven split event command at 0x08264496
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x08264496 raw_tail=0x2 continuation=0x4; reachability not claimed
-	loadword 0x00, FieldScriptText_264B77
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_NotWillingToShare
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_PREFIX addr=0x0826449C size=0x19 source=v41_hidden_entry_bulk
 	@ callstd 0x05 @ 0x0826449C
 	callstd 0x05
@@ -168,8 +168,8 @@ EventScriptData_JP_0826439D:
 	@ special 0x016C @ 0x082644D1
 	.byte 0x25
 	.2byte 0x016C
-	@ loadword 0x00, FieldScriptText_264B85 @ 0x082644D4
-	loadword 0x00, FieldScriptText_264B85
+	@ loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_IllTryToCherishIt @ 0x082644D4
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_IllTryToCherishIt
 	@ callstd 0x04 @ 0x082644DA
 	callstd 0x04
 	@ release @ 0x082644DC
@@ -193,8 +193,8 @@ EventScriptData_JP_0826439D:
 	@ special 0x016C @ 0x082644FA
 	.byte 0x25
 	.2byte 0x016C
-	@ loadword 0x00, FieldScriptText_264BC5 @ 0x082644FD
-	loadword 0x00, FieldScriptText_264BC5
+	@ loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_IWillCherishThis @ 0x082644FD
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_IWillCherishThis
 	@ callstd 0x04 @ 0x08264503
 	callstd 0x04
 	@ release @ 0x08264505
@@ -207,7 +207,7 @@ EventScriptData_JP_0826439D:
 	.2byte 0x016C
 	@ Recovered proven split event command at 0x0826450A
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x0826450A raw_tail=0x2 continuation=0x4; reachability not claimed
-	loadword 0x00, FieldScriptText_264C02
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_IWillTreasureThis
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_PREFIX addr=0x08264510 size=0x7 source=v41_hidden_entry_bulk
 	@ callstd 0x04 @ 0x08264510
 	callstd 0x04
@@ -218,7 +218,7 @@ EventScriptData_JP_0826439D:
 	specialvar_ 0x8004, 0x0174
 	@ Recovered proven split event command at 0x08264522
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x08264522 raw_tail=0x2 continuation=0x4; reachability not claimed
-	loadword 0x00, FieldScriptText_264C5A
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_IllGiveYouThisInReturn
 	@ ANALYSIS: PROVEN_UNREFERENCED_EVENT_CFG addr=0x08264528 size=0x34 commands=16 hard_stops=3
 	@ Full bytecode/CFG identity proven; runtime reachability is not claimed.
 .LClosedEvent_08264528:
@@ -232,7 +232,7 @@ EventScriptData_JP_0826439D:
 	goto_if 0x01, .LClosedEvent_08264557
 	end
 .LClosedEvent_0826454D:
-	loadword 0x00, FieldScriptText_264C91
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_YouDontHaveSpaceForIt
 	callstd 0x04
 	release
 	end
@@ -245,7 +245,7 @@ EventScriptData_JP_0826439D:
 	faceplayer
 	@ Recovered proven split event command at 0x0826455E
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x0826455E raw_tail=0x2 continuation=0x4; reachability not claimed
-	loadword 0x00, FieldScriptText_264CBD
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_ImTheQuizLady
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_PREFIX addr=0x08264564 size=0x29 source=v41_hidden_entry_bulk
 	@ callstd 0x04 @ 0x08264564
 	callstd 0x04
@@ -301,8 +301,8 @@ EventScriptData_JP_0826439D:
 	goto_if 0x01, 0x082645D0
 	@ end @ 0x082645CF
 	end
-	@ loadword 0x00, FieldScriptText_264CD7 @ 0x082645D0
-	loadword 0x00, FieldScriptText_264CD7
+	@ loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_WaitingToTakeYourQuiz @ 0x082645D0
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_WaitingToTakeYourQuiz
 	@ callstd 0x04 @ 0x082645D6
 	callstd 0x04
 	@ release @ 0x082645D8
@@ -311,7 +311,7 @@ EventScriptData_JP_0826439D:
 	end
 	@ Recovered proven split event command at 0x082645DA
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x082645DA raw_tail=0x2 continuation=0x4; reachability not claimed
-	loadword 0x00, FieldScriptText_264D11
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_WaitingForChallenger
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_PREFIX addr=0x082645E0 size=0x7 source=v41_hidden_entry_bulk
 	@ callstd 0x04 @ 0x082645E0
 	callstd 0x04
@@ -319,8 +319,8 @@ EventScriptData_JP_0826439D:
 	goto 0x082645F6
 	.byte 0x02
 	@ ANALYSIS: PROVEN_EVENT_INTERNAL_RANGE addr=0x082645E8 size=0xD source=v45_trusted_consumer
-	@ loadword 0x00, FieldScriptText_264D11 @ 0x082645E8
-	loadword 0x00, FieldScriptText_264D11
+	@ loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_WaitingForChallenger @ 0x082645E8
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_WaitingForChallenger
 	@ callstd 0x04 @ 0x082645EE
 	callstd 0x04
 	@ goto 0x082645F6 @ 0x082645F0
@@ -329,8 +329,8 @@ EventScriptData_JP_0826439D:
 	@ ANALYSIS: PROVEN_EVENT_INTERNAL_RANGE addr=0x082645F6 size=0x24 source=v45_trusted_consumer
 	@ setvar 0x8004, 0x0000 @ 0x082645F6
 	setvar 0x8004, 0x0000
-	@ loadword 0x00, FieldScriptText_264D3A @ 0x082645FB
-	loadword 0x00, FieldScriptText_264D3A
+	@ loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_TakeQuizChallenge @ 0x082645FB
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_TakeQuizChallenge
 	@ callstd 0x05 @ 0x08264601
 	callstd 0x05
 	@ compare_var_to_value 0x800D, 0x0001 @ 0x08264603
@@ -345,7 +345,7 @@ EventScriptData_JP_0826439D:
 	end
 	@ Recovered proven split event command at 0x0826461A
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x0826461A raw_tail=0x2 continuation=0x4; reachability not claimed
-	loadword 0x00, FieldScriptText_264D7A
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_HowBoringBye
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_PREFIX addr=0x08264620 size=0x4 source=v41_hidden_entry_bulk
 	@ callstd 0x04 @ 0x08264620
 	callstd 0x04
@@ -394,8 +394,8 @@ EventScriptData_JP_0826439D:
 	goto 0x0826463D
 	.byte 0x02
 	@ ANALYSIS: PROVEN_EVENT_INTERNAL_RANGE addr=0x08264668 size=0x66 source=v45_trusted_consumer
-	@ loadword 0x00, FieldScriptText_264D88 @ 0x08264668
-	loadword 0x00, FieldScriptText_264D88
+	@ loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_YoureGoingToQuit @ 0x08264668
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_YoureGoingToQuit
 	@ callstd 0x05 @ 0x0826466E
 	callstd 0x05
 	@ compare_var_to_value 0x800D, 0x0001 @ 0x08264670
@@ -408,8 +408,8 @@ EventScriptData_JP_0826439D:
 	goto_if 0x01, 0x08264624
 	@ end @ 0x08264686
 	end
-	@ loadword 0x00, FieldScriptText_264D97 @ 0x08264687
-	loadword 0x00, FieldScriptText_264D97
+	@ loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_TakeTheQuizAnotherTime @ 0x08264687
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_TakeTheQuizAnotherTime
 	@ callstd 0x04 @ 0x0826468D
 	callstd 0x04
 	@ release @ 0x0826468F
@@ -419,8 +419,8 @@ EventScriptData_JP_0826439D:
 	@ special 0x017D @ 0x08264691
 	.byte 0x25
 	.2byte 0x017D
-	@ loadword 0x00, FieldScriptText_264D62 @ 0x08264694
-	loadword 0x00, FieldScriptText_264D62
+	@ loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_WaitForAnswer @ 0x08264694
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_WaitForAnswer
 	@ callstd 0x04 @ 0x0826469A
 	callstd 0x04
 	@ specialvar 0x800D, 0x017B @ 0x0826469C
@@ -443,8 +443,8 @@ EventScriptData_JP_0826439D:
 	delay 0x000A
 	@ playse 0x001F @ 0x082646BE
 	playse 0x001F
-	@ loadword 0x00, FieldScriptText_264DA6 @ 0x082646C1
-	loadword 0x00, FieldScriptText_264DA6
+	@ loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_YouGotItRight @ 0x082646C1
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_YouGotItRight
 	@ callstd 0x04 @ 0x082646C7
 	callstd 0x04
 	@ goto 0x082646F4 @ 0x082646C9
@@ -465,13 +465,13 @@ EventScriptData_JP_0826439D:
 	playse 0x0020
 	@ Recovered proven split event command at 0x082646DE
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x082646DE raw_tail=0x2 continuation=0x4; reachability not claimed
-	loadword 0x00, FieldScriptText_264E27
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_WrongTheCorrectAnswerIs
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_RANGE addr=0x082646E4 size=0x2 source=v41_hidden_entry_bulk
 	@ callstd 0x04 @ 0x082646E4
 	callstd 0x04
 	@ Recovered proven split event command at 0x082646E6
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x082646E6 raw_tail=0x2 continuation=0x4; reachability not claimed
-	loadword 0x00, FieldScriptText_264E41
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_IGetToKeepPrize
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_PREFIX addr=0x082646EC size=0x7 source=v41_hidden_entry_bulk
 	@ callstd 0x04 @ 0x082646EC
 	callstd 0x04
@@ -493,8 +493,8 @@ EventScriptData_JP_0826439D:
 	goto_if 0x01, 0x0826471E
 	@ end @ 0x0826470F
 	end
-	@ loadword 0x00, FieldScriptText_264DC7 @ 0x08264710
-	loadword 0x00, FieldScriptText_264DC7
+	@ loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_YouGotItRightYouveWonPersonsPrize @ 0x08264710
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_YouGotItRightYouveWonPersonsPrize
 	@ callstd 0x04 @ 0x08264716
 	callstd 0x04
 	@ goto 0x0826472C @ 0x08264718
@@ -504,7 +504,7 @@ EventScriptData_JP_0826439D:
 	end
 	@ Recovered proven split event command at 0x0826471E
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x0826471E raw_tail=0x2 continuation=0x4; reachability not claimed
-	loadword 0x00, FieldScriptText_264DC7
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_YouGotItRightYouveWonPersonsPrize
 	@ ANALYSIS: PROVEN_UNREFERENCED_STITCHED_EVENT_CFG addr=0x08264724 raw_size=0xB4 commands=49 hard_stops=9
 	@ Full bytecode/CFG identity and split final pointer operand proven; runtime reachability is not claimed.
 .LStitchedEvent_08264724:
@@ -529,14 +529,14 @@ EventScriptData_JP_0826439D:
 .LStitchedEvent_08264754:
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT_FRAGMENT
 	@ Event-script bytecode fragment retained as numeric command/operand data.
-	loadword 0x00, FieldScriptText_264DFB
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_YourBagIsFilledUp
 	callstd 0x04
 	.byte 0x25 @ PROVEN_UNREFERENCED_STITCHED_EVENT_CMD special 0x017F; no matching SPECIAL_* constant
 	.2byte 0x017F
 	release
 	end
 .LStitchedEvent_08264761:
-	loadword 0x00, FieldScriptText_264E73
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_MakeYourOwnQuiz
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, .LStitchedEvent_0826478D
@@ -548,12 +548,12 @@ EventScriptData_JP_0826439D:
 	@ Event-script bytecode fragment retained as numeric command/operand data.
 	.byte 0x25 @ PROVEN_UNREFERENCED_STITCHED_EVENT_CMD special 0x018A; no matching SPECIAL_* constant
 	.2byte 0x018A
-	loadword 0x00, FieldScriptText_264E8E
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_MaybeNextTime
 	callstd 0x04
 	release
 	end
 .LStitchedEvent_0826478D:
-	loadword 0x00, FieldScriptText_264EA2
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_PickYourPrize
 	callstd 0x04
 .LStitchedEvent_08264795:
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT_FRAGMENT
@@ -569,7 +569,7 @@ EventScriptData_JP_0826439D:
 	goto_if 0x01, .LStitchedEvent_082647D6
 	end
 .LStitchedEvent_082647B7:
-	loadword 0x00, FieldScriptText_264F11
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_QuitChoosingPrize
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, .LStitchedEvent_08264780
@@ -577,7 +577,7 @@ EventScriptData_JP_0826439D:
 	goto_if 0x01, .LStitchedEvent_08264795
 	end
 .LStitchedEvent_082647D6:
-	loadword 0x00, FieldScriptText_264F37
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_WriteYourQuiz
 	@ semanticized-mass: resolved embedded ROM pointers
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_PREFIX addr=0x082647DC size=0x23 source=v41_hidden_entry_bulk
 	@ callstd 0x04 @ 0x082647DC
@@ -608,7 +608,7 @@ EventScriptData_JP_0826439D:
 	end
 	@ Recovered proven split event command at 0x08264800
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x08264800 raw_tail=0x2 continuation=0x4; reachability not claimed
-	loadword 0x00, FieldScriptText_264F65
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_QuitWritingQuizQuestion
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_PREFIX addr=0x08264806 size=0x19 source=v41_hidden_entry_bulk
 	@ callstd 0x05 @ 0x08264806
 	callstd 0x05
