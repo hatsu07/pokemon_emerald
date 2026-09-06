@@ -272,24 +272,24 @@ gMapScriptDispatch_BattleFrontier_BattlePyramidLobby_OnFrame_OnWarpIntoMap: @ 0x
 gMapScriptConditionTable_BattleFrontier_BattlePyramidLobby_OnFrame: @ 0x0822BCFC
 	@ conditional map script table
 	.2byte 0x4000, 0x0000
-	.4byte EventScript_JP_0822BD26
+	.4byte BattleFrontier_BattlePyramidLobby_EventScript_GetChallengeStatus
 	.2byte 0x4000, 0x0001
-	.4byte EventScript_JP_0822BD2F
+	.4byte BattleFrontier_BattlePyramidLobby_EventScript_QuitWithoutSaving
 	.2byte 0x4000, 0x0002
-	.4byte EventScript_JP_0822BE73
+	.4byte BattleFrontier_BattlePyramidLobby_EventScript_ResumeChallenge
 	.2byte 0x4000, 0x0003
-	.4byte EventScript_JP_0822BD78
+	.4byte BattleFrontier_BattlePyramidLobby_EventScript_WonChallenge
 	.2byte 0x4000, 0x0004
-	.4byte EventScript_JP_0822BE19
+	.4byte BattleFrontier_BattlePyramidLobby_EventScript_LostChallenge
 	.2byte 0
-EventScript_JP_0822BD26: @ 0x0822BD26
+BattleFrontier_BattlePyramidLobby_EventScript_GetChallengeStatus: @ 0x0822BD26
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0000
 	@ event command: special
 	special CallFrontierUtilFunc
 	end
-EventScript_JP_0822BD2F: @ 0x0822BD2F
+BattleFrontier_BattlePyramidLobby_EventScript_QuitWithoutSaving: @ 0x0822BD2F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -316,7 +316,7 @@ EventScript_JP_0822BD2F: @ 0x0822BD2F
 	setvar 0x4000, 0x00FF
 	releaseall
 	end
-EventScript_JP_0822BD78: @ 0x0822BD78
+BattleFrontier_BattlePyramidLobby_EventScript_WonChallenge: @ 0x0822BD78
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -324,20 +324,20 @@ EventScript_JP_0822BD78: @ 0x0822BD78
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0822BD99
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_DefeatedKing
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_YouveConqueredPyramid
 	callstd 0x04
-	goto EventScript_JP_0822BDA1
-EventScript_JP_0822BD99: @ 0x0822BD99
+	goto BattleFrontier_BattlePyramidLobby_EventScript_GiveBattlePoints
+BattleFrontier_BattlePyramidLobby_EventScript_DefeatedKing: @ 0x0822BD99
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_YouveDefeatedPyramidKing
 	callstd 0x04
-EventScript_JP_0822BDA1: @ 0x0822BDA1
+BattleFrontier_BattlePyramidLobby_EventScript_GiveBattlePoints: @ 0x0822BDA1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special DoBattlePyramidMonsHaveHeldItem
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_0822C3A2
+	call_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_StoreHeldItemsInPyramidBag
 	clearflag 0x4004
 	setvar 0x8004, 0x0008
 	@ event command: special
@@ -377,7 +377,7 @@ EventScript_JP_0822BDA1: @ 0x0822BDA1
 	setvar 0x4000, 0x00FF
 	releaseall
 	end
-EventScript_JP_0822BE19: @ 0x0822BE19
+BattleFrontier_BattlePyramidLobby_EventScript_LostChallenge: @ 0x0822BE19
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0008
@@ -414,10 +414,10 @@ EventScript_JP_0822BE19: @ 0x0822BE19
 	setvar 0x4000, 0x00FF
 	releaseall
 	end
-EventScript_JP_0822BE73: @ 0x0822BE73
-	goto EventScript_JP_0822BFE8
-.globl EventScript_JP_0822BE78
-EventScript_JP_0822BE78: @ 0x0822BE78
+BattleFrontier_BattlePyramidLobby_EventScript_ResumeChallenge: @ 0x0822BE73
+	goto BattleFrontier_BattlePyramidLobby_EventScript_EnterChallenge
+.globl BattleFrontier_BattlePyramidLobby_EventScript_Attendant
+BattleFrontier_BattlePyramidLobby_EventScript_Attendant: @ 0x0822BE78
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -428,20 +428,20 @@ EventScript_JP_0822BE78: @ 0x0822BE78
 	special SavePlayerParty
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_WelcomeToBattlePyramid
 	callstd 0x04
-EventScript_JP_0822BE8F: @ 0x0822BE8F
+BattleFrontier_BattlePyramidLobby_EventScript_AskTakeChallenge: @ 0x0822BE8F
 	message BattleFrontier_BattlePyramidLobby_Text_EmbarkOnChallenge
 	waitmessage
 	multichoice 0x11, 0x06, 0x17, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_0822BECB
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_TryEnterChallenge
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0822C02F
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_ExplainChallenge
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_0822C08B
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_CancelChallenge
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_0822C08B
-EventScript_JP_0822BECB: @ 0x0822BECB
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_CancelChallenge
+BattleFrontier_BattlePyramidLobby_EventScript_TryEnterChallenge: @ 0x0822BECB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message BattleFrontier_BattlePyramidLobby_Text_WhichLevelMode
@@ -449,14 +449,14 @@ EventScript_JP_0822BECB: @ 0x0822BECB
 	multichoice 0x11, 0x06, 0x18, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_0822C08B
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_CancelChallenge
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_0822C08B
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_CancelChallenge
 	setvar 0x8004, 0x000F
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x8004, 0x0001
-	goto_if 0x01, EventScript_JP_0822C03C
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_NotEnoughValidMons
 	setvar 0x8004, 0x0002
 	setvar 0x8005, 0x0001
 	copyvar 0x8006, 0x800D
@@ -472,17 +472,17 @@ EventScript_JP_0822BECB: @ 0x0822BECB
 	special ChoosePartyForBattleFrontier
 	waitstate
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0822C088
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_LoadPartyAndCancelChallenge
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_OkayToSaveBeforeChallenge
 	callstd 0x05
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_0822C088
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_LoadPartyAndCancelChallenge
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0822BF6C
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_SaveBeforeChallenge
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_0822C088
-EventScript_JP_0822BF6C: @ 0x0822BF6C
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_LoadPartyAndCancelChallenge
+BattleFrontier_BattlePyramidLobby_EventScript_SaveBeforeChallenge: @ 0x0822BF6C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x4000, 0x0000
@@ -521,8 +521,8 @@ EventScript_JP_0822BF6C: @ 0x0822BF6C
 	call 0x082423E9
 	setvar 0x4000, 0x00FF
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0822C071
-EventScript_JP_0822BFE8: @ 0x0822BFE8
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_CancelChallengeSaveFailed
+BattleFrontier_BattlePyramidLobby_EventScript_EnterChallenge: @ 0x0822BFE8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -534,7 +534,7 @@ EventScript_JP_0822BFE8: @ 0x0822BFE8
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_ShowYouIntoPyramid
 	callstd 0x04
 	closemessage
-	call EventScript_JP_0822C31D
+	call BattleFrontier_BattlePyramidLobby_EventScript_WalkToPanelAndReceiveBag
 	setvar 0x8004, 0x0002
 	setvar 0x8005, 0x0000
 	setvar 0x8006, 0x0000
@@ -546,25 +546,25 @@ EventScript_JP_0822BFE8: @ 0x0822BFE8
 	@ event command: warp
 	warp MAP_ID_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR, 0xFF, 0x0001, 0x0001
 	.byte 0x16, 0x00, 0x40, 0x00, 0x00, 0x27, 0x02
-EventScript_JP_0822C02F: @ 0x0822C02F
+BattleFrontier_BattlePyramidLobby_EventScript_ExplainChallenge: @ 0x0822C02F
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_ExplainBattlePyramid
 	callstd 0x04
-	goto EventScript_JP_0822BE8F
-EventScript_JP_0822C03C: @ 0x0822C03C
+	goto BattleFrontier_BattlePyramidLobby_EventScript_AskTakeChallenge
+BattleFrontier_BattlePyramidLobby_EventScript_NotEnoughValidMons: @ 0x0822C03C
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_0822C057
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_NotEnoughValidMonsLv50
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0822C064
-EventScript_JP_0822C057: @ 0x0822C057
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_NotEnoughValidMonsLvOpen
+BattleFrontier_BattlePyramidLobby_EventScript_NotEnoughValidMonsLv50: @ 0x0822C057
 	loadword 0x00, FieldScriptText_22C786
 	callstd 0x04
-	goto EventScript_JP_0822C093
-EventScript_JP_0822C064: @ 0x0822C064
+	goto BattleFrontier_BattlePyramidLobby_EventScript_EndCancelChallenge
+BattleFrontier_BattlePyramidLobby_EventScript_NotEnoughValidMonsLvOpen: @ 0x0822C064
 	loadword 0x00, FieldScriptText_22C708
 	callstd 0x04
-	goto EventScript_JP_0822C093
-EventScript_JP_0822C071: @ 0x0822C071
+	goto BattleFrontier_BattlePyramidLobby_EventScript_EndCancelChallenge
+BattleFrontier_BattlePyramidLobby_EventScript_CancelChallengeSaveFailed: @ 0x0822C071
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0002
@@ -572,20 +572,20 @@ EventScript_JP_0822C071: @ 0x0822C071
 	setvar 0x8006, 0x0000
 	@ event command: special
 	special CallFrontierUtilFunc
-	goto EventScript_JP_0822C08B
-EventScript_JP_0822C088: @ 0x0822C088
+	goto BattleFrontier_BattlePyramidLobby_EventScript_CancelChallenge
+BattleFrontier_BattlePyramidLobby_EventScript_LoadPartyAndCancelChallenge: @ 0x0822C088
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special LoadPlayerParty
-EventScript_JP_0822C08B: @ 0x0822C08B
+BattleFrontier_BattlePyramidLobby_EventScript_CancelChallenge: @ 0x0822C08B
 	loadword 0x00, BattleFrontier_BattleArenaLobby_Text_AwaitAnotherChallenge_Copy_Rom_22C559
 	callstd 0x04
-EventScript_JP_0822C093: @ 0x0822C093
+BattleFrontier_BattlePyramidLobby_EventScript_EndCancelChallenge: @ 0x0822C093
 	release
 	end
-.globl EventScript_JP_0822C095
-EventScript_JP_0822C095: @ 0x0822C095
+.globl BattleFrontier_BattlePyramidLobby_EventScript_HintGiver
+BattleFrontier_BattlePyramidLobby_EventScript_HintGiver: @ 0x0822C095
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -595,26 +595,26 @@ EventScript_JP_0822C095: @ 0x0822C095
 	waitmovement 0x0000
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_TellYouWhatMisfortunesAwait
 	callstd 0x04
-	call EventScript_JP_0822C0B7
+	call BattleFrontier_BattlePyramidLobby_EventScript_GiveHint
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_BelieveMyFortunesOrNot
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_0822C0B7: @ 0x0822C0B7
+BattleFrontier_BattlePyramidLobby_EventScript_GiveHint: @ 0x0822C0B7
 	multichoice 0x11, 0x06, 0x18, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_0822C0EF
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_GiveHintLv50
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0822C12D
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_GiveHintLvOpen
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_0822C0EE
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_NoHint
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_0822C0EE
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_NoHint
 	return
-EventScript_JP_0822C0EE: @ 0x0822C0EE
+BattleFrontier_BattlePyramidLobby_EventScript_NoHint: @ 0x0822C0EE
 	return
-EventScript_JP_0822C0EF: @ 0x0822C0EF
+BattleFrontier_BattlePyramidLobby_EventScript_GiveHintLv50: @ 0x0822C0EF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_Aah
@@ -624,20 +624,20 @@ EventScript_JP_0822C0EF: @ 0x0822C0EF
 	@ event command: special
 	special CallBattlePyramidFunction
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x05, EventScript_JP_0822C11A
+	goto_if 0x05, BattleFrontier_BattlePyramidLobby_EventScript_GiveHintGetLv50Streak
 	setvar 0x800D, 0x0000
-	goto EventScript_JP_0822C16B
+	goto BattleFrontier_BattlePyramidLobby_EventScript_DoHintComment
 	.byte 0x03
-EventScript_JP_0822C11A: @ 0x0822C11A
+BattleFrontier_BattlePyramidLobby_EventScript_GiveHintGetLv50Streak: @ 0x0822C11A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0001
 	setvar 0x8005, 0x0003
 	@ event command: special
 	special CallBattlePyramidFunction
-	goto EventScript_JP_0822C16B
+	goto BattleFrontier_BattlePyramidLobby_EventScript_DoHintComment
 	.byte 0x03
-EventScript_JP_0822C12D: @ 0x0822C12D
+BattleFrontier_BattlePyramidLobby_EventScript_GiveHintLvOpen: @ 0x0822C12D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_Aah
@@ -647,20 +647,20 @@ EventScript_JP_0822C12D: @ 0x0822C12D
 	@ event command: special
 	special CallBattlePyramidFunction
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x05, EventScript_JP_0822C158
+	goto_if 0x05, BattleFrontier_BattlePyramidLobby_EventScript_GiveHintGetLvOpenStreak
 	setvar 0x800D, 0x0000
-	goto EventScript_JP_0822C16B
+	goto BattleFrontier_BattlePyramidLobby_EventScript_DoHintComment
 	.byte 0x03
-EventScript_JP_0822C158: @ 0x0822C158
+BattleFrontier_BattlePyramidLobby_EventScript_GiveHintGetLvOpenStreak: @ 0x0822C158
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0001
 	setvar 0x8005, 0x0004
 	@ event command: special
 	special CallBattlePyramidFunction
-	goto EventScript_JP_0822C16B
+	goto BattleFrontier_BattlePyramidLobby_EventScript_DoHintComment
 	.byte 0x03
-EventScript_JP_0822C16B: @ 0x0822C16B
+BattleFrontier_BattlePyramidLobby_EventScript_DoHintComment: @ 0x0822C16B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	copyvar 0x8004, 0x800D
@@ -668,128 +668,128 @@ EventScript_JP_0822C16B: @ 0x0822C16B
 	special GetBattlePyramidHint
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_0822C255
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintParalysis
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0822C25E
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintPoison
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_0822C267
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintBurn
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_0822C270
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintPPWaste
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_0822C279
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintLevitate
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_0822C282
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintTrapAbility
 	compare_var_to_value 0x8000, 0x0006
-	goto_if 0x01, EventScript_JP_0822C28B
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintIce
 	compare_var_to_value 0x8000, 0x0007
-	goto_if 0x01, EventScript_JP_0822C294
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintExplosion
 	compare_var_to_value 0x8000, 0x0008
-	goto_if 0x01, EventScript_JP_0822C29D
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintPsychic
 	compare_var_to_value 0x8000, 0x0009
-	goto_if 0x01, EventScript_JP_0822C2A6
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintRock
 	compare_var_to_value 0x8000, 0x000A
-	goto_if 0x01, EventScript_JP_0822C2AF
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintFighting
 	compare_var_to_value 0x8000, 0x000B
-	goto_if 0x01, EventScript_JP_0822C2B8
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintWeather
 	compare_var_to_value 0x8000, 0x000C
-	goto_if 0x01, EventScript_JP_0822C2C1
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintBug
 	compare_var_to_value 0x8000, 0x000D
-	goto_if 0x01, EventScript_JP_0822C2CA
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintDark
 	compare_var_to_value 0x8000, 0x000E
-	goto_if 0x01, EventScript_JP_0822C2D3
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintWater
 	compare_var_to_value 0x8000, 0x000F
-	goto_if 0x01, EventScript_JP_0822C2DC
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintGhost
 	compare_var_to_value 0x8000, 0x0010
-	goto_if 0x01, EventScript_JP_0822C2E5
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintSteel
 	compare_var_to_value 0x8000, 0x0011
-	goto_if 0x01, EventScript_JP_0822C2EE
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintFlyingDragon
 	compare_var_to_value 0x8000, 0x0012
-	goto_if 0x01, EventScript_JP_0822C2F7
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintStoneEvolve
 	compare_var_to_value 0x8000, 0x0013
-	goto_if 0x01, EventScript_JP_0822C300
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HintNormal
 	return
-EventScript_JP_0822C255: @ 0x0822C255
+BattleFrontier_BattlePyramidLobby_EventScript_HintParalysis: @ 0x0822C255
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintParalysis
 	callstd 0x04
 	return
-EventScript_JP_0822C25E: @ 0x0822C25E
+BattleFrontier_BattlePyramidLobby_EventScript_HintPoison: @ 0x0822C25E
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintPoison
 	callstd 0x04
 	return
-EventScript_JP_0822C267: @ 0x0822C267
+BattleFrontier_BattlePyramidLobby_EventScript_HintBurn: @ 0x0822C267
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintBurn
 	callstd 0x04
 	return
-EventScript_JP_0822C270: @ 0x0822C270
+BattleFrontier_BattlePyramidLobby_EventScript_HintPPWaste: @ 0x0822C270
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintPPWaste
 	callstd 0x04
 	return
-EventScript_JP_0822C279: @ 0x0822C279
+BattleFrontier_BattlePyramidLobby_EventScript_HintLevitate: @ 0x0822C279
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintLevitate
 	callstd 0x04
 	return
-EventScript_JP_0822C282: @ 0x0822C282
+BattleFrontier_BattlePyramidLobby_EventScript_HintTrapAbility: @ 0x0822C282
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintTrapAbility
 	callstd 0x04
 	return
-EventScript_JP_0822C28B: @ 0x0822C28B
+BattleFrontier_BattlePyramidLobby_EventScript_HintIce: @ 0x0822C28B
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintIce
 	callstd 0x04
 	return
-EventScript_JP_0822C294: @ 0x0822C294
+BattleFrontier_BattlePyramidLobby_EventScript_HintExplosion: @ 0x0822C294
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintExplosion
 	callstd 0x04
 	return
-EventScript_JP_0822C29D: @ 0x0822C29D
+BattleFrontier_BattlePyramidLobby_EventScript_HintPsychic: @ 0x0822C29D
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintPsychic
 	callstd 0x04
 	return
-EventScript_JP_0822C2A6: @ 0x0822C2A6
+BattleFrontier_BattlePyramidLobby_EventScript_HintRock: @ 0x0822C2A6
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintRock
 	callstd 0x04
 	return
-EventScript_JP_0822C2AF: @ 0x0822C2AF
+BattleFrontier_BattlePyramidLobby_EventScript_HintFighting: @ 0x0822C2AF
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintFighting
 	callstd 0x04
 	return
-EventScript_JP_0822C2B8: @ 0x0822C2B8
+BattleFrontier_BattlePyramidLobby_EventScript_HintWeather: @ 0x0822C2B8
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintWeather
 	callstd 0x04
 	return
-EventScript_JP_0822C2C1: @ 0x0822C2C1
+BattleFrontier_BattlePyramidLobby_EventScript_HintBug: @ 0x0822C2C1
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintBug
 	callstd 0x04
 	return
-EventScript_JP_0822C2CA: @ 0x0822C2CA
+BattleFrontier_BattlePyramidLobby_EventScript_HintDark: @ 0x0822C2CA
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintDark
 	callstd 0x04
 	return
-EventScript_JP_0822C2D3: @ 0x0822C2D3
+BattleFrontier_BattlePyramidLobby_EventScript_HintWater: @ 0x0822C2D3
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintWater
 	callstd 0x04
 	return
-EventScript_JP_0822C2DC: @ 0x0822C2DC
+BattleFrontier_BattlePyramidLobby_EventScript_HintGhost: @ 0x0822C2DC
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintGhost
 	callstd 0x04
 	return
-EventScript_JP_0822C2E5: @ 0x0822C2E5
+BattleFrontier_BattlePyramidLobby_EventScript_HintSteel: @ 0x0822C2E5
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintSteel
 	callstd 0x04
 	return
-EventScript_JP_0822C2EE: @ 0x0822C2EE
+BattleFrontier_BattlePyramidLobby_EventScript_HintFlyingDragon: @ 0x0822C2EE
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintFlyingDragon
 	callstd 0x04
 	return
-EventScript_JP_0822C2F7: @ 0x0822C2F7
+BattleFrontier_BattlePyramidLobby_EventScript_HintStoneEvolve: @ 0x0822C2F7
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintStoneEvolve
 	callstd 0x04
 	return
-EventScript_JP_0822C300: @ 0x0822C300
+BattleFrontier_BattlePyramidLobby_EventScript_HintNormal: @ 0x0822C300
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HintNormal
 	callstd 0x04
 	return
-.globl EventScript_JP_0822C309
-EventScript_JP_0822C309: @ 0x0822C309
+.globl BattleFrontier_BattlePyramidLobby_EventScript_ShowResults
+BattleFrontier_BattlePyramidLobby_EventScript_ShowResults: @ 0x0822C309
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -802,7 +802,7 @@ EventScript_JP_0822C309: @ 0x0822C309
 	special RemoveRecordsWindow
 	releaseall
 	end
-EventScript_JP_0822C31D: @ 0x0822C31D
+BattleFrontier_BattlePyramidLobby_EventScript_WalkToPanelAndReceiveBag: @ 0x0822C31D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -818,14 +818,14 @@ EventScript_JP_0822C31D: @ 0x0822C31D
 	@ event command: special
 	special CallBattlePyramidFunction
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0822C35B
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_ReceiveNewBattleBag
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_PleaseTakePreviousBattleBag
 	callstd 0x04
-	goto EventScript_JP_0822C363
-EventScript_JP_0822C35B: @ 0x0822C35B
+	goto BattleFrontier_BattlePyramidLobby_EventScript_ReceiveBattleBag
+BattleFrontier_BattlePyramidLobby_EventScript_ReceiveNewBattleBag: @ 0x0822C35B
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_PleaseTakeThisBattleBag
 	callstd 0x04
-EventScript_JP_0822C363: @ 0x0822C363
+BattleFrontier_BattlePyramidLobby_EventScript_ReceiveBattleBag: @ 0x0822C363
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message BattleFrontier_BattlePyramidLobby_Text_ExchangedBagForBattleBag
@@ -875,7 +875,7 @@ BattleFrontier_BattlePalaceBattleRoom_Movement_WalkUpX2: @ 0x0822C39F
 	walk_up
 	walk_up
 	step_end
-EventScript_JP_0822C3A2: @ 0x0822C3A2
+BattleFrontier_BattlePyramidLobby_EventScript_StoreHeldItemsInPyramidBag: @ 0x0822C3A2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_MonHoldingItemCannotTake
@@ -884,28 +884,28 @@ EventScript_JP_0822C3A2: @ 0x0822C3A2
 	@ event command: special
 	special TryStoreHeldItemsInPyramidBag
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0822C3C7
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_HeldItemsStoredInPyramidBag
 	message BattleFrontier_BattlePyramidLobby_Text_BagCannotHoldPickItemsToKeep
 	waitmessage
-	goto EventScript_JP_0822C3D0
+	goto BattleFrontier_BattlePyramidLobby_EventScript_PickItemsToKeep
 	.byte 0x02
-EventScript_JP_0822C3C7: @ 0x0822C3C7
+BattleFrontier_BattlePyramidLobby_EventScript_HeldItemsStoredInPyramidBag: @ 0x0822C3C7
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_HeldItemsMovedToBag
 	callstd 0x04
 	return
-EventScript_JP_0822C3D0: @ 0x0822C3D0
+BattleFrontier_BattlePyramidLobby_EventScript_PickItemsToKeep: @ 0x0822C3D0
 	multichoice 0x11, 0x06, 0x53, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_0822C407
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_PickItemsFromBag
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0822C417
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_PickItemsFromParty
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_0822C427
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_ExitPickItems
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_0822C427
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_ExitPickItems
 	end
-EventScript_JP_0822C407: @ 0x0822C407
+BattleFrontier_BattlePyramidLobby_EventScript_PickItemsFromBag: @ 0x0822C407
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -913,9 +913,9 @@ EventScript_JP_0822C407: @ 0x0822C407
 	waitstate
 	message BattleFrontier_BattlePyramidLobby_Text_PickItemsToKeep
 	waitmessage
-	goto EventScript_JP_0822C3D0
+	goto BattleFrontier_BattlePyramidLobby_EventScript_PickItemsToKeep
 	.byte 0x02
-EventScript_JP_0822C417: @ 0x0822C417
+BattleFrontier_BattlePyramidLobby_EventScript_PickItemsFromParty: @ 0x0822C417
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -923,88 +923,88 @@ EventScript_JP_0822C417: @ 0x0822C417
 	waitstate
 	message BattleFrontier_BattlePyramidLobby_Text_PickItemsToKeep
 	waitmessage
-	goto EventScript_JP_0822C3D0
+	goto BattleFrontier_BattlePyramidLobby_EventScript_PickItemsToKeep
 	.byte 0x02
-EventScript_JP_0822C427: @ 0x0822C427
+BattleFrontier_BattlePyramidLobby_EventScript_ExitPickItems: @ 0x0822C427
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special DoBattlePyramidMonsHaveHeldItem
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0822C436
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_PartyStillHasHeldItems
 	return
-EventScript_JP_0822C436: @ 0x0822C436
+BattleFrontier_BattlePyramidLobby_EventScript_PartyStillHasHeldItems: @ 0x0822C436
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_LeastOneMonHoldingItem
 	callstd 0x04
 	message BattleFrontier_BattlePyramidLobby_Text_PickItemsToKeep
 	waitmessage
-	goto EventScript_JP_0822C3D0
+	goto BattleFrontier_BattlePyramidLobby_EventScript_PickItemsToKeep
 	.byte 0x02
-.globl EventScript_JP_0822C44A
-EventScript_JP_0822C44A: @ 0x0822C44A
+.globl BattleFrontier_BattlePyramidLobby_EventScript_Woman
+BattleFrontier_BattlePyramidLobby_EventScript_Woman: @ 0x0822C44A
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_TrainersNoticeRunning
 	callstd 0x02
 	end
-.globl EventScript_JP_0822C453
-EventScript_JP_0822C453: @ 0x0822C453
+.globl BattleFrontier_BattlePyramidLobby_EventScript_FatMan
+BattleFrontier_BattlePyramidLobby_EventScript_FatMan: @ 0x0822C453
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_LostLotOfItems
 	callstd 0x02
 	end
-.globl EventScript_JP_0822C45C
-EventScript_JP_0822C45C: @ 0x0822C45C
+.globl BattleFrontier_BattlePyramidLobby_EventScript_RulesBoard
+BattleFrontier_BattlePyramidLobby_EventScript_RulesBoard: @ 0x0822C45C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_RulesAreListed
 	callstd 0x04
-	goto EventScript_JP_0822C46B
+	goto BattleFrontier_BattlePyramidLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_0822C46B: @ 0x0822C46B
+BattleFrontier_BattlePyramidLobby_EventScript_ReadRulesBoard: @ 0x0822C46B
 	message BattleFrontier_BattleArenaLobby_Text_ReadWhichHeading_Copy_BattleFrontier_BattlePyramidLobby
 	waitmessage
 	multichoice 0x0F, 0x02, 0x65, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_0822C4BE
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_RulesPokemon
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0822C4CC
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_RulesTrainers
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_0822C4DA
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_RulesMaze
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_0822C4E8
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_RulesBag
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_0822C4F6
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_ExitRules
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_0822C4F6
+	goto_if 0x01, BattleFrontier_BattlePyramidLobby_EventScript_ExitRules
 	end
-EventScript_JP_0822C4BE: @ 0x0822C4BE
+BattleFrontier_BattlePyramidLobby_EventScript_RulesPokemon: @ 0x0822C4BE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_ExplainMonRules
 	callstd 0x04
-	goto EventScript_JP_0822C46B
+	goto BattleFrontier_BattlePyramidLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_0822C4CC: @ 0x0822C4CC
+BattleFrontier_BattlePyramidLobby_EventScript_RulesTrainers: @ 0x0822C4CC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_ExplainTrainerRules
 	callstd 0x04
-	goto EventScript_JP_0822C46B
+	goto BattleFrontier_BattlePyramidLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_0822C4DA: @ 0x0822C4DA
+BattleFrontier_BattlePyramidLobby_EventScript_RulesMaze: @ 0x0822C4DA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_ExplainMazeRules
 	callstd 0x04
-	goto EventScript_JP_0822C46B
+	goto BattleFrontier_BattlePyramidLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_0822C4E8: @ 0x0822C4E8
+BattleFrontier_BattlePyramidLobby_EventScript_RulesBag: @ 0x0822C4E8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattlePyramidLobby_Text_ExplainBagRules
 	callstd 0x04
-	goto EventScript_JP_0822C46B
+	goto BattleFrontier_BattlePyramidLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_0822C4F6: @ 0x0822C4F6
+BattleFrontier_BattlePyramidLobby_EventScript_ExitRules: @ 0x0822C4F6
 	releaseall
 	end

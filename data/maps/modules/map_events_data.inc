@@ -11546,21 +11546,21 @@ BattleFrontier_BattlePalaceBattleRoom_MapEvents: @ 0x08514CB0
 	semantic_map_events 5, 2, 0, 0, BattleFrontier_BattlePalaceBattleRoom_ObjectEvents, BattleFrontier_BattlePalaceBattleRoom_WarpEvents, 0, 0
 BattleFrontier_BattlePyramidLobby_ObjectEvents: @ 0x08514CC4
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x37, 0x00, 7, 12, 0x04, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_0822BE78, 0x0000
+	semantic_object_event 0x01, 0x37, 0x00, 7, 12, 0x04, 0x08, 1, 1, 0x0000, 0x0000, BattleFrontier_BattlePyramidLobby_EventScript_Attendant, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x28, 0x00, 14, 13, 0x04, 0x09, 1, 1, 0x0000, 0x0000, EventScript_JP_0822C095, 0x0000
+	semantic_object_event 0x02, 0x28, 0x00, 14, 13, 0x04, 0x09, 1, 1, 0x0000, 0x0000, BattleFrontier_BattlePyramidLobby_EventScript_HintGiver, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x18, 0x00, 2, 15, 0x04, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0822C44A, 0x0000
+	semantic_object_event 0x03, 0x18, 0x00, 2, 15, 0x04, 0x02, 1, 1, 0x0000, 0x0000, BattleFrontier_BattlePyramidLobby_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x11, 0x00, 12, 16, 0x04, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0822C453, 0x0000
+	semantic_object_event 0x04, 0x11, 0x00, 12, 16, 0x04, 0x02, 1, 1, 0x0000, 0x0000, BattleFrontier_BattlePyramidLobby_EventScript_FatMan, 0x0000
 BattleFrontier_BattlePyramidLobby_WarpEvents: @ 0x08514D24
 	@ WarpEvent 0
 	semantic_warp_event 7, 17, 0x04, 0x03, MAP_NUM_BATTLE_FRONTIER_OUTSIDE_EAST, MAP_GROUP_BATTLE_FRONTIER_OUTSIDE_EAST
 BattleFrontier_BattlePyramidLobby_BgEvents: @ 0x08514D2C
 	@ BgEvent 0
-	semantic_bg_script_event 5, 12, 0x00, 0x01, EventScript_JP_0822C309
+	semantic_bg_script_event 5, 12, 0x00, 0x01, BattleFrontier_BattlePyramidLobby_EventScript_ShowResults
 	@ BgEvent 1
-	semantic_bg_script_event 1, 12, 0x00, 0x00, EventScript_JP_0822C45C
+	semantic_bg_script_event 1, 12, 0x00, 0x00, BattleFrontier_BattlePyramidLobby_EventScript_RulesBoard
 BattleFrontier_BattlePyramidLobby_MapEvents: @ 0x08514D44
 	@ struct MapEvents
 	semantic_map_events 4, 1, 0, 2, BattleFrontier_BattlePyramidLobby_ObjectEvents, BattleFrontier_BattlePyramidLobby_WarpEvents, 0, BattleFrontier_BattlePyramidLobby_BgEvents
