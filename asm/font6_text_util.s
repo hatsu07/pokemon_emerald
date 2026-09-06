@@ -581,8 +581,8 @@ _081BA364: .4byte sFont_Braille
 _081BA368: .4byte 0x03003030
 	thumb_func_end DecompressGlyph_Braille
 
-	thumb_func_start GetGlyphWidthFont6
-GetGlyphWidthFont6: @ 0x081BA36C
+	thumb_func_start MultiBootInit
+MultiBootInit: @ 0x081BA36C
 	adds r2, r0, #0
 	movs r1, #0
 	strb r1, [r2, #0x1e]
@@ -610,5 +610,5 @@ _081BA398: .4byte 0x04000134
 _081BA39C: .4byte 0x04000128
 _081BA3A0: .4byte 0x00002003
 _081BA3A4: .4byte 0x0400012A
-	thumb_func_end GetGlyphWidthFont6
+	thumb_func_end MultiBootInit
 

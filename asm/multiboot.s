@@ -41,7 +41,7 @@ _081BA3D2:
 	cmp r5, #8
 	beq _081BA3FC
 	adds r0, r7, #0
-	bl GetGlyphWidthFont6
+	bl MultiBootInit
 	movs r0, #8
 	eors r0, r5
 	b _081BA788
@@ -82,7 +82,7 @@ _081BA438:
 	cmp r0, #0
 	bne _081BA448
 	adds r0, r7, #0
-	bl GetGlyphWidthFont6
+	bl MultiBootInit
 	movs r0, #0x71
 	b _081BA788
 _081BA448:
@@ -414,7 +414,7 @@ _081BA690:
 _081BA6B0: .4byte 0x04000126
 _081BA6B4:
 	adds r0, r7, #0
-	bl GetGlyphWidthFont6
+	bl MultiBootInit
 	movs r0, #0x1e
 	mov r1, sl
 	strb r0, [r1]
@@ -481,7 +481,7 @@ _081BA72C:
 	cmp r0, #0
 	bne _081BA73E
 	adds r0, r7, #0
-	bl GetGlyphWidthFont6
+	bl MultiBootInit
 	movs r0, #0x50
 	b _081BA788
 _081BA73E:
@@ -518,7 +518,7 @@ _081BA776:
 	b _081BA3D2
 _081BA77C:
 	adds r0, r7, #0
-	bl GetGlyphWidthFont6
+	bl MultiBootInit
 	movs r0, #0x60
 	b _081BA788
 _081BA786:
@@ -563,7 +563,7 @@ _081BA7C8: .4byte 0x0400012A
 _081BA7CC: .4byte 0x00002083
 _081BA7D0:
 	adds r0, r2, #0
-	bl GetGlyphWidthFont6
+	bl MultiBootInit
 	movs r0, #8
 	eors r4, r0
 	adds r0, r4, #0
@@ -582,7 +582,7 @@ MultiBootStartProbe: @ 0x081BA7E4
 	cmp r0, #0
 	beq _081BA7F6
 	adds r0, r1, #0
-	bl GetGlyphWidthFont6
+	bl MultiBootInit
 	b _081BA802
 _081BA7F6:
 	adds r2, r1, #0
@@ -631,7 +631,7 @@ MultiBootStartMaster: @ 0x081BA808
 	bls _081BA850
 _081BA844:
 	adds r0, r4, #0
-	bl GetGlyphWidthFont6
+	bl MultiBootInit
 	b _081BA8C4
 	.align 2, 0
 _081BA84C: .4byte 0x0003FF00
@@ -831,7 +831,7 @@ _081BA988:
 _081BA9B4: .4byte 0x04000120
 _081BA9B8:
 	adds r0, r3, #0
-	bl GetGlyphWidthFont6
+	bl MultiBootInit
 	movs r0, #0x71
 	b _081BA9C4
 _081BA9C2:
