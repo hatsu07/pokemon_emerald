@@ -319,26 +319,26 @@ BattleFrontier_OutsideEast_Text_StickyMonWithLongTail: @ 0x08223411
 gMapScriptDispatch_BattleFrontier_BattleTowerMultiPartnerRoom_OnResume_OnTransition_OnWarpIntoMap_OnFrame: @ 0x08223475
 	@ map script dispatch table
 	.byte 0x05
-	.4byte EventScript_JP_0822348A
+	.4byte BattleFrontier_BattleTowerMultiPartnerRoom_OnResume
 	.byte 0x03
-	.4byte EventScript_JP_08223493
+	.4byte BattleFrontier_BattleTowerMultiPartnerRoom_OnTransition
 	.byte 0x04
 	.4byte gMapScriptConditionTable_BattleFrontier_BattleTowerMultiPartnerRoom_OnWarpIntoMap
 	.byte 0x02
 	.4byte gMapScriptConditionTable_BattleFrontier_BattleTowerMultiPartnerRoom_OnFrame
 	.byte 0
-EventScript_JP_0822348A: @ 0x0822348A
+BattleFrontier_BattleTowerMultiPartnerRoom_OnResume: @ 0x0822348A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0011
 	@ event command: special
 	special CallBattlePyramidFunction
 	end
-EventScript_JP_08223493: @ 0x08223493
+BattleFrontier_BattleTowerMultiPartnerRoom_OnTransition: @ 0x08223493
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkflag 0x0152
-	goto_if 0x01, EventScript_JP_082234BD
+	goto_if 0x01, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_ChosePartner
 	clearflag 0x02C7
 	clearflag 0x02C8
 	clearflag 0x02C9
@@ -351,7 +351,7 @@ EventScript_JP_08223493: @ 0x08223493
 	@ event command: special
 	special CallBattleTowerFunc
 	end
-EventScript_JP_082234BD: @ 0x082234BD
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_ChosePartner: @ 0x082234BD
 	setvar 0x4010, 0x0007
 	setvar 0x4011, 0x0007
 	setvar 0x4012, 0x0007
@@ -367,35 +367,35 @@ EventScript_JP_082234BD: @ 0x082234BD
 gMapScriptConditionTable_BattleFrontier_BattleTowerMultiPartnerRoom_OnWarpIntoMap: @ 0x082234F7
 	@ conditional map script table
 	.2byte 0x4003, 0x0001
-	.4byte EventScript_JP_08223501
+	.4byte BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_TurnPlayerNorth
 	.2byte 0
-EventScript_JP_08223501: @ 0x08223501
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_TurnPlayerNorth: @ 0x08223501
 	turnobject 0x00FF, 0x02
 	end
 gMapScriptConditionTable_BattleFrontier_BattleTowerMultiPartnerRoom_OnFrame: @ 0x08223506
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_08223524
+	.4byte BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_EnterRoom
 	.2byte 0x4003, 0x0001
-	.4byte EventScript_JP_08223518
+	.4byte BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_ExitRoom
 	.2byte 0
-EventScript_JP_08223518: @ 0x08223518
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_ExitRoom: @ 0x08223518
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	setvar 0x4003, 0x0000
-	goto EventScript_JP_08223598
+	goto BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_EnterElevator
 	.byte 0x02
-EventScript_JP_08223524: @ 0x08223524
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_EnterRoom: @ 0x08223524
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	@ event command: applymovement
-	applymovement 0x00FF, BattleFrontier_OutsideEast_Movement_WalkDown
+	applymovement 0x00FF, BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PlayerEnterRoom
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x0001, BattleFrontier_OutsideEast_Movement_WalkLeft_WalkInPlaceFastestDown
+	applymovement 0x0001, BattleFrontier_BattleTowerMultiPartnerRoom_Movement_AttendantBlockExit
 	@ event command: waitmovement
 	waitmovement 0x0000
 	moveobjectoffscreen 0x0001
@@ -410,29 +410,29 @@ EventScript_JP_08223524: @ 0x08223524
 	setvar 0x4001, 0x0001
 	releaseall
 	end
-BattleFrontier_OutsideEast_Movement_WalkDown: @ 0x08223558
+BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PlayerEnterRoom: @ 0x08223558
 	@ object movement sequence
 	walk_down
 	step_end
-BattleFrontier_OutsideEast_Movement_WalkLeft_WalkInPlaceFastestDown: @ 0x0822355A
+BattleFrontier_BattleTowerMultiPartnerRoom_Movement_AttendantBlockExit: @ 0x0822355A
 	@ object movement sequence
 	walk_left
 	walk_in_place_fastest_down
 	step_end
-.globl EventScript_JP_0822355D
-EventScript_JP_0822355D: @ 0x0822355D
+.globl BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Attendant
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Attendant: @ 0x0822355D
 	lock
 	faceplayer
 	message FieldScriptText_22375E
 	waitmessage
 	multichoicedefault 0x14, 0x08, 0x5E, 0x01, 0x00
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08223580
+	goto_if 0x01, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_QuitChallenge
 	loadword 0x00, FieldScriptText_223797
 	callstd 0x04
 	release
 	end
-EventScript_JP_08223580: @ 0x08223580
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_QuitChallenge: @ 0x08223580
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0002
@@ -442,7 +442,7 @@ EventScript_JP_08223580: @ 0x08223580
 	special CallFrontierUtilFunc
 	goto 0x08221CFC
 	.byte 0x02
-EventScript_JP_08223598: @ 0x08223598
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_EnterElevator: @ 0x08223598
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_2237C1
@@ -454,26 +454,26 @@ EventScript_JP_08223598: @ 0x08223598
 	waitmovement 0x0000
 	opendoor 0x000A, 0x0001
 	waitdooranim
-	call EventScript_JP_082235C7
+	call BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_MoveToElevator
 	closedoor 0x000A, 0x0001
 	waitdooranim
 	@ event command: warp
 	warp MAP_ID_BATTLE_FRONTIER_BATTLE_TOWER_ELEVATOR, 0xFF, 0x0001, 0x0006
 	.byte 0x27, 0x6B, 0x02
-EventScript_JP_082235C7: @ 0x082235C7
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_MoveToElevator: @ 0x082235C7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0001, BattleFrontier_OutsideEast_Movement_WalkUp_SetInvisible
+	applymovement 0x0001, BattleFrontier_BattleTowerMultiPartnerRoom_Movement_AttendantEnterElevator
 	@ event command: applymovement
-	applymovement 0x00FF, BattleFrontier_OutsideEast_Movement_WalkUpX2_SetInvisible
+	applymovement 0x00FF, BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PlayerEnterElevator
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
 	.byte 0x4F, 0x01, 0x00, 0x09, 0x36, 0x22, 0x08, 0x4F, 0xFF, 0x00, 0x01, 0x36, 0x22, 0x08, 0x51, 0x00
 	.byte 0x00, 0x03, 0x4F, 0x01, 0x00, 0x09, 0x36, 0x22, 0x08, 0x4F, 0xFF, 0x00, 0x05, 0x36, 0x22, 0x08
 	.byte 0x51, 0x00, 0x00, 0x03
-BattleFrontier_OutsideEast_Movement_WalkUpX2_SetInvisible: @ 0x082235FD
+BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PlayerEnterElevator: @ 0x082235FD
 	@ ANALYSIS: SEMANTIC_NUMERIC_MOVEMENT
 	@ Object-movement command bytecode/sequence; numeric bytes are movement commands and terminators.
 	@ object movement sequence
@@ -481,31 +481,31 @@ BattleFrontier_OutsideEast_Movement_WalkUpX2_SetInvisible: @ 0x082235FD
 	walk_up
 	set_invisible
 	step_end
-	.globl BattleFrontier_OutsideEast_Movement_WalkRight_WalkUp_SetInvisible
-BattleFrontier_OutsideEast_Movement_WalkRight_WalkUp_SetInvisible: @ 0x08223601
+	.globl BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PlayerEnterElevatorEast
+BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PlayerEnterElevatorEast: @ 0x08223601
 	.byte 0x0B, 0x09, 0x54, 0xFE
-	.globl BattleFrontier_OutsideEast_Movement_WalkLeft_WalkUp_SetInvisible
-BattleFrontier_OutsideEast_Movement_WalkLeft_WalkUp_SetInvisible: @ 0x08223605
+	.globl BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PlayerEnterElevatorWest
+BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PlayerEnterElevatorWest: @ 0x08223605
 	.byte 0x0A, 0x09, 0x54, 0xFE
-BattleFrontier_OutsideEast_Movement_WalkUp_SetInvisible: @ 0x08223609
+BattleFrontier_BattleTowerMultiPartnerRoom_Movement_AttendantEnterElevator: @ 0x08223609
 	@ object movement sequence
 	walk_up
 	set_invisible
 	step_end
-.globl EventScript_JP_0822360C
-EventScript_JP_0822360C: @ 0x0822360C
+.globl BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner1
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner1: @ 0x0822360C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	setvar 0x4002, 0x0000
-	goto EventScript_JP_08223619
+	goto BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_TalkToPotentialPartner
 	.byte 0x02
-EventScript_JP_08223619: @ 0x08223619
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_TalkToPotentialPartner: @ 0x08223619
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkflag 0x0152
-	goto_if 0x01, EventScript_JP_082236A6
+	goto_if 0x01, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_RejectPartner
 	setvar 0x8004, 0x000B
 	setvar 0x8005, 0x0000
 	@ event command: special
@@ -526,9 +526,9 @@ EventScript_JP_08223619: @ 0x08223619
 	multichoicedefault 0x14, 0x08, 0x5E, 0x01, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_082236A6
+	goto_if 0x01, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_RejectPartner
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_082236A6
+	goto_if 0x01, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_RejectPartner
 	setvar 0x8004, 0x000B
 	setvar 0x8005, 0x0003
 	@ event command: special
@@ -537,16 +537,16 @@ EventScript_JP_08223619: @ 0x08223619
 	waitbuttonpress
 	closemessage
 	compare_var_to_value 0x800C, 0x0001
-	call_if 0x05, EventScript_JP_082236B7
+	call_if 0x05, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_PartnerExit
 	compare_var_to_value 0x800C, 0x0001
-	call_if 0x01, EventScript_JP_082236C2
+	call_if 0x01, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_PartnerExitSouth
 	@ event command: removeobject
 	removeobject 0x800F
 	setflag 0x0152
 	@ event command: warpsilent
 	warpsilent MAP_ID_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_PARTNER_ROOM, 0xFF, 0x000A, 0x0003
 	.byte 0x27, 0x6C, 0x02
-EventScript_JP_082236A6: @ 0x082236A6
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_RejectPartner: @ 0x082236A6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x000B
@@ -557,23 +557,23 @@ EventScript_JP_082236A6: @ 0x082236A6
 	waitbuttonpress
 	release
 	end
-EventScript_JP_082236B7: @ 0x082236B7
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_PartnerExit: @ 0x082236B7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x800F, BattleFrontier_OutsideEast_Movement_WalkFastUpX7
+	applymovement 0x800F, BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PartnerExit
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_082236C2: @ 0x082236C2
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_PartnerExitSouth: @ 0x082236C2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x800F, BattleFrontier_OutsideEast_Movement_WalkFastLeft_WalkFastUpX7
+	applymovement 0x800F, BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PartnerExitSouth
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-BattleFrontier_OutsideEast_Movement_WalkFastUpX7: @ 0x082236CD
+BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PartnerExit: @ 0x082236CD
 	@ object movement sequence
 	walk_fast_up
 	walk_fast_up
@@ -583,7 +583,7 @@ BattleFrontier_OutsideEast_Movement_WalkFastUpX7: @ 0x082236CD
 	walk_fast_up
 	walk_fast_up
 	step_end
-BattleFrontier_OutsideEast_Movement_WalkFastLeft_WalkFastUpX7: @ 0x082236D5
+BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PartnerExitSouth: @ 0x082236D5
 	@ object movement sequence
 	walk_fast_left
 	walk_fast_up
@@ -594,54 +594,54 @@ BattleFrontier_OutsideEast_Movement_WalkFastLeft_WalkFastUpX7: @ 0x082236D5
 	walk_fast_up
 	walk_fast_up
 	step_end
-.globl EventScript_JP_082236DE
-EventScript_JP_082236DE: @ 0x082236DE
+.globl BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner2
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner2: @ 0x082236DE
 	lock
 	faceplayer
 	setvar 0x4002, 0x0001
-	goto EventScript_JP_08223619
+	goto BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_TalkToPotentialPartner
 	.byte 0x02
-.globl EventScript_JP_082236EB
-EventScript_JP_082236EB: @ 0x082236EB
+.globl BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner3
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner3: @ 0x082236EB
 	lock
 	faceplayer
 	setvar 0x4002, 0x0002
-	goto EventScript_JP_08223619
+	goto BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_TalkToPotentialPartner
 	.byte 0x02
-.globl EventScript_JP_082236F8
-EventScript_JP_082236F8: @ 0x082236F8
+.globl BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner4
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner4: @ 0x082236F8
 	lock
 	faceplayer
 	setvar 0x4002, 0x0003
-	goto EventScript_JP_08223619
+	goto BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_TalkToPotentialPartner
 	.byte 0x02
-.globl EventScript_JP_08223705
-EventScript_JP_08223705: @ 0x08223705
+.globl BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner5
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner5: @ 0x08223705
 	lock
 	faceplayer
 	setvar 0x4002, 0x0004
-	goto EventScript_JP_08223619
+	goto BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_TalkToPotentialPartner
 	.byte 0x02
-.globl EventScript_JP_08223712
-EventScript_JP_08223712: @ 0x08223712
+.globl BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner6
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner6: @ 0x08223712
 	lock
 	faceplayer
 	setvar 0x4002, 0x0005
-	goto EventScript_JP_08223619
+	goto BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_TalkToPotentialPartner
 	.byte 0x02
-.globl EventScript_JP_0822371F
-EventScript_JP_0822371F: @ 0x0822371F
+.globl BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner7
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner7: @ 0x0822371F
 	lock
 	faceplayer
 	setvar 0x4002, 0x0006
-	goto EventScript_JP_08223619
+	goto BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_TalkToPotentialPartner
 	.byte 0x02
-.globl EventScript_JP_0822372C
-EventScript_JP_0822372C: @ 0x0822372C
+.globl BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner8
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner8: @ 0x0822372C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	setvar 0x4002, 0x0007
-	goto EventScript_JP_08223619
+	goto BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_TalkToPotentialPartner
 	.byte 0x02

@@ -11334,23 +11334,23 @@ BattleFrontier_OutsideEast_MapEvents: @ 0x0851457C
 	semantic_map_events 26, 14, 0, 8, BattleFrontier_OutsideEast_ObjectEvents, BattleFrontier_OutsideEast_WarpEvents, 0, BattleFrontier_OutsideEast_BgEvents
 BattleFrontier_BattleTowerMultiPartnerRoom_ObjectEvents: @ 0x08514590
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x55, 0x00, 11, 2, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_0822355D, 0x0000
+	semantic_object_event 0x01, 0x55, 0x00, 11, 2, 0x03, 0x08, 1, 1, 0x0000, 0x0000, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Attendant, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0xF0, 0x00, 2, 10, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_0822360C, 0x02C7
+	semantic_object_event 0x02, 0xF0, 0x00, 2, 10, 0x03, 0x01, 1, 1, 0x0000, 0x0000, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner1, 0x02C7
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0xF1, 0x00, 17, 11, 0x03, 0x0E, 1, 1, 0x0000, 0x0000, EventScript_JP_082236DE, 0x02C8
+	semantic_object_event 0x03, 0xF1, 0x00, 17, 11, 0x03, 0x0E, 1, 1, 0x0000, 0x0000, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner2, 0x02C8
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0xF2, 0x00, 6, 9, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_082236EB, 0x02C9
+	semantic_object_event 0x04, 0xF2, 0x00, 6, 9, 0x03, 0x01, 1, 1, 0x0000, 0x0000, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner3, 0x02C9
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0xF3, 0x00, 8, 13, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_082236F8, 0x02CA
+	semantic_object_event 0x05, 0xF3, 0x00, 8, 13, 0x03, 0x01, 1, 1, 0x0000, 0x0000, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner4, 0x02CA
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0xF4, 0x00, 10, 11, 0x03, 0x07, 1, 1, 0x0000, 0x0000, EventScript_JP_08223705, 0x02CB
+	semantic_object_event 0x06, 0xF4, 0x00, 10, 11, 0x03, 0x07, 1, 1, 0x0000, 0x0000, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner5, 0x02CB
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0xF5, 0x00, 13, 10, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_08223712, 0x02CC
+	semantic_object_event 0x07, 0xF5, 0x00, 13, 10, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner6, 0x02CC
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0xF6, 0x00, 15, 13, 0x03, 0x0F, 1, 1, 0x0000, 0x0000, EventScript_JP_0822371F, 0x0360
+	semantic_object_event 0x08, 0xF6, 0x00, 15, 13, 0x03, 0x0F, 1, 1, 0x0000, 0x0000, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner7, 0x0360
 	@ ObjectEventTemplate 8
-	semantic_object_event 0x09, 0xF7, 0x00, 4, 12, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_0822372C, 0x0361
+	semantic_object_event 0x09, 0xF7, 0x00, 4, 12, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Partner8, 0x0361
 BattleFrontier_BattleTowerMultiPartnerRoom_MapEvents: @ 0x08514668
 	@ struct MapEvents
 	semantic_map_events 9, 0, 0, 0, BattleFrontier_BattleTowerMultiPartnerRoom_ObjectEvents, 0, 0, 0
