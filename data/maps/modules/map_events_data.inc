@@ -11470,17 +11470,17 @@ BattleFrontier_BattleDomeBattleRoom_MapEvents: @ 0x08514A58
 	semantic_map_events 15, 0, 0, 0, BattleFrontier_BattleDomeBattleRoom_ObjectEvents, 0, 0, 0
 BattleFrontier_BattlePalaceLobby_ObjectEvents: @ 0x08514A6C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x15, 0x00, 5, 6, 0x00, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_08229F1C, 0x0000
+	semantic_object_event 0x01, 0x15, 0x00, 5, 6, 0x00, 0x08, 1, 1, 0x0000, 0x0000, BattleFrontier_BattlePalaceLobby_EventScript_SinglesAttendant, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x2C, 0x00, 11, 8, 0x00, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0822A25A, 0x0000
+	semantic_object_event 0x02, 0x2C, 0x00, 11, 8, 0x00, 0x02, 1, 1, 0x0000, 0x0000, BattleFrontier_BattlePalaceLobby_EventScript_BlackBelt, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x27, 0x00, 24, 5, 0x00, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_0822A275, 0x0000
+	semantic_object_event 0x03, 0x27, 0x00, 24, 5, 0x00, 0x08, 1, 1, 0x0000, 0x0000, BattleFrontier_BattlePalaceLobby_EventScript_Maniac, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x21, 0x00, 18, 10, 0x00, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0822A263, 0x0000
+	semantic_object_event 0x04, 0x21, 0x00, 18, 10, 0x00, 0x02, 1, 1, 0x0000, 0x0000, BattleFrontier_BattlePalaceLobby_EventScript_Man, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x2D, 0x00, 2, 10, 0x00, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0822A26C, 0x0000
+	semantic_object_event 0x05, 0x2D, 0x00, 2, 10, 0x00, 0x02, 1, 1, 0x0000, 0x0000, BattleFrontier_BattlePalaceLobby_EventScript_Beauty, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x15, 0x00, 19, 6, 0x00, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_08229F2E, 0x0000
+	semantic_object_event 0x06, 0x15, 0x00, 19, 6, 0x00, 0x08, 1, 1, 0x0000, 0x0000, BattleFrontier_BattlePalaceLobby_EventScript_DoublesAttendant, 0x0000
 BattleFrontier_BattlePalaceLobby_WarpEvents: @ 0x08514AFC
 	@ WarpEvent 0
 	semantic_warp_event 12, 11, 0x00, 0x02, MAP_NUM_BATTLE_FRONTIER_OUTSIDE_EAST, MAP_GROUP_BATTLE_FRONTIER_OUTSIDE_EAST
@@ -11490,11 +11490,11 @@ BattleFrontier_BattlePalaceLobby_WarpEvents: @ 0x08514AFC
 	semantic_warp_event 5, 4, 0x03, 0x00, MAP_NUM_BATTLE_FRONTIER_BATTLE_PALACE_CORRIDOR, MAP_GROUP_BATTLE_FRONTIER_BATTLE_PALACE_CORRIDOR
 BattleFrontier_BattlePalaceLobby_BgEvents: @ 0x08514B14
 	@ BgEvent 0
-	semantic_bg_script_event 2, 7, 0x00, 0x01, EventScript_JP_0822A228
+	semantic_bg_script_event 2, 7, 0x00, 0x01, BattleFrontier_BattlePalaceLobby_EventScript_ShowSinglesResults
 	@ BgEvent 1
-	semantic_bg_script_event 16, 7, 0x00, 0x01, EventScript_JP_0822A241
+	semantic_bg_script_event 16, 7, 0x00, 0x01, BattleFrontier_BattlePalaceLobby_EventScript_ShowDoublesResults
 	@ BgEvent 2
-	semantic_bg_script_event 10, 4, 0x00, 0x00, EventScript_JP_0822A27E
+	semantic_bg_script_event 10, 4, 0x00, 0x00, BattleFrontier_BattlePalaceLobby_EventScript_RulesBoard
 BattleFrontier_BattlePalaceLobby_MapEvents: @ 0x08514B38
 	@ struct MapEvents
 	semantic_map_events 6, 3, 0, 3, BattleFrontier_BattlePalaceLobby_ObjectEvents, BattleFrontier_BattlePalaceLobby_WarpEvents, 0, BattleFrontier_BattlePalaceLobby_BgEvents
