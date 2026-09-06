@@ -311,25 +311,26 @@
 	.4byte gText_MatchCallChampion_Wallace_Intro1
 	.4byte gText_MatchCallChampion_Wallace_Intro2
 	@ pret/pokeemerald-jp direct xref for 0x085F3E94: pokenav_match_call_list.s: CB2_HandleMatchCallInput
-	.globl gPokenavUnk3Data_085F3E94
-gPokenavUnk3Data_085F3E94: @ 0x085F3E94
-	@ analyzed canonical ROM range 0x085F3E94-0x085F3E95
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x2 bytes=2
-	.byte 0x00, 0x02
+	.globl sMatchCallOptionsNoCheckPage
+sMatchCallOptionsNoCheckPage: @ 0x085F3E94
+	@ { MATCH_CALL_OPTION_CALL, MATCH_CALL_OPTION_CANCEL }
+	.byte 0, 2
+	.if (. - sMatchCallOptionsNoCheckPage) != 2
+	.error "sMatchCallOptionsNoCheckPage must retain its original byte length"
+	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085F3E96: pokenav_match_call_list.s: CB2_HandleMatchCallInput
-	.globl gPokenavUnk3Data_085F3E96
-gPokenavUnk3Data_085F3E96: @ 0x085F3E96
-	@ analyzed canonical ROM range 0x085F3E96-0x085F3E98
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x3 bytes=3
-	.byte 0x00, 0x01, 0x02
+	.globl sMatchCallOptionsHasCheckPage
+sMatchCallOptionsHasCheckPage: @ 0x085F3E96
+	@ { MATCH_CALL_OPTION_CALL, MATCH_CALL_OPTION_CHECK, MATCH_CALL_OPTION_CANCEL }
+	.byte 0, 1, 2
+	.if (. - sMatchCallOptionsHasCheckPage) != 3
+	.error "sMatchCallOptionsHasCheckPage must retain its original byte length"
+	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085F3E99: pokenav_match_call_list.s: GetMatchCallMessageText
-	.globl gPokenavUnk3Data_085F3E99
-gPokenavUnk3Data_085F3E99: @ 0x085F3E99
-	@ analyzed canonical ROM range 0x085F3E99-0x085F3EAF
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x17 bytes=23
+	.globl gText_MatchCallCantBeMadeHere
+gText_MatchCallCantBeMadeHere: @ 0x085F3E99
+	@ Match Call message used when the current map type disallows calling.
+	@ JP encoded string through EOS, followed by original alignment bytes.
 	.byte 0x0A, 0x0A, 0x44, 0x1A, 0x00, 0x26, 0x47, 0x41, 0x0D, 0x0A, 0x14, 0x37, 0x00, 0x44, 0x07, 0x15
 	.byte 0x02, 0x26, 0x03, 0x41, 0xFF, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085F3EB0: pokenav_match_call_gfx.s: LoopedTask_OpenMatchCall
