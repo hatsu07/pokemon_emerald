@@ -438,7 +438,13 @@ sMatchCallInfoBoxWindowTemplate: @ 0x085F4180
 	.if (. - sMatchCallInfoBoxWindowTemplate) != 8
 	.error "sMatchCallInfoBoxWindowTemplate must retain its original byte length"
 	.endif
-	.4byte gText_Rom_5CB80C
-	.4byte gText_Rom_5CB811
-	.4byte gText_Rom_5CB817
+	@ Match Call option text pointer table: Call / Check / Cancel.
+	.globl sMatchCallOptionTexts
+sMatchCallOptionTexts: @ 0x085F4188
+	.4byte gText_Call
+	.4byte gText_Check
+	.4byte gText_Cancel6
+	.if (. - sMatchCallOptionTexts) != 0x0C
+	.error "sMatchCallOptionTexts must retain its original byte length"
+	.endif
 	.globl sText_CallingDots

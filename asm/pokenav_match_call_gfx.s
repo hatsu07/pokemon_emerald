@@ -1677,7 +1677,7 @@ _081CB6FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CB70C: .4byte 0x085F4188
+_081CB70C: .4byte sMatchCallOptionTexts
 	thumb_func_end PrintMatchCallSelectionOptions
 
 	thumb_func_start ShowOptionsCursor
@@ -3154,8 +3154,8 @@ LoadPokenavRegionMapGfx: @ 0x081CC170
 _081CC21C: .4byte 0x01000400
 _081CC220: .4byte gPokenavUnk4Data_085F4D34
 _081CC224: .4byte sRegionMapCityZoomTiles_Gfx
-_081CC228: .4byte gPokenavUnk4Data_085F4208
-_081CC22C: .4byte gPokenavUnk4Data_085F4228
+_081CC228: .4byte sMapSecInfoWindow_Pal
+_081CC22C: .4byte gRegionMapCityZoomTiles_Pal
 _081CC230: .4byte 0xFFFFA000
 _081CC234:
 	movs r0, #1

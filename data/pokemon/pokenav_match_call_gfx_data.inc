@@ -67,23 +67,22 @@ sTrainerPicSpriteTemplate: @ 0x085F41F0
 	.if (. - sTrainerPicSpriteTemplate) != 0x18
 	.error "sTrainerPicSpriteTemplate must retain its original byte length"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085F4208: pokenav_match_call_gfx.s: LoadPokenavRegionMapGfx
-	.globl gPokenavUnk4Data_085F4208
-gPokenavUnk4Data_085F4208: @ 0x085F4208
-	@ analyzed canonical ROM range 0x085F4208-0x085F4227
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x20 entries=16
+	@ Pokenav Region Map section-info window palette; 16 colors.
+	.globl sMapSecInfoWindow_Pal
+sMapSecInfoWindow_Pal: @ 0x085F4208
 	.2byte 0x0000, 0x7FFF, 0x0000, 0x6B5A, 0x0000, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085F4228: pokenav_match_call_gfx.s: LoadPokenavRegionMapGfx
-	.globl gPokenavUnk4Data_085F4228
-gPokenavUnk4Data_085F4228:
-	.globl gPokenavUnk4Data_085F4228
-	@ analyzed canonical ROM range 0x085F4228-0x085F4247
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x20 bytes=32
-	.byte 0x00, 0x00, 0x00, 0x00, 0x1F, 0x02, 0x1F, 0x21, 0x70, 0x7A, 0x42, 0x7C, 0x32, 0x4A, 0xFF, 0x7F
-	.byte 0x00, 0x03, 0x16, 0x36, 0x1B, 0x70, 0xF3, 0x7F, 0x9C, 0x73, 0x8E, 0x14, 0x08, 0x26, 0x19, 0x2A
+	.if (. - sMapSecInfoWindow_Pal) != 0x20
+	.error "sMapSecInfoWindow_Pal must retain its original byte length"
+	.endif
+	@ Pokenav Region Map city-zoom tile palette; 16 colors.
+	.globl gRegionMapCityZoomTiles_Pal
+gRegionMapCityZoomTiles_Pal: @ 0x085F4228
+	.2byte 0x0000, 0x0000, 0x021F, 0x211F, 0x7A70, 0x7C42, 0x4A32, 0x7FFF
+	.2byte 0x0300, 0x3616, 0x701B, 0x7FF3, 0x739C, 0x148E, 0x2608, 0x2A19
+	.if (. - gRegionMapCityZoomTiles_Pal) != 0x20
+	.error "gRegionMapCityZoomTiles_Pal must retain its original byte length"
+	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085F4248: pokenav_match_call_gfx.s: LoadPokenavRegionMapGfx
 .globl sRegionMapCityZoomTiles_Gfx
 sRegionMapCityZoomTiles_Gfx: @ 0x085F4248
@@ -204,7 +203,7 @@ gPokenavUnk4Data_085F4D1C: @ 0x085F4D1C
 	.2byte 0x0800
 	.2byte 6
 	@ Resolved pointer table; original ROM range 0x5F4D24..0x5F4D33.
-	.4byte gPokenavUnk4Data_085F4228
+	.4byte gRegionMapCityZoomTiles_Pal
 	.4byte TYPE_WATER
 	@ ANALYSIS: ZERO_PADDING size=0x8
 	.space 0x8, 0
