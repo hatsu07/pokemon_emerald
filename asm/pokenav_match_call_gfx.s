@@ -167,11 +167,11 @@ _081CAAEC: @ jump table
 	movs r0, #2
 	b _081CABBC
 	.align 2, 0
-_081CAB64: .4byte gPokenavUnk4Data_085F412C
+_081CAB64: .4byte sMatchCallBgTemplates
 _081CAB68: .4byte sMatchCallUI_Gfx
 _081CAB6C: .4byte 0x00001024
 _081CAB70: .4byte sMatchCallUI_Tilemap
-_081CAB74: .4byte gPokenavUnk4Data_085F3EB0
+_081CAB74: .4byte sMatchCallUI_Pal
 .LLoopedTask_OpenMatchCall_Case1:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -208,7 +208,7 @@ _081CABBC:
 	movs r0, #0
 	b _081CACAA
 	.align 2, 0
-_081CABC4: .4byte gPokenavUnk4Data_085F4080
+_081CABC4: .4byte sCallWindow_Pal
 .LLoopedTask_OpenMatchCall_Case2:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -235,8 +235,8 @@ _081CABC4: .4byte gPokenavUnk4Data_085F4080
 	b _081CACAA
 	.align 2, 0
 _081CAC00: .4byte sMatchCallPokeball_Gfx
-_081CAC04: .4byte gPokenavUnk4Data_085F40A0
-_081CAC08: .4byte gPokenavUnk4Data_085F40C0
+_081CAC04: .4byte sListWindow_Pal
+_081CAC08: .4byte sMatchCallPokeball_Pal
 .LLoopedTask_OpenMatchCall_Case3:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -1220,7 +1220,7 @@ CreateMatchCallList: @ 0x081CB32C
 	.align 2, 0
 _081CB37C: .4byte 0x081CA7F5
 _081CB380: .4byte 0x081CB45D
-_081CB384: .4byte gPokenavUnk4Data_085F4134
+_081CB384: .4byte sMatchCallBgTemplates + 8
 _081CB388: .4byte 0x081CB3D5
 	thumb_func_end CreateMatchCallList
 
@@ -1322,7 +1322,7 @@ _081CB438:
 	.align 2, 0
 _081CB440: .4byte 0x03005B68
 _081CB444: .4byte 0x082FA8CC
-_081CB448: .4byte gPokenavUnk4Data_085F40C0
+_081CB448: .4byte sMatchCallPokeball_Pal
 _081CB44C: .4byte 0x02037454
 _081CB450: .4byte 0x02037C74
 _081CB454: .4byte 0x02037854

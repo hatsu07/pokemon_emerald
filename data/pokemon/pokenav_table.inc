@@ -334,11 +334,9 @@ gText_MatchCallCantBeMadeHere: @ 0x085F3E99
 	.byte 0x0A, 0x0A, 0x44, 0x1A, 0x00, 0x26, 0x47, 0x41, 0x0D, 0x0A, 0x14, 0x37, 0x00, 0x44, 0x07, 0x15
 	.byte 0x02, 0x26, 0x03, 0x41, 0xFF, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085F3EB0: pokenav_match_call_gfx.s: LoopedTask_OpenMatchCall
-	.globl gPokenavUnk4Data_085F3EB0
-gPokenavUnk4Data_085F3EB0: @ 0x085F3EB0
-	@ analyzed canonical ROM range 0x085F3EB0-0x085F3ECF
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x20 entries=16
+	.globl sMatchCallUI_Pal
+sMatchCallUI_Pal: @ 0x085F3EB0
+	@ Match Call main UI palette; 16 colors loaded to BG palette bank 2.
 	.2byte 0x0300, 0x3F1E, 0x7FFF, 0x3DCD, 0x0000, 0x39B7, 0x2506, 0x53BF
 	.2byte 0x3EB8, 0x4ED7, 0x6318, 0x7FFF, 0x0000, 0x0000, 0x0000, 0x0000
 	@ semantic exact asset for 0x085F3ED0: sMatchCallUI_Gfx
@@ -364,27 +362,22 @@ sMatchCallUI_Tilemap: @ 0x085F3F74
 sOptionsCursor_Gfx: @ 0x085F4058
 	.incbin "build/graphics/pokenav/match_call/options_cursor_rom_exact.4bpp.lz"
 	@ pret/pokeemerald-jp direct xref for 0x085F4080: pokenav_match_call_gfx.s: LoopedTask_OpenMatchCall
-	.globl gPokenavUnk4Data_085F4080
-gPokenavUnk4Data_085F4080: @ 0x085F4080
-	@ analyzed canonical ROM range 0x085F4080-0x085F409F
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x20 entries=16
+	.globl sCallWindow_Pal
+sCallWindow_Pal: @ 0x085F4080
+	@ Match Call call-window palette; 16 colors loaded to BG palette bank 1.
 	.2byte 0x0000, 0x7FFE, 0x0442, 0x737B, 0x001F, 0x001C, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085F40A0: pokenav_match_call_gfx.s: LoopedTask_OpenMatchCall
-	.globl gPokenavUnk4Data_085F40A0
-gPokenavUnk4Data_085F40A0: @ 0x085F40A0
-	@ analyzed canonical ROM range 0x085F40A0-0x085F40BF
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x20 entries=16
+	.globl sListWindow_Pal
+sListWindow_Pal: @ 0x085F40A0
+	@ Match Call list-window palette; 16 colors loaded to BG palette bank 3.
 	.2byte 0x0300, 0x3F1E, 0x7FFF, 0x3DCD, 0x093F, 0x0428, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085F40C0: pokenav_match_call_gfx.s: LoopedTask_OpenMatchCall, Task_FlashPokeballIcons
-	.globl gPokenavUnk4Data_085F40C0
-gPokenavUnk4Data_085F40C0: @ 0x085F40C0
-	@ analyzed canonical ROM range 0x085F40C0-0x085F40FF
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x40 entries=32
+	.globl sMatchCallPokeball_Pal
+sMatchCallPokeball_Pal: @ 0x085F40C0
+	@ Match Call rematch Pokeball palette; two 16-color banks.
+	@ Bank 0 is loaded to BG palette bank 5; bank 1 is the flashing blend target.
 	.2byte 0x0300, 0x3F1E, 0x7FFF, 0x3DCD, 0x0000, 0x21B7, 0x2506, 0x4F7F
 	.2byte 0x2A16, 0x3637, 0x6318, 0x7FFF, 0x0000, 0x0000, 0x0000, 0x093F
 	.2byte 0x0300, 0x3F1E, 0x7FFF, 0x3DCD, 0x0000, 0x21B7, 0x2506, 0x4F7F
@@ -396,20 +389,15 @@ sMatchCallPokeball_Gfx:
 	.if (. - sMatchCallPokeball_Gfx) != 0x2C
 	.error "sMatchCallPokeball_Gfx compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085F412C: pokenav_match_call_gfx.s: LoopedTask_OpenMatchCall
-	.globl gPokenavUnk4Data_085F412C
-gPokenavUnk4Data_085F412C: @ 0x085F412C
-	@ analyzed canonical ROM range 0x085F412C-0x085F4133
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x8 entries=4
-	.2byte 0x11FD, 0x0000, 0x206A, 0x0020
-	@ pret/pokeemerald-jp direct xref for 0x085F4134: pokenav_match_call_gfx.s: CreateMatchCallList
-	.globl gPokenavUnk4Data_085F4134
-gPokenavUnk4Data_085F4134: @ 0x085F4134
-	@ analyzed canonical ROM range 0x085F4134-0x085F4137
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x4 bytes=4
-	.byte 0x77, 0x30, 0x00, 0x00
+	@ Match Call background templates; three 4-byte struct BgTemplate bitfields.
+	.globl sMatchCallBgTemplates
+sMatchCallBgTemplates: @ 0x085F412C
+	.4byte 0x000011FD @ bg=1, charBase=3, mapBase=0x1F, priority=1
+	.4byte 0x0020206A @ bg=2, charBase=2, mapBase=0x06, priority=2, baseTile=0x80
+	.4byte 0x00003077 @ bg=3, charBase=1, mapBase=0x07, priority=3
+	.if (. - sMatchCallBgTemplates) != 0x0C
+	.error "sMatchCallBgTemplates must retain its original byte length"
+	.endif
 	.4byte NULL
 	.4byte MatchCallListCursorDown
 	.4byte MatchCallListCursorUp
