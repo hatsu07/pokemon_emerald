@@ -354,9 +354,17 @@ sMatchCallUI_Tilemap: @ 0x085F3F74
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 2 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/pokenav/match_call/ui_rom_exact.tilemap.lz"
-	.byte 0x00, 0x00, 0x00, 0x12, 0x53, 0x06, 0x25, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.byte 0x00
+	.byte 0x00 @ alignment after compressed Match Call UI tilemap
+
+	@ Match Call options-cursor palette; 16 colors.
+	.globl sOptionsCursor_Pal
+sOptionsCursor_Pal: @ 0x085F4038
+	.2byte 0x0000, 0x5312, 0x2506, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
+	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
+	.if (. - sOptionsCursor_Pal) != 0x20
+	.error "sOptionsCursor_Pal must retain its original byte length"
+	.endif
+
 	@ semantic exact asset for 0x085F4058: Match Call options cursor graphics
 	.globl sOptionsCursor_Gfx
 sOptionsCursor_Gfx: @ 0x085F4058

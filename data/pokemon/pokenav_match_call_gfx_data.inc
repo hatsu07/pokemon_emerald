@@ -25,34 +25,48 @@ sOptionsCursorSpriteSheets: @ 0x085F41B0
 	.if (. - sOptionsCursorSpriteSheets) != 8
 	.error "sOptionsCursorSpriteSheets must retain its original byte length"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085F41B8: pokenav_match_call_gfx.s: AllocMatchCallSprites
-	.globl gPokenavUnk4Data_085F41B8
-gPokenavUnk4Data_085F41B8: @ 0x085F41B8
-	@ analyzed canonical ROM range 0x085F41B8-0x085F41CF
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x18 entries=12
-	.2byte 0x4038, 0x085F, 0x000C, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
+	@ Match Call options-cursor SpritePalette[2].
+	.globl sOptionsCursorSpritePalettes
+sOptionsCursorSpritePalettes: @ 0x085F41B8
+	.4byte sOptionsCursor_Pal
+	.2byte 12, 0
+	.4byte 0
+	.2byte 0, 0
+	.if (. - sOptionsCursorSpritePalettes) != 0x10
+	.error "sOptionsCursorSpritePalettes must retain its original byte length"
+	.endif
+
+	@ Match Call options-cursor OamData: 8x16, priority 1.
+	.globl sOptionsCursorOamData
+sOptionsCursorOamData: @ 0x085F41C8
 	.2byte 0x8000, 0x0000, 0x0400, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085F41D0: pokenav_match_call_gfx.s: CreateOptionsCursorSprite
-	.globl gPokenavUnk4Data_085F41D0
-gPokenavUnk4Data_085F41D0: @ 0x085F41D0
-	@ analyzed canonical ROM range 0x085F41D0-0x085F41EF
-	@ pointer/nullable table
-	.4byte 0x000C0007 @ +0x0
-	.4byte gPokenavUnk4Data_085F41B8 + 0x10 @ +0x4
-	.4byte gDummySpriteAnimTable @ +0x8
-	@ ANALYSIS: ZERO_PADDING size=0x4
-	.space 0x4, 0
-	.4byte gDummySpriteAffineAnimTable @ +0x10
-	.4byte SpriteCB_OptionsCursor @ +0x14
-	.4byte 0xC0000000 @ +0x18
-	.4byte 0x00000400 @ +0x1C
-	@ pret/pokeemerald-jp direct xref for 0x085F41F0: pokenav_match_call_gfx.s: CreateMatchCallTrainerPicSprite
-	.globl gPokenavUnk4Data_085F41F0
-gPokenavUnk4Data_085F41F0: @ 0x085F41F0
-	@ analyzed canonical ROM range 0x085F41F0-0x085F4207
-sSpriteTemplate_085F41F0: @ 0x085F41F0
-	rodata_sprite_template 0x0008, 0x000D, 0x085F41E8, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+	.if (. - sOptionsCursorOamData) != 0x08
+	.error "sOptionsCursorOamData must retain its original byte length"
+	.endif
+
+	@ Match Call options-cursor SpriteTemplate.
+	.globl sOptionsCursorSpriteTemplate
+sOptionsCursorSpriteTemplate: @ 0x085F41D0
+	rodata_sprite_template 0x0007, 0x000C, sOptionsCursorOamData, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_OptionsCursor
+	.if (. - sOptionsCursorSpriteTemplate) != 0x18
+	.error "sOptionsCursorSpriteTemplate must retain its original byte length"
+	.endif
+
+	@ Match Call trainer-picture OamData: 64x64, priority 1.
+	.globl sTrainerPicOamData
+sTrainerPicOamData: @ 0x085F41E8
+	.2byte 0x0000, 0xC000, 0x0400, 0x0000
+	.if (. - sTrainerPicOamData) != 0x08
+	.error "sTrainerPicOamData must retain its original byte length"
+	.endif
+
+	@ Match Call trainer-picture SpriteTemplate.
+	.globl sTrainerPicSpriteTemplate
+sTrainerPicSpriteTemplate: @ 0x085F41F0
+	rodata_sprite_template 0x0008, 0x000D, sTrainerPicOamData, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+	.if (. - sTrainerPicSpriteTemplate) != 0x18
+	.error "sTrainerPicSpriteTemplate must retain its original byte length"
+	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085F4208: pokenav_match_call_gfx.s: LoadPokenavRegionMapGfx
 	.globl gPokenavUnk4Data_085F4208
 gPokenavUnk4Data_085F4208: @ 0x085F4208

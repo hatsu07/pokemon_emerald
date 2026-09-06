@@ -2070,7 +2070,7 @@ _081CB978:
 	bx r0
 	.align 2, 0
 _081CB9EC: .4byte sOptionsCursorSpriteSheets
-_081CB9F0: .4byte gPokenavUnk4Data_085F41B8
+_081CB9F0: .4byte sOptionsCursorSpritePalettes
 _081CB9F4: .4byte 0x00001828
 _081CB9F8: .4byte 0xFFFF0000
 _081CB9FC: .4byte 0x0000FFFF
@@ -2136,7 +2136,7 @@ _081CBA74:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CBA7C: .4byte gPokenavUnk4Data_085F41D0
+_081CBA7C: .4byte sOptionsCursorSpriteTemplate
 _081CBA80: .4byte 0x020205AC
 	thumb_func_end CreateOptionsCursorSprite
 
@@ -2203,7 +2203,7 @@ CreateMatchCallTrainerPicSprite: @ 0x081CBAC4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CBAE8: .4byte gPokenavUnk4Data_085F41F0
+_081CBAE8: .4byte sTrainerPicSpriteTemplate
 _081CBAEC: .4byte 0x020205AC
 	thumb_func_end CreateMatchCallTrainerPicSprite
 
