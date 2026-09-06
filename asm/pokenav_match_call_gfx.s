@@ -3048,8 +3048,8 @@ _081CC11A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CC138: .4byte gPokenavUnk4Data_085F4D1C
-_081CC13C: .4byte 0x085F4D24
+_081CC138: .4byte sCityZoomTextSpriteSheet
+_081CC13C: .4byte sCityZoomTilesSpritePalette
 	thumb_func_end LoadCityZoomViewGfx
 
 	thumb_func_start FreeCityZoomViewGfx
@@ -3152,7 +3152,7 @@ LoadPokenavRegionMapGfx: @ 0x081CC170
 	b _081CC23E
 	.align 2, 0
 _081CC21C: .4byte 0x01000400
-_081CC220: .4byte gPokenavUnk4Data_085F4D34
+_081CC220: .4byte sMapSecInfoWindowTemplate
 _081CC224: .4byte sRegionMapCityZoomTiles_Gfx
 _081CC228: .4byte sMapSecInfoWindow_Pal
 _081CC22C: .4byte gRegionMapCityZoomTiles_Pal

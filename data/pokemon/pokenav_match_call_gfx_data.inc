@@ -192,28 +192,34 @@ gPokenavUnk4Data_085F4CFC: @ 0x085F4CFC
 	.4byte LoopedTask_RegionMapZoomOut
 	.4byte LoopedTask_RegionMapZoomIn
 	.4byte LoopedTask_ExitRegionMap
-	@ pret/pokeemerald-jp direct xref for 0x085F4D1C: pokenav_match_call_gfx.s: LoadCityZoomViewGfx
-	.globl gPokenavUnk4Data_085F4D1C
-gPokenavUnk4Data_085F4D1C: @ 0x085F4D1C
-	@ analyzed canonical ROM range 0x085F4D1C-0x085F4D23
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x8 bytes=8
-	@ CompressedSpriteSheet: city zoom text gfx, size 0x800, tag 6
+	@ Pokenav Region Map city-zoom text CompressedSpriteSheet[1].
+	.globl sCityZoomTextSpriteSheet
+sCityZoomTextSpriteSheet: @ 0x085F4D1C
 	.4byte gRegionMapCityZoomText_Gfx
-	.2byte 0x0800
-	.2byte 6
-	@ Resolved pointer table; original ROM range 0x5F4D24..0x5F4D33.
+	.2byte 0x0800, 6
+	.if (. - sCityZoomTextSpriteSheet) != 0x08
+	.error "sCityZoomTextSpriteSheet must retain its original byte length"
+	.endif
+
+	@ Pokenav Region Map city-zoom tile SpritePalette[2].
+	.globl sCityZoomTilesSpritePalette
+sCityZoomTilesSpritePalette: @ 0x085F4D24
 	.4byte gRegionMapCityZoomTiles_Pal
-	.4byte TYPE_WATER
-	@ ANALYSIS: ZERO_PADDING size=0x8
-	.space 0x8, 0
-	@ pret/pokeemerald-jp direct xref for 0x085F4D34: pokenav_match_call_gfx.s: LoadPokenavRegionMapGfx
-	.globl gPokenavUnk4Data_085F4D34
-gPokenavUnk4Data_085F4D34: @ 0x085F4D34
-	@ analyzed canonical ROM range 0x085F4D34-0x085F4D3B
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x8 entries=4
-	.2byte 0x1101, 0x0C04, 0x010D, 0x004C
+	.2byte 11, 0
+	.4byte 0
+	.2byte 0, 0
+	.if (. - sCityZoomTilesSpritePalette) != 0x10
+	.error "sCityZoomTilesSpritePalette must retain its original byte length"
+	.endif
+
+	@ Pokenav Region Map section-info WindowTemplate.
+	.globl sMapSecInfoWindowTemplate
+sMapSecInfoWindowTemplate: @ 0x085F4D34
+	.byte 1, 17, 4, 12, 13, 1
+	.2byte 0x4C
+	.if (. - sMapSecInfoWindowTemplate) != 0x08
+	.error "sMapSecInfoWindowTemplate must retain its original byte length"
+	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085F4D3C: pokenav_match_call_gfx.s: LoopedTask_DecompressCityMaps, DrawCityMap
 	.globl gPokenavUnk4Data_085F4D3C
 gPokenavUnk4Data_085F4D3C: @ 0x085F4D3C
