@@ -635,51 +635,51 @@ BattleFrontier_BattlePyramidLobby_Text_ExplainBagRules: @ 0x0822D46E
 gMapScriptDispatch_BattleFrontier_BattlePyramidFloor_OnResume_OnFrame_OnTransition: @ 0x0822D4FC
 	@ map script dispatch table
 	.byte 0x05
-	.4byte EventScript_JP_0822D56B
+	.4byte BattleFrontier_BattlePyramidFloor_OnResume
 	.byte 0x02
 	.4byte gMapScriptConditionTable_BattleFrontier_BattlePyramidFloor_OnFrame
 	.byte 0x03
-	.4byte EventScript_JP_0822D693
+	.4byte BattleFrontier_BattlePyramidFloor_OnTransition
 	.byte 0
 gMapScriptConditionTable_BattleFrontier_BattlePyramidFloor_OnFrame: @ 0x0822D50C
 	@ conditional map script table
 	.2byte 0x400D, 0x0001
-	.4byte EventScript_JP_0822D526
+	.4byte BattleFrontier_BattlePyramidFloor_EventScript_UpdateLight
 	.2byte 0x400E, 0x0000
-	.4byte EventScript_JP_0822D561
+	.4byte BattleFrontier_BattlePyramidFloor_EventScript_PlayPyramidMusic
 	.2byte 0x400F, 0x0001
-	.4byte EventScript_JP_0822D558
+	.4byte BattleFrontier_BattlePyramidFloor_EventScript_ShowMapName
 	.2byte 0
-EventScript_JP_0822D526: @ 0x0822D526
+BattleFrontier_BattlePyramidFloor_EventScript_UpdateLight: @ 0x0822D526
 	lockall
 	setvar 0x8004, 0x000D
 	setvar 0x8005, 0x0004
 	setvar 0x8006, 0x0001
 	setvar 0x8007, 0x0037
 	setvar 0x800D, 0x0000
-EventScript_JP_0822D540: @ 0x0822D540
+BattleFrontier_BattlePyramidFloor_EventScript_UpdateLightLoop: @ 0x0822D540
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special CallBattlePyramidFunction
 	delay 0x0002
 	compare_var_to_value 0x800D, 0x0002
-	goto_if 0x05, EventScript_JP_0822D540
+	goto_if 0x05, BattleFrontier_BattlePyramidFloor_EventScript_UpdateLightLoop
 	setvar 0x400D, 0x0000
 	releaseall
 	end
-EventScript_JP_0822D558: @ 0x0822D558
+BattleFrontier_BattlePyramidFloor_EventScript_ShowMapName: @ 0x0822D558
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special ShowMapNamePopup
 	setvar 0x400F, 0x0000
 	end
-EventScript_JP_0822D561: @ 0x0822D561
+BattleFrontier_BattlePyramidFloor_EventScript_PlayPyramidMusic: @ 0x0822D561
 	playbgm 0x01CD, 0x00
 	setvar 0x400E, 0x0001
 	end
-EventScript_JP_0822D56B: @ 0x0822D56B
+BattleFrontier_BattlePyramidFloor_OnResume: @ 0x0822D56B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x000F
@@ -690,21 +690,21 @@ EventScript_JP_0822D56B: @ 0x0822D56B
 	special CallFrontierUtilFunc
 	copyvar 0x8000, 0x4000
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_0822D656
+	goto_if 0x01, BattleFrontier_BattlePyramidFloor_EventScript_ReadyChallenge
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0822D62F
+	goto_if 0x01, BattleFrontier_BattlePyramid_EventScript_WarpToLobby
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_0822D656
+	goto_if 0x01, BattleFrontier_BattlePyramidFloor_EventScript_ReadyChallenge
 	setvar 0x8004, 0x0001
 	setvar 0x8005, 0x0005
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x800D, 0x0004
-	goto_if 0x01, EventScript_JP_0822D602
+	goto_if 0x01, BattleFrontier_BattlePyramidFloor_EventScript_ResetParty
 	compare_var_to_value 0x800D, 0x0005
-	goto_if 0x01, EventScript_JP_0822D602
+	goto_if 0x01, BattleFrontier_BattlePyramidFloor_EventScript_ResetParty
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0822D602
+	goto_if 0x01, BattleFrontier_BattlePyramidFloor_EventScript_ResetParty
 	compare_var_to_value 0x800D, 0x0002
 	goto_if 0x01, BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost
 	compare_var_to_value 0x800D, 0x0003
@@ -716,7 +716,7 @@ EventScript_JP_0822D56B: @ 0x0822D56B
 	@ event command: special
 	special CallFrontierUtilFunc
 	setvar 0x400D, 0x0001
-EventScript_JP_0822D602: @ 0x0822D602
+BattleFrontier_BattlePyramidFloor_EventScript_ResetParty: @ 0x0822D602
 	setvar 0x8004, 0x0011
 	@ event command: special
 	special CallBattlePyramidFunction
@@ -735,7 +735,7 @@ BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost: @ 0x0822D60B
 	setvar 0x8006, 0x00FF
 	@ event command: special
 	special CallBattlePyramidFunction
-EventScript_JP_0822D62F: @ 0x0822D62F
+BattleFrontier_BattlePyramid_EventScript_WarpToLobby: @ 0x0822D62F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x000D
@@ -751,7 +751,7 @@ EventScript_JP_0822D62F: @ 0x0822D62F
 	@ event command: warpsilent
 	warpsilent MAP_ID_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY, 0xFF, 0x0007, 0x000D
 	.byte 0x27, 0x02
-EventScript_JP_0822D656: @ 0x0822D656
+BattleFrontier_BattlePyramidFloor_EventScript_ReadyChallenge: @ 0x0822D656
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0003
@@ -774,11 +774,11 @@ EventScript_JP_0822D656: @ 0x0822D656
 	special CallFrontierUtilFunc
 	setvar 0x400F, 0x0001
 	end
-EventScript_JP_0822D693: @ 0x0822D693
-	call EventScript_JP_0822D69E
+BattleFrontier_BattlePyramidFloor_OnTransition: @ 0x0822D693
+	call BattleFrontier_BattlePyramidFloor_EventScript_SetLightRadius
 	setvar 0x400F, 0x0001
 	end
-EventScript_JP_0822D69E: @ 0x0822D69E
+BattleFrontier_BattlePyramidFloor_EventScript_SetLightRadius: @ 0x0822D69E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x000D
