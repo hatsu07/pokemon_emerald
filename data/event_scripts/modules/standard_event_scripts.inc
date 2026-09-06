@@ -1467,9 +1467,9 @@ RusturfTunnel_EventScript_RemoveObstacles_08243299:
 RusturfTunnel_Movement_082432D1: @ 0x082432D1
 	.byte 0x09, 0xFE
 	compare_var_to_value 0x800C, 0x0001
-	call_if 0x01, EventScript_JP_082227BE
+	call_if 0x01, Ferry_EventScript_DepartIslandSouth
 	compare_var_to_value 0x800C, 0x0003
-	call_if 0x01, EventScript_JP_082227C9
+	call_if 0x01, Ferry_EventScript_DepartIslandWest
 	delay 0x001E
 	hideobjectat 0x00FF, 0x0000
 	call 0x08243265

@@ -174,13 +174,13 @@ BattleFrontier_BattleTowerBattleRoom_Text_WishICouldBattleYouAgain: @ 0x08222729
 gMapScriptDispatch_SouthernIsland_Exterior_OnTransition: @ 0x08222765
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_0822276B
+	.4byte SouthernIsland_Exterior_OnTransition
 	.byte 0
-EventScript_JP_0822276B: @ 0x0822276B
+SouthernIsland_Exterior_OnTransition: @ 0x0822276B
 	setflag 0x08A9
 	end
-.globl EventScript_JP_0822276F
-EventScript_JP_0822276F: @ 0x0822276F
+.globl SouthernIsland_Exterior_EventScript_Sailor
+SouthernIsland_Exterior_EventScript_Sailor: @ 0x0822276F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -188,7 +188,7 @@ EventScript_JP_0822276F: @ 0x0822276F
 	loadword 0x00, EventTicket_Text_SouthernIslandSailBack
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082227B4
+	goto_if 0x01, SouthernIsland_Exterior_EventScript_AsYouLike
 	loadword 0x00, EventTicket_Text_SailHome
 	callstd 0x04
 	closemessage
@@ -204,53 +204,53 @@ EventScript_JP_0822276F: @ 0x0822276F
 	@ event command: warp
 	warp MAP_ID_LILYCOVE_CITY_HARBOR, 0xFF, 0x0008, 0x000B
 	.byte 0x27, 0x6C, 0x02
-EventScript_JP_082227B4: @ 0x082227B4
+SouthernIsland_Exterior_EventScript_AsYouLike: @ 0x082227B4
 	loadword 0x00, EventTicket_Text_AsYouLike
 	callstd 0x04
 	release
 	end
-EventScript_JP_082227BE: @ 0x082227BE
+Ferry_EventScript_DepartIslandSouth: @ 0x082227BE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, BattleFrontier_BattleTowerBattleRoom_Movement_WalkDown
+	applymovement 0x00FF, Ferry_Movement_DepartIslandBoardSouth
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_082227C9: @ 0x082227C9
+Ferry_EventScript_DepartIslandWest: @ 0x082227C9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, BattleFrontier_BattleTowerBattleRoom_Movement_WalkLeft_WalkInPlaceFastestDown
+	applymovement 0x00FF, Ferry_Movement_DepartIslandBoardWest
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-BattleFrontier_BattleTowerBattleRoom_Movement_WalkDown: @ 0x082227D4
+Ferry_Movement_DepartIslandBoardSouth: @ 0x082227D4
 	@ object movement sequence
 	walk_down
 	step_end
-BattleFrontier_BattleTowerBattleRoom_Movement_WalkLeft_WalkInPlaceFastestDown: @ 0x082227D6
+Ferry_Movement_DepartIslandBoardWest: @ 0x082227D6
 	@ object movement sequence
 	walk_left
 	walk_in_place_fastest_down
 	step_end
-.globl EventScript_JP_082227D9
-EventScript_JP_082227D9: @ 0x082227D9
+.globl SouthernIsland_Exterior_EventScript_Sign
+SouthernIsland_Exterior_EventScript_Sign: @ 0x082227D9
 	loadword 0x00, SouthernIsland_Exterior_Text_Sign
 	callstd 0x03
 	end
 gMapScriptDispatch_SouthernIsland_Interior_OnResume_OnTransition: @ 0x082227E2
 	@ map script dispatch table
 	.byte 0x05
-	.4byte EventScript_JP_082227ED
+	.4byte SouthernIsland_Interior_OnResume
 	.byte 0x03
-	.4byte EventScript_JP_0822280B
+	.4byte SouthernIsland_Interior_OnTransition
 	.byte 0
-EventScript_JP_082227ED: @ 0x082227ED
+SouthernIsland_Interior_OnResume: @ 0x082227ED
 	checkflag 0x08C1
-	call_if 0x01, EventScript_JP_082227F7
+	call_if 0x01, SouthernIsland_Interior_EventScript_TryRemoveLati
 	end
-EventScript_JP_082227F7: @ 0x082227F7
+SouthernIsland_Interior_EventScript_TryRemoveLati: @ 0x082227F7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	specialvar_ 0x800D, 0x00B4
@@ -259,59 +259,59 @@ EventScript_JP_082227F7: @ 0x082227F7
 	@ event command: removeobject
 	removeobject 0x0002
 	return
-EventScript_JP_0822280B: @ 0x0822280B
+SouthernIsland_Interior_OnTransition: @ 0x0822280B
 	compare_var_to_value 0x40D5, 0x0000
-	call_if 0x01, EventScript_JP_08222827
+	call_if 0x01, SouthernIsland_Interior_EventScript_SetUpLatios
 	compare_var_to_value 0x40D5, 0x0000
-	call_if 0x05, EventScript_JP_08222832
-	call EventScript_JP_0822283D
+	call_if 0x05, SouthernIsland_Interior_EventScript_SetUpLatias
+	call SouthernIsland_Interior_EventScript_SetUpPlayerGfx
 	end
-EventScript_JP_08222827: @ 0x08222827
+SouthernIsland_Interior_EventScript_SetUpLatios: @ 0x08222827
 	setvar 0x4011, 0x00BC
 	setvar 0x4004, 0x0198
 	return
-EventScript_JP_08222832: @ 0x08222832
+SouthernIsland_Interior_EventScript_SetUpLatias: @ 0x08222832
 	setvar 0x4011, 0x00BB
 	setvar 0x4004, 0x0197
 	return
-EventScript_JP_0822283D: @ 0x0822283D
+SouthernIsland_Interior_EventScript_SetUpPlayerGfx: @ 0x0822283D
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08222855
+	goto_if 0x01, SouthernIsland_Interior_EventScript_SetBrendanGfx
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0822285B
+	goto_if 0x01, SouthernIsland_Interior_EventScript_SetMayGfx
 	end
-EventScript_JP_08222855: @ 0x08222855
+SouthernIsland_Interior_EventScript_SetBrendanGfx: @ 0x08222855
 	setvar 0x4010, 0x0064
 	return
-EventScript_JP_0822285B: @ 0x0822285B
+SouthernIsland_Interior_EventScript_SetMayGfx: @ 0x0822285B
 	setvar 0x4010, 0x0069
 	return
-.globl EventScript_JP_08222861
-EventScript_JP_08222861: @ 0x08222861
+.globl SouthernIsland_Interior_EventScript_TryLatiEncounter
+SouthernIsland_Interior_EventScript_TryLatiEncounter: @ 0x08222861
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	setvar 0x8008, 0x000C
-	goto EventScript_JP_0822286D
+	goto SouthernIsland_Interior_EventScript_Lati
 	.byte 0x02
-EventScript_JP_0822286D: @ 0x0822286D
+SouthernIsland_Interior_EventScript_Lati: @ 0x0822286D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkflag 0x0002
-	goto_if 0x01, EventScript_JP_08222937
+	goto_if 0x01, SouthernIsland_Interior_EventScript_Sign
 	checkflag 0x01C8
-	goto_if 0x01, EventScript_JP_08222937
+	goto_if 0x01, SouthernIsland_Interior_EventScript_Sign
 	checkflag 0x01C9
-	goto_if 0x01, EventScript_JP_08222937
+	goto_if 0x01, SouthernIsland_Interior_EventScript_Sign
 	checkflag 0x08B3
-	goto_if 0x00, EventScript_JP_08222937
+	goto_if 0x00, SouthernIsland_Interior_EventScript_Sign
 	setflag 0x00CE
 	setflag 0x0002
 	@ event command: special
 	special SpawnCameraObject
 	@ event command: applymovement
-	applymovement 0x007F, BattleFrontier_BattleTowerBattleRoom_Movement_WalkUpX3
+	applymovement 0x007F, SouthernIsland_Interior_Movement_CameraPanUp
 	@ event command: waitmovement
 	waitmovement 0x0000
 	delay 0x0032
@@ -323,9 +323,9 @@ EventScript_JP_0822286D: @ 0x0822286D
 	addobject 0x0002
 	delay 0x001E
 	@ event command: applymovement
-	applymovement 0x007F, BattleFrontier_BattleTowerBattleRoom_Movement_Delay16X7_WalkDownX3_WalkInPlaceFastestUp
+	applymovement 0x007F, SouthernIsland_Interior_Movement_CameraPanDown
 	@ event command: applymovement
-	applymovement 0x0002, BattleFrontier_BattleTowerBattleRoom_Movement_WalkDownX5_Delay16X2_WalkDownX4
+	applymovement 0x0002, SouthernIsland_Interior_Movement_LatiApproach
 	@ event command: waitmovement
 	waitmovement 0x0000
 	delay 0x0032
@@ -333,9 +333,9 @@ EventScript_JP_0822286D: @ 0x0822286D
 	special RemoveCameraObject
 	setvar 0x800F, 0x0002
 	compare_var_to_value 0x40D5, 0x0000
-	call_if 0x01, EventScript_JP_08222941
+	call_if 0x01, SouthernIsland_Interior_EventScript_SetLatiosBattleVars
 	compare_var_to_value 0x40D5, 0x0000
-	call_if 0x05, EventScript_JP_08222954
+	call_if 0x05, SouthernIsland_Interior_EventScript_SetLatiasBattleVars
 	setflag 0x08C1
 	@ event command: special
 	special BattleSetup_StartLatiBattle
@@ -343,33 +343,33 @@ EventScript_JP_0822286D: @ 0x0822286D
 	clearflag 0x08C1
 	specialvar_ 0x800D, 0x00B4
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0822291E
+	goto_if 0x01, SouthernIsland_Interior_EventScript_LatiDefeated
 	compare_var_to_value 0x800D, 0x0004
-	goto_if 0x01, EventScript_JP_0822292C
+	goto_if 0x01, SouthernIsland_Interior_EventScript_RanFromLati
 	compare_var_to_value 0x800D, 0x0005
-	goto_if 0x01, EventScript_JP_0822292C
+	goto_if 0x01, SouthernIsland_Interior_EventScript_RanFromLati
 	setflag 0x01C9
 	releaseall
 	end
-EventScript_JP_0822291E: @ 0x0822291E
+SouthernIsland_Interior_EventScript_LatiDefeated: @ 0x0822291E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setflag 0x01C8
 	copyvar 0x8004, 0x4004
 	goto 0x082441A0
 	.byte 0x02
-EventScript_JP_0822292C: @ 0x0822292C
+SouthernIsland_Interior_EventScript_RanFromLati: @ 0x0822292C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	copyvar 0x8004, 0x4004
 	goto 0x082441A0
 	.byte 0x02
-EventScript_JP_08222937: @ 0x08222937
+SouthernIsland_Interior_EventScript_Sign: @ 0x08222937
 	loadword 0x00, SouthernIsland_Interior_Text_Sign
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_08222941: @ 0x08222941
+SouthernIsland_Interior_EventScript_SetLatiosBattleVars: @ 0x08222941
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0198
@@ -378,7 +378,7 @@ EventScript_JP_08222941: @ 0x08222941
 	@ event command: special
 	special CreateObedientEnemyMon
 	return
-EventScript_JP_08222954: @ 0x08222954
+SouthernIsland_Interior_EventScript_SetLatiasBattleVars: @ 0x08222954
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0197
@@ -387,13 +387,13 @@ EventScript_JP_08222954: @ 0x08222954
 	@ event command: special
 	special CreateObedientEnemyMon
 	return
-BattleFrontier_BattleTowerBattleRoom_Movement_WalkUpX3: @ 0x08222967
+SouthernIsland_Interior_Movement_CameraPanUp: @ 0x08222967
 	@ object movement sequence
 	walk_up
 	walk_up
 	walk_up
 	step_end
-BattleFrontier_BattleTowerBattleRoom_Movement_Delay16X7_WalkDownX3_WalkInPlaceFastestUp: @ 0x0822296B
+SouthernIsland_Interior_Movement_CameraPanDown: @ 0x0822296B
 	@ object movement sequence
 	delay_16
 	delay_16
@@ -407,7 +407,7 @@ BattleFrontier_BattleTowerBattleRoom_Movement_Delay16X7_WalkDownX3_WalkInPlaceFa
 	walk_down
 	walk_in_place_fastest_up
 	step_end
-BattleFrontier_BattleTowerBattleRoom_Movement_WalkDownX5_Delay16X2_WalkDownX4: @ 0x08222977
+SouthernIsland_Interior_Movement_LatiApproach: @ 0x08222977
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -422,18 +422,18 @@ BattleFrontier_BattleTowerBattleRoom_Movement_WalkDownX5_Delay16X2_WalkDownX4: @
 	walk_down
 	step_end
 	.byte 0x00
-.globl EventScript_JP_08222984
-EventScript_JP_08222984: @ 0x08222984
+.globl SafariZone_RestHouse_EventScript_Youngster
+SafariZone_RestHouse_EventScript_Youngster: @ 0x08222984
 	loadword 0x00, FieldScriptText_262A20
 	callstd 0x02
 	end
-.globl EventScript_JP_0822298D
-EventScript_JP_0822298D: @ 0x0822298D
+.globl SafariZone_RestHouse_EventScript_PsychicM
+SafariZone_RestHouse_EventScript_PsychicM: @ 0x0822298D
 	loadword 0x00, FieldScriptText_262A67
 	callstd 0x02
 	end
-.globl EventScript_JP_08222996
-EventScript_JP_08222996: @ 0x08222996
+.globl SafariZone_RestHouse_EventScript_FatMan
+SafariZone_RestHouse_EventScript_FatMan: @ 0x08222996
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_262AAF
@@ -443,15 +443,15 @@ EventScript_JP_08222996: @ 0x08222996
 gMapScriptDispatch_BattleFrontier_OutsideEast_OnResume_OnTransition: @ 0x082229A1
 	@ map script dispatch table
 	.byte 0x05
-	.4byte EventScript_JP_082229AC
+	.4byte BattleFrontier_OutsideEast_OnResume
 	.byte 0x03
-	.4byte EventScript_JP_082229CA
+	.4byte BattleFrontier_OutsideEast_OnTransition
 	.byte 0
-EventScript_JP_082229AC: @ 0x082229AC
+BattleFrontier_OutsideEast_OnResume: @ 0x082229AC
 	checkflag 0x08C1
-	call_if 0x01, EventScript_JP_082229B6
+	call_if 0x01, BattleFrontier_OutsideEast_EventScript_TryRemoveSudowoodo
 	end
-EventScript_JP_082229B6: @ 0x082229B6
+BattleFrontier_OutsideEast_EventScript_TryRemoveSudowoodo: @ 0x082229B6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	specialvar_ 0x800D, 0x00B4
@@ -460,69 +460,69 @@ EventScript_JP_082229B6: @ 0x082229B6
 	@ event command: removeobject
 	removeobject 0x800F
 	return
-EventScript_JP_082229CA: @ 0x082229CA
+BattleFrontier_OutsideEast_OnTransition: @ 0x082229CA
 	setvar 0x40BC, 0x0000
 	setflag 0x0396
 	checkflag 0x01C6
-	call_if 0x00, EventScript_JP_082229DC
+	call_if 0x00, BattleFrontier_OutsideEast_EventScript_ShowSudowoodo
 	end
-EventScript_JP_082229DC: @ 0x082229DC
+BattleFrontier_OutsideEast_EventScript_ShowSudowoodo: @ 0x082229DC
 	clearflag 0x034A
 	return
-.globl EventScript_JP_082229E0
-EventScript_JP_082229E0: @ 0x082229E0
+.globl BattleFrontier_OutsideEast_EventScript_BattleTowerSign
+BattleFrontier_OutsideEast_EventScript_BattleTowerSign: @ 0x082229E0
 	loadword 0x00, FieldScriptText_222BAD
 	callstd 0x03
 	end
-.globl EventScript_JP_082229E9
-EventScript_JP_082229E9: @ 0x082229E9
+.globl BattleFrontier_OutsideEast_EventScript_BattlePalaceSign
+BattleFrontier_OutsideEast_EventScript_BattlePalaceSign: @ 0x082229E9
 	loadword 0x00, FieldScriptText_222BCC
 	callstd 0x03
 	end
-.globl EventScript_JP_082229F2
-EventScript_JP_082229F2: @ 0x082229F2
+.globl BattleFrontier_OutsideEast_EventScript_BattleArenaSign
+BattleFrontier_OutsideEast_EventScript_BattleArenaSign: @ 0x082229F2
 	loadword 0x00, FieldScriptText_222BE7
 	callstd 0x03
 	end
-.globl EventScript_JP_082229FB
-EventScript_JP_082229FB: @ 0x082229FB
+.globl BattleFrontier_OutsideEast_EventScript_BattlePyramidSign
+BattleFrontier_OutsideEast_EventScript_BattlePyramidSign: @ 0x082229FB
 	loadword 0x00, FieldScriptText_222C04
 	callstd 0x03
 	end
-.globl EventScript_JP_08222A04
-EventScript_JP_08222A04: @ 0x08222A04
+.globl BattleFrontier_OutsideEast_EventScript_NinjaBoy
+BattleFrontier_OutsideEast_EventScript_NinjaBoy: @ 0x08222A04
 	loadword 0x00, BattleFrontier_OutsideEast_Text_BattleTowerFeelsSpecial
 	callstd 0x02
 	end
-.globl EventScript_JP_08222A0D
-EventScript_JP_08222A0D: @ 0x08222A0D
+.globl BattleFrontier_OutsideEast_EventScript_Man1
+BattleFrontier_OutsideEast_EventScript_Man1: @ 0x08222A0D
 	loadword 0x00, BattleFrontier_OutsideEast_Text_ConquerLeagueAndFrontier
 	callstd 0x02
 	end
-.globl EventScript_JP_08222A16
-EventScript_JP_08222A16: @ 0x08222A16
+.globl BattleFrontier_OutsideEast_EventScript_Hiker
+BattleFrontier_OutsideEast_EventScript_Hiker: @ 0x08222A16
 	loadword 0x00, BattleFrontier_OutsideEast_Text_PyramidTooHarsh
 	callstd 0x02
 	end
-.globl EventScript_JP_08222A1F
-EventScript_JP_08222A1F: @ 0x08222A1F
+.globl BattleFrontier_OutsideEast_EventScript_HexManiac
+BattleFrontier_OutsideEast_EventScript_HexManiac: @ 0x08222A1F
 	loadword 0x00, BattleFrontier_OutsideEast_Text_ThriveInDarkness
 	callstd 0x02
 	end
-.globl EventScript_JP_08222A28
-EventScript_JP_08222A28: @ 0x08222A28
+.globl BattleFrontier_OutsideEast_EventScript_BlackBelt1
+BattleFrontier_OutsideEast_EventScript_BlackBelt1: @ 0x08222A28
 	loadword 0x00, BattleFrontier_OutsideEast_Text_PutTogetherUltimateTeam
 	callstd 0x02
 	end
-.globl EventScript_JP_08222A31
-EventScript_JP_08222A31: @ 0x08222A31
+.globl BattleFrontier_OutsideEast_EventScript_Cook
+BattleFrontier_OutsideEast_EventScript_Cook: @ 0x08222A31
 	lock
 	loadword 0x00, BattleFrontier_OutsideEast_Text_BelieveInYouBuddy
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08222A3C
-EventScript_JP_08222A3C: @ 0x08222A3C
+.globl BattleFrontier_OutsideEast_EventScript_Zigzagoon
+BattleFrontier_OutsideEast_EventScript_Zigzagoon: @ 0x08222A3C
 	lock
 	faceplayer
 	waitse
@@ -532,40 +532,40 @@ EventScript_JP_08222A3C: @ 0x08222A3C
 	waitmoncry
 	release
 	end
-.globl EventScript_JP_08222A4F
-EventScript_JP_08222A4F: @ 0x08222A4F
+.globl BattleFrontier_OutsideEast_EventScript_RichBoy
+BattleFrontier_OutsideEast_EventScript_RichBoy: @ 0x08222A4F
 	loadword 0x00, BattleFrontier_OutsideEast_Text_PeopleCallMeBusybody
 	callstd 0x02
 	end
-.globl EventScript_JP_08222A58
-EventScript_JP_08222A58: @ 0x08222A58
+.globl BattleFrontier_OutsideEast_EventScript_ExpertF
+BattleFrontier_OutsideEast_EventScript_ExpertF: @ 0x08222A58
 	loadword 0x00, BattleFrontier_OutsideEast_Text_OnceBeatGymLeader
 	callstd 0x02
 	end
-.globl EventScript_JP_08222A61
-EventScript_JP_08222A61: @ 0x08222A61
+.globl BattleFrontier_OutsideEast_EventScript_TriathleteF
+BattleFrontier_OutsideEast_EventScript_TriathleteF: @ 0x08222A61
 	loadword 0x00, BattleFrontier_OutsideEast_Text_FastOnBikeAndBattles
 	callstd 0x02
 	end
-.globl EventScript_JP_08222A6A
-EventScript_JP_08222A6A: @ 0x08222A6A
+.globl BattleFrontier_OutsideEast_EventScript_Twin
+BattleFrontier_OutsideEast_EventScript_Twin: @ 0x08222A6A
 	loadword 0x00, BattleFrontier_OutsideEast_Text_BetterThanDaddyAtPokemon
 	callstd 0x02
 	end
-.globl EventScript_JP_08222A73
-EventScript_JP_08222A73: @ 0x08222A73
+.globl BattleFrontier_OutsideEast_EventScript_Man2
+BattleFrontier_OutsideEast_EventScript_Man2: @ 0x08222A73
 	lock
 	loadword 0x00, BattleFrontier_OutsideEast_Text_GoRackUpSomeWinsForDaddy
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08222A7E
-EventScript_JP_08222A7E: @ 0x08222A7E
+.globl BattleFrontier_OutsideEast_EventScript_TriathleteM
+BattleFrontier_OutsideEast_EventScript_TriathleteM: @ 0x08222A7E
 	loadword 0x00, BattleFrontier_OutsideEast_Text_DidScottBringYouHere
 	callstd 0x02
 	end
-.globl EventScript_JP_08222A87
-EventScript_JP_08222A87: @ 0x08222A87
+.globl BattleFrontier_OutsideEast_EventScript_Sudowoodo
+BattleFrontier_OutsideEast_EventScript_Sudowoodo: @ 0x08222A87
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
