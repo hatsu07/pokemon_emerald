@@ -180,19 +180,28 @@ gPokenavCityMap_Petalburg_0: @ 0x085F4A3C
 gRegionMapCityZoomText_Gfx: @ 0x085F4A98
 	.incbin "build/graphics/pokenav/region_map/city_zoom_text_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F4CFC: pokenav_match_call_gfx.s: LoopedTask_OpenRegionMap
-	.globl gPokenavUnk4Data_085F4CFC
-gPokenavUnk4Data_085F4CFC: @ 0x085F4CFC
-	@ analyzed canonical ROM range 0x085F4CFC-0x085F4D07
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0xC entries=6
-	.2byte 0x11F5, 0x0000, 0x206A, 0x0000, 0x3402, 0x0000
+	@ Pokenav Region Map BG templates.
+	.globl sRegionMapBgTemplates
+sRegionMapBgTemplates: @ 0x085F4CFC
+	.4byte 0x000011F5
+	.4byte 0x0000206A
+	.4byte 0x00003402
+	.if (. - sRegionMapBgTemplates) != 0x0C
+	.error "sRegionMapBgTemplates must retain its original byte length"
+	.endif
+
+	@ Pokenav Region Map looped-task function table.
+	.globl sRegionMapLoopTaskFuncs
+sRegionMapLoopTaskFuncs: @ 0x085F4D08
 	.4byte NULL
 	.4byte LoopedTask_UpdateInfoAfterCursorMove
 	.4byte LoopedTask_RegionMapZoomOut
 	.4byte LoopedTask_RegionMapZoomIn
 	.4byte LoopedTask_ExitRegionMap
-	@ Pokenav Region Map city-zoom text CompressedSpriteSheet[1].
+	.if (. - sRegionMapLoopTaskFuncs) != 0x14
+	.error "sRegionMapLoopTaskFuncs must retain its original byte length"
+	.endif
+
 	.globl sCityZoomTextSpriteSheet
 sCityZoomTextSpriteSheet: @ 0x085F4D1C
 	.4byte gRegionMapCityZoomText_Gfx
@@ -220,131 +229,70 @@ sMapSecInfoWindowTemplate: @ 0x085F4D34
 	.if (. - sMapSecInfoWindowTemplate) != 0x08
 	.error "sMapSecInfoWindowTemplate must retain its original byte length"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085F4D3C: pokenav_match_call_gfx.s: LoopedTask_DecompressCityMaps, DrawCityMap
-	.globl gPokenavUnk4Data_085F4D3C
-gPokenavUnk4Data_085F4D3C: @ 0x085F4D3C
-	@ analyzed canonical ROM range 0x085F4D3C-0x085F4DF3
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D3C parent=gPokenavUnk4Data_085F4D3C offset=0x0 key0=0 key1=0
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D3C size=0x4
-	.byte 0x00, 0x00, 0x00, 0x00
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D40 size=0x4 source=v54_multi_pointer
+	@ Pokenav Region Map city-map lookup table; 22 CityMapEntry records.
+	.globl sPokenavCityMaps
+sPokenavCityMaps: @ 0x085F4D3C
+	.2byte 0, 0 @ Littleroot
 	.4byte gPokenavCityMap_Littleroot_0
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D44 parent=gPokenavUnk4Data_085F4D3C offset=0x8 key0=1 key1=0
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D44 size=0x4
-	.2byte 1, 0 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D48 size=0x4 source=v54_multi_pointer
+	.2byte 1, 0 @ Oldale
 	.4byte gPokenavCityMap_Oldale_0
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D4C parent=gPokenavUnk4Data_085F4D3C offset=0x10 key0=2 key1=0
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D4C size=0x4
-	.2byte 2, 0 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D50 size=0x4 source=v54_multi_pointer
+	.2byte 2, 0 @ Dewford
 	.4byte gPokenavCityMap_Dewford_0
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D54 parent=gPokenavUnk4Data_085F4D3C offset=0x18 key0=3 key1=0
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D54 size=0x4
-	.2byte 3, 0 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D58 size=0x4 source=v54_multi_pointer
+	.2byte 3, 0 @ Lavaridge
 	.4byte gPokenavCityMap_Lavaridge_0
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D5C parent=gPokenavUnk4Data_085F4D3C offset=0x20 key0=4 key1=0
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D5C size=0x4
-	.2byte 4, 0 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D60 size=0x4 source=v54_multi_pointer
+	.2byte 4, 0 @ Fallarbor
 	.4byte gPokenavCityMap_Fallarbor_0
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D64 parent=gPokenavUnk4Data_085F4D3C offset=0x28 key0=5 key1=0
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D64 size=0x4
-	.2byte 5, 0 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D68 size=0x4 source=v54_multi_pointer
+	.2byte 5, 0 @ Verdanturf
 	.4byte gPokenavCityMap_Verdanturf_0
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D6C parent=gPokenavUnk4Data_085F4D3C offset=0x30 key0=6 key1=0
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D6C size=0x4
-	.2byte 6, 0 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D70 size=0x4 source=v54_multi_pointer
+	.2byte 6, 0 @ Pacifidlog
 	.4byte gPokenavCityMap_Pacifidlog_0
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D74 parent=gPokenavUnk4Data_085F4D3C offset=0x38 key0=7 key1=0
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D74 size=0x4
-	.2byte 7, 0 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D78 size=0x4 source=v54_multi_pointer
+	.2byte 7, 0 @ Petalburg
 	.4byte gPokenavCityMap_Petalburg_0
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D7C parent=gPokenavUnk4Data_085F4D3C offset=0x40 key0=8 key1=0
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D7C size=0x4
-	.2byte 8, 0 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D80 size=0x4 source=v54_multi_pointer
+	.2byte 8, 0 @ Slateport 0
 	.4byte gPokenavCityMap_Slateport_0
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D84 parent=gPokenavUnk4Data_085F4D3C offset=0x48 key0=8 key1=1
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D84 size=0x4
-	.2byte 8, 1 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D88 size=0x4 source=v54_multi_pointer
+	.2byte 8, 1 @ Slateport 1
 	.4byte gPokenavCityMap_Slateport_1
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D8C parent=gPokenavUnk4Data_085F4D3C offset=0x50 key0=9 key1=0
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D8C size=0x4
-	.2byte 9, 0 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D90 size=0x4 source=v54_multi_pointer
+	.2byte 9, 0 @ Mauville 0
 	.4byte gPokenavCityMap_Mauville_0
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D94 parent=gPokenavUnk4Data_085F4D3C offset=0x58 key0=9 key1=1
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D94 size=0x4
-	.2byte 9, 1 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4D98 size=0x4 source=v54_multi_pointer
+	.2byte 9, 1 @ Mauville 1
 	.4byte gPokenavCityMap_Mauville_1
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4D9C parent=gPokenavUnk4Data_085F4D3C offset=0x60 key0=10 key1=0
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4D9C size=0x4
-	.2byte 10, 0 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DA0 size=0x4 source=v54_multi_pointer
+	.2byte 10, 0 @ Rustboro 0
 	.4byte gPokenavCityMap_Rustboro_0
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4DA4 parent=gPokenavUnk4Data_085F4D3C offset=0x68 key0=10 key1=1
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4DA4 size=0x4
-	.2byte 10, 1 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DA8 size=0x4 source=v54_multi_pointer
+	.2byte 10, 1 @ Rustboro 1
 	.4byte gPokenavCityMap_Rustboro_1
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4DAC parent=gPokenavUnk4Data_085F4D3C offset=0x70 key0=11 key1=0
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4DAC size=0x4
-	.2byte 11, 0 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DB0 size=0x4 source=v54_multi_pointer
+	.2byte 11, 0 @ Fortree
 	.4byte gPokenavCityMap_Fortree_0
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4DB4 parent=gPokenavUnk4Data_085F4D3C offset=0x78 key0=12 key1=0
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4DB4 size=0x4
-	.2byte 12, 0 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DB8 size=0x4 source=v54_multi_pointer
+	.2byte 12, 0 @ Lilycove 0
 	.4byte gPokenavCityMap_Lilycove_0
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4DBC parent=gPokenavUnk4Data_085F4D3C offset=0x80 key0=12 key1=1
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4DBC size=0x4
-	.2byte 12, 1 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DC0 size=0x4 source=v54_multi_pointer
+	.2byte 12, 1 @ Lilycove 1
 	.4byte gPokenavCityMap_Lilycove_1
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4DC4 parent=gPokenavUnk4Data_085F4D3C offset=0x88 key0=13 key1=0
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4DC4 size=0x4
-	.2byte 13, 0 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DC8 size=0x4 source=v54_multi_pointer
+	.2byte 13, 0 @ Mossdeep 0
 	.4byte gPokenavCityMap_Mossdeep_0
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4DCC parent=gPokenavUnk4Data_085F4D3C offset=0x90 key0=13 key1=1
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4DCC size=0x4
-	.2byte 13, 1 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DD0 size=0x4 source=v54_multi_pointer
+	.2byte 13, 1 @ Mossdeep 1
 	.4byte gPokenavCityMap_Mossdeep_1
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4DD4 parent=gPokenavUnk4Data_085F4D3C offset=0x98 key0=14 key1=0
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4DD4 size=0x4
-	.2byte 14, 0 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DD8 size=0x4 source=v54_multi_pointer
+	.2byte 14, 0 @ Sootopolis
 	.4byte gPokenavCityMap_Sootopolis_0
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4DDC parent=gPokenavUnk4Data_085F4D3C offset=0xA0 key0=15 key1=0
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4DDC size=0x4
-	.2byte 15, 0 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DE0 size=0x4 source=v54_multi_pointer
+	.2byte 15, 0 @ Ever Grande 0
 	.4byte gPokenavCityMap_EverGrande_0
-	@ ANALYSIS: POKENAV_MAP_TILE_LOOKUP_KEYS size=0x4 addr=0x085F4DE4 parent=gPokenavUnk4Data_085F4D3C offset=0xA8 key0=15 key1=1
-	@ ANALYSIS: SOURCE_RANGE addr=0x085F4DE4 size=0x4
-	.2byte 15, 1 @ lookup key0, lookup key1
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F4DE8 size=0x4 source=v54_multi_pointer
+	.2byte 15, 1 @ Ever Grande 1
 	.4byte gPokenavCityMap_EverGrande_1
-	.globl gPokenavMapUiSpriteOam
-gPokenavMapUiSpriteOam: @ 0x085F4DEC
-	.2byte 0x4000, 0x4000, 0x0400, 0x0000 @ OamData
-	@ pret/pokeemerald-jp direct xref for 0x085F4DF4: pokenav_match_call_gfx.s: CreateCityZoomTextSprites
-	.globl gPokenavUnk4Data_085F4DF4
-gPokenavUnk4Data_085F4DF4: @ 0x085F4DF4
-	@ analyzed canonical ROM range 0x085F4DF4-0x085F4E0B
-sSpriteTemplate_085F4DF4: @ 0x085F4DF4
-	rodata_sprite_template 0x0006, 0x000B, gPokenavMapUiSpriteOam, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_CityZoomText
-	@ pret/pokeemerald-jp direct xref for 0x085F4E0C: pokenav_match_call_gfx.s: LoopedTask_OpenConditionGraphMenu
+	.if (. - sPokenavCityMaps) != 0xB0
+	.error "sPokenavCityMaps must retain its original byte length"
+	.endif
+
+	.globl sCityZoomTextSprite_OamData
+sCityZoomTextSprite_OamData: @ 0x085F4DEC
+	.2byte 0x4000, 0x4000, 0x0400, 0x0000
+	.if (. - sCityZoomTextSprite_OamData) != 0x08
+	.error "sCityZoomTextSprite_OamData must retain its original byte length"
+	.endif
+	@ Pokenav Region Map city-zoom text SpriteTemplate.
+	.globl sCityZoomTextSpriteTemplate
+sCityZoomTextSpriteTemplate: @ 0x085F4DF4
+	rodata_sprite_template 0x0006, 0x000B, sCityZoomTextSprite_OamData, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_CityZoomText
+	.if (. - sCityZoomTextSpriteTemplate) != 0x18
+	.error "sCityZoomTextSpriteTemplate must retain its original byte length"
+	.endif
 	.globl gPokenavUnk4Data_085F4E0C
 gPokenavUnk4Data_085F4E0C: @ 0x085F4E0C
 	@ analyzed canonical ROM range 0x085F4E0C-0x085F4E2B

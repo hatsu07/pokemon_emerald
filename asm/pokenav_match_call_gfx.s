@@ -2593,7 +2593,7 @@ CreateRegionMapLoopedTask: @ 0x081CBD80
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CBDA8: .4byte 0x085F4D08
+_081CBDA8: .4byte sRegionMapLoopTaskFuncs
 _081CBDAC: .4byte 0x081CBE11
 	thumb_func_end CreateRegionMapLoopedTask
 
@@ -2735,7 +2735,7 @@ _081CBED0:
 	movs r0, #0
 	b _081CBF94
 	.align 2, 0
-_081CBED4: .4byte gPokenavUnk4Data_085F4CFC
+_081CBED4: .4byte sRegionMapBgTemplates
 .LLoopedTask_OpenRegionMap_Case1:
 	bl LoadRegionMapGfx
 	lsls r0, r0, #0x18
@@ -3479,7 +3479,7 @@ _081CC4A2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CC4A8: .4byte gPokenavUnk4Data_085F4D3C
+_081CC4A8: .4byte sPokenavCityMaps
 _081CC4AC: .4byte 0x00000818
 	thumb_func_end LoopedTask_DecompressCityMaps
 
@@ -3541,7 +3541,7 @@ _081CC514:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CC51C: .4byte gPokenavUnk4Data_085F4D3C
+_081CC51C: .4byte sPokenavCityMaps
 _081CC520: .4byte 0x00001041
 _081CC524: .4byte 0x00000818
 	thumb_func_end DrawCityMap
@@ -3677,7 +3677,7 @@ _081CC5C0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CC624: .4byte gPokenavUnk4Data_085F4DF4
+_081CC624: .4byte sCityZoomTextSpriteTemplate
 _081CC628: .4byte 0x020205AC
 _081CC62C: .4byte 0x000003FF
 _081CC630: .4byte 0xFFFFFC00
