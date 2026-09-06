@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start Font6Func
-Font6Func: @ 0x081B9EF0
+	thumb_func_start FontFunc_Braille
+FontFunc_Braille: @ 0x081B9EF0
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r6, #0
@@ -377,7 +377,7 @@ _081BA1C4:
 	b _081BA302
 _081BA1CE:
 	adds r0, r3, #0
-	bl DecompressGlyphFont6
+	bl DecompressGlyph_Braille
 	adds r0, r6, #0
 	bl CopyGlyphToWindow
 	ldr r0, _081BA1F0
@@ -473,7 +473,7 @@ _081BA268:
 	strb r0, [r6, #0x1f]
 	b _081BA2CE
 	.align 2, 0
-_081BA29C: .4byte gUnkTextUtil2Data_085E19DC
+_081BA29C: .4byte sScrollDistances
 _081BA2A0: .4byte 0x03005AF0
 _081BA2A4:
 	ldrb r0, [r6, #4]
@@ -531,10 +531,10 @@ _081BA302:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	thumb_func_end Font6Func
+	thumb_func_end FontFunc_Braille
 
-	thumb_func_start DecompressGlyphFont6
-DecompressGlyphFont6: @ 0x081BA308
+	thumb_func_start DecompressGlyph_Braille
+DecompressGlyph_Braille: @ 0x081BA308
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x13
@@ -577,9 +577,9 @@ DecompressGlyphFont6: @ 0x081BA308
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BA364: .4byte gUnkTextUtil2Data_085E19E0
+_081BA364: .4byte sFont_Braille
 _081BA368: .4byte 0x03003030
-	thumb_func_end DecompressGlyphFont6
+	thumb_func_end DecompressGlyph_Braille
 
 	thumb_func_start GetGlyphWidthFont6
 GetGlyphWidthFont6: @ 0x081BA36C

@@ -44,4 +44,4 @@ gBattleTentData_085E19D8: @ 0x085E19D8
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x17, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085E19DC: font6_text_util.s: Font6Func
+	@ pret/pokeemerald-jp direct xref for 0x085E19DC: font6_text_util.s: FontFunc_Braille
