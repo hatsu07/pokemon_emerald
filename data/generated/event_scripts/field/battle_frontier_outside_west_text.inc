@@ -41,8 +41,8 @@ FieldScriptText_209D18: @ 0x08209D18
 	@ analyzed canonical ROM range 0x08209D70-0x08209E62
 	@ semantic recovery: script_data; byte-verified against linked ROM
 	.byte 0x00
-.globl EventScript_JP_08209D71
-EventScript_JP_08209D71: @ 0x08209D71
+.globl LilycoveCity_MoveDeletersHouse_EventScript_MoveDeleter
+LilycoveCity_MoveDeletersHouse_EventScript_MoveDeleter: @ 0x08209D71
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -54,12 +54,12 @@ EventScript_JP_08209D71: @ 0x08209D71
 	callstd 0x05
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08209DA1
+	goto_if 0x01, LilycoveCity_MoveDeletersHouse_EventScript_ChooseMonAndMoveToForget
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08209E4C
+	goto_if 0x01, LilycoveCity_MoveDeletersHouse_EventScript_ComeAgain
 	releaseall
 	end
-EventScript_JP_08209DA1: @ 0x08209DA1
+LilycoveCity_MoveDeletersHouse_EventScript_ChooseMonAndMoveToForget: @ 0x08209DA1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, LilycoveCity_MoveDeletersHouse_Text_WhichMonShouldForget
@@ -68,15 +68,15 @@ EventScript_JP_08209DA1: @ 0x08209DA1
 	special ChoosePartyMon
 	waitstate
 	compare_var_to_value 0x8004, 0x00FF
-	goto_if 0x01, EventScript_JP_08209E4C
+	goto_if 0x01, LilycoveCity_MoveDeletersHouse_EventScript_ComeAgain
 	@ event command: special
 	special IsSelectedMonEgg
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08209E42
+	goto_if 0x01, LilycoveCity_MoveDeletersHouse_EventScript_EggCantForgetMoves
 	@ event command: special
 	special GetNumMovesSelectedMonHas
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08209E35
+	goto_if 0x01, LilycoveCity_MoveDeletersHouse_EventScript_MonOnlyKnowsOneMove
 	loadword 0x00, LilycoveCity_MoveDeletersHouse_Text_WhichMoveShouldBeForgotten
 	callstd 0x04
 	fadescreen 0x01
@@ -84,25 +84,25 @@ EventScript_JP_08209DA1: @ 0x08209DA1
 	special MoveDeleterChooseMoveToForget
 	fadescreen 0x00
 	compare_var_to_value 0x8005, 0x0004
-	goto_if 0x01, EventScript_JP_08209DA1
+	goto_if 0x01, LilycoveCity_MoveDeletersHouse_EventScript_ChooseMonAndMoveToForget
 	@ event command: special
 	special BufferMoveDeleterNicknameAndMove
 	loadword 0x00, LilycoveCity_MoveDeletersHouse_Text_MonsMoveShouldBeForgotten
 	callstd 0x05
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08209E16
+	goto_if 0x01, LilycoveCity_MoveDeletersHouse_EventScript_TryForgetMove
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08209E4C
+	goto_if 0x01, LilycoveCity_MoveDeletersHouse_EventScript_ComeAgain
 	releaseall
 	end
-EventScript_JP_08209E16: @ 0x08209E16
+LilycoveCity_MoveDeletersHouse_EventScript_TryForgetMove: @ 0x08209E16
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special IsLastMonThatKnowsSurf
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08209E56
+	goto_if 0x01, LilycoveCity_MoveDeletersHouse_EventScript_LastMonWithSurf
 	@ event command: special
 	special MoveDeleterForgetMove
 	playfanfare 0x017A
@@ -111,7 +111,7 @@ EventScript_JP_08209E16: @ 0x08209E16
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_08209E35: @ 0x08209E35
+LilycoveCity_MoveDeletersHouse_EventScript_MonOnlyKnowsOneMove: @ 0x08209E35
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -120,17 +120,17 @@ EventScript_JP_08209E35: @ 0x08209E35
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_08209E42: @ 0x08209E42
+LilycoveCity_MoveDeletersHouse_EventScript_EggCantForgetMoves: @ 0x08209E42
 	loadword 0x00, LilycoveCity_MoveDeletersHouse_Text_EggCantForgetMoves
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_08209E4C: @ 0x08209E4C
+LilycoveCity_MoveDeletersHouse_EventScript_ComeAgain: @ 0x08209E4C
 	loadword 0x00, LilycoveCity_MoveDeletersHouse_Text_ComeAgain
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_08209E56: @ 0x08209E56
+LilycoveCity_MoveDeletersHouse_EventScript_LastMonWithSurf: @ 0x08209E56
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special

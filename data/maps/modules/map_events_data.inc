@@ -6059,7 +6059,7 @@ LilycoveCity_Harbor_MapEvents: @ 0x0850A5D0
 	semantic_map_events 5, 2, 0, 0, LilycoveCity_Harbor_ObjectEvents, LilycoveCity_Harbor_WarpEvents, 0, 0
 LilycoveCity_MoveDeletersHouse_ObjectEvents: @ 0x0850A5E4
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x15, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08209D71, 0x0000
+	semantic_object_event 0x01, 0x15, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_MoveDeletersHouse_EventScript_MoveDeleter, 0x0000
 LilycoveCity_MoveDeletersHouse_WarpEvents: @ 0x0850A5FC
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x07, MAP_NUM_LILYCOVE_CITY, MAP_GROUP_LILYCOVE_CITY
