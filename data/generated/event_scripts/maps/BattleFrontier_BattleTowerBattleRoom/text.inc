@@ -573,7 +573,7 @@ BattleFrontier_OutsideEast_EventScript_Sudowoodo: @ 0x08222A87
 	waitse
 	playse 0x010D
 	@ event command: applymovement
-	applymovement 0x000E, BattleFrontier_BattleTowerBattleRoom_Movement_FaceRight_Delay8_FaceDown_Delay8_Then15Actions_FaceLeft_Delay8_FaceDown
+	applymovement 0x000E, BattleFrontier_OutsideEast_Movement_SudowoodoShake
 	@ event command: waitmovement
 	waitmovement 0x0000
 	release

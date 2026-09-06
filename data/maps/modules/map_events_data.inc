@@ -11260,29 +11260,29 @@ BattleFrontier_OutsideEast_ObjectEvents: @ 0x0851423C
 	@ ObjectEventTemplate 13
 	semantic_object_event 0x0E, 0xE4, 0x00, 54, 62, 0x03, 0x08, 1, 1, 0x0000, 0x0000, BattleFrontier_OutsideEast_EventScript_Sudowoodo, 0x034A
 	@ ObjectEventTemplate 14
-	semantic_object_event 0x0F, 0x27, 0x00, 42, 34, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08222B15, 0x0000
+	semantic_object_event 0x0F, 0x27, 0x00, 42, 34, 0x03, 0x01, 1, 1, 0x0000, 0x0000, BattleFrontier_OutsideEast_EventScript_Maniac1, 0x0000
 	@ ObjectEventTemplate 15
-	semantic_object_event 0x10, 0x0E, 0x00, 51, 53, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_08222B1E, 0x0000
+	semantic_object_event 0x10, 0x0E, 0x00, 51, 53, 0x03, 0x02, 1, 1, 0x0000, 0x0000, BattleFrontier_OutsideEast_EventScript_Girl, 0x0000
 	@ ObjectEventTemplate 16
-	semantic_object_event 0x11, 0x25, 0x00, 62, 18, 0x00, 0x2E, 2, 6, 0x0000, 0x0000, EventScript_JP_08222B27, 0x0000
+	semantic_object_event 0x11, 0x25, 0x00, 62, 18, 0x00, 0x2E, 2, 6, 0x0000, 0x0000, BattleFrontier_OutsideEast_EventScript_PsychicM, 0x0000
 	@ ObjectEventTemplate 17
-	semantic_object_event 0x12, 0x21, 0x00, 11, 21, 0x00, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08222B30, 0x0000
+	semantic_object_event 0x12, 0x21, 0x00, 11, 21, 0x00, 0x01, 1, 1, 0x0000, 0x0000, BattleFrontier_OutsideEast_EventScript_Man3, 0x0000
 	@ ObjectEventTemplate 18
-	semantic_object_event 0x13, 0x22, 0x00, 10, 21, 0x00, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_08222B39, 0x0000
+	semantic_object_event 0x13, 0x22, 0x00, 10, 21, 0x00, 0x0A, 1, 1, 0x0000, 0x0000, BattleFrontier_OutsideEast_EventScript_Woman1, 0x0000
 	@ ObjectEventTemplate 19
-	semantic_object_event 0x14, 0x22, 0x00, 16, 30, 0x00, 0x02, 3, 2, 0x0000, 0x0000, EventScript_JP_08222B42, 0x0000
+	semantic_object_event 0x14, 0x22, 0x00, 16, 30, 0x00, 0x02, 3, 2, 0x0000, 0x0000, BattleFrontier_OutsideEast_EventScript_Woman2, 0x0000
 	@ ObjectEventTemplate 20
-	semantic_object_event 0x15, 0x2C, 0x00, 33, 14, 0x00, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_08222B4B, 0x0000
+	semantic_object_event 0x15, 0x2C, 0x00, 33, 14, 0x00, 0x07, 0, 0, 0x0000, 0x0000, BattleFrontier_OutsideEast_EventScript_BlackBelt2, 0x0000
 	@ ObjectEventTemplate 21
-	semantic_object_event 0x16, 0x27, 0x00, 54, 31, 0x00, 0x09, 1, 1, 0x0000, 0x0000, EventScript_JP_08222B54, 0x0000
+	semantic_object_event 0x16, 0x27, 0x00, 54, 31, 0x00, 0x09, 1, 1, 0x0000, 0x0000, BattleFrontier_OutsideEast_EventScript_Maniac2, 0x0000
 	@ ObjectEventTemplate 22
-	semantic_object_event 0x17, 0x1A, 0x00, 54, 32, 0x00, 0x07, 1, 1, 0x0000, 0x0000, EventScript_JP_08222B5F, 0x0000
+	semantic_object_event 0x17, 0x1A, 0x00, 54, 32, 0x00, 0x07, 1, 1, 0x0000, 0x0000, BattleFrontier_OutsideEast_EventScript_Woman3, 0x0000
 	@ ObjectEventTemplate 23
-	semantic_object_event 0x18, 0x1E, 0x00, 58, 55, 0x03, 0x11, 1, 1, 0x0000, 0x0000, EventScript_JP_08222B85, 0x0000
+	semantic_object_event 0x18, 0x1E, 0x00, 58, 55, 0x03, 0x11, 1, 1, 0x0000, 0x0000, BattleFrontier_OutsideEast_EventScript_OldWoman, 0x0000
 	@ ObjectEventTemplate 24
-	semantic_object_event 0x19, 0x30, 0x00, 48, 41, 0x00, 0x07, 1, 1, 0x0000, 0x0000, EventScript_JP_08222B7C, 0x0000
+	semantic_object_event 0x19, 0x30, 0x00, 48, 41, 0x00, 0x07, 1, 1, 0x0000, 0x0000, BattleFrontier_OutsideEast_EventScript_Gentleman, 0x0000
 	@ ObjectEventTemplate 25
-	semantic_object_event 0x1A, 0x1F, 0x00, 29, 14, 0x00, 0x07, 1, 1, 0x0000, 0x0000, EventScript_JP_08222BA4, 0x0000
+	semantic_object_event 0x1A, 0x1F, 0x00, 29, 14, 0x00, 0x07, 1, 1, 0x0000, 0x0000, BattleFrontier_OutsideEast_EventScript_Camper, 0x0000
 BattleFrontier_OutsideEast_WarpEvents: @ 0x085144AC
 	@ WarpEvent 0
 	semantic_warp_event 16, 14, 0x00, 0x00, MAP_NUM_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY, MAP_GROUP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY
@@ -11322,9 +11322,9 @@ BattleFrontier_OutsideEast_BgEvents: @ 0x0851451C
 	@ BgEvent 3
 	semantic_bg_script_event 62, 15, 0x00, 0x00, BattleFrontier_OutsideEast_EventScript_BattlePyramidSign
 	@ BgEvent 4
-	semantic_bg_script_event 7, 29, 0x00, 0x00, EventScript_JP_08222B73
+	semantic_bg_script_event 7, 29, 0x00, 0x00, BattleFrontier_OutsideEast_EventScript_ExchangeCornerSign
 	@ BgEvent 5
-	semantic_bg_script_event 32, 13, 0x00, 0x00, EventScript_JP_08222B6A
+	semantic_bg_script_event 32, 13, 0x00, 0x00, BattleFrontier_OutsideEast_EventScript_RankingHallSign
 	@ BgEvent 6
 	semantic_bg_script_event 4, 51, 0x00, 0x00, Common_EventScript_ShowPokemonCenterSign
 	@ BgEvent 7
