@@ -414,20 +414,22 @@ sMatchCallBgTemplates: @ 0x085F412C
 	.4byte ShowCheckPageDown
 	.4byte ExitCheckPage
 	.4byte ExitMatchCall
-	@ pret/pokeemerald-jp direct xref for 0x085F4178: pokenav_match_call_gfx.s: DrawMatchCallLeftColumnWindows
-	.globl gPokenavUnk4Data_085F4178
-gPokenavUnk4Data_085F4178: @ 0x085F4178
-	@ analyzed canonical ROM range 0x085F4178-0x085F417F
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x8 entries=4
-	.2byte 0x0002, 0x0B05, 0x0202, 0x0010
-	@ pret/pokeemerald-jp direct xref for 0x085F4180: pokenav_match_call_gfx.s: DrawMatchCallLeftColumnWindows
-	.globl gPokenavUnk4Data_085F4180
-gPokenavUnk4Data_085F4180: @ 0x085F4180
-	@ analyzed canonical ROM range 0x085F4180-0x085F4187
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x8 entries=4
-	.2byte 0x0002, 0x0B09, 0x0208, 0x0026
+	@ Match Call location WindowTemplate.
+	.globl sMatchCallLocationWindowTemplate
+sMatchCallLocationWindowTemplate: @ 0x085F4178
+	.byte 2, 0, 5, 11, 2, 2
+	.2byte 16
+	.if (. - sMatchCallLocationWindowTemplate) != 8
+	.error "sMatchCallLocationWindowTemplate must retain its original byte length"
+	.endif
+	@ Match Call info-box WindowTemplate.
+	.globl sMatchCallInfoBoxWindowTemplate
+sMatchCallInfoBoxWindowTemplate: @ 0x085F4180
+	.byte 2, 0, 9, 11, 8, 2
+	.2byte 38
+	.if (. - sMatchCallInfoBoxWindowTemplate) != 8
+	.error "sMatchCallInfoBoxWindowTemplate must retain its original byte length"
+	.endif
 	.4byte gText_Rom_5CB80C
 	.4byte gText_Rom_5CB811
 	.4byte gText_Rom_5CB817

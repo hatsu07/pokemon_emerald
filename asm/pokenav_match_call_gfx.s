@@ -1429,8 +1429,8 @@ DrawMatchCallLeftColumnWindows: @ 0x081CB4E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CB528: .4byte gPokenavUnk4Data_085F4178
-_081CB52C: .4byte gPokenavUnk4Data_085F4180
+_081CB528: .4byte sMatchCallLocationWindowTemplate
+_081CB52C: .4byte sMatchCallInfoBoxWindowTemplate
 	thumb_func_end DrawMatchCallLeftColumnWindows
 
 	thumb_func_start UpdateMatchCallInfoBox
@@ -1761,7 +1761,7 @@ LoadCallWindowAndFade: @ 0x081CB780
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CB7A0: .4byte gPokenavUnk4Data_085F41A8
+_081CB7A0: .4byte sCallMsgBoxWindowTemplate
 	thumb_func_end LoadCallWindowAndFade
 
 	thumb_func_start DrawMsgBoxForMatchCallMsg
@@ -2069,7 +2069,7 @@ _081CB978:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CB9EC: .4byte gPokenavUnk4Data_085F41B0
+_081CB9EC: .4byte sOptionsCursorSpriteSheets
 _081CB9F0: .4byte gPokenavUnk4Data_085F41B8
 _081CB9F4: .4byte 0x00001828
 _081CB9F8: .4byte 0xFFFF0000

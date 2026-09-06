@@ -9,20 +9,22 @@ sText_CallingDots: @ 0x085F4194
 	.space 0x13 - (. - sText_CallingDots)
 	.endif
 	.space 0x1, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F41A8: pokenav_match_call_gfx.s: LoadCallWindowAndFade
-	.globl gPokenavUnk4Data_085F41A8
-gPokenavUnk4Data_085F41A8: @ 0x085F41A8
-	@ analyzed canonical ROM range 0x085F41A8-0x085F41AF
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x8 entries=4
-	.2byte 0x0101, 0x1C0C, 0x0104, 0x000A
-	@ pret/pokeemerald-jp direct xref for 0x085F41B0: pokenav_match_call_gfx.s: AllocMatchCallSprites
-	.globl gPokenavUnk4Data_085F41B0
-gPokenavUnk4Data_085F41B0: @ 0x085F41B0
-	@ analyzed canonical ROM range 0x085F41B0-0x085F41B7
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x8 bytes=8
-	.byte 0x58, 0x40, 0x5F, 0x08, 0x40, 0x00, 0x07, 0x00
+	@ Match Call message-box WindowTemplate.
+	.globl sCallMsgBoxWindowTemplate
+sCallMsgBoxWindowTemplate: @ 0x085F41A8
+	.byte 1, 1, 12, 28, 4, 1
+	.2byte 10
+	.if (. - sCallMsgBoxWindowTemplate) != 8
+	.error "sCallMsgBoxWindowTemplate must retain its original byte length"
+	.endif
+	@ Match Call options-cursor CompressedSpriteSheet[1].
+	.globl sOptionsCursorSpriteSheets
+sOptionsCursorSpriteSheets: @ 0x085F41B0
+	.4byte sOptionsCursor_Gfx
+	.2byte 0x40, 7
+	.if (. - sOptionsCursorSpriteSheets) != 8
+	.error "sOptionsCursorSpriteSheets must retain its original byte length"
+	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085F41B8: pokenav_match_call_gfx.s: AllocMatchCallSprites
 	.globl gPokenavUnk4Data_085F41B8
 gPokenavUnk4Data_085F41B8: @ 0x085F41B8
