@@ -670,7 +670,7 @@ EventScript_JP_08228174: @ 0x08228174
 	setvar 0x8005, 0x0009
 	@ event command: special
 	special CallBattleDomeFunction
-	goto EventScript_JP_08228A26
+	goto BattleFrontier_BattleDomeBattleRoom_EventScript_WarpToLobbyLost
 EventScript_JP_08228186: @ 0x08228186
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.

@@ -3,15 +3,15 @@
 gMapScriptDispatch_BattleFrontier_BattleDomeBattleRoom_OnTransition_OnFrame_OnWarpIntoMap_OnResume: @ 0x08228828
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_0822883D
+	.4byte BattleFrontier_BattleDomeBattleRoom_OnTransition
 	.byte 0x02
 	.4byte gMapScriptConditionTable_BattleFrontier_BattleDomeBattleRoom_OnFrame
 	.byte 0x04
 	.4byte gMapScriptConditionTable_BattleFrontier_BattleDomeBattleRoom_OnWarpIntoMap
 	.byte 0x05
-	.4byte EventScript_JP_0822907C
+	.4byte BattleFrontier_BattleDomeBattleRoom_OnResume
 	.byte 0
-EventScript_JP_0822883D: @ 0x0822883D
+BattleFrontier_BattleDomeBattleRoom_OnTransition: @ 0x0822883D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x000A
@@ -23,69 +23,69 @@ EventScript_JP_0822883D: @ 0x0822883D
 	special CallFrontierUtilFunc
 	copyvar 0x400F, 0x800D
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_082294A5
-	call EventScript_JP_08228868
+	call_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_SetWalkingAudienceMemberPos
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_SetPlayerGfx
 	end
-EventScript_JP_08228868: @ 0x08228868
+BattleFrontier_BattleDomeBattleRoom_EventScript_SetPlayerGfx: @ 0x08228868
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08228880
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_SetPlayerGfxMale
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08228886
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_SetPlayerGfxFemale
 	return
-EventScript_JP_08228880: @ 0x08228880
+BattleFrontier_BattleDomeBattleRoom_EventScript_SetPlayerGfxMale: @ 0x08228880
 	setvar 0x4011, 0x0064
 	return
-EventScript_JP_08228886: @ 0x08228886
+BattleFrontier_BattleDomeBattleRoom_EventScript_SetPlayerGfxFemale: @ 0x08228886
 	setvar 0x4011, 0x0069
 	return
 gMapScriptConditionTable_BattleFrontier_BattleDomeBattleRoom_OnFrame: @ 0x0822888C
 	@ conditional map script table
 	.2byte 0x4000, 0x0000
-	.4byte EventScript_JP_08228896
+	.4byte BattleFrontier_BattleDomeBattleRoom_EventScript_EnterRoom
 	.2byte 0
-EventScript_JP_08228896: @ 0x08228896
+BattleFrontier_BattleDomeBattleRoom_EventScript_EnterRoom: @ 0x08228896
 	lockall
-	call EventScript_JP_08228D49
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_GetRoundNum
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_082294C4
+	call_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_TryDoAudienceMemberWalkToSeat
 	@ event command: applymovement
 	applymovement 0x0001, Movement_08243637
 	@ event command: waitmovement
 	waitmovement 0x0000
-	call EventScript_JP_08228B61
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayer
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_PlayerHasEnteredDome
 	callstd 0x04
 	closemessage
 	@ event command: showobjectat
 	showobjectat 0x000D, MAP_ID_BATTLE_FRONTIER_BATTLE_DOME_BATTLE_ROOM
 	compare_var_to_value 0x400F, 0x0003
-	goto_if 0x05, EventScript_JP_082288DA
+	goto_if 0x05, BattleFrontier_BattleDomeBattleRoom_EventScript_PlayerEnter
 	compare_var_to_value 0x400E, 0x0000
-	goto_if 0x05, EventScript_JP_082288E6
-EventScript_JP_082288DA: @ 0x082288DA
+	goto_if 0x05, BattleFrontier_BattleDomeBattleRoom_EventScript_PlayerEnterForTucker
+BattleFrontier_BattleDomeBattleRoom_EventScript_PlayerEnter: @ 0x082288DA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
 	applymovement 0x000D, BattleFrontier_BattleDomePreBattleRoom_Movement_SetVisible_Delay16_WalkUpX3_WalkRightX2_1
-	goto EventScript_JP_082288ED
-EventScript_JP_082288E6: @ 0x082288E6
+	goto BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceReactToPlayer
+BattleFrontier_BattleDomeBattleRoom_EventScript_PlayerEnterForTucker: @ 0x082288E6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
 	applymovement 0x000D, BattleFrontier_BattleDomePreBattleRoom_Movement_SetVisible_Delay16_WalkUpX3_WalkRightX2_2
-EventScript_JP_082288ED: @ 0x082288ED
+BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceReactToPlayer: @ 0x082288ED
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	playse 0x00DF
-	call EventScript_JP_082293BA
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
 	@ event command: waitmovement
 	waitmovement 0x0000
 	compare_var_to_value 0x400F, 0x0003
-	goto_if 0x05, EventScript_JP_0822890E
+	goto_if 0x05, BattleFrontier_BattleDomeBattleRoom_EventScript_BattleOpponent
 	compare_var_to_value 0x400E, 0x0000
-	goto_if 0x05, EventScript_JP_08228D57
-EventScript_JP_0822890E: @ 0x0822890E
+	goto_if 0x05, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnounceTucker
+BattleFrontier_BattleDomeBattleRoom_EventScript_BattleOpponent: @ 0x0822890E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0004
@@ -110,24 +110,24 @@ EventScript_JP_0822890E: @ 0x0822890E
 	setvar 0x8004, 0x0005
 	@ event command: special
 	special CallBattleDomeFunction
-	call EventScript_JP_08228FCC
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_DoDomeBattle
 	setvar 0x4002, 0x0000
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08228A6C
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_DefeatedOpponent
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_082289DB
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_LostToOpponent
 	compare_var_to_value 0x8000, 0x0009
-	goto_if 0x01, EventScript_JP_082289DB
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_LostToOpponent
 	setvar 0x4002, 0x0001
-EventScript_JP_08228983: @ 0x08228983
+BattleFrontier_BattleDomeBattleRoom_EventScript_Draw: @ 0x08228983
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_RefereeDecisionPleaseWait
 	callstd 0x04
 	closemessage
 	playse 0x00DF
-	call EventScript_JP_082293BA
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
 	delay 0x003C
 	@ event command: applymovement
 	applymovement 0x0009, BattleFrontier_BattleDomePreBattleRoom_Movement_WalkRightX4
@@ -143,14 +143,14 @@ EventScript_JP_08228983: @ 0x08228983
 	@ event command: waitmovement
 	waitmovement 0x0000
 	compare_var_to_value 0x4002, 0x0002
-	goto_if 0x01, EventScript_JP_082289DB
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_LostToOpponent
 	setvar 0x8004, 0x0013
 	@ event command: special
 	special CallBattleDomeFunction
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08228A6C
-EventScript_JP_082289DB: @ 0x082289DB
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_DefeatedOpponent
+BattleFrontier_BattleDomeBattleRoom_EventScript_LostToOpponent: @ 0x082289DB
 	@ event command: applymovement
 	applymovement 0x0001, Movement_08243637
 	@ event command: waitmovement
@@ -159,22 +159,22 @@ EventScript_JP_082289DB: @ 0x082289DB
 	@ event command: special
 	special CallBattleDomeFunction
 	compare_var_to_value 0x4002, 0x0000
-	call_if 0x01, EventScript_JP_08228A3D
+	call_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_OpponentWon
 	compare_var_to_value 0x4002, 0x0001
-	call_if 0x01, EventScript_JP_08228A51
+	call_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_OpponentWonDraw
 	compare_var_to_value 0x4002, 0x0002
-	call_if 0x01, EventScript_JP_08228A65
+	call_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_TuckerWonDraw
 	playse 0x00DF
-	call EventScript_JP_082293BA
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
 	delay 0x003C
-EventScript_JP_08228A19: @ 0x08228A19
+BattleFrontier_BattleDomeBattleRoom_EventScript_LostTourney: @ 0x08228A19
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x000C
 	setvar 0x8005, 0x0002
 	@ event command: special
 	special CallBattleDomeFunction
-EventScript_JP_08228A26: @ 0x08228A26
+BattleFrontier_BattleDomeBattleRoom_EventScript_WarpToLobbyLost: @ 0x08228A26
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0002
@@ -182,8 +182,8 @@ EventScript_JP_08228A26: @ 0x08228A26
 	setvar 0x8006, 0x0004
 	@ event command: special
 	special CallFrontierUtilFunc
-	goto EventScript_JP_08229481
-EventScript_JP_08228A3D: @ 0x08228A3D
+	goto BattleFrontier_BattleDomeBattleRoom_EventScript_WarpToLobby
+BattleFrontier_BattleDomeBattleRoom_EventScript_OpponentWon: @ 0x08228A3D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0014
@@ -193,7 +193,7 @@ EventScript_JP_08228A3D: @ 0x08228A3D
 	message BattleFrontier_BattleDomeBattleRoom_Text_TrainerIsWinner
 	waitmessage
 	return
-EventScript_JP_08228A51: @ 0x08228A51
+BattleFrontier_BattleDomeBattleRoom_EventScript_OpponentWonDraw: @ 0x08228A51
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0014
@@ -203,21 +203,21 @@ EventScript_JP_08228A51: @ 0x08228A51
 	message BattleFrontier_BattleDomeBattleRoom_Text_RefereesDecidedWinnerTrainer
 	waitmessage
 	return
-EventScript_JP_08228A65: @ 0x08228A65
+BattleFrontier_BattleDomeBattleRoom_EventScript_TuckerWonDraw: @ 0x08228A65
 	message BattleFrontier_BattleDomeBattleRoom_Text_RefereesDecidedWinnerTucker
 	waitmessage
 	return
-EventScript_JP_08228A6C: @ 0x08228A6C
+BattleFrontier_BattleDomeBattleRoom_EventScript_DefeatedOpponent: @ 0x08228A6C
 	@ event command: applymovement
 	applymovement 0x0001, Movement_08243637
 	@ event command: waitmovement
 	waitmovement 0x0000
 	compare_var_to_value 0x4002, 0x0000
-	call_if 0x01, EventScript_JP_08228B4F
+	call_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_PlayerWon
 	compare_var_to_value 0x4002, 0x0001
-	call_if 0x01, EventScript_JP_08228B58
+	call_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_PlayerWonDraw
 	playse 0x00DF
-	call EventScript_JP_082293BA
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
 	delay 0x003C
 	setvar 0x8004, 0x0003
 	@ event command: special
@@ -238,12 +238,12 @@ EventScript_JP_08228A6C: @ 0x08228A6C
 	special CallFrontierUtilFunc
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_08228AEE
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_WonTourney
 	setvar 0x8006, 0x0001
 	@ event command: warp
 	warp MAP_ID_BATTLE_FRONTIER_BATTLE_DOME_PRE_BATTLE_ROOM, 0xFF, 0x0005, 0x0003
 	.byte 0x27
-EventScript_JP_08228AEE: @ 0x08228AEE
+BattleFrontier_BattleDomeBattleRoom_EventScript_WonTourney: @ 0x08228AEE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -256,36 +256,36 @@ EventScript_JP_08228AEE: @ 0x08228AEE
 	special CallFrontierUtilFunc
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08228B22
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_WonLvOpenTourney
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_PlayerIsLv50Champ
 	callstd 0x04
-	goto EventScript_JP_08228B2A
-EventScript_JP_08228B22: @ 0x08228B22
+	goto BattleFrontier_BattleDomeBattleRoom_EventScript_CelebrateWin
+BattleFrontier_BattleDomeBattleRoom_EventScript_WonLvOpenTourney: @ 0x08228B22
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_PlayerIsLvOpenChamp
 	callstd 0x04
-EventScript_JP_08228B2A: @ 0x08228B2A
+BattleFrontier_BattleDomeBattleRoom_EventScript_CelebrateWin: @ 0x08228B2A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special DoDomeConfetti
 	playse 0x00DF
-	call EventScript_JP_082293BA
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
 	delay 0x003C
 	setvar 0x8004, 0x0002
 	setvar 0x8005, 0x0000
 	setvar 0x8006, 0x0003
 	@ event command: special
 	special CallFrontierUtilFunc
-	goto EventScript_JP_08229481
-EventScript_JP_08228B4F: @ 0x08228B4F
+	goto BattleFrontier_BattleDomeBattleRoom_EventScript_WarpToLobby
+BattleFrontier_BattleDomeBattleRoom_EventScript_PlayerWon: @ 0x08228B4F
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_PlayerIsWinner
 	callstd 0x04
 	return
-EventScript_JP_08228B58: @ 0x08228B58
+BattleFrontier_BattleDomeBattleRoom_EventScript_PlayerWonDraw: @ 0x08228B58
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_RefereesDecidedWinnerPlayer
 	callstd 0x04
 	return
-EventScript_JP_08228B61: @ 0x08228B61
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayer: @ 0x08228B61
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0001
@@ -293,154 +293,154 @@ EventScript_JP_08228B61: @ 0x08228B61
 	@ event command: special
 	special CallBattleDomeFunction
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08228BAF
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerFirstAttempt
 	setvar 0x8004, 0x0001
 	setvar 0x8005, 0x0007
 	@ event command: special
 	special CallBattleDomeFunction
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08228C02
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerNeverWon
 	setvar 0x8004, 0x0001
 	setvar 0x8005, 0x0001
 	@ event command: special
 	special CallBattleDomeFunction
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08228CF6
-	goto EventScript_JP_08228C55
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerBrokenStreak
+	goto BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerChampion
 	.byte 0x03
-EventScript_JP_08228BAF: @ 0x08228BAF
-	call EventScript_JP_08228D49
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerFirstAttempt: @ 0x08228BAF
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_GetRoundNum
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08228BE6
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerFirstAttemptRound1
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08228BED
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerFirstAttemptRound2
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08228BF4
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerFirstAttemptSemifinal
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08228BFB
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerFirstAttemptFinal
 	return
-EventScript_JP_08228BE6: @ 0x08228BE6
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerFirstAttemptRound1: @ 0x08228BE6
 	message BattleFrontier_BattleDomeBattleRoom_Text_BrightNewHope_Copy_Rom_229694
 	waitmessage
 	return
-EventScript_JP_08228BED: @ 0x08228BED
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerFirstAttemptRound2: @ 0x08228BED
 	message BattleFrontier_BattleDomeBattleRoom_Text_RisingStar
 	waitmessage
 	return
-EventScript_JP_08228BF4: @ 0x08228BF4
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerFirstAttemptSemifinal: @ 0x08228BF4
 	message BattleFrontier_BattleDomeBattleRoom_Text_WillTheyRaceToChampionship
 	waitmessage
 	return
-EventScript_JP_08228BFB: @ 0x08228BFB
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerFirstAttemptFinal: @ 0x08228BFB
 	message BattleFrontier_BattleDomeBattleRoom_Text_CanAchieveChampionFirstTry
 	waitmessage
 	return
-EventScript_JP_08228C02: @ 0x08228C02
-	call EventScript_JP_08228D49
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerNeverWon: @ 0x08228C02
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_GetRoundNum
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08228C39
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerNeverWonRound1
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08228C40
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerNeverWonRound2
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08228C47
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerNeverWonSemifinal
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08228C4E
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerNeverWonFinal
 	return
-EventScript_JP_08228C39: @ 0x08228C39
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerNeverWonRound1: @ 0x08228C39
 	message BattleFrontier_BattleDomeBattleRoom_Text_CanLossBeAvenged
 	waitmessage
 	return
-EventScript_JP_08228C40: @ 0x08228C40
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerNeverWonRound2: @ 0x08228C40
 	message BattleFrontier_BattleDomeBattleRoom_Text_OnFireForChampionship
 	waitmessage
 	return
-EventScript_JP_08228C47: @ 0x08228C47
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerNeverWonSemifinal: @ 0x08228C47
 	message BattleFrontier_BattleDomeBattleRoom_Text_WinHereAdvancesToFinal
 	waitmessage
 	return
-EventScript_JP_08228C4E: @ 0x08228C4E
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerNeverWonFinal: @ 0x08228C4E
 	message BattleFrontier_BattleDomeBattleRoom_Text_WillLongHeldDreamComeTrue
 	waitmessage
 	return
-EventScript_JP_08228C55: @ 0x08228C55
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerChampion: @ 0x08228C55
 	compare_var_to_value 0x400F, 0x0003
-	goto_if 0x05, EventScript_JP_08228C91
+	goto_if 0x05, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerChampionNoTucker
 	copyvar 0x8000, 0x400E
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08228CE4
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerPreTuckerSilver
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08228CED
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerPreTuckerGold
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08228CE4
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerPreTuckerSilver
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_08228CED
-EventScript_JP_08228C91: @ 0x08228C91
-	call EventScript_JP_08228D49
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerPreTuckerGold
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerChampionNoTucker: @ 0x08228C91
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_GetRoundNum
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08228CC8
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerChampionRound1
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08228CCF
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerChampionRound2
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08228CD6
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerChampionSemifinal
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08228CDD
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerChampionFinal
 	return
-EventScript_JP_08228CC8: @ 0x08228CC8
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerChampionRound1: @ 0x08228CC8
 	message BattleFrontier_BattleDomeBattleRoom_Text_TheInvincibleChampion
 	waitmessage
 	return
-EventScript_JP_08228CCF: @ 0x08228CCF
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerChampionRound2: @ 0x08228CCF
 	message BattleFrontier_BattleDomeBattleRoom_Text_CanAnyoneHopeToBeatTrainer
 	waitmessage
 	return
-EventScript_JP_08228CD6: @ 0x08228CD6
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerChampionSemifinal: @ 0x08228CD6
 	message BattleFrontier_BattleDomeBattleRoom_Text_DoBattlesExistSolelyForTrainer
 	waitmessage
 	return
-EventScript_JP_08228CDD: @ 0x08228CDD
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerChampionFinal: @ 0x08228CDD
 	message BattleFrontier_BattleDomeBattleRoom_Text_CurrentChampAimingToRetainTitle
 	waitmessage
 	return
-EventScript_JP_08228CE4: @ 0x08228CE4
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerPreTuckerSilver: @ 0x08228CE4
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_FeelGlowOfTrueMaster
 	callstd 0x04
 	return
-EventScript_JP_08228CED: @ 0x08228CED
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerPreTuckerGold: @ 0x08228CED
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_CanWinStreakBeStretched
 	callstd 0x04
 	return
-EventScript_JP_08228CF6: @ 0x08228CF6
-	call EventScript_JP_08228D49
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerBrokenStreak: @ 0x08228CF6
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_GetRoundNum
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08228D2D
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerBrokenStreakRound1
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08228D34
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerBrokenStreakRound2
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08228D3B
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerBrokenStreakSemifinal
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08228D42
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerBrokenStreakFinal
 	return
-EventScript_JP_08228D2D: @ 0x08228D2D
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerBrokenStreakRound1: @ 0x08228D2D
 	message BattleFrontier_BattleDomeBattleRoom_Text_FormerChampHasReturned
 	waitmessage
 	return
-EventScript_JP_08228D34: @ 0x08228D34
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerBrokenStreakRound2: @ 0x08228D34
 	message BattleFrontier_BattleDomeBattleRoom_Text_FormerToughnessReturned
 	waitmessage
 	return
-EventScript_JP_08228D3B: @ 0x08228D3B
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerBrokenStreakSemifinal: @ 0x08228D3B
 	message BattleFrontier_BattleDomeBattleRoom_Text_WillDoExpectedAdvanceToFinals
 	waitmessage
 	return
-EventScript_JP_08228D42: @ 0x08228D42
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayerBrokenStreakFinal: @ 0x08228D42
 	message BattleFrontier_BattleDomeBattleRoom_Text_WillFormerChampRegainGlory
 	waitmessage
 	return
-EventScript_JP_08228D49: @ 0x08228D49
+BattleFrontier_BattleDomeBattleRoom_EventScript_GetRoundNum: @ 0x08228D49
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0001
@@ -448,24 +448,24 @@ EventScript_JP_08228D49: @ 0x08228D49
 	@ event command: special
 	special CallFrontierUtilFunc
 	return
-EventScript_JP_08228D57: @ 0x08228D57
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnounceTucker: @ 0x08228D57
 	copyvar 0x8000, 0x400E
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08228D88
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnounceTuckerSilver
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08228D95
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnounceTuckerGold
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08228D88
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnounceTuckerSilver
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_08228D95
-EventScript_JP_08228D88: @ 0x08228D88
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AnnounceTuckerGold
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnounceTuckerSilver: @ 0x08228D88
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_MakeWayForDomeAceTucker
 	callstd 0x04
-	goto EventScript_JP_08228D9D
-EventScript_JP_08228D95: @ 0x08228D95
+	goto BattleFrontier_BattleDomeBattleRoom_EventScript_TuckerEnter
+BattleFrontier_BattleDomeBattleRoom_EventScript_AnnounceTuckerGold: @ 0x08228D95
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_LegendHasReturnedDomeAceTucker
 	callstd 0x04
-EventScript_JP_08228D9D: @ 0x08228D9D
+BattleFrontier_BattleDomeBattleRoom_EventScript_TuckerEnter: @ 0x08228D9D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	closemessage
@@ -476,59 +476,59 @@ EventScript_JP_08228D9D: @ 0x08228D9D
 	@ event command: applymovement
 	applymovement 0x000F, BattleFrontier_BattleDomePreBattleRoom_Movement_SetVisible_WalkUpX3_FaceLeft_Delay8_Then106Actions_FaceLeft_Delay4_WalkLeftX2
 	playse 0x00DF
-	call EventScript_JP_082293BA
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
 	waitse
 	playse 0x00DF
-	call EventScript_JP_082293BA
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
 	waitse
 	playse 0x00DF
-	call EventScript_JP_082293BA
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
 	waitse
 	playse 0x00DF
-	call EventScript_JP_082293BA
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
 	waitse
 	playse 0x00DF
-	call EventScript_JP_082293BA
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
 	waitse
 	@ event command: waitmovement
 	waitmovement 0x0000
 	message BattleFrontier_BattleDomeBattleRoom_Text_SpectatorTuckerChant
 	waitmessage
 	playse 0x00DF
-	call EventScript_JP_082293BA
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
 	waitse
 	copyvar 0x8000, 0x400E
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08228ED2
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_TuckerGoldIntro
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08228E45
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_BattleTuckerSilver
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_08228EFF
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_BattleTuckerGold
 	setvar 0x8004, 0x0001
 	setvar 0x8005, 0x0007
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x05, EventScript_JP_08228E45
+	goto_if 0x05, BattleFrontier_BattleDomeBattleRoom_EventScript_BattleTuckerSilver
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_TuckerSilverIntro
 	callstd 0x04
 	setvar 0x8004, 0x0002
 	setvar 0x8005, 0x0007
 	@ event command: special
 	special CallFrontierUtilFunc
-EventScript_JP_08228E45: @ 0x08228E45
+BattleFrontier_BattleDomeBattleRoom_EventScript_BattleTuckerSilver: @ 0x08228E45
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_LetsSeeYourStrategy
 	callstd 0x04
-	call EventScript_JP_08228F8C
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_DoTuckerBattle
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08228FAC
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_LostToTucker
 	compare_var_to_value 0x8000, 0x0009
-	goto_if 0x01, EventScript_JP_08228FAC
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_LostToTucker
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08228FC2
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_TuckerDraw
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_IncredibleVictorIsPlayer
 	callstd 0x04
 	setvar 0x8004, 0x000C
@@ -539,7 +539,7 @@ EventScript_JP_08228E45: @ 0x08228E45
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x05, EventScript_JP_08228AEE
+	goto_if 0x05, BattleFrontier_BattleDomeBattleRoom_EventScript_WonTourney
 	closemessage
 	@ event command: applymovement
 	applymovement 0x000F, BattleFrontier_BattleDomePreBattleRoom_Movement_WalkLeftX2
@@ -556,8 +556,8 @@ EventScript_JP_08228E45: @ 0x08228E45
 	special CallFrontierUtilFunc
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_WontUnderestimateYouNextTime
 	callstd 0x04
-	goto EventScript_JP_08228AEE
-EventScript_JP_08228ED2: @ 0x08228ED2
+	goto BattleFrontier_BattleDomeBattleRoom_EventScript_WonTourney
+BattleFrontier_BattleDomeBattleRoom_EventScript_TuckerGoldIntro: @ 0x08228ED2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0001
@@ -565,26 +565,26 @@ EventScript_JP_08228ED2: @ 0x08228ED2
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x05, EventScript_JP_08228EFF
+	goto_if 0x05, BattleFrontier_BattleDomeBattleRoom_EventScript_BattleTuckerGold
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_TuckerGoldIntro
 	callstd 0x04
 	setvar 0x8004, 0x0002
 	setvar 0x8005, 0x0007
 	@ event command: special
 	special CallFrontierUtilFunc
-EventScript_JP_08228EFF: @ 0x08228EFF
+BattleFrontier_BattleDomeBattleRoom_EventScript_BattleTuckerGold: @ 0x08228EFF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_UnleashAllPowerIPossess
 	callstd 0x04
-	call EventScript_JP_08228F8C
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_DoTuckerBattle
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08228FAC
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_LostToTucker
 	compare_var_to_value 0x8000, 0x0009
-	goto_if 0x01, EventScript_JP_08228FAC
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_LostToTucker
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08228FC2
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_TuckerDraw
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_IncredibleVictorIsPlayer
 	callstd 0x04
 	setvar 0x8004, 0x000C
@@ -595,7 +595,7 @@ EventScript_JP_08228EFF: @ 0x08228EFF
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x800D, 0x0002
-	goto_if 0x01, EventScript_JP_08228AEE
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_WonTourney
 	closemessage
 	@ event command: applymovement
 	applymovement 0x000F, BattleFrontier_BattleDomePreBattleRoom_Movement_WalkLeftX2
@@ -612,8 +612,8 @@ EventScript_JP_08228EFF: @ 0x08228EFF
 	special CallFrontierUtilFunc
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_LookForwardToNextEncounter
 	callstd 0x04
-	goto EventScript_JP_08228AEE
-EventScript_JP_08228F8C: @ 0x08228F8C
+	goto BattleFrontier_BattleDomeBattleRoom_EventScript_WonTourney
+BattleFrontier_BattleDomeBattleRoom_EventScript_DoTuckerBattle: @ 0x08228F8C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_PlayerVersusTucker
@@ -625,19 +625,19 @@ EventScript_JP_08228F8C: @ 0x08228F8C
 	applymovement 0x000F, BattleFrontier_BattleDomePreBattleRoom_Movement_WalkLeft_2
 	@ event command: waitmovement
 	waitmovement 0x0000
-	call EventScript_JP_08228FCC
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_DoDomeBattle
 	return
-EventScript_JP_08228FAC: @ 0x08228FAC
+BattleFrontier_BattleDomeBattleRoom_EventScript_LostToTucker: @ 0x08228FAC
 	loadword 0x00, BattleFrontier_BattleDomeBattleRoom_Text_WinnerIsTucker
 	callstd 0x04
 	playse 0x00DF
-	call EventScript_JP_082293BA
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
 	waitse
-	goto EventScript_JP_08228A19
-EventScript_JP_08228FC2: @ 0x08228FC2
+	goto BattleFrontier_BattleDomeBattleRoom_EventScript_LostTourney
+BattleFrontier_BattleDomeBattleRoom_EventScript_TuckerDraw: @ 0x08228FC2
 	setvar 0x4002, 0x0002
-	goto EventScript_JP_08228983
-EventScript_JP_08228FCC: @ 0x08228FCC
+	goto BattleFrontier_BattleDomeBattleRoom_EventScript_Draw
+BattleFrontier_BattleDomeBattleRoom_EventScript_DoDomeBattle: @ 0x08228FCC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0002
@@ -666,15 +666,15 @@ EventScript_JP_08228FCC: @ 0x08228FCC
 gMapScriptConditionTable_BattleFrontier_BattleDomeBattleRoom_OnWarpIntoMap: @ 0x0822900D
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_08229017
+	.4byte BattleFrontier_BattleDomeBattleRoom_EventScript_SetUpObjects
 	.2byte 0
-EventScript_JP_08229017: @ 0x08229017
+BattleFrontier_BattleDomeBattleRoom_EventScript_SetUpObjects: @ 0x08229017
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: hideobjectat
 	hideobjectat 0x000D, MAP_ID_BATTLE_FRONTIER_BATTLE_DOME_BATTLE_ROOM
-	call EventScript_JP_0822908E
-	call EventScript_JP_08228868
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AddAudience
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_SetPlayerGfx
 	setvar 0x4001, 0x0001
 	@ event command: applymovement
 	applymovement 0x00FF, BattleFrontier_BattleDomePreBattleRoom_Movement_SetInvisible
@@ -683,13 +683,13 @@ EventScript_JP_08229017: @ 0x08229017
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x800D, 0x0003
-	goto_if 0x05, EventScript_JP_0822907B
+	goto_if 0x05, BattleFrontier_BattleDomeBattleRoom_EventScript_EndSetUpObjects
 	setvar 0x8004, 0x0009
 	@ event command: special
 	special CallFrontierUtilFunc
 	copyvar 0x400E, 0x800D
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0822907B
+	goto_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_EndSetUpObjects
 	call 0x08222264
 	setobjectxyperm 0x000F, 0x000D, 0x0009
 	@ event command: removeobject
@@ -698,28 +698,28 @@ EventScript_JP_08229017: @ 0x08229017
 	addobject 0x000F
 	@ event command: applymovement
 	applymovement 0x000F, BattleFrontier_BattleDomePreBattleRoom_Movement_FaceUp_SetInvisible
-EventScript_JP_0822907B: @ 0x0822907B
+BattleFrontier_BattleDomeBattleRoom_EventScript_EndSetUpObjects: @ 0x0822907B
 	end
-EventScript_JP_0822907C: @ 0x0822907C
+BattleFrontier_BattleDomeBattleRoom_OnResume: @ 0x0822907C
 	compare_var_to_value 0x4009, 0x0001
-	call_if 0x01, EventScript_JP_08229088
+	call_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_CallAddAudience
 	end
-EventScript_JP_08229088: @ 0x08229088
-	call EventScript_JP_0822908E
+BattleFrontier_BattleDomeBattleRoom_EventScript_CallAddAudience: @ 0x08229088
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AddAudience
 	return
-EventScript_JP_0822908E: @ 0x0822908E
+BattleFrontier_BattleDomeBattleRoom_EventScript_AddAudience: @ 0x0822908E
 	compare_var_to_value 0x400F, 0x0000
-	call_if 0x01, EventScript_JP_082290BB
+	call_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AddRound1Audience
 	compare_var_to_value 0x400F, 0x0001
-	call_if 0x01, EventScript_JP_082290BC
+	call_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AddRound2Audience
 	compare_var_to_value 0x400F, 0x0002
-	call_if 0x01, EventScript_JP_08229120
+	call_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AddSemifinalAudience
 	compare_var_to_value 0x400F, 0x0003
-	call_if 0x01, EventScript_JP_082291DE
+	call_if 0x01, BattleFrontier_BattleDomeBattleRoom_EventScript_AddFinalAudience
 	return
-EventScript_JP_082290BB: @ 0x082290BB
+BattleFrontier_BattleDomeBattleRoom_EventScript_AddRound1Audience: @ 0x082290BB
 	return
-EventScript_JP_082290BC: @ 0x082290BC
+BattleFrontier_BattleDomeBattleRoom_EventScript_AddRound2Audience: @ 0x082290BC
 	createvobject 0x2E, 0x01, 0x0003, 0x0000, 0x03, 0x01
 	createvobject 0x16, 0x04, 0x0006, 0x0000, 0x03, 0x01
 	createvobject 0x05, 0x06, 0x0008, 0x0000, 0x03, 0x01
@@ -732,7 +732,7 @@ EventScript_JP_082290BC: @ 0x082290BC
 	createvobject 0x23, 0x1A, 0x0002, 0x0002, 0x03, 0x01
 	createvobject 0x26, 0x1D, 0x0005, 0x0001, 0x03, 0x01
 	return
-EventScript_JP_08229120: @ 0x08229120
+BattleFrontier_BattleDomeBattleRoom_EventScript_AddSemifinalAudience: @ 0x08229120
 	createvobject 0x2E, 0x01, 0x0003, 0x0000, 0x03, 0x01
 	createvobject 0x16, 0x04, 0x0006, 0x0000, 0x03, 0x01
 	createvobject 0x05, 0x06, 0x0008, 0x0000, 0x03, 0x01
@@ -755,7 +755,7 @@ EventScript_JP_08229120: @ 0x08229120
 	createvobject 0x53, 0x1E, 0x0006, 0x0002, 0x03, 0x01
 	createvobject 0x22, 0x1F, 0x0008, 0x0002, 0x03, 0x01
 	return
-EventScript_JP_082291DE: @ 0x082291DE
+BattleFrontier_BattleDomeBattleRoom_EventScript_AddFinalAudience: @ 0x082291DE
 	createvobject 0x05, 0x00, 0x0002, 0x0000, 0x03, 0x01
 	createvobject 0x2E, 0x01, 0x0003, 0x0000, 0x03, 0x01
 	createvobject 0x2D, 0x02, 0x000F, 0x0000, 0x03, 0x01
@@ -998,7 +998,7 @@ BattleFrontier_BattleDomePreBattleRoom_Movement_WalkLeftX2: @ 0x082293B7
 	walk_left
 	walk_left
 	step_end
-EventScript_JP_082293BA: @ 0x082293BA
+BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround: @ 0x082293BA
 	turnvobject 0x00, 0x04
 	turnvobject 0x02, 0x04
 	turnvobject 0x04, 0x04
@@ -1066,22 +1066,22 @@ EventScript_JP_082293BA: @ 0x082293BA
 	turnvobject 0x1F, 0x01
 	delay 0x0014
 	return
-EventScript_JP_08229481: @ 0x08229481
+BattleFrontier_BattleDomeBattleRoom_EventScript_WarpToLobby: @ 0x08229481
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	copyvar 0x800D, 0x40CE
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0822949B
+	goto_if 0x01, BattleFrontier_BattleDomePreBattleRoom_EventScript_WarpToLobbyDoubles
 	@ event command: warp
 	warp MAP_ID_BATTLE_FRONTIER_BATTLE_DOME_LOBBY, 0xFF, 0x0005, 0x000B
 	.byte 0x27, 0x02
-EventScript_JP_0822949B: @ 0x0822949B
+BattleFrontier_BattleDomePreBattleRoom_EventScript_WarpToLobbyDoubles: @ 0x0822949B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: warp
 	warp MAP_ID_BATTLE_FRONTIER_BATTLE_DOME_LOBBY, 0xFF, 0x0011, 0x000B
 	.byte 0x27, 0x02
-EventScript_JP_082294A5: @ 0x082294A5
+BattleFrontier_BattleDomeBattleRoom_EventScript_SetWalkingAudienceMemberPos: @ 0x082294A5
 	random 0x0002
 	copyvar 0x400D, 0x800D
 	compare_var_to_value 0x400D, 0x0000
@@ -1089,7 +1089,7 @@ EventScript_JP_082294A5: @ 0x082294A5
 	setobjectxyperm 0x0006, 0x0002, 0x0000
 	setobjectmovementtype 0x0006, 0x0A
 	return
-EventScript_JP_082294C4: @ 0x082294C4
+BattleFrontier_BattleDomeBattleRoom_EventScript_TryDoAudienceMemberWalkToSeat: @ 0x082294C4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	compare_var_to_value 0x400D, 0x0000
