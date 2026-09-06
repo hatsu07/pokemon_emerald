@@ -118,7 +118,7 @@ BattleFrontier_BattlePalaceBattleRoom_EventScript_BeginChallenge: @ 0x0822B1F5
 	applymovement 0x0001, BattleFrontier_BattlePalaceCorridor_Movement_SetVisible_WalkUpX4_FaceRight
 	@ event command: waitmovement
 	waitmovement 0x0000
-EventScript_JP_0822B1FF: @ 0x0822B1FF
+BattleFrontier_BattlePalaceBattleRoom_EventScript_NextOpponentEnter: @ 0x0822B1FF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0003
@@ -286,7 +286,7 @@ BattleFrontier_BattlePalaceBattleRoom_EventScript_ContinueChallenge: @ 0x0822B45
 	@ event command: applymovement
 	applymovement 0x0003, BattleFrontier_BattlePalaceCorridor_Movement_SetVisible_WalkUpX4_FaceRight + 0x5
 	closemessage
-	goto EventScript_JP_0822B1FF
+	goto BattleFrontier_BattlePalaceBattleRoom_EventScript_NextOpponentEnter
 BattleFrontier_BattlePalaceBattleRoom_EventScript_WarpToLobbyWon: @ 0x0822B468
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
