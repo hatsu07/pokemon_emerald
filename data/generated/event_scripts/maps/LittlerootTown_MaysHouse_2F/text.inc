@@ -4173,7 +4173,7 @@ EventScript_JP_081F6D10: @ 0x081F6D10
 	loadword 0x00, 0x02021C7C
 	callstd 0x04
 	waitmessage
-	call EventScript_JP_0822B737
+	call BattleFrontier_BattlePalaceBattleRoom_EventScript_DoPalaceBattle
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
 	goto_if 0x01, EventScript_JP_081F6D69

@@ -85,9 +85,9 @@ BattleFrontier_BattlePalaceBattleRoom_EventScript_SetPlayerGfxFemale: @ 0x0822B1
 gMapScriptConditionTable_BattleFrontier_BattlePalaceBattleRoom_OnFrame: @ 0x0822B1A1
 	@ conditional map script table
 	.2byte 0x4000, 0x0000
-	.4byte EventScript_JP_0822B1AB
+	.4byte BattleFrontier_BattlePalaceBattleRoom_EventScript_EnterRoom
 	.2byte 0
-EventScript_JP_0822B1AB: @ 0x0822B1AB
+BattleFrontier_BattlePalaceBattleRoom_EventScript_EnterRoom: @ 0x0822B1AB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: showobjectat
@@ -110,7 +110,7 @@ EventScript_JP_0822B1AB: @ 0x0822B1AB
 	setvar 0x8006, 0x0001
 	@ event command: special
 	special CallFrontierUtilFunc
-	goto EventScript_JP_0822B2CA
+	goto BattleFrontier_BattlePalaceBattleRoom_EventScript_AskReadyForOpponent
 BattleFrontier_BattlePalaceBattleRoom_EventScript_BeginChallenge: @ 0x0822B1F5
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
@@ -136,10 +136,10 @@ EventScript_JP_0822B1FF: @ 0x0822B1FF
 	loadword 0x00, 0x02021C7C
 	callstd 0x04
 	waitmessage
-	call EventScript_JP_0822B737
+	call BattleFrontier_BattlePalaceBattleRoom_EventScript_DoPalaceBattle
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0822B251
+	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_DefeatedOpponent
 BattleFrontier_BattlePalaceBattleRoom_EventScript_WarpToLobbyLost: @ 0x0822B23A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
@@ -149,7 +149,7 @@ BattleFrontier_BattlePalaceBattleRoom_EventScript_WarpToLobbyLost: @ 0x0822B23A
 	@ event command: special
 	special CallFrontierUtilFunc
 	goto BattleFrontier_BattlePalaceBattleRoom_EventScript_WarpToLobby
-EventScript_JP_0822B251: @ 0x0822B251
+BattleFrontier_BattlePalaceBattleRoom_EventScript_DefeatedOpponent: @ 0x0822B251
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	call BattleFrontier_EventScript_IncrementWinStreak
@@ -192,7 +192,7 @@ EventScript_JP_0822B251: @ 0x0822B251
 	waitfanfare
 	@ event command: special
 	special HealPlayerParty
-EventScript_JP_0822B2CA: @ 0x0822B2CA
+BattleFrontier_BattlePalaceBattleRoom_EventScript_AskReadyForOpponent: @ 0x0822B2CA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0009
@@ -231,7 +231,7 @@ EventScript_JP_0822B2CA: @ 0x0822B2CA
 	compare_var_to_value 0x8000, 0x0003
 	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_AskRetireChallenge
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_0822B2CA
+	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_AskReadyForOpponent
 BattleFrontier_BattlePalaceBattleRoom_EventScript_AskReadyForOpponentNoRecord: @ 0x0822B382
 	multichoice 0x14, 0x06, 0x68, 0x01
 	copyvar 0x8000, 0x800D
@@ -242,42 +242,42 @@ BattleFrontier_BattlePalaceBattleRoom_EventScript_AskReadyForOpponentNoRecord: @
 	compare_var_to_value 0x8000, 0x0002
 	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_AskRetireChallenge
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_0822B2CA
+	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_AskReadyForOpponent
 BattleFrontier_BattlePalaceBattleRoom_EventScript_AskRecordBattle: @ 0x0822B3B8
 	message BattleFrontier_BattlePalaceBattleRoom_Text_RecordLastMatch
 	waitmessage
 	multichoicedefault 0x14, 0x08, 0x5E, 0x01, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0822B2CA
+	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_AskReadyForOpponent
 	compare_var_to_value 0x8000, 0x0000
 	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_RecordBattle
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_0822B2CA
+	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_AskReadyForOpponent
 BattleFrontier_BattlePalaceBattleRoom_EventScript_RecordBattle: @ 0x0822B3EA
 	call 0x0821F8F5
-	goto EventScript_JP_0822B2CA
+	goto BattleFrontier_BattlePalaceBattleRoom_EventScript_AskReadyForOpponent
 BattleFrontier_BattlePalaceBattleRoom_EventScript_AskPauseChallenge: @ 0x0822B3F4
 	loadword 0x00, BattleFrontier_BattlePalaceBattleRoom_Text_SaveAndQuitGame
 	callstd 0x05
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_0822B2CA
+	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_AskReadyForOpponent
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0822B47F
+	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_PauseChallenge
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_0822B2CA
+	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_AskReadyForOpponent
 BattleFrontier_BattlePalaceBattleRoom_EventScript_AskRetireChallenge: @ 0x0822B422
 	message BattleFrontier_BattlePalaceBattleRoom_Text_WishToQuitChallenge
 	waitmessage
 	multichoicedefault 0x14, 0x08, 0x5E, 0x01, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0822B2CA
+	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_AskReadyForOpponent
 	compare_var_to_value 0x8000, 0x0000
 	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_WarpToLobbyLost
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_0822B2CA
+	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_AskReadyForOpponent
 BattleFrontier_BattlePalaceBattleRoom_EventScript_ContinueChallenge: @ 0x0822B454
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
@@ -296,7 +296,7 @@ BattleFrontier_BattlePalaceBattleRoom_EventScript_WarpToLobbyWon: @ 0x0822B468
 	@ event command: special
 	special CallFrontierUtilFunc
 	goto BattleFrontier_BattlePalaceBattleRoom_EventScript_WarpToLobby
-EventScript_JP_0822B47F: @ 0x0822B47F
+BattleFrontier_BattlePalaceBattleRoom_EventScript_PauseChallenge: @ 0x0822B47F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message BattleFrontier_BattlePalaceBattleRoom_Text_SavingData
@@ -314,11 +314,11 @@ EventScript_JP_0822B47F: @ 0x0822B47F
 	end
 BattleFrontier_BattlePalaceBattleRoom_EventScript_MavenUpNext: @ 0x0822B4A1
 	compare_var_to_value 0x4002, 0x0001
-	goto_if 0x01, EventScript_JP_0822B4B9
+	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_AskReadyForMaven
 	loadword 0x00, BattleFrontier_BattlePalaceBattleRoom_Text_ChallengingPalaceMaven
 	callstd 0x04
 	setvar 0x4002, 0x0001
-EventScript_JP_0822B4B9: @ 0x0822B4B9
+BattleFrontier_BattlePalaceBattleRoom_EventScript_AskReadyForMaven: @ 0x0822B4B9
 	message BattleFrontier_BattlePalaceBattleRoom_Text_ReadyForPalaceMaven
 	waitmessage
 	call 0x0821F921
@@ -327,7 +327,7 @@ EventScript_JP_0822B4B9: @ 0x0822B4B9
 	multichoice 0x13, 0x04, 0x67, 0x01
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_0822B546
+	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_BattleSpenser
 	compare_var_to_value 0x8000, 0x0001
 	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_AskRecordBattle
 	compare_var_to_value 0x8000, 0x0002
@@ -335,19 +335,19 @@ EventScript_JP_0822B4B9: @ 0x0822B4B9
 	compare_var_to_value 0x8000, 0x0003
 	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_AskRetireChallenge
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_0822B4B9
+	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_AskReadyForMaven
 BattleFrontier_BattlePalaceBattleRoom_EventScript_AskReadyForMavenNoRecord: @ 0x0822B510
 	multichoice 0x14, 0x06, 0x68, 0x01
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_0822B546
+	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_BattleSpenser
 	compare_var_to_value 0x8000, 0x0001
 	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_AskPauseChallenge
 	compare_var_to_value 0x8000, 0x0002
 	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_AskRetireChallenge
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_0822B4B9
-EventScript_JP_0822B546: @ 0x0822B546
+	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_AskReadyForMaven
+BattleFrontier_BattlePalaceBattleRoom_EventScript_BattleSpenser: @ 0x0822B546
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	call 0x08222264
@@ -395,11 +395,11 @@ EventScript_JP_0822B546: @ 0x0822B546
 BattleFrontier_BattlePalaceBattleRoom_EventScript_BattleSpenserSilver: @ 0x0822B5EA
 	loadword 0x00, BattleFrontier_BattlePalaceBattleRoom_Text_ProveYourBondWithMons
 	callstd 0x04
-	call EventScript_JP_0822B737
+	call BattleFrontier_BattlePalaceBattleRoom_EventScript_DoPalaceBattle
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0822B607
+	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_DefeatedSpenserSilver
 	goto BattleFrontier_BattlePalaceBattleRoom_EventScript_WarpToLobbyLost
-EventScript_JP_0822B607: @ 0x0822B607
+BattleFrontier_BattlePalaceBattleRoom_EventScript_DefeatedSpenserSilver: @ 0x0822B607
 	setvar 0x8004, 0x0006
 	@ event command: special
 	special CallBattlePalaceFunction
@@ -454,11 +454,11 @@ BattleFrontier_BattlePalaceBattleRoom_EventScript_IntroSpenserGold: @ 0x0822B67A
 BattleFrontier_BattlePalaceBattleRoom_EventScript_BattleSpenserGold: @ 0x0822B6A7
 	loadword 0x00, BattleFrontier_BattlePalaceBattleRoom_Text_Kaaah
 	callstd 0x04
-	call EventScript_JP_0822B737
+	call BattleFrontier_BattlePalaceBattleRoom_EventScript_DoPalaceBattle
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0822B6C4
+	goto_if 0x01, BattleFrontier_BattlePalaceBattleRoom_EventScript_DefeatedSpenserGold
 	goto BattleFrontier_BattlePalaceBattleRoom_EventScript_WarpToLobbyLost
-EventScript_JP_0822B6C4: @ 0x0822B6C4
+BattleFrontier_BattlePalaceBattleRoom_EventScript_DefeatedSpenserGold: @ 0x0822B6C4
 	setvar 0x8004, 0x0006
 	@ event command: special
 	special CallBattlePalaceFunction
@@ -495,7 +495,7 @@ EventScript_JP_0822B6C4: @ 0x0822B6C4
 	loadword 0x00, BattleFrontier_BattlePalaceBattleRoom_Text_SpenserComeSeeMeAgain
 	callstd 0x04
 	goto BattleFrontier_BattlePalaceBattleRoom_EventScript_WarpToLobbyWon
-EventScript_JP_0822B737: @ 0x0822B737
+BattleFrontier_BattlePalaceBattleRoom_EventScript_DoPalaceBattle: @ 0x0822B737
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	closemessage
