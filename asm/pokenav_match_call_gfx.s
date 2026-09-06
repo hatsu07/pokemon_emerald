@@ -5733,7 +5733,7 @@ CreateConditionGraphMenuLoopedTask: @ 0x081CD58C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CD5B8: .4byte 0x085F5990
+_081CD5B8: .4byte sLoopedTaskFuncs
 _081CD5BC: .4byte 0x00001810
 _081CD5C0: .4byte 0x081CD5E1
 	thumb_func_end CreateConditionGraphMenuLoopedTask
@@ -5858,7 +5858,7 @@ _081CD676:
 	movs r0, #3
 	b _081CD708
 	.align 2, 0
-_081CD6E0: .4byte gPokenavUnk4Data_085F5964
+_081CD6E0: .4byte sMenuBgTemplates
 _081CD6E4: .4byte 0x00007940
 _081CD6E8: .4byte 0x00000844
 _081CD6EC: .4byte 0x0000040B
@@ -5927,8 +5927,8 @@ _081CD752:
 	b _081CD710
 	.align 2, 0
 _081CD778: .4byte gPokenavCondition_Tilemap
-_081CD77C: .4byte gPokenavUnk4Data_085F58FC
-_081CD780: .4byte gPokenavUnk4Data_085F4E0C
+_081CD77C: .4byte gPokenavOptions_Tilemap
+_081CD780: .4byte gPokenavCondition_Pal
 _081CD784: .4byte gConditionText_Pal
 _081CD788: .4byte 0x00001814
 _081CD78C: .4byte 0x0000FFB0
@@ -6021,12 +6021,12 @@ _081CD856:
 	bl DeactivateAllTextPrinters
 	b _081CD710
 	.align 2, 0
-_081CD85C: .4byte gPokenavUnk4Data_085F5970
-_081CD860: .4byte gPokenavUnk4Data_085F5978
+_081CD85C: .4byte sMonNameGenderWindowTemplate
+_081CD860: .4byte sListIndexWindowTemplate
 _081CD864: .4byte 0x00001821
-_081CD868: .4byte gPokenavUnk4Data_085F5980
+_081CD868: .4byte sUnusedWindowTemplate1
 _081CD86C: .4byte 0x00001822
-_081CD870: .4byte gPokenavUnk4Data_085F5988
+_081CD870: .4byte sUnusedWindowTemplate2
 _081CD874: .4byte 0x00001823
 .LLoopedTask_OpenConditionGraphMenu_Case7:
 	movs r0, #0
@@ -7164,7 +7164,7 @@ CreateMonMarkingsOrPokeballIndicators: @ 0x081CE118
 	.align 2, 0
 _081CE198: .4byte 0x00001824
 _081CE19C: .4byte 0x00001826
-_081CE1A0: .4byte gPokenavUnk4Data_085F5944
+_081CE1A0: .4byte sConditionMonMarkings_Pal
 _081CE1A4: .4byte 0x081CE0FD
 _081CE1A8: .4byte 0x000028DC
 _081CE1AC:

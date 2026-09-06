@@ -293,13 +293,16 @@ sCityZoomTextSpriteTemplate: @ 0x085F4DF4
 	.if (. - sCityZoomTextSpriteTemplate) != 0x18
 	.error "sCityZoomTextSpriteTemplate must retain its original byte length"
 	.endif
-	.globl gPokenavUnk4Data_085F4E0C
-gPokenavUnk4Data_085F4E0C: @ 0x085F4E0C
+	.globl gPokenavCondition_Pal
+gPokenavCondition_Pal: @ 0x085F4E0C
 	@ analyzed canonical ROM range 0x085F4E0C-0x085F4E2B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x0C, 0x33, 0x8C, 0x39, 0xD7, 0x62, 0x77, 0x7B, 0xFE, 0x7F, 0x10, 0x4A, 0x7F, 0x32, 0x5F, 0x5B
 	.byte 0xDF, 0x1F, 0xFF, 0x5B, 0x8E, 0x3B, 0xFA, 0x5F, 0xBF, 0x6A, 0x7F, 0x7F, 0x70, 0x7E, 0xBB, 0x7F
+	.if (. - gPokenavCondition_Pal) != 0x20
+	.error "gPokenavCondition_Pal must retain its original byte length"
+	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085F4E2C: pokenav_match_call_gfx.s: LoopedTask_OpenConditionGraphMenu; use_pokeblock.s: LoadUsePokeblockMenuGfx
 	.globl gConditionGraphData_Pal
 gConditionGraphData_Pal: @ 0x085F4E2C
@@ -347,8 +350,8 @@ sConditionGraphData_Tilemap:
 	.error "sConditionGraphData_Tilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085F58FC: pokenav_match_call_gfx.s: LoopedTask_OpenConditionGraphMenu
-	.globl gPokenavUnk4Data_085F58FC
-gPokenavUnk4Data_085F58FC: @ 0x085F58FC
+	.globl gPokenavOptions_Tilemap
+gPokenavOptions_Tilemap: @ 0x085F58FC
 	@ analyzed canonical ROM range 0x085F58FC-0x085F5943
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x48 entries=36
@@ -357,49 +360,74 @@ gPokenavUnk4Data_085F58FC: @ 0x085F58FC
 	.2byte 0x1005, 0x1075, 0x1074, 0x1005, 0x1005, 0x1005, 0x1005, 0x1005
 	.2byte 0x1005, 0x1005, 0x1075, 0x1076, 0x1077, 0x1077, 0x1077, 0x1077
 	.2byte 0x1077, 0x1077, 0x1077, 0x1078
+	.if (. - gPokenavOptions_Tilemap) != 0x48
+	.error "gPokenavOptions_Tilemap must retain its original byte length"
+	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085F5944: pokenav_match_call_gfx.s: CreateMonMarkingsOrPokeballIndicators
-	.globl gPokenavUnk4Data_085F5944
-gPokenavUnk4Data_085F5944: @ 0x085F5944
+	.globl sConditionMonMarkings_Pal
+sConditionMonMarkings_Pal: @ 0x085F5944
 	@ analyzed canonical ROM range 0x085F5944-0x085F5963
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x77, 0x7B, 0x14, 0x73, 0x35, 0x73, 0xFF, 0x7F, 0xBC, 0x7B, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	.if (. - sConditionMonMarkings_Pal) != 0x20
+	.error "sConditionMonMarkings_Pal must retain its original byte length"
+	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085F5964: pokenav_match_call_gfx.s: LoopedTask_OpenConditionGraphMenu
-	.globl gPokenavUnk4Data_085F5964
-gPokenavUnk4Data_085F5964: @ 0x085F5964
+	.globl sMenuBgTemplates
+sMenuBgTemplates: @ 0x085F5964
 	@ analyzed canonical ROM range 0x085F5964-0x085F596F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x11F5, 0x0000, 0x21DE, 0x0000, 0x31EB, 0x0000
+	.if (. - sMenuBgTemplates) != 0x0C
+	.error "sMenuBgTemplates must retain its original byte length"
+	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085F5970: pokenav_match_call_gfx.s: LoopedTask_OpenConditionGraphMenu
-	.globl gPokenavUnk4Data_085F5970
-gPokenavUnk4Data_085F5970: @ 0x085F5970
+	.globl sMonNameGenderWindowTemplate
+sMonNameGenderWindowTemplate: @ 0x085F5970
 	@ analyzed canonical ROM range 0x085F5970-0x085F5977
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0D01, 0x0C01, 0x0F04, 0x0002
+	.if (. - sMonNameGenderWindowTemplate) != 0x08
+	.error "sMonNameGenderWindowTemplate must retain its original byte length"
+	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085F5978: pokenav_match_call_gfx.s: LoopedTask_OpenConditionGraphMenu
-	.globl gPokenavUnk4Data_085F5978
-gPokenavUnk4Data_085F5978: @ 0x085F5978
+	.globl sListIndexWindowTemplate
+sListIndexWindowTemplate: @ 0x085F5978
 	@ analyzed canonical ROM range 0x085F5978-0x085F597F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0101, 0x0706, 0x0F02, 0x0032
+	.if (. - sListIndexWindowTemplate) != 0x08
+	.error "sListIndexWindowTemplate must retain its original byte length"
+	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085F5980: pokenav_match_call_gfx.s: LoopedTask_OpenConditionGraphMenu
-	.globl gPokenavUnk4Data_085F5980
-gPokenavUnk4Data_085F5980: @ 0x085F5980
+	.globl sUnusedWindowTemplate1
+sUnusedWindowTemplate1: @ 0x085F5980
 	@ analyzed canonical ROM range 0x085F5980-0x085F5987
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0101, 0x051C, 0x0F02, 0x0040
+	.if (. - sUnusedWindowTemplate1) != 0x08
+	.error "sUnusedWindowTemplate1 must retain its original byte length"
+	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085F5988: pokenav_match_call_gfx.s: LoopedTask_OpenConditionGraphMenu
-	.globl gPokenavUnk4Data_085F5988
-gPokenavUnk4Data_085F5988: @ 0x085F5988
+	.globl sUnusedWindowTemplate2
+sUnusedWindowTemplate2: @ 0x085F5988
 	@ analyzed canonical ROM range 0x085F5988-0x085F598F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0D01, 0x031C, 0x0F02, 0x0040
+	.if (. - sUnusedWindowTemplate2) != 0x08
+	.error "sUnusedWindowTemplate2 must retain its original byte length"
+	.endif
+
+	@ Condition Graph menu looped-task function table.
+	.globl sLoopedTaskFuncs
+sLoopedTaskFuncs: @ 0x085F5990
 	.4byte NULL
 	.4byte LoopedTask_TransitionMons
 	.4byte LoopedTask_ExitConditionGraphMenu
@@ -407,6 +435,9 @@ gPokenavUnk4Data_085F5988: @ 0x085F5988
 	.4byte LoopedTask_SlideMonOut
 	.4byte LoopedTask_OpenMonMarkingsWindow
 	.4byte LoopedTask_CloseMonMarkingsWindow
+	.if (. - sLoopedTaskFuncs) != 0x1C
+	.error "sLoopedTaskFuncs must retain its original byte length"
+	.endif
 	@ Resolved pointer table; original ROM range 0x5F59AC..0x5F59BF.
 	.4byte MAP_NUM_ROUTE107
 	.4byte PSR_ABT_MODE
