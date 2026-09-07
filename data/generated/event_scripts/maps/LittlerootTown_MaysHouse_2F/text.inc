@@ -8227,22 +8227,22 @@ EventText_JP_081FCA24: @ 0x081FCA24
 EventText_JP_081FCA31: @ 0x081FCA31
 	.string "マリルリ“マリ　マリ!?{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081FCA3F
-EventScript_JP_081FCA3F: @ 0x081FCA3F
+.globl SlateportCity_OceanicMuseum_1F_EventScript_EntranceAttendant
+SlateportCity_OceanicMuseum_1F_EventScript_EntranceAttendant: @ 0x081FCA3F
 	loadword 0x00, EventText_JP_081FCCC1
 	callstd 0x02
 	end
-.globl EventScript_JP_081FCA48
-EventScript_JP_081FCA48: @ 0x081FCA48
+.globl SlateportCity_OceanicMuseum_1F_EventScript_PayEntranceFeeLeft
+SlateportCity_OceanicMuseum_1F_EventScript_PayEntranceFeeLeft: @ 0x081FCA48
 	lockall
 	@ event command: applymovement
 	applymovement 0x00FF, PetalburgCity_Ext_WallyFaceLeft
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081FCA6A
+	goto SlateportCity_OceanicMuseum_1F_EventScript_PayEntranceFee
 	.byte 0x02
-.globl EventScript_JP_081FCA59
-EventScript_JP_081FCA59: @ 0x081FCA59
+.globl SlateportCity_OceanicMuseum_1F_EventScript_PayEntranceFeeRight
+SlateportCity_OceanicMuseum_1F_EventScript_PayEntranceFeeRight: @ 0x081FCA59
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -8250,30 +8250,30 @@ EventScript_JP_081FCA59: @ 0x081FCA59
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterRight
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081FCA6A
+	goto SlateportCity_OceanicMuseum_1F_EventScript_PayEntranceFee
 	.byte 0x02
-EventScript_JP_081FCA6A: @ 0x081FCA6A
+SlateportCity_OceanicMuseum_1F_EventScript_PayEntranceFee: @ 0x081FCA6A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	showmoneybox 0x00, 0x00, 0x00
 	loadword 0x00, EventText_JP_081FCC7E
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081FCA91
+	goto_if 0x01, SlateportCity_OceanicMuseum_1F_EventScript_CheckMoneyForFee
 	closemessage
 	hidemoneybox
 	nop
 	nop
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkDown_1
+	applymovement 0x00FF, SlateportCity_OceanicMuseum_1F_Movement_PushPlayerBackFromCounter
 	@ event command: waitmovement
 	waitmovement 0x0000
 	releaseall
 	end
-EventScript_JP_081FCA91: @ 0x081FCA91
+SlateportCity_OceanicMuseum_1F_EventScript_CheckMoneyForFee: @ 0x081FCA91
 	checkmoney 0x00000032, 0x00
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FCAC1
+	goto_if 0x01, SlateportCity_OceanicMuseum_1F_EventScript_NotEnoughMoney
 	playse 0x005F
 	takemoney 0x00000032, 0x00
 	updatemoneybox 0x00, 0x00
@@ -8286,11 +8286,11 @@ EventScript_JP_081FCA91: @ 0x081FCA91
 	nop
 	releaseall
 	end
-EventScript_JP_081FCAC1: @ 0x081FCAC1
+SlateportCity_OceanicMuseum_1F_EventScript_NotEnoughMoney: @ 0x081FCAC1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkflag 0x0095
-	goto_if 0x00, EventScript_JP_081FCAE2
+	goto_if 0x00, SlateportCity_OceanicMuseum_1F_EventScript_AllowEntranceAnyway
 	loadword 0x00, EventText_JP_081FCCCC
 	callstd 0x04
 	closemessage
@@ -8298,12 +8298,12 @@ EventScript_JP_081FCAC1: @ 0x081FCAC1
 	nop
 	nop
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkDown_1
+	applymovement 0x00FF, SlateportCity_OceanicMuseum_1F_Movement_PushPlayerBackFromCounter
 	@ event command: waitmovement
 	waitmovement 0x0000
 	releaseall
 	end
-EventScript_JP_081FCAE2: @ 0x081FCAE2
+SlateportCity_OceanicMuseum_1F_EventScript_AllowEntranceAnyway: @ 0x081FCAE2
 	loadword 0x00, EventText_JP_081FCCDD
 	callstd 0x04
 	setvar 0x40AA, 0x0001
@@ -8312,107 +8312,107 @@ EventScript_JP_081FCAE2: @ 0x081FCAE2
 	nop
 	releaseall
 	end
-LittlerootTown_MaysHouse_2F_Movement_WalkDown_1: @ 0x081FCAF4
+SlateportCity_OceanicMuseum_1F_Movement_PushPlayerBackFromCounter: @ 0x081FCAF4
 	@ object movement sequence
 	walk_down
 	step_end
-.globl EventScript_JP_081FCAF6
-EventScript_JP_081FCAF6: @ 0x081FCAF6
+.globl SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt1
+SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt1: @ 0x081FCAF6
 	loadword 0x00, EventText_JP_081FCD12
 	callstd 0x02
 	end
-.globl EventScript_JP_081FCAFF
-EventScript_JP_081FCAFF: @ 0x081FCAFF
+.globl SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt2
+SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt2: @ 0x081FCAFF
 	loadword 0x00, EventText_JP_081FCD2D
 	callstd 0x02
 	end
-.globl EventScript_JP_081FCB08
-EventScript_JP_081FCB08: @ 0x081FCB08
+.globl SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt3
+SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt3: @ 0x081FCB08
 	loadword 0x00, EventText_JP_081FCD60
 	callstd 0x02
 	end
-.globl EventScript_JP_081FCB11
-EventScript_JP_081FCB11: @ 0x081FCB11
+.globl SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt4
+SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt4: @ 0x081FCB11
 	loadword 0x00, EventText_JP_081FCD7C
 	callstd 0x03
 	end
-.globl EventScript_JP_081FCB1A
-EventScript_JP_081FCB1A: @ 0x081FCB1A
+.globl SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt5
+SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt5: @ 0x081FCB1A
 	loadword 0x00, EventText_JP_081FCD97
 	callstd 0x02
 	end
-.globl EventScript_JP_081FCB23
-EventScript_JP_081FCB23: @ 0x081FCB23
+.globl SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt6
+SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt6: @ 0x081FCB23
 	loadword 0x00, EventText_JP_081FCDBB
 	callstd 0x02
 	end
-.globl EventScript_JP_081FCB2C
-EventScript_JP_081FCB2C: @ 0x081FCB2C
+.globl SlateportCity_OceanicMuseum_1F_EventScript_WhirlpoolExperiment
+SlateportCity_OceanicMuseum_1F_EventScript_WhirlpoolExperiment: @ 0x081FCB2C
 	loadword 0x00, EventText_JP_081FCF51
 	callstd 0x03
 	end
-.globl EventScript_JP_081FCB35
-EventScript_JP_081FCB35: @ 0x081FCB35
+.globl SlateportCity_OceanicMuseum_1F_EventScript_WaterfallExperiment
+SlateportCity_OceanicMuseum_1F_EventScript_WaterfallExperiment: @ 0x081FCB35
 	loadword 0x00, EventText_JP_081FCF9B
 	callstd 0x03
 	end
-.globl EventScript_JP_081FCB3E
-EventScript_JP_081FCB3E: @ 0x081FCB3E
+.globl SlateportCity_OceanicMuseum_1F_EventScript_OceanSoilDisplay
+SlateportCity_OceanicMuseum_1F_EventScript_OceanSoilDisplay: @ 0x081FCB3E
 	loadword 0x00, EventText_JP_081FCFEB
 	callstd 0x03
 	end
-.globl EventScript_JP_081FCB47
-EventScript_JP_081FCB47: @ 0x081FCB47
+.globl SlateportCity_OceanicMuseum_1F_EventScript_BeachSandDisplay
+SlateportCity_OceanicMuseum_1F_EventScript_BeachSandDisplay: @ 0x081FCB47
 	loadword 0x00, EventText_JP_081FD062
 	callstd 0x03
 	end
-.globl EventScript_JP_081FCB50
-EventScript_JP_081FCB50: @ 0x081FCB50
+.globl SlateportCity_OceanicMuseum_1F_EventScript_OceanicMinifact1
+SlateportCity_OceanicMuseum_1F_EventScript_OceanicMinifact1: @ 0x081FCB50
 	loadword 0x00, EventText_JP_081FD0D7
 	callstd 0x03
 	end
-.globl EventScript_JP_081FCB59
-EventScript_JP_081FCB59: @ 0x081FCB59
+.globl SlateportCity_OceanicMuseum_1F_EventScript_OceanicMinifact2
+SlateportCity_OceanicMuseum_1F_EventScript_OceanicMinifact2: @ 0x081FCB59
 	loadword 0x00, EventText_JP_081FD16B
 	callstd 0x03
 	end
-.globl EventScript_JP_081FCB62
-EventScript_JP_081FCB62: @ 0x081FCB62
+.globl SlateportCity_OceanicMuseum_1F_EventScript_OceanicMinifact3
+SlateportCity_OceanicMuseum_1F_EventScript_OceanicMinifact3: @ 0x081FCB62
 	loadword 0x00, EventText_JP_081FD1EA
 	callstd 0x03
 	end
-.globl EventScript_JP_081FCB6B
-EventScript_JP_081FCB6B: @ 0x081FCB6B
+.globl SlateportCity_OceanicMuseum_1F_EventScript_FossilDisplay
+SlateportCity_OceanicMuseum_1F_EventScript_FossilDisplay: @ 0x081FCB6B
 	loadword 0x00, EventText_JP_081FD258
 	callstd 0x03
 	end
-.globl EventScript_JP_081FCB74
-EventScript_JP_081FCB74: @ 0x081FCB74
+.globl SlateportCity_OceanicMuseum_1F_EventScript_DepthMeasuringMachine
+SlateportCity_OceanicMuseum_1F_EventScript_DepthMeasuringMachine: @ 0x081FCB74
 	loadword 0x00, EventText_JP_081FD2CF
 	callstd 0x03
 	end
-.globl EventScript_JP_081FCB7D
-EventScript_JP_081FCB7D: @ 0x081FCB7D
+.globl SlateportCity_OceanicMuseum_1F_EventScript_MuseumPatron1
+SlateportCity_OceanicMuseum_1F_EventScript_MuseumPatron1: @ 0x081FCB7D
 	loadword 0x00, EventText_JP_081FCDDF
 	callstd 0x02
 	end
-.globl EventScript_JP_081FCB86
-EventScript_JP_081FCB86: @ 0x081FCB86
+.globl SlateportCity_OceanicMuseum_1F_EventScript_MuseumPatron2
+SlateportCity_OceanicMuseum_1F_EventScript_MuseumPatron2: @ 0x081FCB86
 	loadword 0x00, EventText_JP_081FCE00
 	callstd 0x02
 	end
-.globl EventScript_JP_081FCB8F
-EventScript_JP_081FCB8F: @ 0x081FCB8F
+.globl SlateportCity_OceanicMuseum_1F_EventScript_MuseumPatron3
+SlateportCity_OceanicMuseum_1F_EventScript_MuseumPatron3: @ 0x081FCB8F
 	loadword 0x00, EventText_JP_081FCE4A
 	callstd 0x02
 	end
-.globl EventScript_JP_081FCB98
-EventScript_JP_081FCB98: @ 0x081FCB98
+.globl SlateportCity_OceanicMuseum_1F_EventScript_MuseumPatron4
+SlateportCity_OceanicMuseum_1F_EventScript_MuseumPatron4: @ 0x081FCB98
 	loadword 0x00, EventText_JP_081FCE86
 	callstd 0x02
 	end
-.globl EventScript_JP_081FCBA1
-EventScript_JP_081FCBA1: @ 0x081FCBA1
+.globl SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGrunt
+SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGrunt: @ 0x081FCBA1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -8433,52 +8433,52 @@ EventScript_JP_081FCBA1: @ 0x081FCBA1
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FCC5E
+	goto_if 0x01, SlateportCity_OceanicMuseum_1F_EventScript_NoRoomForThief
 	setflag 0x010D
 	loadword 0x00, EventText_JP_081FCF12
 	callstd 0x04
 	closemessage
 	compare_var_to_value 0x800C, 0x0002
-	goto_if 0x01, EventScript_JP_081FCC15
+	goto_if 0x01, SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGruntExitNorth
 	compare_var_to_value 0x800C, 0x0001
-	goto_if 0x01, EventScript_JP_081FCC2C
+	goto_if 0x01, SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGruntExitSouth
 	compare_var_to_value 0x800C, 0x0003
-	goto_if 0x01, EventScript_JP_081FCC3C
+	goto_if 0x01, SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGruntExitWestEast
 	compare_var_to_value 0x800C, 0x0004
-	goto_if 0x01, EventScript_JP_081FCC3C
+	goto_if 0x01, SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGruntExitWestEast
 	end
-EventScript_JP_081FCC15: @ 0x081FCC15
+SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGruntExitNorth: @ 0x081FCC15
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_Delay16_Delay8_Delay4_WalkInPlaceFastestDown
+	applymovement 0x00FF, SlateportCity_OceanicMuseum_1F_Movement_PlayerWatchGruntExitNorth
 	@ event command: applymovement
-	applymovement 0x000D, LittlerootTown_MaysHouse_2F_Movement_WalkFastRight_WalkFastDownX4_Delay8
+	applymovement 0x000D, SlateportCity_OceanicMuseum_1F_Movement_FamiliarGruntExitNorth
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081FCC53
+	goto SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGruntExited
 	.byte 0x02
-EventScript_JP_081FCC2C: @ 0x081FCC2C
+SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGruntExitSouth: @ 0x081FCC2C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x000D, LittlerootTown_MaysHouse_2F_Movement_FaceDown_WalkFastDownX4_Delay8
+	applymovement 0x000D, SlateportCity_OceanicMuseum_1F_Movement_FamiliarGruntExit
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081FCC53
+	goto SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGruntExited
 	.byte 0x02
-EventScript_JP_081FCC3C: @ 0x081FCC3C
+SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGruntExitWestEast: @ 0x081FCC3C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkInPlaceFastestDown_1
+	applymovement 0x00FF, SlateportCity_OceanicMuseum_1F_Movement_PlayerWatchGruntExitWestEast
 	@ event command: applymovement
-	applymovement 0x000D, LittlerootTown_MaysHouse_2F_Movement_FaceDown_WalkFastDownX4_Delay8
+	applymovement 0x000D, SlateportCity_OceanicMuseum_1F_Movement_FamiliarGruntExit
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081FCC53
+	goto SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGruntExited
 	.byte 0x02
-EventScript_JP_081FCC53: @ 0x081FCC53
+SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGruntExited: @ 0x081FCC53
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setflag 0x03C5
@@ -8487,24 +8487,24 @@ EventScript_JP_081FCC53: @ 0x081FCC53
 	removeobject 0x000D
 	release
 	end
-EventScript_JP_081FCC5E: @ 0x081FCC5E
+SlateportCity_OceanicMuseum_1F_EventScript_NoRoomForThief: @ 0x081FCC5E
 	loadword 0x00, EventText_JP_081FCF3A
 	callstd 0x04
 	release
 	end
-LittlerootTown_MaysHouse_2F_Movement_Delay16_Delay8_Delay4_WalkInPlaceFastestDown: @ 0x081FCC68
+SlateportCity_OceanicMuseum_1F_Movement_PlayerWatchGruntExitNorth: @ 0x081FCC68
 	@ object movement sequence
 	delay_16
 	delay_8
 	delay_4
 	walk_in_place_fastest_down
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkInPlaceFastestDown_1: @ 0x081FCC6D
+SlateportCity_OceanicMuseum_1F_Movement_PlayerWatchGruntExitWestEast: @ 0x081FCC6D
 	@ object movement sequence
 	delay_16
 	walk_in_place_fastest_down
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_FaceDown_WalkFastDownX4_Delay8: @ 0x081FCC70
+SlateportCity_OceanicMuseum_1F_Movement_FamiliarGruntExit: @ 0x081FCC70
 	@ object movement sequence
 	face_down
 	walk_fast_down
@@ -8513,7 +8513,7 @@ LittlerootTown_MaysHouse_2F_Movement_FaceDown_WalkFastDownX4_Delay8: @ 0x081FCC7
 	walk_fast_down
 	delay_8
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkFastRight_WalkFastDownX4_Delay8: @ 0x081FCC77
+SlateportCity_OceanicMuseum_1F_Movement_FamiliarGruntExitNorth: @ 0x081FCC77
 	@ object movement sequence
 	walk_fast_right
 	walk_fast_down
@@ -8575,8 +8575,8 @@ EventText_JP_081FD258: @ 0x081FD258
 EventText_JP_081FD2CF: @ 0x081FD2CF
 	.string "まるい　ドームの　なかで　なんだか\nよく　わからない　きかいが　まわってる!\pなにかの　ふかさを　しらべるのかな?{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081FD30A
-EventScript_JP_081FD30A: @ 0x081FD30A
+.globl SlateportCity_OceanicMuseum_2F_EventScript_CaptStern
+SlateportCity_OceanicMuseum_2F_EventScript_CaptStern: @ 0x081FD30A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -8588,53 +8588,53 @@ EventScript_JP_081FD30A: @ 0x081FD30A
 	@ event command: addobject
 	addobject 0x0003
 	@ event command: applymovement
-	applymovement 0x0003, LittlerootTown_MaysHouse_2F_Movement_WalkDown_WalkRight_WalkInPlaceFastestDown
+	applymovement 0x0003, SlateportCity_OceanicMuseum_2F_Movement_FirstGruntEnter
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: addobject
 	addobject 0x0004
 	@ event command: applymovement
-	applymovement 0x0004, LittlerootTown_MaysHouse_2F_Movement_WalkDown_2
+	applymovement 0x0004, SlateportCity_OceanicMuseum_2F_Movement_SecondGruntEnter
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x0003, LittlerootTown_MaysHouse_2F_Movement_WalkDownX3_WalkRightX3
+	applymovement 0x0003, SlateportCity_OceanicMuseum_2F_Movement_FirstGruntApproach
 	@ event command: applymovement
-	applymovement 0x0004, LittlerootTown_MaysHouse_2F_Movement_WalkDownX4_WalkRightX4
+	applymovement 0x0004, SlateportCity_OceanicMuseum_2F_Movement_SecondGruntApproach
 	@ event command: waitmovement
 	waitmovement 0x0000
 	compare_var_to_value 0x800C, 0x0001
-	call_if 0x01, EventScript_JP_081FD49C
+	call_if 0x01, SlateportCity_OceanicMuseum_2F_EventScript_PlayerFaceGrunts
 	compare_var_to_value 0x800C, 0x0004
-	call_if 0x01, EventScript_JP_081FD49C
+	call_if 0x01, SlateportCity_OceanicMuseum_2F_EventScript_PlayerFaceGrunts
 	loadword 0x00, EventText_JP_081FD5F3
 	callstd 0x04
 	compare_var_to_value 0x800C, 0x0004
-	call_if 0x05, EventScript_JP_081FD4A7
+	call_if 0x05, SlateportCity_OceanicMuseum_2F_EventScript_SternFaceGrunts
 	loadword 0x00, EventText_JP_081FD60B
 	callstd 0x04
 	loadword 0x00, EventText_JP_081FD61D
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x0004, LittlerootTown_MaysHouse_2F_Movement_WalkRight_2
+	applymovement 0x0004, SlateportCity_OceanicMuseum_2F_Movement_GruntApproachToBattle
 	@ event command: waitmovement
 	waitmovement 0x0000
 	compare_var_to_value 0x800C, 0x0001
-	call_if 0x01, EventScript_JP_081FD4B2
+	call_if 0x01, SlateportCity_OceanicMuseum_2F_EventScript_PlayerApproachGruntSouth
 	compare_var_to_value 0x800C, 0x0003
-	call_if 0x01, EventScript_JP_081FD4BD
+	call_if 0x01, SlateportCity_OceanicMuseum_2F_EventScript_PlayerApproachGruntWest
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0014, 0x0000, EventText_JP_081FD64E
 	loadword 0x00, EventText_JP_081FD661
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x0004, LittlerootTown_MaysHouse_2F_Movement_LockFacingDirection_WalkLeft_UnlockFacingDirection
+	applymovement 0x0004, SlateportCity_OceanicMuseum_2F_Movement_GruntDefeated
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x0003, LittlerootTown_MaysHouse_2F_Movement_WalkRight_2
+	applymovement 0x0003, SlateportCity_OceanicMuseum_2F_Movement_GruntApproachToBattle
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, EventText_JP_081FD678
@@ -8642,7 +8642,7 @@ EventScript_JP_081FD30A: @ 0x081FD30A
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0015, 0x0000, EventText_JP_081FD699
 	@ event command: applymovement
-	applymovement 0x0003, LittlerootTown_MaysHouse_2F_Movement_LockFacingDirection_WalkLeft_UnlockFacingDirection
+	applymovement 0x0003, SlateportCity_OceanicMuseum_2F_Movement_GruntDefeated
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -8658,16 +8658,16 @@ EventScript_JP_081FD30A: @ 0x081FD30A
 	@ event command: addobject
 	addobject 0x0002
 	@ event command: applymovement
-	applymovement 0x0002, LittlerootTown_MaysHouse_2F_Movement_WalkDownX5_WalkRightX4
+	applymovement 0x0002, SlateportCity_OceanicMuseum_2F_Movement_ArchieEnter
 	@ event command: applymovement
-	applymovement 0x0004, LittlerootTown_MaysHouse_2F_Movement_Delay16X8_Delay8_WalkFastDown_WalkInPlaceFastestUp
+	applymovement 0x0004, SlateportCity_OceanicMuseum_2F_Movement_GruntMoveForArchie
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, EventText_JP_081FD6F5
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x0002, LittlerootTown_MaysHouse_2F_Movement_WalkRight_1
+	applymovement 0x0002, SlateportCity_OceanicMuseum_2F_Movement_ArchieApproachPlayer
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, EventText_JP_081FD72A
@@ -8705,7 +8705,7 @@ EventScript_JP_081FD30A: @ 0x081FD30A
 	removeobject 0x0001
 	setflag 0x0384
 	compare_var_to_value 0x40DA, 0x0000
-	call_if 0x01, EventScript_JP_081FD496
+	call_if 0x01, SlateportCity_OceanicMuseum_2F_EventScript_ReadyRegisterBirch
 	setflag 0x0095
 	clearflag 0x03B3
 	setflag 0x03B5
@@ -8713,10 +8713,10 @@ EventScript_JP_081FD30A: @ 0x081FD30A
 	fadescreen 0x00
 	release
 	end
-EventScript_JP_081FD496: @ 0x081FD496
+SlateportCity_OceanicMuseum_2F_EventScript_ReadyRegisterBirch: @ 0x081FD496
 	setvar 0x40DA, 0x0001
 	return
-EventScript_JP_081FD49C: @ 0x081FD49C
+SlateportCity_OceanicMuseum_2F_EventScript_PlayerFaceGrunts: @ 0x081FD49C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -8724,7 +8724,7 @@ EventScript_JP_081FD49C: @ 0x081FD49C
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081FD4A7: @ 0x081FD4A7
+SlateportCity_OceanicMuseum_2F_EventScript_SternFaceGrunts: @ 0x081FD4A7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -8732,29 +8732,29 @@ EventScript_JP_081FD4A7: @ 0x081FD4A7
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081FD4B2: @ 0x081FD4B2
+SlateportCity_OceanicMuseum_2F_EventScript_PlayerApproachGruntSouth: @ 0x081FD4B2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkLeft_WalkDown_WalkInPlaceFastestLeft
+	applymovement 0x00FF, SlateportCity_OceanicMuseum_2F_Movement_PlayerApproachGruntSouth
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081FD4BD: @ 0x081FD4BD
+SlateportCity_OceanicMuseum_2F_EventScript_PlayerApproachGruntWest: @ 0x081FD4BD
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkUp_WalkLeftX2_WalkDown_WalkInPlaceFastestLeft
+	applymovement 0x00FF, SlateportCity_OceanicMuseum_2F_Movement_PlayerApproachGruntWest
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-LittlerootTown_MaysHouse_2F_Movement_WalkLeft_WalkDown_WalkInPlaceFastestLeft: @ 0x081FD4C8
+SlateportCity_OceanicMuseum_2F_Movement_PlayerApproachGruntSouth: @ 0x081FD4C8
 	@ object movement sequence
 	walk_left
 	walk_down
 	walk_in_place_fastest_left
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUp_WalkLeftX2_WalkDown_WalkInPlaceFastestLeft: @ 0x081FD4CC
+SlateportCity_OceanicMuseum_2F_Movement_PlayerApproachGruntWest: @ 0x081FD4CC
 	@ ANALYSIS: SEMANTIC_NUMERIC_MOVEMENT
 	@ Object-movement command bytecode/sequence; numeric bytes are movement commands and terminators.
 	@ object movement sequence
@@ -8764,14 +8764,14 @@ LittlerootTown_MaysHouse_2F_Movement_WalkUp_WalkLeftX2_WalkDown_WalkInPlaceFaste
 	walk_down
 	walk_in_place_fastest_left
 	step_end
-	.globl LittlerootTown_MaysHouse_2F_Movement_WalkUp_WalkLeftX5_WalkUpX2_WalkLeftX2_WalkUpX2_Delay8
-LittlerootTown_MaysHouse_2F_Movement_WalkUp_WalkLeftX5_WalkUpX2_WalkLeftX2_WalkUpX2_Delay8: @ 0x081FD4D2
+	.globl SlateportCity_OceanicMuseum_2F_Movement_Unused
+SlateportCity_OceanicMuseum_2F_Movement_Unused: @ 0x081FD4D2
 	.byte 0x09, 0x0A, 0x0A, 0x0A, 0x0A, 0x0A, 0x09, 0x09, 0x0A, 0x0A, 0x09, 0x09, 0x13, 0xFE
-LittlerootTown_MaysHouse_2F_Movement_WalkRight_1: @ 0x081FD4E0
+SlateportCity_OceanicMuseum_2F_Movement_ArchieApproachPlayer: @ 0x081FD4E0
 	@ object movement sequence
 	walk_right
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkDownX5_WalkRightX4: @ 0x081FD4E2
+SlateportCity_OceanicMuseum_2F_Movement_ArchieEnter: @ 0x081FD4E2
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -8783,17 +8783,17 @@ LittlerootTown_MaysHouse_2F_Movement_WalkDownX5_WalkRightX4: @ 0x081FD4E2
 	walk_right
 	walk_right
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkRight_2: @ 0x081FD4EC
+SlateportCity_OceanicMuseum_2F_Movement_GruntApproachToBattle: @ 0x081FD4EC
 	@ object movement sequence
 	walk_right
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkDown_WalkRight_WalkInPlaceFastestDown: @ 0x081FD4EE
+SlateportCity_OceanicMuseum_2F_Movement_FirstGruntEnter: @ 0x081FD4EE
 	@ object movement sequence
 	walk_down
 	walk_right
 	walk_in_place_fastest_down
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkDownX3_WalkRightX3: @ 0x081FD4F2
+SlateportCity_OceanicMuseum_2F_Movement_FirstGruntApproach: @ 0x081FD4F2
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -8802,17 +8802,17 @@ LittlerootTown_MaysHouse_2F_Movement_WalkDownX3_WalkRightX3: @ 0x081FD4F2
 	walk_right
 	walk_right
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_LockFacingDirection_WalkLeft_UnlockFacingDirection: @ 0x081FD4F9
+SlateportCity_OceanicMuseum_2F_Movement_GruntDefeated: @ 0x081FD4F9
 	@ object movement sequence
 	lock_facing_direction
 	walk_left
 	unlock_facing_direction
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkDown_2: @ 0x081FD4FD
+SlateportCity_OceanicMuseum_2F_Movement_SecondGruntEnter: @ 0x081FD4FD
 	@ object movement sequence
 	walk_down
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkDownX4_WalkRightX4: @ 0x081FD4FF
+SlateportCity_OceanicMuseum_2F_Movement_SecondGruntApproach: @ 0x081FD4FF
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -8823,7 +8823,7 @@ LittlerootTown_MaysHouse_2F_Movement_WalkDownX4_WalkRightX4: @ 0x081FD4FF
 	walk_right
 	walk_right
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_Delay16X8_Delay8_WalkFastDown_WalkInPlaceFastestUp: @ 0x081FD508
+SlateportCity_OceanicMuseum_2F_Movement_GruntMoveForArchie: @ 0x081FD508
 	@ object movement sequence
 	delay_16
 	delay_16
@@ -8837,68 +8837,68 @@ LittlerootTown_MaysHouse_2F_Movement_Delay16X8_Delay8_WalkFastDown_WalkInPlaceFa
 	walk_fast_down
 	walk_in_place_fastest_up
 	step_end
-.globl EventScript_JP_081FD514
-EventScript_JP_081FD514: @ 0x081FD514
+.globl SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample1
+SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample1: @ 0x081FD514
 	loadword 0x00, EventText_JP_081FD9B0
 	callstd 0x03
 	end
-.globl EventScript_JP_081FD51D
-EventScript_JP_081FD51D: @ 0x081FD51D
+.globl SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample2
+SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample2: @ 0x081FD51D
 	loadword 0x00, EventText_JP_081FD9F8
 	callstd 0x03
 	end
-.globl EventScript_JP_081FD526
-EventScript_JP_081FD526: @ 0x081FD526
+.globl SlateportCity_OceanicMuseum_2F_EventScript_PressureExperiment
+SlateportCity_OceanicMuseum_2F_EventScript_PressureExperiment: @ 0x081FD526
 	loadword 0x00, EventText_JP_081FDA3F
 	callstd 0x03
 	end
-.globl EventScript_JP_081FD52F
-EventScript_JP_081FD52F: @ 0x081FD52F
+.globl SlateportCity_OceanicMuseum_2F_EventScript_HoennModel
+SlateportCity_OceanicMuseum_2F_EventScript_HoennModel: @ 0x081FD52F
 	loadword 0x00, EventText_JP_081FDAC0
 	callstd 0x03
 	end
-.globl EventScript_JP_081FD538
-EventScript_JP_081FD538: @ 0x081FD538
+.globl SlateportCity_OceanicMuseum_2F_EventScript_DeepSeawaterDisplay
+SlateportCity_OceanicMuseum_2F_EventScript_DeepSeawaterDisplay: @ 0x081FD538
 	loadword 0x00, EventText_JP_081FDAF8
 	callstd 0x03
 	end
-.globl EventScript_JP_081FD541
-EventScript_JP_081FD541: @ 0x081FD541
+.globl SlateportCity_OceanicMuseum_2F_EventScript_SurfaceSeawaterDisplay
+SlateportCity_OceanicMuseum_2F_EventScript_SurfaceSeawaterDisplay: @ 0x081FD541
 	loadword 0x00, EventText_JP_081FDB4B
 	callstd 0x03
 	end
-.globl EventScript_JP_081FD54A
-EventScript_JP_081FD54A: @ 0x081FD54A
+.globl SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica
+SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica: @ 0x081FD54A
 	loadword 0x00, EventText_JP_081FDB95
 	callstd 0x03
 	end
-.globl EventScript_JP_081FD553
-EventScript_JP_081FD553: @ 0x081FD553
+.globl SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica
+SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica: @ 0x081FD553
 	loadword 0x00, EventText_JP_081FDBD1
 	callstd 0x03
 	end
-.globl EventScript_JP_081FD55C
-EventScript_JP_081FD55C: @ 0x081FD55C
+.globl SlateportCity_OceanicMuseum_2F_EventScript_SubmersibleReplica
+SlateportCity_OceanicMuseum_2F_EventScript_SubmersibleReplica: @ 0x081FD55C
 	loadword 0x00, EventText_JP_081FDC0D
 	callstd 0x03
 	end
-.globl EventScript_JP_081FD565
-EventScript_JP_081FD565: @ 0x081FD565
+.globl SlateportCity_OceanicMuseum_2F_EventScript_SSAnneReplica
+SlateportCity_OceanicMuseum_2F_EventScript_SSAnneReplica: @ 0x081FD565
 	loadword 0x00, EventText_JP_081FDC3E
 	callstd 0x03
 	end
-.globl EventScript_JP_081FD56E
-EventScript_JP_081FD56E: @ 0x081FD56E
+.globl SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron1
+SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron1: @ 0x081FD56E
 	loadword 0x00, EventText_JP_081FD94A
 	callstd 0x02
 	end
-.globl EventScript_JP_081FD577
-EventScript_JP_081FD577: @ 0x081FD577
+.globl SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron2
+SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron2: @ 0x081FD577
 	loadword 0x00, EventText_JP_081FD977
 	callstd 0x02
 	end
-.globl EventScript_JP_081FD580
-EventScript_JP_081FD580: @ 0x081FD580
+.globl SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron3
+SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron3: @ 0x081FD580
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -8967,45 +8967,45 @@ EventText_JP_081FDC3E: @ 0x081FDC3E
 gMapScriptDispatch_SlateportCity_Harbor_OnTransition: @ 0x081FDC6E
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081FDC74
+	.4byte SlateportCity_Harbor_OnTransition
 	.byte 0
-EventScript_JP_081FDC74: @ 0x081FDC74
+SlateportCity_Harbor_OnTransition: @ 0x081FDC74
 	@ event command: setescapewarp
 	setescapewarp MAP_ID_SLATEPORT_CITY, 0xFF, 0x001C, 0x000D
 	.byte 0x16, 0x01, 0x40, 0x00, 0x00, 0x21, 0xA0, 0x40, 0x01, 0x00, 0x07, 0x01, 0x9A, 0xDC, 0x1F, 0x08
 	.byte 0x2B, 0x64, 0x08, 0x07, 0x01, 0x96, 0xDC, 0x1F, 0x08, 0x02, 0x2A, 0x5C, 0x03, 0x03, 0x34, 0xA3
 	.byte 0x01, 0x63, 0x04, 0x00, 0x0C, 0x00, 0x0D, 0x00, 0x65, 0x04, 0x00, 0x09, 0x29, 0x89, 0x03, 0x03
-.globl EventScript_JP_081FDCAC
-EventScript_JP_081FDCAC: @ 0x081FDCAC
+.globl SlateportCity_Harbor_EventScript_AquaEscapeTrigger0
+SlateportCity_Harbor_EventScript_AquaEscapeTrigger0: @ 0x081FDCAC
 	lockall
 	setvar 0x8008, 0x0000
-	goto EventScript_JP_081FDCE6
+	goto SlateportCity_Harbor_EventScript_AquaEscapeScene
 	.byte 0x02
-.globl EventScript_JP_081FDCB8
-EventScript_JP_081FDCB8: @ 0x081FDCB8
+.globl SlateportCity_Harbor_EventScript_AquaEscapeTrigger1
+SlateportCity_Harbor_EventScript_AquaEscapeTrigger1: @ 0x081FDCB8
 	lockall
 	setvar 0x8008, 0x0001
-	goto EventScript_JP_081FDCE6
+	goto SlateportCity_Harbor_EventScript_AquaEscapeScene
 	.byte 0x02
-.globl EventScript_JP_081FDCC4
-EventScript_JP_081FDCC4: @ 0x081FDCC4
+.globl SlateportCity_Harbor_EventScript_AquaEscapeTrigger2
+SlateportCity_Harbor_EventScript_AquaEscapeTrigger2: @ 0x081FDCC4
 	lockall
 	setvar 0x8008, 0x0002
-	goto EventScript_JP_081FDCE6
+	goto SlateportCity_Harbor_EventScript_AquaEscapeScene
 	.byte 0x02
-.globl EventScript_JP_081FDCD0
-EventScript_JP_081FDCD0: @ 0x081FDCD0
+.globl SlateportCity_Harbor_EventScript_AquaEscapeTrigger3
+SlateportCity_Harbor_EventScript_AquaEscapeTrigger3: @ 0x081FDCD0
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	setvar 0x8008, 0x0003
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkUp_1
+	applymovement 0x00FF, SlateportCity_Harbor_Movement_PlayerWalkUp
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081FDCE6
+	goto SlateportCity_Harbor_EventScript_AquaEscapeScene
 	.byte 0x02
-EventScript_JP_081FDCE6: @ 0x081FDCE6
+SlateportCity_Harbor_EventScript_AquaEscapeScene: @ 0x081FDCE6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -9022,11 +9022,11 @@ EventScript_JP_081FDCE6: @ 0x081FDCE6
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x0006, LittlerootTown_MaysHouse_2F_Movement_Delay16X2_JumpUp_SetInvisible
+	applymovement 0x0006, SlateportCity_Harbor_Movement_AquaBoardSub
 	@ event command: applymovement
-	applymovement 0x0007, LittlerootTown_MaysHouse_2F_Movement_Delay16X2_JumpUp_SetInvisible
+	applymovement 0x0007, SlateportCity_Harbor_Movement_AquaBoardSub
 	@ event command: applymovement
-	applymovement 0x0008, LittlerootTown_MaysHouse_2F_Movement_Delay16X4_WalkRightX3_WalkFastRightX6
+	applymovement 0x0008, SlateportCity_Harbor_Movement_SubmarineExit
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: removeobject
@@ -9039,13 +9039,13 @@ EventScript_JP_081FDCE6: @ 0x081FDCE6
 	setflag 0x0061
 	setflag 0x0313
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_081FDD7A
+	call_if 0x01, SlateportCity_Harbor_EventScript_SternApproachPlayer0
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_081FDD8F
+	call_if 0x01, SlateportCity_Harbor_EventScript_SternApproachPlayer1
 	compare_var_to_value 0x8008, 0x0002
-	call_if 0x01, EventScript_JP_081FDDA4
+	call_if 0x01, SlateportCity_Harbor_EventScript_SternApproachPlayer
 	compare_var_to_value 0x8008, 0x0003
-	call_if 0x01, EventScript_JP_081FDDA4
+	call_if 0x01, SlateportCity_Harbor_EventScript_SternApproachPlayer
 	loadword 0x00, EventText_JP_081FE3D4
 	callstd 0x04
 	closemessage
@@ -9055,11 +9055,11 @@ EventScript_JP_081FDCE6: @ 0x081FDCE6
 	setobjectmovementtype 0x0004, 0x0A
 	releaseall
 	end
-EventScript_JP_081FDD7A: @ 0x081FDD7A
+SlateportCity_Harbor_EventScript_SternApproachPlayer0: @ 0x081FDD7A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0004, LittlerootTown_MaysHouse_2F_Movement_WalkLeftX4_WalkUp
+	applymovement 0x0004, SlateportCity_Harbor_Movement_SternApproachPlayer0
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -9067,11 +9067,11 @@ EventScript_JP_081FDD7A: @ 0x081FDD7A
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081FDD8F: @ 0x081FDD8F
+SlateportCity_Harbor_EventScript_SternApproachPlayer1: @ 0x081FDD8F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0004, LittlerootTown_MaysHouse_2F_Movement_WalkLeftX2_WalkUp_WalkLeft
+	applymovement 0x0004, SlateportCity_Harbor_Movement_SternApproachPlayer1
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -9079,11 +9079,11 @@ EventScript_JP_081FDD8F: @ 0x081FDD8F
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081FDDA4: @ 0x081FDDA4
+SlateportCity_Harbor_EventScript_SternApproachPlayer: @ 0x081FDDA4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0004, LittlerootTown_MaysHouse_2F_Movement_WalkLeftX3
+	applymovement 0x0004, SlateportCity_Harbor_Movement_SternApproachPlayer
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -9091,7 +9091,7 @@ EventScript_JP_081FDDA4: @ 0x081FDDA4
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-LittlerootTown_MaysHouse_2F_Movement_Delay16X2_JumpUp_SetInvisible: @ 0x081FDDB9
+SlateportCity_Harbor_Movement_AquaBoardSub: @ 0x081FDDB9
 	@ ANALYSIS: SEMANTIC_NUMERIC_MOVEMENT
 	@ Object-movement command bytecode/sequence; numeric bytes are movement commands and terminators.
 	@ object movement sequence
@@ -9100,10 +9100,10 @@ LittlerootTown_MaysHouse_2F_Movement_Delay16X2_JumpUp_SetInvisible: @ 0x081FDDB9
 	jump_up
 	set_invisible
 	step_end
-	.globl LittlerootTown_MaysHouse_2F_Movement_Delay16X2_JumpUp_SetInvisible_1
-LittlerootTown_MaysHouse_2F_Movement_Delay16X2_JumpUp_SetInvisible_1: @ 0x081FDDBE
+	.globl SlateportCity_Harbor_Movement_ArchieBoardSub
+SlateportCity_Harbor_Movement_ArchieBoardSub: @ 0x081FDDBE
 	.byte 0x14, 0x14, 0x43, 0x54, 0xFE
-LittlerootTown_MaysHouse_2F_Movement_Delay16X4_WalkRightX3_WalkFastRightX6: @ 0x081FDDC3
+SlateportCity_Harbor_Movement_SubmarineExit: @ 0x081FDDC3
 	@ object movement sequence
 	delay_16
 	delay_16
@@ -9119,7 +9119,7 @@ LittlerootTown_MaysHouse_2F_Movement_Delay16X4_WalkRightX3_WalkFastRightX6: @ 0x
 	walk_fast_right
 	walk_fast_right
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkLeftX4_WalkUp: @ 0x081FDDD1
+SlateportCity_Harbor_Movement_SternApproachPlayer0: @ 0x081FDDD1
 	@ object movement sequence
 	walk_left
 	walk_left
@@ -9127,100 +9127,100 @@ LittlerootTown_MaysHouse_2F_Movement_WalkLeftX4_WalkUp: @ 0x081FDDD1
 	walk_left
 	walk_up
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkLeftX2_WalkUp_WalkLeft: @ 0x081FDDD7
+SlateportCity_Harbor_Movement_SternApproachPlayer1: @ 0x081FDDD7
 	@ object movement sequence
 	walk_left
 	walk_left
 	walk_up
 	walk_left
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkLeftX3: @ 0x081FDDDC
+SlateportCity_Harbor_Movement_SternApproachPlayer: @ 0x081FDDDC
 	@ object movement sequence
 	walk_left
 	walk_left
 	walk_left
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUp_1: @ 0x081FDDE0
+SlateportCity_Harbor_Movement_PlayerWalkUp: @ 0x081FDDE0
 	@ object movement sequence
 	walk_up
 	step_end
-.globl EventScript_JP_081FDDE2
-EventScript_JP_081FDDE2: @ 0x081FDDE2
+.globl SlateportCity_Harbor_EventScript_FerryAttendant
+SlateportCity_Harbor_EventScript_FerryAttendant: @ 0x081FDDE2
 	lock
 	faceplayer
 	checkflag 0x0864
-	goto_if 0x01, EventScript_JP_081FDDF7
+	goto_if 0x01, SlateportCity_Harbor_EventScript_AskForTicket
 	loadword 0x00, EventText_JP_081FE111
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FDDF7: @ 0x081FDDF7
+SlateportCity_Harbor_EventScript_AskForTicket: @ 0x081FDDF7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_081FE13F
 	callstd 0x04
 	message EventText_JP_081FE19E
 	waitmessage
-	goto EventScript_JP_081FDE0B
+	goto SlateportCity_Harbor_EventScript_ChooseDestination
 	.byte 0x02
-EventScript_JP_081FDE0B: @ 0x081FDE0B
+SlateportCity_Harbor_EventScript_ChooseDestination: @ 0x081FDE0B
 	checkflag 0x01D0
-	goto_if 0x01, EventScript_JP_081FDE41
+	goto_if 0x01, SlateportCity_Harbor_EventScript_ChooseDestinationWithBattleFrontier
 	multichoicedefault 0x12, 0x08, 0x38, 0x02, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081FDE83
+	goto_if 0x01, SlateportCity_Harbor_EventScript_Lilycove
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081FDF1E
+	goto_if 0x01, SlateportCity_Harbor_EventScript_CancelDestinationSelect
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081FDF1E
+	goto_if 0x01, SlateportCity_Harbor_EventScript_CancelDestinationSelect
 	end
-EventScript_JP_081FDE41: @ 0x081FDE41
+SlateportCity_Harbor_EventScript_ChooseDestinationWithBattleFrontier: @ 0x081FDE41
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	multichoicedefault 0x11, 0x06, 0x34, 0x02, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081FDE83
+	goto_if 0x01, SlateportCity_Harbor_EventScript_Lilycove
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081FDEAB
+	goto_if 0x01, SlateportCity_Harbor_EventScript_BattleFrontier
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081FDF1E
+	goto_if 0x01, SlateportCity_Harbor_EventScript_CancelDestinationSelect
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081FDF1E
+	goto_if 0x01, SlateportCity_Harbor_EventScript_CancelDestinationSelect
 	end
 	.byte 0x0F, 0x00, 0x62, 0xE1, 0x1F, 0x08, 0x09, 0x04, 0x6C, 0x02
-EventScript_JP_081FDE83: @ 0x081FDE83
+SlateportCity_Harbor_EventScript_Lilycove: @ 0x081FDE83
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_081FE1DB
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FDECE
+	goto_if 0x01, SlateportCity_Harbor_EventScript_ChooseNewDestination
 	setvar 0x40B4, 0x0001
-	call EventScript_JP_081FDEDA
+	call SlateportCity_Harbor_EventScript_BoardFerry
 	@ event command: warp
 	warp MAP_ID_SS_TIDAL_CORRIDOR, 0xFF, 0x0001, 0x000A
 	.byte 0x27, 0x6C, 0x02
-EventScript_JP_081FDEAB: @ 0x081FDEAB
+SlateportCity_Harbor_EventScript_BattleFrontier: @ 0x081FDEAB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_081FE1E7
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FDECE
-	call EventScript_JP_081FDEDA
+	goto_if 0x01, SlateportCity_Harbor_EventScript_ChooseNewDestination
+	call SlateportCity_Harbor_EventScript_BoardFerry
 	@ event command: warp
 	warp MAP_ID_BATTLE_FRONTIER_OUTSIDE_WEST, 0xFF, 0x0013, 0x0043
 	.byte 0x27, 0x6C, 0x02
-EventScript_JP_081FDECE: @ 0x081FDECE
+SlateportCity_Harbor_EventScript_ChooseNewDestination: @ 0x081FDECE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message EventText_JP_081FE20A
 	waitmessage
-	goto EventScript_JP_081FDE0B
+	goto SlateportCity_Harbor_EventScript_ChooseDestination
 	.byte 0x02
-EventScript_JP_081FDEDA: @ 0x081FDEDA
+SlateportCity_Harbor_EventScript_BoardFerry: @ 0x081FDEDA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_081FE1F6
@@ -9234,89 +9234,89 @@ EventScript_JP_081FDEDA: @ 0x081FDEDA
 	@ event command: hideobjectat
 	hideobjectat 0x800F, MAP_ID_SLATEPORT_CITY_HARBOR
 	compare_var_to_value 0x800C, 0x0002
-	call_if 0x01, EventScript_JP_081FDF33
+	call_if 0x01, SlateportCity_Harbor_EventScript_BoardFerryNorth
 	compare_var_to_value 0x800C, 0x0004
-	call_if 0x01, EventScript_JP_081FDF28
+	call_if 0x01, SlateportCity_Harbor_EventScript_BoardFerryEast
 	delay 0x001E
 	@ event command: hideobjectat
 	hideobjectat 0x00FF, MAP_ID_PETALBURG_CITY
 	setvar 0x8004, 0x0005
 	call 0x08243265
 	return
-EventScript_JP_081FDF1E: @ 0x081FDF1E
+SlateportCity_Harbor_EventScript_CancelDestinationSelect: @ 0x081FDF1E
 	loadword 0x00, EventText_JP_081FE1CD
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FDF28: @ 0x081FDF28
+SlateportCity_Harbor_EventScript_BoardFerryEast: @ 0x081FDF28
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkRight_WalkInPlaceFastestUp
+	applymovement 0x00FF, SlateportCity_Harbor_Movement_BoardFerryEast
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081FDF33: @ 0x081FDF33
+SlateportCity_Harbor_EventScript_BoardFerryNorth: @ 0x081FDF33
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkUp_2
+	applymovement 0x00FF, SlateportCity_Harbor_Movement_BoardFerryNorth
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-LittlerootTown_MaysHouse_2F_Movement_WalkRight_WalkInPlaceFastestUp: @ 0x081FDF3E
+SlateportCity_Harbor_Movement_BoardFerryEast: @ 0x081FDF3E
 	@ object movement sequence
 	walk_right
 	walk_in_place_fastest_up
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUp_2: @ 0x081FDF41
+SlateportCity_Harbor_Movement_BoardFerryNorth: @ 0x081FDF41
 	@ object movement sequence
 	walk_up
 	step_end
-.globl EventScript_JP_081FDF43
-EventScript_JP_081FDF43: @ 0x081FDF43
+.globl SlateportCity_Harbor_EventScript_Sailor
+SlateportCity_Harbor_EventScript_Sailor: @ 0x081FDF43
 	lock
 	faceplayer
 	checkflag 0x0864
-	goto_if 0x00, EventScript_JP_081FDF7A
+	goto_if 0x00, SlateportCity_Harbor_EventScript_SailorNoAbnormalWeather
 	setvar 0x8004, 0x0000
 	checkflag 0x01BE
-	call_if 0x01, EventScript_JP_081FDF84
+	call_if 0x01, SlateportCity_Harbor_EventScript_CountDefeatedLegendary
 	checkflag 0x01BF
-	call_if 0x01, EventScript_JP_081FDF84
+	call_if 0x01, SlateportCity_Harbor_EventScript_CountDefeatedLegendary
 	compare_var_to_value 0x8004, 0x0002
-	goto_if 0x01, EventScript_JP_081FDF7A
+	goto_if 0x01, SlateportCity_Harbor_EventScript_SailorNoAbnormalWeather
 	loadword 0x00, EventText_JP_081FE249
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FDF7A: @ 0x081FDF7A
+SlateportCity_Harbor_EventScript_SailorNoAbnormalWeather: @ 0x081FDF7A
 	loadword 0x00, EventText_JP_081FE21A
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FDF84: @ 0x081FDF84
+SlateportCity_Harbor_EventScript_CountDefeatedLegendary: @ 0x081FDF84
 	addvar 0x8004, 0x0001
 	return
-.globl EventScript_JP_081FDF8A
-EventScript_JP_081FDF8A: @ 0x081FDF8A
+.globl SlateportCity_Harbor_EventScript_FatMan
+SlateportCity_Harbor_EventScript_FatMan: @ 0x081FDF8A
 	loadword 0x00, EventText_JP_081FE2D6
 	callstd 0x02
 	end
-.globl EventScript_JP_081FDF93
-EventScript_JP_081FDF93: @ 0x081FDF93
+.globl SlateportCity_Harbor_EventScript_CaptStern
+SlateportCity_Harbor_EventScript_CaptStern: @ 0x081FDF93
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x086D
-	goto_if 0x01, EventScript_JP_081FDFF1
+	goto_if 0x01, SlateportCity_Harbor_EventScript_CaptSternFerryOrScannerComment
 	checkflag 0x010F
-	goto_if 0x01, EventScript_JP_081FDFE7
+	goto_if 0x01, SlateportCity_Harbor_EventScript_NeedDive
 	checkflag 0x0070
-	goto_if 0x01, EventScript_JP_081FDFDA
+	goto_if 0x01, SlateportCity_Harbor_EventScript_TeamAquaLeftNeedDive
 	compare_var_to_value 0x40A0, 0x0002
-	goto_if 0x01, EventScript_JP_081FDFD0
+	goto_if 0x01, SlateportCity_Harbor_EventScript_WhyStealSubmarine
 	loadword 0x00, EventText_JP_081FE335
 	callstd 0x04
 	closemessage
@@ -9326,65 +9326,65 @@ EventScript_JP_081FDF93: @ 0x081FDF93
 	waitmovement 0x0000
 	release
 	end
-EventScript_JP_081FDFD0: @ 0x081FDFD0
+SlateportCity_Harbor_EventScript_WhyStealSubmarine: @ 0x081FDFD0
 	loadword 0x00, EventText_JP_081FE3D4
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FDFDA: @ 0x081FDFDA
+SlateportCity_Harbor_EventScript_TeamAquaLeftNeedDive: @ 0x081FDFDA
 	setflag 0x010F
 	loadword 0x00, EventText_JP_081FE44D
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FDFE7: @ 0x081FDFE7
+SlateportCity_Harbor_EventScript_NeedDive: @ 0x081FDFE7
 	loadword 0x00, EventText_JP_081FE518
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FDFF1: @ 0x081FDFF1
+SlateportCity_Harbor_EventScript_CaptSternFerryOrScannerComment: @ 0x081FDFF1
 	compare_var_to_value 0x4001, 0x0001
-	goto_if 0x01, EventScript_JP_081FE102
+	goto_if 0x01, SlateportCity_Harbor_EventScript_TradedScanner
 	checkitem 0x0116, 0x0001
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081FE029
+	goto_if 0x01, SlateportCity_Harbor_EventScript_AskToTradeScanner
 	checkflag 0x0864
-	goto_if 0x01, EventScript_JP_081FE01F
+	goto_if 0x01, SlateportCity_Harbor_EventScript_FerryFinished
 	loadword 0x00, EventText_JP_081FE59B
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FE01F: @ 0x081FE01F
+SlateportCity_Harbor_EventScript_FerryFinished: @ 0x081FE01F
 	loadword 0x00, EventText_JP_081FE5E2
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FE029: @ 0x081FE029
+SlateportCity_Harbor_EventScript_AskToTradeScanner: @ 0x081FE029
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message EventText_JP_081FE638
 	waitmessage
-	goto EventScript_JP_081FE035
+	goto SlateportCity_Harbor_EventScript_ChooseScannerTrade
 	.byte 0x02
-EventScript_JP_081FE035: @ 0x081FE035
+SlateportCity_Harbor_EventScript_ChooseScannerTrade: @ 0x081FE035
 	multichoice 0x00, 0x00, 0x2E, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081FE06C
+	goto_if 0x01, SlateportCity_Harbor_EventScript_DeepSeaTooth
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081FE0AC
+	goto_if 0x01, SlateportCity_Harbor_EventScript_DeepSeaScale
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081FE0EC
+	goto_if 0x01, SlateportCity_Harbor_EventScript_DeclineTrade
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081FE0EC
+	goto_if 0x01, SlateportCity_Harbor_EventScript_DeclineTrade
 	end
-EventScript_JP_081FE06C: @ 0x081FE06C
+SlateportCity_Harbor_EventScript_DeepSeaTooth: @ 0x081FE06C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_081FE6F9
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FE0F6
+	goto_if 0x01, SlateportCity_Harbor_EventScript_ChooseDifferentTrade
 	setorcopyvar 0x8000, 0x00C0
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
@@ -9394,15 +9394,15 @@ EventScript_JP_081FE06C: @ 0x081FE06C
 	loadword 0x00, EventText_JP_081FE735
 	callstd 0x04
 	setflag 0x0126
-	goto EventScript_JP_081FE102
+	goto SlateportCity_Harbor_EventScript_TradedScanner
 	.byte 0x02
-EventScript_JP_081FE0AC: @ 0x081FE0AC
+SlateportCity_Harbor_EventScript_DeepSeaScale: @ 0x081FE0AC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_081FE70E
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FE0F6
+	goto_if 0x01, SlateportCity_Harbor_EventScript_ChooseDifferentTrade
 	setorcopyvar 0x8000, 0x00C1
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
@@ -9412,21 +9412,21 @@ EventScript_JP_081FE0AC: @ 0x081FE0AC
 	loadword 0x00, EventText_JP_081FE735
 	callstd 0x04
 	setflag 0x0126
-	goto EventScript_JP_081FE102
+	goto SlateportCity_Harbor_EventScript_TradedScanner
 	.byte 0x02
-EventScript_JP_081FE0EC: @ 0x081FE0EC
+SlateportCity_Harbor_EventScript_DeclineTrade: @ 0x081FE0EC
 	loadword 0x00, EventText_JP_081FE6A7
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FE0F6: @ 0x081FE0F6
+SlateportCity_Harbor_EventScript_ChooseDifferentTrade: @ 0x081FE0F6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message EventText_JP_081FE724
 	waitmessage
-	goto EventScript_JP_081FE035
+	goto SlateportCity_Harbor_EventScript_ChooseScannerTrade
 	.byte 0x02
-EventScript_JP_081FE102: @ 0x081FE102
+SlateportCity_Harbor_EventScript_TradedScanner: @ 0x081FE102
 	setvar 0x4001, 0x0001
 	loadword 0x00, EventText_JP_081FE750
 	callstd 0x04

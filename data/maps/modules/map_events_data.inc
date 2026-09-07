@@ -4715,31 +4715,31 @@ SlateportCity_PokemonFanClub_MapEvents: @ 0x08507D88
 	semantic_map_events 9, 2, 0, 0, SlateportCity_PokemonFanClub_ObjectEvents, SlateportCity_PokemonFanClub_WarpEvents, 0, 0
 SlateportCity_OceanicMuseum_1F_ObjectEvents: @ 0x08507D9C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x2D, 0x00, 7, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081FCA3F, 0x0000
+	semantic_object_event 0x01, 0x2D, 0x00, 7, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, SlateportCity_OceanicMuseum_1F_EventScript_EntranceAttendant, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x75, 0x00, 18, 5, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_081FCB08, 0x0373
+	semantic_object_event 0x02, 0x75, 0x00, 18, 5, 0x03, 0x07, 0, 0, 0x0000, 0x0000, SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt3, 0x0373
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x75, 0x00, 12, 2, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_081FCB11, 0x0373
+	semantic_object_event 0x03, 0x75, 0x00, 12, 2, 0x03, 0x07, 0, 0, 0x0000, 0x0000, SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt4, 0x0373
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x75, 0x00, 2, 8, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_081FCAFF, 0x0373
+	semantic_object_event 0x04, 0x75, 0x00, 2, 8, 0x03, 0x07, 0, 0, 0x0000, 0x0000, SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt2, 0x0373
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x76, 0x00, 3, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081FCAF6, 0x0373
+	semantic_object_event 0x05, 0x76, 0x00, 3, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt1, 0x0373
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x75, 0x00, 14, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081FCB1A, 0x0373
+	semantic_object_event 0x06, 0x75, 0x00, 14, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt5, 0x0373
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x2D, 0x00, 12, 7, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081FCA3F, 0x0000
+	semantic_object_event 0x07, 0x2D, 0x00, 12, 7, 0x03, 0x09, 0, 0, 0x0000, 0x0000, SlateportCity_OceanicMuseum_1F_EventScript_EntranceAttendant, 0x0000
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0x75, 0x00, 8, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081FCB23, 0x0373
+	semantic_object_event 0x08, 0x75, 0x00, 8, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt6, 0x0373
 	@ ObjectEventTemplate 8
-	semantic_object_event 0x09, 0x22, 0x00, 4, 2, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_081FCB7D, 0x03C1
+	semantic_object_event 0x09, 0x22, 0x00, 4, 2, 0x03, 0x01, 1, 1, 0x0000, 0x0000, SlateportCity_OceanicMuseum_1F_EventScript_MuseumPatron1, 0x03C1
 	@ ObjectEventTemplate 9
-	semantic_object_event 0x0A, 0x27, 0x00, 10, 2, 0x03, 0x07, 1, 1, 0x0000, 0x0000, EventScript_JP_081FCB86, 0x03C1
+	semantic_object_event 0x0A, 0x27, 0x00, 10, 2, 0x03, 0x07, 1, 1, 0x0000, 0x0000, SlateportCity_OceanicMuseum_1F_EventScript_MuseumPatron2, 0x03C1
 	@ ObjectEventTemplate 10
-	semantic_object_event 0x0B, 0x19, 0x00, 17, 7, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_081FCB8F, 0x03C1
+	semantic_object_event 0x0B, 0x19, 0x00, 17, 7, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, SlateportCity_OceanicMuseum_1F_EventScript_MuseumPatron3, 0x03C1
 	@ ObjectEventTemplate 11
-	semantic_object_event 0x0C, 0x0C, 0x00, 18, 8, 0x03, 0x07, 1, 1, 0x0000, 0x0000, EventScript_JP_081FCB98, 0x03C1
+	semantic_object_event 0x0C, 0x0C, 0x00, 18, 8, 0x03, 0x07, 1, 1, 0x0000, 0x0000, SlateportCity_OceanicMuseum_1F_EventScript_MuseumPatron4, 0x03C1
 	@ ObjectEventTemplate 12
-	semantic_object_event 0x0D, 0x75, 0x00, 9, 4, 0x03, 0x15, 1, 1, 0x0000, 0x0000, EventScript_JP_081FCBA1, 0x03C5
+	semantic_object_event 0x0D, 0x75, 0x00, 9, 4, 0x03, 0x15, 1, 1, 0x0000, 0x0000, SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGrunt, 0x03C5
 	@ ObjectEventTemplate 13
 	semantic_object_event 0x0E, 0x43, 0x00, 7, 4, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08253C9B, 0x03C1
 SlateportCity_OceanicMuseum_1F_WarpEvents: @ 0x08507EEC
@@ -4751,42 +4751,42 @@ SlateportCity_OceanicMuseum_1F_WarpEvents: @ 0x08507EEC
 	semantic_warp_event 6, 1, 0x00, 0x00, MAP_NUM_SLATEPORT_CITY_OCEANIC_MUSEUM_2F, MAP_GROUP_SLATEPORT_CITY_OCEANIC_MUSEUM_2F
 SlateportCity_OceanicMuseum_1F_CoordEvents: @ 0x08507F04
 	@ CoordEvent 0
-	semantic_coord_event 9, 7, 0x03, 0x40AA, 0x0000, EventScript_JP_081FCA48
+	semantic_coord_event 9, 7, 0x03, 0x40AA, 0x0000, SlateportCity_OceanicMuseum_1F_EventScript_PayEntranceFeeLeft
 	@ CoordEvent 1
-	semantic_coord_event 10, 7, 0x03, 0x40AA, 0x0000, EventScript_JP_081FCA59
+	semantic_coord_event 10, 7, 0x03, 0x40AA, 0x0000, SlateportCity_OceanicMuseum_1F_EventScript_PayEntranceFeeRight
 SlateportCity_OceanicMuseum_1F_BgEvents: @ 0x08507F24
 	@ BgEvent 0
-	semantic_bg_script_event 2, 7, 0x00, 0x00, EventScript_JP_081FCB2C
+	semantic_bg_script_event 2, 7, 0x00, 0x00, SlateportCity_OceanicMuseum_1F_EventScript_WhirlpoolExperiment
 	@ BgEvent 1
-	semantic_bg_script_event 2, 4, 0x00, 0x00, EventScript_JP_081FCB35
+	semantic_bg_script_event 2, 4, 0x00, 0x00, SlateportCity_OceanicMuseum_1F_EventScript_WaterfallExperiment
 	@ BgEvent 2
-	semantic_bg_script_event 9, 1, 0x00, 0x00, EventScript_JP_081FCB3E
+	semantic_bg_script_event 9, 1, 0x00, 0x00, SlateportCity_OceanicMuseum_1F_EventScript_OceanSoilDisplay
 	@ BgEvent 3
-	semantic_bg_script_event 12, 1, 0x00, 0x00, EventScript_JP_081FCB47
+	semantic_bg_script_event 12, 1, 0x00, 0x00, SlateportCity_OceanicMuseum_1F_EventScript_BeachSandDisplay
 	@ BgEvent 4
-	semantic_bg_script_event 10, 1, 0x00, 0x00, EventScript_JP_081FCB3E
+	semantic_bg_script_event 10, 1, 0x00, 0x00, SlateportCity_OceanicMuseum_1F_EventScript_OceanSoilDisplay
 	@ BgEvent 5
-	semantic_bg_script_event 13, 1, 0x00, 0x00, EventScript_JP_081FCB47
+	semantic_bg_script_event 13, 1, 0x00, 0x00, SlateportCity_OceanicMuseum_1F_EventScript_BeachSandDisplay
 	@ BgEvent 6
-	semantic_bg_script_event 15, 4, 0x00, 0x00, EventScript_JP_081FCB50
+	semantic_bg_script_event 15, 4, 0x00, 0x00, SlateportCity_OceanicMuseum_1F_EventScript_OceanicMinifact1
 	@ BgEvent 7
-	semantic_bg_script_event 18, 4, 0x00, 0x00, EventScript_JP_081FCB59
+	semantic_bg_script_event 18, 4, 0x00, 0x00, SlateportCity_OceanicMuseum_1F_EventScript_OceanicMinifact2
 	@ BgEvent 8
-	semantic_bg_script_event 18, 7, 0x00, 0x00, EventScript_JP_081FCB62
+	semantic_bg_script_event 18, 7, 0x00, 0x00, SlateportCity_OceanicMuseum_1F_EventScript_OceanicMinifact3
 	@ BgEvent 9
-	semantic_bg_script_event 2, 1, 0x00, 0x00, EventScript_JP_081FCB6B
+	semantic_bg_script_event 2, 1, 0x00, 0x00, SlateportCity_OceanicMuseum_1F_EventScript_FossilDisplay
 	@ BgEvent 10
-	semantic_bg_script_event 3, 1, 0x00, 0x00, EventScript_JP_081FCB6B
+	semantic_bg_script_event 3, 1, 0x00, 0x00, SlateportCity_OceanicMuseum_1F_EventScript_FossilDisplay
 	@ BgEvent 11
-	semantic_bg_script_event 16, 1, 0x00, 0x00, EventScript_JP_081FCB74
+	semantic_bg_script_event 16, 1, 0x00, 0x00, SlateportCity_OceanicMuseum_1F_EventScript_DepthMeasuringMachine
 	@ BgEvent 12
-	semantic_bg_script_event 17, 1, 0x00, 0x00, EventScript_JP_081FCB74
+	semantic_bg_script_event 17, 1, 0x00, 0x00, SlateportCity_OceanicMuseum_1F_EventScript_DepthMeasuringMachine
 SlateportCity_OceanicMuseum_1F_MapEvents: @ 0x08507FC0
 	@ struct MapEvents
 	semantic_map_events 14, 3, 2, 13, SlateportCity_OceanicMuseum_1F_ObjectEvents, SlateportCity_OceanicMuseum_1F_WarpEvents, SlateportCity_OceanicMuseum_1F_CoordEvents, SlateportCity_OceanicMuseum_1F_BgEvents
 SlateportCity_OceanicMuseum_2F_ObjectEvents: @ 0x08507FD4
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x2E, 0x00, 13, 6, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081FD30A, 0x0377
+	semantic_object_event 0x01, 0x2E, 0x00, 13, 6, 0x03, 0x08, 0, 0, 0x0000, 0x0000, SlateportCity_OceanicMuseum_2F_EventScript_CaptStern, 0x0377
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0xC3, 0x00, 6, 1, 0x03, 0x08, 0, 0, 0x0000, 0x0000, 0, 0x0376
 	@ ObjectEventTemplate 2
@@ -4794,69 +4794,69 @@ SlateportCity_OceanicMuseum_2F_ObjectEvents: @ 0x08507FD4
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x75, 0x00, 6, 1, 0x03, 0x08, 0, 0, 0x0000, 0x0000, 0, 0x0375
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x1D, 0x00, 12, 7, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_081FD56E, 0x03C1
+	semantic_object_event 0x05, 0x1D, 0x00, 12, 7, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron1, 0x03C1
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x12, 0x00, 9, 6, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_081FD577, 0x03C1
+	semantic_object_event 0x06, 0x12, 0x00, 9, 6, 0x03, 0x01, 1, 1, 0x0000, 0x0000, SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron2, 0x03C1
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x05, 0x00, 1, 3, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_081FD580, 0x03C1
+	semantic_object_event 0x07, 0x05, 0x00, 1, 3, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron3, 0x03C1
 SlateportCity_OceanicMuseum_2F_WarpEvents: @ 0x0850807C
 	@ WarpEvent 0
 	semantic_warp_event 6, 1, 0x00, 0x02, MAP_NUM_SLATEPORT_CITY_OCEANIC_MUSEUM_1F, MAP_GROUP_SLATEPORT_CITY_OCEANIC_MUSEUM_1F
 SlateportCity_OceanicMuseum_2F_BgEvents: @ 0x08508084
 	@ BgEvent 0
-	semantic_bg_script_event 18, 4, 0x00, 0x00, EventScript_JP_081FD514
+	semantic_bg_script_event 18, 4, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample1
 	@ BgEvent 1
-	semantic_bg_script_event 18, 7, 0x00, 0x00, EventScript_JP_081FD51D
+	semantic_bg_script_event 18, 7, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample2
 	@ BgEvent 2
-	semantic_bg_script_event 4, 3, 0x00, 0x00, EventScript_JP_081FD55C
+	semantic_bg_script_event 4, 3, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_SubmersibleReplica
 	@ BgEvent 3
-	semantic_bg_script_event 4, 4, 0x00, 0x00, EventScript_JP_081FD55C
+	semantic_bg_script_event 4, 4, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_SubmersibleReplica
 	@ BgEvent 4
-	semantic_bg_script_event 3, 3, 0x00, 0x00, EventScript_JP_081FD553
+	semantic_bg_script_event 3, 3, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica
 	@ BgEvent 5
-	semantic_bg_script_event 2, 3, 0x00, 0x00, EventScript_JP_081FD553
+	semantic_bg_script_event 2, 3, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica
 	@ BgEvent 6
-	semantic_bg_script_event 3, 4, 0x00, 0x00, EventScript_JP_081FD553
+	semantic_bg_script_event 3, 4, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica
 	@ BgEvent 7
-	semantic_bg_script_event 3, 6, 0x00, 0x00, EventScript_JP_081FD54A
+	semantic_bg_script_event 3, 6, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica
 	@ BgEvent 8
-	semantic_bg_script_event 4, 6, 0x00, 0x00, EventScript_JP_081FD54A
+	semantic_bg_script_event 4, 6, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica
 	@ BgEvent 9
-	semantic_bg_script_event 13, 7, 0x00, 0x00, EventScript_JP_081FD565
+	semantic_bg_script_event 13, 7, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_SSAnneReplica
 	@ BgEvent 10
-	semantic_bg_script_event 14, 7, 0x03, 0x00, EventScript_JP_081FD565
+	semantic_bg_script_event 14, 7, 0x03, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_SSAnneReplica
 	@ BgEvent 11
-	semantic_bg_script_event 18, 1, 0x00, 0x00, EventScript_JP_081FD541
+	semantic_bg_script_event 18, 1, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_SurfaceSeawaterDisplay
 	@ BgEvent 12
-	semantic_bg_script_event 19, 1, 0x00, 0x00, EventScript_JP_081FD541
+	semantic_bg_script_event 19, 1, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_SurfaceSeawaterDisplay
 	@ BgEvent 13
-	semantic_bg_script_event 15, 1, 0x00, 0x00, EventScript_JP_081FD538
+	semantic_bg_script_event 15, 1, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_DeepSeawaterDisplay
 	@ BgEvent 14
-	semantic_bg_script_event 16, 1, 0x00, 0x00, EventScript_JP_081FD538
+	semantic_bg_script_event 16, 1, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_DeepSeawaterDisplay
 	@ BgEvent 15
-	semantic_bg_script_event 8, 1, 0x00, 0x00, EventScript_JP_081FD52F
+	semantic_bg_script_event 8, 1, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_HoennModel
 	@ BgEvent 16
-	semantic_bg_script_event 9, 1, 0x00, 0x00, EventScript_JP_081FD52F
+	semantic_bg_script_event 9, 1, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_HoennModel
 	@ BgEvent 17
-	semantic_bg_script_event 12, 1, 0x00, 0x00, EventScript_JP_081FD526
+	semantic_bg_script_event 12, 1, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_PressureExperiment
 	@ BgEvent 18
-	semantic_bg_script_event 13, 1, 0x00, 0x00, EventScript_JP_081FD526
+	semantic_bg_script_event 13, 1, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_PressureExperiment
 	@ BgEvent 19
-	semantic_bg_script_event 3, 7, 0x00, 0x00, EventScript_JP_081FD54A
+	semantic_bg_script_event 3, 7, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica
 	@ BgEvent 20
-	semantic_bg_script_event 4, 7, 0x00, 0x00, EventScript_JP_081FD54A
+	semantic_bg_script_event 4, 7, 0x00, 0x00, SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica
 SlateportCity_OceanicMuseum_2F_MapEvents: @ 0x08508180
 	@ struct MapEvents
 	semantic_map_events 7, 1, 0, 21, SlateportCity_OceanicMuseum_2F_ObjectEvents, SlateportCity_OceanicMuseum_2F_WarpEvents, 0, SlateportCity_OceanicMuseum_2F_BgEvents
 SlateportCity_Harbor_ObjectEvents: @ 0x08508194
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x2D, 0x00, 8, 10, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081FDDE2, 0x0389
+	semantic_object_event 0x01, 0x2D, 0x00, 8, 10, 0x03, 0x08, 0, 0, 0x0000, 0x0000, SlateportCity_Harbor_EventScript_FerryAttendant, 0x0389
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x31, 0x00, 4, 12, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081FDF43, 0x0389
+	semantic_object_event 0x02, 0x31, 0x00, 4, 12, 0x03, 0x09, 0, 0, 0x0000, 0x0000, SlateportCity_Harbor_EventScript_Sailor, 0x0389
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x11, 0x00, 1, 12, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081FDF8A, 0x0389
+	semantic_object_event 0x03, 0x11, 0x00, 1, 12, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, SlateportCity_Harbor_EventScript_FatMan, 0x0389
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x2E, 0x00, 6, 13, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_081FDF93, 0x0349
+	semantic_object_event 0x04, 0x2E, 0x00, 6, 13, 0x03, 0x01, 0, 0, 0x0000, 0x0000, SlateportCity_Harbor_EventScript_CaptStern, 0x0349
 	@ ObjectEventTemplate 4
 	semantic_object_event 0x05, 0x8C, 0x00, 8, 9, 0x01, 0x0A, 0, 0, 0x0000, 0x0000, 0, 0x035C
 	@ ObjectEventTemplate 5
@@ -4876,13 +4876,13 @@ SlateportCity_Harbor_WarpEvents: @ 0x08508254
 	semantic_warp_event 20, 15, 0x00, 0x09, MAP_NUM_SLATEPORT_CITY, MAP_GROUP_SLATEPORT_CITY
 SlateportCity_Harbor_CoordEvents: @ 0x08508274
 	@ CoordEvent 0
-	semantic_coord_event 8, 11, 0x03, 0x40A0, 0x0001, EventScript_JP_081FDCAC
+	semantic_coord_event 8, 11, 0x03, 0x40A0, 0x0001, SlateportCity_Harbor_EventScript_AquaEscapeTrigger0
 	@ CoordEvent 1
-	semantic_coord_event 8, 12, 0x03, 0x40A0, 0x0001, EventScript_JP_081FDCB8
+	semantic_coord_event 8, 12, 0x03, 0x40A0, 0x0001, SlateportCity_Harbor_EventScript_AquaEscapeTrigger1
 	@ CoordEvent 2
-	semantic_coord_event 8, 13, 0x03, 0x40A0, 0x0001, EventScript_JP_081FDCC4
+	semantic_coord_event 8, 13, 0x03, 0x40A0, 0x0001, SlateportCity_Harbor_EventScript_AquaEscapeTrigger2
 	@ CoordEvent 3
-	semantic_coord_event 8, 14, 0x03, 0x40A0, 0x0001, EventScript_JP_081FDCD0
+	semantic_coord_event 8, 14, 0x03, 0x40A0, 0x0001, SlateportCity_Harbor_EventScript_AquaEscapeTrigger3
 SlateportCity_Harbor_MapEvents: @ 0x085082B4
 	@ struct MapEvents
 	semantic_map_events 8, 4, 4, 0, SlateportCity_Harbor_ObjectEvents, SlateportCity_Harbor_WarpEvents, SlateportCity_Harbor_CoordEvents, 0
