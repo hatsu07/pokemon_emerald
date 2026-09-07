@@ -28,7 +28,7 @@ EventScript_JP_081EFFE2: @ 0x081EFFE2
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, EventScript_JP_081F0005
 	compare_var_to_value 0x40D3, 0x0002
-	goto_if 0x04, EventScript_JP_081F0B55
+	goto_if 0x04, LittlerootTown_MaysHouse_2F_EventScript_Ret
 	setobjectxyperm 0x0001, 0x0000, 0x0002
 	setobjectmovementtype 0x0001, 0x07
 	return
