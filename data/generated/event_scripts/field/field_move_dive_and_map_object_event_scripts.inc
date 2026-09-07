@@ -11,9 +11,8 @@ Text_WantToSurface: @ 0x082569F2
 	.endif
 	@ analyzed canonical ROM range 0x08256A14-0x08256A1C
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08256A14: @ 0x08256A14
-.globl EventScript_JP_08256A14
-EventScript_JP_08256A14: @ 0x08256A14
+.globl EventScript_FailSweetScent
+EventScript_FailSweetScent: @ 0x08256A14
 	loadword 0x00, Text_FailSweetScent
 	callstd 0x03
 	end
@@ -1005,40 +1004,40 @@ MagmaHideout_3F_3R_EventScript_ItemEscapeRope: @ 0x08257283
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257290
-EventScript_JP_08257290: @ 0x08257290
+.globl PetalburgCity_PokemonCenter_1F_EventScript_ProfileCollector
+PetalburgCity_PokemonCenter_1F_EventScript_ProfileCollector: @ 0x08257290
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x0865
-	goto_if 0x01, EventScript_JP_0825734C
+	goto_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_ProfileCollectorRepeat
 	loadword 0x00, FieldScriptText_2573DE
 	callstd 0x04
-	goto EventScript_JP_082572A9
+	goto PetalburgCity_PokemonCenter_1F_EventScript_AskForProfile
 	.byte 0x02
-EventScript_JP_082572A9: @ 0x082572A9
+PetalburgCity_PokemonCenter_1F_EventScript_AskForProfile: @ 0x082572A9
 	loadword 0x00, FieldScriptText_257426
 	callstd 0x04
 	multichoice 0x11, 0x06, 0x14, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_082572F6
+	goto_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_CreateProfile
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08257342
+	goto_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_DeclineProfileRequest
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_082572E8
+	goto_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_ExplainProfile
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_08257342
+	goto_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_DeclineProfileRequest
 	end
-EventScript_JP_082572E8: @ 0x082572E8
+PetalburgCity_PokemonCenter_1F_EventScript_ExplainProfile: @ 0x082572E8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_257449
 	callstd 0x04
-	goto EventScript_JP_082572A9
+	goto PetalburgCity_PokemonCenter_1F_EventScript_AskForProfile
 	.byte 0x02
-EventScript_JP_082572F6: @ 0x082572F6
+PetalburgCity_PokemonCenter_1F_EventScript_CreateProfile: @ 0x082572F6
 	loadword 0x00, FieldScriptText_257557
 	callstd 0x04
 	closemessage
@@ -1047,16 +1046,16 @@ EventScript_JP_082572F6: @ 0x082572F6
 	lock
 	faceplayer
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08257322
+	goto_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_CancelProfileEdit
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0825732C
+	goto_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_ShowProfileAndThankPlayer
 	end
-EventScript_JP_08257322: @ 0x08257322
+PetalburgCity_PokemonCenter_1F_EventScript_CancelProfileEdit: @ 0x08257322
 	loadword 0x00, FieldScriptText_25759D
 	callstd 0x04
 	release
 	end
-EventScript_JP_0825732C: @ 0x0825732C
+PetalburgCity_PokemonCenter_1F_EventScript_ShowProfileAndThankPlayer: @ 0x0825732C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0000
@@ -1068,40 +1067,40 @@ EventScript_JP_0825732C: @ 0x0825732C
 	callstd 0x04
 	release
 	end
-EventScript_JP_08257342: @ 0x08257342
+PetalburgCity_PokemonCenter_1F_EventScript_DeclineProfileRequest: @ 0x08257342
 	loadword 0x00, FieldScriptText_257572
 	callstd 0x04
 	release
 	end
-EventScript_JP_0825734C: @ 0x0825734C
+PetalburgCity_PokemonCenter_1F_EventScript_ProfileCollectorRepeat: @ 0x0825734C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_2575C0
 	callstd 0x04
-	goto EventScript_JP_0825735A
+	goto PetalburgCity_PokemonCenter_1F_EventScript_AskToUpdateProfile
 	.byte 0x02
-EventScript_JP_0825735A: @ 0x0825735A
+PetalburgCity_PokemonCenter_1F_EventScript_AskToUpdateProfile: @ 0x0825735A
 	loadword 0x00, FieldScriptText_2575D9
 	callstd 0x04
 	multichoice 0x11, 0x06, 0x14, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_082573A7
+	goto_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_UpdateProfile
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_082573D3
+	goto_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_KeepCurrentProfile
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08257399
+	goto_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_ExplainProfileAgain
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_082573D3
+	goto_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_KeepCurrentProfile
 	end
-EventScript_JP_08257399: @ 0x08257399
+PetalburgCity_PokemonCenter_1F_EventScript_ExplainProfileAgain: @ 0x08257399
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_257449
 	callstd 0x04
-	goto EventScript_JP_0825735A
+	goto PetalburgCity_PokemonCenter_1F_EventScript_AskToUpdateProfile
 	.byte 0x02
-EventScript_JP_082573A7: @ 0x082573A7
+PetalburgCity_PokemonCenter_1F_EventScript_UpdateProfile: @ 0x082573A7
 	loadword 0x00, FieldScriptText_2575F8
 	callstd 0x04
 	closemessage
@@ -1110,11 +1109,11 @@ EventScript_JP_082573A7: @ 0x082573A7
 	lock
 	faceplayer
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08257322
+	goto_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_CancelProfileEdit
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0825732C
+	goto_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_ShowProfileAndThankPlayer
 	end
-EventScript_JP_082573D3: @ 0x082573D3
+PetalburgCity_PokemonCenter_1F_EventScript_KeepCurrentProfile: @ 0x082573D3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_257624

@@ -43,7 +43,7 @@ extern u16 gEwram_JP_020377B4[];
 extern u16 gEwram_JP_02037C88[];
 extern struct SpriteJP gEwram_JP_020205AC[];
 extern struct PaletteFadeJP gEwram_JP_02037C74;
-extern const u8 EventScript_JP_08256A14[];
+extern const u8 EventScript_FailSweetScent[];
 
 #define gFieldCallback2_JP gIwram_JP_03005B10
 #define gPostMenuFieldCallback_JP gEwram_JP_0203CBB8
@@ -54,7 +54,7 @@ extern const u8 EventScript_JP_08256A14[];
 #define gPaletteDecompressionBuffer_JP gEwram_JP_02037C88
 #define gSprites_JP gEwram_JP_020205AC
 #define gPaletteFade_JP gEwram_JP_02037C74
-#define EventScript_FailSweetScent_JP EventScript_JP_08256A14
+#define EventScript_FailSweetScent_JP EventScript_FailSweetScent
 
 void FieldCallback_PrepareFadeInFromMenu(void);
 u32 FieldEffectStart(u8 id);

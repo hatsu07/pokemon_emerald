@@ -4552,7 +4552,7 @@ PetalburgCity_PokemonCenter_1F_ObjectEvents: @ 0x08507890
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, PetalburgCity_PokemonCenter_1F_EventScript_Nurse, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x41, 0x00, 11, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08257290, 0x0000
+	semantic_object_event 0x02, 0x41, 0x00, 11, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, PetalburgCity_PokemonCenter_1F_EventScript_ProfileCollector, 0x0000
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x11, 0x00, 2, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, PetalburgCity_PokemonCenter_1F_EventScript_FatMan, 0x0000
 	@ ObjectEventTemplate 3
