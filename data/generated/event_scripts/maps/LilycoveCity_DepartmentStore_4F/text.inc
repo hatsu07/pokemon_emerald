@@ -38,13 +38,13 @@ gMapScriptDispatch_LilycoveCity_DepartmentStore_5F_OnWarpIntoMap: @ 0x0820AC4E
 gMapScriptConditionTable_LilycoveCity_DepartmentStore_5F_OnWarpIntoMap: @ 0x0820AC54
 	@ conditional map script table
 	.2byte 0x405E, 0x0001
-	.4byte EventScript_JP_0820AC6E
+	.4byte LilycoveCity_DepartmentStore_5F_EventScript_BlockRoofStairs
 	.2byte 0x405E, 0x0002
-	.4byte EventScript_JP_0820AC6E
+	.4byte LilycoveCity_DepartmentStore_5F_EventScript_BlockRoofStairs
 	.2byte 0x405E, 0x0003
-	.4byte EventScript_JP_0820AC6E
+	.4byte LilycoveCity_DepartmentStore_5F_EventScript_BlockRoofStairs
 	.2byte 0
-EventScript_JP_0820AC6E: @ 0x0820AC6E
+LilycoveCity_DepartmentStore_5F_EventScript_BlockRoofStairs: @ 0x0820AC6E
 	setobjectxy 0x0007, 0x0010, 0x0002
 	turnobject 0x0007, 0x02
 	end
@@ -105,8 +105,8 @@ LilycoveCity_DepartmentStore_5F_EventScript_PlaceFullOfCuteDolls: @ 0x0820AD40
 	loadword 0x00, LilycoveCity_DepartmentStore_5F_Text_PlaceFullOfCuteDolls
 	callstd 0x02
 	end
-.globl EventScript_JP_0820AD49
-EventScript_JP_0820AD49: @ 0x0820AD49
+.globl LilycoveCity_DepartmentStore_5F_EventScript_Woman
+LilycoveCity_DepartmentStore_5F_EventScript_Woman: @ 0x0820AD49
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -115,18 +115,18 @@ EventScript_JP_0820AD49: @ 0x0820AD49
 	@ event command: waitmovement
 	waitmovement 0x0000
 	compare_var_to_value 0x405E, 0x0000
-	goto_if 0x01, EventScript_JP_0820AD70
+	goto_if 0x01, LilycoveCity_DepartmentStore_5F_EventScript_WomanNormal
 	compare_var_to_value 0x405E, 0x0004
-	goto_if 0x04, EventScript_JP_0820AD70
-	goto EventScript_JP_0820AD7B
+	goto_if 0x04, LilycoveCity_DepartmentStore_5F_EventScript_WomanNormal
+	goto LilycoveCity_DepartmentStore_5F_EventScript_WomanLegendaryWeather
 	.byte 0x02
-EventScript_JP_0820AD70: @ 0x0820AD70
+LilycoveCity_DepartmentStore_5F_EventScript_WomanNormal: @ 0x0820AD70
 	loadword 0x00, LilycoveCity_DepartmentStore_5F_Text_SellManyCuteMatsHere
 	callstd 0x04
 	closemessage
 	releaseall
 	end
-EventScript_JP_0820AD7B: @ 0x0820AD7B
+LilycoveCity_DepartmentStore_5F_EventScript_WomanLegendaryWeather: @ 0x0820AD7B
 	loadword 0x00, LilycoveCity_DepartmentStore_5F_Text_ClosedRooftopForWeather
 	callstd 0x04
 	closemessage

@@ -6231,7 +6231,7 @@ LilycoveCity_DepartmentStore_5F_ObjectEvents: @ 0x0850AA74
 	@ ObjectEventTemplate 5
 	semantic_object_event 0x06, 0x18, 0x00, 17, 6, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_DepartmentStore_5F_EventScript_LowerRightClerk, 0x0000
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x14, 0x00, 9, 5, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_0820AD49, 0x0000
+	semantic_object_event 0x07, 0x14, 0x00, 9, 5, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, LilycoveCity_DepartmentStore_5F_EventScript_Woman, 0x0000
 LilycoveCity_DepartmentStore_5F_WarpEvents: @ 0x0850AB1C
 	@ WarpEvent 0
 	semantic_warp_event 13, 1, 0x00, 0x01, MAP_NUM_LILYCOVE_CITY_DEPARTMENT_STORE_4F, MAP_GROUP_LILYCOVE_CITY_DEPARTMENT_STORE_4F
