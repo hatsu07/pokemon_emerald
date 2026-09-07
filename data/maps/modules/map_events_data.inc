@@ -5965,11 +5965,11 @@ LilycoveCity_ContestHall_MapEvents: @ 0x0850A2E4
 	semantic_map_events 32, 4, 0, 6, LilycoveCity_ContestHall_ObjectEvents, LilycoveCity_ContestHall_WarpEvents, 0, LilycoveCity_ContestHall_BgEvents
 LilycoveCity_PokemonCenter_1F_ObjectEvents: @ 0x0850A2F8
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08208280, 0x0000
+	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_PokemonCenter_1F_EventScript_Nurse, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x07, 0x00, 10, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_0820828E, 0x0000
+	semantic_object_event 0x02, 0x07, 0x00, 10, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, LilycoveCity_PokemonCenter_1F_EventScript_Boy, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x27, 0x00, 11, 8, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_08208297, 0x0000
+	semantic_object_event 0x03, 0x27, 0x00, 11, 8, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_PokemonCenter_1F_EventScript_Maniac, 0x0000
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0xF0, 0x00, 1, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_PokemonCenter_1F_EventScript_LilycoveLady, 0x0000
 	@ ObjectEventTemplate 4
