@@ -438,24 +438,40 @@ sLoopedTaskFuncs: @ 0x085F5990
 	.if (. - sLoopedTaskFuncs) != 0x1C
 	.error "sLoopedTaskFuncs must retain its original byte length"
 	.endif
-	@ Resolved pointer table; original ROM range 0x5F59AC..0x5F59BF.
-	.4byte MAP_NUM_ROUTE107
-	.4byte PSR_ABT_MODE
-	.4byte MAP_NUM_ROUTE109
-	.4byte MAP_NUM_ROUTE118
-	.4byte MAP_NUM_ROUTE132
+	@ Condition Search mon-data selectors.
+	.globl sSearchMonDataIds
+sSearchMonDataIds: @ 0x085F59AC
+	.4byte 0x00000016 @ MON_DATA_COOL
+	.4byte 0x00000017 @ MON_DATA_BEAUTY
+	.4byte 0x00000018 @ MON_DATA_CUTE
+	.4byte 0x00000021 @ MON_DATA_SMART
+	.4byte 0x0000002F @ MON_DATA_TOUGH
+	.if (. - sSearchMonDataIds) != 0x14
+	.error "sSearchMonDataIds must retain its original byte length"
+	.endif
+
+	@ Condition Search result-building looped-task table.
+	.globl sConditionSearchLoopedTaskFuncs
+sConditionSearchLoopedTaskFuncs: @ 0x085F59C0
 	.4byte BuildPartyMonSearchResults
 	.4byte InitBoxMonSearchResults
 	.4byte BuildBoxMonSearchResults
 	.4byte ConvertConditionsToListRanks
+	.if (. - sConditionSearchLoopedTaskFuncs) != 0x10
+	.error "sConditionSearchLoopedTaskFuncs must retain its original byte length"
+	.endif
+
 	@ pret/pokeemerald-jp direct xref for 0x085F59D0: pokenav_match_call_gfx.s: LoopedTask_OpenConditionSearchResults
-	.globl gPokenavUnk4Data_085F59D0
-gPokenavUnk4Data_085F59D0: @ 0x085F59D0
+	.globl sConditionSearchResultFramePal
+sConditionSearchResultFramePal: @ 0x085F59D0
 	@ analyzed canonical ROM range 0x085F59D0-0x085F59EF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x00, 0x03, 0xAC, 0x72, 0xFF, 0x7F, 0xCD, 0x3D, 0x00, 0x00, 0xEB, 0x51, 0x06, 0x25, 0x78, 0x7F
 	.byte 0x72, 0x66, 0x93, 0x66, 0x18, 0x63, 0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	.if (. - sConditionSearchResultFramePal) != 0x20
+	.error "sConditionSearchResultFramePal must retain its original byte length"
+	.endif
 	@ semantic exact asset for 0x085F59F0: sConditionSearchResultTiles
 	.globl sConditionSearchResultTiles
 sConditionSearchResultTiles:
@@ -471,27 +487,28 @@ sConditionSearchResultTilemap:
 	.error "sConditionSearchResultTilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085F5B7C: pokenav_match_call_gfx.s: LoopedTask_OpenConditionSearchResults
-	.globl gPokenavUnk4Data_085F5B7C
-gPokenavUnk4Data_085F5B7C: @ 0x085F5B7C
+	.globl sListBg_Pal
+sListBg_Pal: @ 0x085F5B7C
 	@ analyzed canonical ROM range 0x085F5B7C-0x085F5B9B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x00, 0x03, 0xAC, 0x72, 0xFF, 0x7F, 0xCD, 0x3D, 0x00, 0x00, 0x65, 0x7F, 0x60, 0x55, 0x9F, 0x66
 	.byte 0x72, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F5B9C: pokenav_match_call_gfx.s: LoopedTask_OpenConditionSearchResults
-	.globl gPokenavUnk4Data_085F5B9C
-gPokenavUnk4Data_085F5B9C: @ 0x085F5B9C
-	@ analyzed canonical ROM range 0x085F5B9C-0x085F5B9F
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x4 bytes=4
-	.byte 0x65, 0x20, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F5BA0: pokenav_match_call_gfx.s: CreateSearchResultsList
-	.globl gPokenavUnk4Data_085F5BA0
-gPokenavUnk4Data_085F5BA0: @ 0x085F5BA0
-	@ analyzed canonical ROM range 0x085F5BA0-0x085F5BA3
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x4 bytes=4
-	.byte 0x7A, 0x30, 0x00, 0x00
+	.if (. - sListBg_Pal) != 0x20
+	.error "sListBg_Pal must retain its original byte length"
+	.endif
+	@ Condition Search Results BG templates.
+	.globl sConditionSearchResultBgTemplates
+sConditionSearchResultBgTemplates: @ 0x085F5B9C
+	.4byte 0x00002065
+	.4byte 0x0000307A
+	.if (. - sConditionSearchResultBgTemplates) != 0x08
+	.error "sConditionSearchResultBgTemplates must retain its original byte length"
+	.endif
+
+	@ Condition Search Results looped-task table.
+	.globl sSearchResultLoopTaskFuncs
+sSearchResultLoopTaskFuncs: @ 0x085F5BA4
 	.4byte NULL
 	.4byte LoopedTask_MoveSearchListCursorUp
 	.4byte LoopedTask_MoveSearchListCursorDown
@@ -499,13 +516,19 @@ gPokenavUnk4Data_085F5BA0: @ 0x085F5BA0
 	.4byte LoopedTask_MoveSearchListPageDown
 	.4byte LoopedTask_ExitConditionSearchMenu
 	.4byte LoopedTask_SelectSearchResult
+	.if (. - sSearchResultLoopTaskFuncs) != 0x1C
+	.error "sSearchResultLoopTaskFuncs must retain its original byte length"
+	.endif
+
 	@ pret/pokeemerald-jp direct xref for 0x085F5BC0: pokenav_match_call_gfx.s: AddSearchResultListMenuWindow
-	.globl gPokenavUnk4Data_085F5BC0
-gPokenavUnk4Data_085F5BC0: @ 0x085F5BC0
+	.globl sSearchResultListMenuWindowTemplate
+sSearchResultListMenuWindowTemplate: @ 0x085F5BC0
 	@ analyzed canonical ROM range 0x085F5BC0-0x085F5BC7
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x8 entries=4
+	@ structured WindowTemplate; JP bytes preserved exactly.
 	.2byte 0x0101, 0x0706, 0x0102, 0x0014
+	.if (. - sSearchResultListMenuWindowTemplate) != 0x08
+	.error "sSearchResultListMenuWindowTemplate must retain its original byte length"
+	.endif
 	.4byte BuildPartyMonRibbonList
 	.4byte InitBoxMonRibbonList
 	.4byte BuildBoxMonRibbonList

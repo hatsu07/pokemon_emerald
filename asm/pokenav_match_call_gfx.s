@@ -7788,7 +7788,7 @@ PokenavCallback_Init_ConditionSearch: @ 0x081CE670
 _081CE6B4: .4byte 0x000006AC
 _081CE6B8: .4byte 0x081CE745
 _081CE6BC: .4byte 0x081CE851
-_081CE6C0: .4byte 0x085F59AC
+_081CE6C0: .4byte sSearchMonDataIds
 _081CE6C4:
 	movs r0, #0
 _081CE6C6:
@@ -7823,7 +7823,7 @@ PokenavCallback_Init_ReturnToMonSearchList: @ 0x081CE6CC
 	b _081CE70A
 	.align 2, 0
 _081CE700: .4byte 0x081CE765
-_081CE704: .4byte 0x085F59AC
+_081CE704: .4byte sSearchMonDataIds
 _081CE708:
 	movs r0, #0
 _081CE70A:
@@ -8042,7 +8042,7 @@ GetConditionSearchLoopedTask: @ 0x081CE850
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CE864: .4byte 0x085F59C0
+_081CE864: .4byte sConditionSearchLoopedTaskFuncs
 	thumb_func_end GetConditionSearchLoopedTask
 
 	thumb_func_start BuildPartyMonSearchResults
@@ -8403,7 +8403,7 @@ CreateSearchResultsLoopedTask: @ 0x081CEAD4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CEAFC: .4byte 0x085F5BA4
+_081CEAFC: .4byte sSearchResultLoopTaskFuncs
 _081CEB00: .4byte 0x081CEB19
 	thumb_func_end CreateSearchResultsLoopedTask
 
@@ -8504,10 +8504,10 @@ _081CEBCC:
 	movs r0, #0
 	b _081CECA4
 	.align 2, 0
-_081CEBD0: .4byte gPokenavUnk4Data_085F5B9C
+_081CEBD0: .4byte sConditionSearchResultBgTemplates
 _081CEBD4: .4byte sConditionSearchResultTiles
 _081CEBD8: .4byte sConditionSearchResultTilemap
-_081CEBDC: .4byte gPokenavUnk4Data_085F59D0
+_081CEBDC: .4byte sConditionSearchResultFramePal
 _081CEBE0:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -8529,7 +8529,7 @@ _081CEBF4:
 	bl CreateSearchResultsList
 	b _081CEBCC
 	.align 2, 0
-_081CEC10: .4byte gPokenavUnk4Data_085F5B7C
+_081CEC10: .4byte sListBg_Pal
 _081CEC14:
 	bl IsCreatePokenavListTaskActive
 	cmp r0, #0
@@ -8923,7 +8923,7 @@ AddSearchResultListMenuWindow: @ 0x081CEEBC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CEEE4: .4byte gPokenavUnk4Data_085F5BC0
+_081CEEE4: .4byte sSearchResultListMenuWindowTemplate
 	thumb_func_end AddSearchResultListMenuWindow
 
 	thumb_func_start PrintSearchResultListMenuItems
@@ -9008,7 +9008,7 @@ CreateSearchResultsList: @ 0x081CEF4C
 	bx r0
 	.align 2, 0
 _081CEF98: .4byte 0x081CEFA1
-_081CEF9C: .4byte gPokenavUnk4Data_085F5BA0
+_081CEF9C: .4byte sConditionSearchResultBgTemplates + 4
 	thumb_func_end CreateSearchResultsList
 
 	thumb_func_start BufferSearchMonListItem
