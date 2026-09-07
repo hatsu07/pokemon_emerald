@@ -32,32 +32,32 @@ FortreeCity_Mart_Text_RareCandyMakesMonGrow: @ 0x08204E70
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_08204E9B: @ 0x08204E9B
 	.byte 0x00
-.globl EventScript_JP_08204E9C
-EventScript_JP_08204E9C: @ 0x08204E9C
+.globl FortreeCity_House2_EventScript_HiddenPowerGiver
+FortreeCity_House2_EventScript_HiddenPowerGiver: @ 0x08204E9C
 	lock
 	faceplayer
 	checkflag 0x0108
-	goto_if 0x01, EventScript_JP_08204F3F
+	goto_if 0x01, FortreeCity_House2_EventScript_ExplainHiddenPower
 	checkflag 0x0076
-	call_if 0x00, EventScript_JP_08204F33
+	call_if 0x00, FortreeCity_House2_EventScript_Greeting
 	loadword 0x00, FortreeCity_House2_Text_CoinInWhichHand
 	callstd 0x04
 	multichoice 0x15, 0x08, 0x36, 0x01
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08204F49
+	goto_if 0x01, FortreeCity_House2_EventScript_WrongGuess
 	loadword 0x00, FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy_Rom_204FD5
 	callstd 0x04
 	multichoice 0x15, 0x08, 0x36, 0x01
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08204F49
+	goto_if 0x01, FortreeCity_House2_EventScript_WrongGuess
 	loadword 0x00, FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy_Rom_205013
 	callstd 0x04
 	multichoice 0x15, 0x08, 0x36, 0x01
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08204F49
+	goto_if 0x01, FortreeCity_House2_EventScript_WrongGuess
 	loadword 0x00, FortreeCity_House2_Text_YourHiddenPowerHasAwoken
 	callstd 0x04
 	setorcopyvar 0x8000, 0x012A
@@ -71,19 +71,19 @@ EventScript_JP_08204E9C: @ 0x08204E9C
 	release
 	end
 EventScript_08204F33: @ 0x08204F33
-EventScript_JP_08204F33: @ 0x08204F33
+FortreeCity_House2_EventScript_Greeting: @ 0x08204F33
 	loadword 0x00, FortreeCity_House2_Text_HiddenPowersArousedByNature
 	callstd 0x04
 	setflag 0x0076
 	return
 EventScript_08204F3F: @ 0x08204F3F
-EventScript_JP_08204F3F: @ 0x08204F3F
+FortreeCity_House2_EventScript_ExplainHiddenPower: @ 0x08204F3F
 	loadword 0x00, FortreeCity_House2_Text_ExplainHiddenPower
 	callstd 0x04
 	release
 	end
 EventScript_08204F49: @ 0x08204F49
-EventScript_JP_08204F49: @ 0x08204F49
+FortreeCity_House2_EventScript_WrongGuess: @ 0x08204F49
 	loadword 0x00, FortreeCity_House2_Text_YouGuessedWrong
 	callstd 0x04
 	release

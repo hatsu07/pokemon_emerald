@@ -5573,7 +5573,7 @@ FortreeCity_Mart_MapEvents: @ 0x08509648
 	semantic_map_events 4, 2, 0, 0, FortreeCity_Mart_ObjectEvents, FortreeCity_Mart_WarpEvents, 0, 0
 FortreeCity_House2_ObjectEvents: @ 0x0850965C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x16, 0x00, 2, 3, 0x03, 0x05, 1, 0, 0x0000, 0x0000, EventScript_JP_08204E9C, 0x0000
+	semantic_object_event 0x01, 0x16, 0x00, 2, 3, 0x03, 0x05, 1, 0, 0x0000, 0x0000, FortreeCity_House2_EventScript_HiddenPowerGiver, 0x0000
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x15, 0x00, 6, 3, 0x03, 0x09, 1, 0, 0x0000, 0x0000, FortreeCity_House2_EventScript_SleepTalkTutor, 0x0000
 FortreeCity_House2_WarpEvents: @ 0x0850968C
