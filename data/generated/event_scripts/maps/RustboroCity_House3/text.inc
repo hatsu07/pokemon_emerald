@@ -92,8 +92,8 @@ FortreeCity_House1_EventScript_TradingMemoriesWithOthers: @ 0x0820426F
 	loadword 0x00, FortreeCity_House1_Text_TradingMemoriesWithOthers
 	callstd 0x02
 	end
-.globl EventScript_JP_08204278
-EventScript_JP_08204278: @ 0x08204278
+.globl FortreeCity_House1_EventScript_Zigzagoon
+FortreeCity_House1_EventScript_Zigzagoon: @ 0x08204278
 	lock
 	faceplayer
 	waitse

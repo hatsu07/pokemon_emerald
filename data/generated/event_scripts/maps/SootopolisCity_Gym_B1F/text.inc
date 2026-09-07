@@ -308,8 +308,8 @@ gMapScriptDispatch_SootopolisCity_PokemonCenter_1F_OnTransition_OnResume: @ 0x08
 EventScript_JP_0820EFE0: @ 0x0820EFE0
 	setrespawn 0x000A
 	end
-.globl EventScript_JP_0820EFE4
-EventScript_JP_0820EFE4: @ 0x0820EFE4
+.globl SootopolisCity_PokemonCenter_1F_EventScript_Nurse
+SootopolisCity_PokemonCenter_1F_EventScript_Nurse: @ 0x0820EFE4
 	setvar 0x800B, 0x0001
 	call 0x082429B8
 	waitmessage

@@ -129,8 +129,8 @@ EventScript_JP_0820CC98: @ 0x0820CC98
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0820CCA2
-EventScript_JP_0820CCA2: @ 0x0820CCA2
+.globl MossdeepCity_House4_EventScript_Skitty
+MossdeepCity_House4_EventScript_Skitty: @ 0x0820CCA2
 	lock
 	faceplayer
 	waitse

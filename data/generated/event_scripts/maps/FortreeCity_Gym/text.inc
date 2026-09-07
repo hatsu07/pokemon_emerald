@@ -336,8 +336,8 @@ gMapScriptDispatch_FortreeCity_PokemonCenter_1F_OnTransition_OnResume: @ 0x08204
 EventScript_JP_08204C68: @ 0x08204C68
 	setrespawn 0x0007
 	end
-.globl EventScript_JP_08204C6C
-EventScript_JP_08204C6C: @ 0x08204C6C
+.globl FortreeCity_PokemonCenter_1F_EventScript_Nurse
+FortreeCity_PokemonCenter_1F_EventScript_Nurse: @ 0x08204C6C
 	setvar 0x800B, 0x0001
 	call 0x082429B8
 	waitmessage

@@ -32,8 +32,8 @@ LilycoveCity_DepartmentStore_2F_Text_StockUpOnItems: @ 0x0820A9EB
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_0820AA19: @ 0x0820AA19
 	.byte 0x00
-.globl EventScript_JP_0820AA1A
-EventScript_JP_0820AA1A: @ 0x0820AA1A
+.globl LilycoveCity_DepartmentStore_3F_EventScript_LeftClerk
+LilycoveCity_DepartmentStore_3F_EventScript_LeftClerk: @ 0x0820AA1A
 	lock
 	faceplayer
 	message FieldScriptText_24390F
@@ -45,8 +45,8 @@ EventScript_JP_0820AA1A: @ 0x0820AA1A
 	end
 	.byte 0x00, 0x00, 0x00, 0x40, 0x00, 0x43, 0x00, 0x41, 0x00, 0x46, 0x00, 0x42, 0x00, 0x3F, 0x00, 0x00
 	.byte 0x00, 0x6C, 0x02
-.globl EventScript_JP_0820AA44
-EventScript_JP_0820AA44: @ 0x0820AA44
+.globl LilycoveCity_DepartmentStore_3F_EventScript_RightClerk
+LilycoveCity_DepartmentStore_3F_EventScript_RightClerk: @ 0x0820AA44
 	lock
 	faceplayer
 	message FieldScriptText_24390F

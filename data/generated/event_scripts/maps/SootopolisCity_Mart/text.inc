@@ -66,8 +66,8 @@ EventScript_JP_0820F338: @ 0x0820F338
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0820F342
-EventScript_JP_0820F342: @ 0x0820F342
+.globl SootopolisCity_House1_EventScript_Kecleon
+SootopolisCity_House1_EventScript_Kecleon: @ 0x0820F342
 	lock
 	faceplayer
 	waitse

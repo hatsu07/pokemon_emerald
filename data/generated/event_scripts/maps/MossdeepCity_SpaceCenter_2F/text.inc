@@ -301,14 +301,14 @@ gMapScriptConditionTable_MossdeepCity_GameCorner_1F_OnFrame: @ 0x0820E038
 	.2byte 0x4087, 0x0008
 	.4byte CableClub_EventScript_MysteryGiftMan + 0x19A
 	.2byte 0
-.globl EventScript_JP_0820E042
-EventScript_JP_0820E042: @ 0x0820E042
+.globl MossdeepCity_GameCorner_1F_EventScript_LeftGameAttendant
+MossdeepCity_GameCorner_1F_EventScript_LeftGameAttendant: @ 0x0820E042
 	lock
 	faceplayer
 	goto 0x08247913
 	.byte 0x6C, 0x02
-.globl EventScript_JP_0820E04B
-EventScript_JP_0820E04B: @ 0x0820E04B
+.globl MossdeepCity_GameCorner_1F_EventScript_RightGameAttendant
+MossdeepCity_GameCorner_1F_EventScript_RightGameAttendant: @ 0x0820E04B
 	lock
 	faceplayer
 	goto 0x08247970

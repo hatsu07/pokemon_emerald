@@ -27,8 +27,8 @@ RustboroCity_Flat2_1F_EventScript_DevonWorkersLiveHere: @ 0x08203F9A
 	loadword 0x00, RustboroCity_Flat2_1F_Text_DevonWorkersLiveHere
 	callstd 0x02
 	end
-.globl EventScript_JP_08203FA3
-EventScript_JP_08203FA3: @ 0x08203FA3
+.globl RustboroCity_Flat2_1F_EventScript_Skitty
+RustboroCity_Flat2_1F_EventScript_Skitty: @ 0x08203FA3
 	lock
 	faceplayer
 	waitse

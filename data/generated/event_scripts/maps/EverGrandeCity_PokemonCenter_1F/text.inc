@@ -137,8 +137,8 @@ EventScript_JP_082116E9: @ 0x082116E9
 	@ event command: warp
 	warp MAP_ID_ROUTE104, 0xFF, 0x000D, 0x0033
 	.byte 0x27, 0x6B, 0x02
-.globl EventScript_JP_0821171F
-EventScript_JP_0821171F: @ 0x0821171F
+.globl Route104_MrBrineysHouse_EventScript_Peeko
+Route104_MrBrineysHouse_EventScript_Peeko: @ 0x0821171F
 	lock
 	faceplayer
 	waitse

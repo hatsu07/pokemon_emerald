@@ -161,71 +161,71 @@ SootopolisCity_Gym_1F_Text_JuanRematchNeedTwoMons: @ 0x0820EA1D
 	@ analyzed canonical ROM range 0x0820EAC6-0x0820EBAC
 	@ semantic recovery: script_data; byte-verified against linked ROM
 	.byte 0x00
-.globl EventScript_JP_0820EAC7
-EventScript_JP_0820EAC7: @ 0x0820EAC7
+.globl SootopolisCity_Gym_B1F_EventScript_AndreaTrainer
+SootopolisCity_Gym_B1F_EventScript_AndreaTrainer: @ 0x0820EAC7
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x0265, 0x0000, SootopolisCity_Gym_B1F_Text_AndreaIntro, SootopolisCity_Gym_B1F_Text_AndreaDefeat
 	loadword 0x00, SootopolisCity_Gym_B1F_Text_AndreaPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820EADE
-EventScript_JP_0820EADE: @ 0x0820EADE
+.globl SootopolisCity_Gym_B1F_EventScript_CrissyTrainer
+SootopolisCity_Gym_B1F_EventScript_CrissyTrainer: @ 0x0820EADE
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x0266, 0x0000, SootopolisCity_Gym_B1F_Text_CrissyIntro, SootopolisCity_Gym_B1F_Text_CrissyDefeat
 	loadword 0x00, SootopolisCity_Gym_B1F_Text_CrissyPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820EAF5
-EventScript_JP_0820EAF5: @ 0x0820EAF5
+.globl SootopolisCity_Gym_B1F_EventScript_BriannaTrainer
+SootopolisCity_Gym_B1F_EventScript_BriannaTrainer: @ 0x0820EAF5
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x0076, 0x0000, SootopolisCity_Gym_B1F_Text_BriannaIntro, SootopolisCity_Gym_B1F_Text_BriannaDefeat
 	loadword 0x00, SootopolisCity_Gym_B1F_Text_BriannaPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820EB0C
-EventScript_JP_0820EB0C: @ 0x0820EB0C
+.globl SootopolisCity_Gym_B1F_EventScript_ConnieTrainer
+SootopolisCity_Gym_B1F_EventScript_ConnieTrainer: @ 0x0820EB0C
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x0080, 0x0000, SootopolisCity_Gym_B1F_Text_ConnieIntro, SootopolisCity_Gym_B1F_Text_ConnieDefeat
 	loadword 0x00, SootopolisCity_Gym_B1F_Text_ConniePostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820EB23
-EventScript_JP_0820EB23: @ 0x0820EB23
+.globl SootopolisCity_Gym_B1F_EventScript_BridgetTrainer
+SootopolisCity_Gym_B1F_EventScript_BridgetTrainer: @ 0x0820EB23
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x0081, 0x0000, SootopolisCity_Gym_B1F_Text_BridgetIntro, SootopolisCity_Gym_B1F_Text_BridgetDefeat
 	loadword 0x00, SootopolisCity_Gym_B1F_Text_BridgetPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820EB3A
-EventScript_JP_0820EB3A: @ 0x0820EB3A
+.globl SootopolisCity_Gym_B1F_EventScript_OliviaTrainer
+SootopolisCity_Gym_B1F_EventScript_OliviaTrainer: @ 0x0820EB3A
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x0082, 0x0000, SootopolisCity_Gym_B1F_Text_OliviaIntro, SootopolisCity_Gym_B1F_Text_OliviaDefeat
 	loadword 0x00, SootopolisCity_Gym_B1F_Text_OliviaPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820EB51
-EventScript_JP_0820EB51: @ 0x0820EB51
+.globl SootopolisCity_Gym_B1F_EventScript_TiffanyTrainer
+SootopolisCity_Gym_B1F_EventScript_TiffanyTrainer: @ 0x0820EB51
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x0083, 0x0000, SootopolisCity_Gym_B1F_Text_TiffanyIntro, SootopolisCity_Gym_B1F_Text_TiffanyDefeat
 	loadword 0x00, SootopolisCity_Gym_B1F_Text_TiffanyPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820EB68
-EventScript_JP_0820EB68: @ 0x0820EB68
+.globl SootopolisCity_Gym_B1F_EventScript_BethanyTrainer
+SootopolisCity_Gym_B1F_EventScript_BethanyTrainer: @ 0x0820EB68
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x012D, 0x0000, SootopolisCity_Gym_B1F_Text_BethanyIntro, SootopolisCity_Gym_B1F_Text_BethanyDefeat
 	loadword 0x00, SootopolisCity_Gym_B1F_Text_BethanyPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820EB7F
-EventScript_JP_0820EB7F: @ 0x0820EB7F
+.globl SootopolisCity_Gym_B1F_EventScript_AnnikaTrainer
+SootopolisCity_Gym_B1F_EventScript_AnnikaTrainer: @ 0x0820EB7F
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x01F6, 0x0000, SootopolisCity_Gym_B1F_Text_AnnikaIntro, SootopolisCity_Gym_B1F_Text_AnnikaDefeat
 	loadword 0x00, SootopolisCity_Gym_B1F_Text_AnnikaPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820EB96
-EventScript_JP_0820EB96: @ 0x0820EB96
+.globl SootopolisCity_Gym_B1F_EventScript_DaphneTrainer
+SootopolisCity_Gym_B1F_EventScript_DaphneTrainer: @ 0x0820EB96
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x0073, 0x0000, SootopolisCity_Gym_B1F_Text_DaphneIntro, SootopolisCity_Gym_B1F_Text_DaphneDefeat
 	loadword 0x00, SootopolisCity_Gym_B1F_Text_DaphnePostBattle

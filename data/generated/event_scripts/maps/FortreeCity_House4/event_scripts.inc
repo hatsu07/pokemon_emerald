@@ -12,8 +12,8 @@ FortreeCity_House5_EventScript_AdaptedToNature: @ 0x0820534D
 	loadword 0x00, FortreeCity_House5_Text_AdaptedToNature
 	callstd 0x02
 	end
-.globl EventScript_JP_08205356
-EventScript_JP_08205356: @ 0x08205356
+.globl FortreeCity_House5_EventScript_Zigzagoon
+FortreeCity_House5_EventScript_Zigzagoon: @ 0x08205356
 	lock
 	faceplayer
 	waitse

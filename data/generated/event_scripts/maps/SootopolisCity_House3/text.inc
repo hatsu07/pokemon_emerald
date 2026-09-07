@@ -52,8 +52,8 @@ SootopolisCity_House4_EventScript_StrollUnderwaterWithPokemon: @ 0x0820F59D
 	loadword 0x00, SootopolisCity_House4_Text_StrollUnderwaterWithPokemon
 	callstd 0x02
 	end
-.globl EventScript_JP_0820F5A6
-EventScript_JP_0820F5A6: @ 0x0820F5A6
+.globl SootopolisCity_House4_EventScript_Azumarill
+SootopolisCity_House4_EventScript_Azumarill: @ 0x0820F5A6
 	lock
 	faceplayer
 	waitse

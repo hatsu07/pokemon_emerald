@@ -37,8 +37,8 @@ EventScript_JP_08211414: @ 0x08211414
 	goto_if 0x00, 0x08244178
 	clearflag 0x0319
 	return
-.globl EventScript_JP_08211421
-EventScript_JP_08211421: @ 0x08211421
+.globl EverGrandeCity_PokemonCenter_1F_EventScript_Nurse
+EverGrandeCity_PokemonCenter_1F_EventScript_Nurse: @ 0x08211421
 	setvar 0x800B, 0x0001
 	call 0x082429B8
 	waitmessage

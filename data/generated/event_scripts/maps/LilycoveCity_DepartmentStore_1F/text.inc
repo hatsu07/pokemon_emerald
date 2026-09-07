@@ -97,8 +97,8 @@ LilycoveCity_DepartmentStore_2F_EventScript_StockUpOnItems: @ 0x0820A933
 	loadword 0x00, LilycoveCity_DepartmentStore_2F_Text_StockUpOnItems
 	callstd 0x02
 	end
-.globl EventScript_JP_0820A93C
-EventScript_JP_0820A93C: @ 0x0820A93C
+.globl LilycoveCity_DepartmentStore_2F_EventScript_LeftClerk
+LilycoveCity_DepartmentStore_2F_EventScript_LeftClerk: @ 0x0820A93C
 	lock
 	faceplayer
 	message FieldScriptText_24390F
@@ -110,8 +110,8 @@ EventScript_JP_0820A93C: @ 0x0820A93C
 	end
 	.byte 0x00, 0x04, 0x00, 0x03, 0x00, 0x02, 0x00, 0x55, 0x00, 0x17, 0x00, 0x0E, 0x00, 0x12, 0x00, 0x0F
 	.byte 0x00, 0x10, 0x00, 0x11, 0x00, 0x51, 0x00, 0x00, 0x00, 0x6C, 0x02
-.globl EventScript_JP_0820A96E
-EventScript_JP_0820A96E: @ 0x0820A96E
+.globl LilycoveCity_DepartmentStore_2F_EventScript_RightClerk
+LilycoveCity_DepartmentStore_2F_EventScript_RightClerk: @ 0x0820A96E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock

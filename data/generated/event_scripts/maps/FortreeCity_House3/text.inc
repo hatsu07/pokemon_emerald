@@ -98,8 +98,8 @@ FortreeCity_House3_Movement_WalkFastDownX2_WalkFastRight_WalkInPlaceFastestDown_
 	walk_in_place_fastest_down
 	delay_8
 	step_end
-.globl EventScript_JP_08205242
-EventScript_JP_08205242: @ 0x08205242
+.globl FortreeCity_House4_EventScript_Wingull
+FortreeCity_House4_EventScript_Wingull: @ 0x08205242
 	lock
 	faceplayer
 	waitse

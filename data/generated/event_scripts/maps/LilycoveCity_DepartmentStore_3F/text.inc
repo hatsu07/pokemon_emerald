@@ -45,8 +45,8 @@ LilycoveCity_DepartmentStore_4F_EventScript_PokemonOnlyHaveFourMoves: @ 0x0820AB
 	loadword 0x00, LilycoveCity_DepartmentStore_4F_Text_PokemonOnlyHaveFourMoves
 	callstd 0x02
 	end
-.globl EventScript_JP_0820AB6A
-EventScript_JP_0820AB6A: @ 0x0820AB6A
+.globl LilycoveCity_DepartmentStore_4F_EventScript_LeftClerk
+LilycoveCity_DepartmentStore_4F_EventScript_LeftClerk: @ 0x0820AB6A
 	lock
 	faceplayer
 	message FieldScriptText_24390F
@@ -57,8 +57,8 @@ EventScript_JP_0820AB6A: @ 0x0820AB6A
 	release
 	end
 	.byte 0x00, 0x00, 0x00, 0x46, 0x01, 0x39, 0x01, 0x2E, 0x01, 0x2F, 0x01, 0x00, 0x00, 0x6C, 0x02
-.globl EventScript_JP_0820AB90
-EventScript_JP_0820AB90: @ 0x0820AB90
+.globl LilycoveCity_DepartmentStore_4F_EventScript_RightClerk
+LilycoveCity_DepartmentStore_4F_EventScript_RightClerk: @ 0x0820AB90
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock

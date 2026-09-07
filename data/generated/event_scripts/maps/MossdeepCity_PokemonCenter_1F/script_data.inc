@@ -10,8 +10,8 @@ gMapScriptDispatch_MossdeepCity_PokemonCenter_1F_OnTransition_OnResume: @ 0x0820
 EventScript_JP_0820C4BD: @ 0x0820C4BD
 	setrespawn 0x0009
 	end
-.globl EventScript_JP_0820C4C1
-EventScript_JP_0820C4C1: @ 0x0820C4C1
+.globl MossdeepCity_PokemonCenter_1F_EventScript_Nurse
+MossdeepCity_PokemonCenter_1F_EventScript_Nurse: @ 0x0820C4C1
 	setvar 0x800B, 0x0001
 	call 0x082429B8
 	waitmessage

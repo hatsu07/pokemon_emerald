@@ -97,8 +97,8 @@ LilycoveCity_House1_EventScript_PokemonPartnersNotTools: @ 0x08209F67
 	loadword 0x00, LilycoveCity_House1_Text_PokemonPartnersNotTools
 	callstd 0x02
 	end
-.globl EventScript_JP_08209F70
-EventScript_JP_08209F70: @ 0x08209F70
+.globl LilycoveCity_House1_EventScript_Kecleon
+LilycoveCity_House1_EventScript_Kecleon: @ 0x08209F70
 	lock
 	faceplayer
 	waitse

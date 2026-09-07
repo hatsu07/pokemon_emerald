@@ -42,8 +42,8 @@ FortreeCity_DecorationShop_EventScript_BuyingDeskForDolls: @ 0x082053FA
 	loadword 0x00, FortreeCity_DecorationShop_Text_BuyingDeskForDolls
 	callstd 0x02
 	end
-.globl EventScript_JP_08205403
-EventScript_JP_08205403: @ 0x08205403
+.globl FortreeCity_DecorationShop_EventScript_LeftClerk
+FortreeCity_DecorationShop_EventScript_LeftClerk: @ 0x08205403
 	lock
 	faceplayer
 	message FieldScriptText_24390F
@@ -55,8 +55,8 @@ EventScript_JP_08205403: @ 0x08205403
 	end
 	.byte 0x00, 0x00, 0x01, 0x00, 0x02, 0x00, 0x03, 0x00, 0x04, 0x00, 0x05, 0x00, 0x07, 0x00, 0x08, 0x00
 	.byte 0x09, 0x00, 0x00, 0x00, 0x6C, 0x02
-.globl EventScript_JP_08205430
-EventScript_JP_08205430: @ 0x08205430
+.globl FortreeCity_DecorationShop_EventScript_RightClerk
+FortreeCity_DecorationShop_EventScript_RightClerk: @ 0x08205430
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock

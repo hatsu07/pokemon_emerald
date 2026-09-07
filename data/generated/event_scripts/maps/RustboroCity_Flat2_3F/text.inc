@@ -32,8 +32,8 @@ RustboroCity_House3_EventScript_NamingPikachuPekachu: @ 0x08204121
 	loadword 0x00, RustboroCity_House3_Text_NamingPikachuPekachu
 	callstd 0x02
 	end
-.globl EventScript_JP_0820412A
-EventScript_JP_0820412A: @ 0x0820412A
+.globl RustboroCity_House3_EventScript_Pekachu
+RustboroCity_House3_EventScript_Pekachu: @ 0x0820412A
 	lock
 	faceplayer
 	waitse
