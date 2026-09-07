@@ -33,7 +33,7 @@ gMapScriptDispatch_EverGrandeCity_DrakesRoom_OnFrame_OnLoad_OnWarpIntoMap: @ 0x0
 	.byte 0x02
 	.4byte gMapScriptConditionTable_EverGrandeCity_DrakesRoom_OnFrame
 	.byte 0x01
-	.4byte EventScript_JP_082106F4
+	.4byte EverGrandeCity_DrakesRoom_OnLoad
 	.byte 0x04
 	.4byte gMapScriptConditionTable_Shared_EverGrandeCity_DrakesRoom_SidneysRoom_OnWarpIntoMap
 	.byte 0
@@ -44,24 +44,24 @@ EventText_JP_082106D8: @ 0x082106D8
 gMapScriptConditionTable_EverGrandeCity_DrakesRoom_OnFrame: @ 0x082106DD
 	@ conditional map script table
 	.2byte 0x409C, 0x0003
-	.4byte EventScript_JP_082106E7
+	.4byte EverGrandeCity_DrakesRoom_EventScript_WalkInCloseDoor
 	.2byte 0
-EventScript_JP_082106E7: @ 0x082106E7
+EverGrandeCity_DrakesRoom_EventScript_WalkInCloseDoor: @ 0x082106E7
 	lockall
 	call 0x082434F8
 	setvar 0x409C, 0x0004
 	releaseall
 	end
-EventScript_JP_082106F4: @ 0x082106F4
+EverGrandeCity_DrakesRoom_OnLoad: @ 0x082106F4
 	checkflag 0x04FE
-	call_if 0x01, EventScript_JP_08210709
+	call_if 0x01, EverGrandeCity_DrakesRoom_EventScript_ResetAdvanceToNextRoom
 	compare_var_to_value 0x409C, 0x0004
-	call_if 0x01, EventScript_JP_0821070F
+	call_if 0x01, EverGrandeCity_DrakesRoom_EventScript_CloseDoor
 	end
-EventScript_JP_08210709: @ 0x08210709
+EverGrandeCity_DrakesRoom_EventScript_ResetAdvanceToNextRoom: @ 0x08210709
 	call 0x0824353F
 	return
-EventScript_JP_0821070F: @ 0x0821070F
+EverGrandeCity_DrakesRoom_EventScript_CloseDoor: @ 0x0821070F
 	call 0x082435E2
 	return
 .globl EverGrandeCity_DrakesRoom_EventScript_DrakeTrainer
@@ -69,20 +69,20 @@ EverGrandeCity_DrakesRoom_EventScript_DrakeTrainer: @ 0x08210715
 	lock
 	faceplayer
 	checkflag 0x04FE
-	goto_if 0x01, EventScript_JP_0821073C
+	goto_if 0x01, EverGrandeCity_DrakesRoom_EventScript_PostBattleSpeech
 	playbgm 0x01C2, 0x00
 	loadword 0x00, EverGrandeCity_DrakesRoom_Text_IntroSpeech
 	callstd 0x04
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0108, 0x0000, EverGrandeCity_DrakesRoom_Text_Defeat
-	goto EventScript_JP_08210746
+	goto EverGrandeCity_DrakesRoom_EventScript_Defeated
 	.byte 0x02
-EventScript_JP_0821073C: @ 0x0821073C
+EverGrandeCity_DrakesRoom_EventScript_PostBattleSpeech: @ 0x0821073C
 	loadword 0x00, EverGrandeCity_DrakesRoom_Text_PostBattleSpeech
 	callstd 0x04
 	release
 	end
-EventScript_JP_08210746: @ 0x08210746
+EverGrandeCity_DrakesRoom_EventScript_Defeated: @ 0x08210746
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0000
