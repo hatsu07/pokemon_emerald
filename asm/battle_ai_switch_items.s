@@ -378,10 +378,10 @@ _08062A94:
 _08062ACC: .4byte 0x02023EF4
 _08062AD0: .4byte 0x02023D08
 _08062AD4: .4byte 0x0000FFFF
-_08062AD8: .4byte 0x082ED220
+_08062AD8: .4byte gBattleMoves
 _08062ADC: .4byte 0x02022C90
 _08062AE0: .4byte 0x02023EB4
-_08062AE4: .4byte 0x082FACB4
+_08062AE4: .4byte gBitTable
 _08062AE8:
 	ldrb r0, [r5]
 	bl GetBattlerPosition
@@ -413,7 +413,7 @@ _08062B02:
 	movs r0, #0x12
 	b _08062B42
 	.align 2, 0
-_08062B24: .4byte 0x082ED220
+_08062B24: .4byte gBattleMoves
 _08062B28: .4byte 0x02023EF4
 _08062B2C: .4byte 0x02023D08
 _08062B30:
@@ -570,7 +570,7 @@ _08062BD4:
 	.align 2, 0
 _08062C58: .4byte 0x020243E8
 _08062C5C: .4byte 0x02024190
-_08062C60: .4byte 0x082F0D54
+_08062C60: .4byte gSpeciesInfo
 _08062C64: .4byte 0x02023D12
 _08062C68: .4byte 0x02024140
 _08062C6C:
@@ -680,7 +680,7 @@ _08062D0C:
 	ldrb r0, [r4]
 	b _08062D74
 	.align 2, 0
-_08062D38: .4byte 0x082ED220
+_08062D38: .4byte gBattleMoves
 _08062D3C: .4byte 0x02023EF4
 _08062D40: .4byte 0x02023D08
 _08062D44:
@@ -818,7 +818,7 @@ _08062E3A:
 	.align 2, 0
 _08062E48: .4byte 0x02023D08
 _08062E4C: .4byte 0x02023EB4
-_08062E50: .4byte 0x082FACB4
+_08062E50: .4byte gBitTable
 _08062E54: .4byte 0x02023D28
 _08062E58: .4byte 0x02022C90
 _08062E5C:
@@ -898,7 +898,7 @@ _08062EE0:
 	bx r1
 	.align 2, 0
 _08062EF0: .4byte 0x02023EB4
-_08062EF4: .4byte 0x082FACB4
+_08062EF4: .4byte gBitTable
 _08062EF8: .4byte 0x02023D28
 _08062EFC: .4byte 0x02023D08
 	thumb_func_end HasSuperEffectiveMoveAgainstOpponents
@@ -1025,10 +1025,10 @@ _08062FD8: .4byte 0x02023EF4
 _08062FDC: .4byte 0x02023D08
 _08062FE0: .4byte 0x0000FFFF
 _08062FE4: .4byte 0x02023F14
-_08062FE8: .4byte 0x082ED220
+_08062FE8: .4byte gBattleMoves
 _08062FEC: .4byte 0x02022C90
 _08062FF0: .4byte 0x02023EB4
-_08062FF4: .4byte 0x082FACB4
+_08062FF4: .4byte gBitTable
 _08062FF8:
 	ldrb r0, [r5]
 	bl GetBattlerPosition
@@ -1184,7 +1184,7 @@ _080630C4:
 	.align 2, 0
 _08063130: .4byte 0x02023D12
 _08063134: .4byte 0x02024140
-_08063138: .4byte 0x082F0D54
+_08063138: .4byte gSpeciesInfo
 _0806313C:
 	lsls r0, r4, #3
 	subs r0, r0, r4
@@ -1273,7 +1273,7 @@ _080631D4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080631E4: .4byte 0x082F0D54
+_080631E4: .4byte gSpeciesInfo
 _080631E8: .4byte 0x02023EF4
 _080631EC: .4byte 0x02023D08
 _080631F0: .4byte 0x02023F14
@@ -1407,7 +1407,7 @@ _080632E8: .4byte 0x0400E000
 _080632EC: .4byte 0x02023F50
 _080632F0: .4byte 0x02022C90
 _080632F4: .4byte 0x02023EB4
-_080632F8: .4byte 0x082FACB4
+_080632F8: .4byte gBitTable
 _080632FC:
 	ldrb r0, [r4]
 	bl GetBattlerPosition
@@ -1846,7 +1846,7 @@ _0806365E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08063670: .4byte 0x082EBB38
+_08063670: .4byte gTypeEffectiveness
 	thumb_func_end ModulateByTypeEffectiveness
 
 	thumb_func_start GetMostSuitableMonToSwitchInto
@@ -1917,7 +1917,7 @@ _080636C4:
 	b _0806371A
 	.align 2, 0
 _080636FC: .4byte 0x02023EB4
-_08063700: .4byte 0x082FACB4
+_08063700: .4byte gBitTable
 _08063704:
 	ldrb r0, [r4]
 	bl GetBattlerPosition
@@ -1952,7 +1952,7 @@ _0806371A:
 	b _0806376E
 	.align 2, 0
 _08063748: .4byte 0x02023EB4
-_0806374C: .4byte 0x082FACB4
+_0806374C: .4byte gBitTable
 _08063750:
 	adds r0, r2, #0
 	bl GetBattlerPosition
@@ -2123,10 +2123,10 @@ _080637E4:
 _0806389C: .4byte 0x02023D08
 _080638A0: .4byte 0x020243E8
 _080638A4: .4byte 0x02024190
-_080638A8: .4byte 0x082FACB4
+_080638A8: .4byte gBitTable
 _080638AC: .4byte 0x02023D12
 _080638B0: .4byte 0x02024140
-_080638B4: .4byte 0x082F0D54
+_080638B4: .4byte gSpeciesInfo
 _080638B8: .4byte 0x02023D28
 _080638BC:
 	mov r4, r8
@@ -2193,7 +2193,7 @@ _0806391A:
 	b _0806393C
 	.align 2, 0
 _08063930: .4byte 0x02023D08
-_08063934: .4byte 0x082FACB4
+_08063934: .4byte gBitTable
 _08063938:
 	movs r4, #0x3f
 	mov sb, r4
@@ -2342,7 +2342,7 @@ _08063A54: .4byte 0x02023EB5
 _08063A58: .4byte 0x02023D12
 _08063A5C: .4byte 0x02023E94
 _08063A60: .4byte 0x02023D08
-_08063A64: .4byte 0x082ED220
+_08063A64: .4byte gBattleMoves
 	thumb_func_end GetMostSuitableMonToSwitchInto
 
 	thumb_func_start GetAI_ItemType
@@ -2528,7 +2528,7 @@ _08063BB0: .4byte 0x02023D08
 _08063BB4: .4byte 0x020243E8
 _08063BB8: .4byte 0x02024190
 _08063BBC: .4byte 0x0202414C
-_08063BC0: .4byte 0x082EEF14
+_08063BC0: .4byte gItemEffectTable
 _08063BC4: .4byte 0x03005AEC
 _08063BC8: .4byte 0x00003214
 _08063BCC:

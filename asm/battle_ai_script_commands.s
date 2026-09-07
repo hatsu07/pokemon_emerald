@@ -196,7 +196,7 @@ _08130A22:
 	b _08130ABC
 	.align 2, 0
 _08130A98: .4byte 0x0202414C
-_08130A9C: .4byte 0x082FACB4
+_08130A9C: .4byte gBitTable
 _08130AA0: .4byte 0x0203A808
 _08130AA4: .4byte 0x02023D08
 _08130AA8: .4byte 0x02022C90
@@ -318,7 +318,7 @@ _08130B64:
 	b _08130BBA
 	.align 2, 0
 _08130B94: .4byte 0x0202414C
-_08130B98: .4byte 0x082E383C
+_08130B98: .4byte gTrainers
 _08130B9C: .4byte 0x0203886A
 _08130BA0: .4byte 0x0203886C
 _08130BA4:
@@ -353,7 +353,7 @@ _08130BD4:
 	bx r0
 	.align 2, 0
 _08130BDC: .4byte 0x0202414C
-_08130BE0: .4byte 0x082E383C
+_08130BE0: .4byte gTrainers
 _08130BE4: .4byte 0x0203886A
 _08130BE8: .4byte 0x02022C90
 	thumb_func_end BattleAI_SetupAIData
@@ -898,7 +898,7 @@ _08130FE4:
 	.align 2, 0
 _08130FF4: .4byte 0x0202414C
 _08130FF8: .4byte 0x0203A804
-_08130FFC: .4byte 0x0828A480
+_08130FFC: .4byte gBattleAI_ScriptsTable
 _08131000: .4byte 0x02023D28
 _08131004: .4byte 0x0203A808
 _08131008:
@@ -2734,7 +2734,7 @@ _08131CE2:
 _08131CF0: .4byte 0x0203A804
 _08131CF4: .4byte 0x02023D28
 _08131CF8: .4byte 0x0203A808
-_08131CFC: .4byte 0x082ED220
+_08131CFC: .4byte gBattleMoves
 _08131D00:
 	ldr r2, [r4]
 	ldrb r1, [r2, #1]
@@ -2795,7 +2795,7 @@ _08131D52:
 _08131D60: .4byte 0x0203A804
 _08131D64: .4byte 0x02023D28
 _08131D68: .4byte 0x0203A808
-_08131D6C: .4byte 0x082ED220
+_08131D6C: .4byte gBattleMoves
 _08131D70:
 	ldr r2, [r4]
 	ldrb r1, [r2, #1]
@@ -2948,7 +2948,7 @@ _08131E8E:
 	bx r0
 	.align 2, 0
 _08131E9C: .4byte 0x0202414C
-_08131EA0: .4byte 0x082ED220
+_08131EA0: .4byte gBattleMoves
 	thumb_func_end BattleAICmd_get_type
 
 	thumb_func_start BattleAI_GetWantedBattler
@@ -3068,7 +3068,7 @@ BattleAICmd_get_considered_move_power: @ 0x08131F50
 	bx lr
 	.align 2, 0
 _08131F70: .4byte 0x0202414C
-_08131F74: .4byte 0x082ED220
+_08131F74: .4byte gBattleMoves
 _08131F78: .4byte 0x0203A804
 	thumb_func_end BattleAICmd_get_considered_move_power
 
@@ -3240,7 +3240,7 @@ _08132048:
 	.align 2, 0
 _081320BC: .4byte 0x0858F7D8
 _081320C0: .4byte 0x0000FFFF
-_081320C4: .4byte 0x082ED220
+_081320C4: .4byte gBattleMoves
 _081320C8: .4byte 0x0202414C
 _081320CC: .4byte 0x020240A4
 _081320D0: .4byte 0x02024140
@@ -3694,7 +3694,7 @@ BattleAICmd_get_considered_move_effect: @ 0x08132408
 	bx lr
 	.align 2, 0
 _08132428: .4byte 0x0202414C
-_0813242C: .4byte 0x082ED220
+_0813242C: .4byte gBattleMoves
 _08132430: .4byte 0x0203A804
 	thumb_func_end BattleAICmd_get_considered_move_effect
 
@@ -3794,7 +3794,7 @@ _081324B4:
 	mov ip, r0
 	b _08132538
 	.align 2, 0
-_081324F0: .4byte 0x082F0D54
+_081324F0: .4byte gSpeciesInfo
 _081324F4: .4byte 0x0203A804
 _081324F8:
 	ldr r0, [r7]
@@ -3922,7 +3922,7 @@ _081325BC:
 	adds r3, r4, #0
 	b _081325FE
 	.align 2, 0
-_081325E4: .4byte 0x082F0D54
+_081325E4: .4byte gSpeciesInfo
 _081325E8:
 	ldrb r3, [r1, #0x16]
 	b _081325FE
@@ -4527,7 +4527,7 @@ BattleAICmd_if_effect: @ 0x08132A34
 	str r1, [r3]
 	b _08132A7C
 	.align 2, 0
-_08132A6C: .4byte 0x082ED220
+_08132A6C: .4byte gBattleMoves
 _08132A70: .4byte 0x0202414C
 _08132A74: .4byte 0x0203A804
 _08132A78:
@@ -4569,7 +4569,7 @@ BattleAICmd_if_not_effect: @ 0x08132A80
 	str r1, [r3]
 	b _08132AC8
 	.align 2, 0
-_08132AB8: .4byte 0x082ED220
+_08132AB8: .4byte gBattleMoves
 _08132ABC: .4byte 0x0202414C
 _08132AC0: .4byte 0x0203A804
 _08132AC4:
@@ -4896,7 +4896,7 @@ _08132CEC:
 	str r1, [r3]
 	b _08132D58
 	.align 2, 0
-_08132D1C: .4byte 0x082ED220
+_08132D1C: .4byte gBattleMoves
 _08132D20: .4byte 0x0202414C
 _08132D24: .4byte 0x020240A4
 _08132D28: .4byte 0x02024140
@@ -5002,7 +5002,7 @@ BattleAICmd_if_cant_faint: @ 0x08132D68
 	str r1, [r3]
 	b _08132E40
 	.align 2, 0
-_08132E04: .4byte 0x082ED220
+_08132E04: .4byte gBattleMoves
 _08132E08: .4byte 0x0202414C
 _08132E0C: .4byte 0x020240A4
 _08132E10: .4byte 0x02024140
@@ -5369,7 +5369,7 @@ _081330AE:
 	.align 2, 0
 _081330B4: .4byte 0x02023D28
 _081330B8: .4byte 0x0203A808
-_081330BC: .4byte 0x082ED220
+_081330BC: .4byte gBattleMoves
 _081330C0: .4byte 0x0203A804
 _081330C4:
 	movs r3, #0
@@ -5421,7 +5421,7 @@ _08133110:
 	.align 2, 0
 _08133118: .4byte 0x02023D28
 _0813311C: .4byte 0x0203A808
-_08133120: .4byte 0x082ED220
+_08133120: .4byte gBattleMoves
 _08133124: .4byte 0x0202414C
 _08133128: .4byte 0x02023EB0
 _0813312C:
@@ -5502,7 +5502,7 @@ _081331A6:
 	.align 2, 0
 _081331AC: .4byte 0x02023D28
 _081331B0: .4byte 0x0203A808
-_081331B4: .4byte 0x082ED220
+_081331B4: .4byte gBattleMoves
 _081331B8: .4byte 0x0203A804
 _081331BC:
 	movs r3, #0
@@ -5545,7 +5545,7 @@ _081331F6:
 	.align 2, 0
 _08133200: .4byte 0x0202414C
 _08133204: .4byte 0x02023EB0
-_08133208: .4byte 0x082ED220
+_08133208: .4byte gBattleMoves
 _0813320C: .4byte 0x0203A804
 _08133210:
 	ldr r2, [r4]
@@ -6130,7 +6130,7 @@ BattleAICmd_get_move_type_from_result: @ 0x0813362C
 	bx lr
 	.align 2, 0
 _0813364C: .4byte 0x0202414C
-_08133650: .4byte 0x082ED220
+_08133650: .4byte gBattleMoves
 _08133654: .4byte 0x0203A804
 	thumb_func_end BattleAICmd_get_move_type_from_result
 
@@ -6154,7 +6154,7 @@ BattleAICmd_get_move_power_from_result: @ 0x08133658
 	bx lr
 	.align 2, 0
 _08133678: .4byte 0x0202414C
-_0813367C: .4byte 0x082ED220
+_0813367C: .4byte gBattleMoves
 _08133680: .4byte 0x0203A804
 	thumb_func_end BattleAICmd_get_move_power_from_result
 
@@ -6178,7 +6178,7 @@ BattleAICmd_get_move_effect_from_result: @ 0x08133684
 	bx lr
 	.align 2, 0
 _081336A4: .4byte 0x0202414C
-_081336A8: .4byte 0x082ED220
+_081336A8: .4byte gBattleMoves
 _081336AC: .4byte 0x0203A804
 	thumb_func_end BattleAICmd_get_move_effect_from_result
 
