@@ -533,23 +533,23 @@ LilycoveCity_MapEvents: @ 0x084FF710
 	semantic_map_events 22, 14, 0, 13, LilycoveCity_ObjectEvents, LilycoveCity_WarpEvents, 0, LilycoveCity_BgEvents
 MossdeepCity_ObjectEvents: @ 0x084FF724
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x31, 0x00, 38, 12, 0x05, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081E15A0, 0x0000
+	semantic_object_event 0x01, 0x31, 0x00, 38, 12, 0x05, 0x02, 1, 1, 0x0000, 0x0000, MossdeepCity_EventScript_Sailor, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x15, 0x00, 50, 34, 0x05, 0x05, 1, 0, 0x0000, 0x0000, EventScript_JP_081E15C8, 0x0000
+	semantic_object_event 0x02, 0x15, 0x00, 50, 34, 0x05, 0x05, 1, 0, 0x0000, 0x0000, MossdeepCity_EventScript_ExpertM, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x12, 0x00, 32, 12, 0x05, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081E1581, 0x0000
+	semantic_object_event 0x03, 0x12, 0x00, 32, 12, 0x05, 0x02, 1, 1, 0x0000, 0x0000, MossdeepCity_EventScript_PokefanF, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x05, 0x00, 26, 21, 0x05, 0x03, 0, 1, 0x0000, 0x0000, EventScript_JP_081E15BF, 0x0000
+	semantic_object_event 0x04, 0x05, 0x00, 26, 21, 0x05, 0x03, 0, 1, 0x0000, 0x0000, MossdeepCity_EventScript_NinjaBoy, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x08, 0x00, 45, 18, 0x07, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081E15D1, 0x0000
+	semantic_object_event 0x05, 0x08, 0x00, 45, 18, 0x07, 0x09, 0, 0, 0x0000, 0x0000, MossdeepCity_EventScript_Girl, 0x0000
 	@ ObjectEventTemplate 5
 	semantic_object_event 0x06, 0x3B, 0x00, 62, 35, 0x05, 0x01, 0, 0, 0x0000, 0x0000, MossdeepCity_EventScript_ItemNetBall, 0x0413
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x13, 0x00, 55, 5, 0x07, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_081E16DF, 0x0000
+	semantic_object_event 0x07, 0x13, 0x00, 55, 5, 0x07, 0x07, 0, 0, 0x0000, 0x0000, MossdeepCity_EventScript_Man, 0x0000
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0x10, 0x00, 56, 21, 0x07, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_081E15DA, 0x0000
+	semantic_object_event 0x08, 0x10, 0x00, 56, 21, 0x07, 0x0A, 1, 1, 0x0000, 0x0000, MossdeepCity_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 8
-	semantic_object_event 0x09, 0x09, 0x00, 23, 13, 0x05, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081E16F5, 0x0000
+	semantic_object_event 0x09, 0x09, 0x00, 23, 13, 0x05, 0x02, 1, 1, 0x0000, 0x0000, MossdeepCity_EventScript_KingsRockBoy, 0x0000
 	@ ObjectEventTemplate 9
 	semantic_object_event 0x0A, 0x77, 0x00, 44, 23, 0x05, 0x08, 1, 1, 0x0000, 0x0000, 0, 0x0337
 	@ ObjectEventTemplate 10
@@ -563,9 +563,9 @@ MossdeepCity_ObjectEvents: @ 0x084FF724
 	@ ObjectEventTemplate 14
 	semantic_object_event 0x0F, 0x2C, 0x00, 19, 25, 0x03, 0x40, 3, 3, 0x0000, 0x0000, MossdeepCity_EventScript_DynamicPunchTutor, 0x0000
 	@ ObjectEventTemplate 15
-	semantic_object_event 0x10, 0xDB, 0x00, 61, 29, 0x05, 0x11, 0, 0, 0x0000, 0x0000, EventScript_JP_081E1754, 0x0314
+	semantic_object_event 0x10, 0xDB, 0x00, 61, 29, 0x05, 0x11, 0, 0, 0x0000, 0x0000, MossdeepCity_EventScript_Scott, 0x0314
 	@ ObjectEventTemplate 16
-	semantic_object_event 0x11, 0x2C, 0x00, 31, 29, 0x03, 0x40, 3, 3, 0x0000, 0x0000, EventScript_JP_081E174B, 0x0000
+	semantic_object_event 0x11, 0x2C, 0x00, 31, 29, 0x03, 0x40, 3, 3, 0x0000, 0x0000, MossdeepCity_EventScript_BlackBelt, 0x0000
 MossdeepCity_WarpEvents: @ 0x084FF8BC
 	@ WarpEvent 0
 	semantic_warp_event 28, 9, 0x00, 0x00, MAP_NUM_MOSSDEEP_CITY_HOUSE1, MAP_GROUP_MOSSDEEP_CITY_HOUSE1
@@ -589,42 +589,42 @@ MossdeepCity_WarpEvents: @ 0x084FF8BC
 	semantic_warp_event 36, 24, 0x00, 0x00, MAP_NUM_MOSSDEEP_CITY_GAME_CORNER_1F, MAP_GROUP_MOSSDEEP_CITY_GAME_CORNER_1F
 MossdeepCity_CoordEvents: @ 0x084FF90C
 	@ CoordEvent 0
-	semantic_coord_event 25, 25, 0x00, 0x4001, 0x0000, EventScript_JP_081E1607
+	semantic_coord_event 25, 25, 0x00, 0x4001, 0x0000, MossdeepCity_EventScript_VisitedMossdeep
 	@ CoordEvent 1
-	semantic_coord_event 26, 25, 0x00, 0x4001, 0x0000, EventScript_JP_081E1607
+	semantic_coord_event 26, 25, 0x00, 0x4001, 0x0000, MossdeepCity_EventScript_VisitedMossdeep
 	@ CoordEvent 2
-	semantic_coord_event 32, 27, 0x00, 0x4001, 0x0000, EventScript_JP_081E1607
+	semantic_coord_event 32, 27, 0x00, 0x4001, 0x0000, MossdeepCity_EventScript_VisitedMossdeep
 	@ CoordEvent 3
-	semantic_coord_event 33, 27, 0x00, 0x4001, 0x0000, EventScript_JP_081E1607
+	semantic_coord_event 33, 27, 0x00, 0x4001, 0x0000, MossdeepCity_EventScript_VisitedMossdeep
 	@ CoordEvent 4
-	semantic_coord_event 42, 21, 0x05, 0x405D, 0x0001, EventScript_JP_081E1610
+	semantic_coord_event 42, 21, 0x05, 0x405D, 0x0001, MossdeepCity_EventScript_TeamMagmaEnterSpaceCenter
 	@ CoordEvent 5
-	semantic_coord_event 41, 22, 0x05, 0x405D, 0x0001, EventScript_JP_081E1610
+	semantic_coord_event 41, 22, 0x05, 0x405D, 0x0001, MossdeepCity_EventScript_TeamMagmaEnterSpaceCenter
 	@ CoordEvent 6
-	semantic_coord_event 41, 23, 0x05, 0x405D, 0x0001, EventScript_JP_081E1610
+	semantic_coord_event 41, 23, 0x05, 0x405D, 0x0001, MossdeepCity_EventScript_TeamMagmaEnterSpaceCenter
 	@ CoordEvent 7
-	semantic_coord_event 41, 24, 0x05, 0x405D, 0x0001, EventScript_JP_081E1610
+	semantic_coord_event 41, 24, 0x05, 0x405D, 0x0001, MossdeepCity_EventScript_TeamMagmaEnterSpaceCenter
 	@ CoordEvent 8
-	semantic_coord_event 40, 25, 0x05, 0x405D, 0x0001, EventScript_JP_081E1610
+	semantic_coord_event 40, 25, 0x05, 0x405D, 0x0001, MossdeepCity_EventScript_TeamMagmaEnterSpaceCenter
 	@ CoordEvent 9
-	semantic_coord_event 40, 26, 0x05, 0x405D, 0x0001, EventScript_JP_081E1610
+	semantic_coord_event 40, 26, 0x05, 0x405D, 0x0001, MossdeepCity_EventScript_TeamMagmaEnterSpaceCenter
 MossdeepCity_BgEvents: @ 0x084FF9AC
 	@ BgEvent 0
-	semantic_bg_script_event 25, 16, 0x00, 0x00, EventScript_JP_081E15F5
+	semantic_bg_script_event 25, 16, 0x00, 0x00, MossdeepCity_EventScript_CitySign
 	@ BgEvent 1
-	semantic_bg_script_event 34, 9, 0x00, 0x00, EventScript_JP_081E15EC
+	semantic_bg_script_event 34, 9, 0x00, 0x00, MossdeepCity_EventScript_GymSign
 	@ BgEvent 2
 	semantic_bg_script_event 29, 16, 0x00, 0x01, Common_EventScript_ShowPokemonCenterSign
 	@ BgEvent 3
 	semantic_bg_script_event 38, 18, 0x00, 0x01, Common_EventScript_ShowPokemartSign
 	@ BgEvent 4
-	semantic_bg_script_event 66, 16, 0x00, 0x00, EventScript_JP_081E15FE
+	semantic_bg_script_event 66, 16, 0x00, 0x00, MossdeepCity_EventScript_SpaceCenterSign
 	@ BgEvent 5
 	semantic_bg_script_event 30, 16, 0x00, 0x01, Common_EventScript_ShowPokemonCenterSign
 	@ BgEvent 6
 	semantic_bg_script_event 39, 18, 0x00, 0x01, Common_EventScript_ShowPokemartSign
 	@ BgEvent 7
-	semantic_bg_script_event 57, 21, 0x07, 0x00, EventScript_JP_081E15E3
+	semantic_bg_script_event 57, 21, 0x07, 0x00, MossdeepCity_EventScript_WhiteRock
 MossdeepCity_MapEvents: @ 0x084FFA0C
 	@ struct MapEvents
 	semantic_map_events 17, 10, 10, 8, MossdeepCity_ObjectEvents, MossdeepCity_WarpEvents, MossdeepCity_CoordEvents, MossdeepCity_BgEvents
