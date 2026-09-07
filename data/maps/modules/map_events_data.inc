@@ -11752,23 +11752,23 @@ BattleFrontier_BattlePikeThreePathRoom_ObjectEvents: @ 0x085153AC
 	semantic_object_event 0x02, 0x1C, 0x00, 8, 5, 0x03, 0x08, 0, 0, 0x0000, 0x0000, BattleFrontier_BattlePikeThreePathRoom_EventScript_HintGiver, 0x0000
 BattleFrontier_BattlePikeThreePathRoom_CoordEvents: @ 0x085153DC
 	@ CoordEvent 0
-	semantic_coord_event 2, 3, 0x03, 0x4001, 0x0000, EventScript_JP_082743D7
+	semantic_coord_event 2, 3, 0x03, 0x4001, 0x0000, BattleFrontier_BattlePikeThreePathRoom_EventScript_LeftRoomWarp
 	@ CoordEvent 1
-	semantic_coord_event 6, 3, 0x03, 0x4001, 0x0000, EventScript_JP_082743E2
+	semantic_coord_event 6, 3, 0x03, 0x4001, 0x0000, BattleFrontier_BattlePikeThreePathRoom_EventScript_CenterRoomWarp
 	@ CoordEvent 2
-	semantic_coord_event 10, 3, 0x03, 0x4001, 0x0000, EventScript_JP_082743ED
+	semantic_coord_event 10, 3, 0x03, 0x4001, 0x0000, BattleFrontier_BattlePikeThreePathRoom_EventScript_RightRoomWarp
 	@ CoordEvent 3
-	semantic_coord_event 5, 10, 0x00, 0x4003, 0x0001, EventScript_JP_082744F6
+	semantic_coord_event 5, 10, 0x00, 0x4003, 0x0001, BattleFrontier_BattlePikeThreePathRoom_EventScript_NoTurningBack
 	@ CoordEvent 4
-	semantic_coord_event 6, 10, 0x00, 0x4003, 0x0001, EventScript_JP_082744F6
+	semantic_coord_event 6, 10, 0x00, 0x4003, 0x0001, BattleFrontier_BattlePikeThreePathRoom_EventScript_NoTurningBack
 	@ CoordEvent 5
-	semantic_coord_event 6, 9, 0x03, 0x4002, 0x0000, EventScript_JP_082744EB
+	semantic_coord_event 6, 9, 0x03, 0x4002, 0x0000, BattleFrontier_BattlePikeThreePathRoom_EventScript_SetEnteredRoom
 	@ CoordEvent 6
-	semantic_coord_event 5, 9, 0x03, 0x4002, 0x0000, EventScript_JP_082744EB
+	semantic_coord_event 5, 9, 0x03, 0x4002, 0x0000, BattleFrontier_BattlePikeThreePathRoom_EventScript_SetEnteredRoom
 	@ CoordEvent 7
-	semantic_coord_event 7, 9, 0x03, 0x4002, 0x0000, EventScript_JP_082744EB
+	semantic_coord_event 7, 9, 0x03, 0x4002, 0x0000, BattleFrontier_BattlePikeThreePathRoom_EventScript_SetEnteredRoom
 	@ CoordEvent 8
-	semantic_coord_event 7, 10, 0x00, 0x4003, 0x0001, EventScript_JP_082744F6
+	semantic_coord_event 7, 10, 0x00, 0x4003, 0x0001, BattleFrontier_BattlePikeThreePathRoom_EventScript_NoTurningBack
 BattleFrontier_BattlePikeThreePathRoom_MapEvents: @ 0x0851546C
 	@ struct MapEvents
 	semantic_map_events 2, 0, 9, 0, BattleFrontier_BattlePikeThreePathRoom_ObjectEvents, 0, BattleFrontier_BattlePikeThreePathRoom_CoordEvents, 0
@@ -11779,19 +11779,19 @@ BattleFrontier_BattlePikeRoomNormal_ObjectEvents: @ 0x08515480
 	semantic_object_event 0x02, 0xF1, 0x00, 3, 4, 0x03, 0x08, 1, 1, 0x0000, 0x0000, BattleFrontier_BattlePikeRoomNormal_EventScript_StatusMon, 0x0000
 BattleFrontier_BattlePikeRoomNormal_CoordEvents: @ 0x085154B0
 	@ CoordEvent 0
-	semantic_coord_event 4, 3, 0x03, 0x4001, 0x0000, EventScript_JP_0827452B
+	semantic_coord_event 4, 3, 0x03, 0x4001, 0x0000, BattleFrontier_BattlePikeRoomNormal_EventScript_Exit
 	@ CoordEvent 1
-	semantic_coord_event 3, 6, 0x03, 0x4002, 0x0000, EventScript_JP_0827450B
+	semantic_coord_event 3, 6, 0x03, 0x4002, 0x0000, BattleFrontier_BattlePikeRoomNormal_EventScript_SetEnteredRoom
 	@ CoordEvent 2
-	semantic_coord_event 3, 7, 0x03, 0x4003, 0x0001, EventScript_JP_08274516
+	semantic_coord_event 3, 7, 0x03, 0x4003, 0x0001, BattleFrontier_BattlePikeRoomNormal_EventScript_NoTurningBack
 	@ CoordEvent 3
-	semantic_coord_event 4, 6, 0x03, 0x4002, 0x0000, EventScript_JP_0827450B
+	semantic_coord_event 4, 6, 0x03, 0x4002, 0x0000, BattleFrontier_BattlePikeRoomNormal_EventScript_SetEnteredRoom
 	@ CoordEvent 4
-	semantic_coord_event 5, 6, 0x03, 0x4002, 0x0000, EventScript_JP_0827450B
+	semantic_coord_event 5, 6, 0x03, 0x4002, 0x0000, BattleFrontier_BattlePikeRoomNormal_EventScript_SetEnteredRoom
 	@ CoordEvent 5
-	semantic_coord_event 4, 7, 0x03, 0x4003, 0x0001, EventScript_JP_08274516
+	semantic_coord_event 4, 7, 0x03, 0x4003, 0x0001, BattleFrontier_BattlePikeRoomNormal_EventScript_NoTurningBack
 	@ CoordEvent 6
-	semantic_coord_event 5, 7, 0x03, 0x4003, 0x0001, EventScript_JP_08274516
+	semantic_coord_event 5, 7, 0x03, 0x4003, 0x0001, BattleFrontier_BattlePikeRoomNormal_EventScript_NoTurningBack
 BattleFrontier_BattlePikeRoomNormal_MapEvents: @ 0x08515520
 	@ struct MapEvents
 	semantic_map_events 2, 0, 7, 0, BattleFrontier_BattlePikeRoomNormal_ObjectEvents, 0, BattleFrontier_BattlePikeRoomNormal_CoordEvents, 0
@@ -11803,19 +11803,19 @@ BattleFrontier_BattlePikeRoomFinal_MapEvents: @ 0x0851554C
 	semantic_map_events 1, 0, 0, 0, BattleFrontier_BattlePikeRoomFinal_ObjectEvents, 0, 0, 0
 BattleFrontier_BattlePikeRoomWildMons_CoordEvents: @ 0x08515560
 	@ CoordEvent 0
-	semantic_coord_event 4, 3, 0x03, 0x4001, 0x0000, EventScript_JP_082745FD
+	semantic_coord_event 4, 3, 0x03, 0x4001, 0x0000, BattleFrontier_BattlePikeRoomWildMons_EventScript_Exit
 	@ CoordEvent 1
-	semantic_coord_event 3, 18, 0x03, 0x4002, 0x0000, EventScript_JP_0827468B
+	semantic_coord_event 3, 18, 0x03, 0x4002, 0x0000, BattleFrontier_BattlePikeRoomWildMons_EventScript_SetEnteredRoom
 	@ CoordEvent 2
-	semantic_coord_event 4, 18, 0x03, 0x4002, 0x0000, EventScript_JP_0827468B
+	semantic_coord_event 4, 18, 0x03, 0x4002, 0x0000, BattleFrontier_BattlePikeRoomWildMons_EventScript_SetEnteredRoom
 	@ CoordEvent 3
-	semantic_coord_event 5, 18, 0x03, 0x4002, 0x0000, EventScript_JP_0827468B
+	semantic_coord_event 5, 18, 0x03, 0x4002, 0x0000, BattleFrontier_BattlePikeRoomWildMons_EventScript_SetEnteredRoom
 	@ CoordEvent 4
-	semantic_coord_event 3, 19, 0x03, 0x4003, 0x0001, EventScript_JP_08274696
+	semantic_coord_event 3, 19, 0x03, 0x4003, 0x0001, BattleFrontier_BattlePikeRoomWildMons_EventScript_NoTurningBack
 	@ CoordEvent 5
-	semantic_coord_event 4, 19, 0x03, 0x4003, 0x0001, EventScript_JP_08274696
+	semantic_coord_event 4, 19, 0x03, 0x4003, 0x0001, BattleFrontier_BattlePikeRoomWildMons_EventScript_NoTurningBack
 	@ CoordEvent 6
-	semantic_coord_event 5, 19, 0x03, 0x4003, 0x0001, EventScript_JP_08274696
+	semantic_coord_event 5, 19, 0x03, 0x4003, 0x0001, BattleFrontier_BattlePikeRoomWildMons_EventScript_NoTurningBack
 BattleFrontier_BattlePikeRoomWildMons_MapEvents: @ 0x085155D0
 	@ struct MapEvents
 	semantic_map_events 0, 0, 7, 0, 0, 0, BattleFrontier_BattlePikeRoomWildMons_CoordEvents, 0
