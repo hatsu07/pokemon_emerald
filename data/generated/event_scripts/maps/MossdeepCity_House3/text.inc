@@ -53,33 +53,33 @@ MossdeepCity_House3_Text_GoAfterSeafloorPokemon: @ 0x0820C7F9
 gMapScriptDispatch_MossdeepCity_StevensHouse_OnLoad_OnTransition_OnFrame: @ 0x0820C816
 	@ map script dispatch table
 	.byte 0x01
-	.4byte EventScript_JP_0820C826
+	.4byte MossdeepCity_StevensHouse_OnLoad
 	.byte 0x03
-	.4byte EventScript_JP_0820C83A
+	.4byte MossdeepCity_StevensHouse_OnTransition
 	.byte 0x02
 	.4byte gMapScriptConditionTable_MossdeepCity_StevensHouse_OnFrame
 	.byte 0
-EventScript_JP_0820C826: @ 0x0820C826
+MossdeepCity_StevensHouse_OnLoad: @ 0x0820C826
 	checkflag 0x0864
-	call_if 0x00, EventScript_JP_0820C830
+	call_if 0x00, MossdeepCity_StevensHouse_EventScript_HideStevensNote
 	end
-EventScript_JP_0820C830: @ 0x0820C830
+MossdeepCity_StevensHouse_EventScript_HideStevensNote: @ 0x0820C830
 	setmetatile 0x0006, 0x0004, 0x02F1, 0x0001
 	return
-EventScript_JP_0820C83A: @ 0x0820C83A
+MossdeepCity_StevensHouse_OnTransition: @ 0x0820C83A
 	compare_var_to_value 0x40C6, 0x0002
-	call_if 0x01, EventScript_JP_0820C846
+	call_if 0x01, MossdeepCity_StevensHouse_EventScript_SetStevenPos
 	end
-EventScript_JP_0820C846: @ 0x0820C846
+MossdeepCity_StevensHouse_EventScript_SetStevenPos: @ 0x0820C846
 	setobjectxyperm 0x0001, 0x0006, 0x0005
 	setobjectmovementtype 0x0001, 0x07
 	return
 gMapScriptConditionTable_MossdeepCity_StevensHouse_OnFrame: @ 0x0820C852
 	@ conditional map script table
 	.2byte 0x40C6, 0x0001
-	.4byte EventScript_JP_0820C85C
+	.4byte MossdeepCity_StevensHouse_EventScript_StevenGivesDive
 	.2byte 0
-EventScript_JP_0820C85C: @ 0x0820C85C
+MossdeepCity_StevensHouse_EventScript_StevenGivesDive: @ 0x0820C85C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -138,63 +138,63 @@ MossdeepCity_House3_Movement_WalkUp_WalkRightX3_WalkInPlaceFastestUp: @ 0x0820C8
 	walk_right
 	walk_in_place_fastest_up
 	step_end
-.globl EventScript_JP_0820C8D3
-EventScript_JP_0820C8D3: @ 0x0820C8D3
+.globl MossdeepCity_StevensHouse_EventScript_BeldumPokeball
+MossdeepCity_StevensHouse_EventScript_BeldumPokeball: @ 0x0820C8D3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	loadword 0x00, MossdeepCity_StevensHouse_Text_TakeBallContainingBeldum
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820C8ED
-	goto EventScript_JP_0820C8F7
+	goto_if 0x01, MossdeepCity_StevensHouse_EventScript_LeaveBeldum
+	goto MossdeepCity_StevensHouse_EventScript_GiveBeldum
 	.byte 0x02
-EventScript_JP_0820C8ED: @ 0x0820C8ED
+MossdeepCity_StevensHouse_EventScript_LeaveBeldum: @ 0x0820C8ED
 	loadword 0x00, MossdeepCity_StevensHouse_Text_LeftPokeBallWhereItWas
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_0820C8F7: @ 0x0820C8F7
+MossdeepCity_StevensHouse_EventScript_GiveBeldum: @ 0x0820C8F7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x4001, 0x018E
 	givemon 0x018E, 0x05, 0x0000, 0x00000000, 0x00000000, 0x00
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820C927
+	goto_if 0x01, MossdeepCity_StevensHouse_EventScript_SendBeldumParty
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0820C94F
+	goto_if 0x01, MossdeepCity_StevensHouse_EventScript_SendBeldumPC
 	goto 0x0824423B
 	.byte 0x02
-EventScript_JP_0820C927: @ 0x0820C927
+MossdeepCity_StevensHouse_EventScript_SendBeldumParty: @ 0x0820C927
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	call EventScript_JP_0820C97D
+	call MossdeepCity_StevensHouse_EventScript_ReceivedBeldumFanfare
 	loadword 0x00, gText_NicknameThisPokemon
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820C993
+	goto_if 0x01, MossdeepCity_StevensHouse_EventScript_ReceivedBeldum
 	call 0x082441B5
 	call 0x08243460
-	goto EventScript_JP_0820C993
+	goto MossdeepCity_StevensHouse_EventScript_ReceivedBeldum
 	.byte 0x02
-EventScript_JP_0820C94F: @ 0x0820C94F
+MossdeepCity_StevensHouse_EventScript_SendBeldumPC: @ 0x0820C94F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	call EventScript_JP_0820C97D
+	call MossdeepCity_StevensHouse_EventScript_ReceivedBeldumFanfare
 	loadword 0x00, gText_NicknameThisPokemon
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820C972
+	goto_if 0x01, MossdeepCity_StevensHouse_EventScript_BeldumTransferredToPC
 	call 0x082441C1
-	goto EventScript_JP_0820C972
+	goto MossdeepCity_StevensHouse_EventScript_BeldumTransferredToPC
 	.byte 0x02
-EventScript_JP_0820C972: @ 0x0820C972
+MossdeepCity_StevensHouse_EventScript_BeldumTransferredToPC: @ 0x0820C972
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	call 0x082441CA
-	goto EventScript_JP_0820C993
+	goto MossdeepCity_StevensHouse_EventScript_ReceivedBeldum
 	.byte 0x02
-EventScript_JP_0820C97D: @ 0x0820C97D
+MossdeepCity_StevensHouse_EventScript_ReceivedBeldumFanfare: @ 0x0820C97D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferspeciesname 0x01, 0x018E
@@ -206,23 +206,23 @@ EventScript_JP_0820C97D: @ 0x0820C97D
 	waitfanfare
 	bufferspeciesname 0x00, 0x018E
 	return
-EventScript_JP_0820C993: @ 0x0820C993
+MossdeepCity_StevensHouse_EventScript_ReceivedBeldum: @ 0x0820C993
 	setflag 0x03C8
 	setflag 0x012A
 	releaseall
 	end
-.globl EventScript_JP_0820C99B
-EventScript_JP_0820C99B: @ 0x0820C99B
+.globl MossdeepCity_StevensHouse_EventScript_RockDisplay
+MossdeepCity_StevensHouse_EventScript_RockDisplay: @ 0x0820C99B
 	loadword 0x00, MossdeepCity_StevensHouse_Text_CollectionOfRareRocks
 	callstd 0x03
 	end
-.globl EventScript_JP_0820C9A4
-EventScript_JP_0820C9A4: @ 0x0820C9A4
+.globl MossdeepCity_StevensHouse_EventScript_Steven
+MossdeepCity_StevensHouse_EventScript_Steven: @ 0x0820C9A4
 	loadword 0x00, MossdeepCity_StevensHouse_Text_UnderwateCavernBetweenMossdeepSootopolis
 	callstd 0x02
 	end
-.globl EventScript_JP_0820C9AD
-EventScript_JP_0820C9AD: @ 0x0820C9AD
+.globl MossdeepCity_StevensHouse_EventScript_Letter
+MossdeepCity_StevensHouse_EventScript_Letter: @ 0x0820C9AD
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall

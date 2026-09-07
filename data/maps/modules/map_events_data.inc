@@ -6498,11 +6498,11 @@ MossdeepCity_House3_MapEvents: @ 0x0850B328
 	semantic_map_events 1, 2, 0, 0, MossdeepCity_House3_ObjectEvents, MossdeepCity_House3_WarpEvents, 0, 0
 MossdeepCity_StevensHouse_ObjectEvents: @ 0x0850B33C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x86, 0x00, 9, 6, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_0820C9A4, 0x03C7
+	semantic_object_event 0x01, 0x86, 0x00, 9, 6, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, MossdeepCity_StevensHouse_EventScript_Steven, 0x03C7
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 4, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_0820C8D3, 0x03C8
+	semantic_object_event 0x02, 0x3B, 0x00, 4, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, MossdeepCity_StevensHouse_EventScript_BeldumPokeball, 0x03C8
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x05, 0x00, 6, 4, 0x03, 0x4C, 1, 1, 0x0000, 0x0000, EventScript_JP_0820C9AD, 0x02D7
+	semantic_object_event 0x03, 0x05, 0x00, 6, 4, 0x03, 0x4C, 1, 1, 0x0000, 0x0000, MossdeepCity_StevensHouse_EventScript_Letter, 0x02D7
 MossdeepCity_StevensHouse_WarpEvents: @ 0x0850B384
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x06, MAP_NUM_MOSSDEEP_CITY, MAP_GROUP_MOSSDEEP_CITY
@@ -6510,13 +6510,13 @@ MossdeepCity_StevensHouse_WarpEvents: @ 0x0850B384
 	semantic_warp_event 4, 7, 0x00, 0x06, MAP_NUM_MOSSDEEP_CITY, MAP_GROUP_MOSSDEEP_CITY
 MossdeepCity_StevensHouse_BgEvents: @ 0x0850B394
 	@ BgEvent 0
-	semantic_bg_script_event 0, 1, 0x00, 0x00, EventScript_JP_0820C99B
+	semantic_bg_script_event 0, 1, 0x00, 0x00, MossdeepCity_StevensHouse_EventScript_RockDisplay
 	@ BgEvent 1
-	semantic_bg_script_event 1, 1, 0x00, 0x00, EventScript_JP_0820C99B
+	semantic_bg_script_event 1, 1, 0x00, 0x00, MossdeepCity_StevensHouse_EventScript_RockDisplay
 	@ BgEvent 2
-	semantic_bg_script_event 10, 4, 0x03, 0x00, EventScript_JP_0820C99B
+	semantic_bg_script_event 10, 4, 0x03, 0x00, MossdeepCity_StevensHouse_EventScript_RockDisplay
 	@ BgEvent 3
-	semantic_bg_script_event 10, 6, 0x03, 0x00, EventScript_JP_0820C99B
+	semantic_bg_script_event 10, 6, 0x03, 0x00, MossdeepCity_StevensHouse_EventScript_RockDisplay
 MossdeepCity_StevensHouse_MapEvents: @ 0x0850B3C4
 	@ struct MapEvents
 	semantic_map_events 3, 2, 0, 4, MossdeepCity_StevensHouse_ObjectEvents, MossdeepCity_StevensHouse_WarpEvents, 0, MossdeepCity_StevensHouse_BgEvents
