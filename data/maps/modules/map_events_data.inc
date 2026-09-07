@@ -6626,9 +6626,9 @@ MossdeepCity_GameCorner_B1F_MapEvents: @ 0x0850B70C
 	semantic_map_events 1, 1, 0, 0, MossdeepCity_GameCorner_B1F_ObjectEvents, MossdeepCity_GameCorner_B1F_WarpEvents, 0, 0
 SootopolisCity_Gym_1F_ObjectEvents: @ 0x0850B720
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0xDA, 0x00, 8, 2, 0x00, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820E31C, 0x0000
+	semantic_object_event 0x01, 0xDA, 0x00, 8, 2, 0x00, 0x08, 0, 0, 0x0000, 0x0000, SootopolisCity_Gym_1F_EventScript_Juan, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x17, 0x00, 7, 24, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820E418, 0x0000
+	semantic_object_event 0x02, 0x17, 0x00, 7, 24, 0x03, 0x08, 0, 0, 0x0000, 0x0000, SootopolisCity_Gym_1F_EventScript_GymGuide, 0x0000
 SootopolisCity_Gym_1F_WarpEvents: @ 0x0850B750
 	@ WarpEvent 0
 	semantic_warp_event 8, 25, 0x00, 0x02, MAP_NUM_SOOTOPOLIS_CITY, MAP_GROUP_SOOTOPOLIS_CITY
@@ -6638,9 +6638,9 @@ SootopolisCity_Gym_1F_WarpEvents: @ 0x0850B750
 	semantic_warp_event 11, 22, 0x03, 0x00, MAP_NUM_SOOTOPOLIS_CITY_GYM_B1F, MAP_GROUP_SOOTOPOLIS_CITY_GYM_B1F
 SootopolisCity_Gym_1F_BgEvents: @ 0x0850B768
 	@ BgEvent 0
-	semantic_bg_script_event 6, 24, 0x00, 0x00, EventScript_JP_0820E437
+	semantic_bg_script_event 6, 24, 0x00, 0x00, SootopolisCity_Gym_1F_EventScript_LeftGymStatue
 	@ BgEvent 1
-	semantic_bg_script_event 10, 24, 0x00, 0x01, EventScript_JP_0820E447
+	semantic_bg_script_event 10, 24, 0x00, 0x01, SootopolisCity_Gym_1F_EventScript_RightGymStatue
 SootopolisCity_Gym_1F_MapEvents: @ 0x0850B780
 	@ struct MapEvents
 	semantic_map_events 2, 3, 0, 2, SootopolisCity_Gym_1F_ObjectEvents, SootopolisCity_Gym_1F_WarpEvents, 0, SootopolisCity_Gym_1F_BgEvents
