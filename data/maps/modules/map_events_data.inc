@@ -6713,9 +6713,9 @@ SootopolisCity_Mart_ObjectEvents: @ 0x0850B9B8
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x53, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, SootopolisCity_Mart_EventScript_Clerk, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x11, 0x00, 5, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_0820F1E6, 0x0000
+	semantic_object_event 0x02, 0x11, 0x00, 5, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, SootopolisCity_Mart_EventScript_FatMan, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x30, 0x00, 9, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_0820F210, 0x0000
+	semantic_object_event 0x03, 0x30, 0x00, 9, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, SootopolisCity_Mart_EventScript_Gentleman, 0x0000
 SootopolisCity_Mart_WarpEvents: @ 0x0850BA00
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x01, MAP_NUM_SOOTOPOLIS_CITY, MAP_GROUP_SOOTOPOLIS_CITY

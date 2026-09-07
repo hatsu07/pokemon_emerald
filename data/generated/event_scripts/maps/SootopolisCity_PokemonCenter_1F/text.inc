@@ -56,36 +56,36 @@ SootopolisCity_Mart_EventScript_Clerk: @ 0x0820F1B8
 	end
 	.byte 0x00, 0x02, 0x00, 0x15, 0x00, 0x14, 0x00, 0x17, 0x00, 0x18, 0x00, 0x54, 0x00, 0x4B, 0x00, 0x4C
 	.byte 0x00, 0x80, 0x00, 0x00, 0x00, 0x6C, 0x02
-.globl EventScript_JP_0820F1E6
-EventScript_JP_0820F1E6: @ 0x0820F1E6
+.globl SootopolisCity_Mart_EventScript_FatMan
+SootopolisCity_Mart_EventScript_FatMan: @ 0x0820F1E6
 	lock
 	faceplayer
 	compare_var_to_value 0x40CA, 0x0002
-	goto_if 0x04, EventScript_JP_0820F206
+	goto_if 0x04, SootopolisCity_Mart_EventScript_FatManNoLegendaries
 	checkflag 0x0081
-	goto_if 0x00, EventScript_JP_0820F206
+	goto_if 0x00, SootopolisCity_Mart_EventScript_FatManNoLegendaries
 	loadword 0x00, SootopolisCity_Mart_Text_TooScaryOutside
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820F206: @ 0x0820F206
+SootopolisCity_Mart_EventScript_FatManNoLegendaries: @ 0x0820F206
 	loadword 0x00, SootopolisCity_Mart_Text_PPUpIsGreat
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0820F210
-EventScript_JP_0820F210: @ 0x0820F210
+.globl SootopolisCity_Mart_EventScript_Gentleman
+SootopolisCity_Mart_EventScript_Gentleman: @ 0x0820F210
 	lock
 	faceplayer
 	compare_var_to_value 0x40CA, 0x0002
-	goto_if 0x04, EventScript_JP_0820F230
+	goto_if 0x04, SootopolisCity_Mart_EventScript_GentlemanNoLegendaries
 	checkflag 0x0081
-	goto_if 0x00, EventScript_JP_0820F230
+	goto_if 0x00, SootopolisCity_Mart_EventScript_GentlemanNoLegendaries
 	loadword 0x00, SootopolisCity_Mart_Text_DidSomethingAwaken
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820F230: @ 0x0820F230
+SootopolisCity_Mart_EventScript_GentlemanNoLegendaries: @ 0x0820F230
 	loadword 0x00, SootopolisCity_Mart_Text_FullRestoreItemOfDreams
 	callstd 0x04
 	release
