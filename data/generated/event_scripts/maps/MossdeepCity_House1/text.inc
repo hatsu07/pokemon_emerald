@@ -52,8 +52,8 @@ MossdeepCity_House2_EventScript_PokemonCarriesMailBackAndForth: @ 0x0820C3DC
 	loadword 0x00, MossdeepCity_House2_Text_PokemonCarriesMailBackAndForth
 	callstd 0x02
 	end
-.globl EventScript_JP_0820C3E5
-EventScript_JP_0820C3E5: @ 0x0820C3E5
+.globl MossdeepCity_House2_EventScript_Wingull
+MossdeepCity_House2_EventScript_Wingull: @ 0x0820C3E5
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -67,14 +67,14 @@ EventScript_JP_0820C3E5: @ 0x0820C3E5
 	setflag 0x00E0
 	clearflag 0x03A5
 	compare_var_to_value 0x800C, 0x0002
-	call_if 0x01, EventScript_JP_0820C418
+	call_if 0x01, MossdeepCity_House2_EventScript_WingullExitNorth
 	compare_var_to_value 0x800C, 0x0003
-	call_if 0x01, EventScript_JP_0820C423
+	call_if 0x01, MossdeepCity_House2_EventScript_WingullExitWest
 	@ event command: removeobject
 	removeobject 0x0003
 	release
 	end
-EventScript_JP_0820C418: @ 0x0820C418
+MossdeepCity_House2_EventScript_WingullExitNorth: @ 0x0820C418
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -82,7 +82,7 @@ EventScript_JP_0820C418: @ 0x0820C418
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_0820C423: @ 0x0820C423
+MossdeepCity_House2_EventScript_WingullExitWest: @ 0x0820C423
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement

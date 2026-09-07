@@ -6421,7 +6421,7 @@ MossdeepCity_House2_ObjectEvents: @ 0x0850B0F8
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x06, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, MossdeepCity_House2_EventScript_PokemonCarriesMailBackAndForth, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0xD3, 0x00, 4, 5, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_0820C3E5, 0x03A6
+	semantic_object_event 0x03, 0xD3, 0x00, 4, 5, 0x03, 0x07, 0, 0, 0x0000, 0x0000, MossdeepCity_House2_EventScript_Wingull, 0x03A6
 MossdeepCity_House2_WarpEvents: @ 0x0850B140
 	@ WarpEvent 0
 	semantic_warp_event 3, 8, 0x00, 0x03, MAP_NUM_MOSSDEEP_CITY, MAP_GROUP_MOSSDEEP_CITY
