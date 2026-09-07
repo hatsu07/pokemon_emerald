@@ -21,71 +21,71 @@ RustboroCity_Flat1_1F_Text_PokemonStrange: @ 0x08203755
 	@ analyzed canonical ROM range 0x08203770-0x08203885
 	@ semantic recovery: script_data; byte-verified against linked ROM
 	.byte 0x00
-.globl EventScript_JP_08203771
-EventScript_JP_08203771: @ 0x08203771
+.globl RustboroCity_Flat1_2F_EventScript_WaldaMan
+RustboroCity_Flat1_2F_EventScript_WaldaMan: @ 0x08203771
 	lock
 	faceplayer
 	specialvar_ 0x800D, 0x01FD
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082037C4
+	goto_if 0x01, RustboroCity_Flat1_2F_EventScript_FirstPhrasePrompt
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_082037E4
-EventScript_JP_0820378E: @ 0x0820378E
+	goto_if 0x01, RustboroCity_Flat1_2F_EventScript_RepeatPhrasePrompt
+RustboroCity_Flat1_2F_EventScript_OpenWaldaNamingScreen: @ 0x0820378E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special DoWaldaNamingScreen
 	waitstate
 	compare_var_to_value 0x8004, 0x0001
-	goto_if 0x01, EventScript_JP_0820380E
+	goto_if 0x01, RustboroCity_Flat1_2F_EventScript_NoPhraseKnown
 	compare_var_to_value 0x8004, 0x0002
-	goto_if 0x01, EventScript_JP_08203818
+	goto_if 0x01, RustboroCity_Flat1_2F_EventScript_UseOwnPhrase
 	specialvar_ 0x800D, 0x01FF
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0820382F
+	goto_if 0x01, RustboroCity_Flat1_2F_EventScript_CorrectPhrase
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08203858
+	goto_if 0x01, RustboroCity_Flat1_2F_EventScript_WrongPhrase
 	end
-EventScript_JP_082037C4: @ 0x082037C4
+RustboroCity_Flat1_2F_EventScript_FirstPhrasePrompt: @ 0x082037C4
 	loadword 0x00, RustboroCity_Flat1_2F_Text_HelloDoYouKnowFunnyPhrase
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08203804
+	goto_if 0x01, RustboroCity_Flat1_2F_EventScript_DeclinePhrase
 	loadword 0x00, RustboroCity_Flat1_2F_Text_WonderfulLetsHearSuggestion
 	callstd 0x04
-	goto EventScript_JP_0820378E
-EventScript_JP_082037E4: @ 0x082037E4
+	goto RustboroCity_Flat1_2F_EventScript_OpenWaldaNamingScreen
+RustboroCity_Flat1_2F_EventScript_RepeatPhrasePrompt: @ 0x082037E4
 	loadword 0x00, RustboroCity_Flat1_2F_Text_BeenSayingXDoYouKnowBetterPhrase
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08203804
+	goto_if 0x01, RustboroCity_Flat1_2F_EventScript_DeclinePhrase
 	loadword 0x00, RustboroCity_Flat1_2F_Text_WonderfulLetsHearSuggestion
 	callstd 0x04
-	goto EventScript_JP_0820378E
-EventScript_JP_08203804: @ 0x08203804
+	goto RustboroCity_Flat1_2F_EventScript_OpenWaldaNamingScreen
+RustboroCity_Flat1_2F_EventScript_DeclinePhrase: @ 0x08203804
 	loadword 0x00, RustboroCity_Flat1_2F_Text_OhIsThatRight
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820380E: @ 0x0820380E
+RustboroCity_Flat1_2F_EventScript_NoPhraseKnown: @ 0x0820380E
 	loadword 0x00, RustboroCity_Flat1_2F_Text_OhYouDontKnowAny
 	callstd 0x04
 	release
 	end
-EventScript_JP_08203818: @ 0x08203818
+RustboroCity_Flat1_2F_EventScript_UseOwnPhrase: @ 0x08203818
 	loadword 0x00, RustboroCity_Flat1_2F_Text_ThinkOfMyOwnPhrase
 	callstd 0x04
-	call EventScript_JP_0820386F
+	call RustboroCity_Flat1_2F_EventScript_TurnBabyTowardPlayer
 	loadword 0x00, RustboroCity_Flat1_2F_Text_ShesNotSmilingAtAll_Copy_Rom_203A9D
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820382F: @ 0x0820382F
+RustboroCity_Flat1_2F_EventScript_CorrectPhrase: @ 0x0820382F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, RustboroCity_Flat1_2F_Text_LetsGiveItATry2_Copy_Rom_2039FB
 	callstd 0x04
-	call EventScript_JP_0820386F
+	call RustboroCity_Flat1_2F_EventScript_TurnBabyTowardPlayer
 	loadword 0x00, RustboroCity_Flat1_2F_Text_OhShesLaughing
 	callstd 0x04
 	@ event command: applymovement
@@ -96,24 +96,24 @@ EventScript_JP_0820382F: @ 0x0820382F
 	callstd 0x04
 	release
 	end
-EventScript_JP_08203858: @ 0x08203858
+RustboroCity_Flat1_2F_EventScript_WrongPhrase: @ 0x08203858
 	loadword 0x00, RustboroCity_Flat1_2F_Text_LetsGiveItATry2_Copy_Rom_203A2F
 	callstd 0x04
-	call EventScript_JP_0820386F
+	call RustboroCity_Flat1_2F_EventScript_TurnBabyTowardPlayer
 	loadword 0x00, RustboroCity_Flat1_2F_Text_ShesNotSmilingAtAll_Copy_Rom_203A44
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820386F: @ 0x0820386F
+RustboroCity_Flat1_2F_EventScript_TurnBabyTowardPlayer: @ 0x0820386F
 	turnobject 0x0006, 0x04
 	return
-.globl EventScript_JP_08203874
-EventScript_JP_08203874: @ 0x08203874
+.globl RustboroCity_Flat1_2F_EventScript_Woman
+RustboroCity_Flat1_2F_EventScript_Woman: @ 0x08203874
 	loadword 0x00, RustboroCity_Flat1_2F_Text_ComingUpWithMealsIsHard
 	callstd 0x02
 	end
-.globl EventScript_JP_0820387D
-EventScript_JP_0820387D: @ 0x0820387D
+.globl RustboroCity_Flat1_2F_EventScript_PokemonPlushDoll
+RustboroCity_Flat1_2F_EventScript_PokemonPlushDoll: @ 0x0820387D
 	loadword 0x00, RustboroCity_Flat1_2F_Text_ItsAPokemonPlushDoll
 	callstd 0x03
 	end
