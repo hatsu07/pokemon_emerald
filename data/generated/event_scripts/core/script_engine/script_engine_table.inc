@@ -811,24 +811,24 @@ gStdScripts_End:
 gMapScriptDispatch_SlateportCity_OnTransition_OnFrame: @ 0x081DBFD3
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081DBFDE
+	.4byte SlateportCity_OnTransition
 	.byte 0x02
 	.4byte gMapScriptConditionTable_SlateportCity_OnFrame
 	.byte 0
-EventScript_JP_081DBFDE: @ 0x081DBFDE
+SlateportCity_OnTransition: @ 0x081DBFDE
 	setvar 0x40AA, 0x0000
-	call EventScript_JP_081DBFFF
+	call SlateportCity_EventScript_EnterSlateport
 	compare_var_to_value 0x4058, 0x0001
-	call_if 0x01, EventScript_JP_081DC00B
+	call_if 0x01, SlateportCity_EventScript_MovePeopleForSternInterview
 	compare_var_to_value 0x40D2, 0x0001
-	call_if 0x01, EventScript_JP_081DC059
+	call_if 0x01, SlateportCity_EventScript_SetReadyForScottScene
 	end
-EventScript_JP_081DBFFF: @ 0x081DBFFF
+SlateportCity_EventScript_EnterSlateport: @ 0x081DBFFF
 	setflag 0x0877
 	setvar 0x4086, 0x0000
 	setflag 0x0323
 	return
-EventScript_JP_081DC00B: @ 0x081DC00B
+SlateportCity_EventScript_MovePeopleForSternInterview: @ 0x081DC00B
 	setobjectxyperm 0x000B, 0x001C, 0x000D
 	setobjectxyperm 0x0007, 0x0019, 0x000D
 	setobjectxyperm 0x0003, 0x0019, 0x000E
@@ -844,31 +844,31 @@ EventScript_JP_081DC00B: @ 0x081DC00B
 	setobjectmovementtype 0x0001, 0x07
 	setobjectmovementtype 0x0002, 0x09
 	return
-EventScript_JP_081DC059: @ 0x081DC059
+SlateportCity_EventScript_SetReadyForScottScene: @ 0x081DC059
 	setflag 0x4000
 	getplayerxy 0x8004, 0x8005
 	compare_var_to_value 0x8004, 0x001E
-	goto_if 0x01, EventScript_JP_081DC078
+	goto_if 0x01, SlateportCity_EventScript_MoveScottLeft
 	setobjectxyperm 0x0023, 0x0017, 0x001B
 	setobjectmovementtype 0x0023, 0x0A
 	return
-EventScript_JP_081DC078: @ 0x081DC078
+SlateportCity_EventScript_MoveScottLeft: @ 0x081DC078
 	setobjectxyperm 0x0023, 0x0016, 0x001B
 	setobjectmovementtype 0x0023, 0x0A
 	return
 gMapScriptConditionTable_SlateportCity_OnFrame: @ 0x081DC084
 	@ conditional map script table
 	.2byte 0x40D2, 0x0001
-	.4byte EventScript_JP_081DC08E
+	.4byte SlateportCity_EventScript_ScottScene
 	.2byte 0
-EventScript_JP_081DC08E: @ 0x081DC08E
+SlateportCity_EventScript_ScottScene: @ 0x081DC08E
 	lockall
 	@ event command: addobject
 	addobject 0x0023
 	@ event command: applymovement
-	applymovement 0x00FF, SlateportCity_Movement_Delay16_Delay8_WalkInPlaceFastestLeft_1
+	applymovement 0x00FF, SlateportCity_Movement_PlayerFaceScott
 	@ event command: applymovement
-	applymovement 0x0023, SlateportCity_Movement_WalkRightX7
+	applymovement 0x0023, SlateportCity_Movement_ScottApproachPlayer
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, SlateportCity_Text_YouDroveTeamAquaAway
@@ -900,7 +900,7 @@ EventScript_JP_081DC08E: @ 0x081DC08E
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x0023, SlateportCity_Movement_WalkLeftX8_1
+	applymovement 0x0023, SlateportCity_Movement_ScottExit
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: removeobject
@@ -912,13 +912,13 @@ EventScript_JP_081DC08E: @ 0x081DC08E
 	addvar 0x40D1, 0x0001
 	releaseall
 	end
-SlateportCity_Movement_Delay16_Delay8_WalkInPlaceFastestLeft_1: @ 0x081DC11A
+SlateportCity_Movement_PlayerFaceScott: @ 0x081DC11A
 	@ object movement sequence
 	delay_16
 	delay_8
 	walk_in_place_fastest_left
 	step_end
-SlateportCity_Movement_WalkRightX7: @ 0x081DC11E
+SlateportCity_Movement_ScottApproachPlayer: @ 0x081DC11E
 	@ object movement sequence
 	walk_right
 	walk_right
@@ -928,7 +928,7 @@ SlateportCity_Movement_WalkRightX7: @ 0x081DC11E
 	walk_right
 	walk_right
 	step_end
-SlateportCity_Movement_WalkLeftX8_1: @ 0x081DC126
+SlateportCity_Movement_ScottExit: @ 0x081DC126
 	@ object movement sequence
 	walk_left
 	walk_left
@@ -939,8 +939,8 @@ SlateportCity_Movement_WalkLeftX8_1: @ 0x081DC126
 	walk_left
 	walk_left
 	step_end
-.globl EventScript_JP_081DC12F
-EventScript_JP_081DC12F: @ 0x081DC12F
+.globl SlateportCity_EventScript_EnergyGuru
+SlateportCity_EventScript_EnergyGuru: @ 0x081DC12F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -956,8 +956,8 @@ EventScript_JP_081DC12F: @ 0x081DC12F
 MartItems_JP_081DC148: @ 0x081DC148
 	.byte 0x40, 0x00, 0x41, 0x00, 0x42, 0x00, 0x46, 0x00, 0x43, 0x00, 0x3F, 0x00, 0x00, 0x00
 	.byte 0x6C, 0x02
-.globl EventScript_JP_081DC158
-EventScript_JP_081DC158: @ 0x081DC158
+.globl SlateportCity_EventScript_EffortRibbonWoman
+SlateportCity_EventScript_EffortRibbonWoman: @ 0x081DC158
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -967,10 +967,10 @@ EventScript_JP_081DC158: @ 0x081DC158
 	callstd 0x04
 	specialvar_ 0x800D, 0x0123
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081DC1AC
+	call_if 0x01, SlateportCity_EventScript_MonHasEffortRibbon
 	specialvar_ 0x800D, 0x0125
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_081DC1A2
+	call_if 0x01, SlateportCity_EventScript_MonEVsNotMaxed
 	loadword 0x00, SlateportCity_Text_PleaseGiveItThisEffortRibbon
 	callstd 0x04
 	playfanfare 0x0172
@@ -982,231 +982,231 @@ EventScript_JP_081DC158: @ 0x081DC158
 	special GiveLeadMonEffortRibbon
 	release
 	end
-EventScript_JP_081DC1A2: @ 0x081DC1A2
+SlateportCity_EventScript_MonEVsNotMaxed: @ 0x081DC1A2
 	loadword 0x00, SlateportCity_Text_GoForItLittleHarder
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DC1AC: @ 0x081DC1AC
+SlateportCity_EventScript_MonHasEffortRibbon: @ 0x081DC1AC
 	loadword 0x00, SlateportCity_Text_EffortRibbonLooksGoodOnIt
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081DC1B6
-EventScript_JP_081DC1B6: @ 0x081DC1B6
+.globl SlateportCity_EventScript_Cook
+SlateportCity_EventScript_Cook: @ 0x081DC1B6
 	lock
 	faceplayer
 	compare_var_to_value 0x4058, 0x0001
-	call_if 0x01, EventScript_JP_081DC1CD
+	call_if 0x01, SlateportCity_EventScript_CookSternInterview
 	loadword 0x00, SlateportCity_Text_SeaweedFullOfLife
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DC1CD: @ 0x081DC1CD
+SlateportCity_EventScript_CookSternInterview: @ 0x081DC1CD
 	loadword 0x00, SlateportCity_Text_CaptainComeBackWithBigFish
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081DC1D7
-EventScript_JP_081DC1D7: @ 0x081DC1D7
+.globl SlateportCity_EventScript_OldWoman
+SlateportCity_EventScript_OldWoman: @ 0x081DC1D7
 	lock
 	faceplayer
 	compare_var_to_value 0x4058, 0x0001
-	call_if 0x01, EventScript_JP_081DC1EE
+	call_if 0x01, SlateportCity_EventScript_OldWomanSternInterview
 	loadword 0x00, SlateportCity_Text_HowTownIsBornAndGrows
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DC1EE: @ 0x081DC1EE
+SlateportCity_EventScript_OldWomanSternInterview: @ 0x081DC1EE
 	loadword 0x00, SlateportCity_Text_CaptSternBeingInterviewed
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081DC1F8
-EventScript_JP_081DC1F8: @ 0x081DC1F8
+.globl SlateportCity_EventScript_Girl
+SlateportCity_EventScript_Girl: @ 0x081DC1F8
 	lock
 	faceplayer
 	compare_var_to_value 0x4058, 0x0001
-	call_if 0x01, EventScript_JP_081DC218
+	call_if 0x01, SlateportCity_EventScript_GirlSternInterview
 	checkflag 0x0060
-	goto_if 0x01, EventScript_JP_081DC222
+	goto_if 0x01, SlateportCity_EventScript_GirlSecretBase
 	loadword 0x00, SlateportCity_Text_SlateportWonderfulPlace
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DC218: @ 0x081DC218
+SlateportCity_EventScript_GirlSternInterview: @ 0x081DC218
 	loadword 0x00, SlateportCity_Text_InterviewerSoCool
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DC222: @ 0x081DC222
+SlateportCity_EventScript_GirlSecretBase: @ 0x081DC222
 	loadword 0x00, SlateportCity_Text_BuyBricksSoDecorWontGetDirty
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081DC22C
-EventScript_JP_081DC22C: @ 0x081DC22C
+.globl SlateportCity_EventScript_RichBoy
+SlateportCity_EventScript_RichBoy: @ 0x081DC22C
 	lock
 	faceplayer
 	compare_var_to_value 0x4058, 0x0001
-	call_if 0x01, EventScript_JP_081DC243
+	call_if 0x01, SlateportCity_EventScript_RichBoySternInterview
 	loadword 0x00, SlateportCity_Text_GoingToCompeteInBattleTent
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DC243: @ 0x081DC243
+SlateportCity_EventScript_RichBoySternInterview: @ 0x081DC243
 	loadword 0x00, SlateportCity_Text_SternSaysDiscoveredSomething
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081DC24D
-EventScript_JP_081DC24D: @ 0x081DC24D
+.globl SlateportCity_EventScript_FatMan
+SlateportCity_EventScript_FatMan: @ 0x081DC24D
 	compare_var_to_value 0x4058, 0x0001
-	goto_if 0x01, EventScript_JP_081DC261
+	goto_if 0x01, SlateportCity_EventScript_FatManSternInterview
 	loadword 0x00, SlateportCity_Text_BushedHikingFromMauville
 	callstd 0x02
 	end
-EventScript_JP_081DC261: @ 0x081DC261
+SlateportCity_EventScript_FatManSternInterview: @ 0x081DC261
 	loadword 0x00, SlateportCity_Text_AmIOnTV
 	callstd 0x03
 	end
-.globl EventScript_JP_081DC26A
-EventScript_JP_081DC26A: @ 0x081DC26A
+.globl SlateportCity_EventScript_Man1
+SlateportCity_EventScript_Man1: @ 0x081DC26A
 	lock
 	faceplayer
 	compare_var_to_value 0x4058, 0x0001
-	call_if 0x01, EventScript_JP_081DC281
+	call_if 0x01, SlateportCity_EventScript_Man1SternInterview
 	loadword 0x00, SlateportCity_Text_EveryoneCallsHimCaptStern
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DC281: @ 0x081DC281
+SlateportCity_EventScript_Man1SternInterview: @ 0x081DC281
 	loadword 0x00, SlateportCity_Text_CaptainsACelebrity
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081DC28B
-EventScript_JP_081DC28B: @ 0x081DC28B
+.globl SlateportCity_EventScript_Woman1
+SlateportCity_EventScript_Woman1: @ 0x081DC28B
 	lock
 	faceplayer
 	checkflag 0x0094
-	goto_if 0x01, EventScript_JP_081DC2A0
+	goto_if 0x01, SlateportCity_EventScript_Woman1AquaGone
 	loadword 0x00, SlateportCity_Text_WhatsLongLineOverThere
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DC2A0: @ 0x081DC2A0
+SlateportCity_EventScript_Woman1AquaGone: @ 0x081DC2A0
 	loadword 0x00, SlateportCity_Text_VisitedMuseumOften
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081DC2AA
-EventScript_JP_081DC2AA: @ 0x081DC2AA
+.globl SlateportCity_EventScript_BattleTentSign
+SlateportCity_EventScript_BattleTentSign: @ 0x081DC2AA
 	loadword 0x00, SlateportCity_Text_BattleTentSign
 	callstd 0x03
 	end
-.globl EventScript_JP_081DC2B3
-EventScript_JP_081DC2B3: @ 0x081DC2B3
+.globl SlateportCity_EventScript_SternsShipyardSign
+SlateportCity_EventScript_SternsShipyardSign: @ 0x081DC2B3
 	lockall
 	checkflag 0x0864
-	goto_if 0x01, EventScript_JP_081DC2DA
+	goto_if 0x01, SlateportCity_EventScript_SternsShipyardFerryComplete
 	checkflag 0x086D
-	goto_if 0x01, EventScript_JP_081DC2D0
+	goto_if 0x01, SlateportCity_EventScript_SternsShipyardNearsCompletion
 	loadword 0x00, SlateportCity_Text_SternsShipyardWantedSign
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081DC2D0: @ 0x081DC2D0
+SlateportCity_EventScript_SternsShipyardNearsCompletion: @ 0x081DC2D0
 	loadword 0x00, SlateportCity_Text_SternsShipyardNearsCompletion
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081DC2DA: @ 0x081DC2DA
+SlateportCity_EventScript_SternsShipyardFerryComplete: @ 0x081DC2DA
 	loadword 0x00, SlateportCity_Text_SternsShipyardFerryComplete
 	callstd 0x04
 	releaseall
 	end
-.globl EventScript_JP_081DC2E4
-EventScript_JP_081DC2E4: @ 0x081DC2E4
+.globl SlateportCity_EventScript_PokemonFanClubSign
+SlateportCity_EventScript_PokemonFanClubSign: @ 0x081DC2E4
 	loadword 0x00, SlateportCity_Text_PokemonFanClubSign
 	callstd 0x03
 	end
-.globl EventScript_JP_081DC2ED
-EventScript_JP_081DC2ED: @ 0x081DC2ED
+.globl SlateportCity_EventScript_OceanicMuseumSign
+SlateportCity_EventScript_OceanicMuseumSign: @ 0x081DC2ED
 	loadword 0x00, SlateportCity_Text_OceanicMuseumSign
 	callstd 0x03
 	end
-.globl EventScript_JP_081DC2F6
-EventScript_JP_081DC2F6: @ 0x081DC2F6
+.globl SlateportCity_EventScript_CitySign
+SlateportCity_EventScript_CitySign: @ 0x081DC2F6
 	loadword 0x00, SlateportCity_Text_CitySign
 	callstd 0x03
 	end
-.globl EventScript_JP_081DC2FF
-EventScript_JP_081DC2FF: @ 0x081DC2FF
+.globl SlateportCity_EventScript_MarketSign
+SlateportCity_EventScript_MarketSign: @ 0x081DC2FF
 	loadword 0x00, SlateportCity_Text_MarketSign
 	callstd 0x03
 	end
-.globl EventScript_JP_081DC308
-EventScript_JP_081DC308: @ 0x081DC308
+.globl SlateportCity_EventScript_HarborSign
+SlateportCity_EventScript_HarborSign: @ 0x081DC308
 	lockall
 	checkflag 0x0864
-	goto_if 0x01, EventScript_JP_081DC31C
+	goto_if 0x01, SlateportCity_EventScript_HarborSignFerryComplete
 	loadword 0x00, SlateportCity_Text_HarborFerryUnderConstruction
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081DC31C: @ 0x081DC31C
+SlateportCity_EventScript_HarborSignFerryComplete: @ 0x081DC31C
 	loadword 0x00, SlateportCity_Text_HarborSign
 	callstd 0x04
 	releaseall
 	end
-.globl EventScript_JP_081DC326
-EventScript_JP_081DC326: @ 0x081DC326
+.globl SlateportCity_EventScript_NameRatersHouseSign
+SlateportCity_EventScript_NameRatersHouseSign: @ 0x081DC326
 	loadword 0x00, SlateportCity_Text_NameRatersHouseSign
 	callstd 0x03
 	end
-.globl EventScript_JP_081DC32F
-EventScript_JP_081DC32F: @ 0x081DC32F
+.globl SlateportCity_EventScript_Maniac
+SlateportCity_EventScript_Maniac: @ 0x081DC32F
 	lock
 	faceplayer
 	compare_var_to_value 0x4058, 0x0001
-	call_if 0x01, EventScript_JP_081DC346
+	call_if 0x01, SlateportCity_EventScript_ManiacSternInterview
 	loadword 0x00, SlateportCity_Text_GetNameRaterToHelpYou
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DC346: @ 0x081DC346
+SlateportCity_EventScript_ManiacSternInterview: @ 0x081DC346
 	loadword 0x00, SlateportCity_Text_GetNameRaterToHelpYou
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081DC350
-EventScript_JP_081DC350: @ 0x081DC350
+.globl SlateportCity_EventScript_Woman2
+SlateportCity_EventScript_Woman2: @ 0x081DC350
 	loadword 0x00, SlateportCity_Text_CantChangeTradeMonName
 	callstd 0x02
 	end
-.globl EventScript_JP_081DC359
-EventScript_JP_081DC359: @ 0x081DC359
+.globl SlateportCity_EventScript_Sailor1
+SlateportCity_EventScript_Sailor1: @ 0x081DC359
 	loadword 0x00, SlateportCity_Text_SeaIsSoWet
 	callstd 0x02
 	end
-.globl EventScript_JP_081DC362
-EventScript_JP_081DC362: @ 0x081DC362
+.globl SlateportCity_EventScript_Sailor2
+SlateportCity_EventScript_Sailor2: @ 0x081DC362
 	loadword 0x00, SlateportCity_Text_SinkOldBoats
 	callstd 0x02
 	end
-.globl EventScript_JP_081DC36B
-EventScript_JP_081DC36B: @ 0x081DC36B
+.globl SlateportCity_EventScript_PokefanF
+SlateportCity_EventScript_PokefanF: @ 0x081DC36B
 	loadword 0x00, SlateportCity_Text_BuyTooMuch
 	callstd 0x02
 	end
-.globl EventScript_JP_081DC374
-EventScript_JP_081DC374: @ 0x081DC374
+.globl SlateportCity_EventScript_Man2
+SlateportCity_EventScript_Man2: @ 0x081DC374
 	loadword 0x00, SlateportCity_Text_BattleTentBuiltRecently
 	callstd 0x02
 	end
-.globl EventScript_JP_081DC37D
-EventScript_JP_081DC37D: @ 0x081DC37D
+.globl SlateportCity_EventScript_AquaGrunt1
+SlateportCity_EventScript_AquaGrunt1: @ 0x081DC37D
 	lock
 	faceplayer
 	loadword 0x00, SlateportCity_Text_QuitPushing
@@ -1218,8 +1218,8 @@ EventScript_JP_081DC37D: @ 0x081DC37D
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_081DC394
-EventScript_JP_081DC394: @ 0x081DC394
+.globl SlateportCity_EventScript_AquaGrunt2
+SlateportCity_EventScript_AquaGrunt2: @ 0x081DC394
 	lock
 	faceplayer
 	loadword 0x00, SlateportCity_Text_AquaHasPolicy
@@ -1231,8 +1231,8 @@ EventScript_JP_081DC394: @ 0x081DC394
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_081DC3AB
-EventScript_JP_081DC3AB: @ 0x081DC3AB
+.globl SlateportCity_EventScript_AquaGrunt3
+SlateportCity_EventScript_AquaGrunt3: @ 0x081DC3AB
 	lock
 	faceplayer
 	loadword 0x00, SlateportCity_Text_BossIsBrilliant
@@ -1244,8 +1244,8 @@ EventScript_JP_081DC3AB: @ 0x081DC3AB
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_081DC3C2
-EventScript_JP_081DC3C2: @ 0x081DC3C2
+.globl SlateportCity_EventScript_AquaGrunt4
+SlateportCity_EventScript_AquaGrunt4: @ 0x081DC3C2
 	lock
 	faceplayer
 	loadword 0x00, SlateportCity_Text_WhatsNewSchemeIWonder
@@ -1257,8 +1257,8 @@ EventScript_JP_081DC3C2: @ 0x081DC3C2
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_081DC3D9
-EventScript_JP_081DC3D9: @ 0x081DC3D9
+.globl SlateportCity_EventScript_AquaGrunt5
+SlateportCity_EventScript_AquaGrunt5: @ 0x081DC3D9
 	lock
 	faceplayer
 	loadword 0x00, SlateportCity_Text_ShouldTakeItAll
@@ -1270,8 +1270,8 @@ EventScript_JP_081DC3D9: @ 0x081DC3D9
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_081DC3F0
-EventScript_JP_081DC3F0: @ 0x081DC3F0
+.globl SlateportCity_EventScript_AquaGrunt6
+SlateportCity_EventScript_AquaGrunt6: @ 0x081DC3F0
 	lock
 	faceplayer
 	loadword 0x00, SlateportCity_Text_DontButtIn
@@ -1283,8 +1283,8 @@ EventScript_JP_081DC3F0: @ 0x081DC3F0
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_081DC407
-EventScript_JP_081DC407: @ 0x081DC407
+.globl SlateportCity_EventScript_AquaGrunt7
+SlateportCity_EventScript_AquaGrunt7: @ 0x081DC407
 	lock
 	faceplayer
 	loadword 0x00, SlateportCity_Text_RemindsMeOfLongLineForGames
@@ -1296,8 +1296,8 @@ EventScript_JP_081DC407: @ 0x081DC407
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_081DC41E
-EventScript_JP_081DC41E: @ 0x081DC41E
+.globl SlateportCity_EventScript_AquaGrunt8
+SlateportCity_EventScript_AquaGrunt8: @ 0x081DC41E
 	lock
 	faceplayer
 	loadword 0x00, SlateportCity_Text_WhyAreWeLiningUp
@@ -1309,8 +1309,8 @@ EventScript_JP_081DC41E: @ 0x081DC41E
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_081DC435
-EventScript_JP_081DC435: @ 0x081DC435
+.globl SlateportCity_EventScript_AquaGrunt9
+SlateportCity_EventScript_AquaGrunt9: @ 0x081DC435
 	lock
 	faceplayer
 	playse 0x0015
@@ -1330,7 +1330,7 @@ EventScript_JP_081DC435: @ 0x081DC435
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x001F, SlateportCity_Movement_Delay16X2
+	applymovement 0x001F, SlateportCity_Movement_DelayAquaGrunt
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -1345,7 +1345,7 @@ EventScript_JP_081DC435: @ 0x081DC435
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x001F, SlateportCity_Movement_Delay16X2
+	applymovement 0x001F, SlateportCity_Movement_DelayAquaGrunt
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, SlateportCity_Text_SaysSomethingLikeSeaIsEndless
@@ -1356,7 +1356,7 @@ EventScript_JP_081DC435: @ 0x081DC435
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x001F, SlateportCity_Movement_Delay16X2
+	applymovement 0x001F, SlateportCity_Movement_DelayAquaGrunt
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -1365,18 +1365,18 @@ EventScript_JP_081DC435: @ 0x081DC435
 	waitmovement 0x0000
 	release
 	end
-SlateportCity_Movement_Delay16X2: @ 0x081DC4BB
+SlateportCity_Movement_DelayAquaGrunt: @ 0x081DC4BB
 	@ object movement sequence
 	delay_16
 	delay_16
 	step_end
-.globl EventScript_JP_081DC4BE
-EventScript_JP_081DC4BE: @ 0x081DC4BE
+.globl SlateportCity_EventScript_AquaGrunt10
+SlateportCity_EventScript_AquaGrunt10: @ 0x081DC4BE
 	loadword 0x00, SlateportCity_Text_ShouldveBroughtMyGameBoy
 	callstd 0x03
 	end
-.globl EventScript_JP_081DC4C7
-EventScript_JP_081DC4C7: @ 0x081DC4C7
+.globl SlateportCity_EventScript_AquaGrunt11
+SlateportCity_EventScript_AquaGrunt11: @ 0x081DC4C7
 	lock
 	faceplayer
 	loadword 0x00, SlateportCity_Text_HotSpringsAfterOperation
@@ -1388,8 +1388,8 @@ EventScript_JP_081DC4C7: @ 0x081DC4C7
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_081DC4DE
-EventScript_JP_081DC4DE: @ 0x081DC4DE
+.globl SlateportCity_EventScript_DollClerk
+SlateportCity_EventScript_DollClerk: @ 0x081DC4DE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -1406,17 +1406,17 @@ DecorationMartItems_JP_081DC4F8: @ 0x081DC4F8
 	@ ANALYSIS: SEMANTIC_NUMERIC_DECORATION_MART_ITEMS
 	@ Decoration Mart item-ID list.
 	.byte 0x5F, 0x00, 0x4E, 0x00, 0x60, 0x00, 0x00, 0x00, 0x6C, 0x02
-EventScript_JP_081DC502: @ 0x081DC502
+SlateportCity_EventScript_ComeBackWithSecretPower: @ 0x081DC502
 	loadword 0x00, FieldScriptText_243B96
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081DC50C
-EventScript_JP_081DC50C: @ 0x081DC50C
+.globl SlateportCity_EventScript_DecorClerk
+SlateportCity_EventScript_DecorClerk: @ 0x081DC50C
 	lock
 	faceplayer
 	checkflag 0x0060
-	goto_if 0x00, EventScript_JP_081DC502
+	goto_if 0x00, SlateportCity_EventScript_ComeBackWithSecretPower
 	message FieldScriptText_24390F
 	waitmessage
 	pokemartdecoration DecorationMartItems_JP_081DC52C
@@ -1427,8 +1427,8 @@ EventScript_JP_081DC50C: @ 0x081DC50C
 DecorationMartItems_JP_081DC52C: @ 0x081DC52C
 	.byte 0x19, 0x00, 0x1B, 0x00, 0x1A, 0x00, 0x1C, 0x00, 0x1D, 0x00, 0x1E, 0x00, 0x33, 0x00, 0x34, 0x00
 	.byte 0x35, 0x00, 0x36, 0x00, 0x37, 0x00, 0x38, 0x00, 0x39, 0x00, 0x3A, 0x00, 0x00, 0x00, 0x6C, 0x02
-.globl EventScript_JP_081DC54C
-EventScript_JP_081DC54C: @ 0x081DC54C
+.globl SlateportCity_EventScript_PowerTMClerk
+SlateportCity_EventScript_PowerTMClerk: @ 0x081DC54C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -1443,8 +1443,8 @@ EventScript_JP_081DC54C: @ 0x081DC54C
 	.byte 0x00 @ padding before MartItems_JP_081DC564
 MartItems_JP_081DC564: @ 0x081DC564
 	.byte 0x2A, 0x01, 0x4B, 0x01, 0x00, 0x00, 0x6C, 0x02
-.globl EventScript_JP_081DC56C
-EventScript_JP_081DC56C: @ 0x081DC56C
+.globl SlateportCity_EventScript_CaptStern
+SlateportCity_EventScript_CaptStern: @ 0x081DC56C
 	lockall
 	loadword 0x00, SlateportCity_Text_SternMoveAheadWithExploration
 	callstd 0x04
@@ -1462,13 +1462,13 @@ EventScript_JP_081DC56C: @ 0x081DC56C
 	waitmovement 0x0000
 	delay 0x0019
 	@ event command: applymovement
-	applymovement 0x000B, SlateportCity_Movement_Delay16X5_WalkDown_WalkLeft
+	applymovement 0x000B, SlateportCity_Movement_SternWatchGabbyAndTyExit
 	@ event command: applymovement
-	applymovement 0x00FF, SlateportCity_Movement_Delay16X7_WalkInPlaceFastestDown
+	applymovement 0x00FF, SlateportCity_Movement_PlayerFaceStern
 	@ event command: applymovement
-	applymovement 0x000A, SlateportCity_Movement_Delay16_WalkLeftX2_WalkDown_WalkLeftX8
+	applymovement 0x000A, SlateportCity_Movement_GabbyExit
 	@ event command: applymovement
-	applymovement 0x0009, SlateportCity_Movement_WalkDown_WalkLeftX3_WalkDown_WalkLeftX8
+	applymovement 0x0009, SlateportCity_Movement_TyExit
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: removeobject
@@ -1491,11 +1491,11 @@ EventScript_JP_081DC56C: @ 0x081DC56C
 	@ event command: applymovement
 	applymovement 0x0001, PetalburgCity_Ext_WalkInPlaceFasterLeft
 	@ event command: applymovement
-	applymovement 0x0007, SlateportCity_Movement_Delay16X2_EmoteQuestionMark_WalkInPlaceFastestRight_Delay16X2_WalkInPlaceFastestLeft
+	applymovement 0x0007, SlateportCity_Movement_OldWomanConcern
 	@ event command: applymovement
 	applymovement 0x0003, PetalburgCity_Ext_QuestionMark
 	@ event command: applymovement
-	applymovement 0x0002, SlateportCity_Movement_EmoteQuestionMark_WalkInPlaceFastestUp_Delay16_WalkInPlaceFastestDown_Delay16X2_WalkInPlaceFastestLeft
+	applymovement 0x0002, SlateportCity_Movement_ManConcern
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -1523,9 +1523,9 @@ EventScript_JP_081DC56C: @ 0x081DC56C
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x000B, SlateportCity_Movement_WalkRight_WalkUpX2_SetInvisible
+	applymovement 0x000B, SlateportCity_Movement_SternEnterHarbor
 	@ event command: applymovement
-	applymovement 0x00FF, SlateportCity_Movement_WalkInPlaceFastestRight_Delay16X2_WalkRight_WalkUp
+	applymovement 0x00FF, SlateportCity_Movement_PlayerEnterHarbor
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: removeobject
@@ -1538,7 +1538,7 @@ EventScript_JP_081DC56C: @ 0x081DC56C
 	@ event command: warp
 	warp MAP_ID_SLATEPORT_CITY_HARBOR, 0xFF, 0x000B, 0x000E
 	.byte 0x27, 0x6B, 0x02
-SlateportCity_Movement_Delay16X2_EmoteQuestionMark_WalkInPlaceFastestRight_Delay16X2_WalkInPlaceFastestLeft: @ 0x081DC67D
+SlateportCity_Movement_OldWomanConcern: @ 0x081DC67D
 	@ object movement sequence
 	delay_16
 	delay_16
@@ -1548,7 +1548,7 @@ SlateportCity_Movement_Delay16X2_EmoteQuestionMark_WalkInPlaceFastestRight_Delay
 	delay_16
 	walk_in_place_fastest_left
 	step_end
-SlateportCity_Movement_EmoteQuestionMark_WalkInPlaceFastestUp_Delay16_WalkInPlaceFastestDown_Delay16X2_WalkInPlaceFastestLeft: @ 0x081DC685
+SlateportCity_Movement_ManConcern: @ 0x081DC685
 	@ object movement sequence
 	emote_question_mark
 	walk_in_place_fastest_up
@@ -1558,7 +1558,7 @@ SlateportCity_Movement_EmoteQuestionMark_WalkInPlaceFastestUp_Delay16_WalkInPlac
 	delay_16
 	walk_in_place_fastest_left
 	step_end
-SlateportCity_Movement_Delay16_WalkLeftX2_WalkDown_WalkLeftX8: @ 0x081DC68D
+SlateportCity_Movement_GabbyExit: @ 0x081DC68D
 	@ object movement sequence
 	delay_16
 	walk_left
@@ -1573,7 +1573,7 @@ SlateportCity_Movement_Delay16_WalkLeftX2_WalkDown_WalkLeftX8: @ 0x081DC68D
 	walk_left
 	walk_left
 	step_end
-SlateportCity_Movement_WalkDown_WalkLeftX3_WalkDown_WalkLeftX8: @ 0x081DC69A
+SlateportCity_Movement_TyExit: @ 0x081DC69A
 	@ ANALYSIS: SEMANTIC_NUMERIC_MOVEMENT
 	@ Object-movement command bytecode/sequence; numeric bytes are movement commands and terminators.
 	@ object movement sequence
@@ -1591,17 +1591,17 @@ SlateportCity_Movement_WalkDown_WalkLeftX3_WalkDown_WalkLeftX8: @ 0x081DC69A
 	walk_left
 	walk_left
 	step_end
-	.globl SlateportCity_Movement_WalkDown_WalkInPlaceFastestUp
-SlateportCity_Movement_WalkDown_WalkInPlaceFastestUp: @ 0x081DC6A8
+	.globl SlateportCity_Movement_Unused
+SlateportCity_Movement_Unused: @ 0x081DC6A8
 	.byte 0x08, 0x26, 0xFE
-SlateportCity_Movement_WalkRight_WalkUpX2_SetInvisible: @ 0x081DC6AB
+SlateportCity_Movement_SternEnterHarbor: @ 0x081DC6AB
 	@ object movement sequence
 	walk_right
 	walk_up
 	walk_up
 	set_invisible
 	step_end
-SlateportCity_Movement_Delay16X5_WalkDown_WalkLeft: @ 0x081DC6B0
+SlateportCity_Movement_SternWatchGabbyAndTyExit: @ 0x081DC6B0
 	@ object movement sequence
 	delay_16
 	delay_16
@@ -1611,7 +1611,7 @@ SlateportCity_Movement_Delay16X5_WalkDown_WalkLeft: @ 0x081DC6B0
 	walk_down
 	walk_left
 	step_end
-SlateportCity_Movement_WalkInPlaceFastestRight_Delay16X2_WalkRight_WalkUp: @ 0x081DC6B8
+SlateportCity_Movement_PlayerEnterHarbor: @ 0x081DC6B8
 	@ object movement sequence
 	walk_in_place_fastest_right
 	delay_16
@@ -1619,7 +1619,7 @@ SlateportCity_Movement_WalkInPlaceFastestRight_Delay16X2_WalkRight_WalkUp: @ 0x0
 	walk_right
 	walk_up
 	step_end
-SlateportCity_Movement_Delay16X7_WalkInPlaceFastestDown: @ 0x081DC6BE
+SlateportCity_Movement_PlayerFaceStern: @ 0x081DC6BE
 	@ object movement sequence
 	delay_16
 	delay_16
@@ -1630,27 +1630,27 @@ SlateportCity_Movement_Delay16X7_WalkInPlaceFastestDown: @ 0x081DC6BE
 	delay_16
 	walk_in_place_fastest_down
 	step_end
-.globl EventScript_JP_081DC6C7
-EventScript_JP_081DC6C7: @ 0x081DC6C7
+.globl SlateportCity_EventScript_Ty
+SlateportCity_EventScript_Ty: @ 0x081DC6C7
 	loadword 0x00, SlateportCity_Text_BigSmileForCamera
 	callstd 0x03
 	end
-.globl EventScript_JP_081DC6D0
-EventScript_JP_081DC6D0: @ 0x081DC6D0
+.globl SlateportCity_EventScript_Gabby
+SlateportCity_EventScript_Gabby: @ 0x081DC6D0
 	loadword 0x00, SlateportCity_Text_MostInvaluableExperience
 	callstd 0x03
 	end
-.globl EventScript_JP_081DC6D9
-EventScript_JP_081DC6D9: @ 0x081DC6D9
+.globl SlateportCity_EventScript_Man3
+SlateportCity_EventScript_Man3: @ 0x081DC6D9
 	loadword 0x00, SlateportCity_Text_WonderIfLighthouseStartlesPokemon
 	callstd 0x02
 	end
-.globl EventScript_JP_081DC6E2
-EventScript_JP_081DC6E2: @ 0x081DC6E2
+.globl SlateportCity_EventScript_BerryPowderClerk
+SlateportCity_EventScript_BerryPowderClerk: @ 0x081DC6E2
 	lock
 	faceplayer
 	checkflag 0x0151
-	goto_if 0x01, EventScript_JP_081DC70E
+	goto_if 0x01, SlateportCity_EventScript_ReceivedPowderJar
 	loadword 0x00, SlateportCity_Text_ExplainBerries
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0174
@@ -1661,25 +1661,25 @@ EventScript_JP_081DC6E2: @ 0x081DC6E2
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DC70E: @ 0x081DC70E
+SlateportCity_EventScript_ReceivedPowderJar: @ 0x081DC70E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0001
 	specialvar_ 0x800D, 0x01CE
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081DC734
+	goto_if 0x01, SlateportCity_EventScript_ExplainBerryPowder
 	loadword 0x00, SlateportCity_Text_BroughtMeSomeBerryPowder
 	callstd 0x04
 	@ event command: special
 	special DisplayBerryPowderVendorMenu
-	goto EventScript_JP_081DC73E
+	goto SlateportCity_EventScript_ChooseBerryPowderItem
 	.byte 0x02
-EventScript_JP_081DC734: @ 0x081DC734
+SlateportCity_EventScript_ExplainBerryPowder: @ 0x081DC734
 	loadword 0x00, SlateportCity_Text_ExplainBerryPowder
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DC73E: @ 0x081DC73E
+SlateportCity_EventScript_ChooseBerryPowderItem: @ 0x081DC73E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message SlateportCity_Text_ExchangeWhatWithIt
@@ -1690,121 +1690,121 @@ EventScript_JP_081DC73E: @ 0x081DC73E
 	waitstate
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081DC7E2
+	goto_if 0x01, SlateportCity_EventScript_EnergyPowder
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081DC7F6
+	goto_if 0x01, SlateportCity_EventScript_EnergyRoot
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081DC80A
+	goto_if 0x01, SlateportCity_EventScript_HealPowder
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_081DC81E
+	goto_if 0x01, SlateportCity_EventScript_RevivalHerb
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_081DC832
+	goto_if 0x01, SlateportCity_EventScript_Protein
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_081DC846
+	goto_if 0x01, SlateportCity_EventScript_Iron
 	compare_var_to_value 0x8000, 0x0006
-	goto_if 0x01, EventScript_JP_081DC85A
+	goto_if 0x01, SlateportCity_EventScript_Carbos
 	compare_var_to_value 0x8000, 0x0007
-	goto_if 0x01, EventScript_JP_081DC86E
+	goto_if 0x01, SlateportCity_EventScript_Calcium
 	compare_var_to_value 0x8000, 0x0008
-	goto_if 0x01, EventScript_JP_081DC882
+	goto_if 0x01, SlateportCity_EventScript_Zinc
 	compare_var_to_value 0x8000, 0x0009
-	goto_if 0x01, EventScript_JP_081DC896
+	goto_if 0x01, SlateportCity_EventScript_HPUp
 	compare_var_to_value 0x8000, 0x000A
-	goto_if 0x01, EventScript_JP_081DC8AA
+	goto_if 0x01, SlateportCity_EventScript_PPUp
 	compare_var_to_value 0x8000, 0x000B
-	goto_if 0x01, EventScript_JP_081DC8BE
+	goto_if 0x01, SlateportCity_EventScript_CancelPowderItemSelect
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081DC8BE
+	goto_if 0x01, SlateportCity_EventScript_CancelPowderItemSelect
 	end
-EventScript_JP_081DC7E2: @ 0x081DC7E2
+SlateportCity_EventScript_EnergyPowder: @ 0x081DC7E2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferitemname 0x00, 0x001E
 	setvar 0x8008, 0x001E
 	setvar 0x8009, 0x0032
-	goto EventScript_JP_081DC8CB
+	goto SlateportCity_EventScript_TryBuyBerryPowderItem
 	.byte 0x02
-EventScript_JP_081DC7F6: @ 0x081DC7F6
+SlateportCity_EventScript_EnergyRoot: @ 0x081DC7F6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferitemname 0x00, 0x001F
 	setvar 0x8008, 0x001F
 	setvar 0x8009, 0x0050
-	goto EventScript_JP_081DC8CB
+	goto SlateportCity_EventScript_TryBuyBerryPowderItem
 	.byte 0x02
-EventScript_JP_081DC80A: @ 0x081DC80A
+SlateportCity_EventScript_HealPowder: @ 0x081DC80A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferitemname 0x00, 0x0020
 	setvar 0x8008, 0x0020
 	setvar 0x8009, 0x0032
-	goto EventScript_JP_081DC8CB
+	goto SlateportCity_EventScript_TryBuyBerryPowderItem
 	.byte 0x02
-EventScript_JP_081DC81E: @ 0x081DC81E
+SlateportCity_EventScript_RevivalHerb: @ 0x081DC81E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferitemname 0x00, 0x0021
 	setvar 0x8008, 0x0021
 	setvar 0x8009, 0x012C
-	goto EventScript_JP_081DC8CB
+	goto SlateportCity_EventScript_TryBuyBerryPowderItem
 	.byte 0x02
-EventScript_JP_081DC832: @ 0x081DC832
+SlateportCity_EventScript_Protein: @ 0x081DC832
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferitemname 0x00, 0x0040
 	setvar 0x8008, 0x0040
 	setvar 0x8009, 0x03E8
-	goto EventScript_JP_081DC8CB
+	goto SlateportCity_EventScript_TryBuyBerryPowderItem
 	.byte 0x02
-EventScript_JP_081DC846: @ 0x081DC846
+SlateportCity_EventScript_Iron: @ 0x081DC846
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferitemname 0x00, 0x0041
 	setvar 0x8008, 0x0041
 	setvar 0x8009, 0x03E8
-	goto EventScript_JP_081DC8CB
+	goto SlateportCity_EventScript_TryBuyBerryPowderItem
 	.byte 0x02
-EventScript_JP_081DC85A: @ 0x081DC85A
+SlateportCity_EventScript_Carbos: @ 0x081DC85A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferitemname 0x00, 0x0042
 	setvar 0x8008, 0x0042
 	setvar 0x8009, 0x03E8
-	goto EventScript_JP_081DC8CB
+	goto SlateportCity_EventScript_TryBuyBerryPowderItem
 	.byte 0x02
-EventScript_JP_081DC86E: @ 0x081DC86E
+SlateportCity_EventScript_Calcium: @ 0x081DC86E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferitemname 0x00, 0x0043
 	setvar 0x8008, 0x0043
 	setvar 0x8009, 0x03E8
-	goto EventScript_JP_081DC8CB
+	goto SlateportCity_EventScript_TryBuyBerryPowderItem
 	.byte 0x02
-EventScript_JP_081DC882: @ 0x081DC882
+SlateportCity_EventScript_Zinc: @ 0x081DC882
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferitemname 0x00, 0x0046
 	setvar 0x8008, 0x0046
 	setvar 0x8009, 0x03E8
-	goto EventScript_JP_081DC8CB
+	goto SlateportCity_EventScript_TryBuyBerryPowderItem
 	.byte 0x02
-EventScript_JP_081DC896: @ 0x081DC896
+SlateportCity_EventScript_HPUp: @ 0x081DC896
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferitemname 0x00, 0x003F
 	setvar 0x8008, 0x003F
 	setvar 0x8009, 0x03E8
-	goto EventScript_JP_081DC8CB
+	goto SlateportCity_EventScript_TryBuyBerryPowderItem
 	.byte 0x02
-EventScript_JP_081DC8AA: @ 0x081DC8AA
+SlateportCity_EventScript_PPUp: @ 0x081DC8AA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferitemname 0x00, 0x0045
 	setvar 0x8008, 0x0045
 	setvar 0x8009, 0x0BB8
-	goto EventScript_JP_081DC8CB
+	goto SlateportCity_EventScript_TryBuyBerryPowderItem
 	.byte 0x02
-EventScript_JP_081DC8BE: @ 0x081DC8BE
+SlateportCity_EventScript_CancelPowderItemSelect: @ 0x081DC8BE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, SlateportCity_Text_ComeBackToTradeBerryPowder
@@ -1813,22 +1813,22 @@ EventScript_JP_081DC8BE: @ 0x081DC8BE
 	special RemoveBerryPowderVendorMenu
 	release
 	end
-EventScript_JP_081DC8CB: @ 0x081DC8CB
+SlateportCity_EventScript_TryBuyBerryPowderItem: @ 0x081DC8CB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_1DD743
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081DC73E
+	goto_if 0x01, SlateportCity_EventScript_ChooseBerryPowderItem
 	copyvar 0x8004, 0x8009
 	specialvar_ 0x800D, 0x01CE
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081DC942
+	goto_if 0x01, SlateportCity_EventScript_NotEnoughBerryPowder
 	setorcopyvar 0x8000, 0x8008
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081DC935
+	goto_if 0x01, SlateportCity_EventScript_NoRoomForBerryPowderItem
 	copyvar 0x8004, 0x8009
 	@ event command: special
 	special TakeBerryPowder
@@ -1837,14 +1837,14 @@ EventScript_JP_081DC8CB: @ 0x081DC8CB
 	loadword 0x00, SlateportCity_Text_FineBerryPowderTradeSomethingElse
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081DC73E
+	goto_if 0x01, SlateportCity_EventScript_ChooseBerryPowderItem
 	loadword 0x00, SlateportCity_Text_WhenYouGetMoreBringItToMe
 	callstd 0x04
 	@ event command: special
 	special RemoveBerryPowderVendorMenu
 	release
 	end
-EventScript_JP_081DC935: @ 0x081DC935
+SlateportCity_EventScript_NoRoomForBerryPowderItem: @ 0x081DC935
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, gText_TheBagIsFull
@@ -1853,13 +1853,13 @@ EventScript_JP_081DC935: @ 0x081DC935
 	special RemoveBerryPowderVendorMenu
 	release
 	end
-EventScript_JP_081DC942: @ 0x081DC942
+SlateportCity_EventScript_NotEnoughBerryPowder: @ 0x081DC942
 	loadword 0x00, SlateportCity_Text_DontHaveEnoughBerryPowder
 	callstd 0x04
-	goto EventScript_JP_081DC73E
+	goto SlateportCity_EventScript_ChooseBerryPowderItem
 	.byte 0x02
-.globl EventScript_JP_081DC950
-EventScript_JP_081DC950: @ 0x081DC950
+.globl SlateportCity_EventScript_ScottBattleTentScene
+SlateportCity_EventScript_ScottBattleTentScene: @ 0x081DC950
 	lockall
 	@ event command: applymovement
 	applymovement 0x00FF, PetalburgCity_Ext_FaceUp
@@ -1870,9 +1870,9 @@ EventScript_JP_081DC950: @ 0x081DC950
 	@ event command: addobject
 	addobject 0x0023
 	@ event command: applymovement
-	applymovement 0x00FF, SlateportCity_Movement_LockFacingDirection_WalkDown_UnlockFacingDirection
+	applymovement 0x00FF, SlateportCity_Movement_PushPlayerDown
 	@ event command: applymovement
-	applymovement 0x0023, SlateportCity_Movement_Delay8_WalkDown
+	applymovement 0x0023, SlateportCity_Movement_ScottExitBattleTent
 	@ event command: waitmovement
 	waitmovement 0x0000
 	closedoor 0x000A, 0x000C
@@ -1881,9 +1881,9 @@ EventScript_JP_081DC950: @ 0x081DC950
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x00FF, SlateportCity_Movement_Delay16_WalkInPlaceFastestRight
+	applymovement 0x00FF, SlateportCity_Movement_PlayerWatchScottExit
 	@ event command: applymovement
-	applymovement 0x0023, SlateportCity_Movement_WalkRightX8
+	applymovement 0x0023, SlateportCity_Movement_ScottExitAfterBattleTent
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: removeobject
@@ -1892,23 +1892,23 @@ EventScript_JP_081DC950: @ 0x081DC950
 	setvar 0x40D2, 0x0003
 	releaseall
 	end
-SlateportCity_Movement_LockFacingDirection_WalkDown_UnlockFacingDirection: @ 0x081DC9A4
+SlateportCity_Movement_PushPlayerDown: @ 0x081DC9A4
 	@ object movement sequence
 	lock_facing_direction
 	walk_down
 	unlock_facing_direction
 	step_end
-SlateportCity_Movement_Delay16_WalkInPlaceFastestRight: @ 0x081DC9A8
+SlateportCity_Movement_PlayerWatchScottExit: @ 0x081DC9A8
 	@ object movement sequence
 	delay_16
 	walk_in_place_fastest_right
 	step_end
-SlateportCity_Movement_Delay8_WalkDown: @ 0x081DC9AB
+SlateportCity_Movement_ScottExitBattleTent: @ 0x081DC9AB
 	@ object movement sequence
 	delay_8
 	walk_down
 	step_end
-SlateportCity_Movement_WalkRightX8: @ 0x081DC9AE
+SlateportCity_Movement_ScottExitAfterBattleTent: @ 0x081DC9AE
 	@ object movement sequence
 	walk_right
 	walk_right
@@ -1919,8 +1919,8 @@ SlateportCity_Movement_WalkRightX8: @ 0x081DC9AE
 	walk_right
 	walk_right
 	step_end
-.globl EventScript_JP_081DC9B7
-EventScript_JP_081DC9B7: @ 0x081DC9B7
+.globl SlateportCity_EventScript_BerryCrushRankingsSign
+SlateportCity_EventScript_BerryCrushRankingsSign: @ 0x081DC9B7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
