@@ -3900,12 +3900,12 @@ VerdanturfTown_BattleTentLobby_Movement_PlayerEnterDoor: @ 0x081F670C
 	walk_up
 	set_invisible
 	step_end
-.globl EventScript_JP_081F6710
-EventScript_JP_081F6710: @ 0x081F6710
+.globl VerdanturfTown_BattleTentLobby_EventScript_AttractGiver
+VerdanturfTown_BattleTentLobby_EventScript_AttractGiver: @ 0x081F6710
 	lock
 	faceplayer
 	checkflag 0x00EB
-	goto_if 0x01, EventScript_JP_081F6747
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_ReceivedAttract
 	loadword 0x00, EventText_JP_081F696C
 	callstd 0x04
 	setorcopyvar 0x8000, 0x014D
@@ -3918,57 +3918,57 @@ EventScript_JP_081F6710: @ 0x081F6710
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F6747: @ 0x081F6747
+VerdanturfTown_BattleTentLobby_EventScript_ReceivedAttract: @ 0x081F6747
 	loadword 0x00, EventText_JP_081F69C3
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F6751
-EventScript_JP_081F6751: @ 0x081F6751
+.globl VerdanturfTown_BattleTentLobby_EventScript_Boy1
+VerdanturfTown_BattleTentLobby_EventScript_Boy1: @ 0x081F6751
 	loadword 0x00, EventText_JP_081F6A08
 	callstd 0x02
 	end
-.globl EventScript_JP_081F675A
-EventScript_JP_081F675A: @ 0x081F675A
+.globl VerdanturfTown_BattleTentLobby_EventScript_Boy2
+VerdanturfTown_BattleTentLobby_EventScript_Boy2: @ 0x081F675A
 	lock
 	loadword 0x00, EventText_JP_081F6869
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F6765
-EventScript_JP_081F6765: @ 0x081F6765
+.globl VerdanturfTown_BattleTentLobby_EventScript_Scott
+VerdanturfTown_BattleTentLobby_EventScript_Scott: @ 0x081F6765
 	lock
 	faceplayer
 	checkflag 0x01CC
-	goto_if 0x01, EventScript_JP_081F6782
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_ScottAlreadySpokenTo
 	loadword 0x00, EventText_JP_081F6A5B
 	callstd 0x04
 	addvar 0x40D1, 0x0001
 	setflag 0x01CC
 	release
 	end
-EventScript_JP_081F6782: @ 0x081F6782
+VerdanturfTown_BattleTentLobby_EventScript_ScottAlreadySpokenTo: @ 0x081F6782
 	loadword 0x00, EventText_JP_081F6ADD
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F678C
-EventScript_JP_081F678C: @ 0x081F678C
+.globl VerdanturfTown_BattleTentLobby_EventScript_LittleBoy
+VerdanturfTown_BattleTentLobby_EventScript_LittleBoy: @ 0x081F678C
 	lock
 	loadword 0x00, EventText_JP_081F6909
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F6797
-EventScript_JP_081F6797: @ 0x081F6797
+.globl VerdanturfTown_BattleTentLobby_EventScript_RulesBoard
+VerdanturfTown_BattleTentLobby_EventScript_RulesBoard: @ 0x081F6797
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_RulesAreListed2
 	callstd 0x04
-	goto EventScript_JP_081F67A6
+	goto VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081F67A6: @ 0x081F67A6
+VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard: @ 0x081F67A6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message BattleFrontier_BattleArenaLobby_Text_ReadWhichHeading_Copy_Battle_22AC54
@@ -3979,65 +3979,65 @@ EventScript_JP_081F67A6: @ 0x081F67A6
 	waitstate
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F6813
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_RulesLevel
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F6821
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_RulesBasics
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081F682F
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_RulesNature
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_081F683D
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_RulesMoves
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_081F684B
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_RulesUnderpowered
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_081F6859
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_RulesWhenInDanger
 	compare_var_to_value 0x8000, 0x0006
-	goto_if 0x01, EventScript_JP_081F6867
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_ExitRules
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081F6867
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_ExitRules
 	end
-EventScript_JP_081F6813: @ 0x081F6813
+VerdanturfTown_BattleTentLobby_EventScript_RulesLevel: @ 0x081F6813
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleTentLobby_Text_ExplainLevelRules
 	callstd 0x04
-	goto EventScript_JP_081F67A6
+	goto VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081F6821: @ 0x081F6821
+VerdanturfTown_BattleTentLobby_EventScript_RulesBasics: @ 0x081F6821
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_22AC64
 	callstd 0x04
-	goto EventScript_JP_081F67A6
+	goto VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081F682F: @ 0x081F682F
+VerdanturfTown_BattleTentLobby_EventScript_RulesNature: @ 0x081F682F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_22ACC9
 	callstd 0x04
-	goto EventScript_JP_081F67A6
+	goto VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081F683D: @ 0x081F683D
+VerdanturfTown_BattleTentLobby_EventScript_RulesMoves: @ 0x081F683D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_22AD4C
 	callstd 0x04
-	goto EventScript_JP_081F67A6
+	goto VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081F684B: @ 0x081F684B
+VerdanturfTown_BattleTentLobby_EventScript_RulesUnderpowered: @ 0x081F684B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_ExplainUnderpoweredRules_Copy_Rom_22AE0B
 	callstd 0x04
-	goto EventScript_JP_081F67A6
+	goto VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081F6859: @ 0x081F6859
+VerdanturfTown_BattleTentLobby_EventScript_RulesWhenInDanger: @ 0x081F6859
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_ExplainWhenInDangerRules_Copy_Rom_22AEA7
 	callstd 0x04
-	goto EventScript_JP_081F67A6
+	goto VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081F6867: @ 0x081F6867
+VerdanturfTown_BattleTentLobby_EventScript_ExitRules: @ 0x081F6867
 	releaseall
 	end
 EventText_JP_081F6869: @ 0x081F6869
@@ -4062,25 +4062,25 @@ gMapScriptDispatch_VerdanturfTown_BattleTentCorridor_OnFrame: @ 0x081F6B12
 gMapScriptConditionTable_VerdanturfTown_BattleTentCorridor_OnFrame: @ 0x081F6B18
 	@ conditional map script table
 	.2byte 0x4000, 0x0000
-	.4byte EventScript_JP_081F6B22
+	.4byte VerdanturfTown_BattleTentCorridor_EventScript_EnterCorridor
 	.2byte 0
-EventScript_JP_081F6B22: @ 0x081F6B22
+VerdanturfTown_BattleTentCorridor_EventScript_EnterCorridor: @ 0x081F6B22
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	setvar 0x4000, 0x0001
 	@ event command: applymovement
-	applymovement 0x0001, LittlerootTown_MaysHouse_2F_Movement_WalkUpX4_3
+	applymovement 0x0001, VerdanturfTown_BattleTentCorridor_Movement_WalkToDoor
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkUpX4_3
+	applymovement 0x00FF, VerdanturfTown_BattleTentCorridor_Movement_WalkToDoor
 	@ event command: waitmovement
 	waitmovement 0x0000
 	opendoor 0x0002, 0x0001
 	waitdooranim
 	@ event command: applymovement
-	applymovement 0x0001, LittlerootTown_MaysHouse_2F_Movement_WalkUpX2_SetInvisible_4 + 0x1
+	applymovement 0x0001, VerdanturfTown_BattleTentCorridor_Movement_PlayerEnterDoor + 0x1
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkUpX2_SetInvisible_4
+	applymovement 0x00FF, VerdanturfTown_BattleTentCorridor_Movement_PlayerEnterDoor
 	@ event command: waitmovement
 	waitmovement 0x0000
 	closedoor 0x0002, 0x0001
@@ -4089,14 +4089,14 @@ EventScript_JP_081F6B22: @ 0x081F6B22
 	@ event command: warp
 	warp MAP_ID_VERDANTURF_TOWN_BATTLE_TENT_BATTLE_ROOM, 0xFF, 0x0006, 0x0005
 	.byte 0x27, 0x6B, 0x02
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX4_3: @ 0x081F6B66
+VerdanturfTown_BattleTentCorridor_Movement_WalkToDoor: @ 0x081F6B66
 	@ object movement sequence
 	walk_up
 	walk_up
 	walk_up
 	walk_up
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX2_SetInvisible_4: @ 0x081F6B6B
+VerdanturfTown_BattleTentCorridor_Movement_PlayerEnterDoor: @ 0x081F6B6B
 	@ object movement sequence
 	walk_up
 	walk_up
@@ -4113,40 +4113,40 @@ EventText_JP_081F6C8C: @ 0x081F6C8C
 gMapScriptDispatch_VerdanturfTown_BattleTentBattleRoom_OnTransition_OnFrame_OnWarpIntoMap: @ 0x081F6CA5
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081F6CB5
+	.4byte VerdanturfTown_BattleTentBattleRoom_OnTransition
 	.byte 0x02
 	.4byte gMapScriptConditionTable_VerdanturfTown_BattleTentBattleRoom_OnFrame
 	.byte 0x04
 	.4byte gMapScriptConditionTable_VerdanturfTown_BattleTentBattleRoom_OnWarpIntoMap
 	.byte 0
-EventScript_JP_081F6CB5: @ 0x081F6CB5
-	call EventScript_JP_081F6CBB
+VerdanturfTown_BattleTentBattleRoom_OnTransition: @ 0x081F6CB5
+	call VerdanturfTown_BattleTentBattleRoom_EventScript_SetPlayerGfx
 	end
-EventScript_JP_081F6CBB: @ 0x081F6CBB
+VerdanturfTown_BattleTentBattleRoom_EventScript_SetPlayerGfx: @ 0x081F6CBB
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F6CD3
+	goto_if 0x01, VerdanturfTown_BattleTentBattleRoom_EventScript_SetPlayerGfxMale
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F6CD9
+	goto_if 0x01, VerdanturfTown_BattleTentBattleRoom_EventScript_SetPlayerGfxFemale
 	return
-EventScript_JP_081F6CD3: @ 0x081F6CD3
+VerdanturfTown_BattleTentBattleRoom_EventScript_SetPlayerGfxMale: @ 0x081F6CD3
 	setvar 0x4011, 0x0064
 	return
-EventScript_JP_081F6CD9: @ 0x081F6CD9
+VerdanturfTown_BattleTentBattleRoom_EventScript_SetPlayerGfxFemale: @ 0x081F6CD9
 	setvar 0x4011, 0x0069
 	return
 gMapScriptConditionTable_VerdanturfTown_BattleTentBattleRoom_OnFrame: @ 0x081F6CDF
 	@ conditional map script table
 	.2byte 0x4000, 0x0000
-	.4byte EventScript_JP_081F6CE9
+	.4byte VerdanturfTown_BattleTentBattleRoom_EventScript_EnterRoom
 	.2byte 0
-EventScript_JP_081F6CE9: @ 0x081F6CE9
+VerdanturfTown_BattleTentBattleRoom_EventScript_EnterRoom: @ 0x081F6CE9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: showobjectat
 	showobjectat 0x0001, MAP_ID_VERDANTURF_TOWN_BATTLE_TENT_BATTLE_ROOM
 	@ event command: applymovement
-	applymovement 0x0001, LittlerootTown_MaysHouse_2F_Movement_SetVisible_WalkUpX3_FaceRight
+	applymovement 0x0001, VerdanturfTown_BattleTentBattleRoom_Movement_PlayerEnter
 	@ event command: waitmovement
 	waitmovement 0x0000
 	setvar 0x8004, 0x0001
@@ -4154,8 +4154,8 @@ EventScript_JP_081F6CE9: @ 0x081F6CE9
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x05, EventScript_JP_081F6DDD
-EventScript_JP_081F6D10: @ 0x081F6D10
+	goto_if 0x05, VerdanturfTown_BattleTentBattleRoom_EventScript_AskContinueChallenge
+VerdanturfTown_BattleTentBattleRoom_EventScript_NextOpponentEnter: @ 0x081F6D10
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0003
@@ -4164,7 +4164,7 @@ EventScript_JP_081F6D10: @ 0x081F6D10
 	@ event command: addobject
 	addobject 0x0002
 	@ event command: applymovement
-	applymovement 0x0002, LittlerootTown_MaysHouse_2F_Movement_WalkDownX4_FaceLeft
+	applymovement 0x0002, VerdanturfTown_BattleTentBattleRoom_Movement_OpponentEnter
 	@ event command: waitmovement
 	waitmovement 0x0000
 	setvar 0x8004, 0x0004
@@ -4176,8 +4176,8 @@ EventScript_JP_081F6D10: @ 0x081F6D10
 	call BattleFrontier_BattlePalaceBattleRoom_EventScript_DoPalaceBattle
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F6D69
-EventScript_JP_081F6D4B: @ 0x081F6D4B
+	goto_if 0x01, VerdanturfTown_BattleTentBattleRoom_EventScript_DefeatedOpponent
+VerdanturfTown_BattleTentBattleRoom_EventScript_WarpToLobbyLost: @ 0x081F6D4B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0002
@@ -4190,7 +4190,7 @@ EventScript_JP_081F6D4B: @ 0x081F6D4B
 	@ event command: warp
 	warp MAP_ID_VERDANTURF_TOWN_BATTLE_TENT_LOBBY, 0xFF, 0x0006, 0x0006
 	.byte 0x27
-EventScript_JP_081F6D69: @ 0x081F6D69
+VerdanturfTown_BattleTentBattleRoom_EventScript_DefeatedOpponent: @ 0x081F6D69
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0001
@@ -4205,9 +4205,9 @@ EventScript_JP_081F6D69: @ 0x081F6D69
 	special CallFrontierUtilFunc
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_081F6EA2
+	goto_if 0x01, VerdanturfTown_BattleTentBattleRoom_EventScript_WarpToLobbyWon
 	@ event command: applymovement
-	applymovement 0x0002, LittlerootTown_MaysHouse_2F_Movement_WalkUpX4
+	applymovement 0x0002, VerdanturfTown_BattleTentBattleRoom_Movement_OpponentExit
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: removeobject
@@ -4232,7 +4232,7 @@ EventScript_JP_081F6D69: @ 0x081F6D69
 	waitfanfare
 	@ event command: special
 	special HealPlayerParty
-EventScript_JP_081F6DDD: @ 0x081F6DDD
+VerdanturfTown_BattleTentBattleRoom_EventScript_AskContinueChallenge: @ 0x081F6DDD
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0001
@@ -4240,39 +4240,39 @@ EventScript_JP_081F6DDD: @ 0x081F6DDD
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081F6F06
+	call_if 0x01, VerdanturfTown_BattleTentBattleRoom_EventScript_ReadyFor2ndOpponent
 	compare_var_to_value 0x800D, 0x0002
-	call_if 0x01, EventScript_JP_081F6F0D
+	call_if 0x01, VerdanturfTown_BattleTentBattleRoom_EventScript_ReadyFor3rdOpponent
 	multichoice 0x14, 0x06, 0x68, 0x01
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F6E8B
+	goto_if 0x01, VerdanturfTown_BattleTentBattleRoom_EventScript_ContinueChallenge
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F6E2B
+	goto_if 0x01, VerdanturfTown_BattleTentBattleRoom_EventScript_AskPauseChallenge
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081F6E59
-EventScript_JP_081F6E2B: @ 0x081F6E2B
+	goto_if 0x01, VerdanturfTown_BattleTentBattleRoom_EventScript_AskRetireChallenge
+VerdanturfTown_BattleTentBattleRoom_EventScript_AskPauseChallenge: @ 0x081F6E2B
 	loadword 0x00, BattleFrontier_BattlePalaceBattleRoom_Text_SaveAndQuitGame
 	callstd 0x05
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F6DDD
+	goto_if 0x01, VerdanturfTown_BattleTentBattleRoom_EventScript_AskContinueChallenge
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F6EC0
+	goto_if 0x01, VerdanturfTown_BattleTentBattleRoom_EventScript_PauseChallenge
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081F6DDD
-EventScript_JP_081F6E59: @ 0x081F6E59
+	goto_if 0x01, VerdanturfTown_BattleTentBattleRoom_EventScript_AskContinueChallenge
+VerdanturfTown_BattleTentBattleRoom_EventScript_AskRetireChallenge: @ 0x081F6E59
 	message BattleFrontier_BattlePalaceBattleRoom_Text_WishToQuitChallenge
 	waitmessage
 	multichoicedefault 0x14, 0x08, 0x5E, 0x01, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F6DDD
+	goto_if 0x01, VerdanturfTown_BattleTentBattleRoom_EventScript_AskContinueChallenge
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F6D4B
+	goto_if 0x01, VerdanturfTown_BattleTentBattleRoom_EventScript_WarpToLobbyLost
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081F6DDD
-EventScript_JP_081F6E8B: @ 0x081F6E8B
+	goto_if 0x01, VerdanturfTown_BattleTentBattleRoom_EventScript_AskContinueChallenge
+VerdanturfTown_BattleTentBattleRoom_EventScript_ContinueChallenge: @ 0x081F6E8B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -4282,8 +4282,8 @@ EventScript_JP_081F6E8B: @ 0x081F6E8B
 	@ event command: waitmovement
 	waitmovement 0x0000
 	closemessage
-	goto EventScript_JP_081F6D10
-EventScript_JP_081F6EA2: @ 0x081F6EA2
+	goto VerdanturfTown_BattleTentBattleRoom_EventScript_NextOpponentEnter
+VerdanturfTown_BattleTentBattleRoom_EventScript_WarpToLobbyWon: @ 0x081F6EA2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0002
@@ -4296,7 +4296,7 @@ EventScript_JP_081F6EA2: @ 0x081F6EA2
 	@ event command: warp
 	warp MAP_ID_VERDANTURF_TOWN_BATTLE_TENT_LOBBY, 0xFF, 0x0006, 0x0006
 	.byte 0x27
-EventScript_JP_081F6EC0: @ 0x081F6EC0
+VerdanturfTown_BattleTentBattleRoom_EventScript_PauseChallenge: @ 0x081F6EC0
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message BattleFrontier_BattlePalaceBattleRoom_Text_SavingData
@@ -4315,33 +4315,33 @@ EventScript_JP_081F6EC0: @ 0x081F6EC0
 gMapScriptConditionTable_VerdanturfTown_BattleTentBattleRoom_OnWarpIntoMap: @ 0x081F6EE2
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_081F6EEC
+	.4byte VerdanturfTown_BattleTentBattleRoom_EventScript_SetUpObjects
 	.2byte 0
-EventScript_JP_081F6EEC: @ 0x081F6EEC
+VerdanturfTown_BattleTentBattleRoom_EventScript_SetUpObjects: @ 0x081F6EEC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: hideobjectat
 	hideobjectat 0x0001, MAP_ID_VERDANTURF_TOWN_BATTLE_TENT_BATTLE_ROOM
-	call EventScript_JP_081F6CBB
+	call VerdanturfTown_BattleTentBattleRoom_EventScript_SetPlayerGfx
 	setvar 0x4001, 0x0001
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_SetInvisible
+	applymovement 0x00FF, VerdanturfTown_BattleTentBattleRoom_Movement_SetInvisible
 	@ event command: removeobject
 	removeobject 0x0002
 	end
-EventScript_JP_081F6F06: @ 0x081F6F06
+VerdanturfTown_BattleTentBattleRoom_EventScript_ReadyFor2ndOpponent: @ 0x081F6F06
 	message BattleFrontier_BattlePalaceBattleRoom_Text_PreparedFor2ndOpponent
 	waitmessage
 	return
-EventScript_JP_081F6F0D: @ 0x081F6F0D
+VerdanturfTown_BattleTentBattleRoom_EventScript_ReadyFor3rdOpponent: @ 0x081F6F0D
 	message BattleFrontier_BattlePalaceBattleRoom_Text_PreparedFor3rdOpponent
 	waitmessage
 	return
-LittlerootTown_MaysHouse_2F_Movement_SetInvisible: @ 0x081F6F14
+VerdanturfTown_BattleTentBattleRoom_Movement_SetInvisible: @ 0x081F6F14
 	@ object movement sequence
 	set_invisible
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_SetVisible_WalkUpX3_FaceRight: @ 0x081F6F16
+VerdanturfTown_BattleTentBattleRoom_Movement_PlayerEnter: @ 0x081F6F16
 	@ object movement sequence
 	set_visible
 	walk_up
@@ -4349,7 +4349,7 @@ LittlerootTown_MaysHouse_2F_Movement_SetVisible_WalkUpX3_FaceRight: @ 0x081F6F16
 	walk_up
 	face_right
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkDownX4_FaceLeft: @ 0x081F6F1C
+VerdanturfTown_BattleTentBattleRoom_Movement_OpponentEnter: @ 0x081F6F1C
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -4357,7 +4357,7 @@ LittlerootTown_MaysHouse_2F_Movement_WalkDownX4_FaceLeft: @ 0x081F6F1C
 	walk_down
 	face_left
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX4: @ 0x081F6F22
+VerdanturfTown_BattleTentBattleRoom_Movement_OpponentExit: @ 0x081F6F22
 	@ object movement sequence
 	walk_up
 	walk_up
@@ -4365,8 +4365,8 @@ LittlerootTown_MaysHouse_2F_Movement_WalkUpX4: @ 0x081F6F22
 	walk_up
 	step_end
 	.byte 0x00
-.globl EventScript_JP_081F6F28
-EventScript_JP_081F6F28: @ 0x081F6F28
+.globl VerdanturfTown_Mart_EventScript_Clerk
+VerdanturfTown_Mart_EventScript_Clerk: @ 0x081F6F28
 	lock
 	faceplayer
 	message FieldScriptText_24390F
@@ -4378,18 +4378,18 @@ EventScript_JP_081F6F28: @ 0x081F6F28
 	end
 	.byte 0x00, 0x03, 0x00, 0x08, 0x00, 0x16, 0x00, 0x0E, 0x00, 0x12, 0x00, 0x11, 0x00, 0x0F, 0x00, 0x10
 	.byte 0x00, 0x56, 0x00, 0x4F, 0x00, 0x51, 0x00, 0x00, 0x00, 0x6C, 0x02
-.globl EventScript_JP_081F6F5A
-EventScript_JP_081F6F5A: @ 0x081F6F5A
+.globl VerdanturfTown_Mart_EventScript_Boy
+VerdanturfTown_Mart_EventScript_Boy: @ 0x081F6F5A
 	loadword 0x00, EventText_JP_081F6F75
 	callstd 0x02
 	end
-.globl EventScript_JP_081F6F63
-EventScript_JP_081F6F63: @ 0x081F6F63
+.globl VerdanturfTown_Mart_EventScript_ExpertF
+VerdanturfTown_Mart_EventScript_ExpertF: @ 0x081F6F63
 	loadword 0x00, EventText_JP_081F6FB5
 	callstd 0x02
 	end
-.globl EventScript_JP_081F6F6C
-EventScript_JP_081F6F6C: @ 0x081F6F6C
+.globl VerdanturfTown_Mart_EventScript_Lass
+VerdanturfTown_Mart_EventScript_Lass: @ 0x081F6F6C
 	loadword 0x00, EventText_JP_081F6FF7
 	callstd 0x02
 	end
@@ -4402,29 +4402,29 @@ EventText_JP_081F6FF7: @ 0x081F6FF7
 gMapScriptDispatch_VerdanturfTown_PokemonCenter_1F_OnTransition_OnResume: @ 0x081F7021
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081F702C
+	.4byte VerdanturfTown_PokemonCenter_1F_OnTransition
 	.byte 0x05
 	.4byte SharedMapScript_0824790F
 	.byte 0
-EventScript_JP_081F702C: @ 0x081F702C
+VerdanturfTown_PokemonCenter_1F_OnTransition: @ 0x081F702C
 	setrespawn 0x0012
 	call 0x08242978
 	end
-.globl EventScript_JP_081F7035
-EventScript_JP_081F7035: @ 0x081F7035
+.globl VerdanturfTown_PokemonCenter_1F_EventScript_Nurse
+VerdanturfTown_PokemonCenter_1F_EventScript_Nurse: @ 0x081F7035
 	setvar 0x800B, 0x0001
 	call 0x082429B8
 	waitmessage
 	waitbuttonpress
 	release
 	end
-.globl EventScript_JP_081F7043
-EventScript_JP_081F7043: @ 0x081F7043
+.globl VerdanturfTown_PokemonCenter_1F_EventScript_Gentleman
+VerdanturfTown_PokemonCenter_1F_EventScript_Gentleman: @ 0x081F7043
 	loadword 0x00, EventText_JP_081F7055
 	callstd 0x02
 	end
-.globl EventScript_JP_081F704C
-EventScript_JP_081F704C: @ 0x081F704C
+.globl VerdanturfTown_PokemonCenter_1F_EventScript_ExpertM
+VerdanturfTown_PokemonCenter_1F_EventScript_ExpertM: @ 0x081F704C
 	loadword 0x00, EventText_JP_081F70A5
 	callstd 0x02
 	end
@@ -4435,96 +4435,96 @@ EventText_JP_081F70A5: @ 0x081F70A5
 	.byte 0x02, 0x39, 0x69, 0x24, 0x08, 0x04, 0x6A, 0x68, 0x24, 0x08, 0x01, 0xBC, 0x68, 0x24, 0x08, 0x03
 	.byte 0xCD, 0x67, 0x24, 0x08, 0x00, 0x04, 0xB2, 0x6B, 0x24, 0x08, 0x02, 0x04, 0xAD, 0x6D, 0x24, 0x08
 	.byte 0x02, 0x04, 0xD6, 0x6E, 0x24, 0x08, 0x02, 0x00
-.globl EventScript_JP_081F7106
-EventScript_JP_081F7106: @ 0x081F7106
+.globl VerdanturfTown_WandasHouse_EventScript_Wally
+VerdanturfTown_WandasHouse_EventScript_Wally: @ 0x081F7106
 	lock
 	faceplayer
 	checkflag 0x00C1
-	goto_if 0x01, EventScript_JP_081F711E
+	goto_if 0x01, VerdanturfTown_WandasHouse_EventScript_WallyShortSpeech
 	loadword 0x00, EventText_JP_081F71DA
 	callstd 0x04
 	setflag 0x00C1
 	release
 	end
-EventScript_JP_081F711E: @ 0x081F711E
+VerdanturfTown_WandasHouse_EventScript_WallyShortSpeech: @ 0x081F711E
 	loadword 0x00, EventText_JP_081F7267
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F7128
-EventScript_JP_081F7128: @ 0x081F7128
+.globl VerdanturfTown_WandasHouse_EventScript_WallysUncle
+VerdanturfTown_WandasHouse_EventScript_WallysUncle: @ 0x081F7128
 	lock
 	faceplayer
 	checkflag 0x007E
-	goto_if 0x01, EventScript_JP_081F7150
+	goto_if 0x01, VerdanturfTown_WandasHouse_EventScript_WallysUncleEverGrande
 	checkflag 0x04F3
-	goto_if 0x01, EventScript_JP_081F7146
+	goto_if 0x01, VerdanturfTown_WandasHouse_EventScript_WallysUncleSlippedOff
 	loadword 0x00, EventText_JP_081F729B
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F7146: @ 0x081F7146
+VerdanturfTown_WandasHouse_EventScript_WallysUncleSlippedOff: @ 0x081F7146
 	loadword 0x00, EventText_JP_081F731F
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F7150: @ 0x081F7150
+VerdanturfTown_WandasHouse_EventScript_WallysUncleEverGrande: @ 0x081F7150
 	loadword 0x00, EventText_JP_081F733A
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F715A
-EventScript_JP_081F715A: @ 0x081F715A
+.globl VerdanturfTown_WandasHouse_EventScript_WandasBoyfriend
+VerdanturfTown_WandasHouse_EventScript_WandasBoyfriend: @ 0x081F715A
 	loadword 0x00, EventText_JP_081F742C
 	callstd 0x02
 	end
-.globl EventScript_JP_081F7163
-EventScript_JP_081F7163: @ 0x081F7163
+.globl VerdanturfTown_WandasHouse_EventScript_Wanda
+VerdanturfTown_WandasHouse_EventScript_Wanda: @ 0x081F7163
 	lock
 	faceplayer
 	checkflag 0x04F3
-	goto_if 0x01, EventScript_JP_081F718B
+	goto_if 0x01, VerdanturfTown_WandasHouse_EventScript_WandaDontWorry
 	checkflag 0x00BE
-	goto_if 0x01, EventScript_JP_081F7181
+	goto_if 0x01, VerdanturfTown_WandasHouse_EventScript_MeetWanda
 	loadword 0x00, EventText_JP_081F73E3
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F7181: @ 0x081F7181
+VerdanturfTown_WandasHouse_EventScript_MeetWanda: @ 0x081F7181
 	loadword 0x00, EventText_JP_081F7378
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F718B: @ 0x081F718B
+VerdanturfTown_WandasHouse_EventScript_WandaDontWorry: @ 0x081F718B
 	loadword 0x00, EventText_JP_081F73E3
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F7195
-EventScript_JP_081F7195: @ 0x081F7195
+.globl VerdanturfTown_WandasHouse_EventScript_WallysAunt
+VerdanturfTown_WandasHouse_EventScript_WallysAunt: @ 0x081F7195
 	lock
 	faceplayer
 	checkflag 0x007E
-	goto_if 0x01, EventScript_JP_081F71D0
+	goto_if 0x01, VerdanturfTown_WandasHouse_EventScript_WallysAuntEverGrande
 	checkflag 0x04F3
-	goto_if 0x01, EventScript_JP_081F71C6
+	goto_if 0x01, VerdanturfTown_WandasHouse_EventScript_WallysAuntAnythingHappened
 	checkflag 0x00C7
-	goto_if 0x01, EventScript_JP_081F71BC
+	goto_if 0x01, VerdanturfTown_WandasHouse_EventScript_WallysAuntTunnelOpen
 	loadword 0x00, EventText_JP_081F7450
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F71BC: @ 0x081F71BC
+VerdanturfTown_WandasHouse_EventScript_WallysAuntTunnelOpen: @ 0x081F71BC
 	loadword 0x00, EventText_JP_081F74B7
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F71C6: @ 0x081F71C6
+VerdanturfTown_WandasHouse_EventScript_WallysAuntAnythingHappened: @ 0x081F71C6
 	loadword 0x00, EventText_JP_081F74ED
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F71D0: @ 0x081F71D0
+VerdanturfTown_WandasHouse_EventScript_WallysAuntEverGrande: @ 0x081F71D0
 	loadword 0x00, EventText_JP_081F7524
 	callstd 0x04
 	release
@@ -4554,8 +4554,8 @@ EventText_JP_081F74ED: @ 0x081F74ED
 EventText_JP_081F7524: @ 0x081F7524
 	.string "ミツルくんが　サイユウに　いたって!?\pそりゃ　トウカの　ごりょうしんも\nびっくり　するだろうねぇ{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081F7557
-EventScript_JP_081F7557: @ 0x081F7557
+.globl VerdanturfTown_FriendshipRatersHouse_EventScript_FriendshipRater
+VerdanturfTown_FriendshipRatersHouse_EventScript_FriendshipRater: @ 0x081F7557
 	lock
 	faceplayer
 	loadword 0x00, EventText_JP_081F7613
@@ -4563,58 +4563,58 @@ EventScript_JP_081F7557: @ 0x081F7557
 	specialvar_ 0x800D, 0x00E6
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F75BA
+	goto_if 0x01, VerdanturfTown_FriendshipRatersHouse_EventScript_DetestsYou
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F75C4
+	goto_if 0x01, VerdanturfTown_FriendshipRatersHouse_EventScript_VeryWary
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081F75CE
+	goto_if 0x01, VerdanturfTown_FriendshipRatersHouse_EventScript_NotUsedToYou
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_081F75D8
+	goto_if 0x01, VerdanturfTown_FriendshipRatersHouse_EventScript_GettingUsedToYou
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_081F75E2
+	goto_if 0x01, VerdanturfTown_FriendshipRatersHouse_EventScript_LikesYouQuiteALot
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_081F75EC
+	goto_if 0x01, VerdanturfTown_FriendshipRatersHouse_EventScript_VeryHappy
 	compare_var_to_value 0x8000, 0x0006
-	goto_if 0x01, EventScript_JP_081F75F6
+	goto_if 0x01, VerdanturfTown_FriendshipRatersHouse_EventScript_AdoresYou
 	release
 	end
-EventScript_JP_081F75BA: @ 0x081F75BA
+VerdanturfTown_FriendshipRatersHouse_EventScript_DetestsYou: @ 0x081F75BA
 	loadword 0x00, EventText_JP_081F773C
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F75C4: @ 0x081F75C4
+VerdanturfTown_FriendshipRatersHouse_EventScript_VeryWary: @ 0x081F75C4
 	loadword 0x00, EventText_JP_081F7705
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F75CE: @ 0x081F75CE
+VerdanturfTown_FriendshipRatersHouse_EventScript_NotUsedToYou: @ 0x081F75CE
 	loadword 0x00, EventText_JP_081F76DC
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F75D8: @ 0x081F75D8
+VerdanturfTown_FriendshipRatersHouse_EventScript_GettingUsedToYou: @ 0x081F75D8
 	loadword 0x00, EventText_JP_081F76B4
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F75E2: @ 0x081F75E2
+VerdanturfTown_FriendshipRatersHouse_EventScript_LikesYouQuiteALot: @ 0x081F75E2
 	loadword 0x00, EventText_JP_081F7693
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F75EC: @ 0x081F75EC
+VerdanturfTown_FriendshipRatersHouse_EventScript_VeryHappy: @ 0x081F75EC
 	loadword 0x00, EventText_JP_081F7675
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F75F6: @ 0x081F75F6
+VerdanturfTown_FriendshipRatersHouse_EventScript_AdoresYou: @ 0x081F75F6
 	loadword 0x00, EventText_JP_081F7641
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F7600
-EventScript_JP_081F7600: @ 0x081F7600
+.globl VerdanturfTown_FriendshipRatersHouse_EventScript_Pikachu
+VerdanturfTown_FriendshipRatersHouse_EventScript_Pikachu: @ 0x081F7600
 	lock
 	faceplayer
 	waitse
@@ -4643,13 +4643,13 @@ EventText_JP_081F773C: @ 0x081F773C
 EventText_JP_081F7772: @ 0x081F7772
 	.string "ピカチュウ“ピカピカッ!{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081F7780
-EventScript_JP_081F7780: @ 0x081F7780
+.globl VerdanturfTown_House_EventScript_Woman1
+VerdanturfTown_House_EventScript_Woman1: @ 0x081F7780
 	loadword 0x00, EventText_JP_081F7792
 	callstd 0x02
 	end
-.globl EventScript_JP_081F7789
-EventScript_JP_081F7789: @ 0x081F7789
+.globl VerdanturfTown_House_EventScript_Woman2
+VerdanturfTown_House_EventScript_Woman2: @ 0x081F7789
 	loadword 0x00, EventText_JP_081F77D7
 	callstd 0x02
 	end
@@ -4660,33 +4660,33 @@ EventText_JP_081F77D7: @ 0x081F77D7
 gMapScriptDispatch_PacifidlogTown_PokemonCenter_1F_OnTransition_OnResume: @ 0x081F782A
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081F7835
+	.4byte PacifidlogTown_PokemonCenter_1F_OnTransition
 	.byte 0x05
 	.4byte SharedMapScript_0824790F
 	.byte 0
-EventScript_JP_081F7835: @ 0x081F7835
+PacifidlogTown_PokemonCenter_1F_OnTransition: @ 0x081F7835
 	setrespawn 0x0013
 	end
-.globl EventScript_JP_081F7839
-EventScript_JP_081F7839: @ 0x081F7839
+.globl PacifidlogTown_PokemonCenter_1F_EventScript_Nurse
+PacifidlogTown_PokemonCenter_1F_EventScript_Nurse: @ 0x081F7839
 	setvar 0x800B, 0x0001
 	call 0x082429B8
 	waitmessage
 	waitbuttonpress
 	release
 	end
-.globl EventScript_JP_081F7847
-EventScript_JP_081F7847: @ 0x081F7847
+.globl PacifidlogTown_PokemonCenter_1F_EventScript_Girl
+PacifidlogTown_PokemonCenter_1F_EventScript_Girl: @ 0x081F7847
 	loadword 0x00, EventText_JP_081F7862
 	callstd 0x02
 	end
-.globl EventScript_JP_081F7850
-EventScript_JP_081F7850: @ 0x081F7850
+.globl PacifidlogTown_PokemonCenter_1F_EventScript_Woman
+PacifidlogTown_PokemonCenter_1F_EventScript_Woman: @ 0x081F7850
 	loadword 0x00, EventText_JP_081F7887
 	callstd 0x02
 	end
-.globl EventScript_JP_081F7859
-EventScript_JP_081F7859: @ 0x081F7859
+.globl PacifidlogTown_PokemonCenter_1F_EventScript_OldMan
+PacifidlogTown_PokemonCenter_1F_EventScript_OldMan: @ 0x081F7859
 	loadword 0x00, EventText_JP_081F78C3
 	callstd 0x02
 	end
@@ -4699,13 +4699,13 @@ EventText_JP_081F78C3: @ 0x081F78C3
 	.byte 0x02, 0x39, 0x69, 0x24, 0x08, 0x04, 0x6A, 0x68, 0x24, 0x08, 0x01, 0xBC, 0x68, 0x24, 0x08, 0x03
 	.byte 0xCD, 0x67, 0x24, 0x08, 0x00, 0x04, 0xB2, 0x6B, 0x24, 0x08, 0x02, 0x04, 0xAD, 0x6D, 0x24, 0x08
 	.byte 0x02, 0x04, 0xD6, 0x6E, 0x24, 0x08, 0x02, 0x00
-.globl EventScript_JP_081F793F
-EventScript_JP_081F793F: @ 0x081F793F
+.globl PacifidlogTown_House1_EventScript_Man
+PacifidlogTown_House1_EventScript_Man: @ 0x081F793F
 	loadword 0x00, EventText_JP_081F7951
 	callstd 0x02
 	end
-.globl EventScript_JP_081F7948
-EventScript_JP_081F7948: @ 0x081F7948
+.globl PacifidlogTown_House1_EventScript_Woman
+PacifidlogTown_House1_EventScript_Woman: @ 0x081F7948
 	loadword 0x00, EventText_JP_081F79BE
 	callstd 0x02
 	end
@@ -4714,50 +4714,50 @@ EventText_JP_081F7951: @ 0x081F7951
 EventText_JP_081F79BE: @ 0x081F79BE
 	.string "‘むっつの　てんが\n　みっつの　とびらを　あける’\pおじいちゃんが　よく　いっていたけど\nいまだに　なんのことだか　わからないわ{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081F7A00
-EventScript_JP_081F7A00: @ 0x081F7A00
+.globl PacifidlogTown_House2_EventScript_FanClubYoungerBrother
+PacifidlogTown_House2_EventScript_FanClubYoungerBrother: @ 0x081F7A00
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	dotimebasedevents
-	call EventScript_JP_081F7A4C
+	call PacifidlogTown_House2_EventScript_UpdateFanClubTMFlag
 	checkflag 0x012B
-	goto_if 0x01, EventScript_JP_081F7AEC
+	goto_if 0x01, PacifidlogTown_House2_EventScript_ComeBackInXDays
 	checkflag 0x012C
-	call_if 0x01, EventScript_JP_081F7A66
+	call_if 0x01, PacifidlogTown_House2_EventScript_MonAssessment
 	checkflag 0x012C
-	call_if 0x00, EventScript_JP_081F7A6F
+	call_if 0x00, PacifidlogTown_House2_EventScript_FirstMonAssessment
 	setflag 0x012C
 	specialvar_ 0x800D, 0x00E6
 	compare_var_to_value 0x800D, 0x0004
-	goto_if 0x04, EventScript_JP_081F7A84
+	goto_if 0x04, PacifidlogTown_House2_EventScript_GiveReturn
 	specialvar_ 0x800D, 0x00E6
 	compare_var_to_value 0x800D, 0x0002
-	goto_if 0x04, EventScript_JP_081F7AB3
-	goto EventScript_JP_081F7ABD
+	goto_if 0x04, PacifidlogTown_House2_EventScript_PutInEffort
+	goto PacifidlogTown_House2_EventScript_GiveFrustration
 	.byte 0x02
-EventScript_JP_081F7A4C: @ 0x081F7A4C
+PacifidlogTown_House2_EventScript_UpdateFanClubTMFlag: @ 0x081F7A4C
 	checkflag 0x012B
 	goto_if 0x00, 0x08244178
 	specialvar_ 0x800D, 0x014D
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_081F7A80
+	call_if 0x01, PacifidlogTown_House2_EventScript_ClearReceivedFanClubTM
 	return
-EventScript_JP_081F7A66: @ 0x081F7A66
+PacifidlogTown_House2_EventScript_MonAssessment: @ 0x081F7A66
 	loadword 0x00, EventText_JP_081F7B93
 	callstd 0x04
 	return
-EventScript_JP_081F7A6F: @ 0x081F7A6F
+PacifidlogTown_House2_EventScript_FirstMonAssessment: @ 0x081F7A6F
 	loadword 0x00, EventText_JP_081F7B35
 	callstd 0x04
 	loadword 0x00, EventText_JP_081F7B93
 	callstd 0x04
 	return
-EventScript_JP_081F7A80: @ 0x081F7A80
+PacifidlogTown_House2_EventScript_ClearReceivedFanClubTM: @ 0x081F7A80
 	clearflag 0x012B
 	return
-EventScript_JP_081F7A84: @ 0x081F7A84
+PacifidlogTown_House2_EventScript_GiveReturn: @ 0x081F7A84
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_081F7BA2
@@ -4774,12 +4774,12 @@ EventScript_JP_081F7A84: @ 0x081F7A84
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F7AB3: @ 0x081F7AB3
+PacifidlogTown_House2_EventScript_PutInEffort: @ 0x081F7AB3
 	loadword 0x00, EventText_JP_081F7BD5
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F7ABD: @ 0x081F7ABD
+PacifidlogTown_House2_EventScript_GiveFrustration: @ 0x081F7ABD
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_081F7C0F
@@ -4796,15 +4796,15 @@ EventScript_JP_081F7ABD: @ 0x081F7ABD
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F7AEC: @ 0x081F7AEC
+PacifidlogTown_House2_EventScript_ComeBackInXDays: @ 0x081F7AEC
 	specialvar_ 0x800D, 0x014D
 	buffernumberstring 0x00, 0x800D
 	loadword 0x00, EventText_JP_081F7C8C
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F7AFF
-EventScript_JP_081F7AFF: @ 0x081F7AFF
+.globl PacifidlogTown_House2_EventScript_HappyAzurill
+PacifidlogTown_House2_EventScript_HappyAzurill: @ 0x081F7AFF
 	lock
 	faceplayer
 	waitse
@@ -4816,8 +4816,8 @@ EventScript_JP_081F7AFF: @ 0x081F7AFF
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F7B1A
-EventScript_JP_081F7B1A: @ 0x081F7B1A
+.globl PacifidlogTown_House2_EventScript_UnhappyAzurill
+PacifidlogTown_House2_EventScript_UnhappyAzurill: @ 0x081F7B1A
 	lock
 	faceplayer
 	waitse
@@ -4852,14 +4852,14 @@ EventText_JP_081F7CFC: @ 0x081F7CFC
 EventText_JP_081F7D07: @ 0x081F7D07
 	.string "あんまり　なついて　いないようだ……{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081F7D1B
-EventScript_JP_081F7D1B: @ 0x081F7D1B
+.globl PacifidlogTown_House3_EventScript_Trader
+PacifidlogTown_House3_EventScript_Trader: @ 0x081F7D1B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x009A
-	goto_if 0x01, EventScript_JP_081F7DB5
+	goto_if 0x01, PacifidlogTown_House3_EventScript_TradeCompleted
 	setvar 0x8008, 0x0002
 	copyvar 0x8004, 0x8008
 	specialvar_ 0x800D, 0x00FC
@@ -4867,18 +4867,18 @@ EventScript_JP_081F7D1B: @ 0x081F7D1B
 	loadword 0x00, EventText_JP_081F7DC8
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F7D9D
+	goto_if 0x01, PacifidlogTown_House3_EventScript_DeclineTrade
 	@ event command: special
 	special ChoosePartyMon
 	waitstate
 	copyvar 0x800A, 0x8004
 	compare_var_to_value 0x8004, 0x00FF
-	goto_if 0x01, EventScript_JP_081F7D9D
+	goto_if 0x01, PacifidlogTown_House3_EventScript_DeclineTrade
 	copyvar 0x8005, 0x800A
 	specialvar_ 0x800D, 0x00FF
 	copyvar 0x800B, 0x800D
 	compare_var_to_var 0x800D, 0x8009
-	goto_if 0x05, EventScript_JP_081F7DA7
+	goto_if 0x05, PacifidlogTown_House3_EventScript_NotRequestedMon
 	copyvar 0x8004, 0x8008
 	copyvar 0x8005, 0x800A
 	@ event command: special
@@ -4892,24 +4892,24 @@ EventScript_JP_081F7D1B: @ 0x081F7D1B
 	setflag 0x009A
 	release
 	end
-EventScript_JP_081F7D9D: @ 0x081F7D9D
+PacifidlogTown_House3_EventScript_DeclineTrade: @ 0x081F7D9D
 	loadword 0x00, EventText_JP_081F7E92
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F7DA7: @ 0x081F7DA7
+PacifidlogTown_House3_EventScript_NotRequestedMon: @ 0x081F7DA7
 	bufferspeciesname 0x00, 0x8009
 	loadword 0x00, EventText_JP_081F7E77
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F7DB5: @ 0x081F7DB5
+PacifidlogTown_House3_EventScript_TradeCompleted: @ 0x081F7DB5
 	loadword 0x00, EventText_JP_081F7EBB
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F7DBF
-EventScript_JP_081F7DBF: @ 0x081F7DBF
+.globl PacifidlogTown_House3_EventScript_Girl
+PacifidlogTown_House3_EventScript_Girl: @ 0x081F7DBF
 	loadword 0x00, EventText_JP_081F7EFD
 	callstd 0x02
 	end
@@ -4926,33 +4926,33 @@ EventText_JP_081F7EBB: @ 0x081F7EBB
 EventText_JP_081F7EFD: @ 0x081F7EFD
 	.string "それって　ポケモンずかん?\pそれって　あなた　たくさんの\nポケモンと　であった　ってこと?\pそれって　すっごい　うらやましい!{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081F7F3E
-EventScript_JP_081F7F3E: @ 0x081F7F3E
+.globl PacifidlogTown_House4_EventScript_LittleGirl
+PacifidlogTown_House4_EventScript_LittleGirl: @ 0x081F7F3E
 	loadword 0x00, EventText_JP_081F7FD3
 	callstd 0x02
 	end
-.globl EventScript_JP_081F7F47
-EventScript_JP_081F7F47: @ 0x081F7F47
+.globl PacifidlogTown_House4_EventScript_Woman
+PacifidlogTown_House4_EventScript_Woman: @ 0x081F7F47
 	loadword 0x00, EventText_JP_081F7F85
 	callstd 0x02
 	end
-.globl EventScript_JP_081F7F50
-EventScript_JP_081F7F50: @ 0x081F7F50
+.globl PacifidlogTown_House4_EventScript_Boy
+PacifidlogTown_House4_EventScript_Boy: @ 0x081F7F50
 	lock
 	faceplayer
 	loadword 0x00, EventText_JP_081F7FE9
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F7F71
+	goto_if 0x01, PacifidlogTown_House4_EventScript_Yes
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F7F7B
+	goto_if 0x01, PacifidlogTown_House4_EventScript_No
 	end
-EventScript_JP_081F7F71: @ 0x081F7F71
+PacifidlogTown_House4_EventScript_Yes: @ 0x081F7F71
 	loadword 0x00, EventText_JP_081F7FF6
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F7F7B: @ 0x081F7F7B
+PacifidlogTown_House4_EventScript_No: @ 0x081F7F7B
 	loadword 0x00, EventText_JP_081F8015
 	callstd 0x04
 	release
@@ -4968,24 +4968,24 @@ EventText_JP_081F7FF6: @ 0x081F7FF6
 EventText_JP_081F8015: @ 0x081F8015
 	.string "いいえ　って　そんな……\nどこからも　きてない　はずが　ないでしょ\pま　まさか　きみ……\nうみの　そこで　うまれた　とか……?{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081F8056
-EventScript_JP_081F8056: @ 0x081F8056
+.globl PacifidlogTown_House5_EventScript_MirageIslandWatcher
+PacifidlogTown_House5_EventScript_MirageIslandWatcher: @ 0x081F8056
 	lock
 	faceplayer
 	specialvar_ 0x800D, 0x00D1
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F8072
+	goto_if 0x01, PacifidlogTown_House5_EventScript_MirageIslandPresent
 	loadword 0x00, EventText_JP_081F8085
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F8072: @ 0x081F8072
+PacifidlogTown_House5_EventScript_MirageIslandPresent: @ 0x081F8072
 	loadword 0x00, EventText_JP_081F8099
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F807C
-EventScript_JP_081F807C: @ 0x081F807C
+.globl PacifidlogTown_House5_EventScript_Gentleman
+PacifidlogTown_House5_EventScript_Gentleman: @ 0x081F807C
 	loadword 0x00, EventText_JP_081F80B5
 	callstd 0x02
 	end
@@ -5005,18 +5005,18 @@ gMapScriptDispatch_PetalburgCity_WallysHouse_OnFrame_OnWarpIntoMap: @ 0x081F810B
 gMapScriptConditionTable_PetalburgCity_WallysHouse_OnWarpIntoMap: @ 0x081F8116
 	@ conditional map script table
 	.2byte 0x4057, 0x0004
-	.4byte EventScript_JP_081F8120
+	.4byte PetalburgCity_WallysHouse_EventScript_PlayerWallysDadFaceEachOther
 	.2byte 0
-EventScript_JP_081F8120: @ 0x081F8120
+PetalburgCity_WallysHouse_EventScript_PlayerWallysDadFaceEachOther: @ 0x081F8120
 	turnobject 0x00FF, 0x04
 	turnobject 0x0001, 0x03
 	end
 gMapScriptConditionTable_PetalburgCity_WallysHouse_OnFrame: @ 0x081F8129
 	@ conditional map script table
 	.2byte 0x4057, 0x0004
-	.4byte EventScript_JP_081F8133
+	.4byte PetalburgCity_WallysHouse_EventScript_GiveHMSurf
 	.2byte 0
-EventScript_JP_081F8133: @ 0x081F8133
+PetalburgCity_WallysHouse_EventScript_GiveHMSurf: @ 0x081F8133
 	lockall
 	loadword 0x00, EventText_JP_081F82AE
 	callstd 0x04
@@ -5029,47 +5029,47 @@ EventScript_JP_081F8133: @ 0x081F8133
 	setvar 0x4057, 0x0005
 	releaseall
 	end
-.globl EventScript_JP_081F815A
-EventScript_JP_081F815A: @ 0x081F815A
+.globl PetalburgCity_WallysHouse_EventScript_WallysDad
+PetalburgCity_WallysHouse_EventScript_WallysDad: @ 0x081F815A
 	lock
 	faceplayer
 	checkflag 0x007E
-	goto_if 0x01, EventScript_JP_081F818E
+	goto_if 0x01, PetalburgCity_WallysHouse_EventScript_DefeatedWallyInVictoryRoad
 	checkflag 0x007A
-	goto_if 0x01, EventScript_JP_081F8184
+	goto_if 0x01, PetalburgCity_WallysHouse_EventScript_ReceievedHMSurf
 	checkflag 0x0087
-	goto_if 0x01, EventScript_JP_081F8198
+	goto_if 0x01, PetalburgCity_WallysHouse_EventScript_PlayedWithWally
 	loadword 0x00, EventText_JP_081F81C1
 	callstd 0x04
 	setflag 0x0087
 	release
 	end
-EventScript_JP_081F8184: @ 0x081F8184
+PetalburgCity_WallysHouse_EventScript_ReceievedHMSurf: @ 0x081F8184
 	loadword 0x00, EventText_JP_081F83E2
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F818E: @ 0x081F818E
+PetalburgCity_WallysHouse_EventScript_DefeatedWallyInVictoryRoad: @ 0x081F818E
 	loadword 0x00, EventText_JP_081F8400
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F8198: @ 0x081F8198
+PetalburgCity_WallysHouse_EventScript_PlayedWithWally: @ 0x081F8198
 	loadword 0x00, EventText_JP_081F829E
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F81A2
-EventScript_JP_081F81A2: @ 0x081F81A2
+.globl PetalburgCity_WallysHouse_EventScript_WallysMom
+PetalburgCity_WallysHouse_EventScript_WallysMom: @ 0x081F81A2
 	lock
 	faceplayer
 	checkflag 0x007A
-	goto_if 0x01, EventScript_JP_081F81B7
+	goto_if 0x01, PetalburgCity_WallysHouse_EventScript_ReceivedHMSurf
 	loadword 0x00, EventText_JP_081F8465
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F81B7: @ 0x081F81B7
+PetalburgCity_WallysHouse_EventScript_ReceivedHMSurf: @ 0x081F81B7
 	loadword 0x00, EventText_JP_081F849F
 	callstd 0x04
 	release

@@ -4132,15 +4132,15 @@ VerdanturfTown_BattleTentLobby_ObjectEvents: @ 0x08506D74
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x15, 0x00, 6, 5, 0x03, 0x08, 1, 1, 0x0000, 0x0000, VerdanturfTown_BattleTentLobby_EventScript_Attendant, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x08, 0x00, 0, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081F6710, 0x0000
+	semantic_object_event 0x02, 0x08, 0x00, 0, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, VerdanturfTown_BattleTentLobby_EventScript_AttractGiver, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x0D, 0x00, 9, 7, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081F6751, 0x0000
+	semantic_object_event 0x03, 0x0D, 0x00, 9, 7, 0x03, 0x02, 1, 1, 0x0000, 0x0000, VerdanturfTown_BattleTentLobby_EventScript_Boy1, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x09, 0x00, 1, 8, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_081F675A, 0x0000
+	semantic_object_event 0x04, 0x09, 0x00, 1, 8, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, VerdanturfTown_BattleTentLobby_EventScript_Boy2, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0xDB, 0x00, 12, 6, 0x03, 0x09, 1, 1, 0x0000, 0x0000, EventScript_JP_081F6765, 0x02FE
+	semantic_object_event 0x05, 0xDB, 0x00, 12, 6, 0x03, 0x09, 1, 1, 0x0000, 0x0000, VerdanturfTown_BattleTentLobby_EventScript_Scott, 0x02FE
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x0B, 0x00, 2, 8, 0x03, 0x09, 1, 1, 0x0000, 0x0000, EventScript_JP_081F678C, 0x0000
+	semantic_object_event 0x06, 0x0B, 0x00, 2, 8, 0x03, 0x09, 1, 1, 0x0000, 0x0000, VerdanturfTown_BattleTentLobby_EventScript_LittleBoy, 0x0000
 VerdanturfTown_BattleTentLobby_WarpEvents: @ 0x08506E04
 	@ WarpEvent 0
 	semantic_warp_event 6, 9, 0x00, 0x00, MAP_NUM_VERDANTURF_TOWN, MAP_GROUP_VERDANTURF_TOWN
@@ -4148,7 +4148,7 @@ VerdanturfTown_BattleTentLobby_WarpEvents: @ 0x08506E04
 	semantic_warp_event 7, 9, 0x00, 0x00, MAP_NUM_VERDANTURF_TOWN, MAP_GROUP_VERDANTURF_TOWN
 VerdanturfTown_BattleTentLobby_BgEvents: @ 0x08506E14
 	@ BgEvent 0
-	semantic_bg_script_event 4, 5, 0x00, 0x00, EventScript_JP_081F6797
+	semantic_bg_script_event 4, 5, 0x00, 0x00, VerdanturfTown_BattleTentLobby_EventScript_RulesBoard
 VerdanturfTown_BattleTentLobby_MapEvents: @ 0x08506E20
 	@ struct MapEvents
 	semantic_map_events 6, 2, 0, 1, VerdanturfTown_BattleTentLobby_ObjectEvents, VerdanturfTown_BattleTentLobby_WarpEvents, 0, VerdanturfTown_BattleTentLobby_BgEvents
@@ -4170,13 +4170,13 @@ VerdanturfTown_BattleTentBattleRoom_MapEvents: @ 0x08506EA8
 	semantic_map_events 3, 0, 0, 0, VerdanturfTown_BattleTentBattleRoom_ObjectEvents, 0, 0, 0
 VerdanturfTown_Mart_ObjectEvents: @ 0x08506EBC
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x53, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F6F28, 0x0000
+	semantic_object_event 0x01, 0x53, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, VerdanturfTown_Mart_EventScript_Clerk, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x09, 0x00, 5, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F6F5A, 0x0000
+	semantic_object_event 0x02, 0x09, 0x00, 5, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, VerdanturfTown_Mart_EventScript_Boy, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x16, 0x00, 8, 5, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081F6F63, 0x0000
+	semantic_object_event 0x03, 0x16, 0x00, 8, 5, 0x03, 0x09, 0, 0, 0x0000, 0x0000, VerdanturfTown_Mart_EventScript_ExpertF, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x2F, 0x00, 3, 2, 0x03, 0x09, 1, 1, 0x0000, 0x0000, EventScript_JP_081F6F6C, 0x0000
+	semantic_object_event 0x04, 0x2F, 0x00, 3, 2, 0x03, 0x09, 1, 1, 0x0000, 0x0000, VerdanturfTown_Mart_EventScript_Lass, 0x0000
 VerdanturfTown_Mart_WarpEvents: @ 0x08506F1C
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x01, MAP_NUM_VERDANTURF_TOWN, MAP_GROUP_VERDANTURF_TOWN
@@ -4187,11 +4187,11 @@ VerdanturfTown_Mart_MapEvents: @ 0x08506F2C
 	semantic_map_events 4, 2, 0, 0, VerdanturfTown_Mart_ObjectEvents, VerdanturfTown_Mart_WarpEvents, 0, 0
 VerdanturfTown_PokemonCenter_1F_ObjectEvents: @ 0x08506F40
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F7035, 0x0000
+	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, VerdanturfTown_PokemonCenter_1F_EventScript_Nurse, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x30, 0x00, 4, 5, 0x03, 0x05, 1, 0, 0x0000, 0x0000, EventScript_JP_081F7043, 0x0000
+	semantic_object_event 0x02, 0x30, 0x00, 4, 5, 0x03, 0x05, 1, 0, 0x0000, 0x0000, VerdanturfTown_PokemonCenter_1F_EventScript_Gentleman, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x15, 0x00, 12, 2, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_081F704C, 0x0000
+	semantic_object_event 0x03, 0x15, 0x00, 12, 2, 0x03, 0x07, 0, 0, 0x0000, 0x0000, VerdanturfTown_PokemonCenter_1F_EventScript_ExpertM, 0x0000
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x0B, 0x00, 10, 6, 0x03, 0x09, 1, 0, 0x0000, 0x0000, EventScript_JP_08276902, 0x0000
 VerdanturfTown_PokemonCenter_1F_WarpEvents: @ 0x08506FA0
@@ -4225,15 +4225,15 @@ VerdanturfTown_PokemonCenter_2F_MapEvents: @ 0x08507044
 	semantic_map_events 4, 3, 0, 0, VerdanturfTown_PokemonCenter_2F_ObjectEvents, VerdanturfTown_PokemonCenter_2F_WarpEvents, 0, 0
 VerdanturfTown_WandasHouse_ObjectEvents: @ 0x08507058
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x87, 0x00, 14, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081F7106, 0x0326
+	semantic_object_event 0x01, 0x87, 0x00, 14, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, VerdanturfTown_WandasHouse_EventScript_Wally, 0x0326
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x2C, 0x00, 5, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F715A, 0x0328
+	semantic_object_event 0x02, 0x2C, 0x00, 5, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, VerdanturfTown_WandasHouse_EventScript_WandasBoyfriend, 0x0328
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x19, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F7128, 0x0329
+	semantic_object_event 0x03, 0x19, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, VerdanturfTown_WandasHouse_EventScript_WallysUncle, 0x0329
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x12, 0x00, 2, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F7195, 0x0000
+	semantic_object_event 0x04, 0x12, 0x00, 2, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, VerdanturfTown_WandasHouse_EventScript_WallysAunt, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x14, 0x00, 5, 5, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081F7163, 0x03D8
+	semantic_object_event 0x05, 0x14, 0x00, 5, 5, 0x03, 0x09, 0, 0, 0x0000, 0x0000, VerdanturfTown_WandasHouse_EventScript_Wanda, 0x03D8
 VerdanturfTown_WandasHouse_WarpEvents: @ 0x085070D0
 	@ WarpEvent 0
 	semantic_warp_event 7, 7, 0x00, 0x03, MAP_NUM_VERDANTURF_TOWN, MAP_GROUP_VERDANTURF_TOWN
@@ -4244,9 +4244,9 @@ VerdanturfTown_WandasHouse_MapEvents: @ 0x085070E0
 	semantic_map_events 5, 2, 0, 0, VerdanturfTown_WandasHouse_ObjectEvents, VerdanturfTown_WandasHouse_WarpEvents, 0, 0
 VerdanturfTown_FriendshipRatersHouse_ObjectEvents: @ 0x085070F4
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x14, 0x00, 3, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F7557, 0x0000
+	semantic_object_event 0x01, 0x14, 0x00, 3, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, VerdanturfTown_FriendshipRatersHouse_EventScript_FriendshipRater, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0xD1, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F7600, 0x0000
+	semantic_object_event 0x02, 0xD1, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, VerdanturfTown_FriendshipRatersHouse_EventScript_Pikachu, 0x0000
 VerdanturfTown_FriendshipRatersHouse_WarpEvents: @ 0x08507124
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x05, MAP_NUM_VERDANTURF_TOWN, MAP_GROUP_VERDANTURF_TOWN
@@ -4257,9 +4257,9 @@ VerdanturfTown_FriendshipRatersHouse_MapEvents: @ 0x08507134
 	semantic_map_events 2, 2, 0, 0, VerdanturfTown_FriendshipRatersHouse_ObjectEvents, VerdanturfTown_FriendshipRatersHouse_WarpEvents, 0, 0
 VerdanturfTown_House_ObjectEvents: @ 0x08507148
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x22, 0x00, 4, 5, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_081F7780, 0x0000
+	semantic_object_event 0x01, 0x22, 0x00, 4, 5, 0x03, 0x07, 0, 0, 0x0000, 0x0000, VerdanturfTown_House_EventScript_Woman1, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x22, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F7789, 0x0000
+	semantic_object_event 0x02, 0x22, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, VerdanturfTown_House_EventScript_Woman2, 0x0000
 VerdanturfTown_House_WarpEvents: @ 0x08507178
 	@ WarpEvent 0
 	semantic_warp_event 3, 8, 0x00, 0x06, MAP_NUM_VERDANTURF_TOWN, MAP_GROUP_VERDANTURF_TOWN
@@ -4270,13 +4270,13 @@ VerdanturfTown_House_MapEvents: @ 0x08507188
 	semantic_map_events 2, 2, 0, 0, VerdanturfTown_House_ObjectEvents, VerdanturfTown_House_WarpEvents, 0, 0
 PacifidlogTown_PokemonCenter_1F_ObjectEvents: @ 0x0850719C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F7839, 0x0000
+	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, PacifidlogTown_PokemonCenter_1F_EventScript_Nurse, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x1D, 0x00, 10, 6, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081F7859, 0x0000
+	semantic_object_event 0x02, 0x1D, 0x00, 10, 6, 0x03, 0x09, 0, 0, 0x0000, 0x0000, PacifidlogTown_PokemonCenter_1F_EventScript_OldMan, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x0A, 0x00, 2, 2, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_081F7847, 0x0000
+	semantic_object_event 0x03, 0x0A, 0x00, 2, 2, 0x03, 0x07, 0, 0, 0x0000, 0x0000, PacifidlogTown_PokemonCenter_1F_EventScript_Girl, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x10, 0x00, 4, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_081F7850, 0x0000
+	semantic_object_event 0x04, 0x10, 0x00, 4, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, PacifidlogTown_PokemonCenter_1F_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 4
 	semantic_object_event 0x05, 0x42, 0x00, 12, 8, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_08276BDA, 0x0000
 PacifidlogTown_PokemonCenter_1F_WarpEvents: @ 0x08507214
@@ -4310,9 +4310,9 @@ PacifidlogTown_PokemonCenter_2F_MapEvents: @ 0x085072B8
 	semantic_map_events 4, 3, 0, 0, PacifidlogTown_PokemonCenter_2F_ObjectEvents, PacifidlogTown_PokemonCenter_2F_WarpEvents, 0, 0
 PacifidlogTown_House1_ObjectEvents: @ 0x085072CC
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x42, 0x00, 3, 5, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F793F, 0x0000
+	semantic_object_event 0x01, 0x42, 0x00, 3, 5, 0x03, 0x08, 0, 0, 0x0000, 0x0000, PacifidlogTown_House1_EventScript_Man, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x1A, 0x00, 6, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081F7948, 0x0000
+	semantic_object_event 0x02, 0x1A, 0x00, 6, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, PacifidlogTown_House1_EventScript_Woman, 0x0000
 PacifidlogTown_House1_WarpEvents: @ 0x085072FC
 	@ WarpEvent 0
 	semantic_warp_event 4, 8, 0x00, 0x01, MAP_NUM_PACIFIDLOG_TOWN, MAP_GROUP_PACIFIDLOG_TOWN
@@ -4323,11 +4323,11 @@ PacifidlogTown_House1_MapEvents: @ 0x0850730C
 	semantic_map_events 2, 2, 0, 0, PacifidlogTown_House1_ObjectEvents, PacifidlogTown_House1_WarpEvents, 0, 0
 PacifidlogTown_House2_ObjectEvents: @ 0x08507320
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x30, 0x00, 3, 5, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_081F7A00, 0x0000
+	semantic_object_event 0x01, 0x30, 0x00, 3, 5, 0x03, 0x08, 1, 1, 0x0000, 0x0000, PacifidlogTown_House2_EventScript_FanClubYoungerBrother, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0xD6, 0x00, 8, 6, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_081F7AFF, 0x0000
+	semantic_object_event 0x02, 0xD6, 0x00, 8, 6, 0x03, 0x01, 1, 1, 0x0000, 0x0000, PacifidlogTown_House2_EventScript_HappyAzurill, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0xD6, 0x00, 1, 7, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_081F7B1A, 0x0000
+	semantic_object_event 0x03, 0xD6, 0x00, 1, 7, 0x03, 0x01, 1, 1, 0x0000, 0x0000, PacifidlogTown_House2_EventScript_UnhappyAzurill, 0x0000
 PacifidlogTown_House2_WarpEvents: @ 0x08507368
 	@ WarpEvent 0
 	semantic_warp_event 4, 8, 0x00, 0x02, MAP_NUM_PACIFIDLOG_TOWN, MAP_GROUP_PACIFIDLOG_TOWN
@@ -4338,9 +4338,9 @@ PacifidlogTown_House2_MapEvents: @ 0x08507378
 	semantic_map_events 3, 2, 0, 0, PacifidlogTown_House2_ObjectEvents, PacifidlogTown_House2_WarpEvents, 0, 0
 PacifidlogTown_House3_ObjectEvents: @ 0x0850738C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x0A, 0x00, 3, 5, 0x03, 0x12, 0, 0, 0x0000, 0x0000, EventScript_JP_081F7DBF, 0x0000
+	semantic_object_event 0x01, 0x0A, 0x00, 3, 5, 0x03, 0x12, 0, 0, 0x0000, 0x0000, PacifidlogTown_House3_EventScript_Girl, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x21, 0x00, 4, 2, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_081F7D1B, 0x0000
+	semantic_object_event 0x02, 0x21, 0x00, 4, 2, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, PacifidlogTown_House3_EventScript_Trader, 0x0000
 PacifidlogTown_House3_WarpEvents: @ 0x085073BC
 	@ WarpEvent 0
 	semantic_warp_event 4, 8, 0x00, 0x03, MAP_NUM_PACIFIDLOG_TOWN, MAP_GROUP_PACIFIDLOG_TOWN
@@ -4351,11 +4351,11 @@ PacifidlogTown_House3_MapEvents: @ 0x085073CC
 	semantic_map_events 2, 2, 0, 0, PacifidlogTown_House3_ObjectEvents, PacifidlogTown_House3_WarpEvents, 0, 0
 PacifidlogTown_House4_ObjectEvents: @ 0x085073E0
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x14, 0x00, 3, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F7F47, 0x0000
+	semantic_object_event 0x01, 0x14, 0x00, 3, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, PacifidlogTown_House4_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x0C, 0x00, 7, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081F7F3E, 0x0000
+	semantic_object_event 0x02, 0x0C, 0x00, 7, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, PacifidlogTown_House4_EventScript_LittleGirl, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x07, 0x00, 7, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081F7F50, 0x0000
+	semantic_object_event 0x03, 0x07, 0x00, 7, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, PacifidlogTown_House4_EventScript_Boy, 0x0000
 PacifidlogTown_House4_WarpEvents: @ 0x08507428
 	@ WarpEvent 0
 	semantic_warp_event 4, 8, 0x00, 0x04, MAP_NUM_PACIFIDLOG_TOWN, MAP_GROUP_PACIFIDLOG_TOWN
@@ -4366,9 +4366,9 @@ PacifidlogTown_House4_MapEvents: @ 0x08507438
 	semantic_map_events 3, 2, 0, 0, PacifidlogTown_House4_ObjectEvents, PacifidlogTown_House4_WarpEvents, 0, 0
 PacifidlogTown_House5_ObjectEvents: @ 0x0850744C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x15, 0x00, 9, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F8056, 0x0000
+	semantic_object_event 0x01, 0x15, 0x00, 9, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, PacifidlogTown_House5_EventScript_MirageIslandWatcher, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x30, 0x00, 3, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F807C, 0x0000
+	semantic_object_event 0x02, 0x30, 0x00, 3, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, PacifidlogTown_House5_EventScript_Gentleman, 0x0000
 PacifidlogTown_House5_WarpEvents: @ 0x0850747C
 	@ WarpEvent 0
 	semantic_warp_event 4, 8, 0x00, 0x05, MAP_NUM_PACIFIDLOG_TOWN, MAP_GROUP_PACIFIDLOG_TOWN
@@ -4379,9 +4379,9 @@ PacifidlogTown_House5_MapEvents: @ 0x0850748C
 	semantic_map_events 2, 2, 0, 0, PacifidlogTown_House5_ObjectEvents, PacifidlogTown_House5_WarpEvents, 0, 0
 PetalburgCity_WallysHouse_ObjectEvents: @ 0x085074A0
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x19, 0x00, 3, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F815A, 0x0000
+	semantic_object_event 0x01, 0x19, 0x00, 3, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, PetalburgCity_WallysHouse_EventScript_WallysDad, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x1A, 0x00, 7, 5, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081F81A2, 0x0000
+	semantic_object_event 0x02, 0x1A, 0x00, 7, 5, 0x03, 0x09, 0, 0, 0x0000, 0x0000, PetalburgCity_WallysHouse_EventScript_WallysMom, 0x0000
 PetalburgCity_WallysHouse_WarpEvents: @ 0x085074D0
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x01, MAP_NUM_PETALBURG_CITY, MAP_GROUP_PETALBURG_CITY
