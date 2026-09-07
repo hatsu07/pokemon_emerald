@@ -7059,7 +7059,7 @@ EverGrandeCity_PokemonLeague_2F_MapEvents: @ 0x0850C1EC
 	semantic_map_events 4, 3, 0, 0, EverGrandeCity_PokemonLeague_2F_ObjectEvents, EverGrandeCity_PokemonLeague_2F_WarpEvents, 0, 0
 Route104_MrBrineysHouse_ObjectEvents: @ 0x0850C200
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x15, 0x00, 5, 3, 0x03, 0x32, 3, 3, 0x0000, 0x0000, EventScript_JP_08211629, 0x02E3
+	semantic_object_event 0x01, 0x15, 0x00, 5, 3, 0x03, 0x32, 3, 3, 0x0000, 0x0000, Route104_MrBrineysHouse_EventScript_Briney, 0x02E3
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0xD3, 0x00, 6, 3, 0x03, 0x08, 3, 3, 0x0000, 0x0000, Route104_MrBrineysHouse_EventScript_Peeko, 0x0371
 Route104_MrBrineysHouse_WarpEvents: @ 0x0850C230

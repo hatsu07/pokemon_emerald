@@ -38,39 +38,39 @@ EverGrandeCity_PokemonCenter_1F_Text_ScottHappyForYou: @ 0x08211531
 gMapScriptDispatch_Route104_MrBrineysHouse_OnTransition: @ 0x082115F0
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_082115F6
+	.4byte Route104_MrBrineysHouse_OnTransition
 	.byte 0
-EventScript_JP_082115F6: @ 0x082115F6
+Route104_MrBrineysHouse_OnTransition: @ 0x082115F6
 	setflag 0x089D
 	compare_var_to_value 0x4090, 0x0001
-	call_if 0x01, EventScript_JP_08211612
+	call_if 0x01, Route104_MrBrineysHouse_EventScript_SetBrineyPeekoPos
 	checkflag 0x00BC
-	call_if 0x01, EventScript_JP_0821160E
+	call_if 0x01, Route104_MrBrineysHouse_EventScript_HideRustboroRival
 	end
-EventScript_JP_0821160E: @ 0x0821160E
+Route104_MrBrineysHouse_EventScript_HideRustboroRival: @ 0x0821160E
 	setflag 0x032E
 	return
-EventScript_JP_08211612: @ 0x08211612
+Route104_MrBrineysHouse_EventScript_SetBrineyPeekoPos: @ 0x08211612
 	setobjectxyperm 0x0001, 0x0009, 0x0003
 	setobjectmovementtype 0x0001, 0x32
 	setobjectxyperm 0x0002, 0x0009, 0x0006
 	setobjectmovementtype 0x0002, 0x33
 	return
-.globl EventScript_JP_08211629
-EventScript_JP_08211629: @ 0x08211629
+.globl Route104_MrBrineysHouse_EventScript_Briney
+Route104_MrBrineysHouse_EventScript_Briney: @ 0x08211629
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x0093
-	call_if 0x00, EventScript_JP_0821164C
+	call_if 0x00, Route104_MrBrineysHouse_EventScript_SailingIntro
 	checkflag 0x00BD
-	goto_if 0x00, EventScript_JP_082116A3
+	goto_if 0x00, Route104_MrBrineysHouse_EventScript_SailBothDeliveries
 	checkflag 0x0095
-	goto_if 0x00, EventScript_JP_082116BC
-	goto EventScript_JP_08211670
+	goto_if 0x00, Route104_MrBrineysHouse_EventScript_SailDeliverPackage
+	goto Route104_MrBrineysHouse_EventScript_WhereAreWeBound
 	.byte 0x02
-EventScript_JP_0821164C: @ 0x0821164C
+Route104_MrBrineysHouse_EventScript_SailingIntro: @ 0x0821164C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setflag 0x0093
@@ -79,50 +79,50 @@ EventScript_JP_0821164C: @ 0x0821164C
 	loadword 0x00, Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082116D5
-	goto EventScript_JP_082116E9
+	goto_if 0x01, Route104_MrBrineysHouse_EventScript_DeclineDeliverySailing
+	goto Route104_MrBrineysHouse_EventScript_SailToDewford
 	.byte 0x02
-EventScript_JP_08211670: @ 0x08211670
+Route104_MrBrineysHouse_EventScript_WhereAreWeBound: @ 0x08211670
 	message DewfordTown_Text_WhereAreWeBound_Copy_Route104_MrBrineysHouse
 	waitmessage
 	multichoicedefault 0x14, 0x08, 0x0E, 0x01, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_082116E9
+	goto_if 0x01, Route104_MrBrineysHouse_EventScript_SailToDewford
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_082116DF
+	goto_if 0x01, Route104_MrBrineysHouse_EventScript_DeclineSailing
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_082116DF
+	goto_if 0x01, Route104_MrBrineysHouse_EventScript_DeclineSailing
 	end
-EventScript_JP_082116A3: @ 0x082116A3
+Route104_MrBrineysHouse_EventScript_SailBothDeliveries: @ 0x082116A3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, Route104_MrBrineysHouse_Text_NeedToMakeDeliveriesSailToDewford
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082116D5
-	goto EventScript_JP_082116E9
+	goto_if 0x01, Route104_MrBrineysHouse_EventScript_DeclineDeliverySailing
+	goto Route104_MrBrineysHouse_EventScript_SailToDewford
 	.byte 0x02
-EventScript_JP_082116BC: @ 0x082116BC
+Route104_MrBrineysHouse_EventScript_SailDeliverPackage: @ 0x082116BC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, Route104_MrBrineysHouse_Text_NeedToDeliverPackageSailToDewford
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082116D5
-	goto EventScript_JP_082116E9
+	goto_if 0x01, Route104_MrBrineysHouse_EventScript_DeclineDeliverySailing
+	goto Route104_MrBrineysHouse_EventScript_SailToDewford
 	.byte 0x02
-EventScript_JP_082116D5: @ 0x082116D5
+Route104_MrBrineysHouse_EventScript_DeclineDeliverySailing: @ 0x082116D5
 	loadword 0x00, Route104_MrBrineysHouse_Text_DeclineDeliverySail
 	callstd 0x04
 	release
 	end
-EventScript_JP_082116DF: @ 0x082116DF
+Route104_MrBrineysHouse_EventScript_DeclineSailing: @ 0x082116DF
 	loadword 0x00, Route104_MrBrineysHouse_Text_TellMeWheneverYouWantToSail
 	callstd 0x04
 	release
 	end
-EventScript_JP_082116E9: @ 0x082116E9
+Route104_MrBrineysHouse_EventScript_SailToDewford: @ 0x082116E9
 	loadword 0x00, Route104_MrBrineysHouse_Text_SetSailForDewford
 	callstd 0x04
 	call 0x08242F21
