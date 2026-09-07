@@ -72,34 +72,34 @@ LilycoveCity_CoveLilyMotel_1F_Text_BetterGetWorkingOnGuestsDinner: @ 0x08205812
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_08205887: @ 0x08205887
 	.byte 0x00
-.globl EventScript_JP_08205888
-EventScript_JP_08205888: @ 0x08205888
+.globl LilycoveCity_CoveLilyMotel_2F_EventScript_GameDesigner
+LilycoveCity_CoveLilyMotel_2F_EventScript_GameDesigner: @ 0x08205888
 	lock
 	faceplayer
 	checkflag 0x0002
-	call_if 0x00, EventScript_JP_082058AE
+	call_if 0x00, LilycoveCity_CoveLilyMotel_2F_EventScript_ShowMeCompletedDex
 	checkflag 0x0002
-	call_if 0x01, EventScript_JP_082058C4
+	call_if 0x01, LilycoveCity_CoveLilyMotel_2F_EventScript_ShowDiploma
 	specialvar_ 0x800D, 0x014E
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_082058B7
+	goto_if 0x01, LilycoveCity_CoveLilyMotel_2F_EventScript_AllHoennMonsFanfare
 	release
 	end
 EventScript_082058AE: @ 0x082058AE
-EventScript_JP_082058AE: @ 0x082058AE
+LilycoveCity_CoveLilyMotel_2F_EventScript_ShowMeCompletedDex: @ 0x082058AE
 	loadword 0x00, LilycoveCity_CoveLilyMotel_2F_Text_ShowMeCompletedDex
 	callstd 0x04
 	return
 EventScript_082058B7: @ 0x082058B7
-EventScript_JP_082058B7: @ 0x082058B7
+LilycoveCity_CoveLilyMotel_2F_EventScript_AllHoennMonsFanfare: @ 0x082058B7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setflag 0x0002
 	playfanfare 0x0172
 	waitfanfare
-	goto EventScript_JP_082058C4
+	goto LilycoveCity_CoveLilyMotel_2F_EventScript_ShowDiploma
 	.byte 0x02
-EventScript_JP_082058C4: @ 0x082058C4
+LilycoveCity_CoveLilyMotel_2F_EventScript_ShowDiploma: @ 0x082058C4
 	message LilycoveCity_CoveLilyMotel_2F_Text_FilledPokedexGiveYouThis
 	waitmessage
 	call 0x0824310A
@@ -133,19 +133,19 @@ LilycoveCity_CoveLilyMotel_2F_EventScript_NeverLeaveWithoutGameBoy: @ 0x082058F9
 	loadword 0x00, LilycoveCity_CoveLilyMotel_2F_Text_NeverLeaveWithoutGameBoy
 	callstd 0x02
 	end
-.globl EventScript_JP_08205902
-EventScript_JP_08205902: @ 0x08205902
+.globl LilycoveCity_CoveLilyMotel_2F_EventScript_Scott
+LilycoveCity_CoveLilyMotel_2F_EventScript_Scott: @ 0x08205902
 	lock
 	faceplayer
 	checkflag 0x01CE
-	goto_if 0x01, EventScript_JP_0820591F
+	goto_if 0x01, LilycoveCity_CoveLilyMotel_2F_EventScript_MetScott
 	loadword 0x00, LilycoveCity_CoveLilyMotel_2F_Text_SnoozingPreferBattles
 	callstd 0x04
 	addvar 0x40D1, 0x0001
 	setflag 0x01CE
 	release
 	end
-EventScript_JP_0820591F: @ 0x0820591F
+LilycoveCity_CoveLilyMotel_2F_EventScript_MetScott: @ 0x0820591F
 	loadword 0x00, LilycoveCity_CoveLilyMotel_2F_Text_ContestsDoTakeStrategy
 	callstd 0x04
 	release

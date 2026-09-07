@@ -5662,7 +5662,7 @@ LilycoveCity_CoveLilyMotel_1F_MapEvents: @ 0x085098A0
 	semantic_map_events 1, 3, 1, 0, LilycoveCity_CoveLilyMotel_1F_ObjectEvents, LilycoveCity_CoveLilyMotel_1F_WarpEvents, LilycoveCity_CoveLilyMotel_1F_CoordEvents, 0
 LilycoveCity_CoveLilyMotel_2F_ObjectEvents: @ 0x085098B4
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x21, 0x00, 4, 6, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_08205888, 0x039D
+	semantic_object_event 0x01, 0x21, 0x00, 4, 6, 0x03, 0x09, 0, 0, 0x0000, 0x0000, LilycoveCity_CoveLilyMotel_2F_EventScript_GameDesigner, 0x039D
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x2E, 0x00, 1, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, LilycoveCity_CoveLilyMotel_2F_EventScript_ImTheGraphicArtist, 0x039D
 	@ ObjectEventTemplate 2
@@ -5674,7 +5674,7 @@ LilycoveCity_CoveLilyMotel_2F_ObjectEvents: @ 0x085098B4
 	@ ObjectEventTemplate 5
 	semantic_object_event 0x06, 0x14, 0x00, 4, 4, 0x03, 0x09, 1, 1, 0x0000, 0x0000, LilycoveCity_CoveLilyMotel_2F_EventScript_SeaBreezeTicklesHeart, 0x039D
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0xDB, 0x00, 1, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08205902, 0x0313
+	semantic_object_event 0x07, 0xDB, 0x00, 1, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, LilycoveCity_CoveLilyMotel_2F_EventScript_Scott, 0x0313
 LilycoveCity_CoveLilyMotel_2F_WarpEvents: @ 0x0850995C
 	@ WarpEvent 0
 	semantic_warp_event 2, 1, 0x00, 0x02, MAP_NUM_LILYCOVE_CITY_COVE_LILY_MOTEL_1F, MAP_GROUP_LILYCOVE_CITY_COVE_LILY_MOTEL_1F
