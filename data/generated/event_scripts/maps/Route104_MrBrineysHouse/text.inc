@@ -93,56 +93,56 @@ Route104_MrBrineysHouse_Text_Peeko: @ 0x082119A3
 gMapScriptDispatch_Route104_PrettyPetalFlowerShop_OnTransition: @ 0x082119B4
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_082119BA
+	.4byte Route104_PrettyPetalFlowerShop_OnTransition
 	.byte 0
-EventScript_JP_082119BA: @ 0x082119BA
+Route104_PrettyPetalFlowerShop_OnTransition: @ 0x082119BA
 	setflag 0x089C
 	checkflag 0x007F
-	goto_if 0x00, EventScript_JP_082119D3
+	goto_if 0x00, Route104_PrettyPetalFlowerShop_EventScript_MoveShopOwner
 	checkflag 0x0869
-	goto_if 0x00, EventScript_JP_082119D3
+	goto_if 0x00, Route104_PrettyPetalFlowerShop_EventScript_MoveShopOwner
 	setflag 0x0001
 	end
-EventScript_JP_082119D3: @ 0x082119D3
+Route104_PrettyPetalFlowerShop_EventScript_MoveShopOwner: @ 0x082119D3
 	setobjectxyperm 0x0001, 0x0004, 0x0006
 	end
-.globl EventScript_JP_082119DB
-EventScript_JP_082119DB: @ 0x082119DB
+.globl Route104_PrettyPetalFlowerShop_EventScript_ShopOwner
+Route104_PrettyPetalFlowerShop_EventScript_ShopOwner: @ 0x082119DB
 	lock
 	faceplayer
 	checkflag 0x0001
-	goto_if 0x01, EventScript_JP_08211A4C
+	goto_if 0x01, Route104_PrettyPetalFlowerShop_EventScript_SellDecorations
 	loadword 0x00, Route104_PrettyPetalFlowerShop_Text_ThisIsPrettyPetalFlowerShop
 	callstd 0x04
 	checkflag 0x007F
-	goto_if 0x01, EventScript_JP_08211A1A
+	goto_if 0x01, Route104_PrettyPetalFlowerShop_EventScript_AlreadyMet
 	setflag 0x007F
 	loadword 0x00, Route104_PrettyPetalFlowerShop_Text_IntroLearnAboutBerries
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_08211A3A
+	call_if 0x01, Route104_PrettyPetalFlowerShop_EventScript_ExplainBerries
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_08211A43
+	call_if 0x01, Route104_PrettyPetalFlowerShop_EventScript_DontExplainBerries
 	release
 	end
-EventScript_JP_08211A1A: @ 0x08211A1A
+Route104_PrettyPetalFlowerShop_EventScript_AlreadyMet: @ 0x08211A1A
 	loadword 0x00, Route104_PrettyPetalFlowerShop_Text_LearnAboutBerries
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_08211A3A
+	call_if 0x01, Route104_PrettyPetalFlowerShop_EventScript_ExplainBerries
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_08211A43
+	call_if 0x01, Route104_PrettyPetalFlowerShop_EventScript_DontExplainBerries
 	release
 	end
-EventScript_JP_08211A3A: @ 0x08211A3A
+Route104_PrettyPetalFlowerShop_EventScript_ExplainBerries: @ 0x08211A3A
 	loadword 0x00, Route104_PrettyPetalFlowerShop_Text_BerriesExplanation
 	callstd 0x04
 	return
-EventScript_JP_08211A43: @ 0x08211A43
+Route104_PrettyPetalFlowerShop_EventScript_DontExplainBerries: @ 0x08211A43
 	loadword 0x00, Route104_PrettyPetalFlowerShop_Text_FlowersBringHappiness
 	callstd 0x04
 	return
-EventScript_JP_08211A4C: @ 0x08211A4C
+Route104_PrettyPetalFlowerShop_EventScript_SellDecorations: @ 0x08211A4C
 	message FieldScriptText_243927
 	waitmessage
 	pokemartdecoration2 0x08211A64
@@ -152,17 +152,17 @@ EventScript_JP_08211A4C: @ 0x08211A4C
 	end
 	.byte 0x00, 0x00, 0x00, 0x13, 0x00, 0x14, 0x00, 0x15, 0x00, 0x16, 0x00, 0x17, 0x00, 0x18, 0x00, 0x00
 	.byte 0x00, 0x6C, 0x02
-.globl EventScript_JP_08211A74
-EventScript_JP_08211A74: @ 0x08211A74
+.globl Route104_PrettyPetalFlowerShop_EventScript_WailmerPailGirl
+Route104_PrettyPetalFlowerShop_EventScript_WailmerPailGirl: @ 0x08211A74
 	lock
 	faceplayer
 	checkflag 0x005E
-	goto_if 0x00, EventScript_JP_08211A89
+	goto_if 0x00, Route104_PrettyPetalFlowerShop_EventScript_GiveWailmerPail
 	loadword 0x00, Route104_PrettyPetalFlowerShop_Text_WailmerPailExplanation
 	callstd 0x04
 	release
 	end
-EventScript_JP_08211A89: @ 0x08211A89
+Route104_PrettyPetalFlowerShop_EventScript_GiveWailmerPail: @ 0x08211A89
 	loadword 0x00, Route104_PrettyPetalFlowerShop_Text_YouCanHaveThis
 	callstd 0x04
 	setorcopyvar 0x8000, 0x010C
@@ -173,13 +173,13 @@ EventScript_JP_08211A89: @ 0x08211A89
 	setflag 0x005E
 	release
 	end
-.globl EventScript_JP_08211AAA
-EventScript_JP_08211AAA: @ 0x08211AAA
+.globl Route104_PrettyPetalFlowerShop_EventScript_RandomBerryGirl
+Route104_PrettyPetalFlowerShop_EventScript_RandomBerryGirl: @ 0x08211AAA
 	lock
 	faceplayer
 	dotimebasedevents
 	checkflag 0x0930
-	goto_if 0x01, EventScript_JP_08211AEA
+	goto_if 0x01, Route104_PrettyPetalFlowerShop_EventScript_AlreadyReceivedBerry
 	loadword 0x00, Route104_PrettyPetalFlowerShop_Text_ImGrowingFlowers
 	callstd 0x04
 	random 0x0008
@@ -194,30 +194,30 @@ EventScript_JP_08211AAA: @ 0x08211AAA
 	callstd 0x04
 	release
 	end
-EventScript_JP_08211AEA: @ 0x08211AEA
+Route104_PrettyPetalFlowerShop_EventScript_AlreadyReceivedBerry: @ 0x08211AEA
 	loadword 0x00, Route104_PrettyPetalFlowerShop_Text_MachineMixesBerries
 	callstd 0x04
 	release
 	end
 	.byte 0x00
-.globl EventScript_JP_08211AF5
-EventScript_JP_08211AF5: @ 0x08211AF5
+.globl Route111_WinstrateFamilysHouse_EventScript_Victor
+Route111_WinstrateFamilysHouse_EventScript_Victor: @ 0x08211AF5
 	lock
 	faceplayer
 	setvar 0x8008, 0x0002
 	loadword 0x00, Route111_WinstrateFamilysHouse_Text_MySonIsStrongerThanYou
 	callstd 0x04
-	goto EventScript_JP_08211B94
+	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
 	.byte 0x02
-.globl EventScript_JP_08211B0A
-EventScript_JP_08211B0A: @ 0x08211B0A
+.globl Route111_WinstrateFamilysHouse_EventScript_Victoria
+Route111_WinstrateFamilysHouse_EventScript_Victoria: @ 0x08211B0A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	setvar 0x8008, 0x0003
 	checkflag 0x0115
-	goto_if 0x01, EventScript_JP_08211B42
+	goto_if 0x01, Route111_WinstrateFamilysHouse_EventScript_ReceivedMachoBrace
 	loadword 0x00, Route111_WinstrateFamilysHouse_Text_LikeYouToHaveMachoBrace
 	callstd 0x04
 	setorcopyvar 0x8000, 0x00B5
@@ -226,44 +226,44 @@ EventScript_JP_08211B0A: @ 0x08211B0A
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x082430E0
 	setflag 0x0115
-	goto EventScript_JP_08211B94
+	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
 	.byte 0x02
-EventScript_JP_08211B42: @ 0x08211B42
+Route111_WinstrateFamilysHouse_EventScript_ReceivedMachoBrace: @ 0x08211B42
 	loadword 0x00, Route111_WinstrateFamilysHouse_Text_PassionateAboutBattles
 	callstd 0x04
-	goto EventScript_JP_08211B94
+	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
 	.byte 0x02
-.globl EventScript_JP_08211B50
-EventScript_JP_08211B50: @ 0x08211B50
+.globl Route111_WinstrateFamilysHouse_EventScript_Vivi
+Route111_WinstrateFamilysHouse_EventScript_Vivi: @ 0x08211B50
 	lock
 	faceplayer
 	setvar 0x8008, 0x0001
 	loadword 0x00, Route111_WinstrateFamilysHouse_Text_StrongerFamilyMembers
 	callstd 0x04
-	goto EventScript_JP_08211B94
+	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
 	.byte 0x02
-.globl EventScript_JP_08211B65
-EventScript_JP_08211B65: @ 0x08211B65
+.globl Route111_WinstrateFamilysHouse_EventScript_Vicky
+Route111_WinstrateFamilysHouse_EventScript_Vicky: @ 0x08211B65
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	setvar 0x8008, 0x0004
 	checkflag 0x0004
-	goto_if 0x01, EventScript_JP_08211B86
+	goto_if 0x01, Route111_WinstrateFamilysHouse_EventScript_AlreadySpokenTo
 	loadword 0x00, Route111_WinstrateFamilysHouse_Text_GrandsonStrong
 	callstd 0x04
 	setflag 0x0004
-	goto EventScript_JP_08211B94
+	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
 	.byte 0x02
-EventScript_JP_08211B86: @ 0x08211B86
+Route111_WinstrateFamilysHouse_EventScript_AlreadySpokenTo: @ 0x08211B86
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, Route111_WinstrateFamilysHouse_Text_GrandsonStrongShort
 	callstd 0x04
-	goto EventScript_JP_08211B94
+	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
 	.byte 0x02
-EventScript_JP_08211B94: @ 0x08211B94
+Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection: @ 0x08211B94
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	closemessage

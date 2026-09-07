@@ -7072,11 +7072,11 @@ Route104_MrBrineysHouse_MapEvents: @ 0x0850C240
 	semantic_map_events 2, 2, 0, 0, Route104_MrBrineysHouse_ObjectEvents, Route104_MrBrineysHouse_WarpEvents, 0, 0
 Route104_PrettyPetalFlowerShop_ObjectEvents: @ 0x0850C254
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x14, 0x00, 0, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_082119DB, 0x0000
+	semantic_object_event 0x01, 0x14, 0x00, 0, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, Route104_PrettyPetalFlowerShop_EventScript_ShopOwner, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x0E, 0x00, 7, 3, 0x03, 0x05, 1, 0, 0x0000, 0x0000, EventScript_JP_08211A74, 0x0000
+	semantic_object_event 0x02, 0x0E, 0x00, 7, 3, 0x03, 0x05, 1, 0, 0x0000, 0x0000, Route104_PrettyPetalFlowerShop_EventScript_WailmerPailGirl, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x08, 0x00, 11, 6, 0x04, 0x02, 2, 2, 0x0000, 0x0000, EventScript_JP_08211AAA, 0x0000
+	semantic_object_event 0x03, 0x08, 0x00, 11, 6, 0x04, 0x02, 2, 2, 0x0000, 0x0000, Route104_PrettyPetalFlowerShop_EventScript_RandomBerryGirl, 0x0000
 Route104_PrettyPetalFlowerShop_WarpEvents: @ 0x0850C29C
 	@ WarpEvent 0
 	semantic_warp_event 2, 8, 0x00, 0x01, MAP_NUM_ROUTE104, MAP_GROUP_ROUTE104
@@ -7087,13 +7087,13 @@ Route104_PrettyPetalFlowerShop_MapEvents: @ 0x0850C2AC
 	semantic_map_events 3, 2, 0, 0, Route104_PrettyPetalFlowerShop_ObjectEvents, Route104_PrettyPetalFlowerShop_WarpEvents, 0, 0
 Route111_WinstrateFamilysHouse_ObjectEvents: @ 0x0850C2C0
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x2F, 0x00, 7, 5, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_08211B50, 0x0000
+	semantic_object_event 0x01, 0x2F, 0x00, 7, 5, 0x03, 0x09, 0, 0, 0x0000, 0x0000, Route111_WinstrateFamilysHouse_EventScript_Vivi, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x13, 0x00, 4, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08211AF5, 0x0000
+	semantic_object_event 0x02, 0x13, 0x00, 4, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, Route111_WinstrateFamilysHouse_EventScript_Victor, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x12, 0x00, 7, 4, 0x03, 0x09, 1, 0, 0x0000, 0x0000, EventScript_JP_08211B0A, 0x0000
+	semantic_object_event 0x03, 0x12, 0x00, 7, 4, 0x03, 0x09, 1, 0, 0x0000, 0x0000, Route111_WinstrateFamilysHouse_EventScript_Victoria, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x16, 0x00, 4, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08211B65, 0x0000
+	semantic_object_event 0x04, 0x16, 0x00, 4, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, Route111_WinstrateFamilysHouse_EventScript_Vicky, 0x0000
 Route111_WinstrateFamilysHouse_WarpEvents: @ 0x0850C320
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x00, MAP_NUM_ROUTE111, MAP_GROUP_ROUTE111
