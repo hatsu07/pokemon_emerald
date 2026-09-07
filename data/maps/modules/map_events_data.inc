@@ -5789,7 +5789,7 @@ LilycoveCity_ContestLobby_ObjectEvents: @ 0x08509C60
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x55, 0x00, 14, 2, 0x03, 0x08, 1, 1, 0x0000, 0x0000, LilycoveCity_ContestLobby_EventScript_ContestReceptionist, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x55, 0x00, 15, 2, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_08206EC6, 0x0000
+	semantic_object_event 0x02, 0x55, 0x00, 15, 2, 0x03, 0x08, 1, 1, 0x0000, 0x0000, LilycoveCity_ContestLobby_EventScript_LinkContestReceptionist, 0x0000
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x41, 0x00, 26, 9, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_082590D2, 0x0000
 	@ ObjectEventTemplate 3
