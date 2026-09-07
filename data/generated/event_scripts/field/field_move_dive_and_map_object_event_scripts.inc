@@ -36,971 +36,971 @@ Route102_EventScript_ItemPotion: @ 0x08256A2F
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256A3C
-EventScript_JP_08256A3C: @ 0x08256A3C
+.globl Route103_EventScript_ItemGuardSpec
+Route103_EventScript_ItemGuardSpec: @ 0x08256A3C
 	setorcopyvar 0x8000, 0x0049
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256A49
-EventScript_JP_08256A49: @ 0x08256A49
+.globl Route103_EventScript_ItemPPUp
+Route103_EventScript_ItemPPUp: @ 0x08256A49
 	setorcopyvar 0x8000, 0x0045
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256A56
-EventScript_JP_08256A56: @ 0x08256A56
+.globl Route104_EventScript_ItemPPUp
+Route104_EventScript_ItemPPUp: @ 0x08256A56
 	setorcopyvar 0x8000, 0x0045
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256A63
-EventScript_JP_08256A63: @ 0x08256A63
+.globl Route104_EventScript_ItemPokeBall
+Route104_EventScript_ItemPokeBall: @ 0x08256A63
 	setorcopyvar 0x8000, 0x0004
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256A70
-EventScript_JP_08256A70: @ 0x08256A70
+.globl Route104_EventScript_ItemXAccuracy
+Route104_EventScript_ItemXAccuracy: @ 0x08256A70
 	setorcopyvar 0x8000, 0x004E
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256A7D
-EventScript_JP_08256A7D: @ 0x08256A7D
+.globl Route104_EventScript_ItemPotion
+Route104_EventScript_ItemPotion: @ 0x08256A7D
 	setorcopyvar 0x8000, 0x000D
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256A8A
-EventScript_JP_08256A8A: @ 0x08256A8A
+.globl Route105_EventScript_ItemIron
+Route105_EventScript_ItemIron: @ 0x08256A8A
 	setorcopyvar 0x8000, 0x0041
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256A97
-EventScript_JP_08256A97: @ 0x08256A97
+.globl Route106_EventScript_ItemProtein
+Route106_EventScript_ItemProtein: @ 0x08256A97
 	setorcopyvar 0x8000, 0x0040
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256AA4
-EventScript_JP_08256AA4: @ 0x08256AA4
+.globl Route108_EventScript_ItemStarPiece
+Route108_EventScript_ItemStarPiece: @ 0x08256AA4
 	setorcopyvar 0x8000, 0x006D
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256AB1
-EventScript_JP_08256AB1: @ 0x08256AB1
+.globl Route109_EventScript_ItemPPUp
+Route109_EventScript_ItemPPUp: @ 0x08256AB1
 	setorcopyvar 0x8000, 0x0045
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256ABE
-EventScript_JP_08256ABE: @ 0x08256ABE
+.globl Route109_EventScript_ItemPotion
+Route109_EventScript_ItemPotion: @ 0x08256ABE
 	setorcopyvar 0x8000, 0x000D
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256ACB
-EventScript_JP_08256ACB: @ 0x08256ACB
+.globl Route110_EventScript_ItemRareCandy
+Route110_EventScript_ItemRareCandy: @ 0x08256ACB
 	setorcopyvar 0x8000, 0x0044
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256AD8
-EventScript_JP_08256AD8: @ 0x08256AD8
+.globl Route110_EventScript_ItemDireHit
+Route110_EventScript_ItemDireHit: @ 0x08256AD8
 	setorcopyvar 0x8000, 0x004A
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256AE5
-EventScript_JP_08256AE5: @ 0x08256AE5
+.globl Route110_EventScript_ItemElixir
+Route110_EventScript_ItemElixir: @ 0x08256AE5
 	setorcopyvar 0x8000, 0x0024
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256AF2
-EventScript_JP_08256AF2: @ 0x08256AF2
+.globl Route111_EventScript_ItemTMSandstorm
+Route111_EventScript_ItemTMSandstorm: @ 0x08256AF2
 	setorcopyvar 0x8000, 0x0145
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256AFF
-EventScript_JP_08256AFF: @ 0x08256AFF
+.globl Route111_EventScript_ItemStardust
+Route111_EventScript_ItemStardust: @ 0x08256AFF
 	setorcopyvar 0x8000, 0x006C
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256B0C
-EventScript_JP_08256B0C: @ 0x08256B0C
+.globl Route111_EventScript_ItemHPUp
+Route111_EventScript_ItemHPUp: @ 0x08256B0C
 	setorcopyvar 0x8000, 0x003F
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256B19
-EventScript_JP_08256B19: @ 0x08256B19
+.globl Route111_EventScript_ItemElixir
+Route111_EventScript_ItemElixir: @ 0x08256B19
 	setorcopyvar 0x8000, 0x0024
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256B26
-EventScript_JP_08256B26: @ 0x08256B26
+.globl Route112_EventScript_ItemNugget
+Route112_EventScript_ItemNugget: @ 0x08256B26
 	setorcopyvar 0x8000, 0x006E
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256B33
-EventScript_JP_08256B33: @ 0x08256B33
+.globl Route113_EventScript_ItemMaxEther
+Route113_EventScript_ItemMaxEther: @ 0x08256B33
 	setorcopyvar 0x8000, 0x0023
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256B40
-EventScript_JP_08256B40: @ 0x08256B40
+.globl Route113_EventScript_ItemSuperRepel
+Route113_EventScript_ItemSuperRepel: @ 0x08256B40
 	setorcopyvar 0x8000, 0x0053
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256B4D
-EventScript_JP_08256B4D: @ 0x08256B4D
+.globl Route113_EventScript_ItemHyperPotion
+Route113_EventScript_ItemHyperPotion: @ 0x08256B4D
 	setorcopyvar 0x8000, 0x0015
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256B5A
-EventScript_JP_08256B5A: @ 0x08256B5A
+.globl Route114_EventScript_ItemRareCandy
+Route114_EventScript_ItemRareCandy: @ 0x08256B5A
 	setorcopyvar 0x8000, 0x0044
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256B67
-EventScript_JP_08256B67: @ 0x08256B67
+.globl Route114_EventScript_ItemProtein
+Route114_EventScript_ItemProtein: @ 0x08256B67
 	setorcopyvar 0x8000, 0x0040
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256B74
-EventScript_JP_08256B74: @ 0x08256B74
+.globl Route114_EventScript_ItemEnergyPowder
+Route114_EventScript_ItemEnergyPowder: @ 0x08256B74
 	setorcopyvar 0x8000, 0x001E
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256B81
-EventScript_JP_08256B81: @ 0x08256B81
+.globl Route115_EventScript_ItemSuperPotion
+Route115_EventScript_ItemSuperPotion: @ 0x08256B81
 	setorcopyvar 0x8000, 0x0016
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256B8E
-EventScript_JP_08256B8E: @ 0x08256B8E
+.globl Route115_EventScript_ItemTMFocusPunch
+Route115_EventScript_ItemTMFocusPunch: @ 0x08256B8E
 	setorcopyvar 0x8000, 0x0121
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256B9B
-EventScript_JP_08256B9B: @ 0x08256B9B
+.globl Route115_EventScript_ItemIron
+Route115_EventScript_ItemIron: @ 0x08256B9B
 	setorcopyvar 0x8000, 0x0041
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256BA8
-EventScript_JP_08256BA8: @ 0x08256BA8
+.globl Route115_EventScript_ItemGreatBall
+Route115_EventScript_ItemGreatBall: @ 0x08256BA8
 	setorcopyvar 0x8000, 0x0003
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256BB5
-EventScript_JP_08256BB5: @ 0x08256BB5
+.globl Route115_EventScript_ItemHealPowder
+Route115_EventScript_ItemHealPowder: @ 0x08256BB5
 	setorcopyvar 0x8000, 0x0020
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256BC2
-EventScript_JP_08256BC2: @ 0x08256BC2
+.globl Route115_EventScript_ItemPPUp
+Route115_EventScript_ItemPPUp: @ 0x08256BC2
 	setorcopyvar 0x8000, 0x0045
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256BCF
-EventScript_JP_08256BCF: @ 0x08256BCF
+.globl Route116_EventScript_ItemXSpecial
+Route116_EventScript_ItemXSpecial: @ 0x08256BCF
 	setorcopyvar 0x8000, 0x004F
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256BDC
-EventScript_JP_08256BDC: @ 0x08256BDC
+.globl Route116_EventScript_ItemEther
+Route116_EventScript_ItemEther: @ 0x08256BDC
 	setorcopyvar 0x8000, 0x0022
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256BE9
-EventScript_JP_08256BE9: @ 0x08256BE9
+.globl Route116_EventScript_ItemRepel
+Route116_EventScript_ItemRepel: @ 0x08256BE9
 	setorcopyvar 0x8000, 0x0056
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256BF6
-EventScript_JP_08256BF6: @ 0x08256BF6
+.globl Route116_EventScript_ItemHPUp
+Route116_EventScript_ItemHPUp: @ 0x08256BF6
 	setorcopyvar 0x8000, 0x003F
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256C03
-EventScript_JP_08256C03: @ 0x08256C03
+.globl Route116_EventScript_ItemPotion
+Route116_EventScript_ItemPotion: @ 0x08256C03
 	setorcopyvar 0x8000, 0x000D
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256C10
-EventScript_JP_08256C10: @ 0x08256C10
+.globl Route117_EventScript_ItemGreatBall
+Route117_EventScript_ItemGreatBall: @ 0x08256C10
 	setorcopyvar 0x8000, 0x0003
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256C1D
-EventScript_JP_08256C1D: @ 0x08256C1D
+.globl Route117_EventScript_ItemRevive
+Route117_EventScript_ItemRevive: @ 0x08256C1D
 	setorcopyvar 0x8000, 0x0018
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256C2A
-EventScript_JP_08256C2A: @ 0x08256C2A
+.globl Route118_EventScript_ItemHyperPotion
+Route118_EventScript_ItemHyperPotion: @ 0x08256C2A
 	setorcopyvar 0x8000, 0x0015
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256C37
-EventScript_JP_08256C37: @ 0x08256C37
+.globl Route119_EventScript_ItemSuperRepel
+Route119_EventScript_ItemSuperRepel: @ 0x08256C37
 	setorcopyvar 0x8000, 0x0053
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256C44
-EventScript_JP_08256C44: @ 0x08256C44
+.globl Route119_EventScript_ItemZinc
+Route119_EventScript_ItemZinc: @ 0x08256C44
 	setorcopyvar 0x8000, 0x0046
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256C51
-EventScript_JP_08256C51: @ 0x08256C51
+.globl Route119_EventScript_ItemElixir
+Route119_EventScript_ItemElixir: @ 0x08256C51
 	setorcopyvar 0x8000, 0x0024
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256C5E
-EventScript_JP_08256C5E: @ 0x08256C5E
+.globl Route119_EventScript_ItemLeafStone
+Route119_EventScript_ItemLeafStone: @ 0x08256C5E
 	setorcopyvar 0x8000, 0x0062
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256C6B
-EventScript_JP_08256C6B: @ 0x08256C6B
+.globl Route119_EventScript_ItemRareCandy
+Route119_EventScript_ItemRareCandy: @ 0x08256C6B
 	setorcopyvar 0x8000, 0x0044
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256C78
-EventScript_JP_08256C78: @ 0x08256C78
+.globl Route119_EventScript_ItemHyperPotion
+Route119_EventScript_ItemHyperPotion: @ 0x08256C78
 	setorcopyvar 0x8000, 0x0015
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256C85
-EventScript_JP_08256C85: @ 0x08256C85
+.globl Route119_EventScript_ItemHyperPotion2
+Route119_EventScript_ItemHyperPotion2: @ 0x08256C85
 	setorcopyvar 0x8000, 0x0015
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256C92
-EventScript_JP_08256C92: @ 0x08256C92
+.globl Route119_EventScript_ItemElixir2
+Route119_EventScript_ItemElixir2: @ 0x08256C92
 	setorcopyvar 0x8000, 0x0024
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256C9F
-EventScript_JP_08256C9F: @ 0x08256C9F
+.globl Route120_EventScript_ItemNugget
+Route120_EventScript_ItemNugget: @ 0x08256C9F
 	setorcopyvar 0x8000, 0x006E
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256CAC
-EventScript_JP_08256CAC: @ 0x08256CAC
+.globl Route120_EventScript_ItemFullHeal
+Route120_EventScript_ItemFullHeal: @ 0x08256CAC
 	setorcopyvar 0x8000, 0x0017
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256CB9
-EventScript_JP_08256CB9: @ 0x08256CB9
+.globl Route120_EventScript_ItemHyperPotion
+Route120_EventScript_ItemHyperPotion: @ 0x08256CB9
 	setorcopyvar 0x8000, 0x0015
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256CC6
-EventScript_JP_08256CC6: @ 0x08256CC6
+.globl Route120_EventScript_ItemNestBall
+Route120_EventScript_ItemNestBall: @ 0x08256CC6
 	setorcopyvar 0x8000, 0x0008
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256CD3
-EventScript_JP_08256CD3: @ 0x08256CD3
+.globl Route120_EventScript_ItemRevive
+Route120_EventScript_ItemRevive: @ 0x08256CD3
 	setorcopyvar 0x8000, 0x0018
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256CE0
-EventScript_JP_08256CE0: @ 0x08256CE0
+.globl Route121_EventScript_ItemCarbos
+Route121_EventScript_ItemCarbos: @ 0x08256CE0
 	setorcopyvar 0x8000, 0x0042
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256CED
-EventScript_JP_08256CED: @ 0x08256CED
+.globl Route121_EventScript_ItemRevive
+Route121_EventScript_ItemRevive: @ 0x08256CED
 	setorcopyvar 0x8000, 0x0018
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256CFA
-EventScript_JP_08256CFA: @ 0x08256CFA
+.globl Route121_EventScript_ItemZinc
+Route121_EventScript_ItemZinc: @ 0x08256CFA
 	setorcopyvar 0x8000, 0x0046
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256D07
-EventScript_JP_08256D07: @ 0x08256D07
+.globl Route123_EventScript_ItemCalcium
+Route123_EventScript_ItemCalcium: @ 0x08256D07
 	setorcopyvar 0x8000, 0x0043
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256D14
-EventScript_JP_08256D14: @ 0x08256D14
+.globl Route123_EventScript_ItemUltraBall
+Route123_EventScript_ItemUltraBall: @ 0x08256D14
 	setorcopyvar 0x8000, 0x0002
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256D21
-EventScript_JP_08256D21: @ 0x08256D21
+.globl Route123_EventScript_ItemElixir
+Route123_EventScript_ItemElixir: @ 0x08256D21
 	setorcopyvar 0x8000, 0x0024
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256D2E
-EventScript_JP_08256D2E: @ 0x08256D2E
+.globl Route123_EventScript_ItemPPUp
+Route123_EventScript_ItemPPUp: @ 0x08256D2E
 	setorcopyvar 0x8000, 0x0045
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256D3B
-EventScript_JP_08256D3B: @ 0x08256D3B
+.globl Route123_EventScript_ItemRevivalHerb
+Route123_EventScript_ItemRevivalHerb: @ 0x08256D3B
 	setorcopyvar 0x8000, 0x0021
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256D48
-EventScript_JP_08256D48: @ 0x08256D48
+.globl Route124_EventScript_ItemRedShard
+Route124_EventScript_ItemRedShard: @ 0x08256D48
 	setorcopyvar 0x8000, 0x0030
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256D55
-EventScript_JP_08256D55: @ 0x08256D55
+.globl Route124_EventScript_ItemBlueShard
+Route124_EventScript_ItemBlueShard: @ 0x08256D55
 	setorcopyvar 0x8000, 0x0031
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256D62
-EventScript_JP_08256D62: @ 0x08256D62
+.globl Route124_EventScript_ItemYellowShard
+Route124_EventScript_ItemYellowShard: @ 0x08256D62
 	setorcopyvar 0x8000, 0x0032
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256D6F
-EventScript_JP_08256D6F: @ 0x08256D6F
+.globl Route125_EventScript_ItemBigPearl
+Route125_EventScript_ItemBigPearl: @ 0x08256D6F
 	setorcopyvar 0x8000, 0x006B
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256D7C
-EventScript_JP_08256D7C: @ 0x08256D7C
+.globl Route126_EventScript_ItemGreenShard
+Route126_EventScript_ItemGreenShard: @ 0x08256D7C
 	setorcopyvar 0x8000, 0x0033
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256D89
-EventScript_JP_08256D89: @ 0x08256D89
+.globl Route127_EventScript_ItemZinc
+Route127_EventScript_ItemZinc: @ 0x08256D89
 	setorcopyvar 0x8000, 0x0046
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256D96
-EventScript_JP_08256D96: @ 0x08256D96
+.globl Route127_EventScript_ItemCarbos
+Route127_EventScript_ItemCarbos: @ 0x08256D96
 	setorcopyvar 0x8000, 0x0042
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256DA3
-EventScript_JP_08256DA3: @ 0x08256DA3
+.globl Route127_EventScript_ItemRareCandy
+Route127_EventScript_ItemRareCandy: @ 0x08256DA3
 	setorcopyvar 0x8000, 0x0044
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256DB0
-EventScript_JP_08256DB0: @ 0x08256DB0
+.globl Route132_EventScript_ItemRareCandy
+Route132_EventScript_ItemRareCandy: @ 0x08256DB0
 	setorcopyvar 0x8000, 0x0044
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256DBD
-EventScript_JP_08256DBD: @ 0x08256DBD
+.globl Route132_EventScript_ItemProtein
+Route132_EventScript_ItemProtein: @ 0x08256DBD
 	setorcopyvar 0x8000, 0x0040
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256DCA
-EventScript_JP_08256DCA: @ 0x08256DCA
+.globl Route133_EventScript_ItemBigPearl
+Route133_EventScript_ItemBigPearl: @ 0x08256DCA
 	setorcopyvar 0x8000, 0x006B
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256DD7
-EventScript_JP_08256DD7: @ 0x08256DD7
+.globl Route133_EventScript_ItemStarPiece
+Route133_EventScript_ItemStarPiece: @ 0x08256DD7
 	setorcopyvar 0x8000, 0x006D
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256DE4
-EventScript_JP_08256DE4: @ 0x08256DE4
+.globl Route133_EventScript_ItemMaxRevive
+Route133_EventScript_ItemMaxRevive: @ 0x08256DE4
 	setorcopyvar 0x8000, 0x0019
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256DF1
-EventScript_JP_08256DF1: @ 0x08256DF1
+.globl Route134_EventScript_ItemCarbos
+Route134_EventScript_ItemCarbos: @ 0x08256DF1
 	setorcopyvar 0x8000, 0x0042
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256DFE
-EventScript_JP_08256DFE: @ 0x08256DFE
+.globl Route134_EventScript_ItemStarPiece
+Route134_EventScript_ItemStarPiece: @ 0x08256DFE
 	setorcopyvar 0x8000, 0x006D
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256E0B
-EventScript_JP_08256E0B: @ 0x08256E0B
+.globl PetalburgCity_EventScript_ItemMaxRevive
+PetalburgCity_EventScript_ItemMaxRevive: @ 0x08256E0B
 	setorcopyvar 0x8000, 0x0019
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256E18
-EventScript_JP_08256E18: @ 0x08256E18
+.globl PetalburgCity_EventScript_ItemEther
+PetalburgCity_EventScript_ItemEther: @ 0x08256E18
 	setorcopyvar 0x8000, 0x0022
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256E25
-EventScript_JP_08256E25: @ 0x08256E25
+.globl MauvilleCity_EventScript_ItemXSpeed
+MauvilleCity_EventScript_ItemXSpeed: @ 0x08256E25
 	setorcopyvar 0x8000, 0x004D
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256E32
-EventScript_JP_08256E32: @ 0x08256E32
+.globl RustboroCity_EventScript_ItemXDefend
+RustboroCity_EventScript_ItemXDefend: @ 0x08256E32
 	setorcopyvar 0x8000, 0x004C
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256E3F
-EventScript_JP_08256E3F: @ 0x08256E3F
+.globl LilycoveCity_EventScript_ItemMaxRepel
+LilycoveCity_EventScript_ItemMaxRepel: @ 0x08256E3F
 	setorcopyvar 0x8000, 0x0054
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256E4C
-EventScript_JP_08256E4C: @ 0x08256E4C
+.globl MossdeepCity_EventScript_ItemNetBall
+MossdeepCity_EventScript_ItemNetBall: @ 0x08256E4C
 	setorcopyvar 0x8000, 0x0006
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256E59
-EventScript_JP_08256E59: @ 0x08256E59
+.globl PetalburgWoods_EventScript_ItemXAttack
+PetalburgWoods_EventScript_ItemXAttack: @ 0x08256E59
 	setorcopyvar 0x8000, 0x004B
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256E66
-EventScript_JP_08256E66: @ 0x08256E66
+.globl PetalburgWoods_EventScript_ItemGreatBall
+PetalburgWoods_EventScript_ItemGreatBall: @ 0x08256E66
 	setorcopyvar 0x8000, 0x0003
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256E73
-EventScript_JP_08256E73: @ 0x08256E73
+.globl PetalburgWoods_EventScript_ItemEther
+PetalburgWoods_EventScript_ItemEther: @ 0x08256E73
 	setorcopyvar 0x8000, 0x0022
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256E80
-EventScript_JP_08256E80: @ 0x08256E80
+.globl PetalburgWoods_EventScript_ItemParalyzeHeal
+PetalburgWoods_EventScript_ItemParalyzeHeal: @ 0x08256E80
 	setorcopyvar 0x8000, 0x0012
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256E8D
-EventScript_JP_08256E8D: @ 0x08256E8D
+.globl RusturfTunnel_EventScript_ItemPokeBall
+RusturfTunnel_EventScript_ItemPokeBall: @ 0x08256E8D
 	setorcopyvar 0x8000, 0x0004
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256E9A
-EventScript_JP_08256E9A: @ 0x08256E9A
+.globl RusturfTunnel_EventScript_ItemMaxEther
+RusturfTunnel_EventScript_ItemMaxEther: @ 0x08256E9A
 	setorcopyvar 0x8000, 0x0023
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256EA7
-EventScript_JP_08256EA7: @ 0x08256EA7
+.globl GraniteCave_1F_EventScript_ItemEscapeRope
+GraniteCave_1F_EventScript_ItemEscapeRope: @ 0x08256EA7
 	setorcopyvar 0x8000, 0x0055
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256EB4
-EventScript_JP_08256EB4: @ 0x08256EB4
+.globl GraniteCave_B1F_EventScript_ItemPokeBall
+GraniteCave_B1F_EventScript_ItemPokeBall: @ 0x08256EB4
 	setorcopyvar 0x8000, 0x0004
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256EC1
-EventScript_JP_08256EC1: @ 0x08256EC1
+.globl GraniteCave_B2F_EventScript_ItemRepel
+GraniteCave_B2F_EventScript_ItemRepel: @ 0x08256EC1
 	setorcopyvar 0x8000, 0x0056
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256ECE
-EventScript_JP_08256ECE: @ 0x08256ECE
+.globl GraniteCave_B2F_EventScript_ItemRareCandy
+GraniteCave_B2F_EventScript_ItemRareCandy: @ 0x08256ECE
 	setorcopyvar 0x8000, 0x0044
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256EDB
-EventScript_JP_08256EDB: @ 0x08256EDB
+.globl JaggedPass_EventScript_ItemBurnHeal
+JaggedPass_EventScript_ItemBurnHeal: @ 0x08256EDB
 	setorcopyvar 0x8000, 0x000F
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256EE8
-EventScript_JP_08256EE8: @ 0x08256EE8
+.globl FieryPath_EventScript_ItemFireStone
+FieryPath_EventScript_ItemFireStone: @ 0x08256EE8
 	setorcopyvar 0x8000, 0x005F
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256EF5
-EventScript_JP_08256EF5: @ 0x08256EF5
+.globl FieryPath_EventScript_ItemTMToxic
+FieryPath_EventScript_ItemTMToxic: @ 0x08256EF5
 	setorcopyvar 0x8000, 0x0126
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256F02
-EventScript_JP_08256F02: @ 0x08256F02
+.globl MeteorFalls_1F_1R_EventScript_ItemTMIronTail
+MeteorFalls_1F_1R_EventScript_ItemTMIronTail: @ 0x08256F02
 	setorcopyvar 0x8000, 0x0137
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256F0F
-EventScript_JP_08256F0F: @ 0x08256F0F
+.globl MeteorFalls_1F_1R_EventScript_ItemFullHeal
+MeteorFalls_1F_1R_EventScript_ItemFullHeal: @ 0x08256F0F
 	setorcopyvar 0x8000, 0x0017
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256F1C
-EventScript_JP_08256F1C: @ 0x08256F1C
+.globl MeteorFalls_1F_1R_EventScript_ItemMoonStone
+MeteorFalls_1F_1R_EventScript_ItemMoonStone: @ 0x08256F1C
 	setorcopyvar 0x8000, 0x005E
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256F29
-EventScript_JP_08256F29: @ 0x08256F29
+.globl MeteorFalls_1F_1R_EventScript_ItemPPUP
+MeteorFalls_1F_1R_EventScript_ItemPPUP: @ 0x08256F29
 	setorcopyvar 0x8000, 0x0045
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256F36
-EventScript_JP_08256F36: @ 0x08256F36
+.globl MeteorFalls_B1F_2R_EventScript_ItemTMDragonClaw
+MeteorFalls_B1F_2R_EventScript_ItemTMDragonClaw: @ 0x08256F36
 	setorcopyvar 0x8000, 0x0122
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256F43
-EventScript_JP_08256F43: @ 0x08256F43
+.globl NewMauville_Inside_EventScript_ItemUltraBall
+NewMauville_Inside_EventScript_ItemUltraBall: @ 0x08256F43
 	setorcopyvar 0x8000, 0x0002
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256F50
-EventScript_JP_08256F50: @ 0x08256F50
+.globl NewMauville_Inside_EventScript_ItemEscapeRope
+NewMauville_Inside_EventScript_ItemEscapeRope: @ 0x08256F50
 	setorcopyvar 0x8000, 0x0055
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256F5D
-EventScript_JP_08256F5D: @ 0x08256F5D
+.globl NewMauville_Inside_EventScript_ItemThunderStone
+NewMauville_Inside_EventScript_ItemThunderStone: @ 0x08256F5D
 	setorcopyvar 0x8000, 0x0060
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256F6A
-EventScript_JP_08256F6A: @ 0x08256F6A
+.globl NewMauville_Inside_EventScript_ItemFullHeal
+NewMauville_Inside_EventScript_ItemFullHeal: @ 0x08256F6A
 	setorcopyvar 0x8000, 0x0017
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256F77
-EventScript_JP_08256F77: @ 0x08256F77
+.globl NewMauville_Inside_EventScript_ItemParalyzeHeal
+NewMauville_Inside_EventScript_ItemParalyzeHeal: @ 0x08256F77
 	setorcopyvar 0x8000, 0x0012
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256F84
-EventScript_JP_08256F84: @ 0x08256F84
+.globl AbandonedShip_Rooms_1F_EventScript_ItemHarborMail
+AbandonedShip_Rooms_1F_EventScript_ItemHarborMail: @ 0x08256F84
 	setorcopyvar 0x8000, 0x007A
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256F91
-EventScript_JP_08256F91: @ 0x08256F91
+.globl AbandonedShip_Rooms_B1F_EventScript_ItemEscapeRope
+AbandonedShip_Rooms_B1F_EventScript_ItemEscapeRope: @ 0x08256F91
 	setorcopyvar 0x8000, 0x0055
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256F9E
-EventScript_JP_08256F9E: @ 0x08256F9E
+.globl AbandonedShip_Rooms2_B1F_EventScript_ItemDiveBall
+AbandonedShip_Rooms2_B1F_EventScript_ItemDiveBall: @ 0x08256F9E
 	setorcopyvar 0x8000, 0x0007
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256FAB
-EventScript_JP_08256FAB: @ 0x08256FAB
+.globl AbandonedShip_Room_B1F_EventScript_ItemTMIceBeam
+AbandonedShip_Room_B1F_EventScript_ItemTMIceBeam: @ 0x08256FAB
 	setorcopyvar 0x8000, 0x012D
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256FB8
-EventScript_JP_08256FB8: @ 0x08256FB8
+.globl AbandonedShip_Rooms2_1F_EventScript_ItemRevive
+AbandonedShip_Rooms2_1F_EventScript_ItemRevive: @ 0x08256FB8
 	setorcopyvar 0x8000, 0x0018
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256FC5
-EventScript_JP_08256FC5: @ 0x08256FC5
+.globl AbandonedShip_CaptainsOffice_EventScript_ItemStorageKey
+AbandonedShip_CaptainsOffice_EventScript_ItemStorageKey: @ 0x08256FC5
 	setorcopyvar 0x8000, 0x011D
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256FD2
-EventScript_JP_08256FD2: @ 0x08256FD2
+.globl AbandonedShip_HiddenFloorRooms_EventScript_ItemLuxuryBall
+AbandonedShip_HiddenFloorRooms_EventScript_ItemLuxuryBall: @ 0x08256FD2
 	setorcopyvar 0x8000, 0x000B
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256FDF
-EventScript_JP_08256FDF: @ 0x08256FDF
+.globl AbandonedShip_HiddenFloorRooms_EventScript_ItemScanner
+AbandonedShip_HiddenFloorRooms_EventScript_ItemScanner: @ 0x08256FDF
 	setorcopyvar 0x8000, 0x0116
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256FEC
-EventScript_JP_08256FEC: @ 0x08256FEC
+.globl AbandonedShip_HiddenFloorRooms_EventScript_ItemWaterStone
+AbandonedShip_HiddenFloorRooms_EventScript_ItemWaterStone: @ 0x08256FEC
 	setorcopyvar 0x8000, 0x0061
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08256FF9
-EventScript_JP_08256FF9: @ 0x08256FF9
+.globl AbandonedShip_HiddenFloorRooms_EventScript_ItemTMRainDance
+AbandonedShip_HiddenFloorRooms_EventScript_ItemTMRainDance: @ 0x08256FF9
 	setorcopyvar 0x8000, 0x0132
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257006
-EventScript_JP_08257006: @ 0x08257006
+.globl ScorchedSlab_EventScript_ItemTMSunnyDay
+ScorchedSlab_EventScript_ItemTMSunnyDay: @ 0x08257006
 	setorcopyvar 0x8000, 0x012B
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257013
-EventScript_JP_08257013: @ 0x08257013
+.globl SafariZone_Northwest_EventScript_ItemTMSolarBeam
+SafariZone_Northwest_EventScript_ItemTMSolarBeam: @ 0x08257013
 	setorcopyvar 0x8000, 0x0136
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257020
-EventScript_JP_08257020: @ 0x08257020
+.globl SafariZone_North_EventScript_ItemCalcium
+SafariZone_North_EventScript_ItemCalcium: @ 0x08257020
 	setorcopyvar 0x8000, 0x0043
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_0825702D
-EventScript_JP_0825702D: @ 0x0825702D
+.globl SafariZone_Southwest_EventScript_ItemMaxRevive
+SafariZone_Southwest_EventScript_ItemMaxRevive: @ 0x0825702D
 	setorcopyvar 0x8000, 0x0019
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_0825703A
-EventScript_JP_0825703A: @ 0x0825703A
+.globl SafariZone_Northeast_EventScript_ItemNugget
+SafariZone_Northeast_EventScript_ItemNugget: @ 0x0825703A
 	setorcopyvar 0x8000, 0x006E
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257047
-EventScript_JP_08257047: @ 0x08257047
+.globl SafariZone_Southeast_EventScript_ItemBigPearl
+SafariZone_Southeast_EventScript_ItemBigPearl: @ 0x08257047
 	setorcopyvar 0x8000, 0x006B
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257054
-EventScript_JP_08257054: @ 0x08257054
+.globl MtPyre_2F_EventScript_ItemUltraBall
+MtPyre_2F_EventScript_ItemUltraBall: @ 0x08257054
 	setorcopyvar 0x8000, 0x0002
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257061
-EventScript_JP_08257061: @ 0x08257061
+.globl MtPyre_3F_EventScript_ItemSuperRepel
+MtPyre_3F_EventScript_ItemSuperRepel: @ 0x08257061
 	setorcopyvar 0x8000, 0x0053
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_0825706E
-EventScript_JP_0825706E: @ 0x0825706E
+.globl MtPyre_4F_EventScript_ItemSeaIncense
+MtPyre_4F_EventScript_ItemSeaIncense: @ 0x0825706E
 	setorcopyvar 0x8000, 0x00DC
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_0825707B
-EventScript_JP_0825707B: @ 0x0825707B
+.globl MtPyre_5F_EventScript_ItemLaxIncense
+MtPyre_5F_EventScript_ItemLaxIncense: @ 0x0825707B
 	setorcopyvar 0x8000, 0x00DD
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257088
-EventScript_JP_08257088: @ 0x08257088
+.globl MtPyre_6F_EventScript_ItemTMShadowBall
+MtPyre_6F_EventScript_ItemTMShadowBall: @ 0x08257088
 	setorcopyvar 0x8000, 0x013E
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257095
-EventScript_JP_08257095: @ 0x08257095
+.globl MtPyre_Exterior_EventScript_ItemMaxPotion
+MtPyre_Exterior_EventScript_ItemMaxPotion: @ 0x08257095
 	setorcopyvar 0x8000, 0x0014
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_082570A2
-EventScript_JP_082570A2: @ 0x082570A2
+.globl MtPyre_Exterior_EventScript_ItemTMSkillSwap
+MtPyre_Exterior_EventScript_ItemTMSkillSwap: @ 0x082570A2
 	setorcopyvar 0x8000, 0x0150
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_082570AF
-EventScript_JP_082570AF: @ 0x082570AF
+.globl AquaHideout_B1F_EventScript_ItemMasterBall
+AquaHideout_B1F_EventScript_ItemMasterBall: @ 0x082570AF
 	setorcopyvar 0x8000, 0x0001
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_082570BC
-EventScript_JP_082570BC: @ 0x082570BC
+.globl AquaHideout_B1F_EventScript_ItemNugget
+AquaHideout_B1F_EventScript_ItemNugget: @ 0x082570BC
 	setorcopyvar 0x8000, 0x006E
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_082570C9
-EventScript_JP_082570C9: @ 0x082570C9
+.globl AquaHideout_B1F_EventScript_ItemMaxElixir
+AquaHideout_B1F_EventScript_ItemMaxElixir: @ 0x082570C9
 	setorcopyvar 0x8000, 0x0025
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_082570D6
-EventScript_JP_082570D6: @ 0x082570D6
+.globl AquaHideout_B2F_EventScript_ItemNestBall
+AquaHideout_B2F_EventScript_ItemNestBall: @ 0x082570D6
 	setorcopyvar 0x8000, 0x0008
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
 	.byte 0x1A, 0x00, 0x80, 0x01, 0x00, 0x1A, 0x01, 0x80, 0x01, 0x00, 0x09, 0x01, 0x02
-.globl EventScript_JP_082570F0
-EventScript_JP_082570F0: @ 0x082570F0
+.globl Route119_EventScript_ItemNugget
+Route119_EventScript_ItemNugget: @ 0x082570F0
 	setorcopyvar 0x8000, 0x006E
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
 	.byte 0x1A, 0x00, 0x80, 0x25, 0x00, 0x1A, 0x01, 0x80, 0x01, 0x00, 0x09, 0x01, 0x02, 0x1A, 0x00, 0x80
 	.byte 0x08, 0x00, 0x1A, 0x01, 0x80, 0x01, 0x00, 0x09, 0x01, 0x02
-.globl EventScript_JP_08257117
-EventScript_JP_08257117: @ 0x08257117
+.globl ShoalCave_LowTideEntranceRoom_EventScript_ItemBigPearl
+ShoalCave_LowTideEntranceRoom_EventScript_ItemBigPearl: @ 0x08257117
 	setorcopyvar 0x8000, 0x006B
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257124
-EventScript_JP_08257124: @ 0x08257124
+.globl ShoalCave_LowTideInnerRoom_EventScript_ItemRareCandy
+ShoalCave_LowTideInnerRoom_EventScript_ItemRareCandy: @ 0x08257124
 	setorcopyvar 0x8000, 0x0044
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257131
-EventScript_JP_08257131: @ 0x08257131
+.globl ShoalCave_LowTideStairsRoom_EventScript_ItemIceHeal
+ShoalCave_LowTideStairsRoom_EventScript_ItemIceHeal: @ 0x08257131
 	setorcopyvar 0x8000, 0x0010
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_0825713E
-EventScript_JP_0825713E: @ 0x0825713E
+.globl ShoalCave_LowTideIceRoom_EventScript_ItemTMHail
+ShoalCave_LowTideIceRoom_EventScript_ItemTMHail: @ 0x0825713E
 	setorcopyvar 0x8000, 0x0127
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_0825714B
-EventScript_JP_0825714B: @ 0x0825714B
+.globl ShoalCave_LowTideIceRoom_EventScript_ItemNeverMeltIce
+ShoalCave_LowTideIceRoom_EventScript_ItemNeverMeltIce: @ 0x0825714B
 	setorcopyvar 0x8000, 0x00D4
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257158
-EventScript_JP_08257158: @ 0x08257158
+.globl SeafloorCavern_Room9_EventScript_ItemTMEarthquake
+SeafloorCavern_Room9_EventScript_ItemTMEarthquake: @ 0x08257158
 	setorcopyvar 0x8000, 0x013A
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257165
-EventScript_JP_08257165: @ 0x08257165
+.globl Route110_TrickHousePuzzle1_EventScript_ItemOrangeMail
+Route110_TrickHousePuzzle1_EventScript_ItemOrangeMail: @ 0x08257165
 	setorcopyvar 0x8000, 0x0079
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257172
-EventScript_JP_08257172: @ 0x08257172
+.globl Route110_TrickHousePuzzle2_EventScript_ItemHarborMail
+Route110_TrickHousePuzzle2_EventScript_ItemHarborMail: @ 0x08257172
 	setorcopyvar 0x8000, 0x007A
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_0825717F
-EventScript_JP_0825717F: @ 0x0825717F
+.globl Route110_TrickHousePuzzle2_EventScript_ItemWaveMail
+Route110_TrickHousePuzzle2_EventScript_ItemWaveMail: @ 0x0825717F
 	setorcopyvar 0x8000, 0x007E
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_0825718C
-EventScript_JP_0825718C: @ 0x0825718C
+.globl Route110_TrickHousePuzzle3_EventScript_ItemShadowMail
+Route110_TrickHousePuzzle3_EventScript_ItemShadowMail: @ 0x0825718C
 	setorcopyvar 0x8000, 0x0080
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257199
-EventScript_JP_08257199: @ 0x08257199
+.globl Route110_TrickHousePuzzle3_EventScript_ItemWoodMail
+Route110_TrickHousePuzzle3_EventScript_ItemWoodMail: @ 0x08257199
 	setorcopyvar 0x8000, 0x007D
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_082571A6
-EventScript_JP_082571A6: @ 0x082571A6
+.globl Route110_TrickHousePuzzle4_EventScript_ItemMechMail
+Route110_TrickHousePuzzle4_EventScript_ItemMechMail: @ 0x082571A6
 	setorcopyvar 0x8000, 0x007C
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_082571B3
-EventScript_JP_082571B3: @ 0x082571B3
+.globl Route110_TrickHousePuzzle6_EventScript_ItemGlitterMail
+Route110_TrickHousePuzzle6_EventScript_ItemGlitterMail: @ 0x082571B3
 	setorcopyvar 0x8000, 0x007B
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_082571C0
-EventScript_JP_082571C0: @ 0x082571C0
+.globl Route110_TrickHousePuzzle7_EventScript_ItemTropicMail
+Route110_TrickHousePuzzle7_EventScript_ItemTropicMail: @ 0x082571C0
 	setorcopyvar 0x8000, 0x0081
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_082571CD
-EventScript_JP_082571CD: @ 0x082571CD
+.globl Route110_TrickHousePuzzle8_EventScript_ItemBeadMail
+Route110_TrickHousePuzzle8_EventScript_ItemBeadMail: @ 0x082571CD
 	setorcopyvar 0x8000, 0x007F
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_082571DA
-EventScript_JP_082571DA: @ 0x082571DA
+.globl VictoryRoad_1F_EventScript_ItemMaxElixir
+VictoryRoad_1F_EventScript_ItemMaxElixir: @ 0x082571DA
 	setorcopyvar 0x8000, 0x0025
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_082571E7
-EventScript_JP_082571E7: @ 0x082571E7
+.globl VictoryRoad_1F_EventScript_ItemPPUp
+VictoryRoad_1F_EventScript_ItemPPUp: @ 0x082571E7
 	setorcopyvar 0x8000, 0x0045
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_082571F4
-EventScript_JP_082571F4: @ 0x082571F4
+.globl VictoryRoad_B1F_EventScript_ItemTMPsychic
+VictoryRoad_B1F_EventScript_ItemTMPsychic: @ 0x082571F4
 	setorcopyvar 0x8000, 0x013D
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257201
-EventScript_JP_08257201: @ 0x08257201
+.globl VictoryRoad_B1F_EventScript_ItemFullRestore
+VictoryRoad_B1F_EventScript_ItemFullRestore: @ 0x08257201
 	setorcopyvar 0x8000, 0x0013
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_0825720E
-EventScript_JP_0825720E: @ 0x0825720E
+.globl VictoryRoad_B2F_EventScript_ItemFullHeal
+VictoryRoad_B2F_EventScript_ItemFullHeal: @ 0x0825720E
 	setorcopyvar 0x8000, 0x0017
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_0825721B
-EventScript_JP_0825721B: @ 0x0825721B
+.globl ArtisanCave_B1F_EventScript_ItemHPUp
+ArtisanCave_B1F_EventScript_ItemHPUp: @ 0x0825721B
 	setorcopyvar 0x8000, 0x003F
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257228
-EventScript_JP_08257228: @ 0x08257228
+.globl ArtisanCave_1F_EventScript_ItemCarbos
+ArtisanCave_1F_EventScript_ItemCarbos: @ 0x08257228
 	setorcopyvar 0x8000, 0x0042
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257235
-EventScript_JP_08257235: @ 0x08257235
+.globl MagmaHideout_1F_EventScript_ItemRareCandy
+MagmaHideout_1F_EventScript_ItemRareCandy: @ 0x08257235
 	setorcopyvar 0x8000, 0x0044
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257242
-EventScript_JP_08257242: @ 0x08257242
+.globl MagmaHideout_2F_2R_EventScript_ItemMaxElixir
+MagmaHideout_2F_2R_EventScript_ItemMaxElixir: @ 0x08257242
 	setorcopyvar 0x8000, 0x0025
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_0825724F
-EventScript_JP_0825724F: @ 0x0825724F
+.globl MagmaHideout_2F_2R_EventScript_ItemFullRestore
+MagmaHideout_2F_2R_EventScript_ItemFullRestore: @ 0x0825724F
 	setorcopyvar 0x8000, 0x0013
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_0825725C
-EventScript_JP_0825725C: @ 0x0825725C
+.globl MagmaHideout_3F_1R_EventScript_ItemNugget
+MagmaHideout_3F_1R_EventScript_ItemNugget: @ 0x0825725C
 	setorcopyvar 0x8000, 0x006E
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257269
-EventScript_JP_08257269: @ 0x08257269
+.globl MagmaHideout_3F_2R_EventScript_ItemPPMax
+MagmaHideout_3F_2R_EventScript_ItemPPMax: @ 0x08257269
 	setorcopyvar 0x8000, 0x0047
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257276
-EventScript_JP_08257276: @ 0x08257276
+.globl MagmaHideout_4F_EventScript_ItemMaxRevive
+MagmaHideout_4F_EventScript_ItemMaxRevive: @ 0x08257276
 	setorcopyvar 0x8000, 0x0019
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01
 	end
-.globl EventScript_JP_08257283
-EventScript_JP_08257283: @ 0x08257283
+.globl MagmaHideout_3F_3R_EventScript_ItemEscapeRope
+MagmaHideout_3F_3R_EventScript_ItemEscapeRope: @ 0x08257283
 	setorcopyvar 0x8000, 0x0055
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x01

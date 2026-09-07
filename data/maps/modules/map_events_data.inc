@@ -10,9 +10,9 @@ PetalburgCity_ObjectEvents: @ 0x084FE6DC
 	@ ObjectEventTemplate 4
 	semantic_object_event 0x05, 0x19, 0x00, 15, 10, 0x03, 0x07, 0, 0, 0x0000, 0x0000, 0, 0x033E
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x3B, 0x00, 19, 2, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256E0B, 0x040F
+	semantic_object_event 0x06, 0x3B, 0x00, 19, 2, 0x03, 0x01, 0, 0, 0x0000, 0x0000, PetalburgCity_EventScript_ItemMaxRevive, 0x040F
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x3B, 0x00, 3, 28, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256E18, 0x0410
+	semantic_object_event 0x07, 0x3B, 0x00, 3, 28, 0x03, 0x01, 0, 0, 0x0000, 0x0000, PetalburgCity_EventScript_ItemEther, 0x0410
 	@ ObjectEventTemplate 7
 	semantic_object_event 0x08, 0x09, 0x00, 12, 15, 0x03, 0x01, 0, 0, 0x0000, 0x0000, PetalburgCity_EventScript_GymBoy, 0x0000
 	@ ObjectEventTemplate 8
@@ -212,7 +212,7 @@ MauvilleCity_ObjectEvents: @ 0x084FED38
 	@ ObjectEventTemplate 7
 	semantic_object_event 0x08, 0x7F, 0x00, 29, 9, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_081DDD73, 0x0390
 	@ ObjectEventTemplate 8
-	semantic_object_event 0x09, 0x3B, 0x00, 28, 19, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256E25, 0x045C
+	semantic_object_event 0x09, 0x3B, 0x00, 28, 19, 0x03, 0x01, 1, 1, 0x0000, 0x0000, MauvilleCity_EventScript_ItemXSpeed, 0x045C
 	@ ObjectEventTemplate 9
 	semantic_object_event 0x0A, 0x11, 0x00, 13, 7, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_0827689A, 0x0000
 	@ ObjectEventTemplate 10
@@ -276,7 +276,7 @@ RustboroCity_ObjectEvents: @ 0x084FEEEC
 	@ ObjectEventTemplate 10
 	semantic_object_event 0x0B, 0x74, 0x00, 13, 34, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081DE8B7, 0x0000
 	@ ObjectEventTemplate 11
-	semantic_object_event 0x0C, 0x3B, 0x00, 36, 51, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256E32, 0x0411
+	semantic_object_event 0x0C, 0x3B, 0x00, 36, 51, 0x03, 0x01, 0, 0, 0x0000, 0x0000, RustboroCity_EventScript_ItemXDefend, 0x0411
 	@ ObjectEventTemplate 12
 	semantic_object_event 0x0D, 0x41, 0x00, 19, 27, 0x03, 0x08, 0, 1, 0x0000, 0x0000, EventScript_JP_081DE987, 0x0000
 	@ ObjectEventTemplate 13
@@ -449,7 +449,7 @@ LilycoveCity_ObjectEvents: @ 0x084FF3F4
 	@ ObjectEventTemplate 9
 	semantic_object_event 0x0A, 0x75, 0x00, 73, 15, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081E03B2, 0x0354
 	@ ObjectEventTemplate 10
-	semantic_object_event 0x0B, 0x3B, 0x00, 61, 36, 0x05, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256E3F, 0x0412
+	semantic_object_event 0x0B, 0x3B, 0x00, 61, 36, 0x05, 0x01, 0, 0, 0x0000, 0x0000, LilycoveCity_EventScript_ItemMaxRepel, 0x0412
 	@ ObjectEventTemplate 11
 	semantic_object_event 0x0C, 0x75, 0x00, 43, 18, 0x03, 0x05, 1, 0, 0x0000, 0x0000, EventScript_JP_081E040A, 0x0354
 	@ ObjectEventTemplate 12
@@ -543,7 +543,7 @@ MossdeepCity_ObjectEvents: @ 0x084FF724
 	@ ObjectEventTemplate 4
 	semantic_object_event 0x05, 0x08, 0x00, 45, 18, 0x07, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081E15D1, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x3B, 0x00, 62, 35, 0x05, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256E4C, 0x0413
+	semantic_object_event 0x06, 0x3B, 0x00, 62, 35, 0x05, 0x01, 0, 0, 0x0000, 0x0000, MossdeepCity_EventScript_ItemNetBall, 0x0413
 	@ ObjectEventTemplate 6
 	semantic_object_event 0x07, 0x13, 0x00, 55, 5, 0x07, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_081E16DF, 0x0000
 	@ ObjectEventTemplate 7
@@ -1146,7 +1146,7 @@ Route103_ObjectEvents: @ 0x085007E8
 	@ ObjectEventTemplate 11
 	semantic_object_event 0x0C, 0x19, 0x00, 56, 13, 0x03, 0x0A, 0, 0, 0x0001, 0x0005, Route103_EventScript_Miguel, 0x0000
 	@ ObjectEventTemplate 12
-	semantic_object_event 0x0D, 0x3B, 0x00, 50, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256A3C, 0x045A
+	semantic_object_event 0x0D, 0x3B, 0x00, 50, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route103_EventScript_ItemGuardSpec, 0x045A
 	@ ObjectEventTemplate 13
 	semantic_object_event 0x0E, 0x52, 0x00, 67, 7, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_CutTree, 0x0012
 	@ ObjectEventTemplate 14
@@ -1160,7 +1160,7 @@ Route103_ObjectEvents: @ 0x085007E8
 	@ ObjectEventTemplate 18
 	semantic_object_event 0x13, 0x2A, 0x00, 36, 13, 0x01, 0x19, 1, 3, 0x0001, 0x0005, Route103_EventScript_Pete, 0x0000
 	@ ObjectEventTemplate 19
-	semantic_object_event 0x14, 0x3B, 0x00, 64, 7, 0x00, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256A49, 0x0471
+	semantic_object_event 0x14, 0x3B, 0x00, 64, 7, 0x00, 0x01, 1, 1, 0x0000, 0x0000, Route103_EventScript_ItemPPUp, 0x0471
 Route103_WarpEvents: @ 0x085009C8
 	@ WarpEvent 0
 	semantic_warp_event 45, 6, 0x00, 0x00, MAP_NUM_ALTERING_CAVE, MAP_GROUP_ALTERING_CAVE
@@ -1212,7 +1212,7 @@ Route104_ObjectEvents: @ 0x085009F0
 	@ ObjectEventTemplate 19
 	semantic_object_event 0x14, 0x3C, 0x00, 3, 25, 0x03, 0x0C, 0, 0, 0x0000, 0x004C, BerryTreeScript, 0x0000
 	@ ObjectEventTemplate 20
-	semantic_object_event 0x15, 0x3B, 0x00, 39, 15, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256A56, 0x03EA
+	semantic_object_event 0x15, 0x3B, 0x00, 39, 15, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route104_EventScript_ItemPPUp, 0x03EA
 	@ ObjectEventTemplate 21
 	semantic_object_event 0x16, 0x22, 0x00, 8, 19, 0x03, 0x05, 1, 0, 0x0000, 0x0000, Route104_EventScript_WhiteHerbFlorist, 0x038A
 	@ ObjectEventTemplate 22
@@ -1224,15 +1224,15 @@ Route104_ObjectEvents: @ 0x085009F0
 	@ ObjectEventTemplate 25
 	semantic_object_event 0x1A, 0x14, 0x00, 11, 44, 0x03, 0x10, 0, 0, 0x0001, 0x0003, Route104_EventScript_Cindy, 0x0000
 	@ ObjectEventTemplate 26
-	semantic_object_event 0x1B, 0x3B, 0x00, 29, 53, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256A63, 0x0421
+	semantic_object_event 0x1B, 0x3B, 0x00, 29, 53, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route104_EventScript_ItemPokeBall, 0x0421
 	@ ObjectEventTemplate 27
 	semantic_object_event 0x1C, 0x23, 0x00, 18, 67, 0x03, 0x2E, 5, 6, 0x0001, 0x0002, Route104_EventScript_Billy, 0x0000
 	@ ObjectEventTemplate 28
-	semantic_object_event 0x1D, 0x3B, 0x00, 37, 22, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256A70, 0x045B
+	semantic_object_event 0x1D, 0x3B, 0x00, 37, 22, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route104_EventScript_ItemXAccuracy, 0x045B
 	@ ObjectEventTemplate 29
 	semantic_object_event 0x1E, 0x52, 0x00, 35, 22, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_CutTree, 0x0011
 	@ ObjectEventTemplate 30
-	semantic_object_event 0x1F, 0x3B, 0x00, 5, 8, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256A7D, 0x046F
+	semantic_object_event 0x1F, 0x3B, 0x00, 5, 8, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route104_EventScript_ItemPotion, 0x046F
 	@ ObjectEventTemplate 31
 	semantic_object_event 0x20, 0x09, 0x00, 5, 26, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route104_EventScript_Boy2, 0x0000
 	@ ObjectEventTemplate 32
@@ -1293,7 +1293,7 @@ Route105_ObjectEvents: @ 0x08500DFC
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x2B, 0x00, 19, 9, 0x01, 0x18, 0, 5, 0x0001, 0x0003, Route105_EventScript_Imani, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x3B, 0x00, 8, 73, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256A8A, 0x03EB
+	semantic_object_event 0x05, 0x3B, 0x00, 8, 73, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route105_EventScript_ItemIron, 0x03EB
 	@ ObjectEventTemplate 5
 	semantic_object_event 0x06, 0x37, 0x00, 17, 48, 0x03, 0x1A, 0, 7, 0x0001, 0x0003, Route105_EventScript_Foster, 0x0000
 	@ ObjectEventTemplate 6
@@ -1321,7 +1321,7 @@ Route106_ObjectEvents: @ 0x08500EF0
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x32, 0x00, 65, 14, 0x03, 0x01, 0, 0, 0x0001, 0x0003, Route106_EventScript_Ned, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x3B, 0x00, 29, 14, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256A97, 0x03EC
+	semantic_object_event 0x05, 0x3B, 0x00, 29, 14, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route106_EventScript_ItemProtein, 0x03EC
 Route106_WarpEvents: @ 0x08500F68
 	@ WarpEvent 0
 	semantic_warp_event 48, 16, 0x00, 0x00, MAP_NUM_GRANITE_CAVE_1_F, MAP_GROUP_GRANITE_CAVE_1_F
@@ -1369,7 +1369,7 @@ Route108_ObjectEvents: @ 0x08501070
 	@ ObjectEventTemplate 5
 	semantic_object_event 0x06, 0x31, 0x00, 43, 5, 0x03, 0x09, 1, 1, 0x0001, 0x0001, Route108_EventScript_Cory, 0x0000
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x3B, 0x00, 42, 4, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256AA4, 0x0473
+	semantic_object_event 0x07, 0x3B, 0x00, 42, 4, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route108_EventScript_ItemStarPiece, 0x0473
 Route108_WarpEvents: @ 0x08501118
 	@ WarpEvent 0
 	semantic_warp_event 29, 6, 0x03, 0x00, MAP_NUM_ABANDONED_SHIP_DECK, MAP_GROUP_ABANDONED_SHIP_DECK
@@ -1399,7 +1399,7 @@ Route109_ObjectEvents: @ 0x08501140
 	@ ObjectEventTemplate 8
 	semantic_object_event 0x09, 0x0C, 0x00, 11, 6, 0x03, 0x08, 0, 0, 0x0000, 0x0000, Route109_EventScript_SeashoreHouseGirl, 0x0000
 	@ ObjectEventTemplate 9
-	semantic_object_event 0x0A, 0x3B, 0x00, 27, 46, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256AB1, 0x03ED
+	semantic_object_event 0x0A, 0x3B, 0x00, 27, 46, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route109_EventScript_ItemPPUp, 0x03ED
 	@ ObjectEventTemplate 10
 	semantic_object_event 0x0B, 0x35, 0x00, 29, 32, 0x03, 0x0D, 0, 0, 0x0001, 0x0003, Route109_EventScript_Gwen, 0x0000
 	@ ObjectEventTemplate 11
@@ -1425,7 +1425,7 @@ Route109_ObjectEvents: @ 0x08501140
 	@ ObjectEventTemplate 21
 	semantic_object_event 0x16, 0x36, 0x00, 27, 7, 0x03, 0x4F, 1, 1, 0x0001, 0x0004, Route109_EventScript_Chandler, 0x0000
 	@ ObjectEventTemplate 22
-	semantic_object_event 0x17, 0x3B, 0x00, 25, 6, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256ABE, 0x0474
+	semantic_object_event 0x17, 0x3B, 0x00, 25, 6, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route109_EventScript_ItemPotion, 0x0474
 	@ ObjectEventTemplate 23
 	semantic_object_event 0x18, 0x42, 0x00, 17, 56, 0x03, 0x50, 1, 1, 0x0001, 0x0003, Route109_EventScript_Elijah, 0x0000
 Route109_WarpEvents: @ 0x08501380
@@ -1489,9 +1489,9 @@ Route110_ObjectEvents: @ 0x085013FC
 	@ ObjectEventTemplate 17
 	semantic_object_event 0x12, 0x3C, 0x00, 7, 11, 0x03, 0x0C, 0, 0, 0x0000, 0x0012, BerryTreeScript, 0x0000
 	@ ObjectEventTemplate 18
-	semantic_object_event 0x13, 0x3B, 0x00, 30, 69, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256AD8, 0x03EF
+	semantic_object_event 0x13, 0x3B, 0x00, 30, 69, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route110_EventScript_ItemDireHit, 0x03EF
 	@ ObjectEventTemplate 19
-	semantic_object_event 0x14, 0x3B, 0x00, 26, 47, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256ACB, 0x03EE
+	semantic_object_event 0x14, 0x3B, 0x00, 26, 47, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route110_EventScript_ItemRareCandy, 0x03EE
 	@ ObjectEventTemplate 20
 	semantic_object_event 0x15, 0x38, 0x00, 27, 92, 0x03, 0x08, 0, 0, 0x0000, 0x0000, Route110_EventScript_ChallengeGuy, 0x0000
 	@ ObjectEventTemplate 21
@@ -1521,7 +1521,7 @@ Route110_ObjectEvents: @ 0x085013FC
 	@ ObjectEventTemplate 33
 	semantic_object_event 0x22, 0x42, 0x00, 36, 40, 0x03, 0x42, 1, 1, 0x0001, 0x0003, Route110_EventScript_Joseph, 0x0000
 	@ ObjectEventTemplate 34
-	semantic_object_event 0x23, 0x3B, 0x00, 6, 38, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256AE5, 0x0475
+	semantic_object_event 0x23, 0x3B, 0x00, 6, 38, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route110_EventScript_ItemElixir, 0x0475
 	@ ObjectEventTemplate 35
 	semantic_object_event 0x24, 0x40, 0x00, 9, 79, 0x03, 0x01, 1, 1, 0x0000, 0x0000, 0, 0x0345
 Route110_WarpEvents: @ 0x0850175C
@@ -1630,7 +1630,7 @@ Route111_ObjectEvents: @ 0x085018FC
 	@ ObjectEventTemplate 16
 	semantic_object_event 0x11, 0x08, 0x00, 23, 8, 0x03, 0x05, 1, 0, 0x0000, 0x0000, Route111_EventScript_Girl, 0x0000
 	@ ObjectEventTemplate 17
-	semantic_object_event 0x12, 0x3B, 0x00, 33, 104, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256AF2, 0x03F0
+	semantic_object_event 0x12, 0x3B, 0x00, 33, 104, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route111_EventScript_ItemTMSandstorm, 0x03F0
 	@ ObjectEventTemplate 18
 	semantic_object_event 0x13, 0x3C, 0x00, 18, 5, 0x03, 0x0C, 0, 0, 0x0000, 0x0050, BerryTreeScript, 0x0000
 	@ ObjectEventTemplate 19
@@ -1644,9 +1644,9 @@ Route111_ObjectEvents: @ 0x085018FC
 	@ ObjectEventTemplate 23
 	semantic_object_event 0x18, 0x6E, 0x00, 14, 86, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0825434E, 0x0387
 	@ ObjectEventTemplate 24
-	semantic_object_event 0x19, 0x3B, 0x00, 12, 54, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256AFF, 0x03F1
+	semantic_object_event 0x19, 0x3B, 0x00, 12, 54, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route111_EventScript_ItemStardust, 0x03F1
 	@ ObjectEventTemplate 25
-	semantic_object_event 0x1A, 0x3B, 0x00, 3, 114, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256B0C, 0x03F2
+	semantic_object_event 0x1A, 0x3B, 0x00, 3, 114, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route111_EventScript_ItemHPUp, 0x03F2
 	@ ObjectEventTemplate 26
 	semantic_object_event 0x1B, 0x52, 0x00, 22, 21, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_CutTree, 0x0013
 	@ ObjectEventTemplate 27
@@ -1678,7 +1678,7 @@ Route111_ObjectEvents: @ 0x085018FC
 	@ ObjectEventTemplate 40
 	semantic_object_event 0x29, 0x1F, 0x00, 37, 77, 0x03, 0x09, 1, 1, 0x0001, 0x0007, Route111_EventScript_Branden, 0x0000
 	@ ObjectEventTemplate 41
-	semantic_object_event 0x2A, 0x3B, 0x00, 19, 118, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256B19, 0x0476
+	semantic_object_event 0x2A, 0x3B, 0x00, 19, 118, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route111_EventScript_ItemElixir, 0x0476
 	@ ObjectEventTemplate 42
 	semantic_object_event 0x2B, 0x37, 0x00, 14, 56, 0x03, 0x10, 1, 1, 0x0000, 0x0000, Route111_EventScript_Hiker, 0x0000
 	@ ObjectEventTemplate 43
@@ -1831,7 +1831,7 @@ Route112_ObjectEvents: @ 0x08502080
 	@ ObjectEventTemplate 10
 	semantic_object_event 0x0B, 0x37, 0x00, 8, 50, 0x03, 0x1A, 0, 3, 0x0000, 0x0000, Route112_EventScript_Hiker, 0x0000
 	@ ObjectEventTemplate 11
-	semantic_object_event 0x0C, 0x3B, 0x00, 14, 43, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256B26, 0x03F3
+	semantic_object_event 0x0C, 0x3B, 0x00, 14, 43, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route112_EventScript_ItemNugget, 0x03F3
 	@ ObjectEventTemplate 12
 	semantic_object_event 0x0D, 0x42, 0x00, 31, 7, 0x03, 0x12, 1, 1, 0x0001, 0x0003, Route112_EventScript_Bryant, 0x0000
 	@ ObjectEventTemplate 13
@@ -1871,9 +1871,9 @@ Route113_ObjectEvents: @ 0x08502238
 	@ ObjectEventTemplate 4
 	semantic_object_event 0x05, 0x22, 0x00, 51, 11, 0x03, 0x17, 0, 0, 0x0001, 0x0002, Route113_EventScript_Madeline, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x3B, 0x00, 53, 7, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256B33, 0x03F4
+	semantic_object_event 0x06, 0x3B, 0x00, 53, 7, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route113_EventScript_ItemMaxEther, 0x03F4
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x3B, 0x00, 79, 5, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256B40, 0x03F5
+	semantic_object_event 0x07, 0x3B, 0x00, 79, 5, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route113_EventScript_ItemSuperRepel, 0x03F5
 	@ ObjectEventTemplate 7
 	semantic_object_event 0x08, 0x05, 0x00, 29, 6, 0x03, 0x3F, 0, 0, 0x0003, 0x0001, Route113_EventScript_Lao, 0x0000
 	@ ObjectEventTemplate 8
@@ -1883,7 +1883,7 @@ Route113_ObjectEvents: @ 0x08502238
 	@ ObjectEventTemplate 10
 	semantic_object_event 0x0B, 0x06, 0x00, 46, 6, 0x03, 0x08, 1, 1, 0x0001, 0x0001, Route113_EventScript_Tia, 0x0000
 	@ ObjectEventTemplate 11
-	semantic_object_event 0x0C, 0x3B, 0x00, 15, 15, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256B4D, 0x0477
+	semantic_object_event 0x0C, 0x3B, 0x00, 15, 15, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route113_EventScript_ItemHyperPotion, 0x0477
 	@ ObjectEventTemplate 12
 	semantic_object_event 0x0D, 0x27, 0x00, 75, 3, 0x03, 0x09, 1, 1, 0x0001, 0x0004, Route113_EventScript_Wyatt, 0x0000
 	@ ObjectEventTemplate 13
@@ -1976,9 +1976,9 @@ Route114_ObjectEvents: @ 0x08502574
 	@ ObjectEventTemplate 7
 	semantic_object_event 0x08, 0x3C, 0x00, 31, 45, 0x03, 0x0C, 0, 0, 0x0000, 0x0044, BerryTreeScript, 0x0000
 	@ ObjectEventTemplate 8
-	semantic_object_event 0x09, 0x3B, 0x00, 7, 6, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256B5A, 0x03F6
+	semantic_object_event 0x09, 0x3B, 0x00, 7, 6, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route114_EventScript_ItemRareCandy, 0x03F6
 	@ ObjectEventTemplate 9
-	semantic_object_event 0x0A, 0x3B, 0x00, 11, 37, 0x04, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256B67, 0x03F7
+	semantic_object_event 0x0A, 0x3B, 0x00, 11, 37, 0x04, 0x01, 0, 0, 0x0000, 0x0000, Route114_EventScript_ItemProtein, 0x03F7
 	@ ObjectEventTemplate 10
 	semantic_object_event 0x0B, 0x56, 0x00, 12, 43, 0x04, 0x01, 0, 0, 0x0000, 0x0000, EventScript_RockSmash, 0x0011
 	@ ObjectEventTemplate 11
@@ -2010,7 +2010,7 @@ Route114_ObjectEvents: @ 0x08502574
 	@ ObjectEventTemplate 24
 	semantic_object_event 0x19, 0x20, 0x00, 26, 72, 0x05, 0x12, 1, 1, 0x0001, 0x0004, Route114_EventScript_Angelina, 0x0000
 	@ ObjectEventTemplate 25
-	semantic_object_event 0x1A, 0x3B, 0x00, 31, 19, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256B74, 0x0488
+	semantic_object_event 0x1A, 0x3B, 0x00, 31, 19, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route114_EventScript_ItemEnergyPowder, 0x0488
 	@ ObjectEventTemplate 26
 	semantic_object_event 0x1B, 0x32, 0x00, 28, 16, 0x03, 0x11, 1, 1, 0x0001, 0x0003, Route114_EventScript_Kai, 0x0000
 Route114_WarpEvents: @ 0x085027FC
@@ -2072,11 +2072,11 @@ Route115_ObjectEvents: @ 0x085028C8
 	@ ObjectEventTemplate 8
 	semantic_object_event 0x09, 0x27, 0x00, 24, 62, 0x03, 0x12, 0, 0, 0x0001, 0x0004, Route115_EventScript_Hector, 0x0000
 	@ ObjectEventTemplate 9
-	semantic_object_event 0x0A, 0x3B, 0x00, 20, 60, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256B81, 0x03F8
+	semantic_object_event 0x0A, 0x3B, 0x00, 20, 60, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route115_EventScript_ItemSuperPotion, 0x03F8
 	@ ObjectEventTemplate 10
-	semantic_object_event 0x0B, 0x3B, 0x00, 18, 7, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256B8E, 0x03F9
+	semantic_object_event 0x0B, 0x3B, 0x00, 18, 7, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route115_EventScript_ItemTMFocusPunch, 0x03F9
 	@ ObjectEventTemplate 11
-	semantic_object_event 0x0C, 0x3B, 0x00, 23, 29, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256B9B, 0x03FA
+	semantic_object_event 0x0C, 0x3B, 0x00, 23, 29, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route115_EventScript_ItemIron, 0x03FA
 	@ ObjectEventTemplate 12
 	semantic_object_event 0x0D, 0x3C, 0x00, 31, 64, 0x03, 0x0C, 0, 0, 0x0000, 0x0037, BerryTreeScript, 0x0000
 	@ ObjectEventTemplate 13
@@ -2084,7 +2084,7 @@ Route115_ObjectEvents: @ 0x085028C8
 	@ ObjectEventTemplate 14
 	semantic_object_event 0x0F, 0x56, 0x00, 29, 50, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_RockSmash, 0x0011
 	@ ObjectEventTemplate 15
-	semantic_object_event 0x10, 0x3B, 0x00, 31, 56, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256BA8, 0x045E
+	semantic_object_event 0x10, 0x3B, 0x00, 31, 56, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route115_EventScript_ItemGreatBall, 0x045E
 	@ ObjectEventTemplate 16
 	semantic_object_event 0x11, 0x34, 0x00, 10, 15, 0x03, 0x2E, 3, 3, 0x0001, 0x0002, Route115_EventScript_Kyra, 0x0000
 	@ ObjectEventTemplate 17
@@ -2096,9 +2096,9 @@ Route115_ObjectEvents: @ 0x085028C8
 	@ ObjectEventTemplate 20
 	semantic_object_event 0x15, 0x2F, 0x00, 28, 62, 0x03, 0x09, 1, 1, 0x0001, 0x0004, Route115_EventScript_Marlene, 0x0000
 	@ ObjectEventTemplate 21
-	semantic_object_event 0x16, 0x3B, 0x00, 26, 67, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256BC2, 0x0489
+	semantic_object_event 0x16, 0x3B, 0x00, 26, 67, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route115_EventScript_ItemPPUp, 0x0489
 	@ ObjectEventTemplate 22
-	semantic_object_event 0x17, 0x3B, 0x00, 12, 14, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256BB5, 0x0478
+	semantic_object_event 0x17, 0x3B, 0x00, 12, 14, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route115_EventScript_ItemHealPowder, 0x0478
 Route115_WarpEvents: @ 0x08502AF0
 	@ WarpEvent 0
 	semantic_warp_event 27, 37, 0x00, 0x01, MAP_NUM_METEOR_FALLS_1_F_1_R, MAP_GROUP_METEOR_FALLS_1_F_1_R
@@ -2152,9 +2152,9 @@ Route116_ObjectEvents: @ 0x08502BC4
 	@ ObjectEventTemplate 5
 	semantic_object_event 0x06, 0x24, 0x00, 13, 17, 0x03, 0x18, 0, 0, 0x0001, 0x0002, Route116_EventScript_Jose, 0x0000
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x3B, 0x00, 19, 6, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256BDC, 0x03FB
+	semantic_object_event 0x07, 0x3B, 0x00, 19, 6, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route116_EventScript_ItemEther, 0x03FB
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0x3B, 0x00, 10, 17, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256BE9, 0x03FC
+	semantic_object_event 0x08, 0x3B, 0x00, 10, 17, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route116_EventScript_ItemRepel, 0x03FC
 	@ ObjectEventTemplate 8
 	semantic_object_event 0x09, 0x3C, 0x00, 20, 2, 0x03, 0x0C, 0, 0, 0x0000, 0x0042, BerryTreeScript, 0x0000
 	@ ObjectEventTemplate 9
@@ -2168,7 +2168,7 @@ Route116_ObjectEvents: @ 0x08502BC4
 	@ ObjectEventTemplate 13
 	semantic_object_event 0x0E, 0x52, 0x00, 24, 9, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_CutTree, 0x0014
 	@ ObjectEventTemplate 14
-	semantic_object_event 0x0F, 0x3B, 0x00, 80, 8, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256BF6, 0x03FD
+	semantic_object_event 0x0F, 0x3B, 0x00, 80, 8, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route116_EventScript_ItemHPUp, 0x03FD
 	@ ObjectEventTemplate 15
 	semantic_object_event 0x10, 0x2F, 0x00, 26, 6, 0x03, 0x0A, 0, 0, 0x0001, 0x0002, Route116_EventScript_Janice, 0x0000
 	@ ObjectEventTemplate 16
@@ -2178,7 +2178,7 @@ Route116_ObjectEvents: @ 0x08502BC4
 	@ ObjectEventTemplate 18
 	semantic_object_event 0x13, 0x17, 0x00, 46, 11, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route116_EventScript_DevonEmployee, 0x03B3
 	@ ObjectEventTemplate 19
-	semantic_object_event 0x14, 0x3B, 0x00, 55, 12, 0x04, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256BCF, 0x03E9
+	semantic_object_event 0x14, 0x3B, 0x00, 55, 12, 0x04, 0x01, 1, 1, 0x0000, 0x0000, Route116_EventScript_ItemXSpecial, 0x03E9
 	@ ObjectEventTemplate 20
 	semantic_object_event 0x15, 0x2C, 0x00, 38, 9, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, Route116_EventScript_WandasBoyfriend, 0x037E
 	@ ObjectEventTemplate 21
@@ -2188,7 +2188,7 @@ Route116_ObjectEvents: @ 0x08502BC4
 	@ ObjectEventTemplate 23
 	semantic_object_event 0x18, 0x09, 0x00, 33, 5, 0x03, 0x08, 0, 0, 0x0001, 0x0002, Route116_EventScript_Dawson, 0x0000
 	@ ObjectEventTemplate 24
-	semantic_object_event 0x19, 0x3B, 0x00, 34, 7, 0x00, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256C03, 0x047A
+	semantic_object_event 0x19, 0x3B, 0x00, 34, 7, 0x00, 0x01, 1, 1, 0x0000, 0x0000, Route116_EventScript_ItemPotion, 0x047A
 	@ ObjectEventTemplate 25
 	semantic_object_event 0x1A, 0x52, 0x00, 30, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_CutTree, 0x0015
 	@ ObjectEventTemplate 26
@@ -2263,11 +2263,11 @@ Route117_ObjectEvents: @ 0x08502F34
 	@ ObjectEventTemplate 12
 	semantic_object_event 0x0D, 0x3C, 0x00, 43, 13, 0x03, 0x0C, 0, 0, 0x0000, 0x001B, BerryTreeScript, 0x0000
 	@ ObjectEventTemplate 13
-	semantic_object_event 0x0E, 0x3B, 0x00, 16, 18, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256C10, 0x03FE
+	semantic_object_event 0x0E, 0x3B, 0x00, 16, 18, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route117_EventScript_ItemGreatBall, 0x03FE
 	@ ObjectEventTemplate 14
 	semantic_object_event 0x0F, 0x52, 0x00, 15, 2, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_CutTree, 0x0011
 	@ ObjectEventTemplate 15
-	semantic_object_event 0x10, 0x3B, 0x00, 9, 1, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256C1D, 0x03FF
+	semantic_object_event 0x10, 0x3B, 0x00, 9, 1, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route117_EventScript_ItemRevive, 0x03FF
 	@ ObjectEventTemplate 16
 	semantic_object_event 0x11, 0x34, 0x00, 26, 13, 0x03, 0x21, 2, 2, 0x0001, 0x0005, Route117_EventScript_Maria, 0x0000
 	@ ObjectEventTemplate 17
@@ -2339,7 +2339,7 @@ Route118_ObjectEvents: @ 0x085031C0
 	@ ObjectEventTemplate 18
 	semantic_object_event 0x13, 0x86, 0x00, 44, 7, 0x03, 0x08, 1, 1, 0x0000, 0x0000, 0, 0x03C6
 	@ ObjectEventTemplate 19
-	semantic_object_event 0x14, 0x3B, 0x00, 69, 7, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256C2A, 0x0461
+	semantic_object_event 0x14, 0x3B, 0x00, 69, 7, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route118_EventScript_ItemHyperPotion, 0x0461
 	@ ObjectEventTemplate 20
 	semantic_object_event 0x15, 0x23, 0x00, 7, 7, 0x03, 0x08, 1, 1, 0x0001, 0x0004, Route118_EventScript_Deandre, 0x0000
 Route118_WarpEvents: @ 0x085033B8
@@ -2410,17 +2410,17 @@ Route119_ObjectEvents: @ 0x08503478
 	@ ObjectEventTemplate 15
 	semantic_object_event 0x10, 0xF0, 0x00, 25, 32, 0x03, 0x07, 0, 0, 0x0000, 0x0000, 0, 0x0353
 	@ ObjectEventTemplate 16
-	semantic_object_event 0x11, 0x3B, 0x00, 12, 121, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256C37, 0x0400
+	semantic_object_event 0x11, 0x3B, 0x00, 12, 121, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route119_EventScript_ItemSuperRepel, 0x0400
 	@ ObjectEventTemplate 17
-	semantic_object_event 0x12, 0x3B, 0x00, 4, 96, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256C44, 0x0401
+	semantic_object_event 0x12, 0x3B, 0x00, 4, 96, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route119_EventScript_ItemZinc, 0x0401
 	@ ObjectEventTemplate 18
-	semantic_object_event 0x13, 0x3B, 0x00, 29, 53, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256C51, 0x0402
+	semantic_object_event 0x13, 0x3B, 0x00, 29, 53, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route119_EventScript_ItemElixir, 0x0402
 	@ ObjectEventTemplate 19
-	semantic_object_event 0x14, 0x3B, 0x00, 25, 76, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256C5E, 0x0403
+	semantic_object_event 0x14, 0x3B, 0x00, 25, 76, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route119_EventScript_ItemLeafStone, 0x0403
 	@ ObjectEventTemplate 20
-	semantic_object_event 0x15, 0x3B, 0x00, 8, 18, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256C6B, 0x0404
+	semantic_object_event 0x15, 0x3B, 0x00, 8, 18, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route119_EventScript_ItemRareCandy, 0x0404
 	@ ObjectEventTemplate 21
-	semantic_object_event 0x16, 0x3B, 0x00, 33, 117, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256C78, 0x0405
+	semantic_object_event 0x16, 0x3B, 0x00, 33, 117, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route119_EventScript_ItemHyperPotion, 0x0405
 	@ ObjectEventTemplate 22
 	semantic_object_event 0x17, 0x75, 0x00, 13, 33, 0x04, 0x0A, 0, 0, 0x0000, 0x0000, Route119_EventScript_BridgeAquaGrunt1, 0x037A
 	@ ObjectEventTemplate 23
@@ -2440,7 +2440,7 @@ Route119_ObjectEvents: @ 0x08503478
 	@ ObjectEventTemplate 30
 	semantic_object_event 0x1F, 0x38, 0x00, 19, 133, 0x03, 0x05, 2, 1, 0x0000, 0x0000, Route119_EventScript_CyclingTriathleteM, 0x0000
 	@ ObjectEventTemplate 31
-	semantic_object_event 0x20, 0x3B, 0x00, 3, 56, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256C85, 0x0452
+	semantic_object_event 0x20, 0x3B, 0x00, 3, 56, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route119_EventScript_ItemHyperPotion2, 0x0452
 	@ ObjectEventTemplate 32
 	semantic_object_event 0x21, 0x09, 0x00, 35, 93, 0x04, 0x02, 1, 1, 0x0000, 0x0000, Route119_EventScript_Boy2, 0x0000
 	@ ObjectEventTemplate 33
@@ -2458,9 +2458,9 @@ Route119_ObjectEvents: @ 0x08503478
 	@ ObjectEventTemplate 39
 	semantic_object_event 0x28, 0x42, 0x00, 32, 15, 0x03, 0x09, 1, 1, 0x0001, 0x0004, Route119_EventScript_Fabian, 0x0000
 	@ ObjectEventTemplate 40
-	semantic_object_event 0x29, 0x3B, 0x00, 19, 5, 0x04, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_082570F0, 0x046E
+	semantic_object_event 0x29, 0x3B, 0x00, 19, 5, 0x04, 0x01, 1, 1, 0x0000, 0x0000, Route119_EventScript_ItemNugget, 0x046E
 	@ ObjectEventTemplate 41
-	semantic_object_event 0x2A, 0x3B, 0x00, 24, 42, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256C92, 0x047B
+	semantic_object_event 0x2A, 0x3B, 0x00, 24, 42, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route119_EventScript_ItemElixir2, 0x047B
 	@ ObjectEventTemplate 42
 	semantic_object_event 0x2B, 0xDB, 0x00, 28, 25, 0x03, 0x08, 0, 0, 0x0000, 0x0000, 0, 0x0312
 Route119_WarpEvents: @ 0x08503880
@@ -2595,7 +2595,7 @@ Route120_ObjectEvents: @ 0x08503B24
 	@ ObjectEventTemplate 14
 	semantic_object_event 0x0F, 0x27, 0x00, 19, 80, 0x05, 0x0F, 0, 0, 0x0001, 0x0003, Route120_EventScript_Jeffrey, 0x0000
 	@ ObjectEventTemplate 15
-	semantic_object_event 0x10, 0x3B, 0x00, 20, 55, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256C9F, 0x0406
+	semantic_object_event 0x10, 0x3B, 0x00, 20, 55, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route120_EventScript_ItemNugget, 0x0406
 	@ ObjectEventTemplate 16
 	semantic_object_event 0x11, 0x6E, 0x00, 37, 5, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0825428E, 0x031E
 	@ ObjectEventTemplate 17
@@ -2607,7 +2607,7 @@ Route120_ObjectEvents: @ 0x08503B24
 	@ ObjectEventTemplate 20
 	semantic_object_event 0x15, 0x52, 0x00, 35, 32, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_CutTree, 0x0011
 	@ ObjectEventTemplate 21
-	semantic_object_event 0x16, 0x3B, 0x00, 7, 89, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256CAC, 0x0407
+	semantic_object_event 0x16, 0x3B, 0x00, 7, 89, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route120_EventScript_ItemFullHeal, 0x0407
 	@ ObjectEventTemplate 22
 	semantic_object_event 0x17, 0x2D, 0x00, 14, 92, 0x05, 0x05, 1, 0, 0x0000, 0x0000, Route120_EventScript_BerryBeauty, 0x0000
 	@ ObjectEventTemplate 23
@@ -2619,9 +2619,9 @@ Route120_ObjectEvents: @ 0x08503B24
 	@ ObjectEventTemplate 26
 	semantic_object_event 0x1B, 0x22, 0x00, 18, 34, 0x03, 0x09, 0, 0, 0x0001, 0x0003, Route120_EventScript_Angelica, 0x0000
 	@ ObjectEventTemplate 27
-	semantic_object_event 0x1C, 0x3B, 0x00, 22, 13, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256CC6, 0x0454
+	semantic_object_event 0x1C, 0x3B, 0x00, 22, 13, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route120_EventScript_ItemNestBall, 0x0454
 	@ ObjectEventTemplate 28
-	semantic_object_event 0x1D, 0x3B, 0x00, 23, 82, 0x05, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256CB9, 0x0453
+	semantic_object_event 0x1D, 0x3B, 0x00, 23, 82, 0x05, 0x01, 1, 1, 0x0000, 0x0000, Route120_EventScript_ItemHyperPotion, 0x0453
 	@ ObjectEventTemplate 29
 	semantic_object_event 0x1E, 0xCC, 0x00, 12, 16, 0x04, 0x4C, 1, 1, 0x0000, 0x0000, Route120_EventScript_BridgeKecleon, 0x03CA
 	@ ObjectEventTemplate 30
@@ -2651,7 +2651,7 @@ Route120_ObjectEvents: @ 0x08503B24
 	@ ObjectEventTemplate 42
 	semantic_object_event 0x2B, 0x21, 0x00, 14, 34, 0x03, 0x0A, 1, 1, 0x0001, 0x0003, Route120_EventScript_Leonel, 0x0000
 	@ ObjectEventTemplate 43
-	semantic_object_event 0x2C, 0x3B, 0x00, 24, 33, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256CD3, 0x047C
+	semantic_object_event 0x2C, 0x3B, 0x00, 24, 33, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route120_EventScript_ItemRevive, 0x047C
 Route120_WarpEvents: @ 0x08503F44
 	@ WarpEvent 0
 	semantic_warp_event 7, 55, 0x00, 0x00, MAP_NUM_ANCIENT_TOMB, MAP_GROUP_ANCIENT_TOMB
@@ -2770,7 +2770,7 @@ Route121_ObjectEvents: @ 0x08504140
 	@ ObjectEventTemplate 19
 	semantic_object_event 0x14, 0x2D, 0x00, 22, 5, 0x03, 0x11, 0, 0, 0x0001, 0x0004, Route121_EventScript_Jessica, 0x0000
 	@ ObjectEventTemplate 20
-	semantic_object_event 0x15, 0x3B, 0x00, 55, 10, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256CE0, 0x044F
+	semantic_object_event 0x15, 0x3B, 0x00, 55, 10, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route121_EventScript_ItemCarbos, 0x044F
 	@ ObjectEventTemplate 21
 	semantic_object_event 0x16, 0x52, 0x00, 26, 12, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_CutTree, 0x0013
 	@ ObjectEventTemplate 22
@@ -2784,9 +2784,9 @@ Route121_ObjectEvents: @ 0x08504140
 	@ ObjectEventTemplate 26
 	semantic_object_event 0x1B, 0x22, 0x00, 72, 9, 0x03, 0x11, 1, 1, 0x0001, 0x0006, Route121_EventScript_Cristin, 0x0000
 	@ ObjectEventTemplate 27
-	semantic_object_event 0x1C, 0x3B, 0x00, 60, 10, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256CED, 0x047D
+	semantic_object_event 0x1C, 0x3B, 0x00, 60, 10, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route121_EventScript_ItemRevive, 0x047D
 	@ ObjectEventTemplate 28
-	semantic_object_event 0x1D, 0x3B, 0x00, 38, 13, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256CFA, 0x047E
+	semantic_object_event 0x1D, 0x3B, 0x00, 38, 13, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route121_EventScript_ItemZinc, 0x047E
 Route121_WarpEvents: @ 0x085043F8
 	@ WarpEvent 0
 	semantic_warp_event 37, 5, 0x00, 0x02, MAP_NUM_ROUTE121_SAFARI_ZONE_ENTRANCE, MAP_GROUP_ROUTE121_SAFARI_ZONE_ENTRANCE
@@ -2871,7 +2871,7 @@ Route123_ObjectEvents: @ 0x085044E8
 	@ ObjectEventTemplate 19
 	semantic_object_event 0x14, 0x52, 0x00, 92, 9, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_CutTree, 0x0013
 	@ ObjectEventTemplate 20
-	semantic_object_event 0x15, 0x3B, 0x00, 31, 8, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256D07, 0x0408
+	semantic_object_event 0x15, 0x3B, 0x00, 31, 8, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route123_EventScript_ItemCalcium, 0x0408
 	@ ObjectEventTemplate 21
 	semantic_object_event 0x16, 0x0E, 0x00, 108, 13, 0x03, 0x0F, 0, 0, 0x0000, 0x0000, Route123_EventScript_GigaDrainGirl, 0x0000
 	@ ObjectEventTemplate 22
@@ -2893,9 +2893,9 @@ Route123_ObjectEvents: @ 0x085044E8
 	@ ObjectEventTemplate 30
 	semantic_object_event 0x1F, 0x28, 0x00, 87, 12, 0x03, 0x08, 0, 0, 0x0001, 0x0004, Route123_EventScript_Kindra, 0x0000
 	@ ObjectEventTemplate 31
-	semantic_object_event 0x20, 0x3B, 0x00, 27, 18, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256D14, 0x0450
+	semantic_object_event 0x20, 0x3B, 0x00, 27, 18, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route123_EventScript_ItemUltraBall, 0x0450
 	@ ObjectEventTemplate 32
-	semantic_object_event 0x21, 0x3B, 0x00, 75, 9, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256D21, 0x0455
+	semantic_object_event 0x21, 0x3B, 0x00, 75, 9, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route123_EventScript_ItemElixir, 0x0455
 	@ ObjectEventTemplate 33
 	semantic_object_event 0x22, 0x05, 0x00, 138, 14, 0x03, 0x39, 1, 1, 0x0001, 0x0001, Route123_EventScript_Jonas, 0x0000
 	@ ObjectEventTemplate 34
@@ -2909,13 +2909,13 @@ Route123_ObjectEvents: @ 0x085044E8
 	@ ObjectEventTemplate 38
 	semantic_object_event 0x27, 0x15, 0x00, 49, 19, 0x03, 0x07, 1, 1, 0x0001, 0x0002, Route123_EventScript_Frederick, 0x0000
 	@ ObjectEventTemplate 39
-	semantic_object_event 0x28, 0x3B, 0x00, 43, 15, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256D2E, 0x0480
+	semantic_object_event 0x28, 0x3B, 0x00, 43, 15, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route123_EventScript_ItemPPUp, 0x0480
 	@ ObjectEventTemplate 40
 	semantic_object_event 0x29, 0x22, 0x00, 14, 16, 0x03, 0x07, 1, 1, 0x0001, 0x0003, Route123_EventScript_Jazmyn, 0x0000
 	@ ObjectEventTemplate 41
 	semantic_object_event 0x2A, 0x23, 0x00, 14, 12, 0x03, 0x1A, 1, 3, 0x0001, 0x0003, Route123_EventScript_Davis, 0x0000
 	@ ObjectEventTemplate 42
-	semantic_object_event 0x2B, 0x3B, 0x00, 57, 16, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256D3B, 0x0481
+	semantic_object_event 0x2B, 0x3B, 0x00, 57, 16, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route123_EventScript_ItemRevivalHerb, 0x0481
 Route123_WarpEvents: @ 0x085048F0
 	@ WarpEvent 0
 	semantic_warp_event 22, 6, 0x00, 0x00, MAP_NUM_ROUTE123_BERRY_MASTERS_HOUSE, MAP_GROUP_ROUTE123_BERRY_MASTERS_HOUSE
@@ -3002,11 +3002,11 @@ Route124_ObjectEvents: @ 0x08504AF0
 	@ ObjectEventTemplate 4
 	semantic_object_event 0x05, 0x2A, 0x00, 58, 58, 0x01, 0x1C, 7, 0, 0x0001, 0x0002, Route124_EventScript_Chad, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x3B, 0x00, 28, 12, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256D48, 0x0444
+	semantic_object_event 0x06, 0x3B, 0x00, 28, 12, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route124_EventScript_ItemRedShard, 0x0444
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x3B, 0x00, 31, 53, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256D55, 0x0445
+	semantic_object_event 0x07, 0x3B, 0x00, 31, 53, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route124_EventScript_ItemBlueShard, 0x0445
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0x3B, 0x00, 58, 11, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256D62, 0x042A
+	semantic_object_event 0x08, 0x3B, 0x00, 58, 11, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route124_EventScript_ItemYellowShard, 0x042A
 	@ ObjectEventTemplate 8
 	semantic_object_event 0x09, 0x2B, 0x00, 18, 44, 0x01, 0x08, 1, 1, 0x0001, 0x0001, Route124_EventScript_Lila, 0x0000
 	@ ObjectEventTemplate 9
@@ -3044,7 +3044,7 @@ Route125_ObjectEvents: @ 0x08504C38
 	@ ObjectEventTemplate 8
 	semantic_object_event 0x09, 0x15, 0x00, 48, 19, 0x03, 0x1B, 2, 1, 0x0001, 0x0003, Route125_EventScript_Auron, 0x0000
 	@ ObjectEventTemplate 9
-	semantic_object_event 0x0A, 0x3B, 0x00, 46, 17, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256D6F, 0x0482
+	semantic_object_event 0x0A, 0x3B, 0x00, 46, 17, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route125_EventScript_ItemBigPearl, 0x0482
 Route125_WarpEvents: @ 0x08504D28
 	@ WarpEvent 0
 	semantic_warp_event 22, 19, 0x00, 0x00, MAP_NUM_SHOAL_CAVE_LOW_TIDE_ENTRANCE_ROOM, MAP_GROUP_SHOAL_CAVE_LOW_TIDE_ENTRANCE_ROOM
@@ -3070,7 +3070,7 @@ Route126_ObjectEvents: @ 0x08504D74
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x2B, 0x00, 9, 48, 0x01, 0x07, 0, 0, 0x0001, 0x0003, Route126_EventScript_Brenda, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x3B, 0x00, 14, 1, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256D7C, 0x0451
+	semantic_object_event 0x05, 0x3B, 0x00, 14, 1, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route126_EventScript_ItemGreenShard, 0x0451
 	@ ObjectEventTemplate 5
 	semantic_object_event 0x06, 0x2B, 0x00, 15, 66, 0x01, 0x42, 1, 1, 0x0001, 0x0007, Route126_EventScript_Sienna, 0x0000
 	@ ObjectEventTemplate 6
@@ -3088,9 +3088,9 @@ Route127_ObjectEvents: @ 0x08504E60
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x2B, 0x00, 18, 68, 0x01, 0x15, 0, 0, 0x0001, 0x0004, Route127_EventScript_Donny, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x3B, 0x00, 14, 6, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256D89, 0x040A
+	semantic_object_event 0x03, 0x3B, 0x00, 14, 6, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route127_EventScript_ItemZinc, 0x040A
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x3B, 0x00, 64, 39, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256D96, 0x040B
+	semantic_object_event 0x04, 0x3B, 0x00, 64, 39, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route127_EventScript_ItemCarbos, 0x040B
 	@ ObjectEventTemplate 4
 	semantic_object_event 0x05, 0x32, 0x00, 42, 21, 0x03, 0x09, 1, 1, 0x0001, 0x0000, Route127_EventScript_Jonah, 0x0000
 	@ ObjectEventTemplate 5
@@ -3104,7 +3104,7 @@ Route127_ObjectEvents: @ 0x08504E60
 	@ ObjectEventTemplate 9
 	semantic_object_event 0x0A, 0x22, 0x00, 12, 23, 0x03, 0x0A, 1, 1, 0x0001, 0x0002, Route127_EventScript_Athena, 0x0000
 	@ ObjectEventTemplate 10
-	semantic_object_event 0x0B, 0x3B, 0x00, 13, 20, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256DA3, 0x0483
+	semantic_object_event 0x0B, 0x3B, 0x00, 13, 20, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route127_EventScript_ItemRareCandy, 0x0483
 Route127_BgEvents: @ 0x08504F68
 	@ BgEvent 0
 	semantic_bg_secret_base_event 59, 67, 0x00, 0x0000001F
@@ -3205,7 +3205,7 @@ Route132_ObjectEvents: @ 0x085052BC
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x2B, 0x00, 10, 6, 0x01, 0x2D, 3, 3, 0x0001, 0x0002, Route132_EventScript_Dana, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x3B, 0x00, 10, 11, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256DB0, 0x040C
+	semantic_object_event 0x03, 0x3B, 0x00, 10, 11, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route132_EventScript_ItemRareCandy, 0x040C
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x2C, 0x00, 9, 15, 0x03, 0x08, 0, 0, 0x0001, 0x0004, Route132_EventScript_Kiyo, 0x0000
 	@ ObjectEventTemplate 4
@@ -3219,7 +3219,7 @@ Route132_ObjectEvents: @ 0x085052BC
 	@ ObjectEventTemplate 8
 	semantic_object_event 0x09, 0x21, 0x00, 21, 25, 0x03, 0x1A, 1, 4, 0x0001, 0x0004, Route132_EventScript_Jonathan, 0x0000
 	@ ObjectEventTemplate 9
-	semantic_object_event 0x0A, 0x3B, 0x00, 20, 27, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256DBD, 0x0484
+	semantic_object_event 0x0A, 0x3B, 0x00, 20, 27, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route132_EventScript_ItemProtein, 0x0484
 Route132_MapEvents: @ 0x085053AC
 	@ struct MapEvents
 	semantic_map_events 10, 0, 0, 0, Route132_ObjectEvents, 0, 0, 0
@@ -3231,9 +3231,9 @@ Route133_ObjectEvents: @ 0x085053C0
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x2B, 0x00, 68, 28, 0x01, 0x1A, 0, 2, 0x0001, 0x0003, Route133_EventScript_Debra, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x3B, 0x00, 53, 12, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256DCA, 0x040D
+	semantic_object_event 0x04, 0x3B, 0x00, 53, 12, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route133_EventScript_ItemBigPearl, 0x040D
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x3B, 0x00, 8, 10, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256DD7, 0x040E
+	semantic_object_event 0x05, 0x3B, 0x00, 8, 10, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route133_EventScript_ItemStarPiece, 0x040E
 	@ ObjectEventTemplate 5
 	semantic_object_event 0x06, 0x42, 0x00, 7, 14, 0x03, 0x12, 1, 1, 0x0001, 0x0002, Route133_EventScript_Beck, 0x0000
 	@ ObjectEventTemplate 6
@@ -3243,7 +3243,7 @@ Route133_ObjectEvents: @ 0x085053C0
 	@ ObjectEventTemplate 8
 	semantic_object_event 0x09, 0x15, 0x00, 56, 15, 0x03, 0x10, 1, 1, 0x0001, 0x0003, Route133_EventScript_Conor, 0x0000
 	@ ObjectEventTemplate 9
-	semantic_object_event 0x0A, 0x3B, 0x00, 48, 28, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256DE4, 0x0485
+	semantic_object_event 0x0A, 0x3B, 0x00, 48, 28, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route133_EventScript_ItemMaxRevive, 0x0485
 Route133_MapEvents: @ 0x085054B0
 	@ struct MapEvents
 	semantic_map_events 10, 0, 0, 0, Route133_ObjectEvents, 0, 0, 0
@@ -3267,9 +3267,9 @@ Route134_ObjectEvents: @ 0x085054C4
 	@ ObjectEventTemplate 8
 	semantic_object_event 0x09, 0x31, 0x00, 63, 14, 0x03, 0x12, 1, 1, 0x0001, 0x0003, Route134_EventScript_Hudson, 0x0000
 	@ ObjectEventTemplate 9
-	semantic_object_event 0x0A, 0x3B, 0x00, 50, 17, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256DF1, 0x0486
+	semantic_object_event 0x0A, 0x3B, 0x00, 50, 17, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route134_EventScript_ItemCarbos, 0x0486
 	@ ObjectEventTemplate 10
-	semantic_object_event 0x0B, 0x3B, 0x00, 22, 27, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256DFE, 0x0487
+	semantic_object_event 0x0B, 0x3B, 0x00, 22, 27, 0x03, 0x01, 1, 1, 0x0000, 0x0000, Route134_EventScript_ItemStarPiece, 0x0487
 Route134_MapEvents: @ 0x085055CC
 	@ struct MapEvents
 	semantic_map_events 11, 0, 0, 0, Route134_ObjectEvents, 0, 0, 0
@@ -7250,13 +7250,13 @@ Route121_SafariZoneEntrance_MapEvents: @ 0x0850C68C
 	semantic_map_events 3, 4, 1, 1, Route121_SafariZoneEntrance_ObjectEvents, Route121_SafariZoneEntrance_WarpEvents, Route121_SafariZoneEntrance_CoordEvents, Route121_SafariZoneEntrance_BgEvents
 MeteorFalls_1F_1R_ObjectEvents: @ 0x0850C6A0
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3B, 0x00, 2, 4, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256F02, 0x0414
+	semantic_object_event 0x01, 0x3B, 0x00, 2, 4, 0x03, 0x01, 0, 0, 0x0000, 0x0000, MeteorFalls_1F_1R_EventScript_ItemTMIronTail, 0x0414
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 2, 14, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256F1C, 0x0416
+	semantic_object_event 0x02, 0x3B, 0x00, 2, 14, 0x03, 0x01, 0, 0, 0x0000, 0x0000, MeteorFalls_1F_1R_EventScript_ItemMoonStone, 0x0416
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x3B, 0x00, 27, 5, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256F0F, 0x0415
+	semantic_object_event 0x03, 0x3B, 0x00, 27, 5, 0x03, 0x01, 0, 0, 0x0000, 0x0000, MeteorFalls_1F_1R_EventScript_ItemFullHeal, 0x0415
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x3B, 0x00, 26, 32, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256F29, 0x0417
+	semantic_object_event 0x04, 0x3B, 0x00, 26, 32, 0x03, 0x01, 0, 0, 0x0000, 0x0000, MeteorFalls_1F_1R_EventScript_ItemPPUP, 0x0417
 	@ ObjectEventTemplate 4
 	semantic_object_event 0x05, 0x77, 0x00, 12, 20, 0x03, 0x08, 0, 0, 0x0000, 0x0000, 0, 0x03AB
 	@ ObjectEventTemplate 5
@@ -7331,7 +7331,7 @@ MeteorFalls_B1F_1R_MapEvents: @ 0x0850C8A8
 	semantic_map_events 0, 6, 0, 0, 0, MeteorFalls_B1F_1R_WarpEvents, 0, 0
 MeteorFalls_B1F_2R_ObjectEvents: @ 0x0850C8BC
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3B, 0x00, 5, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256F36, 0x0438
+	semantic_object_event 0x01, 0x3B, 0x00, 5, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, MeteorFalls_B1F_2R_EventScript_ItemTMDragonClaw, 0x0438
 MeteorFalls_B1F_2R_WarpEvents: @ 0x0850C8D4
 	@ WarpEvent 0
 	semantic_warp_event 5, 15, 0x03, 0x03, MAP_NUM_METEOR_FALLS_B1_F_1_R, MAP_GROUP_METEOR_FALLS_B1_F_1_R
@@ -7344,9 +7344,9 @@ RusturfTunnel_ObjectEvents: @ 0x0850C8F0
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x56, 0x00, 24, 5, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_RockSmash, 0x03A3
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x3B, 0x00, 3, 1, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256E8D, 0x0418
+	semantic_object_event 0x03, 0x3B, 0x00, 3, 1, 0x03, 0x01, 0, 0, 0x0000, 0x0000, RusturfTunnel_EventScript_ItemPokeBall, 0x0418
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x3B, 0x00, 30, 2, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256E9A, 0x0419
+	semantic_object_event 0x04, 0x3B, 0x00, 30, 2, 0x03, 0x01, 0, 0, 0x0000, 0x0000, RusturfTunnel_EventScript_ItemMaxEther, 0x0419
 	@ ObjectEventTemplate 4
 	semantic_object_event 0x05, 0x15, 0x00, 5, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, 0, 0x036F
 	@ ObjectEventTemplate 5
@@ -7412,7 +7412,7 @@ GraniteCave_1F_ObjectEvents: @ 0x0850CAE8
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x37, 0x00, 36, 9, 0x03, 0x01, 0, 0, 0x0000, 0x0000, GraniteCave_1F_EventScript_Hiker, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 17, 7, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08256EA7, 0x041A
+	semantic_object_event 0x02, 0x3B, 0x00, 17, 7, 0x03, 0x08, 0, 0, 0x0000, 0x0000, GraniteCave_1F_EventScript_ItemEscapeRope, 0x041A
 GraniteCave_1F_WarpEvents: @ 0x0850CB18
 	@ WarpEvent 0
 	semantic_warp_event 37, 12, 0x03, 0x00, MAP_NUM_ROUTE106, MAP_GROUP_ROUTE106
@@ -7427,7 +7427,7 @@ GraniteCave_1F_MapEvents: @ 0x0850CB38
 	semantic_map_events 2, 4, 0, 0, GraniteCave_1F_ObjectEvents, GraniteCave_1F_WarpEvents, 0, 0
 GraniteCave_B1F_ObjectEvents: @ 0x0850CB4C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3B, 0x00, 15, 21, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256EB4, 0x041B
+	semantic_object_event 0x01, 0x3B, 0x00, 15, 21, 0x03, 0x01, 0, 0, 0x0000, 0x0000, GraniteCave_B1F_EventScript_ItemPokeBall, 0x041B
 GraniteCave_B1F_WarpEvents: @ 0x0850CB64
 	@ WarpEvent 0
 	semantic_warp_event 25, 13, 0x03, 0x01, MAP_NUM_GRANITE_CAVE_1_F, MAP_GROUP_GRANITE_CAVE_1_F
@@ -7448,9 +7448,9 @@ GraniteCave_B1F_MapEvents: @ 0x0850CB9C
 	semantic_map_events 1, 7, 0, 0, GraniteCave_B1F_ObjectEvents, GraniteCave_B1F_WarpEvents, 0, 0
 GraniteCave_B2F_ObjectEvents: @ 0x0850CBB0
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3B, 0x00, 4, 4, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256EC1, 0x041D
+	semantic_object_event 0x01, 0x3B, 0x00, 4, 4, 0x03, 0x01, 0, 0, 0x0000, 0x0000, GraniteCave_B2F_EventScript_ItemRepel, 0x041D
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 29, 4, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256ECE, 0x041E
+	semantic_object_event 0x02, 0x3B, 0x00, 29, 4, 0x03, 0x01, 0, 0, 0x0000, 0x0000, GraniteCave_B2F_EventScript_ItemRareCandy, 0x041E
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x56, 0x00, 5, 14, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_RockSmash, 0x0011
 	@ ObjectEventTemplate 3
@@ -7503,11 +7503,11 @@ PetalburgWoods_ObjectEvents: @ 0x0850CD10
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x17, 0x00, 26, 20, 0x03, 0x01, 0, 0, 0x0000, 0x0000, 0, 0x02D4
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x3B, 0x00, 45, 7, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08256E66, 0x0420
+	semantic_object_event 0x05, 0x3B, 0x00, 45, 7, 0x03, 0x08, 0, 0, 0x0000, 0x0000, PetalburgWoods_EventScript_ItemGreatBall, 0x0420
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x3B, 0x00, 35, 20, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08256E59, 0x041F
+	semantic_object_event 0x06, 0x3B, 0x00, 35, 20, 0x03, 0x08, 0, 0, 0x0000, 0x0000, PetalburgWoods_EventScript_ItemXAttack, 0x041F
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x3B, 0x00, 4, 8, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256E73, 0x0422
+	semantic_object_event 0x07, 0x3B, 0x00, 4, 8, 0x03, 0x01, 0, 0, 0x0000, 0x0000, PetalburgWoods_EventScript_ItemEther, 0x0422
 	@ ObjectEventTemplate 7
 	semantic_object_event 0x08, 0x09, 0x00, 15, 19, 0x03, 0x03, 1, 2, 0x0000, 0x0000, PetalburgWoods_EventScript_Boy1, 0x0000
 	@ ObjectEventTemplate 8
@@ -7517,7 +7517,7 @@ PetalburgWoods_ObjectEvents: @ 0x0850CD10
 	@ ObjectEventTemplate 10
 	semantic_object_event 0x0B, 0x0D, 0x00, 30, 34, 0x03, 0x02, 2, 1, 0x0000, 0x0000, PetalburgWoods_EventScript_Boy2, 0x0000
 	@ ObjectEventTemplate 11
-	semantic_object_event 0x0C, 0x3B, 0x00, 4, 26, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256E80, 0x045D
+	semantic_object_event 0x0C, 0x3B, 0x00, 4, 26, 0x03, 0x01, 1, 1, 0x0000, 0x0000, PetalburgWoods_EventScript_ItemParalyzeHeal, 0x045D
 	@ ObjectEventTemplate 12
 	semantic_object_event 0x0D, 0x0A, 0x00, 33, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, PetalburgWoods_EventScript_Girl, 0x0000
 PetalburgWoods_WarpEvents: @ 0x0850CE48
@@ -7638,7 +7638,7 @@ JaggedPass_ObjectEvents: @ 0x0850D210
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x1F, 0x00, 16, 35, 0x03, 0x0E, 0, 0, 0x0001, 0x0004, JaggedPass_EventScript_Ethan, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x3B, 0x00, 23, 24, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256EDB, 0x042E
+	semantic_object_event 0x03, 0x3B, 0x00, 23, 24, 0x03, 0x01, 0, 0, 0x0000, 0x0000, JaggedPass_EventScript_ItemBurnHeal, 0x042E
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x20, 0x00, 9, 21, 0x03, 0x10, 1, 1, 0x0001, 0x0003, JaggedPass_EventScript_Diana, 0x0000
 	@ ObjectEventTemplate 4
@@ -7689,7 +7689,7 @@ JaggedPass_MapEvents: @ 0x0850D398
 	semantic_map_events 7, 5, 10, 2, JaggedPass_ObjectEvents, JaggedPass_WarpEvents, JaggedPass_CoordEvents, JaggedPass_BgEvents
 FieryPath_ObjectEvents: @ 0x0850D3AC
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3B, 0x00, 8, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256EF5, 0x0443
+	semantic_object_event 0x01, 0x3B, 0x00, 8, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, FieryPath_EventScript_ItemTMToxic, 0x0443
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x57, 0x00, 10, 15, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_StrengthBoulder, 0x0011
 	@ ObjectEventTemplate 2
@@ -7703,7 +7703,7 @@ FieryPath_ObjectEvents: @ 0x0850D3AC
 	@ ObjectEventTemplate 6
 	semantic_object_event 0x07, 0x57, 0x00, 5, 24, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_StrengthBoulder, 0x0016
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0x3B, 0x00, 7, 32, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256EE8, 0x0457
+	semantic_object_event 0x08, 0x3B, 0x00, 7, 32, 0x03, 0x01, 1, 1, 0x0000, 0x0000, FieryPath_EventScript_ItemFireStone, 0x0457
 FieryPath_WarpEvents: @ 0x0850D46C
 	@ WarpEvent 0
 	semantic_warp_event 26, 36, 0x03, 0x04, MAP_NUM_ROUTE112, MAP_GROUP_ROUTE112
@@ -7739,7 +7739,7 @@ MtPyre_2F_ObjectEvents: @ 0x0850D51C
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x27, 0x00, 3, 6, 0x03, 0x0A, 1, 1, 0x0001, 0x0002, MtPyre_2F_EventScript_Mark, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 0, 10, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08257054, 0x0469
+	semantic_object_event 0x02, 0x3B, 0x00, 0, 10, 0x03, 0x01, 1, 1, 0x0000, 0x0000, MtPyre_2F_EventScript_ItemUltraBall, 0x0469
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x10, 0x00, 9, 3, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, MtPyre_2F_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 3
@@ -7772,7 +7772,7 @@ MtPyre_3F_ObjectEvents: @ 0x0850D618
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x2F, 0x00, 11, 4, 0x03, 0x11, 1, 1, 0x0001, 0x0004, MtPyre_3F_EventScript_Kayla, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x3B, 0x00, 0, 7, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08257061, 0x0460
+	semantic_object_event 0x03, 0x3B, 0x00, 0, 7, 0x03, 0x01, 1, 1, 0x0000, 0x0000, MtPyre_3F_EventScript_ItemSuperRepel, 0x0460
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x14, 0x00, 6, 4, 0x03, 0x0E, 1, 1, 0x0001, 0x0004, MtPyre_3F_EventScript_Gabrielle, 0x0000
 MtPyre_3F_WarpEvents: @ 0x0850D678
@@ -7795,7 +7795,7 @@ MtPyre_4F_ObjectEvents: @ 0x0850D6BC
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x28, 0x00, 11, 7, 0x03, 0x18, 1, 1, 0x0001, 0x0002, MtPyre_4F_EventScript_Tasha, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 3, 11, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_0825706E, 0x046A
+	semantic_object_event 0x02, 0x3B, 0x00, 3, 11, 0x03, 0x01, 1, 1, 0x0000, 0x0000, MtPyre_4F_EventScript_ItemSeaIncense, 0x046A
 MtPyre_4F_WarpEvents: @ 0x0850D6EC
 	@ WarpEvent 0
 	semantic_warp_event 10, 1, 0x03, 0x01, MAP_NUM_MT_PYRE_5_F, MAP_GROUP_MT_PYRE_5_F
@@ -7816,7 +7816,7 @@ MtPyre_5F_ObjectEvents: @ 0x0850D730
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x2C, 0x00, 3, 7, 0x03, 0x11, 1, 1, 0x0001, 0x0002, MtPyre_5F_EventScript_Atsushi, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 6, 11, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_0825707B, 0x041C
+	semantic_object_event 0x02, 0x3B, 0x00, 6, 11, 0x03, 0x01, 1, 1, 0x0000, 0x0000, MtPyre_5F_EventScript_ItemLaxIncense, 0x041C
 MtPyre_5F_WarpEvents: @ 0x0850D760
 	@ WarpEvent 0
 	semantic_warp_event 2, 1, 0x03, 0x00, MAP_NUM_MT_PYRE_6_F, MAP_GROUP_MT_PYRE_6_F
@@ -7835,7 +7835,7 @@ MtPyre_6F_ObjectEvents: @ 0x0850D79C
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x28, 0x00, 6, 3, 0x03, 0x17, 1, 1, 0x0001, 0x0003, MtPyre_6F_EventScript_Valerie, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 6, 9, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08257088, 0x0441
+	semantic_object_event 0x02, 0x3B, 0x00, 6, 9, 0x03, 0x01, 1, 1, 0x0000, 0x0000, MtPyre_6F_EventScript_ItemTMShadowBall, 0x0441
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x25, 0x00, 10, 3, 0x03, 0x18, 1, 1, 0x0001, 0x0003, MtPyre_6F_EventScript_Cedric, 0x0000
 MtPyre_6F_WarpEvents: @ 0x0850D7E4
@@ -7848,9 +7848,9 @@ MtPyre_6F_MapEvents: @ 0x0850D7F4
 	semantic_map_events 3, 2, 0, 0, MtPyre_6F_ObjectEvents, MtPyre_6F_WarpEvents, 0, 0
 MtPyre_Exterior_ObjectEvents: @ 0x0850D808
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3B, 0x00, 27, 15, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08257095, 0x0431
+	semantic_object_event 0x01, 0x3B, 0x00, 27, 15, 0x03, 0x01, 0, 0, 0x0000, 0x0000, MtPyre_Exterior_EventScript_ItemMaxPotion, 0x0431
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 19, 40, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_082570A2, 0x0432
+	semantic_object_event 0x02, 0x3B, 0x00, 19, 40, 0x03, 0x01, 0, 0, 0x0000, 0x0000, MtPyre_Exterior_EventScript_ItemTMSkillSwap, 0x0432
 MtPyre_Exterior_WarpEvents: @ 0x0850D838
 	@ WarpEvent 0
 	semantic_warp_event 10, 42, 0x03, 0x01, MAP_NUM_MT_PYRE_1_F, MAP_GROUP_MT_PYRE_1_F
@@ -7945,15 +7945,15 @@ AquaHideout_B1F_ObjectEvents: @ 0x0850DAA4
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x75, 0x00, 6, 6, 0x03, 0x09, 0, 0, 0x0001, 0x0005, AquaHideout_B1F_EventScript_Grunt3, 0x039C
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x3B, 0x00, 29, 12, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_082570C9, 0x042F
+	semantic_object_event 0x03, 0x3B, 0x00, 29, 12, 0x03, 0x01, 0, 0, 0x0000, 0x0000, AquaHideout_B1F_EventScript_ItemMaxElixir, 0x042F
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x76, 0x00, 20, 18, 0x03, 0x17, 4, 0, 0x0001, 0x0004, AquaHideout_B1F_EventScript_Grunt5, 0x039C
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x3B, 0x00, 15, 9, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_082570AF, 0x0464
+	semantic_object_event 0x05, 0x3B, 0x00, 15, 9, 0x03, 0x01, 1, 1, 0x0000, 0x0000, AquaHideout_B1F_EventScript_ItemMasterBall, 0x0464
 	@ ObjectEventTemplate 5
 	semantic_object_event 0x06, 0x3B, 0x00, 16, 9, 0x03, 0x01, 1, 1, 0x0000, 0x0000, AquaHideout_B1F_EventScript_Electrode1, 0x03D1
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x3B, 0x00, 15, 10, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_082570BC, 0x046C
+	semantic_object_event 0x07, 0x3B, 0x00, 15, 10, 0x03, 0x01, 1, 1, 0x0000, 0x0000, AquaHideout_B1F_EventScript_ItemNugget, 0x046C
 	@ ObjectEventTemplate 7
 	semantic_object_event 0x08, 0x3B, 0x00, 16, 10, 0x03, 0x01, 1, 1, 0x0000, 0x0000, AquaHideout_B1F_EventScript_Electrode2, 0x03D2
 	@ ObjectEventTemplate 8
@@ -8018,7 +8018,7 @@ AquaHideout_B2F_ObjectEvents: @ 0x0850DC58
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x75, 0x00, 23, 10, 0x03, 0x2D, 4, 3, 0x0001, 0x0003, AquaHideout_B2F_EventScript_Grunt4, 0x039C
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x3B, 0x00, 3, 13, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_082570D6, 0x0430
+	semantic_object_event 0x03, 0x3B, 0x00, 3, 13, 0x03, 0x01, 0, 0, 0x0000, 0x0000, AquaHideout_B2F_EventScript_ItemNestBall, 0x0430
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x8D, 0x00, 19, 20, 0x01, 0x09, 0, 0, 0x0000, 0x0000, 0, 0x03AF
 	@ ObjectEventTemplate 4
@@ -8262,7 +8262,7 @@ SeafloorCavern_Room9_ObjectEvents: @ 0x0850E374
 	@ ObjectEventTemplate 4
 	semantic_object_event 0x05, 0x78, 0x00, 8, 42, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, 0, 0x033F
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x3B, 0x00, 14, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08257158, 0x0442
+	semantic_object_event 0x06, 0x3B, 0x00, 14, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, SeafloorCavern_Room9_EventScript_ItemTMEarthquake, 0x0442
 	@ ObjectEventTemplate 6
 	semantic_object_event 0x07, 0xCD, 0x00, 17, 38, 0x03, 0x08, 1, 1, 0x0000, 0x0000, 0, 0x02DD
 SeafloorCavern_Room9_WarpEvents: @ 0x0850E41C
@@ -8333,9 +8333,9 @@ VictoryRoad_1F_ObjectEvents: @ 0x0850E530
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x87, 0x00, 12, 25, 0x04, 0x08, 1, 1, 0x0000, 0x0000, VictoryRoad_1F_EventScript_EntranceWally, 0x035A
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x3B, 0x00, 40, 26, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_082571DA, 0x043C
+	semantic_object_event 0x05, 0x3B, 0x00, 40, 26, 0x03, 0x01, 1, 1, 0x0000, 0x0000, VictoryRoad_1F_EventScript_ItemMaxElixir, 0x043C
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x3B, 0x00, 37, 39, 0x04, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_082571E7, 0x043D
+	semantic_object_event 0x06, 0x3B, 0x00, 37, 39, 0x04, 0x01, 1, 1, 0x0000, 0x0000, VictoryRoad_1F_EventScript_ItemPPUp, 0x043D
 	@ ObjectEventTemplate 6
 	semantic_object_event 0x07, 0x87, 0x00, 31, 9, 0x03, 0x01, 1, 1, 0x0000, 0x0000, VictoryRoad_1F_EventScript_ExitWally, 0x02EF
 	@ ObjectEventTemplate 7
@@ -8400,9 +8400,9 @@ VictoryRoad_B1F_ObjectEvents: @ 0x0850E670
 	@ ObjectEventTemplate 16
 	semantic_object_event 0x11, 0x56, 0x00, 34, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_RockSmash, 0x0015
 	@ ObjectEventTemplate 17
-	semantic_object_event 0x12, 0x3B, 0x00, 42, 8, 0x04, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_082571F4, 0x043E
+	semantic_object_event 0x12, 0x3B, 0x00, 42, 8, 0x04, 0x01, 1, 1, 0x0000, 0x0000, VictoryRoad_B1F_EventScript_ItemTMPsychic, 0x043E
 	@ ObjectEventTemplate 18
-	semantic_object_event 0x13, 0x3B, 0x00, 32, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08257201, 0x043F
+	semantic_object_event 0x13, 0x3B, 0x00, 32, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, VictoryRoad_B1F_EventScript_ItemFullRestore, 0x043F
 	@ ObjectEventTemplate 19
 	semantic_object_event 0x14, 0x21, 0x00, 14, 16, 0x03, 0x08, 1, 1, 0x0001, 0x0004, VictoryRoad_B1F_EventScript_Mitchell, 0x0000
 	@ ObjectEventTemplate 20
@@ -8435,7 +8435,7 @@ VictoryRoad_B2F_ObjectEvents: @ 0x0850E8B4
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x22, 0x00, 35, 22, 0x03, 0x09, 1, 1, 0x0001, 0x0002, VictoryRoad_B2F_EventScript_Julie, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x3B, 0x00, 13, 8, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_0825720E, 0x0440
+	semantic_object_event 0x05, 0x3B, 0x00, 13, 8, 0x03, 0x01, 1, 1, 0x0000, 0x0000, VictoryRoad_B2F_EventScript_ItemFullHeal, 0x0440
 	@ ObjectEventTemplate 5
 	semantic_object_event 0x06, 0x22, 0x00, 25, 18, 0x04, 0x08, 1, 1, 0x0001, 0x0002, VictoryRoad_B2F_EventScript_Dianne, 0x0000
 	@ ObjectEventTemplate 6
@@ -8459,7 +8459,7 @@ VictoryRoad_B2F_MapEvents: @ 0x0850E994
 	semantic_map_events 7, 4, 0, 2, VictoryRoad_B2F_ObjectEvents, VictoryRoad_B2F_WarpEvents, 0, VictoryRoad_B2F_BgEvents
 ShoalCave_LowTideEntranceRoom_ObjectEvents: @ 0x0850E9A8
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3B, 0x00, 30, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08257117, 0x0439
+	semantic_object_event 0x01, 0x3B, 0x00, 30, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, ShoalCave_LowTideEntranceRoom_EventScript_ItemBigPearl, 0x0439
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x15, 0x00, 18, 15, 0x03, 0x09, 1, 1, 0x0000, 0x0000, ShoalCave_LowTideEntranceRoom_EventScript_ShellBellExpert, 0x0000
 ShoalCave_LowTideEntranceRoom_WarpEvents: @ 0x0850E9D8
@@ -8476,7 +8476,7 @@ ShoalCave_LowTideEntranceRoom_MapEvents: @ 0x0850E9F8
 	semantic_map_events 2, 4, 0, 0, ShoalCave_LowTideEntranceRoom_ObjectEvents, ShoalCave_LowTideEntranceRoom_WarpEvents, 0, 0
 ShoalCave_LowTideInnerRoom_ObjectEvents: @ 0x0850EA0C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3B, 0x00, 26, 14, 0x05, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08257124, 0x043A
+	semantic_object_event 0x01, 0x3B, 0x00, 26, 14, 0x05, 0x01, 1, 1, 0x0000, 0x0000, ShoalCave_LowTideInnerRoom_EventScript_ItemRareCandy, 0x043A
 ShoalCave_LowTideInnerRoom_WarpEvents: @ 0x0850EA24
 	@ WarpEvent 0
 	semantic_warp_event 34, 29, 0x03, 0x01, MAP_NUM_SHOAL_CAVE_LOW_TIDE_ENTRANCE_ROOM, MAP_GROUP_SHOAL_CAVE_LOW_TIDE_ENTRANCE_ROOM
@@ -8512,7 +8512,7 @@ ShoalCave_LowTideInnerRoom_MapEvents: @ 0x0850EAAC
 	semantic_map_events 1, 8, 0, 6, ShoalCave_LowTideInnerRoom_ObjectEvents, ShoalCave_LowTideInnerRoom_WarpEvents, 0, ShoalCave_LowTideInnerRoom_BgEvents
 ShoalCave_LowTideStairsRoom_ObjectEvents: @ 0x0850EAC0
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3B, 0x00, 13, 12, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08257131, 0x043B
+	semantic_object_event 0x01, 0x3B, 0x00, 13, 12, 0x03, 0x01, 1, 1, 0x0000, 0x0000, ShoalCave_LowTideStairsRoom_EventScript_ItemIceHeal, 0x043B
 ShoalCave_LowTideStairsRoom_WarpEvents: @ 0x0850EAD8
 	@ WarpEvent 0
 	semantic_warp_event 3, 12, 0x03, 0x01, MAP_NUM_SHOAL_CAVE_LOW_TIDE_INNER_ROOM, MAP_GROUP_SHOAL_CAVE_LOW_TIDE_INNER_ROOM
@@ -8565,15 +8565,15 @@ NewMauville_Entrance_MapEvents: @ 0x0850EBC0
 	semantic_map_events 0, 2, 1, 0, 0, NewMauville_Entrance_WarpEvents, NewMauville_Entrance_CoordEvents, 0
 NewMauville_Inside_ObjectEvents: @ 0x0850EBD4
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3B, 0x00, 32, 25, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256F43, 0x0433
+	semantic_object_event 0x01, 0x3B, 0x00, 32, 25, 0x03, 0x01, 0, 0, 0x0000, 0x0000, NewMauville_Inside_EventScript_ItemUltraBall, 0x0433
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 16, 22, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256F50, 0x0434
+	semantic_object_event 0x02, 0x3B, 0x00, 16, 22, 0x03, 0x01, 0, 0, 0x0000, 0x0000, NewMauville_Inside_EventScript_ItemEscapeRope, 0x0434
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x3B, 0x00, 39, 4, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256F5D, 0x0456
+	semantic_object_event 0x03, 0x3B, 0x00, 39, 4, 0x03, 0x01, 1, 1, 0x0000, 0x0000, NewMauville_Inside_EventScript_ItemThunderStone, 0x0456
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x3B, 0x00, 17, 10, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256F6A, 0x0462
+	semantic_object_event 0x04, 0x3B, 0x00, 17, 10, 0x03, 0x01, 1, 1, 0x0000, 0x0000, NewMauville_Inside_EventScript_ItemFullHeal, 0x0462
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x3B, 0x00, 2, 11, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256F77, 0x0463
+	semantic_object_event 0x05, 0x3B, 0x00, 2, 11, 0x03, 0x01, 1, 1, 0x0000, 0x0000, NewMauville_Inside_EventScript_ItemParalyzeHeal, 0x0463
 	@ ObjectEventTemplate 5
 	semantic_object_event 0x06, 0x3B, 0x00, 25, 18, 0x03, 0x01, 1, 1, 0x0000, 0x0000, NewMauville_Inside_EventScript_Voltorb1, 0x03CE
 	@ ObjectEventTemplate 6
@@ -8675,7 +8675,7 @@ AbandonedShip_Rooms_1F_ObjectEvents: @ 0x0850EE90
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x30, 0x00, 12, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, AbandonedShip_Rooms_1F_EventScript_Gentleman, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 4, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256F84, 0x0447
+	semantic_object_event 0x02, 0x3B, 0x00, 4, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, AbandonedShip_Rooms_1F_EventScript_ItemHarborMail, 0x0447
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x2D, 0x00, 10, 11, 0x03, 0x08, 1, 1, 0x0001, 0x0004, AbandonedShip_Rooms_1F_EventScript_Thalia, 0x0000
 	@ ObjectEventTemplate 3
@@ -8728,7 +8728,7 @@ AbandonedShip_Rooms_B1F_ObjectEvents: @ 0x0850EFC4
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x11, 0x00, 25, 6, 0x03, 0x09, 0, 0, 0x0000, 0x0000, AbandonedShip_Rooms_B1F_EventScript_FatMan, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 6, 7, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256F91, 0x0448
+	semantic_object_event 0x02, 0x3B, 0x00, 6, 7, 0x03, 0x01, 1, 1, 0x0000, 0x0000, AbandonedShip_Rooms_B1F_EventScript_ItemEscapeRope, 0x0448
 AbandonedShip_Rooms_B1F_WarpEvents: @ 0x0850EFF4
 	@ WarpEvent 0
 	semantic_warp_event 4, 1, 0x03, 0x02, MAP_NUM_ABANDONED_SHIP_CORRIDORS_B1F, MAP_GROUP_ABANDONED_SHIP_CORRIDORS_B1F
@@ -8743,7 +8743,7 @@ AbandonedShip_Rooms2_B1F_ObjectEvents: @ 0x0850F020
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x1F, 0x00, 3, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, AbandonedShip_Rooms2_B1F_EventScript_Camper, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 13, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256F9E, 0x0449
+	semantic_object_event 0x02, 0x3B, 0x00, 13, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, AbandonedShip_Rooms2_B1F_EventScript_ItemDiveBall, 0x0449
 AbandonedShip_Rooms2_B1F_WarpEvents: @ 0x0850F050
 	@ WarpEvent 0
 	semantic_warp_event 4, 7, 0x03, 0x01, MAP_NUM_ABANDONED_SHIP_CORRIDORS_B1F, MAP_GROUP_ABANDONED_SHIP_CORRIDORS_B1F
@@ -8766,7 +8766,7 @@ AbandonedShip_Underwater1_MapEvents: @ 0x0850F094
 	semantic_map_events 0, 2, 0, 0, 0, AbandonedShip_Underwater1_WarpEvents, 0, 0
 AbandonedShip_Room_B1F_ObjectEvents: @ 0x0850F0A8
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3B, 0x00, 4, 4, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256FAB, 0x044A
+	semantic_object_event 0x01, 0x3B, 0x00, 4, 4, 0x03, 0x01, 1, 1, 0x0000, 0x0000, AbandonedShip_Room_B1F_EventScript_ItemTMIceBeam, 0x044A
 AbandonedShip_Room_B1F_WarpEvents: @ 0x0850F0C0
 	@ WarpEvent 0
 	semantic_warp_event 4, 7, 0x03, 0x05, MAP_NUM_ABANDONED_SHIP_CORRIDORS_B1F, MAP_GROUP_ABANDONED_SHIP_CORRIDORS_B1F
@@ -8781,7 +8781,7 @@ AbandonedShip_Rooms2_1F_ObjectEvents: @ 0x0850F0E4
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x1A, 0x00, 6, 13, 0x03, 0x08, 0, 0, 0x0001, 0x0001, AbandonedShip_Rooms2_1F_EventScript_Kira, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x3B, 0x00, 4, 4, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256FB8, 0x044B
+	semantic_object_event 0x03, 0x3B, 0x00, 4, 4, 0x03, 0x01, 1, 1, 0x0000, 0x0000, AbandonedShip_Rooms2_1F_EventScript_ItemRevive, 0x044B
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x37, 0x00, 3, 2, 0x03, 0x0A, 1, 1, 0x0001, 0x0003, AbandonedShip_Rooms2_1F_EventScript_Garrison, 0x0000
 	@ ObjectEventTemplate 4
@@ -8800,7 +8800,7 @@ AbandonedShip_CaptainsOffice_ObjectEvents: @ 0x0850F188
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x2E, 0x00, 3, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, AbandonedShip_CaptainsOffice_EventScript_CaptSternAide, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 0, 6, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256FC5, 0x044C
+	semantic_object_event 0x02, 0x3B, 0x00, 0, 6, 0x03, 0x01, 1, 1, 0x0000, 0x0000, AbandonedShip_CaptainsOffice_EventScript_ItemStorageKey, 0x044C
 AbandonedShip_CaptainsOffice_WarpEvents: @ 0x0850F1B8
 	@ WarpEvent 0
 	semantic_warp_event 7, 6, 0x03, 0x04, MAP_NUM_ABANDONED_SHIP_DECK, MAP_GROUP_ABANDONED_SHIP_DECK
@@ -8842,13 +8842,13 @@ AbandonedShip_HiddenFloorCorridors_MapEvents: @ 0x0850F258
 	semantic_map_events 0, 6, 0, 4, 0, AbandonedShip_HiddenFloorCorridors_WarpEvents, 0, AbandonedShip_HiddenFloorCorridors_BgEvents
 AbandonedShip_HiddenFloorRooms_ObjectEvents: @ 0x0850F26C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3B, 0x00, 41, 4, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256FD2, 0x0435
+	semantic_object_event 0x01, 0x3B, 0x00, 41, 4, 0x03, 0x01, 0, 0, 0x0000, 0x0000, AbandonedShip_HiddenFloorRooms_EventScript_ItemLuxuryBall, 0x0435
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 16, 10, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08256FDF, 0x0436
+	semantic_object_event 0x02, 0x3B, 0x00, 16, 10, 0x03, 0x01, 0, 0, 0x0000, 0x0000, AbandonedShip_HiddenFloorRooms_EventScript_ItemScanner, 0x0436
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x3B, 0x00, 5, 11, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256FF9, 0x044E
+	semantic_object_event 0x03, 0x3B, 0x00, 5, 11, 0x03, 0x01, 1, 1, 0x0000, 0x0000, AbandonedShip_HiddenFloorRooms_EventScript_ItemTMRainDance, 0x044E
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x3B, 0x00, 31, 11, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08256FEC, 0x044D
+	semantic_object_event 0x04, 0x3B, 0x00, 31, 11, 0x03, 0x01, 1, 1, 0x0000, 0x0000, AbandonedShip_HiddenFloorRooms_EventScript_ItemWaterStone, 0x044D
 AbandonedShip_HiddenFloorRooms_WarpEvents: @ 0x0850F2CC
 	@ WarpEvent 0
 	semantic_warp_event 6, 14, 0x03, 0x00, MAP_NUM_ABANDONED_SHIP_HIDDEN_FLOOR_CORRIDORS, MAP_GROUP_ABANDONED_SHIP_HIDDEN_FLOOR_CORRIDORS
@@ -9039,7 +9039,7 @@ SealedChamber_InnerRoom_MapEvents: @ 0x0850F6A0
 	semantic_map_events 0, 1, 0, 9, 0, SealedChamber_InnerRoom_WarpEvents, 0, SealedChamber_InnerRoom_BgEvents
 ScorchedSlab_ObjectEvents: @ 0x0850F6B4
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3B, 0x00, 7, 5, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08257006, 0x0437
+	semantic_object_event 0x01, 0x3B, 0x00, 7, 5, 0x03, 0x01, 0, 0, 0x0000, 0x0000, ScorchedSlab_EventScript_ItemTMSunnyDay, 0x0437
 ScorchedSlab_WarpEvents: @ 0x0850F6CC
 	@ WarpEvent 0
 	semantic_warp_event 7, 16, 0x01, 0x01, MAP_NUM_ROUTE120, MAP_GROUP_ROUTE120
@@ -9117,9 +9117,9 @@ SkyPillar_4F_MapEvents: @ 0x0850F818
 	semantic_map_events 0, 3, 0, 0, 0, SkyPillar_4F_WarpEvents, 0, 0
 ShoalCave_LowTideIceRoom_ObjectEvents: @ 0x0850F82C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3B, 0x00, 12, 8, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_0825713E, 0x0458
+	semantic_object_event 0x01, 0x3B, 0x00, 12, 8, 0x03, 0x01, 1, 1, 0x0000, 0x0000, ShoalCave_LowTideIceRoom_EventScript_ItemTMHail, 0x0458
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 12, 21, 0x04, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_0825714B, 0x0459
+	semantic_object_event 0x02, 0x3B, 0x00, 12, 21, 0x04, 0x01, 1, 1, 0x0000, 0x0000, ShoalCave_LowTideIceRoom_EventScript_ItemNeverMeltIce, 0x0459
 ShoalCave_LowTideIceRoom_WarpEvents: @ 0x0850F85C
 	@ WarpEvent 0
 	semantic_warp_event 17, 10, 0x03, 0x03, MAP_NUM_SHOAL_CAVE_LOW_TIDE_LOWER_ROOM, MAP_GROUP_SHOAL_CAVE_LOW_TIDE_LOWER_ROOM
@@ -9152,7 +9152,7 @@ MagmaHideout_1F_ObjectEvents: @ 0x0850F8F8
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x77, 0x00, 4, 5, 0x00, 0x0A, 1, 1, 0x0001, 0x0002, MagmaHideout_1F_EventScript_Grunt1, 0x0359
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 3, 20, 0x00, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08257235, 0x047F
+	semantic_object_event 0x02, 0x3B, 0x00, 3, 20, 0x00, 0x01, 1, 1, 0x0000, 0x0000, MagmaHideout_1F_EventScript_ItemRareCandy, 0x047F
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x77, 0x00, 30, 20, 0x03, 0x09, 1, 1, 0x0001, 0x0004, MagmaHideout_1F_EventScript_Grunt2, 0x0359
 	@ ObjectEventTemplate 3
@@ -9198,13 +9198,13 @@ MagmaHideout_2F_2R_ObjectEvents: @ 0x0850FA48
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x77, 0x00, 25, 11, 0x03, 0x0A, 1, 1, 0x0001, 0x0002, MagmaHideout_2F_2R_EventScript_Grunt7, 0x0359
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x3B, 0x00, 21, 7, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08257242, 0x048C
+	semantic_object_event 0x03, 0x3B, 0x00, 21, 7, 0x03, 0x01, 1, 1, 0x0000, 0x0000, MagmaHideout_2F_2R_EventScript_ItemMaxElixir, 0x048C
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x77, 0x00, 8, 9, 0x03, 0x08, 1, 1, 0x0001, 0x0004, MagmaHideout_2F_2R_EventScript_Grunt6, 0x0359
 	@ ObjectEventTemplate 4
 	semantic_object_event 0x05, 0x78, 0x00, 7, 13, 0x03, 0x0A, 1, 1, 0x0001, 0x0001, MagmaHideout_2F_2R_EventScript_Grunt15, 0x0359
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x3B, 0x00, 14, 6, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_0825724F, 0x048D
+	semantic_object_event 0x06, 0x3B, 0x00, 14, 6, 0x03, 0x01, 1, 1, 0x0000, 0x0000, MagmaHideout_2F_2R_EventScript_ItemFullRestore, 0x048D
 MagmaHideout_2F_2R_WarpEvents: @ 0x0850FAD8
 	@ WarpEvent 0
 	semantic_warp_event 10, 22, 0x03, 0x00, MAP_NUM_MAGMA_HIDEOUT_2_F_1_R, MAP_GROUP_MAGMA_HIDEOUT_2_F_1_R
@@ -9219,7 +9219,7 @@ MagmaHideout_3F_1R_ObjectEvents: @ 0x0850FAFC
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x78, 0x00, 21, 21, 0x00, 0x09, 1, 1, 0x0001, 0x0004, MagmaHideout_3F_1R_EventScript_Grunt16, 0x0359
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x3B, 0x00, 9, 16, 0x00, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_0825725C, 0x048E
+	semantic_object_event 0x03, 0x3B, 0x00, 9, 16, 0x00, 0x01, 1, 1, 0x0000, 0x0000, MagmaHideout_3F_1R_EventScript_ItemNugget, 0x048E
 MagmaHideout_3F_1R_WarpEvents: @ 0x0850FB44
 	@ WarpEvent 0
 	semantic_warp_event 7, 21, 0x00, 0x00, MAP_NUM_MAGMA_HIDEOUT_4_F, MAP_GROUP_MAGMA_HIDEOUT_4_F
@@ -9234,7 +9234,7 @@ MagmaHideout_3F_2R_ObjectEvents: @ 0x0850FB70
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x77, 0x00, 16, 3, 0x00, 0x11, 1, 1, 0x0001, 0x0003, MagmaHideout_3F_2R_EventScript_Grunt10, 0x0359
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 5, 9, 0x00, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08257269, 0x048F
+	semantic_object_event 0x02, 0x3B, 0x00, 5, 9, 0x00, 0x01, 1, 1, 0x0000, 0x0000, MagmaHideout_3F_2R_EventScript_ItemPPMax, 0x048F
 MagmaHideout_3F_2R_WarpEvents: @ 0x0850FBA0
 	@ WarpEvent 0
 	semantic_warp_event 12, 15, 0x00, 0x01, MAP_NUM_MAGMA_HIDEOUT_3_F_1_R, MAP_GROUP_MAGMA_HIDEOUT_3_F_1_R
@@ -9257,7 +9257,7 @@ MagmaHideout_4F_ObjectEvents: @ 0x0850FBBC
 	@ ObjectEventTemplate 6
 	semantic_object_event 0x07, 0xCE, 0x00, 16, 17, 0x03, 0x08, 1, 1, 0x0000, 0x0000, 0, 0x0352
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0x3B, 0x00, 3, 7, 0x00, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08257276, 0x0490
+	semantic_object_event 0x08, 0x3B, 0x00, 3, 7, 0x00, 0x01, 1, 1, 0x0000, 0x0000, MagmaHideout_4F_EventScript_ItemMaxRevive, 0x0490
 MagmaHideout_4F_WarpEvents: @ 0x0850FC7C
 	@ WarpEvent 0
 	semantic_warp_event 46, 7, 0x00, 0x00, MAP_NUM_MAGMA_HIDEOUT_3_F_1_R, MAP_GROUP_MAGMA_HIDEOUT_3_F_1_R
@@ -9268,7 +9268,7 @@ MagmaHideout_4F_MapEvents: @ 0x0850FC8C
 	semantic_map_events 8, 2, 0, 0, MagmaHideout_4F_ObjectEvents, MagmaHideout_4F_WarpEvents, 0, 0
 MagmaHideout_3F_3R_ObjectEvents: @ 0x0850FCA0
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3B, 0x00, 9, 19, 0x00, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08257283, 0x0423
+	semantic_object_event 0x01, 0x3B, 0x00, 9, 19, 0x00, 0x01, 1, 1, 0x0000, 0x0000, MagmaHideout_3F_3R_EventScript_ItemEscapeRope, 0x0423
 MagmaHideout_3F_3R_WarpEvents: @ 0x0850FCB8
 	@ WarpEvent 0
 	semantic_warp_event 16, 1, 0x00, 0x01, MAP_NUM_MAGMA_HIDEOUT_2_F_3_R, MAP_GROUP_MAGMA_HIDEOUT_2_F_3_R
@@ -9338,7 +9338,7 @@ DesertUnderpass_MapEvents: @ 0x0850FE20
 	semantic_map_events 1, 1, 0, 0, DesertUnderpass_ObjectEvents, DesertUnderpass_WarpEvents, 0, 0
 ArtisanCave_B1F_ObjectEvents: @ 0x0850FE34
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3B, 0x00, 32, 38, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_0825721B, 0x048A
+	semantic_object_event 0x01, 0x3B, 0x00, 32, 38, 0x03, 0x01, 1, 1, 0x0000, 0x0000, ArtisanCave_B1F_EventScript_ItemHPUp, 0x048A
 ArtisanCave_B1F_WarpEvents: @ 0x0850FE4C
 	@ WarpEvent 0
 	semantic_warp_event 8, 48, 0x00, 0x0A, MAP_NUM_BATTLE_FRONTIER_OUTSIDE_WEST, MAP_GROUP_BATTLE_FRONTIER_OUTSIDE_WEST
@@ -9358,7 +9358,7 @@ ArtisanCave_B1F_MapEvents: @ 0x0850FE8C
 	semantic_map_events 1, 2, 0, 4, ArtisanCave_B1F_ObjectEvents, ArtisanCave_B1F_WarpEvents, 0, ArtisanCave_B1F_BgEvents
 ArtisanCave_1F_ObjectEvents: @ 0x0850FEA0
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3B, 0x00, 14, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08257228, 0x048B
+	semantic_object_event 0x01, 0x3B, 0x00, 14, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, ArtisanCave_1F_EventScript_ItemCarbos, 0x048B
 ArtisanCave_1F_WarpEvents: @ 0x0850FEB8
 	@ WarpEvent 0
 	semantic_warp_event 10, 17, 0x00, 0x0D, MAP_NUM_BATTLE_FRONTIER_OUTSIDE_EAST, MAP_GROUP_BATTLE_FRONTIER_OUTSIDE_EAST
@@ -10925,7 +10925,7 @@ SafariZone_Northwest_ObjectEvents: @ 0x08513848
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x13, 0x00, 8, 8, 0x05, 0x08, 0, 0, 0x0000, 0x0000, SafariZone_Northwest_EventScript_Man, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 33, 7, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08257013, 0x0446
+	semantic_object_event 0x02, 0x3B, 0x00, 33, 7, 0x03, 0x01, 1, 1, 0x0000, 0x0000, SafariZone_Northwest_EventScript_ItemTMSolarBeam, 0x0446
 SafariZone_Northwest_MapEvents: @ 0x08513878
 	@ struct MapEvents
 	semantic_map_events 2, 0, 0, 0, SafariZone_Northwest_ObjectEvents, 0, 0, 0
@@ -10947,7 +10947,7 @@ SafariZone_North_ObjectEvents: @ 0x0851388C
 	@ ObjectEventTemplate 7
 	semantic_object_event 0x08, 0x56, 0x00, 27, 7, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_RockSmash, 0x0016
 	@ ObjectEventTemplate 8
-	semantic_object_event 0x09, 0x3B, 0x00, 7, 6, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08257020, 0x045F
+	semantic_object_event 0x09, 0x3B, 0x00, 7, 6, 0x03, 0x01, 1, 1, 0x0000, 0x0000, SafariZone_North_EventScript_ItemCalcium, 0x045F
 SafariZone_North_MapEvents: @ 0x08513964
 	@ struct MapEvents
 	semantic_map_events 9, 0, 0, 0, SafariZone_North_ObjectEvents, 0, 0, 0
@@ -10955,7 +10955,7 @@ SafariZone_Southwest_ObjectEvents: @ 0x08513978
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x14, 0x00, 22, 9, 0x03, 0x08, 0, 0, 0x0000, 0x0000, SafariZone_Southwest_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x3B, 0x00, 0, 37, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_0825702D, 0x046B
+	semantic_object_event 0x02, 0x3B, 0x00, 0, 37, 0x03, 0x01, 1, 1, 0x0000, 0x0000, SafariZone_Southwest_EventScript_ItemMaxRevive, 0x046B
 SafariZone_Southwest_WarpEvents: @ 0x085139A8
 	@ WarpEvent 0
 	semantic_warp_event 29, 7, 0x03, 0x00, MAP_NUM_SAFARI_ZONE_REST_HOUSE, MAP_GROUP_SAFARI_ZONE_REST_HOUSE
@@ -11202,7 +11202,7 @@ SafariZone_Northeast_ObjectEvents: @ 0x08514094
 	@ ObjectEventTemplate 7
 	semantic_object_event 0x08, 0x56, 0x00, 12, 8, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_RockSmash, 0x0012
 	@ ObjectEventTemplate 8
-	semantic_object_event 0x09, 0x3B, 0x00, 8, 17, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_0825703A, 0x0491
+	semantic_object_event 0x09, 0x3B, 0x00, 8, 17, 0x03, 0x01, 1, 1, 0x0000, 0x0000, SafariZone_Northeast_EventScript_ItemNugget, 0x0491
 SafariZone_Northeast_BgEvents: @ 0x0851416C
 	@ BgEvent 0
 	semantic_bg_hidden_item_event 31, 35, 0x03, ITEM_RARE_CANDY, 0x006A
@@ -11219,7 +11219,7 @@ SafariZone_Southeast_ObjectEvents: @ 0x08514198
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x0C, 0x00, 8, 26, 0x03, 0x02, 1, 1, 0x0000, 0x0000, SafariZone_Southeast_EventScript_LittleGirl, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x3B, 0x00, 31, 15, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08257047, 0x0492
+	semantic_object_event 0x04, 0x3B, 0x00, 31, 15, 0x03, 0x01, 1, 1, 0x0000, 0x0000, SafariZone_Southeast_EventScript_ItemBigPearl, 0x0492
 	@ ObjectEventTemplate 4
 	semantic_object_event 0x05, 0x1F, 0x00, 12, 16, 0x03, 0x09, 1, 1, 0x0000, 0x0000, SafariZone_Southeast_EventScript_ExpansionZoneAttendant, 0x02EB
 SafariZone_Southeast_BgEvents: @ 0x08514210
@@ -12533,7 +12533,7 @@ Route110_TrickHousePuzzle1_ObjectEvents: @ 0x085166B4
 	@ ObjectEventTemplate 11
 	semantic_object_event 0x0C, 0x52, 0x00, 0, 6, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_CutTree, 0x001B
 	@ ObjectEventTemplate 12
-	semantic_object_event 0x0D, 0x3B, 0x00, 9, 4, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08257165, 0x0424
+	semantic_object_event 0x0D, 0x3B, 0x00, 9, 4, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route110_TrickHousePuzzle1_EventScript_ItemOrangeMail, 0x0424
 	@ ObjectEventTemplate 13
 	semantic_object_event 0x0E, 0x52, 0x00, 4, 8, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_CutTree, 0x001C
 	@ ObjectEventTemplate 14
@@ -12559,9 +12559,9 @@ Route110_TrickHousePuzzle2_ObjectEvents: @ 0x08516854
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x0E, 0x00, 11, 9, 0x03, 0x09, 0, 0, 0x0001, 0x0002, Route110_TrickHousePuzzle2_EventScript_Georgia, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x3B, 0x00, 8, 17, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_0825717F, 0x0426
+	semantic_object_event 0x04, 0x3B, 0x00, 8, 17, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route110_TrickHousePuzzle2_EventScript_ItemWaveMail, 0x0426
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x3B, 0x00, 3, 13, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08257172, 0x0425
+	semantic_object_event 0x05, 0x3B, 0x00, 3, 13, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route110_TrickHousePuzzle2_EventScript_ItemHarborMail, 0x0425
 Route110_TrickHousePuzzle2_WarpEvents: @ 0x085168CC
 	@ WarpEvent 0
 	semantic_warp_event 0, 21, 0x03, 0x02, MAP_NUM_ROUTE110_TRICK_HOUSE_ENTRANCE, MAP_GROUP_ROUTE110_TRICK_HOUSE_ENTRANCE
@@ -12592,9 +12592,9 @@ Route110_TrickHousePuzzle3_ObjectEvents: @ 0x08516944
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x37, 0x00, 10, 10, 0x03, 0x08, 0, 0, 0x0001, 0x0001, Route110_TrickHousePuzzle3_EventScript_Alan, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x3B, 0x00, 1, 2, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08257199, 0x0428
+	semantic_object_event 0x04, 0x3B, 0x00, 1, 2, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route110_TrickHousePuzzle3_EventScript_ItemWoodMail, 0x0428
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x3B, 0x00, 4, 2, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_0825718C, 0x0427
+	semantic_object_event 0x05, 0x3B, 0x00, 4, 2, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route110_TrickHousePuzzle3_EventScript_ItemShadowMail, 0x0427
 	@ ObjectEventTemplate 5
 	semantic_object_event 0x06, 0x56, 0x00, 1, 20, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_RockSmash, 0x0015
 	@ ObjectEventTemplate 6
@@ -12629,7 +12629,7 @@ Route110_TrickHousePuzzle4_ObjectEvents: @ 0x08516A64
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x2C, 0x00, 2, 14, 0x03, 0x0A, 0, 0, 0x0001, 0x0002, Route110_TrickHousePuzzle4_EventScript_Yuji, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x3B, 0x00, 2, 5, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_082571A6, 0x0429
+	semantic_object_event 0x04, 0x3B, 0x00, 2, 5, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route110_TrickHousePuzzle4_EventScript_ItemMechMail, 0x0429
 	@ ObjectEventTemplate 4
 	semantic_object_event 0x05, 0x57, 0x00, 13, 3, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_StrengthBoulder, 0x0011
 	@ ObjectEventTemplate 5
@@ -12742,7 +12742,7 @@ Route110_TrickHousePuzzle6_ObjectEvents: @ 0x08516E14
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x1F, 0x00, 4, 5, 0x03, 0x07, 0, 0, 0x0001, 0x0001, Route110_TrickHousePuzzle6_EventScript_Sebastian, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x3B, 0x00, 11, 21, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_082571B3, 0x042B
+	semantic_object_event 0x04, 0x3B, 0x00, 11, 21, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route110_TrickHousePuzzle6_EventScript_ItemGlitterMail, 0x042B
 Route110_TrickHousePuzzle6_WarpEvents: @ 0x08516E74
 	@ WarpEvent 0
 	semantic_warp_event 0, 21, 0x03, 0x02, MAP_NUM_ROUTE110_TRICK_HOUSE_ENTRANCE, MAP_GROUP_ROUTE110_TRICK_HOUSE_ENTRANCE
@@ -12764,7 +12764,7 @@ Route110_TrickHousePuzzle7_ObjectEvents: @ 0x08516EAC
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x28, 0x00, 8, 17, 0x00, 0x09, 0, 0, 0x0001, 0x0001, Route110_TrickHousePuzzle7_EventScript_Patricia, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x3B, 0x00, 5, 12, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_082571C0, 0x042C
+	semantic_object_event 0x04, 0x3B, 0x00, 5, 12, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route110_TrickHousePuzzle7_EventScript_ItemTropicMail, 0x042C
 	@ ObjectEventTemplate 4
 	semantic_object_event 0x05, 0x25, 0x00, 9, 2, 0x03, 0x08, 1, 1, 0x0001, 0x0001, Route110_TrickHousePuzzle7_EventScript_Alvaro, 0x0000
 	@ ObjectEventTemplate 5
@@ -12825,7 +12825,7 @@ Route110_TrickHousePuzzle8_ObjectEvents: @ 0x0851704C
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x22, 0x00, 8, 17, 0x03, 0x09, 0, 0, 0x0001, 0x0001, Route110_TrickHousePuzzle8_EventScript_Keira, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x3B, 0x00, 2, 2, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_082571CD, 0x042D
+	semantic_object_event 0x04, 0x3B, 0x00, 2, 2, 0x03, 0x01, 0, 0, 0x0000, 0x0000, Route110_TrickHousePuzzle8_EventScript_ItemBeadMail, 0x042D
 Route110_TrickHousePuzzle8_WarpEvents: @ 0x085170AC
 	@ WarpEvent 0
 	semantic_warp_event 0, 21, 0x03, 0x02, MAP_NUM_ROUTE110_TRICK_HOUSE_ENTRANCE, MAP_GROUP_ROUTE110_TRICK_HOUSE_ENTRANCE
