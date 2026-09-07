@@ -3374,11 +3374,11 @@ LittlerootTown_BrendansHouse_1F_ObjectEvents: @ 0x085057B8
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x60, 0x00, 4, 5, 0x03, 0x41, 0, 0, 0x0000, 0x0000, PlayersHouse_1F_EventScript_Vigoroth1, 0x02F2
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x1A, 0x00, 2, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F04A6, 0x0310
+	semantic_object_event 0x04, 0x1A, 0x00, 2, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, RivalsHouse_1F_EventScript_RivalMom, 0x0310
 	@ ObjectEventTemplate 4
 	semantic_object_event 0x05, 0x81, 0x00, 5, 6, 0x03, 0x09, 1, 1, 0x0000, 0x0000, 0, 0x02DE
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x05, 0x00, 1, 5, 0x03, 0x05, 1, 1, 0x0000, 0x0000, EventScript_JP_081F04F0, 0x02DF
+	semantic_object_event 0x06, 0x05, 0x00, 1, 5, 0x03, 0x05, 1, 1, 0x0000, 0x0000, RivalsHouse_1F_EventScript_RivalSibling, 0x02DF
 	@ ObjectEventTemplate 6
 	semantic_object_event 0x07, 0x64, 0x00, 8, 8, 0x03, 0x07, 1, 1, 0x0000, 0x0000, 0, 0x02E9
 LittlerootTown_BrendansHouse_1F_WarpEvents: @ 0x08505860
@@ -3456,11 +3456,11 @@ LittlerootTown_MaysHouse_1F_ObjectEvents: @ 0x08505A98
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x5F, 0x00, 9, 3, 0x03, 0x1B, 3, 0, 0x0000, 0x0000, PlayersHouse_1F_EventScript_Vigoroth2, 0x02F3
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x1A, 0x00, 8, 7, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081F04A6, 0x0311
+	semantic_object_event 0x04, 0x1A, 0x00, 8, 7, 0x03, 0x09, 0, 0, 0x0000, 0x0000, RivalsHouse_1F_EventScript_RivalMom, 0x0311
 	@ ObjectEventTemplate 4
 	semantic_object_event 0x05, 0x81, 0x00, 5, 6, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, 0, 0x02DE
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x05, 0x00, 9, 5, 0x03, 0x05, 1, 1, 0x0000, 0x0000, EventScript_JP_081F04F0, 0x02E0
+	semantic_object_event 0x06, 0x05, 0x00, 9, 5, 0x03, 0x05, 1, 1, 0x0000, 0x0000, RivalsHouse_1F_EventScript_RivalSibling, 0x02E0
 	@ ObjectEventTemplate 6
 	semantic_object_event 0x07, 0x69, 0x00, 2, 8, 0x03, 0x07, 1, 1, 0x0000, 0x0000, 0, 0x02EA
 LittlerootTown_MaysHouse_1F_WarpEvents: @ 0x08505B40
@@ -3472,13 +3472,13 @@ LittlerootTown_MaysHouse_1F_WarpEvents: @ 0x08505B40
 	semantic_warp_event 2, 2, 0x00, 0x00, MAP_NUM_LITTLEROOT_TOWN_MAYS_HOUSE_2F, MAP_GROUP_LITTLEROOT_TOWN_MAYS_HOUSE_2F
 LittlerootTown_MaysHouse_1F_CoordEvents: @ 0x08505B58
 	@ CoordEvent 0
-	semantic_coord_event 2, 8, 0x00, 0x4092, 0x0004, EventScript_JP_081F04FF
+	semantic_coord_event 2, 8, 0x00, 0x4092, 0x0004, LittlerootTown_MaysHouse_1F_EventScript_GoSeeRoom
 	@ CoordEvent 1
-	semantic_coord_event 1, 3, 0x00, 0x408D, 0x0002, EventScript_JP_081F051A
+	semantic_coord_event 1, 3, 0x00, 0x408D, 0x0002, LittlerootTown_MaysHouse_1F_EventScript_MeetRival0
 	@ CoordEvent 2
-	semantic_coord_event 2, 4, 0x00, 0x408D, 0x0002, EventScript_JP_081F0526
+	semantic_coord_event 2, 4, 0x00, 0x408D, 0x0002, LittlerootTown_MaysHouse_1F_EventScript_MeetRival1
 	@ CoordEvent 3
-	semantic_coord_event 3, 3, 0x00, 0x408D, 0x0002, EventScript_JP_081F0532
+	semantic_coord_event 3, 3, 0x00, 0x408D, 0x0002, LittlerootTown_MaysHouse_1F_EventScript_MeetRival2
 LittlerootTown_MaysHouse_1F_MapEvents: @ 0x08505B98
 	@ struct MapEvents
 	semantic_map_events 7, 3, 4, 0, LittlerootTown_MaysHouse_1F_ObjectEvents, LittlerootTown_MaysHouse_1F_WarpEvents, LittlerootTown_MaysHouse_1F_CoordEvents, 0

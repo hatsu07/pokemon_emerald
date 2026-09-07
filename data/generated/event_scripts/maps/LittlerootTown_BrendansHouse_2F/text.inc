@@ -54,64 +54,64 @@ EventScript_081F0358: @ 0x081F0358
 gMapScriptDispatch_LittlerootTown_MaysHouse_1F_OnLoad_OnTransition_OnFrame: @ 0x081F0358
 	@ map script dispatch table
 	.byte 0x01
-	.4byte EventScript_JP_081F0368
+	.4byte LittlerootTown_MaysHouse_1F_OnLoad
 	.byte 0x03
-	.4byte EventScript_JP_081F03A7
+	.4byte LittlerootTown_MaysHouse_1F_OnTransition
 	.byte 0x02
 	.4byte gMapScriptConditionTable_LittlerootTown_MaysHouse_1F_OnFrame
 	.byte 0
-EventScript_JP_081F0368: @ 0x081F0368
+LittlerootTown_MaysHouse_1F_OnLoad: @ 0x081F0368
 	compare_var_to_value 0x4092, 0x0006
-	call_if 0x00, EventScript_JP_081F037D
+	call_if 0x00, LittlerootTown_MaysHouse_1F_EventScript_SetMovingBoxes
 	checkflag 0x0112
-	call_if 0x01, EventScript_JP_081F0390
+	call_if 0x01, LittlerootTown_MaysHouse_1F_EventScript_CheckShowShoesManual
 	end
-EventScript_JP_081F037D: @ 0x081F037D
+LittlerootTown_MaysHouse_1F_EventScript_SetMovingBoxes: @ 0x081F037D
 	setmetatile 0x0005, 0x0004, 0x0270, 0x0001
 	setmetatile 0x0005, 0x0002, 0x0268, 0x0001
 	return
-EventScript_JP_081F0390: @ 0x081F0390
+LittlerootTown_MaysHouse_1F_EventScript_CheckShowShoesManual: @ 0x081F0390
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F039D
+	goto_if 0x01, LittlerootTown_MaysHouse_1F_EventScript_ShowRunningShoesManual
 	return
-EventScript_JP_081F039D: @ 0x081F039D
+LittlerootTown_MaysHouse_1F_EventScript_ShowRunningShoesManual: @ 0x081F039D
 	setmetatile 0x0006, 0x0007, 0x0293, 0x0001
 	return
-EventScript_JP_081F03A7: @ 0x081F03A7
+LittlerootTown_MaysHouse_1F_OnTransition: @ 0x081F03A7
 	compare_var_to_value 0x4092, 0x0003
-	call_if 0x01, EventScript_JP_081F03E1
+	call_if 0x01, LittlerootTown_MaysHouse_1F_EventScript_MoveMomToDoor
 	compare_var_to_value 0x4092, 0x0005
-	call_if 0x01, EventScript_JP_081F03C9
+	call_if 0x01, LittlerootTown_MaysHouse_1F_EventScript_MoveMomToStairs
 	compare_var_to_value 0x4092, 0x0006
-	call_if 0x01, EventScript_JP_081F03D5
+	call_if 0x01, LittlerootTown_MaysHouse_1F_EventScript_MoveMomToTV
 	end
-EventScript_JP_081F03C9: @ 0x081F03C9
+LittlerootTown_MaysHouse_1F_EventScript_MoveMomToStairs: @ 0x081F03C9
 	setobjectxyperm 0x0001, 0x0002, 0x0004
 	setobjectmovementtype 0x0001, 0x07
 	return
-EventScript_JP_081F03D5: @ 0x081F03D5
+LittlerootTown_MaysHouse_1F_EventScript_MoveMomToTV: @ 0x081F03D5
 	setobjectxyperm 0x0001, 0x0006, 0x0005
 	setobjectmovementtype 0x0001, 0x07
 	return
-EventScript_JP_081F03E1: @ 0x081F03E1
+LittlerootTown_MaysHouse_1F_EventScript_MoveMomToDoor: @ 0x081F03E1
 	setobjectxyperm 0x0001, 0x0001, 0x0008
 	setobjectmovementtype 0x0001, 0x07
 	return
 gMapScriptConditionTable_LittlerootTown_MaysHouse_1F_OnFrame: @ 0x081F03ED
 	@ conditional map script table
 	.2byte 0x4092, 0x0003
-	.4byte EventScript_JP_081F043F
+	.4byte LittlerootTown_MaysHouse_1F_EventScript_EnterHouseMovingIn
 	.2byte 0x4092, 0x0005
-	.4byte EventScript_JP_081F0417
+	.4byte LittlerootTown_MaysHouse_1F_EventScript_GoUpstairsToSetClock
 	.2byte 0x4092, 0x0006
-	.4byte EventScript_JP_081F0450
+	.4byte LittlerootTown_MaysHouse_1F_EventScript_PetalburgGymReport
 	.2byte 0x408C, 0x0001
-	.4byte EventScript_JP_081F0461
+	.4byte LittlerootTown_MaysHouse_1F_EventScript_YoureNewNeighbor
 	.2byte 0x4082, 0x0003
 	.4byte PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV
 	.2byte 0
-EventScript_JP_081F0417: @ 0x081F0417
+LittlerootTown_MaysHouse_1F_EventScript_GoUpstairsToSetClock: @ 0x081F0417
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -119,19 +119,19 @@ EventScript_JP_081F0417: @ 0x081F0417
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_BrendansHouse_2F_Movement_WalkUp
+	applymovement 0x00FF, LittlerootTown_MaysHouse_1F_Movement_PushTowardStairs
 	@ event command: applymovement
-	applymovement 0x0001, LittlerootTown_BrendansHouse_2F_Movement_WalkUp
+	applymovement 0x0001, LittlerootTown_MaysHouse_1F_Movement_PushTowardStairs
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: warp
 	warp MAP_ID_LITTLEROOT_TOWN_MAYS_HOUSE_2F, 0xFF, 0x0001, 0x0001
 	.byte 0x27, 0x6B, 0x02
-LittlerootTown_BrendansHouse_2F_Movement_WalkUp: @ 0x081F043D
+LittlerootTown_MaysHouse_1F_Movement_PushTowardStairs: @ 0x081F043D
 	@ object movement sequence
 	walk_up
 	step_end
-EventScript_JP_081F043F: @ 0x081F043F
+LittlerootTown_MaysHouse_1F_EventScript_EnterHouseMovingIn: @ 0x081F043F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -139,7 +139,7 @@ EventScript_JP_081F043F: @ 0x081F043F
 	setvar 0x8005, 0x0001
 	goto PlayersHouse_1F_EventScript_EnterHouseMovingIn
 	.byte 0x02
-EventScript_JP_081F0450: @ 0x081F0450
+LittlerootTown_MaysHouse_1F_EventScript_PetalburgGymReport: @ 0x081F0450
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -147,7 +147,7 @@ EventScript_JP_081F0450: @ 0x081F0450
 	setvar 0x8005, 0x0001
 	goto PlayersHouse_1F_EventScript_PetalburgGymReportFemale
 	.byte 0x02
-EventScript_JP_081F0461: @ 0x081F0461
+LittlerootTown_MaysHouse_1F_EventScript_YoureNewNeighbor: @ 0x081F0461
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -163,7 +163,7 @@ EventScript_JP_081F0461: @ 0x081F0461
 	@ event command: applymovement
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterRight
 	@ event command: applymovement
-	applymovement 0x0004, LittlerootTown_BrendansHouse_2F_Movement_WalkDown_WalkLeftX5
+	applymovement 0x0004, LittlerootTown_MaysHouse_1F_Movement_RivalMomApproach
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: special
@@ -174,7 +174,7 @@ EventScript_JP_081F0461: @ 0x081F0461
 	setvar 0x408C, 0x0002
 	releaseall
 	end
-LittlerootTown_BrendansHouse_2F_Movement_WalkDown_WalkLeftX5: @ 0x081F049F
+LittlerootTown_MaysHouse_1F_Movement_RivalMomApproach: @ 0x081F049F
 	@ object movement sequence
 	walk_down
 	walk_left
@@ -183,41 +183,41 @@ LittlerootTown_BrendansHouse_2F_Movement_WalkDown_WalkLeftX5: @ 0x081F049F
 	walk_left
 	walk_left
 	step_end
-.globl EventScript_JP_081F04A6
-EventScript_JP_081F04A6: @ 0x081F04A6
+.globl RivalsHouse_1F_EventScript_RivalMom
+RivalsHouse_1F_EventScript_RivalMom: @ 0x081F04A6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x0082
-	goto_if 0x01, EventScript_JP_081F04E6
+	goto_if 0x01, RivalsHouse_1F_EventScript_GoHomeEverySoOften
 	checkflag 0x0860
-	goto_if 0x01, EventScript_JP_081F04DC
+	goto_if 0x01, RivalsHouse_1F_EventScript_RivalIsOnRoute103
 	compare_var_to_value 0x408D, 0x0003
-	goto_if 0x01, EventScript_JP_081F04D2
+	goto_if 0x01, RivalsHouse_1F_EventScript_RivalTooBusy
 	@ event command: special
 	special GetRivalSonDaughterString
 	loadword 0x00, RivalsHouse_1F_Text_LikeChildLikeFather
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F04D2: @ 0x081F04D2
+RivalsHouse_1F_EventScript_RivalTooBusy: @ 0x081F04D2
 	loadword 0x00, RivalsHouse_1F_Text_TooBusyToNoticeVisit
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F04DC: @ 0x081F04DC
+RivalsHouse_1F_EventScript_RivalIsOnRoute103: @ 0x081F04DC
 	loadword 0x00, RivalsHouse_1F_Text_WentOutToRoute103
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F04E6: @ 0x081F04E6
+RivalsHouse_1F_EventScript_GoHomeEverySoOften: @ 0x081F04E6
 	loadword 0x00, RivalsHouse_1F_Text_ShouldGoHomeEverySoOften
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F04F0
-EventScript_JP_081F04F0: @ 0x081F04F0
+.globl RivalsHouse_1F_EventScript_RivalSibling
+RivalsHouse_1F_EventScript_RivalSibling: @ 0x081F04F0
 	lock
 	faceplayer
 	@ event command: special
@@ -226,8 +226,8 @@ EventScript_JP_081F04F0: @ 0x081F04F0
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F04FF
-EventScript_JP_081F04FF: @ 0x081F04FF
+.globl LittlerootTown_MaysHouse_1F_EventScript_GoSeeRoom
+LittlerootTown_MaysHouse_1F_EventScript_GoSeeRoom: @ 0x081F04FF
 	lockall
 	setvar 0x8004, 0x0001
 	setvar 0x8005, 0x0001
@@ -237,27 +237,27 @@ EventScript_JP_081F04FF: @ 0x081F04FF
 	waitmovement 0x0000
 	goto PlayersHouse_1F_EventScript_MomGoSeeRoom
 	.byte 0x02
-.globl EventScript_JP_081F051A
-EventScript_JP_081F051A: @ 0x081F051A
+.globl LittlerootTown_MaysHouse_1F_EventScript_MeetRival0
+LittlerootTown_MaysHouse_1F_EventScript_MeetRival0: @ 0x081F051A
 	lockall
 	setvar 0x8008, 0x0000
-	goto EventScript_JP_081F053E
+	goto LittlerootTown_MaysHouse_1F_EventScript_MeetRival
 	.byte 0x02
-.globl EventScript_JP_081F0526
-EventScript_JP_081F0526: @ 0x081F0526
+.globl LittlerootTown_MaysHouse_1F_EventScript_MeetRival1
+LittlerootTown_MaysHouse_1F_EventScript_MeetRival1: @ 0x081F0526
 	lockall
 	setvar 0x8008, 0x0001
-	goto EventScript_JP_081F053E
+	goto LittlerootTown_MaysHouse_1F_EventScript_MeetRival
 	.byte 0x02
-.globl EventScript_JP_081F0532
-EventScript_JP_081F0532: @ 0x081F0532
+.globl LittlerootTown_MaysHouse_1F_EventScript_MeetRival2
+LittlerootTown_MaysHouse_1F_EventScript_MeetRival2: @ 0x081F0532
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	setvar 0x8008, 0x0002
-	goto EventScript_JP_081F053E
+	goto LittlerootTown_MaysHouse_1F_EventScript_MeetRival
 	.byte 0x02
-EventScript_JP_081F053E: @ 0x081F053E
+LittlerootTown_MaysHouse_1F_EventScript_MeetRival: @ 0x081F053E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	playse 0x0009
@@ -275,23 +275,23 @@ EventScript_JP_081F053E: @ 0x081F053E
 	@ event command: waitmovement
 	waitmovement 0x0000
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x05, EventScript_JP_081F05DD
+	call_if 0x05, LittlerootTown_MaysHouse_1F_EventScript_PlayerFaceMay
 	playbgm 0x019F, 0x01
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_081F05E8
+	call_if 0x01, LittlerootTown_MaysHouse_1F_EventScript_MayApproachPlayer0
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_081F05F3
+	call_if 0x01, LittlerootTown_MaysHouse_1F_EventScript_MayApproachPlayer1
 	compare_var_to_value 0x8008, 0x0002
-	call_if 0x01, EventScript_JP_081F05FE
+	call_if 0x01, LittlerootTown_MaysHouse_1F_EventScript_MayApproachPlayer2
 	loadword 0x00, RivalsHouse_1F_Text_MayWhoAreYou
 	callstd 0x04
 	closemessage
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_081F061D
+	call_if 0x01, LittlerootTown_MaysHouse_1F_EventScript_MayGoUpstairs0
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_081F062F
+	call_if 0x01, LittlerootTown_MaysHouse_1F_EventScript_MayGoUpstairs1
 	compare_var_to_value 0x8008, 0x0002
-	call_if 0x01, EventScript_JP_081F0641
+	call_if 0x01, LittlerootTown_MaysHouse_1F_EventScript_MayGoUpstairs2
 	playse 0x0009
 	@ event command: removeobject
 	removeobject 0x0007
@@ -305,7 +305,7 @@ EventScript_JP_081F053E: @ 0x081F053E
 	fadedefaultbgm
 	releaseall
 	end
-EventScript_JP_081F05DD: @ 0x081F05DD
+LittlerootTown_MaysHouse_1F_EventScript_PlayerFaceMay: @ 0x081F05DD
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -313,31 +313,31 @@ EventScript_JP_081F05DD: @ 0x081F05DD
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F05E8: @ 0x081F05E8
+LittlerootTown_MaysHouse_1F_EventScript_MayApproachPlayer0: @ 0x081F05E8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0007, LittlerootTown_BrendansHouse_2F_Movement_WalkInPlaceFastestLeft_WalkLeft_WalkInPlaceFastestUp_WalkUpX4
+	applymovement 0x0007, LittlerootTown_MaysHouse_1F_Movement_MayApproachPlayer0
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F05F3: @ 0x081F05F3
+LittlerootTown_MaysHouse_1F_EventScript_MayApproachPlayer1: @ 0x081F05F3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0007, LittlerootTown_BrendansHouse_2F_Movement_WalkUpX3
+	applymovement 0x0007, LittlerootTown_MaysHouse_1F_Movement_MayApproachPlayer1
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F05FE: @ 0x081F05FE
+LittlerootTown_MaysHouse_1F_EventScript_MayApproachPlayer2: @ 0x081F05FE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0007, LittlerootTown_BrendansHouse_2F_Movement_WalkInPlaceFastestRight_WalkRight_WalkInPlaceFastestUp_WalkUpX4
+	applymovement 0x0007, LittlerootTown_MaysHouse_1F_Movement_MayApproachPlayer2
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-LittlerootTown_BrendansHouse_2F_Movement_WalkInPlaceFastestLeft_WalkLeft_WalkInPlaceFastestUp_WalkUpX4: @ 0x081F0609
+LittlerootTown_MaysHouse_1F_Movement_MayApproachPlayer0: @ 0x081F0609
 	@ object movement sequence
 	walk_in_place_fastest_left
 	walk_left
@@ -347,13 +347,13 @@ LittlerootTown_BrendansHouse_2F_Movement_WalkInPlaceFastestLeft_WalkLeft_WalkInP
 	walk_up
 	walk_up
 	step_end
-LittlerootTown_BrendansHouse_2F_Movement_WalkUpX3: @ 0x081F0611
+LittlerootTown_MaysHouse_1F_Movement_MayApproachPlayer1: @ 0x081F0611
 	@ object movement sequence
 	walk_up
 	walk_up
 	walk_up
 	step_end
-LittlerootTown_BrendansHouse_2F_Movement_WalkInPlaceFastestRight_WalkRight_WalkInPlaceFastestUp_WalkUpX4: @ 0x081F0615
+LittlerootTown_MaysHouse_1F_Movement_MayApproachPlayer2: @ 0x081F0615
 	@ object movement sequence
 	walk_in_place_fastest_right
 	walk_right
@@ -363,43 +363,43 @@ LittlerootTown_BrendansHouse_2F_Movement_WalkInPlaceFastestRight_WalkRight_WalkI
 	walk_up
 	walk_up
 	step_end
-EventScript_JP_081F061D: @ 0x081F061D
+LittlerootTown_MaysHouse_1F_EventScript_MayGoUpstairs0: @ 0x081F061D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_BrendansHouse_2F_Movement_Delay16_Delay8_WalkInPlaceFastestRight
+	applymovement 0x00FF, LittlerootTown_MaysHouse_1F_Movement_PlayerWatchMayExit0
 	@ event command: applymovement
-	applymovement 0x0007, LittlerootTown_BrendansHouse_2F_Movement_WalkInPlaceFastestRight_WalkRight_WalkInPlaceFastestUp_WalkUpX2
+	applymovement 0x0007, LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs0
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F062F: @ 0x081F062F
+LittlerootTown_MaysHouse_1F_EventScript_MayGoUpstairs1: @ 0x081F062F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_BrendansHouse_2F_Movement_Delay16_Delay8_WalkInPlaceFastestRight_Delay16X2_WalkInPlaceFastestUp
+	applymovement 0x00FF, LittlerootTown_MaysHouse_1F_Movement_PlayerWatchMayExit1
 	@ event command: applymovement
-	applymovement 0x0007, LittlerootTown_BrendansHouse_2F_Movement_WalkInPlaceFastestRight_WalkRight_WalkInPlaceFastestUp_WalkUpX2_Then9Actions_WalkLeft_WalkInPlaceFastestUp_WalkUp
+	applymovement 0x0007, LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs1
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F0641: @ 0x081F0641
+LittlerootTown_MaysHouse_1F_EventScript_MayGoUpstairs2: @ 0x081F0641
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_BrendansHouse_2F_Movement_Delay16_Delay8_WalkInPlaceFastestLeft
+	applymovement 0x00FF, LittlerootTown_MaysHouse_1F_Movement_PlayerWatchMayExit2
 	@ event command: applymovement
-	applymovement 0x0007, LittlerootTown_BrendansHouse_2F_Movement_WalkInPlaceFastestLeft_WalkLeft_WalkInPlaceFastestUp_WalkUpX2
+	applymovement 0x0007, LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs2
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-LittlerootTown_BrendansHouse_2F_Movement_Delay16_Delay8_WalkInPlaceFastestRight: @ 0x081F0653
+LittlerootTown_MaysHouse_1F_Movement_PlayerWatchMayExit0: @ 0x081F0653
 	@ object movement sequence
 	delay_16
 	delay_8
 	walk_in_place_fastest_right
 	step_end
-LittlerootTown_BrendansHouse_2F_Movement_Delay16_Delay8_WalkInPlaceFastestRight_Delay16X2_WalkInPlaceFastestUp: @ 0x081F0657
+LittlerootTown_MaysHouse_1F_Movement_PlayerWatchMayExit1: @ 0x081F0657
 	@ object movement sequence
 	delay_16
 	delay_8
@@ -408,13 +408,13 @@ LittlerootTown_BrendansHouse_2F_Movement_Delay16_Delay8_WalkInPlaceFastestRight_
 	delay_16
 	walk_in_place_fastest_up
 	step_end
-LittlerootTown_BrendansHouse_2F_Movement_Delay16_Delay8_WalkInPlaceFastestLeft: @ 0x081F065E
+LittlerootTown_MaysHouse_1F_Movement_PlayerWatchMayExit2: @ 0x081F065E
 	@ object movement sequence
 	delay_16
 	delay_8
 	walk_in_place_fastest_left
 	step_end
-LittlerootTown_BrendansHouse_2F_Movement_WalkInPlaceFastestRight_WalkRight_WalkInPlaceFastestUp_WalkUpX2: @ 0x081F0662
+LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs0: @ 0x081F0662
 	@ object movement sequence
 	walk_in_place_fastest_right
 	walk_right
@@ -422,7 +422,7 @@ LittlerootTown_BrendansHouse_2F_Movement_WalkInPlaceFastestRight_WalkRight_WalkI
 	walk_up
 	walk_up
 	step_end
-LittlerootTown_BrendansHouse_2F_Movement_WalkInPlaceFastestRight_WalkRight_WalkInPlaceFastestUp_WalkUpX2_Then9Actions_WalkLeft_WalkInPlaceFastestUp_WalkUp: @ 0x081F0668
+LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs1: @ 0x081F0668
 	@ object movement sequence
 	walk_in_place_fastest_right
 	walk_right
@@ -434,7 +434,7 @@ LittlerootTown_BrendansHouse_2F_Movement_WalkInPlaceFastestRight_WalkRight_WalkI
 	walk_in_place_fastest_up
 	walk_up
 	step_end
-LittlerootTown_BrendansHouse_2F_Movement_WalkInPlaceFastestLeft_WalkLeft_WalkInPlaceFastestUp_WalkUpX2: @ 0x081F0672
+LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs2: @ 0x081F0672
 	@ object movement sequence
 	walk_in_place_fastest_left
 	walk_left
