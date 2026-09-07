@@ -193,49 +193,49 @@ LilycoveCity_LilycoveMuseum_2F_Text_ThesePaintingsOfYourPokemon: @ 0x08206898
 gMapScriptDispatch_LilycoveCity_ContestLobby_OnTransition_OnFrame: @ 0x082068D1
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_082068DC
+	.4byte LilycoveCity_ContestLobby_OnTransition
 	.byte 0x02
 	.4byte gMapScriptConditionTable_LilycoveCity_ContestLobby_OnFrame
 	.byte 0
-EventScript_JP_082068DC: @ 0x082068DC
+LilycoveCity_ContestLobby_OnTransition: @ 0x082068DC
 	call EventScript_JP_08253F43
-	call EventScript_JP_082068E7
+	call LilycoveCity_ContestLobby_EventScript_TryShowBlendMaster
 	end
-EventScript_JP_082068E7: @ 0x082068E7
+LilycoveCity_ContestLobby_EventScript_TryShowBlendMaster: @ 0x082068E7
 	getpricereduction 0x0004
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_082068FC
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ShowBlendMaster
 	clearflag 0x0369
 	setflag 0x0340
 	return
-EventScript_JP_082068FC: @ 0x082068FC
+LilycoveCity_ContestLobby_EventScript_ShowBlendMaster: @ 0x082068FC
 	setflag 0x0369
 	clearflag 0x0340
 	return
 gMapScriptConditionTable_LilycoveCity_ContestLobby_OnFrame: @ 0x08206903
 	@ conditional map script table
 	.2byte 0x4099, 0x0001
-	.4byte EventScript_JP_08206915
+	.4byte LilycoveCity_ContestLobby_EventScript_TryDoContestArtist
 	.2byte 0x4099, 0x0002
-	.4byte EventScript_JP_08206AE7
+	.4byte LilycoveCity_ContestLobby_EventScript_TryDoLinkContestArtist
 	.2byte 0
-EventScript_JP_08206915: @ 0x08206915
+LilycoveCity_ContestLobby_EventScript_TryDoContestArtist: @ 0x08206915
 	checkflag 0x0307
-	goto_if 0x01, EventScript_JP_08206924
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ContestArtist
 	setvar 0x4099, 0x0000
 	end
-EventScript_JP_08206924: @ 0x08206924
+LilycoveCity_ContestLobby_EventScript_ContestArtist: @ 0x08206924
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	@ event command: addobject
 	addobject 0x0004
 	@ event command: applymovement
-	applymovement 0x0004, LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX3_WalkRightX4
+	applymovement 0x0004, LilycoveCity_ContestLobby_Movement_ArtistApproachPlayer
 	@ event command: waitmovement
 	waitmovement 0x0004
 	@ event command: applymovement
-	applymovement 0x00FF, LilycoveCity_LilycoveMuseum_2F_Movement_WalkInPlaceFastestLeft_1
+	applymovement 0x00FF, LilycoveCity_ContestLobby_Movement_PlayerFaceArtist
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, LilycoveCity_ContestLobby_Text_YourPokemonSpurredMeToPaint
@@ -247,12 +247,12 @@ EventScript_JP_08206924: @ 0x08206924
 	loadword 0x00, LilycoveCity_ContestLobby_Text_ShouldITakePaintingToMuseum
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0820696A
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_TakePaintingToMuseum
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082069A4
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ConfirmDontTakePainting
 	releaseall
 	end
-EventScript_JP_0820696A: @ 0x0820696A
+LilycoveCity_ContestLobby_EventScript_TakePaintingToMuseum: @ 0x0820696A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, LilycoveCity_ContestLobby_Text_IllTakePaintingToMuseum
@@ -263,29 +263,29 @@ EventScript_JP_0820696A: @ 0x0820696A
 	setvar 0x4099, 0x0000
 	specialvar_ 0x800D, 0x005B
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_082069D4
+	call_if 0x01, LilycoveCity_ContestLobby_EventScript_ReceivedArtistRibbon
 	@ event command: applymovement
-	applymovement 0x0004, LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX8_1
+	applymovement 0x0004, LilycoveCity_ContestLobby_Movement_ArtistExit
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: removeobject
 	removeobject 0x0004
-	call EventScript_JP_08206A20
-	call EventScript_JP_08206A76
+	call LilycoveCity_ContestLobby_EventScript_UpdateMuseumPatrons
+	call LilycoveCity_ContestLobby_EventScript_SetPaintingFlag
 	releaseall
 	end
-EventScript_JP_082069A4: @ 0x082069A4
+LilycoveCity_ContestLobby_EventScript_ConfirmDontTakePainting: @ 0x082069A4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, LilycoveCity_ContestLobby_Text_TakeHomeButIdLikeToTakeToMuseum
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0820696A
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_TakePaintingToMuseum
 	loadword 0x00, LilycoveCity_ContestLobby_Text_FineThatsTheWayItIs
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x0004, LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX8_1
+	applymovement 0x0004, LilycoveCity_ContestLobby_Movement_ArtistExit
 	@ event command: waitmovement
 	waitmovement 0x0000
 	setvar 0x4099, 0x0000
@@ -293,14 +293,14 @@ EventScript_JP_082069A4: @ 0x082069A4
 	removeobject 0x0004
 	releaseall
 	end
-EventScript_JP_082069D4: @ 0x082069D4
+LilycoveCity_ContestLobby_EventScript_ReceivedArtistRibbon: @ 0x082069D4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	incrementgamestat 0x2A
 	@ event command: special
 	special BufferContestWinnerMonName
 	@ event command: applymovement
-	applymovement 0x0004, LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX3_1
+	applymovement 0x0004, LilycoveCity_ContestLobby_Movement_ArtistBeginToExit
 	@ event command: waitmovement
 	waitmovement 0x0000
 	playse 0x0015
@@ -309,7 +309,7 @@ EventScript_JP_082069D4: @ 0x082069D4
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x0004, LilycoveCity_LilycoveMuseum_2F_Movement_Delay16X4_WalkFastUpX3_WalkInPlaceFastestRight
+	applymovement 0x0004, LilycoveCity_ContestLobby_Movement_ArtistReturnToPlayer
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, LilycoveCity_ContestLobby_Text_TakeMementoOfPainting
@@ -324,64 +324,64 @@ EventScript_JP_082069D4: @ 0x082069D4
 	callstd 0x04
 	closemessage
 	return
-EventScript_JP_08206A20: @ 0x08206A20
+LilycoveCity_ContestLobby_EventScript_UpdateMuseumPatrons: @ 0x08206A20
 	specialvar_ 0x8004, 0x0089
 	copyvar 0x8000, 0x8004
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08206A62
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ShowPatron1
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08206A66
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ShowPatron2
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08206A6A
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ShowPatron3
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_08206A6E
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ShowPatron4
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_08206A72
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ShowTourists
 	return
-EventScript_JP_08206A62: @ 0x08206A62
+LilycoveCity_ContestLobby_EventScript_ShowPatron1: @ 0x08206A62
 	clearflag 0x0308
 	return
-EventScript_JP_08206A66: @ 0x08206A66
+LilycoveCity_ContestLobby_EventScript_ShowPatron2: @ 0x08206A66
 	clearflag 0x0309
 	return
-EventScript_JP_08206A6A: @ 0x08206A6A
+LilycoveCity_ContestLobby_EventScript_ShowPatron3: @ 0x08206A6A
 	clearflag 0x030A
 	return
-EventScript_JP_08206A6E: @ 0x08206A6E
+LilycoveCity_ContestLobby_EventScript_ShowPatron4: @ 0x08206A6E
 	clearflag 0x030B
 	return
-EventScript_JP_08206A72: @ 0x08206A72
+LilycoveCity_ContestLobby_EventScript_ShowTourists: @ 0x08206A72
 	clearflag 0x030C
 	return
-EventScript_JP_08206A76: @ 0x08206A76
+LilycoveCity_ContestLobby_EventScript_SetPaintingFlag: @ 0x08206A76
 	copyvar 0x8000, 0x8011
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08206AB3
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_MadeCoolPainting
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08206AB7
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_MadeBeautyPainting
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08206ABB
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_MadeCutePainting
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08206ABF
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_MadeSmartPainting
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_08206AC3
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_MadeToughPainting
 	return
-EventScript_JP_08206AB3: @ 0x08206AB3
+LilycoveCity_ContestLobby_EventScript_MadeCoolPainting: @ 0x08206AB3
 	setflag 0x00A0
 	return
-EventScript_JP_08206AB7: @ 0x08206AB7
+LilycoveCity_ContestLobby_EventScript_MadeBeautyPainting: @ 0x08206AB7
 	setflag 0x00A1
 	return
-EventScript_JP_08206ABB: @ 0x08206ABB
+LilycoveCity_ContestLobby_EventScript_MadeCutePainting: @ 0x08206ABB
 	setflag 0x00A2
 	return
-EventScript_JP_08206ABF: @ 0x08206ABF
+LilycoveCity_ContestLobby_EventScript_MadeSmartPainting: @ 0x08206ABF
 	setflag 0x00A3
 	return
-EventScript_JP_08206AC3: @ 0x08206AC3
+LilycoveCity_ContestLobby_EventScript_MadeToughPainting: @ 0x08206AC3
 	setflag 0x00A4
 	return
-LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX3_WalkRightX4: @ 0x08206AC7
+LilycoveCity_ContestLobby_Movement_ArtistApproachPlayer: @ 0x08206AC7
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -391,7 +391,7 @@ LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX3_WalkRightX4: @ 0x08206AC7
 	walk_right
 	walk_right
 	step_end
-LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX8_1: @ 0x08206ACF
+LilycoveCity_ContestLobby_Movement_ArtistExit: @ 0x08206ACF
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -402,17 +402,17 @@ LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX8_1: @ 0x08206ACF
 	walk_down
 	walk_down
 	step_end
-LilycoveCity_LilycoveMuseum_2F_Movement_WalkInPlaceFastestLeft_1: @ 0x08206AD8
+LilycoveCity_ContestLobby_Movement_PlayerFaceArtist: @ 0x08206AD8
 	@ object movement sequence
 	walk_in_place_fastest_left
 	step_end
-LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX3_1: @ 0x08206ADA
+LilycoveCity_ContestLobby_Movement_ArtistBeginToExit: @ 0x08206ADA
 	@ object movement sequence
 	walk_down
 	walk_down
 	walk_down
 	step_end
-LilycoveCity_LilycoveMuseum_2F_Movement_Delay16X4_WalkFastUpX3_WalkInPlaceFastestRight: @ 0x08206ADE
+LilycoveCity_ContestLobby_Movement_ArtistReturnToPlayer: @ 0x08206ADE
 	@ object movement sequence
 	delay_16
 	delay_16
@@ -423,23 +423,23 @@ LilycoveCity_LilycoveMuseum_2F_Movement_Delay16X4_WalkFastUpX3_WalkInPlaceFastes
 	walk_fast_up
 	walk_in_place_fastest_right
 	step_end
-EventScript_JP_08206AE7: @ 0x08206AE7
+LilycoveCity_ContestLobby_EventScript_TryDoLinkContestArtist: @ 0x08206AE7
 	checkflag 0x0307
-	goto_if 0x01, EventScript_JP_08206AF6
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_LinkContestArtist
 	setvar 0x4099, 0x0000
 	end
-EventScript_JP_08206AF6: @ 0x08206AF6
+LilycoveCity_ContestLobby_EventScript_LinkContestArtist: @ 0x08206AF6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	@ event command: addobject
 	addobject 0x000B
 	@ event command: applymovement
-	applymovement 0x000B, LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX3_WalkLeftX5
+	applymovement 0x000B, LilycoveCity_ContestLobby_Movement_LinkArtistApproachPlayer
 	@ event command: waitmovement
 	waitmovement 0x000B
 	@ event command: applymovement
-	applymovement 0x00FF, LilycoveCity_LilycoveMuseum_2F_Movement_WalkInPlaceFastestRight_1
+	applymovement 0x00FF, LilycoveCity_ContestLobby_Movement_PlayerFaceLinkArtist
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, LilycoveCity_ContestLobby_Text_YourPokemonSpurredMeToPaint
@@ -450,11 +450,11 @@ EventScript_JP_08206AF6: @ 0x08206AF6
 	loadword 0x00, LilycoveCity_ContestLobby_Text_ShouldITakePaintingToMuseum
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08206B3A
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_TakePaintingToMuseumLink
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08206B74
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ConfirmDontTakePaintingLink
 	end
-EventScript_JP_08206B3A: @ 0x08206B3A
+LilycoveCity_ContestLobby_EventScript_TakePaintingToMuseumLink: @ 0x08206B3A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, LilycoveCity_ContestLobby_Text_IllTakePaintingToMuseum
@@ -465,29 +465,29 @@ EventScript_JP_08206B3A: @ 0x08206B3A
 	setvar 0x4099, 0x0000
 	specialvar_ 0x800D, 0x005B
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_08206BA4
+	call_if 0x01, LilycoveCity_ContestLobby_EventScript_ReceivedLinkArtistRibbon
 	@ event command: applymovement
-	applymovement 0x000B, LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX8_2
+	applymovement 0x000B, LilycoveCity_ContestLobby_Movement_LinkArtistExit
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: removeobject
 	removeobject 0x000B
-	call EventScript_JP_08206A20
-	call EventScript_JP_08206A76
+	call LilycoveCity_ContestLobby_EventScript_UpdateMuseumPatrons
+	call LilycoveCity_ContestLobby_EventScript_SetPaintingFlag
 	releaseall
 	end
-EventScript_JP_08206B74: @ 0x08206B74
+LilycoveCity_ContestLobby_EventScript_ConfirmDontTakePaintingLink: @ 0x08206B74
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, LilycoveCity_ContestLobby_Text_TakeHomeButIdLikeToTakeToMuseum
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08206B3A
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_TakePaintingToMuseumLink
 	loadword 0x00, LilycoveCity_ContestLobby_Text_FineThatsTheWayItIs
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x000B, LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX8_2
+	applymovement 0x000B, LilycoveCity_ContestLobby_Movement_LinkArtistExit
 	@ event command: waitmovement
 	waitmovement 0x0000
 	setvar 0x4099, 0x0000
@@ -495,7 +495,7 @@ EventScript_JP_08206B74: @ 0x08206B74
 	removeobject 0x000B
 	releaseall
 	end
-EventScript_JP_08206BA4: @ 0x08206BA4
+LilycoveCity_ContestLobby_EventScript_ReceivedLinkArtistRibbon: @ 0x08206BA4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	incrementgamestat 0x2A
@@ -503,7 +503,7 @@ EventScript_JP_08206BA4: @ 0x08206BA4
 	@ event command: special
 	special BufferContestWinnerMonName
 	@ event command: applymovement
-	applymovement 0x000B, LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX3_2
+	applymovement 0x000B, LilycoveCity_ContestLobby_Movement_LinkArtistBeginExit
 	@ event command: waitmovement
 	waitmovement 0x0000
 	playse 0x0015
@@ -512,7 +512,7 @@ EventScript_JP_08206BA4: @ 0x08206BA4
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x000B, LilycoveCity_LilycoveMuseum_2F_Movement_Delay16X4_WalkFastUpX3_WalkInPlaceFastestLeft
+	applymovement 0x000B, LilycoveCity_ContestLobby_Movement_LinkArtistReturnToPlayer
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, LilycoveCity_ContestLobby_Text_TakeMementoOfPainting
@@ -527,7 +527,7 @@ EventScript_JP_08206BA4: @ 0x08206BA4
 	callstd 0x04
 	closemessage
 	return
-LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX3_WalkLeftX5: @ 0x08206BF3
+LilycoveCity_ContestLobby_Movement_LinkArtistApproachPlayer: @ 0x08206BF3
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -538,7 +538,7 @@ LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX3_WalkLeftX5: @ 0x08206BF3
 	walk_left
 	walk_left
 	step_end
-LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX8_2: @ 0x08206BFC
+LilycoveCity_ContestLobby_Movement_LinkArtistExit: @ 0x08206BFC
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -549,17 +549,17 @@ LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX8_2: @ 0x08206BFC
 	walk_down
 	walk_down
 	step_end
-LilycoveCity_LilycoveMuseum_2F_Movement_WalkInPlaceFastestRight_1: @ 0x08206C05
+LilycoveCity_ContestLobby_Movement_PlayerFaceLinkArtist: @ 0x08206C05
 	@ object movement sequence
 	walk_in_place_fastest_right
 	step_end
-LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX3_2: @ 0x08206C07
+LilycoveCity_ContestLobby_Movement_LinkArtistBeginExit: @ 0x08206C07
 	@ object movement sequence
 	walk_down
 	walk_down
 	walk_down
 	step_end
-LilycoveCity_LilycoveMuseum_2F_Movement_Delay16X4_WalkFastUpX3_WalkInPlaceFastestLeft: @ 0x08206C0B
+LilycoveCity_ContestLobby_Movement_LinkArtistReturnToPlayer: @ 0x08206C0B
 	@ object movement sequence
 	delay_16
 	delay_16
