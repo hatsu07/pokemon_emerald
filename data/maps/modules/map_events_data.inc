@@ -5488,21 +5488,21 @@ FortreeCity_House1_MapEvents: @ 0x085093B0
 	semantic_map_events 3, 2, 0, 0, FortreeCity_House1_ObjectEvents, FortreeCity_House1_WarpEvents, 0, 0
 FortreeCity_Gym_ObjectEvents: @ 0x085093C4
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x82, 0x00, 15, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_082043BB, 0x0000
+	semantic_object_event 0x01, 0x82, 0x00, 15, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, FortreeCity_Gym_EventScript_Winona, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x42, 0x00, 4, 14, 0x03, 0x08, 0, 0, 0x0001, 0x0003, EventScript_JP_0820449B, 0x0000
+	semantic_object_event 0x02, 0x42, 0x00, 4, 14, 0x03, 0x08, 0, 0, 0x0001, 0x0003, FortreeCity_Gym_EventScript_Jared, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x1F, 0x00, 10, 10, 0x03, 0x09, 0, 0, 0x0001, 0x0002, EventScript_JP_082044C9, 0x0000
+	semantic_object_event 0x03, 0x1F, 0x00, 10, 10, 0x03, 0x09, 0, 0, 0x0001, 0x0002, FortreeCity_Gym_EventScript_Flint, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x20, 0x00, 5, 17, 0x03, 0x09, 0, 0, 0x0001, 0x0001, EventScript_JP_082044E0, 0x0000
+	semantic_object_event 0x04, 0x20, 0x00, 5, 17, 0x03, 0x09, 0, 0, 0x0001, 0x0001, FortreeCity_Gym_EventScript_Ashley, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x42, 0x00, 9, 8, 0x03, 0x08, 0, 0, 0x0001, 0x0002, EventScript_JP_082044B2, 0x0000
+	semantic_object_event 0x05, 0x42, 0x00, 9, 8, 0x03, 0x08, 0, 0, 0x0001, 0x0002, FortreeCity_Gym_EventScript_Edwardo, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x17, 0x00, 15, 21, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08204525, 0x0000
+	semantic_object_event 0x06, 0x17, 0x00, 15, 21, 0x03, 0x08, 0, 0, 0x0000, 0x0000, FortreeCity_Gym_EventScript_GymGuide, 0x0000
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x42, 0x00, 4, 23, 0x03, 0x0A, 1, 1, 0x0001, 0x0001, EventScript_JP_082044F7, 0x0000
+	semantic_object_event 0x07, 0x42, 0x00, 4, 23, 0x03, 0x0A, 1, 1, 0x0001, 0x0001, FortreeCity_Gym_EventScript_Humberto, 0x0000
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0x42, 0x00, 1, 10, 0x03, 0x07, 1, 1, 0x0001, 0x0003, EventScript_JP_0820450E, 0x0000
+	semantic_object_event 0x08, 0x42, 0x00, 1, 10, 0x03, 0x07, 1, 1, 0x0001, 0x0003, FortreeCity_Gym_EventScript_Darius, 0x0000
 FortreeCity_Gym_WarpEvents: @ 0x08509484
 	@ WarpEvent 0
 	semantic_warp_event 15, 24, 0x00, 0x02, MAP_NUM_FORTREE_CITY, MAP_GROUP_FORTREE_CITY
@@ -5510,9 +5510,9 @@ FortreeCity_Gym_WarpEvents: @ 0x08509484
 	semantic_warp_event 16, 24, 0x00, 0x02, MAP_NUM_FORTREE_CITY, MAP_GROUP_FORTREE_CITY
 FortreeCity_Gym_BgEvents: @ 0x08509494
 	@ BgEvent 0
-	semantic_bg_script_event 14, 21, 0x00, 0x01, EventScript_JP_08204544
+	semantic_bg_script_event 14, 21, 0x00, 0x01, FortreeCity_Gym_EventScript_LeftGymStatue
 	@ BgEvent 1
-	semantic_bg_script_event 17, 21, 0x00, 0x01, EventScript_JP_08204554
+	semantic_bg_script_event 17, 21, 0x00, 0x01, FortreeCity_Gym_EventScript_RightGymStatue
 FortreeCity_Gym_MapEvents: @ 0x085094AC
 	@ struct MapEvents
 	semantic_map_events 8, 2, 0, 2, FortreeCity_Gym_ObjectEvents, FortreeCity_Gym_WarpEvents, 0, FortreeCity_Gym_BgEvents
