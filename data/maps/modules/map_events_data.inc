@@ -5875,69 +5875,69 @@ LilycoveCity_ContestLobby_MapEvents: @ 0x08509F68
 	semantic_map_events 25, 4, 0, 12, LilycoveCity_ContestLobby_ObjectEvents, LilycoveCity_ContestLobby_WarpEvents, 0, LilycoveCity_ContestLobby_BgEvents
 LilycoveCity_ContestHall_ObjectEvents: @ 0x08509F7C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x07, 0x00, 30, 30, 0x03, 0x02, 4, 4, 0x0000, 0x0000, EventScript_JP_082077BA, 0x0000
+	semantic_object_event 0x01, 0x07, 0x00, 30, 30, 0x03, 0x02, 4, 4, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_Boy1, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x0D, 0x00, 11, 7, 0x03, 0x02, 3, 3, 0x0000, 0x0000, EventScript_JP_082077C3, 0x0000
+	semantic_object_event 0x02, 0x0D, 0x00, 11, 7, 0x03, 0x02, 3, 3, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_Boy2, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x0E, 0x00, 40, 8, 0x03, 0x02, 2, 2, 0x0000, 0x0000, EventScript_JP_082077CC, 0x0000
+	semantic_object_event 0x03, 0x0E, 0x00, 40, 8, 0x03, 0x02, 2, 2, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_Girl, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x18, 0x00, 12, 22, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_082077DE, 0x0000
+	semantic_object_event 0x04, 0x18, 0x00, 12, 22, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_SmartContestMC, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0xBE, 0x00, 15, 22, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_082077F5, 0x0000
+	semantic_object_event 0x05, 0xBE, 0x00, 15, 22, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_SmartContestJudge, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x2C, 0x00, 10, 25, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_0820780C, 0x0000
+	semantic_object_event 0x06, 0x2C, 0x00, 10, 25, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_SmartContestant1, 0x0000
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x15, 0x00, 12, 25, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_08207823, 0x0000
+	semantic_object_event 0x07, 0x15, 0x00, 12, 25, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_SmartContestant2, 0x0000
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0x27, 0x00, 14, 25, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_0820783A, 0x0000
+	semantic_object_event 0x08, 0x27, 0x00, 14, 25, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_SmartContestant3, 0x0000
 	@ ObjectEventTemplate 8
-	semantic_object_event 0x09, 0x1C, 0x00, 16, 25, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_08207851, 0x0000
+	semantic_object_event 0x09, 0x1C, 0x00, 16, 25, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_SmartContestant4, 0x0000
 	@ ObjectEventTemplate 9
-	semantic_object_event 0x0A, 0x16, 0x00, 8, 24, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08207868, 0x0000
+	semantic_object_event 0x0A, 0x16, 0x00, 8, 24, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_SmartContestAudience1, 0x0000
 	@ ObjectEventTemplate 10
-	semantic_object_event 0x0B, 0x22, 0x00, 18, 24, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_0820789F, 0x0000
+	semantic_object_event 0x0B, 0x22, 0x00, 18, 24, 0x03, 0x09, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_SmartContestAudience4, 0x0000
 	@ ObjectEventTemplate 11
-	semantic_object_event 0x0C, 0x07, 0x00, 8, 22, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08207871, 0x0000
+	semantic_object_event 0x0C, 0x07, 0x00, 8, 22, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_SmartContestAudience2, 0x0000
 	@ ObjectEventTemplate 12
-	semantic_object_event 0x0D, 0x18, 0x00, 24, 10, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_082078B6, 0x0000
+	semantic_object_event 0x0D, 0x18, 0x00, 24, 10, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_BeautyContestMC, 0x0000
 	@ ObjectEventTemplate 13
-	semantic_object_event 0x0E, 0xBE, 0x00, 27, 10, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_082078CD, 0x0000
+	semantic_object_event 0x0E, 0xBE, 0x00, 27, 10, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_BeautyContestJudge, 0x0000
 	@ ObjectEventTemplate 14
-	semantic_object_event 0x0F, 0x1A, 0x00, 22, 13, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_082078E4, 0x0000
+	semantic_object_event 0x0F, 0x1A, 0x00, 22, 13, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_BeautyContestant1, 0x0000
 	@ ObjectEventTemplate 15
-	semantic_object_event 0x10, 0x06, 0x00, 24, 13, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_082078FB, 0x0000
+	semantic_object_event 0x10, 0x06, 0x00, 24, 13, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_BeautyContestant2, 0x0000
 	@ ObjectEventTemplate 16
-	semantic_object_event 0x11, 0x25, 0x00, 26, 13, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_08207912, 0x0000
+	semantic_object_event 0x11, 0x25, 0x00, 26, 13, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_BeautyContestant3, 0x0000
 	@ ObjectEventTemplate 17
-	semantic_object_event 0x12, 0x12, 0x00, 28, 13, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_08207929, 0x0000
+	semantic_object_event 0x12, 0x12, 0x00, 28, 13, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_BeautyContestant4, 0x0000
 	@ ObjectEventTemplate 18
-	semantic_object_event 0x13, 0x14, 0x00, 20, 10, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08207940, 0x0000
+	semantic_object_event 0x13, 0x14, 0x00, 20, 10, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_BeautyContestAudience1, 0x0000
 	@ ObjectEventTemplate 19
-	semantic_object_event 0x14, 0x10, 0x00, 30, 11, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_0820796E, 0x0000
+	semantic_object_event 0x14, 0x10, 0x00, 30, 11, 0x03, 0x09, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_BeautyContestAudience3, 0x0000
 	@ ObjectEventTemplate 20
-	semantic_object_event 0x15, 0x13, 0x00, 26, 8, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08207957, 0x0000
+	semantic_object_event 0x15, 0x13, 0x00, 26, 8, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_BeautyContestAudience2, 0x0000
 	@ ObjectEventTemplate 21
-	semantic_object_event 0x16, 0x1F, 0x00, 13, 20, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08207888, 0x0000
+	semantic_object_event 0x16, 0x1F, 0x00, 13, 20, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_SmartContestAudience3, 0x0000
 	@ ObjectEventTemplate 22
-	semantic_object_event 0x17, 0x18, 0x00, 36, 22, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08207985, 0x0000
+	semantic_object_event 0x17, 0x18, 0x00, 36, 22, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_CuteContestMC, 0x0000
 	@ ObjectEventTemplate 23
-	semantic_object_event 0x18, 0xBE, 0x00, 39, 22, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820799C, 0x0000
+	semantic_object_event 0x18, 0xBE, 0x00, 39, 22, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_CuteContestJudge, 0x0000
 	@ ObjectEventTemplate 24
-	semantic_object_event 0x19, 0x09, 0x00, 34, 25, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_082079B3, 0x0000
+	semantic_object_event 0x19, 0x09, 0x00, 34, 25, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_CuteContestant1, 0x0000
 	@ ObjectEventTemplate 25
-	semantic_object_event 0x1A, 0x0A, 0x00, 36, 25, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_082079CA, 0x0000
+	semantic_object_event 0x1A, 0x0A, 0x00, 36, 25, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_CuteContestant2, 0x0000
 	@ ObjectEventTemplate 26
-	semantic_object_event 0x1B, 0x0D, 0x00, 38, 25, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_082079E1, 0x0000
+	semantic_object_event 0x1B, 0x0D, 0x00, 38, 25, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_CuteContestant3, 0x0000
 	@ ObjectEventTemplate 27
-	semantic_object_event 0x1C, 0x16, 0x00, 40, 25, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_082079F8, 0x0000
+	semantic_object_event 0x1C, 0x16, 0x00, 40, 25, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_CuteContestant4, 0x0000
 	@ ObjectEventTemplate 28
-	semantic_object_event 0x1D, 0x14, 0x00, 32, 23, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08207A0F, 0x0000
+	semantic_object_event 0x1D, 0x14, 0x00, 32, 23, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_CuteContestAudience1, 0x0000
 	@ ObjectEventTemplate 29
-	semantic_object_event 0x1E, 0x13, 0x00, 37, 20, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08207A51, 0x0000
+	semantic_object_event 0x1E, 0x13, 0x00, 37, 20, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_CuteContestAudience3, 0x0000
 	@ ObjectEventTemplate 30
-	semantic_object_event 0x1F, 0x0C, 0x00, 42, 24, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_08207A3A, 0x0000
+	semantic_object_event 0x1F, 0x0C, 0x00, 42, 24, 0x03, 0x09, 0, 0, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_CuteContestAudience2, 0x0000
 	@ ObjectEventTemplate 31
-	semantic_object_event 0x20, 0x31, 0x00, 23, 26, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_082077D5, 0x0000
+	semantic_object_event 0x20, 0x31, 0x00, 23, 26, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_ContestHall_EventScript_Sailor, 0x0000
 LilycoveCity_ContestHall_WarpEvents: @ 0x0850A27C
 	@ WarpEvent 0
 	semantic_warp_event 19, 32, 0x00, 0x02, MAP_NUM_LILYCOVE_CITY_CONTEST_LOBBY, MAP_GROUP_LILYCOVE_CITY_CONTEST_LOBBY
@@ -5949,17 +5949,17 @@ LilycoveCity_ContestHall_WarpEvents: @ 0x0850A27C
 	semantic_warp_event 31, 32, 0x00, 0x03, MAP_NUM_LILYCOVE_CITY_CONTEST_LOBBY, MAP_GROUP_LILYCOVE_CITY_CONTEST_LOBBY
 LilycoveCity_ContestHall_BgEvents: @ 0x0850A29C
 	@ BgEvent 0
-	semantic_bg_script_event 27, 16, 0x00, 0x00, EventScript_JP_08207A68
+	semantic_bg_script_event 27, 16, 0x00, 0x00, LilycoveCity_ContestHall_EventScript_BeautyStageSign
 	@ BgEvent 1
-	semantic_bg_script_event 39, 28, 0x00, 0x00, EventScript_JP_08207A71
+	semantic_bg_script_event 39, 28, 0x00, 0x00, LilycoveCity_ContestHall_EventScript_CuteStageSign
 	@ BgEvent 2
-	semantic_bg_script_event 11, 28, 0x00, 0x00, EventScript_JP_08207A7A
+	semantic_bg_script_event 11, 28, 0x00, 0x00, LilycoveCity_ContestHall_EventScript_SmartStageSign
 	@ BgEvent 3
-	semantic_bg_script_event 15, 28, 0x00, 0x00, EventScript_JP_08207A7A
+	semantic_bg_script_event 15, 28, 0x00, 0x00, LilycoveCity_ContestHall_EventScript_SmartStageSign
 	@ BgEvent 4
-	semantic_bg_script_event 23, 16, 0x00, 0x00, EventScript_JP_08207A68
+	semantic_bg_script_event 23, 16, 0x00, 0x00, LilycoveCity_ContestHall_EventScript_BeautyStageSign
 	@ BgEvent 5
-	semantic_bg_script_event 35, 28, 0x00, 0x00, EventScript_JP_08207A71
+	semantic_bg_script_event 35, 28, 0x00, 0x00, LilycoveCity_ContestHall_EventScript_CuteStageSign
 LilycoveCity_ContestHall_MapEvents: @ 0x0850A2E4
 	@ struct MapEvents
 	semantic_map_events 32, 4, 0, 6, LilycoveCity_ContestHall_ObjectEvents, LilycoveCity_ContestHall_WarpEvents, 0, LilycoveCity_ContestHall_BgEvents

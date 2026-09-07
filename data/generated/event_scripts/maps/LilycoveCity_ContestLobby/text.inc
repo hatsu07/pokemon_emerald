@@ -172,28 +172,28 @@ LilycoveCity_ContestLobby_Text_MadePokeblocksWithFamily: @ 0x0820775B
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_082077B9: @ 0x082077B9
 	.byte 0x00
-.globl EventScript_JP_082077BA
-EventScript_JP_082077BA: @ 0x082077BA
+.globl LilycoveCity_ContestHall_EventScript_Boy1
+LilycoveCity_ContestHall_EventScript_Boy1: @ 0x082077BA
 	loadword 0x00, LilycoveCity_ContestHall_Text_TodayWonSmartnessContest
 	callstd 0x02
 	end
-.globl EventScript_JP_082077C3
-EventScript_JP_082077C3: @ 0x082077C3
+.globl LilycoveCity_ContestHall_EventScript_Boy2
+LilycoveCity_ContestHall_EventScript_Boy2: @ 0x082077C3
 	loadword 0x00, LilycoveCity_ContestHall_Text_EnteredBunchOfContests
 	callstd 0x02
 	end
-.globl EventScript_JP_082077CC
-EventScript_JP_082077CC: @ 0x082077CC
+.globl LilycoveCity_ContestHall_EventScript_Girl
+LilycoveCity_ContestHall_EventScript_Girl: @ 0x082077CC
 	loadword 0x00, LilycoveCity_ContestHall_Text_ManWhoWonEarlierHadPokeblocks
 	callstd 0x02
 	end
-.globl EventScript_JP_082077D5
-EventScript_JP_082077D5: @ 0x082077D5
+.globl LilycoveCity_ContestHall_EventScript_Sailor
+LilycoveCity_ContestHall_EventScript_Sailor: @ 0x082077D5
 	loadword 0x00, LilycoveCity_ContestHall_Text_IsntThisPlaceHumongous
 	callstd 0x02
 	end
-.globl EventScript_JP_082077DE
-EventScript_JP_082077DE: @ 0x082077DE
+.globl LilycoveCity_ContestHall_EventScript_SmartContestMC
+LilycoveCity_ContestHall_EventScript_SmartContestMC: @ 0x082077DE
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_GiveItBestSmartAppeal
@@ -205,8 +205,8 @@ EventScript_JP_082077DE: @ 0x082077DE
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_082077F5
-EventScript_JP_082077F5: @ 0x082077F5
+.globl LilycoveCity_ContestHall_EventScript_SmartContestJudge
+LilycoveCity_ContestHall_EventScript_SmartContestJudge: @ 0x082077F5
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_AreYouEnjoyingThisContest
@@ -218,8 +218,8 @@ EventScript_JP_082077F5: @ 0x082077F5
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_0820780C
-EventScript_JP_0820780C: @ 0x0820780C
+.globl LilycoveCity_ContestHall_EventScript_SmartContestant1
+LilycoveCity_ContestHall_EventScript_SmartContestant1: @ 0x0820780C
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_EnteredWrongContest
@@ -231,8 +231,8 @@ EventScript_JP_0820780C: @ 0x0820780C
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_08207823
-EventScript_JP_08207823: @ 0x08207823
+.globl LilycoveCity_ContestHall_EventScript_SmartContestant2
+LilycoveCity_ContestHall_EventScript_SmartContestant2: @ 0x08207823
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_RaisedMonToBeSmart
@@ -244,8 +244,8 @@ EventScript_JP_08207823: @ 0x08207823
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_0820783A
-EventScript_JP_0820783A: @ 0x0820783A
+.globl LilycoveCity_ContestHall_EventScript_SmartContestant3
+LilycoveCity_ContestHall_EventScript_SmartContestant3: @ 0x0820783A
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_IfMonPullsSmartMoveNext
@@ -257,8 +257,8 @@ EventScript_JP_0820783A: @ 0x0820783A
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_08207851
-EventScript_JP_08207851: @ 0x08207851
+.globl LilycoveCity_ContestHall_EventScript_SmartContestant4
+LilycoveCity_ContestHall_EventScript_SmartContestant4: @ 0x08207851
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_DontAppreciateCuteLeechLife
@@ -270,13 +270,13 @@ EventScript_JP_08207851: @ 0x08207851
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_08207868
-EventScript_JP_08207868: @ 0x08207868
+.globl LilycoveCity_ContestHall_EventScript_SmartContestAudience1
+LilycoveCity_ContestHall_EventScript_SmartContestAudience1: @ 0x08207868
 	loadword 0x00, LilycoveCity_ContestHall_Text_YoureBeautifulGrandpa
 	callstd 0x03
 	end
-.globl EventScript_JP_08207871
-EventScript_JP_08207871: @ 0x08207871
+.globl LilycoveCity_ContestHall_EventScript_SmartContestAudience2
+LilycoveCity_ContestHall_EventScript_SmartContestAudience2: @ 0x08207871
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_AllSeemToUseDifferentMoves
@@ -288,8 +288,8 @@ EventScript_JP_08207871: @ 0x08207871
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_08207888
-EventScript_JP_08207888: @ 0x08207888
+.globl LilycoveCity_ContestHall_EventScript_SmartContestAudience3
+LilycoveCity_ContestHall_EventScript_SmartContestAudience3: @ 0x08207888
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_PokemonSmarterThanTrainers
@@ -301,8 +301,8 @@ EventScript_JP_08207888: @ 0x08207888
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_0820789F
-EventScript_JP_0820789F: @ 0x0820789F
+.globl LilycoveCity_ContestHall_EventScript_SmartContestAudience4
+LilycoveCity_ContestHall_EventScript_SmartContestAudience4: @ 0x0820789F
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_StillLoveSmartnessContests
@@ -314,8 +314,8 @@ EventScript_JP_0820789F: @ 0x0820789F
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_082078B6
-EventScript_JP_082078B6: @ 0x082078B6
+.globl LilycoveCity_ContestHall_EventScript_BeautyContestMC
+LilycoveCity_ContestHall_EventScript_BeautyContestMC: @ 0x082078B6
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_AreYouEnteringBeautyContest
@@ -327,8 +327,8 @@ EventScript_JP_082078B6: @ 0x082078B6
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_082078CD
-EventScript_JP_082078CD: @ 0x082078CD
+.globl LilycoveCity_ContestHall_EventScript_BeautyContestJudge
+LilycoveCity_ContestHall_EventScript_BeautyContestJudge: @ 0x082078CD
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_EveryPokemonPristineBeauty
@@ -340,8 +340,8 @@ EventScript_JP_082078CD: @ 0x082078CD
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_082078E4
-EventScript_JP_082078E4: @ 0x082078E4
+.globl LilycoveCity_ContestHall_EventScript_BeautyContestant1
+LilycoveCity_ContestHall_EventScript_BeautyContestant1: @ 0x082078E4
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_EyesWillBeGluedToMyBeauty
@@ -353,8 +353,8 @@ EventScript_JP_082078E4: @ 0x082078E4
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_082078FB
-EventScript_JP_082078FB: @ 0x082078FB
+.globl LilycoveCity_ContestHall_EventScript_BeautyContestant2
+LilycoveCity_ContestHall_EventScript_BeautyContestant2: @ 0x082078FB
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_OverdidGrooming
@@ -366,8 +366,8 @@ EventScript_JP_082078FB: @ 0x082078FB
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_08207912
-EventScript_JP_08207912: @ 0x08207912
+.globl LilycoveCity_ContestHall_EventScript_BeautyContestant3
+LilycoveCity_ContestHall_EventScript_BeautyContestant3: @ 0x08207912
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_JudgeWontSeeAuroraBeam
@@ -379,8 +379,8 @@ EventScript_JP_08207912: @ 0x08207912
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_08207929
-EventScript_JP_08207929: @ 0x08207929
+.globl LilycoveCity_ContestHall_EventScript_BeautyContestant4
+LilycoveCity_ContestHall_EventScript_BeautyContestant4: @ 0x08207929
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_PokemonLooksLikeYoungerMe
@@ -392,8 +392,8 @@ EventScript_JP_08207929: @ 0x08207929
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_08207940
-EventScript_JP_08207940: @ 0x08207940
+.globl LilycoveCity_ContestHall_EventScript_BeautyContestAudience1
+LilycoveCity_ContestHall_EventScript_BeautyContestAudience1: @ 0x08207940
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_WinBeautyContestMakesMeHappy
@@ -405,8 +405,8 @@ EventScript_JP_08207940: @ 0x08207940
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_08207957
-EventScript_JP_08207957: @ 0x08207957
+.globl LilycoveCity_ContestHall_EventScript_BeautyContestAudience2
+LilycoveCity_ContestHall_EventScript_BeautyContestAudience2: @ 0x08207957
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_GanderAtAllThosePrettyPokemon
@@ -418,8 +418,8 @@ EventScript_JP_08207957: @ 0x08207957
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_0820796E
-EventScript_JP_0820796E: @ 0x0820796E
+.globl LilycoveCity_ContestHall_EventScript_BeautyContestAudience3
+LilycoveCity_ContestHall_EventScript_BeautyContestAudience3: @ 0x0820796E
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_CantWinOnBeautyAlone
@@ -431,8 +431,8 @@ EventScript_JP_0820796E: @ 0x0820796E
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_08207985
-EventScript_JP_08207985: @ 0x08207985
+.globl LilycoveCity_ContestHall_EventScript_CuteContestMC
+LilycoveCity_ContestHall_EventScript_CuteContestMC: @ 0x08207985
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_InTheMiddleOfContest
@@ -444,8 +444,8 @@ EventScript_JP_08207985: @ 0x08207985
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_0820799C
-EventScript_JP_0820799C: @ 0x0820799C
+.globl LilycoveCity_ContestHall_EventScript_CuteContestJudge
+LilycoveCity_ContestHall_EventScript_CuteContestJudge: @ 0x0820799C
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_SuchCharmingCuteAppeals
@@ -457,8 +457,8 @@ EventScript_JP_0820799C: @ 0x0820799C
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_082079B3
-EventScript_JP_082079B3: @ 0x082079B3
+.globl LilycoveCity_ContestHall_EventScript_CuteContestant1
+LilycoveCity_ContestHall_EventScript_CuteContestant1: @ 0x082079B3
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_MyAzurillWasDistracted
@@ -470,8 +470,8 @@ EventScript_JP_082079B3: @ 0x082079B3
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_082079CA
-EventScript_JP_082079CA: @ 0x082079CA
+.globl LilycoveCity_ContestHall_EventScript_CuteContestant2
+LilycoveCity_ContestHall_EventScript_CuteContestant2: @ 0x082079CA
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_NeverWonBattleButContest
@@ -483,8 +483,8 @@ EventScript_JP_082079CA: @ 0x082079CA
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_082079E1
-EventScript_JP_082079E1: @ 0x082079E1
+.globl LilycoveCity_ContestHall_EventScript_CuteContestant3
+LilycoveCity_ContestHall_EventScript_CuteContestant3: @ 0x082079E1
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_PetalDanceIsMarvel
@@ -496,8 +496,8 @@ EventScript_JP_082079E1: @ 0x082079E1
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_082079F8
-EventScript_JP_082079F8: @ 0x082079F8
+.globl LilycoveCity_ContestHall_EventScript_CuteContestant4
+LilycoveCity_ContestHall_EventScript_CuteContestant4: @ 0x082079F8
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_MyMonAppealSoMuchCuter
@@ -509,8 +509,8 @@ EventScript_JP_082079F8: @ 0x082079F8
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_08207A0F
-EventScript_JP_08207A0F: @ 0x08207A0F
+.globl LilycoveCity_ContestHall_EventScript_CuteContestAudience1
+LilycoveCity_ContestHall_EventScript_CuteContestAudience1: @ 0x08207A0F
 	lockall
 	@ event command: applymovement
 	applymovement 0x001D, PetalburgCity_Ext_FacePlayer
@@ -528,8 +528,8 @@ EventScript_JP_08207A0F: @ 0x08207A0F
 	callstd 0x04
 	releaseall
 	end
-.globl EventScript_JP_08207A3A
-EventScript_JP_08207A3A: @ 0x08207A3A
+.globl LilycoveCity_ContestHall_EventScript_CuteContestAudience2
+LilycoveCity_ContestHall_EventScript_CuteContestAudience2: @ 0x08207A3A
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_WantCuteMonOfMyOwn
@@ -541,8 +541,8 @@ EventScript_JP_08207A3A: @ 0x08207A3A
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_08207A51
-EventScript_JP_08207A51: @ 0x08207A51
+.globl LilycoveCity_ContestHall_EventScript_CuteContestAudience3
+LilycoveCity_ContestHall_EventScript_CuteContestAudience3: @ 0x08207A51
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_ContestHall_Text_ThatGirlThereIsCutest
@@ -554,18 +554,18 @@ EventScript_JP_08207A51: @ 0x08207A51
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_08207A68
-EventScript_JP_08207A68: @ 0x08207A68
+.globl LilycoveCity_ContestHall_EventScript_BeautyStageSign
+LilycoveCity_ContestHall_EventScript_BeautyStageSign: @ 0x08207A68
 	loadword 0x00, LilycoveCity_ContestHall_Text_BeautyContestStage
 	callstd 0x03
 	end
-.globl EventScript_JP_08207A71
-EventScript_JP_08207A71: @ 0x08207A71
+.globl LilycoveCity_ContestHall_EventScript_CuteStageSign
+LilycoveCity_ContestHall_EventScript_CuteStageSign: @ 0x08207A71
 	loadword 0x00, LilycoveCity_ContestHall_Text_CuteContestStage
 	callstd 0x03
 	end
-.globl EventScript_JP_08207A7A
-EventScript_JP_08207A7A: @ 0x08207A7A
+.globl LilycoveCity_ContestHall_EventScript_SmartStageSign
+LilycoveCity_ContestHall_EventScript_SmartStageSign: @ 0x08207A7A
 	loadword 0x00, LilycoveCity_ContestHall_Text_SmartContestStage
 	callstd 0x03
 	end
