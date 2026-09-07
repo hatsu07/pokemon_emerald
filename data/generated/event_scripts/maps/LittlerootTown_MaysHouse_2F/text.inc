@@ -6684,13 +6684,13 @@ EventText_JP_081FA550: @ 0x081FA550
 EventText_JP_081FA586: @ 0x081FA586
 	.string "パパ“{PLAYER}……\nやはり　あらわれたな……\pおまえに　しょうぶを　いどまれて\nこの　わたしが　ことわる　はずがない\pわかっているな?\pジムの　なかでは　おたがいに\nおやこで　あることなど　かんけいない……\p……うん?　なんだ　{PLAYER}\nおまえは　たたかえる　ポケモンを\l1ひきしか　もっていないのか\pわるいけれど　2ひき　いじょうの\nポケモンを　もって　また　きておくれ{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081FA63E
-EventScript_JP_081FA63E: @ 0x081FA63E
+.globl PetalburgCity_House1_EventScript_Man
+PetalburgCity_House1_EventScript_Man: @ 0x081FA63E
 	loadword 0x00, EventText_JP_081FA650
 	callstd 0x02
 	end
-.globl EventScript_JP_081FA647
-EventScript_JP_081FA647: @ 0x081FA647
+.globl PetalburgCity_House1_EventScript_Woman
+PetalburgCity_House1_EventScript_Woman: @ 0x081FA647
 	loadword 0x00, EventText_JP_081FA67F
 	callstd 0x02
 	end
@@ -6699,13 +6699,13 @@ EventText_JP_081FA650: @ 0x081FA650
 EventText_JP_081FA67F: @ 0x081FA67F
 	.string "あぁ……\pわたしも　ポケモンと　いっしょに\nぼうけんの　たびに　でかけて　みたい……\pしめった　くさむらに　もぐったり\nごつごつの　いわやまを　のぼったり\lうみの　あらなみを　わたったり\lまっくらな　どうくつを　さまよったり……\pそれでいて　ときには　じぶんの　おうちが\nこいしく　なったりして……\pたびって　いいよね!{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081FA721
-EventScript_JP_081FA721: @ 0x081FA721
+.globl PetalburgCity_House2_EventScript_Woman
+PetalburgCity_House2_EventScript_Woman: @ 0x081FA721
 	loadword 0x00, EventText_JP_081FA733
 	callstd 0x02
 	end
-.globl EventScript_JP_081FA72A
-EventScript_JP_081FA72A: @ 0x081FA72A
+.globl PetalburgCity_House2_EventScript_SchoolKid
+PetalburgCity_House2_EventScript_SchoolKid: @ 0x081FA72A
 	loadword 0x00, EventText_JP_081FA775
 	callstd 0x02
 	end
@@ -6716,61 +6716,61 @@ EventText_JP_081FA775: @ 0x081FA775
 gMapScriptDispatch_PetalburgCity_PokemonCenter_1F_OnTransition_OnResume: @ 0x081FA7CD
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081FA7D8
+	.4byte PetalburgCity_PokemonCenter_1F_OnTransition
 	.byte 0x05
 	.4byte SharedMapScript_0824790F
 	.byte 0
-EventScript_JP_081FA7D8: @ 0x081FA7D8
+PetalburgCity_PokemonCenter_1F_OnTransition: @ 0x081FA7D8
 	setrespawn 0x0003
 	call 0x08242978
 	end
-.globl EventScript_JP_081FA7E1
-EventScript_JP_081FA7E1: @ 0x081FA7E1
+.globl PetalburgCity_PokemonCenter_1F_EventScript_Nurse
+PetalburgCity_PokemonCenter_1F_EventScript_Nurse: @ 0x081FA7E1
 	setvar 0x800B, 0x0001
 	call 0x082429B8
 	waitmessage
 	waitbuttonpress
 	release
 	end
-.globl EventScript_JP_081FA7EF
-EventScript_JP_081FA7EF: @ 0x081FA7EF
+.globl PetalburgCity_PokemonCenter_1F_EventScript_FatMan
+PetalburgCity_PokemonCenter_1F_EventScript_FatMan: @ 0x081FA7EF
 	loadword 0x00, EventText_JP_081FA85B
 	callstd 0x02
 	end
-.globl EventScript_JP_081FA7F8
-EventScript_JP_081FA7F8: @ 0x081FA7F8
+.globl PetalburgCity_PokemonCenter_1F_EventScript_Youngster
+PetalburgCity_PokemonCenter_1F_EventScript_Youngster: @ 0x081FA7F8
 	loadword 0x00, EventText_JP_081FA894
 	callstd 0x02
 	end
-.globl EventScript_JP_081FA801
-EventScript_JP_081FA801: @ 0x081FA801
+.globl PetalburgCity_PokemonCenter_1F_EventScript_Woman
+PetalburgCity_PokemonCenter_1F_EventScript_Woman: @ 0x081FA801
 	lock
 	faceplayer
 	loadword 0x00, EventText_JP_081FA8BC
 	callstd 0x04
 	specialvar_ 0x800D, 0x012D
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081FA81D
+	goto_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_SayStarterTypeInfo
 	release
 	end
-EventScript_JP_081FA81D: @ 0x081FA81D
+PetalburgCity_PokemonCenter_1F_EventScript_SayStarterTypeInfo: @ 0x081FA81D
 	compare_var_to_value 0x4023, 0x0000
-	call_if 0x01, EventScript_JP_081FA840
+	call_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_SayTreeckoType
 	compare_var_to_value 0x4023, 0x0001
-	call_if 0x01, EventScript_JP_081FA849
+	call_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_SayTorchicType
 	compare_var_to_value 0x4023, 0x0002
-	call_if 0x01, EventScript_JP_081FA852
+	call_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_SayMudkipType
 	release
 	end
-EventScript_JP_081FA840: @ 0x081FA840
+PetalburgCity_PokemonCenter_1F_EventScript_SayTreeckoType: @ 0x081FA840
 	loadword 0x00, EventText_JP_081FA907
 	callstd 0x04
 	return
-EventScript_JP_081FA849: @ 0x081FA849
+PetalburgCity_PokemonCenter_1F_EventScript_SayTorchicType: @ 0x081FA849
 	loadword 0x00, EventText_JP_081FA946
 	callstd 0x04
 	return
-EventScript_JP_081FA852: @ 0x081FA852
+PetalburgCity_PokemonCenter_1F_EventScript_SayMudkipType: @ 0x081FA852
 	loadword 0x00, EventText_JP_081FA984
 	callstd 0x04
 	return
@@ -6789,8 +6789,8 @@ EventText_JP_081FA984: @ 0x081FA984
 	.byte 0x02, 0x39, 0x69, 0x24, 0x08, 0x04, 0x6A, 0x68, 0x24, 0x08, 0x01, 0xBC, 0x68, 0x24, 0x08, 0x03
 	.byte 0xCD, 0x67, 0x24, 0x08, 0x00, 0x04, 0xB2, 0x6B, 0x24, 0x08, 0x02, 0x04, 0xAD, 0x6D, 0x24, 0x08
 	.byte 0x02, 0x04, 0xD6, 0x6E, 0x24, 0x08, 0x02, 0x00
-.globl EventScript_JP_081FA9EA
-EventScript_JP_081FA9EA: @ 0x081FA9EA
+.globl PetalburgCity_Mart_EventScript_Clerk
+PetalburgCity_Mart_EventScript_Clerk: @ 0x081FA9EA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -6798,7 +6798,7 @@ EventScript_JP_081FA9EA: @ 0x081FA9EA
 	message FieldScriptText_24390F
 	waitmessage
 	checkflag 0x0128
-	goto_if 0x01, EventScript_JP_081FAA26
+	goto_if 0x01, PetalburgCity_Mart_EventScript_ExpandedItems
 	pokemart 0x081FAA0C
 	loadword 0x00, FieldScriptText_243920
 	callstd 0x04
@@ -6806,7 +6806,7 @@ EventScript_JP_081FA9EA: @ 0x081FA9EA
 	end
 	.byte 0x00, 0x00, 0x04, 0x00, 0x0D, 0x00, 0x0E, 0x00, 0x12, 0x00, 0x11, 0x00, 0x55, 0x00, 0x56, 0x00
 	.byte 0x4D, 0x00, 0x4B, 0x00, 0x4C, 0x00, 0x79, 0x00, 0x00, 0x00, 0x6C, 0x02
-EventScript_JP_081FAA26: @ 0x081FAA26
+PetalburgCity_Mart_EventScript_ExpandedItems: @ 0x081FAA26
 	pokemart 0x081FAA38
 	loadword 0x00, FieldScriptText_243920
 	callstd 0x04
@@ -6815,18 +6815,18 @@ EventScript_JP_081FAA26: @ 0x081FAA26
 	.byte 0x00, 0x00, 0x00, 0x04, 0x00, 0x03, 0x00, 0x0D, 0x00, 0x16, 0x00, 0x0E, 0x00, 0x12, 0x00, 0x11
 	.byte 0x00, 0x55, 0x00, 0x56, 0x00, 0x4D, 0x00, 0x4B, 0x00, 0x4C, 0x00, 0x79, 0x00, 0x00, 0x00, 0x6C
 	.byte 0x02
-.globl EventScript_JP_081FAA56
-EventScript_JP_081FAA56: @ 0x081FAA56
+.globl PetalburgCity_Mart_EventScript_Woman
+PetalburgCity_Mart_EventScript_Woman: @ 0x081FAA56
 	loadword 0x00, EventText_JP_081FAA71
 	callstd 0x02
 	end
-.globl EventScript_JP_081FAA5F
-EventScript_JP_081FAA5F: @ 0x081FAA5F
+.globl PetalburgCity_Mart_EventScript_Boy
+PetalburgCity_Mart_EventScript_Boy: @ 0x081FAA5F
 	loadword 0x00, EventText_JP_081FAAAB
 	callstd 0x02
 	end
-.globl EventScript_JP_081FAA68
-EventScript_JP_081FAA68: @ 0x081FAA68
+.globl PetalburgCity_Mart_EventScript_Man
+PetalburgCity_Mart_EventScript_Man: @ 0x081FAA68
 	loadword 0x00, EventText_JP_081FAADF
 	callstd 0x02
 	end
@@ -6837,19 +6837,19 @@ EventText_JP_081FAAAB: @ 0x081FAAAB
 EventText_JP_081FAADF: @ 0x081FAADF
 	.string "きみ　どくけし　もってるかい?\pポケモン　どくを　くらったまま\nあるいていると　たいりょく　なくなって\lたおれちゃうから　もっておくと　いいよ!{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081FAB29
-EventScript_JP_081FAB29: @ 0x081FAB29
+.globl SlateportCity_SternsShipyard_1F_EventScript_Dock
+SlateportCity_SternsShipyard_1F_EventScript_Dock: @ 0x081FAB29
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	checkflag 0x0864
-	goto_if 0x01, EventScript_JP_081FAB7B
+	goto_if 0x01, SlateportCity_SternsShipyard_1F_EventScript_FerryReady
 	checkflag 0x086D
-	goto_if 0x01, EventScript_JP_081FAB8F
+	goto_if 0x01, SlateportCity_SternsShipyard_1F_EventScript_BrineyJoined
 	checkflag 0x0095
-	goto_if 0x01, EventScript_JP_081FABC2
+	goto_if 0x01, SlateportCity_SternsShipyard_1F_EventScript_NeedVeteran
 	checkflag 0x0094
-	goto_if 0x01, EventScript_JP_081FABA3
+	goto_if 0x01, SlateportCity_SternsShipyard_1F_EventScript_GoFindStern
 	loadword 0x00, EventText_JP_081FABF1
 	callstd 0x04
 	@ event command: applymovement
@@ -6867,7 +6867,7 @@ EventScript_JP_081FAB29: @ 0x081FAB29
 	setflag 0x0372
 	releaseall
 	end
-EventScript_JP_081FAB7B: @ 0x081FAB7B
+SlateportCity_SternsShipyard_1F_EventScript_FerryReady: @ 0x081FAB7B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -6878,7 +6878,7 @@ EventScript_JP_081FAB7B: @ 0x081FAB7B
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081FAB8F: @ 0x081FAB8F
+SlateportCity_SternsShipyard_1F_EventScript_BrineyJoined: @ 0x081FAB8F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -6889,7 +6889,7 @@ EventScript_JP_081FAB8F: @ 0x081FAB8F
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081FABA3: @ 0x081FABA3
+SlateportCity_SternsShipyard_1F_EventScript_GoFindStern: @ 0x081FABA3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -6905,7 +6905,7 @@ EventScript_JP_081FABA3: @ 0x081FABA3
 	waitmovement 0x0000
 	releaseall
 	end
-EventScript_JP_081FABC2: @ 0x081FABC2
+SlateportCity_SternsShipyard_1F_EventScript_NeedVeteran: @ 0x081FABC2
 	@ event command: applymovement
 	applymovement 0x0001, PetalburgCity_Ext_FacePlayer
 	@ event command: waitmovement
@@ -6914,18 +6914,18 @@ EventScript_JP_081FABC2: @ 0x081FABC2
 	callstd 0x04
 	releaseall
 	end
-.globl EventScript_JP_081FABD6
-EventScript_JP_081FABD6: @ 0x081FABD6
+.globl SlateportCity_SternsShipyard_1F_EventScript_Scientist1
+SlateportCity_SternsShipyard_1F_EventScript_Scientist1: @ 0x081FABD6
 	loadword 0x00, EventText_JP_081FAF20
 	callstd 0x02
 	end
-.globl EventScript_JP_081FABDF
-EventScript_JP_081FABDF: @ 0x081FABDF
+.globl SlateportCity_SternsShipyard_1F_EventScript_Scientist2
+SlateportCity_SternsShipyard_1F_EventScript_Scientist2: @ 0x081FABDF
 	loadword 0x00, EventText_JP_081FAF7A
 	callstd 0x02
 	end
-.globl EventScript_JP_081FABE8
-EventScript_JP_081FABE8: @ 0x081FABE8
+.globl SlateportCity_SternsShipyard_1F_EventScript_Briney
+SlateportCity_SternsShipyard_1F_EventScript_Briney: @ 0x081FABE8
 	loadword 0x00, EventText_JP_081FAE4A
 	callstd 0x02
 	end
@@ -6948,13 +6948,13 @@ EventText_JP_081FAF20: @ 0x081FAF20
 EventText_JP_081FAF7A: @ 0x081FAF7A
 	.string "ぼくは　すぐに　ふなよい　するのよね\nだから　ここで　おてつだい　してるのよね{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081FAFA3
-EventScript_JP_081FAFA3: @ 0x081FAFA3
+.globl SlateportCity_SternsShipyard_2F_EventScript_Scientist1
+SlateportCity_SternsShipyard_2F_EventScript_Scientist1: @ 0x081FAFA3
 	loadword 0x00, EventText_JP_081FAFB5
 	callstd 0x02
 	end
-.globl EventScript_JP_081FAFAC
-EventScript_JP_081FAFAC: @ 0x081FAFAC
+.globl SlateportCity_SternsShipyard_2F_EventScript_Scientist2
+SlateportCity_SternsShipyard_2F_EventScript_Scientist2: @ 0x081FAFAC
 	loadword 0x00, EventText_JP_081FAFED
 	callstd 0x02
 	end
@@ -6972,33 +6972,33 @@ gMapScriptDispatch_SlateportCity_BattleTentLobby_OnFrame_OnWarpIntoMap: @ 0x081F
 gMapScriptConditionTable_SlateportCity_BattleTentLobby_OnWarpIntoMap: @ 0x081FB03E
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_081FB048
+	.4byte SlateportCity_BattleTentLobby_EventScript_TurnPlayerNorth
 	.2byte 0
-EventScript_JP_081FB048: @ 0x081FB048
+SlateportCity_BattleTentLobby_EventScript_TurnPlayerNorth: @ 0x081FB048
 	setvar 0x4001, 0x0001
 	turnobject 0x00FF, 0x02
 	end
 gMapScriptConditionTable_SlateportCity_BattleTentLobby_OnFrame: @ 0x081FB052
 	@ conditional map script table
 	.2byte 0x4000, 0x0000
-	.4byte EventScript_JP_081FB07C
+	.4byte SlateportCity_BattleTentLobby_EventScript_GetChallengeStatus
 	.2byte 0x4000, 0x0001
-	.4byte EventScript_JP_081FB085
+	.4byte SlateportCity_BattleTentLobby_EventScript_QuitWithoutSaving
 	.2byte 0x4000, 0x0002
-	.4byte EventScript_JP_081FB174
+	.4byte SlateportCity_BattleTentLobby_EventScript_ResumeChallenge
 	.2byte 0x4000, 0x0003
-	.4byte EventScript_JP_081FB0BA
+	.4byte SlateportCity_BattleTentLobby_EventScript_WonChallenge
 	.2byte 0x4000, 0x0004
-	.4byte EventScript_JP_081FB13A
+	.4byte SlateportCity_BattleTentLobby_EventScript_LostChallenge
 	.2byte 0
-EventScript_JP_081FB07C: @ 0x081FB07C
+SlateportCity_BattleTentLobby_EventScript_GetChallengeStatus: @ 0x081FB07C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0000
 	@ event command: special
 	special CallFrontierUtilFunc
 	end
-EventScript_JP_081FB085: @ 0x081FB085
+SlateportCity_BattleTentLobby_EventScript_QuitWithoutSaving: @ 0x081FB085
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -7018,7 +7018,7 @@ EventScript_JP_081FB085: @ 0x081FB085
 	special CallFrontierUtilFunc
 	releaseall
 	end
-EventScript_JP_081FB0BA: @ 0x081FB0BA
+SlateportCity_BattleTentLobby_EventScript_WonChallenge: @ 0x081FB0BA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -7038,7 +7038,7 @@ EventScript_JP_081FB0BA: @ 0x081FB0BA
 	special CallSlateportTentFunction
 	playse 0x0037
 	waitse
-EventScript_JP_081FB0EC: @ 0x081FB0EC
+SlateportCity_BattleTentLobby_EventScript_GivePrize: @ 0x081FB0EC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_2755EC
@@ -7048,7 +7048,7 @@ EventScript_JP_081FB0EC: @ 0x081FB0EC
 	special CallSlateportTentFunction
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081FB12D
+	goto_if 0x01, SlateportCity_BattleTentLobby_EventScript_NoRoomForPrize
 	setvar 0x8004, 0x0002
 	setvar 0x8005, 0x0000
 	setvar 0x8006, 0x0000
@@ -7058,12 +7058,12 @@ EventScript_JP_081FB0EC: @ 0x081FB0EC
 	waitmessage
 	playfanfare 0x0172
 	waitfanfare
-	goto EventScript_JP_081FB164
-EventScript_JP_081FB12D: @ 0x081FB12D
+	goto SlateportCity_BattleTentLobby_EventScript_EndGivePrize
+SlateportCity_BattleTentLobby_EventScript_NoRoomForPrize: @ 0x081FB12D
 	loadword 0x00, SlateportCity_BattleTentLobby_Text_NoRoomInBagMakeRoom
 	callstd 0x04
-	goto EventScript_JP_081FB164
-EventScript_JP_081FB13A: @ 0x081FB13A
+	goto SlateportCity_BattleTentLobby_EventScript_EndGivePrize
+SlateportCity_BattleTentLobby_EventScript_LostChallenge: @ 0x081FB13A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -7080,14 +7080,14 @@ EventScript_JP_081FB13A: @ 0x081FB13A
 	special CallSlateportTentFunction
 	playse 0x0037
 	waitse
-EventScript_JP_081FB164: @ 0x081FB164
+SlateportCity_BattleTentLobby_EventScript_EndGivePrize: @ 0x081FB164
 	loadword 0x00, BattleFrontier_BattleFactoryLobby_Text_LookForwardToNextVisit_Copy_Battle
 	callstd 0x04
 	closemessage
 	setvar 0x4000, 0x00FF
 	releaseall
 	end
-EventScript_JP_081FB174: @ 0x081FB174
+SlateportCity_BattleTentLobby_EventScript_ResumeChallenge: @ 0x081FB174
 	lockall
 	message FieldScriptText_275634
 	waitmessage
@@ -7104,9 +7104,9 @@ EventScript_JP_081FB174: @ 0x081FB174
 	special CallFrontierUtilFunc
 	setvar 0x4000, 0x00FF
 	setvar 0x8006, 0x0002
-	goto EventScript_JP_081FB2AF
-.globl EventScript_JP_081FB1AD
-EventScript_JP_081FB1AD: @ 0x081FB1AD
+	goto SlateportCity_BattleTentLobby_EventScript_EnterChallenge
+.globl SlateportCity_BattleTentLobby_EventScript_Attendant
+SlateportCity_BattleTentLobby_EventScript_Attendant: @ 0x081FB1AD
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -7115,25 +7115,25 @@ EventScript_JP_081FB1AD: @ 0x081FB1AD
 	@ event command: special
 	special CallSlateportTentFunction
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x05, EventScript_JP_081FB0EC
+	goto_if 0x05, SlateportCity_BattleTentLobby_EventScript_GivePrize
 	@ event command: special
 	special SavePlayerParty
 	loadword 0x00, SlateportCity_BattleTentLobby_Text_WelcomeToBattleTent
 	callstd 0x04
-EventScript_JP_081FB1CD: @ 0x081FB1CD
+SlateportCity_BattleTentLobby_EventScript_AskEnterChallenge: @ 0x081FB1CD
 	message SlateportCity_BattleTentLobby_Text_TakeChallenge
 	waitmessage
 	multichoice 0x11, 0x06, 0x17, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081FB209
+	goto_if 0x01, SlateportCity_BattleTentLobby_EventScript_TryEnterChallenge
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081FB30A
+	goto_if 0x01, SlateportCity_BattleTentLobby_EventScript_ExplainChallenge
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081FB331
+	goto_if 0x01, SlateportCity_BattleTentLobby_EventScript_CancelChallenge
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081FB331
-EventScript_JP_081FB209: @ 0x081FB209
+	goto_if 0x01, SlateportCity_BattleTentLobby_EventScript_CancelChallenge
+SlateportCity_BattleTentLobby_EventScript_TryEnterChallenge: @ 0x081FB209
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x40CF, 0x0004
@@ -7147,12 +7147,12 @@ EventScript_JP_081FB209: @ 0x081FB209
 	callstd 0x05
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081FB32E
+	goto_if 0x01, SlateportCity_BattleTentLobby_EventScript_LoadPartyCancelChallenge
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081FB253
+	goto_if 0x01, SlateportCity_BattleTentLobby_EventScript_SaveBeforeChallenge
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081FB32E
-EventScript_JP_081FB253: @ 0x081FB253
+	goto_if 0x01, SlateportCity_BattleTentLobby_EventScript_LoadPartyCancelChallenge
+SlateportCity_BattleTentLobby_EventScript_SaveBeforeChallenge: @ 0x081FB253
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x4000, 0x0000
@@ -7178,66 +7178,66 @@ EventScript_JP_081FB253: @ 0x081FB253
 	call 0x082423E9
 	setvar 0x4000, 0x00FF
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FB317
+	goto_if 0x01, SlateportCity_BattleTentLobby_EventScript_CancelChallengeSaveFailed
 	setvar 0x8006, 0x0000
-EventScript_JP_081FB2AF: @ 0x081FB2AF
+SlateportCity_BattleTentLobby_EventScript_EnterChallenge: @ 0x081FB2AF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattleFactoryLobby_Text_StepThisWay_Copy_Battle
 	callstd 0x04
 	closemessage
-	call EventScript_JP_081FB2CC
+	call SlateportCity_BattleTentLobby_EventScript_WalkToDoor
 	@ event command: warp
 	warp MAP_ID_SLATEPORT_CITY_BATTLE_TENT_CORRIDOR, 0xFF, 0x0002, 0x0007
 	.byte 0x16, 0x00, 0x40, 0x00, 0x00, 0x27, 0x02
-EventScript_JP_081FB2CC: @ 0x081FB2CC
+SlateportCity_BattleTentLobby_EventScript_WalkToDoor: @ 0x081FB2CC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0001, LittlerootTown_MaysHouse_2F_Movement_WalkUpX3_4
+	applymovement 0x0001, SlateportCity_BattleTentLobby_Movement_AttendantWalkToDoor
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkUpX3_5
+	applymovement 0x00FF, SlateportCity_BattleTentLobby_Movement_PlayerWalkToDoor
 	@ event command: waitmovement
 	waitmovement 0x0000
 	opendoor 0x0006, 0x0001
 	waitdooranim
 	@ event command: applymovement
-	applymovement 0x0001, LittlerootTown_MaysHouse_2F_Movement_WalkUp_SetInvisible_3
+	applymovement 0x0001, SlateportCity_BattleTentLobby_Movement_AttendantEnterDoor
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkUpX2_SetInvisible_5
+	applymovement 0x00FF, SlateportCity_BattleTentLobby_Movement_PlayerEnterDoor
 	@ event command: waitmovement
 	waitmovement 0x0000
 	closedoor 0x0006, 0x0001
 	waitdooranim
 	return
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX3_4: @ 0x081FB2FB
+SlateportCity_BattleTentLobby_Movement_AttendantWalkToDoor: @ 0x081FB2FB
 	@ object movement sequence
 	walk_up
 	walk_up
 	walk_up
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUp_SetInvisible_3: @ 0x081FB2FF
+SlateportCity_BattleTentLobby_Movement_AttendantEnterDoor: @ 0x081FB2FF
 	@ object movement sequence
 	walk_up
 	set_invisible
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX3_5: @ 0x081FB302
+SlateportCity_BattleTentLobby_Movement_PlayerWalkToDoor: @ 0x081FB302
 	@ object movement sequence
 	walk_up
 	walk_up
 	walk_up
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX2_SetInvisible_5: @ 0x081FB306
+SlateportCity_BattleTentLobby_Movement_PlayerEnterDoor: @ 0x081FB306
 	@ object movement sequence
 	walk_up
 	walk_up
 	set_invisible
 	step_end
-EventScript_JP_081FB30A: @ 0x081FB30A
+SlateportCity_BattleTentLobby_EventScript_ExplainChallenge: @ 0x081FB30A
 	loadword 0x00, SlateportCity_BattleTentLobby_Text_ExplainSlateportTent
 	callstd 0x04
-	goto EventScript_JP_081FB1CD
-EventScript_JP_081FB317: @ 0x081FB317
+	goto SlateportCity_BattleTentLobby_EventScript_AskEnterChallenge
+SlateportCity_BattleTentLobby_EventScript_CancelChallengeSaveFailed: @ 0x081FB317
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0002
@@ -7245,24 +7245,24 @@ EventScript_JP_081FB317: @ 0x081FB317
 	setvar 0x8006, 0x0000
 	@ event command: special
 	special CallFrontierUtilFunc
-	goto EventScript_JP_081FB331
-EventScript_JP_081FB32E: @ 0x081FB32E
+	goto SlateportCity_BattleTentLobby_EventScript_CancelChallenge
+SlateportCity_BattleTentLobby_EventScript_LoadPartyCancelChallenge: @ 0x081FB32E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special LoadPlayerParty
-EventScript_JP_081FB331: @ 0x081FB331
+SlateportCity_BattleTentLobby_EventScript_CancelChallenge: @ 0x081FB331
 	loadword 0x00, BattleFrontier_BattleFactoryLobby_Text_LookForwardToNextVisit_Copy_Battle
 	callstd 0x04
 	release
 	end
 	.byte 0x09, 0x09, 0x09, 0x54, 0xFE
-.globl EventScript_JP_081FB340
-EventScript_JP_081FB340: @ 0x081FB340
+.globl SlateportCity_BattleTentLobby_EventScript_TormentGiver
+SlateportCity_BattleTentLobby_EventScript_TormentGiver: @ 0x081FB340
 	lock
 	faceplayer
 	checkflag 0x0109
-	goto_if 0x01, EventScript_JP_081FB377
+	goto_if 0x01, SlateportCity_BattleTentLobby_EventScript_ReceivedTorment
 	loadword 0x00, EventText_JP_081FB451
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0149
@@ -7275,91 +7275,91 @@ EventScript_JP_081FB340: @ 0x081FB340
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FB377: @ 0x081FB377
+SlateportCity_BattleTentLobby_EventScript_ReceivedTorment: @ 0x081FB377
 	loadword 0x00, EventText_JP_081FB4C1
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081FB381
-EventScript_JP_081FB381: @ 0x081FB381
+.globl SlateportCity_BattleTentLobby_EventScript_Man
+SlateportCity_BattleTentLobby_EventScript_Man: @ 0x081FB381
 	loadword 0x00, EventText_JP_081FB516
 	callstd 0x02
 	end
-.globl EventScript_JP_081FB38A
-EventScript_JP_081FB38A: @ 0x081FB38A
+.globl SlateportCity_BattleTentLobby_EventScript_Girl
+SlateportCity_BattleTentLobby_EventScript_Girl: @ 0x081FB38A
 	loadword 0x00, EventText_JP_081FB54A
 	callstd 0x02
 	end
-.globl EventScript_JP_081FB393
-EventScript_JP_081FB393: @ 0x081FB393
+.globl SlateportCity_BattleTentLobby_EventScript_Woman
+SlateportCity_BattleTentLobby_EventScript_Woman: @ 0x081FB393
 	loadword 0x00, EventText_JP_081FB570
 	callstd 0x02
 	end
-.globl EventScript_JP_081FB39C
-EventScript_JP_081FB39C: @ 0x081FB39C
+.globl SlateportCity_BattleTentLobby_EventScript_RulesBoard
+SlateportCity_BattleTentLobby_EventScript_RulesBoard: @ 0x081FB39C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	loadword 0x00, BattleFrontier_BattleFactoryLobby_Text_RulesAreListed
 	callstd 0x04
-	goto EventScript_JP_081FB3AB
+	goto SlateportCity_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081FB3AB: @ 0x081FB3AB
+SlateportCity_BattleTentLobby_EventScript_ReadRulesBoard: @ 0x081FB3AB
 	message BattleFrontier_BattleArenaLobby_Text_ReadWhichHeading_Copy_BattleFrontier_BattleFactoryLobby
 	waitmessage
 	multichoice 0x11, 0x00, 0x6F, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081FB409
+	goto_if 0x01, SlateportCity_BattleTentLobby_EventScript_RulesBasics
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081FB417
+	goto_if 0x01, SlateportCity_BattleTentLobby_EventScript_RulesSwapPartner
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081FB425
+	goto_if 0x01, SlateportCity_BattleTentLobby_EventScript_RulesSwapNumber
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_081FB433
+	goto_if 0x01, SlateportCity_BattleTentLobby_EventScript_RulesSwapNotes
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_081FB441
+	goto_if 0x01, SlateportCity_BattleTentLobby_EventScript_RulesMons
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_081FB44F
+	goto_if 0x01, SlateportCity_BattleTentLobby_EventScript_ExitRules
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081FB44F
+	goto_if 0x01, SlateportCity_BattleTentLobby_EventScript_ExitRules
 	end
-EventScript_JP_081FB409: @ 0x081FB409
+SlateportCity_BattleTentLobby_EventScript_RulesBasics: @ 0x081FB409
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, SlateportCity_BattleTentLobby_Text_ExplainBasicRules
 	callstd 0x04
-	goto EventScript_JP_081FB3AB
+	goto SlateportCity_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081FB417: @ 0x081FB417
+SlateportCity_BattleTentLobby_EventScript_RulesSwapPartner: @ 0x081FB417
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattleFactoryLobby_Text_ExplainSwapPartnerRules_Copy_Battle
 	callstd 0x04
-	goto EventScript_JP_081FB3AB
+	goto SlateportCity_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081FB425: @ 0x081FB425
+SlateportCity_BattleTentLobby_EventScript_RulesSwapNumber: @ 0x081FB425
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, SlateportCity_BattleTentLobby_Text_ExplainSwapNumberRules
 	callstd 0x04
-	goto EventScript_JP_081FB3AB
+	goto SlateportCity_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081FB433: @ 0x081FB433
+SlateportCity_BattleTentLobby_EventScript_RulesSwapNotes: @ 0x081FB433
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattleFactoryLobby_Text_ExplainSwapNotesRules_Copy_Battle
 	callstd 0x04
-	goto EventScript_JP_081FB3AB
+	goto SlateportCity_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081FB441: @ 0x081FB441
+SlateportCity_BattleTentLobby_EventScript_RulesMons: @ 0x081FB441
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, SlateportCity_BattleTentLobby_Text_ExplainMonRules
 	callstd 0x04
-	goto EventScript_JP_081FB3AB
+	goto SlateportCity_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081FB44F: @ 0x081FB44F
+SlateportCity_BattleTentLobby_EventScript_ExitRules: @ 0x081FB44F
 	releaseall
 	end
 EventText_JP_081FB451: @ 0x081FB451
@@ -7382,36 +7382,36 @@ gMapScriptDispatch_SlateportCity_BattleTentCorridor_OnFrame_OnWarpIntoMap: @ 0x0
 gMapScriptConditionTable_SlateportCity_BattleTentCorridor_OnWarpIntoMap: @ 0x081FB59F
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_081FB5A9
+	.4byte SlateportCity_BattleTentCorridor_EventScript_SetUpObjects
 	.2byte 0
-EventScript_JP_081FB5A9: @ 0x081FB5A9
+SlateportCity_BattleTentCorridor_EventScript_SetUpObjects: @ 0x081FB5A9
 	setvar 0x4001, 0x0001
 	compare_var_to_value 0x8006, 0x0001
-	goto_if 0x05, EventScript_JP_081FB5C4
+	goto_if 0x05, SlateportCity_BattleTentCorridor_EventScript_TurnPlayerNorth
 	setobjectxy 0x0001, 0x0002, 0x0002
 	turnobject 0x0001, 0x01
-EventScript_JP_081FB5C4: @ 0x081FB5C4
+SlateportCity_BattleTentCorridor_EventScript_TurnPlayerNorth: @ 0x081FB5C4
 	turnobject 0x00FF, 0x02
 	end
 gMapScriptConditionTable_SlateportCity_BattleTentCorridor_OnFrame: @ 0x081FB5C9
 	@ conditional map script table
 	.2byte 0x4000, 0x0000
-	.4byte EventScript_JP_081FB5D3
+	.4byte SlateportCity_BattleTentCorridor_EventScript_EnterCorridor
 	.2byte 0
-EventScript_JP_081FB5D3: @ 0x081FB5D3
+SlateportCity_BattleTentCorridor_EventScript_EnterCorridor: @ 0x081FB5D3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	compare_var_to_value 0x8006, 0x0001
-	goto_if 0x01, EventScript_JP_081FB65C
+	goto_if 0x01, SlateportCity_BattleTentCorridor_EventScript_ReturnToRoomFromBattle
 	setvar 0x4000, 0x0001
 	@ event command: applymovement
-	applymovement 0x0001, LittlerootTown_MaysHouse_2F_Movement_WalkUpX4_WalkInPlaceFastestDown
+	applymovement 0x0001, SlateportCity_BattleTentCorridor_Movement_AttendantEnter
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkUpX4_4
+	applymovement 0x00FF, SlateportCity_BattleTentCorridor_Movement_PlayerEnter
 	@ event command: waitmovement
 	waitmovement 0x0000
 	compare_var_to_value 0x8006, 0x0002
-	goto_if 0x01, EventScript_JP_081FB7B2
+	goto_if 0x01, SlateportCity_BattleTentCorridor_EventScript_ResumeChallenge
 	setvar 0x8004, 0x0009
 	@ event command: special
 	special CallSlateportTentFunction
@@ -7425,7 +7425,7 @@ EventScript_JP_081FB5D3: @ 0x081FB5D3
 	@ event command: special
 	special CallSlateportTentFunction
 	waitstate
-EventScript_JP_081FB622: @ 0x081FB622
+SlateportCity_BattleTentCorridor_EventScript_EnterBattleRoom: @ 0x081FB622
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattleFactoryPreBattleRoom_Text_RightThisWay
@@ -7438,9 +7438,9 @@ EventScript_JP_081FB622: @ 0x081FB622
 	opendoor 0x0002, 0x0001
 	waitdooranim
 	@ event command: applymovement
-	applymovement 0x0001, LittlerootTown_MaysHouse_2F_Movement_WalkUp_SetInvisible_4
+	applymovement 0x0001, SlateportCity_BattleTentCorridor_Movement_AttendantExit
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkUpX2_SetInvisible_6
+	applymovement 0x00FF, SlateportCity_BattleTentCorridor_Movement_PlayerExit
 	@ event command: waitmovement
 	waitmovement 0x0000
 	closedoor 0x0002, 0x0001
@@ -7448,7 +7448,7 @@ EventScript_JP_081FB622: @ 0x081FB622
 	@ event command: warp
 	warp MAP_ID_SLATEPORT_CITY_BATTLE_TENT_BATTLE_ROOM, 0xFF, 0x0004, 0x0004
 	.byte 0x27, 0x02
-EventScript_JP_081FB65C: @ 0x081FB65C
+SlateportCity_BattleTentCorridor_EventScript_ReturnToRoomFromBattle: @ 0x081FB65C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0009
@@ -7463,7 +7463,7 @@ EventScript_JP_081FB65C: @ 0x081FB65C
 	waitfanfare
 	@ event command: special
 	special HealPlayerParty
-EventScript_JP_081FB67B: @ 0x081FB67B
+SlateportCity_BattleTentCorridor_EventScript_AskReadyForOpponent: @ 0x081FB67B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0001
@@ -7471,39 +7471,39 @@ EventScript_JP_081FB67B: @ 0x081FB67B
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081FB782
+	call_if 0x01, SlateportCity_BattleTentCorridor_EventScript_ReadyFor2ndOpponent
 	compare_var_to_value 0x800D, 0x0002
-	call_if 0x01, EventScript_JP_081FB789
+	call_if 0x01, SlateportCity_BattleTentCorridor_EventScript_ReadyFor3rdOpponent
 	multichoice 0x14, 0x06, 0x68, 0x01
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081FB729
+	goto_if 0x01, SlateportCity_BattleTentCorridor_EventScript_AskSwapMon
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081FB6C9
+	goto_if 0x01, SlateportCity_BattleTentCorridor_EventScript_AskPauseChallenge
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081FB6F7
-EventScript_JP_081FB6C9: @ 0x081FB6C9
+	goto_if 0x01, SlateportCity_BattleTentCorridor_EventScript_AskRetireChallenge
+SlateportCity_BattleTentCorridor_EventScript_AskPauseChallenge: @ 0x081FB6C9
 	loadword 0x00, BattleFrontier_BattleFactoryPreBattleRoom_Text_SaveAndQuitGame
 	callstd 0x05
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081FB67B
+	goto_if 0x01, SlateportCity_BattleTentCorridor_EventScript_AskReadyForOpponent
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081FB790
+	goto_if 0x01, SlateportCity_BattleTentCorridor_EventScript_PauseChallenge
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081FB67B
-EventScript_JP_081FB6F7: @ 0x081FB6F7
+	goto_if 0x01, SlateportCity_BattleTentCorridor_EventScript_AskReadyForOpponent
+SlateportCity_BattleTentCorridor_EventScript_AskRetireChallenge: @ 0x081FB6F7
 	message BattleFrontier_BattleFactoryPreBattleRoom_Text_RetireFromChallenge
 	waitmessage
 	multichoicedefault 0x14, 0x08, 0x5E, 0x01, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081FB67B
+	goto_if 0x01, SlateportCity_BattleTentCorridor_EventScript_AskReadyForOpponent
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081FBD14
+	goto_if 0x01, SlateportCity_BattleTent_EventScript_WarpToLobbyLost
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081FB67B
-EventScript_JP_081FB729: @ 0x081FB729
+	goto_if 0x01, SlateportCity_BattleTentCorridor_EventScript_AskReadyForOpponent
+SlateportCity_BattleTentCorridor_EventScript_AskSwapMon: @ 0x081FB729
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0008
@@ -7513,12 +7513,12 @@ EventScript_JP_081FB729: @ 0x081FB729
 	callstd 0x05
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081FB622
+	goto_if 0x01, SlateportCity_BattleTentCorridor_EventScript_EnterBattleRoom
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081FB75F
+	goto_if 0x01, SlateportCity_BattleTentCorridor_EventScript_SwapMons
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081FB622
-EventScript_JP_081FB75F: @ 0x081FB75F
+	goto_if 0x01, SlateportCity_BattleTentCorridor_EventScript_EnterBattleRoom
+SlateportCity_BattleTentCorridor_EventScript_SwapMons: @ 0x081FB75F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	fadescreen 0x01
@@ -7527,19 +7527,19 @@ EventScript_JP_081FB75F: @ 0x081FB75F
 	special CallSlateportTentFunction
 	waitstate
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081FB622
+	goto_if 0x01, SlateportCity_BattleTentCorridor_EventScript_EnterBattleRoom
 	loadword 0x00, BattleFrontier_BattleFactoryPreBattleRoom_Text_YourSwapIsComplete
 	callstd 0x04
-	goto EventScript_JP_081FB622
-EventScript_JP_081FB782: @ 0x081FB782
+	goto SlateportCity_BattleTentCorridor_EventScript_EnterBattleRoom
+SlateportCity_BattleTentCorridor_EventScript_ReadyFor2ndOpponent: @ 0x081FB782
 	message BattleFrontier_BattleFactoryPreBattleRoom_Text_ReadyFor2ndOpponent
 	waitmessage
 	return
-EventScript_JP_081FB789: @ 0x081FB789
+SlateportCity_BattleTentCorridor_EventScript_ReadyFor3rdOpponent: @ 0x081FB789
 	message BattleFrontier_BattleFactoryPreBattleRoom_Text_ReadyFor3rdOpponent
 	waitmessage
 	return
-EventScript_JP_081FB790: @ 0x081FB790
+SlateportCity_BattleTentCorridor_EventScript_PauseChallenge: @ 0x081FB790
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message BattleFrontier_BattleFactoryPreBattleRoom_Text_SavingDataPleaseWait
@@ -7555,7 +7555,7 @@ EventScript_JP_081FB790: @ 0x081FB790
 	@ event command: special
 	special CallFrontierUtilFunc
 	end
-EventScript_JP_081FB7B2: @ 0x081FB7B2
+SlateportCity_BattleTentCorridor_EventScript_ResumeChallenge: @ 0x081FB7B2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -7564,21 +7564,21 @@ EventScript_JP_081FB7B2: @ 0x081FB7B2
 	setvar 0x8005, 0x0000
 	@ event command: special
 	special CallBattleFactoryFunction
-	goto EventScript_JP_081FB67B
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX4_4: @ 0x081FB7C7
+	goto SlateportCity_BattleTentCorridor_EventScript_AskReadyForOpponent
+SlateportCity_BattleTentCorridor_Movement_PlayerEnter: @ 0x081FB7C7
 	@ object movement sequence
 	walk_up
 	walk_up
 	walk_up
 	walk_up
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX2_SetInvisible_6: @ 0x081FB7CC
+SlateportCity_BattleTentCorridor_Movement_PlayerExit: @ 0x081FB7CC
 	@ object movement sequence
 	walk_up
 	walk_up
 	set_invisible
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX4_WalkInPlaceFastestDown: @ 0x081FB7D0
+SlateportCity_BattleTentCorridor_Movement_AttendantEnter: @ 0x081FB7D0
 	@ object movement sequence
 	walk_up
 	walk_up
@@ -7586,7 +7586,7 @@ LittlerootTown_MaysHouse_2F_Movement_WalkUpX4_WalkInPlaceFastestDown: @ 0x081FB7
 	walk_up
 	walk_in_place_fastest_down
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUp_SetInvisible_4: @ 0x081FB7D6
+SlateportCity_BattleTentCorridor_Movement_AttendantExit: @ 0x081FB7D6
 	@ object movement sequence
 	walk_up
 	set_invisible
@@ -7631,34 +7631,34 @@ EventText_JP_081FBC40: @ 0x081FBC40
 gMapScriptDispatch_SlateportCity_BattleTentBattleRoom_OnTransition_OnWarpIntoMap_OnFrame: @ 0x081FBC59
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081FBC69
+	.4byte SlateportCity_BattleTentBattleRoom_OnTransition
 	.byte 0x04
 	.4byte gMapScriptConditionTable_SlateportCity_BattleTentBattleRoom_OnWarpIntoMap
 	.byte 0x02
 	.4byte gMapScriptConditionTable_SlateportCity_BattleTentBattleRoom_OnFrame
 	.byte 0
-EventScript_JP_081FBC69: @ 0x081FBC69
-	call EventScript_JP_081FBC6F
+SlateportCity_BattleTentBattleRoom_OnTransition: @ 0x081FBC69
+	call SlateportCity_BattleTentBattleRoom_EventScript_SetPlayerGfx
 	end
-EventScript_JP_081FBC6F: @ 0x081FBC6F
+SlateportCity_BattleTentBattleRoom_EventScript_SetPlayerGfx: @ 0x081FBC6F
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FBC87
+	goto_if 0x01, SlateportCity_BattleTentBattleRoom_EventScript_SetPlayerGfxMale
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081FBC8D
+	goto_if 0x01, SlateportCity_BattleTentBattleRoom_EventScript_SetPlayerGfxFemale
 	return
-EventScript_JP_081FBC87: @ 0x081FBC87
+SlateportCity_BattleTentBattleRoom_EventScript_SetPlayerGfxMale: @ 0x081FBC87
 	setvar 0x4011, 0x0064
 	return
-EventScript_JP_081FBC8D: @ 0x081FBC8D
+SlateportCity_BattleTentBattleRoom_EventScript_SetPlayerGfxFemale: @ 0x081FBC8D
 	setvar 0x4011, 0x0069
 	return
 gMapScriptConditionTable_SlateportCity_BattleTentBattleRoom_OnWarpIntoMap: @ 0x081FBC93
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_081FBC9D
+	.4byte SlateportCity_BattleTentBattleRoom_EventScript_SetUpObjects
 	.2byte 0
-EventScript_JP_081FBC9D: @ 0x081FBC9D
+SlateportCity_BattleTentBattleRoom_EventScript_SetUpObjects: @ 0x081FBC9D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x4001, 0x0001
@@ -7670,13 +7670,13 @@ EventScript_JP_081FBC9D: @ 0x081FBC9D
 gMapScriptConditionTable_SlateportCity_BattleTentBattleRoom_OnFrame: @ 0x081FBCAD
 	@ conditional map script table
 	.2byte 0x4000, 0x0000
-	.4byte EventScript_JP_081FBCB7
+	.4byte SlateportCity_BattleTentBattleRoom_EventScript_EnterRoom
 	.2byte 0
-EventScript_JP_081FBCB7: @ 0x081FBCB7
+SlateportCity_BattleTentBattleRoom_EventScript_EnterRoom: @ 0x081FBCB7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0003, LittlerootTown_MaysHouse_2F_Movement_WalkUpX3_WalkInPlaceFastestRight_2
+	applymovement 0x0003, SlateportCity_BattleTentBattleRoom_Movement_PlayerEnter
 	@ event command: waitmovement
 	waitmovement 0x0000
 	setvar 0x8004, 0x000B
@@ -7688,7 +7688,7 @@ EventScript_JP_081FBCB7: @ 0x081FBCB7
 	@ event command: addobject
 	addobject 0x0002
 	@ event command: applymovement
-	applymovement 0x0002, LittlerootTown_MaysHouse_2F_Movement_WalkDownX4_WalkInPlaceFastestLeft
+	applymovement 0x0002, SlateportCity_BattleTentBattleRoom_Movement_OpponentEnter
 	@ event command: waitmovement
 	waitmovement 0x0000
 	setvar 0x8004, 0x0004
@@ -7708,8 +7708,8 @@ EventScript_JP_081FBCB7: @ 0x081FBCB7
 	waitstate
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081FBD32
-EventScript_JP_081FBD14: @ 0x081FBD14
+	goto_if 0x01, SlateportCity_BattleTentBattleRoom_EventScript_DefeatedOpponent
+SlateportCity_BattleTent_EventScript_WarpToLobbyLost: @ 0x081FBD14
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0002
@@ -7722,7 +7722,7 @@ EventScript_JP_081FBD14: @ 0x081FBD14
 	@ event command: warp
 	warp MAP_ID_SLATEPORT_CITY_BATTLE_TENT_LOBBY, 0xFF, 0x0006, 0x0006
 	.byte 0x27
-EventScript_JP_081FBD32: @ 0x081FBD32
+SlateportCity_BattleTentBattleRoom_EventScript_DefeatedOpponent: @ 0x081FBD32
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0001
@@ -7737,12 +7737,12 @@ EventScript_JP_081FBD32: @ 0x081FBD32
 	special CallFrontierUtilFunc
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_081FBD74
+	goto_if 0x01, SlateportCity_BattleTentBattleRoom_EventScript_WarpToLobbyWon
 	setvar 0x8006, 0x0001
 	@ event command: warp
 	warp MAP_ID_SLATEPORT_CITY_BATTLE_TENT_CORRIDOR, 0xFF, 0x0002, 0x0003
 	.byte 0x27
-EventScript_JP_081FBD74: @ 0x081FBD74
+SlateportCity_BattleTentBattleRoom_EventScript_WarpToLobbyWon: @ 0x081FBD74
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0002
@@ -7755,14 +7755,14 @@ EventScript_JP_081FBD74: @ 0x081FBD74
 	@ event command: warp
 	warp MAP_ID_SLATEPORT_CITY_BATTLE_TENT_LOBBY, 0xFF, 0x0006, 0x0006
 	.byte 0x27
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX3_WalkInPlaceFastestRight_2: @ 0x081FBD92
+SlateportCity_BattleTentBattleRoom_Movement_PlayerEnter: @ 0x081FBD92
 	@ object movement sequence
 	walk_up
 	walk_up
 	walk_up
 	walk_in_place_fastest_right
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkDownX4_WalkInPlaceFastestLeft: @ 0x081FBD97
+SlateportCity_BattleTentBattleRoom_Movement_OpponentEnter: @ 0x081FBD97
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -7771,18 +7771,18 @@ LittlerootTown_MaysHouse_2F_Movement_WalkDownX4_WalkInPlaceFastestLeft: @ 0x081F
 	walk_in_place_fastest_left
 	step_end
 	.byte 0x00
-.globl EventScript_JP_081FBD9E
-EventScript_JP_081FBD9E: @ 0x081FBD9E
+.globl SlateportCity_NameRatersHouse_EventScript_NameRater
+SlateportCity_NameRatersHouse_EventScript_NameRater: @ 0x081FBD9E
 	lock
 	faceplayer
 	loadword 0x00, EventText_JP_081FBE87
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081FBDBF
+	goto_if 0x01, SlateportCity_NameRatersHouse_EventScript_ChooseMonToRate
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FBDE2
+	goto_if 0x01, SlateportCity_NameRatersHouse_EventScript_DeclineNameRate
 	end
-EventScript_JP_081FBDBF: @ 0x081FBDBF
+SlateportCity_NameRatersHouse_EventScript_ChooseMonToRate: @ 0x081FBDBF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_081FBED1
@@ -7791,50 +7791,50 @@ EventScript_JP_081FBDBF: @ 0x081FBDBF
 	special ChoosePartyMon
 	waitstate
 	compare_var_to_value 0x8004, 0x00FF
-	goto_if 0x05, EventScript_JP_081FBDEC
+	goto_if 0x05, SlateportCity_NameRatersHouse_EventScript_RateMonNickname
 	compare_var_to_value 0x8004, 0x00FF
-	goto_if 0x01, EventScript_JP_081FBDE2
+	goto_if 0x01, SlateportCity_NameRatersHouse_EventScript_DeclineNameRate
 	end
-EventScript_JP_081FBDE2: @ 0x081FBDE2
+SlateportCity_NameRatersHouse_EventScript_DeclineNameRate: @ 0x081FBDE2
 	loadword 0x00, EventText_JP_081FBF7D
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FBDEC: @ 0x081FBDEC
+SlateportCity_NameRatersHouse_EventScript_RateMonNickname: @ 0x081FBDEC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	specialvar_ 0x800D, 0x0146
 	compare_var_to_value 0x800D, 0x019C
-	goto_if 0x01, EventScript_JP_081FBE3F
+	goto_if 0x01, SlateportCity_NameRatersHouse_EventScript_CantRateEgg
 	@ event command: special
 	special TV_CopyNicknameToStringVar1AndEnsureTerminated
 	@ event command: special
 	special TV_CheckMonOTIDEqualsPlayerID
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081FBE49
+	goto_if 0x01, SlateportCity_NameRatersHouse_EventScript_PlayerNotMonsOT
 	specialvar_ 0x800D, 0x014F
 	@ event command: special
 	special TV_CopyNicknameToStringVar1AndEnsureTerminated
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081FBE49
+	goto_if 0x01, SlateportCity_NameRatersHouse_EventScript_PlayerNotMonsOT
 	loadword 0x00, EventText_JP_081FBEEA
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081FBE53
+	goto_if 0x01, SlateportCity_NameRatersHouse_EventScript_ChangeNickname
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FBDE2
+	goto_if 0x01, SlateportCity_NameRatersHouse_EventScript_DeclineNameRate
 	end
-EventScript_JP_081FBE3F: @ 0x081FBE3F
+SlateportCity_NameRatersHouse_EventScript_CantRateEgg: @ 0x081FBE3F
 	loadword 0x00, EventText_JP_081FC011
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FBE49: @ 0x081FBE49
+SlateportCity_NameRatersHouse_EventScript_PlayerNotMonsOT: @ 0x081FBE49
 	loadword 0x00, EventText_JP_081FBFCF
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FBE53: @ 0x081FBE53
+SlateportCity_NameRatersHouse_EventScript_ChangeNickname: @ 0x081FBE53
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_081FBF35
@@ -7844,12 +7844,12 @@ EventScript_JP_081FBE53: @ 0x081FBE53
 	@ event command: special
 	special TV_CopyNicknameToStringVar1AndEnsureTerminated
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081FBE7D
+	goto_if 0x01, SlateportCity_NameRatersHouse_EventScript_NewNameDifferent
 	loadword 0x00, EventText_JP_081FBF8F
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FBE7D: @ 0x081FBE7D
+SlateportCity_NameRatersHouse_EventScript_NewNameDifferent: @ 0x081FBE7D
 	loadword 0x00, EventText_JP_081FBF4E
 	callstd 0x04
 	release
@@ -7873,103 +7873,103 @@ EventText_JP_081FBFCF: @ 0x081FBFCF
 EventText_JP_081FC011: @ 0x081FC011
 	.string "おいおい……\nそれは　タマゴ　じゃないか!{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081FC028
-EventScript_JP_081FC028: @ 0x081FC028
+.globl SlateportCity_PokemonFanClub_EventScript_Chairman
+SlateportCity_PokemonFanClub_EventScript_Chairman: @ 0x081FC028
 	lock
 	faceplayer
 	checkflag 0x0155
-	goto_if 0x00, EventScript_JP_081FC2E4
+	goto_if 0x00, SlateportCity_PokemonFanClub_EventScript_ChairmanNotEnteredContest
 	checkflag 0x0156
-	call_if 0x00, EventScript_JP_081FC304
+	call_if 0x00, SlateportCity_PokemonFanClub_EventScript_MeetChairman
 	copyvar 0x8000, 0x40B7
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081FC064
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_ChairmanFirstAssessment
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081FC077
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_ChairmanTryAssessPokemon
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081FC0CD
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_NoMoreScarves
 	release
 	end
-EventScript_JP_081FC064: @ 0x081FC064
+SlateportCity_PokemonFanClub_EventScript_ChairmanFirstAssessment: @ 0x081FC064
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x40B7, 0x0001
 	loadword 0x00, EventText_JP_081FC4E7
 	callstd 0x04
-	goto EventScript_JP_081FC0D7
+	goto SlateportCity_PokemonFanClub_EventScript_ChairmanAssessLeadMon
 	.byte 0x02
-EventScript_JP_081FC077: @ 0x081FC077
+SlateportCity_PokemonFanClub_EventScript_ChairmanTryAssessPokemon: @ 0x081FC077
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x4002, 0x0000
 	checkflag 0x00CC
-	call_if 0x01, EventScript_JP_081FC162
+	call_if 0x01, SlateportCity_PokemonFanClub_EventScript_CountReceivedScarf
 	checkflag 0x00CB
-	call_if 0x01, EventScript_JP_081FC162
+	call_if 0x01, SlateportCity_PokemonFanClub_EventScript_CountReceivedScarf
 	checkflag 0x00CA
-	call_if 0x01, EventScript_JP_081FC162
+	call_if 0x01, SlateportCity_PokemonFanClub_EventScript_CountReceivedScarf
 	checkflag 0x00C9
-	call_if 0x01, EventScript_JP_081FC162
+	call_if 0x01, SlateportCity_PokemonFanClub_EventScript_CountReceivedScarf
 	checkflag 0x00C8
-	call_if 0x01, EventScript_JP_081FC162
+	call_if 0x01, SlateportCity_PokemonFanClub_EventScript_CountReceivedScarf
 	compare_var_to_value 0x4002, 0x0005
-	call_if 0x01, EventScript_JP_081FC15C
+	call_if 0x01, SlateportCity_PokemonFanClub_EventScript_ReceivedAllScarves
 	compare_var_to_value 0x40B7, 0x0002
-	goto_if 0x01, EventScript_JP_081FC0CD
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_NoMoreScarves
 	loadword 0x00, EventText_JP_081FC5F9
 	callstd 0x04
-	goto EventScript_JP_081FC0D7
+	goto SlateportCity_PokemonFanClub_EventScript_ChairmanAssessLeadMon
 	.byte 0x02
-EventScript_JP_081FC0CD: @ 0x081FC0CD
+SlateportCity_PokemonFanClub_EventScript_NoMoreScarves: @ 0x081FC0CD
 	loadword 0x00, EventText_JP_081FC826
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FC0D7: @ 0x081FC0D7
+SlateportCity_PokemonFanClub_EventScript_ChairmanAssessLeadMon: @ 0x081FC0D7
 	loadword 0x00, EventText_JP_081FC623
 	callstd 0x04
 	setvar 0x4001, 0x0000
 	checkflag 0x00CC
-	call_if 0x00, EventScript_JP_081FC2CD
+	call_if 0x00, SlateportCity_PokemonFanClub_EventScript_CheckMonTough
 	checkflag 0x00CB
-	call_if 0x00, EventScript_JP_081FC2B6
+	call_if 0x00, SlateportCity_PokemonFanClub_EventScript_CheckMonSmart
 	checkflag 0x00CA
-	call_if 0x00, EventScript_JP_081FC29F
+	call_if 0x00, SlateportCity_PokemonFanClub_EventScript_CheckMonCute
 	checkflag 0x00C9
-	call_if 0x00, EventScript_JP_081FC288
+	call_if 0x00, SlateportCity_PokemonFanClub_EventScript_CheckMonBeauty
 	checkflag 0x00C8
-	call_if 0x00, EventScript_JP_081FC271
+	call_if 0x00, SlateportCity_PokemonFanClub_EventScript_CheckMonCool
 	bufferleadmonspeciesname 0x00
 	copyvar 0x8000, 0x4001
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081FC168
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_NoHighConditions
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081FC172
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_GiveRedScarf
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081FC1A3
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_GiveBlueScarf
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_081FC1D4
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_GivePinkScarf
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_081FC205
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_GiveGreenScarf
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_081FC236
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_GiveYellowScarf
 	release
 	end
-EventScript_JP_081FC15C: @ 0x081FC15C
+SlateportCity_PokemonFanClub_EventScript_ReceivedAllScarves: @ 0x081FC15C
 	setvar 0x40B7, 0x0002
 	return
-EventScript_JP_081FC162: @ 0x081FC162
+SlateportCity_PokemonFanClub_EventScript_CountReceivedScarf: @ 0x081FC162
 	addvar 0x4002, 0x0001
 	return
-EventScript_JP_081FC168: @ 0x081FC168
+SlateportCity_PokemonFanClub_EventScript_NoHighConditions: @ 0x081FC168
 	loadword 0x00, EventText_JP_081FC631
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FC172: @ 0x081FC172
+SlateportCity_PokemonFanClub_EventScript_GiveRedScarf: @ 0x081FC172
 	checkitemspace 0x00FE, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FC267
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
 	loadword 0x00, EventText_JP_081FC6CB
 	callstd 0x04
 	setflag 0x00C8
@@ -7980,10 +7980,10 @@ EventScript_JP_081FC172: @ 0x081FC172
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FC1A3: @ 0x081FC1A3
+SlateportCity_PokemonFanClub_EventScript_GiveBlueScarf: @ 0x081FC1A3
 	checkitemspace 0x00FF, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FC267
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
 	loadword 0x00, EventText_JP_081FC6CB
 	callstd 0x04
 	setflag 0x00C9
@@ -7994,10 +7994,10 @@ EventScript_JP_081FC1A3: @ 0x081FC1A3
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FC1D4: @ 0x081FC1D4
+SlateportCity_PokemonFanClub_EventScript_GivePinkScarf: @ 0x081FC1D4
 	checkitemspace 0x0100, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FC267
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
 	loadword 0x00, EventText_JP_081FC6CB
 	callstd 0x04
 	setflag 0x00CA
@@ -8008,10 +8008,10 @@ EventScript_JP_081FC1D4: @ 0x081FC1D4
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FC205: @ 0x081FC205
+SlateportCity_PokemonFanClub_EventScript_GiveGreenScarf: @ 0x081FC205
 	checkitemspace 0x0101, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FC267
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
 	loadword 0x00, EventText_JP_081FC6CB
 	callstd 0x04
 	setflag 0x00CB
@@ -8022,10 +8022,10 @@ EventScript_JP_081FC205: @ 0x081FC205
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FC236: @ 0x081FC236
+SlateportCity_PokemonFanClub_EventScript_GiveYellowScarf: @ 0x081FC236
 	checkitemspace 0x0102, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FC267
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
 	loadword 0x00, EventText_JP_081FC6CB
 	callstd 0x04
 	setflag 0x00CC
@@ -8036,83 +8036,83 @@ EventScript_JP_081FC236: @ 0x081FC236
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FC267: @ 0x081FC267
+SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf: @ 0x081FC267
 	loadword 0x00, EventText_JP_081FC68D
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FC271: @ 0x081FC271
+SlateportCity_PokemonFanClub_EventScript_CheckMonCool: @ 0x081FC271
 	specialvar_ 0x800D, 0x0109
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081FC282
+	call_if 0x01, SlateportCity_PokemonFanClub_EventScript_SetMonCool
 	return
-EventScript_JP_081FC282: @ 0x081FC282
+SlateportCity_PokemonFanClub_EventScript_SetMonCool: @ 0x081FC282
 	setvar 0x4001, 0x0001
 	return
-EventScript_JP_081FC288: @ 0x081FC288
+SlateportCity_PokemonFanClub_EventScript_CheckMonBeauty: @ 0x081FC288
 	specialvar_ 0x800D, 0x010A
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081FC299
+	call_if 0x01, SlateportCity_PokemonFanClub_EventScript_SetMonBeauty
 	return
-EventScript_JP_081FC299: @ 0x081FC299
+SlateportCity_PokemonFanClub_EventScript_SetMonBeauty: @ 0x081FC299
 	setvar 0x4001, 0x0002
 	return
-EventScript_JP_081FC29F: @ 0x081FC29F
+SlateportCity_PokemonFanClub_EventScript_CheckMonCute: @ 0x081FC29F
 	specialvar_ 0x800D, 0x010B
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081FC2B0
+	call_if 0x01, SlateportCity_PokemonFanClub_EventScript_SetMonCute
 	return
-EventScript_JP_081FC2B0: @ 0x081FC2B0
+SlateportCity_PokemonFanClub_EventScript_SetMonCute: @ 0x081FC2B0
 	setvar 0x4001, 0x0003
 	return
-EventScript_JP_081FC2B6: @ 0x081FC2B6
+SlateportCity_PokemonFanClub_EventScript_CheckMonSmart: @ 0x081FC2B6
 	specialvar_ 0x800D, 0x010C
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081FC2C7
+	call_if 0x01, SlateportCity_PokemonFanClub_EventScript_SetMonSmart
 	return
-EventScript_JP_081FC2C7: @ 0x081FC2C7
+SlateportCity_PokemonFanClub_EventScript_SetMonSmart: @ 0x081FC2C7
 	setvar 0x4001, 0x0004
 	return
-EventScript_JP_081FC2CD: @ 0x081FC2CD
+SlateportCity_PokemonFanClub_EventScript_CheckMonTough: @ 0x081FC2CD
 	specialvar_ 0x800D, 0x010D
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081FC2DE
+	call_if 0x01, SlateportCity_PokemonFanClub_EventScript_SetMonTough
 	return
-EventScript_JP_081FC2DE: @ 0x081FC2DE
+SlateportCity_PokemonFanClub_EventScript_SetMonTough: @ 0x081FC2DE
 	setvar 0x4001, 0x0005
 	return
-EventScript_JP_081FC2E4: @ 0x081FC2E4
+SlateportCity_PokemonFanClub_EventScript_ChairmanNotEnteredContest: @ 0x081FC2E4
 	checkflag 0x0156
-	goto_if 0x01, EventScript_JP_081FC2FA
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_ChairmanEnterContest
 	loadword 0x00, EventText_JP_081FC3C5
 	callstd 0x04
 	setflag 0x0156
 	release
 	end
-EventScript_JP_081FC2FA: @ 0x081FC2FA
+SlateportCity_PokemonFanClub_EventScript_ChairmanEnterContest: @ 0x081FC2FA
 	loadword 0x00, EventText_JP_081FC4B3
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FC304: @ 0x081FC304
+SlateportCity_PokemonFanClub_EventScript_MeetChairman: @ 0x081FC304
 	loadword 0x00, EventText_JP_081FC3C5
 	callstd 0x04
 	setflag 0x0156
 	return
-.globl EventScript_JP_081FC310
-EventScript_JP_081FC310: @ 0x081FC310
+.globl SlateportCity_PokemonFanClub_EventScript_SootheBellWoman
+SlateportCity_PokemonFanClub_EventScript_SootheBellWoman: @ 0x081FC310
 	lock
 	faceplayer
 	checkflag 0x0116
-	goto_if 0x01, EventScript_JP_081FC370
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_ReceivedSootheBell
 	loadword 0x00, EventText_JP_081FC873
 	callstd 0x04
 	specialvar_ 0x800D, 0x00E6
 	compare_var_to_value 0x800D, 0x0004
-	goto_if 0x04, EventScript_JP_081FC335
+	goto_if 0x04, SlateportCity_PokemonFanClub_EventScript_GiveSootheBell
 	release
 	end
-EventScript_JP_081FC335: @ 0x081FC335
+SlateportCity_PokemonFanClub_EventScript_GiveSootheBell: @ 0x081FC335
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	playse 0x0015
@@ -8134,23 +8134,23 @@ EventScript_JP_081FC335: @ 0x081FC335
 	setflag 0x0116
 	release
 	end
-EventScript_JP_081FC370: @ 0x081FC370
+SlateportCity_PokemonFanClub_EventScript_ReceivedSootheBell: @ 0x081FC370
 	loadword 0x00, EventText_JP_081FC93D
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081FC37A
-EventScript_JP_081FC37A: @ 0x081FC37A
+.globl SlateportCity_PokemonFanClub_EventScript_Man
+SlateportCity_PokemonFanClub_EventScript_Man: @ 0x081FC37A
 	loadword 0x00, EventText_JP_081FC989
 	callstd 0x02
 	end
-.globl EventScript_JP_081FC383
-EventScript_JP_081FC383: @ 0x081FC383
+.globl SlateportCity_PokemonFanClub_EventScript_Twin
+SlateportCity_PokemonFanClub_EventScript_Twin: @ 0x081FC383
 	loadword 0x00, EventText_JP_081FC9DB
 	callstd 0x02
 	end
-.globl EventScript_JP_081FC38C
-EventScript_JP_081FC38C: @ 0x081FC38C
+.globl SlateportCity_PokemonFanClub_EventScript_Skitty
+SlateportCity_PokemonFanClub_EventScript_Skitty: @ 0x081FC38C
 	lock
 	faceplayer
 	waitse
@@ -8160,8 +8160,8 @@ EventScript_JP_081FC38C: @ 0x081FC38C
 	waitmoncry
 	release
 	end
-.globl EventScript_JP_081FC39F
-EventScript_JP_081FC39F: @ 0x081FC39F
+.globl SlateportCity_PokemonFanClub_EventScript_Zigzagoon
+SlateportCity_PokemonFanClub_EventScript_Zigzagoon: @ 0x081FC39F
 	lock
 	faceplayer
 	waitse
@@ -8171,8 +8171,8 @@ EventScript_JP_081FC39F: @ 0x081FC39F
 	waitmoncry
 	release
 	end
-.globl EventScript_JP_081FC3B2
-EventScript_JP_081FC3B2: @ 0x081FC3B2
+.globl SlateportCity_PokemonFanClub_EventScript_Azumarill
+SlateportCity_PokemonFanClub_EventScript_Azumarill: @ 0x081FC3B2
 	lock
 	faceplayer
 	waitse

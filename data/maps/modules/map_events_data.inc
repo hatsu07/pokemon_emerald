@@ -4524,9 +4524,9 @@ PetalburgCity_Gym_MapEvents: @ 0x085077D4
 	semantic_map_events 11, 38, 0, 14, PetalburgCity_Gym_ObjectEvents, PetalburgCity_Gym_WarpEvents, 0, PetalburgCity_Gym_BgEvents
 PetalburgCity_House1_ObjectEvents: @ 0x085077E8
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x08, 0x00, 7, 4, 0x03, 0x02, 2, 2, 0x0000, 0x0000, EventScript_JP_081FA647, 0x0000
+	semantic_object_event 0x01, 0x08, 0x00, 7, 4, 0x03, 0x02, 2, 2, 0x0000, 0x0000, PetalburgCity_House1_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x15, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081FA63E, 0x0000
+	semantic_object_event 0x02, 0x15, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, PetalburgCity_House1_EventScript_Man, 0x0000
 PetalburgCity_House1_WarpEvents: @ 0x08507818
 	@ WarpEvent 0
 	semantic_warp_event 3, 8, 0x00, 0x00, MAP_NUM_PETALBURG_CITY, MAP_GROUP_PETALBURG_CITY
@@ -4537,9 +4537,9 @@ PetalburgCity_House1_MapEvents: @ 0x08507828
 	semantic_map_events 2, 2, 0, 0, PetalburgCity_House1_ObjectEvents, PetalburgCity_House1_WarpEvents, 0, 0
 PetalburgCity_House2_ObjectEvents: @ 0x0850783C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x12, 0x00, 2, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081FA721, 0x0000
+	semantic_object_event 0x01, 0x12, 0x00, 2, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, PetalburgCity_House2_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x26, 0x00, 7, 5, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081FA72A, 0x0000
+	semantic_object_event 0x02, 0x26, 0x00, 7, 5, 0x03, 0x08, 0, 0, 0x0000, 0x0000, PetalburgCity_House2_EventScript_SchoolKid, 0x0000
 PetalburgCity_House2_WarpEvents: @ 0x0850786C
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x04, MAP_NUM_PETALBURG_CITY, MAP_GROUP_PETALBURG_CITY
@@ -4550,15 +4550,15 @@ PetalburgCity_House2_MapEvents: @ 0x0850787C
 	semantic_map_events 2, 2, 0, 0, PetalburgCity_House2_ObjectEvents, PetalburgCity_House2_WarpEvents, 0, 0
 PetalburgCity_PokemonCenter_1F_ObjectEvents: @ 0x08507890
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081FA7E1, 0x0000
+	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, PetalburgCity_PokemonCenter_1F_EventScript_Nurse, 0x0000
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x41, 0x00, 11, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08257290, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x11, 0x00, 2, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081FA7EF, 0x0000
+	semantic_object_event 0x03, 0x11, 0x00, 2, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, PetalburgCity_PokemonCenter_1F_EventScript_FatMan, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x23, 0x00, 9, 6, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081FA7F8, 0x0000
+	semantic_object_event 0x04, 0x23, 0x00, 9, 6, 0x03, 0x02, 1, 1, 0x0000, 0x0000, PetalburgCity_PokemonCenter_1F_EventScript_Youngster, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x22, 0x00, 5, 4, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_081FA801, 0x0000
+	semantic_object_event 0x05, 0x22, 0x00, 5, 4, 0x03, 0x01, 1, 1, 0x0000, 0x0000, PetalburgCity_PokemonCenter_1F_EventScript_Woman, 0x0000
 PetalburgCity_PokemonCenter_1F_WarpEvents: @ 0x08507908
 	@ WarpEvent 0
 	semantic_warp_event 7, 8, 0x03, 0x03, MAP_NUM_PETALBURG_CITY, MAP_GROUP_PETALBURG_CITY
@@ -4590,13 +4590,13 @@ PetalburgCity_PokemonCenter_2F_MapEvents: @ 0x085079AC
 	semantic_map_events 4, 3, 0, 0, PetalburgCity_PokemonCenter_2F_ObjectEvents, PetalburgCity_PokemonCenter_2F_WarpEvents, 0, 0
 PetalburgCity_Mart_ObjectEvents: @ 0x085079C0
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x53, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081FA9EA, 0x0000
+	semantic_object_event 0x01, 0x53, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, PetalburgCity_Mart_EventScript_Clerk, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x13, 0x00, 9, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081FAA68, 0x0000
+	semantic_object_event 0x02, 0x13, 0x00, 9, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, PetalburgCity_Mart_EventScript_Man, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x07, 0x00, 6, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081FAA5F, 0x0000
+	semantic_object_event 0x03, 0x07, 0x00, 6, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, PetalburgCity_Mart_EventScript_Boy, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x14, 0x00, 5, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081FAA56, 0x0000
+	semantic_object_event 0x04, 0x14, 0x00, 5, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, PetalburgCity_Mart_EventScript_Woman, 0x0000
 PetalburgCity_Mart_WarpEvents: @ 0x08507A20
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x05, MAP_NUM_PETALBURG_CITY, MAP_GROUP_PETALBURG_CITY
@@ -4607,13 +4607,13 @@ PetalburgCity_Mart_MapEvents: @ 0x08507A30
 	semantic_map_events 4, 2, 0, 0, PetalburgCity_Mart_ObjectEvents, PetalburgCity_Mart_WarpEvents, 0, 0
 SlateportCity_SternsShipyard_1F_ObjectEvents: @ 0x08507A44
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x13, 0x00, 5, 5, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081FAB29, 0x0000
+	semantic_object_event 0x01, 0x13, 0x00, 5, 5, 0x03, 0x08, 0, 0, 0x0000, 0x0000, SlateportCity_SternsShipyard_1F_EventScript_Dock, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x2E, 0x00, 10, 7, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_081FABD6, 0x0000
+	semantic_object_event 0x02, 0x2E, 0x00, 10, 7, 0x03, 0x07, 0, 0, 0x0000, 0x0000, SlateportCity_SternsShipyard_1F_EventScript_Scientist1, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x2E, 0x00, 18, 8, 0x03, 0x05, 1, 0, 0x0000, 0x0000, EventScript_JP_081FABDF, 0x0000
+	semantic_object_event 0x03, 0x2E, 0x00, 18, 8, 0x03, 0x05, 1, 0, 0x0000, 0x0000, SlateportCity_SternsShipyard_1F_EventScript_Scientist2, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x15, 0x00, 12, 11, 0x03, 0x02, 1, 2, 0x0000, 0x0000, EventScript_JP_081FABE8, 0x0365
+	semantic_object_event 0x04, 0x15, 0x00, 12, 11, 0x03, 0x02, 1, 2, 0x0000, 0x0000, SlateportCity_SternsShipyard_1F_EventScript_Briney, 0x0365
 SlateportCity_SternsShipyard_1F_WarpEvents: @ 0x08507AA4
 	@ WarpEvent 0
 	semantic_warp_event 2, 14, 0x00, 0x02, MAP_NUM_SLATEPORT_CITY, MAP_GROUP_SLATEPORT_CITY
@@ -4628,9 +4628,9 @@ SlateportCity_SternsShipyard_2F_ObjectEvents: @ 0x08507AD0
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x2E, 0x00, 10, 7, 0x03, 0x07, 0, 0, 0x0000, 0x0000, 0, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x2E, 0x00, 8, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081FAFA3, 0x0000
+	semantic_object_event 0x02, 0x2E, 0x00, 8, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, SlateportCity_SternsShipyard_2F_EventScript_Scientist1, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x2E, 0x00, 0, 9, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_081FAFAC, 0x0000
+	semantic_object_event 0x03, 0x2E, 0x00, 0, 9, 0x03, 0x07, 0, 0, 0x0000, 0x0000, SlateportCity_SternsShipyard_2F_EventScript_Scientist2, 0x0000
 SlateportCity_SternsShipyard_2F_WarpEvents: @ 0x08507B18
 	@ WarpEvent 0
 	semantic_warp_event 3, 1, 0x00, 0x02, MAP_NUM_SLATEPORT_CITY_STERNS_SHIPYARD_1F, MAP_GROUP_SLATEPORT_CITY_STERNS_SHIPYARD_1F
@@ -4639,15 +4639,15 @@ SlateportCity_SternsShipyard_2F_MapEvents: @ 0x08507B20
 	semantic_map_events 3, 1, 0, 0, SlateportCity_SternsShipyard_2F_ObjectEvents, SlateportCity_SternsShipyard_2F_WarpEvents, 0, 0
 SlateportCity_BattleTentLobby_ObjectEvents: @ 0x08507B34
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x2E, 0x00, 6, 5, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_081FB1AD, 0x0000
+	semantic_object_event 0x01, 0x2E, 0x00, 6, 5, 0x03, 0x08, 1, 1, 0x0000, 0x0000, SlateportCity_BattleTentLobby_EventScript_Attendant, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x31, 0x00, 1, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081FB340, 0x0000
+	semantic_object_event 0x02, 0x31, 0x00, 1, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, SlateportCity_BattleTentLobby_EventScript_TormentGiver, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x21, 0x00, 3, 7, 0x03, 0x07, 1, 1, 0x0000, 0x0000, EventScript_JP_081FB381, 0x0000
+	semantic_object_event 0x03, 0x21, 0x00, 3, 7, 0x03, 0x07, 1, 1, 0x0000, 0x0000, SlateportCity_BattleTentLobby_EventScript_Man, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x08, 0x00, 1, 8, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_081FB38A, 0x0000
+	semantic_object_event 0x04, 0x08, 0x00, 1, 8, 0x03, 0x01, 1, 1, 0x0000, 0x0000, SlateportCity_BattleTentLobby_EventScript_Girl, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x14, 0x00, 11, 8, 0x03, 0x09, 1, 1, 0x0000, 0x0000, EventScript_JP_081FB393, 0x0000
+	semantic_object_event 0x05, 0x14, 0x00, 11, 8, 0x03, 0x09, 1, 1, 0x0000, 0x0000, SlateportCity_BattleTentLobby_EventScript_Woman, 0x0000
 SlateportCity_BattleTentLobby_WarpEvents: @ 0x08507BAC
 	@ WarpEvent 0
 	semantic_warp_event 6, 9, 0x00, 0x03, MAP_NUM_SLATEPORT_CITY, MAP_GROUP_SLATEPORT_CITY
@@ -4655,7 +4655,7 @@ SlateportCity_BattleTentLobby_WarpEvents: @ 0x08507BAC
 	semantic_warp_event 7, 9, 0x00, 0x03, MAP_NUM_SLATEPORT_CITY, MAP_GROUP_SLATEPORT_CITY
 SlateportCity_BattleTentLobby_BgEvents: @ 0x08507BBC
 	@ BgEvent 0
-	semantic_bg_script_event 4, 5, 0x00, 0x00, EventScript_JP_081FB39C
+	semantic_bg_script_event 4, 5, 0x00, 0x00, SlateportCity_BattleTentLobby_EventScript_RulesBoard
 SlateportCity_BattleTentLobby_MapEvents: @ 0x08507BC8
 	@ struct MapEvents
 	semantic_map_events 5, 2, 0, 1, SlateportCity_BattleTentLobby_ObjectEvents, SlateportCity_BattleTentLobby_WarpEvents, 0, SlateportCity_BattleTentLobby_BgEvents
@@ -4677,7 +4677,7 @@ SlateportCity_BattleTentBattleRoom_MapEvents: @ 0x08507C50
 	semantic_map_events 3, 0, 0, 0, SlateportCity_BattleTentBattleRoom_ObjectEvents, 0, 0, 0
 SlateportCity_NameRatersHouse_ObjectEvents: @ 0x08507C64
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x15, 0x00, 7, 5, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081FBD9E, 0x0000
+	semantic_object_event 0x01, 0x15, 0x00, 7, 5, 0x03, 0x08, 0, 0, 0x0000, 0x0000, SlateportCity_NameRatersHouse_EventScript_NameRater, 0x0000
 SlateportCity_NameRatersHouse_WarpEvents: @ 0x08507C7C
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x06, MAP_NUM_SLATEPORT_CITY, MAP_GROUP_SLATEPORT_CITY
@@ -4688,21 +4688,21 @@ SlateportCity_NameRatersHouse_MapEvents: @ 0x08507C8C
 	semantic_map_events 1, 2, 0, 0, SlateportCity_NameRatersHouse_ObjectEvents, SlateportCity_NameRatersHouse_WarpEvents, 0, 0
 SlateportCity_PokemonFanClub_ObjectEvents: @ 0x08507CA0
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x13, 0x00, 11, 4, 0x00, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081FC37A, 0x0000
+	semantic_object_event 0x01, 0x13, 0x00, 11, 4, 0x00, 0x08, 0, 0, 0x0000, 0x0000, SlateportCity_PokemonFanClub_EventScript_Man, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x06, 0x00, 1, 5, 0x00, 0x03, 0, 1, 0x0000, 0x0000, EventScript_JP_081FC383, 0x0000
+	semantic_object_event 0x02, 0x06, 0x00, 1, 5, 0x00, 0x03, 0, 1, 0x0000, 0x0000, SlateportCity_PokemonFanClub_EventScript_Twin, 0x0000
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x44, 0x00, 11, 5, 0x00, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_08253D5B, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x1A, 0x00, 6, 2, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_081FC310, 0x0000
+	semantic_object_event 0x04, 0x1A, 0x00, 6, 2, 0x03, 0x01, 0, 0, 0x0000, 0x0000, SlateportCity_PokemonFanClub_EventScript_SootheBellWoman, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x30, 0x00, 6, 5, 0x04, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081FC028, 0x0000
+	semantic_object_event 0x05, 0x30, 0x00, 6, 5, 0x04, 0x08, 0, 0, 0x0000, 0x0000, SlateportCity_PokemonFanClub_EventScript_Chairman, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0xD0, 0x00, 3, 9, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_081FC39F, 0x0000
+	semantic_object_event 0x06, 0xD0, 0x00, 3, 9, 0x03, 0x01, 1, 1, 0x0000, 0x0000, SlateportCity_PokemonFanClub_EventScript_Zigzagoon, 0x0000
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0xCB, 0x00, 8, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_081FC38C, 0x0000
+	semantic_object_event 0x07, 0xCB, 0x00, 8, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, SlateportCity_PokemonFanClub_EventScript_Skitty, 0x0000
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0xD2, 0x00, 10, 8, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_081FC3B2, 0x0000
+	semantic_object_event 0x08, 0xD2, 0x00, 10, 8, 0x03, 0x01, 1, 1, 0x0000, 0x0000, SlateportCity_PokemonFanClub_EventScript_Azumarill, 0x0000
 	@ ObjectEventTemplate 8
 	semantic_object_event 0x09, 0x41, 0x00, 11, 8, 0x00, 0x09, 0, 1, 0x0000, 0x0000, SlateportCity_PokemonFanClub_EventScript_SwaggerTutor, 0x0000
 SlateportCity_PokemonFanClub_WarpEvents: @ 0x08507D78
