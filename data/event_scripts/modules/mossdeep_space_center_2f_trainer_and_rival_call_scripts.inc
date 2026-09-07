@@ -1,7 +1,7 @@
-	.globl EventScript_JP_0820DA82
+	.globl MossdeepCity_SpaceCenter_2F_MaxieTrainerBattlePayload
 	@ analyzed canonical ROM range 0x0820DA82-0x0820DA90
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_JP_0820DA82: @ 0x0820DA82
+MossdeepCity_SpaceCenter_2F_MaxieTrainerBattlePayload: @ 0x0820DA82
 	gotostd_if 0xDE, 0x02
 	nop
 	nop

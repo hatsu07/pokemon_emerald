@@ -64,7 +64,7 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 | テキストインクルード | — | — | — | はい | `data/text/maps/birch_lab.inc`（25件） |
 | `gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational` | `0x1f217c` | `0x20894` | `0x81F217C` | 不明 | ⭐最大ブロック（133.3KB） |
 | `RustboroCity_Gym_EventScript_RegisterRoxanne` | `0x202410` | `0xb672` | `0x8202410` | 不明 | 大ブロック（46.7KB） |
-| `EventScript_JP_0820DA82` | `0x20da82` | `0xf` | `0x820DA82` | 不明 | 小ブロック |
+| `MossdeepCity_SpaceCenter_2F_MaxieTrainerBattlePayload` | `0x20da82` | `0xf` | `0x820DA82` | 不明 | 小ブロック |
 | `EventScriptData_JP_0820DA91` | `0x20da91` | `0xe` | `0x820DA91` | 不明 | 小ブロック |
 | `MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall` | `0x20da9f` | `0xdd55` | `0x820DA9F` | 不明 | 大ブロック（56.6KB） |
 | `EventScriptData_JP_0821B7F4` | `0x21b7f4` | `0x54a` | `0x821B7F4` | 不明 | 中ブロック |
