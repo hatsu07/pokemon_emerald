@@ -781,9 +781,9 @@ SlateportCity_Text_TakingBattleTentChallenge: @ 0x081DD93E
 gMapScriptDispatch_MauvilleCity_OnTransition: @ 0x081DD9BE
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081DD9C4
+	.4byte MauvilleCity_OnTransition
 	.byte 0
-EventScript_JP_081DD9C4: @ 0x081DD9C4
+MauvilleCity_OnTransition: @ 0x081DD9C4
 	setflag 0x0878
 	clearflag 0x009D
 	clearflag 0x03C1
@@ -791,77 +791,77 @@ EventScript_JP_081DD9C4: @ 0x081DD9C4
 	clearflag 0x0063
 	setvar 0x4093, 0x0000
 	checkflag 0x00D1
-	call_if 0x01, EventScript_JP_081DD9E2
+	call_if 0x01, MauvilleCity_EventScript_MoveWattsonBackToGym
 	end
-EventScript_JP_081DD9E2: @ 0x081DD9E2
+MauvilleCity_EventScript_MoveWattsonBackToGym: @ 0x081DD9E2
 	clearflag 0x0391
 	setflag 0x0390
 	setflag 0x005B
 	return
-.globl EventScript_JP_081DD9EC
-EventScript_JP_081DD9EC: @ 0x081DD9EC
+.globl MauvilleCity_EventScript_Boy
+MauvilleCity_EventScript_Boy: @ 0x081DD9EC
 	loadword 0x00, MauvilleCity_Text_NurseHurtMonBackToHealth
 	callstd 0x02
 	end
-.globl EventScript_JP_081DD9F5
-EventScript_JP_081DD9F5: @ 0x081DD9F5
+.globl MauvilleCity_EventScript_Maniac
+MauvilleCity_EventScript_Maniac: @ 0x081DD9F5
 	loadword 0x00, MauvilleCity_Text_AllSortsOfPeopleComeThrough
 	callstd 0x02
 	end
-.globl EventScript_JP_081DD9FE
-EventScript_JP_081DD9FE: @ 0x081DD9FE
+.globl MauvilleCity_EventScript_Woman
+MauvilleCity_EventScript_Woman: @ 0x081DD9FE
 	loadword 0x00, MauvilleCity_Text_RydelVeryGenerous
 	callstd 0x02
 	end
-.globl EventScript_JP_081DDA07
-EventScript_JP_081DDA07: @ 0x081DDA07
+.globl MauvilleCity_EventScript_RichBoy
+MauvilleCity_EventScript_RichBoy: @ 0x081DDA07
 	loadword 0x00, MauvilleCity_Text_PokemonCanJumpYouOnBike
 	callstd 0x02
 	end
-.globl EventScript_JP_081DDA10
-EventScript_JP_081DDA10: @ 0x081DDA10
+.globl MauvilleCity_EventScript_CitySign
+MauvilleCity_EventScript_CitySign: @ 0x081DDA10
 	loadword 0x00, MauvilleCity_Text_CitySign
 	callstd 0x03
 	end
-.globl EventScript_JP_081DDA19
-EventScript_JP_081DDA19: @ 0x081DDA19
+.globl MauvilleCity_EventScript_GymSign
+MauvilleCity_EventScript_GymSign: @ 0x081DDA19
 	loadword 0x00, MauvilleCity_Text_GymSign
 	callstd 0x03
 	end
-.globl EventScript_JP_081DDA22
-EventScript_JP_081DDA22: @ 0x081DDA22
+.globl MauvilleCity_EventScript_BikeShopSign
+MauvilleCity_EventScript_BikeShopSign: @ 0x081DDA22
 	loadword 0x00, MauvilleCity_Text_BikeShopSign
 	callstd 0x03
 	end
-.globl EventScript_JP_081DDA2B
-EventScript_JP_081DDA2B: @ 0x081DDA2B
+.globl MauvilleCity_EventScript_GameCornerSign
+MauvilleCity_EventScript_GameCornerSign: @ 0x081DDA2B
 	loadword 0x00, MauvilleCity_Text_GameCornerSign
 	callstd 0x03
 	end
-.globl EventScript_JP_081DDA34
-EventScript_JP_081DDA34: @ 0x081DDA34
+.globl MauvilleCity_EventScript_SchoolKidM
+MauvilleCity_EventScript_SchoolKidM: @ 0x081DDA34
 	lock
 	faceplayer
 	checkflag 0x0062
-	goto_if 0x01, EventScript_JP_081DDA4C
+	goto_if 0x01, MauvilleCity_EventScript_TVExplained
 	loadword 0x00, MauvilleCity_Text_ExplainTV
 	callstd 0x04
 	setflag 0x0062
 	release
 	end
-EventScript_JP_081DDA4C: @ 0x081DDA4C
+MauvilleCity_EventScript_TVExplained: @ 0x081DDA4C
 	loadword 0x00, MauvilleCity_Text_BeenCheckingOutTV
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081DDA56
-EventScript_JP_081DDA56: @ 0x081DDA56
+.globl MauvilleCity_EventScript_WallysUncle
+MauvilleCity_EventScript_WallysUncle: @ 0x081DDA56
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x011C
-	goto_if 0x01, EventScript_JP_081DDA76
+	goto_if 0x01, MauvilleCity_EventScript_UncleAskPlayerToBattleWally
 	loadword 0x00, MauvilleCity_Text_UncleHesTooPeppy
 	callstd 0x04
 	closemessage
@@ -871,7 +871,7 @@ EventScript_JP_081DDA56: @ 0x081DDA56
 	waitmovement 0x0000
 	release
 	end
-EventScript_JP_081DDA76: @ 0x081DDA76
+MauvilleCity_EventScript_UncleAskPlayerToBattleWally: @ 0x081DDA76
 	loadword 0x00, MauvilleCity_Text_UncleCanYouBattleWally
 	callstd 0x04
 	closemessage
@@ -881,13 +881,13 @@ EventScript_JP_081DDA76: @ 0x081DDA76
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_081DDA8B
-EventScript_JP_081DDA8B: @ 0x081DDA8B
+.globl MauvilleCity_EventScript_Wally
+MauvilleCity_EventScript_Wally: @ 0x081DDA8B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	checkflag 0x011C
-	goto_if 0x01, EventScript_JP_081DDCC9
+	goto_if 0x01, MauvilleCity_EventScript_WallyRequestBattleAgain
 	@ event command: applymovement
 	applymovement 0x0006, PetalburgCity_Ext_WalkInPlaceFasterRight
 	@ event command: waitmovement
@@ -913,29 +913,29 @@ EventScript_JP_081DDA8B: @ 0x081DDA8B
 	waitmovement 0x0000
 	loadword 0x00, MauvilleCity_Text_WallyWillYouBattleMe
 	callstd 0x05
-	goto EventScript_JP_081DDAE6
+	goto MauvilleCity_EventScript_BattleWallyPrompt
 	.byte 0x02
-EventScript_JP_081DDAE6: @ 0x081DDAE6
+MauvilleCity_EventScript_BattleWallyPrompt: @ 0x081DDAE6
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081DDC73
+	call_if 0x01, MauvilleCity_EventScript_BattleWally
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081DDCBC
+	goto_if 0x01, MauvilleCity_EventScript_DeclineWallyBattle
 	closemessage
 	copyvar 0x8000, 0x800C
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081DDB19
+	goto_if 0x01, MauvilleCity_EventScript_WallyAndUncleExitNorth
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_081DDB76
+	goto_if 0x01, MauvilleCity_EventScript_WallyAndUncleExitEast
 	end
-EventScript_JP_081DDB19: @ 0x081DDB19
+MauvilleCity_EventScript_WallyAndUncleExitNorth: @ 0x081DDB19
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, SlateportCity_Movement_Delay16_WalkInPlaceFastestLeft_2
+	applymovement 0x00FF, MauvilleCity_Movement_PlayerWatchWallyExitNorth1
 	@ event command: applymovement
-	applymovement 0x0006, SlateportCity_Movement_WalkLeftX2_WalkDownX2_WalkLeft
+	applymovement 0x0006, MauvilleCity_Movement_WallyExitNorth1
 	@ event command: applymovement
-	applymovement 0x0007, SlateportCity_Movement_WalkLeftX3_WalkDownX2
+	applymovement 0x0007, MauvilleCity_Movement_WallysUncleExitNorth1
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -944,33 +944,33 @@ EventScript_JP_081DDB19: @ 0x081DDB19
 	waitmovement 0x0000
 	delay 0x001E
 	@ event command: applymovement
-	applymovement 0x00FF, SlateportCity_Movement_Delay16_Delay8_Delay4_WalkInPlaceFastestDown
+	applymovement 0x00FF, MauvilleCity_Movement_PlayerFaceUncleNorth
 	@ event command: applymovement
-	applymovement 0x0007, SlateportCity_Movement_WalkRightX2_WalkInPlaceFastestUp
+	applymovement 0x0007, MauvilleCity_Movement_WallysUncleApproachPlayerNorth
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, MauvilleCity_Text_UncleVisitUsSometime
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x00FF, SlateportCity_Movement_Delay16_Delay8_WalkInPlaceFastestLeft
+	applymovement 0x00FF, MauvilleCity_Movement_PlayerWatchWallyExitNorth2
 	@ event command: applymovement
-	applymovement 0x0007, SlateportCity_Movement_WalkLeftX8
+	applymovement 0x0007, MauvilleCity_Movement_WallysUncleExitNorth2
 	@ event command: applymovement
-	applymovement 0x0006, SlateportCity_Movement_Delay16X2_WalkLeftX8_Delay8_1
+	applymovement 0x0006, MauvilleCity_Movement_WallyExitNorth2
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081DDBCC
+	goto MauvilleCity_EventScript_DefeatedWally
 	.byte 0x02
-EventScript_JP_081DDB76: @ 0x081DDB76
+MauvilleCity_EventScript_WallyAndUncleExitEast: @ 0x081DDB76
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, SlateportCity_Movement_Delay16_WalkInPlaceFastestDown
+	applymovement 0x00FF, MauvilleCity_Movement_PlayerWatchWallyExitEast1
 	@ event command: applymovement
-	applymovement 0x0006, SlateportCity_Movement_WalkDownX2_WalkLeftX3
+	applymovement 0x0006, MauvilleCity_Movement_WallyExitEast1
 	@ event command: applymovement
-	applymovement 0x0007, SlateportCity_Movement_WalkLeft_WalkDownX2_WalkLeftX2
+	applymovement 0x0007, MauvilleCity_Movement_WallysUncleExitEast1
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -979,23 +979,23 @@ EventScript_JP_081DDB76: @ 0x081DDB76
 	waitmovement 0x0000
 	delay 0x001E
 	@ event command: applymovement
-	applymovement 0x0007, SlateportCity_Movement_WalkRight_WalkUp
+	applymovement 0x0007, MauvilleCity_Movement_WallysUncleApproachPlayerEast
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, MauvilleCity_Text_UncleVisitUsSometime
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x00FF, SlateportCity_Movement_Delay16X3_WalkInPlaceFastestLeft
+	applymovement 0x00FF, MauvilleCity_Movement_PlayerWatchWallyExitEast2
 	@ event command: applymovement
-	applymovement 0x0007, SlateportCity_Movement_WalkDown_WalkLeftX8
+	applymovement 0x0007, MauvilleCity_Movement_WallysUncleExitEast2
 	@ event command: applymovement
-	applymovement 0x0006, SlateportCity_Movement_Delay16X2_WalkLeftX8_Delay8_2
+	applymovement 0x0006, MauvilleCity_Movement_WallyExitEast2
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081DDBCC
+	goto MauvilleCity_EventScript_DefeatedWally
 	.byte 0x02
-EventScript_JP_081DDBCC: @ 0x081DDBCC
+MauvilleCity_EventScript_DefeatedWally: @ 0x081DDBCC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: removeobject
@@ -1008,9 +1008,9 @@ EventScript_JP_081DDBCC: @ 0x081DDBCC
 	setvar 0x40F2, 0x0000
 	setflag 0x0088
 	compare_var_to_value 0x800C, 0x0002
-	call_if 0x01, EventScript_JP_081DDC2C
+	call_if 0x01, MauvilleCity_EventScript_ScottApproachPlayerNorth
 	compare_var_to_value 0x800C, 0x0004
-	call_if 0x01, EventScript_JP_081DDC3A
+	call_if 0x01, MauvilleCity_EventScript_ScottApproachPlayerEast
 	@ event command: applymovement
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterDown
 	@ event command: waitmovement
@@ -1020,55 +1020,55 @@ EventScript_JP_081DDBCC: @ 0x081DDBCC
 	closemessage
 	addvar 0x40D1, 0x0001
 	compare_var_to_value 0x800C, 0x0002
-	call_if 0x01, EventScript_JP_081DDC4F
+	call_if 0x01, MauvilleCity_EventScript_ScottExitNorth
 	compare_var_to_value 0x800C, 0x0004
-	call_if 0x01, EventScript_JP_081DDC61
+	call_if 0x01, MauvilleCity_EventScript_ScottExitEast
 	@ event command: removeobject
 	removeobject 0x000B
 	releaseall
 	end
-EventScript_JP_081DDC2C: @ 0x081DDC2C
+MauvilleCity_EventScript_ScottApproachPlayerNorth: @ 0x081DDC2C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: addobject
 	addobject 0x000B
 	@ event command: applymovement
-	applymovement 0x000B, SlateportCity_Movement_WalkUpX6_WalkLeftX4_WalkInPlaceFastestUp
+	applymovement 0x000B, MauvilleCity_Movement_ScottApproachPlayerNorth
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081DDC3A: @ 0x081DDC3A
+MauvilleCity_EventScript_ScottApproachPlayerEast: @ 0x081DDC3A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setobjectxyperm 0x000B, 0x000C, 0x000D
 	@ event command: addobject
 	addobject 0x000B
 	@ event command: applymovement
-	applymovement 0x000B, SlateportCity_Movement_WalkUpX5_WalkLeftX5_WalkUp
+	applymovement 0x000B, MauvilleCity_Movement_ScottApproachPlayerEast
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081DDC4F: @ 0x081DDC4F
+MauvilleCity_EventScript_ScottExitNorth: @ 0x081DDC4F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, SlateportCity_Movement_Delay16_WalkInPlaceFastestLeft_1
+	applymovement 0x00FF, MauvilleCity_Movement_PlayerWatchScottExitNorth
 	@ event command: applymovement
-	applymovement 0x000B, SlateportCity_Movement_WalkLeftX9
+	applymovement 0x000B, MauvilleCity_Movement_ScottExitNorth
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081DDC61: @ 0x081DDC61
+MauvilleCity_EventScript_ScottExitEast: @ 0x081DDC61
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, SlateportCity_Movement_Delay16X2_WalkInPlaceFastestLeft
+	applymovement 0x00FF, MauvilleCity_Movement_PlayerWatchScottExitEast
 	@ event command: applymovement
-	applymovement 0x000B, SlateportCity_Movement_WalkDown_WalkLeftX9
+	applymovement 0x000B, MauvilleCity_Movement_ScottExitEast
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081DDC73: @ 0x081DDC73
+MauvilleCity_EventScript_BattleWally: @ 0x081DDC73
 	loadword 0x00, MauvilleCity_Text_WallyHereICome
 	callstd 0x04
 	@ event command: trainerbattle
@@ -1092,13 +1092,13 @@ EventScript_JP_081DDC73: @ 0x081DDC73
 	loadword 0x00, MauvilleCity_Text_UncleNoNeedToBeDown
 	callstd 0x04
 	return
-EventScript_JP_081DDCBC: @ 0x081DDCBC
+MauvilleCity_EventScript_DeclineWallyBattle: @ 0x081DDCBC
 	setflag 0x011C
 	loadword 0x00, MauvilleCity_Text_WallyMyUncleWontKnowImStrong
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DDCC9: @ 0x081DDCC9
+MauvilleCity_EventScript_WallyRequestBattleAgain: @ 0x081DDCC9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -1107,9 +1107,9 @@ EventScript_JP_081DDCC9: @ 0x081DDCC9
 	waitmovement 0x0000
 	loadword 0x00, MauvilleCity_Text_WallyPleaseBattleMe
 	callstd 0x05
-	goto EventScript_JP_081DDAE6
+	goto MauvilleCity_EventScript_BattleWallyPrompt
 	.byte 0x02
-SlateportCity_Movement_WalkLeftX2_WalkDownX2_WalkLeft: @ 0x081DDCE1
+MauvilleCity_Movement_WallyExitNorth1: @ 0x081DDCE1
 	@ object movement sequence
 	walk_left
 	walk_left
@@ -1117,7 +1117,7 @@ SlateportCity_Movement_WalkLeftX2_WalkDownX2_WalkLeft: @ 0x081DDCE1
 	walk_down
 	walk_left
 	step_end
-SlateportCity_Movement_WalkDownX2_WalkLeftX3: @ 0x081DDCE7
+MauvilleCity_Movement_WallyExitEast1: @ 0x081DDCE7
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -1125,7 +1125,7 @@ SlateportCity_Movement_WalkDownX2_WalkLeftX3: @ 0x081DDCE7
 	walk_left
 	walk_left
 	step_end
-SlateportCity_Movement_Delay16X2_WalkLeftX8_Delay8_1: @ 0x081DDCED
+MauvilleCity_Movement_WallyExitNorth2: @ 0x081DDCED
 	@ object movement sequence
 	delay_16
 	delay_16
@@ -1139,7 +1139,7 @@ SlateportCity_Movement_Delay16X2_WalkLeftX8_Delay8_1: @ 0x081DDCED
 	walk_left
 	delay_8
 	step_end
-SlateportCity_Movement_Delay16X2_WalkLeftX8_Delay8_2: @ 0x081DDCF9
+MauvilleCity_Movement_WallyExitEast2: @ 0x081DDCF9
 	@ object movement sequence
 	delay_16
 	delay_16
@@ -1153,41 +1153,41 @@ SlateportCity_Movement_Delay16X2_WalkLeftX8_Delay8_2: @ 0x081DDCF9
 	walk_left
 	delay_8
 	step_end
-SlateportCity_Movement_Delay16_Delay8_WalkInPlaceFastestLeft: @ 0x081DDD05
+MauvilleCity_Movement_PlayerWatchWallyExitNorth2: @ 0x081DDD05
 	@ object movement sequence
 	delay_16
 	delay_8
 	walk_in_place_fastest_left
 	step_end
-SlateportCity_Movement_Delay16X3_WalkInPlaceFastestLeft: @ 0x081DDD09
+MauvilleCity_Movement_PlayerWatchWallyExitEast2: @ 0x081DDD09
 	@ object movement sequence
 	delay_16
 	delay_16
 	delay_16
 	walk_in_place_fastest_left
 	step_end
-SlateportCity_Movement_Delay16_WalkInPlaceFastestLeft_1: @ 0x081DDD0E
+MauvilleCity_Movement_PlayerWatchScottExitNorth: @ 0x081DDD0E
 	@ object movement sequence
 	delay_16
 	walk_in_place_fastest_left
 	step_end
-SlateportCity_Movement_Delay16X2_WalkInPlaceFastestLeft: @ 0x081DDD11
+MauvilleCity_Movement_PlayerWatchScottExitEast: @ 0x081DDD11
 	@ object movement sequence
 	delay_16
 	delay_16
 	walk_in_place_fastest_left
 	step_end
-SlateportCity_Movement_Delay16_WalkInPlaceFastestDown: @ 0x081DDD15
+MauvilleCity_Movement_PlayerWatchWallyExitEast1: @ 0x081DDD15
 	@ object movement sequence
 	delay_16
 	walk_in_place_fastest_down
 	step_end
-SlateportCity_Movement_Delay16_WalkInPlaceFastestLeft_2: @ 0x081DDD18
+MauvilleCity_Movement_PlayerWatchWallyExitNorth1: @ 0x081DDD18
 	@ object movement sequence
 	delay_16
 	walk_in_place_fastest_left
 	step_end
-SlateportCity_Movement_WalkLeftX3_WalkDownX2: @ 0x081DDD1B
+MauvilleCity_Movement_WallysUncleExitNorth1: @ 0x081DDD1B
 	@ object movement sequence
 	walk_left
 	walk_left
@@ -1195,7 +1195,7 @@ SlateportCity_Movement_WalkLeftX3_WalkDownX2: @ 0x081DDD1B
 	walk_down
 	walk_down
 	step_end
-SlateportCity_Movement_WalkLeft_WalkDownX2_WalkLeftX2: @ 0x081DDD21
+MauvilleCity_Movement_WallysUncleExitEast1: @ 0x081DDD21
 	@ object movement sequence
 	walk_left
 	walk_down
@@ -1203,25 +1203,25 @@ SlateportCity_Movement_WalkLeft_WalkDownX2_WalkLeftX2: @ 0x081DDD21
 	walk_left
 	walk_left
 	step_end
-SlateportCity_Movement_Delay16_Delay8_Delay4_WalkInPlaceFastestDown: @ 0x081DDD27
+MauvilleCity_Movement_PlayerFaceUncleNorth: @ 0x081DDD27
 	@ object movement sequence
 	delay_16
 	delay_8
 	delay_4
 	walk_in_place_fastest_down
 	step_end
-SlateportCity_Movement_WalkRightX2_WalkInPlaceFastestUp: @ 0x081DDD2C
+MauvilleCity_Movement_WallysUncleApproachPlayerNorth: @ 0x081DDD2C
 	@ object movement sequence
 	walk_right
 	walk_right
 	walk_in_place_fastest_up
 	step_end
-SlateportCity_Movement_WalkRight_WalkUp: @ 0x081DDD30
+MauvilleCity_Movement_WallysUncleApproachPlayerEast: @ 0x081DDD30
 	@ object movement sequence
 	walk_right
 	walk_up
 	step_end
-SlateportCity_Movement_WalkLeftX8: @ 0x081DDD33
+MauvilleCity_Movement_WallysUncleExitNorth2: @ 0x081DDD33
 	@ object movement sequence
 	walk_left
 	walk_left
@@ -1232,7 +1232,7 @@ SlateportCity_Movement_WalkLeftX8: @ 0x081DDD33
 	walk_left
 	walk_left
 	step_end
-SlateportCity_Movement_WalkDown_WalkLeftX8: @ 0x081DDD3C
+MauvilleCity_Movement_WallysUncleExitEast2: @ 0x081DDD3C
 	@ object movement sequence
 	walk_down
 	walk_left
@@ -1244,7 +1244,7 @@ SlateportCity_Movement_WalkDown_WalkLeftX8: @ 0x081DDD3C
 	walk_left
 	walk_left
 	step_end
-SlateportCity_Movement_WalkUpX6_WalkLeftX4_WalkInPlaceFastestUp: @ 0x081DDD46
+MauvilleCity_Movement_ScottApproachPlayerNorth: @ 0x081DDD46
 	@ object movement sequence
 	walk_up
 	walk_up
@@ -1258,7 +1258,7 @@ SlateportCity_Movement_WalkUpX6_WalkLeftX4_WalkInPlaceFastestUp: @ 0x081DDD46
 	walk_left
 	walk_in_place_fastest_up
 	step_end
-SlateportCity_Movement_WalkUpX5_WalkLeftX5_WalkUp: @ 0x081DDD52
+MauvilleCity_Movement_ScottApproachPlayerEast: @ 0x081DDD52
 	@ object movement sequence
 	walk_up
 	walk_up
@@ -1272,7 +1272,7 @@ SlateportCity_Movement_WalkUpX5_WalkLeftX5_WalkUp: @ 0x081DDD52
 	walk_left
 	walk_up
 	step_end
-SlateportCity_Movement_WalkLeftX9: @ 0x081DDD5E
+MauvilleCity_Movement_ScottExitNorth: @ 0x081DDD5E
 	@ object movement sequence
 	walk_left
 	walk_left
@@ -1284,7 +1284,7 @@ SlateportCity_Movement_WalkLeftX9: @ 0x081DDD5E
 	walk_left
 	walk_left
 	step_end
-SlateportCity_Movement_WalkDown_WalkLeftX9: @ 0x081DDD68
+MauvilleCity_Movement_ScottExitEast: @ 0x081DDD68
 	@ object movement sequence
 	walk_down
 	walk_left
@@ -1297,16 +1297,16 @@ SlateportCity_Movement_WalkDown_WalkLeftX9: @ 0x081DDD68
 	walk_left
 	walk_left
 	step_end
-.globl EventScript_JP_081DDD73
-EventScript_JP_081DDD73: @ 0x081DDD73
+.globl MauvilleCity_EventScript_Wattson
+MauvilleCity_EventScript_Wattson: @ 0x081DDD73
 	lock
 	faceplayer
 	checkflag 0x00D1
-	goto_if 0x01, EventScript_JP_081DDDE9
+	goto_if 0x01, MauvilleCity_EventScript_ReceivedThunderbolt
 	compare_var_to_value 0x40BA, 0x0002
-	goto_if 0x01, EventScript_JP_081DDDBD
+	goto_if 0x01, MauvilleCity_EventScript_CompletedNewMauville
 	checkflag 0x00D0
-	goto_if 0x01, EventScript_JP_081DDDB3
+	goto_if 0x01, MauvilleCity_EventScript_BegunNewMauville
 	loadword 0x00, MauvilleCity_Text_WattsonNeedFavorTakeKey
 	callstd 0x04
 	setorcopyvar 0x8000, 0x010F
@@ -1317,12 +1317,12 @@ EventScript_JP_081DDD73: @ 0x081DDD73
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DDDB3: @ 0x081DDDB3
+MauvilleCity_EventScript_BegunNewMauville: @ 0x081DDDB3
 	loadword 0x00, MauvilleCity_Text_WattsonWontBeChallenge
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DDDBD: @ 0x081DDDBD
+MauvilleCity_EventScript_CompletedNewMauville: @ 0x081DDDBD
 	loadword 0x00, MauvilleCity_Text_WattsonThanksTakeTM
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0138
@@ -1335,7 +1335,7 @@ EventScript_JP_081DDDBD: @ 0x081DDDBD
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DDDE9: @ 0x081DDDE9
+MauvilleCity_EventScript_ReceivedThunderbolt: @ 0x081DDDE9
 	loadword 0x00, MauvilleCity_Text_WattsonYoungTakeCharge
 	callstd 0x04
 	release
