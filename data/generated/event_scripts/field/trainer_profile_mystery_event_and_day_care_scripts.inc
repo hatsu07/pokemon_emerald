@@ -124,8 +124,8 @@ FieldScriptText_25764E: @ 0x0825764E
 EventScript_082576A6: @ 0x082576A6
 EventText_JP_082576A6: @ 0x082576A6
 	.string "ややっ!\nその　ことばを　しっている　とは……\pという　ことは　きみも\nふしぎな　できごと　クラブの　なかま　だね!{EOS}"
-.globl EventScript_JP_082576E1
-EventScript_JP_082576E1: @ 0x082576E1
+.globl Route117_EventScript_DaycareMan
+Route117_EventScript_DaycareMan: @ 0x082576E1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -134,26 +134,26 @@ EventScript_JP_082576E1: @ 0x082576E1
 	special GetDaycareMonNicknames
 	specialvar_ 0x800D, 0x00B6
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08257716
+	goto_if 0x01, Route117_EventScript_DaycareEggWaiting
 	compare_var_to_value 0x800D, 0x0002
-	goto_if 0x01, EventScript_JP_0825779A
+	goto_if 0x01, Route117_EventScript_CheckOnOneMon
 	compare_var_to_value 0x800D, 0x0003
-	goto_if 0x01, EventScript_JP_082577B1
+	goto_if 0x01, Route117_EventScript_CheckOnTwoMons
 	loadword 0x00, FieldScriptText_257A98
 	callstd 0x04
 	release
 	end
-EventScript_JP_08257716: @ 0x08257716
+Route117_EventScript_DaycareEggWaiting: @ 0x08257716
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_257AEA
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0825774C
+	goto_if 0x01, Route117_EventScript_DaycareAcceptEgg
 	loadword 0x00, FieldScriptText_257C57
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0825774C
+	goto_if 0x01, Route117_EventScript_DaycareAcceptEgg
 	loadword 0x00, FieldScriptText_257B71
 	callstd 0x04
 	clearflag 0x0086
@@ -161,15 +161,15 @@ EventScript_JP_08257716: @ 0x08257716
 	special RejectEggFromDayCare
 	release
 	end
-EventScript_JP_0825774C: @ 0x0825774C
+Route117_EventScript_DaycareAcceptEgg: @ 0x0825774C
 	specialvar_ 0x800D, 0x0083
 	compare_var_to_value 0x800D, 0x0006
-	goto_if 0x05, EventScript_JP_08257766
+	goto_if 0x05, Route117_EventScript_DaycareReceiveEgg
 	loadword 0x00, FieldScriptText_257B85
 	callstd 0x04
 	release
 	end
-EventScript_JP_08257766: @ 0x08257766
+Route117_EventScript_DaycareReceiveEgg: @ 0x08257766
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message FieldScriptText_257BAB
@@ -183,16 +183,16 @@ EventScript_JP_08257766: @ 0x08257766
 	clearflag 0x0086
 	release
 	end
-EventScript_JP_08257780: @ 0x08257780
+Route117_EventScript_CheckMonReceivedMail: @ 0x08257780
 	specialvar_ 0x800D, 0x00C3
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_08257791
+	call_if 0x01, Route117_EventScript_MonReceivedMail
 	return
-EventScript_JP_08257791: @ 0x08257791
+Route117_EventScript_MonReceivedMail: @ 0x08257791
 	loadword 0x00, FieldScriptText_257BD3
 	callstd 0x04
 	return
-EventScript_JP_0825779A: @ 0x0825779A
+Route117_EventScript_CheckOnOneMon: @ 0x0825779A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -200,10 +200,10 @@ EventScript_JP_0825779A: @ 0x0825779A
 	loadword 0x00, FieldScriptText_257B57
 	callstd 0x04
 	setvar 0x8004, 0x0000
-	call EventScript_JP_08257780
+	call Route117_EventScript_CheckMonReceivedMail
 	release
 	end
-EventScript_JP_082577B1: @ 0x082577B1
+Route117_EventScript_CheckOnTwoMons: @ 0x082577B1
 	@ event command: special
 	special GetDaycareMonNicknames
 	loadword 0x00, FieldScriptText_257C39
@@ -215,39 +215,39 @@ EventScript_JP_082577B1: @ 0x082577B1
 	waitmessage
 	waitbuttonpress
 	setvar 0x8004, 0x0000
-	call EventScript_JP_08257780
+	call Route117_EventScript_CheckMonReceivedMail
 	setvar 0x8004, 0x0001
-	call EventScript_JP_08257780
+	call Route117_EventScript_CheckMonReceivedMail
 	release
 	end
-.globl EventScript_JP_082577DA
-EventScript_JP_082577DA: @ 0x082577DA
+.globl Route117_PokemonDayCare_EventScript_DaycareWoman
+Route117_PokemonDayCare_EventScript_DaycareWoman: @ 0x082577DA
 	lock
 	faceplayer
 	specialvar_ 0x800D, 0x00B6
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_082578D4
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_EggWaiting
 	compare_var_to_value 0x800D, 0x0002
-	goto_if 0x01, EventScript_JP_082578F8
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_OneMonInDaycare
 	compare_var_to_value 0x800D, 0x0003
-	goto_if 0x01, EventScript_JP_08257A25
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_TwoMonsInDaycare
 	loadword 0x00, FieldScriptText_257C73
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0825781F
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_GiveMonToRaise
 	loadword 0x00, FieldScriptText_257D22
 	callstd 0x04
 	release
 	end
-EventScript_JP_0825781F: @ 0x0825781F
+Route117_PokemonDayCare_EventScript_GiveMonToRaise: @ 0x0825781F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	specialvar_ 0x800D, 0x0084
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_082578B6
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_OnlyOneMon
 	specialvar_ 0x800D, 0x0207
 	compare_var_to_value 0x800D, 0x0002
-	goto_if 0x01, EventScript_JP_082578CA
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_OnlyTwoAliveMons
 	loadword 0x00, FieldScriptText_257CB0
 	callstd 0x04
 	fadescreen 0x01
@@ -255,10 +255,10 @@ EventScript_JP_0825781F: @ 0x0825781F
 	special ChooseSendDaycareMon
 	waitstate
 	compare_var_to_value 0x8004, 0x00FF
-	goto_if 0x01, EventScript_JP_08257893
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_ComeAgain
 	specialvar_ 0x800D, 0x0085
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082578C0
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_OnlyOneAliveMon
 	specialvar_ 0x8005, 0x00BA
 	waitse
 	playmoncry 0x8005, 0x0000
@@ -270,88 +270,88 @@ EventScript_JP_0825781F: @ 0x0825781F
 	incrementgamestat 0x2F
 	specialvar_ 0x800D, 0x00B6
 	compare_var_to_value 0x800D, 0x0002
-	goto_if 0x01, EventScript_JP_0825789D
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_CanRaiseOneMore
 	release
 	end
-EventScript_JP_08257893: @ 0x08257893
+Route117_PokemonDayCare_EventScript_ComeAgain: @ 0x08257893
 	loadword 0x00, FieldScriptText_257D57
 	callstd 0x04
 	release
 	end
-EventScript_JP_0825789D: @ 0x0825789D
+Route117_PokemonDayCare_EventScript_CanRaiseOneMore: @ 0x0825789D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_257CEB
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0825781F
-	goto EventScript_JP_08257893
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_GiveMonToRaise
+	goto Route117_PokemonDayCare_EventScript_ComeAgain
 	.byte 0x02
-EventScript_JP_082578B6: @ 0x082578B6
+Route117_PokemonDayCare_EventScript_OnlyOneMon: @ 0x082578B6
 	loadword 0x00, FieldScriptText_257E2F
 	callstd 0x04
 	release
 	end
-EventScript_JP_082578C0: @ 0x082578C0
+Route117_PokemonDayCare_EventScript_OnlyOneAliveMon: @ 0x082578C0
 	loadword 0x00, FieldScriptText_257E5F
 	callstd 0x04
 	release
 	end
-EventScript_JP_082578CA: @ 0x082578CA
+Route117_PokemonDayCare_EventScript_OnlyTwoAliveMons: @ 0x082578CA
 	loadword 0x00, FieldScriptText_257E87
 	callstd 0x04
 	release
 	end
-EventScript_JP_082578D4: @ 0x082578D4
+Route117_PokemonDayCare_EventScript_EggWaiting: @ 0x082578D4
 	loadword 0x00, FieldScriptText_257D0D
 	callstd 0x04
 	release
 	end
-EventScript_JP_082578DE: @ 0x082578DE
+Route117_PokemonDayCare_EventScript_YourMonHasGrownXLevels: @ 0x082578DE
 	loadword 0x00, FieldScriptText_257D88
 	callstd 0x04
 	return
-EventScript_JP_082578E7: @ 0x082578E7
+Route117_PokemonDayCare_EventScript_DisplayLevelsGained: @ 0x082578E7
 	specialvar_ 0x800D, 0x00BE
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x05, EventScript_JP_082578DE
+	call_if 0x05, Route117_PokemonDayCare_EventScript_YourMonHasGrownXLevels
 	return
-EventScript_JP_082578F8: @ 0x082578F8
+Route117_PokemonDayCare_EventScript_OneMonInDaycare: @ 0x082578F8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_257D65
 	callstd 0x04
 	setvar 0x8004, 0x0000
-	call EventScript_JP_082578E7
+	call Route117_PokemonDayCare_EventScript_DisplayLevelsGained
 	loadword 0x00, FieldScriptText_257CEB
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0825781F
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_GiveMonToRaise
 	loadword 0x00, FieldScriptText_257E51
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08257936
-	goto EventScript_JP_08257893
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_TryRetrieveMon
+	goto Route117_PokemonDayCare_EventScript_ComeAgain
 	.byte 0x02
-EventScript_JP_08257936: @ 0x08257936
+Route117_PokemonDayCare_EventScript_TryRetrieveMon: @ 0x08257936
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	specialvar_ 0x800D, 0x0083
 	compare_var_to_value 0x800D, 0x0006
-	goto_if 0x01, EventScript_JP_08257A06
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_NoRoom
 	specialvar_ 0x800D, 0x00B6
 	setvar 0x8004, 0x0000
 	compare_var_to_value 0x800D, 0x0002
-	goto_if 0x01, EventScript_JP_08257975
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_CostPrompt
 	@ event command: special
 	special ShowDaycareLevelMenu
 	waitstate
 	copyvar 0x8004, 0x800D
 	compare_var_to_value 0x800D, 0x0002
-	goto_if 0x01, EventScript_JP_08257893
-	goto EventScript_JP_08257975
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_ComeAgain
+	goto Route117_PokemonDayCare_EventScript_CostPrompt
 	.byte 0x02
-EventScript_JP_08257975: @ 0x08257975
+Route117_PokemonDayCare_EventScript_CostPrompt: @ 0x08257975
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -359,10 +359,10 @@ EventScript_JP_08257975: @ 0x08257975
 	loadword 0x00, FieldScriptText_257DDD
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08257991
-	goto EventScript_JP_08257893
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_CheckEnoughMoney
+	goto Route117_PokemonDayCare_EventScript_ComeAgain
 	.byte 0x02
-EventScript_JP_08257991: @ 0x08257991
+Route117_PokemonDayCare_EventScript_CheckEnoughMoney: @ 0x08257991
 	specialvar_ 0x800D, 0x00C5
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, Route117_PokemonDayCare_EventScript_RetrieveMon
@@ -390,19 +390,19 @@ Route117_PokemonDayCare_EventScript_RetrieveMon: @ 0x082579AB
 	waitmoncry
 	specialvar_ 0x800D, 0x00B6
 	compare_var_to_value 0x800D, 0x0002
-	goto_if 0x01, EventScript_JP_082579ED
-	goto EventScript_JP_08257893
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_AskRetrieveOtherMon
+	goto Route117_PokemonDayCare_EventScript_ComeAgain
 	.byte 0x02
-EventScript_JP_082579ED: @ 0x082579ED
+Route117_PokemonDayCare_EventScript_AskRetrieveOtherMon: @ 0x082579ED
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_257D47
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08257936
-	goto EventScript_JP_08257893
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_TryRetrieveMon
+	goto Route117_PokemonDayCare_EventScript_ComeAgain
 	.byte 0x02
-EventScript_JP_08257A06: @ 0x08257A06
+Route117_PokemonDayCare_EventScript_NoRoom: @ 0x08257A06
 	loadword 0x00, FieldScriptText_257DA4
 	callstd 0x04
 	release
@@ -434,19 +434,19 @@ Route117_PokemonDayCare_Movement_RetrieveDaycareMon: @ 0x08257A10
 .globl Route117_PokemonDayCare_EventScript_UnusedEnd
 Route117_PokemonDayCare_EventScript_UnusedEnd: @ 0x08257A24
 	end
-EventScript_JP_08257A25: @ 0x08257A25
+Route117_PokemonDayCare_EventScript_TwoMonsInDaycare: @ 0x08257A25
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_257D65
 	callstd 0x04
 	setvar 0x8004, 0x0000
-	call EventScript_JP_082578E7
+	call Route117_PokemonDayCare_EventScript_DisplayLevelsGained
 	setvar 0x8004, 0x0001
-	call EventScript_JP_082578E7
+	call Route117_PokemonDayCare_EventScript_DisplayLevelsGained
 	loadword 0x00, FieldScriptText_257E51
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08257936
+	goto_if 0x01, Route117_PokemonDayCare_EventScript_TryRetrieveMon
 	loadword 0x00, FieldScriptText_257D57
 	callstd 0x04
 	release

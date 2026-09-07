@@ -2241,7 +2241,7 @@ Route117_ObjectEvents: @ 0x08502F34
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x0B, 0x00, 25, 5, 0x03, 0x28, 2, 2, 0x0000, 0x0000, Route117_EventScript_LittleBoy, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x1D, 0x00, 47, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_082576E1, 0x0000
+	semantic_object_event 0x03, 0x1D, 0x00, 47, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, Route117_EventScript_DaycareMan, 0x0000
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0xD0, 0x00, 33, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, 0, 0x0000
 	@ ObjectEventTemplate 4
@@ -7214,7 +7214,7 @@ Route116_TunnelersRestHouse_MapEvents: @ 0x0850C5B8
 	semantic_map_events 3, 2, 0, 0, Route116_TunnelersRestHouse_ObjectEvents, Route116_TunnelersRestHouse_WarpEvents, 0, 0
 Route117_PokemonDayCare_ObjectEvents: @ 0x0850C5CC
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x1E, 0x00, 2, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_082577DA, 0x0000
+	semantic_object_event 0x01, 0x1E, 0x00, 2, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, Route117_PokemonDayCare_EventScript_DaycareWoman, 0x0000
 Route117_PokemonDayCare_WarpEvents: @ 0x0850C5E4
 	@ WarpEvent 0
 	semantic_warp_event 2, 8, 0x00, 0x00, MAP_NUM_ROUTE117, MAP_GROUP_ROUTE117
