@@ -35,39 +35,39 @@ gMapScriptDispatch_EverGrandeCity_GlaciasRoom_OnFrame_OnLoad_OnWarpIntoMap: @ 0x
 	.byte 0x02
 	.4byte gMapScriptConditionTable_EverGrandeCity_GlaciasRoom_OnFrame
 	.byte 0x01
-	.4byte EventScript_JP_08210559
+	.4byte EverGrandeCity_GlaciasRoom_OnLoad
 	.byte 0x04
 	.4byte gMapScriptConditionTable_EverGrandeCity_GlaciasRoom_OnWarpIntoMap
 	.byte 0
 gMapScriptConditionTable_EverGrandeCity_GlaciasRoom_OnWarpIntoMap: @ 0x08210533
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_0821053D
+	.4byte EverGrandeCity_GlaciasRoom_EventScript_PlayerTurnNorth
 	.2byte 0
-EventScript_JP_0821053D: @ 0x0821053D
+EverGrandeCity_GlaciasRoom_EventScript_PlayerTurnNorth: @ 0x0821053D
 	turnobject 0x00FF, 0x02
 	end
 gMapScriptConditionTable_EverGrandeCity_GlaciasRoom_OnFrame: @ 0x08210542
 	@ conditional map script table
 	.2byte 0x409C, 0x0002
-	.4byte EventScript_JP_0821054C
+	.4byte EverGrandeCity_GlaciasRoom_EventScript_WalkInCloseDoor
 	.2byte 0
-EventScript_JP_0821054C: @ 0x0821054C
+EverGrandeCity_GlaciasRoom_EventScript_WalkInCloseDoor: @ 0x0821054C
 	lockall
 	call 0x082434F8
 	setvar 0x409C, 0x0003
 	releaseall
 	end
-EventScript_JP_08210559: @ 0x08210559
+EverGrandeCity_GlaciasRoom_OnLoad: @ 0x08210559
 	checkflag 0x04FD
-	call_if 0x01, EventScript_JP_0821056E
+	call_if 0x01, EverGrandeCity_GlaciasRoom_EventScript_ResetAdvanceToNextRoom
 	compare_var_to_value 0x409C, 0x0003
-	call_if 0x01, EventScript_JP_08210574
+	call_if 0x01, EverGrandeCity_GlaciasRoom_EventScript_CloseDoor
 	end
-EventScript_JP_0821056E: @ 0x0821056E
+EverGrandeCity_GlaciasRoom_EventScript_ResetAdvanceToNextRoom: @ 0x0821056E
 	call 0x0824353F
 	return
-EventScript_JP_08210574: @ 0x08210574
+EverGrandeCity_GlaciasRoom_EventScript_CloseDoor: @ 0x08210574
 	call 0x082435E2
 	return
 .globl EverGrandeCity_GlaciasRoom_EventScript_GlaciaTrainer
@@ -75,20 +75,20 @@ EverGrandeCity_GlaciasRoom_EventScript_GlaciaTrainer: @ 0x0821057A
 	lock
 	faceplayer
 	checkflag 0x04FD
-	goto_if 0x01, EventScript_JP_082105A1
+	goto_if 0x01, EverGrandeCity_GlaciasRoom_EventScript_PostBattleSpeech
 	playbgm 0x01C2, 0x00
 	loadword 0x00, EverGrandeCity_GlaciasRoom_Text_IntroSpeech
 	callstd 0x04
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0107, 0x0000, EverGrandeCity_GlaciasRoom_Text_Defeat
-	goto EventScript_JP_082105AB
+	goto EverGrandeCity_GlaciasRoom_EventScript_Defeated
 	.byte 0x02
-EventScript_JP_082105A1: @ 0x082105A1
+EverGrandeCity_GlaciasRoom_EventScript_PostBattleSpeech: @ 0x082105A1
 	loadword 0x00, EverGrandeCity_GlaciasRoom_Text_PostBattleSpeech
 	callstd 0x04
 	release
 	end
-EventScript_JP_082105AB: @ 0x082105AB
+EverGrandeCity_GlaciasRoom_EventScript_Defeated: @ 0x082105AB
 	setflag 0x04FD
 	call 0x0824347B
 	loadword 0x00, EverGrandeCity_GlaciasRoom_Text_PostBattleSpeech
