@@ -55,8 +55,8 @@
 | テキストインクルード | — | — | — | はい | `data/text/littleroot_town.inc` |
 | `gText_Rom_1E45F1` | `0x1e45f1` | `0x8cbc` | `0x81E45F1` | 不明 | 大ブロック |
 | `gDataBlock_Rom_1ED2AD` | `0x1ed2ad` | `0x2f0f` | `0x81ED2AD` | 不明 | 中ブロック |
-| `EventScript_JP_081F01BC` | `0x1f01bc` | `0x32` | `0x81F01BC` | 不明 | 小ブロック |
-| `EventScript_JP_081F01EE` | `0x1f01ee` | `0xbb1` | `0x81F01EE` | 不明 | 中ブロック |
+| `LittlerootTown_BrendansHouse_2F_EventScript_PC` | `0x1f01bc` | `0x32` | `0x81F01BC` | 不明 | 小ブロック |
+| `LittlerootTown_BrendansHouse_2F_EventScript_TurnOffPlayerPC` | `0x1f01ee` | `0xbb1` | `0x81F01EE` | 不明 | 中ブロック |
 | `EventScript_JP_081F0D9F` | `0x1f0d9f` | `0x3c` | `0x81F0D9F` | 不明 | 小ブロック |
 | `EventScript_JP_081F0DDB` | `0x1f0ddb` | `0xc96` | `0x81F0DDB` | 不明 | 中ブロック |
 | `LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall` | `0x1f1a71` | `0xc` | `0x81F1A71` | いいえ | 小ブロック（ヘッダ） |

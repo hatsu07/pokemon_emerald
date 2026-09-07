@@ -3,65 +3,65 @@
 gMapScriptDispatch_LittlerootTown_BrendansHouse_2F_OnTransition_OnWarpIntoMap: @ 0x081EFF92
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081EFF9D
+	.4byte LittlerootTown_BrendansHouse_2F_OnTransition
 	.byte 0x04
 	.4byte gMapScriptConditionTable_LittlerootTown_BrendansHouse_2F_OnWarpIntoMap
 	.byte 0
-EventScript_JP_081EFF9D: @ 0x081EFF9D
+LittlerootTown_BrendansHouse_2F_OnTransition: @ 0x081EFF9D
 	compare_var_to_value 0x408D, 0x0002
-	call_if 0x00, EventScript_JP_081F0006
+	call_if 0x00, LittlerootTown_BrendansHouse_2F_EventScript_CheckSetReadyToMeetBrendan
 	compare_var_to_value 0x408D, 0x0003
-	call_if 0x04, EventScript_JP_081EFFC9
+	call_if 0x04, LittlerootTown_BrendansHouse_2F_EventScript_CheckShouldUpdateBrendanPos
 	compare_var_to_value 0x4092, 0x0004
 	call_if 0x01, PlayersHouse_2F_EventScript_BlockStairsUntilClockIsSet
 	call 0x08245D90
 	setvar 0x4089, 0x0000
 	end
-EventScript_JP_081EFFC9: @ 0x081EFFC9
+LittlerootTown_BrendansHouse_2F_EventScript_CheckShouldUpdateBrendanPos: @ 0x081EFFC9
 	checkflag 0x0124
-	goto_if 0x01, EventScript_JP_081EFFE2
+	goto_if 0x01, LittlerootTown_BrendansHouse_2F_EventScript_TryUpdateBrendanPos
 	compare_var_to_value 0x4084, 0x0002
-	goto_if 0x04, EventScript_JP_081F0005
-	goto EventScript_JP_081EFFE2
-EventScript_JP_081EFFE2: @ 0x081EFFE2
+	goto_if 0x04, LittlerootTown_BrendansHouse_2F_EventScript_Ret
+	goto LittlerootTown_BrendansHouse_2F_EventScript_TryUpdateBrendanPos
+LittlerootTown_BrendansHouse_2F_EventScript_TryUpdateBrendanPos: @ 0x081EFFE2
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F0005
+	goto_if 0x01, LittlerootTown_BrendansHouse_2F_EventScript_Ret
 	compare_var_to_value 0x40D3, 0x0002
 	goto_if 0x04, LittlerootTown_MaysHouse_2F_EventScript_Ret
 	setobjectxyperm 0x0001, 0x0000, 0x0002
 	setobjectmovementtype 0x0001, 0x07
 	return
-EventScript_JP_081F0005: @ 0x081F0005
+LittlerootTown_BrendansHouse_2F_EventScript_Ret: @ 0x081F0005
 	return
-EventScript_JP_081F0006: @ 0x081F0006
+LittlerootTown_BrendansHouse_2F_EventScript_CheckSetReadyToMeetBrendan: @ 0x081F0006
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F0013
+	goto_if 0x01, LittlerootTown_BrendansHouse_2F_EventScript_SetReadyToMeetBrendan
 	return
-EventScript_JP_081F0013: @ 0x081F0013
+LittlerootTown_BrendansHouse_2F_EventScript_SetReadyToMeetBrendan: @ 0x081F0013
 	setvar 0x408D, 0x0002
 	return
 gMapScriptConditionTable_LittlerootTown_BrendansHouse_2F_OnWarpIntoMap: @ 0x081F0019
 	@ conditional map script table
 	.2byte 0x4089, 0x0000
-	.4byte EventScript_JP_081F0023
+	.4byte LittlerootTown_BrendansHouse_2F_EventScript_CheckInitDecor
 	.2byte 0
-EventScript_JP_081F0023: @ 0x081F0023
+LittlerootTown_BrendansHouse_2F_EventScript_CheckInitDecor: @ 0x081F0023
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x08245DBB
 	end
-.globl EventScript_JP_081F0030
-EventScript_JP_081F0030: @ 0x081F0030
+.globl LittlerootTown_BrendansHouse_2F_EventScript_RivalsPokeBall
+LittlerootTown_BrendansHouse_2F_EventScript_RivalsPokeBall: @ 0x081F0030
 	lockall
 	compare_var_to_value 0x408D, 0x0002
-	goto_if 0x01, EventScript_JP_081F0046
+	goto_if 0x01, LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendan
 	loadword 0x00, RivalsHouse_2F_Text_ItsRivalsPokeBall
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081F0046: @ 0x081F0046
+LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendan: @ 0x081F0046
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	delay 0x000A
@@ -83,13 +83,13 @@ EventScript_JP_081F0046: @ 0x081F0046
 	delay 0x000A
 	playbgm 0x01A5, 0x01
 	compare_var_to_value 0x800C, 0x0002
-	call_if 0x01, EventScript_JP_081F00B6
+	call_if 0x01, LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanNorth
 	compare_var_to_value 0x800C, 0x0001
-	call_if 0x01, EventScript_JP_081F00E5
+	call_if 0x01, LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanSouth
 	compare_var_to_value 0x800C, 0x0003
-	call_if 0x01, EventScript_JP_081F0114
+	call_if 0x01, LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanWest
 	compare_var_to_value 0x800C, 0x0004
-	call_if 0x01, EventScript_JP_081F0143
+	call_if 0x01, LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanEast
 	setvar 0x408D, 0x0003
 	setflag 0x0331
 	clearflag 0x02F8
@@ -98,7 +98,7 @@ EventScript_JP_081F0046: @ 0x081F0046
 	fadedefaultbgm
 	releaseall
 	end
-EventScript_JP_081F00B6: @ 0x081F00B6
+LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanNorth: @ 0x081F00B6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -119,7 +119,7 @@ EventScript_JP_081F00B6: @ 0x081F00B6
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F00E5: @ 0x081F00E5
+LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanSouth: @ 0x081F00E5
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -140,7 +140,7 @@ EventScript_JP_081F00E5: @ 0x081F00E5
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F0114: @ 0x081F0114
+LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanWest: @ 0x081F0114
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -161,7 +161,7 @@ EventScript_JP_081F0114: @ 0x081F0114
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F0143: @ 0x081F0143
+LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanEast: @ 0x081F0143
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -284,16 +284,16 @@ LittlerootTown_BrendansHouse_1F_Movement_WalkUp_WalkLeftX2_WalkInPlaceFastestUp:
 	.globl LittlerootTown_BrendansHouse_1F_Movement_Delay16X2_WalkInPlaceFastestLeft
 LittlerootTown_BrendansHouse_1F_Movement_Delay16X2_WalkInPlaceFastestLeft: @ 0x081F01B8
 	.byte 0x14, 0x14, 0x27, 0xFE
-.globl EventScript_JP_081F01BC
-EventScript_JP_081F01BC: @ 0x081F01BC
+.globl LittlerootTown_BrendansHouse_2F_EventScript_PC
+LittlerootTown_BrendansHouse_2F_EventScript_PC: @ 0x081F01BC
 	lockall
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F01D5
+	goto_if 0x01, LittlerootTown_BrendansHouse_2F_EventScript_CheckPlayersPC
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F01FB
+	goto_if 0x01, LittlerootTown_BrendansHouse_2F_EventScript_CheckRivalsPC
 	end
-EventScript_JP_081F01D5: @ 0x081F01D5
+LittlerootTown_BrendansHouse_2F_EventScript_CheckPlayersPC: @ 0x081F01D5
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0001
@@ -307,7 +307,7 @@ EventScript_JP_081F01D5: @ 0x081F01D5
 	waitstate
 	releaseall
 	end
-EventScript_JP_081F01EE: @ 0x081F01EE
+LittlerootTown_BrendansHouse_2F_EventScript_TurnOffPlayerPC: @ 0x081F01EE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0001
@@ -316,18 +316,18 @@ EventScript_JP_081F01EE: @ 0x081F01EE
 	special DoPCTurnOffEffect
 	releaseall
 	end
-EventScript_JP_081F01FB: @ 0x081F01FB
+LittlerootTown_BrendansHouse_2F_EventScript_CheckRivalsPC: @ 0x081F01FB
 	loadword 0x00, gText_PokemonTrainerSchoolEmail
 	callstd 0x04
 	releaseall
 	end
-.globl EventScript_JP_081F0205
-EventScript_JP_081F0205: @ 0x081F0205
+.globl PlayersHouse_2F_EventScript_Notebook
+PlayersHouse_2F_EventScript_Notebook: @ 0x081F0205
 	loadword 0x00, PlayersHouse_2F_Text_Notebook
 	callstd 0x03
 	end
-.globl EventScript_JP_081F020E
-EventScript_JP_081F020E: @ 0x081F020E
+.globl PlayersHouse_2F_EventScript_GameCube
+PlayersHouse_2F_EventScript_GameCube: @ 0x081F020E
 	loadword 0x00, PlayersHouse_2F_Text_ItsAGameCube
 	callstd 0x03
 	end

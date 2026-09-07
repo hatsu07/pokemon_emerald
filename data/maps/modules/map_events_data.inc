@@ -3430,7 +3430,7 @@ LittlerootTown_BrendansHouse_2F_ObjectEvents: @ 0x085058CC
 	@ ObjectEventTemplate 13
 	semantic_object_event 0x0E, 0xD7, 0x00, 7, 1, 0x03, 0x08, 1, 0, 0x0000, 0x0000, 0, 0x02F5
 	@ ObjectEventTemplate 14
-	semantic_object_event 0x0F, 0x3B, 0x00, 3, 4, 0x00, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_081F0030, 0x0331
+	semantic_object_event 0x0F, 0x3B, 0x00, 3, 4, 0x00, 0x01, 1, 1, 0x0000, 0x0000, LittlerootTown_BrendansHouse_2F_EventScript_RivalsPokeBall, 0x0331
 	@ ObjectEventTemplate 15
 	semantic_object_event 0x10, 0xA3, 0x00, 5, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, 0, 0x032F
 LittlerootTown_BrendansHouse_2F_WarpEvents: @ 0x08505A4C
@@ -3438,13 +3438,13 @@ LittlerootTown_BrendansHouse_2F_WarpEvents: @ 0x08505A4C
 	semantic_warp_event 7, 1, 0x00, 0x02, MAP_NUM_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F, MAP_GROUP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F
 LittlerootTown_BrendansHouse_2F_BgEvents: @ 0x08505A54
 	@ BgEvent 0
-	semantic_bg_script_event 0, 1, 0x00, 0x01, EventScript_JP_081F01BC
+	semantic_bg_script_event 0, 1, 0x00, 0x01, LittlerootTown_BrendansHouse_2F_EventScript_PC
 	@ BgEvent 1
-	semantic_bg_script_event 1, 1, 0x00, 0x00, EventScript_JP_081F0205
+	semantic_bg_script_event 1, 1, 0x00, 0x00, PlayersHouse_2F_EventScript_Notebook
 	@ BgEvent 2
 	semantic_bg_script_event 5, 1, 0x00, 0x00, LittlerootTown_BrendansHouse_2F_EventScript_WallClock
 	@ BgEvent 3
-	semantic_bg_script_event 3, 1, 0x00, 0x00, EventScript_JP_081F020E
+	semantic_bg_script_event 3, 1, 0x00, 0x00, PlayersHouse_2F_EventScript_GameCube
 LittlerootTown_BrendansHouse_2F_MapEvents: @ 0x08505A84
 	@ struct MapEvents
 	semantic_map_events 16, 1, 0, 4, LittlerootTown_BrendansHouse_2F_ObjectEvents, LittlerootTown_BrendansHouse_2F_WarpEvents, 0, LittlerootTown_BrendansHouse_2F_BgEvents
@@ -3520,9 +3520,9 @@ LittlerootTown_MaysHouse_2F_WarpEvents: @ 0x08505D2C
 	semantic_warp_event 1, 1, 0x00, 0x02, MAP_NUM_LITTLEROOT_TOWN_MAYS_HOUSE_1F, MAP_GROUP_LITTLEROOT_TOWN_MAYS_HOUSE_1F
 LittlerootTown_MaysHouse_2F_BgEvents: @ 0x08505D34
 	@ BgEvent 0
-	semantic_bg_script_event 5, 1, 0x00, 0x00, EventScript_JP_081F020E
+	semantic_bg_script_event 5, 1, 0x00, 0x00, PlayersHouse_2F_EventScript_GameCube
 	@ BgEvent 1
-	semantic_bg_script_event 7, 1, 0x00, 0x00, EventScript_JP_081F0205
+	semantic_bg_script_event 7, 1, 0x00, 0x00, PlayersHouse_2F_EventScript_Notebook
 	@ BgEvent 2
 	semantic_bg_script_event 3, 1, 0x00, 0x00, LittlerootTown_MaysHouse_2F_EventScript_WallClock
 	@ BgEvent 3

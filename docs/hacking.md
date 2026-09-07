@@ -322,8 +322,8 @@ gStdScripts: 0x1db7bc, 0x2c
 EventScript_JP_081DDDF3: 0x1dddf3, 0x4a04
 0x1e27f7, 0xaab6  ← ミシロタウンNPCを含む
 gDataBlock_Rom_1ED2AD: 0x1ed2ad, 0x2f0f
-EventScript_JP_081F01BC: 0x1f01bc, 0x32
-EventScript_JP_081F01EE: 0x1f01ee, 0xbb1
+LittlerootTown_BrendansHouse_2F_EventScript_PC: 0x1f01bc, 0x32
+LittlerootTown_BrendansHouse_2F_EventScript_TurnOffPlayerPC: 0x1f01ee, 0xbb1
 ...
 ```
 
