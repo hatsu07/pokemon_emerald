@@ -9393,7 +9393,7 @@ GetMonRibbonListLoopTaskFunc: @ 0x081CF248
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CF25C: .4byte 0x085F5BC8
+_081CF25C: .4byte sMonRibbonListLoopTaskFuncs
 	thumb_func_end GetMonRibbonListLoopTaskFunc
 
 	thumb_func_start BuildPartyMonRibbonList
@@ -9785,7 +9785,7 @@ CreateRibbonsMonListLoopedTask: @ 0x081CF514
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CF53C: .4byte 0x085F5DA8
+_081CF53C: .4byte sRibbonsMonMenuLoopTaskFuncs
 _081CF540: .4byte 0x081CF559
 	thumb_func_end CreateRibbonsMonListLoopedTask
 
@@ -9884,10 +9884,10 @@ _081CF606:
 	movs r0, #0
 	b _081CF6C8
 	.align 2, 0
-_081CF60C: .4byte gPokenavUnk4Data_085F5DA0
+_081CF60C: .4byte sMonRibbonListBgTemplates
 _081CF610: .4byte sMonRibbonListFrameTiles
 _081CF614: .4byte sMonRibbonListFrameTilemap
-_081CF618: .4byte gPokenavUnk4Data_085F5BD4
+_081CF618: .4byte sMonRibbonListFramePal
 _081CF61C:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -9919,7 +9919,7 @@ _081CF64A:
 	bl CreateRibbonMonsList
 	b _081CF606
 	.align 2, 0
-_081CF664: .4byte gPokenavUnk4Data_085F5D80
+_081CF664: .4byte sMonRibbonListUi_Pal
 _081CF668:
 	bl IsCreatePokenavListTaskActive
 	cmp r0, #0
@@ -10321,10 +10321,10 @@ AddRibbonsMonListWindow: @ 0x081CF8E0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CF94C: .4byte gPokenavUnk4Data_085F5DC4
+_081CF94C: .4byte sRibbonsMonListWindowTemplate
 _081CF950: .4byte 0x02021C40
 _081CF954: .4byte 0x02021C54
-_081CF958: .4byte gPokenavUnk4Data_085F5DCC
+_081CF958: .4byte sText_RibbonsMonListCountTemplate
 	thumb_func_end AddRibbonsMonListWindow
 
 	thumb_func_start UpdateIndexNumberDisplay
@@ -10399,7 +10399,7 @@ CreateRibbonMonsList: @ 0x081CF9A4
 	bx r0
 	.align 2, 0
 _081CF9F0: .4byte 0x081CF9F9
-_081CF9F4: .4byte gPokenavUnk4Data_085F5DA4
+_081CF9F4: .4byte sMonRibbonListBgTemplates + 4
 	thumb_func_end CreateRibbonMonsList
 
 	thumb_func_start BufferRibbonMonInfoText
@@ -10499,12 +10499,12 @@ _081CFA6A:
 _081CFAD0: .4byte 0x02021C68
 _081CFAD4: .4byte 0x02021C40
 _081CFAD8: .4byte 0x02021C54
-_081CFADC: .4byte gPokenavUnk4Data_085F5DD3
+_081CFADC: .4byte sText_MaleSymbol
 _081CFAE0:
 	ldr r1, _081CFAE4
 	b _081CFAEA
 	.align 2, 0
-_081CFAE4: .4byte gPokenavUnk4Data_085F5DEB
+_081CFAE4: .4byte sText_FemaleSymbol
 _081CFAE8:
 	ldr r1, _081CFAFC
 _081CFAEA:
@@ -10517,5 +10517,5 @@ _081CFAEA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CFAFC: .4byte gPokenavUnk4Data_085F5E03
+_081CFAFC: .4byte sText_NoGenderSymbol
 	thumb_func_end BufferRibbonMonInfoText

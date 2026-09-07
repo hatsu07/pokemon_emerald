@@ -529,17 +529,24 @@ sSearchResultListMenuWindowTemplate: @ 0x085F5BC0
 	.if (. - sSearchResultListMenuWindowTemplate) != 0x08
 	.error "sSearchResultListMenuWindowTemplate must retain its original byte length"
 	.endif
+	@ Ribbon mon-list builder looped-task table.
+	.globl sMonRibbonListLoopTaskFuncs
+sMonRibbonListLoopTaskFuncs: @ 0x085F5BC8
 	.4byte BuildPartyMonRibbonList
 	.4byte InitBoxMonRibbonList
 	.4byte BuildBoxMonRibbonList
+	.if (. - sMonRibbonListLoopTaskFuncs) != 0x0C
+	.error "sMonRibbonListLoopTaskFuncs must retain its original byte length"
+	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085F5BD4: pokenav_match_call_gfx.s: LoopedTask_OpenRibbonsMonList
-	.globl gPokenavUnk4Data_085F5BD4
-gPokenavUnk4Data_085F5BD4: @ 0x085F5BD4
-	@ analyzed canonical ROM range 0x085F5BD4-0x085F5BF3
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x20 entries=16
+	.globl sMonRibbonListFramePal
+sMonRibbonListFramePal: @ 0x085F5BD4
+	@ Ribbon mon-list frame palette (16 colors).
 	.2byte 0x0300, 0x367F, 0x7FFF, 0x3DCD, 0x0000, 0x21B7, 0x2506, 0x4F7F
 	.2byte 0x2A16, 0x3637, 0x6318, 0x7FFF, 0x0000, 0x0000, 0x0000, 0x0000
+	.if (. - sMonRibbonListFramePal) != 0x20
+	.error "sMonRibbonListFramePal must retain its original byte length"
+	.endif
 	@ semantic exact asset for 0x085F5BF4: sMonRibbonListFrameTiles
 	.globl sMonRibbonListFrameTiles
 sMonRibbonListFrameTiles:
@@ -555,27 +562,26 @@ sMonRibbonListFrameTilemap:
 	.error "sMonRibbonListFrameTilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085F5D80: pokenav_match_call_gfx.s: LoopedTask_OpenRibbonsMonList
-	.globl gPokenavUnk4Data_085F5D80
-gPokenavUnk4Data_085F5D80: @ 0x085F5D80
-	@ analyzed canonical ROM range 0x085F5D80-0x085F5D9F
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x20 entries=16
+	.globl sMonRibbonListUi_Pal
+sMonRibbonListUi_Pal: @ 0x085F5D80
+	@ Ribbon mon-list UI palette (16 colors).
 	.2byte 0x0300, 0x367F, 0x7FFF, 0x3DCD, 0x0000, 0x7F65, 0x5560, 0x669F
 	.2byte 0x1072, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085F5DA0: pokenav_match_call_gfx.s: LoopedTask_OpenRibbonsMonList
-	.globl gPokenavUnk4Data_085F5DA0
-gPokenavUnk4Data_085F5DA0: @ 0x085F5DA0
-	@ analyzed canonical ROM range 0x085F5DA0-0x085F5DA3
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x4 bytes=4
-	.byte 0x65, 0x20, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F5DA4: pokenav_match_call_gfx.s: CreateRibbonMonsList
-	.globl gPokenavUnk4Data_085F5DA4
-gPokenavUnk4Data_085F5DA4: @ 0x085F5DA4
-	@ analyzed canonical ROM range 0x085F5DA4-0x085F5DA7
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x4 bytes=4
-	.byte 0x7A, 0x30, 0x00, 0x00
+	.if (. - sMonRibbonListUi_Pal) != 0x20
+	.error "sMonRibbonListUi_Pal must retain its original byte length"
+	.endif
+	@ Ribbon mon-list BG templates.
+	.globl sMonRibbonListBgTemplates
+sMonRibbonListBgTemplates: @ 0x085F5DA0
+	.4byte 0x00002065
+	.4byte 0x0000307A
+	.if (. - sMonRibbonListBgTemplates) != 0x08
+	.error "sMonRibbonListBgTemplates must retain its original byte length"
+	.endif
+
+	@ Ribbon mon-list menu looped-task table.
+	.globl sRibbonsMonMenuLoopTaskFuncs
+sRibbonsMonMenuLoopTaskFuncs: @ 0x085F5DA8
 	.4byte NULL
 	.4byte LoopedTask_RibbonsListMoveCursorUp
 	.4byte LoopedTask_RibbonsListMoveCursorDown
@@ -583,41 +589,47 @@ gPokenavUnk4Data_085F5DA4: @ 0x085F5DA4
 	.4byte LoopedTask_RibbonsListMovePageDown
 	.4byte LoopedTask_RibbonsListReturnToMainMenu
 	.4byte LoopedTask_RibbonsListOpenSummary
-	@ pret/pokeemerald-jp direct xref for 0x085F5DC4: pokenav_match_call_gfx.s: AddRibbonsMonListWindow
-	.globl gPokenavUnk4Data_085F5DC4
-gPokenavUnk4Data_085F5DC4: @ 0x085F5DC4
-	@ analyzed canonical ROM range 0x085F5DC4-0x085F5DCB
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x8 entries=4
+	.if (. - sRibbonsMonMenuLoopTaskFuncs) != 0x1C
+	.error "sRibbonsMonMenuLoopTaskFuncs must retain its original byte length"
+	.endif
+
+	@ Ribbon mon-list index window.
+	.globl sRibbonsMonListWindowTemplate
+sRibbonsMonListWindowTemplate: @ 0x085F5DC4
 	.2byte 0x0101, 0x0706, 0x0102, 0x0014
-	@ pret/pokeemerald-jp direct xref for 0x085F5DCC: pokenav_match_call_gfx.s: AddRibbonsMonListWindow
-	.globl gPokenavUnk4Data_085F5DCC
-gPokenavUnk4Data_085F5DCC: @ 0x085F5DCC
-	@ analyzed canonical ROM range 0x085F5DCC-0x085F5DD2
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x7 bytes=7
+	.if (. - sRibbonsMonListWindowTemplate) != 0x08
+	.error "sRibbonsMonListWindowTemplate must retain its original byte length"
+	.endif
+
+	@ "   /{DYNAMIC 0}" — total-count side of the ribbon list index display.
+	.globl sText_RibbonsMonListCountTemplate
+sText_RibbonsMonListCountTemplate: @ 0x085F5DCC
 	.byte 0x00, 0x00, 0x00, 0xBA, 0xF7, 0x00, 0xFF
-	@ pret/pokeemerald-jp direct xref for 0x085F5DD3: pokenav_match_call_gfx.s: BufferRibbonMonInfoText
-	.globl gPokenavUnk4Data_085F5DD3
-gPokenavUnk4Data_085F5DD3: @ 0x085F5DD3
-	@ analyzed canonical ROM range 0x085F5DD3-0x085F5DEA
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x18 bytes=24
+	.if (. - sText_RibbonsMonListCountTemplate) != 0x07
+	.error "sText_RibbonsMonListCountTemplate must retain its original byte length"
+	.endif
+
+	@ Gender-specific DynamicPlaceholderTextUtil templates.
+	.globl sText_MaleSymbol
+sText_MaleSymbol: @ 0x085F5DD3
 	.byte 0xF7, 0x00, 0x00, 0xFC, 0x04, 0x05, 0x01, 0x06, 0xB5, 0xFC, 0x04, 0x02, 0x01, 0x03, 0xBA, 0xF9
 	.byte 0x05, 0xF7, 0x01, 0x00, 0xF7, 0x02, 0x0A, 0xFF
-	@ pret/pokeemerald-jp direct xref for 0x085F5DEB: pokenav_match_call_gfx.s: BufferRibbonMonInfoText
-	.globl gPokenavUnk4Data_085F5DEB
-gPokenavUnk4Data_085F5DEB: @ 0x085F5DEB
-	@ analyzed canonical ROM range 0x085F5DEB-0x085F5E02
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x18 bytes=24
+	.if (. - sText_MaleSymbol) != 0x18
+	.error "sText_MaleSymbol must retain its original byte length"
+	.endif
+
+	.globl sText_FemaleSymbol
+sText_FemaleSymbol: @ 0x085F5DEB
 	.byte 0xF7, 0x00, 0x00, 0xFC, 0x04, 0x07, 0x01, 0x08, 0xB6, 0xFC, 0x04, 0x02, 0x01, 0x03, 0xBA, 0xF9
 	.byte 0x05, 0xF7, 0x01, 0x00, 0xF7, 0x02, 0x0A, 0xFF
-	@ pret/pokeemerald-jp direct xref for 0x085F5E03: pokenav_match_call_gfx.s: BufferRibbonMonInfoText
-	.globl gPokenavUnk4Data_085F5E03
-gPokenavUnk4Data_085F5E03: @ 0x085F5E03
-	@ analyzed canonical ROM range 0x085F5E03-0x085F5E13
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x11 bytes=17
-	.byte 0xF7, 0x00, 0x00, 0x00, 0xBA, 0xF9, 0x05, 0xF7, 0x01, 0x00, 0xF7, 0x02, 0x0A, 0xFF, 0x00, 0x00
-	.byte 0x00
+	.if (. - sText_FemaleSymbol) != 0x18
+	.error "sText_FemaleSymbol must retain its original byte length"
+	.endif
+
+	.globl sText_NoGenderSymbol
+sText_NoGenderSymbol: @ 0x085F5E03
+	.byte 0xF7, 0x00, 0x00, 0x00, 0xBA, 0xF9, 0x05, 0xF7, 0x01, 0x00, 0xF7, 0x02, 0x0A, 0xFF
+	.if (. - sText_NoGenderSymbol) != 0x0E
+	.error "sText_NoGenderSymbol must retain its encoded string length"
+	.endif
+	.align 2, 0
