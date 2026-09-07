@@ -9485,13 +9485,13 @@ EventText_JP_081FE735: @ 0x081FE735
 EventText_JP_081FE750: @ 0x081FE750
 	.string "クスノキ“{PLAYER}{KUN}　ありがとう!\nこれで　けんきゅうが　はかどるよ{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081FE773
-EventScript_JP_081FE773: @ 0x081FE773
+.globl SlateportCity_House_EventScript_PokefanM
+SlateportCity_House_EventScript_PokefanM: @ 0x081FE773
 	loadword 0x00, EventText_JP_081FE785
 	callstd 0x02
 	end
-.globl EventScript_JP_081FE77C
-EventScript_JP_081FE77C: @ 0x081FE77C
+.globl SlateportCity_House_EventScript_Girl
+SlateportCity_House_EventScript_Girl: @ 0x081FE77C
 	loadword 0x00, EventText_JP_081FE7D4
 	callstd 0x02
 	end
@@ -9502,29 +9502,29 @@ EventText_JP_081FE7D4: @ 0x081FE7D4
 gMapScriptDispatch_SlateportCity_PokemonCenter_1F_OnTransition_OnResume: @ 0x081FE809
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081FE814
+	.4byte SlateportCity_PokemonCenter_1F_OnTransition
 	.byte 0x05
 	.4byte SharedMapScript_0824790F
 	.byte 0
-EventScript_JP_081FE814: @ 0x081FE814
+SlateportCity_PokemonCenter_1F_OnTransition: @ 0x081FE814
 	setrespawn 0x0004
 	call 0x08242978
 	end
-.globl EventScript_JP_081FE81D
-EventScript_JP_081FE81D: @ 0x081FE81D
+.globl SlateportCity_PokemonCenter_1F_EventScript_Nurse
+SlateportCity_PokemonCenter_1F_EventScript_Nurse: @ 0x081FE81D
 	setvar 0x800B, 0x0001
 	call 0x082429B8
 	waitmessage
 	waitbuttonpress
 	release
 	end
-.globl EventScript_JP_081FE82B
-EventScript_JP_081FE82B: @ 0x081FE82B
+.globl SlateportCity_PokemonCenter_1F_EventScript_Sailor
+SlateportCity_PokemonCenter_1F_EventScript_Sailor: @ 0x081FE82B
 	loadword 0x00, EventText_JP_081FE83D
 	callstd 0x02
 	end
-.globl EventScript_JP_081FE834
-EventScript_JP_081FE834: @ 0x081FE834
+.globl SlateportCity_PokemonCenter_1F_EventScript_Woman
+SlateportCity_PokemonCenter_1F_EventScript_Woman: @ 0x081FE834
 	loadword 0x00, EventText_JP_081FE89A
 	callstd 0x02
 	end
@@ -9535,8 +9535,8 @@ EventText_JP_081FE89A: @ 0x081FE89A
 	.byte 0x02, 0x39, 0x69, 0x24, 0x08, 0x04, 0x6A, 0x68, 0x24, 0x08, 0x01, 0xBC, 0x68, 0x24, 0x08, 0x03
 	.byte 0xCD, 0x67, 0x24, 0x08, 0x00, 0x04, 0xB2, 0x6B, 0x24, 0x08, 0x02, 0x04, 0xAD, 0x6D, 0x24, 0x08
 	.byte 0x02, 0x04, 0xD6, 0x6E, 0x24, 0x08, 0x02, 0x00
-.globl EventScript_JP_081FE8FA
-EventScript_JP_081FE8FA: @ 0x081FE8FA
+.globl SlateportCity_Mart_EventScript_Clerk
+SlateportCity_Mart_EventScript_Clerk: @ 0x081FE8FA
 	lock
 	faceplayer
 	message FieldScriptText_24390F
@@ -9548,13 +9548,13 @@ EventScript_JP_081FE8FA: @ 0x081FE8FA
 	end
 	.byte 0x00, 0x00, 0x00, 0x04, 0x00, 0x03, 0x00, 0x0D, 0x00, 0x16, 0x00, 0x0E, 0x00, 0x12, 0x00, 0x55
 	.byte 0x00, 0x56, 0x00, 0x7A, 0x00, 0x00, 0x00, 0x6C, 0x02
-.globl EventScript_JP_081FE92A
-EventScript_JP_081FE92A: @ 0x081FE92A
+.globl SlateportCity_Mart_EventScript_BlackBelt
+SlateportCity_Mart_EventScript_BlackBelt: @ 0x081FE92A
 	loadword 0x00, EventText_JP_081FE93C
 	callstd 0x02
 	end
-.globl EventScript_JP_081FE933
-EventScript_JP_081FE933: @ 0x081FE933
+.globl SlateportCity_Mart_EventScript_Man
+SlateportCity_Mart_EventScript_Man: @ 0x081FE933
 	loadword 0x00, EventText_JP_081FE97B
 	callstd 0x02
 	end
@@ -9565,28 +9565,28 @@ EventText_JP_081FE97B: @ 0x081FE97B
 gMapScriptDispatch_MauvilleCity_Gym_OnLoad: @ 0x081FE9B4
 	@ map script dispatch table
 	.byte 0x01
-	.4byte EventScript_JP_081FE9BA
+	.4byte MauvilleCity_Gym_OnLoad
 	.byte 0
-EventScript_JP_081FE9BA: @ 0x081FE9BA
+MauvilleCity_Gym_OnLoad: @ 0x081FE9BA
 	checkflag 0x04F2
-	goto_if 0x01, EventScript_JP_081FEB2D
+	goto_if 0x01, MauvilleCity_Gym_EventScript_DeactivatePuzzle
 	copyvar 0x8000, 0x4093
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081FEA00
+	goto_if 0x01, MauvilleCity_Gym_EventScript_UpdateBarriers
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081FEAF5
+	goto_if 0x01, MauvilleCity_Gym_EventScript_Switch1Pressed
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081FEB03
+	goto_if 0x01, MauvilleCity_Gym_EventScript_Switch2Pressed
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_081FEB11
+	goto_if 0x01, MauvilleCity_Gym_EventScript_Switch3Pressed
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_081FEB1F
+	goto_if 0x01, MauvilleCity_Gym_EventScript_Switch4Pressed
 	end
-EventScript_JP_081FEA00: @ 0x081FEA00
+MauvilleCity_Gym_EventScript_UpdateBarriers: @ 0x081FEA00
 	checkflag 0x0063
-	goto_if 0x01, EventScript_JP_081FEA0A
+	goto_if 0x01, MauvilleCity_Gym_EventScript_SetAltBarriers
 	end
-EventScript_JP_081FEA0A: @ 0x081FEA0A
+MauvilleCity_Gym_EventScript_SetAltBarriers: @ 0x081FEA0A
 	setmetatile 0x0003, 0x000B, 0x0241, 0x0001
 	setmetatile 0x0003, 0x000C, 0x0249, 0x0001
 	setmetatile 0x0003, 0x000D, 0x0250, 0x0001
@@ -9614,60 +9614,60 @@ EventScript_JP_081FEA0A: @ 0x081FEA0A
 	setmetatile 0x0004, 0x0007, 0x0238, 0x0000
 	setmetatile 0x0005, 0x0007, 0x0239, 0x0000
 	end
-EventScript_JP_081FEAF5: @ 0x081FEAF5
+MauvilleCity_Gym_EventScript_Switch1Pressed: @ 0x081FEAF5
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0000
 	@ event command: special
 	special MauvilleGymSpecial1
-	goto EventScript_JP_081FEA00
+	goto MauvilleCity_Gym_EventScript_UpdateBarriers
 	.byte 0x02
-EventScript_JP_081FEB03: @ 0x081FEB03
+MauvilleCity_Gym_EventScript_Switch2Pressed: @ 0x081FEB03
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0001
 	@ event command: special
 	special MauvilleGymSpecial1
-	goto EventScript_JP_081FEA00
+	goto MauvilleCity_Gym_EventScript_UpdateBarriers
 	.byte 0x02
-EventScript_JP_081FEB11: @ 0x081FEB11
+MauvilleCity_Gym_EventScript_Switch3Pressed: @ 0x081FEB11
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0002
 	@ event command: special
 	special MauvilleGymSpecial1
-	goto EventScript_JP_081FEA00
+	goto MauvilleCity_Gym_EventScript_UpdateBarriers
 	.byte 0x02
-EventScript_JP_081FEB1F: @ 0x081FEB1F
+MauvilleCity_Gym_EventScript_Switch4Pressed: @ 0x081FEB1F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0003
 	@ event command: special
 	special MauvilleGymSpecial1
-	goto EventScript_JP_081FEA00
+	goto MauvilleCity_Gym_EventScript_UpdateBarriers
 	.byte 0x02
-EventScript_JP_081FEB2D: @ 0x081FEB2D
+MauvilleCity_Gym_EventScript_DeactivatePuzzle: @ 0x081FEB2D
 	@ event command: special
 	special MauvilleGymSpecial3
 	end
-.globl EventScript_JP_081FEB31
-EventScript_JP_081FEB31: @ 0x081FEB31
+.globl MauvilleCity_Gym_EventScript_Wattson
+MauvilleCity_Gym_EventScript_Wattson: @ 0x081FEB31
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC, 0x010B, 0x0000, EventText_JP_081FF064, EventText_JP_081FF130, EventScript_JP_081FEB71
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC, 0x010B, 0x0000, EventText_JP_081FF064, EventText_JP_081FF130, MauvilleCity_Gym_EventScript_WattsonDefeated
 	specialvar_ 0x800D, 0x0039
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081FEC24
+	goto_if 0x01, MauvilleCity_Gym_EventScript_WattsonRematch
 	checkflag 0x00A7
-	goto_if 0x00, EventScript_JP_081FEBD3
+	goto_if 0x00, MauvilleCity_Gym_EventScript_GiveShockWave2
 	compare_var_to_value 0x40BA, 0x0002
-	goto_if 0x01, EventScript_JP_081FEC1A
+	goto_if 0x01, MauvilleCity_Gym_EventScript_CompletedNewMauville
 	loadword 0x00, EventText_JP_081FF240
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FEB71: @ 0x081FEB71
+MauvilleCity_Gym_EventScript_WattsonDefeated: @ 0x081FEB71
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message EventText_JP_081FF165
@@ -9689,7 +9689,7 @@ EventScript_JP_081FEB71: @ 0x081FEB71
 	@ event command: special
 	special DrawWholeMapView
 	playse 0x002C
-	call EventScript_JP_081FEBF7
+	call MauvilleCity_Gym_EventScript_GiveShockWave
 	closemessage
 	delay 0x001E
 	playfanfare 0x01CC
@@ -9701,7 +9701,7 @@ EventScript_JP_081FEB71: @ 0x081FEB71
 	setflag 0x01D5
 	release
 	end
-EventScript_JP_081FEBD3: @ 0x081FEBD3
+MauvilleCity_Gym_EventScript_GiveShockWave2: @ 0x081FEBD3
 	setorcopyvar 0x8000, 0x0142
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
@@ -9712,7 +9712,7 @@ EventScript_JP_081FEBD3: @ 0x081FEBD3
 	setflag 0x00A7
 	release
 	end
-EventScript_JP_081FEBF7: @ 0x081FEBF7
+MauvilleCity_Gym_EventScript_GiveShockWave: @ 0x081FEBF7
 	setorcopyvar 0x8000, 0x0142
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
@@ -9722,64 +9722,64 @@ EventScript_JP_081FEBF7: @ 0x081FEBF7
 	callstd 0x04
 	setflag 0x00A7
 	return
-EventScript_JP_081FEC1A: @ 0x081FEC1A
+MauvilleCity_Gym_EventScript_CompletedNewMauville: @ 0x081FEC1A
 	loadword 0x00, EventText_JP_081FF265
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FEC24: @ 0x081FEC24
+MauvilleCity_Gym_EventScript_WattsonRematch: @ 0x081FEC24
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_REMATCH_DOUBLE, 0x010B, 0x0000, EventText_JP_081FF2B5, EventText_JP_081FF310, EventText_JP_081FF36A
 	loadword 0x00, EventText_JP_081FF320
 	callstd 0x06
 	end
-.globl EventScript_JP_081FEC3F
-EventScript_JP_081FEC3F: @ 0x081FEC3F
+.globl MauvilleCity_Gym_EventScript_Switch1
+MauvilleCity_Gym_EventScript_Switch1: @ 0x081FEC3F
 	lockall
 	checkflag 0x04F2
-	goto_if 0x01, EventScript_JP_081FECF3
+	goto_if 0x01, MauvilleCity_Gym_EventScript_SwitchDoNothing
 	compare_var_to_value 0x4093, 0x0001
-	goto_if 0x01, EventScript_JP_081FECF3
+	goto_if 0x01, MauvilleCity_Gym_EventScript_SwitchDoNothing
 	setvar 0x4093, 0x0001
 	setvar 0x8004, 0x0000
-	goto EventScript_JP_081FECD3
+	goto MauvilleCity_Gym_EventScript_PressFloorSwitch
 	.byte 0x02
-.globl EventScript_JP_081FEC64
-EventScript_JP_081FEC64: @ 0x081FEC64
+.globl MauvilleCity_Gym_EventScript_Switch2
+MauvilleCity_Gym_EventScript_Switch2: @ 0x081FEC64
 	lockall
 	checkflag 0x04F2
-	goto_if 0x01, EventScript_JP_081FECF3
+	goto_if 0x01, MauvilleCity_Gym_EventScript_SwitchDoNothing
 	compare_var_to_value 0x4093, 0x0002
-	goto_if 0x01, EventScript_JP_081FECF3
+	goto_if 0x01, MauvilleCity_Gym_EventScript_SwitchDoNothing
 	setvar 0x4093, 0x0002
 	setvar 0x8004, 0x0001
-	goto EventScript_JP_081FECD3
+	goto MauvilleCity_Gym_EventScript_PressFloorSwitch
 	.byte 0x02
-.globl EventScript_JP_081FEC89
-EventScript_JP_081FEC89: @ 0x081FEC89
+.globl MauvilleCity_Gym_EventScript_Switch3
+MauvilleCity_Gym_EventScript_Switch3: @ 0x081FEC89
 	lockall
 	checkflag 0x04F2
-	goto_if 0x01, EventScript_JP_081FECF3
+	goto_if 0x01, MauvilleCity_Gym_EventScript_SwitchDoNothing
 	compare_var_to_value 0x4093, 0x0003
-	goto_if 0x01, EventScript_JP_081FECF3
+	goto_if 0x01, MauvilleCity_Gym_EventScript_SwitchDoNothing
 	setvar 0x4093, 0x0003
 	setvar 0x8004, 0x0002
-	goto EventScript_JP_081FECD3
+	goto MauvilleCity_Gym_EventScript_PressFloorSwitch
 	.byte 0x02
-.globl EventScript_JP_081FECAE
-EventScript_JP_081FECAE: @ 0x081FECAE
+.globl MauvilleCity_Gym_EventScript_Switch4
+MauvilleCity_Gym_EventScript_Switch4: @ 0x081FECAE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	checkflag 0x04F2
-	goto_if 0x01, EventScript_JP_081FECF3
+	goto_if 0x01, MauvilleCity_Gym_EventScript_SwitchDoNothing
 	compare_var_to_value 0x4093, 0x0004
-	goto_if 0x01, EventScript_JP_081FECF3
+	goto_if 0x01, MauvilleCity_Gym_EventScript_SwitchDoNothing
 	setvar 0x4093, 0x0004
 	setvar 0x8004, 0x0003
-	goto EventScript_JP_081FECD3
+	goto MauvilleCity_Gym_EventScript_PressFloorSwitch
 	.byte 0x02
-EventScript_JP_081FECD3: @ 0x081FECD3
+MauvilleCity_Gym_EventScript_PressFloorSwitch: @ 0x081FECD3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -9790,94 +9790,94 @@ EventScript_JP_081FECD3: @ 0x081FECD3
 	special DrawWholeMapView
 	playse 0x002C
 	checkflag 0x0063
-	goto_if 0x01, EventScript_JP_081FECFA
+	goto_if 0x01, MauvilleCity_Gym_EventScript_ClearBarriersAltState
 	checkflag 0x0063
-	goto_if 0x00, EventScript_JP_081FECF5
+	goto_if 0x00, MauvilleCity_Gym_EventScript_SetBarriersAltState
 	releaseall
 	end
-EventScript_JP_081FECF3: @ 0x081FECF3
+MauvilleCity_Gym_EventScript_SwitchDoNothing: @ 0x081FECF3
 	releaseall
 	end
-EventScript_JP_081FECF5: @ 0x081FECF5
+MauvilleCity_Gym_EventScript_SetBarriersAltState: @ 0x081FECF5
 	setflag 0x0063
 	releaseall
 	end
-EventScript_JP_081FECFA: @ 0x081FECFA
+MauvilleCity_Gym_EventScript_ClearBarriersAltState: @ 0x081FECFA
 	clearflag 0x0063
 	releaseall
 	end
-.globl EventScript_JP_081FECFF
-EventScript_JP_081FECFF: @ 0x081FECFF
+.globl MauvilleCity_Gym_EventScript_Kirk
+MauvilleCity_Gym_EventScript_Kirk: @ 0x081FECFF
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x00BF, 0x0000, EventText_JP_081FEE8A, EventText_JP_081FEEAB
 	loadword 0x00, EventText_JP_081FEEBC
 	callstd 0x06
 	end
-.globl EventScript_JP_081FED16
-EventScript_JP_081FED16: @ 0x081FED16
+.globl MauvilleCity_Gym_EventScript_Shawn
+MauvilleCity_Gym_EventScript_Shawn: @ 0x081FED16
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x00C2, 0x0000, EventText_JP_081FEED6, EventText_JP_081FEF00
 	loadword 0x00, EventText_JP_081FEF0D
 	callstd 0x06
 	end
-.globl EventScript_JP_081FED2D
-EventScript_JP_081FED2D: @ 0x081FED2D
+.globl MauvilleCity_Gym_EventScript_Ben
+MauvilleCity_Gym_EventScript_Ben: @ 0x081FED2D
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x0143, 0x0000, EventText_JP_081FEF48, EventText_JP_081FEF63
 	loadword 0x00, EventText_JP_081FEF70
 	callstd 0x06
 	end
-.globl EventScript_JP_081FED44
-EventScript_JP_081FED44: @ 0x081FED44
+.globl MauvilleCity_Gym_EventScript_Vivian
+MauvilleCity_Gym_EventScript_Vivian: @ 0x081FED44
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x0289, 0x0000, EventText_JP_081FEF99, EventText_JP_081FEFB8
 	loadword 0x00, EventText_JP_081FEFC9
 	callstd 0x06
 	end
-.globl EventScript_JP_081FED5B
-EventScript_JP_081FED5B: @ 0x081FED5B
+.globl MauvilleCity_Gym_EventScript_Angelo
+MauvilleCity_Gym_EventScript_Angelo: @ 0x081FED5B
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x0322, 0x0000, EventText_JP_081FF019, EventText_JP_081FF02D
 	loadword 0x00, EventText_JP_081FF03D
 	callstd 0x06
 	end
-.globl EventScript_JP_081FED72
-EventScript_JP_081FED72: @ 0x081FED72
+.globl MauvilleCity_Gym_EventScript_GymGuide
+MauvilleCity_Gym_EventScript_GymGuide: @ 0x081FED72
 	lock
 	faceplayer
 	checkflag 0x04F2
-	goto_if 0x01, EventScript_JP_081FED87
+	goto_if 0x01, MauvilleCity_Gym_EventScript_GymGuidePostVictory
 	loadword 0x00, EventText_JP_081FEDC5
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FED87: @ 0x081FED87
+MauvilleCity_Gym_EventScript_GymGuidePostVictory: @ 0x081FED87
 	loadword 0x00, EventText_JP_081FEE65
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081FED91
-EventScript_JP_081FED91: @ 0x081FED91
+.globl MauvilleCity_Gym_EventScript_LeftGymStatue
+MauvilleCity_Gym_EventScript_LeftGymStatue: @ 0x081FED91
 	lockall
 	checkflag 0x0869
-	goto_if 0x01, EventScript_JP_081FEDB1
-	goto EventScript_JP_081FEDBB
+	goto_if 0x01, MauvilleCity_Gym_EventScript_GymStatueCertified
+	goto MauvilleCity_Gym_EventScript_GymStatue
 	.byte 0x02
-.globl EventScript_JP_081FEDA1
-EventScript_JP_081FEDA1: @ 0x081FEDA1
+.globl MauvilleCity_Gym_EventScript_RightGymStatue
+MauvilleCity_Gym_EventScript_RightGymStatue: @ 0x081FEDA1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	checkflag 0x0869
-	goto_if 0x01, EventScript_JP_081FEDB1
-	goto EventScript_JP_081FEDBB
+	goto_if 0x01, MauvilleCity_Gym_EventScript_GymStatueCertified
+	goto MauvilleCity_Gym_EventScript_GymStatue
 	.byte 0x02
-EventScript_JP_081FEDB1: @ 0x081FEDB1
+MauvilleCity_Gym_EventScript_GymStatueCertified: @ 0x081FEDB1
 	loadword 0x00, EventText_JP_081FF292
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081FEDBB: @ 0x081FEDBB
+MauvilleCity_Gym_EventScript_GymStatue: @ 0x081FEDBB
 	loadword 0x00, EventText_JP_081FF283
 	callstd 0x04
 	releaseall

@@ -4888,9 +4888,9 @@ SlateportCity_Harbor_MapEvents: @ 0x085082B4
 	semantic_map_events 8, 4, 4, 0, SlateportCity_Harbor_ObjectEvents, SlateportCity_Harbor_WarpEvents, SlateportCity_Harbor_CoordEvents, 0
 SlateportCity_House_ObjectEvents: @ 0x085082C8
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x19, 0x00, 4, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081FE773, 0x0000
+	semantic_object_event 0x01, 0x19, 0x00, 4, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, SlateportCity_House_EventScript_PokefanM, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x0E, 0x00, 7, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081FE77C, 0x0000
+	semantic_object_event 0x02, 0x0E, 0x00, 7, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, SlateportCity_House_EventScript_Girl, 0x0000
 SlateportCity_House_WarpEvents: @ 0x085082F8
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x0A, MAP_NUM_SLATEPORT_CITY, MAP_GROUP_SLATEPORT_CITY
@@ -4901,11 +4901,11 @@ SlateportCity_House_MapEvents: @ 0x08508308
 	semantic_map_events 2, 2, 0, 0, SlateportCity_House_ObjectEvents, SlateportCity_House_WarpEvents, 0, 0
 SlateportCity_PokemonCenter_1F_ObjectEvents: @ 0x0850831C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081FE81D, 0x0000
+	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, SlateportCity_PokemonCenter_1F_EventScript_Nurse, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x31, 0x00, 2, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081FE82B, 0x0000
+	semantic_object_event 0x02, 0x31, 0x00, 2, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, SlateportCity_PokemonCenter_1F_EventScript_Sailor, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x22, 0x00, 10, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081FE834, 0x0000
+	semantic_object_event 0x03, 0x22, 0x00, 10, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, SlateportCity_PokemonCenter_1F_EventScript_Woman, 0x0000
 SlateportCity_PokemonCenter_1F_WarpEvents: @ 0x08508364
 	@ WarpEvent 0
 	semantic_warp_event 7, 8, 0x03, 0x00, MAP_NUM_SLATEPORT_CITY, MAP_GROUP_SLATEPORT_CITY
@@ -4937,11 +4937,11 @@ SlateportCity_PokemonCenter_2F_MapEvents: @ 0x08508408
 	semantic_map_events 4, 3, 0, 0, SlateportCity_PokemonCenter_2F_ObjectEvents, SlateportCity_PokemonCenter_2F_WarpEvents, 0, 0
 SlateportCity_Mart_ObjectEvents: @ 0x0850841C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x53, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081FE8FA, 0x0000
+	semantic_object_event 0x01, 0x53, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, SlateportCity_Mart_EventScript_Clerk, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x2C, 0x00, 4, 2, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_081FE92A, 0x0000
+	semantic_object_event 0x02, 0x2C, 0x00, 4, 2, 0x03, 0x07, 0, 0, 0x0000, 0x0000, SlateportCity_Mart_EventScript_BlackBelt, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x21, 0x00, 5, 5, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_081FE933, 0x0000
+	semantic_object_event 0x03, 0x21, 0x00, 5, 5, 0x03, 0x01, 0, 0, 0x0000, 0x0000, SlateportCity_Mart_EventScript_Man, 0x0000
 SlateportCity_Mart_WarpEvents: @ 0x08508464
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x01, MAP_NUM_SLATEPORT_CITY, MAP_GROUP_SLATEPORT_CITY
@@ -4952,19 +4952,19 @@ SlateportCity_Mart_MapEvents: @ 0x08508474
 	semantic_map_events 3, 2, 0, 0, SlateportCity_Mart_ObjectEvents, SlateportCity_Mart_WarpEvents, 0, 0
 MauvilleCity_Gym_ObjectEvents: @ 0x08508488
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x7F, 0x00, 5, 2, 0x00, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081FEB31, 0x0391
+	semantic_object_event 0x01, 0x7F, 0x00, 5, 2, 0x00, 0x08, 0, 0, 0x0000, 0x0000, MauvilleCity_Gym_EventScript_Wattson, 0x0391
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x42, 0x00, 7, 8, 0x03, 0x08, 0, 0, 0x0001, 0x0001, EventScript_JP_081FED16, 0x0000
+	semantic_object_event 0x02, 0x42, 0x00, 7, 8, 0x03, 0x08, 0, 0, 0x0001, 0x0001, MauvilleCity_Gym_EventScript_Shawn, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x0E, 0x00, 1, 16, 0x00, 0x07, 0, 0, 0x0001, 0x0002, EventScript_JP_081FED44, 0x0000
+	semantic_object_event 0x03, 0x0E, 0x00, 1, 16, 0x00, 0x07, 0, 0, 0x0001, 0x0002, MauvilleCity_Gym_EventScript_Vivian, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x23, 0x00, 5, 10, 0x00, 0x09, 0, 0, 0x0001, 0x0002, EventScript_JP_081FED2D, 0x0000
+	semantic_object_event 0x04, 0x23, 0x00, 5, 10, 0x00, 0x09, 0, 0, 0x0001, 0x0002, MauvilleCity_Gym_EventScript_Ben, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x42, 0x00, 1, 13, 0x00, 0x08, 0, 0, 0x0001, 0x0002, EventScript_JP_081FECFF, 0x0000
+	semantic_object_event 0x05, 0x42, 0x00, 1, 13, 0x00, 0x08, 0, 0, 0x0001, 0x0002, MauvilleCity_Gym_EventScript_Kirk, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x17, 0x00, 7, 20, 0x00, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081FED72, 0x0000
+	semantic_object_event 0x06, 0x17, 0x00, 7, 20, 0x00, 0x09, 0, 0, 0x0000, 0x0000, MauvilleCity_Gym_EventScript_GymGuide, 0x0000
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x27, 0x00, 7, 10, 0x03, 0x07, 1, 1, 0x0001, 0x0001, EventScript_JP_081FED5B, 0x0000
+	semantic_object_event 0x07, 0x27, 0x00, 7, 10, 0x03, 0x07, 1, 1, 0x0001, 0x0001, MauvilleCity_Gym_EventScript_Angelo, 0x0000
 MauvilleCity_Gym_WarpEvents: @ 0x08508530
 	@ WarpEvent 0
 	semantic_warp_event 4, 20, 0x00, 0x00, MAP_NUM_MAUVILLE_CITY, MAP_GROUP_MAUVILLE_CITY
@@ -4972,18 +4972,18 @@ MauvilleCity_Gym_WarpEvents: @ 0x08508530
 	semantic_warp_event 5, 20, 0x00, 0x00, MAP_NUM_MAUVILLE_CITY, MAP_GROUP_MAUVILLE_CITY
 MauvilleCity_Gym_CoordEvents: @ 0x08508540
 	@ CoordEvent 0
-	semantic_coord_event 4, 12, 0x03, 0x4000, 0x0000, EventScript_JP_081FEC64
+	semantic_coord_event 4, 12, 0x03, 0x4000, 0x0000, MauvilleCity_Gym_EventScript_Switch2
 	@ CoordEvent 1
-	semantic_coord_event 3, 9, 0x03, 0x4000, 0x0000, EventScript_JP_081FEC89
+	semantic_coord_event 3, 9, 0x03, 0x4000, 0x0000, MauvilleCity_Gym_EventScript_Switch3
 	@ CoordEvent 2
-	semantic_coord_event 0, 15, 0x03, 0x4000, 0x0000, EventScript_JP_081FEC3F
+	semantic_coord_event 0, 15, 0x03, 0x4000, 0x0000, MauvilleCity_Gym_EventScript_Switch1
 	@ CoordEvent 3
-	semantic_coord_event 8, 9, 0x03, 0x4000, 0x0000, EventScript_JP_081FECAE
+	semantic_coord_event 8, 9, 0x03, 0x4000, 0x0000, MauvilleCity_Gym_EventScript_Switch4
 MauvilleCity_Gym_BgEvents: @ 0x08508580
 	@ BgEvent 0
-	semantic_bg_script_event 3, 18, 0x00, 0x01, EventScript_JP_081FED91
+	semantic_bg_script_event 3, 18, 0x00, 0x01, MauvilleCity_Gym_EventScript_LeftGymStatue
 	@ BgEvent 1
-	semantic_bg_script_event 6, 18, 0x00, 0x01, EventScript_JP_081FEDA1
+	semantic_bg_script_event 6, 18, 0x00, 0x01, MauvilleCity_Gym_EventScript_RightGymStatue
 MauvilleCity_Gym_MapEvents: @ 0x08508598
 	@ struct MapEvents
 	semantic_map_events 7, 2, 4, 2, MauvilleCity_Gym_ObjectEvents, MauvilleCity_Gym_WarpEvents, MauvilleCity_Gym_CoordEvents, MauvilleCity_Gym_BgEvents
