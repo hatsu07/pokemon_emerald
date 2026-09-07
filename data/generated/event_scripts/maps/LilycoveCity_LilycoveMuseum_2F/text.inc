@@ -570,48 +570,48 @@ LilycoveCity_ContestLobby_Movement_LinkArtistReturnToPlayer: @ 0x08206C0B
 	walk_fast_up
 	walk_in_place_fastest_left
 	step_end
-.globl EventScript_JP_08206C14
-EventScript_JP_08206C14: @ 0x08206C14
+.globl LilycoveCity_ContestLobby_EventScript_ContestReceptionist
+LilycoveCity_ContestLobby_EventScript_ContestReceptionist: @ 0x08206C14
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special ClearLinkContestFlags
 	specialvar_ 0x800D, 0x005A
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08206C8F
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_SetDebug
 	call EventScript_JP_08248AF4
-	call EventScript_JP_08206D30
+	call LilycoveCity_ContestLobby_EventScript_LeadToContestHall
 	@ event command: special
 	special SetContestTrainerGfxIds
 	call 0x0821DD5F
-	call EventScript_JP_08206C45
-	call EventScript_JP_08206CAF
+	call LilycoveCity_ContestLobby_EventScript_SetContestType
+	call LilycoveCity_ContestLobby_EventScript_WarpToContestHall
 	waitstate
 	end
-EventScript_JP_08206C45: @ 0x08206C45
+LilycoveCity_ContestLobby_EventScript_SetContestType: @ 0x08206C45
 	copyvar 0x8000, 0x8010
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08206C77
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_SetNormalContestType
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08206C7D
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_SetSuperContestType
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08206C83
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_SetHyperContestType
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08206C89
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_SetMasterContestType
 	return
-EventScript_JP_08206C77: @ 0x08206C77
+LilycoveCity_ContestLobby_EventScript_SetNormalContestType: @ 0x08206C77
 	setvar 0x4088, 0x0001
 	return
-EventScript_JP_08206C7D: @ 0x08206C7D
+LilycoveCity_ContestLobby_EventScript_SetSuperContestType: @ 0x08206C7D
 	setvar 0x4088, 0x0002
 	return
-EventScript_JP_08206C83: @ 0x08206C83
+LilycoveCity_ContestLobby_EventScript_SetHyperContestType: @ 0x08206C83
 	setvar 0x4088, 0x0003
 	return
-EventScript_JP_08206C89: @ 0x08206C89
+LilycoveCity_ContestLobby_EventScript_SetMasterContestType: @ 0x08206C89
 	setvar 0x4088, 0x0004
 	return
-EventScript_JP_08206C8F: @ 0x08206C8F
+LilycoveCity_ContestLobby_EventScript_SetDebug: @ 0x08206C8F
 	setflag 0x0307
 	copyvar 0x4094, 0x0001
 	giveitem 0x010A, 0x0001
@@ -620,56 +620,56 @@ EventScript_JP_08206C8F: @ 0x08206C8F
 	setvar 0x4099, 0x0001
 	setflag 0x089B
 	end
-EventScript_JP_08206CAF: @ 0x08206CAF
+LilycoveCity_ContestLobby_EventScript_WarpToContestHall: @ 0x08206CAF
 	setflag 0x0155
 	copyvar 0x8000, 0x8011
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08206CEF
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_WarpToCoolContestHall
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08206CFC
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_WarpToBeautyContestHall
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08206D09
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_WarpToCuteContestHall
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08206D16
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_WarpToSmartContestHall
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_08206D23
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_WarpToToughContestHall
 	return
-EventScript_JP_08206CEF: @ 0x08206CEF
+LilycoveCity_ContestLobby_EventScript_WarpToCoolContestHall: @ 0x08206CEF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: setwarp
 	setwarp MAP_ID_CONTEST_HALL_COOL, 0xFF, 0x0007, 0x0005
 	.byte 0x25, 0x2B, 0x01, 0x27, 0x03
-EventScript_JP_08206CFC: @ 0x08206CFC
+LilycoveCity_ContestLobby_EventScript_WarpToBeautyContestHall: @ 0x08206CFC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: setwarp
 	setwarp MAP_ID_CONTEST_HALL_BEAUTY, 0xFF, 0x0007, 0x0005
 	.byte 0x25, 0x2B, 0x01, 0x27, 0x03
-EventScript_JP_08206D09: @ 0x08206D09
+LilycoveCity_ContestLobby_EventScript_WarpToCuteContestHall: @ 0x08206D09
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: setwarp
 	setwarp MAP_ID_CONTEST_HALL_CUTE, 0xFF, 0x0007, 0x0005
 	.byte 0x25, 0x2B, 0x01, 0x27, 0x03
-EventScript_JP_08206D16: @ 0x08206D16
+LilycoveCity_ContestLobby_EventScript_WarpToSmartContestHall: @ 0x08206D16
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: setwarp
 	setwarp MAP_ID_CONTEST_HALL_SMART, 0xFF, 0x0007, 0x0005
 	.byte 0x25, 0x2B, 0x01, 0x27, 0x03
-EventScript_JP_08206D23: @ 0x08206D23
+LilycoveCity_ContestLobby_EventScript_WarpToToughContestHall: @ 0x08206D23
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: setwarp
 	setwarp MAP_ID_CONTEST_HALL_TOUGH, 0xFF, 0x0007, 0x0005
 	.byte 0x25, 0x2B, 0x01, 0x27, 0x03
-EventScript_JP_08206D30: @ 0x08206D30
+LilycoveCity_ContestLobby_EventScript_LeadToContestHall: @ 0x08206D30
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	@ event command: applymovement
-	applymovement 0x0001, LilycoveCity_LilycoveMuseum_2F_Movement_WalkLeftX2_WalkInPlaceFastestDown
+	applymovement 0x0001, LilycoveCity_ContestLobby_Movement_ReceptionistApproachCounter
 	@ event command: waitmovement
 	waitmovement 0x0000
 	playse 0x0047
@@ -678,7 +678,7 @@ EventScript_JP_08206D30: @ 0x08206D30
 	@ event command: special
 	special DrawWholeMapView
 	@ event command: applymovement
-	applymovement 0x0001, LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX2_WalkInPlaceFastestUp_1
+	applymovement 0x0001, LilycoveCity_ContestLobby_Movement_ReceptionistExitCounter
 	@ event command: waitmovement
 	waitmovement 0x0000
 	playse 0x0047
@@ -688,25 +688,25 @@ EventScript_JP_08206D30: @ 0x08206D30
 	special DrawWholeMapView
 	delay 0x0014
 	@ event command: applymovement
-	applymovement 0x0001, LilycoveCity_LilycoveMuseum_2F_Movement_WalkInPlaceFastestRight_2
+	applymovement 0x0001, LilycoveCity_ContestLobby_Movement_ReceptionistFacePlayer
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x00FF, LilycoveCity_LilycoveMuseum_2F_Movement_WalkInPlaceFastestLeft_WalkLeft
+	applymovement 0x00FF, LilycoveCity_ContestLobby_Movement_PlayerApproachReceptionist
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, FieldScriptText_24A10A
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x0001, LilycoveCity_LilycoveMuseum_2F_Movement_WalkLeftX3_WalkUpX3_Delay8_SetInvisible
+	applymovement 0x0001, LilycoveCity_ContestLobby_Movement_ReceptionistWalkToContestHall
 	@ event command: applymovement
-	applymovement 0x00FF, LilycoveCity_LilycoveMuseum_2F_Movement_WalkLeftX4_WalkUpX3_Delay8_SetInvisible
+	applymovement 0x00FF, LilycoveCity_ContestLobby_Movement_PlayerWalkToContestHall
 	@ event command: waitmovement
 	waitmovement 0x0000
 	releaseall
 	return
-LilycoveCity_LilycoveMuseum_2F_Movement_WalkLeftX4_WalkUpX3_Delay8_SetInvisible: @ 0x08206DA8
+LilycoveCity_ContestLobby_Movement_PlayerWalkToContestHall: @ 0x08206DA8
 	@ object movement sequence
 	walk_left
 	walk_left
@@ -718,24 +718,24 @@ LilycoveCity_LilycoveMuseum_2F_Movement_WalkLeftX4_WalkUpX3_Delay8_SetInvisible:
 	delay_8
 	set_invisible
 	step_end
-LilycoveCity_LilycoveMuseum_2F_Movement_WalkInPlaceFastestLeft_WalkLeft: @ 0x08206DB2
+LilycoveCity_ContestLobby_Movement_PlayerApproachReceptionist: @ 0x08206DB2
 	@ object movement sequence
 	walk_in_place_fastest_left
 	walk_left
 	step_end
-LilycoveCity_LilycoveMuseum_2F_Movement_WalkLeftX2_WalkInPlaceFastestDown: @ 0x08206DB5
+LilycoveCity_ContestLobby_Movement_ReceptionistApproachCounter: @ 0x08206DB5
 	@ object movement sequence
 	walk_left
 	walk_left
 	walk_in_place_fastest_down
 	step_end
-LilycoveCity_LilycoveMuseum_2F_Movement_WalkDownX2_WalkInPlaceFastestUp_1: @ 0x08206DB9
+LilycoveCity_ContestLobby_Movement_ReceptionistExitCounter: @ 0x08206DB9
 	@ object movement sequence
 	walk_down
 	walk_down
 	walk_in_place_fastest_up
 	step_end
-LilycoveCity_LilycoveMuseum_2F_Movement_WalkLeftX3_WalkUpX3_Delay8_SetInvisible: @ 0x08206DBD
+LilycoveCity_ContestLobby_Movement_ReceptionistWalkToContestHall: @ 0x08206DBD
 	@ object movement sequence
 	walk_left
 	walk_left
@@ -746,77 +746,77 @@ LilycoveCity_LilycoveMuseum_2F_Movement_WalkLeftX3_WalkUpX3_Delay8_SetInvisible:
 	delay_8
 	set_invisible
 	step_end
-LilycoveCity_LilycoveMuseum_2F_Movement_WalkInPlaceFastestRight_2: @ 0x08206DC6
+LilycoveCity_ContestLobby_Movement_ReceptionistFacePlayer: @ 0x08206DC6
 	@ object movement sequence
 	walk_in_place_fastest_right
 	step_end
-.globl EventScript_JP_08206DC8
-EventScript_JP_08206DC8: @ 0x08206DC8
+.globl LilycoveCity_ContestLobby_EventScript_BlackBelt
+LilycoveCity_ContestLobby_EventScript_BlackBelt: @ 0x08206DC8
 	loadword 0x00, LilycoveCity_ContestLobby_Text_MasterRankHereICome
 	callstd 0x02
 	end
-.globl EventScript_JP_08206DD1
-EventScript_JP_08206DD1: @ 0x08206DD1
+.globl LilycoveCity_ContestLobby_EventScript_Girl
+LilycoveCity_ContestLobby_EventScript_Girl: @ 0x08206DD1
 	loadword 0x00, LilycoveCity_ContestLobby_Text_WholeVarietyOfPokemonHere
 	callstd 0x02
 	end
-.globl EventScript_JP_08206DDA
-EventScript_JP_08206DDA: @ 0x08206DDA
+.globl LilycoveCity_ContestLobby_EventScript_Artist
+LilycoveCity_ContestLobby_EventScript_Artist: @ 0x08206DDA
 	loadword 0x00, LilycoveCity_ContestLobby_Text_ContestFeastForEyes
 	callstd 0x02
 	end
-.globl EventScript_JP_08206DE3
-EventScript_JP_08206DE3: @ 0x08206DE3
+.globl LilycoveCity_ContestLobby_EventScript_FatMan
+LilycoveCity_ContestLobby_EventScript_FatMan: @ 0x08206DE3
 	loadword 0x00, LilycoveCity_ContestLobby_Text_ToughContestIsExtreme
 	callstd 0x02
 	end
-.globl EventScript_JP_08206DEC
-EventScript_JP_08206DEC: @ 0x08206DEC
+.globl LilycoveCity_ContestLobby_EventScript_Fisherman
+LilycoveCity_ContestLobby_EventScript_Fisherman: @ 0x08206DEC
 	loadword 0x00, LilycoveCity_ContestLobby_Text_LavishedCareOnMon
 	callstd 0x02
 	end
-.globl EventScript_JP_08206DF5
-EventScript_JP_08206DF5: @ 0x08206DF5
+.globl LilycoveCity_ContestLobby_EventScript_NinjaBoy
+LilycoveCity_ContestLobby_EventScript_NinjaBoy: @ 0x08206DF5
 	loadword 0x00, LilycoveCity_ContestLobby_Text_MadePokeblocksWithFamily
 	callstd 0x02
 	end
-.globl EventScript_JP_08206DFE
-EventScript_JP_08206DFE: @ 0x08206DFE
+.globl LilycoveCity_ContestLobby_EventScript_ContestWinner1
+LilycoveCity_ContestLobby_EventScript_ContestWinner1: @ 0x08206DFE
 	lockall
 	fadescreen 0x01
 	drawcontestwinner 0x01
 	releaseall
 	end
-.globl EventScript_JP_08206E05
-EventScript_JP_08206E05: @ 0x08206E05
+.globl LilycoveCity_ContestLobby_EventScript_ContestWinner2
+LilycoveCity_ContestLobby_EventScript_ContestWinner2: @ 0x08206E05
 	lockall
 	fadescreen 0x01
 	drawcontestwinner 0x02
 	releaseall
 	end
-.globl EventScript_JP_08206E0C
-EventScript_JP_08206E0C: @ 0x08206E0C
+.globl LilycoveCity_ContestLobby_EventScript_ContestWinner3
+LilycoveCity_ContestLobby_EventScript_ContestWinner3: @ 0x08206E0C
 	lockall
 	fadescreen 0x01
 	drawcontestwinner 0x03
 	releaseall
 	end
-.globl EventScript_JP_08206E13
-EventScript_JP_08206E13: @ 0x08206E13
+.globl LilycoveCity_ContestLobby_EventScript_ContestWinner4
+LilycoveCity_ContestLobby_EventScript_ContestWinner4: @ 0x08206E13
 	lockall
 	fadescreen 0x01
 	drawcontestwinner 0x04
 	releaseall
 	end
-.globl EventScript_JP_08206E1A
-EventScript_JP_08206E1A: @ 0x08206E1A
+.globl LilycoveCity_ContestLobby_EventScript_ContestWinner5
+LilycoveCity_ContestLobby_EventScript_ContestWinner5: @ 0x08206E1A
 	lockall
 	fadescreen 0x01
 	drawcontestwinner 0x05
 	releaseall
 	end
-.globl EventScript_JP_08206E21
-EventScript_JP_08206E21: @ 0x08206E21
+.globl LilycoveCity_ContestLobby_EventScript_ContestWinner6
+LilycoveCity_ContestLobby_EventScript_ContestWinner6: @ 0x08206E21
 	lockall
 	fadescreen 0x01
 	drawcontestwinner 0x06
@@ -1198,7 +1198,7 @@ EventScript_JP_082071D7: @ 0x082071D7
 	special SetLinkContestPlayerGfx
 	setvar 0x4088, 0x0005
 	setvar 0x8010, 0x0003
-	call EventScript_JP_08206CAF
+	call LilycoveCity_ContestLobby_EventScript_WarpToContestHall
 	end
 EventScript_JP_0820720B: @ 0x0820720B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
