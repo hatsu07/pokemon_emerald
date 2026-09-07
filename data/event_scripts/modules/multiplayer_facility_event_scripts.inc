@@ -260,10 +260,10 @@ EventScriptData_JP_082471FA:
 	faceplayer
 	setvar 0x40CF, 0x0008
 	checkflag 0x0861
-	goto_if 0x00, EventScript_JP_08247014
+	goto_if 0x00, CableClub_EventScript_AbortLinkForeignGame
 	specialvar_ 0x800D, 0x01A6
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08247007
+	goto_if 0x01, CableClub_EventScript_AbortLinkPlayerHasBadEgg
 	copyvar 0x8007, 0x800F
 	specialvar_ 0x800D, 0x019C
 	compare_var_to_value 0x800D, 0x0000
@@ -280,11 +280,11 @@ EventScriptData_JP_0824723B:
 	compare_var_to_value 0x8000, 0x0000
 	goto_if 0x01, 0x0824727E
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	compare_var_to_value 0x8000, 0x0002
 	goto_if 0x01, 0x08247272
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	end
 	@ ANALYSIS: PROVEN_CROSS_BOUNDARY_EVENT addr=0x08247272
 	message CableClub_Text_UnionRoomInfo
@@ -296,10 +296,10 @@ EventScriptData_JP_0824723B:
 	.byte 0x02
 	call 0x08247305
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	call 0x082423E9
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	loadword 0x00, CableClub_Text_EnjoyUnionRoom
 	callstd 0x04
 	closemessage
@@ -365,7 +365,7 @@ EventScriptData_JP_0824723B:
 	lock
 	faceplayer
 	checkflag 0x0861
-	goto_if 0x00, EventScript_JP_08247014
+	goto_if 0x00, CableClub_EventScript_AbortLinkForeignGame
 	loadword 0x00, CableClub_Text_AskAboutLinking
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
@@ -387,13 +387,13 @@ EventScriptData_JP_0824723B:
 	faceplayer
 	setvar 0x40CF, 0x0009
 	checkflag 0x0861
-	goto_if 0x00, EventScript_JP_08247014
+	goto_if 0x00, CableClub_EventScript_AbortLinkForeignGame
 	specialvar_ 0x800D, 0x01A6
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08247007
+	goto_if 0x01, CableClub_EventScript_AbortLinkPlayerHasBadEgg
 	specialvar_ 0x800D, 0x019C
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08246B0E
+	goto_if 0x01, CableClub_EventScript_WelcomeToCableClub
 	message CableClub_Text_WelcomeWhichDirectCornerRoom
 	waitmessage
 	delay 0x001C
@@ -415,9 +415,9 @@ EventScriptData_JP_0824723B:
 	compare_var_to_value 0x8000, 0x0002
 	goto_if 0x01, 0x082475D6
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	end
 	multichoice 0x00, 0x00, 0x4F, 0x00
 	copyvar 0x8000, 0x800D
@@ -430,9 +430,9 @@ EventScriptData_JP_0824723B:
 	compare_var_to_value 0x8000, 0x0003
 	goto_if 0x01, 0x082475D6
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	end
 	checkflag 0x0878
 	goto_if 0x01, 0x082474AA
@@ -443,9 +443,9 @@ EventScriptData_JP_0824723B:
 	compare_var_to_value 0x8000, 0x0001
 	goto_if 0x01, 0x0824751A
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	end
 	multichoice 0x00, 0x00, 0x4D, 0x00
 	copyvar 0x8000, 0x800D
@@ -456,17 +456,17 @@ EventScriptData_JP_0824723B:
 	compare_var_to_value 0x8000, 0x0002
 	goto_if 0x01, 0x082475B8
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	end
 	loadword 0x00, CableClub_Text_TradePokemon
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08246FD8
-	call EventScript_JP_08246E94
+	goto_if 0x01, CableClub_EventScript_AbortLink
+	call CableClub_EventScript_CheckPartyTradeRequirements
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	setvar 0x8004, 0x0003
 	goto 0x08247610
 	@ ANALYSIS: PROVEN_UNREFERENCED_EVENT_CFG addr=0x08247519 size=0x1 source=v49_typed_owner_closed_cfg
@@ -499,12 +499,12 @@ EventScriptData_JP_0824723B:
 	goto_if 0x01, 0x082475AA
 	@ compare_var_to_value 0x8000, 0x0004 @ 0x08247556
 	compare_var_to_value 0x8000, 0x0004
-	@ goto_if 0x01, EventScript_JP_08246FD8 @ 0x0824755B
-	goto_if 0x01, EventScript_JP_08246FD8
+	@ goto_if 0x01, CableClub_EventScript_AbortLink @ 0x0824755B
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	@ compare_var_to_value 0x8000, 0x007F @ 0x08247561
 	compare_var_to_value 0x8000, 0x007F
-	@ goto_if 0x01, EventScript_JP_08246FD8 @ 0x08247566
-	goto_if 0x01, EventScript_JP_08246FD8
+	@ goto_if 0x01, CableClub_EventScript_AbortLink @ 0x08247566
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	@ end @ 0x0824756C
 	end
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_PREFIX addr=0x0824756D size=0xA source=v42_bulk
@@ -552,7 +552,7 @@ EventScriptData_JP_0824723B:
 	loadword 0x00, CableClub_Text_AccessRecordCorner
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	setvar 0x8004, 0x000C
 	goto 0x08247610
 	@ ANALYSIS: PROVEN_UNREFERENCED_EVENT_CFG addr=0x082475D5 size=0x1 source=v49_typed_owner_closed_cfg
@@ -561,7 +561,7 @@ EventScriptData_JP_0824723B:
 	loadword 0x00, CableClub_Text_UseBerryCrush
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	.byte 0x25 @ special 0x01A8; no matching SPECIAL_* constant
 	.2byte 0x01A8
 	compare_var_to_value 0x800D, 0x0000
@@ -579,7 +579,7 @@ EventScriptData_JP_0824723B:
 	end
 	call 0x082423E9
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	copyvar 0x8000, 0x8004
 	compare_var_to_value 0x8000, 0x0003
 	goto_if 0x01, 0x08247668
@@ -603,9 +603,9 @@ EventScriptData_JP_0824723B:
 	compare_var_to_value 0x8000, 0x0001
 	goto_if 0x01, 0x082476A5
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	end
 	call 0x0824780F
 	compare_var_to_value 0x800D, 0x0001
@@ -634,9 +634,9 @@ EventScriptData_JP_0824723B:
 	compare_var_to_value 0x8000, 0x0001
 	goto_if 0x01, 0x08247732
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	end
 	call 0x0824780F
 	compare_var_to_value 0x800D, 0x0001
@@ -669,9 +669,9 @@ EventScriptData_JP_0824723B:
 	compare_var_to_value 0x8000, 0x0001
 	goto_if 0x01, .LClosedEvent_082477BF
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_08246FD8
+	goto_if 0x01, CableClub_EventScript_AbortLink
 	end
 .LClosedEvent_082477BF:
 	call 0x0824780F
@@ -733,7 +733,7 @@ EventScriptData_JP_08247869: @ 0x08247869
 	@ Proven event-script CFG for 0x08247869
 	lockall
 	checkflag 0x0861
-	goto_if 0x00, EventScript_JP_0824701E
+	goto_if 0x00, CableClub_EventScript_WirelessClubAdjustements
 	specialvar_ 0x800D, 0x019C
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, EventScriptData_JP_08247893
@@ -989,7 +989,7 @@ SharedMapScript_0824790F:
 	@ applymovement 0x800F, 0x0824702C @ 0x08247B0A
 	.byte 0x4F
 	.2byte 0x800F
-	.4byte EventScript_JP_0824701E + 0xE
+	.4byte CableClub_EventScript_WirelessClubAdjustements + 0xE
 	@ waitmovement 0x0000 @ 0x08247B11
 	.byte 0x51
 	.2byte 0x0000
@@ -998,7 +998,7 @@ SharedMapScript_0824790F:
 	@ applymovement 0x00FF, 0x0824703F @ 0x08247B15
 	.byte 0x4F
 	.2byte 0x00FF
-	.4byte EventScript_JP_0824701E + 0x21
+	.4byte CableClub_EventScript_WirelessClubAdjustements + 0x21
 	@ waitmovement 0x0000 @ 0x08247B1C
 	.byte 0x51
 	.2byte 0x0000

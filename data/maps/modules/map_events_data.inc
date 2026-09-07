@@ -6607,7 +6607,7 @@ MossdeepCity_GameCorner_1F_WarpEvents: @ 0x0850B69C
 	semantic_warp_event 2, 0, 0x00, 0x00, MAP_NUM_MOSSDEEP_CITY_GAME_CORNER_B1F, MAP_GROUP_MOSSDEEP_CITY_GAME_CORNER_B1F
 MossdeepCity_GameCorner_1F_BgEvents: @ 0x0850B6B4
 	@ BgEvent 0
-	semantic_bg_script_event 3, 0, 0x00, 0x00, EventScript_JP_0820E054
+	semantic_bg_script_event 3, 0, 0x00, 0x00, SootopolisCity_MysteryEventsHouse_1F_EventScript_LockedDoor
 	@ BgEvent 1
 	semantic_bg_script_event 0, 1, 0x00, 0x00, MossdeepCity_GameCorner_1F_EventScript_DodrioBerryPickingRecords
 	@ BgEvent 2

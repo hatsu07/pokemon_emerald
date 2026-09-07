@@ -3923,12 +3923,12 @@
 .globl CableClub_EventScript_MysteryGiftMan
 
 @ Proven internal event-script entry points reached by control flow.
-.globl EventScript_JP_08246B0E
-.globl EventScript_JP_08246E94
-.globl EventScript_JP_08246FD8
-.globl EventScript_JP_08247007
-.globl EventScript_JP_08247014
-.globl EventScript_JP_0824701E
+.globl CableClub_EventScript_WelcomeToCableClub
+.globl CableClub_EventScript_CheckPartyTradeRequirements
+.globl CableClub_EventScript_AbortLink
+.globl CableClub_EventScript_AbortLinkPlayerHasBadEgg
+.globl CableClub_EventScript_AbortLinkForeignGame
+.globl CableClub_EventScript_WirelessClubAdjustements
 
 @ 0x08247053
 .globl EventScript_BattleColosseum_2P_PlayerSpot0
