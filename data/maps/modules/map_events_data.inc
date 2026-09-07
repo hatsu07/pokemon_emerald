@@ -7008,7 +7008,7 @@ EverGrandeCity_PokemonCenter_1F_ObjectEvents: @ 0x0850C05C
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x15, 0x00, 10, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EverGrandeCity_PokemonCenter_1F_EventScript_BelieveInYourPokemon, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0xDB, 0x00, 9, 4, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_08211441, 0x0319
+	semantic_object_event 0x04, 0xDB, 0x00, 9, 4, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EverGrandeCity_PokemonCenter_1F_EventScript_Scott, 0x0319
 EverGrandeCity_PokemonCenter_1F_WarpEvents: @ 0x0850C0BC
 	@ WarpEvent 0
 	semantic_warp_event 7, 8, 0x03, 0x01, MAP_NUM_EVER_GRANDE_CITY, MAP_GROUP_EVER_GRANDE_CITY

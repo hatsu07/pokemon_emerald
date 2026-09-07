@@ -23,16 +23,16 @@ EverGrandeCity_HallOfFame_Text_LetsRecordYouAndYourPartnersNames: @ 0x082113B4
 gMapScriptDispatch_EverGrandeCity_PokemonCenter_1F_OnTransition_OnResume: @ 0x082113FC
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_08211407
+	.4byte EverGrandeCity_PokemonCenter_1F_OnTransition
 	.byte 0x05
 	.4byte SharedMapScript_0824790F
 	.byte 0
-EventScript_JP_08211407: @ 0x08211407
+EverGrandeCity_PokemonCenter_1F_OnTransition: @ 0x08211407
 	setrespawn 0x000B
 	checkflag 0x01CF
-	call_if 0x00, EventScript_JP_08211414
+	call_if 0x00, EverGrandeCity_PokemonCenter_1F_EventScript_TryShowScott
 	end
-EventScript_JP_08211414: @ 0x08211414
+EverGrandeCity_PokemonCenter_1F_EventScript_TryShowScott: @ 0x08211414
 	checkflag 0x086C
 	goto_if 0x00, 0x08244178
 	clearflag 0x0319
@@ -55,8 +55,8 @@ EverGrandeCity_PokemonCenter_1F_EventScript_BelieveInYourPokemon: @ 0x08211438
 	loadword 0x00, EverGrandeCity_PokemonCenter_1F_Text_BelieveInYourPokemon
 	callstd 0x02
 	end
-.globl EventScript_JP_08211441
-EventScript_JP_08211441: @ 0x08211441
+.globl EverGrandeCity_PokemonCenter_1F_EventScript_Scott
+EverGrandeCity_PokemonCenter_1F_EventScript_Scott: @ 0x08211441
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -65,11 +65,11 @@ EventScript_JP_08211441: @ 0x08211441
 	callstd 0x04
 	closemessage
 	compare_var_to_value 0x800C, 0x0002
-	call_if 0x01, EventScript_JP_0821147E
+	call_if 0x01, EverGrandeCity_PokemonCenter_1F_EventScript_ScottExitNorth
 	compare_var_to_value 0x800C, 0x0004
-	call_if 0x01, EventScript_JP_08211489
+	call_if 0x01, EverGrandeCity_PokemonCenter_1F_EventScript_ScottExit
 	compare_var_to_value 0x800C, 0x0003
-	call_if 0x01, EventScript_JP_08211489
+	call_if 0x01, EverGrandeCity_PokemonCenter_1F_EventScript_ScottExit
 	addvar 0x40D1, 0x0001
 	setflag 0x01CF
 	playse 0x0009
@@ -78,7 +78,7 @@ EventScript_JP_08211441: @ 0x08211441
 	removeobject 0x0004
 	release
 	end
-EventScript_JP_0821147E: @ 0x0821147E
+EverGrandeCity_PokemonCenter_1F_EventScript_ScottExitNorth: @ 0x0821147E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -86,7 +86,7 @@ EventScript_JP_0821147E: @ 0x0821147E
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08211489: @ 0x08211489
+EverGrandeCity_PokemonCenter_1F_EventScript_ScottExit: @ 0x08211489
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
