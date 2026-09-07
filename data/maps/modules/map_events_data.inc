@@ -3532,17 +3532,17 @@ LittlerootTown_MaysHouse_2F_MapEvents: @ 0x08505D64
 	semantic_map_events 16, 1, 0, 4, LittlerootTown_MaysHouse_2F_ObjectEvents, LittlerootTown_MaysHouse_2F_WarpEvents, 0, LittlerootTown_MaysHouse_2F_BgEvents
 LittlerootTown_ProfessorBirchsLab_ObjectEvents: @ 0x08505D78
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x2E, 0x00, 9, 8, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081F151F, 0x0000
+	semantic_object_event 0x01, 0x2E, 0x00, 9, 8, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LittlerootTown_ProfessorBirchsLab_EventScript_Aide, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x40, 0x00, 6, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F17F5, 0x02D1
+	semantic_object_event 0x02, 0x40, 0x00, 6, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LittlerootTown_ProfessorBirchsLab_EventScript_Birch, 0x02D1
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0xF0, 0x00, 7, 4, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_081F1987, 0x0379
+	semantic_object_event 0x03, 0xF0, 0x00, 7, 4, 0x03, 0x08, 1, 1, 0x0000, 0x0000, LittlerootTown_ProfessorBirchsLab_EventScript_Rival, 0x0379
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x3B, 0x00, 6, 8, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_081F1556, 0x032B
+	semantic_object_event 0x04, 0x3B, 0x00, 6, 8, 0x03, 0x08, 1, 1, 0x0000, 0x0000, LittlerootTown_ProfessorBirchsLab_EventScript_Cyndaquil, 0x032B
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x3B, 0x00, 6, 8, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_081F158A, 0x032C
+	semantic_object_event 0x05, 0x3B, 0x00, 6, 8, 0x03, 0x08, 1, 1, 0x0000, 0x0000, LittlerootTown_ProfessorBirchsLab_EventScript_Totodile, 0x032C
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x3B, 0x00, 6, 8, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_081F15BE, 0x0346
+	semantic_object_event 0x06, 0x3B, 0x00, 6, 8, 0x03, 0x08, 1, 1, 0x0000, 0x0000, LittlerootTown_ProfessorBirchsLab_EventScript_Chikorita, 0x0346
 LittlerootTown_ProfessorBirchsLab_WarpEvents: @ 0x08505E08
 	@ WarpEvent 0
 	semantic_warp_event 6, 12, 0x00, 0x02, MAP_NUM_LITTLEROOT_TOWN, MAP_GROUP_LITTLEROOT_TOWN
@@ -3550,35 +3550,35 @@ LittlerootTown_ProfessorBirchsLab_WarpEvents: @ 0x08505E08
 	semantic_warp_event 7, 12, 0x00, 0x02, MAP_NUM_LITTLEROOT_TOWN, MAP_GROUP_LITTLEROOT_TOWN
 LittlerootTown_ProfessorBirchsLab_BgEvents: @ 0x08505E18
 	@ BgEvent 0
-	semantic_bg_script_event 10, 7, 0x00, 0x01, EventScript_JP_081F197E
+	semantic_bg_script_event 10, 7, 0x00, 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_Machine
 	@ BgEvent 1
-	semantic_bg_script_event 11, 7, 0x00, 0x01, EventScript_JP_081F197E
+	semantic_bg_script_event 11, 7, 0x00, 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_Machine
 	@ BgEvent 2
-	semantic_bg_script_event 7, 1, 0x00, 0x00, EventScript_JP_081F1A68
+	semantic_bg_script_event 7, 1, 0x00, 0x00, LittlerootTown_ProfessorBirchsLab_EventScript_Book
 	@ BgEvent 3
-	semantic_bg_script_event 8, 1, 0x00, 0x00, EventScript_JP_081F1A68
+	semantic_bg_script_event 8, 1, 0x00, 0x00, LittlerootTown_ProfessorBirchsLab_EventScript_Book
 	@ BgEvent 4
-	semantic_bg_script_event 1, 1, 0x00, 0x00, EventScript_JP_081F1A5F
+	semantic_bg_script_event 1, 1, 0x00, 0x00, LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf
 	@ BgEvent 5
-	semantic_bg_script_event 0, 7, 0x00, 0x00, EventScript_JP_081F1A5F
+	semantic_bg_script_event 0, 7, 0x00, 0x00, LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf
 	@ BgEvent 6
-	semantic_bg_script_event 1, 7, 0x00, 0x00, EventScript_JP_081F1A5F
+	semantic_bg_script_event 1, 7, 0x00, 0x00, LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf
 	@ BgEvent 7
-	semantic_bg_script_event 2, 7, 0x00, 0x00, EventScript_JP_081F1A5F
+	semantic_bg_script_event 2, 7, 0x00, 0x00, LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf
 	@ BgEvent 8
-	semantic_bg_script_event 3, 7, 0x00, 0x00, EventScript_JP_081F1A5F
+	semantic_bg_script_event 3, 7, 0x00, 0x00, LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf
 	@ BgEvent 9
-	semantic_bg_script_event 4, 1, 0x00, 0x00, EventScript_JP_081F1A56
+	semantic_bg_script_event 4, 1, 0x00, 0x00, LittlerootTown_ProfessorBirchsLab_EventScript_PC
 	@ BgEvent 10
-	semantic_bg_script_event 3, 1, 0x00, 0x00, EventScript_JP_081F1A56
+	semantic_bg_script_event 3, 1, 0x00, 0x00, LittlerootTown_ProfessorBirchsLab_EventScript_PC
 	@ BgEvent 11
-	semantic_bg_script_event 1, 10, 0x00, 0x00, EventScript_JP_081F1A56
+	semantic_bg_script_event 1, 10, 0x00, 0x00, LittlerootTown_ProfessorBirchsLab_EventScript_PC
 	@ BgEvent 12
-	semantic_bg_script_event 1, 9, 0x00, 0x00, EventScript_JP_081F1A56
+	semantic_bg_script_event 1, 9, 0x00, 0x00, LittlerootTown_ProfessorBirchsLab_EventScript_PC
 	@ BgEvent 13
-	semantic_bg_script_event 11, 10, 0x00, 0x00, EventScript_JP_081F1A56
+	semantic_bg_script_event 11, 10, 0x00, 0x00, LittlerootTown_ProfessorBirchsLab_EventScript_PC
 	@ BgEvent 14
-	semantic_bg_script_event 11, 9, 0x00, 0x00, EventScript_JP_081F1A56
+	semantic_bg_script_event 11, 9, 0x00, 0x00, LittlerootTown_ProfessorBirchsLab_EventScript_PC
 LittlerootTown_ProfessorBirchsLab_MapEvents: @ 0x08505ECC
 	@ struct MapEvents
 	semantic_map_events 6, 2, 0, 15, LittlerootTown_ProfessorBirchsLab_ObjectEvents, LittlerootTown_ProfessorBirchsLab_WarpEvents, 0, LittlerootTown_ProfessorBirchsLab_BgEvents

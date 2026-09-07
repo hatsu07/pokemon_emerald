@@ -93,36 +93,36 @@ RivalsHouse_2F_Text_BrendanWhereShouldIGoNext: @ 0x081F11E3
 gMapScriptDispatch_LittlerootTown_ProfessorBirchsLab_OnTransition_OnWarpIntoMap_OnFrame: @ 0x081F122C
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081F123C
+	.4byte LittlerootTown_ProfessorBirchsLab_OnTransition
 	.byte 0x04
 	.4byte gMapScriptConditionTable_LittlerootTown_ProfessorBirchsLab_OnWarpIntoMap
 	.byte 0x02
 	.4byte gMapScriptConditionTable_LittlerootTown_ProfessorBirchsLab_OnFrame
 	.byte 0
-EventScript_JP_081F123C: @ 0x081F123C
+LittlerootTown_ProfessorBirchsLab_OnTransition: @ 0x081F123C
 	call 0x08242F63
 	call 0x08243139
 	compare_var_to_value 0x40D3, 0x0006
-	goto_if 0x04, EventScript_JP_081F1292
+	goto_if 0x04, LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout
 	compare_var_to_value 0x40D3, 0x0004
-	goto_if 0x04, EventScript_JP_081F128E
+	goto_if 0x04, LittlerootTown_ProfessorBirchsLab_EventScript_SetJohtoStarterLayout
 	compare_var_to_value 0x40D3, 0x0003
-	goto_if 0x01, EventScript_JP_081F1268
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter
 	end
-EventScript_JP_081F1268: @ 0x081F1268
+LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter: @ 0x081F1268
 	specialvar_ 0x800D, 0x014E
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F1284
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_SetReadyForJohtoStarter
 	setobjectmovementtype 0x0003, 0x03
 	setobjectxyperm 0x0003, 0x0005, 0x000A
 	end
-EventScript_JP_081F1284: @ 0x081F1284
+LittlerootTown_ProfessorBirchsLab_EventScript_SetReadyForJohtoStarter: @ 0x081F1284
 	setvar 0x40D3, 0x0004
-	goto EventScript_JP_081F128E
-EventScript_JP_081F128E: @ 0x081F128E
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_SetJohtoStarterLayout
+LittlerootTown_ProfessorBirchsLab_EventScript_SetJohtoStarterLayout: @ 0x081F128E
 	setmaplayoutindex 0x01B0
 	end
-EventScript_JP_081F1292: @ 0x081F1292
+LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout: @ 0x081F1292
 	setmaplayoutindex 0x01B0
 	setobjectmovementtype 0x0003, 0x03
 	setobjectxyperm 0x0003, 0x0005, 0x000A
@@ -130,24 +130,24 @@ EventScript_JP_081F1292: @ 0x081F1292
 gMapScriptConditionTable_LittlerootTown_ProfessorBirchsLab_OnWarpIntoMap: @ 0x081F12A1
 	@ conditional map script table
 	.2byte 0x4084, 0x0002
-	.4byte EventScript_JP_081F12DB
+	.4byte LittlerootTown_ProfessorBirchsLab_EventScript_SetPlayerPosForReceiveStarter
 	.2byte 0x40D3, 0x0001
-	.4byte EventScript_JP_081F12E0
+	.4byte LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForDexUpgrade
 	.2byte 0x40D3, 0x0002
-	.4byte EventScript_JP_081F12E0
+	.4byte LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForDexUpgrade
 	.2byte 0x40D3, 0x0003
-	.4byte EventScript_JP_081F130C
+	.4byte LittlerootTown_ProfessorBirchsLab_EventScript_AddRivalObject
 	.2byte 0x40D3, 0x0006
-	.4byte EventScript_JP_081F130C
+	.4byte LittlerootTown_ProfessorBirchsLab_EventScript_AddRivalObject
 	.2byte 0x40D3, 0x0004
-	.4byte EventScript_JP_081F1310
+	.4byte LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForJohtoStarters
 	.2byte 0x40D3, 0x0005
-	.4byte EventScript_JP_081F1310
+	.4byte LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForJohtoStarters
 	.2byte 0
-EventScript_JP_081F12DB: @ 0x081F12DB
+LittlerootTown_ProfessorBirchsLab_EventScript_SetPlayerPosForReceiveStarter: @ 0x081F12DB
 	turnobject 0x00FF, 0x02
 	end
-EventScript_JP_081F12E0: @ 0x081F12E0
+LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForDexUpgrade: @ 0x081F12E0
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	turnobject 0x00FF, 0x02
@@ -162,13 +162,13 @@ EventScript_JP_081F12E0: @ 0x081F12E0
 	turnobject 0x0001, 0x04
 	setobjectxy 0x0001, 0x000A, 0x000A
 	end
-EventScript_JP_081F130C: @ 0x081F130C
+LittlerootTown_ProfessorBirchsLab_EventScript_AddRivalObject: @ 0x081F130C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: addobject
 	addobject 0x0003
 	end
-EventScript_JP_081F1310: @ 0x081F1310
+LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForJohtoStarters: @ 0x081F1310
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: addobject
@@ -193,15 +193,15 @@ EventScript_JP_081F1310: @ 0x081F1310
 gMapScriptConditionTable_LittlerootTown_ProfessorBirchsLab_OnFrame: @ 0x081F1354
 	@ conditional map script table
 	.2byte 0x4084, 0x0002
-	.4byte EventScript_JP_081F1376
+	.4byte LittlerootTown_ProfessorBirchsLab_EventScript_GiveStarterEvent
 	.2byte 0x4084, 0x0004
-	.4byte EventScript_JP_081F1402
+	.4byte LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedexEvent
 	.2byte 0x40D3, 0x0001
-	.4byte EventScript_JP_081F141B
+	.4byte LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex
 	.2byte 0x40D3, 0x0004
-	.4byte EventScript_JP_081F14FD
+	.4byte LittlerootTown_ProfessorBirchsLab_EventScript_ChooseJohtoStarter
 	.2byte 0
-EventScript_JP_081F1376: @ 0x081F1376
+LittlerootTown_ProfessorBirchsLab_EventScript_GiveStarterEvent: @ 0x081F1376
 	lockall
 	bufferleadmonspeciesname 0x00
 	message gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon
@@ -211,51 +211,51 @@ EventScript_JP_081F1376: @ 0x081F1376
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F13A2
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_NicknameStarter
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F13B2
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival
 	end
-EventScript_JP_081F13A2: @ 0x081F13A2
+LittlerootTown_ProfessorBirchsLab_EventScript_NicknameStarter: @ 0x081F13A2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0000
 	call 0x08243460
-	goto EventScript_JP_081F13B2
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival
 	.byte 0x02
-EventScript_JP_081F13B2: @ 0x081F13B2
+LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival: @ 0x081F13B2
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F13D1
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F13E3
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival
 	end
-EventScript_JP_081F13D1: @ 0x081F13D1
+LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival: @ 0x081F13D1
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou
 	callstd 0x04
 	clearflag 0x03DF
 	setvar 0x4084, 0x0003
 	releaseall
 	end
-EventScript_JP_081F13E3: @ 0x081F13E3
+LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival: @ 0x081F13E3
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F13D1
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F13E3
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival
 	end
-EventScript_JP_081F1402: @ 0x081F1402
+LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedexEvent: @ 0x081F1402
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkUpX7_1
+	applymovement 0x00FF, LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterLabForPokedex
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081F1893
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex
 	.byte 0x02
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX7_1: @ 0x081F1413
+LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterLabForPokedex: @ 0x081F1413
 	@ object movement sequence
 	walk_up
 	walk_up
@@ -265,7 +265,7 @@ LittlerootTown_MaysHouse_2F_Movement_WalkUpX7_1: @ 0x081F1413
 	walk_up
 	walk_up
 	step_end
-EventScript_JP_081F141B: @ 0x081F141B
+LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex: @ 0x081F141B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -274,7 +274,7 @@ EventScript_JP_081F141B: @ 0x081F141B
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x0002, LittlerootTown_MaysHouse_2F_Movement_WalkLeft_WalkInPlaceFastestDown_Delay16X2_WalkRight_Then17Actions_WalkDownX4_WalkRightX3_WalkInPlaceFastestUp
+	applymovement 0x0002, LittlerootTown_ProfessorBirchsLab_Movement_BirchRetrievePokedexes
 	@ event command: waitmovement
 	waitmovement 0x0000
 	delay 0x0014
@@ -294,14 +294,14 @@ EventScript_JP_081F141B: @ 0x081F141B
 	waitmovement 0x0000
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_081F14CD
+	call_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_MayUpgradeComment
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081F14D7
+	call_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanUpgradeComment
 	playse 0x0004
 	waitse
 	delay 0x0014
 	@ event command: applymovement
-	applymovement 0x0002, LittlerootTown_MaysHouse_2F_Movement_WalkLeftX3_WalkUpX4_WalkLeft_WalkInPlaceFastestDown
+	applymovement 0x0002, LittlerootTown_ProfessorBirchsLab_Movement_BirchReturnPokedex
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -329,17 +329,17 @@ EventScript_JP_081F141B: @ 0x081F141B
 	setflag 0x0072
 	releaseall
 	end
-EventScript_JP_081F14CD: @ 0x081F14CD
+LittlerootTown_ProfessorBirchsLab_EventScript_MayUpgradeComment: @ 0x081F14CD
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_MayUpgradeSoCool
 	callstd 0x04
 	closemessage
 	return
-EventScript_JP_081F14D7: @ 0x081F14D7
+LittlerootTown_ProfessorBirchsLab_EventScript_BrendanUpgradeComment: @ 0x081F14D7
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_BrendanYouCanThankMe
 	callstd 0x04
 	closemessage
 	return
-LittlerootTown_MaysHouse_2F_Movement_WalkLeft_WalkInPlaceFastestDown_Delay16X2_WalkRight_Then17Actions_WalkDownX4_WalkRightX3_WalkInPlaceFastestUp: @ 0x081F14E1
+LittlerootTown_ProfessorBirchsLab_Movement_BirchRetrievePokedexes: @ 0x081F14E1
 	@ object movement sequence
 	walk_left
 	walk_in_place_fastest_down
@@ -359,7 +359,7 @@ LittlerootTown_MaysHouse_2F_Movement_WalkLeft_WalkInPlaceFastestDown_Delay16X2_W
 	walk_right
 	walk_in_place_fastest_up
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkLeftX3_WalkUpX4_WalkLeft_WalkInPlaceFastestDown: @ 0x081F14F3
+LittlerootTown_ProfessorBirchsLab_Movement_BirchReturnPokedex: @ 0x081F14F3
 	@ object movement sequence
 	walk_left
 	walk_left
@@ -371,12 +371,12 @@ LittlerootTown_MaysHouse_2F_Movement_WalkLeftX3_WalkUpX4_WalkLeft_WalkInPlaceFas
 	walk_left
 	walk_in_place_fastest_down
 	step_end
-EventScript_JP_081F14FD: @ 0x081F14FD
+LittlerootTown_ProfessorBirchsLab_EventScript_ChooseJohtoStarter: @ 0x081F14FD
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkUpX7_2
+	applymovement 0x00FF, LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterLabForJohtoStarter
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_CompletedDexChoosePokemon
@@ -384,7 +384,7 @@ EventScript_JP_081F14FD: @ 0x081F14FD
 	setvar 0x40D3, 0x0005
 	releaseall
 	end
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX7_2: @ 0x081F1517
+LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterLabForJohtoStarter: @ 0x081F1517
 	@ object movement sequence
 	walk_up
 	walk_up
@@ -394,34 +394,34 @@ LittlerootTown_MaysHouse_2F_Movement_WalkUpX7_2: @ 0x081F1517
 	walk_up
 	walk_up
 	step_end
-.globl EventScript_JP_081F151F
-EventScript_JP_081F151F: @ 0x081F151F
+.globl LittlerootTown_ProfessorBirchsLab_EventScript_Aide
+LittlerootTown_ProfessorBirchsLab_EventScript_Aide: @ 0x081F151F
 	lock
 	faceplayer
 	compare_var_to_value 0x4084, 0x0003
-	goto_if 0x04, EventScript_JP_081F154C
+	goto_if 0x04, LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter
 	checkflag 0x0058
-	goto_if 0x01, EventScript_JP_081F1542
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_AideAlreadyMet
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork
 	callstd 0x04
 	setflag 0x0058
 	release
 	end
-EventScript_JP_081F1542: @ 0x081F1542
+LittlerootTown_ProfessorBirchsLab_EventScript_AideAlreadyMet: @ 0x081F1542
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_BirchIsntOneForDeskWork
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F154C: @ 0x081F154C
+LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter: @ 0x081F154C
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F1556
-EventScript_JP_081F1556: @ 0x081F1556
+.globl LittlerootTown_ProfessorBirchsLab_EventScript_Cyndaquil
+LittlerootTown_ProfessorBirchsLab_EventScript_Cyndaquil: @ 0x081F1556
 	release
 	compare_var_to_value 0x40D3, 0x0006
-	goto_if 0x04, EventScript_JP_081F15F2
+	goto_if 0x04, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter
 	@ event command: applymovement
 	applymovement 0x0002, PetalburgCity_Ext_WalkInPlaceFasterRight
 	@ event command: waitmovement
@@ -430,14 +430,14 @@ EventScript_JP_081F1556: @ 0x081F1556
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_YoullTakeCyndaquil
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F15FC
-	goto EventScript_JP_081F1607
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_TakeYourTime
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_GiveCyndaquil
 	.byte 0x02
-.globl EventScript_JP_081F158A
-EventScript_JP_081F158A: @ 0x081F158A
+.globl LittlerootTown_ProfessorBirchsLab_EventScript_Totodile
+LittlerootTown_ProfessorBirchsLab_EventScript_Totodile: @ 0x081F158A
 	release
 	compare_var_to_value 0x40D3, 0x0006
-	goto_if 0x04, EventScript_JP_081F15F2
+	goto_if 0x04, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter
 	@ event command: applymovement
 	applymovement 0x0002, PetalburgCity_Ext_WalkInPlaceFasterRight
 	@ event command: waitmovement
@@ -446,16 +446,16 @@ EventScript_JP_081F158A: @ 0x081F158A
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_YoullTakeTotodile
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F15FC
-	goto EventScript_JP_081F16A8
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_TakeYourTime
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_GiveTotodile
 	.byte 0x02
-.globl EventScript_JP_081F15BE
-EventScript_JP_081F15BE: @ 0x081F15BE
+.globl LittlerootTown_ProfessorBirchsLab_EventScript_Chikorita
+LittlerootTown_ProfessorBirchsLab_EventScript_Chikorita: @ 0x081F15BE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	release
 	compare_var_to_value 0x40D3, 0x0006
-	goto_if 0x04, EventScript_JP_081F15F2
+	goto_if 0x04, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter
 	@ event command: applymovement
 	applymovement 0x0002, PetalburgCity_Ext_WalkInPlaceFasterRight
 	@ event command: waitmovement
@@ -464,212 +464,212 @@ EventScript_JP_081F15BE: @ 0x081F15BE
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_YoullTakeChikorita
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F15FC
-	goto EventScript_JP_081F1749
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_TakeYourTime
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_GiveChikorita
 	.byte 0x02
-EventScript_JP_081F15F2: @ 0x081F15F2
+LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter: @ 0x081F15F2
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_BetterLeaveOthersAlone
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081F15FC: @ 0x081F15FC
+LittlerootTown_ProfessorBirchsLab_EventScript_TakeYourTime: @ 0x081F15FC
 	erasemonpic
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_TakeYourTimeAllInvaluable
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081F1607: @ 0x081F1607
+LittlerootTown_ProfessorBirchsLab_EventScript_GiveCyndaquil: @ 0x081F1607
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferspeciesname 0x00, 0x009B
 	setvar 0x4001, 0x009B
 	givemon 0x009B, 0x05, 0x0000, 0x00000000, 0x00000000, 0x00
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F163C
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_SendCyndaquilToParty
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F1667
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_SendCyndaquilToPC
 	erasemonpic
 	goto 0x0824423B
 	.byte 0x02
-EventScript_JP_081F163C: @ 0x081F163C
+LittlerootTown_ProfessorBirchsLab_EventScript_SendCyndaquilToParty: @ 0x081F163C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	call EventScript_JP_081F17EA
+	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter
 	@ event command: removeobject
 	removeobject 0x0004
 	loadword 0x00, gText_NicknameThisPokemon
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F1698
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedCyndaquil
 	call 0x082441B5
 	call 0x08243460
-	goto EventScript_JP_081F1698
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedCyndaquil
 	.byte 0x02
-EventScript_JP_081F1667: @ 0x081F1667
+LittlerootTown_ProfessorBirchsLab_EventScript_SendCyndaquilToPC: @ 0x081F1667
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	call EventScript_JP_081F17EA
+	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter
 	@ event command: removeobject
 	removeobject 0x0004
 	loadword 0x00, gText_NicknameThisPokemon
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F168D
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_CyndaquilTransferredToPC
 	call 0x082441C1
-	goto EventScript_JP_081F168D
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_CyndaquilTransferredToPC
 	.byte 0x02
-EventScript_JP_081F168D: @ 0x081F168D
+LittlerootTown_ProfessorBirchsLab_EventScript_CyndaquilTransferredToPC: @ 0x081F168D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	call 0x082441CA
-	goto EventScript_JP_081F1698
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedCyndaquil
 	.byte 0x02
-EventScript_JP_081F1698: @ 0x081F1698
+LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedCyndaquil: @ 0x081F1698
 	erasemonpic
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting
 	callstd 0x04
 	setvar 0x40D3, 0x0006
 	releaseall
 	end
-EventScript_JP_081F16A8: @ 0x081F16A8
+LittlerootTown_ProfessorBirchsLab_EventScript_GiveTotodile: @ 0x081F16A8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferspeciesname 0x00, 0x009E
 	setvar 0x4001, 0x009E
 	givemon 0x009E, 0x05, 0x0000, 0x00000000, 0x00000000, 0x00
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F16DD
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_SendTotodileToParty
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F1708
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_SendTotodileToPC
 	erasemonpic
 	goto 0x0824423B
 	.byte 0x02
-EventScript_JP_081F16DD: @ 0x081F16DD
+LittlerootTown_ProfessorBirchsLab_EventScript_SendTotodileToParty: @ 0x081F16DD
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	call EventScript_JP_081F17EA
+	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter
 	@ event command: removeobject
 	removeobject 0x0005
 	loadword 0x00, gText_NicknameThisPokemon
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F1739
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedTotodile
 	call 0x082441B5
 	call 0x08243460
-	goto EventScript_JP_081F1739
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedTotodile
 	.byte 0x02
-EventScript_JP_081F1708: @ 0x081F1708
+LittlerootTown_ProfessorBirchsLab_EventScript_SendTotodileToPC: @ 0x081F1708
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	call EventScript_JP_081F17EA
+	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter
 	@ event command: removeobject
 	removeobject 0x0005
 	loadword 0x00, gText_NicknameThisPokemon
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F172E
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_TotodileTransferredToPC
 	call 0x082441C1
-	goto EventScript_JP_081F172E
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_TotodileTransferredToPC
 	.byte 0x02
-EventScript_JP_081F172E: @ 0x081F172E
+LittlerootTown_ProfessorBirchsLab_EventScript_TotodileTransferredToPC: @ 0x081F172E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	call 0x082441CA
-	goto EventScript_JP_081F1739
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedTotodile
 	.byte 0x02
-EventScript_JP_081F1739: @ 0x081F1739
+LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedTotodile: @ 0x081F1739
 	erasemonpic
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting
 	callstd 0x04
 	setvar 0x40D3, 0x0006
 	releaseall
 	end
-EventScript_JP_081F1749: @ 0x081F1749
+LittlerootTown_ProfessorBirchsLab_EventScript_GiveChikorita: @ 0x081F1749
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferspeciesname 0x00, 0x0098
 	setvar 0x4001, 0x0098
 	givemon 0x0098, 0x05, 0x0000, 0x00000000, 0x00000000, 0x00
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F177E
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_SendChikoritaToParty
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F17A9
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_SendChikoritaToPC
 	erasemonpic
 	goto 0x0824423B
 	.byte 0x02
-EventScript_JP_081F177E: @ 0x081F177E
+LittlerootTown_ProfessorBirchsLab_EventScript_SendChikoritaToParty: @ 0x081F177E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	call EventScript_JP_081F17EA
+	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter
 	@ event command: removeobject
 	removeobject 0x0006
 	loadword 0x00, gText_NicknameThisPokemon
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F17DA
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedChikorita
 	call 0x082441B5
 	call 0x08243460
-	goto EventScript_JP_081F17DA
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedChikorita
 	.byte 0x02
-EventScript_JP_081F17A9: @ 0x081F17A9
+LittlerootTown_ProfessorBirchsLab_EventScript_SendChikoritaToPC: @ 0x081F17A9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	call EventScript_JP_081F17EA
+	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter
 	@ event command: removeobject
 	removeobject 0x0006
 	loadword 0x00, gText_NicknameThisPokemon
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F17CF
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_ChikoritaTransferredToPC
 	call 0x082441C1
-	goto EventScript_JP_081F17CF
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ChikoritaTransferredToPC
 	.byte 0x02
-EventScript_JP_081F17CF: @ 0x081F17CF
+LittlerootTown_ProfessorBirchsLab_EventScript_ChikoritaTransferredToPC: @ 0x081F17CF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	call 0x082441CA
-	goto EventScript_JP_081F17DA
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedChikorita
 	.byte 0x02
-EventScript_JP_081F17DA: @ 0x081F17DA
+LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedChikorita: @ 0x081F17DA
 	erasemonpic
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting
 	callstd 0x04
 	setvar 0x40D3, 0x0006
 	releaseall
 	end
-EventScript_JP_081F17EA: @ 0x081F17EA
+LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter: @ 0x081F17EA
 	playfanfare 0x0172
 	message gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_ReceivedJohtoStarter
 	waitmessage
 	waitfanfare
 	return
-.globl EventScript_JP_081F17F5
-EventScript_JP_081F17F5: @ 0x081F17F5
+.globl LittlerootTown_ProfessorBirchsLab_EventScript_Birch
+LittlerootTown_ProfessorBirchsLab_EventScript_Birch: @ 0x081F17F5
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	compare_var_to_value 0x40D3, 0x0005
-	goto_if 0x01, EventScript_JP_081F1825
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_CanHaveAnyOneOfRarePokemon
 	compare_var_to_value 0x40D3, 0x0002
-	goto_if 0x01, EventScript_JP_081F182F
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_GrassyPatchWaiting
 	checkflag 0x012F
-	goto_if 0x00, EventScript_JP_081F1839
+	goto_if 0x00, LittlerootTown_ProfessorBirchsLab_EventScript_TryRatePokedexOrRegister
 	checkflag 0x0119
-	goto_if 0x00, EventScript_JP_081F186D
-	goto EventScript_JP_081F1839
+	goto_if 0x00, EventScript_RegisterProfBirch
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_TryRatePokedexOrRegister
 	.byte 0x02
-EventScript_JP_081F1825: @ 0x081F1825
+LittlerootTown_ProfessorBirchsLab_EventScript_CanHaveAnyOneOfRarePokemon: @ 0x081F1825
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_CanHaveAnyOneOfRarePokemon
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F182F: @ 0x081F182F
+LittlerootTown_ProfessorBirchsLab_EventScript_GrassyPatchWaiting: @ 0x081F182F
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting2
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F1839: @ 0x081F1839
+LittlerootTown_ProfessorBirchsLab_EventScript_TryRatePokedexOrRegister: @ 0x081F1839
 	checkflag 0x0380
 	goto_if 0x00, 0x082431CD
 	compare_var_to_value 0x40D3, 0x0003
@@ -677,12 +677,12 @@ EventScript_JP_081F1839: @ 0x081F1839
 	compare_var_to_value 0x40D3, 0x0006
 	goto_if 0x04, 0x082431CD
 	compare_var_to_value 0x4084, 0x0005
-	goto_if 0x01, EventScript_JP_081F195F
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_PokemonAwait
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F186D: @ 0x081F186D
+EventScript_RegisterProfBirch: @ 0x081F186D
 	loadword 0x00, MatchCall_Text_BirchRegisterCall
 	callstd 0x04
 	closemessage
@@ -697,17 +697,17 @@ EventScript_JP_081F186D: @ 0x081F186D
 	setvar 0x40DA, 0x0002
 	release
 	end
-EventScript_JP_081F1893: @ 0x081F1893
+LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex: @ 0x081F1893
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex
 	callstd 0x04
-	call EventScript_JP_081F1947
+	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x0003, LittlerootTown_MaysHouse_2F_Movement_WalkDown_WalkInPlaceFastestLeft
+	applymovement 0x0003, LittlerootTown_ProfessorBirchsLab_Movement_RivalApproachPlayer
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -716,9 +716,9 @@ EventScript_JP_081F1893: @ 0x081F1893
 	waitmovement 0x0000
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_081F18ED
+	call_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_MayGivePokeBalls
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081F191A
+	call_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanGivePokeBalls
 	setvar 0x4084, 0x0005
 	setflag 0x0074
 	setvar 0x4051, 0x0001
@@ -726,31 +726,31 @@ EventScript_JP_081F1893: @ 0x081F1893
 	setvar 0x4050, 0x0003
 	releaseall
 	end
-EventScript_JP_081F18ED: @ 0x081F18ED
+LittlerootTown_ProfessorBirchsLab_EventScript_MayGivePokeBalls: @ 0x081F18ED
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0004
 	setorcopyvar 0x8001, 0x0005
 	callstd 0x00
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_081F1969
+	call_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_MayNoRoomForPokeBalls
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_CatchCutePokemonWithPokeBalls
 	callstd 0x04
 	setvar 0x800D, 0x0000
 	return
-EventScript_JP_081F191A: @ 0x081F191A
+LittlerootTown_ProfessorBirchsLab_EventScript_BrendanGivePokeBalls: @ 0x081F191A
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0004
 	setorcopyvar 0x8001, 0x0005
 	callstd 0x00
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_081F1972
+	call_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanNoRoomForPokeBalls
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_CatchCoolPokemonWithPokeBalls
 	callstd 0x04
 	setvar 0x800D, 0x0001
 	return
-EventScript_JP_081F1947: @ 0x081F1947
+LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex: @ 0x081F1947
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	playfanfare 0x0172
@@ -762,114 +762,114 @@ EventScript_JP_081F1947: @ 0x081F1947
 	setflag 0x08E4
 	setvar 0x40CD, 0x0001
 	return
-EventScript_JP_081F195F: @ 0x081F195F
+LittlerootTown_ProfessorBirchsLab_EventScript_PokemonAwait: @ 0x081F195F
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F1969: @ 0x081F1969
+LittlerootTown_ProfessorBirchsLab_EventScript_MayNoRoomForPokeBalls: @ 0x081F1969
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_OhYourBagsFull
 	callstd 0x04
 	return
-EventScript_JP_081F1972: @ 0x081F1972
+LittlerootTown_ProfessorBirchsLab_EventScript_BrendanNoRoomForPokeBalls: @ 0x081F1972
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_HeyYourBagsFull
 	callstd 0x04
 	return
-LittlerootTown_MaysHouse_2F_Movement_WalkDown_WalkInPlaceFastestLeft: @ 0x081F197B
+LittlerootTown_ProfessorBirchsLab_Movement_RivalApproachPlayer: @ 0x081F197B
 	@ object movement sequence
 	walk_down
 	walk_in_place_fastest_left
 	step_end
-.globl EventScript_JP_081F197E
-EventScript_JP_081F197E: @ 0x081F197E
+.globl LittlerootTown_ProfessorBirchsLab_EventScript_Machine
+LittlerootTown_ProfessorBirchsLab_EventScript_Machine: @ 0x081F197E
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_SeriousLookingMachine
 	callstd 0x03
 	end
-.globl EventScript_JP_081F1987
-EventScript_JP_081F1987: @ 0x081F1987
+.globl LittlerootTown_ProfessorBirchsLab_EventScript_Rival
+LittlerootTown_ProfessorBirchsLab_EventScript_Rival: @ 0x081F1987
 	lock
 	faceplayer
 	compare_var_to_value 0x40D3, 0x0005
-	goto_if 0x01, EventScript_JP_081F19D5
+	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_RivalFuturePlans
 	compare_var_to_value 0x40D3, 0x0006
-	goto_if 0x04, EventScript_JP_081F1A00
+	goto_if 0x04, LittlerootTown_ProfessorBirchsLab_EventScript_RivalHaveYouGoneToBattleFrontier
 	compare_var_to_value 0x40D3, 0x0002
-	goto_if 0x04, EventScript_JP_081F1A2B
+	goto_if 0x04, LittlerootTown_ProfessorBirchsLab_EventScript_RivalTakeBreakFromFieldwork
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_081F19C3
+	call_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_MayWhereShouldIGoNext
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081F19CC
+	call_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanWhereShouldIGoNext
 	release
 	end
-EventScript_JP_081F19C3: @ 0x081F19C3
+LittlerootTown_ProfessorBirchsLab_EventScript_MayWhereShouldIGoNext: @ 0x081F19C3
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext
 	callstd 0x04
 	return
-EventScript_JP_081F19CC: @ 0x081F19CC
+LittlerootTown_ProfessorBirchsLab_EventScript_BrendanWhereShouldIGoNext: @ 0x081F19CC
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_BrendanWhereShouldIGoNext
 	callstd 0x04
 	return
-EventScript_JP_081F19D5: @ 0x081F19D5
+LittlerootTown_ProfessorBirchsLab_EventScript_RivalFuturePlans: @ 0x081F19D5
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_081F19EE
+	call_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_MayWhatNextImStayingHere
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081F19F7
+	call_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanPreferCollectingSlowly
 	release
 	end
-EventScript_JP_081F19EE: @ 0x081F19EE
+LittlerootTown_ProfessorBirchsLab_EventScript_MayWhatNextImStayingHere: @ 0x081F19EE
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_BirchInLab
 	callstd 0x04
 	return
-EventScript_JP_081F19F7: @ 0x081F19F7
+LittlerootTown_ProfessorBirchsLab_EventScript_BrendanPreferCollectingSlowly: @ 0x081F19F7
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_BrendanPreferCollectingSlowly
 	callstd 0x04
 	return
-EventScript_JP_081F1A00: @ 0x081F1A00
+LittlerootTown_ProfessorBirchsLab_EventScript_RivalHaveYouGoneToBattleFrontier: @ 0x081F1A00
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_081F1A19
+	call_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_MayHaveYouGoneToBattleFrontier
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081F1A22
+	call_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanHaveYouGoneToBattleFrontier
 	release
 	end
-EventScript_JP_081F1A19: @ 0x081F1A19
+LittlerootTown_ProfessorBirchsLab_EventScript_MayHaveYouGoneToBattleFrontier: @ 0x081F1A19
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_MayHaveYouGoneToBattleFrontier
 	callstd 0x04
 	return
-EventScript_JP_081F1A22: @ 0x081F1A22
+LittlerootTown_ProfessorBirchsLab_EventScript_BrendanHaveYouGoneToBattleFrontier: @ 0x081F1A22
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_BrendanHaveYouGoneToBattleFrontier
 	callstd 0x04
 	return
-EventScript_JP_081F1A2B: @ 0x081F1A2B
+LittlerootTown_ProfessorBirchsLab_EventScript_RivalTakeBreakFromFieldwork: @ 0x081F1A2B
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_081F1A44
+	call_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_MayTakeBreakFromFieldwork
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081F1A4D
+	call_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanTakeBreakFromFieldwork
 	release
 	end
-EventScript_JP_081F1A44: @ 0x081F1A44
+LittlerootTown_ProfessorBirchsLab_EventScript_MayTakeBreakFromFieldwork: @ 0x081F1A44
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_MayTakeBreakFromFieldwork
 	callstd 0x04
 	return
-EventScript_JP_081F1A4D: @ 0x081F1A4D
+LittlerootTown_ProfessorBirchsLab_EventScript_BrendanTakeBreakFromFieldwork: @ 0x081F1A4D
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_BrendanTakeBreakFromFieldwork
 	callstd 0x04
 	return
-.globl EventScript_JP_081F1A56
-EventScript_JP_081F1A56: @ 0x081F1A56
+.globl LittlerootTown_ProfessorBirchsLab_EventScript_PC
+LittlerootTown_ProfessorBirchsLab_EventScript_PC: @ 0x081F1A56
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_PCUsedForResearch
 	callstd 0x03
 	end
-.globl EventScript_JP_081F1A5F
-EventScript_JP_081F1A5F: @ 0x081F1A5F
+.globl LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf
+LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf: @ 0x081F1A5F
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_CrammedWithBooksOnPokemon
 	callstd 0x03
 	end
-.globl EventScript_JP_081F1A68
-EventScript_JP_081F1A68: @ 0x081F1A68
+.globl LittlerootTown_ProfessorBirchsLab_EventScript_Book
+LittlerootTown_ProfessorBirchsLab_EventScript_Book: @ 0x081F1A68
 	loadword 0x00, gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_BookTooHardToRead
 	callstd 0x03
 	end

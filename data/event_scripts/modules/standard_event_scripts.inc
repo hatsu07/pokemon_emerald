@@ -1344,7 +1344,7 @@ EventScriptData_JP_082431C0:
 	lock
 	faceplayer
 	checkflag 0x0119
-	goto_if 0x00, EventScript_JP_081F186D
+	goto_if 0x00, EventScript_RegisterProfBirch
 	@ ANALYSIS: PROVEN_CROSS_BOUNDARY_EVENT addr=0x082431D8
 	loadword 0x00, gBirchDexRatingText_AreYouCurious
 	@ ANALYSIS: PROVEN_UNREFERENCED_EVENT_CFG addr=0x082431DE size=0x29 commands=15 hard_stops=3
