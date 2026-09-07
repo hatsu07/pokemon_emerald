@@ -7104,7 +7104,7 @@ Route111_WinstrateFamilysHouse_MapEvents: @ 0x0850C330
 	semantic_map_events 4, 2, 0, 0, Route111_WinstrateFamilysHouse_ObjectEvents, Route111_WinstrateFamilysHouse_WarpEvents, 0, 0
 Route111_OldLadysRestStop_ObjectEvents: @ 0x0850C344
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x16, 0x00, 6, 3, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_08211DF7, 0x0000
+	semantic_object_event 0x01, 0x16, 0x00, 6, 3, 0x03, 0x09, 0, 0, 0x0000, 0x0000, Route111_OldLadysRestStop_EventScript_OldLady, 0x0000
 Route111_OldLadysRestStop_WarpEvents: @ 0x0850C35C
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x02, MAP_NUM_ROUTE111, MAP_GROUP_ROUTE111
