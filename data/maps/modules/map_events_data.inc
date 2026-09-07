@@ -3971,13 +3971,13 @@ LavaridgeTown_Mart_MapEvents: @ 0x085068CC
 	semantic_map_events 3, 2, 0, 0, LavaridgeTown_Mart_ObjectEvents, LavaridgeTown_Mart_WarpEvents, 0, 0
 LavaridgeTown_PokemonCenter_1F_ObjectEvents: @ 0x085068E0
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F4F99, 0x0000
+	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LavaridgeTown_PokemonCenter_1F_EventScript_Nurse, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x23, 0x00, 11, 8, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_081F4FA7, 0x0000
+	semantic_object_event 0x02, 0x23, 0x00, 11, 8, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LavaridgeTown_PokemonCenter_1F_EventScript_Youngster, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x18, 0x00, 10, 6, 0x00, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081F4FB0, 0x0000
+	semantic_object_event 0x03, 0x18, 0x00, 10, 6, 0x00, 0x09, 0, 0, 0x0000, 0x0000, LavaridgeTown_PokemonCenter_1F_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x30, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F4FB9, 0x0000
+	semantic_object_event 0x04, 0x30, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, LavaridgeTown_PokemonCenter_1F_EventScript_Gentleman, 0x0000
 LavaridgeTown_PokemonCenter_1F_WarpEvents: @ 0x08506940
 	@ WarpEvent 0
 	semantic_warp_event 7, 8, 0x03, 0x03, MAP_NUM_LAVARIDGE_TOWN, MAP_GROUP_LAVARIDGE_TOWN
@@ -4011,13 +4011,13 @@ LavaridgeTown_PokemonCenter_2F_MapEvents: @ 0x085069EC
 	semantic_map_events 4, 3, 0, 0, LavaridgeTown_PokemonCenter_2F_ObjectEvents, LavaridgeTown_PokemonCenter_2F_WarpEvents, 0, 0
 FallarborTown_Mart_ObjectEvents: @ 0x08506A00
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x53, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F5099, 0x0000
+	semantic_object_event 0x01, 0x53, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, FallarborTown_Mart_EventScript_Clerk, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x14, 0x00, 5, 3, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081F50CC, 0x0000
+	semantic_object_event 0x02, 0x14, 0x00, 5, 3, 0x03, 0x02, 1, 1, 0x0000, 0x0000, FallarborTown_Mart_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x19, 0x00, 9, 6, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F50D5, 0x0000
+	semantic_object_event 0x03, 0x19, 0x00, 9, 6, 0x03, 0x08, 0, 0, 0x0000, 0x0000, FallarborTown_Mart_EventScript_PokefanM, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0xCB, 0x00, 2, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_081F50DE, 0x0000
+	semantic_object_event 0x04, 0xCB, 0x00, 2, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, FallarborTown_Mart_EventScript_Skitty, 0x0000
 	@ ObjectEventTemplate 4
 	semantic_object_event 0x05, 0x0A, 0x00, 7, 2, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_082769D2, 0x0000
 FallarborTown_Mart_WarpEvents: @ 0x08506A78
@@ -4030,15 +4030,15 @@ FallarborTown_Mart_MapEvents: @ 0x08506A88
 	semantic_map_events 5, 2, 0, 0, FallarborTown_Mart_ObjectEvents, FallarborTown_Mart_WarpEvents, 0, 0
 FallarborTown_BattleTentLobby_ObjectEvents: @ 0x08506A9C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x2C, 0x00, 6, 5, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_081F5320, 0x0000
+	semantic_object_event 0x01, 0x2C, 0x00, 6, 5, 0x03, 0x08, 1, 1, 0x0000, 0x0000, FallarborTown_BattleTentLobby_EventScript_Attendant, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x37, 0x00, 1, 5, 0x03, 0x05, 1, 1, 0x0000, 0x0000, EventScript_JP_081F552C, 0x0000
+	semantic_object_event 0x02, 0x37, 0x00, 1, 5, 0x03, 0x05, 1, 1, 0x0000, 0x0000, FallarborTown_BattleTentLobby_EventScript_Hiker, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x0B, 0x00, 12, 6, 0x03, 0x03, 1, 1, 0x0000, 0x0000, EventScript_JP_081F5535, 0x0000
+	semantic_object_event 0x03, 0x0B, 0x00, 12, 6, 0x03, 0x03, 1, 1, 0x0000, 0x0000, FallarborTown_BattleTentLobby_EventScript_LittleBoy, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x2F, 0x00, 10, 9, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_081F553E, 0x0000
+	semantic_object_event 0x04, 0x2F, 0x00, 10, 9, 0x03, 0x08, 1, 1, 0x0000, 0x0000, FallarborTown_BattleTentLobby_EventScript_Lass, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0xDB, 0x00, 0, 7, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_081F5547, 0x02FF
+	semantic_object_event 0x05, 0xDB, 0x00, 0, 7, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, FallarborTown_BattleTentLobby_EventScript_Scott, 0x02FF
 FallarborTown_BattleTentLobby_WarpEvents: @ 0x08506B14
 	@ WarpEvent 0
 	semantic_warp_event 6, 9, 0x00, 0x01, MAP_NUM_FALLARBOR_TOWN, MAP_GROUP_FALLARBOR_TOWN
@@ -4046,7 +4046,7 @@ FallarborTown_BattleTentLobby_WarpEvents: @ 0x08506B14
 	semantic_warp_event 7, 9, 0x00, 0x01, MAP_NUM_FALLARBOR_TOWN, MAP_GROUP_FALLARBOR_TOWN
 FallarborTown_BattleTentLobby_BgEvents: @ 0x08506B24
 	@ BgEvent 0
-	semantic_bg_script_event 4, 5, 0x00, 0x00, EventScript_JP_081F556E
+	semantic_bg_script_event 4, 5, 0x00, 0x00, FallarborTown_BattleTentLobby_EventScript_RulesBoard
 FallarborTown_BattleTentLobby_MapEvents: @ 0x08506B30
 	@ struct MapEvents
 	semantic_map_events 5, 2, 0, 1, FallarborTown_BattleTentLobby_ObjectEvents, FallarborTown_BattleTentLobby_WarpEvents, 0, FallarborTown_BattleTentLobby_BgEvents
@@ -4068,13 +4068,13 @@ FallarborTown_BattleTentBattleRoom_MapEvents: @ 0x08506BB8
 	semantic_map_events 3, 0, 0, 0, FallarborTown_BattleTentBattleRoom_ObjectEvents, 0, 0, 0
 FallarborTown_PokemonCenter_1F_ObjectEvents: @ 0x08506BCC
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F5C62, 0x0000
+	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, FallarborTown_PokemonCenter_1F_EventScript_Nurse, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x0E, 0x00, 10, 6, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F5C70, 0x0000
+	semantic_object_event 0x02, 0x0E, 0x00, 10, 6, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, FallarborTown_PokemonCenter_1F_EventScript_Girl, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x15, 0x00, 2, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F5C79, 0x0000
+	semantic_object_event 0x03, 0x15, 0x00, 2, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, FallarborTown_PokemonCenter_1F_EventScript_ExpertM, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x14, 0x00, 10, 2, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_081F5C82, 0x0367
+	semantic_object_event 0x04, 0x14, 0x00, 10, 2, 0x03, 0x07, 0, 0, 0x0000, 0x0000, FallarborTown_PokemonCenter_1F_EventScript_Lanette, 0x0367
 FallarborTown_PokemonCenter_1F_WarpEvents: @ 0x08506C2C
 	@ WarpEvent 0
 	semantic_warp_event 7, 8, 0x03, 0x02, MAP_NUM_FALLARBOR_TOWN, MAP_GROUP_FALLARBOR_TOWN
@@ -4106,9 +4106,9 @@ FallarborTown_PokemonCenter_2F_MapEvents: @ 0x08506CD0
 	semantic_map_events 4, 3, 0, 0, FallarborTown_PokemonCenter_2F_ObjectEvents, FallarborTown_PokemonCenter_2F_WarpEvents, 0, 0
 FallarborTown_CozmosHouse_ObjectEvents: @ 0x08506CE4
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x2E, 0x00, 6, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081F5E79, 0x03A0
+	semantic_object_event 0x01, 0x2E, 0x00, 6, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, FallarborTown_CozmosHouse_EventScript_ProfCozmo, 0x03A0
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x14, 0x00, 5, 6, 0x03, 0x05, 1, 0, 0x0000, 0x0000, EventScript_JP_081F5F22, 0x0000
+	semantic_object_event 0x02, 0x14, 0x00, 5, 6, 0x03, 0x05, 1, 0, 0x0000, 0x0000, FallarborTown_CozmosHouse_EventScript_CozmosWife, 0x0000
 FallarborTown_CozmosHouse_WarpEvents: @ 0x08506D14
 	@ WarpEvent 0
 	semantic_warp_event 3, 8, 0x00, 0x03, MAP_NUM_FALLARBOR_TOWN, MAP_GROUP_FALLARBOR_TOWN
@@ -4119,7 +4119,7 @@ FallarborTown_CozmosHouse_MapEvents: @ 0x08506D24
 	semantic_map_events 2, 2, 0, 0, FallarborTown_CozmosHouse_ObjectEvents, FallarborTown_CozmosHouse_WarpEvents, 0, 0
 FallarborTown_MoveRelearnersHouse_ObjectEvents: @ 0x08506D38
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x11, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F6156, 0x0000
+	semantic_object_event 0x01, 0x11, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, FallarborTown_MoveRelearnersHouse_EventScript_MoveRelearner, 0x0000
 FallarborTown_MoveRelearnersHouse_WarpEvents: @ 0x08506D50
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x04, MAP_NUM_FALLARBOR_TOWN, MAP_GROUP_FALLARBOR_TOWN
@@ -4130,7 +4130,7 @@ FallarborTown_MoveRelearnersHouse_MapEvents: @ 0x08506D60
 	semantic_map_events 1, 2, 0, 0, FallarborTown_MoveRelearnersHouse_ObjectEvents, FallarborTown_MoveRelearnersHouse_WarpEvents, 0, 0
 VerdanturfTown_BattleTentLobby_ObjectEvents: @ 0x08506D74
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x15, 0x00, 6, 5, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_081F6508, 0x0000
+	semantic_object_event 0x01, 0x15, 0x00, 6, 5, 0x03, 0x08, 1, 1, 0x0000, 0x0000, VerdanturfTown_BattleTentLobby_EventScript_Attendant, 0x0000
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x08, 0x00, 0, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081F6710, 0x0000
 	@ ObjectEventTemplate 2

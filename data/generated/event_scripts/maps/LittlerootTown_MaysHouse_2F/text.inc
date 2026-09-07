@@ -2338,26 +2338,26 @@ LavaridgeTown_PokemonCenter_1F_OnTransition: @ 0x081F4F90
 	setrespawn 0x0010
 	call 0x08242978
 	end
-.globl EventScript_JP_081F4F99
-EventScript_JP_081F4F99: @ 0x081F4F99
+.globl LavaridgeTown_PokemonCenter_1F_EventScript_Nurse
+LavaridgeTown_PokemonCenter_1F_EventScript_Nurse: @ 0x081F4F99
 	setvar 0x800B, 0x0001
 	call 0x082429B8
 	waitmessage
 	waitbuttonpress
 	release
 	end
-.globl EventScript_JP_081F4FA7
-EventScript_JP_081F4FA7: @ 0x081F4FA7
+.globl LavaridgeTown_PokemonCenter_1F_EventScript_Youngster
+LavaridgeTown_PokemonCenter_1F_EventScript_Youngster: @ 0x081F4FA7
 	loadword 0x00, EventText_JP_081F4FF9
 	callstd 0x02
 	end
-.globl EventScript_JP_081F4FB0
-EventScript_JP_081F4FB0: @ 0x081F4FB0
+.globl LavaridgeTown_PokemonCenter_1F_EventScript_Woman
+LavaridgeTown_PokemonCenter_1F_EventScript_Woman: @ 0x081F4FB0
 	loadword 0x00, EventText_JP_081F4FC2
 	callstd 0x02
 	end
-.globl EventScript_JP_081F4FB9
-EventScript_JP_081F4FB9: @ 0x081F4FB9
+.globl LavaridgeTown_PokemonCenter_1F_EventScript_Gentleman
+LavaridgeTown_PokemonCenter_1F_EventScript_Gentleman: @ 0x081F4FB9
 	loadword 0x00, EventText_JP_081F502B
 	callstd 0x02
 	end
@@ -2370,8 +2370,8 @@ EventText_JP_081F502B: @ 0x081F502B
 	.byte 0x02, 0x39, 0x69, 0x24, 0x08, 0x04, 0x6A, 0x68, 0x24, 0x08, 0x01, 0xBC, 0x68, 0x24, 0x08, 0x03
 	.byte 0xCD, 0x67, 0x24, 0x08, 0x00, 0x04, 0xB2, 0x6B, 0x24, 0x08, 0x02, 0x04, 0xAD, 0x6D, 0x24, 0x08
 	.byte 0x02, 0x04, 0xD6, 0x6E, 0x24, 0x08, 0x02, 0x00
-.globl EventScript_JP_081F5099
-EventScript_JP_081F5099: @ 0x081F5099
+.globl FallarborTown_Mart_EventScript_Clerk
+FallarborTown_Mart_EventScript_Clerk: @ 0x081F5099
 	lock
 	faceplayer
 	message FieldScriptText_24390F
@@ -2383,18 +2383,18 @@ EventScript_JP_081F5099: @ 0x081F5099
 	end
 	.byte 0x03, 0x00, 0x16, 0x00, 0x0E, 0x00, 0x12, 0x00, 0x55, 0x00, 0x53, 0x00, 0x4F, 0x00, 0x4D, 0x00
 	.byte 0x4B, 0x00, 0x4C, 0x00, 0x4A, 0x00, 0x49, 0x00, 0x00, 0x00, 0x6C, 0x02
-.globl EventScript_JP_081F50CC
-EventScript_JP_081F50CC: @ 0x081F50CC
+.globl FallarborTown_Mart_EventScript_Woman
+FallarborTown_Mart_EventScript_Woman: @ 0x081F50CC
 	loadword 0x00, EventText_JP_081F50F1
 	callstd 0x02
 	end
-.globl EventScript_JP_081F50D5
-EventScript_JP_081F50D5: @ 0x081F50D5
+.globl FallarborTown_Mart_EventScript_PokefanM
+FallarborTown_Mart_EventScript_PokefanM: @ 0x081F50D5
 	loadword 0x00, EventText_JP_081F5152
 	callstd 0x02
 	end
-.globl EventScript_JP_081F50DE
-EventScript_JP_081F50DE: @ 0x081F50DE
+.globl FallarborTown_Mart_EventScript_Skitty
+FallarborTown_Mart_EventScript_Skitty: @ 0x081F50DE
 	lock
 	faceplayer
 	waitse
@@ -2420,33 +2420,33 @@ gMapScriptDispatch_FallarborTown_BattleTentLobby_OnFrame_OnWarpIntoMap: @ 0x081F
 gMapScriptConditionTable_FallarborTown_BattleTentLobby_OnWarpIntoMap: @ 0x081F5190
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_081F519A
+	.4byte FallarborTown_BattleTentLobby_EventScript_TurnPlayerNorth
 	.2byte 0
-EventScript_JP_081F519A: @ 0x081F519A
+FallarborTown_BattleTentLobby_EventScript_TurnPlayerNorth: @ 0x081F519A
 	setvar 0x4001, 0x0001
 	turnobject 0x00FF, 0x02
 	end
 gMapScriptConditionTable_FallarborTown_BattleTentLobby_OnFrame: @ 0x081F51A4
 	@ conditional map script table
 	.2byte 0x4000, 0x0000
-	.4byte EventScript_JP_081F51CE
+	.4byte FallarborTown_BattleTentLobby_EventScript_GetChallengeStatus
 	.2byte 0x4000, 0x0001
-	.4byte EventScript_JP_081F51D7
+	.4byte FallarborTown_BattleTentLobby_EventScript_QuitWithoutSaving
 	.2byte 0x4000, 0x0002
-	.4byte EventScript_JP_081F52EC
+	.4byte FallarborTown_BattleTentLobby_EventScript_ResumeChallenge
 	.2byte 0x4000, 0x0003
-	.4byte EventScript_JP_081F520C
+	.4byte FallarborTown_BattleTentLobby_EventScript_WonChallenge
 	.2byte 0x4000, 0x0004
-	.4byte EventScript_JP_081F52B2
+	.4byte FallarborTown_BattleTentLobby_EventScript_LostChallenge
 	.2byte 0
-EventScript_JP_081F51CE: @ 0x081F51CE
+FallarborTown_BattleTentLobby_EventScript_GetChallengeStatus: @ 0x081F51CE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0000
 	@ event command: special
 	special CallFrontierUtilFunc
 	end
-EventScript_JP_081F51D7: @ 0x081F51D7
+FallarborTown_BattleTentLobby_EventScript_QuitWithoutSaving: @ 0x081F51D7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -2466,7 +2466,7 @@ EventScript_JP_081F51D7: @ 0x081F51D7
 	special CallFrontierUtilFunc
 	releaseall
 	end
-EventScript_JP_081F520C: @ 0x081F520C
+FallarborTown_BattleTentLobby_EventScript_WonChallenge: @ 0x081F520C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -2488,7 +2488,7 @@ EventScript_JP_081F520C: @ 0x081F520C
 	special CallFallarborTentFunction
 	playse 0x0037
 	waitse
-EventScript_JP_081F5246: @ 0x081F5246
+FallarborTown_BattleTentLobby_EventScript_GivePrize: @ 0x081F5246
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FallarborTown_BattleTentLobby_Text_PresentYouWithPrize
@@ -2498,7 +2498,7 @@ EventScript_JP_081F5246: @ 0x081F5246
 	special CallFallarborTentFunction
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F5292
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_NoRoomForPrize
 	setvar 0x8004, 0x0002
 	setvar 0x8005, 0x0000
 	setvar 0x8006, 0x0000
@@ -2514,7 +2514,7 @@ EventScript_JP_081F5246: @ 0x081F5246
 	setvar 0x4000, 0x00FF
 	releaseall
 	end
-EventScript_JP_081F5292: @ 0x081F5292
+FallarborTown_BattleTentLobby_EventScript_NoRoomForPrize: @ 0x081F5292
 	loadword 0x00, BattleFrontier_BattleArenaLobby_Text_BagFullReturnForPrize_Copy_Battle
 	callstd 0x04
 	waitmessage
@@ -2522,15 +2522,15 @@ EventScript_JP_081F5292: @ 0x081F5292
 	setvar 0x4000, 0x00FF
 	releaseall
 	end
-EventScript_JP_081F52A3: @ 0x081F52A3
+FallarborTown_BattleTentLobby_EventScript_PrizeWaiting: @ 0x081F52A3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	loadword 0x00, FallarborTown_BattleTentLobby_Text_BeatThreeTrainers
 	callstd 0x04
-	goto EventScript_JP_081F5246
+	goto FallarborTown_BattleTentLobby_EventScript_GivePrize
 	.byte 0x02
-EventScript_JP_081F52B2: @ 0x081F52B2
+FallarborTown_BattleTentLobby_EventScript_LostChallenge: @ 0x081F52B2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -2553,7 +2553,7 @@ EventScript_JP_081F52B2: @ 0x081F52B2
 	setvar 0x4000, 0x00FF
 	releaseall
 	end
-EventScript_JP_081F52EC: @ 0x081F52EC
+FallarborTown_BattleTentLobby_EventScript_ResumeChallenge: @ 0x081F52EC
 	lockall
 	message FieldScriptText_274EED
 	waitmessage
@@ -2569,9 +2569,9 @@ EventScript_JP_081F52EC: @ 0x081F52EC
 	@ event command: special
 	special CallFrontierUtilFunc
 	setvar 0x4000, 0x00FF
-	goto EventScript_JP_081F545B
-.globl EventScript_JP_081F5320
-EventScript_JP_081F5320: @ 0x081F5320
+	goto FallarborTown_BattleTentLobby_EventScript_EnterChallenge
+.globl FallarborTown_BattleTentLobby_EventScript_Attendant
+FallarborTown_BattleTentLobby_EventScript_Attendant: @ 0x081F5320
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -2580,25 +2580,25 @@ EventScript_JP_081F5320: @ 0x081F5320
 	@ event command: special
 	special CallFallarborTentFunction
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x05, EventScript_JP_081F52A3
+	goto_if 0x05, FallarborTown_BattleTentLobby_EventScript_PrizeWaiting
 	@ event command: special
 	special SavePlayerParty
 	loadword 0x00, FallarborTown_BattleTentLobby_Text_WelcomeToBattleTent
 	callstd 0x04
-EventScript_JP_081F5340: @ 0x081F5340
+FallarborTown_BattleTentLobby_EventScript_AskEnterChallenge: @ 0x081F5340
 	message FallarborTown_BattleTentLobby_Text_TakeChallenge
 	waitmessage
 	multichoice 0x11, 0x06, 0x17, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F537C
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F5488
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_ExplainChallenge
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081F54E4
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_CancelChallenge
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081F54E4
-EventScript_JP_081F537C: @ 0x081F537C
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_CancelChallenge
+FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge: @ 0x081F537C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x40CF, 0x0003
@@ -2608,7 +2608,7 @@ EventScript_JP_081F537C: @ 0x081F537C
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x8004, 0x0001
-	goto_if 0x01, EventScript_JP_081F5495
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_NotEnoughValidMons
 	setvar 0x8004, 0x0002
 	setvar 0x8005, 0x0001
 	setvar 0x8006, 0x0002
@@ -2623,17 +2623,17 @@ EventScript_JP_081F537C: @ 0x081F537C
 	special ChoosePartyForBattleFrontier
 	waitstate
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F54E1
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_LoadPartyCancelChallenge
 	loadword 0x00, FallarborTown_BattleTentLobby_Text_SaveBeforeChallenge
 	callstd 0x05
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F54E1
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_LoadPartyCancelChallenge
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F5401
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_SaveBeforeChallenge
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081F54E1
-EventScript_JP_081F5401: @ 0x081F5401
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_LoadPartyCancelChallenge
+FallarborTown_BattleTentLobby_EventScript_SaveBeforeChallenge: @ 0x081F5401
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x4000, 0x0000
@@ -2661,8 +2661,8 @@ EventScript_JP_081F5401: @ 0x081F5401
 	call 0x082423E9
 	setvar 0x4000, 0x00FF
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F54CA
-EventScript_JP_081F545B: @ 0x081F545B
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_CancelChallengeSaveFailed
+FallarborTown_BattleTentLobby_EventScript_EnterChallenge: @ 0x081F545B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -2674,29 +2674,29 @@ EventScript_JP_081F545B: @ 0x081F545B
 	loadword 0x00, FallarborTown_BattleTentLobby_Text_GuideYouToBattleTent
 	callstd 0x04
 	closemessage
-	call EventScript_JP_081F54EE
+	call FallarborTown_BattleTentLobby_EventScript_WalkToDoor
 	@ event command: warp
 	warp MAP_ID_FALLARBOR_TOWN_BATTLE_TENT_CORRIDOR, 0xFF, 0x0002, 0x0007
 	.byte 0x16, 0x00, 0x40, 0x00, 0x00, 0x27, 0x02
-EventScript_JP_081F5488: @ 0x081F5488
+FallarborTown_BattleTentLobby_EventScript_ExplainChallenge: @ 0x081F5488
 	loadword 0x00, FallarborTown_BattleTentLobby_Text_ExplainFallarborTent
 	callstd 0x04
-	goto EventScript_JP_081F5340
-EventScript_JP_081F5495: @ 0x081F5495
+	goto FallarborTown_BattleTentLobby_EventScript_AskEnterChallenge
+FallarborTown_BattleTentLobby_EventScript_NotEnoughValidMons: @ 0x081F5495
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F54B0
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_NotEnoughValidMonsLv50
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F54BD
-EventScript_JP_081F54B0: @ 0x081F54B0
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_NotEnoughValidMonsLvOpen
+FallarborTown_BattleTentLobby_EventScript_NotEnoughValidMonsLv50: @ 0x081F54B0
 	loadword 0x00, FieldScriptText_274C84
 	callstd 0x04
-	goto EventScript_JP_081F54EC
-EventScript_JP_081F54BD: @ 0x081F54BD
+	goto FallarborTown_BattleTentLobby_EventScript_EndCancelChallenge
+FallarborTown_BattleTentLobby_EventScript_NotEnoughValidMonsLvOpen: @ 0x081F54BD
 	loadword 0x00, FallarborTown_BattleTentLobby_Text_NotEnoughValidMonsLvOpen
 	callstd 0x04
-	goto EventScript_JP_081F54EC
-EventScript_JP_081F54CA: @ 0x081F54CA
+	goto FallarborTown_BattleTentLobby_EventScript_EndCancelChallenge
+FallarborTown_BattleTentLobby_EventScript_CancelChallengeSaveFailed: @ 0x081F54CA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0002
@@ -2704,158 +2704,158 @@ EventScript_JP_081F54CA: @ 0x081F54CA
 	setvar 0x8006, 0x0000
 	@ event command: special
 	special CallFrontierUtilFunc
-	goto EventScript_JP_081F54E4
-EventScript_JP_081F54E1: @ 0x081F54E1
+	goto FallarborTown_BattleTentLobby_EventScript_CancelChallenge
+FallarborTown_BattleTentLobby_EventScript_LoadPartyCancelChallenge: @ 0x081F54E1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special LoadPlayerParty
-EventScript_JP_081F54E4: @ 0x081F54E4
+FallarborTown_BattleTentLobby_EventScript_CancelChallenge: @ 0x081F54E4
 	loadword 0x00, BattleFrontier_BattleArenaLobby_Text_AwaitAnotherChallenge_Copy_Rom_274A8B
 	callstd 0x04
-EventScript_JP_081F54EC: @ 0x081F54EC
+FallarborTown_BattleTentLobby_EventScript_EndCancelChallenge: @ 0x081F54EC
 	release
 	end
-EventScript_JP_081F54EE: @ 0x081F54EE
+FallarborTown_BattleTentLobby_EventScript_WalkToDoor: @ 0x081F54EE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0001, LittlerootTown_MaysHouse_2F_Movement_WalkUpX3_1
+	applymovement 0x0001, FallarborTown_BattleTentLobby_Movement_AttendantWalkToDoor
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkUpX3_2
+	applymovement 0x00FF, FallarborTown_BattleTentLobby_Movement_PlayerWalkToDoor
 	@ event command: waitmovement
 	waitmovement 0x0000
 	opendoor 0x0006, 0x0001
 	waitdooranim
 	@ event command: applymovement
-	applymovement 0x0001, LittlerootTown_MaysHouse_2F_Movement_WalkUp_SetInvisible_1
+	applymovement 0x0001, FallarborTown_BattleTentLobby_Movement_AttendantEnterDoor
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkUpX2_SetInvisible_1
+	applymovement 0x00FF, FallarborTown_BattleTentLobby_Movement_PlayerEnterDoor
 	@ event command: waitmovement
 	waitmovement 0x0000
 	closedoor 0x0006, 0x0001
 	waitdooranim
 	return
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX3_1: @ 0x081F551D
+FallarborTown_BattleTentLobby_Movement_AttendantWalkToDoor: @ 0x081F551D
 	@ object movement sequence
 	walk_up
 	walk_up
 	walk_up
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUp_SetInvisible_1: @ 0x081F5521
+FallarborTown_BattleTentLobby_Movement_AttendantEnterDoor: @ 0x081F5521
 	@ object movement sequence
 	walk_up
 	set_invisible
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX3_2: @ 0x081F5524
+FallarborTown_BattleTentLobby_Movement_PlayerWalkToDoor: @ 0x081F5524
 	@ object movement sequence
 	walk_up
 	walk_up
 	walk_up
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX2_SetInvisible_1: @ 0x081F5528
+FallarborTown_BattleTentLobby_Movement_PlayerEnterDoor: @ 0x081F5528
 	@ object movement sequence
 	walk_up
 	walk_up
 	set_invisible
 	step_end
-.globl EventScript_JP_081F552C
-EventScript_JP_081F552C: @ 0x081F552C
+.globl FallarborTown_BattleTentLobby_EventScript_Hiker
+FallarborTown_BattleTentLobby_EventScript_Hiker: @ 0x081F552C
 	loadword 0x00, EventText_JP_081F56C2
 	callstd 0x02
 	end
-.globl EventScript_JP_081F5535
-EventScript_JP_081F5535: @ 0x081F5535
+.globl FallarborTown_BattleTentLobby_EventScript_LittleBoy
+FallarborTown_BattleTentLobby_EventScript_LittleBoy: @ 0x081F5535
 	loadword 0x00, EventText_JP_081F5623
 	callstd 0x02
 	end
-.globl EventScript_JP_081F553E
-EventScript_JP_081F553E: @ 0x081F553E
+.globl FallarborTown_BattleTentLobby_EventScript_Lass
+FallarborTown_BattleTentLobby_EventScript_Lass: @ 0x081F553E
 	loadword 0x00, EventText_JP_081F5657
 	callstd 0x02
 	end
-.globl EventScript_JP_081F5547
-EventScript_JP_081F5547: @ 0x081F5547
+.globl FallarborTown_BattleTentLobby_EventScript_Scott
+FallarborTown_BattleTentLobby_EventScript_Scott: @ 0x081F5547
 	lock
 	faceplayer
 	checkflag 0x01CD
-	goto_if 0x01, EventScript_JP_081F5564
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_ScottAlreadySpokenTo
 	loadword 0x00, EventText_JP_081F5708
 	callstd 0x04
 	addvar 0x40D1, 0x0001
 	setflag 0x01CD
 	release
 	end
-EventScript_JP_081F5564: @ 0x081F5564
+FallarborTown_BattleTentLobby_EventScript_ScottAlreadySpokenTo: @ 0x081F5564
 	loadword 0x00, EventText_JP_081F57A2
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F556E
-EventScript_JP_081F556E: @ 0x081F556E
+.globl FallarborTown_BattleTentLobby_EventScript_RulesBoard
+FallarborTown_BattleTentLobby_EventScript_RulesBoard: @ 0x081F556E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	loadword 0x00, BattleFrontier_BattleArenaLobby_Text_RulesAreListed
 	callstd 0x04
-	goto EventScript_JP_081F557D
+	goto FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081F557D: @ 0x081F557D
+FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard: @ 0x081F557D
 	message BattleFrontier_BattleArenaLobby_Text_ReadWhichHeading
 	waitmessage
 	multichoice 0x11, 0x00, 0x70, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F55DB
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_RulesLevel
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F55E9
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_RulesBattle
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081F55F7
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_RulesMind
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_081F5605
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_RulesSkill
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_081F5613
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_RulesBody
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_081F5621
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_ExitRules
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081F5621
+	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_ExitRules
 	end
-EventScript_JP_081F55DB: @ 0x081F55DB
+FallarborTown_BattleTentLobby_EventScript_RulesLevel: @ 0x081F55DB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleTentLobby_Text_ExplainLevelRules
 	callstd 0x04
-	goto EventScript_JP_081F557D
+	goto FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081F55E9: @ 0x081F55E9
+FallarborTown_BattleTentLobby_EventScript_RulesBattle: @ 0x081F55E9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattleArenaLobby_Text_ExplainBattleRules
 	callstd 0x04
-	goto EventScript_JP_081F557D
+	goto FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081F55F7: @ 0x081F55F7
+FallarborTown_BattleTentLobby_EventScript_RulesMind: @ 0x081F55F7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattleArenaLobby_Text_ExplainMindRules
 	callstd 0x04
-	goto EventScript_JP_081F557D
+	goto FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081F5605: @ 0x081F5605
+FallarborTown_BattleTentLobby_EventScript_RulesSkill: @ 0x081F5605
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattleArenaLobby_Text_ExplainSkillRules
 	callstd 0x04
-	goto EventScript_JP_081F557D
+	goto FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081F5613: @ 0x081F5613
+FallarborTown_BattleTentLobby_EventScript_RulesBody: @ 0x081F5613
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_BattleArenaLobby_Text_ExplainBodyRules
 	callstd 0x04
-	goto EventScript_JP_081F557D
+	goto FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
-EventScript_JP_081F5621: @ 0x081F5621
+FallarborTown_BattleTentLobby_EventScript_ExitRules: @ 0x081F5621
 	releaseall
 	end
 EventText_JP_081F5623: @ 0x081F5623
@@ -2876,25 +2876,25 @@ gMapScriptDispatch_FallarborTown_BattleTentCorridor_OnFrame: @ 0x081F57D8
 gMapScriptConditionTable_FallarborTown_BattleTentCorridor_OnFrame: @ 0x081F57DE
 	@ conditional map script table
 	.2byte 0x4000, 0x0000
-	.4byte EventScript_JP_081F57E8
+	.4byte FallarborTown_BattleTentCorridor_EventScript_EnterCorridor
 	.2byte 0
-EventScript_JP_081F57E8: @ 0x081F57E8
+FallarborTown_BattleTentCorridor_EventScript_EnterCorridor: @ 0x081F57E8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	setvar 0x4000, 0x0001
 	@ event command: applymovement
-	applymovement 0x0001, LittlerootTown_MaysHouse_2F_Movement_WalkUpX4_1
+	applymovement 0x0001, FallarborTown_BattleTentCorridor_Movement_WalkToDoor
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkUpX4_1
+	applymovement 0x00FF, FallarborTown_BattleTentCorridor_Movement_WalkToDoor
 	@ event command: waitmovement
 	waitmovement 0x0000
 	opendoor 0x0002, 0x0001
 	waitdooranim
 	@ event command: applymovement
-	applymovement 0x0001, LittlerootTown_MaysHouse_2F_Movement_WalkUpX2_SetInvisible_2 + 0x1
+	applymovement 0x0001, FallarborTown_BattleTentCorridor_Movement_PlayerEnterDoor + 0x1
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkUpX2_SetInvisible_2
+	applymovement 0x00FF, FallarborTown_BattleTentCorridor_Movement_PlayerEnterDoor
 	@ event command: waitmovement
 	waitmovement 0x0000
 	closedoor 0x0002, 0x0001
@@ -2903,14 +2903,14 @@ EventScript_JP_081F57E8: @ 0x081F57E8
 	@ event command: warp
 	warp MAP_ID_FALLARBOR_TOWN_BATTLE_TENT_BATTLE_ROOM, 0xFF, 0x0004, 0x0004
 	.byte 0x27, 0x6B, 0x02
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX4_1: @ 0x081F582C
+FallarborTown_BattleTentCorridor_Movement_WalkToDoor: @ 0x081F582C
 	@ object movement sequence
 	walk_up
 	walk_up
 	walk_up
 	walk_up
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX2_SetInvisible_2: @ 0x081F5831
+FallarborTown_BattleTentCorridor_Movement_PlayerEnterDoor: @ 0x081F5831
 	@ object movement sequence
 	walk_up
 	walk_up
@@ -2927,43 +2927,43 @@ EventText_JP_081F5901: @ 0x081F5901
 gMapScriptDispatch_FallarborTown_BattleTentBattleRoom_OnTransition_OnFrame_OnWarpIntoMap: @ 0x081F591A
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081F592A
+	.4byte FallarborTown_BattleTentBattleRoom_OnTransition
 	.byte 0x02
 	.4byte gMapScriptConditionTable_FallarborTown_BattleTentBattleRoom_OnFrame
 	.byte 0x04
 	.4byte gMapScriptConditionTable_FallarborTown_BattleTentBattleRoom_OnWarpIntoMap
 	.byte 0
-EventScript_JP_081F592A: @ 0x081F592A
-	call EventScript_JP_081F5930
+FallarborTown_BattleTentBattleRoom_OnTransition: @ 0x081F592A
+	call FallarborTown_BattleTentBattleRoom_EventScript_SetPlayerGfx
 	end
-EventScript_JP_081F5930: @ 0x081F5930
+FallarborTown_BattleTentBattleRoom_EventScript_SetPlayerGfx: @ 0x081F5930
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F5948
+	goto_if 0x01, FallarborTown_BattleTentBattleRoom_EventScript_SetPlayerGfxMale
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F5953
+	goto_if 0x01, FallarborTown_BattleTentBattleRoom_EventScript_SetPlayerGfxFemale
 	return
-EventScript_JP_081F5948: @ 0x081F5948
+FallarborTown_BattleTentBattleRoom_EventScript_SetPlayerGfxMale: @ 0x081F5948
 	setvar 0x4011, 0x0064
 	setvar 0x4010, 0x0064
 	return
-EventScript_JP_081F5953: @ 0x081F5953
+FallarborTown_BattleTentBattleRoom_EventScript_SetPlayerGfxFemale: @ 0x081F5953
 	setvar 0x4011, 0x0069
 	setvar 0x4010, 0x0069
 	return
 gMapScriptConditionTable_FallarborTown_BattleTentBattleRoom_OnFrame: @ 0x081F595E
 	@ conditional map script table
 	.2byte 0x4000, 0x0000
-	.4byte EventScript_JP_081F5968
+	.4byte FallarborTown_BattleTentBattleRoom_EventScript_EnterRoom
 	.2byte 0
-EventScript_JP_081F5968: @ 0x081F5968
+FallarborTown_BattleTentBattleRoom_EventScript_EnterRoom: @ 0x081F5968
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	@ event command: showobjectat
 	showobjectat 0x0001, MAP_ID_FALLARBOR_TOWN_BATTLE_TENT_BATTLE_ROOM
 	@ event command: applymovement
-	applymovement 0x0001, LittlerootTown_MaysHouse_2F_Movement_WalkUpX3_WalkInPlaceFastestRight_1
+	applymovement 0x0001, FallarborTown_BattleTentBattleRoom_Movement_PlayerEnter
 	@ event command: waitmovement
 	waitmovement 0x0000
 	setvar 0x8004, 0x0001
@@ -2971,8 +2971,8 @@ EventScript_JP_081F5968: @ 0x081F5968
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x05, EventScript_JP_081F5BF4
-EventScript_JP_081F5990: @ 0x081F5990
+	goto_if 0x05, FallarborTown_BattleTentBattleRoom_EventScript_ResumeChallenge
+FallarborTown_BattleTentBattleRoom_EventScript_NextOpponentEnter: @ 0x081F5990
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0003
@@ -2981,11 +2981,11 @@ EventScript_JP_081F5990: @ 0x081F5990
 	@ event command: addobject
 	addobject 0x0003
 	@ event command: applymovement
-	applymovement 0x0003, LittlerootTown_MaysHouse_2F_Movement_WalkDownX4_WalkInPlaceFastestLeft_1
+	applymovement 0x0003, FallarborTown_BattleTentBattleRoom_Movement_OpponentEnter
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x0002, LittlerootTown_MaysHouse_2F_Movement_DisableJumpLandingGroundEffect_JumpInPlaceDown
+	applymovement 0x0002, FallarborTown_BattleTentBattleRoom_Movement_AttendantJump
 	playse 0x00B9
 	waitse
 	@ event command: waitmovement
@@ -3001,9 +3001,9 @@ EventScript_JP_081F5990: @ 0x081F5990
 	call 0x0823081C
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F5A1D
+	goto_if 0x01, FallarborTown_BattleTentBattleRoom_EventScript_DefeatedOpponent
 	@ event command: applymovement
-	applymovement 0x0002, LittlerootTown_MaysHouse_2F_Movement_DisableJumpLandingGroundEffect_JumpInPlaceDown
+	applymovement 0x0002, FallarborTown_BattleTentBattleRoom_Movement_AttendantJump
 	playse 0x00C5
 	waitse
 	@ event command: waitmovement
@@ -3013,7 +3013,7 @@ EventScript_JP_081F5990: @ 0x081F5990
 	special CallFallarborTentFunction
 	loadword 0x00, BattleFrontier_BattleArenaBattleRoom_Text_WinnerIsOpponent
 	callstd 0x04
-EventScript_JP_081F59FF: @ 0x081F59FF
+FallarborTown_BattleTentBattleRoom_EventScript_WarpToLobbyLost: @ 0x081F59FF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0002
@@ -3026,11 +3026,11 @@ EventScript_JP_081F59FF: @ 0x081F59FF
 	@ event command: warp
 	warp MAP_ID_FALLARBOR_TOWN_BATTLE_TENT_LOBBY, 0xFF, 0x0006, 0x0006
 	.byte 0x27
-EventScript_JP_081F5A1D: @ 0x081F5A1D
+FallarborTown_BattleTentBattleRoom_EventScript_DefeatedOpponent: @ 0x081F5A1D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0002, LittlerootTown_MaysHouse_2F_Movement_DisableJumpLandingGroundEffect_JumpInPlaceDown
+	applymovement 0x0002, FallarborTown_BattleTentBattleRoom_Movement_AttendantJump
 	playse 0x0014
 	waitse
 	@ event command: waitmovement
@@ -3050,19 +3050,19 @@ EventScript_JP_081F5A1D: @ 0x081F5A1D
 	special CallFrontierUtilFunc
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_081F5B74
+	goto_if 0x01, FallarborTown_BattleTentBattleRoom_EventScript_WarpToLobbyWon
 	@ event command: applymovement
-	applymovement 0x0003, LittlerootTown_MaysHouse_2F_Movement_WalkUpX4_2
+	applymovement 0x0003, FallarborTown_BattleTentBattleRoom_Movement_OpponentExit
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: removeobject
 	removeobject 0x0003
 	@ event command: applymovement
-	applymovement 0x0002, LittlerootTown_MaysHouse_2F_Movement_WalkDownX3_WalkInPlaceFastestRight
+	applymovement 0x0002, FallarborTown_BattleTentBattleRoom_Movement_AttendantApproachPlayer
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x0001, LittlerootTown_MaysHouse_2F_Movement_WalkInPlaceFastestLeft
+	applymovement 0x0001, FallarborTown_BattleTentBattleRoom_Movement_PlayerFaceAttendant
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, BattleFrontier_BattleArenaBattleRoom_Text_MonsWillBeRestored
@@ -3079,7 +3079,7 @@ EventScript_JP_081F5A1D: @ 0x081F5A1D
 	waitfanfare
 	@ event command: special
 	special HealPlayerParty
-EventScript_JP_081F5AAB: @ 0x081F5AAB
+FallarborTown_BattleTentBattleRoom_EventScript_AskContinueChallenge: @ 0x081F5AAB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0001
@@ -3087,53 +3087,53 @@ EventScript_JP_081F5AAB: @ 0x081F5AAB
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081F5BC4
+	call_if 0x01, FallarborTown_BattleTentBattleRoom_EventScript_ReadyFor2ndOpponent
 	compare_var_to_value 0x800D, 0x0002
-	call_if 0x01, EventScript_JP_081F5BCB
+	call_if 0x01, FallarborTown_BattleTentBattleRoom_EventScript_ReadyFor3rdOpponent
 	multichoice 0x14, 0x06, 0x68, 0x01
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F5B59
+	goto_if 0x01, FallarborTown_BattleTentBattleRoom_EventScript_ContinueChallenge
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F5AF9
+	goto_if 0x01, FallarborTown_BattleTentBattleRoom_EventScript_AskPauseChallenge
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081F5B27
-EventScript_JP_081F5AF9: @ 0x081F5AF9
+	goto_if 0x01, FallarborTown_BattleTentBattleRoom_EventScript_AskRetireChallenge
+FallarborTown_BattleTentBattleRoom_EventScript_AskPauseChallenge: @ 0x081F5AF9
 	loadword 0x00, BattleFrontier_BattleArenaBattleRoom_Text_SaveAndShutDown
 	callstd 0x05
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F5AAB
+	goto_if 0x01, FallarborTown_BattleTentBattleRoom_EventScript_AskContinueChallenge
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F5BD2
+	goto_if 0x01, FallarborTown_BattleTentBattleRoom_EventScript_PauseChallenge
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081F5AAB
-EventScript_JP_081F5B27: @ 0x081F5B27
+	goto_if 0x01, FallarborTown_BattleTentBattleRoom_EventScript_AskContinueChallenge
+FallarborTown_BattleTentBattleRoom_EventScript_AskRetireChallenge: @ 0x081F5B27
 	message BattleFrontier_BattleArenaBattleRoom_Text_RetireFromChallenge
 	waitmessage
 	multichoicedefault 0x14, 0x08, 0x5E, 0x01, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F5AAB
+	goto_if 0x01, FallarborTown_BattleTentBattleRoom_EventScript_AskContinueChallenge
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F59FF
+	goto_if 0x01, FallarborTown_BattleTentBattleRoom_EventScript_WarpToLobbyLost
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081F5AAB
-EventScript_JP_081F5B59: @ 0x081F5B59
+	goto_if 0x01, FallarborTown_BattleTentBattleRoom_EventScript_AskContinueChallenge
+FallarborTown_BattleTentBattleRoom_EventScript_ContinueChallenge: @ 0x081F5B59
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	closemessage
 	@ event command: applymovement
-	applymovement 0x0002, LittlerootTown_MaysHouse_2F_Movement_WalkUpX3_WalkInPlaceFastestDown
+	applymovement 0x0002, FallarborTown_BattleTentBattleRoom_Movement_AttendantReturnToPos
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x0001, LittlerootTown_MaysHouse_2F_Movement_WalkInPlaceFastestRight
+	applymovement 0x0001, FallarborTown_BattleTentBattleRoom_Movement_PlayerFaceBattle
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081F5990
+	goto FallarborTown_BattleTentBattleRoom_EventScript_NextOpponentEnter
 	.byte 0x27
-EventScript_JP_081F5B74: @ 0x081F5B74
+FallarborTown_BattleTentBattleRoom_EventScript_WarpToLobbyWon: @ 0x081F5B74
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	delay 0x003C
@@ -3149,15 +3149,15 @@ EventScript_JP_081F5B74: @ 0x081F5B74
 	.byte 0x27, 0x16, 0x04, 0x80, 0x01, 0x00, 0x16, 0x05, 0x80, 0x01, 0x00, 0x25, 0xED, 0x00, 0x21, 0x0D
 	.byte 0x80, 0x0F, 0x27, 0x06, 0x01, 0x34, 0x5A, 0x1F, 0x08, 0x17, 0x0D, 0x80, 0x01, 0x00, 0x16, 0x04
 	.byte 0x80, 0x02, 0x00, 0x16, 0x05, 0x80, 0x01, 0x00, 0x19, 0x06, 0x80, 0x0D, 0x80, 0x25, 0xED, 0x00
-EventScript_JP_081F5BC4: @ 0x081F5BC4
+FallarborTown_BattleTentBattleRoom_EventScript_ReadyFor2ndOpponent: @ 0x081F5BC4
 	message BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor2ndOpponent
 	waitmessage
 	return
-EventScript_JP_081F5BCB: @ 0x081F5BCB
+FallarborTown_BattleTentBattleRoom_EventScript_ReadyFor3rdOpponent: @ 0x081F5BCB
 	message BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor3rdOpponent
 	waitmessage
 	return
-EventScript_JP_081F5BD2: @ 0x081F5BD2
+FallarborTown_BattleTentBattleRoom_EventScript_PauseChallenge: @ 0x081F5BD2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message BattleFrontier_BattleArenaBattleRoom_Text_SavingPleaseWait
@@ -3173,35 +3173,35 @@ EventScript_JP_081F5BD2: @ 0x081F5BD2
 	@ event command: special
 	special CallFrontierUtilFunc
 	end
-EventScript_JP_081F5BF4: @ 0x081F5BF4
+FallarborTown_BattleTentBattleRoom_EventScript_ResumeChallenge: @ 0x081F5BF4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0002, LittlerootTown_MaysHouse_2F_Movement_WalkDownX3_WalkInPlaceFastestRight
+	applymovement 0x0002, FallarborTown_BattleTentBattleRoom_Movement_AttendantApproachPlayer
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x0001, LittlerootTown_MaysHouse_2F_Movement_WalkInPlaceFastestLeft
+	applymovement 0x0001, FallarborTown_BattleTentBattleRoom_Movement_PlayerFaceAttendant
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081F5AAB
+	goto FallarborTown_BattleTentBattleRoom_EventScript_AskContinueChallenge
 	.byte 0x02
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX3_WalkInPlaceFastestRight_1: @ 0x081F5C0E
+FallarborTown_BattleTentBattleRoom_Movement_PlayerEnter: @ 0x081F5C0E
 	@ object movement sequence
 	walk_up
 	walk_up
 	walk_up
 	walk_in_place_fastest_right
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkInPlaceFastestRight: @ 0x081F5C13
+FallarborTown_BattleTentBattleRoom_Movement_PlayerFaceBattle: @ 0x081F5C13
 	@ object movement sequence
 	walk_in_place_fastest_right
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkInPlaceFastestLeft: @ 0x081F5C15
+FallarborTown_BattleTentBattleRoom_Movement_PlayerFaceAttendant: @ 0x081F5C15
 	@ object movement sequence
 	walk_in_place_fastest_left
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkDownX4_WalkInPlaceFastestLeft_1: @ 0x081F5C17
+FallarborTown_BattleTentBattleRoom_Movement_OpponentEnter: @ 0x081F5C17
 	@ ANALYSIS: SEMANTIC_NUMERIC_MOVEMENT
 	@ Object-movement command bytecode/sequence; numeric bytes are movement commands and terminators.
 	@ object movement sequence
@@ -3211,29 +3211,29 @@ LittlerootTown_MaysHouse_2F_Movement_WalkDownX4_WalkInPlaceFastestLeft_1: @ 0x08
 	walk_down
 	walk_in_place_fastest_left
 	step_end
-	.globl LittlerootTown_MaysHouse_2F_Movement_WalkLeft
-LittlerootTown_MaysHouse_2F_Movement_WalkLeft: @ 0x081F5C1D
+	.globl FallarborTown_BattleTentBattleRoom_Movement_OpponentStepForward
+FallarborTown_BattleTentBattleRoom_Movement_OpponentStepForward: @ 0x081F5C1D
 	.byte 0x0A, 0xFE
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX4_2: @ 0x081F5C1F
+FallarborTown_BattleTentBattleRoom_Movement_OpponentExit: @ 0x081F5C1F
 	@ object movement sequence
 	walk_up
 	walk_up
 	walk_up
 	walk_up
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_DisableJumpLandingGroundEffect_JumpInPlaceDown: @ 0x081F5C24
+FallarborTown_BattleTentBattleRoom_Movement_AttendantJump: @ 0x081F5C24
 	@ object movement sequence
 	disable_jump_landing_ground_effect
 	jump_in_place_down
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkDownX3_WalkInPlaceFastestRight: @ 0x081F5C27
+FallarborTown_BattleTentBattleRoom_Movement_AttendantApproachPlayer: @ 0x081F5C27
 	@ object movement sequence
 	walk_down
 	walk_down
 	walk_down
 	walk_in_place_fastest_right
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX3_WalkInPlaceFastestDown: @ 0x081F5C2C
+FallarborTown_BattleTentBattleRoom_Movement_AttendantReturnToPos: @ 0x081F5C2C
 	@ object movement sequence
 	walk_up
 	walk_up
@@ -3243,9 +3243,9 @@ LittlerootTown_MaysHouse_2F_Movement_WalkUpX3_WalkInPlaceFastestDown: @ 0x081F5C
 gMapScriptConditionTable_FallarborTown_BattleTentBattleRoom_OnWarpIntoMap: @ 0x081F5C31
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_081F5C3B
+	.4byte FallarborTown_BattleTentBattleRoom_EventScript_SetUpObjects
 	.2byte 0
-EventScript_JP_081F5C3B: @ 0x081F5C3B
+FallarborTown_BattleTentBattleRoom_EventScript_SetUpObjects: @ 0x081F5C3B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: hideobjectat
@@ -3259,34 +3259,34 @@ EventScript_JP_081F5C3B: @ 0x081F5C3B
 gMapScriptDispatch_FallarborTown_PokemonCenter_1F_OnTransition_OnResume: @ 0x081F5C4E
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081F5C59
+	.4byte FallarborTown_PokemonCenter_1F_OnTransition
 	.byte 0x05
 	.4byte SharedMapScript_0824790F
 	.byte 0
-EventScript_JP_081F5C59: @ 0x081F5C59
+FallarborTown_PokemonCenter_1F_OnTransition: @ 0x081F5C59
 	setrespawn 0x0011
 	call 0x08242978
 	end
-.globl EventScript_JP_081F5C62
-EventScript_JP_081F5C62: @ 0x081F5C62
+.globl FallarborTown_PokemonCenter_1F_EventScript_Nurse
+FallarborTown_PokemonCenter_1F_EventScript_Nurse: @ 0x081F5C62
 	setvar 0x800B, 0x0001
 	call 0x082429B8
 	waitmessage
 	waitbuttonpress
 	release
 	end
-.globl EventScript_JP_081F5C70
-EventScript_JP_081F5C70: @ 0x081F5C70
+.globl FallarborTown_PokemonCenter_1F_EventScript_Girl
+FallarborTown_PokemonCenter_1F_EventScript_Girl: @ 0x081F5C70
 	loadword 0x00, EventText_JP_081F5DD8
 	callstd 0x02
 	end
-.globl EventScript_JP_081F5C79
-EventScript_JP_081F5C79: @ 0x081F5C79
+.globl FallarborTown_PokemonCenter_1F_EventScript_ExpertM
+FallarborTown_PokemonCenter_1F_EventScript_ExpertM: @ 0x081F5C79
 	loadword 0x00, EventText_JP_081F5E18
 	callstd 0x02
 	end
-.globl EventScript_JP_081F5C82
-EventScript_JP_081F5C82: @ 0x081F5C82
+.globl FallarborTown_PokemonCenter_1F_EventScript_Lanette
+FallarborTown_PokemonCenter_1F_EventScript_Lanette: @ 0x081F5C82
 	lock
 	faceplayer
 	loadword 0x00, EventText_JP_081F5CEC
@@ -3294,29 +3294,29 @@ EventScript_JP_081F5C82: @ 0x081F5C82
 	closemessage
 	copyvar 0x8000, 0x800C
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081F5CA9
+	goto_if 0x01, FallarborTown_PokemonCenter_1F_EventScript_LanetteExitNorth
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_081F5CB9
+	goto_if 0x01, FallarborTown_PokemonCenter_1F_EventScript_LanetteExitWest
 	end
-EventScript_JP_081F5CA9: @ 0x081F5CA9
+FallarborTown_PokemonCenter_1F_EventScript_LanetteExitNorth: @ 0x081F5CA9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0004, LittlerootTown_MaysHouse_2F_Movement_WalkRight_WalkDownX2_WalkLeftX4_WalkDownX4_Delay8
+	applymovement 0x0004, FallarborTown_PokemonCenter_1F_Movement_LanetteExitNorth
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081F5CC9
+	goto FallarborTown_PokemonCenter_1F_EventScript_LanetteExited
 	.byte 0x02
-EventScript_JP_081F5CB9: @ 0x081F5CB9
+FallarborTown_PokemonCenter_1F_EventScript_LanetteExitWest: @ 0x081F5CB9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0004, LittlerootTown_MaysHouse_2F_Movement_WalkDownX2_WalkLeftX3_WalkDownX4_Delay8
+	applymovement 0x0004, FallarborTown_PokemonCenter_1F_Movement_LanetteExitWest
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081F5CC9
+	goto FallarborTown_PokemonCenter_1F_EventScript_LanetteExited
 	.byte 0x02
-EventScript_JP_081F5CC9: @ 0x081F5CC9
+FallarborTown_PokemonCenter_1F_EventScript_LanetteExited: @ 0x081F5CC9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	playse 0x0012
@@ -3325,7 +3325,7 @@ EventScript_JP_081F5CC9: @ 0x081F5CC9
 	clearflag 0x0366
 	release
 	end
-LittlerootTown_MaysHouse_2F_Movement_WalkRight_WalkDownX2_WalkLeftX4_WalkDownX4_Delay8: @ 0x081F5CD4
+FallarborTown_PokemonCenter_1F_Movement_LanetteExitNorth: @ 0x081F5CD4
 	@ object movement sequence
 	walk_right
 	walk_down
@@ -3340,7 +3340,7 @@ LittlerootTown_MaysHouse_2F_Movement_WalkRight_WalkDownX2_WalkLeftX4_WalkDownX4_
 	walk_down
 	delay_8
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkDownX2_WalkLeftX3_WalkDownX4_Delay8: @ 0x081F5CE1
+FallarborTown_PokemonCenter_1F_Movement_LanetteExitWest: @ 0x081F5CE1
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -3362,26 +3362,26 @@ EventText_JP_081F5E18: @ 0x081F5E18
 	.byte 0x02, 0x39, 0x69, 0x24, 0x08, 0x04, 0x6A, 0x68, 0x24, 0x08, 0x01, 0xBC, 0x68, 0x24, 0x08, 0x03
 	.byte 0xCD, 0x67, 0x24, 0x08, 0x00, 0x04, 0xB2, 0x6B, 0x24, 0x08, 0x02, 0x04, 0xAD, 0x6D, 0x24, 0x08
 	.byte 0x02, 0x04, 0xD6, 0x6E, 0x24, 0x08, 0x02, 0x00
-.globl EventScript_JP_081F5E79
-EventScript_JP_081F5E79: @ 0x081F5E79
+.globl FallarborTown_CozmosHouse_EventScript_ProfCozmo
+FallarborTown_CozmosHouse_EventScript_ProfCozmo: @ 0x081F5E79
 	lock
 	faceplayer
 	checkflag 0x00E5
-	goto_if 0x01, EventScript_JP_081F5F18
+	goto_if 0x01, FallarborTown_CozmosHouse_EventScript_GaveMeteorite
 	checkitem 0x0118, 0x0001
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F5E9E
+	goto_if 0x01, FallarborTown_CozmosHouse_EventScript_PlayerHasMeteorite
 	loadword 0x00, EventText_JP_081F5F54
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F5E9E: @ 0x081F5E9E
+FallarborTown_CozmosHouse_EventScript_PlayerHasMeteorite: @ 0x081F5E9E
 	checkflag 0x0002
-	call_if 0x00, EventScript_JP_081F5EF1
+	call_if 0x00, FallarborTown_CozmosHouse_EventScript_NoticeMeteorite
 	checkflag 0x0002
-	call_if 0x01, EventScript_JP_081F5F02
+	call_if 0x01, FallarborTown_CozmosHouse_EventScript_AskForMeteorite
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F5F0B
+	goto_if 0x01, FallarborTown_CozmosHouse_EventScript_DeclineGiveMeteorite
 	loadword 0x00, EventText_JP_081F6035
 	callstd 0x04
 	setorcopyvar 0x8000, 0x013B
@@ -3396,45 +3396,45 @@ EventScript_JP_081F5E9E: @ 0x081F5E9E
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F5EF1: @ 0x081F5EF1
+FallarborTown_CozmosHouse_EventScript_NoticeMeteorite: @ 0x081F5EF1
 	loadword 0x00, EventText_JP_081F5F54
 	callstd 0x04
 	loadword 0x00, EventText_JP_081F5FBC
 	callstd 0x05
 	return
-EventScript_JP_081F5F02: @ 0x081F5F02
+FallarborTown_CozmosHouse_EventScript_AskForMeteorite: @ 0x081F5F02
 	loadword 0x00, EventText_JP_081F609F
 	callstd 0x05
 	return
-EventScript_JP_081F5F0B: @ 0x081F5F0B
+FallarborTown_CozmosHouse_EventScript_DeclineGiveMeteorite: @ 0x081F5F0B
 	setflag 0x0002
 	loadword 0x00, EventText_JP_081F6085
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F5F18: @ 0x081F5F18
+FallarborTown_CozmosHouse_EventScript_GaveMeteorite: @ 0x081F5F18
 	loadword 0x00, EventText_JP_081F605B
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F5F22
-EventScript_JP_081F5F22: @ 0x081F5F22
+.globl FallarborTown_CozmosHouse_EventScript_CozmosWife
+FallarborTown_CozmosHouse_EventScript_CozmosWife: @ 0x081F5F22
 	lock
 	faceplayer
 	checkflag 0x00E5
-	goto_if 0x01, EventScript_JP_081F5F4A
+	goto_if 0x01, FallarborTown_CozmosHouse_EventScript_CozmoIsHappy
 	checkflag 0x008B
-	goto_if 0x01, EventScript_JP_081F5F40
+	goto_if 0x01, FallarborTown_CozmosHouse_EventScript_CozmoIsSad
 	loadword 0x00, EventText_JP_081F60E3
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F5F40: @ 0x081F5F40
+FallarborTown_CozmosHouse_EventScript_CozmoIsSad: @ 0x081F5F40
 	loadword 0x00, EventText_JP_081F611C
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F5F4A: @ 0x081F5F4A
+FallarborTown_CozmosHouse_EventScript_CozmoIsHappy: @ 0x081F5F4A
 	loadword 0x00, EventText_JP_081F6138
 	callstd 0x04
 	release
@@ -3458,8 +3458,8 @@ EventText_JP_081F611C: @ 0x081F611C
 EventText_JP_081F6138: @ 0x081F6138
 	.string "ソライシはかせ　ったら\nあんなに　よろこんで　かわいい!{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081F6156
-EventScript_JP_081F6156: @ 0x081F6156
+.globl FallarborTown_MoveRelearnersHouse_EventScript_MoveRelearner
+FallarborTown_MoveRelearnersHouse_EventScript_MoveRelearner: @ 0x081F6156
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -3468,26 +3468,26 @@ EventScript_JP_081F6156: @ 0x081F6156
 	@ event command: waitmovement
 	waitmovement 0x0000
 	checkflag 0x0001
-	goto_if 0x01, EventScript_JP_081F617B
+	goto_if 0x01, FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove
 	loadword 0x00, EventText_JP_081F622F
 	callstd 0x04
 	setflag 0x0001
-	goto EventScript_JP_081F617B
+	goto FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove
 	.byte 0x02
-EventScript_JP_081F617B: @ 0x081F617B
+FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove: @ 0x081F617B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkitem 0x006F, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F6225
+	goto_if 0x01, FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
 	loadword 0x00, EventText_JP_081F62A4
 	callstd 0x05
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F6225
-	goto EventScript_JP_081F61A9
+	goto_if 0x01, FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
+	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
 	.byte 0x02
-EventScript_JP_081F61A9: @ 0x081F61A9
+FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon: @ 0x081F61A9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_081F62CB
@@ -3496,16 +3496,16 @@ EventScript_JP_081F61A9: @ 0x081F61A9
 	special ChooseMonForMoveRelearner
 	waitstate
 	compare_var_to_value 0x8004, 0x00FF
-	goto_if 0x01, EventScript_JP_081F6225
+	goto_if 0x01, FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
 	@ event command: special
 	special IsSelectedMonEgg
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F6217
+	goto_if 0x01, FallarborTown_MoveRelearnersHouse_EventScript_CantTeachEgg
 	compare_var_to_value 0x8005, 0x0000
-	goto_if 0x01, EventScript_JP_081F6209
-	goto EventScript_JP_081F61DF
+	goto_if 0x01, FallarborTown_MoveRelearnersHouse_EventScript_NoMoveToTeachMon
+	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMove
 	.byte 0x02
-EventScript_JP_081F61DF: @ 0x081F61DF
+FallarborTown_MoveRelearnersHouse_EventScript_ChooseMove: @ 0x081F61DF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_081F62DB
@@ -3514,27 +3514,27 @@ EventScript_JP_081F61DF: @ 0x081F61DF
 	special TeachMoveRelearnerMove
 	waitstate
 	compare_var_to_value 0x8004, 0x0000
-	goto_if 0x01, EventScript_JP_081F61A9
+	goto_if 0x01, FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
 	loadword 0x00, EventText_JP_081F6310
 	callstd 0x04
 	takeitem 0x006F, 0x0001
-	goto EventScript_JP_081F6225
+	goto FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
 	.byte 0x02
-EventScript_JP_081F6209: @ 0x081F6209
+FallarborTown_MoveRelearnersHouse_EventScript_NoMoveToTeachMon: @ 0x081F6209
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_081F62E9
 	callstd 0x04
-	goto EventScript_JP_081F61A9
+	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
 	.byte 0x02
-EventScript_JP_081F6217: @ 0x081F6217
+FallarborTown_MoveRelearnersHouse_EventScript_CantTeachEgg: @ 0x081F6217
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_081F634D
 	callstd 0x04
-	goto EventScript_JP_081F61A9
+	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
 	.byte 0x02
-EventScript_JP_081F6225: @ 0x081F6225
+FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale: @ 0x081F6225
 	loadword 0x00, EventText_JP_081F632B
 	callstd 0x04
 	releaseall
@@ -3565,33 +3565,33 @@ gMapScriptDispatch_VerdanturfTown_BattleTentLobby_OnFrame_OnWarpIntoMap: @ 0x081
 gMapScriptConditionTable_VerdanturfTown_BattleTentLobby_OnWarpIntoMap: @ 0x081F6370
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_081F637A
+	.4byte VerdanturfTown_BattleTentLobby_EventScript_TurnPlayerNorth
 	.2byte 0
-EventScript_JP_081F637A: @ 0x081F637A
+VerdanturfTown_BattleTentLobby_EventScript_TurnPlayerNorth: @ 0x081F637A
 	setvar 0x4001, 0x0001
 	turnobject 0x00FF, 0x02
 	end
 gMapScriptConditionTable_VerdanturfTown_BattleTentLobby_OnFrame: @ 0x081F6384
 	@ conditional map script table
 	.2byte 0x4000, 0x0000
-	.4byte EventScript_JP_081F63AE
+	.4byte VerdanturfTown_BattleTentLobby_EventScript_GetChallengeStatus
 	.2byte 0x4000, 0x0001
-	.4byte EventScript_JP_081F63B7
+	.4byte VerdanturfTown_BattleTentLobby_EventScript_QuitWithoutSaving
 	.2byte 0x4000, 0x0002
-	.4byte EventScript_JP_081F64CC
+	.4byte VerdanturfTown_BattleTentLobby_EventScript_ResumeChallenge
 	.2byte 0x4000, 0x0003
-	.4byte EventScript_JP_081F63EC
+	.4byte VerdanturfTown_BattleTentLobby_EventScript_WonChallenge
 	.2byte 0x4000, 0x0004
-	.4byte EventScript_JP_081F6492
+	.4byte VerdanturfTown_BattleTentLobby_EventScript_LostChallenge
 	.2byte 0
-EventScript_JP_081F63AE: @ 0x081F63AE
+VerdanturfTown_BattleTentLobby_EventScript_GetChallengeStatus: @ 0x081F63AE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0000
 	@ event command: special
 	special CallFrontierUtilFunc
 	end
-EventScript_JP_081F63B7: @ 0x081F63B7
+VerdanturfTown_BattleTentLobby_EventScript_QuitWithoutSaving: @ 0x081F63B7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -3611,7 +3611,7 @@ EventScript_JP_081F63B7: @ 0x081F63B7
 	special CallFrontierUtilFunc
 	releaseall
 	end
-EventScript_JP_081F63EC: @ 0x081F63EC
+VerdanturfTown_BattleTentLobby_EventScript_WonChallenge: @ 0x081F63EC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -3633,7 +3633,7 @@ EventScript_JP_081F63EC: @ 0x081F63EC
 	special CallVerdanturfTentFunction
 	playse 0x0037
 	waitse
-EventScript_JP_081F6426: @ 0x081F6426
+VerdanturfTown_BattleTentLobby_EventScript_GivePrize: @ 0x081F6426
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_PresentYouWithPrize
@@ -3643,7 +3643,7 @@ EventScript_JP_081F6426: @ 0x081F6426
 	special CallVerdanturfTentFunction
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F6472
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_NoRoomForPrize
 	setvar 0x8004, 0x0002
 	setvar 0x8005, 0x0000
 	setvar 0x8006, 0x0000
@@ -3659,7 +3659,7 @@ EventScript_JP_081F6426: @ 0x081F6426
 	setvar 0x4000, 0x00FF
 	releaseall
 	end
-EventScript_JP_081F6472: @ 0x081F6472
+VerdanturfTown_BattleTentLobby_EventScript_NoRoomForPrize: @ 0x081F6472
 	loadword 0x00, FieldScriptText_22A766
 	callstd 0x04
 	waitmessage
@@ -3667,15 +3667,15 @@ EventScript_JP_081F6472: @ 0x081F6472
 	setvar 0x4000, 0x00FF
 	releaseall
 	end
-EventScript_JP_081F6483: @ 0x081F6483
+VerdanturfTown_BattleTentLobby_EventScript_PrizeWaiting: @ 0x081F6483
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_AchievedThreeWinStreak
 	callstd 0x04
-	goto EventScript_JP_081F6426
+	goto VerdanturfTown_BattleTentLobby_EventScript_GivePrize
 	.byte 0x02
-EventScript_JP_081F6492: @ 0x081F6492
+VerdanturfTown_BattleTentLobby_EventScript_LostChallenge: @ 0x081F6492
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -3698,7 +3698,7 @@ EventScript_JP_081F6492: @ 0x081F6492
 	setvar 0x4000, 0x00FF
 	releaseall
 	end
-EventScript_JP_081F64CC: @ 0x081F64CC
+VerdanturfTown_BattleTentLobby_EventScript_ResumeChallenge: @ 0x081F64CC
 	lockall
 	loadword 0x00, FieldScriptText_22A790
 	callstd 0x04
@@ -3716,9 +3716,9 @@ EventScript_JP_081F64CC: @ 0x081F64CC
 	@ event command: special
 	special CallFrontierUtilFunc
 	setvar 0x4000, 0x00FF
-	goto EventScript_JP_081F6643
-.globl EventScript_JP_081F6508
-EventScript_JP_081F6508: @ 0x081F6508
+	goto VerdanturfTown_BattleTentLobby_EventScript_EnterChallenge
+.globl VerdanturfTown_BattleTentLobby_EventScript_Attendant
+VerdanturfTown_BattleTentLobby_EventScript_Attendant: @ 0x081F6508
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -3727,25 +3727,25 @@ EventScript_JP_081F6508: @ 0x081F6508
 	@ event command: special
 	special CallVerdanturfTentFunction
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x05, EventScript_JP_081F6483
+	goto_if 0x05, VerdanturfTown_BattleTentLobby_EventScript_PrizeWaiting
 	@ event command: special
 	special SavePlayerParty
 	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_WelcomeToBattleTent
 	callstd 0x04
-EventScript_JP_081F6528: @ 0x081F6528
+VerdanturfTown_BattleTentLobby_EventScript_AskEnterChallenge: @ 0x081F6528
 	message VerdanturfTown_BattleTentLobby_Text_TakeChallenge
 	waitmessage
 	multichoice 0x11, 0x06, 0x17, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F6564
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_TryEnterChallenge
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F6670
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_ExplainChallenge
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081F66CC
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_CancelChallenge
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081F66CC
-EventScript_JP_081F6564: @ 0x081F6564
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_CancelChallenge
+VerdanturfTown_BattleTentLobby_EventScript_TryEnterChallenge: @ 0x081F6564
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x40CF, 0x0002
@@ -3755,7 +3755,7 @@ EventScript_JP_081F6564: @ 0x081F6564
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x8004, 0x0001
-	goto_if 0x01, EventScript_JP_081F667D
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_NotEnoughValidMons
 	setvar 0x8004, 0x0002
 	setvar 0x8005, 0x0001
 	setvar 0x8006, 0x0002
@@ -3770,17 +3770,17 @@ EventScript_JP_081F6564: @ 0x081F6564
 	special ChoosePartyForBattleFrontier
 	waitstate
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F66C9
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_LoadPartyCancelChallenge
 	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_SaveBeforeChallenge
 	callstd 0x05
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F66C9
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_LoadPartyCancelChallenge
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F65E9
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_SaveBeforeChallenge
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081F66C9
-EventScript_JP_081F65E9: @ 0x081F65E9
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_LoadPartyCancelChallenge
+VerdanturfTown_BattleTentLobby_EventScript_SaveBeforeChallenge: @ 0x081F65E9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x4000, 0x0000
@@ -3808,8 +3808,8 @@ EventScript_JP_081F65E9: @ 0x081F65E9
 	call 0x082423E9
 	setvar 0x4000, 0x00FF
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F66B2
-EventScript_JP_081F6643: @ 0x081F6643
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_CancelChallengeSaveFailed
+VerdanturfTown_BattleTentLobby_EventScript_EnterChallenge: @ 0x081F6643
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -3821,29 +3821,29 @@ EventScript_JP_081F6643: @ 0x081F6643
 	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_NowFollowMe_Copy_Rom_27526A
 	callstd 0x04
 	closemessage
-	call EventScript_JP_081F66D6
+	call VerdanturfTown_BattleTentLobby_EventScript_WalkToDoor
 	@ event command: warp
 	warp MAP_ID_VERDANTURF_TOWN_BATTLE_TENT_CORRIDOR, 0xFF, 0x0002, 0x0007
 	.byte 0x16, 0x00, 0x40, 0x00, 0x00, 0x27, 0x02
-EventScript_JP_081F6670: @ 0x081F6670
+VerdanturfTown_BattleTentLobby_EventScript_ExplainChallenge: @ 0x081F6670
 	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_ExplainVerdanturfTent
 	callstd 0x04
-	goto EventScript_JP_081F6528
-EventScript_JP_081F667D: @ 0x081F667D
+	goto VerdanturfTown_BattleTentLobby_EventScript_AskEnterChallenge
+VerdanturfTown_BattleTentLobby_EventScript_NotEnoughValidMons: @ 0x081F667D
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F6698
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_NotEnoughValidMonsLv50
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F66A5
-EventScript_JP_081F6698: @ 0x081F6698
+	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_NotEnoughValidMonsLvOpen
+VerdanturfTown_BattleTentLobby_EventScript_NotEnoughValidMonsLv50: @ 0x081F6698
 	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_NotEnoughValidMonsLv50
 	callstd 0x04
-	goto EventScript_JP_081F66D4
-EventScript_JP_081F66A5: @ 0x081F66A5
+	goto VerdanturfTown_BattleTentLobby_EventScript_EndCancelChallenge
+VerdanturfTown_BattleTentLobby_EventScript_NotEnoughValidMonsLvOpen: @ 0x081F66A5
 	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_NotEnoughValidMonsLvOpen
 	callstd 0x04
-	goto EventScript_JP_081F66D4
-EventScript_JP_081F66B2: @ 0x081F66B2
+	goto VerdanturfTown_BattleTentLobby_EventScript_EndCancelChallenge
+VerdanturfTown_BattleTentLobby_EventScript_CancelChallengeSaveFailed: @ 0x081F66B2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0002
@@ -3851,50 +3851,50 @@ EventScript_JP_081F66B2: @ 0x081F66B2
 	setvar 0x8006, 0x0000
 	@ event command: special
 	special CallFrontierUtilFunc
-	goto EventScript_JP_081F66CC
-EventScript_JP_081F66C9: @ 0x081F66C9
+	goto VerdanturfTown_BattleTentLobby_EventScript_CancelChallenge
+VerdanturfTown_BattleTentLobby_EventScript_LoadPartyCancelChallenge: @ 0x081F66C9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special LoadPlayerParty
-EventScript_JP_081F66CC: @ 0x081F66CC
+VerdanturfTown_BattleTentLobby_EventScript_CancelChallenge: @ 0x081F66CC
 	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_ReturnFortified_Copy_Rom_2750A3
 	callstd 0x04
-EventScript_JP_081F66D4: @ 0x081F66D4
+VerdanturfTown_BattleTentLobby_EventScript_EndCancelChallenge: @ 0x081F66D4
 	release
 	end
-EventScript_JP_081F66D6: @ 0x081F66D6
+VerdanturfTown_BattleTentLobby_EventScript_WalkToDoor: @ 0x081F66D6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0001, LittlerootTown_MaysHouse_2F_Movement_WalkUpX3_3
+	applymovement 0x0001, VerdanturfTown_BattleTentLobby_Movement_WalkToDoor
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkUpX3_3
+	applymovement 0x00FF, VerdanturfTown_BattleTentLobby_Movement_WalkToDoor
 	@ event command: waitmovement
 	waitmovement 0x0000
 	opendoor 0x0006, 0x0001
 	waitdooranim
 	@ event command: applymovement
-	applymovement 0x0001, LittlerootTown_MaysHouse_2F_Movement_WalkUp_SetInvisible_2
+	applymovement 0x0001, VerdanturfTown_BattleTentLobby_Movement_AttendantEnterDoor
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkUpX2_SetInvisible_3
+	applymovement 0x00FF, VerdanturfTown_BattleTentLobby_Movement_PlayerEnterDoor
 	@ event command: waitmovement
 	waitmovement 0x0000
 	closedoor 0x0006, 0x0001
 	waitdooranim
 	return
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX3_3: @ 0x081F6705
+VerdanturfTown_BattleTentLobby_Movement_WalkToDoor: @ 0x081F6705
 	@ object movement sequence
 	walk_up
 	walk_up
 	walk_up
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUp_SetInvisible_2: @ 0x081F6709
+VerdanturfTown_BattleTentLobby_Movement_AttendantEnterDoor: @ 0x081F6709
 	@ object movement sequence
 	walk_up
 	set_invisible
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUpX2_SetInvisible_3: @ 0x081F670C
+VerdanturfTown_BattleTentLobby_Movement_PlayerEnterDoor: @ 0x081F670C
 	@ object movement sequence
 	walk_up
 	walk_up
