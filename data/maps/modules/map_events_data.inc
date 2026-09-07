@@ -6264,7 +6264,7 @@ LilycoveCity_DepartmentStoreRooftop_MapEvents: @ 0x0850ABC8
 	semantic_map_events 4, 1, 0, 2, LilycoveCity_DepartmentStoreRooftop_ObjectEvents, LilycoveCity_DepartmentStoreRooftop_WarpEvents, 0, LilycoveCity_DepartmentStoreRooftop_BgEvents
 LilycoveCity_DepartmentStoreElevator_ObjectEvents: @ 0x0850ABDC
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x55, 0x00, 0, 5, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820B18D, 0x0000
+	semantic_object_event 0x01, 0x55, 0x00, 0, 5, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_DepartmentStoreElevator_EventScript_Attendant, 0x0000
 LilycoveCity_DepartmentStoreElevator_WarpEvents: @ 0x0850ABF4
 	@ WarpEvent 0
 	semantic_warp_event 1, 5, 0x03, 0x7F, MAP_NUM_UNDEFINED, MAP_GROUP_UNDEFINED
@@ -6275,23 +6275,23 @@ LilycoveCity_DepartmentStoreElevator_MapEvents: @ 0x0850AC04
 	semantic_map_events 1, 2, 0, 0, LilycoveCity_DepartmentStoreElevator_ObjectEvents, LilycoveCity_DepartmentStoreElevator_WarpEvents, 0, 0
 MossdeepCity_Gym_ObjectEvents: @ 0x0850AC18
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x84, 0x00, 23, 7, 0x00, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820B401, 0x0000
+	semantic_object_event 0x01, 0x84, 0x00, 23, 7, 0x00, 0x08, 0, 0, 0x0000, 0x0000, MossdeepCity_Gym_EventScript_TateAndLiza, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x25, 0x00, 1, 30, 0x03, 0x08, 0, 0, 0x0001, 0x0001, EventScript_JP_0820B666, 0x0000
+	semantic_object_event 0x02, 0x25, 0x00, 1, 30, 0x03, 0x08, 0, 0, 0x0001, 0x0001, MossdeepCity_Gym_EventScript_Preston, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x25, 0x00, 5, 20, 0x03, 0x07, 0, 0, 0x0001, 0x0001, EventScript_JP_0820B694, 0x0000
+	semantic_object_event 0x03, 0x25, 0x00, 5, 20, 0x03, 0x07, 0, 0, 0x0001, 0x0001, MossdeepCity_Gym_EventScript_Blake, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x2F, 0x00, 4, 29, 0x03, 0x07, 0, 0, 0x0001, 0x0001, EventScript_JP_0820B6D9, 0x0000
+	semantic_object_event 0x04, 0x2F, 0x00, 4, 29, 0x03, 0x07, 0, 0, 0x0001, 0x0001, MossdeepCity_Gym_EventScript_Maura, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x2F, 0x00, 4, 23, 0x00, 0x07, 0, 0, 0x0001, 0x0001, EventScript_JP_0820B6C2, 0x0000
+	semantic_object_event 0x05, 0x2F, 0x00, 4, 23, 0x00, 0x07, 0, 0, 0x0001, 0x0001, MossdeepCity_Gym_EventScript_Samantha, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x25, 0x00, 6, 9, 0x03, 0x08, 0, 0, 0x0001, 0x0001, EventScript_JP_0820B67D, 0x0000
+	semantic_object_event 0x06, 0x25, 0x00, 6, 9, 0x03, 0x08, 0, 0, 0x0001, 0x0001, MossdeepCity_Gym_EventScript_Virgil, 0x0000
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x2F, 0x00, 6, 3, 0x00, 0x08, 0, 0, 0x0001, 0x0001, EventScript_JP_0820B6AB, 0x0000
+	semantic_object_event 0x07, 0x2F, 0x00, 6, 3, 0x00, 0x08, 0, 0, 0x0001, 0x0001, MossdeepCity_Gym_EventScript_Hannah, 0x0000
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0x17, 0x00, 5, 33, 0x00, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820B77A, 0x0000
+	semantic_object_event 0x08, 0x17, 0x00, 5, 33, 0x00, 0x08, 0, 0, 0x0000, 0x0000, MossdeepCity_Gym_EventScript_GymGuide, 0x0000
 	@ ObjectEventTemplate 8
-	semantic_object_event 0x09, 0x83, 0x00, 24, 7, 0x00, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820B401, 0x0000
+	semantic_object_event 0x09, 0x83, 0x00, 24, 7, 0x00, 0x08, 0, 0, 0x0000, 0x0000, MossdeepCity_Gym_EventScript_TateAndLiza, 0x0000
 	@ ObjectEventTemplate 9
 	semantic_object_event 0x0A, 0xE0, 0x00, 2, 30, 0x03, 0x01, 1, 1, 0x0000, 0x0000, 0, 0x0000
 	@ ObjectEventTemplate 10
@@ -6307,9 +6307,9 @@ MossdeepCity_Gym_ObjectEvents: @ 0x0850AC18
 	@ ObjectEventTemplate 15
 	semantic_object_event 0x10, 0xE0, 0x00, 10, 8, 0x03, 0x01, 1, 1, 0x0000, 0x0000, 0, 0x0000
 	@ ObjectEventTemplate 16
-	semantic_object_event 0x11, 0x30, 0x00, 9, 8, 0x03, 0x07, 1, 1, 0x0001, 0x0001, EventScript_JP_0820B707, 0x0000
+	semantic_object_event 0x11, 0x30, 0x00, 9, 8, 0x03, 0x07, 1, 1, 0x0001, 0x0001, MossdeepCity_Gym_EventScript_Nate, 0x0000
 	@ ObjectEventTemplate 17
-	semantic_object_event 0x12, 0x28, 0x00, 7, 5, 0x03, 0x0A, 1, 1, 0x0001, 0x0001, EventScript_JP_0820B6F0, 0x0000
+	semantic_object_event 0x12, 0x28, 0x00, 7, 5, 0x03, 0x0A, 1, 1, 0x0001, 0x0001, MossdeepCity_Gym_EventScript_Sylvia, 0x0000
 	@ ObjectEventTemplate 18
 	semantic_object_event 0x13, 0xE0, 0x00, 6, 6, 0x03, 0x01, 1, 1, 0x0000, 0x0000, 0, 0x0000
 	@ ObjectEventTemplate 19
@@ -6323,13 +6323,13 @@ MossdeepCity_Gym_ObjectEvents: @ 0x0850AC18
 	@ ObjectEventTemplate 23
 	semantic_object_event 0x18, 0xE0, 0x00, 12, 34, 0x03, 0x01, 1, 1, 0x0000, 0x0000, 0, 0x0000
 	@ ObjectEventTemplate 24
-	semantic_object_event 0x19, 0x30, 0x00, 22, 25, 0x03, 0x07, 1, 1, 0x0001, 0x0001, EventScript_JP_0820B735, 0x0000
+	semantic_object_event 0x19, 0x30, 0x00, 22, 25, 0x03, 0x07, 1, 1, 0x0001, 0x0001, MossdeepCity_Gym_EventScript_Clifford, 0x0000
 	@ ObjectEventTemplate 25
 	semantic_object_event 0x1A, 0xE0, 0x00, 23, 26, 0x03, 0x01, 1, 1, 0x0000, 0x0000, 0, 0x0000
 	@ ObjectEventTemplate 26
-	semantic_object_event 0x1B, 0x2F, 0x00, 25, 25, 0x00, 0x09, 1, 1, 0x0001, 0x0001, EventScript_JP_0820B71E, 0x0000
+	semantic_object_event 0x1B, 0x2F, 0x00, 25, 25, 0x00, 0x09, 1, 1, 0x0001, 0x0001, MossdeepCity_Gym_EventScript_Macey, 0x0000
 	@ ObjectEventTemplate 27
-	semantic_object_event 0x1C, 0x28, 0x00, 22, 23, 0x03, 0x08, 1, 1, 0x0001, 0x0001, EventScript_JP_0820B763, 0x0000
+	semantic_object_event 0x1C, 0x28, 0x00, 22, 23, 0x03, 0x08, 1, 1, 0x0001, 0x0001, MossdeepCity_Gym_EventScript_Kathleen, 0x0000
 	@ ObjectEventTemplate 28
 	semantic_object_event 0x1D, 0xE0, 0x00, 21, 23, 0x03, 0x01, 1, 1, 0x0000, 0x0000, 0, 0x0000
 	@ ObjectEventTemplate 29
@@ -6337,7 +6337,7 @@ MossdeepCity_Gym_ObjectEvents: @ 0x0850AC18
 	@ ObjectEventTemplate 30
 	semantic_object_event 0x1F, 0xE0, 0x00, 22, 22, 0x03, 0x01, 1, 1, 0x0000, 0x0000, 0, 0x0000
 	@ ObjectEventTemplate 31
-	semantic_object_event 0x20, 0x25, 0x00, 25, 22, 0x03, 0x07, 1, 1, 0x0001, 0x0001, EventScript_JP_0820B74C, 0x0000
+	semantic_object_event 0x20, 0x25, 0x00, 25, 22, 0x03, 0x07, 1, 1, 0x0001, 0x0001, MossdeepCity_Gym_EventScript_Nicholas, 0x0000
 	@ ObjectEventTemplate 32
 	semantic_object_event 0x21, 0xE0, 0x00, 24, 22, 0x03, 0x01, 1, 1, 0x0000, 0x0000, 0, 0x0000
 	@ ObjectEventTemplate 33
@@ -6377,28 +6377,28 @@ MossdeepCity_Gym_WarpEvents: @ 0x0850AF78
 	semantic_warp_event 21, 10, 0x00, 0x0C, MAP_NUM_MOSSDEEP_CITY_GYM, MAP_GROUP_MOSSDEEP_CITY_GYM
 MossdeepCity_Gym_CoordEvents: @ 0x0850AFE8
 	@ CoordEvent 0
-	semantic_coord_event 2, 21, 0x03, 0x4001, 0x0000, EventScript_JP_0820B7D0
+	semantic_coord_event 2, 21, 0x03, 0x4001, 0x0000, MossdeepCity_Gym_EventScript_YellowFloorSwitch
 	@ CoordEvent 1
-	semantic_coord_event 8, 10, 0x03, 0x4001, 0x0000, EventScript_JP_0820B7E6
+	semantic_coord_event 8, 10, 0x03, 0x4001, 0x0000, MossdeepCity_Gym_EventScript_BlueFloorSwitch
 	@ CoordEvent 2
-	semantic_coord_event 6, 7, 0x03, 0x4001, 0x0000, EventScript_JP_0820B7E6
+	semantic_coord_event 6, 7, 0x03, 0x4001, 0x0000, MossdeepCity_Gym_EventScript_BlueFloorSwitch
 	@ CoordEvent 3
-	semantic_coord_event 15, 34, 0x03, 0x4001, 0x0000, EventScript_JP_0820B7FC
+	semantic_coord_event 15, 34, 0x03, 0x4001, 0x0000, MossdeepCity_Gym_EventScript_GreenFloorSwitch
 	@ CoordEvent 4
-	semantic_coord_event 23, 24, 0x03, 0x4001, 0x0000, EventScript_JP_0820B812
+	semantic_coord_event 23, 24, 0x03, 0x4001, 0x0000, MossdeepCity_Gym_EventScript_PurpleFloorSwitch
 	@ CoordEvent 5
-	semantic_coord_event 23, 21, 0x03, 0x4001, 0x0000, EventScript_JP_0820B812
+	semantic_coord_event 23, 21, 0x03, 0x4001, 0x0000, MossdeepCity_Gym_EventScript_PurpleFloorSwitch
 	@ CoordEvent 6
-	semantic_coord_event 8, 6, 0x03, 0x4001, 0x0000, EventScript_JP_0820B828
+	semantic_coord_event 8, 6, 0x03, 0x4001, 0x0000, MossdeepCity_Gym_EventScript_RedFloorSwitch
 	@ CoordEvent 7
-	semantic_coord_event 21, 6, 0x00, 0x4001, 0x0000, EventScript_JP_0820B65A
+	semantic_coord_event 21, 6, 0x00, 0x4001, 0x0000, MossdeepCity_Gym_EventScript_WarpToEntrance
 	@ CoordEvent 8
-	semantic_coord_event 3, 30, 0x03, 0x4001, 0x0000, EventScript_JP_0820B7D0
+	semantic_coord_event 3, 30, 0x03, 0x4001, 0x0000, MossdeepCity_Gym_EventScript_YellowFloorSwitch
 MossdeepCity_Gym_BgEvents: @ 0x0850B078
 	@ BgEvent 0
-	semantic_bg_script_event 4, 34, 0x00, 0x01, EventScript_JP_0820B79C
+	semantic_bg_script_event 4, 34, 0x00, 0x01, MossdeepCity_Gym_EventScript_LeftGymStatue
 	@ BgEvent 1
-	semantic_bg_script_event 8, 34, 0x00, 0x01, EventScript_JP_0820B7AC
+	semantic_bg_script_event 8, 34, 0x00, 0x01, MossdeepCity_Gym_EventScript_RightGymStatue
 MossdeepCity_Gym_MapEvents: @ 0x0850B090
 	@ struct MapEvents
 	semantic_map_events 36, 14, 9, 2, MossdeepCity_Gym_ObjectEvents, MossdeepCity_Gym_WarpEvents, MossdeepCity_Gym_CoordEvents, MossdeepCity_Gym_BgEvents

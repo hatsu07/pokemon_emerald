@@ -81,15 +81,15 @@ LilycoveCity_DepartmentStoreRooftop_Text_DecidedAgainstBuyingDrink: @ 0x0820B180
 	@ analyzed canonical ROM range 0x0820B18C-0x0820B83D
 	@ semantic recovery: script_data; byte-verified against linked ROM
 	.byte 0x00
-.globl EventScript_JP_0820B18D
-EventScript_JP_0820B18D: @ 0x0820B18D
+.globl LilycoveCity_DepartmentStoreElevator_EventScript_Attendant
+LilycoveCity_DepartmentStoreElevator_EventScript_Attendant: @ 0x0820B18D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	setvar 0x8004, 0x0000
 	checkflag 0x0002
-	call_if 0x00, EventScript_JP_0820B365
+	call_if 0x00, LilycoveCity_DepartmentStoreElevator_EventScript_SetFloor
 	copyvar 0x8005, 0x4043
 	@ event command: special
 	special ShowDeptStoreElevatorFloorSelect
@@ -99,64 +99,64 @@ EventScript_JP_0820B18D: @ 0x0820B18D
 	specialvar_ 0x800D, 0x01AE
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_0820B1F2
+	goto_if 0x01, LilycoveCity_DepartmentStoreElevator_EventScript_ChooseFloorFrom5th
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0820B1FE
+	goto_if 0x01, LilycoveCity_DepartmentStoreElevator_EventScript_ChooseFloorFrom4th
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_0820B20A
+	goto_if 0x01, LilycoveCity_DepartmentStoreElevator_EventScript_ChooseFloorFrom3rd
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_0820B216
+	goto_if 0x01, LilycoveCity_DepartmentStoreElevator_EventScript_ChooseFloorFrom2nd
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_0820B222
+	goto_if 0x01, LilycoveCity_DepartmentStoreElevator_EventScript_ChooseFloorFrom1st
 	end
-EventScript_JP_0820B1F2: @ 0x0820B1F2
+LilycoveCity_DepartmentStoreElevator_EventScript_ChooseFloorFrom5th: @ 0x0820B1F2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	multichoicedefault 0x00, 0x00, 0x39, 0x00, 0x00
-	goto EventScript_JP_0820B22E
+	goto LilycoveCity_DepartmentStoreElevator_EventScript_ChooseFloor
 	.byte 0x02
-EventScript_JP_0820B1FE: @ 0x0820B1FE
+LilycoveCity_DepartmentStoreElevator_EventScript_ChooseFloorFrom4th: @ 0x0820B1FE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	multichoicedefault 0x00, 0x00, 0x39, 0x01, 0x00
-	goto EventScript_JP_0820B22E
+	goto LilycoveCity_DepartmentStoreElevator_EventScript_ChooseFloor
 	.byte 0x02
-EventScript_JP_0820B20A: @ 0x0820B20A
+LilycoveCity_DepartmentStoreElevator_EventScript_ChooseFloorFrom3rd: @ 0x0820B20A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	multichoicedefault 0x00, 0x00, 0x39, 0x02, 0x00
-	goto EventScript_JP_0820B22E
+	goto LilycoveCity_DepartmentStoreElevator_EventScript_ChooseFloor
 	.byte 0x02
-EventScript_JP_0820B216: @ 0x0820B216
+LilycoveCity_DepartmentStoreElevator_EventScript_ChooseFloorFrom2nd: @ 0x0820B216
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	multichoicedefault 0x00, 0x00, 0x39, 0x03, 0x00
-	goto EventScript_JP_0820B22E
+	goto LilycoveCity_DepartmentStoreElevator_EventScript_ChooseFloor
 	.byte 0x02
-EventScript_JP_0820B222: @ 0x0820B222
+LilycoveCity_DepartmentStoreElevator_EventScript_ChooseFloorFrom1st: @ 0x0820B222
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	multichoicedefault 0x00, 0x00, 0x39, 0x04, 0x00
-	goto EventScript_JP_0820B22E
+	goto LilycoveCity_DepartmentStoreElevator_EventScript_ChooseFloor
 	.byte 0x02
-EventScript_JP_0820B22E: @ 0x0820B22E
+LilycoveCity_DepartmentStoreElevator_EventScript_ChooseFloor: @ 0x0820B22E
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_0820B321
+	goto_if 0x01, LilycoveCity_DepartmentStoreElevator_EventScript_5thFloor
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0820B2F9
+	goto_if 0x01, LilycoveCity_DepartmentStoreElevator_EventScript_4thFloor
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_0820B2D1
+	goto_if 0x01, LilycoveCity_DepartmentStoreElevator_EventScript_3rdFloor
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_0820B2A9
+	goto_if 0x01, LilycoveCity_DepartmentStoreElevator_EventScript_2ndFloor
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_0820B281
+	goto_if 0x01, LilycoveCity_DepartmentStoreElevator_EventScript_1stFloor
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_0820B349
+	goto_if 0x01, LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_0820B349
+	goto_if 0x01, LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect
 	end
-EventScript_JP_0820B281: @ 0x0820B281
+LilycoveCity_DepartmentStoreElevator_EventScript_1stFloor: @ 0x0820B281
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8006, 0x0004
@@ -164,7 +164,7 @@ EventScript_JP_0820B281: @ 0x0820B281
 	setdynamicwarp MAP_ID_LILYCOVE_CITY_DEPARTMENT_STORE_1F, 0xFF, 0x0002, 0x0001
 	.byte 0x21, 0x43, 0x40, 0x04, 0x00, 0x06, 0x01, 0x49, 0xB3, 0x20, 0x08, 0x04, 0x4E, 0xB3, 0x20, 0x08
 	.byte 0x16, 0x43, 0x40, 0x04, 0x00, 0x05, 0x49, 0xB3, 0x20, 0x08, 0x02
-EventScript_JP_0820B2A9: @ 0x0820B2A9
+LilycoveCity_DepartmentStoreElevator_EventScript_2ndFloor: @ 0x0820B2A9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8006, 0x0005
@@ -172,7 +172,7 @@ EventScript_JP_0820B2A9: @ 0x0820B2A9
 	setdynamicwarp MAP_ID_LILYCOVE_CITY_DEPARTMENT_STORE_2F, 0xFF, 0x0002, 0x0001
 	.byte 0x21, 0x43, 0x40, 0x05, 0x00, 0x06, 0x01, 0x49, 0xB3, 0x20, 0x08, 0x04, 0x4E, 0xB3, 0x20, 0x08
 	.byte 0x16, 0x43, 0x40, 0x05, 0x00, 0x05, 0x49, 0xB3, 0x20, 0x08, 0x02
-EventScript_JP_0820B2D1: @ 0x0820B2D1
+LilycoveCity_DepartmentStoreElevator_EventScript_3rdFloor: @ 0x0820B2D1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8006, 0x0006
@@ -180,7 +180,7 @@ EventScript_JP_0820B2D1: @ 0x0820B2D1
 	setdynamicwarp MAP_ID_LILYCOVE_CITY_DEPARTMENT_STORE_3F, 0xFF, 0x0002, 0x0001
 	.byte 0x21, 0x43, 0x40, 0x06, 0x00, 0x06, 0x01, 0x49, 0xB3, 0x20, 0x08, 0x04, 0x4E, 0xB3, 0x20, 0x08
 	.byte 0x16, 0x43, 0x40, 0x06, 0x00, 0x05, 0x49, 0xB3, 0x20, 0x08, 0x02
-EventScript_JP_0820B2F9: @ 0x0820B2F9
+LilycoveCity_DepartmentStoreElevator_EventScript_4thFloor: @ 0x0820B2F9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8006, 0x0007
@@ -188,7 +188,7 @@ EventScript_JP_0820B2F9: @ 0x0820B2F9
 	setdynamicwarp MAP_ID_LILYCOVE_CITY_DEPARTMENT_STORE_4F, 0xFF, 0x0002, 0x0001
 	.byte 0x21, 0x43, 0x40, 0x07, 0x00, 0x06, 0x01, 0x49, 0xB3, 0x20, 0x08, 0x04, 0x4E, 0xB3, 0x20, 0x08
 	.byte 0x16, 0x43, 0x40, 0x07, 0x00, 0x05, 0x49, 0xB3, 0x20, 0x08, 0x02
-EventScript_JP_0820B321: @ 0x0820B321
+LilycoveCity_DepartmentStoreElevator_EventScript_5thFloor: @ 0x0820B321
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8006, 0x0008
@@ -196,7 +196,7 @@ EventScript_JP_0820B321: @ 0x0820B321
 	setdynamicwarp MAP_ID_LILYCOVE_CITY_DEPARTMENT_STORE_5F, 0xFF, 0x0002, 0x0001
 	.byte 0x21, 0x43, 0x40, 0x08, 0x00, 0x06, 0x01, 0x49, 0xB3, 0x20, 0x08, 0x04, 0x4E, 0xB3, 0x20, 0x08
 	.byte 0x16, 0x43, 0x40, 0x08, 0x00, 0x05, 0x49, 0xB3, 0x20, 0x08, 0x02
-EventScript_JP_0820B349: @ 0x0820B349
+LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect: @ 0x0820B349
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -205,7 +205,7 @@ EventScript_JP_0820B349: @ 0x0820B349
 	end
 	.byte 0x25, 0x0A, 0x02, 0x68, 0x4F, 0x0F, 0x80, 0x2D, 0x36, 0x24, 0x08, 0x51, 0x00, 0x00, 0x30, 0x25
 	.byte 0x11, 0x01, 0x27, 0x29, 0x02, 0x00, 0x03
-EventScript_JP_0820B365: @ 0x0820B365
+LilycoveCity_DepartmentStoreElevator_EventScript_SetFloor: @ 0x0820B365
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -214,72 +214,72 @@ EventScript_JP_0820B365: @ 0x0820B365
 gMapScriptDispatch_MossdeepCity_Gym_OnLoad: @ 0x0820B369
 	@ map script dispatch table
 	.byte 0x01
-	.4byte EventScript_JP_0820B36F
+	.4byte MossdeepCity_Gym_OnLoad
 	.byte 0
-EventScript_JP_0820B36F: @ 0x0820B36F
+MossdeepCity_Gym_OnLoad: @ 0x0820B36F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkflag 0x0064
-	goto_if 0x01, EventScript_JP_0820B3A6
-	goto EventScript_JP_0820B37E
+	goto_if 0x01, MossdeepCity_Gym_EventScript_SetSwitch1Metatiles
+	goto MossdeepCity_Gym_EventScript_CheckSwitch2
 	.byte 0x02
-EventScript_JP_0820B37E: @ 0x0820B37E
+MossdeepCity_Gym_EventScript_CheckSwitch2: @ 0x0820B37E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkflag 0x0065
-	goto_if 0x01, EventScript_JP_0820B3BE
-	goto EventScript_JP_0820B38D
+	goto_if 0x01, MossdeepCity_Gym_EventScript_SetSwitch2Metatiles
+	goto MossdeepCity_Gym_EventScript_CheckSwitch3
 	.byte 0x02
-EventScript_JP_0820B38D: @ 0x0820B38D
+MossdeepCity_Gym_EventScript_CheckSwitch3: @ 0x0820B38D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkflag 0x0066
-	goto_if 0x01, EventScript_JP_0820B3D6
-	goto EventScript_JP_0820B39C
+	goto_if 0x01, MossdeepCity_Gym_EventScript_SetSwitch3Metatiles
+	goto MossdeepCity_Gym_EventScript_CheckSwitch4
 	.byte 0x02
-EventScript_JP_0820B39C: @ 0x0820B39C
+MossdeepCity_Gym_EventScript_CheckSwitch4: @ 0x0820B39C
 	checkflag 0x0067
-	goto_if 0x01, EventScript_JP_0820B3EE
+	goto_if 0x01, MossdeepCity_Gym_EventScript_SetSwitch4Metatiles
 	end
-EventScript_JP_0820B3A6: @ 0x0820B3A6
+MossdeepCity_Gym_EventScript_SetSwitch1Metatiles: @ 0x0820B3A6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setmetatile 0x0005, 0x0005, 0x0204, 0x0000
 	setmetatile 0x0002, 0x0007, 0x0239, 0x0001
-	goto EventScript_JP_0820B37E
+	goto MossdeepCity_Gym_EventScript_CheckSwitch2
 	.byte 0x02
-EventScript_JP_0820B3BE: @ 0x0820B3BE
+MossdeepCity_Gym_EventScript_SetSwitch2Metatiles: @ 0x0820B3BE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setmetatile 0x0008, 0x000E, 0x0204, 0x0000
 	setmetatile 0x0008, 0x000A, 0x0239, 0x0001
-	goto EventScript_JP_0820B38D
+	goto MossdeepCity_Gym_EventScript_CheckSwitch3
 	.byte 0x02
-EventScript_JP_0820B3D6: @ 0x0820B3D6
+MossdeepCity_Gym_EventScript_SetSwitch3Metatiles: @ 0x0820B3D6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setmetatile 0x000F, 0x0011, 0x020C, 0x0000
 	setmetatile 0x0011, 0x000F, 0x0239, 0x0001
-	goto EventScript_JP_0820B39C
+	goto MossdeepCity_Gym_EventScript_CheckSwitch4
 	.byte 0x02
-EventScript_JP_0820B3EE: @ 0x0820B3EE
+MossdeepCity_Gym_EventScript_SetSwitch4Metatiles: @ 0x0820B3EE
 	setmetatile 0x0001, 0x0017, 0x020D, 0x0000
 	setmetatile 0x0005, 0x0018, 0x0239, 0x0001
 	end
-.globl EventScript_JP_0820B401
-EventScript_JP_0820B401: @ 0x0820B401
+.globl MossdeepCity_Gym_EventScript_TateAndLiza
+MossdeepCity_Gym_EventScript_TateAndLiza: @ 0x0820B401
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE_NO_MUSIC, 0x010F, 0x0000, MossdeepCity_Gym_Text_TateAndLizaIntro, MossdeepCity_Gym_Text_TateAndLizaDefeat, MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons, EventScript_JP_0820B43A
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE_NO_MUSIC, 0x010F, 0x0000, MossdeepCity_Gym_Text_TateAndLizaIntro, MossdeepCity_Gym_Text_TateAndLizaDefeat, MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons, MossdeepCity_Gym_EventScript_TateAndLizaDefeated
 	specialvar_ 0x800D, 0x0039
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0820B4E7
+	goto_if 0x01, MossdeepCity_Gym_EventScript_TateAndLizaRematch
 	checkflag 0x00AB
-	goto_if 0x00, EventScript_JP_0820B4A0
+	goto_if 0x00, MossdeepCity_Gym_EventScript_GiveCalmMind2
 	loadword 0x00, MossdeepCity_Gym_Text_TateAndLizaPostBattle
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820B43A: @ 0x0820B43A
+MossdeepCity_Gym_EventScript_TateAndLizaDefeated: @ 0x0820B43A
 	message MossdeepCity_Gym_Text_ReceivedMindBadge
 	waitmessage
 	call 0x0824310A
@@ -300,7 +300,7 @@ EventScript_JP_0820B43A: @ 0x0820B43A
 	setvar 0x405D, 0x0001
 	setflag 0x02F1
 	setvar 0x409F, 0x0001
-	call EventScript_JP_0820B4C4
+	call MossdeepCity_Gym_EventScript_GiveCalmMind
 	closemessage
 	delay 0x001E
 	playfanfare 0x01CC
@@ -312,7 +312,7 @@ EventScript_JP_0820B43A: @ 0x0820B43A
 	setflag 0x01D8
 	release
 	end
-EventScript_JP_0820B4A0: @ 0x0820B4A0
+MossdeepCity_Gym_EventScript_GiveCalmMind2: @ 0x0820B4A0
 	setorcopyvar 0x8000, 0x0124
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
@@ -323,7 +323,7 @@ EventScript_JP_0820B4A0: @ 0x0820B4A0
 	setflag 0x00AB
 	release
 	end
-EventScript_JP_0820B4C4: @ 0x0820B4C4
+MossdeepCity_Gym_EventScript_GiveCalmMind: @ 0x0820B4C4
 	setorcopyvar 0x8000, 0x0124
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
@@ -333,7 +333,7 @@ EventScript_JP_0820B4C4: @ 0x0820B4C4
 	callstd 0x04
 	setflag 0x00AB
 	return
-EventScript_JP_0820B4E7: @ 0x0820B4E7
+MossdeepCity_Gym_EventScript_TateAndLizaRematch: @ 0x0820B4E7
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_REMATCH_DOUBLE, 0x010F, 0x0000, MossdeepCity_Gym_Text_TateAndLizaPreRematch, MossdeepCity_Gym_Text_TateAndLizaRematchDefeat, MossdeepCity_Gym_Text_TateAndLizaRematchNeedTwoMons
 	loadword 0x00, MossdeepCity_Gym_Text_TateAndLizaPostRematch
@@ -367,140 +367,140 @@ EventText_JP_0820B635: @ 0x0820B635
 	.string "れヌ　ぽ{EOS}"
 	.byte 0x00, 0x99, 0xB7, 0x20, 0x08, 0x51, 0x00, 0x00, 0xA2, 0x01, 0x00, 0x17, 0x00, 0x04, 0x02, 0x00
 	.byte 0x00, 0xA2, 0x05, 0x00, 0x18, 0x00, 0x38, 0x02, 0x01, 0x00, 0x05, 0x31, 0xB5, 0x20, 0x08, 0x02
-.globl EventScript_JP_0820B65A
-EventScript_JP_0820B65A: @ 0x0820B65A
+.globl MossdeepCity_Gym_EventScript_WarpToEntrance
+MossdeepCity_Gym_EventScript_WarpToEntrance: @ 0x0820B65A
 	lockall
 	@ event command: warp7
 	warp7 MAP_ID_MOSSDEEP_CITY_GYM, 0xFF, 0x0007, 0x001E
 	.byte 0x27, 0x6B, 0x02
-.globl EventScript_JP_0820B666
-EventScript_JP_0820B666: @ 0x0820B666
+.globl MossdeepCity_Gym_EventScript_Preston
+MossdeepCity_Gym_EventScript_Preston: @ 0x0820B666
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x00E9, 0x0000, MossdeepCity_Gym_Text_PrestonIntro, MossdeepCity_Gym_Text_PrestonDefeat
 	loadword 0x00, MossdeepCity_Gym_Text_PrestonPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820B67D
-EventScript_JP_0820B67D: @ 0x0820B67D
+.globl MossdeepCity_Gym_EventScript_Virgil
+MossdeepCity_Gym_EventScript_Virgil: @ 0x0820B67D
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x00EA, 0x0000, MossdeepCity_Gym_Text_VirgilIntro, MossdeepCity_Gym_Text_VirgilDefeat
 	loadword 0x00, MossdeepCity_Gym_Text_VirgilPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820B694
-EventScript_JP_0820B694: @ 0x0820B694
+.globl MossdeepCity_Gym_EventScript_Blake
+MossdeepCity_Gym_EventScript_Blake: @ 0x0820B694
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x00EB, 0x0000, MossdeepCity_Gym_Text_BlakeIntro, MossdeepCity_Gym_Text_BlakeDefeat
 	loadword 0x00, MossdeepCity_Gym_Text_BlakePostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820B6AB
-EventScript_JP_0820B6AB: @ 0x0820B6AB
+.globl MossdeepCity_Gym_EventScript_Hannah
+MossdeepCity_Gym_EventScript_Hannah: @ 0x0820B6AB
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x00F4, 0x0000, MossdeepCity_Gym_Text_HannahIntro, MossdeepCity_Gym_Text_HannahDefeat
 	loadword 0x00, MossdeepCity_Gym_Text_HannahPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820B6C2
-EventScript_JP_0820B6C2: @ 0x0820B6C2
+.globl MossdeepCity_Gym_EventScript_Samantha
+MossdeepCity_Gym_EventScript_Samantha: @ 0x0820B6C2
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x00F5, 0x0000, MossdeepCity_Gym_Text_SamanthaIntro, MossdeepCity_Gym_Text_SamanthaDefeat
 	loadword 0x00, MossdeepCity_Gym_Text_SamanthaPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820B6D9
-EventScript_JP_0820B6D9: @ 0x0820B6D9
+.globl MossdeepCity_Gym_EventScript_Maura
+MossdeepCity_Gym_EventScript_Maura: @ 0x0820B6D9
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x00F6, 0x0000, MossdeepCity_Gym_Text_MauraIntro, MossdeepCity_Gym_Text_MauraDefeat
 	loadword 0x00, MossdeepCity_Gym_Text_MauraPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820B6F0
-EventScript_JP_0820B6F0: @ 0x0820B6F0
+.globl MossdeepCity_Gym_EventScript_Sylvia
+MossdeepCity_Gym_EventScript_Sylvia: @ 0x0820B6F0
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x023F, 0x0000, MossdeepCity_Gym_Text_SylviaIntro, MossdeepCity_Gym_Text_SylviaDefeat
 	loadword 0x00, MossdeepCity_Gym_Text_SylviaPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820B707
-EventScript_JP_0820B707: @ 0x0820B707
+.globl MossdeepCity_Gym_EventScript_Nate
+MossdeepCity_Gym_EventScript_Nate: @ 0x0820B707
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x0246, 0x0000, MossdeepCity_Gym_Text_NateIntro, MossdeepCity_Gym_Text_NateDefeat
 	loadword 0x00, MossdeepCity_Gym_Text_NatePostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820B71E
-EventScript_JP_0820B71E: @ 0x0820B71E
+.globl MossdeepCity_Gym_EventScript_Macey
+MossdeepCity_Gym_EventScript_Macey: @ 0x0820B71E
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x024F, 0x0000, MossdeepCity_Gym_Text_MaceyIntro, MossdeepCity_Gym_Text_MaceyDefeat
 	loadword 0x00, MossdeepCity_Gym_Text_MaceyPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820B735
-EventScript_JP_0820B735: @ 0x0820B735
+.globl MossdeepCity_Gym_EventScript_Clifford
+MossdeepCity_Gym_EventScript_Clifford: @ 0x0820B735
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x0248, 0x0000, MossdeepCity_Gym_Text_CliffordIntro, MossdeepCity_Gym_Text_CliffordDefeat
 	loadword 0x00, MossdeepCity_Gym_Text_CliffordPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820B74C
-EventScript_JP_0820B74C: @ 0x0820B74C
+.globl MossdeepCity_Gym_EventScript_Nicholas
+MossdeepCity_Gym_EventScript_Nicholas: @ 0x0820B74C
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x0249, 0x0000, MossdeepCity_Gym_Text_NicholasIntro, MossdeepCity_Gym_Text_NicholasDefeat
 	loadword 0x00, MossdeepCity_Gym_Text_NicholasPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820B763
-EventScript_JP_0820B763: @ 0x0820B763
+.globl MossdeepCity_Gym_EventScript_Kathleen
+MossdeepCity_Gym_EventScript_Kathleen: @ 0x0820B763
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x0247, 0x0000, MossdeepCity_Gym_Text_KathleenIntro, MossdeepCity_Gym_Text_KathleenDefeat
 	loadword 0x00, MossdeepCity_Gym_Text_KathleenPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820B77A
-EventScript_JP_0820B77A: @ 0x0820B77A
+.globl MossdeepCity_Gym_EventScript_GymGuide
+MossdeepCity_Gym_EventScript_GymGuide: @ 0x0820B77A
 	lock
 	faceplayer
 	checkflag 0x04F6
-	goto_if 0x01, EventScript_JP_0820B78F
+	goto_if 0x01, MossdeepCity_Gym_EventScript_GymGuidePostVictory
 	loadword 0x00, MossdeepCity_Gym_Text_GymGuideAdvice
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820B78F: @ 0x0820B78F
+MossdeepCity_Gym_EventScript_GymGuidePostVictory: @ 0x0820B78F
 	loadword 0x00, MossdeepCity_Gym_Text_GymGuidePostVictory
 	callstd 0x04
 	release
 	end
 	.byte 0x14, 0x14, 0xFE
-.globl EventScript_JP_0820B79C
-EventScript_JP_0820B79C: @ 0x0820B79C
+.globl MossdeepCity_Gym_EventScript_LeftGymStatue
+MossdeepCity_Gym_EventScript_LeftGymStatue: @ 0x0820B79C
 	lockall
 	checkflag 0x086D
-	goto_if 0x01, EventScript_JP_0820B7BC
-	goto EventScript_JP_0820B7C6
+	goto_if 0x01, MossdeepCity_Gym_EventScript_GymStatueCertified
+	goto MossdeepCity_Gym_EventScript_GymStatue
 	.byte 0x02
-.globl EventScript_JP_0820B7AC
-EventScript_JP_0820B7AC: @ 0x0820B7AC
+.globl MossdeepCity_Gym_EventScript_RightGymStatue
+MossdeepCity_Gym_EventScript_RightGymStatue: @ 0x0820B7AC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	checkflag 0x086D
-	goto_if 0x01, EventScript_JP_0820B7BC
-	goto EventScript_JP_0820B7C6
+	goto_if 0x01, MossdeepCity_Gym_EventScript_GymStatueCertified
+	goto MossdeepCity_Gym_EventScript_GymStatue
 	.byte 0x02
-EventScript_JP_0820B7BC: @ 0x0820B7BC
+MossdeepCity_Gym_EventScript_GymStatueCertified: @ 0x0820B7BC
 	loadword 0x00, MossdeepCity_Gym_Text_GymStatueCertified
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_0820B7C6: @ 0x0820B7C6
+MossdeepCity_Gym_EventScript_GymStatue: @ 0x0820B7C6
 	loadword 0x00, MossdeepCity_Gym_Text_GymStatue
 	callstd 0x04
 	releaseall
 	end
-.globl EventScript_JP_0820B7D0
-EventScript_JP_0820B7D0: @ 0x0820B7D0
+.globl MossdeepCity_Gym_EventScript_YellowFloorSwitch
+MossdeepCity_Gym_EventScript_YellowFloorSwitch: @ 0x0820B7D0
 	playse 0x0023
 	waitse
 	playse 0x002F
@@ -513,8 +513,8 @@ EventScript_JP_0820B7D0: @ 0x0820B7D0
 	waitmovement 0x0000
 	mossdeepgym4
 	end
-.globl EventScript_JP_0820B7E6
-EventScript_JP_0820B7E6: @ 0x0820B7E6
+.globl MossdeepCity_Gym_EventScript_BlueFloorSwitch
+MossdeepCity_Gym_EventScript_BlueFloorSwitch: @ 0x0820B7E6
 	playse 0x0023
 	waitse
 	playse 0x002F
@@ -527,8 +527,8 @@ EventScript_JP_0820B7E6: @ 0x0820B7E6
 	waitmovement 0x0000
 	mossdeepgym4
 	end
-.globl EventScript_JP_0820B7FC
-EventScript_JP_0820B7FC: @ 0x0820B7FC
+.globl MossdeepCity_Gym_EventScript_GreenFloorSwitch
+MossdeepCity_Gym_EventScript_GreenFloorSwitch: @ 0x0820B7FC
 	playse 0x0023
 	waitse
 	playse 0x002F
@@ -541,8 +541,8 @@ EventScript_JP_0820B7FC: @ 0x0820B7FC
 	waitmovement 0x0000
 	mossdeepgym4
 	end
-.globl EventScript_JP_0820B812
-EventScript_JP_0820B812: @ 0x0820B812
+.globl MossdeepCity_Gym_EventScript_PurpleFloorSwitch
+MossdeepCity_Gym_EventScript_PurpleFloorSwitch: @ 0x0820B812
 	playse 0x0023
 	waitse
 	playse 0x002F
@@ -555,8 +555,8 @@ EventScript_JP_0820B812: @ 0x0820B812
 	waitmovement 0x0000
 	mossdeepgym4
 	end
-.globl EventScript_JP_0820B828
-EventScript_JP_0820B828: @ 0x0820B828
+.globl MossdeepCity_Gym_EventScript_RedFloorSwitch
+MossdeepCity_Gym_EventScript_RedFloorSwitch: @ 0x0820B828
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	playse 0x0023
