@@ -379,19 +379,19 @@ RustboroCity_MapEvents: @ 0x084FF294
 	semantic_map_events 16, 12, 21, 10, RustboroCity_ObjectEvents, RustboroCity_WarpEvents, RustboroCity_CoordEvents, RustboroCity_BgEvents
 FortreeCity_ObjectEvents: @ 0x084FF2A8
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x17, 0x00, 31, 3, 0x04, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_081DFE00, 0x0000
+	semantic_object_event 0x01, 0x17, 0x00, 31, 3, 0x04, 0x01, 0, 0, 0x0000, 0x0000, FortreeCity_EventScript_Man, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x08, 0x00, 32, 16, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081DFE28, 0x0000
+	semantic_object_event 0x02, 0x08, 0x00, 32, 16, 0x03, 0x02, 1, 1, 0x0000, 0x0000, FortreeCity_EventScript_Girl, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x22, 0x00, 32, 10, 0x03, 0x03, 0, 1, 0x0000, 0x0000, EventScript_JP_081DFE09, 0x0000
+	semantic_object_event 0x03, 0x22, 0x00, 32, 10, 0x03, 0x03, 0, 1, 0x0000, 0x0000, FortreeCity_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x07, 0x00, 11, 14, 0x04, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_081DFE3A, 0x0000
+	semantic_object_event 0x04, 0x07, 0x00, 11, 14, 0x04, 0x01, 0, 0, 0x0000, 0x0000, FortreeCity_EventScript_Boy, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x1D, 0x00, 8, 10, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_081DFE31, 0x0000
+	semantic_object_event 0x05, 0x1D, 0x00, 8, 10, 0x03, 0x01, 0, 0, 0x0000, 0x0000, FortreeCity_EventScript_OldMan, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0xBD, 0x00, 9, 16, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081DFE43, 0x0000
+	semantic_object_event 0x06, 0xBD, 0x00, 9, 16, 0x03, 0x08, 0, 0, 0x0000, 0x0000, FortreeCity_EventScript_GameboyKid, 0x0000
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0xCC, 0x00, 25, 8, 0x03, 0x4C, 1, 1, 0x0000, 0x0000, EventScript_JP_081DFE5E, 0x03C9
+	semantic_object_event 0x07, 0xCC, 0x00, 25, 8, 0x03, 0x4C, 1, 1, 0x0000, 0x0000, FortreeCity_EventScript_Kecleon, 0x03C9
 FortreeCity_WarpEvents: @ 0x084FF350
 	@ WarpEvent 0
 	semantic_warp_event 5, 6, 0x00, 0x00, MAP_NUM_FORTREE_CITY_POKEMON_CENTER_1F, MAP_GROUP_FORTREE_CITY_POKEMON_CENTER_1F
@@ -413,13 +413,13 @@ FortreeCity_WarpEvents: @ 0x084FF350
 	semantic_warp_event 37, 13, 0x00, 0x00, MAP_NUM_FORTREE_CITY_DECORATION_SHOP, MAP_GROUP_FORTREE_CITY_DECORATION_SHOP
 FortreeCity_BgEvents: @ 0x084FF398
 	@ BgEvent 0
-	semantic_bg_script_event 6, 9, 0x00, 0x00, EventScript_JP_081DFE4C
+	semantic_bg_script_event 6, 9, 0x00, 0x00, FortreeCity_EventScript_CitySign
 	@ BgEvent 1
 	semantic_bg_script_event 7, 6, 0x00, 0x01, Common_EventScript_ShowPokemonCenterSign
 	@ BgEvent 2
 	semantic_bg_script_event 5, 14, 0x00, 0x01, Common_EventScript_ShowPokemartSign
 	@ BgEvent 3
-	semantic_bg_script_event 26, 10, 0x00, 0x00, EventScript_JP_081DFE55
+	semantic_bg_script_event 26, 10, 0x00, 0x00, FortreeCity_EventScript_GymSign
 	@ BgEvent 4
 	semantic_bg_script_event 6, 6, 0x00, 0x01, Common_EventScript_ShowPokemonCenterSign
 	@ BgEvent 5

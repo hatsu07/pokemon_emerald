@@ -475,85 +475,85 @@ RustboroCity_Text_YouCanHave2On2Battle: @ 0x081DFD5D
 gMapScriptDispatch_FortreeCity_OnTransition_OnResume: @ 0x081DFDEE
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081DFDF9
+	.4byte FortreeCity_OnTransition
 	.byte 0x05
-	.4byte EventScript_JP_081DFDFD
+	.4byte FortreeCity_OnResume
 	.byte 0
-EventScript_JP_081DFDF9: @ 0x081DFDF9
+FortreeCity_OnTransition: @ 0x081DFDF9
 	setflag 0x087A
 	end
-EventScript_JP_081DFDFD: @ 0x081DFDFD
+FortreeCity_OnResume: @ 0x081DFDFD
 	setstepcallback 0x02
 	end
-.globl EventScript_JP_081DFE00
-EventScript_JP_081DFE00: @ 0x081DFE00
+.globl FortreeCity_EventScript_Man
+FortreeCity_EventScript_Man: @ 0x081DFE00
 	loadword 0x00, FortreeCity_Text_SawGiganticPokemonInSky
 	callstd 0x02
 	end
-.globl EventScript_JP_081DFE09
-EventScript_JP_081DFE09: @ 0x081DFE09
+.globl FortreeCity_EventScript_Woman
+FortreeCity_EventScript_Woman: @ 0x081DFE09
 	lock
 	faceplayer
 	checkflag 0x0127
-	goto_if 0x01, EventScript_JP_081DFE1E
+	goto_if 0x01, FortreeCity_EventScript_WomanGymAccessible
 	loadword 0x00, FortreeCity_Text_SomethingBlockingGym
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DFE1E: @ 0x081DFE1E
+FortreeCity_EventScript_WomanGymAccessible: @ 0x081DFE1E
 	loadword 0x00, FortreeCity_Text_ThisTimeIllBeatWinona
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081DFE28
-EventScript_JP_081DFE28: @ 0x081DFE28
+.globl FortreeCity_EventScript_Girl
+FortreeCity_EventScript_Girl: @ 0x081DFE28
 	loadword 0x00, FortreeCity_Text_TreesGrowByDrinkingRainwater
 	callstd 0x02
 	end
-.globl EventScript_JP_081DFE31
-EventScript_JP_081DFE31: @ 0x081DFE31
+.globl FortreeCity_EventScript_OldMan
+FortreeCity_EventScript_OldMan: @ 0x081DFE31
 	loadword 0x00, FortreeCity_Text_EveryoneHealthyAndLively
 	callstd 0x02
 	end
-.globl EventScript_JP_081DFE3A
-EventScript_JP_081DFE3A: @ 0x081DFE3A
+.globl FortreeCity_EventScript_Boy
+FortreeCity_EventScript_Boy: @ 0x081DFE3A
 	loadword 0x00, FortreeCity_Text_BugPokemonComeThroughWindow
 	callstd 0x02
 	end
-.globl EventScript_JP_081DFE43
-EventScript_JP_081DFE43: @ 0x081DFE43
+.globl FortreeCity_EventScript_GameboyKid
+FortreeCity_EventScript_GameboyKid: @ 0x081DFE43
 	loadword 0x00, FortreeCity_Text_PokemonThatEvolveWhenTraded
 	callstd 0x02
 	end
-.globl EventScript_JP_081DFE4C
-EventScript_JP_081DFE4C: @ 0x081DFE4C
+.globl FortreeCity_EventScript_CitySign
+FortreeCity_EventScript_CitySign: @ 0x081DFE4C
 	loadword 0x00, FortreeCity_Text_CitySign
 	callstd 0x03
 	end
-.globl EventScript_JP_081DFE55
-EventScript_JP_081DFE55: @ 0x081DFE55
+.globl FortreeCity_EventScript_GymSign
+FortreeCity_EventScript_GymSign: @ 0x081DFE55
 	loadword 0x00, FortreeCity_Text_GymSign
 	callstd 0x03
 	end
-.globl EventScript_JP_081DFE5E
-EventScript_JP_081DFE5E: @ 0x081DFE5E
+.globl FortreeCity_EventScript_Kecleon
+FortreeCity_EventScript_Kecleon: @ 0x081DFE5E
 	lock
 	faceplayer
 	checkitem 0x0120, 0x0001
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081DFE7A
+	goto_if 0x01, FortreeCity_EventScript_AskUseDevonScope
 	loadword 0x00, FortreeCity_Text_SomethingUnseeable
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DFE7A: @ 0x081DFE7A
+FortreeCity_EventScript_AskUseDevonScope: @ 0x081DFE7A
 	loadword 0x00, FortreeCity_Text_UnseeableUseDevonScope
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081DFE8F
+	goto_if 0x01, FortreeCity_EventScript_UseDevonScope
 	release
 	end
-EventScript_JP_081DFE8F: @ 0x081DFE8F
+FortreeCity_EventScript_UseDevonScope: @ 0x081DFE8F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FortreeCity_Text_UsedDevonScopePokemonFled
