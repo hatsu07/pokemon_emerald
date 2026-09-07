@@ -878,21 +878,21 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Book: @ 0x081F1A68
 	@ ANALYSIS: SOURCE_RANGE offset=0x1F28D3, size=0xFB3D
 	@ semantic recovery: script_data; byte-verified against linked ROM
 	.byte 0x00
-.globl EventScript_JP_081F28D4
-EventScript_JP_081F28D4: @ 0x081F28D4
+.globl OldaleTown_House1_EventScript_Woman
+OldaleTown_House1_EventScript_Woman: @ 0x081F28D4
 	loadword 0x00, EventText_JP_081F28DD
 	callstd 0x02
 	end
 EventText_JP_081F28DD: @ 0x081F28DD
 	.string "ポケモンしょうぶの　とき\nポケモンの　リストの　ひだりに　いる\lポケモンが　とびだして　たたかうの\pだから　つれあるく　ポケモンが　ふえてきたら\nポケモンの　じゅんばんを　かえると\lしょうぶが　ゆうりに　なるかも!{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081F294A
-EventScript_JP_081F294A: @ 0x081F294A
+.globl OldaleTown_House2_EventScript_Woman
+OldaleTown_House2_EventScript_Woman: @ 0x081F294A
 	loadword 0x00, EventText_JP_081F295C
 	callstd 0x02
 	end
-.globl EventScript_JP_081F2953
-EventScript_JP_081F2953: @ 0x081F2953
+.globl OldaleTown_House2_EventScript_Man
+OldaleTown_House2_EventScript_Man: @ 0x081F2953
 	loadword 0x00, EventText_JP_081F297B
 	callstd 0x02
 	end
@@ -903,43 +903,43 @@ EventText_JP_081F297B: @ 0x081F297B
 gMapScriptDispatch_OldaleTown_PokemonCenter_1F_OnTransition_OnResume: @ 0x081F29A2
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081F29AD
+	.4byte OldaleTown_PokemonCenter_1F_OnTransition
 	.byte 0x05
 	.4byte SharedMapScript_0824790F
 	.byte 0
-EventScript_JP_081F29AD: @ 0x081F29AD
+OldaleTown_PokemonCenter_1F_OnTransition: @ 0x081F29AD
 	setrespawn 0x000E
 	call 0x08242978
 	end
-.globl EventScript_JP_081F29B6
-EventScript_JP_081F29B6: @ 0x081F29B6
+.globl OldaleTown_PokemonCenter_1F_EventScript_Nurse
+OldaleTown_PokemonCenter_1F_EventScript_Nurse: @ 0x081F29B6
 	setvar 0x800B, 0x0001
 	call 0x082429B8
 	waitmessage
 	waitbuttonpress
 	release
 	end
-.globl EventScript_JP_081F29C4
-EventScript_JP_081F29C4: @ 0x081F29C4
+.globl OldaleTown_PokemonCenter_1F_EventScript_Gentleman
+OldaleTown_PokemonCenter_1F_EventScript_Gentleman: @ 0x081F29C4
 	loadword 0x00, EventText_JP_081F29F5
 	callstd 0x02
 	end
-.globl EventScript_JP_081F29CD
-EventScript_JP_081F29CD: @ 0x081F29CD
+.globl OldaleTown_PokemonCenter_1F_EventScript_Boy
+OldaleTown_PokemonCenter_1F_EventScript_Boy: @ 0x081F29CD
 	loadword 0x00, EventText_JP_081F2A31
 	callstd 0x02
 	end
-.globl EventScript_JP_081F29D6
-EventScript_JP_081F29D6: @ 0x081F29D6
+.globl OldaleTown_PokemonCenter_1F_EventScript_Girl
+OldaleTown_PokemonCenter_1F_EventScript_Girl: @ 0x081F29D6
 	lock
 	faceplayer
 	checkflag 0x0861
-	goto_if 0x01, EventScript_JP_081F29EB
+	goto_if 0x01, OldaleTown_PokemonCenter_1F_EventScript_WirelessClubAvailable
 	loadword 0x00, EventText_JP_081F2A73
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F29EB: @ 0x081F29EB
+OldaleTown_PokemonCenter_1F_EventScript_WirelessClubAvailable: @ 0x081F29EB
 	loadword 0x00, EventText_JP_081F2AA9
 	callstd 0x04
 	release
@@ -955,8 +955,8 @@ EventText_JP_081F2AA9: @ 0x081F2AA9
 	.byte 0x02, 0x39, 0x69, 0x24, 0x08, 0x04, 0x6A, 0x68, 0x24, 0x08, 0x01, 0xBC, 0x68, 0x24, 0x08, 0x03
 	.byte 0xCD, 0x67, 0x24, 0x08, 0x00, 0x04, 0xB2, 0x6B, 0x24, 0x08, 0x02, 0x04, 0xAD, 0x6D, 0x24, 0x08
 	.byte 0x02, 0x04, 0xD6, 0x6E, 0x24, 0x08, 0x02, 0x00
-.globl EventScript_JP_081F2B0C
-EventScript_JP_081F2B0C: @ 0x081F2B0C
+.globl OldaleTown_Mart_EventScript_Clerk
+OldaleTown_Mart_EventScript_Clerk: @ 0x081F2B0C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -964,37 +964,37 @@ EventScript_JP_081F2B0C: @ 0x081F2B0C
 	message FieldScriptText_24390F
 	waitmessage
 	checkflag 0x0074
-	goto_if 0x01, EventScript_JP_081F2B38
+	goto_if 0x01, OldaleTown_Mart_ExpandedItems
 	pokemart 0x081F2B2C
 	loadword 0x00, FieldScriptText_243920
 	callstd 0x04
 	release
 	end
 	.byte 0x0D, 0x00, 0x0E, 0x00, 0x12, 0x00, 0x11, 0x00, 0x00, 0x00, 0x6C, 0x02
-EventScript_JP_081F2B38: @ 0x081F2B38
+OldaleTown_Mart_ExpandedItems: @ 0x081F2B38
 	pokemart 0x081F2B48
 	loadword 0x00, FieldScriptText_243920
 	callstd 0x04
 	release
 	end
 	.byte 0x00, 0x04, 0x00, 0x0D, 0x00, 0x0E, 0x00, 0x12, 0x00, 0x11, 0x00, 0x00, 0x00, 0x6C, 0x02
-.globl EventScript_JP_081F2B56
-EventScript_JP_081F2B56: @ 0x081F2B56
+.globl OldaleTown_Mart_EventScript_Woman
+OldaleTown_Mart_EventScript_Woman: @ 0x081F2B56
 	lock
 	faceplayer
 	checkflag 0x0074
-	goto_if 0x01, EventScript_JP_081F2B6B
+	goto_if 0x01, OldaleTown_Mart_EventScript_PokeBallsInStock
 	loadword 0x00, EventText_JP_081F2B7E
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F2B6B: @ 0x081F2B6B
+OldaleTown_Mart_EventScript_PokeBallsInStock: @ 0x081F2B6B
 	loadword 0x00, EventText_JP_081F2B9E
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F2B75
-EventScript_JP_081F2B75: @ 0x081F2B75
+.globl OldaleTown_Mart_EventScript_Boy
+OldaleTown_Mart_EventScript_Boy: @ 0x081F2B75
 	loadword 0x00, EventText_JP_081F2BC5
 	callstd 0x02
 	end
@@ -1005,18 +1005,18 @@ EventText_JP_081F2B9E: @ 0x081F2B9E
 EventText_JP_081F2BC5: @ 0x081F2BC5
 	.string "ポケモンは　たいりょくが　なくなると\nたたかう　げんきも　なくなる\pそんな　ときは　キズぐすりを　つかって\nたいりょくを　かいふく　してあげるんだ!{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081F2C11
-EventScript_JP_081F2C11: @ 0x081F2C11
+.globl DewfordTown_House1_EventScript_Man
+DewfordTown_House1_EventScript_Man: @ 0x081F2C11
 	loadword 0x00, EventText_JP_081F2C36
 	callstd 0x02
 	end
-.globl EventScript_JP_081F2C1A
-EventScript_JP_081F2C1A: @ 0x081F2C1A
+.globl DewfordTown_House1_EventScript_Woman
+DewfordTown_House1_EventScript_Woman: @ 0x081F2C1A
 	loadword 0x00, EventText_JP_081F2C67
 	callstd 0x02
 	end
-.globl EventScript_JP_081F2C23
-EventScript_JP_081F2C23: @ 0x081F2C23
+.globl DewfordTown_House1_EventScript_Zigzagoon
+DewfordTown_House1_EventScript_Zigzagoon: @ 0x081F2C23
 	lock
 	faceplayer
 	waitse
@@ -1035,29 +1035,29 @@ EventText_JP_081F2CC4: @ 0x081F2CC4
 gMapScriptDispatch_DewfordTown_PokemonCenter_1F_OnTransition_OnResume: @ 0x081F2CCF
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081F2CDA
+	.4byte DewfordTown_PokemonCenter_1F_OnTransition
 	.byte 0x05
 	.4byte SharedMapScript_0824790F
 	.byte 0
-EventScript_JP_081F2CDA: @ 0x081F2CDA
+DewfordTown_PokemonCenter_1F_OnTransition: @ 0x081F2CDA
 	setrespawn 0x000F
 	call 0x08242978
 	end
-.globl EventScript_JP_081F2CE3
-EventScript_JP_081F2CE3: @ 0x081F2CE3
+.globl DewfordTown_PokemonCenter_1F_EventScript_Nurse
+DewfordTown_PokemonCenter_1F_EventScript_Nurse: @ 0x081F2CE3
 	setvar 0x800B, 0x0001
 	call 0x082429B8
 	waitmessage
 	waitbuttonpress
 	release
 	end
-.globl EventScript_JP_081F2CF1
-EventScript_JP_081F2CF1: @ 0x081F2CF1
+.globl DewfordTown_PokemonCenter_1F_EventScript_PokefanF
+DewfordTown_PokemonCenter_1F_EventScript_PokefanF: @ 0x081F2CF1
 	loadword 0x00, EventText_JP_081F2D03
 	callstd 0x02
 	end
-.globl EventScript_JP_081F2CFA
-EventScript_JP_081F2CFA: @ 0x081F2CFA
+.globl DewfordTown_PokemonCenter_1F_EventScript_Man
+DewfordTown_PokemonCenter_1F_EventScript_Man: @ 0x081F2CFA
 	loadword 0x00, EventText_JP_081F2D2B
 	callstd 0x02
 	end
@@ -1071,152 +1071,152 @@ EventText_JP_081F2D2B: @ 0x081F2D2B
 gMapScriptDispatch_DewfordTown_Gym_OnTransition: @ 0x081F2D87
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081F2D8D
+	.4byte DewfordTown_Gym_OnTransition
 	.byte 0
-EventScript_JP_081F2D8D: @ 0x081F2D8D
-	call EventScript_JP_081F2D93
+DewfordTown_Gym_OnTransition: @ 0x081F2D8D
+	call DewfordTown_Gym_EventScript_SetFlashLevel
 	end
-EventScript_JP_081F2D93: @ 0x081F2D93
+DewfordTown_Gym_EventScript_SetFlashLevel: @ 0x081F2D93
 	checktrainerflag 0x010A
-	goto_if 0x01, EventScript_JP_081F2DED
-	call EventScript_JP_081F2EB3
+	goto_if 0x01, DewfordTown_Gym_EventScript_SetLightsOn
+	call DewfordTown_Gym_EventScript_CountTrainersDefeated
 	copyvar 0x8001, 0x8000
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081F2E09
+	goto_if 0x01, DewfordTown_Gym_EventScript_SetFlashLevel7
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F2E05
+	goto_if 0x01, DewfordTown_Gym_EventScript_SetFlashLevel6
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081F2E01
+	goto_if 0x01, DewfordTown_Gym_EventScript_SetFlashLevel5
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_081F2DFD
+	goto_if 0x01, DewfordTown_Gym_EventScript_SetFlashLevel4
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_081F2DF9
+	goto_if 0x01, DewfordTown_Gym_EventScript_SetFlashLevel3
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_081F2DF5
-	goto EventScript_JP_081F2DF1
-EventScript_JP_081F2DED: @ 0x081F2DED
+	goto_if 0x01, DewfordTown_Gym_EventScript_SetFlashLevel2
+	goto DewfordTown_Gym_EventScript_SetFlashLevel1
+DewfordTown_Gym_EventScript_SetLightsOn: @ 0x081F2DED
 	setflashradius 0x0000
 	return
-EventScript_JP_081F2DF1: @ 0x081F2DF1
+DewfordTown_Gym_EventScript_SetFlashLevel1: @ 0x081F2DF1
 	setflashradius 0x0001
 	return
-EventScript_JP_081F2DF5: @ 0x081F2DF5
+DewfordTown_Gym_EventScript_SetFlashLevel2: @ 0x081F2DF5
 	setflashradius 0x0002
 	return
-EventScript_JP_081F2DF9: @ 0x081F2DF9
+DewfordTown_Gym_EventScript_SetFlashLevel3: @ 0x081F2DF9
 	setflashradius 0x0003
 	return
-EventScript_JP_081F2DFD: @ 0x081F2DFD
+DewfordTown_Gym_EventScript_SetFlashLevel4: @ 0x081F2DFD
 	setflashradius 0x0004
 	return
-EventScript_JP_081F2E01: @ 0x081F2E01
+DewfordTown_Gym_EventScript_SetFlashLevel5: @ 0x081F2E01
 	setflashradius 0x0005
 	return
-EventScript_JP_081F2E05: @ 0x081F2E05
+DewfordTown_Gym_EventScript_SetFlashLevel6: @ 0x081F2E05
 	setflashradius 0x0006
 	return
-EventScript_JP_081F2E09: @ 0x081F2E09
+DewfordTown_Gym_EventScript_SetFlashLevel7: @ 0x081F2E09
 	setflashradius 0x0007
 	return
-EventScript_JP_081F2E0D: @ 0x081F2E0D
-	call EventScript_JP_081F2EB3
+DewfordTown_Gym_EventScript_BrightenRoom: @ 0x081F2E0D
+	call DewfordTown_Gym_EventScript_CountTrainersDefeated
 	nop1
 	compare_var_to_var 0x8000, 0x8001
-	goto_if 0x01, EventScript_JP_081F2E65
+	goto_if 0x01, DewfordTown_Gym_EventScript_NoLightChange
 	copyvar 0x8001, 0x8000
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F2E66
+	goto_if 0x01, DewfordTown_Gym_EventScript_AnimateFlash1Trainer
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081F2E71
+	goto_if 0x01, DewfordTown_Gym_EventScript_AnimateFlash2Trainers
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_081F2E7C
+	goto_if 0x01, DewfordTown_Gym_EventScript_AnimateFlash3Trainers
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_081F2E87
+	goto_if 0x01, DewfordTown_Gym_EventScript_AnimateFlash4Trainers
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_081F2E92
+	goto_if 0x01, DewfordTown_Gym_EventScript_AnimateFlash5Trainers
 	compare_var_to_value 0x8000, 0x0006
-	goto_if 0x01, EventScript_JP_081F2E9D
-EventScript_JP_081F2E65: @ 0x081F2E65
+	goto_if 0x01, DewfordTown_Gym_EventScript_AnimateFlash6Trainers
+DewfordTown_Gym_EventScript_NoLightChange: @ 0x081F2E65
 	return
-EventScript_JP_081F2E66: @ 0x081F2E66
+DewfordTown_Gym_EventScript_AnimateFlash1Trainer: @ 0x081F2E66
 	playse 0x0023
 	animateflash 0x06
-	call EventScript_JP_081F2D93
+	call DewfordTown_Gym_EventScript_SetFlashLevel
 	return
-EventScript_JP_081F2E71: @ 0x081F2E71
+DewfordTown_Gym_EventScript_AnimateFlash2Trainers: @ 0x081F2E71
 	playse 0x0023
 	animateflash 0x05
-	call EventScript_JP_081F2D93
+	call DewfordTown_Gym_EventScript_SetFlashLevel
 	return
-EventScript_JP_081F2E7C: @ 0x081F2E7C
+DewfordTown_Gym_EventScript_AnimateFlash3Trainers: @ 0x081F2E7C
 	playse 0x0023
 	animateflash 0x04
-	call EventScript_JP_081F2D93
+	call DewfordTown_Gym_EventScript_SetFlashLevel
 	return
-EventScript_JP_081F2E87: @ 0x081F2E87
+DewfordTown_Gym_EventScript_AnimateFlash4Trainers: @ 0x081F2E87
 	playse 0x0023
 	animateflash 0x03
-	call EventScript_JP_081F2D93
+	call DewfordTown_Gym_EventScript_SetFlashLevel
 	return
-EventScript_JP_081F2E92: @ 0x081F2E92
+DewfordTown_Gym_EventScript_AnimateFlash5Trainers: @ 0x081F2E92
 	playse 0x0023
 	animateflash 0x02
-	call EventScript_JP_081F2D93
+	call DewfordTown_Gym_EventScript_SetFlashLevel
 	return
-EventScript_JP_081F2E9D: @ 0x081F2E9D
+DewfordTown_Gym_EventScript_AnimateFlash6Trainers: @ 0x081F2E9D
 	playse 0x0023
 	animateflash 0x01
-	call EventScript_JP_081F2D93
+	call DewfordTown_Gym_EventScript_SetFlashLevel
 	return
-EventScript_JP_081F2EA8: @ 0x081F2EA8
+DewfordTown_Gym_EventScript_AnimateFlashFullBrightness: @ 0x081F2EA8
 	playse 0x0023
 	animateflash 0x00
-	call EventScript_JP_081F2D93
+	call DewfordTown_Gym_EventScript_SetFlashLevel
 	return
-EventScript_JP_081F2EB3: @ 0x081F2EB3
+DewfordTown_Gym_EventScript_CountTrainersDefeated: @ 0x081F2EB3
 	setvar 0x8000, 0x0000
 	checktrainerflag 0x00B3
-	goto_if 0x00, EventScript_JP_081F2EC6
+	goto_if 0x00, DewfordTown_Gym_EventScript_CheckJocelyn
 	addvar 0x8000, 0x0001
-EventScript_JP_081F2EC6: @ 0x081F2EC6
+DewfordTown_Gym_EventScript_CheckJocelyn: @ 0x081F2EC6
 	checktrainerflag 0x01A9
-	goto_if 0x00, EventScript_JP_081F2ED4
+	goto_if 0x00, DewfordTown_Gym_EventScript_CheckLaura
 	addvar 0x8000, 0x0001
-EventScript_JP_081F2ED4: @ 0x081F2ED4
+DewfordTown_Gym_EventScript_CheckLaura: @ 0x081F2ED4
 	checktrainerflag 0x01AA
-	goto_if 0x00, EventScript_JP_081F2EE2
+	goto_if 0x00, DewfordTown_Gym_EventScript_CheckBrenden
 	addvar 0x8000, 0x0001
-EventScript_JP_081F2EE2: @ 0x081F2EE2
+DewfordTown_Gym_EventScript_CheckBrenden: @ 0x081F2EE2
 	checktrainerflag 0x023C
-	goto_if 0x00, EventScript_JP_081F2EF0
+	goto_if 0x00, DewfordTown_Gym_EventScript_CheckCristian
 	addvar 0x8000, 0x0001
-EventScript_JP_081F2EF0: @ 0x081F2EF0
+DewfordTown_Gym_EventScript_CheckCristian: @ 0x081F2EF0
 	checktrainerflag 0x023E
-	goto_if 0x00, EventScript_JP_081F2EFE
+	goto_if 0x00, DewfordTown_Gym_EventScript_CheckLilith
 	addvar 0x8000, 0x0001
-EventScript_JP_081F2EFE: @ 0x081F2EFE
+DewfordTown_Gym_EventScript_CheckLilith: @ 0x081F2EFE
 	checktrainerflag 0x023D
-	goto_if 0x00, EventScript_JP_081F2F0C
+	goto_if 0x00, DewfordTown_Gym_EventScript_StopCountingTrainers
 	addvar 0x8000, 0x0001
-EventScript_JP_081F2F0C: @ 0x081F2F0C
+DewfordTown_Gym_EventScript_StopCountingTrainers: @ 0x081F2F0C
 	return
-.globl EventScript_JP_081F2F0D
-EventScript_JP_081F2F0D: @ 0x081F2F0D
+.globl DewfordTown_Gym_EventScript_Brawly
+DewfordTown_Gym_EventScript_Brawly: @ 0x081F2F0D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC, 0x010A, 0x0000, EventText_JP_081F342C, EventText_JP_081F34A7, EventScript_JP_081F2F42
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC, 0x010A, 0x0000, EventText_JP_081F342C, EventText_JP_081F34A7, DewfordTown_Gym_EventScript_BrawlyDefeated
 	specialvar_ 0x800D, 0x0039
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F2FE7
+	goto_if 0x01, DewfordTown_Gym_EventScript_BrawlyRematch
 	checkflag 0x00A6
-	goto_if 0x00, EventScript_JP_081F2FC3
+	goto_if 0x00, DewfordTown_Gym_EventScript_GiveBulkUp2
 	loadword 0x00, EventText_JP_081F35C8
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F2F42: @ 0x081F2F42
-	call EventScript_JP_081F2EA8
+DewfordTown_Gym_EventScript_BrawlyDefeated: @ 0x081F2F42
+	call DewfordTown_Gym_EventScript_AnimateFlashFullBrightness
 	message EventText_JP_081F34DA
 	waitmessage
 	call 0x0824310A
@@ -1229,7 +1229,7 @@ EventScript_JP_081F2F42: @ 0x081F2F42
 	call_if 0x01, 0x08242F10
 	setvar 0x8008, 0x0002
 	call 0x08242FCF
-	call EventScript_JP_081F2FA0
+	call DewfordTown_Gym_EventScript_GiveBulkUp
 	closemessage
 	delay 0x001E
 	playfanfare 0x01CC
@@ -1243,7 +1243,7 @@ EventScript_JP_081F2F42: @ 0x081F2F42
 	setflag 0x0080
 	release
 	end
-EventScript_JP_081F2FA0: @ 0x081F2FA0
+DewfordTown_Gym_EventScript_GiveBulkUp: @ 0x081F2FA0
 	setorcopyvar 0x8000, 0x0128
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
@@ -1253,7 +1253,7 @@ EventScript_JP_081F2FA0: @ 0x081F2FA0
 	callstd 0x04
 	setflag 0x00A6
 	return
-EventScript_JP_081F2FC3: @ 0x081F2FC3
+DewfordTown_Gym_EventScript_GiveBulkUp2: @ 0x081F2FC3
 	setorcopyvar 0x8000, 0x0128
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
@@ -1264,127 +1264,127 @@ EventScript_JP_081F2FC3: @ 0x081F2FC3
 	setflag 0x00A6
 	release
 	end
-EventScript_JP_081F2FE7: @ 0x081F2FE7
+DewfordTown_Gym_EventScript_BrawlyRematch: @ 0x081F2FE7
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_REMATCH_DOUBLE, 0x010A, 0x0000, EventText_JP_081F363A, EventText_JP_081F36A5, EventText_JP_081F36F5
 	loadword 0x00, EventText_JP_081F36B9
 	callstd 0x06
 	end
-.globl EventScript_JP_081F3002
-EventScript_JP_081F3002: @ 0x081F3002
+.globl DewfordTown_Gym_EventScript_Takao
+DewfordTown_Gym_EventScript_Takao: @ 0x081F3002
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x00B3, 0x0000, EventText_JP_081F3212, EventText_JP_081F3227, EventScript_JP_081F301D
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x00B3, 0x0000, EventText_JP_081F3212, EventText_JP_081F3227, DewfordTown_Gym_EventScript_TakaoBrightenRoom
 	loadword 0x00, EventText_JP_081F3235
 	callstd 0x06
 	end
-EventScript_JP_081F301D: @ 0x081F301D
-	call EventScript_JP_081F2E0D
+DewfordTown_Gym_EventScript_TakaoBrightenRoom: @ 0x081F301D
+	call DewfordTown_Gym_EventScript_BrightenRoom
 	release
 	end
-.globl EventScript_JP_081F3024
-EventScript_JP_081F3024: @ 0x081F3024
+.globl DewfordTown_Gym_EventScript_Jocelyn
+DewfordTown_Gym_EventScript_Jocelyn: @ 0x081F3024
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x01A9, 0x0000, EventText_JP_081F3256, EventText_JP_081F3279, EventScript_JP_081F303F
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x01A9, 0x0000, EventText_JP_081F3256, EventText_JP_081F3279, DewfordTown_Gym_EventScript_JocelynBrightenRoom
 	loadword 0x00, EventText_JP_081F3292
 	callstd 0x06
 	end
-EventScript_JP_081F303F: @ 0x081F303F
-	call EventScript_JP_081F2E0D
+DewfordTown_Gym_EventScript_JocelynBrightenRoom: @ 0x081F303F
+	call DewfordTown_Gym_EventScript_BrightenRoom
 	release
 	end
-.globl EventScript_JP_081F3046
-EventScript_JP_081F3046: @ 0x081F3046
+.globl DewfordTown_Gym_EventScript_Laura
+DewfordTown_Gym_EventScript_Laura: @ 0x081F3046
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x01AA, 0x0000, EventText_JP_081F32DD, EventText_JP_081F32FC, EventScript_JP_081F3061
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x01AA, 0x0000, EventText_JP_081F32DD, EventText_JP_081F32FC, DewfordTown_Gym_EventScript_LauraBrightenRoom
 	loadword 0x00, EventText_JP_081F330D
 	callstd 0x06
 	end
-EventScript_JP_081F3061: @ 0x081F3061
-	call EventScript_JP_081F2E0D
+DewfordTown_Gym_EventScript_LauraBrightenRoom: @ 0x081F3061
+	call DewfordTown_Gym_EventScript_BrightenRoom
 	release
 	end
-.globl EventScript_JP_081F3068
-EventScript_JP_081F3068: @ 0x081F3068
+.globl DewfordTown_Gym_EventScript_Brenden
+DewfordTown_Gym_EventScript_Brenden: @ 0x081F3068
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x023C, 0x0000, EventText_JP_081F3395, EventText_JP_081F33AE, EventScript_JP_081F3083
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x023C, 0x0000, EventText_JP_081F3395, EventText_JP_081F33AE, DewfordTown_Gym_EventScript_BrendenBrightenRoom
 	loadword 0x00, EventText_JP_081F33C2
 	callstd 0x06
 	end
-EventScript_JP_081F3083: @ 0x081F3083
-	call EventScript_JP_081F2E0D
+DewfordTown_Gym_EventScript_BrendenBrightenRoom: @ 0x081F3083
+	call DewfordTown_Gym_EventScript_BrightenRoom
 	release
 	end
-.globl EventScript_JP_081F308A
-EventScript_JP_081F308A: @ 0x081F308A
+.globl DewfordTown_Gym_EventScript_Cristian
+DewfordTown_Gym_EventScript_Cristian: @ 0x081F308A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x023E, 0x0000, EventText_JP_081F33E2, EventText_JP_081F33FF, EventScript_JP_081F30A5
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x023E, 0x0000, EventText_JP_081F33E2, EventText_JP_081F33FF, DewfordTown_Gym_EventScript_CristianBrightenRoom
 	loadword 0x00, EventText_JP_081F3410
 	callstd 0x06
 	end
-EventScript_JP_081F30A5: @ 0x081F30A5
-	call EventScript_JP_081F2E0D
+DewfordTown_Gym_EventScript_CristianBrightenRoom: @ 0x081F30A5
+	call DewfordTown_Gym_EventScript_BrightenRoom
 	release
 	end
-.globl EventScript_JP_081F30AC
-EventScript_JP_081F30AC: @ 0x081F30AC
+.globl DewfordTown_Gym_EventScript_Lilith
+DewfordTown_Gym_EventScript_Lilith: @ 0x081F30AC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x023D, 0x0000, EventText_JP_081F334A, EventText_JP_081F3362, EventScript_JP_081F30C7
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x023D, 0x0000, EventText_JP_081F334A, EventText_JP_081F3362, DewfordTown_Gym_EventScript_LilithBrightenRoom
 	loadword 0x00, EventText_JP_081F336F
 	callstd 0x06
 	end
-EventScript_JP_081F30C7: @ 0x081F30C7
-	call EventScript_JP_081F2E0D
+DewfordTown_Gym_EventScript_LilithBrightenRoom: @ 0x081F30C7
+	call DewfordTown_Gym_EventScript_BrightenRoom
 	release
 	end
-.globl EventScript_JP_081F30CE
-EventScript_JP_081F30CE: @ 0x081F30CE
+.globl DewfordTown_Gym_EventScript_GymGuide
+DewfordTown_Gym_EventScript_GymGuide: @ 0x081F30CE
 	lock
 	faceplayer
 	checkflag 0x04F1
-	goto_if 0x01, EventScript_JP_081F30E3
+	goto_if 0x01, DewfordTown_Gym_EventScript_GymGuidePostVictory
 	loadword 0x00, EventText_JP_081F3121
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F30E3: @ 0x081F30E3
+DewfordTown_Gym_EventScript_GymGuidePostVictory: @ 0x081F30E3
 	loadword 0x00, EventText_JP_081F31ED
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F30ED
-EventScript_JP_081F30ED: @ 0x081F30ED
+.globl DewfordTown_Gym_EventScript_LeftGymStatue
+DewfordTown_Gym_EventScript_LeftGymStatue: @ 0x081F30ED
 	lockall
 	checkflag 0x0868
-	goto_if 0x01, EventScript_JP_081F310D
-	goto EventScript_JP_081F3117
+	goto_if 0x01, DewfordTown_Gym_EventScript_GymStatueCertified
+	goto DewfordTown_Gym_EventScript_GymStatue
 	.byte 0x02
-.globl EventScript_JP_081F30FD
-EventScript_JP_081F30FD: @ 0x081F30FD
+.globl DewfordTown_Gym_EventScript_RightGymStatue
+DewfordTown_Gym_EventScript_RightGymStatue: @ 0x081F30FD
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	checkflag 0x0868
-	goto_if 0x01, EventScript_JP_081F310D
-	goto EventScript_JP_081F3117
+	goto_if 0x01, DewfordTown_Gym_EventScript_GymStatueCertified
+	goto DewfordTown_Gym_EventScript_GymStatue
 	.byte 0x02
-EventScript_JP_081F310D: @ 0x081F310D
+DewfordTown_Gym_EventScript_GymStatueCertified: @ 0x081F310D
 	loadword 0x00, EventText_JP_081F361A
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081F3117: @ 0x081F3117
+DewfordTown_Gym_EventScript_GymStatue: @ 0x081F3117
 	loadword 0x00, EventText_JP_081F360D
 	callstd 0x04
 	releaseall

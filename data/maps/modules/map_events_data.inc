@@ -3584,7 +3584,7 @@ LittlerootTown_ProfessorBirchsLab_MapEvents: @ 0x08505ECC
 	semantic_map_events 6, 2, 0, 15, LittlerootTown_ProfessorBirchsLab_ObjectEvents, LittlerootTown_ProfessorBirchsLab_WarpEvents, 0, LittlerootTown_ProfessorBirchsLab_BgEvents
 OldaleTown_House1_ObjectEvents: @ 0x08505EE0
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x14, 0x00, 6, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081F28D4, 0x0000
+	semantic_object_event 0x01, 0x14, 0x00, 6, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, OldaleTown_House1_EventScript_Woman, 0x0000
 OldaleTown_House1_WarpEvents: @ 0x08505EF8
 	@ WarpEvent 0
 	semantic_warp_event 3, 8, 0x00, 0x00, MAP_NUM_OLDALE_TOWN, MAP_GROUP_OLDALE_TOWN
@@ -3595,9 +3595,9 @@ OldaleTown_House1_MapEvents: @ 0x08505F08
 	semantic_map_events 1, 2, 0, 0, OldaleTown_House1_ObjectEvents, OldaleTown_House1_WarpEvents, 0, 0
 OldaleTown_House2_ObjectEvents: @ 0x08505F1C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x12, 0x00, 4, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F294A, 0x0000
+	semantic_object_event 0x01, 0x12, 0x00, 4, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, OldaleTown_House2_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x26, 0x00, 7, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081F2953, 0x0000
+	semantic_object_event 0x02, 0x26, 0x00, 7, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, OldaleTown_House2_EventScript_Man, 0x0000
 OldaleTown_House2_WarpEvents: @ 0x08505F4C
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x01, MAP_NUM_OLDALE_TOWN, MAP_GROUP_OLDALE_TOWN
@@ -3608,13 +3608,13 @@ OldaleTown_House2_MapEvents: @ 0x08505F5C
 	semantic_map_events 2, 2, 0, 0, OldaleTown_House2_ObjectEvents, OldaleTown_House2_WarpEvents, 0, 0
 OldaleTown_PokemonCenter_1F_ObjectEvents: @ 0x08505F70
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F29B6, 0x0000
+	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, OldaleTown_PokemonCenter_1F_EventScript_Nurse, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x30, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F29C4, 0x0000
+	semantic_object_event 0x02, 0x30, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, OldaleTown_PokemonCenter_1F_EventScript_Gentleman, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x07, 0x00, 10, 6, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F29CD, 0x0000
+	semantic_object_event 0x03, 0x07, 0x00, 10, 6, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, OldaleTown_PokemonCenter_1F_EventScript_Boy, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x0E, 0x00, 3, 7, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_081F29D6, 0x0000
+	semantic_object_event 0x04, 0x0E, 0x00, 3, 7, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, OldaleTown_PokemonCenter_1F_EventScript_Girl, 0x0000
 OldaleTown_PokemonCenter_1F_WarpEvents: @ 0x08505FD0
 	@ WarpEvent 0
 	semantic_warp_event 7, 8, 0x03, 0x02, MAP_NUM_OLDALE_TOWN, MAP_GROUP_OLDALE_TOWN
@@ -3646,11 +3646,11 @@ OldaleTown_PokemonCenter_2F_MapEvents: @ 0x08506074
 	semantic_map_events 4, 3, 0, 0, OldaleTown_PokemonCenter_2F_ObjectEvents, OldaleTown_PokemonCenter_2F_WarpEvents, 0, 0
 OldaleTown_Mart_ObjectEvents: @ 0x08506088
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x53, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F2B0C, 0x0000
+	semantic_object_event 0x01, 0x53, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, OldaleTown_Mart_EventScript_Clerk, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x22, 0x00, 5, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F2B56, 0x0000
+	semantic_object_event 0x02, 0x22, 0x00, 5, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, OldaleTown_Mart_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x07, 0x00, 9, 4, 0x03, 0x03, 0, 1, 0x0000, 0x0000, EventScript_JP_081F2B75, 0x0000
+	semantic_object_event 0x03, 0x07, 0x00, 9, 4, 0x03, 0x03, 0, 1, 0x0000, 0x0000, OldaleTown_Mart_EventScript_Boy, 0x0000
 OldaleTown_Mart_WarpEvents: @ 0x085060D0
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x03, MAP_NUM_OLDALE_TOWN, MAP_GROUP_OLDALE_TOWN
@@ -3661,11 +3661,11 @@ OldaleTown_Mart_MapEvents: @ 0x085060E0
 	semantic_map_events 3, 2, 0, 0, OldaleTown_Mart_ObjectEvents, OldaleTown_Mart_WarpEvents, 0, 0
 DewfordTown_House1_ObjectEvents: @ 0x085060F4
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x18, 0x00, 6, 3, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081F2C1A, 0x0000
+	semantic_object_event 0x01, 0x18, 0x00, 6, 3, 0x03, 0x09, 0, 0, 0x0000, 0x0000, DewfordTown_House1_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x13, 0x00, 3, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F2C11, 0x0000
+	semantic_object_event 0x02, 0x13, 0x00, 3, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, DewfordTown_House1_EventScript_Man, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0xD0, 0x00, 4, 2, 0x03, 0x08, 3, 1, 0x0000, 0x0000, EventScript_JP_081F2C23, 0x0000
+	semantic_object_event 0x03, 0xD0, 0x00, 4, 2, 0x03, 0x08, 3, 1, 0x0000, 0x0000, DewfordTown_House1_EventScript_Zigzagoon, 0x0000
 DewfordTown_House1_WarpEvents: @ 0x0850613C
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x03, MAP_NUM_DEWFORD_TOWN, MAP_GROUP_DEWFORD_TOWN
@@ -3676,11 +3676,11 @@ DewfordTown_House1_MapEvents: @ 0x0850614C
 	semantic_map_events 3, 2, 0, 0, DewfordTown_House1_ObjectEvents, DewfordTown_House1_WarpEvents, 0, 0
 DewfordTown_PokemonCenter_1F_ObjectEvents: @ 0x08506160
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F2CE3, 0x0000
+	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, DewfordTown_PokemonCenter_1F_EventScript_Nurse, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x12, 0x00, 10, 6, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F2CF1, 0x0000
+	semantic_object_event 0x02, 0x12, 0x00, 10, 6, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, DewfordTown_PokemonCenter_1F_EventScript_PokefanF, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x21, 0x00, 5, 5, 0x00, 0x05, 2, 1, 0x0000, 0x0000, EventScript_JP_081F2CFA, 0x0000
+	semantic_object_event 0x03, 0x21, 0x00, 5, 5, 0x00, 0x05, 2, 1, 0x0000, 0x0000, DewfordTown_PokemonCenter_1F_EventScript_Man, 0x0000
 DewfordTown_PokemonCenter_1F_WarpEvents: @ 0x085061A8
 	@ WarpEvent 0
 	semantic_warp_event 7, 8, 0x03, 0x01, MAP_NUM_DEWFORD_TOWN, MAP_GROUP_DEWFORD_TOWN
@@ -3712,21 +3712,21 @@ DewfordTown_PokemonCenter_2F_MapEvents: @ 0x0850624C
 	semantic_map_events 4, 3, 0, 0, DewfordTown_PokemonCenter_2F_ObjectEvents, DewfordTown_PokemonCenter_2F_WarpEvents, 0, 0
 DewfordTown_Gym_ObjectEvents: @ 0x08506260
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x7E, 0x00, 4, 3, 0x00, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F2F0D, 0x0000
+	semantic_object_event 0x01, 0x7E, 0x00, 4, 3, 0x00, 0x08, 0, 0, 0x0000, 0x0000, DewfordTown_Gym_EventScript_Brawly, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x2C, 0x00, 2, 18, 0x00, 0x07, 0, 0, 0x0001, 0x0003, EventScript_JP_081F3002, 0x0000
+	semantic_object_event 0x02, 0x2C, 0x00, 2, 18, 0x00, 0x07, 0, 0, 0x0001, 0x0003, DewfordTown_Gym_EventScript_Takao, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x0E, 0x00, 15, 3, 0x03, 0x08, 0, 0, 0x0001, 0x0003, EventScript_JP_081F3024, 0x0000
+	semantic_object_event 0x03, 0x0E, 0x00, 15, 3, 0x03, 0x08, 0, 0, 0x0001, 0x0003, DewfordTown_Gym_EventScript_Jocelyn, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x0E, 0x00, 12, 25, 0x03, 0x07, 0, 0, 0x0001, 0x0002, EventScript_JP_081F3046, 0x0000
+	semantic_object_event 0x04, 0x0E, 0x00, 12, 25, 0x03, 0x07, 0, 0, 0x0001, 0x0002, DewfordTown_Gym_EventScript_Laura, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x17, 0x00, 5, 24, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F30CE, 0x0000
+	semantic_object_event 0x05, 0x17, 0x00, 5, 24, 0x03, 0x08, 0, 0, 0x0000, 0x0000, DewfordTown_Gym_EventScript_GymGuide, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x2C, 0x00, 7, 8, 0x01, 0x0A, 1, 1, 0x0001, 0x0003, EventScript_JP_081F308A, 0x0000
+	semantic_object_event 0x06, 0x2C, 0x00, 7, 8, 0x01, 0x0A, 1, 1, 0x0001, 0x0003, DewfordTown_Gym_EventScript_Cristian, 0x0000
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x0E, 0x00, 16, 9, 0x03, 0x08, 1, 1, 0x0001, 0x0003, EventScript_JP_081F30AC, 0x0000
+	semantic_object_event 0x07, 0x0E, 0x00, 16, 9, 0x03, 0x08, 1, 1, 0x0001, 0x0003, DewfordTown_Gym_EventScript_Lilith, 0x0000
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0x31, 0x00, 14, 12, 0x01, 0x0A, 1, 1, 0x0001, 0x0002, EventScript_JP_081F3068, 0x0000
+	semantic_object_event 0x08, 0x31, 0x00, 14, 12, 0x01, 0x0A, 1, 1, 0x0001, 0x0002, DewfordTown_Gym_EventScript_Brenden, 0x0000
 DewfordTown_Gym_WarpEvents: @ 0x08506320
 	@ WarpEvent 0
 	semantic_warp_event 5, 27, 0x00, 0x02, MAP_NUM_DEWFORD_TOWN, MAP_GROUP_DEWFORD_TOWN
@@ -3734,13 +3734,13 @@ DewfordTown_Gym_WarpEvents: @ 0x08506320
 	semantic_warp_event 6, 27, 0x00, 0x02, MAP_NUM_DEWFORD_TOWN, MAP_GROUP_DEWFORD_TOWN
 DewfordTown_Gym_BgEvents: @ 0x08506330
 	@ BgEvent 0
-	semantic_bg_script_event 4, 23, 0x03, 0x01, EventScript_JP_081F30ED
+	semantic_bg_script_event 4, 23, 0x03, 0x01, DewfordTown_Gym_EventScript_LeftGymStatue
 	@ BgEvent 1
-	semantic_bg_script_event 7, 23, 0x03, 0x01, EventScript_JP_081F30FD
+	semantic_bg_script_event 7, 23, 0x03, 0x01, DewfordTown_Gym_EventScript_RightGymStatue
 	@ BgEvent 2
-	semantic_bg_script_event 4, 24, 0x00, 0x01, EventScript_JP_081F30ED
+	semantic_bg_script_event 4, 24, 0x00, 0x01, DewfordTown_Gym_EventScript_LeftGymStatue
 	@ BgEvent 3
-	semantic_bg_script_event 7, 24, 0x00, 0x01, EventScript_JP_081F30FD
+	semantic_bg_script_event 7, 24, 0x00, 0x01, DewfordTown_Gym_EventScript_RightGymStatue
 DewfordTown_Gym_MapEvents: @ 0x08506360
 	@ struct MapEvents
 	semantic_map_events 8, 2, 0, 4, DewfordTown_Gym_ObjectEvents, DewfordTown_Gym_WarpEvents, 0, DewfordTown_Gym_BgEvents
