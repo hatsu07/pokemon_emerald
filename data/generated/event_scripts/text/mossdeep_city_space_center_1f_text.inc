@@ -275,17 +275,17 @@ MossdeepCity_SpaceCenter_1F_Text_MagmaIntentToStealNotice: @ 0x0820D5FC
 gMapScriptDispatch_MossdeepCity_SpaceCenter_2F_OnTransition_OnFrame: @ 0x0820D682
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_0820D68D
+	.4byte MossdeepCity_SpaceCenter_2F_OnTransition
 	.byte 0x02
 	.4byte gMapScriptConditionTable_MossdeepCity_SpaceCenter_2F_OnFrame
 	.byte 0
-EventScript_JP_0820D68D: @ 0x0820D68D
+MossdeepCity_SpaceCenter_2F_OnTransition: @ 0x0820D68D
 	compare_var_to_value 0x405D, 0x0002
-	call_if 0x01, EventScript_JP_0820D6A4
+	call_if 0x01, MossdeepCity_SpaceCenter_2F_EventScript_MoveCivilians
 	compare_var_to_value 0x409F, 0x0002
-	call_if 0x01, EventScript_JP_0820D6C9
+	call_if 0x01, MossdeepCity_SpaceCenter_2F_EventScript_MoveDefeatedGrunts
 	end
-EventScript_JP_0820D6A4: @ 0x0820D6A4
+MossdeepCity_SpaceCenter_2F_EventScript_MoveCivilians: @ 0x0820D6A4
 	clearflag 0x00CD
 	setobjectxyperm 0x0003, 0x0005, 0x0003
 	setobjectmovementtype 0x0003, 0x0A
@@ -294,7 +294,7 @@ EventScript_JP_0820D6A4: @ 0x0820D6A4
 	setobjectxyperm 0x0002, 0x0001, 0x0003
 	setobjectmovementtype 0x0002, 0x0A
 	return
-EventScript_JP_0820D6C9: @ 0x0820D6C9
+MossdeepCity_SpaceCenter_2F_EventScript_MoveDefeatedGrunts: @ 0x0820D6C9
 	setobjectxyperm 0x0005, 0x000B, 0x0002
 	setobjectxyperm 0x0007, 0x000F, 0x0002
 	setobjectxyperm 0x0006, 0x000D, 0x0004
@@ -302,9 +302,9 @@ EventScript_JP_0820D6C9: @ 0x0820D6C9
 gMapScriptConditionTable_MossdeepCity_SpaceCenter_2F_OnFrame: @ 0x0820D6DF
 	@ conditional map script table
 	.2byte 0x409F, 0x0001
-	.4byte EventScript_JP_0820D6E9
+	.4byte MossdeepCity_SpaceCenter_2F_EventScript_ThreeMagmaGrunts
 	.2byte 0
-EventScript_JP_0820D6E9: @ 0x0820D6E9
+MossdeepCity_SpaceCenter_2F_EventScript_ThreeMagmaGrunts: @ 0x0820D6E9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	playse 0x0015
@@ -319,28 +319,28 @@ EventScript_JP_0820D6E9: @ 0x0820D6E9
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_YoureOutnumberedTakeUsOn
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0820D733
+	goto_if 0x01, MossdeepCity_SpaceCenter_2F_EventScript_BattleThreeMagmaGrunts
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_GoodAnswer
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x00FF, MossdeepCity_SpaceCenter_2F_Movement_WalkUp
+	applymovement 0x00FF, MossdeepCity_SpaceCenter_2F_Movement_PlayerExit
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: warp
 	warp MAP_ID_MOSSDEEP_CITY_SPACE_CENTER_1F, 0xFF, 0x000D, 0x0001
 	.byte 0x27, 0x6B, 0x02
-MossdeepCity_SpaceCenter_2F_Movement_WalkUp: @ 0x0820D731
+MossdeepCity_SpaceCenter_2F_Movement_PlayerExit: @ 0x0820D731
 	@ object movement sequence
 	walk_up
 	step_end
-EventScript_JP_0820D733: @ 0x0820D733
+MossdeepCity_SpaceCenter_2F_EventScript_BattleThreeMagmaGrunts: @ 0x0820D733
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_Grunt5Intro
 	callstd 0x04
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x024C, 0x0000, MossdeepCity_SpaceCenter_2F_Text_Grunt5Defeat
 	@ event command: applymovement
-	applymovement 0x0006, MossdeepCity_SpaceCenter_2F_Movement_LockFacingDirection_WalkDown_UnlockFacingDirection
+	applymovement 0x0006, MossdeepCity_SpaceCenter_2F_Movement_Grunt5Defeated
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -352,7 +352,7 @@ EventScript_JP_0820D733: @ 0x0820D733
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x024D, 0x0000, MossdeepCity_SpaceCenter_2F_Text_Grunt6Defeat
 	@ event command: applymovement
-	applymovement 0x0005, MossdeepCity_SpaceCenter_2F_Movement_LockFacingDirection_WalkLeft_UnlockFacingDirection
+	applymovement 0x0005, MossdeepCity_SpaceCenter_2F_Movement_Grunt6Defeated
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -364,7 +364,7 @@ EventScript_JP_0820D733: @ 0x0820D733
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x024E, 0x0000, MossdeepCity_SpaceCenter_2F_Text_Grunt7Defeat
 	@ event command: applymovement
-	applymovement 0x0007, MossdeepCity_SpaceCenter_2F_Movement_LockFacingDirection_WalkRight_UnlockFacingDirection
+	applymovement 0x0007, MossdeepCity_SpaceCenter_2F_Movement_Grunt7Defeated
 	@ event command: waitmovement
 	waitmovement 0x0000
 	setvar 0x409F, 0x0002
@@ -373,113 +373,113 @@ EventScript_JP_0820D733: @ 0x0820D733
 	moveobjectoffscreen 0x0006
 	releaseall
 	end
-MossdeepCity_SpaceCenter_2F_Movement_LockFacingDirection_WalkLeft_UnlockFacingDirection: @ 0x0820D7AB
+MossdeepCity_SpaceCenter_2F_Movement_Grunt6Defeated: @ 0x0820D7AB
 	@ object movement sequence
 	lock_facing_direction
 	walk_left
 	unlock_facing_direction
 	step_end
-MossdeepCity_SpaceCenter_2F_Movement_LockFacingDirection_WalkDown_UnlockFacingDirection: @ 0x0820D7AF
+MossdeepCity_SpaceCenter_2F_Movement_Grunt5Defeated: @ 0x0820D7AF
 	@ object movement sequence
 	lock_facing_direction
 	walk_down
 	unlock_facing_direction
 	step_end
-MossdeepCity_SpaceCenter_2F_Movement_LockFacingDirection_WalkRight_UnlockFacingDirection: @ 0x0820D7B3
+MossdeepCity_SpaceCenter_2F_Movement_Grunt7Defeated: @ 0x0820D7B3
 	@ object movement sequence
 	lock_facing_direction
 	walk_right
 	unlock_facing_direction
 	step_end
-.globl EventScript_JP_0820D7B7
-EventScript_JP_0820D7B7: @ 0x0820D7B7
+.globl MossdeepCity_SpaceCenter_2F_EventScript_Scientist
+MossdeepCity_SpaceCenter_2F_EventScript_Scientist: @ 0x0820D7B7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x0864
-	goto_if 0x01, EventScript_JP_0820D7DE
+	goto_if 0x01, MossdeepCity_SpaceCenter_2F_EventScript_ScientistNormal
 	compare_var_to_value 0x405D, 0x0002
-	goto_if 0x01, EventScript_JP_0820D7E8
+	goto_if 0x01, MossdeepCity_SpaceCenter_2F_EventScript_ScientistMagma
 	compare_var_to_value 0x405D, 0x0002
-	goto_if 0x00, EventScript_JP_0820D7DE
-	goto EventScript_JP_0820D7E8
+	goto_if 0x00, MossdeepCity_SpaceCenter_2F_EventScript_ScientistNormal
+	goto MossdeepCity_SpaceCenter_2F_EventScript_ScientistMagma
 	.byte 0x02
-EventScript_JP_0820D7DE: @ 0x0820D7DE
+MossdeepCity_SpaceCenter_2F_EventScript_ScientistNormal: @ 0x0820D7DE
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_MossdeepIdealForRockets
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820D7E8: @ 0x0820D7E8
+MossdeepCity_SpaceCenter_2F_EventScript_ScientistMagma: @ 0x0820D7E8
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_WhyWouldMagmaStealRocketFuel
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0820D7F2
-EventScript_JP_0820D7F2: @ 0x0820D7F2
+.globl MossdeepCity_SpaceCenter_2F_EventScript_Gentleman
+MossdeepCity_SpaceCenter_2F_EventScript_Gentleman: @ 0x0820D7F2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x0864
-	goto_if 0x01, EventScript_JP_0820D819
+	goto_if 0x01, MossdeepCity_SpaceCenter_2F_EventScript_GentlemanNormal
 	compare_var_to_value 0x405D, 0x0002
-	goto_if 0x01, EventScript_JP_0820D823
+	goto_if 0x01, MossdeepCity_SpaceCenter_2F_EventScript_GentlemanMagma
 	compare_var_to_value 0x405D, 0x0002
-	goto_if 0x00, EventScript_JP_0820D819
-	goto EventScript_JP_0820D823
+	goto_if 0x00, MossdeepCity_SpaceCenter_2F_EventScript_GentlemanNormal
+	goto MossdeepCity_SpaceCenter_2F_EventScript_GentlemanMagma
 	.byte 0x02
-EventScript_JP_0820D819: @ 0x0820D819
+MossdeepCity_SpaceCenter_2F_EventScript_GentlemanNormal: @ 0x0820D819
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_WouldveLikedToBeAstronaut
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820D823: @ 0x0820D823
+MossdeepCity_SpaceCenter_2F_EventScript_GentlemanMagma: @ 0x0820D823
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_MagmaCantGetAwayWithThis
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0820D82D
-EventScript_JP_0820D82D: @ 0x0820D82D
+.globl MossdeepCity_SpaceCenter_2F_EventScript_RichBoy
+MossdeepCity_SpaceCenter_2F_EventScript_RichBoy: @ 0x0820D82D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x0864
-	goto_if 0x01, EventScript_JP_0820D854
+	goto_if 0x01, MossdeepCity_SpaceCenter_2F_EventScript_RichBoyNormal
 	compare_var_to_value 0x405D, 0x0002
-	goto_if 0x01, EventScript_JP_0820D85E
+	goto_if 0x01, MossdeepCity_SpaceCenter_2F_EventScript_RichBoyMagma
 	compare_var_to_value 0x405D, 0x0002
-	goto_if 0x00, EventScript_JP_0820D854
-	goto EventScript_JP_0820D85E
+	goto_if 0x00, MossdeepCity_SpaceCenter_2F_EventScript_RichBoyNormal
+	goto MossdeepCity_SpaceCenter_2F_EventScript_RichBoyMagma
 	.byte 0x02
-EventScript_JP_0820D854: @ 0x0820D854
+MossdeepCity_SpaceCenter_2F_EventScript_RichBoyNormal: @ 0x0820D854
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_WishOrdinaryPeopleCouldGoIntoSpace
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820D85E: @ 0x0820D85E
+MossdeepCity_SpaceCenter_2F_EventScript_RichBoyMagma: @ 0x0820D85E
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_DoesMagmaWantToGoToSpace
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0820D868
-EventScript_JP_0820D868: @ 0x0820D868
+.globl MossdeepCity_SpaceCenter_2F_EventScript_Grunt6
+MossdeepCity_SpaceCenter_2F_EventScript_Grunt6: @ 0x0820D868
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_Grunt6PostBattle
 	callstd 0x02
 	end
-.globl EventScript_JP_0820D871
-EventScript_JP_0820D871: @ 0x0820D871
+.globl MossdeepCity_SpaceCenter_2F_EventScript_Grunt7
+MossdeepCity_SpaceCenter_2F_EventScript_Grunt7: @ 0x0820D871
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_Grunt7PostBattle
 	callstd 0x02
 	end
-.globl EventScript_JP_0820D87A
-EventScript_JP_0820D87A: @ 0x0820D87A
+.globl MossdeepCity_SpaceCenter_2F_EventScript_Grunt5
+MossdeepCity_SpaceCenter_2F_EventScript_Grunt5: @ 0x0820D87A
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_Grunt5PostBattle
 	callstd 0x02
 	end
-.globl EventScript_JP_0820D883
-EventScript_JP_0820D883: @ 0x0820D883
+.globl MossdeepCity_SpaceCenter_2F_EventScript_Tabitha
+MossdeepCity_SpaceCenter_2F_EventScript_Tabitha: @ 0x0820D883
 	lock
 	faceplayer
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_WellTakeCareOfYou
@@ -490,20 +490,20 @@ EventScript_JP_0820D883: @ 0x0820D883
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_0820D899
-EventScript_JP_0820D899: @ 0x0820D899
+.globl MossdeepCity_SpaceCenter_2F_EventScript_Maxie
+MossdeepCity_SpaceCenter_2F_EventScript_Maxie: @ 0x0820D899
 	lockall
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_MaxieDontInterfere
 	callstd 0x04
 	releaseall
 	end
-.globl EventScript_JP_0820D8A4
-EventScript_JP_0820D8A4: @ 0x0820D8A4
+.globl MossdeepCity_SpaceCenter_2F_EventScript_Steven
+MossdeepCity_SpaceCenter_2F_EventScript_Steven: @ 0x0820D8A4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	checkflag 0x00CD
-	goto_if 0x01, EventScript_JP_0820D904
+	goto_if 0x01, MossdeepCity_SpaceCenter_2F_EventScript_ReadyForBattlePrompt
 	setflag 0x00CD
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_StevenWhyStealRocketFuel
 	callstd 0x04
@@ -514,23 +514,23 @@ EventScript_JP_0820D8A4: @ 0x0820D8A4
 	playse 0x000C
 	copyvar 0x8000, 0x800C
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0820D8E4
+	goto_if 0x01, MossdeepCity_SpaceCenter_2F_EventScript_StevenFightMovementSouth
 	@ event command: applymovement
-	applymovement 0x0004, MossdeepCity_SpaceCenter_2F_Movement_LockFacingDirection_WalkFastUpX2_UnlockFacingDirection_Delay16X2_WalkSlowDownX2
+	applymovement 0x0004, MossdeepCity_SpaceCenter_2F_Movement_StevenFight
 	@ event command: waitmovement
 	waitmovement 0x0000
 	releaseall
 	end
-EventScript_JP_0820D8E4: @ 0x0820D8E4
+MossdeepCity_SpaceCenter_2F_EventScript_StevenFightMovementSouth: @ 0x0820D8E4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0004, MossdeepCity_SpaceCenter_2F_Movement_FaceLeft_LockFacingDirection_WalkFastRightX2_UnlockFacingDirection_Delay16X2_WalkSlowLeftX2_FaceDown
+	applymovement 0x0004, MossdeepCity_SpaceCenter_2F_Movement_StevenFightSouth
 	@ event command: waitmovement
 	waitmovement 0x0000
 	releaseall
 	end
-MossdeepCity_SpaceCenter_2F_Movement_LockFacingDirection_WalkFastUpX2_UnlockFacingDirection_Delay16X2_WalkSlowDownX2: @ 0x0820D8F0
+MossdeepCity_SpaceCenter_2F_Movement_StevenFight: @ 0x0820D8F0
 	@ object movement sequence
 	lock_facing_direction
 	walk_fast_up
@@ -541,7 +541,7 @@ MossdeepCity_SpaceCenter_2F_Movement_LockFacingDirection_WalkFastUpX2_UnlockFaci
 	walk_slow_down
 	walk_slow_down
 	step_end
-MossdeepCity_SpaceCenter_2F_Movement_FaceLeft_LockFacingDirection_WalkFastRightX2_UnlockFacingDirection_Delay16X2_WalkSlowLeftX2_FaceDown: @ 0x0820D8F9
+MossdeepCity_SpaceCenter_2F_Movement_StevenFightSouth: @ 0x0820D8F9
 	@ object movement sequence
 	face_left
 	lock_facing_direction
@@ -554,7 +554,7 @@ MossdeepCity_SpaceCenter_2F_Movement_FaceLeft_LockFacingDirection_WalkFastRightX
 	walk_slow_left
 	face_down
 	step_end
-EventScript_JP_0820D904: @ 0x0820D904
+MossdeepCity_SpaceCenter_2F_EventScript_ReadyForBattlePrompt: @ 0x0820D904
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -564,7 +564,7 @@ EventScript_JP_0820D904: @ 0x0820D904
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_StevenAreYouReadyToBattle
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0820D936
+	goto_if 0x01, MossdeepCity_SpaceCenter_2F_EventScript_ChoosePartyForMultiBattle
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_StevenHurryGetReadyQuickly
 	callstd 0x04
 	closemessage
@@ -574,7 +574,7 @@ EventScript_JP_0820D904: @ 0x0820D904
 	waitmovement 0x0000
 	releaseall
 	end
-EventScript_JP_0820D936: @ 0x0820D936
+MossdeepCity_SpaceCenter_2F_EventScript_ChoosePartyForMultiBattle: @ 0x0820D936
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -588,11 +588,11 @@ EventScript_JP_0820D936: @ 0x0820D936
 	special ChooseHalfPartyForBattle
 	waitstate
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x05, EventScript_JP_0820D95C
+	goto_if 0x05, MossdeepCity_SpaceCenter_2F_EventScript_DoStevenMultiBattle
 	@ event command: special
 	special LoadPlayerParty
-	goto EventScript_JP_0820D904
-EventScript_JP_0820D95C: @ 0x0820D95C
+	goto MossdeepCity_SpaceCenter_2F_EventScript_ReadyForBattlePrompt
+MossdeepCity_SpaceCenter_2F_EventScript_DoStevenMultiBattle: @ 0x0820D95C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -613,12 +613,12 @@ EventScript_JP_0820D95C: @ 0x0820D95C
 	special LoadPlayerParty
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0820D99B
+	goto_if 0x01, MossdeepCity_SpaceCenter_2F_EventScript_DefeatedMaxieTabitha
 	fadescreen 0x01
 	@ event command: special
 	special sp0C8_whiteout_maybe
 	waitstate
-EventScript_JP_0820D99B: @ 0x0820D99B
+MossdeepCity_SpaceCenter_2F_EventScript_DefeatedMaxieTabitha: @ 0x0820D99B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_MaxieWeFailedIsAquaAlsoMisguided
@@ -665,7 +665,7 @@ EventScript_JP_0820D99B: @ 0x0820D99B
 	turnobject 0x0002, 0x02
 	setobjectxy 0x0001, 0x0006, 0x0002
 	turnobject 0x0001, 0x02
-	call EventScript_JP_0820DA5B
+	call MossdeepCity_SpaceCenter_2F_EventScript_StevenFacePlayer
 	fadescreen 0x00
 	loadword 0x00, MossdeepCity_SpaceCenter_2F_Text_StevenThankYouComeSeeMeAtHome
 	callstd 0x04
@@ -687,17 +687,17 @@ EventScript_JP_0820D99B: @ 0x0820D99B
 	addobject 0x0003
 	fadescreen 0x00
 	end
-EventScript_JP_0820DA5B: @ 0x0820DA5B
+MossdeepCity_SpaceCenter_2F_EventScript_StevenFacePlayer: @ 0x0820DA5B
 	copyvar 0x8000, 0x800C
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0820DA77
+	goto_if 0x01, MossdeepCity_SpaceCenter_2F_EventScript_StevenFacePlayerSouth
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_0820DA7C
+	goto_if 0x01, MossdeepCity_SpaceCenter_2F_EventScript_StevenFacePlayerWest
 	return
-EventScript_JP_0820DA77: @ 0x0820DA77
+MossdeepCity_SpaceCenter_2F_EventScript_StevenFacePlayerSouth: @ 0x0820DA77
 	turnobject 0x0004, 0x02
 	return
-EventScript_JP_0820DA7C: @ 0x0820DA7C
+MossdeepCity_SpaceCenter_2F_EventScript_StevenFacePlayerWest: @ 0x0820DA7C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	turnobject 0x0004, 0x04
