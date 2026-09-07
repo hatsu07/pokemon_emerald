@@ -1,8 +1,8 @@
 	@ analyzed canonical ROM range 0x08202410-0x08202431
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_08202410: @ 0x08202410
-.globl EventScript_JP_08202410
-EventScript_JP_08202410: @ 0x08202410
+.globl RustboroCity_Gym_EventScript_RegisterRoxanne
+RustboroCity_Gym_EventScript_RegisterRoxanne: @ 0x08202410
 	lockall
 	pokenavcall RustboroCity_Gym_Text_RoxanneRegisterCall
 	waitmessage

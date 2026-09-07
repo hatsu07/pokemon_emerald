@@ -51,7 +51,7 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 | `gSpecials` | `0x1daf8c` | `0x830` | `0x81DAF8C` | 不明 | 中ブロック |
 | `gStdScripts` | `0x1db7bc` | `0x2c` | `0x81DB7BC` | 不明 | 小ブロック |
 | `PetalburgCity_MapScripts` | `0x1db7e8` | `0x260b` | `0x81DB7E8` | 不明 | 中ブロック |
-| `EventScript_JP_081DDDF3` | `0x1dddf3` | `0x4a04` | `0x81DDDF3` | 不明 | 大ブロック |
+| `MauvilleCity_EventScript_RegisterWallyCall` | `0x1dddf3` | `0x4a04` | `0x81DDDF3` | 不明 | 大ブロック |
 | `EventScript_JP_081E27F7` | `0x1e27f7` | `0x1d35` | `0x81E27F7` | 一部 | **テキスト化済み**（ミシロタウンNPC3件） |
 | テキストインクルード | — | — | — | はい | `data/text/maps/littleroot_town.inc` |
 | `gText_Rom_1E45F1` | `0x1e45f1` | `0x8cbc` | `0x81E45F1` | 不明 | 大ブロック |
@@ -63,10 +63,10 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 | `LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall` | `0x1f1a71` | `0xc` | `0x81F1A71` | いいえ | 小ブロック（ヘッダ） |
 | テキストインクルード | — | — | — | はい | `data/text/maps/birch_lab.inc`（25件） |
 | `gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational` | `0x1f217c` | `0x20894` | `0x81F217C` | 不明 | ⭐最大ブロック（133.3KB） |
-| `EventScript_JP_08202410` | `0x202410` | `0xb672` | `0x8202410` | 不明 | 大ブロック（46.7KB） |
+| `RustboroCity_Gym_EventScript_RegisterRoxanne` | `0x202410` | `0xb672` | `0x8202410` | 不明 | 大ブロック（46.7KB） |
 | `EventScript_JP_0820DA82` | `0x20da82` | `0xf` | `0x820DA82` | 不明 | 小ブロック |
 | `EventScriptData_JP_0820DA91` | `0x20da91` | `0xe` | `0x820DA91` | 不明 | 小ブロック |
-| `EventScript_JP_0820DA9F` | `0x20da9f` | `0xdd55` | `0x820DA9F` | 不明 | 大ブロック（56.6KB） |
+| `MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall` | `0x20da9f` | `0xdd55` | `0x820DA9F` | 不明 | 大ブロック（56.6KB） |
 | `EventScriptData_JP_0821B7F4` | `0x21b7f4` | `0x54a` | `0x821B7F4` | 不明 | 中ブロック |
 | `EventScriptData_JP_0821BD3E` | `0x21bd3e` | `0x166c` | `0x821BD3E` | 不明 | 中ブロック |
 | `EventScriptData_JP_0821D3AA` | `0x21d3aa` | `0x2d` | `0x821D3AA` | 不明 | 小ブロック |
@@ -95,7 +95,7 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 | `EventScript_JP_0826240A` | `0x26240a` | `0x8e9` | `0x826240A` | 不明 | 中ブロック |
 | `gBirchDexRatingText_OnANationwideBasis` | `0x26316a` | `0x11d5` | `0x826316A` | 不明 | 中ブロック |
 | `EventScriptData_JP_08264358` | `0x264358` | `0x12957` | `0x8264358` | 不明 | 大ブロック（76.3KB） |
-| `EventScript_JP_08276CAF` ~ | `0x276caf` | オダマキOP周辺 | — | 一部 | オダマキ博士のオープニング |
+| `EventScript_TrainerHillTimer` ~ | `0x276caf` | オダマキOP周辺 | — | 一部 | オダマキ博士のオープニング |
 | テキストインクルード | — | — | — | はい | `data/text/events/birch_speech.inc`（8件） |
 | `gMovesWithQuietBGM` ~ | `0x2772f0` | 継続 | — | 不明 | 中ブロック群 |
 | `gBattleAnims_Special` | `0x277908` | `0xf328` | `0x8277908` | 不明 | 大ブロック（62.2KB） |
@@ -143,10 +143,10 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 
 | ブロック | サイズ | 可能性 |
 |---|---|---|
-| `EventScript_JP_081DDDF3`（0x1dddf3, `0x4a04`） | 18.5KB | イベントスクリプト・テキスト |
+| `MauvilleCity_EventScript_RegisterWallyCall`（0x1dddf3, `0x4a04`） | 18.5KB | イベントスクリプト・テキスト |
 | `gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational`（0x1f217c, `0x20894`） | 133.3KB | ⭐テキスト多量に含む可能性大 |
-| `EventScript_JP_08202410`（0x202410, `0xb672`） | 46.7KB | テキスト含む可能性大 |
-| `EventScript_JP_0820DA9F`（0x20da9f, `0xdd55`） | 56.6KB | テキスト含む可能性大 |
+| `RustboroCity_Gym_EventScript_RegisterRoxanne`（0x202410, `0xb672`） | 46.7KB | テキスト含む可能性大 |
+| `MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall`（0x20da9f, `0xdd55`） | 56.6KB | テキスト含む可能性大 |
 | `gText_BattlePyramidConfirmRetire`（0x22d78f, `0xde1a`） | 56.9KB | テキスト含む可能性大 |
 | `EventScriptData_JP_0824C47B`（0x24c47b, `0xa197`） | 41.4KB | テキスト含む可能性大 |
 | `EventScriptData_JP_08264358`（0x264358, `0x12957`） | 76.3KB | テキスト含む可能性大 |

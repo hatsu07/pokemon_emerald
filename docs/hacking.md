@@ -323,7 +323,7 @@ gSpecialVars: .incbin "baserom.gba", 0x1daf34, 0x58
 gSpecials: 0x1daf8c, 0x830
 gStdScripts: 0x1db7bc, 0x2c
 0x1db7e8, 0x260b
-EventScript_JP_081DDDF3: 0x1dddf3, 0x4a04
+MauvilleCity_EventScript_RegisterWallyCall: 0x1dddf3, 0x4a04
 0x1e27f7, 0xaab6  ← ミシロタウンNPCを含む
 gDataBlock_Rom_1ED2AD: 0x1ed2ad, 0x2f0f
 LittlerootTown_BrendansHouse_2F_EventScript_PC: 0x1f01bc, 0x32

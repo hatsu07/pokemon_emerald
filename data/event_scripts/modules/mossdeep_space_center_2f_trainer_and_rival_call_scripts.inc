@@ -20,25 +20,25 @@ EventScriptData_JP_0820DA91: @ 0x0820DA91
 	@ analyzed canonical ROM range 0x0820DA9F-0x0820DACA
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_0820DA9F: @ 0x0820DA9F
-.globl EventScript_JP_0820DA9F
-EventScript_JP_0820DA9F: @ 0x0820DA9F
+.globl MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall
+MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall: @ 0x0820DA9F
 	lockall
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_0820DABD
+	call_if 0x01, MossdeepCity_SpaceCenter_2F_EventScript_MayRayquazaCall
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_0820DAC4
+	call_if 0x01, MossdeepCity_SpaceCenter_2F_EventScript_BrendanRayquazaCall
 	closemessage
 	clearflag 0x0075
 	releaseall
 	end
 EventScript_0820DABD: @ 0x0820DABD
-EventScript_JP_0820DABD: @ 0x0820DABD
+MossdeepCity_SpaceCenter_2F_EventScript_MayRayquazaCall: @ 0x0820DABD
 	pokenavcall MatchCall_Text_MayRayquazaCall
 	waitmessage
 	return
 EventScript_0820DAC4: @ 0x0820DAC4
-EventScript_JP_0820DAC4: @ 0x0820DAC4
+MossdeepCity_SpaceCenter_2F_EventScript_BrendanRayquazaCall: @ 0x0820DAC4
 	pokenavcall MatchCall_Text_BrendanRayquazaCall
 	waitmessage
 	return
