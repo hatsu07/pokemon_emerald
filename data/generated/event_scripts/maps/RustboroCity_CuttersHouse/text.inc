@@ -32,13 +32,13 @@ RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees: @ 0x08203ED7
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_08203F15: @ 0x08203F15
 	.byte 0x00
-.globl EventScript_JP_08203F16
-EventScript_JP_08203F16: @ 0x08203F16
+.globl RustboroCity_House2_EventScript_TrainerSchoolExcellent
+RustboroCity_House2_EventScript_TrainerSchoolExcellent: @ 0x08203F16
 	loadword 0x00, RustboroCity_House2_Text_TrainerSchoolExcellent
 	callstd 0x02
 	end
-.globl EventScript_JP_08203F1F
-EventScript_JP_08203F1F: @ 0x08203F1F
+.globl RustboroCity_House2_EventScript_RoxanneKnowsALot
+RustboroCity_House2_EventScript_RoxanneKnowsALot: @ 0x08203F1F
 	loadword 0x00, RustboroCity_House2_Text_RoxanneKnowsALot
 	callstd 0x02
 	end

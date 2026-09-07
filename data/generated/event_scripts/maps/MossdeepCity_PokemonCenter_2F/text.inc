@@ -29,18 +29,18 @@ EventScript_JP_0820C5B3: @ 0x0820C5B3
 EventScript_0820C5CC: @ 0x0820C5CC
 	.byte 0x02, 0x00, 0x06, 0x00, 0x07, 0x00, 0x15, 0x00, 0x17, 0x00, 0x18, 0x00, 0x54, 0x00, 0x4B, 0x00
 	.byte 0x4C, 0x00, 0x00, 0x00, 0x6C, 0x02
-.globl EventScript_JP_0820C5E2
-EventScript_JP_0820C5E2: @ 0x0820C5E2
+.globl MossdeepCity_Mart_EventScript_ReviveIsFantastic
+MossdeepCity_Mart_EventScript_ReviveIsFantastic: @ 0x0820C5E2
 	loadword 0x00, MossdeepCity_Mart_Text_ReviveIsFantastic
 	callstd 0x02
 	end
-.globl EventScript_JP_0820C5EB
-EventScript_JP_0820C5EB: @ 0x0820C5EB
+.globl MossdeepCity_Mart_EventScript_MaxRepelLastsLongest
+MossdeepCity_Mart_EventScript_MaxRepelLastsLongest: @ 0x0820C5EB
 	loadword 0x00, MossdeepCity_Mart_Text_MaxRepelLastsLongest
 	callstd 0x02
 	end
-.globl EventScript_JP_0820C5F4
-EventScript_JP_0820C5F4: @ 0x0820C5F4
+.globl MossdeepCity_Mart_EventScript_NetAndDiveBallsRare
+MossdeepCity_Mart_EventScript_NetAndDiveBallsRare: @ 0x0820C5F4
 	loadword 0x00, MossdeepCity_Mart_Text_NetAndDiveBallsRare
 	callstd 0x02
 	end

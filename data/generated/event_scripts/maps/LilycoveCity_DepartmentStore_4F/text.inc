@@ -100,8 +100,8 @@ EventScript_JP_0820AD0E: @ 0x0820AD0E
 	end
 	.byte 0x00, 0x00, 0x00, 0x3B, 0x00, 0x3C, 0x00, 0x3D, 0x00, 0x3E, 0x00, 0x3F, 0x00, 0x40, 0x00, 0x41
 	.byte 0x00, 0x30, 0x00, 0x31, 0x00, 0x32, 0x00, 0x00, 0x00, 0x6C, 0x02
-.globl EventScript_JP_0820AD40
-EventScript_JP_0820AD40: @ 0x0820AD40
+.globl LilycoveCity_DepartmentStore_5F_EventScript_PlaceFullOfCuteDolls
+LilycoveCity_DepartmentStore_5F_EventScript_PlaceFullOfCuteDolls: @ 0x0820AD40
 	loadword 0x00, LilycoveCity_DepartmentStore_5F_Text_PlaceFullOfCuteDolls
 	callstd 0x02
 	end
@@ -136,8 +136,8 @@ EventScript_JP_0820AD7B: @ 0x0820AD7B
 	waitmovement 0x0000
 	releaseall
 	end
-.globl EventScript_JP_0820AD90
-EventScript_JP_0820AD90: @ 0x0820AD90
+.globl LilycoveCity_DepartmentStore_5F_EventScript_GettingDollInsteadOfPokemon
+LilycoveCity_DepartmentStore_5F_EventScript_GettingDollInsteadOfPokemon: @ 0x0820AD90
 	loadword 0x00, LilycoveCity_DepartmentStore_5F_Text_GettingDollInsteadOfPokemon
 	callstd 0x02
 	end

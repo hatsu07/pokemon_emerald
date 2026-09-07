@@ -22,8 +22,8 @@ FortreeCity_House3_Text_OhYouHavePokedex: @ 0x0820516E
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_082051A2: @ 0x082051A2
 	.byte 0x00
-.globl EventScript_JP_082051A3
-EventScript_JP_082051A3: @ 0x082051A3
+.globl FortreeCity_House4_EventScript_BringsWorldCloserTogether
+FortreeCity_House4_EventScript_BringsWorldCloserTogether: @ 0x082051A3
 	loadword 0x00, FortreeCity_House4_Text_BringsWorldCloserTogether
 	callstd 0x02
 	end

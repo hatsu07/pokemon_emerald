@@ -58,18 +58,18 @@ EventScript_JP_0820AA44: @ 0x0820AA44
 	end
 	.byte 0x00, 0x4D, 0x00, 0x4F, 0x00, 0x4B, 0x00, 0x4C, 0x00, 0x4A, 0x00, 0x49, 0x00, 0x4E, 0x00, 0x00
 	.byte 0x00, 0x6C, 0x02
-.globl EventScript_JP_0820AA6E
-EventScript_JP_0820AA6E: @ 0x0820AA6E
+.globl LilycoveCity_DepartmentStore_3F_EventScript_ItemsBestForTougheningPokemon
+LilycoveCity_DepartmentStore_3F_EventScript_ItemsBestForTougheningPokemon: @ 0x0820AA6E
 	loadword 0x00, LilycoveCity_DepartmentStore_3F_Text_ItemsBestForTougheningPokemon
 	callstd 0x02
 	end
-.globl EventScript_JP_0820AA77
-EventScript_JP_0820AA77: @ 0x0820AA77
+.globl LilycoveCity_DepartmentStore_3F_EventScript_WantMoreEndurance
+LilycoveCity_DepartmentStore_3F_EventScript_WantMoreEndurance: @ 0x0820AA77
 	loadword 0x00, LilycoveCity_DepartmentStore_3F_Text_WantMoreEndurance
 	callstd 0x02
 	end
-.globl EventScript_JP_0820AA80
-EventScript_JP_0820AA80: @ 0x0820AA80
+.globl LilycoveCity_DepartmentStore_3F_EventScript_GaveCarbosToSpeedUpMon
+LilycoveCity_DepartmentStore_3F_EventScript_GaveCarbosToSpeedUpMon: @ 0x0820AA80
 	loadword 0x00, LilycoveCity_DepartmentStore_3F_Text_GaveCarbosToSpeedUpMon
 	callstd 0x02
 	end

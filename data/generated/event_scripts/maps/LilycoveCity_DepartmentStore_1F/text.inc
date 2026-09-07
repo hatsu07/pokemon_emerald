@@ -82,18 +82,18 @@ LilycoveCity_DepartmentStore_1F_Text_SpreadWordAboutWirelessComm: @ 0x0820A8FE
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_0820A920: @ 0x0820A920
 	.byte 0x00
-.globl EventScript_JP_0820A921
-EventScript_JP_0820A921: @ 0x0820A921
+.globl LilycoveCity_DepartmentStore_2F_EventScript_LearnToUseItemsProperly
+LilycoveCity_DepartmentStore_2F_EventScript_LearnToUseItemsProperly: @ 0x0820A921
 	loadword 0x00, LilycoveCity_DepartmentStore_2F_Text_LearnToUseItemsProperly
 	callstd 0x02
 	end
-.globl EventScript_JP_0820A92A
-EventScript_JP_0820A92A: @ 0x0820A92A
+.globl LilycoveCity_DepartmentStore_2F_EventScript_GoodGiftForHusband
+LilycoveCity_DepartmentStore_2F_EventScript_GoodGiftForHusband: @ 0x0820A92A
 	loadword 0x00, LilycoveCity_DepartmentStore_2F_Text_GoodGiftForHusband
 	callstd 0x02
 	end
-.globl EventScript_JP_0820A933
-EventScript_JP_0820A933: @ 0x0820A933
+.globl LilycoveCity_DepartmentStore_2F_EventScript_StockUpOnItems
+LilycoveCity_DepartmentStore_2F_EventScript_StockUpOnItems: @ 0x0820A933
 	loadword 0x00, LilycoveCity_DepartmentStore_2F_Text_StockUpOnItems
 	callstd 0x02
 	end

@@ -82,13 +82,13 @@ LilycoveCity_House3_Text_GoingToEnterContest: @ 0x0820A4F2
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_0820A51A: @ 0x0820A51A
 	.byte 0x00
-.globl EventScript_JP_0820A51B
-EventScript_JP_0820A51B: @ 0x0820A51B
+.globl LilycoveCity_House4_EventScript_MysteriesAtBottomOfSea
+LilycoveCity_House4_EventScript_MysteriesAtBottomOfSea: @ 0x0820A51B
 	loadword 0x00, LilycoveCity_House4_Text_MysteriesAtBottomOfSea
 	callstd 0x02
 	end
-.globl EventScript_JP_0820A524
-EventScript_JP_0820A524: @ 0x0820A524
+.globl LilycoveCity_House4_EventScript_UnderwaterTrenchMossdeepSootopolis
+LilycoveCity_House4_EventScript_UnderwaterTrenchMossdeepSootopolis: @ 0x0820A524
 	loadword 0x00, LilycoveCity_House4_Text_UnderwaterTrenchMossdeepSootopolis
 	callstd 0x02
 	end

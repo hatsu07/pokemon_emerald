@@ -50,8 +50,8 @@ EventScript_JP_0820F499: @ 0x0820F499
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0820F4A3
-EventScript_JP_0820F4A3: @ 0x0820F4A3
+.globl SootopolisCity_House3_EventScript_TrainerFanClubWasWild
+SootopolisCity_House3_EventScript_TrainerFanClubWasWild: @ 0x0820F4A3
 	loadword 0x00, SootopolisCity_House3_Text_TrainerFanClubWasWild
 	callstd 0x02
 	end

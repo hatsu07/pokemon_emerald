@@ -66,13 +66,13 @@ FortreeCity_House2_Text_YouGuessedWrong: @ 0x082050C0
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_082050D0: @ 0x082050D0
 	.byte 0x00
-.globl EventScript_JP_082050D1
-EventScript_JP_082050D1: @ 0x082050D1
+.globl FortreeCity_House3_EventScript_MetStevenHadAmazingPokemon
+FortreeCity_House3_EventScript_MetStevenHadAmazingPokemon: @ 0x082050D1
 	loadword 0x00, FortreeCity_House3_Text_MetStevenHadAmazingPokemon
 	callstd 0x02
 	end
-.globl EventScript_JP_082050DA
-EventScript_JP_082050DA: @ 0x082050DA
+.globl FortreeCity_House3_EventScript_OhYouHavePokedex
+FortreeCity_House3_EventScript_OhYouHavePokedex: @ 0x082050DA
 	loadword 0x00, FortreeCity_House3_Text_OhYouHavePokedex
 	callstd 0x02
 	end

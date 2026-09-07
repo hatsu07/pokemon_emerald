@@ -84,8 +84,8 @@ EventScript_JP_08203DA9: @ 0x08203DA9
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08203DB3
-EventScript_JP_08203DB3: @ 0x08203DB3
+.globl RustboroCity_CuttersHouse_EventScript_DadHelpedClearLandOfTrees
+RustboroCity_CuttersHouse_EventScript_DadHelpedClearLandOfTrees: @ 0x08203DB3
 	loadword 0x00, RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees
 	callstd 0x02
 	end

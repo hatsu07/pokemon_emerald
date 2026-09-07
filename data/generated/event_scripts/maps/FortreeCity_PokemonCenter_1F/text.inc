@@ -46,18 +46,18 @@ EventScript_JP_08204DBE: @ 0x08204DBE
 	end
 	.byte 0x00, 0x00, 0x00, 0x03, 0x00, 0x02, 0x00, 0x16, 0x00, 0x15, 0x00, 0x0E, 0x00, 0x12, 0x00, 0x11
 	.byte 0x00, 0x18, 0x00, 0x53, 0x00, 0x7D, 0x00, 0x00, 0x00, 0x6C, 0x02
-.globl EventScript_JP_08204DF0
-EventScript_JP_08204DF0: @ 0x08204DF0
+.globl FortreeCity_Mart_EventScript_SuperRepelBetter
+FortreeCity_Mart_EventScript_SuperRepelBetter: @ 0x08204DF0
 	loadword 0x00, FortreeCity_Mart_Text_SuperRepelBetter
 	callstd 0x02
 	end
-.globl EventScript_JP_08204DF9
-EventScript_JP_08204DF9: @ 0x08204DF9
+.globl FortreeCity_Mart_EventScript_StockUpOnItems
+FortreeCity_Mart_EventScript_StockUpOnItems: @ 0x08204DF9
 	loadword 0x00, FortreeCity_Mart_Text_StockUpOnItems
 	callstd 0x02
 	end
-.globl EventScript_JP_08204E02
-EventScript_JP_08204E02: @ 0x08204E02
+.globl FortreeCity_Mart_EventScript_RareCandyMakesMonGrow
+FortreeCity_Mart_EventScript_RareCandyMakesMonGrow: @ 0x08204E02
 	loadword 0x00, FortreeCity_Mart_Text_RareCandyMakesMonGrow
 	callstd 0x02
 	end

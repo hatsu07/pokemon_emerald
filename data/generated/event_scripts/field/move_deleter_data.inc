@@ -92,8 +92,8 @@ LilycoveCity_MoveDeletersHouse_Text_CantForgetSurf: @ 0x08209F4A
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_08209F66: @ 0x08209F66
 	.byte 0x00
-.globl EventScript_JP_08209F67
-EventScript_JP_08209F67: @ 0x08209F67
+.globl LilycoveCity_House1_EventScript_PokemonPartnersNotTools
+LilycoveCity_House1_EventScript_PokemonPartnersNotTools: @ 0x08209F67
 	loadword 0x00, LilycoveCity_House1_Text_PokemonPartnersNotTools
 	callstd 0x02
 	end

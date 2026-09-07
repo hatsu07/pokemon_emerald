@@ -196,8 +196,8 @@ EventScript_JP_08203C5F: @ 0x08203C5F
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08203C69
-EventScript_JP_08203C69: @ 0x08203C69
+.globl RustboroCity_House1_EventScript_AllSortsOfPlaces
+RustboroCity_House1_EventScript_AllSortsOfPlaces: @ 0x08203C69
 	loadword 0x00, RustboroCity_House1_Text_AllSortsOfPlaces
 	callstd 0x02
 	end

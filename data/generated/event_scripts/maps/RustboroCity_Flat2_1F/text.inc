@@ -20,8 +20,8 @@ RustboroCity_Flat2_1F_Text_Skitty: @ 0x08203FDE
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_08203FE8: @ 0x08203FE8
 	.byte 0x00
-.globl EventScript_JP_08203FE9
-EventScript_JP_08203FE9: @ 0x08203FE9
+.globl RustboroCity_Flat2_2F_EventScript_DevonWasTinyInOldDays
+RustboroCity_Flat2_2F_EventScript_DevonWasTinyInOldDays: @ 0x08203FE9
 	loadword 0x00, RustboroCity_Flat2_2F_Text_DevonWasTinyInOldDays
 	callstd 0x02
 	end

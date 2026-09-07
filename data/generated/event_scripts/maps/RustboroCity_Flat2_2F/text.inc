@@ -32,13 +32,13 @@ RustboroCity_Flat2_2F_Text_GoingToWorkAtDevonToo: @ 0x08204087
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_082040B5: @ 0x082040B5
 	.byte 0x00
-.globl EventScript_JP_082040B6
-EventScript_JP_082040B6: @ 0x082040B6
+.globl RustboroCity_Flat2_3F_EventScript_PresidentCollectsRareStones
+RustboroCity_Flat2_3F_EventScript_PresidentCollectsRareStones: @ 0x082040B6
 	loadword 0x00, RustboroCity_Flat2_3F_Text_PresidentCollectsRareStones
 	callstd 0x02
 	end
-.globl EventScript_JP_082040BF
-EventScript_JP_082040BF: @ 0x082040BF
+.globl RustboroCity_Flat2_3F_EventScript_PresidentsSonAlsoCollectsRareStones
+RustboroCity_Flat2_3F_EventScript_PresidentsSonAlsoCollectsRareStones: @ 0x082040BF
 	loadword 0x00, RustboroCity_Flat2_3F_Text_PresidentsSonAlsoCollectsRareStones
 	callstd 0x02
 	end

@@ -32,13 +32,13 @@ SootopolisCity_House4_Text_Azumarill: @ 0x0820F64D
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_0820F657: @ 0x0820F657
 	.byte 0x00
-.globl EventScript_JP_0820F658
-EventScript_JP_0820F658: @ 0x0820F658
+.globl SootopolisCity_House5_EventScript_SootopolisMtPyreConnection
+SootopolisCity_House5_EventScript_SootopolisMtPyreConnection: @ 0x0820F658
 	loadword 0x00, SootopolisCity_House5_Text_SootopolisMtPyreConnection
 	callstd 0x02
 	end
-.globl EventScript_JP_0820F661
-EventScript_JP_0820F661: @ 0x0820F661
+.globl SootopolisCity_House5_EventScript_BrotherUsedToStudySea
+SootopolisCity_House5_EventScript_BrotherUsedToStudySea: @ 0x0820F661
 	loadword 0x00, SootopolisCity_House5_Text_BrotherUsedToStudySea
 	callstd 0x02
 	end

@@ -344,18 +344,18 @@ EventScript_JP_08204C6C: @ 0x08204C6C
 	waitbuttonpress
 	release
 	end
-.globl EventScript_JP_08204C7A
-EventScript_JP_08204C7A: @ 0x08204C7A
+.globl FortreeCity_PokemonCenter_1F_EventScript_GoToSafariZone
+FortreeCity_PokemonCenter_1F_EventScript_GoToSafariZone: @ 0x08204C7A
 	loadword 0x00, FortreeCity_PokemonCenter_1F_Text_GoToSafariZone
 	callstd 0x02
 	end
-.globl EventScript_JP_08204C83
-EventScript_JP_08204C83: @ 0x08204C83
+.globl FortreeCity_PokemonCenter_1F_EventScript_RecordCornerIsNeat
+FortreeCity_PokemonCenter_1F_EventScript_RecordCornerIsNeat: @ 0x08204C83
 	loadword 0x00, FortreeCity_PokemonCenter_1F_Text_RecordCornerIsNeat
 	callstd 0x02
 	end
-.globl EventScript_JP_08204C8C
-EventScript_JP_08204C8C: @ 0x08204C8C
+.globl FortreeCity_PokemonCenter_1F_EventScript_DoYouKnowAboutPokenav
+FortreeCity_PokemonCenter_1F_EventScript_DoYouKnowAboutPokenav: @ 0x08204C8C
 	loadword 0x00, FortreeCity_PokemonCenter_1F_Text_DoYouKnowAboutPokenav
 	callstd 0x02
 	end

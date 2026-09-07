@@ -22,8 +22,8 @@ RustboroCity_House2_Text_RoxanneKnowsALot: @ 0x08203F64
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_08203F99: @ 0x08203F99
 	.byte 0x00
-.globl EventScript_JP_08203F9A
-EventScript_JP_08203F9A: @ 0x08203F9A
+.globl RustboroCity_Flat2_1F_EventScript_DevonWorkersLiveHere
+RustboroCity_Flat2_1F_EventScript_DevonWorkersLiveHere: @ 0x08203F9A
 	loadword 0x00, RustboroCity_Flat2_1F_Text_DevonWorkersLiveHere
 	callstd 0x02
 	end

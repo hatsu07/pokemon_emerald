@@ -32,13 +32,13 @@ FortreeCity_House5_Text_Zigzagoon: @ 0x082053E4
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_082053F0: @ 0x082053F0
 	.byte 0x00
-.globl EventScript_JP_082053F1
-EventScript_JP_082053F1: @ 0x082053F1
+.globl FortreeCity_DecorationShop_EventScript_MerchandiseSentToPC
+FortreeCity_DecorationShop_EventScript_MerchandiseSentToPC: @ 0x082053F1
 	loadword 0x00, FortreeCity_DecorationShop_Text_MerchandiseSentToPC
 	callstd 0x02
 	end
-.globl EventScript_JP_082053FA
-EventScript_JP_082053FA: @ 0x082053FA
+.globl FortreeCity_DecorationShop_EventScript_BuyingDeskForDolls
+FortreeCity_DecorationShop_EventScript_BuyingDeskForDolls: @ 0x082053FA
 	loadword 0x00, FortreeCity_DecorationShop_Text_BuyingDeskForDolls
 	callstd 0x02
 	end

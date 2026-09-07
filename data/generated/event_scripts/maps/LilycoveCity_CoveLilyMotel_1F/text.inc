@@ -108,28 +108,28 @@ EventScript_JP_082058C4: @ 0x082058C4
 	waitstate
 	release
 	end
-.globl EventScript_JP_082058D5
-EventScript_JP_082058D5: @ 0x082058D5
+.globl LilycoveCity_CoveLilyMotel_2F_EventScript_ImTheProgrammer
+LilycoveCity_CoveLilyMotel_2F_EventScript_ImTheProgrammer: @ 0x082058D5
 	loadword 0x00, LilycoveCity_CoveLilyMotel_2F_Text_ImTheProgrammer
 	callstd 0x02
 	end
-.globl EventScript_JP_082058DE
-EventScript_JP_082058DE: @ 0x082058DE
+.globl LilycoveCity_CoveLilyMotel_2F_EventScript_ImTheGraphicArtist
+LilycoveCity_CoveLilyMotel_2F_EventScript_ImTheGraphicArtist: @ 0x082058DE
 	loadword 0x00, LilycoveCity_CoveLilyMotel_2F_Text_ImTheGraphicArtist
 	callstd 0x02
 	end
-.globl EventScript_JP_082058E7
-EventScript_JP_082058E7: @ 0x082058E7
+.globl LilycoveCity_CoveLilyMotel_2F_EventScript_GirlsAreCute
+LilycoveCity_CoveLilyMotel_2F_EventScript_GirlsAreCute: @ 0x082058E7
 	loadword 0x00, LilycoveCity_CoveLilyMotel_2F_Text_GirlsAreCute
 	callstd 0x02
 	end
-.globl EventScript_JP_082058F0
-EventScript_JP_082058F0: @ 0x082058F0
+.globl LilycoveCity_CoveLilyMotel_2F_EventScript_SeaBreezeTicklesHeart
+LilycoveCity_CoveLilyMotel_2F_EventScript_SeaBreezeTicklesHeart: @ 0x082058F0
 	loadword 0x00, LilycoveCity_CoveLilyMotel_2F_Text_SeaBreezeTicklesHeart
 	callstd 0x02
 	end
-.globl EventScript_JP_082058F9
-EventScript_JP_082058F9: @ 0x082058F9
+.globl LilycoveCity_CoveLilyMotel_2F_EventScript_NeverLeaveWithoutGameBoy
+LilycoveCity_CoveLilyMotel_2F_EventScript_NeverLeaveWithoutGameBoy: @ 0x082058F9
 	loadword 0x00, LilycoveCity_CoveLilyMotel_2F_Text_NeverLeaveWithoutGameBoy
 	callstd 0x02
 	end

@@ -45,13 +45,13 @@ EventScript_JP_08211421: @ 0x08211421
 	waitbuttonpress
 	release
 	end
-.globl EventScript_JP_0821142F
-EventScript_JP_0821142F: @ 0x0821142F
+.globl EverGrandeCity_PokemonCenter_1F_EventScript_LeagueAfterVictoryRoad
+EverGrandeCity_PokemonCenter_1F_EventScript_LeagueAfterVictoryRoad: @ 0x0821142F
 	loadword 0x00, EverGrandeCity_PokemonCenter_1F_Text_LeagueAfterVictoryRoad
 	callstd 0x02
 	end
-.globl EventScript_JP_08211438
-EventScript_JP_08211438: @ 0x08211438
+.globl EverGrandeCity_PokemonCenter_1F_EventScript_BelieveInYourPokemon
+EverGrandeCity_PokemonCenter_1F_EventScript_BelieveInYourPokemon: @ 0x08211438
 	loadword 0x00, EverGrandeCity_PokemonCenter_1F_Text_BelieveInYourPokemon
 	callstd 0x02
 	end

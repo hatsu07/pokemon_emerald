@@ -22,13 +22,13 @@ RustboroCity_Flat2_3F_Text_PresidentsSonAlsoCollectsRareStones: @ 0x082040EE
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_08204117: @ 0x08204117
 	.byte 0x00
-.globl EventScript_JP_08204118
-EventScript_JP_08204118: @ 0x08204118
+.globl RustboroCity_House3_EventScript_IGivePerfectlySuitedNicknames
+RustboroCity_House3_EventScript_IGivePerfectlySuitedNicknames: @ 0x08204118
 	loadword 0x00, RustboroCity_House3_Text_IGivePerfectlySuitedNicknames
 	callstd 0x02
 	end
-.globl EventScript_JP_08204121
-EventScript_JP_08204121: @ 0x08204121
+.globl RustboroCity_House3_EventScript_NamingPikachuPekachu
+RustboroCity_House3_EventScript_NamingPikachuPekachu: @ 0x08204121
 	loadword 0x00, RustboroCity_House3_Text_NamingPikachuPekachu
 	callstd 0x02
 	end

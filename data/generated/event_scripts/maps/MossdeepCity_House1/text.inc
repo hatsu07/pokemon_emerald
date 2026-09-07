@@ -42,13 +42,13 @@ MossdeepCity_House1_Text_HusbandCanTellPokeblockMonLikes: @ 0x0820C3B0
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_0820C3D2: @ 0x0820C3D2
 	.byte 0x00
-.globl EventScript_JP_0820C3D3
-EventScript_JP_0820C3D3: @ 0x0820C3D3
+.globl MossdeepCity_House2_EventScript_SisterMailsBoyfriendInFortree
+MossdeepCity_House2_EventScript_SisterMailsBoyfriendInFortree: @ 0x0820C3D3
 	loadword 0x00, MossdeepCity_House2_Text_SisterMailsBoyfriendInFortree
 	callstd 0x02
 	end
-.globl EventScript_JP_0820C3DC
-EventScript_JP_0820C3DC: @ 0x0820C3DC
+.globl MossdeepCity_House2_EventScript_PokemonCarriesMailBackAndForth
+MossdeepCity_House2_EventScript_PokemonCarriesMailBackAndForth: @ 0x0820C3DC
 	loadword 0x00, MossdeepCity_House2_Text_PokemonCarriesMailBackAndForth
 	callstd 0x02
 	end

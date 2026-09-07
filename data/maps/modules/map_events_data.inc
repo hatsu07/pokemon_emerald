@@ -5382,7 +5382,7 @@ RustboroCity_House1_ObjectEvents: @ 0x085090F4
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x1F, 0x00, 6, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_08203BC9, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x37, 0x00, 9, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08203C69, 0x0000
+	semantic_object_event 0x02, 0x37, 0x00, 9, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, RustboroCity_House1_EventScript_AllSortsOfPlaces, 0x0000
 RustboroCity_House1_WarpEvents: @ 0x08509124
 	@ WarpEvent 0
 	semantic_warp_event 5, 7, 0x00, 0x07, MAP_NUM_RUSTBORO_CITY, MAP_GROUP_RUSTBORO_CITY
@@ -5395,7 +5395,7 @@ RustboroCity_CuttersHouse_ObjectEvents: @ 0x08509148
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x19, 0x00, 7, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08203D7D, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x2F, 0x00, 9, 2, 0x03, 0x05, 1, 0, 0x0000, 0x0000, EventScript_JP_08203DB3, 0x0000
+	semantic_object_event 0x02, 0x2F, 0x00, 9, 2, 0x03, 0x05, 1, 0, 0x0000, 0x0000, RustboroCity_CuttersHouse_EventScript_DadHelpedClearLandOfTrees, 0x0000
 RustboroCity_CuttersHouse_WarpEvents: @ 0x08509178
 	@ WarpEvent 0
 	semantic_warp_event 5, 8, 0x00, 0x08, MAP_NUM_RUSTBORO_CITY, MAP_GROUP_RUSTBORO_CITY
@@ -5406,9 +5406,9 @@ RustboroCity_CuttersHouse_MapEvents: @ 0x08509188
 	semantic_map_events 2, 2, 0, 0, RustboroCity_CuttersHouse_ObjectEvents, RustboroCity_CuttersHouse_WarpEvents, 0, 0
 RustboroCity_House2_ObjectEvents: @ 0x0850919C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x12, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08203F16, 0x0000
+	semantic_object_event 0x01, 0x12, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, RustboroCity_House2_EventScript_TrainerSchoolExcellent, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x0C, 0x00, 4, 5, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_08203F1F, 0x0000
+	semantic_object_event 0x02, 0x0C, 0x00, 4, 5, 0x03, 0x07, 0, 0, 0x0000, 0x0000, RustboroCity_House2_EventScript_RoxanneKnowsALot, 0x0000
 RustboroCity_House2_WarpEvents: @ 0x085091CC
 	@ WarpEvent 0
 	semantic_warp_event 5, 8, 0x00, 0x09, MAP_NUM_RUSTBORO_CITY, MAP_GROUP_RUSTBORO_CITY
@@ -5421,7 +5421,7 @@ RustboroCity_Flat2_1F_ObjectEvents: @ 0x085091F0
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0xCB, 0x00, 11, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_08203FA3, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x1E, 0x00, 8, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08203F9A, 0x0000
+	semantic_object_event 0x02, 0x1E, 0x00, 8, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, RustboroCity_Flat2_1F_EventScript_DevonWorkersLiveHere, 0x0000
 RustboroCity_Flat2_1F_WarpEvents: @ 0x08509220
 	@ WarpEvent 0
 	semantic_warp_event 2, 8, 0x00, 0x0A, MAP_NUM_RUSTBORO_CITY, MAP_GROUP_RUSTBORO_CITY
@@ -5434,7 +5434,7 @@ RustboroCity_Flat2_1F_MapEvents: @ 0x08509238
 	semantic_map_events 2, 3, 0, 0, RustboroCity_Flat2_1F_ObjectEvents, RustboroCity_Flat2_1F_WarpEvents, 0, 0
 RustboroCity_Flat2_2F_ObjectEvents: @ 0x0850924C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x1D, 0x00, 11, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08203FE9, 0x0000
+	semantic_object_event 0x01, 0x1D, 0x00, 11, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, RustboroCity_Flat2_2F_EventScript_DevonWasTinyInOldDays, 0x0000
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x05, 0x00, 7, 3, 0x03, 0x05, 2, 0, 0x0000, 0x0000, EventScript_JP_08203FF2, 0x0000
 RustboroCity_Flat2_2F_WarpEvents: @ 0x0850927C
@@ -5447,9 +5447,9 @@ RustboroCity_Flat2_2F_MapEvents: @ 0x0850928C
 	semantic_map_events 2, 2, 0, 0, RustboroCity_Flat2_2F_ObjectEvents, RustboroCity_Flat2_2F_WarpEvents, 0, 0
 RustboroCity_Flat2_3F_ObjectEvents: @ 0x085092A0
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x74, 0x00, 7, 3, 0x03, 0x05, 2, 0, 0x0000, 0x0000, EventScript_JP_082040B6, 0x0000
+	semantic_object_event 0x01, 0x74, 0x00, 7, 3, 0x03, 0x05, 2, 0, 0x0000, 0x0000, RustboroCity_Flat2_3F_EventScript_PresidentCollectsRareStones, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x10, 0x00, 12, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_082040BF, 0x0000
+	semantic_object_event 0x02, 0x10, 0x00, 12, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, RustboroCity_Flat2_3F_EventScript_PresidentsSonAlsoCollectsRareStones, 0x0000
 RustboroCity_Flat2_3F_WarpEvents: @ 0x085092D0
 	@ WarpEvent 0
 	semantic_warp_event 1, 1, 0x00, 0x01, MAP_NUM_RUSTBORO_CITY_FLAT2_2F, MAP_GROUP_RUSTBORO_CITY_FLAT2_2F
@@ -5458,9 +5458,9 @@ RustboroCity_Flat2_3F_MapEvents: @ 0x085092D8
 	semantic_map_events 2, 1, 0, 0, RustboroCity_Flat2_3F_ObjectEvents, RustboroCity_Flat2_3F_WarpEvents, 0, 0
 RustboroCity_House3_ObjectEvents: @ 0x085092EC
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x1D, 0x00, 4, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08204118, 0x0000
+	semantic_object_event 0x01, 0x1D, 0x00, 4, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, RustboroCity_House3_EventScript_IGivePerfectlySuitedNicknames, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x1E, 0x00, 7, 5, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_08204121, 0x0000
+	semantic_object_event 0x02, 0x1E, 0x00, 7, 5, 0x03, 0x09, 0, 0, 0x0000, 0x0000, RustboroCity_House3_EventScript_NamingPikachuPekachu, 0x0000
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0xD1, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820412A, 0x0000
 RustboroCity_House3_WarpEvents: @ 0x08509334
@@ -5477,7 +5477,7 @@ FortreeCity_House1_ObjectEvents: @ 0x08509358
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0xD0, 0x00, 2, 3, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_08204278, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x16, 0x00, 7, 4, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_0820426F, 0x0000
+	semantic_object_event 0x03, 0x16, 0x00, 7, 4, 0x03, 0x01, 1, 1, 0x0000, 0x0000, FortreeCity_House1_EventScript_TradingMemoriesWithOthers, 0x0000
 FortreeCity_House1_WarpEvents: @ 0x085093A0
 	@ WarpEvent 0
 	semantic_warp_event 3, 5, 0x00, 0x01, MAP_NUM_FORTREE_CITY, MAP_GROUP_FORTREE_CITY
@@ -5520,11 +5520,11 @@ FortreeCity_PokemonCenter_1F_ObjectEvents: @ 0x085094C0
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08204C6C, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x30, 0x00, 4, 7, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08204C7A, 0x0000
+	semantic_object_event 0x02, 0x30, 0x00, 4, 7, 0x03, 0x01, 0, 0, 0x0000, 0x0000, FortreeCity_PokemonCenter_1F_EventScript_GoToSafariZone, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x21, 0x00, 8, 5, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08204C83, 0x0000
+	semantic_object_event 0x03, 0x21, 0x00, 8, 5, 0x03, 0x01, 0, 0, 0x0000, 0x0000, FortreeCity_PokemonCenter_1F_EventScript_RecordCornerIsNeat, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x0D, 0x00, 2, 3, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_08204C8C, 0x0000
+	semantic_object_event 0x04, 0x0D, 0x00, 2, 3, 0x03, 0x08, 1, 1, 0x0000, 0x0000, FortreeCity_PokemonCenter_1F_EventScript_DoYouKnowAboutPokenav, 0x0000
 FortreeCity_PokemonCenter_1F_WarpEvents: @ 0x08509520
 	@ WarpEvent 0
 	semantic_warp_event 7, 8, 0x03, 0x00, MAP_NUM_FORTREE_CITY, MAP_GROUP_FORTREE_CITY
@@ -5558,11 +5558,11 @@ FortreeCity_Mart_ObjectEvents: @ 0x085095D8
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x53, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08204DBE, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x14, 0x00, 9, 3, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_08204DF0, 0x0000
+	semantic_object_event 0x02, 0x14, 0x00, 9, 3, 0x03, 0x07, 0, 0, 0x0000, 0x0000, FortreeCity_Mart_EventScript_SuperRepelBetter, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x0E, 0x00, 8, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_08204DF9, 0x0000
+	semantic_object_event 0x03, 0x0E, 0x00, 8, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, FortreeCity_Mart_EventScript_StockUpOnItems, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x09, 0x00, 5, 6, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_08204E02, 0x0000
+	semantic_object_event 0x04, 0x09, 0x00, 5, 6, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, FortreeCity_Mart_EventScript_RareCandyMakesMonGrow, 0x0000
 FortreeCity_Mart_WarpEvents: @ 0x08509638
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x03, MAP_NUM_FORTREE_CITY, MAP_GROUP_FORTREE_CITY
@@ -5586,9 +5586,9 @@ FortreeCity_House2_MapEvents: @ 0x0850969C
 	semantic_map_events 2, 2, 0, 0, FortreeCity_House2_ObjectEvents, FortreeCity_House2_WarpEvents, 0, 0
 FortreeCity_House3_ObjectEvents: @ 0x085096B0
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x27, 0x00, 0, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_082050D1, 0x0000
+	semantic_object_event 0x01, 0x27, 0x00, 0, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, FortreeCity_House3_EventScript_MetStevenHadAmazingPokemon, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x26, 0x00, 5, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_082050DA, 0x0000
+	semantic_object_event 0x02, 0x26, 0x00, 5, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, FortreeCity_House3_EventScript_OhYouHavePokedex, 0x0000
 FortreeCity_House3_WarpEvents: @ 0x085096E0
 	@ WarpEvent 0
 	semantic_warp_event 3, 5, 0x00, 0x05, MAP_NUM_FORTREE_CITY, MAP_GROUP_FORTREE_CITY
@@ -5599,7 +5599,7 @@ FortreeCity_House3_MapEvents: @ 0x085096F0
 	semantic_map_events 2, 2, 0, 0, FortreeCity_House3_ObjectEvents, FortreeCity_House3_WarpEvents, 0, 0
 FortreeCity_House4_ObjectEvents: @ 0x08509704
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x1A, 0x00, 6, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_082051A3, 0x0000
+	semantic_object_event 0x01, 0x1A, 0x00, 6, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, FortreeCity_House4_EventScript_BringsWorldCloserTogether, 0x0000
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x0D, 0x00, 1, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_082051AC, 0x0000
 	@ ObjectEventTemplate 2
@@ -5614,11 +5614,11 @@ FortreeCity_House4_MapEvents: @ 0x0850975C
 	semantic_map_events 3, 2, 0, 0, FortreeCity_House4_ObjectEvents, FortreeCity_House4_WarpEvents, 0, 0
 FortreeCity_House5_ObjectEvents: @ 0x08509770
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x12, 0x00, 6, 4, 0x03, 0x14, 0, 0, 0x0000, 0x0000, EventScript_JP_08205344, 0x0000
+	semantic_object_event 0x01, 0x12, 0x00, 6, 4, 0x03, 0x14, 0, 0, 0x0000, 0x0000, FortreeCity_House5_EventScript_TreeHousesAreGreat, 0x0000
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0xD0, 0x00, 6, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08205356, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x13, 0x00, 2, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_0820534D, 0x0000
+	semantic_object_event 0x03, 0x13, 0x00, 2, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, FortreeCity_House5_EventScript_AdaptedToNature, 0x0000
 FortreeCity_House5_WarpEvents: @ 0x085097B8
 	@ WarpEvent 0
 	semantic_warp_event 3, 5, 0x00, 0x07, MAP_NUM_FORTREE_CITY, MAP_GROUP_FORTREE_CITY
@@ -5629,9 +5629,9 @@ FortreeCity_House5_MapEvents: @ 0x085097C8
 	semantic_map_events 3, 2, 0, 0, FortreeCity_House5_ObjectEvents, FortreeCity_House5_WarpEvents, 0, 0
 FortreeCity_DecorationShop_ObjectEvents: @ 0x085097DC
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x19, 0x00, 6, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_082053F1, 0x0000
+	semantic_object_event 0x01, 0x19, 0x00, 6, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, FortreeCity_DecorationShop_EventScript_MerchandiseSentToPC, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x0E, 0x00, 0, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_082053FA, 0x0000
+	semantic_object_event 0x02, 0x0E, 0x00, 0, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, FortreeCity_DecorationShop_EventScript_BuyingDeskForDolls, 0x0000
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x53, 0x00, 1, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08205403, 0x0000
 	@ ObjectEventTemplate 3
@@ -5664,15 +5664,15 @@ LilycoveCity_CoveLilyMotel_2F_ObjectEvents: @ 0x085098B4
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x21, 0x00, 4, 6, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_08205888, 0x039D
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x2E, 0x00, 1, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_082058DE, 0x039D
+	semantic_object_event 0x02, 0x2E, 0x00, 1, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, LilycoveCity_CoveLilyMotel_2F_EventScript_ImTheGraphicArtist, 0x039D
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x11, 0x00, 7, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_082058E7, 0x039D
+	semantic_object_event 0x03, 0x11, 0x00, 7, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, LilycoveCity_CoveLilyMotel_2F_EventScript_GirlsAreCute, 0x039D
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x41, 0x00, 10, 3, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_082058D5, 0x039D
+	semantic_object_event 0x04, 0x41, 0x00, 10, 3, 0x03, 0x09, 0, 0, 0x0000, 0x0000, LilycoveCity_CoveLilyMotel_2F_EventScript_ImTheProgrammer, 0x039D
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0xBD, 0x00, 7, 3, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_082058F9, 0x039D
+	semantic_object_event 0x05, 0xBD, 0x00, 7, 3, 0x03, 0x08, 1, 1, 0x0000, 0x0000, LilycoveCity_CoveLilyMotel_2F_EventScript_NeverLeaveWithoutGameBoy, 0x039D
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x14, 0x00, 4, 4, 0x03, 0x09, 1, 1, 0x0000, 0x0000, EventScript_JP_082058F0, 0x039D
+	semantic_object_event 0x06, 0x14, 0x00, 4, 4, 0x03, 0x09, 1, 1, 0x0000, 0x0000, LilycoveCity_CoveLilyMotel_2F_EventScript_SeaBreezeTicklesHeart, 0x039D
 	@ ObjectEventTemplate 6
 	semantic_object_event 0x07, 0xDB, 0x00, 1, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08205902, 0x0313
 LilycoveCity_CoveLilyMotel_2F_WarpEvents: @ 0x0850995C
@@ -6070,7 +6070,7 @@ LilycoveCity_MoveDeletersHouse_MapEvents: @ 0x0850A60C
 	semantic_map_events 1, 2, 0, 0, LilycoveCity_MoveDeletersHouse_ObjectEvents, LilycoveCity_MoveDeletersHouse_WarpEvents, 0, 0
 LilycoveCity_House1_ObjectEvents: @ 0x0850A620
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x15, 0x00, 4, 5, 0x03, 0x09, 1, 1, 0x0000, 0x0000, EventScript_JP_08209F67, 0x0000
+	semantic_object_event 0x01, 0x15, 0x00, 4, 5, 0x03, 0x09, 1, 1, 0x0000, 0x0000, LilycoveCity_House1_EventScript_PokemonPartnersNotTools, 0x0000
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0xCC, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08209F70, 0x0000
 LilycoveCity_House1_WarpEvents: @ 0x0850A650
@@ -6115,9 +6115,9 @@ LilycoveCity_House3_MapEvents: @ 0x0850A750
 	semantic_map_events 6, 2, 0, 0, LilycoveCity_House3_ObjectEvents, LilycoveCity_House3_WarpEvents, 0, 0
 LilycoveCity_House4_ObjectEvents: @ 0x0850A764
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x41, 0x00, 1, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820A51B, 0x0000
+	semantic_object_event 0x01, 0x41, 0x00, 1, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_House4_EventScript_MysteriesAtBottomOfSea, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x13, 0x00, 7, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820A524, 0x0000
+	semantic_object_event 0x02, 0x13, 0x00, 7, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_House4_EventScript_UnderwaterTrenchMossdeepSootopolis, 0x0000
 LilycoveCity_House4_WarpEvents: @ 0x0850A794
 	@ WarpEvent 0
 	semantic_warp_event 3, 8, 0x00, 0x0B, MAP_NUM_LILYCOVE_CITY, MAP_GROUP_LILYCOVE_CITY
@@ -6156,11 +6156,11 @@ LilycoveCity_DepartmentStore_1F_MapEvents: @ 0x0850A874
 	semantic_map_events 6, 4, 0, 1, LilycoveCity_DepartmentStore_1F_ObjectEvents, LilycoveCity_DepartmentStore_1F_WarpEvents, 0, LilycoveCity_DepartmentStore_1F_BgEvents
 LilycoveCity_DepartmentStore_2F_ObjectEvents: @ 0x0850A888
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x1B, 0x00, 8, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820A921, 0x0000
+	semantic_object_event 0x01, 0x1B, 0x00, 8, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_DepartmentStore_2F_EventScript_LearnToUseItemsProperly, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x12, 0x00, 0, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820A92A, 0x0000
+	semantic_object_event 0x02, 0x12, 0x00, 0, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_DepartmentStore_2F_EventScript_GoodGiftForHusband, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x31, 0x00, 13, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820A933, 0x0000
+	semantic_object_event 0x03, 0x31, 0x00, 13, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_DepartmentStore_2F_EventScript_StockUpOnItems, 0x0000
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x18, 0x00, 10, 6, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_0820A96E, 0x0000
 	@ ObjectEventTemplate 4
@@ -6177,11 +6177,11 @@ LilycoveCity_DepartmentStore_2F_MapEvents: @ 0x0850A918
 	semantic_map_events 5, 3, 0, 0, LilycoveCity_DepartmentStore_2F_ObjectEvents, LilycoveCity_DepartmentStore_2F_WarpEvents, 0, 0
 LilycoveCity_DepartmentStore_3F_ObjectEvents: @ 0x0850A92C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x33, 0x00, 0, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820AA6E, 0x0000
+	semantic_object_event 0x01, 0x33, 0x00, 0, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_DepartmentStore_3F_EventScript_ItemsBestForTougheningPokemon, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x19, 0x00, 7, 7, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820AA77, 0x0000
+	semantic_object_event 0x02, 0x19, 0x00, 7, 7, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_DepartmentStore_3F_EventScript_WantMoreEndurance, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x22, 0x00, 13, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820AA80, 0x0000
+	semantic_object_event 0x03, 0x22, 0x00, 13, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_DepartmentStore_3F_EventScript_GaveCarbosToSpeedUpMon, 0x0000
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x18, 0x00, 8, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820AA1A, 0x0000
 	@ ObjectEventTemplate 4
@@ -6198,11 +6198,11 @@ LilycoveCity_DepartmentStore_3F_MapEvents: @ 0x0850A9BC
 	semantic_map_events 5, 3, 0, 0, LilycoveCity_DepartmentStore_3F_ObjectEvents, LilycoveCity_DepartmentStore_3F_WarpEvents, 0, 0
 LilycoveCity_DepartmentStore_4F_ObjectEvents: @ 0x0850A9D0
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x30, 0x00, 0, 2, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820AB4F, 0x0000
+	semantic_object_event 0x01, 0x30, 0x00, 0, 2, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_DepartmentStore_4F_EventScript_AttackOrDefenseTM, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x14, 0x00, 6, 2, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820AB58, 0x0000
+	semantic_object_event 0x02, 0x14, 0x00, 6, 2, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_DepartmentStore_4F_EventScript_FiftyDifferentTMs, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x23, 0x00, 13, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820AB61, 0x0000
+	semantic_object_event 0x03, 0x23, 0x00, 13, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_DepartmentStore_4F_EventScript_PokemonOnlyHaveFourMoves, 0x0000
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x18, 0x00, 7, 6, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_0820AB6A, 0x0000
 	@ ObjectEventTemplate 4
@@ -6219,9 +6219,9 @@ LilycoveCity_DepartmentStore_4F_MapEvents: @ 0x0850AA60
 	semantic_map_events 5, 3, 0, 0, LilycoveCity_DepartmentStore_4F_ObjectEvents, LilycoveCity_DepartmentStore_4F_WarpEvents, 0, 0
 LilycoveCity_DepartmentStore_5F_ObjectEvents: @ 0x0850AA74
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x0C, 0x00, 1, 6, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820AD90, 0x0000
+	semantic_object_event 0x01, 0x0C, 0x00, 1, 6, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_DepartmentStore_5F_EventScript_GettingDollInsteadOfPokemon, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x12, 0x00, 7, 7, 0x03, 0x11, 1, 1, 0x0000, 0x0000, EventScript_JP_0820AD40, 0x0000
+	semantic_object_event 0x02, 0x12, 0x00, 7, 7, 0x03, 0x11, 1, 1, 0x0000, 0x0000, LilycoveCity_DepartmentStore_5F_EventScript_PlaceFullOfCuteDolls, 0x0000
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x18, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820AC7A, 0x0000
 	@ ObjectEventTemplate 3
@@ -6406,7 +6406,7 @@ MossdeepCity_House1_ObjectEvents: @ 0x0850B0A4
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x2C, 0x00, 3, 3, 0x03, 0x03, 1, 1, 0x0000, 0x0000, EventScript_JP_0820C333, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x14, 0x00, 7, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_0820C363, 0x0000
+	semantic_object_event 0x02, 0x14, 0x00, 7, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, MossdeepCity_House1_EventScript_HusbandCanTellPokeblockMonLikes, 0x0000
 MossdeepCity_House1_WarpEvents: @ 0x0850B0D4
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x00, MAP_NUM_MOSSDEEP_CITY, MAP_GROUP_MOSSDEEP_CITY
@@ -6417,9 +6417,9 @@ MossdeepCity_House1_MapEvents: @ 0x0850B0E4
 	semantic_map_events 2, 2, 0, 0, MossdeepCity_House1_ObjectEvents, MossdeepCity_House1_WarpEvents, 0, 0
 MossdeepCity_House2_ObjectEvents: @ 0x0850B0F8
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x41, 0x00, 6, 6, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_0820C3D3, 0x0000
+	semantic_object_event 0x01, 0x41, 0x00, 6, 6, 0x03, 0x09, 0, 0, 0x0000, 0x0000, MossdeepCity_House2_EventScript_SisterMailsBoyfriendInFortree, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x06, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820C3DC, 0x0000
+	semantic_object_event 0x02, 0x06, 0x00, 4, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, MossdeepCity_House2_EventScript_PokemonCarriesMailBackAndForth, 0x0000
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0xD3, 0x00, 4, 5, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_0820C3E5, 0x03A6
 MossdeepCity_House2_WarpEvents: @ 0x0850B140
@@ -6434,9 +6434,9 @@ MossdeepCity_PokemonCenter_1F_ObjectEvents: @ 0x0850B164
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820C4C1, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x14, 0x00, 8, 4, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_0820C4CF, 0x0000
+	semantic_object_event 0x02, 0x14, 0x00, 8, 4, 0x03, 0x07, 0, 0, 0x0000, 0x0000, MossdeepCity_PokemonCenter_1F_EventScript_GymLeaderDuoFormidable, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x08, 0x00, 3, 5, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_0820C4D8, 0x0000
+	semantic_object_event 0x03, 0x08, 0x00, 3, 5, 0x03, 0x01, 0, 0, 0x0000, 0x0000, MossdeepCity_PokemonCenter_1F_EventScript_AbilitiesMightChangeMoves, 0x0000
 MossdeepCity_PokemonCenter_1F_WarpEvents: @ 0x0850B1AC
 	@ WarpEvent 0
 	semantic_warp_event 7, 8, 0x03, 0x02, MAP_NUM_MOSSDEEP_CITY, MAP_GROUP_MOSSDEEP_CITY
@@ -6472,11 +6472,11 @@ MossdeepCity_Mart_ObjectEvents: @ 0x0850B27C
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x53, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_0820C5B3, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x22, 0x00, 1, 5, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_0820C5E2, 0x0000
+	semantic_object_event 0x02, 0x22, 0x00, 1, 5, 0x03, 0x07, 0, 0, 0x0000, 0x0000, MossdeepCity_Mart_EventScript_ReviveIsFantastic, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x09, 0x00, 8, 3, 0x03, 0x03, 0, 1, 0x0000, 0x0000, EventScript_JP_0820C5EB, 0x0000
+	semantic_object_event 0x03, 0x09, 0x00, 8, 3, 0x03, 0x03, 0, 1, 0x0000, 0x0000, MossdeepCity_Mart_EventScript_MaxRepelLastsLongest, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x31, 0x00, 5, 3, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820C5F4, 0x0000
+	semantic_object_event 0x04, 0x31, 0x00, 5, 3, 0x03, 0x02, 1, 1, 0x0000, 0x0000, MossdeepCity_Mart_EventScript_NetAndDiveBallsRare, 0x0000
 MossdeepCity_Mart_WarpEvents: @ 0x0850B2DC
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x04, MAP_NUM_MOSSDEEP_CITY, MAP_GROUP_MOSSDEEP_CITY
@@ -6752,7 +6752,7 @@ SootopolisCity_House3_ObjectEvents: @ 0x0850BAB4
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x1A, 0x00, 2, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820F47A, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x0A, 0x00, 6, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820F4A3, 0x0000
+	semantic_object_event 0x02, 0x0A, 0x00, 6, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, SootopolisCity_House3_EventScript_TrainerFanClubWasWild, 0x0000
 SootopolisCity_House3_WarpEvents: @ 0x0850BAE4
 	@ WarpEvent 0
 	semantic_warp_event 3, 6, 0x00, 0x06, MAP_NUM_SOOTOPOLIS_CITY, MAP_GROUP_SOOTOPOLIS_CITY
@@ -6763,9 +6763,9 @@ SootopolisCity_House3_MapEvents: @ 0x0850BAF4
 	semantic_map_events 2, 2, 0, 0, SootopolisCity_House3_ObjectEvents, SootopolisCity_House3_WarpEvents, 0, 0
 SootopolisCity_House4_ObjectEvents: @ 0x0850BB08
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x13, 0x00, 2, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_0820F594, 0x0000
+	semantic_object_event 0x01, 0x13, 0x00, 2, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, SootopolisCity_House4_EventScript_AncientTreasuresWaitingInSea, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x1A, 0x00, 5, 2, 0x03, 0x07, 1, 2, 0x0000, 0x0000, EventScript_JP_0820F59D, 0x0000
+	semantic_object_event 0x02, 0x1A, 0x00, 5, 2, 0x03, 0x07, 1, 2, 0x0000, 0x0000, SootopolisCity_House4_EventScript_StrollUnderwaterWithPokemon, 0x0000
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0xD2, 0x00, 2, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_0820F5A6, 0x0000
 SootopolisCity_House4_WarpEvents: @ 0x0850BB50
@@ -6778,9 +6778,9 @@ SootopolisCity_House4_MapEvents: @ 0x0850BB60
 	semantic_map_events 3, 2, 0, 0, SootopolisCity_House4_ObjectEvents, SootopolisCity_House4_WarpEvents, 0, 0
 SootopolisCity_House5_ObjectEvents: @ 0x0850BB74
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x27, 0x00, 3, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_0820F658, 0x0000
+	semantic_object_event 0x01, 0x27, 0x00, 3, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, SootopolisCity_House5_EventScript_SootopolisMtPyreConnection, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x0E, 0x00, 6, 3, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_0820F661, 0x0000
+	semantic_object_event 0x02, 0x0E, 0x00, 6, 3, 0x03, 0x09, 0, 0, 0x0000, 0x0000, SootopolisCity_House5_EventScript_BrotherUsedToStudySea, 0x0000
 SootopolisCity_House5_WarpEvents: @ 0x0850BBA4
 	@ WarpEvent 0
 	semantic_warp_event 3, 6, 0x00, 0x08, MAP_NUM_SOOTOPOLIS_CITY, MAP_GROUP_SOOTOPOLIS_CITY
@@ -6802,9 +6802,9 @@ SootopolisCity_House6_MapEvents: @ 0x0850BBF0
 	semantic_map_events 1, 2, 0, 0, SootopolisCity_House6_ObjectEvents, SootopolisCity_House6_WarpEvents, 0, 0
 SootopolisCity_House7_ObjectEvents: @ 0x0850BC04
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x1D, 0x00, 5, 3, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_0820F7BB, 0x0000
+	semantic_object_event 0x01, 0x1D, 0x00, 5, 3, 0x03, 0x09, 0, 0, 0x0000, 0x0000, SootopolisCity_House7_EventScript_CityFromEruptedVolcano, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x12, 0x00, 1, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820F7C4, 0x0000
+	semantic_object_event 0x02, 0x12, 0x00, 1, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, SootopolisCity_House7_EventScript_CaveMadeToKeepSomething, 0x0000
 SootopolisCity_House7_WarpEvents: @ 0x0850BC34
 	@ WarpEvent 0
 	semantic_warp_event 3, 6, 0x00, 0x0A, MAP_NUM_SOOTOPOLIS_CITY, MAP_GROUP_SOOTOPOLIS_CITY
@@ -7004,9 +7004,9 @@ EverGrandeCity_PokemonCenter_1F_ObjectEvents: @ 0x0850C05C
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08211421, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x22, 0x00, 5, 5, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0821142F, 0x0000
+	semantic_object_event 0x02, 0x22, 0x00, 5, 5, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EverGrandeCity_PokemonCenter_1F_EventScript_LeagueAfterVictoryRoad, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x15, 0x00, 10, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08211438, 0x0000
+	semantic_object_event 0x03, 0x15, 0x00, 10, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EverGrandeCity_PokemonCenter_1F_EventScript_BelieveInYourPokemon, 0x0000
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0xDB, 0x00, 9, 4, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_08211441, 0x0319
 EverGrandeCity_PokemonCenter_1F_WarpEvents: @ 0x0850C0BC

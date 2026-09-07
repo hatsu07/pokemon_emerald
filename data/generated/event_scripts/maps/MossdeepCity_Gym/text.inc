@@ -540,8 +540,8 @@ EventScript_JP_0820C359: @ 0x0820C359
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0820C363
-EventScript_JP_0820C363: @ 0x0820C363
+.globl MossdeepCity_House1_EventScript_HusbandCanTellPokeblockMonLikes
+MossdeepCity_House1_EventScript_HusbandCanTellPokeblockMonLikes: @ 0x0820C363
 	loadword 0x00, MossdeepCity_House1_Text_HusbandCanTellPokeblockMonLikes
 	callstd 0x02
 	end

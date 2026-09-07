@@ -18,13 +18,13 @@ EventScript_JP_0820C4C1: @ 0x0820C4C1
 	waitbuttonpress
 	release
 	end
-.globl EventScript_JP_0820C4CF
-EventScript_JP_0820C4CF: @ 0x0820C4CF
+.globl MossdeepCity_PokemonCenter_1F_EventScript_GymLeaderDuoFormidable
+MossdeepCity_PokemonCenter_1F_EventScript_GymLeaderDuoFormidable: @ 0x0820C4CF
 	loadword 0x00, MossdeepCity_PokemonCenter_1F_Text_GymLeaderDuoFormidable
 	callstd 0x02
 	end
-.globl EventScript_JP_0820C4D8
-EventScript_JP_0820C4D8: @ 0x0820C4D8
+.globl MossdeepCity_PokemonCenter_1F_EventScript_AbilitiesMightChangeMoves
+MossdeepCity_PokemonCenter_1F_EventScript_AbilitiesMightChangeMoves: @ 0x0820C4D8
 	loadword 0x00, MossdeepCity_PokemonCenter_1F_Text_AbilitiesMightChangeMoves
 	callstd 0x02
 	end
