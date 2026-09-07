@@ -21,8 +21,8 @@ SootopolisCity_House7_Text_CaveMadeToKeepSomething: @ 0x0820F819
 	@ analyzed canonical ROM range 0x0820F861-0x0820F99F
 	@ semantic recovery: script_data; byte-verified against linked ROM
 	.byte 0x00
-.globl EventScript_JP_0820F862
-EventScript_JP_0820F862: @ 0x0820F862
+.globl SootopolisCity_LotadAndSeedotHouse_EventScript_SeedotBrother
+SootopolisCity_LotadAndSeedotHouse_EventScript_SeedotBrother: @ 0x0820F862
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -36,50 +36,50 @@ EventScript_JP_0820F862: @ 0x0820F862
 	waitstate
 	copyvar 0x800D, 0x8004
 	compare_var_to_value 0x800D, 0x00FF
-	goto_if 0x01, EventScript_JP_0820F8A9
+	goto_if 0x01, SootopolisCity_LotadAndSeedotHouse_EventScript_CancelShowSeedot
 	@ event command: special
 	special CompareSeedotSize
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0820F8B3
+	goto_if 0x01, SootopolisCity_LotadAndSeedotHouse_EventScript_NotSeedot
 	compare_var_to_value 0x800D, 0x0002
-	goto_if 0x01, EventScript_JP_0820F8BD
+	goto_if 0x01, SootopolisCity_LotadAndSeedotHouse_EventScript_SmallSeedot
 	compare_var_to_value 0x800D, 0x0003
-	goto_if 0x01, EventScript_JP_0820F8C7
+	goto_if 0x01, SootopolisCity_LotadAndSeedotHouse_EventScript_BigSeedot
 	release
 	end
-EventScript_JP_0820F8A9: @ 0x0820F8A9
+SootopolisCity_LotadAndSeedotHouse_EventScript_CancelShowSeedot: @ 0x0820F8A9
 	loadword 0x00, SootopolisCity_LotadAndSeedotHouse_Text_DontHaveBigSeedot
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820F8B3: @ 0x0820F8B3
+SootopolisCity_LotadAndSeedotHouse_EventScript_NotSeedot: @ 0x0820F8B3
 	loadword 0x00, SootopolisCity_LotadAndSeedotHouse_Text_ThatsNotSeedot
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820F8BD: @ 0x0820F8BD
+SootopolisCity_LotadAndSeedotHouse_EventScript_SmallSeedot: @ 0x0820F8BD
 	loadword 0x00, SootopolisCity_LotadAndSeedotHouse_Text_SeenBiggerSeedot
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820F8C7: @ 0x0820F8C7
+SootopolisCity_LotadAndSeedotHouse_EventScript_BigSeedot: @ 0x0820F8C7
 	loadword 0x00, SootopolisCity_LotadAndSeedotHouse_Text_GoshMightBeBiggerThanLotad
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0024
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820F8E9
+	goto_if 0x01, SootopolisCity_LotadAndSeedotHouse_EventScript_NoRoomForElixir1
 	closemessage
 	release
 	end
-EventScript_JP_0820F8E9: @ 0x0820F8E9
+SootopolisCity_LotadAndSeedotHouse_EventScript_NoRoomForElixir1: @ 0x0820F8E9
 	loadword 0x00, SootopolisCity_LotadAndSeedotHouse_Text_BagCrammedFull1_Copy_Rom_20FAB4
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0820F8F3
-EventScript_JP_0820F8F3: @ 0x0820F8F3
+.globl SootopolisCity_LotadAndSeedotHouse_EventScript_LotadBrother
+SootopolisCity_LotadAndSeedotHouse_EventScript_LotadBrother: @ 0x0820F8F3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -93,50 +93,50 @@ EventScript_JP_0820F8F3: @ 0x0820F8F3
 	waitstate
 	copyvar 0x800D, 0x8004
 	compare_var_to_value 0x800D, 0x00FF
-	goto_if 0x01, EventScript_JP_0820F93A
+	goto_if 0x01, SootopolisCity_LotadAndSeedotHouse_EventScript_CancelShowLotad
 	@ event command: special
 	special CompareLotadSize
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0820F944
+	goto_if 0x01, SootopolisCity_LotadAndSeedotHouse_EventScript_NotLotad
 	compare_var_to_value 0x800D, 0x0002
-	goto_if 0x01, EventScript_JP_0820F94E
+	goto_if 0x01, SootopolisCity_LotadAndSeedotHouse_EventScript_SmallLotad
 	compare_var_to_value 0x800D, 0x0003
-	goto_if 0x01, EventScript_JP_0820F958
+	goto_if 0x01, SootopolisCity_LotadAndSeedotHouse_EventScript_BigLotad
 	release
 	end
-EventScript_JP_0820F93A: @ 0x0820F93A
+SootopolisCity_LotadAndSeedotHouse_EventScript_CancelShowLotad: @ 0x0820F93A
 	loadword 0x00, SootopolisCity_LotadAndSeedotHouse_Text_DontHaveBigLotad
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820F944: @ 0x0820F944
+SootopolisCity_LotadAndSeedotHouse_EventScript_NotLotad: @ 0x0820F944
 	loadword 0x00, SootopolisCity_LotadAndSeedotHouse_Text_ThatsNotLotad
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820F94E: @ 0x0820F94E
+SootopolisCity_LotadAndSeedotHouse_EventScript_SmallLotad: @ 0x0820F94E
 	loadword 0x00, SootopolisCity_LotadAndSeedotHouse_Text_SeenBiggerLotad
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820F958: @ 0x0820F958
+SootopolisCity_LotadAndSeedotHouse_EventScript_BigLotad: @ 0x0820F958
 	loadword 0x00, SootopolisCity_LotadAndSeedotHouse_Text_WowMightBeBiggerThanSeedot
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0024
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820F97A
+	goto_if 0x01, SootopolisCity_LotadAndSeedotHouse_EventScript_NoRoomForElixir2
 	closemessage
 	release
 	end
-EventScript_JP_0820F97A: @ 0x0820F97A
+SootopolisCity_LotadAndSeedotHouse_EventScript_NoRoomForElixir2: @ 0x0820F97A
 	loadword 0x00, SootopolisCity_LotadAndSeedotHouse_Text_BagCrammedFull1_Copy_Rom_20FC93
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0820F984
-EventScript_JP_0820F984: @ 0x0820F984
+.globl SootopolisCity_LotadAndSeedotHouse_EventScript_SeedotSizeRecord
+SootopolisCity_LotadAndSeedotHouse_EventScript_SeedotSizeRecord: @ 0x0820F984
 	@ event command: special
 	special GetSeedotSizeRecordInfo
 	lockall
@@ -144,8 +144,8 @@ EventScript_JP_0820F984: @ 0x0820F984
 	callstd 0x04
 	releaseall
 	end
-.globl EventScript_JP_0820F992
-EventScript_JP_0820F992: @ 0x0820F992
+.globl SootopolisCity_LotadAndSeedotHouse_EventScript_LotadSizeRecord
+SootopolisCity_LotadAndSeedotHouse_EventScript_LotadSizeRecord: @ 0x0820F992
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special

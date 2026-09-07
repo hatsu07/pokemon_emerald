@@ -6815,9 +6815,9 @@ SootopolisCity_House7_MapEvents: @ 0x0850BC44
 	semantic_map_events 2, 2, 0, 0, SootopolisCity_House7_ObjectEvents, SootopolisCity_House7_WarpEvents, 0, 0
 SootopolisCity_LotadAndSeedotHouse_ObjectEvents: @ 0x0850BC58
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x32, 0x00, 2, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_0820F8F3, 0x0000
+	semantic_object_event 0x01, 0x32, 0x00, 2, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, SootopolisCity_LotadAndSeedotHouse_EventScript_LotadBrother, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x37, 0x00, 5, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_0820F862, 0x0000
+	semantic_object_event 0x02, 0x37, 0x00, 5, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, SootopolisCity_LotadAndSeedotHouse_EventScript_SeedotBrother, 0x0000
 SootopolisCity_LotadAndSeedotHouse_WarpEvents: @ 0x0850BC88
 	@ WarpEvent 0
 	semantic_warp_event 3, 6, 0x00, 0x0B, MAP_NUM_SOOTOPOLIS_CITY, MAP_GROUP_SOOTOPOLIS_CITY
@@ -6825,9 +6825,9 @@ SootopolisCity_LotadAndSeedotHouse_WarpEvents: @ 0x0850BC88
 	semantic_warp_event 4, 6, 0x00, 0x0B, MAP_NUM_SOOTOPOLIS_CITY, MAP_GROUP_SOOTOPOLIS_CITY
 SootopolisCity_LotadAndSeedotHouse_BgEvents: @ 0x0850BC98
 	@ BgEvent 0
-	semantic_bg_script_event 5, 1, 0x00, 0x00, EventScript_JP_0820F984
+	semantic_bg_script_event 5, 1, 0x00, 0x00, SootopolisCity_LotadAndSeedotHouse_EventScript_SeedotSizeRecord
 	@ BgEvent 1
-	semantic_bg_script_event 2, 1, 0x00, 0x00, EventScript_JP_0820F992
+	semantic_bg_script_event 2, 1, 0x00, 0x00, SootopolisCity_LotadAndSeedotHouse_EventScript_LotadSizeRecord
 SootopolisCity_LotadAndSeedotHouse_MapEvents: @ 0x0850BCB0
 	@ struct MapEvents
 	semantic_map_events 2, 2, 0, 2, SootopolisCity_LotadAndSeedotHouse_ObjectEvents, SootopolisCity_LotadAndSeedotHouse_WarpEvents, 0, SootopolisCity_LotadAndSeedotHouse_BgEvents
