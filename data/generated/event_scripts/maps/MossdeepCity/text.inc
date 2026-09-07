@@ -190,29 +190,27 @@ EventScript_081E1CF6: @ 0x081E1CF6
 gMapScriptDispatch_SootopolisCity_OnLoad_OnTransition_OnResume_OnFrame_OnWarpIntoMap: @ 0x081E1CF6
 	@ map script dispatch table
 	.byte 0x01
-	.4byte EventScript_JP_081E1D10
+	.4byte SootopolisCity_OnLoad
 	.byte 0x03
-	.4byte EventScript_JP_081E1D89
+	.4byte SootopolisCity_OnTransition
 	.byte 0x05
-	.4byte EventScript_JP_081E1FA5
+	.4byte SootopolisCity_OnResume
 	.byte 0x02
 	.4byte gMapScriptConditionTable_SootopolisCity_OnFrame
 	.byte 0x04
 	.4byte gMapScriptConditionTable_SootopolisCity_OnWarpIntoMap
 	.byte 0
-EventScript_JP_081E1D10: @ 0x081E1D10
+SootopolisCity_OnLoad: @ 0x081E1D10
 	checkflag 0x009E
-	call_if 0x00, EventScript_JP_081E1D7F
+	call_if 0x00, SootopolisCity_EventScript_LockGymDoor
 	checkflag 0x0081
-	goto_if 0x00, EventScript_JP_081E1D2C
+	goto_if 0x00, SootopolisCity_EventScript_LegendariesNotArrived
 	checkflag 0x009E
-	call_if 0x00, EventScript_JP_081E1D2D
+	call_if 0x00, SootopolisCity_EventScript_LockHouseDoors
 	end
-EventScript_081E1D2C: @ 0x081E1D2C
-EventScript_JP_081E1D2C: @ 0x081E1D2C
+SootopolisCity_EventScript_LegendariesNotArrived: @ 0x081E1D2C
 	end
-EventScript_081E1D2D: @ 0x081E1D2D
-EventScript_JP_081E1D2D: @ 0x081E1D2D
+SootopolisCity_EventScript_LockHouseDoors: @ 0x081E1D2D
 	setmetatile 0x0009, 0x0006, 0x0248, 0x0001
 	setmetatile 0x0009, 0x0011, 0x0248, 0x0001
 	setmetatile 0x0009, 0x001A, 0x0248, 0x0001
@@ -223,43 +221,42 @@ EventScript_JP_081E1D2D: @ 0x081E1D2D
 	setmetatile 0x0030, 0x0019, 0x0248, 0x0001
 	setmetatile 0x0033, 0x0024, 0x0248, 0x0001
 	return
-EventScript_081E1D7F: @ 0x081E1D7F
-EventScript_JP_081E1D7F: @ 0x081E1D7F
+SootopolisCity_EventScript_LockGymDoor: @ 0x081E1D7F
 	setmetatile 0x001F, 0x0020, 0x0250, 0x0001
 	return
-EventScript_JP_081E1D89: @ 0x081E1D89
+SootopolisCity_OnTransition: @ 0x081E1D89
 	setflag 0x087D
 	compare_var_to_value 0x405E, 0x0001
-	call_if 0x01, EventScript_JP_081E1E1B
+	call_if 0x01, SootopolisCity_EventScript_HideMapNamePopup
 	compare_var_to_value 0x40CA, 0x0001
-	call_if 0x01, EventScript_JP_081E1E1B
-	call EventScript_JP_081E1E9F
-	call EventScript_JP_081E1E4C
+	call_if 0x01, SootopolisCity_EventScript_HideMapNamePopup
+	call SootopolisCity_EventScript_SetWeather
+	call SootopolisCity_EventScript_SetLayout
 	compare_var_to_value 0x405E, 0x0001
-	call_if 0x01, EventScript_JP_081E1E1F
+	call_if 0x01, SootopolisCity_EventScript_SetBattleSpectators
 	compare_var_to_value 0x405E, 0x0002
-	call_if 0x01, EventScript_JP_081E1E1F
+	call_if 0x01, SootopolisCity_EventScript_SetBattleSpectators
 	compare_var_to_value 0x405E, 0x0003
-	call_if 0x01, EventScript_JP_081E1E1F
+	call_if 0x01, SootopolisCity_EventScript_SetBattleSpectators
 	compare_var_to_value 0x405E, 0x0004
-	call_if 0x01, EventScript_JP_081E1E1F
+	call_if 0x01, SootopolisCity_EventScript_SetBattleSpectators
 	compare_var_to_value 0x405E, 0x0005
-	call_if 0x01, EventScript_JP_081E1E1F
+	call_if 0x01, SootopolisCity_EventScript_SetBattleSpectators
 	compare_var_to_value 0x405E, 0x0002
-	call_if 0x01, EventScript_JP_081E1EDC
+	call_if 0x01, SootopolisCity_EventScript_CheckSetEnterCaveOfOriginObjPos
 	compare_var_to_value 0x405E, 0x0003
-	call_if 0x01, EventScript_JP_081E1EDC
+	call_if 0x01, SootopolisCity_EventScript_CheckSetEnterCaveOfOriginObjPos
 	compare_var_to_value 0x405E, 0x0004
-	call_if 0x01, EventScript_JP_081E1EF5
+	call_if 0x01, SootopolisCity_EventScript_SetExitCaveOfOriginObjPos
 	compare_var_to_value 0x405E, 0x0005
-	call_if 0x01, EventScript_JP_081E1F0B
+	call_if 0x01, SootopolisCity_EventScript_SetOutsideGymObjPos
 	compare_var_to_value 0x405E, 0x0006
-	call_if 0x01, EventScript_JP_081E1F6D
+	call_if 0x01, SootopolisCity_EventScript_SetExpertBlockCaveEntrance
 	end
-EventScript_JP_081E1E1B: @ 0x081E1E1B
+SootopolisCity_EventScript_HideMapNamePopup: @ 0x081E1E1B
 	setflag 0x4000
 	return
-EventScript_JP_081E1E1F: @ 0x081E1E1F
+SootopolisCity_EventScript_SetBattleSpectators: @ 0x081E1E1F
 	setobjectxyperm 0x0003, 0x000D, 0x0030
 	setobjectxyperm 0x0005, 0x002E, 0x0020
 	setobjectxyperm 0x0004, 0x0030, 0x0029
@@ -269,103 +266,103 @@ EventScript_JP_081E1E1F: @ 0x081E1E1F
 	setobjectmovementtype 0x0004, 0x09
 	setobjectmovementtype 0x0008, 0x09
 	return
-EventScript_JP_081E1E4C: @ 0x081E1E4C
+SootopolisCity_EventScript_SetLayout: @ 0x081E1E4C
 	compare_var_to_value 0x405E, 0x0000
-	goto_if 0x01, EventScript_JP_081E1E9A
+	goto_if 0x01, SootopolisCity_EventScript_SetNormalLayout
 	compare_var_to_value 0x405E, 0x0006
-	goto_if 0x04, EventScript_JP_081E1E9A
+	goto_if 0x04, SootopolisCity_EventScript_SetNormalLayout
 	compare_var_to_value 0x405E, 0x0001
-	goto_if 0x01, EventScript_JP_081E1E9B
+	goto_if 0x01, SootopolisCity_EventScript_SetLegendariesLayout
 	compare_var_to_value 0x405E, 0x0002
-	goto_if 0x01, EventScript_JP_081E1E9B
+	goto_if 0x01, SootopolisCity_EventScript_SetLegendariesLayout
 	compare_var_to_value 0x405E, 0x0003
-	goto_if 0x01, EventScript_JP_081E1E9B
+	goto_if 0x01, SootopolisCity_EventScript_SetLegendariesLayout
 	compare_var_to_value 0x405E, 0x0004
-	goto_if 0x01, EventScript_JP_081E1E9B
+	goto_if 0x01, SootopolisCity_EventScript_SetLegendariesLayout
 	compare_var_to_value 0x40CA, 0x0001
-	goto_if 0x03, EventScript_JP_081E1E9B
+	goto_if 0x03, SootopolisCity_EventScript_SetLegendariesLayout
 	return
-EventScript_JP_081E1E9A: @ 0x081E1E9A
+SootopolisCity_EventScript_SetNormalLayout: @ 0x081E1E9A
 	return
-EventScript_JP_081E1E9B: @ 0x081E1E9B
+SootopolisCity_EventScript_SetLegendariesLayout: @ 0x081E1E9B
 	setmaplayoutindex 0x0165
 	return
-EventScript_JP_081E1E9F: @ 0x081E1E9F
+SootopolisCity_EventScript_SetWeather: @ 0x081E1E9F
 	compare_var_to_value 0x405E, 0x0000
-	goto_if 0x01, EventScript_JP_081E1ED7
+	goto_if 0x01, SootopolisCity_EventScript_SetNormalWeather
 	compare_var_to_value 0x405E, 0x0006
-	goto_if 0x04, EventScript_JP_081E1ED7
+	goto_if 0x04, SootopolisCity_EventScript_SetNormalWeather
 	compare_var_to_value 0x405E, 0x0001
-	goto_if 0x01, EventScript_JP_081E1ED8
+	goto_if 0x01, SootopolisCity_EventScript_SetDownpour
 	compare_var_to_value 0x40CA, 0x0001
-	goto_if 0x01, EventScript_JP_081E1ED8
+	goto_if 0x01, SootopolisCity_EventScript_SetDownpour
 	compare_var_to_value 0x40CA, 0x0001
 	goto_if 0x03, 0x08243106
 	return
-EventScript_JP_081E1ED7: @ 0x081E1ED7
+SootopolisCity_EventScript_SetNormalWeather: @ 0x081E1ED7
 	return
-EventScript_JP_081E1ED8: @ 0x081E1ED8
+SootopolisCity_EventScript_SetDownpour: @ 0x081E1ED8
 	setweather 0x000D
 	return
-EventScript_JP_081E1EDC: @ 0x081E1EDC
+SootopolisCity_EventScript_CheckSetEnterCaveOfOriginObjPos: @ 0x081E1EDC
 	checkflag 0x0133
-	goto_if 0x01, EventScript_JP_081E1EE6
+	goto_if 0x01, SootopolisCity_EventScript_SetEnterCaveOfOriginObjPos
 	return
-EventScript_JP_081E1EE6: @ 0x081E1EE6
+SootopolisCity_EventScript_SetEnterCaveOfOriginObjPos: @ 0x081E1EE6
 	setobjectxyperm 0x0001, 0x001E, 0x0012
 	setobjectxyperm 0x0007, 0x0020, 0x0012
 	return
-EventScript_JP_081E1EF5: @ 0x081E1EF5
+SootopolisCity_EventScript_SetExitCaveOfOriginObjPos: @ 0x081E1EF5
 	setobjectxyperm 0x0001, 0x001E, 0x0012
 	setobjectxyperm 0x0012, 0x001F, 0x0012
 	setobjectxyperm 0x0007, 0x0020, 0x0012
 	end
-EventScript_JP_081E1F0B: @ 0x081E1F0B
+SootopolisCity_EventScript_SetOutsideGymObjPos: @ 0x081E1F0B
 	setobjectxyperm 0x0001, 0x001F, 0x0012
 	setobjectxyperm 0x0007, 0x001D, 0x0021
 	setobjectxyperm 0x0010, 0x0021, 0x0023
 	setobjectxyperm 0x0011, 0x0022, 0x0023
 	compare_var_to_value 0x40D8, 0x0000
-	call_if 0x01, EventScript_JP_081E1F49
+	call_if 0x01, SootopolisCity_EventScript_SetWallaceMiddle
 	compare_var_to_value 0x40D8, 0x0001
-	call_if 0x01, EventScript_JP_081E1F55
+	call_if 0x01, SootopolisCity_EventScript_SetWallaceRight
 	compare_var_to_value 0x40D8, 0x0002
-	call_if 0x01, EventScript_JP_081E1F61
+	call_if 0x01, SootopolisCity_EventScript_SetWallaceLeft
 	return
-EventScript_JP_081E1F49: @ 0x081E1F49
+SootopolisCity_EventScript_SetWallaceMiddle: @ 0x081E1F49
 	setobjectxyperm 0x0012, 0x001F, 0x0021
 	setobjectmovementtype 0x0012, 0x08
 	return
-EventScript_JP_081E1F55: @ 0x081E1F55
+SootopolisCity_EventScript_SetWallaceRight: @ 0x081E1F55
 	setobjectxyperm 0x0012, 0x0020, 0x0021
 	setobjectmovementtype 0x0012, 0x08
 	return
-EventScript_JP_081E1F61: @ 0x081E1F61
+SootopolisCity_EventScript_SetWallaceLeft: @ 0x081E1F61
 	setobjectxyperm 0x0012, 0x001E, 0x0021
 	setobjectmovementtype 0x0012, 0x08
 	return
-EventScript_JP_081E1F6D: @ 0x081E1F6D
+SootopolisCity_EventScript_SetExpertBlockCaveEntrance: @ 0x081E1F6D
 	setobjectxyperm 0x0001, 0x001F, 0x0012
 	return
 gMapScriptConditionTable_SootopolisCity_OnWarpIntoMap: @ 0x081E1F75
 	@ conditional map script table
 	.2byte 0x405E, 0x0005
-	.4byte EventScript_JP_081E1F7F
+	.4byte SootopolisCity_EventScript_PlayerFaceLegendaries
 	.2byte 0
-EventScript_JP_081E1F7F: @ 0x081E1F7F
+SootopolisCity_EventScript_PlayerFaceLegendaries: @ 0x081E1F7F
 	compare_var_to_value 0x40CA, 0x0001
-	call_if 0x01, EventScript_JP_081E1F96
+	call_if 0x01, SootopolisCity_EventScript_PlayerFaceLegendaries1
 	compare_var_to_value 0x40CA, 0x0002
-	call_if 0x01, EventScript_JP_081E1F9B
+	call_if 0x01, SootopolisCity_EventScript_PlayerFaceLegendaries2
 	end
-EventScript_JP_081E1F96: @ 0x081E1F96
+SootopolisCity_EventScript_PlayerFaceLegendaries1: @ 0x081E1F96
 	turnobject 0x00FF, 0x02
 	return
-EventScript_JP_081E1F9B: @ 0x081E1F9B
+SootopolisCity_EventScript_PlayerFaceLegendaries2: @ 0x081E1F9B
 	turnobject 0x00FF, 0x02
 	setvar 0x40CA, 0x0003
 	return
-EventScript_JP_081E1FA5: @ 0x081E1FA5
+SootopolisCity_OnResume: @ 0x081E1FA5
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: setdivewarp
@@ -374,30 +371,30 @@ EventScript_JP_081E1FA5: @ 0x081E1FA5
 gMapScriptConditionTable_SootopolisCity_OnFrame: @ 0x081E1FAE
 	@ conditional map script table
 	.2byte 0x405E, 0x0001
-	.4byte EventScript_JP_081E1FC0
+	.4byte SootopolisCity_EventScript_StartLegendariesScene
 	.2byte 0x40CA, 0x0001
-	.4byte EventScript_JP_081E2298
+	.4byte SootopolisCity_EventScript_StartRayquazaScene
 	.2byte 0
-EventScript_JP_081E1FC0: @ 0x081E1FC0
+SootopolisCity_EventScript_StartLegendariesScene: @ 0x081E1FC0
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	@ event command: special
 	special StorePlayerCoordsInVars
 	compare_var_to_value 0x8004, 0x002B
-	goto_if 0x05, EventScript_JP_081E211C
+	goto_if 0x05, SootopolisCity_EventScript_LegendariesSceneFromDive
 	compare_var_to_value 0x8005, 0x0020
-	goto_if 0x05, EventScript_JP_081E211C
-	goto EventScript_JP_081E1FE0
+	goto_if 0x05, SootopolisCity_EventScript_LegendariesSceneFromDive
+	goto SootopolisCity_EventScript_LegendariesSceneFromPokeCenter
 	.byte 0x02
-EventScript_JP_081E1FE0: @ 0x081E1FE0
+SootopolisCity_EventScript_LegendariesSceneFromPokeCenter: @ 0x081E1FE0
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	delay 0x003C
 	@ event command: special
 	special SpawnCameraObject
 	@ event command: applymovement
-	applymovement 0x007F, MossdeepCity_Movement_WalkSlowDiagSouthwestX12
+	applymovement 0x007F, SootopolisCity_Movement_PanToActionFromPokeCenter
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: special
@@ -420,9 +417,9 @@ EventScript_JP_081E1FE0: @ 0x081E1FE0
 	waitse
 	playmoncry 0x0194, 0x0002
 	@ event command: applymovement
-	applymovement 0x000A, MossdeepCity_Movement_WalkInPlaceSlowLeftX3_Delay16X3_InitAffineAnim_WalkLeftAffine_ClearAffineAnim
+	applymovement 0x000A, SootopolisCity_Movement_KyogreAttack
 	@ event command: applymovement
-	applymovement 0x0009, MossdeepCity_Movement_Delay16X9_WalkFastRight
+	applymovement 0x0009, SootopolisCity_Movement_GroudonDefend
 	@ event command: waitmovement
 	waitmovement 0x0000
 	setvar 0x8004, 0x0001
@@ -433,17 +430,17 @@ EventScript_JP_081E1FE0: @ 0x081E1FE0
 	special ShakeCamera
 	waitstate
 	@ event command: applymovement
-	applymovement 0x000A, MossdeepCity_Movement_LockFacingDirection_WalkRight_Delay16X3_UnlockFacingDirection
+	applymovement 0x000A, SootopolisCity_Movement_KyogreMoveBack
 	@ event command: applymovement
-	applymovement 0x0009, MossdeepCity_Movement_LockFacingDirection_WalkLeft_Delay16X3_UnlockFacingDirection
+	applymovement 0x0009, SootopolisCity_Movement_GroudonMoveBack
 	@ event command: waitmovement
 	waitmovement 0x0000
 	waitse
 	playmoncry 0x0195, 0x0002
 	@ event command: applymovement
-	applymovement 0x000A, MossdeepCity_Movement_Delay16X9_InitAffineAnim_WalkLeftAffine_ClearAffineAnim
+	applymovement 0x000A, SootopolisCity_Movement_KyogreDefend
 	@ event command: applymovement
-	applymovement 0x0009, MossdeepCity_Movement_WalkInPlaceSlowRightX3_Delay16X3_WalkFastRight
+	applymovement 0x0009, SootopolisCity_Movement_GroudonAttack
 	@ event command: waitmovement
 	waitmovement 0x0000
 	setvar 0x8004, 0x0001
@@ -454,17 +451,17 @@ EventScript_JP_081E1FE0: @ 0x081E1FE0
 	special ShakeCamera
 	waitstate
 	@ event command: applymovement
-	applymovement 0x000A, MossdeepCity_Movement_LockFacingDirection_WalkRight_Delay16X3_UnlockFacingDirection
+	applymovement 0x000A, SootopolisCity_Movement_KyogreMoveBack
 	@ event command: applymovement
-	applymovement 0x0009, MossdeepCity_Movement_LockFacingDirection_WalkLeft_Delay16X3_UnlockFacingDirection
+	applymovement 0x0009, SootopolisCity_Movement_GroudonMoveBack
 	@ event command: waitmovement
 	waitmovement 0x0000
 	waitse
 	playmoncry 0x0194, 0x0002
 	@ event command: applymovement
-	applymovement 0x000A, MossdeepCity_Movement_WalkInPlaceSlowLeftX3_Delay16X3_InitAffineAnim_WalkLeftAffine_ClearAffineAnim
+	applymovement 0x000A, SootopolisCity_Movement_KyogreAttack
 	@ event command: applymovement
-	applymovement 0x0009, MossdeepCity_Movement_Delay16X9_WalkFastRight
+	applymovement 0x0009, SootopolisCity_Movement_GroudonDefend
 	@ event command: waitmovement
 	waitmovement 0x0000
 	setvar 0x8004, 0x0001
@@ -475,19 +472,19 @@ EventScript_JP_081E1FE0: @ 0x081E1FE0
 	special ShakeCamera
 	waitstate
 	@ event command: applymovement
-	applymovement 0x000A, MossdeepCity_Movement_LockFacingDirection_WalkRight_Delay16X3_UnlockFacingDirection
+	applymovement 0x000A, SootopolisCity_Movement_KyogreMoveBack
 	@ event command: applymovement
-	applymovement 0x0009, MossdeepCity_Movement_LockFacingDirection_WalkLeft_Delay16X3_UnlockFacingDirection
+	applymovement 0x0009, SootopolisCity_Movement_GroudonMoveBack
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: special
 	special SpawnCameraObject
 	@ event command: applymovement
-	applymovement 0x000A, MossdeepCity_Movement_WalkInPlaceSlowLeftX6
+	applymovement 0x000A, SootopolisCity_Movement_KyogreIdle
 	@ event command: applymovement
-	applymovement 0x0009, MossdeepCity_Movement_WalkInPlaceSlowRightX6
+	applymovement 0x0009, SootopolisCity_Movement_GroudonIdle
 	@ event command: applymovement
-	applymovement 0x007F, MossdeepCity_Movement_WalkSlowDiagNortheastX12
+	applymovement 0x007F, SootopolisCity_Movement_PanBackToPokeCenter
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: special
@@ -496,7 +493,7 @@ EventScript_JP_081E1FE0: @ 0x081E1FE0
 	clearflag 0x4000
 	releaseall
 	end
-MossdeepCity_Movement_WalkSlowDiagSouthwestX12: @ 0x081E2102
+SootopolisCity_Movement_PanToActionFromPokeCenter: @ 0x081E2102
 	@ object movement sequence
 	walk_slow_diag_southwest
 	walk_slow_diag_southwest
@@ -511,7 +508,7 @@ MossdeepCity_Movement_WalkSlowDiagSouthwestX12: @ 0x081E2102
 	walk_slow_diag_southwest
 	walk_slow_diag_southwest
 	step_end
-MossdeepCity_Movement_WalkSlowDiagNortheastX12: @ 0x081E210F
+SootopolisCity_Movement_PanBackToPokeCenter: @ 0x081E210F
 	@ object movement sequence
 	walk_slow_diag_northeast
 	walk_slow_diag_northeast
@@ -526,14 +523,14 @@ MossdeepCity_Movement_WalkSlowDiagNortheastX12: @ 0x081E210F
 	walk_slow_diag_northeast
 	walk_slow_diag_northeast
 	step_end
-EventScript_JP_081E211C: @ 0x081E211C
+SootopolisCity_EventScript_LegendariesSceneFromDive: @ 0x081E211C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	delay 0x003C
 	@ event command: special
 	special SpawnCameraObject
 	@ event command: applymovement
-	applymovement 0x007F, MossdeepCity_Movement_WalkSlowDiagNortheastX2_WalkUpX7
+	applymovement 0x007F, SootopolisCity_Movement_PanToActionFromDive
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: special
@@ -556,9 +553,9 @@ EventScript_JP_081E211C: @ 0x081E211C
 	waitse
 	playmoncry 0x0194, 0x0002
 	@ event command: applymovement
-	applymovement 0x000A, MossdeepCity_Movement_WalkInPlaceSlowLeftX3_Delay16X3_InitAffineAnim_WalkLeftAffine_ClearAffineAnim
+	applymovement 0x000A, SootopolisCity_Movement_KyogreAttack
 	@ event command: applymovement
-	applymovement 0x0009, MossdeepCity_Movement_Delay16X9_WalkFastRight
+	applymovement 0x0009, SootopolisCity_Movement_GroudonDefend
 	@ event command: waitmovement
 	waitmovement 0x0000
 	setvar 0x8004, 0x0001
@@ -569,17 +566,17 @@ EventScript_JP_081E211C: @ 0x081E211C
 	special ShakeCamera
 	waitstate
 	@ event command: applymovement
-	applymovement 0x000A, MossdeepCity_Movement_LockFacingDirection_WalkRight_Delay16X3_UnlockFacingDirection
+	applymovement 0x000A, SootopolisCity_Movement_KyogreMoveBack
 	@ event command: applymovement
-	applymovement 0x0009, MossdeepCity_Movement_LockFacingDirection_WalkLeft_Delay16X3_UnlockFacingDirection
+	applymovement 0x0009, SootopolisCity_Movement_GroudonMoveBack
 	@ event command: waitmovement
 	waitmovement 0x0000
 	waitse
 	playmoncry 0x0195, 0x0002
 	@ event command: applymovement
-	applymovement 0x000A, MossdeepCity_Movement_Delay16X9_InitAffineAnim_WalkLeftAffine_ClearAffineAnim
+	applymovement 0x000A, SootopolisCity_Movement_KyogreDefend
 	@ event command: applymovement
-	applymovement 0x0009, MossdeepCity_Movement_WalkInPlaceSlowRightX3_Delay16X3_WalkFastRight
+	applymovement 0x0009, SootopolisCity_Movement_GroudonAttack
 	@ event command: waitmovement
 	waitmovement 0x0000
 	setvar 0x8004, 0x0001
@@ -590,17 +587,17 @@ EventScript_JP_081E211C: @ 0x081E211C
 	special ShakeCamera
 	waitstate
 	@ event command: applymovement
-	applymovement 0x000A, MossdeepCity_Movement_LockFacingDirection_WalkRight_Delay16X3_UnlockFacingDirection
+	applymovement 0x000A, SootopolisCity_Movement_KyogreMoveBack
 	@ event command: applymovement
-	applymovement 0x0009, MossdeepCity_Movement_LockFacingDirection_WalkLeft_Delay16X3_UnlockFacingDirection
+	applymovement 0x0009, SootopolisCity_Movement_GroudonMoveBack
 	@ event command: waitmovement
 	waitmovement 0x0000
 	waitse
 	playmoncry 0x0194, 0x0002
 	@ event command: applymovement
-	applymovement 0x000A, MossdeepCity_Movement_WalkInPlaceSlowLeftX3_Delay16X3_InitAffineAnim_WalkLeftAffine_ClearAffineAnim
+	applymovement 0x000A, SootopolisCity_Movement_KyogreAttack
 	@ event command: applymovement
-	applymovement 0x0009, MossdeepCity_Movement_Delay16X9_WalkFastRight
+	applymovement 0x0009, SootopolisCity_Movement_GroudonDefend
 	@ event command: waitmovement
 	waitmovement 0x0000
 	setvar 0x8004, 0x0001
@@ -611,19 +608,19 @@ EventScript_JP_081E211C: @ 0x081E211C
 	special ShakeCamera
 	waitstate
 	@ event command: applymovement
-	applymovement 0x000A, MossdeepCity_Movement_LockFacingDirection_WalkRight_Delay16X3_UnlockFacingDirection
+	applymovement 0x000A, SootopolisCity_Movement_KyogreMoveBack
 	@ event command: applymovement
-	applymovement 0x0009, MossdeepCity_Movement_LockFacingDirection_WalkLeft_Delay16X3_UnlockFacingDirection
+	applymovement 0x0009, SootopolisCity_Movement_GroudonMoveBack
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: special
 	special SpawnCameraObject
 	@ event command: applymovement
-	applymovement 0x000A, MossdeepCity_Movement_WalkInPlaceSlowLeftX6
+	applymovement 0x000A, SootopolisCity_Movement_KyogreIdle
 	@ event command: applymovement
-	applymovement 0x0009, MossdeepCity_Movement_WalkInPlaceSlowRightX6
+	applymovement 0x0009, SootopolisCity_Movement_GroudonIdle
 	@ event command: applymovement
-	applymovement 0x007F, MossdeepCity_Movement_WalkDownX7_WalkSlowDiagSouthwestX2
+	applymovement 0x007F, SootopolisCity_Movement_PanBackToDive
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: special
@@ -632,7 +629,7 @@ EventScript_JP_081E211C: @ 0x081E211C
 	clearflag 0x4000
 	releaseall
 	end
-MossdeepCity_Movement_WalkSlowDiagNortheastX2_WalkUpX7: @ 0x081E223E
+SootopolisCity_Movement_PanToActionFromDive: @ 0x081E223E
 	@ object movement sequence
 	walk_slow_diag_northeast
 	walk_slow_diag_northeast
@@ -644,7 +641,7 @@ MossdeepCity_Movement_WalkSlowDiagNortheastX2_WalkUpX7: @ 0x081E223E
 	walk_up
 	walk_up
 	step_end
-MossdeepCity_Movement_WalkDownX7_WalkSlowDiagSouthwestX2: @ 0x081E2248
+SootopolisCity_Movement_PanBackToDive: @ 0x081E2248
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -656,7 +653,7 @@ MossdeepCity_Movement_WalkDownX7_WalkSlowDiagSouthwestX2: @ 0x081E2248
 	walk_slow_diag_southwest
 	walk_slow_diag_southwest
 	step_end
-MossdeepCity_Movement_WalkInPlaceSlowLeftX3_Delay16X3_InitAffineAnim_WalkLeftAffine_ClearAffineAnim: @ 0x081E2252
+SootopolisCity_Movement_KyogreAttack: @ 0x081E2252
 	@ object movement sequence
 	walk_in_place_slow_left
 	walk_in_place_slow_left
@@ -668,7 +665,7 @@ MossdeepCity_Movement_WalkInPlaceSlowLeftX3_Delay16X3_InitAffineAnim_WalkLeftAff
 	walk_left_affine
 	clear_affine_anim
 	step_end
-MossdeepCity_Movement_Delay16X9_InitAffineAnim_WalkLeftAffine_ClearAffineAnim: @ 0x081E225C
+SootopolisCity_Movement_KyogreDefend: @ 0x081E225C
 	@ object movement sequence
 	delay_16
 	delay_16
@@ -683,7 +680,7 @@ MossdeepCity_Movement_Delay16X9_InitAffineAnim_WalkLeftAffine_ClearAffineAnim: @
 	walk_left_affine
 	clear_affine_anim
 	step_end
-MossdeepCity_Movement_LockFacingDirection_WalkRight_Delay16X3_UnlockFacingDirection: @ 0x081E2269
+SootopolisCity_Movement_KyogreMoveBack: @ 0x081E2269
 	@ object movement sequence
 	lock_facing_direction
 	walk_right
@@ -692,7 +689,7 @@ MossdeepCity_Movement_LockFacingDirection_WalkRight_Delay16X3_UnlockFacingDirect
 	delay_16
 	unlock_facing_direction
 	step_end
-MossdeepCity_Movement_WalkInPlaceSlowLeftX6: @ 0x081E2270
+SootopolisCity_Movement_KyogreIdle: @ 0x081E2270
 	@ object movement sequence
 	walk_in_place_slow_left
 	walk_in_place_slow_left
@@ -701,7 +698,7 @@ MossdeepCity_Movement_WalkInPlaceSlowLeftX6: @ 0x081E2270
 	walk_in_place_slow_left
 	walk_in_place_slow_left
 	step_end
-MossdeepCity_Movement_WalkInPlaceSlowRightX3_Delay16X3_WalkFastRight: @ 0x081E2277
+SootopolisCity_Movement_GroudonAttack: @ 0x081E2277
 	@ object movement sequence
 	walk_in_place_slow_right
 	walk_in_place_slow_right
@@ -711,7 +708,7 @@ MossdeepCity_Movement_WalkInPlaceSlowRightX3_Delay16X3_WalkFastRight: @ 0x081E22
 	delay_16
 	walk_fast_right
 	step_end
-MossdeepCity_Movement_Delay16X9_WalkFastRight: @ 0x081E227F
+SootopolisCity_Movement_GroudonDefend: @ 0x081E227F
 	@ object movement sequence
 	delay_16
 	delay_16
@@ -724,7 +721,7 @@ MossdeepCity_Movement_Delay16X9_WalkFastRight: @ 0x081E227F
 	delay_16
 	walk_fast_right
 	step_end
-MossdeepCity_Movement_LockFacingDirection_WalkLeft_Delay16X3_UnlockFacingDirection: @ 0x081E228A
+SootopolisCity_Movement_GroudonMoveBack: @ 0x081E228A
 	@ object movement sequence
 	lock_facing_direction
 	walk_left
@@ -733,7 +730,7 @@ MossdeepCity_Movement_LockFacingDirection_WalkLeft_Delay16X3_UnlockFacingDirecti
 	delay_16
 	unlock_facing_direction
 	step_end
-MossdeepCity_Movement_WalkInPlaceSlowRightX6: @ 0x081E2291
+SootopolisCity_Movement_GroudonIdle: @ 0x081E2291
 	@ object movement sequence
 	walk_in_place_slow_right
 	walk_in_place_slow_right
@@ -742,33 +739,33 @@ MossdeepCity_Movement_WalkInPlaceSlowRightX6: @ 0x081E2291
 	walk_in_place_slow_right
 	walk_in_place_slow_right
 	step_end
-EventScript_JP_081E2298: @ 0x081E2298
+SootopolisCity_EventScript_StartRayquazaScene: @ 0x081E2298
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	@ event command: special
 	special StorePlayerCoordsInVars
 	compare_var_to_value 0x8004, 0x002B
-	goto_if 0x05, EventScript_JP_081E2368
+	goto_if 0x05, SootopolisCity_EventScript_RayquazaSceneFromDive
 	compare_var_to_value 0x8005, 0x0020
-	goto_if 0x05, EventScript_JP_081E2368
-	goto EventScript_JP_081E22B8
+	goto_if 0x05, SootopolisCity_EventScript_RayquazaSceneFromDive
+	goto SootopolisCity_EventScript_RayquazaSceneFromPokeCenter
 	.byte 0x02
-EventScript_JP_081E22B8: @ 0x081E22B8
+SootopolisCity_EventScript_RayquazaSceneFromPokeCenter: @ 0x081E22B8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	delay 0x003C
 	@ event command: special
 	special SpawnCameraObject
 	@ event command: applymovement
-	applymovement 0x007F, MossdeepCity_Movement_WalkSlowDiagSouthwestX12
+	applymovement 0x007F, SootopolisCity_Movement_PanToActionFromPokeCenter
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: special
 	special RemoveCameraObject
 	delay 0x003C
 	fadescreenspeed 0x01, 0x08
-	call EventScript_JP_081E241C
+	call SootopolisCity_EventScript_SetRoughWater
 	@ event command: removeobject
 	removeobject 0x0009
 	@ event command: removeobject
@@ -783,7 +780,7 @@ EventScript_JP_081E22B8: @ 0x081E22B8
 	@ event command: special
 	special SpawnCameraObject
 	@ event command: applymovement
-	applymovement 0x007F, MossdeepCity_Movement_WalkUpX4
+	applymovement 0x007F, SootopolisCity_Movement_PanUp
 	@ event command: waitmovement
 	waitmovement 0x0000
 	waitse
@@ -808,7 +805,7 @@ EventScript_JP_081E22B8: @ 0x081E22B8
 	setweather 0x0000
 	doweather
 	@ event command: applymovement
-	applymovement 0x000B, MossdeepCity_Movement_WalkFastUp_WalkFastestUpX6
+	applymovement 0x000B, SootopolisCity_Movement_RayquazaFlyOff
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: removeobject
@@ -825,21 +822,21 @@ EventScript_JP_081E22B8: @ 0x081E22B8
 	@ event command: warp8
 	warp8 MAP_ID_SOOTOPOLIS_CITY, 0xFF, 0x002B, 0x0020
 	.byte 0x27, 0x02
-EventScript_JP_081E2368: @ 0x081E2368
+SootopolisCity_EventScript_RayquazaSceneFromDive: @ 0x081E2368
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	delay 0x003C
 	@ event command: special
 	special SpawnCameraObject
 	@ event command: applymovement
-	applymovement 0x007F, MossdeepCity_Movement_WalkSlowDiagNortheastX2_WalkUpX7
+	applymovement 0x007F, SootopolisCity_Movement_PanToActionFromDive
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: special
 	special RemoveCameraObject
 	delay 0x003C
 	fadescreenspeed 0x01, 0x08
-	call EventScript_JP_081E241C
+	call SootopolisCity_EventScript_SetRoughWater
 	@ event command: removeobject
 	removeobject 0x0009
 	@ event command: removeobject
@@ -853,9 +850,9 @@ EventScript_JP_081E2368: @ 0x081E2368
 	@ event command: special
 	special SpawnCameraObject
 	@ event command: applymovement
-	applymovement 0x007F, MossdeepCity_Movement_WalkUpX4
+	applymovement 0x007F, SootopolisCity_Movement_PanUp
 	@ event command: applymovement
-	applymovement 0x00FF, MossdeepCity_Movement_WalkUpX4_1
+	applymovement 0x00FF, SootopolisCity_Movement_PlayerApproachLegendaries
 	@ event command: waitmovement
 	waitmovement 0x0000
 	waitse
@@ -880,7 +877,7 @@ EventScript_JP_081E2368: @ 0x081E2368
 	setweather 0x0000
 	doweather
 	@ event command: applymovement
-	applymovement 0x000B, MossdeepCity_Movement_WalkFastUp_WalkFastestUpX6
+	applymovement 0x000B, SootopolisCity_Movement_RayquazaFlyOff
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: removeobject
@@ -897,7 +894,7 @@ EventScript_JP_081E2368: @ 0x081E2368
 	@ event command: warp8
 	warp8 MAP_ID_SOOTOPOLIS_CITY, 0xFF, 0x001D, 0x0035
 	.byte 0x27, 0x02
-EventScript_JP_081E241C: @ 0x081E241C
+SootopolisCity_EventScript_SetRoughWater: @ 0x081E241C
 	setmetatile 0x001B, 0x002B, 0x0290, 0x0000
 	setmetatile 0x001C, 0x002B, 0x0290, 0x0000
 	setmetatile 0x001D, 0x002B, 0x0290, 0x0000
@@ -923,7 +920,7 @@ EventScript_JP_081E241C: @ 0x081E241C
 	setmetatile 0x0022, 0x002D, 0x0290, 0x0000
 	setmetatile 0x0023, 0x002D, 0x0290, 0x0000
 	return
-MossdeepCity_Movement_WalkFastUp_WalkFastestUpX6: @ 0x081E24F5
+SootopolisCity_Movement_RayquazaFlyOff: @ 0x081E24F5
 	@ object movement sequence
 	walk_fast_up
 	walk_fastest_up
@@ -933,71 +930,71 @@ MossdeepCity_Movement_WalkFastUp_WalkFastestUpX6: @ 0x081E24F5
 	walk_fastest_up
 	walk_fastest_up
 	step_end
-MossdeepCity_Movement_WalkUpX4: @ 0x081E24FD
+SootopolisCity_Movement_PanUp: @ 0x081E24FD
 	@ object movement sequence
 	walk_up
 	walk_up
 	walk_up
 	walk_up
 	step_end
-MossdeepCity_Movement_WalkUpX4_1: @ 0x081E2502
+SootopolisCity_Movement_PlayerApproachLegendaries: @ 0x081E2502
 	@ object movement sequence
 	walk_up
 	walk_up
 	walk_up
 	walk_up
 	step_end
-	.globl MossdeepCity_Movement_WalkDownX4
-MossdeepCity_Movement_WalkDownX4: @ 0x081E2507
+	.globl SootopolisCity_Movement_PlayerApproachLegendariesDown
+SootopolisCity_Movement_PlayerApproachLegendariesDown: @ 0x081E2507
 	.byte 0x08, 0x08, 0x08, 0x08, 0xFE
-	.globl MossdeepCity_Movement_WalkSlowDiagNortheastX8_WalkRightX4
-MossdeepCity_Movement_WalkSlowDiagNortheastX8_WalkRightX4: @ 0x081E250C
+	.globl SootopolisCity_Movement_UnusedPanUp
+SootopolisCity_Movement_UnusedPanUp: @ 0x081E250C
 	.byte 0x91, 0x91, 0x91, 0x91, 0x91, 0x91, 0x91, 0x91, 0x0B, 0x0B, 0x0B
 	.byte 0x0B, 0xFE
-	.globl MossdeepCity_Movement_WalkDownX11_WalkSlowDiagSouthwestX2
-MossdeepCity_Movement_WalkDownX11_WalkSlowDiagSouthwestX2: @ 0x081E2519
+	.globl SootopolisCity_Movement_UnusedPanBack
+SootopolisCity_Movement_UnusedPanBack: @ 0x081E2519
 	.byte 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x92, 0x92, 0xFE
-.globl EventScript_JP_081E2527
-EventScript_JP_081E2527: @ 0x081E2527
+.globl SootopolisCity_EventScript_CaveOfOriginExpert
+SootopolisCity_EventScript_CaveOfOriginExpert: @ 0x081E2527
 	lock
 	faceplayer
 	compare_var_to_value 0x405E, 0x0006
-	goto_if 0x04, EventScript_JP_081E255E
+	goto_if 0x04, SootopolisCity_EventScript_ExpertPostLegendaries
 	compare_var_to_value 0x405E, 0x0005
-	goto_if 0x01, EventScript_JP_081E2568
+	goto_if 0x01, SootopolisCity_EventScript_ExpertLegendaries
 	compare_var_to_value 0x405E, 0x0002
-	goto_if 0x04, EventScript_JP_081E2554
+	goto_if 0x04, SootopolisCity_EventScript_ExpertLeadToCave
 	loadword 0x00, SootopolisCity_Text_CaveOfOriginPleaseLeave
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E2554: @ 0x081E2554
+SootopolisCity_EventScript_ExpertLeadToCave: @ 0x081E2554
 	loadword 0x00, SootopolisCity_Text_LeadSuperiorTrainerToCave
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E255E: @ 0x081E255E
+SootopolisCity_EventScript_ExpertPostLegendaries: @ 0x081E255E
 	loadword 0x00, SootopolisCity_Text_CaveOfOriginSleepsToo
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E2568: @ 0x081E2568
+SootopolisCity_EventScript_ExpertLegendaries: @ 0x081E2568
 	loadword 0x00, SootopolisCity_Text_AwakenedPokemonClash
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081E2572
-EventScript_JP_081E2572: @ 0x081E2572
+.globl SootopolisCity_EventScript_Kiri
+SootopolisCity_EventScript_Kiri: @ 0x081E2572
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	compare_var_to_value 0x405E, 0x0001
-	goto_if 0x03, EventScript_JP_081E25B5
+	goto_if 0x03, SootopolisCity_EventScript_KiriGiveBerry
 	compare_var_to_value 0x405E, 0x0006
-	goto_if 0x04, EventScript_JP_081E25B5
+	goto_if 0x04, SootopolisCity_EventScript_KiriGiveBerry
 	compare_var_to_value 0x405E, 0x0005
-	goto_if 0x01, EventScript_JP_081E25AA
+	goto_if 0x01, SootopolisCity_EventScript_KiriRayquaza
 	loadword 0x00, SootopolisCity_Text_BigPokemonFighting
 	callstd 0x04
 	closemessage
@@ -1007,20 +1004,20 @@ EventScript_JP_081E2572: @ 0x081E2572
 	waitmovement 0x0000
 	release
 	end
-EventScript_JP_081E25AA: @ 0x081E25AA
+SootopolisCity_EventScript_KiriRayquaza: @ 0x081E25AA
 	loadword 0x00, SootopolisCity_Text_PrettyMonCameFromSky
 	callstd 0x04
 	closemessage
 	release
 	end
-EventScript_JP_081E25B5: @ 0x081E25B5
+SootopolisCity_EventScript_KiriGiveBerry: @ 0x081E25B5
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	dotimebasedevents
 	@ event command: special
 	special GetPlayerBigGuyGirlString
 	checkflag 0x0932
-	goto_if 0x01, EventScript_JP_081E2655
+	goto_if 0x01, SootopolisCity_EventScript_KiriReceivedBerry
 	loadword 0x00, SootopolisCity_Text_NameIsKiriHaveOneOfThese
 	callstd 0x04
 	random 0x000A
@@ -1036,11 +1033,11 @@ EventScript_JP_081E25B5: @ 0x081E25B5
 	callstd 0x04
 	random 0x0002
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081E2613
+	goto_if 0x01, SootopolisCity_EventScript_GiveFigyBerry
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081E2634
+	goto_if 0x01, SootopolisCity_EventScript_GiveIapapaBerry
 	end
-EventScript_JP_081E2613: @ 0x081E2613
+SootopolisCity_EventScript_GiveFigyBerry: @ 0x081E2613
 	setorcopyvar 0x8000, 0x008F
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
@@ -1050,7 +1047,7 @@ EventScript_JP_081E2613: @ 0x081E2613
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E2634: @ 0x081E2634
+SootopolisCity_EventScript_GiveIapapaBerry: @ 0x081E2634
 	setorcopyvar 0x8000, 0x0093
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
@@ -1060,22 +1057,22 @@ EventScript_JP_081E2634: @ 0x081E2634
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E2655: @ 0x081E2655
+SootopolisCity_EventScript_KiriReceivedBerry: @ 0x081E2655
 	loadword 0x00, SootopolisCity_Text_LikeSeasonBornIn
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081E2672
+	goto_if 0x01, SootopolisCity_EventScript_KiriLikeSeasonBornIn
 	loadword 0x00, SootopolisCity_Text_OhDoesntMatter
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E2672: @ 0x081E2672
+SootopolisCity_EventScript_KiriLikeSeasonBornIn: @ 0x081E2672
 	loadword 0x00, SootopolisCity_Text_ThenILoveAutumn
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081E267C
-EventScript_JP_081E267C: @ 0x081E267C
+.globl SootopolisCity_EventScript_Woman2
+SootopolisCity_EventScript_Woman2: @ 0x081E267C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -1084,7 +1081,7 @@ EventScript_JP_081E267C: @ 0x081E267C
 	@ event command: waitmovement
 	waitmovement 0x0000
 	compare_var_to_value 0x405E, 0x0005
-	goto_if 0x01, EventScript_JP_081E26A7
+	goto_if 0x01, SootopolisCity_EventScript_Woman2Rayquaza
 	loadword 0x00, SootopolisCity_Text_WeatherWentWild
 	callstd 0x04
 	closemessage
@@ -1094,41 +1091,41 @@ EventScript_JP_081E267C: @ 0x081E267C
 	waitmovement 0x0000
 	releaseall
 	end
-EventScript_JP_081E26A7: @ 0x081E26A7
+SootopolisCity_EventScript_Woman2Rayquaza: @ 0x081E26A7
 	loadword 0x00, SootopolisCity_Text_YouBroughtFlyingMon
 	callstd 0x04
 	releaseall
 	end
-.globl EventScript_JP_081E26B1
-EventScript_JP_081E26B1: @ 0x081E26B1
+.globl SootopolisCity_EventScript_Man
+SootopolisCity_EventScript_Man: @ 0x081E26B1
 	lock
 	faceplayer
 	compare_var_to_value 0x405E, 0x0006
-	goto_if 0x04, EventScript_JP_081E26C8
+	goto_if 0x04, SootopolisCity_EventScript_ManPostLegendaries
 	loadword 0x00, SootopolisCity_Text_NoOrdinaryTourist
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E26C8: @ 0x081E26C8
+SootopolisCity_EventScript_ManPostLegendaries: @ 0x081E26C8
 	loadword 0x00, SootopolisCity_Text_CityRegainedCalm
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081E26D2
-EventScript_JP_081E26D2: @ 0x081E26D2
+.globl SootopolisCity_EventScript_Woman1
+SootopolisCity_EventScript_Woman1: @ 0x081E26D2
 	lock
 	faceplayer
 	compare_var_to_value 0x405E, 0x0006
-	goto_if 0x04, EventScript_JP_081E2714
+	goto_if 0x04, SootopolisCity_EventScript_Woman1PostLegendaries
 	compare_var_to_value 0x405E, 0x0005
-	goto_if 0x01, EventScript_JP_081E271E
+	goto_if 0x01, SootopolisCity_EventScript_Woman1Rayquaza
 	compare_var_to_value 0x405E, 0x0002
-	goto_if 0x04, EventScript_JP_081E26FF
+	goto_if 0x04, SootopolisCity_EventScript_Woman1Legendaries
 	loadword 0x00, SootopolisCity_Text_SootopolisSkyBeautiful
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E26FF: @ 0x081E26FF
+SootopolisCity_EventScript_Woman1Legendaries: @ 0x081E26FF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, SootopolisCity_Text_GiganticPokemonFight
@@ -1140,18 +1137,18 @@ EventScript_JP_081E26FF: @ 0x081E26FF
 	waitmovement 0x0000
 	release
 	end
-EventScript_JP_081E2714: @ 0x081E2714
+SootopolisCity_EventScript_Woman1PostLegendaries: @ 0x081E2714
 	loadword 0x00, SootopolisCity_Text_NightSkyFavoriteScenery
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E271E: @ 0x081E271E
+SootopolisCity_EventScript_Woman1Rayquaza: @ 0x081E271E
 	loadword 0x00, SootopolisCity_Text_FearedWorstWhenPokemonFlewDown
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081E2728
-EventScript_JP_081E2728: @ 0x081E2728
+.globl SootopolisCity_EventScript_NinjaBoy
+SootopolisCity_EventScript_NinjaBoy: @ 0x081E2728
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -1160,11 +1157,11 @@ EventScript_JP_081E2728: @ 0x081E2728
 	@ event command: waitmovement
 	waitmovement 0x0000
 	compare_var_to_value 0x405E, 0x0005
-	goto_if 0x01, EventScript_JP_081E2773
+	goto_if 0x01, SootopolisCity_EventScript_NinjaBoyRayquaza
 	compare_var_to_value 0x405E, 0x0006
-	goto_if 0x04, EventScript_JP_081E2769
+	goto_if 0x04, SootopolisCity_EventScript_NinjaBoyNormal
 	compare_var_to_value 0x405E, 0x0001
-	goto_if 0x03, EventScript_JP_081E2769
+	goto_if 0x03, SootopolisCity_EventScript_NinjaBoyNormal
 	loadword 0x00, SootopolisCity_Text_ThisIsWicked
 	callstd 0x04
 	closemessage
@@ -1174,18 +1171,18 @@ EventScript_JP_081E2728: @ 0x081E2728
 	waitmovement 0x0000
 	release
 	end
-EventScript_JP_081E2769: @ 0x081E2769
+SootopolisCity_EventScript_NinjaBoyNormal: @ 0x081E2769
 	loadword 0x00, SootopolisCity_Text_WonderWhatWorldIsLike
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E2773: @ 0x081E2773
+SootopolisCity_EventScript_NinjaBoyRayquaza: @ 0x081E2773
 	loadword 0x00, SootopolisCity_Text_ThatWasWicked
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081E277D
-EventScript_JP_081E277D: @ 0x081E277D
+.globl SootopolisCity_EventScript_Boy1
+SootopolisCity_EventScript_Boy1: @ 0x081E277D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -1194,13 +1191,13 @@ EventScript_JP_081E277D: @ 0x081E277D
 	@ event command: waitmovement
 	waitmovement 0x0000
 	compare_var_to_value 0x405E, 0x0005
-	goto_if 0x01, EventScript_JP_081E27C7
+	goto_if 0x01, SootopolisCity_EventScript_Boy1Rayquaza
 	checkflag 0x0864
-	goto_if 0x01, EventScript_JP_081E27D1
+	goto_if 0x01, SootopolisCity_EventScript_Boy1GameClear
 	compare_var_to_value 0x405E, 0x0006
-	goto_if 0x04, EventScript_JP_081E27DB
+	goto_if 0x04, SootopolisCity_EventScript_Boy1Normal
 	compare_var_to_value 0x405E, 0x0001
-	goto_if 0x03, EventScript_JP_081E27DB
+	goto_if 0x03, SootopolisCity_EventScript_Boy1Normal
 	loadword 0x00, SootopolisCity_Text_GiantPokemonSuddenlyAppeared
 	callstd 0x04
 	closemessage
@@ -1210,37 +1207,37 @@ EventScript_JP_081E277D: @ 0x081E277D
 	waitmovement 0x0000
 	release
 	end
-EventScript_JP_081E27C7: @ 0x081E27C7
+SootopolisCity_EventScript_Boy1Rayquaza: @ 0x081E27C7
 	loadword 0x00, SootopolisCity_Text_WhatIsThatGreenPokemon
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E27D1: @ 0x081E27D1
+SootopolisCity_EventScript_Boy1GameClear: @ 0x081E27D1
 	loadword 0x00, SootopolisCity_Text_WhereDidLegendariesGo
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E27DB: @ 0x081E27DB
+SootopolisCity_EventScript_Boy1Normal: @ 0x081E27DB
 	loadword 0x00, SootopolisCity_Text_PhysicallyFitLivingHere
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081E27E5
-EventScript_JP_081E27E5: @ 0x081E27E5
+.globl SootopolisCity_EventScript_GymSign
+SootopolisCity_EventScript_GymSign: @ 0x081E27E5
 	loadword 0x00, SootopolisCity_Text_GymSign
 	callstd 0x03
 	end
-.globl EventScript_JP_081E27EE
-EventScript_JP_081E27EE: @ 0x081E27EE
+.globl SootopolisCity_EventScript_CitySign
+SootopolisCity_EventScript_CitySign: @ 0x081E27EE
 	loadword 0x00, SootopolisCity_Text_CitySign
 	callstd 0x03
 	end
-EventScript_JP_081E27F7: @ 0x081E27F7
+EventScript_ClosedSootopolisDoor: @ 0x081E27F7
 	loadword 0x00, SkyPillar_Outside_Text_DoorIsClosed_Copy_SootopolisCity
 	callstd 0x03
 	end
-.globl EventScript_JP_081E2800
-EventScript_JP_081E2800: @ 0x081E2800
+.globl SootopolisCity_EventScript_Steven
+SootopolisCity_EventScript_Steven: @ 0x081E2800
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -1249,62 +1246,62 @@ EventScript_JP_081E2800: @ 0x081E2800
 	@ event command: waitmovement
 	waitmovement 0x0000
 	checkflag 0x0133
-	call_if 0x00, EventScript_JP_081E2866
+	call_if 0x00, SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin
 	compare_var_to_value 0x405E, 0x0002
-	goto_if 0x01, EventScript_JP_081E2848
+	goto_if 0x01, SootopolisCity_EventScript_StevenHelpWallace
 	compare_var_to_value 0x405E, 0x0003
-	goto_if 0x01, EventScript_JP_081E285C
+	goto_if 0x01, SootopolisCity_EventScript_StevenHelpedWallace
 	compare_var_to_value 0x405E, 0x0004
-	goto_if 0x01, EventScript_JP_081E285C
+	goto_if 0x01, SootopolisCity_EventScript_StevenHelpedWallace
 	checkflag 0x009E
-	goto_if 0x01, EventScript_JP_081E2852
+	goto_if 0x01, SootopolisCity_EventScript_StevenMaxieArchieLeft
 	loadword 0x00, SootopolisCity_Text_SoThatsRayquaza
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081E2848: @ 0x081E2848
+SootopolisCity_EventScript_StevenHelpWallace: @ 0x081E2848
 	loadword 0x00, SootopolisCity_Text_KnowWhatsNeededToHelpHim
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081E2852: @ 0x081E2852
+SootopolisCity_EventScript_StevenMaxieArchieLeft: @ 0x081E2852
 	loadword 0x00, SootopolisCity_Text_MaxieArchieLeft
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081E285C: @ 0x081E285C
+SootopolisCity_EventScript_StevenHelpedWallace: @ 0x081E285C
 	loadword 0x00, SootopolisCity_Text_NeverBeenToSkyPillar
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081E2866: @ 0x081E2866
+SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin: @ 0x081E2866
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, SootopolisCity_Text_InvolvedWithCrisisComeWithMe
 	callstd 0x04
 	closemessage
 	compare_var_to_value 0x800C, 0x0003
-	call_if 0x01, EventScript_JP_081E28DD
+	call_if 0x01, SootopolisCity_EventScript_StartWalkToCaveOfOriginWest
 	compare_var_to_value 0x800C, 0x0002
-	call_if 0x01, EventScript_JP_081E28EF
+	call_if 0x01, SootopolisCity_EventScript_StartWalkToCaveOfOriginNorth
 	loadword 0x00, SootopolisCity_Text_DoesThisMakeYourFearPokemon
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x0007, MossdeepCity_Movement_WalkUpX2_WalkRightX4_WalkDownX2_WalkRightX5_Then57Actions_Delay16X2_WalkRight_WalkUpX2
+	applymovement 0x0007, SootopolisCity_Movement_StevenWalkToCaveOfOrigin
 	@ event command: applymovement
-	applymovement 0x00FF, MossdeepCity_Movement_WalkUpX3_WalkRightX4_WalkDownX2_WalkRightX5_Then50Actions_WalkLeftX8_WalkDownX8_WalkRightX3
+	applymovement 0x00FF, SootopolisCity_Movement_PlayerWalkToCaveOfOrigin
 	@ event command: waitmovement
 	waitmovement 0x0000
 	delay 0x0078
 	@ event command: applymovement
-	applymovement 0x0001, MossdeepCity_Movement_WalkSlowLeft_WalkInPlaceFastestRight
+	applymovement 0x0001, SootopolisCity_Movement_ExpertMoveAside
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x0007, MossdeepCity_Movement_WalkDownX2_WalkLeft_Delay8_WalkRight_WalkUpX3_WalkRight_WalkInPlaceFastestLeft
+	applymovement 0x0007, SootopolisCity_Movement_StevenArriveCaveEntrance
 	@ event command: applymovement
-	applymovement 0x00FF, MossdeepCity_Movement_Delay16X3_Delay8_WalkRightX2_WalkUpX3_WalkInPlaceFastestRight
+	applymovement 0x00FF, SootopolisCity_Movement_PlayerArriveCaveEntrance
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, SootopolisCity_Text_HereWereAreHelpWallace
@@ -1312,33 +1309,33 @@ EventScript_JP_081E2866: @ 0x081E2866
 	closemessage
 	setflag 0x0133
 	@ event command: applymovement
-	applymovement 0x00FF, MossdeepCity_Movement_WalkUpX2
+	applymovement 0x00FF, SootopolisCity_Movement_PlayerEnterCaveOfOrigin
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: warp
 	warp MAP_ID_CAVE_OF_ORIGIN_ENTRANCE, 0xFF, 0x0009, 0x0014
 	.byte 0x27, 0x02
-EventScript_JP_081E28DD: @ 0x081E28DD
+SootopolisCity_EventScript_StartWalkToCaveOfOriginWest: @ 0x081E28DD
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0007, MossdeepCity_Movement_WalkUpX3_WalkRight_WalkUpX11_WalkLeft_WalkUpX4_WalkLeftX4_WalkUpX11_WalkInPlaceFastestDown
+	applymovement 0x0007, SootopolisCity_Movement_StevenStartWalkToCaveOfOrigin
 	@ event command: applymovement
-	applymovement 0x00FF, MossdeepCity_Movement_WalkLeft_WalkUpX3_WalkRight_WalkUpX11_WalkLeft_WalkUpX4_WalkLeftX4_WalkUpX10
+	applymovement 0x00FF, SootopolisCity_Movement_PlayerStartWalkToCaveOfOriginWest
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081E28EF: @ 0x081E28EF
+SootopolisCity_EventScript_StartWalkToCaveOfOriginNorth: @ 0x081E28EF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0007, MossdeepCity_Movement_WalkUpX3_WalkRight_WalkUpX11_WalkLeft_WalkUpX4_WalkLeftX4_WalkUpX11_WalkInPlaceFastestDown
+	applymovement 0x0007, SootopolisCity_Movement_StevenStartWalkToCaveOfOrigin
 	@ event command: applymovement
-	applymovement 0x00FF, MossdeepCity_Movement_WalkUpX4_WalkRight_WalkUpX11_WalkLeft_WalkUpX4_WalkLeftX4_WalkUpX10
+	applymovement 0x00FF, SootopolisCity_Movement_PlayerStartWalkToCaveOfOriginNorth
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-MossdeepCity_Movement_WalkUpX3_WalkRight_WalkUpX11_WalkLeft_WalkUpX4_WalkLeftX4_WalkUpX11_WalkInPlaceFastestDown: @ 0x081E2901
+SootopolisCity_Movement_StevenStartWalkToCaveOfOrigin: @ 0x081E2901
 	@ object movement sequence
 	walk_up
 	walk_up
@@ -1377,7 +1374,7 @@ MossdeepCity_Movement_WalkUpX3_WalkRight_WalkUpX11_WalkLeft_WalkUpX4_WalkLeftX4_
 	walk_up
 	walk_in_place_fastest_down
 	step_end
-MossdeepCity_Movement_WalkLeft_WalkUpX3_WalkRight_WalkUpX11_WalkLeft_WalkUpX4_WalkLeftX4_WalkUpX10: @ 0x081E2926
+SootopolisCity_Movement_PlayerStartWalkToCaveOfOriginWest: @ 0x081E2926
 	@ object movement sequence
 	walk_left
 	walk_up
@@ -1415,7 +1412,7 @@ MossdeepCity_Movement_WalkLeft_WalkUpX3_WalkRight_WalkUpX11_WalkLeft_WalkUpX4_Wa
 	walk_up
 	walk_up
 	step_end
-MossdeepCity_Movement_WalkUpX4_WalkRight_WalkUpX11_WalkLeft_WalkUpX4_WalkLeftX4_WalkUpX10: @ 0x081E294A
+SootopolisCity_Movement_PlayerStartWalkToCaveOfOriginNorth: @ 0x081E294A
 	@ object movement sequence
 	walk_up
 	walk_up
@@ -1453,7 +1450,7 @@ MossdeepCity_Movement_WalkUpX4_WalkRight_WalkUpX11_WalkLeft_WalkUpX4_WalkLeftX4_
 	walk_up
 	walk_up
 	step_end
-MossdeepCity_Movement_WalkUpX2_WalkRightX4_WalkDownX2_WalkRightX5_Then57Actions_Delay16X2_WalkRight_WalkUpX2: @ 0x081E296E
+SootopolisCity_Movement_StevenWalkToCaveOfOrigin: @ 0x081E296E
 	@ object movement sequence
 	walk_up
 	walk_up
@@ -1513,7 +1510,7 @@ MossdeepCity_Movement_WalkUpX2_WalkRightX4_WalkDownX2_WalkRightX5_Then57Actions_
 	walk_up
 	walk_up
 	step_end
-MossdeepCity_Movement_WalkUpX3_WalkRightX4_WalkDownX2_WalkRightX5_Then50Actions_WalkLeftX8_WalkDownX8_WalkRightX3: @ 0x081E29A8
+SootopolisCity_Movement_PlayerWalkToCaveOfOrigin: @ 0x081E29A8
 	@ object movement sequence
 	walk_up
 	walk_up
@@ -1566,12 +1563,12 @@ MossdeepCity_Movement_WalkUpX3_WalkRightX4_WalkDownX2_WalkRightX5_Then50Actions_
 	walk_right
 	walk_right
 	step_end
-MossdeepCity_Movement_WalkSlowLeft_WalkInPlaceFastestRight: @ 0x081E29DB
+SootopolisCity_Movement_ExpertMoveAside: @ 0x081E29DB
 	@ object movement sequence
 	walk_slow_left
 	walk_in_place_fastest_right
 	step_end
-MossdeepCity_Movement_WalkDownX2_WalkLeft_Delay8_WalkRight_WalkUpX3_WalkRight_WalkInPlaceFastestLeft: @ 0x081E29DE
+SootopolisCity_Movement_StevenArriveCaveEntrance: @ 0x081E29DE
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -1584,7 +1581,7 @@ MossdeepCity_Movement_WalkDownX2_WalkLeft_Delay8_WalkRight_WalkUpX3_WalkRight_Wa
 	walk_right
 	walk_in_place_fastest_left
 	step_end
-MossdeepCity_Movement_Delay16X3_Delay8_WalkRightX2_WalkUpX3_WalkInPlaceFastestRight: @ 0x081E29E9
+SootopolisCity_Movement_PlayerArriveCaveEntrance: @ 0x081E29E9
 	@ object movement sequence
 	delay_16
 	delay_16
@@ -1597,13 +1594,13 @@ MossdeepCity_Movement_Delay16X3_Delay8_WalkRightX2_WalkUpX3_WalkInPlaceFastestRi
 	walk_up
 	walk_in_place_fastest_right
 	step_end
-MossdeepCity_Movement_WalkUpX2: @ 0x081E29F4
+SootopolisCity_Movement_PlayerEnterCaveOfOrigin: @ 0x081E29F4
 	@ object movement sequence
 	walk_up
 	walk_up
 	step_end
-.globl EventScript_JP_081E29F7
-EventScript_JP_081E29F7: @ 0x081E29F7
+.globl SootopolisCity_EventScript_Boy2
+SootopolisCity_EventScript_Boy2: @ 0x081E29F7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -1612,7 +1609,7 @@ EventScript_JP_081E29F7: @ 0x081E29F7
 	@ event command: waitmovement
 	waitmovement 0x0000
 	compare_var_to_value 0x405E, 0x0005
-	goto_if 0x01, EventScript_JP_081E2A22
+	goto_if 0x01, SootopolisCity_EventScript_Boy2Rayquaza
 	loadword 0x00, SootopolisCity_Text_TwoPokemonArentAngry
 	callstd 0x04
 	closemessage
@@ -1622,19 +1619,19 @@ EventScript_JP_081E29F7: @ 0x081E29F7
 	waitmovement 0x0000
 	releaseall
 	end
-EventScript_JP_081E2A22: @ 0x081E2A22
+SootopolisCity_EventScript_Boy2Rayquaza: @ 0x081E2A22
 	loadword 0x00, SootopolisCity_Text_FlyingMonStoppedRampage
 	callstd 0x04
 	closemessage
 	releaseall
 	end
-.globl EventScript_JP_081E2A2D
-EventScript_JP_081E2A2D: @ 0x081E2A2D
+.globl SootopolisCity_EventScript_BlackBelt
+SootopolisCity_EventScript_BlackBelt: @ 0x081E2A2D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	compare_var_to_value 0x405E, 0x0005
-	goto_if 0x01, EventScript_JP_081E2A61
+	goto_if 0x01, SootopolisCity_EventScript_BlackBeltRayquaza
 	loadword 0x00, SootopolisCity_Text_GoRedAndBlueMon
 	callstd 0x04
 	closemessage
@@ -1651,7 +1648,7 @@ EventScript_JP_081E2A2D: @ 0x081E2A2D
 	waitmovement 0x0000
 	releaseall
 	end
-EventScript_JP_081E2A61: @ 0x081E2A61
+SootopolisCity_EventScript_BlackBeltRayquaza: @ 0x081E2A61
 	@ event command: applymovement
 	applymovement 0x000E, PetalburgCity_Ext_FacePlayer
 	@ event command: waitmovement
@@ -1660,8 +1657,8 @@ EventScript_JP_081E2A61: @ 0x081E2A61
 	callstd 0x04
 	releaseall
 	end
-.globl EventScript_JP_081E2A75
-EventScript_JP_081E2A75: @ 0x081E2A75
+.globl SootopolisCity_EventScript_Girl
+SootopolisCity_EventScript_Girl: @ 0x081E2A75
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -1670,7 +1667,7 @@ EventScript_JP_081E2A75: @ 0x081E2A75
 	@ event command: waitmovement
 	waitmovement 0x0000
 	compare_var_to_value 0x405E, 0x0005
-	goto_if 0x01, EventScript_JP_081E2AA0
+	goto_if 0x01, SootopolisCity_EventScript_GirlRayquaza
 	loadword 0x00, SootopolisCity_Text_SootopolisWillBeWrecked
 	callstd 0x04
 	closemessage
@@ -1680,14 +1677,14 @@ EventScript_JP_081E2A75: @ 0x081E2A75
 	waitmovement 0x0000
 	releaseall
 	end
-EventScript_JP_081E2AA0: @ 0x081E2AA0
+SootopolisCity_EventScript_GirlRayquaza: @ 0x081E2AA0
 	loadword 0x00, SootopolisCity_Text_SootopolisDidntGetWrecked
 	callstd 0x04
 	closemessage
 	releaseall
 	end
-.globl EventScript_JP_081E2AAB
-EventScript_JP_081E2AAB: @ 0x081E2AAB
+.globl SootopolisCity_EventScript_Maniac
+SootopolisCity_EventScript_Maniac: @ 0x081E2AAB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -1696,7 +1693,7 @@ EventScript_JP_081E2AAB: @ 0x081E2AAB
 	@ event command: waitmovement
 	waitmovement 0x0000
 	compare_var_to_value 0x405E, 0x0005
-	goto_if 0x01, EventScript_JP_081E2AD6
+	goto_if 0x01, SootopolisCity_EventScript_ManiacRayquaza
 	loadword 0x00, SootopolisCity_Text_SeeingLegendWithOwnEyes
 	callstd 0x04
 	closemessage
@@ -1706,26 +1703,26 @@ EventScript_JP_081E2AAB: @ 0x081E2AAB
 	waitmovement 0x0000
 	releaseall
 	end
-EventScript_JP_081E2AD6: @ 0x081E2AD6
+SootopolisCity_EventScript_ManiacRayquaza: @ 0x081E2AD6
 	loadword 0x00, SootopolisCity_Text_SawLegendWithOwnEyes
 	callstd 0x04
 	releaseall
 	end
-.globl EventScript_JP_081E2AE0
-EventScript_JP_081E2AE0: @ 0x081E2AE0
+.globl SootopolisCity_EventScript_Wallace
+SootopolisCity_EventScript_Wallace: @ 0x081E2AE0
 	lock
 	faceplayer
 	compare_var_to_value 0x405E, 0x0004
-	goto_if 0x01, EventScript_JP_081E2B72
+	goto_if 0x01, SootopolisCity_EventScript_GoToSkyPillar
 	checkflag 0x0138
-	goto_if 0x01, EventScript_JP_081E2B7C
+	goto_if 0x01, SootopolisCity_EventScript_GoToGym
 	checkflag 0x009E
-	goto_if 0x01, EventScript_JP_081E2B09
+	goto_if 0x01, SootopolisCity_EventScript_GiveWaterfall
 	loadword 0x00, SootopolisCity_Text_AquaMagmaDidntMeanHarm
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E2B09: @ 0x081E2B09
+SootopolisCity_EventScript_GiveWaterfall: @ 0x081E2B09
 	loadword 0x00, SootopolisCity_Text_ThankYouForHelpAcceptThis
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0159
@@ -1736,90 +1733,90 @@ EventScript_JP_081E2B09: @ 0x081E2B09
 	callstd 0x04
 	closemessage
 	compare_var_to_value 0x800C, 0x0002
-	call_if 0x01, EventScript_JP_081E2B4C
+	call_if 0x01, SootopolisCity_EventScript_WallaceMoveFromGym
 	compare_var_to_value 0x800C, 0x0004
-	call_if 0x01, EventScript_JP_081E2B4C
+	call_if 0x01, SootopolisCity_EventScript_WallaceMoveFromGym
 	compare_var_to_value 0x800C, 0x0003
-	call_if 0x01, EventScript_JP_081E2B5F
+	call_if 0x01, SootopolisCity_EventScript_WallaceMoveFromGymWest
 	release
 	end
-EventScript_JP_081E2B4C: @ 0x081E2B4C
+SootopolisCity_EventScript_WallaceMoveFromGym: @ 0x081E2B4C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0012, MossdeepCity_Movement_WalkRight_WalkInPlaceFastestDown
+	applymovement 0x0012, SootopolisCity_Movement_WallaceMoveFromGym
 	@ event command: waitmovement
 	waitmovement 0x0000
 	moveobjectoffscreen 0x0012
 	setvar 0x40D8, 0x0001
 	return
-EventScript_JP_081E2B5F: @ 0x081E2B5F
+SootopolisCity_EventScript_WallaceMoveFromGymWest: @ 0x081E2B5F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0012, MossdeepCity_Movement_WalkLeft_WalkInPlaceFastestDown
+	applymovement 0x0012, SootopolisCity_Movement_WallaceMoveFromGymWest
 	@ event command: waitmovement
 	waitmovement 0x0000
 	moveobjectoffscreen 0x0012
 	setvar 0x40D8, 0x0002
 	return
-EventScript_JP_081E2B72: @ 0x081E2B72
+SootopolisCity_EventScript_GoToSkyPillar: @ 0x081E2B72
 	loadword 0x00, SootopolisCity_Text_HaventYouScaledSkyPillar
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E2B7C: @ 0x081E2B7C
+SootopolisCity_EventScript_GoToGym: @ 0x081E2B7C
 	loadword 0x00, SootopolisCity_Text_DazzledByMentor
 	callstd 0x04
 	release
 	end
-MossdeepCity_Movement_WalkRight_WalkInPlaceFastestDown: @ 0x081E2B86
+SootopolisCity_Movement_WallaceMoveFromGym: @ 0x081E2B86
 	@ object movement sequence
 	walk_right
 	walk_in_place_fastest_down
 	step_end
-MossdeepCity_Movement_WalkLeft_WalkInPlaceFastestDown: @ 0x081E2B89
+SootopolisCity_Movement_WallaceMoveFromGymWest: @ 0x081E2B89
 	@ object movement sequence
 	walk_left
 	walk_in_place_fastest_down
 	step_end
-.globl EventScript_JP_081E2B8C
-EventScript_JP_081E2B8C: @ 0x081E2B8C
+.globl SootopolisCity_EventScript_Maxie
+SootopolisCity_EventScript_Maxie: @ 0x081E2B8C
 	lockall
 	compare_var_to_value 0x405E, 0x0005
-	goto_if 0x01, EventScript_JP_081E2BA3
+	goto_if 0x01, SootopolisCity_EventScript_MaxieRayquaza
 	loadword 0x00, SootopolisCity_Text_GroudonPleaseStop
 	callstd 0x04
 	closemessage
 	releaseall
 	end
-EventScript_JP_081E2BA3: @ 0x081E2BA3
+SootopolisCity_EventScript_MaxieRayquaza: @ 0x081E2BA3
 	loadword 0x00, SootopolisCity_Text_AfterAllOurScheming
 	callstd 0x04
 	setflag 0x0135
 	checkflag 0x0134
-	goto_if 0x01, EventScript_JP_081E2BE6
+	goto_if 0x01, SootopolisCity_EventScript_MaxieArchieLeave
 	releaseall
 	end
-.globl EventScript_JP_081E2BB9
-EventScript_JP_081E2BB9: @ 0x081E2BB9
+.globl SootopolisCity_EventScript_Archie
+SootopolisCity_EventScript_Archie: @ 0x081E2BB9
 	lockall
 	compare_var_to_value 0x405E, 0x0005
-	goto_if 0x01, EventScript_JP_081E2BD0
+	goto_if 0x01, SootopolisCity_EventScript_ArchieRayquaza
 	loadword 0x00, SootopolisCity_Text_KyogreCalmDown
 	callstd 0x04
 	closemessage
 	releaseall
 	end
-EventScript_JP_081E2BD0: @ 0x081E2BD0
+SootopolisCity_EventScript_ArchieRayquaza: @ 0x081E2BD0
 	loadword 0x00, SootopolisCity_Text_TryingMeaninglessToPokemon
 	callstd 0x04
 	setflag 0x0134
 	checkflag 0x0135
-	goto_if 0x01, EventScript_JP_081E2BE6
+	goto_if 0x01, SootopolisCity_EventScript_MaxieArchieLeave
 	releaseall
 	end
-EventScript_JP_081E2BE6: @ 0x081E2BE6
+SootopolisCity_EventScript_MaxieArchieLeave: @ 0x081E2BE6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setflag 0x033B

@@ -630,21 +630,21 @@ MossdeepCity_MapEvents: @ 0x084FFA0C
 	semantic_map_events 17, 10, 10, 8, MossdeepCity_ObjectEvents, MossdeepCity_WarpEvents, MossdeepCity_CoordEvents, MossdeepCity_BgEvents
 SootopolisCity_ObjectEvents: @ 0x084FFA20
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x15, 0x00, 31, 18, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081E2527, 0x0000
+	semantic_object_event 0x01, 0x15, 0x00, 31, 18, 0x03, 0x08, 0, 0, 0x0000, 0x0000, SootopolisCity_EventScript_CaveOfOriginExpert, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x1A, 0x00, 47, 33, 0x00, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081E267C, 0x0356
+	semantic_object_event 0x02, 0x1A, 0x00, 47, 33, 0x00, 0x09, 0, 0, 0x0000, 0x0000, SootopolisCity_EventScript_Woman2, 0x0356
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x0A, 0x00, 9, 43, 0x03, 0x05, 1, 0, 0x0000, 0x0000, EventScript_JP_081E2572, 0x0000
+	semantic_object_event 0x03, 0x0A, 0x00, 9, 43, 0x03, 0x05, 1, 0, 0x0000, 0x0000, SootopolisCity_EventScript_Kiri, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x05, 0x00, 51, 14, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081E2728, 0x0000
+	semantic_object_event 0x04, 0x05, 0x00, 51, 14, 0x03, 0x08, 0, 0, 0x0000, 0x0000, SootopolisCity_EventScript_NinjaBoy, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x07, 0x00, 43, 26, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_081E277D, 0x0000
+	semantic_object_event 0x05, 0x07, 0x00, 43, 26, 0x03, 0x01, 0, 0, 0x0000, 0x0000, SootopolisCity_EventScript_Boy1, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x13, 0x00, 26, 4, 0x03, 0x05, 1, 0, 0x0000, 0x0000, EventScript_JP_081E26B1, 0x0347
+	semantic_object_event 0x06, 0x13, 0x00, 26, 4, 0x03, 0x05, 1, 0, 0x0000, 0x0000, SootopolisCity_EventScript_Man, 0x0347
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x86, 0x00, 20, 36, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_081E2800, 0x03CD
+	semantic_object_event 0x07, 0x86, 0x00, 20, 36, 0x03, 0x08, 1, 1, 0x0000, 0x0000, SootopolisCity_EventScript_Steven, 0x03CD
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0x22, 0x00, 49, 34, 0x03, 0x03, 1, 1, 0x0000, 0x0000, EventScript_JP_081E26D2, 0x0000
+	semantic_object_event 0x08, 0x22, 0x00, 49, 34, 0x03, 0x03, 1, 1, 0x0000, 0x0000, SootopolisCity_EventScript_Woman1, 0x0000
 	@ ObjectEventTemplate 8
 	semantic_object_event 0x09, 0xDE, 0x00, 28, 44, 0x00, 0x50, 1, 1, 0x0000, 0x0000, 0, 0x03E6
 	@ ObjectEventTemplate 9
@@ -652,19 +652,19 @@ SootopolisCity_ObjectEvents: @ 0x084FFA20
 	@ ObjectEventTemplate 10
 	semantic_object_event 0x0B, 0xCF, 0x00, 31, 41, 0x01, 0x0A, 1, 1, 0x0000, 0x0000, 0, 0x03E4
 	@ ObjectEventTemplate 11
-	semantic_object_event 0x0C, 0x27, 0x00, 17, 44, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_081E2AAB, 0x0356
+	semantic_object_event 0x0C, 0x27, 0x00, 17, 44, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, SootopolisCity_EventScript_Maniac, 0x0356
 	@ ObjectEventTemplate 12
-	semantic_object_event 0x0D, 0x0E, 0x00, 14, 42, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_081E2A75, 0x0356
+	semantic_object_event 0x0D, 0x0E, 0x00, 14, 42, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, SootopolisCity_EventScript_Girl, 0x0356
 	@ ObjectEventTemplate 13
-	semantic_object_event 0x0E, 0x2C, 0x00, 17, 40, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_081E2A2D, 0x0356
+	semantic_object_event 0x0E, 0x2C, 0x00, 17, 40, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, SootopolisCity_EventScript_BlackBelt, 0x0356
 	@ ObjectEventTemplate 14
-	semantic_object_event 0x0F, 0x09, 0x00, 19, 37, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_081E29F7, 0x0356
+	semantic_object_event 0x0F, 0x09, 0x00, 19, 37, 0x03, 0x08, 1, 1, 0x0000, 0x0000, SootopolisCity_EventScript_Boy2, 0x0356
 	@ ObjectEventTemplate 15
-	semantic_object_event 0x10, 0xC4, 0x00, 29, 33, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_081E2B8C, 0x033B
+	semantic_object_event 0x10, 0xC4, 0x00, 29, 33, 0x03, 0x08, 1, 1, 0x0000, 0x0000, SootopolisCity_EventScript_Maxie, 0x033B
 	@ ObjectEventTemplate 16
-	semantic_object_event 0x11, 0xC3, 0x00, 31, 33, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_081E2BB9, 0x033A
+	semantic_object_event 0x11, 0xC3, 0x00, 31, 33, 0x03, 0x08, 1, 1, 0x0000, 0x0000, SootopolisCity_EventScript_Archie, 0x033A
 	@ ObjectEventTemplate 17
-	semantic_object_event 0x12, 0x85, 0x00, 31, 18, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_081E2AE0, 0x0330
+	semantic_object_event 0x12, 0x85, 0x00, 31, 18, 0x03, 0x08, 1, 1, 0x0000, 0x0000, SootopolisCity_EventScript_Wallace, 0x0330
 SootopolisCity_WarpEvents: @ 0x084FFBD0
 	@ WarpEvent 0
 	semantic_warp_event 43, 31, 0x00, 0x00, MAP_NUM_SOOTOPOLIS_CITY_POKEMON_CENTER_1F, MAP_GROUP_SOOTOPOLIS_CITY_POKEMON_CENTER_1F
@@ -694,7 +694,7 @@ SootopolisCity_WarpEvents: @ 0x084FFBD0
 	semantic_warp_event 51, 36, 0x00, 0x00, MAP_NUM_SOOTOPOLIS_CITY_MYSTERY_EVENTS_HOUSE_1F, MAP_GROUP_SOOTOPOLIS_CITY_MYSTERY_EVENTS_HOUSE_1F
 SootopolisCity_BgEvents: @ 0x084FFC38
 	@ BgEvent 0
-	semantic_bg_script_event 33, 34, 0x03, 0x00, EventScript_JP_081E27E5
+	semantic_bg_script_event 33, 34, 0x03, 0x00, SootopolisCity_EventScript_GymSign
 	@ BgEvent 1
 	semantic_bg_script_event 19, 29, 0x00, 0x01, Common_EventScript_ShowPokemartSign
 	@ BgEvent 2
@@ -704,7 +704,7 @@ SootopolisCity_BgEvents: @ 0x084FFC38
 	@ BgEvent 4
 	semantic_bg_script_event 18, 29, 0x00, 0x01, Common_EventScript_ShowPokemartSign
 	@ BgEvent 5
-	semantic_bg_script_event 41, 37, 0x00, 0x00, EventScript_JP_081E27EE
+	semantic_bg_script_event 41, 37, 0x00, 0x00, SootopolisCity_EventScript_CitySign
 SootopolisCity_MapEvents: @ 0x084FFC80
 	@ struct MapEvents
 	semantic_map_events 18, 13, 0, 6, SootopolisCity_ObjectEvents, SootopolisCity_WarpEvents, 0, SootopolisCity_BgEvents
