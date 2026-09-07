@@ -964,26 +964,26 @@ CableClub_Text_HopeYouEnjoyWirelessSystem: @ 0x08248AD9
 	@ analyzed canonical ROM range 0x08248AF4-0x08249BD5
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_08248AF4: @ 0x08248AF4
-EventScript_JP_08248AF4: @ 0x08248AF4
+LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist: @ 0x08248AF4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	compare_var_to_value 0x408A, 0x0000
-	goto_if 0x05, EventScript_JP_08248B42
+	goto_if 0x05, LilycoveCity_ContestLobby_EventScript_PickUpPrize
 	checkflag 0x005F
-	call_if 0x01, EventScript_JP_08248B19
+	call_if 0x01, LilycoveCity_ContestLobby_EventScript_ReceptionWelcome
 	checkflag 0x005F
-	call_if 0x00, EventScript_JP_08248B22
-	goto EventScript_JP_08248B89
+	call_if 0x00, LilycoveCity_ContestLobby_EventScript_GivePokeblockCase
+	goto LilycoveCity_ContestLobby_EventScript_AskEnterContest
 	.byte 0x02
 EventScript_08248B19: @ 0x08248B19
-EventScript_JP_08248B19: @ 0x08248B19
+LilycoveCity_ContestLobby_EventScript_ReceptionWelcome: @ 0x08248B19
 	loadword 0x00, FieldScriptText_249C72
 	callstd 0x04
 	return
 EventScript_08248B22: @ 0x08248B22
-EventScript_JP_08248B22: @ 0x08248B22
+LilycoveCity_ContestLobby_EventScript_GivePokeblockCase: @ 0x08248B22
 	loadword 0x00, FieldScriptText_249BD6
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0111
@@ -994,163 +994,163 @@ EventScript_JP_08248B22: @ 0x08248B22
 	callstd 0x04
 	return
 EventScript_08248B42: @ 0x08248B42
-EventScript_JP_08248B42: @ 0x08248B42
+LilycoveCity_ContestLobby_EventScript_PickUpPrize: @ 0x08248B42
 	loadword 0x00, FieldScriptText_24A126
 	callstd 0x04
 	copyvar 0x8000, 0x408A
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_08248B5B
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_GiveLuxuryBallAtCounter
 	end
 EventScript_08248B5B: @ 0x08248B5B
-EventScript_JP_08248B5B: @ 0x08248B5B
+LilycoveCity_ContestLobby_EventScript_GiveLuxuryBallAtCounter: @ 0x08248B5B
 	setorcopyvar 0x8000, 0x000B
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08248B7A
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter
 	setvar 0x408A, 0x0000
 	closemessage
 	release
 	end
 EventScript_08248B7A: @ 0x08248B7A
-EventScript_JP_08248B7A: @ 0x08248B7A
+LilycoveCity_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter: @ 0x08248B7A
 	call 0x082430EA
 	loadword 0x00, FieldScriptText_24A165
 	callstd 0x04
 	release
 	end
 EventScript_08248B89: @ 0x08248B89
-EventScript_JP_08248B89: @ 0x08248B89
+LilycoveCity_ContestLobby_EventScript_AskEnterContest: @ 0x08248B89
 	message FieldScriptText_249CC4
 	waitmessage
 	multichoice 0x00, 0x00, 0x02, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08248C91
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ChooseContestRank
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08248BC6
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ContestInfo
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08248C38
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_CancelEnterContest
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_08248C38
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_CancelEnterContest
 	end
 EventScript_08248BC6: @ 0x08248BC6
-EventScript_JP_08248BC6: @ 0x08248BC6
+LilycoveCity_ContestLobby_EventScript_ContestInfo: @ 0x08248BC6
 	message FieldScriptText_249CE5
 	waitmessage
 	multichoice 0x00, 0x00, 0x03, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08248C0E
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ExplainContests
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08248C1C
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ExplainContestTypes
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08248C2A
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ExplainContestRanks
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08248B89
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_AskEnterContest
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_08248B89
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_AskEnterContest
 	end
 EventScript_08248C0E: @ 0x08248C0E
-EventScript_JP_08248C0E: @ 0x08248C0E
+LilycoveCity_ContestLobby_EventScript_ExplainContests: @ 0x08248C0E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_249CF5
 	callstd 0x04
-	goto EventScript_JP_08248BC6
+	goto LilycoveCity_ContestLobby_EventScript_ContestInfo
 	.byte 0x02
 EventScript_08248C1C: @ 0x08248C1C
-EventScript_JP_08248C1C: @ 0x08248C1C
+LilycoveCity_ContestLobby_EventScript_ExplainContestTypes: @ 0x08248C1C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_249E1F
 	callstd 0x04
-	goto EventScript_JP_08248BC6
+	goto LilycoveCity_ContestLobby_EventScript_ContestInfo
 	.byte 0x02
 EventScript_08248C2A: @ 0x08248C2A
-EventScript_JP_08248C2A: @ 0x08248C2A
+LilycoveCity_ContestLobby_EventScript_ExplainContestRanks: @ 0x08248C2A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_249E8F
 	callstd 0x04
-	goto EventScript_JP_08248BC6
+	goto LilycoveCity_ContestLobby_EventScript_ContestInfo
 	.byte 0x02
 EventScript_08248C38: @ 0x08248C38
-EventScript_JP_08248C38: @ 0x08248C38
+LilycoveCity_ContestLobby_EventScript_CancelEnterContest: @ 0x08248C38
 	loadword 0x00, FieldScriptText_24A52D
 	callstd 0x04
 	release
 	end
-EventScript_JP_08248C42: @ 0x08248C42
+LilycoveCity_ContestLobby_EventScript_ChooseContestMon: @ 0x08248C42
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_249FC9
 	callstd 0x04
 	choosecontestmon
 	compare_var_to_value 0x8004, 0x00FF
-	goto_if 0x01, EventScript_JP_08248C38
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_CancelEnterContest
 	@ event command: special
 	special TryEnterContestMon
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08248D41
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_CantEnterLowRank
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08248DB6
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_EnterMon
 	compare_var_to_value 0x800D, 0x0002
-	goto_if 0x01, EventScript_JP_08248D74
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ConfirmEntryAlreadyWon
 	compare_var_to_value 0x800D, 0x0003
-	goto_if 0x01, EventScript_JP_08248D98
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_CantEnterEgg
 	compare_var_to_value 0x800D, 0x0004
-	goto_if 0x01, EventScript_JP_08248DA7
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_CantEnterFainted
 	end
 EventScript_08248C91: @ 0x08248C91
-EventScript_JP_08248C91: @ 0x08248C91
+LilycoveCity_ContestLobby_EventScript_ChooseContestRank: @ 0x08248C91
 	message FieldScriptText_249FA3
 	waitmessage
 	multichoice 0x00, 0x00, 0x52, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08248CE4
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_EnterNormalRank
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08248CEF
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_EnterSuperRank
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08248CFA
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_EnterHyperRank
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08248D05
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_EnterMasterRank
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_08248C38
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_CancelEnterContest
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_08248C38
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_CancelEnterContest
 	end
 EventScript_08248CE4: @ 0x08248CE4
-EventScript_JP_08248CE4: @ 0x08248CE4
+LilycoveCity_ContestLobby_EventScript_EnterNormalRank: @ 0x08248CE4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8010, 0x0000
-	goto EventScript_JP_08248D10
+	goto LilycoveCity_ContestLobby_EventScript_ChooseContestType
 	.byte 0x02
 EventScript_08248CEF: @ 0x08248CEF
-EventScript_JP_08248CEF: @ 0x08248CEF
+LilycoveCity_ContestLobby_EventScript_EnterSuperRank: @ 0x08248CEF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8010, 0x0001
-	goto EventScript_JP_08248D10
+	goto LilycoveCity_ContestLobby_EventScript_ChooseContestType
 	.byte 0x02
 EventScript_08248CFA: @ 0x08248CFA
-EventScript_JP_08248CFA: @ 0x08248CFA
+LilycoveCity_ContestLobby_EventScript_EnterHyperRank: @ 0x08248CFA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8010, 0x0002
-	goto EventScript_JP_08248D10
+	goto LilycoveCity_ContestLobby_EventScript_ChooseContestType
 	.byte 0x02
 EventScript_08248D05: @ 0x08248D05
-EventScript_JP_08248D05: @ 0x08248D05
+LilycoveCity_ContestLobby_EventScript_EnterMasterRank: @ 0x08248D05
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8010, 0x0003
-	goto EventScript_JP_08248D10
+	goto LilycoveCity_ContestLobby_EventScript_ChooseContestType
 	.byte 0x02
 EventScript_08248D10: @ 0x08248D10
-EventScript_JP_08248D10: @ 0x08248D10
+LilycoveCity_ContestLobby_EventScript_ChooseContestType: @ 0x08248D10
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message FieldScriptText_249FB5
@@ -1158,45 +1158,45 @@ EventScript_JP_08248D10: @ 0x08248D10
 	multichoice 0x00, 0x00, 0x04, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_08248C38
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_CancelEnterContest
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_08248C38
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_CancelEnterContest
 	copyvar 0x8011, 0x800D
-	goto EventScript_JP_08248C42
+	goto LilycoveCity_ContestLobby_EventScript_ChooseContestMon
 	.byte 0x02
-EventScript_JP_08248D41: @ 0x08248D41
+LilycoveCity_ContestLobby_EventScript_CantEnterLowRank: @ 0x08248D41
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_249FDD
 	callstd 0x04
-	goto EventScript_JP_08248C42
+	goto LilycoveCity_ContestLobby_EventScript_ChooseContestMon
 	.byte 0x6C, 0x02, 0x0F, 0x00, 0xA6, 0xA0, 0x24, 0x08, 0x09, 0x05, 0x19, 0x00, 0x80, 0x0D, 0x80, 0x21
 	.byte 0x00, 0x80, 0x00, 0x00, 0x06, 0x01, 0x42, 0x8C, 0x24, 0x08, 0x21, 0x00, 0x80, 0x01, 0x00, 0x06
 	.byte 0x01, 0xB6, 0x8D, 0x24, 0x08, 0x02
-EventScript_JP_08248D74: @ 0x08248D74
+LilycoveCity_ContestLobby_EventScript_ConfirmEntryAlreadyWon: @ 0x08248D74
 	loadword 0x00, FieldScriptText_24A05C
 	callstd 0x05
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08248C42
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ChooseContestMon
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08248DB6
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_EnterMon
 	end
-EventScript_JP_08248D98: @ 0x08248D98
+LilycoveCity_ContestLobby_EventScript_CantEnterEgg: @ 0x08248D98
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_24A016
 	callstd 0x04
-	goto EventScript_JP_08248C42
+	goto LilycoveCity_ContestLobby_EventScript_ChooseContestMon
 	.byte 0x6C, 0x02
-EventScript_JP_08248DA7: @ 0x08248DA7
+LilycoveCity_ContestLobby_EventScript_CantEnterFainted: @ 0x08248DA7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_24A034
 	callstd 0x04
-	goto EventScript_JP_08248C42
+	goto LilycoveCity_ContestLobby_EventScript_ChooseContestMon
 	.byte 0x6C, 0x02
-EventScript_JP_08248DB6: @ 0x08248DB6
+LilycoveCity_ContestLobby_EventScript_EnterMon: @ 0x08248DB6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_24A0BA
@@ -1426,11 +1426,11 @@ EventText_JP_082497B6: @ 0x082497B6
 	.byte 0x0A, 0x26, 0xFE, 0x18, 0x15, 0x26, 0xFE, 0x09, 0x0A, 0x0A, 0x0A, 0x26, 0xFE, 0x18, 0x18, 0x18
 	.byte 0x15, 0x26, 0xFE, 0x0B, 0x0B, 0x09, 0xFE, 0x09, 0xFE, 0x26, 0x0D, 0x80, 0xB8, 0x01, 0x21, 0x0D
 	.byte 0x80, 0x01, 0x00, 0x06, 0x01, 0xC0, 0x9B, 0x24, 0x08, 0x03, 0x03
-EventScript_JP_08249BC1: @ 0x08249BC1
+LilycoveCity_ContestLobby_EventScript_DelayIfContestWithRSPlayer: @ 0x08249BC1
 	specialvar_ 0x800D, 0x01B8
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08249BD2
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_DelayForRSPlayer
 	return
-EventScript_JP_08249BD2: @ 0x08249BD2
+LilycoveCity_ContestLobby_EventScript_DelayForRSPlayer: @ 0x08249BD2
 	delay 0x0009
 	return

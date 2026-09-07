@@ -579,7 +579,7 @@ LilycoveCity_ContestLobby_EventScript_ContestReceptionist: @ 0x08206C14
 	specialvar_ 0x800D, 0x005A
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_SetDebug
-	call EventScript_JP_08248AF4
+	call LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist
 	call LilycoveCity_ContestLobby_EventScript_LeadToContestHall
 	@ event command: special
 	special SetContestTrainerGfxIds
@@ -1323,7 +1323,7 @@ LilycoveCity_ContestLobby_EventScript_LeadToLinkContestHall: @ 0x08207309
 	waitmessage
 	delay 0x0014
 	closemessage
-	call EventScript_JP_08249BC1
+	call LilycoveCity_ContestLobby_EventScript_DelayIfContestWithRSPlayer
 	@ event command: applymovement
 	applymovement 0x0002, LilycoveCity_ContestLobby_Movement_LinkReceptionistWalkToContestHall
 	@ event command: applymovement
