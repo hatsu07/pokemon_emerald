@@ -13,7 +13,7 @@ EventScript_JP_081EFF9D: @ 0x081EFF9D
 	compare_var_to_value 0x408D, 0x0003
 	call_if 0x04, EventScript_JP_081EFFC9
 	compare_var_to_value 0x4092, 0x0004
-	call_if 0x01, EventScript_JP_08257EE8
+	call_if 0x01, PlayersHouse_2F_EventScript_BlockStairsUntilClockIsSet
 	call 0x08245D90
 	setvar 0x4089, 0x0000
 	end

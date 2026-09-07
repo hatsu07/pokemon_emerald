@@ -3368,11 +3368,11 @@ Underwater_Route125_MapEvents: @ 0x085057A4
 	semantic_map_events 0, 2, 0, 0, 0, Underwater_Route125_WarpEvents, 0, 0
 LittlerootTown_BrendansHouse_1F_ObjectEvents: @ 0x085057B8
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0xD7, 0x00, 2, 6, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_082581AF, 0x02F6
+	semantic_object_event 0x01, 0xD7, 0x00, 2, 6, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, PlayersHouse_1F_EventScript_Mom, 0x02F6
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x5F, 0x00, 1, 3, 0x03, 0x1C, 3, 0, 0x0000, 0x0000, EventScript_JP_082582B7, 0x02F3
+	semantic_object_event 0x02, 0x5F, 0x00, 1, 3, 0x03, 0x1C, 3, 0, 0x0000, 0x0000, PlayersHouse_1F_EventScript_Vigoroth2, 0x02F3
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x60, 0x00, 4, 5, 0x03, 0x41, 0, 0, 0x0000, 0x0000, EventScript_JP_082582A4, 0x02F2
+	semantic_object_event 0x03, 0x60, 0x00, 4, 5, 0x03, 0x41, 0, 0, 0x0000, 0x0000, PlayersHouse_1F_EventScript_Vigoroth1, 0x02F2
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x1A, 0x00, 2, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F04A6, 0x0310
 	@ ObjectEventTemplate 4
@@ -3442,7 +3442,7 @@ LittlerootTown_BrendansHouse_2F_BgEvents: @ 0x08505A54
 	@ BgEvent 1
 	semantic_bg_script_event 1, 1, 0x00, 0x00, EventScript_JP_081F0205
 	@ BgEvent 2
-	semantic_bg_script_event 5, 1, 0x00, 0x00, EventScript_JP_08257F6B
+	semantic_bg_script_event 5, 1, 0x00, 0x00, LittlerootTown_BrendansHouse_2F_EventScript_WallClock
 	@ BgEvent 3
 	semantic_bg_script_event 3, 1, 0x00, 0x00, EventScript_JP_081F020E
 LittlerootTown_BrendansHouse_2F_MapEvents: @ 0x08505A84
@@ -3450,11 +3450,11 @@ LittlerootTown_BrendansHouse_2F_MapEvents: @ 0x08505A84
 	semantic_map_events 16, 1, 0, 4, LittlerootTown_BrendansHouse_2F_ObjectEvents, LittlerootTown_BrendansHouse_2F_WarpEvents, 0, LittlerootTown_BrendansHouse_2F_BgEvents
 LittlerootTown_MaysHouse_1F_ObjectEvents: @ 0x08505A98
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0xD7, 0x00, 8, 6, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_082581AF, 0x02F7
+	semantic_object_event 0x01, 0xD7, 0x00, 8, 6, 0x03, 0x09, 0, 0, 0x0000, 0x0000, PlayersHouse_1F_EventScript_Mom, 0x02F7
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x60, 0x00, 6, 5, 0x03, 0x41, 0, 0, 0x0000, 0x0000, EventScript_JP_082582A4, 0x02F2
+	semantic_object_event 0x02, 0x60, 0x00, 6, 5, 0x03, 0x41, 0, 0, 0x0000, 0x0000, PlayersHouse_1F_EventScript_Vigoroth1, 0x02F2
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x5F, 0x00, 9, 3, 0x03, 0x1B, 3, 0, 0x0000, 0x0000, EventScript_JP_082582B7, 0x02F3
+	semantic_object_event 0x03, 0x5F, 0x00, 9, 3, 0x03, 0x1B, 3, 0, 0x0000, 0x0000, PlayersHouse_1F_EventScript_Vigoroth2, 0x02F3
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x1A, 0x00, 8, 7, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081F04A6, 0x0311
 	@ ObjectEventTemplate 4
@@ -3524,7 +3524,7 @@ LittlerootTown_MaysHouse_2F_BgEvents: @ 0x08505D34
 	@ BgEvent 1
 	semantic_bg_script_event 7, 1, 0x00, 0x00, EventScript_JP_081F0205
 	@ BgEvent 2
-	semantic_bg_script_event 3, 1, 0x00, 0x00, EventScript_JP_08257F77
+	semantic_bg_script_event 3, 1, 0x00, 0x00, LittlerootTown_MaysHouse_2F_EventScript_WallClock
 	@ BgEvent 3
 	semantic_bg_script_event 8, 1, 0x00, 0x00, EventScript_JP_081F0D9F
 LittlerootTown_MaysHouse_2F_MapEvents: @ 0x08505D64

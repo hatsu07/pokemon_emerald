@@ -109,7 +109,7 @@ gMapScriptConditionTable_LittlerootTown_MaysHouse_1F_OnFrame: @ 0x081F03ED
 	.2byte 0x408C, 0x0001
 	.4byte EventScript_JP_081F0461
 	.2byte 0x4082, 0x0003
-	.4byte EventScript_JP_082582DC
+	.4byte PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV
 	.2byte 0
 EventScript_JP_081F0417: @ 0x081F0417
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
@@ -137,7 +137,7 @@ EventScript_JP_081F043F: @ 0x081F043F
 	lockall
 	setvar 0x8004, 0x0001
 	setvar 0x8005, 0x0001
-	goto EventScript_JP_08257EEE
+	goto PlayersHouse_1F_EventScript_EnterHouseMovingIn
 	.byte 0x02
 EventScript_JP_081F0450: @ 0x081F0450
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
@@ -145,7 +145,7 @@ EventScript_JP_081F0450: @ 0x081F0450
 	lockall
 	setvar 0x8004, 0x0001
 	setvar 0x8005, 0x0001
-	goto EventScript_JP_082580C6
+	goto PlayersHouse_1F_EventScript_PetalburgGymReportFemale
 	.byte 0x02
 EventScript_JP_081F0461: @ 0x081F0461
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
@@ -235,7 +235,7 @@ EventScript_JP_081F04FF: @ 0x081F04FF
 	applymovement 0x8004, PetalburgCity_Ext_WalkInPlaceFasterRight
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_08257F4F
+	goto PlayersHouse_1F_EventScript_MomGoSeeRoom
 	.byte 0x02
 .globl EventScript_JP_081F051A
 EventScript_JP_081F051A: @ 0x081F051A

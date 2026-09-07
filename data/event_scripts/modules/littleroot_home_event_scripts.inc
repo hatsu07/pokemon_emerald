@@ -78,15 +78,15 @@ FieldScriptText_257E87: @ 0x08257E87
 	@ analyzed canonical ROM range 0x08257EE2-0x082585CE
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_08257EE2: @ 0x08257EE2
-.globl EventScript_JP_08257EE2
-EventScript_JP_08257EE2: @ 0x08257EE2
+.globl EventScript_UseFlash
+EventScript_UseFlash: @ 0x08257EE2
 	animateflash 0x01
 	setflashradius 0x0001
 	end
-EventScript_JP_08257EE8: @ 0x08257EE8
+PlayersHouse_2F_EventScript_BlockStairsUntilClockIsSet: @ 0x08257EE8
 	setvar 0x4092, 0x0005
 	return
-EventScript_JP_08257EEE: @ 0x08257EEE
+PlayersHouse_1F_EventScript_EnterHouseMovingIn: @ 0x08257EEE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, PlayersHouse_1F_Text_IsntItNiceInHere
@@ -96,22 +96,22 @@ EventScript_JP_08257EEE: @ 0x08257EEE
 	@ event command: waitmovement
 	waitmovement 0x0000
 	compare_var_to_value 0x8005, 0x0000
-	call_if 0x01, EventScript_JP_08257F37
+	call_if 0x01, PlayersHouse_1F_EventScript_MomFacePlayerMovingInMale
 	compare_var_to_value 0x8005, 0x0001
-	call_if 0x01, EventScript_JP_08257F42
+	call_if 0x01, PlayersHouse_1F_EventScript_MomFacePlayerMovingInFemale
 	loadword 0x00, PlayersHouse_1F_Text_MoversPokemonGoSetClock
 	callstd 0x04
 	closemessage
 	setvar 0x4092, 0x0004
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_BrendansHouse_2F_Movement_WalkUp_1
+	applymovement 0x00FF, PlayersHouse_1F_Movement_PlayerWalkIn
 	@ event command: applymovement
 	applymovement 0x8004, PetalburgCity_Ext_WalkInPlaceFasterUp
 	@ event command: waitmovement
 	waitmovement 0x0000
 	releaseall
 	end
-EventScript_JP_08257F37: @ 0x08257F37
+PlayersHouse_1F_EventScript_MomFacePlayerMovingInMale: @ 0x08257F37
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -119,7 +119,7 @@ EventScript_JP_08257F37: @ 0x08257F37
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08257F42: @ 0x08257F42
+PlayersHouse_1F_EventScript_MomFacePlayerMovingInFemale: @ 0x08257F42
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -127,44 +127,44 @@ EventScript_JP_08257F42: @ 0x08257F42
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-LittlerootTown_BrendansHouse_2F_Movement_WalkUp_1: @ 0x08257F4D
+PlayersHouse_1F_Movement_PlayerWalkIn: @ 0x08257F4D
 	@ object movement sequence
 	walk_up
 	step_end
-EventScript_JP_08257F4F: @ 0x08257F4F
+PlayersHouse_1F_EventScript_MomGoSeeRoom: @ 0x08257F4F
 	loadword 0x00, PlayersHouse_1F_Text_ArentYouInterestedInRoom
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
 	applymovement 0x8004, PetalburgCity_Ext_WalkInPlaceFasterUp
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_BrendansHouse_2F_Movement_WalkUp_2
+	applymovement 0x00FF, PlayersHouse_1F_Movement_MovePlayerAwayFromDoor
 	@ event command: waitmovement
 	waitmovement 0x0000
 	releaseall
 	end
-.globl EventScript_JP_08257F6B
-EventScript_JP_08257F6B: @ 0x08257F6B
+.globl LittlerootTown_BrendansHouse_2F_EventScript_WallClock
+LittlerootTown_BrendansHouse_2F_EventScript_WallClock: @ 0x08257F6B
 	lockall
 	setvar 0x8004, 0x0000
-	goto EventScript_JP_08257F83
+	goto PlayersHouse_2F_EventScript_WallClock
 	.byte 0x02
-.globl EventScript_JP_08257F77
-EventScript_JP_08257F77: @ 0x08257F77
+.globl LittlerootTown_MaysHouse_2F_EventScript_WallClock
+LittlerootTown_MaysHouse_2F_EventScript_WallClock: @ 0x08257F77
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	setvar 0x8004, 0x0001
-	goto EventScript_JP_08257F83
+	goto PlayersHouse_2F_EventScript_WallClock
 	.byte 0x02
-EventScript_JP_08257F83: @ 0x08257F83
+PlayersHouse_2F_EventScript_WallClock: @ 0x08257F83
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkflag 0x0051
-	goto_if 0x01, EventScript_JP_08258029
+	goto_if 0x01, PlayersHouse_2F_EventScript_CheckWallClock
 	loadword 0x00, PlayersHouse_2F_Text_ClockIsStopped
 	callstd 0x04
-	call EventScript_JP_08258033
+	call PlayersHouse_2F_EventScript_SetWallClock
 	delay 0x001E
 	setvar 0x4092, 0x0006
 	setflag 0x0051
@@ -172,22 +172,22 @@ EventScript_JP_08257F83: @ 0x08257F83
 	setflag 0x02F3
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_08257FC9
+	call_if 0x01, PlayersHouse_2F_EventScript_MomComesUpstairsMale
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_08257FF9
+	call_if 0x01, PlayersHouse_2F_EventScript_MomComesUpstairsFemale
 	playse 0x0009
 	@ event command: removeobject
 	removeobject 0x8008
 	releaseall
 	end
-EventScript_JP_08257FC9: @ 0x08257FC9
+PlayersHouse_2F_EventScript_MomComesUpstairsMale: @ 0x08257FC9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8008, 0x000E
 	@ event command: addobject
 	addobject 0x8008
 	@ event command: applymovement
-	applymovement 0x8008, LittlerootHomeEventScripts_Movement_Delay8_WalkDown_WalkInPlaceFastestLeft_Delay16_Delay8_WalkLeft
+	applymovement 0x8008, PlayersHouse_2F_Movement_MomEntersMale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -198,18 +198,18 @@ EventScript_JP_08257FC9: @ 0x08257FC9
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x8008, LittlerootHomeEventScripts_Movement_WalkRight_WalkUp_Delay8
+	applymovement 0x8008, PlayersHouse_2F_Movement_MomExitsMale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08257FF9: @ 0x08257FF9
+PlayersHouse_2F_EventScript_MomComesUpstairsFemale: @ 0x08257FF9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8008, 0x000E
 	@ event command: addobject
 	addobject 0x8008
 	@ event command: applymovement
-	applymovement 0x8008, LittlerootHomeEventScripts_Movement_Delay8_WalkDown_WalkInPlaceFastestRight_Delay16_Delay8_WalkRight
+	applymovement 0x8008, PlayersHouse_2F_Movement_MomEntersFemale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -220,11 +220,11 @@ EventScript_JP_08257FF9: @ 0x08257FF9
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x8008, LittlerootHomeEventScripts_Movement_WalkLeft_WalkUp_Delay8
+	applymovement 0x8008, PlayersHouse_2F_Movement_MomExitsFemale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08258029: @ 0x08258029
+PlayersHouse_2F_EventScript_CheckWallClock: @ 0x08258029
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	incrementgamestat 0x2D
@@ -234,7 +234,7 @@ EventScript_JP_08258029: @ 0x08258029
 	waitstate
 	releaseall
 	end
-EventScript_JP_08258033: @ 0x08258033
+PlayersHouse_2F_EventScript_SetWallClock: @ 0x08258033
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	fadescreen 0x01
@@ -242,7 +242,7 @@ EventScript_JP_08258033: @ 0x08258033
 	special StartWallClock
 	waitstate
 	return
-LittlerootHomeEventScripts_Movement_Delay8_WalkDown_WalkInPlaceFastestLeft_Delay16_Delay8_WalkLeft: @ 0x0825803A
+PlayersHouse_2F_Movement_MomEntersMale: @ 0x0825803A
 	@ object movement sequence
 	delay_8
 	walk_down
@@ -251,13 +251,13 @@ LittlerootHomeEventScripts_Movement_Delay8_WalkDown_WalkInPlaceFastestLeft_Delay
 	delay_8
 	walk_left
 	step_end
-LittlerootHomeEventScripts_Movement_WalkRight_WalkUp_Delay8: @ 0x08258041
+PlayersHouse_2F_Movement_MomExitsMale: @ 0x08258041
 	@ object movement sequence
 	walk_right
 	walk_up
 	delay_8
 	step_end
-LittlerootHomeEventScripts_Movement_Delay8_WalkDown_WalkInPlaceFastestRight_Delay16_Delay8_WalkRight: @ 0x08258045
+PlayersHouse_2F_Movement_MomEntersFemale: @ 0x08258045
 	@ object movement sequence
 	delay_8
 	walk_down
@@ -266,13 +266,13 @@ LittlerootHomeEventScripts_Movement_Delay8_WalkDown_WalkInPlaceFastestRight_Dela
 	delay_8
 	walk_right
 	step_end
-LittlerootHomeEventScripts_Movement_WalkLeft_WalkUp_Delay8: @ 0x0825804C
+PlayersHouse_2F_Movement_MomExitsFemale: @ 0x0825804C
 	@ object movement sequence
 	walk_left
 	walk_up
 	delay_8
 	step_end
-EventScript_JP_08258050: @ 0x08258050
+PlayersHouse_1F_EventScript_SetWatchedBroadcast: @ 0x08258050
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x4092, 0x0007
@@ -285,16 +285,16 @@ EventScript_JP_08258050: @ 0x08258050
 	.byte 0xFF, 0x00, 0x27, 0x36, 0x24, 0x08, 0x51, 0x00, 0x00, 0x0F, 0x00, 0x52, 0xFB, 0x1E, 0x08, 0x09
 	.byte 0x04, 0x0F, 0x00, 0x7A, 0xFB, 0x1E, 0x08, 0x09, 0x04, 0x68, 0x16, 0x01, 0x40, 0x01, 0x00, 0x4F
 	.byte 0x05, 0x80, 0xA7, 0x81, 0x25, 0x08, 0x51, 0x00, 0x00, 0x05, 0x50, 0x80, 0x25, 0x08, 0x02
-EventScript_JP_082580C6: @ 0x082580C6
+PlayersHouse_1F_EventScript_PetalburgGymReportFemale: @ 0x082580C6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
 	applymovement 0x8005, PetalburgCity_Ext_WallyFaceLeft
 	@ event command: waitmovement
 	waitmovement 0x0000
-	call EventScript_JP_08258135
+	call PlayersHouse_1F_EventScript_MomNoticeGymBroadcast
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_BrendansHouse_2F_Movement_WalkDownX2_WalkRightX3
+	applymovement 0x00FF, PlayersHouse_1F_Movement_PlayerApproachTVForGymFemale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	playbgm 0x01C5, 0x00
@@ -302,14 +302,14 @@ EventScript_JP_082580C6: @ 0x082580C6
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x8005, LittlerootHomeEventScripts_Movement_WalkRight_WalkInPlaceFastestLeft
+	applymovement 0x8005, PlayersHouse_1F_Movement_MomMakeRoomToSeeTVFemale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_BrendansHouse_2F_Movement_WalkRight
+	applymovement 0x00FF, PlayersHouse_1F_Movement_PlayerMoveToTVFemale
 	@ event command: waitmovement
 	waitmovement 0x0000
-	call EventScript_JP_08258156
+	call PlayersHouse_1F_EventScript_WatchGymBroadcast
 	@ event command: applymovement
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterRight
 	@ event command: waitmovement
@@ -321,12 +321,12 @@ EventScript_JP_082580C6: @ 0x082580C6
 	closemessage
 	setvar 0x4001, 0x0001
 	@ event command: applymovement
-	applymovement 0x8005, LittlerootTown_BrendansHouse_2F_Movement_WalkRight_WalkDown_WalkInPlaceFastestLeft
+	applymovement 0x8005, PlayersHouse_1F_Movement_MomReturnToSeatFemale
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_08258050
+	goto PlayersHouse_1F_EventScript_SetWatchedBroadcast
 	.byte 0x02
-EventScript_JP_08258135: @ 0x08258135
+PlayersHouse_1F_EventScript_MomNoticeGymBroadcast: @ 0x08258135
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	playse 0x0015
@@ -342,7 +342,7 @@ EventScript_JP_08258135: @ 0x08258135
 	callstd 0x04
 	closemessage
 	return
-EventScript_JP_08258156: @ 0x08258156
+PlayersHouse_1F_EventScript_WatchGymBroadcast: @ 0x08258156
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -357,7 +357,7 @@ EventScript_JP_08258156: @ 0x08258156
 	setflag 0x0890
 	delay 0x0023
 	return
-LittlerootHomeEventScripts_Movement_WalkUp_WalkRightX4_WalkDown_WalkInPlaceFastestRight: @ 0x08258173
+PlayersHouse_1F_Movement_MomApproachDadMale: @ 0x08258173
 	@ object movement sequence
 	walk_up
 	walk_right
@@ -367,7 +367,7 @@ LittlerootHomeEventScripts_Movement_WalkUp_WalkRightX4_WalkDown_WalkInPlaceFaste
 	walk_down
 	walk_in_place_fastest_right
 	step_end
-LittlerootHomeEventScripts_Movement_WalkUp_WalkLeftX4_WalkDown_WalkInPlaceFastestLeft: @ 0x0825817B
+PlayersHouse_1F_Movement_MomApproachDadFemale: @ 0x0825817B
 	@ object movement sequence
 	walk_up
 	walk_left
@@ -377,15 +377,15 @@ LittlerootHomeEventScripts_Movement_WalkUp_WalkLeftX4_WalkDown_WalkInPlaceFastes
 	walk_down
 	walk_in_place_fastest_left
 	step_end
-LittlerootHomeEventScripts_Movement_WalkRight: @ 0x08258183
+PlayersHouse_1F_Movement_MomApproachPlayerMale: @ 0x08258183
 	@ object movement sequence
 	walk_right
 	step_end
-LittlerootHomeEventScripts_Movement_WalkLeft: @ 0x08258185
+PlayersHouse_1F_Movement_MomApproachPlayerFemale: @ 0x08258185
 	@ object movement sequence
 	walk_left
 	step_end
-LittlerootHomeEventScripts_Movement_WalkInPlaceFastestLeft_Delay16X4_WalkInPlaceFastestRight_Delay16X2: @ 0x08258187
+PlayersHouse_1F_Movement_MomNoticesLatiBroadcastMale: @ 0x08258187
 	@ object movement sequence
 	walk_in_place_fastest_left
 	delay_16
@@ -396,7 +396,7 @@ LittlerootHomeEventScripts_Movement_WalkInPlaceFastestLeft_Delay16X4_WalkInPlace
 	delay_16
 	delay_16
 	step_end
-LittlerootHomeEventScripts_Movement_WalkInPlaceFastestRight_Delay16X4_WalkInPlaceFastestLeft_Delay16X2: @ 0x08258190
+PlayersHouse_1F_Movement_MomNoticesLatiBroadcastFemale: @ 0x08258190
 	@ object movement sequence
 	walk_in_place_fastest_right
 	delay_16
@@ -407,13 +407,13 @@ LittlerootHomeEventScripts_Movement_WalkInPlaceFastestRight_Delay16X4_WalkInPlac
 	delay_16
 	delay_16
 	step_end
-LittlerootHomeEventScripts_Movement_WalkUp_WalkLeftX2: @ 0x08258199
+PlayersHouse_1F_Movement_MomApproachPlayerAfterTVMale: @ 0x08258199
 	@ object movement sequence
 	walk_up
 	walk_left
 	walk_left
 	step_end
-LittlerootHomeEventScripts_Movement_WalkUp_WalkRightX2: @ 0x0825819D
+PlayersHouse_1F_Movement_MomApproachPlayerAfterTVFemale: @ 0x0825819D
 	@ ANALYSIS: SEMANTIC_NUMERIC_MOVEMENT
 	@ Object-movement command bytecode/sequence; numeric bytes are movement commands and terminators.
 	@ object movement sequence
@@ -421,53 +421,53 @@ LittlerootHomeEventScripts_Movement_WalkUp_WalkRightX2: @ 0x0825819D
 	walk_right
 	walk_right
 	step_end
-	.globl LittlerootHomeEventScripts_Movement_WalkLeft_WalkInPlaceFastestRight
-LittlerootHomeEventScripts_Movement_WalkLeft_WalkInPlaceFastestRight: @ 0x082581A1
+	.globl PlayersHouse_1F_Movement_MomMakeRoomToSeeTVMale
+PlayersHouse_1F_Movement_MomMakeRoomToSeeTVMale: @ 0x082581A1
 	.byte 0x0A, 0x28, 0xFE
-LittlerootHomeEventScripts_Movement_WalkRight_WalkInPlaceFastestLeft: @ 0x082581A4
+PlayersHouse_1F_Movement_MomMakeRoomToSeeTVFemale: @ 0x082581A4
 	@ ANALYSIS: SEMANTIC_NUMERIC_MOVEMENT
 	@ Object-movement command bytecode/sequence; numeric bytes are movement commands and terminators.
 	@ object movement sequence
 	walk_right
 	walk_in_place_fastest_left
 	step_end
-	.globl LittlerootHomeEventScripts_Movement_WalkLeft_WalkDown_WalkInPlaceFastestRight
-LittlerootHomeEventScripts_Movement_WalkLeft_WalkDown_WalkInPlaceFastestRight: @ 0x082581A7
+	.globl PlayersHouse_1F_Movement_MomReturnToSeatMale
+PlayersHouse_1F_Movement_MomReturnToSeatMale: @ 0x082581A7
 	.byte 0x0A, 0x08, 0x28, 0xFE
-LittlerootTown_BrendansHouse_2F_Movement_WalkRight_WalkDown_WalkInPlaceFastestLeft: @ 0x082581AB
+PlayersHouse_1F_Movement_MomReturnToSeatFemale: @ 0x082581AB
 	@ object movement sequence
 	walk_right
 	walk_down
 	walk_in_place_fastest_left
 	step_end
-.globl EventScript_JP_082581AF
-EventScript_JP_082581AF: @ 0x082581AF
+.globl PlayersHouse_1F_EventScript_Mom
+PlayersHouse_1F_EventScript_Mom: @ 0x082581AF
 	lock
 	faceplayer
 	compare_var_to_value 0x4082, 0x0004
-	goto_if 0x01, EventScript_JP_082581F9
+	goto_if 0x01, PlayersHouse_1F_EventScript_DontPushYourselfTooHard
 	compare_var_to_value 0x408C, 0x0004
-	goto_if 0x01, EventScript_JP_082581F9
+	goto_if 0x01, PlayersHouse_1F_EventScript_DontPushYourselfTooHard
 	checkflag 0x012F
-	goto_if 0x01, EventScript_JP_08258203
+	goto_if 0x01, PlayersHouse_1F_EventScript_TryRegisterMom
 	checkflag 0x0052
-	goto_if 0x01, EventScript_JP_08258270
+	goto_if 0x01, PlayersHouse_1F_EventScript_MomHealsParty
 	compare_var_to_value 0x4001, 0x0001
-	goto_if 0x01, EventScript_JP_0825827E
+	goto_if 0x01, PlayersHouse_1F_EventScript_SeeYouHoney
 	compare_var_to_value 0x4092, 0x0007
-	goto_if 0x01, EventScript_JP_0825829A
+	goto_if 0x01, PlayersHouse_1F_EventScript_DidYouMeetProfBirch
 	loadword 0x00, PlayersHouse_1F_Text_IsntItNiceInHere
 	callstd 0x04
 	release
 	end
-EventScript_JP_082581F9: @ 0x082581F9
+PlayersHouse_1F_EventScript_DontPushYourselfTooHard: @ 0x082581F9
 	loadword 0x00, PlayersHouse_1F_Text_DontPushYourselfTooHard
 	callstd 0x04
 	release
 	end
-EventScript_JP_08258203: @ 0x08258203
+PlayersHouse_1F_EventScript_TryRegisterMom: @ 0x08258203
 	checkflag 0x00D8
-	goto_if 0x01, EventScript_JP_0825822D
+	goto_if 0x01, PlayersHouse_1F_EventScript_CheckGiveAmuletCoin
 	loadword 0x00, PlayersHouse_1F_Text_IsThatAPokenav
 	callstd 0x04
 	closemessage
@@ -481,13 +481,13 @@ EventScript_JP_08258203: @ 0x08258203
 	setflag 0x00D8
 	release
 	end
-EventScript_JP_0825822D: @ 0x0825822D
+PlayersHouse_1F_EventScript_CheckGiveAmuletCoin: @ 0x0825822D
 	checkflag 0x086B
-	goto_if 0x01, EventScript_JP_0825823B
-	goto EventScript_JP_08258270
-EventScript_JP_0825823B: @ 0x0825823B
+	goto_if 0x01, PlayersHouse_1F_EventScript_TryGiveAmuletCoin
+	goto PlayersHouse_1F_EventScript_MomHealsParty
+PlayersHouse_1F_EventScript_TryGiveAmuletCoin: @ 0x0825823B
 	checkflag 0x0085
-	goto_if 0x01, EventScript_JP_08258270
+	goto_if 0x01, PlayersHouse_1F_EventScript_MomHealsParty
 	loadword 0x00, PlayersHouse_1F_Text_GotDadsBadgeHeresSomethingFromMom
 	callstd 0x04
 	setorcopyvar 0x8000, 0x00BD
@@ -500,19 +500,19 @@ EventScript_JP_0825823B: @ 0x0825823B
 	setflag 0x0085
 	release
 	end
-EventScript_JP_08258270: @ 0x08258270
+PlayersHouse_1F_EventScript_MomHealsParty: @ 0x08258270
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, PlayersHouse_1F_Text_YouShouldRestABit
 	callstd 0x04
-	goto EventScript_JP_08258288
+	goto PlayersHouse_1F_EventScript_HealParty
 	.byte 0x02
-EventScript_JP_0825827E: @ 0x0825827E
+PlayersHouse_1F_EventScript_SeeYouHoney: @ 0x0825827E
 	loadword 0x00, PlayersHouse_1F_Text_SeeYouHoney
 	callstd 0x04
 	release
 	end
-EventScript_JP_08258288: @ 0x08258288
+PlayersHouse_1F_EventScript_HealParty: @ 0x08258288
 	closemessage
 	call 0x0824310F
 	incrementgamestat 0x10
@@ -520,13 +520,13 @@ EventScript_JP_08258288: @ 0x08258288
 	callstd 0x04
 	release
 	end
-EventScript_JP_0825829A: @ 0x0825829A
+PlayersHouse_1F_EventScript_DidYouMeetProfBirch: @ 0x0825829A
 	loadword 0x00, PlayersHouse_1F_Text_DidYouMeetProfBirch
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_082582A4
-EventScript_JP_082582A4: @ 0x082582A4
+.globl PlayersHouse_1F_EventScript_Vigoroth1
+PlayersHouse_1F_EventScript_Vigoroth1: @ 0x082582A4
 	lock
 	faceplayer
 	waitse
@@ -536,8 +536,8 @@ EventScript_JP_082582A4: @ 0x082582A4
 	waitmoncry
 	release
 	end
-.globl EventScript_JP_082582B7
-EventScript_JP_082582B7: @ 0x082582B7
+.globl PlayersHouse_1F_EventScript_Vigoroth2
+PlayersHouse_1F_EventScript_Vigoroth2: @ 0x082582B7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -550,7 +550,7 @@ EventScript_JP_082582B7: @ 0x082582B7
 	release
 	end
 	.byte 0x08, 0x08, 0x0A, 0x0A, 0x0A, 0xFE, 0x0A, 0xFE
-LittlerootTown_BrendansHouse_2F_Movement_WalkDownX2_WalkRightX3: @ 0x082582D2
+PlayersHouse_1F_Movement_PlayerApproachTVForGymFemale: @ 0x082582D2
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -558,27 +558,27 @@ LittlerootTown_BrendansHouse_2F_Movement_WalkDownX2_WalkRightX3: @ 0x082582D2
 	walk_right
 	walk_right
 	step_end
-LittlerootTown_BrendansHouse_2F_Movement_WalkRight: @ 0x082582D8
+PlayersHouse_1F_Movement_PlayerMoveToTVFemale: @ 0x082582D8
 	@ object movement sequence
 	walk_right
 	step_end
-LittlerootTown_BrendansHouse_2F_Movement_WalkUp_2: @ 0x082582DA
+PlayersHouse_1F_Movement_MovePlayerAwayFromDoor: @ 0x082582DA
 	@ object movement sequence
 	walk_up
 	step_end
-EventScript_JP_082582DC: @ 0x082582DC
+PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV: @ 0x082582DC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_08258460
+	call_if 0x01, PlayersHouse_1F_EventScript_SetUpObjectEventVarsMale
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_08258470
+	call_if 0x01, PlayersHouse_1F_EventScript_SetUpObjectEventVarsFemale
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_082584F2
+	call_if 0x01, PlayersHouse_1F_EventScript_PlayerEnterRoomMale
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_082584FD
+	call_if 0x01, PlayersHouse_1F_EventScript_PlayerEnterRoomFemale
 	@ event command: applymovement
 	applymovement 0x8009, PetalburgCity_Ext_FacePlayer
 	@ event command: waitmovement
@@ -594,9 +594,9 @@ EventScript_JP_082582DC: @ 0x082582DC
 	waitmovement 0x0000
 	delay 0x0014
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_08258480
+	call_if 0x01, PlayersHouse_1F_EventScript_DadApproachPlayerMale
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_0825848B
+	call_if 0x01, PlayersHouse_1F_EventScript_DadApproachPlayerFemale
 	loadword 0x00, PlayersHouse_1F_Text_TicketFromBrineyCameForYou
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0109
@@ -607,25 +607,25 @@ EventScript_JP_082582DC: @ 0x082582DC
 	closemessage
 	delay 0x0014
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_08258496
+	call_if 0x01, PlayersHouse_1F_EventScript_MomApproachDadMale
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_082584AB
+	call_if 0x01, PlayersHouse_1F_EventScript_MomApproachDadFemale
 	loadword 0x00, PlayersHouse_1F_Text_BetterGetBackToGym
 	callstd 0x04
 	closemessage
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_082584C0
+	call_if 0x01, PlayersHouse_1F_EventScript_DadExitsMale
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_082584D9
+	call_if 0x01, PlayersHouse_1F_EventScript_DadExitsFemale
 	playse 0x0008
 	@ event command: removeobject
 	removeobject 0x8009
 	setflag 0x0123
 	delay 0x001E
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_08258532
+	call_if 0x01, PlayersHouse_1F_EventScript_MomApproachPlayerMale
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_08258547
+	call_if 0x01, PlayersHouse_1F_EventScript_MomApproachPlayerFemale
 	delay 0x0014
 	loadword 0x00, PlayersHouse_1F_Text_DadShouldStayLonger
 	callstd 0x04
@@ -635,16 +635,16 @@ EventScript_JP_082582DC: @ 0x082582DC
 	special TurnOnTVScreen
 	delay 0x003C
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_0825855C
+	call_if 0x01, PlayersHouse_1F_EventScript_MomNoticesLatiBroadcastMale
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_08258567
+	call_if 0x01, PlayersHouse_1F_EventScript_MomNoticesLatiBroadcastFemale
 	loadword 0x00, PlayersHouse_1F_Text_IsThatABreakingStory
 	callstd 0x04
 	closemessage
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_08258508
+	call_if 0x01, PlayersHouse_1F_EventScript_PlayerApproachTVForLatiMale
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_0825851D
+	call_if 0x01, PlayersHouse_1F_EventScript_PlayerApproachTVForLatiFemale
 	loadword 0x00, PlayersHouse_1F_Text_LatiEmergencyNewsFlash
 	callstd 0x04
 	closemessage
@@ -653,9 +653,9 @@ EventScript_JP_082582DC: @ 0x082582DC
 	@ event command: special
 	special TurnOffTVScreen
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_08258572
+	call_if 0x01, PlayersHouse_1F_EventScript_MomApproachPlayerAfterTVMale
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_08258587
+	call_if 0x01, PlayersHouse_1F_EventScript_MomApproachPlayerAfterTVFemale
 	loadword 0x00, PlayersHouse_1F_Text_WhatColorDidTheySay
 	callstd 0x04
 	multichoice 0x16, 0x08, 0x6C, 0x01
@@ -671,101 +671,101 @@ EventScript_JP_082582DC: @ 0x082582DC
 	releaseall
 	end
 	.byte 0x29, 0xBD, 0x08, 0x03
-EventScript_JP_08258460: @ 0x08258460
+PlayersHouse_1F_EventScript_SetUpObjectEventVarsMale: @ 0x08258460
 	setvar 0x8008, 0x0000
 	setvar 0x8009, 0x0005
 	setvar 0x800A, 0x0001
 	return
-EventScript_JP_08258470: @ 0x08258470
+PlayersHouse_1F_EventScript_SetUpObjectEventVarsFemale: @ 0x08258470
 	setvar 0x8008, 0x0001
 	setvar 0x8009, 0x0005
 	setvar 0x800A, 0x0001
 	return
-EventScript_JP_08258480: @ 0x08258480
+PlayersHouse_1F_EventScript_DadApproachPlayerMale: @ 0x08258480
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x8009, LittlerootHomeEventScripts_Movement_WalkRightX2
+	applymovement 0x8009, PlayersHouse_1F_Movement_DadApproachPlayerMale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_0825848B: @ 0x0825848B
+PlayersHouse_1F_EventScript_DadApproachPlayerFemale: @ 0x0825848B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x8009, LittlerootHomeEventScripts_Movement_WalkLeftX2
+	applymovement 0x8009, PlayersHouse_1F_Movement_DadApproachPlayerFemale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08258496: @ 0x08258496
+PlayersHouse_1F_EventScript_MomApproachDadMale: @ 0x08258496
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x800A, LittlerootHomeEventScripts_Movement_WalkUp_WalkRightX4_WalkDown_WalkInPlaceFastestRight
+	applymovement 0x800A, PlayersHouse_1F_Movement_MomApproachDadMale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x8009, LittlerootHomeEventScripts_Movement_FaceLeft
+	applymovement 0x8009, PlayersHouse_1F_Movement_DadFaceMomMale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_082584AB: @ 0x082584AB
+PlayersHouse_1F_EventScript_MomApproachDadFemale: @ 0x082584AB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x800A, LittlerootHomeEventScripts_Movement_WalkUp_WalkLeftX4_WalkDown_WalkInPlaceFastestLeft
+	applymovement 0x800A, PlayersHouse_1F_Movement_MomApproachDadFemale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x8009, LittlerootHomeEventScripts_Movement_FaceRight
-	@ event command: waitmovement
-	waitmovement 0x0000
-	return
-EventScript_JP_082584C0: @ 0x082584C0
-	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
-	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	@ event command: applymovement
-	applymovement 0x00FF, LittlerootHomeEventScripts_Movement_Delay8_Delay16X2_WalkInPlaceFastestDown
-	@ event command: applymovement
-	applymovement 0x800A, LittlerootHomeEventScripts_Movement_Delay8_Delay16X2_WalkInPlaceFastestDown
-	@ event command: applymovement
-	applymovement 0x8009, LittlerootHomeEventScripts_Movement_WalkDown_WalkRight_WalkDown_Delay8
+	applymovement 0x8009, PlayersHouse_1F_Movement_DadFaceMomFemale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_082584D9: @ 0x082584D9
+PlayersHouse_1F_EventScript_DadExitsMale: @ 0x082584C0
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootHomeEventScripts_Movement_Delay8_Delay16X2_WalkInPlaceFastestDown
+	applymovement 0x00FF, PlayersHouse_1F_Movement_MomAndPlayerWatchDadExit
 	@ event command: applymovement
-	applymovement 0x800A, LittlerootHomeEventScripts_Movement_Delay8_Delay16X2_WalkInPlaceFastestDown
+	applymovement 0x800A, PlayersHouse_1F_Movement_MomAndPlayerWatchDadExit
 	@ event command: applymovement
-	applymovement 0x8009, LittlerootHomeEventScripts_Movement_WalkDown_WalkLeft_WalkDown_Delay8
+	applymovement 0x8009, PlayersHouse_1F_Movement_DadExitsMale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_082584F2: @ 0x082584F2
+PlayersHouse_1F_EventScript_DadExitsFemale: @ 0x082584D9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootHomeEventScripts_Movement_Delay16_WalkDownX3_WalkInPlaceFastestLeft
+	applymovement 0x00FF, PlayersHouse_1F_Movement_MomAndPlayerWatchDadExit
+	@ event command: applymovement
+	applymovement 0x800A, PlayersHouse_1F_Movement_MomAndPlayerWatchDadExit
+	@ event command: applymovement
+	applymovement 0x8009, PlayersHouse_1F_Movement_DadExitsFemale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_082584FD: @ 0x082584FD
+PlayersHouse_1F_EventScript_PlayerEnterRoomMale: @ 0x082584F2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootHomeEventScripts_Movement_Delay16_WalkDownX3_WalkInPlaceFastestRight
+	applymovement 0x00FF, PlayersHouse_1F_Movement_PlayerEnterRoomMale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08258508: @ 0x08258508
+PlayersHouse_1F_EventScript_PlayerEnterRoomFemale: @ 0x082584FD
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootHomeEventScripts_Movement_WalkUp_WalkLeftX4_WalkInPlaceFastestUp
+	applymovement 0x00FF, PlayersHouse_1F_Movement_PlayerEnterRoomFemale
+	@ event command: waitmovement
+	waitmovement 0x0000
+	return
+PlayersHouse_1F_EventScript_PlayerApproachTVForLatiMale: @ 0x08258508
+	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
+	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
+	@ event command: applymovement
+	applymovement 0x00FF, PlayersHouse_1F_Movement_PlayerApproachTVForLatiMale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -773,11 +773,11 @@ EventScript_JP_08258508: @ 0x08258508
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_0825851D: @ 0x0825851D
+PlayersHouse_1F_EventScript_PlayerApproachTVForLatiFemale: @ 0x0825851D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootHomeEventScripts_Movement_WalkUp_WalkRightX4_WalkInPlaceFastestUp
+	applymovement 0x00FF, PlayersHouse_1F_Movement_PlayerApproachTVForLatiFemale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -785,11 +785,11 @@ EventScript_JP_0825851D: @ 0x0825851D
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08258532: @ 0x08258532
+PlayersHouse_1F_EventScript_MomApproachPlayerMale: @ 0x08258532
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x800A, LittlerootHomeEventScripts_Movement_WalkRight
+	applymovement 0x800A, PlayersHouse_1F_Movement_MomApproachPlayerMale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -797,11 +797,11 @@ EventScript_JP_08258532: @ 0x08258532
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08258547: @ 0x08258547
+PlayersHouse_1F_EventScript_MomApproachPlayerFemale: @ 0x08258547
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x800A, LittlerootHomeEventScripts_Movement_WalkLeft
+	applymovement 0x800A, PlayersHouse_1F_Movement_MomApproachPlayerFemale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -809,27 +809,27 @@ EventScript_JP_08258547: @ 0x08258547
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_0825855C: @ 0x0825855C
+PlayersHouse_1F_EventScript_MomNoticesLatiBroadcastMale: @ 0x0825855C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x800A, LittlerootHomeEventScripts_Movement_WalkInPlaceFastestLeft_Delay16X4_WalkInPlaceFastestRight_Delay16X2
+	applymovement 0x800A, PlayersHouse_1F_Movement_MomNoticesLatiBroadcastMale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08258567: @ 0x08258567
+PlayersHouse_1F_EventScript_MomNoticesLatiBroadcastFemale: @ 0x08258567
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x800A, LittlerootHomeEventScripts_Movement_WalkInPlaceFastestRight_Delay16X4_WalkInPlaceFastestLeft_Delay16X2
+	applymovement 0x800A, PlayersHouse_1F_Movement_MomNoticesLatiBroadcastFemale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08258572: @ 0x08258572
+PlayersHouse_1F_EventScript_MomApproachPlayerAfterTVMale: @ 0x08258572
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x800A, LittlerootHomeEventScripts_Movement_WalkUp_WalkLeftX2
+	applymovement 0x800A, PlayersHouse_1F_Movement_MomApproachPlayerAfterTVMale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -837,11 +837,11 @@ EventScript_JP_08258572: @ 0x08258572
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08258587: @ 0x08258587
+PlayersHouse_1F_EventScript_MomApproachPlayerAfterTVFemale: @ 0x08258587
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x800A, LittlerootHomeEventScripts_Movement_WalkUp_WalkRightX2
+	applymovement 0x800A, PlayersHouse_1F_Movement_MomApproachPlayerAfterTVFemale
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -849,39 +849,39 @@ EventScript_JP_08258587: @ 0x08258587
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-LittlerootHomeEventScripts_Movement_WalkRightX2: @ 0x0825859C
+PlayersHouse_1F_Movement_DadApproachPlayerMale: @ 0x0825859C
 	@ object movement sequence
 	walk_right
 	walk_right
 	step_end
-LittlerootHomeEventScripts_Movement_WalkLeftX2: @ 0x0825859F
+PlayersHouse_1F_Movement_DadApproachPlayerFemale: @ 0x0825859F
 	@ object movement sequence
 	walk_left
 	walk_left
 	step_end
-LittlerootHomeEventScripts_Movement_FaceLeft: @ 0x082585A2
+PlayersHouse_1F_Movement_DadFaceMomMale: @ 0x082585A2
 	@ object movement sequence
 	face_left
 	step_end
-LittlerootHomeEventScripts_Movement_FaceRight: @ 0x082585A4
+PlayersHouse_1F_Movement_DadFaceMomFemale: @ 0x082585A4
 	@ object movement sequence
 	face_right
 	step_end
-LittlerootHomeEventScripts_Movement_WalkDown_WalkRight_WalkDown_Delay8: @ 0x082585A6
+PlayersHouse_1F_Movement_DadExitsMale: @ 0x082585A6
 	@ object movement sequence
 	walk_down
 	walk_right
 	walk_down
 	delay_8
 	step_end
-LittlerootHomeEventScripts_Movement_WalkDown_WalkLeft_WalkDown_Delay8: @ 0x082585AB
+PlayersHouse_1F_Movement_DadExitsFemale: @ 0x082585AB
 	@ object movement sequence
 	walk_down
 	walk_left
 	walk_down
 	delay_8
 	step_end
-LittlerootHomeEventScripts_Movement_Delay16_WalkDownX3_WalkInPlaceFastestLeft: @ 0x082585B0
+PlayersHouse_1F_Movement_PlayerEnterRoomMale: @ 0x082585B0
 	@ object movement sequence
 	delay_16
 	walk_down
@@ -889,14 +889,14 @@ LittlerootHomeEventScripts_Movement_Delay16_WalkDownX3_WalkInPlaceFastestLeft: @
 	walk_down
 	walk_in_place_fastest_left
 	step_end
-LittlerootHomeEventScripts_Movement_Delay8_Delay16X2_WalkInPlaceFastestDown: @ 0x082585B6
+PlayersHouse_1F_Movement_MomAndPlayerWatchDadExit: @ 0x082585B6
 	@ object movement sequence
 	delay_8
 	delay_16
 	delay_16
 	walk_in_place_fastest_down
 	step_end
-LittlerootHomeEventScripts_Movement_Delay16_WalkDownX3_WalkInPlaceFastestRight: @ 0x082585BB
+PlayersHouse_1F_Movement_PlayerEnterRoomFemale: @ 0x082585BB
 	@ object movement sequence
 	delay_16
 	walk_down
@@ -904,7 +904,7 @@ LittlerootHomeEventScripts_Movement_Delay16_WalkDownX3_WalkInPlaceFastestRight: 
 	walk_down
 	walk_in_place_fastest_right
 	step_end
-LittlerootHomeEventScripts_Movement_WalkUp_WalkLeftX4_WalkInPlaceFastestUp: @ 0x082585C1
+PlayersHouse_1F_Movement_PlayerApproachTVForLatiMale: @ 0x082585C1
 	@ object movement sequence
 	walk_up
 	walk_left
@@ -913,7 +913,7 @@ LittlerootHomeEventScripts_Movement_WalkUp_WalkLeftX4_WalkInPlaceFastestUp: @ 0x
 	walk_left
 	walk_in_place_fastest_up
 	step_end
-LittlerootHomeEventScripts_Movement_WalkUp_WalkRightX4_WalkInPlaceFastestUp: @ 0x082585C8
+PlayersHouse_1F_Movement_PlayerApproachTVForLatiFemale: @ 0x082585C8
 	@ object movement sequence
 	walk_up
 	walk_right
@@ -925,8 +925,8 @@ LittlerootHomeEventScripts_Movement_WalkUp_WalkRightX4_WalkInPlaceFastestUp: @ 0
 	@ analyzed canonical ROM range 0x082585CF-0x082585D7
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_082585CF: @ 0x082585CF
-.globl EventScript_JP_082585CF
-EventScript_JP_082585CF: @ 0x082585CF
+.globl EventScript_RunningShoesManual
+EventScript_RunningShoesManual: @ 0x082585CF
 	loadword 0x00, PlayersHouse_1F_Text_RunningShoesManual
 	callstd 0x03
 	end
