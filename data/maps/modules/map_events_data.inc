@@ -5646,7 +5646,7 @@ FortreeCity_DecorationShop_MapEvents: @ 0x0850984C
 	semantic_map_events 4, 2, 0, 0, FortreeCity_DecorationShop_ObjectEvents, FortreeCity_DecorationShop_WarpEvents, 0, 0
 LilycoveCity_CoveLilyMotel_1F_ObjectEvents: @ 0x08509860
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x13, 0x00, 10, 3, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_082054FD, 0x0000
+	semantic_object_event 0x01, 0x13, 0x00, 10, 3, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_CoveLilyMotel_1F_EventScript_MotelOwner, 0x0000
 LilycoveCity_CoveLilyMotel_1F_WarpEvents: @ 0x08509878
 	@ WarpEvent 0
 	semantic_warp_event 5, 8, 0x00, 0x01, MAP_NUM_LILYCOVE_CITY, MAP_GROUP_LILYCOVE_CITY
@@ -5656,7 +5656,7 @@ LilycoveCity_CoveLilyMotel_1F_WarpEvents: @ 0x08509878
 	semantic_warp_event 2, 1, 0x00, 0x00, MAP_NUM_LILYCOVE_CITY_COVE_LILY_MOTEL_2F, MAP_GROUP_LILYCOVE_CITY_COVE_LILY_MOTEL_2F
 LilycoveCity_CoveLilyMotel_1F_CoordEvents: @ 0x08509890
 	@ CoordEvent 0
-	semantic_coord_event 10, 2, 0x03, 0x4001, 0x0000, EventScript_JP_08205585
+	semantic_coord_event 10, 2, 0x03, 0x4001, 0x0000, LilycoveCity_CoveLilyMotel_1F_EventScript_BlockingTV
 LilycoveCity_CoveLilyMotel_1F_MapEvents: @ 0x085098A0
 	@ struct MapEvents
 	semantic_map_events 1, 3, 1, 0, LilycoveCity_CoveLilyMotel_1F_ObjectEvents, LilycoveCity_CoveLilyMotel_1F_WarpEvents, LilycoveCity_CoveLilyMotel_1F_CoordEvents, 0

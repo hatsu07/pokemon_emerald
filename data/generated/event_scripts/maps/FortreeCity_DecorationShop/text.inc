@@ -21,15 +21,15 @@ FortreeCity_DecorationShop_Text_BuyingDeskForDolls: @ 0x0820549C
 	@ analyzed canonical ROM range 0x082054FC-0x082055D7
 	@ semantic recovery: script_data; byte-verified against linked ROM
 	.byte 0x00
-.globl EventScript_JP_082054FD
-EventScript_JP_082054FD: @ 0x082054FD
+.globl LilycoveCity_CoveLilyMotel_1F_EventScript_MotelOwner
+LilycoveCity_CoveLilyMotel_1F_EventScript_MotelOwner: @ 0x082054FD
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	checkflag 0x0864
-	goto_if 0x01, EventScript_JP_0820555E
+	goto_if 0x01, LilycoveCity_CoveLilyMotel_1F_EventScript_GameClear
 	checkflag 0x086D
-	goto_if 0x01, EventScript_JP_08205537
+	goto_if 0x01, LilycoveCity_CoveLilyMotel_1F_EventScript_AquaHideoutBusted
 	loadword 0x00, LilycoveCity_CoveLilyMotel_1F_Text_GuestsDoubledByMascot
 	callstd 0x04
 	@ event command: applymovement
@@ -45,7 +45,7 @@ EventScript_JP_082054FD: @ 0x082054FD
 	waitmovement 0x0000
 	releaseall
 	end
-EventScript_JP_08205537: @ 0x08205537
+LilycoveCity_CoveLilyMotel_1F_EventScript_AquaHideoutBusted: @ 0x08205537
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, LilycoveCity_CoveLilyMotel_1F_Text_MonFoundLostItem
@@ -63,7 +63,7 @@ EventScript_JP_08205537: @ 0x08205537
 	waitmovement 0x0000
 	releaseall
 	end
-EventScript_JP_0820555E: @ 0x0820555E
+LilycoveCity_CoveLilyMotel_1F_EventScript_GameClear: @ 0x0820555E
 	loadword 0x00, LilycoveCity_CoveLilyMotel_1F_Text_HouseSittingMonCaughtBurglar
 	callstd 0x04
 	@ event command: applymovement
@@ -79,8 +79,8 @@ EventScript_JP_0820555E: @ 0x0820555E
 	waitmovement 0x0000
 	releaseall
 	end
-.globl EventScript_JP_08205585
-EventScript_JP_08205585: @ 0x08205585
+.globl LilycoveCity_CoveLilyMotel_1F_EventScript_BlockingTV
+LilycoveCity_CoveLilyMotel_1F_EventScript_BlockingTV: @ 0x08205585
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
