@@ -233,97 +233,97 @@ LilycoveCity_LilycoveMuseum_1F_Text_MuseumTouristDestination: @ 0x08206184
 gMapScriptDispatch_LilycoveCity_LilycoveMuseum_2F_OnLoad_OnFrame: @ 0x082061E6
 	@ map script dispatch table
 	.byte 0x01
-	.4byte EventScript_JP_082061F1
+	.4byte LilycoveCity_LilycoveMuseum_2F_OnLoad
 	.byte 0x02
 	.4byte gMapScriptConditionTable_LilycoveCity_LilycoveMuseum_2F_OnFrame
 	.byte 0
-EventScript_JP_082061F1: @ 0x082061F1
+LilycoveCity_LilycoveMuseum_2F_OnLoad: @ 0x082061F1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkflag 0x00A0
-	goto_if 0x01, EventScript_JP_08206237
-	goto EventScript_JP_08206200
+	goto_if 0x01, LilycoveCity_LilycoveMuseum_2F_EventScript_SetCoolPainting
+	goto LilycoveCity_LilycoveMuseum_2F_EventScript_CheckBeautyPainting
 	.byte 0x02
-EventScript_JP_08206200: @ 0x08206200
+LilycoveCity_LilycoveMuseum_2F_EventScript_CheckBeautyPainting: @ 0x08206200
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkflag 0x00A1
-	goto_if 0x01, EventScript_JP_0820624F
-	goto EventScript_JP_0820620F
+	goto_if 0x01, LilycoveCity_LilycoveMuseum_2F_EventScript_SetBeautyPainting
+	goto LilycoveCity_LilycoveMuseum_2F_EventScript_CheckCutePainting
 	.byte 0x02
-EventScript_JP_0820620F: @ 0x0820620F
+LilycoveCity_LilycoveMuseum_2F_EventScript_CheckCutePainting: @ 0x0820620F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkflag 0x00A2
-	goto_if 0x01, EventScript_JP_08206267
-	goto EventScript_JP_0820621E
+	goto_if 0x01, LilycoveCity_LilycoveMuseum_2F_EventScript_SetCutePainting
+	goto LilycoveCity_LilycoveMuseum_2F_EventScript_CheckSmartPainting
 	.byte 0x02
-EventScript_JP_0820621E: @ 0x0820621E
+LilycoveCity_LilycoveMuseum_2F_EventScript_CheckSmartPainting: @ 0x0820621E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkflag 0x00A3
-	goto_if 0x01, EventScript_JP_0820627F
-	goto EventScript_JP_0820622D
+	goto_if 0x01, LilycoveCity_LilycoveMuseum_2F_EventScript_SetSmartPainting
+	goto LilycoveCity_LilycoveMuseum_2F_EventScript_CheckToughPainting
 	.byte 0x02
-EventScript_JP_0820622D: @ 0x0820622D
+LilycoveCity_LilycoveMuseum_2F_EventScript_CheckToughPainting: @ 0x0820622D
 	checkflag 0x00A4
-	goto_if 0x01, EventScript_JP_08206297
+	goto_if 0x01, LilycoveCity_LilycoveMuseum_2F_EventScript_SetToughPainting
 	end
-EventScript_JP_08206237: @ 0x08206237
+LilycoveCity_LilycoveMuseum_2F_EventScript_SetCoolPainting: @ 0x08206237
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setmetatile 0x000A, 0x0006, 0x025E, 0x0001
 	setmetatile 0x000B, 0x0006, 0x025F, 0x0001
-	goto EventScript_JP_08206200
+	goto LilycoveCity_LilycoveMuseum_2F_EventScript_CheckBeautyPainting
 	.byte 0x02
-EventScript_JP_0820624F: @ 0x0820624F
+LilycoveCity_LilycoveMuseum_2F_EventScript_SetBeautyPainting: @ 0x0820624F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setmetatile 0x0012, 0x0006, 0x025C, 0x0001
 	setmetatile 0x0013, 0x0006, 0x025D, 0x0001
-	goto EventScript_JP_0820620F
+	goto LilycoveCity_LilycoveMuseum_2F_EventScript_CheckCutePainting
 	.byte 0x02
-EventScript_JP_08206267: @ 0x08206267
+LilycoveCity_LilycoveMuseum_2F_EventScript_SetCutePainting: @ 0x08206267
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setmetatile 0x000E, 0x000A, 0x0260, 0x0001
 	setmetatile 0x000F, 0x000A, 0x0261, 0x0001
-	goto EventScript_JP_0820621E
+	goto LilycoveCity_LilycoveMuseum_2F_EventScript_CheckSmartPainting
 	.byte 0x02
-EventScript_JP_0820627F: @ 0x0820627F
+LilycoveCity_LilycoveMuseum_2F_EventScript_SetSmartPainting: @ 0x0820627F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setmetatile 0x0006, 0x000A, 0x025A, 0x0001
 	setmetatile 0x0007, 0x000A, 0x025B, 0x0001
-	goto EventScript_JP_0820622D
+	goto LilycoveCity_LilycoveMuseum_2F_EventScript_CheckToughPainting
 	.byte 0x02
-EventScript_JP_08206297: @ 0x08206297
+LilycoveCity_LilycoveMuseum_2F_EventScript_SetToughPainting: @ 0x08206297
 	setmetatile 0x0002, 0x0006, 0x0262, 0x0001
 	setmetatile 0x0003, 0x0006, 0x0263, 0x0001
 	end
 gMapScriptConditionTable_LilycoveCity_LilycoveMuseum_2F_OnFrame: @ 0x082062AA
 	@ conditional map script table
 	.2byte 0x4094, 0x0000
-	.4byte EventScript_JP_082062B4
+	.4byte LilycoveCity_LilycoveMuseum_2F_EventScript_ShowExhibitHall
 	.2byte 0
-EventScript_JP_082062B4: @ 0x082062B4
+LilycoveCity_LilycoveMuseum_2F_EventScript_ShowExhibitHall: @ 0x082062B4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	@ event command: applymovement
 	applymovement 0x0001, PetalburgCity_Ext_FacePlayer
 	@ event command: applymovement
-	applymovement 0x00FF, LilycoveCity_LilycoveMuseum_1F_Movement_WalkInPlaceFastestLeft
+	applymovement 0x00FF, LilycoveCity_LilycoveMuseum_2F_Movement_PlayerWalkInPlaceLeft
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_ThisIsExhibitHall
 	callstd 0x03
 	@ event command: applymovement
-	applymovement 0x0001, LilycoveCity_LilycoveMuseum_1F_Movement_FaceUp_Delay16
+	applymovement 0x0001, LilycoveCity_LilycoveMuseum_2F_Movement_FaceExhibitHall
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x00FF, LilycoveCity_LilycoveMuseum_1F_Movement_FaceUp_Delay16
+	applymovement 0x00FF, LilycoveCity_LilycoveMuseum_2F_Movement_FaceExhibitHall
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_ExplainExhibitHall
@@ -333,7 +333,7 @@ EventScript_JP_082062B4: @ 0x082062B4
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x00FF, LilycoveCity_LilycoveMuseum_1F_Movement_WalkInPlaceFastestLeft
+	applymovement 0x00FF, LilycoveCity_LilycoveMuseum_2F_Movement_PlayerWalkInPlaceLeft
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_PleaseObtainPaintingsForExhibit
@@ -341,40 +341,40 @@ EventScript_JP_082062B4: @ 0x082062B4
 	copyvar 0x4094, 0x0001
 	releaseall
 	end
-LilycoveCity_LilycoveMuseum_1F_Movement_WalkInPlaceFastestLeft: @ 0x0820630D
+LilycoveCity_LilycoveMuseum_2F_Movement_PlayerWalkInPlaceLeft: @ 0x0820630D
 	@ object movement sequence
 	walk_in_place_fastest_left
 	step_end
-LilycoveCity_LilycoveMuseum_1F_Movement_FaceUp_Delay16: @ 0x0820630F
+LilycoveCity_LilycoveMuseum_2F_Movement_FaceExhibitHall: @ 0x0820630F
 	@ object movement sequence
 	face_up
 	delay_16
 	step_end
-.globl EventScript_JP_08206312
-EventScript_JP_08206312: @ 0x08206312
+.globl LilycoveCity_LilycoveMuseum_2F_EventScript_Curator
+LilycoveCity_LilycoveMuseum_2F_EventScript_Curator: @ 0x08206312
 	lockall
 	checkflag 0x00EC
-	goto_if 0x01, EventScript_JP_082063CD
+	goto_if 0x01, LilycoveCity_LilycoveMuseum_2F_EventScript_ReceivedGlassOrnament
 	specialvar_ 0x8004, 0x0089
 	copyvar 0x8000, 0x8004
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08206366
+	goto_if 0x01, LilycoveCity_LilycoveMuseum_2F_EventScript_AddedPainting
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08206366
+	goto_if 0x01, LilycoveCity_LilycoveMuseum_2F_EventScript_AddedPainting
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08206366
+	goto_if 0x01, LilycoveCity_LilycoveMuseum_2F_EventScript_AddedPainting
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_08206366
+	goto_if 0x01, LilycoveCity_LilycoveMuseum_2F_EventScript_AddedPainting
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_0820636F
+	goto_if 0x01, LilycoveCity_LilycoveMuseum_2F_EventScript_ThankPlayer
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_WishToFillExhibit
 	callstd 0x02
 	end
-EventScript_JP_08206366: @ 0x08206366
+LilycoveCity_LilycoveMuseum_2F_EventScript_AddedPainting: @ 0x08206366
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_ThanksAddedNewPainting
 	callstd 0x02
 	end
-EventScript_JP_0820636F: @ 0x0820636F
+LilycoveCity_LilycoveMuseum_2F_EventScript_ThankPlayer: @ 0x0820636F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -384,12 +384,12 @@ EventScript_JP_0820636F: @ 0x0820636F
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_ItsYouPlayer
 	callstd 0x04
 	@ event command: applymovement
-	applymovement 0x0001, LilycoveCity_LilycoveMuseum_1F_Movement_FaceUp_Delay16
+	applymovement 0x0001, LilycoveCity_LilycoveMuseum_2F_Movement_FaceExhibitHall
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_PaintingsAttractedMoreGuests
 	callstd 0x04
-	goto EventScript_JP_08206396
+	goto LilycoveCity_LilycoveMuseum_2F_EventScript_GiveGlassOrnament
 	.byte 0x02
-EventScript_JP_08206396: @ 0x08206396
+LilycoveCity_LilycoveMuseum_2F_EventScript_GiveGlassOrnament: @ 0x08206396
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -399,107 +399,107 @@ EventScript_JP_08206396: @ 0x08206396
 	setorcopyvar 0x8000, 0x002C
 	callstd 0x07
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082063BD
+	goto_if 0x01, LilycoveCity_LilycoveMuseum_2F_EventScript_NoRoomForGlassOrnament
 	setflag 0x00EC
 	closemessage
 	releaseall
 	end
-EventScript_JP_082063BD: @ 0x082063BD
+LilycoveCity_LilycoveMuseum_2F_EventScript_NoRoomForGlassOrnament: @ 0x082063BD
 	call 0x082430FD
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_KeepThisForYou
 	callstd 0x04
 	closemessage
 	releaseall
 	end
-EventScript_JP_082063CD: @ 0x082063CD
+LilycoveCity_LilycoveMuseum_2F_EventScript_ReceivedGlassOrnament: @ 0x082063CD
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_HonorToHaveYouVisit
 	callstd 0x02
 	releaseall
 	end
-.globl EventScript_JP_082063D7
-EventScript_JP_082063D7: @ 0x082063D7
+.globl LilycoveCity_LilycoveMuseum_2F_EventScript_CutePainting
+LilycoveCity_LilycoveMuseum_2F_EventScript_CutePainting: @ 0x082063D7
 	lockall
 	checkflag 0x00A2
-	goto_if 0x01, EventScript_JP_0820646D
+	goto_if 0x01, LilycoveCity_LilycoveMuseum_2F_EventScript_ShowCutePainting
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_ItsPinkPictureFrame
 	callstd 0x03
 	end
-.globl EventScript_JP_082063EA
-EventScript_JP_082063EA: @ 0x082063EA
+.globl LilycoveCity_LilycoveMuseum_2F_EventScript_ToughPainting
+LilycoveCity_LilycoveMuseum_2F_EventScript_ToughPainting: @ 0x082063EA
 	lockall
 	checkflag 0x00A4
-	goto_if 0x01, EventScript_JP_08206489
+	goto_if 0x01, LilycoveCity_LilycoveMuseum_2F_EventScript_ShowToughPainting
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_ItsYellowPictureFrame
 	callstd 0x03
 	end
-.globl EventScript_JP_082063FD
-EventScript_JP_082063FD: @ 0x082063FD
+.globl LilycoveCity_LilycoveMuseum_2F_EventScript_CoolPainting
+LilycoveCity_LilycoveMuseum_2F_EventScript_CoolPainting: @ 0x082063FD
 	lockall
 	checkflag 0x00A0
-	goto_if 0x01, EventScript_JP_08206451
+	goto_if 0x01, LilycoveCity_LilycoveMuseum_2F_EventScript_ShowCoolPainting
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_ItsRedPictureFrame
 	callstd 0x03
 	end
-.globl EventScript_JP_08206410
-EventScript_JP_08206410: @ 0x08206410
+.globl LilycoveCity_LilycoveMuseum_2F_EventScript_BeautyPainting
+LilycoveCity_LilycoveMuseum_2F_EventScript_BeautyPainting: @ 0x08206410
 	lockall
 	checkflag 0x00A1
-	goto_if 0x01, EventScript_JP_0820645F
+	goto_if 0x01, LilycoveCity_LilycoveMuseum_2F_EventScript_ShowBeautyPainting
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_ItsBluePictureFrame
 	callstd 0x03
 	end
-.globl EventScript_JP_08206423
-EventScript_JP_08206423: @ 0x08206423
+.globl LilycoveCity_LilycoveMuseum_2F_EventScript_SmartPainting
+LilycoveCity_LilycoveMuseum_2F_EventScript_SmartPainting: @ 0x08206423
 	lockall
 	checkflag 0x00A3
-	goto_if 0x01, EventScript_JP_0820647B
+	goto_if 0x01, LilycoveCity_LilycoveMuseum_2F_EventScript_ShowSmartPainting
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_ItsGreenPictureFrame
 	callstd 0x03
 	end
-.globl EventScript_JP_08206436
-EventScript_JP_08206436: @ 0x08206436
+.globl LilycoveCity_LilycoveMuseum_2F_EventScript_Girl
+LilycoveCity_LilycoveMuseum_2F_EventScript_Girl: @ 0x08206436
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_NewPaintingsSurprisedMe
 	callstd 0x02
 	end
-.globl EventScript_JP_0820643F
-EventScript_JP_0820643F: @ 0x0820643F
+.globl LilycoveCity_LilycoveMuseum_2F_EventScript_ExpertM
+LilycoveCity_LilycoveMuseum_2F_EventScript_ExpertM: @ 0x0820643F
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_NewPaintingsRatherAmusing
 	callstd 0x02
 	end
-.globl EventScript_JP_08206448
-EventScript_JP_08206448: @ 0x08206448
+.globl LilycoveCity_LilycoveMuseum_2F_EventScript_RichBoy
+LilycoveCity_LilycoveMuseum_2F_EventScript_RichBoy: @ 0x08206448
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_ThesePaintingsOfYourPokemon
 	callstd 0x02
 	end
-EventScript_JP_08206451: @ 0x08206451
+LilycoveCity_LilycoveMuseum_2F_EventScript_ShowCoolPainting: @ 0x08206451
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_ItsPaintingOfPokemon
 	callstd 0x03
 	fadescreen 0x01
 	drawcontestwinner 0x09
 	releaseall
 	end
-EventScript_JP_0820645F: @ 0x0820645F
+LilycoveCity_LilycoveMuseum_2F_EventScript_ShowBeautyPainting: @ 0x0820645F
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_ItsPaintingOfPokemon
 	callstd 0x03
 	fadescreen 0x01
 	drawcontestwinner 0x0A
 	releaseall
 	end
-EventScript_JP_0820646D: @ 0x0820646D
+LilycoveCity_LilycoveMuseum_2F_EventScript_ShowCutePainting: @ 0x0820646D
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_ItsPaintingOfPokemon
 	callstd 0x03
 	fadescreen 0x01
 	drawcontestwinner 0x0B
 	releaseall
 	end
-EventScript_JP_0820647B: @ 0x0820647B
+LilycoveCity_LilycoveMuseum_2F_EventScript_ShowSmartPainting: @ 0x0820647B
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_ItsPaintingOfPokemon
 	callstd 0x03
 	fadescreen 0x01
 	drawcontestwinner 0x0C
 	releaseall
 	end
-EventScript_JP_08206489: @ 0x08206489
+LilycoveCity_LilycoveMuseum_2F_EventScript_ShowToughPainting: @ 0x08206489
 	loadword 0x00, LilycoveCity_LilycoveMuseum_2F_Text_ItsPaintingOfPokemon
 	callstd 0x03
 	fadescreen 0x01
