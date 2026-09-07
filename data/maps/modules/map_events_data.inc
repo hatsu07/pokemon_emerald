@@ -5601,7 +5601,7 @@ FortreeCity_House4_ObjectEvents: @ 0x08509704
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x1A, 0x00, 6, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, FortreeCity_House4_EventScript_BringsWorldCloserTogether, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x0D, 0x00, 1, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_082051AC, 0x0000
+	semantic_object_event 0x02, 0x0D, 0x00, 1, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, FortreeCity_House4_EventScript_Boy, 0x0000
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0xD3, 0x00, 2, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, FortreeCity_House4_EventScript_Wingull, 0x03A5
 FortreeCity_House4_WarpEvents: @ 0x0850974C

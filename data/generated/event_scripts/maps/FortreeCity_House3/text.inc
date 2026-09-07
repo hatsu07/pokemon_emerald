@@ -27,17 +27,17 @@ FortreeCity_House4_EventScript_BringsWorldCloserTogether: @ 0x082051A3
 	loadword 0x00, FortreeCity_House4_Text_BringsWorldCloserTogether
 	callstd 0x02
 	end
-.globl EventScript_JP_082051AC
-EventScript_JP_082051AC: @ 0x082051AC
+.globl FortreeCity_House4_EventScript_Boy
+FortreeCity_House4_EventScript_Boy: @ 0x082051AC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	checkflag 0x00DF
-	goto_if 0x01, EventScript_JP_08205228
+	goto_if 0x01, FortreeCity_House4_EventScript_ReceivedMentalHerb
 	checkflag 0x00E0
-	goto_if 0x01, EventScript_JP_082051FA
+	goto_if 0x01, FortreeCity_House4_EventScript_WingullReturned
 	checkflag 0x00DE
-	goto_if 0x01, EventScript_JP_082051E6
+	goto_if 0x01, FortreeCity_House4_EventScript_WingullOnErrand
 	loadword 0x00, FortreeCity_House4_Text_GoBirdPokemon
 	callstd 0x04
 	closemessage
@@ -51,7 +51,7 @@ EventScript_JP_082051AC: @ 0x082051AC
 	removeobject 0x0003
 	releaseall
 	end
-EventScript_JP_082051E6: @ 0x082051E6
+FortreeCity_House4_EventScript_WingullOnErrand: @ 0x082051E6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -62,7 +62,7 @@ EventScript_JP_082051E6: @ 0x082051E6
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_082051FA: @ 0x082051FA
+FortreeCity_House4_EventScript_WingullReturned: @ 0x082051FA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -79,7 +79,7 @@ EventScript_JP_082051FA: @ 0x082051FA
 	setflag 0x00DF
 	releaseall
 	end
-EventScript_JP_08205228: @ 0x08205228
+FortreeCity_House4_EventScript_ReceivedMentalHerb: @ 0x08205228
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
