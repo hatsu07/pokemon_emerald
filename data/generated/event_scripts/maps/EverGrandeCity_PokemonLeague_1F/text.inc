@@ -38,17 +38,17 @@ gMapScriptDispatch_EverGrandeCity_HallOfFame_OnFrame_OnWarpIntoMap: @ 0x08211287
 gMapScriptConditionTable_EverGrandeCity_HallOfFame_OnWarpIntoMap: @ 0x08211292
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_0821129C
+	.4byte EverGrandeCity_HallOfFame_EventScript_TurnPlayerNorth
 	.2byte 0
-EventScript_JP_0821129C: @ 0x0821129C
+EverGrandeCity_HallOfFame_EventScript_TurnPlayerNorth: @ 0x0821129C
 	turnobject 0x00FF, 0x02
 	end
 gMapScriptConditionTable_EverGrandeCity_HallOfFame_OnFrame: @ 0x082112A1
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_082112AB
+	.4byte EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame
 	.2byte 0
-EventScript_JP_082112AB: @ 0x082112AB
+EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame: @ 0x082112AB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -97,11 +97,11 @@ EventScript_JP_082112AB: @ 0x082112AB
 	call 0x0824285B
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08211344
+	goto_if 0x01, EverGrandeCity_HallOfFame_EventScript_GameClearMale
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08211350
+	goto_if 0x01, EverGrandeCity_HallOfFame_EventScript_GameClearFemale
 	end
-EventScript_JP_08211344: @ 0x08211344
+EverGrandeCity_HallOfFame_EventScript_GameClearMale: @ 0x08211344
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setrespawn 0x0001
@@ -111,7 +111,7 @@ EventScript_JP_08211344: @ 0x08211344
 	waitstate
 	releaseall
 	end
-EventScript_JP_08211350: @ 0x08211350
+EverGrandeCity_HallOfFame_EventScript_GameClearFemale: @ 0x08211350
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setrespawn 0x0002
