@@ -6833,7 +6833,7 @@ SootopolisCity_LotadAndSeedotHouse_MapEvents: @ 0x0850BCB0
 	semantic_map_events 2, 2, 0, 2, SootopolisCity_LotadAndSeedotHouse_ObjectEvents, SootopolisCity_LotadAndSeedotHouse_WarpEvents, 0, SootopolisCity_LotadAndSeedotHouse_BgEvents
 SootopolisCity_MysteryEventsHouse_1F_ObjectEvents: @ 0x0850BCC4
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x1D, 0x00, 6, 4, 0x00, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_0820FE31, 0x0000
+	semantic_object_event 0x01, 0x1D, 0x00, 6, 4, 0x00, 0x0A, 0, 0, 0x0000, 0x0000, SootopolisCity_MysteryEventsHouse_1F_EventScript_OldMan, 0x0000
 SootopolisCity_MysteryEventsHouse_1F_WarpEvents: @ 0x0850BCDC
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x0C, MAP_NUM_SOOTOPOLIS_CITY, MAP_GROUP_SOOTOPOLIS_CITY

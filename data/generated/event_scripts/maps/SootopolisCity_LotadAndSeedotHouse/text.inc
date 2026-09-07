@@ -163,41 +163,41 @@ SootopolisCity_LotadAndSeedotHouse_Text_BiggestLotadInHistory: @ 0x0820FD23
 gMapScriptDispatch_SootopolisCity_MysteryEventsHouse_1F_OnTransition_OnFrame: @ 0x0820FD60
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_0820FD6B
+	.4byte SootopolisCity_MysteryEventsHouse_1F_OnTransition
 	.byte 0x02
 	.4byte gMapScriptConditionTable_SootopolisCity_MysteryEventsHouse_1F_OnFrame
 	.byte 0
-EventScript_JP_0820FD6B: @ 0x0820FD6B
+SootopolisCity_MysteryEventsHouse_1F_OnTransition: @ 0x0820FD6B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0010
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_0820FD8A
+	call_if 0x01, SootopolisCity_MysteryEventsHouse_1F_EventScript_SetTrainerVisitingLayout
 	compare_var_to_value 0x40C0, 0x0000
-	call_if 0x05, EventScript_JP_0820FD9E
+	call_if 0x05, SootopolisCity_MysteryEventsHouse_1F_EventScript_MoveOldManToDoor
 	end
-EventScript_JP_0820FD8A: @ 0x0820FD8A
+SootopolisCity_MysteryEventsHouse_1F_EventScript_SetTrainerVisitingLayout: @ 0x0820FD8A
 	setvar 0x4001, 0x0001
 	setobjectxyperm 0x0001, 0x0003, 0x0002
 	setobjectmovementtype 0x0001, 0x08
 	setmaplayoutindex 0x01B9
 	return
-EventScript_JP_0820FD9E: @ 0x0820FD9E
+SootopolisCity_MysteryEventsHouse_1F_EventScript_MoveOldManToDoor: @ 0x0820FD9E
 	setobjectxyperm 0x0001, 0x0002, 0x0002
 	setobjectmovementtype 0x0001, 0x0A
 	return
 gMapScriptConditionTable_SootopolisCity_MysteryEventsHouse_1F_OnFrame: @ 0x0820FDAA
 	@ conditional map script table
 	.2byte 0x40C0, 0x0001
-	.4byte EventScript_JP_0820FDC4
+	.4byte SootopolisCity_MysteryEventsHouse_1F_EventScript_OldManCommentOnBattle
 	.2byte 0x40C0, 0x0002
-	.4byte EventScript_JP_0820FDC4
+	.4byte SootopolisCity_MysteryEventsHouse_1F_EventScript_OldManCommentOnBattle
 	.2byte 0x40C0, 0x0003
-	.4byte EventScript_JP_0820FDC4
+	.4byte SootopolisCity_MysteryEventsHouse_1F_EventScript_OldManCommentOnBattle
 	.2byte 0
-EventScript_JP_0820FDC4: @ 0x0820FDC4
+SootopolisCity_MysteryEventsHouse_1F_EventScript_OldManCommentOnBattle: @ 0x0820FDC4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -215,25 +215,25 @@ EventScript_JP_0820FDC4: @ 0x0820FDC4
 	@ event command: waitmovement
 	waitmovement 0x0000
 	compare_var_to_value 0x40C0, 0x0001
-	call_if 0x01, EventScript_JP_0820FE11
+	call_if 0x01, SootopolisCity_MysteryEventsHouse_1F_EventScript_BattleWonComment
 	compare_var_to_value 0x40C0, 0x0002
-	call_if 0x01, EventScript_JP_0820FE1A
+	call_if 0x01, SootopolisCity_MysteryEventsHouse_1F_EventScript_BattleLostComment
 	compare_var_to_value 0x40C0, 0x0003
-	call_if 0x01, EventScript_JP_0820FE23
+	call_if 0x01, SootopolisCity_MysteryEventsHouse_1F_EventScript_BattleTiedComment
 	@ event command: special
 	special LoadPlayerParty
 	setvar 0x40C0, 0x0000
 	releaseall
 	end
-EventScript_JP_0820FE11: @ 0x0820FE11
+SootopolisCity_MysteryEventsHouse_1F_EventScript_BattleWonComment: @ 0x0820FE11
 	loadword 0x00, SootopolisCity_MysteryEventsHouse_1F_Text_ThatWasSuperlative_Copy_Rom_2100DA
 	callstd 0x04
 	return
-EventScript_JP_0820FE1A: @ 0x0820FE1A
+SootopolisCity_MysteryEventsHouse_1F_EventScript_BattleLostComment: @ 0x0820FE1A
 	loadword 0x00, SootopolisCity_MysteryEventsHouse_1F_Text_TooBadForYou_Copy_Rom_210105
 	callstd 0x04
 	return
-EventScript_JP_0820FE23: @ 0x0820FE23
+SootopolisCity_MysteryEventsHouse_1F_EventScript_BattleTiedComment: @ 0x0820FE23
 	loadword 0x00, SootopolisCity_MysteryEventsHouse_1F_Text_BrilliantStandoff_Copy_Rom_2100AA
 	callstd 0x04
 	return
@@ -246,8 +246,8 @@ SootopolisCity_LotadAndSeedotHouse_Movement_WalkRight_WalkInPlaceFastestDown: @ 
 	walk_right
 	walk_in_place_fastest_down
 	step_end
-.globl EventScript_JP_0820FE31
-EventScript_JP_0820FE31: @ 0x0820FE31
+.globl SootopolisCity_MysteryEventsHouse_1F_EventScript_OldMan
+SootopolisCity_MysteryEventsHouse_1F_EventScript_OldMan: @ 0x0820FE31
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -256,19 +256,19 @@ EventScript_JP_0820FE31: @ 0x0820FE31
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0820FE5B
+	goto_if 0x01, SootopolisCity_MysteryEventsHouse_1F_EventScript_InvalidVisitingTrainer
 	compare_var_to_value 0x4001, 0x0001
-	goto_if 0x01, EventScript_JP_0820FE65
+	goto_if 0x01, SootopolisCity_MysteryEventsHouse_1F_EventScript_TrainerVisiting
 	loadword 0x00, SootopolisCity_MysteryEventsHouse_1F_Text_OnlyAmusementWatchingBattles_Copy_Rom_20FF53
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820FE5B: @ 0x0820FE5B
+SootopolisCity_MysteryEventsHouse_1F_EventScript_InvalidVisitingTrainer: @ 0x0820FE5B
 	loadword 0x00, SootopolisCity_MysteryEventsHouse_1F_Text_OnlyAmusementWatchingBattles_Copy_Rom_20FF53
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820FE65: @ 0x0820FE65
+SootopolisCity_MysteryEventsHouse_1F_EventScript_TrainerVisiting: @ 0x0820FE65
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -278,19 +278,19 @@ EventScript_JP_0820FE65: @ 0x0820FE65
 	loadword 0x00, SootopolisCity_MysteryEventsHouse_1F_Text_ChallengeVisitingTrainer_Copy_Rom_20FFC6
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820FEEF
-	call EventScript_JP_0820FEFC
+	goto_if 0x01, SootopolisCity_MysteryEventsHouse_1F_EventScript_DeclineBattle
+	call SootopolisCity_MysteryEventsHouse_1F_EventScript_ChooseParty
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820FEEF
+	goto_if 0x01, SootopolisCity_MysteryEventsHouse_1F_EventScript_DeclineBattle
 	loadword 0x00, SootopolisCity_MysteryEventsHouse_1F_Text_SaveProgressBeforeBattle_Copy_Rom_21005E
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820FEEF
+	goto_if 0x01, SootopolisCity_MysteryEventsHouse_1F_EventScript_DeclineBattle
 	@ event command: special
 	special LoadPlayerParty
 	call 0x082423E9
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820FEEF
+	goto_if 0x01, SootopolisCity_MysteryEventsHouse_1F_EventScript_DeclineBattle
 	@ event command: special
 	special SavePlayerParty
 	@ event command: special
@@ -299,15 +299,15 @@ EventScript_JP_0820FE65: @ 0x0820FE65
 	callstd 0x04
 	closemessage
 	compare_var_to_value 0x800C, 0x0002
-	call_if 0x01, EventScript_JP_0820FF0B
+	call_if 0x01, SootopolisCity_MysteryEventsHouse_1F_EventScript_EnterBasementNorth
 	compare_var_to_value 0x800C, 0x0004
-	call_if 0x01, EventScript_JP_0820FF1D
+	call_if 0x01, SootopolisCity_MysteryEventsHouse_1F_EventScript_EnterBasementEast
 	compare_var_to_value 0x800C, 0x0003
-	call_if 0x01, EventScript_JP_0820FF2F
+	call_if 0x01, SootopolisCity_MysteryEventsHouse_1F_EventScript_EnterBasementWest
 	@ event command: warp
 	warp MAP_ID_SOOTOPOLIS_CITY_MYSTERY_EVENTS_HOUSE_B1F, 0xFF, 0x0003, 0x0001
 	.byte 0x27, 0x6C, 0x02
-EventScript_JP_0820FEEF: @ 0x0820FEEF
+SootopolisCity_MysteryEventsHouse_1F_EventScript_DeclineBattle: @ 0x0820FEEF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -316,7 +316,7 @@ EventScript_JP_0820FEEF: @ 0x0820FEEF
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820FEFC: @ 0x0820FEFC
+SootopolisCity_MysteryEventsHouse_1F_EventScript_ChooseParty: @ 0x0820FEFC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, SootopolisCity_MysteryEventsHouse_1F_Text_KeepItTo3On3_Copy_Rom_21001A
@@ -326,7 +326,7 @@ EventScript_JP_0820FEFC: @ 0x0820FEFC
 	special ChooseHalfPartyForBattle
 	waitstate
 	return
-EventScript_JP_0820FF0B: @ 0x0820FF0B
+SootopolisCity_MysteryEventsHouse_1F_EventScript_EnterBasementNorth: @ 0x0820FF0B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -336,7 +336,7 @@ EventScript_JP_0820FF0B: @ 0x0820FF0B
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_0820FF1D: @ 0x0820FF1D
+SootopolisCity_MysteryEventsHouse_1F_EventScript_EnterBasementEast: @ 0x0820FF1D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -346,7 +346,7 @@ EventScript_JP_0820FF1D: @ 0x0820FF1D
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_0820FF2F: @ 0x0820FF2F
+SootopolisCity_MysteryEventsHouse_1F_EventScript_EnterBasementWest: @ 0x0820FF2F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
