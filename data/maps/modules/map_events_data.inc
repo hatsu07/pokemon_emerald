@@ -4392,23 +4392,23 @@ PetalburgCity_WallysHouse_MapEvents: @ 0x085074E0
 	semantic_map_events 2, 2, 0, 0, PetalburgCity_WallysHouse_ObjectEvents, PetalburgCity_WallysHouse_WarpEvents, 0, 0
 PetalburgCity_Gym_ObjectEvents: @ 0x085074F4
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x81, 0x00, 4, 2, 0x00, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F8688, 0x0304
+	semantic_object_event 0x01, 0x81, 0x00, 4, 2, 0x00, 0x08, 0, 0, 0x0000, 0x0000, PetalburgCity_Gym_EventScript_Norman, 0x0304
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x22, 0x00, 4, 94, 0x03, 0x08, 0, 0, 0x0001, 0x0000, EventScript_JP_081F9141, 0x0000
+	semantic_object_event 0x02, 0x22, 0x00, 4, 94, 0x03, 0x08, 0, 0, 0x0001, 0x0000, PetalburgCity_Gym_EventScript_Mary, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x21, 0x00, 4, 81, 0x03, 0x08, 0, 0, 0x0001, 0x0000, EventScript_JP_081F9051, 0x0000
+	semantic_object_event 0x03, 0x21, 0x00, 4, 81, 0x03, 0x08, 0, 0, 0x0001, 0x0000, PetalburgCity_Gym_EventScript_Randall, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x21, 0x00, 4, 42, 0x03, 0x08, 0, 0, 0x0001, 0x0000, EventScript_JP_081F908D, 0x0000
+	semantic_object_event 0x04, 0x21, 0x00, 4, 42, 0x03, 0x08, 0, 0, 0x0001, 0x0000, PetalburgCity_Gym_EventScript_Parker, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x22, 0x00, 4, 55, 0x03, 0x08, 0, 0, 0x0001, 0x0000, EventScript_JP_081F917D, 0x0000
+	semantic_object_event 0x05, 0x22, 0x00, 4, 55, 0x03, 0x08, 0, 0, 0x0001, 0x0000, PetalburgCity_Gym_EventScript_Alexia, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x21, 0x00, 4, 68, 0x03, 0x08, 0, 0, 0x0001, 0x0000, EventScript_JP_081F90C9, 0x0000
+	semantic_object_event 0x06, 0x21, 0x00, 4, 68, 0x03, 0x08, 0, 0, 0x0001, 0x0000, PetalburgCity_Gym_EventScript_George, 0x0000
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x22, 0x00, 4, 16, 0x03, 0x08, 0, 0, 0x0001, 0x0000, EventScript_JP_081F91B9, 0x0000
+	semantic_object_event 0x07, 0x22, 0x00, 4, 16, 0x03, 0x08, 0, 0, 0x0001, 0x0000, PetalburgCity_Gym_EventScript_Jody, 0x0000
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0x21, 0x00, 4, 29, 0x03, 0x08, 0, 0, 0x0001, 0x0000, EventScript_JP_081F9105, 0x0000
+	semantic_object_event 0x08, 0x21, 0x00, 4, 29, 0x03, 0x08, 0, 0, 0x0001, 0x0000, PetalburgCity_Gym_EventScript_Berke, 0x0000
 	@ ObjectEventTemplate 8
-	semantic_object_event 0x09, 0x17, 0x00, 3, 109, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F93E6, 0x030D
+	semantic_object_event 0x09, 0x17, 0x00, 3, 109, 0x03, 0x08, 0, 0, 0x0000, 0x0000, PetalburgCity_Gym_EventScript_GymGuide, 0x030D
 	@ ObjectEventTemplate 9
 	semantic_object_event 0x0A, 0x87, 0x00, 4, 111, 0x03, 0x07, 0, 0, 0x0000, 0x0000, 0, 0x0362
 	@ ObjectEventTemplate 10
@@ -4492,33 +4492,33 @@ PetalburgCity_Gym_WarpEvents: @ 0x085075FC
 	semantic_warp_event 6, 7, 0x03, 0x21, MAP_NUM_PETALBURG_CITY_GYM, MAP_GROUP_PETALBURG_CITY_GYM
 PetalburgCity_Gym_BgEvents: @ 0x0850772C
 	@ BgEvent 0
-	semantic_bg_script_event 1, 105, 0x03, 0x00, EventScript_JP_081F8DCE
+	semantic_bg_script_event 1, 105, 0x03, 0x00, PetalburgCity_Gym_EventScript_SpeedRoomDoor
 	@ BgEvent 1
-	semantic_bg_script_event 7, 105, 0x03, 0x00, EventScript_JP_081F8E1E
+	semantic_bg_script_event 7, 105, 0x03, 0x00, PetalburgCity_Gym_EventScript_AccuracyRoomDoor
 	@ BgEvent 2
-	semantic_bg_script_event 1, 79, 0x03, 0x00, EventScript_JP_081F8E53
+	semantic_bg_script_event 1, 79, 0x03, 0x00, PetalburgCity_Gym_EventScript_ConfusionRoomDoor
 	@ BgEvent 3
-	semantic_bg_script_event 7, 79, 0x03, 0x00, EventScript_JP_081F8E86
+	semantic_bg_script_event 7, 79, 0x03, 0x00, PetalburgCity_Gym_EventScript_LeftDefenseRoomDoor
 	@ BgEvent 4
-	semantic_bg_script_event 1, 92, 0x03, 0x00, EventScript_JP_081F8EB9
+	semantic_bg_script_event 1, 92, 0x03, 0x00, PetalburgCity_Gym_EventScript_RightDefenseRoomDoor
 	@ BgEvent 5
-	semantic_bg_script_event 7, 92, 0x03, 0x00, EventScript_JP_081F8EEC
+	semantic_bg_script_event 7, 92, 0x03, 0x00, PetalburgCity_Gym_EventScript_RecoveryRoomDoor
 	@ BgEvent 6
-	semantic_bg_script_event 7, 40, 0x03, 0x00, EventScript_JP_081F8F1F
+	semantic_bg_script_event 7, 40, 0x03, 0x00, PetalburgCity_Gym_EventScript_LeftStrengthRoomDoor
 	@ BgEvent 7
-	semantic_bg_script_event 1, 53, 0x03, 0x00, EventScript_JP_081F8F52
+	semantic_bg_script_event 1, 53, 0x03, 0x00, PetalburgCity_Gym_EventScript_RightStrengthRoomDoor
 	@ BgEvent 8
-	semantic_bg_script_event 7, 53, 0x03, 0x00, EventScript_JP_081F8F85
+	semantic_bg_script_event 7, 53, 0x03, 0x00, PetalburgCity_Gym_EventScript_LeftOHKORoomDoor
 	@ BgEvent 9
-	semantic_bg_script_event 1, 66, 0x03, 0x00, EventScript_JP_081F8FB8
+	semantic_bg_script_event 1, 66, 0x03, 0x00, PetalburgCity_Gym_EventScript_RightOHKORoomDoor
 	@ BgEvent 10
-	semantic_bg_script_event 7, 14, 0x03, 0x00, EventScript_JP_081F8FEB
+	semantic_bg_script_event 7, 14, 0x03, 0x00, PetalburgCity_Gym_EventScript_LeftGymLeadersRoomDoor
 	@ BgEvent 11
-	semantic_bg_script_event 1, 27, 0x03, 0x00, EventScript_JP_081F901E
+	semantic_bg_script_event 1, 27, 0x03, 0x00, PetalburgCity_Gym_EventScript_RightGymLeadersRoomDoor
 	@ BgEvent 12
-	semantic_bg_script_event 1, 110, 0x03, 0x01, EventScript_JP_081F9405
+	semantic_bg_script_event 1, 110, 0x03, 0x01, PetalburgCity_Gym_EventScript_LeftGymStatue
 	@ BgEvent 13
-	semantic_bg_script_event 7, 110, 0x03, 0x01, EventScript_JP_081F9415
+	semantic_bg_script_event 7, 110, 0x03, 0x01, PetalburgCity_Gym_EventScript_RightGymStatue
 PetalburgCity_Gym_MapEvents: @ 0x085077D4
 	@ struct MapEvents
 	semantic_map_events 11, 38, 0, 14, PetalburgCity_Gym_ObjectEvents, PetalburgCity_Gym_WarpEvents, 0, PetalburgCity_Gym_BgEvents

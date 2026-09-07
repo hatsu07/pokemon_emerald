@@ -5093,89 +5093,89 @@ EventText_JP_081F849F: @ 0x081F849F
 gMapScriptDispatch_PetalburgCity_Gym_OnLoad_OnTransition_OnWarpIntoMap_OnFrame: @ 0x081F8520
 	@ map script dispatch table
 	.byte 0x01
-	.4byte EventScript_JP_081F8535
+	.4byte PetalburgCity_Gym_OnLoad
 	.byte 0x03
-	.4byte EventScript_JP_081F85C4
+	.4byte PetalburgCity_Gym_OnTransition
 	.byte 0x04
 	.4byte gMapScriptConditionTable_PetalburgCity_Gym_OnWarpIntoMap
 	.byte 0x02
 	.4byte gMapScriptConditionTable_PetalburgCity_Gym_OnFrame
 	.byte 0
-EventScript_JP_081F8535: @ 0x081F8535
+PetalburgCity_Gym_OnLoad: @ 0x081F8535
 	compare_var_to_value 0x4085, 0x0006
-	goto_if 0x01, EventScript_JP_081F854C
+	goto_if 0x01, PetalburgCity_Gym_EventScript_OpenUnlockedDoors
 	compare_var_to_value 0x4085, 0x0007
-	call_if 0x04, EventScript_JP_081F8596
+	call_if 0x04, PetalburgCity_Gym_EventScript_UnlockAllDoors
 	end
-EventScript_JP_081F854C: @ 0x081F854C
+PetalburgCity_Gym_EventScript_OpenUnlockedDoors: @ 0x081F854C
 	setvar 0x8005, 0x0001
-	call EventScript_JP_081F91F5
+	call PetalburgCity_Gym_EventScript_OpenGymEntranceDoors
 	checktrainerflag 0x0047
-	call_if 0x01, EventScript_JP_081F9216
+	call_if 0x01, PetalburgCity_Gym_EventScript_OpenSpeedRoomDoors
 	checktrainerflag 0x0059
-	call_if 0x01, EventScript_JP_081F9237
+	call_if 0x01, PetalburgCity_Gym_EventScript_OpenAccuracyRoomDoors
 	checktrainerflag 0x0048
-	call_if 0x01, EventScript_JP_081F9258
+	call_if 0x01, PetalburgCity_Gym_EventScript_OpenConfusionRoomDoors
 	checktrainerflag 0x005A
-	call_if 0x01, EventScript_JP_081F9279
+	call_if 0x01, PetalburgCity_Gym_EventScript_OpenDefenseRoomDoors
 	checktrainerflag 0x0049
-	call_if 0x01, EventScript_JP_081F929A
+	call_if 0x01, PetalburgCity_Gym_EventScript_OpenRecoveryRoomDoors
 	checktrainerflag 0x005B
-	call_if 0x01, EventScript_JP_081F92BB
+	call_if 0x01, PetalburgCity_Gym_EventScript_OpenStrengthRoomDoors
 	checktrainerflag 0x004A
-	call_if 0x01, EventScript_JP_081F92DC
+	call_if 0x01, PetalburgCity_Gym_EventScript_OpenOHKORoomDoors
 	end
-EventScript_JP_081F8596: @ 0x081F8596
+PetalburgCity_Gym_EventScript_UnlockAllDoors: @ 0x081F8596
 	setvar 0x8005, 0x0001
-	call EventScript_JP_081F91F5
-	call EventScript_JP_081F9216
-	call EventScript_JP_081F9237
-	call EventScript_JP_081F9258
-	call EventScript_JP_081F9279
-	call EventScript_JP_081F929A
-	call EventScript_JP_081F92BB
-	call EventScript_JP_081F92DC
+	call PetalburgCity_Gym_EventScript_OpenGymEntranceDoors
+	call PetalburgCity_Gym_EventScript_OpenSpeedRoomDoors
+	call PetalburgCity_Gym_EventScript_OpenAccuracyRoomDoors
+	call PetalburgCity_Gym_EventScript_OpenConfusionRoomDoors
+	call PetalburgCity_Gym_EventScript_OpenDefenseRoomDoors
+	call PetalburgCity_Gym_EventScript_OpenRecoveryRoomDoors
+	call PetalburgCity_Gym_EventScript_OpenStrengthRoomDoors
+	call PetalburgCity_Gym_EventScript_OpenOHKORoomDoors
 	return
-EventScript_JP_081F85C4: @ 0x081F85C4
+PetalburgCity_Gym_OnTransition: @ 0x081F85C4
 	compare_var_to_value 0x4085, 0x0001
-	call_if 0x01, EventScript_JP_081F85E4
+	call_if 0x01, PetalburgCity_Gym_EventScript_MoveWallyToEntrance
 	compare_var_to_value 0x4085, 0x0006
-	call_if 0x00, EventScript_JP_081F85EC
+	call_if 0x00, PetalburgCity_Gym_EventScript_MoveNormanToEntrance
 	checkflag 0x0864
-	call_if 0x01, EventScript_JP_081F85F4
+	call_if 0x01, PetalburgCity_Gym_EventScript_CheckNormanForRematch
 	end
-EventScript_JP_081F85E4: @ 0x081F85E4
+PetalburgCity_Gym_EventScript_MoveWallyToEntrance: @ 0x081F85E4
 	setobjectxyperm 0x000A, 0x0005, 0x006C
 	return
-EventScript_JP_081F85EC: @ 0x081F85EC
+PetalburgCity_Gym_EventScript_MoveNormanToEntrance: @ 0x081F85EC
 	setobjectxyperm 0x0001, 0x0004, 0x006B
 	return
-EventScript_JP_081F85F4: @ 0x081F85F4
+PetalburgCity_Gym_EventScript_CheckNormanForRematch: @ 0x081F85F4
 	setorcopyvar 0x8015, 0x010D
 	specialvar_ 0x800D, 0x003A
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F861C
+	goto_if 0x01, PetalburgCity_Gym_EventScript_DontMoveNormanToFront
 	compare_var_to_value 0x4085, 0x0008
-	goto_if 0x01, EventScript_JP_081F861C
+	goto_if 0x01, PetalburgCity_Gym_EventScript_DontMoveNormanToFront
 	setobjectxyperm 0x0001, 0x0004, 0x006B
 	return
-EventScript_JP_081F861C: @ 0x081F861C
+PetalburgCity_Gym_EventScript_DontMoveNormanToFront: @ 0x081F861C
 	setvar 0x4085, 0x0008
 	end
 gMapScriptConditionTable_PetalburgCity_Gym_OnWarpIntoMap: @ 0x081F8622
 	@ conditional map script table
 	.2byte 0x4085, 0x0001
-	.4byte EventScript_JP_081F862C
+	.4byte PetalburgCity_Gym_EventScript_TurnPlayerNorth
 	.2byte 0
-EventScript_JP_081F862C: @ 0x081F862C
+PetalburgCity_Gym_EventScript_TurnPlayerNorth: @ 0x081F862C
 	turnobject 0x00FF, 0x02
 	end
 gMapScriptConditionTable_PetalburgCity_Gym_OnFrame: @ 0x081F8631
 	@ conditional map script table
 	.2byte 0x4085, 0x0001
-	.4byte EventScript_JP_081F863B
+	.4byte PetalburgCity_Gym_EventScript_ReturnFromWallyTutorial
 	.2byte 0
-EventScript_JP_081F863B: @ 0x081F863B
+PetalburgCity_Gym_EventScript_ReturnFromWallyTutorial: @ 0x081F863B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -5187,7 +5187,7 @@ EventScript_JP_081F863B: @ 0x081F863B
 	@ event command: applymovement
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterDown
 	@ event command: applymovement
-	applymovement 0x000A, LittlerootTown_MaysHouse_2F_Movement_WalkDownX3_Delay16
+	applymovement 0x000A, PetalburgCity_Gym_Movement_WallyExitGym
 	@ event command: waitmovement
 	waitmovement 0x0000
 	playse 0x0009
@@ -5204,83 +5204,83 @@ EventScript_JP_081F863B: @ 0x081F863B
 	setvar 0x4085, 0x0002
 	releaseall
 	end
-LittlerootTown_MaysHouse_2F_Movement_WalkDownX3_Delay16: @ 0x081F8683
+PetalburgCity_Gym_Movement_WallyExitGym: @ 0x081F8683
 	@ object movement sequence
 	walk_down
 	walk_down
 	walk_down
 	delay_16
 	step_end
-.globl EventScript_JP_081F8688
-EventScript_JP_081F8688: @ 0x081F8688
+.globl PetalburgCity_Gym_EventScript_Norman
+PetalburgCity_Gym_EventScript_Norman: @ 0x081F8688
 	lock
 	faceplayer
 	copyvar 0x8000, 0x4085
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081F89E1
+	goto_if 0x01, PetalburgCity_Gym_EventScript_NormanNoBadges
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_081F89EB
+	goto_if 0x01, PetalburgCity_Gym_EventScript_NormanOneBadge
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_081F89F5
+	goto_if 0x01, PetalburgCity_Gym_EventScript_NormanTwoBadges
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_081F89FF
+	goto_if 0x01, PetalburgCity_Gym_EventScript_NormanThreeBadges
 	compare_var_to_value 0x8000, 0x0006
-	goto_if 0x01, EventScript_JP_081F8AD2
+	goto_if 0x01, PetalburgCity_Gym_EventScript_NormanBattle
 	compare_var_to_value 0x8000, 0x0007
-	goto_if 0x01, EventScript_JP_081F8A17
+	goto_if 0x01, PetalburgCity_Gym_EventScript_NormanPostBattle
 	compare_var_to_value 0x8000, 0x0008
-	goto_if 0x01, EventScript_JP_081F8A4A
+	goto_if 0x01, PetalburgCity_Gym_EventScript_NormanRematch
 	loadword 0x00, EventText_JP_081F9439
 	callstd 0x04
 	closemessage
 	copyvar 0x8000, 0x800C
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081F8717
+	goto_if 0x01, PetalburgCity_Gym_EventScript_BeginWallyTutorialSouth
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081F8722
+	goto_if 0x01, PetalburgCity_Gym_EventScript_BeginWallyTutorialNorth
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_081F872D
+	goto_if 0x01, PetalburgCity_Gym_EventScript_BeginWallyTutorialWest
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_081F8738
+	goto_if 0x01, PetalburgCity_Gym_EventScript_BeginWallyTutorialEast
 	end
-EventScript_JP_081F8717: @ 0x081F8717
+PetalburgCity_Gym_EventScript_BeginWallyTutorialSouth: @ 0x081F8717
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8008, 0x0000
-	goto EventScript_JP_081F8743
+	goto PetalburgCity_Gym_EventScript_BeginWallyTutorial
 	.byte 0x02
-EventScript_JP_081F8722: @ 0x081F8722
+PetalburgCity_Gym_EventScript_BeginWallyTutorialNorth: @ 0x081F8722
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8008, 0x0001
-	goto EventScript_JP_081F8743
+	goto PetalburgCity_Gym_EventScript_BeginWallyTutorial
 	.byte 0x02
-EventScript_JP_081F872D: @ 0x081F872D
+PetalburgCity_Gym_EventScript_BeginWallyTutorialWest: @ 0x081F872D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8008, 0x0002
-	goto EventScript_JP_081F8743
+	goto PetalburgCity_Gym_EventScript_BeginWallyTutorial
 	.byte 0x02
-EventScript_JP_081F8738: @ 0x081F8738
+PetalburgCity_Gym_EventScript_BeginWallyTutorialEast: @ 0x081F8738
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8008, 0x0003
-	goto EventScript_JP_081F8743
+	goto PetalburgCity_Gym_EventScript_BeginWallyTutorial
 	.byte 0x02
-EventScript_JP_081F8743: @ 0x081F8743
+PetalburgCity_Gym_EventScript_BeginWallyTutorial: @ 0x081F8743
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: addobject
 	addobject 0x000A
 	playse 0x0008
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_081F88C8
+	call_if 0x01, PetalburgCity_Gym_EventScript_WallyArriveSouth
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_081F88DA
+	call_if 0x01, PetalburgCity_Gym_EventScript_WallyArriveNorth
 	compare_var_to_value 0x8008, 0x0002
-	call_if 0x01, EventScript_JP_081F88F6
+	call_if 0x01, PetalburgCity_Gym_EventScript_WallyArriveWestEast
 	compare_var_to_value 0x8008, 0x0003
-	call_if 0x01, EventScript_JP_081F88F6
+	call_if 0x01, PetalburgCity_Gym_EventScript_WallyArriveWestEast
 	loadword 0x00, EventText_JP_081F94BD
 	callstd 0x04
 	loadword 0x00, EventText_JP_081F94D9
@@ -5290,23 +5290,23 @@ EventScript_JP_081F8743: @ 0x081F8743
 	loadword 0x00, EventText_JP_081F9572
 	callstd 0x04
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_081F895E
+	call_if 0x01, PetalburgCity_Gym_EventScript_NormanAddressPlayerSouth
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_081F8969
+	call_if 0x01, PetalburgCity_Gym_EventScript_NormanAddressPlayerNorth
 	compare_var_to_value 0x8008, 0x0002
-	call_if 0x01, EventScript_JP_081F897B
+	call_if 0x01, PetalburgCity_Gym_EventScript_NormanAddressPlayerWest
 	compare_var_to_value 0x8008, 0x0003
-	call_if 0x01, EventScript_JP_081F898D
+	call_if 0x01, PetalburgCity_Gym_EventScript_NormanAddressPlayerEast
 	loadword 0x00, EventText_JP_081F957F
 	callstd 0x04
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_081F899F
+	call_if 0x01, PetalburgCity_Gym_EventScript_NormanAddressWallySouth
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_081F89AA
+	call_if 0x01, PetalburgCity_Gym_EventScript_NormanAddressWallyNorth
 	compare_var_to_value 0x8008, 0x0002
-	call_if 0x01, EventScript_JP_081F89B5
+	call_if 0x01, PetalburgCity_Gym_EventScript_NormanAddressWallyWest
 	compare_var_to_value 0x8008, 0x0003
-	call_if 0x01, EventScript_JP_081F89C0
+	call_if 0x01, PetalburgCity_Gym_EventScript_NormanAddressWallyEast
 	loadword 0x00, EventText_JP_081F95B6
 	callstd 0x04
 	loadword 0x00, EventText_JP_081F95E4
@@ -5314,34 +5314,34 @@ EventScript_JP_081F8743: @ 0x081F8743
 	loadword 0x00, EventText_JP_081F9630
 	callstd 0x04
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_081F8A09
+	call_if 0x01, PetalburgCity_Gym_EventScript_NormanFaceDoorSouth
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_081F8A0A
+	call_if 0x01, PetalburgCity_Gym_EventScript_NormanFaceDoorNorth
 	compare_var_to_value 0x8008, 0x0002
-	call_if 0x01, EventScript_JP_081F8A15
+	call_if 0x01, PetalburgCity_Gym_EventScript_NormanFaceDoorWest
 	compare_var_to_value 0x8008, 0x0003
-	call_if 0x01, EventScript_JP_081F8A16
+	call_if 0x01, PetalburgCity_Gym_EventScript_NormanFaceDoorEast
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_081F89CB
+	call_if 0x01, PetalburgCity_Gym_EventScript_WallyFacePlayer
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_081F89D6
+	call_if 0x01, PetalburgCity_Gym_EventScript_WallyFaceDown
 	compare_var_to_value 0x8008, 0x0002
-	call_if 0x01, EventScript_JP_081F89CB
+	call_if 0x01, PetalburgCity_Gym_EventScript_WallyFacePlayer
 	compare_var_to_value 0x8008, 0x0003
-	call_if 0x01, EventScript_JP_081F89CB
+	call_if 0x01, PetalburgCity_Gym_EventScript_WallyFacePlayer
 	loadword 0x00, EventText_JP_081F9640
 	callstd 0x04
 	closemessage
 	setflag 0x4001
 	playbgm 0x01A4, 0x00
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_081F890F
+	call_if 0x01, PetalburgCity_Gym_EventScript_ExitGymWithWallySouth
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_081F8928
+	call_if 0x01, PetalburgCity_Gym_EventScript_ExitGymWithWallyNorth
 	compare_var_to_value 0x8008, 0x0002
-	call_if 0x01, EventScript_JP_081F893A
+	call_if 0x01, PetalburgCity_Gym_EventScript_ExitGymWithWallyWest
 	compare_var_to_value 0x8008, 0x0003
-	call_if 0x01, EventScript_JP_081F894C
+	call_if 0x01, PetalburgCity_Gym_EventScript_ExitGymWithWallyEast
 	@ event command: removeobject
 	removeobject 0x000A
 	setflag 0x02D8
@@ -5355,21 +5355,21 @@ EventScript_JP_081F8743: @ 0x081F8743
 	@ event command: warp
 	warp MAP_ID_PETALBURG_CITY, 0xFF, 0x000F, 0x0008
 	.byte 0x27, 0x6C, 0x02
-EventScript_JP_081F88C8: @ 0x081F88C8
+PetalburgCity_Gym_EventScript_WallyArriveSouth: @ 0x081F88C8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
 	applymovement 0x0001, PetalburgCity_Ext_WalkInPlaceFasterDown
 	@ event command: applymovement
-	applymovement 0x000A, LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkUp_Delay16_Delay8_WalkUpX2
+	applymovement 0x000A, PetalburgCity_Gym_Movement_WallyArrive
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F88DA: @ 0x081F88DA
+PetalburgCity_Gym_EventScript_WallyArriveNorth: @ 0x081F88DA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x000A, LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkUp_Delay16_Delay8_WalkUp_WalkRight_WalkUpX2_WalkInPlaceFastestLeft
+	applymovement 0x000A, PetalburgCity_Gym_Movement_WallyArriveNorth
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -5379,7 +5379,7 @@ EventScript_JP_081F88DA: @ 0x081F88DA
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F88F6: @ 0x081F88F6
+PetalburgCity_Gym_EventScript_WallyArriveWestEast: @ 0x081F88F6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -5387,53 +5387,53 @@ EventScript_JP_081F88F6: @ 0x081F88F6
 	@ event command: applymovement
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterDown
 	@ event command: applymovement
-	applymovement 0x000A, LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkUp_Delay16_Delay8_WalkUpX2
+	applymovement 0x000A, PetalburgCity_Gym_Movement_WallyArrive
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F890F: @ 0x081F890F
+PetalburgCity_Gym_EventScript_ExitGymWithWallySouth: @ 0x081F890F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
 	applymovement 0x0001, PetalburgCity_Ext_WalkInPlaceFasterDown
 	@ event command: applymovement
-	applymovement 0x000A, LittlerootTown_MaysHouse_2F_Movement_WalkDownX3_WalkInPlaceFastestUp_Delay16_WalkInPlaceDown
+	applymovement 0x000A, PetalburgCity_Gym_Movement_WallyExitSouthWest
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_Delay16X2_WalkRight_WalkDownX5_Delay8
+	applymovement 0x00FF, PetalburgCity_Gym_Movement_PlayerExitWithWallySouth
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F8928: @ 0x081F8928
+PetalburgCity_Gym_EventScript_ExitGymWithWallyNorth: @ 0x081F8928
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x000A, LittlerootTown_MaysHouse_2F_Movement_WalkDownX4_WalkInPlaceFastestUp_Delay16_WalkInPlaceDown
+	applymovement 0x000A, PetalburgCity_Gym_Movement_WallyExitNorth
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_Delay16X3_WalkDownX3_Delay8
+	applymovement 0x00FF, PetalburgCity_Gym_Movement_PlayerExitWithWallyNorth
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F893A: @ 0x081F893A
+PetalburgCity_Gym_EventScript_ExitGymWithWallyWest: @ 0x081F893A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x000A, LittlerootTown_MaysHouse_2F_Movement_WalkDownX3_WalkInPlaceFastestUp_Delay16_WalkInPlaceDown
+	applymovement 0x000A, PetalburgCity_Gym_Movement_WallyExitSouthWest
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_Delay16X2_WalkDownX4_Delay8
+	applymovement 0x00FF, PetalburgCity_Gym_Movement_PlayerExitWithWallyWest
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F894C: @ 0x081F894C
+PetalburgCity_Gym_EventScript_ExitGymWithWallyEast: @ 0x081F894C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x000A, LittlerootTown_MaysHouse_2F_Movement_WalkDownX2_WalkRight_WalkDown_WalkInPlaceFastestUp_Delay16_WalkInPlaceDown
+	applymovement 0x000A, PetalburgCity_Gym_Movement_WallyExitEast
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkInPlaceFastestDown_Delay16X2_WalkDownX3_WalkRight_WalkDown_Delay8
+	applymovement 0x00FF, PetalburgCity_Gym_Movement_PlayerExitWithWallyEast
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F895E: @ 0x081F895E
+PetalburgCity_Gym_EventScript_NormanAddressPlayerSouth: @ 0x081F895E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -5441,7 +5441,7 @@ EventScript_JP_081F895E: @ 0x081F895E
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F8969: @ 0x081F8969
+PetalburgCity_Gym_EventScript_NormanAddressPlayerNorth: @ 0x081F8969
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -5451,7 +5451,7 @@ EventScript_JP_081F8969: @ 0x081F8969
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F897B: @ 0x081F897B
+PetalburgCity_Gym_EventScript_NormanAddressPlayerWest: @ 0x081F897B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -5461,7 +5461,7 @@ EventScript_JP_081F897B: @ 0x081F897B
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F898D: @ 0x081F898D
+PetalburgCity_Gym_EventScript_NormanAddressPlayerEast: @ 0x081F898D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -5471,7 +5471,7 @@ EventScript_JP_081F898D: @ 0x081F898D
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F899F: @ 0x081F899F
+PetalburgCity_Gym_EventScript_NormanAddressWallySouth: @ 0x081F899F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -5479,7 +5479,7 @@ EventScript_JP_081F899F: @ 0x081F899F
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F89AA: @ 0x081F89AA
+PetalburgCity_Gym_EventScript_NormanAddressWallyNorth: @ 0x081F89AA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -5487,7 +5487,7 @@ EventScript_JP_081F89AA: @ 0x081F89AA
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F89B5: @ 0x081F89B5
+PetalburgCity_Gym_EventScript_NormanAddressWallyWest: @ 0x081F89B5
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -5495,7 +5495,7 @@ EventScript_JP_081F89B5: @ 0x081F89B5
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F89C0: @ 0x081F89C0
+PetalburgCity_Gym_EventScript_NormanAddressWallyEast: @ 0x081F89C0
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -5503,7 +5503,7 @@ EventScript_JP_081F89C0: @ 0x081F89C0
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F89CB: @ 0x081F89CB
+PetalburgCity_Gym_EventScript_WallyFacePlayer: @ 0x081F89CB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -5511,7 +5511,7 @@ EventScript_JP_081F89CB: @ 0x081F89CB
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F89D6: @ 0x081F89D6
+PetalburgCity_Gym_EventScript_WallyFaceDown: @ 0x081F89D6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -5519,29 +5519,29 @@ EventScript_JP_081F89D6: @ 0x081F89D6
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F89E1: @ 0x081F89E1
+PetalburgCity_Gym_EventScript_NormanNoBadges: @ 0x081F89E1
 	loadword 0x00, EventText_JP_081F97E8
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F89EB: @ 0x081F89EB
+PetalburgCity_Gym_EventScript_NormanOneBadge: @ 0x081F89EB
 	loadword 0x00, EventText_JP_081F987A
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F89F5: @ 0x081F89F5
+PetalburgCity_Gym_EventScript_NormanTwoBadges: @ 0x081F89F5
 	loadword 0x00, EventText_JP_081F98EE
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F89FF: @ 0x081F89FF
+PetalburgCity_Gym_EventScript_NormanThreeBadges: @ 0x081F89FF
 	loadword 0x00, EventText_JP_081F98EE
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F8A09: @ 0x081F8A09
+PetalburgCity_Gym_EventScript_NormanFaceDoorSouth: @ 0x081F8A09
 	return
-EventScript_JP_081F8A0A: @ 0x081F8A0A
+PetalburgCity_Gym_EventScript_NormanFaceDoorNorth: @ 0x081F8A0A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -5549,27 +5549,27 @@ EventScript_JP_081F8A0A: @ 0x081F8A0A
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F8A15: @ 0x081F8A15
+PetalburgCity_Gym_EventScript_NormanFaceDoorWest: @ 0x081F8A15
 	return
-EventScript_JP_081F8A16: @ 0x081F8A16
+PetalburgCity_Gym_EventScript_NormanFaceDoorEast: @ 0x081F8A16
 	return
-EventScript_JP_081F8A17: @ 0x081F8A17
-	call EventScript_JP_081F8A65
+PetalburgCity_Gym_EventScript_NormanPostBattle: @ 0x081F8A17
+	call PetalburgCity_Gym_EventScript_ShouldGiveEnigmaBerry
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F8AB4
+	goto_if 0x01, PetalburgCity_Gym_EventScript_GiveEnigmaBerry
 	checkflag 0x00A9
-	goto_if 0x00, EventScript_JP_081F8A43
+	goto_if 0x00, PetalburgCity_Gym_EventScript_GiveFacade2
 	checkflag 0x0864
-	goto_if 0x01, EventScript_JP_081F8DC4
+	goto_if 0x01, PetalburgCity_Gym_EventScript_NoAmountOfTrainingIsEnough
 	loadword 0x00, EventText_JP_081F9B88
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F8A43: @ 0x081F8A43
-	call EventScript_JP_081F8B69
+PetalburgCity_Gym_EventScript_GiveFacade2: @ 0x081F8A43
+	call PetalburgCity_Gym_EventScript_GiveFacade
 	release
 	end
-EventScript_JP_081F8A4A: @ 0x081F8A4A
+PetalburgCity_Gym_EventScript_NormanRematch: @ 0x081F8A4A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
@@ -5577,26 +5577,26 @@ EventScript_JP_081F8A4A: @ 0x081F8A4A
 	loadword 0x00, EventText_JP_081FA550
 	callstd 0x06
 	end
-EventScript_JP_081F8A65: @ 0x081F8A65
+PetalburgCity_Gym_EventScript_ShouldGiveEnigmaBerry: @ 0x081F8A65
 	specialvar_ 0x800D, 0x0032
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F8AAE
+	goto_if 0x01, PetalburgCity_Gym_EventScript_DontGiveEnigmaBerry
 	checkitem 0x00AF, 0x0001
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F8AAE
+	goto_if 0x01, PetalburgCity_Gym_EventScript_DontGiveEnigmaBerry
 	checkpcitem 0x00AF, 0x0001
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F8AAE
+	goto_if 0x01, PetalburgCity_Gym_EventScript_DontGiveEnigmaBerry
 	compare_var_to_value 0x402D, 0x0000
-	goto_if 0x01, EventScript_JP_081F8AAE
+	goto_if 0x01, PetalburgCity_Gym_EventScript_DontGiveEnigmaBerry
 	loadword 0x00, PetalburgCity_Gym_Text_GiveEnigmaBerry
 	callstd 0x04
 	setvar 0x800D, 0x0001
 	return
-EventScript_JP_081F8AAE: @ 0x081F8AAE
+PetalburgCity_Gym_EventScript_DontGiveEnigmaBerry: @ 0x081F8AAE
 	setvar 0x800D, 0x0000
 	return
-EventScript_JP_081F8AB4: @ 0x081F8AB4
+PetalburgCity_Gym_EventScript_GiveEnigmaBerry: @ 0x081F8AB4
 	setorcopyvar 0x8000, 0x00AF
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
@@ -5605,7 +5605,7 @@ EventScript_JP_081F8AB4: @ 0x081F8AB4
 	setvar 0x402D, 0x0000
 	release
 	end
-EventScript_JP_081F8AD2: @ 0x081F8AD2
+PetalburgCity_Gym_EventScript_NormanBattle: @ 0x081F8AD2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_081F991A
@@ -5628,10 +5628,10 @@ EventScript_JP_081F8AD2: @ 0x081F8AD2
 	setvar 0x8008, 0x0005
 	call 0x08242FCF
 	clearflag 0x03AC
-	call EventScript_JP_081F8596
+	call PetalburgCity_Gym_EventScript_UnlockAllDoors
 	@ event command: special
 	special DrawWholeMapView
-	call EventScript_JP_081F8B69
+	call PetalburgCity_Gym_EventScript_GiveFacade
 	delay 0x001E
 	loadword 0x00, EventText_JP_081F9AE6
 	callstd 0x04
@@ -5643,13 +5643,13 @@ EventScript_JP_081F8AD2: @ 0x081F8AD2
 	addobject 0x000B
 	copyvar 0x8000, 0x800C
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081F8B8C
+	goto_if 0x01, PetalburgCity_Gym_EventScript_WallysDadArrivesNorth
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_081F8BA0
+	goto_if 0x01, PetalburgCity_Gym_EventScript_WallysDadArrivesWest
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_081F8B96
+	goto_if 0x01, PetalburgCity_Gym_EventScript_WallysDadArrivesEast
 	end
-EventScript_JP_081F8B69: @ 0x081F8B69
+PetalburgCity_Gym_EventScript_GiveFacade: @ 0x081F8B69
 	setorcopyvar 0x8000, 0x014A
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
@@ -5659,20 +5659,20 @@ EventScript_JP_081F8B69: @ 0x081F8B69
 	loadword 0x00, EventText_JP_081F9A94
 	callstd 0x04
 	return
-EventScript_JP_081F8B8C: @ 0x081F8B8C
+PetalburgCity_Gym_EventScript_WallysDadArrivesNorth: @ 0x081F8B8C
 	setvar 0x8008, 0x0001
-	goto EventScript_JP_081F8BAA
-EventScript_JP_081F8B96: @ 0x081F8B96
+	goto PetalburgCity_Gym_EventScript_WallysDadArrives
+PetalburgCity_Gym_EventScript_WallysDadArrivesEast: @ 0x081F8B96
 	setvar 0x8008, 0x0002
-	goto EventScript_JP_081F8BAA
-EventScript_JP_081F8BA0: @ 0x081F8BA0
+	goto PetalburgCity_Gym_EventScript_WallysDadArrives
+PetalburgCity_Gym_EventScript_WallysDadArrivesWest: @ 0x081F8BA0
 	setvar 0x8008, 0x0003
-	goto EventScript_JP_081F8BAA
-EventScript_JP_081F8BAA: @ 0x081F8BAA
+	goto PetalburgCity_Gym_EventScript_WallysDadArrives
+PetalburgCity_Gym_EventScript_WallysDadArrives: @ 0x081F8BAA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x000B, LittlerootTown_MaysHouse_2F_Movement_WalkUp_Delay8_WalkInPlaceFastestRight_Delay8_WalkInPlaceFastestLeft_Delay16_WalkInPlaceFastestUp
+	applymovement 0x000B, PetalburgCity_Gym_Movement_WallysDadEnterGym
 	@ event command: waitmovement
 	waitmovement 0x0000
 	playse 0x0015
@@ -5686,32 +5686,32 @@ EventScript_JP_081F8BAA: @ 0x081F8BAA
 	waitmovement 0x0000
 	delay 0x000A
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_081F8C84
+	call_if 0x01, PetalburgCity_Gym_EventScript_WallysDadApproachPlayerNorth
 	compare_var_to_value 0x8008, 0x0002
-	call_if 0x01, EventScript_JP_081F8CA0
+	call_if 0x01, PetalburgCity_Gym_EventScript_WallysDadApproachPlayerEast
 	compare_var_to_value 0x8008, 0x0003
-	call_if 0x01, EventScript_JP_081F8CBC
+	call_if 0x01, PetalburgCity_Gym_EventScript_WallysDadApproachPlayerWest
 	loadword 0x00, EventText_JP_081F9B2E
 	callstd 0x04
 	closemessage
 	delay 0x0014
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_081F8C63
+	call_if 0x01, PetalburgCity_Gym_EventScript_WallysDadFaceNormanNorth
 	compare_var_to_value 0x8008, 0x0002
-	call_if 0x01, EventScript_JP_081F8C6E
+	call_if 0x01, PetalburgCity_Gym_EventScript_WallysDadFaceNormanEast
 	compare_var_to_value 0x8008, 0x0003
-	call_if 0x01, EventScript_JP_081F8C79
+	call_if 0x01, PetalburgCity_Gym_EventScript_WallysDadFaceNormanWest
 	loadword 0x00, EventText_JP_081F9B5D
 	callstd 0x04
 	closemessage
 	setflag 0x4001
 	playbgm 0x01A4, 0x00
 	compare_var_to_value 0x8008, 0x0001
-	call_if 0x01, EventScript_JP_081F8CD8
+	call_if 0x01, PetalburgCity_Gym_EventScript_ExitGymWithWallysDadNorth
 	compare_var_to_value 0x8008, 0x0002
-	call_if 0x01, EventScript_JP_081F8CF1
+	call_if 0x01, PetalburgCity_Gym_EventScript_ExitGymWithWallysDadEast
 	compare_var_to_value 0x8008, 0x0003
-	call_if 0x01, EventScript_JP_081F8D03
+	call_if 0x01, PetalburgCity_Gym_EventScript_ExitGymWithWallysDadWest
 	@ event command: removeobject
 	removeobject 0x000B
 	setvar 0x4057, 0x0004
@@ -5719,7 +5719,7 @@ EventScript_JP_081F8BAA: @ 0x081F8BAA
 	@ event command: warp
 	warp MAP_ID_PETALBURG_CITY, 0xFF, 0x000F, 0x0008
 	.byte 0x27, 0x6C, 0x02
-EventScript_JP_081F8C63: @ 0x081F8C63
+PetalburgCity_Gym_EventScript_WallysDadFaceNormanNorth: @ 0x081F8C63
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -5727,7 +5727,7 @@ EventScript_JP_081F8C63: @ 0x081F8C63
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F8C6E: @ 0x081F8C6E
+PetalburgCity_Gym_EventScript_WallysDadFaceNormanEast: @ 0x081F8C6E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -5735,7 +5735,7 @@ EventScript_JP_081F8C6E: @ 0x081F8C6E
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F8C79: @ 0x081F8C79
+PetalburgCity_Gym_EventScript_WallysDadFaceNormanWest: @ 0x081F8C79
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -5743,11 +5743,11 @@ EventScript_JP_081F8C79: @ 0x081F8C79
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F8C84: @ 0x081F8C84
+PetalburgCity_Gym_EventScript_WallysDadApproachPlayerNorth: @ 0x081F8C84
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x000B, LittlerootTown_MaysHouse_2F_Movement_WalkRightX2_WalkUpX3_WalkInPlaceFastestRight
+	applymovement 0x000B, PetalburgCity_Gym_Movement_WallysDadApproachPlayerNorth
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -5757,11 +5757,11 @@ EventScript_JP_081F8C84: @ 0x081F8C84
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F8CA0: @ 0x081F8CA0
+PetalburgCity_Gym_EventScript_WallysDadApproachPlayerEast: @ 0x081F8CA0
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x000B, LittlerootTown_MaysHouse_2F_Movement_WalkRightX2_WalkUpX3
+	applymovement 0x000B, PetalburgCity_Gym_Movement_WallysDadApproachPlayerEast
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -5771,11 +5771,11 @@ EventScript_JP_081F8CA0: @ 0x081F8CA0
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F8CBC: @ 0x081F8CBC
+PetalburgCity_Gym_EventScript_WallysDadApproachPlayerWest: @ 0x081F8CBC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x000B, LittlerootTown_MaysHouse_2F_Movement_WalkRightX2_WalkUpX2_WalkRightX2_WalkUp
+	applymovement 0x000B, PetalburgCity_Gym_Movement_WallysDadApproachPlayerWest
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -5785,39 +5785,39 @@ EventScript_JP_081F8CBC: @ 0x081F8CBC
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F8CD8: @ 0x081F8CD8
+PetalburgCity_Gym_EventScript_ExitGymWithWallysDadNorth: @ 0x081F8CD8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x000B, LittlerootTown_MaysHouse_2F_Movement_WalkDownX2_WalkLeftX2_WalkDownX2_WalkInPlaceFastestUp_Delay8_WalkInPlaceDown_SetInvisible_1
+	applymovement 0x000B, PetalburgCity_Gym_Movement_WallysDadExitNorth
 	@ event command: applymovement
 	applymovement 0x0001, PetalburgCity_Ext_WalkInPlaceFasterDown
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkDownX2_WalkLeftX2_WalkDownX2
+	applymovement 0x00FF, PetalburgCity_Gym_Movement_PlayerExitWithWallysDadNorth
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F8CF1: @ 0x081F8CF1
+PetalburgCity_Gym_EventScript_ExitGymWithWallysDadEast: @ 0x081F8CF1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x000B, LittlerootTown_MaysHouse_2F_Movement_WalkDownX2_WalkLeftX2_WalkDownX2_WalkInPlaceFastestUp_Delay8_WalkInPlaceDown_SetInvisible_2
+	applymovement 0x000B, PetalburgCity_Gym_Movement_WallysDadExitEast
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkDownX2_WalkLeft_WalkDownX3
+	applymovement 0x00FF, PetalburgCity_Gym_Movement_PlayerExitWithWallysDadEast
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081F8D03: @ 0x081F8D03
+PetalburgCity_Gym_EventScript_ExitGymWithWallysDadWest: @ 0x081F8D03
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x000B, LittlerootTown_MaysHouse_2F_Movement_WalkDownX2_WalkLeftX4_WalkDownX2_WalkInPlaceFastestUp_Delay8_WalkInPlaceDown_SetInvisible
+	applymovement 0x000B, PetalburgCity_Gym_Movement_WallysDadExitWest
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkDownX3_WalkLeftX3_WalkDownX2
+	applymovement 0x00FF, PetalburgCity_Gym_Movement_PlayerExitWithWallysDadWest
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-LittlerootTown_MaysHouse_2F_Movement_WalkDownX2_WalkLeftX2_WalkDownX2_WalkInPlaceFastestUp_Delay8_WalkInPlaceDown_SetInvisible_1: @ 0x081F8D15
+PetalburgCity_Gym_Movement_WallysDadExitNorth: @ 0x081F8D15
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -5830,7 +5830,7 @@ LittlerootTown_MaysHouse_2F_Movement_WalkDownX2_WalkLeftX2_WalkDownX2_WalkInPlac
 	walk_in_place_down
 	set_invisible
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkDownX2_WalkLeftX2_WalkDownX2_WalkInPlaceFastestUp_Delay8_WalkInPlaceDown_SetInvisible_2: @ 0x081F8D20
+PetalburgCity_Gym_Movement_WallysDadExitEast: @ 0x081F8D20
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -5843,7 +5843,7 @@ LittlerootTown_MaysHouse_2F_Movement_WalkDownX2_WalkLeftX2_WalkDownX2_WalkInPlac
 	walk_in_place_down
 	set_invisible
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkDownX2_WalkLeftX4_WalkDownX2_WalkInPlaceFastestUp_Delay8_WalkInPlaceDown_SetInvisible: @ 0x081F8D2B
+PetalburgCity_Gym_Movement_WallysDadExitWest: @ 0x081F8D2B
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -5858,7 +5858,7 @@ LittlerootTown_MaysHouse_2F_Movement_WalkDownX2_WalkLeftX4_WalkDownX2_WalkInPlac
 	walk_in_place_down
 	set_invisible
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkDownX2_WalkLeftX2_WalkDownX2: @ 0x081F8D38
+PetalburgCity_Gym_Movement_PlayerExitWithWallysDadNorth: @ 0x081F8D38
 	@ object movement sequence
 	delay_16
 	walk_down
@@ -5868,7 +5868,7 @@ LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkDownX2_WalkLeftX2_WalkDownX2: @
 	walk_down
 	walk_down
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkDownX2_WalkLeft_WalkDownX3: @ 0x081F8D40
+PetalburgCity_Gym_Movement_PlayerExitWithWallysDadEast: @ 0x081F8D40
 	@ object movement sequence
 	delay_16
 	walk_down
@@ -5878,7 +5878,7 @@ LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkDownX2_WalkLeft_WalkDownX3: @ 0
 	walk_down
 	walk_down
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkDownX3_WalkLeftX3_WalkDownX2: @ 0x081F8D48
+PetalburgCity_Gym_Movement_PlayerExitWithWallysDadWest: @ 0x081F8D48
 	@ object movement sequence
 	delay_16
 	walk_down
@@ -5890,7 +5890,7 @@ LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkDownX3_WalkLeftX3_WalkDownX2: @
 	walk_down
 	walk_down
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkUp_Delay8_WalkInPlaceFastestRight_Delay8_WalkInPlaceFastestLeft_Delay16_WalkInPlaceFastestUp: @ 0x081F8D52
+PetalburgCity_Gym_Movement_WallysDadEnterGym: @ 0x081F8D52
 	@ object movement sequence
 	walk_up
 	delay_8
@@ -5900,7 +5900,7 @@ LittlerootTown_MaysHouse_2F_Movement_WalkUp_Delay8_WalkInPlaceFastestRight_Delay
 	delay_16
 	walk_in_place_fastest_up
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkRightX2_WalkUpX3_WalkInPlaceFastestRight: @ 0x081F8D5A
+PetalburgCity_Gym_Movement_WallysDadApproachPlayerNorth: @ 0x081F8D5A
 	@ object movement sequence
 	walk_right
 	walk_right
@@ -5909,7 +5909,7 @@ LittlerootTown_MaysHouse_2F_Movement_WalkRightX2_WalkUpX3_WalkInPlaceFastestRigh
 	walk_up
 	walk_in_place_fastest_right
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkRightX2_WalkUpX3: @ 0x081F8D61
+PetalburgCity_Gym_Movement_WallysDadApproachPlayerEast: @ 0x081F8D61
 	@ object movement sequence
 	walk_right
 	walk_right
@@ -5917,7 +5917,7 @@ LittlerootTown_MaysHouse_2F_Movement_WalkRightX2_WalkUpX3: @ 0x081F8D61
 	walk_up
 	walk_up
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkRightX2_WalkUpX2_WalkRightX2_WalkUp: @ 0x081F8D67
+PetalburgCity_Gym_Movement_WallysDadApproachPlayerWest: @ 0x081F8D67
 	@ ANALYSIS: SEMANTIC_NUMERIC_MOVEMENT
 	@ Object-movement command bytecode/sequence; numeric bytes are movement commands and terminators.
 	@ object movement sequence
@@ -5929,10 +5929,10 @@ LittlerootTown_MaysHouse_2F_Movement_WalkRightX2_WalkUpX2_WalkRightX2_WalkUp: @ 
 	walk_right
 	walk_up
 	step_end
-	.globl LittlerootTown_MaysHouse_2F_Movement_WalkInPlaceFastestUp_Delay16X5_Delay8_WalkInPlaceFastestDown
-LittlerootTown_MaysHouse_2F_Movement_WalkInPlaceFastestUp_Delay16X5_Delay8_WalkInPlaceFastestDown: @ 0x081F8D6F
+	.globl PetalburgCity_Gym_Movement_Unused
+PetalburgCity_Gym_Movement_Unused: @ 0x081F8D6F
 	.byte 0x26, 0x14, 0x14, 0x14, 0x14, 0x14, 0x13, 0x25, 0xFE
-LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkUp_Delay16_Delay8_WalkUp_WalkRight_WalkUpX2_WalkInPlaceFastestLeft: @ 0x081F8D78
+PetalburgCity_Gym_Movement_WallyArriveNorth: @ 0x081F8D78
 	@ object movement sequence
 	delay_16
 	walk_up
@@ -5944,7 +5944,7 @@ LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkUp_Delay16_Delay8_WalkUp_WalkRi
 	walk_up
 	walk_in_place_fastest_left
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkUp_Delay16_Delay8_WalkUpX2: @ 0x081F8D82
+PetalburgCity_Gym_Movement_WallyArrive: @ 0x081F8D82
 	@ object movement sequence
 	delay_16
 	walk_up
@@ -5953,7 +5953,7 @@ LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkUp_Delay16_Delay8_WalkUpX2: @ 0
 	walk_up
 	walk_up
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkDownX4_WalkInPlaceFastestUp_Delay16_WalkInPlaceDown: @ 0x081F8D89
+PetalburgCity_Gym_Movement_WallyExitNorth: @ 0x081F8D89
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -5963,7 +5963,7 @@ LittlerootTown_MaysHouse_2F_Movement_WalkDownX4_WalkInPlaceFastestUp_Delay16_Wal
 	delay_16
 	walk_in_place_down
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkDownX2_WalkRight_WalkDown_WalkInPlaceFastestUp_Delay16_WalkInPlaceDown: @ 0x081F8D91
+PetalburgCity_Gym_Movement_WallyExitEast: @ 0x081F8D91
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -5973,7 +5973,7 @@ LittlerootTown_MaysHouse_2F_Movement_WalkDownX2_WalkRight_WalkDown_WalkInPlaceFa
 	delay_16
 	walk_in_place_down
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkDownX3_WalkInPlaceFastestUp_Delay16_WalkInPlaceDown: @ 0x081F8D99
+PetalburgCity_Gym_Movement_WallyExitSouthWest: @ 0x081F8D99
 	@ object movement sequence
 	walk_down
 	walk_down
@@ -5982,7 +5982,7 @@ LittlerootTown_MaysHouse_2F_Movement_WalkDownX3_WalkInPlaceFastestUp_Delay16_Wal
 	delay_16
 	walk_in_place_down
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_Delay16X3_WalkDownX3_Delay8: @ 0x081F8DA0
+PetalburgCity_Gym_Movement_PlayerExitWithWallyNorth: @ 0x081F8DA0
 	@ object movement sequence
 	delay_16
 	delay_16
@@ -5992,7 +5992,7 @@ LittlerootTown_MaysHouse_2F_Movement_Delay16X3_WalkDownX3_Delay8: @ 0x081F8DA0
 	walk_down
 	delay_8
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_Delay16X2_WalkRight_WalkDownX5_Delay8: @ 0x081F8DA8
+PetalburgCity_Gym_Movement_PlayerExitWithWallySouth: @ 0x081F8DA8
 	@ object movement sequence
 	delay_16
 	delay_16
@@ -6004,7 +6004,7 @@ LittlerootTown_MaysHouse_2F_Movement_Delay16X2_WalkRight_WalkDownX5_Delay8: @ 0x
 	walk_down
 	delay_8
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_Delay16X2_WalkDownX4_Delay8: @ 0x081F8DB2
+PetalburgCity_Gym_Movement_PlayerExitWithWallyWest: @ 0x081F8DB2
 	@ object movement sequence
 	delay_16
 	delay_16
@@ -6014,7 +6014,7 @@ LittlerootTown_MaysHouse_2F_Movement_Delay16X2_WalkDownX4_Delay8: @ 0x081F8DB2
 	walk_down
 	delay_8
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkInPlaceFastestDown_Delay16X2_WalkDownX3_WalkRight_WalkDown_Delay8: @ 0x081F8DBA
+PetalburgCity_Gym_Movement_PlayerExitWithWallyEast: @ 0x081F8DBA
 	@ object movement sequence
 	walk_in_place_fastest_down
 	delay_16
@@ -6026,26 +6026,26 @@ LittlerootTown_MaysHouse_2F_Movement_WalkInPlaceFastestDown_Delay16X2_WalkDownX3
 	walk_down
 	delay_8
 	step_end
-EventScript_JP_081F8DC4: @ 0x081F8DC4
+PetalburgCity_Gym_EventScript_NoAmountOfTrainingIsEnough: @ 0x081F8DC4
 	loadword 0x00, EventText_JP_081F9BE0
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F8DCE
-EventScript_JP_081F8DCE: @ 0x081F8DCE
+.globl PetalburgCity_Gym_EventScript_SpeedRoomDoor
+PetalburgCity_Gym_EventScript_SpeedRoomDoor: @ 0x081F8DCE
 	lockall
 	compare_var_to_value 0x4085, 0x0006
-	goto_if 0x00, EventScript_JP_081F8E14
+	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0007
 	setvar 0x8009, 0x0055
 	loadword 0x00, EventText_JP_081FA31E
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F8E03
+	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F8E12
+	goto_if 0x01, PetalburgCity_Gym_EventScript_DontEnterRoom
 	end
-EventScript_JP_081F8E03: @ 0x081F8E03
+PetalburgCity_Gym_EventScript_EnterRoom: @ 0x081F8E03
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	closemessage
@@ -6053,488 +6053,488 @@ EventScript_JP_081F8E03: @ 0x081F8E03
 	@ event command: warpdoor
 	warpdoor MAP_ID_PETALBURG_CITY_GYM, 0xFF, 0x8008, 0x8009
 	.byte 0x27, 0x6B, 0x02
-EventScript_JP_081F8E12: @ 0x081F8E12
+PetalburgCity_Gym_EventScript_DontEnterRoom: @ 0x081F8E12
 	releaseall
 	end
-EventScript_JP_081F8E14: @ 0x081F8E14
+PetalburgCity_Gym_EventScript_DoorLocked: @ 0x081F8E14
 	loadword 0x00, EventText_JP_081FA300
 	callstd 0x04
 	releaseall
 	end
-.globl EventScript_JP_081F8E1E
-EventScript_JP_081F8E1E: @ 0x081F8E1E
+.globl PetalburgCity_Gym_EventScript_AccuracyRoomDoor
+PetalburgCity_Gym_EventScript_AccuracyRoomDoor: @ 0x081F8E1E
 	lockall
 	compare_var_to_value 0x4085, 0x0006
-	goto_if 0x00, EventScript_JP_081F8E14
+	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0001
 	setvar 0x8009, 0x0062
 	loadword 0x00, EventText_JP_081FA360
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F8E03
+	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F8E12
+	goto_if 0x01, PetalburgCity_Gym_EventScript_DontEnterRoom
 	end
-.globl EventScript_JP_081F8E53
-EventScript_JP_081F8E53: @ 0x081F8E53
+.globl PetalburgCity_Gym_EventScript_ConfusionRoomDoor
+PetalburgCity_Gym_EventScript_ConfusionRoomDoor: @ 0x081F8E53
 	lockall
 	checktrainerflag 0x0047
-	goto_if 0x00, EventScript_JP_081F8E14
+	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0007
 	setvar 0x8009, 0x002E
 	loadword 0x00, EventText_JP_081FA385
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F8E03
+	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F8E12
+	goto_if 0x01, PetalburgCity_Gym_EventScript_DontEnterRoom
 	end
-.globl EventScript_JP_081F8E86
-EventScript_JP_081F8E86: @ 0x081F8E86
+.globl PetalburgCity_Gym_EventScript_LeftDefenseRoomDoor
+PetalburgCity_Gym_EventScript_LeftDefenseRoomDoor: @ 0x081F8E86
 	lockall
 	checktrainerflag 0x0047
-	goto_if 0x00, EventScript_JP_081F8E14
+	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0001
 	setvar 0x8009, 0x003B
 	loadword 0x00, EventText_JP_081FA3A9
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F8E03
+	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F8E12
+	goto_if 0x01, PetalburgCity_Gym_EventScript_DontEnterRoom
 	end
-.globl EventScript_JP_081F8EB9
-EventScript_JP_081F8EB9: @ 0x081F8EB9
+.globl PetalburgCity_Gym_EventScript_RightDefenseRoomDoor
+PetalburgCity_Gym_EventScript_RightDefenseRoomDoor: @ 0x081F8EB9
 	lockall
 	checktrainerflag 0x0059
-	goto_if 0x00, EventScript_JP_081F8E14
+	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0007
 	setvar 0x8009, 0x003B
 	loadword 0x00, EventText_JP_081FA3A9
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F8E03
+	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F8E12
+	goto_if 0x01, PetalburgCity_Gym_EventScript_DontEnterRoom
 	end
-.globl EventScript_JP_081F8EEC
-EventScript_JP_081F8EEC: @ 0x081F8EEC
+.globl PetalburgCity_Gym_EventScript_RecoveryRoomDoor
+PetalburgCity_Gym_EventScript_RecoveryRoomDoor: @ 0x081F8EEC
 	lockall
 	checktrainerflag 0x0059
-	goto_if 0x00, EventScript_JP_081F8E14
+	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0001
 	setvar 0x8009, 0x0048
 	loadword 0x00, EventText_JP_081FA3CC
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F8E03
+	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F8E12
+	goto_if 0x01, PetalburgCity_Gym_EventScript_DontEnterRoom
 	end
-.globl EventScript_JP_081F8F1F
-EventScript_JP_081F8F1F: @ 0x081F8F1F
+.globl PetalburgCity_Gym_EventScript_LeftStrengthRoomDoor
+PetalburgCity_Gym_EventScript_LeftStrengthRoomDoor: @ 0x081F8F1F
 	lockall
 	checktrainerflag 0x0048
-	goto_if 0x00, EventScript_JP_081F8E14
+	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0001
 	setvar 0x8009, 0x0014
 	loadword 0x00, EventText_JP_081FA3F0
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F8E03
+	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F8E12
+	goto_if 0x01, PetalburgCity_Gym_EventScript_DontEnterRoom
 	end
-.globl EventScript_JP_081F8F52
-EventScript_JP_081F8F52: @ 0x081F8F52
+.globl PetalburgCity_Gym_EventScript_RightStrengthRoomDoor
+PetalburgCity_Gym_EventScript_RightStrengthRoomDoor: @ 0x081F8F52
 	lockall
 	checktrainerflag 0x005A
-	goto_if 0x00, EventScript_JP_081F8E14
+	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0007
 	setvar 0x8009, 0x0014
 	loadword 0x00, EventText_JP_081FA3F0
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F8E03
+	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F8E12
+	goto_if 0x01, PetalburgCity_Gym_EventScript_DontEnterRoom
 	end
-.globl EventScript_JP_081F8F85
-EventScript_JP_081F8F85: @ 0x081F8F85
+.globl PetalburgCity_Gym_EventScript_LeftOHKORoomDoor
+PetalburgCity_Gym_EventScript_LeftOHKORoomDoor: @ 0x081F8F85
 	lockall
 	checktrainerflag 0x005A
-	goto_if 0x00, EventScript_JP_081F8E14
+	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0001
 	setvar 0x8009, 0x0021
 	loadword 0x00, EventText_JP_081FA413
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F8E03
+	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F8E12
+	goto_if 0x01, PetalburgCity_Gym_EventScript_DontEnterRoom
 	end
-.globl EventScript_JP_081F8FB8
-EventScript_JP_081F8FB8: @ 0x081F8FB8
+.globl PetalburgCity_Gym_EventScript_RightOHKORoomDoor
+PetalburgCity_Gym_EventScript_RightOHKORoomDoor: @ 0x081F8FB8
 	lockall
 	checktrainerflag 0x0049
-	goto_if 0x00, EventScript_JP_081F8E14
+	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0007
 	setvar 0x8009, 0x0021
 	loadword 0x00, EventText_JP_081FA413
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F8E03
+	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F8E12
+	goto_if 0x01, PetalburgCity_Gym_EventScript_DontEnterRoom
 	end
-.globl EventScript_JP_081F8FEB
-EventScript_JP_081F8FEB: @ 0x081F8FEB
+.globl PetalburgCity_Gym_EventScript_LeftGymLeadersRoomDoor
+PetalburgCity_Gym_EventScript_LeftGymLeadersRoomDoor: @ 0x081F8FEB
 	lockall
 	checktrainerflag 0x005B
-	goto_if 0x00, EventScript_JP_081F8E14
+	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0001
 	setvar 0x8009, 0x0007
 	loadword 0x00, EventText_JP_081FA437
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F8E03
+	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F8E12
+	goto_if 0x01, PetalburgCity_Gym_EventScript_DontEnterRoom
 	end
-.globl EventScript_JP_081F901E
-EventScript_JP_081F901E: @ 0x081F901E
+.globl PetalburgCity_Gym_EventScript_RightGymLeadersRoomDoor
+PetalburgCity_Gym_EventScript_RightGymLeadersRoomDoor: @ 0x081F901E
 	lockall
 	checktrainerflag 0x004A
-	goto_if 0x00, EventScript_JP_081F8E14
+	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0007
 	setvar 0x8009, 0x0007
 	loadword 0x00, EventText_JP_081FA437
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081F8E03
+	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081F8E12
+	goto_if 0x01, PetalburgCity_Gym_EventScript_DontEnterRoom
 	end
-.globl EventScript_JP_081F9051
-EventScript_JP_081F9051: @ 0x081F9051
+.globl PetalburgCity_Gym_EventScript_Randall
+PetalburgCity_Gym_EventScript_Randall: @ 0x081F9051
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x0047, 0x0000, EventText_JP_081F9D63, EventText_JP_081F9D95, EventScript_JP_081F9075
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x0047, 0x0000, EventText_JP_081F9D63, EventText_JP_081F9D95, PetalburgCity_Gym_EventScript_SlideOpenSpeedRoomDoors
 	checkflag 0x04F4
-	goto_if 0x01, EventScript_JP_081F9084
+	goto_if 0x01, PetalburgCity_Gym_EventScript_RandallPostBadge
 	loadword 0x00, EventText_JP_081F9DA7
 	callstd 0x06
 	end
-EventScript_JP_081F9075: @ 0x081F9075
+PetalburgCity_Gym_EventScript_SlideOpenSpeedRoomDoors: @ 0x081F9075
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8005, 0x0000
-	call EventScript_JP_081F9216
+	call PetalburgCity_Gym_EventScript_OpenSpeedRoomDoors
 	@ event command: special
 	special DrawWholeMapView
 	release
 	end
-EventScript_JP_081F9084: @ 0x081F9084
+PetalburgCity_Gym_EventScript_RandallPostBadge: @ 0x081F9084
 	loadword 0x00, EventText_JP_081F9DE9
 	callstd 0x02
 	end
-.globl EventScript_JP_081F908D
-EventScript_JP_081F908D: @ 0x081F908D
+.globl PetalburgCity_Gym_EventScript_Parker
+PetalburgCity_Gym_EventScript_Parker: @ 0x081F908D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x0048, 0x0000, EventText_JP_081F9E22, EventText_JP_081F9E48, EventScript_JP_081F90B1
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x0048, 0x0000, EventText_JP_081F9E22, EventText_JP_081F9E48, PetalburgCity_Gym_EventScript_SlideOpenConfusionRoomDoors
 	checkflag 0x04F4
-	goto_if 0x01, EventScript_JP_081F90C0
+	goto_if 0x01, PetalburgCity_Gym_EventScript_ParkerPostBadge
 	loadword 0x00, EventText_JP_081F9E68
 	callstd 0x06
 	end
-EventScript_JP_081F90B1: @ 0x081F90B1
+PetalburgCity_Gym_EventScript_SlideOpenConfusionRoomDoors: @ 0x081F90B1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8005, 0x0000
-	call EventScript_JP_081F9258
+	call PetalburgCity_Gym_EventScript_OpenConfusionRoomDoors
 	@ event command: special
 	special DrawWholeMapView
 	release
 	end
-EventScript_JP_081F90C0: @ 0x081F90C0
+PetalburgCity_Gym_EventScript_ParkerPostBadge: @ 0x081F90C0
 	loadword 0x00, EventText_JP_081F9E8A
 	callstd 0x02
 	end
-.globl EventScript_JP_081F90C9
-EventScript_JP_081F90C9: @ 0x081F90C9
+.globl PetalburgCity_Gym_EventScript_George
+PetalburgCity_Gym_EventScript_George: @ 0x081F90C9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x0049, 0x0000, EventText_JP_081F9EB1, EventText_JP_081F9EFE, EventScript_JP_081F90ED
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x0049, 0x0000, EventText_JP_081F9EB1, EventText_JP_081F9EFE, PetalburgCity_Gym_EventScript_SlideOpenRecoveryRoomDoors
 	checkflag 0x04F4
-	goto_if 0x01, EventScript_JP_081F90FC
+	goto_if 0x01, PetalburgCity_Gym_EventScript_GeorgePostBadge
 	loadword 0x00, EventText_JP_081F9F1D
 	callstd 0x06
 	end
-EventScript_JP_081F90ED: @ 0x081F90ED
+PetalburgCity_Gym_EventScript_SlideOpenRecoveryRoomDoors: @ 0x081F90ED
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8005, 0x0000
-	call EventScript_JP_081F929A
+	call PetalburgCity_Gym_EventScript_OpenRecoveryRoomDoors
 	@ event command: special
 	special DrawWholeMapView
 	release
 	end
-EventScript_JP_081F90FC: @ 0x081F90FC
+PetalburgCity_Gym_EventScript_GeorgePostBadge: @ 0x081F90FC
 	loadword 0x00, EventText_JP_081F9F8B
 	callstd 0x02
 	end
-.globl EventScript_JP_081F9105
-EventScript_JP_081F9105: @ 0x081F9105
+.globl PetalburgCity_Gym_EventScript_Berke
+PetalburgCity_Gym_EventScript_Berke: @ 0x081F9105
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x004A, 0x0000, EventText_JP_081F9FB3, EventText_JP_081F9FEF, EventScript_JP_081F9129
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x004A, 0x0000, EventText_JP_081F9FB3, EventText_JP_081F9FEF, PetalburgCity_Gym_EventScript_SlideOpenOHKORoomDoors
 	checkflag 0x04F4
-	goto_if 0x01, EventScript_JP_081F9138
+	goto_if 0x01, PetalburgCity_Gym_EventScript_BerkePostBadge
 	loadword 0x00, EventText_JP_081FA001
 	callstd 0x06
 	end
-EventScript_JP_081F9129: @ 0x081F9129
+PetalburgCity_Gym_EventScript_SlideOpenOHKORoomDoors: @ 0x081F9129
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8005, 0x0000
-	call EventScript_JP_081F92DC
+	call PetalburgCity_Gym_EventScript_OpenOHKORoomDoors
 	@ event command: special
 	special DrawWholeMapView
 	release
 	end
-EventScript_JP_081F9138: @ 0x081F9138
+PetalburgCity_Gym_EventScript_BerkePostBadge: @ 0x081F9138
 	loadword 0x00, EventText_JP_081FA072
 	callstd 0x02
 	end
-.globl EventScript_JP_081F9141
-EventScript_JP_081F9141: @ 0x081F9141
+.globl PetalburgCity_Gym_EventScript_Mary
+PetalburgCity_Gym_EventScript_Mary: @ 0x081F9141
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x0059, 0x0000, EventText_JP_081FA09D, EventText_JP_081FA0D1, EventScript_JP_081F9165
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x0059, 0x0000, EventText_JP_081FA09D, EventText_JP_081FA0D1, PetalburgCity_Gym_EventScript_SlideOpenAccuracyRoomDoors
 	checkflag 0x04F4
-	goto_if 0x01, EventScript_JP_081F9174
+	goto_if 0x01, PetalburgCity_Gym_EventScript_MaryPostBadge
 	loadword 0x00, EventText_JP_081FA0E6
 	callstd 0x06
 	end
-EventScript_JP_081F9165: @ 0x081F9165
+PetalburgCity_Gym_EventScript_SlideOpenAccuracyRoomDoors: @ 0x081F9165
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8005, 0x0000
-	call EventScript_JP_081F9237
+	call PetalburgCity_Gym_EventScript_OpenAccuracyRoomDoors
 	@ event command: special
 	special DrawWholeMapView
 	release
 	end
-EventScript_JP_081F9174: @ 0x081F9174
+PetalburgCity_Gym_EventScript_MaryPostBadge: @ 0x081F9174
 	loadword 0x00, EventText_JP_081FA13B
 	callstd 0x02
 	end
-.globl EventScript_JP_081F917D
-EventScript_JP_081F917D: @ 0x081F917D
+.globl PetalburgCity_Gym_EventScript_Alexia
+PetalburgCity_Gym_EventScript_Alexia: @ 0x081F917D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x005A, 0x0000, EventText_JP_081FA17E, EventText_JP_081FA1A2, EventScript_JP_081F91A1
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x005A, 0x0000, EventText_JP_081FA17E, EventText_JP_081FA1A2, PetalburgCity_Gym_EventScript_SlideOpenDefenseRoomDoors
 	checkflag 0x04F4
-	goto_if 0x01, EventScript_JP_081F91B0
+	goto_if 0x01, PetalburgCity_Gym_EventScript_AlexiaPostBadge
 	loadword 0x00, EventText_JP_081FA1AE
 	callstd 0x06
 	end
-EventScript_JP_081F91A1: @ 0x081F91A1
+PetalburgCity_Gym_EventScript_SlideOpenDefenseRoomDoors: @ 0x081F91A1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8005, 0x0000
-	call EventScript_JP_081F9279
+	call PetalburgCity_Gym_EventScript_OpenDefenseRoomDoors
 	@ event command: special
 	special DrawWholeMapView
 	release
 	end
-EventScript_JP_081F91B0: @ 0x081F91B0
+PetalburgCity_Gym_EventScript_AlexiaPostBadge: @ 0x081F91B0
 	loadword 0x00, EventText_JP_081FA20C
 	callstd 0x02
 	end
-.globl EventScript_JP_081F91B9
-EventScript_JP_081F91B9: @ 0x081F91B9
+.globl PetalburgCity_Gym_EventScript_Jody
+PetalburgCity_Gym_EventScript_Jody: @ 0x081F91B9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x005B, 0x0000, EventText_JP_081FA21D, EventText_JP_081FA25D, EventScript_JP_081F91DD
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, 0x005B, 0x0000, EventText_JP_081FA21D, EventText_JP_081FA25D, PetalburgCity_Gym_EventScript_SlideOpenStrengthRoomDoors
 	checkflag 0x04F4
-	goto_if 0x01, EventScript_JP_081F91EC
+	goto_if 0x01, PetalburgCity_Gym_EventScript_JodyPostBadge
 	loadword 0x00, EventText_JP_081FA26D
 	callstd 0x06
 	end
-EventScript_JP_081F91DD: @ 0x081F91DD
+PetalburgCity_Gym_EventScript_SlideOpenStrengthRoomDoors: @ 0x081F91DD
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8005, 0x0000
-	call EventScript_JP_081F92BB
+	call PetalburgCity_Gym_EventScript_OpenStrengthRoomDoors
 	@ event command: special
 	special DrawWholeMapView
 	release
 	end
-EventScript_JP_081F91EC: @ 0x081F91EC
+PetalburgCity_Gym_EventScript_JodyPostBadge: @ 0x081F91EC
 	loadword 0x00, EventText_JP_081FA2BA
 	callstd 0x02
 	end
-EventScript_JP_081F91F5: @ 0x081F91F5
+PetalburgCity_Gym_EventScript_OpenGymEntranceDoors: @ 0x081F91F5
 	setvar 0x8004, 0x0001
 	compare_var_to_value 0x8005, 0x0000
-	call_if 0x01, EventScript_JP_081F93DD
+	call_if 0x01, PetalburgCity_Gym_EventScript_SlideOpenRoomDoors
 	compare_var_to_value 0x8005, 0x0001
-	call_if 0x01, EventScript_JP_081F93E2
-	call EventScript_JP_081F92FD
+	call_if 0x01, PetalburgCity_Gym_EventScript_UnlockRoomDoors
+	call PetalburgCity_Gym_EventScript_SetEntranceRoomDoorMetatiles
 	return
-EventScript_JP_081F9216: @ 0x081F9216
+PetalburgCity_Gym_EventScript_OpenSpeedRoomDoors: @ 0x081F9216
 	setvar 0x8004, 0x0002
 	compare_var_to_value 0x8005, 0x0000
-	call_if 0x01, EventScript_JP_081F93DD
+	call_if 0x01, PetalburgCity_Gym_EventScript_SlideOpenRoomDoors
 	compare_var_to_value 0x8005, 0x0001
-	call_if 0x01, EventScript_JP_081F93E2
-	call EventScript_JP_081F9322
+	call_if 0x01, PetalburgCity_Gym_EventScript_UnlockRoomDoors
+	call PetalburgCity_Gym_EventScript_SetSpeedRoomDoorMetatiles
 	return
-EventScript_JP_081F9237: @ 0x081F9237
+PetalburgCity_Gym_EventScript_OpenAccuracyRoomDoors: @ 0x081F9237
 	setvar 0x8004, 0x0003
 	compare_var_to_value 0x8005, 0x0000
-	call_if 0x01, EventScript_JP_081F93DD
+	call_if 0x01, PetalburgCity_Gym_EventScript_SlideOpenRoomDoors
 	compare_var_to_value 0x8005, 0x0001
-	call_if 0x01, EventScript_JP_081F93E2
-	call EventScript_JP_081F9347
+	call_if 0x01, PetalburgCity_Gym_EventScript_UnlockRoomDoors
+	call PetalburgCity_Gym_EventScript_SetAccuracyRoomDoorMetatiles
 	return
-EventScript_JP_081F9258: @ 0x081F9258
+PetalburgCity_Gym_EventScript_OpenConfusionRoomDoors: @ 0x081F9258
 	setvar 0x8004, 0x0004
 	compare_var_to_value 0x8005, 0x0000
-	call_if 0x01, EventScript_JP_081F93DD
+	call_if 0x01, PetalburgCity_Gym_EventScript_SlideOpenRoomDoors
 	compare_var_to_value 0x8005, 0x0001
-	call_if 0x01, EventScript_JP_081F93E2
-	call EventScript_JP_081F936C
+	call_if 0x01, PetalburgCity_Gym_EventScript_UnlockRoomDoors
+	call PetalburgCity_Gym_EventScript_SetConfusionRoomDoorMetatiles
 	return
-EventScript_JP_081F9279: @ 0x081F9279
+PetalburgCity_Gym_EventScript_OpenDefenseRoomDoors: @ 0x081F9279
 	setvar 0x8004, 0x0005
 	compare_var_to_value 0x8005, 0x0000
-	call_if 0x01, EventScript_JP_081F93DD
+	call_if 0x01, PetalburgCity_Gym_EventScript_SlideOpenRoomDoors
 	compare_var_to_value 0x8005, 0x0001
-	call_if 0x01, EventScript_JP_081F93E2
-	call EventScript_JP_081F937F
+	call_if 0x01, PetalburgCity_Gym_EventScript_UnlockRoomDoors
+	call PetalburgCity_Gym_EventScript_SetDefenseRoomDoorMetatiles
 	return
-EventScript_JP_081F929A: @ 0x081F929A
+PetalburgCity_Gym_EventScript_OpenRecoveryRoomDoors: @ 0x081F929A
 	setvar 0x8004, 0x0006
 	compare_var_to_value 0x8005, 0x0000
-	call_if 0x01, EventScript_JP_081F93DD
+	call_if 0x01, PetalburgCity_Gym_EventScript_SlideOpenRoomDoors
 	compare_var_to_value 0x8005, 0x0001
-	call_if 0x01, EventScript_JP_081F93E2
-	call EventScript_JP_081F93A4
+	call_if 0x01, PetalburgCity_Gym_EventScript_UnlockRoomDoors
+	call PetalburgCity_Gym_EventScript_SetRecoveryRoomDoorMetatiles
 	return
-EventScript_JP_081F92BB: @ 0x081F92BB
+PetalburgCity_Gym_EventScript_OpenStrengthRoomDoors: @ 0x081F92BB
 	setvar 0x8004, 0x0007
 	compare_var_to_value 0x8005, 0x0000
-	call_if 0x01, EventScript_JP_081F93DD
+	call_if 0x01, PetalburgCity_Gym_EventScript_SlideOpenRoomDoors
 	compare_var_to_value 0x8005, 0x0001
-	call_if 0x01, EventScript_JP_081F93E2
-	call EventScript_JP_081F93B7
+	call_if 0x01, PetalburgCity_Gym_EventScript_UnlockRoomDoors
+	call PetalburgCity_Gym_EventScript_SetStrengthRoomDoorMetatiles
 	return
-EventScript_JP_081F92DC: @ 0x081F92DC
+PetalburgCity_Gym_EventScript_OpenOHKORoomDoors: @ 0x081F92DC
 	setvar 0x8004, 0x0008
 	compare_var_to_value 0x8005, 0x0000
-	call_if 0x01, EventScript_JP_081F93DD
+	call_if 0x01, PetalburgCity_Gym_EventScript_SlideOpenRoomDoors
 	compare_var_to_value 0x8005, 0x0001
-	call_if 0x01, EventScript_JP_081F93E2
-	call EventScript_JP_081F93CA
+	call_if 0x01, PetalburgCity_Gym_EventScript_UnlockRoomDoors
+	call PetalburgCity_Gym_EventScript_SetOHKORoomDoorMetatiles
 	return
-EventScript_JP_081F92FD: @ 0x081F92FD
+PetalburgCity_Gym_EventScript_SetEntranceRoomDoorMetatiles: @ 0x081F92FD
 	setmetatile 0x0006, 0x0055, 0x0210, 0x0000
 	setmetatile 0x0007, 0x0055, 0x0211, 0x0000
 	setmetatile 0x0001, 0x0062, 0x0210, 0x0000
 	setmetatile 0x0002, 0x0062, 0x0211, 0x0000
 	return
-EventScript_JP_081F9322: @ 0x081F9322
+PetalburgCity_Gym_EventScript_SetSpeedRoomDoorMetatiles: @ 0x081F9322
 	setmetatile 0x0006, 0x002E, 0x0210, 0x0000
 	setmetatile 0x0007, 0x002E, 0x0211, 0x0000
 	setmetatile 0x0001, 0x003B, 0x0210, 0x0000
 	setmetatile 0x0002, 0x003B, 0x0211, 0x0000
 	return
-EventScript_JP_081F9347: @ 0x081F9347
+PetalburgCity_Gym_EventScript_SetAccuracyRoomDoorMetatiles: @ 0x081F9347
 	setmetatile 0x0006, 0x003B, 0x0210, 0x0000
 	setmetatile 0x0007, 0x003B, 0x0211, 0x0000
 	setmetatile 0x0001, 0x0048, 0x0210, 0x0000
 	setmetatile 0x0002, 0x0048, 0x0211, 0x0000
 	return
-EventScript_JP_081F936C: @ 0x081F936C
+PetalburgCity_Gym_EventScript_SetConfusionRoomDoorMetatiles: @ 0x081F936C
 	setmetatile 0x0001, 0x0014, 0x0210, 0x0000
 	setmetatile 0x0002, 0x0014, 0x0211, 0x0000
 	return
-EventScript_JP_081F937F: @ 0x081F937F
+PetalburgCity_Gym_EventScript_SetDefenseRoomDoorMetatiles: @ 0x081F937F
 	setmetatile 0x0006, 0x0014, 0x0210, 0x0000
 	setmetatile 0x0007, 0x0014, 0x0211, 0x0000
 	setmetatile 0x0001, 0x0021, 0x0210, 0x0000
 	setmetatile 0x0002, 0x0021, 0x0211, 0x0000
 	return
-EventScript_JP_081F93A4: @ 0x081F93A4
+PetalburgCity_Gym_EventScript_SetRecoveryRoomDoorMetatiles: @ 0x081F93A4
 	setmetatile 0x0006, 0x0021, 0x0210, 0x0000
 	setmetatile 0x0007, 0x0021, 0x0211, 0x0000
 	return
-EventScript_JP_081F93B7: @ 0x081F93B7
+PetalburgCity_Gym_EventScript_SetStrengthRoomDoorMetatiles: @ 0x081F93B7
 	setmetatile 0x0001, 0x0007, 0x0210, 0x0000
 	setmetatile 0x0002, 0x0007, 0x0211, 0x0000
 	return
-EventScript_JP_081F93CA: @ 0x081F93CA
+PetalburgCity_Gym_EventScript_SetOHKORoomDoorMetatiles: @ 0x081F93CA
 	setmetatile 0x0006, 0x0007, 0x0210, 0x0000
 	setmetatile 0x0007, 0x0007, 0x0211, 0x0000
 	return
-EventScript_JP_081F93DD: @ 0x081F93DD
+PetalburgCity_Gym_EventScript_SlideOpenRoomDoors: @ 0x081F93DD
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special PetalburgGymSpecial1
 	waitstate
 	return
-EventScript_JP_081F93E2: @ 0x081F93E2
+PetalburgCity_Gym_EventScript_UnlockRoomDoors: @ 0x081F93E2
 	@ event command: special
 	special PetalburgGymSpecial2
 	return
-.globl EventScript_JP_081F93E6
-EventScript_JP_081F93E6: @ 0x081F93E6
+.globl PetalburgCity_Gym_EventScript_GymGuide
+PetalburgCity_Gym_EventScript_GymGuide: @ 0x081F93E6
 	lock
 	faceplayer
 	checkflag 0x04F4
-	goto_if 0x01, EventScript_JP_081F93FB
+	goto_if 0x01, PetalburgCity_Gym_EventScript_GymGuidePostVictory
 	loadword 0x00, EventText_JP_081F9C26
 	callstd 0x04
 	release
 	end
-EventScript_JP_081F93FB: @ 0x081F93FB
+PetalburgCity_Gym_EventScript_GymGuidePostVictory: @ 0x081F93FB
 	loadword 0x00, EventText_JP_081F9D34
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081F9405
-EventScript_JP_081F9405: @ 0x081F9405
+.globl PetalburgCity_Gym_EventScript_LeftGymStatue
+PetalburgCity_Gym_EventScript_LeftGymStatue: @ 0x081F9405
 	lockall
 	checkflag 0x086B
-	goto_if 0x01, EventScript_JP_081F9425
-	goto EventScript_JP_081F942F
+	goto_if 0x01, PetalburgCity_Gym_EventScript_GymStatueCertified
+	goto PetalburgCity_Gym_EventScript_GymStatue
 	.byte 0x02
-.globl EventScript_JP_081F9415
-EventScript_JP_081F9415: @ 0x081F9415
+.globl PetalburgCity_Gym_EventScript_RightGymStatue
+PetalburgCity_Gym_EventScript_RightGymStatue: @ 0x081F9415
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	checkflag 0x086B
-	goto_if 0x01, EventScript_JP_081F9425
-	goto EventScript_JP_081F942F
+	goto_if 0x01, PetalburgCity_Gym_EventScript_GymStatueCertified
+	goto PetalburgCity_Gym_EventScript_GymStatue
 	.byte 0x02
-EventScript_JP_081F9425: @ 0x081F9425
+PetalburgCity_Gym_EventScript_GymStatueCertified: @ 0x081F9425
 	loadword 0x00, EventText_JP_081FA489
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081F942F: @ 0x081F942F
+PetalburgCity_Gym_EventScript_GymStatue: @ 0x081F942F
 	loadword 0x00, EventText_JP_081FA47B
 	callstd 0x04
 	releaseall
