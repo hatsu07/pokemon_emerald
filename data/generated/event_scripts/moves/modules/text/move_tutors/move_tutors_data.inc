@@ -415,342 +415,342 @@ SlateportCity_PokemonFanClub_EventScript_SwaggerTutor: @ 0x08276832
 	lock
 	faceplayer
 	checkflag 0x01B1
-	goto_if 0x01, EventScript_JP_08276890
+	goto_if 0x01, MoveTutor_EventScript_SwaggerTaught
 	loadword 0x00, FieldScriptText_275F81
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276886
-	call EventScript_JP_08276C49
+	goto_if 0x01, MoveTutor_EventScript_SwaggerDeclined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276886
+	goto_if 0x01, MoveTutor_EventScript_SwaggerDeclined
 	loadword 0x00, MoveTutor_Text_SwaggerWhichMon
 	callstd 0x04
 	setvar 0x8005, 0x0017
-	call EventScript_JP_08276C42
+	call MoveTutor_EventScript_OpenPartyMenu
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276886
+	goto_if 0x01, MoveTutor_EventScript_SwaggerDeclined
 	setflag 0x01B1
-	goto EventScript_JP_08276890
+	goto MoveTutor_EventScript_SwaggerTaught
 	.byte 0x02
 EventScript_08276886: @ 0x08276886
-EventScript_JP_08276886: @ 0x08276886
+MoveTutor_EventScript_SwaggerDeclined: @ 0x08276886
 	loadword 0x00, MoveTutor_Text_SwaggerDeclined
 	callstd 0x04
 	release
 	end
 EventScript_08276890: @ 0x08276890
-EventScript_JP_08276890: @ 0x08276890
+MoveTutor_EventScript_SwaggerTaught: @ 0x08276890
 	loadword 0x00, MoveTutor_Text_SwaggerTaught
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0827689A
-EventScript_JP_0827689A: @ 0x0827689A
+.globl MauvilleCity_EventScript_RolloutTutor
+MauvilleCity_EventScript_RolloutTutor: @ 0x0827689A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x01B2
-	goto_if 0x01, EventScript_JP_082768F8
+	goto_if 0x01, MoveTutor_EventScript_RolloutTaught
 	loadword 0x00, MoveTutor_Text_RolloutTeach
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082768EE
-	call EventScript_JP_08276C49
+	goto_if 0x01, MoveTutor_EventScript_RolloutDeclined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082768EE
+	goto_if 0x01, MoveTutor_EventScript_RolloutDeclined
 	loadword 0x00, MoveTutor_Text_RolloutWhichMon
 	callstd 0x04
 	setvar 0x8005, 0x0010
-	call EventScript_JP_08276C42
+	call MoveTutor_EventScript_OpenPartyMenu
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082768EE
+	goto_if 0x01, MoveTutor_EventScript_RolloutDeclined
 	setflag 0x01B2
-	goto EventScript_JP_082768F8
+	goto MoveTutor_EventScript_RolloutTaught
 	.byte 0x02
-EventScript_JP_082768EE: @ 0x082768EE
+MoveTutor_EventScript_RolloutDeclined: @ 0x082768EE
 	loadword 0x00, MoveTutor_Text_RolloutDeclined
 	callstd 0x04
 	release
 	end
-EventScript_JP_082768F8: @ 0x082768F8
+MoveTutor_EventScript_RolloutTaught: @ 0x082768F8
 	loadword 0x00, MoveTutor_Text_RolloutTaught
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08276902
-EventScript_JP_08276902: @ 0x08276902
+.globl VerdanturfTown_PokemonCenter_1F_EventScript_FuryCutterTutor
+VerdanturfTown_PokemonCenter_1F_EventScript_FuryCutterTutor: @ 0x08276902
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x01B3
-	goto_if 0x01, EventScript_JP_08276960
+	goto_if 0x01, MoveTutor_EventScript_FuryCutterTaught
 	loadword 0x00, MoveTutor_Text_FuryCutterTeach
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276956
-	call EventScript_JP_08276C49
+	goto_if 0x01, MoveTutor_EventScript_FuryCutterDeclined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276956
+	goto_if 0x01, MoveTutor_EventScript_FuryCutterDeclined
 	loadword 0x00, MoveTutor_Text_FuryCutterWhichMon
 	callstd 0x04
 	setvar 0x8005, 0x001D
-	call EventScript_JP_08276C42
+	call MoveTutor_EventScript_OpenPartyMenu
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276956
+	goto_if 0x01, MoveTutor_EventScript_FuryCutterDeclined
 	setflag 0x01B3
-	goto EventScript_JP_08276960
+	goto MoveTutor_EventScript_FuryCutterTaught
 	.byte 0x02
-EventScript_JP_08276956: @ 0x08276956
+MoveTutor_EventScript_FuryCutterDeclined: @ 0x08276956
 	loadword 0x00, MoveTutor_Text_FuryCutterDeclined
 	callstd 0x04
 	release
 	end
-EventScript_JP_08276960: @ 0x08276960
+MoveTutor_EventScript_FuryCutterTaught: @ 0x08276960
 	loadword 0x00, MoveTutor_Text_FuryCutterTaught
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0827696A
-EventScript_JP_0827696A: @ 0x0827696A
+.globl LavaridgeTown_House_EventScript_MimicTutor
+LavaridgeTown_House_EventScript_MimicTutor: @ 0x0827696A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x01B4
-	goto_if 0x01, EventScript_JP_082769C8
+	goto_if 0x01, MoveTutor_EventScript_MimicTaught
 	loadword 0x00, MoveTutor_MimicTeach
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082769BE
-	call EventScript_JP_08276C49
+	goto_if 0x01, MoveTutor_EventScript_MimicDeclined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082769BE
+	goto_if 0x01, MoveTutor_EventScript_MimicDeclined
 	loadword 0x00, MoveTutor_Text_MimicWhichMon
 	callstd 0x04
 	setvar 0x8005, 0x0007
-	call EventScript_JP_08276C42
+	call MoveTutor_EventScript_OpenPartyMenu
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082769BE
+	goto_if 0x01, MoveTutor_EventScript_MimicDeclined
 	setflag 0x01B4
-	goto EventScript_JP_082769C8
+	goto MoveTutor_EventScript_MimicTaught
 	.byte 0x02
-EventScript_JP_082769BE: @ 0x082769BE
+MoveTutor_EventScript_MimicDeclined: @ 0x082769BE
 	loadword 0x00, MoveTutor_MimicDeclined
 	callstd 0x04
 	release
 	end
-EventScript_JP_082769C8: @ 0x082769C8
+MoveTutor_EventScript_MimicTaught: @ 0x082769C8
 	loadword 0x00, MoveTutor_Text_MimicTaught
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_082769D2
-EventScript_JP_082769D2: @ 0x082769D2
+.globl FallarborTown_Mart_EventScript_MetronomeTutor
+FallarborTown_Mart_EventScript_MetronomeTutor: @ 0x082769D2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x01B5
-	goto_if 0x01, EventScript_JP_08276A30
+	goto_if 0x01, MoveTutor_EventScript_MetronomeTaught
 	loadword 0x00, MoveTutor_Text_MetronomeTeach
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276A26
-	call EventScript_JP_08276C49
+	goto_if 0x01, MoveTutor_EventScript_MetronomeDeclined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276A26
+	goto_if 0x01, MoveTutor_EventScript_MetronomeDeclined
 	loadword 0x00, MoveTutor_Text_MetronomeWhichMon
 	callstd 0x04
 	setvar 0x8005, 0x0008
-	call EventScript_JP_08276C42
+	call MoveTutor_EventScript_OpenPartyMenu
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276A26
+	goto_if 0x01, MoveTutor_EventScript_MetronomeDeclined
 	setflag 0x01B5
-	goto EventScript_JP_08276A30
+	goto MoveTutor_EventScript_MetronomeTaught
 	.byte 0x02
-EventScript_JP_08276A26: @ 0x08276A26
+MoveTutor_EventScript_MetronomeDeclined: @ 0x08276A26
 	loadword 0x00, MoveTutor_Text_MetronomeDeclined
 	callstd 0x04
 	release
 	end
-EventScript_JP_08276A30: @ 0x08276A30
+MoveTutor_EventScript_MetronomeTaught: @ 0x08276A30
 	loadword 0x00, MoveTutor_Text_MetronomeTaught
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08276A3A
-EventScript_JP_08276A3A: @ 0x08276A3A
+.globl FortreeCity_House2_EventScript_SleepTalkTutor
+FortreeCity_House2_EventScript_SleepTalkTutor: @ 0x08276A3A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x01B6
-	goto_if 0x01, EventScript_JP_08276A98
+	goto_if 0x01, MoveTutor_EventScript_SleepTalkTaught
 	loadword 0x00, MoveTutor_Text_SleepTalkTeach
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276A8E
-	call EventScript_JP_08276C49
+	goto_if 0x01, MoveTutor_EventScript_SleepTalkDeclined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276A8E
+	goto_if 0x01, MoveTutor_EventScript_SleepTalkDeclined
 	loadword 0x00, MoveTutor_Text_SleepTalkWhichMon
 	callstd 0x04
 	setvar 0x8005, 0x0018
-	call EventScript_JP_08276C42
+	call MoveTutor_EventScript_OpenPartyMenu
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276A8E
+	goto_if 0x01, MoveTutor_EventScript_SleepTalkDeclined
 	setflag 0x01B6
-	goto EventScript_JP_08276A98
+	goto MoveTutor_EventScript_SleepTalkTaught
 	.byte 0x02
-EventScript_JP_08276A8E: @ 0x08276A8E
+MoveTutor_EventScript_SleepTalkDeclined: @ 0x08276A8E
 	loadword 0x00, MoveTutor_Text_SleepTalkDeclined
 	callstd 0x04
 	release
 	end
-EventScript_JP_08276A98: @ 0x08276A98
+MoveTutor_EventScript_SleepTalkTaught: @ 0x08276A98
 	loadword 0x00, MoveTutor_Text_SleepTalkTaught
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08276AA2
-EventScript_JP_08276AA2: @ 0x08276AA2
+.globl LilycoveCity_DepartmentStoreRooftop_EventScript_SubstituteTutor
+LilycoveCity_DepartmentStoreRooftop_EventScript_SubstituteTutor: @ 0x08276AA2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x01B7
-	goto_if 0x01, EventScript_JP_08276B00
+	goto_if 0x01, MoveTutor_EventScript_SubstituteTaught
 	loadword 0x00, FieldScriptText_276436
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276AF6
-	call EventScript_JP_08276C49
+	goto_if 0x01, MoveTutor_EventScript_SubstituteDeclined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276AF6
+	goto_if 0x01, MoveTutor_EventScript_SubstituteDeclined
 	loadword 0x00, MoveTutor_Text_SubstituteWhichMon
 	callstd 0x04
 	setvar 0x8005, 0x000E
-	call EventScript_JP_08276C42
+	call MoveTutor_EventScript_OpenPartyMenu
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276AF6
+	goto_if 0x01, MoveTutor_EventScript_SubstituteDeclined
 	setflag 0x01B7
-	goto EventScript_JP_08276B00
+	goto MoveTutor_EventScript_SubstituteTaught
 	.byte 0x02
-EventScript_JP_08276AF6: @ 0x08276AF6
+MoveTutor_EventScript_SubstituteDeclined: @ 0x08276AF6
 	loadword 0x00, MoveTutor_Text_SubstituteDeclined
 	callstd 0x04
 	release
 	end
-EventScript_JP_08276B00: @ 0x08276B00
+MoveTutor_EventScript_SubstituteTaught: @ 0x08276B00
 	loadword 0x00, MoveTutor_Text_SubstituteTaught
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08276B0A
-EventScript_JP_08276B0A: @ 0x08276B0A
+.globl MossdeepCity_EventScript_DynamicPunchTutor
+MossdeepCity_EventScript_DynamicPunchTutor: @ 0x08276B0A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x01B8
-	goto_if 0x01, EventScript_JP_08276B68
+	goto_if 0x01, MoveTutor_EventScript_DynamicPunchTaught
 	loadword 0x00, FieldScriptText_276534
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276B5E
-	call EventScript_JP_08276C49
+	goto_if 0x01, MoveTutor_EventScript_DynamicPunchDeclined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276B5E
+	goto_if 0x01, MoveTutor_EventScript_DynamicPunchDeclined
 	loadword 0x00, MoveTutor_Text_DynamicPunchWhichMon
 	callstd 0x04
 	setvar 0x8005, 0x000F
-	call EventScript_JP_08276C42
+	call MoveTutor_EventScript_OpenPartyMenu
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276B5E
+	goto_if 0x01, MoveTutor_EventScript_DynamicPunchDeclined
 	setflag 0x01B8
-	goto EventScript_JP_08276B68
+	goto MoveTutor_EventScript_DynamicPunchTaught
 	.byte 0x02
-EventScript_JP_08276B5E: @ 0x08276B5E
+MoveTutor_EventScript_DynamicPunchDeclined: @ 0x08276B5E
 	loadword 0x00, MoveTutor_Text_DynamicPunchDeclined
 	callstd 0x04
 	release
 	end
-EventScript_JP_08276B68: @ 0x08276B68
+MoveTutor_EventScript_DynamicPunchTaught: @ 0x08276B68
 	loadword 0x00, MoveTutor_Text_DynamicPunchTaught
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08276B72
-EventScript_JP_08276B72: @ 0x08276B72
+.globl SootopolisCity_PokemonCenter_1F_EventScript_DoubleEdgeTutor
+SootopolisCity_PokemonCenter_1F_EventScript_DoubleEdgeTutor: @ 0x08276B72
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x01B9
-	goto_if 0x01, EventScript_JP_08276BD0
+	goto_if 0x01, MoveTutor_EventScript_DoubleEdgeTaught
 	loadword 0x00, FieldScriptText_27663B
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276BC6
-	call EventScript_JP_08276C49
+	goto_if 0x01, MoveTutor_EventScript_DoubleEdgeDeclined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276BC6
+	goto_if 0x01, MoveTutor_EventScript_DoubleEdgeDeclined
 	loadword 0x00, MoveTutor_Text_DoubleEdgeWhichMon
 	callstd 0x04
 	setvar 0x8005, 0x0004
-	call EventScript_JP_08276C42
+	call MoveTutor_EventScript_OpenPartyMenu
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276BC6
+	goto_if 0x01, MoveTutor_EventScript_DoubleEdgeDeclined
 	setflag 0x01B9
-	goto EventScript_JP_08276BD0
+	goto MoveTutor_EventScript_DoubleEdgeTaught
 	.byte 0x02
-EventScript_JP_08276BC6: @ 0x08276BC6
+MoveTutor_EventScript_DoubleEdgeDeclined: @ 0x08276BC6
 	loadword 0x00, MoveTutor_Text_DoubleEdgeDeclined
 	callstd 0x04
 	release
 	end
-EventScript_JP_08276BD0: @ 0x08276BD0
+MoveTutor_EventScript_DoubleEdgeTaught: @ 0x08276BD0
 	loadword 0x00, MoveTutor_Text_DoubleEdgeTaught
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08276BDA
-EventScript_JP_08276BDA: @ 0x08276BDA
+.globl PacifidlogTown_PokemonCenter_1F_EventScript_ExplosionTutor
+PacifidlogTown_PokemonCenter_1F_EventScript_ExplosionTutor: @ 0x08276BDA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x01BA
-	goto_if 0x01, EventScript_JP_08276C38
+	goto_if 0x01, MoveTutor_EventScript_ExplosionTaught
 	loadword 0x00, MoveTutor_Text_ExplosionTeach
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276C2E
-	call EventScript_JP_08276C49
+	goto_if 0x01, MoveTutor_EventScript_ExplosionDeclined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276C2E
+	goto_if 0x01, MoveTutor_EventScript_ExplosionDeclined
 	loadword 0x00, MoveTutor_Text_ExplosionWhichMon
 	callstd 0x04
 	setvar 0x8005, 0x000C
-	call EventScript_JP_08276C42
+	call MoveTutor_EventScript_OpenPartyMenu
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08276C2E
+	goto_if 0x01, MoveTutor_EventScript_ExplosionDeclined
 	setflag 0x01BA
-	goto EventScript_JP_08276C38
+	goto MoveTutor_EventScript_ExplosionTaught
 	.byte 0x02
-EventScript_JP_08276C2E: @ 0x08276C2E
+MoveTutor_EventScript_ExplosionDeclined: @ 0x08276C2E
 	loadword 0x00, MoveTutor_Text_ExplosionDeclined
 	callstd 0x04
 	release
 	end
-EventScript_JP_08276C38: @ 0x08276C38
+MoveTutor_EventScript_ExplosionTaught: @ 0x08276C38
 	loadword 0x00, MoveTutor_Text_ExplosionTaught
 	callstd 0x04
 	release
 	end
-EventScript_JP_08276C42: @ 0x08276C42
+MoveTutor_EventScript_OpenPartyMenu: @ 0x08276C42
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -760,7 +760,7 @@ EventScript_JP_08276C42: @ 0x08276C42
 	faceplayer
 	return
 EventScript_08276C49: @ 0x08276C49
-EventScript_JP_08276C49: @ 0x08276C49
+MoveTutor_EventScript_CanOnlyBeLearnedOnce: @ 0x08276C49
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnce
