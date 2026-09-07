@@ -301,11 +301,11 @@ SootopolisCity_Gym_B1F_Text_BriannaPostBattle: @ 0x0820EFB2
 gMapScriptDispatch_SootopolisCity_PokemonCenter_1F_OnTransition_OnResume: @ 0x0820EFD5
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_0820EFE0
+	.4byte SootopolisCity_PokemonCenter_1F_OnTransition
 	.byte 0x05
 	.4byte SharedMapScript_0824790F
 	.byte 0
-EventScript_JP_0820EFE0: @ 0x0820EFE0
+SootopolisCity_PokemonCenter_1F_OnTransition: @ 0x0820EFE0
 	setrespawn 0x000A
 	end
 .globl SootopolisCity_PokemonCenter_1F_EventScript_Nurse
@@ -316,36 +316,36 @@ SootopolisCity_PokemonCenter_1F_EventScript_Nurse: @ 0x0820EFE4
 	waitbuttonpress
 	release
 	end
-.globl EventScript_JP_0820EFF2
-EventScript_JP_0820EFF2: @ 0x0820EFF2
+.globl SootopolisCity_PokemonCenter_1F_EventScript_Gentleman
+SootopolisCity_PokemonCenter_1F_EventScript_Gentleman: @ 0x0820EFF2
 	lock
 	faceplayer
 	compare_var_to_value 0x40CA, 0x0002
-	goto_if 0x04, EventScript_JP_0820F012
+	goto_if 0x04, SootopolisCity_PokemonCenter_1F_EventScript_GentlemanNoLegendaries
 	checkflag 0x0081
-	goto_if 0x00, EventScript_JP_0820F012
+	goto_if 0x00, SootopolisCity_PokemonCenter_1F_EventScript_GentlemanNoLegendaries
 	loadword 0x00, SootopolisCity_PokemonCenter_1F_Text_EveryoneTakenRefuge
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820F012: @ 0x0820F012
+SootopolisCity_PokemonCenter_1F_EventScript_GentlemanNoLegendaries: @ 0x0820F012
 	loadword 0x00, SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0820F01C
-EventScript_JP_0820F01C: @ 0x0820F01C
+.globl SootopolisCity_PokemonCenter_1F_EventScript_Woman
+SootopolisCity_PokemonCenter_1F_EventScript_Woman: @ 0x0820F01C
 	lock
 	faceplayer
 	compare_var_to_value 0x40CA, 0x0002
-	goto_if 0x04, EventScript_JP_0820F03C
+	goto_if 0x04, SootopolisCity_PokemonCenter_1F_EventScript_WomanNoLegendaries
 	checkflag 0x0081
-	goto_if 0x00, EventScript_JP_0820F03C
+	goto_if 0x00, SootopolisCity_PokemonCenter_1F_EventScript_WomanNoLegendaries
 	loadword 0x00, SootopolisCity_PokemonCenter_1F_Text_ArentPokemonOurFriends
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820F03C: @ 0x0820F03C
+SootopolisCity_PokemonCenter_1F_EventScript_WomanNoLegendaries: @ 0x0820F03C
 	loadword 0x00, SootopolisCity_PokemonCenter_1F_Text_AlwaysBeFriendsWithPokemon
 	callstd 0x04
 	release

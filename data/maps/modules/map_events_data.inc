@@ -6675,9 +6675,9 @@ SootopolisCity_PokemonCenter_1F_ObjectEvents: @ 0x0850B8A0
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, SootopolisCity_PokemonCenter_1F_EventScript_Nurse, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x30, 0x00, 12, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820EFF2, 0x0000
+	semantic_object_event 0x02, 0x30, 0x00, 12, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, SootopolisCity_PokemonCenter_1F_EventScript_Gentleman, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x22, 0x00, 4, 7, 0x03, 0x05, 1, 0, 0x0000, 0x0000, EventScript_JP_0820F01C, 0x0000
+	semantic_object_event 0x03, 0x22, 0x00, 4, 7, 0x03, 0x05, 1, 0, 0x0000, 0x0000, SootopolisCity_PokemonCenter_1F_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x10, 0x00, 2, 3, 0x03, 0x02, 1, 1, 0x0000, 0x0000, SootopolisCity_PokemonCenter_1F_EventScript_DoubleEdgeTutor, 0x0000
 SootopolisCity_PokemonCenter_1F_WarpEvents: @ 0x0850B900
