@@ -429,49 +429,49 @@ FortreeCity_MapEvents: @ 0x084FF3E0
 	semantic_map_events 7, 9, 0, 6, FortreeCity_ObjectEvents, FortreeCity_WarpEvents, 0, FortreeCity_BgEvents
 LilycoveCity_ObjectEvents: @ 0x084FF3F4
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x31, 0x00, 32, 20, 0x03, 0x03, 0, 1, 0x0000, 0x0000, EventScript_JP_081E0288, 0x0000
+	semantic_object_event 0x01, 0x31, 0x00, 32, 20, 0x03, 0x03, 0, 1, 0x0000, 0x0000, LilycoveCity_EventScript_Sailor2, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x08, 0x00, 15, 18, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081E0260, 0x0000
+	semantic_object_event 0x02, 0x08, 0x00, 15, 18, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_EventScript_Girl, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x13, 0x00, 28, 28, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_081E0257, 0x0000
+	semantic_object_event 0x03, 0x13, 0x00, 28, 28, 0x03, 0x01, 0, 0, 0x0000, 0x0000, LilycoveCity_EventScript_Man3, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x0F, 0x00, 21, 15, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081E027F, 0x0000
+	semantic_object_event 0x04, 0x0F, 0x00, 21, 15, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_EventScript_RichBoy, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x17, 0x00, 16, 9, 0x05, 0x05, 1, 0, 0x0000, 0x0000, EventScript_JP_081E02C6, 0x0000
+	semantic_object_event 0x05, 0x17, 0x00, 16, 9, 0x05, 0x05, 1, 0, 0x0000, 0x0000, LilycoveCity_EventScript_Man2, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x14, 0x00, 35, 27, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081E02A7, 0x0000
+	semantic_object_event 0x06, 0x14, 0x00, 35, 27, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_EventScript_Woman2, 0x0000
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x15, 0x00, 35, 37, 0x05, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081E02CF, 0x0000
+	semantic_object_event 0x07, 0x15, 0x00, 35, 37, 0x05, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_EventScript_ExpertM1, 0x0000
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0x16, 0x00, 34, 37, 0x05, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081E02D8, 0x0000
+	semantic_object_event 0x08, 0x16, 0x00, 34, 37, 0x05, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_EventScript_ExpertF, 0x0000
 	@ ObjectEventTemplate 8
-	semantic_object_event 0x09, 0x15, 0x00, 57, 17, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_081E02E1, 0x0000
+	semantic_object_event 0x09, 0x15, 0x00, 57, 17, 0x03, 0x01, 0, 0, 0x0000, 0x0000, LilycoveCity_EventScript_ExpertM2, 0x0000
 	@ ObjectEventTemplate 9
-	semantic_object_event 0x0A, 0x75, 0x00, 73, 15, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081E03B2, 0x0354
+	semantic_object_event 0x0A, 0x75, 0x00, 73, 15, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, LilycoveCity_EventScript_WailmerTrainerGrunt, 0x0354
 	@ ObjectEventTemplate 10
 	semantic_object_event 0x0B, 0x3B, 0x00, 61, 36, 0x05, 0x01, 0, 0, 0x0000, 0x0000, LilycoveCity_EventScript_ItemMaxRepel, 0x0412
 	@ ObjectEventTemplate 11
-	semantic_object_event 0x0C, 0x75, 0x00, 43, 18, 0x03, 0x05, 1, 0, 0x0000, 0x0000, EventScript_JP_081E040A, 0x0354
+	semantic_object_event 0x0C, 0x75, 0x00, 43, 18, 0x03, 0x05, 1, 0, 0x0000, 0x0000, LilycoveCity_EventScript_AquaGrunt4, 0x0354
 	@ ObjectEventTemplate 12
-	semantic_object_event 0x0D, 0x75, 0x00, 46, 12, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081E03EF, 0x0354
+	semantic_object_event 0x0D, 0x75, 0x00, 46, 12, 0x03, 0x09, 0, 0, 0x0000, 0x0000, LilycoveCity_EventScript_AquaGrunt1, 0x0354
 	@ ObjectEventTemplate 13
-	semantic_object_event 0x0E, 0x75, 0x00, 45, 12, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081E03F8, 0x0354
+	semantic_object_event 0x0E, 0x75, 0x00, 45, 12, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, LilycoveCity_EventScript_AquaGrunt2, 0x0354
 	@ ObjectEventTemplate 14
-	semantic_object_event 0x0F, 0x75, 0x00, 38, 9, 0x05, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081E0401, 0x0354
+	semantic_object_event 0x0F, 0x75, 0x00, 38, 9, 0x05, 0x09, 0, 0, 0x0000, 0x0000, LilycoveCity_EventScript_AquaGrunt3, 0x0354
 	@ ObjectEventTemplate 15
-	semantic_object_event 0x10, 0x30, 0x00, 50, 7, 0x05, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081E020D, 0x0000
+	semantic_object_event 0x10, 0x30, 0x00, 50, 7, 0x05, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_EventScript_BerryGentleman, 0x0000
 	@ ObjectEventTemplate 16
-	semantic_object_event 0x11, 0xF0, 0x00, 27, 7, 0x05, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_081E0413, 0x03CB
+	semantic_object_event 0x11, 0xF0, 0x00, 27, 7, 0x05, 0x08, 1, 1, 0x0000, 0x0000, LilycoveCity_EventScript_Rival, 0x03CB
 	@ ObjectEventTemplate 17
-	semantic_object_event 0x12, 0x26, 0x00, 16, 23, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_081E0662, 0x0000
+	semantic_object_event 0x12, 0x26, 0x00, 16, 23, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, LilycoveCity_EventScript_SchoolKidM, 0x0000
 	@ ObjectEventTemplate 18
-	semantic_object_event 0x13, 0x18, 0x00, 41, 25, 0x03, 0x09, 1, 1, 0x0000, 0x0000, EventScript_JP_081E0323, 0x0000
+	semantic_object_event 0x13, 0x18, 0x00, 41, 25, 0x03, 0x09, 1, 1, 0x0000, 0x0000, LilycoveCity_EventScript_Woman1, 0x0000
 	@ ObjectEventTemplate 19
-	semantic_object_event 0x14, 0x17, 0x00, 40, 25, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_081E0312, 0x0000
+	semantic_object_event 0x14, 0x17, 0x00, 40, 25, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, LilycoveCity_EventScript_Man1, 0x0000
 	@ ObjectEventTemplate 20
-	semantic_object_event 0x15, 0x31, 0x00, 16, 34, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_081E0300, 0x0000
+	semantic_object_event 0x15, 0x31, 0x00, 16, 34, 0x03, 0x08, 1, 1, 0x0000, 0x0000, LilycoveCity_EventScript_Sailor1, 0x0000
 	@ ObjectEventTemplate 21
-	semantic_object_event 0x16, 0x11, 0x00, 16, 35, 0x03, 0x07, 1, 1, 0x0000, 0x0000, EventScript_JP_081E0309, 0x0000
+	semantic_object_event 0x16, 0x11, 0x00, 16, 35, 0x03, 0x07, 1, 1, 0x0000, 0x0000, LilycoveCity_EventScript_FatMan, 0x0000
 LilycoveCity_WarpEvents: @ 0x084FF604
 	@ WarpEvent 0
 	semantic_warp_event 27, 6, 0x00, 0x00, MAP_NUM_LILYCOVE_CITY_DEPARTMENT_STORE_1F, MAP_GROUP_LILYCOVE_CITY_DEPARTMENT_STORE_1F
@@ -503,25 +503,25 @@ LilycoveCity_WarpEvents: @ 0x084FF604
 	semantic_warp_event 12, 5, 0x00, 0x01, MAP_NUM_LILYCOVE_CITY_LILYCOVE_MUSEUM_1F, MAP_GROUP_LILYCOVE_CITY_LILYCOVE_MUSEUM_1F
 LilycoveCity_BgEvents: @ 0x084FF674
 	@ BgEvent 0
-	semantic_bg_script_event 19, 7, 0x00, 0x00, EventScript_JP_081E034F
+	semantic_bg_script_event 19, 7, 0x00, 0x00, LilycoveCity_EventScript_MuseumSign
 	@ BgEvent 1
 	semantic_bg_script_event 25, 14, 0x00, 0x01, Common_EventScript_ShowPokemonCenterSign
 	@ BgEvent 2
-	semantic_bg_script_event 29, 7, 0x00, 0x00, EventScript_JP_081E03A0
+	semantic_bg_script_event 29, 7, 0x00, 0x00, LilycoveCity_EventScript_DepartmentStoreSign
 	@ BgEvent 3
 	semantic_bg_script_event 26, 14, 0x00, 0x01, Common_EventScript_ShowPokemonCenterSign
 	@ BgEvent 4
-	semantic_bg_script_event 6, 15, 0x00, 0x00, EventScript_JP_081E0334
+	semantic_bg_script_event 6, 15, 0x00, 0x00, LilycoveCity_EventScript_CitySign
 	@ BgEvent 5
-	semantic_bg_script_event 29, 24, 0x00, 0x00, EventScript_JP_081E033D
+	semantic_bg_script_event 29, 24, 0x00, 0x00, LilycoveCity_EventScript_ContestHallSign
 	@ BgEvent 6
-	semantic_bg_script_event 35, 24, 0x00, 0x00, EventScript_JP_081E0346
+	semantic_bg_script_event 35, 24, 0x00, 0x00, LilycoveCity_EventScript_MotelSign
 	@ BgEvent 7
-	semantic_bg_script_event 6, 30, 0x03, 0x00, EventScript_JP_081E0379
+	semantic_bg_script_event 6, 30, 0x03, 0x00, LilycoveCity_EventScript_HarborSign
 	@ BgEvent 8
-	semantic_bg_script_event 36, 14, 0x00, 0x00, EventScript_JP_081E0397
+	semantic_bg_script_event 36, 14, 0x00, 0x00, LilycoveCity_EventScript_TrainerFanClubSign
 	@ BgEvent 9
-	semantic_bg_script_event 34, 6, 0x00, 0x00, EventScript_JP_081E03A9
+	semantic_bg_script_event 34, 6, 0x00, 0x00, LilycoveCity_EventScript_MoveDeletersHouseSign
 	@ BgEvent 10
 	semantic_bg_hidden_item_event 36, 31, 0x03, ITEM_HEART_SCALE, 0x001B
 	@ BgEvent 11

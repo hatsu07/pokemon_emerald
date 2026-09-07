@@ -123,11 +123,11 @@ FortreeCity_Text_GymSign: @ 0x081E0148
 gMapScriptDispatch_LilycoveCity_OnTransition_OnLoad: @ 0x081E0171
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081E017C
+	.4byte LilycoveCity_OnTransition
 	.byte 0x01
-	.4byte EventScript_JP_081E0196
+	.4byte LilycoveCity_OnLoad
 	.byte 0
-EventScript_JP_081E017C: @ 0x081E017C
+LilycoveCity_OnTransition: @ 0x081E017C
 	setflag 0x087B
 	setvar 0x4086, 0x0000
 	setflag 0x0322
@@ -135,11 +135,11 @@ EventScript_JP_081E017C: @ 0x081E017C
 	call_if 0x01, 0x08243106
 	call 0x08242F63
 	end
-EventScript_JP_081E0196: @ 0x081E0196
+LilycoveCity_OnLoad: @ 0x081E0196
 	checkflag 0x0070
-	call_if 0x00, EventScript_JP_081E01A0
+	call_if 0x00, LilycoveCity_EventScript_SetWailmerMetatiles
 	end
-EventScript_JP_081E01A0: @ 0x081E01A0
+LilycoveCity_EventScript_SetWailmerMetatiles: @ 0x081E01A0
 	setmetatile 0x004C, 0x000C, 0x0290, 0x0001
 	setmetatile 0x004D, 0x000C, 0x0291, 0x0001
 	setmetatile 0x004C, 0x000D, 0x02A0, 0x0001
@@ -153,13 +153,13 @@ EventScript_JP_081E01A0: @ 0x081E01A0
 	setmetatile 0x004D, 0x0011, 0x02A0, 0x0001
 	setmetatile 0x004E, 0x0011, 0x02A1, 0x0001
 	return
-.globl EventScript_JP_081E020D
-EventScript_JP_081E020D: @ 0x081E020D
+.globl LilycoveCity_EventScript_BerryGentleman
+LilycoveCity_EventScript_BerryGentleman: @ 0x081E020D
 	lock
 	faceplayer
 	dotimebasedevents
 	checkflag 0x092F
-	goto_if 0x01, EventScript_JP_081E024D
+	goto_if 0x01, LilycoveCity_EventScript_ReceivedBerry
 	loadword 0x00, LilycoveCity_Text_BerrySuitsYou
 	callstd 0x04
 	random 0x000A
@@ -174,189 +174,189 @@ EventScript_JP_081E020D: @ 0x081E020D
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E024D: @ 0x081E024D
+LilycoveCity_EventScript_ReceivedBerry: @ 0x081E024D
 	loadword 0x00, LilycoveCity_Text_PokeblocksSuitPokemon
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081E0257
-EventScript_JP_081E0257: @ 0x081E0257
+.globl LilycoveCity_EventScript_Man3
+LilycoveCity_EventScript_Man3: @ 0x081E0257
 	loadword 0x00, LilycoveCity_Text_ContestHallInTown
 	callstd 0x02
 	end
-.globl EventScript_JP_081E0260
-EventScript_JP_081E0260: @ 0x081E0260
+.globl LilycoveCity_EventScript_Girl
+LilycoveCity_EventScript_Girl: @ 0x081E0260
 	lock
 	faceplayer
 	checkflag 0x086D
-	goto_if 0x01, EventScript_JP_081E0275
+	goto_if 0x01, LilycoveCity_EventScript_GirlAquaGone
 	loadword 0x00, LilycoveCity_Text_StrangeCaveInCove
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E0275: @ 0x081E0275
+LilycoveCity_EventScript_GirlAquaGone: @ 0x081E0275
 	loadword 0x00, LilycoveCity_Text_GoingToMoveDeleterForHMs
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081E027F
-EventScript_JP_081E027F: @ 0x081E027F
+.globl LilycoveCity_EventScript_RichBoy
+LilycoveCity_EventScript_RichBoy: @ 0x081E027F
 	loadword 0x00, LilycoveCity_Text_ImFromKanto
 	callstd 0x02
 	end
-.globl EventScript_JP_081E0288
-EventScript_JP_081E0288: @ 0x081E0288
+.globl LilycoveCity_EventScript_Sailor2
+LilycoveCity_EventScript_Sailor2: @ 0x081E0288
 	lock
 	faceplayer
 	checkflag 0x0070
-	goto_if 0x01, EventScript_JP_081E029D
+	goto_if 0x01, LilycoveCity_EventScript_Sailor2AquaGone
 	loadword 0x00, LilycoveCity_Text_TeamAquaBeenTrainingWailmer
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E029D: @ 0x081E029D
+LilycoveCity_EventScript_Sailor2AquaGone: @ 0x081E029D
 	loadword 0x00, LilycoveCity_Text_SomeonePuntedTeamAquaOut
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081E02A7
-EventScript_JP_081E02A7: @ 0x081E02A7
+.globl LilycoveCity_EventScript_Woman2
+LilycoveCity_EventScript_Woman2: @ 0x081E02A7
 	lock
 	faceplayer
 	checkflag 0x0070
-	goto_if 0x01, EventScript_JP_081E02BC
+	goto_if 0x01, LilycoveCity_EventScript_Woman2AquaGone
 	loadword 0x00, LilycoveCity_Text_SomeoneStoleMyPokemon
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E02BC: @ 0x081E02BC
+LilycoveCity_EventScript_Woman2AquaGone: @ 0x081E02BC
 	loadword 0x00, LilycoveCity_Text_MissingPokemonCameBack
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081E02C6
-EventScript_JP_081E02C6: @ 0x081E02C6
+.globl LilycoveCity_EventScript_Man2
+LilycoveCity_EventScript_Man2: @ 0x081E02C6
 	loadword 0x00, LilycoveCity_Text_ImArtDealer
 	callstd 0x02
 	end
-.globl EventScript_JP_081E02CF
-EventScript_JP_081E02CF: @ 0x081E02CF
+.globl LilycoveCity_EventScript_ExpertM1
+LilycoveCity_EventScript_ExpertM1: @ 0x081E02CF
 	loadword 0x00, LilycoveCity_Text_SeaRemainsForeverYoung
 	callstd 0x03
 	end
-.globl EventScript_JP_081E02D8
-EventScript_JP_081E02D8: @ 0x081E02D8
+.globl LilycoveCity_EventScript_ExpertF
+LilycoveCity_EventScript_ExpertF: @ 0x081E02D8
 	loadword 0x00, LilycoveCity_Text_SixtyYearsAgoHusbandProposed
 	callstd 0x03
 	end
-.globl EventScript_JP_081E02E1
-EventScript_JP_081E02E1: @ 0x081E02E1
+.globl LilycoveCity_EventScript_ExpertM2
+LilycoveCity_EventScript_ExpertM2: @ 0x081E02E1
 	lock
 	faceplayer
 	checkflag 0x086D
-	goto_if 0x01, EventScript_JP_081E02F6
+	goto_if 0x01, LilycoveCity_EventScript_ExpertM2AquaGone
 	loadword 0x00, LilycoveCity_Text_TeamAquaRenovatedCavern
 	callstd 0x04
 	release
 	end
-EventScript_JP_081E02F6: @ 0x081E02F6
+LilycoveCity_EventScript_ExpertM2AquaGone: @ 0x081E02F6
 	loadword 0x00, LilycoveCity_Text_TeamAquaLotGoneForGood
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081E0300
-EventScript_JP_081E0300: @ 0x081E0300
+.globl LilycoveCity_EventScript_Sailor1
+LilycoveCity_EventScript_Sailor1: @ 0x081E0300
 	loadword 0x00, LilycoveCity_Text_HeardTowerCalledSkyPillar
 	callstd 0x02
 	end
-.globl EventScript_JP_081E0309
-EventScript_JP_081E0309: @ 0x081E0309
+.globl LilycoveCity_EventScript_FatMan
+LilycoveCity_EventScript_FatMan: @ 0x081E0309
 	loadword 0x00, LilycoveCity_Text_SawTallTowerOnRoute131
 	callstd 0x02
 	end
-.globl EventScript_JP_081E0312
-EventScript_JP_081E0312: @ 0x081E0312
+.globl LilycoveCity_EventScript_Man1
+LilycoveCity_EventScript_Man1: @ 0x081E0312
 	lockall
 	loadword 0x00, LilycoveCity_Text_JustArrivedAndSawRarePokemon
 	callstd 0x02
 	@ event command: applymovement
 	applymovement 0x0014, PetalburgCity_Ext_FaceOriginalDirection
 	end
-.globl EventScript_JP_081E0323
-EventScript_JP_081E0323: @ 0x081E0323
+.globl LilycoveCity_EventScript_Woman1
+LilycoveCity_EventScript_Woman1: @ 0x081E0323
 	lockall
 	loadword 0x00, LilycoveCity_Text_HoneymoonVowToSeeRarePokemon
 	callstd 0x02
 	@ event command: applymovement
 	applymovement 0x0013, PetalburgCity_Ext_FaceOriginalDirection
 	end
-.globl EventScript_JP_081E0334
-EventScript_JP_081E0334: @ 0x081E0334
+.globl LilycoveCity_EventScript_CitySign
+LilycoveCity_EventScript_CitySign: @ 0x081E0334
 	loadword 0x00, LilycoveCity_Text_CitySign
 	callstd 0x03
 	end
-.globl EventScript_JP_081E033D
-EventScript_JP_081E033D: @ 0x081E033D
+.globl LilycoveCity_EventScript_ContestHallSign
+LilycoveCity_EventScript_ContestHallSign: @ 0x081E033D
 	loadword 0x00, LilycoveCity_Text_ContestHallSign
 	callstd 0x03
 	end
-.globl EventScript_JP_081E0346
-EventScript_JP_081E0346: @ 0x081E0346
+.globl LilycoveCity_EventScript_MotelSign
+LilycoveCity_EventScript_MotelSign: @ 0x081E0346
 	loadword 0x00, LilycoveCity_Text_MotelSign
 	callstd 0x03
 	end
-.globl EventScript_JP_081E034F
-EventScript_JP_081E034F: @ 0x081E034F
+.globl LilycoveCity_EventScript_MuseumSign
+LilycoveCity_EventScript_MuseumSign: @ 0x081E034F
 	lockall
 	specialvar_ 0x8004, 0x0089
 	copyvar 0x8000, 0x8004
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081E036F
+	goto_if 0x01, LilycoveCity_EventScript_MuseumSignNoPaintings
 	loadword 0x00, LilycoveCity_Text_MuseumSignPlayersExhibit
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081E036F: @ 0x081E036F
+LilycoveCity_EventScript_MuseumSignNoPaintings: @ 0x081E036F
 	loadword 0x00, LilycoveCity_Text_MuseumSign
 	callstd 0x04
 	releaseall
 	end
-.globl EventScript_JP_081E0379
-EventScript_JP_081E0379: @ 0x081E0379
+.globl LilycoveCity_EventScript_HarborSign
+LilycoveCity_EventScript_HarborSign: @ 0x081E0379
 	lockall
 	checkflag 0x0864
-	goto_if 0x01, EventScript_JP_081E038D
+	goto_if 0x01, LilycoveCity_EventScript_HarborSignFerryReady
 	loadword 0x00, LilycoveCity_Text_HarborSignUnderConstruction
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081E038D: @ 0x081E038D
+LilycoveCity_EventScript_HarborSignFerryReady: @ 0x081E038D
 	loadword 0x00, LilycoveCity_Text_HarborSign
 	callstd 0x04
 	releaseall
 	end
-.globl EventScript_JP_081E0397
-EventScript_JP_081E0397: @ 0x081E0397
+.globl LilycoveCity_EventScript_TrainerFanClubSign
+LilycoveCity_EventScript_TrainerFanClubSign: @ 0x081E0397
 	loadword 0x00, LilycoveCity_Text_TrainerFanClubSign
 	callstd 0x03
 	end
-.globl EventScript_JP_081E03A0
-EventScript_JP_081E03A0: @ 0x081E03A0
+.globl LilycoveCity_EventScript_DepartmentStoreSign
+LilycoveCity_EventScript_DepartmentStoreSign: @ 0x081E03A0
 	loadword 0x00, LilycoveCity_Text_DepartmentStoreSign
 	callstd 0x03
 	end
-.globl EventScript_JP_081E03A9
-EventScript_JP_081E03A9: @ 0x081E03A9
+.globl LilycoveCity_EventScript_MoveDeletersHouseSign
+LilycoveCity_EventScript_MoveDeletersHouseSign: @ 0x081E03A9
 	loadword 0x00, LilycoveCity_Text_MoveDeletersHouseSign
 	callstd 0x03
 	end
-.globl EventScript_JP_081E03B2
-EventScript_JP_081E03B2: @ 0x081E03B2
+.globl LilycoveCity_EventScript_WailmerTrainerGrunt
+LilycoveCity_EventScript_WailmerTrainerGrunt: @ 0x081E03B2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	checkflag 0x00DA
-	goto_if 0x01, EventScript_JP_081E03E5
+	goto_if 0x01, LilycoveCity_EventScript_MetWailmerTrainer
 	loadword 0x00, LilycoveCity_Text_WailmerLeapOutOfWater
 	callstd 0x04
 	@ event command: applymovement
@@ -372,68 +372,68 @@ EventScript_JP_081E03B2: @ 0x081E03B2
 	setflag 0x00DA
 	releaseall
 	end
-EventScript_JP_081E03E5: @ 0x081E03E5
+LilycoveCity_EventScript_MetWailmerTrainer: @ 0x081E03E5
 	loadword 0x00, LilycoveCity_Text_WailmerLeapOutOfWater
 	callstd 0x04
 	releaseall
 	end
-.globl EventScript_JP_081E03EF
-EventScript_JP_081E03EF: @ 0x081E03EF
+.globl LilycoveCity_EventScript_AquaGrunt1
+LilycoveCity_EventScript_AquaGrunt1: @ 0x081E03EF
 	loadword 0x00, LilycoveCity_Text_MovedLootIntoHideoutToday
 	callstd 0x02
 	end
-.globl EventScript_JP_081E03F8
-EventScript_JP_081E03F8: @ 0x081E03F8
+.globl LilycoveCity_EventScript_AquaGrunt2
+LilycoveCity_EventScript_AquaGrunt2: @ 0x081E03F8
 	loadword 0x00, LilycoveCity_Text_ChanceToDoBigThings
 	callstd 0x02
 	end
-.globl EventScript_JP_081E0401
-EventScript_JP_081E0401: @ 0x081E0401
+.globl LilycoveCity_EventScript_AquaGrunt3
+LilycoveCity_EventScript_AquaGrunt3: @ 0x081E0401
 	loadword 0x00, LilycoveCity_Text_DontGoNearCaveInCove
 	callstd 0x02
 	end
-.globl EventScript_JP_081E040A
-EventScript_JP_081E040A: @ 0x081E040A
+.globl LilycoveCity_EventScript_AquaGrunt4
+LilycoveCity_EventScript_AquaGrunt4: @ 0x081E040A
 	loadword 0x00, LilycoveCity_Text_IfWorldBecomesOurs
 	callstd 0x02
 	end
-.globl EventScript_JP_081E0413
-EventScript_JP_081E0413: @ 0x081E0413
+.globl LilycoveCity_EventScript_Rival
+LilycoveCity_EventScript_Rival: @ 0x081E0413
 	lock
 	faceplayer
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081E042D
+	goto_if 0x01, LilycoveCity_EventScript_May
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081E04A0
+	goto_if 0x01, LilycoveCity_EventScript_Brendan
 	end
-EventScript_JP_081E042D: @ 0x081E042D
+LilycoveCity_EventScript_May: @ 0x081E042D
 	playbgm 0x019F, 0x01
 	checkflag 0x011E
-	call_if 0x01, EventScript_JP_081E047D
+	call_if 0x01, LilycoveCity_EventScript_MayAskToBattleAgain
 	checkflag 0x011E
-	call_if 0x00, EventScript_JP_081E0486
+	call_if 0x00, LilycoveCity_EventScript_MayAskToBattle
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081E048F
+	goto_if 0x01, LilycoveCity_EventScript_DeclineMayBattle
 	loadword 0x00, LilycoveCity_Text_MayWontBeBeaten
 	callstd 0x04
 	copyvar 0x8000, 0x4023
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081E0513
+	goto_if 0x01, LilycoveCity_EventScript_BattleMayTreecko
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081E0523
+	goto_if 0x01, LilycoveCity_EventScript_BattleMayTorchic
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081E0533
+	goto_if 0x01, LilycoveCity_EventScript_BattleMayMudkip
 	end
-EventScript_JP_081E047D: @ 0x081E047D
+LilycoveCity_EventScript_MayAskToBattleAgain: @ 0x081E047D
 	loadword 0x00, LilycoveCity_Text_MayBattleMe
 	callstd 0x05
 	return
-EventScript_JP_081E0486: @ 0x081E0486
+LilycoveCity_EventScript_MayAskToBattle: @ 0x081E0486
 	loadword 0x00, LilycoveCity_Text_MayShoppingLetsBattle
 	callstd 0x05
 	return
-EventScript_JP_081E048F: @ 0x081E048F
+LilycoveCity_EventScript_DeclineMayBattle: @ 0x081E048F
 	setflag 0x011E
 	loadword 0x00, LilycoveCity_Text_MayNotRaisingPokemon
 	callstd 0x04
@@ -441,33 +441,33 @@ EventScript_JP_081E048F: @ 0x081E048F
 	fadedefaultbgm
 	release
 	end
-EventScript_JP_081E04A0: @ 0x081E04A0
+LilycoveCity_EventScript_Brendan: @ 0x081E04A0
 	playbgm 0x01A5, 0x01
 	checkflag 0x011E
-	call_if 0x01, EventScript_JP_081E04F0
+	call_if 0x01, LilycoveCity_EventScript_BrendanAskToBattleAgain
 	checkflag 0x011E
-	call_if 0x00, EventScript_JP_081E04F9
+	call_if 0x00, LilycoveCity_EventScript_BrendanAskToBattle
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081E0502
+	goto_if 0x01, LilycoveCity_EventScript_DeclineBrendanBattle
 	loadword 0x00, LilycoveCity_Text_BrendanWontBeBeaten
 	callstd 0x04
 	copyvar 0x8000, 0x4023
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081E0543
+	goto_if 0x01, LilycoveCity_EventScript_BattleBrendanTreecko
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081E0553
+	goto_if 0x01, LilycoveCity_EventScript_BattleBrendanTorchic
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081E0563
+	goto_if 0x01, LilycoveCity_EventScript_BattleBrendanMudkip
 	end
-EventScript_JP_081E04F0: @ 0x081E04F0
+LilycoveCity_EventScript_BrendanAskToBattleAgain: @ 0x081E04F0
 	loadword 0x00, LilycoveCity_Text_BrendanBattleMe
 	callstd 0x05
 	return
-EventScript_JP_081E04F9: @ 0x081E04F9
+LilycoveCity_EventScript_BrendanAskToBattle: @ 0x081E04F9
 	loadword 0x00, LilycoveCity_Text_BrendanShoppingLetsBattle
 	callstd 0x05
 	return
-EventScript_JP_081E0502: @ 0x081E0502
+LilycoveCity_EventScript_DeclineBrendanBattle: @ 0x081E0502
 	setflag 0x011E
 	loadword 0x00, LilycoveCity_Text_BrendanNoConfidence
 	callstd 0x04
@@ -475,104 +475,104 @@ EventScript_JP_081E0502: @ 0x081E0502
 	fadedefaultbgm
 	release
 	end
-EventScript_JP_081E0513: @ 0x081E0513
+LilycoveCity_EventScript_BattleMayTreecko: @ 0x081E0513
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0299, 0x0000, LilycoveCity_Text_MayDefeat
-	goto EventScript_JP_081E0573
+	goto LilycoveCity_EventScript_DefeatedMay
 	.byte 0x02
-EventScript_JP_081E0523: @ 0x081E0523
+LilycoveCity_EventScript_BattleMayTorchic: @ 0x081E0523
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x029A, 0x0000, LilycoveCity_Text_MayDefeat
-	goto EventScript_JP_081E0573
+	goto LilycoveCity_EventScript_DefeatedMay
 	.byte 0x02
-EventScript_JP_081E0533: @ 0x081E0533
+LilycoveCity_EventScript_BattleMayMudkip: @ 0x081E0533
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0298, 0x0000, LilycoveCity_Text_MayDefeat
-	goto EventScript_JP_081E0573
+	goto LilycoveCity_EventScript_DefeatedMay
 	.byte 0x02
-EventScript_JP_081E0543: @ 0x081E0543
+LilycoveCity_EventScript_BattleBrendanTreecko: @ 0x081E0543
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0296, 0x0000, LilycoveCity_Text_BrendanDefeat
-	goto EventScript_JP_081E05DF
+	goto LilycoveCity_EventScript_DefeatedBrendan
 	.byte 0x02
-EventScript_JP_081E0553: @ 0x081E0553
+LilycoveCity_EventScript_BattleBrendanTorchic: @ 0x081E0553
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0297, 0x0000, LilycoveCity_Text_BrendanDefeat
-	goto EventScript_JP_081E05DF
+	goto LilycoveCity_EventScript_DefeatedBrendan
 	.byte 0x02
-EventScript_JP_081E0563: @ 0x081E0563
+LilycoveCity_EventScript_BattleBrendanMudkip: @ 0x081E0563
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0295, 0x0000, LilycoveCity_Text_BrendanDefeat
-	goto EventScript_JP_081E05DF
+	goto LilycoveCity_EventScript_DefeatedBrendan
 	.byte 0x02
-EventScript_JP_081E0573: @ 0x081E0573
+LilycoveCity_EventScript_DefeatedMay: @ 0x081E0573
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, LilycoveCity_Text_MayGoingBackToLittleroot
 	callstd 0x04
 	setvar 0x800D, 0x0000
 	checkflag 0x086C
-	call_if 0x01, EventScript_JP_081E05AB
+	call_if 0x01, LilycoveCity_EventScript_CheckFinalBadge
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_081E05BB
+	call_if 0x01, LilycoveCity_EventScript_MayCollectBadges
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081E05C4
+	call_if 0x01, LilycoveCity_EventScript_MayPokemonLeague
 	clearflag 0x02D2
 	clearflag 0x0351
-	goto EventScript_JP_081E063B
+	goto LilycoveCity_EventScript_RivalFlyAway
 	.byte 0x02
-EventScript_JP_081E05AB: @ 0x081E05AB
+LilycoveCity_EventScript_CheckFinalBadge: @ 0x081E05AB
 	checkflag 0x086E
-	goto_if 0x01, EventScript_JP_081E05B5
+	goto_if 0x01, LilycoveCity_EventScript_HasFinalBadge
 	return
-EventScript_JP_081E05B5: @ 0x081E05B5
+LilycoveCity_EventScript_HasFinalBadge: @ 0x081E05B5
 	setvar 0x800D, 0x0001
 	return
-EventScript_JP_081E05BB: @ 0x081E05BB
+LilycoveCity_EventScript_MayCollectBadges: @ 0x081E05BB
 	loadword 0x00, LilycoveCity_Text_MayYouGoingToCollectBadges
 	callstd 0x04
 	return
-EventScript_JP_081E05C4: @ 0x081E05C4
+LilycoveCity_EventScript_MayPokemonLeague: @ 0x081E05C4
 	checkflag 0x0864
-	goto_if 0x01, EventScript_JP_081E05D6
+	goto_if 0x01, LilycoveCity_EventScript_MayBattleFrontier
 	loadword 0x00, LilycoveCity_Text_MayYouGoingToPokemonLeague
 	callstd 0x04
 	return
-EventScript_JP_081E05D6: @ 0x081E05D6
+LilycoveCity_EventScript_MayBattleFrontier: @ 0x081E05D6
 	loadword 0x00, LilycoveCity_Text_MayYouGoingToBattleFrontier
 	callstd 0x04
 	return
-EventScript_JP_081E05DF: @ 0x081E05DF
+LilycoveCity_EventScript_DefeatedBrendan: @ 0x081E05DF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, LilycoveCity_Text_BrendanGoingBackToLittleroot
 	callstd 0x04
 	setvar 0x800D, 0x0000
 	checkflag 0x086C
-	call_if 0x01, EventScript_JP_081E05AB
+	call_if 0x01, LilycoveCity_EventScript_CheckFinalBadge
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_081E0617
+	call_if 0x01, LilycoveCity_EventScript_BrendanCollectBadges
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081E0620
+	call_if 0x01, LilycoveCity_EventScript_BrendanPokemonLeague
 	clearflag 0x02F8
 	clearflag 0x032F
-	goto EventScript_JP_081E063B
+	goto LilycoveCity_EventScript_RivalFlyAway
 	.byte 0x02
-EventScript_JP_081E0617: @ 0x081E0617
+LilycoveCity_EventScript_BrendanCollectBadges: @ 0x081E0617
 	loadword 0x00, LilycoveCity_Text_BrendanYouGoingToCollectBadges
 	callstd 0x04
 	return
-EventScript_JP_081E0620: @ 0x081E0620
+LilycoveCity_EventScript_BrendanPokemonLeague: @ 0x081E0620
 	checkflag 0x0864
-	goto_if 0x01, EventScript_JP_081E0632
+	goto_if 0x01, LilycoveCity_EventScript_BrendanBattleFrontier
 	loadword 0x00, LilycoveCity_Text_BrendanYouGoingToPokemonLeague
 	callstd 0x04
 	return
-EventScript_JP_081E0632: @ 0x081E0632
+LilycoveCity_EventScript_BrendanBattleFrontier: @ 0x081E0632
 	loadword 0x00, LilycoveCity_Text_BrendanYouGoingToBattleFrontier
 	callstd 0x04
 	return
-EventScript_JP_081E063B: @ 0x081E063B
+LilycoveCity_EventScript_RivalFlyAway: @ 0x081E063B
 	closemessage
 	@ event command: applymovement
 	applymovement 0x800F, PetalburgCity_Ext_WalkInPlaceFasterDown
@@ -590,23 +590,23 @@ EventScript_JP_081E063B: @ 0x081E063B
 	setflag 0x0124
 	release
 	end
-.globl EventScript_JP_081E0662
-EventScript_JP_081E0662: @ 0x081E0662
+.globl LilycoveCity_EventScript_SchoolKidM
+LilycoveCity_EventScript_SchoolKidM: @ 0x081E0662
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_Text_DoYouKnowAboutBerryBlender
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_081E0684
+	call_if 0x01, LilycoveCity_EventScript_KnowAboutBerryBlender
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_081E068D
+	call_if 0x01, LilycoveCity_EventScript_DontKnowAboutBerryBlender
 	release
 	end
-EventScript_JP_081E0684: @ 0x081E0684
+LilycoveCity_EventScript_KnowAboutBerryBlender: @ 0x081E0684
 	loadword 0x00, LilycoveCity_Text_FasterSpinBetterPokeblocks
 	callstd 0x04
 	return
-EventScript_JP_081E068D: @ 0x081E068D
+LilycoveCity_EventScript_DontKnowAboutBerryBlender: @ 0x081E068D
 	loadword 0x00, LilycoveCity_Text_ExplainBerryBlender
 	callstd 0x04
 	return
