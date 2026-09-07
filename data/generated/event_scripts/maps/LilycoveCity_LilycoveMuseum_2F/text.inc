@@ -1377,17 +1377,17 @@ LilycoveCity_ContestLobby_Movement_LinkReceptionistFacePlayer: @ 0x082073AF
 	@ object movement sequence
 	walk_in_place_fastest_left
 	step_end
-.globl EventScript_JP_082073B1
-EventScript_JP_082073B1: @ 0x082073B1
+.globl LilycoveCity_ContestLobby_EventScript_LittleGirl
+LilycoveCity_ContestLobby_EventScript_LittleGirl: @ 0x082073B1
 	lock
 	faceplayer
 	checkflag 0x005F
-	goto_if 0x01, EventScript_JP_082073C6
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_LittleGirlHaveCase
 	loadword 0x00, LilycoveCity_ContestLobby_Text_LadyGaveMePokeblockCase
 	callstd 0x04
 	release
 	end
-EventScript_JP_082073C6: @ 0x082073C6
+LilycoveCity_ContestLobby_EventScript_LittleGirlHaveCase: @ 0x082073C6
 	loadword 0x00, LilycoveCity_ContestLobby_Text_MakePokeblocksDifferentBerries
 	callstd 0x04
 	release

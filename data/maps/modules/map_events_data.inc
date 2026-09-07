@@ -5835,7 +5835,7 @@ LilycoveCity_ContestLobby_ObjectEvents: @ 0x08509C60
 	@ ObjectEventTemplate 23
 	semantic_object_event 0x18, 0x1D, 0x00, 26, 5, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, LilycoveCity_ContestLobby_EventScript_BlendMaster, 0x0340
 	@ ObjectEventTemplate 24
-	semantic_object_event 0x19, 0x0C, 0x00, 9, 10, 0x03, 0x0A, 2, 2, 0x0000, 0x0000, EventScript_JP_082073B1, 0x0000
+	semantic_object_event 0x19, 0x0C, 0x00, 9, 10, 0x03, 0x0A, 2, 2, 0x0000, 0x0000, LilycoveCity_ContestLobby_EventScript_LittleGirl, 0x0000
 LilycoveCity_ContestLobby_WarpEvents: @ 0x08509EB8
 	@ WarpEvent 0
 	semantic_warp_event 14, 11, 0x00, 0x04, MAP_NUM_LILYCOVE_CITY, MAP_GROUP_LILYCOVE_CITY
