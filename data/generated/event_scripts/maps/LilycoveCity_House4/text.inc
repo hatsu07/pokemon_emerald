@@ -22,26 +22,26 @@ LilycoveCity_House4_Text_UnderwaterTrenchMossdeepSootopolis: @ 0x0820A56C
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_0820A5AF: @ 0x0820A5AF
 	.byte 0x00
-.globl EventScript_JP_0820A5B0
-EventScript_JP_0820A5B0: @ 0x0820A5B0
+.globl LilycoveCity_DepartmentStore_1F_EventScript_Greeter
+LilycoveCity_DepartmentStore_1F_EventScript_Greeter: @ 0x0820A5B0
 	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_WelcomeToDeptStore
 	callstd 0x02
 	end
-.globl EventScript_JP_0820A5B9
-EventScript_JP_0820A5B9: @ 0x0820A5B9
+.globl LilycoveCity_DepartmentStore_1F_EventScript_LotteryClerk
+LilycoveCity_DepartmentStore_1F_EventScript_LotteryClerk: @ 0x0820A5B9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	dotimebasedevents
 	compare_var_to_value 0x4045, 0x0000
-	goto_if 0x05, EventScript_JP_0820A714
+	goto_if 0x05, LilycoveCity_DepartmentStore_1F_EventScript_GivePrizeFromEarlier
 	checkflag 0x092A
-	goto_if 0x01, EventScript_JP_0820A6AA
+	goto_if 0x01, LilycoveCity_DepartmentStore_1F_EventScript_ComeBackTomorrow
 	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_LotteryCornerDrawTicket
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820A6B4
+	goto_if 0x01, LilycoveCity_DepartmentStore_1F_EventScript_PleaseVisitAgain
 	setflag 0x092A
 	message LilycoveCity_DepartmentStore_1F_Text_PleasePickTicket
 	waitmessage
@@ -70,96 +70,96 @@ EventScript_JP_0820A5B9: @ 0x0820A5B9
 	@ event command: waitmovement
 	waitmovement 0x0000
 	compare_var_to_value 0x8004, 0x0000
-	goto_if 0x01, EventScript_JP_0820A6BE
+	goto_if 0x01, LilycoveCity_DepartmentStore_1F_EventScript_NoMatch
 	incrementgamestat 0x2E
 	compare_var_to_value 0x8006, 0x0000
-	call_if 0x01, EventScript_JP_0820A698
+	call_if 0x01, LilycoveCity_DepartmentStore_1F_EventScript_TicketMatchPartyMon
 	compare_var_to_value 0x8006, 0x0001
-	call_if 0x01, EventScript_JP_0820A6A1
+	call_if 0x01, LilycoveCity_DepartmentStore_1F_EventScript_TicketMatchPCMon
 	bufferitemname 0x00, 0x8005
 	compare_var_to_value 0x8004, 0x0001
-	call_if 0x01, EventScript_JP_0820A6D6
+	call_if 0x01, LilycoveCity_DepartmentStore_1F_EventScript_TwoDigitMatch
 	compare_var_to_value 0x8004, 0x0002
-	call_if 0x01, EventScript_JP_0820A6DF
+	call_if 0x01, LilycoveCity_DepartmentStore_1F_EventScript_ThreeDigitMatch
 	compare_var_to_value 0x8004, 0x0003
-	call_if 0x01, EventScript_JP_0820A6E8
+	call_if 0x01, LilycoveCity_DepartmentStore_1F_EventScript_FourDigitMatch
 	compare_var_to_value 0x8004, 0x0004
-	call_if 0x01, EventScript_JP_0820A6F1
+	call_if 0x01, LilycoveCity_DepartmentStore_1F_EventScript_FullMatch
 	setorcopyvar 0x8000, 0x8005
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820A6FA
+	goto_if 0x01, LilycoveCity_DepartmentStore_1F_EventScript_RecordPrizeNoRoom
 	@ event command: special
 	special TryPutLotteryWinnerReportOnAir
-	goto EventScript_JP_0820A6CC
+	goto LilycoveCity_DepartmentStore_1F_EventScript_PleaseVisitAgain2
 	.byte 0x02
-EventScript_JP_0820A698: @ 0x0820A698
+LilycoveCity_DepartmentStore_1F_EventScript_TicketMatchPartyMon: @ 0x0820A698
 	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_TicketMatchesPartyMon
 	callstd 0x04
 	return
-EventScript_JP_0820A6A1: @ 0x0820A6A1
+LilycoveCity_DepartmentStore_1F_EventScript_TicketMatchPCMon: @ 0x0820A6A1
 	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_TicketMatchesPCMon
 	callstd 0x04
 	return
-EventScript_JP_0820A6AA: @ 0x0820A6AA
+LilycoveCity_DepartmentStore_1F_EventScript_ComeBackTomorrow: @ 0x0820A6AA
 	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_ComeBackTomorrow
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820A6B4: @ 0x0820A6B4
+LilycoveCity_DepartmentStore_1F_EventScript_PleaseVisitAgain: @ 0x0820A6B4
 	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_PleaseVisitAgain_Copy_Rom_26324A
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820A6BE: @ 0x0820A6BE
+LilycoveCity_DepartmentStore_1F_EventScript_NoMatch: @ 0x0820A6BE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_NoNumbersMatched
 	callstd 0x04
-	goto EventScript_JP_0820A6CC
+	goto LilycoveCity_DepartmentStore_1F_EventScript_PleaseVisitAgain2
 	.byte 0x02
-EventScript_JP_0820A6CC: @ 0x0820A6CC
+LilycoveCity_DepartmentStore_1F_EventScript_PleaseVisitAgain2: @ 0x0820A6CC
 	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_PleaseVisitAgain_Copy_Rom_263465
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820A6D6: @ 0x0820A6D6
+LilycoveCity_DepartmentStore_1F_EventScript_TwoDigitMatch: @ 0x0820A6D6
 	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_TwoDigitsMatched
 	callstd 0x04
 	return
-EventScript_JP_0820A6DF: @ 0x0820A6DF
+LilycoveCity_DepartmentStore_1F_EventScript_ThreeDigitMatch: @ 0x0820A6DF
 	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_ThreeDigitsMatched
 	callstd 0x04
 	return
-EventScript_JP_0820A6E8: @ 0x0820A6E8
+LilycoveCity_DepartmentStore_1F_EventScript_FourDigitMatch: @ 0x0820A6E8
 	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_FourDigitsMatched
 	callstd 0x04
 	return
-EventScript_JP_0820A6F1: @ 0x0820A6F1
+LilycoveCity_DepartmentStore_1F_EventScript_FullMatch: @ 0x0820A6F1
 	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_AllFiveDigitsMatched
 	callstd 0x04
 	return
-EventScript_JP_0820A6FA: @ 0x0820A6FA
+LilycoveCity_DepartmentStore_1F_EventScript_RecordPrizeNoRoom: @ 0x0820A6FA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	copyvar 0x404D, 0x8004
 	copyvar 0x4045, 0x8005
-	goto EventScript_JP_0820A70A
+	goto LilycoveCity_DepartmentStore_1F_EventScript_NoRoomForPrize
 	.byte 0x02
-EventScript_JP_0820A70A: @ 0x0820A70A
+LilycoveCity_DepartmentStore_1F_EventScript_NoRoomForPrize: @ 0x0820A70A
 	loadword 0x00, FieldScriptText_263406
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820A714: @ 0x0820A714
+LilycoveCity_DepartmentStore_1F_EventScript_GivePrizeFromEarlier: @ 0x0820A714
 	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_PrizeWeveBeenHolding
 	callstd 0x04
 	setorcopyvar 0x8000, 0x4045
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820A70A
+	goto_if 0x01, LilycoveCity_DepartmentStore_1F_EventScript_NoRoomForPrize
 	copyvar 0x8004, 0x404D
 	copyvar 0x8005, 0x4045
 	@ event command: special
@@ -168,23 +168,23 @@ EventScript_JP_0820A714: @ 0x0820A714
 	setvar 0x404D, 0x0000
 	release
 	end
-.globl EventScript_JP_0820A74C
-EventScript_JP_0820A74C: @ 0x0820A74C
+.globl LilycoveCity_DepartmentStore_1F_EventScript_PokefanF
+LilycoveCity_DepartmentStore_1F_EventScript_PokefanF: @ 0x0820A74C
 	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_IBuyAllSortsOfThings
 	callstd 0x02
 	end
-.globl EventScript_JP_0820A755
-EventScript_JP_0820A755: @ 0x0820A755
+.globl LilycoveCity_DepartmentStore_1F_EventScript_LittleGirl
+LilycoveCity_DepartmentStore_1F_EventScript_LittleGirl: @ 0x0820A755
 	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_MomBuyingMeFurniture
 	callstd 0x02
 	end
-.globl EventScript_JP_0820A75E
-EventScript_JP_0820A75E: @ 0x0820A75E
+.globl LilycoveCity_DepartmentStore_1F_EventScript_PokefanM
+LilycoveCity_DepartmentStore_1F_EventScript_PokefanM: @ 0x0820A75E
 	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_BuyingSomethingForAzumarill
 	callstd 0x02
 	end
-.globl EventScript_JP_0820A767
-EventScript_JP_0820A767: @ 0x0820A767
+.globl LilycoveCity_DepartmentStore_1F_EventScript_Azumarill
+LilycoveCity_DepartmentStore_1F_EventScript_Azumarill: @ 0x0820A767
 	lock
 	faceplayer
 	waitse
@@ -194,8 +194,8 @@ EventScript_JP_0820A767: @ 0x0820A767
 	waitmoncry
 	release
 	end
-.globl EventScript_JP_0820A77A
-EventScript_JP_0820A77A: @ 0x0820A77A
+.globl LilycoveCity_DepartmentStore_1F_EventScript_FloorNamesSign
+LilycoveCity_DepartmentStore_1F_EventScript_FloorNamesSign: @ 0x0820A77A
 	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_FloorNamesSign
 	callstd 0x03
 	end

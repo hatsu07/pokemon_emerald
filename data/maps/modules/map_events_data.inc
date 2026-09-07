@@ -6128,17 +6128,17 @@ LilycoveCity_House4_MapEvents: @ 0x0850A7A4
 	semantic_map_events 2, 2, 0, 0, LilycoveCity_House4_ObjectEvents, LilycoveCity_House4_WarpEvents, 0, 0
 LilycoveCity_DepartmentStore_1F_ObjectEvents: @ 0x0850A7B8
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x2D, 0x00, 8, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820A5B0, 0x0000
+	semantic_object_event 0x01, 0x2D, 0x00, 8, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_DepartmentStore_1F_EventScript_Greeter, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x2D, 0x00, 10, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820A5B9, 0x0000
+	semantic_object_event 0x02, 0x2D, 0x00, 10, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_DepartmentStore_1F_EventScript_LotteryClerk, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x12, 0x00, 14, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820A74C, 0x0000
+	semantic_object_event 0x03, 0x12, 0x00, 14, 5, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_DepartmentStore_1F_EventScript_PokefanF, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x0C, 0x00, 4, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820A755, 0x0000
+	semantic_object_event 0x04, 0x0C, 0x00, 4, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_DepartmentStore_1F_EventScript_LittleGirl, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x19, 0x00, 3, 6, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820A75E, 0x0000
+	semantic_object_event 0x05, 0x19, 0x00, 3, 6, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_DepartmentStore_1F_EventScript_PokefanM, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0xD2, 0x00, 2, 6, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_0820A767, 0x0000
+	semantic_object_event 0x06, 0xD2, 0x00, 2, 6, 0x03, 0x01, 1, 1, 0x0000, 0x0000, LilycoveCity_DepartmentStore_1F_EventScript_Azumarill, 0x0000
 LilycoveCity_DepartmentStore_1F_WarpEvents: @ 0x0850A848
 	@ WarpEvent 0
 	semantic_warp_event 8, 7, 0x00, 0x00, MAP_NUM_LILYCOVE_CITY, MAP_GROUP_LILYCOVE_CITY
@@ -6150,7 +6150,7 @@ LilycoveCity_DepartmentStore_1F_WarpEvents: @ 0x0850A848
 	semantic_warp_event 2, 1, 0x00, 0x00, MAP_NUM_LILYCOVE_CITY_DEPARTMENT_STORE_ELEVATOR, MAP_GROUP_LILYCOVE_CITY_DEPARTMENT_STORE_ELEVATOR
 LilycoveCity_DepartmentStore_1F_BgEvents: @ 0x0850A868
 	@ BgEvent 0
-	semantic_bg_script_event 0, 8, 0x00, 0x01, EventScript_JP_0820A77A
+	semantic_bg_script_event 0, 8, 0x00, 0x01, LilycoveCity_DepartmentStore_1F_EventScript_FloorNamesSign
 LilycoveCity_DepartmentStore_1F_MapEvents: @ 0x0850A874
 	@ struct MapEvents
 	semantic_map_events 6, 4, 0, 1, LilycoveCity_DepartmentStore_1F_ObjectEvents, LilycoveCity_DepartmentStore_1F_WarpEvents, 0, LilycoveCity_DepartmentStore_1F_BgEvents
