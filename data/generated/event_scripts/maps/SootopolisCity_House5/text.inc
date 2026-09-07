@@ -22,39 +22,39 @@ SootopolisCity_House5_Text_BrotherUsedToStudySea: @ 0x0820F6B4
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_0820F6D0: @ 0x0820F6D0
 	.byte 0x00
-.globl EventScript_JP_0820F6D1
-EventScript_JP_0820F6D1: @ 0x0820F6D1
+.globl SootopolisCity_House6_EventScript_Woman
+SootopolisCity_House6_EventScript_Woman: @ 0x0820F6D1
 	lock
 	faceplayer
 	checkflag 0x00F5
-	goto_if 0x01, EventScript_JP_0820F718
+	goto_if 0x01, SootopolisCity_House6_EventScript_ReceivedWailmerDoll
 	loadword 0x00, SootopolisCity_House6_Text_FirstGuestInWhileTakeDoll
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_0820F70E
+	call_if 0x01, SootopolisCity_House6_EventScript_DeclineWailmerDoll
 	loadword 0x00, SootopolisCity_House6_Text_TakeGoodCareOfIt
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0075
 	callstd 0x07
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820F722
+	goto_if 0x01, SootopolisCity_House6_EventScript_NoRoomForWailmerDoll
 	setflag 0x00F5
 	release
 	end
 EventScript_0820F70E: @ 0x0820F70E
-EventScript_JP_0820F70E: @ 0x0820F70E
+SootopolisCity_House6_EventScript_DeclineWailmerDoll: @ 0x0820F70E
 	loadword 0x00, SootopolisCity_House6_Text_DontWantThisDoll
 	callstd 0x04
 	release
 	end
 EventScript_0820F718: @ 0x0820F718
-EventScript_JP_0820F718: @ 0x0820F718
+SootopolisCity_House6_EventScript_ReceivedWailmerDoll: @ 0x0820F718
 	loadword 0x00, SootopolisCity_House6_Text_LovePlushDolls
 	callstd 0x04
 	release
 	end
 EventScript_0820F722: @ 0x0820F722
-EventScript_JP_0820F722: @ 0x0820F722
+SootopolisCity_House6_EventScript_NoRoomForWailmerDoll: @ 0x0820F722
 	bufferdecorationname 0x01, 0x0075
 	loadword 0x00, gText_NoRoomLeftForAnother
 	callstd 0x04

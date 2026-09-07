@@ -6791,7 +6791,7 @@ SootopolisCity_House5_MapEvents: @ 0x0850BBB4
 	semantic_map_events 2, 2, 0, 0, SootopolisCity_House5_ObjectEvents, SootopolisCity_House5_WarpEvents, 0, 0
 SootopolisCity_House6_ObjectEvents: @ 0x0850BBC8
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x14, 0x00, 4, 3, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820F6D1, 0x0000
+	semantic_object_event 0x01, 0x14, 0x00, 4, 3, 0x03, 0x02, 1, 1, 0x0000, 0x0000, SootopolisCity_House6_EventScript_Woman, 0x0000
 SootopolisCity_House6_WarpEvents: @ 0x0850BBE0
 	@ WarpEvent 0
 	semantic_warp_event 3, 6, 0x00, 0x09, MAP_NUM_SOOTOPOLIS_CITY, MAP_GROUP_SOOTOPOLIS_CITY
