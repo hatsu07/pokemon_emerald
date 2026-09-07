@@ -520,8 +520,8 @@ MossdeepCity_Gym_Text_TateAndLizaRematchNeedTwoMons: @ 0x0820C283
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_0820C332: @ 0x0820C332
 	.byte 0x00
-.globl EventScript_JP_0820C333
-EventScript_JP_0820C333: @ 0x0820C333
+.globl MossdeepCity_House1_EventScript_BlackBelt
+MossdeepCity_House1_EventScript_BlackBelt: @ 0x0820C333
 	lock
 	faceplayer
 	bufferleadmonspeciesname 0x00
@@ -529,13 +529,13 @@ EventScript_JP_0820C333: @ 0x0820C333
 	callstd 0x04
 	specialvar_ 0x800D, 0x0115
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820C359
+	goto_if 0x01, MossdeepCity_House1_EventScript_NeutralNature
 	loadword 0x00, MossdeepCity_House1_Text_ItLikesXPokeblocks
 	callstd 0x04
 	release
 	end
 EventScript_0820C359: @ 0x0820C359
-EventScript_JP_0820C359: @ 0x0820C359
+MossdeepCity_House1_EventScript_NeutralNature: @ 0x0820C359
 	loadword 0x00, MossdeepCity_House1_Text_DoesntLikeOrDislikePokeblocks
 	callstd 0x04
 	release

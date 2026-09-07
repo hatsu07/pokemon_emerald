@@ -42,12 +42,12 @@ SootopolisCity_Mart_Text_DidSomethingAwaken: @ 0x0820F2E8
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_0820F300: @ 0x0820F300
 	.byte 0x00
-.globl EventScript_JP_0820F301
-EventScript_JP_0820F301: @ 0x0820F301
+.globl SootopolisCity_House1_EventScript_BrickBreakBlackBelt
+SootopolisCity_House1_EventScript_BrickBreakBlackBelt: @ 0x0820F301
 	lock
 	faceplayer
 	checkflag 0x0079
-	goto_if 0x01, EventScript_JP_0820F338
+	goto_if 0x01, SootopolisCity_House1_EventScript_ReceivedBrickBreak
 	loadword 0x00, FieldScriptText_20F355
 	callstd 0x04
 	setorcopyvar 0x8000, 0x013F
@@ -61,7 +61,7 @@ EventScript_JP_0820F301: @ 0x0820F301
 	release
 	end
 EventScript_0820F338: @ 0x0820F338
-EventScript_JP_0820F338: @ 0x0820F338
+SootopolisCity_House1_EventScript_ReceivedBrickBreak: @ 0x0820F338
 	loadword 0x00, SootopolisCity_House1_Text_ExplainBrickBreak
 	callstd 0x04
 	release

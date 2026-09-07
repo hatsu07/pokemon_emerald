@@ -25,12 +25,12 @@ RustboroCity_Flat2_2F_EventScript_DevonWasTinyInOldDays: @ 0x08203FE9
 	loadword 0x00, RustboroCity_Flat2_2F_Text_DevonWasTinyInOldDays
 	callstd 0x02
 	end
-.globl EventScript_JP_08203FF2
-EventScript_JP_08203FF2: @ 0x08203FF2
+.globl RustboroCity_Flat2_2F_EventScript_NinjaBoy
+RustboroCity_Flat2_2F_EventScript_NinjaBoy: @ 0x08203FF2
 	lock
 	faceplayer
 	checkflag 0x00D5
-	goto_if 0x01, EventScript_JP_08204021
+	goto_if 0x01, RustboroCity_Flat2_2F_EventScript_GavePremierBall
 	loadword 0x00, RustboroCity_Flat2_2F_Text_MyDaddyMadeThisYouCanHaveIt
 	callstd 0x04
 	setorcopyvar 0x8000, 0x000C
@@ -41,7 +41,7 @@ EventScript_JP_08203FF2: @ 0x08203FF2
 	setflag 0x00D5
 	release
 	end
-EventScript_JP_08204021: @ 0x08204021
+RustboroCity_Flat2_2F_EventScript_GavePremierBall: @ 0x08204021
 	loadword 0x00, RustboroCity_Flat2_2F_Text_GoingToWorkAtDevonToo
 	callstd 0x04
 	release

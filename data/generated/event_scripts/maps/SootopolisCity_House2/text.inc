@@ -32,20 +32,20 @@ SootopolisCity_House2_Text_OughtToVisitAndSee: @ 0x0820F45E
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_0820F479: @ 0x0820F479
 	.byte 0x00
-.globl EventScript_JP_0820F47A
-EventScript_JP_0820F47A: @ 0x0820F47A
+.globl SootopolisCity_House3_EventScript_Woman
+SootopolisCity_House3_EventScript_Woman: @ 0x0820F47A
 	lock
 	faceplayer
 	loadword 0x00, SootopolisCity_House3_Text_JuanHasManyFansDoYou
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0820F499
+	goto_if 0x01, SootopolisCity_House3_EventScript_HaveFans
 	loadword 0x00, SootopolisCity_House3_Text_LonesomeTryWorkingHarder
 	callstd 0x04
 	release
 	end
 EventScript_0820F499: @ 0x0820F499
-EventScript_JP_0820F499: @ 0x0820F499
+SootopolisCity_House3_EventScript_HaveFans: @ 0x0820F499
 	loadword 0x00, SootopolisCity_House3_Text_YouMustBePrettyStrong
 	callstd 0x04
 	release

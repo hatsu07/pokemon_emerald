@@ -5393,7 +5393,7 @@ RustboroCity_House1_MapEvents: @ 0x08509134
 	semantic_map_events 2, 2, 0, 0, RustboroCity_House1_ObjectEvents, RustboroCity_House1_WarpEvents, 0, 0
 RustboroCity_CuttersHouse_ObjectEvents: @ 0x08509148
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x19, 0x00, 7, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08203D7D, 0x0000
+	semantic_object_event 0x01, 0x19, 0x00, 7, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, RustboroCity_CuttersHouse_EventScript_Cutter, 0x0000
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x2F, 0x00, 9, 2, 0x03, 0x05, 1, 0, 0x0000, 0x0000, RustboroCity_CuttersHouse_EventScript_DadHelpedClearLandOfTrees, 0x0000
 RustboroCity_CuttersHouse_WarpEvents: @ 0x08509178
@@ -5436,7 +5436,7 @@ RustboroCity_Flat2_2F_ObjectEvents: @ 0x0850924C
 	@ ObjectEventTemplate 0
 	semantic_object_event 0x01, 0x1D, 0x00, 11, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, RustboroCity_Flat2_2F_EventScript_DevonWasTinyInOldDays, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x05, 0x00, 7, 3, 0x03, 0x05, 2, 0, 0x0000, 0x0000, EventScript_JP_08203FF2, 0x0000
+	semantic_object_event 0x02, 0x05, 0x00, 7, 3, 0x03, 0x05, 2, 0, 0x0000, 0x0000, RustboroCity_Flat2_2F_EventScript_NinjaBoy, 0x0000
 RustboroCity_Flat2_2F_WarpEvents: @ 0x0850927C
 	@ WarpEvent 0
 	semantic_warp_event 3, 1, 0x00, 0x02, MAP_NUM_RUSTBORO_CITY_FLAT2_1F, MAP_GROUP_RUSTBORO_CITY_FLAT2_1F
@@ -6083,7 +6083,7 @@ LilycoveCity_House1_MapEvents: @ 0x0850A660
 	semantic_map_events 2, 2, 0, 0, LilycoveCity_House1_ObjectEvents, LilycoveCity_House1_WarpEvents, 0, 0
 LilycoveCity_House2_ObjectEvents: @ 0x0850A674
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x11, 0x00, 0, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08209FDD, 0x0000
+	semantic_object_event 0x01, 0x11, 0x00, 0, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_House2_EventScript_FatMan, 0x0000
 LilycoveCity_House2_WarpEvents: @ 0x0850A68C
 	@ WarpEvent 0
 	semantic_warp_event 2, 7, 0x00, 0x09, MAP_NUM_LILYCOVE_CITY, MAP_GROUP_LILYCOVE_CITY
@@ -6404,7 +6404,7 @@ MossdeepCity_Gym_MapEvents: @ 0x0850B090
 	semantic_map_events 36, 14, 9, 2, MossdeepCity_Gym_ObjectEvents, MossdeepCity_Gym_WarpEvents, MossdeepCity_Gym_CoordEvents, MossdeepCity_Gym_BgEvents
 MossdeepCity_House1_ObjectEvents: @ 0x0850B0A4
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x2C, 0x00, 3, 3, 0x03, 0x03, 1, 1, 0x0000, 0x0000, EventScript_JP_0820C333, 0x0000
+	semantic_object_event 0x01, 0x2C, 0x00, 3, 3, 0x03, 0x03, 1, 1, 0x0000, 0x0000, MossdeepCity_House1_EventScript_BlackBelt, 0x0000
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x14, 0x00, 7, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, MossdeepCity_House1_EventScript_HusbandCanTellPokeblockMonLikes, 0x0000
 MossdeepCity_House1_WarpEvents: @ 0x0850B0D4
@@ -6726,7 +6726,7 @@ SootopolisCity_Mart_MapEvents: @ 0x0850BA10
 	semantic_map_events 3, 2, 0, 0, SootopolisCity_Mart_ObjectEvents, SootopolisCity_Mart_WarpEvents, 0, 0
 SootopolisCity_House1_ObjectEvents: @ 0x0850BA24
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x2C, 0x00, 2, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_0820F301, 0x0000
+	semantic_object_event 0x01, 0x2C, 0x00, 2, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, SootopolisCity_House1_EventScript_BrickBreakBlackBelt, 0x0000
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0xCC, 0x00, 2, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, SootopolisCity_House1_EventScript_Kecleon, 0x0000
 SootopolisCity_House1_WarpEvents: @ 0x0850BA54
@@ -6739,7 +6739,7 @@ SootopolisCity_House1_MapEvents: @ 0x0850BA64
 	semantic_map_events 2, 2, 0, 0, SootopolisCity_House1_ObjectEvents, SootopolisCity_House1_WarpEvents, 0, 0
 SootopolisCity_House2_ObjectEvents: @ 0x0850BA78
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x16, 0x00, 3, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_0820F3C7, 0x0000
+	semantic_object_event 0x01, 0x16, 0x00, 3, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, SootopolisCity_House2_EventScript_ExpertF, 0x0000
 SootopolisCity_House2_WarpEvents: @ 0x0850BA90
 	@ WarpEvent 0
 	semantic_warp_event 3, 6, 0x00, 0x05, MAP_NUM_SOOTOPOLIS_CITY, MAP_GROUP_SOOTOPOLIS_CITY
@@ -6750,7 +6750,7 @@ SootopolisCity_House2_MapEvents: @ 0x0850BAA0
 	semantic_map_events 1, 2, 0, 0, SootopolisCity_House2_ObjectEvents, SootopolisCity_House2_WarpEvents, 0, 0
 SootopolisCity_House3_ObjectEvents: @ 0x0850BAB4
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x1A, 0x00, 2, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820F47A, 0x0000
+	semantic_object_event 0x01, 0x1A, 0x00, 2, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, SootopolisCity_House3_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x0A, 0x00, 6, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, SootopolisCity_House3_EventScript_TrainerFanClubWasWild, 0x0000
 SootopolisCity_House3_WarpEvents: @ 0x0850BAE4

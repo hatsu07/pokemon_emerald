@@ -22,12 +22,12 @@ LilycoveCity_House1_Text_Kecleon: @ 0x08209FCF
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_08209FDC: @ 0x08209FDC
 	.byte 0x00
-.globl EventScript_JP_08209FDD
-EventScript_JP_08209FDD: @ 0x08209FDD
+.globl LilycoveCity_House2_EventScript_FatMan
+LilycoveCity_House2_EventScript_FatMan: @ 0x08209FDD
 	lock
 	faceplayer
 	checkflag 0x00EA
-	goto_if 0x01, EventScript_JP_0820A014
+	goto_if 0x01, LilycoveCity_House2_EventScript_ReceivedRest
 	loadword 0x00, LilycoveCity_House2_Text_NotAwakeYetHaveThis
 	callstd 0x04
 	setorcopyvar 0x8000, 0x014C
@@ -41,7 +41,7 @@ EventScript_JP_08209FDD: @ 0x08209FDD
 	release
 	end
 EventScript_0820A014: @ 0x0820A014
-EventScript_JP_0820A014: @ 0x0820A014
+LilycoveCity_House2_EventScript_ReceivedRest: @ 0x0820A014
 	loadword 0x00, LilycoveCity_House2_Text_SleepIsEssential
 	callstd 0x04
 	release

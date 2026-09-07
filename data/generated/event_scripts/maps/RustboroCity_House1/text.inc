@@ -62,12 +62,12 @@ RustboroCity_House1_Text_AllSortsOfPlaces: @ 0x08203D38
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_08203D7C: @ 0x08203D7C
 	.byte 0x00
-.globl EventScript_JP_08203D7D
-EventScript_JP_08203D7D: @ 0x08203D7D
+.globl RustboroCity_CuttersHouse_EventScript_Cutter
+RustboroCity_CuttersHouse_EventScript_Cutter: @ 0x08203D7D
 	lock
 	faceplayer
 	checkflag 0x0089
-	goto_if 0x01, EventScript_JP_08203DA9
+	goto_if 0x01, RustboroCity_CuttersHouse_EventScript_ExplainCut
 	loadword 0x00, RustboroCity_CuttersHouse_Text_YouCanPutThisHMToGoodUse
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0153
@@ -79,7 +79,7 @@ EventScript_JP_08203D7D: @ 0x08203D7D
 	release
 	end
 EventScript_08203DA9: @ 0x08203DA9
-EventScript_JP_08203DA9: @ 0x08203DA9
+RustboroCity_CuttersHouse_EventScript_ExplainCut: @ 0x08203DA9
 	loadword 0x00, RustboroCity_CuttersHouse_Text_ExplainCut
 	callstd 0x04
 	release

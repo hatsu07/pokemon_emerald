@@ -30,25 +30,25 @@ SootopolisCity_House1_Text_Kecleon: @ 0x0820F3B7
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_0820F3C6: @ 0x0820F3C6
 	.byte 0x00
-.globl EventScript_JP_0820F3C7
-EventScript_JP_0820F3C7: @ 0x0820F3C7
+.globl SootopolisCity_House2_EventScript_ExpertF
+SootopolisCity_House2_EventScript_ExpertF: @ 0x0820F3C7
 	lock
 	faceplayer
 	loadword 0x00, SootopolisCity_House2_Text_DidYouKnowAboutMtPyreOrbs
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_0820F3E9
+	call_if 0x01, SootopolisCity_House2_EventScript_KnowAboutOrbs
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_0820F3F2
+	call_if 0x01, SootopolisCity_House2_EventScript_DontKnowAboutOrbs
 	release
 	end
 EventScript_0820F3E9: @ 0x0820F3E9
-EventScript_JP_0820F3E9: @ 0x0820F3E9
+SootopolisCity_House2_EventScript_KnowAboutOrbs: @ 0x0820F3E9
 	loadword 0x00, SootopolisCity_House2_Text_YesTwoOrbsSideBySide
 	callstd 0x04
 	return
 EventScript_0820F3F2: @ 0x0820F3F2
-EventScript_JP_0820F3F2: @ 0x0820F3F2
+SootopolisCity_House2_EventScript_DontKnowAboutOrbs: @ 0x0820F3F2
 	loadword 0x00, SootopolisCity_House2_Text_OughtToVisitAndSee
 	callstd 0x04
 	return
