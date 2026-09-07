@@ -6522,9 +6522,9 @@ MossdeepCity_StevensHouse_MapEvents: @ 0x0850B3C4
 	semantic_map_events 3, 2, 0, 4, MossdeepCity_StevensHouse_ObjectEvents, MossdeepCity_StevensHouse_WarpEvents, 0, MossdeepCity_StevensHouse_BgEvents
 MossdeepCity_House4_ObjectEvents: @ 0x0850B3D8
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x14, 0x00, 3, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_0820CC5C, 0x0000
+	semantic_object_event 0x01, 0x14, 0x00, 3, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, MossdeepCity_House4_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x05, 0x00, 6, 6, 0x03, 0x05, 1, 0, 0x0000, 0x0000, EventScript_JP_0820CC7B, 0x0000
+	semantic_object_event 0x02, 0x05, 0x00, 6, 6, 0x03, 0x05, 1, 0, 0x0000, 0x0000, MossdeepCity_House4_EventScript_NinjaBoy, 0x0000
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0xCB, 0x00, 2, 4, 0x03, 0x01, 1, 1, 0x0000, 0x0000, MossdeepCity_House4_EventScript_Skitty, 0x0000
 MossdeepCity_House4_WarpEvents: @ 0x0850B420

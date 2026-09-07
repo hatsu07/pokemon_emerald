@@ -92,24 +92,24 @@ MossdeepCity_StevensHouse_Text_CollectionOfRareRocks: @ 0x0820CC3F
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_0820CC5B: @ 0x0820CC5B
 	.byte 0x00
-.globl EventScript_JP_0820CC5C
-EventScript_JP_0820CC5C: @ 0x0820CC5C
+.globl MossdeepCity_House4_EventScript_Woman
+MossdeepCity_House4_EventScript_Woman: @ 0x0820CC5C
 	lock
 	faceplayer
 	checkflag 0x0864
-	goto_if 0x01, EventScript_JP_0820CC71
+	goto_if 0x01, MossdeepCity_House4_EventScript_CanBattleAtSecretBases
 	loadword 0x00, MossdeepCity_House4_Text_BrotherLikesToFindBases
 	callstd 0x04
 	release
 	end
 EventScript_0820CC71: @ 0x0820CC71
-EventScript_JP_0820CC71: @ 0x0820CC71
+MossdeepCity_House4_EventScript_CanBattleAtSecretBases: @ 0x0820CC71
 	loadword 0x00, MossdeepCity_House4_Text_BrotherLikesToVisitBasesAndBattle
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0820CC7B
-EventScript_JP_0820CC7B: @ 0x0820CC7B
+.globl MossdeepCity_House4_EventScript_NinjaBoy
+MossdeepCity_House4_EventScript_NinjaBoy: @ 0x0820CC7B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -117,14 +117,14 @@ EventScript_JP_0820CC7B: @ 0x0820CC7B
 	@ event command: special
 	special CheckPlayerHasSecretBase
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820CC98
+	goto_if 0x01, MossdeepCity_House4_EventScript_NoSecretBase
 	@ event command: special
 	special GetSecretBaseNearbyMapName
 	loadword 0x00, MossdeepCity_House4_Text_YouMadeSecretBaseNearX
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820CC98: @ 0x0820CC98
+MossdeepCity_House4_EventScript_NoSecretBase: @ 0x0820CC98
 	loadword 0x00, MossdeepCity_House4_Text_MakeSecretBase
 	callstd 0x04
 	release
