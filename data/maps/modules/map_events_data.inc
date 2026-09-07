@@ -5253,19 +5253,19 @@ RustboroCity_Gym_MapEvents: @ 0x08508D04
 	semantic_map_events 5, 2, 0, 2, RustboroCity_Gym_ObjectEvents, RustboroCity_Gym_WarpEvents, 0, RustboroCity_Gym_BgEvents
 RustboroCity_PokemonSchool_ObjectEvents: @ 0x08508D18
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0xBD, 0x00, 8, 6, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08202CD1, 0x0000
+	semantic_object_event 0x01, 0xBD, 0x00, 8, 6, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, RustboroCity_PokemonSchool_EventScript_GameboyKid1, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0xBD, 0x00, 9, 6, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_08202CDA, 0x0000
+	semantic_object_event 0x02, 0xBD, 0x00, 9, 6, 0x03, 0x09, 0, 0, 0x0000, 0x0000, RustboroCity_PokemonSchool_EventScript_GameboyKid2, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x0F, 0x00, 3, 8, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_08202CE3, 0x0000
+	semantic_object_event 0x03, 0x0F, 0x00, 3, 8, 0x03, 0x07, 0, 0, 0x0000, 0x0000, RustboroCity_PokemonSchool_EventScript_RichBoy, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x2F, 0x00, 10, 8, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_08202CEC, 0x0000
+	semantic_object_event 0x04, 0x2F, 0x00, 10, 8, 0x03, 0x07, 0, 0, 0x0000, 0x0000, RustboroCity_PokemonSchool_EventScript_Lass, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x26, 0x00, 3, 6, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08202CF5, 0x0000
+	semantic_object_event 0x05, 0x26, 0x00, 3, 6, 0x03, 0x08, 0, 0, 0x0000, 0x0000, RustboroCity_PokemonSchool_EventScript_SchoolKidM, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x30, 0x00, 5, 3, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_08202D07, 0x0000
+	semantic_object_event 0x06, 0x30, 0x00, 5, 3, 0x03, 0x08, 1, 1, 0x0000, 0x0000, RustboroCity_PokemonSchool_EventScript_Teacher, 0x0000
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0xDB, 0x00, 0, 10, 0x00, 0x07, 1, 1, 0x0000, 0x0000, EventScript_JP_08202DB2, 0x03E7
+	semantic_object_event 0x07, 0xDB, 0x00, 0, 10, 0x00, 0x07, 1, 1, 0x0000, 0x0000, RustboroCity_PokemonSchool_EventScript_Scott, 0x03E7
 RustboroCity_PokemonSchool_WarpEvents: @ 0x08508DC0
 	@ WarpEvent 0
 	semantic_warp_event 5, 10, 0x00, 0x04, MAP_NUM_RUSTBORO_CITY, MAP_GROUP_RUSTBORO_CITY
@@ -5273,15 +5273,15 @@ RustboroCity_PokemonSchool_WarpEvents: @ 0x08508DC0
 	semantic_warp_event 6, 10, 0x00, 0x04, MAP_NUM_RUSTBORO_CITY, MAP_GROUP_RUSTBORO_CITY
 RustboroCity_PokemonSchool_BgEvents: @ 0x08508DD0
 	@ BgEvent 0
-	semantic_bg_script_event 5, 2, 0x00, 0x00, EventScript_JP_08202C1B
+	semantic_bg_script_event 5, 2, 0x00, 0x00, RustboroCity_PokemonSchool_EventScript_Blackboard
 	@ BgEvent 1
-	semantic_bg_script_event 4, 2, 0x00, 0x00, EventScript_JP_08202C1B
+	semantic_bg_script_event 4, 2, 0x00, 0x00, RustboroCity_PokemonSchool_EventScript_Blackboard
 	@ BgEvent 2
-	semantic_bg_script_event 6, 2, 0x00, 0x00, EventScript_JP_08202C1B
+	semantic_bg_script_event 6, 2, 0x00, 0x00, RustboroCity_PokemonSchool_EventScript_Blackboard
 	@ BgEvent 3
-	semantic_bg_script_event 7, 2, 0x00, 0x00, EventScript_JP_08202C1B
+	semantic_bg_script_event 7, 2, 0x00, 0x00, RustboroCity_PokemonSchool_EventScript_Blackboard
 	@ BgEvent 4
-	semantic_bg_script_event 3, 5, 0x00, 0x00, EventScript_JP_08202CFE
+	semantic_bg_script_event 3, 5, 0x00, 0x00, RustboroCity_PokemonSchool_EventScript_StudentNotebook
 RustboroCity_PokemonSchool_MapEvents: @ 0x08508E0C
 	@ struct MapEvents
 	semantic_map_events 7, 2, 0, 5, RustboroCity_PokemonSchool_ObjectEvents, RustboroCity_PokemonSchool_WarpEvents, 0, RustboroCity_PokemonSchool_BgEvents
