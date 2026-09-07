@@ -5380,7 +5380,7 @@ RustboroCity_Flat1_2F_MapEvents: @ 0x085090E0
 	semantic_map_events 8, 1, 0, 0, RustboroCity_Flat1_2F_ObjectEvents, RustboroCity_Flat1_2F_WarpEvents, 0, 0
 RustboroCity_House1_ObjectEvents: @ 0x085090F4
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x1F, 0x00, 6, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_08203BC9, 0x0000
+	semantic_object_event 0x01, 0x1F, 0x00, 6, 4, 0x03, 0x09, 0, 0, 0x0000, 0x0000, RustboroCity_House1_EventScript_Trader, 0x0000
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x37, 0x00, 9, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, RustboroCity_House1_EventScript_AllSortsOfPlaces, 0x0000
 RustboroCity_House1_WarpEvents: @ 0x08509124

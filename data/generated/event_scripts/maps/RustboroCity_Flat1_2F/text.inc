@@ -141,14 +141,14 @@ RustboroCity_Flat1_2F_Text_ItsAPokemonPlushDoll: @ 0x08203BB9
 	@ analyzed canonical ROM range 0x08203BC8-0x08203C71
 	@ semantic recovery: script_data; byte-verified against linked ROM
 	.byte 0x00
-.globl EventScript_JP_08203BC9
-EventScript_JP_08203BC9: @ 0x08203BC9
+.globl RustboroCity_House1_EventScript_Trader
+RustboroCity_House1_EventScript_Trader: @ 0x08203BC9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x0099
-	goto_if 0x01, EventScript_JP_08203C5F
+	goto_if 0x01, RustboroCity_House1_EventScript_TradeCompleted
 	setvar 0x8008, 0x0000
 	copyvar 0x8004, 0x8008
 	specialvar_ 0x800D, 0x00FC
@@ -156,18 +156,18 @@ EventScript_JP_08203BC9: @ 0x08203BC9
 	loadword 0x00, RustboroCity_House1_Text_IllTradeIfYouWant
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08203C47
+	goto_if 0x01, RustboroCity_House1_EventScript_DeclineTrade
 	@ event command: special
 	special ChoosePartyMon
 	waitstate
 	copyvar 0x800A, 0x8004
 	compare_var_to_value 0x8004, 0x00FF
-	goto_if 0x01, EventScript_JP_08203C47
+	goto_if 0x01, RustboroCity_House1_EventScript_DeclineTrade
 	copyvar 0x8005, 0x800A
 	specialvar_ 0x800D, 0x00FF
 	copyvar 0x800B, 0x800D
 	compare_var_to_var 0x800D, 0x8009
-	goto_if 0x05, EventScript_JP_08203C51
+	goto_if 0x05, RustboroCity_House1_EventScript_NotRequestedMon
 	copyvar 0x8004, 0x8008
 	copyvar 0x8005, 0x800A
 	@ event command: special
@@ -180,18 +180,18 @@ EventScript_JP_08203BC9: @ 0x08203BC9
 	setflag 0x0099
 	release
 	end
-EventScript_JP_08203C47: @ 0x08203C47
+RustboroCity_House1_EventScript_DeclineTrade: @ 0x08203C47
 	loadword 0x00, RustboroCity_House1_Text_YouDontWantToThatsOkay
 	callstd 0x04
 	release
 	end
-EventScript_JP_08203C51: @ 0x08203C51
+RustboroCity_House1_EventScript_NotRequestedMon: @ 0x08203C51
 	bufferspeciesname 0x00, 0x8009
 	loadword 0x00, RustboroCity_House1_Text_DoesntLookLikeMonToMe
 	callstd 0x04
 	release
 	end
-EventScript_JP_08203C5F: @ 0x08203C5F
+RustboroCity_House1_EventScript_TradeCompleted: @ 0x08203C5F
 	loadword 0x00, RustboroCity_House1_Text_AnyPokemonCanBeCute
 	callstd 0x04
 	release
