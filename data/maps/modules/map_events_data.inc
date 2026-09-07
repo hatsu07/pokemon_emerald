@@ -5473,7 +5473,7 @@ RustboroCity_House3_MapEvents: @ 0x08509344
 	semantic_map_events 3, 2, 0, 0, RustboroCity_House3_ObjectEvents, RustboroCity_House3_WarpEvents, 0, 0
 FortreeCity_House1_ObjectEvents: @ 0x08509358
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x05, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_082041CB, 0x0000
+	semantic_object_event 0x01, 0x05, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, FortreeCity_House1_EventScript_Trader, 0x0000
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0xD0, 0x00, 2, 3, 0x03, 0x09, 0, 0, 0x0000, 0x0000, FortreeCity_House1_EventScript_Zigzagoon, 0x0000
 	@ ObjectEventTemplate 2

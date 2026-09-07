@@ -31,14 +31,14 @@ RustboroCity_House3_Text_Pekachu: @ 0x082041BF
 	@ analyzed canonical ROM range 0x082041CA-0x0820428A
 	@ semantic recovery: script_data; byte-verified against linked ROM
 	.byte 0x00
-.globl EventScript_JP_082041CB
-EventScript_JP_082041CB: @ 0x082041CB
+.globl FortreeCity_House1_EventScript_Trader
+FortreeCity_House1_EventScript_Trader: @ 0x082041CB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x009B
-	goto_if 0x01, EventScript_JP_08204265
+	goto_if 0x01, FortreeCity_House1_EventScript_TradeCompleted
 	setvar 0x8008, 0x0001
 	copyvar 0x8004, 0x8008
 	specialvar_ 0x800D, 0x00FC
@@ -46,18 +46,18 @@ EventScript_JP_082041CB: @ 0x082041CB
 	loadword 0x00, FortreeCity_House1_Text_YouWillTradeWontYou
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820424D
+	goto_if 0x01, FortreeCity_House1_EventScript_DeclineTrade
 	@ event command: special
 	special ChoosePartyMon
 	waitstate
 	copyvar 0x800A, 0x8004
 	compare_var_to_value 0x8004, 0x00FF
-	goto_if 0x01, EventScript_JP_0820424D
+	goto_if 0x01, FortreeCity_House1_EventScript_DeclineTrade
 	copyvar 0x8005, 0x800A
 	specialvar_ 0x800D, 0x00FF
 	copyvar 0x800B, 0x800D
 	compare_var_to_var 0x800D, 0x8009
-	goto_if 0x05, EventScript_JP_08204257
+	goto_if 0x05, FortreeCity_House1_EventScript_NotRequestedMon
 	copyvar 0x8004, 0x8008
 	copyvar 0x8005, 0x800A
 	@ event command: special
@@ -71,18 +71,18 @@ EventScript_JP_082041CB: @ 0x082041CB
 	setflag 0x009B
 	release
 	end
-EventScript_JP_0820424D: @ 0x0820424D
+FortreeCity_House1_EventScript_DeclineTrade: @ 0x0820424D
 	loadword 0x00, FortreeCity_House1_Text_YouWontTradeMe
 	callstd 0x04
 	release
 	end
-EventScript_JP_08204257: @ 0x08204257
+FortreeCity_House1_EventScript_NotRequestedMon: @ 0x08204257
 	bufferspeciesname 0x00, 0x8009
 	loadword 0x00, FortreeCity_House1_Text_ThisIsntAMon
 	callstd 0x04
 	release
 	end
-EventScript_JP_08204265: @ 0x08204265
+FortreeCity_House1_EventScript_TradeCompleted: @ 0x08204265
 	loadword 0x00, FortreeCity_House1_Text_GoingToMakeVolbeatStrong
 	callstd 0x04
 	release
