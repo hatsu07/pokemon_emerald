@@ -45,44 +45,44 @@ FieldScriptText_2563A5: @ 0x082563A5
 	@ analyzed canonical ROM range 0x082563C4-0x0825645B
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_082563C4: @ 0x082563C4
-EventScript_JP_082563C4: @ 0x082563C4
+MauvilleCity_PokemonCenter_1F_EventScript_Giddy: @ 0x082563C4
 	lock
 	faceplayer
 	loadword 0x00, FieldScriptText_256362
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_082563E5
+	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_TryTellTale
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08256448
+	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_DeclineGiddy
 	end
-EventScript_JP_082563E5: @ 0x082563E5
+MauvilleCity_PokemonCenter_1F_EventScript_TryTellTale: @ 0x082563E5
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special ScrSpecial_GiddyShouldTellAnotherTale
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08256427
+	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_GiddyTellTale
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08256452
+	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_ToldEnoughTales
 	end
-EventScript_JP_082563FF: @ 0x082563FF
+MauvilleCity_PokemonCenter_1F_EventScript_TryTellNewTale: @ 0x082563FF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special ScrSpecial_GiddyShouldTellAnotherTale
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08256419
+	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_GiddyStartNewTale
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08256452
+	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_ToldEnoughTales
 	end
-EventScript_JP_08256419: @ 0x08256419
+MauvilleCity_PokemonCenter_1F_EventScript_GiddyStartNewTale: @ 0x08256419
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_256397
 	callstd 0x04
-	goto EventScript_JP_08256427
+	goto MauvilleCity_PokemonCenter_1F_EventScript_GiddyTellTale
 	.byte 0x02
-EventScript_JP_08256427: @ 0x08256427
+MauvilleCity_PokemonCenter_1F_EventScript_GiddyTellTale: @ 0x08256427
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -92,17 +92,17 @@ EventScript_JP_08256427: @ 0x08256427
 	waitmessage
 	yesnobox 0x14, 0x08
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_082563FF
+	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_TryTellNewTale
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082563FF
+	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_TryTellNewTale
 	end
 EventScript_08256448: @ 0x08256448
-EventScript_JP_08256448: @ 0x08256448
+MauvilleCity_PokemonCenter_1F_EventScript_DeclineGiddy: @ 0x08256448
 	loadword 0x00, FieldScriptText_25638A
 	callstd 0x04
 	release
 	end
-EventScript_JP_08256452: @ 0x08256452
+MauvilleCity_PokemonCenter_1F_EventScript_ToldEnoughTales: @ 0x08256452
 	loadword 0x00, FieldScriptText_2563A5
 	callstd 0x04
 	release
