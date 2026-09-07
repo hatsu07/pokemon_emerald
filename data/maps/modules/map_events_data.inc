@@ -6244,11 +6244,11 @@ LilycoveCity_DepartmentStore_5F_MapEvents: @ 0x0850AB34
 	semantic_map_events 7, 3, 0, 0, LilycoveCity_DepartmentStore_5F_ObjectEvents, LilycoveCity_DepartmentStore_5F_WarpEvents, 0, 0
 LilycoveCity_DepartmentStoreRooftop_ObjectEvents: @ 0x0850AB48
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x17, 0x00, 4, 4, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_0820AEB4, 0x0000
+	semantic_object_event 0x01, 0x17, 0x00, 4, 4, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_DepartmentStoreRooftop_EventScript_Man, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x21, 0x00, 7, 5, 0x03, 0x05, 1, 0, 0x0000, 0x0000, EventScript_JP_0820AED8, 0x0000
+	semantic_object_event 0x02, 0x21, 0x00, 7, 5, 0x03, 0x05, 1, 0, 0x0000, 0x0000, LilycoveCity_DepartmentStoreRooftop_EventScript_ThirstyMan, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x54, 0x00, 6, 1, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_0820AE7B, 0x03C2
+	semantic_object_event 0x03, 0x54, 0x00, 6, 1, 0x03, 0x08, 1, 1, 0x0000, 0x0000, LilycoveCity_DepartmentStoreRooftop_EventScript_SaleWoman, 0x03C2
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x18, 0x00, 15, 5, 0x03, 0x08, 1, 0, 0x0000, 0x0000, LilycoveCity_DepartmentStoreRooftop_EventScript_SubstituteTutor, 0x0000
 LilycoveCity_DepartmentStoreRooftop_WarpEvents: @ 0x0850ABA8
@@ -6256,9 +6256,9 @@ LilycoveCity_DepartmentStoreRooftop_WarpEvents: @ 0x0850ABA8
 	semantic_warp_event 13, 3, 0x00, 0x02, MAP_NUM_LILYCOVE_CITY_DEPARTMENT_STORE_5F, MAP_GROUP_LILYCOVE_CITY_DEPARTMENT_STORE_5F
 LilycoveCity_DepartmentStoreRooftop_BgEvents: @ 0x0850ABB0
 	@ BgEvent 0
-	semantic_bg_script_event 9, 1, 0x00, 0x00, EventScript_JP_0820AEE1
+	semantic_bg_script_event 9, 1, 0x00, 0x00, LilycoveCity_DepartmentStoreRooftop_EventScript_VendingMachine
 	@ BgEvent 1
-	semantic_bg_script_event 10, 1, 0x00, 0x00, EventScript_JP_0820AEE1
+	semantic_bg_script_event 10, 1, 0x00, 0x00, LilycoveCity_DepartmentStoreRooftop_EventScript_VendingMachine
 LilycoveCity_DepartmentStoreRooftop_MapEvents: @ 0x0850ABC8
 	@ struct MapEvents
 	semantic_map_events 4, 1, 0, 2, LilycoveCity_DepartmentStoreRooftop_ObjectEvents, LilycoveCity_DepartmentStoreRooftop_WarpEvents, 0, LilycoveCity_DepartmentStoreRooftop_BgEvents
