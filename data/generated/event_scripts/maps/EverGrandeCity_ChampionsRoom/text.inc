@@ -138,9 +138,9 @@ gMapScriptDispatch_EverGrandeCity_Hall1_OnWarpIntoMap: @ 0x0821106B
 gMapScriptConditionTable_EverGrandeCity_Hall1_OnWarpIntoMap: @ 0x08211071
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_0821107B
+	.4byte EverGrandeCity_Hall1_EventScript_TurnPlayerNorth
 	.2byte 0
-EventScript_JP_0821107B: @ 0x0821107B
+EverGrandeCity_Hall1_EventScript_TurnPlayerNorth: @ 0x0821107B
 	turnobject 0x00FF, 0x02
 	end
 gMapScriptDispatch_EverGrandeCity_Hall2_OnWarpIntoMap: @ 0x08211080
@@ -151,9 +151,9 @@ gMapScriptDispatch_EverGrandeCity_Hall2_OnWarpIntoMap: @ 0x08211080
 gMapScriptConditionTable_EverGrandeCity_Hall2_OnWarpIntoMap: @ 0x08211086
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_08211090
+	.4byte EverGrandeCity_Hall2_EventScript_TurnPlayerNorth
 	.2byte 0
-EventScript_JP_08211090: @ 0x08211090
+EverGrandeCity_Hall2_EventScript_TurnPlayerNorth: @ 0x08211090
 	turnobject 0x00FF, 0x02
 	end
 gMapScriptDispatch_EverGrandeCity_Hall3_OnWarpIntoMap: @ 0x08211095
@@ -164,9 +164,9 @@ gMapScriptDispatch_EverGrandeCity_Hall3_OnWarpIntoMap: @ 0x08211095
 gMapScriptConditionTable_EverGrandeCity_Hall3_OnWarpIntoMap: @ 0x0821109B
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_082110A5
+	.4byte EverGrandeCity_Hall3_EventScript_TurnPlayerNorth
 	.2byte 0
-EventScript_JP_082110A5: @ 0x082110A5
+EverGrandeCity_Hall3_EventScript_TurnPlayerNorth: @ 0x082110A5
 	turnobject 0x00FF, 0x02
 	end
 gMapScriptDispatch_EverGrandeCity_Hall4_OnWarpIntoMap: @ 0x082110AA
@@ -177,9 +177,9 @@ gMapScriptDispatch_EverGrandeCity_Hall4_OnWarpIntoMap: @ 0x082110AA
 gMapScriptConditionTable_EverGrandeCity_Hall4_OnWarpIntoMap: @ 0x082110B0
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_082110BA
+	.4byte EverGrandeCity_Hall4_EventScript_TurnPlayerNorth
 	.2byte 0
-EventScript_JP_082110BA: @ 0x082110BA
+EverGrandeCity_Hall4_EventScript_TurnPlayerNorth: @ 0x082110BA
 	turnobject 0x00FF, 0x02
 	end
 gMapScriptDispatch_EverGrandeCity_Hall5_OnWarpIntoMap: @ 0x082110BF
@@ -190,38 +190,38 @@ gMapScriptDispatch_EverGrandeCity_Hall5_OnWarpIntoMap: @ 0x082110BF
 gMapScriptConditionTable_EverGrandeCity_Hall5_OnWarpIntoMap: @ 0x082110C5
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_082110CF
+	.4byte EverGrandeCity_Hall5_EventScript_TurnPlayerNorth
 	.2byte 0
-EventScript_JP_082110CF: @ 0x082110CF
+EverGrandeCity_Hall5_EventScript_TurnPlayerNorth: @ 0x082110CF
 	turnobject 0x00FF, 0x02
 	end
 gMapScriptDispatch_EverGrandeCity_PokemonLeague_1F_OnTransition_OnResume: @ 0x082110D4
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_082110DF
+	.4byte EverGrandeCity_PokemonLeague_1F_OnTransition
 	.byte 0x05
 	.4byte SharedMapScript_0824790F
 	.byte 0
-EventScript_JP_082110DF: @ 0x082110DF
+EverGrandeCity_PokemonLeague_1F_OnTransition: @ 0x082110DF
 	setrespawn 0x0014
 	setflag 0x08B4
 	checkflag 0x0107
-	call_if 0x00, EventScript_JP_082110EF
+	call_if 0x00, EverGrandeCity_PokemonLeague_1F_EventScript_GuardsBlockDoor
 	end
-EventScript_JP_082110EF: @ 0x082110EF
+EverGrandeCity_PokemonLeague_1F_EventScript_GuardsBlockDoor: @ 0x082110EF
 	setobjectxyperm 0x0003, 0x0009, 0x0002
 	setobjectxyperm 0x0004, 0x000A, 0x0002
 	return
-.globl EventScript_JP_082110FE
-EventScript_JP_082110FE: @ 0x082110FE
+.globl EverGrandeCity_PokemonLeague_1F_EventScript_Nurse
+EverGrandeCity_PokemonLeague_1F_EventScript_Nurse: @ 0x082110FE
 	setvar 0x800B, 0x0001
 	call 0x082429B8
 	waitmessage
 	waitbuttonpress
 	release
 	end
-.globl EventScript_JP_0821110C
-EventScript_JP_0821110C: @ 0x0821110C
+.globl EverGrandeCity_PokemonLeague_1F_EventScript_Clerk
+EverGrandeCity_PokemonLeague_1F_EventScript_Clerk: @ 0x0821110C
 	lock
 	faceplayer
 	message FieldScriptText_24390F
@@ -233,23 +233,23 @@ EventScript_JP_0821110C: @ 0x0821110C
 	end
 	.byte 0x00, 0x02, 0x00, 0x15, 0x00, 0x14, 0x00, 0x13, 0x00, 0x17, 0x00, 0x18, 0x00, 0x54, 0x00, 0x00
 	.byte 0x00, 0x6C, 0x02
-.globl EventScript_JP_08211136
-EventScript_JP_08211136: @ 0x08211136
+.globl EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard
+EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard: @ 0x08211136
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	checkflag 0x0107
-	goto_if 0x01, EventScript_JP_082111BB
+	goto_if 0x01, EverGrandeCity_PokemonLeague_1F_EventScript_GoForth
 	getplayerxy 0x4000, 0x4001
 	compare_var_to_value 0x4000, 0x000B
-	call_if 0x04, EventScript_JP_08211198
+	call_if 0x04, EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromRight
 	compare_var_to_value 0x4000, 0x0008
-	call_if 0x03, EventScript_JP_082111A3
+	call_if 0x03, EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromLeft
 	message EverGrandeCity_PokemonLeague_1F_Text_MustHaveAllGymBadges
 	waitmessage
 	delay 0x004B
 	checkflag 0x086C
-	goto_if 0x00, EventScript_JP_082111AE
+	goto_if 0x00, EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges
 	closemessage
 	@ event command: applymovement
 	applymovement 0x0003, EverGrandeCity_ChampionsRoom_Movement_WalkLeft_WalkInPlaceFastestDown
@@ -268,7 +268,7 @@ EventScript_JP_08211136: @ 0x08211136
 	setflag 0x0107
 	releaseall
 	end
-EventScript_JP_08211198: @ 0x08211198
+EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromRight: @ 0x08211198
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -276,7 +276,7 @@ EventScript_JP_08211198: @ 0x08211198
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_082111A3: @ 0x082111A3
+EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromLeft: @ 0x082111A3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -284,13 +284,13 @@ EventScript_JP_082111A3: @ 0x082111A3
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_082111AE: @ 0x082111AE
+EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges: @ 0x082111AE
 	playse 0x0020
 	loadword 0x00, EverGrandeCity_PokemonLeague_1F_Text_HaventObtainedAllBadges
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_082111BB: @ 0x082111BB
+EverGrandeCity_PokemonLeague_1F_EventScript_GoForth: @ 0x082111BB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement

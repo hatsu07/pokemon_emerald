@@ -6970,13 +6970,13 @@ EverGrandeCity_Hall5_MapEvents: @ 0x0850BF78
 	semantic_map_events 0, 4, 0, 0, 0, EverGrandeCity_Hall5_WarpEvents, 0, 0
 EverGrandeCity_PokemonLeague_1F_ObjectEvents: @ 0x0850BF8C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3A, 0x00, 3, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_082110FE, 0x0000
+	semantic_object_event 0x01, 0x3A, 0x00, 3, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EverGrandeCity_PokemonLeague_1F_EventScript_Nurse, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x53, 0x00, 16, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0821110C, 0x0000
+	semantic_object_event 0x02, 0x53, 0x00, 16, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EverGrandeCity_PokemonLeague_1F_EventScript_Clerk, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x21, 0x00, 8, 2, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_08211136, 0x0000
+	semantic_object_event 0x03, 0x21, 0x00, 8, 2, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x21, 0x00, 11, 2, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_08211136, 0x0000
+	semantic_object_event 0x04, 0x21, 0x00, 11, 2, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard, 0x0000
 EverGrandeCity_PokemonLeague_1F_WarpEvents: @ 0x0850BFEC
 	@ WarpEvent 0
 	semantic_warp_event 9, 11, 0x03, 0x00, MAP_NUM_EVER_GRANDE_CITY, MAP_GROUP_EVER_GRANDE_CITY
