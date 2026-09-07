@@ -822,18 +822,18 @@ LilycoveCity_ContestLobby_EventScript_ContestWinner6: @ 0x08206E21
 	drawcontestwinner 0x06
 	releaseall
 	end
-.globl EventScript_JP_08206E28
-EventScript_JP_08206E28: @ 0x08206E28
+.globl LilycoveCity_ContestLobby_EventScript_Blender3Boy
+LilycoveCity_ContestLobby_EventScript_Blender3Boy: @ 0x08206E28
 	loadword 0x00, FieldScriptText_2587AE
 	callstd 0x02
 	end
-.globl EventScript_JP_08206E31
-EventScript_JP_08206E31: @ 0x08206E31
+.globl LilycoveCity_ContestLobby_EventScript_Blender3Girl
+LilycoveCity_ContestLobby_EventScript_Blender3Girl: @ 0x08206E31
 	loadword 0x00, FieldScriptText_2587BA
 	callstd 0x02
 	end
-.globl EventScript_JP_08206E3A
-EventScript_JP_08206E3A: @ 0x08206E3A
+.globl LilycoveCity_ContestLobby_EventScript_BerryBlenderSpeedRecords
+LilycoveCity_ContestLobby_EventScript_BerryBlenderSpeedRecords: @ 0x08206E3A
 	lockall
 	@ event command: special
 	special ShowBerryBlenderRecordWindow
@@ -842,8 +842,8 @@ EventScript_JP_08206E3A: @ 0x08206E3A
 	special RemoveRecordsWindow
 	releaseall
 	end
-.globl EventScript_JP_08206E44
-EventScript_JP_08206E44: @ 0x08206E44
+.globl LilycoveCity_ContestLobby_EventScript_LinkContestResults
+LilycoveCity_ContestLobby_EventScript_LinkContestResults: @ 0x08206E44
 	lockall
 	setvar 0x8004, 0x0007
 	setvar 0x8005, 0x0007
@@ -854,62 +854,62 @@ EventScript_JP_08206E44: @ 0x08206E44
 	special RemoveRecordsWindow
 	releaseall
 	end
-.globl EventScript_JP_08206E58
-EventScript_JP_08206E58: @ 0x08206E58
+.globl LilycoveCity_ContestLobby_EventScript_BlendMaster
+LilycoveCity_ContestLobby_EventScript_BlendMaster: @ 0x08206E58
 	lock
 	faceplayer
 	loadword 0x00, BerryBlender_Text_BlendWithTheBlendMaster
 	callstd 0x04
-	goto EventScript_JP_08206EB9
+	goto LilycoveCity_ContestLobby_EventScript_FaceOriginalDirection
 	.byte 0x02
-.globl EventScript_JP_08206E68
-EventScript_JP_08206E68: @ 0x08206E68
+.globl LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker1
+LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker1: @ 0x08206E68
 	lock
 	loadword 0x00, BerryBlender_Text_WhoaAwesome
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08206E73
-EventScript_JP_08206E73: @ 0x08206E73
+.globl LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker2
+LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker2: @ 0x08206E73
 	lock
 	loadword 0x00, BerryBlender_Text_WickedlyFast
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08206E7E
-EventScript_JP_08206E7E: @ 0x08206E7E
+.globl LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker3
+LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker3: @ 0x08206E7E
 	lock
 	loadword 0x00, BerryBlender_Text_WhatAnExpert
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08206E89
-EventScript_JP_08206E89: @ 0x08206E89
+.globl LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker4
+LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker4: @ 0x08206E89
 	lock
 	faceplayer
 	loadword 0x00, BerryBlender_Text_MadeAmazingPokeblocksWithMaster
 	callstd 0x04
-	goto EventScript_JP_08206EB9
+	goto LilycoveCity_ContestLobby_EventScript_FaceOriginalDirection
 	.byte 0x02
-.globl EventScript_JP_08206E99
-EventScript_JP_08206E99: @ 0x08206E99
+.globl LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker5
+LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker5: @ 0x08206E99
 	lock
 	faceplayer
 	loadword 0x00, BerryBlender_Text_QualitiesOfBlendMaster
 	callstd 0x04
-	goto EventScript_JP_08206EB9
+	goto LilycoveCity_ContestLobby_EventScript_FaceOriginalDirection
 	.byte 0x02
-.globl EventScript_JP_08206EA9
-EventScript_JP_08206EA9: @ 0x08206EA9
+.globl LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker6
+LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker6: @ 0x08206EA9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	loadword 0x00, BerryBlender_Text_MasterWorksOnSkillsInMountains
 	callstd 0x04
-	goto EventScript_JP_08206EB9
+	goto LilycoveCity_ContestLobby_EventScript_FaceOriginalDirection
 	.byte 0x02
-EventScript_JP_08206EB9: @ 0x08206EB9
+LilycoveCity_ContestLobby_EventScript_FaceOriginalDirection: @ 0x08206EB9
 	closemessage
 	@ event command: applymovement
 	applymovement 0x800F, PetalburgCity_Ext_FaceOriginalDirection
