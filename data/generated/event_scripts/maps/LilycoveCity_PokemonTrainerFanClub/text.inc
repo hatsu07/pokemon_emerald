@@ -381,52 +381,52 @@ LilycoveCity_PokemonTrainerFanClub_Text_YourePowerfulButNotTrueStrength: @ 0x082
 gMapScriptDispatch_LilycoveCity_Harbor_OnTransition: @ 0x082094D4
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_082094DA
+	.4byte LilycoveCity_Harbor_OnTransition
 	.byte 0
-EventScript_JP_082094DA: @ 0x082094DA
+LilycoveCity_Harbor_OnTransition: @ 0x082094DA
 	@ event command: setescapewarp
 	setescapewarp MAP_ID_LILYCOVE_CITY, 0xFF, 0x000C, 0x0021
 	.byte 0x02
-.globl EventScript_JP_082094E3
-EventScript_JP_082094E3: @ 0x082094E3
+.globl LilycoveCity_Harbor_EventScript_FerryAttendant
+LilycoveCity_Harbor_EventScript_FerryAttendant: @ 0x082094E3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x0864
-	goto_if 0x00, EventScript_JP_08209A21
-	call EventScript_JP_08209668
-	call EventScript_JP_0820969A
-	call EventScript_JP_082096CC
-	call EventScript_JP_082096FE
-	call EventScript_JP_08209730
-	call EventScript_JP_0820977A
+	goto_if 0x00, LilycoveCity_Harbor_EventScript_FerryUnavailable
+	call LilycoveCity_Harbor_EventScript_GetEonTicketState
+	call LilycoveCity_Harbor_EventScript_GetAuroraTicketState
+	call LilycoveCity_Harbor_EventScript_GetOldSeaMapState
+	call LilycoveCity_Harbor_EventScript_GetMysticTicketState
+	call LilycoveCity_Harbor_EventScript_GetFirstTimeShowingTicket
+	call LilycoveCity_Harbor_EventScript_GetHasTicketsState
 	compare_var_to_value 0x400C, 0x0002
-	goto_if 0x01, EventScript_JP_08209824
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_OldSeaMapFirstTime
 	compare_var_to_value 0x400B, 0x0001
-	goto_if 0x01, EventScript_JP_082097C4
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_EonTicketFirstTime
 	compare_var_to_value 0x400B, 0x0002
-	goto_if 0x01, EventScript_JP_082097F4
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_AuroraTicketFirstTime
 	compare_var_to_value 0x400B, 0x0004
-	goto_if 0x01, EventScript_JP_08209824
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_OldSeaMapFirstTime
 	compare_var_to_value 0x400B, 0x0008
-	goto_if 0x01, EventScript_JP_082098F1
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_MysticTicketFirstTime
 	compare_var_to_value 0x400B, 0x0000
-	goto_if 0x05, EventScript_JP_08209921
-	goto EventScript_JP_08209554
+	goto_if 0x05, LilycoveCity_Harbor_EventScript_MultipleEventTicketsFirstTime
+	goto LilycoveCity_Harbor_EventScript_NoFirstTimeEventTickets
 	.byte 0x02
-EventScript_JP_08209554: @ 0x08209554
+LilycoveCity_Harbor_EventScript_NoFirstTimeEventTickets: @ 0x08209554
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	compare_var_to_value 0x400A, 0x0000
-	goto_if 0x01, EventScript_JP_08209A2B
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_NoEventTickets
 	loadword 0x00, BattleFrontier_OutsideWest_Text_MayISeeYourTicket_Copy_SlateportCity_Harbor
 	callstd 0x04
 	message BattleFrontier_OutsideWest_Text_WhereWouldYouLikeToGo_Copy_SlateportCity_Harbor
 	waitmessage
-	goto EventScript_JP_08209573
+	goto LilycoveCity_Harbor_EventScript_FerryRegularLocationSelect
 	.byte 0x02
-EventScript_JP_08209573: @ 0x08209573
+LilycoveCity_Harbor_EventScript_FerryRegularLocationSelect: @ 0x08209573
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0000
@@ -437,74 +437,74 @@ EventScript_JP_08209573: @ 0x08209573
 	special GetLilycoveSSTidalSelection
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_0820961D
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_GoToSlateport
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08209645
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_GoToBattleFrontier
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_082095DD
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_GoToSouthernIsland
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_082095ED
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_GoToNavelRock
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_082095FD
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_GoToBirthIsland
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_0820960D
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_GoToFarawayIsland
 	compare_var_to_value 0x8000, 0x0006
-	goto_if 0x01, EventScript_JP_08209AFA
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_ExitSailSelect
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_08209AFA
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_ExitSailSelect
 	end
-EventScript_JP_082095DD: @ 0x082095DD
+LilycoveCity_Harbor_EventScript_GoToSouthernIsland: @ 0x082095DD
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	call EventScript_JP_08209AA0
+	call LilycoveCity_Harbor_EventScript_BoardFerry
 	@ event command: warp
 	warp MAP_ID_SOUTHERN_ISLAND_EXTERIOR, 0xFF, 0x000D, 0x0016
 	.byte 0x27, 0x6C, 0x02
-EventScript_JP_082095ED: @ 0x082095ED
+LilycoveCity_Harbor_EventScript_GoToNavelRock: @ 0x082095ED
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	call EventScript_JP_08209AA0
+	call LilycoveCity_Harbor_EventScript_BoardFerry
 	@ event command: warp
 	warp MAP_ID_NAVEL_ROCK_HARBOR, 0xFF, 0x0008, 0x0004
 	.byte 0x27, 0x6C, 0x02
-EventScript_JP_082095FD: @ 0x082095FD
+LilycoveCity_Harbor_EventScript_GoToBirthIsland: @ 0x082095FD
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	call EventScript_JP_08209AA0
+	call LilycoveCity_Harbor_EventScript_BoardFerry
 	@ event command: warp
 	warp MAP_ID_BIRTH_ISLAND_HARBOR, 0xFF, 0x0008, 0x0004
 	.byte 0x27, 0x6C, 0x02
-EventScript_JP_0820960D: @ 0x0820960D
+LilycoveCity_Harbor_EventScript_GoToFarawayIsland: @ 0x0820960D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	call EventScript_JP_08209AA0
+	call LilycoveCity_Harbor_EventScript_BoardFerry
 	@ event command: warp
 	warp MAP_ID_FARAWAY_ISLAND_ENTRANCE, 0xFF, 0x000D, 0x0026
 	.byte 0x27, 0x6C, 0x02
-EventScript_JP_0820961D: @ 0x0820961D
+LilycoveCity_Harbor_EventScript_GoToSlateport: @ 0x0820961D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_OutsideWest_Text_SlateportItIs_Copy_SlateportCity_Harbor
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08209A94
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_FerryDestinationChangeMind
 	setvar 0x40B4, 0x0005
-	call EventScript_JP_08209AA0
+	call LilycoveCity_Harbor_EventScript_BoardFerry
 	@ event command: warp
 	warp MAP_ID_SS_TIDAL_CORRIDOR, 0xFF, 0x0001, 0x000A
 	.byte 0x27, 0x6C, 0x02
-EventScript_JP_08209645: @ 0x08209645
+LilycoveCity_Harbor_EventScript_GoToBattleFrontier: @ 0x08209645
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, SlateportCity_Harbor_Text_BattleFrontierItIs
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08209A94
-	call EventScript_JP_08209AA0
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_FerryDestinationChangeMind
+	call LilycoveCity_Harbor_EventScript_BoardFerry
 	@ event command: warp
 	warp MAP_ID_BATTLE_FRONTIER_OUTSIDE_WEST, 0xFF, 0x0013, 0x0043
 	.byte 0x27, 0x6C, 0x02
-EventScript_JP_08209668: @ 0x08209668
+LilycoveCity_Harbor_EventScript_GetEonTicketState: @ 0x08209668
 	setvar 0x400E, 0x0000
 	checkflag 0x08B3
 	goto_if 0x00, 0x08244178
@@ -516,7 +516,7 @@ EventScript_JP_08209668: @ 0x08209668
 	goto_if 0x01, 0x08244178
 	setvar 0x400E, 0x0002
 	return
-EventScript_JP_0820969A: @ 0x0820969A
+LilycoveCity_Harbor_EventScript_GetAuroraTicketState: @ 0x0820969A
 	setvar 0x400D, 0x0000
 	checkflag 0x08D5
 	goto_if 0x00, 0x08244178
@@ -528,7 +528,7 @@ EventScript_JP_0820969A: @ 0x0820969A
 	goto_if 0x01, 0x08244178
 	setvar 0x400D, 0x0002
 	return
-EventScript_JP_082096CC: @ 0x082096CC
+LilycoveCity_Harbor_EventScript_GetOldSeaMapState: @ 0x082096CC
 	setvar 0x400C, 0x0000
 	checkflag 0x08D6
 	goto_if 0x00, 0x08244178
@@ -540,7 +540,7 @@ EventScript_JP_082096CC: @ 0x082096CC
 	goto_if 0x01, 0x08244178
 	setvar 0x400C, 0x0002
 	return
-EventScript_JP_082096FE: @ 0x082096FE
+LilycoveCity_Harbor_EventScript_GetMysticTicketState: @ 0x082096FE
 	setvar 0x4009, 0x0000
 	checkflag 0x08E0
 	goto_if 0x00, 0x08244178
@@ -552,100 +552,100 @@ EventScript_JP_082096FE: @ 0x082096FE
 	goto_if 0x01, 0x08244178
 	setvar 0x4009, 0x0002
 	return
-EventScript_JP_08209730: @ 0x08209730
+LilycoveCity_Harbor_EventScript_GetFirstTimeShowingTicket: @ 0x08209730
 	setvar 0x400B, 0x0000
 	compare_var_to_value 0x400E, 0x0002
-	call_if 0x01, EventScript_JP_08209762
+	call_if 0x01, LilycoveCity_Harbor_EventScript_SetFirstTimeShowingEonTicket
 	compare_var_to_value 0x400D, 0x0002
-	call_if 0x01, EventScript_JP_08209768
+	call_if 0x01, LilycoveCity_Harbor_EventScript_SetFirstTimeShowingAuroraTicket
 	compare_var_to_value 0x400C, 0x0002
-	call_if 0x01, EventScript_JP_0820976E
+	call_if 0x01, LilycoveCity_Harbor_EventScript_SetFirstTimeShowingOldSeaMap
 	compare_var_to_value 0x4009, 0x0002
-	call_if 0x01, EventScript_JP_08209774
+	call_if 0x01, LilycoveCity_Harbor_EventScript_SetFirstTimeShowingMysticTicket
 	return
-EventScript_JP_08209762: @ 0x08209762
+LilycoveCity_Harbor_EventScript_SetFirstTimeShowingEonTicket: @ 0x08209762
 	addvar 0x400B, 0x0001
 	return
-EventScript_JP_08209768: @ 0x08209768
+LilycoveCity_Harbor_EventScript_SetFirstTimeShowingAuroraTicket: @ 0x08209768
 	addvar 0x400B, 0x0002
 	return
-EventScript_JP_0820976E: @ 0x0820976E
+LilycoveCity_Harbor_EventScript_SetFirstTimeShowingOldSeaMap: @ 0x0820976E
 	addvar 0x400B, 0x0004
 	return
-EventScript_JP_08209774: @ 0x08209774
+LilycoveCity_Harbor_EventScript_SetFirstTimeShowingMysticTicket: @ 0x08209774
 	addvar 0x400B, 0x0008
 	return
-EventScript_JP_0820977A: @ 0x0820977A
+LilycoveCity_Harbor_EventScript_GetHasTicketsState: @ 0x0820977A
 	setvar 0x400A, 0x0000
 	compare_var_to_value 0x400E, 0x0001
-	call_if 0x01, EventScript_JP_082097AC
+	call_if 0x01, LilycoveCity_Harbor_EventScript_SetHasEonTicket
 	compare_var_to_value 0x400D, 0x0001
-	call_if 0x01, EventScript_JP_082097B2
+	call_if 0x01, LilycoveCity_Harbor_EventScript_SetHasAuroraTicket
 	compare_var_to_value 0x400C, 0x0001
-	call_if 0x01, EventScript_JP_082097B8
+	call_if 0x01, LilycoveCity_Harbor_EventScript_SetHasOldSeaMap
 	compare_var_to_value 0x4009, 0x0001
-	call_if 0x01, EventScript_JP_082097BE
+	call_if 0x01, LilycoveCity_Harbor_EventScript_SetHasMysticTicket
 	return
-EventScript_JP_082097AC: @ 0x082097AC
+LilycoveCity_Harbor_EventScript_SetHasEonTicket: @ 0x082097AC
 	addvar 0x400A, 0x0001
 	return
-EventScript_JP_082097B2: @ 0x082097B2
+LilycoveCity_Harbor_EventScript_SetHasAuroraTicket: @ 0x082097B2
 	addvar 0x400A, 0x0002
 	return
-EventScript_JP_082097B8: @ 0x082097B8
+LilycoveCity_Harbor_EventScript_SetHasOldSeaMap: @ 0x082097B8
 	addvar 0x400A, 0x0004
 	return
-EventScript_JP_082097BE: @ 0x082097BE
+LilycoveCity_Harbor_EventScript_SetHasMysticTicket: @ 0x082097BE
 	addvar 0x400A, 0x0008
 	return
-EventScript_JP_082097C4: @ 0x082097C4
+LilycoveCity_Harbor_EventScript_EonTicketFirstTime: @ 0x082097C4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setflag 0x01AE
 	loadword 0x00, EventTicket_Text_ThatPass
 	callstd 0x04
 	closemessage
-	call EventScript_JP_082099C2
+	call LilycoveCity_Harbor_EventScript_GetEventTicketSailor
 	loadword 0x00, EventTicket_Text_ShowEonTicket
 	callstd 0x04
-	goto EventScript_JP_082097E3
+	goto LilycoveCity_Harbor_EventScript_GoToSouthernIslandFirstTime
 	.byte 0x02
-EventScript_JP_082097E3: @ 0x082097E3
+LilycoveCity_Harbor_EventScript_GoToSouthernIslandFirstTime: @ 0x082097E3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	closemessage
-	call EventScript_JP_082099E8
+	call LilycoveCity_Harbor_EventScript_BoardFerryWithSailor
 	@ event command: warp
 	warp MAP_ID_SOUTHERN_ISLAND_EXTERIOR, 0xFF, 0x000D, 0x0016
 	.byte 0x27, 0x6C, 0x02
-EventScript_JP_082097F4: @ 0x082097F4
+LilycoveCity_Harbor_EventScript_AuroraTicketFirstTime: @ 0x082097F4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setflag 0x01AF
 	loadword 0x00, EventTicket_Text_ThatPass
 	callstd 0x04
 	closemessage
-	call EventScript_JP_082099C2
+	call LilycoveCity_Harbor_EventScript_GetEventTicketSailor
 	loadword 0x00, EventTicket_Text_OddTicketGetOnBoard
 	callstd 0x04
-	goto EventScript_JP_08209813
+	goto LilycoveCity_Harbor_EventScript_GoToBirthIslandFirstTime
 	.byte 0x02
-EventScript_JP_08209813: @ 0x08209813
+LilycoveCity_Harbor_EventScript_GoToBirthIslandFirstTime: @ 0x08209813
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	closemessage
-	call EventScript_JP_082099E8
+	call LilycoveCity_Harbor_EventScript_BoardFerryWithSailor
 	@ event command: warp
 	warp MAP_ID_BIRTH_ISLAND_HARBOR, 0xFF, 0x0008, 0x0004
 	.byte 0x27, 0x6C, 0x02
-EventScript_JP_08209824: @ 0x08209824
+LilycoveCity_Harbor_EventScript_OldSeaMapFirstTime: @ 0x08209824
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setflag 0x01B0
 	loadword 0x00, EventTicket_Text_ShowOldSeaMap
 	callstd 0x04
 	closemessage
-	call EventScript_JP_082099C2
+	call LilycoveCity_Harbor_EventScript_GetEventTicketSailor
 	loadword 0x00, EventTicket_Text_OldSeaMapTooFar
 	callstd 0x04
 	closemessage
@@ -663,68 +663,68 @@ EventScript_JP_08209824: @ 0x08209824
 	@ event command: waitmovement
 	waitmovement 0x0000
 	compare_var_to_value 0x800C, 0x0002
-	call_if 0x01, EventScript_JP_08209B2A
+	call_if 0x01, LilycoveCity_Harbor_EventScript_MoveSailorOutOfWayNorth
 	compare_var_to_value 0x800C, 0x0004
-	call_if 0x01, EventScript_JP_08209B35
+	call_if 0x01, LilycoveCity_Harbor_EventScript_MoveSailorOutOfWayEast
 	@ event command: addobject
 	addobject 0x0005
 	compare_var_to_value 0x800C, 0x0002
-	call_if 0x01, EventScript_JP_08209B49
+	call_if 0x01, LilycoveCity_Harbor_EventScript_BrineyFaceSailorNorth
 	compare_var_to_value 0x800C, 0x0004
-	call_if 0x01, EventScript_JP_08209B54
+	call_if 0x01, LilycoveCity_Harbor_EventScript_BrineyFaceSailorEast
 	loadword 0x00, EventTicket_Text_BrineyHoldOnASecond
 	callstd 0x04
 	compare_var_to_value 0x800C, 0x0002
-	call_if 0x01, EventScript_JP_08209B5F
+	call_if 0x01, LilycoveCity_Harbor_EventScript_BrineyFacePlayerNorth
 	compare_var_to_value 0x800C, 0x0004
-	call_if 0x01, EventScript_JP_08209B6A
+	call_if 0x01, LilycoveCity_Harbor_EventScript_BrineyFacePlayerEast
 	loadword 0x00, EventTicket_Text_BrineyLetsSail
 	callstd 0x04
 	closemessage
 	compare_var_to_value 0x800C, 0x0002
-	call_if 0x01, EventScript_JP_08209B75
+	call_if 0x01, LilycoveCity_Harbor_EventScript_BoardFerryWithBrineyAndSailorNorth
 	compare_var_to_value 0x800C, 0x0004
-	call_if 0x01, EventScript_JP_08209B8E
+	call_if 0x01, LilycoveCity_Harbor_EventScript_BoardFerryWithBrineyAndSailorEast
 	setvar 0x8004, 0x0002
 	call 0x08243265
 	@ event command: warp
 	warp MAP_ID_FARAWAY_ISLAND_ENTRANCE, 0xFF, 0x000D, 0x0026
 	.byte 0x27, 0x6C, 0x02
-EventScript_JP_082098E0: @ 0x082098E0
+LilycoveCity_Harbor_EventScript_GoToFarawayIslandFirstTime: @ 0x082098E0
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	closemessage
-	call EventScript_JP_082099E8
+	call LilycoveCity_Harbor_EventScript_BoardFerryWithSailor
 	@ event command: warp
 	warp MAP_ID_FARAWAY_ISLAND_ENTRANCE, 0xFF, 0x000D, 0x0026
 	.byte 0x27, 0x6C, 0x02
-EventScript_JP_082098F1: @ 0x082098F1
+LilycoveCity_Harbor_EventScript_MysticTicketFirstTime: @ 0x082098F1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setflag 0x01DB
 	loadword 0x00, EventTicket_Text_ThatPass
 	callstd 0x04
 	closemessage
-	call EventScript_JP_082099C2
+	call LilycoveCity_Harbor_EventScript_GetEventTicketSailor
 	loadword 0x00, EventTicket_Text_OddTicketGetOnBoard
 	callstd 0x04
-	goto EventScript_JP_08209910
+	goto LilycoveCity_Harbor_EventScript_GoToNavelRockFirstTime
 	.byte 0x02
-EventScript_JP_08209910: @ 0x08209910
+LilycoveCity_Harbor_EventScript_GoToNavelRockFirstTime: @ 0x08209910
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	closemessage
-	call EventScript_JP_082099E8
+	call LilycoveCity_Harbor_EventScript_BoardFerryWithSailor
 	@ event command: warp
 	warp MAP_ID_NAVEL_ROCK_HARBOR, 0xFF, 0x0008, 0x0004
 	.byte 0x27, 0x6C, 0x02
-EventScript_JP_08209921: @ 0x08209921
+LilycoveCity_Harbor_EventScript_MultipleEventTicketsFirstTime: @ 0x08209921
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventTicket_Text_ThatPass
 	callstd 0x04
 	closemessage
-	call EventScript_JP_082099C2
+	call LilycoveCity_Harbor_EventScript_GetEventTicketSailor
 	message EventTicket_Text_OddTicketsWhereTo
 	waitmessage
 	setvar 0x8004, 0x0001
@@ -735,20 +735,20 @@ EventScript_JP_08209921: @ 0x08209921
 	special GetLilycoveSSTidalSelection
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_082097E3
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_GoToSouthernIslandFirstTime
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08209910
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_GoToNavelRockFirstTime
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_08209813
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_GoToBirthIslandFirstTime
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_082098E0
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_GoToFarawayIslandFirstTime
 	compare_var_to_value 0x8000, 0x0006
-	goto_if 0x01, EventScript_JP_0820998A
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_ExitFirstTimeTicketSailSelect
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_0820998A
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_ExitFirstTimeTicketSailSelect
 	release
 	end
-EventScript_JP_0820998A: @ 0x0820998A
+LilycoveCity_Harbor_EventScript_ExitFirstTimeTicketSailSelect: @ 0x0820998A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventTicket_Text_AsYouLike
@@ -773,7 +773,7 @@ EventScript_JP_0820998A: @ 0x0820998A
 	callstd 0x04
 	release
 	end
-EventScript_JP_082099C2: @ 0x082099C2
+LilycoveCity_Harbor_EventScript_GetEventTicketSailor: @ 0x082099C2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -792,7 +792,7 @@ EventScript_JP_082099C2: @ 0x082099C2
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_082099E8: @ 0x082099E8
+LilycoveCity_Harbor_EventScript_BoardFerryWithSailor: @ 0x082099E8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -803,42 +803,42 @@ EventScript_JP_082099E8: @ 0x082099E8
 	@ event command: removeobject
 	removeobject 0x0004
 	compare_var_to_value 0x800C, 0x0002
-	call_if 0x01, EventScript_JP_08209AEF
+	call_if 0x01, LilycoveCity_Harbor_EventScript_PlayerBoardFerryNorth
 	compare_var_to_value 0x800C, 0x0004
-	call_if 0x01, EventScript_JP_08209AE4
+	call_if 0x01, LilycoveCity_Harbor_EventScript_PlayerBoardFerryEast
 	delay 0x001E
 	@ event command: hideobjectat
 	hideobjectat 0x00FF, MAP_ID_PETALBURG_CITY
 	setvar 0x8004, 0x0002
 	call 0x08243265
 	return
-EventScript_JP_08209A21: @ 0x08209A21
+LilycoveCity_Harbor_EventScript_FerryUnavailable: @ 0x08209A21
 	loadword 0x00, SlateportCity_Harbor_Text_FerryServiceUnavailable
 	callstd 0x04
 	release
 	end
-EventScript_JP_08209A2B: @ 0x08209A2B
+LilycoveCity_Harbor_EventScript_NoEventTickets: @ 0x08209A2B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_OutsideWest_Text_MayISeeYourTicket_Copy_SlateportCity_Harbor
 	callstd 0x04
 	message BattleFrontier_OutsideWest_Text_WhereWouldYouLikeToGo_Copy_SlateportCity_Harbor
 	waitmessage
-	goto EventScript_JP_08209573
+	goto LilycoveCity_Harbor_EventScript_FerryRegularLocationSelect
 	.byte 0x02, 0x0F, 0x00, 0x16, 0x9C, 0x20, 0x08, 0x09, 0x04, 0x6C, 0x02, 0x0F, 0x00, 0x8F, 0x9C, 0x20
 	.byte 0x08, 0x09, 0x05, 0x21, 0x0D, 0x80, 0x00, 0x00, 0x06, 0x01, 0x94, 0x9A, 0x20, 0x08, 0x16, 0xB4
 	.byte 0x40, 0x05, 0x00, 0x04, 0xA0, 0x9A, 0x20, 0x08, 0x39, 0x19, 0x29, 0xFF, 0x01, 0x00, 0x0A, 0x00
 	.byte 0x27, 0x6C, 0x02, 0x0F, 0x00, 0x9B, 0x9C, 0x20, 0x08, 0x09, 0x05, 0x21, 0x0D, 0x80, 0x00, 0x00
 	.byte 0x06, 0x01, 0x94, 0x9A, 0x20, 0x08, 0x04, 0xA0, 0x9A, 0x20, 0x08, 0x39, 0x1A, 0x04, 0xFF, 0x13
 	.byte 0x00, 0x43, 0x00, 0x27, 0x6C, 0x02
-EventScript_JP_08209A94: @ 0x08209A94
+LilycoveCity_Harbor_EventScript_FerryDestinationChangeMind: @ 0x08209A94
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message BattleFrontier_OutsideWest_Text_ThenWhereWouldYouLikeToGo_Copy_Data
 	waitmessage
-	goto EventScript_JP_08209573
+	goto LilycoveCity_Harbor_EventScript_FerryRegularLocationSelect
 	.byte 0x02
-EventScript_JP_08209AA0: @ 0x08209AA0
+LilycoveCity_Harbor_EventScript_BoardFerry: @ 0x08209AA0
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, BattleFrontier_OutsideWest_Text_PleaseBoardFerry_Copy_Data
@@ -852,93 +852,93 @@ EventScript_JP_08209AA0: @ 0x08209AA0
 	@ event command: hideobjectat
 	hideobjectat 0x800F, MAP_ID_LILYCOVE_CITY_HARBOR
 	compare_var_to_value 0x800C, 0x0002
-	call_if 0x01, EventScript_JP_08209AEF
+	call_if 0x01, LilycoveCity_Harbor_EventScript_PlayerBoardFerryNorth
 	compare_var_to_value 0x800C, 0x0004
-	call_if 0x01, EventScript_JP_08209AE4
+	call_if 0x01, LilycoveCity_Harbor_EventScript_PlayerBoardFerryEast
 	delay 0x001E
 	@ event command: hideobjectat
 	hideobjectat 0x00FF, MAP_ID_PETALBURG_CITY
 	setvar 0x8004, 0x0002
 	call 0x08243265
 	return
-EventScript_JP_08209AE4: @ 0x08209AE4
+LilycoveCity_Harbor_EventScript_PlayerBoardFerryEast: @ 0x08209AE4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, LilycoveCity_PokemonTrainerFanClub_Movement_WalkRight_WalkInPlaceFastestUp
+	applymovement 0x00FF, LilycoveCity_Harbor_Movement_PlayerBoardFerryEast
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08209AEF: @ 0x08209AEF
+LilycoveCity_Harbor_EventScript_PlayerBoardFerryNorth: @ 0x08209AEF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x00FF, LilycoveCity_PokemonTrainerFanClub_Movement_WalkUp
+	applymovement 0x00FF, LilycoveCity_Harbor_Movement_PlayerBoardFerryNorth
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08209AFA: @ 0x08209AFA
+LilycoveCity_Harbor_EventScript_ExitSailSelect: @ 0x08209AFA
 	loadword 0x00, BattleFrontier_OutsideWest_Text_SailWithUsAnotherTime_Copy_SlateportCity_Harbor
 	callstd 0x04
 	release
 	end
-LilycoveCity_PokemonTrainerFanClub_Movement_WalkRight_WalkInPlaceFastestUp: @ 0x08209B04
+LilycoveCity_Harbor_Movement_PlayerBoardFerryEast: @ 0x08209B04
 	@ object movement sequence
 	walk_right
 	walk_in_place_fastest_up
 	step_end
-LilycoveCity_PokemonTrainerFanClub_Movement_WalkUp: @ 0x08209B07
+LilycoveCity_Harbor_Movement_PlayerBoardFerryNorth: @ 0x08209B07
 	@ object movement sequence
 	walk_up
 	step_end
-	.globl LilycoveCity_PokemonTrainerFanClub_Movement_WalkUp_1
-LilycoveCity_PokemonTrainerFanClub_Movement_WalkUp_1: @ 0x08209B09
+	.globl LilycoveCity_Harbor_Movement_UnusedBoardFerry
+LilycoveCity_Harbor_Movement_UnusedBoardFerry: @ 0x08209B09
 	.byte 0x09, 0xFE
-.globl EventScript_JP_08209B0B
-EventScript_JP_08209B0B: @ 0x08209B0B
+.globl LilycoveCity_Harbor_EventScript_Sailor
+LilycoveCity_Harbor_EventScript_Sailor: @ 0x08209B0B
 	lock
 	faceplayer
 	checkflag 0x0864
-	goto_if 0x01, EventScript_JP_08209B20
+	goto_if 0x01, LilycoveCity_Harbor_EventScript_SailorFerryAvailable
 	loadword 0x00, FieldScriptText_209CCE
 	callstd 0x04
 	release
 	end
-EventScript_JP_08209B20: @ 0x08209B20
+LilycoveCity_Harbor_EventScript_SailorFerryAvailable: @ 0x08209B20
 	loadword 0x00, FieldScriptText_209D18
 	callstd 0x04
 	release
 	end
-EventScript_JP_08209B2A: @ 0x08209B2A
+LilycoveCity_Harbor_EventScript_MoveSailorOutOfWayNorth: @ 0x08209B2A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0004, LilycoveCity_PokemonTrainerFanClub_Movement_WalkInPlaceFastestRight_LockFacingDirection_WalkLeft_UnlockFacingDirection
+	applymovement 0x0004, LilycoveCity_Harbor_Movement_SailorOutOfWayNorth
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08209B35: @ 0x08209B35
+LilycoveCity_Harbor_EventScript_MoveSailorOutOfWayEast: @ 0x08209B35
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0004, LilycoveCity_PokemonTrainerFanClub_Movement_LockFacingDirection_WalkDown_UnlockFacingDirection
+	applymovement 0x0004, LilycoveCity_Harbor_Movement_SailorOutOfWayEast
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-LilycoveCity_PokemonTrainerFanClub_Movement_WalkInPlaceFastestRight_LockFacingDirection_WalkLeft_UnlockFacingDirection: @ 0x08209B40
+LilycoveCity_Harbor_Movement_SailorOutOfWayNorth: @ 0x08209B40
 	@ object movement sequence
 	walk_in_place_fastest_right
 	lock_facing_direction
 	walk_left
 	unlock_facing_direction
 	step_end
-LilycoveCity_PokemonTrainerFanClub_Movement_LockFacingDirection_WalkDown_UnlockFacingDirection: @ 0x08209B45
+LilycoveCity_Harbor_Movement_SailorOutOfWayEast: @ 0x08209B45
 	@ object movement sequence
 	lock_facing_direction
 	walk_down
 	unlock_facing_direction
 	step_end
-EventScript_JP_08209B49: @ 0x08209B49
+LilycoveCity_Harbor_EventScript_BrineyFaceSailorNorth: @ 0x08209B49
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -946,7 +946,7 @@ EventScript_JP_08209B49: @ 0x08209B49
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08209B54: @ 0x08209B54
+LilycoveCity_Harbor_EventScript_BrineyFaceSailorEast: @ 0x08209B54
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -954,7 +954,7 @@ EventScript_JP_08209B54: @ 0x08209B54
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08209B5F: @ 0x08209B5F
+LilycoveCity_Harbor_EventScript_BrineyFacePlayerNorth: @ 0x08209B5F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -962,7 +962,7 @@ EventScript_JP_08209B5F: @ 0x08209B5F
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08209B6A: @ 0x08209B6A
+LilycoveCity_Harbor_EventScript_BrineyFacePlayerEast: @ 0x08209B6A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -970,44 +970,44 @@ EventScript_JP_08209B6A: @ 0x08209B6A
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08209B75: @ 0x08209B75
+LilycoveCity_Harbor_EventScript_BoardFerryWithBrineyAndSailorNorth: @ 0x08209B75
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0005, LilycoveCity_PokemonTrainerFanClub_Movement_WalkInPlaceFastestUp_Delay8_SetInvisible
+	applymovement 0x0005, LilycoveCity_Harbor_Movement_BrineyBoardFerry
 	@ event command: applymovement
-	applymovement 0x00FF, LilycoveCity_PokemonTrainerFanClub_Movement_Delay16_WalkUp_Delay16_SetInvisible
+	applymovement 0x00FF, LilycoveCity_Harbor_Movement_PlayerBoardWithBrineyNorth
 	@ event command: applymovement
-	applymovement 0x0004, LilycoveCity_PokemonTrainerFanClub_Movement_Delay16X3_WalkRight_WalkInPlaceFastestUp_Delay16_SetInvisible
+	applymovement 0x0004, LilycoveCity_Harbor_Movement_SailorBoardWithBrineyNorth
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08209B8E: @ 0x08209B8E
+LilycoveCity_Harbor_EventScript_BoardFerryWithBrineyAndSailorEast: @ 0x08209B8E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x0005, LilycoveCity_PokemonTrainerFanClub_Movement_WalkInPlaceFastestUp_Delay8_SetInvisible
+	applymovement 0x0005, LilycoveCity_Harbor_Movement_BrineyBoardFerry
 	@ event command: applymovement
-	applymovement 0x00FF, LilycoveCity_PokemonTrainerFanClub_Movement_Delay16_WalkRight_WalkInPlaceFastestUp_Delay16_SetInvisible
+	applymovement 0x00FF, LilycoveCity_Harbor_Movement_PlayerBoardWithBrineyEast
 	@ event command: applymovement
-	applymovement 0x0004, LilycoveCity_PokemonTrainerFanClub_Movement_Delay16X3_WalkUp_Delay16_SetInvisible
+	applymovement 0x0004, LilycoveCity_Harbor_Movement_SailorBoardWithBrineyEast
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-LilycoveCity_PokemonTrainerFanClub_Movement_WalkInPlaceFastestUp_Delay8_SetInvisible: @ 0x08209BA7
+LilycoveCity_Harbor_Movement_BrineyBoardFerry: @ 0x08209BA7
 	@ object movement sequence
 	walk_in_place_fastest_up
 	delay_8
 	set_invisible
 	step_end
-LilycoveCity_PokemonTrainerFanClub_Movement_Delay16_WalkUp_Delay16_SetInvisible: @ 0x08209BAB
+LilycoveCity_Harbor_Movement_PlayerBoardWithBrineyNorth: @ 0x08209BAB
 	@ object movement sequence
 	delay_16
 	walk_up
 	delay_16
 	set_invisible
 	step_end
-LilycoveCity_PokemonTrainerFanClub_Movement_Delay16X3_WalkRight_WalkInPlaceFastestUp_Delay16_SetInvisible: @ 0x08209BB0
+LilycoveCity_Harbor_Movement_SailorBoardWithBrineyNorth: @ 0x08209BB0
 	@ object movement sequence
 	delay_16
 	delay_16
@@ -1017,7 +1017,7 @@ LilycoveCity_PokemonTrainerFanClub_Movement_Delay16X3_WalkRight_WalkInPlaceFaste
 	delay_16
 	set_invisible
 	step_end
-LilycoveCity_PokemonTrainerFanClub_Movement_Delay16_WalkRight_WalkInPlaceFastestUp_Delay16_SetInvisible: @ 0x08209BB8
+LilycoveCity_Harbor_Movement_PlayerBoardWithBrineyEast: @ 0x08209BB8
 	@ object movement sequence
 	delay_16
 	walk_right
@@ -1025,7 +1025,7 @@ LilycoveCity_PokemonTrainerFanClub_Movement_Delay16_WalkRight_WalkInPlaceFastest
 	delay_16
 	set_invisible
 	step_end
-LilycoveCity_PokemonTrainerFanClub_Movement_Delay16X3_WalkUp_Delay16_SetInvisible: @ 0x08209BBE
+LilycoveCity_Harbor_Movement_SailorBoardWithBrineyEast: @ 0x08209BBE
 	@ object movement sequence
 	delay_16
 	delay_16

@@ -6040,11 +6040,11 @@ LilycoveCity_PokemonTrainerFanClub_MapEvents: @ 0x0850A534
 	semantic_map_events 9, 2, 0, 0, LilycoveCity_PokemonTrainerFanClub_ObjectEvents, LilycoveCity_PokemonTrainerFanClub_WarpEvents, 0, 0
 LilycoveCity_Harbor_ObjectEvents: @ 0x0850A548
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x2D, 0x00, 8, 10, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_082094E3, 0x038C
+	semantic_object_event 0x01, 0x2D, 0x00, 8, 10, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_Harbor_EventScript_FerryAttendant, 0x038C
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0x8C, 0x00, 8, 9, 0x01, 0x0A, 0, 0, 0x0000, 0x0000, 0, 0x035D
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x31, 0x00, 3, 13, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_08209B0B, 0x0000
+	semantic_object_event 0x03, 0x31, 0x00, 3, 13, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_Harbor_EventScript_Sailor, 0x0000
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0x31, 0x00, 8, 10, 0x03, 0x08, 0, 0, 0x0000, 0x0000, 0, 0x038D
 	@ ObjectEventTemplate 4
