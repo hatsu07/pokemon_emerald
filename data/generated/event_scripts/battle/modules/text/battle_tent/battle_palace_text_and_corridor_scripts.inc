@@ -354,9 +354,9 @@ gMapScriptDispatch_BattleFrontier_BattlePalaceCorridor_OnFrame: @ 0x0822AF25
 gMapScriptConditionTable_BattleFrontier_BattlePalaceCorridor_OnFrame: @ 0x0822AF2B
 	@ conditional map script table
 	.2byte 0x4000, 0x0000
-	.4byte EventScript_JP_0822AF35
+	.4byte BattleFrontier_BattlePalaceCorridor_EventScript_WalkThroughCorridor
 	.2byte 0
-EventScript_JP_0822AF35: @ 0x0822AF35
+BattleFrontier_BattlePalaceCorridor_EventScript_WalkThroughCorridor: @ 0x0822AF35
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	delay 0x0010
@@ -371,22 +371,22 @@ EventScript_JP_0822AF35: @ 0x0822AF35
 	@ event command: special
 	special CallBattlePalaceFunction
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_0822B00D
+	call_if 0x01, BattleFrontier_BattlePalaceCorridor_EventScript_RandomComment1
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_0822B016
+	call_if 0x01, BattleFrontier_BattlePalaceCorridor_EventScript_RandomComment2
 	compare_var_to_value 0x800D, 0x0002
-	call_if 0x01, EventScript_JP_0822B01F
+	call_if 0x01, BattleFrontier_BattlePalaceCorridor_EventScript_RandomComment3
 	compare_var_to_value 0x800D, 0x0003
-	call_if 0x01, EventScript_JP_0822B028
+	call_if 0x01, BattleFrontier_BattlePalaceCorridor_EventScript_StreakComment
 	compare_var_to_value 0x800D, 0x0004
-	call_if 0x01, EventScript_JP_0822B031
+	call_if 0x01, BattleFrontier_BattlePalaceCorridor_EventScript_LongStreakComment
 	closemessage
 	setvar 0x8004, 0x0001
 	setvar 0x8005, 0x0001
 	@ event command: special
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0822AFD5
+	goto_if 0x01, BattleFrontier_BattlePalaceCorridor_EventScript_WalkToOpenBattleRoom
 	@ event command: applymovement
 	applymovement 0x0001, BattleFrontier_BattlePalaceCorridor_Movement_WalkUpX2_WalkLeftX2_WalkUpX2
 	@ event command: applymovement
@@ -403,8 +403,8 @@ EventScript_JP_0822AF35: @ 0x0822AF35
 	waitmovement 0x0000
 	closedoor 0x0006, 0x0003
 	waitdooranim
-	goto EventScript_JP_0822B003
-EventScript_JP_0822AFD5: @ 0x0822AFD5
+	goto BattleFrontier_BattlePalaceCorridor_EventScript_WarpToBattleRoom
+BattleFrontier_BattlePalaceCorridor_EventScript_WalkToOpenBattleRoom: @ 0x0822AFD5
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -423,29 +423,29 @@ EventScript_JP_0822AFD5: @ 0x0822AFD5
 	waitmovement 0x0000
 	closedoor 0x000A, 0x0003
 	waitdooranim
-EventScript_JP_0822B003: @ 0x0822B003
+BattleFrontier_BattlePalaceCorridor_EventScript_WarpToBattleRoom: @ 0x0822B003
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: warp
 	warp MAP_ID_BATTLE_FRONTIER_BATTLE_PALACE_BATTLE_ROOM, 0xFF, 0x0007, 0x0004
 	.byte 0x27, 0x02
-EventScript_JP_0822B00D: @ 0x0822B00D
+BattleFrontier_BattlePalaceCorridor_EventScript_RandomComment1: @ 0x0822B00D
 	loadword 0x00, BattleFrontier_BattlePalaceCorridor_Text_PeopleAndMonAreSame
 	callstd 0x04
 	return
-EventScript_JP_0822B016: @ 0x0822B016
+BattleFrontier_BattlePalaceCorridor_EventScript_RandomComment2: @ 0x0822B016
 	loadword 0x00, BattleFrontier_BattlePalaceCorridor_Text_LetMonDoWhatItLikes
 	callstd 0x04
 	return
-EventScript_JP_0822B01F: @ 0x0822B01F
+BattleFrontier_BattlePalaceCorridor_EventScript_RandomComment3: @ 0x0822B01F
 	loadword 0x00, BattleFrontier_BattlePalaceCorridor_Text_MonDifferentWhenCornered
 	callstd 0x04
 	return
-EventScript_JP_0822B028: @ 0x0822B028
+BattleFrontier_BattlePalaceCorridor_EventScript_StreakComment: @ 0x0822B028
 	loadword 0x00, BattleFrontier_BattlePalaceCorridor_Text_BeginningToUnderstandNature
 	callstd 0x04
 	return
-EventScript_JP_0822B031: @ 0x0822B031
+BattleFrontier_BattlePalaceCorridor_EventScript_LongStreakComment: @ 0x0822B031
 	loadword 0x00, BattleFrontier_BattlePalaceCorridor_Text_HeartfeltBondBetweenYouAndMons
 	callstd 0x04
 	return
