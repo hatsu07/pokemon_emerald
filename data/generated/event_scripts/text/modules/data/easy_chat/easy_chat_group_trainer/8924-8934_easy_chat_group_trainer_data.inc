@@ -108,7 +108,7 @@ EventText_JP_08256224: @ 0x08256224
 .globl EventText_JP_0825622F
 EventText_JP_0825622F: @ 0x0825622F
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nおんせんに　はいった　らしい!\p{STR_VAR_3}は　きっと\nおはだが　ツルツルの　トレーナー　だろう!{EOS}"
-EventScript_JP_0825627D: @ 0x0825627D
+MauvilleCity_PokemonCenter_1F_EventScript_Storyteller: @ 0x0825627D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -120,17 +120,17 @@ EventScript_JP_0825627D: @ 0x0825627D
 	loadword 0x00, FieldScriptText_255186
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0825634C
+	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller
 	specialvar_ 0x800D, 0x006B
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0825630D
+	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_KnowNoTales
 	message FieldScriptText_2551C3
 	waitmessage
 	@ event command: special
 	special ScrSpecial_StorytellerStoryListMenu
 	waitstate
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082562EA
+	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_CancelStorySelection
 	setvar 0x8008, 0x0001
 	@ event command: special
 	special Script_StorytellerDisplayStory
@@ -138,41 +138,41 @@ EventScript_JP_0825627D: @ 0x0825627D
 	waitbuttonpress
 	specialvar_ 0x800D, 0x006E
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082562F0
-	goto EventScript_JP_08256342
-EventScript_JP_082562EA: @ 0x082562EA
+	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_AreThereOtherTales
+	goto MauvilleCity_PokemonCenter_1F_EventScript_TellPlayersTale
+MauvilleCity_PokemonCenter_1F_EventScript_CancelStorySelection: @ 0x082562EA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	goto EventScript_JP_0825634C
+	goto MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller
 	.byte 0x02
-EventScript_JP_082562F0: @ 0x082562F0
+MauvilleCity_PokemonCenter_1F_EventScript_AreThereOtherTales: @ 0x082562F0
 	loadword 0x00, FieldScriptText_25525F
 	callstd 0x04
 	specialvar_ 0x800D, 0x0070
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08256360
-	goto EventScript_JP_08256315
-EventScript_JP_0825630D: @ 0x0825630D
+	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_StorytellerEnd
+	goto MauvilleCity_PokemonCenter_1F_EventScript_DoYouHaveAnyTales
+MauvilleCity_PokemonCenter_1F_EventScript_KnowNoTales: @ 0x0825630D
 	loadword 0x00, FieldScriptText_2551E6
 	callstd 0x04
-EventScript_JP_08256315: @ 0x08256315
+MauvilleCity_PokemonCenter_1F_EventScript_DoYouHaveAnyTales: @ 0x08256315
 	loadword 0x00, FieldScriptText_25528A
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0825634C
+	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller
 	specialvar_ 0x800D, 0x006F
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08256342
+	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_TellPlayersTale
 	loadword 0x00, FieldScriptText_2552C5
 	callstd 0x04
 	release
 	end
-EventScript_JP_08256342: @ 0x08256342
+MauvilleCity_PokemonCenter_1F_EventScript_TellPlayersTale: @ 0x08256342
 	loadword 0x00, FieldScriptText_255225
 	callstd 0x04
 	release
 	end
-EventScript_JP_0825634C: @ 0x0825634C
+MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller: @ 0x0825634C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, FieldScriptText_2551B4
@@ -180,6 +180,6 @@ EventScript_JP_0825634C: @ 0x0825634C
 	release
 	end
 	.byte 0x0F, 0x00, 0xED, 0x52, 0x25, 0x08, 0x09, 0x04, 0x6C, 0x02
-EventScript_JP_08256360: @ 0x08256360
+MauvilleCity_PokemonCenter_1F_EventScript_StorytellerEnd: @ 0x08256360
 	release
 	end
