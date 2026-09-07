@@ -11038,20 +11038,20 @@ EventText_JP_08200BA3: @ 0x08200BA3
 EventText_JP_08200C41: @ 0x08200C41
 	.string "コインケースを\nもっていないので　あそべません!{EOS}"
 	.byte 0x00
-.globl EventScript_JP_08200C5B
-EventScript_JP_08200C5B: @ 0x08200C5B
+.globl MauvilleCity_House2_EventScript_Woman
+MauvilleCity_House2_EventScript_Woman: @ 0x08200C5B
 	lock
 	faceplayer
 	checkflag 0x0102
-	goto_if 0x01, EventScript_JP_08200CD8
+	goto_if 0x01, MauvilleCity_House2_EventScript_ReceivedCoinCase
 	loadword 0x00, EventText_JP_08200CEC
 	callstd 0x04
 	checkitem 0x007A, 0x0001
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08200C80
+	goto_if 0x01, MauvilleCity_House2_EventScript_AskToTradeForHarborMail
 	release
 	end
-EventScript_JP_08200C80: @ 0x08200C80
+MauvilleCity_House2_EventScript_AskToTradeForHarborMail: @ 0x08200C80
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	playse 0x0015
@@ -11066,11 +11066,11 @@ EventScript_JP_08200C80: @ 0x08200C80
 	loadword 0x00, EventText_JP_08200D35
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08200CB6
+	goto_if 0x01, MauvilleCity_House2_EventScript_AcceptTrade
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08200CE2
+	goto_if 0x01, MauvilleCity_House2_EventScript_DeclineTrade
 	end
-EventScript_JP_08200CB6: @ 0x08200CB6
+MauvilleCity_House2_EventScript_AcceptTrade: @ 0x08200CB6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_08200D5A
@@ -11080,14 +11080,14 @@ EventScript_JP_08200CB6: @ 0x08200CB6
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
 	setflag 0x0102
-	goto EventScript_JP_08200CD8
+	goto MauvilleCity_House2_EventScript_ReceivedCoinCase
 	.byte 0x02
-EventScript_JP_08200CD8: @ 0x08200CD8
+MauvilleCity_House2_EventScript_ReceivedCoinCase: @ 0x08200CD8
 	loadword 0x00, EventText_JP_08200D72
 	callstd 0x04
 	release
 	end
-EventScript_JP_08200CE2: @ 0x08200CE2
+MauvilleCity_House2_EventScript_DeclineTrade: @ 0x08200CE2
 	loadword 0x00, EventText_JP_08200D9C
 	callstd 0x04
 	release
@@ -11105,41 +11105,41 @@ EventText_JP_08200D9C: @ 0x08200D9C
 gMapScriptDispatch_MauvilleCity_PokemonCenter_1F_OnTransition_OnResume: @ 0x08200DD4
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_08200DDF
+	.4byte MauvilleCity_PokemonCenter_1F_OnTransition
 	.byte 0x05
 	.4byte SharedMapScript_0824790F
 	.byte 0
-EventScript_JP_08200DDF: @ 0x08200DDF
+MauvilleCity_PokemonCenter_1F_OnTransition: @ 0x08200DDF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setrespawn 0x0005
 	call 0x08242978
-	goto EventScript_JP_08200DED
+	goto MauvilleCity_PokemonCenter_1F_EventScript_SetMauvilleOldManGfx
 	.byte 0x02
-EventScript_JP_08200DED: @ 0x08200DED
+MauvilleCity_PokemonCenter_1F_EventScript_SetMauvilleOldManGfx: @ 0x08200DED
 	@ event command: special
 	special ScrSpecial_SetMauvilleOldManEventObjGfx
 	end
-.globl EventScript_JP_08200DF1
-EventScript_JP_08200DF1: @ 0x08200DF1
+.globl MauvilleCity_PokemonCenter_1F_EventScript_Nurse
+MauvilleCity_PokemonCenter_1F_EventScript_Nurse: @ 0x08200DF1
 	setvar 0x800B, 0x0001
 	call 0x082429B8
 	waitmessage
 	waitbuttonpress
 	release
 	end
-.globl EventScript_JP_08200DFF
-EventScript_JP_08200DFF: @ 0x08200DFF
+.globl MauvilleCity_PokemonCenter_1F_EventScript_Woman1
+MauvilleCity_PokemonCenter_1F_EventScript_Woman1: @ 0x08200DFF
 	loadword 0x00, EventText_JP_08200E1A
 	callstd 0x02
 	end
-.globl EventScript_JP_08200E08
-EventScript_JP_08200E08: @ 0x08200E08
+.globl MauvilleCity_PokemonCenter_1F_EventScript_Woman2
+MauvilleCity_PokemonCenter_1F_EventScript_Woman2: @ 0x08200E08
 	loadword 0x00, EventText_JP_08200E54
 	callstd 0x02
 	end
-.globl EventScript_JP_08200E11
-EventScript_JP_08200E11: @ 0x08200E11
+.globl MauvilleCity_PokemonCenter_1F_EventScript_Youngster
+MauvilleCity_PokemonCenter_1F_EventScript_Youngster: @ 0x08200E11
 	loadword 0x00, EventText_JP_08200E8A
 	callstd 0x02
 	end
@@ -11152,16 +11152,16 @@ EventText_JP_08200E8A: @ 0x08200E8A
 	.byte 0x02, 0x39, 0x69, 0x24, 0x08, 0x04, 0x6A, 0x68, 0x24, 0x08, 0x01, 0xBC, 0x68, 0x24, 0x08, 0x03
 	.byte 0xCD, 0x67, 0x24, 0x08, 0x00, 0x04, 0xB2, 0x6B, 0x24, 0x08, 0x02, 0x04, 0xAD, 0x6D, 0x24, 0x08
 	.byte 0x02, 0x04, 0xD6, 0x6E, 0x24, 0x08, 0x02
-.globl EventScript_JP_08200EF6
-EventScript_JP_08200EF6: @ 0x08200EF6
+.globl MauvilleCity_PokemonCenter_2F_EventScript_Youngster
+MauvilleCity_PokemonCenter_2F_EventScript_Youngster: @ 0x08200EF6
 	loadword 0x00, EventText_JP_08200EFF
 	callstd 0x02
 	end
 EventText_JP_08200EFF: @ 0x08200EFF
 	.string "ここの　コロシアムで\nつうしんたいせん　できるの　しってる?\pじぶんの　せいせき　って\nかべを　みると　わかるから\lまけてばかりだと　はずかしくなっちゃう……{EOS}"
 	.byte 0x00
-.globl EventScript_JP_08200F50
-EventScript_JP_08200F50: @ 0x08200F50
+.globl MauvilleCity_Mart_EventScript_Clerk
+MauvilleCity_Mart_EventScript_Clerk: @ 0x08200F50
 	lock
 	faceplayer
 	message FieldScriptText_24390F
@@ -11173,13 +11173,13 @@ EventScript_JP_08200F50: @ 0x08200F50
 	end
 	.byte 0x00, 0x04, 0x00, 0x03, 0x00, 0x16, 0x00, 0x0E, 0x00, 0x12, 0x00, 0x11, 0x00, 0x4D, 0x00, 0x4B
 	.byte 0x00, 0x4C, 0x00, 0x49, 0x00, 0x4A, 0x00, 0x4E, 0x00, 0x00, 0x00, 0x6C, 0x02
-.globl EventScript_JP_08200F84
-EventScript_JP_08200F84: @ 0x08200F84
+.globl MauvilleCity_Mart_EventScript_ExpertM
+MauvilleCity_Mart_EventScript_ExpertM: @ 0x08200F84
 	loadword 0x00, EventText_JP_08200F96
 	callstd 0x02
 	end
-.globl EventScript_JP_08200F8D
-EventScript_JP_08200F8D: @ 0x08200F8D
+.globl MauvilleCity_Mart_EventScript_Man
+MauvilleCity_Mart_EventScript_Man: @ 0x08200F8D
 	loadword 0x00, EventText_JP_08200FF2
 	callstd 0x02
 	end
@@ -11190,93 +11190,93 @@ EventText_JP_08200FF2: @ 0x08200FF2
 gMapScriptDispatch_RustboroCity_DevonCorp_1F_OnTransition: @ 0x08201030
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_08201036
+	.4byte RustboroCity_DevonCorp_1F_OnTransition
 	.byte 0
-EventScript_JP_08201036: @ 0x08201036
+RustboroCity_DevonCorp_1F_OnTransition: @ 0x08201036
 	checkflag 0x0090
-	call_if 0x00, EventScript_JP_08201040
+	call_if 0x00, RustboroCity_DevonCorp_1F_EventScript_BlockStairs
 	end
-EventScript_JP_08201040: @ 0x08201040
+RustboroCity_DevonCorp_1F_EventScript_BlockStairs: @ 0x08201040
 	setobjectxyperm 0x0002, 0x000E, 0x0002
 	setobjectmovementtype 0x0002, 0x08
 	return
-.globl EventScript_JP_0820104C
-EventScript_JP_0820104C: @ 0x0820104C
+.globl RustboroCity_DevonCorp_1F_EventScript_Employee
+RustboroCity_DevonCorp_1F_EventScript_Employee: @ 0x0820104C
 	lock
 	faceplayer
 	checkflag 0x0090
-	goto_if 0x01, EventScript_JP_08201074
+	goto_if 0x01, RustboroCity_DevonCorp_1F_EventScript_GoodsRecovered
 	checkflag 0x008E
-	goto_if 0x01, EventScript_JP_0820106A
+	goto_if 0x01, RustboroCity_DevonCorp_1F_EventScript_RobberWasntBright
 	loadword 0x00, EventText_JP_08201162
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820106A: @ 0x0820106A
+RustboroCity_DevonCorp_1F_EventScript_RobberWasntBright: @ 0x0820106A
 	loadword 0x00, EventText_JP_082011A8
 	callstd 0x04
 	release
 	end
-EventScript_JP_08201074: @ 0x08201074
+RustboroCity_DevonCorp_1F_EventScript_GoodsRecovered: @ 0x08201074
 	loadword 0x00, EventText_JP_08201208
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0820107E
-EventScript_JP_0820107E: @ 0x0820107E
+.globl RustboroCity_DevonCorp_1F_EventScript_StairGuard
+RustboroCity_DevonCorp_1F_EventScript_StairGuard: @ 0x0820107E
 	lock
 	faceplayer
 	checkflag 0x0090
-	goto_if 0x01, EventScript_JP_082010A5
+	goto_if 0x01, RustboroCity_DevonCorp_1F_EventScript_AlwaysWelcome
 	checkflag 0x008F
-	goto_if 0x01, EventScript_JP_082010AF
+	goto_if 0x01, RustboroCity_DevonCorp_1F_EventScript_GotRobbed
 	checkflag 0x008E
-	goto_if 0x01, EventScript_JP_082010AF
+	goto_if 0x01, RustboroCity_DevonCorp_1F_EventScript_GotRobbed
 	loadword 0x00, EventText_JP_08201222
 	callstd 0x04
 	release
 	end
-EventScript_JP_082010A5: @ 0x082010A5
+RustboroCity_DevonCorp_1F_EventScript_AlwaysWelcome: @ 0x082010A5
 	loadword 0x00, EventText_JP_0820126B
 	callstd 0x04
 	release
 	end
-EventScript_JP_082010AF: @ 0x082010AF
+RustboroCity_DevonCorp_1F_EventScript_GotRobbed: @ 0x082010AF
 	loadword 0x00, EventText_JP_08201249
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_082010B9
-EventScript_JP_082010B9: @ 0x082010B9
+.globl RustboroCity_DevonCorp_1F_EventScript_Greeter
+RustboroCity_DevonCorp_1F_EventScript_Greeter: @ 0x082010B9
 	lock
 	faceplayer
 	checkflag 0x0090
-	goto_if 0x01, EventScript_JP_082010E0
+	goto_if 0x01, RustboroCity_DevonCorp_1F_EventScript_WelcomeToDevonCorp
 	checkflag 0x008F
-	goto_if 0x01, EventScript_JP_082010EA
+	goto_if 0x01, RustboroCity_DevonCorp_1F_EventScript_StaffGotRobbed
 	checkflag 0x008E
-	goto_if 0x01, EventScript_JP_082010EA
+	goto_if 0x01, RustboroCity_DevonCorp_1F_EventScript_StaffGotRobbed
 	loadword 0x00, EventText_JP_08201106
 	callstd 0x04
 	release
 	end
-EventScript_JP_082010E0: @ 0x082010E0
+RustboroCity_DevonCorp_1F_EventScript_WelcomeToDevonCorp: @ 0x082010E0
 	loadword 0x00, EventText_JP_08201106
 	callstd 0x04
 	release
 	end
-EventScript_JP_082010EA: @ 0x082010EA
+RustboroCity_DevonCorp_1F_EventScript_StaffGotRobbed: @ 0x082010EA
 	loadword 0x00, EventText_JP_08201146
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_082010F4
-EventScript_JP_082010F4: @ 0x082010F4
+.globl RustboroCity_DevonCorp_1F_EventScript_RocksMetalDisplay
+RustboroCity_DevonCorp_1F_EventScript_RocksMetalDisplay: @ 0x082010F4
 	loadword 0x00, EventText_JP_08201284
 	callstd 0x03
 	end
-.globl EventScript_JP_082010FD
-EventScript_JP_082010FD: @ 0x082010FD
+.globl RustboroCity_DevonCorp_1F_EventScript_ProductsDisplay
+RustboroCity_DevonCorp_1F_EventScript_ProductsDisplay: @ 0x082010FD
 	loadword 0x00, EventText_JP_08201357
 	callstd 0x03
 	end
@@ -11303,88 +11303,88 @@ EventText_JP_08201357: @ 0x08201357
 gMapScriptDispatch_RustboroCity_DevonCorp_2F_OnTransition: @ 0x08201429
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_0820142F
+	.4byte RustboroCity_DevonCorp_2F_OnTransition
 	.byte 0
-EventScript_JP_0820142F: @ 0x0820142F
+RustboroCity_DevonCorp_2F_OnTransition: @ 0x0820142F
 	compare_var_to_value 0x40C4, 0x0001
-	call_if 0x01, EventScript_JP_0820143B
+	call_if 0x01, RustboroCity_DevonCorp_2F_EventScript_SetFossilReady
 	end
-EventScript_JP_0820143B: @ 0x0820143B
+RustboroCity_DevonCorp_2F_EventScript_SetFossilReady: @ 0x0820143B
 	setvar 0x40C4, 0x0002
 	return
-.globl EventScript_JP_08201441
-EventScript_JP_08201441: @ 0x08201441
+.globl RustboroCity_DevonCorp_2F_EventScript_TalkToPokemonScientist
+RustboroCity_DevonCorp_2F_EventScript_TalkToPokemonScientist: @ 0x08201441
 	lock
 	faceplayer
 	compare_var_to_value 0x40C4, 0x0001
-	call_if 0x01, EventScript_JP_0820143B
+	call_if 0x01, RustboroCity_DevonCorp_2F_EventScript_SetFossilReady
 	loadword 0x00, EventText_JP_082017CD
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08201458
-EventScript_JP_08201458: @ 0x08201458
+.globl RustboroCity_DevonCorp_2F_EventScript_BallScientist
+RustboroCity_DevonCorp_2F_EventScript_BallScientist: @ 0x08201458
 	lock
 	faceplayer
 	compare_var_to_value 0x40C4, 0x0001
-	call_if 0x01, EventScript_JP_0820143B
+	call_if 0x01, RustboroCity_DevonCorp_2F_EventScript_SetFossilReady
 	checkflag 0x011F
-	goto_if 0x01, EventScript_JP_08201478
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_DevelopedBalls
 	loadword 0x00, EventText_JP_082017FF
 	callstd 0x04
 	release
 	end
-EventScript_JP_08201478: @ 0x08201478
+RustboroCity_DevonCorp_2F_EventScript_DevelopedBalls: @ 0x08201478
 	loadword 0x00, EventText_JP_08201831
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08201482
-EventScript_JP_08201482: @ 0x08201482
+.globl RustboroCity_DevonCorp_2F_EventScript_PokenavScientist
+RustboroCity_DevonCorp_2F_EventScript_PokenavScientist: @ 0x08201482
 	lock
 	faceplayer
 	compare_var_to_value 0x40C4, 0x0001
-	call_if 0x01, EventScript_JP_0820143B
+	call_if 0x01, RustboroCity_DevonCorp_2F_EventScript_SetFossilReady
 	checkflag 0x00BC
-	goto_if 0x01, EventScript_JP_082014A2
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_HasPokenav
 	loadword 0x00, EventText_JP_082018CD
 	callstd 0x04
 	release
 	end
-EventScript_JP_082014A2: @ 0x082014A2
+RustboroCity_DevonCorp_2F_EventScript_HasPokenav: @ 0x082014A2
 	loadword 0x00, EventText_JP_08201908
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_082014AC
-EventScript_JP_082014AC: @ 0x082014AC
+.globl RustboroCity_DevonCorp_2F_EventScript_PokemonDreamsScientist
+RustboroCity_DevonCorp_2F_EventScript_PokemonDreamsScientist: @ 0x082014AC
 	lock
 	faceplayer
 	compare_var_to_value 0x40C4, 0x0001
-	call_if 0x01, EventScript_JP_0820143B
+	call_if 0x01, RustboroCity_DevonCorp_2F_EventScript_SetFossilReady
 	loadword 0x00, EventText_JP_08201983
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_082014C3
-EventScript_JP_082014C3: @ 0x082014C3
+.globl RustboroCity_DevonCorp_2F_EventScript_FossilScientist
+RustboroCity_DevonCorp_2F_EventScript_FossilScientist: @ 0x082014C3
 	lock
 	faceplayer
 	compare_var_to_value 0x40C4, 0x0002
-	goto_if 0x01, EventScript_JP_082015D5
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_FossilMonReady
 	compare_var_to_value 0x40C4, 0x0001
-	goto_if 0x01, EventScript_JP_082015CB
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_StillRegenerating
 	loadword 0x00, EventText_JP_082019BF
 	callstd 0x04
 	checkitem 0x011E, 0x0001
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08201505
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_NoticeRootFossil
 	checkitem 0x011F, 0x0001
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08201563
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_NoticeClawFossil
 	release
 	end
-EventScript_JP_08201505: @ 0x08201505
+RustboroCity_DevonCorp_2F_EventScript_NoticeRootFossil: @ 0x08201505
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	closemessage
@@ -11400,13 +11400,13 @@ EventScript_JP_08201505: @ 0x08201505
 	loadword 0x00, EventText_JP_082019FB
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082015C1
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_DeclineGiveFossil
 	checkitem 0x011F, 0x0001
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08201756
-	goto EventScript_JP_08201546
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_ChooseFossil
+	goto RustboroCity_DevonCorp_2F_EventScript_GiveRootFossil
 	.byte 0x02
-EventScript_JP_08201546: @ 0x08201546
+RustboroCity_DevonCorp_2F_EventScript_GiveRootFossil: @ 0x08201546
 	bufferitemname 0x00, 0x011E
 	loadword 0x00, EventText_JP_08201AB1
 	callstd 0x04
@@ -11415,7 +11415,7 @@ EventScript_JP_08201546: @ 0x08201546
 	setvar 0x40C5, 0x0001
 	release
 	end
-EventScript_JP_08201563: @ 0x08201563
+RustboroCity_DevonCorp_2F_EventScript_NoticeClawFossil: @ 0x08201563
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	closemessage
@@ -11431,13 +11431,13 @@ EventScript_JP_08201563: @ 0x08201563
 	loadword 0x00, EventText_JP_082019FB
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082015C1
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_DeclineGiveFossil
 	checkitem 0x011E, 0x0001
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08201756
-	goto EventScript_JP_082015A4
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_ChooseFossil
+	goto RustboroCity_DevonCorp_2F_EventScript_GiveClawFossil
 	.byte 0x02
-EventScript_JP_082015A4: @ 0x082015A4
+RustboroCity_DevonCorp_2F_EventScript_GiveClawFossil: @ 0x082015A4
 	bufferitemname 0x00, 0x011F
 	loadword 0x00, EventText_JP_08201AB1
 	callstd 0x04
@@ -11446,79 +11446,79 @@ EventScript_JP_082015A4: @ 0x082015A4
 	setvar 0x40C5, 0x0002
 	release
 	end
-EventScript_JP_082015C1: @ 0x082015C1
+RustboroCity_DevonCorp_2F_EventScript_DeclineGiveFossil: @ 0x082015C1
 	loadword 0x00, EventText_JP_08201A42
 	callstd 0x04
 	release
 	end
-EventScript_JP_082015CB: @ 0x082015CB
+RustboroCity_DevonCorp_2F_EventScript_StillRegenerating: @ 0x082015CB
 	loadword 0x00, EventText_JP_08201ADF
 	callstd 0x04
 	release
 	end
-EventScript_JP_082015D5: @ 0x082015D5
+RustboroCity_DevonCorp_2F_EventScript_FossilMonReady: @ 0x082015D5
 	compare_var_to_value 0x40C5, 0x0001
-	goto_if 0x01, EventScript_JP_082015EC
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_LileepReady
 	compare_var_to_value 0x40C5, 0x0002
-	goto_if 0x01, EventScript_JP_082015FE
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_AnorithReady
 	end
-EventScript_JP_082015EC: @ 0x082015EC
+RustboroCity_DevonCorp_2F_EventScript_LileepReady: @ 0x082015EC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferspeciesname 0x01, 0x0184
 	loadword 0x00, EventText_JP_08201B2F
 	callstd 0x04
-	goto EventScript_JP_08201610
+	goto RustboroCity_DevonCorp_2F_EventScript_ReceiveLileep
 	.byte 0x02
-EventScript_JP_082015FE: @ 0x082015FE
+RustboroCity_DevonCorp_2F_EventScript_AnorithReady: @ 0x082015FE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferspeciesname 0x01, 0x0186
 	loadword 0x00, EventText_JP_08201B2F
 	callstd 0x04
-	goto EventScript_JP_082016B3
+	goto RustboroCity_DevonCorp_2F_EventScript_ReceiveAnorith
 	.byte 0x02
-EventScript_JP_08201610: @ 0x08201610
+RustboroCity_DevonCorp_2F_EventScript_ReceiveLileep: @ 0x08201610
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x4001, 0x0184
 	givemon 0x0184, 0x14, 0x0000, 0x00000000, 0x00000000, 0x00
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08201640
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_ReceiveLileepParty
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08201668
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_ReceiveLileepPC
 	goto 0x0824423B
 	.byte 0x02
-EventScript_JP_08201640: @ 0x08201640
+RustboroCity_DevonCorp_2F_EventScript_ReceiveLileepParty: @ 0x08201640
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	call EventScript_JP_08201696
+	call RustboroCity_DevonCorp_2F_EventScript_ReceivedLileepFanfare
 	loadword 0x00, gText_NicknameThisPokemon
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082016A9
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_FinishReceivingLileep
 	call 0x082441B5
 	call 0x08243460
-	goto EventScript_JP_082016A9
+	goto RustboroCity_DevonCorp_2F_EventScript_FinishReceivingLileep
 	.byte 0x02
-EventScript_JP_08201668: @ 0x08201668
+RustboroCity_DevonCorp_2F_EventScript_ReceiveLileepPC: @ 0x08201668
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	call EventScript_JP_08201696
+	call RustboroCity_DevonCorp_2F_EventScript_ReceivedLileepFanfare
 	loadword 0x00, gText_NicknameThisPokemon
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820168B
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_TransferLileepToPC
 	call 0x082441C1
-	goto EventScript_JP_0820168B
+	goto RustboroCity_DevonCorp_2F_EventScript_TransferLileepToPC
 	.byte 0x02
-EventScript_JP_0820168B: @ 0x0820168B
+RustboroCity_DevonCorp_2F_EventScript_TransferLileepToPC: @ 0x0820168B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	call 0x082441CA
-	goto EventScript_JP_082016A9
+	goto RustboroCity_DevonCorp_2F_EventScript_FinishReceivingLileep
 	.byte 0x02
-EventScript_JP_08201696: @ 0x08201696
+RustboroCity_DevonCorp_2F_EventScript_ReceivedLileepFanfare: @ 0x08201696
 	bufferspeciesname 0x01, 0x0184
 	playfanfare 0x0172
 	message EventText_JP_08201B65
@@ -11526,52 +11526,52 @@ EventScript_JP_08201696: @ 0x08201696
 	waitfanfare
 	bufferspeciesname 0x00, 0x0184
 	return
-EventScript_JP_082016A9: @ 0x082016A9
+RustboroCity_DevonCorp_2F_EventScript_FinishReceivingLileep: @ 0x082016A9
 	setvar 0x40C4, 0x0000
 	setflag 0x010B
 	release
 	end
-EventScript_JP_082016B3: @ 0x082016B3
+RustboroCity_DevonCorp_2F_EventScript_ReceiveAnorith: @ 0x082016B3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x4001, 0x0186
 	givemon 0x0186, 0x14, 0x0000, 0x00000000, 0x00000000, 0x00
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082016E3
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_ReceiveAnorithParty
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0820170B
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_ReceiveAnorithPC
 	goto 0x0824423B
 	.byte 0x02
-EventScript_JP_082016E3: @ 0x082016E3
+RustboroCity_DevonCorp_2F_EventScript_ReceiveAnorithParty: @ 0x082016E3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	call EventScript_JP_08201739
+	call RustboroCity_DevonCorp_2F_EventScript_ReceivedAnorithFanfare
 	loadword 0x00, gText_NicknameThisPokemon
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820174C
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_FinishReceivingAnorith
 	call 0x082441B5
 	call 0x08243460
-	goto EventScript_JP_0820174C
+	goto RustboroCity_DevonCorp_2F_EventScript_FinishReceivingAnorith
 	.byte 0x02
-EventScript_JP_0820170B: @ 0x0820170B
+RustboroCity_DevonCorp_2F_EventScript_ReceiveAnorithPC: @ 0x0820170B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	call EventScript_JP_08201739
+	call RustboroCity_DevonCorp_2F_EventScript_ReceivedAnorithFanfare
 	loadword 0x00, gText_NicknameThisPokemon
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820172E
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_TransferAnorithToPC
 	call 0x082441C1
-	goto EventScript_JP_0820172E
+	goto RustboroCity_DevonCorp_2F_EventScript_TransferAnorithToPC
 	.byte 0x02
-EventScript_JP_0820172E: @ 0x0820172E
+RustboroCity_DevonCorp_2F_EventScript_TransferAnorithToPC: @ 0x0820172E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	call 0x082441CA
-	goto EventScript_JP_0820174C
+	goto RustboroCity_DevonCorp_2F_EventScript_FinishReceivingAnorith
 	.byte 0x02
-EventScript_JP_08201739: @ 0x08201739
+RustboroCity_DevonCorp_2F_EventScript_ReceivedAnorithFanfare: @ 0x08201739
 	bufferspeciesname 0x01, 0x0186
 	playfanfare 0x0172
 	message EventText_JP_08201B65
@@ -11579,51 +11579,51 @@ EventScript_JP_08201739: @ 0x08201739
 	waitfanfare
 	bufferspeciesname 0x00, 0x0186
 	return
-EventScript_JP_0820174C: @ 0x0820174C
+RustboroCity_DevonCorp_2F_EventScript_FinishReceivingAnorith: @ 0x0820174C
 	setvar 0x40C4, 0x0000
 	setflag 0x010B
 	release
 	end
-EventScript_JP_08201756: @ 0x08201756
+RustboroCity_DevonCorp_2F_EventScript_ChooseFossil: @ 0x08201756
 	message EventText_JP_08201A5F
 	waitmessage
 	multichoice 0x11, 0x06, 0x5D, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08201793
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_ChooseClawFossil
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08201799
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_ChooseRootFossil
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_0820179F
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_CancelFossilSelect
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_0820179F
+	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_CancelFossilSelect
 	end
-EventScript_JP_08201793: @ 0x08201793
+RustboroCity_DevonCorp_2F_EventScript_ChooseClawFossil: @ 0x08201793
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	goto EventScript_JP_082015A4
+	goto RustboroCity_DevonCorp_2F_EventScript_GiveClawFossil
 	.byte 0x02
-EventScript_JP_08201799: @ 0x08201799
+RustboroCity_DevonCorp_2F_EventScript_ChooseRootFossil: @ 0x08201799
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	goto EventScript_JP_08201546
+	goto RustboroCity_DevonCorp_2F_EventScript_GiveRootFossil
 	.byte 0x02
-EventScript_JP_0820179F: @ 0x0820179F
+RustboroCity_DevonCorp_2F_EventScript_CancelFossilSelect: @ 0x0820179F
 	release
 	end
-.globl EventScript_JP_082017A1
-EventScript_JP_082017A1: @ 0x082017A1
+.globl RustboroCity_DevonCorp_2F_EventScript_MatchCallScientist
+RustboroCity_DevonCorp_2F_EventScript_MatchCallScientist: @ 0x082017A1
 	lock
 	faceplayer
 	compare_var_to_value 0x40C4, 0x0001
-	call_if 0x01, EventScript_JP_0820143B
+	call_if 0x01, RustboroCity_DevonCorp_2F_EventScript_SetFossilReady
 	compare_var_to_value 0x405A, 0x0006
-	goto_if 0x04, EventScript_JP_082017C3
+	goto_if 0x04, RustboroCity_DevonCorp_2F_EventScript_WorkOnNext
 	loadword 0x00, EventText_JP_08201B99
 	callstd 0x04
 	release
 	end
-EventScript_JP_082017C3: @ 0x082017C3
+RustboroCity_DevonCorp_2F_EventScript_WorkOnNext: @ 0x082017C3
 	loadword 0x00, EventText_JP_08201BCC
 	callstd 0x04
 	release
@@ -11665,34 +11665,34 @@ EventText_JP_08201BCC: @ 0x08201BCC
 gMapScriptDispatch_RustboroCity_DevonCorp_3F_OnTransition_OnWarpIntoMap_OnFrame: @ 0x08201C29
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_08201C39
+	.4byte RustboroCity_DevonCorp_3F_OnTransition
 	.byte 0x04
 	.4byte gMapScriptConditionTable_RustboroCity_DevonCorp_3F_OnWarpIntoMap
 	.byte 0x02
 	.4byte gMapScriptConditionTable_RustboroCity_DevonCorp_3F_OnFrame
 	.byte 0
-EventScript_JP_08201C39: @ 0x08201C39
+RustboroCity_DevonCorp_3F_OnTransition: @ 0x08201C39
 	compare_var_to_value 0x408F, 0x0000
-	call_if 0x01, EventScript_JP_08201C45
+	call_if 0x01, RustboroCity_DevonCorp_3F_EventScript_SetEmployeePos
 	end
-EventScript_JP_08201C45: @ 0x08201C45
+RustboroCity_DevonCorp_3F_EventScript_SetEmployeePos: @ 0x08201C45
 	setobjectxyperm 0x0002, 0x0003, 0x0002
 	setobjectmovementtype 0x0002, 0x09
 	return
 gMapScriptConditionTable_RustboroCity_DevonCorp_3F_OnWarpIntoMap: @ 0x08201C51
 	@ conditional map script table
 	.2byte 0x408F, 0x0000
-	.4byte EventScript_JP_08201C5B
+	.4byte RustboroCity_DevonCorp_3F_EventScript_PlayerFaceEast
 	.2byte 0
-EventScript_JP_08201C5B: @ 0x08201C5B
+RustboroCity_DevonCorp_3F_EventScript_PlayerFaceEast: @ 0x08201C5B
 	turnobject 0x00FF, 0x04
 	end
 gMapScriptConditionTable_RustboroCity_DevonCorp_3F_OnFrame: @ 0x08201C60
 	@ conditional map script table
 	.2byte 0x408F, 0x0000
-	.4byte EventScript_JP_08201C6A
+	.4byte RustboroCity_DevonCorp_3F_EventScript_MeetPresident
 	.2byte 0
-EventScript_JP_08201C6A: @ 0x08201C6A
+RustboroCity_DevonCorp_3F_EventScript_MeetPresident: @ 0x08201C6A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
@@ -11700,12 +11700,12 @@ EventScript_JP_08201C6A: @ 0x08201C6A
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x0002, LittlerootTown_MaysHouse_2F_Movement_WalkRightX3_WalkDown_WalkRightX4
+	applymovement 0x0002, RustboroCity_DevonCorp_3F_Movement_EmployeeWalkOffscreen
 	@ event command: waitmovement
 	waitmovement 0x0000
 	delay 0x0050
 	@ event command: applymovement
-	applymovement 0x0002, LittlerootTown_MaysHouse_2F_Movement_WalkLeftX4_WalkUp_WalkLeftX3
+	applymovement 0x0002, RustboroCity_DevonCorp_3F_Movement_EmployeeReturnToPlayer
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, EventText_JP_08202212
@@ -11713,9 +11713,9 @@ EventScript_JP_08201C6A: @ 0x08201C6A
 	closemessage
 	playbgm 0x01A4, 0x00
 	@ event command: applymovement
-	applymovement 0x0002, LittlerootTown_MaysHouse_2F_Movement_WalkRightX3_WalkDown_WalkRightX9_WalkInPlaceFastestLeft
+	applymovement 0x0002, RustboroCity_DevonCorp_3F_Movement_LeadPlayerToPresident
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_WalkRightX4_WalkDown_WalkRightX8
+	applymovement 0x00FF, RustboroCity_DevonCorp_3F_Movement_PlayerFollowToPresident
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, EventText_JP_08202239
@@ -11723,9 +11723,9 @@ EventScript_JP_08201C6A: @ 0x08201C6A
 	closemessage
 	fadedefaultbgm
 	@ event command: applymovement
-	applymovement 0x0002, LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkInPlaceFastestDown_2
+	applymovement 0x0002, RustboroCity_DevonCorp_3F_Movement_EmployeeFaceDesk
 	@ event command: applymovement
-	applymovement 0x00FF, LittlerootTown_MaysHouse_2F_Movement_Delay16X2_WalkDownX2_WalkInPlaceFastestRight
+	applymovement 0x00FF, RustboroCity_DevonCorp_3F_Movement_PlayerApproachDesk
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, EventText_JP_08201E05
@@ -11759,7 +11759,7 @@ EventScript_JP_08201C6A: @ 0x08201C6A
 	releaseall
 	end
 	.byte 0x09, 0x09, 0x09, 0x27, 0xFE
-LittlerootTown_MaysHouse_2F_Movement_WalkRightX3_WalkDown_WalkRightX9_WalkInPlaceFastestLeft: @ 0x08201D30
+RustboroCity_DevonCorp_3F_Movement_LeadPlayerToPresident: @ 0x08201D30
 	@ object movement sequence
 	walk_right
 	walk_right
@@ -11776,12 +11776,12 @@ LittlerootTown_MaysHouse_2F_Movement_WalkRightX3_WalkDown_WalkRightX9_WalkInPlac
 	walk_right
 	walk_in_place_fastest_left
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_Delay16_WalkInPlaceFastestDown_2: @ 0x08201D3F
+RustboroCity_DevonCorp_3F_Movement_EmployeeFaceDesk: @ 0x08201D3F
 	@ object movement sequence
 	delay_16
 	walk_in_place_fastest_down
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkRightX3_WalkDown_WalkRightX4: @ 0x08201D42
+RustboroCity_DevonCorp_3F_Movement_EmployeeWalkOffscreen: @ 0x08201D42
 	@ object movement sequence
 	walk_right
 	walk_right
@@ -11792,7 +11792,7 @@ LittlerootTown_MaysHouse_2F_Movement_WalkRightX3_WalkDown_WalkRightX4: @ 0x08201
 	walk_right
 	walk_right
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkLeftX4_WalkUp_WalkLeftX3: @ 0x08201D4B
+RustboroCity_DevonCorp_3F_Movement_EmployeeReturnToPlayer: @ 0x08201D4B
 	@ object movement sequence
 	walk_left
 	walk_left
@@ -11803,7 +11803,7 @@ LittlerootTown_MaysHouse_2F_Movement_WalkLeftX4_WalkUp_WalkLeftX3: @ 0x08201D4B
 	walk_left
 	walk_left
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_WalkRightX4_WalkDown_WalkRightX8: @ 0x08201D54
+RustboroCity_DevonCorp_3F_Movement_PlayerFollowToPresident: @ 0x08201D54
 	@ object movement sequence
 	walk_right
 	walk_right
@@ -11819,7 +11819,7 @@ LittlerootTown_MaysHouse_2F_Movement_WalkRightX4_WalkDown_WalkRightX8: @ 0x08201
 	walk_right
 	walk_right
 	step_end
-LittlerootTown_MaysHouse_2F_Movement_Delay16X2_WalkDownX2_WalkInPlaceFastestRight: @ 0x08201D62
+RustboroCity_DevonCorp_3F_Movement_PlayerApproachDesk: @ 0x08201D62
 	@ object movement sequence
 	delay_16
 	delay_16
@@ -11827,16 +11827,16 @@ LittlerootTown_MaysHouse_2F_Movement_Delay16X2_WalkDownX2_WalkInPlaceFastestRigh
 	walk_down
 	walk_in_place_fastest_right
 	step_end
-.globl EventScript_JP_08201D68
-EventScript_JP_08201D68: @ 0x08201D68
+.globl RustboroCity_DevonCorp_3F_EventScript_MrStone
+RustboroCity_DevonCorp_3F_EventScript_MrStone: @ 0x08201D68
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x0110
-	goto_if 0x01, EventScript_JP_08201DC8
+	goto_if 0x01, RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor
 	checkflag 0x00BD
-	goto_if 0x01, EventScript_JP_08201D91
+	goto_if 0x01, RustboroCity_DevonCorp_3F_EventScript_GiveExpShare
 	loadword 0x00, EventText_JP_08202037
 	callstd 0x04
 	closemessage
@@ -11846,7 +11846,7 @@ EventScript_JP_08201D68: @ 0x08201D68
 	waitmovement 0x0000
 	release
 	end
-EventScript_JP_08201D91: @ 0x08201D91
+RustboroCity_DevonCorp_3F_EventScript_GiveExpShare: @ 0x08201D91
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_08202047
@@ -11866,7 +11866,7 @@ EventScript_JP_08201D91: @ 0x08201D91
 	waitmovement 0x0000
 	release
 	end
-EventScript_JP_08201DC8: @ 0x08201DC8
+RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor: @ 0x08201DC8
 	loadword 0x00, EventText_JP_082020E6
 	callstd 0x04
 	closemessage
@@ -11876,23 +11876,23 @@ EventScript_JP_08201DC8: @ 0x08201DC8
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_08201DDD
-EventScript_JP_08201DDD: @ 0x08201DDD
+.globl RustboroCity_DevonCorp_3F_EventScript_Employee
+RustboroCity_DevonCorp_3F_EventScript_Employee: @ 0x08201DDD
 	lock
 	faceplayer
 	checkflag 0x0100
-	goto_if 0x01, EventScript_JP_08201DF2
+	goto_if 0x01, RustboroCity_DevonCorp_3F_EventScript_EmployeeBalls
 	loadword 0x00, EventText_JP_08202241
 	callstd 0x04
 	release
 	end
-EventScript_JP_08201DF2: @ 0x08201DF2
+RustboroCity_DevonCorp_3F_EventScript_EmployeeBalls: @ 0x08201DF2
 	loadword 0x00, EventText_JP_08202277
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08201DFC
-EventScript_JP_08201DFC: @ 0x08201DFC
+.globl RustboroCity_DevonCorp_3F_EventScript_RareRocksDisplay
+RustboroCity_DevonCorp_3F_EventScript_RareRocksDisplay: @ 0x08201DFC
 	loadword 0x00, EventText_JP_082022A7
 	callstd 0x03
 	end
@@ -11927,20 +11927,20 @@ EventText_JP_08202277: @ 0x08202277
 EventText_JP_082022A7: @ 0x082022A7
 	.string "しゃちょうの　あつめた\nめずらしい　いしが　かざってある!{EOS}"
 	.byte 0x00
-.globl EventScript_JP_082022C6
-EventScript_JP_082022C6: @ 0x082022C6
+.globl RustboroCity_Gym_EventScript_Roxanne
+RustboroCity_Gym_EventScript_Roxanne: @ 0x082022C6
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC, 0x0109, 0x0000, RustboroCity_Gym_Text_RoxanneIntro, RustboroCity_Gym_Text_RoxanneDefeat, EventScript_JP_082022FB
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC, 0x0109, 0x0000, RustboroCity_Gym_Text_RoxanneIntro, RustboroCity_Gym_Text_RoxanneDefeat, RustboroCity_Gym_EventScript_RoxanneDefeated
 	specialvar_ 0x800D, 0x0039
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0820235D
+	goto_if 0x01, RustboroCity_Gym_EventScript_RoxanneRematch
 	checkflag 0x00A5
-	goto_if 0x00, EventScript_JP_08202339
+	goto_if 0x00, RustboroCity_Gym_EventScript_GiveRockTomb
 	loadword 0x00, RustboroCity_Gym_Text_RoxannePostBattle
 	callstd 0x04
 	release
 	end
-EventScript_JP_082022FB: @ 0x082022FB
+RustboroCity_Gym_EventScript_RoxanneDefeated: @ 0x082022FB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message RustboroCity_Gym_Text_ReceivedStoneBadge
@@ -11956,9 +11956,9 @@ EventScript_JP_082022FB: @ 0x082022FB
 	call 0x08242FCF
 	compare_var_to_value 0x4085, 0x0006
 	call_if 0x01, 0x08242F10
-	goto EventScript_JP_08202339
+	goto RustboroCity_Gym_EventScript_GiveRockTomb
 	.byte 0x02
-EventScript_JP_08202339: @ 0x08202339
+RustboroCity_Gym_EventScript_GiveRockTomb: @ 0x08202339
 	setorcopyvar 0x8000, 0x0147
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
@@ -11969,70 +11969,70 @@ EventScript_JP_08202339: @ 0x08202339
 	callstd 0x04
 	release
 	end
-EventScript_JP_0820235D: @ 0x0820235D
+RustboroCity_Gym_EventScript_RoxanneRematch: @ 0x0820235D
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_REMATCH_DOUBLE, 0x0109, 0x0000, RustboroCity_Gym_Text_RoxannePreRematch, RustboroCity_Gym_Text_RoxanneRematchDefeat, RustboroCity_Gym_Text_RoxanneRematchNeedTwoMons
 	loadword 0x00, RustboroCity_Gym_Text_RoxannePostRematch
 	callstd 0x06
 	end
-.globl EventScript_JP_08202378
-EventScript_JP_08202378: @ 0x08202378
+.globl RustboroCity_Gym_EventScript_Josh
+RustboroCity_Gym_EventScript_Josh: @ 0x08202378
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x0140, 0x0000, RustboroCity_Gym_Text_JoshIntro, RustboroCity_Gym_Text_JoshDefeat
 	loadword 0x00, RustboroCity_Gym_Text_JoshPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_0820238F
-EventScript_JP_0820238F: @ 0x0820238F
+.globl RustboroCity_Gym_EventScript_Tommy
+RustboroCity_Gym_EventScript_Tommy: @ 0x0820238F
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x0141, 0x0000, RustboroCity_Gym_Text_TommyIntro, RustboroCity_Gym_Text_TommyDefeat
 	loadword 0x00, RustboroCity_Gym_Text_TommyPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_082023A6
-EventScript_JP_082023A6: @ 0x082023A6
+.globl RustboroCity_Gym_EventScript_Marc
+RustboroCity_Gym_EventScript_Marc: @ 0x082023A6
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE, 0x023B, 0x0000, RustboroCity_Gym_Text_MarcIntro, RustboroCity_Gym_Text_MarcDefeat
 	loadword 0x00, RustboroCity_Gym_Text_MarcPostBattle
 	callstd 0x06
 	end
-.globl EventScript_JP_082023BD
-EventScript_JP_082023BD: @ 0x082023BD
+.globl RustboroCity_Gym_EventScript_GymGuide
+RustboroCity_Gym_EventScript_GymGuide: @ 0x082023BD
 	lock
 	faceplayer
 	checkflag 0x04F0
-	goto_if 0x01, EventScript_JP_082023D2
+	goto_if 0x01, RustboroCity_Gym_EventScript_GymGuidePostVictory
 	loadword 0x00, RustboroCity_Gym_Text_GymGuideAdvice
 	callstd 0x04
 	release
 	end
-EventScript_JP_082023D2: @ 0x082023D2
+RustboroCity_Gym_EventScript_GymGuidePostVictory: @ 0x082023D2
 	loadword 0x00, RustboroCity_Gym_Text_GymGuidePostVictory
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_082023DC
-EventScript_JP_082023DC: @ 0x082023DC
+.globl RustboroCity_Gym_EventScript_LeftGymStatue
+RustboroCity_Gym_EventScript_LeftGymStatue: @ 0x082023DC
 	lockall
 	checkflag 0x0867
-	goto_if 0x01, EventScript_JP_082023FC
-	goto EventScript_JP_08202406
+	goto_if 0x01, RustboroCity_Gym_EventScript_GymStatueCertified
+	goto RustboroCity_Gym_EventScript_GymStatue
 	.byte 0x02
-.globl EventScript_JP_082023EC
-EventScript_JP_082023EC: @ 0x082023EC
+.globl RustboroCity_Gym_EventScript_RightGymStatue
+RustboroCity_Gym_EventScript_RightGymStatue: @ 0x082023EC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	checkflag 0x0867
-	goto_if 0x01, EventScript_JP_082023FC
-	goto EventScript_JP_08202406
+	goto_if 0x01, RustboroCity_Gym_EventScript_GymStatueCertified
+	goto RustboroCity_Gym_EventScript_GymStatue
 	.byte 0x02
-EventScript_JP_082023FC: @ 0x082023FC
+RustboroCity_Gym_EventScript_GymStatueCertified: @ 0x082023FC
 	loadword 0x00, RustboroCity_Gym_Text_GymStatueCertified
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_08202406: @ 0x08202406
+RustboroCity_Gym_EventScript_GymStatue: @ 0x08202406
 	loadword 0x00, RustboroCity_Gym_Text_GymStatue
 	callstd 0x04
 	releaseall

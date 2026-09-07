@@ -5100,7 +5100,7 @@ MauvilleCity_GameCorner_MapEvents: @ 0x085088A4
 	semantic_map_events 12, 2, 0, 24, MauvilleCity_GameCorner_ObjectEvents, MauvilleCity_GameCorner_WarpEvents, 0, MauvilleCity_GameCorner_BgEvents
 MauvilleCity_House2_ObjectEvents: @ 0x085088B8
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x18, 0x00, 4, 5, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_08200C5B, 0x0000
+	semantic_object_event 0x01, 0x18, 0x00, 4, 5, 0x03, 0x09, 0, 0, 0x0000, 0x0000, MauvilleCity_House2_EventScript_Woman, 0x0000
 MauvilleCity_House2_WarpEvents: @ 0x085088D0
 	@ WarpEvent 0
 	semantic_warp_event 3, 8, 0x00, 0x06, MAP_NUM_MAUVILLE_CITY, MAP_GROUP_MAUVILLE_CITY
@@ -5111,15 +5111,15 @@ MauvilleCity_House2_MapEvents: @ 0x085088E0
 	semantic_map_events 1, 2, 0, 0, MauvilleCity_House2_ObjectEvents, MauvilleCity_House2_WarpEvents, 0, 0
 MauvilleCity_PokemonCenter_1F_ObjectEvents: @ 0x085088F4
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08200DF1, 0x0000
+	semantic_object_event 0x01, 0x3A, 0x00, 7, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, MauvilleCity_PokemonCenter_1F_EventScript_Nurse, 0x0000
 	@ ObjectEventTemplate 1
 	semantic_object_event 0x02, 0xF0, 0x00, 2, 3, 0x03, 0x09, 1, 0, 0x0000, 0x0000, MauvilleCity_PokemonCenter_1F_EventScript_MauvilleOldMan, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x10, 0x00, 8, 6, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_08200DFF, 0x0000
+	semantic_object_event 0x03, 0x10, 0x00, 8, 6, 0x03, 0x01, 0, 0, 0x0000, 0x0000, MauvilleCity_PokemonCenter_1F_EventScript_Woman1, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x22, 0x00, 11, 4, 0x03, 0x03, 0, 1, 0x0000, 0x0000, EventScript_JP_08200E08, 0x0000
+	semantic_object_event 0x04, 0x22, 0x00, 11, 4, 0x03, 0x03, 0, 1, 0x0000, 0x0000, MauvilleCity_PokemonCenter_1F_EventScript_Woman2, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x23, 0x00, 2, 8, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_08200E11, 0x0000
+	semantic_object_event 0x05, 0x23, 0x00, 2, 8, 0x03, 0x01, 1, 1, 0x0000, 0x0000, MauvilleCity_PokemonCenter_1F_EventScript_Youngster, 0x0000
 MauvilleCity_PokemonCenter_1F_WarpEvents: @ 0x0850896C
 	@ WarpEvent 0
 	semantic_warp_event 7, 8, 0x03, 0x01, MAP_NUM_MAUVILLE_CITY, MAP_GROUP_MAUVILLE_CITY
@@ -5140,7 +5140,7 @@ MauvilleCity_PokemonCenter_2F_ObjectEvents: @ 0x08508998
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0xDF, 0x00, 1, 2, 0x00, 0x08, 1, 1, 0x0000, 0x0000, CableClub_EventScript_MysteryGiftMan, 0x02BE
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x23, 0x00, 8, 8, 0x03, 0x07, 1, 1, 0x0000, 0x0000, EventScript_JP_08200EF6, 0x0000
+	semantic_object_event 0x05, 0x23, 0x00, 8, 8, 0x03, 0x07, 1, 1, 0x0000, 0x0000, MauvilleCity_PokemonCenter_2F_EventScript_Youngster, 0x0000
 MauvilleCity_PokemonCenter_2F_WarpEvents: @ 0x08508A10
 	@ WarpEvent 0
 	semantic_warp_event 1, 6, 0x04, 0x02, MAP_NUM_MAUVILLE_CITY_POKEMON_CENTER_1F, MAP_GROUP_MAUVILLE_CITY_POKEMON_CENTER_1F
@@ -5153,11 +5153,11 @@ MauvilleCity_PokemonCenter_2F_MapEvents: @ 0x08508A28
 	semantic_map_events 5, 3, 0, 0, MauvilleCity_PokemonCenter_2F_ObjectEvents, MauvilleCity_PokemonCenter_2F_WarpEvents, 0, 0
 MauvilleCity_Mart_ObjectEvents: @ 0x08508A3C
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x53, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08200F50, 0x0000
+	semantic_object_event 0x01, 0x53, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, MauvilleCity_Mart_EventScript_Clerk, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x15, 0x00, 5, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08200F84, 0x0000
+	semantic_object_event 0x02, 0x15, 0x00, 5, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, MauvilleCity_Mart_EventScript_ExpertM, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x21, 0x00, 5, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08200F8D, 0x0000
+	semantic_object_event 0x03, 0x21, 0x00, 5, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, MauvilleCity_Mart_EventScript_Man, 0x0000
 MauvilleCity_Mart_WarpEvents: @ 0x08508A84
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x03, MAP_NUM_MAUVILLE_CITY, MAP_GROUP_MAUVILLE_CITY
@@ -5168,11 +5168,11 @@ MauvilleCity_Mart_MapEvents: @ 0x08508A94
 	semantic_map_events 3, 2, 0, 0, MauvilleCity_Mart_ObjectEvents, MauvilleCity_Mart_WarpEvents, 0, 0
 RustboroCity_DevonCorp_1F_ObjectEvents: @ 0x08508AA8
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x74, 0x00, 2, 6, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0820104C, 0x0000
+	semantic_object_event 0x01, 0x74, 0x00, 2, 6, 0x03, 0x02, 1, 1, 0x0000, 0x0000, RustboroCity_DevonCorp_1F_EventScript_Employee, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x74, 0x00, 15, 5, 0x03, 0x02, 2, 1, 0x0000, 0x0000, EventScript_JP_0820107E, 0x0000
+	semantic_object_event 0x02, 0x74, 0x00, 15, 5, 0x03, 0x02, 2, 1, 0x0000, 0x0000, RustboroCity_DevonCorp_1F_EventScript_StairGuard, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x18, 0x00, 5, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_082010B9, 0x0000
+	semantic_object_event 0x03, 0x18, 0x00, 5, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, RustboroCity_DevonCorp_1F_EventScript_Greeter, 0x0000
 RustboroCity_DevonCorp_1F_WarpEvents: @ 0x08508AF0
 	@ WarpEvent 0
 	semantic_warp_event 5, 8, 0x00, 0x05, MAP_NUM_RUSTBORO_CITY, MAP_GROUP_RUSTBORO_CITY
@@ -5182,25 +5182,25 @@ RustboroCity_DevonCorp_1F_WarpEvents: @ 0x08508AF0
 	semantic_warp_event 14, 1, 0x00, 0x00, MAP_NUM_RUSTBORO_CITY_DEVON_CORP_2F, MAP_GROUP_RUSTBORO_CITY_DEVON_CORP_2F
 RustboroCity_DevonCorp_1F_BgEvents: @ 0x08508B08
 	@ BgEvent 0
-	semantic_bg_script_event 3, 2, 0x00, 0x00, EventScript_JP_082010FD
+	semantic_bg_script_event 3, 2, 0x00, 0x00, RustboroCity_DevonCorp_1F_EventScript_ProductsDisplay
 	@ BgEvent 1
-	semantic_bg_script_event 8, 2, 0x00, 0x00, EventScript_JP_082010F4
+	semantic_bg_script_event 8, 2, 0x00, 0x00, RustboroCity_DevonCorp_1F_EventScript_RocksMetalDisplay
 RustboroCity_DevonCorp_1F_MapEvents: @ 0x08508B20
 	@ struct MapEvents
 	semantic_map_events 3, 3, 0, 2, RustboroCity_DevonCorp_1F_ObjectEvents, RustboroCity_DevonCorp_1F_WarpEvents, 0, RustboroCity_DevonCorp_1F_BgEvents
 RustboroCity_DevonCorp_2F_ObjectEvents: @ 0x08508B34
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x2E, 0x00, 6, 5, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_08201441, 0x0000
+	semantic_object_event 0x01, 0x2E, 0x00, 6, 5, 0x03, 0x07, 0, 0, 0x0000, 0x0000, RustboroCity_DevonCorp_2F_EventScript_TalkToPokemonScientist, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x2E, 0x00, 1, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08201458, 0x0000
+	semantic_object_event 0x02, 0x2E, 0x00, 1, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, RustboroCity_DevonCorp_2F_EventScript_BallScientist, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x2E, 0x00, 2, 6, 0x03, 0x0F, 0, 0, 0x0000, 0x0000, EventScript_JP_08201482, 0x0000
+	semantic_object_event 0x03, 0x2E, 0x00, 2, 6, 0x03, 0x0F, 0, 0, 0x0000, 0x0000, RustboroCity_DevonCorp_2F_EventScript_PokenavScientist, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x2E, 0x00, 10, 5, 0x03, 0x07, 0, 10, 0x0000, 0x0000, EventScript_JP_082014AC, 0x0000
+	semantic_object_event 0x04, 0x2E, 0x00, 10, 5, 0x03, 0x07, 0, 10, 0x0000, 0x0000, RustboroCity_DevonCorp_2F_EventScript_PokemonDreamsScientist, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x2E, 0x00, 14, 8, 0x03, 0x07, 1, 1, 0x0000, 0x0000, EventScript_JP_082014C3, 0x0000
+	semantic_object_event 0x05, 0x2E, 0x00, 14, 8, 0x03, 0x07, 1, 1, 0x0000, 0x0000, RustboroCity_DevonCorp_2F_EventScript_FossilScientist, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x2E, 0x00, 14, 5, 0x03, 0x07, 1, 1, 0x0000, 0x0000, EventScript_JP_082017A1, 0x0000
+	semantic_object_event 0x06, 0x2E, 0x00, 14, 5, 0x03, 0x07, 1, 1, 0x0000, 0x0000, RustboroCity_DevonCorp_2F_EventScript_MatchCallScientist, 0x0000
 RustboroCity_DevonCorp_2F_WarpEvents: @ 0x08508BC4
 	@ WarpEvent 0
 	semantic_warp_event 14, 1, 0x00, 0x02, MAP_NUM_RUSTBORO_CITY_DEVON_CORP_1F, MAP_GROUP_RUSTBORO_CITY_DEVON_CORP_1F
@@ -5211,33 +5211,33 @@ RustboroCity_DevonCorp_2F_MapEvents: @ 0x08508BD4
 	semantic_map_events 6, 2, 0, 0, RustboroCity_DevonCorp_2F_ObjectEvents, RustboroCity_DevonCorp_2F_WarpEvents, 0, 0
 RustboroCity_DevonCorp_3F_ObjectEvents: @ 0x08508BE8
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x30, 0x00, 17, 5, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_08201D68, 0x0000
+	semantic_object_event 0x01, 0x30, 0x00, 17, 5, 0x03, 0x09, 0, 0, 0x0000, 0x0000, RustboroCity_DevonCorp_3F_EventScript_MrStone, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x17, 0x00, 3, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08201DDD, 0x03B5
+	semantic_object_event 0x02, 0x17, 0x00, 3, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, RustboroCity_DevonCorp_3F_EventScript_Employee, 0x03B5
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x30, 0x00, 15, 5, 0x03, 0x4C, 1, 1, 0x0000, 0x0000, EventScript_JP_08201D68, 0x0000
+	semantic_object_event 0x03, 0x30, 0x00, 15, 5, 0x03, 0x4C, 1, 1, 0x0000, 0x0000, RustboroCity_DevonCorp_3F_EventScript_MrStone, 0x0000
 RustboroCity_DevonCorp_3F_WarpEvents: @ 0x08508C30
 	@ WarpEvent 0
 	semantic_warp_event 2, 1, 0x00, 0x01, MAP_NUM_RUSTBORO_CITY_DEVON_CORP_2F, MAP_GROUP_RUSTBORO_CITY_DEVON_CORP_2F
 RustboroCity_DevonCorp_3F_BgEvents: @ 0x08508C38
 	@ BgEvent 0
-	semantic_bg_script_event 1, 5, 0x03, 0x00, EventScript_JP_08201DFC
+	semantic_bg_script_event 1, 5, 0x03, 0x00, RustboroCity_DevonCorp_3F_EventScript_RareRocksDisplay
 	@ BgEvent 1
-	semantic_bg_script_event 1, 7, 0x03, 0x00, EventScript_JP_08201DFC
+	semantic_bg_script_event 1, 7, 0x03, 0x00, RustboroCity_DevonCorp_3F_EventScript_RareRocksDisplay
 RustboroCity_DevonCorp_3F_MapEvents: @ 0x08508C50
 	@ struct MapEvents
 	semantic_map_events 3, 1, 0, 2, RustboroCity_DevonCorp_3F_ObjectEvents, RustboroCity_DevonCorp_3F_WarpEvents, 0, RustboroCity_DevonCorp_3F_BgEvents
 RustboroCity_Gym_ObjectEvents: @ 0x08508C64
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x7D, 0x00, 5, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_082022C6, 0x0000
+	semantic_object_event 0x01, 0x7D, 0x00, 5, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, RustboroCity_Gym_EventScript_Roxanne, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x23, 0x00, 5, 13, 0x03, 0x08, 0, 0, 0x0001, 0x0002, EventScript_JP_08202378, 0x0000
+	semantic_object_event 0x02, 0x23, 0x00, 5, 13, 0x03, 0x08, 0, 0, 0x0001, 0x0002, RustboroCity_Gym_EventScript_Josh, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x23, 0x00, 3, 9, 0x03, 0x09, 0, 0, 0x0001, 0x0003, EventScript_JP_0820238F, 0x0000
+	semantic_object_event 0x03, 0x23, 0x00, 3, 9, 0x03, 0x09, 0, 0, 0x0001, 0x0003, RustboroCity_Gym_EventScript_Tommy, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x17, 0x00, 3, 18, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_082023BD, 0x0000
+	semantic_object_event 0x04, 0x17, 0x00, 3, 18, 0x03, 0x08, 0, 0, 0x0000, 0x0000, RustboroCity_Gym_EventScript_GymGuide, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x37, 0x00, 1, 6, 0x03, 0x08, 1, 1, 0x0001, 0x0003, EventScript_JP_082023A6, 0x0000
+	semantic_object_event 0x05, 0x37, 0x00, 1, 6, 0x03, 0x08, 1, 1, 0x0001, 0x0003, RustboroCity_Gym_EventScript_Marc, 0x0000
 RustboroCity_Gym_WarpEvents: @ 0x08508CDC
 	@ WarpEvent 0
 	semantic_warp_event 5, 19, 0x00, 0x00, MAP_NUM_RUSTBORO_CITY, MAP_GROUP_RUSTBORO_CITY
@@ -5245,9 +5245,9 @@ RustboroCity_Gym_WarpEvents: @ 0x08508CDC
 	semantic_warp_event 6, 19, 0x00, 0x00, MAP_NUM_RUSTBORO_CITY, MAP_GROUP_RUSTBORO_CITY
 RustboroCity_Gym_BgEvents: @ 0x08508CEC
 	@ BgEvent 0
-	semantic_bg_script_event 2, 18, 0x00, 0x01, EventScript_JP_082023DC
+	semantic_bg_script_event 2, 18, 0x00, 0x01, RustboroCity_Gym_EventScript_LeftGymStatue
 	@ BgEvent 1
-	semantic_bg_script_event 8, 18, 0x00, 0x01, EventScript_JP_082023EC
+	semantic_bg_script_event 8, 18, 0x00, 0x01, RustboroCity_Gym_EventScript_RightGymStatue
 RustboroCity_Gym_MapEvents: @ 0x08508D04
 	@ struct MapEvents
 	semantic_map_events 5, 2, 0, 2, RustboroCity_Gym_ObjectEvents, RustboroCity_Gym_WarpEvents, 0, RustboroCity_Gym_BgEvents
