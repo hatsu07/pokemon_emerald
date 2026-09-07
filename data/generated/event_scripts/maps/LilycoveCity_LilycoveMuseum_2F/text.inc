@@ -198,7 +198,7 @@ gMapScriptDispatch_LilycoveCity_ContestLobby_OnTransition_OnFrame: @ 0x082068D1
 	.4byte gMapScriptConditionTable_LilycoveCity_ContestLobby_OnFrame
 	.byte 0
 LilycoveCity_ContestLobby_OnTransition: @ 0x082068DC
-	call EventScript_JP_08253F43
+	call LilycoveCity_ContestLobby_EventScript_TryShowContestReporter
 	call LilycoveCity_ContestLobby_EventScript_TryShowBlendMaster
 	end
 LilycoveCity_ContestLobby_EventScript_TryShowBlendMaster: @ 0x082068E7

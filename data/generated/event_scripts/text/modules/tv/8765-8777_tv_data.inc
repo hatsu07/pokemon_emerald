@@ -83,7 +83,7 @@ gTVTextPointerTable_Entry144: @ 0x08253B1B
 	.endif
 	@ analyzed canonical ROM range 0x08253C01-0x0825450F
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_JP_08253C01: @ 0x08253C01
+Interview_EventScript_EndInterview: @ 0x08253C01
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -91,23 +91,23 @@ EventScript_JP_08253C01: @ 0x08253C01
 	incrementgamestat 0x06
 	release
 	end
-EventScript_JP_08253C08: @ 0x08253C08
+SlateportCity_PokemonFanClub_EventScript_ReporterNoNickname: @ 0x08253C08
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8005, 0x0001
 	@ event command: special
 	special InterviewBefore
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08253C91
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_AlreadyInterviewed2
 	copyvar 0x8009, 0x8006
 	loadword 0x00, SlateportCity_PokemonFanClub_Text_InterviewRequest
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08253C3F
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_AcceptInterview2
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08253C74
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_DeclineInterview2
 	end
-EventScript_JP_08253C3F: @ 0x08253C3F
+SlateportCity_PokemonFanClub_EventScript_AcceptInterview2: @ 0x08253C3F
 	loadword 0x00, SlateportCity_PokemonFanClub_Text_TellMeAnythingAboutYourMon
 	callstd 0x04
 	setvar 0x8004, 0x0005
@@ -117,30 +117,30 @@ EventScript_JP_08253C3F: @ 0x08253C3F
 	lock
 	faceplayer
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08253C7E
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_SubmitResponse2
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08253C74
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_DeclineInterview2
 	end
-EventScript_JP_08253C74: @ 0x08253C74
+SlateportCity_PokemonFanClub_EventScript_DeclineInterview2: @ 0x08253C74
 	loadword 0x00, SlateportCity_PokemonFanClub_Text_HereIfYouGetUrgeToTellMe
 	callstd 0x04
 	release
 	end
-EventScript_JP_08253C7E: @ 0x08253C7E
+SlateportCity_PokemonFanClub_EventScript_SubmitResponse2: @ 0x08253C7E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, SlateportCity_PokemonFanClub_Text_ThatsAllForInterview2
 	callstd 0x04
 	setvar 0x8005, 0x0001
-	goto EventScript_JP_08253C01
+	goto Interview_EventScript_EndInterview
 	.byte 0x02
-EventScript_JP_08253C91: @ 0x08253C91
+SlateportCity_PokemonFanClub_EventScript_AlreadyInterviewed2: @ 0x08253C91
 	loadword 0x00, SlateportCity_PokemonFanClub_Text_EnjoyDoingInterviews
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08253C9B
-EventScript_JP_08253C9B: @ 0x08253C9B
+.globl SlateportCity_OceanicMuseum_1F_EventScript_Reporter
+SlateportCity_OceanicMuseum_1F_EventScript_Reporter: @ 0x08253C9B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
@@ -149,27 +149,27 @@ EventScript_JP_08253C9B: @ 0x08253C9B
 	@ event command: special
 	special InterviewBefore
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08253D51
+	goto_if 0x01, SlateportCity_OceanicMuseum_1F_EventScript_AlreadyInterviewed
 	copyvar 0x8009, 0x8006
 	checkflag 0x0069
-	goto_if 0x01, EventScript_JP_08253CE0
+	goto_if 0x01, SlateportCity_OceanicMuseum_1F_EventScript_RequestInterviewShort
 	setflag 0x0069
 	loadword 0x00, SlateportCity_OceanicMuseum_1F_Text_InterviewRequest
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08253CFF
+	goto_if 0x01, SlateportCity_OceanicMuseum_1F_EventScript_AcceptInterview
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08253D34
+	goto_if 0x01, SlateportCity_OceanicMuseum_1F_EventScript_DeclineInterview
 	end
-EventScript_JP_08253CE0: @ 0x08253CE0
+SlateportCity_OceanicMuseum_1F_EventScript_RequestInterviewShort: @ 0x08253CE0
 	loadword 0x00, SlateportCity_OceanicMuseum_1F_Text_InterviewRequestShort
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08253CFF
+	goto_if 0x01, SlateportCity_OceanicMuseum_1F_EventScript_AcceptInterview
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08253D34
+	goto_if 0x01, SlateportCity_OceanicMuseum_1F_EventScript_DeclineInterview
 	end
-EventScript_JP_08253CFF: @ 0x08253CFF
+SlateportCity_OceanicMuseum_1F_EventScript_AcceptInterview: @ 0x08253CFF
 	loadword 0x00, SlateportCity_OceanicMuseum_1F_Text_TellMeExperienceInvolvingPokemon
 	callstd 0x04
 	setvar 0x8004, 0x0005
@@ -179,85 +179,85 @@ EventScript_JP_08253CFF: @ 0x08253CFF
 	lock
 	faceplayer
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08253D3E
+	goto_if 0x01, SlateportCity_OceanicMuseum_1F_EventScript_SubmitResponse
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08253D34
+	goto_if 0x01, SlateportCity_OceanicMuseum_1F_EventScript_DeclineInterview
 	end
-EventScript_JP_08253D34: @ 0x08253D34
+SlateportCity_OceanicMuseum_1F_EventScript_DeclineInterview: @ 0x08253D34
 	loadword 0x00, SlateportCity_OceanicMuseum_1F_Text_LetMeKnowIfYouHaveStory
 	callstd 0x04
 	release
 	end
-EventScript_JP_08253D3E: @ 0x08253D3E
+SlateportCity_OceanicMuseum_1F_EventScript_SubmitResponse: @ 0x08253D3E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, SlateportCity_OceanicMuseum_1F_Text_ThatsAllForInterview
 	callstd 0x04
 	setvar 0x8005, 0x0002
-	goto EventScript_JP_08253C01
+	goto Interview_EventScript_EndInterview
 	.byte 0x02
-EventScript_JP_08253D51: @ 0x08253D51
+SlateportCity_OceanicMuseum_1F_EventScript_AlreadyInterviewed: @ 0x08253D51
 	loadword 0x00, SlateportCity_OceanicMuseum_1F_Text_BetterWriteUpStory
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08253D5B
-EventScript_JP_08253D5B: @ 0x08253D5B
+.globl SlateportCity_PokemonFanClub_EventScript_Reporter
+SlateportCity_PokemonFanClub_EventScript_Reporter: @ 0x08253D5B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	specialvar_ 0x800D, 0x0045
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08253C08
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_ReporterNoNickname
 	setvar 0x8005, 0x0003
 	@ event command: special
 	special InterviewBefore
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08253E67
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_AlreadyInterviewed
 	copyvar 0x8009, 0x8006
 	loadword 0x00, SlateportCity_PokemonFanClub_Text_InterviewRequestHasName
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08253DA4
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_AcceptInterview
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08253E5D
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_DeclineInterview
 	end
-EventScript_JP_08253DA4: @ 0x08253DA4
+SlateportCity_PokemonFanClub_EventScript_AcceptInterview: @ 0x08253DA4
 	loadword 0x00, SlateportCity_PokemonFanClub_Text_HereGoesQuickAnswers
 	callstd 0x04
 	random 0x0003
 	copyvar 0x800A, 0x800D
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08253DDB
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_RandomQuestion1
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08253DE9
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_RandomQuestion2
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08253DF7
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_RandomQuestion3
 	end
-EventScript_JP_08253DDB: @ 0x08253DDB
+SlateportCity_PokemonFanClub_EventScript_RandomQuestion1: @ 0x08253DDB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, SlateportCity_PokemonFanClub_Text_DescribeFeelingsFirstMetMon
 	callstd 0x04
-	goto EventScript_JP_08253E05
+	goto SlateportCity_PokemonFanClub_EventScript_ContinueInterview
 	.byte 0x02
-EventScript_JP_08253DE9: @ 0x08253DE9
+SlateportCity_PokemonFanClub_EventScript_RandomQuestion2: @ 0x08253DE9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, SlateportCity_PokemonFanClub_Text_LikenMonToSomethingYouLike
 	callstd 0x04
-	goto EventScript_JP_08253E05
+	goto SlateportCity_PokemonFanClub_EventScript_ContinueInterview
 	.byte 0x02
-EventScript_JP_08253DF7: @ 0x08253DF7
+SlateportCity_PokemonFanClub_EventScript_RandomQuestion3: @ 0x08253DF7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, SlateportCity_PokemonFanClub_Text_WhatAttractedYouAboutMon
 	callstd 0x04
-	goto EventScript_JP_08253E05
+	goto SlateportCity_PokemonFanClub_EventScript_ContinueInterview
 	.byte 0x02
-EventScript_JP_08253E05: @ 0x08253E05
+SlateportCity_PokemonFanClub_EventScript_ContinueInterview: @ 0x08253E05
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0007
@@ -267,7 +267,7 @@ EventScript_JP_08253E05: @ 0x08253E05
 	lock
 	faceplayer
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08253E5D
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_DeclineInterview
 	loadword 0x00, SlateportCity_PokemonFanClub_Text_WhatDoPokemonMeanToYou
 	callstd 0x04
 	setvar 0x8006, 0x0001
@@ -275,45 +275,45 @@ EventScript_JP_08253E05: @ 0x08253E05
 	lock
 	faceplayer
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08253E5D
+	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_DeclineInterview
 	loadword 0x00, SlateportCity_PokemonFanClub_Text_ThatsAllForInterview
 	callstd 0x04
 	copyvar 0x8007, 0x800A
 	setvar 0x8005, 0x0003
-	goto EventScript_JP_08253C01
+	goto Interview_EventScript_EndInterview
 	.byte 0x02
-EventScript_JP_08253E5D: @ 0x08253E5D
+SlateportCity_PokemonFanClub_EventScript_DeclineInterview: @ 0x08253E5D
 	loadword 0x00, SlateportCity_PokemonFanClub_Text_HereIfYouGetUrgeToTellMe
 	callstd 0x04
 	release
 	end
-EventScript_JP_08253E67: @ 0x08253E67
+SlateportCity_PokemonFanClub_EventScript_AlreadyInterviewed: @ 0x08253E67
 	loadword 0x00, SlateportCity_PokemonFanClub_Text_EnjoyDoingInterviews
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_08253E71
-EventScript_JP_08253E71: @ 0x08253E71
+.globl LilycoveCity_ContestLobby_EventScript_Reporter
+LilycoveCity_ContestLobby_EventScript_Reporter: @ 0x08253E71
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x0002
-	goto_if 0x01, EventScript_JP_08253F39
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_AlreadyInterviewed
 	setvar 0x8005, 0x0006
 	@ event command: special
 	special InterviewBefore
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08253F39
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_AlreadyInterviewed
 	copyvar 0x8009, 0x8006
 	loadword 0x00, LilycoveCity_ContestLobby_Text_InterviewRequest
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08253EB3
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_AcceptInterview
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08253EE8
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_DeclineInterview
 	end
-EventScript_JP_08253EB3: @ 0x08253EB3
+LilycoveCity_ContestLobby_EventScript_AcceptInterview: @ 0x08253EB3
 	loadword 0x00, LilycoveCity_ContestLobby_Text_DescribeContest
 	callstd 0x04
 	setvar 0x8004, 0x000B
@@ -323,16 +323,16 @@ EventScript_JP_08253EB3: @ 0x08253EB3
 	lock
 	faceplayer
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08253EF2
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_SubmitResponse
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08253EE8
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_DeclineInterview
 	end
-EventScript_JP_08253EE8: @ 0x08253EE8
+LilycoveCity_ContestLobby_EventScript_DeclineInterview: @ 0x08253EE8
 	loadword 0x00, LilycoveCity_ContestLobby_Text_PleaseDoShareStoryWithMe
 	callstd 0x04
 	release
 	end
-EventScript_JP_08253EF2: @ 0x08253EF2
+LilycoveCity_ContestLobby_EventScript_SubmitResponse: @ 0x08253EF2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0018
@@ -347,77 +347,77 @@ EventScript_JP_08253EF2: @ 0x08253EF2
 	lock
 	faceplayer
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08253EE8
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_DeclineInterview
 	loadword 0x00, LilycoveCity_ContestLobby_Text_ThatsAllForInterview
 	callstd 0x04
 	setflag 0x0002
 	setvar 0x8005, 0x0006
-	goto EventScript_JP_08253C01
+	goto Interview_EventScript_EndInterview
 	.byte 0x02
-EventScript_JP_08253F39: @ 0x08253F39
+LilycoveCity_ContestLobby_EventScript_AlreadyInterviewed: @ 0x08253F39
 	loadword 0x00, LilycoveCity_ContestLobby_Text_LookingForwardToNextContest
 	callstd 0x04
 	release
 	end
-EventScript_JP_08253F43: @ 0x08253F43
+LilycoveCity_ContestLobby_EventScript_TryShowContestReporter: @ 0x08253F43
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	compare_var_to_value 0x4086, 0x0002
-	goto_if 0x05, EventScript_JP_08253FAD
+	goto_if 0x05, LilycoveCity_ContestLobby_EventScript_DontShowContestReporter
 	setvar 0x8005, 0x0006
 	@ event command: special
 	special InterviewBefore
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08253FAD
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_DontShowContestReporter
 	copyvar 0x8000, 0x4088
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08253FAD
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_DontShowContestReporter
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08253FA9
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ShowContestReporter
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08253FA9
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ShowContestReporter
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08253FA9
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ShowContestReporter
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_08253FA9
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ShowContestReporter
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_08253FAD
+	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_DontShowContestReporter
 	end
-EventScript_JP_08253FA9: @ 0x08253FA9
+LilycoveCity_ContestLobby_EventScript_ShowContestReporter: @ 0x08253FA9
 	clearflag 0x0322
 	return
-EventScript_JP_08253FAD: @ 0x08253FAD
+LilycoveCity_ContestLobby_EventScript_DontShowContestReporter: @ 0x08253FAD
 	return
-.globl EventScript_JP_08253FAE
-EventScript_JP_08253FAE: @ 0x08253FAE
+.globl BattleFrontier_BattleTowerLobby_EventScript_Reporter
+BattleFrontier_BattleTowerLobby_EventScript_Reporter: @ 0x08253FAE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkflag 0x0002
-	goto_if 0x01, EventScript_JP_08254092
+	goto_if 0x01, BattleFrontier_BattleTowerLobby_EventScript_AlreadyInterviewed
 	setvar 0x8005, 0x0007
 	@ event command: special
 	special InterviewBefore
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08254092
+	goto_if 0x01, BattleFrontier_BattleTowerLobby_EventScript_AlreadyInterviewed
 	copyvar 0x8009, 0x8006
 	loadword 0x00, BattleFrontier_BattleTowerLobby_Text_InterviewRequest
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08253FF0
+	goto_if 0x01, BattleFrontier_BattleTowerLobby_EventScript_AcceptInterview
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08254046
+	goto_if 0x01, BattleFrontier_BattleTowerLobby_EventScript_DeclineInterview
 	end
-EventScript_JP_08253FF0: @ 0x08253FF0
+BattleFrontier_BattleTowerLobby_EventScript_AcceptInterview: @ 0x08253FF0
 	message BattleFrontier_BattleTowerLobby_Text_HowDidBattleTowerTurnOut
 	waitmessage
 	multichoice 0x14, 0x08, 0x2D, 0x01
 	copyvar 0x8008, 0x800D
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_08254050
+	call_if 0x01, BattleFrontier_BattleTowerLobby_EventScript_Satisfied
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_08254059
+	call_if 0x01, BattleFrontier_BattleTowerLobby_EventScript_Dissatisfied
 	loadword 0x00, BattleFrontier_BattleTowerLobby_Text_DescribeYourBattle
 	callstd 0x04
 	setvar 0x8004, 0x000C
@@ -426,41 +426,41 @@ EventScript_JP_08253FF0: @ 0x08253FF0
 	lock
 	faceplayer
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_08254062
+	goto_if 0x01, BattleFrontier_BattleTowerLobby_EventScript_SubmitResponse
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08254088
+	goto_if 0x01, BattleFrontier_BattleTowerLobby_EventScript_CancelInterview
 	end
-EventScript_JP_08254046: @ 0x08254046
+BattleFrontier_BattleTowerLobby_EventScript_DeclineInterview: @ 0x08254046
 	loadword 0x00, BattleFrontier_BattleTowerLobby_Text_SorryWeDisturbedYou
 	callstd 0x04
 	release
 	end
-EventScript_JP_08254050: @ 0x08254050
+BattleFrontier_BattleTowerLobby_EventScript_Satisfied: @ 0x08254050
 	loadword 0x00, BattleFrontier_BattleTowerLobby_Text_ObviousYouHadGreatBattle
 	callstd 0x04
 	return
-EventScript_JP_08254059: @ 0x08254059
+BattleFrontier_BattleTowerLobby_EventScript_Dissatisfied: @ 0x08254059
 	loadword 0x00, BattleFrontier_BattleTowerLobby_Text_DifficultToMakeBattleTurnOutAsPlanned
 	callstd 0x04
 	return
-EventScript_JP_08254062: @ 0x08254062
+BattleFrontier_BattleTowerLobby_EventScript_SubmitResponse: @ 0x08254062
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08254088
+	goto_if 0x01, BattleFrontier_BattleTowerLobby_EventScript_CancelInterview
 	loadword 0x00, BattleFrontier_BattleTowerLobby_Text_ThatsGreatLine
 	callstd 0x04
 	setflag 0x0002
 	copyvar 0x8004, 0x8008
 	setvar 0x8005, 0x0007
-	goto EventScript_JP_08253C01
+	goto Interview_EventScript_EndInterview
 	.byte 0x02
-EventScript_JP_08254088: @ 0x08254088
+BattleFrontier_BattleTowerLobby_EventScript_CancelInterview: @ 0x08254088
 	loadword 0x00, BattleFrontier_BattleTowerLobby_Text_SilentType
 	callstd 0x04
 	release
 	end
-EventScript_JP_08254092: @ 0x08254092
+BattleFrontier_BattleTowerLobby_EventScript_AlreadyInterviewed: @ 0x08254092
 	loadword 0x00, BattleFrontier_BattleTowerLobby_Text_LookingForwardToNextBattle
 	callstd 0x04
 	release
@@ -487,103 +487,103 @@ EventScript_JP_08254092: @ 0x08254092
 	.byte 0x03, 0x03, 0x29, 0x85, 0x03, 0x03, 0x2A, 0x85, 0x03, 0x03, 0x29, 0x86, 0x03, 0x03, 0x2A, 0x86
 	.byte 0x03, 0x03, 0x29, 0x87, 0x03, 0x03, 0x2A, 0x87, 0x03, 0x03, 0x29, 0x88, 0x03, 0x03, 0x2A, 0x88
 	.byte 0x03, 0x03
-.globl EventScript_JP_082541EE
-EventScript_JP_082541EE: @ 0x082541EE
+.globl GabbyAndTy_EventScript_GabbyBattle1
+GabbyAndTy_EventScript_GabbyBattle1: @ 0x082541EE
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0033, 0x0000, GabbyAndTy_Text_GabbyPreFirstBattle, GabbyAndTy_Text_GabbyDefeatFirstTime, GabbyAndTy_Text_GabbyNotEnoughMons, EventScript_JP_0825436E
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0033, 0x0000, GabbyAndTy_Text_GabbyPreFirstBattle, GabbyAndTy_Text_GabbyDefeatFirstTime, GabbyAndTy_Text_GabbyNotEnoughMons, GabbyAndTy_EventScript_FirstInterview
 	loadword 0x00, GabbyAndTy_Text_KeepingAnEyeOutForYou
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0825420E
-EventScript_JP_0825420E: @ 0x0825420E
+.globl GabbyAndTy_EventScript_TyBattle1
+GabbyAndTy_EventScript_TyBattle1: @ 0x0825420E
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0033, 0x0000, GabbyAndTy_Text_TyPreFirstBattle, GabbyAndTy_Text_TyDefeatFirstTime, GabbyAndTy_Text_TyNotEnoughMons, EventScript_JP_0825436E
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0033, 0x0000, GabbyAndTy_Text_TyPreFirstBattle, GabbyAndTy_Text_TyDefeatFirstTime, GabbyAndTy_Text_TyNotEnoughMons, GabbyAndTy_EventScript_FirstInterview
 	loadword 0x00, GabbyAndTy_Text_TyPostBattle
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0825422E
-EventScript_JP_0825422E: @ 0x0825422E
+.globl GabbyAndTy_EventScript_GabbyBattle2
+GabbyAndTy_EventScript_GabbyBattle2: @ 0x0825422E
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0034, 0x0000, GabbyAndTy_Text_GabbyIntro, GabbyAndTy_Text_GabbyDefeat, GabbyAndTy_Text_GabbyNotEnoughMons, EventScript_JP_082543DB
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0034, 0x0000, GabbyAndTy_Text_GabbyIntro, GabbyAndTy_Text_GabbyDefeat, GabbyAndTy_Text_GabbyNotEnoughMons, GabbyAndTy_EventScript_RequestInterview
 	loadword 0x00, GabbyAndTy_Text_KeepingAnEyeOutForYou
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0825424E
-EventScript_JP_0825424E: @ 0x0825424E
+.globl GabbyAndTy_EventScript_TyBattle2
+GabbyAndTy_EventScript_TyBattle2: @ 0x0825424E
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0034, 0x0000, GabbyAndTy_Text_TyIntro, GabbyAndTy_Text_TyDefeat, GabbyAndTy_Text_TyNotEnoughMons, EventScript_JP_082543DB
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0034, 0x0000, GabbyAndTy_Text_TyIntro, GabbyAndTy_Text_TyDefeat, GabbyAndTy_Text_TyNotEnoughMons, GabbyAndTy_EventScript_RequestInterview
 	loadword 0x00, GabbyAndTy_Text_TyPostBattle
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0825426E
-EventScript_JP_0825426E: @ 0x0825426E
+.globl GabbyAndTy_EventScript_GabbyBattle3
+GabbyAndTy_EventScript_GabbyBattle3: @ 0x0825426E
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0035, 0x0000, GabbyAndTy_Text_GabbyIntro, GabbyAndTy_Text_GabbyDefeat, GabbyAndTy_Text_GabbyNotEnoughMons, EventScript_JP_082543DB
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0035, 0x0000, GabbyAndTy_Text_GabbyIntro, GabbyAndTy_Text_GabbyDefeat, GabbyAndTy_Text_GabbyNotEnoughMons, GabbyAndTy_EventScript_RequestInterview
 	loadword 0x00, GabbyAndTy_Text_KeepingAnEyeOutForYou
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0825428E
-EventScript_JP_0825428E: @ 0x0825428E
+.globl GabbyAndTy_EventScript_TyBattle3
+GabbyAndTy_EventScript_TyBattle3: @ 0x0825428E
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0035, 0x0000, GabbyAndTy_Text_TyIntro, GabbyAndTy_Text_TyDefeat, GabbyAndTy_Text_TyNotEnoughMons, EventScript_JP_082543DB
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0035, 0x0000, GabbyAndTy_Text_TyIntro, GabbyAndTy_Text_TyDefeat, GabbyAndTy_Text_TyNotEnoughMons, GabbyAndTy_EventScript_RequestInterview
 	loadword 0x00, GabbyAndTy_Text_TyPostBattle
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_082542AE
-EventScript_JP_082542AE: @ 0x082542AE
+.globl GabbyAndTy_EventScript_GabbyBattle4
+GabbyAndTy_EventScript_GabbyBattle4: @ 0x082542AE
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0036, 0x0000, GabbyAndTy_Text_GabbyIntro, GabbyAndTy_Text_GabbyDefeat, GabbyAndTy_Text_GabbyNotEnoughMons, EventScript_JP_082543DB
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0036, 0x0000, GabbyAndTy_Text_GabbyIntro, GabbyAndTy_Text_GabbyDefeat, GabbyAndTy_Text_GabbyNotEnoughMons, GabbyAndTy_EventScript_RequestInterview
 	loadword 0x00, GabbyAndTy_Text_KeepingAnEyeOutForYou
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_082542CE
-EventScript_JP_082542CE: @ 0x082542CE
+.globl GabbyAndTy_EventScript_TyBattle4
+GabbyAndTy_EventScript_TyBattle4: @ 0x082542CE
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0036, 0x0000, GabbyAndTy_Text_TyIntro, GabbyAndTy_Text_TyDefeat, GabbyAndTy_Text_TyNotEnoughMons, EventScript_JP_082543DB
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0036, 0x0000, GabbyAndTy_Text_TyIntro, GabbyAndTy_Text_TyDefeat, GabbyAndTy_Text_TyNotEnoughMons, GabbyAndTy_EventScript_RequestInterview
 	loadword 0x00, GabbyAndTy_Text_TyPostBattle
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_082542EE
-EventScript_JP_082542EE: @ 0x082542EE
+.globl GabbyAndTy_EventScript_GabbyBattle5
+GabbyAndTy_EventScript_GabbyBattle5: @ 0x082542EE
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0037, 0x0000, GabbyAndTy_Text_GabbyIntro, GabbyAndTy_Text_GabbyDefeat, GabbyAndTy_Text_GabbyNotEnoughMons, EventScript_JP_082543DB
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0037, 0x0000, GabbyAndTy_Text_GabbyIntro, GabbyAndTy_Text_GabbyDefeat, GabbyAndTy_Text_GabbyNotEnoughMons, GabbyAndTy_EventScript_RequestInterview
 	loadword 0x00, GabbyAndTy_Text_KeepingAnEyeOutForYou
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0825430E
-EventScript_JP_0825430E: @ 0x0825430E
+.globl GabbyAndTy_EventScript_TyBattle5
+GabbyAndTy_EventScript_TyBattle5: @ 0x0825430E
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0037, 0x0000, GabbyAndTy_Text_TyIntro, GabbyAndTy_Text_TyDefeat, GabbyAndTy_Text_TyNotEnoughMons, EventScript_JP_082543DB
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0037, 0x0000, GabbyAndTy_Text_TyIntro, GabbyAndTy_Text_TyDefeat, GabbyAndTy_Text_TyNotEnoughMons, GabbyAndTy_EventScript_RequestInterview
 	loadword 0x00, GabbyAndTy_Text_TyPostBattle
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0825432E
-EventScript_JP_0825432E: @ 0x0825432E
+.globl GabbyAndTy_EventScript_GabbyBattle6
+GabbyAndTy_EventScript_GabbyBattle6: @ 0x0825432E
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0038, 0x0000, GabbyAndTy_Text_GabbyIntro, GabbyAndTy_Text_GabbyDefeat, GabbyAndTy_Text_GabbyNotEnoughMons, EventScript_JP_082543DB
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0038, 0x0000, GabbyAndTy_Text_GabbyIntro, GabbyAndTy_Text_GabbyDefeat, GabbyAndTy_Text_GabbyNotEnoughMons, GabbyAndTy_EventScript_RequestInterview
 	loadword 0x00, GabbyAndTy_Text_KeepingAnEyeOutForYou
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0825434E
-EventScript_JP_0825434E: @ 0x0825434E
+.globl GabbyAndTy_EventScript_TyBattle6
+GabbyAndTy_EventScript_TyBattle6: @ 0x0825434E
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0038, 0x0000, GabbyAndTy_Text_TyIntro, GabbyAndTy_Text_TyDefeat, GabbyAndTy_Text_TyNotEnoughMons, EventScript_JP_082543DB
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, 0x0038, 0x0000, GabbyAndTy_Text_TyIntro, GabbyAndTy_Text_TyDefeat, GabbyAndTy_Text_TyNotEnoughMons, GabbyAndTy_EventScript_RequestInterview
 	loadword 0x00, GabbyAndTy_Text_TyPostBattle
 	callstd 0x04
 	release
 	end
-EventScript_JP_0825436E: @ 0x0825436E
+GabbyAndTy_EventScript_FirstInterview: @ 0x0825436E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -591,46 +591,46 @@ EventScript_JP_0825436E: @ 0x0825436E
 	@ event command: special
 	special GabbyAndTySetScriptVarsToEventObjectLocalIds
 	compare_var_to_value 0x800C, 0x0002
-	call_if 0x01, EventScript_JP_082543AC
+	call_if 0x01, GabbyAndTy_EventScript_FacePlayerNorth
 	compare_var_to_value 0x800C, 0x0001
-	call_if 0x01, EventScript_JP_082543B7
+	call_if 0x01, GabbyAndTy_EventScript_FacePlayerSouth
 	compare_var_to_value 0x800C, 0x0004
-	call_if 0x01, EventScript_JP_082543C9
+	call_if 0x01, GabbyAndTy_EventScript_FacePlayerEast
 	checkflag 0x0001
-	goto_if 0x01, EventScript_JP_08254506
+	goto_if 0x01, GabbyAndTy_EventScript_KeepingAnEyeOutForYou
 	loadword 0x00, GabbyAndTy_Text_WhoAreYouInterview
 	callstd 0x05
-	goto EventScript_JP_082544BF
+	goto GabbyAndTy_EventScript_Interview
 	.byte 0x02
-EventScript_JP_082543AC: @ 0x082543AC
+GabbyAndTy_EventScript_FacePlayerNorth: @ 0x082543AC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x8004, Route118_Movement_WalkInPlaceDown
+	applymovement 0x8004, GabbyAndTy_Movement_WalkInPlaceDown
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_082543B7: @ 0x082543B7
+GabbyAndTy_EventScript_FacePlayerSouth: @ 0x082543B7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x8004, Route118_Movement_WalkInPlaceUp
+	applymovement 0x8004, GabbyAndTy_Movement_WalkInPlaceUp
 	@ event command: applymovement
 	applymovement 0x8005, PetalburgCity_Ext_WalkInPlaceFasterUp
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_082543C9: @ 0x082543C9
+GabbyAndTy_EventScript_FacePlayerEast: @ 0x082543C9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
-	applymovement 0x8004, Route118_Movement_WalkInPlaceLeft
+	applymovement 0x8004, GabbyAndTy_Movement_WalkInPlaceLeft
 	@ event command: applymovement
 	applymovement 0x8005, PetalburgCity_Ext_WallyFaceLeft
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_082543DB: @ 0x082543DB
+GabbyAndTy_EventScript_RequestInterview: @ 0x082543DB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -638,90 +638,90 @@ EventScript_JP_082543DB: @ 0x082543DB
 	@ event command: special
 	special GabbyAndTySetScriptVarsToEventObjectLocalIds
 	compare_var_to_value 0x800C, 0x0002
-	call_if 0x01, EventScript_JP_082543AC
+	call_if 0x01, GabbyAndTy_EventScript_FacePlayerNorth
 	compare_var_to_value 0x800C, 0x0001
-	call_if 0x01, EventScript_JP_082543B7
+	call_if 0x01, GabbyAndTy_EventScript_FacePlayerSouth
 	compare_var_to_value 0x800C, 0x0004
-	call_if 0x01, EventScript_JP_082543C9
+	call_if 0x01, GabbyAndTy_EventScript_FacePlayerEast
 	checkflag 0x0001
-	goto_if 0x01, EventScript_JP_08254506
+	goto_if 0x01, GabbyAndTy_EventScript_KeepingAnEyeOutForYou
 	specialvar_ 0x800D, 0x00B1
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0825446B
+	goto_if 0x01, GabbyAndTy_EventScript_DidntInterviewLastTime
 	loadword 0x00, GabbyAndTy_Text_QuoteFromLastInterview
 	callstd 0x04
 	specialvar_ 0x800D, 0x00B2
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08254479
+	goto_if 0x01, GabbyAndTy_EventScript_RequestInterviewNoTrivia
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_08254487
+	goto_if 0x01, GabbyAndTy_EventScript_RequestInterviewShortBattle
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08254495
+	goto_if 0x01, GabbyAndTy_EventScript_RequestInterviewThrewBall
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_082544A3
+	goto_if 0x01, GabbyAndTy_EventScript_RequestInterviewUsedItems
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_082544B1
+	goto_if 0x01, GabbyAndTy_EventScript_RequestInterviewLostAMon
 	end
-Route118_Movement_WalkInPlaceDown: @ 0x08254465
+GabbyAndTy_Movement_WalkInPlaceDown: @ 0x08254465
 	@ object movement sequence
 	walk_in_place_down
 	step_end
-Route118_Movement_WalkInPlaceUp: @ 0x08254467
+GabbyAndTy_Movement_WalkInPlaceUp: @ 0x08254467
 	@ object movement sequence
 	walk_in_place_up
 	step_end
-Route118_Movement_WalkInPlaceLeft: @ 0x08254469
+GabbyAndTy_Movement_WalkInPlaceLeft: @ 0x08254469
 	@ object movement sequence
 	walk_in_place_left
 	step_end
-EventScript_JP_0825446B: @ 0x0825446B
+GabbyAndTy_EventScript_DidntInterviewLastTime: @ 0x0825446B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, GabbyAndTy_Text_GiveUsAnInterviewThisTime
 	callstd 0x05
-	goto EventScript_JP_082544BF
+	goto GabbyAndTy_EventScript_Interview
 	.byte 0x02
-EventScript_JP_08254479: @ 0x08254479
+GabbyAndTy_EventScript_RequestInterviewNoTrivia: @ 0x08254479
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, GabbyAndTy_Text_InterviewAgain
 	callstd 0x05
-	goto EventScript_JP_082544BF
+	goto GabbyAndTy_EventScript_Interview
 	.byte 0x02
-EventScript_JP_08254487: @ 0x08254487
+GabbyAndTy_EventScript_RequestInterviewShortBattle: @ 0x08254487
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, GabbyAndTy_Text_YouStompedUsInterviewAgain
 	callstd 0x05
-	goto EventScript_JP_082544BF
+	goto GabbyAndTy_EventScript_Interview
 	.byte 0x02
-EventScript_JP_08254495: @ 0x08254495
+GabbyAndTy_EventScript_RequestInterviewThrewBall: @ 0x08254495
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, GabbyAndTy_Text_YouThrewABallAtUsInterviewAgain
 	callstd 0x05
-	goto EventScript_JP_082544BF
+	goto GabbyAndTy_EventScript_Interview
 	.byte 0x02
-EventScript_JP_082544A3: @ 0x082544A3
+GabbyAndTy_EventScript_RequestInterviewUsedItems: @ 0x082544A3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, GabbyAndTy_Text_CleverItemSkillsInterviewAgain
 	callstd 0x05
-	goto EventScript_JP_082544BF
+	goto GabbyAndTy_EventScript_Interview
 	.byte 0x02
-EventScript_JP_082544B1: @ 0x082544B1
+GabbyAndTy_EventScript_RequestInterviewLostAMon: @ 0x082544B1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, GabbyAndTy_Text_WeLookedRespectableInterviewAgain
 	callstd 0x05
-	goto EventScript_JP_082544BF
+	goto GabbyAndTy_EventScript_Interview
 	.byte 0x02
-EventScript_JP_082544BF: @ 0x082544BF
+GabbyAndTy_EventScript_Interview: @ 0x082544BF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082544F9
+	goto_if 0x01, GabbyAndTy_EventScript_DontGiveUpKeepingEyeOut
 	loadword 0x00, GabbyAndTy_Text_DescribeYourFeelings
 	callstd 0x04
 	setvar 0x8004, 0x000A
@@ -729,7 +729,7 @@ EventScript_JP_082544BF: @ 0x082544BF
 	lock
 	faceplayer
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082544F9
+	goto_if 0x01, GabbyAndTy_EventScript_DontGiveUpKeepingEyeOut
 	loadword 0x00, GabbyAndTy_Text_PerfectWellBeSeeingYou
 	callstd 0x04
 	@ event command: special
@@ -737,13 +737,13 @@ EventScript_JP_082544BF: @ 0x082544BF
 	setflag 0x0001
 	release
 	end
-EventScript_JP_082544F9: @ 0x082544F9
+GabbyAndTy_EventScript_DontGiveUpKeepingEyeOut: @ 0x082544F9
 	loadword 0x00, GabbyAndTy_Text_DontGiveUpKeepingEyeOut
 	callstd 0x04
 	setflag 0x0001
 	release
 	end
-EventScript_JP_08254506: @ 0x08254506
+GabbyAndTy_EventScript_KeepingAnEyeOutForYou: @ 0x08254506
 	loadword 0x00, GabbyAndTy_Text_KeepingAnEyeOutForYou
 	callstd 0x04
 	release
