@@ -5007,7 +5007,7 @@ MauvilleCity_BikeShop_MapEvents: @ 0x08508604
 	semantic_map_events 2, 2, 0, 2, MauvilleCity_BikeShop_ObjectEvents, MauvilleCity_BikeShop_WarpEvents, 0, MauvilleCity_BikeShop_BgEvents
 MauvilleCity_House1_ObjectEvents: @ 0x08508618
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x2E, 0x00, 4, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081FFD78, 0x0000
+	semantic_object_event 0x01, 0x2E, 0x00, 4, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, MauvilleCity_House1_EventScript_RockSmashDude, 0x0000
 MauvilleCity_House1_WarpEvents: @ 0x08508630
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x04, MAP_NUM_MAUVILLE_CITY, MAP_GROUP_MAUVILLE_CITY
@@ -5018,29 +5018,29 @@ MauvilleCity_House1_MapEvents: @ 0x08508640
 	semantic_map_events 1, 2, 0, 0, MauvilleCity_House1_ObjectEvents, MauvilleCity_House1_WarpEvents, 0, 0
 MauvilleCity_GameCorner_ObjectEvents: @ 0x08508654
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x14, 0x00, 12, 7, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08200454, 0x0000
+	semantic_object_event 0x01, 0x14, 0x00, 12, 7, 0x03, 0x08, 0, 0, 0x0000, 0x0000, MauvilleCity_GameCorner_EventScript_Woman2, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x30, 0x00, 16, 5, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820045D, 0x0000
+	semantic_object_event 0x02, 0x30, 0x00, 16, 5, 0x03, 0x08, 0, 0, 0x0000, 0x0000, MauvilleCity_GameCorner_EventScript_Gentleman, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x2D, 0x00, 11, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081FFEE8, 0x0000
+	semantic_object_event 0x03, 0x2D, 0x00, 11, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, MauvilleCity_GameCorner_EventScript_CoinsClerk, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x2D, 0x00, 14, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08200020, 0x0000
+	semantic_object_event 0x04, 0x2D, 0x00, 14, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, MauvilleCity_GameCorner_EventScript_PrizeCornerDolls, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x0A, 0x00, 7, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08200466, 0x0000
+	semantic_object_event 0x05, 0x0A, 0x00, 7, 3, 0x03, 0x08, 0, 0, 0x0000, 0x0000, MauvilleCity_GameCorner_EventScript_Girl, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x19, 0x00, 19, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_0820054C, 0x0000
+	semantic_object_event 0x06, 0x19, 0x00, 19, 4, 0x03, 0x08, 0, 0, 0x0000, 0x0000, MauvilleCity_GameCorner_EventScript_PokefanM, 0x0000
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x1D, 0x00, 20, 8, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_082005A8, 0x0000
+	semantic_object_event 0x07, 0x1D, 0x00, 20, 8, 0x03, 0x09, 0, 0, 0x0000, 0x0000, MauvilleCity_GameCorner_EventScript_OldMan, 0x0000
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0x1B, 0x00, 6, 8, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_082005B8, 0x0000
+	semantic_object_event 0x08, 0x1B, 0x00, 6, 8, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, MauvilleCity_GameCorner_EventScript_Cook, 0x0000
 	@ ObjectEventTemplate 8
-	semantic_object_event 0x09, 0x2D, 0x00, 13, 2, 0x03, 0x08, 1, 1, 0x0000, 0x0000, EventScript_JP_082001CE, 0x0000
+	semantic_object_event 0x09, 0x2D, 0x00, 13, 2, 0x03, 0x08, 1, 1, 0x0000, 0x0000, MauvilleCity_GameCorner_EventScript_PrizeCornerTMs, 0x0000
 	@ ObjectEventTemplate 9
-	semantic_object_event 0x0A, 0x21, 0x00, 1, 7, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_082005C8, 0x0000
+	semantic_object_event 0x0A, 0x21, 0x00, 1, 7, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, MauvilleCity_GameCorner_EventScript_Man, 0x0000
 	@ ObjectEventTemplate 10
-	semantic_object_event 0x0B, 0x27, 0x00, 9, 8, 0x03, 0x09, 1, 1, 0x0000, 0x0000, EventScript_JP_082005E5, 0x0000
+	semantic_object_event 0x0B, 0x27, 0x00, 9, 8, 0x03, 0x09, 1, 1, 0x0000, 0x0000, MauvilleCity_GameCorner_EventScript_Maniac, 0x0000
 	@ ObjectEventTemplate 11
-	semantic_object_event 0x0C, 0x22, 0x00, 4, 6, 0x03, 0x09, 1, 1, 0x0000, 0x0000, EventScript_JP_082005F5, 0x0000
+	semantic_object_event 0x0C, 0x22, 0x00, 4, 6, 0x03, 0x09, 1, 1, 0x0000, 0x0000, MauvilleCity_GameCorner_EventScript_Woman, 0x0000
 MauvilleCity_GameCorner_WarpEvents: @ 0x08508774
 	@ WarpEvent 0
 	semantic_warp_event 11, 10, 0x03, 0x05, MAP_NUM_MAUVILLE_CITY, MAP_GROUP_MAUVILLE_CITY
@@ -5048,29 +5048,29 @@ MauvilleCity_GameCorner_WarpEvents: @ 0x08508774
 	semantic_warp_event 12, 10, 0x03, 0x05, MAP_NUM_MAUVILLE_CITY, MAP_GROUP_MAUVILLE_CITY
 MauvilleCity_GameCorner_BgEvents: @ 0x08508784
 	@ BgEvent 0
-	semantic_bg_script_event 2, 6, 0x00, 0x03, EventScript_JP_08200605
+	semantic_bg_script_event 2, 6, 0x00, 0x03, MauvilleCity_GameCorner_EventScript_SlotMachine0
 	@ BgEvent 1
-	semantic_bg_script_event 2, 8, 0x00, 0x03, EventScript_JP_08200625
+	semantic_bg_script_event 2, 8, 0x00, 0x03, MauvilleCity_GameCorner_EventScript_SlotMachine1
 	@ BgEvent 2
-	semantic_bg_script_event 2, 9, 0x00, 0x03, EventScript_JP_08200645
+	semantic_bg_script_event 2, 9, 0x00, 0x03, MauvilleCity_GameCorner_EventScript_SlotMachine2
 	@ BgEvent 3
-	semantic_bg_script_event 3, 7, 0x00, 0x04, EventScript_JP_08200665
+	semantic_bg_script_event 3, 7, 0x00, 0x04, MauvilleCity_GameCorner_EventScript_SlotMachine3
 	@ BgEvent 4
-	semantic_bg_script_event 3, 8, 0x00, 0x04, EventScript_JP_08200685
+	semantic_bg_script_event 3, 8, 0x00, 0x04, MauvilleCity_GameCorner_EventScript_SlotMachine4
 	@ BgEvent 5
-	semantic_bg_script_event 3, 9, 0x00, 0x04, EventScript_JP_082006A5
+	semantic_bg_script_event 3, 9, 0x00, 0x04, MauvilleCity_GameCorner_EventScript_SlotMachine5
 	@ BgEvent 6
-	semantic_bg_script_event 7, 6, 0x00, 0x03, EventScript_JP_082006C5
+	semantic_bg_script_event 7, 6, 0x00, 0x03, MauvilleCity_GameCorner_EventScript_SlotMachine6
 	@ BgEvent 7
-	semantic_bg_script_event 7, 7, 0x00, 0x03, EventScript_JP_082006E5
+	semantic_bg_script_event 7, 7, 0x00, 0x03, MauvilleCity_GameCorner_EventScript_SlotMachine7
 	@ BgEvent 8
-	semantic_bg_script_event 7, 9, 0x00, 0x03, EventScript_JP_08200705
+	semantic_bg_script_event 7, 9, 0x00, 0x03, MauvilleCity_GameCorner_EventScript_SlotMachine8
 	@ BgEvent 9
-	semantic_bg_script_event 8, 6, 0x00, 0x04, EventScript_JP_08200725
+	semantic_bg_script_event 8, 6, 0x00, 0x04, MauvilleCity_GameCorner_EventScript_SlotMachine9
 	@ BgEvent 10
-	semantic_bg_script_event 8, 7, 0x00, 0x04, EventScript_JP_08200745
+	semantic_bg_script_event 8, 7, 0x00, 0x04, MauvilleCity_GameCorner_EventScript_SlotMachine10
 	@ BgEvent 11
-	semantic_bg_script_event 8, 9, 0x00, 0x04, EventScript_JP_08200765
+	semantic_bg_script_event 8, 9, 0x00, 0x04, MauvilleCity_GameCorner_EventScript_SlotMachine11
 	@ BgEvent 12
 	semantic_bg_script_event 14, 6, 0x00, 0x00, Roulette_EventScript_Table1
 	@ BgEvent 13

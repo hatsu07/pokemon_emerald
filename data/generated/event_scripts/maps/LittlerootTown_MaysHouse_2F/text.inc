@@ -10211,12 +10211,12 @@ EventText_JP_081FFC8A: @ 0x081FFC8A
 EventText_JP_081FFCFB: @ 0x081FFCFB
 	.string "ダートじてんしゃに　のっているとき\nじゅうじボタンと　Bボタンを\lどうじに　おすと　ジャンプします!\pよこへ　おせば　よこに　ジャンプ!\pうしろへ　おせば　ジャンプしながら\nほうこうを　かえることが　できます!\p……べつの　ページを　よみますか?{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081FFD78
-EventScript_JP_081FFD78: @ 0x081FFD78
+.globl MauvilleCity_House1_EventScript_RockSmashDude
+MauvilleCity_House1_EventScript_RockSmashDude: @ 0x081FFD78
 	lock
 	faceplayer
 	checkflag 0x006B
-	goto_if 0x01, EventScript_JP_081FFDA7
+	goto_if 0x01, MauvilleCity_House1_EventScript_ReceivedRockSmash
 	loadword 0x00, EventText_JP_081FFDB1
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0158
@@ -10228,7 +10228,7 @@ EventScript_JP_081FFD78: @ 0x081FFD78
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FFDA7: @ 0x081FFDA7
+MauvilleCity_House1_EventScript_ReceivedRockSmash: @ 0x081FFDA7
 	loadword 0x00, EventText_JP_081FFEB7
 	callstd 0x04
 	release
@@ -10240,40 +10240,40 @@ EventText_JP_081FFE53: @ 0x081FFE53
 EventText_JP_081FFEB7: @ 0x081FFEB7
 	.string "そうそう\nいわを　くだくと　かくれていた\lポケモンが　とびでることも　あるからね!\pほっほう!{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081FFEE8
-EventScript_JP_081FFEE8: @ 0x081FFEE8
+.globl MauvilleCity_GameCorner_EventScript_CoinsClerk
+MauvilleCity_GameCorner_EventScript_CoinsClerk: @ 0x081FFEE8
 	lock
 	faceplayer
 	loadword 0x00, EventText_JP_0820078F
 	callstd 0x04
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FFFE6
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NeedCoinCase
 	message EventText_JP_082007D5
 	waitmessage
 	showmoneybox 0x00, 0x00, 0x00
 	showcoinsbox 0x01, 0x06
-	goto EventScript_JP_081FFF14
-EventScript_JP_081FFF14: @ 0x081FFF14
+	goto MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault50
+MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault50: @ 0x081FFF14
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	multichoicedefault 0x0F, 0x00, 0x31, 0x00, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081FFF62
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_Buy50Coins
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081FFFA4
-	goto EventScript_JP_08200000
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_Buy500Coins
+	goto MauvilleCity_GameCorner_EventScript_CancelBuyCoins
 	.byte 0x02, 0x70, 0x0F, 0x00, 0x31, 0x01, 0x00, 0x19, 0x00, 0x80, 0x0D, 0x80, 0x21, 0x00, 0x80, 0x00
 	.byte 0x00, 0x06, 0x01, 0x62, 0xFF, 0x1F, 0x08, 0x21, 0x00, 0x80, 0x01, 0x00, 0x06, 0x01, 0xA4, 0xFF
 	.byte 0x1F, 0x08, 0x05, 0x00, 0x00, 0x20, 0x08, 0x02
-EventScript_JP_081FFF62: @ 0x081FFF62
+MauvilleCity_GameCorner_EventScript_Buy50Coins: @ 0x081FFF62
 	checkcoins 0x4001
 	compare_var_to_value 0x4001, 0x26DE
-	goto_if 0x04, EventScript_JP_08200010
+	goto_if 0x04, MauvilleCity_GameCorner_EventScript_NoRoomForCoins
 	checkmoney 0x000003E8, 0x00
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FFFF0
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NotEnoughMoney
 	givecoins 0x0032
 	takemoney 0x000003E8, 0x00
 	updatemoneybox 0x00, 0x00
@@ -10288,13 +10288,13 @@ EventScript_JP_081FFF62: @ 0x081FFF62
 	hidecoinsbox 0x00, 0x05
 	release
 	end
-EventScript_JP_081FFFA4: @ 0x081FFFA4
+MauvilleCity_GameCorner_EventScript_Buy500Coins: @ 0x081FFFA4
 	checkcoins 0x4001
 	compare_var_to_value 0x4001, 0x251C
-	goto_if 0x04, EventScript_JP_08200010
+	goto_if 0x04, MauvilleCity_GameCorner_EventScript_NoRoomForCoins
 	checkmoney 0x00002710, 0x00
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FFFF0
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NotEnoughMoney
 	givecoins 0x01F4
 	takemoney 0x00002710, 0x00
 	updatemoneybox 0x00, 0x00
@@ -10309,12 +10309,12 @@ EventScript_JP_081FFFA4: @ 0x081FFFA4
 	hidecoinsbox 0x00, 0x05
 	release
 	end
-EventScript_JP_081FFFE6: @ 0x081FFFE6
+MauvilleCity_GameCorner_EventScript_NeedCoinCase: @ 0x081FFFE6
 	loadword 0x00, EventText_JP_082007AA
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FFFF0: @ 0x081FFFF0
+MauvilleCity_GameCorner_EventScript_NotEnoughMoney: @ 0x081FFFF0
 	loadword 0x00, EventText_JP_08200820
 	callstd 0x04
 	hidemoneybox
@@ -10323,7 +10323,7 @@ EventScript_JP_081FFFF0: @ 0x081FFFF0
 	hidecoinsbox 0x00, 0x05
 	release
 	end
-EventScript_JP_08200000: @ 0x08200000
+MauvilleCity_GameCorner_EventScript_CancelBuyCoins: @ 0x08200000
 	loadword 0x00, EventText_JP_08200848
 	callstd 0x04
 	hidemoneybox
@@ -10332,7 +10332,7 @@ EventScript_JP_08200000: @ 0x08200000
 	hidecoinsbox 0x00, 0x05
 	release
 	end
-EventScript_JP_08200010: @ 0x08200010
+MauvilleCity_GameCorner_EventScript_NoRoomForCoins: @ 0x08200010
 	loadword 0x00, EventText_JP_08200833
 	callstd 0x04
 	hidemoneybox
@@ -10341,206 +10341,206 @@ EventScript_JP_08200010: @ 0x08200010
 	hidecoinsbox 0x00, 0x05
 	release
 	end
-.globl EventScript_JP_08200020
-EventScript_JP_08200020: @ 0x08200020
+.globl MauvilleCity_GameCorner_EventScript_PrizeCornerDolls
+MauvilleCity_GameCorner_EventScript_PrizeCornerDolls: @ 0x08200020
 	lock
 	faceplayer
 	loadword 0x00, EventText_JP_08200864
 	callstd 0x04
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0820003C
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_ChooseDollPrizeMessage
 	release
 	end
-EventScript_JP_0820003C: @ 0x0820003C
+MauvilleCity_GameCorner_EventScript_ChooseDollPrizeMessage: @ 0x0820003C
 	message EventText_JP_08200897
 	waitmessage
 	setvar 0x4001, 0x0000
 	showcoinsbox 0x01, 0x01
-	goto EventScript_JP_0820005A
-EventScript_JP_0820004F: @ 0x0820004F
+	goto MauvilleCity_GameCorner_EventScript_ChooseDollPrize
+MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize: @ 0x0820004F
 	message EventText_JP_08200897
 	waitmessage
-	goto EventScript_JP_0820005A
-EventScript_JP_0820005A: @ 0x0820005A
+	goto MauvilleCity_GameCorner_EventScript_ChooseDollPrize
+MauvilleCity_GameCorner_EventScript_ChooseDollPrize: @ 0x0820005A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	multichoice 0x0C, 0x00, 0x30, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_08200096
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_TreeckoDoll
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_082000A4
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_TorchicDoll
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_082000B2
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_MudkipDoll
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_082001C1
-	goto EventScript_JP_082001C1
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_CancelDollSelect
+	goto MauvilleCity_GameCorner_EventScript_CancelDollSelect
 	.byte 0x02
-EventScript_JP_08200096: @ 0x08200096
+MauvilleCity_GameCorner_EventScript_TreeckoDoll: @ 0x08200096
 	setvar 0x4001, 0x0001
 	bufferdecorationname 0x00, 0x0058
-	goto EventScript_JP_082000C0
-EventScript_JP_082000A4: @ 0x082000A4
+	goto MauvilleCity_GameCorner_EventScript_ConfirmDollPrize
+MauvilleCity_GameCorner_EventScript_TorchicDoll: @ 0x082000A4
 	setvar 0x4001, 0x0002
 	bufferdecorationname 0x00, 0x0059
-	goto EventScript_JP_082000C0
-EventScript_JP_082000B2: @ 0x082000B2
+	goto MauvilleCity_GameCorner_EventScript_ConfirmDollPrize
+MauvilleCity_GameCorner_EventScript_MudkipDoll: @ 0x082000B2
 	setvar 0x4001, 0x0003
 	bufferdecorationname 0x00, 0x005A
-	goto EventScript_JP_082000C0
-EventScript_JP_082000C0: @ 0x082000C0
+	goto MauvilleCity_GameCorner_EventScript_ConfirmDollPrize
+MauvilleCity_GameCorner_EventScript_ConfirmDollPrize: @ 0x082000C0
 	loadword 0x00, EventText_JP_0820090F
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082001C1
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_CancelDollSelect
 	copyvar 0x8000, 0x4001
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_082000FA
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_BuyTreeckoDoll
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08200134
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_BuyTorchicDoll
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_0820016E
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_BuyMudkipDoll
 	end
-EventScript_JP_082000FA: @ 0x082000FA
+MauvilleCity_GameCorner_EventScript_BuyTreeckoDoll: @ 0x082000FA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkcoins 0x4002
 	compare_var_to_value 0x4002, 0x03E8
-	goto_if 0x00, EventScript_JP_082001A8
+	goto_if 0x00, MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForDoll
 	bufferdecorationname 0x01, 0x0058
 	checkdecorspace 0x0058
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082001B6
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoRoomForDoll
 	takecoins 0x03E8
 	givedecoration 0x0058
 	updatecoinsbox 0x01, 0x01
 	playse 0x005F
 	loadword 0x00, EventText_JP_082008B1
 	callstd 0x04
-	goto EventScript_JP_0820004F
+	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize
 	.byte 0x02
-EventScript_JP_08200134: @ 0x08200134
+MauvilleCity_GameCorner_EventScript_BuyTorchicDoll: @ 0x08200134
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkcoins 0x4002
 	compare_var_to_value 0x4002, 0x03E8
-	goto_if 0x00, EventScript_JP_082001A8
+	goto_if 0x00, MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForDoll
 	bufferdecorationname 0x01, 0x0059
 	checkdecorspace 0x0059
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082001B6
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoRoomForDoll
 	takecoins 0x03E8
 	givedecoration 0x0059
 	updatecoinsbox 0x01, 0x01
 	playse 0x005F
 	loadword 0x00, EventText_JP_082008B1
 	callstd 0x04
-	goto EventScript_JP_0820004F
+	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize
 	.byte 0x02
-EventScript_JP_0820016E: @ 0x0820016E
+MauvilleCity_GameCorner_EventScript_BuyMudkipDoll: @ 0x0820016E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkcoins 0x4002
 	compare_var_to_value 0x4002, 0x03E8
-	goto_if 0x00, EventScript_JP_082001A8
+	goto_if 0x00, MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForDoll
 	bufferdecorationname 0x01, 0x005A
 	checkdecorspace 0x005A
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082001B6
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoRoomForDoll
 	takecoins 0x03E8
 	givedecoration 0x005A
 	updatecoinsbox 0x01, 0x01
 	playse 0x005F
 	loadword 0x00, EventText_JP_082008B1
 	callstd 0x04
-	goto EventScript_JP_0820004F
+	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize
 	.byte 0x02
-EventScript_JP_082001A8: @ 0x082001A8
+MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForDoll: @ 0x082001A8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_082008D3
 	callstd 0x04
-	goto EventScript_JP_0820004F
+	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize
 	.byte 0x02
-EventScript_JP_082001B6: @ 0x082001B6
+MauvilleCity_GameCorner_EventScript_NoRoomForDoll: @ 0x082001B6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	call 0x082430FD
-	goto EventScript_JP_0820004F
+	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize
 	.byte 0x02
-EventScript_JP_082001C1: @ 0x082001C1
+MauvilleCity_GameCorner_EventScript_CancelDollSelect: @ 0x082001C1
 	loadword 0x00, EventText_JP_082008F5
 	callstd 0x04
 	hidecoinsbox 0x00, 0x00
 	release
 	end
-.globl EventScript_JP_082001CE
-EventScript_JP_082001CE: @ 0x082001CE
+.globl MauvilleCity_GameCorner_EventScript_PrizeCornerTMs
+MauvilleCity_GameCorner_EventScript_PrizeCornerTMs: @ 0x082001CE
 	lock
 	faceplayer
 	loadword 0x00, EventText_JP_08200864
 	callstd 0x04
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_082001EA
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_ChooseTMPrizeMessage
 	release
 	end
-EventScript_JP_082001EA: @ 0x082001EA
+MauvilleCity_GameCorner_EventScript_ChooseTMPrizeMessage: @ 0x082001EA
 	message EventText_JP_08200897
 	waitmessage
 	setvar 0x4001, 0x0000
 	showcoinsbox 0x01, 0x01
-	goto EventScript_JP_08200208
-EventScript_JP_082001FD: @ 0x082001FD
+	goto MauvilleCity_GameCorner_EventScript_ChooseTMPrize
+MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize: @ 0x082001FD
 	message EventText_JP_08200897
 	waitmessage
-	goto EventScript_JP_08200208
-EventScript_JP_08200208: @ 0x08200208
+	goto MauvilleCity_GameCorner_EventScript_ChooseTMPrize
+MauvilleCity_GameCorner_EventScript_ChooseTMPrize: @ 0x08200208
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	multichoice 0x0C, 0x00, 0x37, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_0820025A
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_TMDoubleTeam
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0820026D
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_TMPsychic
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08200280
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_TMFlamethrower
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08200293
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_TMThunderbolt
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_082002A6
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_TMIceBeam
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_08200447
-	goto EventScript_JP_08200447
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_CancelTMSelect
+	goto MauvilleCity_GameCorner_EventScript_CancelTMSelect
 	.byte 0x02
-EventScript_JP_0820025A: @ 0x0820025A
+MauvilleCity_GameCorner_EventScript_TMDoubleTeam: @ 0x0820025A
 	setvar 0x4001, 0x0001
 	bufferitemname 0x00, 0x0140
 	setvar 0x8004, 0x0140
-	goto EventScript_JP_082002B9
-EventScript_JP_0820026D: @ 0x0820026D
+	goto MauvilleCity_GameCorner_EventScript_ConfirmTMPrize
+MauvilleCity_GameCorner_EventScript_TMPsychic: @ 0x0820026D
 	setvar 0x4001, 0x0002
 	bufferitemname 0x00, 0x013D
 	setvar 0x8004, 0x013D
-	goto EventScript_JP_082002B9
-EventScript_JP_08200280: @ 0x08200280
+	goto MauvilleCity_GameCorner_EventScript_ConfirmTMPrize
+MauvilleCity_GameCorner_EventScript_TMFlamethrower: @ 0x08200280
 	setvar 0x4001, 0x0003
 	bufferitemname 0x00, 0x0143
 	setvar 0x8004, 0x0143
-	goto EventScript_JP_082002B9
-EventScript_JP_08200293: @ 0x08200293
+	goto MauvilleCity_GameCorner_EventScript_ConfirmTMPrize
+MauvilleCity_GameCorner_EventScript_TMThunderbolt: @ 0x08200293
 	setvar 0x4001, 0x0004
 	bufferitemname 0x00, 0x0138
 	setvar 0x8004, 0x0138
-	goto EventScript_JP_082002B9
-EventScript_JP_082002A6: @ 0x082002A6
+	goto MauvilleCity_GameCorner_EventScript_ConfirmTMPrize
+MauvilleCity_GameCorner_EventScript_TMIceBeam: @ 0x082002A6
 	setvar 0x4001, 0x0005
 	bufferitemname 0x00, 0x012D
 	setvar 0x8004, 0x012D
-	goto EventScript_JP_082002B9
-EventScript_JP_082002B9: @ 0x082002B9
+	goto MauvilleCity_GameCorner_EventScript_ConfirmTMPrize
+MauvilleCity_GameCorner_EventScript_ConfirmTMPrize: @ 0x082002B9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
@@ -10548,269 +10548,269 @@ EventScript_JP_082002B9: @ 0x082002B9
 	loadword 0x00, EventText_JP_082008A2
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08200447
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_CancelTMSelect
 	copyvar 0x8000, 0x4001
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_0820030C
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_BuyTMDoubleTeam
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_08200346
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_BuyTMPsychic
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_08200380
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_BuyTMFlamethrower
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_082003BA
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_BuyTMThunderbolt
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_082003F4
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_BuyTMIceBeam
 	end
-EventScript_JP_0820030C: @ 0x0820030C
+MauvilleCity_GameCorner_EventScript_BuyTMDoubleTeam: @ 0x0820030C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkcoins 0x4002
 	compare_var_to_value 0x4002, 0x05DC
-	goto_if 0x00, EventScript_JP_0820042E
+	goto_if 0x00, MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForTM
 	checkitemspace 0x0140, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820043C
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoRoomForTM
 	takecoins 0x05DC
 	giveitem 0x0140, 0x0001
 	updatecoinsbox 0x01, 0x01
 	playse 0x005F
 	loadword 0x00, EventText_JP_0820091A
 	callstd 0x04
-	goto EventScript_JP_082001FD
+	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	.byte 0x02
-EventScript_JP_08200346: @ 0x08200346
+MauvilleCity_GameCorner_EventScript_BuyTMPsychic: @ 0x08200346
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkcoins 0x4002
 	compare_var_to_value 0x4002, 0x0DAC
-	goto_if 0x00, EventScript_JP_0820042E
+	goto_if 0x00, MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForTM
 	checkitemspace 0x013D, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820043C
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoRoomForTM
 	takecoins 0x0DAC
 	giveitem 0x013D, 0x0001
 	updatecoinsbox 0x01, 0x01
 	playse 0x005F
 	loadword 0x00, EventText_JP_0820091A
 	callstd 0x04
-	goto EventScript_JP_082001FD
+	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	.byte 0x02
-EventScript_JP_08200380: @ 0x08200380
+MauvilleCity_GameCorner_EventScript_BuyTMFlamethrower: @ 0x08200380
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkcoins 0x4002
 	compare_var_to_value 0x4002, 0x0FA0
-	goto_if 0x00, EventScript_JP_0820042E
+	goto_if 0x00, MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForTM
 	checkitemspace 0x0143, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820043C
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoRoomForTM
 	takecoins 0x0FA0
 	giveitem 0x0143, 0x0001
 	updatecoinsbox 0x01, 0x01
 	playse 0x005F
 	loadword 0x00, EventText_JP_0820091A
 	callstd 0x04
-	goto EventScript_JP_082001FD
+	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	.byte 0x02
-EventScript_JP_082003BA: @ 0x082003BA
+MauvilleCity_GameCorner_EventScript_BuyTMThunderbolt: @ 0x082003BA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkcoins 0x4002
 	compare_var_to_value 0x4002, 0x0FA0
-	goto_if 0x00, EventScript_JP_0820042E
+	goto_if 0x00, MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForTM
 	checkitemspace 0x0138, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820043C
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoRoomForTM
 	takecoins 0x0FA0
 	giveitem 0x0138, 0x0001
 	updatecoinsbox 0x01, 0x01
 	playse 0x005F
 	loadword 0x00, EventText_JP_0820091A
 	callstd 0x04
-	goto EventScript_JP_082001FD
+	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	.byte 0x02
-EventScript_JP_082003F4: @ 0x082003F4
+MauvilleCity_GameCorner_EventScript_BuyTMIceBeam: @ 0x082003F4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkcoins 0x4002
 	compare_var_to_value 0x4002, 0x0FA0
-	goto_if 0x00, EventScript_JP_0820042E
+	goto_if 0x00, MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForTM
 	checkitemspace 0x012D, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820043C
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoRoomForTM
 	takecoins 0x0FA0
 	giveitem 0x012D, 0x0001
 	updatecoinsbox 0x01, 0x01
 	playse 0x005F
 	loadword 0x00, EventText_JP_0820091A
 	callstd 0x04
-	goto EventScript_JP_082001FD
+	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	.byte 0x02
-EventScript_JP_0820042E: @ 0x0820042E
+MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForTM: @ 0x0820042E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_082008D3
 	callstd 0x04
-	goto EventScript_JP_082001FD
+	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	.byte 0x02
-EventScript_JP_0820043C: @ 0x0820043C
+MauvilleCity_GameCorner_EventScript_NoRoomForTM: @ 0x0820043C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	call 0x082430EA
-	goto EventScript_JP_082001FD
+	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	.byte 0x02
-EventScript_JP_08200447: @ 0x08200447
+MauvilleCity_GameCorner_EventScript_CancelTMSelect: @ 0x08200447
 	loadword 0x00, EventText_JP_082008F5
 	callstd 0x04
 	hidecoinsbox 0x00, 0x00
 	release
 	end
-.globl EventScript_JP_08200454
-EventScript_JP_08200454: @ 0x08200454
+.globl MauvilleCity_GameCorner_EventScript_Woman2
+MauvilleCity_GameCorner_EventScript_Woman2: @ 0x08200454
 	loadword 0x00, EventText_JP_08200AAF
 	callstd 0x02
 	end
-.globl EventScript_JP_0820045D
-EventScript_JP_0820045D: @ 0x0820045D
+.globl MauvilleCity_GameCorner_EventScript_Gentleman
+MauvilleCity_GameCorner_EventScript_Gentleman: @ 0x0820045D
 	loadword 0x00, EventText_JP_08200ACC
 	callstd 0x02
 	end
-.globl EventScript_JP_08200466
-EventScript_JP_08200466: @ 0x08200466
+.globl MauvilleCity_GameCorner_EventScript_Girl
+MauvilleCity_GameCorner_EventScript_Girl: @ 0x08200466
 	lock
 	faceplayer
 	checkflag 0x00E2
-	goto_if 0x01, EventScript_JP_08200542
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_ReceivedStarterDoll
 	loadword 0x00, EventText_JP_08200932
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08200538
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_DeclineStarterDoll
 	copyvar 0x8000, 0x4023
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_082004AB
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_GiveTreeckoDoll
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_082004D5
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_GiveTorchicDoll
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_082004FF
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_GiveMudkipDoll
 	end
-EventScript_JP_082004AB: @ 0x082004AB
+MauvilleCity_GameCorner_EventScript_GiveTreeckoDoll: @ 0x082004AB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferdecorationname 0x01, 0x0058
 	checkdecorspace 0x0058
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08200529
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoRoomForStarterDoll
 	loadword 0x00, EventText_JP_0820095F
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0058
 	callstd 0x07
 	setflag 0x00E2
-	goto EventScript_JP_08200542
+	goto MauvilleCity_GameCorner_EventScript_ReceivedStarterDoll
 	.byte 0x02
-EventScript_JP_082004D5: @ 0x082004D5
+MauvilleCity_GameCorner_EventScript_GiveTorchicDoll: @ 0x082004D5
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferdecorationname 0x01, 0x0059
 	checkdecorspace 0x0059
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08200529
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoRoomForStarterDoll
 	loadword 0x00, EventText_JP_0820095F
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0059
 	callstd 0x07
 	setflag 0x00E2
-	goto EventScript_JP_08200542
+	goto MauvilleCity_GameCorner_EventScript_ReceivedStarterDoll
 	.byte 0x02
-EventScript_JP_082004FF: @ 0x082004FF
+MauvilleCity_GameCorner_EventScript_GiveMudkipDoll: @ 0x082004FF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferdecorationname 0x01, 0x005A
 	checkdecorspace 0x005A
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08200529
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoRoomForStarterDoll
 	loadword 0x00, EventText_JP_0820095F
 	callstd 0x04
 	setorcopyvar 0x8000, 0x005A
 	callstd 0x07
 	setflag 0x00E2
-	goto EventScript_JP_08200542
+	goto MauvilleCity_GameCorner_EventScript_ReceivedStarterDoll
 	.byte 0x02
-EventScript_JP_08200529: @ 0x08200529
+MauvilleCity_GameCorner_EventScript_NoRoomForStarterDoll: @ 0x08200529
 	call 0x082430FD
 	loadword 0x00, EventText_JP_08200967
 	callstd 0x04
 	release
 	end
-EventScript_JP_08200538: @ 0x08200538
+MauvilleCity_GameCorner_EventScript_DeclineStarterDoll: @ 0x08200538
 	loadword 0x00, EventText_JP_0820097B
 	callstd 0x04
 	release
 	end
-EventScript_JP_08200542: @ 0x08200542
+MauvilleCity_GameCorner_EventScript_ReceivedStarterDoll: @ 0x08200542
 	loadword 0x00, EventText_JP_0820098D
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_0820054C
-EventScript_JP_0820054C: @ 0x0820054C
+.globl MauvilleCity_GameCorner_EventScript_PokefanM
+MauvilleCity_GameCorner_EventScript_PokefanM: @ 0x0820054C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0820056C
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_TryGive20Coins
 	loadword 0x00, EventText_JP_082009AB
 	callstd 0x04
-	goto EventScript_JP_082005D8
+	goto MauvilleCity_GameCorner_EventScript_NPCReturnToSlots
 	.byte 0x02
-EventScript_JP_0820056C: @ 0x0820056C
+MauvilleCity_GameCorner_EventScript_TryGive20Coins: @ 0x0820056C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	checkflag 0x00E1
-	goto_if 0x01, EventScript_JP_0820059A
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_PokefanMNormal
 	checkcoins 0x4001
 	compare_var_to_value 0x4001, 0x0001
-	goto_if 0x04, EventScript_JP_0820059A
+	goto_if 0x04, MauvilleCity_GameCorner_EventScript_PokefanMNormal
 	setflag 0x00E1
 	givecoins 0x0014
 	loadword 0x00, EventText_JP_082009E9
 	callstd 0x04
 	playse 0x005F
-	goto EventScript_JP_0820059A
+	goto MauvilleCity_GameCorner_EventScript_PokefanMNormal
 	.byte 0x02
-EventScript_JP_0820059A: @ 0x0820059A
+MauvilleCity_GameCorner_EventScript_PokefanMNormal: @ 0x0820059A
 	loadword 0x00, EventText_JP_08200A10
 	callstd 0x04
-	goto EventScript_JP_082005D8
+	goto MauvilleCity_GameCorner_EventScript_NPCReturnToSlots
 	.byte 0x02
-.globl EventScript_JP_082005A8
-EventScript_JP_082005A8: @ 0x082005A8
+.globl MauvilleCity_GameCorner_EventScript_OldMan
+MauvilleCity_GameCorner_EventScript_OldMan: @ 0x082005A8
 	lock
 	faceplayer
 	loadword 0x00, EventText_JP_08200A52
 	callstd 0x04
-	goto EventScript_JP_082005D8
+	goto MauvilleCity_GameCorner_EventScript_NPCReturnToSlots
 	.byte 0x02
-.globl EventScript_JP_082005B8
-EventScript_JP_082005B8: @ 0x082005B8
+.globl MauvilleCity_GameCorner_EventScript_Cook
+MauvilleCity_GameCorner_EventScript_Cook: @ 0x082005B8
 	lock
 	faceplayer
 	loadword 0x00, EventText_JP_08200A93
 	callstd 0x04
-	goto EventScript_JP_082005D8
+	goto MauvilleCity_GameCorner_EventScript_NPCReturnToSlots
 	.byte 0x02
-.globl EventScript_JP_082005C8
-EventScript_JP_082005C8: @ 0x082005C8
+.globl MauvilleCity_GameCorner_EventScript_Man
+MauvilleCity_GameCorner_EventScript_Man: @ 0x082005C8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
 	loadword 0x00, EventText_JP_08200B0F
 	callstd 0x04
-	goto EventScript_JP_082005D8
+	goto MauvilleCity_GameCorner_EventScript_NPCReturnToSlots
 	.byte 0x02
-EventScript_JP_082005D8: @ 0x082005D8
+MauvilleCity_GameCorner_EventScript_NPCReturnToSlots: @ 0x082005D8
 	closemessage
 	@ event command: applymovement
 	applymovement 0x800F, PetalburgCity_Ext_FaceOriginalDirection
@@ -10818,155 +10818,155 @@ EventScript_JP_082005D8: @ 0x082005D8
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_082005E5
-EventScript_JP_082005E5: @ 0x082005E5
+.globl MauvilleCity_GameCorner_EventScript_Maniac
+MauvilleCity_GameCorner_EventScript_Maniac: @ 0x082005E5
 	lock
 	faceplayer
 	loadword 0x00, EventText_JP_08200B52
 	callstd 0x04
-	goto EventScript_JP_082005D8
+	goto MauvilleCity_GameCorner_EventScript_NPCReturnToSlots
 	.byte 0x02
-.globl EventScript_JP_082005F5
-EventScript_JP_082005F5: @ 0x082005F5
+.globl MauvilleCity_GameCorner_EventScript_Woman
+MauvilleCity_GameCorner_EventScript_Woman: @ 0x082005F5
 	lock
 	faceplayer
 	loadword 0x00, EventText_JP_08200BA3
 	callstd 0x04
-	goto EventScript_JP_082005D8
+	goto MauvilleCity_GameCorner_EventScript_NPCReturnToSlots
 	.byte 0x02
-.globl EventScript_JP_08200605
-EventScript_JP_08200605: @ 0x08200605
+.globl MauvilleCity_GameCorner_EventScript_SlotMachine0
+MauvilleCity_GameCorner_EventScript_SlotMachine0: @ 0x08200605
 	lockall
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08200785
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0000
 	specialvar_ 0x800D, 0x011D
 	playslotmachine 0x800D
 	releaseall
 	end
-.globl EventScript_JP_08200625
-EventScript_JP_08200625: @ 0x08200625
+.globl MauvilleCity_GameCorner_EventScript_SlotMachine1
+MauvilleCity_GameCorner_EventScript_SlotMachine1: @ 0x08200625
 	lockall
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08200785
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0001
 	specialvar_ 0x800D, 0x011D
 	playslotmachine 0x800D
 	releaseall
 	end
-.globl EventScript_JP_08200645
-EventScript_JP_08200645: @ 0x08200645
+.globl MauvilleCity_GameCorner_EventScript_SlotMachine2
+MauvilleCity_GameCorner_EventScript_SlotMachine2: @ 0x08200645
 	lockall
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08200785
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0002
 	specialvar_ 0x800D, 0x011D
 	playslotmachine 0x800D
 	releaseall
 	end
-.globl EventScript_JP_08200665
-EventScript_JP_08200665: @ 0x08200665
+.globl MauvilleCity_GameCorner_EventScript_SlotMachine3
+MauvilleCity_GameCorner_EventScript_SlotMachine3: @ 0x08200665
 	lockall
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08200785
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0003
 	specialvar_ 0x800D, 0x011D
 	playslotmachine 0x800D
 	releaseall
 	end
-.globl EventScript_JP_08200685
-EventScript_JP_08200685: @ 0x08200685
+.globl MauvilleCity_GameCorner_EventScript_SlotMachine4
+MauvilleCity_GameCorner_EventScript_SlotMachine4: @ 0x08200685
 	lockall
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08200785
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0004
 	specialvar_ 0x800D, 0x011D
 	playslotmachine 0x800D
 	releaseall
 	end
-.globl EventScript_JP_082006A5
-EventScript_JP_082006A5: @ 0x082006A5
+.globl MauvilleCity_GameCorner_EventScript_SlotMachine5
+MauvilleCity_GameCorner_EventScript_SlotMachine5: @ 0x082006A5
 	lockall
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08200785
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0005
 	specialvar_ 0x800D, 0x011D
 	playslotmachine 0x800D
 	releaseall
 	end
-.globl EventScript_JP_082006C5
-EventScript_JP_082006C5: @ 0x082006C5
+.globl MauvilleCity_GameCorner_EventScript_SlotMachine6
+MauvilleCity_GameCorner_EventScript_SlotMachine6: @ 0x082006C5
 	lockall
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08200785
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0006
 	specialvar_ 0x800D, 0x011D
 	playslotmachine 0x800D
 	releaseall
 	end
-.globl EventScript_JP_082006E5
-EventScript_JP_082006E5: @ 0x082006E5
+.globl MauvilleCity_GameCorner_EventScript_SlotMachine7
+MauvilleCity_GameCorner_EventScript_SlotMachine7: @ 0x082006E5
 	lockall
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08200785
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0007
 	specialvar_ 0x800D, 0x011D
 	playslotmachine 0x800D
 	releaseall
 	end
-.globl EventScript_JP_08200705
-EventScript_JP_08200705: @ 0x08200705
+.globl MauvilleCity_GameCorner_EventScript_SlotMachine8
+MauvilleCity_GameCorner_EventScript_SlotMachine8: @ 0x08200705
 	lockall
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08200785
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0008
 	specialvar_ 0x800D, 0x011D
 	playslotmachine 0x800D
 	releaseall
 	end
-.globl EventScript_JP_08200725
-EventScript_JP_08200725: @ 0x08200725
+.globl MauvilleCity_GameCorner_EventScript_SlotMachine9
+MauvilleCity_GameCorner_EventScript_SlotMachine9: @ 0x08200725
 	lockall
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08200785
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0009
 	specialvar_ 0x800D, 0x011D
 	playslotmachine 0x800D
 	releaseall
 	end
-.globl EventScript_JP_08200745
-EventScript_JP_08200745: @ 0x08200745
+.globl MauvilleCity_GameCorner_EventScript_SlotMachine10
+MauvilleCity_GameCorner_EventScript_SlotMachine10: @ 0x08200745
 	lockall
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08200785
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x000A
 	specialvar_ 0x800D, 0x011D
 	playslotmachine 0x800D
 	releaseall
 	end
-.globl EventScript_JP_08200765
-EventScript_JP_08200765: @ 0x08200765
+.globl MauvilleCity_GameCorner_EventScript_SlotMachine11
+MauvilleCity_GameCorner_EventScript_SlotMachine11: @ 0x08200765
 	lockall
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_08200785
+	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x000B
 	specialvar_ 0x800D, 0x011D
 	playslotmachine 0x800D
 	releaseall
 	end
-EventScript_JP_08200785: @ 0x08200785
+MauvilleCity_GameCorner_EventScript_NoCoinCase: @ 0x08200785
 	loadword 0x00, EventText_JP_08200C41
 	callstd 0x04
 	releaseall
