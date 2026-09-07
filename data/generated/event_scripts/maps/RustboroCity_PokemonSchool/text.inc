@@ -189,34 +189,34 @@ RustboroCity_PokemonSchool_Text_ScottMetAlreadyStoneBadge: @ 0x082033DD
 gMapScriptDispatch_RustboroCity_PokemonCenter_1F_OnTransition_OnResume: @ 0x082034B3
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_082034BE
+	.4byte RustboroCity_PokemonCenter_1F_OnTransition
 	.byte 0x05
 	.4byte SharedMapScript_0824790F
 	.byte 0
-EventScript_JP_082034BE: @ 0x082034BE
+RustboroCity_PokemonCenter_1F_OnTransition: @ 0x082034BE
 	setrespawn 0x0006
 	call 0x08242978
 	end
-.globl EventScript_JP_082034C7
-EventScript_JP_082034C7: @ 0x082034C7
+.globl RustboroCity_PokemonCenter_1F_EventScript_Nurse
+RustboroCity_PokemonCenter_1F_EventScript_Nurse: @ 0x082034C7
 	setvar 0x800B, 0x0001
 	call 0x082429B8
 	waitmessage
 	waitbuttonpress
 	release
 	end
-.globl EventScript_JP_082034D5
-EventScript_JP_082034D5: @ 0x082034D5
+.globl RustboroCity_PokemonCenter_1F_EventScript_Man
+RustboroCity_PokemonCenter_1F_EventScript_Man: @ 0x082034D5
 	loadword 0x00, RustboroCity_PokemonCenter_1F_Text_PokemonHavePersonalities
 	callstd 0x02
 	end
-.globl EventScript_JP_082034DE
-EventScript_JP_082034DE: @ 0x082034DE
+.globl RustboroCity_PokemonCenter_1F_EventScript_Boy
+RustboroCity_PokemonCenter_1F_EventScript_Boy: @ 0x082034DE
 	loadword 0x00, RustboroCity_PokemonCenter_1F_Text_MaleAndFemalePokemon
 	callstd 0x02
 	end
-.globl EventScript_JP_082034E7
-EventScript_JP_082034E7: @ 0x082034E7
+.globl RustboroCity_PokemonCenter_1F_EventScript_Girl
+RustboroCity_PokemonCenter_1F_EventScript_Girl: @ 0x082034E7
 	loadword 0x00, RustboroCity_PokemonCenter_1F_Text_HMCutNextDoor
 	callstd 0x02
 	end
