@@ -5683,25 +5683,25 @@ LilycoveCity_CoveLilyMotel_2F_MapEvents: @ 0x08509964
 	semantic_map_events 7, 1, 0, 0, LilycoveCity_CoveLilyMotel_2F_ObjectEvents, LilycoveCity_CoveLilyMotel_2F_WarpEvents, 0, 0
 LilycoveCity_LilycoveMuseum_1F_ObjectEvents: @ 0x08509978
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x2D, 0x00, 5, 12, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08205BE3, 0x0000
+	semantic_object_event 0x01, 0x2D, 0x00, 5, 12, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, LilycoveCity_LilycoveMuseum_1F_EventScript_Greeter, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x30, 0x00, 16, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_08205BEC, 0x0307
+	semantic_object_event 0x02, 0x30, 0x00, 16, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LilycoveCity_LilycoveMuseum_1F_EventScript_Curator, 0x0307
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x26, 0x00, 13, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_08205D1F, 0x0000
+	semantic_object_event 0x03, 0x26, 0x00, 13, 7, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, LilycoveCity_LilycoveMuseum_1F_EventScript_SchoolKidM, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x63, 0x00, 13, 10, 0x03, 0x05, 2, 0, 0x0000, 0x0000, EventScript_JP_08205D28, 0x0000
+	semantic_object_event 0x04, 0x63, 0x00, 13, 10, 0x03, 0x05, 2, 0, 0x0000, 0x0000, LilycoveCity_LilycoveMuseum_1F_EventScript_Artist1, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x05, 0x00, 2, 8, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_08205D31, 0x0000
+	semantic_object_event 0x05, 0x05, 0x00, 2, 8, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_LilycoveMuseum_1F_EventScript_NinjaBoy, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x1A, 0x00, 3, 8, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_08205D3A, 0x0000
+	semantic_object_event 0x06, 0x1A, 0x00, 3, 8, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_LilycoveMuseum_1F_EventScript_Woman1, 0x0000
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x14, 0x00, 11, 3, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_08205D43, 0x0308
+	semantic_object_event 0x07, 0x14, 0x00, 11, 3, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_LilycoveMuseum_1F_EventScript_Woman2, 0x0308
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0x63, 0x00, 19, 3, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_08205D55, 0x030B
+	semantic_object_event 0x08, 0x63, 0x00, 19, 3, 0x03, 0x07, 0, 0, 0x0000, 0x0000, LilycoveCity_LilycoveMuseum_1F_EventScript_Artist2, 0x030B
 	@ ObjectEventTemplate 8
-	semantic_object_event 0x09, 0x11, 0x00, 2, 2, 0x03, 0x02, 2, 2, 0x0000, 0x0000, EventScript_JP_08205D6C, 0x030C
+	semantic_object_event 0x09, 0x11, 0x00, 2, 2, 0x03, 0x02, 2, 2, 0x0000, 0x0000, LilycoveCity_LilycoveMuseum_1F_EventScript_FatMan, 0x030C
 	@ ObjectEventTemplate 9
-	semantic_object_event 0x0A, 0x25, 0x00, 6, 2, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_08205D4C, 0x030A
+	semantic_object_event 0x0A, 0x25, 0x00, 6, 2, 0x03, 0x02, 1, 1, 0x0000, 0x0000, LilycoveCity_LilycoveMuseum_1F_EventScript_PsychicM, 0x030A
 LilycoveCity_LilycoveMuseum_1F_WarpEvents: @ 0x08509A68
 	@ WarpEvent 0
 	semantic_warp_event 9, 13, 0x00, 0x03, MAP_NUM_LILYCOVE_CITY, MAP_GROUP_LILYCOVE_CITY
@@ -5711,37 +5711,37 @@ LilycoveCity_LilycoveMuseum_1F_WarpEvents: @ 0x08509A68
 	semantic_warp_event 16, 1, 0x00, 0x00, MAP_NUM_LILYCOVE_CITY_LILYCOVE_MUSEUM_2F, MAP_GROUP_LILYCOVE_CITY_LILYCOVE_MUSEUM_2F
 LilycoveCity_LilycoveMuseum_1F_BgEvents: @ 0x08509A80
 	@ BgEvent 0
-	semantic_bg_script_event 1, 1, 0x00, 0x00, EventScript_JP_08205CD7
+	semantic_bg_script_event 1, 1, 0x00, 0x00, LilycoveCity_LilycoveMuseum_1F_EventScript_FantasyPainting
 	@ BgEvent 1
-	semantic_bg_script_event 2, 1, 0x00, 0x00, EventScript_JP_08205CD7
+	semantic_bg_script_event 2, 1, 0x00, 0x00, LilycoveCity_LilycoveMuseum_1F_EventScript_FantasyPainting
 	@ BgEvent 2
-	semantic_bg_script_event 5, 1, 0x00, 0x00, EventScript_JP_08205CFB
+	semantic_bg_script_event 5, 1, 0x00, 0x00, LilycoveCity_LilycoveMuseum_1F_EventScript_BerryPainting
 	@ BgEvent 3
-	semantic_bg_script_event 6, 1, 0x00, 0x00, EventScript_JP_08205CFB
+	semantic_bg_script_event 6, 1, 0x00, 0x00, LilycoveCity_LilycoveMuseum_1F_EventScript_BerryPainting
 	@ BgEvent 4
-	semantic_bg_script_event 9, 1, 0x00, 0x00, EventScript_JP_08205CCE
+	semantic_bg_script_event 9, 1, 0x00, 0x00, LilycoveCity_LilycoveMuseum_1F_EventScript_OldPainting
 	@ BgEvent 5
-	semantic_bg_script_event 3, 6, 0x00, 0x00, EventScript_JP_08205CE0
+	semantic_bg_script_event 3, 6, 0x00, 0x00, LilycoveCity_LilycoveMuseum_1F_EventScript_WomanPainting
 	@ BgEvent 6
-	semantic_bg_script_event 2, 6, 0x00, 0x00, EventScript_JP_08205CE0
+	semantic_bg_script_event 2, 6, 0x00, 0x00, LilycoveCity_LilycoveMuseum_1F_EventScript_WomanPainting
 	@ BgEvent 7
-	semantic_bg_script_event 15, 12, 0x00, 0x00, EventScript_JP_08205D04
+	semantic_bg_script_event 15, 12, 0x00, 0x00, LilycoveCity_LilycoveMuseum_EventScript_BirdSculpture
 	@ BgEvent 8
-	semantic_bg_script_event 11, 1, 0x00, 0x00, EventScript_JP_08205CCE
+	semantic_bg_script_event 11, 1, 0x00, 0x00, LilycoveCity_LilycoveMuseum_1F_EventScript_OldPainting
 	@ BgEvent 9
-	semantic_bg_script_event 6, 6, 0x00, 0x00, EventScript_JP_08205CF2
+	semantic_bg_script_event 6, 6, 0x00, 0x00, LilycoveCity_LilycoveMuseum_1F_EventScript_GrassPokemonPainting
 	@ BgEvent 10
-	semantic_bg_script_event 17, 9, 0x00, 0x00, EventScript_JP_08205D16
+	semantic_bg_script_event 17, 9, 0x00, 0x00, LilycoveCity_LilycoveMuseum_1F_EventScript_StoneTablet
 	@ BgEvent 11
-	semantic_bg_script_event 19, 1, 0x00, 0x00, EventScript_JP_08205CE9
+	semantic_bg_script_event 19, 1, 0x00, 0x00, LilycoveCity_LilycoveMuseum_1F_EventScript_LegendaryPokemonPainting
 	@ BgEvent 12
-	semantic_bg_script_event 20, 1, 0x00, 0x00, EventScript_JP_08205CE9
+	semantic_bg_script_event 20, 1, 0x00, 0x00, LilycoveCity_LilycoveMuseum_1F_EventScript_LegendaryPokemonPainting
 	@ BgEvent 13
-	semantic_bg_script_event 18, 9, 0x00, 0x00, EventScript_JP_08205D16
+	semantic_bg_script_event 18, 9, 0x00, 0x00, LilycoveCity_LilycoveMuseum_1F_EventScript_StoneTablet
 	@ BgEvent 14
-	semantic_bg_script_event 18, 11, 0x00, 0x00, EventScript_JP_08205D0D
+	semantic_bg_script_event 18, 11, 0x00, 0x00, LilycoveCity_LilycoveMuseum_1F_EventScript_PokeBallSculpture
 	@ BgEvent 15
-	semantic_bg_script_event 16, 9, 0x00, 0x00, EventScript_JP_08205D16
+	semantic_bg_script_event 16, 9, 0x00, 0x00, LilycoveCity_LilycoveMuseum_1F_EventScript_StoneTablet
 LilycoveCity_LilycoveMuseum_1F_MapEvents: @ 0x08509B40
 	@ struct MapEvents
 	semantic_map_events 10, 3, 0, 16, LilycoveCity_LilycoveMuseum_1F_ObjectEvents, LilycoveCity_LilycoveMuseum_1F_WarpEvents, 0, LilycoveCity_LilycoveMuseum_1F_BgEvents
@@ -5779,9 +5779,9 @@ LilycoveCity_LilycoveMuseum_2F_BgEvents: @ 0x08509BBC
 	@ BgEvent 9
 	semantic_bg_script_event 7, 10, 0x00, 0x00, LilycoveCity_LilycoveMuseum_2F_EventScript_SmartPainting
 	@ BgEvent 10
-	semantic_bg_script_event 11, 2, 0x00, 0x00, EventScript_JP_08205D04
+	semantic_bg_script_event 11, 2, 0x00, 0x00, LilycoveCity_LilycoveMuseum_EventScript_BirdSculpture
 	@ BgEvent 11
-	semantic_bg_script_event 15, 2, 0x00, 0x00, EventScript_JP_08205D04
+	semantic_bg_script_event 15, 2, 0x00, 0x00, LilycoveCity_LilycoveMuseum_EventScript_BirdSculpture
 LilycoveCity_LilycoveMuseum_2F_MapEvents: @ 0x08509C4C
 	@ struct MapEvents
 	semantic_map_events 4, 1, 0, 12, LilycoveCity_LilycoveMuseum_2F_ObjectEvents, LilycoveCity_LilycoveMuseum_2F_WarpEvents, 0, LilycoveCity_LilycoveMuseum_2F_BgEvents
