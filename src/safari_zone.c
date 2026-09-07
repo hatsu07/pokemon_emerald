@@ -59,10 +59,10 @@ extern u8 gStringVar1[];
 extern u8 gStringVar2[];
 extern const u8 *const gPokeblockNames[];
 
-extern const u8 EventScript_JP_082623AA[];
-extern const u8 EventScript_JP_082623CD[];
-extern const u8 EventScript_JP_082623E8[];
-extern const u8 EventScript_JP_082623F9[];
+extern const u8 SafariZone_EventScript_OutOfBallsMidBattle[];
+extern const u8 SafariZone_EventScript_RetirePrompt[];
+extern const u8 SafariZone_EventScript_TimesUp[];
+extern const u8 SafariZone_EventScript_OutOfBalls[];
 
 bool8 FlagGet(u16 flag);
 void FlagSet(u16 flag);
@@ -132,7 +132,7 @@ bool8 SafariZoneTakeStep(void)
     sSafariZoneStepCounter--;
     if (sSafariZoneStepCounter == 0)
     {
-        ScriptContext1_SetupScript(EventScript_JP_082623E8);
+        ScriptContext1_SetupScript(SafariZone_EventScript_TimesUp);
         return TRUE;
     }
 
@@ -141,7 +141,7 @@ bool8 SafariZoneTakeStep(void)
 
 void SetSafariZoneFlag(void)
 {
-    ScriptContext1_SetupScript(EventScript_JP_082623CD);
+    ScriptContext1_SetupScript(SafariZone_EventScript_RetirePrompt);
 }
 
 void CB2_EndSafariBattle(void)
@@ -157,14 +157,14 @@ void CB2_EndSafariBattle(void)
     }
     else if (gBattleOutcome == 8)
     {
-        ScriptContext2_RunNewScript(EventScript_JP_082623AA);
+        ScriptContext2_RunNewScript(SafariZone_EventScript_OutOfBallsMidBattle);
         WarpIntoMap();
         gFieldCallback = FieldCB_ReturnToFieldNoScriptCheckMusic;
         SetMainCallback2(CB2_LoadMap);
     }
     else if (gBattleOutcome == 7)
     {
-        ScriptContext1_SetupScript(EventScript_JP_082623F9);
+        ScriptContext1_SetupScript(SafariZone_EventScript_OutOfBalls);
         ScriptContext1_Stop();
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     }

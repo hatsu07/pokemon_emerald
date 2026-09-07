@@ -159,8 +159,8 @@ Route134_Text_HudsonPostBattle: @ 0x08262360
 	@ analyzed canonical ROM range 0x08262393-0x0826239B
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_08262393: @ 0x08262393
-.globl EventScript_JP_08262393
-EventScript_JP_08262393: @ 0x08262393
+.globl EventScript_RepelWoreOff
+EventScript_RepelWoreOff: @ 0x08262393
 	loadword 0x00, FieldScriptText_26239C
 	callstd 0x03
 	end
@@ -174,10 +174,10 @@ FieldScriptText_26239C: @ 0x0826239C
 	.if (. - FieldScriptText_26239C) < 0xe
 	.space 0xe - (. - FieldScriptText_26239C)
 	.endif
-	.globl EventScript_JP_082623AA
+	.globl SafariZone_EventScript_OutOfBallsMidBattle
 	@ analyzed canonical ROM range 0x082623AA-0x082623CC
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_JP_082623AA: @ 0x082623AA
+SafariZone_EventScript_OutOfBallsMidBattle: @ 0x082623AA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x40A4, 0x0001
@@ -186,7 +186,7 @@ EventScript_JP_082623AA: @ 0x082623AA
 	@ event command: setwarp
 	setwarp MAP_ID_ROUTE121_SAFARI_ZONE_ENTRANCE, 0xFF, 0x0002, 0x0005
 	.byte 0x02
-EventScript_JP_082623BB: @ 0x082623BB
+SafariZone_EventScript_Exit: @ 0x082623BB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x40A4, 0x0001
@@ -198,60 +198,60 @@ EventScript_JP_082623BB: @ 0x082623BB
 	@ analyzed canonical ROM range 0x082623CD-0x082623E7
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_082623CD: @ 0x082623CD
-.globl EventScript_JP_082623CD
-EventScript_JP_082623CD: @ 0x082623CD
+.globl SafariZone_EventScript_RetirePrompt
+SafariZone_EventScript_RetirePrompt: @ 0x082623CD
 	lockall
 	loadword 0x00, FieldScriptText_262452
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_082623E3
+	goto_if 0x01, SafariZone_EventScript_Retire
 	releaseall
 	end
 EventScript_082623E3: @ 0x082623E3
-EventScript_JP_082623E3: @ 0x082623E3
-	goto EventScript_JP_082623BB
+SafariZone_EventScript_Retire: @ 0x082623E3
+	goto SafariZone_EventScript_Exit
 	@ analyzed canonical ROM range 0x082623E8-0x082623F8
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_082623E8: @ 0x082623E8
-.globl EventScript_JP_082623E8
-EventScript_JP_082623E8: @ 0x082623E8
+.globl SafariZone_EventScript_TimesUp
+SafariZone_EventScript_TimesUp: @ 0x082623E8
 	lockall
 	playse 0x0049
 	message FieldScriptText_26246D
 	waitmessage
 	waitbuttonpress
 	releaseall
-	goto EventScript_JP_082623BB
+	goto SafariZone_EventScript_Exit
 	@ analyzed canonical ROM range 0x082623F9-0x08262409
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_082623F9: @ 0x082623F9
-.globl EventScript_JP_082623F9
-EventScript_JP_082623F9: @ 0x082623F9
+.globl SafariZone_EventScript_OutOfBalls
+SafariZone_EventScript_OutOfBalls: @ 0x082623F9
 	lockall
 	playse 0x0049
 	message FieldScriptText_262491
 	waitmessage
 	waitbuttonpress
 	releaseall
-	goto EventScript_JP_082623BB
-	.globl EventScript_JP_0826240A
+	goto SafariZone_EventScript_Exit
+	.globl EventScript_PokeBlockFeeder
 	@ analyzed canonical ROM range 0x0826240A-0x08262451
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_JP_0826240A: @ 0x0826240A
+EventScript_PokeBlockFeeder: @ 0x0826240A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	@ event command: special
 	special GetPokeblockFeederInFront
 	compare_var_to_value 0x800D, 0xFFFF
-	goto_if 0x05, EventScript_JP_08262449
+	goto_if 0x05, SafariZone_EventScript_PokeblockPresent
 	loadword 0x00, FieldScriptText_2624B7
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_0826242E
+	goto_if 0x01, SafariZone_EventScript_ChoosePokeblock
 	releaseall
 	end
-EventScript_JP_0826242E: @ 0x0826242E
+SafariZone_EventScript_ChoosePokeblock: @ 0x0826242E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	fadescreen 0x01
@@ -259,15 +259,15 @@ EventScript_JP_0826242E: @ 0x0826242E
 	special OpenPokeblockCaseOnFeeder
 	waitstate
 	compare_var_to_value 0x800D, 0xFFFF
-	goto_if 0x05, EventScript_JP_08262440
+	goto_if 0x05, SafariZone_EventScript_PokeblockPlaced
 	end
-EventScript_JP_08262440: @ 0x08262440
+SafariZone_EventScript_PokeblockPlaced: @ 0x08262440
 	message FieldScriptText_2624DC
 	waitmessage
 	waitbuttonpress
 	releaseall
 	end
-EventScript_JP_08262449: @ 0x08262449
+SafariZone_EventScript_PokeblockPresent: @ 0x08262449
 	message FieldScriptText_2624CD
 	waitmessage
 	waitbuttonpress
