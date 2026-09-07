@@ -3746,23 +3746,23 @@ DewfordTown_Gym_MapEvents: @ 0x08506360
 	semantic_map_events 8, 2, 0, 4, DewfordTown_Gym_ObjectEvents, DewfordTown_Gym_WarpEvents, 0, DewfordTown_Gym_BgEvents
 DewfordTown_Hall_ObjectEvents: @ 0x08506374
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x0A, 0x00, 4, 6, 0x00, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_081F3789, 0x0000
+	semantic_object_event 0x01, 0x0A, 0x00, 4, 6, 0x00, 0x07, 0, 0, 0x0000, 0x0000, DewfordTown_Hall_EventScript_Girl, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x14, 0x00, 1, 5, 0x00, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F37B2, 0x0000
+	semantic_object_event 0x02, 0x14, 0x00, 1, 5, 0x00, 0x0A, 0, 0, 0x0000, 0x0000, DewfordTown_Hall_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x13, 0x00, 5, 4, 0x00, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081F37C3, 0x0000
+	semantic_object_event 0x03, 0x13, 0x00, 5, 4, 0x00, 0x09, 0, 0, 0x0000, 0x0000, DewfordTown_Hall_EventScript_Man, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x15, 0x00, 9, 3, 0x00, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_081F3800, 0x0000
+	semantic_object_event 0x04, 0x15, 0x00, 9, 3, 0x00, 0x07, 0, 0, 0x0000, 0x0000, DewfordTown_Hall_EventScript_ExpertM, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x06, 0x00, 5, 2, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_081F381C, 0x0000
+	semantic_object_event 0x05, 0x06, 0x00, 5, 2, 0x03, 0x07, 0, 0, 0x0000, 0x0000, DewfordTown_Hall_EventScript_Twin, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x0B, 0x00, 14, 7, 0x00, 0x05, 1, 0, 0x0000, 0x0000, EventScript_JP_081F3838, 0x0000
+	semantic_object_event 0x06, 0x0B, 0x00, 14, 7, 0x00, 0x05, 1, 0, 0x0000, 0x0000, DewfordTown_Hall_EventScript_LittleBoy, 0x0000
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x26, 0x00, 12, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F38E8, 0x0000
+	semantic_object_event 0x07, 0x26, 0x00, 12, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, DewfordTown_Hall_EventScript_SchoolKidM, 0x0000
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0x25, 0x00, 15, 3, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081F38F4, 0x0000
+	semantic_object_event 0x08, 0x25, 0x00, 15, 3, 0x03, 0x09, 0, 0, 0x0000, 0x0000, DewfordTown_Hall_EventScript_PsychicM, 0x0000
 	@ ObjectEventTemplate 8
-	semantic_object_event 0x09, 0x27, 0x00, 8, 6, 0x03, 0x05, 1, 0, 0x0000, 0x0000, EventScript_JP_081F3A93, 0x03AC
+	semantic_object_event 0x09, 0x27, 0x00, 8, 6, 0x03, 0x05, 1, 0, 0x0000, 0x0000, DewfordTown_Hall_EventScript_SludgeBombMan, 0x03AC
 DewfordTown_Hall_WarpEvents: @ 0x0850644C
 	@ WarpEvent 0
 	semantic_warp_event 5, 8, 0x00, 0x00, MAP_NUM_DEWFORD_TOWN, MAP_GROUP_DEWFORD_TOWN
@@ -3770,17 +3770,17 @@ DewfordTown_Hall_WarpEvents: @ 0x0850644C
 	semantic_warp_event 6, 8, 0x00, 0x00, MAP_NUM_DEWFORD_TOWN, MAP_GROUP_DEWFORD_TOWN
 DewfordTown_Hall_BgEvents: @ 0x0850645C
 	@ BgEvent 0
-	semantic_bg_script_event 0, 1, 0x03, 0x00, EventScript_JP_081F3849
+	semantic_bg_script_event 0, 1, 0x03, 0x00, DewfordTown_Hall_EventScript_Bookshelf
 	@ BgEvent 1
-	semantic_bg_script_event 7, 1, 0x03, 0x00, EventScript_JP_081F3859
+	semantic_bg_script_event 7, 1, 0x03, 0x00, DewfordTown_Hall_EventScript_Painting
 DewfordTown_Hall_MapEvents: @ 0x08506474
 	@ struct MapEvents
 	semantic_map_events 9, 2, 0, 2, DewfordTown_Hall_ObjectEvents, DewfordTown_Hall_WarpEvents, 0, DewfordTown_Hall_BgEvents
 DewfordTown_House2_ObjectEvents: @ 0x08506488
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x21, 0x00, 6, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F4009, 0x0000
+	semantic_object_event 0x01, 0x21, 0x00, 6, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, DewfordTown_House2_EventScript_Man, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x09, 0x00, 2, 3, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_081F404C, 0x0000
+	semantic_object_event 0x02, 0x09, 0x00, 2, 3, 0x03, 0x01, 0, 0, 0x0000, 0x0000, DewfordTown_House2_EventScript_Boy, 0x0000
 DewfordTown_House2_WarpEvents: @ 0x085064B8
 	@ WarpEvent 0
 	semantic_warp_event 3, 8, 0x00, 0x04, MAP_NUM_DEWFORD_TOWN, MAP_GROUP_DEWFORD_TOWN
@@ -3791,11 +3791,11 @@ DewfordTown_House2_MapEvents: @ 0x085064C8
 	semantic_map_events 2, 2, 0, 0, DewfordTown_House2_ObjectEvents, DewfordTown_House2_WarpEvents, 0, 0
 LavaridgeTown_HerbShop_ObjectEvents: @ 0x085064DC
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x14, 0x00, 3, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F4186, 0x0000
+	semantic_object_event 0x01, 0x14, 0x00, 3, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LavaridgeTown_HerbShop_EventScript_Clerk, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x1D, 0x00, 7, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_081F41B5, 0x0000
+	semantic_object_event 0x02, 0x1D, 0x00, 7, 5, 0x03, 0x01, 1, 1, 0x0000, 0x0000, LavaridgeTown_HerbShop_EventScript_OldMan, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x15, 0x00, 9, 3, 0x03, 0x05, 1, 1, 0x0000, 0x0000, EventScript_JP_081F41AC, 0x0000
+	semantic_object_event 0x03, 0x15, 0x00, 9, 3, 0x03, 0x05, 1, 1, 0x0000, 0x0000, LavaridgeTown_HerbShop_EventScript_ExpertM, 0x0000
 LavaridgeTown_HerbShop_WarpEvents: @ 0x08506524
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x00, MAP_NUM_LAVARIDGE_TOWN, MAP_GROUP_LAVARIDGE_TOWN
@@ -3806,17 +3806,17 @@ LavaridgeTown_HerbShop_MapEvents: @ 0x08506534
 	semantic_map_events 3, 2, 0, 0, LavaridgeTown_HerbShop_ObjectEvents, LavaridgeTown_HerbShop_WarpEvents, 0, 0
 LavaridgeTown_Gym_1F_ObjectEvents: @ 0x08506548
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x80, 0x00, 13, 9, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F435F, 0x0000
+	semantic_object_event 0x01, 0x80, 0x00, 13, 9, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LavaridgeTown_Gym_1F_EventScript_Flannery, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x42, 0x00, 3, 14, 0x03, 0x08, 0, 0, 0x0003, 0x0001, EventScript_JP_081F4452, 0x0000
+	semantic_object_event 0x02, 0x42, 0x00, 3, 14, 0x03, 0x08, 0, 0, 0x0003, 0x0001, LavaridgeTown_Gym_1F_EventScript_Cole, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x21, 0x00, 2, 15, 0x03, 0x08, 0, 0, 0x0003, 0x0001, EventScript_JP_081F44D3, 0x0000
+	semantic_object_event 0x03, 0x21, 0x00, 2, 15, 0x03, 0x08, 0, 0, 0x0003, 0x0001, LavaridgeTown_Gym_1F_EventScript_Gerald, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x42, 0x00, 3, 10, 0x03, 0x08, 0, 0, 0x0003, 0x0001, EventScript_JP_081F4482, 0x0000
+	semantic_object_event 0x04, 0x42, 0x00, 3, 10, 0x03, 0x08, 0, 0, 0x0003, 0x0001, LavaridgeTown_Gym_1F_EventScript_Axle, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x0E, 0x00, 5, 2, 0x03, 0x08, 0, 0, 0x0003, 0x0001, EventScript_JP_081F44B8, 0x0000
+	semantic_object_event 0x05, 0x0E, 0x00, 5, 2, 0x03, 0x08, 0, 0, 0x0003, 0x0001, LavaridgeTown_Gym_1F_EventScript_Danielle, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x17, 0x00, 12, 16, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F453F, 0x0000
+	semantic_object_event 0x06, 0x17, 0x00, 12, 16, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, LavaridgeTown_Gym_1F_EventScript_GymGuide, 0x0000
 LavaridgeTown_Gym_1F_WarpEvents: @ 0x085065D8
 	@ WarpEvent 0
 	semantic_warp_event 13, 18, 0x03, 0x01, MAP_NUM_LAVARIDGE_TOWN, MAP_GROUP_LAVARIDGE_TOWN
@@ -3872,21 +3872,21 @@ LavaridgeTown_Gym_1F_WarpEvents: @ 0x085065D8
 	semantic_warp_event 12, 12, 0x03, 0x17, MAP_NUM_LAVARIDGE_TOWN_GYM_B1F, MAP_GROUP_LAVARIDGE_TOWN_GYM_B1F
 LavaridgeTown_Gym_1F_BgEvents: @ 0x085066A8
 	@ BgEvent 0
-	semantic_bg_script_event 10, 15, 0x00, 0x01, EventScript_JP_081F455E
+	semantic_bg_script_event 10, 15, 0x00, 0x01, LavaridgeTown_Gym_1F_EventScript_LeftGymStatue
 	@ BgEvent 1
-	semantic_bg_script_event 16, 15, 0x00, 0x01, EventScript_JP_081F456E
+	semantic_bg_script_event 16, 15, 0x00, 0x01, LavaridgeTown_Gym_1F_EventScript_RightGymStatue
 LavaridgeTown_Gym_1F_MapEvents: @ 0x085066C0
 	@ struct MapEvents
 	semantic_map_events 6, 26, 0, 2, LavaridgeTown_Gym_1F_ObjectEvents, LavaridgeTown_Gym_1F_WarpEvents, 0, LavaridgeTown_Gym_1F_BgEvents
 LavaridgeTown_Gym_B1F_ObjectEvents: @ 0x085066D4
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x42, 0x00, 4, 18, 0x03, 0x08, 1, 1, 0x0003, 0x0001, EventScript_JP_081F44EE, 0x0000
+	semantic_object_event 0x01, 0x42, 0x00, 4, 18, 0x03, 0x08, 1, 1, 0x0003, 0x0001, LavaridgeTown_Gym_B1F_EventScript_Jace, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x42, 0x00, 3, 6, 0x00, 0x08, 1, 1, 0x0003, 0x0001, EventScript_JP_081F449D, 0x0000
+	semantic_object_event 0x02, 0x42, 0x00, 3, 6, 0x00, 0x08, 1, 1, 0x0003, 0x0001, LavaridgeTown_Gym_B1F_EventScript_Keegan, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x42, 0x00, 13, 17, 0x00, 0x08, 1, 1, 0x0003, 0x0001, EventScript_JP_081F4509, 0x0000
+	semantic_object_event 0x03, 0x42, 0x00, 13, 17, 0x00, 0x08, 1, 1, 0x0003, 0x0001, LavaridgeTown_Gym_B1F_EventScript_Jeff, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x37, 0x00, 4, 16, 0x03, 0x08, 1, 1, 0x0003, 0x0001, EventScript_JP_081F4524, 0x0000
+	semantic_object_event 0x04, 0x37, 0x00, 4, 16, 0x03, 0x08, 1, 1, 0x0003, 0x0001, LavaridgeTown_Gym_B1F_EventScript_Eli, 0x0000
 LavaridgeTown_Gym_B1F_WarpEvents: @ 0x08506734
 	@ WarpEvent 0
 	semantic_warp_event 10, 18, 0x03, 0x02, MAP_NUM_LAVARIDGE_TOWN_GYM_1F, MAP_GROUP_LAVARIDGE_TOWN_GYM_1F
@@ -3941,9 +3941,9 @@ LavaridgeTown_Gym_B1F_MapEvents: @ 0x085067F4
 	semantic_map_events 4, 24, 0, 0, LavaridgeTown_Gym_B1F_ObjectEvents, LavaridgeTown_Gym_B1F_WarpEvents, 0, 0
 LavaridgeTown_House_ObjectEvents: @ 0x08506808
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x1D, 0x00, 2, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_081F4E4E, 0x0000
+	semantic_object_event 0x01, 0x1D, 0x00, 2, 3, 0x03, 0x01, 1, 1, 0x0000, 0x0000, LavaridgeTown_House_EventScript_OldMan, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0xD0, 0x00, 6, 6, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_081F4E57, 0x0000
+	semantic_object_event 0x02, 0xD0, 0x00, 6, 6, 0x03, 0x01, 1, 1, 0x0000, 0x0000, LavaridgeTown_House_EventScript_Zigzagoon, 0x0000
 	@ ObjectEventTemplate 2
 	semantic_object_event 0x03, 0x05, 0x00, 8, 4, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_0827696A, 0x0000
 LavaridgeTown_House_WarpEvents: @ 0x08506850
@@ -3956,11 +3956,11 @@ LavaridgeTown_House_MapEvents: @ 0x08506860
 	semantic_map_events 3, 2, 0, 0, LavaridgeTown_House_ObjectEvents, LavaridgeTown_House_WarpEvents, 0, 0
 LavaridgeTown_Mart_ObjectEvents: @ 0x08506874
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x53, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F4ECD, 0x0000
+	semantic_object_event 0x01, 0x53, 0x00, 1, 3, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, LavaridgeTown_Mart_EventScript_Clerk, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x15, 0x00, 4, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, EventScript_JP_081F4EFA, 0x0000
+	semantic_object_event 0x02, 0x15, 0x00, 4, 2, 0x03, 0x08, 0, 0, 0x0000, 0x0000, LavaridgeTown_Mart_EventScript_ExpertM, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x1E, 0x00, 9, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081F4F03, 0x0000
+	semantic_object_event 0x03, 0x1E, 0x00, 9, 5, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, LavaridgeTown_Mart_EventScript_OldWoman, 0x0000
 LavaridgeTown_Mart_WarpEvents: @ 0x085068BC
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x02, MAP_NUM_LAVARIDGE_TOWN, MAP_GROUP_LAVARIDGE_TOWN
