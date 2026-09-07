@@ -254,37 +254,37 @@ MauvilleCity_MapEvents: @ 0x084FEED8
 	semantic_map_events 11, 7, 0, 8, MauvilleCity_ObjectEvents, MauvilleCity_WarpEvents, 0, MauvilleCity_BgEvents
 RustboroCity_ObjectEvents: @ 0x084FEEEC
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x22, 0x00, 22, 34, 0x03, 0x03, 0, 1, 0x0000, 0x0000, EventScript_JP_081DE8C3, 0x0000
+	semantic_object_event 0x01, 0x22, 0x00, 22, 34, 0x03, 0x03, 0, 1, 0x0000, 0x0000, RustboroCity_EventScript_Woman, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x11, 0x00, 19, 13, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_081DE898, 0x0000
+	semantic_object_event 0x02, 0x11, 0x00, 19, 13, 0x03, 0x01, 1, 1, 0x0000, 0x0000, RustboroCity_EventScript_FatMan, 0x0000
 	@ ObjectEventTemplate 2
-	semantic_object_event 0x03, 0x05, 0x00, 25, 37, 0x03, 0x07, 0, 0, 0x0000, 0x0000, EventScript_JP_081DE913, 0x0000
+	semantic_object_event 0x03, 0x05, 0x00, 25, 37, 0x03, 0x07, 0, 0, 0x0000, 0x0000, RustboroCity_EventScript_NinjaBoy, 0x0000
 	@ ObjectEventTemplate 3
-	semantic_object_event 0x04, 0x06, 0x00, 21, 46, 0x03, 0x03, 0, 1, 0x0000, 0x0000, EventScript_JP_081DE90A, 0x0000
+	semantic_object_event 0x04, 0x06, 0x00, 21, 46, 0x03, 0x03, 0, 1, 0x0000, 0x0000, RustboroCity_EventScript_Twin, 0x0000
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x09, 0x00, 12, 45, 0x03, 0x01, 0, 0, 0x0000, 0x0000, EventScript_JP_081DE8EB, 0x0000
+	semantic_object_event 0x05, 0x09, 0x00, 12, 45, 0x03, 0x01, 0, 0, 0x0000, 0x0000, RustboroCity_EventScript_Boy2, 0x0000
 	@ ObjectEventTemplate 5
-	semantic_object_event 0x06, 0x21, 0x00, 26, 23, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_081DE8CC, 0x0000
+	semantic_object_event 0x06, 0x21, 0x00, 26, 23, 0x03, 0x01, 1, 1, 0x0000, 0x0000, RustboroCity_EventScript_Man1, 0x0000
 	@ ObjectEventTemplate 6
-	semantic_object_event 0x07, 0x0B, 0x00, 24, 51, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_081DE95B, 0x0000
+	semantic_object_event 0x07, 0x0B, 0x00, 24, 51, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, RustboroCity_EventScript_LittleBoy, 0x0000
 	@ ObjectEventTemplate 7
-	semantic_object_event 0x08, 0x0C, 0x00, 25, 51, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081DE971, 0x0000
+	semantic_object_event 0x08, 0x0C, 0x00, 25, 51, 0x03, 0x09, 0, 0, 0x0000, 0x0000, RustboroCity_EventScript_LittleGirl, 0x0000
 	@ ObjectEventTemplate 8
-	semantic_object_event 0x09, 0x17, 0x00, 30, 10, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, EventScript_JP_081DEB16, 0x02DC
+	semantic_object_event 0x09, 0x17, 0x00, 30, 10, 0x03, 0x0A, 1, 1, 0x0000, 0x0000, RustboroCity_EventScript_DevonEmployee1, 0x02DC
 	@ ObjectEventTemplate 9
 	semantic_object_event 0x0A, 0x75, 0x00, 13, 21, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, 0, 0x02DB
 	@ ObjectEventTemplate 10
-	semantic_object_event 0x0B, 0x74, 0x00, 13, 34, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081DE8B7, 0x0000
+	semantic_object_event 0x0B, 0x74, 0x00, 13, 34, 0x03, 0x02, 1, 1, 0x0000, 0x0000, RustboroCity_EventScript_DevonEmployee2, 0x0000
 	@ ObjectEventTemplate 11
 	semantic_object_event 0x0C, 0x3B, 0x00, 36, 51, 0x03, 0x01, 0, 0, 0x0000, 0x0000, RustboroCity_EventScript_ItemXDefend, 0x0411
 	@ ObjectEventTemplate 12
-	semantic_object_event 0x0D, 0x41, 0x00, 19, 27, 0x03, 0x08, 0, 1, 0x0000, 0x0000, EventScript_JP_081DE987, 0x0000
+	semantic_object_event 0x0D, 0x41, 0x00, 19, 27, 0x03, 0x08, 0, 1, 0x0000, 0x0000, RustboroCity_EventScript_Man2, 0x0000
 	@ ObjectEventTemplate 13
-	semantic_object_event 0x0E, 0xF0, 0x00, 16, 50, 0x03, 0x01, 1, 1, 0x0000, 0x0000, EventScript_JP_081DEDF1, 0x032E
+	semantic_object_event 0x0E, 0xF0, 0x00, 16, 50, 0x03, 0x01, 1, 1, 0x0000, 0x0000, RustboroCity_EventScript_Rival, 0x032E
 	@ ObjectEventTemplate 14
 	semantic_object_event 0x0F, 0x2E, 0x00, 11, 15, 0x00, 0x01, 1, 1, 0x0000, 0x0000, 0, 0x034C
 	@ ObjectEventTemplate 15
-	semantic_object_event 0x10, 0x07, 0x00, 31, 36, 0x03, 0x01, 0, 1, 0x0000, 0x0000, EventScript_JP_081DF26F, 0x0000
+	semantic_object_event 0x10, 0x07, 0x00, 31, 36, 0x03, 0x01, 0, 1, 0x0000, 0x0000, RustboroCity_EventScript_Boy1, 0x0000
 RustboroCity_WarpEvents: @ 0x084FF06C
 	@ WarpEvent 0
 	semantic_warp_event 27, 19, 0x00, 0x00, MAP_NUM_RUSTBORO_CITY_GYM, MAP_GROUP_RUSTBORO_CITY_GYM
@@ -312,68 +312,68 @@ RustboroCity_WarpEvents: @ 0x084FF06C
 	semantic_warp_event 26, 46, 0x00, 0x00, MAP_NUM_RUSTBORO_CITY_HOUSE3, MAP_GROUP_RUSTBORO_CITY_HOUSE3
 RustboroCity_CoordEvents: @ 0x084FF0CC
 	@ CoordEvent 0
-	semantic_coord_event 23, 20, 0x03, 0x405A, 0x0001, EventScript_JP_081DE993
+	semantic_coord_event 23, 20, 0x03, 0x405A, 0x0001, RustboroCity_EventScript_StolenGoodsTrigger0
 	@ CoordEvent 1
-	semantic_coord_event 23, 21, 0x03, 0x405A, 0x0001, EventScript_JP_081DE9AA
+	semantic_coord_event 23, 21, 0x03, 0x405A, 0x0001, RustboroCity_EventScript_StolenGoodsTrigger1
 	@ CoordEvent 2
-	semantic_coord_event 23, 22, 0x03, 0x405A, 0x0001, EventScript_JP_081DE9C1
+	semantic_coord_event 23, 22, 0x03, 0x405A, 0x0001, RustboroCity_EventScript_StolenGoodsTrigger2
 	@ CoordEvent 3
-	semantic_coord_event 23, 23, 0x03, 0x405A, 0x0001, EventScript_JP_081DE9D8
+	semantic_coord_event 23, 23, 0x03, 0x405A, 0x0001, RustboroCity_EventScript_StolenGoodsTrigger3
 	@ CoordEvent 4
-	semantic_coord_event 23, 24, 0x03, 0x405A, 0x0001, EventScript_JP_081DE9EF
+	semantic_coord_event 23, 24, 0x03, 0x405A, 0x0001, RustboroCity_EventScript_StolenGoodsTrigger4
 	@ CoordEvent 5
-	semantic_coord_event 30, 9, 0x03, 0x405A, 0x0002, EventScript_JP_081DEB37
+	semantic_coord_event 30, 9, 0x03, 0x405A, 0x0002, RustboroCity_EventScript_HelpGetGoodsTrigger0
 	@ CoordEvent 6
-	semantic_coord_event 29, 10, 0x03, 0x405A, 0x0002, EventScript_JP_081DEB43
+	semantic_coord_event 29, 10, 0x03, 0x405A, 0x0002, RustboroCity_EventScript_HelpGetGoodsTrigger1
 	@ CoordEvent 7
-	semantic_coord_event 30, 11, 0x03, 0x405A, 0x0002, EventScript_JP_081DEB4F
+	semantic_coord_event 30, 11, 0x03, 0x405A, 0x0002, RustboroCity_EventScript_HelpGetGoodsTrigger2
 	@ CoordEvent 8
-	semantic_coord_event 30, 12, 0x03, 0x405A, 0x0002, EventScript_JP_081DEB5B
+	semantic_coord_event 30, 12, 0x03, 0x405A, 0x0002, RustboroCity_EventScript_HelpGetGoodsTrigger3
 	@ CoordEvent 9
-	semantic_coord_event 30, 9, 0x03, 0x405A, 0x0004, EventScript_JP_081DEC64
+	semantic_coord_event 30, 9, 0x03, 0x405A, 0x0004, RustboroCity_EventScript_ReturnGoodsTrigger0
 	@ CoordEvent 10
-	semantic_coord_event 31, 10, 0x03, 0x405A, 0x0004, EventScript_JP_081DEC70
+	semantic_coord_event 31, 10, 0x03, 0x405A, 0x0004, RustboroCity_EventScript_ReturnGoodsTrigger1
 	@ CoordEvent 11
-	semantic_coord_event 30, 11, 0x03, 0x405A, 0x0004, EventScript_JP_081DEC7C
+	semantic_coord_event 30, 11, 0x03, 0x405A, 0x0004, RustboroCity_EventScript_ReturnGoodsTrigger2
 	@ CoordEvent 12
-	semantic_coord_event 30, 12, 0x03, 0x405A, 0x0004, EventScript_JP_081DEC88
+	semantic_coord_event 30, 12, 0x03, 0x405A, 0x0004, RustboroCity_EventScript_ReturnGoodsTrigger3
 	@ CoordEvent 13
-	semantic_coord_event 12, 53, 0x03, 0x405A, 0x0007, EventScript_JP_081DEE2C
+	semantic_coord_event 12, 53, 0x03, 0x405A, 0x0007, RustboroCity_EventScript_RivalTrigger0
 	@ CoordEvent 14
-	semantic_coord_event 13, 53, 0x03, 0x405A, 0x0007, EventScript_JP_081DEE6C
+	semantic_coord_event 13, 53, 0x03, 0x405A, 0x0007, RustboroCity_EventScript_RivalTrigger1
 	@ CoordEvent 15
-	semantic_coord_event 14, 53, 0x03, 0x405A, 0x0007, EventScript_JP_081DEEAC
+	semantic_coord_event 14, 53, 0x03, 0x405A, 0x0007, RustboroCity_EventScript_RivalTrigger2
 	@ CoordEvent 16
-	semantic_coord_event 15, 53, 0x03, 0x405A, 0x0007, EventScript_JP_081DEEEC
+	semantic_coord_event 15, 53, 0x03, 0x405A, 0x0007, RustboroCity_EventScript_RivalTrigger3
 	@ CoordEvent 17
-	semantic_coord_event 16, 53, 0x03, 0x405A, 0x0007, EventScript_JP_081DEF2C
+	semantic_coord_event 16, 53, 0x03, 0x405A, 0x0007, RustboroCity_EventScript_RivalTrigger4
 	@ CoordEvent 18
-	semantic_coord_event 17, 53, 0x03, 0x405A, 0x0007, EventScript_JP_081DEF6C
+	semantic_coord_event 17, 53, 0x03, 0x405A, 0x0007, RustboroCity_EventScript_RivalTrigger5
 	@ CoordEvent 19
-	semantic_coord_event 18, 53, 0x03, 0x405A, 0x0007, EventScript_JP_081DEFAC
+	semantic_coord_event 18, 53, 0x03, 0x405A, 0x0007, RustboroCity_EventScript_RivalTrigger6
 	@ CoordEvent 20
-	semantic_coord_event 19, 53, 0x03, 0x405A, 0x0007, EventScript_JP_081DEFEC
+	semantic_coord_event 19, 53, 0x03, 0x405A, 0x0007, RustboroCity_EventScript_RivalTrigger7
 RustboroCity_BgEvents: @ 0x084FF21C
 	@ BgEvent 0
-	semantic_bg_script_event 23, 19, 0x00, 0x00, EventScript_JP_081DE92E
+	semantic_bg_script_event 23, 19, 0x00, 0x00, RustboroCity_EventScript_GymSign
 	@ BgEvent 1
-	semantic_bg_script_event 25, 35, 0x00, 0x00, EventScript_JP_081DE949
+	semantic_bg_script_event 25, 35, 0x00, 0x00, RustboroCity_EventScript_TrainersSchoolSign
 	@ BgEvent 2
 	semantic_bg_script_event 17, 45, 0x00, 0x01, Common_EventScript_ShowPokemartSign
 	@ BgEvent 3
 	semantic_bg_script_event 18, 38, 0x00, 0x01, Common_EventScript_ShowPokemonCenterSign
 	@ BgEvent 4
-	semantic_bg_script_event 19, 49, 0x00, 0x00, EventScript_JP_081DE940
+	semantic_bg_script_event 19, 49, 0x00, 0x00, RustboroCity_EventScript_CitySign
 	@ BgEvent 5
 	semantic_bg_script_event 18, 45, 0x00, 0x01, Common_EventScript_ShowPokemartSign
 	@ BgEvent 6
 	semantic_bg_script_event 17, 38, 0x00, 0x01, Common_EventScript_ShowPokemonCenterSign
 	@ BgEvent 7
-	semantic_bg_script_event 17, 20, 0x00, 0x00, EventScript_JP_081DE925
+	semantic_bg_script_event 17, 20, 0x00, 0x00, RustboroCity_EventScript_DevonCorpSign
 	@ BgEvent 8
-	semantic_bg_script_event 30, 8, 0x00, 0x00, EventScript_JP_081DE91C
+	semantic_bg_script_event 30, 8, 0x00, 0x00, RustboroCity_EventScript_TunnelSign
 	@ BgEvent 9
-	semantic_bg_script_event 12, 38, 0x03, 0x00, EventScript_JP_081DE952
+	semantic_bg_script_event 12, 38, 0x03, 0x00, RustboroCity_EventScript_CuttersHouseSign
 RustboroCity_MapEvents: @ 0x084FF294
 	@ struct MapEvents
 	semantic_map_events 16, 12, 21, 10, RustboroCity_ObjectEvents, RustboroCity_WarpEvents, RustboroCity_CoordEvents, RustboroCity_BgEvents

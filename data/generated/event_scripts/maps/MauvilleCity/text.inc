@@ -314,42 +314,42 @@ MauvilleCity_Text_BeenCheckingOutTV: @ 0x081DE6DE
 gMapScriptDispatch_RustboroCity_OnTransition_OnFrame: @ 0x081DE6F6
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_081DE701
+	.4byte RustboroCity_OnTransition
 	.byte 0x02
 	.4byte gMapScriptConditionTable_RustboroCity_OnFrame
 	.byte 0
-EventScript_JP_081DE701: @ 0x081DE701
+RustboroCity_OnTransition: @ 0x081DE701
 	setflag 0x0879
 	call 0x08242F63
 	compare_var_to_value 0x405A, 0x0006
-	call_if 0x01, EventScript_JP_081DE740
+	call_if 0x01, RustboroCity_EventScript_HideMapNamePopup
 	getplayerxy 0x4000, 0x4001
 	compare_var_to_value 0x405A, 0x0006
-	goto_if 0x01, EventScript_JP_081DE725
+	goto_if 0x01, RustboroCity_EventScript_PositionScientistForExit
 	end
-EventScript_JP_081DE725: @ 0x081DE725
+RustboroCity_EventScript_PositionScientistForExit: @ 0x081DE725
 	compare_var_to_value 0x4000, 0x000B
-	goto_if 0x01, EventScript_JP_081DE738
+	goto_if 0x01, RustboroCity_EventScript_PositionScientistLeftExit
 	setobjectxyperm 0x000F, 0x000C, 0x000F
 	end
-EventScript_JP_081DE738: @ 0x081DE738
+RustboroCity_EventScript_PositionScientistLeftExit: @ 0x081DE738
 	setobjectxyperm 0x000F, 0x000B, 0x000F
 	end
-EventScript_JP_081DE740: @ 0x081DE740
+RustboroCity_EventScript_HideMapNamePopup: @ 0x081DE740
 	setflag 0x4000
 	return
 gMapScriptConditionTable_RustboroCity_OnFrame: @ 0x081DE744
 	@ conditional map script table
 	.2byte 0x405A, 0x0006
-	.4byte EventScript_JP_081DE74E
+	.4byte RustboroCity_EventScript_ScientistAddMatchCall
 	.2byte 0
-EventScript_JP_081DE74E: @ 0x081DE74E
+RustboroCity_EventScript_ScientistAddMatchCall: @ 0x081DE74E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	setvar 0x4063, 0x0001
 	@ event command: applymovement
-	applymovement 0x00FF, MauvilleCity_Movement_WalkDown_1
+	applymovement 0x00FF, RustboroCity_Movement_PlayerWalkDown
 	@ event command: waitmovement
 	waitmovement 0x0000
 	playse 0x0009
@@ -357,7 +357,7 @@ EventScript_JP_081DE74E: @ 0x081DE74E
 	@ event command: addobject
 	addobject 0x000F
 	@ event command: applymovement
-	applymovement 0x000F, MauvilleCity_Movement_WalkDown_Delay16
+	applymovement 0x000F, RustboroCity_Movement_ScientistApproachPlayer
 	@ event command: waitmovement
 	waitmovement 0x0000
 	playse 0x0015
@@ -374,7 +374,7 @@ EventScript_JP_081DE74E: @ 0x081DE74E
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x000F, MauvilleCity_Movement_WalkInPlaceDown
+	applymovement 0x000F, RustboroCity_Movement_ScientistWalkInPlaceDown
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, RustboroCity_Text_DevelopedNewPokenavFeature
@@ -401,14 +401,14 @@ EventScript_JP_081DE74E: @ 0x081DE74E
 	callstd 0x04
 	closemessage
 	delay 0x0014
-	goto EventScript_JP_081DE7F6
-EventScript_JP_081DE7E5: @ 0x081DE7E5
+	goto RustboroCity_EventScript_MatchCallTutorial
+RustboroCity_EventScript_PleaseSelectPokenav: @ 0x081DE7E5
 	loadword 0x00, RustboroCity_Text_PleaseSelectPokenav
 	callstd 0x04
 	closemessage
 	delay 0x000A
-	goto EventScript_JP_081DE7F6
-EventScript_JP_081DE7F6: @ 0x081DE7F6
+	goto RustboroCity_EventScript_MatchCallTutorial
+RustboroCity_EventScript_MatchCallTutorial: @ 0x081DE7F6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setflag 0x0130
@@ -417,21 +417,21 @@ EventScript_JP_081DE7F6: @ 0x081DE7F6
 	waitstate
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081DE7E5
+	goto_if 0x01, RustboroCity_EventScript_PleaseSelectPokenav
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081DE7E5
+	goto_if 0x01, RustboroCity_EventScript_PleaseSelectPokenav
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081DE7E5
+	goto_if 0x01, RustboroCity_EventScript_PleaseSelectPokenav
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScript_JP_081DE7E5
+	goto_if 0x01, RustboroCity_EventScript_PleaseSelectPokenav
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScript_JP_081DE7E5
+	goto_if 0x01, RustboroCity_EventScript_PleaseSelectPokenav
 	compare_var_to_value 0x8000, 0x0006
-	goto_if 0x01, EventScript_JP_081DE7E5
+	goto_if 0x01, RustboroCity_EventScript_PleaseSelectPokenav
 	compare_var_to_value 0x8000, 0x0007
-	goto_if 0x01, EventScript_JP_081DE7E5
+	goto_if 0x01, RustboroCity_EventScript_PleaseSelectPokenav
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081DE7E5
+	goto_if 0x01, RustboroCity_EventScript_PleaseSelectPokenav
 	@ event command: special
 	special OpenPokenavForTutorial
 	waitstate
@@ -440,7 +440,7 @@ EventScript_JP_081DE7F6: @ 0x081DE7F6
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x000F, MauvilleCity_Movement_WalkUp
+	applymovement 0x000F, RustboroCity_Movement_ScientistLeave
 	@ event command: waitmovement
 	waitmovement 0x0000
 	playse 0x0009
@@ -451,131 +451,131 @@ EventScript_JP_081DE7F6: @ 0x081DE7F6
 	clearflag 0x4000
 	releaseall
 	end
-MauvilleCity_Movement_WalkInPlaceDown: @ 0x081DE887
+RustboroCity_Movement_ScientistWalkInPlaceDown: @ 0x081DE887
 	@ object movement sequence
 	walk_in_place_down
 	step_end
-MauvilleCity_Movement_WalkDown_1: @ 0x081DE889
+RustboroCity_Movement_PlayerWalkDown: @ 0x081DE889
 	@ object movement sequence
 	walk_down
 	step_end
-MauvilleCity_Movement_WalkDown_Delay16: @ 0x081DE88B
+RustboroCity_Movement_ScientistApproachPlayer: @ 0x081DE88B
 	@ ANALYSIS: SEMANTIC_NUMERIC_MOVEMENT
 	@ Object-movement command bytecode/sequence; numeric bytes are movement commands and terminators.
 	@ object movement sequence
 	walk_down
 	delay_16
 	step_end
-	.globl MauvilleCity_Movement_Delay16_WalkLeft_WalkDownX2_WalkRight_WalkInPlaceFastestUp_Delay16
-MauvilleCity_Movement_Delay16_WalkLeft_WalkDownX2_WalkRight_WalkInPlaceFastestUp_Delay16: @ 0x081DE88E
+	.globl RustboroCity_Movement_ScientistWalkAroundPlayer
+RustboroCity_Movement_ScientistWalkAroundPlayer: @ 0x081DE88E
 	.byte 0x14, 0x0A, 0x08, 0x08, 0x0B, 0x26, 0x14, 0xFE
-MauvilleCity_Movement_WalkUp: @ 0x081DE896
+RustboroCity_Movement_ScientistLeave: @ 0x081DE896
 	@ object movement sequence
 	walk_up
 	step_end
-.globl EventScript_JP_081DE898
-EventScript_JP_081DE898: @ 0x081DE898
+.globl RustboroCity_EventScript_FatMan
+RustboroCity_EventScript_FatMan: @ 0x081DE898
 	lock
 	faceplayer
 	checkflag 0x008E
-	goto_if 0x01, EventScript_JP_081DE8AD
+	goto_if 0x01, RustboroCity_EventScript_FatManSawGrunt
 	loadword 0x00, RustboroCity_Text_WeShortenItToDevon
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DE8AD: @ 0x081DE8AD
+RustboroCity_EventScript_FatManSawGrunt: @ 0x081DE8AD
 	loadword 0x00, RustboroCity_Text_SneakyLookingManWentAroundCorner
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081DE8B7
-EventScript_JP_081DE8B7: @ 0x081DE8B7
+.globl RustboroCity_EventScript_DevonEmployee2
+RustboroCity_EventScript_DevonEmployee2: @ 0x081DE8B7
 	lock
 	faceplayer
 	loadword 0x00, RustboroCity_Text_YoureNewAroundHere
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081DE8C3
-EventScript_JP_081DE8C3: @ 0x081DE8C3
+.globl RustboroCity_EventScript_Woman
+RustboroCity_EventScript_Woman: @ 0x081DE8C3
 	loadword 0x00, RustboroCity_Text_GymLeaderIsntEasyWithFire
 	callstd 0x02
 	end
-.globl EventScript_JP_081DE8CC
-EventScript_JP_081DE8CC: @ 0x081DE8CC
+.globl RustboroCity_EventScript_Man1
+RustboroCity_EventScript_Man1: @ 0x081DE8CC
 	lock
 	faceplayer
 	checkflag 0x0867
-	goto_if 0x01, EventScript_JP_081DE8E1
+	goto_if 0x01, RustboroCity_EventScript_Man1HaveBadge
 	loadword 0x00, RustboroCity_Text_HaveYouChallengedGym
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DE8E1: @ 0x081DE8E1
+RustboroCity_EventScript_Man1HaveBadge: @ 0x081DE8E1
 	loadword 0x00, RustboroCity_Text_HeyThatsRustborosGymBadge
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081DE8EB
-EventScript_JP_081DE8EB: @ 0x081DE8EB
+.globl RustboroCity_EventScript_Boy2
+RustboroCity_EventScript_Boy2: @ 0x081DE8EB
 	lock
 	faceplayer
 	checkflag 0x00BC
-	goto_if 0x01, EventScript_JP_081DE900
+	goto_if 0x01, RustboroCity_EventScript_Boy2BrineyLeftTunnel
 	loadword 0x00, RustboroCity_Text_MrBrineyWalksInTheTunnel
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DE900: @ 0x081DE900
+RustboroCity_EventScript_Boy2BrineyLeftTunnel: @ 0x081DE900
 	loadword 0x00, RustboroCity_Text_MrBrineyLovesPeeko
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081DE90A
-EventScript_JP_081DE90A: @ 0x081DE90A
+.globl RustboroCity_EventScript_Twin
+RustboroCity_EventScript_Twin: @ 0x081DE90A
 	loadword 0x00, RustboroCity_Text_WowYouHavePokemon
 	callstd 0x02
 	end
-.globl EventScript_JP_081DE913
-EventScript_JP_081DE913: @ 0x081DE913
+.globl RustboroCity_EventScript_NinjaBoy
+RustboroCity_EventScript_NinjaBoy: @ 0x081DE913
 	loadword 0x00, RustboroCity_Text_CatchRarePokemonIfIGoToSchool
 	callstd 0x03
 	end
-.globl EventScript_JP_081DE91C
-EventScript_JP_081DE91C: @ 0x081DE91C
+.globl RustboroCity_EventScript_TunnelSign
+RustboroCity_EventScript_TunnelSign: @ 0x081DE91C
 	loadword 0x00, RustboroCity_Text_TunnelNearingCompletion
 	callstd 0x03
 	end
-.globl EventScript_JP_081DE925
-EventScript_JP_081DE925: @ 0x081DE925
+.globl RustboroCity_EventScript_DevonCorpSign
+RustboroCity_EventScript_DevonCorpSign: @ 0x081DE925
 	loadword 0x00, RustboroCity_Text_DevonCorpSign
 	callstd 0x03
 	end
-.globl EventScript_JP_081DE92E
-EventScript_JP_081DE92E: @ 0x081DE92E
+.globl RustboroCity_EventScript_GymSign
+RustboroCity_EventScript_GymSign: @ 0x081DE92E
 	loadword 0x00, RustboroCity_Text_GymSign
 	callstd 0x03
 	end
 	.byte 0x0F, 0x00
 	.4byte RustboroCity_Text_DevonCorpBranchOfficeSign
 	.byte 0x09, 0x03, 0x02
-.globl EventScript_JP_081DE940
-EventScript_JP_081DE940: @ 0x081DE940
+.globl RustboroCity_EventScript_CitySign
+RustboroCity_EventScript_CitySign: @ 0x081DE940
 	loadword 0x00, RustboroCity_Text_CitySign
 	callstd 0x03
 	end
-.globl EventScript_JP_081DE949
-EventScript_JP_081DE949: @ 0x081DE949
+.globl RustboroCity_EventScript_TrainersSchoolSign
+RustboroCity_EventScript_TrainersSchoolSign: @ 0x081DE949
 	loadword 0x00, RustboroCity_Text_TrainersSchoolSign
 	callstd 0x03
 	end
-.globl EventScript_JP_081DE952
-EventScript_JP_081DE952: @ 0x081DE952
+.globl RustboroCity_EventScript_CuttersHouseSign
+RustboroCity_EventScript_CuttersHouseSign: @ 0x081DE952
 	loadword 0x00, RustboroCity_Text_CuttersHouse
 	callstd 0x03
 	end
-.globl EventScript_JP_081DE95B
-EventScript_JP_081DE95B: @ 0x081DE95B
+.globl RustboroCity_EventScript_LittleBoy
+RustboroCity_EventScript_LittleBoy: @ 0x081DE95B
 	lock
 	faceplayer
 	loadword 0x00, RustboroCity_Text_PokemonCanChangeLookFromExp
@@ -586,8 +586,8 @@ EventScript_JP_081DE95B: @ 0x081DE95B
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_081DE971
-EventScript_JP_081DE971: @ 0x081DE971
+.globl RustboroCity_EventScript_LittleGirl
+RustboroCity_EventScript_LittleGirl: @ 0x081DE971
 	lock
 	faceplayer
 	loadword 0x00, RustboroCity_Text_PokemonChangeShape
@@ -598,57 +598,57 @@ EventScript_JP_081DE971: @ 0x081DE971
 	waitmovement 0x0000
 	release
 	end
-.globl EventScript_JP_081DE987
-EventScript_JP_081DE987: @ 0x081DE987
+.globl RustboroCity_EventScript_Man2
+RustboroCity_EventScript_Man2: @ 0x081DE987
 	lock
 	faceplayer
 	loadword 0x00, RustboroCity_Text_TradePokemonGrowFast
 	callstd 0x04
 	release
 	end
-.globl EventScript_JP_081DE993
-EventScript_JP_081DE993: @ 0x081DE993
+.globl RustboroCity_EventScript_StolenGoodsTrigger0
+RustboroCity_EventScript_StolenGoodsTrigger0: @ 0x081DE993
 	lockall
 	setobjectxyperm 0x0009, 0x000E, 0x0015
 	setobjectmovementtype 0x0009, 0x0A
 	setvar 0x8004, 0x0000
-	goto EventScript_JP_081DEA06
+	goto RustboroCity_EventScript_StolenGoodsScene
 	.byte 0x02
-.globl EventScript_JP_081DE9AA
-EventScript_JP_081DE9AA: @ 0x081DE9AA
+.globl RustboroCity_EventScript_StolenGoodsTrigger1
+RustboroCity_EventScript_StolenGoodsTrigger1: @ 0x081DE9AA
 	lockall
 	setobjectxyperm 0x0009, 0x000E, 0x0015
 	setobjectmovementtype 0x0009, 0x0A
 	setvar 0x8004, 0x0001
-	goto EventScript_JP_081DEA06
+	goto RustboroCity_EventScript_StolenGoodsScene
 	.byte 0x02
-.globl EventScript_JP_081DE9C1
-EventScript_JP_081DE9C1: @ 0x081DE9C1
+.globl RustboroCity_EventScript_StolenGoodsTrigger2
+RustboroCity_EventScript_StolenGoodsTrigger2: @ 0x081DE9C1
 	lockall
 	setobjectxyperm 0x0009, 0x000E, 0x0015
 	setobjectmovementtype 0x0009, 0x0A
 	setvar 0x8004, 0x0002
-	goto EventScript_JP_081DEA06
+	goto RustboroCity_EventScript_StolenGoodsScene
 	.byte 0x02
-.globl EventScript_JP_081DE9D8
-EventScript_JP_081DE9D8: @ 0x081DE9D8
+.globl RustboroCity_EventScript_StolenGoodsTrigger3
+RustboroCity_EventScript_StolenGoodsTrigger3: @ 0x081DE9D8
 	lockall
 	setobjectxyperm 0x0009, 0x000E, 0x0015
 	setobjectmovementtype 0x0009, 0x0A
 	setvar 0x8004, 0x0003
-	goto EventScript_JP_081DEA06
+	goto RustboroCity_EventScript_StolenGoodsScene
 	.byte 0x02
-.globl EventScript_JP_081DE9EF
-EventScript_JP_081DE9EF: @ 0x081DE9EF
+.globl RustboroCity_EventScript_StolenGoodsTrigger4
+RustboroCity_EventScript_StolenGoodsTrigger4: @ 0x081DE9EF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	setobjectxyperm 0x0009, 0x000E, 0x0015
 	setobjectmovementtype 0x0009, 0x0A
 	setvar 0x8004, 0x0004
-	goto EventScript_JP_081DEA06
+	goto RustboroCity_EventScript_StolenGoodsScene
 	.byte 0x02
-EventScript_JP_081DEA06: @ 0x081DEA06
+RustboroCity_EventScript_StolenGoodsScene: @ 0x081DEA06
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, RustboroCity_Text_OutOfTheWay
@@ -660,20 +660,20 @@ EventScript_JP_081DEA06: @ 0x081DEA06
 	@ event command: addobject
 	addobject 0x0009
 	@ event command: applymovement
-	applymovement 0x000A, MauvilleCity_Movement_WalkFastestRightX2_WalkFastRightX5_WalkFastUpX9
+	applymovement 0x000A, RustboroCity_Movement_GruntEscape
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: removeobject
 	removeobject 0x000A
 	@ event command: applymovement
-	applymovement 0x0009, MauvilleCity_Movement_WalkRightX6_WalkInPlaceFastestUp
+	applymovement 0x0009, RustboroCity_Movement_EmployeeChaseGrunt1
 	@ event command: waitmovement
 	waitmovement 0x0000
 	loadword 0x00, RustboroCity_Text_WaitDontTakeMyGoods
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
-	applymovement 0x0009, MauvilleCity_Movement_WalkUpX7
+	applymovement 0x0009, RustboroCity_Movement_EmployeeChaseGrunt2
 	@ event command: waitmovement
 	waitmovement 0x0000
 	fadedefaultbgm
@@ -699,7 +699,7 @@ EventScript_JP_081DEA06: @ 0x081DEA06
 	.byte 0x00, 0x0E, 0xEB, 0x1D, 0x08, 0x51, 0x00, 0x00, 0x4F, 0xFF, 0x00, 0x29, 0x36, 0x24, 0x08, 0x51
 	.byte 0x00, 0x00, 0x03, 0x30, 0x30, 0x18, 0x18, 0x18, 0x18, 0x16, 0x16, 0x16, 0x16, 0x16, 0x16, 0x16
 	.byte 0x16, 0x16, 0x16, 0x16, 0xFE
-MauvilleCity_Movement_WalkFastestRightX2_WalkFastRightX5_WalkFastUpX9: @ 0x081DEAD9
+RustboroCity_Movement_GruntEscape: @ 0x081DEAD9
 	@ object movement sequence
 	walk_fastest_right
 	walk_fastest_right
@@ -718,7 +718,7 @@ MauvilleCity_Movement_WalkFastestRightX2_WalkFastRightX5_WalkFastUpX9: @ 0x081DE
 	walk_fast_up
 	walk_fast_up
 	step_end
-MauvilleCity_Movement_WalkRightX6_WalkInPlaceFastestUp: @ 0x081DEAEA
+RustboroCity_Movement_EmployeeChaseGrunt1: @ 0x081DEAEA
 	@ object movement sequence
 	walk_right
 	walk_right
@@ -728,7 +728,7 @@ MauvilleCity_Movement_WalkRightX6_WalkInPlaceFastestUp: @ 0x081DEAEA
 	walk_right
 	walk_in_place_fastest_up
 	step_end
-MauvilleCity_Movement_WalkUpX7: @ 0x081DEAF2
+RustboroCity_Movement_EmployeeChaseGrunt2: @ 0x081DEAF2
 	@ object movement sequence
 	walk_up
 	walk_up
@@ -738,72 +738,72 @@ MauvilleCity_Movement_WalkUpX7: @ 0x081DEAF2
 	walk_up
 	walk_up
 	step_end
-	.globl MauvilleCity_Movement_WalkDown_WalkRightX2
-MauvilleCity_Movement_WalkDown_WalkRightX2: @ 0x081DEAFA
+	.globl RustboroCity_Movement_EmployeeApproachUp
+RustboroCity_Movement_EmployeeApproachUp: @ 0x081DEAFA
 	.byte 0x08, 0x0B, 0x0B, 0xFE
-	.globl MauvilleCity_Movement_WalkDownX2_WalkRightX2
-MauvilleCity_Movement_WalkDownX2_WalkRightX2: @ 0x081DEAFE
+	.globl RustboroCity_Movement_EmployeeApproachLeft
+RustboroCity_Movement_EmployeeApproachLeft: @ 0x081DEAFE
 	.byte 0x08, 0x08, 0x0B, 0x0B, 0xFE
-	.globl MauvilleCity_Movement_WalkDownX2_WalkRightX2_1
-MauvilleCity_Movement_WalkDownX2_WalkRightX2_1: @ 0x081DEB03
+	.globl RustboroCity_Movement_EmployeeApproachRight
+RustboroCity_Movement_EmployeeApproachRight: @ 0x081DEB03
 	.byte 0x08, 0x08, 0x0B, 0x0B, 0xFE
-	.globl MauvilleCity_Movement_WalkDownX3_WalkRightX2
-MauvilleCity_Movement_WalkDownX3_WalkRightX2: @ 0x081DEB08
+	.globl RustboroCity_Movement_EmployeeApproachDown
+RustboroCity_Movement_EmployeeApproachDown: @ 0x081DEB08
 	.byte 0x08, 0x08
 	.byte 0x08, 0x0B, 0x0B, 0xFE
-	.globl MauvilleCity_Movement_WalkDownX3_WalkRightX3_WalkInPlaceFastestDown
-MauvilleCity_Movement_WalkDownX3_WalkRightX3_WalkInPlaceFastestDown: @ 0x081DEB0E
+	.globl RustboroCity_Movement_EmployeeApproachPlayerFar
+RustboroCity_Movement_EmployeeApproachPlayerFar: @ 0x081DEB0E
 	.byte 0x08, 0x08, 0x08, 0x0B, 0x0B, 0x0B, 0x25, 0xFE
-.globl EventScript_JP_081DEB16
-EventScript_JP_081DEB16: @ 0x081DEB16
+.globl RustboroCity_EventScript_DevonEmployee1
+RustboroCity_EventScript_DevonEmployee1: @ 0x081DEB16
 	lock
 	faceplayer
 	checkflag 0x008F
-	goto_if 0x01, EventScript_JP_081DEB2B
+	goto_if 0x01, RustboroCity_EventScript_ReturnGoodsSpokeToEmployee
 	loadword 0x00, RustboroCity_Text_ShadyCharacterTookOffTowardsTunnel
 	callstd 0x04
 	release
 	end
-EventScript_JP_081DEB2B: @ 0x081DEB2B
+RustboroCity_EventScript_ReturnGoodsSpokeToEmployee: @ 0x081DEB2B
 	waitse
 	setvar 0x4001, 0x0004
-	goto EventScript_JP_081DEC94
+	goto RustboroCity_EventScript_ReturnGoods
 	.byte 0x02
-.globl EventScript_JP_081DEB37
-EventScript_JP_081DEB37: @ 0x081DEB37
+.globl RustboroCity_EventScript_HelpGetGoodsTrigger0
+RustboroCity_EventScript_HelpGetGoodsTrigger0: @ 0x081DEB37
 	lockall
 	setvar 0x4001, 0x0000
-	goto EventScript_JP_081DEB67
+	goto RustboroCity_EventScript_EmployeeAskToGetGoods
 	.byte 0x02
-.globl EventScript_JP_081DEB43
-EventScript_JP_081DEB43: @ 0x081DEB43
+.globl RustboroCity_EventScript_HelpGetGoodsTrigger1
+RustboroCity_EventScript_HelpGetGoodsTrigger1: @ 0x081DEB43
 	lockall
 	setvar 0x4001, 0x0001
-	goto EventScript_JP_081DEB67
+	goto RustboroCity_EventScript_EmployeeAskToGetGoods
 	.byte 0x02
-.globl EventScript_JP_081DEB4F
-EventScript_JP_081DEB4F: @ 0x081DEB4F
+.globl RustboroCity_EventScript_HelpGetGoodsTrigger2
+RustboroCity_EventScript_HelpGetGoodsTrigger2: @ 0x081DEB4F
 	lockall
 	setvar 0x4001, 0x0002
-	goto EventScript_JP_081DEB67
+	goto RustboroCity_EventScript_EmployeeAskToGetGoods
 	.byte 0x02
-.globl EventScript_JP_081DEB5B
-EventScript_JP_081DEB5B: @ 0x081DEB5B
+.globl RustboroCity_EventScript_HelpGetGoodsTrigger3
+RustboroCity_EventScript_HelpGetGoodsTrigger3: @ 0x081DEB5B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	setvar 0x4001, 0x0003
-	goto EventScript_JP_081DEB67
+	goto RustboroCity_EventScript_EmployeeAskToGetGoods
 	.byte 0x02
-EventScript_JP_081DEB67: @ 0x081DEB67
+RustboroCity_EventScript_EmployeeAskToGetGoods: @ 0x081DEB67
 	compare_var_to_value 0x4001, 0x0000
-	call_if 0x01, EventScript_JP_081DEBA8
+	call_if 0x01, RustboroCity_EventScript_EmployeeFacePlayerUp1
 	compare_var_to_value 0x4001, 0x0001
-	call_if 0x01, EventScript_JP_081DEBD4
+	call_if 0x01, RustboroCity_EventScript_EmployeeFacePlayerLeft1
 	compare_var_to_value 0x4001, 0x0002
-	call_if 0x01, EventScript_JP_081DEC00
+	call_if 0x01, RustboroCity_EventScript_EmployeeFacePlayerDown1
 	compare_var_to_value 0x4001, 0x0003
-	call_if 0x01, EventScript_JP_081DEC2C
+	call_if 0x01, RustboroCity_EventScript_EmployeeApproachPlayerDown1
 	setflag 0x009F
 	setvar 0x405A, 0x0003
 	moveobjectoffscreen 0x0009
@@ -811,7 +811,7 @@ EventScript_JP_081DEB67: @ 0x081DEB67
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081DEBA8: @ 0x081DEBA8
+RustboroCity_EventScript_EmployeeFacePlayerUp1: @ 0x081DEBA8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -832,7 +832,7 @@ EventScript_JP_081DEBA8: @ 0x081DEBA8
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081DEBD4: @ 0x081DEBD4
+RustboroCity_EventScript_EmployeeFacePlayerLeft1: @ 0x081DEBD4
 	@ event command: applymovement
 	applymovement 0x0009, PetalburgCity_Ext_WallyFaceLeft
 	@ event command: waitmovement
@@ -851,7 +851,7 @@ EventScript_JP_081DEBD4: @ 0x081DEBD4
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081DEC00: @ 0x081DEC00
+RustboroCity_EventScript_EmployeeFacePlayerDown1: @ 0x081DEC00
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -872,7 +872,7 @@ EventScript_JP_081DEC00: @ 0x081DEC00
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081DEC2C: @ 0x081DEC2C
+RustboroCity_EventScript_EmployeeApproachPlayerDown1: @ 0x081DEC2C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -889,7 +889,7 @@ EventScript_JP_081DEC2C: @ 0x081DEC2C
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x0009, MauvilleCity_Movement_WalkDown_2
+	applymovement 0x0009, RustboroCity_Movement_EmployeeApproachPlayerDown
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -897,56 +897,56 @@ EventScript_JP_081DEC2C: @ 0x081DEC2C
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-MauvilleCity_Movement_WalkDown_2: @ 0x081DEC62
+RustboroCity_Movement_EmployeeApproachPlayerDown: @ 0x081DEC62
 	@ object movement sequence
 	walk_down
 	step_end
-.globl EventScript_JP_081DEC64
-EventScript_JP_081DEC64: @ 0x081DEC64
+.globl RustboroCity_EventScript_ReturnGoodsTrigger0
+RustboroCity_EventScript_ReturnGoodsTrigger0: @ 0x081DEC64
 	lockall
 	setvar 0x4001, 0x0000
-	goto EventScript_JP_081DEC94
+	goto RustboroCity_EventScript_ReturnGoods
 	.byte 0x02
-.globl EventScript_JP_081DEC70
-EventScript_JP_081DEC70: @ 0x081DEC70
+.globl RustboroCity_EventScript_ReturnGoodsTrigger1
+RustboroCity_EventScript_ReturnGoodsTrigger1: @ 0x081DEC70
 	lockall
 	setvar 0x4001, 0x0001
-	goto EventScript_JP_081DEC94
+	goto RustboroCity_EventScript_ReturnGoods
 	.byte 0x02
-.globl EventScript_JP_081DEC7C
-EventScript_JP_081DEC7C: @ 0x081DEC7C
+.globl RustboroCity_EventScript_ReturnGoodsTrigger2
+RustboroCity_EventScript_ReturnGoodsTrigger2: @ 0x081DEC7C
 	lockall
 	setvar 0x4001, 0x0002
-	goto EventScript_JP_081DEC94
+	goto RustboroCity_EventScript_ReturnGoods
 	.byte 0x02
-.globl EventScript_JP_081DEC88
-EventScript_JP_081DEC88: @ 0x081DEC88
+.globl RustboroCity_EventScript_ReturnGoodsTrigger3
+RustboroCity_EventScript_ReturnGoodsTrigger3: @ 0x081DEC88
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	setvar 0x4001, 0x0003
-	goto EventScript_JP_081DEC94
+	goto RustboroCity_EventScript_ReturnGoods
 	.byte 0x02
-EventScript_JP_081DEC94: @ 0x081DEC94
+RustboroCity_EventScript_ReturnGoods: @ 0x081DEC94
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	compare_var_to_value 0x4001, 0x0000
-	call_if 0x01, EventScript_JP_081DED15
+	call_if 0x01, RustboroCity_EventScript_EmployeeFacePlayerUp2
 	compare_var_to_value 0x4001, 0x0001
-	call_if 0x01, EventScript_JP_081DED41
+	call_if 0x01, RustboroCity_EventScript_EmployeeFacePlayerLeft2
 	compare_var_to_value 0x4001, 0x0002
-	call_if 0x01, EventScript_JP_081DED6D
+	call_if 0x01, RustboroCity_EventScript_EmployeeFacePlayerDown2
 	compare_var_to_value 0x4001, 0x0003
-	call_if 0x01, EventScript_JP_081DED99
+	call_if 0x01, RustboroCity_EventScript_EmployeeApproachPlayerDown2
 	compare_var_to_value 0x4001, 0x0004
-	call_if 0x01, EventScript_JP_081DEDCF
+	call_if 0x01, RustboroCity_EventScript_EmployeeFacePlayerRight
 	loadword 0x00, RustboroCity_Text_YouGotItThankYou
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0003
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_081DED0C
+	call_if 0x01, RustboroCity_EventScript_BagFull
 	loadword 0x00, RustboroCity_Text_PleaseComeWithMe
 	callstd 0x04
 	closemessage
@@ -957,11 +957,11 @@ EventScript_JP_081DEC94: @ 0x081DEC94
 	@ event command: warp
 	warp MAP_ID_RUSTBORO_CITY_DEVON_CORP_3F, 0xFF, 0x0002, 0x0002
 	.byte 0x27, 0x6B, 0x02
-EventScript_JP_081DED0C: @ 0x081DED0C
+RustboroCity_EventScript_BagFull: @ 0x081DED0C
 	loadword 0x00, PetalburgWoods_Text_YoureLoadedWithItems_Copy_RustboroCity
 	callstd 0x04
 	return
-EventScript_JP_081DED15: @ 0x081DED15
+RustboroCity_EventScript_EmployeeFacePlayerUp2: @ 0x081DED15
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -982,7 +982,7 @@ EventScript_JP_081DED15: @ 0x081DED15
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081DED41: @ 0x081DED41
+RustboroCity_EventScript_EmployeeFacePlayerLeft2: @ 0x081DED41
 	@ event command: applymovement
 	applymovement 0x0009, PetalburgCity_Ext_WalkInPlaceFasterRight
 	@ event command: waitmovement
@@ -1001,7 +1001,7 @@ EventScript_JP_081DED41: @ 0x081DED41
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081DED6D: @ 0x081DED6D
+RustboroCity_EventScript_EmployeeFacePlayerDown2: @ 0x081DED6D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -1022,7 +1022,7 @@ EventScript_JP_081DED6D: @ 0x081DED6D
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081DED99: @ 0x081DED99
+RustboroCity_EventScript_EmployeeApproachPlayerDown2: @ 0x081DED99
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -1039,7 +1039,7 @@ EventScript_JP_081DED99: @ 0x081DED99
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x0009, MauvilleCity_Movement_WalkDown_2
+	applymovement 0x0009, RustboroCity_Movement_EmployeeApproachPlayerDown
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
@@ -1047,7 +1047,7 @@ EventScript_JP_081DED99: @ 0x081DED99
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_081DEDCF: @ 0x081DEDCF
+RustboroCity_EventScript_EmployeeFacePlayerRight: @ 0x081DEDCF
 	@ event command: applymovement
 	applymovement 0x0009, PetalburgCity_Ext_WallyFaceLeft
 	@ event command: waitmovement
@@ -1062,35 +1062,35 @@ EventScript_JP_081DEDCF: @ 0x081DEDCF
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-.globl EventScript_JP_081DEDF1
-EventScript_JP_081DEDF1: @ 0x081DEDF1
+.globl RustboroCity_EventScript_Rival
+RustboroCity_EventScript_Rival: @ 0x081DEDF1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
 	checkflag 0x0120
-	call_if 0x00, EventScript_JP_081DEE0A
+	call_if 0x00, RustboroCity_EventScript_PlayRivalMusic
 	@ event command: applymovement
 	applymovement 0x000E, PetalburgCity_Ext_FacePlayer
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081DF02C
-EventScript_JP_081DEE0A: @ 0x081DEE0A
+	goto RustboroCity_EventScript_RivalEncounter
+RustboroCity_EventScript_PlayRivalMusic: @ 0x081DEE0A
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081DEE22
+	goto_if 0x01, RustboroCity_EventScript_PlayMayMusic
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081DEE27
+	goto_if 0x01, RustboroCity_EventScript_PlayBrendanMusic
 	return
-EventScript_JP_081DEE22: @ 0x081DEE22
+RustboroCity_EventScript_PlayMayMusic: @ 0x081DEE22
 	playbgm 0x019F, 0x01
 	return
-EventScript_JP_081DEE27: @ 0x081DEE27
+RustboroCity_EventScript_PlayBrendanMusic: @ 0x081DEE27
 	playbgm 0x01A5, 0x01
 	return
-.globl EventScript_JP_081DEE2C
-EventScript_JP_081DEE2C: @ 0x081DEE2C
+.globl RustboroCity_EventScript_RivalTrigger0
+RustboroCity_EventScript_RivalTrigger0: @ 0x081DEE2C
 	lockall
-	call EventScript_JP_081DEE0A
+	call RustboroCity_EventScript_PlayRivalMusic
 	@ event command: applymovement
 	applymovement 0x000E, PetalburgCity_Ext_WalkInPlaceFasterDown
 	@ event command: waitmovement
@@ -1105,18 +1105,18 @@ EventScript_JP_081DEE2C: @ 0x081DEE2C
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x000E, MauvilleCity_Movement_WalkDown_WalkLeftX4_WalkDown
+	applymovement 0x000E, RustboroCity_Movement_RivalApproachPlayer0
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterUp
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081DF02C
-.globl EventScript_JP_081DEE6C
-EventScript_JP_081DEE6C: @ 0x081DEE6C
+	goto RustboroCity_EventScript_RivalEncounter
+.globl RustboroCity_EventScript_RivalTrigger1
+RustboroCity_EventScript_RivalTrigger1: @ 0x081DEE6C
 	lockall
-	call EventScript_JP_081DEE0A
+	call RustboroCity_EventScript_PlayRivalMusic
 	@ event command: applymovement
 	applymovement 0x000E, PetalburgCity_Ext_WalkInPlaceFasterDown
 	@ event command: waitmovement
@@ -1131,18 +1131,18 @@ EventScript_JP_081DEE6C: @ 0x081DEE6C
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x000E, MauvilleCity_Movement_WalkDown_WalkLeftX3_WalkDown
+	applymovement 0x000E, RustboroCity_Movement_RivalApproachPlayer1
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterUp
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081DF02C
-.globl EventScript_JP_081DEEAC
-EventScript_JP_081DEEAC: @ 0x081DEEAC
+	goto RustboroCity_EventScript_RivalEncounter
+.globl RustboroCity_EventScript_RivalTrigger2
+RustboroCity_EventScript_RivalTrigger2: @ 0x081DEEAC
 	lockall
-	call EventScript_JP_081DEE0A
+	call RustboroCity_EventScript_PlayRivalMusic
 	@ event command: applymovement
 	applymovement 0x000E, PetalburgCity_Ext_WalkInPlaceFasterDown
 	@ event command: waitmovement
@@ -1157,18 +1157,18 @@ EventScript_JP_081DEEAC: @ 0x081DEEAC
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x000E, MauvilleCity_Movement_WalkDown_WalkLeftX2_WalkDown
+	applymovement 0x000E, RustboroCity_Movement_RivalApproachPlayer2
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterUp
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081DF02C
-.globl EventScript_JP_081DEEEC
-EventScript_JP_081DEEEC: @ 0x081DEEEC
+	goto RustboroCity_EventScript_RivalEncounter
+.globl RustboroCity_EventScript_RivalTrigger3
+RustboroCity_EventScript_RivalTrigger3: @ 0x081DEEEC
 	lockall
-	call EventScript_JP_081DEE0A
+	call RustboroCity_EventScript_PlayRivalMusic
 	@ event command: applymovement
 	applymovement 0x000E, PetalburgCity_Ext_WalkInPlaceFasterDown
 	@ event command: waitmovement
@@ -1183,18 +1183,18 @@ EventScript_JP_081DEEEC: @ 0x081DEEEC
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x000E, MauvilleCity_Movement_WalkDown_WalkLeft_WalkDown
+	applymovement 0x000E, RustboroCity_Movement_RivalApproachPlayer3
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterUp
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081DF02C
-.globl EventScript_JP_081DEF2C
-EventScript_JP_081DEF2C: @ 0x081DEF2C
+	goto RustboroCity_EventScript_RivalEncounter
+.globl RustboroCity_EventScript_RivalTrigger4
+RustboroCity_EventScript_RivalTrigger4: @ 0x081DEF2C
 	lockall
-	call EventScript_JP_081DEE0A
+	call RustboroCity_EventScript_PlayRivalMusic
 	@ event command: applymovement
 	applymovement 0x000E, PetalburgCity_Ext_WalkInPlaceFasterDown
 	@ event command: waitmovement
@@ -1209,18 +1209,18 @@ EventScript_JP_081DEF2C: @ 0x081DEF2C
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x000E, MauvilleCity_Movement_WalkDownX2
+	applymovement 0x000E, RustboroCity_Movement_RivalApproachPlayer4
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterUp
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081DF02C
-.globl EventScript_JP_081DEF6C
-EventScript_JP_081DEF6C: @ 0x081DEF6C
+	goto RustboroCity_EventScript_RivalEncounter
+.globl RustboroCity_EventScript_RivalTrigger5
+RustboroCity_EventScript_RivalTrigger5: @ 0x081DEF6C
 	lockall
-	call EventScript_JP_081DEE0A
+	call RustboroCity_EventScript_PlayRivalMusic
 	@ event command: applymovement
 	applymovement 0x000E, PetalburgCity_Ext_WalkInPlaceFasterDown
 	@ event command: waitmovement
@@ -1235,18 +1235,18 @@ EventScript_JP_081DEF6C: @ 0x081DEF6C
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x000E, MauvilleCity_Movement_WalkDown_WalkRight_WalkDown
+	applymovement 0x000E, RustboroCity_Movement_RivalApproachPlayer5
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterUp
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081DF02C
-.globl EventScript_JP_081DEFAC
-EventScript_JP_081DEFAC: @ 0x081DEFAC
+	goto RustboroCity_EventScript_RivalEncounter
+.globl RustboroCity_EventScript_RivalTrigger6
+RustboroCity_EventScript_RivalTrigger6: @ 0x081DEFAC
 	lockall
-	call EventScript_JP_081DEE0A
+	call RustboroCity_EventScript_PlayRivalMusic
 	@ event command: applymovement
 	applymovement 0x000E, PetalburgCity_Ext_WalkInPlaceFasterDown
 	@ event command: waitmovement
@@ -1261,20 +1261,20 @@ EventScript_JP_081DEFAC: @ 0x081DEFAC
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x000E, MauvilleCity_Movement_WalkDown_WalkRightX2_WalkDown
+	applymovement 0x000E, RustboroCity_Movement_RivalApproachPlayer6
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterUp
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081DF02C
-.globl EventScript_JP_081DEFEC
-EventScript_JP_081DEFEC: @ 0x081DEFEC
+	goto RustboroCity_EventScript_RivalEncounter
+.globl RustboroCity_EventScript_RivalTrigger7
+RustboroCity_EventScript_RivalTrigger7: @ 0x081DEFEC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
-	call EventScript_JP_081DEE0A
+	call RustboroCity_EventScript_PlayRivalMusic
 	@ event command: applymovement
 	applymovement 0x000E, PetalburgCity_Ext_WalkInPlaceFasterDown
 	@ event command: waitmovement
@@ -1289,26 +1289,26 @@ EventScript_JP_081DEFEC: @ 0x081DEFEC
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
-	applymovement 0x000E, MauvilleCity_Movement_WalkDown_WalkRightX3_WalkDown
+	applymovement 0x000E, RustboroCity_Movement_RivalApproachPlayer7
 	@ event command: waitmovement
 	waitmovement 0x0000
 	@ event command: applymovement
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterUp
 	@ event command: waitmovement
 	waitmovement 0x0000
-	goto EventScript_JP_081DF02C
-EventScript_JP_081DF02C: @ 0x081DF02C
+	goto RustboroCity_EventScript_RivalEncounter
+RustboroCity_EventScript_RivalEncounter: @ 0x081DF02C
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081DF044
+	goto_if 0x01, RustboroCity_EventScript_MayEncounter
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081DF14D
+	goto_if 0x01, RustboroCity_EventScript_BrendanEncounter
 	end
-EventScript_JP_081DF044: @ 0x081DF044
+RustboroCity_EventScript_MayEncounter: @ 0x081DF044
 	checkflag 0x00D3
-	goto_if 0x01, EventScript_JP_081DF0FA
+	goto_if 0x01, RustboroCity_EventScript_MayBrineyHint
 	checkflag 0x0120
-	goto_if 0x01, EventScript_JP_081DF0A9
+	goto_if 0x01, RustboroCity_EventScript_MayAskToBattle
 	setflag 0x0120
 	loadword 0x00, RustboroCity_Text_MayHiLetsRegister
 	callstd 0x04
@@ -1327,67 +1327,67 @@ EventScript_JP_081DF044: @ 0x081DF044
 	loadword 0x00, RustboroCity_Text_MayPassedBrineyWantToBattle
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081DF0CB
+	goto_if 0x01, RustboroCity_EventScript_BattleMay
 	loadword 0x00, Route104_Text_MayHaventRaisedPokemon_Copy_RustboroCity
 	callstd 0x04
-	call EventScript_JP_081DF10F
+	call RustboroCity_EventScript_RestoreBgm
 	releaseall
 	end
-EventScript_JP_081DF0A9: @ 0x081DF0A9
+RustboroCity_EventScript_MayAskToBattle: @ 0x081DF0A9
 	setvar 0x8008, 0x0001
 	loadword 0x00, Route104_Text_MayLetsBattle_Copy_RustboroCity
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081DF0CB
+	goto_if 0x01, RustboroCity_EventScript_BattleMay
 	loadword 0x00, Route104_Text_MayHaventRaisedPokemon_Copy_RustboroCity
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081DF0CB: @ 0x081DF0CB
+RustboroCity_EventScript_BattleMay: @ 0x081DF0CB
 	loadword 0x00, Route104_Text_MayIntro_Copy_RustboroCity
 	callstd 0x04
 	copyvar 0x8000, 0x4023
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081DF114
+	goto_if 0x01, RustboroCity_EventScript_BattleMayTreecko
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081DF127
+	goto_if 0x01, RustboroCity_EventScript_BattleMayTorchic
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081DF13A
+	goto_if 0x01, RustboroCity_EventScript_BattleMayMudkip
 	end
-EventScript_JP_081DF0FA: @ 0x081DF0FA
+RustboroCity_EventScript_MayBrineyHint: @ 0x081DF0FA
 	loadword 0x00, RustboroCity_Text_MayMrBrineyHint
 	callstd 0x04
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_081DF10F
+	call_if 0x01, RustboroCity_EventScript_RestoreBgm
 	releaseall
 	end
-EventScript_JP_081DF10F: @ 0x081DF10F
+RustboroCity_EventScript_RestoreBgm: @ 0x081DF10F
 	savebgm 0x0000
 	fadedefaultbgm
 	return
-EventScript_JP_081DF114: @ 0x081DF114
+RustboroCity_EventScript_BattleMayTreecko: @ 0x081DF114
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0300, 0x0000, Route104_Text_MayDefeat_Copy_RustboroCity
 	setflag 0x00D3
-	goto EventScript_JP_081DF0FA
+	goto RustboroCity_EventScript_MayBrineyHint
 	.byte 0x02
-EventScript_JP_081DF127: @ 0x081DF127
+RustboroCity_EventScript_BattleMayTorchic: @ 0x081DF127
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0301, 0x0000, Route104_Text_MayDefeat_Copy_RustboroCity
 	setflag 0x00D3
-	goto EventScript_JP_081DF0FA
+	goto RustboroCity_EventScript_MayBrineyHint
 	.byte 0x02
-EventScript_JP_081DF13A: @ 0x081DF13A
+RustboroCity_EventScript_BattleMayMudkip: @ 0x081DF13A
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0258, 0x0000, Route104_Text_MayDefeat_Copy_RustboroCity
 	setflag 0x00D3
-	goto EventScript_JP_081DF0FA
+	goto RustboroCity_EventScript_MayBrineyHint
 	.byte 0x02
-EventScript_JP_081DF14D: @ 0x081DF14D
+RustboroCity_EventScript_BrendanEncounter: @ 0x081DF14D
 	checkflag 0x00D3
-	goto_if 0x01, EventScript_JP_081DF1F9
+	goto_if 0x01, RustboroCity_EventScript_BrendanBrineyHint
 	checkflag 0x0120
-	goto_if 0x01, EventScript_JP_081DF1AD
+	goto_if 0x01, RustboroCity_EventScript_BrendanAskToBattle
 	setflag 0x0120
 	loadword 0x00, RustboroCity_Text_BrendanHiLetsRegister
 	callstd 0x04
@@ -1405,58 +1405,58 @@ EventScript_JP_081DF14D: @ 0x081DF14D
 	loadword 0x00, RustboroCity_Text_BrendanPassedBrineyWantToBattle
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081DF1CA
+	goto_if 0x01, RustboroCity_EventScript_BattleBrendan
 	loadword 0x00, Route104_Text_BrendanNoConfidence_Copy_RustboroCity
 	callstd 0x04
-	call EventScript_JP_081DF10F
+	call RustboroCity_EventScript_RestoreBgm
 	releaseall
 	end
-EventScript_JP_081DF1AD: @ 0x081DF1AD
+RustboroCity_EventScript_BrendanAskToBattle: @ 0x081DF1AD
 	loadword 0x00, Route104_Text_BrendanLetsBattle_Copy_RustboroCity
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081DF1CA
+	goto_if 0x01, RustboroCity_EventScript_BattleBrendan
 	loadword 0x00, Route104_Text_BrendanNoConfidence_Copy_RustboroCity
 	callstd 0x04
 	releaseall
 	end
-EventScript_JP_081DF1CA: @ 0x081DF1CA
+RustboroCity_EventScript_BattleBrendan: @ 0x081DF1CA
 	loadword 0x00, Route104_Text_BrendanIntro_Copy_RustboroCity
 	callstd 0x04
 	copyvar 0x8000, 0x4023
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081DF20E
+	goto_if 0x01, RustboroCity_EventScript_BattleBrendanTreecko
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081DF221
+	goto_if 0x01, RustboroCity_EventScript_BattleBrendanTorchic
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081DF234
+	goto_if 0x01, RustboroCity_EventScript_BattleBrendanMudkip
 	end
-EventScript_JP_081DF1F9: @ 0x081DF1F9
+RustboroCity_EventScript_BrendanBrineyHint: @ 0x081DF1F9
 	loadword 0x00, RustboroCity_Text_BrendanMrBrineyHint
 	callstd 0x04
 	compare_var_to_value 0x8008, 0x0000
-	call_if 0x01, EventScript_JP_081DF10F
+	call_if 0x01, RustboroCity_EventScript_RestoreBgm
 	releaseall
 	end
-EventScript_JP_081DF20E: @ 0x081DF20E
+RustboroCity_EventScript_BattleBrendanTreecko: @ 0x081DF20E
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0250, 0x0000, Route104_Text_BrendanDefeat_Copy_RustboroCity
 	setflag 0x00D3
-	goto EventScript_JP_081DF1F9
+	goto RustboroCity_EventScript_BrendanBrineyHint
 	.byte 0x02
-EventScript_JP_081DF221: @ 0x081DF221
+RustboroCity_EventScript_BattleBrendanTorchic: @ 0x081DF221
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0257, 0x0000, Route104_Text_BrendanDefeat_Copy_RustboroCity
 	setflag 0x00D3
-	goto EventScript_JP_081DF1F9
+	goto RustboroCity_EventScript_BrendanBrineyHint
 	.byte 0x02
-EventScript_JP_081DF234: @ 0x081DF234
+RustboroCity_EventScript_BattleBrendanMudkip: @ 0x081DF234
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0251, 0x0000, Route104_Text_BrendanDefeat_Copy_RustboroCity
 	setflag 0x00D3
-	goto EventScript_JP_081DF1F9
+	goto RustboroCity_EventScript_BrendanBrineyHint
 	.byte 0x02
-MauvilleCity_Movement_WalkDown_WalkLeftX4_WalkDown: @ 0x081DF247
+RustboroCity_Movement_RivalApproachPlayer0: @ 0x081DF247
 	@ object movement sequence
 	walk_down
 	walk_left
@@ -1465,7 +1465,7 @@ MauvilleCity_Movement_WalkDown_WalkLeftX4_WalkDown: @ 0x081DF247
 	walk_left
 	walk_down
 	step_end
-MauvilleCity_Movement_WalkDown_WalkLeftX3_WalkDown: @ 0x081DF24E
+RustboroCity_Movement_RivalApproachPlayer1: @ 0x081DF24E
 	@ object movement sequence
 	walk_down
 	walk_left
@@ -1473,47 +1473,47 @@ MauvilleCity_Movement_WalkDown_WalkLeftX3_WalkDown: @ 0x081DF24E
 	walk_left
 	walk_down
 	step_end
-MauvilleCity_Movement_WalkDown_WalkLeftX2_WalkDown: @ 0x081DF254
+RustboroCity_Movement_RivalApproachPlayer2: @ 0x081DF254
 	@ object movement sequence
 	walk_down
 	walk_left
 	walk_left
 	walk_down
 	step_end
-MauvilleCity_Movement_WalkDown_WalkLeft_WalkDown: @ 0x081DF259
+RustboroCity_Movement_RivalApproachPlayer3: @ 0x081DF259
 	@ object movement sequence
 	walk_down
 	walk_left
 	walk_down
 	step_end
-MauvilleCity_Movement_WalkDownX2: @ 0x081DF25D
+RustboroCity_Movement_RivalApproachPlayer4: @ 0x081DF25D
 	@ object movement sequence
 	walk_down
 	walk_down
 	step_end
-MauvilleCity_Movement_WalkDown_WalkRight_WalkDown: @ 0x081DF260
-	@ object movement sequence
-	walk_down
-	walk_right
-	walk_down
-	step_end
-MauvilleCity_Movement_WalkDown_WalkRightX2_WalkDown: @ 0x081DF264
+RustboroCity_Movement_RivalApproachPlayer5: @ 0x081DF260
 	@ object movement sequence
 	walk_down
 	walk_right
-	walk_right
 	walk_down
 	step_end
-MauvilleCity_Movement_WalkDown_WalkRightX3_WalkDown: @ 0x081DF269
+RustboroCity_Movement_RivalApproachPlayer6: @ 0x081DF264
 	@ object movement sequence
 	walk_down
 	walk_right
 	walk_right
+	walk_down
+	step_end
+RustboroCity_Movement_RivalApproachPlayer7: @ 0x081DF269
+	@ object movement sequence
+	walk_down
+	walk_right
+	walk_right
 	walk_right
 	walk_down
 	step_end
-.globl EventScript_JP_081DF26F
-EventScript_JP_081DF26F: @ 0x081DF26F
+.globl RustboroCity_EventScript_Boy1
+RustboroCity_EventScript_Boy1: @ 0x081DF26F
 	loadword 0x00, RustboroCity_Text_YouCanHave2On2Battle
 	callstd 0x02
 	end
