@@ -6487,7 +6487,7 @@ MossdeepCity_Mart_MapEvents: @ 0x0850B2EC
 	semantic_map_events 4, 2, 0, 0, MossdeepCity_Mart_ObjectEvents, MossdeepCity_Mart_WarpEvents, 0, 0
 MossdeepCity_House3_ObjectEvents: @ 0x0850B300
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x32, 0x00, 4, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, EventScript_JP_0820C6FB, 0x0000
+	semantic_object_event 0x01, 0x32, 0x00, 4, 4, 0x03, 0x0A, 0, 0, 0x0000, 0x0000, MossdeepCity_House3_EventScript_SuperRodFisherman, 0x0000
 MossdeepCity_House3_WarpEvents: @ 0x0850B318
 	@ WarpEvent 0
 	semantic_warp_event 3, 7, 0x00, 0x05, MAP_NUM_MOSSDEEP_CITY, MAP_GROUP_MOSSDEEP_CITY

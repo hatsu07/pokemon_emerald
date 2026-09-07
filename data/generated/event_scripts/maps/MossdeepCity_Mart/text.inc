@@ -32,16 +32,16 @@ MossdeepCity_Mart_Text_NetAndDiveBallsRare: @ 0x0820C681
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventScript_0820C6FA: @ 0x0820C6FA
 	.byte 0x00
-.globl EventScript_JP_0820C6FB
-EventScript_JP_0820C6FB: @ 0x0820C6FB
+.globl MossdeepCity_House3_EventScript_SuperRodFisherman
+MossdeepCity_House3_EventScript_SuperRodFisherman: @ 0x0820C6FB
 	lock
 	faceplayer
 	checkflag 0x0098
-	goto_if 0x01, EventScript_JP_0820C73A
+	goto_if 0x01, MossdeepCity_House3_EventScript_ReceivedSuperRod
 	loadword 0x00, MossdeepCity_House3_Text_YouWantSuperRod
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_0820C744
+	goto_if 0x01, MossdeepCity_House3_EventScript_DeclineSuperRod
 	loadword 0x00, MossdeepCity_House3_Text_SuperRodIsSuper
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0108
@@ -53,13 +53,13 @@ EventScript_JP_0820C6FB: @ 0x0820C6FB
 	release
 	end
 EventScript_0820C73A: @ 0x0820C73A
-EventScript_JP_0820C73A: @ 0x0820C73A
+MossdeepCity_House3_EventScript_ReceivedSuperRod: @ 0x0820C73A
 	loadword 0x00, MossdeepCity_House3_Text_GoAfterSeafloorPokemon
 	callstd 0x04
 	release
 	end
 EventScript_0820C744: @ 0x0820C744
-EventScript_JP_0820C744: @ 0x0820C744
+MossdeepCity_House3_EventScript_DeclineSuperRod: @ 0x0820C744
 	loadword 0x00, MossdeepCity_House3_Text_DontYouLikeToFish
 	callstd 0x04
 	release
