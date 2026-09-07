@@ -4989,9 +4989,9 @@ MauvilleCity_Gym_MapEvents: @ 0x08508598
 	semantic_map_events 7, 2, 4, 2, MauvilleCity_Gym_ObjectEvents, MauvilleCity_Gym_WarpEvents, MauvilleCity_Gym_CoordEvents, MauvilleCity_Gym_BgEvents
 MauvilleCity_BikeShop_ObjectEvents: @ 0x085085AC
 	@ ObjectEventTemplate 0
-	semantic_object_event 0x01, 0x17, 0x00, 2, 5, 0x03, 0x09, 0, 0, 0x0000, 0x0000, EventScript_JP_081FF3EC, 0x0000
+	semantic_object_event 0x01, 0x17, 0x00, 2, 5, 0x03, 0x09, 0, 0, 0x0000, 0x0000, MauvilleCity_BikeShop_EventScript_Rydel, 0x0000
 	@ ObjectEventTemplate 1
-	semantic_object_event 0x02, 0x42, 0x00, 7, 6, 0x03, 0x02, 1, 1, 0x0000, 0x0000, EventScript_JP_081FF561, 0x0000
+	semantic_object_event 0x02, 0x42, 0x00, 7, 6, 0x03, 0x02, 1, 1, 0x0000, 0x0000, MauvilleCity_BikeShop_EventScript_Assistant, 0x0000
 MauvilleCity_BikeShop_WarpEvents: @ 0x085085DC
 	@ WarpEvent 0
 	semantic_warp_event 3, 8, 0x00, 0x02, MAP_NUM_MAUVILLE_CITY, MAP_GROUP_MAUVILLE_CITY
@@ -4999,9 +4999,9 @@ MauvilleCity_BikeShop_WarpEvents: @ 0x085085DC
 	semantic_warp_event 4, 8, 0x00, 0x02, MAP_NUM_MAUVILLE_CITY, MAP_GROUP_MAUVILLE_CITY
 MauvilleCity_BikeShop_BgEvents: @ 0x085085EC
 	@ BgEvent 0
-	semantic_bg_script_event 8, 1, 0x00, 0x00, EventScript_JP_081FF56A
+	semantic_bg_script_event 8, 1, 0x00, 0x00, MauvilleCity_BikeShop_EventScript_MachBikeHandbook
 	@ BgEvent 1
-	semantic_bg_script_event 11, 1, 0x00, 0x00, EventScript_JP_081FF5DE
+	semantic_bg_script_event 11, 1, 0x00, 0x00, MauvilleCity_BikeShop_EventScript_AcroBikeHandbook
 MauvilleCity_BikeShop_MapEvents: @ 0x08508604
 	@ struct MapEvents
 	semantic_map_events 2, 2, 0, 2, MauvilleCity_BikeShop_ObjectEvents, MauvilleCity_BikeShop_WarpEvents, 0, MauvilleCity_BikeShop_BgEvents

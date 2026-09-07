@@ -9945,54 +9945,54 @@ EventText_JP_081FF320: @ 0x081FF320
 EventText_JP_081FF36A: @ 0x081FF36A
 	.string "テッセン“おーっと　あらわれたな!\nわかっとる!　わしと　ポケモンの\lしょうぶを　したいんじゃろう!?\pわっはははは!\p……ありゃ?　たたかえる　ポケモンを\n1ひきしか　もっておらん　ようだな\pすまんが　2ひき　いじょうの\nポケモンを　もって　きておくれ!{EOS}"
 	.byte 0x00
-.globl EventScript_JP_081FF3EC
-EventScript_JP_081FF3EC: @ 0x081FF3EC
+.globl MauvilleCity_BikeShop_EventScript_Rydel
+MauvilleCity_BikeShop_EventScript_Rydel: @ 0x081FF3EC
 	lock
 	faceplayer
 	checkflag 0x005A
-	goto_if 0x01, EventScript_JP_081FF4C4
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_AskSwitchBikes
 	checkflag 0x0059
-	goto_if 0x01, EventScript_JP_081FF427
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_SkipGreeting
 	loadword 0x00, EventText_JP_081FF652
 	callstd 0x04
 	loadword 0x00, EventText_JP_081FF69F
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081FF47A
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_YesFar
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FF46D
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_NotFar
 	end
-EventScript_JP_081FF427: @ 0x081FF427
+MauvilleCity_BikeShop_EventScript_SkipGreeting: @ 0x081FF427
 	loadword 0x00, EventText_JP_081FF69F
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081FF47A
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_YesFar
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FF46D
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_NotFar
 	end
-EventScript_JP_081FF446: @ 0x081FF446
+MauvilleCity_BikeShop_EventScript_ChooseBike: @ 0x081FF446
 	message EventText_JP_081FF6FB
 	waitmessage
 	multichoice 0x15, 0x08, 0x0C, 0x01
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081FF483
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_GetMachBike
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081FF49D
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_GetAcroBike
 	end
-EventScript_JP_081FF46D: @ 0x081FF46D
+MauvilleCity_BikeShop_EventScript_NotFar: @ 0x081FF46D
 	setflag 0x0059
 	loadword 0x00, EventText_JP_081FF6D5
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FF47A: @ 0x081FF47A
+MauvilleCity_BikeShop_EventScript_YesFar: @ 0x081FF47A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setflag 0x005A
-	goto EventScript_JP_081FF446
+	goto MauvilleCity_BikeShop_EventScript_ChooseBike
 	.byte 0x02
-EventScript_JP_081FF483: @ 0x081FF483
+MauvilleCity_BikeShop_EventScript_GetMachBike: @ 0x081FF483
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_081FF82C
@@ -10000,9 +10000,9 @@ EventScript_JP_081FF483: @ 0x081FF483
 	setorcopyvar 0x8000, 0x0103
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
-	goto EventScript_JP_081FF4B7
+	goto MauvilleCity_BikeShop_EventScript_ComeBackToSwitchBikes
 	.byte 0x02
-EventScript_JP_081FF49D: @ 0x081FF49D
+MauvilleCity_BikeShop_EventScript_GetAcroBike: @ 0x081FF49D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_081FF840
@@ -10010,9 +10010,9 @@ EventScript_JP_081FF49D: @ 0x081FF49D
 	setorcopyvar 0x8000, 0x0110
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
-	goto EventScript_JP_081FF4B7
+	goto MauvilleCity_BikeShop_EventScript_ComeBackToSwitchBikes
 	.byte 0x02
-EventScript_JP_081FF4B7: @ 0x081FF4B7
+MauvilleCity_BikeShop_EventScript_ComeBackToSwitchBikes: @ 0x081FF4B7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EventText_JP_081FF854
@@ -10021,33 +10021,33 @@ EventScript_JP_081FF4B7: @ 0x081FF4B7
 	special SwapRegisteredBike
 	release
 	end
-EventScript_JP_081FF4C4: @ 0x081FF4C4
+MauvilleCity_BikeShop_EventScript_AskSwitchBikes: @ 0x081FF4C4
 	loadword 0x00, EventText_JP_081FF88B
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081FF4E3
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_SwitchBikes
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_081FF515
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_KeepBike
 	end
-EventScript_JP_081FF4E3: @ 0x081FF4E3
+MauvilleCity_BikeShop_EventScript_SwitchBikes: @ 0x081FF4E3
 	loadword 0x00, EventText_JP_081FF8B2
 	callstd 0x04
 	checkitem 0x0110, 0x0001
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081FF51F
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_SwitchAcroForMach
 	checkitem 0x0103, 0x0001
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_081FF540
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_SwitchMachForAcro
 	loadword 0x00, EventText_JP_081FF93A
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FF515: @ 0x081FF515
+MauvilleCity_BikeShop_EventScript_KeepBike: @ 0x081FF515
 	loadword 0x00, EventText_JP_081FF91D
 	callstd 0x04
 	release
 	end
-EventScript_JP_081FF51F: @ 0x081FF51F
+MauvilleCity_BikeShop_EventScript_SwitchAcroForMach: @ 0x081FF51F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	incrementgamestat 0x04
@@ -10057,9 +10057,9 @@ EventScript_JP_081FF51F: @ 0x081FF51F
 	setorcopyvar 0x8000, 0x0103
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
-	goto EventScript_JP_081FF4B7
+	goto MauvilleCity_BikeShop_EventScript_ComeBackToSwitchBikes
 	.byte 0x02
-EventScript_JP_081FF540: @ 0x081FF540
+MauvilleCity_BikeShop_EventScript_SwitchMachForAcro: @ 0x081FF540
 	incrementgamestat 0x04
 	loadword 0x00, EventText_JP_081FF8DB
 	callstd 0x04
@@ -10067,103 +10067,103 @@ EventScript_JP_081FF540: @ 0x081FF540
 	setorcopyvar 0x8000, 0x0110
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
-	goto EventScript_JP_081FF4B7
+	goto MauvilleCity_BikeShop_EventScript_ComeBackToSwitchBikes
 	.byte 0x02
-.globl EventScript_JP_081FF561
-EventScript_JP_081FF561: @ 0x081FF561
+.globl MauvilleCity_BikeShop_EventScript_Assistant
+MauvilleCity_BikeShop_EventScript_Assistant: @ 0x081FF561
 	loadword 0x00, EventText_JP_081FF9AB
 	callstd 0x02
 	end
-.globl EventScript_JP_081FF56A
-EventScript_JP_081FF56A: @ 0x081FF56A
+.globl MauvilleCity_BikeShop_EventScript_MachBikeHandbook
+MauvilleCity_BikeShop_EventScript_MachBikeHandbook: @ 0x081FF56A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message EventText_JP_081FFA13
 	waitmessage
-	goto EventScript_JP_081FF576
+	goto MauvilleCity_BikeShop_EventScript_ChooseMachHandbookPage
 	.byte 0x02
-EventScript_JP_081FF576: @ 0x081FF576
+MauvilleCity_BikeShop_EventScript_ChooseMachHandbookPage: @ 0x081FF576
 	multichoice 0x00, 0x00, 0x2B, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081FF5B8
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_HowToRide
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081FF5C4
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_HowToTurn
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081FF5D0
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_SandySlopes
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_081FF5DC
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_ExitMachHandbook
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081FF5DC
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_ExitMachHandbook
 	end
-EventScript_JP_081FF5B8: @ 0x081FF5B8
+MauvilleCity_BikeShop_EventScript_HowToRide: @ 0x081FF5B8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message EventText_JP_081FFA3B
 	waitmessage
-	goto EventScript_JP_081FF576
+	goto MauvilleCity_BikeShop_EventScript_ChooseMachHandbookPage
 	.byte 0x02
-EventScript_JP_081FF5C4: @ 0x081FF5C4
+MauvilleCity_BikeShop_EventScript_HowToTurn: @ 0x081FF5C4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message EventText_JP_081FFAD0
 	waitmessage
-	goto EventScript_JP_081FF576
+	goto MauvilleCity_BikeShop_EventScript_ChooseMachHandbookPage
 	.byte 0x02
-EventScript_JP_081FF5D0: @ 0x081FF5D0
+MauvilleCity_BikeShop_EventScript_SandySlopes: @ 0x081FF5D0
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message EventText_JP_081FFB65
 	waitmessage
-	goto EventScript_JP_081FF576
+	goto MauvilleCity_BikeShop_EventScript_ChooseMachHandbookPage
 	.byte 0x02
-EventScript_JP_081FF5DC: @ 0x081FF5DC
+MauvilleCity_BikeShop_EventScript_ExitMachHandbook: @ 0x081FF5DC
 	release
 	end
-.globl EventScript_JP_081FF5DE
-EventScript_JP_081FF5DE: @ 0x081FF5DE
+.globl MauvilleCity_BikeShop_EventScript_AcroBikeHandbook
+MauvilleCity_BikeShop_EventScript_AcroBikeHandbook: @ 0x081FF5DE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message EventText_JP_081FFBE1
 	waitmessage
-	goto EventScript_JP_081FF5EA
+	goto MauvilleCity_BikeShop_EventScript_ChooseAcroHandbookPage
 	.byte 0x02
-EventScript_JP_081FF5EA: @ 0x081FF5EA
+MauvilleCity_BikeShop_EventScript_ChooseAcroHandbookPage: @ 0x081FF5EA
 	multichoice 0x00, 0x00, 0x2C, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScript_JP_081FF62C
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_Wheelies
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScript_JP_081FF638
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_BunnyHops
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScript_JP_081FF644
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_Jumps
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScript_JP_081FF650
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_ExitAcroHandbook
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScript_JP_081FF650
+	goto_if 0x01, MauvilleCity_BikeShop_EventScript_ExitAcroHandbook
 	end
-EventScript_JP_081FF62C: @ 0x081FF62C
+MauvilleCity_BikeShop_EventScript_Wheelies: @ 0x081FF62C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message EventText_JP_081FFC09
 	waitmessage
-	goto EventScript_JP_081FF5EA
+	goto MauvilleCity_BikeShop_EventScript_ChooseAcroHandbookPage
 	.byte 0x02
-EventScript_JP_081FF638: @ 0x081FF638
+MauvilleCity_BikeShop_EventScript_BunnyHops: @ 0x081FF638
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message EventText_JP_081FFC8A
 	waitmessage
-	goto EventScript_JP_081FF5EA
+	goto MauvilleCity_BikeShop_EventScript_ChooseAcroHandbookPage
 	.byte 0x02
-EventScript_JP_081FF644: @ 0x081FF644
+MauvilleCity_BikeShop_EventScript_Jumps: @ 0x081FF644
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	message EventText_JP_081FFCFB
 	waitmessage
-	goto EventScript_JP_081FF5EA
+	goto MauvilleCity_BikeShop_EventScript_ChooseAcroHandbookPage
 	.byte 0x02
-EventScript_JP_081FF650: @ 0x081FF650
+MauvilleCity_BikeShop_EventScript_ExitAcroHandbook: @ 0x081FF650
 	release
 	end
 EventText_JP_081FF652: @ 0x081FF652
