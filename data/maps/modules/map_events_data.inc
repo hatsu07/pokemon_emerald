@@ -6457,7 +6457,7 @@ MossdeepCity_PokemonCenter_2F_ObjectEvents: @ 0x0850B1D8
 	@ ObjectEventTemplate 3
 	semantic_object_event 0x04, 0xDF, 0x00, 1, 2, 0x00, 0x08, 1, 1, 0x0000, 0x0000, CableClub_EventScript_MysteryGiftMan, 0x02BE
 	@ ObjectEventTemplate 4
-	semantic_object_event 0x05, 0x22, 0x00, 11, 7, 0x03, 0x05, 1, 1, 0x0000, 0x0000, EventScript_JP_0820C571, 0x0000
+	semantic_object_event 0x05, 0x22, 0x00, 11, 7, 0x03, 0x05, 1, 1, 0x0000, 0x0000, MossdeepCity_PokemonCenter_2F_EventScript_Woman5, 0x0000
 MossdeepCity_PokemonCenter_2F_WarpEvents: @ 0x0850B250
 	@ WarpEvent 0
 	semantic_warp_event 1, 6, 0x04, 0x02, MAP_NUM_MOSSDEEP_CITY_POKEMON_CENTER_1F, MAP_GROUP_MOSSDEEP_CITY_POKEMON_CENTER_1F

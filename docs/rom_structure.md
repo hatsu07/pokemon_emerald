@@ -90,7 +90,7 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 | `EventScriptData_JP_0823CFFB` | `0x23cffb` | `0x53f3` | `0x823CFFB` | 不明 | 大ブロック（21.5KB） |
 | `EventScriptData_JP_082423EE` ~ | `0x2423ee` | 多数の小ブロック | — | 不明 | 小ブロック群（会話選択肢等） |
 | `EventScriptData_JP_0824C47B` | `0x24c47b` | `0xa197` | `0x824C47B` | 不明 | 大ブロック（41.4KB） |
-| `EventScript_JP_08256612` ~ | `0x256612` | 中ブロック群 | — | 不明 | 中ブロック群 |
+| `EventScript_UseCut` ~ | `0x256612` | 中ブロック群 | — | 不明 | 中ブロック群 |
 | `gText_Rom_25941F` | `0x25941f` | `0x8f74` | `0x825941F` | 不明 | 大ブロック（36.7KB） |
 | `EventScript_JP_0826240A` | `0x26240a` | `0x8e9` | `0x826240A` | 不明 | 中ブロック |
 | `gBirchDexRatingText_OnANationwideBasis` | `0x26316a` | `0x11d5` | `0x826316A` | 不明 | 中ブロック |

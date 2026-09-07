@@ -329,11 +329,11 @@ FortreeCity_Gym_Text_WinonaRematchNeedTwoMons: @ 0x08204BA1
 gMapScriptDispatch_FortreeCity_PokemonCenter_1F_OnTransition_OnResume: @ 0x08204C5D
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_08204C68
+	.4byte FortreeCity_PokemonCenter_1F_OnTransition
 	.byte 0x05
 	.4byte SharedMapScript_0824790F
 	.byte 0
-EventScript_JP_08204C68: @ 0x08204C68
+FortreeCity_PokemonCenter_1F_OnTransition: @ 0x08204C68
 	setrespawn 0x0007
 	end
 .globl FortreeCity_PokemonCenter_1F_EventScript_Nurse

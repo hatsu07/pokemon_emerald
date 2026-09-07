@@ -3,11 +3,11 @@
 gMapScriptDispatch_MossdeepCity_PokemonCenter_1F_OnTransition_OnResume: @ 0x0820C4B2
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_0820C4BD
+	.4byte MossdeepCity_PokemonCenter_1F_OnTransition
 	.byte 0x05
 	.4byte SharedMapScript_0824790F
 	.byte 0
-EventScript_JP_0820C4BD: @ 0x0820C4BD
+MossdeepCity_PokemonCenter_1F_OnTransition: @ 0x0820C4BD
 	setrespawn 0x0009
 	end
 .globl MossdeepCity_PokemonCenter_1F_EventScript_Nurse
