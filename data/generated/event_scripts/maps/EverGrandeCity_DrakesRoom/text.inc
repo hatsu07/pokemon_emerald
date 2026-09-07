@@ -33,29 +33,29 @@ EverGrandeCity_DrakesRoom_Text_PostBattleSpeech: @ 0x08210822
 gMapScriptDispatch_EverGrandeCity_ChampionsRoom_OnTransition_OnWarpIntoMap_OnFrame: @ 0x082108D0
 	@ map script dispatch table
 	.byte 0x03
-	.4byte EventScript_JP_082108E0
+	.4byte EverGrandeCity_ChampionsRoom_OnTransition
 	.byte 0x04
 	.4byte gMapScriptConditionTable_EverGrandeCity_ChampionsRoom_OnWarpIntoMap
 	.byte 0x02
 	.4byte gMapScriptConditionTable_EverGrandeCity_ChampionsRoom_OnFrame
 	.byte 0
-EventScript_JP_082108E0: @ 0x082108E0
+EverGrandeCity_ChampionsRoom_OnTransition: @ 0x082108E0
 	call 0x08242F63
 	end
 gMapScriptConditionTable_EverGrandeCity_ChampionsRoom_OnWarpIntoMap: @ 0x082108E6
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_082108F0
+	.4byte EverGrandeCity_ChampionsRoom_EventScript_PlayerTurnNorth
 	.2byte 0
-EventScript_JP_082108F0: @ 0x082108F0
+EverGrandeCity_ChampionsRoom_EventScript_PlayerTurnNorth: @ 0x082108F0
 	turnobject 0x00FF, 0x02
 	end
 gMapScriptConditionTable_EverGrandeCity_ChampionsRoom_OnFrame: @ 0x082108F5
 	@ conditional map script table
 	.2byte 0x4001, 0x0000
-	.4byte EventScript_JP_082108FF
+	.4byte EverGrandeCity_ChampionsRoom_EventScript_EnterRoom
 	.2byte 0
-EventScript_JP_082108FF: @ 0x082108FF
+EverGrandeCity_ChampionsRoom_EventScript_EnterRoom: @ 0x082108FF
 	lockall
 	@ event command: applymovement
 	applymovement 0x00FF, Movement_08243644
@@ -67,22 +67,22 @@ EventScript_JP_082108FF: @ 0x082108FF
 	@ event command: waitmovement
 	waitmovement 0x0000
 	setvar 0x4001, 0x0001
-	goto EventScript_JP_08210926
+	goto EverGrandeCity_ChampionsRoom_EventScript_Wallace
 	.byte 0x6B, 0x02
 EverGrandeCity_DrakesRoom_Movement_WalkUpX2_1: @ 0x08210923
 	@ object movement sequence
 	walk_up
 	walk_up
 	step_end
-EventScript_JP_08210926: @ 0x08210926
+EverGrandeCity_ChampionsRoom_EventScript_Wallace: @ 0x08210926
 	playbgm 0x01C6, 0x00
 	loadword 0x00, EverGrandeCity_ChampionsRoom_Text_IntroSpeech
 	callstd 0x04
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x014F, 0x0000, EverGrandeCity_ChampionsRoom_Text_Defeat
-	goto EventScript_JP_08210942
+	goto EverGrandeCity_ChampionsRoom_EventScript_Defeated
 	.byte 0x02
-EventScript_JP_08210942: @ 0x08210942
+EverGrandeCity_ChampionsRoom_EventScript_Defeated: @ 0x08210942
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	playse 0x0008
@@ -96,25 +96,25 @@ EventScript_JP_08210942: @ 0x08210942
 	playse 0x0008
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_0821099D
+	call_if 0x01, EverGrandeCity_ChampionsRoom_EventScript_PlayMayMusic
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_082109A2
+	call_if 0x01, EverGrandeCity_ChampionsRoom_EventScript_PlayBrendanMusic
 	@ event command: addobject
 	addobject 0x0002
-	call EventScript_JP_08210ADE
+	call EverGrandeCity_ChampionsRoom_EventScript_RivalApproachPlayer
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScript_JP_082109A7
+	goto_if 0x01, EverGrandeCity_ChampionsRoom_EventScript_MayAdvice
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScript_JP_082109DC
+	goto_if 0x01, EverGrandeCity_ChampionsRoom_EventScript_BrendanAdvice
 	end
-EventScript_JP_0821099D: @ 0x0821099D
+EverGrandeCity_ChampionsRoom_EventScript_PlayMayMusic: @ 0x0821099D
 	playbgm 0x019F, 0x00
 	return
-EventScript_JP_082109A2: @ 0x082109A2
+EverGrandeCity_ChampionsRoom_EventScript_PlayBrendanMusic: @ 0x082109A2
 	playbgm 0x01A5, 0x00
 	return
-EventScript_JP_082109A7: @ 0x082109A7
+EverGrandeCity_ChampionsRoom_EventScript_MayAdvice: @ 0x082109A7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EverGrandeCity_ChampionsRoom_Text_MayAdvice
@@ -129,12 +129,12 @@ EventScript_JP_082109A7: @ 0x082109A7
 	applymovement 0x0002, PetalburgCity_Ext_Delay48
 	@ event command: waitmovement
 	waitmovement 0x0000
-	call EventScript_JP_08210AF3
+	call EverGrandeCity_ChampionsRoom_EventScript_RivalLookBackAndForth
 	loadword 0x00, EverGrandeCity_ChampionsRoom_Text_MayItsAlreadyOver
 	callstd 0x04
-	goto EventScript_JP_08210A11
+	goto EverGrandeCity_ChampionsRoom_EventScript_BirchArrivesExitForHoF
 	.byte 0x02
-EventScript_JP_082109DC: @ 0x082109DC
+EverGrandeCity_ChampionsRoom_EventScript_BrendanAdvice: @ 0x082109DC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	loadword 0x00, EverGrandeCity_ChampionsRoom_Text_BrendanAdvice
@@ -149,12 +149,12 @@ EventScript_JP_082109DC: @ 0x082109DC
 	applymovement 0x0002, PetalburgCity_Ext_Delay48
 	@ event command: waitmovement
 	waitmovement 0x0000
-	call EventScript_JP_08210AF3
+	call EverGrandeCity_ChampionsRoom_EventScript_RivalLookBackAndForth
 	loadword 0x00, EverGrandeCity_ChampionsRoom_Text_BrendanYouveWon
 	callstd 0x04
-	goto EventScript_JP_08210A11
+	goto EverGrandeCity_ChampionsRoom_EventScript_BirchArrivesExitForHoF
 	.byte 0x02
-EventScript_JP_08210A11: @ 0x08210A11
+EverGrandeCity_ChampionsRoom_EventScript_BirchArrivesExitForHoF: @ 0x08210A11
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	closemessage
@@ -205,9 +205,9 @@ EventScript_JP_08210A11: @ 0x08210A11
 	callstd 0x04
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	call_if 0x01, EventScript_JP_08210ACC
+	call_if 0x01, EverGrandeCity_ChampionsRoom_EventScript_MayCongratulations
 	compare_var_to_value 0x800D, 0x0001
-	call_if 0x01, EventScript_JP_08210AD5
+	call_if 0x01, EverGrandeCity_ChampionsRoom_EventScript_BrendanCongratulations
 	closemessage
 	@ event command: applymovement
 	applymovement 0x0001, EverGrandeCity_DrakesRoom_Movement_WalkUp_Delay8_SetInvisible
@@ -219,15 +219,15 @@ EventScript_JP_08210A11: @ 0x08210A11
 	@ event command: warp
 	warp MAP_ID_EVER_GRANDE_CITY_HALL_OF_FAME, 0xFF, 0x0007, 0x0010
 	.byte 0x27, 0x6B, 0x02
-EventScript_JP_08210ACC: @ 0x08210ACC
+EverGrandeCity_ChampionsRoom_EventScript_MayCongratulations: @ 0x08210ACC
 	loadword 0x00, EverGrandeCity_ChampionsRoom_Text_MayCongratulations
 	callstd 0x04
 	return
-EventScript_JP_08210AD5: @ 0x08210AD5
+EverGrandeCity_ChampionsRoom_EventScript_BrendanCongratulations: @ 0x08210AD5
 	loadword 0x00, EverGrandeCity_ChampionsRoom_Text_BrendanCongratulations
 	callstd 0x04
 	return
-EventScript_JP_08210ADE: @ 0x08210ADE
+EverGrandeCity_ChampionsRoom_EventScript_RivalApproachPlayer: @ 0x08210ADE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
@@ -239,7 +239,7 @@ EventScript_JP_08210ADE: @ 0x08210ADE
 	@ event command: waitmovement
 	waitmovement 0x0000
 	return
-EventScript_JP_08210AF3: @ 0x08210AF3
+EverGrandeCity_ChampionsRoom_EventScript_RivalLookBackAndForth: @ 0x08210AF3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: applymovement
