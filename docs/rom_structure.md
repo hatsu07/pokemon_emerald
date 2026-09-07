@@ -12,9 +12,9 @@
 > `data/text/rom_text_layout.json` に保存されています。また、抽出器 `tools/extract_all_text.py`
 > により常に再現可能なため、個別の incbin 分割作業は不要になりました。
 >
-> 2026-08-30現在、`.rodata` の主要ゲームデータと冒頭部分も用途別の `.inc` に構造化されています。
-> また、export済みBGM/SE、DirectSound波形、raw LZ77画像、マップHTMLも
-> 専用ディレクトリで管理されています。
+> 2026-09-07現在、`.rodata` の主要ゲームデータと冒頭部分も用途別の `.inc` に構造化されています。
+> また、export済みBGM/SE、DirectSound波形、raw LZ77画像、マップHTMLに加え、
+> 一部の map event/script/text も map 別ソースとして管理されています。
 
 このドキュメントは、日本版『ポケットモンスター エメラルド』（pokeemerald-jp）のROM構造を説明します。
 
@@ -35,7 +35,8 @@
 
 `data/event_scripts.s` は ROM 内のイベントスクリプトと文字列データを定義するセクションです。
 多くのデータは現在も `.incbin "baserom.gba"` による生バイナリ取り込みですが、
-一部のテキストは `.include "data/text/*.inc"` によって `.string` 形式で編集可能になっています。
+一部のテキストと map script は `.include` によって `.string` や event script macro 形式で編集可能になっています。
+map 別に semanticize 済みのソースは主に `data/generated/event_scripts/maps/<Map>/` にあります。
 
 ### incbin ブロック一覧
 
@@ -52,7 +53,7 @@
 | `PetalburgCity_MapScripts` | `0x1db7e8` | `0x260b` | `0x81DB7E8` | 不明 | 中ブロック |
 | `EventScript_JP_081DDDF3` | `0x1dddf3` | `0x4a04` | `0x81DDDF3` | 不明 | 大ブロック |
 | `EventScript_JP_081E27F7` | `0x1e27f7` | `0x1d35` | `0x81E27F7` | 一部 | **テキスト化済み**（ミシロタウンNPC3件） |
-| テキストインクルード | — | — | — | はい | `data/text/littleroot_town.inc` |
+| テキストインクルード | — | — | — | はい | `data/text/maps/littleroot_town.inc` |
 | `gText_Rom_1E45F1` | `0x1e45f1` | `0x8cbc` | `0x81E45F1` | 不明 | 大ブロック |
 | `gDataBlock_Rom_1ED2AD` | `0x1ed2ad` | `0x2f0f` | `0x81ED2AD` | 不明 | 中ブロック |
 | `LittlerootTown_BrendansHouse_2F_EventScript_PC` | `0x1f01bc` | `0x32` | `0x81F01BC` | 不明 | 小ブロック |
@@ -60,7 +61,7 @@
 | `EventScript_JP_081F0D9F` | `0x1f0d9f` | `0x3c` | `0x81F0D9F` | 不明 | 小ブロック |
 | `EventScript_JP_081F0DDB` | `0x1f0ddb` | `0xc96` | `0x81F0DDB` | 不明 | 中ブロック |
 | `LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall` | `0x1f1a71` | `0xc` | `0x81F1A71` | いいえ | 小ブロック（ヘッダ） |
-| テキストインクルード | — | — | — | はい | `data/text/birch_lab.inc`（25件） |
+| テキストインクルード | — | — | — | はい | `data/text/maps/birch_lab.inc`（25件） |
 | `gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational` | `0x1f217c` | `0x20894` | `0x81F217C` | 不明 | ⭐最大ブロック（133.3KB） |
 | `EventScript_JP_08202410` | `0x202410` | `0xb672` | `0x8202410` | 不明 | 大ブロック（46.7KB） |
 | `EventScript_JP_0820DA82` | `0x20da82` | `0xf` | `0x820DA82` | 不明 | 小ブロック |
@@ -95,7 +96,7 @@
 | `gBirchDexRatingText_OnANationwideBasis` | `0x26316a` | `0x11d5` | `0x826316A` | 不明 | 中ブロック |
 | `EventScriptData_JP_08264358` | `0x264358` | `0x12957` | `0x8264358` | 不明 | 大ブロック（76.3KB） |
 | `EventScript_JP_08276CAF` ~ | `0x276caf` | オダマキOP周辺 | — | 一部 | オダマキ博士のオープニング |
-| テキストインクルード | — | — | — | はい | `data/text/birch_speech.inc`（8件） |
+| テキストインクルード | — | — | — | はい | `data/text/events/birch_speech.inc`（8件） |
 | `gMovesWithQuietBGM` ~ | `0x2772f0` | 継続 | — | 不明 | 中ブロック群 |
 | `gBattleAnims_Special` | `0x277908` | `0xf328` | `0x8277908` | 不明 | 大ブロック（62.2KB） |
 | `gBattleScriptsForMoveEffects` ~ | `0x286c30` | 多数の小ブロック | — | 不明 | 小ブロック群 |
@@ -113,7 +114,7 @@
 | 元のブロック | `EventScript_JP_081E27F7`（0x1e27f7, 0xaab6） |
 | ROMオフセット範囲 | `0x1e452c` ~ `0x1e45f1` |
 | 分割後の前半 | `EventScript_JP_081E27F7`: `0x1e27f7` 〜 `0x1e452c`（`0x1d35`バイト） |
-| テキスト | `data/text/littleroot_town.inc`（3件、`0x34+0x5c+0x35`バイト） |
+| テキスト | `data/text/maps/littleroot_town.inc`（3件、`0x34+0x5c+0x35`バイト） |
 | 分割後の後半 | `gText_Rom_1E45F1`: `0x1e45f1` 〜 `0x1ed2ad`（`0x8cbc`バイト） |
 
 ### 2. オダマキ研究所（25件）
@@ -123,7 +124,7 @@
 | 元のブロック | `LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall`（0x1f1a71, 0x1099f） |
 | ROMオフセット範囲 | `0x1f1a7d` ~ `0x1f217c` |
 | 分割後の前半 | `LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall`: `0x1f1a71` 〜 `0x1f1a7d`（`0xc`バイト） |
-| テキスト | `data/text/birch_lab.inc`（25件、`0x6ff`バイト） |
+| テキスト | `data/text/maps/birch_lab.inc`（25件、`0x6ff`バイト） |
 | 分割後の後半 | `gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational`: `0x1f217c` 〜 `0x202b0b`（`0x20894`バイト） |
 
 ### 3. オダマキ博士オープニング（8件）
@@ -132,7 +133,7 @@
 |---|---|
 | ROMオフセット範囲 | `0x277095` ~ `0x2772f0` |
 | ブロック内位置 | birch_speech.inc で直接テキスト化 |
-| テキスト | `data/text/birch_speech.inc`（8件） |
+| テキスト | `data/text/events/birch_speech.inc`（8件） |
 
 ---
 
@@ -190,6 +191,8 @@
 | `data/wild_encounters/` | 通常・大量発生・バトルピラミッドの野生出現 |
 | `data/decorations/` | もようがえデータ・説明・タイル |
 | `data/pokeball/` | ボール画像テーブル |
+| `data/generated/event_scripts/maps/` | map 別の semanticized script/text |
+| `data/maps/modules/map_events_data.inc` | semantic macro 化された map event table |
 | `audio/songs/` | export済みBGM/SEの exact song asset |
 | `audio/direct_sound/` | DirectSound波形WAV |
 | `graphics/lz77_raw/` | raw LZ77由来の意味名PNG |

@@ -26,15 +26,15 @@ cmake --build build --parallel
 
 ---
 
-## 現在の進捗（2026-08-30）
+## 現在の進捗（2026-09-07）
 
 ### 完了した内容
 
-- オダマキ博士のオープニングを `data/text/birch_speech.inc` で編集可能にした。
-- ミシロタウンNPC 3件を `data/text/littleroot_town.inc` としてテキスト化した。
-- オダマキ研究所テキスト 25件を `data/text/birch_lab.inc` としてテキスト化した。
-- ミシロタウン看板テキストを `data/text/littleroot_signs.inc` としてテキスト化した。
-- どちらも元のROMアドレスと占有サイズを維持するため、既存のイベント・コードからのポインタはそのまま有効である。
+- オダマキ博士のオープニングを `data/text/events/birch_speech.inc` で編集可能にした。
+- ミシロタウンNPC 3件を `data/text/maps/littleroot_town.inc` としてテキスト化した。
+- オダマキ研究所テキスト 25件を `data/text/maps/birch_lab.inc` としてテキスト化した。
+- ミシロタウン看板テキストを `data/text/maps/littleroot_town.inc` と map text source で編集可能にした。
+- これらは元のROMアドレスと占有サイズを維持するため、既存のイベント・コードからのポインタはそのまま有効である。
 - CMake でビルドと `compare` ターゲットを実行し、SHA-1 `d7cf8f156ba9c455d164e1ea780a6bf1945465c2` の一致を確認した。
 - **テキスト一括抽出基盤を構築**：`tools/extract_all_text.py` により、`script_data` セクション（6,741スロット）と `.rodata` セクション（6,158スロット）の全通常テキストを `data/text/generated/*.inc` に固定アドレスで抽出した。
 - **rodata データの分割・構造化完了**：`data/text/rodata/` 以下に戦闘・コンテスト・クレジット・アイテム・マップ・メニュー・技・ポケモン・リボンデータを分割・構造化。
@@ -44,14 +44,16 @@ cmake --build build --parallel
 - **DirectSound波形をWAV化**：493件を `audio/direct_sound/**/*.wav` から生成する。
 - **マップ確認/編集HTMLを追加**：全マップ分のHTMLを `map_layout_editor/` に置き、メタタイル、進入値、Z coord/高さを確認できる。
 - **raw LZ77画像をPNG化**：画像として往復可能な35件を `graphics/lz77_raw/*.png` に移行し、非画像の `08912744.u8` だけを `.u8` として残した。
-- **matching C化を継続**：`src/*.c` は111ファイル。隣接配置できる小断片は結合済みで、ASMを挟む断片は分割を維持する。
+- **map event/script semanticizationを継続**：`data/maps/modules/map_events_data.inc` と `data/generated/event_scripts/maps/` で map event table、script、text を意味名化している。
+- **matching C化を継続**：`src/*.c` は287ファイル。隣接配置できる小断片は結合済みで、ASMを挟む断片は分割を維持する。
 - テキスト編集方法は [text_editing.md](text_editing.md) に集約。
 
 ### 次の作業
 
-1. gameplay/application ASM の matching C 化
-2. 残るraw資産の semanticize と編集可能形式への移行
-3. `mode=authored` による新規BGM/SE追加経路の整備
+1. 次の map event/script semanticization 候補を1バッチ選び、static proof と exact-ROM gate を通して commit する
+2. gameplay/application ASM の matching C 化
+3. 残るraw資産の semanticize と編集可能形式への移行
+4. `mode=authored` による新規BGM/SE追加経路の整備
 
 ---
 
@@ -61,16 +63,16 @@ cmake --build build --parallel
 
 | 変えたい内容 | 編集するファイル | ラベル / 箇所 | ゲーム内での効果 |
 |---|---|---|---|
-| オダマキ博士の最初のあいさつ | `data/text/birch_speech.inc` | `gText_Birch_Welcome` | ニューゲーム開始直後の博士セリフ冒頭 |
+| オダマキ博士の最初のあいさつ | `data/text/events/birch_speech.inc` | `gText_Birch_Welcome` | ニューゲーム開始直後の博士セリフ冒頭 |
 | 同上・「ポケモンとは」の続き | 同上 | `gText_Birch_MainSpeech` など | オープニング一連のセリフ |
 | 性別確認・名前確認など | 同上 | `gText_Birch_BoyOrGirl` 等 | オープニングの各メッセージ |
 | 日本語の文字↔バイト対応 | `data/charmap/charmap.txt` | 各文字の定義 | `.string` のエンコード結果全体 |
-| オダマキ研究所の助手セリフ | `data/text/birch_lab.inc` | `gText_BirchLab_Aide_*` | 研究所助手の会話 |
+| オダマキ研究所の助手セリフ | `data/text/maps/birch_lab.inc` | `gText_BirchLab_Aide_*` | 研究所助手の会話 |
 | オダマキ研究所の博士セリフ | 同上 | `gText_BirchLab_Birch_*` | 研究所での博士会話 |
 | オダマキ研究所のライバルセリフ | 同上 | `gText_BirchLab_May_*`, `gText_BirchLab_Brendan_*` | ライバルの会話 |
 | オダマキ研究所の環境テキスト | 同上 | `gText_BirchLab_*` | 研究所の機器・本棚の説明 |
-| ミシロタウンNPCセリフ | `data/text/littleroot_town.inc` | `gText_LittlerootTown_*` | ミシロタウンの住人会話 |
-| ミシロタウン看板 | `data/text/littleroot_signs.inc` | `gText_LittlerootSigns_*` | ミシロタウンの看板 |
+| ミシロタウンNPCセリフ | `data/text/maps/littleroot_town.inc` | `gText_LittlerootTown_*` | ミシロタウンの住人会話 |
+| ミシロタウン看板 | `data/text/maps/littleroot_town.inc` / `data/generated/event_scripts/maps/LittlerootTown/text.inc` | `gText_LittlerootTown_Sign_*` / `LittlerootTown_Text_TownSign` | ミシロタウンの看板 |
 
 ### 一括抽出済み（全通常テキスト）
 
@@ -117,7 +119,9 @@ build/pokeemerald_jp.gba
 | `data/wild_encounters/` | 野生出現テーブル | 出現種・レベル・出現率の編集 |
 | `data/decorations/` | もようがえデータ・説明・タイル | ひみつきち用アイテムの編集 |
 | `data/pokeball/` | ボール画像テーブル | ボール画像参照の編集 |
-| `data/event_scripts.s` | イベントスクリプト・文字列データの置き場 | 一部を `.include` でテキスト化済み |
+| `data/event_scripts.s` | イベントスクリプト・文字列データの入口 | 生成済み script/text include と生データの配置を束ねる |
+| `data/generated/event_scripts/maps/` | マップ別イベントスクリプト・テキスト | 意味名、固定長ガード、元ROMアドレスコメント付きで編集可能 |
+| `data/maps/modules/map_events_data.inc` | マップイベントテーブル | `semantic_object_event` などのマクロで object/warp/coord/bg event を定義 |
 | `data/text/` | 人間が読めるセリフソース | **ここを増やすのが Phase 2 の主作業** |
 | `data/text/generated/` | **一括抽出された全通常テキスト** | 6,741 + 6,158 スロットを固定アドレスで編集可能 |
 | `data/text/generated/manifest.json` | 抽出テキストのマニフェスト | ラベル・ROMアドレス・元バイト長・検証根拠を格納 |
@@ -147,7 +151,7 @@ build/pokeemerald_jp.gba
 | 状態 | 方法 |
 |---|---|
 | **一括抽出済み**（`data/text/generated/*.inc`） | 対応するラベルの `.string` を編集 → `cmake --build build --parallel`。元のバイト長以下であれば自由に編集可能。詳細は [text_editing.md](text_editing.md) 参照 |
-| **個別テキスト化済み**（オダマキOP・ミシロタウンNPC・研究所・看板） | 対応する `data/text/*.inc` の `.string` を編集 → `cmake --build build --parallel` |
+| **個別テキスト化済み**（オダマキOP・ミシロタウンNPC・研究所・看板） | 対応する `data/text/events/*.inc`、`data/text/maps/*.inc`、または `data/generated/event_scripts/maps/<Map>/text.inc` の `.string` を編集 → `cmake --build build --parallel` |
 | **まだ `.incbin`** | ① ROM上の文字列アドレスを特定 ② `.incbin` をやめて `.string` 化 ③ 長さを維持するため `.space` を使う ④ 参照元の即値アドレスをシンボルに変更（`asm/main_menu.s` の例を参照） |
 | **イベントスクリプトの小データ** | `data/event_scripts.s` で `.incbin` を `.string` に置換し、`$` と `.space` で終端・パディングを行う |
 
@@ -172,7 +176,7 @@ build/pokeemerald_jp.gba
 | ファイル | 内容 |
 |---|---|
 | `asm/main_menu.s` | タイトル・ニューゲーム・オダマキ会話のタスク処理 |
-| `data/text/birch_speech.inc` | そのときに表示する文言 |
+| `data/text/events/birch_speech.inc` | そのときに表示する文言 |
 
 セリフポインタは `gText_Birch_*` シンボルを参照しています（ハードコードアドレスから移行済み）。
 
@@ -255,7 +259,7 @@ Phase 3 で C・JSON・Porymap 連携を目指します。
 
 ## 実践例: オダマキの最初のセリフ
 
-1. `data/text/birch_speech.inc` を開く
+1. `data/text/events/birch_speech.inc` を開く
 2. `gText_Birch_Welcome` の `.string` を編集
 3. バイト数が 86 未満なら `.space` を調整（詳しくは [text_editing.md](text_editing.md)）
 4. `cmake --build build --parallel`
@@ -285,15 +289,15 @@ Phase 3 で C・JSON・Porymap 連携を目指します。
 | 項目 | 内容 |
 |---|---|
 | 元データ | `event_scripts.s` の `EventScript_JP_081E27F7` incbin ブロック（`0x1e27f7`, `0xaab6`バイト） |
-| 新ファイル | `data/text/littleroot_town.inc` |
+| 新ファイル | `data/text/maps/littleroot_town.inc` |
 | シンボル | `gText_LittlerootTown_FatMan_*`, `gText_LittlerootTown_Boy_*`, `gText_LittlerootTown_Twin_*` |
-| テキスト参照元 | 現在は repo 内の `data/text/littleroot_town.inc` と `data/event_scripts.s` |
+| テキスト参照元 | 現在は repo 内の `data/text/maps/littleroot_town.inc` と `data/event_scripts.s` |
 
 `EventScript_JP_081E27F7` ブロックは以下のように分割済み：
 
 ```
 .incbin baserom.gba, 0x1e27f7, 0x1d35  ← 手前
-                   .include "data/text/littleroot_town.inc"    ← テキスト3件
+                   .include "data/text/maps/littleroot_town.inc"    ← テキスト3件
 gText_Rom_1E45F1:  .incbin baserom.gba, 0x1e45f1, 0x8cbc  ← 残り
 ```
 
@@ -375,7 +379,7 @@ preproc のバイト出力と ROM のバイト列を比較して一致を確認�
 
 # 変更後
     .incbin "baserom.gba", 0x1e27f7, 0x1d35   ← テキスト直前まで
-    .include "data/text/littleroot_town.inc"       ← テキスト本体
+    .include "data/text/maps/littleroot_town.inc"       ← テキスト本体
 gText_Rom_1E45F1:
     .incbin "baserom.gba", 0x1e45f1, 0x8cbc   ← テキスト直後から
 ```
@@ -407,7 +411,7 @@ cat cmake/checksums/rom_jp.sha1
 
 これらは `EventScript_JP_081E27F7` ブロック（`0x1e27f7`, `0xaab6`バイト）内に連続して配置されている。
 
-`data/text/littleroot_town.inc` と `data/event_scripts.s` への分割は **実装済み**。
+`data/text/maps/littleroot_town.inc` と `data/event_scripts.s` への分割は **実装済み**。
 
 ---
 

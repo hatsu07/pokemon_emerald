@@ -5,7 +5,10 @@
 ## 概要
 
 イベントスクリプトは、ゲーム内のキャラクターの動作・会話・マップ遷移などを制御するスクリプト言語です。
-`data/event_scripts.s` に定義され、`script_data` セクションに配置されます。
+最終的には `script_data` セクションに配置されますが、現在の編集入口は
+`data/event_scripts.s` だけではなく、map 別に semanticize された
+`data/generated/event_scripts/maps/` と、map event table の
+`data/maps/modules/map_events_data.inc` にも分かれています。
 
 ---
 
@@ -22,8 +25,19 @@ gScriptCmdTable: @ 0x81DABAC
     .incbin "baserom.gba", 0x1dabac, 0x384
 ```
 
-各ブロックは `.incbin` でROMから直接バイナリを取り込んでいます。
-テキスト化が進んだブロックは `.include "data/text/*.inc"` に置き換えられています。
+各ブロックはもともと `.incbin` でROMから直接バイナリを取り込んでいました。
+テキスト化・semanticize が進んだブロックは `.include` に置き換えられ、
+`.string`、event script macro、`semantic_object_event` などの意味を持つソースになっています。
+
+### 主な編集入口
+
+| パス | 内容 |
+|---|---|
+| `data/generated/event_scripts/maps/<Map>/text.inc` | map 別の会話・看板・説明文。固定長ガード付き |
+| `data/generated/event_scripts/maps/<Map>/script_data.inc` | map 別のイベントスクリプト、map script dispatch、movement など |
+| `data/generated/event_scripts/modules/` | 共通イベント、施設、特殊モジュールなど map 単位で切りにくい script/text |
+| `data/maps/modules/map_events_data.inc` | object / warp / coord / bg event の semantic macro 定義 |
+| `data/text/events/`、`data/text/maps/` | 早期に個別分離された編集用テキスト |
 
 ### ブロックの種類
 
