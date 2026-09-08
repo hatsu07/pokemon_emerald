@@ -30,7 +30,6 @@ FortreeCity_House5_Text_Zigzagoon: @ 0x082053E4
 	.endif
 	@ analyzed canonical ROM range 0x082053F0-0x0820545B
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_082053F0: @ 0x082053F0
 	.byte 0x00
 .globl FortreeCity_DecorationShop_EventScript_MerchandiseSentToPC
 FortreeCity_DecorationShop_EventScript_MerchandiseSentToPC: @ 0x082053F1

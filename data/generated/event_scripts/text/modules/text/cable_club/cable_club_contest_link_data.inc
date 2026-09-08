@@ -50,7 +50,6 @@ gText_PleaseWaitForLink_Copy_Rom_24A65D: @ 0x0824A65D
 	.endif
 	@ analyzed canonical ROM range 0x0824A67B-0x0824A6A9
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0824A67B: @ 0x0824A67B
 EventText_JP_0824A67B: @ 0x0824A67B
 	.string "またの　さんかを　おまち　してます!{EOS}"
 EventText_JP_0824A68E: @ 0x0824A68E

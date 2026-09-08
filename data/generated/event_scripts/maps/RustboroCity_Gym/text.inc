@@ -250,7 +250,6 @@ RustboroCity_Gym_Text_RoxanneRematchNeedTwoMons: @ 0x08202B8B
 	.endif
 	@ analyzed canonical ROM range 0x08202C1A-0x08202E23
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08202C1A: @ 0x08202C1A
 	.byte 0x00
 .globl RustboroCity_PokemonSchool_EventScript_Blackboard
 RustboroCity_PokemonSchool_EventScript_Blackboard: @ 0x08202C1B

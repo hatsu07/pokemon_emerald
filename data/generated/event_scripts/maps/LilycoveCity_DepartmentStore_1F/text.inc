@@ -80,7 +80,6 @@ LilycoveCity_DepartmentStore_1F_Text_SpreadWordAboutWirelessComm: @ 0x0820A8FE
 	.endif
 	@ analyzed canonical ROM range 0x0820A920-0x0820A99F
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0820A920: @ 0x0820A920
 	.byte 0x00
 .globl LilycoveCity_DepartmentStore_2F_EventScript_LearnToUseItemsProperly
 LilycoveCity_DepartmentStore_2F_EventScript_LearnToUseItemsProperly: @ 0x0820A921

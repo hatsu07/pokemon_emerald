@@ -30,7 +30,6 @@ MossdeepCity_Mart_Text_NetAndDiveBallsRare: @ 0x0820C681
 	.endif
 	@ analyzed canonical ROM range 0x0820C6FA-0x0820C74D
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0820C6FA: @ 0x0820C6FA
 	.byte 0x00
 .globl MossdeepCity_House3_EventScript_SuperRodFisherman
 MossdeepCity_House3_EventScript_SuperRodFisherman: @ 0x0820C6FB

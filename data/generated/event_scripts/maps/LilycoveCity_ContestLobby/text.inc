@@ -170,7 +170,6 @@ LilycoveCity_ContestLobby_Text_MadePokeblocksWithFamily: @ 0x0820775B
 	.endif
 	@ analyzed canonical ROM range 0x082077B9-0x08207A82
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_082077B9: @ 0x082077B9
 	.byte 0x00
 .globl LilycoveCity_ContestHall_EventScript_Boy1
 LilycoveCity_ContestHall_EventScript_Boy1: @ 0x082077BA

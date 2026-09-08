@@ -20,7 +20,6 @@ LilycoveCity_House1_Text_Kecleon: @ 0x08209FCF
 	.endif
 	@ analyzed canonical ROM range 0x08209FDC-0x0820A01D
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08209FDC: @ 0x08209FDC
 	.byte 0x00
 .globl LilycoveCity_House2_EventScript_FatMan
 LilycoveCity_House2_EventScript_FatMan: @ 0x08209FDD

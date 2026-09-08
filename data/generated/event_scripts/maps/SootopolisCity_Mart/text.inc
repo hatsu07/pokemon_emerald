@@ -40,7 +40,6 @@ SootopolisCity_Mart_Text_DidSomethingAwaken: @ 0x0820F2E8
 	.endif
 	@ analyzed canonical ROM range 0x0820F300-0x0820F354
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0820F300: @ 0x0820F300
 	.byte 0x00
 .globl SootopolisCity_House1_EventScript_BrickBreakBlackBelt
 SootopolisCity_House1_EventScript_BrickBreakBlackBelt: @ 0x0820F301

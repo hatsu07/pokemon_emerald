@@ -30,7 +30,6 @@ SootopolisCity_House2_Text_OughtToVisitAndSee: @ 0x0820F45E
 	.endif
 	@ analyzed canonical ROM range 0x0820F479-0x0820F4AB
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0820F479: @ 0x0820F479
 	.byte 0x00
 .globl SootopolisCity_House3_EventScript_Woman
 SootopolisCity_House3_EventScript_Woman: @ 0x0820F47A

@@ -50,7 +50,6 @@ SootopolisCity_House6_Text_LovePlushDolls: @ 0x0820F7AA
 	.endif
 	@ analyzed canonical ROM range 0x0820F7BA-0x0820F7CC
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0820F7BA: @ 0x0820F7BA
 	.byte 0x00
 .globl SootopolisCity_House7_EventScript_CityFromEruptedVolcano
 SootopolisCity_House7_EventScript_CityFromEruptedVolcano: @ 0x0820F7BB

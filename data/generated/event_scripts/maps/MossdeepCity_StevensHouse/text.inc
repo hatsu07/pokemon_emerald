@@ -90,7 +90,6 @@ MossdeepCity_StevensHouse_Text_CollectionOfRareRocks: @ 0x0820CC3F
 	.endif
 	@ analyzed canonical ROM range 0x0820CC5B-0x0820CCB4
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0820CC5B: @ 0x0820CC5B
 	.byte 0x00
 .globl MossdeepCity_House4_EventScript_Woman
 MossdeepCity_House4_EventScript_Woman: @ 0x0820CC5C

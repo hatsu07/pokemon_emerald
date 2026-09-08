@@ -20,7 +20,6 @@ FortreeCity_House3_Text_OhYouHavePokedex: @ 0x0820516E
 	.endif
 	@ analyzed canonical ROM range 0x082051A2-0x08205254
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_082051A2: @ 0x082051A2
 	.byte 0x00
 .globl FortreeCity_House4_EventScript_BringsWorldCloserTogether
 FortreeCity_House4_EventScript_BringsWorldCloserTogether: @ 0x082051A3

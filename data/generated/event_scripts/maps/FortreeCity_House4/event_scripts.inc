@@ -1,6 +1,5 @@
 	@ analyzed canonical ROM range 0x08205343-0x08205368
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08205343: @ 0x08205343
 	.byte 0x00
 .globl FortreeCity_House5_EventScript_TreeHousesAreGreat
 FortreeCity_House5_EventScript_TreeHousesAreGreat: @ 0x08205344

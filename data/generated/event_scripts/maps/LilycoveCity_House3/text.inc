@@ -80,7 +80,6 @@ LilycoveCity_House3_Text_GoingToEnterContest: @ 0x0820A4F2
 	.endif
 	@ analyzed canonical ROM range 0x0820A51A-0x0820A52C
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0820A51A: @ 0x0820A51A
 	.byte 0x00
 .globl LilycoveCity_House4_EventScript_MysteriesAtBottomOfSea
 LilycoveCity_House4_EventScript_MysteriesAtBottomOfSea: @ 0x0820A51B

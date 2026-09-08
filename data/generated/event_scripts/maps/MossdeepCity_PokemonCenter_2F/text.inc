@@ -10,7 +10,6 @@ MossdeepCity_PokemonCenter_2F_Text_Woman5: @ 0x0820C57A
 	.endif
 	@ analyzed canonical ROM range 0x0820C5B2-0x0820C5FC
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0820C5B2: @ 0x0820C5B2
 	.byte 0x00
 .globl MossdeepCity_Mart_EventScript_Clerk
 MossdeepCity_Mart_EventScript_Clerk: @ 0x0820C5B3

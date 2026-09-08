@@ -30,7 +30,6 @@ FortreeCity_Mart_Text_RareCandyMakesMonGrow: @ 0x08204E70
 	.endif
 	@ analyzed canonical ROM range 0x08204E9B-0x08204F52
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08204E9B: @ 0x08204E9B
 	.byte 0x00
 .globl FortreeCity_House2_EventScript_HiddenPowerGiver
 FortreeCity_House2_EventScript_HiddenPowerGiver: @ 0x08204E9C

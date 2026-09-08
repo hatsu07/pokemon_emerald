@@ -28,7 +28,6 @@ LilycoveCity_DepartmentStore_3F_Text_GaveCarbosToSpeedUpMon: @ 0x0820AB2C
 	.endif
 	@ analyzed canonical ROM range 0x0820AB4E-0x0820ABB3
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0820AB4E: @ 0x0820AB4E
 	.byte 0x00
 .globl LilycoveCity_DepartmentStore_4F_EventScript_AttackOrDefenseTM
 LilycoveCity_DepartmentStore_4F_EventScript_AttackOrDefenseTM: @ 0x0820AB4F

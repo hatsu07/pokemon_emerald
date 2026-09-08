@@ -20,7 +20,6 @@ RustboroCity_Flat2_3F_Text_PresidentsSonAlsoCollectsRareStones: @ 0x082040EE
 	.endif
 	@ analyzed canonical ROM range 0x08204117-0x0820413C
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08204117: @ 0x08204117
 	.byte 0x00
 .globl RustboroCity_House3_EventScript_IGivePerfectlySuitedNicknames
 RustboroCity_House3_EventScript_IGivePerfectlySuitedNicknames: @ 0x08204118

@@ -30,7 +30,6 @@ LilycoveCity_DepartmentStore_2F_Text_StockUpOnItems: @ 0x0820A9EB
 	.endif
 	@ analyzed canonical ROM range 0x0820AA19-0x0820AA88
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0820AA19: @ 0x0820AA19
 	.byte 0x00
 .globl LilycoveCity_DepartmentStore_3F_EventScript_LeftClerk
 LilycoveCity_DepartmentStore_3F_EventScript_LeftClerk: @ 0x0820AA1A

@@ -40,7 +40,6 @@ SootopolisCity_House3_Text_TrainerFanClubWasWild: @ 0x0820F542
 	.endif
 	@ analyzed canonical ROM range 0x0820F593-0x0820F5B8
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0820F593: @ 0x0820F593
 	.byte 0x00
 .globl SootopolisCity_House4_EventScript_AncientTreasuresWaitingInSea
 SootopolisCity_House4_EventScript_AncientTreasuresWaitingInSea: @ 0x0820F594

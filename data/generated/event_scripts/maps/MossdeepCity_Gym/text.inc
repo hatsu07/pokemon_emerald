@@ -518,7 +518,6 @@ MossdeepCity_Gym_Text_TateAndLizaRematchNeedTwoMons: @ 0x0820C283
 	.endif
 	@ analyzed canonical ROM range 0x0820C332-0x0820C36B
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0820C332: @ 0x0820C332
 	.byte 0x00
 .globl MossdeepCity_House1_EventScript_BlackBelt
 MossdeepCity_House1_EventScript_BlackBelt: @ 0x0820C333

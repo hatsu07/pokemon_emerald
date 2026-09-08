@@ -30,7 +30,6 @@ SootopolisCity_House4_Text_Azumarill: @ 0x0820F64D
 	.endif
 	@ analyzed canonical ROM range 0x0820F657-0x0820F669
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0820F657: @ 0x0820F657
 	.byte 0x00
 .globl SootopolisCity_House5_EventScript_SootopolisMtPyreConnection
 SootopolisCity_House5_EventScript_SootopolisMtPyreConnection: @ 0x0820F658

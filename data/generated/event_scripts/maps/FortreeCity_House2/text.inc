@@ -64,7 +64,6 @@ FortreeCity_House2_Text_YouGuessedWrong: @ 0x082050C0
 	.endif
 	@ analyzed canonical ROM range 0x082050D0-0x082050E2
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_082050D0: @ 0x082050D0
 	.byte 0x00
 .globl FortreeCity_House3_EventScript_MetStevenHadAmazingPokemon
 FortreeCity_House3_EventScript_MetStevenHadAmazingPokemon: @ 0x082050D1

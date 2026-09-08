@@ -28,7 +28,6 @@ SootopolisCity_House1_Text_Kecleon: @ 0x0820F3B7
 	.endif
 	@ analyzed canonical ROM range 0x0820F3C6-0x0820F3FA
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0820F3C6: @ 0x0820F3C6
 	.byte 0x00
 .globl SootopolisCity_House2_EventScript_ExpertF
 SootopolisCity_House2_EventScript_ExpertF: @ 0x0820F3C7

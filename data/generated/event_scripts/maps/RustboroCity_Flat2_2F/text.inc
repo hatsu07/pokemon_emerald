@@ -30,7 +30,6 @@ RustboroCity_Flat2_2F_Text_GoingToWorkAtDevonToo: @ 0x08204087
 	.endif
 	@ analyzed canonical ROM range 0x082040B5-0x082040C7
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_082040B5: @ 0x082040B5
 	.byte 0x00
 .globl RustboroCity_Flat2_3F_EventScript_PresidentCollectsRareStones
 RustboroCity_Flat2_3F_EventScript_PresidentCollectsRareStones: @ 0x082040B6

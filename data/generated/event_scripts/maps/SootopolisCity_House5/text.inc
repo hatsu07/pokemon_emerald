@@ -20,7 +20,6 @@ SootopolisCity_House5_Text_BrotherUsedToStudySea: @ 0x0820F6B4
 	.endif
 	@ analyzed canonical ROM range 0x0820F6D0-0x0820F737
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0820F6D0: @ 0x0820F6D0
 	.byte 0x00
 .globl SootopolisCity_House6_EventScript_Woman
 SootopolisCity_House6_EventScript_Woman: @ 0x0820F6D1

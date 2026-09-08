@@ -30,7 +30,6 @@ RustboroCity_Mart_Text_GettingEscapeRopeJustInCase: @ 0x082036D4
 	.endif
 	@ analyzed canonical ROM range 0x08203714-0x08203726
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08203714: @ 0x08203714
 	.byte 0x00
 .globl RustboroCity_Flat1_1F_EventScript_Man
 RustboroCity_Flat1_1F_EventScript_Man: @ 0x08203715

@@ -70,7 +70,6 @@ LilycoveCity_CoveLilyMotel_1F_Text_BetterGetWorkingOnGuestsDinner: @ 0x08205812
 	.endif
 	@ analyzed canonical ROM range 0x08205887-0x08205928
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08205887: @ 0x08205887
 	.byte 0x00
 .globl LilycoveCity_CoveLilyMotel_2F_EventScript_GameDesigner
 LilycoveCity_CoveLilyMotel_2F_EventScript_GameDesigner: @ 0x08205888

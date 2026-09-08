@@ -30,7 +30,6 @@ RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees: @ 0x08203ED7
 	.endif
 	@ analyzed canonical ROM range 0x08203F15-0x08203F27
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08203F15: @ 0x08203F15
 	.byte 0x00
 .globl RustboroCity_House2_EventScript_TrainerSchoolExcellent
 RustboroCity_House2_EventScript_TrainerSchoolExcellent: @ 0x08203F16

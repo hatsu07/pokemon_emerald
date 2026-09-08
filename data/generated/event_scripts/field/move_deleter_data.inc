@@ -90,7 +90,6 @@ LilycoveCity_MoveDeletersHouse_Text_CantForgetSurf: @ 0x08209F4A
 	.endif
 	@ analyzed canonical ROM range 0x08209F66-0x08209F82
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08209F66: @ 0x08209F66
 	.byte 0x00
 .globl LilycoveCity_House1_EventScript_PokemonPartnersNotTools
 LilycoveCity_House1_EventScript_PokemonPartnersNotTools: @ 0x08209F67

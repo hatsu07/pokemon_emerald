@@ -20,7 +20,6 @@ RustboroCity_House2_Text_RoxanneKnowsALot: @ 0x08203F64
 	.endif
 	@ analyzed canonical ROM range 0x08203F99-0x08203FB5
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08203F99: @ 0x08203F99
 	.byte 0x00
 .globl RustboroCity_Flat2_1F_EventScript_DevonWorkersLiveHere
 RustboroCity_Flat2_1F_EventScript_DevonWorkersLiveHere: @ 0x08203F9A

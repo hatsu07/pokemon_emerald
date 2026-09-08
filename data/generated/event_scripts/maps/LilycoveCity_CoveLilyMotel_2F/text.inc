@@ -90,7 +90,6 @@ LilycoveCity_CoveLilyMotel_2F_Text_ContestsDoTakeStrategy: @ 0x08205BA3
 	.endif
 	@ analyzed canonical ROM range 0x08205BE2-0x08205D74
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08205BE2: @ 0x08205BE2
 	.byte 0x00
 .globl LilycoveCity_LilycoveMuseum_1F_EventScript_Greeter
 LilycoveCity_LilycoveMuseum_1F_EventScript_Greeter: @ 0x08205BE3

@@ -20,7 +20,6 @@ LilycoveCity_House4_Text_UnderwaterTrenchMossdeepSootopolis: @ 0x0820A56C
 	.endif
 	@ analyzed canonical ROM range 0x0820A5AF-0x0820A782
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0820A5AF: @ 0x0820A5AF
 	.byte 0x00
 .globl LilycoveCity_DepartmentStore_1F_EventScript_Greeter
 LilycoveCity_DepartmentStore_1F_EventScript_Greeter: @ 0x0820A5B0

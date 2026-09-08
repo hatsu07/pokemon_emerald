@@ -60,7 +60,6 @@ RustboroCity_House1_Text_AllSortsOfPlaces: @ 0x08203D38
 	.endif
 	@ analyzed canonical ROM range 0x08203D7C-0x08203DBB
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08203D7C: @ 0x08203D7C
 	.byte 0x00
 .globl RustboroCity_CuttersHouse_EventScript_Cutter
 RustboroCity_CuttersHouse_EventScript_Cutter: @ 0x08203D7D
