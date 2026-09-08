@@ -1324,6 +1324,8 @@ gText_Rom_5AA746: @ 0x085AA746
 
 	@ src/battle_message.c:504 battle_message_line_504
 	.globl gText_Rom_5AA797
+	.globl gBattleStringJP_PKMNSXCUREDYPROBLEM
+gBattleStringJP_PKMNSXCUREDYPROBLEM: @ STRINGID STRINGID_PKMNSXCUREDYPROBLEM semantic alias; opaque base retained
 gText_Rom_5AA797: @ 0x085AA797
 	.string "{B_SCR_NAME_WITH_PREFIX}は {B_SCR_ABILITY}で\n{B_BUFF1}じょうたいが なおった!{EOS}"
 	.if (. - gText_Rom_5AA797) > 0x17

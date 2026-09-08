@@ -383,7 +383,7 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gText_Rom_5AA746 + 0x15
 	.4byte gText_Rom_5AA746 + 0x28
 	.4byte gText_Rom_5AA746 + 0x3F
-	.4byte gText_Rom_5AA797 @ +0x4B0
+	.4byte gBattleStringJP_PKMNSXCUREDYPROBLEM @ +0x4B0
 	.4byte gText_Rom_5AA797 + 0x17 @ +0x4B4
 	.4byte gText_Rom_5AA7BC @ +0x4B8
 	.4byte gBattleStringJP_ELECTRICITYWEAKENED @ +0x4BC
