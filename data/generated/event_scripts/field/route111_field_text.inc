@@ -1,166 +1,166 @@
-	@ field-script:0x1EA5B8 FieldScriptText_1EAAFC
-	.globl FieldScriptText_1EAAFC
-FieldScriptText_1EAAFC: @ 0x081EAAFC
+	@ field-script:0x1EA5B8 Route111_Text_VickyPostBattle
+	.globl Route111_Text_VickyPostBattle
+Route111_Text_VickyPostBattle: @ 0x081EAAFC
 	.string "あんた……　いそぎのたびで　ないのなら\nうちに　よっていって　おくれ……{EOS}"
-	.if (. - FieldScriptText_1EAAFC) > 0x25
-	.error "FieldScriptText_1EAAFC may not grow beyond its original slot"
+	.if (. - Route111_Text_VickyPostBattle) > 0x25
+	.error "Route111_Text_VickyPostBattle may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EAAFC) < 0x25
-	.space 0x25 - (. - FieldScriptText_1EAAFC)
+	.if (. - Route111_Text_VickyPostBattle) < 0x25
+	.space 0x25 - (. - Route111_Text_VickyPostBattle)
 	.endif
-	@ field-script:0x1EA631 FieldScriptText_1EAB21
-	.globl FieldScriptText_1EAB21
-FieldScriptText_1EAB21: @ 0x081EAB21
+	@ field-script:0x1EA631 Route111_Text_ToughToKeepWinningUpTheRanks
+	.globl Route111_Text_ToughToKeepWinningUpTheRanks
+Route111_Text_ToughToKeepWinningUpTheRanks: @ 0x081EAB21
 	.string "もっと　ポケモン　きたえないと\nかちぬくのは　きびしそうだ\pいままでの　ジムリーダーより\nはるかに　つよいと　きくからな\lポケモンリーグにいる　してんのうは！{EOS}"
-	.if (. - FieldScriptText_1EAB21) > 0x50
-	.error "FieldScriptText_1EAB21 may not grow beyond its original slot"
+	.if (. - Route111_Text_ToughToKeepWinningUpTheRanks) > 0x50
+	.error "Route111_Text_ToughToKeepWinningUpTheRanks may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EAB21) < 0x50
-	.space 0x50 - (. - FieldScriptText_1EAB21)
+	.if (. - Route111_Text_ToughToKeepWinningUpTheRanks) < 0x50
+	.space 0x50 - (. - Route111_Text_ToughToKeepWinningUpTheRanks)
 	.endif
-	@ field-script:0x1EA63A FieldScriptText_1EAB71
-	.globl FieldScriptText_1EAB71
-FieldScriptText_1EAB71: @ 0x081EAB71
+	@ field-script:0x1EA63A Route111_Text_WinstrateFamilyDestroyedMe
+	.globl Route111_Text_WinstrateFamilyDestroyedMe
+Route111_Text_WinstrateFamilyDestroyedMe: @ 0x081EAB71
 	.string "カチヌキいっかに　いどんだけれど\n4にん　つづけての　ポケモンしょうぶは\lきびしいよな……　ボロまけ　したよ{EOS}"
-	.if (. - FieldScriptText_1EAB71) > 0x37
-	.error "FieldScriptText_1EAB71 may not grow beyond its original slot"
+	.if (. - Route111_Text_WinstrateFamilyDestroyedMe) > 0x37
+	.error "Route111_Text_WinstrateFamilyDestroyedMe may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EAB71) < 0x37
-	.space 0x37 - (. - FieldScriptText_1EAB71)
+	.if (. - Route111_Text_WinstrateFamilyDestroyedMe) < 0x37
+	.space 0x37 - (. - Route111_Text_WinstrateFamilyDestroyedMe)
 	.endif
-	@ field-script:0x1EA5FB FieldScriptText_1EABA8
+	@ field-script:0x1EA5FB Route111_Text_RouteSignMauville
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1EABA8
-FieldScriptText_1EABA8: @ 0x081EABA8
+	.globl Route111_Text_RouteSignMauville
+Route111_Text_RouteSignMauville: @ 0x081EABA8
 	.string "ここは　111ばん　どうろ\n{ESCAPE}{0x01}　キンセツシティ{EOS}"
-	.if (. - FieldScriptText_1EABA8) != 0x1a
-	.error "FieldScriptText_1EABA8 must retain its original byte length"
+	.if (. - Route111_Text_RouteSignMauville) != 0x1a
+	.error "Route111_Text_RouteSignMauville must retain its original byte length"
 	.endif
-	@ field-script:0x1EA604 FieldScriptText_1EABC2
-	.globl FieldScriptText_1EABC2
-FieldScriptText_1EABC2: @ 0x081EABC2
+	@ field-script:0x1EA604 Route111_Text_WinstrateHouseSign
+	.globl Route111_Text_WinstrateHouseSign
+Route111_Text_WinstrateHouseSign: @ 0x081EABC2
 	.string "われら　かぞくの　こころは　ひとつ\n「カチヌキ　ファミリーの　いえ」{EOS}"
-	.if (. - FieldScriptText_1EABC2) > 0x23
-	.error "FieldScriptText_1EABC2 may not grow beyond its original slot"
+	.if (. - Route111_Text_WinstrateHouseSign) > 0x23
+	.error "Route111_Text_WinstrateHouseSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EABC2) < 0x23
-	.space 0x23 - (. - FieldScriptText_1EABC2)
+	.if (. - Route111_Text_WinstrateHouseSign) < 0x23
+	.space 0x23 - (. - Route111_Text_WinstrateHouseSign)
 	.endif
-	@ field-script:0x1EA60D FieldScriptText_1EABE5
+	@ field-script:0x1EA60D Route111_Text_RouteSign112
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1EABE5
-FieldScriptText_1EABE5: @ 0x081EABE5
+	.globl Route111_Text_RouteSign112
+Route111_Text_RouteSign112: @ 0x081EABE5
 	.string "ここは　111ばん　どうろ\n{ESCAPE}{0x02}　112ばん　どうろ{EOS}"
-	.if (. - FieldScriptText_1EABE5) != 0x1c
-	.error "FieldScriptText_1EABE5 must retain its original byte length"
+	.if (. - Route111_Text_RouteSign112) != 0x1c
+	.error "Route111_Text_RouteSign112 must retain its original byte length"
 	.endif
-	@ field-script:0x1EA616 FieldScriptText_1EAC01
+	@ field-script:0x1EA616 Route111_Text_RouteSign113
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1EAC01
-FieldScriptText_1EAC01: @ 0x081EAC01
+	.globl Route111_Text_RouteSign113
+Route111_Text_RouteSign113: @ 0x081EAC01
 	.string "ここは　111ばん　どうろ\n{ESCAPE}{0x02}　113ばん　どうろ{EOS}"
-	.if (. - FieldScriptText_1EAC01) != 0x1c
-	.error "FieldScriptText_1EAC01 must retain its original byte length"
+	.if (. - Route111_Text_RouteSign113) != 0x1c
+	.error "Route111_Text_RouteSign113 must retain its original byte length"
 	.endif
-	@ field-script:0x1EA61F FieldScriptText_1EAC1D
-	.globl FieldScriptText_1EAC1D
-FieldScriptText_1EAC1D: @ 0x081EAC1D
+	@ field-script:0x1EA61F Route111_Text_OldLadysRestStopSign
+	.globl Route111_Text_OldLadysRestStopSign
+Route111_Text_OldLadysRestStopSign: @ 0x081EAC1D
 	.string "「ケンコーばあさんの　いえ」\nつかれたと　おもうなら　よってらっしゃい！{EOS}"
-	.if (. - FieldScriptText_1EAC1D) > 0x25
-	.error "FieldScriptText_1EAC1D may not grow beyond its original slot"
+	.if (. - Route111_Text_OldLadysRestStopSign) > 0x25
+	.error "Route111_Text_OldLadysRestStopSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EAC1D) < 0x25
-	.space 0x25 - (. - FieldScriptText_1EAC1D)
+	.if (. - Route111_Text_OldLadysRestStopSign) < 0x25
+	.space 0x25 - (. - Route111_Text_OldLadysRestStopSign)
 	.endif
-	@ field-script:0x1EA628 FieldScriptText_1EAC42
-	.globl FieldScriptText_1EAC42
-FieldScriptText_1EAC42: @ 0x081EAC42
+	@ field-script:0x1EA628 Route111_Text_TrainerTipsSpAtkSpDef
+	.globl Route111_Text_TrainerTipsSpAtkSpDef
+Route111_Text_TrainerTipsSpAtkSpDef: @ 0x081EAC42
 	.string "おとくな　けいじばん！！\pポケモンの　つよさを　あらわす　ことばで\nとくこう　とは\lとくしゅ　こうげきりょく　のこと！\pとくぼう　とは\nとくしゅ　ぼうぎょりょく　のこと　です！{EOS}"
-	.if (. - FieldScriptText_1EAC42) > 0x59
-	.error "FieldScriptText_1EAC42 may not grow beyond its original slot"
+	.if (. - Route111_Text_TrainerTipsSpAtkSpDef) > 0x59
+	.error "Route111_Text_TrainerTipsSpAtkSpDef may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EAC42) < 0x59
-	.space 0x59 - (. - FieldScriptText_1EAC42)
+	.if (. - Route111_Text_TrainerTipsSpAtkSpDef) < 0x59
+	.space 0x59 - (. - Route111_Text_TrainerTipsSpAtkSpDef)
 	.endif
-	@ field-script:0x1EA664 FieldScriptText_1EAC9B
-	.globl FieldScriptText_1EAC9B
-FieldScriptText_1EAC9B: @ 0x081EAC9B
+	@ field-script:0x1EA664 Route111_Text_ShouldBeMirageTowerAroundHere
+	.globl Route111_Text_ShouldBeMirageTowerAroundHere
+Route111_Text_ShouldBeMirageTowerAroundHere: @ 0x081EAC9B
 	.string "この　あたりに　すなで　できた\nとうが　たっている　はず　なんだが\pどうしたわけか\nみえるときと　みえないときが　あるのだ\pだから　わたしは　それを\nげんえいのとう　と　よんでいる……{EOS}"
-	.if (. - FieldScriptText_1EAC9B) > 0x5d
-	.error "FieldScriptText_1EAC9B may not grow beyond its original slot"
+	.if (. - Route111_Text_ShouldBeMirageTowerAroundHere) > 0x5d
+	.error "Route111_Text_ShouldBeMirageTowerAroundHere may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EAC9B) < 0x5d
-	.space 0x5d - (. - FieldScriptText_1EAC9B)
+	.if (. - Route111_Text_ShouldBeMirageTowerAroundHere) < 0x5d
+	.space 0x5d - (. - Route111_Text_ShouldBeMirageTowerAroundHere)
 	.endif
-	@ field-script:0x1EA682 FieldScriptText_1EACF8
-	.globl FieldScriptText_1EACF8
-FieldScriptText_1EACF8: @ 0x081EACF8
+	@ field-script:0x1EA682 Route111_Text_MirageTowerClearlyVisible
+	.globl Route111_Text_MirageTowerClearlyVisible
+Route111_Text_MirageTowerClearlyVisible: @ 0x081EACF8
 	.string "みえるぞ！　すなのとう　が！\nげんえい　と　よばれた　すなのとうが\nはっきりと　みえる！\pしかし　そのすがたは　はかなくて\nいまにも　くずれて　しまいそうだ……\pうーん　はいって　みたいが\nこわくて　ゆうきが　でん！{EOS}"
-	.if (. - FieldScriptText_1EACF8) > 0x6d
-	.error "FieldScriptText_1EACF8 may not grow beyond its original slot"
+	.if (. - Route111_Text_MirageTowerClearlyVisible) > 0x6d
+	.error "Route111_Text_MirageTowerClearlyVisible may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EACF8) < 0x6d
-	.space 0x6d - (. - FieldScriptText_1EACF8)
+	.if (. - Route111_Text_MirageTowerClearlyVisible) < 0x6d
+	.space 0x6d - (. - Route111_Text_MirageTowerClearlyVisible)
 	.endif
-	@ field-script:0x1EA678 FieldScriptText_1EAD65
-	.globl FieldScriptText_1EAD65
-FieldScriptText_1EAD65: @ 0x081EAD65
+	@ field-script:0x1EA678 Route111_Text_ThatWasShockingSandRainedDown
+	.globl Route111_Text_ThatWasShockingSandRainedDown
+Route111_Text_ThatWasShockingSandRainedDown: @ 0x081EAD65
 	.string "はー　びっくりした……\pいきなり　すなが　そらから\nバラバラと　ふって　きたんじゃ\pで　なかは　どうじゃった？\nやはり　すなの　オバケ　とか　でたか？{EOS}"
-	.if (. - FieldScriptText_1EAD65) > 0x4c
-	.error "FieldScriptText_1EAD65 may not grow beyond its original slot"
+	.if (. - Route111_Text_ThatWasShockingSandRainedDown) > 0x4c
+	.error "Route111_Text_ThatWasShockingSandRainedDown may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EAD65) < 0x4c
-	.space 0x4c - (. - FieldScriptText_1EAD65)
+	.if (. - Route111_Text_ThatWasShockingSandRainedDown) < 0x4c
+	.space 0x4c - (. - Route111_Text_ThatWasShockingSandRainedDown)
 	.endif
-	@ field-script:0x1EA66E FieldScriptText_1EADB1
-	.globl FieldScriptText_1EADB1
-FieldScriptText_1EADB1: @ 0x081EADB1
+	@ field-script:0x1EA66E Route111_Text_MirageTowerHasntBeenSeenSince
+	.globl Route111_Text_MirageTowerHasntBeenSeenSince
+Route111_Text_MirageTowerHasntBeenSeenSince: @ 0x081EADB1
 	.string "あれから\nすなのとう　は　みえなく　なった\pやはり　げんえいのとう　だったのか……{EOS}"
-	.if (. - FieldScriptText_1EADB1) > 0x2a
-	.error "FieldScriptText_1EADB1 may not grow beyond its original slot"
+	.if (. - Route111_Text_MirageTowerHasntBeenSeenSince) > 0x2a
+	.error "Route111_Text_MirageTowerHasntBeenSeenSince may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EADB1) < 0x2a
-	.space 0x2a - (. - FieldScriptText_1EADB1)
+	.if (. - Route111_Text_MirageTowerHasntBeenSeenSince) < 0x2a
+	.space 0x2a - (. - Route111_Text_MirageTowerHasntBeenSeenSince)
 	.endif
-	@ field-script:0x1EA345 FieldScriptText_1EADDB
-	.globl FieldScriptText_1EADDB
-FieldScriptText_1EADDB: @ 0x081EADDB
+	@ field-script:0x1EA345 Route111_Text_ClawFossilDisappeared
+	.globl Route111_Text_ClawFossilDisappeared
+Route111_Text_ClawFossilDisappeared: @ 0x081EADDB
 	.string "ツメのかせきは\nすなに　もぐって　しまった……{EOS}"
-	.if (. - FieldScriptText_1EADDB) > 0x18
-	.error "FieldScriptText_1EADDB may not grow beyond its original slot"
+	.if (. - Route111_Text_ClawFossilDisappeared) > 0x18
+	.error "Route111_Text_ClawFossilDisappeared may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EADDB) < 0x18
-	.space 0x18 - (. - FieldScriptText_1EADDB)
+	.if (. - Route111_Text_ClawFossilDisappeared) < 0x18
+	.space 0x18 - (. - Route111_Text_ClawFossilDisappeared)
 	.endif
-	@ field-script:0x1EA34F FieldScriptText_1EADF3
-	.globl FieldScriptText_1EADF3
-FieldScriptText_1EADF3: @ 0x081EADF3
+	@ field-script:0x1EA34F Route111_Text_RootFossilDisappeared
+	.globl Route111_Text_RootFossilDisappeared
+Route111_Text_RootFossilDisappeared: @ 0x081EADF3
 	.string "ねっこのかせきは\nすなに　もぐって　しまった……{EOS}"
-	.if (. - FieldScriptText_1EADF3) > 0x19
-	.error "FieldScriptText_1EADF3 may not grow beyond its original slot"
+	.if (. - Route111_Text_RootFossilDisappeared) > 0x19
+	.error "Route111_Text_RootFossilDisappeared may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EADF3) < 0x19
-	.space 0x19 - (. - FieldScriptText_1EADF3)
+	.if (. - Route111_Text_RootFossilDisappeared) < 0x19
+	.space 0x19 - (. - Route111_Text_RootFossilDisappeared)
 	.endif
-	@ field-script:0x1EA697 FieldScriptText_1EAE0C
-	.globl FieldScriptText_1EAE0C
-FieldScriptText_1EAE0C: @ 0x081EAE0C
+	@ field-script:0x1EA697 Route111_Text_MauvilleUncleToldMeToTakeRockSmash
+	.globl Route111_Text_MauvilleUncleToldMeToTakeRockSmash
+Route111_Text_MauvilleUncleToldMeToTakeRockSmash: @ 0x081EAE0C
 	.string "しまった！\p111ばんどうろに　いくなら\nいわくだきを　もっていけ　って\lキンセツの　おじさんに　いわれてたんだ！\pおじさん？　サイクルショップの\nむかいがわの　いえに　すんでるよ{EOS}"
-	.if (. - FieldScriptText_1EAE0C) > 0x5b
-	.error "FieldScriptText_1EAE0C may not grow beyond its original slot"
+	.if (. - Route111_Text_MauvilleUncleToldMeToTakeRockSmash) > 0x5b
+	.error "Route111_Text_MauvilleUncleToldMeToTakeRockSmash may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EAE0C) < 0x5b
-	.space 0x5b - (. - FieldScriptText_1EAE0C)
+	.if (. - Route111_Text_MauvilleUncleToldMeToTakeRockSmash) < 0x5b
+	.space 0x5b - (. - Route111_Text_MauvilleUncleToldMeToTakeRockSmash)
 	.endif
-	@ field-script:0x1EA914 FieldScriptText_1EAE67
-	.globl FieldScriptText_1EAE67
-FieldScriptText_1EAE67: @ 0x081EAE67
+	@ field-script:0x1EA914 Route111_Text_TrainerHillSign
+	.globl Route111_Text_TrainerHillSign
+Route111_Text_TrainerHillSign: @ 0x081EAE67
 	.string "{ESCAPE}{0x03}　トレーナーヒル　いりぐち\nかけあがれ！　あつき　トレーナーたち！{EOS}"
-	.if (. - FieldScriptText_1EAE67) > 0x25
-	.error "FieldScriptText_1EAE67 may not grow beyond its original slot"
+	.if (. - Route111_Text_TrainerHillSign) > 0x25
+	.error "Route111_Text_TrainerHillSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EAE67) < 0x25
-	.space 0x25 - (. - FieldScriptText_1EAE67)
+	.if (. - Route111_Text_TrainerHillSign) < 0x25
+	.space 0x25 - (. - Route111_Text_TrainerHillSign)
 	.endif
 	@ Embedded ROM bytes: file offset 0x1EAE8C, size 0x197
 	@ semanticized-mass: resolved embedded ROM pointers

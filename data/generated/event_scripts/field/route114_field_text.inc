@@ -1,60 +1,60 @@
-	@ field-script:0x1EB523 FieldScriptText_1EB74E
-	.globl FieldScriptText_1EB74E
-FieldScriptText_1EB74E: @ 0x081EB74E
+	@ field-script:0x1EB523 Route114_Text_AllMyMonDoesIsRoarTakeThis
+	.globl Route114_Text_AllMyMonDoesIsRoarTakeThis
+Route114_Text_AllMyMonDoesIsRoarTakeThis: @ 0x081EB74E
 	.string "わたしの　ポケモン　ほえてばかりで\nみんなが　にげてしまって……\pあなた　よかったら\nこの　わざマシン　もらってください{EOS}"
-	.if (. - FieldScriptText_1EB74E) > 0x3d
-	.error "FieldScriptText_1EB74E may not grow beyond its original slot"
+	.if (. - Route114_Text_AllMyMonDoesIsRoarTakeThis) > 0x3d
+	.error "Route114_Text_AllMyMonDoesIsRoarTakeThis may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EB74E) < 0x3d
-	.space 0x3d - (. - FieldScriptText_1EB74E)
+	.if (. - Route114_Text_AllMyMonDoesIsRoarTakeThis) < 0x3d
+	.space 0x3d - (. - Route114_Text_AllMyMonDoesIsRoarTakeThis)
 	.endif
-	@ field-script:0x1EB545 FieldScriptText_1EB78B
-	.globl FieldScriptText_1EB78B
-FieldScriptText_1EB78B: @ 0x081EB78B
+	@ field-script:0x1EB545 Route114_Text_ExplainRoar
+	.globl Route114_Text_ExplainRoar
+Route114_Text_ExplainRoar: @ 0x081EB78B
 	.string "わざマシン05の　なかみは　ほえる　です\nほえると　ポケモンも　にげだすのです{EOS}"
-	.if (. - FieldScriptText_1EB78B) > 0x28
-	.error "FieldScriptText_1EB78B may not grow beyond its original slot"
+	.if (. - Route114_Text_ExplainRoar) > 0x28
+	.error "Route114_Text_ExplainRoar may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EB78B) < 0x28
-	.space 0x28 - (. - FieldScriptText_1EB78B)
+	.if (. - Route114_Text_ExplainRoar) < 0x28
+	.space 0x28 - (. - Route114_Text_ExplainRoar)
 	.endif
-	@ field-script:0x1EB561 FieldScriptText_1EB7B3
-	.globl FieldScriptText_1EB7B3
-FieldScriptText_1EB7B3: @ 0x081EB7B3
+	@ field-script:0x1EB561 Route114_Text_Poochyena
+	.globl Route114_Text_Poochyena
+Route114_Text_Poochyena: @ 0x081EB7B3
 	.string "ばうっ！！　ばばうっ！！{EOS}"
-	.if (. - FieldScriptText_1EB7B3) > 0xd
-	.error "FieldScriptText_1EB7B3 may not grow beyond its original slot"
+	.if (. - Route114_Text_Poochyena) > 0xd
+	.error "Route114_Text_Poochyena may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EB7B3) < 0xd
-	.space 0xd - (. - FieldScriptText_1EB7B3)
+	.if (. - Route114_Text_Poochyena) < 0xd
+	.space 0xd - (. - Route114_Text_Poochyena)
 	.endif
-	@ field-script:0x1EB56C FieldScriptText_1EB7C0
+	@ field-script:0x1EB56C Route114_Text_MeteorFallsSign
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1EB7C0
-FieldScriptText_1EB7C0: @ 0x081EB7C0
+	.globl Route114_Text_MeteorFallsSign
+Route114_Text_MeteorFallsSign: @ 0x081EB7C0
 	.string "ここは　りゅうせいのたき\nとおりぬけると　カナズミシティ{EOS}"
-	.if (. - FieldScriptText_1EB7C0) != 0x1d
-	.error "FieldScriptText_1EB7C0 must retain its original byte length"
+	.if (. - Route114_Text_MeteorFallsSign) != 0x1d
+	.error "Route114_Text_MeteorFallsSign must retain its original byte length"
 	.endif
-	@ field-script:0x1EB575 FieldScriptText_1EB7DD
-	.globl FieldScriptText_1EB7DD
-FieldScriptText_1EB7DD: @ 0x081EB7DD
+	@ field-script:0x1EB575 Route114_Text_FossilManiacsHouseSign
+	.globl Route114_Text_FossilManiacsHouseSign
+Route114_Text_FossilManiacsHouseSign: @ 0x081EB7DD
 	.string "「かせきマニアの　いえ」\nめずらしい　かせき　ください！{EOS}"
-	.if (. - FieldScriptText_1EB7DD) > 0x1d
-	.error "FieldScriptText_1EB7DD may not grow beyond its original slot"
+	.if (. - Route114_Text_FossilManiacsHouseSign) > 0x1d
+	.error "Route114_Text_FossilManiacsHouseSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EB7DD) < 0x1d
-	.space 0x1d - (. - FieldScriptText_1EB7DD)
+	.if (. - Route114_Text_FossilManiacsHouseSign) < 0x1d
+	.space 0x1d - (. - Route114_Text_FossilManiacsHouseSign)
 	.endif
-	@ field-script:0x1EB57E FieldScriptText_1EB7FA
-	.globl FieldScriptText_1EB7FA
-FieldScriptText_1EB7FA: @ 0x081EB7FA
+	@ field-script:0x1EB57E Route114_Text_LanettesHouse
+	.globl Route114_Text_LanettesHouse
+Route114_Text_LanettesHouse: @ 0x081EB7FA
 	.string "「マユミの　いえ」{EOS}"
-	.if (. - FieldScriptText_1EB7FA) > 0xa
-	.error "FieldScriptText_1EB7FA may not grow beyond its original slot"
+	.if (. - Route114_Text_LanettesHouse) > 0xa
+	.error "Route114_Text_LanettesHouse may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EB7FA) < 0xa
-	.space 0xa - (. - FieldScriptText_1EB7FA)
+	.if (. - Route114_Text_LanettesHouse) < 0xa
+	.space 0xa - (. - Route114_Text_LanettesHouse)
 	.endif
 	@ Embedded ROM bytes: file offset 0x1EB804, size 0x235
 	@ semanticized-mass: resolved embedded ROM pointers

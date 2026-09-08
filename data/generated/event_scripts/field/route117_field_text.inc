@@ -1,58 +1,58 @@
-	@ field-script:0x1EC454 FieldScriptText_1EC722
-	.globl FieldScriptText_1EC722
-FieldScriptText_1EC722: @ 0x081EC722
+	@ field-script:0x1EC454 Route117_Text_DayCarePokemonHadNewMove
+	.globl Route117_Text_DayCarePokemonHadNewMove
+Route117_Text_DayCarePokemonHadNewMove: @ 0x081EC722
 	.string "そだてやに　ポケモン　あずけていたの\pそしたら　あたしの　ポケモン\nいつのまにか　しらない　わざ　おぼえていて\lわたしが　とまどっちゃった！{EOS}"
-	.if (. - FieldScriptText_1EC722) > 0x47
-	.error "FieldScriptText_1EC722 may not grow beyond its original slot"
+	.if (. - Route117_Text_DayCarePokemonHadNewMove) > 0x47
+	.error "Route117_Text_DayCarePokemonHadNewMove may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EC722) < 0x47
-	.space 0x47 - (. - FieldScriptText_1EC722)
+	.if (. - Route117_Text_DayCarePokemonHadNewMove) < 0x47
+	.space 0x47 - (. - Route117_Text_DayCarePokemonHadNewMove)
 	.endif
-	@ field-script:0x1EC442 FieldScriptText_1EC769
-	.globl FieldScriptText_1EC769
-FieldScriptText_1EC769: @ 0x081EC769
+	@ field-script:0x1EC442 Route117_Text_ArentTheseFlowersPretty
+	.globl Route117_Text_ArentTheseFlowersPretty
+Route117_Text_ArentTheseFlowersPretty: @ 0x081EC769
 	.string "どお？\nきれいに　ならんだ　この　はな！\pぜーんぶ　わたしが　うえたのよ！{EOS}"
-	.if (. - FieldScriptText_1EC769) > 0x26
-	.error "FieldScriptText_1EC769 may not grow beyond its original slot"
+	.if (. - Route117_Text_ArentTheseFlowersPretty) > 0x26
+	.error "Route117_Text_ArentTheseFlowersPretty may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EC769) < 0x26
-	.space 0x26 - (. - FieldScriptText_1EC769)
+	.if (. - Route117_Text_ArentTheseFlowersPretty) < 0x26
+	.space 0x26 - (. - Route117_Text_ArentTheseFlowersPretty)
 	.endif
-	@ field-script:0x1EC44B FieldScriptText_1EC78F
-	.globl FieldScriptText_1EC78F
-FieldScriptText_1EC78F: @ 0x081EC78F
+	@ field-script:0x1EC44B Route117_Text_AirIsTastyHere
+	.globl Route117_Text_AirIsTastyHere
+Route117_Text_AirIsTastyHere: @ 0x081EC78F
 	.string "くうきが　うまーい！{EOS}"
-	.if (. - FieldScriptText_1EC78F) > 0xb
-	.error "FieldScriptText_1EC78F may not grow beyond its original slot"
+	.if (. - Route117_Text_AirIsTastyHere) > 0xb
+	.error "Route117_Text_AirIsTastyHere may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EC78F) < 0xb
-	.space 0xb - (. - FieldScriptText_1EC78F)
+	.if (. - Route117_Text_AirIsTastyHere) < 0xb
+	.space 0xb - (. - Route117_Text_AirIsTastyHere)
 	.endif
-	@ field-script:0x1EC45D FieldScriptText_1EC79A
+	@ field-script:0x1EC45D Route117_Text_RouteSignVerdanturf
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1EC79A
-FieldScriptText_1EC79A: @ 0x081EC79A
+	.globl Route117_Text_RouteSignVerdanturf
+Route117_Text_RouteSignVerdanturf: @ 0x081EC79A
 	.string "ここは　117ばん　どうろ\n{ESCAPE}{0x02}　シダケタウン{EOS}"
-	.if (. - FieldScriptText_1EC79A) != 0x19
-	.error "FieldScriptText_1EC79A must retain its original byte length"
+	.if (. - Route117_Text_RouteSignVerdanturf) != 0x19
+	.error "Route117_Text_RouteSignVerdanturf must retain its original byte length"
 	.endif
-	@ field-script:0x1EC466 FieldScriptText_1EC7B3
+	@ field-script:0x1EC466 Route117_Text_RouteSignMauville
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1EC7B3
-FieldScriptText_1EC7B3: @ 0x081EC7B3
+	.globl Route117_Text_RouteSignMauville
+Route117_Text_RouteSignMauville: @ 0x081EC7B3
 	.string "ここは　117ばん　どうろ\n{ESCAPE}{0x03}　キンセツシティ{EOS}"
-	.if (. - FieldScriptText_1EC7B3) != 0x1a
-	.error "FieldScriptText_1EC7B3 must retain its original byte length"
+	.if (. - Route117_Text_RouteSignMauville) != 0x1a
+	.error "Route117_Text_RouteSignMauville must retain its original byte length"
 	.endif
-	@ field-script:0x1EC46F FieldScriptText_1EC7CD
-	.globl FieldScriptText_1EC7CD
-FieldScriptText_1EC7CD: @ 0x081EC7CD
+	@ field-script:0x1EC46F Route117_Text_DayCareSign
+	.globl Route117_Text_DayCareSign
+Route117_Text_DayCareSign: @ 0x081EC7CD
 	.string "「ポケモン　そだてや」\nあなたの　ポケモン　そだてます{EOS}"
-	.if (. - FieldScriptText_1EC7CD) > 0x1c
-	.error "FieldScriptText_1EC7CD may not grow beyond its original slot"
+	.if (. - Route117_Text_DayCareSign) > 0x1c
+	.error "Route117_Text_DayCareSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EC7CD) < 0x1c
-	.space 0x1c - (. - FieldScriptText_1EC7CD)
+	.if (. - Route117_Text_DayCareSign) < 0x1c
+	.space 0x1c - (. - Route117_Text_DayCareSign)
 	.endif
 	@ Embedded ROM bytes: file offset 0x1EC7E9, size 0x302
 	@ semanticized-mass: resolved embedded ROM pointers
