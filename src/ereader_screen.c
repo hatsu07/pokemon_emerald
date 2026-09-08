@@ -1,3 +1,404 @@
+/* Consolidated e-Reader screen C source. Each block is compiled separately by cmake/agbcc_modules.cmake. */
+
+#if defined(EREADER_SCREEN_LOAD)
+// 基本型定義
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+// eリーダーデータ構造体
+struct EReaderData
+{
+    u16 status;      // ステータス
+    u16 pad2;        // パディング
+    u32 size;        // サイズ
+    u32 *data;       // データポインタ
+};
+
+// 外部関数宣言
+extern void EReaderHelper_SaveRegsState(void);
+extern void EReaderHelper_ClearsSendRecvMgr(void);
+extern void EReaderHelper_SerialCallback(void);
+extern void EReaderHelper_Timer3Callback(void);
+
+// レジスタアドレス定義
+#define REG_IE_ADDR 0x04000200
+#define REG_IME_ADDR 0x04000208
+#define EREADER_INTR_TABLE_ADDR 0x030027B0
+#define INTR_FLAG_VCOUNT_VALUE 0x4
+
+// eリーダーをロードする
+void EReader_Load(struct EReaderData *eReader, int size, u32 *data)
+{
+    volatile u16 backupIME = *(volatile u16 *)REG_IME_ADDR;
+    volatile u32 *intrTable;
+    void (*serialCb)(void);
+    void (*timer3Cb)(void);
+
+    *(volatile u16 *)REG_IME_ADDR = 0;
+    intrTable = (volatile u32 *)EREADER_INTR_TABLE_ADDR;
+    serialCb = EReaderHelper_SerialCallback;
+    intrTable[1] = (u32)serialCb;
+    timer3Cb = EReaderHelper_Timer3Callback;
+    intrTable[2] = (u32)timer3Cb;
+    EReaderHelper_SaveRegsState();
+    EReaderHelper_ClearsSendRecvMgr();
+    *(volatile u16 *)REG_IE_ADDR |= INTR_FLAG_VCOUNT_VALUE;
+    *(volatile u16 *)REG_IME_ADDR = backupIME;
+    eReader->status = 0;
+    eReader->size = size;
+    eReader->data = data;
+}
+#endif /* EREADER_SCREEN_LOAD */
+
+#if defined(EREADER_SCREEN_RESET)
+// 基本型定義
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+// 外部関数宣言
+extern void EReaderHelper_ClearsSendRecvMgr(void);
+extern void EReaderHelper_RestoreRegsState(void);
+extern void RestoreSerialTimer3IntrHandlers(void);
+
+// eリーダーをリセットする
+void EReader_Reset(void)
+{
+    volatile u16 saved;
+
+    saved = *(volatile u16 *)0x04000208;
+    *(volatile u16 *)0x04000208 = 0;
+    EReaderHelper_ClearsSendRecvMgr();
+    EReaderHelper_RestoreRegsState();
+    RestoreSerialTimer3IntrHandlers();
+    *(volatile u16 *)0x04000208 = saved;
+}
+#endif /* EREADER_SCREEN_RESET */
+
+#if defined(EREADER_SCREEN_TRANSFER)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+// eリーダー転送データ構造体
+struct EReaderTransferData
+{
+    u16 result;    // 結果
+    u16 pad2;      // パディング
+    u32 field4;    // フィールド4
+    u32 field8;    // フィールド8
+};
+
+// eリーダー転送状態
+#define EREADER_TRANSFER_STATE (*(volatile u8 *)0x030031E4)
+
+// 外部関数宣言
+extern u32 EReaderHandleTransfer(u32, u32, u32, u32);
+
+// eリーダー転送を行う
+u32 EReader_Transfer(void *ptr)
+{
+    u32 *words = (u32 *)ptr;
+    u32 result;
+    u32 status = 0;
+
+    result = EReaderHandleTransfer(1, words[1], words[2], 0);
+    *(u16 *)ptr = result;
+
+    if ((result & 0x13) == 0x10)
+        status = 1;
+    if (result & 8)
+        status = 2;
+    if (result & 4)
+        status = 3;
+
+    EREADER_TRANSFER_STATE = 0;
+    return status;
+}
+#endif /* EREADER_SCREEN_TRANSFER */
+
+#if defined(EREADER_SCREEN_OPEN_LINK)
+// 基本型定義
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+/* memset is an AGBCC built-in; do not redeclare it in this proof harness. */
+// 外部関数宣言
+extern void OpenLink(void);
+extern void SetSuppressLinkErrorMessage(u32 suppress);
+
+// eリーダーリンクを開く
+void OpenEReaderLink(void)
+{
+    volatile u16 *linkType;
+
+    memset((void *)0x0201C000, 0, 0x2000);
+    linkType = (volatile u16 *)0x0202267E;
+    *linkType = (u16)0x5503;
+    OpenLink();
+    SetSuppressLinkErrorMessage(1);
+}
+#endif /* EREADER_SCREEN_OPEN_LINK */
+
+#if defined(EREADER_SCREEN_VALIDATE)
+// 基本型定義
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef unsigned long long u64;
+
+// レジスタアドレス定義
+#define REG_IME_ADDR 0x04000208
+#define EREADER_VALIDATE_SOURCE 0x03003214
+
+// 検証ペア構造体
+struct ValidatePair
+{
+    u32 lo;  // 下位32ビット
+    u32 hi;  // 上位32ビット
+};
+
+// eリーダー接続を検証する
+u32 ValidateEReaderConnection(void)
+{
+    volatile u16 backupIME = *(volatile u16 *)REG_IME_ADDR;
+    struct ValidatePair copy;
+    volatile struct ValidatePair *src;
+    u16 *words;
+
+    *(volatile u16 *)REG_IME_ADDR = 0;
+    src = (volatile struct ValidatePair *)EREADER_VALIDATE_SOURCE;
+    copy = *src;
+    *(volatile u16 *)REG_IME_ADDR = backupIME;
+
+    words = (u16 *)&copy;
+    if (words[0] == 0xB9A0
+     && words[1] == 0xCCD0
+     && words[2] == 0xFFFF
+     && words[3] == words[2])
+        return 1;
+    return 0;
+}
+#endif /* EREADER_SCREEN_VALIDATE */
+
+#if defined(EREADER_SCREEN_TRY_RECEIVE_CARD)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+// 外部関数宣言
+extern u8 HasLinkErrorOccurred(void);
+extern u8 IsLinkMaster(void);
+extern u8 GetLinkPlayerCount_2(void);
+extern void PlaySE(u16 songNum);
+extern void CheckShouldAdvanceLinkState(void);
+extern u8 IsLinkConnectionEstablished(void);
+extern u8 IsLinkPlayerDataExchangeComplete(void);
+extern void SetCloseLinkCallbackAndType(u32 value);
+
+// メインキースタブ構造体
+struct MainKeysStub
+{
+    u8 pad00[0x2E];  // パディング
+    u16 newKeys;     // 新規キー
+};
+
+// アドレス定義
+#define MAIN_KEYS ((volatile struct MainKeysStub *)0x03002360)
+#define RECEIVED_REMOTE_LINK_PLAYERS (*(volatile u8 *)0x030031C4)
+#define B_BUTTON 2
+#define SE_DING_DONG 0x49
+
+// 受信状態列挙
+enum
+{
+    RECV_STATE_INIT,             // 初期化
+    RECV_STATE_WAIT_START,       // 開始待ち
+    RECV_STATE_START,            // 開始
+    RECV_STATE_EXCHANGE,         // 交換
+    RECV_STATE_START_DISCONNECT, // 切断開始
+    RECV_STATE_WAIT_DISCONNECT, // 切断待ち
+};
+
+// 受信結果列挙
+enum
+{
+    RECV_ACTIVE,       // アクティブ
+    RECV_CANCELED,     // キャンセル
+    RECV_SUCCESS,      // 成功
+    RECV_ERROR,        // エラー
+    RECV_DISCONNECTED, // 切断
+    RECV_TIMEOUT,      // タイムアウト
+};
+
+// カード受信を試みる
+u32 TryReceiveCard(u8 *state, u16 *timer)
+{
+    if ((u8)(*state - RECV_STATE_EXCHANGE) <= (RECV_STATE_WAIT_DISCONNECT - RECV_STATE_EXCHANGE)
+     && HasLinkErrorOccurred())
+    {
+        *state = 0;
+        return RECV_ERROR;
+    }
+
+    switch (*state)
+    {
+    case RECV_STATE_INIT:
+        if (IsLinkMaster() && GetLinkPlayerCount_2() > 1)
+        {
+            *state = RECV_STATE_WAIT_START;
+        }
+        else if (MAIN_KEYS->newKeys & B_BUTTON)
+        {
+            *state = 0;
+            return RECV_CANCELED;
+        }
+        break;
+    case RECV_STATE_WAIT_START:
+        if (++(*timer) > 5)
+        {
+            *timer = 0;
+            *state = RECV_STATE_START;
+        }
+        break;
+    case RECV_STATE_START:
+        if (GetLinkPlayerCount_2() == 2)
+        {
+            PlaySE(SE_DING_DONG);
+            CheckShouldAdvanceLinkState();
+            *timer = 0;
+            *state = RECV_STATE_EXCHANGE;
+        }
+        else if (MAIN_KEYS->newKeys & B_BUTTON)
+        {
+            *state = 0;
+            return RECV_CANCELED;
+        }
+        break;
+    case RECV_STATE_EXCHANGE:
+        if (++(*timer) > 30)
+        {
+            *state = 0;
+            return RECV_TIMEOUT;
+        }
+        if (IsLinkConnectionEstablished())
+        {
+            if (RECEIVED_REMOTE_LINK_PLAYERS)
+            {
+                if (IsLinkPlayerDataExchangeComplete())
+                {
+                    *state = 0;
+                    return RECV_SUCCESS;
+                }
+                else
+                {
+                    *state = RECV_STATE_START_DISCONNECT;
+                }
+            }
+            else
+            {
+                *state = RECV_STATE_EXCHANGE;
+            }
+        }
+        break;
+    case RECV_STATE_START_DISCONNECT:
+        SetCloseLinkCallbackAndType(0);
+        *state = RECV_STATE_WAIT_DISCONNECT;
+        break;
+    case RECV_STATE_WAIT_DISCONNECT:
+        if (!RECEIVED_REMOTE_LINK_PLAYERS)
+        {
+            *state = 0;
+            return RECV_DISCONNECTED;
+        }
+        break;
+    default:
+        return RECV_ACTIVE;
+    }
+    return RECV_ACTIVE;
+}
+#endif /* EREADER_SCREEN_TRY_RECEIVE_CARD */
+
+#if defined(EREADER_SCREEN_TASK_ADD)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+// 外部関数宣言
+extern u8 CreateTask(void (*func)(u8), u8 priority);
+extern void *AllocZeroed(u32 size);
+extern void Task_EReader(u8 taskId);
+
+// eリーダータスク状態ベースアドレス
+#define EREADER_TASK_STATE_BASE 0x03005B68
+#define EREADER_TASK_CALLBACK_PTR 0x081D4705
+
+// eリーダータスク状態構造体
+struct EReaderTaskState
+{
+    u16 field0;          // フィールド0
+    u16 field2;          // フィールド2
+    u16 field4;          // フィールド4
+    u16 field6;          // フィールド6
+    u8 byte8;            // バイト8
+    u8 byte9;            // バイト9
+    u8 byteA;            // バイトA
+    u8 byteB;            // バイトB
+    u8 byteC;            // バイトC
+    u8 byteD;            // バイトD
+    u8 byteE;            // バイトE
+    u8 byteF;            // バイトF
+    void *buffer;        // バッファ
+    u8 reserved14[0x14]; // 予約領域
+};
+
+// eリーダータスクを追加する
+void task_add_00_ereader(void)
+{
+    u8 taskId = CreateTask((void (*)(u8))EREADER_TASK_CALLBACK_PTR, 0);
+    struct EReaderTaskState *state =
+        &((struct EReaderTaskState *)EREADER_TASK_STATE_BASE)[taskId];
+    u16 zero16 = 0;
+
+    state->byte8 = 0;
+    state->byte9 = 0;
+    state->byteA = 0;
+    state->byteB = 0;
+    state->byteC = 0;
+    state->byteD = 0;
+    state->field0 = zero16;
+    state->field2 = zero16;
+    state->field4 = zero16;
+    state->field6 = zero16;
+    {
+        u8 zero8 = 0;
+        state->byteE = zero8;
+    }
+    state->buffer = AllocZeroed(0x40);
+}
+#endif /* EREADER_SCREEN_TASK_ADD */
+
+#if defined(EREADER_SCREEN_UPDATE_TIMER)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+// タイマーを更新する
+u32 UpdateTimer(u16 *timer, u16 max)
+{
+    (*timer)++;
+    if (*timer > max)
+    {
+        *timer = 0;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EREADER_SCREEN_UPDATE_TIMER */
+
+#if defined(EREADER_SCREEN_TASK_MAIN)
 // 基本型定義
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -409,3 +810,5 @@ void Task_EReader(u8 taskId)
         break;
     }
 }
+#endif /* EREADER_SCREEN_TASK_MAIN */
+

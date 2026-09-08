@@ -66,11 +66,15 @@ set_property(DIRECTORY APPEND PROPERTY ADDITIONAL_CLEAN_FILES
 macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
     cmake_parse_arguments(AGBCC_MODULE
         "NO_APPEND"
-        ""
-        "SYMBOL_SIZES"
+        "SOURCE"
+        "SYMBOL_SIZES;DEFINES"
         ${ARGN})
 
-    set(${VAR_PREFIX}_C_SOURCE "${CMAKE_SOURCE_DIR}/src/${MODULE_NAME}.c")
+    if(AGBCC_MODULE_SOURCE)
+        set(${VAR_PREFIX}_C_SOURCE "${CMAKE_SOURCE_DIR}/src/${AGBCC_MODULE_SOURCE}.c")
+    else()
+        set(${VAR_PREFIX}_C_SOURCE "${CMAKE_SOURCE_DIR}/src/${MODULE_NAME}.c")
+    endif()
     set(${VAR_PREFIX}_C_ASM "${C_BUILD_DIR}/${MODULE_NAME}.s")
     set(${VAR_PREFIX}_C_OBJECT "${C_BUILD_DIR}/${MODULE_NAME}.o")
 
@@ -78,6 +82,12 @@ macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
     foreach(AGBCC_MODULE_SYMBOL_SIZE IN LISTS AGBCC_MODULE_SYMBOL_SIZES)
         list(APPEND AGBCC_MODULE_SYMBOL_SIZE_ARGS
             --symbol-size "${AGBCC_MODULE_SYMBOL_SIZE}")
+    endforeach()
+
+    set(AGBCC_MODULE_DEFINE_ARGS)
+    foreach(AGBCC_MODULE_DEFINE IN LISTS AGBCC_MODULE_DEFINES)
+        list(APPEND AGBCC_MODULE_DEFINE_ARGS
+            --define "${AGBCC_MODULE_DEFINE}")
     endforeach()
 
     add_custom_command(
@@ -92,6 +102,7 @@ macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
             --source "${${VAR_PREFIX}_C_SOURCE}"
             --asm-output "${${VAR_PREFIX}_C_ASM}"
             --object-output "${${VAR_PREFIX}_C_OBJECT}"
+            ${AGBCC_MODULE_DEFINE_ARGS}
             ${AGBCC_MODULE_SYMBOL_SIZE_ARGS}
         DEPENDS
             "${${VAR_PREFIX}_C_SOURCE}"
@@ -105,6 +116,7 @@ macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
     endif()
 
     unset(AGBCC_MODULE_SYMBOL_SIZE_ARGS)
+    unset(AGBCC_MODULE_DEFINE_ARGS)
 endmacro()
 
 add_agbcc_module(ITEM_QUANTITY item_quantity NO_APPEND)
@@ -356,39 +368,39 @@ add_agbcc_module(MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_1 mystery_gift_server_common
 # END MATCHING AGBCC MYSTERY GIFT SERVER COMMON_MAINSEQ_1 BATCH388
 
 # BEGIN MATCHING AGBCC EREADER UPDATE_TIMER BATCH389
-add_agbcc_module(EREADER_SCREEN_UPDATE_TIMER ereader_screen_update_timer)
+add_agbcc_module(EREADER_SCREEN_UPDATE_TIMER ereader_screen_update_timer SOURCE ereader_screen DEFINES EREADER_SCREEN_UPDATE_TIMER)
 # END MATCHING AGBCC EREADER UPDATE_TIMER BATCH389
 
 # BEGIN MATCHING AGBCC EREADER RESET BATCH391
-add_agbcc_module(EREADER_SCREEN_RESET ereader_screen_reset)
+add_agbcc_module(EREADER_SCREEN_RESET ereader_screen_reset SOURCE ereader_screen DEFINES EREADER_SCREEN_RESET)
 # END MATCHING AGBCC EREADER RESET BATCH391
 
 # BEGIN MATCHING AGBCC EREADER OPEN_LINK BATCH392
-add_agbcc_module(EREADER_SCREEN_OPEN_LINK ereader_screen_open_ereader_link)
+add_agbcc_module(EREADER_SCREEN_OPEN_LINK ereader_screen_open_ereader_link SOURCE ereader_screen DEFINES EREADER_SCREEN_OPEN_LINK)
 # END MATCHING AGBCC EREADER OPEN_LINK BATCH392
 
 # BEGIN MATCHING AGBCC EREADER TRANSFER BATCH393
-add_agbcc_module(EREADER_SCREEN_TRANSFER ereader_screen_transfer)
+add_agbcc_module(EREADER_SCREEN_TRANSFER ereader_screen_transfer SOURCE ereader_screen DEFINES EREADER_SCREEN_TRANSFER)
 # END MATCHING AGBCC EREADER TRANSFER BATCH393
 
 # BEGIN MATCHING AGBCC EREADER LOAD BATCH394
-add_agbcc_module(EREADER_SCREEN_LOAD ereader_screen_load)
+add_agbcc_module(EREADER_SCREEN_LOAD ereader_screen_load SOURCE ereader_screen DEFINES EREADER_SCREEN_LOAD)
 # END MATCHING AGBCC EREADER LOAD BATCH394
 
 # BEGIN MATCHING AGBCC EREADER VALIDATE BATCH395
-add_agbcc_module(EREADER_SCREEN_VALIDATE ereader_screen_validate_ereader_connection)
+add_agbcc_module(EREADER_SCREEN_VALIDATE ereader_screen_validate_ereader_connection SOURCE ereader_screen DEFINES EREADER_SCREEN_VALIDATE)
 # END MATCHING AGBCC EREADER VALIDATE BATCH395
 
 # BEGIN MATCHING AGBCC EREADER TASK_ADD BATCH396
-add_agbcc_module(EREADER_SCREEN_TASK_ADD ereader_screen_task_add)
+add_agbcc_module(EREADER_SCREEN_TASK_ADD ereader_screen_task_add SOURCE ereader_screen DEFINES EREADER_SCREEN_TASK_ADD)
 # END MATCHING AGBCC EREADER TASK_ADD BATCH396
 
 # BEGIN MATCHING AGBCC EREADER TRY_RECEIVE_CARD BATCH397
-add_agbcc_module(EREADER_SCREEN_TRY_RECEIVE_CARD ereader_screen_try_receive_card)
+add_agbcc_module(EREADER_SCREEN_TRY_RECEIVE_CARD ereader_screen_try_receive_card SOURCE ereader_screen DEFINES EREADER_SCREEN_TRY_RECEIVE_CARD)
 # END MATCHING AGBCC EREADER TRY_RECEIVE_CARD BATCH397
 
 # BEGIN MATCHING AGBCC EREADER TASK_MAIN BATCH398
-add_agbcc_module(EREADER_SCREEN_TASK_MAIN ereader_screen_task_main)
+add_agbcc_module(EREADER_SCREEN_TASK_MAIN ereader_screen_task_main SOURCE ereader_screen DEFINES EREADER_SCREEN_TASK_MAIN)
 # END MATCHING AGBCC EREADER TASK_MAIN BATCH398
 
 # BEGIN MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402

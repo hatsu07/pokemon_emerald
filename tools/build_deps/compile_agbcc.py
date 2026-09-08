@@ -46,6 +46,13 @@ def main():
     parser.add_argument("--asm-output", required=True)
     parser.add_argument("--object-output", required=True)
     parser.add_argument(
+        "--define",
+        action="append",
+        default=[],
+        metavar="NAME[=VALUE]",
+        help="preprocessor definition passed to cpp",
+    )
+    parser.add_argument(
         "--symbol-size",
         action="append",
         default=[],
@@ -60,6 +67,12 @@ def main():
     asm_output.parent.mkdir(parents=True, exist_ok=True)
     object_output.parent.mkdir(parents=True, exist_ok=True)
 
+    define_args = []
+    for define in args.define:
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*(=.*)?", define):
+            parser.error("invalid define: %s" % define)
+        define_args.append("-D%s" % define)
+
     preprocessed = run_capture([
         args.cpp,
         "-E",
@@ -69,6 +82,7 @@ def main():
         "-std=gnu89",
         "-x",
         "c",
+        *define_args,
         str(source),
     ])
 
