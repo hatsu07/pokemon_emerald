@@ -325,7 +325,7 @@ sRubyFacilityClassToEmerald: @ 0x085BBE84
 	.set BattleFrontier_BattleTowerMultiPartnerRoom_Text_LadyMon2Ask, 0x08224A67
 	@ current=-
 	.set BattleFrontier_BattleTowerMultiPartnerRoom_Text_LadyAccept, 0x08224AA1
-	@ current=EventScript_08224AC6,BattleFrontier_BattleTowerMultiPartnerRoom_Text_LadyReject
+	@ current=BattleFrontier_BattleTowerMultiPartnerRoom_Text_LadyReject,BattleFrontier_BattleTowerMultiPartnerRoom_Text_LadyReject
 	.set BattleFrontier_BattleTowerMultiPartnerRoom_Text_LadyReject, 0x08224AC6
 	@ current=BattleFrontier_BattleTowerMultiPartnerRoom_Text_CyclingTriathleteFIntro
 	.set BattleFrontier_BattleTowerMultiPartnerRoom_Text_CyclingTriathleteFIntro, 0x08224AE8
@@ -479,7 +479,7 @@ sRubyFacilityClassToEmerald: @ 0x085BBE84
 	.set BattleFrontier_BattleTowerMultiPartnerRoom_Text_GentlemanReject, 0x082253AF
 	@ current=-
 	.set BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanMIntro, 0x082253CF
-	@ current=EventScript_082253E7,BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanMMon1
+	@ current=BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanMMon1,BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanMMon1
 	.set BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanMMon1, 0x082253E7
 	@ current=BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanMMon2Ask
 	.set BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanMMon2Ask, 0x082253FD
@@ -725,7 +725,7 @@ sRubyFacilityClassToEmerald: @ 0x085BBE84
 	.set BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanFMon2Ask, 0x0822617D
 	@ current=-
 	.set BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanFAccept, 0x082261A6
-	@ current=EventScript_082261CE,BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanFReject
+	@ current=BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanFReject,BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanFReject
 	.set BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanFReject, 0x082261CE
 	@ current=BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmerFIntro
 	.set BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmerFIntro, 0x082261ED

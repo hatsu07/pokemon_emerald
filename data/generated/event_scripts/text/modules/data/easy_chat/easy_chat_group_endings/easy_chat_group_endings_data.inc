@@ -10,7 +10,6 @@ gText_Rom_224AC2: @ 0x08224AC2
 	.endif
 	@ analyzed canonical ROM range 0x08224AC6-0x08224D50
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08224AC6: @ 0x08224AC6
 .Lbatch81_text_start_EventText_JP_08224AC6: @ 0x08224AC6
 	.string "わたくしの　パートナーに　ならないと\nきっと　こうかい　しますわよ{EOS}"
 .Lbatch81_text_start_EventText_JP_08224AE8: @ 0x08224AE8
@@ -198,7 +197,6 @@ gText_Rom_2253E3: @ 0x082253E3
 	.endif
 	@ analyzed canonical ROM range 0x082253E7-0x08225AB0
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_082253E7: @ 0x082253E7
 .Lbatch81_text_start_EventText_JP_082253E7: @ 0x082253E7
 	.string "わたくしは　いま\n{STR_VAR_1}を　もつ　{STR_VAR_2}と……{EOS}"
 .Lbatch81_text_start_EventText_JP_082253FD: @ 0x082253FD
@@ -468,7 +466,6 @@ gText_Rom_2261CA: @ 0x082261CA
 	.endif
 	@ analyzed canonical ROM range 0x082261CE-0x08226BFC
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_082261CE: @ 0x082261CE
 .Lbatch81_text_start_EventText_JP_082261CE: @ 0x082261CE
 	.string "わたくしの　ポケモンちゃん\nさいこうなのに　ざんねんです……{EOS}"
 .Lbatch81_text_start_EventText_JP_082261ED: @ 0x082261ED

@@ -368,7 +368,6 @@ gBattleAnims_Moves::
 	.4byte Move_PSYCHO_BOOST
 	.4byte Move_COUNT
 
-EventScript_08277888:
 gBattleAnims_StatusConditions::
 	.4byte Status_Poison
 	.4byte Status_Confusion
