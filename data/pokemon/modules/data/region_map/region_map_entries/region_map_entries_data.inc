@@ -1,6 +1,8 @@
 	@ src/data/region_map/region_map_entries.h:1456 region_map_entries_line_1456
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_57CC9C
+	.globl gRegionMapTextJP_Hengenodoukutsu
+gRegionMapTextJP_Hengenodoukutsu: @ Region Map semantic alias; opaque base retained for internal offsets
 gText_Rom_57CC9C: @ 0x0857CC9C
 	.string "へんげのどうくつ{EOS}"
 	.if (. - gText_Rom_57CC9C) != 0x9
@@ -13,6 +15,8 @@ gText_Rom_57CC9C: @ 0x0857CC9C
 
 	@ src/data/region_map/region_map_entries.h:1386 region_map_entries_line_1386 (+1 aliases)
 	.globl gText_Rom_57CCC1
+	.globl gRegionMapTextJP_Tanjounoshima
+gRegionMapTextJP_Tanjounoshima: @ Region Map semantic alias; opaque base retained for internal offsets
 gText_Rom_57CCC1: @ 0x0857CCC1
 	.string "たんじょうのしま{EOS}"
 	.if (. - gText_Rom_57CCC1) > 0x9

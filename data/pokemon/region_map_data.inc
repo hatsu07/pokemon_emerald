@@ -79,14 +79,14 @@ gRegionMapEntries: @ 0x0857CD6C
 	region_map_location_entry 24, 4, 1, 1, gRegionMapTextJP_Asasenohoraana @ mapsec 67
 	region_map_location_entry 24, 9, 1, 1, gRegionMapTextJP_Kaiteidoukutsu @ mapsec 68
 	region_map_location_entry 24, 9, 1, 1, gRegionMapTextJP_Suichuu @ mapsec 69
-	region_map_location_entry 27, 9, 1, 1, gText_Rom_57C92A @ mapsec 70
+	region_map_location_entry 27, 9, 1, 1, gRegionMapTextJP_Chanpionroodo_Variant2 @ mapsec 70
 	region_map_location_entry 17, 10, 1, 1, 0x0857C934 @ mapsec 71
-	region_map_location_entry 21, 7, 1, 1, gText_Rom_57C93B @ mapsec 72
+	region_map_location_entry 21, 7, 1, 1, gRegionMapTextJP_Mezamenohokora @ mapsec 72
 	region_map_location_entry 12, 14, 1, 1, 0x0857C943 @ mapsec 73
 	region_map_location_entry 6, 3, 1, 1, gRegionMapTextJP_Honoononukemichi @ mapsec 74
 	region_map_location_entry 7, 3, 1, 1, gRegionMapTextJP_Honoononukemichi @ mapsec 75
-	region_map_location_entry 6, 3, 1, 1, gText_Rom_57C955 @ mapsec 76
-	region_map_location_entry 7, 2, 1, 1, gText_Rom_57C955 @ mapsec 77
+	region_map_location_entry 6, 3, 1, 1, gRegionMapTextJP_Dekobokosandou @ mapsec 76
+	region_map_location_entry 7, 2, 1, 1, gRegionMapTextJP_Dekobokosandou @ mapsec 77
 	region_map_location_entry 11, 10, 1, 1, 0x0857C95E @ mapsec 78
 	region_map_location_entry 11, 10, 1, 1, gRegionMapTextJP_Suichuu @ mapsec 79
 	region_map_location_entry 13, 0, 1, 1, gRegionMapTextJP_Hiderinoiwato @ mapsec 80
@@ -192,11 +192,11 @@ gRegionMapEntries: @ 0x0857CD6C
 	region_map_location_entry 0, 0, 1, 1, 0x0857CC86 @ mapsec 180
 	region_map_location_entry 0, 0, 1, 1, 0x0857CC8C @ mapsec 181
 	region_map_location_entry 0, 0, 1, 1, 0x0857CC94 @ mapsec 182
-	region_map_location_entry 0, 0, 1, 1, gText_Rom_57CC9C @ mapsec 183
+	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_Hengenodoukutsu @ mapsec 183
 	region_map_location_entry 0, 0, 1, 1, 0x0857CCA5 @ mapsec 184
 	region_map_location_entry 0, 0, 1, 1, 0x0857CCAF @ mapsec 185
 	region_map_location_entry 0, 0, 1, 1, 0x0857CCB9 @ mapsec 186
-	region_map_location_entry 0, 0, 1, 1, gText_Rom_57CCC1 @ mapsec 187
+	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_Tanjounoshima @ mapsec 187
 	region_map_location_entry 0, 0, 1, 1, 0x0857CCCA @ mapsec 188
 	region_map_location_entry 0, 0, 1, 1, 0x0857CCD3 @ mapsec 189
 	region_map_location_entry 0, 0, 1, 1, 0x0857CCDC @ mapsec 190
@@ -209,7 +209,7 @@ gRegionMapEntries: @ 0x0857CD6C
 	region_map_location_entry 19, 3, 1, 1, gRegionMapTextJP_AkuadanAjito @ mapsec 197
 	region_map_location_entry 6, 3, 1, 1, gRegionMapTextJP_MagumadanAjito @ mapsec 198
 	region_map_location_entry 8, 2, 1, 1, gRegionMapTextJP_Geneinotou @ mapsec 199
-	region_map_location_entry 0, 0, 1, 1, gText_Rom_57CCC1 @ mapsec 200
+	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_Tanjounoshima @ mapsec 200
 	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_Saihatenokotou @ mapsec 201
 	region_map_location_entry 22, 12, 1, 1, gRegionMapTextJP_Atorienoana @ mapsec 202
 	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_Uminodoukutsu @ mapsec 203
@@ -219,7 +219,7 @@ gRegionMapEntries: @ 0x0857CD6C
 	region_map_location_entry 24, 3, 2, 2, gRegionMapTextJP_Suichuu @ mapsec 207
 	region_map_location_entry 24, 10, 2, 1, gRegionMapTextJP_Suichuu @ mapsec 208
 	region_map_location_entry 2, 0, 1, 1, gRegionMapTextJP_Sabakunochikadou @ mapsec 209
-	region_map_location_entry 6, 8, 1, 1, gText_Rom_57CC9C @ mapsec 210
+	region_map_location_entry 6, 8, 1, 1, gRegionMapTextJP_Hengenodoukutsu @ mapsec 210
 	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_Hesonoiwa @ mapsec 211
 	region_map_location_entry 8, 4, 1, 1, gRegionMapTextJP_Toreenaahiru @ mapsec 212
 .purgem region_map_location_entry

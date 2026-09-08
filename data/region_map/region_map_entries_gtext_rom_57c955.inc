@@ -10,6 +10,8 @@ gRegionMapTextJP_Honoononukemichi: @ 0x0857C94C
 	.endif
 	@ src/data/region_map/region_map_entries.h:546 region_map_entries_line_546
 	.globl gText_Rom_57C955
+	.globl gRegionMapTextJP_Dekobokosandou
+gRegionMapTextJP_Dekobokosandou: @ Region Map semantic alias; opaque base retained for internal offsets
 gText_Rom_57C955: @ 0x0857C955
 	.string "デコボコさんどう{EOS}"
 	.if (. - gText_Rom_57C955) > 0x9

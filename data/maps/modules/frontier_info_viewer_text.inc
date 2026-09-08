@@ -140,6 +140,8 @@ gRegionMapTextJP_Kaiteidoukutsu: @ 0x0857C921
 	
 	@ src/data/region_map/region_map_entries.h:504 region_map_entries_line_504
 	.globl gText_Rom_57C92A
+	.globl gRegionMapTextJP_Chanpionroodo_Variant2
+gRegionMapTextJP_Chanpionroodo_Variant2: @ Region Map semantic alias; opaque base retained for internal offsets
 gText_Rom_57C92A: @ 0x0857C92A
 	.string "チャンピオンロード{EOS}"
 	.if (. - gText_Rom_57C92A) > 0xa
@@ -153,6 +155,8 @@ gText_Rom_57C92A: @ 0x0857C92A
 
 	@ src/data/region_map/region_map_entries.h:518 region_map_entries_line_518 (+1 aliases)
 	.globl gText_Rom_57C93B
+	.globl gRegionMapTextJP_Mezamenohokora
+gRegionMapTextJP_Mezamenohokora: @ Region Map semantic alias; opaque base retained for internal offsets
 gText_Rom_57C93B: @ 0x0857C93B
 	.string "めざめのほこら{EOS}"
 	.if (. - gText_Rom_57C93B) > 0x8
