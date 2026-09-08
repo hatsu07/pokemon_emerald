@@ -96,7 +96,7 @@ gRegionMapEntries: @ 0x0857CD6C
 	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_Torakkunonaka @ mapsec 84
 	region_map_location_entry 19, 10, 1, 1, gRegionMapTextJP_Soranohashira @ mapsec 85
 	region_map_location_entry 0, 0, 1, 1, gEasyChatWord_SecretBase_Copy_Maps @ mapsec 86
-	region_map_location_entry 0, 0, 1, 1, gText_Rom_57C99A @ mapsec 87
+	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_Tokushu @ mapsec 87
 	region_map_location_entry 0, 0, 1, 1, 0x0857C99F @ mapsec 88
 	region_map_location_entry 0, 0, 1, 1, 0x0857C9A6 @ mapsec 89
 	region_map_location_entry 0, 0, 1, 1, 0x0857C9AD @ mapsec 90
@@ -147,7 +147,7 @@ gRegionMapEntries: @ 0x0857CD6C
 	region_map_location_entry 0, 0, 1, 1, 0x0857CB24 @ mapsec 135
 	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_Safarizoon @ mapsec 136
 	region_map_location_entry 0, 0, 1, 1, gText_PokemonLeague @ mapsec 137
-	region_map_location_entry 0, 0, 1, 1, gText_Rom_57CB3C @ mapsec 138
+	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_Iwayamatonneru @ mapsec 138
 	region_map_location_entry 0, 0, 1, 1, 0x0857CB45 @ mapsec 139
 	region_map_location_entry 0, 0, 1, 1, 0x0857CB4B @ mapsec 140
 	region_map_location_entry 0, 0, 1, 1, gText_Rom_57CB53 @ mapsec 141
@@ -158,7 +158,7 @@ gRegionMapEntries: @ 0x0857CD6C
 	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_4noshima @ mapsec 146
 	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_5noshima @ mapsec 147
 	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_7noshima @ mapsec 148
-	region_map_location_entry 0, 0, 1, 1, gText_Rom_57CB84 @ mapsec 149
+	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_6noshima @ mapsec 149
 	region_map_location_entry 0, 0, 1, 1, 0x0857CB89 @ mapsec 150
 	region_map_location_entry 0, 0, 1, 1, 0x0857CB90 @ mapsec 151
 	region_map_location_entry 0, 0, 1, 1, 0x0857CB97 @ mapsec 152
@@ -184,7 +184,7 @@ gRegionMapEntries: @ 0x0857CD6C
 	region_map_location_entry 0, 0, 1, 1, 0x0857CC41 @ mapsec 172
 	region_map_location_entry 0, 0, 1, 1, 0x0857CC4B @ mapsec 173
 	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_Hesonoiwa @ mapsec 174
-	region_map_location_entry 0, 0, 1, 1, gText_Rom_57CC5B @ mapsec 175
+	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_Tomoshibiyama @ mapsec 175
 	region_map_location_entry 0, 0, 1, 1, 0x0857CC62 @ mapsec 176
 	region_map_location_entry 0, 0, 1, 1, 0x0857CC69 @ mapsec 177
 	region_map_location_entry 0, 0, 1, 1, 0x0857CC73 @ mapsec 178

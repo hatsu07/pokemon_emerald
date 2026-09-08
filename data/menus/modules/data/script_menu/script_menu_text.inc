@@ -67,6 +67,8 @@ gRegionMapTextJP_7noshima: @ 0x0857CB7F
 
 	@ src/data/script_menu.h:1430 script_menu_line_1430
 	.globl gText_Rom_57CB84
+	.globl gRegionMapTextJP_6noshima
+gRegionMapTextJP_6noshima: @ Region Map semantic alias; opaque/raw base retained
 gText_Rom_57CB84: @ 0x0857CB84
 	.string "6のしま{EOS}"
 	.if (. - gText_Rom_57CB84) > 0x5

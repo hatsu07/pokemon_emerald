@@ -583,6 +583,8 @@ gText_PokemonLeague: @ 0x0857CB34
 	.endif
 	@ analyzed canonical ROM range 0x0857CB3C-0x0857CB4E
 	.globl gText_Rom_57CB3C
+	.globl gRegionMapTextJP_Iwayamatonneru
+gRegionMapTextJP_Iwayamatonneru: @ Region Map semantic alias; opaque/raw base retained
 gText_Rom_57CB3C: @ 0x0857CB3C
 	@ text fragments: "イワヤマトンネル$", "ふたごじま$", "ポケモン"
 	.byte 0x52, 0x7C, 0x74, 0x6F, 0x64, 0x7E, 0x68, 0x79, 0xFF, 0x1C, 0x10, 0x3B, 0x3D, 0x1F, 0xFF, 0x9F
