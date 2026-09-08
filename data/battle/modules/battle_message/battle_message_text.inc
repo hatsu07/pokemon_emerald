@@ -34,6 +34,8 @@ gBattleStringJP_TRYTOLEARNMOVE3: @ 0x085A96A8
 
 	@ src/battle_message.c:200 battle_message_line_200
 	.globl gText_Rom_5A96C3
+	.globl gBattleStringJP_PKMNFORGOTMOVE
+gBattleStringJP_PKMNFORGOTMOVE: @ STRINGID STRINGID_PKMNFORGOTMOVE semantic alias; opaque base retained
 gText_Rom_5A96C3: @ 0x085A96C3
 	.string "{B_BUFF1}は {B_BUFF2}の\nつかいかたを きれいに わすれた!\p{EOS}"
 	.if (. - gText_Rom_5A96C3) > 0x1b
@@ -100,6 +102,8 @@ gBattleStringJP_PLAYERGOTMONEY: @ 0x085A97B2
 
 	@ src/battle_message.c:209 battle_message_line_209
 	.globl gText_Rom_5A97CB
+	.globl gBattleStringJP_PLAYERWHITEOUT
+gBattleStringJP_PLAYERWHITEOUT: @ STRINGID STRINGID_PLAYERWHITEOUT semantic alias; opaque base retained
 gText_Rom_5A97CB: @ 0x085A97CB
 	.string "{B_PLAYER_NAME}の てもとには\nたたかえる ポケモンが いない!\p{EOS}"
 	.if (. - gText_Rom_5A97CB) > 0x1c
@@ -148,6 +152,8 @@ gBattleStringJP_HITXTIMES: @ 0x085A9824
 
 	@ src/battle_message.c:215 battle_message_line_215
 	.globl gText_Rom_5A982F
+	.globl gBattleStringJP_PKMNFELLASLEEP
+gBattleStringJP_PKMNFELLASLEEP: @ STRINGID STRINGID_PKMNFELLASLEEP semantic alias; opaque base retained
 gText_Rom_5A982F: @ 0x085A982F
 	.string "{B_EFF_NAME_WITH_PREFIX}は\nねむってしまった！{EOS}"
 	.if (. - gText_Rom_5A982F) > 0xe
@@ -164,6 +170,8 @@ gText_Rom_5A982F: @ 0x085A982F
 .elseif .L__inc_fragment_select_d31dea23abe1 == 4
 	@ src/battle_message.c:224 battle_message_line_224
 	.globl gText_Rom_5A98D7
+	.globl gBattleStringJP_PKMNENERGYDRAINED
+gBattleStringJP_PKMNENERGYDRAINED: @ STRINGID STRINGID_PKMNENERGYDRAINED semantic alias; opaque base retained
 gText_Rom_5A98D7: @ 0x085A98D7
 	.string "{B_DEF_NAME_WITH_PREFIX}から\nたいりょくを すいとった!{EOS}"
 	.if (. - gText_Rom_5A98D7) > 0x13
@@ -203,6 +211,8 @@ gText_Rom_5A9931: @ 0x085A9931
 
 	@ src/battle_message.c:228 battle_message_line_228
 	.globl gText_Rom_5A9935
+	.globl gBattleStringJP_PKMNWASFROZEN
+gBattleStringJP_PKMNWASFROZEN: @ STRINGID STRINGID_PKMNWASFROZEN semantic alias; opaque base retained
 gText_Rom_5A9935: @ 0x085A9935
 	.string "{B_EFF_NAME_WITH_PREFIX}は\nこおりづけになった!{EOS}"
 	.if (. - gText_Rom_5A9935) > 0xf
@@ -216,6 +226,8 @@ gText_Rom_5A9935: @ 0x085A9935
 	.byte 0xFD, 0x13, 0x19, 0x00, 0xFD, 0x1A, 0x44, 0xFE, 0xFD, 0x11, 0x1A, 0x00, 0x0A, 0x05, 0x28, 0x43
 	.byte 0x09, 0x16, 0x15, 0x50, 0x10, 0xAB, 0xFF
 	.globl gText_Rom_5A995B
+	.globl gBattleStringJP_PKMNISFROZEN
+gBattleStringJP_PKMNISFROZEN: @ STRINGID STRINGID_PKMNISFROZEN semantic alias; opaque base retained
 gText_Rom_5A995B: @ 0x085A995B
 	.string "{B_ATK_NAME_WITH_PREFIX}は\nこおって しまって うごかない!{EOS}"
 	.if (. - gText_Rom_5A995B) > 0x15
@@ -230,6 +242,8 @@ gText_Rom_5A995B: @ 0x085A995B
 	.byte 0x19, 0xFE, 0x0A, 0x05, 0x28, 0x37, 0x00, 0x14, 0x09, 0x10, 0xAB, 0xFF, 0xFD, 0x0F, 0x19, 0x00
 	.byte 0x0A, 0x05, 0x28, 0x37, 0xFE, 0xFD, 0x14, 0x44, 0x00, 0x14, 0x09, 0x10, 0xAB, 0xFF
 	.globl gText_Rom_5A999E
+	.globl gBattleStringJP_PKMNWASPARALYZED
+gBattleStringJP_PKMNWASPARALYZED: @ STRINGID STRINGID_PKMNWASPARALYZED semantic alias; opaque base retained
 gText_Rom_5A999E: @ 0x085A999E
 	.string "{B_EFF_NAME_WITH_PREFIX}は まひして\nわざが でにくくなった!{EOS}"
 	.if (. - gText_Rom_5A999E) > 0x16
@@ -243,6 +257,8 @@ gText_Rom_5A999E: @ 0x085A999E
 	.byte 0xFD, 0x11, 0x1A, 0xFE, 0xFD, 0x13, 0x19, 0x00, 0xFD, 0x1A, 0x44, 0xFA, 0x1F, 0x1B, 0x0C, 0x13
 	.byte 0x00, 0x2C, 0x3C, 0x37, 0x00, 0x44, 0x16, 0x08, 0x08, 0x15, 0x50, 0x10, 0xAB, 0xFF
 	.globl gText_Rom_5A99D2
+	.globl gBattleStringJP_PKMNISPARALYZED
+gBattleStringJP_PKMNISPARALYZED: @ STRINGID STRINGID_PKMNISPARALYZED semantic alias; opaque base retained
 gText_Rom_5A99D2: @ 0x085A99D2
 	.string "{B_ATK_NAME_WITH_PREFIX}は\nからだが しびれて うごけない{EOS}"
 	.if (. - gText_Rom_5A99D2) > 0x14
@@ -268,6 +284,8 @@ gText_Rom_5A99F1: @ 0x085A99F1
 
 	@ src/battle_message.c:237 battle_message_line_237
 	.globl gText_Rom_5A99F5
+	.globl gBattleStringJP_PKMNHEALEDPARALYSIS
+gBattleStringJP_PKMNHEALEDPARALYSIS: @ STRINGID STRINGID_PKMNHEALEDPARALYSIS semantic alias; opaque base retained
 gText_Rom_5A99F5: @ 0x085A99F5
 	.string "{B_DEF_NAME_WITH_PREFIX}の\nまひが なおった!{EOS}"
 	.if (. - gText_Rom_5A99F5) > 0xe
@@ -319,6 +337,8 @@ gBattleStringJP_PKMNWASCONFUSED: @ 0x085A9A75
 	@ src/battle_message.c:243 battle_message_line_243
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5A9A81
+	.globl gBattleStringJP_PKMNALREADYCONFUSED
+gBattleStringJP_PKMNALREADYCONFUSED: @ STRINGID STRINGID_PKMNALREADYCONFUSED semantic alias; opaque base retained
 gText_Rom_5A9A81: @ 0x085A9A81
 	.string "{B_DEF_NAME_WITH_PREFIX}は\nすでに こんらん している{EOS}"
 	.if (. - gText_Rom_5A9A81) != 0x12
@@ -331,6 +351,8 @@ gText_Rom_5A9A81: @ 0x085A9A81
 	@ src/battle_message.c:246 battle_message_line_246
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5A9AB1
+	.globl gBattleStringJP_PKMNIMMOBILIZEDBYLOVE
+gBattleStringJP_PKMNIMMOBILIZEDBYLOVE: @ STRINGID STRINGID_PKMNIMMOBILIZEDBYLOVE semantic alias; opaque base retained
 gText_Rom_5A9AB1: @ 0x085A9AB1
 	.string "{B_ATK_NAME_WITH_PREFIX}は メロメロで\nわざが だせなかった!{EOS}"
 	.if (. - gText_Rom_5A9AB1) != 0x16
@@ -372,6 +394,8 @@ gBattleStringJP_PKMNREGAINEDHEALTH: @ 0x085A9AF6
 
 	@ src/battle_message.c:250 battle_message_line_250
 	.globl gText_Rom_5A9B09
+	.globl gBattleStringJP_PKMNHPFULL
+gBattleStringJP_PKMNHPFULL: @ STRINGID STRINGID_PKMNHPFULL semantic alias; opaque base retained
 gText_Rom_5A9B09: @ 0x085A9B09
 	.string "しかし {B_DEF_NAME_WITH_PREFIX}の\nたいりょくは まんたんだ!{EOS}"
 	.if (. - gText_Rom_5A9B09) > 0x16
@@ -428,6 +452,8 @@ gBattleStringJP_PKMNTOOKSUNLIGHT: @ 0x085A9BFE
 
 	@ src/battle_message.c:261 battle_message_line_261
 	.globl gText_Rom_5A9C11
+	.globl gBattleStringJP_PKMNLOWEREDHEAD
+gBattleStringJP_PKMNLOWEREDHEAD: @ STRINGID STRINGID_PKMNLOWEREDHEAD semantic alias; opaque base retained
 gText_Rom_5A9C11: @ 0x085A9C11
 	.string "{B_ATK_NAME_WITH_PREFIX}は\nくびを ひっこめた!{EOS}"
 	.if (. - gText_Rom_5A9C11) > 0xf
@@ -460,6 +486,8 @@ gBattleStringJP_PKMNMAKINGUPROAR: @ 0x085A9E28
 
 	@ src/battle_message.c:287 battle_message_line_287
 	.globl gText_Rom_5A9E34
+	.globl gBattleStringJP_PKMNCALMEDDOWN
+gBattleStringJP_PKMNCALMEDDOWN: @ STRINGID STRINGID_PKMNCALMEDDOWN semantic alias; opaque base retained
 gText_Rom_5A9E34: @ 0x085A9E34
 	.string "{B_ATK_NAME_WITH_PREFIX}は\nおとなしくなった{EOS}"
 	.if (. - gText_Rom_5A9E34) > 0xd
@@ -473,6 +501,8 @@ gText_Rom_5A9E34: @ 0x085A9E34
 	.byte 0x0C, 0x06, 0x0C, 0xFD, 0x10, 0x1A, 0xFE, 0x0B, 0x2C, 0x02, 0x44, 0x02, 0x13, 0x00, 0x18, 0x21
 	.byte 0x27, 0x15, 0x02, 0xAB, 0xFF
 	.globl gText_Rom_5A9E56
+	.globl gBattleStringJP_PKMNSTOCKPILED
+gBattleStringJP_PKMNSTOCKPILED: @ STRINGID STRINGID_PKMNSTOCKPILED semantic alias; opaque base retained
 gText_Rom_5A9E56: @ 0x085A9E56
 	.string "{B_ATK_NAME_WITH_PREFIX}は {B_BUFF1}つたくわえた!{EOS}"
 	.if (. - gText_Rom_5A9E56) > 0xe
@@ -536,6 +566,8 @@ gBattleStringJP_PKMNMADESUBSTITUTE: @ 0x085A9F14
 
 	@ src/battle_message.c:299 battle_message_line_299
 	.globl gText_Rom_5A9F24
+	.globl gBattleStringJP_PKMNHASSUBSTITUTE
+gBattleStringJP_PKMNHASSUBSTITUTE: @ STRINGID STRINGID_PKMNHASSUBSTITUTE semantic alias; opaque base retained
 gText_Rom_5A9F24: @ 0x085A9F24
 	.string "しかし {B_ATK_NAME_WITH_PREFIX}の\nみがわりは すでに でていた!{EOS}"
 	.if (. - gText_Rom_5A9F24) > 0x18
@@ -572,6 +604,8 @@ gBattleStringJP_PKMNRAGEBUILDING: @ 0x085A9F83
 
 	@ src/battle_message.c:304 battle_message_line_304
 	.globl gText_Rom_5A9F9B
+	.globl gBattleStringJP_PKMNMOVEWASDISABLED
+gBattleStringJP_PKMNMOVEWASDISABLED: @ STRINGID STRINGID_PKMNMOVEWASDISABLED semantic alias; opaque base retained
 gText_Rom_5A9F9B: @ 0x085A9F9B
 	.string "{B_DEF_NAME_WITH_PREFIX}の\n{B_BUFF1}を ふうじこめた!{EOS}"
 	.if (. - gText_Rom_5A9F9B) > 0x10
@@ -584,6 +618,8 @@ gText_Rom_5A9F9B: @ 0x085A9F9B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xFD, 0x0F, 0x19, 0xFE, 0x06, 0x15, 0x0C, 0x46, 0x28, 0x37, 0x00, 0x14, 0x09, 0x10, 0xAB, 0xFF
 	.globl gText_Rom_5A9FBB
+	.globl gBattleStringJP_PKMNGOTENCORE
+gBattleStringJP_PKMNGOTENCORE: @ STRINGID STRINGID_PKMNGOTENCORE semantic alias; opaque base retained
 gText_Rom_5A9FBB: @ 0x085A9FBB
 	.string "{B_DEF_NAME_WITH_PREFIX}は\nアンコールを うけた!{EOS}"
 	.if (. - gText_Rom_5A9FBB) > 0x10
@@ -610,6 +646,8 @@ gBattleStringJP_PKMNSKETCHEDMOVE: @ 0x085A9FF3
 	@ src/battle_message.c:312 battle_message_line_312
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5AA003
+	.globl gBattleStringJP_PKMNTRYINGTOTAKEFOE
+gBattleStringJP_PKMNTRYINGTOTAKEFOE: @ STRINGID STRINGID_PKMNTRYINGTOTAKEFOE semantic alias; opaque base retained
 gText_Rom_5AA003: @ 0x085AA003
 	.globl gBattleStringJP_PKMNTOOKFOE
 	.set gBattleStringJP_PKMNTOOKFOE, gText_Rom_5AA003 + 0x18 @ STRINGID STRINGID_PKMNTOOKFOE; non-emitting interior alias
@@ -624,6 +662,8 @@ gText_Rom_5AA003: @ 0x085AA003
 
 	@ src/battle_message.c:314 battle_message_line_314
 	.globl gText_Rom_5AA02D
+	.globl gBattleStringJP_PKMNREDUCEDPP
+gBattleStringJP_PKMNREDUCEDPP: @ STRINGID STRINGID_PKMNREDUCEDPP semantic alias; opaque base retained
 gText_Rom_5AA02D: @ 0x085AA02D
 	.string "{B_DEF_NAME_WITH_PREFIX}の\n{B_BUFF1}を {B_BUFF2}けずった!{EOS}"
 	.if (. - gText_Rom_5AA02D) > 0x10
@@ -756,6 +796,8 @@ gBattleStringJP_MAGNITUDESTRENGTH: @ 0x085AA130
 
 	@ src/battle_message.c:328 battle_message_line_328
 	.globl gText_Rom_5AA13C
+	.globl gBattleStringJP_PKMNCUTHPMAXEDATTACK
+gBattleStringJP_PKMNCUTHPMAXEDATTACK: @ STRINGID STRINGID_PKMNCUTHPMAXEDATTACK semantic alias; opaque base retained
 gText_Rom_5AA13C: @ 0x085AA13C
 	.string "{B_ATK_NAME_WITH_PREFIX}は たいりょくを けずって\nパワーぜんかいに なった!{EOS}"
 	.if (. - gText_Rom_5AA13C) > 0x1e
@@ -837,6 +879,8 @@ gBattleStringJP_PKMNCHOSEXASDESTINY: @ 0x085AA1E8
 	@ src/battle_message.c:336 battle_message_line_336
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5AA1FB
+	.globl gBattleStringJP_PKMNATTACK
+gBattleStringJP_PKMNATTACK: @ STRINGID STRINGID_PKMNATTACK semantic alias; opaque base retained
 gText_Rom_5AA1FB: @ 0x085AA1FB
 	.string "{B_BUFF1}の こうげき!{EOS}"
 	.if (. - gText_Rom_5AA1FB) != 0xa
@@ -882,6 +926,8 @@ gBattleStringJP_PKMNSTATUSNORMAL: @ 0x085AA23C
 
 	@ src/battle_message.c:342 battle_message_line_342
 	.globl gText_Rom_5AA251
+	.globl gBattleStringJP_PKMNSUBJECTEDTOTORMENT
+gBattleStringJP_PKMNSUBJECTEDTOTORMENT: @ STRINGID STRINGID_PKMNSUBJECTEDTOTORMENT semantic alias; opaque base retained
 gText_Rom_5AA251: @ 0x085AA251
 	.string "{B_DEF_NAME_WITH_PREFIX}は\nいちゃもんを つけられた!{EOS}"
 	.if (. - gText_Rom_5AA251) > 0x12
@@ -895,6 +941,8 @@ gText_Rom_5AA251: @ 0x085AA251
 	.byte 0xFD, 0x0F, 0x1A, 0xFE, 0x0C, 0x35, 0x03, 0x11, 0x35, 0x03, 0x28, 0x36, 0x08, 0x2D, 0x00, 0x10
 	.byte 0x06, 0x22, 0x13, 0x02, 0x29, 0xAB, 0xFF
 	.globl gText_Rom_5AA27A
+	.globl gBattleStringJP_PKMNFELLFORTAUNT
+gBattleStringJP_PKMNFELLFORTAUNT: @ STRINGID STRINGID_PKMNFELLFORTAUNT semantic alias; opaque base retained
 gText_Rom_5AA27A: @ 0x085AA27A
 	.string "{B_DEF_NAME_WITH_PREFIX}は \nちょうはつに のってしまった!{EOS}"
 	.if (. - gText_Rom_5AA27A) > 0x15
@@ -908,6 +956,8 @@ gText_Rom_5AA27A: @ 0x085AA27A
 	.byte 0xFD, 0x0F, 0x1A, 0x00, 0xFD, 0x10, 0x2D, 0xFE, 0x13, 0x41, 0x0D, 0x09, 0x00, 0x0D, 0x29, 0x00
 	.byte 0x10, 0x02, 0x0E, 0x02, 0x16, 0x00, 0x1A, 0x02, 0x50, 0x10, 0xAB, 0xFF
 	.globl gText_Rom_5AA2AB
+	.globl gBattleStringJP_PKMNSWITCHEDITEMS
+gBattleStringJP_PKMNSWITCHEDITEMS: @ STRINGID STRINGID_PKMNSWITCHEDITEMS semantic alias; opaque base retained
 gText_Rom_5AA2AB: @ 0x085AA2AB
 	.string "{B_ATK_NAME_WITH_PREFIX}は おたがいの\nどうぐを いれかえた!{EOS}"
 	.if (. - gText_Rom_5AA2AB) > 0x16
@@ -980,6 +1030,8 @@ gBattleStringJP_PKMNANCHOREDITSELF: @ 0x085AA355
 
 	@ src/battle_message.c:354 battle_message_line_354
 	.globl gText_Rom_5AA367
+	.globl gBattleStringJP_PKMNWASMADEDROWSY
+gBattleStringJP_PKMNWASMADEDROWSY: @ STRINGID STRINGID_PKMNWASMADEDROWSY semantic alias; opaque base retained
 gText_Rom_5AA367: @ 0x085AA367
 	.string "{B_ATK_NAME_WITH_PREFIX}は {B_DEF_NAME_WITH_PREFIX}の\nねむけを さそった!{EOS}"
 	.if (. - gText_Rom_5AA367) > 0x13
@@ -1037,6 +1089,8 @@ gBattleStringJP_PKMNLOSTPPGRUDGE: @ 0x085AA3D6
 
 	@ src/battle_message.c:361 battle_message_line_361
 	.globl gText_Rom_5AA3F4
+	.globl gBattleStringJP_PKMNSHROUDEDITSELF
+gBattleStringJP_PKMNSHROUDEDITSELF: @ STRINGID STRINGID_PKMNSHROUDEDITSELF semantic alias; opaque base retained
 gText_Rom_5AA3F4: @ 0x085AA3F4
 	.string "{B_ATK_NAME_WITH_PREFIX}は\n{B_CURRENT_MOVE}に つつまれた!{EOS}"
 	.if (. - gText_Rom_5AA3F4) > 0xf
@@ -1154,6 +1208,8 @@ gText_Rom_5AA50B: @ 0x085AA50B
 	@ src/battle_message.c:365 battle_message_line_365
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5AA59C
+	.globl gBattleStringJP_PKMNMADEITRAIN
+gBattleStringJP_PKMNMADEITRAIN: @ STRINGID STRINGID_PKMNMADEITRAIN semantic alias; opaque base retained
 gText_Rom_5AA59C: @ 0x085AA59C
 	.string "{B_SCR_NAME_WITH_PREFIX}の {B_SCR_ABILITY}で\nあめが ふりはじめた!{EOS}"
 	.if (. - gText_Rom_5AA59C) != 0x14

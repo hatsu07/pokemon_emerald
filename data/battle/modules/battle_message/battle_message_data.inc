@@ -115,6 +115,8 @@ gBattleStringJP_PKMNBUFFETEDBYSANDSTORM: @ 0x085A9D70
 
 	@ src/battle_message.c:277 battle_message_line_277
 	.globl gText_Rom_5A9D80
+	.globl gBattleStringJP_PKMNPELTEDBYHAIL
+gBattleStringJP_PKMNPELTEDBYHAIL: @ STRINGID STRINGID_PKMNPELTEDBYHAIL semantic alias; opaque base retained
 gText_Rom_5A9D80: @ 0x085A9D80
 	.string "あられが {B_ATK_NAME_WITH_PREFIX}を\nおそう!{EOS}"
 	.if (. - gText_Rom_5A9D80) > 0xe

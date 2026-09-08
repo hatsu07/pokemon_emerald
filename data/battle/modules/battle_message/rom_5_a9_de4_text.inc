@@ -11,6 +11,8 @@ gText_Rom_5A9DE0: @ 0x085A9DE0
 
 	@ src/battle_message.c:283 battle_message_line_283
 	.globl gText_Rom_5A9DE4
+	.globl gBattleStringJP_PKMNWOKEUP
+gBattleStringJP_PKMNWOKEUP: @ STRINGID STRINGID_PKMNWOKEUP semantic alias; opaque base retained
 gText_Rom_5A9DE4: @ 0x085A9DE4
 	.string "{B_ATK_NAME_WITH_PREFIX}は めを さました！{EOS}"
 	.if (. - gText_Rom_5A9DE4) > 0xd
