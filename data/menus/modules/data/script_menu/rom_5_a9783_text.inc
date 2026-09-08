@@ -1,6 +1,12 @@
 	@ src/data/script_menu.h:770 script_menu_line_770
 	.globl gText_Rom_5A9783
 gText_Rom_5A9783: @ 0x085A9783
+	.globl gBattleStringJP_TARGETFAINTED
+	.set gBattleStringJP_TARGETFAINTED, gText_Rom_5A9783 + 0x24 @ STRINGID STRINGID_TARGETFAINTED; non-emitting interior alias
+
+	.globl gBattleStringJP_ATTACKERFAINTED
+	.set gBattleStringJP_ATTACKERFAINTED, gText_Rom_5A9783 + 0x19 @ STRINGID STRINGID_ATTACKERFAINTED; non-emitting interior alias
+
 	.string "かった！{EOS}"
 	.if (. - gText_Rom_5A9783) > 0x5
 	.error "gText_Rom_5A9783 may not grow beyond its original slot"

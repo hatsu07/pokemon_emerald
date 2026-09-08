@@ -74,8 +74,8 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gText_StatFell + 0x41
 	.4byte gText_Rom_5A9711 + 0x3A
 	.4byte gText_Rom_5A9783 + 0x5
-	.4byte gText_Rom_5A9783 + 0x19
-	.4byte gText_Rom_5A9783 + 0x24
+	.4byte gBattleStringJP_ATTACKERFAINTED
+	.4byte gBattleStringJP_TARGETFAINTED
 	.4byte gText_Rom_5A97B2 @ +0x48
 	.4byte gText_Rom_5A97CB @ +0x4C
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8
@@ -90,14 +90,14 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gText_Rom_5A986D + 0x4
 	.4byte gText_Rom_5A987D + 0x5
 	.4byte gText_Rom_5A987D + 0x11
-	.4byte gText_Rom_5A987D + 0x25
+	.4byte gBattleStringJP_PKMNHURTBYPOISON
 	.4byte gText_Rom_5A987D + 0x3A
 	.4byte gText_Rom_5A98C5 + 0x4
 	.4byte gText_Rom_5A98D7 @ +0x84
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8
 	.4byte gText_Rom_5A98D7 + 0x13
 	.4byte gText_Rom_5A98D7 + 0x20
-	.4byte gText_Rom_5A990C @ +0x90
+	.4byte gBattleStringJP_PKMNHURTBYBURN @ +0x90
 	.4byte gText_Rom_5A9935 @ +0x94
 	.4byte gText_Rom_5A9935 + 0xF @ +0x98
 	.4byte gText_Rom_5A995B @ +0x9C
@@ -148,20 +148,20 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gText_Rom_5A9C6F + 0x1C
 	.4byte gText_Rom_5A9C6F + 0x43
 	.4byte gText_Rom_5A9C6F + 0x53
-	.4byte gText_Rom_5A9CD5 @ +0x148
+	.4byte gBattleStringJP_PKMNHURTBY @ +0x148
 	.4byte gText_Rom_5A9CE9 @ +0x14C
-	.4byte gText_Rom_5A9CFB @ +0x150
+	.4byte gBattleStringJP_PKMNCRASHED @ +0x150
 	.4byte gPokemonData_085A9D15 @ +0x154
 	.4byte gText_Rom_5A9D26 @ +0x158
 	.4byte gPokemonData_085A9D39 @ +0x15C
-	.4byte gText_Rom_5A9D46 @ +0x160
+	.4byte gBattleStringJP_PKMNHITWITHRECOIL @ +0x160
 	.4byte gText_Rom_5A9D5B @ +0x164
 	.4byte gText_Rom_5A9D70 @ +0x168
 	.4byte gText_Rom_5A9D80 @ +0x16C
 	.4byte gText_Rom_5A9D9F @ +0x170
 	.4byte gText_Rom_5A9DAE @ +0x174
-	.4byte gText_Rom_5A9DBE @ +0x178
-	.4byte gText_Rom_5A9DBE + 0x16 @ +0x17C
+	.4byte gBattleStringJP_PKMNSAPPEDBYLEECHSEED @ +0x178
+	.4byte gBattleStringJP_PKMNSAPPEDBYLEECHSEED + 0x16 @ +0x17C
 	.4byte gText_Rom_5A9DE4 @ +0x180
 	@ ANALYSIS: POINTER_TABLE entries=3 size=0xC
 	.4byte gText_Rom_5A9DE4 + 0xD
@@ -199,18 +199,18 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gText_Rom_5A9FBB + 0x25
 	.4byte gText_Rom_5A9FF3 @ +0x1F8
 	.4byte gText_Rom_5AA003 @ +0x1FC
-	.4byte gText_Rom_5AA003 + 0x18 @ +0x200
+	.4byte gBattleStringJP_PKMNTOOKFOE @ +0x200
 	.4byte gText_Rom_5AA02D @ +0x204
 	.4byte gText_Rom_5AA02D + 0x10 @ +0x208
 	.4byte gText_Rom_5AA052 @ +0x20C
 	.4byte gText_Rom_5AA061 @ +0x210
-	.4byte gText_Rom_5AA071 @ +0x214
-	.4byte gText_Rom_5AA071 + 0x12 @ +0x218
-	.4byte gText_Rom_5AA0A6 @ +0x21C
-	.4byte gText_Rom_5AA0A6 + 0xD @ +0x220
-	.4byte gText_Rom_5AA0C9 @ +0x224
-	.4byte gText_Rom_5AA0C9 + 0x15 @ +0x228
-	.4byte gText_Rom_5AA0F4 @ +0x22C
+	.4byte gBattleStringJP_PKMNLOCKEDINNIGHTMARE @ +0x214
+	.4byte gBattleStringJP_PKMNLOCKEDINNIGHTMARE + 0x12 @ +0x218
+	.4byte gBattleStringJP_PKMNAFFLICTEDBYCURSE @ +0x21C
+	.4byte gBattleStringJP_PKMNAFFLICTEDBYCURSE + 0xD @ +0x220
+	.4byte gBattleStringJP_PKMNHURTBYSPIKES @ +0x224
+	.4byte gBattleStringJP_PKMNHURTBYSPIKES + 0x15 @ +0x228
+	.4byte gBattleStringJP_PKMNPERISHCOUNTFELL @ +0x22C
 	.4byte gText_Rom_5AA10B @ +0x230
 	.4byte gText_Rom_5AA120 @ +0x234
 	.4byte gText_Rom_5AA130 @ +0x238
@@ -241,17 +241,17 @@ gBattleStringsTable: @ 0x085AB3DC
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8
 	.4byte gText_Rom_5AA2AB + 0x56
 	.4byte gText_Rom_5AA2AB + 0x69
-	.4byte gText_Rom_5AA323 @ +0x298
+	.4byte gBattleStringJP_PKMNWISHCAMETRUE @ +0x298
 	.4byte gText_Rom_5AA334 @ +0x29C
-	.4byte gText_Rom_5AA340 @ +0x2A0
-	.4byte gText_Rom_5AA355 @ +0x2A4
+	.4byte gBattleStringJP_PKMNABSORBEDNUTRIENTS @ +0x2A0
+	.4byte gBattleStringJP_PKMNANCHOREDITSELF @ +0x2A4
 	.4byte gText_Rom_5AA367 @ +0x2A8
 	.4byte gText_Rom_5AA367 + 0x13 @ +0x2AC
 	.4byte gText_Rom_5AA38F @ +0x2B0
 	.4byte gText_Rom_5AA3A6 @ +0x2B4
 	.4byte gText_Rom_5AA50B + 0x7C @ +0x2B8
 	.4byte gText_Rom_5AA3BB @ +0x2BC
-	.4byte gText_Rom_5AA3D6 @ +0x2C0
+	.4byte gBattleStringJP_PKMNLOSTPPGRUDGE @ +0x2C0
 	.4byte gText_Rom_5AA3F4 @ +0x2C4
 	@ ANALYSIS: POINTER_TABLE entries=3 size=0xC
 	.4byte gText_Rom_5AA3F4 + 0xF
@@ -425,7 +425,7 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gText_Rom_5AA80C + 0x5
 	.4byte gText_Rom_5AA826 @ +0x53C
 	@ ANALYSIS: POINTER_TABLE entries=6 size=0x18
-	.4byte gText_Rom_5A990C + 0x16
+	.4byte gBattleStringJP_PKMNHURTBYBURN + 0x16
 	.4byte gText_StatFell + 0x56
 	.4byte gText_Rom_5AA6D9 + 0x36
 	.4byte gText_Rom_5A9D80 + 0xE

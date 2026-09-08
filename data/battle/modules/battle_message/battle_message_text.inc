@@ -177,14 +177,14 @@ gText_Rom_5A98D7: @ 0x085A98D7
 	.byte 0xFD, 0x11, 0x1A, 0xFE, 0x24, 0x09, 0x45, 0x2D, 0x05, 0x50, 0x10, 0xAB, 0xFF, 0xFD, 0x13, 0x19
 	.byte 0x00, 0xFD, 0x1A, 0x44, 0xFE, 0xFD, 0x11, 0x1A, 0x00, 0x24, 0x09, 0x45, 0x2D, 0x05, 0x50, 0x10
 	.byte 0xAB, 0xFF
-	.globl gText_Rom_5A990C
-gText_Rom_5A990C: @ 0x085A990C
+	.globl gBattleStringJP_PKMNHURTBYBURN
+gBattleStringJP_PKMNHURTBYBURN: @ 0x085A990C
 	.string "{B_ATK_NAME_WITH_PREFIX}は\nやけどの ダメージを うけている！{EOS}"
-	.if (. - gText_Rom_5A990C) > 0x16
-	.error "gText_Rom_5A990C may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNHURTBYBURN) > 0x16
+	.error "gBattleStringJP_PKMNHURTBYBURN may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A990C) < 0x16
-	.space 0x16 - (. - gText_Rom_5A990C)
+	.if (. - gBattleStringJP_PKMNHURTBYBURN) < 0x16
+	.space 0x16 - (. - gBattleStringJP_PKMNHURTBYBURN)
 	.endif
 	@ analyzed canonical ROM range 0x085A9922-0x085A9930
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -611,6 +611,9 @@ gText_Rom_5A9FF3: @ 0x085A9FF3
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5AA003
 gText_Rom_5AA003: @ 0x085AA003
+	.globl gBattleStringJP_PKMNTOOKFOE
+	.set gBattleStringJP_PKMNTOOKFOE, gText_Rom_5AA003 + 0x18 @ STRINGID STRINGID_PKMNTOOKFOE; non-emitting interior alias
+
 	.string "{B_ATK_NAME_WITH_PREFIX}は あいてを\nみちづれに しようとしている{EOS}"
 	.if (. - gText_Rom_5AA003) != 0x18
 	.error "gText_Rom_5AA003 must retain its original byte length"
@@ -655,28 +658,28 @@ gText_Rom_5AA061: @ 0x085AA061
 	.endif
 
 	@ src/battle_message.c:318 battle_message_line_318
-	.globl gText_Rom_5AA071
-gText_Rom_5AA071: @ 0x085AA071
+	.globl gBattleStringJP_PKMNLOCKEDINNIGHTMARE
+gBattleStringJP_PKMNLOCKEDINNIGHTMARE: @ 0x085AA071
 	.string "{B_ATK_NAME_WITH_PREFIX}は\nあくむに うなされている!{EOS}"
-	.if (. - gText_Rom_5AA071) > 0x12
-	.error "gText_Rom_5AA071 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNLOCKEDINNIGHTMARE) > 0x12
+	.error "gBattleStringJP_PKMNLOCKEDINNIGHTMARE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA071) < 0x12
-	.space 0x12 - (. - gText_Rom_5AA071)
+	.if (. - gBattleStringJP_PKMNLOCKEDINNIGHTMARE) < 0x12
+	.space 0x12 - (. - gBattleStringJP_PKMNLOCKEDINNIGHTMARE)
 	.endif
 	@ analyzed canonical ROM range 0x085AA083-0x085AA0A5
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xFD, 0x0F, 0x1A, 0x00, 0x3D, 0x48, 0x2E, 0x19, 0x00, 0x10, 0x02, 0x28, 0x36, 0x08, 0x2D, 0xFE
 	.byte 0x09, 0x3E, 0x50, 0x13, 0x00, 0xFD, 0x10, 0x16, 0x00, 0x19, 0x2B, 0x02, 0x2D, 0x00, 0x06, 0x09
 	.byte 0x10, 0xAB, 0xFF
-	.globl gText_Rom_5AA0A6
-gText_Rom_5AA0A6: @ 0x085AA0A6
+	.globl gBattleStringJP_PKMNAFFLICTEDBYCURSE
+gBattleStringJP_PKMNAFFLICTEDBYCURSE: @ 0x085AA0A6
 	.string "{B_ATK_NAME_WITH_PREFIX}は\nのろわれている!{EOS}"
-	.if (. - gText_Rom_5AA0A6) > 0xd
-	.error "gText_Rom_5AA0A6 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNAFFLICTEDBYCURSE) > 0xd
+	.error "gBattleStringJP_PKMNAFFLICTEDBYCURSE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA0A6) < 0xd
-	.space 0xd - (. - gText_Rom_5AA0A6)
+	.if (. - gBattleStringJP_PKMNAFFLICTEDBYCURSE) < 0xd
+	.space 0xd - (. - gBattleStringJP_PKMNAFFLICTEDBYCURSE)
 	.endif
 	@ analyzed canonical ROM range 0x085AA0B3-0x085AA0C8
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -685,14 +688,14 @@ gText_Rom_5AA0A6: @ 0x085AA0A6
 .elseif .L__inc_fragment_select_d31dea23abe1 == 9
 
 	@ src/battle_message.c:322 battle_message_line_322
-	.globl gText_Rom_5AA0C9
-gText_Rom_5AA0C9: @ 0x085AA0C9
+	.globl gBattleStringJP_PKMNHURTBYSPIKES
+gBattleStringJP_PKMNHURTBYSPIKES: @ 0x085AA0C9
 	.string "{B_SCR_NAME_WITH_PREFIX}は まきびしの\nダメージを うけた!{EOS}"
-	.if (. - gText_Rom_5AA0C9) > 0x15
-	.error "gText_Rom_5AA0C9 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNHURTBYSPIKES) > 0x15
+	.error "gBattleStringJP_PKMNHURTBYSPIKES may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA0C9) < 0x15
-	.space 0x15 - (. - gText_Rom_5AA0C9)
+	.if (. - gBattleStringJP_PKMNHURTBYSPIKES) < 0x15
+	.space 0x15 - (. - gBattleStringJP_PKMNHURTBYSPIKES)
 	.endif
 	@ analyzed canonical ROM range 0x085AA0DE-0x085AA0E1
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -708,14 +711,14 @@ gText_Rom_5AA0E2: @ 0x085AA0E2
 	.endif
 
 	@ src/battle_message.c:324 battle_message_line_324
-	.globl gText_Rom_5AA0F4
-gText_Rom_5AA0F4: @ 0x085AA0F4
+	.globl gBattleStringJP_PKMNPERISHCOUNTFELL
+gBattleStringJP_PKMNPERISHCOUNTFELL: @ 0x085AA0F4
 	.string "{B_ATK_NAME_WITH_PREFIX}の ほろびの\nカウントが {B_BUFF1}になった!{EOS}"
-	.if (. - gText_Rom_5AA0F4) > 0x17
-	.error "gText_Rom_5AA0F4 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNPERISHCOUNTFELL) > 0x17
+	.error "gBattleStringJP_PKMNPERISHCOUNTFELL may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA0F4) < 0x17
-	.space 0x17 - (. - gText_Rom_5AA0F4)
+	.if (. - gBattleStringJP_PKMNPERISHCOUNTFELL) < 0x17
+	.space 0x17 - (. - gBattleStringJP_PKMNPERISHCOUNTFELL)
 	.endif
 
 	@ src/battle_message.c:325 battle_message_line_325
@@ -932,14 +935,14 @@ gText_Rom_5AA31D: @ 0x085AA31D
 	.endif
 
 	@ src/battle_message.c:350 battle_message_line_350
-	.globl gText_Rom_5AA323
-gText_Rom_5AA323: @ 0x085AA323
+	.globl gBattleStringJP_PKMNWISHCAMETRUE
+gBattleStringJP_PKMNWISHCAMETRUE: @ 0x085AA323
 	.string "{B_BUFF1}の\nねがいごとが かなった!{EOS}"
-	.if (. - gText_Rom_5AA323) > 0x11
-	.error "gText_Rom_5AA323 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNWISHCAMETRUE) > 0x11
+	.error "gBattleStringJP_PKMNWISHCAMETRUE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA323) < 0x11
-	.space 0x11 - (. - gText_Rom_5AA323)
+	.if (. - gBattleStringJP_PKMNWISHCAMETRUE) < 0x11
+	.space 0x11 - (. - gBattleStringJP_PKMNWISHCAMETRUE)
 	.endif
 
 	@ src/battle_message.c:351 battle_message_line_351
@@ -954,25 +957,25 @@ gText_Rom_5AA334: @ 0x085AA334
 	.endif
 
 	@ src/battle_message.c:352 battle_message_line_352
-	.globl gText_Rom_5AA340
-gText_Rom_5AA340: @ 0x085AA340
+	.globl gBattleStringJP_PKMNABSORBEDNUTRIENTS
+gBattleStringJP_PKMNABSORBEDNUTRIENTS: @ 0x085AA340
 	.string "{B_ATK_NAME_WITH_PREFIX}は ねから\nようぶんを すいとった!{EOS}"
-	.if (. - gText_Rom_5AA340) > 0x15
-	.error "gText_Rom_5AA340 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNABSORBEDNUTRIENTS) > 0x15
+	.error "gBattleStringJP_PKMNABSORBEDNUTRIENTS may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA340) < 0x15
-	.space 0x15 - (. - gText_Rom_5AA340)
+	.if (. - gBattleStringJP_PKMNABSORBEDNUTRIENTS) < 0x15
+	.space 0x15 - (. - gBattleStringJP_PKMNABSORBEDNUTRIENTS)
 	.endif
 
 	@ src/battle_message.c:353 battle_message_line_353
-	.globl gText_Rom_5AA355
-gText_Rom_5AA355: @ 0x085AA355
+	.globl gBattleStringJP_PKMNANCHOREDITSELF
+gBattleStringJP_PKMNANCHOREDITSELF: @ 0x085AA355
 	.string "{B_DEF_NAME_WITH_PREFIX}は ねを はって\nうごかない!{EOS}"
-	.if (. - gText_Rom_5AA355) > 0x12
-	.error "gText_Rom_5AA355 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNANCHOREDITSELF) > 0x12
+	.error "gBattleStringJP_PKMNANCHOREDITSELF may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA355) < 0x12
-	.space 0x12 - (. - gText_Rom_5AA355)
+	.if (. - gBattleStringJP_PKMNANCHOREDITSELF) < 0x12
+	.space 0x12 - (. - gBattleStringJP_PKMNANCHOREDITSELF)
 	.endif
 
 	@ src/battle_message.c:354 battle_message_line_354
@@ -1022,14 +1025,14 @@ gText_Rom_5AA3BB: @ 0x085AA3BB
 	.endif
 
 	@ src/battle_message.c:360 battle_message_line_360
-	.globl gText_Rom_5AA3D6
-gText_Rom_5AA3D6: @ 0x085AA3D6
+	.globl gBattleStringJP_PKMNLOSTPPGRUDGE
+gBattleStringJP_PKMNLOSTPPGRUDGE: @ 0x085AA3D6
 	.string "{B_ATK_NAME_WITH_PREFIX}の {B_BUFF1}は\nおんねんで わざポイントが 0に なった!{EOS}"
-	.if (. - gText_Rom_5AA3D6) > 0x1e
-	.error "gText_Rom_5AA3D6 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNLOSTPPGRUDGE) > 0x1e
+	.error "gBattleStringJP_PKMNLOSTPPGRUDGE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA3D6) < 0x1e
-	.space 0x1e - (. - gText_Rom_5AA3D6)
+	.if (. - gBattleStringJP_PKMNLOSTPPGRUDGE) < 0x1e
+	.space 0x1e - (. - gBattleStringJP_PKMNLOSTPPGRUDGE)
 	.endif
 
 	@ src/battle_message.c:361 battle_message_line_361

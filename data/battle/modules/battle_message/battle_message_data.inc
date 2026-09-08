@@ -32,11 +32,11 @@ gText_Rom_5A9C6F: @ 0x085A9C6F
 	.byte 0xFE, 0x14, 0x27, 0x2C, 0x2A, 0x10, 0xAB, 0xFF, 0xFD, 0x10, 0x1A, 0x00, 0xFD, 0x0F, 0x16, 0xFE
 	.byte 0x1F, 0x07, 0x12, 0x06, 0x2A, 0x10, 0xAB, 0xFF, 0xFD, 0x10, 0x1A, 0x00, 0xFD, 0x0F, 0x19, 0xFE
 	.byte 0x06, 0x27, 0x16, 0x00, 0x1A, 0x0B, 0x1F, 0x2A, 0x10, 0xAB, 0xFF
-	.globl gText_Rom_5A9CD5
-gText_Rom_5A9CD5: @ 0x085A9CD5
+	.globl gBattleStringJP_PKMNHURTBY
+gBattleStringJP_PKMNHURTBY: @ 0x085A9CD5
 	.string "{B_ATK_NAME_WITH_PREFIX}は {B_BUFF1}の\nダメージを うけている{EOS}"
-	.if (. - gText_Rom_5A9CD5) != 0x14
-	.error "gText_Rom_5A9CD5 must retain its original byte length"
+	.if (. - gBattleStringJP_PKMNHURTBY) != 0x14
+	.error "gBattleStringJP_PKMNHURTBY must retain its original byte length"
 	.endif
 
 	@ src/battle_message.c:269 battle_message_line_269 (+1 aliases)
@@ -52,11 +52,11 @@ gText_Rom_5A9CE9: @ 0x085A9CE9
 
 	@ src/battle_message.c:270 battle_message_line_270
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5A9CFB
-gText_Rom_5A9CFB: @ 0x085A9CFB
+	.globl gBattleStringJP_PKMNCRASHED
+gBattleStringJP_PKMNCRASHED: @ 0x085A9CFB
 	.string "いきおい あまって\n{B_ATK_NAME_WITH_PREFIX}は じめんに ぶつかった!{EOS}"
-	.if (. - gText_Rom_5A9CFB) != 0x1a
-	.error "gText_Rom_5A9CFB must retain its original byte length"
+	.if (. - gBattleStringJP_PKMNCRASHED) != 0x1a
+	.error "gBattleStringJP_PKMNCRASHED must retain its original byte length"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085A9D15: pokemon.s: UseStatIncreaseItem
 	.globl gPokemonData_085A9D15
@@ -81,14 +81,14 @@ gPokemonData_085A9D39:
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xD bytes=13
 	.byte 0xFD, 0x0F, 0x1A, 0xFE, 0x1A, 0x28, 0x07, 0x50, 0x13, 0x02, 0x29, 0xAB, 0xFF
-	.globl gText_Rom_5A9D46
-gText_Rom_5A9D46: @ 0x085A9D46
+	.globl gBattleStringJP_PKMNHITWITHRECOIL
+gBattleStringJP_PKMNHITWITHRECOIL: @ 0x085A9D46
 	.string "{B_ATK_NAME_WITH_PREFIX}は こうげきの\nはんどうを うけた!{EOS}"
-	.if (. - gText_Rom_5A9D46) > 0x15
-	.error "gText_Rom_5A9D46 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNHITWITHRECOIL) > 0x15
+	.error "gBattleStringJP_PKMNHITWITHRECOIL may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A9D46) < 0x15
-	.space 0x15 - (. - gText_Rom_5A9D46)
+	.if (. - gBattleStringJP_PKMNHITWITHRECOIL) < 0x15
+	.space 0x15 - (. - gBattleStringJP_PKMNHITWITHRECOIL)
 	.endif
 
 	@ src/battle_message.c:275 battle_message_line_275
@@ -149,14 +149,14 @@ gText_Rom_5A9DAE: @ 0x085A9DAE
 	.endif
 
 	@ src/battle_message.c:281 battle_message_line_281
-	.globl gText_Rom_5A9DBE
-gText_Rom_5A9DBE: @ 0x085A9DBE
+	.globl gBattleStringJP_PKMNSAPPEDBYLEECHSEED
+gBattleStringJP_PKMNSAPPEDBYLEECHSEED: @ 0x085A9DBE
 	.string "やどりぎが {B_ATK_NAME_WITH_PREFIX}の\nたいりょくを うばう!{EOS}"
-	.if (. - gText_Rom_5A9DBE) > 0x16
-	.error "gText_Rom_5A9DBE may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNSAPPEDBYLEECHSEED) > 0x16
+	.error "gBattleStringJP_PKMNSAPPEDBYLEECHSEED may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A9DBE) < 0x16
-	.space 0x16 - (. - gText_Rom_5A9DBE)
+	.if (. - gBattleStringJP_PKMNSAPPEDBYLEECHSEED) < 0x16
+	.space 0x16 - (. - gBattleStringJP_PKMNSAPPEDBYLEECHSEED)
 	.endif
 	@ analyzed canonical ROM range 0x085A9DD4-0x085A9DDF
 	@ structured u8 payload; no safe higher-level semantic type was provable
