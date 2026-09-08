@@ -1,788 +1,818 @@
 	@ src/data/easy_chat/easy_chat_group_actions.h:10 easy_chat_group_actions_line_10
-	.globl gText_Rom_5770F3
-gText_Rom_5770F3: @ 0x085770F3
+	.globl gEasyChatWordJP_Actions_Akirame
+gEasyChatWordJP_Actions_Akirame: @ 0x085770F3
 	.string "あきらめ{EOS}"
-	.if (. - gText_Rom_5770F3) > 0x5
-	.error "gText_Rom_5770F3 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Akirame) > 0x5
+	.error "gEasyChatWordJP_Actions_Akirame may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5770F3) < 0x5
-	.space 0x5 - (. - gText_Rom_5770F3)
+	.if (. - gEasyChatWordJP_Actions_Akirame) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_Actions_Akirame)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:16 easy_chat_group_actions_line_16 (+1 aliases)
-	.globl gText_Rom_5770F8
-gText_Rom_5770F8: @ 0x085770F8
+	.globl gEasyChatWordJP_Actions_Ageru
+gEasyChatWordJP_Actions_Ageru: @ 0x085770F8
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5770F8) > 0x4
-	.error "gText_Rom_5770F8 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Ageru) > 0x4
+	.error "gEasyChatWordJP_Actions_Ageru may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5770F8) < 0x4
-	.space 0x4 - (. - gText_Rom_5770F8)
+	.if (. - gEasyChatWordJP_Actions_Ageru) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Ageru)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:22 easy_chat_group_actions_line_22
-	.globl gText_Rom_5770FC
-gText_Rom_5770FC: @ 0x085770FC
+	.globl gEasyChatWordJP_Actions_Aseru
+gEasyChatWordJP_Actions_Aseru: @ 0x085770FC
 	.string "あせる{EOS}"
-	.if (. - gText_Rom_5770FC) > 0x4
-	.error "gText_Rom_5770FC may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Aseru) > 0x4
+	.error "gEasyChatWordJP_Actions_Aseru may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5770FC) < 0x4
-	.space 0x4 - (. - gText_Rom_5770FC)
+	.if (. - gEasyChatWordJP_Actions_Aseru) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Aseru)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:28 easy_chat_group_actions_line_28
-	.globl gText_Rom_577100
-gText_Rom_577100: @ 0x08577100
+	.globl gEasyChatWordJP_Actions_Asobi
+gEasyChatWordJP_Actions_Asobi: @ 0x08577100
 	.string "あそび{EOS}"
-	.if (. - gText_Rom_577100) > 0x4
-	.error "gText_Rom_577100 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Asobi) > 0x4
+	.error "gEasyChatWordJP_Actions_Asobi may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577100) < 0x4
-	.space 0x4 - (. - gText_Rom_577100)
+	.if (. - gEasyChatWordJP_Actions_Asobi) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Asobi)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:34 easy_chat_group_actions_line_34
-	.globl gText_Rom_577104
-gText_Rom_577104: @ 0x08577104
+	.globl gEasyChatWordJP_Actions_Asobu
+gEasyChatWordJP_Actions_Asobu: @ 0x08577104
 	.string "あそぶ{EOS}"
-	.if (. - gText_Rom_577104) > 0x4
-	.error "gText_Rom_577104 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Asobu) > 0x4
+	.error "gEasyChatWordJP_Actions_Asobu may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577104) < 0x4
-	.space 0x4 - (. - gText_Rom_577104)
+	.if (. - gEasyChatWordJP_Actions_Asobu) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Asobu)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:40 easy_chat_group_actions_line_40
-	.globl gText_Rom_577108
-gText_Rom_577108: @ 0x08577108
+	.globl gEasyChatWordJP_Actions_Atsume
+gEasyChatWordJP_Actions_Atsume: @ 0x08577108
 	.string "あつめ{EOS}"
-	.if (. - gText_Rom_577108) > 0x4
-	.error "gText_Rom_577108 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Atsume) > 0x4
+	.error "gEasyChatWordJP_Actions_Atsume may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577108) < 0x4
-	.space 0x4 - (. - gText_Rom_577108)
+	.if (. - gEasyChatWordJP_Actions_Atsume) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Atsume)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:46 easy_chat_group_actions_line_46
-	.globl gText_Rom_57710C
-gText_Rom_57710C: @ 0x0857710C
+	.globl gEasyChatWordJP_Actions_Aruki
+gEasyChatWordJP_Actions_Aruki: @ 0x0857710C
 	.string "あるき{EOS}"
-	.if (. - gText_Rom_57710C) > 0x4
-	.error "gText_Rom_57710C may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Aruki) > 0x4
+	.error "gEasyChatWordJP_Actions_Aruki may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57710C) < 0x4
-	.space 0x4 - (. - gText_Rom_57710C)
+	.if (. - gEasyChatWordJP_Actions_Aruki) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Aruki)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:52 easy_chat_group_actions_line_52
-	.globl gText_Rom_577110
-gText_Rom_577110: @ 0x08577110
+	.globl gEasyChatWordJP_Actions_Aruku
+gEasyChatWordJP_Actions_Aruku: @ 0x08577110
 	.string "あるく{EOS}"
-	.if (. - gText_Rom_577110) > 0x4
-	.error "gText_Rom_577110 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Aruku) > 0x4
+	.error "gEasyChatWordJP_Actions_Aruku may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577110) < 0x4
-	.space 0x4 - (. - gText_Rom_577110)
+	.if (. - gEasyChatWordJP_Actions_Aruku) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Aruku)
 	.endif
 	@ Decoded text from ROM range: offset=0x577114, size=0x6
+	.globl gEasyChatWordJP_Actions_Iu
+gEasyChatWordJP_Actions_Iu:
 	.string "いう{EOS}"
+	.globl gEasyChatWordJP_Actions_Iku
+gEasyChatWordJP_Actions_Iku:
 	.string "いく{EOS}"
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:70 easy_chat_group_actions_line_70
-	.globl gText_Rom_57711A
-gText_Rom_57711A: @ 0x0857711A
+	.globl gEasyChatWordJP_Actions_Itte
+gEasyChatWordJP_Actions_Itte: @ 0x0857711A
 	.string "いって{EOS}"
-	.if (. - gText_Rom_57711A) > 0x4
-	.error "gText_Rom_57711A may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Itte) > 0x4
+	.error "gEasyChatWordJP_Actions_Itte may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57711A) < 0x4
-	.space 0x4 - (. - gText_Rom_57711A)
+	.if (. - gEasyChatWordJP_Actions_Itte) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Itte)
 	.endif
 	@ Decoded text from ROM range: offset=0x57711E, size=0x3
+	.globl gEasyChatWordJP_Actions_Oki
+gEasyChatWordJP_Actions_Oki:
 	.string "おき{EOS}"
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:82 easy_chat_group_actions_line_82
-	.globl gText_Rom_577121
-gText_Rom_577121: @ 0x08577121
+	.globl gEasyChatWordJP_Actions_Okori
+gEasyChatWordJP_Actions_Okori: @ 0x08577121
 	.string "おこり{EOS}"
-	.if (. - gText_Rom_577121) > 0x4
-	.error "gText_Rom_577121 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Okori) > 0x4
+	.error "gEasyChatWordJP_Actions_Okori may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577121) < 0x4
-	.space 0x4 - (. - gText_Rom_577121)
+	.if (. - gEasyChatWordJP_Actions_Okori) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Okori)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:88 easy_chat_group_actions_line_88
-	.globl gText_Rom_577125
-gText_Rom_577125: @ 0x08577125
+	.globl gEasyChatWordJP_Actions_Okoru
+gEasyChatWordJP_Actions_Okoru: @ 0x08577125
 	.string "おこる{EOS}"
-	.if (. - gText_Rom_577125) > 0x4
-	.error "gText_Rom_577125 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Okoru) > 0x4
+	.error "gEasyChatWordJP_Actions_Okoru may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577125) < 0x4
-	.space 0x4 - (. - gText_Rom_577125)
+	.if (. - gEasyChatWordJP_Actions_Okoru) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Okoru)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:94 easy_chat_group_actions_line_94
-	.globl gText_Rom_577129
-gText_Rom_577129: @ 0x08577129
+	.globl gEasyChatWordJP_Actions_Oshie
+gEasyChatWordJP_Actions_Oshie: @ 0x08577129
 	.string "おしえ{EOS}"
-	.if (. - gText_Rom_577129) > 0x4
-	.error "gText_Rom_577129 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Oshie) > 0x4
+	.error "gEasyChatWordJP_Actions_Oshie may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577129) < 0x4
-	.space 0x4 - (. - gText_Rom_577129)
+	.if (. - gEasyChatWordJP_Actions_Oshie) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Oshie)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:100 easy_chat_group_actions_line_100
-	.globl gText_Rom_57712D
-gText_Rom_57712D: @ 0x0857712D
+	.globl gEasyChatWordJP_Actions_Oshiete
+gEasyChatWordJP_Actions_Oshiete: @ 0x0857712D
 	.string "おしえて{EOS}"
-	.if (. - gText_Rom_57712D) > 0x5
-	.error "gText_Rom_57712D may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Oshiete) > 0x5
+	.error "gEasyChatWordJP_Actions_Oshiete may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57712D) < 0x5
-	.space 0x5 - (. - gText_Rom_57712D)
+	.if (. - gEasyChatWordJP_Actions_Oshiete) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_Actions_Oshiete)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:106 easy_chat_group_actions_line_106
-	.globl gText_Rom_577132
-gText_Rom_577132: @ 0x08577132
+	.globl gEasyChatWordJP_Actions_Onegai
+gEasyChatWordJP_Actions_Onegai: @ 0x08577132
 	.string "おねがい{EOS}"
-	.if (. - gText_Rom_577132) > 0x5
-	.error "gText_Rom_577132 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Onegai) > 0x5
+	.error "gEasyChatWordJP_Actions_Onegai may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577132) < 0x5
-	.space 0x5 - (. - gText_Rom_577132)
+	.if (. - gEasyChatWordJP_Actions_Onegai) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_Actions_Onegai)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:112 easy_chat_group_actions_line_112
-	.globl gText_Rom_577137
-gText_Rom_577137: @ 0x08577137
+	.globl gEasyChatWordJP_Actions_Oboe
+gEasyChatWordJP_Actions_Oboe: @ 0x08577137
 	.string "おぼえ{EOS}"
-	.if (. - gText_Rom_577137) > 0x4
-	.error "gText_Rom_577137 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Oboe) > 0x4
+	.error "gEasyChatWordJP_Actions_Oboe may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577137) < 0x4
-	.space 0x4 - (. - gText_Rom_577137)
+	.if (. - gEasyChatWordJP_Actions_Oboe) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Oboe)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:118 easy_chat_group_actions_line_118
-	.globl gText_Rom_57713B
-gText_Rom_57713B: @ 0x0857713B
+	.globl gEasyChatWordJP_Actions_Kaeru
+gEasyChatWordJP_Actions_Kaeru: @ 0x0857713B
 	.string "かえる{EOS}"
-	.if (. - gText_Rom_57713B) > 0x4
-	.error "gText_Rom_57713B may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Kaeru) > 0x4
+	.error "gEasyChatWordJP_Actions_Kaeru may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57713B) < 0x4
-	.space 0x4 - (. - gText_Rom_57713B)
+	.if (. - gEasyChatWordJP_Actions_Kaeru) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Kaeru)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:124 easy_chat_group_actions_line_124
-	.globl gText_Rom_57713F
-gText_Rom_57713F: @ 0x0857713F
+	.globl gEasyChatWordJP_Actions_Katari
+gEasyChatWordJP_Actions_Katari: @ 0x0857713F
 	.string "かたり{EOS}"
-	.if (. - gText_Rom_57713F) > 0x4
-	.error "gText_Rom_57713F may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Katari) > 0x4
+	.error "gEasyChatWordJP_Actions_Katari may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57713F) < 0x4
-	.space 0x4 - (. - gText_Rom_57713F)
+	.if (. - gEasyChatWordJP_Actions_Katari) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Katari)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:130 easy_chat_group_actions_line_130 (+1 aliases)
-	.globl gText_Rom_577143
-gText_Rom_577143: @ 0x08577143
+	.globl gEasyChatWordJP_Actions_Gaman
+gEasyChatWordJP_Actions_Gaman: @ 0x08577143
 	.string "がまん{EOS}"
-	.if (. - gText_Rom_577143) > 0x4
-	.error "gText_Rom_577143 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Gaman) > 0x4
+	.error "gEasyChatWordJP_Actions_Gaman may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577143) < 0x4
-	.space 0x4 - (. - gText_Rom_577143)
+	.if (. - gEasyChatWordJP_Actions_Gaman) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Gaman)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:136 easy_chat_group_actions_line_136
-	.globl gText_Rom_577147
-gText_Rom_577147: @ 0x08577147
+	.globl gEasyChatWordJP_Actions_Kawaigatte
+gEasyChatWordJP_Actions_Kawaigatte: @ 0x08577147
 	.string "かわいがって{EOS}"
-	.if (. - gText_Rom_577147) > 0x7
-	.error "gText_Rom_577147 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Kawaigatte) > 0x7
+	.error "gEasyChatWordJP_Actions_Kawaigatte may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577147) < 0x7
-	.space 0x7 - (. - gText_Rom_577147)
+	.if (. - gEasyChatWordJP_Actions_Kawaigatte) < 0x7
+	.space 0x7 - (. - gEasyChatWordJP_Actions_Kawaigatte)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:142 easy_chat_group_actions_line_142
-	.globl gText_Rom_57714E
-gText_Rom_57714E: @ 0x0857714E
+	.globl gEasyChatWordJP_Actions_Kiite
+gEasyChatWordJP_Actions_Kiite: @ 0x0857714E
 	.string "きいて{EOS}"
-	.if (. - gText_Rom_57714E) > 0x4
-	.error "gText_Rom_57714E may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Kiite) > 0x4
+	.error "gEasyChatWordJP_Actions_Kiite may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57714E) < 0x4
-	.space 0x4 - (. - gText_Rom_57714E)
+	.if (. - gEasyChatWordJP_Actions_Kiite) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Kiite)
 	.endif
 	@ Decoded text from ROM range: offset=0x577152, size=0x3
+	.globl gEasyChatWordJP_Actions_Kiku
+gEasyChatWordJP_Actions_Kiku:
 	.string "きく{EOS}"
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:154 easy_chat_group_actions_line_154
-	.globl gText_Rom_577155
-gText_Rom_577155: @ 0x08577155
+	.globl gEasyChatWordJP_Actions_Kitae
+gEasyChatWordJP_Actions_Kitae: @ 0x08577155
 	.string "きたえ{EOS}"
-	.if (. - gText_Rom_577155) > 0x4
-	.error "gText_Rom_577155 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Kitae) > 0x4
+	.error "gEasyChatWordJP_Actions_Kitae may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577155) < 0x4
-	.space 0x4 - (. - gText_Rom_577155)
+	.if (. - gEasyChatWordJP_Actions_Kitae) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Kitae)
 	.endif
 	@ Decoded text from ROM range: offset=0x577159, size=0x6
+	.globl gEasyChatWordJP_Actions_Kime
+gEasyChatWordJP_Actions_Kime:
 	.string "きめ{EOS}"
+	.globl gEasyChatWordJP_Actions_Kuru
+gEasyChatWordJP_Actions_Kuru:
 	.string "くる{EOS}"
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:172 easy_chat_group_actions_line_172
-	.globl gText_Rom_57715F
-gText_Rom_57715F: @ 0x0857715F
+	.globl gEasyChatWordJP_Actions_Konai
+gEasyChatWordJP_Actions_Konai: @ 0x0857715F
 	.string "こない{EOS}"
-	.if (. - gText_Rom_57715F) > 0x4
-	.error "gText_Rom_57715F may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Konai) > 0x4
+	.error "gEasyChatWordJP_Actions_Konai may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57715F) < 0x4
-	.space 0x4 - (. - gText_Rom_57715F)
+	.if (. - gEasyChatWordJP_Actions_Konai) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Konai)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:178 easy_chat_group_actions_line_178
-	.globl gText_Rom_577163
-gText_Rom_577163: @ 0x08577163
+	.globl gEasyChatWordJP_Actions_Sagashi
+gEasyChatWordJP_Actions_Sagashi: @ 0x08577163
 	.string "さがし{EOS}"
-	.if (. - gText_Rom_577163) > 0x4
-	.error "gText_Rom_577163 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Sagashi) > 0x4
+	.error "gEasyChatWordJP_Actions_Sagashi may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577163) < 0x4
-	.space 0x4 - (. - gText_Rom_577163)
+	.if (. - gEasyChatWordJP_Actions_Sagashi) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Sagashi)
 	.endif
 	@ Decoded text from ROM range: offset=0x577167, size=0x3
+	.globl gEasyChatWordJP_Actions_Sase
+gEasyChatWordJP_Actions_Sase:
 	.string "させ{EOS}"
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:190 easy_chat_group_actions_line_190
-	.globl gText_Rom_57716A
-gText_Rom_57716A: @ 0x0857716A
+	.globl gEasyChatWordJP_Actions_Sawagi
+gEasyChatWordJP_Actions_Sawagi: @ 0x0857716A
 	.string "さわぎ{EOS}"
-	.if (. - gText_Rom_57716A) > 0x4
-	.error "gText_Rom_57716A may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Sawagi) > 0x4
+	.error "gEasyChatWordJP_Actions_Sawagi may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57716A) < 0x4
-	.space 0x4 - (. - gText_Rom_57716A)
+	.if (. - gEasyChatWordJP_Actions_Sawagi) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Sawagi)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:196 easy_chat_group_actions_line_196
-	.globl gText_Rom_57716E
-gText_Rom_57716E: @ 0x0857716E
+	.globl gEasyChatWordJP_Actions_Shitte
+gEasyChatWordJP_Actions_Shitte: @ 0x0857716E
 	.string "しって{EOS}"
-	.if (. - gText_Rom_57716E) > 0x4
-	.error "gText_Rom_57716E may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Shitte) > 0x4
+	.error "gEasyChatWordJP_Actions_Shitte may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57716E) < 0x4
-	.space 0x4 - (. - gText_Rom_57716E)
+	.if (. - gEasyChatWordJP_Actions_Shitte) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Shitte)
 	.endif
 	@ Decoded text from ROM range: offset=0x577172, size=0x3
+	.globl gEasyChatWordJP_Actions_Shite
+gEasyChatWordJP_Actions_Shite:
 	.string "して{EOS}"
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:208 easy_chat_group_actions_line_208
-	.globl gText_Rom_577175
-gText_Rom_577175: @ 0x08577175
+	.globl gEasyChatWordJP_Actions_Shinai
+gEasyChatWordJP_Actions_Shinai: @ 0x08577175
 	.string "しない{EOS}"
-	.if (. - gText_Rom_577175) > 0x4
-	.error "gText_Rom_577175 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Shinai) > 0x4
+	.error "gEasyChatWordJP_Actions_Shinai may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577175) < 0x4
-	.space 0x4 - (. - gText_Rom_577175)
+	.if (. - gEasyChatWordJP_Actions_Shinai) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Shinai)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:214 easy_chat_group_actions_line_214
-	.globl gText_Rom_577179
-gText_Rom_577179: @ 0x08577179
+	.globl gEasyChatWordJP_Actions_Shimau
+gEasyChatWordJP_Actions_Shimau: @ 0x08577179
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_577179) > 0x4
-	.error "gText_Rom_577179 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Shimau) > 0x4
+	.error "gEasyChatWordJP_Actions_Shimau may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577179) < 0x4
-	.space 0x4 - (. - gText_Rom_577179)
+	.if (. - gEasyChatWordJP_Actions_Shimau) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Shimau)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:220 easy_chat_group_actions_line_220
-	.globl gText_Rom_57717D
-gText_Rom_57717D: @ 0x0857717D
+	.globl gEasyChatWordJP_Actions_Jiman
+gEasyChatWordJP_Actions_Jiman: @ 0x0857717D
 	.string "じまん{EOS}"
-	.if (. - gText_Rom_57717D) > 0x4
-	.error "gText_Rom_57717D may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Jiman) > 0x4
+	.error "gEasyChatWordJP_Actions_Jiman may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57717D) < 0x4
-	.space 0x4 - (. - gText_Rom_57717D)
+	.if (. - gEasyChatWordJP_Actions_Jiman) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Jiman)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:226 easy_chat_group_actions_line_226
-	.globl gText_Rom_577181
-gText_Rom_577181: @ 0x08577181
+	.globl gEasyChatWordJP_Actions_Shiranai
+gEasyChatWordJP_Actions_Shiranai: @ 0x08577181
 	.string "しらない{EOS}"
-	.if (. - gText_Rom_577181) > 0x5
-	.error "gText_Rom_577181 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Shiranai) > 0x5
+	.error "gEasyChatWordJP_Actions_Shiranai may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577181) < 0x5
-	.space 0x5 - (. - gText_Rom_577181)
+	.if (. - gEasyChatWordJP_Actions_Shiranai) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_Actions_Shiranai)
 	.endif
 	@ Decoded text from ROM range: offset=0x577186, size=0x3
+	.globl gEasyChatWordJP_Actions_Shiru
+gEasyChatWordJP_Actions_Shiru:
 	.string "しる{EOS}"
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:238 easy_chat_group_actions_line_238
-	.globl gText_Rom_577189
-gText_Rom_577189: @ 0x08577189
+	.globl gEasyChatWordJP_Actions_Shinjite
+gEasyChatWordJP_Actions_Shinjite: @ 0x08577189
 	.string "しんじて{EOS}"
-	.if (. - gText_Rom_577189) > 0x5
-	.error "gText_Rom_577189 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Shinjite) > 0x5
+	.error "gEasyChatWordJP_Actions_Shinjite may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577189) < 0x5
-	.space 0x5 - (. - gText_Rom_577189)
+	.if (. - gEasyChatWordJP_Actions_Shinjite) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_Actions_Shinjite)
 	.endif
 	@ Decoded text from ROM range: offset=0x57718E, size=0x3
+	.globl gEasyChatWordJP_Actions_Suru
+gEasyChatWordJP_Actions_Suru:
 	.string "する{EOS}"
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:250 easy_chat_group_actions_line_250
-	.globl gText_Rom_577191
-gText_Rom_577191: @ 0x08577191
+	.globl gEasyChatWordJP_Actions_Taberu
+gEasyChatWordJP_Actions_Taberu: @ 0x08577191
 	.string "たべる{EOS}"
-	.if (. - gText_Rom_577191) > 0x4
-	.error "gText_Rom_577191 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Taberu) > 0x4
+	.error "gEasyChatWordJP_Actions_Taberu may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577191) < 0x4
-	.space 0x4 - (. - gText_Rom_577191)
+	.if (. - gEasyChatWordJP_Actions_Taberu) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Taberu)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:256 easy_chat_group_actions_line_256 (+1 aliases)
-	.globl gText_Rom_577195
-gText_Rom_577195: @ 0x08577195
+	.globl gEasyChatWordJP_Actions_Tsukau
+gEasyChatWordJP_Actions_Tsukau: @ 0x08577195
 	.string "つかう{EOS}"
-	.if (. - gText_Rom_577195) > 0x4
-	.error "gText_Rom_577195 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Tsukau) > 0x4
+	.error "gEasyChatWordJP_Actions_Tsukau may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577195) < 0x4
-	.space 0x4 - (. - gText_Rom_577195)
+	.if (. - gEasyChatWordJP_Actions_Tsukau) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Tsukau)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:262 easy_chat_group_actions_line_262
-	.globl gText_Rom_577199
-gText_Rom_577199: @ 0x08577199
+	.globl gEasyChatWordJP_Actions_Tsukae
+gEasyChatWordJP_Actions_Tsukae: @ 0x08577199
 	.string "つかえ{EOS}"
-	.if (. - gText_Rom_577199) > 0x4
-	.error "gText_Rom_577199 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Tsukae) > 0x4
+	.error "gEasyChatWordJP_Actions_Tsukae may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577199) < 0x4
-	.space 0x4 - (. - gText_Rom_577199)
+	.if (. - gEasyChatWordJP_Actions_Tsukae) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Tsukae)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:268 easy_chat_group_actions_line_268
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57719D
-gText_Rom_57719D: @ 0x0857719D
+	.globl gEasyChatWordJP_Actions_Tsukatte
+gEasyChatWordJP_Actions_Tsukatte: @ 0x0857719D
 	.string "つかって{EOS}"
-	.if (. - gText_Rom_57719D) != 0x5
-	.error "gText_Rom_57719D must retain its original byte length"
+	.if (. - gEasyChatWordJP_Actions_Tsukatte) != 0x5
+	.error "gEasyChatWordJP_Actions_Tsukatte must retain its original byte length"
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:274 easy_chat_group_actions_line_274
-	.globl gText_Rom_5771A2
-gText_Rom_5771A2: @ 0x085771A2
+	.globl gEasyChatWordJP_Actions_Dekinai
+gEasyChatWordJP_Actions_Dekinai: @ 0x085771A2
 	.string "できない{EOS}"
-	.if (. - gText_Rom_5771A2) > 0x5
-	.error "gText_Rom_5771A2 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Dekinai) > 0x5
+	.error "gEasyChatWordJP_Actions_Dekinai may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771A2) < 0x5
-	.space 0x5 - (. - gText_Rom_5771A2)
+	.if (. - gEasyChatWordJP_Actions_Dekinai) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_Actions_Dekinai)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:280 easy_chat_group_actions_line_280
-	.globl gText_Rom_5771A7
-gText_Rom_5771A7: @ 0x085771A7
+	.globl gEasyChatWordJP_Actions_Dekiru
+gEasyChatWordJP_Actions_Dekiru: @ 0x085771A7
 	.string "できる{EOS}"
-	.if (. - gText_Rom_5771A7) > 0x4
-	.error "gText_Rom_5771A7 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Dekiru) > 0x4
+	.error "gEasyChatWordJP_Actions_Dekiru may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771A7) < 0x4
-	.space 0x4 - (. - gText_Rom_5771A7)
+	.if (. - gEasyChatWordJP_Actions_Dekiru) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Dekiru)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:286 easy_chat_group_actions_line_286
-	.globl gText_Rom_5771AB
-gText_Rom_5771AB: @ 0x085771AB
+	.globl gEasyChatWordJP_Actions_Denai
+gEasyChatWordJP_Actions_Denai: @ 0x085771AB
 	.string "でない{EOS}"
-	.if (. - gText_Rom_5771AB) > 0x4
-	.error "gText_Rom_5771AB may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Denai) > 0x4
+	.error "gEasyChatWordJP_Actions_Denai may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771AB) < 0x4
-	.space 0x4 - (. - gText_Rom_5771AB)
+	.if (. - gEasyChatWordJP_Actions_Denai) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Denai)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:292 easy_chat_group_actions_line_292 (+2 aliases)
-	.globl gText_Rom_5771AF
-gText_Rom_5771AF: @ 0x085771AF
+	.globl gEasyChatWordJP_Actions_Deru
+gEasyChatWordJP_Actions_Deru: @ 0x085771AF
 	.string "でる{EOS}"
-	.if (. - gText_Rom_5771AF) > 0x3
-	.error "gText_Rom_5771AF may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Deru) > 0x3
+	.error "gEasyChatWordJP_Actions_Deru may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771AF) < 0x3
-	.space 0x3 - (. - gText_Rom_5771AF)
+	.if (. - gEasyChatWordJP_Actions_Deru) < 0x3
+	.space 0x3 - (. - gEasyChatWordJP_Actions_Deru)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:298 easy_chat_group_actions_line_298
-	.globl gText_Rom_5771B2
-gText_Rom_5771B2: @ 0x085771B2
+	.globl gEasyChatWordJP_Actions_Nageru
+gEasyChatWordJP_Actions_Nageru: @ 0x085771B2
 	.string "なげる{EOS}"
-	.if (. - gText_Rom_5771B2) > 0x4
-	.error "gText_Rom_5771B2 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Nageru) > 0x4
+	.error "gEasyChatWordJP_Actions_Nageru may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771B2) < 0x4
-	.space 0x4 - (. - gText_Rom_5771B2)
+	.if (. - gEasyChatWordJP_Actions_Nageru) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Nageru)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:304 easy_chat_group_actions_line_304
-	.globl gText_Rom_5771B6
-gText_Rom_5771B6: @ 0x085771B6
+	.globl gEasyChatWordJP_Actions_Nayami
+gEasyChatWordJP_Actions_Nayami: @ 0x085771B6
 	.string "なやみ{EOS}"
-	.if (. - gText_Rom_5771B6) > 0x4
-	.error "gText_Rom_5771B6 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Nayami) > 0x4
+	.error "gEasyChatWordJP_Actions_Nayami may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771B6) < 0x4
-	.space 0x4 - (. - gText_Rom_5771B6)
+	.if (. - gEasyChatWordJP_Actions_Nayami) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Nayami)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:310 easy_chat_group_actions_line_310
-	.globl gText_Rom_5771BA
-gText_Rom_5771BA: @ 0x085771BA
+	.globl gEasyChatWordJP_Actions_Nerare
+gEasyChatWordJP_Actions_Nerare: @ 0x085771BA
 	.string "ねられ{EOS}"
-	.if (. - gText_Rom_5771BA) > 0x4
-	.error "gText_Rom_5771BA may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Nerare) > 0x4
+	.error "gEasyChatWordJP_Actions_Nerare may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771BA) < 0x4
-	.space 0x4 - (. - gText_Rom_5771BA)
+	.if (. - gEasyChatWordJP_Actions_Nerare) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Nerare)
 	.endif
 	@ Decoded text from ROM range: offset=0x5771BE, size=0x3
+	.globl gEasyChatWordJP_Actions_Neru
+gEasyChatWordJP_Actions_Neru:
 	.string "ねる{EOS}"
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:322 easy_chat_group_actions_line_322
-	.globl gText_Rom_5771C1
-gText_Rom_5771C1: @ 0x085771C1
+	.globl gEasyChatWordJP_Actions_Nogashi
+gEasyChatWordJP_Actions_Nogashi: @ 0x085771C1
 	.string "のがし{EOS}"
-	.if (. - gText_Rom_5771C1) > 0x4
-	.error "gText_Rom_5771C1 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Nogashi) > 0x4
+	.error "gEasyChatWordJP_Actions_Nogashi may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771C1) < 0x4
-	.space 0x4 - (. - gText_Rom_5771C1)
+	.if (. - gEasyChatWordJP_Actions_Nogashi) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Nogashi)
 	.endif
 	@ Decoded text from ROM range: offset=0x5771C5, size=0x3
+	.globl gEasyChatWordJP_Actions_Nomu
+gEasyChatWordJP_Actions_Nomu:
 	.string "のむ{EOS}"
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:334 easy_chat_group_actions_line_334
-	.globl gText_Rom_5771C8
-gText_Rom_5771C8: @ 0x085771C8
+	.globl gEasyChatWordJP_Actions_Hashiri
+gEasyChatWordJP_Actions_Hashiri: @ 0x085771C8
 	.string "はしり{EOS}"
-	.if (. - gText_Rom_5771C8) > 0x4
-	.error "gText_Rom_5771C8 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Hashiri) > 0x4
+	.error "gEasyChatWordJP_Actions_Hashiri may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771C8) < 0x4
-	.space 0x4 - (. - gText_Rom_5771C8)
+	.if (. - gEasyChatWordJP_Actions_Hashiri) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Hashiri)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:340 easy_chat_group_actions_line_340
-	.globl gText_Rom_5771CC
-gText_Rom_5771CC: @ 0x085771CC
+	.globl gEasyChatWordJP_Actions_Hashiru
+gEasyChatWordJP_Actions_Hashiru: @ 0x085771CC
 	.string "はしる{EOS}"
-	.if (. - gText_Rom_5771CC) > 0x4
-	.error "gText_Rom_5771CC may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Hashiru) > 0x4
+	.error "gEasyChatWordJP_Actions_Hashiru may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771CC) < 0x4
-	.space 0x4 - (. - gText_Rom_5771CC)
+	.if (. - gEasyChatWordJP_Actions_Hashiru) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Hashiru)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:346 easy_chat_group_actions_line_346
-	.globl gText_Rom_5771D0
-gText_Rom_5771D0: @ 0x085771D0
+	.globl gEasyChatWordJP_Actions_Hataraki
+gEasyChatWordJP_Actions_Hataraki: @ 0x085771D0
 	.string "はたらき{EOS}"
-	.if (. - gText_Rom_5771D0) > 0x5
-	.error "gText_Rom_5771D0 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Hataraki) > 0x5
+	.error "gEasyChatWordJP_Actions_Hataraki may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771D0) < 0x5
-	.space 0x5 - (. - gText_Rom_5771D0)
+	.if (. - gEasyChatWordJP_Actions_Hataraki) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_Actions_Hataraki)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:352 easy_chat_group_actions_line_352
-	.globl gText_Rom_5771D5
-gText_Rom_5771D5: @ 0x085771D5
+	.globl gEasyChatWordJP_Actions_Hataraku
+gEasyChatWordJP_Actions_Hataraku: @ 0x085771D5
 	.string "はたらく{EOS}"
-	.if (. - gText_Rom_5771D5) > 0x5
-	.error "gText_Rom_5771D5 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Hataraku) > 0x5
+	.error "gEasyChatWordJP_Actions_Hataraku may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771D5) < 0x5
-	.space 0x5 - (. - gText_Rom_5771D5)
+	.if (. - gEasyChatWordJP_Actions_Hataraku) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_Actions_Hataraku)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:358 easy_chat_group_actions_line_358
-	.globl gText_Rom_5771DA
-gText_Rom_5771DA: @ 0x085771DA
+	.globl gEasyChatWordJP_Actions_Hanashi
+gEasyChatWordJP_Actions_Hanashi: @ 0x085771DA
 	.string "はなし{EOS}"
-	.if (. - gText_Rom_5771DA) > 0x4
-	.error "gText_Rom_5771DA may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Hanashi) > 0x4
+	.error "gEasyChatWordJP_Actions_Hanashi may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771DA) < 0x4
-	.space 0x4 - (. - gText_Rom_5771DA)
+	.if (. - gEasyChatWordJP_Actions_Hanashi) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Hanashi)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:364 easy_chat_group_actions_line_364
-	.globl gText_Rom_5771DE
-gText_Rom_5771DE: @ 0x085771DE
+	.globl gEasyChatWordJP_Actions_Hanasu
+gEasyChatWordJP_Actions_Hanasu: @ 0x085771DE
 	.string "はなす{EOS}"
-	.if (. - gText_Rom_5771DE) > 0x4
-	.error "gText_Rom_5771DE may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Hanasu) > 0x4
+	.error "gEasyChatWordJP_Actions_Hanasu may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771DE) < 0x4
-	.space 0x4 - (. - gText_Rom_5771DE)
+	.if (. - gEasyChatWordJP_Actions_Hanasu) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Hanasu)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:370 easy_chat_group_actions_line_370
-	.globl gText_Rom_5771E2
-gText_Rom_5771E2: @ 0x085771E2
+	.globl gEasyChatWordJP_Actions_Hamatte
+gEasyChatWordJP_Actions_Hamatte: @ 0x085771E2
 	.string "はまって{EOS}"
-	.if (. - gText_Rom_5771E2) > 0x5
-	.error "gText_Rom_5771E2 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Hamatte) > 0x5
+	.error "gEasyChatWordJP_Actions_Hamatte may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771E2) < 0x5
-	.space 0x5 - (. - gText_Rom_5771E2)
+	.if (. - gEasyChatWordJP_Actions_Hamatte) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_Actions_Hamatte)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:376 easy_chat_group_actions_line_376
-	.globl gText_Rom_5771E7
-gText_Rom_5771E7: @ 0x085771E7
+	.globl gEasyChatWordJP_Actions_Butsuke
+gEasyChatWordJP_Actions_Butsuke: @ 0x085771E7
 	.string "ぶつけ{EOS}"
-	.if (. - gText_Rom_5771E7) > 0x4
-	.error "gText_Rom_5771E7 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Butsuke) > 0x4
+	.error "gEasyChatWordJP_Actions_Butsuke may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771E7) < 0x4
-	.space 0x4 - (. - gText_Rom_5771E7)
+	.if (. - gEasyChatWordJP_Actions_Butsuke) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Butsuke)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:382 easy_chat_group_actions_line_382
-	.globl gText_Rom_5771EB
-gText_Rom_5771EB: @ 0x085771EB
+	.globl gEasyChatWordJP_Actions_Furi
+gEasyChatWordJP_Actions_Furi: @ 0x085771EB
 	.string "ふり{EOS}"
-	.if (. - gText_Rom_5771EB) > 0x3
-	.error "gText_Rom_5771EB may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Furi) > 0x3
+	.error "gEasyChatWordJP_Actions_Furi may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771EB) < 0x3
-	.space 0x3 - (. - gText_Rom_5771EB)
+	.if (. - gEasyChatWordJP_Actions_Furi) < 0x3
+	.space 0x3 - (. - gEasyChatWordJP_Actions_Furi)
 	.endif
 	@ Decoded text from ROM range: offset=0x5771EE, size=0x3
+	.globl gEasyChatWordJP_Actions_Home
+gEasyChatWordJP_Actions_Home:
 	.string "ほめ{EOS}"
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:394 easy_chat_group_actions_line_394
-	.globl gText_Rom_5771F1
-gText_Rom_5771F1: @ 0x085771F1
+	.globl gEasyChatWordJP_Actions_Makuri
+gEasyChatWordJP_Actions_Makuri: @ 0x085771F1
 	.string "まくり{EOS}"
-	.if (. - gText_Rom_5771F1) > 0x4
-	.error "gText_Rom_5771F1 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Makuri) > 0x4
+	.error "gEasyChatWordJP_Actions_Makuri may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771F1) < 0x4
-	.space 0x4 - (. - gText_Rom_5771F1)
+	.if (. - gEasyChatWordJP_Actions_Makuri) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Makuri)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:400 easy_chat_group_actions_line_400
-	.globl gText_Rom_5771F5
-gText_Rom_5771F5: @ 0x085771F5
+	.globl gEasyChatWordJP_Actions_Misete
+gEasyChatWordJP_Actions_Misete: @ 0x085771F5
 	.string "みせて{EOS}"
-	.if (. - gText_Rom_5771F5) > 0x4
-	.error "gText_Rom_5771F5 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Misete) > 0x4
+	.error "gEasyChatWordJP_Actions_Misete may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771F5) < 0x4
-	.space 0x4 - (. - gText_Rom_5771F5)
+	.if (. - gEasyChatWordJP_Actions_Misete) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Misete)
 	.endif
 	@ Decoded text from ROM range: offset=0x5771F9, size=0x6
+	.globl gEasyChatWordJP_Actions_Mite
+gEasyChatWordJP_Actions_Mite:
 	.string "みて{EOS}"
+	.globl gEasyChatWordJP_Actions_Miru
+gEasyChatWordJP_Actions_Miru:
 	.string "みる{EOS}"
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:418 easy_chat_group_actions_line_418
-	.globl gText_Rom_5771FF
-gText_Rom_5771FF: @ 0x085771FF
+	.globl gEasyChatWordJP_Actions_Mezasu
+gEasyChatWordJP_Actions_Mezasu: @ 0x085771FF
 	.string "めざす{EOS}"
-	.if (. - gText_Rom_5771FF) > 0x4
-	.error "gText_Rom_5771FF may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Mezasu) > 0x4
+	.error "gEasyChatWordJP_Actions_Mezasu may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5771FF) < 0x4
-	.space 0x4 - (. - gText_Rom_5771FF)
+	.if (. - gEasyChatWordJP_Actions_Mezasu) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Mezasu)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:424 easy_chat_group_actions_line_424
-	.globl gText_Rom_577203
-gText_Rom_577203: @ 0x08577203
+	.globl gEasyChatWordJP_Actions_Motte
+gEasyChatWordJP_Actions_Motte: @ 0x08577203
 	.string "もって{EOS}"
-	.if (. - gText_Rom_577203) > 0x4
-	.error "gText_Rom_577203 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Motte) > 0x4
+	.error "gEasyChatWordJP_Actions_Motte may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577203) < 0x4
-	.space 0x4 - (. - gText_Rom_577203)
+	.if (. - gEasyChatWordJP_Actions_Motte) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Motte)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:430 easy_chat_group_actions_line_430
-	.globl gText_Rom_577207
-gText_Rom_577207: @ 0x08577207
+	.globl gEasyChatWordJP_Actions_Yuzuru
+gEasyChatWordJP_Actions_Yuzuru: @ 0x08577207
 	.string "ゆずる{EOS}"
-	.if (. - gText_Rom_577207) > 0x4
-	.error "gText_Rom_577207 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Yuzuru) > 0x4
+	.error "gEasyChatWordJP_Actions_Yuzuru may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577207) < 0x4
-	.space 0x4 - (. - gText_Rom_577207)
+	.if (. - gEasyChatWordJP_Actions_Yuzuru) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Yuzuru)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:436 easy_chat_group_actions_line_436
-	.globl gText_Rom_57720B
-gText_Rom_57720B: @ 0x0857720B
+	.globl gEasyChatWordJP_Actions_Yurusu
+gEasyChatWordJP_Actions_Yurusu: @ 0x0857720B
 	.string "ゆるす{EOS}"
-	.if (. - gText_Rom_57720B) > 0x4
-	.error "gText_Rom_57720B may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Yurusu) > 0x4
+	.error "gEasyChatWordJP_Actions_Yurusu may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57720B) < 0x4
-	.space 0x4 - (. - gText_Rom_57720B)
+	.if (. - gEasyChatWordJP_Actions_Yurusu) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Yurusu)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:442 easy_chat_group_actions_line_442
-	.globl gText_Rom_57720F
-gText_Rom_57720F: @ 0x0857720F
+	.globl gEasyChatWordJP_Actions_Yuruse
+gEasyChatWordJP_Actions_Yuruse: @ 0x0857720F
 	.string "ゆるせ{EOS}"
-	.if (. - gText_Rom_57720F) > 0x4
-	.error "gText_Rom_57720F may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Yuruse) > 0x4
+	.error "gEasyChatWordJP_Actions_Yuruse may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57720F) < 0x4
-	.space 0x4 - (. - gText_Rom_57720F)
+	.if (. - gEasyChatWordJP_Actions_Yuruse) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Yuruse)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:448 easy_chat_group_actions_line_448
-	.globl gText_Rom_577213
-gText_Rom_577213: @ 0x08577213
+	.globl gEasyChatWordJP_Actions_Rarenai
+gEasyChatWordJP_Actions_Rarenai: @ 0x08577213
 	.string "られない{EOS}"
-	.if (. - gText_Rom_577213) > 0x5
-	.error "gText_Rom_577213 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Rarenai) > 0x5
+	.error "gEasyChatWordJP_Actions_Rarenai may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577213) < 0x5
-	.space 0x5 - (. - gText_Rom_577213)
+	.if (. - gEasyChatWordJP_Actions_Rarenai) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_Actions_Rarenai)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:454 easy_chat_group_actions_line_454
-	.globl gText_Rom_577218
-gText_Rom_577218: @ 0x08577218
+	.globl gEasyChatWordJP_Actions_Rareru
+gEasyChatWordJP_Actions_Rareru: @ 0x08577218
 	.string "られる{EOS}"
-	.if (. - gText_Rom_577218) > 0x4
-	.error "gText_Rom_577218 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Rareru) > 0x4
+	.error "gEasyChatWordJP_Actions_Rareru may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577218) < 0x4
-	.space 0x4 - (. - gText_Rom_577218)
+	.if (. - gEasyChatWordJP_Actions_Rareru) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Rareru)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:460 easy_chat_group_actions_line_460
-	.globl gText_Rom_57721C
-gText_Rom_57721C: @ 0x0857721C
+	.globl gEasyChatWordJP_Actions_Wakaru
+gEasyChatWordJP_Actions_Wakaru: @ 0x0857721C
 	.string "わかる{EOS}"
-	.if (. - gText_Rom_57721C) > 0x4
-	.error "gText_Rom_57721C may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Wakaru) > 0x4
+	.error "gEasyChatWordJP_Actions_Wakaru may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57721C) < 0x4
-	.space 0x4 - (. - gText_Rom_57721C)
+	.if (. - gEasyChatWordJP_Actions_Wakaru) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Wakaru)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_actions.h:466 easy_chat_group_actions_line_466
-	.globl gText_Rom_577220
-gText_Rom_577220: @ 0x08577220
+	.globl gEasyChatWordJP_Actions_Wasure
+gEasyChatWordJP_Actions_Wasure: @ 0x08577220
 	.string "わすれ{EOS}"
-	.if (. - gText_Rom_577220) > 0x4
-	.error "gText_Rom_577220 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Wasure) > 0x4
+	.error "gEasyChatWordJP_Actions_Wasure may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_577220) < 0x4
-	.space 0x4 - (. - gText_Rom_577220)
+	.if (. - gEasyChatWordJP_Actions_Wasure) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Wasure)
 	.endif
 	@ analyzed canonical ROM range 0x08577224-0x085775CB
 	@ struct EasyChatWordInfo[]; format verified against every 12-byte record
 	.globl gEasyChatGroup_Actions
 gEasyChatGroup_Actions: @ 0x08577224
 	easy_chat_word_info 0x085770F0, 0, 1 @ word 0
-	easy_chat_word_info gText_Rom_5770F3, 1, 1 @ word 1
-	easy_chat_word_info gText_Rom_5770F8, 2, 1 @ word 2
-	easy_chat_word_info gText_Rom_5770FC, 3, 1 @ word 3
-	easy_chat_word_info gText_Rom_577100, 4, 1 @ word 4
-	easy_chat_word_info gText_Rom_577104, 5, 1 @ word 5
-	easy_chat_word_info gText_Rom_577108, 6, 1 @ word 6
-	easy_chat_word_info gText_Rom_57710C, 7, 1 @ word 7
-	easy_chat_word_info gText_Rom_577110, 8, 1 @ word 8
-	easy_chat_word_info 0x08577114, 9, 1 @ word 9
-	easy_chat_word_info 0x08577117, 10, 1 @ word 10
-	easy_chat_word_info gText_Rom_57711A, 11, 1 @ word 11
-	easy_chat_word_info 0x0857711E, 12, 1 @ word 12
-	easy_chat_word_info gText_Rom_577121, 13, 1 @ word 13
-	easy_chat_word_info gText_Rom_577125, 14, 1 @ word 14
-	easy_chat_word_info gText_Rom_577129, 15, 1 @ word 15
-	easy_chat_word_info gText_Rom_57712D, 16, 1 @ word 16
-	easy_chat_word_info gText_Rom_577132, 17, 1 @ word 17
-	easy_chat_word_info gText_Rom_577137, 18, 1 @ word 18
-	easy_chat_word_info gText_Rom_57713B, 19, 1 @ word 19
-	easy_chat_word_info gText_Rom_57713F, 20, 1 @ word 20
-	easy_chat_word_info gText_Rom_577143, 21, 1 @ word 21
-	easy_chat_word_info gText_Rom_577147, 22, 1 @ word 22
-	easy_chat_word_info gText_Rom_57714E, 23, 1 @ word 23
-	easy_chat_word_info 0x08577152, 24, 1 @ word 24
-	easy_chat_word_info gText_Rom_577155, 25, 1 @ word 25
-	easy_chat_word_info 0x08577159, 26, 1 @ word 26
-	easy_chat_word_info 0x0857715C, 27, 1 @ word 27
-	easy_chat_word_info gText_Rom_57715F, 28, 1 @ word 28
-	easy_chat_word_info gText_Rom_577163, 29, 1 @ word 29
-	easy_chat_word_info 0x08577167, 30, 1 @ word 30
-	easy_chat_word_info gText_Rom_57716A, 31, 1 @ word 31
-	easy_chat_word_info gText_Rom_57716E, 32, 1 @ word 32
-	easy_chat_word_info 0x08577172, 33, 1 @ word 33
-	easy_chat_word_info gText_Rom_577175, 34, 1 @ word 34
-	easy_chat_word_info gText_Rom_577179, 35, 1 @ word 35
-	easy_chat_word_info gText_Rom_57717D, 36, 1 @ word 36
-	easy_chat_word_info gText_Rom_577181, 37, 1 @ word 37
-	easy_chat_word_info 0x08577186, 38, 1 @ word 38
-	easy_chat_word_info gText_Rom_577189, 39, 1 @ word 39
-	easy_chat_word_info 0x0857718E, 40, 1 @ word 40
-	easy_chat_word_info gText_Rom_577191, 41, 1 @ word 41
-	easy_chat_word_info gText_Rom_577195, 42, 1 @ word 42
-	easy_chat_word_info gText_Rom_577199, 43, 1 @ word 43
-	easy_chat_word_info gText_Rom_57719D, 44, 1 @ word 44
-	easy_chat_word_info gText_Rom_5771A2, 45, 1 @ word 45
-	easy_chat_word_info gText_Rom_5771A7, 46, 1 @ word 46
-	easy_chat_word_info gText_Rom_5771AB, 47, 1 @ word 47
-	easy_chat_word_info gText_Rom_5771AF, 48, 1 @ word 48
-	easy_chat_word_info gText_Rom_5771B2, 49, 1 @ word 49
-	easy_chat_word_info gText_Rom_5771B6, 50, 1 @ word 50
-	easy_chat_word_info gText_Rom_5771BA, 51, 1 @ word 51
-	easy_chat_word_info 0x085771BE, 52, 1 @ word 52
-	easy_chat_word_info gText_Rom_5771C1, 53, 1 @ word 53
-	easy_chat_word_info 0x085771C5, 54, 1 @ word 54
-	easy_chat_word_info gText_Rom_5771C8, 55, 1 @ word 55
-	easy_chat_word_info gText_Rom_5771CC, 56, 1 @ word 56
-	easy_chat_word_info gText_Rom_5771D0, 57, 1 @ word 57
-	easy_chat_word_info gText_Rom_5771D5, 58, 1 @ word 58
-	easy_chat_word_info gText_Rom_5771DA, 59, 1 @ word 59
-	easy_chat_word_info gText_Rom_5771DE, 60, 1 @ word 60
-	easy_chat_word_info gText_Rom_5771E2, 61, 1 @ word 61
-	easy_chat_word_info gText_Rom_5771E7, 62, 1 @ word 62
-	easy_chat_word_info gText_Rom_5771EB, 63, 1 @ word 63
-	easy_chat_word_info 0x085771EE, 64, 1 @ word 64
-	easy_chat_word_info gText_Rom_5771F1, 65, 1 @ word 65
-	easy_chat_word_info gText_Rom_5771F5, 66, 1 @ word 66
-	easy_chat_word_info 0x085771F9, 67, 1 @ word 67
-	easy_chat_word_info 0x085771FC, 68, 1 @ word 68
-	easy_chat_word_info gText_Rom_5771FF, 69, 1 @ word 69
-	easy_chat_word_info gText_Rom_577203, 70, 1 @ word 70
-	easy_chat_word_info gText_Rom_577207, 71, 1 @ word 71
-	easy_chat_word_info gText_Rom_57720B, 72, 1 @ word 72
-	easy_chat_word_info gText_Rom_57720F, 73, 1 @ word 73
-	easy_chat_word_info gText_Rom_577213, 74, 1 @ word 74
-	easy_chat_word_info gText_Rom_577218, 75, 1 @ word 75
-	easy_chat_word_info gText_Rom_57721C, 76, 1 @ word 76
-	easy_chat_word_info gText_Rom_577220, 77, 1 @ word 77
+	easy_chat_word_info gEasyChatWordJP_Actions_Akirame, 1, 1 @ word 1
+	easy_chat_word_info gEasyChatWordJP_Actions_Ageru, 2, 1 @ word 2
+	easy_chat_word_info gEasyChatWordJP_Actions_Aseru, 3, 1 @ word 3
+	easy_chat_word_info gEasyChatWordJP_Actions_Asobi, 4, 1 @ word 4
+	easy_chat_word_info gEasyChatWordJP_Actions_Asobu, 5, 1 @ word 5
+	easy_chat_word_info gEasyChatWordJP_Actions_Atsume, 6, 1 @ word 6
+	easy_chat_word_info gEasyChatWordJP_Actions_Aruki, 7, 1 @ word 7
+	easy_chat_word_info gEasyChatWordJP_Actions_Aruku, 8, 1 @ word 8
+	easy_chat_word_info gEasyChatWordJP_Actions_Iu, 9, 1 @ word 9
+	easy_chat_word_info gEasyChatWordJP_Actions_Iku, 10, 1 @ word 10
+	easy_chat_word_info gEasyChatWordJP_Actions_Itte, 11, 1 @ word 11
+	easy_chat_word_info gEasyChatWordJP_Actions_Oki, 12, 1 @ word 12
+	easy_chat_word_info gEasyChatWordJP_Actions_Okori, 13, 1 @ word 13
+	easy_chat_word_info gEasyChatWordJP_Actions_Okoru, 14, 1 @ word 14
+	easy_chat_word_info gEasyChatWordJP_Actions_Oshie, 15, 1 @ word 15
+	easy_chat_word_info gEasyChatWordJP_Actions_Oshiete, 16, 1 @ word 16
+	easy_chat_word_info gEasyChatWordJP_Actions_Onegai, 17, 1 @ word 17
+	easy_chat_word_info gEasyChatWordJP_Actions_Oboe, 18, 1 @ word 18
+	easy_chat_word_info gEasyChatWordJP_Actions_Kaeru, 19, 1 @ word 19
+	easy_chat_word_info gEasyChatWordJP_Actions_Katari, 20, 1 @ word 20
+	easy_chat_word_info gEasyChatWordJP_Actions_Gaman, 21, 1 @ word 21
+	easy_chat_word_info gEasyChatWordJP_Actions_Kawaigatte, 22, 1 @ word 22
+	easy_chat_word_info gEasyChatWordJP_Actions_Kiite, 23, 1 @ word 23
+	easy_chat_word_info gEasyChatWordJP_Actions_Kiku, 24, 1 @ word 24
+	easy_chat_word_info gEasyChatWordJP_Actions_Kitae, 25, 1 @ word 25
+	easy_chat_word_info gEasyChatWordJP_Actions_Kime, 26, 1 @ word 26
+	easy_chat_word_info gEasyChatWordJP_Actions_Kuru, 27, 1 @ word 27
+	easy_chat_word_info gEasyChatWordJP_Actions_Konai, 28, 1 @ word 28
+	easy_chat_word_info gEasyChatWordJP_Actions_Sagashi, 29, 1 @ word 29
+	easy_chat_word_info gEasyChatWordJP_Actions_Sase, 30, 1 @ word 30
+	easy_chat_word_info gEasyChatWordJP_Actions_Sawagi, 31, 1 @ word 31
+	easy_chat_word_info gEasyChatWordJP_Actions_Shitte, 32, 1 @ word 32
+	easy_chat_word_info gEasyChatWordJP_Actions_Shite, 33, 1 @ word 33
+	easy_chat_word_info gEasyChatWordJP_Actions_Shinai, 34, 1 @ word 34
+	easy_chat_word_info gEasyChatWordJP_Actions_Shimau, 35, 1 @ word 35
+	easy_chat_word_info gEasyChatWordJP_Actions_Jiman, 36, 1 @ word 36
+	easy_chat_word_info gEasyChatWordJP_Actions_Shiranai, 37, 1 @ word 37
+	easy_chat_word_info gEasyChatWordJP_Actions_Shiru, 38, 1 @ word 38
+	easy_chat_word_info gEasyChatWordJP_Actions_Shinjite, 39, 1 @ word 39
+	easy_chat_word_info gEasyChatWordJP_Actions_Suru, 40, 1 @ word 40
+	easy_chat_word_info gEasyChatWordJP_Actions_Taberu, 41, 1 @ word 41
+	easy_chat_word_info gEasyChatWordJP_Actions_Tsukau, 42, 1 @ word 42
+	easy_chat_word_info gEasyChatWordJP_Actions_Tsukae, 43, 1 @ word 43
+	easy_chat_word_info gEasyChatWordJP_Actions_Tsukatte, 44, 1 @ word 44
+	easy_chat_word_info gEasyChatWordJP_Actions_Dekinai, 45, 1 @ word 45
+	easy_chat_word_info gEasyChatWordJP_Actions_Dekiru, 46, 1 @ word 46
+	easy_chat_word_info gEasyChatWordJP_Actions_Denai, 47, 1 @ word 47
+	easy_chat_word_info gEasyChatWordJP_Actions_Deru, 48, 1 @ word 48
+	easy_chat_word_info gEasyChatWordJP_Actions_Nageru, 49, 1 @ word 49
+	easy_chat_word_info gEasyChatWordJP_Actions_Nayami, 50, 1 @ word 50
+	easy_chat_word_info gEasyChatWordJP_Actions_Nerare, 51, 1 @ word 51
+	easy_chat_word_info gEasyChatWordJP_Actions_Neru, 52, 1 @ word 52
+	easy_chat_word_info gEasyChatWordJP_Actions_Nogashi, 53, 1 @ word 53
+	easy_chat_word_info gEasyChatWordJP_Actions_Nomu, 54, 1 @ word 54
+	easy_chat_word_info gEasyChatWordJP_Actions_Hashiri, 55, 1 @ word 55
+	easy_chat_word_info gEasyChatWordJP_Actions_Hashiru, 56, 1 @ word 56
+	easy_chat_word_info gEasyChatWordJP_Actions_Hataraki, 57, 1 @ word 57
+	easy_chat_word_info gEasyChatWordJP_Actions_Hataraku, 58, 1 @ word 58
+	easy_chat_word_info gEasyChatWordJP_Actions_Hanashi, 59, 1 @ word 59
+	easy_chat_word_info gEasyChatWordJP_Actions_Hanasu, 60, 1 @ word 60
+	easy_chat_word_info gEasyChatWordJP_Actions_Hamatte, 61, 1 @ word 61
+	easy_chat_word_info gEasyChatWordJP_Actions_Butsuke, 62, 1 @ word 62
+	easy_chat_word_info gEasyChatWordJP_Actions_Furi, 63, 1 @ word 63
+	easy_chat_word_info gEasyChatWordJP_Actions_Home, 64, 1 @ word 64
+	easy_chat_word_info gEasyChatWordJP_Actions_Makuri, 65, 1 @ word 65
+	easy_chat_word_info gEasyChatWordJP_Actions_Misete, 66, 1 @ word 66
+	easy_chat_word_info gEasyChatWordJP_Actions_Mite, 67, 1 @ word 67
+	easy_chat_word_info gEasyChatWordJP_Actions_Miru, 68, 1 @ word 68
+	easy_chat_word_info gEasyChatWordJP_Actions_Mezasu, 69, 1 @ word 69
+	easy_chat_word_info gEasyChatWordJP_Actions_Motte, 70, 1 @ word 70
+	easy_chat_word_info gEasyChatWordJP_Actions_Yuzuru, 71, 1 @ word 71
+	easy_chat_word_info gEasyChatWordJP_Actions_Yurusu, 72, 1 @ word 72
+	easy_chat_word_info gEasyChatWordJP_Actions_Yuruse, 73, 1 @ word 73
+	easy_chat_word_info gEasyChatWordJP_Actions_Rarenai, 74, 1 @ word 74
+	easy_chat_word_info gEasyChatWordJP_Actions_Rareru, 75, 1 @ word 75
+	easy_chat_word_info gEasyChatWordJP_Actions_Wakaru, 76, 1 @ word 76
+	easy_chat_word_info gEasyChatWordJP_Actions_Wasure, 77, 1 @ word 77
