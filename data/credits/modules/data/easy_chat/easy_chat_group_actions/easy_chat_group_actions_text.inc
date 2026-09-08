@@ -737,8 +737,10 @@ gEasyChatWordJP_Actions_Wasure: @ 0x08577220
 	@ analyzed canonical ROM range 0x08577224-0x085775CB
 	@ struct EasyChatWordInfo[]; format verified against every 12-byte record
 	.globl gEasyChatGroup_Actions
+	.globl gEasyChatWordJP_Actions_Au
+	.set gEasyChatWordJP_Actions_Au, 0x085770F0 @ JP Easy Chat word; bytes already emitted in preceding ROM data
 gEasyChatGroup_Actions: @ 0x08577224
-	easy_chat_word_info 0x085770F0, 0, 1 @ word 0
+	easy_chat_word_info gEasyChatWordJP_Actions_Au, 0, 1 @ word 0
 	easy_chat_word_info gEasyChatWordJP_Actions_Akirame, 1, 1 @ word 1
 	easy_chat_word_info gEasyChatWordJP_Actions_Ageru, 2, 1 @ word 2
 	easy_chat_word_info gEasyChatWordJP_Actions_Aseru, 3, 1 @ word 3
