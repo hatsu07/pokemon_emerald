@@ -729,6 +729,8 @@ gEasyChatWord_Understands: @ 0x08576945
 	.globl gEasyChatGroup_Feelings
 	.globl gEasyChatWordJP_Feelings_Index34
 	.set gEasyChatWordJP_Feelings_Index34, 0x085768A0 @ JP Easy Chat Feelings index 34; existing ROM string
+	.globl gEasyChatWordJP_Feelings_Index59
+	.set gEasyChatWordJP_Feelings_Index59, 0x0857691D @ JP Easy Chat Feelings index 59; existing ROM string
 gEasyChatGroup_Feelings: @ 0x0857694C
 	easy_chat_word_info gEasyChatWord_Meet, 0, 1 @ word 0
 	easy_chat_word_info gEasyChatWord_Play, 1, 1 @ word 1
@@ -789,7 +791,7 @@ gEasyChatGroup_Feelings: @ 0x0857694C
 	easy_chat_word_info gEasyChatWord_Satisfied, 56, 1 @ word 56
 	easy_chat_word_info gEasyChatWord_See, 57, 1 @ word 57
 	easy_chat_word_info gEasyChatWord_Rare, 58, 1 @ word 58
-	easy_chat_word_info 0x0857691D, 59, 1 @ word 59
+	easy_chat_word_info gEasyChatWordJP_Feelings_Index59, 59, 1 @ word 59
 	easy_chat_word_info gEasyChatWord_Done, 60, 1 @ word 60
 	easy_chat_word_info gEasyChatWord_Danger, 61, 1 @ word 61
 	easy_chat_word_info gEasyChatWord_Defeated, 62, 1 @ word 62
