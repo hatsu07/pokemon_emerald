@@ -1,12 +1,12 @@
 	@ src/data/region_map/region_map_entries.h:504 region_map_entries_line_504
-	.globl gText_Rom_57CB07
-gText_Rom_57CB07: @ 0x0857CB07
+	.globl gRegionMapTextJP_Chanpionroodo
+gRegionMapTextJP_Chanpionroodo: @ 0x0857CB07
 	.string "チャンピオンロード{EOS}"
-	.if (. - gText_Rom_57CB07) > 0xa
-	.error "gText_Rom_57CB07 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Chanpionroodo) > 0xa
+	.error "gRegionMapTextJP_Chanpionroodo may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57CB07) < 0xa
-	.space 0xa - (. - gText_Rom_57CB07)
+	.if (. - gRegionMapTextJP_Chanpionroodo) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Chanpionroodo)
 	.endif
 	@ analyzed canonical ROM range 0x0857CB11-0x0857CB16
 	.globl gText_Rom_57CB11

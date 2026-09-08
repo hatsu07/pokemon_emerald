@@ -33,36 +33,36 @@ gText_ThreeIsland: @ 0x0857CB70
 	.endif
 
 	@ src/data/script_menu.h:1428 script_menu_line_1428
-	.globl gText_Rom_57CB75
-gText_Rom_57CB75: @ 0x0857CB75
+	.globl gRegionMapTextJP_4noshima
+gRegionMapTextJP_4noshima: @ 0x0857CB75
 	.string "4のしま{EOS}"
-	.if (. - gText_Rom_57CB75) > 0x5
-	.error "gText_Rom_57CB75 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_4noshima) > 0x5
+	.error "gRegionMapTextJP_4noshima may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57CB75) < 0x5
-	.space 0x5 - (. - gText_Rom_57CB75)
+	.if (. - gRegionMapTextJP_4noshima) < 0x5
+	.space 0x5 - (. - gRegionMapTextJP_4noshima)
 	.endif
 
 	@ src/data/script_menu.h:1429 script_menu_line_1429
-	.globl gText_Rom_57CB7A
-gText_Rom_57CB7A: @ 0x0857CB7A
+	.globl gRegionMapTextJP_5noshima
+gRegionMapTextJP_5noshima: @ 0x0857CB7A
 	.string "5のしま{EOS}"
-	.if (. - gText_Rom_57CB7A) > 0x5
-	.error "gText_Rom_57CB7A may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_5noshima) > 0x5
+	.error "gRegionMapTextJP_5noshima may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57CB7A) < 0x5
-	.space 0x5 - (. - gText_Rom_57CB7A)
+	.if (. - gRegionMapTextJP_5noshima) < 0x5
+	.space 0x5 - (. - gRegionMapTextJP_5noshima)
 	.endif
 
 	@ src/data/script_menu.h:1431 script_menu_line_1431
-	.globl gText_Rom_57CB7F
-gText_Rom_57CB7F: @ 0x0857CB7F
+	.globl gRegionMapTextJP_7noshima
+gRegionMapTextJP_7noshima: @ 0x0857CB7F
 	.string "7のしま{EOS}"
-	.if (. - gText_Rom_57CB7F) > 0x5
-	.error "gText_Rom_57CB7F may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_7noshima) > 0x5
+	.error "gRegionMapTextJP_7noshima may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57CB7F) < 0x5
-	.space 0x5 - (. - gText_Rom_57CB7F)
+	.if (. - gRegionMapTextJP_7noshima) < 0x5
+	.space 0x5 - (. - gRegionMapTextJP_7noshima)
 	.endif
 
 	@ src/data/script_menu.h:1430 script_menu_line_1430

@@ -34,92 +34,92 @@ gText_Rom_57CCC1: @ 0x0857CCC1
 
 	@ src/data/region_map/region_map_entries.h:1365 region_map_entries_line_1365
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57CD1C
-gText_Rom_57CD1C: @ 0x0857CD1C
+	.globl gRegionMapTextJP_AkuadanAjito
+gRegionMapTextJP_AkuadanAjito: @ 0x0857CD1C
 	.string "アクアだん アジト{EOS}"
-	.if (. - gText_Rom_57CD1C) != 0xa
-	.error "gText_Rom_57CD1C must retain its original byte length"
+	.if (. - gRegionMapTextJP_AkuadanAjito) != 0xa
+	.error "gRegionMapTextJP_AkuadanAjito must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:1372 region_map_entries_line_1372
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57CD26
-gText_Rom_57CD26: @ 0x0857CD26
+	.globl gRegionMapTextJP_MagumadanAjito
+gRegionMapTextJP_MagumadanAjito: @ 0x0857CD26
 	.string "マグマだん アジト{EOS}"
-	.if (. - gText_Rom_57CD26) != 0xa
-	.error "gText_Rom_57CD26 must retain its original byte length"
+	.if (. - gRegionMapTextJP_MagumadanAjito) != 0xa
+	.error "gRegionMapTextJP_MagumadanAjito must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:1379 region_map_entries_line_1379
-	.globl gText_Rom_57CD30
-gText_Rom_57CD30: @ 0x0857CD30
+	.globl gRegionMapTextJP_Geneinotou
+gRegionMapTextJP_Geneinotou: @ 0x0857CD30
 	.string "げんえいのとう{EOS}"
-	.if (. - gText_Rom_57CD30) > 0x8
-	.error "gText_Rom_57CD30 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Geneinotou) > 0x8
+	.error "gRegionMapTextJP_Geneinotou may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57CD30) < 0x8
-	.space 0x8 - (. - gText_Rom_57CD30)
+	.if (. - gRegionMapTextJP_Geneinotou) < 0x8
+	.space 0x8 - (. - gRegionMapTextJP_Geneinotou)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:1393 region_map_entries_line_1393 (+1 aliases)
-	.globl gText_Rom_57CD38
-gText_Rom_57CD38: @ 0x0857CD38
+	.globl gRegionMapTextJP_Saihatenokotou
+gRegionMapTextJP_Saihatenokotou: @ 0x0857CD38
 	.string "さいはてのことう{EOS}"
-	.if (. - gText_Rom_57CD38) > 0x9
-	.error "gText_Rom_57CD38 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Saihatenokotou) > 0x9
+	.error "gRegionMapTextJP_Saihatenokotou may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57CD38) < 0x9
-	.space 0x9 - (. - gText_Rom_57CD38)
+	.if (. - gRegionMapTextJP_Saihatenokotou) < 0x9
+	.space 0x9 - (. - gRegionMapTextJP_Saihatenokotou)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:1400 region_map_entries_line_1400
-	.globl gText_Rom_57CD41
-gText_Rom_57CD41: @ 0x0857CD41
+	.globl gRegionMapTextJP_Atorienoana
+gRegionMapTextJP_Atorienoana: @ 0x0857CD41
 	.string "アトリエのあな{EOS}"
-	.if (. - gText_Rom_57CD41) > 0x8
-	.error "gText_Rom_57CD41 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Atorienoana) > 0x8
+	.error "gRegionMapTextJP_Atorienoana may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57CD41) < 0x8
-	.space 0x8 - (. - gText_Rom_57CD41)
+	.if (. - gRegionMapTextJP_Atorienoana) < 0x8
+	.space 0x8 - (. - gRegionMapTextJP_Atorienoana)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:1407 region_map_entries_line_1407
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57CD49
-gText_Rom_57CD49: @ 0x0857CD49
+	.globl gRegionMapTextJP_Uminodoukutsu
+gRegionMapTextJP_Uminodoukutsu: @ 0x0857CD49
 	.string "うみのどうくつ{EOS}"
-	.if (. - gText_Rom_57CD49) != 0x8
-	.error "gText_Rom_57CD49 must retain its original byte length"
+	.if (. - gRegionMapTextJP_Uminodoukutsu) != 0x8
+	.error "gRegionMapTextJP_Uminodoukutsu must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:1421 region_map_entries_line_1421
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57CD51
-gText_Rom_57CD51: @ 0x0857CD51
+	.globl gRegionMapTextJP_Rikunodoukutsu
+gRegionMapTextJP_Rikunodoukutsu: @ 0x0857CD51
 	.string "りくのどうくつ{EOS}"
-	.if (. - gText_Rom_57CD51) != 0x8
-	.error "gText_Rom_57CD51 must retain its original byte length"
+	.if (. - gRegionMapTextJP_Rikunodoukutsu) != 0x8
+	.error "gRegionMapTextJP_Rikunodoukutsu must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:1449 region_map_entries_line_1449
-	.globl gText_Rom_57CD59
-gText_Rom_57CD59: @ 0x0857CD59
+	.globl gRegionMapTextJP_Sabakunochikadou
+gRegionMapTextJP_Sabakunochikadou: @ 0x0857CD59
 	.string "さばくのちかどう{EOS}"
-	.if (. - gText_Rom_57CD59) > 0x9
-	.error "gText_Rom_57CD59 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Sabakunochikadou) > 0x9
+	.error "gRegionMapTextJP_Sabakunochikadou may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57CD59) < 0x9
-	.space 0x9 - (. - gText_Rom_57CD59)
+	.if (. - gRegionMapTextJP_Sabakunochikadou) < 0x9
+	.space 0x9 - (. - gRegionMapTextJP_Sabakunochikadou)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:1470 region_map_entries_line_1470
-	.globl gText_Rom_57CD62
-gText_Rom_57CD62: @ 0x0857CD62
+	.globl gRegionMapTextJP_Toreenaahiru
+gRegionMapTextJP_Toreenaahiru: @ 0x0857CD62
 	.string "トレーナーヒル{EOS}"
-	.if (. - gText_Rom_57CD62) > 0x8
-	.error "gText_Rom_57CD62 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Toreenaahiru) > 0x8
+	.error "gRegionMapTextJP_Toreenaahiru may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57CD62) < 0x8
-	.space 0x8 - (. - gText_Rom_57CD62)
+	.if (. - gRegionMapTextJP_Toreenaahiru) < 0x8
+	.space 0x8 - (. - gRegionMapTextJP_Toreenaahiru)
 	.endif
 	.space 0x2, 0x00

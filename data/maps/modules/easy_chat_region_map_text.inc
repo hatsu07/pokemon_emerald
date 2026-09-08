@@ -1,67 +1,67 @@
 	@ src/data/region_map/region_map_entries.h:574 region_map_entries_line_574
-	.globl gText_Rom_57C967
-gText_Rom_57C967: @ 0x0857C967
+	.globl gRegionMapTextJP_Hiderinoiwato
+gRegionMapTextJP_Hiderinoiwato: @ 0x0857C967
 	.string "ひでりのいわと{EOS}"
-	.if (. - gText_Rom_57C967) > 0x8
-	.error "gText_Rom_57C967 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Hiderinoiwato) > 0x8
+	.error "gRegionMapTextJP_Hiderinoiwato may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C967) < 0x8
-	.space 0x8 - (. - gText_Rom_57C967)
+	.if (. - gRegionMapTextJP_Hiderinoiwato) < 0x8
+	.space 0x8 - (. - gRegionMapTextJP_Hiderinoiwato)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:581 region_map_entries_line_581
-	.globl gText_Rom_57C96F
-gText_Rom_57C96F: @ 0x0857C96F
+	.globl gRegionMapTextJP_Kojimanoyokoana
+gRegionMapTextJP_Kojimanoyokoana: @ 0x0857C96F
 	.string "こじまのよこあな{EOS}"
-	.if (. - gText_Rom_57C96F) > 0x9
-	.error "gText_Rom_57C96F may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Kojimanoyokoana) > 0x9
+	.error "gRegionMapTextJP_Kojimanoyokoana may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C96F) < 0x9
-	.space 0x9 - (. - gText_Rom_57C96F)
+	.if (. - gRegionMapTextJP_Kojimanoyokoana) < 0x9
+	.space 0x9 - (. - gRegionMapTextJP_Kojimanoyokoana)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:588 region_map_entries_line_588
-	.globl gText_Rom_57C978
-gText_Rom_57C978: @ 0x0857C978
+	.globl gRegionMapTextJP_Sabakuiseki
+gRegionMapTextJP_Sabakuiseki: @ 0x0857C978
 	.string "さばくいせき{EOS}"
-	.if (. - gText_Rom_57C978) > 0x7
-	.error "gText_Rom_57C978 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Sabakuiseki) > 0x7
+	.error "gRegionMapTextJP_Sabakuiseki may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C978) < 0x7
-	.space 0x7 - (. - gText_Rom_57C978)
+	.if (. - gRegionMapTextJP_Sabakuiseki) < 0x7
+	.space 0x7 - (. - gRegionMapTextJP_Sabakuiseki)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:595 region_map_entries_line_595
-	.globl gText_Rom_57C97F
-gText_Rom_57C97F: @ 0x0857C97F
+	.globl gRegionMapTextJP_Kodaizuka
+gRegionMapTextJP_Kodaizuka: @ 0x0857C97F
 	.string "こだいづか{EOS}"
-	.if (. - gText_Rom_57C97F) > 0x6
-	.error "gText_Rom_57C97F may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Kodaizuka) > 0x6
+	.error "gRegionMapTextJP_Kodaizuka may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C97F) < 0x6
-	.space 0x6 - (. - gText_Rom_57C97F)
+	.if (. - gRegionMapTextJP_Kodaizuka) < 0x6
+	.space 0x6 - (. - gRegionMapTextJP_Kodaizuka)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:602 region_map_entries_line_602
-	.globl gText_Rom_57C985
-gText_Rom_57C985: @ 0x0857C985
+	.globl gRegionMapTextJP_Torakkunonaka
+gRegionMapTextJP_Torakkunonaka: @ 0x0857C985
 	.string "トラックのなか{EOS}"
-	.if (. - gText_Rom_57C985) > 0x8
-	.error "gText_Rom_57C985 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Torakkunonaka) > 0x8
+	.error "gRegionMapTextJP_Torakkunonaka may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C985) < 0x8
-	.space 0x8 - (. - gText_Rom_57C985)
+	.if (. - gRegionMapTextJP_Torakkunonaka) < 0x8
+	.space 0x8 - (. - gRegionMapTextJP_Torakkunonaka)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:609 region_map_entries_line_609 (+1 aliases)
-	.globl gText_Rom_57C98D
-gText_Rom_57C98D: @ 0x0857C98D
+	.globl gRegionMapTextJP_Soranohashira
+gRegionMapTextJP_Soranohashira: @ 0x0857C98D
 	.string "そらのはしら{EOS}"
-	.if (. - gText_Rom_57C98D) > 0x7
-	.error "gText_Rom_57C98D may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Soranohashira) > 0x7
+	.error "gRegionMapTextJP_Soranohashira may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C98D) < 0x7
-	.space 0x7 - (. - gText_Rom_57C98D)
+	.if (. - gRegionMapTextJP_Soranohashira) < 0x7
+	.space 0x7 - (. - gRegionMapTextJP_Soranohashira)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_events.h:17 gEasyChatWord_SecretBase (+3 aliases)
