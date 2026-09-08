@@ -727,6 +727,8 @@ gEasyChatWord_Understands: @ 0x08576945
 	@ prefix before aligned word-info array: 0x3 bytes
 	.byte 0x00, 0x00, 0x00
 	.globl gEasyChatGroup_Feelings
+	.globl gEasyChatWordJP_Feelings_Index34
+	.set gEasyChatWordJP_Feelings_Index34, 0x085768A0 @ JP Easy Chat Feelings index 34; existing ROM string
 gEasyChatGroup_Feelings: @ 0x0857694C
 	easy_chat_word_info gEasyChatWord_Meet, 0, 1 @ word 0
 	easy_chat_word_info gEasyChatWord_Play, 1, 1 @ word 1
@@ -762,7 +764,7 @@ gEasyChatGroup_Feelings: @ 0x0857694C
 	easy_chat_word_info gEasyChatWord_Darn, 31, 1 @ word 31
 	easy_chat_word_info gEasyChatWord_Downcast, 32, 1 @ word 32
 	easy_chat_word_info gEasyChatWord_Incredible, 33, 1 @ word 33
-	easy_chat_word_info 0x085768A0, 34, 1 @ word 34
+	easy_chat_word_info gEasyChatWordJP_Feelings_Index34, 34, 1 @ word 34
 	easy_chat_word_info gEasyChatWord_Dislikes, 35, 1 @ word 35
 	easy_chat_word_info gEasyChatWord_Boring, 36, 1 @ word 36
 	easy_chat_word_info gEasyChatWord_Care, 37, 1 @ word 37
