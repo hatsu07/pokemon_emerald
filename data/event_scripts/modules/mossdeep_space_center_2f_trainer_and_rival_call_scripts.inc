@@ -7,8 +7,8 @@ MossdeepCity_SpaceCenter_2F_MaxieTrainerBattlePayload: @ 0x0820DA82
 	nop
 	checkmoney 0x920820DE, 0xDE
 	.byte 0x20, 0x08, 0x02, 0x5C
-	.globl EventScriptData_JP_0820DA91
-EventScriptData_JP_0820DA91: @ 0x0820DA91
+	.globl MossdeepCity_SpaceCenter_2F_EventScript_MaxieTrainerBattleTail
+MossdeepCity_SpaceCenter_2F_EventScript_MaxieTrainerBattleTail: @ 0x0820DA91
 	@ analyzed canonical ROM range 0x0820DA91-0x0820DA9E
 	@ semantic recovery: script_data; byte-verified against linked ROM
 	@ Decoded event bytecode: exact ROM size 0x5

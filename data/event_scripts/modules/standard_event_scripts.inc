@@ -132,22 +132,22 @@ Std_MsgboxGetPoints: @ 0x082423D6
 Std_MsgboxPokenav: @ 0x082423E1
 	@ Embedded ROM bytes: file offset 0x2423E1, size 0xD
 	.byte 0xDF, 0x00, 0x00, 0x00, 0x00, 0x66, 0x03, 0x03, 0x25, 0x5D, 0x00, 0x27, 0x03
-	.globl EventScriptData_JP_082423EE
-EventScriptData_JP_082423EE: @ 0x082423EE
+	.globl Std_EventScript_StartWiredTrainerBattle
+Std_EventScript_StartWiredTrainerBattle: @ 0x082423EE
 	@ Embedded ROM bytes: file offset 0x2423EE, size 0xE
 	@ ANALYSIS: EVENT_SCRIPT_CFG_DECODED size=0xE
 	cmdD8
 	cmdD9
-	.globl EventScriptData_JP_082423F0
-EventScriptData_JP_082423F0:
+	.globl Std_EventScript_EndTrainerBattle
+Std_EventScript_EndTrainerBattle:
 	.byte 0x25 @ special 0x0038; no matching SPECIAL_* constant
 	.2byte 0x0038
 	.byte 0x25 @ special 0x0037; no matching SPECIAL_* constant
 	.2byte 0x0037
 	waitstate
-	goto EventScriptData_JP_082424D6
-	.globl EventScriptData_JP_082423FC
-EventScriptData_JP_082423FC: @ 0x082423FC
+	goto Std_EventScript_BeginTrainerBattle
+	.globl Std_EventScript_StartTrainerApproachBattle
+Std_EventScript_StartTrainerApproachBattle: @ 0x082423FC
 	@ Embedded ROM bytes: file offset 0x2423FC, size 0x28
 	@ ANALYSIS: EVENT_SCRIPT_CFG_DECODED size=0x28
 	lock
@@ -156,47 +156,47 @@ EventScriptData_JP_082423FC: @ 0x082423FC
 	waitmovement 0x0000
 	specialvar_ 0x800D, 0x0036
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x05, EventScriptData_JP_08242423
+	goto_if 0x05, Std_EventScript_GotoTrainerPostBattleScript
 	.byte 0x25 @ special 0x0038; no matching SPECIAL_* constant
 	.2byte 0x0038
 	.byte 0x25 @ special 0x0139; no matching SPECIAL_* constant
 	.2byte 0x0139
-	goto EventScriptData_JP_082424D6
-	.globl EventScriptData_JP_08242423
-EventScriptData_JP_08242423:
+	goto Std_EventScript_BeginTrainerBattle
+	.globl Std_EventScript_GotoTrainerPostBattleScript
+Std_EventScript_GotoTrainerPostBattleScript:
 	gotopostbattlescript
-	.globl EventScriptData_JP_08242424
-EventScriptData_JP_08242424: @ 0x08242424
+	.globl Std_EventScript_StartTrainerApproachRematchBattle
+Std_EventScript_StartTrainerApproachRematchBattle: @ 0x08242424
 	@ Embedded ROM bytes: file offset 0x242424, size 0x38
 	@ ANALYSIS: EVENT_SCRIPT_CFG_DECODED size=0x38
 	lock
 	faceplayer
-	call EventScriptData_JP_082424C9
+	call Std_EventScript_WaitTrainerApproachMovement
 	specialvar_ 0x800D, 0x0036
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x05, EventScriptData_JP_0824245B
+	goto_if 0x05, Std_EventScript_GotoTrainerRematchPostBattleScript
 	.byte 0x25 @ special 0x003D; no matching SPECIAL_* constant
 	.2byte 0x003D
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x05, EventScriptData_JP_08242454
+	goto_if 0x05, Std_EventScript_ShowTrainerApproachRematchDeclined
 	.byte 0x25 @ special 0x0038; no matching SPECIAL_* constant
 	.2byte 0x0038
 	.byte 0x25 @ special 0x0139; no matching SPECIAL_* constant
 	.2byte 0x0139
-	goto EventScriptData_JP_082424D6
-	.globl EventScriptData_JP_08242454
-EventScriptData_JP_08242454:
+	goto Std_EventScript_BeginTrainerBattle
+	.globl Std_EventScript_ShowTrainerApproachRematchDeclined
+Std_EventScript_ShowTrainerApproachRematchDeclined:
 	.byte 0x25 @ special 0x0035; no matching SPECIAL_* constant
 	.2byte 0x0035
 	waitmessage
 	waitbuttonpress
 	release
 	end
-	.globl EventScriptData_JP_0824245B
-EventScriptData_JP_0824245B:
+	.globl Std_EventScript_GotoTrainerRematchPostBattleScript
+Std_EventScript_GotoTrainerRematchPostBattleScript:
 	gotopostbattlescript
-	.globl EventScriptData_JP_0824245C
-EventScriptData_JP_0824245C: @ 0x0824245C
+	.globl Std_EventScript_StartTrainerBattleAfterApproach
+Std_EventScript_StartTrainerBattleAfterApproach: @ 0x0824245C
 	@ Decoded event bytecode: exact ROM size 0xF
 	applymovement 0x800F, 0x082424D4
 	waitmovement 0x0000
@@ -204,14 +204,14 @@ EventScriptData_JP_0824245C: @ 0x0824245C
 	.2byte 0x0038
 	trainerbattlebegin
 	gotopostbattlescript
-	.globl EventScriptData_JP_0824246B
-EventScriptData_JP_0824246B: @ 0x0824246B
+	.globl Std_EventScript_StartDoubleTrainerApproachBattle
+Std_EventScript_StartDoubleTrainerApproachBattle: @ 0x0824246B
 	@ Embedded ROM bytes: file offset 0x24246B, size 0x27
 	@ ANALYSIS: EVENT_SCRIPT_CFG_DECODED size=0x27
-	call EventScriptData_JP_082424C9
+	call Std_EventScript_WaitTrainerApproachMovement
 	specialvar_ 0x800D, 0x003A
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_08242491
+	goto_if 0x01, Std_EventScript_GotoDoubleTrainerPostBattleScript
 	.byte 0x25 @ special 0x0038; no matching SPECIAL_* constant
 	.2byte 0x0038
 	.byte 0x25 @ special 0x0139; no matching SPECIAL_* constant
@@ -225,20 +225,20 @@ EventScriptData_JP_0824246B: @ 0x0824246B
 	waitstate
 	releaseall
 	end
-	.globl EventScriptData_JP_08242491
-EventScriptData_JP_08242491:
+	.globl Std_EventScript_GotoDoubleTrainerPostBattleScript
+Std_EventScript_GotoDoubleTrainerPostBattleScript:
 	gotopostbattlescript
-	.globl EventScriptData_JP_08242492
-EventScriptData_JP_08242492: @ 0x08242492
+	.globl Std_EventScript_StartDoubleTrainerApproachRematchBattle
+Std_EventScript_StartDoubleTrainerApproachRematchBattle: @ 0x08242492
 	@ Embedded ROM bytes: file offset 0x242492, size 0x9C
 	@ ANALYSIS: MIXED_EVENT_SCRIPT script=0x98 residual=0x4
 	specialvar_ 0x800D, 0x003A
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_082424C1
+	goto_if 0x01, Std_EventScript_GotoDoubleTrainerRematchPostBattleScript
 	.byte 0x25 @ special 0x003D; no matching SPECIAL_* constant
 	.2byte 0x003D
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x05, EventScriptData_JP_082424C2
+	goto_if 0x05, Std_EventScript_ShowDoubleTrainerRematchDeclined
 	.byte 0x25 @ special 0x0038; no matching SPECIAL_* constant
 	.2byte 0x0038
 	.byte 0x25 @ special 0x0139; no matching SPECIAL_* constant
@@ -252,27 +252,27 @@ EventScriptData_JP_08242492: @ 0x08242492
 	waitstate
 	releaseall
 	end
-	.globl EventScriptData_JP_082424C1
-EventScriptData_JP_082424C1:
+	.globl Std_EventScript_GotoDoubleTrainerRematchPostBattleScript
+Std_EventScript_GotoDoubleTrainerRematchPostBattleScript:
 	gotopostbattlescript
-	.globl EventScriptData_JP_082424C2
-EventScriptData_JP_082424C2:
+	.globl Std_EventScript_ShowDoubleTrainerRematchDeclined
+Std_EventScript_ShowDoubleTrainerRematchDeclined:
 	.byte 0x25 @ special 0x0035; no matching SPECIAL_* constant
 	.2byte 0x0035
 	waitmessage
 	waitbuttonpress
 	release
 	end
-	.globl EventScriptData_JP_082424C9
-EventScriptData_JP_082424C9:
+	.globl Std_EventScript_WaitTrainerApproachMovement
+Std_EventScript_WaitTrainerApproachMovement:
 	applymovement 0x800F, 0x082424D4
 	waitmovement 0x0000
 	return
 	@ ANALYSIS: PROVEN_MOVEMENT_SEQUENCE addr=0x082424D4 size=0x2 refs=3
 .LMovement_082424D4:
 	.byte 0x59, 0xFE
-	.globl EventScriptData_JP_082424D6
-EventScriptData_JP_082424D6:
+	.globl Std_EventScript_BeginTrainerBattle
+Std_EventScript_BeginTrainerBattle:
 	.byte 0x25 @ special 0x0034; no matching SPECIAL_* constant
 	.2byte 0x0034
 	waitmessage
@@ -280,24 +280,24 @@ EventScriptData_JP_082424D6:
 	.byte 0x25 @ special 0x0208; no matching SPECIAL_* constant
 	.2byte 0x0208
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScriptData_JP_082423F0
-	goto EventScriptData_JP_082424EE
-	.globl EventScriptData_JP_082424EE
-EventScriptData_JP_082424EE:
+	goto_if 0x01, Std_EventScript_EndTrainerBattle
+	goto Std_EventScript_ResumeTrainerBattle
+	.globl Std_EventScript_ResumeTrainerBattle
+Std_EventScript_ResumeTrainerBattle:
 	trainerbattlebegin
 	specialvar_ 0x800D, 0x0033
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_0824252B
+	goto_if 0x01, Std_EventScript_GotoTrainerBeatenScript
 	compare_var_to_value 0x800D, 0x0002
-	goto_if 0x01, EventScriptData_JP_0824252B
+	goto_if 0x01, Std_EventScript_GotoTrainerBeatenScript
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScriptData_JP_0824252B
+	goto_if 0x01, Std_EventScript_GotoTrainerBeatenScript
 	compare_var_to_value 0x800D, 0x0006
-	goto_if 0x01, EventScriptData_JP_0824252B
+	goto_if 0x01, Std_EventScript_GotoTrainerBeatenScript
 	compare_var_to_value 0x800D, 0x0008
-	goto_if 0x01, EventScriptData_JP_0824252B
-	.globl EventScriptData_JP_0824252B
-EventScriptData_JP_0824252B:
+	goto_if 0x01, Std_EventScript_GotoTrainerBeatenScript
+	.globl Std_EventScript_GotoTrainerBeatenScript
+Std_EventScript_GotoTrainerBeatenScript:
 	gotobeatenscript
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x0824252C
 	releaseall
@@ -884,8 +884,8 @@ Std_FindItem: @ 0x08242C95
 	.byte 0x04, 0x80, 0x67, 0xB3, 0x3D, 0x24, 0x08, 0x03, 0x67, 0x69, 0x39, 0x24, 0x08, 0x03, 0x0F, 0x00
 	.byte 0x3C, 0x39, 0x24, 0x08, 0x09, 0x04, 0x0F, 0x00, 0x77, 0x39, 0x24, 0x08, 0x09, 0x04, 0x16, 0x0D
 	.byte 0x80, 0x00, 0x00, 0x03
-	.globl EventScriptData_JP_08242D49
-EventScriptData_JP_08242D49: @ 0x08242D49
+	.globl Common_EventScript_FindItem
+Common_EventScript_FindItem: @ 0x08242D49
 	@ Embedded ROM bytes: file offset 0x242D49, size 0xD5
 	@ ANALYSIS: CLEAN_CFG_RECOVERY addr=0x08242D49 size=0xD5 commands=42
 	lockall
@@ -896,35 +896,35 @@ EventScriptData_JP_08242D49: @ 0x08242D49
 	checkitemtype 0x8005
 	call EventScriptData_JP_08242BA0
 	compare_var_to_value 0x8007, 0x0001
-	goto_if 0x01, EventScriptData_JP_08242D78
+	goto_if 0x01, Common_EventScript_FindItemSucceeded
 	compare_var_to_value 0x8007, 0x0000
-	goto_if 0x01, EventScriptData_JP_08242DD3
+	goto_if 0x01, Common_EventScript_FindItemBagFull
 	end
-	.globl EventScriptData_JP_08242D78
-EventScriptData_JP_08242D78:
+	.globl Common_EventScript_FindItemSucceeded
+Common_EventScript_FindItemSucceeded:
 	copyvar 0x8008, 0x8004
 	copyvar 0x8004, 0x8005
 	specialvar_ 0x800D, 0x019B
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScriptData_JP_08242D9E
+	goto_if 0x01, Common_EventScript_FindTMHM
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_08242DAD
+	goto_if 0x01, Common_EventScript_FindRegularItem
 	end
-	.globl EventScriptData_JP_08242D9E
-EventScriptData_JP_08242D9E:
+	.globl Common_EventScript_FindTMHM
+Common_EventScript_FindTMHM:
 	bufferitemname 0x00, 0x8004
 	message gText_PlayerFoundOneTMHM
-	goto EventScriptData_JP_08242DB8
+	goto Common_EventScript_PutFoundItemInPocket
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x08242DAC
 	end
-	.globl EventScriptData_JP_08242DAD
-EventScriptData_JP_08242DAD:
+	.globl Common_EventScript_FindRegularItem
+Common_EventScript_FindRegularItem:
 	message gText_PlayerFoundOneItem
-	goto EventScriptData_JP_08242DB8
+	goto Common_EventScript_PutFoundItemInPocket
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x08242DB7
 	end
-	.globl EventScriptData_JP_08242DB8
-EventScriptData_JP_08242DB8:
+	.globl Common_EventScript_PutFoundItemInPocket
+Common_EventScript_PutFoundItemInPocket:
 	waitmessage
 	waitfanfare
 	bufferitemname 0x01, 0x8004
@@ -937,8 +937,8 @@ EventScriptData_JP_08242DB8:
 	.2byte 0x0096
 	releaseall
 	end
-	.globl EventScriptData_JP_08242DD3
-EventScriptData_JP_08242DD3:
+	.globl Common_EventScript_FindItemBagFull
+Common_EventScript_FindItemBagFull:
 	loadword 0x00, gText_PlayerFoundOneItem
 	callstd 0x04
 	loadword 0x00, gText_TooBadBagIsFull
@@ -973,8 +973,8 @@ EventScriptData_JP_08242DEA:
 	waitbuttonpress
 	release
 	end
-	.globl EventScriptData_JP_08242E1E
-EventScriptData_JP_08242E1E: @ 0x08242E1E
+	.globl Common_EventScript_PlayerPCAndSigns
+Common_EventScript_PlayerPCAndSigns: @ 0x08242E1E
 	@ Decoded event bytecode: exact ROM size 0x10E
 	lockall
 	setvar 0x8004, 0x0000
@@ -983,82 +983,82 @@ EventScriptData_JP_08242E1E: @ 0x08242E1E
 	playse 0x0004
 	loadword 0x00, CommonPC_Text_PlayerBootedUpPC
 	callstd 0x04
-	goto EventScriptData_JP_08242E38
+	goto Common_EventScript_PlayerPCMenu
 	end
-	.globl EventScriptData_JP_08242E38
-EventScriptData_JP_08242E38:
+	.globl Common_EventScript_PlayerPCMenu
+Common_EventScript_PlayerPCMenu:
 	message gText_WhichPCShouldBeAccessed
 	waitmessage
 	.byte 0x25 @ special 0x0106; no matching SPECIAL_* constant found
 	.2byte 0x0106
 	waitstate
-	goto EventScriptData_JP_08242E48
+	goto Common_EventScript_HandlePlayerPCChoice
 	end
-	.globl EventScriptData_JP_08242E48
-EventScriptData_JP_08242E48:
+	.globl Common_EventScript_HandlePlayerPCChoice
+Common_EventScript_HandlePlayerPCChoice:
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScriptData_JP_08242E9A
+	goto_if 0x01, Common_EventScript_OpenPokemonStorageSystem
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScriptData_JP_08242E85
+	goto_if 0x01, Common_EventScript_OpenPlayersPC
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScriptData_JP_08242EE0
+	goto_if 0x01, Common_EventScript_OpenHallOfFamePC
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScriptData_JP_08242ED3
+	goto_if 0x01, Common_EventScript_ClosePlayerPC
 	compare_var_to_value 0x8000, 0x007F
-	goto_if 0x01, EventScriptData_JP_08242ED3
+	goto_if 0x01, Common_EventScript_ClosePlayerPC
 	end
-	.globl EventScriptData_JP_08242E85
-EventScriptData_JP_08242E85:
+	.globl Common_EventScript_OpenPlayersPC
+Common_EventScript_OpenPlayersPC:
 	playse 0x0002
 	loadword 0x00, gText_AccessedPlayersPC
 	callstd 0x04
 	.byte 0x25 @ special 0x00FA; no matching SPECIAL_* constant found
 	.2byte 0x00FA
 	waitstate
-	goto EventScriptData_JP_08242E38
+	goto Common_EventScript_PlayerPCMenu
 	end
-	.globl EventScriptData_JP_08242E9A
-EventScriptData_JP_08242E9A:
+	.globl Common_EventScript_OpenPokemonStorageSystem
+Common_EventScript_OpenPokemonStorageSystem:
 	playse 0x0002
 	checkflag 0x08AB
-	call_if 0x00, EventScriptData_JP_08242EC1
+	call_if 0x00, Common_EventScript_AccessSomeonesPC
 	checkflag 0x08AB
-	call_if 0x01, EventScriptData_JP_08242ECA
+	call_if 0x01, Common_EventScript_AccessLanettesPC
 	loadword 0x00, gText_StorageSystemOpened
 	callstd 0x04
 	.byte 0x25 @ special 0x003C; no matching SPECIAL_* constant found
 	.2byte 0x003C
 	waitstate
-	goto EventScriptData_JP_08242E38
+	goto Common_EventScript_PlayerPCMenu
 	end
-	.globl EventScriptData_JP_08242EC1
-EventScriptData_JP_08242EC1:
+	.globl Common_EventScript_AccessSomeonesPC
+Common_EventScript_AccessSomeonesPC:
 	loadword 0x00, gText_AccessedSomeonesPC
 	callstd 0x04
 	return
-	.globl EventScriptData_JP_08242ECA
-EventScriptData_JP_08242ECA:
+	.globl Common_EventScript_AccessLanettesPC
+Common_EventScript_AccessLanettesPC:
 	loadword 0x00, gText_AccessedLanettesPC
 	callstd 0x04
 	return
-	.globl EventScriptData_JP_08242ED3
-EventScriptData_JP_08242ED3:
+	.globl Common_EventScript_ClosePlayerPC
+Common_EventScript_ClosePlayerPC:
 	setvar 0x8004, 0x0000
 	playse 0x0003
 	.byte 0x25 @ special 0x00D7; no matching SPECIAL_* constant found
 	.2byte 0x00D7
 	releaseall
 	end
-	.globl EventScriptData_JP_08242EE0
-EventScriptData_JP_08242EE0:
+	.globl Common_EventScript_OpenHallOfFamePC
+Common_EventScript_OpenHallOfFamePC:
 	checkflag 0x0864
-	goto_if 0x00, EventScriptData_JP_08242ED3
+	goto_if 0x00, Common_EventScript_ClosePlayerPC
 	playse 0x0002
 	.byte 0x25 @ special 0x0107; no matching SPECIAL_* constant found
 	.2byte 0x0107
 	waitstate
-	goto EventScriptData_JP_08242E48
+	goto Common_EventScript_HandlePlayerPCChoice
 	end
 	loadword 0x00, gText_PokemartSign
 	callstd 0x03
@@ -1084,68 +1084,68 @@ Std_EventScript_ShowEasyChatScreen:
 	copyvar 0x8008, 0x4096
 	setvar 0x4096, 0x0000
 	return
-	.globl EventScriptData_JP_08242F2C
-EventScriptData_JP_08242F2C: @ 0x08242F2C
+	.globl Common_EventScript_TryUseSurf
+Common_EventScript_TryUseSurf: @ 0x08242F2C
 	@ Decoded event bytecode: exact ROM size 0x1EF
 	checkpartymove 0x0039
 	compare_var_to_value 0x800D, 0x0006
-	goto_if 0x01, EventScriptData_JP_08242F62
+	goto_if 0x01, Common_EventScript_EndUseSurfPrompt
 	bufferpartymonnick 0x00, 0x800D
 	setfieldeffectargument 0x00, 0x800D
 	lockall
 	loadword 0x00, gText_WantToUseSurf
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_08242F61
+	goto_if 0x01, Common_EventScript_CancelUseSurf
 	loadword 0x00, gText_PlayerUsedSurf
 	callstd 0x04
 	dofieldeffect 0x0009
-	.globl EventScriptData_JP_08242F61
-EventScriptData_JP_08242F61:
+	.globl Common_EventScript_CancelUseSurf
+Common_EventScript_CancelUseSurf:
 	releaseall
-	.globl EventScriptData_JP_08242F62
-EventScriptData_JP_08242F62:
+	.globl Common_EventScript_EndUseSurfPrompt
+Common_EventScript_EndUseSurfPrompt:
 	end
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_08242F7B
+	goto_if 0x01, Common_EventScript_SetPlayerRoomBrendanDoll
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScriptData_JP_08242F81
+	goto_if 0x01, Common_EventScript_SetPlayerRoomMayDoll
 	end
-	.globl EventScriptData_JP_08242F7B
-EventScriptData_JP_08242F7B:
+	.globl Common_EventScript_SetPlayerRoomBrendanDoll
+Common_EventScript_SetPlayerRoomBrendanDoll:
 	setvar 0x4010, 0x0069
 	return
-	.globl EventScriptData_JP_08242F81
-EventScriptData_JP_08242F81:
+	.globl Common_EventScript_SetPlayerRoomMayDoll
+Common_EventScript_SetPlayerRoomMayDoll:
 	setvar 0x4010, 0x0064
 	return
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_08242F9F
+	goto_if 0x01, Common_EventScript_SetRivalRoomBrendanDoll
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScriptData_JP_08242FA5
+	goto_if 0x01, Common_EventScript_SetRivalRoomMayDoll
 	end
-	.globl EventScriptData_JP_08242F9F
-EventScriptData_JP_08242F9F:
+	.globl Common_EventScript_SetRivalRoomBrendanDoll
+Common_EventScript_SetRivalRoomBrendanDoll:
 	setvar 0x4013, 0x006A
 	return
-	.globl EventScriptData_JP_08242FA5
-EventScriptData_JP_08242FA5:
+	.globl Common_EventScript_SetRivalRoomMayDoll
+Common_EventScript_SetRivalRoomMayDoll:
 	setvar 0x4013, 0x0065
 	return
 	checkplayergender
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_08242FC3
+	goto_if 0x01, Common_EventScript_SetPlayerRoomMayDollAlt
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScriptData_JP_08242FC9
+	goto_if 0x01, Common_EventScript_SetPlayerRoomBrendanDollAlt
 	end
-	.globl EventScriptData_JP_08242FC3
-EventScriptData_JP_08242FC3:
+	.globl Common_EventScript_SetPlayerRoomMayDollAlt
+Common_EventScript_SetPlayerRoomMayDollAlt:
 	setvar 0x4010, 0x0064
 	return
-	.globl EventScriptData_JP_08242FC9
-EventScriptData_JP_08242FC9:
+	.globl Common_EventScript_SetPlayerRoomBrendanDollAlt
+Common_EventScript_SetPlayerRoomBrendanDollAlt:
 	setvar 0x4010, 0x0069
 	return
 	copyvar 0x8000, 0x8008
@@ -1754,44 +1754,44 @@ Route110_TrickHouseEntrance_Movement_0824364C:
 Movement_0824364E: @ 0x0824364E
 	.byte 0x09, 0x09, 0xFE
 
-	.globl EventScriptData_JP_08243651
-EventScriptData_JP_08243651: @ 0x08243651
+	.globl Common_EventScript_PictureBookShelf
+Common_EventScript_PictureBookShelf: @ 0x08243651
 	@ Decoded event bytecode: exact ROM size 0x9
 	loadword 0x00, Text_PictureBookShelf
 	callstd 0x03
 	end
-	.globl EventScriptData_JP_0824365A
-EventScriptData_JP_0824365A: @ 0x0824365A
+	.globl Common_EventScript_BookShelf
+Common_EventScript_BookShelf: @ 0x0824365A
 	@ Decoded event bytecode: exact ROM size 0x9
 	loadword 0x00, Text_BookShelf
 	callstd 0x03
 	end
-	.globl EventScriptData_JP_08243663
-EventScriptData_JP_08243663: @ 0x08243663
+	.globl Common_EventScript_PokemonCenterBookShelf
+Common_EventScript_PokemonCenterBookShelf: @ 0x08243663
 	@ Decoded event bytecode: exact ROM size 0x9
 	loadword 0x00, Text_PokemonCenterBookShelf
 	callstd 0x03
 	end
-	.globl EventScriptData_JP_0824366C
-EventScriptData_JP_0824366C: @ 0x0824366C
+	.globl Common_EventScript_Vase
+Common_EventScript_Vase: @ 0x0824366C
 	@ Decoded event bytecode: exact ROM size 0x9
 	loadword 0x00, Text_Vase
 	callstd 0x03
 	end
-	.globl EventScriptData_JP_08243675
-EventScriptData_JP_08243675: @ 0x08243675
+	.globl Common_EventScript_EmptyTrashCan
+Common_EventScript_EmptyTrashCan: @ 0x08243675
 	@ Decoded event bytecode: exact ROM size 0x9
 	loadword 0x00, Text_EmptyTrashCan
 	callstd 0x03
 	end
-	.globl EventScriptData_JP_0824367E
-EventScriptData_JP_0824367E: @ 0x0824367E
+	.globl Common_EventScript_ShopShelf
+Common_EventScript_ShopShelf: @ 0x0824367E
 	@ Decoded event bytecode: exact ROM size 0x9
 	loadword 0x00, Text_ShopShelf
 	callstd 0x03
 	end
-	.globl EventScriptData_JP_08243687
-EventScriptData_JP_08243687: @ 0x08243687
+	.globl Common_EventScript_Blueprint
+Common_EventScript_Blueprint: @ 0x08243687
 	@ Decoded event bytecode: exact ROM size 0x9
 	loadword 0x00, Text_Blueprint
 	callstd 0x03

@@ -2759,39 +2759,39 @@
 
 @ 0x0821DF50
 .globl SSTidalCorridor_EventScript_Briney
-.set SSTidalCorridor_EventScript_Briney, EventScriptData_JP_0821DEC7 + 0x89
+.set SSTidalCorridor_EventScript_Briney, SSTidal_EventScript_CheckArrivalAnnouncement + 0x89
 
 @ 0x0821DF59
 .globl SSTidalCorridor_EventScript_Peeko
-.set SSTidalCorridor_EventScript_Peeko, EventScriptData_JP_0821DEC7 + 0x92
+.set SSTidalCorridor_EventScript_Peeko, SSTidal_EventScript_CheckArrivalAnnouncement + 0x92
 
 @ 0x0821DF6C
 .globl SSTidalCorridor_EventScript_Cabin1Sign
-.set SSTidalCorridor_EventScript_Cabin1Sign, EventScriptData_JP_0821DEC7 + 0xA5
+.set SSTidalCorridor_EventScript_Cabin1Sign, SSTidal_EventScript_CheckArrivalAnnouncement + 0xA5
 
 @ 0x0821DF75
 .globl SSTidalCorridor_EventScript_Cabin2Sign
-.set SSTidalCorridor_EventScript_Cabin2Sign, EventScriptData_JP_0821DEC7 + 0xAE
+.set SSTidalCorridor_EventScript_Cabin2Sign, SSTidal_EventScript_CheckArrivalAnnouncement + 0xAE
 
 @ 0x0821DF7E
 .globl SSTidalCorridor_EventScript_Cabin3Sign
-.set SSTidalCorridor_EventScript_Cabin3Sign, EventScriptData_JP_0821DEC7 + 0xB7
+.set SSTidalCorridor_EventScript_Cabin3Sign, SSTidal_EventScript_CheckArrivalAnnouncement + 0xB7
 
 @ 0x0821DF87
 .globl SSTidalCorridor_EventScript_Cabin4Sign
-.set SSTidalCorridor_EventScript_Cabin4Sign, EventScriptData_JP_0821DEC7 + 0xC0
+.set SSTidalCorridor_EventScript_Cabin4Sign, SSTidal_EventScript_CheckArrivalAnnouncement + 0xC0
 
 @ 0x0821DF90
 .globl SSTidalCorridor_EventScript_ExitSailor
-.set SSTidalCorridor_EventScript_ExitSailor, EventScriptData_JP_0821DEC7 + 0xC9
+.set SSTidalCorridor_EventScript_ExitSailor, SSTidal_EventScript_CheckArrivalAnnouncement + 0xC9
 
 @ 0x0821DFF4
 .globl SSTidalCorridor_EventScript_Porthole
-.set SSTidalCorridor_EventScript_Porthole, EventScriptData_JP_0821DEC7 + 0x12D
+.set SSTidalCorridor_EventScript_Porthole, SSTidal_EventScript_CheckArrivalAnnouncement + 0x12D
 
 @ 0x0821E01A
 .globl SSTidalCorridor_EventScript_Sailor
-.set SSTidalCorridor_EventScript_Sailor, EventScriptData_JP_0821DEC7 + 0x153
+.set SSTidalCorridor_EventScript_Sailor, SSTidal_EventScript_CheckArrivalAnnouncement + 0x153
 
 @ 0x0821E3E2
 .globl SSTidalLowerDeck_EventScript_Phillip
@@ -3500,7 +3500,7 @@
 
 @ 0x0823D1C9
 .globl Route110_TrickHouseEntrance_EventScript_TrickMasterHiding
-.set Route110_TrickHouseEntrance_EventScript_TrickMasterHiding, EventScriptData_JP_0823CFFB + 0x1CE
+.set Route110_TrickHouseEntrance_EventScript_TrickMasterHiding, Route110_TrickHouse_EventScript_CheckPuzzleDoor + 0x1CE
 
 @ 0x0823D728
 .globl Route110_TrickHouseEnd_EventScript_TrickMaster
@@ -3870,11 +3870,11 @@
 
 @ 0x08242EF6
 .globl Common_EventScript_ShowPokemartSign
-.set Common_EventScript_ShowPokemartSign, EventScriptData_JP_08242E1E + 0xD8
+.set Common_EventScript_ShowPokemartSign, Common_EventScript_PlayerPCAndSigns + 0xD8
 
 @ 0x08242EFF
 .globl Common_EventScript_ShowPokemonCenterSign
-.set Common_EventScript_ShowPokemonCenterSign, EventScriptData_JP_08242E1E + 0xE1
+.set Common_EventScript_ShowPokemonCenterSign, Common_EventScript_PlayerPCAndSigns + 0xE1
 
 @ 0x082431CD
 .globl ProfBirch_EventScript_RatePokedexOrRegister
@@ -3914,7 +3914,7 @@
 
 @ 0x08245E13
 .globl SecretBase_EventScript_RecordMixTrainer
-.set SecretBase_EventScript_RecordMixTrainer, EventScriptData_JP_08245DDD + 0x36
+.set SecretBase_EventScript_RecordMixTrainer, SecretBase_EventScript_ShowRecordMixTrainer + 0x36
 
 @ 0x08246512
 .globl Route111_EventScript_SecretPowerMan
@@ -3968,23 +3968,23 @@
 
 @ 0x08247185
 .globl BattleColosseum_2P_EventScript_Attendant
-.set BattleColosseum_2P_EventScript_Attendant, EventScriptData_JP_0824717B + 0xA
+.set BattleColosseum_2P_EventScript_Attendant, CableClub_EventScript_AttendantMessages + 0xA
 
 @ 0x08247195
 .globl TradeCenter_EventScript_Attendant
-.set TradeCenter_EventScript_Attendant, EventScriptData_JP_0824717B + 0x1A
+.set TradeCenter_EventScript_Attendant, CableClub_EventScript_AttendantMessages + 0x1A
 
 @ 0x082471A5
 .globl RecordCorner_EventScript_Attendant
-.set RecordCorner_EventScript_Attendant, EventScriptData_JP_0824717B + 0x2A
+.set RecordCorner_EventScript_Attendant, CableClub_EventScript_AttendantMessages + 0x2A
 
 @ 0x08247B72
 .globl MossdeepCity_GameCorner_1F_EventScript_PokemonJumpRecords
-.set MossdeepCity_GameCorner_1F_EventScript_PokemonJumpRecords, EventScriptData_JP_08247869 + 0x309
+.set MossdeepCity_GameCorner_1F_EventScript_PokemonJumpRecords, CableClub_EventScript_CheckWirelessClub + 0x309
 
 @ 0x08247B79
 .globl MossdeepCity_GameCorner_1F_EventScript_DodrioBerryPickingRecords
-.set MossdeepCity_GameCorner_1F_EventScript_DodrioBerryPickingRecords, EventScriptData_JP_08247869 + 0x310
+.set MossdeepCity_GameCorner_1F_EventScript_DodrioBerryPickingRecords, CableClub_EventScript_CheckWirelessClub + 0x310
 
 @ 0x08254D6B
 .globl MauvilleCity_PokemonCenter_1F_EventScript_MauvilleOldMan
@@ -4001,11 +4001,11 @@
 
 @ 0x08264373
 .globl LilycoveCity_PokemonCenter_1F_EventScript_LilycoveLady
-.set LilycoveCity_PokemonCenter_1F_EventScript_LilycoveLady, EventScriptData_JP_08264358 + 0x1B
+.set LilycoveCity_PokemonCenter_1F_EventScript_LilycoveLady, LilycoveCity_PokemonCenter_1F_EventScript_FavorLadyWarpOut + 0x1B
 
 @ 0x082649CF
 .globl LilycoveCity_PokemonCenter_1F_EventScript_ContestLadyMon
-.set LilycoveCity_PokemonCenter_1F_EventScript_ContestLadyMon, EventScriptData_JP_08264358 + 0x677
+.set LilycoveCity_PokemonCenter_1F_EventScript_ContestLadyMon, LilycoveCity_PokemonCenter_1F_EventScript_FavorLadyWarpOut + 0x677
 
 @ 0x0826C765
 .globl BattleFrontier_BattleTowerLobby_EventScript_Apprentice

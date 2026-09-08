@@ -65,17 +65,17 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 | `gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational` | `0x1f217c` | `0x20894` | `0x81F217C` | 不明 | ⭐最大ブロック（133.3KB） |
 | `RustboroCity_Gym_EventScript_RegisterRoxanne` | `0x202410` | `0xb672` | `0x8202410` | 不明 | 大ブロック（46.7KB） |
 | `MossdeepCity_SpaceCenter_2F_MaxieTrainerBattlePayload` | `0x20da82` | `0xf` | `0x820DA82` | 不明 | 小ブロック |
-| `EventScriptData_JP_0820DA91` | `0x20da91` | `0xe` | `0x820DA91` | 不明 | 小ブロック |
+| `MossdeepCity_SpaceCenter_2F_EventScript_MaxieTrainerBattleTail` | `0x20da91` | `0xe` | `0x820DA91` | 不明 | 小ブロック |
 | `MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall` | `0x20da9f` | `0xdd55` | `0x820DA9F` | 不明 | 大ブロック（56.6KB） |
 | `EventScriptData_JP_0821B7F4` | `0x21b7f4` | `0x54a` | `0x821B7F4` | 不明 | 中ブロック |
-| `EventScriptData_JP_0821BD3E` | `0x21bd3e` | `0x166c` | `0x821BD3E` | 不明 | 中ブロック |
-| `EventScriptData_JP_0821D3AA` | `0x21d3aa` | `0x2d` | `0x821D3AA` | 不明 | 小ブロック |
-| `EventScriptData_JP_0821D3D7` | `0x21d3d7` | `0xa1` | `0x821D3D7` | 不明 | 小ブロック |
-| `EventScriptData_JP_0821D478` | `0x21d478` | `0x60` | `0x821D478` | 不明 | 小ブロック |
-| `EventScriptData_JP_0821D4D8` | `0x21d4d8` | `0x9b` | `0x821D4D8` | 不明 | 小ブロック |
-| `EventScriptData_JP_0821D573` | `0x21d573` | `0x8` | `0x821D573` | 不明 | 小ブロック |
-| `EventScriptData_JP_0821D57B` | `0x21d57b` | `0x94c` | `0x821D57B` | 不明 | 中ブロック |
-| `EventScriptData_JP_0821DEC7` | `0x21dec7` | `0x45b7` | `0x821DEC7` | 不明 | 大ブロック（17.8KB） |
+| `SkyPillar_Outside_EventScript_DoorIsClosed` | `0x21bd3e` | `0x166c` | `0x821BD3E` | 不明 | 中ブロック |
+| `SecretBase_EventScript_BootUpPC` | `0x21d3aa` | `0x2d` | `0x821D3AA` | 不明 | 小ブロック |
+| `SecretBase_EventScript_OpenPCMainMenu` | `0x21d3d7` | `0xa1` | `0x821D3D7` | 不明 | 小ブロック |
+| `SecretBase_EventScript_BootUpRecordMixingPC` | `0x21d478` | `0x60` | `0x821D478` | 不明 | 小ブロック |
+| `SecretBase_EventScript_OpenRecordMixingPCMenu` | `0x21d4d8` | `0x9b` | `0x821D4D8` | 不明 | 小ブロック |
+| `SecretBase_EventScript_TurnOnPCFieldEffect` | `0x21d573` | `0x8` | `0x821D573` | 不明 | 小ブロック |
+| `SecretBase_EventScript_ShowDecorationDescription` | `0x21d57b` | `0x94c` | `0x821D57B` | 不明 | 中ブロック |
+| `SSTidal_EventScript_CheckArrivalAnnouncement` | `0x21dec7` | `0x45b7` | `0x821DEC7` | 不明 | 大ブロック（17.8KB） |
 | `gText_Rom_22247E` | `0x22247e` | `0x61b` | `0x822247E` | 不明 | 中ブロック |
 | `BattleFrontier_OutsideEast_EventScript_WaterSudowoodo` | `0x222a99` | `0x42ba` | `0x8222A99` | 不明 | 大ブロック（17.1KB） |
 | `gText_Rom_226D53` | `0x226d53` | `0xe` | `0x8226D53` | 不明 | 小ブロック |
@@ -86,15 +86,15 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 | `BattlePyramid_Retire` | `0x22d751` | `0x11` | `0x822D751` | 不明 | 小ブロック |
 | `gText_BattlePyramidConfirmRest` | `0x22d762` | `0x2d` | `0x822D762` | 不明 | 小ブロック |
 | `gText_BattlePyramidConfirmRetire` | `0x22d78f` | `0xde1a` | `0x822D78F` | 不明 | 大ブロック（56.9KB） |
-| `EventScriptData_JP_0823B5A9` | `0x23b5a9` | `0x1a52` | `0x823B5A9` | 不明 | 中ブロック |
-| `EventScriptData_JP_0823CFFB` | `0x23cffb` | `0x53f3` | `0x823CFFB` | 不明 | 大ブロック（21.5KB） |
-| `EventScriptData_JP_082423EE` ~ | `0x2423ee` | 多数の小ブロック | — | 不明 | 小ブロック群（会話選択肢等） |
-| `EventScriptData_JP_0824C47B` | `0x24c47b` | `0xa197` | `0x824C47B` | 不明 | 大ブロック（41.4KB） |
+| `FarawayIsland_Interior_EventScript_HideMewAfterGrassCut` | `0x23b5a9` | `0x1a52` | `0x823B5A9` | 不明 | 中ブロック |
+| `Route110_TrickHouse_EventScript_CheckPuzzleDoor` | `0x23cffb` | `0x53f3` | `0x823CFFB` | 不明 | 大ブロック（21.5KB） |
+| `Std_EventScript_StartWiredTrainerBattle` ~ | `0x2423ee` | 多数の小ブロック | — | 不明 | 小ブロック群（会話選択肢等） |
+| `PlayersHouse_1F_EventScript_WatchTV` | `0x24c47b` | `0xa197` | `0x824C47B` | 不明 | 大ブロック（41.4KB） |
 | `EventScript_UseCut` ~ | `0x256612` | 中ブロック群 | — | 不明 | 中ブロック群 |
 | `gText_Rom_25941F` | `0x25941f` | `0x8f74` | `0x825941F` | 不明 | 大ブロック（36.7KB） |
 | `EventScript_PokeBlockFeeder` | `0x26240a` | `0x8e9` | `0x826240A` | 不明 | 中ブロック |
 | `gBirchDexRatingText_OnANationwideBasis` | `0x26316a` | `0x11d5` | `0x826316A` | 不明 | 中ブロック |
-| `EventScriptData_JP_08264358` | `0x264358` | `0x12957` | `0x8264358` | 不明 | 大ブロック（76.3KB） |
+| `LilycoveCity_PokemonCenter_1F_EventScript_FavorLadyWarpOut` | `0x264358` | `0x12957` | `0x8264358` | 不明 | 大ブロック（76.3KB） |
 | `EventScript_TrainerHillTimer` ~ | `0x276caf` | オダマキOP周辺 | — | 一部 | オダマキ博士のオープニング |
 | テキストインクルード | — | — | — | はい | `data/text/events/birch_speech.inc`（8件） |
 | `gMovesWithQuietBGM` ~ | `0x2772f0` | 継続 | — | 不明 | 中ブロック群 |
@@ -148,8 +148,8 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 | `RustboroCity_Gym_EventScript_RegisterRoxanne`（0x202410, `0xb672`） | 46.7KB | テキスト含む可能性大 |
 | `MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall`（0x20da9f, `0xdd55`） | 56.6KB | テキスト含む可能性大 |
 | `gText_BattlePyramidConfirmRetire`（0x22d78f, `0xde1a`） | 56.9KB | テキスト含む可能性大 |
-| `EventScriptData_JP_0824C47B`（0x24c47b, `0xa197`） | 41.4KB | テキスト含む可能性大 |
-| `EventScriptData_JP_08264358`（0x264358, `0x12957`） | 76.3KB | テキスト含む可能性大 |
+| `PlayersHouse_1F_EventScript_WatchTV`（0x24c47b, `0xa197`） | 41.4KB | テキスト含む可能性大 |
+| `LilycoveCity_PokemonCenter_1F_EventScript_FavorLadyWarpOut`（0x264358, `0x12957`） | 76.3KB | テキスト含む可能性大 |
 | `gBattleAnims_Special`（0x277908, `0xf328`） | 62.2KB | テキスト含む可能性大 |
 
 テキストの場所特定には、以下の手順が推奨されます：

@@ -1,5 +1,5 @@
-	.globl EventScriptData_JP_08245AA0
-EventScriptData_JP_08245AA0: @ 0x08245AA0
+	.globl SecretBase_EventScript_TryUseSecretPower
+SecretBase_EventScript_TryUseSecretPower: @ 0x08245AA0
 	@ Embedded ROM bytes: file offset 0x245AA0, size 0x95
 	@ ANALYSIS: MIXED_EVENT_SCRIPT script=0x94 residual=0x1
 	.byte 0x25 @ special 0x0015; no matching SPECIAL_* constant
@@ -7,148 +7,148 @@ EventScriptData_JP_08245AA0: @ 0x08245AA0
 	.byte 0x25 @ special 0x0007; no matching SPECIAL_* constant
 	.2byte 0x0007
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScriptData_JP_08245C97
+	goto_if 0x01, SecretBase_EventScript_TryMoveBaseHere
 	checkpartymove 0x0122
 	setfieldeffectargument 0x00, 0x800D
 	buffermovename 0x01, 0x0122
 	compare_var_to_value 0x8007, 0x0001
-	goto_if 0x01, EventScriptData_JP_08245AFF
+	goto_if 0x01, SecretBase_EventScript_UseSecretPowerOnIndent
 	compare_var_to_value 0x8007, 0x0002
-	goto_if 0x01, EventScriptData_JP_08245AFF
+	goto_if 0x01, SecretBase_EventScript_UseSecretPowerOnIndent
 	compare_var_to_value 0x8007, 0x0003
-	goto_if 0x01, EventScriptData_JP_08245AFF
+	goto_if 0x01, SecretBase_EventScript_UseSecretPowerOnIndent
 	compare_var_to_value 0x8007, 0x0004
-	goto_if 0x01, EventScriptData_JP_08245AFF
+	goto_if 0x01, SecretBase_EventScript_UseSecretPowerOnIndent
 	compare_var_to_value 0x8007, 0x0005
-	goto_if 0x01, EventScriptData_JP_08245B58
+	goto_if 0x01, SecretBase_EventScript_UseSecretPowerOnTree
 	compare_var_to_value 0x8007, 0x0006
-	goto_if 0x01, EventScriptData_JP_08245BB1
+	goto_if 0x01, SecretBase_EventScript_UseSecretPowerOnClump
 	end
-	.globl EventScriptData_JP_08245AFF
-EventScriptData_JP_08245AFF:
+	.globl SecretBase_EventScript_UseSecretPowerOnIndent
+SecretBase_EventScript_UseSecretPowerOnIndent:
 	lockall
 	compare_var_to_value 0x800D, 0x0006
-	goto_if 0x01, EventScriptData_JP_08245B40
+	goto_if 0x01, SecretBase_EventScript_ShowSmallIndentInWall
 	bufferpartymonnick 0x00, 0x800D
 	loadword 0x00, SecretBase_Text_IndentUseSecretPower
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_08245D8D
+	goto_if 0x01, SecretBase_EventScript_CancelSecretPowerAction
 	loadword 0x00, Text_MonUsedFieldMove
 	callstd 0x04
 	closemessage
 	dofieldeffect 0x000B
 	waitstate
-	goto EventScriptData_JP_08245B4A
+	goto SecretBase_EventScript_ShowDiscoveredSmallCavern
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x08245B34
 	end
-	.globl EventScriptData_JP_08245B35
-EventScriptData_JP_08245B35: @ 0x08245B35
+	.globl SecretBase_EventScript_OpenIndentEntranceAfterMove
+SecretBase_EventScript_OpenIndentEntranceAfterMove: @ 0x08245B35
 	@ Embedded ROM bytes: file offset 0x245B35, size 0x59
 	@ ANALYSIS: MIXED_EVENT_SCRIPT script=0x56 residual=0x3
 	lockall
 	dofieldeffect 0x000B
 	waitstate
-	goto EventScriptData_JP_08245B4A
+	goto SecretBase_EventScript_ShowDiscoveredSmallCavern
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x08245B3F
 	end
-	.globl EventScriptData_JP_08245B40
-EventScriptData_JP_08245B40:
+	.globl SecretBase_EventScript_ShowSmallIndentInWall
+SecretBase_EventScript_ShowSmallIndentInWall:
 	loadword 0x00, SecretBase_Text_SmallIndentInWall
 	callstd 0x04
 	releaseall
 	end
-	.globl EventScriptData_JP_08245B4A
-EventScriptData_JP_08245B4A:
+	.globl SecretBase_EventScript_ShowDiscoveredSmallCavern
+SecretBase_EventScript_ShowDiscoveredSmallCavern:
 	loadword 0x00, SecretBase_Text_DiscoveredSmallCavern
 	callstd 0x04
-	goto EventScriptData_JP_08245C0A
+	goto SecretBase_EventScript_CreateBaseEntrance
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x08245B57
 	end
-	.globl EventScriptData_JP_08245B58
-EventScriptData_JP_08245B58:
+	.globl SecretBase_EventScript_UseSecretPowerOnTree
+SecretBase_EventScript_UseSecretPowerOnTree:
 	lockall
 	compare_var_to_value 0x800D, 0x0006
-	goto_if 0x01, EventScriptData_JP_08245B99
+	goto_if 0x01, SecretBase_EventScript_ShowTreeCanBeClimbed
 	bufferpartymonnick 0x00, 0x800D
 	loadword 0x00, SecretBase_Text_TreeUseSecretPower
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_08245D8D
+	goto_if 0x01, SecretBase_EventScript_CancelSecretPowerAction
 	loadword 0x00, Text_MonUsedFieldMove
 	callstd 0x04
 	closemessage
 	dofieldeffect 0x001A
 	waitstate
-	goto EventScriptData_JP_08245BA3
+	goto SecretBase_EventScript_ShowVineDroppedDown
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x08245B8D
 	end
-	.globl EventScriptData_JP_08245B8E
-EventScriptData_JP_08245B8E: @ 0x08245B8E
+	.globl SecretBase_EventScript_OpenTreeEntranceAfterMove
+SecretBase_EventScript_OpenTreeEntranceAfterMove: @ 0x08245B8E
 	@ Embedded ROM bytes: file offset 0x245B8E, size 0x59
 	@ ANALYSIS: MIXED_EVENT_SCRIPT script=0x56 residual=0x3
 	lockall
 	dofieldeffect 0x001A
 	waitstate
-	goto EventScriptData_JP_08245BA3
+	goto SecretBase_EventScript_ShowVineDroppedDown
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x08245B98
 	end
-	.globl EventScriptData_JP_08245B99
-EventScriptData_JP_08245B99:
+	.globl SecretBase_EventScript_ShowTreeCanBeClimbed
+SecretBase_EventScript_ShowTreeCanBeClimbed:
 	loadword 0x00, SecretBase_Text_TreeCanBeClimbed
 	callstd 0x04
 	releaseall
 	end
-	.globl EventScriptData_JP_08245BA3
-EventScriptData_JP_08245BA3:
+	.globl SecretBase_EventScript_ShowVineDroppedDown
+SecretBase_EventScript_ShowVineDroppedDown:
 	loadword 0x00, SecretBase_Text_VineDroppedDown
 	callstd 0x04
-	goto EventScriptData_JP_08245C0A
+	goto SecretBase_EventScript_CreateBaseEntrance
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x08245BB0
 	end
-	.globl EventScriptData_JP_08245BB1
-EventScriptData_JP_08245BB1:
+	.globl SecretBase_EventScript_UseSecretPowerOnClump
+SecretBase_EventScript_UseSecretPowerOnClump:
 	lockall
 	compare_var_to_value 0x800D, 0x0006
-	goto_if 0x01, EventScriptData_JP_08245BF2
+	goto_if 0x01, SecretBase_EventScript_ShowClumpOfGrass
 	bufferpartymonnick 0x00, 0x800D
 	loadword 0x00, SecretBase_Text_ClumpUseSecretPower
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_08245D8D
+	goto_if 0x01, SecretBase_EventScript_CancelSecretPowerAction
 	loadword 0x00, Text_MonUsedFieldMove
 	callstd 0x04
 	closemessage
 	dofieldeffect 0x001B
 	waitstate
-	goto EventScriptData_JP_08245BFC
+	goto SecretBase_EventScript_ShowDiscoveredSmallEntrance
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x08245BE6
 	end
-	.globl EventScriptData_JP_08245BE7
-EventScriptData_JP_08245BE7: @ 0x08245BE7
+	.globl SecretBase_EventScript_OpenClumpEntranceAfterMove
+SecretBase_EventScript_OpenClumpEntranceAfterMove: @ 0x08245BE7
 	@ Embedded ROM bytes: file offset 0x245BE7, size 0x7F
 	@ ANALYSIS: MIXED_EVENT_SCRIPT script=0x47 residual=0x38
 	lockall
 	dofieldeffect 0x001B
 	waitstate
-	goto EventScriptData_JP_08245BFC
+	goto SecretBase_EventScript_ShowDiscoveredSmallEntrance
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x08245BF1
 	end
-	.globl EventScriptData_JP_08245BF2
-EventScriptData_JP_08245BF2:
+	.globl SecretBase_EventScript_ShowClumpOfGrass
+SecretBase_EventScript_ShowClumpOfGrass:
 	loadword 0x00, SecretBase_Text_ClumpOfGrass
 	callstd 0x04
 	releaseall
 	end
-	.globl EventScriptData_JP_08245BFC
-EventScriptData_JP_08245BFC:
+	.globl SecretBase_EventScript_ShowDiscoveredSmallEntrance
+SecretBase_EventScript_ShowDiscoveredSmallEntrance:
 	loadword 0x00, SecretBase_Text_DiscoveredSmallEntrance
 	callstd 0x04
-	goto EventScriptData_JP_08245C0A
+	goto SecretBase_EventScript_CreateBaseEntrance
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x08245C09
 	end
-	.globl EventScriptData_JP_08245C0A
-EventScriptData_JP_08245C0A:
+	.globl SecretBase_EventScript_CreateBaseEntrance
+SecretBase_EventScript_CreateBaseEntrance:
 	closemessage
 	playse 0x0009
 	setvar 0x4097, 0x0000
@@ -165,8 +165,8 @@ EventScriptData_JP_08245C0A:
 	waitstate
 	end
 	@ ANALYSIS: PROVEN_EVENT_MOVEMENT_MIX_WITH_CONSUMER addr=0x08245C30 event=0x33 movement=0x3
-	.globl EventScriptData_JP_08245C30
-EventScriptData_JP_08245C30:
+	.globl SecretBase_EventScript_AskMakeBaseHere
+SecretBase_EventScript_AskMakeBaseHere:
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT_FRAGMENT
 	@ Event-script bytecode fragment retained as numeric command/operand data.
 	applymovement 0x00FF, .LMovement_JP_08245C63
@@ -193,8 +193,8 @@ EventScriptData_JP_08245C30:
 .LMovement_JP_08245C63:
 	@ Exact movement bytes; local constants do not yet prove names for 0x09.
 	.byte 0x09, 0x09, 0xFE
-	.globl EventScriptData_JP_08245C66
-EventScriptData_JP_08245C66: @ 0x08245C66
+	.globl SecretBase_EventScript_LeaveSecretBase
+SecretBase_EventScript_LeaveSecretBase: @ 0x08245C66
 	@ Embedded ROM bytes: file offset 0x245C66, size 0x155
 	@ ANALYSIS: MIXED_EVENT_SCRIPT script=0x12A residual=0x2B
 	lockall
@@ -203,26 +203,26 @@ EventScriptData_JP_08245C66: @ 0x08245C66
 	.byte 0x25 @ special 0x000B; no matching SPECIAL_* constant
 	.2byte 0x000B
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_08245C8A
+	goto_if 0x01, SecretBase_EventScript_KeepEntranceVisible
 	clearflag 0x00AD
 	.byte 0x25 @ special 0x0008; no matching SPECIAL_* constant
 	.2byte 0x0008
 	setvar 0x4089, 0x0000
 	waitstate
 	end
-	.globl EventScriptData_JP_08245C8A
-EventScriptData_JP_08245C8A:
+	.globl SecretBase_EventScript_KeepEntranceVisible
+SecretBase_EventScript_KeepEntranceVisible:
 	setflag 0x00AD
 	.byte 0x25 @ special 0x0008; no matching SPECIAL_* constant
 	.2byte 0x0008
 	setvar 0x4089, 0x0000
 	waitstate
 	end
-	.globl EventScriptData_JP_08245C97
-EventScriptData_JP_08245C97:
+	.globl SecretBase_EventScript_TryMoveBaseHere
+SecretBase_EventScript_TryMoveBaseHere:
 	checkpartymove 0x0122
 	compare_var_to_value 0x800D, 0x0006
-	goto_if 0x01, EventScriptData_JP_08245D49
+	goto_if 0x01, SecretBase_EventScript_ShowEntranceDescription
 	setfieldeffectargument 0x00, 0x800D
 	setorcopyvar 0x8004, 0x800D
 	lockall
@@ -231,11 +231,11 @@ EventScriptData_JP_08245C97:
 	loadword 0x00, SecretBase_Text_AlreadyHaveBaseMoveItHere
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_08245D8D
+	goto_if 0x01, SecretBase_EventScript_CancelSecretPowerAction
 	loadword 0x00, SecretBase_Text_AllDecorationsWillBeReturned
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_08245D8D
+	goto_if 0x01, SecretBase_EventScript_CancelSecretPowerAction
 	fadescreenswapbuffers 0x01
 	.byte 0x25 @ special 0x0149; no matching SPECIAL_* constant
 	.2byte 0x0149
@@ -244,7 +244,7 @@ EventScriptData_JP_08245C97:
 	loadword 0x00, SecretBase_Text_MoveCompleteUseSecretPower
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_08245D8D
+	goto_if 0x01, SecretBase_EventScript_CancelSecretPowerAction
 	bufferpartymonnick 0x00, 0x8004
 	buffermovename 0x01, 0x0122
 	loadword 0x00, Text_MonUsedFieldMove
@@ -252,43 +252,43 @@ EventScriptData_JP_08245C97:
 	closemessage
 	closemessage
 	compare_var_to_value 0x8007, 0x0001
-	goto_if 0x01, EventScriptData_JP_08245B35
+	goto_if 0x01, SecretBase_EventScript_OpenIndentEntranceAfterMove
 	compare_var_to_value 0x8007, 0x0002
-	goto_if 0x01, EventScriptData_JP_08245B35
+	goto_if 0x01, SecretBase_EventScript_OpenIndentEntranceAfterMove
 	compare_var_to_value 0x8007, 0x0003
-	goto_if 0x01, EventScriptData_JP_08245B35
+	goto_if 0x01, SecretBase_EventScript_OpenIndentEntranceAfterMove
 	compare_var_to_value 0x8007, 0x0004
-	goto_if 0x01, EventScriptData_JP_08245B35
+	goto_if 0x01, SecretBase_EventScript_OpenIndentEntranceAfterMove
 	compare_var_to_value 0x8007, 0x0005
-	goto_if 0x01, EventScriptData_JP_08245B8E
+	goto_if 0x01, SecretBase_EventScript_OpenTreeEntranceAfterMove
 	compare_var_to_value 0x8007, 0x0006
-	goto_if 0x01, EventScriptData_JP_08245BE7
+	goto_if 0x01, SecretBase_EventScript_OpenClumpEntranceAfterMove
 	releaseall
 	end
-	.globl EventScriptData_JP_08245D49
-EventScriptData_JP_08245D49:
+	.globl SecretBase_EventScript_ShowEntranceDescription
+SecretBase_EventScript_ShowEntranceDescription:
 	lockall
 	compare_var_to_value 0x8007, 0x0001
-	goto_if 0x01, EventScriptData_JP_08245B40
+	goto_if 0x01, SecretBase_EventScript_ShowSmallIndentInWall
 	compare_var_to_value 0x8007, 0x0002
-	goto_if 0x01, EventScriptData_JP_08245B40
+	goto_if 0x01, SecretBase_EventScript_ShowSmallIndentInWall
 	compare_var_to_value 0x8007, 0x0003
-	goto_if 0x01, EventScriptData_JP_08245B40
+	goto_if 0x01, SecretBase_EventScript_ShowSmallIndentInWall
 	compare_var_to_value 0x8007, 0x0004
-	goto_if 0x01, EventScriptData_JP_08245B40
+	goto_if 0x01, SecretBase_EventScript_ShowSmallIndentInWall
 	compare_var_to_value 0x8007, 0x0005
-	goto_if 0x01, EventScriptData_JP_08245B99
+	goto_if 0x01, SecretBase_EventScript_ShowTreeCanBeClimbed
 	compare_var_to_value 0x8007, 0x0006
-	goto_if 0x01, EventScriptData_JP_08245BF2
+	goto_if 0x01, SecretBase_EventScript_ShowClumpOfGrass
 	end
-	.globl EventScriptData_JP_08245D8D
-EventScriptData_JP_08245D8D:
+	.globl SecretBase_EventScript_CancelSecretPowerAction
+SecretBase_EventScript_CancelSecretPowerAction:
 	closemessage
 	releaseall
 	end
 	@ ANALYSIS: RESIDUAL_CFG_RECOVERY addr=0x08245D90 original_size=0x2B semantic_bytes=0x2B
-	.globl EventScriptData_JP_08245D90
-EventScriptData_JP_08245D90:
+	.globl SecretBase_EventScript_SetDecorationObjectFlags
+SecretBase_EventScript_SetDecorationObjectFlags:
 	setflag 0x00AE
 	setflag 0x00AF
 	setflag 0x00B0
@@ -304,8 +304,8 @@ EventScriptData_JP_08245D90:
 	setflag 0x00BA
 	setflag 0x00BB
 	return
-	.globl EventScriptData_JP_08245DBB
-EventScriptData_JP_08245DBB: @ 0x08245DBB
+	.globl SecretBase_EventScript_ResetDecorationPlacementVars
+SecretBase_EventScript_ResetDecorationPlacementVars: @ 0x08245DBB
 	@ Decoded event bytecode: exact ROM size 0x13
 	setvar 0x8004, 0x0000
 	setvar 0x8005, 0x0000
@@ -313,48 +313,48 @@ EventScriptData_JP_08245DBB: @ 0x08245DBB
 	.2byte 0x0012
 	setvar 0x4089, 0x0001
 	end
-	.globl EventScriptData_JP_08245DCE
-EventScriptData_JP_08245DCE: @ 0x08245DCE
+	.globl SecretBase_EventScript_InitDecorationPlacement
+SecretBase_EventScript_InitDecorationPlacement: @ 0x08245DCE
 	@ Decoded event bytecode: exact ROM size 0xF
 	setvar 0x8005, 0x0000
-	goto EventScriptData_JP_08245DD9
+	goto SecretBase_EventScript_PlaceDecoration
 	end
-	.globl EventScriptData_JP_08245DD9
-EventScriptData_JP_08245DD9:
+	.globl SecretBase_EventScript_PlaceDecoration
+SecretBase_EventScript_PlaceDecoration:
 	.byte 0x25 @ special 0x0013; no matching SPECIAL_* constant found
 	.2byte 0x0013
 	end
-	.globl EventScriptData_JP_08245DDD
-EventScriptData_JP_08245DDD: @ 0x08245DDD
+	.globl SecretBase_EventScript_ShowRecordMixTrainer
+SecretBase_EventScript_ShowRecordMixTrainer: @ 0x08245DDD
 	@ Embedded ROM bytes: file offset 0x245DDD, size 0x59B
 	@ semanticized-mass: resolved embedded ROM pointers
 	@ ANALYSIS: MIXED_EVENT_SCRIPT script=0x34 residual=0x8C
 	setvar 0x8004, 0x0000
-	goto EventScriptData_JP_08245DE8
+	goto SecretBase_EventScript_TryNextRecordMixTrainer
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x08245DE7
 	end
-	.globl EventScriptData_JP_08245DE8
-EventScriptData_JP_08245DE8:
+	.globl SecretBase_EventScript_TryNextRecordMixTrainer
+SecretBase_EventScript_TryNextRecordMixTrainer:
 	.byte 0x25 @ special 0x0017; no matching SPECIAL_* constant
 	.2byte 0x0017
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScriptData_JP_08245E12
+	goto_if 0x01, SecretBase_EventScript_EndRecordMixTrainerSearch
 	addvar 0x8004, 0x0001
 	compare_var_to_value 0x8005, 0x0000
-	goto_if 0x01, EventScriptData_JP_08245DE8
+	goto_if 0x01, SecretBase_EventScript_TryNextRecordMixTrainer
 	removeobject 0x8006
 	setflag 0x8005
-	goto EventScriptData_JP_08245DE8
+	goto SecretBase_EventScript_TryNextRecordMixTrainer
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x08245E11
 	end
-	.globl EventScriptData_JP_08245E12
-EventScriptData_JP_08245E12:
+	.globl SecretBase_EventScript_EndRecordMixTrainerSearch
+SecretBase_EventScript_EndRecordMixTrainerSearch:
 	end
 	@ ANALYSIS: RESIDUAL_CFG_RECOVERY addr=0x08245E13 original_size=0x8A semantic_bytes=0x88
 	.byte 0x25 @ special 0x0011; no matching SPECIAL_* constant
 	.2byte 0x0011
 	compare_var_to_value 0x8004, 0x0000
-	goto_if 0x01, EventScriptData_JP_08245E85
+	goto_if 0x01, SecretBase_EventScript_RecordMixTrainer0
 	compare_var_to_value 0x8004, 0x0001
 	goto_if 0x01, 0x08245EFD
 	compare_var_to_value 0x8004, 0x0002
@@ -374,8 +374,8 @@ EventScriptData_JP_08245E12:
 	compare_var_to_value 0x8004, 0x0009
 	goto_if 0x01, 0x082462BD
 	end
-	.globl EventScriptData_JP_08245E85
-EventScriptData_JP_08245E85:
+	.globl SecretBase_EventScript_RecordMixTrainer0
+SecretBase_EventScript_RecordMixTrainer0:
 	lock
 	faceplayer
 	checkflag 0x0864

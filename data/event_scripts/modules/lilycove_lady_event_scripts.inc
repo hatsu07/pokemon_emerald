@@ -1,5 +1,5 @@
-	.globl EventScriptData_JP_0826433F
-EventScriptData_JP_0826433F: @ 0x0826433F
+	.globl LilycoveCity_PokemonCenter_1F_EventScript_WarpOutByFavorLady
+LilycoveCity_PokemonCenter_1F_EventScript_WarpOutByFavorLady: @ 0x0826433F
 	@ Decoded event bytecode: exact ROM size 0x19
 	lockall
 	delay 0x0014
@@ -10,8 +10,8 @@ EventScriptData_JP_0826433F: @ 0x0826433F
 	warphole 0xFFFF
 	waitstate
 	end
-	.globl EventScriptData_JP_08264358
-EventScriptData_JP_08264358: @ 0x08264358
+	.globl LilycoveCity_PokemonCenter_1F_EventScript_FavorLadyWarpOut
+LilycoveCity_PokemonCenter_1F_EventScript_FavorLadyWarpOut: @ 0x08264358
 	@ Embedded ROM bytes: file offset 0x264358, size 0x719
 	@ semanticized-mass: resolved embedded ROM pointers
 	@ ANALYSIS: MIXED_EVENT_SCRIPT script=0x19 residual=0x5F
@@ -34,12 +34,12 @@ EventScriptData_JP_08264358: @ 0x08264358
 	compare_var_to_value 0x8000, 0x0000
 	goto_if 0x01, 0x0826455C
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScriptData_JP_0826439D
+	goto_if 0x01, LilycoveCity_PokemonCenter_1F_EventScript_FavorLady
 	compare_var_to_value 0x8000, 0x0002
 	goto_if 0x01, 0x08264832
 	end
-	.globl EventScriptData_JP_0826439D
-EventScriptData_JP_0826439D:
+	.globl LilycoveCity_PokemonCenter_1F_EventScript_FavorLady
+LilycoveCity_PokemonCenter_1F_EventScript_FavorLady:
 	lock
 	faceplayer
 	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_ImTheFavorLady

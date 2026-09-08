@@ -1,15 +1,15 @@
-	.globl EventScriptData_JP_0821DEC7
-EventScriptData_JP_0821DEC7: @ 0x0821DEC7
+	.globl SSTidal_EventScript_CheckArrivalAnnouncement
+SSTidal_EventScript_CheckArrivalAnnouncement: @ 0x0821DEC7
 	@ Embedded ROM bytes: file offset 0x21DEC7, size 0x23F
 	@ semanticized-mass: resolved embedded ROM pointers
 	@ ANALYSIS: CLEAN_CFG_RECOVERY addr=0x0821DEC7 size=0x39 commands=17
 	compare_var_to_value 0x40B4, 0x0002
-	goto_if 0x01, EventScriptData_JP_0821DEDE
+	goto_if 0x01, SSTidal_EventScript_AnnounceLilycoveArrival
 	compare_var_to_value 0x40B4, 0x0007
-	goto_if 0x01, EventScriptData_JP_0821DEF4
+	goto_if 0x01, SSTidal_EventScript_AnnounceSlateportArrival
 	end
-	.globl EventScriptData_JP_0821DEDE
-EventScriptData_JP_0821DEDE:
+	.globl SSTidal_EventScript_AnnounceLilycoveArrival
+SSTidal_EventScript_AnnounceLilycoveArrival:
 	.byte 0x25 @ special 0x00CC; no matching SPECIAL_* constant
 	.2byte 0x00CC
 	setvar 0x40B4, 0x0003
@@ -19,8 +19,8 @@ EventScriptData_JP_0821DEDE:
 	callstd 0x04
 	releaseall
 	end
-	.globl EventScriptData_JP_0821DEF4
-EventScriptData_JP_0821DEF4:
+	.globl SSTidal_EventScript_AnnounceSlateportArrival
+SSTidal_EventScript_AnnounceSlateportArrival:
 	.byte 0x25 @ special 0x00CC; no matching SPECIAL_* constant
 	.2byte 0x00CC
 	setvar 0x40B4, 0x0008

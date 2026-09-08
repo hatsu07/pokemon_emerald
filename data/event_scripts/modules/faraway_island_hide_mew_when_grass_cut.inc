@@ -1,5 +1,5 @@
-	.globl EventScriptData_JP_0823B5A9
-EventScriptData_JP_0823B5A9: @ 0x0823B5A9
+	.globl FarawayIsland_Interior_EventScript_HideMewAfterGrassCut
+FarawayIsland_Interior_EventScript_HideMewAfterGrassCut: @ 0x0823B5A9
 	@ Decoded event bytecode: exact ROM size 0x16
 	lockall
 	fadescreenswapbuffers 0x01

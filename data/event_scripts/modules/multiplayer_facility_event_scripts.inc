@@ -1,5 +1,5 @@
-	.globl EventScriptData_JP_08247044
-EventScriptData_JP_08247044: @ 0x08247044
+	.globl CableClub_EventScript_OpenWirelessCommunicationScreen
+CableClub_EventScript_OpenWirelessCommunicationScreen: @ 0x08247044
 	@ Decoded event bytecode: exact ROM size 0xF
 	lockall
 	setvar 0x8004, 0x0000
@@ -34,7 +34,7 @@ EventScript_BattleColosseum_4P_PlayerSpot0: @ 0x08247067
 	.2byte 0x0029
 	waitstate
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_082470D3
+	goto_if 0x01, BattleColosseum_EventScript_Cancel4PSeatEntry
 	setvar 0x8005, 0x0000
 	.byte 0x25 @ special 0x0020; no matching SPECIAL_* constant found
 	.2byte 0x0020
@@ -48,7 +48,7 @@ EventScript_BattleColosseum_4P_PlayerSpot1: @ 0x08247082
 	.2byte 0x0029
 	waitstate
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_082470D3
+	goto_if 0x01, BattleColosseum_EventScript_Cancel4PSeatEntry
 	setvar 0x8005, 0x0001
 	.byte 0x25 @ special 0x0020; no matching SPECIAL_* constant found
 	.2byte 0x0020
@@ -62,7 +62,7 @@ EventScript_BattleColosseum_4P_PlayerSpot2: @ 0x0824709D
 	.2byte 0x0029
 	waitstate
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_082470D3
+	goto_if 0x01, BattleColosseum_EventScript_Cancel4PSeatEntry
 	setvar 0x8005, 0x0002
 	.byte 0x25 @ special 0x0020; no matching SPECIAL_* constant found
 	.2byte 0x0020
@@ -76,14 +76,14 @@ EventScript_BattleColosseum_4P_PlayerSpot3: @ 0x082470B8
 	.2byte 0x0029
 	waitstate
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_082470D3
+	goto_if 0x01, BattleColosseum_EventScript_Cancel4PSeatEntry
 	setvar 0x8005, 0x0003
 	.byte 0x25 @ special 0x0020; no matching SPECIAL_* constant found
 	.2byte 0x0020
 	waitstate
 	end
-	.globl EventScriptData_JP_082470D3
-EventScriptData_JP_082470D3:
+	.globl BattleColosseum_EventScript_Cancel4PSeatEntry
+BattleColosseum_EventScript_Cancel4PSeatEntry:
 	end
 	.globl EventScript_TradeCenter_Chair0
 EventScript_TradeCenter_Chair0: @ 0x082470D4
@@ -119,7 +119,7 @@ EventScript_RecordCenter_Spot0: @ 0x082470FC
 	.2byte 0x001B
 	waitstate
 	compare_var_to_value 0x4001, 0x0000
-	goto_if 0x05, EventScriptData_JP_08247150
+	goto_if 0x05, RecordCorner_EventScript_ShowSentOverItem
 	end
 	.globl EventScript_RecordCenter_Spot1
 EventScript_RecordCenter_Spot1: @ 0x08247111
@@ -129,7 +129,7 @@ EventScript_RecordCenter_Spot1: @ 0x08247111
 	.2byte 0x001B
 	waitstate
 	compare_var_to_value 0x4001, 0x0000
-	goto_if 0x05, EventScriptData_JP_08247150
+	goto_if 0x05, RecordCorner_EventScript_ShowSentOverItem
 	end
 	.globl EventScript_RecordCenter_Spot2
 EventScript_RecordCenter_Spot2: @ 0x08247126
@@ -139,7 +139,7 @@ EventScript_RecordCenter_Spot2: @ 0x08247126
 	.2byte 0x001B
 	waitstate
 	compare_var_to_value 0x4001, 0x0000
-	goto_if 0x05, EventScriptData_JP_08247150
+	goto_if 0x05, RecordCorner_EventScript_ShowSentOverItem
 	end
 	.globl EventScript_RecordCenter_Spot3
 EventScript_RecordCenter_Spot3: @ 0x0824713B
@@ -149,18 +149,18 @@ EventScript_RecordCenter_Spot3: @ 0x0824713B
 	.2byte 0x001B
 	waitstate
 	compare_var_to_value 0x4001, 0x0000
-	goto_if 0x05, EventScriptData_JP_08247150
+	goto_if 0x05, RecordCorner_EventScript_ShowSentOverItem
 	end
-	.globl EventScriptData_JP_08247150
-EventScriptData_JP_08247150:
+	.globl RecordCorner_EventScript_ShowSentOverItem
+RecordCorner_EventScript_ShowSentOverItem:
 	bufferitemname 0x01, 0x4001
 	message RecordCorner_Text_PlayerSentOverOneX
 	waitmessage
 	waitbuttonpress
 	releaseall
 	end
-	.globl EventScriptData_JP_0824715D
-EventScriptData_JP_0824715D: @ 0x0824715D
+	.globl CableClub_EventScript_ShowTrainerCard
+CableClub_EventScript_ShowTrainerCard: @ 0x0824715D
 	@ Decoded event bytecode: exact ROM size 0xF
 	loadword 0x00, CableClub_Text_GotToLookAtTrainerCard
 	callstd 0x04
@@ -169,8 +169,8 @@ EventScriptData_JP_0824715D: @ 0x0824715D
 	.2byte 0x002A
 	waitstate
 	end
-	.globl EventScriptData_JP_0824716C
-EventScriptData_JP_0824716C: @ 0x0824716C
+	.globl CableClub_EventScript_ShowColoredTrainerCard
+CableClub_EventScript_ShowColoredTrainerCard: @ 0x0824716C
 	@ Decoded event bytecode: exact ROM size 0xF
 	loadword 0x00, CableClub_Text_GotToLookAtColoredTrainerCard
 	callstd 0x04
@@ -179,8 +179,8 @@ EventScriptData_JP_0824716C: @ 0x0824716C
 	.2byte 0x002A
 	waitstate
 	end
-	.globl EventScriptData_JP_0824717B
-EventScriptData_JP_0824717B: @ 0x0824717B
+	.globl CableClub_EventScript_AttendantMessages
+CableClub_EventScript_AttendantMessages: @ 0x0824717B
 	@ Decoded event bytecode: exact ROM size 0x53
 	loadword 0x00, CableClub_Text_TooBusyToNotice
 	callstd 0x04
@@ -203,7 +203,7 @@ EventScriptData_JP_0824717B: @ 0x0824717B
 	closemessage
 	end
 	compare_var_to_value 0x4000, 0x0000
-	goto_if 0x05, EventScriptData_JP_082471BF
+	goto_if 0x05, RecordCorner_EventScript_ThanksForComing
 	.byte 0x25 @ special 0x0126; no matching SPECIAL_* constant found
 	.2byte 0x0126
 	message RecordCorner_Text_TakeSeatAndWait
@@ -213,8 +213,8 @@ EventScriptData_JP_0824717B: @ 0x0824717B
 	.2byte 0x0127
 	closemessage
 	end
-	.globl EventScriptData_JP_082471BF
-EventScriptData_JP_082471BF:
+	.globl RecordCorner_EventScript_ThanksForComing
+RecordCorner_EventScript_ThanksForComing:
 	.byte 0x25 @ special 0x0126; no matching SPECIAL_* constant found
 	.2byte 0x0126
 	message RecordCorner_Text_ThanksForComing
@@ -224,26 +224,26 @@ EventScriptData_JP_082471BF:
 	.2byte 0x0127
 	closemessage
 	end
-	.globl EventScriptData_JP_082471CE
-EventScriptData_JP_082471CE: @ 0x082471CE
+	.globl CableClub_EventScript_TerminateLinkPrompt
+CableClub_EventScript_TerminateLinkPrompt: @ 0x082471CE
 	@ Decoded event bytecode: exact ROM size 0x1A
 	loadword 0x00, Text_TerminateLinkConfirmation
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScriptData_JP_082471E8
+	goto_if 0x01, CableClub_EventScript_TerminateLink
 	erasebox 0x00, 0x00, 0x1D, 0x13
 	releaseall
 	end
-	.globl EventScriptData_JP_082471E8
-EventScriptData_JP_082471E8: @ 0x082471E8
+	.globl CableClub_EventScript_TerminateLink
+CableClub_EventScript_TerminateLink: @ 0x082471E8
 	@ Decoded event bytecode: exact ROM size 0xA
 	messageautoscroll Text_TerminateLinkPleaseWait
 	waitmessage
 	.byte 0x25 @ special 0x0005; no matching SPECIAL_* constant found
 	.2byte 0x0005
 	end
-	.globl EventScriptData_JP_082471F2
-EventScriptData_JP_082471F2: @ 0x082471F2
+	.globl CableClub_EventScript_InitWirelessLink
+CableClub_EventScript_InitWirelessLink: @ 0x082471F2
 	@ Embedded ROM bytes: file offset 0x2471F2, size 0x677
 	@ semanticized-mass: resolved embedded ROM pointers
 	@ ANALYSIS: MIXED_EVENT_SCRIPT script=0x8 residual=0x79
@@ -270,11 +270,11 @@ CableClub_EventScript_CheckMysteryEventLink:
 	goto_if 0x01, 0x08247347
 	message CableClub_Text_WelcomeUnionRoomEnter
 	waitmessage
-	goto EventScriptData_JP_0824723B
+	goto CableClub_EventScript_ShowUnionRoomMenu
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x0824723A
 	end
-	.globl EventScriptData_JP_0824723B
-EventScriptData_JP_0824723B:
+	.globl CableClub_EventScript_ShowUnionRoomMenu
+CableClub_EventScript_ShowUnionRoomMenu:
 	multichoice 0x11, 0x06, 0x11, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
@@ -291,8 +291,8 @@ EventScriptData_JP_0824723B:
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_PREFIX addr=0x08247277 size=0x6 source=v41_hidden_entry_bulk
 	@ waitmessage @ 0x08247277
 	waitmessage
-	@ goto EventScriptData_JP_0824723B @ 0x08247278
-	goto EventScriptData_JP_0824723B
+	@ goto CableClub_EventScript_ShowUnionRoomMenu @ 0x08247278
+	goto CableClub_EventScript_ShowUnionRoomMenu
 	.byte 0x02
 	call 0x08247305
 	compare_var_to_value 0x800D, 0x0000
@@ -726,8 +726,8 @@ EventScriptData_JP_0824723B:
 	release
 	waitstate
 	end
-	.globl EventScriptData_JP_08247869
-EventScriptData_JP_08247869: @ 0x08247869
+	.globl CableClub_EventScript_CheckWirelessClub
+CableClub_EventScript_CheckWirelessClub: @ 0x08247869
 	@ Embedded ROM bytes: file offset 0x247869, size 0x317
 	@ semanticized-mass: resolved embedded ROM pointers
 	@ Proven event-script CFG for 0x08247869
@@ -736,7 +736,7 @@ EventScriptData_JP_08247869: @ 0x08247869
 	goto_if 0x00, CableClub_EventScript_WirelessClubAdjustements
 	specialvar_ 0x800D, 0x019C
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_08247893
+	goto_if 0x01, CableClub_EventScript_ShowAdapterNotConnected
 	fadescreen 0x01
 	.byte 0x25 @ special 0x01A0; no matching SPECIAL_* constant
 	.2byte 0x01A0
@@ -746,8 +746,8 @@ EventScriptData_JP_08247869: @ 0x08247869
 	releaseall
 	end
 
-	.globl EventScriptData_JP_08247893
-EventScriptData_JP_08247893: @ 0x08247893
+	.globl CableClub_EventScript_ShowAdapterNotConnected
+CableClub_EventScript_ShowAdapterNotConnected: @ 0x08247893
 	loadword 0x00, CableClub_Text_AdapterNotConnected
 	callstd 0x04
 	releaseall

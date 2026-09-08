@@ -1,31 +1,31 @@
-	.globl EventScriptData_JP_0823CFFB
-EventScriptData_JP_0823CFFB: @ 0x0823CFFB
+	.globl Route110_TrickHouse_EventScript_CheckPuzzleDoor
+Route110_TrickHouse_EventScript_CheckPuzzleDoor: @ 0x0823CFFB
 	@ Embedded ROM bytes: file offset 0x23CFFB, size 0x24A
 	@ semanticized-mass: resolved embedded ROM pointers
 	@ ANALYSIS: CLEAN_CFG_RECOVERY addr=0x0823CFFB size=0x93 commands=31
 	lockall
 	copyvar 0x8000, 0x4044
 	compare_var_to_value 0x8000, 0x0000
-	goto_if 0x01, EventScriptData_JP_0823D05A
+	goto_if 0x01, Route110_TrickHousePuzzle1_EventScript_OpenDoorWithSecretCode
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScriptData_JP_0823D083
+	goto_if 0x01, Route110_TrickHousePuzzle2_EventScript_OpenDoorWithSecretCode
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScriptData_JP_0823D0AC
+	goto_if 0x01, Route110_TrickHousePuzzle3_EventScript_OpenDoorWithSecretCode
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScriptData_JP_0823D0D5
+	goto_if 0x01, Route110_TrickHousePuzzle4_EventScript_OpenDoorWithSecretCode
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScriptData_JP_0823D0FE
+	goto_if 0x01, Route110_TrickHousePuzzle5_EventScript_OpenDoorWithSecretCode
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScriptData_JP_0823D127
+	goto_if 0x01, Route110_TrickHousePuzzle6_EventScript_OpenDoorWithSecretCode
 	compare_var_to_value 0x8000, 0x0006
-	goto_if 0x01, EventScriptData_JP_0823D150
+	goto_if 0x01, Route110_TrickHousePuzzle7_EventScript_OpenDoorWithSecretCode
 	compare_var_to_value 0x8000, 0x0007
-	goto_if 0x01, EventScriptData_JP_0823D179
+	goto_if 0x01, Route110_TrickHousePuzzle8_EventScript_OpenDoorWithSecretCode
 	end
-	.globl EventScriptData_JP_0823D05A
-EventScriptData_JP_0823D05A:
+	.globl Route110_TrickHousePuzzle1_EventScript_OpenDoorWithSecretCode
+Route110_TrickHousePuzzle1_EventScript_OpenDoorWithSecretCode:
 	compare_var_to_value 0x40AB, 0x0000
-	goto_if 0x01, EventScriptData_JP_0823D1A2
+	goto_if 0x01, Route110_TrickHousePuzzle_EventScript_ShowLockedDoorMessage
 	loadword 0x00, Route110_TrickHousePuzzle1_Text_WroteSecretCodeLockOpened
 	callstd 0x04
 	playse 0x0015
@@ -35,10 +35,10 @@ EventScriptData_JP_0823D05A:
 	.2byte 0x008E
 	releaseall
 	end
-	.globl EventScriptData_JP_0823D083
-EventScriptData_JP_0823D083:
+	.globl Route110_TrickHousePuzzle2_EventScript_OpenDoorWithSecretCode
+Route110_TrickHousePuzzle2_EventScript_OpenDoorWithSecretCode:
 	compare_var_to_value 0x40AC, 0x0000
-	goto_if 0x01, EventScriptData_JP_0823D1A2
+	goto_if 0x01, Route110_TrickHousePuzzle_EventScript_ShowLockedDoorMessage
 	loadword 0x00, Route110_TrickHousePuzzle2_Text_WroteSecretCodeLockOpened
 	@ ANALYSIS: CLEAN_CFG_RECOVERY addr=0x0823D094 size=0x9E commands=39
 	callstd 0x04
@@ -49,10 +49,10 @@ EventScriptData_JP_0823D083:
 	.2byte 0x008E
 	releaseall
 	end
-	.globl EventScriptData_JP_0823D0AC
-EventScriptData_JP_0823D0AC:
+	.globl Route110_TrickHousePuzzle3_EventScript_OpenDoorWithSecretCode
+Route110_TrickHousePuzzle3_EventScript_OpenDoorWithSecretCode:
 	compare_var_to_value 0x40AD, 0x0000
-	goto_if 0x01, EventScriptData_JP_0823D1A2
+	goto_if 0x01, Route110_TrickHousePuzzle_EventScript_ShowLockedDoorMessage
 	loadword 0x00, Route110_TrickHousePuzzle3_Text_WroteSecretCodeLockOpened
 	callstd 0x04
 	playse 0x0015
@@ -62,10 +62,10 @@ EventScriptData_JP_0823D0AC:
 	.2byte 0x008E
 	releaseall
 	end
-	.globl EventScriptData_JP_0823D0D5
-EventScriptData_JP_0823D0D5:
+	.globl Route110_TrickHousePuzzle4_EventScript_OpenDoorWithSecretCode
+Route110_TrickHousePuzzle4_EventScript_OpenDoorWithSecretCode:
 	compare_var_to_value 0x40AE, 0x0000
-	goto_if 0x01, EventScriptData_JP_0823D1A2
+	goto_if 0x01, Route110_TrickHousePuzzle_EventScript_ShowLockedDoorMessage
 	loadword 0x00, Route110_TrickHousePuzzle4_Text_WroteSecretCodeLockOpened
 	callstd 0x04
 	playse 0x0015
@@ -75,10 +75,10 @@ EventScriptData_JP_0823D0D5:
 	.2byte 0x008E
 	releaseall
 	end
-	.globl EventScriptData_JP_0823D0FE
-EventScriptData_JP_0823D0FE:
+	.globl Route110_TrickHousePuzzle5_EventScript_OpenDoorWithSecretCode
+Route110_TrickHousePuzzle5_EventScript_OpenDoorWithSecretCode:
 	compare_var_to_value 0x40AF, 0x0000
-	goto_if 0x01, EventScriptData_JP_0823D1A2
+	goto_if 0x01, Route110_TrickHousePuzzle_EventScript_ShowLockedDoorMessage
 	loadword 0x00, Route110_TrickHousePuzzle5_Text_WroteSecretCodeLockOpened
 	callstd 0x04
 	playse 0x0015
@@ -88,10 +88,10 @@ EventScriptData_JP_0823D0FE:
 	.2byte 0x008E
 	releaseall
 	end
-	.globl EventScriptData_JP_0823D127
-EventScriptData_JP_0823D127:
+	.globl Route110_TrickHousePuzzle6_EventScript_OpenDoorWithSecretCode
+Route110_TrickHousePuzzle6_EventScript_OpenDoorWithSecretCode:
 	compare_var_to_value 0x40B0, 0x0000
-	goto_if 0x01, EventScriptData_JP_0823D1A2
+	goto_if 0x01, Route110_TrickHousePuzzle_EventScript_ShowLockedDoorMessage
 	loadword 0x00, Route110_TrickHousePuzzle6_Text_WroteSecretCodeLockOpened
 	@ ANALYSIS: CLEAN_CFG_RECOVERY addr=0x0823D138 size=0x6A commands=27
 	callstd 0x04
@@ -102,10 +102,10 @@ EventScriptData_JP_0823D127:
 	.2byte 0x008E
 	releaseall
 	end
-	.globl EventScriptData_JP_0823D150
-EventScriptData_JP_0823D150:
+	.globl Route110_TrickHousePuzzle7_EventScript_OpenDoorWithSecretCode
+Route110_TrickHousePuzzle7_EventScript_OpenDoorWithSecretCode:
 	compare_var_to_value 0x40B1, 0x0000
-	goto_if 0x01, EventScriptData_JP_0823D1A2
+	goto_if 0x01, Route110_TrickHousePuzzle_EventScript_ShowLockedDoorMessage
 	loadword 0x00, Route110_TrickHousePuzzle7_Text_WroteSecretCodeLockOpened
 	callstd 0x04
 	playse 0x0015
@@ -115,10 +115,10 @@ EventScriptData_JP_0823D150:
 	.2byte 0x008E
 	releaseall
 	end
-	.globl EventScriptData_JP_0823D179
-EventScriptData_JP_0823D179:
+	.globl Route110_TrickHousePuzzle8_EventScript_OpenDoorWithSecretCode
+Route110_TrickHousePuzzle8_EventScript_OpenDoorWithSecretCode:
 	compare_var_to_value 0x40B2, 0x0000
-	goto_if 0x01, EventScriptData_JP_0823D1A2
+	goto_if 0x01, Route110_TrickHousePuzzle_EventScript_ShowLockedDoorMessage
 	loadword 0x00, Route110_TrickHousePuzzle8_Text_WroteSecretCodeLockOpened
 	callstd 0x04
 	playse 0x0015
@@ -135,8 +135,8 @@ EventScriptData_JP_0823D179:
 	releaseall
 	end
 	@ ANALYSIS: PROVEN_EVENT_ENTRY_CROSS_BOUNDARY addr=0x0823D1AC consumers=8
-	.globl EventScriptData_JP_0823D1AC
-EventScriptData_JP_0823D1AC:
+	.globl Route110_TrickHousePuzzle_EventScript_FoundScroll
+Route110_TrickHousePuzzle_EventScript_FoundScroll:
 	loadword 0x00, Route110_TrickHousePuzzle_Text_SecretCodeWrittenOnIt
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_PREFIX addr=0x0823D1B2 size=0x4 source=v41_hidden_entry_bulk
 	@ callstd 0x04 @ 0x0823D1B2
@@ -206,5 +206,5 @@ EventScriptData_JP_0823D1AC:
 
 
 	@ Interior event-script entry labels for already-semantic commands
-	.globl EventScriptData_JP_0823D1A2
-	.set EventScriptData_JP_0823D1A2, EventScriptData_JP_0823CFFB + 0x1A7
+	.globl Route110_TrickHousePuzzle_EventScript_ShowLockedDoorMessage
+	.set Route110_TrickHousePuzzle_EventScript_ShowLockedDoorMessage, Route110_TrickHouse_EventScript_CheckPuzzleDoor + 0x1A7
