@@ -288,12 +288,12 @@ Phase 3 で C・JSON・Porymap 連携を目指します。
 
 | 項目 | 内容 |
 |---|---|
-| 元データ | `event_scripts.s` の `EventScript_JP_081E27F7` incbin ブロック（`0x1e27f7`, `0xaab6`バイト） |
+| 元データ | `event_scripts.s` の `0x081E27F7` incbin ブロック（`0x1e27f7`, `0xaab6`バイト） |
 | 新ファイル | `data/text/maps/littleroot_town.inc` |
 | シンボル | `gText_LittlerootTown_FatMan_*`, `gText_LittlerootTown_Boy_*`, `gText_LittlerootTown_Twin_*` |
 | テキスト参照元 | 現在は repo 内の `data/text/maps/littleroot_town.inc` と `data/event_scripts.s` |
 
-`EventScript_JP_081E27F7` ブロックは以下のように分割済み：
+`0x081E27F7` ブロックは以下のように分割済み：
 
 ```
 .incbin baserom.gba, 0x1e27f7, 0x1d35  ← 手前
@@ -409,7 +409,7 @@ cat cmake/checksums/rom_jp.sha1
 | `gText_LittlerootTown_Boy_BirchSpendsDaysInLab` | `0x1e4560` | `0x81E4560` | 92 |
 | `gText_LittlerootTown_Twin_IfYouGoInGrassPokemonWillJumpOut` | `0x1e45bc` | `0x81E45BC` | 53 |
 
-これらは `EventScript_JP_081E27F7` ブロック（`0x1e27f7`, `0xaab6`バイト）内に連続して配置されている。
+これらは `0x081E27F7` ブロック（`0x1e27f7`, `0xaab6`バイト）内に連続して配置されている。
 
 `data/text/maps/littleroot_town.inc` と `data/event_scripts.s` への分割は **実装済み**。
 

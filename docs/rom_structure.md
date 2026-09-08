@@ -52,14 +52,14 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 | `gStdScripts` | `0x1db7bc` | `0x2c` | `0x81DB7BC` | 不明 | 小ブロック |
 | `PetalburgCity_MapScripts` | `0x1db7e8` | `0x260b` | `0x81DB7E8` | 不明 | 中ブロック |
 | `MauvilleCity_EventScript_RegisterWallyCall` | `0x1dddf3` | `0x4a04` | `0x81DDDF3` | 不明 | 大ブロック |
-| `EventScript_JP_081E27F7` | `0x1e27f7` | `0x1d35` | `0x81E27F7` | 一部 | **テキスト化済み**（ミシロタウンNPC3件） |
+| `0x081E27F7` | `0x1e27f7` | `0x1d35` | `0x81E27F7` | 一部 | **テキスト化済み**（ミシロタウンNPC3件） |
 | テキストインクルード | — | — | — | はい | `data/text/maps/littleroot_town.inc` |
 | `gText_Rom_1E45F1` | `0x1e45f1` | `0x8cbc` | `0x81E45F1` | 不明 | 大ブロック |
 | `gDataBlock_Rom_1ED2AD` | `0x1ed2ad` | `0x2f0f` | `0x81ED2AD` | 不明 | 中ブロック |
 | `LittlerootTown_BrendansHouse_2F_EventScript_PC` | `0x1f01bc` | `0x32` | `0x81F01BC` | 不明 | 小ブロック |
 | `LittlerootTown_BrendansHouse_2F_EventScript_TurnOffPlayerPC` | `0x1f01ee` | `0xbb1` | `0x81F01EE` | 不明 | 中ブロック |
-| `EventScript_JP_081F0D9F` | `0x1f0d9f` | `0x3c` | `0x81F0D9F` | 不明 | 小ブロック |
-| `EventScript_JP_081F0DDB` | `0x1f0ddb` | `0xc96` | `0x81F0DDB` | 不明 | 中ブロック |
+| `LittlerootTown_MaysHouse_2F_EventScript_PC` | `0x1f0d9f` | `0x3c` | `0x81F0D9F` | 不明 | 小ブロック |
+| `LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC` | `0x1f0ddb` | `0xc96` | `0x81F0DDB` | 不明 | 中ブロック |
 | `LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall` | `0x1f1a71` | `0xc` | `0x81F1A71` | いいえ | 小ブロック（ヘッダ） |
 | テキストインクルード | — | — | — | はい | `data/text/maps/birch_lab.inc`（25件） |
 | `gText_BirchLab_LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational` | `0x1f217c` | `0x20894` | `0x81F217C` | 不明 | ⭐最大ブロック（133.3KB） |
@@ -77,13 +77,13 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 | `EventScriptData_JP_0821D57B` | `0x21d57b` | `0x94c` | `0x821D57B` | 不明 | 中ブロック |
 | `EventScriptData_JP_0821DEC7` | `0x21dec7` | `0x45b7` | `0x821DEC7` | 不明 | 大ブロック（17.8KB） |
 | `gText_Rom_22247E` | `0x22247e` | `0x61b` | `0x822247E` | 不明 | 中ブロック |
-| `EventScript_JP_08222A99` | `0x222a99` | `0x42ba` | `0x8222A99` | 不明 | 大ブロック（17.1KB） |
+| `BattleFrontier_OutsideEast_EventScript_WaterSudowoodo` | `0x222a99` | `0x42ba` | `0x8222A99` | 不明 | 大ブロック（17.1KB） |
 | `gText_Rom_226D53` | `0x226d53` | `0xe` | `0x8226D53` | 不明 | 小ブロック |
 | `gText_Rom_226D61` | `0x226d61` | `0x6950` | `0x8226D61` | 不明 | 大ブロック（26.9KB） |
-| `EventScript_JP_0822D6B1` | `0x22d6b1` | `0x67` | `0x822D6B1` | 不明 | 小ブロック |
-| `EventScript_JP_0822D718` | `0x22d718` | `0x1b` | `0x822D718` | 不明 | 小ブロック |
-| `EventScript_JP_0822D733` | `0x22d733` | `0x1e` | `0x822D733` | 不明 | 小ブロック |
-| `EventScript_JP_0822D751` | `0x22d751` | `0x11` | `0x822D751` | 不明 | 小ブロック |
+| `BattlePyramid_WarpToNextFloor` | `0x22d6b1` | `0x67` | `0x822D6B1` | 不明 | 小ブロック |
+| `BattlePyramid_TrainerBattle` | `0x22d718` | `0x1b` | `0x822D718` | 不明 | 小ブロック |
+| `BattlePyramid_FindItemBall` | `0x22d733` | `0x1e` | `0x822D733` | 不明 | 小ブロック |
+| `BattlePyramid_Retire` | `0x22d751` | `0x11` | `0x822D751` | 不明 | 小ブロック |
 | `gText_BattlePyramidConfirmRest` | `0x22d762` | `0x2d` | `0x822D762` | 不明 | 小ブロック |
 | `gText_BattlePyramidConfirmRetire` | `0x22d78f` | `0xde1a` | `0x822D78F` | 不明 | 大ブロック（56.9KB） |
 | `EventScriptData_JP_0823B5A9` | `0x23b5a9` | `0x1a52` | `0x823B5A9` | 不明 | 中ブロック |
@@ -92,7 +92,7 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 | `EventScriptData_JP_0824C47B` | `0x24c47b` | `0xa197` | `0x824C47B` | 不明 | 大ブロック（41.4KB） |
 | `EventScript_UseCut` ~ | `0x256612` | 中ブロック群 | — | 不明 | 中ブロック群 |
 | `gText_Rom_25941F` | `0x25941f` | `0x8f74` | `0x825941F` | 不明 | 大ブロック（36.7KB） |
-| `EventScript_JP_0826240A` | `0x26240a` | `0x8e9` | `0x826240A` | 不明 | 中ブロック |
+| `EventScript_PokeBlockFeeder` | `0x26240a` | `0x8e9` | `0x826240A` | 不明 | 中ブロック |
 | `gBirchDexRatingText_OnANationwideBasis` | `0x26316a` | `0x11d5` | `0x826316A` | 不明 | 中ブロック |
 | `EventScriptData_JP_08264358` | `0x264358` | `0x12957` | `0x8264358` | 不明 | 大ブロック（76.3KB） |
 | `EventScript_TrainerHillTimer` ~ | `0x276caf` | オダマキOP周辺 | — | 一部 | オダマキ博士のオープニング |
@@ -111,9 +111,9 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 
 | 項目 | 値 |
 |---|---|
-| 元のブロック | `EventScript_JP_081E27F7`（0x1e27f7, 0xaab6） |
+| 元のブロック | `0x081E27F7`（0x1e27f7, 0xaab6） |
 | ROMオフセット範囲 | `0x1e452c` ~ `0x1e45f1` |
-| 分割後の前半 | `EventScript_JP_081E27F7`: `0x1e27f7` 〜 `0x1e452c`（`0x1d35`バイト） |
+| 分割後の前半 | `0x081E27F7`: `0x1e27f7` 〜 `0x1e452c`（`0x1d35`バイト） |
 | テキスト | `data/text/maps/littleroot_town.inc`（3件、`0x34+0x5c+0x35`バイト） |
 | 分割後の後半 | `gText_Rom_1E45F1`: `0x1e45f1` 〜 `0x1ed2ad`（`0x8cbc`バイト） |
 
