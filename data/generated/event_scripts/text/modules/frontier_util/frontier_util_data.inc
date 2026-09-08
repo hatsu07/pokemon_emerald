@@ -55,7 +55,6 @@ gText_Rom_276E16: @ 0x08276E16
 	.space 0x5 - (. - gText_Rom_276E16)
 	.endif
 	@ analyzed canonical ROM range 0x08276E1B-0x08276F57
-EventScript_08276E1B: @ 0x08276E1B
 	lock
 	checkplayergender
 	turnvobject 0xAB, 0xFF
