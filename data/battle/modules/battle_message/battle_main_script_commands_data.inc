@@ -1,6 +1,8 @@
 	@ src/battle_message.c:456 battle_message_line_456
 	.globl gText_Rom_5AB336
 gText_Rom_5AB336: @ 0x085AB336
+	.globl gBattleStringJP_PKMNSITEMRESTOREDHEALTH
+	.set gBattleStringJP_PKMNSITEMRESTOREDHEALTH, gText_Rom_5AB336 @ STRINGID STRINGID_PKMNSITEMRESTOREDHEALTH; non-emitting semantic alias
 	.string "{B_SCR_NAME_WITH_PREFIX}は {B_LAST_ITEM}で\nたいりょくを かいふくした!{EOS}"
 	.if (. - gText_Rom_5AB336) > 0x17
 	.error "gText_Rom_5AB336 may not grow beyond its original slot"
@@ -16,6 +18,8 @@ gText_Rom_5AB336: @ 0x085AB336
 	.byte 0x45, 0x0C, 0x10, 0xAB, 0xFF
 	.globl gText_Rom_5AB382
 gText_Rom_5AB382: @ 0x085AB382
+	.globl gBattleStringJP_PKMNSITEMRESTOREDHPALITTLE
+	.set gBattleStringJP_PKMNSITEMRESTOREDHPALITTLE, gText_Rom_5AB382 @ STRINGID STRINGID_PKMNSITEMRESTOREDHPALITTLE; non-emitting semantic alias
 	.string "{B_SCR_NAME_WITH_PREFIX}は {B_LAST_ITEM}で\nすこし かいふく{EOS}"
 	.if (. - gText_Rom_5AB382) != 0x11
 	.error "gText_Rom_5AB382 must retain its original byte length"
@@ -24,6 +28,8 @@ gText_Rom_5AB382: @ 0x085AB382
 	@ src/battle_message.c:460 battle_message_line_460
 	.globl gText_Rom_5AB393
 gText_Rom_5AB393: @ 0x085AB393
+	.globl gBattleStringJP_ITEMALLOWSONLYYMOVE
+	.set gBattleStringJP_ITEMALLOWSONLYYMOVE, gText_Rom_5AB393 @ STRINGID STRINGID_ITEMALLOWSONLYYMOVE; non-emitting semantic alias
 	.string "{B_LAST_ITEM}の こうかで\n{B_CURRENT_MOVE}しか だすことができない!\p{EOS}"
 	.if (. - gText_Rom_5AB393) > 0x1a
 	.error "gText_Rom_5AB393 may not grow beyond its original slot"
@@ -35,6 +41,8 @@ gText_Rom_5AB393: @ 0x085AB393
 	@ src/battle_message.c:461 battle_message_line_461
 	.globl gText_Rom_5AB3AD
 gText_Rom_5AB3AD: @ 0x085AB3AD
+	.globl gBattleStringJP_PKMNHUNGONWITHX
+	.set gBattleStringJP_PKMNHUNGONWITHX, gText_Rom_5AB3AD @ STRINGID STRINGID_PKMNHUNGONWITHX; non-emitting semantic alias
 	.string "{B_DEF_NAME_WITH_PREFIX}は {B_LAST_ITEM}で\nもちこたえた!{EOS}"
 	.if (. - gText_Rom_5AB3AD) > 0x10
 	.error "gText_Rom_5AB3AD may not grow beyond its original slot"
@@ -367,13 +375,13 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gBattleStringJP_PKMNSITEMWOKEIT @ +0x46C
 	.4byte gBattleStringJP_PKMNSITEMSNAPPEDOUT @ +0x470
 	.4byte gText_Rom_5AB2F2 + 0x14 @ +0x474
-	.4byte gText_Rom_5AB336 @ +0x478
+	.4byte gBattleStringJP_PKMNSITEMRESTOREDHEALTH @ +0x478
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8
 	.4byte gText_Rom_5AB336 + 0x17
 	.4byte gText_Rom_5AB336 + 0x33
-	.4byte gText_Rom_5AB382 @ +0x484
-	.4byte gText_Rom_5AB393 @ +0x488
-	.4byte gText_Rom_5AB3AD @ +0x48C
+	.4byte gBattleStringJP_PKMNSITEMRESTOREDHPALITTLE @ +0x484
+	.4byte gBattleStringJP_ITEMALLOWSONLYYMOVE @ +0x488
+	.4byte gBattleStringJP_PKMNHUNGONWITHX @ +0x48C
 	.4byte gBattleMainData_085AB3BD @ +0x490
 	@ ANALYSIS: POINTER_TABLE entries=7 size=0x1C
 	.4byte gText_Rom_5AA6D9 + 0x14
