@@ -1,0 +1,119 @@
+/* Consolidated Mystery Gift client C source. Each block is compiled separately by cmake/agbcc_modules.cmake. */
+
+#if defined(MYSTERY_GIFT_CLIENT_INC_FLAG)
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+#define MEVENT_CLIENT (*(u8 **)0x02022934)
+
+void mevent_client_inc_flag(void)
+{
+    (*(u32 *)(MEVENT_CLIENT + 0x0C))++;
+}
+#endif /* MYSTERY_GIFT_CLIENT_INC_FLAG */
+
+#if defined(MYSTERY_GIFT_CLIENT_GET_BUFFER)
+typedef unsigned char u8;
+
+#define MEVENT_CLIENT (*(u8 **)0x02022934)
+
+void *mevent_client_get_buffer(void)
+{
+    return *(void **)(MEVENT_CLIENT + 0x20);
+}
+#endif /* MYSTERY_GIFT_CLIENT_GET_BUFFER */
+
+#if defined(MYSTERY_GIFT_CLIENT_SET_PARAM)
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+#define MEVENT_CLIENT (*(u8 **)0x02022934)
+
+void mevent_client_set_param(u32 value)
+{
+    *(u32 *)(MEVENT_CLIENT + 0x04) = value;
+}
+#endif /* MYSTERY_GIFT_CLIENT_SET_PARAM */
+
+#if defined(MYSTERY_GIFT_CLIENT_SEND_WORD)
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+extern void CpuSet(const void *src, void *dst, u32 control);
+extern void mevent_srv_sub_init_send(void *sub, u32 command, void *src, u32 size);
+
+void mevent_client_send_word(u8 *client, u32 command, u32 value)
+{
+    u32 zero = 0;
+
+    CpuSet(&zero, *(void **)(client + 0x14), 0x05000100);
+    **(u32 **)(client + 0x14) = value;
+    mevent_srv_sub_init_send(client + 0x24, command, *(void **)(client + 0x14), 4);
+}
+#endif /* MYSTERY_GIFT_CLIENT_SEND_WORD */
+
+#if defined(MYSTERY_GIFT_CLIENT_MAINSEQ_0)
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+u32 mainseq_0(u8 *client)
+{
+    memcpy(*(void **)(client + 0x1C), (const void *)0x082C4B6C, 0x400);
+    *(u32 *)(client + 0x10) = 0;
+    *(u32 *)(client + 0x08) = 4;
+    *(u32 *)(client + 0x0C) = 0;
+    return 0;
+}
+#endif /* MYSTERY_GIFT_CLIENT_MAINSEQ_0 */
+
+#if defined(MYSTERY_GIFT_CLIENT_MAINSEQ_1)
+typedef unsigned int u32;
+
+u32 mainseq_1(void *client)
+{
+    return 6;
+}
+#endif /* MYSTERY_GIFT_CLIENT_MAINSEQ_1 */
+
+#if defined(MYSTERY_GIFT_CLIENT_MAINSEQ_5)
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+u32 mainseq_5(u8 *client)
+{
+    if (*(u32 *)(client + 0x0C) != 0)
+    {
+        *(u32 *)(client + 0x08) = 4;
+        *(u32 *)(client + 0x0C) = 0;
+    }
+    return 1;
+}
+#endif /* MYSTERY_GIFT_CLIENT_MAINSEQ_5 */
+
+#if defined(MYSTERY_GIFT_CLIENT_MAINSEQ_6)
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+extern void InitMysteryEventScriptContext(void *script);
+extern u32 RunMysteryEventScriptContextCommand(void *ctx);
+
+u32 mainseq_6(u8 *client)
+{
+    switch (*(u32 *)(client + 0x0C))
+    {
+    case 0:
+        InitMysteryEventScriptContext(*(void **)(client + 0x18));
+        (*(u32 *)(client + 0x0C))++;
+        break;
+    case 1:
+        if (RunMysteryEventScriptContextCommand(client + 4) == 0)
+        {
+            *(u32 *)(client + 0x08) = 4;
+            *(u32 *)(client + 0x0C) = 0;
+        }
+        break;
+    }
+
+    return 1;
+}
+#endif /* MYSTERY_GIFT_CLIENT_MAINSEQ_6 */
