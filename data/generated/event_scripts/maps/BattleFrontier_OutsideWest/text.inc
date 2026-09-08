@@ -1,46 +1,46 @@
-	@ field-script:0x21ECA4 FieldScriptText_21EEB7
-	.globl FieldScriptText_21EEB7
-FieldScriptText_21EEB7: @ 0x0821EEB7
+	@ field-script:0x21ECA4 BattleFrontier_OutsideWest_Text_BattleDomeSign
+	.globl BattleFrontier_OutsideWest_Text_BattleDomeSign
+BattleFrontier_OutsideWest_Text_BattleDomeSign: @ 0x0821EEB7
 	.string "ここは　バトルドーム！\nめざせ！　むてきの　スーパースター！"
 	.byte EOS
-	.if (. - FieldScriptText_21EEB7) > 0x1f
-	.error "FieldScriptText_21EEB7 may not grow beyond its original slot"
+	.if (. - BattleFrontier_OutsideWest_Text_BattleDomeSign) > 0x1f
+	.error "BattleFrontier_OutsideWest_Text_BattleDomeSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21EEB7) < 0x1f
-	.space 0x1f - (. - FieldScriptText_21EEB7)
+	.if (. - BattleFrontier_OutsideWest_Text_BattleDomeSign) < 0x1f
+	.space 0x1f - (. - BattleFrontier_OutsideWest_Text_BattleDomeSign)
 	.endif
-	@ field-script:0x21ECAD FieldScriptText_21EED6
-	.globl FieldScriptText_21EED6
-FieldScriptText_21EED6: @ 0x0821EED6
+	@ field-script:0x21ECAD BattleFrontier_OutsideWest_Text_BattleFactorySign
+	.globl BattleFrontier_OutsideWest_Text_BattleFactorySign
+BattleFrontier_OutsideWest_Text_BattleFactorySign: @ 0x0821EED6
 	.string "ここは　バトルファクトリー！\nさがせ！　さいきょう　ポケモン！"
 	.byte EOS
-	.if (. - FieldScriptText_21EED6) > 0x20
-	.error "FieldScriptText_21EED6 may not grow beyond its original slot"
+	.if (. - BattleFrontier_OutsideWest_Text_BattleFactorySign) > 0x20
+	.error "BattleFrontier_OutsideWest_Text_BattleFactorySign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21EED6) < 0x20
-	.space 0x20 - (. - FieldScriptText_21EED6)
+	.if (. - BattleFrontier_OutsideWest_Text_BattleFactorySign) < 0x20
+	.space 0x20 - (. - BattleFrontier_OutsideWest_Text_BattleFactorySign)
 	.endif
-	@ field-script:0x21ECB6 FieldScriptText_21EEF6
-	.globl FieldScriptText_21EEF6
-FieldScriptText_21EEF6: @ 0x0821EEF6
+	@ field-script:0x21ECB6 BattleFrontier_OutsideWest_Text_BattlePikeSign
+	.globl BattleFrontier_OutsideWest_Text_BattlePikeSign
+BattleFrontier_OutsideWest_Text_BattlePikeSign: @ 0x0821EEF6
 	.string "ここは　バトルチューブ！\nえらべ！　3つの　みち！"
 	.byte EOS
-	.if (. - FieldScriptText_21EEF6) > 0x1a
-	.error "FieldScriptText_21EEF6 may not grow beyond its original slot"
+	.if (. - BattleFrontier_OutsideWest_Text_BattlePikeSign) > 0x1a
+	.error "BattleFrontier_OutsideWest_Text_BattlePikeSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21EEF6) < 0x1a
-	.space 0x1a - (. - FieldScriptText_21EEF6)
+	.if (. - BattleFrontier_OutsideWest_Text_BattlePikeSign) < 0x1a
+	.space 0x1a - (. - BattleFrontier_OutsideWest_Text_BattlePikeSign)
 	.endif
-	@ field-script:0x21ECBF FieldScriptText_21EF10
-	.globl FieldScriptText_21EF10
-FieldScriptText_21EF10: @ 0x0821EF10
+	@ field-script:0x21ECBF BattleFrontier_OutsideWest_Text_ThisIsBattleTower
+	.globl BattleFrontier_OutsideWest_Text_ThisIsBattleTower
+BattleFrontier_OutsideWest_Text_ThisIsBattleTower: @ 0x0821EF10
 	.string "ここは　バトルタワー　さ！\pトレーナーは　きたえあげた　ポケモンで\nひたすら　かちぬいて　いくのさ！"
 	.byte EOS
-	.if (. - FieldScriptText_21EF10) > 0x33
-	.error "FieldScriptText_21EF10 may not grow beyond its original slot"
+	.if (. - BattleFrontier_OutsideWest_Text_ThisIsBattleTower) > 0x33
+	.error "BattleFrontier_OutsideWest_Text_ThisIsBattleTower may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21EF10) < 0x33
-	.space 0x33 - (. - FieldScriptText_21EF10)
+	.if (. - BattleFrontier_OutsideWest_Text_ThisIsBattleTower) < 0x33
+	.space 0x33 - (. - BattleFrontier_OutsideWest_Text_ThisIsBattleTower)
 	.endif
 	@ data/maps/BattleFrontier_OutsideWest/scripts.inc:318 BattleFrontier_OutsideWest_Text_MayISeeYourTicket (+1 aliases)
 	.globl BattleFrontier_OutsideWest_Text_MayISeeYourTicket

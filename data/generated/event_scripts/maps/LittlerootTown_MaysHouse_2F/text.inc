@@ -2555,7 +2555,7 @@ FallarborTown_BattleTentLobby_EventScript_LostChallenge: @ 0x081F52B2
 	end
 FallarborTown_BattleTentLobby_EventScript_ResumeChallenge: @ 0x081F52EC
 	lockall
-	message FieldScriptText_274EED
+	message FallarborTown_BattleTentLobby_Text_LookingForwardToArrival
 	waitmessage
 	setvar 0x8004, 0x0003
 	setvar 0x8005, 0x0001
@@ -2689,7 +2689,7 @@ FallarborTown_BattleTentLobby_EventScript_NotEnoughValidMons: @ 0x081F5495
 	compare_var_to_value 0x8000, 0x0001
 	goto_if 0x01, FallarborTown_BattleTentLobby_EventScript_NotEnoughValidMonsLvOpen
 FallarborTown_BattleTentLobby_EventScript_NotEnoughValidMonsLv50: @ 0x081F54B0
-	loadword 0x00, FieldScriptText_274C84
+	loadword 0x00, FallarborTown_BattleTentLobby_Text_NotEnoughValidMonsLv50
 	callstd 0x04
 	goto FallarborTown_BattleTentLobby_EventScript_EndCancelChallenge
 FallarborTown_BattleTentLobby_EventScript_NotEnoughValidMonsLvOpen: @ 0x081F54BD
@@ -3679,7 +3679,7 @@ VerdanturfTown_BattleTentLobby_EventScript_LostChallenge: @ 0x081F6492
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
-	message FieldScriptText_27527B
+	message VerdanturfTown_BattleTentLobby_Text_ResultsWillBeRecorded
 	waitmessage
 	setvar 0x8004, 0x0002
 	setvar 0x8005, 0x0001
@@ -7041,7 +7041,7 @@ SlateportCity_BattleTentLobby_EventScript_WonChallenge: @ 0x081FB0BA
 SlateportCity_BattleTentLobby_EventScript_GivePrize: @ 0x081FB0EC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_2755EC
+	loadword 0x00, SlateportCity_BattleTentLobby_Text_AwardYouThisPrize
 	callstd 0x04
 	setvar 0x8004, 0x0005
 	@ event command: special
@@ -7089,7 +7089,7 @@ SlateportCity_BattleTentLobby_EventScript_EndGivePrize: @ 0x081FB164
 	end
 SlateportCity_BattleTentLobby_EventScript_ResumeChallenge: @ 0x081FB174
 	lockall
-	message FieldScriptText_275634
+	message SlateportCity_BattleTentLobby_Text_BeenWaitingForYou
 	waitmessage
 	setvar 0x8004, 0x0003
 	setvar 0x8005, 0x0001

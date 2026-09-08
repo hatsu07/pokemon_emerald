@@ -9,60 +9,60 @@ BattleFrontier_ScottsHouse_Text_WelcomeToBattleFrontier: @ 0x082389B5
 	.if (. - BattleFrontier_ScottsHouse_Text_WelcomeToBattleFrontier) < 0x76
 	.space 0x76 - (. - BattleFrontier_ScottsHouse_Text_WelcomeToBattleFrontier)
 	.endif
-	@ field-script:0x2388F3 FieldScriptText_238A2B
-	.globl FieldScriptText_238A2B
-FieldScriptText_238A2B: @ 0x08238A2B
+	@ field-script:0x2388F3 BattleFrontier_ScottsHouse_Text_HowMuchEffortItTookToMakeReal
+	.globl BattleFrontier_ScottsHouse_Text_HowMuchEffortItTookToMakeReal
+BattleFrontier_ScottsHouse_Text_HowMuchEffortItTookToMakeReal: @ 0x08238A2B
 	.string "おもえば　ながい　みちのりだった……\nつよい　トレーナーを　もとめて\lただひとり　たびだち……\lここまで　くるのに　どれだけの\lどりょくと　じかんが　ひつようだったか……"
 	.byte EOS
-	.if (. - FieldScriptText_238A2B) > 0x56
-	.error "FieldScriptText_238A2B may not grow beyond its original slot"
+	.if (. - BattleFrontier_ScottsHouse_Text_HowMuchEffortItTookToMakeReal) > 0x56
+	.error "BattleFrontier_ScottsHouse_Text_HowMuchEffortItTookToMakeReal may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_238A2B) < 0x56
-	.space 0x56 - (. - FieldScriptText_238A2B)
+	.if (. - BattleFrontier_ScottsHouse_Text_HowMuchEffortItTookToMakeReal) < 0x56
+	.space 0x56 - (. - BattleFrontier_ScottsHouse_Text_HowMuchEffortItTookToMakeReal)
 	.endif
-	@ field-script:0x238905 FieldScriptText_238A81
-	.globl FieldScriptText_238A81
-FieldScriptText_238A81: @ 0x08238A81
+	@ field-script:0x238905 BattleFrontier_ScottsHouse_Text_HaveThisAsMementoOfOurPathsCrossing
+	.globl BattleFrontier_ScottsHouse_Text_HaveThisAsMementoOfOurPathsCrossing
+BattleFrontier_ScottsHouse_Text_HaveThisAsMementoOfOurPathsCrossing: @ 0x08238A81
 	.string "いや　こんな　むかしばなしを\nしていても　はじまらないな！\pとにかく　こころ　ゆくまで\nポケモンしょうぶを　たのしんで　くれ！\pこれは　わたしと　{0xFD}{0x01}{0xFD}{0x05}が\nなんども　たびさきで　であった\lきねんだよ！"
 	.byte EOS
-	.if (. - FieldScriptText_238A81) > 0x66
-	.error "FieldScriptText_238A81 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ScottsHouse_Text_HaveThisAsMementoOfOurPathsCrossing) > 0x66
+	.error "BattleFrontier_ScottsHouse_Text_HaveThisAsMementoOfOurPathsCrossing may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_238A81) < 0x66
-	.space 0x66 - (. - FieldScriptText_238A81)
+	.if (. - BattleFrontier_ScottsHouse_Text_HaveThisAsMementoOfOurPathsCrossing) < 0x66
+	.space 0x66 - (. - BattleFrontier_ScottsHouse_Text_HaveThisAsMementoOfOurPathsCrossing)
 	.endif
-	@ field-script:0x238973 FieldScriptText_238AE7
-	.globl FieldScriptText_238AE7
-FieldScriptText_238AE7: @ 0x08238AE7
+	@ field-script:0x238973 BattleFrontier_ScottsHouse_Text_ObtainedXBattlePoints
+	.globl BattleFrontier_ScottsHouse_Text_ObtainedXBattlePoints
+BattleFrontier_ScottsHouse_Text_ObtainedXBattlePoints: @ 0x08238AE7
 	.string "{0xFD}{0x01}は　バトルポイントを\n{0xFD}{0x02}　BP　もらった！"
 	.byte EOS
-	.if (. - FieldScriptText_238AE7) > 0x19
-	.error "FieldScriptText_238AE7 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ScottsHouse_Text_ObtainedXBattlePoints) > 0x19
+	.error "BattleFrontier_ScottsHouse_Text_ObtainedXBattlePoints may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_238AE7) < 0x19
-	.space 0x19 - (. - FieldScriptText_238AE7)
+	.if (. - BattleFrontier_ScottsHouse_Text_ObtainedXBattlePoints) < 0x19
+	.space 0x19 - (. - BattleFrontier_ScottsHouse_Text_ObtainedXBattlePoints)
 	.endif
-	@ field-script:0x23897B FieldScriptText_238B00
-	.globl FieldScriptText_238B00
-FieldScriptText_238B00: @ 0x08238B00
+	@ field-script:0x23897B BattleFrontier_ScottsHouse_Text_ExplainBattlePoints
+	.globl BattleFrontier_ScottsHouse_Text_ExplainBattlePoints
+BattleFrontier_ScottsHouse_Text_ExplainBattlePoints: @ 0x08238B00
 	.string "エニシダ『バトルポイントは\nフロンティアパスで　みられるからね！\lポイントは　この　フロンティアで\lかつやく　すれば　するほど\lたまっていく　ものなんだ！\pほしい　ものと　ひきかえたり\nすきなように　かつようして　くれ！"
 	.byte EOS
-	.if (. - FieldScriptText_238B00) > 0x6f
-	.error "FieldScriptText_238B00 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ScottsHouse_Text_ExplainBattlePoints) > 0x6f
+	.error "BattleFrontier_ScottsHouse_Text_ExplainBattlePoints may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_238B00) < 0x6f
-	.space 0x6f - (. - FieldScriptText_238B00)
+	.if (. - BattleFrontier_ScottsHouse_Text_ExplainBattlePoints) < 0x6f
+	.space 0x6f - (. - BattleFrontier_ScottsHouse_Text_ExplainBattlePoints)
 	.endif
-	@ field-script:0x2388B1 FieldScriptText_238B6F
-	.globl FieldScriptText_238B6F
-FieldScriptText_238B6F: @ 0x08238B6F
+	@ field-script:0x2388B1 BattleFrontier_ScottsHouse_Text_ExpectingGreatThings
+	.globl BattleFrontier_ScottsHouse_Text_ExpectingGreatThings
+BattleFrontier_ScottsHouse_Text_ExpectingGreatThings: @ 0x08238B6F
 	.string "きみの　かつやく\nおおいに　きたい　しているからね！"
 	.byte EOS
-	.if (. - FieldScriptText_238B6F) > 0x1b
-	.error "FieldScriptText_238B6F may not grow beyond its original slot"
+	.if (. - BattleFrontier_ScottsHouse_Text_ExpectingGreatThings) > 0x1b
+	.error "BattleFrontier_ScottsHouse_Text_ExpectingGreatThings may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_238B6F) < 0x1b
-	.space 0x1b - (. - FieldScriptText_238B6F)
+	.if (. - BattleFrontier_ScottsHouse_Text_ExpectingGreatThings) < 0x1b
+	.space 0x1b - (. - BattleFrontier_ScottsHouse_Text_ExpectingGreatThings)
 	.endif
 	@ data/maps/BattleFrontier_ScottsHouse/scripts.inc:248 BattleFrontier_ScottsHouse_Text_WhyIGoSeekingTrainers
 	.globl BattleFrontier_ScottsHouse_Text_WhyIGoSeekingTrainers

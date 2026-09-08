@@ -913,7 +913,7 @@ EventScriptData_JP_08242D78:
 	.globl EventScriptData_JP_08242D9E
 EventScriptData_JP_08242D9E:
 	bufferitemname 0x00, 0x8004
-	message FieldScriptText_243DB3
+	message gText_PlayerFoundOneTMHM
 	goto EventScriptData_JP_08242DB8
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x08242DAC
 	end
@@ -1634,7 +1634,7 @@ Movement_0824344A:
 	return
 	bufferitemname 0x00, 0x8004
 	playfanfare 0x0174
-	message FieldScriptText_243D82
+	message gText_PlayerHandedOverTheItem
 	waitmessage
 	waitfanfare
 	takeitem 0x8004, 0x0001

@@ -1083,27 +1083,27 @@ BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyForNextOpponentSet: @
 	compare_var_to_value 0x8000, 0x0006
 	goto_if 0x01, BattleFacilityProgress_EventScript_ShowReadyFor7thOpponentAndReturn
 BattleFacilityProgress_EventScript_ShowReadyFor2ndOpponentAndReturn: @ 0x08226A0A
-	message FieldScriptText_226BFD
+	message BattleFacilityProgress_Text_ReadyFor2ndOpponent
 	waitmessage
 	return
 BattleFacilityProgress_EventScript_ShowReadyFor3rdOpponentAndReturn: @ 0x08226A11
-	message FieldScriptText_226C1A
+	message BattleFacilityProgress_Text_ReadyFor3rdOpponent
 	waitmessage
 	return
 BattleFacilityProgress_EventScript_ShowReadyFor4thOpponentAndReturn: @ 0x08226A18
-	message FieldScriptText_226C37
+	message BattleFacilityProgress_Text_ReadyFor4thOpponent
 	waitmessage
 	return
 BattleFacilityProgress_EventScript_ShowReadyFor5thOpponentAndReturn: @ 0x08226A1F
-	message FieldScriptText_226C54
+	message BattleFacilityProgress_Text_ReadyFor5thOpponent
 	waitmessage
 	return
 BattleFacilityProgress_EventScript_ShowReadyFor6thOpponentAndReturn: @ 0x08226A26
-	message FieldScriptText_226C71
+	message BattleFacilityProgress_Text_ReadyFor6thOpponent
 	waitmessage
 	return
 BattleFacilityProgress_EventScript_ShowReadyFor7thOpponentAndReturn: @ 0x08226A2D
-	message FieldScriptText_226C8E
+	message BattleFacilityProgress_Text_ReadyFor7thOpponent
 	waitmessage
 	return
 BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyForNextOpponentSetLink: @ 0x08226A34
@@ -1124,42 +1124,42 @@ BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyForNextOpponentSetLin
 BattleFacilityProgress_EventScript_ShowReadyFor2ndOpponentAndContinue: @ 0x08226A80
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	message FieldScriptText_226BFD
+	message BattleFacilityProgress_Text_ReadyFor2ndOpponent
 	waitmessage
 	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsLink
 	.byte 0x02
 BattleFacilityProgress_EventScript_ShowReadyFor3rdOpponentAndContinue: @ 0x08226A8C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	message FieldScriptText_226C1A
+	message BattleFacilityProgress_Text_ReadyFor3rdOpponent
 	waitmessage
 	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsLink
 	.byte 0x02
 BattleFacilityProgress_EventScript_ShowReadyFor4thOpponentAndContinue: @ 0x08226A98
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	message FieldScriptText_226C37
+	message BattleFacilityProgress_Text_ReadyFor4thOpponent
 	waitmessage
 	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsLink
 	.byte 0x02
 BattleFacilityProgress_EventScript_ShowReadyFor5thOpponentAndContinue: @ 0x08226AA4
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	message FieldScriptText_226C54
+	message BattleFacilityProgress_Text_ReadyFor5thOpponent
 	waitmessage
 	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsLink
 	.byte 0x02
 BattleFacilityProgress_EventScript_ShowReadyFor6thOpponentAndContinue: @ 0x08226AB0
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	message FieldScriptText_226C71
+	message BattleFacilityProgress_Text_ReadyFor6thOpponent
 	waitmessage
 	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsLink
 	.byte 0x02
 BattleFacilityProgress_EventScript_ShowReadyFor7thOpponentAndContinue: @ 0x08226ABC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	message FieldScriptText_226C8E
+	message BattleFacilityProgress_Text_ReadyFor7thOpponent
 	waitmessage
 	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsLink
 	.byte 0x02

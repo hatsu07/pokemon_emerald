@@ -170,7 +170,7 @@ BattleFrontier_OutsideWest_EventScript_BattleFactorySign: @ 0x0821ECAB
 	.globl BattleFrontier_OutsideWest_EventScript_BattlePikeSign
 BattleFrontier_OutsideWest_EventScript_BattlePikeSign: @ 0x0821ECB4
 	.byte 0x0F, 0x00
-	.4byte FieldScriptText_21EEF6 @ ROM pointer 0x0821EEF6
+	.4byte BattleFrontier_OutsideWest_Text_BattlePikeSign @ ROM pointer 0x0821EEF6
 	.byte 0x09, 0x03, 0x02, 0x0F, 0x00, 0x10, 0xEF, 0x21, 0x08, 0x09, 0x02, 0x02, 0x0F, 0x00, 0x46, 0xF0
 	.byte 0x21, 0x08, 0x09, 0x02, 0x02
 	.globl BattleFrontier_OutsideWest_EventScript_Boy1

@@ -14,7 +14,7 @@ BattleFrontier_OutsideEast_EventScript_WaterSudowoodo: @ 0x08222A99
 	applymovement 0x000E, BattleFrontier_OutsideEast_Movement_SudowoodoShake
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, FieldScriptText_243DC6
+	loadword 0x00, gText_Sudowoodo_Attacked
 	callstd 0x04
 	waitse
 	playmoncry 0x00B9, 0x0002

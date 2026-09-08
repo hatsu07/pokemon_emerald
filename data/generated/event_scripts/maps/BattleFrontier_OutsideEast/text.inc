@@ -403,7 +403,7 @@ BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_EnterRoom: @ 0x08223524
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterUp
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, FieldScriptText_223739
+	loadword 0x00, BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner
 	callstd 0x04
 	@ event command: special
 	special HealPlayerParty
@@ -423,12 +423,12 @@ BattleFrontier_BattleTowerMultiPartnerRoom_Movement_AttendantBlockExit: @ 0x0822
 BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Attendant: @ 0x0822355D
 	lock
 	faceplayer
-	message FieldScriptText_22375E
+	message BattleFrontier_BattleTowerMultiPartnerRoom_Text_QuitLookingForPartner
 	waitmessage
 	multichoicedefault 0x14, 0x08, 0x5E, 0x01, 0x00
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_QuitChallenge
-	loadword 0x00, FieldScriptText_223797
+	loadword 0x00, BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner2
 	callstd 0x04
 	release
 	end
@@ -445,7 +445,7 @@ BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_QuitChallenge: @ 0x082235
 BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_EnterElevator: @ 0x08223598
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_2237C1
+	loadword 0x00, BattleFrontier_BattleTowerMultiPartnerRoom_Text_ThankYouForChoosingPartner
 	callstd 0x04
 	closemessage
 	@ event command: applymovement

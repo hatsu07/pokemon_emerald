@@ -30,7 +30,7 @@ EventScriptData_JP_08245AFF:
 	compare_var_to_value 0x800D, 0x0006
 	goto_if 0x01, EventScriptData_JP_08245B40
 	bufferpartymonnick 0x00, 0x800D
-	loadword 0x00, FieldScriptText_21D5E0
+	loadword 0x00, SecretBase_Text_IndentUseSecretPower
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, EventScriptData_JP_08245D8D
@@ -54,13 +54,13 @@ EventScriptData_JP_08245B35: @ 0x08245B35
 	end
 	.globl EventScriptData_JP_08245B40
 EventScriptData_JP_08245B40:
-	loadword 0x00, FieldScriptText_21D5CF
+	loadword 0x00, SecretBase_Text_SmallIndentInWall
 	callstd 0x04
 	releaseall
 	end
 	.globl EventScriptData_JP_08245B4A
 EventScriptData_JP_08245B4A:
-	loadword 0x00, FieldScriptText_21D602
+	loadword 0x00, SecretBase_Text_DiscoveredSmallCavern
 	callstd 0x04
 	goto EventScriptData_JP_08245C0A
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x08245B57
@@ -172,7 +172,7 @@ EventScriptData_JP_08245C30:
 	applymovement 0x00FF, .LMovement_JP_08245C63
 	waitmovement 0x0000
 	setvar 0x4097, 0x0001
-	loadword 0x00, FieldScriptText_21D613
+	loadword 0x00, SecretBase_Text_WantToMakeYourSecretBaseHere
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, .LResidualEvent_08245C5A

@@ -68,13 +68,13 @@ FallarborTown_BattleTentLobby_Text_SelectThreeMons: @ 0x08274C64
 	.if (. - FallarborTown_BattleTentLobby_Text_SelectThreeMons) < 0x20
 	.space 0x20 - (. - FallarborTown_BattleTentLobby_Text_SelectThreeMons)
 	.endif
-	@ field-script:0x1F54B2 FieldScriptText_274C84
+	@ field-script:0x1F54B2 FallarborTown_BattleTentLobby_Text_NotEnoughValidMonsLv50
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_274C84
-FieldScriptText_274C84: @ 0x08274C84
+	.globl FallarborTown_BattleTentLobby_Text_NotEnoughValidMonsLv50
+FallarborTown_BattleTentLobby_Text_NotEnoughValidMonsLv50: @ 0x08274C84
 	.string "おきゃくじん！！\pさんかできる　ポケモンが\n3ひき　おりませんぬ！\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してくだされ！\pなお　タマゴ{0xFD}{0x02}さんか　させる　ことは　できませぬ！\pじゅんびが　できましたら\nまた　おこし　くだされ！{EOS}"
-	.if (. - FieldScriptText_274C84) != 0x79
-	.error "FieldScriptText_274C84 must retain its original byte length"
+	.if (. - FallarborTown_BattleTentLobby_Text_NotEnoughValidMonsLv50) != 0x79
+	.error "FallarborTown_BattleTentLobby_Text_NotEnoughValidMonsLv50 must retain its original byte length"
 	.endif
 	@ data/text/battle_tent.inc:63 FallarborTown_BattleTentLobby_Text_NotEnoughValidMonsLvOpen
 	@ Preserve exact byte length: semantic suffix text pointer.
@@ -172,13 +172,13 @@ BattleFrontier_BattleArenaLobby_Text_AwaitAnotherChallenge_Copy_Rom_274ED5: @ 0x
 	.if (. - BattleFrontier_BattleArenaLobby_Text_AwaitAnotherChallenge_Copy_Rom_274ED5) < 0x18
 	.space 0x18 - (. - BattleFrontier_BattleArenaLobby_Text_AwaitAnotherChallenge_Copy_Rom_274ED5)
 	.endif
-	@ field-script:0x1F52EE FieldScriptText_274EED
+	@ field-script:0x1F52EE FallarborTown_BattleTentLobby_Text_LookingForwardToArrival
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_274EED
-FieldScriptText_274EED: @ 0x08274EED
+	.globl FallarborTown_BattleTentLobby_Text_LookingForwardToArrival
+FallarborTown_BattleTentLobby_Text_LookingForwardToArrival: @ 0x08274EED
 	.string "おまちしておりました！\pバトルテントに　おつれする　まえに\nレポートを　かきますので　おまちくだされ！{EOS}"
-	.if (. - FieldScriptText_274EED) != 0x34
-	.error "FieldScriptText_274EED must retain its original byte length"
+	.if (. - FallarborTown_BattleTentLobby_Text_LookingForwardToArrival) != 0x34
+	.error "FallarborTown_BattleTentLobby_Text_LookingForwardToArrival must retain its original byte length"
 	.endif
 	@ data/text/battle_tent.inc:124 VerdanturfTown_BattleTentLobby_Text_WelcomeToBattleTent
 	.globl VerdanturfTown_BattleTentLobby_Text_WelcomeToBattleTent
@@ -276,15 +276,15 @@ VerdanturfTown_BattleTentLobby_Text_NowFollowMe_Copy_Rom_27526A: @ 0x0827526A
 	.if (. - VerdanturfTown_BattleTentLobby_Text_NowFollowMe_Copy_Rom_27526A) < 0x11
 	.space 0x11 - (. - VerdanturfTown_BattleTentLobby_Text_NowFollowMe_Copy_Rom_27526A)
 	.endif
-	@ field-script:0x1F6494 FieldScriptText_27527B
-	.globl FieldScriptText_27527B
-FieldScriptText_27527B: @ 0x0827527B
+	@ field-script:0x1F6494 VerdanturfTown_BattleTentLobby_Text_ResultsWillBeRecorded
+	.globl VerdanturfTown_BattleTentLobby_Text_ResultsWillBeRecorded
+VerdanturfTown_BattleTentLobby_Text_ResultsWillBeRecorded: @ 0x0827527B
 	.string "よいものを　みせて　もらった\pそれでは　レポートを　かこう……\nしばし　またれよ……{EOS}"
-	.if (. - FieldScriptText_27527B) > 0x2b
-	.error "FieldScriptText_27527B may not grow beyond its original slot"
+	.if (. - VerdanturfTown_BattleTentLobby_Text_ResultsWillBeRecorded) > 0x2b
+	.error "VerdanturfTown_BattleTentLobby_Text_ResultsWillBeRecorded may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_27527B) < 0x2b
-	.space 0x2b - (. - FieldScriptText_27527B)
+	.if (. - VerdanturfTown_BattleTentLobby_Text_ResultsWillBeRecorded) < 0x2b
+	.space 0x2b - (. - VerdanturfTown_BattleTentLobby_Text_ResultsWillBeRecorded)
 	.endif
 	@ data/text/battle_tent.inc:207 VerdanturfTown_BattleTentLobby_Text_AchievedThreeWinStreak
 	.globl VerdanturfTown_BattleTentLobby_Text_AchievedThreeWinStreak
@@ -426,15 +426,15 @@ SlateportCity_BattleTentLobby_Text_WonThreeMatchesReturnMons: @ 0x08275596
 	.if (. - SlateportCity_BattleTentLobby_Text_WonThreeMatchesReturnMons) < 0x56
 	.space 0x56 - (. - SlateportCity_BattleTentLobby_Text_WonThreeMatchesReturnMons)
 	.endif
-	@ field-script:0x1FB0EE FieldScriptText_2755EC
-	.globl FieldScriptText_2755EC
-FieldScriptText_2755EC: @ 0x082755EC
+	@ field-script:0x1FB0EE SlateportCity_BattleTentLobby_Text_AwardYouThisPrize
+	.globl SlateportCity_BattleTentLobby_Text_AwardYouThisPrize
+SlateportCity_BattleTentLobby_Text_AwardYouThisPrize: @ 0x082755EC
 	.string "3れんしょうを　きねんして\nこちらを　さしあげます！{EOS}"
-	.if (. - FieldScriptText_2755EC) > 0x1b
-	.error "FieldScriptText_2755EC may not grow beyond its original slot"
+	.if (. - SlateportCity_BattleTentLobby_Text_AwardYouThisPrize) > 0x1b
+	.error "SlateportCity_BattleTentLobby_Text_AwardYouThisPrize may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2755EC) < 0x1b
-	.space 0x1b - (. - FieldScriptText_2755EC)
+	.if (. - SlateportCity_BattleTentLobby_Text_AwardYouThisPrize) < 0x1b
+	.space 0x1b - (. - SlateportCity_BattleTentLobby_Text_AwardYouThisPrize)
 	.endif
 	@ data/text/battle_tent.inc:298 SlateportCity_BattleTentLobby_Text_NoRoomInBagMakeRoom
 	.globl SlateportCity_BattleTentLobby_Text_NoRoomInBagMakeRoom
@@ -446,13 +446,13 @@ SlateportCity_BattleTentLobby_Text_NoRoomInBagMakeRoom: @ 0x08275607
 	.if (. - SlateportCity_BattleTentLobby_Text_NoRoomInBagMakeRoom) < 0x2d
 	.space 0x2d - (. - SlateportCity_BattleTentLobby_Text_NoRoomInBagMakeRoom)
 	.endif
-	@ field-script:0x1FB176 FieldScriptText_275634
+	@ field-script:0x1FB176 SlateportCity_BattleTentLobby_Text_BeenWaitingForYou
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_275634
-FieldScriptText_275634: @ 0x08275634
+	.globl SlateportCity_BattleTentLobby_Text_BeenWaitingForYou
+SlateportCity_BattleTentLobby_Text_BeenWaitingForYou: @ 0x08275634
 	.string "おまちして　おりましたよ！\pちょうせんを　さいかいする　まえに\nレポートを　かきます！{EOS}"
-	.if (. - FieldScriptText_275634) != 0x2c
-	.error "FieldScriptText_275634 must retain its original byte length"
+	.if (. - SlateportCity_BattleTentLobby_Text_BeenWaitingForYou) != 0x2c
+	.error "SlateportCity_BattleTentLobby_Text_BeenWaitingForYou must retain its original byte length"
 	.endif
 	@ data/text/battle_tent.inc:308 SlateportCity_BattleTentLobby_Text_DidntSaveBeforeQuitting
 	.globl SlateportCity_BattleTentLobby_Text_DidntSaveBeforeQuitting

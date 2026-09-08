@@ -1,42 +1,42 @@
-	@ field-script:0x246516 FieldScriptText_246378
-	.globl FieldScriptText_246378
-FieldScriptText_246378: @ 0x08246378
+	@ field-script:0x246516 Route111_Text_MakingRoomUseTMToMakeYourOwn
+	.globl Route111_Text_MakingRoomUseTMToMakeYourOwn
+Route111_Text_MakingRoomUseTMToMakeYourOwn: @ 0x08246378
 	.string "えっ　なにを　してるかって？\pポケモンの　わざを　つかって\nここに　ぼくだけの　へやを\lつくろうと　おもってね！\pそうだっ　この　わざマシンを　あげるから\nきみも　つくって　みるかい？{EOS}"
-	.if (. - FieldScriptText_246378) > 0x5d
-	.error "FieldScriptText_246378 may not grow beyond its original slot"
+	.if (. - Route111_Text_MakingRoomUseTMToMakeYourOwn) > 0x5d
+	.error "Route111_Text_MakingRoomUseTMToMakeYourOwn may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_246378) < 0x5d
-	.space 0x5d - (. - FieldScriptText_246378)
+	.if (. - Route111_Text_MakingRoomUseTMToMakeYourOwn) < 0x5d
+	.space 0x5d - (. - Route111_Text_MakingRoomUseTMToMakeYourOwn)
 	.endif
-	@ field-script:0x24654A FieldScriptText_2463D5
-	.globl FieldScriptText_2463D5
-FieldScriptText_2463D5: @ 0x082463D5
+	@ field-script:0x24654A Route111_Text_ExplainSecretPower
+	.globl Route111_Text_ExplainSecretPower
+Route111_Text_ExplainSecretPower: @ 0x082463D5
 	.string "ツルが　おちそうな　きにむかって\nひみつのちからを　つかってごらん！\lツルが　おちてきて　きのうえに　のぼれるよ！\pそれでね　うえには　ひろいへやが　あるから\nぼくは　そこに　すきなものを　おくんだ！\lじぶんだけの　ひみつのへや…\lそう　ひみつきちさ！\lきみも　つくると　いいよー\pそうそう　ひみつきちを　つくれる　ばしょは\nきのうえ　だけじゃ　ないよ！\pちいさな　くぼみがある　かべなんかにも\nひみつのちからを　つかって　みるといいよ！\pぼくも　ほかの　ばしょを　さがして　みるね\nそれじゃ！{EOS}"
-	.if (. - FieldScriptText_2463D5) > 0xf8
-	.error "FieldScriptText_2463D5 may not grow beyond its original slot"
+	.if (. - Route111_Text_ExplainSecretPower) > 0xf8
+	.error "Route111_Text_ExplainSecretPower may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2463D5) < 0xf8
-	.space 0xf8 - (. - FieldScriptText_2463D5)
+	.if (. - Route111_Text_ExplainSecretPower) < 0xf8
+	.space 0xf8 - (. - Route111_Text_ExplainSecretPower)
 	.endif
-	@ field-script:0x246529 FieldScriptText_2464CD
-	.globl FieldScriptText_2464CD
-FieldScriptText_2464CD: @ 0x082464CD
+	@ field-script:0x246529 Route111_Text_DontWantThis
+	.globl Route111_Text_DontWantThis
+Route111_Text_DontWantThis: @ 0x082464CD
 	.string "そう　いらないんだ…\nほしくなったら　また　こえかけてね！{EOS}"
-	.if (. - FieldScriptText_2464CD) > 0x1e
-	.error "FieldScriptText_2464CD may not grow beyond its original slot"
+	.if (. - Route111_Text_DontWantThis) > 0x1e
+	.error "Route111_Text_DontWantThis may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2464CD) < 0x1e
-	.space 0x1e - (. - FieldScriptText_2464CD)
+	.if (. - Route111_Text_DontWantThis) < 0x1e
+	.space 0x1e - (. - Route111_Text_DontWantThis)
 	.endif
-	@ field-script:0x246595 FieldScriptText_2464EB
-	.globl FieldScriptText_2464EB
-FieldScriptText_2464EB: @ 0x082464EB
+	@ field-script:0x246595 Route111_Text_DontHaveAnyRoom
+	.globl Route111_Text_DontHaveAnyRoom
+Route111_Text_DontHaveAnyRoom: @ 0x082464EB
 	.string "あれ？\nそれいじょうは　もてない　みたいだよ\pまた　こんど　とりに　きてね！{EOS}"
-	.if (. - FieldScriptText_2464EB) > 0x27
-	.error "FieldScriptText_2464EB may not grow beyond its original slot"
+	.if (. - Route111_Text_DontHaveAnyRoom) > 0x27
+	.error "Route111_Text_DontHaveAnyRoom may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2464EB) < 0x27
-	.space 0x27 - (. - FieldScriptText_2464EB)
+	.if (. - Route111_Text_DontHaveAnyRoom) < 0x27
+	.space 0x27 - (. - Route111_Text_DontHaveAnyRoom)
 	.endif
 	@ Embedded ROM bytes: file offset 0x246512, size 0xA3
 	.globl Route111_EventScript_SecretPowerMan

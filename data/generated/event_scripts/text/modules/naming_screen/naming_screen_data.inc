@@ -1,52 +1,52 @@
-	@ field-script:0x24346F FieldScriptText_243D82
-	.globl FieldScriptText_243D82
-FieldScriptText_243D82: @ 0x08243D82
+	@ field-script:0x24346F gText_PlayerHandedOverTheItem
+	.globl gText_PlayerHandedOverTheItem
+gText_PlayerHandedOverTheItem: @ 0x08243D82
 	.string "{0xFD}{0x01}は\n{0xFD}{0x02}を　わたした！{EOS}"
-	.if (. - FieldScriptText_243D82) > 0xe
-	.error "FieldScriptText_243D82 may not grow beyond its original slot"
+	.if (. - gText_PlayerHandedOverTheItem) > 0xe
+	.error "gText_PlayerHandedOverTheItem may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243D82) < 0xe
-	.space 0xe - (. - FieldScriptText_243D82)
+	.if (. - gText_PlayerHandedOverTheItem) < 0xe
+	.space 0xe - (. - gText_PlayerHandedOverTheItem)
 	.endif
-	@ field-script:0x24681A FieldScriptText_243D90
-	.globl FieldScriptText_243D90
-FieldScriptText_243D90: @ 0x08243D90
+	@ field-script:0x24681A gText_ThankYouForAccessingMysteryGift
+	.globl gText_ThankYouForAccessingMysteryGift
+gText_ThankYouForAccessingMysteryGift: @ 0x08243D90
 	.string "ふしぎな　おくりものを　ごりよう\nいただき　ありがとう　ございます！{EOS}"
-	.if (. - FieldScriptText_243D90) > 0x23
-	.error "FieldScriptText_243D90 may not grow beyond its original slot"
+	.if (. - gText_ThankYouForAccessingMysteryGift) > 0x23
+	.error "gText_ThankYouForAccessingMysteryGift may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243D90) < 0x23
-	.space 0x23 - (. - FieldScriptText_243D90)
+	.if (. - gText_ThankYouForAccessingMysteryGift) < 0x23
+	.space 0x23 - (. - gText_ThankYouForAccessingMysteryGift)
 	.endif
-	@ field-script:0x242D28 FieldScriptText_243DB3
-	.globl FieldScriptText_243DB3
-FieldScriptText_243DB3: @ 0x08243DB3
+	@ field-script:0x242D28 gText_PlayerFoundOneTMHM
+	.globl gText_PlayerFoundOneTMHM
+gText_PlayerFoundOneTMHM: @ 0x08243DB3
 	.string "{0xFD}{0x01}は　{0xFD}{0x02}\n「{0xFD}{0x03}」を　みつけた！{EOS}"
-	.if (. - FieldScriptText_243DB3) > 0x13
-	.error "FieldScriptText_243DB3 may not grow beyond its original slot"
+	.if (. - gText_PlayerFoundOneTMHM) > 0x13
+	.error "gText_PlayerFoundOneTMHM may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243DB3) < 0x13
-	.space 0x13 - (. - FieldScriptText_243DB3)
+	.if (. - gText_PlayerFoundOneTMHM) < 0x13
+	.space 0x13 - (. - gText_PlayerFoundOneTMHM)
 	.endif
-	@ field-script:0x222AAF FieldScriptText_243DC6
-	.globl FieldScriptText_243DC6
-FieldScriptText_243DC6: @ 0x08243DC6
+	@ field-script:0x222AAF gText_Sudowoodo_Attacked
+	.globl gText_Sudowoodo_Attacked
+gText_Sudowoodo_Attacked: @ 0x08243DC6
 	.string "おかしな　きは\nホエルコじょうろを　いやがっている！\pおかしな　きが　おそいかかってきた！{EOS}"
-	.if (. - FieldScriptText_243DC6) > 0x2e
-	.error "FieldScriptText_243DC6 may not grow beyond its original slot"
+	.if (. - gText_Sudowoodo_Attacked) > 0x2e
+	.error "gText_Sudowoodo_Attacked may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243DC6) < 0x2e
-	.space 0x2e - (. - FieldScriptText_243DC6)
+	.if (. - gText_Sudowoodo_Attacked) < 0x2e
+	.space 0x2e - (. - gText_Sudowoodo_Attacked)
 	.endif
-	@ field-script:0x21C002 FieldScriptText_243DF4
-	.globl FieldScriptText_243DF4
-FieldScriptText_243DF4: @ 0x08243DF4
+	@ field-script:0x21C002 gText_LegendaryFlewAway
+	.globl gText_LegendaryFlewAway
+gText_LegendaryFlewAway: @ 0x08243DF4
 	.string "{0xFD}{0x02}は\nどこかへ　とびさって　いった！{EOS}"
-	.if (. - FieldScriptText_243DF4) > 0x14
-	.error "FieldScriptText_243DF4 may not grow beyond its original slot"
+	.if (. - gText_LegendaryFlewAway) > 0x14
+	.error "gText_LegendaryFlewAway may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243DF4) < 0x14
-	.space 0x14 - (. - FieldScriptText_243DF4)
+	.if (. - gText_LegendaryFlewAway) < 0x14
+	.space 0x14 - (. - gText_LegendaryFlewAway)
 	.endif
 	@ asm/naming_screen.s:1055 DisplaySentToPCMessage (+1 aliases)
 	.globl gText_Rom_243E08

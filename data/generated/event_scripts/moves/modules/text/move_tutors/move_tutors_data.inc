@@ -8,15 +8,15 @@ MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnce: @ 0x08275F5D
 	.if (. - MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnce) < 0x24
 	.space 0x24 - (. - MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnce)
 	.endif
-	@ field-script:0x27683F FieldScriptText_275F81
-	.globl FieldScriptText_275F81
-FieldScriptText_275F81: @ 0x08275F81
+	@ field-script:0x27683F MoveTutor_Text_SwaggerTeach
+	.globl MoveTutor_Text_SwaggerTeach
+MoveTutor_Text_SwaggerTeach: @ 0x08275F81
 	.string "ふふーん\nおれの　ポケモンは　すごいのさ！\lどの　ポケモンよりも　かっこいいのさ！\p……って　いばってたら\nかいちょうに　おこられちゃった\pもう　いばらない　ことに　したから\nかわりに　おまえの　ポケモンに\lいばる　わざを　おしえて　やってもいいぜ{EOS}"
-	.if (. - FieldScriptText_275F81) > 0x7d
-	.error "FieldScriptText_275F81 may not grow beyond its original slot"
+	.if (. - MoveTutor_Text_SwaggerTeach) > 0x7d
+	.error "MoveTutor_Text_SwaggerTeach may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_275F81) < 0x7d
-	.space 0x7d - (. - FieldScriptText_275F81)
+	.if (. - MoveTutor_Text_SwaggerTeach) < 0x7d
+	.space 0x7d - (. - MoveTutor_Text_SwaggerTeach)
 	.endif
 	@ data/text/move_tutors.inc:14 MoveTutor_Text_SwaggerDeclined
 	.globl MoveTutor_Text_SwaggerDeclined
@@ -246,15 +246,15 @@ MoveTutor_Text_SleepTalkTaught: @ 0x08276404
 	.if (. - MoveTutor_Text_SleepTalkTaught) < 0x32
 	.space 0x32 - (. - MoveTutor_Text_SleepTalkTaught)
 	.endif
-	@ field-script:0x276AAF FieldScriptText_276436
-	.globl FieldScriptText_276436
-FieldScriptText_276436: @ 0x08276436
+	@ field-script:0x276AAF MoveTutor_Text_SubstituteTeach
+	.globl MoveTutor_Text_SubstituteTeach
+MoveTutor_Text_SubstituteTeach: @ 0x08276436
 	.string "ふう\nこうやって　おくじょうから\lひろい　せかいを　みていると……\pなんにんもの　じぶんが　いて\nいくつもの　じんせいを　たのしめたらなー\lって　おもうの！\lムリな　はなしだけどね　うふふ\pそうだわ　あなたの　ポケモンちゃん！\nみがわりの　わざ　おぼえてみない？{EOS}"
-	.if (. - FieldScriptText_276436) > 0x84
-	.error "FieldScriptText_276436 may not grow beyond its original slot"
+	.if (. - MoveTutor_Text_SubstituteTeach) > 0x84
+	.error "MoveTutor_Text_SubstituteTeach may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_276436) < 0x84
-	.space 0x84 - (. - FieldScriptText_276436)
+	.if (. - MoveTutor_Text_SubstituteTeach) < 0x84
+	.space 0x84 - (. - MoveTutor_Text_SubstituteTeach)
 	.endif
 	@ data/text/move_tutors.inc:143 MoveTutor_Text_SubstituteDeclined
 	.globl MoveTutor_Text_SubstituteDeclined
@@ -286,15 +286,15 @@ MoveTutor_Text_SubstituteTaught: @ 0x082764F8
 	.if (. - MoveTutor_Text_SubstituteTaught) < 0x3c
 	.space 0x3c - (. - MoveTutor_Text_SubstituteTaught)
 	.endif
-	@ field-script:0x276B17 FieldScriptText_276534
-	.globl FieldScriptText_276534
-FieldScriptText_276534: @ 0x08276534
+	@ field-script:0x276B17 MoveTutor_Text_DynamicPunchTeach
+	.globl MoveTutor_Text_DynamicPunchTeach
+MoveTutor_Text_DynamicPunchTeach: @ 0x08276534
 	.string "もう　できんわ！\pぜったい　ムリだわ！\pかくとうタイプの　オレは\nトクサネの　ジムでは\lぜんぜん　かてんわ！\pちきしょーっ！　ボカ　ボカ！\nボカ　ボカ！　ボカ　ボカ！\pなんだよ\nそんな　めで　みるなよ！\lじめんを　なぐってる　だけだろ！\pそれとも　おまえの　ポケモンに\nばくれつパンチを　おしえて　ほしいのかよ？{EOS}"
-	.if (. - FieldScriptText_276534) > 0x9d
-	.error "FieldScriptText_276534 may not grow beyond its original slot"
+	.if (. - MoveTutor_Text_DynamicPunchTeach) > 0x9d
+	.error "MoveTutor_Text_DynamicPunchTeach may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_276534) < 0x9d
-	.space 0x9d - (. - FieldScriptText_276534)
+	.if (. - MoveTutor_Text_DynamicPunchTeach) < 0x9d
+	.space 0x9d - (. - MoveTutor_Text_DynamicPunchTeach)
 	.endif
 	@ data/text/move_tutors.inc:171 MoveTutor_Text_DynamicPunchDeclined
 	.globl MoveTutor_Text_DynamicPunchDeclined
@@ -326,15 +326,15 @@ MoveTutor_Text_DynamicPunchTaught: @ 0x08276618
 	.if (. - MoveTutor_Text_DynamicPunchTaught) < 0x23
 	.space 0x23 - (. - MoveTutor_Text_DynamicPunchTaught)
 	.endif
-	@ field-script:0x276B7F FieldScriptText_27663B
-	.globl FieldScriptText_27663B
-FieldScriptText_27663B: @ 0x0827663B
+	@ field-script:0x276B7F MoveTutor_Text_DoubleEdgeTeach
+	.globl MoveTutor_Text_DoubleEdgeTeach
+MoveTutor_Text_DoubleEdgeTeach: @ 0x0827663B
 	.string "あーあ\nルネシティの　ジムリーダーって\lすっごく　すてきだから\lライバルが　いっぱい　なのよねー\pこの　あたしが　すてみで　ぶつかっても\nダメだったわ！\pねえ　あなた！\nせっかく　だから　この　あたしの\lじきでんの　すてみタックル！\lあなたの　ポケモンに　おしえさせてよ！{EOS}"
-	.if (. - FieldScriptText_27663B) > 0x89
-	.error "FieldScriptText_27663B may not grow beyond its original slot"
+	.if (. - MoveTutor_Text_DoubleEdgeTeach) > 0x89
+	.error "MoveTutor_Text_DoubleEdgeTeach may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_27663B) < 0x89
-	.space 0x89 - (. - FieldScriptText_27663B)
+	.if (. - MoveTutor_Text_DoubleEdgeTeach) < 0x89
+	.space 0x89 - (. - MoveTutor_Text_DoubleEdgeTeach)
 	.endif
 	@ data/text/move_tutors.inc:195 MoveTutor_Text_DoubleEdgeDeclined
 	.globl MoveTutor_Text_DoubleEdgeDeclined
@@ -416,7 +416,7 @@ SlateportCity_PokemonFanClub_EventScript_SwaggerTutor: @ 0x08276832
 	faceplayer
 	checkflag 0x01B1
 	goto_if 0x01, MoveTutor_EventScript_SwaggerTaught
-	loadword 0x00, FieldScriptText_275F81
+	loadword 0x00, MoveTutor_Text_SwaggerTeach
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MoveTutor_EventScript_SwaggerDeclined
@@ -620,7 +620,7 @@ LilycoveCity_DepartmentStoreRooftop_EventScript_SubstituteTutor: @ 0x08276AA2
 	faceplayer
 	checkflag 0x01B7
 	goto_if 0x01, MoveTutor_EventScript_SubstituteTaught
-	loadword 0x00, FieldScriptText_276436
+	loadword 0x00, MoveTutor_Text_SubstituteTeach
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MoveTutor_EventScript_SubstituteDeclined
@@ -654,7 +654,7 @@ MossdeepCity_EventScript_DynamicPunchTutor: @ 0x08276B0A
 	faceplayer
 	checkflag 0x01B8
 	goto_if 0x01, MoveTutor_EventScript_DynamicPunchTaught
-	loadword 0x00, FieldScriptText_276534
+	loadword 0x00, MoveTutor_Text_DynamicPunchTeach
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MoveTutor_EventScript_DynamicPunchDeclined
@@ -688,7 +688,7 @@ SootopolisCity_PokemonCenter_1F_EventScript_DoubleEdgeTutor: @ 0x08276B72
 	faceplayer
 	checkflag 0x01B9
 	goto_if 0x01, MoveTutor_EventScript_DoubleEdgeTaught
-	loadword 0x00, FieldScriptText_27663B
+	loadword 0x00, MoveTutor_Text_DoubleEdgeTeach
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MoveTutor_EventScript_DoubleEdgeDeclined

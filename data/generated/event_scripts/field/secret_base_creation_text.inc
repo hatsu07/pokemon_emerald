@@ -1,46 +1,46 @@
-	@ field-script:0x245B42 FieldScriptText_21D5CF
-	.globl FieldScriptText_21D5CF
-FieldScriptText_21D5CF: @ 0x0821D5CF
+	@ field-script:0x245B42 SecretBase_Text_SmallIndentInWall
+	.globl SecretBase_Text_SmallIndentInWall
+SecretBase_Text_SmallIndentInWall: @ 0x0821D5CF
 	.string "かべに　ちいさな　くぼみが　ある"
 	.byte EOS
-	.if (. - FieldScriptText_21D5CF) > 0x11
-	.error "FieldScriptText_21D5CF may not grow beyond its original slot"
+	.if (. - SecretBase_Text_SmallIndentInWall) > 0x11
+	.error "SecretBase_Text_SmallIndentInWall may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21D5CF) < 0x11
-	.space 0x11 - (. - FieldScriptText_21D5CF)
+	.if (. - SecretBase_Text_SmallIndentInWall) < 0x11
+	.space 0x11 - (. - SecretBase_Text_SmallIndentInWall)
 	.endif
-	@ field-script:0x245B11 FieldScriptText_21D5E0
-	.globl FieldScriptText_21D5E0
-FieldScriptText_21D5E0: @ 0x0821D5E0
+	@ field-script:0x245B11 SecretBase_Text_IndentUseSecretPower
+	.globl SecretBase_Text_IndentUseSecretPower
+SecretBase_Text_IndentUseSecretPower: @ 0x0821D5E0
 	.string "かべに　ちいさな　くぼみが　ある\pひみつのちからを　つかいますか？"
 	.byte EOS
-	.if (. - FieldScriptText_21D5E0) > 0x22
-	.error "FieldScriptText_21D5E0 may not grow beyond its original slot"
+	.if (. - SecretBase_Text_IndentUseSecretPower) > 0x22
+	.error "SecretBase_Text_IndentUseSecretPower may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21D5E0) < 0x22
-	.space 0x22 - (. - FieldScriptText_21D5E0)
+	.if (. - SecretBase_Text_IndentUseSecretPower) < 0x22
+	.space 0x22 - (. - SecretBase_Text_IndentUseSecretPower)
 	.endif
-	@ field-script:0x245B4C FieldScriptText_21D602
-	.globl FieldScriptText_21D602
-FieldScriptText_21D602: @ 0x0821D602
+	@ field-script:0x245B4C SecretBase_Text_DiscoveredSmallCavern
+	.globl SecretBase_Text_DiscoveredSmallCavern
+SecretBase_Text_DiscoveredSmallCavern: @ 0x0821D602
 	.string "ちいさな　どうくつを　はっけん！"
 	.byte EOS
-	.if (. - FieldScriptText_21D602) > 0x11
-	.error "FieldScriptText_21D602 may not grow beyond its original slot"
+	.if (. - SecretBase_Text_DiscoveredSmallCavern) > 0x11
+	.error "SecretBase_Text_DiscoveredSmallCavern may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21D602) < 0x11
-	.space 0x11 - (. - FieldScriptText_21D602)
+	.if (. - SecretBase_Text_DiscoveredSmallCavern) < 0x11
+	.space 0x11 - (. - SecretBase_Text_DiscoveredSmallCavern)
 	.endif
-	@ field-script:0x245C41 FieldScriptText_21D613
-	.globl FieldScriptText_21D613
-FieldScriptText_21D613: @ 0x0821D613
+	@ field-script:0x245C41 SecretBase_Text_WantToMakeYourSecretBaseHere
+	.globl SecretBase_Text_WantToMakeYourSecretBaseHere
+SecretBase_Text_WantToMakeYourSecretBaseHere: @ 0x0821D613
 	.string "ここに　ひみつきちを　つくりますか？"
 	.byte EOS
-	.if (. - FieldScriptText_21D613) > 0x13
-	.error "FieldScriptText_21D613 may not grow beyond its original slot"
+	.if (. - SecretBase_Text_WantToMakeYourSecretBaseHere) > 0x13
+	.error "SecretBase_Text_WantToMakeYourSecretBaseHere may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21D613) < 0x13
-	.space 0x13 - (. - FieldScriptText_21D613)
+	.if (. - SecretBase_Text_WantToMakeYourSecretBaseHere) < 0x13
+	.space 0x13 - (. - SecretBase_Text_WantToMakeYourSecretBaseHere)
 	.endif
 	@ Embedded ROM bytes: file offset 0x21D626, size 0x7F8
 	.byte 0x00, 0x00, 0x00, 0x00, 0x04, 0xC8, 0xD6, 0x21, 0x08, 0x02, 0xBE, 0xD6, 0x21, 0x08, 0x03, 0x48

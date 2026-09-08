@@ -83,7 +83,7 @@ EventScriptData_JP_082440E6: @ 0x082440E6
 	removeobject 0x800F
 	fadescreenswapbuffers 0x00
 	bufferspeciesname 0x00, 0x8004
-	loadword 0x00, FieldScriptText_243DF4
+	loadword 0x00, gText_LegendaryFlewAway
 	callstd 0x04
 	release
 	end

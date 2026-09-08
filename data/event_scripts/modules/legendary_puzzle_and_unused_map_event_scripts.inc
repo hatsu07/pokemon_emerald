@@ -28,7 +28,7 @@ EventScriptData_JP_0821B7F4: @ 0x0821B7F4
 	end
 	.globl EventScriptData_JP_0821B858
 EventScriptData_JP_0821B858:
-	loadword 0x00, FieldScriptText_243CDA
+	loadword 0x00, gText_BigHoleInTheWall
 	callstd 0x04
 	releaseall
 	end
@@ -204,7 +204,7 @@ MapScript_0821B941: @ 0x0821B941
 	hidebox2
 	releaseall
 	end
-	loadword 0x00, FieldScriptText_243CDA
+	loadword 0x00, gText_BigHoleInTheWall
 	callstd 0x04
 	releaseall
 	end
@@ -493,7 +493,7 @@ SealedChamber_OuterRoom_MapScript_0821BA7A:
 	hidebox2
 	releaseall
 	end
-	loadword 0x00, FieldScriptText_243CDA
+	loadword 0x00, gText_BigHoleInTheWall
 	callstd 0x04
 	releaseall
 	end
@@ -545,7 +545,7 @@ SealedChamber_InnerRoom_MapScripts:
 	waitstate
 	playse 0x0008
 	delay 0x0028
-	loadword 0x00, FieldScriptText_243CBE
+	loadword 0x00, gText_DoorOpenedFarAway
 	callstd 0x04
 	closemessage
 	fadeinbgm 0x00

@@ -276,13 +276,13 @@ Route110_Text_AcroBikesDoNotQualify: @ 0x081E9DD5
 	.if (. - Route110_Text_AcroBikesDoNotQualify) < 0x6f
 	.space 0x6f - (. - Route110_Text_AcroBikesDoNotQualify)
 	.endif
-	@ field-script:0x1E8F23 FieldScriptText_1E9E44
+	@ field-script:0x1E8F23 Route110_Text_SlateportCitySign
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1E9E44
-FieldScriptText_1E9E44: @ 0x081E9E44
+	.globl Route110_Text_SlateportCitySign
+Route110_Text_SlateportCitySign: @ 0x081E9E44
 	.string "ここは　110ばん　どうろ\n{ESCAPE}{0x01}　カイナシティ{EOS}"
-	.if (. - FieldScriptText_1E9E44) != 0x19
-	.error "FieldScriptText_1E9E44 must retain its original byte length"
+	.if (. - Route110_Text_SlateportCitySign) != 0x19
+	.error "Route110_Text_SlateportCitySign must retain its original byte length"
 	.endif
 	@ data/maps/Route110/scripts.inc:913 Route110_Text_CyclingRoadSign
 	.globl Route110_Text_CyclingRoadSign
@@ -302,13 +302,13 @@ Route110_Text_AquaWasHere: @ 0x081E9E70
 	.if (. - Route110_Text_AquaWasHere) != 0x51
 	.error "Route110_Text_AquaWasHere must retain its original byte length"
 	.endif
-	@ field-script:0x1E8F3E FieldScriptText_1E9EC1
+	@ field-script:0x1E8F3E Route110_Text_Route103Sign
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1E9EC1
-FieldScriptText_1E9EC1: @ 0x081E9EC1
+	.globl Route110_Text_Route103Sign
+Route110_Text_Route103Sign: @ 0x081E9EC1
 	.string "ここは　110ばん　どうろ\n{ESCAPE}{0x02}　103ばん　どうろ{EOS}"
-	.if (. - FieldScriptText_1E9EC1) != 0x1c
-	.error "FieldScriptText_1E9EC1 must retain its original byte length"
+	.if (. - Route110_Text_Route103Sign) != 0x1c
+	.error "Route110_Text_Route103Sign must retain its original byte length"
 	.endif
 	@ data/maps/Route110/scripts.inc:927 Route110_Text_SeasideParkingSign
 	.globl Route110_Text_SeasideParkingSign
@@ -320,13 +320,13 @@ Route110_Text_SeasideParkingSign: @ 0x081E9EDD
 	.if (. - Route110_Text_SeasideParkingSign) < 0xe
 	.space 0xe - (. - Route110_Text_SeasideParkingSign)
 	.endif
-	@ field-script:0x1E8F50 FieldScriptText_1E9EEB
+	@ field-script:0x1E8F50 Route110_Text_MauvilleCitySign
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1E9EEB
-FieldScriptText_1E9EEB: @ 0x081E9EEB
+	.globl Route110_Text_MauvilleCitySign
+Route110_Text_MauvilleCitySign: @ 0x081E9EEB
 	.string "ここは　110ばん　どうろ\n{ESCAPE}{0x00}　キンセツシティ{EOS}"
-	.if (. - FieldScriptText_1E9EEB) != 0x1a
-	.error "FieldScriptText_1E9EEB must retain its original byte length"
+	.if (. - Route110_Text_MauvilleCitySign) != 0x1a
+	.error "Route110_Text_MauvilleCitySign must retain its original byte length"
 	.endif
 	@ data/maps/Route110/scripts.inc:934 Route110_Text_TrainerTipsPrlzSleep
 	.globl Route110_Text_TrainerTipsPrlzSleep
@@ -348,15 +348,15 @@ Route110_Text_TrainerTipsRegisterItems: @ 0x081E9F56
 	.if (. - Route110_Text_TrainerTipsRegisterItems) < 0x3f
 	.space 0x3f - (. - Route110_Text_TrainerTipsRegisterItems)
 	.endif
-	@ field-script:0x1E8F6B FieldScriptText_1E9F95
-	.globl FieldScriptText_1E9F95
-FieldScriptText_1E9F95: @ 0x081E9F95
+	@ field-script:0x1E8F6B Route110_Text_TrickHouseSign
+	.globl Route110_Text_TrickHouseSign
+Route110_Text_TrickHouseSign: @ 0x081E9F95
 	.string "ここより　{ESCAPE}{0x03}へ3ぽ　{ESCAPE}{0x00}へ2ほ　ゆけば\nそこは　すてきな　「カラクリやしき」！{EOS}"
-	.if (. - FieldScriptText_1E9F95) > 0x2b
-	.error "FieldScriptText_1E9F95 may not grow beyond its original slot"
+	.if (. - Route110_Text_TrickHouseSign) > 0x2b
+	.error "Route110_Text_TrickHouseSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1E9F95) < 0x2b
-	.space 0x2b - (. - FieldScriptText_1E9F95)
+	.if (. - Route110_Text_TrickHouseSign) < 0x2b
+	.space 0x2b - (. - Route110_Text_TrickHouseSign)
 	.endif
 	@ data/maps/Route110/scripts.inc:951 Route110_Text_BestRecord
 	@ Preserve exact byte length: semantic suffix text pointer.

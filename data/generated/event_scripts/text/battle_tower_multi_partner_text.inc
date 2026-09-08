@@ -1,40 +1,40 @@
-	@ field-script:0x223548 FieldScriptText_223739
-	.globl FieldScriptText_223739
-FieldScriptText_223739: @ 0x08223739
+	@ field-script:0x223548 BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner
+	.globl BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner
+BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner: @ 0x08223739
 	.string "こちらに　いる　トレーナーの　なかから\nパートナーを　おさがしください！{EOS}"
-	.if (. - FieldScriptText_223739) > 0x25
-	.error "FieldScriptText_223739 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner) > 0x25
+	.error "BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_223739) < 0x25
-	.space 0x25 - (. - FieldScriptText_223739)
+	.if (. - BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner) < 0x25
+	.space 0x25 - (. - BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner)
 	.endif
-	@ field-script:0x223560 FieldScriptText_22375E
-	.globl FieldScriptText_22375E
-FieldScriptText_22375E: @ 0x0822375E
+	@ field-script:0x223560 BattleFrontier_BattleTowerMultiPartnerRoom_Text_QuitLookingForPartner
+	.globl BattleFrontier_BattleTowerMultiPartnerRoom_Text_QuitLookingForPartner
+BattleFrontier_BattleTowerMultiPartnerRoom_Text_QuitLookingForPartner: @ 0x0822375E
 	.string "{0xFD}{0x01}さんは\nまだ　パートナーを　みつけていません！\pパートナーを　さがすのを　やめて\nうけつけへ　もどりますか？{EOS}"
-	.if (. - FieldScriptText_22375E) > 0x39
-	.error "FieldScriptText_22375E may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattleTowerMultiPartnerRoom_Text_QuitLookingForPartner) > 0x39
+	.error "BattleFrontier_BattleTowerMultiPartnerRoom_Text_QuitLookingForPartner may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22375E) < 0x39
-	.space 0x39 - (. - FieldScriptText_22375E)
+	.if (. - BattleFrontier_BattleTowerMultiPartnerRoom_Text_QuitLookingForPartner) < 0x39
+	.space 0x39 - (. - BattleFrontier_BattleTowerMultiPartnerRoom_Text_QuitLookingForPartner)
 	.endif
-	@ field-script:0x223578 FieldScriptText_223797
-	.globl FieldScriptText_223797
-FieldScriptText_223797: @ 0x08223797
+	@ field-script:0x223578 BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner2
+	.globl BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner2
+BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner2: @ 0x08223797
 	.string "それでは\nこちらに　いる　トレーナーの　なかから\lパートナーを　おさがしください！{EOS}"
-	.if (. - FieldScriptText_223797) > 0x2a
-	.error "FieldScriptText_223797 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner2) > 0x2a
+	.error "BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner2 may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_223797) < 0x2a
-	.space 0x2a - (. - FieldScriptText_223797)
+	.if (. - BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner2) < 0x2a
+	.space 0x2a - (. - BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner2)
 	.endif
-	@ field-script:0x22359A FieldScriptText_2237C1
+	@ field-script:0x22359A BattleFrontier_BattleTowerMultiPartnerRoom_Text_ThankYouForChoosingPartner
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_2237C1
-FieldScriptText_2237C1: @ 0x082237C1
+	.globl BattleFrontier_BattleTowerMultiPartnerRoom_Text_ThankYouForChoosingPartner
+BattleFrontier_BattleTowerMultiPartnerRoom_Text_ThankYouForChoosingPartner: @ 0x082237C1
 	.string "パートナーさがし\nおつかれさまでした！\pそれでは　マルチ　バトルルームへ\nおつれいたします{EOS}"
-	.if (. - FieldScriptText_2237C1) != 0x2e
-	.error "FieldScriptText_2237C1 must retain its original byte length"
+	.if (. - BattleFrontier_BattleTowerMultiPartnerRoom_Text_ThankYouForChoosingPartner) != 0x2e
+	.error "BattleFrontier_BattleTowerMultiPartnerRoom_Text_ThankYouForChoosingPartner must retain its original byte length"
 	.endif
 	@ ANALYSIS: SOURCE_RANGE offset=0x2237EF, size=0xF1B
 	@ semantic recovery: script_data; byte-verified against linked ROM
