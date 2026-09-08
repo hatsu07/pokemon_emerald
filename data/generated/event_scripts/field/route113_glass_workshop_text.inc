@@ -1,152 +1,152 @@
-	@ field-script:0x2407F7 FieldScriptText_240C51
-	.globl FieldScriptText_240C51
-FieldScriptText_240C51: @ 0x08240C51
+	@ field-script:0x2407F7 Route113_GlassWorkshop_Text_GoCollectAshWithThis
+	.globl Route113_GlassWorkshop_Text_GoCollectAshWithThis
+Route113_GlassWorkshop_Text_GoCollectAshWithThis: @ 0x08240C51
 	.string "この　あたりは\nかざんばい　だらけ　ペコペコ！\pわたし　すごいよ　ペコペコ\pかざんばいを　ガラスに　してね\nそれで　どうぐ　つくるよ　ペコペコ！\pきみも　これで\nかざんばいを　あつめなさい　ペコペコ！{EOS}"
-	.if (. - FieldScriptText_240C51) > 0x65
-	.error "FieldScriptText_240C51 may not grow beyond its original slot"
+	.if (. - Route113_GlassWorkshop_Text_GoCollectAshWithThis) > 0x65
+	.error "Route113_GlassWorkshop_Text_GoCollectAshWithThis may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_240C51) < 0x65
-	.space 0x65 - (. - FieldScriptText_240C51)
+	.if (. - Route113_GlassWorkshop_Text_GoCollectAshWithThis) < 0x65
+	.space 0x65 - (. - Route113_GlassWorkshop_Text_GoCollectAshWithThis)
 	.endif
-	@ field-script:0x240810 FieldScriptText_240CB6
-	.globl FieldScriptText_240CB6
-FieldScriptText_240CB6: @ 0x08240CB6
+	@ field-script:0x240810 Route113_GlassWorkshop_Text_ExplainSootSack
+	.globl Route113_GlassWorkshop_Text_ExplainSootSack
+Route113_GlassWorkshop_Text_ExplainSootSack: @ 0x08240CB6
 	.string "その　ふくろを　もって\nはいの　つもった　ところを　あるくと\lあら　ふしぎ！\pふくろの　なかに　かざんばいが\nどんどん　たまっていくよ　ペコペコ！\pかざんばいが　たまったと　おもったら\nわたしの　ところに　きなさい　ペコペコ！{EOS}"
-	.if (. - FieldScriptText_240CB6) > 0x72
-	.error "FieldScriptText_240CB6 may not grow beyond its original slot"
+	.if (. - Route113_GlassWorkshop_Text_ExplainSootSack) > 0x72
+	.error "Route113_GlassWorkshop_Text_ExplainSootSack may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_240CB6) < 0x72
-	.space 0x72 - (. - FieldScriptText_240CB6)
+	.if (. - Route113_GlassWorkshop_Text_ExplainSootSack) < 0x72
+	.space 0x72 - (. - Route113_GlassWorkshop_Text_ExplainSootSack)
 	.endif
-	@ field-script:0x240834 FieldScriptText_240D28
-	.globl FieldScriptText_240D28
-FieldScriptText_240D28: @ 0x08240D28
+	@ field-script:0x240834 Route113_GlassWorkshop_Text_LetsSeeCollectedAshes
+	.globl Route113_GlassWorkshop_Text_LetsSeeCollectedAshes
+Route113_GlassWorkshop_Text_LetsSeeCollectedAshes: @ 0x08240D28
 	.string "かざんばい　あるのかね　ペコペコ！\nどれどれ　みせてごらん　ペコポコ！{EOS}"
-	.if (. - FieldScriptText_240D28) > 0x24
-	.error "FieldScriptText_240D28 may not grow beyond its original slot"
+	.if (. - Route113_GlassWorkshop_Text_LetsSeeCollectedAshes) > 0x24
+	.error "Route113_GlassWorkshop_Text_LetsSeeCollectedAshes may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_240D28) < 0x24
-	.space 0x24 - (. - FieldScriptText_240D28)
+	.if (. - Route113_GlassWorkshop_Text_LetsSeeCollectedAshes) < 0x24
+	.space 0x24 - (. - Route113_GlassWorkshop_Text_LetsSeeCollectedAshes)
 	.endif
-	@ field-script:0x240A9A FieldScriptText_240D4C
-	.globl FieldScriptText_240D4C
-FieldScriptText_240D4C: @ 0x08240D4C
+	@ field-script:0x240A9A Route113_GlassWorkshop_Text_NotEnoughAshNeedX
+	.globl Route113_GlassWorkshop_Text_NotEnoughAshNeedX
+Route113_GlassWorkshop_Text_NotEnoughAshNeedX: @ 0x08240D4C
 	.string "うーん……\nかざんばいが　すくないよ　ペコペコ！\lガラスのどうぐ　できないよ　ペコペコ！\pあと　{0xFD}{0x02}ほ　あるけば\nあおいビードロ　つくれるよ　ペコペコ！{EOS}"
-	.if (. - FieldScriptText_240D4C) > 0x4d
-	.error "FieldScriptText_240D4C may not grow beyond its original slot"
+	.if (. - Route113_GlassWorkshop_Text_NotEnoughAshNeedX) > 0x4d
+	.error "Route113_GlassWorkshop_Text_NotEnoughAshNeedX may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_240D4C) < 0x4d
-	.space 0x4d - (. - FieldScriptText_240D4C)
+	.if (. - Route113_GlassWorkshop_Text_NotEnoughAshNeedX) < 0x4d
+	.space 0x4d - (. - Route113_GlassWorkshop_Text_NotEnoughAshNeedX)
 	.endif
-	@ field-script:0x240846 FieldScriptText_240D99
-	.globl FieldScriptText_240D99
-FieldScriptText_240D99: @ 0x08240D99
+	@ field-script:0x240846 Route113_GlassWorkshop_Text_WhichGlassItemWoudYouLike
+	.globl Route113_GlassWorkshop_Text_WhichGlassItemWoudYouLike
+Route113_GlassWorkshop_Text_WhichGlassItemWoudYouLike: @ 0x08240D99
 	.string "おほっ\nかざんばい　あつまってるよ　ペコペコ！\lガラスのどうぐ　つくるよ　ペコペコ！\pどれが　いいかね　ペコペコ{EOS}"
-	.if (. - FieldScriptText_240D99) > 0x39
-	.error "FieldScriptText_240D99 may not grow beyond its original slot"
+	.if (. - Route113_GlassWorkshop_Text_WhichGlassItemWoudYouLike) > 0x39
+	.error "Route113_GlassWorkshop_Text_WhichGlassItemWoudYouLike may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_240D99) < 0x39
-	.space 0x39 - (. - FieldScriptText_240D99)
+	.if (. - Route113_GlassWorkshop_Text_WhichGlassItemWoudYouLike) < 0x39
+	.space 0x39 - (. - Route113_GlassWorkshop_Text_WhichGlassItemWoudYouLike)
 	.endif
-	@ field-script:0x2408ED FieldScriptText_240DD2
-	.globl FieldScriptText_240DD2
-FieldScriptText_240DD2: @ 0x08240DD2
+	@ field-script:0x2408ED Route113_GlassWorkshop_Text_IsThatTheItemForYou
+	.globl Route113_GlassWorkshop_Text_IsThatTheItemForYou
+Route113_GlassWorkshop_Text_IsThatTheItemForYou: @ 0x08240DD2
 	.string "{0xFD}{0x02}　だね　ペコペコ！\nほんとうに　それで　いいんだね？　ペコペコ{EOS}"
-	.if (. - FieldScriptText_240DD2) > 0x22
-	.error "FieldScriptText_240DD2 may not grow beyond its original slot"
+	.if (. - Route113_GlassWorkshop_Text_IsThatTheItemForYou) > 0x22
+	.error "Route113_GlassWorkshop_Text_IsThatTheItemForYou may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_240DD2) < 0x22
-	.space 0x22 - (. - FieldScriptText_240DD2)
+	.if (. - Route113_GlassWorkshop_Text_IsThatTheItemForYou) < 0x22
+	.space 0x22 - (. - Route113_GlassWorkshop_Text_IsThatTheItemForYou)
 	.endif
-	@ field-script:0x240AB8 FieldScriptText_240DF4
-	.globl FieldScriptText_240DF4
-FieldScriptText_240DF4: @ 0x08240DF4
+	@ field-script:0x240AB8 Route113_GlassWorkshop_Text_WhichWouldYouLike
+	.globl Route113_GlassWorkshop_Text_WhichWouldYouLike
+Route113_GlassWorkshop_Text_WhichWouldYouLike: @ 0x08240DF4
 	.string "どれが　いいかね　ペコペコ{EOS}"
-	.if (. - FieldScriptText_240DF4) > 0xe
-	.error "FieldScriptText_240DF4 may not grow beyond its original slot"
+	.if (. - Route113_GlassWorkshop_Text_WhichWouldYouLike) > 0xe
+	.error "Route113_GlassWorkshop_Text_WhichWouldYouLike may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_240DF4) < 0xe
-	.space 0xe - (. - FieldScriptText_240DF4)
+	.if (. - Route113_GlassWorkshop_Text_WhichWouldYouLike) < 0xe
+	.space 0xe - (. - Route113_GlassWorkshop_Text_WhichWouldYouLike)
 	.endif
-	@ field-script:0x240AC5 FieldScriptText_240E02
-	.globl FieldScriptText_240E02
-FieldScriptText_240E02: @ 0x08240E02
+	@ field-script:0x240AC5 Route113_GlassWorkshop_Text_IllMakeItemForYou
+	.globl Route113_GlassWorkshop_Text_IllMakeItemForYou
+Route113_GlassWorkshop_Text_IllMakeItemForYou: @ 0x08240E02
 	.string "{0xFD}{0x02}　だね　ペコペコ！\pよしっ！　どうぐを　つくるよ　ペコペコ！\nちょっと　まってなさいよ　ペコペコ{EOS}"
-	.if (. - FieldScriptText_240E02) > 0x33
-	.error "FieldScriptText_240E02 may not grow beyond its original slot"
+	.if (. - Route113_GlassWorkshop_Text_IllMakeItemForYou) > 0x33
+	.error "Route113_GlassWorkshop_Text_IllMakeItemForYou may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_240E02) < 0x33
-	.space 0x33 - (. - FieldScriptText_240E02)
+	.if (. - Route113_GlassWorkshop_Text_IllMakeItemForYou) < 0x33
+	.space 0x33 - (. - Route113_GlassWorkshop_Text_IllMakeItemForYou)
 	.endif
-	@ field-script:0x240AAC FieldScriptText_240E35
-	.globl FieldScriptText_240E35
-FieldScriptText_240E35: @ 0x08240E35
+	@ field-script:0x240AAC Route113_GlassWorkshop_Text_NotEnoughAshToMakeItem
+	.globl Route113_GlassWorkshop_Text_NotEnoughAshToMakeItem
+Route113_GlassWorkshop_Text_NotEnoughAshToMakeItem: @ 0x08240E35
 	.string "{0xFD}{0x02}　だね　ペコペコ！\pだけど　それを　つくるには\nかざんばいが　たりないよ　ペコペコ！\pかざんばいの　つもっている　ところを\nあと　{0xFD}{0x03}ほ　あるかないと　ペコペコ！\pどれが　いいかね　ペコペコ{EOS}"
-	.if (. - FieldScriptText_240E35) > 0x62
-	.error "FieldScriptText_240E35 may not grow beyond its original slot"
+	.if (. - Route113_GlassWorkshop_Text_NotEnoughAshToMakeItem) > 0x62
+	.error "Route113_GlassWorkshop_Text_NotEnoughAshToMakeItem may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_240E35) < 0x62
-	.space 0x62 - (. - FieldScriptText_240E35)
+	.if (. - Route113_GlassWorkshop_Text_NotEnoughAshToMakeItem) < 0x62
+	.space 0x62 - (. - Route113_GlassWorkshop_Text_NotEnoughAshToMakeItem)
 	.endif
-	@ field-script:0x240A82 FieldScriptText_240E97
-	.globl FieldScriptText_240E97
-FieldScriptText_240E97: @ 0x08240E97
+	@ field-script:0x240A82 Route113_GlassWorkshop_Text_AllThatAshButDontWantAnything
+	.globl Route113_GlassWorkshop_Text_AllThatAshButDontWantAnything
+Route113_GlassWorkshop_Text_AllThatAshButDontWantAnything: @ 0x08240E97
 	.string "せっかく　かざんばいを　あつめたのに\nほしい　ものは　ないのかね　ペコペコ……{EOS}"
-	.if (. - FieldScriptText_240E97) > 0x28
-	.error "FieldScriptText_240E97 may not grow beyond its original slot"
+	.if (. - Route113_GlassWorkshop_Text_AllThatAshButDontWantAnything) > 0x28
+	.error "Route113_GlassWorkshop_Text_AllThatAshButDontWantAnything may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_240E97) < 0x28
-	.space 0x28 - (. - FieldScriptText_240E97)
+	.if (. - Route113_GlassWorkshop_Text_AllThatAshButDontWantAnything) < 0x28
+	.space 0x28 - (. - Route113_GlassWorkshop_Text_AllThatAshButDontWantAnything)
 	.endif
-	@ field-script:0x240AD8 FieldScriptText_240EBF
-	.globl FieldScriptText_240EBF
-FieldScriptText_240EBF: @ 0x08240EBF
+	@ field-script:0x240AD8 Route113_GlassWorkshop_Text_IveFinishedGlassItem
+	.globl Route113_GlassWorkshop_Text_IveFinishedGlassItem
+Route113_GlassWorkshop_Text_IveFinishedGlassItem: @ 0x08240EBF
 	.string "おお　{0xFD}{0x02}　できたよ\nもって　いきなさいよ　ペコペコ{EOS}"
-	.if (. - FieldScriptText_240EBF) > 0x1b
-	.error "FieldScriptText_240EBF may not grow beyond its original slot"
+	.if (. - Route113_GlassWorkshop_Text_IveFinishedGlassItem) > 0x1b
+	.error "Route113_GlassWorkshop_Text_IveFinishedGlassItem may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_240EBF) < 0x1b
-	.space 0x1b - (. - FieldScriptText_240EBF)
+	.if (. - Route113_GlassWorkshop_Text_IveFinishedGlassItem) < 0x1b
+	.space 0x1b - (. - Route113_GlassWorkshop_Text_IveFinishedGlassItem)
 	.endif
-	@ field-script:0x240B2D FieldScriptText_240EDA
-	.globl FieldScriptText_240EDA
-FieldScriptText_240EDA: @ 0x08240EDA
+	@ field-script:0x240B2D Route113_GlassWorkshop_Text_NoRoomInBag
+	.globl Route113_GlassWorkshop_Text_NoRoomInBag
+Route113_GlassWorkshop_Text_NoRoomInBag: @ 0x08240EDA
 	.string "あら？\nそれいじょう　もてないよ　ペコペコ\pあずかって　おくから\nこんど　きなさい　ペコペコ{EOS}"
-	.if (. - FieldScriptText_240EDA) > 0x2f
-	.error "FieldScriptText_240EDA may not grow beyond its original slot"
+	.if (. - Route113_GlassWorkshop_Text_NoRoomInBag) > 0x2f
+	.error "Route113_GlassWorkshop_Text_NoRoomInBag may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_240EDA) < 0x2f
-	.space 0x2f - (. - FieldScriptText_240EDA)
+	.if (. - Route113_GlassWorkshop_Text_NoRoomInBag) < 0x2f
+	.space 0x2f - (. - Route113_GlassWorkshop_Text_NoRoomInBag)
 	.endif
-	@ field-script:0x240B3C FieldScriptText_240F09
-	.globl FieldScriptText_240F09
-FieldScriptText_240F09: @ 0x08240F09
+	@ field-script:0x240B3C Route113_GlassWorkshop_Text_NoRoomInPC
+	.globl Route113_GlassWorkshop_Text_NoRoomInPC
+Route113_GlassWorkshop_Text_NoRoomInPC: @ 0x08240F09
 	.string "あら？\nパソコン　いっぱい　なのか　ペコペコ\pあずかって　おくから\nこんど　きなさい　ペコペコ{EOS}"
-	.if (. - FieldScriptText_240F09) > 0x30
-	.error "FieldScriptText_240F09 may not grow beyond its original slot"
+	.if (. - Route113_GlassWorkshop_Text_NoRoomInPC) > 0x30
+	.error "Route113_GlassWorkshop_Text_NoRoomInPC may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_240F09) < 0x30
-	.space 0x30 - (. - FieldScriptText_240F09)
+	.if (. - Route113_GlassWorkshop_Text_NoRoomInPC) < 0x30
+	.space 0x30 - (. - Route113_GlassWorkshop_Text_NoRoomInPC)
 	.endif
-	@ field-script:0x240853 FieldScriptText_240F39
-	.globl FieldScriptText_240F39
-FieldScriptText_240F39: @ 0x08240F39
+	@ field-script:0x240853 Route113_GlassWorkshop_Text_HaventGotYourSootSack
+	.globl Route113_GlassWorkshop_Text_HaventGotYourSootSack
+Route113_GlassWorkshop_Text_HaventGotYourSootSack: @ 0x08240F39
 	.string "あら？\nはいぶくろ　もっていないのか　ペコペコ\pもちあるかないと\nかざんばい　たまらないよ　ペコペコ{EOS}"
-	.if (. - FieldScriptText_240F39) > 0x33
-	.error "FieldScriptText_240F39 may not grow beyond its original slot"
+	.if (. - Route113_GlassWorkshop_Text_HaventGotYourSootSack) > 0x33
+	.error "Route113_GlassWorkshop_Text_HaventGotYourSootSack may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_240F39) < 0x33
-	.space 0x33 - (. - FieldScriptText_240F39)
+	.if (. - Route113_GlassWorkshop_Text_HaventGotYourSootSack) < 0x33
+	.space 0x33 - (. - Route113_GlassWorkshop_Text_HaventGotYourSootSack)
 	.endif
-	@ field-script:0x240C4A FieldScriptText_240F6C
-	.globl FieldScriptText_240F6C
-FieldScriptText_240F6C: @ 0x08240F6C
+	@ field-script:0x240C4A Route113_GlassWorkshop_Text_FunToBlowGlassFlute
+	.globl Route113_GlassWorkshop_Text_FunToBlowGlassFlute
+Route113_GlassWorkshop_Text_FunToBlowGlassFlute: @ 0x08240F6C
 	.string "おやかたが　はなすのに　あわせて\nビードロ　ふくと　たのしか！\pペコペコ！　ペコポコ！{EOS}"
-	.if (. - FieldScriptText_240F6C) > 0x2c
-	.error "FieldScriptText_240F6C may not grow beyond its original slot"
+	.if (. - Route113_GlassWorkshop_Text_FunToBlowGlassFlute) > 0x2c
+	.error "Route113_GlassWorkshop_Text_FunToBlowGlassFlute may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_240F6C) < 0x2c
-	.space 0x2c - (. - FieldScriptText_240F6C)
+	.if (. - Route113_GlassWorkshop_Text_FunToBlowGlassFlute) < 0x2c
+	.space 0x2c - (. - Route113_GlassWorkshop_Text_FunToBlowGlassFlute)
 	.endif
 	@ Embedded ROM bytes: file offset 0x240F98, size 0x31C
 	@ semanticized-mass: resolved embedded ROM pointers

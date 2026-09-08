@@ -1,43 +1,43 @@
-	@ field-script:0x211DFB FieldScriptText_211E4F
-	.globl FieldScriptText_211E4F
-FieldScriptText_211E4F: @ 0x08211E4F
+	@ field-script:0x211DFB Route111_OldLadysRestStop_Text_RestUpHere
+	.globl Route111_OldLadysRestStop_Text_RestUpHere
+Route111_OldLadysRestStop_Text_RestUpHere: @ 0x08211E4F
 	.string "あらあら　あなたの　ポケモン\nつかれてるんじゃ　ないかえ？\pよかったら　やすんで　おいき！\nそうだ　それがいい！　そうしなさい！{EOS}"
-	.if (. - FieldScriptText_211E4F) > 0x41
-	.error "FieldScriptText_211E4F may not grow beyond its original slot"
+	.if (. - Route111_OldLadysRestStop_Text_RestUpHere) > 0x41
+	.error "Route111_OldLadysRestStop_Text_RestUpHere may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_211E4F) < 0x41
-	.space 0x41 - (. - FieldScriptText_211E4F)
+	.if (. - Route111_OldLadysRestStop_Text_RestUpHere) < 0x41
+	.space 0x41 - (. - Route111_OldLadysRestStop_Text_RestUpHere)
 	.endif
 
-	@ field-script:0x211E1A FieldScriptText_211E90
-	.globl FieldScriptText_211E90
-FieldScriptText_211E90: @ 0x08211E90
+	@ field-script:0x211E1A Route111_OldLadysRestStop_Text_TakeYourTimeRestUp
+	.globl Route111_OldLadysRestStop_Text_TakeYourTimeRestUp
+Route111_OldLadysRestStop_Text_TakeYourTimeRestUp: @ 0x08211E90
 	.string "そうそう\nここで　ゆっくり　して　おいき！{EOS}"
-	.if (. - FieldScriptText_211E90) > 0x16
-	.error "FieldScriptText_211E90 may not grow beyond its original slot"
+	.if (. - Route111_OldLadysRestStop_Text_TakeYourTimeRestUp) > 0x16
+	.error "Route111_OldLadysRestStop_Text_TakeYourTimeRestUp may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_211E90) < 0x16
-	.space 0x16 - (. - FieldScriptText_211E90)
+	.if (. - Route111_OldLadysRestStop_Text_TakeYourTimeRestUp) < 0x16
+	.space 0x16 - (. - Route111_OldLadysRestStop_Text_TakeYourTimeRestUp)
 	.endif
-	@ field-script:0x211E28 FieldScriptText_211EA6
-	.globl FieldScriptText_211EA6
-FieldScriptText_211EA6: @ 0x08211EA6
+	@ field-script:0x211E28 Route111_OldLadysRestStop_Text_StillTiredTakeAnotherRest
+	.globl Route111_OldLadysRestStop_Text_StillTiredTakeAnotherRest
+Route111_OldLadysRestStop_Text_StillTiredTakeAnotherRest: @ 0x08211EA6
 	.string "あらあら\nまだ　つかれてるんじゃ　ないかえ？\pもういちど　やすんで　おいき！\nそうだ　それがいい！　そうしなさい！{EOS}"
-	.if (. - FieldScriptText_211EA6) > 0x3a
-	.error "FieldScriptText_211EA6 may not grow beyond its original slot"
+	.if (. - Route111_OldLadysRestStop_Text_StillTiredTakeAnotherRest) > 0x3a
+	.error "Route111_OldLadysRestStop_Text_StillTiredTakeAnotherRest may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_211EA6) < 0x3a
-	.space 0x3a - (. - FieldScriptText_211EA6)
+	.if (. - Route111_OldLadysRestStop_Text_StillTiredTakeAnotherRest) < 0x3a
+	.space 0x3a - (. - Route111_OldLadysRestStop_Text_StillTiredTakeAnotherRest)
 	.endif
-	@ field-script:0x211E47 FieldScriptText_211EE0
-	.globl FieldScriptText_211EE0
-FieldScriptText_211EE0: @ 0x08211EE0
+	@ field-script:0x211E47 Route111_OldLadysRestStop_Text_DontNeedToBeShy
+	.globl Route111_OldLadysRestStop_Text_DontNeedToBeShy
+Route111_OldLadysRestStop_Text_DontNeedToBeShy: @ 0x08211EE0
 	.string "そうかね……\nほんとうに　だいじょうぶ　かえ？\lえんりょ　しなくたって　いいんだよ{EOS}"
-	.if (. - FieldScriptText_211EE0) > 0x2a
-	.error "FieldScriptText_211EE0 may not grow beyond its original slot"
+	.if (. - Route111_OldLadysRestStop_Text_DontNeedToBeShy) > 0x2a
+	.error "Route111_OldLadysRestStop_Text_DontNeedToBeShy may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_211EE0) < 0x2a
-	.space 0x2a - (. - FieldScriptText_211EE0)
+	.if (. - Route111_OldLadysRestStop_Text_DontNeedToBeShy) < 0x2a
+	.space 0x2a - (. - Route111_OldLadysRestStop_Text_DontNeedToBeShy)
 	.endif
 	@ Embedded ROM bytes: file offset 0x211F0A, size 0xC7
 	.byte 0x03, 0x15, 0x1F, 0x21, 0x08, 0x02, 0x35, 0x1F, 0x21, 0x08, 0x00, 0xC4, 0x00, 0x1B, 0xFF, 0x1C
