@@ -28,15 +28,15 @@ PlayersHouse_2F_Text_Notebook: @ 0x081F02A6
 	.if (. - PlayersHouse_2F_Text_Notebook) < 0x62
 	.space 0x62 - (. - PlayersHouse_2F_Text_Notebook)
 	.endif
-	@ field-script:0x24311E FieldScriptText_1F0308
-	.globl FieldScriptText_1F0308
-FieldScriptText_1F0308: @ 0x081F0308
+	@ field-script:0x24311E PlayersHouse_2F_Text_LookedAtHoennMap
+	.globl PlayersHouse_2F_Text_LookedAtHoennMap
+PlayersHouse_2F_Text_LookedAtHoennMap: @ 0x081F0308
 	.string "{0xFD}{0x01}は　ホウエンちほうの\nタウンマップに　かおを　ちかづけた！{EOS}"
-	.if (. - FieldScriptText_1F0308) > 0x20
-	.error "FieldScriptText_1F0308 may not grow beyond its original slot"
+	.if (. - PlayersHouse_2F_Text_LookedAtHoennMap) > 0x20
+	.error "PlayersHouse_2F_Text_LookedAtHoennMap may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1F0308) < 0x20
-	.space 0x20 - (. - FieldScriptText_1F0308)
+	.if (. - PlayersHouse_2F_Text_LookedAtHoennMap) < 0x20
+	.space 0x20 - (. - PlayersHouse_2F_Text_LookedAtHoennMap)
 	.endif
 	@ data/maps/LittlerootTown_BrendansHouse_2F/scripts.inc:297 PlayersHouse_2F_Text_ItsAGameCube
 	.globl PlayersHouse_2F_Text_ItsAGameCube

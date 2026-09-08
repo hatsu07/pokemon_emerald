@@ -1,13 +1,13 @@
-	@ field-script:0x21E5CB FieldScriptText_21E834
-	.globl FieldScriptText_21E834
-FieldScriptText_21E834: @ 0x0821E834
+	@ field-script:0x21E5CB SSTidalRooms_Text_GarretPostBattle
+	.globl SSTidalRooms_Text_GarretPostBattle
+SSTidalRooms_Text_GarretPostBattle: @ 0x0821E834
 	.string "パパに　たのんで　ボク　せんようの\nヨットを　かってもらおうかな？\lポケモンと　いっしょに　のれる　ヨット！"
 	.byte EOS
-	.if (. - FieldScriptText_21E834) > 0x37
-	.error "FieldScriptText_21E834 may not grow beyond its original slot"
+	.if (. - SSTidalRooms_Text_GarretPostBattle) > 0x37
+	.error "SSTidalRooms_Text_GarretPostBattle may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21E834) < 0x37
-	.space 0x37 - (. - FieldScriptText_21E834)
+	.if (. - SSTidalRooms_Text_GarretPostBattle) < 0x37
+	.space 0x37 - (. - SSTidalRooms_Text_GarretPostBattle)
 	.endif
 
 	@ trainerbattle-cfg:0x21E5D2 TrainerBattleText_21E86B

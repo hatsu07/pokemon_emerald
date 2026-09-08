@@ -1,13 +1,13 @@
-	@ field-script:0x21E550 FieldScriptText_21E637
-	.globl FieldScriptText_21E637
-FieldScriptText_21E637: @ 0x0821E637
+	@ field-script:0x21E550 SSTidalRooms_Text_ColtonPostBattle
+	.globl SSTidalRooms_Text_ColtonPostBattle
+SSTidalRooms_Text_ColtonPostBattle: @ 0x0821E637
 	.string "つぎの　コンテストには\nどんな　ポケモンが　でるのか\lたのしみで　たまらないよ"
 	.byte EOS
-	.if (. - FieldScriptText_21E637) > 0x28
-	.error "FieldScriptText_21E637 may not grow beyond its original slot"
+	.if (. - SSTidalRooms_Text_ColtonPostBattle) > 0x28
+	.error "SSTidalRooms_Text_ColtonPostBattle may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21E637) < 0x28
-	.space 0x28 - (. - FieldScriptText_21E637)
+	.if (. - SSTidalRooms_Text_ColtonPostBattle) < 0x28
+	.space 0x28 - (. - SSTidalRooms_Text_ColtonPostBattle)
 	.endif
 
 	@ trainerbattle-cfg:0x21E557 TrainerBattleText_21E65F

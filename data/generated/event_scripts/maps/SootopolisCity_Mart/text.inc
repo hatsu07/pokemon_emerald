@@ -47,7 +47,7 @@ SootopolisCity_House1_EventScript_BrickBreakBlackBelt: @ 0x0820F301
 	faceplayer
 	checkflag 0x0079
 	goto_if 0x01, SootopolisCity_House1_EventScript_ReceivedBrickBreak
-	loadword 0x00, FieldScriptText_20F355
+	loadword 0x00, SootopolisCity_House1_Text_BrickBreakBlackBeltOfferTM
 	callstd 0x04
 	setorcopyvar 0x8000, 0x013F
 	setorcopyvar 0x8001, 0x0001

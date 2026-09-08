@@ -900,12 +900,12 @@ LilycoveCity_Harbor_EventScript_Sailor: @ 0x08209B0B
 	faceplayer
 	checkflag 0x0864
 	goto_if 0x01, LilycoveCity_Harbor_EventScript_SailorFerryAvailable
-	loadword 0x00, FieldScriptText_209CCE
+	loadword 0x00, LilycoveCity_Harbor_Text_FerryConstructionIncomplete
 	callstd 0x04
 	release
 	end
 LilycoveCity_Harbor_EventScript_SailorFerryAvailable: @ 0x08209B20
-	loadword 0x00, FieldScriptText_209D18
+	loadword 0x00, LilycoveCity_Harbor_Text_FerryNowRunning
 	callstd 0x04
 	release
 	end

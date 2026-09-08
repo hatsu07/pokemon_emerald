@@ -206,15 +206,15 @@ Route119_WeatherInstitute_2F_Text_KyogreWeather: @ 0x08241B43
 	.if (. - Route119_WeatherInstitute_2F_Text_KyogreWeather) < 0x4d
 	.space 0x4d - (. - Route119_WeatherInstitute_2F_Text_KyogreWeather)
 	.endif
-	@ field-script:0x24172F FieldScriptText_241B90
-	.globl FieldScriptText_241B90
-FieldScriptText_241B90: @ 0x08241B90
+	@ field-script:0x24172F Route119_WeatherInstitute_2F_Text_AbnormalWeatherEnded
+	.globl Route119_WeatherInstitute_2F_Text_AbnormalWeatherEnded
+Route119_WeatherInstitute_2F_Text_AbnormalWeatherEnded: @ 0x08241B90
 	.string "いじょう　きしょうは\nもう　かんそく　されなく　なりました\pたまに　あめが　ふっても\nそれは　めぐみのあめと　いえるでしょう！{EOS}"
-	.if (. - FieldScriptText_241B90) > 0x40
-	.error "FieldScriptText_241B90 may not grow beyond its original slot"
+	.if (. - Route119_WeatherInstitute_2F_Text_AbnormalWeatherEnded) > 0x40
+	.error "Route119_WeatherInstitute_2F_Text_AbnormalWeatherEnded may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_241B90) < 0x40
-	.space 0x40 - (. - FieldScriptText_241B90)
+	.if (. - Route119_WeatherInstitute_2F_Text_AbnormalWeatherEnded) < 0x40
+	.space 0x40 - (. - Route119_WeatherInstitute_2F_Text_AbnormalWeatherEnded)
 	.endif
 	@ Embedded ROM bytes: file offset 0x241BD0, size 0x1D
 	.byte 0x00

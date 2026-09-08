@@ -1,32 +1,32 @@
-	@ field-script:0x1DC4E1 FieldScriptText_24390F
-	.globl FieldScriptText_24390F
-FieldScriptText_24390F: @ 0x0824390F
+	@ field-script:0x1DC4E1 CommonShop_Text_Welcome
+	.globl CommonShop_Text_Welcome
+CommonShop_Text_Welcome: @ 0x0824390F
 	.string "ようこそ！\pおかいもの　ですね！{EOS}"
-	.if (. - FieldScriptText_24390F) > 0x11
-	.error "FieldScriptText_24390F may not grow beyond its original slot"
+	.if (. - CommonShop_Text_Welcome) > 0x11
+	.error "CommonShop_Text_Welcome may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24390F) < 0x11
-	.space 0x11 - (. - FieldScriptText_24390F)
+	.if (. - CommonShop_Text_Welcome) < 0x11
+	.space 0x11 - (. - CommonShop_Text_Welcome)
 	.endif
-	@ field-script:0x1DC13E FieldScriptText_243920
-	.globl FieldScriptText_243920
-FieldScriptText_243920: @ 0x08243920
+	@ field-script:0x1DC13E CommonShop_Text_ComeAgain
+	.globl CommonShop_Text_ComeAgain
+CommonShop_Text_ComeAgain: @ 0x08243920
 	.string "またどうぞ！{EOS}"
-	.if (. - FieldScriptText_243920) > 0x7
-	.error "FieldScriptText_243920 may not grow beyond its original slot"
+	.if (. - CommonShop_Text_ComeAgain) > 0x7
+	.error "CommonShop_Text_ComeAgain may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243920) < 0x7
-	.space 0x7 - (. - FieldScriptText_243920)
+	.if (. - CommonShop_Text_ComeAgain) < 0x7
+	.space 0x7 - (. - CommonShop_Text_ComeAgain)
 	.endif
-	@ field-script:0x211A4D FieldScriptText_243927
-	.globl FieldScriptText_243927
-FieldScriptText_243927: @ 0x08243927
+	@ field-script:0x211A4D Route104_PrettyPetalFlowerShop_Text_Welcome
+	.globl Route104_PrettyPetalFlowerShop_Text_Welcome
+Route104_PrettyPetalFlowerShop_Text_Welcome: @ 0x08243927
 	.string "{0xFD}{0x01}{0xFD}{0x05}　いらっしゃい！\pおかいものね！{EOS}"
-	.if (. - FieldScriptText_243927) > 0x15
-	.error "FieldScriptText_243927 may not grow beyond its original slot"
+	.if (. - Route104_PrettyPetalFlowerShop_Text_Welcome) > 0x15
+	.error "Route104_PrettyPetalFlowerShop_Text_Welcome may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243927) < 0x15
-	.space 0x15 - (. - FieldScriptText_243927)
+	.if (. - Route104_PrettyPetalFlowerShop_Text_Welcome) < 0x15
+	.space 0x15 - (. - Route104_PrettyPetalFlowerShop_Text_Welcome)
 	.endif
 	@ data/text/obtain_item.inc:1 gText_ObtainedTheItem (+1 aliases)
 	.globl gText_ObtainedTheItem

@@ -45,10 +45,10 @@ FortreeCity_DecorationShop_EventScript_BuyingDeskForDolls: @ 0x082053FA
 FortreeCity_DecorationShop_EventScript_LeftClerk: @ 0x08205403
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemartdecoration 0x0820541C
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
@@ -60,10 +60,10 @@ FortreeCity_DecorationShop_EventScript_RightClerk: @ 0x08205430
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemartdecoration 0x08205448
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end

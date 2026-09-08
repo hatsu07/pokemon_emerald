@@ -18,15 +18,15 @@ gText_WeHopeToSeeYouAgain_Copy_PkmnCenterNurse: @ 0x082436A4
 	.if (. - gText_WeHopeToSeeYouAgain_Copy_PkmnCenterNurse) < 0x14
 	.space 0x14 - (. - gText_WeHopeToSeeYouAgain_Copy_PkmnCenterNurse)
 	.endif
-	@ field-script:0x242E2C FieldScriptText_2436B8
-	.globl FieldScriptText_2436B8
-FieldScriptText_2436B8: @ 0x082436B8
+	@ field-script:0x242E2C CommonPC_Text_PlayerBootedUpPC
+	.globl CommonPC_Text_PlayerBootedUpPC
+CommonPC_Text_PlayerBootedUpPC: @ 0x082436B8
 	.string "{0xFD}{0x01}は\nパソコンの　スイッチを　いれた！{EOS}"
-	.if (. - FieldScriptText_2436B8) > 0x15
-	.error "FieldScriptText_2436B8 may not grow beyond its original slot"
+	.if (. - CommonPC_Text_PlayerBootedUpPC) > 0x15
+	.error "CommonPC_Text_PlayerBootedUpPC may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2436B8) < 0x15
-	.space 0x15 - (. - FieldScriptText_2436B8)
+	.if (. - CommonPC_Text_PlayerBootedUpPC) < 0x15
+	.space 0x15 - (. - CommonPC_Text_PlayerBootedUpPC)
 	.endif
 	@ data/text/pc.inc:5 gText_WhichPCShouldBeAccessed
 	.globl gText_WhichPCShouldBeAccessed

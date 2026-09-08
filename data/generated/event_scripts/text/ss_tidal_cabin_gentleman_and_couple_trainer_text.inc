@@ -1,13 +1,13 @@
-	@ field-script:0x21E57E FieldScriptText_21E6D3
-	.globl FieldScriptText_21E6D3
-FieldScriptText_21E6D3: @ 0x0821E6D3
+	@ field-script:0x21E57E SSTidalRooms_Text_ThomasPostBattle
+	.globl SSTidalRooms_Text_ThomasPostBattle
+SSTidalRooms_Text_ThomasPostBattle: @ 0x0821E6D3
 	.string "どんな　ときでも　とりみださないのが\nしんしの　みだしなみ　だよ"
 	.byte EOS
-	.if (. - FieldScriptText_21E6D3) > 0x21
-	.error "FieldScriptText_21E6D3 may not grow beyond its original slot"
+	.if (. - SSTidalRooms_Text_ThomasPostBattle) > 0x21
+	.error "SSTidalRooms_Text_ThomasPostBattle may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21E6D3) < 0x21
-	.space 0x21 - (. - FieldScriptText_21E6D3)
+	.if (. - SSTidalRooms_Text_ThomasPostBattle) < 0x21
+	.space 0x21 - (. - SSTidalRooms_Text_ThomasPostBattle)
 	.endif
 
 	@ trainerbattle-cfg:0x21E585 TrainerBattleText_21E6F4

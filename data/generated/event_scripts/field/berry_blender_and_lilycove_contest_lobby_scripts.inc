@@ -561,7 +561,7 @@ BerryBlender_EventScript_CloseLink: @ 0x082592C0
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special CloseLink
-	loadword 0x00, FieldScriptText_243B25
+	loadword 0x00, CommonField_Text_CommunicationCanceled
 	callstd 0x04
 	releaseall
 	end

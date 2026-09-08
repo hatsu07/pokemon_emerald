@@ -1,12 +1,12 @@
-	@ field-script:0x276D3F FieldScriptText_276D26
-	.globl FieldScriptText_276D26
-FieldScriptText_276D26: @ 0x08276D26
+	@ field-script:0x276D3F FrontierUtil_Text_TestMessageSign
+	.globl FrontierUtil_Text_TestMessageSign
+FrontierUtil_Text_TestMessageSign: @ 0x08276D26
 	.string "テストよう　メッセージです！\nかんばん　です{EOS}"
-	.if (. - FieldScriptText_276D26) > 0x17
-	.error "FieldScriptText_276D26 may not grow beyond its original slot"
+	.if (. - FrontierUtil_Text_TestMessageSign) > 0x17
+	.error "FrontierUtil_Text_TestMessageSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_276D26) < 0x17
-	.space 0x17 - (. - FieldScriptText_276D26)
+	.if (. - FrontierUtil_Text_TestMessageSign) < 0x17
+	.space 0x17 - (. - FrontierUtil_Text_TestMessageSign)
 	.endif
 	.globl EventScriptData_JP_08276D3D
 EventScriptData_JP_08276D3D: @ 0x08276D3D

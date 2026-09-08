@@ -47,10 +47,10 @@ SootopolisCity_PokemonCenter_1F_Text_ArentPokemonOurFriends: @ 0x0820F15E
 SootopolisCity_Mart_EventScript_Clerk: @ 0x0820F1B8
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemart 0x0820F1D0
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end

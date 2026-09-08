@@ -18,25 +18,25 @@ BattleFrontier_OutsideWest_Text_ThenWhereWouldYouLikeToGo_Copy_Data: @ 0x08209CB
 	.if (. - BattleFrontier_OutsideWest_Text_ThenWhereWouldYouLikeToGo_Copy_Data) < 0x10
 	.space 0x10 - (. - BattleFrontier_OutsideWest_Text_ThenWhereWouldYouLikeToGo_Copy_Data)
 	.endif
-	@ field-script:0x209B18 FieldScriptText_209CCE
-	.globl FieldScriptText_209CCE
-FieldScriptText_209CCE: @ 0x08209CCE
+	@ field-script:0x209B18 LilycoveCity_Harbor_Text_FerryConstructionIncomplete
+	.globl LilycoveCity_Harbor_Text_FerryConstructionIncomplete
+LilycoveCity_Harbor_Text_FerryConstructionIncomplete: @ 0x08209CCE
 	.string "れんらくせんが　かんせい　しないと\nふなのり　というものは　ヒマだぜ……\pカイナの　ぞうせんじょの　れんちゅう\nしゃかりきに　がんばって　くれよな{EOS}"
-	.if (. - FieldScriptText_209CCE) > 0x4a
-	.error "FieldScriptText_209CCE may not grow beyond its original slot"
+	.if (. - LilycoveCity_Harbor_Text_FerryConstructionIncomplete) > 0x4a
+	.error "LilycoveCity_Harbor_Text_FerryConstructionIncomplete may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_209CCE) < 0x4a
-	.space 0x4a - (. - FieldScriptText_209CCE)
+	.if (. - LilycoveCity_Harbor_Text_FerryConstructionIncomplete) < 0x4a
+	.space 0x4a - (. - LilycoveCity_Harbor_Text_FerryConstructionIncomplete)
 	.endif
-	@ field-script:0x209B22 FieldScriptText_209D18
-	.globl FieldScriptText_209D18
-FieldScriptText_209D18: @ 0x08209D18
+	@ field-script:0x209B22 LilycoveCity_Harbor_Text_FerryNowRunning
+	.globl LilycoveCity_Harbor_Text_FerryNowRunning
+LilycoveCity_Harbor_Text_FerryNowRunning: @ 0x08209D18
 	.string "やっと　れんらくせん　タイドリップごうが\nうんこう　するように　なったんだ！\pカイナの　ぞうせんじょの　みんな\nたいへん　だったろうな\lこれからは　おれが　いそがしくなるぞ！{EOS}"
-	.if (. - FieldScriptText_209D18) > 0x58
-	.error "FieldScriptText_209D18 may not grow beyond its original slot"
+	.if (. - LilycoveCity_Harbor_Text_FerryNowRunning) > 0x58
+	.error "LilycoveCity_Harbor_Text_FerryNowRunning may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_209D18) < 0x58
-	.space 0x58 - (. - FieldScriptText_209D18)
+	.if (. - LilycoveCity_Harbor_Text_FerryNowRunning) < 0x58
+	.space 0x58 - (. - LilycoveCity_Harbor_Text_FerryNowRunning)
 	.endif
 	@ analyzed canonical ROM range 0x08209D70-0x08209E62
 	@ semantic recovery: script_data; byte-verified against linked ROM

@@ -75,23 +75,23 @@ BattleFrontier_BattleArenaLobby_Text_SelectThreeMons: @ 0x0822F933
 	.if (. - BattleFrontier_BattleArenaLobby_Text_SelectThreeMons) < 0x1e
 	.space 0x1e - (. - BattleFrontier_BattleArenaLobby_Text_SelectThreeMons)
 	.endif
-	@ field-script:0x22F569 FieldScriptText_22F951
+	@ field-script:0x22F569 BattleFrontier_BattleArenaLobby_Text_NotEnoughValidMonsLvOpen
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_22F951
-FieldScriptText_22F951: @ 0x0822F951
+	.globl BattleFrontier_BattleArenaLobby_Text_NotEnoughValidMonsLvOpen
+BattleFrontier_BattleArenaLobby_Text_NotEnoughValidMonsLvOpen: @ 0x0822F951
 	.string "おきゃくじん！！\pさんかできる　ポケモンが\n3ひき　おりませぬ！\pさんかする　ためには\nすべて　ちがう　しゅるいの　ポケモンを\l3ひき　よういして　くだされ！\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してくだされ！\pなお　タマゴ{0xFD}{0x02}さんか　させる　ことは　できませぬ！\pじゅんびが　できましたら\nまた　おこし　くだされ！"
 	.byte EOS
-	.if (. - FieldScriptText_22F951) != 0xa7
-	.error "FieldScriptText_22F951 must retain its original byte length"
+	.if (. - BattleFrontier_BattleArenaLobby_Text_NotEnoughValidMonsLvOpen) != 0xa7
+	.error "BattleFrontier_BattleArenaLobby_Text_NotEnoughValidMonsLvOpen must retain its original byte length"
 	.endif
-	@ field-script:0x22F55C FieldScriptText_22F9F8
+	@ field-script:0x22F55C BattleFrontier_BattleArenaLobby_Text_NotEnoughValidMonsLv50
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_22F9F8
-FieldScriptText_22F9F8: @ 0x0822F9F8
+	.globl BattleFrontier_BattleArenaLobby_Text_NotEnoughValidMonsLv50
+BattleFrontier_BattleArenaLobby_Text_NotEnoughValidMonsLv50: @ 0x0822F9F8
 	.string "おきゃくじん！！\pさんかできる　ポケモンが\n3ひき　おりませぬ！\pさんかする　ためには　レベルが　50いかで\nすべて　ちがう　しゅるいの　ポケモンを\l3ひき　よういして　くだされ！\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してくだされ！\pなお　タマゴ{0xFD}{0x02}さんか　させる　ことは　できませぬ！\pじゅんびが　できましたら\nまた　おこし　くだされ！"
 	.byte EOS
-	.if (. - FieldScriptText_22F9F8) != 0xb2
-	.error "FieldScriptText_22F9F8 must retain its original byte length"
+	.if (. - BattleFrontier_BattleArenaLobby_Text_NotEnoughValidMonsLv50) != 0xb2
+	.error "BattleFrontier_BattleArenaLobby_Text_NotEnoughValidMonsLv50 must retain its original byte length"
 	.endif
 	@ data/maps/BattleFrontier_BattleArenaLobby/scripts.inc:433 BattleFrontier_BattleArenaLobby_Text_GuideYouToArena
 	.globl BattleFrontier_BattleArenaLobby_Text_GuideYouToArena

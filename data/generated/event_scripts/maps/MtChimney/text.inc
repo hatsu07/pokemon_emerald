@@ -358,13 +358,13 @@ MtChimney_Text_MachineMakesNoResponse: @ 0x082157D3
 	.if (. - MtChimney_Text_MachineMakesNoResponse) < 0x1a
 	.space 0x1a - (. - MtChimney_Text_MachineMakesNoResponse)
 	.endif
-	@ field-script:0x214F16 FieldScriptText_2157ED
+	@ field-script:0x214F16 MtChimney_Text_JaggedPassSign
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_2157ED
-FieldScriptText_2157ED: @ 0x082157ED
+	.globl MtChimney_Text_JaggedPassSign
+MtChimney_Text_JaggedPassSign: @ 0x082157ED
 	.string "{ESCAPE}{0x01}　デコボコさんどう\nとおりぬけると　フエンタウン{EOS}"
-	.if (. - FieldScriptText_2157ED) != 0x1c
-	.error "FieldScriptText_2157ED must retain its original byte length"
+	.if (. - MtChimney_Text_JaggedPassSign) != 0x1c
+	.error "MtChimney_Text_JaggedPassSign must retain its original byte length"
 	.endif
 	@ data/maps/MtChimney/scripts.inc:756 MtChimney_Text_ShelbyIntro (+1 aliases)
 	.globl MtChimney_Text_ShelbyIntro

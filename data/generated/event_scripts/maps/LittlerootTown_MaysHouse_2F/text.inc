@@ -68,15 +68,15 @@ RivalsHouse_2F_Text_MayWhereShouldIGoNext: @ 0x081F1142
 	.if (. - RivalsHouse_2F_Text_MayWhereShouldIGoNext) < 0x3a
 	.space 0x3a - (. - RivalsHouse_2F_Text_MayWhereShouldIGoNext)
 	.endif
-	@ field-script:0x1F0D86 FieldScriptText_1F117C
-	.globl FieldScriptText_1F117C
-FieldScriptText_1F117C: @ 0x081F117C
+	@ field-script:0x1F0D86 RivalsHouse_2F_Text_BrendanPostLilycovePokedex
+	.globl RivalsHouse_2F_Text_BrendanPostLilycovePokedex
+RivalsHouse_2F_Text_BrendanPostLilycovePokedex: @ 0x081F117C
 	.string "ユウキ『{0xFD}{0x01}か\pいま　ポケモンずかんを\nチェック　してたんだ\pまだまだ　つかまえていない\nポケモンも　いるけど\lかなり　いい　かんじだろ？\pこうして　ずかんを　みていると\nまた　ぼうけんに　いきたくなるな{EOS}"
-	.if (. - FieldScriptText_1F117C) > 0x67
-	.error "FieldScriptText_1F117C may not grow beyond its original slot"
+	.if (. - RivalsHouse_2F_Text_BrendanPostLilycovePokedex) > 0x67
+	.error "RivalsHouse_2F_Text_BrendanPostLilycovePokedex may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1F117C) < 0x67
-	.space 0x67 - (. - FieldScriptText_1F117C)
+	.if (. - RivalsHouse_2F_Text_BrendanPostLilycovePokedex) < 0x67
+	.space 0x67 - (. - RivalsHouse_2F_Text_BrendanPostLilycovePokedex)
 	.endif
 	@ data/maps/LittlerootTown_MaysHouse_2F/scripts.inc:404 RivalsHouse_2F_Text_BrendanWhereShouldIGoNext
 	.globl RivalsHouse_2F_Text_BrendanWhereShouldIGoNext
@@ -961,19 +961,19 @@ OldaleTown_Mart_EventScript_Clerk: @ 0x081F2B0C
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	checkflag 0x0074
 	goto_if 0x01, OldaleTown_Mart_ExpandedItems
 	pokemart 0x081F2B2C
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
 	.byte 0x0D, 0x00, 0x0E, 0x00, 0x12, 0x00, 0x11, 0x00, 0x00, 0x00, 0x6C, 0x02
 OldaleTown_Mart_ExpandedItems: @ 0x081F2B38
 	pokemart 0x081F2B48
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
@@ -1885,7 +1885,7 @@ LavaridgeTown_HerbShop_EventScript_Clerk: @ 0x081F4186
 	message EventText_JP_081F41EE
 	waitmessage
 	pokemart 0x081F41A0
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
@@ -2304,10 +2304,10 @@ EventText_JP_081F4EC0: @ 0x081F4EC0
 LavaridgeTown_Mart_EventScript_Clerk: @ 0x081F4ECD
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemart 0x081F4EE4
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
@@ -2374,10 +2374,10 @@ EventText_JP_081F502B: @ 0x081F502B
 FallarborTown_Mart_EventScript_Clerk: @ 0x081F5099
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemart 0x081F50B0
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
@@ -4369,10 +4369,10 @@ VerdanturfTown_BattleTentBattleRoom_Movement_OpponentExit: @ 0x081F6F22
 VerdanturfTown_Mart_EventScript_Clerk: @ 0x081F6F28
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemart 0x081F6F40
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
@@ -6795,12 +6795,12 @@ PetalburgCity_Mart_EventScript_Clerk: @ 0x081FA9EA
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	checkflag 0x0128
 	goto_if 0x01, PetalburgCity_Mart_EventScript_ExpandedItems
 	pokemart 0x081FAA0C
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
@@ -6808,7 +6808,7 @@ PetalburgCity_Mart_EventScript_Clerk: @ 0x081FA9EA
 	.byte 0x4D, 0x00, 0x4B, 0x00, 0x4C, 0x00, 0x79, 0x00, 0x00, 0x00, 0x6C, 0x02
 PetalburgCity_Mart_EventScript_ExpandedItems: @ 0x081FAA26
 	pokemart 0x081FAA38
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
@@ -9539,10 +9539,10 @@ EventText_JP_081FE89A: @ 0x081FE89A
 SlateportCity_Mart_EventScript_Clerk: @ 0x081FE8FA
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemart 0x081FE914
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
@@ -11164,10 +11164,10 @@ EventText_JP_08200EFF: @ 0x08200EFF
 MauvilleCity_Mart_EventScript_Clerk: @ 0x08200F50
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemart 0x08200F68
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end

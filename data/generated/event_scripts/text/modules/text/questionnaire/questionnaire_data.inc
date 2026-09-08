@@ -1,12 +1,12 @@
-	@ field-script:0x24423D FieldScriptText_243EB4
-	.globl FieldScriptText_243EB4
-FieldScriptText_243EB4: @ 0x08243EB4
+	@ field-script:0x24423D CommonField_Text_PartyAndBoxesFull
+	.globl CommonField_Text_PartyAndBoxesFull
+CommonField_Text_PartyAndBoxesFull: @ 0x08243EB4
 	.string "ポケモンを　もちきれません！\pボックスも　いっぱいで\nてんそう　できません！{EOS}"
-	.if (. - FieldScriptText_243EB4) > 0x27
-	.error "FieldScriptText_243EB4 may not grow beyond its original slot"
+	.if (. - CommonField_Text_PartyAndBoxesFull) > 0x27
+	.error "CommonField_Text_PartyAndBoxesFull may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243EB4) < 0x27
-	.space 0x27 - (. - FieldScriptText_243EB4)
+	.if (. - CommonField_Text_PartyAndBoxesFull) < 0x27
+	.space 0x27 - (. - CommonField_Text_PartyAndBoxesFull)
 	.endif
 	@ data/text/pc_transfer.inc:50 gText_NicknameThisPokemon
 	.globl gText_NicknameThisPokemon

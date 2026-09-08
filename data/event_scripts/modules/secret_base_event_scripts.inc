@@ -228,7 +228,7 @@ EventScriptData_JP_08245C97:
 	lockall
 	.byte 0x25 @ special 0x0116; no matching SPECIAL_* constant
 	.2byte 0x0116
-	loadword 0x00, FieldScriptText_246782
+	loadword 0x00, SecretBase_Text_AlreadyHaveBaseMoveItHere
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, EventScriptData_JP_08245D8D
@@ -241,7 +241,7 @@ EventScriptData_JP_08245C97:
 	.2byte 0x0149
 	closemessage
 	fadescreenswapbuffers 0x00
-	loadword 0x00, FieldScriptText_2467B0
+	loadword 0x00, SecretBase_Text_MoveCompleteUseSecretPower
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, EventScriptData_JP_08245D8D

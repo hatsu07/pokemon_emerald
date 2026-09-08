@@ -1,24 +1,24 @@
-	@ field-script:0x21A28A FieldScriptText_21A2B6
-	.globl FieldScriptText_21A2B6
-FieldScriptText_21A2B6: @ 0x0821A2B6
+	@ field-script:0x21A28A VictoryRoad_B2F_Text_DianneOffersFocusBand
+	.globl VictoryRoad_B2F_Text_DianneOffersFocusBand
+VictoryRoad_B2F_Text_DianneOffersFocusBand: @ 0x0821A2B6
 	.string "このあたりは　からだが　ひえきって\nしゅぎょう　するのも　ままならぬ……\pだが　きあいが　あれば　だいじょうぶッ！\pおぬしも　この　きあいのハチマキで\nさむさに　たえてみせるのだッ！"
 	.byte EOS
-	.if (. - FieldScriptText_21A2B6) > 0x5c
-	.error "FieldScriptText_21A2B6 may not grow beyond its original slot"
+	.if (. - VictoryRoad_B2F_Text_DianneOffersFocusBand) > 0x5c
+	.error "VictoryRoad_B2F_Text_DianneOffersFocusBand may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21A2B6) < 0x5c
-	.space 0x5c - (. - FieldScriptText_21A2B6)
+	.if (. - VictoryRoad_B2F_Text_DianneOffersFocusBand) < 0x5c
+	.space 0x5c - (. - VictoryRoad_B2F_Text_DianneOffersFocusBand)
 	.endif
-	@ field-script:0x21A2AE FieldScriptText_21A312
-	.globl FieldScriptText_21A312
-FieldScriptText_21A312: @ 0x0821A312
+	@ field-script:0x21A2AE VictoryRoad_B2F_Text_DianneFocusIsEverything
+	.globl VictoryRoad_B2F_Text_DianneFocusIsEverything
+VictoryRoad_B2F_Text_DianneFocusIsEverything: @ 0x0821A312
 	.string "なにごとも　きあい　なのだーッ！！"
 	.byte EOS
-	.if (. - FieldScriptText_21A312) > 0x12
-	.error "FieldScriptText_21A312 may not grow beyond its original slot"
+	.if (. - VictoryRoad_B2F_Text_DianneFocusIsEverything) > 0x12
+	.error "VictoryRoad_B2F_Text_DianneFocusIsEverything may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21A312) < 0x12
-	.space 0x12 - (. - FieldScriptText_21A312)
+	.if (. - VictoryRoad_B2F_Text_DianneFocusIsEverything) < 0x12
+	.space 0x12 - (. - VictoryRoad_B2F_Text_DianneFocusIsEverything)
 	.endif
 	@ Embedded ROM bytes: file offset 0x21A324, size 0xD7
 	.byte 0x00, 0x00, 0x01, 0x31, 0xA3, 0x21, 0x08, 0x03, 0x74, 0xA3, 0x21, 0x08, 0x00, 0x21, 0xBA, 0x40

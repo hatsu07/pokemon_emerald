@@ -1,13 +1,13 @@
-	@ field-script:0x21E518 FieldScriptText_21E935
-	.globl FieldScriptText_21E935
-FieldScriptText_21E935: @ 0x0821E935
+	@ field-script:0x21E518 SSTidalRooms_Text_ExplainSnatch
+	.globl SSTidalRooms_Text_ExplainSnatch
+SSTidalRooms_Text_ExplainSnatch: @ 0x0821E935
 	.string "よこどり　という　わざは\nあいてが　つかおうとする　わざを\lじぶんで　つかって　しまうのです！"
 	.byte EOS
-	.if (. - FieldScriptText_21E935) > 0x30
-	.error "FieldScriptText_21E935 may not grow beyond its original slot"
+	.if (. - SSTidalRooms_Text_ExplainSnatch) > 0x30
+	.error "SSTidalRooms_Text_ExplainSnatch may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21E935) < 0x30
-	.space 0x30 - (. - FieldScriptText_21E935)
+	.if (. - SSTidalRooms_Text_ExplainSnatch) < 0x30
+	.space 0x30 - (. - SSTidalRooms_Text_ExplainSnatch)
 	.endif
 	@ Embedded ROM bytes: file offset 0x21E965, size 0x552
 	@ semanticized-mass: resolved embedded ROM pointers

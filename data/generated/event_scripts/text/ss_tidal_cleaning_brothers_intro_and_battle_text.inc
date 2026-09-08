@@ -1,13 +1,13 @@
-	@ field-script:0x21E3F2 FieldScriptText_21E44C
-	.globl FieldScriptText_21E44C
-FieldScriptText_21E44C: @ 0x0821E44C
+	@ field-script:0x21E3F2 SSTidalLowerDeck_Text_CleanupBrothersChantB
+	.globl SSTidalLowerDeck_Text_CleanupBrothersChantB
+SSTidalLowerDeck_Text_CleanupBrothersChantB: @ 0x0821E44C
 	.string "おれたち　おそうじ　ブラザーズ！\pあにきが　せんざい　ぶちまけてー\nおとうと　せっせと　みがくのさー"
 	.byte EOS
-	.if (. - FieldScriptText_21E44C) > 0x33
-	.error "FieldScriptText_21E44C may not grow beyond its original slot"
+	.if (. - SSTidalLowerDeck_Text_CleanupBrothersChantB) > 0x33
+	.error "SSTidalLowerDeck_Text_CleanupBrothersChantB may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21E44C) < 0x33
-	.space 0x33 - (. - FieldScriptText_21E44C)
+	.if (. - SSTidalLowerDeck_Text_CleanupBrothersChantB) < 0x33
+	.space 0x33 - (. - SSTidalLowerDeck_Text_CleanupBrothersChantB)
 	.endif
 
 	@ trainerbattle-cfg:0x21E3F9 TrainerBattleText_21E47F

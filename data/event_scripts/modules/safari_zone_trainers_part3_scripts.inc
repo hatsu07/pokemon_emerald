@@ -160,18 +160,18 @@ Route134_Text_HudsonPostBattle: @ 0x08262360
 	@ semantic recovery: script_data; byte-verified against linked ROM
 .globl EventScript_RepelWoreOff
 EventScript_RepelWoreOff: @ 0x08262393
-	loadword 0x00, FieldScriptText_26239C
+	loadword 0x00, CommonField_Text_RepelWoreOff
 	callstd 0x03
 	end
-	@ field-script:0x262395 FieldScriptText_26239C
-	.globl FieldScriptText_26239C
-FieldScriptText_26239C: @ 0x0826239C
+	@ field-script:0x262395 CommonField_Text_RepelWoreOff
+	.globl CommonField_Text_RepelWoreOff
+CommonField_Text_RepelWoreOff: @ 0x0826239C
 	.string "スプレーのこうかが　きれた{EOS}"
-	.if (. - FieldScriptText_26239C) > 0xe
-	.error "FieldScriptText_26239C may not grow beyond its original slot"
+	.if (. - CommonField_Text_RepelWoreOff) > 0xe
+	.error "CommonField_Text_RepelWoreOff may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_26239C) < 0xe
-	.space 0xe - (. - FieldScriptText_26239C)
+	.if (. - CommonField_Text_RepelWoreOff) < 0xe
+	.space 0xe - (. - CommonField_Text_RepelWoreOff)
 	.endif
 	.globl SafariZone_EventScript_OutOfBallsMidBattle
 	@ analyzed canonical ROM range 0x082623AA-0x082623CC

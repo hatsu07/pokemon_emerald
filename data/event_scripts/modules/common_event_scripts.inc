@@ -17,7 +17,7 @@ EventScriptData_JP_082440E6: @ 0x082440E6
 	goto_if 0x01, 0x08244122
 	releaseall
 	end
-	message FieldScriptText_243B4E
+	message CommonField_Text_NoPokemonCanFightWhiteOut
 	waitmessage
 	waitbuttonpress
 	.byte 0x25 @ special 0x014B; no matching SPECIAL_* constant
@@ -32,7 +32,7 @@ EventScriptData_JP_082440E6: @ 0x082440E6
 	end
 	setrespawn 0x0010
 	return
-	message FieldScriptText_243B4E
+	message CommonField_Text_NoPokemonCanFightWhiteOut
 	waitmessage
 	waitbuttonpress
 	setvar 0x8004, 0x0010
@@ -127,7 +127,7 @@ EventScriptData_JP_082440E6: @ 0x082440E6
 	loadword 0x00, gText_Rom_243E80
 	callstd 0x04
 	return
-	loadword 0x00, FieldScriptText_243EB4
+	loadword 0x00, CommonField_Text_PartyAndBoxesFull
 	callstd 0x04
 	release
 	end

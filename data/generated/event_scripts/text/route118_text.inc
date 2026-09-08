@@ -167,7 +167,7 @@ Route119_EventScript_CyclingTriathleteM: @ 0x081ED02C
 	.globl Route119_EventScript_RouteSignFortree
 Route119_EventScript_RouteSignFortree: @ 0x081ED035
 	.byte 0x0F, 0x00
-	.4byte FieldScriptText_1ED7E7 @ ROM pointer 0x081ED7E7
+	.4byte Route119_Text_RouteSignFortree @ ROM pointer 0x081ED7E7
 	@ semanticized-mass: resolved embedded ROM pointers
 	.byte 0x09, 0x03, 0x02
 	.globl Route119_EventScript_WeatherInstituteSign

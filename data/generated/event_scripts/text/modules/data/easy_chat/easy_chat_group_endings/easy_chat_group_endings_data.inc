@@ -1196,7 +1196,7 @@ BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ContinueChallengeLink: @ 0
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0000
 	setvar 0x8005, 0x0000
-	message FieldScriptText_226D53
+	message CommonLink_Text_CommunicationStandby
 	waitmessage
 	@ event command: special
 	special LinkRetireStatusWithBattleTowerPartner
@@ -1235,7 +1235,7 @@ BattleFrontier_BattleTowerMultiBattleRoom_EventScript_RetireChallengeLink: @ 0x0
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0001
 	setvar 0x8005, 0x0000
-	message FieldScriptText_226D53
+	message CommonLink_Text_CommunicationStandby
 	waitmessage
 	@ event command: special
 	special LinkRetireStatusWithBattleTowerPartner

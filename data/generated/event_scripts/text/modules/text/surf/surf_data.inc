@@ -1,42 +1,42 @@
-	@ field-script:0x244104 FieldScriptText_243B4E
-	.globl FieldScriptText_243B4E
-FieldScriptText_243B4E: @ 0x08243B4E
+	@ field-script:0x244104 CommonField_Text_NoPokemonCanFightWhiteOut
+	.globl CommonField_Text_NoPokemonCanFightWhiteOut
+CommonField_Text_NoPokemonCanFightWhiteOut: @ 0x08243B4E
 	.string "{0xFD}{0x01}の　てもとには\nたたかえるポケモンが　もういない！\p{0xFD}{0x01}は\nめのまえが　まっくらに　なった！{EOS}"
-	.if (. - FieldScriptText_243B4E) > 0x31
-	.error "FieldScriptText_243B4E may not grow beyond its original slot"
+	.if (. - CommonField_Text_NoPokemonCanFightWhiteOut) > 0x31
+	.error "CommonField_Text_NoPokemonCanFightWhiteOut may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243B4E) < 0x31
-	.space 0x31 - (. - FieldScriptText_243B4E)
+	.if (. - CommonField_Text_NoPokemonCanFightWhiteOut) < 0x31
+	.space 0x31 - (. - CommonField_Text_NoPokemonCanFightWhiteOut)
 	.endif
-	@ field-script:0x244D04 FieldScriptText_243B7F
-	.globl FieldScriptText_243B7F
-FieldScriptText_243B7F: @ 0x08243B7F
+	@ field-script:0x244D04 MatchCall_Text_RegisteredTrainerInPokenav
+	.globl MatchCall_Text_RegisteredTrainerInPokenav
+MatchCall_Text_RegisteredTrainerInPokenav: @ 0x08243B7F
 	.string "{0xFD}{0x02}の　{0xFD}{0x03}を\nポケナビに　とうろく　した！{EOS}"
-	.if (. - FieldScriptText_243B7F) > 0x17
-	.error "FieldScriptText_243B7F may not grow beyond its original slot"
+	.if (. - MatchCall_Text_RegisteredTrainerInPokenav) > 0x17
+	.error "MatchCall_Text_RegisteredTrainerInPokenav may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243B7F) < 0x17
-	.space 0x17 - (. - FieldScriptText_243B7F)
+	.if (. - MatchCall_Text_RegisteredTrainerInPokenav) < 0x17
+	.space 0x17 - (. - MatchCall_Text_RegisteredTrainerInPokenav)
 	.endif
-	@ field-script:0x1DC504 FieldScriptText_243B96
-	.globl FieldScriptText_243B96
-FieldScriptText_243B96: @ 0x08243B96
+	@ field-script:0x1DC504 SlateportCity_Text_SecretPowerClubComeBackAfterGettingTM
+	.globl SlateportCity_Text_SecretPowerClubComeBackAfterGettingTM
+SlateportCity_Text_SecretPowerClubComeBackAfterGettingTM: @ 0x08243B96
 	.string "「ひみつのちから」って\nわざマシン　しってる？\pおれら　わざマシン　「ひみつのちから」が\nだいすき　なんだ\pおれらの　メンバーが　どこかで　くれるから\nそれを　もらったら　また　おいで！\pきみも　メンバーとして\nひみつで　いいものを　うってあげるよ{EOS}"
-	.if (. - FieldScriptText_243B96) > 0x7d
-	.error "FieldScriptText_243B96 may not grow beyond its original slot"
+	.if (. - SlateportCity_Text_SecretPowerClubComeBackAfterGettingTM) > 0x7d
+	.error "SlateportCity_Text_SecretPowerClubComeBackAfterGettingTM may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243B96) < 0x7d
-	.space 0x7d - (. - FieldScriptText_243B96)
+	.if (. - SlateportCity_Text_SecretPowerClubComeBackAfterGettingTM) < 0x7d
+	.space 0x7d - (. - SlateportCity_Text_SecretPowerClubComeBackAfterGettingTM)
 	.endif
-	@ field-script:0x242AFA FieldScriptText_243C13
-	.globl FieldScriptText_243C13
-FieldScriptText_243C13: @ 0x08243C13
+	@ field-script:0x242AFA PokemonCenter_Text_PokerusExplanation
+	.globl PokemonCenter_Text_PokerusExplanation
+PokemonCenter_Text_PokerusExplanation: @ 0x08243C13
 	.string "おあずかりした　ポケモンに\nポケルスが　ついて　いるようです\pくわしいことは　わかって　いないのですが\nポケルスと　いうのは　ポケモンに　くっつく\lちいさな　せいめいたいで\lこれが　ついている　あいだ\lポケモンが　よく　そだつ　みたいです{EOS}"
-	.if (. - FieldScriptText_243C13) > 0x78
-	.error "FieldScriptText_243C13 may not grow beyond its original slot"
+	.if (. - PokemonCenter_Text_PokerusExplanation) > 0x78
+	.error "PokemonCenter_Text_PokerusExplanation may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243C13) < 0x78
-	.space 0x78 - (. - FieldScriptText_243C13)
+	.if (. - PokemonCenter_Text_PokerusExplanation) < 0x78
+	.space 0x78 - (. - PokemonCenter_Text_PokerusExplanation)
 	.endif
 	@ data/text/surf.inc:1 gText_WantToUseSurf
 	.globl gText_WantToUseSurf

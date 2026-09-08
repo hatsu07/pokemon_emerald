@@ -78,15 +78,15 @@ Text_BootUpPC: @ 0x08243B10
 	.if (. - Text_BootUpPC) < 0x15
 	.space 0x15 - (. - Text_BootUpPC)
 	.endif
-	@ field-script:0x2592C5 FieldScriptText_243B25
-	.globl FieldScriptText_243B25
-FieldScriptText_243B25: @ 0x08243B25
+	@ field-script:0x2592C5 CommonField_Text_CommunicationCanceled
+	.globl CommonField_Text_CommunicationCanceled
+CommonField_Text_CommunicationCanceled: @ 0x08243B25
 	.string "つうしんは　キャンセルされました{EOS}"
-	.if (. - FieldScriptText_243B25) > 0x11
-	.error "FieldScriptText_243B25 may not grow beyond its original slot"
+	.if (. - CommonField_Text_CommunicationCanceled) > 0x11
+	.error "CommonField_Text_CommunicationCanceled may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_243B25) < 0x11
-	.space 0x11 - (. - FieldScriptText_243B25)
+	.if (. - CommonField_Text_CommunicationCanceled) < 0x11
+	.space 0x11 - (. - CommonField_Text_CommunicationCanceled)
 	.endif
 	@ Embedded ROM bytes: file offset 0x243B36, size 0x18
 	.byte 0x23, 0x27, 0x50, 0x10, 0x00, 0xFD, 0x03, 0x16, 0xFE, 0x66, 0xA0, 0x58, 0x68, 0xAE, 0x71, 0x2D

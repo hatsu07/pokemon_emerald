@@ -226,15 +226,15 @@ MtPyre_Summit_Text_HearTheNewLegendOfHoenn: @ 0x082177A2
 	.if (. - MtPyre_Summit_Text_HearTheNewLegendOfHoenn) < 0x72
 	.space 0x72 - (. - MtPyre_Summit_Text_HearTheNewLegendOfHoenn)
 	.endif
-	@ field-script:0x216D18 FieldScriptText_217814
-	.globl FieldScriptText_217814
-FieldScriptText_217814: @ 0x08217814
+	@ field-script:0x216D18 MtPyre_Summit_Text_AncientRayquazaLegend
+	.globl MtPyre_Summit_Text_AncientRayquazaLegend
+MtPyre_Summit_Text_AncientRayquazaLegend: @ 0x08217814
 	.string "とおい　とおい　おおむかしの　こと……\pせかいでは　りくと　うみの　ポケモンが\nはげしい　たたかいを　くりひろげていた\pりくの　ポケモンは\nだいちを　もりあげ　じめんを　ひろげ\pうみの　ポケモンは\nあらなみを　おこして　うみを　ひろげた\p2ひきの　たたかいは　おわることなく\nこの　せかいは　もえさかる　ほのおと\lふきあれる　あらしで　うめつくされた\pそのとき！\nあらしの　なかから　まいおりて　きたのが\lおおぞらの　ポケモン……\pその　みどりに　かがやく　ポケモンは\n2ひきの　いかりを　しずめると\lまた　どこかへと　とびさって　いった\pどこか　とおい\nそらの　かなたへ……{EOS}"
-	.if (. - FieldScriptText_217814) > 0x121
-	.error "FieldScriptText_217814 may not grow beyond its original slot"
+	.if (. - MtPyre_Summit_Text_AncientRayquazaLegend) > 0x121
+	.error "MtPyre_Summit_Text_AncientRayquazaLegend may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_217814) < 0x121
-	.space 0x121 - (. - FieldScriptText_217814)
+	.if (. - MtPyre_Summit_Text_AncientRayquazaLegend) < 0x121
+	.space 0x121 - (. - MtPyre_Summit_Text_AncientRayquazaLegend)
 	.endif
 	@ Embedded ROM bytes: file offset 0x217935, size 0x8A
 	@ semanticized-mass: resolved embedded ROM pointers

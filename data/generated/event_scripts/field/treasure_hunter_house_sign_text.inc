@@ -1,12 +1,12 @@
-	@ field-script:0x1EE7B1 FieldScriptText_1EE96C
-	.globl FieldScriptText_1EE96C
-FieldScriptText_1EE96C: @ 0x081EE96C
+	@ field-script:0x1EE7B1 Route124_Text_TreasureHuntersHouseSign
+	.globl Route124_Text_TreasureHuntersHouseSign
+Route124_Text_TreasureHuntersHouseSign: @ 0x081EE96C
 	.string "「トレジャーハンターの　こや」{EOS}"
-	.if (. - FieldScriptText_1EE96C) > 0x10
-	.error "FieldScriptText_1EE96C may not grow beyond its original slot"
+	.if (. - Route124_Text_TreasureHuntersHouseSign) > 0x10
+	.error "Route124_Text_TreasureHuntersHouseSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EE96C) < 0x10
-	.space 0x10 - (. - FieldScriptText_1EE96C)
+	.if (. - Route124_Text_TreasureHuntersHouseSign) < 0x10
+	.space 0x10 - (. - Route124_Text_TreasureHuntersHouseSign)
 	.endif
 	@ Embedded ROM bytes: file offset 0x1EE97C, size 0x6AD
 	@ semanticized-mass: resolved embedded ROM pointers

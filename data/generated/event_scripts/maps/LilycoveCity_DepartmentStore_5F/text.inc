@@ -62,10 +62,10 @@ LilycoveCity_DepartmentStoreRooftop_EventScript_HideSaleWoman: @ 0x0820AE77
 LilycoveCity_DepartmentStoreRooftop_EventScript_SaleWoman: @ 0x0820AE7B
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemartdecoration 0x0820AE94
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end

@@ -1,10 +1,10 @@
-	@ field-script:0x20F30E FieldScriptText_20F355
+	@ field-script:0x20F30E SootopolisCity_House1_Text_BrickBreakBlackBeltOfferTM
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_20F355
-FieldScriptText_20F355: @ 0x0820F355
+	.globl SootopolisCity_House1_Text_BrickBreakBlackBeltOfferTM
+SootopolisCity_House1_Text_BrickBreakBlackBeltOfferTM: @ 0x0820F355
 	.string "うむう……\nルネシティに　こもること　30ねん……\pわしが　あみだした　ひっさつの　わざマシン！\nおまえに　ゆずろう！{EOS}"
-	.if (. - FieldScriptText_20F355) != 0x3c
-	.error "FieldScriptText_20F355 must retain its original byte length"
+	.if (. - SootopolisCity_House1_Text_BrickBreakBlackBeltOfferTM) != 0x3c
+	.error "SootopolisCity_House1_Text_BrickBreakBlackBeltOfferTM must retain its original byte length"
 	.endif
 	@ data/maps/SootopolisCity_House1/scripts.inc:34 SootopolisCity_House1_Text_ExplainBrickBreak
 	.globl SootopolisCity_House1_Text_ExplainBrickBreak

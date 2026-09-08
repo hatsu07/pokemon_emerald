@@ -58,21 +58,21 @@ BattleFrontier_BattlePyramidLobby_Text_SelectThreeMons: @ 0x0822C6EA
 	.if (. - BattleFrontier_BattlePyramidLobby_Text_SelectThreeMons) < 0x1e
 	.space 0x1e - (. - BattleFrontier_BattlePyramidLobby_Text_SelectThreeMons)
 	.endif
-	@ field-script:0x22C066 FieldScriptText_22C708
+	@ field-script:0x22C066 BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsLvOpen
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_22C708
-FieldScriptText_22C708: @ 0x0822C708
+	.globl BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsLvOpen
+BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsLvOpen: @ 0x0822C708
 	.string "ぼうけんしゃよ！！\pつれていける　ポケモンが\n3ひき　いないようですぞ！\pまた　ポケモンに　もたせている　どうぐは\nすべて　はずしてくだされ！\pなお　タマゴ{0xFD}{0x02}さんか　させる　ことは　できませんぞ！\pじゅんびが　できましたら\nまた　おこし　くだされ！{EOS}"
-	.if (. - FieldScriptText_22C708) != 0x7e
-	.error "FieldScriptText_22C708 must retain its original byte length"
+	.if (. - BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsLvOpen) != 0x7e
+	.error "BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsLvOpen must retain its original byte length"
 	.endif
-	@ field-script:0x22C059 FieldScriptText_22C786
+	@ field-script:0x22C059 BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsLv50
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_22C786
-FieldScriptText_22C786: @ 0x0822C786
+	.globl BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsLv50
+BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsLv50: @ 0x0822C786
 	.string "ぼうけんしゃよ！！\pつれていける　ポケモンが\n3ひき　いないようですぞ！\pつれていく　ためには　レベルが　50いかで\nすべて　ちがう　しゅるいの　ポケモンを\l3ひき　よういして　くだされ！\pまた　ポケモンに　もたせている　どうぐは\nすべて　はずしてくだされ！\pなお　タマゴ{0xFD}{0x02}さんか　させる　ことは　できませんぞ！\pじゅんびが　できましたら\nまた　おこし　くだされ！{EOS}"
-	.if (. - FieldScriptText_22C786) != 0xb8
-	.error "FieldScriptText_22C786 must retain its original byte length"
+	.if (. - BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsLv50) != 0xb8
+	.error "BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsLv50 must retain its original byte length"
 	.endif
 	@ data/maps/BattleFrontier_BattlePyramidLobby/scripts.inc:556 BattleFrontier_BattlePyramidLobby_Text_OkayToSaveBeforeChallenge
 	.globl BattleFrontier_BattlePyramidLobby_Text_OkayToSaveBeforeChallenge

@@ -385,15 +385,15 @@ SootopolisCity_Text_NameIsKiriHaveOneOfThese: @ 0x08263F33
 	.if (. - SootopolisCity_Text_NameIsKiriHaveOneOfThese) != 0x81
 	.error "SootopolisCity_Text_NameIsKiriHaveOneOfThese must retain its original byte length"
 	.endif
-	@ field-script:0x1E25F3 FieldScriptText_263FB4
-	.globl FieldScriptText_263FB4
-FieldScriptText_263FB4: @ 0x08263FB4
+	@ field-script:0x1E25F3 SootopolisCity_Text_KiriGiveFavoriteBerry
+	.globl SootopolisCity_Text_KiriGiveFavoriteBerry
+SootopolisCity_Text_KiriGiveFavoriteBerry: @ 0x08263FB4
 	.string "あと　{0xFD}{0x02}には　キリの　だいすきな\nこの　きのみも　あげちゃう！{EOS}"
-	.if (. - FieldScriptText_263FB4) > 0x21
-	.error "FieldScriptText_263FB4 may not grow beyond its original slot"
+	.if (. - SootopolisCity_Text_KiriGiveFavoriteBerry) > 0x21
+	.error "SootopolisCity_Text_KiriGiveFavoriteBerry may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_263FB4) < 0x21
-	.space 0x21 - (. - FieldScriptText_263FB4)
+	.if (. - SootopolisCity_Text_KiriGiveFavoriteBerry) < 0x21
+	.space 0x21 - (. - SootopolisCity_Text_KiriGiveFavoriteBerry)
 	.endif
 	@ data/text/berries.inc:210 SootopolisCity_Text_WhatKindOfWishInYourName
 	.globl SootopolisCity_Text_WhatKindOfWishInYourName

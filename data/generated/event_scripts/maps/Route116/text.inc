@@ -128,13 +128,13 @@ Route116_Text_NotWhatImLookingFor: @ 0x081EC2E9
 	.if (. - Route116_Text_NotWhatImLookingFor) < 0x29
 	.space 0x29 - (. - Route116_Text_NotWhatImLookingFor)
 	.endif
-	@ field-script:0x1EBC02 FieldScriptText_1EC312
+	@ field-script:0x1EBC02 Route116_Text_RouteSignRustboro
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1EC312
-FieldScriptText_1EC312: @ 0x081EC312
+	.globl Route116_Text_RouteSignRustboro
+Route116_Text_RouteSignRustboro: @ 0x081EC312
 	.string "ここは　116ばん　どうろ\n{ESCAPE}{0x02}　カナズミシティ{EOS}"
-	.if (. - FieldScriptText_1EC312) != 0x1a
-	.error "FieldScriptText_1EC312 must retain its original byte length"
+	.if (. - Route116_Text_RouteSignRustboro) != 0x1a
+	.error "Route116_Text_RouteSignRustboro must retain its original byte length"
 	.endif
 	@ data/maps/Route116/scripts.inc:447 Route116_Text_RusturfTunnelSign (+1 aliases)
 	.globl Route116_Text_RusturfTunnelSign_Copy_Rom_1EC32C

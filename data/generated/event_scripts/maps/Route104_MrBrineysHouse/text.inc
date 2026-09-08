@@ -143,10 +143,10 @@ Route104_PrettyPetalFlowerShop_EventScript_DontExplainBerries: @ 0x08211A43
 	callstd 0x04
 	return
 Route104_PrettyPetalFlowerShop_EventScript_SellDecorations: @ 0x08211A4C
-	message FieldScriptText_243927
+	message Route104_PrettyPetalFlowerShop_Text_Welcome
 	waitmessage
 	pokemartdecoration2 0x08211A64
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end

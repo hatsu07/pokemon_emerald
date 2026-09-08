@@ -128,25 +128,25 @@ SecretBase_Text_SkittyTV: @ 0x08246761
 	.if (. - SecretBase_Text_SkittyTV) < 0x21
 	.space 0x21 - (. - SecretBase_Text_SkittyTV)
 	.endif
-	@ field-script:0x245CB4 FieldScriptText_246782
-	.globl FieldScriptText_246782
-FieldScriptText_246782: @ 0x08246782
+	@ field-script:0x245CB4 SecretBase_Text_AlreadyHaveBaseMoveItHere
+	.globl SecretBase_Text_AlreadyHaveBaseMoveItHere
+SecretBase_Text_AlreadyHaveBaseMoveItHere: @ 0x08246782
 	.string "ひみつきちは　ひとつしか　つくれません！\p{0xFD}{0x02}　にある\nひみつきちを　ひっこし　しますか？{EOS}"
-	.if (. - FieldScriptText_246782) > 0x2e
-	.error "FieldScriptText_246782 may not grow beyond its original slot"
+	.if (. - SecretBase_Text_AlreadyHaveBaseMoveItHere) > 0x2e
+	.error "SecretBase_Text_AlreadyHaveBaseMoveItHere may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_246782) < 0x2e
-	.space 0x2e - (. - FieldScriptText_246782)
+	.if (. - SecretBase_Text_AlreadyHaveBaseMoveItHere) < 0x2e
+	.space 0x2e - (. - SecretBase_Text_AlreadyHaveBaseMoveItHere)
 	.endif
-	@ field-script:0x245CE2 FieldScriptText_2467B0
-	.globl FieldScriptText_2467B0
-FieldScriptText_2467B0: @ 0x082467B0
+	@ field-script:0x245CE2 SecretBase_Text_MoveCompleteUseSecretPower
+	.globl SecretBase_Text_MoveCompleteUseSecretPower
+SecretBase_Text_MoveCompleteUseSecretPower: @ 0x082467B0
 	.string "ひっこし　かんりょう！\pひみつのちからを　つかいますか？{EOS}"
-	.if (. - FieldScriptText_2467B0) > 0x1d
-	.error "FieldScriptText_2467B0 may not grow beyond its original slot"
+	.if (. - SecretBase_Text_MoveCompleteUseSecretPower) > 0x1d
+	.error "SecretBase_Text_MoveCompleteUseSecretPower may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2467B0) < 0x1d
-	.space 0x1d - (. - FieldScriptText_2467B0)
+	.if (. - SecretBase_Text_MoveCompleteUseSecretPower) < 0x1d
+	.space 0x1d - (. - SecretBase_Text_MoveCompleteUseSecretPower)
 	.endif
 	@ Embedded ROM bytes: file offset 0x2467CD, size 0x877
 	@ semanticized-mass: resolved embedded ROM pointers

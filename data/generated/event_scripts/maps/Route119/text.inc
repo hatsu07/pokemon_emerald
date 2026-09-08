@@ -146,13 +146,13 @@ Route119_Text_CanYourMonMakeSecretBase: @ 0x081ED7B3
 	.if (. - Route119_Text_CanYourMonMakeSecretBase) < 0x34
 	.space 0x34 - (. - Route119_Text_CanYourMonMakeSecretBase)
 	.endif
-	@ field-script:0x1ED037 FieldScriptText_1ED7E7
+	@ field-script:0x1ED037 Route119_Text_RouteSignFortree
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1ED7E7
-FieldScriptText_1ED7E7: @ 0x081ED7E7
+	.globl Route119_Text_RouteSignFortree
+Route119_Text_RouteSignFortree: @ 0x081ED7E7
 	.string "ここは　119ばん　どうろ\n{ESCAPE}{0x03}　ヒワマキシティ{EOS}"
-	.if (. - FieldScriptText_1ED7E7) != 0x1a
-	.error "FieldScriptText_1ED7E7 must retain its original byte length"
+	.if (. - Route119_Text_RouteSignFortree) != 0x1a
+	.error "Route119_Text_RouteSignFortree must retain its original byte length"
 	.endif
 	@ data/maps/Route119/scripts.inc:600 Route119_Text_WeatherInstitute
 	.globl Route119_Text_WeatherInstitute

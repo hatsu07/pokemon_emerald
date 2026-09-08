@@ -666,15 +666,15 @@ SlateportCity_Text_ExchangeWhatWithIt: @ 0x081DD734
 	.if (. - SlateportCity_Text_ExchangeWhatWithIt) < 0xf
 	.space 0xf - (. - SlateportCity_Text_ExchangeWhatWithIt)
 	.endif
-	@ field-script:0x1DC8CD FieldScriptText_1DD743
-	.globl FieldScriptText_1DD743
-FieldScriptText_1DD743: @ 0x081DD743
+	@ field-script:0x1DC8CD SlateportCity_Text_ConfirmBerryPowderExchange
+	.globl SlateportCity_Text_ConfirmBerryPowderExchange
+SlateportCity_Text_ConfirmBerryPowderExchange: @ 0x081DD743
 	.string "{0xFD}{0x02}　と\nこうかん　するのね？{EOS}"
-	.if (. - FieldScriptText_1DD743) > 0x10
-	.error "FieldScriptText_1DD743 may not grow beyond its original slot"
+	.if (. - SlateportCity_Text_ConfirmBerryPowderExchange) > 0x10
+	.error "SlateportCity_Text_ConfirmBerryPowderExchange may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1DD743) < 0x10
-	.space 0x10 - (. - FieldScriptText_1DD743)
+	.if (. - SlateportCity_Text_ConfirmBerryPowderExchange) < 0x10
+	.space 0x10 - (. - SlateportCity_Text_ConfirmBerryPowderExchange)
 	.endif
 	@ data/maps/SlateportCity/scripts.inc:1285 SlateportCity_Text_DontHaveEnoughBerryPowder
 	.globl SlateportCity_Text_DontHaveEnoughBerryPowder

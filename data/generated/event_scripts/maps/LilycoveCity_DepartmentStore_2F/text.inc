@@ -35,10 +35,10 @@ LilycoveCity_DepartmentStore_2F_Text_StockUpOnItems: @ 0x0820A9EB
 LilycoveCity_DepartmentStore_3F_EventScript_LeftClerk: @ 0x0820AA1A
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemart 0x0820AA34
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
@@ -48,10 +48,10 @@ LilycoveCity_DepartmentStore_3F_EventScript_LeftClerk: @ 0x0820AA1A
 LilycoveCity_DepartmentStore_3F_EventScript_RightClerk: @ 0x0820AA44
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemart 0x0820AA5C
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end

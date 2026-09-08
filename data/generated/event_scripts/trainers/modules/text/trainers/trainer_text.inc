@@ -2883,13 +2883,13 @@ Route110_Text_IsabelPostBattle: @ 0x0825B86E
 	.if (. - Route110_Text_IsabelPostBattle) != 0x22
 	.error "Route110_Text_IsabelPostBattle must retain its original byte length"
 	.endif
-	@ field-script:0x1E91B6 FieldScriptText_25B890
+	@ field-script:0x1E91B6 Route110_Text_IsabelWantsMoreBattles
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_25B890
-FieldScriptText_25B890: @ 0x0825B890
+	.globl Route110_Text_IsabelWantsMoreBattles
+Route110_Text_IsabelWantsMoreBattles: @ 0x0825B890
 	.string "わたしの　じまんは　こんなんじゃ\nおわりませんわ！\lなんかいも　つきあって　もらいますわよ！{EOS}"
-	.if (. - FieldScriptText_25B890) != 0x2f
-	.error "FieldScriptText_25B890 must retain its original byte length"
+	.if (. - Route110_Text_IsabelWantsMoreBattles) != 0x2f
+	.error "Route110_Text_IsabelWantsMoreBattles must retain its original byte length"
 	.endif
 	@ data/text/trainers.inc:857 Route110_Text_IsabelRematchIntro (+1 aliases)
 	.globl Route110_Text_IsabelRematchIntro

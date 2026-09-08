@@ -1,13 +1,13 @@
-	@ field-script:0x21E409 FieldScriptText_21E4B5
-	.globl FieldScriptText_21E4B5
-FieldScriptText_21E4B5: @ 0x0821E4B5
+	@ field-script:0x21E409 SSTidalLowerDeck_Text_CleanupBrothersChantA
+	.globl SSTidalLowerDeck_Text_CleanupBrothersChantA
+SSTidalLowerDeck_Text_CleanupBrothersChantA: @ 0x0821E4B5
 	.string "おれたち　おそうじ　ブラザーズ！\pあにきが　せんざい　ぶちまけてー\nおとうと　せっせと　みがくのさー"
 	.byte EOS
-	.if (. - FieldScriptText_21E4B5) > 0x33
-	.error "FieldScriptText_21E4B5 may not grow beyond its original slot"
+	.if (. - SSTidalLowerDeck_Text_CleanupBrothersChantA) > 0x33
+	.error "SSTidalLowerDeck_Text_CleanupBrothersChantA may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21E4B5) < 0x33
-	.space 0x33 - (. - FieldScriptText_21E4B5)
+	.if (. - SSTidalLowerDeck_Text_CleanupBrothersChantA) < 0x33
+	.space 0x33 - (. - SSTidalLowerDeck_Text_CleanupBrothersChantA)
 	.endif
 	@ Embedded ROM bytes: file offset 0x21E4E8, size 0x101
 	@ semanticized-mass: resolved embedded ROM pointers
@@ -15,11 +15,11 @@ FieldScriptText_21E4B5: @ 0x0821E4B5
 	.globl SSTidalRooms_EventScript_SnatchGiver
 SSTidalRooms_EventScript_SnatchGiver: @ 0x0821E4E9
 	.byte 0x6A, 0x5A, 0x2B, 0x04, 0x01, 0x06, 0x01, 0x20, 0xE5, 0x21, 0x08, 0x0F, 0x00
-	.4byte FieldScriptText_21E8E3 @ ROM pointer 0x0821E8E3
+	.4byte SSTidalRooms_Text_NotSuspiciousTakeThis @ ROM pointer 0x0821E8E3
 	.byte 0x09, 0x04, 0x1A, 0x00, 0x80, 0x51, 0x01, 0x1A, 0x01, 0x80, 0x01, 0x00, 0x09, 0x00, 0x21, 0x0D
 	.byte 0x80, 0x00, 0x00, 0x06, 0x01, 0xE0, 0x30, 0x24, 0x08, 0x29, 0x04, 0x01, 0x0F, 0x00, 0x35, 0xE9
 	.byte 0x21, 0x08, 0x09, 0x04, 0x6C, 0x02, 0x0F, 0x00
-	.4byte FieldScriptText_21E935 @ ROM pointer 0x0821E935
+	.4byte SSTidalRooms_Text_ExplainSnatch @ ROM pointer 0x0821E935
 	.byte 0x09, 0x04, 0x6C, 0x02
 	.globl SSTidalRooms_EventScript_Bed
 SSTidalRooms_EventScript_Bed: @ 0x0821E52A
@@ -32,7 +32,7 @@ SSTidalRooms_EventScript_Colton: @ 0x0821E540
 	.4byte TrainerBattleText_21E628 @ ROM pointer 0x0821E628
 	@ semanticized-mass: resolved embedded ROM pointers
 	.byte 0x0F, 0x00
-	.4byte FieldScriptText_21E637 @ ROM pointer 0x0821E637
+	.4byte SSTidalRooms_Text_ColtonPostBattle @ ROM pointer 0x0821E637
 	.byte 0x09, 0x06, 0x02
 	.globl SSTidalRooms_EventScript_Micah
 SSTidalRooms_EventScript_Micah: @ 0x0821E557
@@ -44,7 +44,7 @@ SSTidalRooms_EventScript_Thomas: @ 0x0821E56E
 	.4byte TrainerBattleText_21E6B2 @ ROM pointer 0x0821E6B2
 	.4byte TrainerBattleText_21E6C4 @ ROM pointer 0x0821E6C4
 	.byte 0x0F, 0x00
-	.4byte FieldScriptText_21E6D3 @ ROM pointer 0x0821E6D3
+	.4byte SSTidalRooms_Text_ThomasPostBattle @ ROM pointer 0x0821E6D3
 	@ semanticized-mass: resolved embedded ROM pointers
 	.byte 0x09, 0x06, 0x02
 	.globl SSTidalRooms_EventScript_Jed
@@ -62,7 +62,7 @@ SSTidalRooms_EventScript_Lea: @ 0x0821E5A0
 	.4byte TrainerBattleText_21E7D3 @ ROM pointer 0x0821E7D3
 	@ semanticized-mass: resolved embedded ROM pointers
 	.byte 0x0F, 0x00
-	.4byte FieldScriptText_21E7A3 @ ROM pointer 0x0821E7A3
+	.4byte SSTidalRooms_Text_LeaPostBattle @ ROM pointer 0x0821E7A3
 	.byte 0x09, 0x06, 0x02
 	.globl SSTidalRooms_EventScript_Garret
 SSTidalRooms_EventScript_Garret: @ 0x0821E5BB
@@ -74,5 +74,5 @@ SSTidalRooms_EventScript_Naomi: @ 0x0821E5D2
 	.4byte TrainerBattleText_21E86B @ ROM pointer 0x0821E86B
 	.4byte TrainerBattleText_21E894 @ ROM pointer 0x0821E894
 	.byte 0x0F, 0x00
-	.4byte FieldScriptText_21E8A3 @ ROM pointer 0x0821E8A3
+	.4byte SSTidalRooms_Text_NaomiPostBattle @ ROM pointer 0x0821E8A3
 	.byte 0x09, 0x06, 0x02

@@ -1,13 +1,13 @@
-	@ field-script:0x21E567 FieldScriptText_21E67E
-	.globl FieldScriptText_21E67E
-FieldScriptText_21E67E: @ 0x0821E67E
+	@ field-script:0x21E567 SSTidalRooms_Text_MicahPostBattle
+	.globl SSTidalRooms_Text_MicahPostBattle
+SSTidalRooms_Text_MicahPostBattle: @ 0x0821E67E
 	.string "にんげん　だけが　ともだち　じゃない\nわたしに　とっては　ポケモンが\lたいせつな　ともだち　なんだよ！"
 	.byte EOS
-	.if (. - FieldScriptText_21E67E) > 0x34
-	.error "FieldScriptText_21E67E may not grow beyond its original slot"
+	.if (. - SSTidalRooms_Text_MicahPostBattle) > 0x34
+	.error "SSTidalRooms_Text_MicahPostBattle may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21E67E) < 0x34
-	.space 0x34 - (. - FieldScriptText_21E67E)
+	.if (. - SSTidalRooms_Text_MicahPostBattle) < 0x34
+	.space 0x34 - (. - SSTidalRooms_Text_MicahPostBattle)
 	.endif
 
 	@ trainerbattle-cfg:0x21E56E TrainerBattleText_21E6B2

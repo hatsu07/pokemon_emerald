@@ -224,10 +224,10 @@ EverGrandeCity_PokemonLeague_1F_EventScript_Nurse: @ 0x082110FE
 EverGrandeCity_PokemonLeague_1F_EventScript_Clerk: @ 0x0821110C
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemart 0x08211124
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end

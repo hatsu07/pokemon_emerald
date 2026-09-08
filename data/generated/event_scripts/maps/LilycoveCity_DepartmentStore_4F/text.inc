@@ -52,10 +52,10 @@ LilycoveCity_DepartmentStore_5F_EventScript_BlockRoofStairs: @ 0x0820AC6E
 LilycoveCity_DepartmentStore_5F_EventScript_UpperLeftClerk: @ 0x0820AC7A
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemartdecoration2 0x0820AC94
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
@@ -65,10 +65,10 @@ LilycoveCity_DepartmentStore_5F_EventScript_UpperLeftClerk: @ 0x0820AC7A
 LilycoveCity_DepartmentStore_5F_EventScript_UpperRightClerk: @ 0x0820ACB0
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemartdecoration2 0x0820ACC8
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
@@ -78,10 +78,10 @@ LilycoveCity_DepartmentStore_5F_EventScript_UpperRightClerk: @ 0x0820ACB0
 LilycoveCity_DepartmentStore_5F_EventScript_LowerLeftClerk: @ 0x0820ACDE
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemartdecoration2 0x0820ACF8
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
@@ -91,10 +91,10 @@ LilycoveCity_DepartmentStore_5F_EventScript_LowerLeftClerk: @ 0x0820ACDE
 LilycoveCity_DepartmentStore_5F_EventScript_LowerRightClerk: @ 0x0820AD0E
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemartdecoration2 0x0820AD28
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end

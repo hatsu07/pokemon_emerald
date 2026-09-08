@@ -48,10 +48,10 @@ LilycoveCity_DepartmentStore_4F_EventScript_PokemonOnlyHaveFourMoves: @ 0x0820AB
 LilycoveCity_DepartmentStore_4F_EventScript_LeftClerk: @ 0x0820AB6A
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemart 0x0820AB84
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
@@ -62,10 +62,10 @@ LilycoveCity_DepartmentStore_4F_EventScript_RightClerk: @ 0x0820AB90
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemart 0x0820ABA8
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end

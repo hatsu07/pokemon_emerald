@@ -68,13 +68,13 @@ Route103_Text_ShortcutToOldale: @ 0x081E70DC
 	.if (. - Route103_Text_ShortcutToOldale) < 0x39
 	.space 0x39 - (. - Route103_Text_ShortcutToOldale)
 	.endif
-	@ field-script:0x1E6CB8 FieldScriptText_1E7115
+	@ field-script:0x1E6CB8 Route103_Text_RouteSignOldale
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1E7115
-FieldScriptText_1E7115: @ 0x081E7115
+	.globl Route103_Text_RouteSignOldale
+Route103_Text_RouteSignOldale: @ 0x081E7115
 	.string "ここは　103ばん　どうろ\n{ESCAPE}{0x01}　コトキタウン{EOS}"
-	.if (. - FieldScriptText_1E7115) != 0x19
-	.error "FieldScriptText_1E7115 must retain its original byte length"
+	.if (. - Route103_Text_RouteSignOldale) != 0x19
+	.error "Route103_Text_RouteSignOldale must retain its original byte length"
 	.endif
 	@ Embedded ROM bytes: file offset 0x1E712E, size 0x9BA
 	@ semanticized-mass: resolved embedded ROM pointers

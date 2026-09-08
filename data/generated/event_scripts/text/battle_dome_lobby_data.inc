@@ -1,12 +1,12 @@
-	@ field-script:0x226B44 FieldScriptText_226D53
-	.globl FieldScriptText_226D53
-FieldScriptText_226D53: @ 0x08226D53
+	@ field-script:0x226B44 CommonLink_Text_CommunicationStandby
+	.globl CommonLink_Text_CommunicationStandby
+CommonLink_Text_CommunicationStandby: @ 0x08226D53
 	.string "つうしん　たいきちゅう……{EOS}"
-	.if (. - FieldScriptText_226D53) > 0xe
-	.error "FieldScriptText_226D53 may not grow beyond its original slot"
+	.if (. - CommonLink_Text_CommunicationStandby) > 0xe
+	.error "CommonLink_Text_CommunicationStandby may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_226D53) < 0xe
-	.space 0xe - (. - FieldScriptText_226D53)
+	.if (. - CommonLink_Text_CommunicationStandby) < 0xe
+	.space 0xe - (. - CommonLink_Text_CommunicationStandby)
 	.endif
 	@ asm/field_specials.s:7592 Task_LinkRetireStatusWithBattleTowerPartner
 	@ Preserve exact byte length: semantic suffix text pointer.

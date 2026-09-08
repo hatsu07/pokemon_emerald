@@ -147,7 +147,7 @@ LilycoveCity_DepartmentStore_1F_EventScript_RecordPrizeNoRoom: @ 0x0820A6FA
 	goto LilycoveCity_DepartmentStore_1F_EventScript_NoRoomForPrize
 	.byte 0x02
 LilycoveCity_DepartmentStore_1F_EventScript_NoRoomForPrize: @ 0x0820A70A
-	loadword 0x00, FieldScriptText_263406
+	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_NoRoomForLotteryPrize
 	callstd 0x04
 	release
 	end

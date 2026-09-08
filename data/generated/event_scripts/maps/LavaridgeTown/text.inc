@@ -8,15 +8,15 @@ LavaridgeTown_Text_MayNiceBadgesTakeThis: @ 0x081E594F
 	.if (. - LavaridgeTown_Text_MayNiceBadgesTakeThis) < 0x7d
 	.space 0x7d - (. - LavaridgeTown_Text_MayNiceBadgesTakeThis)
 	.endif
-	@ field-script:0x1E575D FieldScriptText_1E59CC
-	.globl FieldScriptText_1E59CC
-FieldScriptText_1E59CC: @ 0x081E59CC
+	@ field-script:0x1E575D LavaridgeTown_Text_MayAfterGivingGoGoggles
+	.globl LavaridgeTown_Text_MayAfterGivingGoGoggles
+LavaridgeTown_Text_MayAfterGivingGoGoggles: @ 0x081E59CC
 	.string "ハルカ『その　ゴーゴーゴーグルが　あると\n111ばん　どうろの　さばくにも\lはいれるように　なるんだよ！\pそれにしても　{0xFD}{0x01}{0xFD}{0x05}\nポケモンジムに　ちょうせん　だなんて……\pあたしに　まけたくない　からって\nがんばって　いるのね！\pじゃあ　あたし　トウカで　{0xFD}{0x01}{0xFD}{0x05}の\nおとうさんに　ちょうせん　しようかな？\p{0xFD}{0x01}{0xFD}{0x05}　じゃあ　またね！{EOS}"
-	.if (. - FieldScriptText_1E59CC) > 0xa8
-	.error "FieldScriptText_1E59CC may not grow beyond its original slot"
+	.if (. - LavaridgeTown_Text_MayAfterGivingGoGoggles) > 0xa8
+	.error "LavaridgeTown_Text_MayAfterGivingGoGoggles may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1E59CC) < 0xa8
-	.space 0xa8 - (. - FieldScriptText_1E59CC)
+	.if (. - LavaridgeTown_Text_MayAfterGivingGoGoggles) < 0xa8
+	.space 0xa8 - (. - LavaridgeTown_Text_MayAfterGivingGoGoggles)
 	.endif
 	@ data/maps/LavaridgeTown/scripts.inc:298 LavaridgeTown_Text_BrendanNiceBadgesTakeThis
 	.globl LavaridgeTown_Text_BrendanNiceBadgesTakeThis
@@ -128,15 +128,15 @@ LavaridgeTown_Text_OhYouLikeHotSprings: @ 0x081E5D2A
 	.if (. - LavaridgeTown_Text_OhYouLikeHotSprings) < 0x29
 	.space 0x29 - (. - LavaridgeTown_Text_OhYouLikeHotSprings)
 	.endif
-	@ field-script:0x1E58B1 FieldScriptText_1E5D53
-	.globl FieldScriptText_1E5D53
-FieldScriptText_1E5D53: @ 0x081E5D53
+	@ field-script:0x1E58B1 LavaridgeTown_Text_TrainingInHotSprings
+	.globl LavaridgeTown_Text_TrainingInHotSprings
+LavaridgeTown_Text_TrainingInHotSprings: @ 0x081E5D53
 	.string "あたし　アスナさん　みたいに\nすてきで　つよい　ジムリーダーに　なるため\lまいにち　おんせんに　はいってるの！{EOS}"
-	.if (. - FieldScriptText_1E5D53) > 0x38
-	.error "FieldScriptText_1E5D53 may not grow beyond its original slot"
+	.if (. - LavaridgeTown_Text_TrainingInHotSprings) > 0x38
+	.error "LavaridgeTown_Text_TrainingInHotSprings may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1E5D53) < 0x38
-	.space 0x38 - (. - FieldScriptText_1E5D53)
+	.if (. - LavaridgeTown_Text_TrainingInHotSprings) < 0x38
+	.space 0x38 - (. - LavaridgeTown_Text_TrainingInHotSprings)
 	.endif
 	@ data/maps/LavaridgeTown/scripts.inc:380 LavaridgeTown_Text_IfPokemonInHotSprings
 	.globl LavaridgeTown_Text_IfPokemonInHotSprings

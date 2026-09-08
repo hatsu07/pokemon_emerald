@@ -98,21 +98,21 @@ Kecleon_Text_UseDevonScopeMonAttacked: @ 0x081EE05A
 	.if (. - Kecleon_Text_UseDevonScopeMonAttacked) < 0x49
 	.space 0x49 - (. - Kecleon_Text_UseDevonScopeMonAttacked)
 	.endif
-	@ field-script:0x1EDC3F FieldScriptText_1EE0A3
+	@ field-script:0x1EDC3F Route120_Text_RouteSignFortree
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1EE0A3
-FieldScriptText_1EE0A3: @ 0x081EE0A3
+	.globl Route120_Text_RouteSignFortree
+Route120_Text_RouteSignFortree: @ 0x081EE0A3
 	.string "ここは　120ばん　どうろ\n{ESCAPE}{0x02}　ヒワマキシティ{EOS}"
-	.if (. - FieldScriptText_1EE0A3) != 0x1a
-	.error "FieldScriptText_1EE0A3 must retain its original byte length"
+	.if (. - Route120_Text_RouteSignFortree) != 0x1a
+	.error "Route120_Text_RouteSignFortree must retain its original byte length"
 	.endif
-	@ field-script:0x1EDC48 FieldScriptText_1EE0BD
+	@ field-script:0x1EDC48 Route120_Text_RouteSign121
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1EE0BD
-FieldScriptText_1EE0BD: @ 0x081EE0BD
+	.globl Route120_Text_RouteSign121
+Route120_Text_RouteSign121: @ 0x081EE0BD
 	.string "{ESCAPE}{0x03}　121ばん　どうろ\n{ESCAPE}{0x02}　120ばん　どうろ{EOS}"
-	.if (. - FieldScriptText_1EE0BD) != 0x1c
-	.error "FieldScriptText_1EE0BD must retain its original byte length"
+	.if (. - Route120_Text_RouteSign121) != 0x1c
+	.error "Route120_Text_RouteSign121 must retain its original byte length"
 	.endif
 	@ Embedded ROM bytes: file offset 0x1EE0D9, size 0x25E
 	@ semanticized-mass: resolved embedded ROM pointers

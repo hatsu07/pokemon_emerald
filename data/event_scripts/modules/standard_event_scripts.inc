@@ -773,7 +773,7 @@ EventScriptData_JP_08242A21:
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x08242A4B
 	end
-	message FieldScriptText_243C13
+	message PokemonCenter_Text_PokerusExplanation
 	setflag 0x0111
 	return
 	checkflag 0x0159
@@ -981,7 +981,7 @@ EventScriptData_JP_08242E1E: @ 0x08242E1E
 	.byte 0x25 @ special 0x00D6; no matching SPECIAL_* constant found
 	.2byte 0x00D6
 	playse 0x0004
-	loadword 0x00, FieldScriptText_2436B8
+	loadword 0x00, CommonPC_Text_PlayerBootedUpPC
 	callstd 0x04
 	goto EventScriptData_JP_08242E38
 	end
@@ -1279,7 +1279,7 @@ EventScriptData_JP_0824311B: @ 0x0824311B
 	@ semanticized-mass: resolved embedded ROM pointers
 	@ ANALYSIS: CLEAN_CFG_RECOVERY addr=0x0824311B size=0x1 commands=1
 	lockall
-	loadword 0x00, FieldScriptText_1F0308
+	loadword 0x00, PlayersHouse_2F_Text_LookedAtHoennMap
 	@ ANALYSIS: CLEAN_CFG_RECOVERY addr=0x08243122 size=0xB8 commands=6
 	callstd 0x04
 	fadescreen 0x01

@@ -1,13 +1,13 @@
-	@ field-script:0x21E599 FieldScriptText_21E722
-	.globl FieldScriptText_21E722
-FieldScriptText_21E722: @ 0x0821E722
+	@ field-script:0x21E599 SSTidalRooms_Text_JedPostBattle
+	.globl SSTidalRooms_Text_JedPostBattle
+SSTidalRooms_Text_JedPostBattle: @ 0x0821E722
 	.string "ジン『ぼくたちの　ラブラブ　パワーでも\nかてないのは　はじめて　だよ！\lきみは　すごい　トレーナー　なんだね！"
 	.byte EOS
-	.if (. - FieldScriptText_21E722) > 0x38
-	.error "FieldScriptText_21E722 may not grow beyond its original slot"
+	.if (. - SSTidalRooms_Text_JedPostBattle) > 0x38
+	.error "SSTidalRooms_Text_JedPostBattle may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21E722) < 0x38
-	.space 0x38 - (. - FieldScriptText_21E722)
+	.if (. - SSTidalRooms_Text_JedPostBattle) < 0x38
+	.space 0x38 - (. - SSTidalRooms_Text_JedPostBattle)
 	.endif
 
 	@ trainerbattle-cfg:0x21E585 TrainerBattleText_21E75A

@@ -1,13 +1,13 @@
-	@ field-script:0x21E5B4 FieldScriptText_21E7A3
-	.globl FieldScriptText_21E7A3
-FieldScriptText_21E7A3: @ 0x0821E7A3
+	@ field-script:0x21E5B4 SSTidalRooms_Text_LeaPostBattle
+	.globl SSTidalRooms_Text_LeaPostBattle
+SSTidalRooms_Text_LeaPostBattle: @ 0x0821E7A3
 	.string "カホ『ふたりの　ラブラブ　パワーでも\nかてない　だなんて\lあなた　すごい　トレーナー　なのね！"
 	.byte EOS
-	.if (. - FieldScriptText_21E7A3) > 0x30
-	.error "FieldScriptText_21E7A3 may not grow beyond its original slot"
+	.if (. - SSTidalRooms_Text_LeaPostBattle) > 0x30
+	.error "SSTidalRooms_Text_LeaPostBattle may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21E7A3) < 0x30
-	.space 0x30 - (. - FieldScriptText_21E7A3)
+	.if (. - SSTidalRooms_Text_LeaPostBattle) < 0x30
+	.space 0x30 - (. - SSTidalRooms_Text_LeaPostBattle)
 	.endif
 
 	@ trainerbattle-cfg:0x21E5A0 TrainerBattleText_21E7D3

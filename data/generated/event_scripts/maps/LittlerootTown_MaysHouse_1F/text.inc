@@ -412,7 +412,7 @@ RivalsHouse_2F_EventScript_MayPostLilycove: @ 0x081F0D69
 RivalsHouse_2F_EventScript_BrendanPostLilycove: @ 0x081F0D7B
 	checkflag 0x0125
 	goto_if 0x01, RivalsHouse_2F_EventScript_BrendanWhereShouldIGoNext
-	loadword 0x00, FieldScriptText_1F117C
+	loadword 0x00, RivalsHouse_2F_Text_BrendanPostLilycovePokedex
 	callstd 0x04
 	return
 RivalsHouse_2F_EventScript_MayWhereShouldIGoNext: @ 0x081F0D8D

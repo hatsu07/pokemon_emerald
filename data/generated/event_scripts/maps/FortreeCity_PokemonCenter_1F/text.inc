@@ -37,10 +37,10 @@ FortreeCity_PokemonCenter_1F_Text_DoYouKnowAboutPokenav: @ 0x08204D21
 FortreeCity_Mart_EventScript_Clerk: @ 0x08204DBE
 	lock
 	faceplayer
-	message FieldScriptText_24390F
+	message CommonShop_Text_Welcome
 	waitmessage
 	pokemart 0x08204DD8
-	loadword 0x00, FieldScriptText_243920
+	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
