@@ -1122,6 +1122,8 @@ gBattleStringJP_ELECTRICITYWEAKENED: @ 0x085AA448
 
 	@ src/battle_message.c:471 battle_message_line_471
 	.globl gText_Rom_5AA45A
+	.globl gBattleStringJP_FIREWEAKENED
+gBattleStringJP_FIREWEAKENED: @ STRINGID STRINGID_FIREWEAKENED semantic alias; opaque base retained
 gText_Rom_5AA45A: @ 0x085AA45A
 	.string "ほのおの いりょくが よわまった!{EOS}"
 	.if (. - gText_Rom_5AA45A) > 0x12
@@ -1134,6 +1136,8 @@ gText_Rom_5AA45A: @ 0x085AA45A
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xFD, 0x0F, 0x1A, 0x00, 0xFD, 0x16, 0x2D, 0xFE, 0x1B, 0x2B, 0x50, 0x13, 0x07, 0x10, 0xAB, 0xFF
 	.globl gText_Rom_5AA47C
+	.globl gBattleStringJP_SOOTHINGAROMA
+gBattleStringJP_SOOTHINGAROMA: @ STRINGID STRINGID_SOOTHINGAROMA semantic alias; opaque base retained
 gText_Rom_5AA47C: @ 0x085AA47C
 	.string "ここちよい かおりが ひろがった!{EOS}"
 	.if (. - gText_Rom_5AA47C) > 0x12
@@ -1339,6 +1343,8 @@ gText_Rom_5AA797: @ 0x085AA797
 
 	@ src/battle_message.c:469 battle_message_line_469
 	.globl gText_Rom_5AA7BC
+	.globl gBattleStringJP_PKMNTRANSFORMED
+gBattleStringJP_PKMNTRANSFORMED: @ STRINGID STRINGID_PKMNTRANSFORMED semantic alias; opaque base retained
 gText_Rom_5AA7BC: @ 0x085AA7BC
 	.string "{B_SCR_NAME_WITH_PREFIX}の すがたが\nへんかした!{EOS}"
 	.if (. - gText_Rom_5AA7BC) > 0x10

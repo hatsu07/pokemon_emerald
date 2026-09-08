@@ -385,15 +385,15 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gText_Rom_5AA746 + 0x3F
 	.4byte gBattleStringJP_PKMNSXCUREDYPROBLEM @ +0x4B0
 	.4byte gText_Rom_5AA797 + 0x17 @ +0x4B4
-	.4byte gText_Rom_5AA7BC @ +0x4B8
+	.4byte gBattleStringJP_PKMNTRANSFORMED @ +0x4B8
 	.4byte gBattleStringJP_ELECTRICITYWEAKENED @ +0x4BC
-	.4byte gText_Rom_5AA45A @ +0x4C0
+	.4byte gBattleStringJP_FIREWEAKENED @ +0x4C0
 	.4byte gBattleStringJP_PKMNHIDUNDERWATER @ +0x4C4
-	.4byte gText_Rom_5A9C6F @ +0x4C8
+	.4byte gBattleStringJP_PKMNSPRANGUP @ +0x4C8
 	.4byte gBattleStringJP_HMMOVESCANTBEFORGOTTEN @ +0x4CC
 	.4byte gText_Rom_5AA45A + 0x12 @ +0x4D0
 	.4byte gBattleMessageData_085AAD22 @ +0x4D4
-	.4byte gText_Rom_5AA47C @ +0x4D8
+	.4byte gBattleStringJP_SOOTHINGAROMA @ +0x4D8
 	@ ANALYSIS: POINTER_TABLE entries=3 size=0xC
 	.4byte gText_Rom_5AA47C + 0x12
 	.4byte gText_Rom_5AA47C + 0x2D

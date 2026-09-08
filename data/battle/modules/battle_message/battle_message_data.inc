@@ -16,6 +16,8 @@ gBattleStringJP_PKMNHIDUNDERWATER: @ 0x085A9C5C
 
 	@ src/battle_message.c:473 battle_message_line_473
 	.globl gText_Rom_5A9C6F
+	.globl gBattleStringJP_PKMNSPRANGUP
+gBattleStringJP_PKMNSPRANGUP: @ STRINGID STRINGID_PKMNSPRANGUP semantic alias; opaque base retained
 gText_Rom_5A9C6F: @ 0x085A9C6F
 	.string "{B_ATK_NAME_WITH_PREFIX}は\nとびはねた!{EOS}"
 	.if (. - gText_Rom_5A9C6F) > 0xb
