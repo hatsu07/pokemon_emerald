@@ -144,360 +144,376 @@ gText_Rom_5618EC: @ 0x085618EC
 	.2byte 0x0000, 0x0000, 0xFFFF, 0x0000, 0x00D1
 .elseif .L__inc_fragment_select_8b5791fcba36 == 3
 	@ src/data/easy_chat/easy_chat_group_people.h:4 easy_chat_group_people_line_4 (+1 aliases)
-	.globl gText_Rom_575720
-gText_Rom_575720: @ 0x08575720
+	.globl gEasyChatWordJP_People_Index00
+gEasyChatWordJP_People_Index00: @ 0x08575720
 	.string "あいて{EOS}"
-	.if (. - gText_Rom_575720) > 0x4
-	.error "gText_Rom_575720 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index00) > 0x4
+	.error "gEasyChatWordJP_People_Index00 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_575720) < 0x4
-	.space 0x4 - (. - gText_Rom_575720)
+	.if (. - gEasyChatWordJP_People_Index00) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_People_Index00)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:10 easy_chat_group_people_line_10
-	.globl gText_Rom_575724
-gText_Rom_575724: @ 0x08575724
+	.globl gEasyChatWordJP_People_Index01
+gEasyChatWordJP_People_Index01: @ 0x08575724
 	.string "あたし{EOS}"
-	.if (. - gText_Rom_575724) > 0x4
-	.error "gText_Rom_575724 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index01) > 0x4
+	.error "gEasyChatWordJP_People_Index01 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_575724) < 0x4
-	.space 0x4 - (. - gText_Rom_575724)
+	.if (. - gEasyChatWordJP_People_Index01) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_People_Index01)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:16 easy_chat_group_people_line_16
-	.globl gText_Rom_575728
-gText_Rom_575728: @ 0x08575728
+	.globl gEasyChatWordJP_People_Index02
+gEasyChatWordJP_People_Index02: @ 0x08575728
 	.string "あなた{EOS}"
-	.if (. - gText_Rom_575728) > 0x4
-	.error "gText_Rom_575728 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index02) > 0x4
+	.error "gEasyChatWordJP_People_Index02 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_575728) < 0x4
-	.space 0x4 - (. - gText_Rom_575728)
+	.if (. - gEasyChatWordJP_People_Index02) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_People_Index02)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:22 easy_chat_group_people_line_22
-	.globl gText_Rom_57572C
-gText_Rom_57572C: @ 0x0857572C
+	.globl gEasyChatWordJP_People_Index03
+gEasyChatWordJP_People_Index03: @ 0x0857572C
 	.string "あなたが{EOS}"
-	.if (. - gText_Rom_57572C) > 0x5
-	.error "gText_Rom_57572C may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index03) > 0x5
+	.error "gEasyChatWordJP_People_Index03 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57572C) < 0x5
-	.space 0x5 - (. - gText_Rom_57572C)
+	.if (. - gEasyChatWordJP_People_Index03) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_People_Index03)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:28 easy_chat_group_people_line_28
-	.globl gText_Rom_575731
-gText_Rom_575731: @ 0x08575731
+	.globl gEasyChatWordJP_People_Index04
+gEasyChatWordJP_People_Index04: @ 0x08575731
 	.string "あなたに{EOS}"
-	.if (. - gText_Rom_575731) > 0x5
-	.error "gText_Rom_575731 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index04) > 0x5
+	.error "gEasyChatWordJP_People_Index04 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_575731) < 0x5
-	.space 0x5 - (. - gText_Rom_575731)
+	.if (. - gEasyChatWordJP_People_Index04) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_People_Index04)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:34 easy_chat_group_people_line_34
-	.globl gText_Rom_575736
-gText_Rom_575736: @ 0x08575736
+	.globl gEasyChatWordJP_People_Index05
+gEasyChatWordJP_People_Index05: @ 0x08575736
 	.string "あなたの{EOS}"
-	.if (. - gText_Rom_575736) > 0x5
-	.error "gText_Rom_575736 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index05) > 0x5
+	.error "gEasyChatWordJP_People_Index05 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_575736) < 0x5
-	.space 0x5 - (. - gText_Rom_575736)
+	.if (. - gEasyChatWordJP_People_Index05) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_People_Index05)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:40 easy_chat_group_people_line_40
-	.globl gText_Rom_57573B
-gText_Rom_57573B: @ 0x0857573B
+	.globl gEasyChatWordJP_People_Index06
+gEasyChatWordJP_People_Index06: @ 0x0857573B
 	.string "あなたは{EOS}"
-	.if (. - gText_Rom_57573B) > 0x5
-	.error "gText_Rom_57573B may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index06) > 0x5
+	.error "gEasyChatWordJP_People_Index06 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57573B) < 0x5
-	.space 0x5 - (. - gText_Rom_57573B)
+	.if (. - gEasyChatWordJP_People_Index06) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_People_Index06)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:46 easy_chat_group_people_line_46
-	.globl gText_Rom_575740
-gText_Rom_575740: @ 0x08575740
+	.globl gEasyChatWordJP_People_Index07
+gEasyChatWordJP_People_Index07: @ 0x08575740
 	.string "あなたを{EOS}"
-	.if (. - gText_Rom_575740) > 0x5
-	.error "gText_Rom_575740 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index07) > 0x5
+	.error "gEasyChatWordJP_People_Index07 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_575740) < 0x5
-	.space 0x5 - (. - gText_Rom_575740)
+	.if (. - gEasyChatWordJP_People_Index07) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_People_Index07)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:52 easy_chat_group_people_line_52
-	.globl gText_Rom_575745
-gText_Rom_575745: @ 0x08575745
+	.globl gEasyChatWordJP_People_Index08
+gEasyChatWordJP_People_Index08: @ 0x08575745
 	.string "おかあさん{EOS}"
-	.if (. - gText_Rom_575745) > 0x6
-	.error "gText_Rom_575745 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index08) > 0x6
+	.error "gEasyChatWordJP_People_Index08 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_575745) < 0x6
-	.space 0x6 - (. - gText_Rom_575745)
+	.if (. - gEasyChatWordJP_People_Index08) < 0x6
+	.space 0x6 - (. - gEasyChatWordJP_People_Index08)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:58 easy_chat_group_people_line_58 (+1 aliases)
-	.globl gText_Rom_57574B
-gText_Rom_57574B: @ 0x0857574B
+	.globl gEasyChatWordJP_People_Index09
+gEasyChatWordJP_People_Index09: @ 0x0857574B
 	.string "おじいさん{EOS}"
-	.if (. - gText_Rom_57574B) > 0x6
-	.error "gText_Rom_57574B may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index09) > 0x6
+	.error "gEasyChatWordJP_People_Index09 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57574B) < 0x6
-	.space 0x6 - (. - gText_Rom_57574B)
+	.if (. - gEasyChatWordJP_People_Index09) < 0x6
+	.space 0x6 - (. - gEasyChatWordJP_People_Index09)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:64 easy_chat_group_people_line_64
-	.globl gText_Rom_575751
-gText_Rom_575751: @ 0x08575751
+	.globl gEasyChatWordJP_People_Index10
+gEasyChatWordJP_People_Index10: @ 0x08575751
 	.string "おじさん{EOS}"
-	.if (. - gText_Rom_575751) > 0x5
-	.error "gText_Rom_575751 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index10) > 0x5
+	.error "gEasyChatWordJP_People_Index10 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_575751) < 0x5
-	.space 0x5 - (. - gText_Rom_575751)
+	.if (. - gEasyChatWordJP_People_Index10) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_People_Index10)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:70 easy_chat_group_people_line_70
-	.globl gText_Rom_575756
-gText_Rom_575756: @ 0x08575756
+	.globl gEasyChatWordJP_People_Index11
+gEasyChatWordJP_People_Index11: @ 0x08575756
 	.string "おとうさん{EOS}"
-	.if (. - gText_Rom_575756) > 0x6
-	.error "gText_Rom_575756 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index11) > 0x6
+	.error "gEasyChatWordJP_People_Index11 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_575756) < 0x6
-	.space 0x6 - (. - gText_Rom_575756)
+	.if (. - gEasyChatWordJP_People_Index11) < 0x6
+	.space 0x6 - (. - gEasyChatWordJP_People_Index11)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:76 easy_chat_group_people_line_76
-	.globl gText_Rom_57575C
-gText_Rom_57575C: @ 0x0857575C
+	.globl gEasyChatWordJP_People_Index12
+gEasyChatWordJP_People_Index12: @ 0x0857575C
 	.string "おとこのこ{EOS}"
-	.if (. - gText_Rom_57575C) > 0x6
-	.error "gText_Rom_57575C may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index12) > 0x6
+	.error "gEasyChatWordJP_People_Index12 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57575C) < 0x6
-	.space 0x6 - (. - gText_Rom_57575C)
+	.if (. - gEasyChatWordJP_People_Index12) < 0x6
+	.space 0x6 - (. - gEasyChatWordJP_People_Index12)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:82 easy_chat_group_people_line_82
-	.globl gText_Rom_575762
-gText_Rom_575762: @ 0x08575762
+	.globl gEasyChatWordJP_People_Index13
+gEasyChatWordJP_People_Index13: @ 0x08575762
 	.string "おとな{EOS}"
-	.if (. - gText_Rom_575762) > 0x4
-	.error "gText_Rom_575762 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index13) > 0x4
+	.error "gEasyChatWordJP_People_Index13 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_575762) < 0x4
-	.space 0x4 - (. - gText_Rom_575762)
+	.if (. - gEasyChatWordJP_People_Index13) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_People_Index13)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:88 easy_chat_group_people_line_88
-	.globl gText_Rom_575766
-gText_Rom_575766: @ 0x08575766
+	.globl gEasyChatWordJP_People_Index14
+gEasyChatWordJP_People_Index14: @ 0x08575766
 	.string "おにいさん{EOS}"
-	.if (. - gText_Rom_575766) > 0x6
-	.error "gText_Rom_575766 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index14) > 0x6
+	.error "gEasyChatWordJP_People_Index14 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_575766) < 0x6
-	.space 0x6 - (. - gText_Rom_575766)
+	.if (. - gEasyChatWordJP_People_Index14) < 0x6
+	.space 0x6 - (. - gEasyChatWordJP_People_Index14)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:94 easy_chat_group_people_line_94 (+1 aliases)
-	.globl gText_Rom_57576C
-gText_Rom_57576C: @ 0x0857576C
+	.globl gEasyChatWordJP_People_Index15
+gEasyChatWordJP_People_Index15: @ 0x0857576C
 	.string "おねえさん{EOS}"
-	.if (. - gText_Rom_57576C) > 0x6
-	.error "gText_Rom_57576C may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index15) > 0x6
+	.error "gEasyChatWordJP_People_Index15 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57576C) < 0x6
-	.space 0x6 - (. - gText_Rom_57576C)
+	.if (. - gEasyChatWordJP_People_Index15) < 0x6
+	.space 0x6 - (. - gEasyChatWordJP_People_Index15)
 	.endif
 
 .elseif .L__inc_fragment_select_8b5791fcba36 == 4
 	@ src/battle_main.c:393 battle_main_line_393 (+3 aliases)
-	.globl gText_Rom_575844
-gText_Rom_575844: @ 0x08575844
+	.globl gEasyChatWordJP_People_Index66
+gEasyChatWordJP_People_Index66: @ 0x08575844
 	.string "ライバル{EOS}"
-	.if (. - gText_Rom_575844) > 0x5
-	.error "gText_Rom_575844 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index66) > 0x5
+	.error "gEasyChatWordJP_People_Index66 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_575844) < 0x5
-	.space 0x5 - (. - gText_Rom_575844)
+	.if (. - gEasyChatWordJP_People_Index66) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_People_Index66)
 	.endif
 	@ src/data/easy_chat/easy_chat_group_people.h:406 easy_chat_group_people_line_406
-	.globl gText_Rom_575849
-gText_Rom_575849: @ 0x08575849
+	.globl gEasyChatWordJP_People_Index67
+gEasyChatWordJP_People_Index67: @ 0x08575849
 	.string "わし{EOS}"
-	.if (. - gText_Rom_575849) > 0x3
-	.error "gText_Rom_575849 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index67) > 0x3
+	.error "gEasyChatWordJP_People_Index67 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_575849) < 0x3
-	.space 0x3 - (. - gText_Rom_575849)
+	.if (. - gEasyChatWordJP_People_Index67) < 0x3
+	.space 0x3 - (. - gEasyChatWordJP_People_Index67)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:412 easy_chat_group_people_line_412
-	.globl gText_Rom_57584C
-gText_Rom_57584C: @ 0x0857584C
+	.globl gEasyChatWordJP_People_Index68
+gEasyChatWordJP_People_Index68: @ 0x0857584C
 	.string "わたくし{EOS}"
-	.if (. - gText_Rom_57584C) > 0x5
-	.error "gText_Rom_57584C may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index68) > 0x5
+	.error "gEasyChatWordJP_People_Index68 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57584C) < 0x5
-	.space 0x5 - (. - gText_Rom_57584C)
+	.if (. - gEasyChatWordJP_People_Index68) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_People_Index68)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:418 easy_chat_group_people_line_418
-	.globl gText_Rom_575851
-gText_Rom_575851: @ 0x08575851
+	.globl gEasyChatWordJP_People_Index69
+gEasyChatWordJP_People_Index69: @ 0x08575851
 	.string "わたし{EOS}"
-	.if (. - gText_Rom_575851) > 0x4
-	.error "gText_Rom_575851 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index69) > 0x4
+	.error "gEasyChatWordJP_People_Index69 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_575851) < 0x4
-	.space 0x4 - (. - gText_Rom_575851)
+	.if (. - gEasyChatWordJP_People_Index69) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_People_Index69)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:424 easy_chat_group_people_line_424
-	.globl gText_Rom_575855
-gText_Rom_575855: @ 0x08575855
+	.globl gEasyChatWordJP_People_Index70
+gEasyChatWordJP_People_Index70: @ 0x08575855
 	.string "わたしが{EOS}"
-	.if (. - gText_Rom_575855) > 0x5
-	.error "gText_Rom_575855 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index70) > 0x5
+	.error "gEasyChatWordJP_People_Index70 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_575855) < 0x5
-	.space 0x5 - (. - gText_Rom_575855)
+	.if (. - gEasyChatWordJP_People_Index70) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_People_Index70)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:430 easy_chat_group_people_line_430
-	.globl gText_Rom_57585A
-gText_Rom_57585A: @ 0x0857585A
+	.globl gEasyChatWordJP_People_Index71
+gEasyChatWordJP_People_Index71: @ 0x0857585A
 	.string "わたしに{EOS}"
-	.if (. - gText_Rom_57585A) > 0x5
-	.error "gText_Rom_57585A may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index71) > 0x5
+	.error "gEasyChatWordJP_People_Index71 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57585A) < 0x5
-	.space 0x5 - (. - gText_Rom_57585A)
+	.if (. - gEasyChatWordJP_People_Index71) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_People_Index71)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:436 easy_chat_group_people_line_436
-	.globl gText_Rom_57585F
-gText_Rom_57585F: @ 0x0857585F
+	.globl gEasyChatWordJP_People_Index72
+gEasyChatWordJP_People_Index72: @ 0x0857585F
 	.string "わたしの{EOS}"
-	.if (. - gText_Rom_57585F) > 0x5
-	.error "gText_Rom_57585F may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index72) > 0x5
+	.error "gEasyChatWordJP_People_Index72 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57585F) < 0x5
-	.space 0x5 - (. - gText_Rom_57585F)
+	.if (. - gEasyChatWordJP_People_Index72) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_People_Index72)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:442 easy_chat_group_people_line_442
-	.globl gText_Rom_575864
-gText_Rom_575864: @ 0x08575864
+	.globl gEasyChatWordJP_People_Index73
+gEasyChatWordJP_People_Index73: @ 0x08575864
 	.string "わたしは{EOS}"
-	.if (. - gText_Rom_575864) > 0x5
-	.error "gText_Rom_575864 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index73) > 0x5
+	.error "gEasyChatWordJP_People_Index73 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_575864) < 0x5
-	.space 0x5 - (. - gText_Rom_575864)
+	.if (. - gEasyChatWordJP_People_Index73) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_People_Index73)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_people.h:448 easy_chat_group_people_line_448
-	.globl gText_Rom_575869
-gText_Rom_575869: @ 0x08575869
+	.globl gEasyChatWordJP_People_Index74
+gEasyChatWordJP_People_Index74: @ 0x08575869
 	.string "わたしを{EOS}"
-	.if (. - gText_Rom_575869) > 0x5
-	.error "gText_Rom_575869 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index74) > 0x5
+	.error "gEasyChatWordJP_People_Index74 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_575869) < 0x5
-	.space 0x5 - (. - gText_Rom_575869)
+	.if (. - gEasyChatWordJP_People_Index74) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_People_Index74)
 	.endif
 	@ analyzed canonical ROM range 0x0857586E-0x08575C02
 	@ struct EasyChatWordInfo[]; format verified against every 12-byte record
 	@ prefix before aligned word-info array: 0x2 bytes
 	.byte 0x00, 0x00
 	.globl gEasyChatGroup_People
+	.globl gEasyChatWordJP_People_Index25
+	.set gEasyChatWordJP_People_Index25, 0x0857579C @ JP Easy Chat People index 25; existing ROM string
+	.globl gEasyChatWordJP_People_Index26
+	.set gEasyChatWordJP_People_Index26, 0x0857579F @ JP Easy Chat People index 26; existing ROM string
+	.globl gEasyChatWordJP_People_Index33
+	.set gEasyChatWordJP_People_Index33, 0x085757BC @ JP Easy Chat People index 33; existing ROM string
+	.globl gEasyChatWordJP_People_Index35
+	.set gEasyChatWordJP_People_Index35, 0x085757C3 @ JP Easy Chat People index 35; existing ROM string
+	.globl gEasyChatWordJP_People_Index36
+	.set gEasyChatWordJP_People_Index36, 0x085757C6 @ JP Easy Chat People index 36; existing ROM string
+	.globl gEasyChatWordJP_People_Index43
+	.set gEasyChatWordJP_People_Index43, 0x085757E6 @ JP Easy Chat People index 43; existing ROM string
+	.globl gEasyChatWordJP_People_Index53
+	.set gEasyChatWordJP_People_Index53, 0x0857580E @ JP Easy Chat People index 53; existing ROM string
+	.globl gEasyChatWordJP_People_Index55
+	.set gEasyChatWordJP_People_Index55, 0x08575815 @ JP Easy Chat People index 55; existing ROM string
 gEasyChatGroup_People: @ 0x08575870
-	easy_chat_word_info gText_Rom_575720, 0, 1 @ word 0
-	easy_chat_word_info gText_Rom_575724, 1, 1 @ word 1
-	easy_chat_word_info gText_Rom_575728, 2, 1 @ word 2
-	easy_chat_word_info gText_Rom_57572C, 3, 1 @ word 3
-	easy_chat_word_info gText_Rom_575731, 4, 1 @ word 4
-	easy_chat_word_info gText_Rom_575736, 5, 1 @ word 5
-	easy_chat_word_info gText_Rom_57573B, 6, 1 @ word 6
-	easy_chat_word_info gText_Rom_575740, 7, 1 @ word 7
-	easy_chat_word_info gText_Rom_575745, 8, 1 @ word 8
-	easy_chat_word_info gText_Rom_57574B, 9, 1 @ word 9
-	easy_chat_word_info gText_Rom_575751, 10, 1 @ word 10
-	easy_chat_word_info gText_Rom_575756, 11, 1 @ word 11
-	easy_chat_word_info gText_Rom_57575C, 12, 1 @ word 12
-	easy_chat_word_info gText_Rom_575762, 13, 1 @ word 13
-	easy_chat_word_info gText_Rom_575766, 14, 1 @ word 14
-	easy_chat_word_info gText_Rom_57576C, 15, 1 @ word 15
-	easy_chat_word_info gText_Rom_575772, 16, 1 @ word 16
-	easy_chat_word_info gText_Rom_575778, 17, 1 @ word 17
-	easy_chat_word_info gText_Rom_57577D, 18, 1 @ word 18
-	easy_chat_word_info gText_Rom_575780, 19, 1 @ word 19
-	easy_chat_word_info gText_Rom_575784, 20, 1 @ word 20
-	easy_chat_word_info gText_Rom_575789, 21, 1 @ word 21
-	easy_chat_word_info gText_Rom_57578F, 22, 1 @ word 22
-	easy_chat_word_info gText_Rom_575793, 23, 1 @ word 23
-	easy_chat_word_info gText_Rom_575797, 24, 1 @ word 24
-	easy_chat_word_info 0x0857579C, 25, 1 @ word 25
-	easy_chat_word_info 0x0857579F, 26, 1 @ word 26
-	easy_chat_word_info gText_Rom_5757A2, 27, 1 @ word 27
-	easy_chat_word_info gText_Rom_5757A6, 28, 1 @ word 28
-	easy_chat_word_info gText_Rom_5757AA, 29, 1 @ word 29
-	easy_chat_word_info gText_Rom_5757AE, 30, 1 @ word 30
-	easy_chat_word_info gText_Rom_5757B2, 31, 1 @ word 31
-	easy_chat_word_info gText_Rom_5757B6, 32, 1 @ word 32
-	easy_chat_word_info 0x085757BC, 33, 1 @ word 33
-	easy_chat_word_info gText_Rom_5757BF, 34, 1 @ word 34
-	easy_chat_word_info 0x085757C3, 35, 1 @ word 35
-	easy_chat_word_info 0x085757C6, 36, 1 @ word 36
-	easy_chat_word_info gText_Rom_5757C9, 37, 1 @ word 37
-	easy_chat_word_info gText_Rom_5757CD, 38, 1 @ word 38
-	easy_chat_word_info gText_Rom_5757D2, 39, 1 @ word 39
-	easy_chat_word_info gText_Rom_5757D7, 40, 1 @ word 40
-	easy_chat_word_info gText_Rom_5757DC, 41, 1 @ word 41
-	easy_chat_word_info gText_Rom_5757E1, 42, 1 @ word 42
-	easy_chat_word_info 0x085757E6, 43, 1 @ word 43
-	easy_chat_word_info gText_Rom_5757E9, 44, 1 @ word 44
-	easy_chat_word_info gText_Rom_5757ED, 45, 1 @ word 45
-	easy_chat_word_info gText_Rom_5757F1, 46, 1 @ word 46
-	easy_chat_word_info gText_Rom_5757F5, 47, 1 @ word 47
-	easy_chat_word_info gText_Rom_5757F9, 48, 1 @ word 48
-	easy_chat_word_info gText_Rom_5757FD, 49, 1 @ word 49
-	easy_chat_word_info gText_Rom_575801, 50, 1 @ word 50
-	easy_chat_word_info gText_Rom_575805, 51, 1 @ word 51
-	easy_chat_word_info gText_Rom_57580A, 52, 1 @ word 52
-	easy_chat_word_info 0x0857580E, 53, 1 @ word 53
-	easy_chat_word_info gText_Rom_575811, 54, 1 @ word 54
-	easy_chat_word_info 0x08575815, 55, 1 @ word 55
-	easy_chat_word_info gText_Rom_575818, 56, 1 @ word 56
-	easy_chat_word_info gText_Rom_57581C, 57, 1 @ word 57
-	easy_chat_word_info gText_Rom_575820, 58, 1 @ word 58
-	easy_chat_word_info gText_Rom_575824, 59, 1 @ word 59
-	easy_chat_word_info gText_Rom_575828, 60, 1 @ word 60
-	easy_chat_word_info gText_Rom_57582C, 61, 1 @ word 61
-	easy_chat_word_info gText_Rom_575830, 62, 1 @ word 62
-	easy_chat_word_info gText_Rom_575835, 63, 1 @ word 63
-	easy_chat_word_info gText_Rom_57583A, 64, 1 @ word 64
-	easy_chat_word_info gText_Rom_57583F, 65, 1 @ word 65
-	easy_chat_word_info gText_Rom_575844, 66, 1 @ word 66
-	easy_chat_word_info gText_Rom_575849, 67, 1 @ word 67
-	easy_chat_word_info gText_Rom_57584C, 68, 1 @ word 68
-	easy_chat_word_info gText_Rom_575851, 69, 1 @ word 69
-	easy_chat_word_info gText_Rom_575855, 70, 1 @ word 70
-	easy_chat_word_info gText_Rom_57585A, 71, 1 @ word 71
-	easy_chat_word_info gText_Rom_57585F, 72, 1 @ word 72
-	easy_chat_word_info gText_Rom_575864, 73, 1 @ word 73
-	easy_chat_word_info gText_Rom_575869, 74, 1 @ word 74
+	easy_chat_word_info gEasyChatWordJP_People_Index00, 0, 1 @ word 0
+	easy_chat_word_info gEasyChatWordJP_People_Index01, 1, 1 @ word 1
+	easy_chat_word_info gEasyChatWordJP_People_Index02, 2, 1 @ word 2
+	easy_chat_word_info gEasyChatWordJP_People_Index03, 3, 1 @ word 3
+	easy_chat_word_info gEasyChatWordJP_People_Index04, 4, 1 @ word 4
+	easy_chat_word_info gEasyChatWordJP_People_Index05, 5, 1 @ word 5
+	easy_chat_word_info gEasyChatWordJP_People_Index06, 6, 1 @ word 6
+	easy_chat_word_info gEasyChatWordJP_People_Index07, 7, 1 @ word 7
+	easy_chat_word_info gEasyChatWordJP_People_Index08, 8, 1 @ word 8
+	easy_chat_word_info gEasyChatWordJP_People_Index09, 9, 1 @ word 9
+	easy_chat_word_info gEasyChatWordJP_People_Index10, 10, 1 @ word 10
+	easy_chat_word_info gEasyChatWordJP_People_Index11, 11, 1 @ word 11
+	easy_chat_word_info gEasyChatWordJP_People_Index12, 12, 1 @ word 12
+	easy_chat_word_info gEasyChatWordJP_People_Index13, 13, 1 @ word 13
+	easy_chat_word_info gEasyChatWordJP_People_Index14, 14, 1 @ word 14
+	easy_chat_word_info gEasyChatWordJP_People_Index15, 15, 1 @ word 15
+	easy_chat_word_info gEasyChatWordJP_People_Index16, 16, 1 @ word 16
+	easy_chat_word_info gEasyChatWordJP_People_Index17, 17, 1 @ word 17
+	easy_chat_word_info gEasyChatWordJP_People_Index18, 18, 1 @ word 18
+	easy_chat_word_info gEasyChatWordJP_People_Index19, 19, 1 @ word 19
+	easy_chat_word_info gEasyChatWordJP_People_Index20, 20, 1 @ word 20
+	easy_chat_word_info gEasyChatWordJP_People_Index21, 21, 1 @ word 21
+	easy_chat_word_info gEasyChatWordJP_People_Index22, 22, 1 @ word 22
+	easy_chat_word_info gEasyChatWordJP_People_Index23, 23, 1 @ word 23
+	easy_chat_word_info gEasyChatWordJP_People_Index24, 24, 1 @ word 24
+	easy_chat_word_info gEasyChatWordJP_People_Index25, 25, 1 @ word 25
+	easy_chat_word_info gEasyChatWordJP_People_Index26, 26, 1 @ word 26
+	easy_chat_word_info gEasyChatWordJP_People_Index27, 27, 1 @ word 27
+	easy_chat_word_info gEasyChatWordJP_People_Index28, 28, 1 @ word 28
+	easy_chat_word_info gEasyChatWordJP_People_Index29, 29, 1 @ word 29
+	easy_chat_word_info gEasyChatWordJP_People_Index30, 30, 1 @ word 30
+	easy_chat_word_info gEasyChatWordJP_People_Index31, 31, 1 @ word 31
+	easy_chat_word_info gEasyChatWordJP_People_Index32, 32, 1 @ word 32
+	easy_chat_word_info gEasyChatWordJP_People_Index33, 33, 1 @ word 33
+	easy_chat_word_info gEasyChatWordJP_People_Index34, 34, 1 @ word 34
+	easy_chat_word_info gEasyChatWordJP_People_Index35, 35, 1 @ word 35
+	easy_chat_word_info gEasyChatWordJP_People_Index36, 36, 1 @ word 36
+	easy_chat_word_info gEasyChatWordJP_People_Index37, 37, 1 @ word 37
+	easy_chat_word_info gEasyChatWordJP_People_Index38, 38, 1 @ word 38
+	easy_chat_word_info gEasyChatWordJP_People_Index39, 39, 1 @ word 39
+	easy_chat_word_info gEasyChatWordJP_People_Index40, 40, 1 @ word 40
+	easy_chat_word_info gEasyChatWordJP_People_Index41, 41, 1 @ word 41
+	easy_chat_word_info gEasyChatWordJP_People_Index42, 42, 1 @ word 42
+	easy_chat_word_info gEasyChatWordJP_People_Index43, 43, 1 @ word 43
+	easy_chat_word_info gEasyChatWordJP_People_Index44, 44, 1 @ word 44
+	easy_chat_word_info gEasyChatWordJP_People_Index45, 45, 1 @ word 45
+	easy_chat_word_info gEasyChatWordJP_People_Index46, 46, 1 @ word 46
+	easy_chat_word_info gEasyChatWordJP_People_Index47, 47, 1 @ word 47
+	easy_chat_word_info gEasyChatWordJP_People_Index48, 48, 1 @ word 48
+	easy_chat_word_info gEasyChatWordJP_People_Index49, 49, 1 @ word 49
+	easy_chat_word_info gEasyChatWordJP_People_Index50, 50, 1 @ word 50
+	easy_chat_word_info gEasyChatWordJP_People_Index51, 51, 1 @ word 51
+	easy_chat_word_info gEasyChatWordJP_People_Index52, 52, 1 @ word 52
+	easy_chat_word_info gEasyChatWordJP_People_Index53, 53, 1 @ word 53
+	easy_chat_word_info gEasyChatWordJP_People_Index54, 54, 1 @ word 54
+	easy_chat_word_info gEasyChatWordJP_People_Index55, 55, 1 @ word 55
+	easy_chat_word_info gEasyChatWordJP_People_Index56, 56, 1 @ word 56
+	easy_chat_word_info gEasyChatWordJP_People_Index57, 57, 1 @ word 57
+	easy_chat_word_info gEasyChatWordJP_People_Index58, 58, 1 @ word 58
+	easy_chat_word_info gEasyChatWordJP_People_Index59, 59, 1 @ word 59
+	easy_chat_word_info gEasyChatWordJP_People_Index60, 60, 1 @ word 60
+	easy_chat_word_info gEasyChatWordJP_People_Index61, 61, 1 @ word 61
+	easy_chat_word_info gEasyChatWordJP_People_Index62, 62, 1 @ word 62
+	easy_chat_word_info gEasyChatWordJP_People_Index63, 63, 1 @ word 63
+	easy_chat_word_info gEasyChatWordJP_People_Index64, 64, 1 @ word 64
+	easy_chat_word_info gEasyChatWordJP_People_Index65, 65, 1 @ word 65
+	easy_chat_word_info gEasyChatWordJP_People_Index66, 66, 1 @ word 66
+	easy_chat_word_info gEasyChatWordJP_People_Index67, 67, 1 @ word 67
+	easy_chat_word_info gEasyChatWordJP_People_Index68, 68, 1 @ word 68
+	easy_chat_word_info gEasyChatWordJP_People_Index69, 69, 1 @ word 69
+	easy_chat_word_info gEasyChatWordJP_People_Index70, 70, 1 @ word 70
+	easy_chat_word_info gEasyChatWordJP_People_Index71, 71, 1 @ word 71
+	easy_chat_word_info gEasyChatWordJP_People_Index72, 72, 1 @ word 72
+	easy_chat_word_info gEasyChatWordJP_People_Index73, 73, 1 @ word 73
+	easy_chat_word_info gEasyChatWordJP_People_Index74, 74, 1 @ word 74
 	@ suffix after word-info array: 0xF bytes
 	.byte 0xAB, 0xFF, 0xAB, 0xAB, 0xFF, 0xAB, 0xAC, 0xFF, 0xAC, 0xFF, 0xB0, 0xFF, 0xB0, 0xAB, 0xFF
 .endif
